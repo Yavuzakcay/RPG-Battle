@@ -14,6 +14,7 @@ import { originFeatOf, speciesFeatOf } from './backgrounds';
 import { I } from './issueText';
 import { classesOf, isMultiSheet as isMulticlass, mcImpl } from './mcHook';
 import type { ClassEntry } from './stats';
+import { cmpCode } from './order';
 
 export type Scores = Record<Ability, number>;
 
@@ -42,7 +43,7 @@ export function advancementSlots(classId: string, level: number, subclassId?: st
   for (const s of classKit(classId, level, subclassId).featSlots) out.push({ level: s.level, kind: 'style', category: s.category });
   for (const l of p.asiLevels) if (l <= level) out.push({ level: l, kind: 'asi', category: 'General' });
   for (const l of p.epicBoonLevels) if (l <= level) out.push({ level: l, kind: 'epic', category: 'Epic Boon' });
-  return out.sort((a, b) => a.level - b.level || a.kind.localeCompare(b.kind));
+  return out.sort((a, b) => a.level - b.level || cmpCode(a.kind, b.kind));
 }
 
 /**

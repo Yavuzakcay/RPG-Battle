@@ -18,6 +18,7 @@ import { applyEvents } from './reduce';
 import { karar104On } from './karar104Surum';
 import { affects, bodyInZone, triggerEvents, zoneSpecOf } from './zones';
 import type { BattleEvent, BattleState, SpellZone } from './types';
+import { cmpCode } from '../rules/order';
 
 const liveZone = (s: BattleState, id: string): SpellZone | undefined => s.map?.zones?.find((x) => x.id === id);
 
@@ -43,7 +44,7 @@ export function stormStageEvents(state: BattleState, casterId: string, rng: Rng)
     if (st.targets) {
       const center: Offset | undefined = z.center ?? z.hexes[Math.floor(z.hexes.length / 2)];
       const near = (a: { id: string; pos: Offset | null }, b: { id: string; pos: Offset | null }) =>
-        (center ? distance(a.pos as Offset, center) - distance(b.pos as Offset, center) : 0) || a.id.localeCompare(b.id);
+        (center ? distance(a.pos as Offset, center) - distance(b.pos as Offset, center) : 0) || cmpCode(a.id, b.id);
       // Öneri = eski otomatik seçim: büyücünün düşmanlarından merkeze en yakın N.
       const auto = inside.filter((c) => c.side !== z.side).sort(near).slice(0, st.targets);
       // Görev KARAR104-KALAN (⚠ kapandı; SRD "six different creatures … of your choice beneath the cloud"): büyücüye sorulur

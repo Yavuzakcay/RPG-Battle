@@ -12,6 +12,7 @@ import { neighbors, type GridSize, type Offset } from '../rules/hex';
 import { TERRAIN, isSafeStart, terrainOf, type TerrainType } from './terrain';
 import { effectErrors, type MapEffectEntry } from './effects';
 import type { SeyirciAlani } from '../ui/arena/seyirciPlan';
+import { cmpCode } from '../rules/order';
 
 /** Standart ızgara: 15 sütun × 7 satır (Klasik haritalar; ekran penceresi bu boyutta). */
 export const GRID: GridSize = { cols: 15, rows: 7 };
@@ -551,7 +552,7 @@ export const MAP_FILES: Readonly<Record<string, RawMap>> = Object.fromEntries(
 );
 
 /** Bütün haritalar, kimliğe göre sıralı. Yeni JSON eklemek yeter (bölge klasörüne). */
-export const RAW_MAPS: readonly RawMap[] = Object.values(MAP_FILES).sort((a, b) => a.id.localeCompare(b.id));
+export const RAW_MAPS: readonly RawMap[] = Object.values(MAP_FILES).sort((a, b) => cmpCode(a.id, b.id));
 
 /**
  * Görev V2-HARITA-MEKANIK: v2 ızgarasından derlenmiş haritalar (3 ft altıgen; `npm run v2-derle` üretir, elle düzenlenmez).
@@ -585,7 +586,7 @@ export const v1Maps: readonly BattleMap[] = RAW_MAPS.map((m) => loadMap(m));
 export const maps: readonly BattleMap[] = katalog(2);
 function katalog(i: Izgara): BattleMap[] {
   if (i === 1) return [...v1Maps];
-  return [...v1Maps.map((m) => V2_MAPS.get(m.id) ?? m), ...[...V2_MAPS.values()].filter((m) => !v1Maps.some((x) => x.id === m.id))].sort((a, b) => a.id.localeCompare(b.id));
+  return [...v1Maps.map((m) => V2_MAPS.get(m.id) ?? m), ...[...V2_MAPS.values()].filter((m) => !v1Maps.some((x) => x.id === m.id))].sort((a, b) => cmpCode(a.id, b.id));
 }
 let varsayilan: Izgara = 2;
 /** Yeni savaşın ve kataloğun ızgarası. Yalnız testler (`src/test-setup.ts`: 1) ve sim `--izgara 1` değiştirir: v1 altıgenine yazılmış testler ve altınlar v2 haritalar açıldıkça değişmesin. */

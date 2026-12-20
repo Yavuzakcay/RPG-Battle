@@ -30,6 +30,7 @@ import { distance } from '../rules/hex';
 import { isIncapacitated } from '../rules/conditions';
 import { registerKnowsWhere } from './moduleHooks';
 import { temizlikOn } from './temizlikSurum';
+import { cmpCode } from '../rules/order';
 
 interface SavunmaSporu { kaynak: string; maliyet: number; save: Ability; dc: Ability[]; durum: string; sure: number }
 const SPEC = { id: 'imza-savunma-sporu', name: 'Savunma Sporu' };
@@ -169,7 +170,7 @@ function vurgunEvents(state: BattleState, actorId: string, pulled: string[], rng
   const me0 = state.combatants[actorId] as Combatant;
   const v = pasifOf(state, me0, 'vurgun')?.vurgun as Vurgun | undefined;
   if (!v || !pulled.length) return [];
-  const best = pulled.map((id) => state.combatants[id]).filter(living).sort((a, b) => b.hp - a.hp || a.id.localeCompare(b.id))[0]?.id;
+  const best = pulled.map((id) => state.combatants[id]).filter(living).sort((a, b) => b.hp - a.hp || cmpCode(a.id, b.id))[0]?.id;
   const out: BattleEvent[] = [];
   for (const id of pulled) {
     const s = applyEvents(state, out);

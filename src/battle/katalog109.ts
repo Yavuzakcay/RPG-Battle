@@ -23,6 +23,7 @@ import { applyEvents } from './reduce';
 import { registerCommandEnd, registerTurnStart } from './turnHooks';
 import { damageEffect } from './maprules';
 import type { BattleEvent, BattleState, Combatant } from './types';
+import { cmpCode } from '../rules/order';
 
 const fxOf = (c: Combatant) => (c.effects ?? []).map((e) => e.k109).filter((x): x is NonNullable<typeof x> => !!x);
 
@@ -37,7 +38,7 @@ export function madnessEvents(state: BattleState, id: string, rng: Rng): BattleE
   if (d > n) return [note];
   const api = strikeApi();
   const ally = Object.values(state.combatants).filter((o) => o.id !== c.id && o.side === c.side && o.hp > 0 && !!o.pos && !o.summon?.gone)
-    .sort((x, y) => distance(x.pos as Offset, c.pos as Offset) - distance(y.pos as Offset, c.pos as Offset) || x.id.localeCompare(y.id))[0];
+    .sort((x, y) => distance(x.pos as Offset, c.pos as Offset) - distance(y.pos as Offset, c.pos as Offset) || cmpCode(x.id, y.id))[0];
   if (!api || !ally || !api.can(state, c.id, ally.id)) return [note, { type: 'map_note', text: `${c.name}: erişimde dost yok, saldırı boşa gider.` }];
   return [note, ...api.strike(state, c.id, ally.id, rng), { type: 'action_used', actorId: c.id, kind: 'action', what: 'Cosmic Madness' }];
 }

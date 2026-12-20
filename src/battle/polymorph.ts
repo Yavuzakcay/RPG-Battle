@@ -12,6 +12,7 @@ import { creatureTypeAt, monsterAt } from './srdD1';
 import { shapeMonsterPart } from './shapeMonster';
 import { fusionForms, isFusionForm } from './fuzyonBicim';
 import type { BattleEvent, BattleState, Combatant } from './types';
+import { cmpCode } from '../rules/order';
 
 const crValue = (cr: string | number): number => (typeof cr === 'number' ? cr : cr.includes('/') ? Number(cr.split('/')[0]) / Number(cr.split('/')[1]) : Number(cr));
 
@@ -29,7 +30,7 @@ export function polymorphForm(caster: Combatant, target: Combatant, choice?: str
   if (chosen) return chosen;
   const hostile = target.side !== caster.side;
   // Görev ANLATI-BIRLESTIR (123+): füzyon yalnız seçilince (`choice`); kendiliğinden seçim SRD Beast'lerinden (122 ile aynı).
-  return forms.filter((m) => !isFusionForm(m.id)).sort((a, b) => (hostile ? a.hp - b.hp : crValue(b.cr) - crValue(a.cr) || b.hp - a.hp) || a.id.localeCompare(b.id))[0];
+  return forms.filter((m) => !isFusionForm(m.id)).sort((a, b) => (hostile ? a.hp - b.hp : crValue(b.cr) - crValue(a.cr) || b.hp - a.hp) || cmpCode(a.id, b.id))[0];
 }
 
 export function polymorphEvents(state: BattleState, caster: Combatant, target: Combatant, choice?: string): BattleEvent[] {

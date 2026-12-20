@@ -53,6 +53,7 @@ import { afterAttackReactions, corrodeEvents, hitReactions, targetedHookReaction
 import { formMonsterId } from './shapeMonsterCore';
 import { saveVs } from './te99Surum';
 import { hexToFt } from '../rules/hexScale';
+import { cmpCode } from '../rules/order';
 
 
 /** Tek bir canavar saldırısını çözer ve olaylarını döndürür. */
@@ -294,7 +295,7 @@ export function monsterAttackEvents(
       const me = cur.combatants[actor.id];
       if (!me || me.hp <= 0) break;
       const next = Object.values(cur.combatants).filter((o) => o.side !== actor.side && !o.civilian && o.hp > 0 && !done.has(o.id) && isTargetable(o) && checkReach(cur, me, o, monsterAttackReach(atk)).ok)
-        .sort((x, y) => (x.pos && me.pos && y.pos ? distance(x.pos, me.pos) - distance(y.pos, me.pos) : 0) || x.id.localeCompare(y.id))[0];
+        .sort((x, y) => (x.pos && me.pos && y.pos ? distance(x.pos, me.pos) - distance(y.pos, me.pos) : 0) || cmpCode(x.id, y.id))[0];
       if (!next) break;
       done.add(next.id);
       const r = monsterAttackEvents(cur, me, next, index, rng, false, true);

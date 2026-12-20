@@ -28,6 +28,7 @@ import { isIncapacitated } from '../rules/conditions';
 import { registerAfterStep, registerCommandEnd, registerTurnStart } from './turnHooks';
 import { registerAfterAttack, registerCastHook } from './reactionHooks';
 import type { ActiveEffect, BattleEvent, BattleState, Combatant, SpellZone } from './types';
+import { cmpCode } from '../rules/order';
 
 const TAGS = (tagData as { zemin: Record<string, string[]> }).zemin;
 const FAR = 600;
@@ -82,7 +83,7 @@ const isWater = (s: BattleState, h: Offset) => (TAGS[charAt(s, h)] ?? []).includ
 function rakipKagit(s: BattleState, c: Combatant): Combatant | undefined {
   const rivals = foesOf(s, c).filter((o) => !o.monsterId && !o.summon);
   const lvl = (o: Combatant) => o.level ?? o.proficiency ?? 0;
-  return [...rivals].sort((a, b) => lvl(b) - lvl(a) || b.maxHp - a.maxHp || a.id.localeCompare(b.id))[0];
+  return [...rivals].sort((a, b) => lvl(b) - lvl(a) || b.maxHp - a.maxHp || cmpCode(a.id, b.id))[0];
 }
 
 /**

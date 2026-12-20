@@ -5,6 +5,7 @@
  */
 import { izgaraHatalari } from './dogrula';
 import { izgaraModeli, type IzgaraModeli, type IzgaraVeri } from './model';
+import { cmpCode } from '../../rules/order';
 
 /** Depo kökünden göreli yol → veri. */
 export const IZGARA_DOSYALARI: Readonly<Record<string, IzgaraVeri>> = Object.fromEntries(
@@ -13,7 +14,7 @@ export const IZGARA_DOSYALARI: Readonly<Record<string, IzgaraVeri>> = Object.fro
 );
 
 /** Çalışılan ızgaralar (`ertelendi` olanlar yok: test, tablo ve önizleme onları beklemez). */
-export const IZGARALAR: readonly IzgaraVeri[] = Object.values(IZGARA_DOSYALARI).filter((v) => v.durum !== 'ertelendi').sort((a, b) => a.id.localeCompare(b.id));
+export const IZGARALAR: readonly IzgaraVeri[] = Object.values(IZGARA_DOSYALARI).filter((v) => v.durum !== 'ertelendi').sort((a, b) => cmpCode(a.id, b.id));
 
 /** Kimliğe göre doğrulanmış ızgara modeli; yoksa ya da geçersizse hata. */
 export function izgaraYukle(id: string, opts: Parameters<typeof izgaraHatalari>[1] = {}): IzgaraModeli {

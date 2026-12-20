@@ -6,6 +6,7 @@
  */
 import type { ContentPack } from './schema';
 import { partialWarnings, summarize } from './schema';
+import { cmpCode } from '../rules/order';
 
 export interface PaketDurumRow {
   pack: string; cls: string; sub: string; subName: string; id: string; name: string; level: number; status: string; ilkeller: string[]; reason?: string;
@@ -92,7 +93,7 @@ export function paketDurumMd(d: ReturnType<typeof paketDurum>, packCount: number
     '',
     '| Sınıf / alt sınıf | Özellikler (seviye) |',
     '|---|---|',
-    ...[...hikaye.entries()].sort((a, b) => a[0].localeCompare(b[0])).map(([k, rs]) => `| ${k} | ${rs.map((r) => `${cell(r.name)} (${r.level})`).join(', ')} |`),
+    ...[...hikaye.entries()].sort((a, b) => cmpCode(a[0], b[0])).map(([k, rs]) => `| ${k} | ${rs.map((r) => `${cell(r.name)} (${r.level})`).join(', ')} |`),
     '',
     '## Liste',
     '',

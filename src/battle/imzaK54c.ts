@@ -22,6 +22,7 @@ import { isIncapacitated } from '../rules/conditions';
 import { distance } from '../rules/hex';
 import { resourceLeft, type ActiveEffect, type BattleEvent, type BattleState, type Combatant } from './types';
 import { hexToFt, type HexScaleSrc } from '../rules/hexScale';
+import { cmpCode } from '../rules/order';
 
 export const K54C_VERSION = 28;
 type Etki = Record<string, unknown>;
@@ -44,7 +45,7 @@ export function edictEvents(state: BattleState, emperor: Combatant): BattleEvent
   if (!p || resourceLeft(emperor, p.kaynak) < 1) return [];
   const ally = Object.values(state.combatants).filter((c) => alive(c) && c.id !== emperor.id && c.side === emperor.side && !c.civilian && !isIncapacitated(c.conditions)
     && ftOf(emperor, c, state) <= p.menzilFt && !c.effects?.some((e) => e.extraActionOnce))
-    .sort((a, b) => b.attacksPerAction - a.attacksPerAction || ftOf(emperor, a, state) - ftOf(emperor, b, state) || a.id.localeCompare(b.id))[0];
+    .sort((a, b) => b.attacksPerAction - a.attacksPerAction || ftOf(emperor, a, state) - ftOf(emperor, b, state) || cmpCode(a.id, b.id))[0];
   if (!ally) return [];
   return [used(emperor, p.kaynak), fx(ally, { id: `imza:ferman:${emperor.id}`, name: 'Ferman', until: state.round + 1, extraAction: true, extraActionOnce: true, icon: '📜' } as ActiveEffect, emperor)];
 }

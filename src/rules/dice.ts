@@ -93,7 +93,7 @@ export function formatDice(count: number, sides: number, bonus = 0): string {
 }
 
 /** Tek bir zar atar: 1 ile `sides` arasında bir tam sayı. */
-export function rollDie(sides: number, rng: Rng = Math.random): number {
+export function rollDie(sides: number, rng: Rng): number {
   const hook = diceHookOf(rng);
   if (hook) return hook({ sides, count: 1 })[0] as number;
   const value = Math.floor(rng() * sides) + 1;
@@ -112,7 +112,7 @@ export interface DiceResult {
  */
 export function rollDice(
   spec: DiceSpec | string,
-  rng: Rng = Math.random,
+  rng: Rng,
   critical = false,
 ): DiceResult {
   const s = typeof spec === 'string' ? parseDice(spec) : spec;
@@ -129,7 +129,7 @@ export function rollDice(
  * Kuyruk P12 (paket `zarHavuzu.patlar`): patlayan zar. En yüksek yüz gelen her zar için bir zar daha atılır ve eklenir;
  * ek zar da en yüksekse zincir sürer (en çok `max` ek zar). Her ek zar ayrı atılır (zar defteri / elle zar; replay aynı).
  */
-export function rollExploding(spec: DiceSpec | string, rng: Rng = Math.random, critical = false, max = 10): DiceResult {
+export function rollExploding(spec: DiceSpec | string, rng: Rng, critical = false, max = 10): DiceResult {
   const s = typeof spec === 'string' ? parseDice(spec) : spec;
   const first = rollDice(s, rng, critical);
   const rolls = [...first.rolls];
@@ -151,7 +151,7 @@ export interface D20Result {
 }
 
 /** d20 atar. Avantajda iki zardan yükseği, dezavantajda düşüğü sayılır. */
-export function rollD20(mode: RollMode = 'normal', rng: Rng = Math.random): D20Result {
+export function rollD20(mode: RollMode = 'normal', rng: Rng): D20Result {
   const hook = diceHookOf(rng);
   if (hook) {
     const [a, b] = hook({ sides: 20, count: mode === 'normal' ? 1 : 2, ...(mode !== 'normal' ? { mode } : {}) }) as [number, number];

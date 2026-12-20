@@ -38,6 +38,7 @@ import { ring } from '../rules/hex';
 import { castWithoutAction } from './castHook';
 import { formMonsterId } from './shapeMonsterCore';
 import { ftToHex, hexToFt, adjacentFt } from '../rules/hexScale';
+import { cmpCode } from '../rules/order';
 export { registerLegendaryCaster } from './castHook';
 
 export interface LegendaryAction {
@@ -267,7 +268,7 @@ export function lairEvents(state: BattleState, rng: Rng): BattleEvent[] {
   const boss = bosses(state).map((x) => x.c).find(awake);
   if (!boss) return [];
   const victims = foesOf(state, boss).filter((f) => !isAirborne(f))
-    .sort((a, b) => b.hp - a.hp || a.id.localeCompare(b.id)).slice(0, typeof r.count === 'number' ? r.count : 2);
+    .sort((a, b) => b.hp - a.hp || cmpCode(a.id, b.id)).slice(0, typeof r.count === 'number' ? r.count : 2);
   if (!victims.length) return [];
   const dice = typeof r.damage === 'string' ? r.damage : '3d6';
   const rolled = rollDice(dice, rollTag(rng, { by: boss.id, kind: 'damage' }));

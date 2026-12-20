@@ -33,6 +33,7 @@ import { downwind } from './wilds';
 import type { BattleEvent, BattleState, Combatant, MapObject, ObjectAction } from './types';
 import nesneler from '../../data/nesneler.json';
 import { hexToFt, adjacentFt } from '../rules/hexScale';
+import { cmpCode } from '../rules/order';
 
 /** Kuyruk K71d (sürüm 59+): balista namlusunun zeminden yüksekliği (ft; görüş hattının ucu, `data/nesneler.json` `namluFt`). */
 const BALLISTA_EYE = (nesneler.kinds as Record<string, { namluFt?: number }>).ballista?.namluFt ?? 5;
@@ -194,7 +195,7 @@ export function ballistaTarget(state: BattleState, actor: Combatant, obj: MapObj
   const long = Array.isArray(r.range) ? num((r.range as number[])[1], 480) : 480;
   const foes = Object.values(state.combatants).filter((c) => c.pos && c.side !== actor.side && c.hp > 0 && isTargetable(c)
     && hexToFt(distance(obj.at, c.pos), state) <= long && !sightBlockedBetween(state, obj.at, c.pos, { to: c, fromEyeFt: BALLISTA_EYE }) && !c.civilian)
-    .sort((a, b) => distance(obj.at, a.pos as Offset) - distance(obj.at, b.pos as Offset) || a.id.localeCompare(b.id));
+    .sort((a, b) => distance(obj.at, a.pos as Offset) - distance(obj.at, b.pos as Offset) || cmpCode(a.id, b.id));
   return foes[0]?.pos ?? null;
 }
 

@@ -31,7 +31,7 @@ export interface ShortRestResult {
  * GENEL-SAVAS-DENETIM G2 (SRD 5.2.1 s. 187 Short Rest): zar başına "minimum of 1 Hit Point" (eskiden en az 0).
  * G1 (s. 187): "To start a Short Rest, you must have at least 1 Hit Point": 0 HP'de dinlenme başlamaz (zar harcanmaz).
  */
-export function shortRest(state: RestState, diceToSpend: number, rng: Rng = Math.random): ShortRestResult {
+export function shortRest(state: RestState, diceToSpend: number, rng: Rng): ShortRestResult {
   if (state.hp < 1) return { state: { ...state, spellSlots: [...state.spellSlots] }, rolls: [], healed: 0 };
   const count = Math.max(0, Math.min(diceToSpend, state.hitDiceLeft));
   const rolls: number[] = [];
