@@ -1,0 +1,18 @@
+{
+  "note": "Görev APK-BOYUT: yalnız APK yapısında (npm run build:apk, dist-apk/) webp görsellerin aynı piksel boyutunda yeniden sıkıştırılması; public/ ve web yapısı değişmez. scripts/apk-sikistir.mjs okur. Kurallar sırayla, yolun öneki eşleşen ilk kural uygulanır; kuralı olmayan klasöre dokunulmaz. durum: acik (build:apk uygular), onay-bekliyor (kullanıcı örnekleri görüp onaylayana dek uygulanmaz; --onay-bekleyenler ile yalnız ölçülür), kapali. webp: sharp webp seçenekleri (quality, alphaQuality, effort, nearLossless). kayipsiz: kaynak VP8L (kayıpsız) dosyada koru (dokunma) ya da donustur (bu ayarlarla yeniden kodla). Yeni dosya eskinin esikOran katından küçük değilse eski dosya kalır. Animasyonlu webp'ye dokunulmaz. sil: APK'da hiç istenmeyen yedek kopyalar (<source> sırasında mp4 önce gelir ve Android WebView H.264 mp4 oynatır; webm yalnız mp4 oynatamayan tarayıcının yedeği, örn. özel kodeksiz Chromium; sıra src/app/apkSikistirma.test.ts'te denetlenir). Ölçüm ve karar tablosu harita/belgeler/APK-BOYUT.md.",
+  "esikOran": 0.97,
+  "kurallar": [
+    { "yol": "maps", "durum": "kapali", "not": "Harita görselleri zaten yaklaşık %80 kalitede: q82'de %0,8, q75'te %13 kazanç (SSIM p5 0,981). Haritalar onaysız yeniden yazılmaz." },
+    { "yol": "characters", "durum": "onay-bekliyor", "webp": { "quality": 85, "effort": 5 }, "kayipsiz": "donustur", "not": "Karakter jetonları; 462 kayıpsız (VP8L) jeton asıl kazanç. Alfa kayıpsız kalır (rozet/jeton alfa zarfı ölçümleri)." },
+    { "yol": "monsters", "durum": "onay-bekliyor", "webp": { "quality": 85, "effort": 5 }, "kayipsiz": "donustur", "not": "Canavar jetonları; alfa kayıpsız." },
+    { "yol": "boss", "durum": "onay-bekliyor", "webp": { "quality": 85, "effort": 5 }, "kayipsiz": "donustur", "not": "Boss jetonları (data/jeton-figur.json alfa sınırı); alfa kayıpsız." },
+    { "yol": "esya", "durum": "acik", "webp": { "quality": 82, "alphaQuality": 80, "effort": 5 }, "kayipsiz": "koru", "not": "Eşya, gövde, yadigâr, çalgı ikonları (256 ve 96 px)." },
+    { "yol": "efekt", "durum": "acik", "webp": { "quality": 85, "effort": 5 }, "kayipsiz": "koru", "not": "Efekt sayfaları; kayıpsız sayfalar (keskin kenarlı karolar) olduğu gibi." },
+    { "yol": "sprites", "durum": "acik", "webp": { "quality": 85, "effort": 5 }, "kayipsiz": "koru", "not": "Yüzey dokuları ve kayıplı sprite'lar; kayıpsız piksel sanat nesne sprite'ları olduğu gibi." },
+    { "yol": "zarlar", "durum": "acik", "webp": { "nearLossless": true, "quality": 60, "effort": 5 }, "kayipsiz": "donustur", "not": "Zar yüzleri 128 px kayıpsız; near-lossless (PSNR ≈50 dB), rakamlar keskin kalır." }
+  ],
+  "sil": [
+    { "yol": "son", "uzanti": ".webm", "not": "Savaş sonu videosu: EndVideo.tsx'te mp4 önce; webm yalnız mp4 açılamazsa denenir (açılamazsa poster, eskisi gibi)." },
+    { "yol": "acilis", "uzanti": ".webm", "not": "Menü arka plan videosu: MenuBackground.tsx'te mp4 önce; webm yalnız mp4 açılamazsa denenir (açılamazsa poster, eskisi gibi)." }
+  ]
+}
