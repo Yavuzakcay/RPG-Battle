@@ -2,6 +2,59 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## SIGMA-GORUNMEZ: Sigma hattının görünmezliği SRD 5.2.1 Invisible/Hide kurallarına göre (2026-12-20; kural sürümü 158 → 159, SAVE_VERSION 43 aynı)
+
+- **Karar (kullanıcı, 2026-12-20):** Sigma hattındaki (Sigmatiny/nair/nite/zar) Kristal Görünmezlik SRD 5.2.1 görünmezlik kurallarına
+  uygun olacak ("SRD'de olup eksik kalanı tamamla" istisnası).
+- **158 ve altındaki davranış (131'den beri):** Sigma görünmezken yeri "açığa çıkmamışsa" `range.ts` `checkReach` saldırıyı reddediyordu
+  (`gemImzaCore.ts` `gemSigmaGizli`). Saldırı, nefes ya da büyü yerini sonraki kendi turuna dek açıyordu (işaret `gem131:acik`).
+  Yapay zekânın aday komutları ve oyuncunun saldırısı aynı kapıdan geçtiği için ikisinde de hedef seçilemiyordu. Teşhis (4 tohum,
+  k18-fighter, Sigmanair/Sigmanite): Sigma her kendi turunda saldırdığı için kural pratikte devreye girmiyordu (parti turlarının
+  %0'ında gizli; turların %80–98'inde saldırı, isabet %56). Uç sonuçların (%0 ya da önceki ayar adayında %86) nedeni sayısal: görünmez
+  hedefe saldırı dezavantajlı olduğundan isabet olasılığı karesine yakın düşüyor, küçük kol değişiklikleri sonucu sert oynatıyor.
+- **SRD metni (docs/SRD_CC_v5.2.1.pdf, okundu):** Invisible: inisiyatif avantajı (Surprise), görme gerektiren etkilerden etkilenmez
+  (Concealed), ona saldırı dezavantajlı, onun saldırısı avantajlı (görebilen hariç). Görünmezlik yeri gizlemez. "Unseen Attackers and
+  Targets": göremediğin hedefe saldırı dezavantajlı, ister yerini tahmin et ister duyduğun hedefe saldır; hedef o yerde değilse ıskalarsın.
+  Gizlenmişken saldırı zarı atan yerini açık eder. Hide: Heavily Obscured ya da 3/4/Total Cover arkasında ve görüş dışındayken DC 15
+  Dexterity (Stealth); başarıda gizliyken Invisible, toplam bulma DC'si (Wisdom (Perception)); yüksek ses, bulunma, saldırı zarı ya da
+  sözlü bileşenli büyü gizlenmeyi bitirir.
+- **Ne (159, tek sabit `src/battle/sigmaGorunmezSurum.ts` `SIGMA_GORUNMEZ_VERSION`):**
+  - `gemSigmaGizli` 159+'da hiç doğru dönmez; "Yeri açık" işareti (`gem131:acik`) yazılmaz. Görünmez Sigma hedef seçilebilir; saldırı
+    dezavantajı ve Sigma'nın saldırı avantajı mevcut Invisible kuralından (`sightConditions`) gelir.
+  - Gizlenmiş (Hide) ve yeri bilinmeyen Sigma'ya saldırı reddedilmez, dezavantajlı yapılır (kaynak "Yer tahmini (görülmeyen hedef)",
+    `range.ts` `checkReach`). ⚠ Yorum: motor yer tahminini Sigma'nın gerçek altıgeni sayar (yanlış altıgen tahmini modellenmedi). Bulma
+    (pasif Algı/Arama) ve saldırıda açığa çıkma mevcut gizlenme kuralından (`stealth.ts`, `attackRevealEvents`) aynen.
+  - Başka canavara dokunulmadı: Sigma dışında gizlenmiş yaratık 159'da da hedef seçilemez; Sigma dışında 159 = 158.
+  - Denge katmanı `data/gem-tam3.json` `s159` (159+ en üstte, `gemAyarAt`).
+- **Tek ayar turu (100 tohum, Normal, iki parti; ayrıntı DENGE.md SIGMA-GORUNMEZ):** 159 temel Sigmanair %33, Sigmanite %0, Sigmazar %0
+  (158 ile aynı). s159 ile Sigmanair %66 (Genç %40–75, kilitlendi), Sigmanite %6 (Yetişkin %25–60) ve Sigmazar %2 (Kadim %15–40):
+  yaklaştı, "yaklaşık, ayar bekliyor" istisnasıyla kilitlendi; ikinci tur yok. Yavru = Genç (%66) sıra istisnası. Kolay ölçülmedi.
+- **Testler:** `src/battle/sigma159.test.ts` (4), `src/battle/dengeSifir.test.ts` 159'u kapsar; `src/room/masa/determinizm.test.ts`
+  sürüm sabiti 159.
+
+## GEM-KILIT-158: taş ejderha Normal kilidi, tek ayar turu (2026-12-20; kural sürümü 158, SAVE_VERSION 43 aynı)
+
+- **Çerçeve (kullanıcı, 2026-12-19):** gem hatları için en çok 2 teşhis + 1 ayar turu; kabul aralığı hedefin ±10 puan gevşetilmişi
+  (Yavru %55–80, Genç %40–75, Yetişkin %25–60, Kadim %15–40); aralığa giren satır hemen kilitlenir, girmeyen "yaklaşık, ayar bekliyor"
+  işaretiyle kilitlenip bırakılır; yalnız Normal (Kolay ve eski partiler bu turda yok).
+- **Ne:**
+  - `data/gem-tam3.json` `s158`: 7 satır (Deltatiny, Omegatiny, Gammanair, Omeganite, Omegazar, Gammazar, Alphazar); her kol ±%25 içinde,
+    can sırası korunur. Aralığa giren ya da yaklaşan aday tutuldu; uzaklaşan (Sigmanair, Sigmanite, Sigmazar, Alphanite) eski değerde
+    kaldı (Sigma SIGMA-GORUNMEZ'de yeniden).
+  - Harita (kullanıcı kararı): Alphazar `k29-col-kanyon-nehri` (göl senaryosunda parti yüzen Gargantuan'a ulaşamıyordu), Gammazar
+    `k29-dag-kayalik` (dag-karakol cebinde kıpırdayamıyordu). İkisi de `BOSS_SCENARIOS`'ta vardı; Serüven değişmedi.
+  - Kilit dosyası `data/boss-denge-olcum.json`: yeni `gevsek` alanı (yalnız taş ejderha Normal satırlarının aralığı, `bossDengeKilit.ts`
+    `hedefAraligi`), 15 satırın 158 kaydı (100 tohum, z 0), yaklaşık satırlar `istisna`da (Alphanair, Omeganair, Deltanite, Omeganite,
+    Deltazar), bozulan aile sırası `siraIstisna`da. Tur sınırına takılan Alphatiny (z2), Omegazar (z1), Gammazar (z2) `bekliyor`da eski
+    kaydıyla.
+  - Kilit imzası `s158`/`s159` katmanlarını içerir; `bossRun --ilk-tohum N` (iki yarım ölçümü birleştirmek için), `--gem` `s158`/`s159`'a yazar.
+  - Dungeondex taş ejderha metni savaş değerleriyle yeniden üretildi (`scripts/katalog-f2-kadim.mjs` `s158`/`s159`'u da okur).
+- **Ölçüm:** tablo DENGE.md GEM-KILIT-158. Monsters.json'a dokunulmadı, öneri yok.
+- **Açık iş (kullanıcı, 2026-12-20; şimdi dokunulmadı):** GOVDE-158'in "Multiattack'ı olan canavar uzun erişimli tek saldırıda durmaz,
+  Multiattack'ı yapabileceği yere yürür" düzeltmesi yalnız çok altıgenli gövdede. Tek altıgenli canavarda da aynı kalıp olabilir
+  (erişimi Multiattack'tan uzun tek saldırısı olan canavar o erişimde durup her tur tek saldırı yapar). Düzeltme parti senaryolarının
+  sonuçlarını değiştirir: yeni kural sürümü ve 3–4 senaryolu regresyon ister.
+
 ## ASA-YENIDEN-RENK: beş Wizard asasının yeni çizimi (2026-12-19; kural ve kayıt sürümü aynı, yalnız görünüm)
 
 - **Yeni ikonlar:** Serap, Sığınak, Hattat ve Aldatma Asası `alt-sinif-yadigar/wizard-asalar-yeniden-renk.jpg`'den; Uzay Bükme Asası tek asalık
