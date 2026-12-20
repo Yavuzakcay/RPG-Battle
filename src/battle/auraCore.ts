@@ -29,6 +29,7 @@ import { rollDie, rollTag, type Rng } from '../rules/dice';
 import type { Ability } from '../rules/abilities';
 import type { Offset } from '../rules/hex';
 import type { BattleEvent, BattleState, Combatant } from './types';
+import { cmpCode } from '../rules/order';
 
 /**
  * GECE-KATALOG-KALAN (kural sürümü 110; yalnız `data/katalog-gucler.json` `s110`): `ownerTurnStart` sahibinin tur başında
@@ -292,7 +293,7 @@ export function auraOwnerTurnEvents(state: BattleState, ownerId: string, rng: Rn
       && !(duymaOn(state, spec) && (v.conditions.includes('Deafened') || !!v.silenced))
       && v.traitTurns?.[`aura:${spec.id}:${owner.id}`] !== key && !hasResistImmunity(v, 'aura', spec.id, owner.id)
       && !(spec.effect.kind === 'condition' && v.conditions.includes(spec.effect.condition)))
-      .sort((a, b) => a.id.localeCompare(b.id));
+      .sort((a, b) => cmpCode(a.id, b.id));
     if (!pool.length) continue;
     const pick = (pool.length === 1 ? pool[0] : pool[rollDie(pool.length, rollTag(rng, { by: owner.id, kind: 'percent' })) - 1]) as Combatant;
     out.push({ type: 'map_note', text: `${owner.name}: ${spec.name} → ${pick.name}` }, ...fireAura(state, owner, spec, pick, rng));

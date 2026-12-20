@@ -294,6 +294,9 @@ Unreal tarafındaki iş (JS motoru gömme, köprü, görünüm) bu tahmine dahil
 Karar: ayrımın yalnız 3. adımı, çevrimiçi odanın internet aşaması (O5, Supabase) **öncesinde** yapılacak; şimdi yapılmadı.
 Diğer adımlar (1, 2, 4–7) ve Bölüm 7(b)'deki 7 karar bekliyor.
 
+**Güncelleme (2026-12-20):** risk yeniden değerlendirildi ve görev planı yenilendi: `CEKIRDEK-3-PLAN.md`. Bulgu: oyuncu cihazı
+savaşı yeniden hesaplamaz (yalnız reducer); aşağıdaki gerekçe istemcinin seçim yaptığını varsayıyordu.
+
 **Neden O5 öncesi:** odada host ve her istemci aynı olaylardan kendi reducer'ıyla durumu kurar (`seq`/`ozet` eşitlemesi). Aynı
 tarayıcı ya da aynı yerel ağdaki cihazlarda dil ayarı çoğunlukla ortak; internette farklı dil/bölge ayarlı cihazlar buluşur.
 `localeCompare` yerel ayara göre farklı sıra verebilir: sıralamaya bağlı bir seçim (YZ adayı, aura sırası, hedef listesi)

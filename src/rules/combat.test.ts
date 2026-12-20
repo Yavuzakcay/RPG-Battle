@@ -180,7 +180,7 @@ describe('resolveSave', () => {
     expect(resolveSave({ modifier: 2, dc: 14, mode: 'normal' }, scripted([20, 11])).success).toBe(false);
   });
   it('otomatik başarısızlıkta zar atılmaz', () => {
-    const r = resolveSave({ modifier: 10, dc: 5, mode: 'normal', autoFail: true });
+    const r = resolveSave({ modifier: 10, dc: 5, mode: 'normal', autoFail: true }, () => { throw new Error('zar atılmamalı'); });
     expect(r.success).toBe(false);
     expect(r.d20).toBe(null);
   });

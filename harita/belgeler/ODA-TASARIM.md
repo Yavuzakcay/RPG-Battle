@@ -554,6 +554,20 @@ Oda düzeyinde serbest zar: "1d20+5", "4d6 en yükseği 3", avantaj/dezavantaj; 
 
 ### 11.3 Kalıcı kampanya (Faz B)
 
+**Uygulandı (ODA-8f-1, 2026-12-19; notlar ve oturum özeti 8f-2'de):** saf `src/room/masa/kampanya.ts` (`Kampanya`, `KAMPANYA_SURUM` 1,
+oyuncu/oturum/savaş özeti, engel, göç `kampanyaNormal`, dosya `kampanyaDosyasi`/`kampanyaDosyasiOku`, host görünümü `hostKampanyasi`) ve
+`src/room/masa/cihaz.ts` (saf JS SHA-256/HMAC: yerel ağ http'de `crypto.subtle` yok; cihaz sırrı 128 bit, kampanya sırrı
+`HMAC(cihazSırrı, "dice-hex/kampanya/"+id)`'nin ilk 128 biti, oyuncu kimliği onun SHA-256 özetinin ilk 80 biti, kurtarma kodu); depo
+`src/oda/kampanyaStore.ts` (`rpg-battle-kampanya`, `rpg-battle-cihaz`), odada isteğe bağlı `kampanyaId`. Protokol 5 → 6: kampanyalı
+odada yeni üyeye host `kampanya_sor` yollar, oyuncu `katil`'i `kampanyaId` + `kampanyaSir` ile yeniden yollar (aktarıcı adaydan yalnız
+`katil` geçirir; aktarıcı değişmedi). Bilinen oyuncu katılım onayı açıkken de onaysız girer, son oturumdaki kopyaları kaldığı yerden
+sürer; aynı oyuncunun kopuk eski üyeliği yeni bağlantıya geçer (kopyalar, rol, karar, mesajlar, istemler); engelli oyuncu `red{onay}`.
+Oturum oda çevrimiçi açılınca başlar, kapanınca biter; biten savaş açık oturuma (`oda/exit.ts`). Arayüz tembel
+`src/screens/masa/KampanyaPaneli.tsx` (Game Master: "📜 Kampanya" katı; oyuncu: "🔑 Cihaz kimliği"). Plandan farklar: (1) "HMAC(sır,
+nonce)" doğrulanamaz (host sırrı bilmez), yerine kampanyaya özel sır + özeti (Game Master anahtarı kalıbı); (2) oda ayarları kampanyaya
+kopyalanmaz, odada kalır; (3) "engelle" (Apple 1.2) bu dilimde; (4) reddedilen oyuncu artık kendiliğinden yeniden bağlanıp isteği
+tekrarlamaz (ODA-5'ten kalan hata). Uçtan uca `node scripts/oda8f-e2e.mjs [--ekran]` (`docs/oda-8/kampanya.png`).
+
 Oda kodu geçici kalır (24 saat); **kampanya** ayrı ve kalıcı: oyuncular, notlar, oturum geçmişi, son oturum, oda ayarları.
 
 - **Veri modeli** (`src/room/masa/kampanya.ts`, saf; ayrı depo anahtarı `rpg-battle-kampanya`, kendi `KAMPANYA_SURUM` 1; `ODA_SURUM`
@@ -596,6 +610,22 @@ Oda kodu geçici kalır (24 saat); **kampanya** ayrı ve kalıcı: oyuncular, no
 - **Boyut:** B-1 yerel kampanya orta; B-3 bulut yedeği + kimlik + silme büyük.
 
 ### 11.4 Kampanya notları ve oturum günlüğü (Faz B)
+
+**Uygulandı (ODA-8f-2, 2026-12-20; protokol 6 → 7):** saf `src/room/masa/notlar.ts` (`Not`, `notYaz`/`notSil` yetki ve
+`tabanRev` denetimiyle, `notlarNormal`, `notHizi`, `oyuncuNotlari`, `oturumOzetVerisi`), `Kampanya.notlar` ve oturumda
+`katilanlar`/`seviyeler`/`ozetNotId`, savaş özetinde `dusenler` (`KAMPANYA_SURUM` 1 aynı; eski kayıtta boş). Host oturum boyunca
+notlarda yetkili (`notYaz`, `notSil`, `notListesi`; `not` olayı uygulamada kampanya kaydına yazılır); kampanya kimliği değişince
+notlar o kampanyanınki olur ve herkese yeniden gider. Mesajlar `not_yaz { istekId, not, tabanRev? }`, `not_sil { istekId, id }`;
+host `notlar { notlar | null }` (katılımda; null: kampanyasız oda), `not_degisti { not, istekId? }`, `not_silindi`, `not_red
+{ istekId, neden }` (`eski_rev`, `yetki`, `boyut`, `hiz`, `gecersiz`, `yok`). Sınırlar: başlık 120, metin 10 000, kampanya başına
+200 not ve 400 000 karakter (yerel depo payı), oyuncu dakikada 10. Plandan farklar: (1) yazar kimliği `cihazId` değil kampanya
+oyuncu kimliği (8f-1'deki kimlik modeli; Game Master null); (2) ayrı `oturum_ozeti` mesajı yok: özet `oturumId`'li bir `herkes`
+notu olarak `not_degisti` ile gider; (3) oyuncunun `kendime` notu oyuncu cihazında (`src/oda/notStore.ts`), Game Master'ınki
+kampanyada; (4) kimliksiz (kampanya kanıtı olmayan) ve susturulan oyuncu not yazamaz, okur; (5) oturum bitince oda açık kalırsa
+yeni oturum "Yeni oturum başlat" ile (kendiliğinden açılmaz); (6) etiketler (`etiketler?`) yok. Özet taslağı: katılanlar
+(oturumda görülen kampanya oyuncuları), savaşlar (harita, sonuç, tur, düşen parti üyeleri), seviye atlayanlar (oturumdaki kopya
+değişiminden), açık d20 masa zarlarında doğal 20/1. Arayüz tembel `src/screens/masa/NotDefteri.tsx` (lobide 📝 katı, savaşta 📝
+düğmesi), `KampanyaPaneli.tsx` "Oturumu bitir". Uçtan uca `node scripts/oda8f2-e2e.mjs [--ekran]` (`docs/oda-8/notlar.png`).
 
 - **Veri:** `Not { id, kampanyaId, yazar: { cihazId, ad }, gorunurluk: 'herkes' | 'gm' | 'kendime', baslik (≤ 120), metin (≤ 10 000,
   düz metin + basit işaretleme), etiketler?, olusturma, guncelleme, rev }`. `kendime` notu yalnız yazarın cihazında kalır (hiç
@@ -657,7 +687,7 @@ GM'in açıp kapattığı alanlar; **yalnız görünüm**, oyuncunun görüş mo
 `cizimSil`, `cizimOyuncularAyarla`, `cizimler`) çizgi kimliğini ve sahibini kendisi verir, çizgiyi çizildiği haritanın anahtarıyla
 tutar (sisle aynı `haritaAnahtari`), oyuncuya yalnız oynanan haritanınkiler gider. İstemci mesajları `isaret`, `cizim_ekle`,
 `cizim_sil`; host mesajları `isaret_goster`, `cizim_durum`, `cizim_eklendi`, `cizim_silindi`: **`ODA_PROTOKOL` 4 → 5** (8d ayrı
-PR'da yayınlandığı için "aynı dalda ise 4" koşulu tutmadı; sonraki dilimlerin protokol numaraları birer kayar: 8f 6, 8g 7, 8j 8).
+PR'da yayınlandığı için "aynı dalda ise 4" koşulu tutmadı; sonraki dilimlerin protokol numaraları birer kayar: 8f 6, 8g 7, 8j 8; 8f ikiye bölündü: 8f-1 6, 8f-2 7, 8g 8, 8j 9).
 `tur` çizgileri sıra (tur + sıradaki) değişince, hepsi savaş bitince ve yeni savaşta silinir; bitmiş savaşa çizgi eklenmez.
 "Oyuncular çizebilir" (host'ta, varsayılan açık; plandaki `masaAyar.cizim` yerine, oda kaydına girmez) kapalıyken oyuncunun
 işareti ve çizgisi alınmaz, kendi çizgisini silebilir; izleyici çizmez; susturulan üyenin çizgileri silinir, susturma sürdükçe
@@ -809,7 +839,7 @@ PR'da `scripts/paket-siniri.mjs` ölçümü raporda.
 | 3 | ODA-8c | 2 Ortak zar günlüğü | orta | 3 | — |
 | 4 | ODA-8d | 5 Sis (masa katmanı altyapısı) | orta | 4 | — |
 | 5 | ODA-8e | 6 İşaret + çizim | orta | 4 (aynı dalda ise) | — |
-| 6 | ODA-8f | 3 Kampanya (yerel) + cihaz kimliği + 4 notlar/oturum özeti | orta–büyük (iki PR'a bölünebilir) | 5 | — |
+| 6 | ODA-8f | 3 Kampanya (yerel) + cihaz kimliği + 4 notlar/oturum özeti | orta–büyük (iki PR'a bölünebilir; bölündü: 8f-1 kampanya + kimlik, 8f-2 notlar + oturum özeti) | 5 (gerçekleşen: 8f-1 6, 8f-2 7) | — |
 | 7 | ODA-8g | 10 Yardımcı GM | orta–büyük | 6 | — |
 | 8 | ODA-8h | 3-b Bulut yedeği + "Verilerim" + gizlilik metni | büyük | — | DO |
 | 9 | ODA-8i | 8 Paylaşım bağlantısı | orta | — | D1 |

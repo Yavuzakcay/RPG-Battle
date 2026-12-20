@@ -9,6 +9,7 @@
 import { classData } from '../data';
 import { applyPackSubclasses } from './paket';
 import { LIMITS, parsePack, summarize, validatePack, type ContentError, type ContentPack, type PackSummary } from './schema';
+import { cmpCode } from '../rules/order';
 
 export const CONTENT_KEY = 'rpg-battle-icerik';
 
@@ -101,7 +102,7 @@ export async function loadLocalFolder(s: Store = store(), loaders: Record<string
   // ICERIK-DEPOYA-AL: paketler depoda; derlemede hiç paket yoksa (eski dal, boş icerik/) yalnız oyunun kendi alt sınıfları
   // kalır. Sessiz kalmasın diye konsola uyarı.
   if (loaders === LOCAL_FOLDER && Object.keys(loaders).length === 0) console.warn('icerik/ek-*.json bulunamadı: dış paket alt sınıfları yüklenmedi (yalnız oyunun kendi alt sınıfları görünür).');
-  for (const [path, load] of Object.entries(loaders).sort(([a], [b]) => a.localeCompare(b))) {
+  for (const [path, load] of Object.entries(loaders).sort(([a], [b]) => cmpCode(a, b))) {
     const file = path.split('/').pop() ?? path;
     let text = '';
     try { text = await load(); } catch { continue; }

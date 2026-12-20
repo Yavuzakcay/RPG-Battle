@@ -71,6 +71,7 @@ import { paket155On } from '../paket155Surum';
 import { paket156On } from '../paket156Surum';
 import { escapeHex } from './kacis';
 import { temizlikOn } from '../temizlikSurum';
+import { cmpCode } from '../../rules/order';
 
 export { paketHex, paketTargeted, withPaket } from './core';
 
@@ -820,7 +821,7 @@ function summonEvents(state: BattleState, c: Ctx): BattleEvent[] | string {
     && (taraf === 'hepsi' || (taraf === 'dost') === (x.side === a.side)) && sizeRank(x.size) <= sizeRank(lim as Combatant['size'])
     && !Object.values(cur.combatants).some((o) => o.id !== x.id && o.hp > 0 && !o.summon?.gone && o.pos && x.pos && o.pos.col === x.pos.col && o.pos.row === x.pos.row)
     && (!a.pos || !x.pos || hexToFt(distance(a.pos, x.pos), state) <= ft(p, 'menzilFt', a)))
-    .sort((x, y) => (a.pos && x.pos && y.pos ? distance(a.pos, x.pos) - distance(a.pos, y.pos) : 0) || x.id.localeCompare(y.id)) : [];
+    .sort((x, y) => (a.pos && x.pos && y.pos ? distance(a.pos, x.pos) - distance(a.pos, y.pos) : 0) || cmpCode(x.id, y.id)) : [];
   if (olenden && !corpses.length) return 'Menzilde diriltilecek ölü yok.';
   const count = Math.max(1, Math.min(8, flatNum(val(p, 'sayi'), a), olenden ? corpses.length : 8));
   const monsterId = paketMonsterId(a.paket?.altSinif ?? 'x', ref);
@@ -1017,7 +1018,7 @@ registerHitHook((state, actor, target, ctx, rng) => {
     // P10 (sürüm 39+): yan hedef: vurulana bitişik başka bir düşmana (yoksa vurulana).
     const side = p.yanHedef === true && p10On(state) && target.pos ? Object.values(state.combatants)
       .filter((o) => alive(o) && o.id !== target.id && o.side === target.side && !o.civilian && o.pos && adjacentFt(gap64(state, o, target), state))
-      .sort((x, y) => x.hp - y.hp || x.id.localeCompare(y.id))[0] : undefined;
+      .sort((x, y) => x.hp - y.hp || cmpCode(x.id, y.id))[0] : undefined;
     if (side) marks.push(hitEffect(side, 'paket', (p.ad as string | undefined) ?? feat.ad, { damage: String(roll.total), damageType: type || 'force' }, rng));
     else {
       const adj = adjustDamage(roll.total, type, profileOf(target));
@@ -1307,7 +1308,7 @@ registerAllyHit((state, hit, rng) => {
         // Saldırı ıskalar; hasar asıl hedefin menzilindeki başka bir (tepki verenin düşmanı) yaratığa.
         const r = ft(p, 'menzilFt', g);
         const other = Object.values(state.combatants).filter((c) => alive(c) && c.id !== hit.target.id && c.side !== g.side && within(state, hit.target, c, r))
-          .sort((x, y) => (state.map && x.pos && y.pos && hit.target.pos ? gap64(state, hit.target, x) - gap64(state, hit.target, y) : 0) || x.id.localeCompare(y.id))[0];
+          .sort((x, y) => (state.map && x.pos && y.pos && hit.target.pos ? gap64(state, hit.target, x) - gap64(state, hit.target, y) : 0) || cmpCode(x.id, y.id))[0];
         if (other) events.push(hitEffect(other, 'paket', name, { damage: String(hit.damage), damageType: hit.damageType || 'force' }, rng));
         return { name, events };
       }

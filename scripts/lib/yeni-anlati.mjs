@@ -151,6 +151,19 @@ export const ANLATI = {
   },
 };
 
+/**
+ * Görev FUZYON-EK-4: füzyon sayılan dört yeni yaratık (yalnız etiket ve hikâye: Kara Malek'in deneyleri). Stat bloğu, CR ve tür aynı;
+ * iki ebeveyn Dungeondex'in "Ebeveynler" satırında. `scripts/yeni-canavarlar.mjs` → `data/canavarlar-yeni.json` `ebeveyn` + `anlati` notu.
+ */
+export const FUZYON_EK = {
+  'quill-pard': [{ tr: 'Tiger', en: 'Tiger' }, { tr: 'Kirpi', en: 'Hedgehog' }],
+  'lake-horse': [{ tr: 'Riding Horse', en: 'Riding Horse' }, { tr: 'Yılan balığı', en: 'Eel' }],
+  'ice-lurker': [{ tr: 'Giant Toad', en: 'Giant Toad' }, { tr: 'Balık', en: 'Fish' }],
+  zulmet: [{ tr: 'Fener balığı', en: 'Anglerfish' }, { tr: 'Maymun', en: 'Monkey' }],
+};
+/** Dört kaydın anlatısının sonuna eklenen cümle. */
+export const FUZYON_EK_NOT = { tr: "İki yaratığın füzyonu, Kara Malek'in deneylerinden.", en: "A fusion of two creatures, one of Kara Malek's experiments." };
+
 /** Füzyonlar: kıtanın hayvanları iki türün karışımı; halk sıradan hayvan sayar. Tek cümle: iki ebeveynden ne aldığı + yaşadığı yer. */
 export const FUZYON_ANLATI = {
   tuskwolf: { tr: 'Kurdun sürü aklını ve yaban domuzunun azı dişlerini taşır; orman ve dağ yamaçlarında sürüyle dolaşır.', en: 'It has the wolf\'s pack cunning and the boar\'s tusks, and roams forests and mountain slopes in packs.' },

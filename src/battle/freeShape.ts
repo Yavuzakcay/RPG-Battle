@@ -18,6 +18,7 @@ import { sightBlockedBetween } from './cover';
 import { hexLabel, terrainAt } from './movement';
 import { mechanicsAt } from './spellVersion';
 import type { BattleState, Combatant } from './types';
+import { cmpCode } from '../rules/order';
 
 export interface FreeShape {
   /** En çok altıgen (Fire Storm: 10 küp × 4). */
@@ -282,7 +283,7 @@ export function cageAim(state: BattleState, actor: Combatant, spell: Spell, fs: 
   if (!start) return null;
   let shape = [start, ...first.filter((h) => !sameHex(h, start))];
   const others = foes.filter((f) => f.id !== target.id && f.pos && f.hp > 0)
-    .sort((a, b) => distance(a.pos as Offset, target.pos as Offset) - distance(b.pos as Offset, target.pos as Offset) || a.id.localeCompare(b.id));
+    .sort((a, b) => distance(a.pos as Offset, target.pos as Offset) - distance(b.pos as Offset, target.pos as Offset) || cmpCode(a.id, b.id));
   for (const f of others) {
     const add = body(f).filter((h) => !shape.some((x) => sameHex(x, h)));
     const next = [...shape, ...add];

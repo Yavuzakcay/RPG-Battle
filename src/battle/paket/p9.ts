@@ -31,6 +31,7 @@ import { spells } from '../../data';
 import type { Ability } from '../../rules/abilities';
 import type { ActiveEffect, BattleEvent, BattleState, Combatant } from '../types';
 import { alive, amount, canPay, costOf, dcOf, flatNum, formul, kosulOk, markId, p10On, p9On, usedKey, usedThisTurn, val, within, type Ilkel, type PaketOzellik } from './core';
+import { cmpCode } from '../../rules/order';
 
 interface Ref { feat: PaketOzellik; p: Ilkel; i: number }
 const refs = (c: Combatant | undefined, pick: (p: Ilkel) => boolean): Ref[] =>
@@ -276,7 +277,7 @@ registerCommandEnd((before, next, events0, cmd, rng) => {
       const t = cur.combatants[t0.id];
       if (!mark || !t || t.hp > 0 || t0.hp <= 0) continue;
       const nextFoe = Object.values(cur.combatants).filter((x) => alive(x) && x.side !== g.side && !x.civilian && x.id !== t.id && within(cur, g, x, ft(r.p, 'menzilFt', g)))
-        .sort((x, y) => (x.pos && y.pos && t.pos ? distance(t.pos, x.pos) - distance(t.pos, y.pos) : 0) || x.id.localeCompare(y.id))[0];
+        .sort((x, y) => (x.pos && y.pos && t.pos ? distance(t.pos, x.pos) - distance(t.pos, y.pos) : 0) || cmpCode(x.id, y.id))[0];
       push([...(t.effects?.some((x) => x.id === mid) ? [{ type: 'effect_ended' as const, targetId: t.id, effectId: mid, name: mark.name, reason: 'used' as const }] : []),
         ...(nextFoe ? [{ type: 'effect_added' as const, targetId: nextFoe.id, effect: { ...mark } }] : [])]);
     }
@@ -290,7 +291,7 @@ registerCommandEnd((before, next, events0, cmd, rng) => {
       if (!g || !spell || spell.level > ft(r.p, 'enCokSeviye', g) || !ready(cur, g, r)) continue;
       const mine = events0.filter((e): e is Extract<BattleEvent, { type: 'effect_added' }> => e.type === 'effect_added' && e.targetId === g.id && e.effect.sourceId === g.id && !e.effect.id.startsWith('pk'));
       const ally = Object.values(cur.combatants).filter((x) => alive(x) && x.side === g.side && x.id !== g.id && !x.summon && within(cur, g, x, ft(r.p, 'menzilFt', g)))
-        .sort((x, y) => x.hp / x.maxHp - y.hp / y.maxHp || x.id.localeCompare(y.id))[0];
+        .sort((x, y) => x.hp / x.maxHp - y.hp / y.maxHp || cmpCode(x.id, y.id))[0];
       if (!mine.length || !ally) continue;
       push([...costEvents(cur, g, r), ...mine.map((e) => ({ type: 'effect_added' as const, targetId: ally.id, effect: { ...e.effect, id: `${e.effect.id}:pk-paylas:${ally.id}` } }))]);
       break;
