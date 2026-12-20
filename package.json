@@ -9,6 +9,7 @@
     "varlik-indeks": "node scripts/varlik-indeks.mjs",
     "dev": "vite",
     "build": "tsc --noEmit && vite build && node scripts/paket-siniri.mjs",
+    "build:apk": "tsc --noEmit && vite build --mode apk --outDir dist-apk && node scripts/paket-siniri.mjs dist-apk && node scripts/apk-haric.mjs dist-apk",
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",

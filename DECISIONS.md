@@ -38,6 +38,36 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
   (önceden de yoktu); dokunulmadı.
 - **Kanıt:** typecheck, 63 ilgili test, build (ana parça 460,44 kB / 500). Ekran `docs/sabah/arka-plan-yenile/menu.webp`.
 
+## APK-SERUVEN-GIZLE: APK yapısında Serüven ve Dünya haritası yok, Serüven'e özgü dosyalar pakete girmez (2026-12-20; kural sürümü 159, SAVE_VERSION 43, oda protokolü aynı)
+
+- **Karar (kullanıcı, 2026-12-20):** APK sürümünde Serüven ve Dünya haritası görünmez, kullanıcı açamaz; web sürümü
+  (dice-hex.pages.dev) olduğu gibi kalır. Dosyalar depodan silinmez, yalnız APK paketine alınmaz.
+- **Bayrak:** `npm run build:apk` = `vite build --mode apk --outDir dist-apk` (`.env.apk`: `VITE_APK=1`); tek okuma `src/app/apk.ts`
+  (`APK_BUILD`, `SERUVEN_AVAILABLE`, `DEV_PAGES_AVAILABLE`). Değer derlemede sabit, kapalı dallar (SeruvenScreen, JourneyScreen,
+  WorldMapViewer; Serüven verisi ve dünya katmanları) pakete girmez. Galeri parçası Dungeondex vitrininde kullanıldığı için pakette
+  kalır, yalnız `#galeri` sayfası ve Ayarlar düğmesi kapalı.
+- **APK'da kapalı:** ana menü Serüven ve Yolculuk kartı (cihaz kaydındaki `seruvenMenu`/`yolculuk` okunmaz), Ayarlar ▸ Geliştirici
+  Serüven/Yolculuk anahtarları ve galeri düğmesi, `#dunya`, `#galeri` (giriş ekranı açılır), Serüven içindeki `#dugum`, Game Master
+  kurulumundaki "Serüven" (sefer zinciri) paneli; bu ekranlara gelinirse giriş ekranına döner. ⚠ GM "Serüven" paneli ve Yolculuk da
+  kapandı (arayüzde "sefer" = Serüven; Yolculuk o zincirin ekranı).
+- **Paketten çıkarılan** (`data/apk-haric.json` `haric`, `scripts/apk-haric.mjs`): `public/maps/dunya` 15,9 MB (dünya karoları; yalnız
+  `src/ui/world/`), `public/kita` 4,6 MB (kıta sayfaları; yalnız SeruvenScreen), `public/yerlesim` (şehir görünümleri; depoda yok,
+  varsa) ve adı hiçbir derlenmiş dosyada geçmeyen `assets/` varlığı (Dünya haritasının `?url` ile içe aktarılan Hapishane katmanı,
+  0,6 MB; Vite içe aktaran modül pakete girmese de yazıyor). Betik derlenmiş JS/CSS/HTML'de çıkarılan yola başvuru kalırsa başarısız.
+  Game Master haritaları (`public/maps/<bölge>/`, sefer haritaları dahil) kalır.
+- **Öneri (uygulanmadı, `oneri`):** gizli haritalar Hapishane ×4 (0,5 MB), Yeraltı Nehri ve Heykel Mağarası görselleri (v1 + v2, 0,4 MB)
+  Game Master seçicisinde ve Dungeondex'te yok, yalnız Serüven/Yolculuk açar; çıkarılabilir, ama `check:harita` onları kayıtlı savaş
+  yoluyla denediği için şimdilik pakette (toplam 1,0 MB). Kullanıcı kararı bekliyor.
+- **Boyut:** `public/` 234,6 MB (dosya baytı; `du` 266 MB) → APK'ya giren 214,0 MB; `dist-apk/` 245,3 → 224,1 MB, zip -9 ≈217 MB.
+  Play temel paket sınırı (200 MB) hâlâ ≈24 MB aşılıyor: ek paket (Play Asset Delivery) ya da küçültme ayrı görev
+  (`APK-ONCESI.md` #3). Ana parça web 460,90 kB, APK 457,94 kB / 500 kB.
+- **Doğrulama:** typecheck, `src/app/apk.test.ts` (web/APK bayrağı, kayıttaki anahtar), menü/ayarlar ve modül başlatma testleri,
+  `npm run build`, `npm run build:apk`, `npm run check:harita -- --apk` 166/166 (v1 92, v2 74), `node scripts/apk-e2e.mjs` (dist-apk
+  önizlemesi: giriş ekranı, Ayarlar, `#dunya`/`#galeri`, Dungeondex, sihirbaz, çevrimiçi oda + katılım, Game Master kurulumu → savaş;
+  404 ve çıkarılan yola istek yok). Tam `npm test` çalıştırılmadı (hafif doğrulama).
+- **Aynı dalda ayrı commit (kullanıcı isteği):** menü arka plan videosu sayfa gizliyken (`visibilitychange`) kaldığı yerde durur,
+  görününce sürer; hareketi azalt ve yükleme hatası davranışı aynı (`MenuBackground.tsx` `menuVideoAction`).
+
 ## GEM-SIRA-DUZELT: taş ejderhanın 7 Normal satırı katı hedefe, tek tur (2026-12-20; kural sürümü 159 ve SAVE_VERSION 43 aynı)
 
 - **Karar (kullanıcı, 2026-12-20):** takas yok, her satır yalnız kendi evresinin katı hedefine (Genç %50–65, Yetişkin %30–50, Kadim
