@@ -2,6 +2,44 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## ODA-8f-1: Kampanya ve cihaz kimliği (2026-12-19; kural sürümü (158), SAVE_VERSION 43, karakter kayıt sürümü 4, ODA_SURUM 2 değişmedi; ODA_PROTOKOL 5 → 6)
+
+- **Bölme (plan izniyle):** ODA-8f iki PR. 8f-1 (bu) yerel kampanya, cihaz kimliği, bilinen oyuncunun onaysız girişi, kopyanın
+  sürmesi, engel; 8f-2 notlar ve oturum özeti (protokol 7). Sonraki dilimlerin numaraları birer daha kayar (8g 8, 8j 9).
+- **Ne:** Game Master odada "📜 Kampanya" katından kampanya başlatır (yalnız bu cihazda, `rpg-battle-kampanya`, `KAMPANYA_SURUM` 1;
+  odada isteğe bağlı `kampanyaId`). Oda kodu her oturumda değişse de oyuncu tanınır: bilinen oyuncu katılım onayı açıkken de onaysız
+  girer, karakterinin odadaki son hâli kendiliğinden gelir (oyuncunun cihazında asıl karaktere yazılır, ODA-6a yolu). Oturum oda
+  çevrimiçi açılınca başlar (sayfa yenilenince aynı oturum sürer), kapanınca biter; biten savaş (harita, sonuç, tur) açık oturuma.
+  Oyuncu listesinde Engelle/Engeli kaldır ve Unut; dışa/içe aktarma (JSON, `dice-and-hex-kampanya`) ve Kampanyayı sil.
+- **Kimlik ⚠ (plandan sapma):** plan "HMAC(sır, nonce)" diyordu; Game Master sırrı bilmeden HMAC'i doğrulayamaz. Yerine Game
+  Master anahtarı kalıbı (§10.2): oyuncu cihazı 128 bit sırrı (`rpg-battle-cihaz`) kimseye göndermez; kampanyaya özel sırrı
+  `HMAC(cihazSırrı, "dice-hex/kampanya/" + kampanyaId)`'nin ilk 128 bitini yalnız o kampanyanın Game Master'ına gönderir; Game Master
+  yalnız SHA-256 özetinin ilk 80 bitini (oyuncu kimliği) saklar. Game Master öbür kampanyalarda oyuncuyu taklit edemez, kayıt (ve
+  ileride 8h bulutu) sızsa sır sızmaz. SHA-256/HMAC saf JS (`src/room/masa/cihaz.ts`): yerel ağ odası http'den açılınca tarayıcı
+  `crypto.subtle` vermez. Kurtarma kodu (32 onaltılık hane) oyuncunun "🔑 Cihaz kimliği" katında; başka cihaza girilince eski kimlik
+  o cihazda değişir. P-256 anahtar çifti gerekmedi.
+- **Protokol 6 ⚠:** aktarıcı adaydan (henüz kabul edilmemiş bağlantı) yalnız `katil` geçirir; ayrı bir kanıt mesajı host'a ulaşmazdı.
+  Bu yüzden tek yeni mesaj host → oyuncu `kampanya_sor { kampanyaId }`; oyuncu aynı `katil`'i `kampanyaId` + `kampanyaSir` ile yeniden
+  yollar (alanlar isteğe bağlı, doğrulanır). Aktarıcı kodu değişmedi; YAYIN-OTO protokol değiştiği için yine önce aktarıcıyı yayınlar.
+- **Devralma:** aynı oyuncu kimliğinin kopuk eski üyeliği (sekme kapandı, oturum anahtarı kayboldu) yeni bağlantıya geçer: kopyalar,
+  rol, karar, özel mesajlar, susturma, açık zar/tepki istemleri, bekleyen savaş sonuçları. Savaşta karakterin sahibi `ownerId`
+  (karakter kimliği), üye kimliği değil; savaş olaylarına dokunulmaz. Eski üye bağlıysa (aynı cihazda iki sekme) devralma yok, iki üye.
+- **Plandan diğer farklar:** oda ayarları kampanyaya kopyalanmaz, odada kalır (tek kaynak); "engelle" (Apple 1.2, §11.12) bu dilimde:
+  engelli `red{onay}` alır, odadaysa susturulur, onay bekleyen engellenince reddedilir; "Oturumu bitir" düğmesi 8f-2'de oturum
+  özetiyle gelir, şimdilik oturum oda kapanınca biter.
+- **Önceki hata (ODA-5'ten kalma):** aktarıcı reddedilen adayın bağlantısını kapatıyordu; oyuncu cihazı bunu kopma sayıp 4 sn sonra
+  yeniden katılıyor, reddedilen istek Game Master'a tekrar düşüyordu. Artık `red` alan istemci kendiliğinden yeniden bağlanmaz
+  (`odaCanli.ts` `reddedildi`; yeni katılımda sıfırlanır). Uçtan uca betik 9 sn bekleyip yeni istek gelmediğini sınar.
+- **Gizlilik:** kampanya ve kimlik yalnız cihazlarda; sunucuda hiçbir şey saklanmaz (aktarıcı yükü açmaz). Kampanya sırrı yalnız
+  oyuncu → Game Master `katil`'inde gider; testte host'tan çıkan hiçbir zarfta yok.
+- **Determinizm:** `src/room/masa/determinizm.test.ts`'e kampanya trafiği: oda kampanyaya bağlı, katılım onayı açık, bilinen ikinci
+  cihaz 12 adımda bir kopup yeni kimlikle döner ve eski üyeliğini devralır. Olaylar, durum ve replay aynı; oyuncu kimliği savaşa girmez.
+- **Doğrulama:** typecheck ve build geçti (ana parça 460,35 kB / 500 kB; `KampanyaPaneli` tembel parça 8,26 kB); ilgili 25 test dosyası,
+  162 test geçti (yeni `src/room/masa/kampanya.test.ts` 12, `src/screens/masa/kampanyaPaneli.test.tsx` 4; SHA-256 FIPS ve HMAC RFC 4231
+  vektörleri). `node scripts/oda8f-e2e.mjs --ekran` geçti (iki oturum, onaysız dönüş, kopya sürmesi, red sonrası yeniden istek yok;
+  `docs/oda-8/kampanya.png`). `check:harita` ve `check:ses`: dokunulmadı (harita, savaş çizimi ve ses değişmedi). Tam `npm test`
+  çalıştırılmadı.
+
 ## ASA-YENIDEN-RENK: beş Wizard asasının yeni çizimi (2026-12-19; kural ve kayıt sürümü aynı, yalnız görünüm)
 
 - **Yeni ikonlar:** Serap, Sığınak, Hattat ve Aldatma Asası `alt-sinif-yadigar/wizard-asalar-yeniden-renk.jpg`'den; Uzay Bükme Asası tek asalık

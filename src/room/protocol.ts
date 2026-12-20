@@ -10,6 +10,8 @@ import { yamaGecerli, type Yama } from './karakter';
 import { ZAR_ETIKET_AZAMI, ZAR_GORUNURLUKLER, ZAR_GUNLUK_AZAMI, ZAR_IFADE_AZAMI, ZAR_REDLER, zarKaydiMi, type ZarGorunurluk, type ZarKaydi, type ZarRedNedeni } from './masa/zar';
 import { SIS_ANAHTAR_AZAMI, dizinListesiMi, sisGorunumuMu, type SisGorunumu } from './masa/sis';
 import { CIZGI_HOST_AZAMI, CIZIM_KOORD_AZAMI, CIZIM_RENK_SAYISI, cizgiGirdisiMi, cizgiMi, isaretMi, silHedefiMi, type Cizgi, type CizgiGirdisi, type CizimSilHedefi, type Isaret } from './masa/cizim';
+import { sirMi } from './masa/cihaz';
+import { kampanyaIdMi } from './masa/kampanya';
 import type { Rol } from './transport';
 
 /**
@@ -17,9 +19,10 @@ import type { Rol } from './transport';
  * `karakter_degistir`/`karakter_degisti`, özel mesaj `ozel_mesaj`/`ozel_yanit`/`ozel_alindi`). 3: Görev ODA-8c (ortak zar
  * günlüğü `zar_at`/`zar_kaydi`/`zar_gecmisi`/`zar_red`). 4: Görev ODA-8d (savaş sisi `sis_durum`/`sis_fark`; yalnız host →
  * oyuncu, yalnız açık altıgenler). 5: Görev ODA-8e (işaret `isaret`/`isaret_goster`, çizim `cizim_ekle`/`cizim_sil`/
- * `cizim_durum`/`cizim_eklendi`/`cizim_silindi`).
+ * `cizim_durum`/`cizim_eklendi`/`cizim_silindi`). 6: Görev ODA-8f (kampanya kimliği: host → oyuncu `kampanya_sor`, oyuncu
+ * `katil`'i `kampanyaId` + `kampanyaSir` ile yeniden yollar; aktarıcı adaydan yalnız `katil` geçirir).
  */
-export const ODA_PROTOKOL = 5;
+export const ODA_PROTOKOL = 6;
 /** Görev ODA-6b: özel mesajın azami uzunluğu (karakter). */
 export const OZEL_MESAJ_AZAMI = 500;
 /** Tek mesajın azami boyutu (JSON karakter sayısı); büyük `anlik` parçalanır. */
@@ -65,7 +68,11 @@ export interface OdaOzeti {
 /** İstemci → host. */
 export type IstemciMesaji =
   /** Görev ODA-4: yeniden girişte `sonSeq` + `donem`: host aynı dönemdeyse yalnız eksik olayları yollar. */
-  | ({ t: 'katil'; istemciId: string; ad: string; anahtar?: string; sonSeq?: number; donem?: number } & SurumBilgisi)
+  /**
+   * Görev ODA-8f: kampanyalı odada `kampanya_sor`'a yanıt olarak aynı `katil` kanıtla yeniden gelir: `kampanyaSir` bu
+   * cihazın o kampanyadaki sırrı (32 onaltılık hane; cihaz kimliği yoksa null). Host yalnız özetini (oyuncu kimliği) saklar.
+   */
+  | ({ t: 'katil'; istemciId: string; ad: string; anahtar?: string; sonSeq?: number; donem?: number; kampanyaId?: string; kampanyaSir?: string | null } & SurumBilgisi)
   | { t: 'karakter_gonder'; kopya: SavedCharacter }
   | { t: 'karakter_geri_al'; karakterId: string }
   /** Görev ODA-6a: oyuncu kendi kopyasını değiştirdi (`tabanRev` sürümünden yama; host birleştirir). */
@@ -95,6 +102,8 @@ export type HostMesaji =
   | { t: 'red'; neden: RedNedeni; ayrinti?: string }
   /** Görev ODA-5 (madde 7): katılım onayı açık; Game Master'ın kararı bekleniyor. */
   | { t: 'onay_bekle' }
+  /** Görev ODA-8f: oda bir kampanyaya bağlı; yeni üye `katil`'i bu kampanyanın kanıtıyla yeniden yollar (onaydan önce). */
+  | { t: 'kampanya_sor'; kampanyaId: string }
   | ({ t: 'oda_durumu' } & OdaOzeti)
   /**
    * Eşitleme tabanı: `durum` yoksa `olaylar` tam günlüktür (seq 0'dan); varsa `durum` ilk `tabanSeq` olayın sonucudur.
@@ -167,7 +176,9 @@ const KARAKTER_REDLER: readonly string[] = ['gecersiz', 'dolu', 'kilitli', 'eski
 /** Tür başına alan denetimi (boyut ayrı). */
 const DENETIM: Record<string, (m: Record<string, unknown>) => boolean> = {
   katil: (m) => str(m.istemciId) && !!m.istemciId && str(m.ad) && opt(m.anahtar, str) && opt(m.sonSeq, int) && opt(m.donem, int)
-    && int(m.protokol) && str(m.uygulama) && num(m.kuralSurumu),
+    && int(m.protokol) && str(m.uygulama) && num(m.kuralSurumu)
+    && opt(m.kampanyaId, kampanyaIdMi) && (m.kampanyaSir === undefined || m.kampanyaSir === null || sirMi(m.kampanyaSir)),
+  kampanya_sor: (m) => kampanyaIdMi(m.kampanyaId),
   karakter_gonder: (m) => obj(m.kopya) && str(m.kopya.id) && obj(m.kopya.sheet),
   karakter_geri_al: (m) => str(m.karakterId),
   karakter_degistir: (m) => str(m.karakterId) && int(m.tabanRev) && (m.tabanRev as number) >= 0 && yamaGecerli(m.yama),
