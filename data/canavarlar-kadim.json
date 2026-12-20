@@ -4089,7 +4089,7 @@
    "type": "dragon",
    "alignment": "Lawful Neutral",
    "conditionImmunities": [],
-   "hpZar": "33d20 + 323",
+   "hpZar": "41d20 + 406",
    "diller": [
     "Draconic"
    ]
@@ -4098,7 +4098,7 @@
    "type": "dragon",
    "alignment": "Chaotic Neutral",
    "conditionImmunities": [],
-   "hpZar": "16d8 + 79",
+   "hpZar": "14d8 + 71",
    "diller": [
     "Draconic"
    ],
@@ -4120,7 +4120,7 @@
    "type": "dragon",
    "alignment": "Chaotic Neutral",
    "conditionImmunities": [],
-   "hpZar": "22d12 + 193",
+   "hpZar": "24d12 + 222",
    "diller": [
     "Draconic"
    ],
@@ -4132,7 +4132,7 @@
    "type": "dragon",
    "alignment": "Chaotic Neutral",
    "conditionImmunities": [],
-   "hpZar": "30d20 + 298",
+   "hpZar": "37d20 + 378",
    "diller": [
     "Draconic"
    ],
@@ -4144,7 +4144,7 @@
    "type": "dragon",
    "alignment": "Lawful Neutral",
    "conditionImmunities": [],
-   "hpZar": "23d8 + 66",
+   "hpZar": "19d8 + 57",
    "diller": [
     "Draconic"
    ],
@@ -4164,7 +4164,7 @@
    "type": "dragon",
    "alignment": "Lawful Neutral",
    "conditionImmunities": [],
-   "hpZar": "22d12 + 159",
+   "hpZar": "21d12 + 149",
    "diller": [
     "Draconic"
    ],
@@ -4174,7 +4174,7 @@
    "type": "dragon",
    "alignment": "Lawful Neutral",
    "conditionImmunities": [],
-   "hpZar": "25d20 + 218",
+   "hpZar": "28d20 + 250",
    "diller": [
     "Draconic"
    ],
@@ -4193,7 +4193,7 @@
    "type": "dragon",
    "alignment": "Chaotic Neutral",
    "conditionImmunities": [],
-   "hpZar": "25d10 + 126",
+   "hpZar": "23d10 + 115",
    "diller": [
     "Draconic"
    ]
@@ -4202,7 +4202,7 @@
    "type": "dragon",
    "alignment": "Chaotic Neutral",
    "conditionImmunities": [],
-   "hpZar": "36d12 + 249",
+   "hpZar": "26d12 + 188",
    "diller": [
     "Draconic"
    ]
@@ -4211,7 +4211,7 @@
    "type": "dragon",
    "alignment": "Chaotic Neutral",
    "conditionImmunities": [],
-   "hpZar": "36d20 + 324",
+   "hpZar": "25d20 + 235",
    "diller": [
     "Draconic"
    ]
@@ -4247,7 +4247,7 @@
    "type": "dragon",
    "alignment": "True Neutral",
    "conditionImmunities": [],
-   "hpZar": "27d20 + 240",
+   "hpZar": "34d20 + 305",
    "diller": [
     "Draconic"
    ]

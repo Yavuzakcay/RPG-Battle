@@ -2,6 +2,95 @@
 
 5. seviye 5 kişilik parti (Bor, Mira, Tavi, Sela, Kael), her senaryo 200 savaş, tohum 1–200, iki taraf da yapay zekâ ile. Komut: `npm run sim -- 200`. Hedef: parti galibiyeti %60–80. Canavar sayıları ve değerleri değiştirilmedi.
 
+## Not: GEM-SIRA-DUZELT (2026-12-20, kural sürümü 159) — taş ejderhanın 7 Normal satırı katı hedefe, tek tur
+
+Ayrıntı DECISIONS.md GEM-SIRA-DUZELT. Kullanıcı çerçevesi: takas yok, her satır yalnız kendi evresinin katı hedefine (Genç %50–65,
+Yetişkin %30–50, Kadim %20–30); en çok 2 aday, tek tur; yalnız `gem-tam3.json` `s158`/`s159` ayar çarpanları (canavar verisi,
+Alphanair'in Gladiator binicisi ve Alphatiny aynı). Ölçüm: 100 tohum, Normal, hazırlıklı kol, `k18-fighter,k18-wizard` (aynı dört üye,
+iki ayrı sıra), `--kural-surumu 159`, değer iki sıranın ortalaması. Parti seviyesi evreye göre: Genç 10, Yetişkin 15, Kadim 20.
+Seçim: katı hedefe giren aday, yoksa hedefe en yakın; ikisi de uzaklaşırsa eski değer.
+
+| Satır | Katı hedef | Önce | A | B | Seçilen | Fighter / Wizard (seçilen) | Kilit |
+|---|---|---|---|---|---|---|---|
+| Alphanair (Genç) | %50–65 | %38 | %45 | **%55** | B | 49 / 61 | z2, bekliyor (eski kayıt) |
+| Deltanite (Yetişkin) | %30–50 | %24 | **%33** | %33 | A (daha küçük değişiklik) | 38 / 28 | kilitli |
+| Omeganite (Yetişkin) | %30–50 | %9 | %25 | **%41** | B | 45 / 36 | kilitli |
+| Sigmanite (Yetişkin) | %30–50 | %6 | **%33** | %81 | A | 38 / 27 | kilitli |
+| Deltazar (Kadim) | %20–30 | %42 | **%19** | %10 | A | 21 / 17 | z3, bekliyor (eski kayıt) |
+| Sigmazar (Kadim) | %20–30 | %2 | **%47** | %80 | A | 49 / 45 | yaklaşık (istisna) |
+| Gammazar (Kadim, Dağ Kayalık) | %20–30 | %6 (50 tohum) | **%19** | %42 | A | 20 / 17 | z1, bekliyor (eski kayıt) |
+
+Adaylar (`s158`; Sigma `s159`): A alphyr can 1,1, hasar 1,1, isabet +2, DC +3 · deltadrake can/hasar 0,85 · omegadrake 0,95 / 0,95 / 0 / 0 ·
+deltawyrm 0,85 / 0,85 / −3 / −3, AC −1 · gammawyrm 0,95 / 0,95 / −1 / −1, AC −1 · sigmadrake 0,85 / 0,85 / −3 / −2, AC −2 · sigmawyrm
+0,85 / 0,85 / −2 / −2, AC −2. B alphyr can 1,1, hasar 0,95, isabet +1, DC +2, AC +2 · deltadrake 0,8 / 0,8 / −1 · omegadrake 0,9 / 0,9 / 0 / −1 ·
+deltawyrm 0,9 / 0,9 / −2 / −2, AC 0 · gammawyrm 0,88 / 0,88 / −2 / −2, AC −2 · sigmadrake 0,78 / 0,78 / −3 / −3, AC −3 · sigmawyrm 0,78 / 0,8 / −3 / −3,
+AC −3. Her kol ±%25 içinde, can sırası korunur (`src/battle/dengeSifir.test.ts`).
+
+**Katı hedefte:** Alphanair, Deltanite, Omeganite, Sigmanite. **Yakın, dışında:** Deltazar ve Gammazar %19 (hedefin 1 puan altı).
+**Hedeften uzak:** Sigmazar %47; satır çok duyarlı (önce %2, A %47, B %80), hedef önceki ayarla A arasında kalıyor, A bir puan daha yakın.
+Gammazar'da daha zayıf aday (B) partiye daha zor değil daha kolay geldi (%42); A ile B arasındaki fark 100 tohumda belirgin.
+
+**Sıra farkı (Fighter / Wizard):** en çok 12 puan (Alphanair B 49 / 61); Sigma satırlarında Sigmanite A 11 puan (38 / 27),
+Sigmazar A 4 puan (49 / 45). Önceki Sigmanite kaydındaki 10 / 1 farkı bu ayarla da sürüyor: Fighter sırası hep yüksek.
+
+**Kilit:** Tur sınırına takılan tohumu olan üç satır (Alphanair z2, Deltazar z3, Gammazar z1) kilide yazılmadı; eski kayıt durur,
+`bekliyor` notunda yeni ölçüm. Aile sırası istisnaları: `alphyr > alphadrake` (Genç eski %38, yeni %55 ≤ Yetişkin %60),
+`deltadrake > deltawyrm` (Kadim eski kayıt %42; yeni %19 ile sıra tutuyor), yeni `omegyr > omegadrake` (Genç %37 bu turun dışında),
+yeni `sigmadrake > sigmawyrm` (%33 ≤ %47); `omegadrake > omegawyrm` kalktı (%41 > %23).
+
+## Not: SIGMA-GORUNMEZ (2026-12-20, kural sürümü 159) — Sigma görünmezliği SRD 5.2.1'e göre, tek ayar turu
+
+Ayrıntı DECISIONS.md SIGMA-GORUNMEZ. Ölçüm: 100 tohum, Normal, `k18-fighter,k18-wizard`, hazırlıklı kol, `--kural-surumu 159`, iki partinin
+ortalaması. Gevşek aralıklar (kullanıcı çerçevesi 2026-12-19): Genç %40–75, Yetişkin %25–60, Kadim %15–40.
+
+**158'deki davranış:** Kristal Görünmezlik (Invisible) açıkken Sigma'nın yeri "açığa çıkmamışsa" `checkReach` saldırıyı reddediyordu;
+yapay zekânın aday komutları ve oyuncunun saldırısı aynı kapıdan geçtiği için ikisinde de hedef seçilemiyordu. Teşhiste (4 tohum,
+k18-fighter) bu kural pratikte devreye girmiyordu: Sigma her kendi turunda saldırdığı ya da nefes/büyü kullandığı için yeri hep açıktı (açılma sonraki kendi turuna dek sürer); parti
+turlarının %80–98'inde saldırıyor, isabet %56. Uç sonuçların (%0 ya da önceki ayar adayında %86) nedeni sayısal: görünmez hedefe
+saldırı dezavantajlı olduğundan isabet olasılığı karesine yakın düşüyor, küçük kol değişiklikleri (AC, can, isabet) sonucu sert oynatıyor.
+
+| Satır | 158 (temel) | 159 (temel) | 159 + s159 (tek ayar turu) | Aralık | Durum |
+|---|---|---|---|---|---|
+| Sigmanair (Genç) | %33 | %33 (Fighter %35 / Wizard %31) | **%66** (%65 / %67) | %40–75 | Kilitlendi |
+| Sigmanite (Yetişkin) | %0 | %0 (%0 / %0) | **%6** (%10 / %1) | %25–60 | Yaklaşık, ayar bekliyor (istisna) |
+| Sigmazar (Kadim) | %0 | %0 (%0 / %0) | **%2** (%2 / %2) | %15–40 | Yaklaşık, ayar bekliyor (istisna) |
+
+s159 kolları: Sigmanair can/hasar 1,15, isabet/DC +2; Sigmanite can/hasar 0,95, isabet −2, DC −1, AC −1; Sigmazar can 1,0, hasar 0,95,
+isabet/DC/AC −1. Tur sınırına takılan tohum yok (z 0). Yavru (%66, 158) = Genç (%66): sıra istisnası. İkinci ayar turu yok.
+
+## Not: GEM-KILIT-158 (2026-12-20, kural sürümü 158) — taş ejderha Normal kilidi, tek ayar turu
+
+Ayrıntı DECISIONS.md GEM-KILIT-158. Kullanıcı çerçevesi (2026-12-19): gem hatları için en çok 2 teşhis + 1 ayar turu, gevşek aralık
+(hedef ±10 puan: Yavru %55–80, Genç %40–75, Yetişkin %25–60, Kadim %15–40), yalnız Normal, aralığa girmeyen satır "yaklaşık, ayar
+bekliyor" işaretiyle kilitlenir. Temel ve aday 50 tohum, kilit 100 tohum (1–50 + 51–100, `bossRun --ilk-tohum`); `k18-fighter,k18-wizard`,
+hazırlıklı kol, `--kural-surumu 158`. Harita: Alphazar `k29-col-kanyon-nehri` (göl senaryosunda parti Gargantuan'a ulaşamıyordu),
+Gammazar `k29-dag-kayalik` (dag-karakol cebinde kıpırdayamıyordu). Kolay ölçülmedi.
+
+| Satır | 158 temel (50) | Aday (50) | Kilit (100) | Aralık | Durum |
+|---|---|---|---|---|---|
+| Alphatiny (Yavru) | %70 | — | %74 (z2) | %55–80 | Bekliyor (tur sınırı); eski kayıt %62 |
+| Deltatiny (Yavru) | %43 | %77 | %76 | %55–80 | Kilitlendi (s158) |
+| Omegatiny (Yavru) | %33 | %65 | %60 | %55–80 | Kilitlendi (s158) |
+| Gammatiny (Yavru) | — | — | %75 | %55–80 | Kilitlendi |
+| Sigmatiny (Yavru) | %74 | — | %66 | %55–80 | Kilitlendi |
+| Alphanair (Genç) | %44 | — | %38 | %40–75 | Yaklaşık, ayar bekliyor |
+| Deltanair (Genç) | %69 | — | %68 | %40–75 | Kilitlendi |
+| Omeganair (Genç) | %41 | — | %37 | %40–75 | Yaklaşık, ayar bekliyor |
+| Gammanair (Genç) | %91 | %65 | %61 | %40–75 | Kilitlendi (s158) |
+| Sigmanair (Genç) | %36 | %86 (geri alındı) | %33 | %40–75 | 159'da yeniden (yukarıda) |
+| Alphanite (Yetişkin) | %64 | %64 (geri alındı) | %60 | %25–60 | Kilitlendi |
+| Deltanite (Yetişkin) | %32 | — | %24 | %25–60 | Yaklaşık, ayar bekliyor |
+| Omeganite (Yetişkin) | %79 | %9 | %9 | %25–60 | Yaklaşık, ayar bekliyor (s158; aday aralığa yaklaştı ama alt kenarı geçti) |
+| Gammanite (Yetişkin) | %27 | — | %26 | %25–60 | Kilitlendi |
+| Sigmanite (Yetişkin) | %0 | %87 (geri alındı) | %0 | %25–60 | 159'da yeniden (yukarıda) |
+| Alphazar (Kadim, Kanyon Nehri) | %90 | %28 | %26 | %15–40 | Kilitlendi (s158) |
+| Deltazar (Kadim) | %37 | — | %42 | %15–40 | Yaklaşık, ayar bekliyor |
+| Omegazar (Kadim) | %79 | %23 (z1) | — | %15–40 | Bekliyor (tur sınırı); s158 tutuldu, eski kayıt %23 |
+| Gammazar (Kadim, Dağ Kayalık) | %71 | %6 (z2) | — | %15–40 | Bekliyor (tur sınırı); s158 tutuldu, eski kayıt %23 |
+| Sigmazar (Kadim) | %0 | %86 (geri alındı) | %0 | %15–40 | 159'da yeniden (yukarıda) |
+
+Sıra istisnası (yaklaşık satırlar yüzünden): Alphanair ≤ Alphanite, Deltanite ≤ Deltazar, Omeganite ≤ Omegazar.
+
 ## Not: GOVDE-158 (2026-12-19, kural sürümü 158) — çok altıgen gövdede alan çıkışı, yüzücü sığması ve iki YZ düzeltmesi, ayar yapılmadı
 
 Ayrıntı DECISIONS.md GOVDE-158. Ayar yapılmadı; gem satırlarının 158 ölçümü ve ayarı ayrı (kilit) PR'da.
