@@ -1,4 +1,4 @@
-// Görev KESIM-VE-EKLEME: yeni yaratıklar (assets-ham/boss/), Kara Malek'in yedi rengi ve 26 füzyon hayvanı (assets-ham/fuzyon/) kesimi.
+// Görev KESIM-VE-EKLEME: yeni yaratıklar (assets-ham/boss/), Kara Malek'in yedi rengi ve füzyon hayvanları (assets-ham/fuzyon/; KESIM-VE-EKLEME 26 + FUZYON-50 20) kesimi.
 //   node scripts/yeni-canavar-gorsel.mjs [--grup yaratik|karaMalek|fuzyon|giris] [--kimlik a,b] [--kuru]
 // Çıktı: public/boss/<görsel kimliği>.webp (uzun kenar 512, sıkı kırpım; hem Dungeondex vitrini hem savaş jetonu, ölçek boyut
 // sınıfından: data/token-sizes.json), public/boss-giris/<kimlik>.webp (boss giriş kartı; kesilmez), data/yeni-canavar-gorsel.json,
@@ -134,6 +134,32 @@ const FUZYON = [
   { id: 'trunk-penguin', dosya: 'fuzyon-kolaj-3', kutu: [1015, 780, 1815, 1565] },
   { id: 'hornback-ape', dosya: 'fuzyon-kolaj-3', kutu: [1835, 10, 2570, 720] },
   { id: 'dusk-panther', dosya: 'fuzyon-kolaj-3', kutu: [1835, 740, 2570, 1565] },
+  // Görev FUZYON-50: 20 yeni füzyon. Kolajlar tek macenta zemin; komşu figürün kutuya taşan ucu (bacak, boynuz, kuyruk) ayrı
+  // bileşen kalır ve atılır (`enBuyuk`). Sola bakanlar aynalanır. Tek dosyalarda kutu bütün görsel.
+  { id: 'ant-zebra', dosya: 'fuzyon-kolaj-4e', kutu: [10, 50, 850, 760], ayna: true, parca: 'enBuyuk', oran: 0.02 },
+  { id: 'web-tiger', dosya: 'fuzyon-kolaj-4e', kutu: [812, 100, 1715, 700], ayna: true, parca: 'enBuyuk', oran: 0.02 },
+  { id: 'platypus-croc', dosya: 'fuzyon-kolaj-4e', kutu: [1705, 90, 2565, 700], ayna: true, parca: 'enBuyuk', oran: 0.02 },
+  { id: 'whale-cow', dosya: 'fuzyon-kolaj-4e', kutu: [220, 760, 1270, 1430], parca: 'enBuyuk', oran: 0.02 },
+  { id: 'tentacle-cat', dosya: 'fuzyon-kolaj-4e', kutu: [1365, 725, 2345, 1425], parca: 'enBuyuk', oran: 0.02 },
+  // İnce beyaz çizik (flamingonun sağında, zemine çizilmiş) yaratığa değmez: en büyük bileşen kalır.
+  { id: 'flamingo-giraffe', dosya: 'fuzyon-kolaj-karisik-1', kutu: [0, 20, 630, 820], parca: 'enBuyuk', oran: 0.02 },
+  { id: 'angora-budgie', dosya: 'fuzyon-kolaj-karisik-1', kutu: [670, 10, 1210, 600], parca: 'enBuyuk', oran: 0.02 },
+  { id: 'armor-ostrich', dosya: 'fuzyon-kolaj-karisik-1', kutu: [1290, 0, 1900, 650], ayna: true, parca: 'enBuyuk', oran: 0.02 },
+  // Mors Yak'ın boynuzu müren kutusunun sol altına, mürenin kuyruğu Mors Yak kutusunun sağ üstüne girer: o parçalar zemin rengine boyanır.
+  { id: 'parrot-moray', dosya: 'fuzyon-kolaj-karisik-1', kutu: [1940, 30, 2545, 775], ayna: true, parca: 'enBuyuk', oran: 0.02, boya: { renk: '#fe0bfd', kutular: [[1940, 630, 2025, 775]] } },
+  // Alt soldaki düz komodo kullanılmaz (FUZYON-50; Komodo Semender tek dosyadan).
+  { id: 'walrus-yak', dosya: 'fuzyon-kolaj-karisik-1', kutu: [1580, 630, 2275, 1185], ayna: true, parca: 'enBuyuk', oran: 0.02, boya: { renk: '#fe0bfd', kutular: [[1990, 630, 2275, 775]] } },
+  { id: 'toucan-tapir', dosya: 'fuzyon-kolaj-karisik-2', kutu: [60, 40, 920, 670], parca: 'enBuyuk', oran: 0.02 },
+  { id: 'capy-snapper', dosya: 'fuzyon-kolaj-karisik-2', kutu: [990, 70, 1830, 680], ayna: true, parca: 'enBuyuk', oran: 0.02 },
+  { id: 'olm-moray', dosya: 'fuzyon-kolaj-karisik-2', kutu: [1850, 120, 2545, 750], ayna: true, parca: 'enBuyuk', oran: 0.02 },
+  { id: 'cheetah-secretary', dosya: 'fuzyon-kolaj-karisik-2', kutu: [290, 680, 1340, 1305], parca: 'enBuyuk', oran: 0.02 },
+  { id: 'mole-cuttle', dosya: 'fuzyon-kolaj-karisik-2', kutu: [1390, 770, 2545, 1305], ayna: true, parca: 'enBuyuk', oran: 0.02 },
+  { id: 'eagle-horse', dosya: 'fuzyon-kartal-at', kutu: [0, 0, 1021, 799] },
+  { id: 'kanga-chimp', dosya: 'fuzyon-kanguru-sempanze', kutu: [0, 0, 1728, 2304] },
+  { id: 'wolf-sheep', dosya: 'fuzyon-koyun-kurt', kutu: [0, 0, 1472, 1433], ayna: true },
+  // v2 (ateşsiz) kullanılır; ateşli .png kullanılmaz.
+  { id: 'komodo-salamander', dosya: 'fuzyon-komodo-semender-v2', kutu: [0, 0, 2304, 1728], ayna: true },
+  { id: 'giant-mosquito', dosya: 'dev-sivrisinek', kutu: [0, 0, 2304, 1728], ayna: true },
 ];
 
 
@@ -335,7 +361,12 @@ if (!GRUP || GRUP === 'fuzyon') {
     let r;
     if (f.kutu) {
       const [x0, y0, x1, y1] = f.kutu;
-      const buf = await sharp(src).extract({ left: x0, top: y0, width: x1 - x0, height: y1 - y0 }).png().toBuffer();
+      let buf = await sharp(src).extract({ left: x0, top: y0, width: x1 - x0, height: y1 - y0 }).png().toBuffer();
+      // FUZYON-50 `boya`: kutuya giren komşu figür parçası (kaynak px dikdörtgenleri) zemin rengine boyanır; köşe zemini doğru ölçülsün.
+      if (f.boya) {
+        const svg = f.boya.kutular.map(([a, b, c, d]) => `<rect x="${a - x0}" y="${b - y0}" width="${c - a}" height="${d - b}" fill="${f.boya.renk}"/>`).join('');
+        buf = await sharp(buf).composite([{ input: Buffer.from(`<svg width="${x1 - x0}" height="${y1 - y0}">${svg}</svg>`) }]).png().toBuffer();
+      }
       r = await kes(buf, f);
     } else {
       // 2×2 sayfa: bütün sayfa bir kez ayrılır; figür bağlı bileşenle (en büyük bileşenler, ızgaradaki yerine göre).
@@ -363,7 +394,7 @@ if (!GRUP || GRUP === 'fuzyon') {
 if (!DRY) {
   const sirali = (o, list) => Object.fromEntries([...list.filter((id) => o[id]), ...Object.keys(o).filter((id) => !list.includes(id))].map((id) => [id, o[id]]));
   fs.writeFileSync(JSON_YOL, `${JSON.stringify({
-    _not: 'Görev KESIM-VE-EKLEME: yeni yaratıkların, Kara Malek\'in ve füzyon hayvanlarının görselleri; node scripts/yeni-canavar-gorsel.mjs üretir (kaynak depo dışı assets-ham/boss/, assets-ham/fuzyon/), elle düzenlenmez. `dosya` public/ altındaki yol (Dungeondex vitrini ve savaş jetonu; jeton ölçeği boyut sınıfından). `yaratik`: kayıt kimliği → ilk görünüm (savaşta kullanılan); `jeton` farklı harita jetonu (Gonca-i Bükrek: yalnız kumdan fırlamış baş), `gorunum` iki görünümlü kayıtta görünüm adı. `ikinci`: ikinci görünümler (yalnız Dungeondex; `kayit` bağlı kayıt; görünüm değişimi 2. görevde). `npc`: Kaşgarlı Mamut (stat yok, bağlanmaz). `giris`: boss giriş kartı görseli (kesilmez). `karaMalek`: yedi renk, aynı siluet (`maske: ortak` = kara-malek.jpg\'nin maskesi, `uyum` maskenin dosyaya uyumu %); bağlanmaz (3. görev). `fuzyon`: 26 füzyon hayvanı (`hucre` 2×2 sayfadaki yer, `kutu` kolajdaki panel kutusu kaynak px; Ayı Köpek beyaz). `ayna`: kaynak sola bakıyordu, yatay aynalandı. Kontrol: harita/belgeler/yeni-canavar-kontrol/.',
+    _not: 'Görev KESIM-VE-EKLEME: yeni yaratıkların, Kara Malek\'in ve füzyon hayvanlarının görselleri; node scripts/yeni-canavar-gorsel.mjs üretir (kaynak depo dışı assets-ham/boss/, assets-ham/fuzyon/), elle düzenlenmez. `dosya` public/ altındaki yol (Dungeondex vitrini ve savaş jetonu; jeton ölçeği boyut sınıfından). `yaratik`: kayıt kimliği → ilk görünüm (savaşta kullanılan); `jeton` farklı harita jetonu (Gonca-i Bükrek: yalnız kumdan fırlamış baş), `gorunum` iki görünümlü kayıtta görünüm adı. `ikinci`: ikinci görünümler (yalnız Dungeondex; `kayit` bağlı kayıt; görünüm değişimi 2. görevde). `npc`: Kaşgarlı Mamut (stat yok, bağlanmaz). `giris`: boss giriş kartı görseli (kesilmez). `karaMalek`: yedi renk, aynı siluet (`maske: ortak` = kara-malek.jpg\'nin maskesi, `uyum` maskenin dosyaya uyumu %); bağlanmaz (3. görev). `fuzyon`: füzyon hayvanları (KESIM-VE-EKLEME 26 + FUZYON-50 20; `hucre` 2×2 sayfadaki yer, `kutu` kolajdaki panel kutusu kaynak px; `boya` kesimden önce komşu figüre değen köşelerin zemin rengine boyanması; Ayı Köpek beyaz). `ayna`: kaynak sola bakıyordu, yatay aynalandı. Kontrol: harita/belgeler/yeni-canavar-kontrol/.',
     yaratik: sirali(veri.yaratik, YARATIK.filter((y) => !y.ikinci && !y.npc && y.rol !== 'jeton').map((y) => y.id)),
     ikinci: sirali(veri.ikinci, YARATIK.filter((y) => y.ikinci && !y.npc).map((y) => y.id)),
     npc: sirali(veri.npc, YARATIK.filter((y) => y.npc).map((y) => y.id)),

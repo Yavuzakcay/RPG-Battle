@@ -12,6 +12,9 @@
  *   ortalama yeteneklerle yeniden; zarlar aynı. Sabit hasarlı (zarsız) saldırı sabit kalır.
  * - Ebeveynlerden birinde Multiattack varsa füzyonda da var (iki saldırıdan birer); yoksa tur başına bir saldırı.
  * - Boyut büyük olan; tür Beast. CR etiketi ebeveyn CR ortalamasına en yakın basamak (eşitlikte büyük olan); ayrıca CR tahmincisi.
+ * - Görev FUZYON-50 (yalnız yeni 20 kayıt; ilk 26 aynı): `boyut: 'ortalama'` boyut basamaklarının ortalaması (buçuk yukarı), ya da
+ *   sabit boyut (Dev Sivrisinek: Huge). `yalnizStat` ebeveyn yalnız sayıları verir (yetenek, AC, can, hız, duyu, CR): özellik,
+ *   saldırı ve Multiattack gelmez (Dev Sivrisinek'in fil boyu vekili; saldırısı yalnız Stirge'nin kan emmesi).
  */
 import type { CreatureSize, Monster, MonsterAttack } from '../data/types';
 import type { Ability } from './abilities';
@@ -33,7 +36,12 @@ export interface FuzyonEbeveyn {
   ad: string;
   /** Uçamayan vekil (kivi): uçma hızı ve uçuşa bağlı özellik alınmaz. */
   ucmaYok?: boolean;
+  /** FUZYON-50: yalnız sayılar (yetenek, AC, can, hız, duyu, CR); özellik, saldırı ve Multiattack bu ebeveynden gelmez. */
+  yalnizStat?: boolean;
 }
+
+/** FUZYON-50: boyut kuralı. Yoksa büyük olan (ilk 26 füzyon); `ortalama` basamak ortalaması buçuk yukarı; harf sabit boyut. */
+export type FuzyonBoyut = 'ortalama' | CreatureSize;
 
 export interface FuzyonSecim {
   /** Seçilen özellik (ebeveyn kimliğiyle; açıklaması ebeveynin aynı anahtarından). */
@@ -126,10 +134,13 @@ export function saldiriYetenegi(m: Monster, a: MonsterAttack): 'str' | 'dex' {
 
 const BUYUK = (a: CreatureSize | undefined, b: CreatureSize | undefined): CreatureSize =>
   (SIZES[Math.max(SIZES.indexOf(a ?? 'M'), SIZES.indexOf(b ?? 'M'))] as CreatureSize);
+/** FUZYON-50: boyut basamaklarının ortalaması, buçuk yukarı (Tiny + Large → Medium). */
+export const ortBoyut = (a: CreatureSize | undefined, b: CreatureSize | undefined): CreatureSize =>
+  (SIZES[ortYukari(SIZES.indexOf(a ?? 'M'), SIZES.indexOf(b ?? 'M'))] as CreatureSize);
 const tip = (t: string) => t[0]!.toUpperCase() + t.slice(1);
 
 /** İki ebeveynden füzyon kaydı. `id`/`name` füzyonun; `avatar` jeton görseli. */
-export function fuzyonUret(f: { id: string; name: string; avatar?: string }, A: FuzyonEbeveyn, B: FuzyonEbeveyn): FuzyonSonuc {
+export function fuzyonUret(f: { id: string; name: string; avatar?: string; boyut?: FuzyonBoyut }, A: FuzyonEbeveyn, B: FuzyonEbeveyn): FuzyonSonuc {
   const abilities = Object.fromEntries(ABILITIES.map((k) => [k, ortYukari(A.m.abilities[k], B.m.abilities[k])])) as Record<Ability, number>;
   const crEtiket = crEtiketi(A.m.cr, B.m.cr);
   const pb = profOfCr(crEtiket);
@@ -153,14 +164,15 @@ export function fuzyonUret(f: { id: string; name: string; avatar?: string }, A: 
   // Özellikler.
   const ozellikler: FuzyonSecim['ozellikler'] = [];
   for (const e of [A, B]) {
+    if (e.yalnizStat) continue;
     const o = ilkOzellik(e.m);
     if (!o || (e.ucmaYok && o === 'Flyby')) continue;
     if (!ozellikler.some((x) => x.ad === o)) ozellikler.push({ ebeveyn: e.m.id, ad: o });
   }
 
   // Saldırılar.
-  const multi = !!(A.m.multiattack || B.m.multiattack);
-  const secilen = [A, B].map((e) => ({ e, a: enIyiSaldiri(e) })).filter((x): x is { e: FuzyonEbeveyn; a: MonsterAttack } => !!x.a);
+  const multi = !!((!A.yalnizStat && A.m.multiattack) || (!B.yalnizStat && B.m.multiattack));
+  const secilen = [A, B].filter((e) => !e.yalnizStat).map((e) => ({ e, a: enIyiSaldiri(e) })).filter((x): x is { e: FuzyonEbeveyn; a: MonsterAttack } => !!x.a);
   const ayni = secilen.length === 2 && secilen[0]!.a.name === secilen[1]!.a.name;
   const saldirilar: FuzyonSecim['saldirilar'] = [];
   const riders: Record<string, unknown> = {};
@@ -191,7 +203,8 @@ export function fuzyonUret(f: { id: string; name: string; avatar?: string }, A: 
     ...ozellikler.filter((o) => o.ad !== 'Pack Tactics').map((o) => `Trait: ${o.ad}`),
   ];
   const rec: Monster = {
-    id: f.id, name: f.name, size: BUYUK(A.m.size, B.m.size),
+    id: f.id, name: f.name,
+    size: !f.boyut ? BUYUK(A.m.size, B.m.size) : f.boyut === 'ortalama' ? ortBoyut(A.m.size, B.m.size) : f.boyut,
     ac: ortYukari(A.m.ac, B.m.ac), hp: ortYukari(A.m.hp, B.m.hp), speed: yurume,
     ...(hiz.fly ? { fly: hiz.fly } : {}), ...(hiz.swim ? { swim: hiz.swim } : {}),
     ...(f.avatar ? { avatar: f.avatar } : {}),

@@ -185,7 +185,9 @@ describe('KESIM-VE-EKLEME: yeni yaratık kayıtları', () => {
     }
     for (const m of F.canavarlar) {
       expect(F.anlati[m.id]?.tr && F.anlati[m.id]?.en, m.id).toBeTruthy();
-      expect(cumle(F.anlati[m.id]!.tr), m.id).toBe(1);
+      // FUZYON-50: yeni 20 kaydın tek cümlesine Kara Malek köken cümlesi eklenir (FUZYON-EK-4 ile aynı not).
+      const ekNot = F.anlati[m.id]!.tr.endsWith("Kara Malek'in deneylerinden.");
+      expect(cumle(F.anlati[m.id]!.tr), m.id).toBe(ekNot ? 2 : 1);
       expect(dex.find((x) => x.id === m.id)!.desc?.en, m.id).toBe(F.anlati[m.id]!.en);
     }
     expect(F.anlati.bearhound!.tr).toContain('beyaz');
