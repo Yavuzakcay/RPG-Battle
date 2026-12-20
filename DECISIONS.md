@@ -2,6 +2,20 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## MAGAZA-HAZIRLIK: mağaza hazırlık belgesi (2026-12-20; yalnız belge; kod, kural sürümü 159, SAVE_VERSION 43 aynı)
+
+- **Ne:** `harita/belgeler/MAGAZA-HAZIRLIK.md`: Google Play, App Store, Steam için ücretler, kontrol listeleri, gizlilik politikası
+  içeriği (bugünkü koda göre), çalınmaya karşı önlemler, `APK-ONCESI.md`'ye ek uygulama işleri (M1–M14) ve kullanıcı kararları (K1–K12).
+- **Önerilen sıra:** önce Google Play (25 USD tek seferlik; yeni kişisel hesapta 12 test kullanıcısı × kesintisiz 14 gün kapalı test,
+  ilk AAB'yle hemen başlatılmalı), sonra Steam (100 USD, güncel sayfada 30 gün bekleme) ve App Store (99 USD/yıl, Xcode 26, 4.2 riski).
+- **Doğrulama:** `developer.apple.com` ve `developer.android.com` doğrudan okundu; `support.google.com`, `partner.steamgames.com`,
+  `docs.github.com`, `developers.cloudflare.com`, EUIPO, TÜRKPATENT bu oturumun ağından açılmadı, yalnız alan adıyla sınırlı arama
+  özetinden; belgede her satırda [okundu]/[arama]/doğrulanamadı işareti var.
+- **Bulunan risk:** depo özel yapılırsa GitHub Free'de `yayin` ortamının sırları yok sayılır (yayın akışı durur) ve Actions ayda
+  2.000 dakikaya iner (bugünkü hızla ≈1.800 dk/ay). Önce sırları depo sırlarına taşıyan ayrı görev gerekir (K3).
+- **Açık kalan:** Steam gelir payı, Apple TL fiyatı, TÜRKPATENT kesin tarifesi (kaynaklar çelişkili), Steam'in Electron/overlay
+  belgesi, Play mağaza görseli ölçüleri doğrulanamadı.
+
 ## ARKA-PLAN-YENILE: menü arka planlarının dört sahnesi yeni (2026-12-20; yalnız görünüm; mekanik, kural sürümü ve kayıt sürümü değişmedi)
 
 - **Ne (kullanıcı kararı):** `public/acilis/` içindeki 12 dosya aynı adlarla değişti; seçim kuralı (yön × tema) ve `MenuBackground.tsx` aynı.
