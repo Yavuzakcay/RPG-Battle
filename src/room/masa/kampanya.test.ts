@@ -27,7 +27,7 @@ const KID = 'a'.repeat(32);
 const T = '2026-12-19T10:00:00.000Z';
 
 describe('ODA-8f: cihaz kimliği (saf)', () => {
-  it('protokol 6', () => expect(ODA_PROTOKOL).toBe(6));
+  it('protokol 6+', () => expect(ODA_PROTOKOL).toBeGreaterThanOrEqual(6));
 
   it('SHA-256, HMAC-SHA256 ve base32 test vektörleri', () => {
     expect(hex(sha256(utf8('abc')))).toBe('ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad');

@@ -34,7 +34,8 @@ import { hostKampanyasi, oyuncuGordu, yeniKampanya } from './kampanya';
  * 8d: Game Master'ın sisi (`sis_durum`, `sis_fark`): aç, fırçayla aç/kapat, her yeri aç/kapat. 8e: oyuncu ve Game
  * Master işaret koyar ve çizer (`isaret`, `cizim_ekle`, `cizim_sil`; `tur` ve `savas` ömürlü), ara ara siler. 8f: oda bir
  * kampanyaya bağlı, katılım onayı açık; bilinen ikinci cihaz ara ara kopup yeni kimlikle döner (`kampanya_sor`, kanıtlı
- * `katil`, eski üyeliği devralır).
+ * `katil`, eski üyeliği devralır). 8f-2: oyuncu ve Game Master not yazar/düzenler/siler (`not_yaz`, `not_sil`,
+ * `not_degisti`, `not_silindi`, `not_red`; `gm` notu dahil), oyuncu eski sürümden düzenler (reddedilir).
  */
 function masaTrafigi(kopyalar: readonly SavedCharacter[], oda?: Oda8c): (s: Session) => void {
   let yenile = 0;
@@ -70,6 +71,15 @@ function masaTrafigi(kopyalar: readonly SavedCharacter[], oda?: Oda8c): (s: Sess
         void oda.b.baglan();
         oda.b.katilGonder();
       }
+      // 8f-2: notlar (oyuncunun kovası dakikada 10: üç adımda bir yazar; saat adım başına birkaç saniye ilerler).
+      if (yenile % 3 === 0) oda.a.notYaz({ baslik: `Tur ${yenile}`, metin: `Masa notu ${yenile}`, gorunurluk: 'herkes' });
+      const herkes = oda.host.notListesi().filter((n) => n.gorunurluk === 'herkes');
+      const sonA = herkes.filter((n) => n.yazar.oyuncuId === oda.oyuncuA).at(-1);
+      if (sonA && yenile % 5 === 0) oda.a.notYaz({ id: sonA.id, baslik: sonA.baslik, metin: `${sonA.metin}+`, gorunurluk: 'herkes' }, yenile % 10 === 0 ? sonA.rev - 1 || 1 : sonA.rev);
+      const gizli = yenile % 2 === 1;
+      if (!('hata' in oda.host.notYaz({ baslik: 'GM', metin: `${gizli ? 'Sır' : 'Açık'} ${yenile}`, gorunurluk: gizli ? 'gm' : 'herkes' }))) oda.notlar++;
+      if (yenile % 7 === 0 && herkes[0]) oda.host.notSil(herkes[0].id);
+      if (oda.host.notListesi().length > 150) for (const n of oda.host.notListesi().slice(0, 50)) oda.host.notSil(n.id);
       oda.hub.bosalt();
     }
   };
@@ -93,7 +103,7 @@ async function oda8c() {
   const yeniB = (n: number) => new OdaIstemci({ transport: hub.baglanti(), kod: '818181', istemciId: `B${n}`, ad: 'Bora', surum, kampanyaKaniti: (id) => kampanyaSirri(sirB, id) });
   const b = yeniB(0);
   await b.baglan(); hub.bosalt();
-  return { hub, host, a, b, yeniB, devralma: 0, oyuncuB: oyuncuKimligi(kampanyaSirri(sirB, kid)), cizildi: 0 };
+  return { hub, host, a, b, yeniB, devralma: 0, oyuncuA: oyuncuKimligi(kampanyaSirri(sirA, kid)), oyuncuB: oyuncuKimligi(kampanyaSirri(sirB, kid)), cizildi: 0, notlar: 0 };
 }
 
 describe('ODA-8: masa araçları savaşa dokunmaz', () => {
@@ -125,6 +135,13 @@ describe('ODA-8: masa araçları savaşa dokunmaz', () => {
     expect([...oda.host.uyeler.values()].filter((u) => u.oyuncuId === oda.oyuncuB).map((u) => u.istemciId)).toEqual([oda.b.istemciId]);
     expect(oda.b.durum && ozet(oda.b.durum)).toBe(ozet(kapali.state));
     expect(JSON.stringify(acik.events)).not.toContain(oda.oyuncuB);
+    // 8f-2: not trafiği aktı; oyuncunun notları host'un herkese açık notlarıyla aynı, gizli not oyuncuya ve savaşa girmedi.
+    expect(oda.notlar).toBeGreaterThan(30);
+    expect(oda.a.notlar?.map((n) => `${n.id}@${n.rev}`)).toEqual(oda.host.notListesi().filter((n) => n.gorunurluk === 'herkes').map((n) => `${n.id}@${n.rev}`));
+    expect(oda.a.notlar?.some((n) => n.yazar.oyuncuId === oda.oyuncuA)).toBe(true);
+    expect(JSON.stringify(oda.a.notlar)).not.toContain('Sır');
+    expect(oda.host.notListesi().some((n) => n.gorunurluk === 'gm')).toBe(true);
+    expect(JSON.stringify(acik.events)).not.toContain('Masa notu');
   });
 
   it('8b: hazır karşılaşma savaşa elle seçilen listeyle aynı girer', () => {

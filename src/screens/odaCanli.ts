@@ -40,8 +40,9 @@ import { HP_VIS, setViewerHpVis, type HpVis } from '../oda/active';
 import { BaglantiHatasi, dinleyiciler, type RoomTransport, type TransportTuru } from '../room/transport';
 import odaSunucuVeri from '../../data/oda-sunucu.json';
 import { cihazSirri, kampanyaGuncelle, kampanyaOku } from '../oda/kampanyaStore';
-import { kampanyaSirri } from '../room/masa/cihaz';
-import { hostKampanyasi, oturumBaslat, oturumBitir, oyuncuGordu, oyuncuKopyalari, type Kampanya } from '../room/masa/kampanya';
+import { kampanyaSirri, oyuncuKimligi } from '../room/masa/cihaz';
+import { acikOturum, hostKampanyasi, kampanyaNotlari, oturumBaslat, oturumBitir, oturumOzetiBagla, oyuncuGordu, oyuncuKopyalari, type Kampanya } from '../room/masa/kampanya';
+import { notYaz, type NotGirdisi, type NotRedNedeni } from '../room/masa/notlar';
 import { newId } from '../app/storage';
 
 const agAdresi = (): string | null =>
@@ -218,6 +219,8 @@ export async function cevrimiciAc(o: Oda, onceki?: readonly KayitliUye[]): Promi
           if (e.tur === 'karakter_degisti' && !lobiAcik && aktif?.host === host) kopyaKaydet(aktif.odaId, e.kopya, e.rev);
           // Görev ODA-8f: kampanya kaydı (görülen oyuncular, son kopyalar).
           if (aktif?.host === host && (e.tur === 'kampanya_oyuncu' || e.tur === 'karakter_geldi' || e.tur === 'karakter_gitti' || e.tur === 'karakter_degisti')) kampanyaEsitle(host, e);
+          // Görev ODA-8f-2: notlar kampanya kaydına (host oturum boyunca yetkili).
+          if (aktif?.host === host && e.tur === 'not' && host.kampanyaId) kampanyaGuncelle(host.kampanyaId, (k) => kampanyaNotlari(k, e.notlar, new Date().toISOString()));
           hostOlaylari.yay(e);
         },
       });
@@ -317,6 +320,63 @@ export function hostKampanyaYenile(odaId: string, k: Kampanya | null): void {
   if (!h) return;
   h.kampanyaAyarla(k ? hostKampanyasi(k) : null);
   if (k) kampanyaGuncelle(k.id, (x) => oturumBaslat(x, newId(), h.kod, new Date().toISOString()));
+}
+
+/**
+ * Görev ODA-8f-2: Game Master'ın notu: odada açık host varsa onun üstünden (oyunculara gider, `not` olayıyla kampanyaya
+ * yazılır), yoksa doğrudan kampanya kaydına. Silmek için `sil`.
+ */
+export function gmNotYaz(kampanyaId: string, odaId: string, girdi: NotGirdisi): NotRedNedeni | { id: string } {
+  const h = aktifHost(odaId);
+  if (h && h.kampanyaId === kampanyaId) { const r = h.notYaz(girdi); return 'hata' in r ? r.hata : { id: r.id }; }
+  let sonuc: NotRedNedeni | { id: string } = 'yok';
+  kampanyaGuncelle(kampanyaId, (k) => {
+    const simdi = new Date().toISOString();
+    const r = notYaz(k.notlar, girdi, { oyuncuId: null, ad: k.gm.ad, gm: true }, simdi, `n${Date.now().toString(36)}-${istemciIdUret(guvenliRng()).toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 8)}`);
+    if ('hata' in r) { sonuc = r.hata; return k; }
+    sonuc = { id: r.not.id };
+    return kampanyaNotlari(k, r.notlar, simdi);
+  });
+  return sonuc;
+}
+
+export function gmNotSil(kampanyaId: string, odaId: string, id: string): NotRedNedeni | null {
+  const h = aktifHost(odaId);
+  if (h && h.kampanyaId === kampanyaId) return h.notSil(id);
+  const k = kampanyaOku(kampanyaId);
+  if (!k?.notlar.some((n) => n.id === id)) return 'yok';
+  kampanyaGuncelle(kampanyaId, (x) => kampanyaNotlari(x, x.notlar.filter((n) => n.id !== id), new Date().toISOString()));
+  return null;
+}
+
+/**
+ * Görev ODA-8f-2: "Oturumu bitir": özet verilirse önce `herkes` notu olarak yayınlanır (oturuma bağlanır), sonra açık
+ * oturum kapanır. Oda açık kalırsa yeni oturum `yeniOturum` ile başlar.
+ */
+export function oturumuBitir(odaId: string, kampanyaId: string, ozet: { baslik: string; metin: string } | null): Kampanya | null {
+  const k = kampanyaOku(kampanyaId);
+  const acik = k && acikOturum(k);
+  if (!k || !acik) return k;
+  let notId: string | null = null;
+  if (ozet) {
+    const r = gmNotYaz(kampanyaId, odaId, { baslik: ozet.baslik, metin: ozet.metin, gorunurluk: 'herkes', oturumId: acik.id });
+    if (typeof r === 'object') notId = r.id;
+  }
+  const h = aktifHost(odaId);
+  if (h?.kampanyaId === kampanyaId) for (const u of h.uyeler.values()) if (u.oyuncuId) kampanyaGuncelle(kampanyaId, (x) => oyuncuKopyalari(x, u.oyuncuId as string, [...u.kopyalar.values()], new Date().toISOString()));
+  return kampanyaGuncelle(kampanyaId, (x) => { const simdi = new Date().toISOString(); return oturumBitir(notId ? oturumOzetiBagla(x, notId, simdi) : x, simdi); });
+}
+
+/** Görev ODA-8f-2: oda açıkken yeni oturum (odadaki kampanya oyuncuları katılanlara yazılır). */
+export function yeniOturum(odaId: string, kampanyaId: string): Kampanya | null {
+  const h = aktifHost(odaId);
+  if (!h || h.kampanyaId !== kampanyaId) return null;
+  return kampanyaGuncelle(kampanyaId, (k) => {
+    const simdi = new Date().toISOString();
+    let r = oturumBaslat(k, newId(), h.kod, simdi);
+    for (const u of h.uyeler.values()) if (u.oyuncuId) r = oyuncuGordu(r, u.oyuncuId, u.ad, simdi);
+    return r;
+  });
 }
 
 export async function cevrimiciKapat(): Promise<void> {
@@ -506,6 +566,15 @@ export const zarAboneOl = (fn: (o: Extract<IstemciOlayi, { tur: 'zar' | 'zar_red
 
 /** Görev ODA-8d: oyuncu cihazında sis değişti (görünüm `aktifIstemci()?.sis`; GM cihazında `hostAbone` `sis`). */
 const sisAbone = dinleyiciler<void>();
+
+/** Görev ODA-8f-2: oyuncu cihazında notlar değişti ya da not reddedildi (notlar `aktifIstemci()?.notlar`; GM'de `hostAbone` `not`). */
+const notAbone = dinleyiciler<Extract<IstemciOlayi, { tur: 'not' | 'not_red' }>>();
+export const notAboneOl = (fn: (o: Extract<IstemciOlayi, { tur: 'not' | 'not_red' }>) => void): (() => void) => notAbone.ekle(fn);
+/** Görev ODA-8f-2: bu cihazın odadaki kampanyada oyuncu kimliği (kendi notlarını tanımak için); kampanyasız odada null. */
+export function oyuncuKimligim(): string | null {
+  const kid = istemci?.kampanyaId;
+  return kid ? oyuncuKimligi(kampanyaSirri(cihazSirri(), kid)) : null;
+}
 export const sisAboneOl = (fn: () => void): (() => void) => sisAbone.ekle(fn);
 
 /**
@@ -519,6 +588,7 @@ function oturumGuncelle(c: OdaIstemci, o: IstemciOlayi): void {
   if (o.tur === 'karakter_degisti') { kopyaGeldi(c, o); return; }
   if (o.tur === 'zar' || o.tur === 'zar_red') { zarAbone.yay(o); return; }
   if (o.tur === 'sis') { sisAbone.yay(); return; }
+  if (o.tur === 'not' || o.tur === 'not_red') { notAbone.yay(o); return; }
   if (o.tur === 'cizim' || o.tur === 'isaret') { cizimAbone.yay(o); return; }
   if (o.tur === 'ozel') { ozelAbone.yay(); return; }
   if (o.tur === 'karakter_sonuc') {
