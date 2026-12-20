@@ -48,14 +48,25 @@
   "young-silver-dragon.normal": "Görev DENGE-SIFIR madde 7 (kullanıcı: aralık dışıysa nedenini yaz, düzeltme öner, uygulama). %64 (100 tohum, hedef %65–70). Neden: 3 Yavru eşlikçide %64, 2 Yavru eşlikçide (Kolay listesi, destek yok) %78; hedef iki adımın arasında kalıyor, eşlikçi sayısı tek başına ince ayar yapamıyor. Öneri (uygulanmadı): 2 Yavru + 1 düşük CR eşlikçi (ör. CR 1/2 buz temalı yaratık) ya da 3 Yavru ile tapınak yerine k29-buzul-kayalik haritası; 100 tohumla ölçülmeli.",
   "alphlet.normal": "Görev GEM-IMZA-DOGRULA (kural sürümü 140; kullanıcı kararı 2026-12-12: biraz altında, kabul edilebilir). %62 (100 tohum, hedef %65–70). Neden: yüzücü yapay zekâsı düzeldi; 139'daki %68 çoğunlukla batıkta hareketsiz kalan ejderhayla ölçülmüştü. Ayar yapılmadı.",
   "alphyr.kolay": "Görev GEM-IMZA-DOGRULA (kural sürümü 140; iki ayar turu sınırı, kullanıcı kararı 2026-12-12). %91 (100 tohum, hedef %70–85). Kolay farkı yalnız parti desteği: geçici can 0 → %51 (Normal ile aynı), 80 → %91, 150 → %97. Uygulanan 80 (ölçülenlerin en yakını). Öneri (uygulanmadı, ölçülmedi): geçici can 40–50. Kullanıcı kararı 2026-12-12: istisna onaylandı, olduğu gibi kalır.",
-  "omegawyrm.kolay": "Görev OMEGA-DREN (kural sürümü 142; kullanıcı kararı: can düşüşü bağlanınca satır düşerse tek küçük ayar turu, ikinci tur yok). %65 (100 tohum, hedef %70–85; 141'de %70). 142'de Crimson Smoke'un can düşüşü (`drainMax`) alan yolunda bağlandı: ayarsız Normal %18 → %12, Kolay %70 → %56; `gem-tam3` `s142` hasar 0,9 ile Normal %23 (aralıkta, 141'in Normal istisnası kalktı), Kolay %65. Neden: nefese kalan (toplam < 15) her parti üyesinin azami canı aldığı hasar kadar düşüyor ve iyileşme o tavana takılıyor; Kolay desteği (300 geçici can) bu düşüşü karşılamıyor. Öneri (uygulanmadı, ölçülmedi): Omegazar Kolay desteğini 300 → 400 geçici can ya da Kolay listesinde can 0,9."
+  "omegawyrm.kolay": "Görev OMEGA-DREN (kural sürümü 142; kullanıcı kararı: can düşüşü bağlanınca satır düşerse tek küçük ayar turu, ikinci tur yok). %65 (100 tohum, hedef %70–85; 141'de %70). 142'de Crimson Smoke'un can düşüşü (`drainMax`) alan yolunda bağlandı: ayarsız Normal %18 → %12, Kolay %70 → %56; `gem-tam3` `s142` hasar 0,9 ile Normal %23 (aralıkta, 141'in Normal istisnası kalktı), Kolay %65. Neden: nefese kalan (toplam < 15) her parti üyesinin azami canı aldığı hasar kadar düşüyor ve iyileşme o tavana takılıyor; Kolay desteği (300 geçici can) bu düşüşü karşılamıyor. Öneri (uygulanmadı, ölçülmedi): Omegazar Kolay desteğini 300 → 400 geçici can ya da Kolay listesinde can 0,9.",
+  "alphyr.normal": "GEM-KILIT-158 (2026-12-20): yaklaşık, ayar bekliyor (tek ayar turu bitti, kullanıcı çerçevesi 2026-12-19). 100 tohum %38 (gevşek %40–75; 50 tohumda %44).",
+  "omegyr.normal": "GEM-KILIT-158 (2026-12-20): yaklaşık, ayar bekliyor (tek ayar turu bitti, kullanıcı çerçevesi 2026-12-19). 100 tohum %37 (gevşek %40–75; 50 tohumda %41).",
+  "deltadrake.normal": "GEM-KILIT-158 (2026-12-20): yaklaşık, ayar bekliyor (tek ayar turu bitti, kullanıcı çerçevesi 2026-12-19). 100 tohum %24 (gevşek %25–60; 50 tohumda %32).",
+  "omegadrake.normal": "GEM-KILIT-158 (2026-12-20): yaklaşık, ayar bekliyor (tek ayar turu bitti, kullanıcı çerçevesi 2026-12-19). s158 adayı %79 → %9 (gevşek %25–60): aralığa yaklaştı ama öbür taraftan dışarıda.",
+  "deltawyrm.normal": "GEM-KILIT-158 (2026-12-20): yaklaşık, ayar bekliyor (tek ayar turu bitti, kullanıcı çerçevesi 2026-12-19). 100 tohum %42 (gevşek %15–40; 50 tohumda %37).",
+  "sigmadrake.normal": "Görev SIGMA-GORUNMEZ (kural sürümü 159, 2026-12-20): yaklaşık, ayar bekliyor. %6 (100 tohum, Fighter %10 / Wizard %1; aday öncesi %0), gevşek aralık %25–60. SRD düzeltmesinden sonra (159: Invisible yeri gizlemez, saldırılar yalnız dezavantajlı) oran değişmedi: 158'de de %0'dı ve teşhiste yeri gizli kalma kuralı zaten neredeyse hiç devreye girmiyordu (parti turlarının %80–98'inde saldırıyor, isabet %56). Fark sayısal: dezavantaj isabet olasılığını karesine yakın düşürdüğü için küçük kol değişiklikleri sonucu sert oynatıyor. Tek ayar turu (s159, kollar ±%25 içinde) satırı aralığa yaklaştırdı; ikinci tur yok (kullanıcı çerçevesi 2026-12-19).",
+  "sigmawyrm.normal": "Görev SIGMA-GORUNMEZ (kural sürümü 159, 2026-12-20): yaklaşık, ayar bekliyor. %2 (100 tohum, Fighter %2 / Wizard %2; aday öncesi %0), gevşek aralık %15–40. SRD düzeltmesinden sonra (159: Invisible yeri gizlemez, saldırılar yalnız dezavantajlı) oran değişmedi: 158'de de %0'dı ve teşhiste yeri gizli kalma kuralı zaten neredeyse hiç devreye girmiyordu (parti turlarının %80–98'inde saldırıyor, isabet %56). Fark sayısal: dezavantaj isabet olasılığını karesine yakın düşürdüğü için küçük kol değişiklikleri sonucu sert oynatıyor. Tek ayar turu (s159, kollar ±%25 içinde) satırı aralığa yaklaştırdı; ikinci tur yok (kullanıcı çerçevesi 2026-12-19)."
  },
  "siraIstisna": {
   "adult-white-dragon > ancient-white-dragon": "Geçici (kullanıcı kararı 2026-12-17): v2 ölçümü, karar bekliyor. v2 haritada (3 ft, çok altıgen açık) Gargantuan Kadim tam gövdeyle oynanınca Kadim satırı Yetişkin'den kolaylaştı (Görev V2-KILIT-B ve EJDER-MEZARI). Düşman listesi ve canavar verisi değişmedi; düzeltmeye kullanıcı karar verecek.",
   "adult-silver-dragon > ancient-silver-dragon": "Geçici (kullanıcı kararı 2026-12-17): v2 ölçümü, karar bekliyor. v2 haritada (3 ft, çok altıgen açık) Gargantuan Kadim tam gövdeyle oynanınca Kadim satırı Yetişkin'den kolaylaştı (Görev V2-KILIT-B ve EJDER-MEZARI). Düşman listesi ve canavar verisi değişmedi; düzeltmeye kullanıcı karar verecek.",
   "adult-blue-dragon > ancient-blue-dragon": "Geçici (kullanıcı kararı 2026-12-17): v2 ölçümü, karar bekliyor. v2 haritada (3 ft, çok altıgen açık) Gargantuan Kadim tam gövdeyle oynanınca Kadim satırı Yetişkin'den kolaylaştı (Görev V2-KILIT-B ve EJDER-MEZARI). Düşman listesi ve canavar verisi değişmedi; düzeltmeye kullanıcı karar verecek.",
   "adult-brass-dragon > ancient-brass-dragon": "Geçici (kullanıcı kararı 2026-12-17): v2 ölçümü, karar bekliyor. v2 haritada (3 ft, çok altıgen açık) Gargantuan Kadim tam gövdeyle oynanınca Kadim satırı Yetişkin'den kolaylaştı (Görev V2-KILIT-B ve EJDER-MEZARI). Düşman listesi ve canavar verisi değişmedi; düzeltmeye kullanıcı karar verecek.",
-  "adult-gold-dragon > ancient-gold-dragon": "Geçici (kullanıcı kararı 2026-12-17): v2 ölçümü, karar bekliyor. v2 haritada (3 ft, çok altıgen açık) Gargantuan Kadim tam gövdeyle oynanınca Kadim satırı Yetişkin'den kolaylaştı (Görev V2-KILIT-B ve EJDER-MEZARI). Düşman listesi ve canavar verisi değişmedi; düzeltmeye kullanıcı karar verecek."
+  "adult-gold-dragon > ancient-gold-dragon": "Geçici (kullanıcı kararı 2026-12-17): v2 ölçümü, karar bekliyor. v2 haritada (3 ft, çok altıgen açık) Gargantuan Kadim tam gövdeyle oynanınca Kadim satırı Yetişkin'den kolaylaştı (Görev V2-KILIT-B ve EJDER-MEZARI). Düşman listesi ve canavar verisi değişmedi; düzeltmeye kullanıcı karar verecek.",
+  "alphyr > alphadrake": "GEM-KILIT-158 (2026-12-20): Genç %38 (yaklaşık) ≤ Yetişkin %60; tek ayar turu bitti, yaklaşık satırlar ayar bekliyor.",
+  "deltadrake > deltawyrm": "GEM-KILIT-158 (2026-12-20): Yetişkin %24 ≤ Kadim %42, ikisi de gevşek aralığın hemen dışında (yaklaşık, ayar bekliyor).",
+  "omegadrake > omegawyrm": "GEM-KILIT-158 (2026-12-20): Yetişkin %9 (yaklaşık) ≤ Kadim %23 (eski kayıt; yeni s158 ölçümü 50 tohum %23, z1).",
+  "sigmlet > sigmyr": "Görev SIGMA-GORUNMEZ (2026-12-20): Yavru %66 (158) = Genç %66 (159, s159 ayarı); ikisi de gevşek aralıkta, eşitlik kabul (tek ayar turu bitti)."
  },
  "bekliyor": {
   "ancient-blue-dragon.normal": "EJDER-MEZARI (2026-12-16, kullanıcı kararı; V2-KILIT B2'nin geçici Gemi Enkazı taşımasının yerine): satır col-ejder-mezari'da (35×19). V2-OLCUM-IMZA'dan sonra istisnadan bekliyor'a alındı: kayıtlı ölçüm ızgarasız imzalı ve z'siz; 100 tohumla yeniden ölçülecek. Eski istisna notu: Görev EJDER-MEZARI (kural sürümü 148; kullanıcı kararı 2026-12-16: Çöl'ün Gargantuan Kadim satırları v2 Ejder Mezarı'na (`col-ejder-mezari`, 35×19, 3 ft) bağlandı, ayar yapılmadı). %84 (100 tohum, Fighter %82 / Wizard %86, hedef %30–50). Öneri yok. Kullanıcı kararı bekliyor.",
@@ -69,45 +80,27 @@
   "ancient-silver-dragon.kolay": "V2-KILIT-B (B2) Açık Buzul (2026-12-16, kullanıcı kararı; #96'nın geçici Buzul Kayalık taşımasının yerine, kendi ejder haritası gelince değişecek): satır k29-buzul-acik'ta (35×18). V2-OLCUM-IMZA'dan sonra istisnadan bekliyor'a alındı: kayıtlı ölçüm ızgarasız imzalı ve z'siz; 100 tohumla yeniden ölçülecek. Eski istisna notu: Görev V2-KILIT-B (B2, kural sürümü 148; kullanıcı kararı 2026-12-16: Buzul Tapınağı'nda Gargantuan gövde (3 ft, 37 altıgen) duracak yer olmadığı için satır Açık Buzul'a (35×18) taşındı, ayar yapılmadı). %100 (100 tohum, iki parti %100, hedef %70–85). Öneri yok. Kullanıcı kararı bekliyor.",
   "ancient-green-dragon.normal": "KADIM-ACIKLIK (2026-12-17, kullanıcı kararı; V2-KILIT B2 Orman'ın geçici Oduncu Kampı taşımasının yerine): satır kendi ejder haritası Kadim Açıklık'ta (orman-aciklik, v2 41×21; Gargantuan 37 altıgen açıklıkta). Yeni ölçüm v2 ölçüm planında (100 tohum); o zamana dek bekliyor.",
   "ancient-green-dragon.kolay": "KADIM-ACIKLIK (2026-12-17, kullanıcı kararı; V2-KILIT B2 Orman'ın geçici Oduncu Kampı taşımasının yerine): satır kendi ejder haritası Kadim Açıklık'ta (orman-aciklik, v2 41×21; Gargantuan 37 altıgen açıklıkta). Yeni ölçüm v2 ölçüm planında (100 tohum); o zamana dek bekliyor.",
-  "sigmlet.normal": "V2-OLCUM-IMZA (2026-12-16): ölçüm imzasına ızgara (i1/i2) ve kayda tur sınırı sayısı (z) eklendi; bu ölçüm ızgarasız imzalı ve z'siz (çoğu v1'de, 2026-12-11/12). 100 tohumla yeniden ölçülecek (ölçüm planı); o zamana dek bekliyor.",
   "sigmlet.kolay": "V2-OLCUM-IMZA (2026-12-16): ölçüm imzasına ızgara (i1/i2) ve kayda tur sınırı sayısı (z) eklendi; bu ölçüm ızgarasız imzalı ve z'siz (çoğu v1'de, 2026-12-11/12). 100 tohumla yeniden ölçülecek (ölçüm planı); o zamana dek bekliyor.",
-  "sigmyr.normal": "V2-OLCUM-IMZA (2026-12-16): ölçüm imzasına ızgara (i1/i2) ve kayda tur sınırı sayısı (z) eklendi; bu ölçüm ızgarasız imzalı ve z'siz (çoğu v1'de, 2026-12-11/12). 100 tohumla yeniden ölçülecek (ölçüm planı); o zamana dek bekliyor.",
   "sigmyr.kolay": "V2-OLCUM-IMZA (2026-12-16): ölçüm imzasına ızgara (i1/i2) ve kayda tur sınırı sayısı (z) eklendi; bu ölçüm ızgarasız imzalı ve z'siz (çoğu v1'de, 2026-12-11/12). 100 tohumla yeniden ölçülecek (ölçüm planı); o zamana dek bekliyor.",
-  "sigmadrake.normal": "V2-OLCUM-IMZA (2026-12-16): ölçüm imzasına ızgara (i1/i2) ve kayda tur sınırı sayısı (z) eklendi; bu ölçüm ızgarasız imzalı ve z'siz (çoğu v1'de, 2026-12-11/12). 100 tohumla yeniden ölçülecek (ölçüm planı); o zamana dek bekliyor.",
   "sigmadrake.kolay": "V2-OLCUM-IMZA (2026-12-16): ölçüm imzasına ızgara (i1/i2) ve kayda tur sınırı sayısı (z) eklendi; bu ölçüm ızgarasız imzalı ve z'siz (çoğu v1'de, 2026-12-11/12). 100 tohumla yeniden ölçülecek (ölçüm planı); o zamana dek bekliyor.",
-  "sigmawyrm.normal": "V2-OLCUM-IMZA (2026-12-16): ölçüm imzasına ızgara (i1/i2) ve kayda tur sınırı sayısı (z) eklendi; bu ölçüm ızgarasız imzalı ve z'siz (çoğu v1'de, 2026-12-11/12). 100 tohumla yeniden ölçülecek (ölçüm planı); o zamana dek bekliyor.",
   "sigmawyrm.kolay": "V2-OLCUM-IMZA (2026-12-16): ölçüm imzasına ızgara (i1/i2) ve kayda tur sınırı sayısı (z) eklendi; bu ölçüm ızgarasız imzalı ve z'siz (çoğu v1'de, 2026-12-11/12). 100 tohumla yeniden ölçülecek (ölçüm planı); o zamana dek bekliyor.",
-  "omeglet.normal": "V2-OLCUM-IMZA (2026-12-16): ölçüm imzasına ızgara (i1/i2) ve kayda tur sınırı sayısı (z) eklendi; bu ölçüm ızgarasız imzalı ve z'siz (çoğu v1'de, 2026-12-11/12). 100 tohumla yeniden ölçülecek (ölçüm planı); o zamana dek bekliyor.",
   "omeglet.kolay": "V2-OLCUM-IMZA (2026-12-16): ölçüm imzasına ızgara (i1/i2) ve kayda tur sınırı sayısı (z) eklendi; bu ölçüm ızgarasız imzalı ve z'siz (çoğu v1'de, 2026-12-11/12). 100 tohumla yeniden ölçülecek (ölçüm planı); o zamana dek bekliyor.",
-  "omegyr.normal": "V2-OLCUM-IMZA (2026-12-16): ölçüm imzasına ızgara (i1/i2) ve kayda tur sınırı sayısı (z) eklendi; bu ölçüm ızgarasız imzalı ve z'siz (çoğu v1'de, 2026-12-11/12). 100 tohumla yeniden ölçülecek (ölçüm planı); o zamana dek bekliyor.",
   "omegyr.kolay": "V2-OLCUM-IMZA (2026-12-16): ölçüm imzasına ızgara (i1/i2) ve kayda tur sınırı sayısı (z) eklendi; bu ölçüm ızgarasız imzalı ve z'siz (çoğu v1'de, 2026-12-11/12). 100 tohumla yeniden ölçülecek (ölçüm planı); o zamana dek bekliyor.",
-  "omegadrake.normal": "V2-OLCUM-IMZA (2026-12-16): ölçüm imzasına ızgara (i1/i2) ve kayda tur sınırı sayısı (z) eklendi; bu ölçüm ızgarasız imzalı ve z'siz (çoğu v1'de, 2026-12-11/12). 100 tohumla yeniden ölçülecek (ölçüm planı); o zamana dek bekliyor.",
   "omegadrake.kolay": "V2-OLCUM-IMZA (2026-12-16): ölçüm imzasına ızgara (i1/i2) ve kayda tur sınırı sayısı (z) eklendi; bu ölçüm ızgarasız imzalı ve z'siz (çoğu v1'de, 2026-12-11/12). 100 tohumla yeniden ölçülecek (ölçüm planı); o zamana dek bekliyor.",
-  "omegawyrm.normal": "V2-OLCUM-IMZA (2026-12-16): ölçüm imzasına ızgara (i1/i2) ve kayda tur sınırı sayısı (z) eklendi; bu ölçüm ızgarasız imzalı ve z'siz (çoğu v1'de, 2026-12-11/12). 100 tohumla yeniden ölçülecek (ölçüm planı); o zamana dek bekliyor.",
+  "omegawyrm.normal": "GEM-KILIT-158 (2026-12-20): s158 ayarıyla 50 tohum %23 (gevşek aralıkta) ama 1 tohum tur sınırına takıldı (z1); 100 tohum ölçülmedi, kilit z0 ister.",
   "omegawyrm.kolay": "V2-OLCUM-IMZA (2026-12-16): ölçüm imzasına ızgara (i1/i2) ve kayda tur sınırı sayısı (z) eklendi; bu ölçüm ızgarasız imzalı ve z'siz (çoğu v1'de, 2026-12-11/12). 100 tohumla yeniden ölçülecek (ölçüm planı); o zamana dek bekliyor.",
-  "deltlet.normal": "V2-OLCUM-IMZA (2026-12-16): ölçüm imzasına ızgara (i1/i2) ve kayda tur sınırı sayısı (z) eklendi; bu ölçüm ızgarasız imzalı ve z'siz (çoğu v1'de, 2026-12-11/12). 100 tohumla yeniden ölçülecek (ölçüm planı); o zamana dek bekliyor.",
   "deltlet.kolay": "V2-OLCUM-IMZA (2026-12-16): ölçüm imzasına ızgara (i1/i2) ve kayda tur sınırı sayısı (z) eklendi; bu ölçüm ızgarasız imzalı ve z'siz (çoğu v1'de, 2026-12-11/12). 100 tohumla yeniden ölçülecek (ölçüm planı); o zamana dek bekliyor.",
-  "deltyr.normal": "V2-OLCUM-IMZA (2026-12-16): ölçüm imzasına ızgara (i1/i2) ve kayda tur sınırı sayısı (z) eklendi; bu ölçüm ızgarasız imzalı ve z'siz (çoğu v1'de, 2026-12-11/12). 100 tohumla yeniden ölçülecek (ölçüm planı); o zamana dek bekliyor.",
   "deltyr.kolay": "V2-OLCUM-IMZA (2026-12-16): ölçüm imzasına ızgara (i1/i2) ve kayda tur sınırı sayısı (z) eklendi; bu ölçüm ızgarasız imzalı ve z'siz (çoğu v1'de, 2026-12-11/12). 100 tohumla yeniden ölçülecek (ölçüm planı); o zamana dek bekliyor.",
-  "deltadrake.normal": "V2-OLCUM-IMZA (2026-12-16): ölçüm imzasına ızgara (i1/i2) ve kayda tur sınırı sayısı (z) eklendi; bu ölçüm ızgarasız imzalı ve z'siz (çoğu v1'de, 2026-12-11/12). 100 tohumla yeniden ölçülecek (ölçüm planı); o zamana dek bekliyor.",
   "deltadrake.kolay": "V2-OLCUM-IMZA (2026-12-16): ölçüm imzasına ızgara (i1/i2) ve kayda tur sınırı sayısı (z) eklendi; bu ölçüm ızgarasız imzalı ve z'siz (çoğu v1'de, 2026-12-11/12). 100 tohumla yeniden ölçülecek (ölçüm planı); o zamana dek bekliyor.",
-  "deltawyrm.normal": "V2-OLCUM-IMZA (2026-12-16): ölçüm imzasına ızgara (i1/i2) ve kayda tur sınırı sayısı (z) eklendi; bu ölçüm ızgarasız imzalı ve z'siz (çoğu v1'de, 2026-12-11/12). 100 tohumla yeniden ölçülecek (ölçüm planı); o zamana dek bekliyor.",
   "deltawyrm.kolay": "V2-OLCUM-IMZA (2026-12-16): ölçüm imzasına ızgara (i1/i2) ve kayda tur sınırı sayısı (z) eklendi; bu ölçüm ızgarasız imzalı ve z'siz (çoğu v1'de, 2026-12-11/12). 100 tohumla yeniden ölçülecek (ölçüm planı); o zamana dek bekliyor.",
-  "alphlet.normal": "V2-OLCUM-IMZA (2026-12-16): ölçüm imzasına ızgara (i1/i2) ve kayda tur sınırı sayısı (z) eklendi; bu ölçüm ızgarasız imzalı ve z'siz (çoğu v1'de, 2026-12-11/12). 100 tohumla yeniden ölçülecek (ölçüm planı); o zamana dek bekliyor.",
   "alphlet.kolay": "V2-OLCUM-IMZA (2026-12-16): ölçüm imzasına ızgara (i1/i2) ve kayda tur sınırı sayısı (z) eklendi; bu ölçüm ızgarasız imzalı ve z'siz (çoğu v1'de, 2026-12-11/12). 100 tohumla yeniden ölçülecek (ölçüm planı); o zamana dek bekliyor.",
-  "alphyr.normal": "V2-OLCUM-IMZA (2026-12-16): ölçüm imzasına ızgara (i1/i2) ve kayda tur sınırı sayısı (z) eklendi; bu ölçüm ızgarasız imzalı ve z'siz (çoğu v1'de, 2026-12-11/12). 100 tohumla yeniden ölçülecek (ölçüm planı); o zamana dek bekliyor.",
   "alphyr.kolay": "V2-OLCUM-IMZA (2026-12-16): ölçüm imzasına ızgara (i1/i2) ve kayda tur sınırı sayısı (z) eklendi; bu ölçüm ızgarasız imzalı ve z'siz (çoğu v1'de, 2026-12-11/12). 100 tohumla yeniden ölçülecek (ölçüm planı); o zamana dek bekliyor.",
-  "alphadrake.normal": "V2-OLCUM-IMZA (2026-12-16): ölçüm imzasına ızgara (i1/i2) ve kayda tur sınırı sayısı (z) eklendi; bu ölçüm ızgarasız imzalı ve z'siz (çoğu v1'de, 2026-12-11/12). 100 tohumla yeniden ölçülecek (ölçüm planı); o zamana dek bekliyor.",
   "alphadrake.kolay": "V2-OLCUM-IMZA (2026-12-16): ölçüm imzasına ızgara (i1/i2) ve kayda tur sınırı sayısı (z) eklendi; bu ölçüm ızgarasız imzalı ve z'siz (çoğu v1'de, 2026-12-11/12). 100 tohumla yeniden ölçülecek (ölçüm planı); o zamana dek bekliyor.",
-  "alphawyrm.normal": "V2-OLCUM-IMZA (2026-12-16): ölçüm imzasına ızgara (i1/i2) ve kayda tur sınırı sayısı (z) eklendi; bu ölçüm ızgarasız imzalı ve z'siz (çoğu v1'de, 2026-12-11/12). 100 tohumla yeniden ölçülecek (ölçüm planı); o zamana dek bekliyor.",
   "alphawyrm.kolay": "V2-OLCUM-IMZA (2026-12-16): ölçüm imzasına ızgara (i1/i2) ve kayda tur sınırı sayısı (z) eklendi; bu ölçüm ızgarasız imzalı ve z'siz (çoğu v1'de, 2026-12-11/12). 100 tohumla yeniden ölçülecek (ölçüm planı); o zamana dek bekliyor.",
-  "gamlet.normal": "V2-OLCUM-IMZA (2026-12-16): ölçüm imzasına ızgara (i1/i2) ve kayda tur sınırı sayısı (z) eklendi; bu ölçüm ızgarasız imzalı ve z'siz (çoğu v1'de, 2026-12-11/12). 100 tohumla yeniden ölçülecek (ölçüm planı); o zamana dek bekliyor.",
   "gamlet.kolay": "V2-OLCUM-IMZA (2026-12-16): ölçüm imzasına ızgara (i1/i2) ve kayda tur sınırı sayısı (z) eklendi; bu ölçüm ızgarasız imzalı ve z'siz (çoğu v1'de, 2026-12-11/12). 100 tohumla yeniden ölçülecek (ölçüm planı); o zamana dek bekliyor.",
-  "gammyr.normal": "V2-OLCUM-IMZA (2026-12-16): ölçüm imzasına ızgara (i1/i2) ve kayda tur sınırı sayısı (z) eklendi; bu ölçüm ızgarasız imzalı ve z'siz (çoğu v1'de, 2026-12-11/12). 100 tohumla yeniden ölçülecek (ölçüm planı); o zamana dek bekliyor.",
   "gammyr.kolay": "V2-OLCUM-IMZA (2026-12-16): ölçüm imzasına ızgara (i1/i2) ve kayda tur sınırı sayısı (z) eklendi; bu ölçüm ızgarasız imzalı ve z'siz (çoğu v1'de, 2026-12-11/12). 100 tohumla yeniden ölçülecek (ölçüm planı); o zamana dek bekliyor.",
-  "gammadrake.normal": "V2-OLCUM-IMZA (2026-12-16): ölçüm imzasına ızgara (i1/i2) ve kayda tur sınırı sayısı (z) eklendi; bu ölçüm ızgarasız imzalı ve z'siz (çoğu v1'de, 2026-12-11/12). 100 tohumla yeniden ölçülecek (ölçüm planı); o zamana dek bekliyor.",
   "gammadrake.kolay": "V2-OLCUM-IMZA (2026-12-16): ölçüm imzasına ızgara (i1/i2) ve kayda tur sınırı sayısı (z) eklendi; bu ölçüm ızgarasız imzalı ve z'siz (çoğu v1'de, 2026-12-11/12). 100 tohumla yeniden ölçülecek (ölçüm planı); o zamana dek bekliyor.",
-  "gammawyrm.normal": "V2-OLCUM-IMZA (2026-12-16): ölçüm imzasına ızgara (i1/i2) ve kayda tur sınırı sayısı (z) eklendi; bu ölçüm ızgarasız imzalı ve z'siz (çoğu v1'de, 2026-12-11/12). 100 tohumla yeniden ölçülecek (ölçüm planı); o zamana dek bekliyor.",
+  "gammawyrm.normal": "GEM-KILIT-158 (2026-12-20): Dağ Kayalık + s158 ayarıyla 50 tohum %6 (gevşek aralık %15–40 altı, yaklaşık, ayar bekliyor) ve 2 tohum tur sınırına takıldı (z2); 100 tohum ölçülmedi.",
   "gammawyrm.kolay": "V2-OLCUM-IMZA (2026-12-16): ölçüm imzasına ızgara (i1/i2) ve kayda tur sınırı sayısı (z) eklendi; bu ölçüm ızgarasız imzalı ve z'siz (çoğu v1'de, 2026-12-11/12). 100 tohumla yeniden ölçülecek (ölçüm planı); o zamana dek bekliyor.",
   "black-dragon-wyrmling.normal": "V2-OLCUM-IMZA (2026-12-16): ölçüm imzasına ızgara (i1/i2) ve kayda tur sınırı sayısı (z) eklendi; bu ölçüm ızgarasız imzalı ve z'siz (çoğu v1'de, 2026-12-11/12). 100 tohumla yeniden ölçülecek (ölçüm planı); o zamana dek bekliyor.",
   "black-dragon-wyrmling.kolay": "V2-OLCUM-IMZA (2026-12-16): ölçüm imzasına ızgara (i1/i2) ve kayda tur sınırı sayısı (z) eklendi; bu ölçüm ızgarasız imzalı ve z'siz (çoğu v1'de, 2026-12-11/12). 100 tohumla yeniden ölçülecek (ölçüm planı); o zamana dek bekliyor.",
@@ -177,15 +170,18 @@
   "young-silver-dragon.normal": "V2-OLCUM-IMZA (2026-12-16): ölçüm imzasına ızgara (i1/i2) ve kayda tur sınırı sayısı (z) eklendi; bu ölçüm ızgarasız imzalı ve z'siz (çoğu v1'de, 2026-12-11/12). 100 tohumla yeniden ölçülecek (ölçüm planı); o zamana dek bekliyor.",
   "young-silver-dragon.kolay": "V2-OLCUM-IMZA (2026-12-16): ölçüm imzasına ızgara (i1/i2) ve kayda tur sınırı sayısı (z) eklendi; bu ölçüm ızgarasız imzalı ve z'siz (çoğu v1'de, 2026-12-11/12). 100 tohumla yeniden ölçülecek (ölçüm planı); o zamana dek bekliyor.",
   "adult-silver-dragon.normal": "V2-OLCUM-IMZA (2026-12-16): ölçüm imzasına ızgara (i1/i2) ve kayda tur sınırı sayısı (z) eklendi; bu ölçüm ızgarasız imzalı ve z'siz (çoğu v1'de, 2026-12-11/12). 100 tohumla yeniden ölçülecek (ölçüm planı); o zamana dek bekliyor.",
-  "adult-silver-dragon.kolay": "V2-OLCUM-IMZA (2026-12-16): ölçüm imzasına ızgara (i1/i2) ve kayda tur sınırı sayısı (z) eklendi; bu ölçüm ızgarasız imzalı ve z'siz (çoğu v1'de, 2026-12-11/12). 100 tohumla yeniden ölçülecek (ölçüm planı); o zamana dek bekliyor."
+  "adult-silver-dragon.kolay": "V2-OLCUM-IMZA (2026-12-16): ölçüm imzasına ızgara (i1/i2) ve kayda tur sınırı sayısı (z) eklendi; bu ölçüm ızgarasız imzalı ve z'siz (çoğu v1'de, 2026-12-11/12). 100 tohumla yeniden ölçülecek (ölçüm planı); o zamana dek bekliyor.",
+  "alphlet.normal": "GEM-KILIT-158 (2026-12-20): 158'de 100 tohum %74 (gevşek aralıkta) ama 2 tohum tur sınırına takıldı (z2); kilit z0 ister, eski kayıt duruyor."
  },
  "satirlar": {
   "sigmlet": {
    "normal": {
-    "yuzde": 65,
+    "yuzde": 66,
     "tohum": 100,
-    "imza": "k35-kasaba-demirci-tapinak|5|{\"sigmlet\":1}|null||[[\"sigmlet\",{\"can\":0.8,\"hasar\":0.75,\"isabet\":-1}]]",
-    "tarih": "2026-12-11"
+    "imza": "k35-kasaba-demirci-tapinak|5|{\"sigmlet\":1}|null||i2|[[\"sigmlet\",{\"can\":0.8,\"hasar\":0.75,\"isabet\":-1}]]",
+    "tarih": "2026-12-20",
+    "z": 0,
+    "kuralSurumu": 158
    },
    "kolay": {
     "yuzde": 76,
@@ -196,10 +192,12 @@
   },
   "sigmyr": {
    "normal": {
-    "yuzde": 50,
+    "yuzde": 66,
     "tohum": 100,
-    "imza": "k35-kasaba-demirci-tapinak|10|{\"sigmyr\":1}|null||[[\"sigmyr\",{\"can\":1.25,\"hasar\":1.25,\"isabet\":3,\"dc\":3}]]",
-    "tarih": "2026-12-11"
+    "imza": "k35-kasaba-demirci-tapinak|10|{\"sigmyr\":1}|null||i2|[[\"sigmyr\",{\"can\":1.15,\"hasar\":1.15,\"isabet\":2,\"dc\":2}]]",
+    "tarih": "2026-12-20",
+    "z": 0,
+    "kuralSurumu": 159
    },
    "kolay": {
     "yuzde": 80,
@@ -210,10 +208,12 @@
   },
   "sigmadrake": {
    "normal": {
-    "yuzde": 35,
+    "yuzde": 6,
     "tohum": 100,
-    "imza": "k35-kasaba-demirci-tapinak|15|{\"sigmadrake\":1}|null||[[\"sigmadrake\",{\"can\":1.15,\"hasar\":1.15}]]",
-    "tarih": "2026-12-11"
+    "imza": "k35-kasaba-demirci-tapinak|15|{\"sigmadrake\":1}|null||i2|[[\"sigmadrake\",{\"can\":0.95,\"hasar\":0.95,\"isabet\":-2,\"dc\":-1,\"ac\":-1}]]",
+    "tarih": "2026-12-20",
+    "z": 0,
+    "kuralSurumu": 159
    },
    "kolay": {
     "yuzde": 71,
@@ -224,10 +224,12 @@
   },
   "sigmawyrm": {
    "normal": {
-    "yuzde": 26,
+    "yuzde": 2,
     "tohum": 100,
-    "imza": "k35-kasaba-demirci-tapinak|20|{\"sigmawyrm\":1}|null||[[\"sigmawyrm\",{\"can\":1.2,\"hasar\":1.1,\"isabet\":1,\"dc\":1}]]",
-    "tarih": "2026-12-11"
+    "imza": "k35-kasaba-demirci-tapinak|20|{\"sigmawyrm\":1}|null||i2|[[\"sigmawyrm\",{\"can\":1,\"hasar\":0.95,\"isabet\":-1,\"dc\":-1,\"ac\":-1}]]",
+    "tarih": "2026-12-20",
+    "z": 0,
+    "kuralSurumu": 159
    },
    "kolay": {
     "yuzde": 78,
@@ -238,10 +240,12 @@
   },
   "omeglet": {
    "normal": {
-    "yuzde": 65,
+    "yuzde": 60,
     "tohum": 100,
-    "imza": "orman-kemik|5|{\"omeglet\":1}|null||[[\"omeglet\",{\"can\":0.85,\"hasar\":0.8,\"isabet\":-1,\"dc\":-3,\"ac\":-1}]]",
-    "tarih": "2026-12-11"
+    "imza": "orman-kemik|5|{\"omeglet\":1}|null||i2|[[\"omeglet\",{\"can\":0.75,\"hasar\":0.75,\"isabet\":-2,\"dc\":-3,\"ac\":-2}]]",
+    "tarih": "2026-12-20",
+    "z": 0,
+    "kuralSurumu": 158
    },
    "kolay": {
     "yuzde": 78,
@@ -252,10 +256,12 @@
   },
   "omegyr": {
    "normal": {
-    "yuzde": 58,
+    "yuzde": 37,
     "tohum": 100,
-    "imza": "orman-kemik|10|{\"omegyr\":1}|null||[[\"omegyr\",{\"can\":1.2,\"hasar\":1.15,\"dc\":1}]]",
-    "tarih": "2026-12-12"
+    "imza": "orman-kemik|10|{\"omegyr\":1}|null||i2|[[\"omegyr\",{\"can\":1.2,\"hasar\":1.15,\"dc\":1}]]",
+    "tarih": "2026-12-20",
+    "z": 0,
+    "kuralSurumu": 158
    },
    "kolay": {
     "yuzde": 72,
@@ -272,10 +278,12 @@
     "tarih": "2026-12-12"
    },
    "normal": {
-    "yuzde": 36,
+    "yuzde": 9,
     "tohum": 100,
-    "imza": "orman-kemik|15|{\"omegadrake\":1}|null||[[\"omegadrake\",{\"can\":0.8,\"hasar\":0.8,\"dc\":-1}]]",
-    "tarih": "2026-12-12"
+    "imza": "orman-kemik|15|{\"omegadrake\":1}|null||i2|[[\"omegadrake\",{\"can\":1.1,\"hasar\":1.1,\"dc\":1,\"isabet\":1}]]",
+    "tarih": "2026-12-20",
+    "z": 0,
+    "kuralSurumu": 158
    }
   },
   "omegawyrm": {
@@ -294,10 +302,12 @@
   },
   "deltlet": {
    "normal": {
-    "yuzde": 66,
+    "yuzde": 76,
     "tohum": 100,
-    "imza": "k29-col-sutun-harabesi|5|{\"deltlet\":1}|null||[[\"deltlet\",{\"can\":0.95,\"hasar\":0.9,\"ac\":-1}]]",
-    "tarih": "2026-12-11"
+    "imza": "k29-col-sutun-harabesi|5|{\"deltlet\":1}|null||i2|[[\"deltlet\",{\"can\":0.8,\"hasar\":0.8,\"ac\":-2,\"isabet\":-1,\"dc\":-1}]]",
+    "tarih": "2026-12-20",
+    "z": 0,
+    "kuralSurumu": 158
    },
    "kolay": {
     "yuzde": 79,
@@ -308,10 +318,12 @@
   },
   "deltyr": {
    "normal": {
-    "yuzde": 57,
+    "yuzde": 68,
     "tohum": 100,
-    "imza": "k29-col-sutun-harabesi|10|{\"deltyr\":1}|null||[[\"deltyr\",{\"can\":0.85,\"hasar\":0.85}]]",
-    "tarih": "2026-12-11"
+    "imza": "k29-col-sutun-harabesi|10|{\"deltyr\":1}|null||i2|[[\"deltyr\",{\"can\":0.85,\"hasar\":0.85}]]",
+    "tarih": "2026-12-20",
+    "z": 0,
+    "kuralSurumu": 158
    },
    "kolay": {
     "yuzde": 74,
@@ -322,10 +334,12 @@
   },
   "deltadrake": {
    "normal": {
-    "yuzde": 41,
+    "yuzde": 24,
     "tohum": 100,
-    "imza": "k29-col-sutun-harabesi|15|{\"deltadrake\":1}|null||[[\"deltadrake\",{\"can\":0.9,\"hasar\":0.9}]]",
-    "tarih": "2026-12-11"
+    "imza": "k29-col-sutun-harabesi|15|{\"deltadrake\":1}|null||i2|[[\"deltadrake\",{\"can\":0.9,\"hasar\":0.9}]]",
+    "tarih": "2026-12-20",
+    "z": 0,
+    "kuralSurumu": 158
    },
    "kolay": {
     "yuzde": 78,
@@ -336,10 +350,12 @@
   },
   "deltawyrm": {
    "normal": {
-    "yuzde": 26,
+    "yuzde": 42,
     "tohum": 100,
-    "imza": "k29-col-sutun-harabesi|20|{\"deltawyrm\":1}|null||[[\"deltawyrm\",{\"can\":0.75,\"hasar\":0.75,\"isabet\":-3,\"dc\":-3,\"ac\":-1}]]",
-    "tarih": "2026-12-11"
+    "imza": "k29-col-sutun-harabesi|20|{\"deltawyrm\":1}|null||i2|[[\"deltawyrm\",{\"can\":0.75,\"hasar\":0.75,\"isabet\":-3,\"dc\":-3,\"ac\":-1}]]",
+    "tarih": "2026-12-20",
+    "z": 0,
+    "kuralSurumu": 158
    },
    "kolay": {
     "yuzde": 78,
@@ -364,10 +380,12 @@
   },
   "alphyr": {
    "normal": {
-    "yuzde": 51,
+    "yuzde": 38,
     "tohum": 100,
-    "imza": "k29-batak-adalar|10|{\"alphlet\":1,\"alphyr\":1}|null|gladiator|[[\"alphlet\",{\"can\":1.18,\"hasar\":1.2,\"isabet\":1}],[\"alphyr\",{\"can\":1.1,\"hasar\":1.25,\"isabet\":3,\"dc\":4,\"ac\":4,\"saldiri\":{\"Tidal Surge\":{\"recharge\":4,\"zar\":\"4d8\",\"alanFt\":20}}}]]",
-    "tarih": "2026-12-12"
+    "imza": "k29-batak-adalar|10|{\"alphlet\":1,\"alphyr\":1}|null|gladiator|i2|[[\"alphlet\",{\"can\":1.18,\"hasar\":1.2,\"isabet\":1}],[\"alphyr\",{\"can\":1.1,\"hasar\":1.25,\"isabet\":3,\"dc\":4,\"ac\":4,\"saldiri\":{\"Tidal Surge\":{\"recharge\":4,\"zar\":\"4d8\",\"alanFt\":20}}}]]",
+    "tarih": "2026-12-20",
+    "z": 0,
+    "kuralSurumu": 158
    },
    "kolay": {
     "yuzde": 91,
@@ -378,10 +396,12 @@
   },
   "alphadrake": {
    "normal": {
-    "yuzde": 42,
+    "yuzde": 60,
     "tohum": 100,
-    "imza": "k29-batak-adalar|15|{\"alphadrake\":1}|null||[[\"alphadrake\",{\"can\":1.2,\"hasar\":1.25,\"isabet\":3,\"dc\":3,\"ac\":3}]]",
-    "tarih": "2026-12-12"
+    "imza": "k29-batak-adalar|15|{\"alphadrake\":1}|null||i2|[[\"alphadrake\",{\"can\":1.2,\"hasar\":1.25,\"isabet\":3,\"dc\":3,\"ac\":3}]]",
+    "tarih": "2026-12-20",
+    "z": 0,
+    "kuralSurumu": 158
    },
    "kolay": {
     "yuzde": 83,
@@ -392,10 +412,12 @@
   },
   "alphawyrm": {
    "normal": {
-    "yuzde": 24,
+    "yuzde": 26,
     "tohum": 100,
-    "imza": "k29-batak-adalar|20|{\"alphawyrm\":1}|null|",
-    "tarih": "2026-12-12"
+    "imza": "k29-col-kanyon-nehri|20|{\"alphawyrm\":1}|null||i2|[[\"alphawyrm\",{\"can\":1.25,\"hasar\":1.25,\"isabet\":3,\"dc\":3,\"ac\":3}]]",
+    "tarih": "2026-12-20",
+    "z": 0,
+    "kuralSurumu": 158
    },
    "kolay": {
     "yuzde": 81,
@@ -406,10 +428,12 @@
   },
   "gamlet": {
    "normal": {
-    "yuzde": 67,
+    "yuzde": 75,
     "tohum": 100,
-    "imza": "k29-dag-karakol|5|{\"gamlet\":1}|null||[[\"gamlet\",{\"can\":0.87,\"hasar\":0.9}]]",
-    "tarih": "2026-12-11"
+    "imza": "k29-dag-karakol|5|{\"gamlet\":1}|null||i2|[[\"gamlet\",{\"can\":0.87,\"hasar\":0.9}]]",
+    "tarih": "2026-12-20",
+    "z": 0,
+    "kuralSurumu": 158
    },
    "kolay": {
     "yuzde": 80,
@@ -420,10 +444,12 @@
   },
   "gammyr": {
    "normal": {
-    "yuzde": 58,
+    "yuzde": 61,
     "tohum": 100,
-    "imza": "k29-dag-karakol|10|{\"gammyr\":1}|null||[[\"gammyr\",{\"can\":0.9,\"hasar\":0.9}]]",
-    "tarih": "2026-12-11"
+    "imza": "k29-dag-karakol|10|{\"gammyr\":1}|null||i2|[[\"gammyr\",{\"can\":0.9,\"hasar\":1.2,\"isabet\":3,\"dc\":3,\"ac\":2}]]",
+    "tarih": "2026-12-20",
+    "z": 0,
+    "kuralSurumu": 158
    },
    "kolay": {
     "yuzde": 71,
@@ -434,10 +460,12 @@
   },
   "gammadrake": {
    "normal": {
-    "yuzde": 45,
+    "yuzde": 26,
     "tohum": 100,
-    "imza": "k29-dag-karakol|15|{\"gammadrake\":1}|null|",
-    "tarih": "2026-12-11"
+    "imza": "k29-dag-karakol|15|{\"gammadrake\":1}|null||i2",
+    "tarih": "2026-12-20",
+    "z": 0,
+    "kuralSurumu": 158
    },
    "kolay": {
     "yuzde": 77,
@@ -1019,6 +1047,27 @@
     "imza": "k29-buzul-acik|20|{\"ancient-silver-dragon\":1}|{\"kurtarmaAvantaji\":[\"con\"],\"geciciCan\":400}|",
     "tarih": "2026-12-16"
    }
+  }
+ },
+ "gevsek": {
+  "not": "GEM-KILIT-158 (kullanıcı çerçevesi 2026-12-19: ejderha dengesi çok uzadı; gem hatlarında tek ayar turu, yalnız Normal): kabul aralığı hedefin ±10 puan gevşetilmişi. Girmeyen satır `istisna`'da \"yaklaşık, ayar bekliyor\". Kolay satırları bu turda ölçülmedi (bekliyor).",
+  "mucevher": {
+   "1": [
+    55,
+    80
+   ],
+   "2": [
+    40,
+    75
+   ],
+   "3": [
+    25,
+    60
+   ],
+   "4": [
+    15,
+    40
+   ]
   }
  }
 }

@@ -9,7 +9,7 @@ import gemTam3 from '../../data/gem-tam3.json';
 import senaryolar from '../../data/sim-senaryolar.json';
 import v2Ayar from '../../data/v2-harita.json';
 
-const GEM3 = gemTam3 as unknown as { ayar: Record<string, object>; s138?: Record<string, object>; s140?: Record<string, object>; s142?: Record<string, object> };
+const GEM3 = gemTam3 as unknown as { ayar: Record<string, object>; s138?: Record<string, object>; s140?: Record<string, object>; s142?: Record<string, object>; s158?: Record<string, object>; s159?: Record<string, object> };
 export type Zorluk = 'normal' | 'kolay';
 export interface BossSatir {
   id: string; senaryo: string; seviye: number; normal: Record<string, number>; kolay: Record<string, number>;
@@ -36,6 +36,11 @@ export interface OlcumDosyasi {
    * aralık denetlenmez (aile sırası eski ölçümle denetlenir); ölçüm güncel ayarla kaydedilince listeden çıkarılmalı (test denetler).
    */
   bekliyor?: Record<string, string>;
+  /**
+   * GEM-KILIT-158 (kullanıcı çerçevesi 2026-12-19): taş ejderha Normal satırlarında `hedef.mucevher` yerine geçen gevşek aralık
+   * (evre → [alt, üst]; hedefin ±10 puan gevşetilmişi). Aralığa girmeyen satır `istisna`'da "yaklaşık, ayar bekliyor".
+   */
+  gevsek?: { not: string; mucevher: Record<string, [number, number]> };
   satirlar: Record<string, Partial<Record<Zorluk, Olcum>>>;
 }
 
@@ -59,9 +64,9 @@ export function ayarImzasi(b: BossSatir, d: Zorluk): string {
   const senaryo = (kolay ? b.kolaySenaryo : undefined) ?? b.senaryo;
   const seviye = (kolay ? b.kolaySeviye : undefined) ?? b.seviye;
   const destek = kolay ? b.kolayDestek ?? null : null;
-  // Taş ejderhada denge katmanı da ayardır (`data/gem-tam3.json` `ayar` + 138 `s138` + 140 `s140` + 142 `s142`): listedeki her taş ejderhanınki (eşlikçi dahil).
-  const gemIds = Object.keys(b[d]).filter((id) => GEM3.ayar[id] || GEM3.s138?.[id] || GEM3.s140?.[id] || GEM3.s142?.[id]).sort();
-  const gem = gemIds.length ? `|${JSON.stringify(gemIds.map((id) => [id, { ...GEM3.ayar[id], ...GEM3.s138?.[id], ...GEM3.s140?.[id], ...GEM3.s142?.[id] }]))}` : '';
+  // Taş ejderhada denge katmanı da ayardır (`data/gem-tam3.json` `ayar` + 138 `s138` + 140 `s140` + 142 `s142` + 158 `s158` + 159 `s159`): listedeki her taş ejderhanınki (eşlikçi dahil).
+  const gemIds = Object.keys(b[d]).filter((id) => GEM3.ayar[id] || GEM3.s138?.[id] || GEM3.s140?.[id] || GEM3.s142?.[id] || GEM3.s158?.[id] || GEM3.s159?.[id]).sort();
+  const gem = gemIds.length ? `|${JSON.stringify(gemIds.map((id) => [id, { ...GEM3.ayar[id], ...GEM3.s138?.[id], ...GEM3.s140?.[id], ...GEM3.s142?.[id], ...GEM3.s158?.[id], ...GEM3.s159?.[id] }]))}` : '';
   return [senaryo, seviye, JSON.stringify(sirali(b[d])), JSON.stringify(destek), b.binici ?? '', `i${senaryoIzgarasi(senaryo)}`].join('|') + gem;
 }
 
@@ -69,6 +74,8 @@ export const ejderhaSatirlari = (rows: BossSatir[]): BossSatir[] => rows.filter(
 
 export function hedefAraligi(f: OlcumDosyasi, b: BossSatir, d: Zorluk): [number, number] {
   if (d === 'kolay') return f.hedef.kolay;
+  const g = b.mucevher ? f.gevsek?.mucevher[String(b.evre)] : undefined;
+  if (g) return g;
   const t = (b.mucevher ? f.hedef.mucevher : f.hedef.renkli)[String(b.evre)];
   if (!t) throw new Error(`${b.id}: evre ${b.evre} için hedef yok`);
   return t;

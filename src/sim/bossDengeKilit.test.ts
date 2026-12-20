@@ -46,6 +46,17 @@ describe('DENGE-SIFIR: ejderha boss dengesi kilidi', () => {
     const { bekliyor: _b, ...bekleyensiz } = f;
     expect(kilitSorunlari(bekleyensiz, rows).some((x) => x.startsWith('ancient-blue-dragon normal: ölçüm eski ayarla'))).toBe(true);
   });
+  it('GEM-KILIT-158: gevşek aralık yalnız taş ejderha Normal satırlarında (renkli ve Kolay katı hedefle)', () => {
+    const ej = ejderhaSatirlari(rows);
+    const gem = ej.find((x) => x.mucevher && x.evre === 3)!;
+    const renkli = ej.find((x) => x.renkli && x.evre === 3)!;
+    const g: OlcumDosyasi = { ...f, gevsek: { not: 'deneme', mucevher: { '3': [25, 60] } } };
+    expect(hedefAraligi(g, gem, 'normal')).toEqual([25, 60]);
+    expect(hedefAraligi(g, gem, 'kolay')).toEqual(f.hedef.kolay);
+    expect(hedefAraligi(g, renkli, 'normal')).toEqual(f.hedef.renkli['3']);
+    const { gevsek: _g, ...katı } = g;
+    expect(hedefAraligi(katı, gem, 'normal')).toEqual(f.hedef.mucevher['3']);
+  });
   it('V2-OLCUM-IMZA: imzada senaryonun ızgarası (veriden; test ortamının v1 ayarından bağımsız)', () => {
     expect(senaryoIzgarasi('k29-col-gemi-enkazi')).toBe(2);
     expect(senaryoIzgarasi('k36-iskele')).toBe(1);

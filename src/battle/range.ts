@@ -5,7 +5,8 @@
  */
 import { kalan100On } from './kalan100Surum';
 import { burrowTargetProblem } from './burrow';
-import { gemSigmaGizli } from './gemImzaCore';
+import { gemSigmaGizli, gemSpec } from './gemImzaCore';
+import { sigmaGorunmezOn } from './sigmaGorunmezSurum';
 import { SU_ALTI } from './dalisCore';
 import { suAlti127On } from './suAlti127Surum';
 import { submerged } from './underwaterCore';
@@ -108,9 +109,14 @@ export function checkReach(
     // Mekanik matris K01 (kullanıcı kararı, sürüm 83): SRD 5.2.1 Charmed "You can't attack the charmer or target the charmer
     // with damaging abilities or magical effects." Yalnız saldırı ve zarar veren etki yasak; zarar vermeyen büyü serbest.
     && !(reach.kind === 'effect' && reach.harmless && matrisOn(state))) return fail(`${attacker.name} büyülenmiş (Charmed): ${target.name} hedef alınamaz.`);
-  if (target.hidden && target.side !== attacker.side && !knowsWhere(state, attacker, target)) {
+  // Görev SIGMA-GORUNMEZ (159+, SRD 5.2.1 s. 14 "Unseen Attackers and Targets"): gizlenmiş Sigma'ya yer tahminiyle saldırılır,
+  // dezavantajlı (motorda gizlenmiş yaratık yürüyünce açığa çıktığından tahmin edilen yer gizlendiği altıgendir). Başka yaratık aynen.
+  const tahmin = !!target.hidden && target.side !== attacker.side && !knowsWhere(state, attacker, target)
+    && sigmaGorunmezOn(state) && gemSpec(state, target)?.hat === 'sigma';
+  if (target.hidden && target.side !== attacker.side && !knowsWhere(state, attacker, target) && !tahmin) {
     return fail(`${target.name} gizlenmiş: hedef alınamaz, önce Ara ile bulunmalı.`);
   }
+  const tahminSrc: ModeSource[] = tahmin ? [{ effect: 'disadvantage', reason: 'Yer tahmini (görülmeyen hedef)' }] : [];
   // Görev GEM-KADIM-DENGE (131+): görünmez Sigma'nın yeri açığa çıkmamışsa (saldırı/nefes sonraki turuna dek açar) karşı taraf
   // hedef seçemez; onu gören (See Invisibility, Truesight, Blindsight, Faerie Fire) seçer. Alan hasarı bu yoldan geçmez.
   if (target.side !== attacker.side && gemSigmaGizli(state, target) && !canSeeTarget(state, attacker, target)) {
@@ -120,7 +126,7 @@ export function checkReach(
   if (target.side !== attacker.side && zulmetGizli(state, attacker, target, (h) => lightLevelAt(state, h), truesightRange(state, attacker))) {
     return fail(`${target.name} karanlıkta: ışıksız (Lightless), hedef alınamaz.`);
   }
-  if (!state.map || !attacker.pos || !target.pos) return { ok: true, sources: [], cover: 0 };
+  if (!state.map || !attacker.pos || !target.pos) return { ok: true, sources: tahminSrc, cover: 0 };
   // Kuyruk K73c (sürüm 64+): yer altındaki saldıramaz; yer altındakini yalnız kazan ya da tremorsense'i olan hedefler.
   const dig = burrowTargetProblem(state, attacker, target, reachFt(state, attacker, target, hexToFt(gap(state, attacker, target), state)));
   if (dig) return fail(dig);
@@ -141,7 +147,7 @@ export function checkReach(
   // Kuyruk K71d (sürüm 59+, K9): mutlak yükseklik farkı (katmanlı haritada zemin dahil).
   const up = k9Ft(state, target) - k9Ft(state, attacker);
   const ft = hj && up > 0 ? Math.max(hexToFt(d, state), up - hj) : reachFt(state, attacker, target, hexToFt(d, state));
-  const sources: ModeSource[] = [];
+  const sources: ModeSource[] = [...tahminSrc];
   // Gizlenmiş saldıran görünmez sayılır: saldırı zarında avantaj (ardından ortaya çıkar).
   if (attacker.hidden) sources.push({ effect: 'advantage', reason: 'Gizlenmiş saldıran' });
   if (reach.kind === 'melee') {

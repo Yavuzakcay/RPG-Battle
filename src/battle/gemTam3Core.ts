@@ -8,6 +8,7 @@ import { DENGE_SIFIR_VERSION } from './dengeSifirSurum';
 import { GEM_DOGRULA_VERSION } from './gemDogrulaSurum';
 import { OMEGA_DREN_VERSION } from './omegaDrenSurum';
 import { GOVDE158_VERSION } from './govde158Surum';
+import { SIGMA_GORUNMEZ_VERSION } from './sigmaGorunmezSurum';
 import { gemHatOf } from './gemTam2Core';
 import type { Monster } from '../data';
 
@@ -16,13 +17,13 @@ import type { Monster } from '../data';
 export interface GemSaldiriAyar { recharge?: number; zar?: string; alanFt?: number }
 export interface GemAyar { can?: number; hasar?: number; isabet?: number; dc?: number; ac?: number; saldiri?: Record<string, GemSaldiriAyar> }
 /** `gerekce`: ±%25'i aşan kol (`<kimlik>.<kol>`) ve gerekçesi. */
-export const GEM3 = data as unknown as { ayar: Record<string, GemAyar>; gerekce?: Record<string, string>; s138?: Record<string, GemAyar>; s140?: Record<string, GemAyar>; s142?: Record<string, GemAyar>; s158?: Record<string, GemAyar> };
+export const GEM3 = data as unknown as { ayar: Record<string, GemAyar>; gerekce?: Record<string, string>; s138?: Record<string, GemAyar>; s140?: Record<string, GemAyar>; s142?: Record<string, GemAyar>; s158?: Record<string, GemAyar>; s159?: Record<string, GemAyar> };
 
 /**
  * Görev DENGE-SIFIR (138+): `s138` satırı aynı kimliğin 135 ayarının üstüne yazılır (yalnız verilen kollar). Görev
  * GEM-IMZA-DOGRULA (140+): `s140` onun da üstüne (Alfa: yüzücü yapay zekâsı düzelince yeniden ayar). Görev OMEGA-DREN (142+):
  * `s142` onun üstünde (Omegazar: nefesin can düşüşü bağlanınca). Görev GOVDE-158 (158+): `s158` en üstte (çok altıgenli gövde
- * düzeltmelerinden sonra yeniden ayar, DECISIONS.md GOVDE-158).
+ * düzeltmelerinden sonra yeniden ayar, DECISIONS.md GOVDE-158). Görev SIGMA-GORUNMEZ (159+): `s159` en üstte (Sigma SRD görünmezliği).
  */
 export function gemAyarAt(id: string, v: number): GemAyar | undefined {
   const a = GEM3.ayar[id];
@@ -30,7 +31,8 @@ export function gemAyarAt(id: string, v: number): GemAyar | undefined {
   const c = v >= GEM_DOGRULA_VERSION ? GEM3.s140?.[id] : undefined;
   const e = v >= OMEGA_DREN_VERSION ? GEM3.s142?.[id] : undefined;
   const f = v >= GOVDE158_VERSION ? GEM3.s158?.[id] : undefined;
-  return b || c || e || f ? { ...a, ...b, ...c, ...e, ...f } : a;
+  const g = v >= SIGMA_GORUNMEZ_VERSION ? GEM3.s159?.[id] : undefined;
+  return b || c || e || f || g ? { ...a, ...b, ...c, ...e, ...f, ...g } : a;
 }
 
 /** "XdY+Z" zarını k ile ölçekler (zar sayısı en az 1, sabit yuvarlanır); ayrıştırılamazsa aynen. */

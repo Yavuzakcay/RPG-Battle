@@ -867,7 +867,7 @@
     {
       "id": "alphawyrm",
       "ad": "Alphazar (Kadim)",
-      "senaryo": "k29-batak-adalar",
+      "senaryo": "k29-col-kanyon-nehri",
       "seviye": 20,
       "normal": {
         "alphawyrm": 1
@@ -941,7 +941,7 @@
     {
       "id": "gammawyrm",
       "ad": "Gammazar (Kadim)",
-      "senaryo": "k29-dag-karakol",
+      "senaryo": "k29-dag-kayalik",
       "seviye": 20,
       "normal": {
         "gammawyrm": 1
