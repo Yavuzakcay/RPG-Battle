@@ -54,6 +54,115 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
   Multiattack'ı yapabileceği yere yürür" düzeltmesi yalnız çok altıgenli gövdede. Tek altıgenli canavarda da aynı kalıp olabilir
   (erişimi Multiattack'tan uzun tek saldırısı olan canavar o erişimde durup her tur tek saldırı yapar). Düzeltme parti senaryolarının
   sonuçlarını değiştirir: yeni kural sürümü ve 3–4 senaryolu regresyon ister.
+## FUZYON-EK-4: dört yaratık daha füzyon sayılır (2026-12-20; kural sürümü ve kayıt sürümü değişmedi)
+
+- **Ne (kullanıcı kararı):** Dikenli Kaplan (`quill-pard`, Thorned Tiger: Tiger + kirpi), Göl Atı (`lake-horse`: Riding Horse + yılan
+  balığı), Buz Altı Kapanı (`ice-lurker`: Giant Toad + balık) ve Zulmet (`zulmet`: fener balığı + maymun) füzyon; hikâyede Kara
+  Malek'in deneyleri. Yürüyen Koru, Bone Keeper ve Boynuzlu Avcı normal canavar kalır.
+- **Yalnız etiket ve hikâye:** `kaynak` (`yeni-1`), tür (Beast değil), stat, CR, ortam ve grup aynı. İşaret `data/canavarlar-yeni.json`
+  `ebeveyn` (kaynak `scripts/lib/yeni-anlati.mjs` `FUZYON_EK`; elle düzenlenmez), çalışma anında `fuzyonEk` ve tek sorgu
+  `isFusionMonster` (`src/data/index.ts`). Motor bunu okumaz: Wild Shape/Polymorph havuzu `kaynak: fuzyon` + `data/fuzyon-bicim.json`'a
+  bakar, dördü havuzda değil.
+- **Görünen yerler:** Game Master seçicisinin "Füzyon" katı (kademelerden çıkar; satırda "Füzyon · <grup>") ve Dungeondex'in Füzyon
+  sekmesi (26 → 30; ilk etiket "Füzyon", "Ebeveynler" satırı). Anlatının sonuna TR/EN köken cümlesi.
+- **"Dikenli Pars":** ikinci kayıt yok; ad KESIM-VE-EKLEME sonrasında zaten "Dikenli Kaplan / Thorned Tiger" olmuştu, birleştirme gerekmedi.
+- **Yorum ⚠:** kullanıcının "yılanbalığı/balık" seçeneğinden yılan balığı (Eel) yazıldı; EN karşılıkları Hedgehog, Fish, Anglerfish, Monkey.
+- **Kanıt:** önce/sonra karşılaştırmada dosyanın yalnız `_not`, `anlati` (dört kayıt) ve `ebeveyn` alanları farklı. Test
+  `src/data/yeniCanavarlar.test.ts` "FUZYON-EK-4"; ekran `docs/sabah/fuzyon-ek-4/fuzyon.png`.
+
+## ODA-8f-2: kampanya notları ve oturum özeti (2026-12-20; ODA_PROTOKOL 6 → 7; kural sürümü 158, SAVE_VERSION 43, karakter kayıt sürümü 4 ve KAMPANYA_SURUM 1 değişmedi)
+
+- **Ne:** plan `harita/belgeler/ODA-TASARIM.md` §11.4. Notlar kampanyada (Game Master cihazı), host oturum boyunca yetkili;
+  oyuncuya yalnız `herkes` notu gider, `gm` notu hiçbir zarfta Game Master dışına çıkmaz, oyuncunun `kendime` notu kendi
+  cihazında (`rpg-battle-notlarim`). "Oturumu bitir" taslak özeti (katılanlar, savaşlar ve düşenler, seviye atlayanlar, açık d20
+  zarlarında doğal 20/1) Game Master düzenler, `oturumId`'li `herkes` notu olarak yayınlanır, oturum kapanır.
+- **Plandan farklar (kararım):** yazar kimliği kampanya oyuncu kimliği (8f-1 modeli; Game Master null); ayrı `oturum_ozeti`
+  mesajı yok (özet bir nottur, `not_degisti` ile gider); kimliksiz ve susturulan oyuncu not yazamaz, okur; oturum bitince oda
+  açık kalırsa yeni oturum kendiliğinden açılmaz ("Yeni oturum başlat"); not etiketleri yok. Sınırlar: kampanya başına 200 not ve
+  400 000 karakter (localStorage payı), oyuncu dakikada 10 yazma/silme.
+- **Savaşa dokunmaz:** determinizm testi (`src/room/masa/determinizm.test.ts`) her komutta oyuncu ve Game Master not trafiğiyle
+  (eski sürümden düzenleme dahil) aynı olayları, durumu ve replay'i veriyor; not metni savaş olaylarına girmiyor.
+- **Doğrulama:** typecheck; `src/room` (protokol, host, istemci, kampanya, notlar, determinizm), `src/screens/masa`,
+  `od1-oda`, `oda6Canli`, `odaSunucu`, `modulBaslatma` + `kancaYaprak`; build (ana parça 460,31 kB / 500 kB, değişmedi); uçtan uca
+  `node scripts/oda8f2-e2e.mjs --ekran` (`docs/oda-8/notlar.png`) ve `oda8f-e2e.mjs`. `check:harita`, `check:ses` dokunulmadı; tam
+  `npm test` çalıştırılmadı. Protokol değiştiği için yayında önce aktarıcı, sonra oyun yayınlanır.
+
+## CEKIRDEK-3: çekirdekte dilden bağımsız sıralama ve zorunlu `rng` (2026-12-20; kural sürümü 158, SAVE_VERSION 43, karakter kayıt sürümü 4, ODA_PROTOKOL 6 değişmedi)
+
+- **Ne:** plan `harita/belgeler/CEKIRDEK-3-PLAN.md` (APK öncesi listesinin 6. maddesi). Çekirdekte eşitlik bozma
+  `localeCompare` yerine `src/rules/order.ts` `cmpCode` (UTF-16 kod birimi): 33 çağrı (`src/battle` 27, `rules/advancement.ts`,
+  `map/maps.ts` 2, `map/izgara/veri.ts`, `content/store.ts`, `content/paketDurum.ts` hikâye tablosu). `rollDie`, `rollDice`,
+  `rollExploding`, `rollD20`, `resolveAttack`, `resolveSave`, `shortRest` varsayılan `Math.random` almaz; buna dayanan iki test
+  `rng`'yi açıkça verir. Arayüz ad sıralamaları (`src/ui`, `src/screens`) kullanıcının dilinde kalır.
+- **Kanıt kuralı (kullanıcı):** önce/sonra kanıtında bir çağrıda fark çıkarsa o çağrıya dokunulmaz. Kanıt: matris regresyonu,
+  `govde158`, `kanca122Regresyon`, `yz114Regresyon`, `bossEsya113Regresyon`, `kayitSurumleri` (44 fikstür) önce ve sonra 79/79,
+  hem varsayılan dille hem `LANG=tr_TR.UTF-8`; dil testi `node scripts/cekirdek3-dil.mjs` (`src/sim/cekirdek3Dil.ts`) 18 imza
+  tr = en ve önce = sonra. Eşdeğerlik testi `src/rules/order.test.ts`: gerçek anahtar kümelerinde `cmpCode`, Türkçe ve İngilizce
+  harmanlama her ikilide aynı sırayı verir.
+- **Açık iş: dokunulmayan iki çağrı ⚠ (kullanıcı kararı 2026-12-20: bu görevde kod değişmez, ayrı görevde karar verilecek):** `battle/imza122.ts` zıpkın sırası tur anahtarını ("tur:sıra") dizgi olarak
+  karşılaştırıyor; kod biriminde "10:1" < "1:5", harmanlamada tersi (10. turdan sonra sıra değişirdi; tr ile en arasında fark yok).
+  `content/paketDurum.ts` "en sık ilkel" eşitliği camelCase adlarda ("buyuluVurus" / "buyuVer") farklı; yalnız
+  `PAKET-DURUM.md` sırası. Kilit testi `src/data/cekirdekBelirlenim.test.ts` ikisini gerekçeli istisna sayar; başka
+  `.localeCompare(` ya da `= Math.random` (çekirdek: `battle`, `rules`, `map`, `room`, `content`, `journey`) kırmızı yanar.
+  Açık iş 1: imza122 zıpkın sırası için tur anahtarını sayısal karşılaştırmak (önce tur, sonra sıra) davranış değişikliğidir;
+  10. turdan sonraki zıpkın sırasını değiştirebilir, bu yüzden kural sürümü ister. Açık iş 2: paketDurum "en sık ilkel"
+  eşitliği yalnız belge sırasıdır, `cmpCode`'a geçmek kural sürümü istemez. İkisi kapanınca kilit testindeki istisna sayısı düşürülür.
+- **Kapsam dışı:** `structuredClone` (plan adım 5) APK kabuk görevinde WebView sürümüyle birlikte; `room/code.ts` ve
+  `room/adapters/websocket.ts`'teki `Math.random` oyun durumuna girmez.
+- **Doğrulama:** typecheck, yukarıdaki testler, `modulBaslatma` + `kancaYaprak`, `order`/`cekirdekBelirlenim`/`combat`/`dice`
+  testleri, build (ana parça 460,31 kB / 500 kB). `check:harita`, `check:ses` dokunulmadı; tam `npm test` çalıştırılmadı.
+
+## APK-ONCESI: APK öncesi eksik listesi ve CEKIRDEK-3 planı (2026-12-20; yalnız belge, kural ve kayıt sürümü aynı)
+
+- **Belge:** `harita/belgeler/APK-ONCESI.md`: APK'yı doğrudan engelleyen 7 madde (Android kabuğu, simge/manifest, ≈266 MB varlık,
+  yalnız `localStorage`, telefonda YZ süresi, çekirdekte dile bağlı sıralama, mağaza metinleri), test/denge, görsel, harita, EN,
+  kısmi özellik, kullanıcı kararı bekleyenler ve APK sonrasına kalanlar. DURUM-2026-11-20'nin bayat engelleri (`icerik/` APK'da
+  yok, Dungeondex ekranı yok) düzeltildi.
+- **Kullanıcı kararı:** listenin 6. maddesi (CEKIRDEK-AYRIM adım 3) önce, ayrı görev olarak; plan `harita/belgeler/CEKIRDEK-3-PLAN.md`,
+  onay bekliyor.
+- **Bulgu:** odada oyuncu cihazı savaşı yeniden hesaplamaz; host'un olaylarını yalnız reducer'la uygular (`room/client.ts`), her 20
+  yayında özet denetimi ayrışmayı tam anlıkla onarır. Motordaki 28 `localeCompare` olay üreten ya da YZ işlevlerinde, reducer
+  zincirinde yok; dile bağlı sıralama bugün cihazlar arası ayrışma üretmez. Asıl risk test/sim altınlarının makineler arası
+  (`tr-TR` ↔ `en-US`) tekrarlanabilirliği. `Math.random` varsayılanlarına yalnız 2 test dayanıyor (geçici `tsc` ölçümü, geri alındı).
+  `CEKIRDEK-AYRIM.md` §8'e yönlendirme satırı eklendi.
+
+## ODA-8f-1: Kampanya ve cihaz kimliği (2026-12-19; kural sürümü (158), SAVE_VERSION 43, karakter kayıt sürümü 4, ODA_SURUM 2 değişmedi; ODA_PROTOKOL 5 → 6)
+
+- **Bölme (plan izniyle):** ODA-8f iki PR. 8f-1 (bu) yerel kampanya, cihaz kimliği, bilinen oyuncunun onaysız girişi, kopyanın
+  sürmesi, engel; 8f-2 notlar ve oturum özeti (protokol 7). Sonraki dilimlerin numaraları birer daha kayar (8g 8, 8j 9).
+- **Ne:** Game Master odada "📜 Kampanya" katından kampanya başlatır (yalnız bu cihazda, `rpg-battle-kampanya`, `KAMPANYA_SURUM` 1;
+  odada isteğe bağlı `kampanyaId`). Oda kodu her oturumda değişse de oyuncu tanınır: bilinen oyuncu katılım onayı açıkken de onaysız
+  girer, karakterinin odadaki son hâli kendiliğinden gelir (oyuncunun cihazında asıl karaktere yazılır, ODA-6a yolu). Oturum oda
+  çevrimiçi açılınca başlar (sayfa yenilenince aynı oturum sürer), kapanınca biter; biten savaş (harita, sonuç, tur) açık oturuma.
+  Oyuncu listesinde Engelle/Engeli kaldır ve Unut; dışa/içe aktarma (JSON, `dice-and-hex-kampanya`) ve Kampanyayı sil.
+- **Kimlik ⚠ (plandan sapma):** plan "HMAC(sır, nonce)" diyordu; Game Master sırrı bilmeden HMAC'i doğrulayamaz. Yerine Game
+  Master anahtarı kalıbı (§10.2): oyuncu cihazı 128 bit sırrı (`rpg-battle-cihaz`) kimseye göndermez; kampanyaya özel sırrı
+  `HMAC(cihazSırrı, "dice-hex/kampanya/" + kampanyaId)`'nin ilk 128 bitini yalnız o kampanyanın Game Master'ına gönderir; Game Master
+  yalnız SHA-256 özetinin ilk 80 bitini (oyuncu kimliği) saklar. Game Master öbür kampanyalarda oyuncuyu taklit edemez, kayıt (ve
+  ileride 8h bulutu) sızsa sır sızmaz. SHA-256/HMAC saf JS (`src/room/masa/cihaz.ts`): yerel ağ odası http'den açılınca tarayıcı
+  `crypto.subtle` vermez. Kurtarma kodu (32 onaltılık hane) oyuncunun "🔑 Cihaz kimliği" katında; başka cihaza girilince eski kimlik
+  o cihazda değişir. P-256 anahtar çifti gerekmedi.
+- **Protokol 6 ⚠:** aktarıcı adaydan (henüz kabul edilmemiş bağlantı) yalnız `katil` geçirir; ayrı bir kanıt mesajı host'a ulaşmazdı.
+  Bu yüzden tek yeni mesaj host → oyuncu `kampanya_sor { kampanyaId }`; oyuncu aynı `katil`'i `kampanyaId` + `kampanyaSir` ile yeniden
+  yollar (alanlar isteğe bağlı, doğrulanır). Aktarıcı kodu değişmedi; YAYIN-OTO protokol değiştiği için yine önce aktarıcıyı yayınlar.
+- **Devralma:** aynı oyuncu kimliğinin kopuk eski üyeliği (sekme kapandı, oturum anahtarı kayboldu) yeni bağlantıya geçer: kopyalar,
+  rol, karar, özel mesajlar, susturma, açık zar/tepki istemleri, bekleyen savaş sonuçları. Savaşta karakterin sahibi `ownerId`
+  (karakter kimliği), üye kimliği değil; savaş olaylarına dokunulmaz. Eski üye bağlıysa (aynı cihazda iki sekme) devralma yok, iki üye.
+- **Plandan diğer farklar:** oda ayarları kampanyaya kopyalanmaz, odada kalır (tek kaynak); "engelle" (Apple 1.2, §11.12) bu dilimde:
+  engelli `red{onay}` alır, odadaysa susturulur, onay bekleyen engellenince reddedilir; "Oturumu bitir" düğmesi 8f-2'de oturum
+  özetiyle gelir, şimdilik oturum oda kapanınca biter.
+- **Önceki hata (ODA-5'ten kalma):** aktarıcı reddedilen adayın bağlantısını kapatıyordu; oyuncu cihazı bunu kopma sayıp 4 sn sonra
+  yeniden katılıyor, reddedilen istek Game Master'a tekrar düşüyordu. Artık `red` alan istemci kendiliğinden yeniden bağlanmaz
+  (`odaCanli.ts` `reddedildi`; yeni katılımda sıfırlanır). Uçtan uca betik 9 sn bekleyip yeni istek gelmediğini sınar.
+- **Gizlilik:** kampanya ve kimlik yalnız cihazlarda; sunucuda hiçbir şey saklanmaz (aktarıcı yükü açmaz). Kampanya sırrı yalnız
+  oyuncu → Game Master `katil`'inde gider; testte host'tan çıkan hiçbir zarfta yok.
+- **Determinizm:** `src/room/masa/determinizm.test.ts`'e kampanya trafiği: oda kampanyaya bağlı, katılım onayı açık, bilinen ikinci
+  cihaz 12 adımda bir kopup yeni kimlikle döner ve eski üyeliğini devralır. Olaylar, durum ve replay aynı; oyuncu kimliği savaşa girmez.
+- **Doğrulama:** typecheck ve build geçti (ana parça 460,35 kB / 500 kB; `KampanyaPaneli` tembel parça 8,26 kB); ilgili 25 test dosyası,
+  162 test geçti (yeni `src/room/masa/kampanya.test.ts` 12, `src/screens/masa/kampanyaPaneli.test.tsx` 4; SHA-256 FIPS ve HMAC RFC 4231
+  vektörleri). `node scripts/oda8f-e2e.mjs --ekran` geçti (iki oturum, onaysız dönüş, kopya sürmesi, red sonrası yeniden istek yok;
+  `docs/oda-8/kampanya.png`). `check:harita` ve `check:ses`: dokunulmadı (harita, savaş çizimi ve ses değişmedi). Tam `npm test`
+  çalıştırılmadı.
 
 ## ASA-YENIDEN-RENK: beş Wizard asasının yeni çizimi (2026-12-19; kural ve kayıt sürümü aynı, yalnız görünüm)
 

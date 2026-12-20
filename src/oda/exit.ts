@@ -2,10 +2,17 @@
 import type { BattleState } from '../battle/types';
 import { loadRooms, saveRooms, unlockRoom, updateRoom } from './store';
 import type { SonSavas } from './model';
+import { kampanyaGuncelle } from './kampanyaStore';
+import { savasEkle } from '../room/masa/kampanya';
 
 export function roomBattleExit(roomId: string, final: BattleState | null | undefined): void {
   if (!final || final.status !== 'finished') return; // bitmedi: kayıtlı savaş için kilit sürer
   const sonuc: SonSavas['sonuc'] = final.winner === 'party' ? 'zafer' : 'yenilgi';
   const son: SonSavas = { zaman: new Date().toISOString(), harita: final.map?.id ?? '', sonuc };
   saveRooms(updateRoom(loadRooms(), roomId, (o) => unlockRoom(o, son)));
+  // Görev ODA-8f: kampanyalı odada biten savaş açık oturuma yazılır.
+  const kid = loadRooms().find((o) => o.id === roomId)?.kampanyaId;
+  // Görev ODA-8f-2: savaş sonunda 0 HP'de ya da ölü parti üyeleri (oturum özeti; çağrılan yaratıklar sayılmaz).
+  const dusenler = Object.values(final.combatants ?? {}).filter((c) => c.side === 'party' && !c.summon && (c.life !== 'alive' || c.hp <= 0)).map((c) => c.name).slice(0, 12);
+  if (kid) kampanyaGuncelle(kid, (k) => savasEkle(k, { zaman: son.zaman, harita: son.harita, sonuc, tur: final.round ?? 0, ...(dusenler.length ? { dusenler } : {}) }, son.zaman));
 }

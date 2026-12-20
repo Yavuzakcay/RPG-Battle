@@ -40,6 +40,7 @@ import type { Ability } from '../rules/abilities';
 import type { CharacterSheet } from '../rules/stats';
 import { resourceLeft, type ActiveEffect, type BattleEvent, type BattleState, type Combatant, type ExtraDamage, type UsableFeature } from './types';
 import { hexesWithin, hexToFt, type HexScaleSrc } from '../rules/hexScale';
+import { cmpCode } from '../rules/order';
 
 type Etki = Record<string, unknown> & { name: string; sure: number; sureEfsanevi?: number; icon?: string };
 export interface ImzaSpec {
@@ -416,7 +417,7 @@ function refrainTarget(state: BattleState, actor: Combatant, spec: ImzaSpec, tar
   const p = imzaPasifler(actor).find((x) => x.ozellik === 'refrain')?.etki.nakarat as { menzilFt: number } | undefined;
   if (!p) return null;
   return Object.values(state.combatants).filter((c) => alive(c) && c.id !== first.id && c.id !== actor.id && c.side === first.side && c.pos
-    && hexToFt(gap64(state, first, c), state) <= p.menzilFt).sort((a, b) => gap64(state, first, a) - gap64(state, first, b) || a.id.localeCompare(b.id))[0] ?? null;
+    && hexToFt(gap64(state, first, c), state) <= p.menzilFt).sort((a, b) => gap64(state, first, a) - gap64(state, first, b) || cmpCode(a.id, b.id))[0] ?? null;
 }
 
 /** Aynı adlı etkilerin sınırı: sınırı aşacak kadar eskisi biter (en erken biteni önce). */

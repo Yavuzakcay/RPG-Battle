@@ -5,7 +5,7 @@
  */
 import { beforeAll, describe, expect, it } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { armor, classes, fuzyonMonsters, items, kadimMonsters, loadMonsters, muhurMonsters, monsters, obtainable, races, spells, weapons, yeniMonsters } from '../data';
+import { armor, classes, fuzyonEk, fuzyonMonsters, items, kadimMonsters, loadMonsters, muhurMonsters, monsters, obtainable, races, spells, weapons, yeniMonsters } from '../data';
 import { subclassesOf } from '../rules/classFeatures';
 import { looksEnglish } from '../data/aciklamaDil';
 import { setLang, t } from '../i18n';
@@ -94,9 +94,9 @@ describe('Dungeondex kataloğu', () => {
     expect(dexSearch(dex.durum, 'sağır', {}).map((e) => e.id)).toEqual(['deafened']);
     expect(dexSearch(dex.durum, 'SAGIR', {}).map((e) => e.id)).toEqual(['deafened']);
     expect(dexSearch(dex.buyu, '', { level: '3' }).every((e) => e.f.level === '3')).toBe(true);
-    // FUZYON-KUYRUK 2: Füzyon sekmesi tek veri işaretinden (`kaynak: fuzyon`): 26 kayıt, arama sekmede de çalışır.
-    expect(dexSearch(dex.canavar, '', { grup: 'fuzyon' }).map((e) => e.id).sort()).toEqual(fuzyonMonsters().map((m) => m.id).sort());
-    expect(dexSearch(dex.canavar, '', { grup: 'fuzyon' })).toHaveLength(26);
+    // FUZYON-KUYRUK 2: Füzyon sekmesi tek veri işaretinden (`isFusionMonster`): 26 füzyon hayvan + FUZYON-EK-4'ün dört yaratığı, arama sekmede de çalışır.
+    expect(dexSearch(dex.canavar, '', { grup: 'fuzyon' }).map((e) => e.id).sort()).toEqual([...fuzyonMonsters().map((m) => m.id), ...fuzyonEk].sort());
+    expect(dexSearch(dex.canavar, '', { grup: 'fuzyon' })).toHaveLength(30);
     expect(dexSearch(dex.canavar, 'deve kusu', { grup: 'fuzyon' }).map((e) => e.id)).toEqual(['kiwi-camel']);
     expect(dexSearch(dex.canavar, 'wolf', { grup: 'fuzyon' }).every((e) => e.f.grup === 'fuzyon')).toBe(true);
     expect(dexSearch(dex.buyu, '', { cls: 'wizard' }).length).toBeGreaterThan(50);

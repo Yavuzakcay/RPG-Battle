@@ -208,7 +208,7 @@ export interface AttackResult {
  * Diğer durumlarda toplam, hedefin AC'sine eşit veya büyükse isabet olur.
  * Hasar zarları yalnızca isabette atılır.
  */
-export function resolveAttack(input: AttackInput, rng: Rng = Math.random): AttackResult {
+export function resolveAttack(input: AttackInput, rng: Rng): AttackResult {
   const d20 = rollD20(input.mode, rollTag(rng, { kind: 'attack', bonus: input.attackBonus }));
   let natural = d20.kept;
   const extra = rollExtras(input.extra, 'attack', rng);
@@ -288,7 +288,7 @@ export function spoilChance(extra: ExtraDie[] | undefined, ok: { total: number; 
 }
 
 /** Save çözümleme: toplam DC'ye eşit veya büyükse başarılı. */
-export function resolveSave(input: SaveInput, rng: Rng = Math.random): SaveResult {
+export function resolveSave(input: SaveInput, rng: Rng): SaveResult {
   if (input.autoFail) return { d20: null, total: null, success: false };
   if (input.autoSuccess) return { d20: null, total: null, success: true };
   const d20 = rollD20(input.mode, rollTag(rng, { kind: 'save', bonus: input.modifier }));

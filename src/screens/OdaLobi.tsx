@@ -30,6 +30,10 @@ const davetBaglantisi = (kod: string): string | null =>
 /** Görev ODA-8c: ortak zar günlüğü (lobide kat; yeni zar tepside oynar). */
 const ZarGunluguPanel = lazy(() => import('./masa/ZarGunlugu').then((m) => ({ default: m.ZarGunluguPanel })));
 const MasaOzetiPanel = lazy(() => import('./masa/MasaOzeti').then((m) => ({ default: m.MasaOzetiPanel })));
+/** Görev ODA-8f: kampanya (Game Master) ve cihaz kimliği (oyuncu); tembel. */
+const KampanyaPaneli = lazy(() => import('./masa/KampanyaPaneli').then((m) => ({ default: m.KampanyaPaneli })));
+const CihazKimligi = lazy(() => import('./masa/KampanyaPaneli').then((m) => ({ default: m.CihazKimligi })));
+const NotDefteriPanel = lazy(() => import('./masa/NotDefteri').then((m) => ({ default: m.NotDefteriPanel })));
 
 const kosullarAdresi = (): string | null => { const u = (import.meta.env.VITE_ODA_KOSULLAR as string | undefined)?.trim(); return u && /^https:\/\//.test(u) ? u : null; };
 function KuralNotu() {
@@ -96,6 +100,15 @@ export function OdaCevrimiciPanel(props: { room: Oda; onChange: (fn: (o: Oda) =>
       <details className="help-fold"><summary>{C.howTo}</summary><p className="mute">{C.help}</p></details>
       {!host && <div className="set-btns"><button type="button" className="cta" data-testid="oda-cevrimici-ac" disabled={aciliyor} onClick={() => { void ac(); }}>{aciliyor ? C.opening : C.open}</button></div>}
       {hata && <p className="oda-error" role="alert">{hata}</p>}
+      <details className="help-fold" data-testid="kampanya-kat"><summary>📜 {t().masaKampanya.open}{room.kampanyaId ? ' ★' : ''}</summary>
+        <Suspense fallback={null}><KampanyaPaneli room={room} onChange={props.onChange} /></Suspense>
+      </details>
+      {/* Görev ODA-8f-2: kampanya notları (oda kapalıyken de kayıttan). */}
+      {room.kampanyaId && (
+        <details className="help-fold" data-testid="masa-not-kat"><summary>📝 {t().masaNot.open}</summary>
+          <Suspense fallback={null}><NotDefteriPanel odaId={room.id} kampanyaId={room.kampanyaId} gm /></Suspense>
+        </details>
+      )}
       {host && (
         <>
           <p className="oda-kod">{C.code}: <strong data-testid="oda-kod" data-kod={host.kod}>{kodGoster(host.kod)}</strong> <small className="mute">{C.stage[host.asama] ?? host.asama}{tur ? ` · ${C.transport[tur] ?? tur}` : ''}</small></p>
@@ -127,7 +140,7 @@ export function OdaCevrimiciPanel(props: { room: Oda; onChange: (fn: (o: Oda) =>
               const okunmamis = host?.okunmamis(u.istemciId) ?? 0;
               return (
                 <li key={u.istemciId} className="oda-card oda-uye">
-                  <div className="oda-card-text"><strong>{u.ad}</strong> <small className="mute">{u.bagli ? C.online : C.offline}{u.rol === 'izleyici' ? ` · ${C.watcher}` : ''} · {C.copies(u.kopyalar.size)}{host?.susturulan.has(u.istemciId) ? ` · ${C.mute}` : ''}</small></div>
+                  <div className="oda-card-text"><strong>{u.ad}</strong> <small className="mute">{u.bagli ? C.online : C.offline}{u.rol === 'izleyici' ? ` · ${C.watcher}` : ''}{u.oyuncuId ? ` · ★ ${t().masaKampanya.known}` : ''} · {C.copies(u.kopyalar.size)}{host?.susturulan.has(u.istemciId) ? ` · ${C.mute}` : ''}</small></div>
                   {[...u.kopyalar.values()].map((k) => (
                     <span key={k.id} className="chip on">{k.sheet.name} <small>({sheetClassLevel(k.sheet)} · {C.copyBadge})</small>
                       {props.onEditCopy && <button type="button" className="ghost oda-kopya-duzenle" data-testid="oda-kopya-duzenle" disabled={host?.asama === 'savas' || host?.asama === 'kurulum'} onClick={() => props.onEditCopy?.(k)}>✎ {C.editCopy}</button>}
@@ -152,7 +165,7 @@ export function OdaCevrimiciPanel(props: { room: Oda; onChange: (fn: (o: Oda) =>
           <details className="help-fold" data-testid="masa-zar-kat"><summary>🎲 {t().masaZar.open}</summary>
             <Suspense fallback={null}><ZarGunluguPanel odaId={room.id} gm tepsi /></Suspense>
           </details>
-          <div className="set-btns"><button type="button" className="ghost" onClick={() => { void kapat(); }}>{C.close}</button></div>
+          <div className="set-btns"><button type="button" className="ghost" data-testid="oda-cevrimici-kapat" onClick={() => { void kapat(); }}>{C.close}</button></div>
         </>
       )}
     </section>
@@ -237,6 +250,9 @@ export function OdaKodlaKatil(props: { characters: SavedCharacter[]; onWatch: (w
         </div>
         {hata && <p className="oda-error" role="alert">{hata}</p>}
         <KuralNotu />
+        <details className="help-fold" data-testid="kampanya-cihaz-kat"><summary>🔑 {t().masaKampanya.device.title}</summary>
+          <Suspense fallback={null}><CihazKimligi /></Suspense>
+        </details>
       </section>
     );
   }
@@ -293,6 +309,11 @@ export function OdaKodlaKatil(props: { characters: SavedCharacter[]; onWatch: (w
       <details className="help-fold" data-testid="masa-zar-kat"><summary>🎲 {t().masaZar.open}</summary>
         <Suspense fallback={null}><ZarGunluguPanel gm={false} tepsi /></Suspense>
       </details>
+      {c.notlar && (
+        <details className="help-fold" data-testid="masa-not-kat"><summary>📝 {t().masaNot.open}</summary>
+          <Suspense fallback={null}><NotDefteriPanel gm={false} /></Suspense>
+        </details>
+      )}
       <div className="set-btns">
         {c.durum && <button type="button" className="cta" data-testid="oda-izle" onClick={() => props.onWatch(izleme)}>{C.watch}</button>}
         <button type="button" className="ghost" onClick={() => { void istemciAyril().then(() => { setC(null); setHata(null); }); }}>{C.leave}</button>

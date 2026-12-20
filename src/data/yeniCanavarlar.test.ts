@@ -7,11 +7,12 @@
 import fs from 'node:fs';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { combatantFromMonster } from '../battle';
+import { isFusionForm } from '../battle/fuzyonBicim';
 import { maps } from '../map/maps';
 import { setLang } from '../i18n';
 import { buildDex, loadDexExtras, type DexEntry } from '../dungeondex/catalog';
 import { envProblems, fitsMap, monsterEnv, type MonsterEnv } from './monsterEnv';
-import { getMonster, katalogEnvs, loadMonsters, monsters, selectableKatalogMonsters, yeniMonsters, type Monster } from './index';
+import { fuzyonEk, getMonster, isFusionMonster, katalogEnvs, loadMonsters, monsters, selectableKatalogMonsters, yeniMonsters, type Monster } from './index';
 import yeniJson from '../../data/canavarlar-yeni.json';
 import gorselJson from '../../data/yeni-canavar-gorsel.json';
 import efsanevi from '../../data/efsanevi.json';
@@ -153,7 +154,8 @@ describe('KESIM-VE-EKLEME: yeni yaratık kayıtları', () => {
       const e = dex.find((x) => x.id === m.id);
       expect(e, m.id).toBeDefined();
       expect(Object.fromEntries(e!.facts)['İmza özellikleri'], m.id).toBeUndefined();
-      expect(e!.tags[0], m.id).toBe(Y.yer[m.id]!.tema);
+      // FUZYON-EK-4: füzyon sayılan dörtte ilk etiket "Füzyon", sonra grup.
+      expect(e!.tags[fuzyonEk.has(m.id) ? 1 : 0], m.id).toBe(Y.yer[m.id]!.tema);
       if (Y.adlar[m.id]!.tr !== m.name) expect(e!.alt, m.id).toBe(Y.adlar[m.id]!.tr);
     }
     const naz = dex.find((x) => x.id === 'nazire')!;
@@ -201,5 +203,28 @@ describe('KESIM-VE-EKLEME: yeni yaratık kayıtları', () => {
     expect(npc.map((k) => k.kayit)).toEqual(['kasgarli-mamut', 'kasgarli-mamut']);
     for (const k of npc) expect([k.bagli, pub(k.dosya)]).toEqual([false, true]);
     expect(() => getMonster('kasgarli-mamut')).toThrow();
+  });
+
+  it("FUZYON-EK-4: dört yaratık füzyon sayılır (yalnız etiket ve hikâye); kaynak, tür, CR ve biçim havuzu aynı; üç canavar dışarıda", () => {
+    const E = (yeniJson as unknown as { ebeveyn: Record<string, Array<{ tr: string; en: string }>>; anlati: Record<string, { tr: string; en: string }> });
+    const DORT: Record<string, [string, string, string, string, string]> = {
+      'quill-pard': ['Dikenli Kaplan', 'Thorned Tiger', 'monstrosity', '4', 'Tiger + Kirpi'],
+      'lake-horse': ['Göl Atı', 'Lake Horse', 'fey', '4', 'Riding Horse + Yılan balığı'],
+      'ice-lurker': ['Buz Altı Kapanı', 'Ice Lurker', 'monstrosity', '5', 'Giant Toad + Balık'],
+      zulmet: ['Zulmet', 'Zulmet', 'aberration', '12', 'Fener balığı + Maymun'],
+    };
+    expect([...fuzyonEk].sort()).toEqual(Object.keys(DORT).sort());
+    for (const [id, [tr, en, tur, cr, ebeveyn]] of Object.entries(DORT)) {
+      const m = getMonster(id), e = dex.find((x) => x.id === id)!;
+      expect([Y.adlar[id], m.name, m.creatureType, m.cr, m.kaynak], id).toEqual([{ tr, en }, en, tur, cr, 'yeni-1']);
+      expect([isFusionMonster(m), isFusionForm(id), e.f.grup, e.tags[0]], id).toEqual([true, false, 'fuzyon', 'Füzyon']);
+      expect(Object.fromEntries(e.facts).Ebeveynler, id).toBe(ebeveyn);
+      expect(E.anlati[id]!.tr, id).toContain("İki yaratığın füzyonu, Kara Malek'in deneylerinden.");
+      expect(E.anlati[id]!.en, id).toContain("A fusion of two creatures, one of Kara Malek's experiments.");
+    }
+    for (const id of ['walking-grove', 'bone-keeper', 'horned-huntsman']) {
+      expect([isFusionMonster(getMonster(id)), dex.find((x) => x.id === id)!.f.grup], id).toEqual([false, undefined]);
+      expect(E.anlati[id]!.tr, id).not.toContain('Malek');
+    }
   });
 });

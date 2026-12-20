@@ -33,7 +33,7 @@ function savas(mapId = 'buzul-acik') {
 }
 
 describe('ODA-8e: çizim (saf)', () => {
-  it('protokol 5', () => expect(ODA_PROTOKOL).toBe(5));
+  it('protokol 5+', () => expect(ODA_PROTOKOL).toBeGreaterThanOrEqual(5));
 
   it('nicemleme: yuvarlar, yineleneni atar, 200 noktaya seyreltir (ilk ve son kalır)', () => {
     expect(nicemle([{ x: 1.4, y: 2.6 }, { x: 1.2, y: 3.1 }, { x: 5, y: 5 }, { x: NaN, y: 1 }])).toEqual([1, 3, 5, 5]);

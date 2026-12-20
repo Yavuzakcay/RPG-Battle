@@ -39,6 +39,11 @@ import { sisKaydiMi, type SisKaydi } from '../room/masa/sis';
 import { HP_VIS, setViewerHpVis, type HpVis } from '../oda/active';
 import { BaglantiHatasi, dinleyiciler, type RoomTransport, type TransportTuru } from '../room/transport';
 import odaSunucuVeri from '../../data/oda-sunucu.json';
+import { cihazSirri, kampanyaGuncelle, kampanyaOku } from '../oda/kampanyaStore';
+import { kampanyaSirri, oyuncuKimligi } from '../room/masa/cihaz';
+import { acikOturum, hostKampanyasi, kampanyaNotlari, oturumBaslat, oturumBitir, oturumOzetiBagla, oyuncuGordu, oyuncuKopyalari, type Kampanya } from '../room/masa/kampanya';
+import { notYaz, type NotGirdisi, type NotRedNedeni } from '../room/masa/notlar';
+import { newId } from '../app/storage';
 
 const agAdresi = (): string | null =>
   typeof location !== 'undefined' && /^https?:$/.test(location.protocol) ? odaUrl(location) : null;
@@ -178,6 +183,8 @@ export async function cevrimiciAc(o: Oda, onceki?: readonly KayitliUye[]): Promi
   // Görev ODA-7: aynı odanın önceki GM anahtarı (sayfa yenilendi) ya da yeni anahtar; kod yalnız bu anahtara ayrılı.
   const onceki7 = canliOku();
   const gmAnahtar = onceki7?.odaId === o.id && onceki7.gmAnahtar ? onceki7.gmAnahtar : gmAnahtariUret(rng);
+  // Görev ODA-8f: bağlı kampanya (bilinen ve engelli oyuncular, son kopyalar).
+  const kampanya = kampanyaOku(o.kampanyaId);
   for (const tur of denenecek()) {
     const internet = tur === 'internet';
     const uygun = internet ? internetKodMu(o.kod) : kodGecerli(o.kod) && !internetKodMu(o.kod);
@@ -195,6 +202,7 @@ export async function cevrimiciAc(o: Oda, onceki?: readonly KayitliUye[]): Promi
         ...(onceki && kod === o.kod && onceki7?.odaId === o.id && Array.isArray(onceki7.sisler) ? { oncekiSisler: onceki7.sisler.filter(sisKaydiMi) } : {}),
         sonuc: (kopya: SavedCharacter, st: BattleState) => applyBattleResult([kopya], st)[0]?.status ?? null,
         katilimOnayi: onayAcik ?? internet,
+        ...(kampanya ? { kampanya: hostKampanyasi(kampanya) } : {}),
         karakterKabul: (_id, kopya) => {
           const oda = odaAnlik;
           if (!lobiAcik || !oda) return { neden: 'kilitli' };
@@ -209,6 +217,10 @@ export async function cevrimiciAc(o: Oda, onceki?: readonly KayitliUye[]): Promi
           if (e.tur === 'koptu' && aktif?.host === host) hostKoptu(aktif, e.neden);
           // Görev ODA-6a: lobi kapalıyken (GM sihirbazda ya da savaşta) kopyanın yeni hâli oda kaydına buradan yazılır.
           if (e.tur === 'karakter_degisti' && !lobiAcik && aktif?.host === host) kopyaKaydet(aktif.odaId, e.kopya, e.rev);
+          // Görev ODA-8f: kampanya kaydı (görülen oyuncular, son kopyalar).
+          if (aktif?.host === host && (e.tur === 'kampanya_oyuncu' || e.tur === 'karakter_geldi' || e.tur === 'karakter_gitti' || e.tur === 'karakter_degisti')) kampanyaEsitle(host, e);
+          // Görev ODA-8f-2: notlar kampanya kaydına (host oturum boyunca yetkili).
+          if (aktif?.host === host && e.tur === 'not' && host.kampanyaId) kampanyaGuncelle(host.kampanyaId, (k) => kampanyaNotlari(k, e.notlar, new Date().toISOString()));
           hostOlaylari.yay(e);
         },
       });
@@ -217,6 +229,8 @@ export async function cevrimiciAc(o: Oda, onceki?: readonly KayitliUye[]): Promi
         aktif = { odaId: o.id, host, tur, ...(internet ? { gmAnahtar } : {}) };
         hostBagi = 'bagli';
         canliYaz(aktif);
+        // Görev ODA-8f: oturum başlar (açık oturum varsa, sayfa yenilendiyse, o sürer).
+        if (kampanya) kampanyaGuncelle(kampanya.id, (k) => oturumBaslat(k, newId(), kod, new Date().toISOString()));
         secilen = tur;
         hostOlaylari.yay({ tur: 'uyeler' });
         return host;
@@ -283,8 +297,96 @@ export function kopyaSihirbazdan(odaId: string, kopya: SavedCharacter): Duzenlem
   return r;
 }
 
+/**
+ * Görev ODA-8f: host olayından kampanya kaydı: kimliğini kanıtlayan oyuncu görüldü; kampanya oyuncularının odadaki
+ * güncel kopyaları (gönderdi, geri aldı, Game Master ya da savaş değiştirdi) bir sonraki oturuma saklanır.
+ */
+function kampanyaEsitle(host: OdaHost, e: HostOlayi): void {
+  const kid = host.kampanyaId;
+  if (!kid) return;
+  const simdi = new Date().toISOString();
+  const yeni = kampanyaGuncelle(kid, (k) => {
+    let r: Kampanya = k;
+    if (e.tur === 'kampanya_oyuncu') { const u = host.uyeler.get(e.istemciId); r = oyuncuGordu(r, e.oyuncuId, u?.ad ?? '?', simdi); }
+    for (const u of host.uyeler.values()) if (u.oyuncuId) r = oyuncuKopyalari(r, u.oyuncuId, [...u.kopyalar.values()], simdi);
+    return r;
+  });
+  if (yeni) host.kampanyaAyarla(hostKampanyasi(yeni));
+}
+
+/** Görev ODA-8f: Game Master kampanyayı değiştirdi (bağladı, engelledi, içe aktardı): açık odadaki host güncellenir. */
+export function hostKampanyaYenile(odaId: string, k: Kampanya | null): void {
+  const h = aktifHost(odaId);
+  if (!h) return;
+  h.kampanyaAyarla(k ? hostKampanyasi(k) : null);
+  if (k) kampanyaGuncelle(k.id, (x) => oturumBaslat(x, newId(), h.kod, new Date().toISOString()));
+}
+
+/**
+ * Görev ODA-8f-2: Game Master'ın notu: odada açık host varsa onun üstünden (oyunculara gider, `not` olayıyla kampanyaya
+ * yazılır), yoksa doğrudan kampanya kaydına. Silmek için `sil`.
+ */
+export function gmNotYaz(kampanyaId: string, odaId: string, girdi: NotGirdisi): NotRedNedeni | { id: string } {
+  const h = aktifHost(odaId);
+  if (h && h.kampanyaId === kampanyaId) { const r = h.notYaz(girdi); return 'hata' in r ? r.hata : { id: r.id }; }
+  let sonuc: NotRedNedeni | { id: string } = 'yok';
+  kampanyaGuncelle(kampanyaId, (k) => {
+    const simdi = new Date().toISOString();
+    const r = notYaz(k.notlar, girdi, { oyuncuId: null, ad: k.gm.ad, gm: true }, simdi, `n${Date.now().toString(36)}-${istemciIdUret(guvenliRng()).toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 8)}`);
+    if ('hata' in r) { sonuc = r.hata; return k; }
+    sonuc = { id: r.not.id };
+    return kampanyaNotlari(k, r.notlar, simdi);
+  });
+  return sonuc;
+}
+
+export function gmNotSil(kampanyaId: string, odaId: string, id: string): NotRedNedeni | null {
+  const h = aktifHost(odaId);
+  if (h && h.kampanyaId === kampanyaId) return h.notSil(id);
+  const k = kampanyaOku(kampanyaId);
+  if (!k?.notlar.some((n) => n.id === id)) return 'yok';
+  kampanyaGuncelle(kampanyaId, (x) => kampanyaNotlari(x, x.notlar.filter((n) => n.id !== id), new Date().toISOString()));
+  return null;
+}
+
+/**
+ * Görev ODA-8f-2: "Oturumu bitir": özet verilirse önce `herkes` notu olarak yayınlanır (oturuma bağlanır), sonra açık
+ * oturum kapanır. Oda açık kalırsa yeni oturum `yeniOturum` ile başlar.
+ */
+export function oturumuBitir(odaId: string, kampanyaId: string, ozet: { baslik: string; metin: string } | null): Kampanya | null {
+  const k = kampanyaOku(kampanyaId);
+  const acik = k && acikOturum(k);
+  if (!k || !acik) return k;
+  let notId: string | null = null;
+  if (ozet) {
+    const r = gmNotYaz(kampanyaId, odaId, { baslik: ozet.baslik, metin: ozet.metin, gorunurluk: 'herkes', oturumId: acik.id });
+    if (typeof r === 'object') notId = r.id;
+  }
+  const h = aktifHost(odaId);
+  if (h?.kampanyaId === kampanyaId) for (const u of h.uyeler.values()) if (u.oyuncuId) kampanyaGuncelle(kampanyaId, (x) => oyuncuKopyalari(x, u.oyuncuId as string, [...u.kopyalar.values()], new Date().toISOString()));
+  return kampanyaGuncelle(kampanyaId, (x) => { const simdi = new Date().toISOString(); return oturumBitir(notId ? oturumOzetiBagla(x, notId, simdi) : x, simdi); });
+}
+
+/** Görev ODA-8f-2: oda açıkken yeni oturum (odadaki kampanya oyuncuları katılanlara yazılır). */
+export function yeniOturum(odaId: string, kampanyaId: string): Kampanya | null {
+  const h = aktifHost(odaId);
+  if (!h || h.kampanyaId !== kampanyaId) return null;
+  return kampanyaGuncelle(kampanyaId, (k) => {
+    const simdi = new Date().toISOString();
+    let r = oturumBaslat(k, newId(), h.kod, simdi);
+    for (const u of h.uyeler.values()) if (u.oyuncuId) r = oyuncuGordu(r, u.oyuncuId, u.ad, simdi);
+    return r;
+  });
+}
+
 export async function cevrimiciKapat(): Promise<void> {
   const a = aktif;
+  // Görev ODA-8f: kapanmadan önce son kopyalar kampanyaya, oturum biter.
+  const kid = a?.host.kampanyaId;
+  if (a && kid) {
+    for (const u of a.host.uyeler.values()) if (u.oyuncuId) kampanyaGuncelle(kid, (k) => oyuncuKopyalari(k, u.oyuncuId as string, [...u.kopyalar.values()], new Date().toISOString()));
+    kampanyaGuncelle(kid, (k) => oturumBitir(k, new Date().toISOString()));
+  }
   aktif = null;
   hostBagi = 'bagli';
   canliYaz(null);
@@ -372,6 +474,11 @@ const INTERNET_ILK_MS = 8000, INTERNET_ILK_DENEME = 22, INTERNET_SONRA_MS = 30_0
 export const istemciBaglantisi = (): IstemciBaglantisi => baglanti;
 /** Görev ODA-7: bağlantı Game Master'ın kopmasıyla gitti (oyuncu GM'i bekliyor). */
 let gmYok = false;
+/**
+ * Görev ODA-8f: host katılımı reddetti (onay, engel, sürüm, anahtar). Aktarıcı reddedilen adayın bağlantısını kapatır;
+ * bu kopma yeniden bağlanma sayılmaz (yoksa reddedilen istek Game Master'a tekrar tekrar düşer). Yeni katılımda sıfırlanır.
+ */
+let reddedildi = false;
 export const gmBekleniyor = (): boolean => gmYok && baglanti === 'yeniden';
 function baglantiAyarla(b: IstemciBaglantisi): void {
   if (baglanti === b) return;
@@ -459,6 +566,15 @@ export const zarAboneOl = (fn: (o: Extract<IstemciOlayi, { tur: 'zar' | 'zar_red
 
 /** Görev ODA-8d: oyuncu cihazında sis değişti (görünüm `aktifIstemci()?.sis`; GM cihazında `hostAbone` `sis`). */
 const sisAbone = dinleyiciler<void>();
+
+/** Görev ODA-8f-2: oyuncu cihazında notlar değişti ya da not reddedildi (notlar `aktifIstemci()?.notlar`; GM'de `hostAbone` `not`). */
+const notAbone = dinleyiciler<Extract<IstemciOlayi, { tur: 'not' | 'not_red' }>>();
+export const notAboneOl = (fn: (o: Extract<IstemciOlayi, { tur: 'not' | 'not_red' }>) => void): (() => void) => notAbone.ekle(fn);
+/** Görev ODA-8f-2: bu cihazın odadaki kampanyada oyuncu kimliği (kendi notlarını tanımak için); kampanyasız odada null. */
+export function oyuncuKimligim(): string | null {
+  const kid = istemci?.kampanyaId;
+  return kid ? oyuncuKimligi(kampanyaSirri(cihazSirri(), kid)) : null;
+}
 export const sisAboneOl = (fn: () => void): (() => void) => sisAbone.ekle(fn);
 
 /**
@@ -472,6 +588,7 @@ function oturumGuncelle(c: OdaIstemci, o: IstemciOlayi): void {
   if (o.tur === 'karakter_degisti') { kopyaGeldi(c, o); return; }
   if (o.tur === 'zar' || o.tur === 'zar_red') { zarAbone.yay(o); return; }
   if (o.tur === 'sis') { sisAbone.yay(); return; }
+  if (o.tur === 'not' || o.tur === 'not_red') { notAbone.yay(o); return; }
   if (o.tur === 'cizim' || o.tur === 'isaret') { cizimAbone.yay(o); return; }
   if (o.tur === 'ozel') { ozelAbone.yay(); return; }
   if (o.tur === 'karakter_sonuc') {
@@ -480,9 +597,10 @@ function oturumGuncelle(c: OdaIstemci, o: IstemciOlayi): void {
   }
   if (o.tur === 'baglanti') {
     if (o.d.tur === 'koptu' && o.d.neden === 'host') gmYok = true;
-    if (o.d.tur === 'koptu' && o.d.neden !== 'degisti' && o.d.neden !== 'hiz' && istemci === c && !yenidenZamani) yenidenBaslat(c);
+    if (o.d.tur === 'koptu' && o.d.neden !== 'degisti' && o.d.neden !== 'hiz' && istemci === c && !yenidenZamani && !reddedildi) yenidenBaslat(c);
     return;
   }
+  if (o.tur === 'red') { reddedildi = true; if (yenidenZamani) clearTimeout(yenidenZamani); yenidenZamani = null; return; }
   if (o.tur === 'kapandi') { if (yenidenZamani) clearTimeout(yenidenZamani); yenidenZamani = null; baglantiAyarla('koptu'); return; }
   if (o.tur === 'kabul') { gmYok = false; baglantiAyarla('bagli'); }
   if (o.tur === 'komut_red' && oturum) {
@@ -512,9 +630,12 @@ function oturumGuncelle(c: OdaIstemci, o: IstemciOlayi): void {
 export async function kodlaKatil(p: { kod: string; ad: string; istemciId?: string; anahtar?: string }): Promise<OdaIstemci> {
   if (istemci) await istemciAyril();
   const istemciId = p.istemciId ?? istemciIdUret(guvenliRng());
+  reddedildi = false;
   for (const tur of denenecek(p.kod)) {
     const c = new OdaIstemci({
       transport: baglantiSec(tur), kod: p.kod, istemciId, ad: p.ad, surum: yerelSurum(), yeniBaglanti: () => baglantiSec(tur),
+      // Görev ODA-8f: kampanyalı odada bu cihazın o kampanyaya özel sırrı (cihaz sırrı cihazda kalır).
+      kampanyaKaniti: (kid: string) => kampanyaSirri(cihazSirri(), kid),
       ...(p.anahtar ? { anahtar: p.anahtar } : {}),
       uyar: (m) => { console.warn(m); },
     });

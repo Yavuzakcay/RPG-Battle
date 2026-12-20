@@ -12,6 +12,7 @@ import { canSee, saveEffect } from './maprules';
 import { forcedMove } from './motion';
 import type { LegendaryAction } from './boss';
 import type { BattleEvent, BattleState, Combatant } from './types';
+import { cmpCode } from '../rules/order';
 
 const hexOf = (c: Combatant) => c.pos as Offset;
 const within = (a: Combatant, b: Combatant, ft: number, S: HexScaleSrc) => !!a.pos && !!b.pos && hexToFt(distance(hexOf(a), hexOf(b)), S) <= ft;
@@ -23,7 +24,7 @@ export function k109LegendaryEvents(s: BattleState, b: Combatant, a: LegendaryAc
     const bad = a.cleanse ?? [];
     const allies = Object.values(s.combatants).filter((c) => c.id !== b.id && c.side === b.side && c.hp > 0 && !c.summon?.gone && within(b, c, a.rangeFt ?? 60, s)
       && (c.hp < c.maxHp * 0.75 || c.conditions.some((x) => bad.includes(x))))
-      .sort((x, y) => x.hp / x.maxHp - y.hp / y.maxHp || x.id.localeCompare(y.id));
+      .sort((x, y) => x.hp / x.maxHp - y.hp / y.maxHp || cmpCode(x.id, y.id));
     const t = allies[0];
     if (!t) return [];
     const out: BattleEvent[] = [];
@@ -35,13 +36,13 @@ export function k109LegendaryEvents(s: BattleState, b: Combatant, a: LegendaryAc
   }
   if (a.kind === 'seal') {
     const t = foes.filter((f) => within(b, f, a.rangeFt ?? 60, s) && canSee(s, b, f) && !f.effects?.some((e) => e.k109?.sealed))
-      .sort((x, y) => x.hp / x.maxHp - y.hp / y.maxHp || x.id.localeCompare(y.id))[0];
+      .sort((x, y) => x.hp / x.maxHp - y.hp / y.maxHp || cmpCode(x.id, y.id))[0];
     if (!t) return [];
     return [{ type: 'effect_added', targetId: t.id, effect: { id: `leg:${b.id}:${a.id}:${t.id}`, name: a.tr, sourceId: b.id, until: s.round + 1, icon: '🔒', k109: { sealed: true } } }];
   }
   if (a.kind === 'pull') {
     const t = foes.filter((f) => within(b, f, a.rangeFt ?? 30, s) && !adjacentFt(distance(hexOf(f), hexOf(b)), s) && carries(f, a.needsItem) && canSee(s, b, f))
-      .sort((x, y) => distance(hexOf(y), hexOf(b)) - distance(hexOf(x), hexOf(b)) || x.id.localeCompare(y.id))[0];
+      .sort((x, y) => distance(hexOf(y), hexOf(b)) - distance(hexOf(x), hexOf(b)) || cmpCode(x.id, y.id))[0];
     if (!t || !b.pos) return [];
     const sv = saveEffect(t, 'legendaryActions', a.tr, a.save ?? 'str', a.dc ?? 15, rng);
     const failed = sv.type === 'map_effect' && sv.roll && !sv.roll.success;

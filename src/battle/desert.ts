@@ -30,6 +30,7 @@ import { havaOn } from './havaSurum';
 import { havaArada } from './hava';
 import type { BattleEvent, BattleState, Combatant } from './types';
 import { lateSummonEvents } from './monsterSetup';
+import { cmpCode } from '../rules/order';
 
 const num = (v: unknown, d: number): number => (typeof v === 'number' ? v : d);
 const str = (v: unknown, d: string): string => (typeof v === 'string' ? v : d);
@@ -136,7 +137,7 @@ function wormEvents(state: BattleState, r: Record<string, unknown>, rng: Rng): B
   const sand = new Set(Array.isArray(r.sand) ? (r.sand as string[]) : ['.', 'd']);
   const lair = ruleHex(state, r.lair);
   const prey = standing(state).filter((c) => c.side === 'party' && !c.civilian && !c.summon && !isAirborne(c) && sand.has(tileCh(state, c.pos as Offset)))
-    .sort((a, b) => distance(a.pos as Offset, lair) - distance(b.pos as Offset, lair) || a.id.localeCompare(b.id));
+    .sort((a, b) => distance(a.pos as Offset, lair) - distance(b.pos as Offset, lair) || cmpCode(a.id, b.id));
   if (state.round === at - 1) return prey.length ? [{ type: 'map_note', text: 'Kumun altından boğuk bir titreşim geliyor…' }] : [];
   if (state.round < at || !prey.length) return [];
   const target = prey[0] as Combatant;

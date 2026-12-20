@@ -4,7 +4,7 @@
  * adlar İngilizce (alt sınıf ve Geçmiş adı Türkçe), açıklamalar Türkçe; SRD'nin İngilizce ham metni (`text`, `raw`)
  * hiçbir kartta kullanılmaz. Tembel parça: yalnız `src/screens/Dungeondex.tsx` içe aktarır.
  */
-import { armor, classes, FUZYON_KAYNAK, isMagicItem, items, katalogMonsters, MUHUR_KAYNAK, monsters, obtainable, races, spells, spellDescriptions, trAciklama, weapons, classData, enDescriptions, loadMonsterDescriptions, loadEnMonsterDescriptions, loadClassData } from '../data';
+import { armor, classes, fuzyonEk, isFusionMonster, isMagicItem, items, katalogMonsters, MUHUR_KAYNAK, monsters, obtainable, races, spells, spellDescriptions, trAciklama, weapons, classData, enDescriptions, loadMonsterDescriptions, loadEnMonsterDescriptions, loadClassData } from '../data';
 import type { BuyusuzSilah, FazBlock, Item, Monster, Spell, SubclassDef, Weapon } from '../data';
 import { defenseReason, spellDefenseLine, weaponDefenseLine } from '../ui/reasons';
 import { allFeats } from '../rules/advancement';
@@ -582,9 +582,9 @@ export function buildDex(x: DexExtras): Record<DexCat, DexEntry[]> {
       ],
       tags: isMuhur
         ? [L.monsterThemes['Mühür Ruhu'] ?? 'Mühür Ruhu', ...((m as Monster & { ortam?: string[] }).ortam ?? []).flatMap((o) => (x.mapNames[o] ? [x.mapNames[o]!] : []))]
-        : [...(place?.tema ? [L.monsterThemes[place.tema] ?? place.tema] : []), ...(place?.ortam ?? []).flatMap((o) => (x.mapNames[o] ? [x.mapNames[o]!] : []))],
-      // FUZYON-KUYRUK 2: füzyon sekmesi tek veri işaretinden (`kaynak: fuzyon`; ad kalıbına bakılmaz), `dexSearch` süzgeci gibi.
-      f: { cr: crBand(m.cr), type, ...(m.kaynak === FUZYON_KAYNAK ? { grup: DEX_FUSION } : {}) }, sort: `${String(crNum(m.cr)).padStart(6, '0')}${m.name}`,
+        : [...(fuzyonEk.has(m.id) ? [L.monsterThemes['Füzyon'] ?? 'Füzyon'] : []), ...(place?.tema ? [L.monsterThemes[place.tema] ?? place.tema] : []), ...(place?.ortam ?? []).flatMap((o) => (x.mapNames[o] ? [x.mapNames[o]!] : []))],
+      // FUZYON-KUYRUK 2: füzyon sekmesi tek işaretten (`isFusionMonster`; ad kalıbına bakılmaz), `dexSearch` süzgeci gibi.
+      f: { cr: crBand(m.cr), type, ...(isFusionMonster(m) ? { grup: DEX_FUSION } : {}) }, sort: `${String(crNum(m.cr)).padStart(6, '0')}${m.name}`,
     };
   });
   // Görev BOSS-ADLARI-DEX: kâğıt bosslar (Hex, Tarvok, Mora; yalnız Dungeondex, savaştaki canavar listesinde yok).
