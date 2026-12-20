@@ -14,11 +14,14 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
   hem varsayılan dille hem `LANG=tr_TR.UTF-8`; dil testi `node scripts/cekirdek3-dil.mjs` (`src/sim/cekirdek3Dil.ts`) 18 imza
   tr = en ve önce = sonra. Eşdeğerlik testi `src/rules/order.test.ts`: gerçek anahtar kümelerinde `cmpCode`, Türkçe ve İngilizce
   harmanlama her ikilide aynı sırayı verir.
-- **Dokunulmayan iki çağrı ⚠ (karar bekliyor):** `battle/imza122.ts` zıpkın sırası tur anahtarını ("tur:sıra") dizgi olarak
+- **Açık iş: dokunulmayan iki çağrı ⚠ (kullanıcı kararı 2026-12-20: bu görevde kod değişmez, ayrı görevde karar verilecek):** `battle/imza122.ts` zıpkın sırası tur anahtarını ("tur:sıra") dizgi olarak
   karşılaştırıyor; kod biriminde "10:1" < "1:5", harmanlamada tersi (10. turdan sonra sıra değişirdi; tr ile en arasında fark yok).
   `content/paketDurum.ts` "en sık ilkel" eşitliği camelCase adlarda ("buyuluVurus" / "buyuVer") farklı; yalnız
   `PAKET-DURUM.md` sırası. Kilit testi `src/data/cekirdekBelirlenim.test.ts` ikisini gerekçeli istisna sayar; başka
   `.localeCompare(` ya da `= Math.random` (çekirdek: `battle`, `rules`, `map`, `room`, `content`, `journey`) kırmızı yanar.
+  Açık iş 1: imza122 zıpkın sırası için tur anahtarını sayısal karşılaştırmak (önce tur, sonra sıra) davranış değişikliğidir;
+  10. turdan sonraki zıpkın sırasını değiştirebilir, bu yüzden kural sürümü ister. Açık iş 2: paketDurum "en sık ilkel"
+  eşitliği yalnız belge sırasıdır, `cmpCode`'a geçmek kural sürümü istemez. İkisi kapanınca kilit testindeki istisna sayısı düşürülür.
 - **Kapsam dışı:** `structuredClone` (plan adım 5) APK kabuk görevinde WebView sürümüyle birlikte; `room/code.ts` ve
   `room/adapters/websocket.ts`'teki `Math.random` oyun durumuna girmez.
 - **Doğrulama:** typecheck, yukarıdaki testler, `modulBaslatma` + `kancaYaprak`, `order`/`cekirdekBelirlenim`/`combat`/`dice`
