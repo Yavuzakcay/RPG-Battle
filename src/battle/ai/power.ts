@@ -14,6 +14,7 @@ import { spells } from '../../data';
 import { distance } from '../../rules/hex';
 import { adjacentFt, adjacentHexes, ftToHex } from '../../rules/hexScale';
 import type { BattleState, Combatant, Side } from '../types';
+import { cmpCode } from '../../rules/order';
 
 const P = (aiData as unknown as { guc: GucParams }).guc;
 
@@ -244,7 +245,7 @@ function dominantType(raw: Array<Omit<ActorPower, 'ehp'>>): string | null {
   const by = new Map<string, number>();
   for (const r of raw) if (r.damageType && r.dpr > 0) by.set(r.damageType, (by.get(r.damageType) ?? 0) + r.dpr);
   let best: string | null = null, v = 0;
-  for (const [k, x] of [...by.entries()].sort((a, b) => a[0].localeCompare(b[0]))) if (x > v) { best = k; v = x; }
+  for (const [k, x] of [...by.entries()].sort((a, b) => cmpCode(a[0], b[0]))) if (x > v) { best = k; v = x; }
   return best;
 }
 

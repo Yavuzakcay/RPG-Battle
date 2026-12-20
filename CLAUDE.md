@@ -38,6 +38,7 @@ D&D 5e **SRD 5.2.1** (CC-BY-4.0) tabanlı, Türkçe arayüzlü altıgen harital�
 - **Rng enjeksiyonu.**
   - Zar atan her fonksiyon `rng: Rng` parametresi alır; `Math.random` doğrudan çağrılmaz.
   - Testler `scripted(...)`, simülasyon `seeded(seed)` kullanır; sonuçlar tekrarlanabilir.
+  - Görev CEKIRDEK-3: zar atan kural işlevlerinde (`rollDie`, `rollDice`, `rollD20`, `resolveAttack`, `resolveSave`, `shortRest`…) `rng` zorunlu, varsayılan `Math.random` yok; çekirdekte (`src/battle`, `src/rules`, `src/map`, `src/room`, `src/content`, `src/journey`) eşitlik bozma `localeCompare` ile değil `src/rules/order.ts` `cmpCode` ile (cihazın dilinden bağımsız). Kilit testi `src/data/cekirdekBelirlenim.test.ts` (iki gerekçeli istisna), dil testi `node scripts/cekirdek3-dil.mjs`. Arayüz ad sıralamaları kullanıcının dilinde kalır.
   - Zar çağrılarına kimin/ne için attığı `rollTag(rng, { by, kind })` ile iliştirilir; kancasız Rng'de etkisizdir.
   - Elle zar (`src/rules/manualDice.ts`): adım `(rng) => sonuç` olarak zar defteri üstünden çalışır; elle zar gerekince `NeedDice`, arayüz zarı ister ve adımı aynı zarlarla yeniden çalıştırır. Simülasyon her zaman otomatik atar; yapay zekâ turunun zarları zar moduna göre Game Master'dan istenir.
   - Arayüzden gelen her adımın zarları `dice_rolled` olayına yazılır (durumu değiştirmez; zar animasyonu ve elle girilen zarların kaydı).

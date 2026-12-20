@@ -2,6 +2,45 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## CEKIRDEK-3: çekirdekte dilden bağımsız sıralama ve zorunlu `rng` (2026-12-20; kural sürümü 158, SAVE_VERSION 43, karakter kayıt sürümü 4, ODA_PROTOKOL 6 değişmedi)
+
+- **Ne:** plan `harita/belgeler/CEKIRDEK-3-PLAN.md` (APK öncesi listesinin 6. maddesi). Çekirdekte eşitlik bozma
+  `localeCompare` yerine `src/rules/order.ts` `cmpCode` (UTF-16 kod birimi): 33 çağrı (`src/battle` 27, `rules/advancement.ts`,
+  `map/maps.ts` 2, `map/izgara/veri.ts`, `content/store.ts`, `content/paketDurum.ts` hikâye tablosu). `rollDie`, `rollDice`,
+  `rollExploding`, `rollD20`, `resolveAttack`, `resolveSave`, `shortRest` varsayılan `Math.random` almaz; buna dayanan iki test
+  `rng`'yi açıkça verir. Arayüz ad sıralamaları (`src/ui`, `src/screens`) kullanıcının dilinde kalır.
+- **Kanıt kuralı (kullanıcı):** önce/sonra kanıtında bir çağrıda fark çıkarsa o çağrıya dokunulmaz. Kanıt: matris regresyonu,
+  `govde158`, `kanca122Regresyon`, `yz114Regresyon`, `bossEsya113Regresyon`, `kayitSurumleri` (44 fikstür) önce ve sonra 79/79,
+  hem varsayılan dille hem `LANG=tr_TR.UTF-8`; dil testi `node scripts/cekirdek3-dil.mjs` (`src/sim/cekirdek3Dil.ts`) 18 imza
+  tr = en ve önce = sonra. Eşdeğerlik testi `src/rules/order.test.ts`: gerçek anahtar kümelerinde `cmpCode`, Türkçe ve İngilizce
+  harmanlama her ikilide aynı sırayı verir.
+- **Açık iş: dokunulmayan iki çağrı ⚠ (kullanıcı kararı 2026-12-20: bu görevde kod değişmez, ayrı görevde karar verilecek):** `battle/imza122.ts` zıpkın sırası tur anahtarını ("tur:sıra") dizgi olarak
+  karşılaştırıyor; kod biriminde "10:1" < "1:5", harmanlamada tersi (10. turdan sonra sıra değişirdi; tr ile en arasında fark yok).
+  `content/paketDurum.ts` "en sık ilkel" eşitliği camelCase adlarda ("buyuluVurus" / "buyuVer") farklı; yalnız
+  `PAKET-DURUM.md` sırası. Kilit testi `src/data/cekirdekBelirlenim.test.ts` ikisini gerekçeli istisna sayar; başka
+  `.localeCompare(` ya da `= Math.random` (çekirdek: `battle`, `rules`, `map`, `room`, `content`, `journey`) kırmızı yanar.
+  Açık iş 1: imza122 zıpkın sırası için tur anahtarını sayısal karşılaştırmak (önce tur, sonra sıra) davranış değişikliğidir;
+  10. turdan sonraki zıpkın sırasını değiştirebilir, bu yüzden kural sürümü ister. Açık iş 2: paketDurum "en sık ilkel"
+  eşitliği yalnız belge sırasıdır, `cmpCode`'a geçmek kural sürümü istemez. İkisi kapanınca kilit testindeki istisna sayısı düşürülür.
+- **Kapsam dışı:** `structuredClone` (plan adım 5) APK kabuk görevinde WebView sürümüyle birlikte; `room/code.ts` ve
+  `room/adapters/websocket.ts`'teki `Math.random` oyun durumuna girmez.
+- **Doğrulama:** typecheck, yukarıdaki testler, `modulBaslatma` + `kancaYaprak`, `order`/`cekirdekBelirlenim`/`combat`/`dice`
+  testleri, build (ana parça 460,31 kB / 500 kB). `check:harita`, `check:ses` dokunulmadı; tam `npm test` çalıştırılmadı.
+
+## APK-ONCESI: APK öncesi eksik listesi ve CEKIRDEK-3 planı (2026-12-20; yalnız belge, kural ve kayıt sürümü aynı)
+
+- **Belge:** `harita/belgeler/APK-ONCESI.md`: APK'yı doğrudan engelleyen 7 madde (Android kabuğu, simge/manifest, ≈266 MB varlık,
+  yalnız `localStorage`, telefonda YZ süresi, çekirdekte dile bağlı sıralama, mağaza metinleri), test/denge, görsel, harita, EN,
+  kısmi özellik, kullanıcı kararı bekleyenler ve APK sonrasına kalanlar. DURUM-2026-11-20'nin bayat engelleri (`icerik/` APK'da
+  yok, Dungeondex ekranı yok) düzeltildi.
+- **Kullanıcı kararı:** listenin 6. maddesi (CEKIRDEK-AYRIM adım 3) önce, ayrı görev olarak; plan `harita/belgeler/CEKIRDEK-3-PLAN.md`,
+  onay bekliyor.
+- **Bulgu:** odada oyuncu cihazı savaşı yeniden hesaplamaz; host'un olaylarını yalnız reducer'la uygular (`room/client.ts`), her 20
+  yayında özet denetimi ayrışmayı tam anlıkla onarır. Motordaki 28 `localeCompare` olay üreten ya da YZ işlevlerinde, reducer
+  zincirinde yok; dile bağlı sıralama bugün cihazlar arası ayrışma üretmez. Asıl risk test/sim altınlarının makineler arası
+  (`tr-TR` ↔ `en-US`) tekrarlanabilirliği. `Math.random` varsayılanlarına yalnız 2 test dayanıyor (geçici `tsc` ölçümü, geri alındı).
+  `CEKIRDEK-AYRIM.md` §8'e yönlendirme satırı eklendi.
+
 ## ODA-8f-1: Kampanya ve cihaz kimliği (2026-12-19; kural sürümü (158), SAVE_VERSION 43, karakter kayıt sürümü 4, ODA_SURUM 2 değişmedi; ODA_PROTOKOL 5 → 6)
 
 - **Bölme (plan izniyle):** ODA-8f iki PR. 8f-1 (bu) yerel kampanya, cihaz kimliği, bilinen oyuncunun onaysız girişi, kopyanın

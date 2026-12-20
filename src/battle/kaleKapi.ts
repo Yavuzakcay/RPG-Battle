@@ -39,6 +39,7 @@ import { kaleKapiOn } from './kaleKapiSurum';
 import type { Ability } from '../rules/abilities';
 import type { Skill } from '../rules/skills';
 import type { BattleEvent, BattleState, Combatant, KapiDurum, KapiKademe, KapiKurali, MapObject } from './types';
+import { cmpCode } from '../rules/order';
 
 type KaleKapiData = {
   kopruZemini: string;
@@ -343,7 +344,7 @@ export function gateRoundEvents(state: BattleState, rng: Rng): BattleEvent[] {
   const front = keysOf(gateFrontHexes(state, rule));
   const inZone = (keys: Set<string>) => Object.values(state.combatants)
     .filter((c) => c.side === 'party' && standing(c) && keys.has(hexKey(c.pos as Offset)))
-    .sort((a, b) => a.id.localeCompare(b.id));
+    .sort((a, b) => cmpCode(a.id, b.id));
   const out: BattleEvent[] = [];
   let s = state;
   const { ok, yag } = KALE_KAPI.savunma;

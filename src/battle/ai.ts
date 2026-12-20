@@ -160,6 +160,7 @@ import { sheetFoe } from './create';
 import { yz121On } from './yz121Surum';
 import { kenarMi, yeniOzel } from './yeniImzaCore';
 import { temizlikOn } from './temizlikSurum';
+import { cmpCode } from '../rules/order';
 
 const noRoll = () => 0.5;
 const ctxOf = (c: Combatant): CommandContext =>
@@ -910,7 +911,7 @@ function expectedHit(bonus: number, dice: string | undefined, ac: number): numbe
 function hostBestAttack(state: BattleState, host: Combatant): { cmd: Command; v: number } | null {
   if (host.economy.action && host.economy.attacksLeft <= 0) return null;
   const allies = Object.values(state.combatants).filter((t) => t.id !== host.id && homeSide(t) === homeSide(host) && !t.civilian && t.hp > 0 && !!t.pos)
-    .sort((a, b) => a.hp - b.hp || a.id.localeCompare(b.id));
+    .sort((a, b) => a.hp - b.hp || cmpCode(a.id, b.id));
   let best: { cmd: Command; v: number } | null = null;
   for (const t of allies) {
     const opts: Array<{ cmd: Command; v: number }> = [
@@ -980,7 +981,7 @@ function possessCommand(state: BattleState, actor: Combatant, foes: Combatant[])
   if (!spec || actor.possessing) return null;
   const i = actor.attacks.findIndex((a) => a.name === spec.attack);
   if (i < 0 || actor.rechargeUsed.includes(i)) return null;
-  const t = foes.filter((f) => !possessionProblem(state, actor, f, spec)).sort((a, b) => b.hp - a.hp || a.id.localeCompare(b.id))[0];
+  const t = foes.filter((f) => !possessionProblem(state, actor, f, spec)).sort((a, b) => b.hp - a.hp || cmpCode(a.id, b.id))[0];
   return t ? { type: 'monster_attack', actorId: actor.id, targetId: t.id, attackIndex: i } : null;
 }
 
@@ -997,7 +998,7 @@ function cageSpell(state: BattleState, actor: Combatant, foes: Combatant[]): Com
     // sınır izin verdikçe bitişik öteki düşmanlar; dost içeren küme kurulmaz (`cageAim`).
     const fs = freeShapeOf(state, s);
     if (fs) {
-      const strong = foes.filter((f) => f.pos && f.hp >= 20).sort((a, b) => b.hp - a.hp || a.id.localeCompare(b.id));
+      const strong = foes.filter((f) => f.pos && f.hp >= 20).sort((a, b) => b.hp - a.hp || cmpCode(a.id, b.id));
       for (const f of strong) {
         for (const choice of ['box', 'cage']) {
           const hexes = cageAim(state, actor, s, freeShapeFor(fs, choice), f, foes);

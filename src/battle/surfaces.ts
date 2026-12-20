@@ -40,6 +40,7 @@ import { globalRule } from './ruleControl';
 import type { BattleEvent, BattleState, Side, SpellZone, SurfaceKind, SurfaceReaction } from './types';
 import { moduleSlots } from './moduleHooks';
 import { yakindaOn } from './yakindaSurum';
+import { cmpCode } from '../rules/order';
 
 interface SurfaceDef { tr: string; en: string; rounds: number | null; dc: number; srd: string; aiRisk: number; zone: { icon?: string; color?: string } }
 /** Kuyruk K55: çözücünün ham verisi (su/donma zeminleri, zincir). */
@@ -157,7 +158,7 @@ export function burstEvents(s: BattleState, hexes: Offset[], skip: Set<string>, 
   const idx = (c: { pos?: Offset | null }) => (c.pos ? c.pos.row * cols + c.pos.col : 0);
   const victims0 = Object.values(s.combatants).filter((c) => c.pos && touches(s, c, inside) && !skip.has(c.id) && c.hp > 0
     && isTargetable(c) && groundBound(c));
-  const victims = ordered ? [...victims0].sort((a, b) => idx(a) - idx(b) || a.id.localeCompare(b.id)) : victims0;
+  const victims = ordered ? [...victims0].sort((a, b) => idx(a) - idx(b) || cmpCode(a.id, b.id)) : victims0;
   if (!victims.length) return [];
   const roll = raw !== null ? { rolls: [] as number[], total: raw } : rollDice(dice, rollTag(rng, { kind: 'damage', by: actorId }));
   const out: BattleEvent[] = [];

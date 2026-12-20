@@ -32,7 +32,7 @@ describe('rollDie', () => {
 
   it('gerçek rastgelelikte her zaman aralık içinde kalır', () => {
     for (let i = 0; i < 5000; i++) {
-      const v = rollDie(20);
+      const v = rollDie(20, Math.random);
       expect(v).toBeGreaterThanOrEqual(1);
       expect(v).toBeLessThanOrEqual(20);
     }
