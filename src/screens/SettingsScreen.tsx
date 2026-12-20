@@ -28,6 +28,7 @@ import { useReactionPolicies } from '../ui/reactionSetting';
 import { ENEMY_POLICIES, PLAYER_POLICIES, type ReactionPolicy } from '../rules/reactionChoice';
 import { DiceAllOpenToggle } from '../ui/DiceThemePicker';
 import { journeyEnabled, seruvenMenuEnabled, setJourneyEnabled, setSeruvenMenuEnabled } from '../app/features';
+import { DEV_PAGES_AVAILABLE, SERUVEN_AVAILABLE } from '../app/apk';
 import { type ContentError } from '../content/schema';
 import { applyStoredContent, folderSupported, importTexts, readFiles, readFolder, type ImportResult, type PackRow } from '../content/store';
 
@@ -157,14 +158,16 @@ export function SettingsScreen(props: { onBack: () => void; onChanged?: () => vo
         {/* SADE-6: geliştirici ve deneysel ayarlar tek katta (Ayarlar ▸ Geliştirici). */}
         <Fold title={U.dev} help={U.devHelp} className="panel set-group settings-dev">
           <DiceAllOpenToggle />
-          {/* Görsel envanter galerisi (geliştirici aracı; `#galeri`, App tembel parça). */}
-          <div className="set-row">
-            <div className="set-text"><strong>{U.gallery}</strong><p className="mute">{U.galleryHelp}</p></div>
-            <div className="set-seg"><button type="button" className="ghost" onClick={() => { window.location.hash = '#galeri'; }}>{U.galleryOpen}</button></div>
-          </div>
-          {/* ANA-MENU-SADELESTIR: Serüven ana menüde varsayılan gizli; test ve geliştirme için buradan açılır. */}
-          <OnOffRow label={U.seruvenMenu} help={U.seruvenMenuHelp} value={seruvenMenu} on={U.on} off={U.off} onChange={(on) => { setSeruvenMenuEnabled(on); setSeruvenMenu(on); }} />
-          <OnOffRow label={U.journey} help={U.journeyHelp} value={journey} on={U.on} off={U.off} onChange={(on) => { setJourneyEnabled(on); setJourney(on); }} />
+          {/* Görsel envanter galerisi (geliştirici aracı; `#galeri`, App tembel parça). APK-SERUVEN-GIZLE: APK yapısında yok. */}
+          {DEV_PAGES_AVAILABLE && (
+            <div className="set-row">
+              <div className="set-text"><strong>{U.gallery}</strong><p className="mute">{U.galleryHelp}</p></div>
+              <div className="set-seg"><button type="button" className="ghost" onClick={() => { window.location.hash = '#galeri'; }}>{U.galleryOpen}</button></div>
+            </div>
+          )}
+          {/* ANA-MENU-SADELESTIR: Serüven ana menüde varsayılan gizli; test ve geliştirme için buradan açılır. APK-SERUVEN-GIZLE: APK yapısında ikisi de yok. */}
+          {SERUVEN_AVAILABLE && <OnOffRow label={U.seruvenMenu} help={U.seruvenMenuHelp} value={seruvenMenu} on={U.on} off={U.off} onChange={(on) => { setSeruvenMenuEnabled(on); setSeruvenMenu(on); }} />}
+          {SERUVEN_AVAILABLE && <OnOffRow label={U.journey} help={U.journeyHelp} value={journey} on={U.on} off={U.off} onChange={(on) => { setJourneyEnabled(on); setJourney(on); }} />}
         </Fold>
       </main>
     </div>

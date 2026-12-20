@@ -16,6 +16,7 @@
  * (Ejder Mezarı, Kadim Açıklık, Büyük Mağara) yalnız buradan gelir. Satır adı v2'de `<kimlik>-<varyant>-v2-<boyut>`, ölçüt aynı;
  * görsel karşılaştırması v2 varyantın kendi görseliyle. Yeni savaş v2'si olan haritayı v2 hâliyle açar; v1 satırları eskisi gibi
  * (aynı yol, v1 varyantı ve v1 görseliyle) kalır. Yalnız birini denemek: `-- --v1` ya da `-- --v2` (kimliklerle birlikte de).
+ * APK-SERUVEN-GIZLE: `-- --apk` sunucuyu APK kipinde açar (`.env.apk`, `VITE_APK=1`; Serüven ve Dünya haritası kapalı).
  */
 import { chromium } from 'playwright';
 import { createServer } from 'vite';
@@ -50,6 +51,7 @@ const MIN_STAGE = 25;
 // Kuyruk 19: bağımlılıklar baştan bütün kaynaklardan taranır. Yoksa Vite tembel parçalarda (three.js, Game Master,
 // savaş ekranı) yeni bağımlılık bulunca sayfayı yeniden yükler ve ilk denetimler rastgele zaman aşımına düşer.
 const server = await createServer({
+  ...(args.includes('--apk') ? { mode: 'apk' } : {}),
   server: { port: 0, host: '127.0.0.1' }, logLevel: 'error',
   optimizeDeps: { entries: ['index.html', 'src/**/*.{ts,tsx}', '!src/**/*.test.{ts,tsx}', '!src/test-setup.ts'] },
 });
