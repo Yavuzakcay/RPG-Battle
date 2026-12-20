@@ -9,16 +9,59 @@ import type { Oda } from '../../oda/model';
 import { cihazSirri, cihazSirriYaz, kampanyaGuncelle, kampanyaKaydet, kampanyaOku, kampanyaSil } from '../../oda/kampanyaStore';
 import { cihazKimligi, kurtarmaCoz, kurtarmaKodu } from '../../room/masa/cihaz';
 import {
-  acikOturum, kampanyaAdlandir, kampanyaDosyasi, kampanyaDosyasiOku, oyuncuEngelle, oyuncuSil, yeniKampanya, type Kampanya,
+  acikOturum, kampanyaAdlandir, kampanyaDosyasi, kampanyaDosyasiOku, oyuncuEngelle, oyuncuSil, yeniKampanya, type Kampanya, type Oturum,
 } from '../../room/masa/kampanya';
+import { oturumOzetVerisi, type OturumOzetVerisi } from '../../room/masa/notlar';
 import { anahtarUret, guvenliRng } from '../../room/code';
 import { downloadBlob } from '../sheet/io';
-import { aktifHost, hostAbone, hostKampanyaYenile } from '../odaCanli';
+import { maps } from '../../map/maps';
+import { aktifHost, hostAbone, hostKampanyaYenile, oturumuBitir, yeniOturum } from '../odaCanli';
 
 const tarih = (iso: string | undefined): string => {
   const d = iso ? new Date(iso) : null;
   return d && !Number.isNaN(d.getTime()) ? d.toLocaleDateString(getLang() === 'en' ? 'en-GB' : 'tr-TR', { day: 'numeric', month: 'short', year: 'numeric' }) : '?';
 };
+
+/** Görev ODA-8f-2: oturum özeti taslağının metni (Game Master düzenler). */
+export function ozetMetni(v: OturumOzetVerisi): string {
+  const S = t().masaKampanya.sum;
+  const satir: string[] = [v.katilanlar.length ? S.players(v.katilanlar.join(', ')) : S.noPlayers, ''];
+  if (v.savaslar.length) {
+    satir.push(S.battles);
+    for (const s of v.savaslar) satir.push(`• ${S.battle(s.harita ? haritaAdi(s.harita) : '?', s.sonuc === 'zafer', s.tur)}${s.dusenler?.length ? S.fallen(s.dusenler.join(', ')) : ''}`);
+  } else satir.push(S.noBattles);
+  if (v.seviyeler.length) { satir.push('', S.levels); for (const l of v.seviyeler) satir.push(`• ${S.level(l.ad, l.eski, l.yeni)}`); }
+  if (v.zar.d20) satir.push('', S.dice(v.zar.d20, v.zar.yirmi, v.zar.bir));
+  satir.push('', S.gm, '');
+  return satir.join('\n');
+}
+
+const haritaAdi = (id: string): string => maps.find((m) => m.id === id)?.name ?? id;
+
+/** Görev ODA-8f-2: açık oturumun özet taslağı (odada açık host varsa masa zarları da). */
+function taslak(k: Kampanya, o: Oturum, odaId: string): OturumOzetVerisi {
+  const adlar = (o.katilanlar ?? []).map((id) => k.oyuncular.find((x) => x.oyuncuId === id)?.ad ?? '').filter(Boolean);
+  return oturumOzetVerisi(o, adlar, aktifHost(odaId)?.zarGunlugu() ?? []);
+}
+
+/** Görev ODA-8f-2: "Oturumu bitir": taslak özet, yayınla ya da sessizce bitir. */
+function OturumBitir(props: { k: Kampanya; o: Oturum; odaId: string; onDone: (k: Kampanya | null) => void; onCancel: () => void }) {
+  const K = t().masaKampanya;
+  const [metin, setMetin] = useState(() => ozetMetni(taslak(props.k, props.o, props.odaId)));
+  const baslik = K.summaryTitle(tarih(props.o.basla));
+  return (
+    <div className="kampanya-oturum-bitir" data-testid="kampanya-oturum-bitir">
+      <p className="mute">{K.endHelp}</p>
+      <strong>{baslik}</strong>
+      <textarea value={metin} rows={10} maxLength={10_000} data-testid="kampanya-ozet-metin" onChange={(e: { target: { value: string } }) => setMetin(e.target.value)} />
+      <div className="set-btns">
+        <button type="button" className="cta" data-testid="kampanya-ozet-yayinla" disabled={!metin.trim()} onClick={() => props.onDone(oturumuBitir(props.odaId, props.k.id, { baslik, metin }))}>{K.endPublish}</button>
+        <button type="button" className="ghost" data-testid="kampanya-ozet-sessiz" onClick={() => props.onDone(oturumuBitir(props.odaId, props.k.id, null))}>{K.endQuiet}</button>
+        <button type="button" className="ghost" onClick={props.onCancel}>{K.cancel}</button>
+      </div>
+    </div>
+  );
+}
 
 /** Game Master: odanın kampanyası. `onChange` oda kaydını değiştirir (kampanya bağı). */
 export function KampanyaPaneli(props: { room: Oda; onChange: (fn: (o: Oda) => Oda) => void }) {
@@ -28,10 +71,11 @@ export function KampanyaPaneli(props: { room: Oda; onChange: (fn: (o: Oda) => Od
   const [bilgi, setBilgi] = useState<string | null>(null);
   const dosya = useRef<HTMLInputElement | null>(null);
   const [ad, setAd] = useState(k?.ad ?? '');
+  const [bitir, setBitir] = useState(false);
   const simdi = () => new Date().toISOString();
   // Oyuncular katıldıkça (odaCanli kampanyayı yazar) liste yenilenir.
   useEffect(() => hostAbone((e) => {
-    if (e.tur === 'kampanya_oyuncu' || e.tur === 'karakter_geldi' || e.tur === 'karakter_gitti' || e.tur === 'karakter_degisti') setK(kampanyaOku(room.kampanyaId));
+    if (e.tur === 'kampanya_oyuncu' || e.tur === 'karakter_geldi' || e.tur === 'karakter_gitti' || e.tur === 'karakter_degisti' || e.tur === 'not') setK(kampanyaOku(room.kampanyaId));
   }), [room.kampanyaId]);
   /** Değişiklik: yaz, host'a bildir, ekranı yenile. */
   const degistir = (fn: (x: Kampanya) => Kampanya) => {
@@ -107,9 +151,15 @@ export function KampanyaPaneli(props: { room: Oda; onChange: (fn: (o: Oda) => Od
       {oturumlar.length === 0 ? <p className="empty-state">{K.noSessions}</p> : (
         <ul className="oda-rules-read" data-testid="kampanya-oturumlar">
           {oturumlar.map((s) => (
-            <li key={s.id} className={s === acik ? 'on' : ''}>{tarih(s.basla)}{s === acik ? ` · ${K.sessionOpen}` : ''}: <b>{K.battles(s.savaslar.length, s.savaslar.filter((x) => x.sonuc === 'zafer').length)}</b></li>
+            <li key={s.id} className={s === acik ? 'on' : ''}>{tarih(s.basla)}{s === acik ? ` · ${K.sessionOpen}` : ''}: <b>{K.battles(s.savaslar.length, s.savaslar.filter((x) => x.sonuc === 'zafer').length)}</b>{s.ozetNotId ? ` · 📜 ${K.summaryBadge}` : ''}</li>
           ))}
         </ul>
+      )}
+      {acik && (bitir
+        ? <OturumBitir k={k} o={acik} odaId={room.id} onCancel={() => setBitir(false)} onDone={(yeni) => { setBitir(false); if (yeni) setK(yeni); }} />
+        : <div className="set-btns"><button type="button" className="ghost" data-testid="kampanya-oturum-bitir-ac" onClick={() => setBitir(true)}>{K.endSession}</button></div>)}
+      {!acik && aktifHost(room.id) && (
+        <div className="set-btns"><button type="button" className="ghost" data-testid="kampanya-yeni-oturum" onClick={() => { const yeni = yeniOturum(room.id, k.id); if (yeni) setK(yeni); }}>{K.newSession}</button></div>
       )}
       <div className="set-btns">
         <button type="button" className="ghost" data-testid="kampanya-disa" onClick={() => downloadBlob(new Blob([kampanyaDosyasi(k)], { type: 'application/json' }), `kampanya-${k.ad.replace(/[^\p{L}\p{N}]+/gu, '-')}.json`)}>{K.exportBtn}</button>

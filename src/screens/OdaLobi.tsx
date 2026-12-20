@@ -33,6 +33,7 @@ const MasaOzetiPanel = lazy(() => import('./masa/MasaOzeti').then((m) => ({ defa
 /** Görev ODA-8f: kampanya (Game Master) ve cihaz kimliği (oyuncu); tembel. */
 const KampanyaPaneli = lazy(() => import('./masa/KampanyaPaneli').then((m) => ({ default: m.KampanyaPaneli })));
 const CihazKimligi = lazy(() => import('./masa/KampanyaPaneli').then((m) => ({ default: m.CihazKimligi })));
+const NotDefteriPanel = lazy(() => import('./masa/NotDefteri').then((m) => ({ default: m.NotDefteriPanel })));
 
 const kosullarAdresi = (): string | null => { const u = (import.meta.env.VITE_ODA_KOSULLAR as string | undefined)?.trim(); return u && /^https:\/\//.test(u) ? u : null; };
 function KuralNotu() {
@@ -102,6 +103,12 @@ export function OdaCevrimiciPanel(props: { room: Oda; onChange: (fn: (o: Oda) =>
       <details className="help-fold" data-testid="kampanya-kat"><summary>📜 {t().masaKampanya.open}{room.kampanyaId ? ' ★' : ''}</summary>
         <Suspense fallback={null}><KampanyaPaneli room={room} onChange={props.onChange} /></Suspense>
       </details>
+      {/* Görev ODA-8f-2: kampanya notları (oda kapalıyken de kayıttan). */}
+      {room.kampanyaId && (
+        <details className="help-fold" data-testid="masa-not-kat"><summary>📝 {t().masaNot.open}</summary>
+          <Suspense fallback={null}><NotDefteriPanel odaId={room.id} kampanyaId={room.kampanyaId} gm /></Suspense>
+        </details>
+      )}
       {host && (
         <>
           <p className="oda-kod">{C.code}: <strong data-testid="oda-kod" data-kod={host.kod}>{kodGoster(host.kod)}</strong> <small className="mute">{C.stage[host.asama] ?? host.asama}{tur ? ` · ${C.transport[tur] ?? tur}` : ''}</small></p>
@@ -302,6 +309,11 @@ export function OdaKodlaKatil(props: { characters: SavedCharacter[]; onWatch: (w
       <details className="help-fold" data-testid="masa-zar-kat"><summary>🎲 {t().masaZar.open}</summary>
         <Suspense fallback={null}><ZarGunluguPanel gm={false} tepsi /></Suspense>
       </details>
+      {c.notlar && (
+        <details className="help-fold" data-testid="masa-not-kat"><summary>📝 {t().masaNot.open}</summary>
+          <Suspense fallback={null}><NotDefteriPanel gm={false} /></Suspense>
+        </details>
+      )}
       <div className="set-btns">
         {c.durum && <button type="button" className="cta" data-testid="oda-izle" onClick={() => props.onWatch(izleme)}>{C.watch}</button>}
         <button type="button" className="ghost" onClick={() => { void istemciAyril().then(() => { setC(null); setHata(null); }); }}>{C.leave}</button>

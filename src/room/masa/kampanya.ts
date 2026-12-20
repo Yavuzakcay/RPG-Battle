@@ -3,11 +3,13 @@
  * saat ve kimlik üretimi çağırandan. Oda kodu geçici (24 saat), kampanya kalıcı: bilinen oyuncular (yalnız oyuncu
  * kimlikleri, sırlar değil), son oturumdaki karakter kopyaları, oturumlar ve oynanan savaşların özeti.
  *
- * Kampanya bir oda kaydına bağlıdır (`Oda.kampanyaId`; oda ayarları odada kalır, burada kopyası yok). Notlar ve oturum
- * özeti 8f-2'de (`KAMPANYA_SURUM` aynı kalır, alan isteğe bağlı eklenir). Savaşa, olaylara ve kayda girmez.
+ * Kampanya bir oda kaydına bağlıdır (`Oda.kampanyaId`; oda ayarları odada kalır, burada kopyası yok). Görev 8f-2: notlar
+ * (`notlar.ts`), oturumda görülen oyuncular, seviye atlamalar ve oturum özeti notu (`KAMPANYA_SURUM` aynı: yeni alanlar
+ * eski kayıtta yoksa boş). Savaşa, olaylara ve kayda girmez.
  */
 import type { SavedCharacter } from '../../rules/builder';
 import { kimlikMi } from './cihaz';
+import { notlarNormal, type Not, type SeviyeAtlama } from './notlar';
 
 export const KAMPANYA_SURUM = 1;
 export const KAMPANYA_KEY = 'rpg-battle-kampanya';
@@ -19,6 +21,8 @@ export const OTURUM_AZAMI = 200;
 export const OTURUM_SAVAS_AZAMI = 50;
 /** Oyuncu başına saklanan karakter kimliği (geçmiş dahil). */
 export const OYUNCU_KARAKTER_AZAMI = 24;
+/** Görev 8f-2: oturum başına saklanan seviye atlama satırı. */
+export const OTURUM_SEVIYE_AZAMI = 48;
 
 export interface KampanyaOyuncusu {
   /** `oyuncuKimligi(kampanyaSırrı)`: 16 base32 hane; sır hiç saklanmaz. */
@@ -34,9 +38,18 @@ export interface KampanyaOyuncusu {
   engelli?: true;
 }
 
-export interface SavasOzeti { zaman: string; harita: string; sonuc: 'zafer' | 'yenilgi'; tur: number }
+/** Görev 8f-2: `dusenler` savaş sonunda 0 HP'de ya da ölü parti üyelerinin adları. */
+export interface SavasOzeti { zaman: string; harita: string; sonuc: 'zafer' | 'yenilgi'; tur: number; dusenler?: string[] }
 
-export interface Oturum { id: string; basla: string; bitis?: string; odaKodu: string; savaslar: SavasOzeti[] }
+export interface Oturum {
+  id: string; basla: string; bitis?: string; odaKodu: string; savaslar: SavasOzeti[];
+  /** Görev 8f-2: oturumda görülen oyuncuların kimlikleri. */
+  katilanlar?: string[];
+  /** Görev 8f-2: oturumda seviye atlayan kampanya karakterleri (ilk ve son seviye). */
+  seviyeler?: SeviyeAtlama[];
+  /** Görev 8f-2: yayınlanan oturum özeti notunun kimliği. */
+  ozetNotId?: string;
+}
 
 export interface Kampanya {
   surum: number;
@@ -53,6 +66,8 @@ export interface Kampanya {
   gm: { cihazId: string; ad: string };
   oyuncular: KampanyaOyuncusu[];
   oturumlar: Oturum[];
+  /** Görev 8f-2: kampanya notları (`herkes`, `gm`, Game Master'ın `kendime` notları; oyuncunun `kendime`'si kendi cihazında). */
+  notlar: Not[];
 }
 
 const KAMPANYA_ID = /^[0-9a-f]{32}$/;
@@ -62,7 +77,7 @@ const temizAd = (s: string): string => s.trim().slice(0, KAMPANYA_AD_AZAMI);
 const degisti = (k: Kampanya, simdi: string, p: Partial<Kampanya>): Kampanya => ({ ...k, ...p, guncelleme: simdi, rev: k.rev + 1 });
 
 export function yeniKampanya(id: string, ad: string, odaId: string, gm: { cihazId: string; ad: string }, simdi: string): Kampanya {
-  return { surum: KAMPANYA_SURUM, id, ad: temizAd(ad) || '?', odaId, olusturma: simdi, guncelleme: simdi, rev: 0, gm: { cihazId: gm.cihazId, ad: temizAd(gm.ad) }, oyuncular: [], oturumlar: [] };
+  return { surum: KAMPANYA_SURUM, id, ad: temizAd(ad) || '?', odaId, olusturma: simdi, guncelleme: simdi, rev: 0, gm: { cihazId: gm.cihazId, ad: temizAd(gm.ad) }, oyuncular: [], oturumlar: [], notlar: [] };
 }
 
 export const oyuncuBul = (k: Kampanya, oyuncuId: string): KampanyaOyuncusu | undefined => k.oyuncular.find((o) => o.oyuncuId === oyuncuId);
@@ -74,9 +89,14 @@ export function oyuncuGordu(k: Kampanya, oyuncuId: string, ad: string, simdi: st
   if (!kimlikMi(oyuncuId)) return k;
   const o = oyuncuBul(k, oyuncuId);
   const temiz = temizAd(ad) || '?';
-  if (o) return degisti(k, simdi, { oyuncular: k.oyuncular.map((x) => (x === o ? { ...x, ad: temiz, sonGorulme: simdi } : x)) });
+  // Görev 8f-2: açık oturumun katılanlarına da yazılır.
+  const acik = acikOturum(k);
+  const oturumlar = acik && !acik.katilanlar?.includes(oyuncuId)
+    ? k.oturumlar.map((x) => (x === acik ? { ...x, katilanlar: [...(x.katilanlar ?? []), oyuncuId].slice(-KAMPANYA_OYUNCU_AZAMI) } : x))
+    : k.oturumlar;
+  if (o) return degisti(k, simdi, { oyuncular: k.oyuncular.map((x) => (x === o ? { ...x, ad: temiz, sonGorulme: simdi } : x)), oturumlar });
   if (k.oyuncular.length >= KAMPANYA_OYUNCU_AZAMI) return k;
-  return degisti(k, simdi, { oyuncular: [...k.oyuncular, { oyuncuId, ad: temiz, karakterIdler: [], kopyalar: [], ilkGorulme: simdi, sonGorulme: simdi }] });
+  return degisti(k, simdi, { oyuncular: [...k.oyuncular, { oyuncuId, ad: temiz, karakterIdler: [], kopyalar: [], ilkGorulme: simdi, sonGorulme: simdi }], oturumlar });
 }
 
 /** Oyuncunun odadaki güncel kopyaları (gönderdi, Game Master değiştirdi, savaş sonucu). Aynıysa kampanya aynen. */
@@ -85,7 +105,21 @@ export function oyuncuKopyalari(k: Kampanya, oyuncuId: string, kopyalar: readonl
   if (!o) return k;
   if (JSON.stringify(o.kopyalar) === JSON.stringify(kopyalar)) return k;
   const idler = [...new Set([...o.karakterIdler, ...kopyalar.map((c) => c.id)])].slice(-OYUNCU_KARAKTER_AZAMI);
-  return degisti(k, simdi, { oyuncular: k.oyuncular.map((x) => (x === o ? { ...x, kopyalar: [...kopyalar], karakterIdler: idler } : x)) });
+  // Görev 8f-2: açık oturumda seviye atlayan (önceki kopyadan yüksek seviye) oturuma yazılır; ilk seviye korunur.
+  const acik = acikOturum(k);
+  let seviyeler = acik?.seviyeler ?? [];
+  let atladi = false;
+  for (const c of kopyalar) {
+    const onceki = o.kopyalar.find((x) => x.id === c.id);
+    if (!acik || !onceki || c.sheet.level <= onceki.sheet.level) continue;
+    atladi = true;
+    const var_ = seviyeler.find((s) => s.karakterId === c.id);
+    seviyeler = var_
+      ? seviyeler.map((s) => (s === var_ ? { ...s, ad: c.sheet.name, yeni: c.sheet.level } : s))
+      : [...seviyeler, { karakterId: c.id, ad: c.sheet.name, eski: onceki.sheet.level, yeni: c.sheet.level }].slice(-OTURUM_SEVIYE_AZAMI);
+  }
+  const oturumlar = acik && atladi ? k.oturumlar.map((x) => (x === acik ? { ...x, seviyeler } : x)) : k.oturumlar;
+  return degisti(k, simdi, { oyuncular: k.oyuncular.map((x) => (x === o ? { ...x, kopyalar: [...kopyalar], karakterIdler: idler } : x)), oturumlar });
 }
 
 /** Game Master oyuncuyu engeller ya da engelini kaldırır. */
@@ -122,6 +156,17 @@ export function savasEkle(k: Kampanya, s: SavasOzeti, simdi: string): Kampanya {
   return degisti(k, simdi, { oturumlar: k.oturumlar.map((o) => (o === acik ? { ...o, savaslar: [...o.savaslar, s].slice(-OTURUM_SAVAS_AZAMI) } : o)) });
 }
 
+/** Görev 8f-2: not yazıldı (yeni ya da güncel; `notlar.ts` `notYaz` sonucu). Aynıysa kampanya aynen. */
+export function kampanyaNotlari(k: Kampanya, notlar: readonly Not[], simdi: string): Kampanya {
+  return JSON.stringify(k.notlar) === JSON.stringify(notlar) ? k : degisti(k, simdi, { notlar: [...notlar] });
+}
+
+/** Görev 8f-2: açık oturumun özet notu (oturum bitmeden önce yazılır). */
+export function oturumOzetiBagla(k: Kampanya, notId: string, simdi: string): Kampanya {
+  const acik = acikOturum(k);
+  return acik ? degisti(k, simdi, { oturumlar: k.oturumlar.map((o) => (o === acik ? { ...o, ozetNotId: notId } : o)) }) : k;
+}
+
 export const kampanyaAdlandir = (k: Kampanya, ad: string, simdi: string): Kampanya =>
   temizAd(ad) && temizAd(ad) !== k.ad ? degisti(k, simdi, { ad: temizAd(ad) }) : k;
 
@@ -144,9 +189,18 @@ function oyuncuNormal(v: unknown): KampanyaOyuncusu | null {
 function oturumNormal(v: unknown): Oturum | null {
   if (!obj(v) || !str(v.id) || !str(v.basla)) return null;
   const savaslar = Array.isArray(v.savaslar) ? v.savaslar.flatMap((s): SavasOzeti[] => (obj(s) && str(s.zaman)
-    ? [{ zaman: s.zaman, harita: str(s.harita) ? s.harita : '', sonuc: s.sonuc === 'zafer' ? 'zafer' : 'yenilgi', tur: Number.isInteger(s.tur) && (s.tur as number) >= 0 ? s.tur as number : 0 }]
+    ? [{
+      zaman: s.zaman, harita: str(s.harita) ? s.harita : '', sonuc: s.sonuc === 'zafer' ? 'zafer' : 'yenilgi', tur: Number.isInteger(s.tur) && (s.tur as number) >= 0 ? s.tur as number : 0,
+      ...(Array.isArray(s.dusenler) && s.dusenler.length ? { dusenler: s.dusenler.filter(str).slice(0, 12).map((a) => a.slice(0, 60)) } : {}),
+    }]
     : [])).slice(-OTURUM_SAVAS_AZAMI) : [];
-  return { id: v.id, basla: v.basla, ...(str(v.bitis) ? { bitis: v.bitis } : {}), odaKodu: str(v.odaKodu) ? v.odaKodu : '', savaslar };
+  const katilanlar = Array.isArray(v.katilanlar) ? [...new Set(v.katilanlar.filter(kimlikMi))].slice(-KAMPANYA_OYUNCU_AZAMI) : [];
+  const seviyeler = Array.isArray(v.seviyeler) ? v.seviyeler.flatMap((s): SeviyeAtlama[] => (obj(s) && str(s.karakterId) && str(s.ad) && Number.isInteger(s.eski) && Number.isInteger(s.yeni)
+    ? [{ karakterId: s.karakterId, ad: s.ad.slice(0, 60), eski: s.eski as number, yeni: s.yeni as number }] : [])).slice(-OTURUM_SEVIYE_AZAMI) : [];
+  return {
+    id: v.id, basla: v.basla, ...(str(v.bitis) ? { bitis: v.bitis } : {}), odaKodu: str(v.odaKodu) ? v.odaKodu : '', savaslar,
+    ...(katilanlar.length ? { katilanlar } : {}), ...(seviyeler.length ? { seviyeler } : {}), ...(str(v.ozetNotId) ? { ozetNotId: v.ozetNotId } : {}),
+  };
 }
 
 /** Bozuk ya da eski kaydı onarır (bilinmeyen alanlar atılır); geçersizse null. */
@@ -167,7 +221,7 @@ export function kampanyaNormal(raw: unknown): Kampanya | null {
     surum: KAMPANYA_SURUM, id: raw.id, ad: str(raw.ad) ? temizAd(raw.ad) || '?' : '?', odaId: raw.odaId,
     olusturma: str(raw.olusturma) ? raw.olusturma : simdi, guncelleme: simdi, rev: Number.isInteger(raw.rev) && (raw.rev as number) >= 0 ? raw.rev as number : 0,
     gm: { cihazId: kimlikMi(gm.cihazId) ? gm.cihazId : '', ad: str(gm.ad) ? temizAd(gm.ad) : '' },
-    oyuncular: oyuncular.slice(0, KAMPANYA_OYUNCU_AZAMI), oturumlar: tekAcik,
+    oyuncular: oyuncular.slice(0, KAMPANYA_OYUNCU_AZAMI), oturumlar: tekAcik, notlar: notlarNormal(raw.notlar),
   };
 }
 
@@ -183,9 +237,13 @@ export function kampanyaDosyasiOku(metin: string): Kampanya | null {
   } catch { return null; }
 }
 
-/** Game Master'ın host'a verdiği kampanya görünümü: kimlik, bilinen ve engelli oyuncular, son kopyalar. */
+/**
+ * Game Master'ın host'a verdiği kampanya görünümü: kimlik, bilinen ve engelli oyuncular, son kopyalar. Görev 8f-2:
+ * notlar (host oturum boyunca yetkilidir; kampanya kimliği değişmedikçe host kendi listesini korur).
+ */
 export interface HostKampanya {
   id: string;
   oyuncular: ReadonlyArray<Pick<KampanyaOyuncusu, 'oyuncuId' | 'kopyalar' | 'engelli'>>;
+  notlar: readonly Not[];
 }
-export const hostKampanyasi = (k: Kampanya): HostKampanya => ({ id: k.id, oyuncular: k.oyuncular.map((o) => ({ oyuncuId: o.oyuncuId, kopyalar: o.kopyalar, ...(o.engelli ? { engelli: true as const } : {}) })) });
+export const hostKampanyasi = (k: Kampanya): HostKampanya => ({ id: k.id, oyuncular: k.oyuncular.map((o) => ({ oyuncuId: o.oyuncuId, kopyalar: o.kopyalar, ...(o.engelli ? { engelli: true as const } : {}) })), notlar: k.notlar });

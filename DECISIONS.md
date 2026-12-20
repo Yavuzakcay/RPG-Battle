@@ -2,6 +2,23 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## ODA-8f-2: kampanya notları ve oturum özeti (2026-12-20; ODA_PROTOKOL 6 → 7; kural sürümü 158, SAVE_VERSION 43, karakter kayıt sürümü 4 ve KAMPANYA_SURUM 1 değişmedi)
+
+- **Ne:** plan `harita/belgeler/ODA-TASARIM.md` §11.4. Notlar kampanyada (Game Master cihazı), host oturum boyunca yetkili;
+  oyuncuya yalnız `herkes` notu gider, `gm` notu hiçbir zarfta Game Master dışına çıkmaz, oyuncunun `kendime` notu kendi
+  cihazında (`rpg-battle-notlarim`). "Oturumu bitir" taslak özeti (katılanlar, savaşlar ve düşenler, seviye atlayanlar, açık d20
+  zarlarında doğal 20/1) Game Master düzenler, `oturumId`'li `herkes` notu olarak yayınlanır, oturum kapanır.
+- **Plandan farklar (kararım):** yazar kimliği kampanya oyuncu kimliği (8f-1 modeli; Game Master null); ayrı `oturum_ozeti`
+  mesajı yok (özet bir nottur, `not_degisti` ile gider); kimliksiz ve susturulan oyuncu not yazamaz, okur; oturum bitince oda
+  açık kalırsa yeni oturum kendiliğinden açılmaz ("Yeni oturum başlat"); not etiketleri yok. Sınırlar: kampanya başına 200 not ve
+  400 000 karakter (localStorage payı), oyuncu dakikada 10 yazma/silme.
+- **Savaşa dokunmaz:** determinizm testi (`src/room/masa/determinizm.test.ts`) her komutta oyuncu ve Game Master not trafiğiyle
+  (eski sürümden düzenleme dahil) aynı olayları, durumu ve replay'i veriyor; not metni savaş olaylarına girmiyor.
+- **Doğrulama:** typecheck; `src/room` (protokol, host, istemci, kampanya, notlar, determinizm), `src/screens/masa`,
+  `od1-oda`, `oda6Canli`, `odaSunucu`, `modulBaslatma` + `kancaYaprak`; build (ana parça 460,31 kB / 500 kB, değişmedi); uçtan uca
+  `node scripts/oda8f2-e2e.mjs --ekran` (`docs/oda-8/notlar.png`) ve `oda8f-e2e.mjs`. `check:harita`, `check:ses` dokunulmadı; tam
+  `npm test` çalıştırılmadı. Protokol değiştiği için yayında önce aktarıcı, sonra oyun yayınlanır.
+
 ## CEKIRDEK-3: çekirdekte dilden bağımsız sıralama ve zorunlu `rng` (2026-12-20; kural sürümü 158, SAVE_VERSION 43, karakter kayıt sürümü 4, ODA_PROTOKOL 6 değişmedi)
 
 - **Ne:** plan `harita/belgeler/CEKIRDEK-3-PLAN.md` (APK öncesi listesinin 6. maddesi). Çekirdekte eşitlik bozma

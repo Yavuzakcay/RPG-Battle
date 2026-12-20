@@ -28,6 +28,7 @@ import { haritaAnahtari, haritaBoyutu, sisDegistir, sisGorunumu, sisKaydiMi, yen
 import { CIZGI_DAKIKADA, ISARET_SANIYEDE, cizgiEkle, cizgiGirdisiMi, cizgiSil, kovaGec, siraAnahtari, type Cizgi, type CizgiGirdisi, type CizimSilHedefi, type Isaret } from './masa/cizim';
 import { oyuncuKimligi } from './masa/cihaz';
 import type { HostKampanya } from './masa/kampanya';
+import { notHizi, notSil, notYaz, oyuncuNotlari, type Not, type NotGirdisi, type NotRedNedeni } from './masa/notlar';
 import type { BaglantiDurumu, Rol, RoomTransport, Zarf } from './transport';
 
 /** Oda ayarlarının yayına giden kısmı (aşama ve üyeler host'tan). */
@@ -101,7 +102,9 @@ export type HostOlayi =
    * Görev ODA-8f: kampanyalı odada üye kimliğini kanıtladı (`bilinen`: kampanyada zaten vardı; `devraldi`: aynı oyuncunun
    * kopuk eski üyeliğini aldı). Uygulama kampanya kaydını günceller.
    */
-  | { tur: 'kampanya_oyuncu'; istemciId: string; oyuncuId: string; bilinen: boolean; devraldi?: string };
+  | { tur: 'kampanya_oyuncu'; istemciId: string; oyuncuId: string; bilinen: boolean; devraldi?: string }
+  /** Görev ODA-8f-2: kampanya notları değişti (bütün liste; uygulama kampanya kaydına yazar). */
+  | { tur: 'not'; notlar: readonly Not[] };
 
 export interface HostSecenek {
   transport: RoomTransport;
@@ -174,6 +177,10 @@ export class OdaHost {
   private readonly bekleyenKatilim = new Map<string, { ad: string; m: IstemciMesaji & { t: 'katil' }; bag?: string; oyuncuId?: string }>();
   /** Görev ODA-8f: odanın kampanyası (null: kampanyasız). */
   private kampanya: HostKampanya | null;
+  /** Görev ODA-8f-2: kampanya notları (oturum boyunca host yetkili; uygulama `not` olayıyla kampanyaya yazar). */
+  private notlar: Not[] = [];
+  private readonly notZamani = new Map<string, number[]>();
+  private notSayaci = 0;
   /** Görev ODA-5: katılım onayı açık mı. */
   katilimOnayi: boolean;
   private yayinSayaci = 0;
@@ -218,6 +225,7 @@ export class OdaHost {
     this.donem = s.donemTabani ?? 0;
     this.katilimOnayi = s.katilimOnayi ?? false;
     this.kampanya = s.kampanya ?? null;
+    this.notlar = [...(s.kampanya?.notlar ?? [])];
     this.zarlar = [...(s.oncekiZarlar ?? [])];
     for (const k of s.oncekiSisler ?? []) if (sisKaydiMi(k)) this.sisler.set(k.haritaAnahtari, k);
     for (const u of s.oncekiUyeler ?? []) {
@@ -749,9 +757,64 @@ export class OdaHost {
   /** Görev ODA-8f: odanın kampanyası (Game Master değiştirdi: oyuncu engellendi, kampanya bağlandı/kaldırıldı). */
   get kampanyaId(): string | null { return this.kampanya?.id ?? null; }
   kampanyaAyarla(k: HostKampanya | null): void {
+    const degisti = (this.kampanya?.id ?? null) !== (k?.id ?? null);
     this.kampanya = k;
+    // Görev ODA-8f-2: başka kampanya (ya da kampanyasız): notlar o kampanyanınki, herkese yeniden.
+    if (degisti) {
+      this.notlar = [...(k?.notlar ?? [])];
+      this.gonder({ t: 'notlar', notlar: k ? oyuncuNotlari(this.notlar) : null });
+      this.s.olay?.({ tur: 'not', notlar: this.notlar });
+    }
     // Onay bekleyen engelli oyuncu reddedilir.
     for (const [id, x] of [...this.bekleyenKatilim]) if (x.oyuncuId && this.engelli(x.oyuncuId)) this.katilimKarar(id, false);
+  }
+
+  // ---- Görev ODA-8f-2: kampanya notları ----
+
+  /** Bütün notlar (Game Master görür; eskiden yeniye). */
+  notListesi(): readonly Not[] { return this.notlar; }
+
+  /** Game Master notu yazar (her notu düzenler; eski sürüm denetimi yok: Game Master kazanır). Kampanyasız odada yok. */
+  notYaz(girdi: NotGirdisi): Not | { hata: NotRedNedeni } {
+    return this.notKaydet({ oyuncuId: null, ad: this.oda.gmAdi, gm: true }, girdi);
+  }
+
+  notSil(id: string): NotRedNedeni | null {
+    return this.notSilKaydet({ oyuncuId: null, ad: this.oda.gmAdi, gm: true }, id);
+  }
+
+  private notKaydet(yazan: { oyuncuId: string | null; ad: string; gm: boolean }, girdi: NotGirdisi, tabanRev?: number, istekId?: string): Not | { hata: NotRedNedeni } {
+    if (!this.kampanya) return { hata: 'yetki' };
+    const simdi = (this.s.simdi ?? Date.now)();
+    const r = notYaz(this.notlar, girdi, yazan, new Date(simdi).toISOString(), `n${simdi.toString(36)}-${(++this.notSayaci).toString(36)}`, tabanRev);
+    if ('hata' in r) return r;
+    this.notlar = r.notlar;
+    if (r.not.gorunurluk === 'herkes') this.gonder({ t: 'not_degisti', not: r.not, ...(istekId ? { istekId } : {}) });
+    else if (r.eski?.gorunurluk === 'herkes') this.gonder({ t: 'not_silindi', id: r.not.id });
+    this.s.olay?.({ tur: 'not', notlar: this.notlar });
+    return r.not;
+  }
+
+  private notSilKaydet(yazan: { oyuncuId: string | null; ad: string; gm: boolean }, id: string, istekId?: string): NotRedNedeni | null {
+    if (!this.kampanya) return 'yetki';
+    const r = notSil(this.notlar, id, yazan);
+    if ('hata' in r) return r.hata;
+    this.notlar = r.notlar;
+    if (r.not.gorunurluk === 'herkes') this.gonder({ t: 'not_silindi', id, ...(istekId ? { istekId } : {}) });
+    this.s.olay?.({ tur: 'not', notlar: this.notlar });
+    return null;
+  }
+
+  /** Oyuncunun not isteği: kampanya kimliği olmalı, susturulmuş olmamalı, dakikada en çok `NOT_DAKIKADA`. */
+  private notAl(u: HostUye, istekId: string, is: () => NotRedNedeni | null): void {
+    let neden: NotRedNedeni | null;
+    if (!u.oyuncuId || this.susturulan.has(u.istemciId) || !this.kampanya) neden = 'yetki';
+    else {
+      const kova = notHizi(this.notZamani.get(u.istemciId) ?? [], (this.s.simdi ?? Date.now)());
+      if (!kova) neden = 'hiz';
+      else { this.notZamani.set(u.istemciId, kova); neden = is(); }
+    }
+    if (neden) this.gonder({ t: 'not_red', istekId, neden }, u.istemciId);
   }
 
   private engelli(oyuncuId: string): boolean { return !!this.kampanya?.oyuncular.some((o) => o.oyuncuId === oyuncuId && o.engelli); }
@@ -895,6 +958,14 @@ export class OdaHost {
         if ('hata' in r) this.gonder({ t: 'zar_red', istekId: m.istekId, neden: r.hata }, u.istemciId);
         return;
       }
+      case 'not_yaz': {
+        const yazan = { oyuncuId: u.oyuncuId ?? null, ad: u.ad, gm: false };
+        this.notAl(u, m.istekId, () => { const r = this.notKaydet(yazan, m.not, m.tabanRev, m.istekId); return 'hata' in r ? r.hata : null; });
+        return;
+      }
+      case 'not_sil':
+        this.notAl(u, m.istekId, () => this.notSilKaydet({ oyuncuId: u.oyuncuId ?? null, ad: u.ad, gm: false }, m.id, m.istekId));
+        return;
       case 'isaret':
         if (!this.cizebilir(u) || !this.isaretKaydet({ istemciId: u.istemciId, ad: u.ad }, m.x, m.y, m.renk, false)) this.bozuk++;
         return;
@@ -1015,6 +1086,8 @@ export class OdaHost {
     this.sisYolla(kimden);
     // Görev ODA-8e: oynanan haritanın çizgileri.
     this.cizimYolla(kimden);
+    // Görev ODA-8f-2: kampanya notları (yalnız `herkes`; kampanyasız odada null).
+    this.gonder({ t: 'notlar', notlar: this.kampanya ? oyuncuNotlari(this.notlar) : null }, kimden);
   }
 
   /**
@@ -1028,7 +1101,7 @@ export class OdaHost {
     this.uyeler.delete(id);
     this.uyeler.set(yeniId, { ...eski, istemciId: yeniId });
     const tasi = <V>(m: Map<string, V>) => { const v = m.get(id); if (v !== undefined) { m.delete(id); m.set(yeniId, v); } };
-    tasi(this.ozel); tasi(this.okunmadi); tasi(this.yanitZamani); tasi(this.sonuclar); tasi(this.yetkisiz);
+    tasi(this.ozel); tasi(this.okunmadi); tasi(this.yanitZamani); tasi(this.sonuclar); tasi(this.yetkisiz); tasi(this.notZamani);
     if (this.susturulan.delete(id)) this.susturulan.add(yeniId);
     for (const i of this.istemler.values()) if (i.istemciId === id) i.istemciId = yeniId;
     this.cizgiler = this.cizgiler.map((c) => (c.kimden === id ? { ...c, kimden: yeniId } : c));
