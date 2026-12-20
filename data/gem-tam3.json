@@ -128,5 +128,11 @@
   "omegawyrm": {"can": 1.25, "hasar": 1.25, "isabet": 3, "dc": 3, "ac": 2},
   "gammawyrm": {"can": 1.1, "hasar": 1.1, "isabet": 1, "dc": 1, "ac": 0},
   "alphawyrm": {"can": 1.25, "hasar": 1.25, "isabet": 3, "dc": 3, "ac": 3}
+ },
+ "s159": {
+  "_aciklama": "Görev SIGMA-GORUNMEZ (kural sürümü 159+): `ayar`, `s138`, `s140`, `s142` ve `s158` üstüne yazılan alanlar (`gemAyarAt`; 158 ve altı aynen). Sigma Kristal Görünmezlik'i SRD 5.2.1 Invisible/Hide kurallarına göre yapıldıktan sonra tek ayar turu (kullanıcı çerçevesi: gevşek aralık, yalnız Normal, tek tur, 100 tohum, iki parti): Sigmanair %33 → %66 (aralıkta), Sigmanite %0 → %6 ve Sigmazar %0 → %2 (yaklaştı; yaklaşık, ayar bekliyor). Ölçümler `harita/belgeler/DENGE.md` SIGMA-GORUNMEZ. Her kol ±%25 içinde, can sırası korunur (test `src/battle/dengeSifir.test.ts`).",
+  "sigmyr": {"can": 1.15, "hasar": 1.15, "isabet": 2, "dc": 2},
+  "sigmadrake": {"can": 0.95, "hasar": 0.95, "isabet": -2, "dc": -1, "ac": -1},
+  "sigmawyrm": {"can": 1.0, "hasar": 0.95, "isabet": -1, "dc": -1, "ac": -1}
  }
 }

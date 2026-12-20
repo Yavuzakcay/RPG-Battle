@@ -4193,7 +4193,7 @@
    "type": "dragon",
    "alignment": "Chaotic Neutral",
    "conditionImmunities": [],
-   "hpZar": "25d10 + 126",
+   "hpZar": "23d10 + 115",
    "diller": [
     "Draconic"
    ]
@@ -4202,7 +4202,7 @@
    "type": "dragon",
    "alignment": "Chaotic Neutral",
    "conditionImmunities": [],
-   "hpZar": "36d12 + 249",
+   "hpZar": "30d12 + 204",
    "diller": [
     "Draconic"
    ]
@@ -4211,7 +4211,7 @@
    "type": "dragon",
    "alignment": "Chaotic Neutral",
    "conditionImmunities": [],
-   "hpZar": "36d20 + 324",
+   "hpZar": "30d20 + 270",
    "diller": [
     "Draconic"
    ]
