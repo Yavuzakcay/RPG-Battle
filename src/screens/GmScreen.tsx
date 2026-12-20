@@ -8,7 +8,7 @@ import { NO_WEATHER } from '../map/weather';
 import { sheetClassLevel } from '../ui/classLabel';
 import { storedCarryRule } from '../ui/carrySetting';
 import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
-import { classes, FUZYON_KAYNAK, monsters, selectableKatalogMonsters, type Monster } from '../data';
+import { classes, fuzyonEk, isFusionMonster, monsters, selectableKatalogMonsters, type Monster } from '../data';
 import type { DragonWakeMode } from '../battle/types';
 import { isWideMap, maps, pickerVisible, variantLabel } from '../map/maps';
 import { alignmentEnabled, characterHouseRules } from '../app/features';
@@ -250,10 +250,9 @@ export function GmScreen(props: {
     return all.filter((m) => (counts[m.id] ?? 0) > 0 || (pool.includes(m) && hit(m) && tierOk(m)))
       .sort((a, b) => cold(a) - cold(b) || crNumber(a.cr) - crNumber(b.cr) || a.name.localeCompare(b.name));
   }, [all, pool, query, counts, variant, tierFilter]);
-  // FUZYON-KUYRUK 2: füzyonlar kademelerin dışında kendi katında (tek veri işareti `kaynak: fuzyon`; arama, kademe süzgeci ve "Tüm canavarlar" aynı).
-  const isFusion = (m: Monster) => m.kaynak === FUZYON_KAYNAK;
-  const tiers = TIERS.map((t) => ({ tier: t, list: shown.filter((m) => !isFusion(m) && tierOf(m.cr) === t) })).filter((g) => g.list.length > 0);
-  const fusions = shown.filter(isFusion);
+  // FUZYON-KUYRUK 2: füzyonlar kademelerin dışında kendi katında (tek işaret `isFusionMonster`; arama, kademe süzgeci ve "Tüm canavarlar" aynı).
+  const tiers = TIERS.map((t) => ({ tier: t, list: shown.filter((m) => !isFusionMonster(m) && tierOf(m.cr) === t) })).filter((g) => g.list.length > 0);
+  const fusions = shown.filter(isFusionMonster);
   const resolved = resolveDraft(goalDraft);
   if (!map || !variant) return null;
   const optional = optionalRules(map.id, variant.id);
@@ -306,7 +305,7 @@ export function GmScreen(props: {
   // ARAYUZ-SADE-3: canavar satırı (seçilenler ve kademe katları ortak).
   const monsterRow = (m: Monster) => (
           <div className="monster-row" key={m.id}>
-            <span><b>{m.name}</b>{winterPick(m.id, variant.id) && <span className="winter" title={G.winter}> ❄</span>}{multiHex && (smallMap || noRoomMap) && m.size === 'G' && <span className="garg-small" title={smallMap ? gargSmallText : gargNoRoomText}> ⚠</span>} <small>CR {m.cr} · HP {m.hp} · AC {m.ac}{monsterEnv(m.id) ? ` · ${monsterEnv(m.id)?.tema}` : ''}</small></span>
+            <span><b>{m.name}</b>{winterPick(m.id, variant.id) && <span className="winter" title={G.winter}> ❄</span>}{multiHex && (smallMap || noRoomMap) && m.size === 'G' && <span className="garg-small" title={smallMap ? gargSmallText : gargNoRoomText}> ⚠</span>} <small>CR {m.cr} · HP {m.hp} · AC {m.ac}{fuzyonEk.has(m.id) ? ` · ${G.fusionGroup}` : ''}{monsterEnv(m.id) ? ` · ${monsterEnv(m.id)?.tema}` : ''}</small></span>
             {customs.some((x) => x.id === m.id) && (confirmDelete === m.id
               ? <span className="confirm">
                   <button className="danger" onClick={() => {

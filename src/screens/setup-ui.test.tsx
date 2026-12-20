@@ -4,7 +4,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { GmScreen } from './GmScreen';
 import { demoCharacters } from './fixtures';
 import { MAX_PARTY } from '../app/limits';
-import { fuzyonMonsters, selectableKatalogMonsters } from '../data';
+import { isFusionMonster, selectableKatalogMonsters } from '../data';
 import { fitsMap } from '../data/monsterEnv';
 
 const html = (initial: Parameters<typeof GmScreen>[0]['initial']) =>
@@ -56,7 +56,7 @@ describe('GM kurulum ekranı: canavar listesi', () => {
     // FUZYON-KUYRUK 2: füzyonlar kademelerin dışında kendi katında ("Füzyon", sonda); katta yalnız füzyonlar.
     expect(tiers(m)).toEqual(['Giriş Seviye', 'Orta', 'Güçlü', 'Boss', 'Efsanevi', 'Füzyon']);
     const fold = /<details class="tier-fold fusion-fold">([\s\S]*?)<\/details>/.exec(m)?.[1] ?? '';
-    const fusionNames = new Set(fuzyonMonsters().map((x) => x.name));
+    const fusionNames = new Set(selectableKatalogMonsters().filter(isFusionMonster).map((x) => x.name));
     expect(rows(fold).length).toBeGreaterThan(0);
     for (const n of rows(fold)) expect(fusionNames.has(n!), n).toBe(true);
     for (const n of rows(m.replace(fold, ''))) expect(fusionNames.has(n!), n).toBe(false);
