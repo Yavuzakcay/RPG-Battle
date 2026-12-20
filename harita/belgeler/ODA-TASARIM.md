@@ -611,6 +611,22 @@ Oda kodu geçici kalır (24 saat); **kampanya** ayrı ve kalıcı: oyuncular, no
 
 ### 11.4 Kampanya notları ve oturum günlüğü (Faz B)
 
+**Uygulandı (ODA-8f-2, 2026-12-20; protokol 6 → 7):** saf `src/room/masa/notlar.ts` (`Not`, `notYaz`/`notSil` yetki ve
+`tabanRev` denetimiyle, `notlarNormal`, `notHizi`, `oyuncuNotlari`, `oturumOzetVerisi`), `Kampanya.notlar` ve oturumda
+`katilanlar`/`seviyeler`/`ozetNotId`, savaş özetinde `dusenler` (`KAMPANYA_SURUM` 1 aynı; eski kayıtta boş). Host oturum boyunca
+notlarda yetkili (`notYaz`, `notSil`, `notListesi`; `not` olayı uygulamada kampanya kaydına yazılır); kampanya kimliği değişince
+notlar o kampanyanınki olur ve herkese yeniden gider. Mesajlar `not_yaz { istekId, not, tabanRev? }`, `not_sil { istekId, id }`;
+host `notlar { notlar | null }` (katılımda; null: kampanyasız oda), `not_degisti { not, istekId? }`, `not_silindi`, `not_red
+{ istekId, neden }` (`eski_rev`, `yetki`, `boyut`, `hiz`, `gecersiz`, `yok`). Sınırlar: başlık 120, metin 10 000, kampanya başına
+200 not ve 400 000 karakter (yerel depo payı), oyuncu dakikada 10. Plandan farklar: (1) yazar kimliği `cihazId` değil kampanya
+oyuncu kimliği (8f-1'deki kimlik modeli; Game Master null); (2) ayrı `oturum_ozeti` mesajı yok: özet `oturumId`'li bir `herkes`
+notu olarak `not_degisti` ile gider; (3) oyuncunun `kendime` notu oyuncu cihazında (`src/oda/notStore.ts`), Game Master'ınki
+kampanyada; (4) kimliksiz (kampanya kanıtı olmayan) ve susturulan oyuncu not yazamaz, okur; (5) oturum bitince oda açık kalırsa
+yeni oturum "Yeni oturum başlat" ile (kendiliğinden açılmaz); (6) etiketler (`etiketler?`) yok. Özet taslağı: katılanlar
+(oturumda görülen kampanya oyuncuları), savaşlar (harita, sonuç, tur, düşen parti üyeleri), seviye atlayanlar (oturumdaki kopya
+değişiminden), açık d20 masa zarlarında doğal 20/1. Arayüz tembel `src/screens/masa/NotDefteri.tsx` (lobide 📝 katı, savaşta 📝
+düğmesi), `KampanyaPaneli.tsx` "Oturumu bitir". Uçtan uca `node scripts/oda8f2-e2e.mjs [--ekran]` (`docs/oda-8/notlar.png`).
+
 - **Veri:** `Not { id, kampanyaId, yazar: { cihazId, ad }, gorunurluk: 'herkes' | 'gm' | 'kendime', baslik (≤ 120), metin (≤ 10 000,
   düz metin + basit işaretleme), etiketler?, olusturma, guncelleme, rev }`. `kendime` notu yalnız yazarın cihazında kalır (hiç
   gönderilmez). Oyuncu `herkes` notu yazabilir, GM bütün notları düzenler/siler.
@@ -671,7 +687,7 @@ GM'in açıp kapattığı alanlar; **yalnız görünüm**, oyuncunun görüş mo
 `cizimSil`, `cizimOyuncularAyarla`, `cizimler`) çizgi kimliğini ve sahibini kendisi verir, çizgiyi çizildiği haritanın anahtarıyla
 tutar (sisle aynı `haritaAnahtari`), oyuncuya yalnız oynanan haritanınkiler gider. İstemci mesajları `isaret`, `cizim_ekle`,
 `cizim_sil`; host mesajları `isaret_goster`, `cizim_durum`, `cizim_eklendi`, `cizim_silindi`: **`ODA_PROTOKOL` 4 → 5** (8d ayrı
-PR'da yayınlandığı için "aynı dalda ise 4" koşulu tutmadı; sonraki dilimlerin protokol numaraları birer kayar: 8f 6, 8g 7, 8j 8).
+PR'da yayınlandığı için "aynı dalda ise 4" koşulu tutmadı; sonraki dilimlerin protokol numaraları birer kayar: 8f 6, 8g 7, 8j 8; 8f ikiye bölündü: 8f-1 6, 8f-2 7, 8g 8, 8j 9).
 `tur` çizgileri sıra (tur + sıradaki) değişince, hepsi savaş bitince ve yeni savaşta silinir; bitmiş savaşa çizgi eklenmez.
 "Oyuncular çizebilir" (host'ta, varsayılan açık; plandaki `masaAyar.cizim` yerine, oda kaydına girmez) kapalıyken oyuncunun
 işareti ve çizgisi alınmaz, kendi çizgisini silebilir; izleyici çizmez; susturulan üyenin çizgileri silinir, susturma sürdükçe
