@@ -611,6 +611,18 @@ Oda kodu geçici kalır (24 saat); **kampanya** ayrı ve kalıcı: oyuncular, no
 
 ### 11.5 Savaş sisi (Faz C)
 
+**Uygulandı (ODA-8d, 2026-12-19):** saf `src/room/masa/sis.ts` (`haritaAnahtari` = `<kimlik>:<varyant>:<ızgara>[:m]`, aynalı ayrı;
+bit dizisi base64, `sisDegistir`, `fircaDizinleri`, `dikdortgenDizinleri`, `sisGorunumu`, `farkiUygula`), host `sisEtkin`/`sisAltigen`/
+`sisHepsi` (yalnız oynanan harita), protokol 4 `sis_durum`/`sis_fark` (yalnız host → üye). Kullanıcı kararı (2026-12-19): oyuncu
+cihazına sisin **yalnız açık altıgenleri** gider; Game Master'ın öbür haritalardaki sisleri ve kapalı bölgeye dair başka masa
+verisi gönderilmez. Savaş olayları O3'teki gibi ham gider (bu katman görünüm; sıkı mod ayrı karar, §8 madde 1). Sis kaydı
+`Oda.masa.sis` yerine Game Master'ın canlı kaydında (`rpg-battle-oda-canli` `sisler`; diriltmede sürer, `ODA_SURUM` aynı).
+Arayüz `src/screens/masa/SisKatmani.tsx` (tembel; §11.13 masa parçası): sis zemin efektlerinin ve nesnelerin üstünde, jetonların
+altında; dünyanın tamamı maskeyle örtülür (ızgara dışı görsel kenarı dahil). Oyuncuda ve "Oyuncu gözüyle" önizlemede gövdesi
+bütünüyle sisteki parti dışı yaratığın jetonu, hasar yazısı, mini harita noktası, sıra şeridi yüzü ("?") ve olay okları
+çizilmez; o altıgene dokunuş yok sayılır. Fırça 1/3/5 ve dikdörtgen; dokunarak düzenleme kamerayı kaydırmaz (düzenlemeyi kapatınca
+kamera aynen).
+
 GM'in açıp kapattığı alanlar; **yalnız görünüm**, oyuncunun görüş modelinden (`sightConditions`, karanlık, gece görüşü) ayrı.
 
 - **Veri:** `Sis { haritaAnahtari: '<kimlik>:<varyant>:<izgara>', acik: string (bit dizisi, base64; altıgen sırası haritanın ızgara
@@ -639,6 +651,21 @@ GM'in açıp kapattığı alanlar; **yalnız görünüm**, oyuncunun görüş mo
   saklar, GM "Hepsini sil".
 - **Arayüz:** savaş ekranında kalem modu (≡ menüsü), SVG katmanı `src/ui/masa/CizimKatmani.tsx` (tembel, sisle aynı katman ailesi).
 - **Boyut:** orta.
+
+**Uygulandı (ODA-8e, 2026-12-19):** saf `src/room/masa/cizim.ts` (`nicemle` 1 birim + en çok 200 nokta, doğrulayıcılar,
+`kovaGec`, `cizgiEkle` en çok 300, `cizgiSil` yetkisiyle, silgi `enYakinCizgi`, `siraAnahtari`); host (`isaretKoy`, `cizimEkle`,
+`cizimSil`, `cizimOyuncularAyarla`, `cizimler`) çizgi kimliğini ve sahibini kendisi verir, çizgiyi çizildiği haritanın anahtarıyla
+tutar (sisle aynı `haritaAnahtari`), oyuncuya yalnız oynanan haritanınkiler gider. İstemci mesajları `isaret`, `cizim_ekle`,
+`cizim_sil`; host mesajları `isaret_goster`, `cizim_durum`, `cizim_eklendi`, `cizim_silindi`: **`ODA_PROTOKOL` 4 → 5** (8d ayrı
+PR'da yayınlandığı için "aynı dalda ise 4" koşulu tutmadı; sonraki dilimlerin protokol numaraları birer kayar: 8f 6, 8g 7, 8j 8).
+`tur` çizgileri sıra (tur + sıradaki) değişince, hepsi savaş bitince ve yeni savaşta silinir; bitmiş savaşa çizgi eklenmez.
+"Oyuncular çizebilir" (host'ta, varsayılan açık; plandaki `masaAyar.cizim` yerine, oda kaydına girmez) kapalıyken oyuncunun
+işareti ve çizgisi alınmaz, kendi çizgisini silebilir; izleyici çizmez; susturulan üyenin çizgileri silinir, susturma sürdükçe
+işaret/çizgisi alınmaz (kaldırınca eskiler geri gelmez). Canlı kayda girmez (diriltilen odada çizgi yok). Arayüz
+`src/screens/masa/CizimKatmani.tsx` (plandaki `src/ui/masa/` yerine öbür masa araçlarıyla; tembel ≈8,9 kB): jetonların üstünde
+çizgiler ve 3 sn işaret, ≡ ▸ Çizim paneli (kalem, işaret, silgi; 8 renk, 3 kalınlık, "Sıra değişince"/"Savaş bitince", benimkileri/
+hepsini sil). İşaret "Alt+tık / uzun basma" yerine panelin İşaret aracıyla (savaşın dokunuşlarıyla çakışmasın). Determinizm testi
+8e trafiği (iki taraftan işaret, çizgi, silme) ile; uçtan uca `node scripts/oda8e-e2e.mjs [--ekran]`.
 
 ### 11.7 Hazır karşılaşma: tek tıkla yerleştir (Faz C)
 

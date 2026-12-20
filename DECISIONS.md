@@ -2,6 +2,80 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## ASA-YENIDEN-RENK: beş Wizard asasının yeni çizimi (2026-12-19; kural ve kayıt sürümü aynı, yalnız görünüm)
+
+- **Yeni ikonlar:** Serap, Sığınak, Hattat ve Aldatma Asası `alt-sinif-yadigar/wizard-asalar-yeniden-renk.jpg`'den; Uzay Bükme Asası tek asalık
+  düzeltilmiş `uzay-bukme-asa-birlesik.jpg`'den (ilk sayfadaki Uzay Bükme hücresi kullanılmaz). Kimlikler (`asa-wizard-<alt>`), alt sınıf
+  eşlemesi, adlar ve mekanik değişmedi.
+- **Yedek:** eski 10 webp yerelde `assets-ham/esya/_yedek-asa-yeniden-renk-2026-12-19/` (depo dışı); eski ham sayfalar da yerinde durur.
+- **Kesim düzeni:** sayfa ızgaraya oturmuyor (üstte 3, altta 2 hücre). `duzen` artık [kolon, satır, "bilesen", boş yerler] alır: asa, hücreyle
+  değil nesne kutusuyla kesilir, ayraç çizgisi kesime hiç girmez. Nesne kutusu kipinde `null` öğe de sayılır (kullanılmayan çizim sırayı
+  bozmaz); öbür nesne kutulu sayfalarda `null` yok, çıktıları aynı.
+- **Kenar temizliği:** ham çözünürlükte 5 asada kayıp nesne pikseli 0. Aldatma kurdelesinin 3 px'lik yarığı ham çizimde soluk sarı-yeşil;
+  yalnız bu kimlikte `boslukZorla` ile yeşili nötrlendi.
+- **Doğrulama:** typecheck ve build geçti (ana parça 460,34 kB / 500 kB); ilgili 5 test dosyası, 40 test geçti. `check:harita` ve `check:ses`:
+  dokunulmadı.
+
+## ODA-8e: İşaret ve çizim (2026-12-19; kural sürümü (158), SAVE_VERSION 43, karakter kayıt sürümü 4 değişmedi; ODA_PROTOKOL 4 → 5)
+
+- **Ne:** çevrimiçi odada herkes (≡ ▸ Çizim) haritaya çizer, işaret koyar, kendi çizgisini siler; Game Master herkesinkini
+  siler, "Hepsini sil" ve "Oyuncular çizip işaretleyebilir" anahtarı onda. Kalem, işaret, silgi; 8 renk, 3 kalınlık; ömür "Sıra
+  değişince" ya da "Savaş bitince". Çizgiler jetonların üstünde; işaret 3 sn yanıp söner, çizenin adıyla. Tek cihazda yok.
+- **Protokol 5 (⚠ plandan sapma):** plan "aynı dalda ise 4" diyordu; 8d (protokol 4) ayrı PR'da yayınlandığı için yeni mesajlar
+  5'e çıkardı. Yeni istemci mesajları `isaret`, `cizim_ekle`, `cizim_sil`; host mesajları `isaret_goster`, `cizim_durum`,
+  `cizim_eklendi`, `cizim_silindi`. Sonraki dilimlerin protokol numaraları birer kayar (8f 6, 8g 7, 8j 8). YAYIN-OTO merge'te önce
+  aktarıcıyı (kod aynı) sonra uygulamayı yayınlar.
+- **Veri:** çizgi bitince tek mesaj (nokta nokta değil), 1 birime nicemli, en çok 200 nokta; host en çok 300 çizgi tutar (en
+  eskisi düşer), çizginin kimliğini ve sahibini host verir (üye başkasının kimliğiyle çizemez). Çizgi çizildiği haritanın
+  anahtarıyla tutulur (sisle aynı anahtar); oyuncuya yalnız oynanan haritanın çizgileri gider. Hız kovası (§11.0): işaret 2/sn,
+  çizgi 20/dk; Game Master'a sınır yok.
+- **Ömür:** `tur` çizgileri sıra (tur ya da sıradaki) değişince, hepsi savaş bitince ve yeni savaşta (kayıttan yükleme dahil)
+  silinir; bitmiş savaşa çizgi eklenmez. İşaret hiç saklanmaz. Çizimler savaşa, kayda ve Game Master'ın canlı kaydına girmez:
+  diriltilen odada çizgi yok.
+- **Denetim:** "Oyuncular çizebilir" host'ta tutulur (plandaki `masaAyar.cizim` yerine; oda kaydına girmez, varsayılan açık);
+  kapalıyken oyuncunun işareti ve çizgisi alınmaz, kalemi dokunuşu yakalamaz, kendi çizgisini panelden silebilir. İzleyici
+  çizmez. Sustur (§10.6) üyenin çizgilerini siler ve susturma sürdükçe işaret/çizgisini almaz; susturma kalkınca silinenler geri
+  gelmez (plandaki "saklar" silme olarak uygulandı).
+- **İşaret biçimi (⚠ plandan sapma):** plandaki "uzun basma ya da Alt+tık" yerine panelin İşaret aracı: savaşın dokunuşlarıyla
+  (seçim, hedef, kamera) çakışmasın diye. Araç kapalıyken harita aynen çalışır.
+- **Sis ile:** sis düzenlenirken kalem dokunuşu yakalamaz; ≡ ▸ Sis çizim aracını kapatır, ≡ ▸ Çizim sis düzenlemesini durdurur.
+  Çizgi sisin içinde de görünür (Game Master'ın çizgisi sisteki yeri işaret edebilir; yalnız çizgiyi gösterir).
+- **Yer:** arayüz plandaki `src/ui/masa/` yerine öbür masa araçlarıyla `src/screens/masa/CizimKatmani.tsx` (tembel ≈8,9 kB);
+  ana parça 460,34 kB / 500 kB (değişmedi).
+- **Determinizm testi:** her komutta oyuncu ve Game Master işaret koyar, çizer (`tur`/`savas`), ara ara siler; olaylar, durum,
+  `replay` açık/kapalı eşit, oyuncunun çizgileri host'unkiyle aynı, savaş olaylarında çizim yok (tohum 7, 21).
+- **Doğrulama:** typecheck; `src/room` (yeni `src/room/masa/cizim.test.ts`), `src/screens/masa` (yeni `cizimKatmani.test.tsx`),
+  `src/i18n`, `modulBaslatma`, `kancaYaprak`, `dikeyYerlesim` 22 dosya 145 test geçti; build geçti; `npm run check:harita` 166
+  varyant, düşen 0; tarayıcıda `node scripts/oda8e-e2e.mjs --ekran` geçti (ekran görüntüsü `docs/oda-8/cizim.png`, GM solda,
+  oyuncu sağda). Tam `npm test` ve `check:ses` çalıştırılmadı.
+
+## ALT-AD-DENETIM: Çapkın Kavalye adı geri geldi, alt sınıf ad kayıtları eşitlendi (2026-12-19; kural sürümü, SAVE_VERSION ve karakter kayıt sürümü aynı)
+
+- **Bulgu:** "Hat Bekçisi" yazım hatası değil, 2026-11-21 telif temizliğinde (`77fe3e693`) 26 alt sınıf adıyla birlikte bilerek
+  değişmişti; 2026-12-05 avukat onayı (ICERIK-DEPOYA) yeni adlarla olan paketi kapsıyor.
+- **Karar (kullanıcı, 2026-12-19):** yalnız `capkin-kavalye` "Çapkın Kavalye"ye döner; öbür adlar aynı kalır,
+  `harita/belgeler/ALT-AD-DENETIM.md` tablosunda (24 ad: 22 paket + `life-domain`, `oath-of-devotion`) kullanıcı kararına bekler.
+  Avukat onayı "Hat Bekçisi" adıyla verilmişti; bu ad değişikliği onaydan sonra.
+- **İngilizce ad:** "Line Keeper" yerine "Dashing Gallant" (temizlik öncesi İngilizce ad kayıtta yok; "Cavalier" yayıncı alt sınıf adı
+  olduğu için seçilmedi). Kullanıcı değiştirebilir.
+- **Eşitlenen kayıtlar:** `icerik-liste.txt` (capkin-kavalye; samuray "Ronin" → "Yeniçeri", KANCA-122'den kalmıştı),
+  `data/dungeondex-gorsel-esleme.json` `ad`, hücre etiketleri (`data/jeton-hucre-sirasi.json`, `scripts/toplu-kesim.py`; SRD
+  hücrelerinde Çılgın Savaşçı/Bilgi/Açık El/Bağlılık/Ejderha Büyücülüğü oyundaki adın kısa hâline; "İblis Hamisi" `ALT_AD` kararı
+  olduğu için kaldı), `PAKET-HATA-TARAMA.md`. Geçmiş DECISIONS girdileri yeniden yazılmadı.
+- **Değişmeyen:** kimlikler, özellik adları, mekanik, kayıtlar; eski karakterler kimlikle açılır.
+- **Doğrulama:** typecheck ve build geçti (ana parça 460,34 kB / 500 kB); `as2`, `gorselEsleme`, `wizardJeton`, `clericJeton` dahil
+  12 test dosyası 136 test geçti; `check:icerik` 12 paket, 0 hata.
+## IKON-HARITA-GURZ: pusulalı Harita Asası, dumansız Tütsü Gürzü (2026-12-19; kural ve kayıt sürümü aynı, yalnız görünüm)
+
+- **Harita Asası** (`asa-wizard-imza_harita`, Wizard 7. evre asası): yeni tek asa `alt-sinif-yadigar/wizard-asa-harita-pusula.jpg`. Eski
+  tomar + pergel çizimi (asa B sayfası, hücre 7) kesim listesinden çıktı, `yadigar-esleme.json`'da yedek olarak işaretli. Yadigâr olan
+  Harita Parşömeni ayrı eşyadır, değişmedi.
+- **Tütsü Gürzü** (`censer-mace-l1`…`l7`): yedisi de `silah-tutsu-gurzu-v2.jpg`'den. Sıra eskisiyle aynı (4 + 3, L1–L7), bu yüzden kimlikler
+  aynı kaldı; eski `silah-tutsu-gurzu.jpg` ham klasörde durur, okunmaz.
+- **İnce çizgiler:** ham çözünürlükte zemin tonu taşımayan hiçbir piksel silinmedi (8 ikonda kayıp 0). Asanın kıvrımındaki iki kapalı zemin
+  cebi (34 px) yalnız bu kimlikte `boslukZorla` ile temizlendi. Kesim betiği değişmedi.
+- **Kapsam:** 16 ikon dosyası (8 × 256 ve 96 px) değişti, diğer ikonlara dokunulmadı. Önce/sonra sayfası yerel (`ESYA-IKON-KONTROL/`, git dışı).
+
 ## GOVDE-158: çok altıgen gövdede alan çıkışı, yüzücü sığması, iki yapay zekâ düzeltmesi (2026-12-19; kural sürümü 158, SAVE_VERSION 43 aynı)
 
 - **Neden (teşhis):**
@@ -77,6 +151,41 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
     `canavar-yetenekleri.json` dosyalarında yalnız anahtar sırasını değiştirdi (içerik aynı), onlar alınmadı.
 - **Doğrulama:** `c7fbd522` üstünde 9 dosyanın hepsi ve o arada eklenen test dosyaları yeşil; motor, kural sürümü ve canavar verisi
   değişmedi.
+## ODA-8d: Savaş sisi (2026-12-19; kural sürümü (158), SAVE_VERSION 43, karakter kayıt sürümü 4 değişmedi; ODA_PROTOKOL 3 → 4)
+
+- **Ne:** Game Master çevrimiçi odada harita başına sis açar (≡ ▸ Sis): fırça 1/3/5 (altıgen yarıçapı 0/1/2), dikdörtgen, aç ya da
+  kapat, her yeri aç/kapat, "Oyuncu gözüyle önizle". Game Master sisi yarı saydam görür, oyuncu opak. Tek cihazda sis yok.
+- **Gönderilen veri (kullanıcı kararı):** oyuncu cihazına yalnız oynanan haritanın **açık altıgenleri** gider (`sis_durum`: anahtar,
+  boyut, açık bit dizisi; `sis_fark`: açılan/kapanan dizinler). Öbür haritaların sisleri ve kapalı bölgeye dair başka masa verisi
+  hiç gönderilmez; sis kapalıysa `sis_durum null`. İstemcinin sis görünümü kopunca bırakılır, dönüşte host'tan yeniden gelir.
+- **Yalnız görünüm, sınır (⚠ açık nokta):** yapay zekâ, görüş, hedefleme, Algı, alan önizlemesi sisi bilmez; motor hiçbir şeyi
+  reddetmez. Savaş olayları ve durumu O3'teki gibi ham gider (istemci kendi reducer'ıyla aynı durumu kurar; özet denetimi buna
+  bağlı); sisteki düşmanın konumu tarayıcı araçlarıyla okunabilir. Bunu kapatmak sıkı mod ister (oyuncuya kırpılmış durum/olay,
+  §8 madde 1): ayrı karar ve büyük iş; Game Master panelindeki not bunu söyler.
+- **Açık iş: sıkı mod (kullanıcı kararı, 2026-12-19):** şimdilik yapılmaz; **ileride, yayın öncesi değerlendirilecek.** Kapsamı:
+  oyuncuya kendi görebildiği kadar kırpılmış durum ve olay (sisteki/gizlenmiş düşman konumu, Game Master'a gizli tuzak, gizli
+  zar), özet denetiminin kırpılmış duruma göre yeniden kurulması. O zamana dek sis yalnız görünüm katmanıdır.
+- **Oyuncu ekranında gizlenen:** gövdesi bütünüyle sisteki parti dışı yaratığın (düşman, sivil) jetonu, hasar/sonuç yazıları, mini
+  harita noktası, sıra şeridindeki yüzü (gizlenen gibi "?"), olay okları; o altıgene dokunuş yok sayılır (kart/hedef açılmaz).
+  Partinin jetonları sisin içinde de görünür. Sis zemin efektlerinin (su, aura, duvar) ve nesnelerin üstünde, jetonların altında;
+  dünyanın tamamı maskeyle örtülür (ızgara dışındaki harita görseli kenarı dahil), mini haritada sisli altıgen koyu.
+- **Harita anahtarı:** `<kimlik>:<varyant>:<ızgara>` + aynalıysa `:m` (aynı altıgenin zemini başka). Savaş başka haritaya geçince
+  o haritanın sisi (varsa) gider, dönünce eskisi.
+- **Saklama:** plandaki `Oda.masa.sis` yerine Game Master'ın canlı kaydı (`rpg-battle-oda-canli` `sisler`; diriltmede
+  `oncekiSisler`): oda kaydı ve `ODA_SURUM` değişmedi, savaş kaydına girmez. Kayıtlı savaş aynı odada açılınca sis canlı kayıttan.
+- **Yer:** arayüz plandaki `src/ui/masa/` yerine öbür masa araçlarıyla `src/screens/masa/SisKatmani.tsx` (tembel ≈8,5 kB);
+  `MapCamera.tsx` `CameraHud`'a isteğe bağlı `sisli`/`gizli` (mini harita).
+- **Determinizm testi:** her komutta Game Master sisi açar, fırçayla açar/kapatır, ara ara her yeri açar/kapatır; olaylar, durum,
+  `replay` açık/kapalı eşit, oyuncunun sisi host'unkiyle aynı (tohum 7, 21).
+- **Protokol 4:** yeni host mesajları `sis_durum`, `sis_fark` (istemci mesajı yok: düzenleme yalnız Game Master cihazında; yardımcı GM
+  ODA-8g). YAYIN-OTO merge'te önce aktarıcıyı (kod aynı) sonra uygulamayı yayınlar.
+- **Determinizm testindeki sürüm sabiti:** birlesik'te kural sürümü GOVDE-158 (PR #145) ile 157 → 158 oldu, ama ODA-8 testi
+  "kural 157" diyordu (birlesik'te kırmızıydı). Sabit 158'e güncellendi; ODA-8d kural sürümüne dokunmaz.
+- **Ana parça:** ODA-8d 458,05 kB'yi değiştirmedi; birlesik ile eşitledikten sonra 460,34 kB / 500 kB (artış birlesik'teki işlerden).
+- **Doğrulama:** typecheck; `src/room` (yeni `src/room/masa/sis.test.ts`), `src/screens/masa` (yeni `sisKatmani.test.tsx`), `src/i18n`,
+  `od1-oda`, `dikeyYerlesim`, `modulBaslatma`/`kancaYaprak` (154 test; eşitlemeden sonra oda/masa/i18n kümesi 132 test yeniden); build; `node scripts/oda8d-e2e.mjs --ekran` geçti (görüntü
+  `docs/oda-8/sis.png`: GM solda, oyuncu sağda; birlesik ile eşitledikten sonra yeniden geçti); check:harita geçti (166 varyant: v1 92, v2 74; düşen 0). check:ses çalıştırılmadı (dokunulmadı); tam `npm test`
+  çalıştırılmadı.
 
 ## ODA-8c: Ortak zar günlüğü (2026-12-19; kural sürümü 157, SAVE_VERSION 43, karakter kayıt sürümü 4 aynı; ODA_PROTOKOL 2 → 3)
 

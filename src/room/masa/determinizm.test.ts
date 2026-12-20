@@ -23,11 +23,14 @@ import { OdaHost } from '../host';
 import { OdaIstemci } from '../client';
 import { ODA_PROTOKOL } from '../protocol';
 import { ozet } from '../hash';
+import { acikDizinler, fircaDizinleri } from './sis';
 
 /**
  * ODA-8 dilimlerinin savaş sırasındaki masa trafiği. 8a: özet paneli her komutta yeniden hesaplanır. 8b: Game Master
  * kurulumda hazır karşılaşma üretir ve yeniler (kendi zarıyla; savaşın zarına dokunmamalı). 8c: bellek hub'ında gerçek
  * host + oyuncu; her komuttan sonra savaş yayını, oyuncunun açık zarı ve Game Master'ın gizli zarı (`zar_at`, `zar_kaydi`).
+ * 8d: Game Master'ın sisi (`sis_durum`, `sis_fark`): aç, fırçayla aç/kapat, her yeri aç/kapat. 8e: oyuncu ve Game
+ * Master işaret koyar ve çizer (`isaret`, `cizim_ekle`, `cizim_sil`; `tur` ve `savas` ömürlü), ara ara siler.
  */
 function masaTrafigi(kopyalar: readonly SavedCharacter[], oda?: Oda8c): (s: Session) => void {
   let yenile = 0;
@@ -38,6 +41,23 @@ function masaTrafigi(kopyalar: readonly SavedCharacter[], oda?: Oda8c): (s: Sess
       oda.host.yayinla(s.events);
       oda.a.zarAt(yenile % 2 ? '1d20+3 adv' : '4d6kh3', 'herkes', 'Masa');
       oda.host.zarAt('1d100', 'gm');
+      // 8d: Game Master sisi açar, her komutta fırçayla bir bölge açar, ara ara kapatır ve her yeri açar/kapatır.
+      if (s.state.map && !oda.host.sisOf(oda.host.haritaAnahtari ?? '')) oda.host.sisEtkin(true);
+      const k = oda.host.sisOf(oda.host.haritaAnahtari ?? '');
+      if (k) {
+        const merkez = { col: (yenile * 3) % k.sutun, row: (yenile * 2) % k.satir };
+        oda.host.sisAltigen(fircaDizinleri(k, merkez, yenile % 3), yenile % 4 === 0 ? fircaDizinleri(k, merkez, 0) : []);
+        if (yenile % 25 === 0) oda.host.sisHepsi(yenile % 50 === 0);
+      }
+      // 8e: işaret ve çizim (oyuncunun çizgisi iki adımda bir: dakikada 20 kovası).
+      if (s.state.map) {
+        oda.a.isaretKoy(yenile * 7, yenile * 5, yenile % 8);
+        oda.host.isaretKoy(yenile * 3, 40, 1);
+        if (yenile % 2) oda.a.cizimEkle({ noktalar: [yenile, 10, yenile + 40, 60, yenile + 90, 20], renk: yenile % 8, kalinlik: yenile % 3, omur: yenile % 3 ? 'tur' : 'savas' });
+        if (oda.host.cizimEkle({ noktalar: [5, yenile, 80, yenile + 30], renk: 7, kalinlik: 2, omur: yenile % 4 ? 'savas' : 'tur' })) oda.cizildi++;
+        if (yenile % 9 === 0) oda.a.cizimSil('benimkiler');
+        if (yenile % 30 === 0) oda.host.cizimSil('hepsi');
+      }
       oda.hub.bosalt();
     }
   };
@@ -54,7 +74,7 @@ async function oda8c() {
   await host.baslat();
   const a = new OdaIstemci({ transport: hub.baglanti(), kod: '818181', istemciId: 'A', ad: 'Ada', surum });
   await a.baglan(); hub.bosalt();
-  return { hub, host, a };
+  return { hub, host, a, cizildi: 0 };
 }
 
 describe('ODA-8: masa araçları savaşa dokunmaz', () => {
@@ -71,6 +91,15 @@ describe('ODA-8: masa araçları savaşa dokunmaz', () => {
     expect(oda.host.zarGunlugu().length).toBeGreaterThan(50);
     expect(oda.a.zarGunlugu.every((k) => k.gorunurluk === 'herkes')).toBe(true);
     expect(acik.events.some((e) => JSON.stringify(e).includes('Masa'))).toBe(false);
+    // 8d: sis trafiği aktı; oyuncunun sisi host'unkiyle aynı (yalnız açık altıgenler), savaşa girmedi.
+    const sis = oda.host.sisOf(oda.host.haritaAnahtari ?? '')!;
+    expect(sis.etkin).toBe(true);
+    expect(acikDizinler(oda.a.sis!)).toEqual(acikDizinler(sis));
+    expect(JSON.stringify(acik.state)).not.toContain('haritaAnahtari');
+    // 8e: çizim trafiği aktı; oyuncunun çizgileri host'unkiyle aynı, savaşa girmedi.
+    expect(oda.cizildi).toBeGreaterThan(30);
+    expect(oda.a.cizgiler.map((c) => c.id)).toEqual(oda.host.cizimler().map((c) => c.id));
+    expect(JSON.stringify(acik.events)).not.toContain('noktalar');
   });
 
   it('8b: hazır karşılaşma savaşa elle seçilen listeyle aynı girer', () => {

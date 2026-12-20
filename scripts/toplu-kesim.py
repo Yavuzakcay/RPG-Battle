@@ -20,14 +20,14 @@ RACES = ['human', 'elf', 'dwarf', 'halfling', 'gnome', 'orc', 'tiefling', 'golia
 # sınıf: (sütun, satır, KOD öneki, hücre adları (n sırası), beklenen boş hücreler {cinsiyet: [n]})
 CLASSES = {
  'warlock': (4, 3, 'WL-', ['İblis Hamisi', 'Cin', 'Muhterem', 'Hortlak', 'Kargışçı', 'Kraken', 'Melek', 'Gulyabani', 'Paradoks', 'Ruhsar', 'Astrolog'], {}),
- 'sorcerer': (3, 3, 'SC-', ['Ejderha Büyücülüğü', 'Alevbaz', 'Ceren Ürperten', 'İlahi Kan', 'Lanetli', 'Otonom Evren', 'Paratoner', 'Titan Kanı', 'Dunganga'], {}),
- 'barbarian': (3, 3, 'ID', ['Varis', 'Element', 'Kaos', 'Şaman', 'İlkelliğin', 'Kutsal Hiddet', 'Heybet', 'Çılgın Savaşçı', 'Geride Kalanın'], {}),
- 'bard': (3, 3, 'ID', ['Bilgi', 'Ağıt', 'Akrobat', 'Arzu', 'Harp', 'Hatip', 'Islık', 'Varoluş', 'Şair'], {}),
+ 'sorcerer': (3, 3, 'SC-', ['Pulkanat', 'Alevbaz', 'Ceren Ürperten', 'İlahi Kan', 'Lanetli', 'Otonom Evren', 'Paratoner', 'Titan Kanı', 'Dunganga'], {}),
+ 'barbarian': (3, 3, 'ID', ['Varis', 'Element', 'Kaos', 'Şaman', 'İlkelliğin', 'Kutsal Hiddet', 'Heybet', 'Berserker', 'Geride Kalanın'], {}),
+ 'bard': (3, 3, 'ID', ['Kadim Bilgi', 'Ağıt', 'Akrobat', 'Arzu', 'Harp', 'Hatip', 'Islık', 'Varoluş', 'Şair'], {}),
  'cleric': (3, 3, 'ID', ['Yaşam', 'Aydın', 'Barış', 'Demirci', 'Fırtına', 'Mezar', 'Savaş', 'Yakamoz', 'Birlik Manastırı'], {}),
  'druid': (4, 2, 'ID', ['Toprak', 'Anka', 'Çağrı', 'Çürüyüş', 'Element', 'Feza', 'Uyku', 'Karadul'], {'erkek': [8]}),
- 'fighter': (4, 3, 'ID', ['Şahin Gözlü', 'Hat Bekçisi', 'Hissi Kablel', 'Pehlivan', 'Pehlivan (dev hali)', 'Ninja', 'Çift Dikiş', 'Ronin (eski; ID8 artık Yeniçeri, KORUNAN)', 'Hokkabaz', 'Sancaktar', 'İmparator'], {'kadin': [11]}),
- 'monk': (4, 3, 'ID', ['Açık El', 'Yıldız Ruhu', 'Diyojen', 'Azizlik', 'Ejderha', 'Element', 'Işık', 'Karanlık', 'Keskinlik', 'Ölümsüzlük', 'Yaşlı Bilge'], {}),
- 'paladin': (4, 3, 'ID', ['Bağlılık', 'Antik', 'Asi', 'Biat', 'Fetih', 'İntikam', 'Kefaret', 'Muhafız', 'Zafer', 'Hızır'], {}),
+ 'fighter': (4, 3, 'ID', ['Şahin Gözlü', 'Çapkın Kavalye', 'Hissi Kablel', 'Pehlivan', 'Pehlivan (dev hali)', 'Ninja', 'Çift Dikiş', 'Ronin (eski; ID8 artık Yeniçeri, KORUNAN)', 'Hokkabaz', 'Sancaktar', 'İmparator'], {'kadin': [11]}),
+ 'monk': (4, 3, 'ID', ['Sadelik', 'Yıldız Ruhu', 'Diyojen', 'Azizlik', 'Ejderha', 'Element', 'Işık', 'Karanlık', 'Keskinlik', 'Ölümsüzlük', 'Yaşlı Bilge'], {}),
+ 'paladin': (4, 3, 'ID', ['Sadakat', 'Antik', 'Asi', 'Biat', 'Fetih', 'İntikam', 'Kefaret', 'Muhafız', 'Zafer', 'Hızır'], {}),
  'ranger': (3, 3, 'ID', ['Avcı', 'Avare', 'Çoban', 'Ejder Muhafızı', 'İbliskıran', 'İzci', 'Kovancı', 'Seyyah', 'Çiftçi (eski; ID9 artık Cuggul Korucusu, KORUNAN)'], {}),
  'rogue': (4, 3, 'ID', ['Hırsız', 'Dedektif', 'İllüzyonist', 'Kamufle', 'Öncü', 'Psişik Kirpi', 'Silahşör', 'Sessiz Ecel', 'Taktisyen', 'İnfazcı'], {}),
 }

@@ -221,7 +221,11 @@ export function WorldLayer(props: { cam: MapCam; children: ReactNode }) {
 const tileColor = (state: BattleState, h: Offset): string => TERRAIN_COLOR[state.map?.tiles[h.row]?.[h.col] ?? '#'] ?? '#555';
 
 /** Kamera denetimleri, mini harita ve ekran dışı olay okları (HUD içinde, ekran koordinatlarında). */
-export function CameraHud(props: { cam: MapCam; state: BattleState; alerts?: Offset[] }) {
+export function CameraHud(props: {
+  cam: MapCam; state: BattleState; alerts?: Offset[];
+  /** Görev ODA-8d: savaş sisi (oyuncu görünümü): sisli altıgenler koyu, sisin sakladığı yaratık çizilmez. */
+  sisli?: ReadonlySet<string>; gizli?: (c: BattleState['combatants'][string]) => boolean;
+}) {
   const { cam, state } = props;
   const C = t().camera;
   const W = Math.round(Math.min(180, cam.screen.w * 0.24)), H = (W * cam.world.h) / cam.world.w;
@@ -272,8 +276,8 @@ export function CameraHud(props: { cam: MapCam; state: BattleState; alerts?: Off
           if (mmSwallow.current) { mmSwallow.current = false; return; }
           cam.goTo(toWorld(e));
         }}>
-        {hexes.map((h) => <polygon key={`${h.col},${h.row}`} points={hexPoints(h)} fill={tileColor(state, h)} />)}
-        {Object.values(state.combatants).filter((c) => c.pos && c.hp > 0).map((c) => {
+        {hexes.map((h) => <polygon key={`${h.col},${h.row}`} points={hexPoints(h)} fill={props.sisli?.has(`${h.col},${h.row}`) ? '#0b0d12' : tileColor(state, h)} />)}
+        {Object.values(state.combatants).filter((c) => c.pos && c.hp > 0 && !props.gizli?.(c)).map((c) => {
           const p = hexCenter(c.pos as Offset);
           return <circle key={c.id} cx={p.x} cy={p.y} r={40} className={c.side === 'party' ? 'mm-party' : 'mm-enemy'} />;
         })}

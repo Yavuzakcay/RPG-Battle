@@ -24,6 +24,8 @@ import { karakterFarki, ucYonluBirlestir, yamaAlanlari, yamaUygula, type Yama } 
 import { istemciMesajiMi, mesajMi, OZEL_MESAJ_AZAMI, type Asama, type HostMesaji, type IstemciMesaji, type OdaOzeti, type SurumBilgisi, type UyeKarari, type UyeOzeti } from './protocol';
 import { surumUyusmazligi } from './surum';
 import { gunlugeEkle, ZAR_CANLI_AZAMI, zarGorur, zarHizi, zarKaydiOlustur, type ZarGorunurluk, type ZarKaydi, type ZarRedNedeni } from './masa/zar';
+import { haritaAnahtari, haritaBoyutu, sisDegistir, sisGorunumu, sisKaydiMi, yeniSis, type SisKaydi } from './masa/sis';
+import { CIZGI_DAKIKADA, ISARET_SANIYEDE, cizgiEkle, cizgiGirdisiMi, cizgiSil, kovaGec, siraAnahtari, type Cizgi, type CizgiGirdisi, type CizimSilHedefi, type Isaret } from './masa/cizim';
 import type { BaglantiDurumu, Rol, RoomTransport, Zarf } from './transport';
 
 /** Oda ayarlarının yayına giden kısmı (aşama ve üyeler host'tan). */
@@ -84,7 +86,13 @@ export type HostOlayi =
   /** Görev ODA-6b: özel mesaj geldi ya da ulaştı. */
   | { tur: 'mesaj'; istemciId: string }
   /** Görev ODA-8c: masa zarı atıldı (Game Master'ın canlı kaydına da yazılır). */
-  | { tur: 'zar'; kayit: ZarKaydi };
+  | { tur: 'zar'; kayit: ZarKaydi }
+  /** Görev ODA-8d: bir haritanın sisi değişti (Game Master'ın canlı kaydına da yazılır). */
+  | { tur: 'sis'; haritaAnahtari: string }
+  /** Görev ODA-8e: çizgiler ya da "oyuncular çizebilir" değişti. */
+  | { tur: 'cizim' }
+  /** Görev ODA-8e: işaret (Game Master'ın kendisininki dahil; ekranda kısa süre). */
+  | { tur: 'isaret'; isaret: Isaret };
 
 export interface HostSecenek {
   transport: RoomTransport;
@@ -123,6 +131,8 @@ export interface HostSecenek {
   zarRng?: Rng;
   /** Görev ODA-8c: diriltilen odanın masa zarları (canlı kayıttan; eskiden yeniye). */
   oncekiZarlar?: readonly ZarKaydi[];
+  /** Görev ODA-8d: diriltilen odanın harita sisleri (canlı kayıttan). */
+  oncekiSisler?: readonly SisKaydi[];
 }
 
 const asamaOf = (s: BattleState | null): Asama =>
@@ -172,6 +182,21 @@ export class OdaHost {
   private zarlar: ZarKaydi[] = [];
   private readonly zarZamani = new Map<string, number[]>();
   private zarSayaci = 0;
+  /** Görev ODA-8d: harita anahtarı → sis kaydı (yalnız oynanan haritanınki, yalnız açık altıgenleriyle gönderilir). */
+  private readonly sisler = new Map<string, SisKaydi>();
+  /** Son gönderilen sis görünümünün anahtarı (null: sis yok). */
+  private sonSis: string | null = null;
+  /**
+   * Görev ODA-8e: odadaki çizgiler (bütün haritalar; en çok 300), oyuncular çizip işaretleyebilir mi, üye başına işaret
+   * ve çizgi zamanları (hız kovası), son gönderilen çizim haritası ve sıra anahtarı.
+   */
+  private cizgiler: Cizgi[] = [];
+  private cizimOyuncu = true;
+  private readonly isaretZamani = new Map<string, number[]>();
+  private readonly cizimZamani = new Map<string, number[]>();
+  private cizimSayaci = 0;
+  private sonCizimHaritasi: string | null = null;
+  private sonSira: string | null = null;
 
   constructor(s: HostSecenek) {
     this.s = s;
@@ -180,6 +205,7 @@ export class OdaHost {
     this.donem = s.donemTabani ?? 0;
     this.katilimOnayi = s.katilimOnayi ?? false;
     this.zarlar = [...(s.oncekiZarlar ?? [])];
+    for (const k of s.oncekiSisler ?? []) if (sisKaydiMi(k)) this.sisler.set(k.haritaAnahtari, k);
     for (const u of s.oncekiUyeler ?? []) {
       this.uyeler.set(u.istemciId, { istemciId: u.istemciId, ad: u.ad, anahtar: u.anahtar, rol: u.rol, bagli: false, kopyalar: new Map(u.kopyalar.map((k) => [k.id, k])) });
       for (const k of u.kopyalar) this.surumBaslat(k, u.revler?.[k.id] ?? 0);
@@ -292,12 +318,19 @@ export class OdaHost {
       this.yayinSayaci = 0;
       for (const u of this.uyeler.values()) if (u.bagli) this.anlikGonder(u.istemciId);
       this.durumYay();
+      this.sisGozden();
+      // Görev ODA-8e: yeni savaş (ya da kayıttan yükleme): çizgiler silinir.
+      this.cizgiler = [];
+      this.sonSira = siraAnahtari(this.durumu);
+      this.cizimGozden(true);
       return;
     }
     if (events.length === n) return;
     const yeni = events.slice(n);
     this.log = [...this.log, ...yeni];
     this.durumu = applyEvents(this.durumu as BattleState, yeni);
+    this.sisGozden();
+    this.cizimGozden();
     if (!this.taban || this.log.length - this.taban.seq >= (this.s.tabanAraligi ?? 200)) this.taban = { seq: this.log.length, durum: this.durumu };
     this.gonder({ t: 'olaylar', donem: this.donem, ilkSeq: n, olaylar: yeni });
     this.yayinSayaci++;
@@ -467,6 +500,73 @@ export class OdaHost {
     if (kayitlar.length) this.gonder({ t: 'zar_gecmisi', kayitlar }, istemciId);
   }
 
+  /** Görev ODA-8d: oynanan haritanın anahtarı (savaş yoksa null). */
+  get haritaAnahtari(): string | null { return haritaAnahtari(this.durumu); }
+
+  /** Görev ODA-8d: bir haritanın sis kaydı. */
+  sisOf(anahtar: string): SisKaydi | null { return this.sisler.get(anahtar) ?? null; }
+
+  /** Görev ODA-8d: bütün sis kayıtları (canlı kayıt). */
+  sisKayitlari(): SisKaydi[] { return [...this.sisler.values()]; }
+
+  /**
+   * Görev ODA-8d: oynanan haritada sisi aç/kapat. İlk açılışta her yer kapalı başlar; kapatınca kayıt (açılan yerler)
+   * kalır, oyunculara `sis_durum null` gider.
+   */
+  sisEtkin(etkin: boolean): SisKaydi | null {
+    const anahtar = haritaAnahtari(this.durumu), boyut = haritaBoyutu(this.durumu);
+    if (!anahtar || !boyut) return null;
+    const eski = this.sisler.get(anahtar);
+    const k = eski && eski.sutun === boyut.sutun && eski.satir === boyut.satir ? { ...eski, etkin } : yeniSis(anahtar, boyut.sutun, boyut.satir, etkin);
+    this.sisler.set(anahtar, k);
+    this.sisGozden(true);
+    this.s.olay?.({ tur: 'sis', haritaAnahtari: anahtar });
+    return k;
+  }
+
+  /** Görev ODA-8d: oynanan haritada altıgen aç/kapat (dizinler). Değişen varsa oyunculara yalnız fark gider. */
+  sisAltigen(ac: readonly number[], kapa: readonly number[]): SisKaydi | null {
+    const anahtar = haritaAnahtari(this.durumu);
+    const k = anahtar ? this.sisler.get(anahtar) : undefined;
+    if (!anahtar || !k) return null;
+    const r = sisDegistir(k, ac, kapa);
+    if (!r.ac.length && !r.kapa.length) return k;
+    this.sisler.set(anahtar, r.kayit);
+    if (r.kayit.etkin && this.sonSis === anahtar) this.gonder({ t: 'sis_fark', haritaAnahtari: anahtar, ac: r.ac, kapa: r.kapa });
+    this.s.olay?.({ tur: 'sis', haritaAnahtari: anahtar });
+    return r.kayit;
+  }
+
+  /** Görev ODA-8d: oynanan haritada her yeri aç (true) ya da kapat. */
+  sisHepsi(acik: boolean): SisKaydi | null {
+    const anahtar = haritaAnahtari(this.durumu);
+    const k = anahtar ? this.sisler.get(anahtar) : undefined;
+    if (!anahtar || !k) return null;
+    const yeni = { ...yeniSis(anahtar, k.sutun, k.satir, k.etkin, acik) };
+    this.sisler.set(anahtar, yeni);
+    this.sisGozden(true);
+    this.s.olay?.({ tur: 'sis', haritaAnahtari: anahtar });
+    return yeni;
+  }
+
+  /** Oynanan haritanın sis görünümü değiştiyse (harita, aç/kapat ya da `zorla`) herkese `sis_durum`. */
+  private sisGozden(zorla = false): void {
+    const anahtar = haritaAnahtari(this.durumu);
+    const g = sisGorunumu(anahtar ? this.sisler.get(anahtar) : null);
+    const yeni = g ? g.haritaAnahtari : null;
+    if (!zorla && yeni === this.sonSis) return;
+    if (yeni === null && this.sonSis === null) return;
+    this.sonSis = yeni;
+    this.gonder({ t: 'sis_durum', sis: g });
+  }
+
+  /** Katılan/dönen üyeye oynanan haritanın sisi (yalnız açık altıgenler; sis yoksa hiçbir şey). */
+  private sisYolla(istemciId: string): void {
+    const anahtar = haritaAnahtari(this.durumu);
+    const g = sisGorunumu(anahtar ? this.sisler.get(anahtar) : null);
+    if (g) this.gonder({ t: 'sis_durum', sis: g }, istemciId);
+  }
+
   /** Herkese (her üyeye ayrı kayıt; okundu bilgisi kişi başına). */
   ozelHerkese(metin: string): number {
     let n = 0;
@@ -496,10 +596,117 @@ export class OdaHost {
     this.durumYay();
   }
 
-  /** Görev ODA-7: üyeyi sustur (yanıtları alınmaz, okunmamışa sayılmaz) ya da susturmayı kaldır. */
+  /**
+   * Görev ODA-7: üyeyi sustur (yanıtları alınmaz, okunmamışa sayılmaz) ya da susturmayı kaldır. Görev ODA-8e: susturulan
+   * üyenin çizgileri silinir, susturma sürdükçe işaret ve çizgisi alınmaz.
+   */
   sustur(istemciId: string, acik: boolean): void {
     if (acik) { this.susturulan.add(istemciId); this.okunmadi.delete(istemciId); } else this.susturulan.delete(istemciId);
+    if (acik) this.cizimSilKaydet(istemciId, 'benimkiler', false);
     this.s.olay?.({ tur: 'mesaj', istemciId });
+  }
+
+  // ---- Görev ODA-8e: işaret ve çizim ----
+
+  /** Oynanan haritanın çizgileri (eskiden yeniye). */
+  cizimler(): readonly Cizgi[] {
+    const a = this.haritaAnahtari;
+    return a ? this.cizgiler.filter((c) => c.haritaAnahtari === a) : [];
+  }
+
+  /** Oyuncular çizip işaretleyebilir mi (Game Master her zaman). */
+  get oyuncularCizebilir(): boolean { return this.cizimOyuncu; }
+
+  /** "Oyuncular çizebilir" anahtarı (kapalıyken oyuncunun işareti ve çizgisi alınmaz; var olanlar kalır). */
+  cizimOyuncularAyarla(acik: boolean): void {
+    if (this.cizimOyuncu === acik) return;
+    this.cizimOyuncu = acik;
+    this.cizimGozden(true);
+    this.s.olay?.({ tur: 'cizim' });
+  }
+
+  /** Game Master'ın işareti. */
+  isaretKoy(x: number, y: number, renk: number): Isaret | null {
+    return this.isaretKaydet({ istemciId: this.s.hostId, ad: this.oda.gmAdi }, x, y, renk, true);
+  }
+
+  /** Game Master'ın çizgisi (hız sınırı yok). */
+  cizimEkle(girdi: CizgiGirdisi): Cizgi | null { return this.cizimKaydet(this.s.hostId, girdi, true); }
+
+  /** Game Master'ın silmesi (her çizgi, `benimkiler`: kendi çizgileri, `hepsi`). */
+  cizimSil(hedef: CizimSilHedefi): string[] { return this.cizimSilKaydet(this.s.hostId, hedef, true); }
+
+  private isaretKaydet(kimden: { istemciId: string; ad: string }, x: number, y: number, renk: number, gm: boolean): Isaret | null {
+    if (!this.haritaAnahtari) return null;
+    if (!gm) {
+      const kova = kovaGec(this.isaretZamani.get(kimden.istemciId) ?? [], (this.s.simdi ?? Date.now)(), 1000, ISARET_SANIYEDE);
+      if (!kova) return null;
+      this.isaretZamani.set(kimden.istemciId, kova);
+    }
+    const isaret: Isaret = { kimden: kimden.istemciId, ad: kimden.ad, x, y, renk };
+    this.gonder({ t: 'isaret_goster', isaret });
+    this.s.olay?.({ tur: 'isaret', isaret });
+    return isaret;
+  }
+
+  private cizimKaydet(kimden: string, girdi: CizgiGirdisi, gm: boolean): Cizgi | null {
+    const anahtar = this.haritaAnahtari;
+    if (!anahtar || this.asama === 'bitti' || !cizgiGirdisiMi(girdi)) return null;
+    if (!gm) {
+      const kova = kovaGec(this.cizimZamani.get(kimden) ?? [], (this.s.simdi ?? Date.now)(), 60_000, CIZGI_DAKIKADA);
+      if (!kova) return null;
+      this.cizimZamani.set(kimden, kova);
+    }
+    const c: Cizgi = { id: `c${++this.cizimSayaci}`, kimden, haritaAnahtari: anahtar, noktalar: [...girdi.noktalar], renk: girdi.renk, kalinlik: girdi.kalinlik, omur: girdi.omur };
+    const r = cizgiEkle(this.cizgiler, c);
+    this.cizgiler = r.liste;
+    if (r.dusen.length) this.gonder({ t: 'cizim_silindi', idler: r.dusen });
+    this.gonder({ t: 'cizim_eklendi', cizgi: c });
+    this.s.olay?.({ tur: 'cizim' });
+    return c;
+  }
+
+  private cizimSilKaydet(kimden: string, hedef: CizimSilHedefi, gm: boolean): string[] {
+    const r = cizgiSil(this.cizgiler, hedef, kimden, gm);
+    if (!r.silinen.length) return [];
+    this.cizgiler = r.liste;
+    this.gonder({ t: 'cizim_silindi', idler: r.silinen });
+    this.s.olay?.({ tur: 'cizim' });
+    return r.silinen;
+  }
+
+  /**
+   * Savaş ilerledi: sıra değiştiyse `tur` ömürlü çizgiler, savaş bittiyse hepsi silinir; oynanan harita değiştiyse
+   * (ya da `zorla`) herkese o haritanın çizgileri.
+   */
+  private cizimGozden(zorla = false): void {
+    const sira = siraAnahtari(this.durumu);
+    if (this.asama === 'bitti' && this.cizgiler.length) this.cizimSilKaydet(this.s.hostId, 'hepsi', true);
+    else if (sira !== this.sonSira) {
+      const tur = this.cizgiler.filter((c) => c.omur === 'tur').map((c) => c.id);
+      if (tur.length) {
+        this.cizgiler = this.cizgiler.filter((c) => c.omur !== 'tur');
+        this.gonder({ t: 'cizim_silindi', idler: tur });
+        this.s.olay?.({ tur: 'cizim' });
+      }
+    }
+    this.sonSira = sira;
+    const anahtar = this.haritaAnahtari;
+    if (!zorla && anahtar === this.sonCizimHaritasi) return;
+    this.sonCizimHaritasi = anahtar;
+    this.gonder({ t: 'cizim_durum', haritaAnahtari: anahtar, cizgiler: [...this.cizimler()], oyuncular: this.cizimOyuncu });
+    this.s.olay?.({ tur: 'cizim' });
+  }
+
+  /** Katılan/dönen üyeye oynanan haritanın çizgileri. */
+  private cizimYolla(istemciId: string): void {
+    const anahtar = this.haritaAnahtari;
+    if (anahtar || !this.cizimOyuncu) this.gonder({ t: 'cizim_durum', haritaAnahtari: anahtar, cizgiler: [...this.cizimler()], oyuncular: this.cizimOyuncu }, istemciId);
+  }
+
+  /** Üyenin işaret ve çizgisi alınır mı (izleyici, susturulan ve anahtar kapalıyken değil). */
+  private cizebilir(u: HostUye): boolean {
+    return this.cizimOyuncu && u.rol !== 'izleyici' && !this.susturulan.has(u.istemciId);
   }
 
   /** Görev ODA-5: onay bekleyen katılımlar. */
@@ -662,6 +869,17 @@ export class OdaHost {
         if ('hata' in r) this.gonder({ t: 'zar_red', istekId: m.istekId, neden: r.hata }, u.istemciId);
         return;
       }
+      case 'isaret':
+        if (!this.cizebilir(u) || !this.isaretKaydet({ istemciId: u.istemciId, ad: u.ad }, m.x, m.y, m.renk, false)) this.bozuk++;
+        return;
+      case 'cizim_ekle':
+        if (!this.cizebilir(u) || !this.cizimKaydet(u.istemciId, m.cizgi, false)) this.bozuk++;
+        return;
+      case 'cizim_sil':
+        // Oyuncu kendi çizgilerini anahtar kapalıyken de siler; `hepsi` yalnız Game Master'da.
+        if (u.rol === 'izleyici' || m.hedef === 'hepsi') { this.bozuk++; return; }
+        this.cizimSilKaydet(u.istemciId, m.hedef, false);
+        return;
       case 'ozel_alindi': {
         const k = this.mesajlar(u.istemciId).find((x) => x.id === m.id && x.yon === 'gm');
         if (k && !k.alindi) { k.alindi = true; this.s.olay?.({ tur: 'mesaj', istemciId: u.istemciId }); }
@@ -749,6 +967,10 @@ export class OdaHost {
     for (const k of this.mesajlar(kimden)) if (k.yon === 'gm' && !k.alindi) this.ozelYolla(kimden, k);
     // Görev ODA-8c: görebildiği masa zarları.
     this.zarGecmisiYolla(kimden);
+    // Görev ODA-8d: oynanan haritanın sisi.
+    this.sisYolla(kimden);
+    // Görev ODA-8e: oynanan haritanın çizgileri.
+    this.cizimYolla(kimden);
   }
 
   private karakterAl(u: HostUye, kopya: SavedCharacter): void {

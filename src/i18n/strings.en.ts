@@ -346,6 +346,21 @@ export const en: Strings = {
     newCount: (n: number): string => `${n} new ${n === 1 ? 'roll' : 'rolls'}`,
     close: 'Close',
   },
+  masaSis: {
+    title: 'Fog of war', menu: 'Fog', close: 'Close', enabled: 'Fog on this map',
+    mode: 'Tool', reveal: 'Reveal', hide: 'Hide', shape: 'Shape', brush: (n: number) => `Brush ${n}`, rect: 'Rectangle',
+    edit: 'Change on map tap', preview: 'Preview as player', revealAll: 'Reveal all', hideAll: 'Hide all',
+    note: 'Display only: players receive only the revealed areas. Rules (sight, targeting, AI) ignore fog; positions in battle events can still be read with browser tools.',
+  },
+  masaCizim: {
+    title: 'Pings and drawing', menu: 'Draw', close: 'Close', tool: 'Tool',
+    tools: { kalem: 'Pen', isaret: 'Ping', silgi: 'Eraser' },
+    color: 'Colour', colorN: (n: number) => `Colour ${n}`, width: 'Width', widths: ['Thin', 'Medium', 'Thick'],
+    life: 'Erase when', lives: { tur: 'Turn changes', savas: 'Battle ends' },
+    clearMine: 'Erase mine', clearAll: 'Erase all', players: 'Players can draw and ping',
+    locked: 'The Game Master turned drawing off. You can still erase your own lines.',
+    note: 'Lines and pings are only shown at the table; they do not affect the rules or the battle save. A ping lasts 3 seconds.',
+  },
   roomRules: {
     title: 'Room rules', help: 'Chosen when you set up a room. Stays the same in every battle.',
     carry: 'Carrying load', carryHelp: { off: 'Weight is shown, no limit.', srd: 'Cannot carry over Strength × 15 lb.', tiered: 'You slow down as you get heavier.' } as Record<string, string>,
