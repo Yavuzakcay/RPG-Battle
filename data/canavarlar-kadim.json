@@ -4080,7 +4080,7 @@
    "type": "dragon",
    "alignment": "Lawful Neutral",
    "conditionImmunities": [],
-   "hpZar": "31d12 + 253",
+   "hpZar": "33d12 + 259",
    "diller": [
     "Draconic"
    ]
@@ -4220,7 +4220,7 @@
    "type": "dragon",
    "alignment": "True Neutral",
    "conditionImmunities": [],
-   "hpZar": "21d8 + 64",
+   "hpZar": "22d8 + 68",
    "diller": [
     "Draconic"
    ]
