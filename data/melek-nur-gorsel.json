@@ -1,0 +1,232 @@
+{
+ "_not": "KESIM-MELEK-NUR: yedi melek, Cuggul light kabilesi ve Dragonborn ara formu; node scripts/melek-nur-kesim.mjs üretir (kaynak depo dışı assets-ham/), elle düzenlenmez. Yalnız kesim: stat yok, oyuna bağlı değil (`bagli: false`); geliştirici galerisinde \"Bağlanmamış\" (npm run dd-gorsel). Cuggul evreleri aynı ölçekte; `figur` 512 karedeki figürün boyu.",
+ "melek": {
+  "melek-adalet-sahin": {
+   "dosya": "boss/melek-adalet-sahin.webp",
+   "erdem": "adalet",
+   "hayvan": "sahin",
+   "kaynak": "melek-adalet-sahin.jpg",
+   "bagli": false,
+   "boyut": [
+    512,
+    512
+   ],
+   "figur": [
+    507,
+    485
+   ],
+   "sayfaOlcek": 0.266,
+   "zemin": "#d6d6d5"
+  },
+  "melek-merhamet-gazel": {
+   "dosya": "boss/melek-merhamet-gazel.webp",
+   "erdem": "merhamet",
+   "hayvan": "gazel",
+   "kaynak": "melek-merhamet-gazel.jpg",
+   "bagli": false,
+   "boyut": [
+    512,
+    512
+   ],
+   "figur": [
+    484,
+    507
+   ],
+   "sayfaOlcek": 0.2784,
+   "zemin": "#d6d6d4"
+  },
+  "melek-umut-yunus": {
+   "dosya": "boss/melek-umut-yunus.webp",
+   "erdem": "umut",
+   "hayvan": "yunus",
+   "kaynak": "melek-umut-yunus.jpg",
+   "bagli": false,
+   "boyut": [
+    512,
+    512
+   ],
+   "figur": [
+    507,
+    493
+   ],
+   "sayfaOlcek": 0.2659,
+   "zemin": "#d6d6d4"
+  },
+  "melek-sevgi-kugu": {
+   "dosya": "boss/melek-sevgi-kugu.webp",
+   "erdem": "sevgi",
+   "hayvan": "kugu",
+   "kaynak": "melek-sevgi-kugu.jpg",
+   "bagli": false,
+   "boyut": [
+    512,
+    512
+   ],
+   "figur": [
+    423,
+    507
+   ],
+   "sayfaOlcek": 0.2795,
+   "zemin": "#d6d6d4"
+  },
+  "melek-sabir-fil": {
+   "dosya": "boss/melek-sabir-fil.webp",
+   "erdem": "sabir",
+   "hayvan": "fil",
+   "kaynak": "melek-sabir-fil.jpg",
+   "bagli": false,
+   "boyut": [
+    512,
+    512
+   ],
+   "figur": [
+    392,
+    507
+   ],
+   "sayfaOlcek": 0.2801,
+   "zemin": "#d6d6d4"
+  },
+  "melek-tevazu-tavus": {
+   "dosya": "boss/melek-tevazu-tavus.webp",
+   "erdem": "tevazu",
+   "hayvan": "tavus",
+   "kaynak": "melek-tevazu-tavus.jpg",
+   "bagli": false,
+   "boyut": [
+    512,
+    512
+   ],
+   "figur": [
+    394,
+    507
+   ],
+   "sayfaOlcek": 0.2748,
+   "zemin": "#d6d6d4"
+  },
+  "melek-cesaret-aslan": {
+   "dosya": "boss/melek-cesaret-aslan.webp",
+   "erdem": "cesaret",
+   "hayvan": "aslan",
+   "kaynak": "melek-cesaret-aslan.jpg",
+   "bagli": false,
+   "boyut": [
+    512,
+    512
+   ],
+   "figur": [
+    507,
+    492
+   ],
+   "sayfaOlcek": 0.2659,
+   "zemin": "#d6d6d4"
+  }
+ },
+ "cuggul": {
+  "cuggul-light-1": {
+   "dosya": "boss/cuggul-light-1.webp",
+   "kabile": "light",
+   "evre": "1",
+   "evreAd": "filiz",
+   "kaynak": "cuggul-light.jpg",
+   "bagli": false,
+   "boyut": [
+    512,
+    512
+   ],
+   "figur": [
+    175,
+    283
+   ],
+   "sayfaOlcek": 0.5005,
+   "zemin": "#494949"
+  },
+  "cuggul-light-2": {
+   "dosya": "boss/cuggul-light-2.webp",
+   "kabile": "light",
+   "evre": "2",
+   "evreAd": "yetişkin",
+   "kaynak": "cuggul-light.jpg",
+   "bagli": false,
+   "boyut": [
+    512,
+    512
+   ],
+   "figur": [
+    278,
+    441
+   ],
+   "sayfaOlcek": 0.5005,
+   "zemin": "#494949"
+  },
+  "cuggul-light-3": {
+   "dosya": "boss/cuggul-light-3.webp",
+   "kabile": "light",
+   "evre": "3",
+   "evreAd": "yaşlı",
+   "kaynak": "cuggul-light.jpg",
+   "bagli": false,
+   "boyut": [
+    512,
+    512
+   ],
+   "figur": [
+    406,
+    467
+   ],
+   "sayfaOlcek": 0.5005,
+   "zemin": "#494949"
+  },
+  "cuggul-light-boss": {
+   "dosya": "boss/cuggul-light-boss.webp",
+   "kabile": "light",
+   "evre": "boss",
+   "evreAd": "ulu",
+   "kaynak": "cuggul-light.jpg",
+   "bagli": false,
+   "boyut": [
+    512,
+    512
+   ],
+   "figur": [
+    507,
+    502
+   ],
+   "sayfaOlcek": 0.5005,
+   "zemin": "#494949"
+  }
+ },
+ "araForm": {
+  "dragonborn-ara-form-erkek": {
+   "dosya": "boss/dragonborn-ara-form-erkek.webp",
+   "cinsiyet": "erkek",
+   "kaynak": "dragonborn-ara-form-erkek.jpg",
+   "bagli": false,
+   "boyut": [
+    512,
+    512
+   ],
+   "figur": [
+    295,
+    507
+   ],
+   "sayfaOlcek": 0.2525,
+   "zemin": "#383838"
+  },
+  "dragonborn-ara-form-kadin": {
+   "dosya": "boss/dragonborn-ara-form-kadin.webp",
+   "cinsiyet": "kadin",
+   "kaynak": "dragonborn-ara-form-kadin.jpg",
+   "bagli": false,
+   "boyut": [
+    512,
+    512
+   ],
+   "figur": [
+    295,
+    507
+   ],
+   "sayfaOlcek": 0.2525,
+   "zemin": "#373735"
+  }
+ }
+}

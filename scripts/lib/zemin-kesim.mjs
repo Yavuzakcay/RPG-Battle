@@ -385,3 +385,81 @@ export function kopukSil(px, w, h, oran = 0.0005) {
   for (const c of comps) if (c.n !== enB && c.n < w * h * oran) { n++; for (const j of c.px) px[j * 4 + 3] = 0; }
   return n;
 }
+
+/**
+ * Düz nötr zeminde koyu konturlu, ışıltılı çizim (KESIM-MELEK-NUR): `zeminAyir`ın geniş geçiş bandı (d < T1) açık zeminde beyaz tüyün
+ * içine sızar ve ışıltıyı yarı opak bırakır. Burada zemin kontura kadar dar eşikle (`esik`) taşar; üç bölge ayrılır:
+ *   zemin → saydam; ışıltı (yumuşak geçişli, `hale` daireleri içinde ya da `hale: 'hepsi'`) → renk → alfa ayrıştırması (zemin payı tam
+ *   çıkar: gri saçak kalmaz); yer gölgesi (`golge` [x0,y0,x1,y1] kutusunda nötr, zeminden koyu, yumuşak) → saydam.
+ * Kapalı boşluk (halka içi, kol-kanat arası) yalnız `tohum` noktalarından açılır: beyaz zırh/tüy yüzeyi açık zeminle aynı renkte olduğundan
+ * otomatik delik arama gövdeyi deler.
+ * Kontur kenarı (2 px): alfa = yerel zemine uzaklık / komşu kontur çekirdeğinin uzaklığı, renkten zemin payı çıkar. Koordinatlar 0–1.
+ * Döner: { px, w, h, zemin, bosTohum, haleYari } (bosTohum: figüre denk gelen tohum sayısı; haleYari: alfa ≥ 24 ışıltı pikseli).
+ */
+export async function konturAyir(kaynak, { esik = 10, egim = 7, hale = [], tohum = [], golge = null } = {}) {
+  const { data: d, info: { width: w, height: h } } = await sharp(kaynak).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+  const N = w * h, px = new Uint8ClampedArray(N * 4);
+  const orn = [[], [], []];
+  for (let x = 0; x < w; x += 3) for (const y of [3, h - 4]) for (let c = 0; c < 3; c++) orn[c].push(d[(y * w + x) * 3 + c]);
+  for (let y = 0; y < h; y += 3) for (const x of [3, w - 4]) for (let c = 0; c < 3; c++) orn[c].push(d[(y * w + x) * 3 + c]);
+  const B = orn.map((a) => a.sort((p, q) => p - q)[a.length >> 1]);
+  const { data: yum } = await sharp(kaynak).removeAlpha().blur(1).raw().toBuffer({ resolveWithObject: true });
+  const dist = new Float32Array(N), eg = new Float32Array(N);
+  for (let j = 0; j < N; j++) dist[j] = Math.hypot(yum[j * 3] - B[0], yum[j * 3 + 1] - B[1], yum[j * 3 + 2] - B[2]);
+  for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) { const i = (y * w + x) * 3; let m = 0;
+    for (let c = 0; c < 3; c++) m = Math.max(m, Math.abs(yum[i + 3 + c] - yum[i - 3 + c]), Math.abs(yum[i + w * 3 + c] - yum[i - w * 3 + c])); eg[y * w + x] = m; }
+  const haleIci = hale === 'hepsi' ? () => true : (x, y) => hale.some(([cx, cy, r]) => Math.hypot(x / w - cx, y / h - cy) < r);
+  const golgeIci = (x, y) => golge && x >= golge[0] * w && x <= golge[2] * w && y >= golge[1] * h && y <= golge[3] * h;
+  const Lb = lum(...B);
+  // 0 figür, 1 zemin, 2 ışıltı, 3 gölge
+  const s = new Uint8Array(N), st = [];
+  const sinif = (j) => {
+    if (dist[j] < esik) return 1;
+    const i = j * 3, x = j % w, y = (j / w) | 0, r = yum[i], g = yum[i + 1], b = yum[i + 2], L = lum(r, g, b);
+    const kr = Math.max(r, g, b) - Math.min(r, g, b);
+    if (golgeIci(x, y) && L < Lb && (Lb > 128 ? L > Lb * 0.52 && kr < 22 : L > Lb * 0.35 && kr < 14 && eg[j] < egim * 2)) return 3; // açık zeminde gölge koyu kontura kadar
+    if (eg[j] >= egim) return 0;
+    if (haleIci(x, y) && Math.max(r - B[0], g - B[1], b - B[2]) > 3) return 2;
+    return 0;
+  };
+  const ek = (j) => { if (!s[j]) { const k = sinif(j); if (k) { s[j] = k; st.push(j); } } };
+  const yay = () => { while (st.length) { const j = st.pop(), x = j % w; if (x > 0) ek(j - 1); if (x < w - 1) ek(j + 1); if (j >= w) ek(j - w); if (j < N - w) ek(j + w); } };
+  for (let x = 0; x < w; x++) { ek(x); ek(N - 1 - x); } for (let y = 0; y < h; y++) { ek(y * w); ek(y * w + w - 1); }
+  yay();
+  let bosTohum = 0;
+  for (const [tx, ty] of tohum) { const j = Math.round(ty * h) * w + Math.round(tx * w); if (!s[j]) { ek(j); if (!s[j]) bosTohum++; yay(); } }
+  // Işıltı rengi yalnız ışıltı/zemin piksellerinden yumuşatılır (figüre 2 px yakın olan sayılmaz): kontur koyusu ışıltıya karışmaz.
+  const uzakFig = new Uint8Array(N);
+  for (let y = 2; y < h - 2; y++) for (let x = 2; x < w - 2; x++) { const j = y * w + x; if (!s[j]) continue; let t = 1;
+    for (let dy = -2; dy <= 2 && t; dy++) for (let dx = -2; dx <= 2; dx++) if (!s[j + dy * w + dx]) { t = 0; break; } uzakFig[j] = t; }
+  const haleRenk = (j) => { let n = 0, a = 0, b = 0, c = 0; const x = j % w, y = (j / w) | 0;
+    for (const R of [3, 6]) { for (let dy = -R; dy <= R; dy++) for (let dx = -R; dx <= R; dx++) { const X = x + dx, Y = y + dy; if (X < 0 || Y < 0 || X >= w || Y >= h) continue; const k = Y * w + X; if (!uzakFig[k]) continue; n++; a += d[k * 3]; b += d[k * 3 + 1]; c += d[k * 3 + 2]; }
+      if (n >= 6) break; }
+    return n ? [a / n, b / n, c / n] : [yum[j * 3], yum[j * 3 + 1], yum[j * 3 + 2]]; };
+  let haleYari = 0;
+  const alfaRenk = (r, g, b) => { let a = 0; [r, g, b].forEach((v, c) => { a = Math.max(a, v > B[c] ? (v - B[c]) / (255 - B[c]) : (B[c] - v) / B[c]); }); return a; };
+  for (let j = 0; j < N; j++) { const i = j * 4, k = j * 3;
+    if (s[j] === 0) { px[i] = d[k]; px[i + 1] = d[k + 1]; px[i + 2] = d[k + 2]; px[i + 3] = 255; }
+    else if (s[j] === 2 || (s[j] === 1 && haleIci(j % w, (j / w) | 0))) { // ışıltı kuyruğu zemine sıfır alfayla iner (sert kenar yok)
+      if (s[j] === 1 && dist[j] < 1.5) continue;
+      const v = haleRenk(j), t = Math.max(0, Math.min(1, (Math.hypot(v[0] - B[0], v[1] - B[1], v[2] - B[2]) - 1.5) / 22));
+      if (v[0] + v[1] + v[2] < B[0] + B[1] + B[2]) continue;
+      const a = alfaRenk(...v) * t * t * (3 - 2 * t); if (a < 0.008) continue;
+      for (let c = 0; c < 3; c++) { const a0 = alfaRenk(...v); px[i + c] = (v[c] - (1 - a0) * B[c]) / a0; } px[i + 3] = a * 255; if (a * 255 >= 24) haleYari++; } }
+  // Kontur kenarı: figür pikseli, 2 px içinde zemin/ışıltı/gölge.
+  for (let y = 3; y < h - 3; y++) for (let x = 3; x < w - 3; x++) {
+    const j = y * w + x; if (s[j]) continue;
+    let n = 0, b0 = 0, b1 = 0, b2 = 0, ha = 0, h0 = 0, h1 = 0, h2 = 0;
+    for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) { const k = j + dy * w + dx; if (!s[k]) continue; n++; b0 += d[k * 3]; b1 += d[k * 3 + 1]; b2 += d[k * 3 + 2];
+      const a = px[k * 4 + 3] / 255; ha += a; h0 += a * px[k * 4]; h1 += a * px[k * 4 + 1]; h2 += a * px[k * 4 + 2]; }
+    if (!n) continue;
+    b0 /= n; b1 /= n; b2 /= n; const uz = (k) => Math.hypot(d[k * 3] - b0, d[k * 3 + 1] - b1, d[k * 3 + 2] - b2);
+    let mx = 0; for (let dy = -3; dy <= 3; dy++) for (let dx = -3; dx <= 3; dx++) { const k = j + dy * w + dx; if (!s[k]) mx = Math.max(mx, uz(k)); }
+    const a = Math.min(1, uz(j) / Math.max(12, mx * 0.85)); if (a >= 1) continue;
+    const arka = ha / n, top = a + (1 - a) * arka, i = j * 4; if (top < 0.01) { px[i + 3] = 0; continue; }
+    const hr = ha > 0 ? [h0 / ha, h1 / ha, h2 / ha] : [0, 0, 0], bb = [b0, b1, b2];
+    for (let c = 0; c < 3; c++) { const f = a > 0.02 ? Math.max(0, Math.min(255, (d[j * 3 + c] - (1 - a) * bb[c]) / a)) : 0; px[i + c] = (f * a + hr[c] * (1 - a) * arka) / top; }
+    px[i + 3] = Math.round(top * 255);
+  }
+  return { px, w, h, zemin: B, bosTohum, haleYari };
+}
