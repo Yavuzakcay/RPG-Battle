@@ -135,7 +135,7 @@
   "gamlet": {"can": 0.92},
   "deltyr": {"hasar": 0.9},
   "omegyr": {"hasar": 1.1},
-  "alphadrake": {"can": 1.25, "isabet": 4},
+  "alphadrake": {"can": 1.25, "isabet": 4, "dc": 4},
   "gammadrake": {"hasar": 0.95}
  },
  "s159": {
