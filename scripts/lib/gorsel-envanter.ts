@@ -430,6 +430,11 @@ export function unboundRows(): GRow[] {
   const yg = fs.existsSync(path.join(ROOT, 'data/yeni-canavar-gorsel.json')) ? read<Record<string, Record<string, K>>>('data/yeni-canavar-gorsel.json') : {};
   ekle('Kara Malek', yg.karaMalek, 'Kara Malek (karakter kâğıdı bekliyor)');
   ekle('NPC', yg.npc, 'Kaşgarlı Mamut (NPC)');
+  // KESIM-MELEK-NUR: yedi melek, Cuggul light kabilesi, Dragonborn ara formu (stat ve bağlama yok).
+  const mn = fs.existsSync(path.join(ROOT, 'data/melek-nur-gorsel.json')) ? read<Record<string, Record<string, K>>>('data/melek-nur-gorsel.json') : {};
+  ekle('melek', mn.melek, 'melek');
+  ekle('cuggul', mn.cuggul, 'Cuggul');
+  ekle('Dragonborn ara form', mn.araForm, 'Dragonborn ara formu');
   return out;
 }
 
