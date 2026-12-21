@@ -131,7 +131,7 @@
   "alphyr": {"can": 1.1, "hasar": 0.95, "isabet": 1, "dc": 2, "ac": 2},
   "deltadrake": {"can": 0.85, "hasar": 0.85},
   "deltawyrm": {"can": 0.85, "hasar": 0.8, "isabet": -3, "dc": -3, "ac": -1},
-  "alphlet": {"hasar": 1.25, "isabet": 3},
+  "alphlet": {"hasar": 1.25, "isabet": 3, "dc": 1},
   "gamlet": {"can": 0.92},
   "deltyr": {"hasar": 0.9},
   "omegyr": {"hasar": 1.1},
