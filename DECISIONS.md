@@ -16,7 +16,7 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
   | platypus-croc | Zırhlı Ornitorenk / Armored Platypus | Timsah → Constrictor Snake + Ornitorenk → Venomous Snake | M | 1/4 | 9 | 13 | 30, yüzme 30 |
   | whale-cow | İnek Balina / Whale Cow | İnek → Draft Horse + Killer Whale | H | 2 | 53 | 11 | 25, yüzme 60 |
   | tentacle-cat | Ahtapot Kedi / Tentacle Cat | Cat + Giant Octopus (Tentacles: yakalama kalıbı) | M | 1/2 | 24 | 12 | 25, yüzme 60 |
-  | flamingo-giraffe | Flamingo Zürafa / Flamingo Giraffe | Flamingo → Pteranodon + Zürafa → Giant Elk | L | 1 | 28 | 14 | 35, uçma 60 |
+  | flamingo-giraffe | Flamingo Zürafa / Flamingo Giraffe | Flamingo → Pteranodon (uçmasız) + Zürafa → Giant Elk | L | 1 | 28 | 14 | 35 |
   | angora-budgie | Angora Muhabbet / Angora Budgie | Angora → Rat + Muhabbet kuşu → Hawk | T | 0 | 1 | 12 | 15, uçma 60 |
   | armor-ostrich | Zırhlı Deve Kuşu / Armored Ostrich | Armadillo → Giant Centipede + Deve kuşu → Axe Beak | M | 1/4 | 14 | 13 | 40 |
   | parrot-moray | Papağan Müren / Parrot Moray | Müren → Hunter Shark + Papağan balığı → Seahorse (yalnız sayı) | M | 1 | 23 | 12 | 5, yüzme 30 |
@@ -24,14 +24,29 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
   | toucan-tapir | Tukan Tapir / Toucan Tapir | Tukan → Giant Owl + Tapir → Pegasus (ikisi uçmasız) | L | 1 | 39 | 12 | 35 |
   | capy-snapper | Kapibara Kaplumbağa / Capy Snapper | Kapibara → Giant Weasel + Kaplumbağa → Giant Crab | M | 1/8 | 11 | 14 | 35, yüzme 30 |
   | olm-moray | Olm Müren / Olm Moray | Olm → Frog + Müren → Giant Venomous Snake | S | 1/8 | 6 | 13 | 30, yüzme 30 |
-  | cheetah-secretary | Çita Kâtip / Secretary Cheetah | Çita → Giant Hyena + Kâtip kuşu → Giant Vulture (uçmasız) | L | 1 | 35 | 11 | 30 |
+  | cheetah-secretary | Çita Kâtip / Secretary Cheetah | Çita → Giant Hyena + Kâtip kuşu → Giant Vulture (uçmasız) | M* | 1 | 35 | 11 | 30 |
   | mole-cuttle | Köstebek Mürekkep / Mole Cuttle | Köstebek → Weasel + Mürekkep balığı → Giant Constrictor Snake | M | 1 | 31 | 13 | 30, yüzme 30 |
   | eagle-horse | Kartal At / Eagle Horse | Kartal → Giant Eagle (uçmasız) + Warhorse | L | 1 | 23 | 12 | 35 |
-  | kanga-chimp | Kanguru Şempanze / Kanga Chimp | Kanguru → Hippogriff (uçmasız) + Şempanze → Blink Dog | L | 1/2 | 24 | 12 | 40 |
-  | wolf-sheep | Koyun Kurt / Sheep Wolf | Kurt → Worg + Koyun → Deer | L | 1/4 | 15 | 13 | 50 |
+  | kanga-chimp | Kanguru Şempanze / Kanga Chimp | Kanguru → Hippogriff (uçmasız) + Şempanze → Blink Dog | M* | 1* | 38* | 13* | 40 |
+  | wolf-sheep | Koyun Kurt / Sheep Wolf | Kurt → Worg + Koyun → Deer | M* | 1/4 | 15 | 13 | 50 |
   | komodo-salamander | Komodo Semender / Komodo Salamander | Komodo → Giant Lizard + Semender → Flying Snake (uçmasız) | M | 1/4 | 12 | 13 | 35, yüzme 30 |
-  | giant-mosquito | Dev Sivrisinek / Giant Mosquito | Sivrisinek → Stirge + Fil boyu → Ankylosaurus (yalnız sayı) | H | 2 | 37 | 14 | 20, uçma 40 |
+  | giant-mosquito | Dev Sivrisinek / Giant Mosquito | Sivrisinek → Stirge + Fil boyu → Ankylosaurus (yalnız sayı) | H | 3* | 59* | 14 | 20, uçma 40 |
 
+  `*`: aşağıdaki "Ortalama istisnaları".
+- **Ortalama istisnaları (kullanıcı kararı 2026-12-21; "statlar ebeveyn ortalaması" kuralının bilinçli istisnası):** üretici ortalama
+  kaydı üretir, sonra yalnız verilen alanları değiştirir (`src/rules/fuzyon.ts` `FuzyonIstisna`, kayıtta `secenek[id].istisna`; test aynı
+  girişle yeniden üretir). Yeni eylem türü yok.
+
+  | id | eski (ortalama) | yeni |
+  |---|---|---|
+  | giant-mosquito | CR 2, HP 37, AC 14; Proboscis +4, 1d6 + 2 | CR 3, HP 59, AC 14; Proboscis +6, 1d8 + 2 (saldırı +2, zar bir kademe); yapışma kalıbı aynı, Huge, uçar |
+  | kanga-chimp | Large, CR 1/2, HP 24, AC 12; Multiattack Rend 1d8 + 2 kesici + Bite 1d4 + 2 delici | Medium, CR 1, HP 38, AC 13; Multiattack Kick 1d8 + 2 + Fist 1d4 + 2 ezici (zar ve bonus ortalamadan) |
+
+  Yalnız boyut etiketi (çizim ölçeği; HP/AC/CR ortalamadan, yeniden hesaplanmadı): Koyun Kurt ve Çita Kâtip L → M. Flamingo Zürafa'nın
+  uçması (60 ft) ve Flyby'ı kalktı: çizimde kanat yok, Pteranodon vekili uçmasız (yalnız hız ve özellik değişti). Wild Shape listesi aynı.
+- **Boyut ↔ çizim karşılaştırması (yalnız rapor, değiştirilmedi):** Web Tiger L ve Walrus Yak L tutarlı; Toucan Tapir L sınırda (tapir
+  gövdesi M ile L arası). Tutarsız görünenler: Whale Cow H, çizimde inek boyunda yunus gövdesi (L daha uygun); Armored Ostrich M, çizimde
+  deve kuşu boyunda uzun bacaklı (L daha uygun; vekil Axe Beak da L).
 - **Vekil kuralı:** her SRD ebeveyni 50 füzyon arasında en çok bir kez. Kullanılmamış hayvan 31 kalmıştı, 20 füzyon 40 ebeveyn ister: uygun
   hayvan kalmayınca hayvan biçimli SRD yaratığı vekil (Pegasus, Hippogriff, Blink Dog, Worg, Giant Hyena…); füzyonun türü yine `beast`.
   Zayıf eşleşmeler (biçim tutmuyor, yalnız sayı yakın): Armadillo → Giant Centipede, Tapir → Pegasus, Çita → Giant Hyena, Mürekkep balığı →
