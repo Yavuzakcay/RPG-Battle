@@ -2,6 +2,20 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## HIZALANMA-8EKSEN-TASLAK: 8 alt eksenli hizalanma taslağı (2026-12-21; yalnız belge, data/ ve motor değişmedi)
+
+- **Ne:** `harita/belgeler/HIZALANMA-8EKSEN-TASLAK.xlsx`: `data/hizalanma-baslangic.json` değerlerinin dışa aktarımı (Sınıf 12, Geçmiş 12,
+  Alt sınıf 121 = 108 paket + Karadul + 12 imza, Irk 10, Alt soy 41) ve her satıra 8 alt eksen taslağı (Kibir↔Tevazu, Açgözlülük↔Cömertlik,
+  Haset↔Sevgi, Öfke↔Merhamet, Tembellik↔Gayret, Oburluk↔İtidal, Şehvet↔İffet, Korkaklık↔Cesaret; + erdem, − günah, ±100).
+  Düzen ayrı eksen, eski × 2. Oyun dosyayı okumaz.
+- **Kural:** her satırda 8 eksenin ortalaması = eski İyilik × 2 (tam; LibreOffice yeniden hesabında 196 satırın "Kontrol" sütunu 0).
+  1–3 vurgulu eksen ad/temaya göre (alt sınıflarda `icerik/` rol + özellik adları), kalan eksenler eşit küçük dolgu; hiçbir eksen ±100'ü aşmaz
+  (vurgu ±95). Tabloda olmayan 96 alt sınıf eski değeri 0; ortalaması 0, vurgusu yine var. Tema sütunu TR tek cümle.
+- **Kontrol:** K51 uç buildleri (4 ırklı + 4 alt soylu): ham toplamda ortalama = İyilik × 2 her birinde. Açık kalan iki soru (kullanıcı kararı):
+  build toplamında bazı eksenler ±100'ü aşıyor (ör. Düzenli İyi Öfke↔Merhamet +200), eksen başına kırpma eşitliği bozar; eski ±50 kırpması
+  (Rogue + Criminal + İnfazcı + Abyssal: İyilik −51 → −50) 8 eksende nasıl uygulanacak belirsiz.
+- **Üretim:** depoya girmeyen tek seferlik betik (openpyxl). **Doğrulama:** yok (belge); typecheck/test/build, `check:harita`, `check:ses`: dokunulmadı.
+
 ## KESIM-MELEK-NUR: yedi melek, Cuggul light kabilesi, Dragonborn ara formu (2026-12-21; yalnız kesim, kural ve kayıt sürümü değişmedi)
 
 - **Ne:** 13 şeffaf webp, `public/boss/`, 512 kare: `melek-<erdem>-<hayvan>` (adalet-sahin, merhamet-gazel, umut-yunus, sevgi-kugu,
