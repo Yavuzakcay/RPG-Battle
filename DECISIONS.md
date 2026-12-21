@@ -2,16 +2,16 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
-## APK-BOYUT: APK çıktısında webp yeniden sıkıştırma ve webm yedeği; jetonlar onay bekliyor (2026-12-20; kural sürümü 159, SAVE_VERSION 43, oda protokolü aynı)
+## APK-BOYUT: APK çıktısında webp yeniden sıkıştırma ve webm yedeği; jetonlar q85 (2026-12-20, jeton onayı 2026-12-21; kural sürümü 159, SAVE_VERSION 43, oda protokolü aynı)
 
 - **Karar:** Play temel paket sınırı (200 MB, sıkıştırılmış) için önce küçültme (Seçenek A), Play Asset Delivery (B) yalnız plan. Dönüşüm yalnız `npm run build:apk` çıktısında (`scripts/apk-sikistir.mjs`, son adım); `public/`, `assets-ham/` ve web yapısı değişmez.
 - **Kurallar** `data/apk-sikistirma.json`: klasör başına sharp webp ayarı, aynı piksel boyutu, yeni dosya eskinin %97'sinden küçükse yazılır, animasyonlu webp'ye dokunulmaz, yalnız `public/`'teki kaynağıyla bayt bayt aynı dosya işlenir (ikinci çalıştırma üst üste sıkıştırmaz), önbellek `node_modules/.cache/apk-sikistir/`. `effort 5` (6, kırk kat yavaş, 1–2 puan fazla).
 - **Açık:** `esya` q82 + alfa q80 (−6,0 MB), `zarlar` near-lossless 60 (−2,2), `efekt`/`sprites` q85, kayıpsız dosyalar korunur (−0,3). SSIM en düşük 0,986; örneklerde gözle fark yok.
-- **Onay bekliyor (kullanıcı örnekleri görüp karar verecek):** `characters`, `monsters`, `boss` q85, alfa kayıpsız, kayıpsız jetonlar kayıplıya (−28,2 MB; SSIM en düşük 0,991). Onay = üç kuralın `durum`'u `acik`.
+- **Jetonlar (kullanıcı onayı 2026-12-21, örnek sayfalarından sonra):** `characters` (256 px), `monsters`, `boss` q85, alfa kayıpsız, kayıpsız jetonlar kayıplıya (−27,5 MB; SSIM en düşük 0,991). Onayın koşulu: `characters/kucuk/` (96 px rozet kopyaları) ayrı ölçülür, kazancı 3 MB'ın altındaysa kayıpsız (dokunulmadan) kalır, üstündeyse q90. Ölçüm: q85'te 12,7 → 12,1 MB (−0,6 MB; 2896 dosyanın 111'i küçülüyor; 28,2 MB'ın %2'si) → kural `characters/kucuk` `kapali`, `characters`'tan önce (ilk eşleşen yol kazanır; sıra testte). q90 ve küçük jeton örnek sayfası gerekmedi.
 - **Kapalı:** `maps` (zaten ≈q80; q82 %0,8, q75 %13 kazanç, ikinci kayıp). Ses (128/96 kbps) kuralsız.
 - **Yedek silme (C):** `son/`, `acilis/` webm'leri APK'dan çıkar (−3,6 MB): `<source>` sırası mp4 önce (`EndVideo.tsx`, `MenuBackground.tsx`), Android WebView H.264 oynatır; sıra `src/app/apkSikistirma.test.ts`'te denetlenir. v2 karşılığı olan 69 v1 harita görseli (11 MB) çıkarılmadı: eski kayıt, web Game Master'ının odası ve `v2-harita.json` `kapali` onları açar.
-- **Boyut:** `dist-apk/` 225,3 → 213,3 MB, zip -9 206,2 MiB (sınır hâlâ aşılıyor); jetonlar onaylanınca 185,1 MB, zip 180,0 MiB (188,7 MB). Envanter, ölçüm, karar tablosu ve B planı `harita/belgeler/APK-BOYUT.md`.
-- **Doğrulama:** typecheck, `src/app/apkSikistirma.test.ts` + `apk.test.ts`, `npm run build` (ana parça 460,90 kB), `npm run build:apk` (457,94 kB), `check:harita -- --apk` 166/166 (dev sunucusu `public/`'ten okur, sıkıştırılmış dosyaları görmez), `node scripts/apk-e2e.mjs` (yeni adım: 8 mp4 sunuluyor, webm yok; Playwright Chromium H.264 oynatamadığı için oynatma değil dosya denetimi).
+- **Boyut:** `dist-apk/` 225,3 → 185,7 MB (−39,5), zip -9 180,6 MiB (189,4 MB), Play sınırının ≈19 MiB altı. Yalnız açık ilk kurallarla 213,3 MB / zip 206,2 MiB idi. Envanter, ölçüm, karar tablosu ve B planı `harita/belgeler/APK-BOYUT.md`.
+- **Doğrulama:** typecheck, `src/app/apkSikistirma.test.ts` + `apk.test.ts` (jeton onayından sonra 6/6), `npm run build` (ana parça 460,90 kB), `npm run build:apk` (457,94 kB; jetonlarla tam yapı 2 dk 13 sn, önbellekle sonrakiler kısa), `public/characters/kucuk` ile `dist-apk/characters/kucuk` bayt bayt aynı, `check:harita -- --apk` 166/166 (dev sunucusu `public/`'ten okur, sıkıştırılmış dosyaları görmez), `node scripts/apk-e2e.mjs` (yeni adım: 8 mp4 sunuluyor, webm yok; Playwright Chromium H.264 oynatamadığı için oynatma değil dosya denetimi).
 
 ## MAGAZA-HAZIRLIK: mağaza hazırlık belgesi (2026-12-20; yalnız belge; kod, kural sürümü 159, SAVE_VERSION 43 aynı)
 
