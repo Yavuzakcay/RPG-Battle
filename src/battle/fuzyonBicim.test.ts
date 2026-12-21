@@ -42,7 +42,7 @@ describe('ANLATI-BIRLESTIR: füzyon biçim havuzu', () => {
     expect(ids(fusionForms()).sort()).toEqual([...ALTI].sort());
     expect(fusionForms(122)).toEqual([]);
     const outside = fuzyonMonsters().filter((m) => !ALTI.includes(m.id));
-    expect(outside).toHaveLength(20);
+    expect(outside).toHaveLength(40); // 20 + FUZYON-50'nin 20'si (Wild Shape listesi değişmedi)
     const f = wildShapeFeature(druid(20))!;
     const all = ids(eligibleForms(monsters, f, 20));
     for (const m of outside) expect(all).not.toContain(m.id);

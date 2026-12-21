@@ -1,5 +1,5 @@
 {
- "_not": "Görev KESIM-VE-EKLEME: yeni yaratıkların, Kara Malek'in ve füzyon hayvanlarının görselleri; node scripts/yeni-canavar-gorsel.mjs üretir (kaynak depo dışı assets-ham/boss/, assets-ham/fuzyon/), elle düzenlenmez. `dosya` public/ altındaki yol (Dungeondex vitrini ve savaş jetonu; jeton ölçeği boyut sınıfından). `yaratik`: kayıt kimliği → ilk görünüm (savaşta kullanılan); `jeton` farklı harita jetonu (Gonca-i Bükrek: yalnız kumdan fırlamış baş), `gorunum` iki görünümlü kayıtta görünüm adı. `ikinci`: ikinci görünümler (yalnız Dungeondex; `kayit` bağlı kayıt; görünüm değişimi 2. görevde). `npc`: Kaşgarlı Mamut (stat yok, bağlanmaz). `giris`: boss giriş kartı görseli (kesilmez). `karaMalek`: yedi renk, aynı siluet (`maske: ortak` = kara-malek.jpg'nin maskesi, `uyum` maskenin dosyaya uyumu %); bağlanmaz (3. görev). `fuzyon`: 26 füzyon hayvanı (`hucre` 2×2 sayfadaki yer, `kutu` kolajdaki panel kutusu kaynak px; Ayı Köpek beyaz). `ayna`: kaynak sola bakıyordu, yatay aynalandı. Kontrol: harita/belgeler/yeni-canavar-kontrol/.",
+ "_not": "Görev KESIM-VE-EKLEME: yeni yaratıkların, Kara Malek'in ve füzyon hayvanlarının görselleri; node scripts/yeni-canavar-gorsel.mjs üretir (kaynak depo dışı assets-ham/boss/, assets-ham/fuzyon/), elle düzenlenmez. `dosya` public/ altındaki yol (Dungeondex vitrini ve savaş jetonu; jeton ölçeği boyut sınıfından). `yaratik`: kayıt kimliği → ilk görünüm (savaşta kullanılan); `jeton` farklı harita jetonu (Gonca-i Bükrek: yalnız kumdan fırlamış baş), `gorunum` iki görünümlü kayıtta görünüm adı. `ikinci`: ikinci görünümler (yalnız Dungeondex; `kayit` bağlı kayıt; görünüm değişimi 2. görevde). `npc`: Kaşgarlı Mamut (stat yok, bağlanmaz). `giris`: boss giriş kartı görseli (kesilmez). `karaMalek`: yedi renk, aynı siluet (`maske: ortak` = kara-malek.jpg'nin maskesi, `uyum` maskenin dosyaya uyumu %); bağlanmaz (3. görev). `fuzyon`: füzyon hayvanları (KESIM-VE-EKLEME 26 + FUZYON-50 20; `hucre` 2×2 sayfadaki yer, `kutu` kolajdaki panel kutusu kaynak px; `boya` kesimden önce komşu figüre değen köşelerin zemin rengine boyanması; Ayı Köpek beyaz). `ayna`: kaynak sola bakıyordu, yatay aynalandı. Kontrol: harita/belgeler/yeni-canavar-kontrol/.",
  "yaratik": {
   "scarecrow": {
    "dosya": "boss/scarecrow.webp",
@@ -1578,6 +1578,538 @@
    ],
    "icBosluk": 0,
    "atilanParca": 204,
+   "kenarSizinti": 0
+  },
+  "ant-zebra": {
+   "dosya": "boss/ant-zebra.webp",
+   "kaynak": "fuzyon-kolaj-4e.jpg",
+   "kutu": [
+    10,
+    50,
+    850,
+    760
+   ],
+   "ayna": true,
+   "boyut": [
+    512,
+    425
+   ],
+   "hamBoyut": [
+    840,
+    710
+   ],
+   "zemin": "#ff02fe",
+   "esik": [
+    28,
+    83
+   ],
+   "icBosluk": 9,
+   "atilanParca": 88,
+   "kenarSizinti": 0
+  },
+  "web-tiger": {
+   "dosya": "boss/web-tiger.webp",
+   "kaynak": "fuzyon-kolaj-4e.jpg",
+   "kutu": [
+    812,
+    100,
+    1715,
+    700
+   ],
+   "ayna": true,
+   "boyut": [
+    512,
+    326
+   ],
+   "hamBoyut": [
+    903,
+    600
+   ],
+   "zemin": "#ff02ff",
+   "esik": [
+    28,
+    83
+   ],
+   "icBosluk": 12,
+   "atilanParca": 41,
+   "kenarSizinti": 0
+  },
+  "platypus-croc": {
+   "dosya": "boss/platypus-croc.webp",
+   "kaynak": "fuzyon-kolaj-4e.jpg",
+   "kutu": [
+    1705,
+    90,
+    2565,
+    700
+   ],
+   "ayna": true,
+   "boyut": [
+    512,
+    364
+   ],
+   "hamBoyut": [
+    860,
+    610
+   ],
+   "zemin": "#ff02fe",
+   "esik": [
+    28,
+    83
+   ],
+   "icBosluk": 2,
+   "atilanParca": 16,
+   "kenarSizinti": 0
+  },
+  "whale-cow": {
+   "dosya": "boss/whale-cow.webp",
+   "kaynak": "fuzyon-kolaj-4e.jpg",
+   "kutu": [
+    220,
+    760,
+    1270,
+    1430
+   ],
+   "boyut": [
+    512,
+    322
+   ],
+   "hamBoyut": [
+    1050,
+    670
+   ],
+   "zemin": "#ff03fe",
+   "esik": [
+    28,
+    83
+   ],
+   "icBosluk": 1,
+   "atilanParca": 24,
+   "kenarSizinti": 0
+  },
+  "tentacle-cat": {
+   "dosya": "boss/tentacle-cat.webp",
+   "kaynak": "fuzyon-kolaj-4e.jpg",
+   "kutu": [
+    1365,
+    725,
+    2345,
+    1425
+   ],
+   "boyut": [
+    512,
+    366
+   ],
+   "hamBoyut": [
+    980,
+    700
+   ],
+   "zemin": "#ff03fe",
+   "esik": [
+    28,
+    83
+   ],
+   "icBosluk": 8,
+   "atilanParca": 38,
+   "kenarSizinti": 0
+  },
+  "flamingo-giraffe": {
+   "dosya": "boss/flamingo-giraffe.webp",
+   "kaynak": "fuzyon-kolaj-karisik-1.jpg",
+   "kutu": [
+    0,
+    20,
+    630,
+    820
+   ],
+   "boyut": [
+    390,
+    512
+   ],
+   "hamBoyut": [
+    630,
+    800
+   ],
+   "zemin": "#fe0bfd",
+   "esik": [
+    28,
+    83
+   ],
+   "icBosluk": 1,
+   "atilanParca": 23,
+   "kenarSizinti": 0
+  },
+  "angora-budgie": {
+   "dosya": "boss/angora-budgie.webp",
+   "kaynak": "fuzyon-kolaj-karisik-1.jpg",
+   "kutu": [
+    670,
+    10,
+    1210,
+    600
+   ],
+   "boyut": [
+    480,
+    512
+   ],
+   "hamBoyut": [
+    540,
+    590
+   ],
+   "zemin": "#fe0bfd",
+   "esik": [
+    28,
+    83
+   ],
+   "icBosluk": 4,
+   "atilanParca": 37,
+   "kenarSizinti": 0
+  },
+  "armor-ostrich": {
+   "dosya": "boss/armor-ostrich.webp",
+   "kaynak": "fuzyon-kolaj-karisik-1.jpg",
+   "kutu": [
+    1290,
+    0,
+    1900,
+    650
+   ],
+   "ayna": true,
+   "boyut": [
+    484,
+    512
+   ],
+   "hamBoyut": [
+    610,
+    650
+   ],
+   "zemin": "#fd0efb",
+   "esik": [
+    28,
+    83
+   ],
+   "icBosluk": 6,
+   "atilanParca": 15,
+   "kenarSizinti": 0
+  },
+  "parrot-moray": {
+   "dosya": "boss/parrot-moray.webp",
+   "kaynak": "fuzyon-kolaj-karisik-1.jpg",
+   "kutu": [
+    1940,
+    30,
+    2545,
+    775
+   ],
+   "ayna": true,
+   "boyut": [
+    418,
+    512
+   ],
+   "hamBoyut": [
+    605,
+    745
+   ],
+   "zemin": "#fe0afd",
+   "esik": [
+    28,
+    83
+   ],
+   "icBosluk": 2,
+   "atilanParca": 25,
+   "kenarSizinti": 0
+  },
+  "walrus-yak": {
+   "dosya": "boss/walrus-yak.webp",
+   "kaynak": "fuzyon-kolaj-karisik-1.jpg",
+   "kutu": [
+    1580,
+    630,
+    2275,
+    1185
+   ],
+   "ayna": true,
+   "boyut": [
+    512,
+    400
+   ],
+   "hamBoyut": [
+    695,
+    555
+   ],
+   "zemin": "#fe0dfc",
+   "esik": [
+    28,
+    83
+   ],
+   "icBosluk": 2,
+   "atilanParca": 17,
+   "kenarSizinti": 0
+  },
+  "toucan-tapir": {
+   "dosya": "boss/toucan-tapir.webp",
+   "kaynak": "fuzyon-kolaj-karisik-2.jpg",
+   "kutu": [
+    60,
+    40,
+    920,
+    670
+   ],
+   "boyut": [
+    512,
+    366
+   ],
+   "hamBoyut": [
+    860,
+    630
+   ],
+   "zemin": "#fd15fc",
+   "esik": [
+    28,
+    83
+   ],
+   "icBosluk": 1,
+   "atilanParca": 10,
+   "kenarSizinti": 0
+  },
+  "capy-snapper": {
+   "dosya": "boss/capy-snapper.webp",
+   "kaynak": "fuzyon-kolaj-karisik-2.jpg",
+   "kutu": [
+    990,
+    70,
+    1830,
+    680
+   ],
+   "ayna": true,
+   "boyut": [
+    512,
+    361
+   ],
+   "hamBoyut": [
+    840,
+    610
+   ],
+   "zemin": "#fd15fc",
+   "esik": [
+    28,
+    83
+   ],
+   "icBosluk": 1,
+   "atilanParca": 16,
+   "kenarSizinti": 0
+  },
+  "olm-moray": {
+   "dosya": "boss/olm-moray.webp",
+   "kaynak": "fuzyon-kolaj-karisik-2.jpg",
+   "kutu": [
+    1850,
+    120,
+    2545,
+    750
+   ],
+   "ayna": true,
+   "boyut": [
+    512,
+    459
+   ],
+   "hamBoyut": [
+    695,
+    630
+   ],
+   "zemin": "#fe16fd",
+   "esik": [
+    28,
+    83
+   ],
+   "icBosluk": 2,
+   "atilanParca": 13,
+   "kenarSizinti": 0
+  },
+  "cheetah-secretary": {
+   "dosya": "boss/cheetah-secretary.webp",
+   "kaynak": "fuzyon-kolaj-karisik-2.jpg",
+   "kutu": [
+    290,
+    680,
+    1340,
+    1305
+   ],
+   "boyut": [
+    512,
+    297
+   ],
+   "hamBoyut": [
+    1050,
+    625
+   ],
+   "zemin": "#fe16fd",
+   "esik": [
+    28,
+    83
+   ],
+   "icBosluk": 2,
+   "atilanParca": 28,
+   "kenarSizinti": 0
+  },
+  "mole-cuttle": {
+   "dosya": "boss/mole-cuttle.webp",
+   "kaynak": "fuzyon-kolaj-karisik-2.jpg",
+   "kutu": [
+    1390,
+    770,
+    2545,
+    1305
+   ],
+   "ayna": true,
+   "boyut": [
+    512,
+    223
+   ],
+   "hamBoyut": [
+    1155,
+    535
+   ],
+   "zemin": "#fd17fe",
+   "esik": [
+    28,
+    83
+   ],
+   "icBosluk": 8,
+   "atilanParca": 16,
+   "kenarSizinti": 0
+  },
+  "eagle-horse": {
+   "dosya": "boss/eagle-horse.webp",
+   "kaynak": "fuzyon-kartal-at.jpg",
+   "kutu": [
+    0,
+    0,
+    1021,
+    799
+   ],
+   "boyut": [
+    512,
+    461
+   ],
+   "hamBoyut": [
+    1021,
+    799
+   ],
+   "zemin": "#fd0ffb",
+   "esik": [
+    28,
+    83
+   ],
+   "icBosluk": 20,
+   "atilanParca": 9,
+   "kenarSizinti": 0
+  },
+  "kanga-chimp": {
+   "dosya": "boss/kanga-chimp.webp",
+   "kaynak": "fuzyon-kanguru-sempanze.jpg",
+   "kutu": [
+    0,
+    0,
+    1728,
+    2304
+   ],
+   "boyut": [
+    381,
+    512
+   ],
+   "hamBoyut": [
+    1728,
+    2304
+   ],
+   "zemin": "#fd14fd",
+   "esik": [
+    28,
+    83
+   ],
+   "icBosluk": 18,
+   "atilanParca": 20,
+   "kenarSizinti": 0
+  },
+  "wolf-sheep": {
+   "dosya": "boss/wolf-sheep.webp",
+   "kaynak": "fuzyon-koyun-kurt.jpg",
+   "kutu": [
+    0,
+    0,
+    1472,
+    1433
+   ],
+   "ayna": true,
+   "boyut": [
+    500,
+    512
+   ],
+   "hamBoyut": [
+    1472,
+    1433
+   ],
+   "zemin": "#fc0fff",
+   "esik": [
+    28,
+    83
+   ],
+   "icBosluk": 20,
+   "atilanParca": 16,
+   "kenarSizinti": 0
+  },
+  "komodo-salamander": {
+   "dosya": "boss/komodo-salamander.webp",
+   "kaynak": "fuzyon-komodo-semender-v2.jpg",
+   "kutu": [
+    0,
+    0,
+    2304,
+    1728
+   ],
+   "ayna": true,
+   "boyut": [
+    512,
+    286
+   ],
+   "hamBoyut": [
+    2304,
+    1728
+   ],
+   "zemin": "#fd0efd",
+   "esik": [
+    28,
+    83
+   ],
+   "icBosluk": 2,
+   "atilanParca": 3,
+   "kenarSizinti": 0
+  },
+  "giant-mosquito": {
+   "dosya": "boss/giant-mosquito.webp",
+   "kaynak": "dev-sivrisinek.jpg",
+   "kutu": [
+    0,
+    0,
+    2304,
+    1728
+   ],
+   "ayna": true,
+   "boyut": [
+    512,
+    386
+   ],
+   "hamBoyut": [
+    2304,
+    1728
+   ],
+   "zemin": "#fe0bff",
+   "esik": [
+    28,
+    83
+   ],
+   "icBosluk": 192,
+   "atilanParca": 198,
    "kenarSizinti": 0
   }
  }

@@ -8,21 +8,26 @@ import fs from 'node:fs';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { combatantFromMonster } from '../battle';
 import { polymorphForms } from '../battle/polymorph';
+import { a2Of } from '../battle/ridersA2';
+import { CURRENT_RULES } from '../battle/ruleVersion';
 import type { Combatant } from '../battle/types';
 import { maps, V2_FILES } from '../map/maps';
 import { setLang } from '../i18n';
 import { buildDex, loadDexExtras, type DexEntry } from '../dungeondex/catalog';
-import { crEtiketi, fuzyonUret, ilkOzellik, ortHiz, ortYukari, type FuzyonEbeveyn } from '../rules/fuzyon';
+import { crEtiketi, fuzyonUret, ilkOzellik, ortHiz, ortYukari, type FuzyonBoyut, type FuzyonEbeveyn, type FuzyonIstisna } from '../rules/fuzyon';
 import { envProblems, fitsMap, monsterEnv, type MonsterEnv } from './monsterEnv';
 import { fuzyonMonsters, getMonster, loadMonsters, monsters, selectableKatalogMonsters, type Monster } from './index';
 import fuzyonJson from '../../data/canavarlar-fuzyon.json';
 import srdJson from '../../data/srd/monsters.json';
 import ridersJson from '../../data/attack-riders.json';
+import a2Json from '../../data/canavar-ekleri-a2.json';
 
 type Fz = {
   canavarlar: Monster[]; kaynak: Record<string, [string, string]>; vekil: Record<string, Record<string, { tr: string; en: string }>>;
   yer: Record<string, { tema: string; ortam: string[] }>; ebeveyn: Record<string, Array<{ tr: string; en: string }>>;
   adlar: Record<string, { tr: string; en: string }>; cr: Record<string, { etiket: string; tahmin: string }>;
+  secenek: Record<string, { boyut?: FuzyonBoyut; ucmaYok?: string[]; yalnizStat?: string[]; istisna?: FuzyonIstisna }>;
+  anlati: Record<string, { tr: string; en: string }>;
 };
 const F = fuzyonJson as unknown as Fz;
 const SRD = (srdJson as unknown as { monsters: Record<string, { speed?: Record<string, number>; senses?: Record<string, number> }> }).monsters;
@@ -40,6 +45,27 @@ const TABLO: Record<string, [string, string, string]> = {
   silkbat: ['İp Yarasası', 'bat', 'spider'], 'horned-tyrant': ['Boynuzlu Tiran', 'tyrannosaurus-rex', 'triceratops'], lanternfin: ['Fener Yunusu', 'reef-shark', 'piranha'],
   'kiwi-camel': ['Deve Kuşu', 'camel', 'owl'], bearhound: ['Ayı Köpek', 'polar-bear', 'mastiff'], 'trunk-penguin': ['Hortumlu Penguen', 'elephant', 'crab'],
   'hornback-ape': ['Gergedan Maymun', 'giant-ape', 'rhinoceros'], 'dusk-panther': ['Yarasa Panter', 'panther', 'giant-bat'],
+  // Görev FUZYON-50: 20 yeni füzyon (SRD'de olmayan hayvanın yerinde vekil kaydı; DECISIONS.md FUZYON-50).
+  'ant-zebra': ['Karınca Zebra', 'giant-wasp', 'pony'],
+  'web-tiger': ['Örümcek Kaplan', 'giant-spider', 'lion'],
+  'platypus-croc': ['Zırhlı Ornitorenk', 'constrictor-snake', 'venomous-snake'],
+  'whale-cow': ['İnek Balina', 'draft-horse', 'killer-whale'],
+  'tentacle-cat': ['Ahtapot Kedi', 'cat', 'giant-octopus'],
+  'flamingo-giraffe': ['Flamingo Zürafa', 'pteranodon', 'giant-elk'],
+  'angora-budgie': ['Angora Muhabbet', 'rat', 'hawk'],
+  'armor-ostrich': ['Zırhlı Deve Kuşu', 'giant-centipede', 'axe-beak'],
+  'parrot-moray': ['Papağan Müren', 'hunter-shark', 'seahorse'],
+  'walrus-yak': ['Mors Yak', 'plesiosaurus', 'mule'],
+  'toucan-tapir': ['Tukan Tapir', 'giant-owl', 'pegasus'],
+  'capy-snapper': ['Kapibara Kaplumbağa', 'giant-weasel', 'giant-crab'],
+  'olm-moray': ['Olm Müren', 'frog', 'giant-venomous-snake'],
+  'cheetah-secretary': ['Çita Kâtip', 'giant-hyena', 'giant-vulture'],
+  'mole-cuttle': ['Köstebek Mürekkep', 'weasel', 'giant-constrictor-snake'],
+  'eagle-horse': ['Kartal At', 'giant-eagle', 'warhorse'],
+  'kanga-chimp': ['Kanguru Şempanze', 'hippogriff', 'blink-dog'],
+  'wolf-sheep': ['Koyun Kurt', 'worg', 'deer'],
+  'komodo-salamander': ['Komodo Semender', 'giant-lizard', 'flying-snake'],
+  'giant-mosquito': ['Dev Sivrisinek', 'stirge', 'ankylosaurus'],
 };
 
 // ------------------------------------------------------------------ kural (yapay ebeveynler)
@@ -107,19 +133,19 @@ beforeAll(async () => {
   dex = buildDex({ ...(await loadDexExtras()), mapNames: {} }).canavar;
 });
 
-const gercek = (id: string, vekil?: { tr: string; en: string }, ucmaYok = false): FuzyonEbeveyn => {
+const gercek = (id: string, vekil?: { tr: string; en: string }, ucmaYok = false, yalnizStat = false): FuzyonEbeveyn => {
   const m = monsters.find((x) => x.id === id) as Monster;
   const s = SRD[id];
   return {
     m, hiz: { walk: s?.speed?.walk ?? m.speed, ...Object.fromEntries(['swim', 'fly', 'climb', 'burrow'].filter((k) => s?.speed?.[k]).map((k) => [k, s!.speed![k]])) },
     duyu: { ...(m.darkvision ? { darkvision: m.darkvision } : {}), ...Object.fromEntries(['blindsight', 'tremorsense', 'truesight'].filter((k) => s?.senses?.[k]).map((k) => [k, s!.senses![k]])) },
     ekler: Object.fromEntries(m.attacks.filter((a) => RIDERS[`${id}:${a.name}`]).map((a) => [a.name, RIDERS[`${id}:${a.name}`]])),
-    ad: vekil?.en ?? m.name, ...(ucmaYok ? { ucmaYok } : {}),
+    ad: vekil?.en ?? m.name, ...(ucmaYok ? { ucmaYok } : {}), ...(yalnizStat ? { yalnizStat } : {}),
   };
 };
 
 describe('KESIM-VE-EKLEME B: füzyon kayıtları', () => {
-  it('26 kayıt, görev tablosundaki kimlik, ad ve ebeveynler; SRD listesi 330 kalır, hiçbir SRD hayvanı düşmez', () => {
+  it('46 kayıt (26 + FUZYON-50 20), görev tablosundaki kimlik, ad ve ebeveynler; SRD listesi 330 kalır, hiçbir SRD hayvanı düşmez', () => {
     expect(F.canavarlar.map((m) => m.id).sort()).toEqual(Object.keys(TABLO).sort());
     expect(fuzyonMonsters().map((m) => m.id)).toEqual(F.canavarlar.map((m) => m.id));
     expect(monsters).toHaveLength(330);
@@ -134,14 +160,18 @@ describe('KESIM-VE-EKLEME B: füzyon kayıtları', () => {
       const vek = F.vekil[m.id] ?? {};
       expect(F.ebeveyn[m.id], m.id).toEqual([a, b].map((id) => vek[id] ?? { tr: getMonster(id).name, en: getMonster(id).name }));
     }
-    expect(Object.keys(F.vekil).sort()).toEqual(['bearhound', 'kiwi-camel', 'lanternfin', 'trunk-penguin']);
+    // KESIM-VE-EKLEME'nin dört vekilli kaydı + FUZYON-50'nin vekilli 19 kaydı (Ahtapot Kedi'nin iki ebeveyni de SRD'de).
+    expect(Object.keys(F.vekil).sort()).toEqual(['bearhound', 'kiwi-camel', 'lanternfin', 'trunk-penguin',
+      ...Object.keys(TABLO).filter((id) => F.adlar[id] && F.canavarlar.findIndex((m) => m.id === id) >= 26 && id !== 'tentacle-cat')].sort());
   });
 
   it('üretilen kayıtlar kurala uyar (gerçek ebeveynlerle yeniden üretim aynı sayıları verir)', () => {
     for (const m of F.canavarlar) {
       const [a, b] = F.kaynak[m.id]!;
       const vek = F.vekil[m.id] ?? {};
-      const s = fuzyonUret({ id: m.id, name: m.name, avatar: m.avatar }, gercek(a, vek[a]), gercek(b, vek[b], m.id === 'kiwi-camel'));
+      const sc = F.secenek[m.id] ?? {};
+      const g = (id: string) => gercek(id, vek[id], !!sc.ucmaYok?.includes(id), !!sc.yalnizStat?.includes(id));
+      const s = fuzyonUret({ id: m.id, name: m.name, avatar: m.avatar, ...(sc.boyut ? { boyut: sc.boyut } : {}), ...(sc.istisna ? { istisna: sc.istisna } : {}) }, g(a), g(b));
       const ozet = (x: Monster) => ({ size: x.size, ac: x.ac, hp: x.hp, speed: x.speed, fly: x.fly, swim: x.swim, abilities: x.abilities, darkvision: x.darkvision,
         cr: x.cr, multiattack: x.multiattack, traits: x.traits, unsupported: x.unsupported,
         attacks: x.attacks.map((t) => [t.name, t.bonus, t.damageDice, t.damageType, t.reachFt, t.repeat]) });
@@ -199,5 +229,78 @@ describe('KESIM-VE-EKLEME B: füzyon kayıtları', () => {
     }
     expect(dex.find((x) => x.id === 'kiwi-camel')!.facts.find(([k]) => k === 'Ebeveynler')?.[1]).toBe('Camel + Kivi');
     expect(dex.find((x) => x.id === 'tuskwolf')!.alt).toBe('Azılı Kurt');
+  });
+});
+
+// ------------------------------------------------------------------ Görev FUZYON-50
+describe('FUZYON-50: 20 yeni füzyon', () => {
+  const yeni = Object.keys(TABLO).slice(26);
+  const tum = [...F.canavarlar.map((m) => m.id)];
+
+  it('Füzyon sekmesi 50 (46 + FUZYON-EK-4), Wild Shape havuzu yine altı', () => {
+    expect(yeni).toHaveLength(20);
+    expect(tum).toHaveLength(46);
+    const forms = polymorphForms({ level: 30 } as Combatant, 123).map((m) => m.id);
+    expect(yeni.filter((id) => forms.includes(id))).toEqual([]);
+  });
+
+  it('her SRD ebeveyni en çok bir füzyonda (eski iki çifte kullanım hariç: Owl, Reef Shark)', () => {
+    const say = new Map<string, string[]>();
+    for (const id of tum) for (const e of F.kaynak[id]!) say.set(e, [...(say.get(e) ?? []), id]);
+    // FUZYON-EK-4'ün SRD ebeveynleri (data/canavarlar-yeni.json `ebeveyn`).
+    for (const e of ['tiger', 'riding-horse', 'giant-toad']) say.set(e, [...(say.get(e) ?? []), 'fuzyon-ek-4']);
+    const cift = [...say].filter(([, v]) => v.length > 1).map(([k]) => k).sort();
+    expect(cift).toEqual(['owl', 'reef-shark']);
+    for (const id of yeni) for (const e of F.kaynak[id]!) expect(say.get(e), `${id}: ${e}`).toEqual([id]);
+  });
+
+  it('boyut iki ebeveynin ortalaması; Dev Sivrisinek Huge, uçar, Stirge kalıbıyla yapışır', () => {
+    for (const id of yeni) expect(F.secenek[id]?.boyut, id).toBe(id === 'giant-mosquito' ? 'H' : 'ortalama');
+    // İstisnalar yalnız bu dört kayıtta (DECISIONS.md FUZYON-50); Flamingo Zürafa vekilde uçmasız.
+    expect(yeni.filter((id) => F.secenek[id]?.istisna).sort()).toEqual(['cheetah-secretary', 'giant-mosquito', 'kanga-chimp', 'wolf-sheep']);
+    const s = getMonster('giant-mosquito');
+    expect([s.size, s.fly]).toEqual(['H', 40]);
+    expect(s.attacks.map((a) => a.name)).toEqual(['Proboscis']);
+    // FUZYON-50 ek (kullanıcı kararı): ortalama kuralının bilinçli istisnası (ortalama: CR 2, HP 37, +4, 1d6+2).
+    expect([s.cr, s.hp, s.ac, s.attacks[0]!.bonus, s.attacks[0]!.damageDice]).toEqual(['3', 59, 14, 6, '1d8+2']);
+    const a2 = (a2Json as unknown as { ekler: Record<string, { yapisma?: unknown }> }).ekler;
+    expect(a2['giant-mosquito:Proboscis']?.yapisma).toEqual(a2['stirge:Proboscis']?.yapisma);
+    // Motor aynı kalıbı füzyonun kimliğiyle okur (KARAR104 yapışma; yeni mekanik yok).
+    expect((a2Of({ kuralSurumu: CURRENT_RULES }, 'giant-mosquito', 'Proboscis') as { yapisma?: unknown } | undefined)?.yapisma).toBeTruthy();
+  });
+
+  it('Kanguru Şempanze güçlendirildi: Medium, yumruk + tekme (ortalama istisnası)', () => {
+    const k = getMonster('kanga-chimp');
+    expect([k.size, k.cr, k.hp, k.ac, k.multiattack]).toEqual(['M', '1', 38, 13, true]);
+    expect(k.attacks.map((a) => [a.name, a.damageDice, a.damageType])).toEqual([['Kick', '1d8+2', 'bludgeoning'], ['Fist', '1d4+2', 'bludgeoning']]);
+  });
+
+  it('boyut düzeltmeleri yalnız boyut etiketi: Koyun Kurt ve Çita Kâtip Medium, statlar ortalama', () => {
+    for (const id of ['wolf-sheep', 'cheetah-secretary']) {
+      expect(getMonster(id).size, id).toBe('M');
+      expect(F.secenek[id]!.istisna, id).toEqual({ size: 'M' });
+    }
+    // İstisnası yalnız boyut olanlarda ortalama boyut farklı (L): yalnız etiket değişti, HP/AC/CR ortalamadan (önceki test yeniden üretir).
+    expect([getMonster('wolf-sheep').hp, getMonster('cheetah-secretary').hp]).toEqual([15, 35]);
+  });
+
+  it('Kartal At ve Flamingo Zürafa uçmaz (çizimde kanat yok); Komodo Semender ateşsiz; Ahtapot Kedi dokunaçla yakalar', () => {
+    expect(getMonster('eagle-horse').fly).toBeUndefined();
+    expect(getMonster('flamingo-giraffe').fly).toBeUndefined();
+    expect(getMonster('flamingo-giraffe').traits).not.toMatch(/Flyby/);
+    const k = getMonster('komodo-salamander');
+    const metin = JSON.stringify(k).toLowerCase();
+    expect(metin).not.toMatch(/fire|ateş|ember|kor/);
+    expect(k.attacks.some((a) => a.damageType === 'fire')).toBe(false);
+    expect(getMonster('tentacle-cat').attacks.map((a) => a.name)).toContain('Tentacles');
+  });
+
+  it('TR/EN ad, anlatı (Kara Malek notuyla) ve görsel', () => {
+    for (const id of yeni) {
+      expect(F.adlar[id]!.en, id).toBeTruthy();
+      expect(F.anlati[id]!.tr, id).toMatch(/Kara Malek'in deneylerinden\.$/);
+      expect(F.anlati[id]!.en, id).toMatch(/Kara Malek's experiments\.$/);
+      expect(pub(`boss/${id}.webp`), id).toBe(true);
+    }
   });
 });
