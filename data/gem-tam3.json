@@ -122,7 +122,7 @@
  "s158": {
   "_aciklama": "Görev GEM-KILIT-158 (kural sürümü 158+): `ayar`, `s138`, `s140` ve `s142` üstüne yazılan alanlar (`gemAyarAt`; 157 ve altı aynen). GOVDE-158 (çok altıgen gövde, iki yapay zekâ düzeltmesi) sonrası tek ayar turu (kullanıcı çerçevesi 2026-12-19: gevşek aralık, yalnız Normal, tek tur): aday 50 tohum, iki parti; aralığa giren ya da aralığa yaklaşan aday tutuldu, uzaklaşan (Sigmanair, Sigmanite, Sigmazar, Alphanite) eski değerde kaldı. Ölçümler `harita/belgeler/DENGE.md` GEM-KILIT-158. GEM-SIRA-DUZELT (2026-12-20; kullanıcı: katı hedef, takas yok, tek tur, iki aday, 100 tohum, kural sürümü 159): alphyr %38 → %55 (B), deltadrake %24 → %33 (A), omegadrake %9 → %41 (B), deltawyrm %42 → %19 (A), gammawyrm %6 → %19 (A, Dağ Kayalık); ölçümler DENGE.md GEM-SIRA-DUZELT. Her kol ±%25 içinde, can sırası korunur (test `src/battle/dengeSifir.test.ts`).",
   "deltlet": {"can": 0.8, "hasar": 0.85, "isabet": -1, "dc": -1, "ac": -2},
-  "omeglet": {"can": 0.75, "hasar": 0.75, "isabet": -3, "dc": -3, "ac": -3},
+  "omeglet": {"can": 0.75, "hasar": 0.75, "isabet": -3, "dc": -3, "ac": -4},
   "gammyr": {"can": 0.9, "hasar": 1.2, "isabet": 3, "dc": 3, "ac": 2},
   "omegadrake": {"can": 0.9, "hasar": 0.9, "isabet": 0, "dc": -1},
   "omegawyrm": {"can": 1.25, "hasar": 1.25, "isabet": 3, "dc": 3, "ac": 2},
@@ -131,7 +131,7 @@
   "alphyr": {"can": 1.1, "hasar": 0.95, "isabet": 1, "dc": 2, "ac": 2},
   "deltadrake": {"can": 0.85, "hasar": 0.85},
   "deltawyrm": {"can": 0.85, "hasar": 0.8, "isabet": -3, "dc": -3, "ac": -1},
-  "alphlet": {"hasar": 1.25, "isabet": 2},
+  "alphlet": {"hasar": 1.25, "isabet": 3},
   "gamlet": {"can": 0.92},
   "deltyr": {"hasar": 0.9},
   "omegyr": {"hasar": 1.1},
