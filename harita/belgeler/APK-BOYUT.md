@@ -9,10 +9,12 @@ Birim: MB = MiB (1 048 576 bayt); Play sınırının 10⁶ bayt mı 2²⁰ bayt 
 | Durum | `dist-apk/` | zip -9 (AAB indirmesine yakın) | 200 MB sınırı |
 |---|---:|---:|---|
 | #162 sonrası (sıkıştırmasız) | 225,3 | ≈217 | ≈17–24 MB fazla |
-| Bu PR, `acik` kurallar (eşya, efekt, sprite, zar; webm yedeği) | 213,3 | 206,2 MiB (216,2 MB) | hâlâ fazla |
-| + jetonlar (`characters`, `monsters`, `boss`; **onay bekliyor**) | 185,1 | 180,0 MiB (188,7 MB) | ≈20 MiB altında |
+| Önce açılan kurallar (eşya, efekt, sprite, zar; webm yedeği) | 213,3 | 206,2 MiB (216,2 MB) | hâlâ fazla |
+| **Bu PR:** + jetonlar (`characters` 256 px, `monsters`, `boss` q85; onaylandı) | **185,7** | **180,6 MiB (189,4 MB)** | ≈19 MiB altında |
 
-Jeton kuralları onaylanmadan sınırın altına inilmez. Onay = `data/apk-sikistirma.json`'da üç kuralın `durum`'u `acik`.
+Jeton sıkıştırması kullanıcı onayıyla açıldı (2026-12-21). `characters/kucuk/` (96 px rozet kopyaları) ayrı ölçüldü: q85'te
+yalnız −0,6 MB (2896 dosyanın 111'i küçülüyor; 28,2 MB'lık jeton kazancının %2'si); kullanıcının 3 MB eşiğinin altında olduğu
+için kuralı `kapali`, dosyalar `public/` ile bayt bayt aynı kalır (q90 ve ayrı örnek sayfası gerekmedi).
 
 ## 1. Envanter (APK kipi, sıkıştırma öncesi)
 
@@ -85,7 +87,7 @@ En büyük 30 dosya:
 
 Tek dosyalar küçük: boyut binlerce jetondan ve ikondan geliyor.
 
-## 2. Seçenek A: aynı piksel boyutunda yeniden sıkıştırma (uygulandı, jetonlar onay bekliyor)
+## 2. Seçenek A: aynı piksel boyutunda yeniden sıkıştırma (uygulandı)
 
 `scripts/apk-sikistir.mjs`, build:apk'ın son adımı: kurala uyan webp'yi sharp ile yeniden kodlar, yeni dosya eskinin %97'sinden
 küçükse yazar; animasyonlu webp'ye dokunmaz; kayıpsız (VP8L) kaynak kurala göre korunur ya da dönüştürülür. Sonuç önbellekte
@@ -94,9 +96,10 @@ küçükse yazar; animasyonlu webp'ye dokunmaz; kayıpsız (VP8L) kaynak kurala 
 
 | Kural | Durum | Ayar | Önce → sonra (MB) | Kazanç | SSIM ort. / en düşük | PSNR medyan / %5 | Alfa |
 |---|---|---|---:|---:|---|---|---|
-| `characters` | onay bekliyor | q85, kayıpsız → kayıplı | 78,7 → 55,2 | −23,5 | 0,9985 / 0,9942 | 41,0 / 35,4 | kayıpsız |
-| `monsters` | onay bekliyor | q85 | 8,8 → 6,2 | −2,6 | 0,9977 / 0,9916 | 42,1 / 38,8 | kayıpsız |
-| `boss` | onay bekliyor | q85 | 12,6 → 10,5 | −2,0 | 0,9962 / 0,9911 | 39,8 / 37,2 | kayıpsız |
+| `characters` (256 px) | açık | q85, kayıpsız → kayıplı | 66,0 → 43,1 | −22,9 | 0,9985 / 0,9942 | 41,0 / 35,4 | kayıpsız |
+| `characters/kucuk` | kapalı | (q85'te 12,7 → 12,1, −0,6) | 12,7 | 0 | | | |
+| `monsters` | açık | q85 | 8,8 → 6,2 | −2,6 | 0,9977 / 0,9916 | 42,1 / 38,8 | kayıpsız |
+| `boss` | açık | q85 | 12,6 → 10,5 | −2,0 | 0,9962 / 0,9911 | 39,8 / 37,2 | kayıpsız |
 | `esya` | açık | q82, alfa q80 | 27,5 → 21,5 | −6,0 | 0,9956 / 0,9864 | 39,4 / 36,1 | %5 dilim 57,8 dB |
 | `efekt` | açık | q85, kayıpsız korunur | 7,7 → 7,6 | −0,2 | 0,9994 / 0,9939 | 99 / 39,9 | kayıpsız |
 | `sprites` | açık | q85, kayıpsız korunur | 7,6 → 7,5 | −0,1 | 0,9997 / 0,9934 | 99 / 43,9 | kayıpsız |
@@ -161,12 +164,12 @@ Play Console yardımı paket başına 1,5 GB ve temel + install-time toplam 4 GB
 | Seçenek | Kazanç (zip) | Risk | İş yükü |
 |---|---:|---|---|
 | A, açık kurallar (bu PR) | ≈7,5 MiB | düşük: SSIM ≥ 0,986, örneklerde gözle fark yok | bitti |
-| A, jetonlar (onay) | ≈26 MiB | düşük: SSIM ≥ 0,991, alfa kayıpsız; kayıpsız 462 jeton kayıplı olur | bir satır (`durum`) |
+| A, jetonlar (onaylandı, bu PR) | ≈25,6 MiB | düşük: SSIM ≥ 0,991, alfa kayıpsız; kayıpsız 462 jeton kayıplı olur; 96 px rozetler dokunulmadı | bitti |
 | A, haritalar q75 | ≈4 MiB | orta: haritalar zaten kayıplı, ikinci kayıp; SSIM %5 dilim 0,981 | bir kural |
 | B, Play Asset Delivery | sınırı kaldırır (temel ≈45 MB) | orta: kabuk yokken plan; WebView'ın pack varlıklarını görmesi cihazda doğrulanmalı; her `cap sync` sonrası taşıma | kabukla birlikte 1–2 gün |
 | C, webm yedekleri (bu PR) | ≈3,5 MiB | düşük | bitti |
 | C, v1 haritalar | ≈11 MiB | orta–yüksek: eski kayıt ve karma (web host) odada harita görseli boş | kayıt/oda denetimi gerekir |
 
-**Öneri:** A'yı jetonlarla tamamla (`characters`, `monsters`, `boss` → `acik`): zip 180 MiB, sınırın ≈20 MiB altı, ek
-mühendislik yok. B planı içerik büyüyünce (her yeni jeton seti ≈1–3 MB; ≈20 MiB pay) kabukla birlikte uygulanır; build:apk'ın
+**Öneri (uygulandı):** A jetonlarla tamamlandı (`characters` 256 px, `monsters`, `boss` → `acik`; `characters/kucuk` kapalı):
+zip 180,6 MiB, sınırın ≈19 MiB altı, ek mühendislik yok. B planı içerik büyüyünce (her yeni jeton seti ≈1–3 MB; ≈20 MiB pay) kabukla birlikte uygulanır; build:apk'ın
 raporu sınırı izler. C'nin v1 harita kalemi bekletilir.

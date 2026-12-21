@@ -28,6 +28,16 @@ describe('APK sıkıştırma kuralları', () => {
     expect(ayar.kurallar.find((k) => k.yol === 'maps')?.durum).toBe('kapali');
   });
 
+  it('küçük rozet jetonları kapalı ve kuralı characters kuralından önce (ilk eşleşen kural uygulanır)', () => {
+    const yollar = ayar.kurallar.map((k) => k.yol);
+    expect(ayar.kurallar.find((k) => k.yol === 'characters/kucuk')?.durum).toBe('kapali');
+    expect(yollar.indexOf('characters/kucuk')).toBeLessThan(yollar.indexOf('characters'));
+    for (const k of ayar.kurallar) {
+      const once = yollar.slice(0, yollar.indexOf(k.yol));
+      for (const o of once) expect(k.yol.startsWith(o + '/'), `${k.yol} ← ${o}`).toBe(false);
+    }
+  });
+
   it('silinen her webm\'in mp4 karşılığı var ve uygulamada <source> sırası mp4 önce', () => {
     for (const s of ayar.sil) {
       expect(s.uzanti).toBe('.webm');
