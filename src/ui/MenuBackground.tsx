@@ -3,7 +3,8 @@
  * `public/acilis/` altındaki video ve poster (`npm run acilis`; çapraz geçişli kesintisiz döngü).
  * Geniş/yatay ekranda `acilis-pc-*`, dikey ekranda `acilis-mobil-*`; açık temada `*-light`, koyuda `*-dark`.
  * Video önce MP4 (H.264), oynatılamazsa WebM (VP9; H.264'süz Chromium/Linux). Hareketi azalt açıksa veya efektler kapatıldıysa yalnızca poster.
- * Haritalı savaş ekranında kullanılmaz.
+ * Haritalı savaş ekranında kullanılmaz. Sayfa gizliyken (`visibilitychange`) video durur, yeniden görününce kaldığı
+ * yerden sürer (başa sarılmaz).
  *
  * Tema geçişinde boşluk olmasın diye iki temanın katmanı da çizilir: posterler hemen (index.html'de
  * önyüklenir), görünmeyen temanın videosu ise görünen video oynamaya başladıktan sonra arka planda yüklenir.
@@ -24,6 +25,25 @@ export function menuBackgroundSources(opts: { portrait: boolean; dark: boolean; 
   return { video: opts.motion ? { webm: `${name}.webm`, mp4: `${name}.mp4` } : null, poster: `${name}.webp` };
 }
 
+/**
+ * Videoya ne yapılacak: etkin tema ve sayfa görünürken oynat; etkin ama sayfa gizliyken kaldığı yerde duraklat;
+ * etkin olmayan temada duraklat ve başa sar (yeniden açılınca poster ile aynı kareden başlar).
+ */
+export function menuVideoAction(active: boolean, visible: boolean): 'play' | 'pause' | 'reset' {
+  return !active ? 'reset' : visible ? 'play' : 'pause';
+}
+
+/** Sayfa görünür mü (`document.visibilityState`); `visibilitychange` ile izlenir. */
+function usePageVisible(): boolean {
+  const [on, setOn] = useState(() => typeof document === 'undefined' || document.visibilityState !== 'hidden');
+  useEffect(() => {
+    const update = () => setOn(document.visibilityState !== 'hidden');
+    document.addEventListener('visibilitychange', update);
+    return () => document.removeEventListener('visibilitychange', update);
+  }, []);
+  return on;
+}
+
 /** Bir medya sorgusunu izler. */
 function useMedia(query: string): boolean {
   const [on, setOn] = useState(() => window.matchMedia?.(query).matches ?? false);
@@ -39,8 +59,8 @@ function useMedia(query: string): boolean {
 }
 
 /** Bir temanın katmanı: poster ve (varsa) video. Görünmüyorken video duraklatılır. */
-function Layer(props: { theme: Theme; portrait: boolean; motion: boolean; active: boolean; loadVideo: boolean; onPlaying: () => void }) {
-  const { active, loadVideo } = props;
+function Layer(props: { theme: Theme; portrait: boolean; motion: boolean; active: boolean; visible: boolean; loadVideo: boolean; onPlaying: () => void }) {
+  const { active, visible, loadVideo } = props;
   const src = menuBackgroundSources({ portrait: props.portrait, dark: props.theme === 'dark', motion: props.motion });
   const ref = useRef<HTMLVideoElement>(null);
   const [videoFailed, setVideoFailed] = useState(false);
@@ -52,14 +72,17 @@ function Layer(props: { theme: Theme; portrait: boolean; motion: boolean; active
   useEffect(() => {
     const v = ref.current;
     if (!v) return;
-    if (active) {
+    const action = menuVideoAction(active, visible);
+    if (action === 'play') {
       v.play()?.catch(() => { /* Otomatik oynatma engellenirse poster kalır. */ });
+    } else if (action === 'pause') {
+      v.pause(); // Sayfa gizli: kaldığı yerde durur, görününce oradan sürer (oynuyor sınıfı kalır, poster öne çıkmaz).
     } else {
       v.pause();
       v.currentTime = 0; // Yeniden açılınca poster (ilk kare) ile aynı yerden başlar.
       setPlaying(false);
     }
-  }, [active, videoKey, loadVideo]);
+  }, [active, visible, videoKey, loadVideo]);
   const showVideo = src.video !== null && !videoFailed && (active || loadVideo);
   return (
     <div className={`menu-bg-layer${active ? ' on' : ''}`}>
@@ -67,7 +90,7 @@ function Layer(props: { theme: Theme; portrait: boolean; motion: boolean; active
         <img src={`${BASE}${src.poster}`} alt="" decoding="async" {...{ fetchpriority: active ? 'high' : 'low' }} onError={() => setPosterFailed(true)} />
       )}
       {showVideo && src.video && (
-        <video key={videoKey} ref={ref} className={playing ? 'playing' : undefined} muted loop playsInline autoPlay={active}
+        <video key={videoKey} ref={ref} className={playing ? 'playing' : undefined} muted loop playsInline autoPlay={active && visible}
           preload="auto" onPlaying={() => { setPlaying(true); props.onPlaying(); }} onError={(e) => { if (e.target === e.currentTarget) setVideoFailed(true); }}>
           {/* React, <source> hatasını <video onError>'a da iletir; video ancak son kaynak da açılamazsa düşer. */}
           <source src={`${BASE}${src.video.mp4}`} type="video/mp4" />
@@ -84,6 +107,7 @@ export function MenuBackground() {
   const reduce = useMedia('(prefers-reduced-motion: reduce)');
   const [effectsOn] = useEffectsSetting();
   const motion = !reduce && effectsOn;
+  const visible = usePageVisible();
   // Görünen video oynayınca (ya da en geç 4 sn sonra) öteki temanın videosu da yüklenir; veri tasarrufu
   // açıksa yüklenmez (geçişte o temanın posteri görünür, video sonra gelir).
   const saveData = (navigator as { connection?: { saveData?: boolean } }).connection?.saveData === true;
@@ -97,7 +121,7 @@ export function MenuBackground() {
   return (
     <div className={`menu-bg ${theme}`} aria-hidden="true">
       {themes.map((th) => (
-        <Layer key={th} theme={th} portrait={portrait} motion={motion} active={th === theme}
+        <Layer key={th} theme={th} portrait={portrait} motion={motion} active={th === theme} visible={visible}
           loadVideo={warm} onPlaying={() => setWarm(true)} />
       ))}
       <div className="menu-bg-shade" />

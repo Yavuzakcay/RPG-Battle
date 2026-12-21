@@ -1,5 +1,6 @@
 /** Kuyruk 14 Y1: deneysel özellik bayrakları (yerel; varsayılan kapalı). Ana parçada: yalnızca okuma/yazma. */
 import { roomOverlay } from '../oda/active';
+import { SERUVEN_AVAILABLE } from './apk';
 
 const KEY = 'rpg-battle-deneysel';
 
@@ -18,8 +19,11 @@ function read(): Record<string, boolean> {
   return o ? { ...stored(), ...o.deneysel } : stored();
 }
 
-/** Yolculuk (deneme) açık mı. Varsayılan kapalı: ana menüde giriş görünmez, mevcut davranış aynı. */
-export const journeyEnabled = (): boolean => read().yolculuk === true;
+/**
+ * Yolculuk (deneme) açık mı. Varsayılan kapalı: ana menüde giriş görünmez, mevcut davranış aynı.
+ * APK-SERUVEN-GIZLE: APK yapısında hep kapalı (Serüven seferi zinciri; anahtar Ayarlar'da da yok).
+ */
+export const journeyEnabled = (): boolean => SERUVEN_AVAILABLE && read().yolculuk === true;
 
 export function setJourneyEnabled(on: boolean): void {
   try { localStorage.setItem(KEY, JSON.stringify({ ...stored(), yolculuk: on })); } catch { /* depolama yok */ }
@@ -28,8 +32,9 @@ export function setJourneyEnabled(on: boolean): void {
 /**
  * ANA-MENU-SADELESTIR: Serüven ana menüde (varsayılan kapalı; Ayarlar ▸ Gelişmiş ▸ Geliştirici). Yalnız menü kartını
  * gösterir; Serüven ekranı, kayıtları, `#dunya` ve düğüm araçları bayraktan bağımsız çalışır (ileride ayrı oyun).
+ * APK-SERUVEN-GIZLE: APK yapısında hep kapalı (kayıttaki `seruvenMenu: true` da okunmaz).
  */
-export const seruvenMenuEnabled = (): boolean => stored().seruvenMenu === true;
+export const seruvenMenuEnabled = (): boolean => SERUVEN_AVAILABLE && stored().seruvenMenu === true;
 export function setSeruvenMenuEnabled(on: boolean): void {
   try { localStorage.setItem(KEY, JSON.stringify({ ...stored(), seruvenMenu: on })); } catch { /* depolama yok */ }
 }

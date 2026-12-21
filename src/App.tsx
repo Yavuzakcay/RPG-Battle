@@ -6,6 +6,7 @@ import { loadCharacters, newId, saveCharacters } from './app/storage';
 import { clearSavedBattle, savedBattleCheck } from './app/saveKey';
 import type { SaveProblem } from './screens/Screens';
 import { journeyEnabled } from './app/features';
+import { DEV_PAGES_AVAILABLE, SERUVEN_AVAILABLE } from './app/apk';
 import type { BattleState } from './battle/types';
 import { applyBattleResult } from './app/partyStatus';
 import { newCharacter, type SavedCharacter } from './rules/builder';
@@ -54,14 +55,17 @@ const NotesScreen = lazy(() => import('./screens/NotesScreen').then((m) => ({ de
 const SheetOverlay = lazy(() => import('./screens/sheet/SheetOverlay'));
 const SettingsScreen = lazy(() => import('./screens/SettingsScreen').then((m) => ({ default: m.SettingsScreen })));
 // Kuyruk 14 Y1: yolculuk (deneme; bayrak arkasında) ayrı parça.
-const JourneyScreen = lazy(() => import('./screens/JourneyScreen').then((m) => ({ default: m.JourneyScreen })));
+// APK-SERUVEN-GIZLE: Serüven, Yolculuk, Dünya haritası ve galeri parçaları APK yapısında hiç içe aktarılmaz (bayrak derlemede
+// sabit; kapalı dal pakete girmez). Kapalıyken ekran zaten açılamaz, yükleyici asla tamamlanmaz.
+const kapali = () => new Promise<never>(() => { /* APK yapısında yok */ });
+const JourneyScreen = lazy(() => (SERUVEN_AVAILABLE ? import('./screens/JourneyScreen').then((m) => ({ default: m.JourneyScreen })) : kapali()));
 // Kuyruk 31: Serüven (kıta sayfaları) ayrı parça.
-const SeruvenScreen = lazy(() => import('./screens/SeruvenScreen').then((m) => ({ default: m.SeruvenScreen })));
+const SeruvenScreen = lazy(() => (SERUVEN_AVAILABLE ? import('./screens/SeruvenScreen').then((m) => ({ default: m.SeruvenScreen })) : kapali()));
 // K46: Harita Keşfi (`#dunya`): dünya haritası sissiz, Game Master ve geliştirme için (ayrı tembel parça).
 const Dungeondex = lazy(() => import('./screens/Dungeondex').then((m) => ({ default: m.Dungeondex })));
-const WorldMapViewer = lazy(() => import('./ui/world/WorldMapViewer'));
+const WorldMapViewer = lazy(() => (SERUVEN_AVAILABLE ? import('./ui/world/WorldMapViewer') : kapali()));
 // Görsel envanter galerisi (`#galeri`; geliştirici aracı, Ayarlar ▸ Gelişmiş ▸ Geliştirici): ayrı tembel parça.
-const Galeri = lazy(() => import('./ui/galeri/Galeri'));
+const Galeri = lazy(() => (DEV_PAGES_AVAILABLE ? import('./ui/galeri/Galeri') : kapali()));
 
 type Screen =
   | { name: 'home' }
@@ -82,9 +86,10 @@ type Screen =
 export default function App() {
   // Görev ODA-5 (madde 6): oda sunucusunun gösterdiği katılım adresi (`?oda=<kod>`) doğrudan "Odaya katıl"ı açar.
   const [screen, setScreen] = useState<Screen>(() => (/[?&]oda=(\d{6}|[A-Za-z0-9]{8})(&|$)/.test(window.location.search) ? { name: 'katil' } : { name: 'home' }));
-  const [worldOnly, setWorldOnly] = useState(() => window.location.hash === '#dunya');
-  const [galeri, setGaleri] = useState(() => window.location.hash === '#galeri');
+  const [worldOnly, setWorldOnly] = useState(() => SERUVEN_AVAILABLE && window.location.hash === '#dunya');
+  const [galeri, setGaleri] = useState(() => DEV_PAGES_AVAILABLE && window.location.hash === '#galeri');
   useEffect(() => {
+    if (!DEV_PAGES_AVAILABLE) return;
     const on = () => setGaleri(window.location.hash === '#galeri');
     window.addEventListener('hashchange', on);
     return () => window.removeEventListener('hashchange', on);
@@ -192,6 +197,8 @@ function Screens({ screen, setScreen }: { screen: Screen; setScreen: (s: Screen)
   // Kuyruk KQ4 CK1: karakter kâğıdı penceresi (listeden).
   const [sheetFor, setSheetFor] = useState<SavedCharacter | null>(null);
   const home = () => setScreen({ name: 'home' });
+  const apkKapali = !SERUVEN_AVAILABLE && (screen.name === 'seruven' || screen.name === 'journey' || (screen.name === 'battle' && (!!screen.seruven || !!screen.journey)));
+  useEffect(() => { if (apkKapali) setScreen({ name: 'home' }); }, [apkKapali]);
   const [resumeError, setResumeError] = useState<string | null>(null);
   // KAYIT-41: kayıtlı savaşın ön denetimi (motor yüklenmez); açılamayan kayıtta devam kartı yerine uyarı + sil.
   const [saveTick, setSaveTick] = useState(0);
@@ -239,6 +246,8 @@ function Screens({ screen, setScreen }: { screen: Screen; setScreen: (s: Screen)
   return <>{notice}{body}{sheetFor && <Suspense fallback={null}><SheetOverlay c={sheetFor} onClose={() => setSheetFor(null)} /></Suspense>}</>;
 
   function screenBody() {
+  // APK-SERUVEN-GIZLE: APK yapısında Serüven/Yolculuk ekranı ve savaşı yok (girişleri de yok; yine de gelinirse giriş ekranı).
+  if (apkKapali) return null;
   if (screen.name !== 'home' && !classInfo.ready) return <Loading error={classInfo.error} text={t().common.loading} />;
   switch (screen.name) {
     case 'home':
@@ -246,7 +255,7 @@ function Screens({ screen, setScreen }: { screen: Screen; setScreen: (s: Screen)
         onStatus={() => setScreen({ name: 'status' })} onSettings={() => setScreen({ name: 'settings' })} resumeError={resumeError}
         saveProblem={saveProblem} onDeleteSave={() => { clearSavedBattle(); setResumeError(null); setSaveTick((n) => n + 1); }}
         {...(journeyEnabled() ? { onJourney: () => setScreen({ name: 'journey' }) } : {})}
-        onSeruven={() => setScreen({ name: 'seruven' })} onDex={() => setScreen({ name: 'dex' })}
+        {...(SERUVEN_AVAILABLE ? { onSeruven: () => setScreen({ name: 'seruven' }) } : {})} onDex={() => setScreen({ name: 'dex' })}
         onResume={saveCheck?.durum === 'tamam' ? () => {
           // Kayıt yükleme (olayları oynatan motor) ayrı parçada: giriş ekranı onu beklemez.
           void import('./app/battleSave').then(({ loadBattle }) => {
@@ -282,11 +291,12 @@ function Screens({ screen, setScreen }: { screen: Screen; setScreen: (s: Screen)
     case 'gm':
       if (!data.ready) return <Loading error={data.error} />;
       return <GmScreen characters={characters} onBack={home} onStart={(session, goalDraft) => setScreen({ name: 'battle', session, ...(goalDraft ? { goalDraft } : {}) })}
-        onUpdateCharacters={store} onSefer={(id) => setScreen({ name: 'journey', preset: id })} />;
+        onUpdateCharacters={store} {...(SERUVEN_AVAILABLE ? { onSefer: (id: string) => setScreen({ name: 'journey', preset: id }) } : {})} />;
     case 'oda':
       if (!data.ready) return <Loading error={data.error} />;
       return <OdaKur characters={characters} onBack={home} roomId={screen.roomId} onStart={(session, oda, goalDraft) => setScreen({ name: 'battle', session, oda, ...(goalDraft ? { goalDraft } : {}) })}
-        onUpdateCharacters={store} onEditCopy={(c, oda) => setScreen({ name: 'builder', character: c, kopyaOda: oda })} onSefer={(id) => setScreen({ name: 'journey', preset: id })}
+        onUpdateCharacters={store} onEditCopy={(c, oda) => setScreen({ name: 'builder', character: c, kopyaOda: oda })}
+        {...(SERUVEN_AVAILABLE ? { onSefer: (id: string) => setScreen({ name: 'journey', preset: id }) } : {})}
         onResume={(oda) => {
           void import('./app/battleSave').then(({ loadBattle }) => {
             const r = loadBattle();
