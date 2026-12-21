@@ -2,6 +2,17 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## FUZYON-50-BOYUT: İnek Balina ve Zırhlı Deve Kuşu Large (2026-12-21; yalnız boyut etiketi, kural sürümü ve kayıt sürümü değişmedi)
+
+- **Ne (kullanıcı kararı):** FUZYON-50'nin boyut ↔ çizim karşılaştırmasında tutarsız bulunan iki kayıt düzeltildi: İnek Balina
+  (`whale-cow`) Huge → Large, Zırhlı Deve Kuşu (`armor-ostrich`) Medium → Large. Toucan Tapir Large kalır.
+- **Nasıl:** `scripts/fuzyon-canavarlar.ts` ortalama istisnası `istisna: { size: 'L' }` (kayıtta `secenek[id].istisna`); HP, AC, CR, hız,
+  saldırılar ve açıklamalar ortalamadan, değişmedi (İnek Balina HP 53 AC 11 CR 2; Zırhlı Deve Kuşu HP 14 AC 13 CR 1/4). Jeton ölçeği oyunda
+  boyut sınıfından okunur; ayrı veri yok. Wild Shape ve diğer veri aynı.
+- **Boyut dağılımı (yeni 20):** T 1, S 1, M 10, L 7, H 1 (önce M 11, L 5, H 2).
+- **Kanıt:** typecheck, ilgili testler (`src/data/fuzyon.test.ts` boyut dağılımı, Dungeondex, Wild Shape, jeton sığdırma, anlatı), build
+  (ana parça 460,90 kB / 500). `check:harita` çalıştırılmadı (harita ve savaş çizimine dokunulmadı).
+
 ## GEM-KADEME: taş ejderha satırları katı hedefe, kol başına 1 kademe (2026-12-21; kural sürümü 159, SAVE_VERSION 43 aynı)
 
 - **Kullanıcı kararı:** "bütün dragonlar sıkı hedefe gelene kadar en güçlü stattan en güçsüz statına doğru olmak üzere 1 kademe
