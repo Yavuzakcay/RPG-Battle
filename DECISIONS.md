@@ -2,6 +2,23 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## KESIM-MELEK-NUR: yedi melek, Cuggul light kabilesi, Dragonborn ara formu (2026-12-21; yalnız kesim, kural ve kayıt sürümü değişmedi)
+
+- **Ne:** 13 şeffaf webp, `public/boss/`, 512 kare: `melek-<erdem>-<hayvan>` (adalet-sahin, merhamet-gazel, umut-yunus, sevgi-kugu,
+  sabir-fil, tevazu-tavus, cesaret-aslan), `cuggul-light-1/-2/-3/-boss` (filiz, yetişkin, yaşlı, ulu; aynı ölçekte),
+  `dragonborn-ara-form-erkek/-kadin`. Yedek iki çizim (adalet-sahin-altin-referans, sabir-turna-yedek) kesilmedi.
+- **Nasıl:** `node scripts/melek-nur-kesim.mjs [--kaynak <assets-ham>]`, çekirdek `scripts/lib/zemin-kesim.mjs` `konturAyir` (yeni; `zeminAyir`
+  ve eski çıktılar aynı). Eski çekirdeğin geniş geçiş bandı açık zeminde beyaz tüyün içine sızacağı için zemin koyu kontura kadar dar
+  eşikle taşar; halka ve şapka ışıltısı renk → alfa ayrıştırmasıyla yarı saydam kalır, yer gölgesi silinir. Beyaz zırh zeminle aynı renkte
+  olduğundan kapalı boşluklar (halka içi, kol-kanat arası) otomatik aranmaz, elle verilen `tohum` noktalarından açılır.
+- **Bağlı değil:** `data/melek-nur-gorsel.json` (`bagli: false`), geliştirici galerisinde "Bağlanmamış" (72 kayıt). Stat, CR, Dungeondex,
+  seçici yok. Kontak sayfası `harita/belgeler/melek-nur-kontrol/kontrol.jpg` (koyu ve açık zemin).
+- **Bilinen sınır:** ışıltı açık zeminde neredeyse beyaza çizildiği için koyu zeminde renkli parıltı yerine soluk, grimsi sis gibi durur
+  (en belirgin umut-yunus ve sevgi-kugu); şeffaflık doğru, renk bilgisi kaynakta yok.
+- **Test düzeltmesi:** galeri testinde canavar 451 → 471 (FUZYON-50'nin 20 füzyonu; o görevde güncellenmemişti).
+- **Boyut:** 943.660 bayt (0,90 MiB). **Kanıt:** typecheck, 8 ilgili test dosyası (40 test), build (ana parça 460,90 kB / 500).
+  `check:harita` ve `check:ses`: dokunulmadı.
+
 ## FUZYON-50-BOYUT: İnek Balina ve Zırhlı Deve Kuşu Large (2026-12-21; yalnız boyut etiketi, kural sürümü ve kayıt sürümü değişmedi)
 
 - **Ne (kullanıcı kararı):** FUZYON-50'nin boyut ↔ çizim karşılaştırmasında tutarsız bulunan iki kayıt düzeltildi: İnek Balina
