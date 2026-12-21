@@ -6,6 +6,7 @@
  *  3. `#dunya` ve `#galeri` adresleri giriş ekranını açar (Dünya haritası, galeri yok).
  *  4. Dungeondex açılır; karakter sihirbazı (Yeni karakter) açılır.
  *  5. Oda kur → Game Master kurulumu → savaş başlar (sahne çizilir); oda çevrimiçi açılır, ikinci sekme katılır (lobi).
+ *  6. Görev APK-BOYUT: menü ve savaş sonu videolarının mp4'ü sunulur, webm yedeği pakette yok; görsellere 404 yok.
  * Bütün akışta sayfa hatası, 404 ya da hariç tutulan yola (data/apk-haric.json) istek olursa başarısız.
  *
  * Çalıştırma: `npm run build:apk` sonra `node scripts/apk-e2e.mjs [--ekran]` (PW_CHROMIUM tarayıcı yolu).
@@ -14,7 +15,7 @@
 import { chromium } from 'playwright';
 import { preview } from 'vite';
 import { execSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 
@@ -93,6 +94,17 @@ try {
   await p.click('[data-testid="dex-cat-canavar"], [data-testid^="dex-cat-"] >> nth=0');
   await p.waitForSelector('.dex-row', { state: 'attached' });
   adim('Dungeondex açıldı');
+
+  // Videolar: APK'da yalnız mp4 (apk-sikistir `sil` webm yedeğini çıkarır; <source> sırasında mp4 önce, Android WebView H.264
+  // oynatır). Playwright'ın Chromium'u H.264 oynatamaz: oynatma değil, mp4'ün sunulduğu ve webm'in pakette olmadığı denetlenir.
+  const videolar = ['son', 'acilis'].flatMap((d) => (existsSync(`dist-apk/${d}`) ? readdirSync(`dist-apk/${d}`).filter((f) => /\.(mp4|webm)$/.test(f)).map((f) => `${d}/${f}`) : []));
+  if (videolar.some((f) => f.endsWith('.webm'))) throw new Error(`APK'da webm kaldı: ${videolar.filter((f) => f.endsWith('.webm')).join(', ')}`);
+  for (const f of videolar) {
+    const r = await p.evaluate(async (a) => { const y = await fetch(`/${a}`); return { st: y.status, tur: y.headers.get('content-type') ?? '', bayt: (await y.arrayBuffer()).byteLength }; }, f);
+    if (r.st !== 200 || !r.tur.includes('mp4') || r.bayt < 1000) throw new Error(`video ${f}: ${JSON.stringify(r)}`);
+  }
+  if (videolar.length < 8) throw new Error(`mp4 eksik: ${videolar.join(', ')}`);
+  adim(`videolar: ${videolar.length} mp4 sunuluyor, webm yedeği yok`);
 
   await p.goto(url);
   await p.click('.home-card.player');
