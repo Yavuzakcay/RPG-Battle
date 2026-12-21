@@ -120,22 +120,28 @@
   "omegawyrm": {"hasar": 0.9}
  },
  "s158": {
-  "_aciklama": "Görev GEM-KILIT-158 (kural sürümü 158+): `ayar`, `s138`, `s140` ve `s142` üstüne yazılan alanlar (`gemAyarAt`; 157 ve altı aynen). GOVDE-158 (çok altıgen gövde, iki yapay zekâ düzeltmesi) sonrası tek ayar turu (kullanıcı çerçevesi 2026-12-19: gevşek aralık, yalnız Normal, tek tur): aday 50 tohum, iki parti; aralığa giren ya da aralığa yaklaşan aday tutuldu, uzaklaşan (Sigmanair, Sigmanite, Sigmazar, Alphanite) eski değerde kaldı. Ölçümler `harita/belgeler/DENGE.md` GEM-KILIT-158. GEM-SIRA-DUZELT (2026-12-20; kullanıcı: katı hedef, takas yok, tek tur, iki aday, 100 tohum, kural sürümü 159): alphyr %38 → %55 (B), deltadrake %24 → %33 (A), omegadrake %9 → %41 (B), deltawyrm %42 → %19 (A), gammawyrm %6 → %19 (A, Dağ Kayalık); ölçümler DENGE.md GEM-SIRA-DUZELT. Her kol ±%25 içinde, can sırası korunur (test `src/battle/dengeSifir.test.ts`).",
-  "deltlet": {"can": 0.8, "hasar": 0.8, "isabet": -1, "dc": -1, "ac": -2},
-  "omeglet": {"can": 0.75, "hasar": 0.75, "isabet": -2, "dc": -3, "ac": -2},
+  "_aciklama": "Görev GEM-KILIT-158 (kural sürümü 158+): `ayar`, `s138`, `s140` ve `s142` üstüne yazılan alanlar (`gemAyarAt`; 157 ve altı aynen). GOVDE-158 (çok altıgen gövde, iki yapay zekâ düzeltmesi) sonrası tek ayar turu (kullanıcı çerçevesi 2026-12-19: gevşek aralık, yalnız Normal, tek tur): aday 50 tohum, iki parti; aralığa giren ya da aralığa yaklaşan aday tutuldu, uzaklaşan (Sigmanair, Sigmanite, Sigmazar, Alphanite) eski değerde kaldı. Ölçümler `harita/belgeler/DENGE.md` GEM-KILIT-158. GEM-SIRA-DUZELT (2026-12-20; kullanıcı: katı hedef, takas yok, tek tur, iki aday, 100 tohum, kural sürümü 159): alphyr %38 → %55 (B), deltadrake %24 → %33 (A), omegadrake %9 → %41 (B), deltawyrm %42 → %19 (A), gammawyrm %6 → %19 (A, Dağ Kayalık); ölçümler DENGE.md GEM-SIRA-DUZELT. GEM-KADEME (2026-12-21; kullanıcı: katı hedef, iki yönlü, kol başına 1 kademe (hasar → can → isabet → DC → AC; can/hasar 0,05, diğerleri 1; zarı değiştirmeyen hasar adımı ve sınırdaki kol atlanır), en çok 4 tur, 100 tohum, kural sürümü 159): alphlet hasar 1,25, isabet +3, DC +1 (%74 → %67; can sırası can kolunu 1,20 ile sınırlar), deltlet hasar 0,85 (%76 → %68), gamlet can 0,92 (%75 → %69), omeglet isabet −3, AC −4 (%60 → %67), deltyr hasar 0,9 (%68 → %62), omegyr hasar 1,1 (%37 → %53), alphadrake can 1,25, isabet +4, DC +4, AC +4 (%60 → %48), gammadrake hasar 0,95 (%26 → %30), deltawyrm hasar 0,8 (%19 → %30), gammawyrm hasar 0,9 (%19 → %25); ölçümler DENGE.md GEM-KADEME. Her kol ±%25 içinde, can sırası korunur (test `src/battle/dengeSifir.test.ts`).",
+  "deltlet": {"can": 0.8, "hasar": 0.85, "isabet": -1, "dc": -1, "ac": -2},
+  "omeglet": {"can": 0.75, "hasar": 0.75, "isabet": -3, "dc": -3, "ac": -4},
   "gammyr": {"can": 0.9, "hasar": 1.2, "isabet": 3, "dc": 3, "ac": 2},
   "omegadrake": {"can": 0.9, "hasar": 0.9, "isabet": 0, "dc": -1},
   "omegawyrm": {"can": 1.25, "hasar": 1.25, "isabet": 3, "dc": 3, "ac": 2},
-  "gammawyrm": {"can": 0.95, "hasar": 0.95, "isabet": -1, "dc": -1, "ac": -1},
+  "gammawyrm": {"can": 0.95, "hasar": 0.9, "isabet": -1, "dc": -1, "ac": -1},
   "alphawyrm": {"can": 1.25, "hasar": 1.25, "isabet": 3, "dc": 3, "ac": 3},
   "alphyr": {"can": 1.1, "hasar": 0.95, "isabet": 1, "dc": 2, "ac": 2},
   "deltadrake": {"can": 0.85, "hasar": 0.85},
-  "deltawyrm": {"can": 0.85, "hasar": 0.85, "isabet": -3, "dc": -3, "ac": -1}
+  "deltawyrm": {"can": 0.85, "hasar": 0.8, "isabet": -3, "dc": -3, "ac": -1},
+  "alphlet": {"hasar": 1.25, "isabet": 3, "dc": 1},
+  "gamlet": {"can": 0.92},
+  "deltyr": {"hasar": 0.9},
+  "omegyr": {"hasar": 1.1},
+  "alphadrake": {"can": 1.25, "isabet": 4, "dc": 4, "ac": 4},
+  "gammadrake": {"hasar": 0.95}
  },
  "s159": {
-  "_aciklama": "Görev SIGMA-GORUNMEZ (kural sürümü 159+): `ayar`, `s138`, `s140`, `s142` ve `s158` üstüne yazılan alanlar (`gemAyarAt`; 158 ve altı aynen). Sigma Kristal Görünmezlik'i SRD 5.2.1 Invisible/Hide kurallarına göre yapıldıktan sonra tek ayar turu (kullanıcı çerçevesi: gevşek aralık, yalnız Normal, tek tur, 100 tohum, iki parti): Sigmanair %33 → %66 (aralıkta), Sigmanite %0 → %6 ve Sigmazar %0 → %2 (yaklaştı; yaklaşık, ayar bekliyor). Ölçümler `harita/belgeler/DENGE.md` SIGMA-GORUNMEZ. GEM-SIRA-DUZELT (2026-12-20; katı hedef, tek tur, iki aday): sigmadrake %6 → %33 (A, katı hedef %30–50 içinde), sigmawyrm %2 → %47 (A; B %80, hedef %20–30 ikisinin arasında, yaklaşık). Her kol ±%25 içinde, can sırası korunur (test `src/battle/dengeSifir.test.ts`).",
-  "sigmyr": {"can": 1.15, "hasar": 1.15, "isabet": 2, "dc": 2},
+  "_aciklama": "Görev SIGMA-GORUNMEZ (kural sürümü 159+): `ayar`, `s138`, `s140`, `s142` ve `s158` üstüne yazılan alanlar (`gemAyarAt`; 158 ve altı aynen). Sigma Kristal Görünmezlik'i SRD 5.2.1 Invisible/Hide kurallarına göre yapıldıktan sonra tek ayar turu (kullanıcı çerçevesi: gevşek aralık, yalnız Normal, tek tur, 100 tohum, iki parti): Sigmanair %33 → %66 (aralıkta), Sigmanite %0 → %6 ve Sigmazar %0 → %2 (yaklaştı; yaklaşık, ayar bekliyor). Ölçümler `harita/belgeler/DENGE.md` SIGMA-GORUNMEZ. GEM-SIRA-DUZELT (2026-12-20; katı hedef, tek tur, iki aday): sigmadrake %6 → %33 (A, katı hedef %30–50 içinde), sigmawyrm %2 → %47 (A; B %80, hedef %20–30 ikisinin arasında, yaklaşık). Her kol ±%25 içinde, can sırası korunur (test `src/battle/dengeSifir.test.ts`). GEM-KADEME (2026-12-21; kol başına 1 kademe, en çok 4 tur): sigmyr hasar 1,2 (%66 → %61), sigmawyrm hasar 0,9 (%47 → %29); ölçümler DENGE.md GEM-KADEME.",
+  "sigmyr": {"can": 1.15, "hasar": 1.2, "isabet": 2, "dc": 2},
   "sigmadrake": {"can": 0.85, "hasar": 0.85, "isabet": -3, "dc": -2, "ac": -2},
-  "sigmawyrm": {"can": 0.85, "hasar": 0.85, "isabet": -2, "dc": -2, "ac": -2}
+  "sigmawyrm": {"can": 0.85, "hasar": 0.9, "isabet": -2, "dc": -2, "ac": -2}
  }
 }
