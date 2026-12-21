@@ -133,11 +133,11 @@ Kullanıcının kuralı: kıtanın hayvanları iki hayvanın karışımıdır. 2
 | ant-zebra | Karınca Zebra | Karınca (vekil Giant Wasp) + Zebra (vekil Pony) | M | 12 | 17 | 25 | Sting +3 1d6+1; Hooves +3 1d4+1 | — | 1/4 | 1/2 |
 | web-tiger | Örümcek Kaplan | Giant Spider + Beyaz kaplan (vekil Lion) | L | 13 | 24 | 40, tırmanma 30 | Bite +5 1d8+3; Rend +5 1d8+3 (Multiattack) | Spider Climb, Pack Tactics | 1 | 2 |
 | platypus-croc | Zırhlı Ornitorenk | Timsah (vekil Constrictor Snake) + Ornitorenk (vekil Venomous Snake) | M | 13 | 9 | 30, yüzme 30 | Bite (Crocodile) +1 1d8-1; Bite (Platypus) +4 1d4+2 | — | 1/4 | 1/4 |
-| whale-cow | İnek Balina | İnek (vekil Draft Horse) + Killer Whale | H | 11 | 53 | 25, yüzme 60 | Hooves +6 1d4+4; Bite +6 5d6+4 | Hold Breath | 2 | 2 |
+| whale-cow | İnek Balina | İnek (vekil Draft Horse) + Killer Whale | L | 11 | 53 | 25, yüzme 60 | Hooves +6 1d4+4; Bite +6 5d6+4 | Hold Breath | 2 | 2 |
 | tentacle-cat | Ahtapot Kedi | Cat + Giant Octopus | M | 12 | 24 | 25, yüzme 60, tırmanma 40 | Scratch +4 1; Tentacles +2 2d6 | Jumper, Water Breathing | 1/2 | 1/4 |
 | flamingo-giraffe | Flamingo Zürafa | Flamingo (vekil Pteranodon) + Zürafa (vekil Giant Elk) | L | 14 | 28 | 35 | Bite +5 1d8+3; Ram +5 2d6+3 | — | 1 | 2 |
 | angora-budgie | Angora Muhabbet | Angora tavşanı (vekil Rat) + Muhabbet kuşu (vekil Hawk) | T | 12 | 1 | 15, uçma 60, tırmanma 20 | Bite +4 1; Talons +4 1 | Agile | 0 | 0 |
-| armor-ostrich | Zırhlı Deve Kuşu | Armadillo (vekil Giant Centipede) + Deve kuşu (vekil Axe Beak) | M | 13 | 14 | 40, tırmanma 30 | Bite +3 1d4+1; Beak +2 1d8 | — | 1/4 | 1/8 |
+| armor-ostrich | Zırhlı Deve Kuşu | Armadillo (vekil Giant Centipede) + Deve kuşu (vekil Axe Beak) | L | 13 | 14 | 40, tırmanma 30 | Bite +3 1d4+1; Beak +2 1d8 | — | 1/4 | 1/8 |
 | parrot-moray | Papağan Müren | Müren (vekil Hunter Shark) + Papağan balığı (vekil Seahorse) | M | 12 | 23 | 5, yüzme 30 | Bite +2 3d6 | Water Breathing | 1 | 1/2 |
 | walrus-yak | Mors Yak | Mors (vekil Plesiosaurus) + Yak (vekil Mule) | L | 12 | 40 | 30, yüzme 40 | Bite +5 2d6+3; Hooves +5 1d4+3 | Hold Breath, Beast of Burden | 1 | 1 |
 | toucan-tapir | Tukan Tapir | Tukan (vekil Giant Owl) + Tapir (vekil Pegasus) | L | 12 | 39 | 35 | Talons +4 1d10+2; Hooves +5 1d6+3 | — | 1 | 1 |

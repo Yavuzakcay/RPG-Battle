@@ -1654,7 +1654,7 @@
   {
    "id": "whale-cow",
    "name": "Whale Cow",
-   "size": "H",
+   "size": "L",
    "ac": 11,
    "hp": 53,
    "speed": 25,
@@ -1871,7 +1871,7 @@
   {
    "id": "armor-ostrich",
    "name": "Armored Ostrich",
-   "size": "M",
+   "size": "L",
    "ac": 13,
    "hp": 14,
    "speed": 40,
@@ -5989,7 +5989,10 @@
    "boyut": "ortalama"
   },
   "whale-cow": {
-   "boyut": "ortalama"
+   "boyut": "ortalama",
+   "istisna": {
+    "size": "L"
+   }
   },
   "tentacle-cat": {
    "boyut": "ortalama"
@@ -6004,7 +6007,10 @@
    "boyut": "ortalama"
   },
   "armor-ostrich": {
-   "boyut": "ortalama"
+   "boyut": "ortalama",
+   "istisna": {
+    "size": "L"
+   }
   },
   "parrot-moray": {
    "boyut": "ortalama",

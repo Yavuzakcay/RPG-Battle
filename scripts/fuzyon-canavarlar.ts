@@ -107,11 +107,13 @@ const TANIMLAR: Tanim[] = [
   { id: 'ant-zebra', en: 'Ant Zebra', tr: 'Karınca Zebra', a: V50.karinca, b: V50.zebra, boyut: 'ortalama', yeni: true },
   { id: 'web-tiger', en: 'Web Tiger', tr: 'Örümcek Kaplan', a: 'giant-spider', b: V50.beyazKaplan, boyut: 'ortalama', yeni: true },
   { id: 'platypus-croc', en: 'Armored Platypus', tr: 'Zırhlı Ornitorenk', a: V50.timsah, b: V50.ornitorenk, boyut: 'ortalama', yeni: true },
-  { id: 'whale-cow', en: 'Whale Cow', tr: 'İnek Balina', a: V50.inek, b: 'killer-whale', boyut: 'ortalama', yeni: true },
+  { id: 'whale-cow', en: 'Whale Cow', tr: 'İnek Balina', a: V50.inek, b: 'killer-whale', boyut: 'ortalama', yeni: true,
+    istisna: { size: 'L' } }, // FUZYON-50-BOYUT: çizim ölçeği (inek boyunda yunus gövdesi); statlar ortalama
   { id: 'tentacle-cat', en: 'Tentacle Cat', tr: 'Ahtapot Kedi', a: 'cat', b: 'giant-octopus', boyut: 'ortalama', yeni: true },
   { id: 'flamingo-giraffe', en: 'Flamingo Giraffe', tr: 'Flamingo Zürafa', a: V50.flamingo, b: V50.zurafa, boyut: 'ortalama', yeni: true },
   { id: 'angora-budgie', en: 'Angora Budgie', tr: 'Angora Muhabbet', a: V50.angora, b: V50.muhabbet, boyut: 'ortalama', yeni: true },
-  { id: 'armor-ostrich', en: 'Armored Ostrich', tr: 'Zırhlı Deve Kuşu', a: V50.armadillo, b: V50.devekusu, boyut: 'ortalama', yeni: true },
+  { id: 'armor-ostrich', en: 'Armored Ostrich', tr: 'Zırhlı Deve Kuşu', a: V50.armadillo, b: V50.devekusu, boyut: 'ortalama', yeni: true,
+    istisna: { size: 'L' } }, // FUZYON-50-BOYUT: çizim ölçeği (deve kuşu boyu); statlar ortalama
   { id: 'parrot-moray', en: 'Parrot Moray', tr: 'Papağan Müren', a: V50.murenPapagan, b: V50.papaganBaligi, boyut: 'ortalama', yeni: true },
   { id: 'walrus-yak', en: 'Walrus Yak', tr: 'Mors Yak', a: V50.mors, b: V50.yak, boyut: 'ortalama', yeni: true },
   { id: 'toucan-tapir', en: 'Toucan Tapir', tr: 'Tukan Tapir', a: V50.tukan, b: V50.tapir, boyut: 'ortalama', yeni: true },

@@ -256,8 +256,14 @@ describe('FUZYON-50: 20 yeni füzyon', () => {
 
   it('boyut iki ebeveynin ortalaması; Dev Sivrisinek Huge, uçar, Stirge kalıbıyla yapışır', () => {
     for (const id of yeni) expect(F.secenek[id]?.boyut, id).toBe(id === 'giant-mosquito' ? 'H' : 'ortalama');
-    // İstisnalar yalnız bu dört kayıtta (DECISIONS.md FUZYON-50); Flamingo Zürafa vekilde uçmasız.
-    expect(yeni.filter((id) => F.secenek[id]?.istisna).sort()).toEqual(['cheetah-secretary', 'giant-mosquito', 'kanga-chimp', 'wolf-sheep']);
+    // İstisnalar yalnız bu altı kayıtta (DECISIONS.md FUZYON-50); Flamingo Zürafa vekilde uçmasız.
+    expect(yeni.filter((id) => F.secenek[id]?.istisna).sort()).toEqual(['armor-ostrich', 'cheetah-secretary', 'giant-mosquito', 'kanga-chimp', 'whale-cow', 'wolf-sheep']);
+    // Boyut dağılımı (FUZYON-50-BOYUT: İnek Balina H → L, Zırhlı Deve Kuşu M → L; statlar ortalama kalır).
+    const dagilim: Record<string, number> = {};
+    for (const id of yeni) { const b = getMonster(id).size ?? '?'; dagilim[b] = (dagilim[b] ?? 0) + 1; }
+    expect(dagilim).toEqual({ T: 1, S: 1, M: 10, L: 7, H: 1 });
+    expect([getMonster('whale-cow').size, getMonster('armor-ostrich').size, getMonster('toucan-tapir').size]).toEqual(['L', 'L', 'L']);
+    expect([getMonster('whale-cow').hp, getMonster('whale-cow').ac, getMonster('armor-ostrich').hp, getMonster('armor-ostrich').ac]).toEqual([53, 11, 14, 13]);
     const s = getMonster('giant-mosquito');
     expect([s.size, s.fly]).toEqual(['H', 40]);
     expect(s.attacks.map((a) => a.name)).toEqual(['Proboscis']);
