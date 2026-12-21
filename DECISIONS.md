@@ -2,6 +2,27 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## GEM-KADEME: taş ejderha satırları katı hedefe, kol başına 1 kademe (2026-12-21; kural sürümü 159, SAVE_VERSION 43 aynı)
+
+- **Kullanıcı kararı:** "bütün dragonlar sıkı hedefe gelene kadar en güçlü stattan en güçsüz statına doğru olmak üzere 1 kademe
+  arttır"; netleştirme: iki yönlü (parti fazla kazanıyorsa ejderha güçlenir, az kazanıyorsa zayıflar), tur başına satır başına tek kol,
+  sıra hasar → can → isabet → DC → AC (can/hasar 0,05, isabet/DC/AC 1), kol ±%25 sınırındaysa sonraki kol, en çok 4 tur, önce yalnız
+  taş ejderhalar (renkli SRD ejderhalar sonraki görev).
+- **Ne değişti:** yalnız `data/gem-tam3.json` `s158`/`s159` ayar çarpanları (canavar verisi, Alphanair'in Gladiator binicisi ve
+  Alphanair listesindeki Alphatiny eşlikçisi aynı). 14 satır: alphlet hasar 1,25, isabet +3, DC +1; deltlet hasar 0,85; gamlet can 0,92;
+  omeglet isabet −3, AC −4; deltyr hasar 0,9; omegyr hasar 1,1; sigmyr hasar 1,2; alphadrake can 1,25, isabet +4, DC +4, AC +4;
+  gammadrake hasar 0,95; deltawyrm hasar 0,8; sigmawyrm hasar 0,9; gammawyrm hasar 0,9 (alphyr ve omegawyrm yalnız yeniden ölçüldü).
+- **Yorumlar (⚠):** zarı hiç değiştirmeyen hasar adımı (yuvarlama: Gammatiny 0,9 → 0,95) kademe sayılmadı, sonraki kola geçildi; can
+  sırası (Yavru/Genç ≤ %85) Alphatiny'nin can kolunu 1,20 ile sınırladığından (tam kademe sığmıyor) isabete geçildi; testte sınırı
+  olmayan isabet kolu için de ±3 sınır sayıldı (önceki ayarların çoğunun üst değeri), Omegatiny'de isabet ve DC −3 sınırda → AC.
+- **Sonuç** (100 tohum, Normal, iki parti; tablo `harita/belgeler/DENGE.md` GEM-KADEME): 20 satırın hepsi katı hedefte. Kilitte 14'ü
+  güncel; Alphatiny %67, Alphanair %54, Alphanite %48, Gammanite %30, Deltazar %30, Omegazar %22 tur sınırına takılan tohum (z) yüzünden
+  "bekliyor" (eski kayıt duruyor; tohumlar sabit, yeniden ölçüm aynı sonucu verir). Omeganair ve Sigmazar "yaklaşık" istisnaları ve
+  Omega Genç/Yetişkin, Sigma Yavru/Genç, Sigma Yetişkin/Kadim sıra istisnaları kalktı. Dungeondex metni yeniden üretildi
+  (`node scripts/katalog-f2-kadim.mjs`).
+- **Açık iş:** z'li 6 satırı kilitlemek için tur sınırına takılan tohumun nedeni (yüzücü/kazıcı ejderhanın savaşı bitirmemesi)
+  ayrı görev; Kolay satırları bu turda ölçülmedi.
+
 ## APK-BOYUT: APK çıktısında webp yeniden sıkıştırma ve webm yedeği; jetonlar q85 (2026-12-20, jeton onayı 2026-12-21; kural sürümü 159, SAVE_VERSION 43, oda protokolü aynı)
 
 - **Karar:** Play temel paket sınırı (200 MB, sıkıştırılmış) için önce küçültme (Seçenek A), Play Asset Delivery (B) yalnız plan. Dönüşüm yalnız `npm run build:apk` çıktısında (`scripts/apk-sikistir.mjs`, son adım); `public/`, `assets-ham/` ve web yapısı değişmez.
