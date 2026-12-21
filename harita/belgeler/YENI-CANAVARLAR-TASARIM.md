@@ -135,7 +135,7 @@ Kullanıcının kuralı: kıtanın hayvanları iki hayvanın karışımıdır. 2
 | platypus-croc | Zırhlı Ornitorenk | Timsah (vekil Constrictor Snake) + Ornitorenk (vekil Venomous Snake) | M | 13 | 9 | 30, yüzme 30 | Bite (Crocodile) +1 1d8-1; Bite (Platypus) +4 1d4+2 | — | 1/4 | 1/4 |
 | whale-cow | İnek Balina | İnek (vekil Draft Horse) + Killer Whale | H | 11 | 53 | 25, yüzme 60 | Hooves +6 1d4+4; Bite +6 5d6+4 | Hold Breath | 2 | 2 |
 | tentacle-cat | Ahtapot Kedi | Cat + Giant Octopus | M | 12 | 24 | 25, yüzme 60, tırmanma 40 | Scratch +4 1; Tentacles +2 2d6 | Jumper, Water Breathing | 1/2 | 1/4 |
-| flamingo-giraffe | Flamingo Zürafa | Flamingo (vekil Pteranodon) + Zürafa (vekil Giant Elk) | L | 14 | 28 | 35, uçma 60 | Bite +5 1d8+3; Ram +5 2d6+3 | Flyby | 1 | 2 |
+| flamingo-giraffe | Flamingo Zürafa | Flamingo (vekil Pteranodon) + Zürafa (vekil Giant Elk) | L | 14 | 28 | 35 | Bite +5 1d8+3; Ram +5 2d6+3 | — | 1 | 2 |
 | angora-budgie | Angora Muhabbet | Angora tavşanı (vekil Rat) + Muhabbet kuşu (vekil Hawk) | T | 12 | 1 | 15, uçma 60, tırmanma 20 | Bite +4 1; Talons +4 1 | Agile | 0 | 0 |
 | armor-ostrich | Zırhlı Deve Kuşu | Armadillo (vekil Giant Centipede) + Deve kuşu (vekil Axe Beak) | M | 13 | 14 | 40, tırmanma 30 | Bite +3 1d4+1; Beak +2 1d8 | — | 1/4 | 1/8 |
 | parrot-moray | Papağan Müren | Müren (vekil Hunter Shark) + Papağan balığı (vekil Seahorse) | M | 12 | 23 | 5, yüzme 30 | Bite +2 3d6 | Water Breathing | 1 | 1/2 |
@@ -143,13 +143,13 @@ Kullanıcının kuralı: kıtanın hayvanları iki hayvanın karışımıdır. 2
 | toucan-tapir | Tukan Tapir | Tukan (vekil Giant Owl) + Tapir (vekil Pegasus) | L | 12 | 39 | 35 | Talons +4 1d10+2; Hooves +5 1d6+3 | — | 1 | 1 |
 | capy-snapper | Kapibara Kaplumbağa | Kapibara (vekil Giant Weasel) + Bağa kaplumbağası (vekil Giant Crab) | M | 14 | 11 | 35, yüzme 30, tırmanma 30 | Bite +4 1d4+2; Claw +3 1d6+1 | Amphibious | 1/8 | 1/8 |
 | olm-moray | Olm Müren | Olm (vekil Frog) + Müren (vekil Giant Venomous Snake) | S | 13 | 6 | 30, yüzme 30 | Bite (Olm) +5 1; Bite (Moray eel) +5 1d4+3 | Amphibious | 1/8 | 1 |
-| cheetah-secretary | Çita Kâtip | Çita (vekil Giant Hyena) + Kâtip kuşu (vekil Giant Vulture) | L | 11 | 35 | 30 | Bite +5 2d6+3; Gouge +5 2d6+3 | Pack Tactics | 1 | 1 |
+| cheetah-secretary | Çita Kâtip | Çita (vekil Giant Hyena) + Kâtip kuşu (vekil Giant Vulture) | M | 11 | 35 | 30 | Bite +5 2d6+3; Gouge +5 2d6+3 | Pack Tactics | 1 | 1 |
 | mole-cuttle | Köstebek Mürekkep | Köstebek (vekil Weasel) + Mürekkep balığı (vekil Giant Constrictor Snake) | M | 13 | 31 | 30, yüzme 30, tırmanma 30 | Bite (Mole) +4 1; Bite (Cuttlefish) +2 2d6 (Multiattack) | — | 1 | 1/4 |
 | eagle-horse | Kartal At | Kartal (vekil Giant Eagle) + Warhorse | L | 12 | 23 | 35 | Rend +5 1d4+3; Hooves +5 2d4+3 (Multiattack) | — | 1 | 2 |
-| kanga-chimp | Kanguru Şempanze | Kanguru (vekil Hippogriff) + Şempanze (vekil Blink Dog) | L | 12 | 24 | 40 | Rend +4 1d8+2; Bite +4 1d4+2 (Multiattack) | — | 1/2 | 1/2 |
-| wolf-sheep | Koyun Kurt | Kurt (vekil Worg) + Koyun (vekil Deer) | L | 13 | 15 | 50 | Bite +4 1d8+2; Ram +4 1d4+2 | Agile | 1/4 | 1/4 |
+| kanga-chimp | Kanguru Şempanze | Kanguru (vekil Hippogriff) + Şempanze (vekil Blink Dog) | M | 13 | 38 | 40 | Kick +4 1d8+2; Fist +4 1d4+2 (Multiattack) | — | 1 | 1/2 |
+| wolf-sheep | Koyun Kurt | Kurt (vekil Worg) + Koyun (vekil Deer) | M | 13 | 15 | 50 | Bite +4 1d8+2; Ram +4 1d4+2 | Agile | 1/4 | 1/4 |
 | komodo-salamander | Komodo Semender | Komodo ejderi (vekil Giant Lizard) + Semender (vekil Flying Snake) | M | 13 | 12 | 35, yüzme 30, tırmanma 40 | Bite (Komodo dragon) +2 1d8; Bite (Salamander) +4 1 | Spider Climb | 1/4 | 1/4 |
-| giant-mosquito | Dev Sivrisinek | Sivrisinek (vekil Stirge) + Fil (vekil Ankylosaurus) | H | 14 | 37 | 20, uçma 40 | Proboscis +4 1d6+2 | — | 2 | 1/4 |
+| giant-mosquito | Dev Sivrisinek | Sivrisinek (vekil Stirge) + Fil (vekil Ankylosaurus) | H | 14 | 59 | 20, uçma 40 | Proboscis +6 1d8+2 | — | 3 | 1/2 |
 
 Motorda çalışmayan, yalnız metin olarak duran ebeveyn özellikleri (2. görev): finjaw: Hold Breath; snapjaw: Hold Breath; bogmaw: Hold Breath; reachhorse: Compression; ravenbaboon: Mimicry; whale-cow: Hold Breath; tentacle-cat: Jumper; angora-budgie: Agile; walrus-yak: Hold Breath; walrus-yak: Beast of Burden; wolf-sheep: Agile.
 <!-- /uret:fuzyon-stat -->

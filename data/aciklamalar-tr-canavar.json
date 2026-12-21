@@ -1978,7 +1978,6 @@
   "tentacle-cat/trait:water-breathing": "Yalnızca su altında nefes alabilir; su dışında nefesini 1 saat tutabilir.",
   "tentacle-cat/action:scratch": "Yakın dövüş saldırısı +4, erişim 5 ft; isabette 1 kesici hasar.",
   "tentacle-cat/action:tentacles": "Yakın dövüş saldırısı +2, erişim 10 ft; isabette 2d6 ezici hasar. Hedef Medium ya da küçükse sekiz dokunaçla Grappled olur (kurtulma DC 13) ve bu sürede Restrained kalır.",
-  "flamingo-giraffe/trait:flyby": "Canavar uçarak bir düşmanın erişiminden çıkarken fırsat saldırısına yol açmaz.",
   "flamingo-giraffe/action:bite": "Yakın dövüş saldırısı +5, erişim 5 ft; isabette 1d8 + 3 delici hasar.",
   "flamingo-giraffe/action:ram": "Yakın dövüş saldırısı +5, erişim 10 ft; isabette 2d6 + 3 ezici hasar. Hedef Huge ya da daha küçükse ve yaratık isabetten hemen önce ona doğru dümdüz en az 20 ft ilerlediyse hedef ayrıca 2d4 ezici hasar alır ve Prone olur.",
   "angora-budgie/trait:agile": "Canavar bir düşmanın erişiminden çıkarken fırsat saldırısına yol açmaz.",
@@ -2009,15 +2008,15 @@
   "eagle-horse/action:multiattack": "Birer Rend ve Hooves saldırısı yapar.",
   "eagle-horse/action:rend": "Yakın dövüş saldırısı +5, erişim 5 ft; isabette 1d4 + 3 kesici hasar.",
   "eagle-horse/action:hooves": "Yakın dövüş saldırısı +5, erişim 5 ft; isabette 2d4 + 3 ezici hasar. Hedef Large ya da küçükse ve yaratık hemen önce ona doğru düz 20+ ft koştuysa ek 2d4 ezici hasar alır ve Prone olur.",
-  "kanga-chimp/action:multiattack": "Birer Rend ve Bite saldırısı yapar.",
-  "kanga-chimp/action:rend": "Yakın dövüş saldırısı +4, erişim 5 ft; isabette 1d8 + 2 kesici hasar.",
-  "kanga-chimp/action:bite": "Yakın dövüş saldırısı +4, erişim 5 ft; isabette 1d4 + 2 delici hasar.",
+  "kanga-chimp/action:multiattack": "Birer Kick ve Fist saldırısı yapar.",
+  "kanga-chimp/action:kick": "Yakın dövüş saldırısı +4, erişim 5 ft; isabette 1d8 + 2 ezici hasar.",
+  "kanga-chimp/action:fist": "Yakın dövüş saldırısı +4, erişim 5 ft; isabette 1d4 + 2 ezici hasar.",
   "wolf-sheep/trait:agile": "Canavar bir düşmanın erişiminden çıkarken fırsat saldırısına yol açmaz.",
   "wolf-sheep/action:bite": "Yakın dövüş saldırısı +4, erişim 5 ft; isabette 1d8 + 2 delici hasar. Worg'un sonraki turunun başına dek hedefe yapılan ilk saldırı Advantage ile atılır.",
   "wolf-sheep/action:ram": "Yakın dövüş saldırısı +4, erişim 5 ft; isabette 1d4 + 2 ezici hasar.",
   "komodo-salamander/trait:spider-climb": "Canavar tavanlar dahil zorlu yüzeylere yetenek kontrolü yapmadan tırmanabilir.",
   "komodo-salamander/action:bite-komodo-dragon": "Yakın dövüş saldırısı +2, erişim 5 ft; isabette 1d8 delici hasar.",
   "komodo-salamander/action:bite-salamander": "Yakın dövüş saldırısı +4, erişim 5 ft; isabette 1 delici hasar.",
-  "giant-mosquito/action:proboscis": "Yakın dövüş saldırısı +4, erişim 5 ft; isabette 1d6 + 2 delici hasar. Yaratık hedefe yapışır. Yapışıkken hedef yaratığın her turunun başında 2d4 nekrotik hasar alır; yaratık 5 ft hareket harcayarak ayrılabilir, hedef ya da 5 ft içindeki bir yaratık eylemle onu sökebilir."
+  "giant-mosquito/action:proboscis": "Yakın dövüş saldırısı +6, erişim 5 ft; isabette 1d8 + 2 delici hasar. Yaratık hedefe yapışır. Yapışıkken hedef yaratığın her turunun başında 2d4 nekrotik hasar alır; yaratık 5 ft hareket harcayarak ayrılabilir, hedef ya da 5 ft içindeki bir yaratık eylemle onu sökebilir."
  }
 }

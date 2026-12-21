@@ -14,7 +14,7 @@ import type { Combatant } from '../battle/types';
 import { maps, V2_FILES } from '../map/maps';
 import { setLang } from '../i18n';
 import { buildDex, loadDexExtras, type DexEntry } from '../dungeondex/catalog';
-import { crEtiketi, fuzyonUret, ilkOzellik, ortHiz, ortYukari, type FuzyonBoyut, type FuzyonEbeveyn } from '../rules/fuzyon';
+import { crEtiketi, fuzyonUret, ilkOzellik, ortHiz, ortYukari, type FuzyonBoyut, type FuzyonEbeveyn, type FuzyonIstisna } from '../rules/fuzyon';
 import { envProblems, fitsMap, monsterEnv, type MonsterEnv } from './monsterEnv';
 import { fuzyonMonsters, getMonster, loadMonsters, monsters, selectableKatalogMonsters, type Monster } from './index';
 import fuzyonJson from '../../data/canavarlar-fuzyon.json';
@@ -26,7 +26,7 @@ type Fz = {
   canavarlar: Monster[]; kaynak: Record<string, [string, string]>; vekil: Record<string, Record<string, { tr: string; en: string }>>;
   yer: Record<string, { tema: string; ortam: string[] }>; ebeveyn: Record<string, Array<{ tr: string; en: string }>>;
   adlar: Record<string, { tr: string; en: string }>; cr: Record<string, { etiket: string; tahmin: string }>;
-  secenek: Record<string, { boyut?: FuzyonBoyut; ucmaYok?: string[]; yalnizStat?: string[] }>;
+  secenek: Record<string, { boyut?: FuzyonBoyut; ucmaYok?: string[]; yalnizStat?: string[]; istisna?: FuzyonIstisna }>;
   anlati: Record<string, { tr: string; en: string }>;
 };
 const F = fuzyonJson as unknown as Fz;
@@ -171,7 +171,7 @@ describe('KESIM-VE-EKLEME B: füzyon kayıtları', () => {
       const vek = F.vekil[m.id] ?? {};
       const sc = F.secenek[m.id] ?? {};
       const g = (id: string) => gercek(id, vek[id], !!sc.ucmaYok?.includes(id), !!sc.yalnizStat?.includes(id));
-      const s = fuzyonUret({ id: m.id, name: m.name, avatar: m.avatar, ...(sc.boyut ? { boyut: sc.boyut } : {}) }, g(a), g(b));
+      const s = fuzyonUret({ id: m.id, name: m.name, avatar: m.avatar, ...(sc.boyut ? { boyut: sc.boyut } : {}), ...(sc.istisna ? { istisna: sc.istisna } : {}) }, g(a), g(b));
       const ozet = (x: Monster) => ({ size: x.size, ac: x.ac, hp: x.hp, speed: x.speed, fly: x.fly, swim: x.swim, abilities: x.abilities, darkvision: x.darkvision,
         cr: x.cr, multiattack: x.multiattack, traits: x.traits, unsupported: x.unsupported,
         attacks: x.attacks.map((t) => [t.name, t.bonus, t.damageDice, t.damageType, t.reachFt, t.repeat]) });
@@ -256,17 +256,38 @@ describe('FUZYON-50: 20 yeni füzyon', () => {
 
   it('boyut iki ebeveynin ortalaması; Dev Sivrisinek Huge, uçar, Stirge kalıbıyla yapışır', () => {
     for (const id of yeni) expect(F.secenek[id]?.boyut, id).toBe(id === 'giant-mosquito' ? 'H' : 'ortalama');
+    // İstisnalar yalnız bu dört kayıtta (DECISIONS.md FUZYON-50); Flamingo Zürafa vekilde uçmasız.
+    expect(yeni.filter((id) => F.secenek[id]?.istisna).sort()).toEqual(['cheetah-secretary', 'giant-mosquito', 'kanga-chimp', 'wolf-sheep']);
     const s = getMonster('giant-mosquito');
     expect([s.size, s.fly]).toEqual(['H', 40]);
     expect(s.attacks.map((a) => a.name)).toEqual(['Proboscis']);
+    // FUZYON-50 ek (kullanıcı kararı): ortalama kuralının bilinçli istisnası (ortalama: CR 2, HP 37, +4, 1d6+2).
+    expect([s.cr, s.hp, s.ac, s.attacks[0]!.bonus, s.attacks[0]!.damageDice]).toEqual(['3', 59, 14, 6, '1d8+2']);
     const a2 = (a2Json as unknown as { ekler: Record<string, { yapisma?: unknown }> }).ekler;
     expect(a2['giant-mosquito:Proboscis']?.yapisma).toEqual(a2['stirge:Proboscis']?.yapisma);
     // Motor aynı kalıbı füzyonun kimliğiyle okur (KARAR104 yapışma; yeni mekanik yok).
     expect((a2Of({ kuralSurumu: CURRENT_RULES }, 'giant-mosquito', 'Proboscis') as { yapisma?: unknown } | undefined)?.yapisma).toBeTruthy();
   });
 
-  it('Kartal At uçmaz; Komodo Semender ateşsiz; Ahtapot Kedi dokunaçla yakalar', () => {
+  it('Kanguru Şempanze güçlendirildi: Medium, yumruk + tekme (ortalama istisnası)', () => {
+    const k = getMonster('kanga-chimp');
+    expect([k.size, k.cr, k.hp, k.ac, k.multiattack]).toEqual(['M', '1', 38, 13, true]);
+    expect(k.attacks.map((a) => [a.name, a.damageDice, a.damageType])).toEqual([['Kick', '1d8+2', 'bludgeoning'], ['Fist', '1d4+2', 'bludgeoning']]);
+  });
+
+  it('boyut düzeltmeleri yalnız boyut etiketi: Koyun Kurt ve Çita Kâtip Medium, statlar ortalama', () => {
+    for (const id of ['wolf-sheep', 'cheetah-secretary']) {
+      expect(getMonster(id).size, id).toBe('M');
+      expect(F.secenek[id]!.istisna, id).toEqual({ size: 'M' });
+    }
+    // İstisnası yalnız boyut olanlarda ortalama boyut farklı (L): yalnız etiket değişti, HP/AC/CR ortalamadan (önceki test yeniden üretir).
+    expect([getMonster('wolf-sheep').hp, getMonster('cheetah-secretary').hp]).toEqual([15, 35]);
+  });
+
+  it('Kartal At ve Flamingo Zürafa uçmaz (çizimde kanat yok); Komodo Semender ateşsiz; Ahtapot Kedi dokunaçla yakalar', () => {
     expect(getMonster('eagle-horse').fly).toBeUndefined();
+    expect(getMonster('flamingo-giraffe').fly).toBeUndefined();
+    expect(getMonster('flamingo-giraffe').traits).not.toMatch(/Flyby/);
     const k = getMonster('komodo-salamander');
     const metin = JSON.stringify(k).toLowerCase();
     expect(metin).not.toMatch(/fire|ateş|ember|kor/);

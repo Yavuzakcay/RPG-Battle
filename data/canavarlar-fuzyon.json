@@ -1763,7 +1763,6 @@
    "ac": 14,
    "hp": 28,
    "speed": 35,
-   "fly": 60,
    "avatar": "boss/flamingo-giraffe.webp",
    "abilities": {
     "str": 16,
@@ -1796,10 +1795,7 @@
      "reachFt": 10
     }
    ],
-   "traits": "Flyby",
-   "unsupported": [
-    "Trait: Flyby"
-   ],
+   "traits": "",
    "creatureType": "beast",
    "kaynak": "fuzyon",
    "riders": {
@@ -2188,7 +2184,7 @@
   {
    "id": "cheetah-secretary",
    "name": "Secretary Cheetah",
-   "size": "L",
+   "size": "M",
    "ac": 11,
    "hp": 35,
    "speed": 30,
@@ -2359,9 +2355,9 @@
   {
    "id": "kanga-chimp",
    "name": "Kanga Chimp",
-   "size": "L",
-   "ac": 12,
-   "hp": 24,
+   "size": "M",
+   "ac": 13,
+   "hp": 38,
    "speed": 40,
    "avatar": "boss/kanga-chimp.webp",
    "abilities": {
@@ -2373,38 +2369,38 @@
     "cha": 10
    },
    "darkvision": 60,
-   "cr": "1/2",
+   "cr": "1",
    "multiattack": true,
    "attacks": [
     {
-     "name": "Rend",
+     "name": "Kick",
      "bonus": 4,
-     "damage": "6 (1d8 + 2) Slashing damage.",
+     "damage": "6 (1d8 + 2) Bludgeoning damage.",
      "damageDice": "1d8+2",
-     "damageType": "slashing",
+     "damageType": "bludgeoning",
      "ranged": false,
      "reachFt": 5,
      "repeat": 1
     },
     {
-     "name": "Bite",
+     "name": "Fist",
      "bonus": 4,
-     "damage": "4 (1d4 + 2) Piercing damage.",
+     "damage": "4 (1d4 + 2) Bludgeoning damage.",
      "damageDice": "1d4+2",
-     "damageType": "piercing",
+     "damageType": "bludgeoning",
      "ranged": false,
      "reachFt": 5,
      "repeat": 1
     }
    ],
-   "traits": "Multiattack: The Kanga Chimp makes one Rend attack and one Bite attack.",
+   "traits": "Multiattack: The Kanga Chimp makes one Kick attack and one Fist attack.",
    "creatureType": "beast",
    "kaynak": "fuzyon"
   },
   {
    "id": "wolf-sheep",
    "name": "Sheep Wolf",
-   "size": "L",
+   "size": "M",
    "ac": 13,
    "hp": 15,
    "speed": 50,
@@ -2519,7 +2515,7 @@
    "name": "Giant Mosquito",
    "size": "H",
    "ac": 14,
-   "hp": 37,
+   "hp": 59,
    "speed": 20,
    "fly": 40,
    "avatar": "boss/giant-mosquito.webp",
@@ -2532,13 +2528,13 @@
     "cha": 6
    },
    "darkvision": 60,
-   "cr": "2",
+   "cr": "3",
    "attacks": [
     {
      "name": "Proboscis",
-     "bonus": 4,
-     "damage": "5 (1d6 + 2) Piercing damage. The giant mosquito attaches to the target. While attached, the giant mosquito can’t make Proboscis attacks, and the target takes 5 (2d4) Necrotic damage at the start of each of the giant mosquito’s turns. The giant mosquito can detach itself by spending 5 feet of its movement. The target or a creature within 5 feet of it can detach the giant mosquito as an action.",
-     "damageDice": "1d6+2",
+     "bonus": 6,
+     "damage": "6 (1d8 + 2) Piercing damage. The giant mosquito attaches to the target. While attached, the giant mosquito can’t make Proboscis attacks, and the target takes 5 (2d4) Necrotic damage at the start of each of the giant mosquito’s turns. The giant mosquito can detach itself by spending 5 feet of its movement. The target or a creature within 5 feet of it can detach the giant mosquito as an action.",
+     "damageDice": "1d8+2",
      "damageType": "piercing",
      "rider": ", and the stirge attaches to the target. While attached, the stirge can’t make Proboscis attacks, and the target takes 5 (2d4) Necrotic damage at the start of each of the stirge’s turns. The stirge can detach itself by spending 5 feet of its movement. The target or a creature within 5 feet of it can",
      "ranged": false,
@@ -5467,11 +5463,6 @@
   ],
   "flamingo-giraffe": [
    {
-    "anahtar": "flamingo-giraffe/trait:flyby",
-    "ad": "Flyby",
-    "tur": "trait"
-   },
-   {
     "anahtar": "flamingo-giraffe/action:bite",
     "ad": "Bite",
     "tur": "action"
@@ -5649,13 +5640,13 @@
     "tur": "action"
    },
    {
-    "anahtar": "kanga-chimp/action:rend",
-    "ad": "Rend",
+    "anahtar": "kanga-chimp/action:kick",
+    "ad": "Kick",
     "tur": "action"
    },
    {
-    "anahtar": "kanga-chimp/action:bite",
-    "ad": "Bite",
+    "anahtar": "kanga-chimp/action:fist",
+    "ad": "Fist",
     "tur": "action"
    }
   ],
@@ -5955,9 +5946,9 @@
    "saldiri": "3"
   },
   "kanga-chimp": {
-   "etiket": "1/2",
+   "etiket": "1",
    "tahmin": "1/2",
-   "savunma": "1/8",
+   "savunma": "1/4",
    "saldiri": "1"
   },
   "wolf-sheep": {
@@ -5973,10 +5964,10 @@
    "saldiri": "1/2"
   },
   "giant-mosquito": {
-   "etiket": "2",
-   "tahmin": "1/4",
-   "savunma": "1/4",
-   "saldiri": "1/2"
+   "etiket": "3",
+   "tahmin": "1/2",
+   "savunma": "1/2",
+   "saldiri": "1"
   }
  },
  "secenek": {
@@ -6004,7 +5995,10 @@
    "boyut": "ortalama"
   },
   "flamingo-giraffe": {
-   "boyut": "ortalama"
+   "boyut": "ortalama",
+   "ucmaYok": [
+    "pteranodon"
+   ]
   },
   "angora-budgie": {
    "boyut": "ortalama"
@@ -6036,6 +6030,9 @@
   },
   "cheetah-secretary": {
    "boyut": "ortalama",
+   "istisna": {
+    "size": "M"
+   },
    "ucmaYok": [
     "giant-vulture"
    ]
@@ -6051,12 +6048,31 @@
   },
   "kanga-chimp": {
    "boyut": "ortalama",
+   "istisna": {
+    "cr": "1",
+    "hp": 38,
+    "ac": 13,
+    "size": "M",
+    "saldiri": {
+     "Rend": {
+      "ad": "Kick",
+      "tur": "bludgeoning"
+     },
+     "Bite": {
+      "ad": "Fist",
+      "tur": "bludgeoning"
+     }
+    }
+   },
    "ucmaYok": [
     "hippogriff"
    ]
   },
   "wolf-sheep": {
-   "boyut": "ortalama"
+   "boyut": "ortalama",
+   "istisna": {
+    "size": "M"
+   }
   },
   "komodo-salamander": {
    "boyut": "ortalama",
@@ -6066,6 +6082,13 @@
   },
   "giant-mosquito": {
    "boyut": "H",
+   "istisna": {
+    "cr": "3",
+    "hp": 59,
+    "ac": 14,
+    "bonusEk": 2,
+    "zarKademe": 1
+   },
    "yalnizStat": [
     "ankylosaurus"
    ]

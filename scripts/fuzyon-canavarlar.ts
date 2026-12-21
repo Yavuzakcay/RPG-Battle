@@ -7,11 +7,11 @@ import { FUZYON_ANLATI, FUZYON_EK_NOT } from './lib/yeni-anlati.mjs';
 import fs from 'node:fs';
 import { P, aciklamaYaz, belgeBolumu, featKey } from './lib/katalog-cikti.mjs';
 import type { Monster } from '../src/data/types';
-import { fuzyonUret, type FuzyonBoyut, type FuzyonEbeveyn, type FuzyonSonuc } from '../src/rules/fuzyon';
+import { fuzyonUret, type FuzyonBoyut, type FuzyonIstisna, type FuzyonEbeveyn, type FuzyonSonuc } from '../src/rules/fuzyon';
 
 type Ebeveyn = string | { id: string; tr: string; en: string; ucmaYok?: boolean; yalnizStat?: boolean };
 /** `boyut`: FUZYON-50 kayıtlarında boyut kuralı (yoksa büyük olan); `yeni`: FUZYON-50 (anlatıya Kara Malek köken cümlesi). */
-interface Tanim { id: string; en: string; tr: string; a: Ebeveyn; b: Ebeveyn; boyut?: FuzyonBoyut; yeni?: true }
+interface Tanim { id: string; en: string; tr: string; a: Ebeveyn; b: Ebeveyn; boyut?: FuzyonBoyut; yeni?: true; istisna?: FuzyonIstisna }
 
 /**
  * Vekiller (görevin seçtirdiği dördü raporda gerekçeli; DECISIONS.md KESIM-VE-EKLEME):
@@ -43,7 +43,8 @@ const V50 = {
   timsah: { id: 'constrictor-snake', tr: 'Timsah', en: 'Crocodile' }, // Crocodile ve Giant Crocodile kullanıldı; iri, yüzen sürüngen
   ornitorenk: { id: 'venomous-snake', tr: 'Ornitorenk', en: 'Platypus' }, // küçük, yüzen, zehirli
   inek: { id: 'draft-horse', tr: 'İnek', en: 'Cow' }, // SRD'de sığır yok; iri çiftlik otçulu
-  flamingo: { id: 'pteranodon', tr: 'Flamingo', en: 'Flamingo' }, // uzun gagalı, sığ suda avlanan uçan
+  // FUZYON-50 ek (kullanıcı, 2026-12-21): çizimde kanat yok, uçma (ve Flyby) alınmaz.
+  flamingo: { id: 'pteranodon', tr: 'Flamingo', en: 'Flamingo', ucmaYok: true }, // uzun gagalı, sığ suda avlanan
   zurafa: { id: 'giant-elk', tr: 'Zürafa', en: 'Giraffe' }, // uzun boylu iri otçul (Celestial)
   angora: { id: 'rat', tr: 'Angora tavşanı', en: 'Angora rabbit' }, // SRD'de tavşan yok; küçük tüylü memeli
   muhabbet: { id: 'hawk', tr: 'Muhabbet kuşu', en: 'Budgie' }, // küçük kuş
@@ -116,13 +117,19 @@ const TANIMLAR: Tanim[] = [
   { id: 'toucan-tapir', en: 'Toucan Tapir', tr: 'Tukan Tapir', a: V50.tukan, b: V50.tapir, boyut: 'ortalama', yeni: true },
   { id: 'capy-snapper', en: 'Capy Snapper', tr: 'Kapibara Kaplumbağa', a: V50.kapibara, b: V50.kaplumbaga, boyut: 'ortalama', yeni: true },
   { id: 'olm-moray', en: 'Olm Moray', tr: 'Olm Müren', a: V50.olm, b: V50.murenOlm, boyut: 'ortalama', yeni: true },
-  { id: 'cheetah-secretary', en: 'Secretary Cheetah', tr: 'Çita Kâtip', a: V50.cita, b: V50.katipKusu, boyut: 'ortalama', yeni: true },
+  { id: 'cheetah-secretary', en: 'Secretary Cheetah', tr: 'Çita Kâtip', a: V50.cita, b: V50.katipKusu, boyut: 'ortalama', yeni: true,
+    istisna: { size: 'M' } }, // FUZYON-50 ek: çizim ölçeği; statlar ortalama
   { id: 'mole-cuttle', en: 'Mole Cuttle', tr: 'Köstebek Mürekkep', a: V50.kostebek, b: V50.murekkep, boyut: 'ortalama', yeni: true },
   { id: 'eagle-horse', en: 'Eagle Horse', tr: 'Kartal At', a: V50.kartal, b: 'warhorse', boyut: 'ortalama', yeni: true },
-  { id: 'kanga-chimp', en: 'Kanga Chimp', tr: 'Kanguru Şempanze', a: V50.kanguru, b: V50.sempanze, boyut: 'ortalama', yeni: true },
-  { id: 'wolf-sheep', en: 'Sheep Wolf', tr: 'Koyun Kurt', a: V50.kurt, b: V50.koyun, boyut: 'ortalama', yeni: true },
+  { id: 'kanga-chimp', en: 'Kanga Chimp', tr: 'Kanguru Şempanze', a: V50.kanguru, b: V50.sempanze, boyut: 'ortalama', yeni: true,
+    // FUZYON-50 ek (kullanıcı kararı): güçlendirme, Medium; Multiattack yumruk + tekme (zar ve bonus ortalamadan).
+    istisna: { cr: '1', hp: 38, ac: 13, size: 'M', saldiri: { Rend: { ad: 'Kick', tur: 'bludgeoning' }, Bite: { ad: 'Fist', tur: 'bludgeoning' } } } },
+  { id: 'wolf-sheep', en: 'Sheep Wolf', tr: 'Koyun Kurt', a: V50.kurt, b: V50.koyun, boyut: 'ortalama', yeni: true,
+    istisna: { size: 'M' } }, // FUZYON-50 ek: çizim ölçeği; statlar ortalama
   { id: 'komodo-salamander', en: 'Komodo Salamander', tr: 'Komodo Semender', a: V50.komodo, b: V50.semender, boyut: 'ortalama', yeni: true },
-  { id: 'giant-mosquito', en: 'Giant Mosquito', tr: 'Dev Sivrisinek', a: V50.sivrisinek, b: V50.filBoyu, boyut: 'H', yeni: true },
+  { id: 'giant-mosquito', en: 'Giant Mosquito', tr: 'Dev Sivrisinek', a: V50.sivrisinek, b: V50.filBoyu, boyut: 'H', yeni: true,
+    // FUZYON-50 ek (kullanıcı kararı): güçlendirme; yapışma kalıbı aynı, saldırı +2, hasar zarı bir kademe yukarı.
+    istisna: { cr: '3', hp: 59, ac: 14, bonusEk: 2, zarKademe: 1 } },
 ];
 
 // ------------------------------------------------------------------ veri
@@ -198,7 +205,7 @@ const DEFS: Def[] = TANIMLAR.map((t) => {
   const A = ebeveyn(t.a), B = ebeveyn(t.b);
   const avatar = GORSEL.fuzyon[t.id]?.dosya;
   if (!avatar || !fs.existsSync(P(`public/${avatar}`))) console.warn(`görsel yok: ${t.id}`);
-  const s = fuzyonUret({ id: t.id, name: t.en, avatar, ...(t.boyut ? { boyut: t.boyut } : {}) }, A, B);
+  const s = fuzyonUret({ id: t.id, name: t.en, avatar, ...(t.boyut ? { boyut: t.boyut } : {}), ...(t.istisna ? { istisna: t.istisna } : {}) }, A, B);
   const features: Def['features'] = [];
   for (const o of s.secim.ozellikler) {
     const k = `${o.ebeveyn}/trait:${slug(o.ad)}`;
@@ -274,7 +281,7 @@ const cikti = {
   cr: Object.fromEntries(DEFS.map((d) => [d.t.id, { etiket: d.s.crEtiket, tahmin: d.s.crTahmin.cr, savunma: d.s.crTahmin.defensive, saldiri: d.s.crTahmin.offensive }])),
   secenek: Object.fromEntries(DEFS.flatMap((d) => {
     const bay = (k: 'ucmaYok' | 'yalnizStat') => [d.A, d.B].filter((e) => e[k]).map((e) => e.m.id);
-    const o = { ...(d.t.boyut ? { boyut: d.t.boyut } : {}), ...(bay('ucmaYok').length ? { ucmaYok: bay('ucmaYok') } : {}), ...(bay('yalnizStat').length ? { yalnizStat: bay('yalnizStat') } : {}) };
+    const o = { ...(d.t.boyut ? { boyut: d.t.boyut } : {}), ...(d.t.istisna ? { istisna: d.t.istisna } : {}), ...(bay('ucmaYok').length ? { ucmaYok: bay('ucmaYok') } : {}), ...(bay('yalnizStat').length ? { yalnizStat: bay('yalnizStat') } : {}) };
     return Object.keys(o).length ? [[d.t.id, o]] : [];
   })),
 };

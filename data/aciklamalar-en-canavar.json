@@ -1986,7 +1986,6 @@
   "tentacle-cat/trait:water-breathing": "The tentacle cat can breathe only underwater. It can hold its breath for 1 hour outside water.",
   "tentacle-cat/action:scratch": "Melee Attack Roll: +4, reach 5 ft. Hit: 1 Slashing damage.",
   "tentacle-cat/action:tentacles": "Melee Attack Roll: +2, reach 10 ft. Hit: 7 (2d6) Bludgeoning damage. If the target is a Medium or smaller creature, it has the Grappled condition (escape DC 13) from all eight tentacles. While Grappled, the target has the Restrained condition.",
-  "flamingo-giraffe/trait:flyby": "The flamingo giraffe doesn’t provoke an Opportunity Attack when it flies out of an enemy’s reach.",
   "flamingo-giraffe/action:bite": "Melee Attack Roll: +5, reach 5 ft. Hit: 7 (1d8 + 3) Piercing damage.",
   "flamingo-giraffe/action:ram": "Melee Attack Roll: +5, reach 10 ft. Hit: 10 (2d6 + 3) Bludgeoning damage. If the target is a Huge or smaller creature and the flamingo giraffe moved 20+ feet straight toward it immediately before the hit, the target takes an extra 5 (2d4) Bludgeoning damage and has the Prone condition.",
   "angora-budgie/trait:agile": "The angora budgie doesn’t provoke an Opportunity Attack when it moves out of an enemy’s reach.",
@@ -2017,15 +2016,15 @@
   "eagle-horse/action:multiattack": "The eagle horse makes one Rend attack and one Hooves attack.",
   "eagle-horse/action:rend": "Melee Attack Roll: +5, reach 5 ft. Hit: 5 (1d4 + 3) Slashing damage.",
   "eagle-horse/action:hooves": "Melee Attack Roll: +5, reach 5 ft. Hit: 8 (2d4 + 3) Bludgeoning damage. If the target is a Large or smaller creature and the eagle horse moved 20+ feet straight toward it immediately before the hit, the target takes an extra 5 (2d4) Bludgeoning damage and has the Prone condition.",
-  "kanga-chimp/action:multiattack": "The kanga chimp makes one Rend attack and one Bite attack.",
-  "kanga-chimp/action:rend": "Melee Attack Roll: +4, reach 5 ft. Hit: 6 (1d8 + 2) Slashing damage.",
-  "kanga-chimp/action:bite": "Melee Attack Roll: +4, reach 5 ft. Hit: 4 (1d4 + 2) Piercing damage.",
+  "kanga-chimp/action:multiattack": "The kanga chimp makes one Kick attack and one Fist attack.",
+  "kanga-chimp/action:kick": "Melee Attack Roll: +4, reach 5 ft. Hit: 6 (1d8 + 2) Bludgeoning damage.",
+  "kanga-chimp/action:fist": "Melee Attack Roll: +4, reach 5 ft. Hit: 4 (1d4 + 2) Bludgeoning damage.",
   "wolf-sheep/trait:agile": "The sheep wolf doesn’t provoke an Opportunity Attack when it moves out of an enemy’s reach.",
   "wolf-sheep/action:bite": "Melee Attack Roll: +4, reach 5 ft. Hit: 6 (1d8 + 2) Piercing damage. The next attack roll made against the target before the start of the sheep wolf’s next turn has Advantage.",
   "wolf-sheep/action:ram": "Melee Attack Roll: +4, reach 5 ft. Hit: 4 (1d4 + 2) Bludgeoning damage.",
   "komodo-salamander/trait:spider-climb": "The komodo salamander can climb difficult surfaces, including along ceilings, without needing to make an ability check.",
   "komodo-salamander/action:bite-komodo-dragon": "Melee Attack Roll: +2, reach 5 ft. Hit: 4 (1d8) Piercing damage.",
   "komodo-salamander/action:bite-salamander": "Melee Attack Roll: +4, reach 5 ft. Hit: 1 Piercing damage.",
-  "giant-mosquito/action:proboscis": "Melee Attack Roll: +4, reach 5 ft. Hit: 5 (1d6 + 2) Piercing damage. The giant mosquito attaches to the target. While attached, the giant mosquito can’t make Proboscis attacks, and the target takes 5 (2d4) Necrotic damage at the start of each of the giant mosquito’s turns. The giant mosquito can detach itself by spending 5 feet of its movement. The target or a creature within 5 feet of it can detach the giant mosquito as an action."
+  "giant-mosquito/action:proboscis": "Melee Attack Roll: +6, reach 5 ft. Hit: 6 (1d8 + 2) Piercing damage. The giant mosquito attaches to the target. While attached, the giant mosquito can’t make Proboscis attacks, and the target takes 5 (2d4) Necrotic damage at the start of each of the giant mosquito’s turns. The giant mosquito can detach itself by spending 5 feet of its movement. The target or a creature within 5 feet of it can detach the giant mosquito as an action."
  }
 }

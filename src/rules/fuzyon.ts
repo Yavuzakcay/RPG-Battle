@@ -43,6 +43,28 @@ export interface FuzyonEbeveyn {
 /** FUZYON-50: boyut kuralı. Yoksa büyük olan (ilk 26 füzyon); `ortalama` basamak ortalaması buçuk yukarı; harf sabit boyut. */
 export type FuzyonBoyut = 'ortalama' | CreatureSize;
 
+/**
+ * FUZYON-50 ek (kullanıcı kararı 2026-12-21): "statlar ebeveyn ortalaması" kuralının bilinçli istisnası. Ortalama kayıt üretildikten
+ * sonra yalnız verilen alanlar değişir; yeni eylem türü yok (saldırı yine yakın dövüş, Multiattack yine iki saldırı).
+ */
+export interface FuzyonIstisna {
+  cr?: string;
+  hp?: number;
+  ac?: number;
+  size?: CreatureSize;
+  /** Her saldırının bonusuna eklenir. */
+  bonusEk?: number;
+  /** Hasar zarı bu kadar kademe yukarı (d4 → d6 → d8 → d10 → d12). */
+  zarKademe?: number;
+  /** Ebeveynin saldırı adı → füzyondaki ad ve hasar türü (zar ve bonus ortalamadan). */
+  saldiri?: Record<string, { ad: string; tur?: string }>;
+}
+const ZAR_KADEME = [4, 6, 8, 10, 12];
+const kademe = (zar: string, n: number) => zar.replace(/d(\d+)$/, (_m, y: string) => {
+  const i = ZAR_KADEME.indexOf(Number(y));
+  return `d${i < 0 ? y : ZAR_KADEME[Math.min(ZAR_KADEME.length - 1, i + n)]}`;
+});
+
 export interface FuzyonSecim {
   /** Seçilen özellik (ebeveyn kimliğiyle; açıklaması ebeveynin aynı anahtarından). */
   ozellikler: Array<{ ebeveyn: string; ad: string }>;
@@ -140,9 +162,10 @@ export const ortBoyut = (a: CreatureSize | undefined, b: CreatureSize | undefine
 const tip = (t: string) => t[0]!.toUpperCase() + t.slice(1);
 
 /** İki ebeveynden füzyon kaydı. `id`/`name` füzyonun; `avatar` jeton görseli. */
-export function fuzyonUret(f: { id: string; name: string; avatar?: string; boyut?: FuzyonBoyut }, A: FuzyonEbeveyn, B: FuzyonEbeveyn): FuzyonSonuc {
+export function fuzyonUret(f: { id: string; name: string; avatar?: string; boyut?: FuzyonBoyut; istisna?: FuzyonIstisna }, A: FuzyonEbeveyn, B: FuzyonEbeveyn): FuzyonSonuc {
   const abilities = Object.fromEntries(ABILITIES.map((k) => [k, ortYukari(A.m.abilities[k], B.m.abilities[k])])) as Record<Ability, number>;
-  const crEtiket = crEtiketi(A.m.cr, B.m.cr);
+  const ist = f.istisna ?? {};
+  const crEtiket = ist.cr ?? crEtiketi(A.m.cr, B.m.cr);
   const pb = profOfCr(crEtiket);
 
   // Hızlar.
@@ -180,15 +203,16 @@ export function fuzyonUret(f: { id: string; name: string; avatar?: string; boyut
     const yetenek = saldiriYetenegi(e.m, a);
     const mod = abilityMod(abilities[yetenek]);
     const p = zarParca(a.damageDice as string);
-    const dice = p.zar ? zarYaz(p.zar, mod) : String(p.k);
-    const yeniAd = ayni ? `${a.name} (${e.ad})` : a.name;
-    const type = a.damageType ?? 'bludgeoning';
+    const dice = p.zar ? zarYaz(ist.zarKademe ? kademe(p.zar, ist.zarKademe) : p.zar, mod) : String(p.k);
+    const yeni = ist.saldiri?.[a.name];
+    const yeniAd = yeni?.ad ?? (ayni ? `${a.name} (${e.ad})` : a.name);
+    const type = yeni?.tur ?? a.damageType ?? 'bludgeoning';
     const avgTxt = p.zar ? `${Math.max(1, Math.floor(ortalama(dice)))} (${dice.replace(/([+-])/, ' $1 ')})` : dice;
     saldirilar.push({ ebeveyn: e.m.id, ad: a.name, yeniAd, yetenek });
     if (e.ekler?.[a.name]) riders[yeniAd] = e.ekler[a.name];
     return {
       // Ek etki metni üreticide ebeveynin İngilizce açıklamasından eklenir (kayıttaki `rider` alanı ebeveyninki).
-      name: yeniAd, bonus: pb + mod, damage: `${avgTxt} ${tip(type)} damage.`, damageDice: dice, damageType: type,
+      name: yeniAd, bonus: pb + mod + (ist.bonusEk ?? 0), damage: `${avgTxt} ${tip(type)} damage.`, damageDice: dice, damageType: type,
       ...(a.rider ? { rider: a.rider } : {}),
       ranged: !!a.ranged, ...(a.reachFt !== undefined ? { reachFt: a.reachFt } : {}), ...(a.range ? { range: a.range } : {}),
       ...(multi ? { repeat: 1 } : {}),
@@ -204,8 +228,8 @@ export function fuzyonUret(f: { id: string; name: string; avatar?: string; boyut
   ];
   const rec: Monster = {
     id: f.id, name: f.name,
-    size: !f.boyut ? BUYUK(A.m.size, B.m.size) : f.boyut === 'ortalama' ? ortBoyut(A.m.size, B.m.size) : f.boyut,
-    ac: ortYukari(A.m.ac, B.m.ac), hp: ortYukari(A.m.hp, B.m.hp), speed: yurume,
+    size: ist.size ?? (!f.boyut ? BUYUK(A.m.size, B.m.size) : f.boyut === 'ortalama' ? ortBoyut(A.m.size, B.m.size) : f.boyut),
+    ac: ist.ac ?? ortYukari(A.m.ac, B.m.ac), hp: ist.hp ?? ortYukari(A.m.hp, B.m.hp), speed: yurume,
     ...(hiz.fly ? { fly: hiz.fly } : {}), ...(hiz.swim ? { swim: hiz.swim } : {}),
     ...(f.avatar ? { avatar: f.avatar } : {}),
     abilities,
