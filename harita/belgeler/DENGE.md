@@ -2,6 +2,41 @@
 
 5. seviye 5 kişilik parti (Bor, Mira, Tavi, Sela, Kael), her senaryo 200 savaş, tohum 1–200, iki taraf da yapay zekâ ile. Komut: `npm run sim -- 200`. Hedef: parti galibiyeti %60–80. Canavar sayıları ve değerleri değiştirilmedi.
 
+## Not: GEM-KADEME (2026-12-21, kural sürümü 159) — taş ejderha satırları katı hedefe, kol başına 1 kademe
+
+Ayrıntı DECISIONS.md GEM-KADEME. Kullanıcı çerçevesi: bütün gem satırları katı hedefe gelene dek iki yönlü ayar (parti fazla
+kazanıyorsa ejderha 1 kademe güçlenir, az kazanıyorsa zayıflar), tur başına satır başına tek kol, kol sırası hasar → can → isabet → DC
+→ AC (can/hasar 0,05, diğerleri 1); kol ±%25 sınırına ya da can sırası sınırına gelince ya da adım zarı hiç değiştirmiyorsa sonraki kol;
+en çok 4 tur; renkli ejderhalar sonraki görev. Ölçüm: 100 tohum, Normal, hazırlıklı kol, `k18-fighter,k18-wizard`, `--kural-surumu 159`,
+değer iki sıranın ortalaması. Parti seviyesi evreye göre: Yavru 5, Genç 10, Yetişkin 15, Kadim 20. Yalnız `gem-tam3.json` `s158`/`s159`.
+
+| Satır | Katı hedef | Önce | Tur 1 | Tur 2 | Tur 3 | Tur 4 | Fighter / Wizard (son) | Kilit |
+|---|---|---|---|---|---|---|---|---|
+| Alphatiny (Yavru) | %65–70 | %74 | hasar 1,25: %74 | isabet +2: %72 | isabet +3: %71 | DC +1: **%67** | 68 z1 / 66 z2 | z3, bekliyor |
+| Deltatiny (Yavru) | %65–70 | %76 | hasar 0,85: **%68** | | | | 65 / 70 | kilitli |
+| Omegatiny (Yavru) | %65–70 | %60 | isabet −3: %59 | AC −3: %63 | AC −4: **%67** | | 68 / 66 | kilitli |
+| Gammatiny (Yavru) | %65–70 | %75 | can 0,92: **%69** | | | | 69 / 69 | kilitli |
+| Alphanair (Genç) | %50–65 | %55 z2 | **%53** (eşlikçi değişti) | %54 | | %54 | 53 z1 / 55 | z1, bekliyor |
+| Deltanair (Genç) | %50–65 | %68 | hasar 0,9: **%62** | | | | 61 / 62 | kilitli |
+| Omeganair (Genç) | %50–65 | %37 | hasar 1,1: **%53** | | | | 56 / 50 | kilitli |
+| Sigmanair (Genç) | %50–65 | %66 | hasar 1,2: **%61** | | | | 61 / 60 | kilitli |
+| Alphanite (Yetişkin) | %30–50 | %60 | can 1,25: %56 | isabet +4: %56 | DC +4: %57 | AC +4: **%48** | 51 z1 / 45 | z1, bekliyor |
+| Gammanite (Yetişkin) | %30–50 | %26 | hasar 0,95: **%30** | | | | 30 z1 / 29 | z1, bekliyor |
+| Deltazar (Kadim) | %20–30 | %19 z3 | hasar 0,8: **%30** | | | | 33 z1 / 26 | z1, bekliyor |
+| Omegazar (Kadim) | %20–30 | %23 (50 t.) | değişmedi: **%22** | | | | 20 / 24 z1 | z1, bekliyor |
+| Gammazar (Kadim) | %20–30 | %19 z1 | hasar 0,9: **%25** | | | | 23 / 26 | kilitli |
+| Sigmazar (Kadim) | %20–30 | %47 | hasar 0,9: **%29** | | | | 34 / 23 | kilitli |
+
+Zaten katı hedefte olan ve değişmeyen satırlar: Sigmatiny %66, Gammanair %61, Deltanite %33, Omeganite %41, Sigmanite %33,
+Alphazar %26.
+
+**Sonuç:** 20 satırın hepsi katı hedefte; 6'sı (Alphatiny, Alphanair, Alphanite, Gammanite, Deltazar, Omegazar) tur sınırına takılan
+tohum (z) yüzünden kilitte "bekliyor" (eski kayıt duruyor; tohumlar sabit, yeniden ölçüm aynı sonucu verir). Atlanan adımlar: Gammatiny
+hasar 0,9 → 0,95 hiçbir zarı değiştirmedi (yuvarlama) → can; Alphatiny can 1,18 → 1,23 Yavru/Genç can sırasını bozdu (%87 > %85; en
+çok 1,20) → isabet; Alphanite hasar zaten 1,25 → can; Omegatiny hasar ve can 0,75, isabet −3 ve DC −3 sınır sayıldı → AC.
+Etkisiz kollar: Alphanite isabet +4 ve DC +4 sonucu değiştirmedi (%56 → %56 → %57; AC +4 %48), Omegatiny isabet −3 (%60 → %59).
+Hasar adımı küçük zarda büyük sıçrar (Deltatiny Claw 2d8 → 3d8).
+
 ## Not: GEM-SIRA-DUZELT (2026-12-20, kural sürümü 159) — taş ejderhanın 7 Normal satırı katı hedefe, tek tur
 
 Ayrıntı DECISIONS.md GEM-SIRA-DUZELT. Kullanıcı çerçevesi: takas yok, her satır yalnız kendi evresinin katı hedefine (Genç %50–65,
