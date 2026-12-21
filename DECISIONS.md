@@ -2,6 +2,75 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## FUZYON-50: 20 yeni füzyon, toplam 50 (2026-12-21; yeni mekanik yok, kural sürümü ve kayıt sürümü değişmedi)
+
+- **Ne (kullanıcı görevi):** `data/canavarlar-fuzyon.json` 26 → 46 kayıt (+ FUZYON-EK-4'ün dördü = Füzyon sekmesinde 50). Hat aynı:
+  `scripts/fuzyon-canavarlar.ts` + `src/rules/fuzyon.ts` `fuzyonUret` (statlar iki ebeveynin ortalaması), görseller
+  `scripts/yeni-canavar-gorsel.mjs` → `public/boss/<id>.webp` (512 px, macenta anahtar). Ham çizimler (`assets-ham/fuzyon/`) depoya girmez.
+- **Yeni 20 (id, ad, ebeveyn → SRD vekili, boyut, CR, HP, AC, hız):**
+
+  | id | TR / EN | ebeveynler (vekil) | boyut | CR | HP | AC | hız |
+  |---|---|---|---|---|---|---|---|
+  | ant-zebra | Karınca Zebra / Ant Zebra | Karınca → Giant Wasp (uçmasız) + Zebra → Pony | M | 1/4 | 17 | 12 | 25 |
+  | web-tiger | Örümcek Kaplan / Web Tiger | Giant Spider + Beyaz kaplan → Lion | L | 1 | 24 | 13 | 40 |
+  | platypus-croc | Zırhlı Ornitorenk / Armored Platypus | Timsah → Constrictor Snake + Ornitorenk → Venomous Snake | M | 1/4 | 9 | 13 | 30, yüzme 30 |
+  | whale-cow | İnek Balina / Whale Cow | İnek → Draft Horse + Killer Whale | H | 2 | 53 | 11 | 25, yüzme 60 |
+  | tentacle-cat | Ahtapot Kedi / Tentacle Cat | Cat + Giant Octopus (Tentacles: yakalama kalıbı) | M | 1/2 | 24 | 12 | 25, yüzme 60 |
+  | flamingo-giraffe | Flamingo Zürafa / Flamingo Giraffe | Flamingo → Pteranodon (uçmasız) + Zürafa → Giant Elk | L | 1 | 28 | 14 | 35 |
+  | angora-budgie | Angora Muhabbet / Angora Budgie | Angora → Rat + Muhabbet kuşu → Hawk | T | 0 | 1 | 12 | 15, uçma 60 |
+  | armor-ostrich | Zırhlı Deve Kuşu / Armored Ostrich | Armadillo → Giant Centipede + Deve kuşu → Axe Beak | M | 1/4 | 14 | 13 | 40 |
+  | parrot-moray | Papağan Müren / Parrot Moray | Müren → Hunter Shark + Papağan balığı → Seahorse (yalnız sayı) | M | 1 | 23 | 12 | 5, yüzme 30 |
+  | walrus-yak | Mors Yak / Walrus Yak | Mors → Plesiosaurus + Yak → Mule | L | 1 | 40 | 12 | 30, yüzme 40 |
+  | toucan-tapir | Tukan Tapir / Toucan Tapir | Tukan → Giant Owl + Tapir → Pegasus (ikisi uçmasız) | L | 1 | 39 | 12 | 35 |
+  | capy-snapper | Kapibara Kaplumbağa / Capy Snapper | Kapibara → Giant Weasel + Kaplumbağa → Giant Crab | M | 1/8 | 11 | 14 | 35, yüzme 30 |
+  | olm-moray | Olm Müren / Olm Moray | Olm → Frog + Müren → Giant Venomous Snake | S | 1/8 | 6 | 13 | 30, yüzme 30 |
+  | cheetah-secretary | Çita Kâtip / Secretary Cheetah | Çita → Giant Hyena + Kâtip kuşu → Giant Vulture (uçmasız) | M* | 1 | 35 | 11 | 30 |
+  | mole-cuttle | Köstebek Mürekkep / Mole Cuttle | Köstebek → Weasel + Mürekkep balığı → Giant Constrictor Snake | M | 1 | 31 | 13 | 30, yüzme 30 |
+  | eagle-horse | Kartal At / Eagle Horse | Kartal → Giant Eagle (uçmasız) + Warhorse | L | 1 | 23 | 12 | 35 |
+  | kanga-chimp | Kanguru Şempanze / Kanga Chimp | Kanguru → Hippogriff (uçmasız) + Şempanze → Blink Dog | M* | 1* | 38* | 13* | 40 |
+  | wolf-sheep | Koyun Kurt / Sheep Wolf | Kurt → Worg + Koyun → Deer | M* | 1/4 | 15 | 13 | 50 |
+  | komodo-salamander | Komodo Semender / Komodo Salamander | Komodo → Giant Lizard + Semender → Flying Snake (uçmasız) | M | 1/4 | 12 | 13 | 35, yüzme 30 |
+  | giant-mosquito | Dev Sivrisinek / Giant Mosquito | Sivrisinek → Stirge + Fil boyu → Ankylosaurus (yalnız sayı) | H | 3* | 59* | 14 | 20, uçma 40 |
+
+  `*`: aşağıdaki "Ortalama istisnaları".
+- **Ortalama istisnaları (kullanıcı kararı 2026-12-21; "statlar ebeveyn ortalaması" kuralının bilinçli istisnası):** üretici ortalama
+  kaydı üretir, sonra yalnız verilen alanları değiştirir (`src/rules/fuzyon.ts` `FuzyonIstisna`, kayıtta `secenek[id].istisna`; test aynı
+  girişle yeniden üretir). Yeni eylem türü yok.
+
+  | id | eski (ortalama) | yeni |
+  |---|---|---|
+  | giant-mosquito | CR 2, HP 37, AC 14; Proboscis +4, 1d6 + 2 | CR 3, HP 59, AC 14; Proboscis +6, 1d8 + 2 (saldırı +2, zar bir kademe); yapışma kalıbı aynı, Huge, uçar |
+  | kanga-chimp | Large, CR 1/2, HP 24, AC 12; Multiattack Rend 1d8 + 2 kesici + Bite 1d4 + 2 delici | Medium, CR 1, HP 38, AC 13; Multiattack Kick 1d8 + 2 + Fist 1d4 + 2 ezici (zar ve bonus ortalamadan) |
+
+  Yalnız boyut etiketi (çizim ölçeği; HP/AC/CR ortalamadan, yeniden hesaplanmadı): Koyun Kurt ve Çita Kâtip L → M. Flamingo Zürafa'nın
+  uçması (60 ft) ve Flyby'ı kalktı: çizimde kanat yok, Pteranodon vekili uçmasız (yalnız hız ve özellik değişti). Wild Shape listesi aynı.
+- **Boyut ↔ çizim karşılaştırması (yalnız rapor, değiştirilmedi):** Web Tiger L ve Walrus Yak L tutarlı; Toucan Tapir L sınırda (tapir
+  gövdesi M ile L arası). Tutarsız görünenler: Whale Cow H, çizimde inek boyunda yunus gövdesi (L daha uygun); Armored Ostrich M, çizimde
+  deve kuşu boyunda uzun bacaklı (L daha uygun; vekil Axe Beak da L).
+- **Vekil kuralı:** her SRD ebeveyni 50 füzyon arasında en çok bir kez. Kullanılmamış hayvan 31 kalmıştı, 20 füzyon 40 ebeveyn ister: uygun
+  hayvan kalmayınca hayvan biçimli SRD yaratığı vekil (Pegasus, Hippogriff, Blink Dog, Worg, Giant Hyena…); füzyonun türü yine `beast`.
+  Zayıf eşleşmeler (biçim tutmuyor, yalnız sayı yakın): Armadillo → Giant Centipede, Tapir → Pegasus, Çita → Giant Hyena, Mürekkep balığı →
+  Giant Constrictor Snake, Kanguru → Hippogriff, Şempanze → Blink Dog, Semender → Flying Snake. Kullanıcı isterse vekil değiştirilir
+  (`scripts/fuzyon-canavarlar.ts` `V50`).
+- **Çakışma çözümleri:** görevin önerdiği doğrudan ebeveynler zaten kullanılıyordu: Kaplan (Quill-pard), At/Riding Horse (Lake-horse),
+  Kartal (Skyelk), Fil (Hortumlu Penguen), Kurt (Azılı Kurt), Timsah ve Giant Crocodile (Yüzgeçli Timsah, Kapan Çene), Ahtapot (Kollu
+  Denizatı), Zürafa (SRD'de yok). Yerine Lion, Warhorse, Giant Eagle, Ankylosaurus, Worg, Constrictor Snake, Giant Octopus, Giant Elk.
+  İlk denemede Hunter Shark Mors Yak'a "Water Breathing" verdiği için Mors → Plesiosaurus (nefes tutar), Müren → Hunter Shark yapıldı.
+  **Eski çifte kullanım (değiştirilmedi):** Owl (Baykuş Kurt, Deve Kuşu) ve Reef Shark (Yüzgeçli Timsah, Fener Yunusu); değiştirmek eski
+  statları ve Wild Shape biçimi Fener Yunusu'nu bozardı. Test bu ikisini sabitler.
+- **Boyut:** yeni 20'de iki ebeveynin ortalaması (`boyut: 'ortalama'`, `ortBoyut`, buçuk yukarı); eski 26 eski kuralla (büyük olan).
+  Dev Sivrisinek Huge (görev istisnası); fil boyu için Ankylosaurus yalnız sayı verir (`yalnizStat`: özellik/saldırı/Multiattack yok).
+- **Görev kuralları:** Dev Sivrisinek'in kan emmesi Stirge'nin KARAR104 yapışma kalıbı (`data/canavar-ekleri-a2.json`
+  `giant-mosquito:Proboscis` = `stirge:Proboscis` kopyası, üretici yazar); Kartal At uçmaz; Komodo Semender'de ateş yok (vekil Flying
+  Snake, görsel v2); Ahtapot Kedi'nin saldırısı Giant Octopus Tentacles (yakalama). Wild Shape listesi aynı altı (`data/fuzyon-bicim.json`).
+- **Üretici eki:** kayıtta `secenek` (boyut, `ucmaYok`, `yalnizStat`; test yeniden üretimde okur); yeni kayıtların anlatısının sonunda
+  FUZYON-EK-4 notu (anlatı 2 cümle); açıklama metninde Stirge/Giant Elk biçimli ek etkiler ve "at"/"horse" gönderimi füzyonun adıyla
+  (yalnız yeni kayıtlarda; eski 26'nın kayıt ve açıklamaları bayt bayt aynı).
+- **Kesim:** iki kolaj panelinde kutunun köşesi komşu figüre değdi (Papağan Müren'de mors boynuzu, Mors Yak'ta müren kuyruğu): zemin rengi
+  yanlış seçiliyordu; yeni `boya` seçeneği köşeyi kesimden önce macentaya boyar. Flamingo Zürafa'daki ince çizik `enBuyuk` ile atıldı.
+  Kontrol sayfaları `harita/belgeler/yeni-canavar-kontrol/fuzyon-*.jpg`.
+- **Kanıt:** typecheck, ilgili testler (`src/data/fuzyon.test.ts` FUZYON-50 bölümü, Dungeondex, Wild Shape, jeton sığdırma, anlatı),
+  build, check:harita (166/166; ilk koşuda volkan v2 tarayıcı çökmesi, tekrarda geçti). Ekran `docs/sabah/fuzyon-50/dev-sivrisinek.jpg` (Füzyon sekmesi 50 kayıt, Dev Sivrisinek kartı).
 ## APK-BOYUT: APK çıktısında webp yeniden sıkıştırma ve webm yedeği; jetonlar q85 (2026-12-20, jeton onayı 2026-12-21; kural sürümü 159, SAVE_VERSION 43, oda protokolü aynı)
 
 - **Karar:** Play temel paket sınırı (200 MB, sıkıştırılmış) için önce küçültme (Seçenek A), Play Asset Delivery (B) yalnız plan. Dönüşüm yalnız `npm run build:apk` çıktısında (`scripts/apk-sikistir.mjs`, son adım); `public/`, `assets-ham/` ve web yapısı değişmez.

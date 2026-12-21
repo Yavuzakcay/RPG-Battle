@@ -1,5 +1,5 @@
 {
- "_not": "Görev KESIM-VE-EKLEME B: 26 füzyon hayvanın taban kaydı (iki ebeveynin ortalaması; kural src/rules/fuzyon.ts, tablo harita/belgeler/YENI-CANAVARLAR-TASARIM.md §5). `npx vite-node scripts/fuzyon-canavarlar.ts` üretir, elle düzenlenmez. `canavarlar`: Monster biçimi (`kaynak: fuzyon`, tür Beast); `loadMonsters` `katalogMonsters` dizisine ekler (SRD listesi 330 kalır; Wild Shape/Polymorph havuzları yalnız SRD listesinden, füzyon girmez). `kaynak`: iki ebeveynin kimliği (vekilde vekil kaydın kimliği, `vekil` gerçek hayvan adı). `yer`: grup \"Füzyon\" ve ortam (ebeveyn ortamlarının birleşimi). `dex`: Dungeondex yan tablosu. `adlar`: TR/EN ad. `ebeveyn`: Dungeondex'te yazan ebeveyn adları. `ozellikler`: Dungeondex özellik/eylem listesi. `cr`: etiket ve CR tahmincisi (data/cr-tahmini.json).",
+ "_not": "Görev KESIM-VE-EKLEME B: 26 füzyon hayvanın taban kaydı (iki ebeveynin ortalaması; kural src/rules/fuzyon.ts, tablo harita/belgeler/YENI-CANAVARLAR-TASARIM.md §5). `npx vite-node scripts/fuzyon-canavarlar.ts` üretir, elle düzenlenmez. `canavarlar`: Monster biçimi (`kaynak: fuzyon`, tür Beast); `loadMonsters` `katalogMonsters` dizisine ekler (SRD listesi 330 kalır; Wild Shape/Polymorph havuzları yalnız SRD listesinden, füzyon girmez). `kaynak`: iki ebeveynin kimliği (vekilde vekil kaydın kimliği, `vekil` gerçek hayvan adı). `yer`: grup \"Füzyon\" ve ortam (ebeveyn ortamlarının birleşimi). `dex`: Dungeondex yan tablosu. `adlar`: TR/EN ad. `ebeveyn`: Dungeondex'te yazan ebeveyn adları. `ozellikler`: Dungeondex özellik/eylem listesi. `cr`: etiket ve CR tahmincisi (data/cr-tahmini.json). `secenek` (FUZYON-50): üretim seçenekleri (boyut kuralı; `ucmaYok`/`yalnizStat` ebeveyn kimlikleri), test aynı seçeneklerle yeniden üretir.",
  "canavarlar": [
   {
    "id": "tuskwolf",
@@ -1478,6 +1478,1079 @@
    ],
    "creatureType": "beast",
    "kaynak": "fuzyon"
+  },
+  {
+   "id": "ant-zebra",
+   "name": "Ant Zebra",
+   "size": "M",
+   "ac": 12,
+   "hp": 17,
+   "speed": 25,
+   "avatar": "boss/ant-zebra.webp",
+   "abilities": {
+    "str": 13,
+    "dex": 12,
+    "con": 12,
+    "int": 2,
+    "wis": 11,
+    "cha": 5
+   },
+   "cr": "1/4",
+   "attacks": [
+    {
+     "name": "Sting",
+     "bonus": 3,
+     "damage": "4 (1d6 + 1) Piercing damage.",
+     "damageDice": "1d6+1",
+     "damageType": "piercing",
+     "rider": "+ 2d4 poison",
+     "ranged": false,
+     "reachFt": 5
+    },
+    {
+     "name": "Hooves",
+     "bonus": 3,
+     "damage": "3 (1d4 + 1) Bludgeoning damage.",
+     "damageDice": "1d4+1",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 5
+    }
+   ],
+   "traits": "",
+   "creatureType": "beast",
+   "kaynak": "fuzyon",
+   "riders": {
+    "Sting": {
+     "extra": [
+      {
+       "dice": "2d4",
+       "type": "poison"
+      }
+     ],
+     "status": "uygulandı"
+    }
+   }
+  },
+  {
+   "id": "web-tiger",
+   "name": "Web Tiger",
+   "size": "L",
+   "ac": 13,
+   "hp": 24,
+   "speed": 40,
+   "avatar": "boss/web-tiger.webp",
+   "abilities": {
+    "str": 16,
+    "dex": 16,
+    "con": 12,
+    "int": 3,
+    "wis": 12,
+    "cha": 6
+   },
+   "darkvision": 60,
+   "cr": "1",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Bite",
+     "bonus": 5,
+     "damage": "7 (1d8 + 3) Piercing damage.",
+     "damageDice": "1d8+3",
+     "damageType": "piercing",
+     "rider": "+ 2d6 poison",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 1
+    },
+    {
+     "name": "Rend",
+     "bonus": 5,
+     "damage": "7 (1d8 + 3) Slashing damage.",
+     "damageDice": "1d8+3",
+     "damageType": "slashing",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 1
+    }
+   ],
+   "traits": "Spider Climb, Pack Tactics. Multiattack: The Web Tiger makes one Bite attack and one Rend attack.",
+   "packTactics": true,
+   "unsupported": [
+    "Hız: Climb 30 ft (yalnızca yürüme/uçma kullanılır)",
+    "Trait: Spider Climb"
+   ],
+   "creatureType": "beast",
+   "kaynak": "fuzyon",
+   "riders": {
+    "Bite": {
+     "extra": [
+      {
+       "dice": "2d6",
+       "type": "poison"
+      }
+     ],
+     "status": "uygulandı"
+    }
+   }
+  },
+  {
+   "id": "platypus-croc",
+   "name": "Armored Platypus",
+   "size": "M",
+   "ac": 13,
+   "hp": 9,
+   "speed": 30,
+   "swim": 30,
+   "avatar": "boss/platypus-croc.webp",
+   "abilities": {
+    "str": 9,
+    "dex": 15,
+    "con": 12,
+    "int": 1,
+    "wis": 10,
+    "cha": 3
+   },
+   "cr": "1/4",
+   "attacks": [
+    {
+     "name": "Bite (Crocodile)",
+     "bonus": 1,
+     "damage": "3 (1d8 - 1) Piercing damage.",
+     "damageDice": "1d8-1",
+     "damageType": "piercing",
+     "ranged": false,
+     "reachFt": 5
+    },
+    {
+     "name": "Bite (Platypus)",
+     "bonus": 4,
+     "damage": "4 (1d4 + 2) Piercing damage.",
+     "damageDice": "1d4+2",
+     "damageType": "piercing",
+     "rider": "+ 1d6 poison",
+     "ranged": false,
+     "reachFt": 5
+    }
+   ],
+   "traits": "",
+   "unsupported": [
+    "Duyu: Blindsight 10 ft"
+   ],
+   "creatureType": "beast",
+   "kaynak": "fuzyon",
+   "riders": {
+    "Bite (Platypus)": {
+     "extra": [
+      {
+       "dice": "1d6",
+       "type": "poison"
+      }
+     ],
+     "status": "uygulandı"
+    }
+   }
+  },
+  {
+   "id": "whale-cow",
+   "name": "Whale Cow",
+   "size": "H",
+   "ac": 11,
+   "hp": 53,
+   "speed": 25,
+   "swim": 60,
+   "avatar": "boss/whale-cow.webp",
+   "abilities": {
+    "str": 19,
+    "dex": 12,
+    "con": 14,
+    "int": 3,
+    "wis": 12,
+    "cha": 7
+   },
+   "cr": "2",
+   "attacks": [
+    {
+     "name": "Hooves",
+     "bonus": 6,
+     "damage": "6 (1d4 + 4) Bludgeoning damage.",
+     "damageDice": "1d4+4",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 5
+    },
+    {
+     "name": "Bite",
+     "bonus": 6,
+     "damage": "21 (5d6 + 4) Piercing damage.",
+     "damageDice": "5d6+4",
+     "damageType": "piercing",
+     "ranged": false,
+     "reachFt": 5
+    }
+   ],
+   "traits": "Hold Breath",
+   "unsupported": [
+    "Duyu: Blindsight 120 ft",
+    "Trait: Hold Breath"
+   ],
+   "creatureType": "beast",
+   "kaynak": "fuzyon"
+  },
+  {
+   "id": "tentacle-cat",
+   "name": "Tentacle Cat",
+   "size": "M",
+   "ac": 12,
+   "hp": 24,
+   "speed": 25,
+   "swim": 60,
+   "avatar": "boss/tentacle-cat.webp",
+   "abilities": {
+    "str": 10,
+    "dex": 14,
+    "con": 12,
+    "int": 4,
+    "wis": 11,
+    "cha": 6
+   },
+   "darkvision": 60,
+   "cr": "1/2",
+   "attacks": [
+    {
+     "name": "Scratch",
+     "bonus": 4,
+     "damage": "1 Slashing damage.",
+     "damageDice": "1",
+     "damageType": "slashing",
+     "ranged": false,
+     "reachFt": 5
+    },
+    {
+     "name": "Tentacles",
+     "bonus": 2,
+     "damage": "7 (2d6) Bludgeoning damage. If the target is a Medium or smaller creature, it has the Grappled condition (escape DC 13) from all eight tentacles. While Grappled, the target has the Restrained condition.",
+     "damageDice": "2d6",
+     "damageType": "bludgeoning",
+     "rider": "If the target is a Medium or smaller creature, it has the Grappled condition (escape DC 13) from all eight tentacles. While Grappled, the target has the Restrained condition.",
+     "ranged": false,
+     "reachFt": 10
+    }
+   ],
+   "traits": "Jumper, Water Breathing",
+   "unsupported": [
+    "Hız: Climb 40 ft (yalnızca yürüme/uçma kullanılır)",
+    "Trait: Jumper",
+    "Trait: Water Breathing"
+   ],
+   "creatureType": "beast",
+   "kaynak": "fuzyon",
+   "riders": {
+    "Tentacles": {
+     "grapple": {
+      "escapeDc": 13,
+      "restrained": true,
+      "maxSize": "M"
+     },
+     "status": "uygulandı"
+    }
+   }
+  },
+  {
+   "id": "flamingo-giraffe",
+   "name": "Flamingo Giraffe",
+   "size": "L",
+   "ac": 14,
+   "hp": 28,
+   "speed": 35,
+   "avatar": "boss/flamingo-giraffe.webp",
+   "abilities": {
+    "str": 16,
+    "dex": 17,
+    "con": 12,
+    "int": 5,
+    "wis": 12,
+    "cha": 8
+   },
+   "darkvision": 90,
+   "cr": "1",
+   "attacks": [
+    {
+     "name": "Bite",
+     "bonus": 5,
+     "damage": "7 (1d8 + 3) Piercing damage.",
+     "damageDice": "1d8+3",
+     "damageType": "piercing",
+     "ranged": false,
+     "reachFt": 5
+    },
+    {
+     "name": "Ram",
+     "bonus": 5,
+     "damage": "10 (2d6 + 3) Bludgeoning damage. If the target is a Huge or smaller creature and the flamingo giraffe moved 20+ feet straight toward it immediately before the hit, the target takes an extra 5 (2d4) Bludgeoning damage and has the Prone condition.",
+     "damageDice": "2d6+3",
+     "damageType": "bludgeoning",
+     "rider": "+ 2d4 radiant If the target is a Huge or smaller creature and the elk moved 20+ feet straight toward it immediately before the hit, the target takes an extra 5 (2d4) Bludgeoning damage and has the Prone condition.",
+     "ranged": false,
+     "reachFt": 10
+    }
+   ],
+   "traits": "",
+   "creatureType": "beast",
+   "kaynak": "fuzyon",
+   "riders": {
+    "Ram": {
+     "extra": [
+      {
+       "dice": "2d4",
+       "type": "radiant"
+      }
+     ],
+     "charge": {
+      "feet": 20,
+      "maxSize": "H",
+      "extra": [
+       {
+        "dice": "2d4",
+        "type": "bludgeoning"
+       }
+      ],
+      "prone": true
+     },
+     "status": "uygulandı"
+    }
+   }
+  },
+  {
+   "id": "angora-budgie",
+   "name": "Angora Budgie",
+   "size": "T",
+   "ac": 12,
+   "hp": 1,
+   "speed": 15,
+   "fly": 60,
+   "avatar": "boss/angora-budgie.webp",
+   "abilities": {
+    "str": 4,
+    "dex": 14,
+    "con": 9,
+    "int": 2,
+    "wis": 12,
+    "cha": 5
+   },
+   "darkvision": 30,
+   "cr": "0",
+   "attacks": [
+    {
+     "name": "Bite",
+     "bonus": 4,
+     "damage": "1 Piercing damage.",
+     "damageDice": "1",
+     "damageType": "piercing",
+     "ranged": false,
+     "reachFt": 5
+    },
+    {
+     "name": "Talons",
+     "bonus": 4,
+     "damage": "1 Slashing damage.",
+     "damageDice": "1",
+     "damageType": "slashing",
+     "ranged": false,
+     "reachFt": 5
+    }
+   ],
+   "traits": "Agile",
+   "unsupported": [
+    "Hız: Climb 20 ft (yalnızca yürüme/uçma kullanılır)",
+    "Trait: Agile"
+   ],
+   "creatureType": "beast",
+   "kaynak": "fuzyon"
+  },
+  {
+   "id": "armor-ostrich",
+   "name": "Armored Ostrich",
+   "size": "M",
+   "ac": 13,
+   "hp": 14,
+   "speed": 40,
+   "avatar": "boss/armor-ostrich.webp",
+   "abilities": {
+    "str": 10,
+    "dex": 13,
+    "con": 12,
+    "int": 2,
+    "wis": 9,
+    "cha": 4
+   },
+   "cr": "1/4",
+   "attacks": [
+    {
+     "name": "Bite",
+     "bonus": 3,
+     "damage": "3 (1d4 + 1) Piercing damage. The target has the Poisoned condition until the start of the armored ostrich’s next turn.",
+     "damageDice": "1d4+1",
+     "damageType": "piercing",
+     "rider": ", and the target has the Poisoned condition until the start of the centipede’s next turn.",
+     "ranged": false,
+     "reachFt": 5
+    },
+    {
+     "name": "Beak",
+     "bonus": 2,
+     "damage": "4 (1d8) Slashing damage.",
+     "damageDice": "1d8",
+     "damageType": "slashing",
+     "ranged": false,
+     "reachFt": 5
+    }
+   ],
+   "traits": "",
+   "unsupported": [
+    "Hız: Climb 30 ft (yalnızca yürüme/uçma kullanılır)",
+    "Duyu: Blindsight 30 ft"
+   ],
+   "creatureType": "beast",
+   "kaynak": "fuzyon",
+   "riders": {
+    "Bite": {
+     "conditions": [
+      {
+       "condition": "Poisoned",
+       "owner": "source",
+       "end": "turnStart"
+      }
+     ],
+     "status": "uygulandı"
+    }
+   }
+  },
+  {
+   "id": "parrot-moray",
+   "name": "Parrot Moray",
+   "size": "M",
+   "ac": 12,
+   "hp": 23,
+   "speed": 5,
+   "swim": 30,
+   "avatar": "boss/parrot-moray.webp",
+   "abilities": {
+    "str": 10,
+    "dex": 13,
+    "con": 12,
+    "int": 1,
+    "wis": 10,
+    "cha": 3
+   },
+   "cr": "1",
+   "attacks": [
+    {
+     "name": "Bite",
+     "bonus": 2,
+     "damage": "10 (3d6) Piercing damage.",
+     "damageDice": "3d6",
+     "damageType": "piercing",
+     "ranged": false,
+     "reachFt": 5
+    }
+   ],
+   "traits": "Water Breathing",
+   "unsupported": [
+    "Duyu: Blindsight 60 ft",
+    "Trait: Water Breathing"
+   ],
+   "creatureType": "beast",
+   "kaynak": "fuzyon"
+  },
+  {
+   "id": "walrus-yak",
+   "name": "Walrus Yak",
+   "size": "L",
+   "ac": 12,
+   "hp": 40,
+   "speed": 30,
+   "swim": 40,
+   "avatar": "boss/walrus-yak.webp",
+   "abilities": {
+    "str": 16,
+    "dex": 13,
+    "con": 15,
+    "int": 2,
+    "wis": 11,
+    "cha": 5
+   },
+   "cr": "1",
+   "attacks": [
+    {
+     "name": "Bite",
+     "bonus": 5,
+     "damage": "10 (2d6 + 3) Piercing damage.",
+     "damageDice": "2d6+3",
+     "damageType": "piercing",
+     "ranged": false,
+     "reachFt": 10
+    },
+    {
+     "name": "Hooves",
+     "bonus": 5,
+     "damage": "5 (1d4 + 3) Bludgeoning damage.",
+     "damageDice": "1d4+3",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 5
+    }
+   ],
+   "traits": "Hold Breath, Beast of Burden",
+   "unsupported": [
+    "Trait: Hold Breath",
+    "Trait: Beast of Burden"
+   ],
+   "creatureType": "beast",
+   "kaynak": "fuzyon"
+  },
+  {
+   "id": "toucan-tapir",
+   "name": "Toucan Tapir",
+   "size": "L",
+   "ac": 12,
+   "hp": 39,
+   "speed": 35,
+   "avatar": "boss/toucan-tapir.webp",
+   "abilities": {
+    "str": 16,
+    "dex": 15,
+    "con": 14,
+    "int": 10,
+    "wis": 15,
+    "cha": 12
+   },
+   "darkvision": 120,
+   "cr": "1",
+   "attacks": [
+    {
+     "name": "Talons",
+     "bonus": 4,
+     "damage": "7 (1d10 + 2) Slashing damage.",
+     "damageDice": "1d10+2",
+     "damageType": "slashing",
+     "ranged": false,
+     "reachFt": 5
+    },
+    {
+     "name": "Hooves",
+     "bonus": 5,
+     "damage": "6 (1d6 + 3) Bludgeoning damage.",
+     "damageDice": "1d6+3",
+     "damageType": "bludgeoning",
+     "rider": "+ 2d4 radiant",
+     "ranged": false,
+     "reachFt": 5
+    }
+   ],
+   "traits": "",
+   "creatureType": "beast",
+   "kaynak": "fuzyon",
+   "riders": {
+    "Hooves": {
+     "extra": [
+      {
+       "dice": "2d4",
+       "type": "radiant"
+      }
+     ],
+     "status": "uygulandı"
+    }
+   }
+  },
+  {
+   "id": "capy-snapper",
+   "name": "Capy Snapper",
+   "size": "M",
+   "ac": 14,
+   "hp": 11,
+   "speed": 35,
+   "swim": 30,
+   "avatar": "boss/capy-snapper.webp",
+   "abilities": {
+    "str": 12,
+    "dex": 15,
+    "con": 11,
+    "int": 3,
+    "wis": 11,
+    "cha": 4
+   },
+   "darkvision": 60,
+   "cr": "1/8",
+   "attacks": [
+    {
+     "name": "Bite",
+     "bonus": 4,
+     "damage": "4 (1d4 + 2) Piercing damage.",
+     "damageDice": "1d4+2",
+     "damageType": "piercing",
+     "ranged": false,
+     "reachFt": 5
+    },
+    {
+     "name": "Claw",
+     "bonus": 3,
+     "damage": "4 (1d6 + 1) Bludgeoning damage. If the target is a Medium or smaller creature, it has the Grappled condition (escape DC 11) from one of two claws.",
+     "damageDice": "1d6+1",
+     "damageType": "bludgeoning",
+     "rider": "If the target is a Medium or smaller creature, it has the Grappled condition (escape DC 11) from one of two claws.",
+     "ranged": false,
+     "reachFt": 5
+    }
+   ],
+   "traits": "Amphibious",
+   "unsupported": [
+    "Hız: Climb 30 ft (yalnızca yürüme/uçma kullanılır)",
+    "Duyu: Blindsight 30 ft",
+    "Trait: Amphibious"
+   ],
+   "creatureType": "beast",
+   "kaynak": "fuzyon",
+   "riders": {
+    "Claw": {
+     "grapple": {
+      "escapeDc": 11,
+      "restrained": false,
+      "maxSize": "M"
+     },
+     "status": "uygulandı"
+    }
+   }
+  },
+  {
+   "id": "olm-moray",
+   "name": "Olm Moray",
+   "size": "S",
+   "ac": 13,
+   "hp": 6,
+   "speed": 30,
+   "swim": 30,
+   "avatar": "boss/olm-moray.webp",
+   "abilities": {
+    "str": 6,
+    "dex": 16,
+    "con": 11,
+    "int": 2,
+    "wis": 9,
+    "cha": 3
+   },
+   "darkvision": 30,
+   "cr": "1/8",
+   "attacks": [
+    {
+     "name": "Bite (Olm)",
+     "bonus": 5,
+     "damage": "1 Piercing damage.",
+     "damageDice": "1",
+     "damageType": "piercing",
+     "ranged": false,
+     "reachFt": 5
+    },
+    {
+     "name": "Bite (Moray eel)",
+     "bonus": 5,
+     "damage": "5 (1d4 + 3) Piercing damage.",
+     "damageDice": "1d4+3",
+     "damageType": "piercing",
+     "rider": "+ 1d8 poison",
+     "ranged": false,
+     "reachFt": 10
+    }
+   ],
+   "traits": "Amphibious",
+   "unsupported": [
+    "Duyu: Blindsight 10 ft",
+    "Trait: Amphibious"
+   ],
+   "creatureType": "beast",
+   "kaynak": "fuzyon",
+   "riders": {
+    "Bite (Moray eel)": {
+     "extra": [
+      {
+       "dice": "1d8",
+       "type": "poison"
+      }
+     ],
+     "status": "uygulandı"
+    }
+   }
+  },
+  {
+   "id": "cheetah-secretary",
+   "name": "Secretary Cheetah",
+   "size": "M",
+   "ac": 11,
+   "hp": 35,
+   "speed": 30,
+   "avatar": "boss/cheetah-secretary.webp",
+   "abilities": {
+    "str": 16,
+    "dex": 12,
+    "con": 15,
+    "int": 4,
+    "wis": 12,
+    "cha": 7
+   },
+   "darkvision": 60,
+   "cr": "1",
+   "attacks": [
+    {
+     "name": "Bite",
+     "bonus": 5,
+     "damage": "10 (2d6 + 3) Piercing damage.",
+     "damageDice": "2d6+3",
+     "damageType": "piercing",
+     "ranged": false,
+     "reachFt": 5
+    },
+    {
+     "name": "Gouge",
+     "bonus": 5,
+     "damage": "10 (2d6 + 3) Piercing damage. The target has the Poisoned condition until the end of its next turn.",
+     "damageDice": "2d6+3",
+     "damageType": "piercing",
+     "rider": ", and the target has the Poisoned condition until the end of its next turn.",
+     "ranged": false,
+     "reachFt": 5
+    }
+   ],
+   "traits": "Pack Tactics",
+   "packTactics": true,
+   "creatureType": "beast",
+   "kaynak": "fuzyon",
+   "riders": {
+    "Gouge": {
+     "condition": "condition-effects.json",
+     "status": "süreli etki"
+    }
+   }
+  },
+  {
+   "id": "mole-cuttle",
+   "name": "Mole Cuttle",
+   "size": "M",
+   "ac": 13,
+   "hp": 31,
+   "speed": 30,
+   "swim": 30,
+   "avatar": "boss/mole-cuttle.webp",
+   "abilities": {
+    "str": 11,
+    "dex": 15,
+    "con": 10,
+    "int": 2,
+    "wis": 11,
+    "cha": 3
+   },
+   "darkvision": 60,
+   "cr": "1",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Bite (Mole)",
+     "bonus": 4,
+     "damage": "1 Piercing damage.",
+     "damageDice": "1",
+     "damageType": "piercing",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 1
+    },
+    {
+     "name": "Bite (Cuttlefish)",
+     "bonus": 2,
+     "damage": "7 (2d6) Piercing damage.",
+     "damageDice": "2d6",
+     "damageType": "piercing",
+     "ranged": false,
+     "reachFt": 10,
+     "repeat": 1
+    }
+   ],
+   "traits": "Multiattack: The Mole Cuttle makes one Bite (Mole) attack and one Bite (Cuttlefish) attack.",
+   "unsupported": [
+    "Hız: Climb 30 ft (yalnızca yürüme/uçma kullanılır)",
+    "Duyu: Blindsight 10 ft"
+   ],
+   "creatureType": "beast",
+   "kaynak": "fuzyon"
+  },
+  {
+   "id": "eagle-horse",
+   "name": "Eagle Horse",
+   "size": "L",
+   "ac": 12,
+   "hp": 23,
+   "speed": 35,
+   "avatar": "boss/eagle-horse.webp",
+   "abilities": {
+    "str": 17,
+    "dex": 15,
+    "con": 13,
+    "int": 5,
+    "wis": 13,
+    "cha": 9
+   },
+   "cr": "1",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Rend",
+     "bonus": 5,
+     "damage": "5 (1d4 + 3) Slashing damage.",
+     "damageDice": "1d4+3",
+     "damageType": "slashing",
+     "rider": "+ 1d6 radiant",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 1
+    },
+    {
+     "name": "Hooves",
+     "bonus": 5,
+     "damage": "8 (2d4 + 3) Bludgeoning damage. If the target is a Large or smaller creature and the eagle horse moved 20+ feet straight toward it immediately before the hit, the target takes an extra 5 (2d4) Bludgeoning damage and has the Prone condition.",
+     "damageDice": "2d4+3",
+     "damageType": "bludgeoning",
+     "rider": "If the target is a Large or smaller creature and the horse moved 20+ feet straight toward it immediately before the hit, the target takes an extra 5 (2d4) Bludgeoning damage and has the Prone condition.",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 1
+    }
+   ],
+   "traits": "Multiattack: The Eagle Horse makes one Rend attack and one Hooves attack.",
+   "creatureType": "beast",
+   "kaynak": "fuzyon",
+   "riders": {
+    "Rend": {
+     "extra": [
+      {
+       "dice": "1d6",
+       "type": "radiant"
+      }
+     ],
+     "status": "uygulandı"
+    },
+    "Hooves": {
+     "charge": {
+      "feet": 20,
+      "maxSize": "L",
+      "extra": [
+       {
+        "dice": "2d4",
+        "type": "bludgeoning"
+       }
+      ],
+      "prone": true
+     },
+     "status": "uygulandı"
+    }
+   }
+  },
+  {
+   "id": "kanga-chimp",
+   "name": "Kanga Chimp",
+   "size": "M",
+   "ac": 13,
+   "hp": 38,
+   "speed": 40,
+   "avatar": "boss/kanga-chimp.webp",
+   "abilities": {
+    "str": 15,
+    "dex": 15,
+    "con": 13,
+    "int": 6,
+    "wis": 13,
+    "cha": 10
+   },
+   "darkvision": 60,
+   "cr": "1",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Kick",
+     "bonus": 4,
+     "damage": "6 (1d8 + 2) Bludgeoning damage.",
+     "damageDice": "1d8+2",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 1
+    },
+    {
+     "name": "Fist",
+     "bonus": 4,
+     "damage": "4 (1d4 + 2) Bludgeoning damage.",
+     "damageDice": "1d4+2",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 1
+    }
+   ],
+   "traits": "Multiattack: The Kanga Chimp makes one Kick attack and one Fist attack.",
+   "creatureType": "beast",
+   "kaynak": "fuzyon"
+  },
+  {
+   "id": "wolf-sheep",
+   "name": "Sheep Wolf",
+   "size": "M",
+   "ac": 13,
+   "hp": 15,
+   "speed": 50,
+   "avatar": "boss/wolf-sheep.webp",
+   "abilities": {
+    "str": 14,
+    "dex": 15,
+    "con": 12,
+    "int": 5,
+    "wis": 13,
+    "cha": 7
+   },
+   "darkvision": 60,
+   "cr": "1/4",
+   "attacks": [
+    {
+     "name": "Bite",
+     "bonus": 4,
+     "damage": "6 (1d8 + 2) Piercing damage. The next attack roll made against the target before the start of the sheep wolf’s next turn has Advantage.",
+     "damageDice": "1d8+2",
+     "damageType": "piercing",
+     "rider": ", and the next attack roll made against the target before the start of the worg’s next turn has Advantage.",
+     "ranged": false,
+     "reachFt": 5
+    },
+    {
+     "name": "Ram",
+     "bonus": 4,
+     "damage": "4 (1d4 + 2) Bludgeoning damage.",
+     "damageDice": "1d4+2",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 5
+    }
+   ],
+   "traits": "Agile",
+   "unsupported": [
+    "Trait: Agile"
+   ],
+   "creatureType": "beast",
+   "kaynak": "fuzyon",
+   "riders": {
+    "Bite": {
+     "unsupported": "özel metin etkisi uygulanmıyor",
+     "text": ", and the next attack roll made against the target before the start of the worg’s next turn has Advantage.",
+     "status": "yok"
+    }
+   }
+  },
+  {
+   "id": "komodo-salamander",
+   "name": "Komodo Salamander",
+   "size": "M",
+   "ac": 13,
+   "hp": 12,
+   "speed": 35,
+   "swim": 30,
+   "avatar": "boss/komodo-salamander.webp",
+   "abilities": {
+    "str": 10,
+    "dex": 14,
+    "con": 12,
+    "int": 2,
+    "wis": 11,
+    "cha": 5
+   },
+   "darkvision": 60,
+   "cr": "1/4",
+   "attacks": [
+    {
+     "name": "Bite (Komodo dragon)",
+     "bonus": 2,
+     "damage": "4 (1d8) Piercing damage.",
+     "damageDice": "1d8",
+     "damageType": "piercing",
+     "ranged": false,
+     "reachFt": 5
+    },
+    {
+     "name": "Bite (Salamander)",
+     "bonus": 4,
+     "damage": "1 Piercing damage.",
+     "damageDice": "1",
+     "damageType": "piercing",
+     "rider": "+ 2d4 poison",
+     "ranged": false,
+     "reachFt": 5
+    }
+   ],
+   "traits": "Spider Climb",
+   "unsupported": [
+    "Hız: Climb 40 ft (yalnızca yürüme/uçma kullanılır)",
+    "Duyu: Blindsight 10 ft",
+    "Trait: Spider Climb"
+   ],
+   "creatureType": "beast",
+   "kaynak": "fuzyon",
+   "riders": {
+    "Bite (Salamander)": {
+     "extra": [
+      {
+       "dice": "2d4",
+       "type": "poison"
+      }
+     ],
+     "status": "uygulandı"
+    }
+   }
+  },
+  {
+   "id": "giant-mosquito",
+   "name": "Giant Mosquito",
+   "size": "H",
+   "ac": 14,
+   "hp": 59,
+   "speed": 20,
+   "fly": 40,
+   "avatar": "boss/giant-mosquito.webp",
+   "abilities": {
+    "str": 12,
+    "dex": 14,
+    "con": 13,
+    "int": 2,
+    "wis": 10,
+    "cha": 6
+   },
+   "darkvision": 60,
+   "cr": "3",
+   "attacks": [
+    {
+     "name": "Proboscis",
+     "bonus": 6,
+     "damage": "6 (1d8 + 2) Piercing damage. The giant mosquito attaches to the target. While attached, the giant mosquito can’t make Proboscis attacks, and the target takes 5 (2d4) Necrotic damage at the start of each of the giant mosquito’s turns. The giant mosquito can detach itself by spending 5 feet of its movement. The target or a creature within 5 feet of it can detach the giant mosquito as an action.",
+     "damageDice": "1d8+2",
+     "damageType": "piercing",
+     "rider": ", and the stirge attaches to the target. While attached, the stirge can’t make Proboscis attacks, and the target takes 5 (2d4) Necrotic damage at the start of each of the stirge’s turns. The stirge can detach itself by spending 5 feet of its movement. The target or a creature within 5 feet of it can",
+     "ranged": false,
+     "reachFt": 5
+    }
+   ],
+   "traits": "",
+   "creatureType": "beast",
+   "kaynak": "fuzyon",
+   "riders": {
+    "Proboscis": {
+     "unsupported": "yapışma/ele geçirme uygulanmıyor; sürekli hasar (her tur) uygulanmıyor",
+     "text": ", and the stirge attaches to the target. While attached, the stirge can’t make Proboscis attacks, and the target takes 5 (2d4) Necrotic damage at the start of each of the stirge’s turns. The stirge ca",
+     "status": "yok"
+    }
+   }
   }
  ],
  "kaynak": {
@@ -1584,6 +2657,86 @@
   "dusk-panther": [
    "panther",
    "giant-bat"
+  ],
+  "ant-zebra": [
+   "giant-wasp",
+   "pony"
+  ],
+  "web-tiger": [
+   "giant-spider",
+   "lion"
+  ],
+  "platypus-croc": [
+   "constrictor-snake",
+   "venomous-snake"
+  ],
+  "whale-cow": [
+   "draft-horse",
+   "killer-whale"
+  ],
+  "tentacle-cat": [
+   "cat",
+   "giant-octopus"
+  ],
+  "flamingo-giraffe": [
+   "pteranodon",
+   "giant-elk"
+  ],
+  "angora-budgie": [
+   "rat",
+   "hawk"
+  ],
+  "armor-ostrich": [
+   "giant-centipede",
+   "axe-beak"
+  ],
+  "parrot-moray": [
+   "hunter-shark",
+   "seahorse"
+  ],
+  "walrus-yak": [
+   "plesiosaurus",
+   "mule"
+  ],
+  "toucan-tapir": [
+   "giant-owl",
+   "pegasus"
+  ],
+  "capy-snapper": [
+   "giant-weasel",
+   "giant-crab"
+  ],
+  "olm-moray": [
+   "frog",
+   "giant-venomous-snake"
+  ],
+  "cheetah-secretary": [
+   "giant-hyena",
+   "giant-vulture"
+  ],
+  "mole-cuttle": [
+   "weasel",
+   "giant-constrictor-snake"
+  ],
+  "eagle-horse": [
+   "giant-eagle",
+   "warhorse"
+  ],
+  "kanga-chimp": [
+   "hippogriff",
+   "blink-dog"
+  ],
+  "wolf-sheep": [
+   "worg",
+   "deer"
+  ],
+  "komodo-salamander": [
+   "giant-lizard",
+   "flying-snake"
+  ],
+  "giant-mosquito": [
+   "stirge",
+   "ankylosaurus"
   ]
  },
  "vekil": {
@@ -1613,6 +2766,184 @@
    "crab": {
     "tr": "Penguen",
     "en": "Penguin"
+   }
+  },
+  "ant-zebra": {
+   "giant-wasp": {
+    "tr": "Karınca",
+    "en": "Ant"
+   },
+   "pony": {
+    "tr": "Zebra",
+    "en": "Zebra"
+   }
+  },
+  "web-tiger": {
+   "lion": {
+    "tr": "Beyaz kaplan",
+    "en": "White tiger"
+   }
+  },
+  "platypus-croc": {
+   "constrictor-snake": {
+    "tr": "Timsah",
+    "en": "Crocodile"
+   },
+   "venomous-snake": {
+    "tr": "Ornitorenk",
+    "en": "Platypus"
+   }
+  },
+  "whale-cow": {
+   "draft-horse": {
+    "tr": "İnek",
+    "en": "Cow"
+   }
+  },
+  "flamingo-giraffe": {
+   "pteranodon": {
+    "tr": "Flamingo",
+    "en": "Flamingo"
+   },
+   "giant-elk": {
+    "tr": "Zürafa",
+    "en": "Giraffe"
+   }
+  },
+  "angora-budgie": {
+   "rat": {
+    "tr": "Angora tavşanı",
+    "en": "Angora rabbit"
+   },
+   "hawk": {
+    "tr": "Muhabbet kuşu",
+    "en": "Budgie"
+   }
+  },
+  "armor-ostrich": {
+   "giant-centipede": {
+    "tr": "Armadillo",
+    "en": "Armadillo"
+   },
+   "axe-beak": {
+    "tr": "Deve kuşu",
+    "en": "Ostrich"
+   }
+  },
+  "parrot-moray": {
+   "hunter-shark": {
+    "tr": "Müren",
+    "en": "Moray eel"
+   },
+   "seahorse": {
+    "tr": "Papağan balığı",
+    "en": "Parrotfish"
+   }
+  },
+  "walrus-yak": {
+   "plesiosaurus": {
+    "tr": "Mors",
+    "en": "Walrus"
+   },
+   "mule": {
+    "tr": "Yak",
+    "en": "Yak"
+   }
+  },
+  "toucan-tapir": {
+   "giant-owl": {
+    "tr": "Tukan",
+    "en": "Toucan"
+   },
+   "pegasus": {
+    "tr": "Tapir",
+    "en": "Tapir"
+   }
+  },
+  "capy-snapper": {
+   "giant-weasel": {
+    "tr": "Kapibara",
+    "en": "Capybara"
+   },
+   "giant-crab": {
+    "tr": "Bağa kaplumbağası",
+    "en": "Snapping turtle"
+   }
+  },
+  "olm-moray": {
+   "frog": {
+    "tr": "Olm",
+    "en": "Olm"
+   },
+   "giant-venomous-snake": {
+    "tr": "Müren",
+    "en": "Moray eel"
+   }
+  },
+  "cheetah-secretary": {
+   "giant-hyena": {
+    "tr": "Çita",
+    "en": "Cheetah"
+   },
+   "giant-vulture": {
+    "tr": "Kâtip kuşu",
+    "en": "Secretary bird"
+   }
+  },
+  "mole-cuttle": {
+   "weasel": {
+    "tr": "Köstebek",
+    "en": "Mole"
+   },
+   "giant-constrictor-snake": {
+    "tr": "Mürekkep balığı",
+    "en": "Cuttlefish"
+   }
+  },
+  "eagle-horse": {
+   "giant-eagle": {
+    "tr": "Kartal",
+    "en": "Eagle"
+   }
+  },
+  "kanga-chimp": {
+   "hippogriff": {
+    "tr": "Kanguru",
+    "en": "Kangaroo"
+   },
+   "blink-dog": {
+    "tr": "Şempanze",
+    "en": "Chimpanzee"
+   }
+  },
+  "wolf-sheep": {
+   "worg": {
+    "tr": "Kurt",
+    "en": "Wolf"
+   },
+   "deer": {
+    "tr": "Koyun",
+    "en": "Sheep"
+   }
+  },
+  "komodo-salamander": {
+   "giant-lizard": {
+    "tr": "Komodo ejderi",
+    "en": "Komodo dragon"
+   },
+   "flying-snake": {
+    "tr": "Semender",
+    "en": "Salamander"
+   }
+  },
+  "giant-mosquito": {
+   "stirge": {
+    "tr": "Sivrisinek",
+    "en": "Mosquito"
+   },
+   "ankylosaurus": {
+    "tr": "Fil",
+    "en": "Elephant"
    }
   }
  },
@@ -2089,6 +3420,423 @@
     "orman-heykel-magarasi",
     "yeralti-nehri"
    ]
+  },
+  "ant-zebra": {
+   "tema": "Füzyon",
+   "ortam": [
+    "orman",
+    "ada",
+    "orman-yolu",
+    "orman-heykel-golu",
+    "duz-zemin",
+    "sehir-meydani",
+    "kale-onu",
+    "kale-ic-avlu",
+    "kale-taht-salonu",
+    "kasaba-han",
+    "beyaz-sehir-dis-kapi",
+    "beyaz-sehir-saray-avlusu",
+    "kasaba-demirci-tapinak",
+    "kasaba-lagim",
+    "hapishane-dis-halka",
+    "hapishane-hucre-platformu",
+    "hapishane-mudur-kulesi",
+    "hapishane-iskele",
+    "taverna"
+   ]
+  },
+  "web-tiger": {
+   "tema": "Füzyon",
+   "ortam": [
+    "magara",
+    "orman",
+    "dungeon",
+    "orman-yolu",
+    "magara-genis",
+    "derinlikler-mantar-magarasi",
+    "derinlikler-magara-karakol",
+    "orman-kemik-acikligi",
+    "orman-heykel-magarasi",
+    "derinlikler-lav-salonu",
+    "derinlikler-mezar-labirenti",
+    "orman-heykel-golu",
+    "orman-oduncu-kampi",
+    "orman-ork-kampi",
+    "yeralti-nehri",
+    "orman-aciklik",
+    "derinlikler-buyuk-magara",
+    "col",
+    "duz-zemin",
+    "col-gemi-enkazi",
+    "col-sutun-harabesi",
+    "col-vaha",
+    "col-kanyon-nehri"
+   ]
+  },
+  "platypus-croc": {
+   "tema": "Füzyon",
+   "ortam": [
+    "bataklik",
+    "ada",
+    "orman",
+    "orman-yolu",
+    "batak-kamp",
+    "batak-kale",
+    "batak-adalar",
+    "batak-cukur",
+    "orman-heykel-golu",
+    "col",
+    "col-gemi-enkazi",
+    "col-sutun-harabesi",
+    "col-vaha",
+    "col-kanyon-nehri"
+   ]
+  },
+  "whale-cow": {
+   "tema": "Füzyon",
+   "ortam": [
+    "duz-zemin",
+    "sehir-meydani",
+    "kale-onu",
+    "kale-ic-avlu",
+    "kale-taht-salonu",
+    "kasaba-han",
+    "beyaz-sehir-dis-kapi",
+    "beyaz-sehir-saray-avlusu",
+    "kasaba-demirci-tapinak",
+    "kasaba-lagim",
+    "hapishane-dis-halka",
+    "hapishane-hucre-platformu",
+    "hapishane-mudur-kulesi",
+    "hapishane-iskele",
+    "taverna",
+    "gemi"
+   ]
+  },
+  "tentacle-cat": {
+   "tema": "Füzyon",
+   "ortam": [
+    "sehir-meydani",
+    "taverna",
+    "duz-zemin",
+    "kale-onu",
+    "kale-ic-avlu",
+    "kale-taht-salonu",
+    "kasaba-han",
+    "beyaz-sehir-dis-kapi",
+    "beyaz-sehir-saray-avlusu",
+    "kasaba-demirci-tapinak",
+    "kasaba-lagim",
+    "hapishane-dis-halka",
+    "hapishane-hucre-platformu",
+    "hapishane-mudur-kulesi",
+    "hapishane-iskele",
+    "gemi",
+    "ada",
+    "orman-heykel-golu"
+   ]
+  },
+  "flamingo-giraffe": {
+   "tema": "Füzyon",
+   "ortam": [
+    "ada",
+    "dag",
+    "buzul-kamp",
+    "buzul-kayalik",
+    "buzul-acik",
+    "buzul-tapinak",
+    "dag-karakol",
+    "dag-kayalik",
+    "dag-kopru",
+    "dag-nobetci",
+    "orman-heykel-golu",
+    "orman",
+    "orman-yolu"
+   ]
+  },
+  "angora-budgie": {
+   "tema": "Füzyon",
+   "ortam": [
+    "sehir-meydani",
+    "dungeon",
+    "taverna",
+    "kale-onu",
+    "kale-ic-avlu",
+    "kale-taht-salonu",
+    "kasaba-han",
+    "beyaz-sehir-dis-kapi",
+    "beyaz-sehir-saray-avlusu",
+    "kasaba-demirci-tapinak",
+    "kasaba-lagim",
+    "hapishane-dis-halka",
+    "hapishane-hucre-platformu",
+    "hapishane-mudur-kulesi",
+    "hapishane-iskele",
+    "dag",
+    "orman",
+    "duz-zemin",
+    "orman-yolu",
+    "buzul-kamp",
+    "buzul-kayalik",
+    "buzul-acik",
+    "buzul-tapinak",
+    "dag-karakol",
+    "dag-kayalik",
+    "dag-kopru",
+    "dag-nobetci"
+   ]
+  },
+  "armor-ostrich": {
+   "tema": "Füzyon",
+   "ortam": [
+    "magara",
+    "dungeon",
+    "orman",
+    "orman-yolu",
+    "magara-genis",
+    "orman-heykel-magarasi",
+    "derinlikler-lav-salonu",
+    "derinlikler-magara-karakol",
+    "derinlikler-mezar-labirenti",
+    "derinlikler-mantar-magarasi",
+    "yeralti-nehri",
+    "duz-zemin",
+    "dag",
+    "buzul-kamp",
+    "buzul-kayalik",
+    "buzul-acik",
+    "buzul-tapinak",
+    "dag-karakol",
+    "dag-kayalik",
+    "dag-kopru",
+    "dag-nobetci"
+   ]
+  },
+  "parrot-moray": {
+   "tema": "Füzyon",
+   "ortam": [
+    "gemi",
+    "ada",
+    "orman-heykel-golu"
+   ]
+  },
+  "walrus-yak": {
+   "tema": "Füzyon",
+   "ortam": [
+    "gemi",
+    "ada",
+    "bataklik",
+    "batak-kamp",
+    "batak-kale",
+    "batak-adalar",
+    "batak-cukur",
+    "orman-heykel-golu",
+    "duz-zemin",
+    "sehir-meydani",
+    "dag",
+    "buzul-kamp",
+    "buzul-kayalik",
+    "buzul-acik",
+    "buzul-tapinak",
+    "dag-karakol",
+    "dag-kayalik",
+    "dag-kopru",
+    "dag-nobetci",
+    "kale-onu",
+    "kale-ic-avlu",
+    "kale-taht-salonu",
+    "kasaba-han",
+    "beyaz-sehir-dis-kapi",
+    "beyaz-sehir-saray-avlusu",
+    "kasaba-demirci-tapinak",
+    "kasaba-lagim",
+    "hapishane-dis-halka",
+    "hapishane-hucre-platformu",
+    "hapishane-mudur-kulesi",
+    "hapishane-iskele",
+    "taverna"
+   ]
+  },
+  "toucan-tapir": {
+   "tema": "Füzyon",
+   "ortam": [
+    "orman",
+    "orman-yolu",
+    "dag",
+    "duz-zemin",
+    "buzul-kamp",
+    "buzul-kayalik",
+    "buzul-acik",
+    "buzul-tapinak",
+    "dag-karakol",
+    "dag-kayalik",
+    "dag-kopru",
+    "dag-nobetci"
+   ]
+  },
+  "capy-snapper": {
+   "tema": "Füzyon",
+   "ortam": [
+    "orman",
+    "orman-yolu",
+    "ada",
+    "gemi",
+    "orman-heykel-golu"
+   ]
+  },
+  "olm-moray": {
+   "tema": "Füzyon",
+   "ortam": [
+    "bataklik",
+    "ada",
+    "batak-kamp",
+    "batak-kale",
+    "batak-adalar",
+    "batak-cukur",
+    "orman-heykel-golu",
+    "col",
+    "col-gemi-enkazi",
+    "col-sutun-harabesi",
+    "col-vaha",
+    "col-kanyon-nehri"
+   ]
+  },
+  "cheetah-secretary": {
+   "tema": "Füzyon",
+   "ortam": [
+    "col",
+    "col-gemi-enkazi",
+    "col-sutun-harabesi",
+    "col-vaha",
+    "col-kanyon-nehri",
+    "dag",
+    "buzul-kamp",
+    "buzul-kayalik",
+    "buzul-acik",
+    "buzul-tapinak",
+    "dag-karakol",
+    "dag-kayalik",
+    "dag-kopru",
+    "dag-nobetci"
+   ]
+  },
+  "mole-cuttle": {
+   "tema": "Füzyon",
+   "ortam": [
+    "orman",
+    "orman-yolu",
+    "bataklik",
+    "ada",
+    "orman-heykel-golu",
+    "batak-kamp",
+    "batak-kale",
+    "batak-adalar",
+    "batak-cukur",
+    "orman-oduncu-kampi",
+    "orman-ork-kampi",
+    "orman-kemik-acikligi",
+    "orman-heykel-magarasi",
+    "yeralti-nehri"
+   ]
+  },
+  "eagle-horse": {
+   "tema": "Füzyon",
+   "ortam": [
+    "dag",
+    "orman",
+    "orman-yolu",
+    "buzul-kamp",
+    "buzul-kayalik",
+    "buzul-acik",
+    "buzul-tapinak",
+    "dag-karakol",
+    "dag-kayalik",
+    "dag-kopru",
+    "dag-nobetci",
+    "duz-zemin",
+    "kale-avlu",
+    "kale-baskini"
+   ]
+  },
+  "kanga-chimp": {
+   "tema": "Füzyon",
+   "ortam": [
+    "dag",
+    "orman",
+    "orman-yolu",
+    "buzul-kamp",
+    "buzul-kayalik",
+    "buzul-acik",
+    "buzul-tapinak",
+    "dag-karakol",
+    "dag-kayalik",
+    "dag-kopru",
+    "dag-nobetci",
+    "duz-zemin"
+   ]
+  },
+  "wolf-sheep": {
+   "tema": "Füzyon",
+   "ortam": [
+    "orman",
+    "duz-zemin",
+    "dag",
+    "orman-yolu",
+    "orman-ork-kampi",
+    "buzul-kamp",
+    "buzul-kayalik",
+    "buzul-acik",
+    "buzul-tapinak",
+    "dag-karakol",
+    "dag-kayalik",
+    "dag-kopru",
+    "dag-nobetci",
+    "orman-heykel-golu",
+    "orman-oduncu-kampi",
+    "orman-kemik-acikligi"
+   ]
+  },
+  "komodo-salamander": {
+   "tema": "Füzyon",
+   "ortam": [
+    "ada",
+    "bataklik",
+    "col",
+    "col-gemi-enkazi",
+    "col-sutun-harabesi",
+    "col-vaha",
+    "col-kanyon-nehri",
+    "batak-kamp",
+    "batak-kale",
+    "batak-adalar",
+    "batak-cukur",
+    "orman-heykel-golu",
+    "orman",
+    "orman-yolu"
+   ]
+  },
+  "giant-mosquito": {
+   "tema": "Füzyon",
+   "ortam": [
+    "bataklik",
+    "magara",
+    "dungeon",
+    "ada",
+    "magara-genis",
+    "batak-kamp",
+    "batak-kale",
+    "batak-adalar",
+    "batak-cukur",
+    "derinlikler-lav-salonu",
+    "derinlikler-magara-karakol",
+    "derinlikler-mezar-labirenti",
+    "derinlikler-mantar-magarasi",
+    "orman-heykel-golu",
+    "orman-heykel-magarasi",
+    "yeralti-nehri",
+    "orman",
+    "orman-yolu"
+   ]
   }
  },
  "dex": {
@@ -2207,6 +3955,93 @@
    "type": "beast",
    "conditionImmunities": [],
    "tirmanma": 40
+  },
+  "ant-zebra": {
+   "type": "beast",
+   "conditionImmunities": []
+  },
+  "web-tiger": {
+   "type": "beast",
+   "conditionImmunities": [],
+   "tirmanma": 30
+  },
+  "platypus-croc": {
+   "type": "beast",
+   "conditionImmunities": []
+  },
+  "whale-cow": {
+   "type": "beast",
+   "conditionImmunities": []
+  },
+  "tentacle-cat": {
+   "type": "beast",
+   "conditionImmunities": [],
+   "tirmanma": 40
+  },
+  "flamingo-giraffe": {
+   "type": "beast",
+   "conditionImmunities": []
+  },
+  "angora-budgie": {
+   "type": "beast",
+   "conditionImmunities": [],
+   "tirmanma": 20
+  },
+  "armor-ostrich": {
+   "type": "beast",
+   "conditionImmunities": [],
+   "tirmanma": 30
+  },
+  "parrot-moray": {
+   "type": "beast",
+   "conditionImmunities": []
+  },
+  "walrus-yak": {
+   "type": "beast",
+   "conditionImmunities": []
+  },
+  "toucan-tapir": {
+   "type": "beast",
+   "conditionImmunities": []
+  },
+  "capy-snapper": {
+   "type": "beast",
+   "conditionImmunities": [],
+   "tirmanma": 30
+  },
+  "olm-moray": {
+   "type": "beast",
+   "conditionImmunities": []
+  },
+  "cheetah-secretary": {
+   "type": "beast",
+   "conditionImmunities": []
+  },
+  "mole-cuttle": {
+   "type": "beast",
+   "conditionImmunities": [],
+   "tirmanma": 30
+  },
+  "eagle-horse": {
+   "type": "beast",
+   "conditionImmunities": []
+  },
+  "kanga-chimp": {
+   "type": "beast",
+   "conditionImmunities": []
+  },
+  "wolf-sheep": {
+   "type": "beast",
+   "conditionImmunities": []
+  },
+  "komodo-salamander": {
+   "type": "beast",
+   "conditionImmunities": [],
+   "tirmanma": 40
+  },
+  "giant-mosquito": {
+   "type": "beast",
+   "conditionImmunities": []
   }
  },
  "adlar": {
@@ -2313,6 +4148,86 @@
   "dusk-panther": {
    "tr": "Yarasa Panter",
    "en": "Dusk Panther"
+  },
+  "ant-zebra": {
+   "tr": "Karınca Zebra",
+   "en": "Ant Zebra"
+  },
+  "web-tiger": {
+   "tr": "Örümcek Kaplan",
+   "en": "Web Tiger"
+  },
+  "platypus-croc": {
+   "tr": "Zırhlı Ornitorenk",
+   "en": "Armored Platypus"
+  },
+  "whale-cow": {
+   "tr": "İnek Balina",
+   "en": "Whale Cow"
+  },
+  "tentacle-cat": {
+   "tr": "Ahtapot Kedi",
+   "en": "Tentacle Cat"
+  },
+  "flamingo-giraffe": {
+   "tr": "Flamingo Zürafa",
+   "en": "Flamingo Giraffe"
+  },
+  "angora-budgie": {
+   "tr": "Angora Muhabbet",
+   "en": "Angora Budgie"
+  },
+  "armor-ostrich": {
+   "tr": "Zırhlı Deve Kuşu",
+   "en": "Armored Ostrich"
+  },
+  "parrot-moray": {
+   "tr": "Papağan Müren",
+   "en": "Parrot Moray"
+  },
+  "walrus-yak": {
+   "tr": "Mors Yak",
+   "en": "Walrus Yak"
+  },
+  "toucan-tapir": {
+   "tr": "Tukan Tapir",
+   "en": "Toucan Tapir"
+  },
+  "capy-snapper": {
+   "tr": "Kapibara Kaplumbağa",
+   "en": "Capy Snapper"
+  },
+  "olm-moray": {
+   "tr": "Olm Müren",
+   "en": "Olm Moray"
+  },
+  "cheetah-secretary": {
+   "tr": "Çita Kâtip",
+   "en": "Secretary Cheetah"
+  },
+  "mole-cuttle": {
+   "tr": "Köstebek Mürekkep",
+   "en": "Mole Cuttle"
+  },
+  "eagle-horse": {
+   "tr": "Kartal At",
+   "en": "Eagle Horse"
+  },
+  "kanga-chimp": {
+   "tr": "Kanguru Şempanze",
+   "en": "Kanga Chimp"
+  },
+  "wolf-sheep": {
+   "tr": "Koyun Kurt",
+   "en": "Sheep Wolf"
+  },
+  "komodo-salamander": {
+   "tr": "Komodo Semender",
+   "en": "Komodo Salamander"
+  },
+  "giant-mosquito": {
+   "tr": "Dev Sivrisinek",
+   "en": "Giant Mosquito"
   }
  },
  "ebeveyn": {
@@ -2575,6 +4490,206 @@
     "tr": "Giant Bat",
     "en": "Giant Bat"
    }
+  ],
+  "ant-zebra": [
+   {
+    "tr": "Karınca",
+    "en": "Ant"
+   },
+   {
+    "tr": "Zebra",
+    "en": "Zebra"
+   }
+  ],
+  "web-tiger": [
+   {
+    "tr": "Giant Spider",
+    "en": "Giant Spider"
+   },
+   {
+    "tr": "Beyaz kaplan",
+    "en": "White tiger"
+   }
+  ],
+  "platypus-croc": [
+   {
+    "tr": "Timsah",
+    "en": "Crocodile"
+   },
+   {
+    "tr": "Ornitorenk",
+    "en": "Platypus"
+   }
+  ],
+  "whale-cow": [
+   {
+    "tr": "İnek",
+    "en": "Cow"
+   },
+   {
+    "tr": "Killer Whale",
+    "en": "Killer Whale"
+   }
+  ],
+  "tentacle-cat": [
+   {
+    "tr": "Cat",
+    "en": "Cat"
+   },
+   {
+    "tr": "Giant Octopus",
+    "en": "Giant Octopus"
+   }
+  ],
+  "flamingo-giraffe": [
+   {
+    "tr": "Flamingo",
+    "en": "Flamingo"
+   },
+   {
+    "tr": "Zürafa",
+    "en": "Giraffe"
+   }
+  ],
+  "angora-budgie": [
+   {
+    "tr": "Angora tavşanı",
+    "en": "Angora rabbit"
+   },
+   {
+    "tr": "Muhabbet kuşu",
+    "en": "Budgie"
+   }
+  ],
+  "armor-ostrich": [
+   {
+    "tr": "Armadillo",
+    "en": "Armadillo"
+   },
+   {
+    "tr": "Deve kuşu",
+    "en": "Ostrich"
+   }
+  ],
+  "parrot-moray": [
+   {
+    "tr": "Müren",
+    "en": "Moray eel"
+   },
+   {
+    "tr": "Papağan balığı",
+    "en": "Parrotfish"
+   }
+  ],
+  "walrus-yak": [
+   {
+    "tr": "Mors",
+    "en": "Walrus"
+   },
+   {
+    "tr": "Yak",
+    "en": "Yak"
+   }
+  ],
+  "toucan-tapir": [
+   {
+    "tr": "Tukan",
+    "en": "Toucan"
+   },
+   {
+    "tr": "Tapir",
+    "en": "Tapir"
+   }
+  ],
+  "capy-snapper": [
+   {
+    "tr": "Kapibara",
+    "en": "Capybara"
+   },
+   {
+    "tr": "Bağa kaplumbağası",
+    "en": "Snapping turtle"
+   }
+  ],
+  "olm-moray": [
+   {
+    "tr": "Olm",
+    "en": "Olm"
+   },
+   {
+    "tr": "Müren",
+    "en": "Moray eel"
+   }
+  ],
+  "cheetah-secretary": [
+   {
+    "tr": "Çita",
+    "en": "Cheetah"
+   },
+   {
+    "tr": "Kâtip kuşu",
+    "en": "Secretary bird"
+   }
+  ],
+  "mole-cuttle": [
+   {
+    "tr": "Köstebek",
+    "en": "Mole"
+   },
+   {
+    "tr": "Mürekkep balığı",
+    "en": "Cuttlefish"
+   }
+  ],
+  "eagle-horse": [
+   {
+    "tr": "Kartal",
+    "en": "Eagle"
+   },
+   {
+    "tr": "Warhorse",
+    "en": "Warhorse"
+   }
+  ],
+  "kanga-chimp": [
+   {
+    "tr": "Kanguru",
+    "en": "Kangaroo"
+   },
+   {
+    "tr": "Şempanze",
+    "en": "Chimpanzee"
+   }
+  ],
+  "wolf-sheep": [
+   {
+    "tr": "Kurt",
+    "en": "Wolf"
+   },
+   {
+    "tr": "Koyun",
+    "en": "Sheep"
+   }
+  ],
+  "komodo-salamander": [
+   {
+    "tr": "Komodo ejderi",
+    "en": "Komodo dragon"
+   },
+   {
+    "tr": "Semender",
+    "en": "Salamander"
+   }
+  ],
+  "giant-mosquito": [
+   {
+    "tr": "Sivrisinek",
+    "en": "Mosquito"
+   },
+   {
+    "tr": "Fil",
+    "en": "Elephant"
+   }
   ]
  },
  "anlati": {
@@ -2681,6 +4796,86 @@
   "dusk-panther": {
    "tr": "Panterin sessiz adımlarını ve dev yarasanın kanatlarını taşır; alacakaranlıkta orman üstünde avlanır.",
    "en": "It has the panther's silent tread and the giant bat's wings, and hunts above the forest at dusk."
+  },
+  "ant-zebra": {
+   "tr": "Karıncanın eklemli bacaklarını ve sert kabuğunu, zebranın çizgili postunu taşır; orman yollarında ve düzlüklerde sürüyle dolaşır. İki yaratığın füzyonu, Kara Malek'in deneylerinden.",
+   "en": "It has the ant's jointed legs and hard shell and the zebra's striped hide, and roams forest roads and plains in herds. A fusion of two creatures, one of Kara Malek's experiments."
+  },
+  "web-tiger": {
+   "tr": "Beyaz kaplanın gövdesini ve örümceğin sekiz bacağını taşır; mağara tavanlarından ve orman dallarından avının üstüne iner. İki yaratığın füzyonu, Kara Malek'in deneylerinden.",
+   "en": "It has the white tiger's body and the spider's eight legs, and drops onto its prey from cave ceilings and forest branches. A fusion of two creatures, one of Kara Malek's experiments."
+  },
+  "platypus-croc": {
+   "tr": "Timsahın zırhlı sırtını ve ornitorengin ördek gagasını taşır; bataklıklarda ve ada kıyılarında çamuru eşeler. İki yaratığın füzyonu, Kara Malek'in deneylerinden.",
+   "en": "It has the crocodile's armored back and the platypus's duck bill, and roots through the mud of swamps and island shores. A fusion of two creatures, one of Kara Malek's experiments."
+  },
+  "whale-cow": {
+   "tr": "İneğin alacalı postunu ve boynuzlarını, balinanın yüzgeçlerini taşır; kıyı köylerinin açığında denizde otlar. İki yaratığın füzyonu, Kara Malek'in deneylerinden.",
+   "en": "It has the cow's spotted hide and horns and the whale's flippers, and grazes the sea off coastal villages. A fusion of two creatures, one of Kara Malek's experiments."
+  },
+  "tentacle-cat": {
+   "tr": "Kedinin yumuşak tüylerini ve ağzından sarkan ahtapot kollarını taşır; liman ve kasaba sokaklarında balık kokusunu izler. İki yaratığın füzyonu, Kara Malek'in deneylerinden.",
+   "en": "It has the cat's soft fur and octopus arms dangling from its mouth, and follows the smell of fish through harbor and town streets. A fusion of two creatures, one of Kara Malek's experiments."
+  },
+  "flamingo-giraffe": {
+   "tr": "Flamingonun pembe tüylerini ve uzun bacaklarını, zürafanın boynunu taşır; göl kıyılarında ve dağ eteklerinde yüksek dallardan beslenir. İki yaratığın füzyonu, Kara Malek'in deneylerinden.",
+   "en": "It has the flamingo's pink feathers and long legs and the giraffe's neck, and feeds from high branches along lakeshores and mountain foothills. A fusion of two creatures, one of Kara Malek's experiments."
+  },
+  "angora-budgie": {
+   "tr": "Angora tavşanının kabarık beyaz tüylerini, muhabbet kuşunun gagasını ve kanatlarını taşır; kasabalarda ve dağ köylerinde kafesten kaçmış gibi dolaşır. İki yaratığın füzyonu, Kara Malek'in deneylerinden.",
+   "en": "It has the angora rabbit's fluffy white fur and the budgie's beak and wings, and flits through towns and mountain villages as if escaped from a cage. A fusion of two creatures, one of Kara Malek's experiments."
+  },
+  "armor-ostrich": {
+   "tr": "Armadillonun halkalı zırhını ve deve kuşunun uzun bacaklarını taşır; mağara ağızlarında ve dağ yamaçlarında koşar. İki yaratığın füzyonu, Kara Malek'in deneylerinden.",
+   "en": "It has the armadillo's banded armor and the ostrich's long legs, and runs along cave mouths and mountain slopes. A fusion of two creatures, one of Kara Malek's experiments."
+  },
+  "parrot-moray": {
+   "tr": "Mürenin uzun gövdesini ve dişli ağzını, papağan balığının gökkuşağı pullarını taşır; bataklık sularında ve ada kıyılarında kayalar arasında saklanır. İki yaratığın füzyonu, Kara Malek'in deneylerinden.",
+   "en": "It has the moray's long body and toothy mouth and the parrotfish's rainbow scales, and hides among the rocks of swamp waters and island shores. A fusion of two creatures, one of Kara Malek's experiments."
+  },
+  "walrus-yak": {
+   "tr": "Morsun dişlerini ve yüzgeçlerini, yakın boynuzlarını ve kalın postunu taşır; buzul kıyılarında ve dağ geçitlerinde sürü hâlinde yatar. İki yaratığın füzyonu, Kara Malek'in deneylerinden.",
+   "en": "It has the walrus's tusks and flippers and the yak's horns and thick coat, and lies in herds along glacier shores and mountain passes. A fusion of two creatures, one of Kara Malek's experiments."
+  },
+  "toucan-tapir": {
+   "tr": "Tukanın renkli dev gagasını ve tapirin alacalı gövdesini taşır; orman ve dağ yollarında meyve arar. İki yaratığın füzyonu, Kara Malek'in deneylerinden.",
+   "en": "It has the toucan's huge colorful beak and the tapir's two-toned body, and forages for fruit along forest and mountain paths. A fusion of two creatures, one of Kara Malek's experiments."
+  },
+  "capy-snapper": {
+   "tr": "Kapibaranın sakin yüzünü ve bağa kaplumbağasının sert kabuğunu taşır; orman göllerinde ve ada kıyılarında güneşlenir. İki yaratığın füzyonu, Kara Malek'in deneylerinden.",
+   "en": "It has the capybara's calm face and the snapping turtle's hard shell, and basks by forest lakes and island shores. A fusion of two creatures, one of Kara Malek's experiments."
+  },
+  "olm-moray": {
+   "tr": "Olmun solgun pembe başını ve solungaçlarını, mürenin uzun gövdesini taşır; bataklık sularında ve vaha kuyularında kıvrılır. İki yaratığın füzyonu, Kara Malek'in deneylerinden.",
+   "en": "It has the olm's pale pink head and gills and the moray's long body, and coils through swamp waters and oasis wells. A fusion of two creatures, one of Kara Malek's experiments."
+  },
+  "cheetah-secretary": {
+   "tr": "Çitanın benekli gövdesini ve hızını, kâtip kuşunun tepelikli başını ve yılan ezen ayaklarını taşır; çölde ve dağ düzlüklerinde avlanır. İki yaratığın füzyonu, Kara Malek'in deneylerinden.",
+   "en": "It has the cheetah's spotted body and speed and the secretary bird's crested head and snake-stomping feet, and hunts in the desert and on mountain plateaus. A fusion of two creatures, one of Kara Malek's experiments."
+  },
+  "mole-cuttle": {
+   "tr": "Köstebeğin pençelerini, mürekkep balığının yüzgeçli eteğini ve dokunaçlarını taşır; orman toprağında ve bataklık çamurunda tünel açar. İki yaratığın füzyonu, Kara Malek'in deneylerinden.",
+   "en": "It has the mole's claws and the cuttlefish's finned mantle and tentacles, and tunnels through forest soil and swamp mud. A fusion of two creatures, one of Kara Malek's experiments."
+  },
+  "eagle-horse": {
+   "tr": "Kartalın başını, gagasını ve pençeli ayaklarını, atın gövdesini taşır; kanadı yoktur, dağ yollarında ve kale avlularında dörtnala koşar. İki yaratığın füzyonu, Kara Malek'in deneylerinden.",
+   "en": "It has the eagle's head, beak and taloned feet and the horse's body; it has no wings, and gallops along mountain roads and castle courtyards. A fusion of two creatures, one of Kara Malek's experiments."
+  },
+  "kanga-chimp": {
+   "tr": "Kangurunun güçlü bacaklarını ve kalın kuyruğunu, şempanzenin ellerini ve yüzünü taşır; orman ve dağ yollarında sıçrayarak ilerler. İki yaratığın füzyonu, Kara Malek'in deneylerinden.",
+   "en": "It has the kangaroo's powerful legs and thick tail and the chimpanzee's hands and face, and hops along forest and mountain paths. A fusion of two creatures, one of Kara Malek's experiments."
+  },
+  "wolf-sheep": {
+   "tr": "Kurdun dişlerini ve koyunun kabarık yününü taşır; sürülerin arasına karışıp orman ve dağ meralarında avlanır. İki yaratığın füzyonu, Kara Malek'in deneylerinden.",
+   "en": "It has the wolf's fangs and the sheep's thick wool, and slips in among the flocks to hunt forest and mountain pastures. A fusion of two creatures, one of Kara Malek's experiments."
+  },
+  "komodo-salamander": {
+   "tr": "Komodo ejderinin iri gövdesini ve çatal dilini, semenderin kara-sarı benekli derisini taşır; bataklıklarda, vahalarda ve ada kıyılarında dolaşır. İki yaratığın füzyonu, Kara Malek'in deneylerinden.",
+   "en": "It has the Komodo dragon's heavy body and forked tongue and the salamander's black-and-yellow spotted skin, and roams swamps, oases and island shores. A fusion of two creatures, one of Kara Malek's experiments."
+  },
+  "giant-mosquito": {
+   "tr": "Bir sivrisineğin kanatlarını, bacaklarını ve hortumunu fil boyunda taşır; bataklıkların ve mağaraların üstünde vızıldar, kanını emdiği avına yapışır. İki yaratığın füzyonu, Kara Malek'in deneylerinden.",
+   "en": "It has a mosquito's wings, legs and proboscis at the size of an elephant; it drones over swamps and caves and clings to the prey whose blood it drinks. A fusion of two creatures, one of Kara Malek's experiments."
   }
  },
  "ozellikler": {
@@ -3175,6 +5370,326 @@
     "ad": "Bite",
     "tur": "action"
    }
+  ],
+  "ant-zebra": [
+   {
+    "anahtar": "ant-zebra/action:sting",
+    "ad": "Sting",
+    "tur": "action"
+   },
+   {
+    "anahtar": "ant-zebra/action:hooves",
+    "ad": "Hooves",
+    "tur": "action"
+   }
+  ],
+  "web-tiger": [
+   {
+    "anahtar": "web-tiger/trait:spider-climb",
+    "ad": "Spider Climb",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "web-tiger/trait:pack-tactics",
+    "ad": "Pack Tactics",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "web-tiger/action:multiattack",
+    "ad": "Multiattack",
+    "tur": "action"
+   },
+   {
+    "anahtar": "web-tiger/action:bite",
+    "ad": "Bite",
+    "tur": "action"
+   },
+   {
+    "anahtar": "web-tiger/action:rend",
+    "ad": "Rend",
+    "tur": "action"
+   }
+  ],
+  "platypus-croc": [
+   {
+    "anahtar": "platypus-croc/action:bite-crocodile",
+    "ad": "Bite (Crocodile)",
+    "tur": "action"
+   },
+   {
+    "anahtar": "platypus-croc/action:bite-platypus",
+    "ad": "Bite (Platypus)",
+    "tur": "action"
+   }
+  ],
+  "whale-cow": [
+   {
+    "anahtar": "whale-cow/trait:hold-breath",
+    "ad": "Hold Breath",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "whale-cow/action:hooves",
+    "ad": "Hooves",
+    "tur": "action"
+   },
+   {
+    "anahtar": "whale-cow/action:bite",
+    "ad": "Bite",
+    "tur": "action"
+   }
+  ],
+  "tentacle-cat": [
+   {
+    "anahtar": "tentacle-cat/trait:jumper",
+    "ad": "Jumper",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "tentacle-cat/trait:water-breathing",
+    "ad": "Water Breathing",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "tentacle-cat/action:scratch",
+    "ad": "Scratch",
+    "tur": "action"
+   },
+   {
+    "anahtar": "tentacle-cat/action:tentacles",
+    "ad": "Tentacles",
+    "tur": "action"
+   }
+  ],
+  "flamingo-giraffe": [
+   {
+    "anahtar": "flamingo-giraffe/action:bite",
+    "ad": "Bite",
+    "tur": "action"
+   },
+   {
+    "anahtar": "flamingo-giraffe/action:ram",
+    "ad": "Ram",
+    "tur": "action"
+   }
+  ],
+  "angora-budgie": [
+   {
+    "anahtar": "angora-budgie/trait:agile",
+    "ad": "Agile",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "angora-budgie/action:bite",
+    "ad": "Bite",
+    "tur": "action"
+   },
+   {
+    "anahtar": "angora-budgie/action:talons",
+    "ad": "Talons",
+    "tur": "action"
+   }
+  ],
+  "armor-ostrich": [
+   {
+    "anahtar": "armor-ostrich/action:bite",
+    "ad": "Bite",
+    "tur": "action"
+   },
+   {
+    "anahtar": "armor-ostrich/action:beak",
+    "ad": "Beak",
+    "tur": "action"
+   }
+  ],
+  "parrot-moray": [
+   {
+    "anahtar": "parrot-moray/trait:water-breathing",
+    "ad": "Water Breathing",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "parrot-moray/action:bite",
+    "ad": "Bite",
+    "tur": "action"
+   }
+  ],
+  "walrus-yak": [
+   {
+    "anahtar": "walrus-yak/trait:hold-breath",
+    "ad": "Hold Breath",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "walrus-yak/trait:beast-of-burden",
+    "ad": "Beast of Burden",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "walrus-yak/action:bite",
+    "ad": "Bite",
+    "tur": "action"
+   },
+   {
+    "anahtar": "walrus-yak/action:hooves",
+    "ad": "Hooves",
+    "tur": "action"
+   }
+  ],
+  "toucan-tapir": [
+   {
+    "anahtar": "toucan-tapir/action:talons",
+    "ad": "Talons",
+    "tur": "action"
+   },
+   {
+    "anahtar": "toucan-tapir/action:hooves",
+    "ad": "Hooves",
+    "tur": "action"
+   }
+  ],
+  "capy-snapper": [
+   {
+    "anahtar": "capy-snapper/trait:amphibious",
+    "ad": "Amphibious",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "capy-snapper/action:bite",
+    "ad": "Bite",
+    "tur": "action"
+   },
+   {
+    "anahtar": "capy-snapper/action:claw",
+    "ad": "Claw",
+    "tur": "action"
+   }
+  ],
+  "olm-moray": [
+   {
+    "anahtar": "olm-moray/trait:amphibious",
+    "ad": "Amphibious",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "olm-moray/action:bite-olm",
+    "ad": "Bite (Olm)",
+    "tur": "action"
+   },
+   {
+    "anahtar": "olm-moray/action:bite-moray-eel",
+    "ad": "Bite (Moray eel)",
+    "tur": "action"
+   }
+  ],
+  "cheetah-secretary": [
+   {
+    "anahtar": "cheetah-secretary/trait:pack-tactics",
+    "ad": "Pack Tactics",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "cheetah-secretary/action:bite",
+    "ad": "Bite",
+    "tur": "action"
+   },
+   {
+    "anahtar": "cheetah-secretary/action:gouge",
+    "ad": "Gouge",
+    "tur": "action"
+   }
+  ],
+  "mole-cuttle": [
+   {
+    "anahtar": "mole-cuttle/action:multiattack",
+    "ad": "Multiattack",
+    "tur": "action"
+   },
+   {
+    "anahtar": "mole-cuttle/action:bite-mole",
+    "ad": "Bite (Mole)",
+    "tur": "action"
+   },
+   {
+    "anahtar": "mole-cuttle/action:bite-cuttlefish",
+    "ad": "Bite (Cuttlefish)",
+    "tur": "action"
+   }
+  ],
+  "eagle-horse": [
+   {
+    "anahtar": "eagle-horse/action:multiattack",
+    "ad": "Multiattack",
+    "tur": "action"
+   },
+   {
+    "anahtar": "eagle-horse/action:rend",
+    "ad": "Rend",
+    "tur": "action"
+   },
+   {
+    "anahtar": "eagle-horse/action:hooves",
+    "ad": "Hooves",
+    "tur": "action"
+   }
+  ],
+  "kanga-chimp": [
+   {
+    "anahtar": "kanga-chimp/action:multiattack",
+    "ad": "Multiattack",
+    "tur": "action"
+   },
+   {
+    "anahtar": "kanga-chimp/action:kick",
+    "ad": "Kick",
+    "tur": "action"
+   },
+   {
+    "anahtar": "kanga-chimp/action:fist",
+    "ad": "Fist",
+    "tur": "action"
+   }
+  ],
+  "wolf-sheep": [
+   {
+    "anahtar": "wolf-sheep/trait:agile",
+    "ad": "Agile",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "wolf-sheep/action:bite",
+    "ad": "Bite",
+    "tur": "action"
+   },
+   {
+    "anahtar": "wolf-sheep/action:ram",
+    "ad": "Ram",
+    "tur": "action"
+   }
+  ],
+  "komodo-salamander": [
+   {
+    "anahtar": "komodo-salamander/trait:spider-climb",
+    "ad": "Spider Climb",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "komodo-salamander/action:bite-komodo-dragon",
+    "ad": "Bite (Komodo dragon)",
+    "tur": "action"
+   },
+   {
+    "anahtar": "komodo-salamander/action:bite-salamander",
+    "ad": "Bite (Salamander)",
+    "tur": "action"
+   }
+  ],
+  "giant-mosquito": [
+   {
+    "anahtar": "giant-mosquito/action:proboscis",
+    "ad": "Proboscis",
+    "tur": "action"
+   }
   ]
  },
  "cr": {
@@ -3333,6 +5848,250 @@
    "tahmin": "1/2",
    "savunma": "1/8",
    "saldiri": "1"
+  },
+  "ant-zebra": {
+   "etiket": "1/4",
+   "tahmin": "1/2",
+   "savunma": "1/8",
+   "saldiri": "1"
+  },
+  "web-tiger": {
+   "etiket": "1",
+   "tahmin": "2",
+   "savunma": "1/8",
+   "saldiri": "3"
+  },
+  "platypus-croc": {
+   "etiket": "1/4",
+   "tahmin": "1/4",
+   "savunma": "1/8",
+   "saldiri": "1/2"
+  },
+  "whale-cow": {
+   "etiket": "2",
+   "tahmin": "2",
+   "savunma": "1/4",
+   "saldiri": "4"
+  },
+  "tentacle-cat": {
+   "etiket": "1/2",
+   "tahmin": "1/4",
+   "savunma": "1/8",
+   "saldiri": "1/2"
+  },
+  "flamingo-giraffe": {
+   "etiket": "1",
+   "tahmin": "2",
+   "savunma": "1/8",
+   "saldiri": "3"
+  },
+  "angora-budgie": {
+   "etiket": "0",
+   "tahmin": "0",
+   "savunma": "0",
+   "saldiri": "0"
+  },
+  "armor-ostrich": {
+   "etiket": "1/4",
+   "tahmin": "1/8",
+   "savunma": "1/8",
+   "saldiri": "1/4"
+  },
+  "parrot-moray": {
+   "etiket": "1",
+   "tahmin": "1/2",
+   "savunma": "1/8",
+   "saldiri": "1"
+  },
+  "walrus-yak": {
+   "etiket": "1",
+   "tahmin": "1",
+   "savunma": "1/4",
+   "saldiri": "2"
+  },
+  "toucan-tapir": {
+   "etiket": "1",
+   "tahmin": "1",
+   "savunma": "1/4",
+   "saldiri": "2"
+  },
+  "capy-snapper": {
+   "etiket": "1/8",
+   "tahmin": "1/8",
+   "savunma": "1/8",
+   "saldiri": "1/4"
+  },
+  "olm-moray": {
+   "etiket": "1/8",
+   "tahmin": "1",
+   "savunma": "0",
+   "saldiri": "2"
+  },
+  "cheetah-secretary": {
+   "etiket": "1",
+   "tahmin": "1",
+   "savunma": "0",
+   "saldiri": "2"
+  },
+  "mole-cuttle": {
+   "etiket": "1",
+   "tahmin": "1/4",
+   "savunma": "1/8",
+   "saldiri": "1/2"
+  },
+  "eagle-horse": {
+   "etiket": "1",
+   "tahmin": "2",
+   "savunma": "1/8",
+   "saldiri": "3"
+  },
+  "kanga-chimp": {
+   "etiket": "1",
+   "tahmin": "1/2",
+   "savunma": "1/4",
+   "saldiri": "1"
+  },
+  "wolf-sheep": {
+   "etiket": "1/4",
+   "tahmin": "1/4",
+   "savunma": "1/8",
+   "saldiri": "1/2"
+  },
+  "komodo-salamander": {
+   "etiket": "1/4",
+   "tahmin": "1/4",
+   "savunma": "1/8",
+   "saldiri": "1/2"
+  },
+  "giant-mosquito": {
+   "etiket": "3",
+   "tahmin": "1/2",
+   "savunma": "1/2",
+   "saldiri": "1"
+  }
+ },
+ "secenek": {
+  "kiwi-camel": {
+   "ucmaYok": [
+    "owl"
+   ]
+  },
+  "ant-zebra": {
+   "boyut": "ortalama",
+   "ucmaYok": [
+    "giant-wasp"
+   ]
+  },
+  "web-tiger": {
+   "boyut": "ortalama"
+  },
+  "platypus-croc": {
+   "boyut": "ortalama"
+  },
+  "whale-cow": {
+   "boyut": "ortalama"
+  },
+  "tentacle-cat": {
+   "boyut": "ortalama"
+  },
+  "flamingo-giraffe": {
+   "boyut": "ortalama",
+   "ucmaYok": [
+    "pteranodon"
+   ]
+  },
+  "angora-budgie": {
+   "boyut": "ortalama"
+  },
+  "armor-ostrich": {
+   "boyut": "ortalama"
+  },
+  "parrot-moray": {
+   "boyut": "ortalama",
+   "yalnizStat": [
+    "seahorse"
+   ]
+  },
+  "walrus-yak": {
+   "boyut": "ortalama"
+  },
+  "toucan-tapir": {
+   "boyut": "ortalama",
+   "ucmaYok": [
+    "giant-owl",
+    "pegasus"
+   ]
+  },
+  "capy-snapper": {
+   "boyut": "ortalama"
+  },
+  "olm-moray": {
+   "boyut": "ortalama"
+  },
+  "cheetah-secretary": {
+   "boyut": "ortalama",
+   "istisna": {
+    "size": "M"
+   },
+   "ucmaYok": [
+    "giant-vulture"
+   ]
+  },
+  "mole-cuttle": {
+   "boyut": "ortalama"
+  },
+  "eagle-horse": {
+   "boyut": "ortalama",
+   "ucmaYok": [
+    "giant-eagle"
+   ]
+  },
+  "kanga-chimp": {
+   "boyut": "ortalama",
+   "istisna": {
+    "cr": "1",
+    "hp": 38,
+    "ac": 13,
+    "size": "M",
+    "saldiri": {
+     "Rend": {
+      "ad": "Kick",
+      "tur": "bludgeoning"
+     },
+     "Bite": {
+      "ad": "Fist",
+      "tur": "bludgeoning"
+     }
+    }
+   },
+   "ucmaYok": [
+    "hippogriff"
+   ]
+  },
+  "wolf-sheep": {
+   "boyut": "ortalama",
+   "istisna": {
+    "size": "M"
+   }
+  },
+  "komodo-salamander": {
+   "boyut": "ortalama",
+   "ucmaYok": [
+    "flying-snake"
+   ]
+  },
+  "giant-mosquito": {
+   "boyut": "H",
+   "istisna": {
+    "cr": "3",
+    "hp": 59,
+    "ac": 14,
+    "bonusEk": 2,
+    "zarKademe": 1
+   },
+   "yalnizStat": [
+    "ankylosaurus"
+   ]
   }
  }
 }

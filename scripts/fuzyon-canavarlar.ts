@@ -1,16 +1,17 @@
-// Görev KESIM-VE-EKLEME B: 26 füzyon hayvanın taban kaydı, iki ebeveynden (kural `src/rules/fuzyon.ts`; elle sayı yok).
+// Görev KESIM-VE-EKLEME B ve FUZYON-50: füzyon hayvanların taban kaydı (26 + 20), iki ebeveynden (kural `src/rules/fuzyon.ts`; elle sayı yok).
 //   npx vite-node scripts/fuzyon-canavarlar.ts            → data/canavarlar-fuzyon.json + açıklamalar (TR/EN) + belge bölümü
 //   npx vite-node scripts/fuzyon-canavarlar.ts -- --tablo → yalnız tabloyu yazdırır
 // Ebeveyn adları SRD 5.2.1 canavar adları; SRD'de olmayan hayvanlar için stat vekili (vekil yalnız sayı/özellik kaynağı, ad olarak geçmez).
 // @ts-expect-error: .mjs tablo modülü (tip bildirimi yok)
-import { FUZYON_ANLATI } from './lib/yeni-anlati.mjs';
+import { FUZYON_ANLATI, FUZYON_EK_NOT } from './lib/yeni-anlati.mjs';
 import fs from 'node:fs';
 import { P, aciklamaYaz, belgeBolumu, featKey } from './lib/katalog-cikti.mjs';
 import type { Monster } from '../src/data/types';
-import { fuzyonUret, type FuzyonEbeveyn, type FuzyonSonuc } from '../src/rules/fuzyon';
+import { fuzyonUret, type FuzyonBoyut, type FuzyonIstisna, type FuzyonEbeveyn, type FuzyonSonuc } from '../src/rules/fuzyon';
 
-type Ebeveyn = string | { id: string; tr: string; en: string; ucmaYok?: boolean };
-interface Tanim { id: string; en: string; tr: string; a: Ebeveyn; b: Ebeveyn }
+type Ebeveyn = string | { id: string; tr: string; en: string; ucmaYok?: boolean; yalnizStat?: boolean };
+/** `boyut`: FUZYON-50 kayıtlarında boyut kuralı (yoksa büyük olan); `yeni`: FUZYON-50 (anlatıya Kara Malek köken cümlesi). */
+interface Tanim { id: string; en: string; tr: string; a: Ebeveyn; b: Ebeveyn; boyut?: FuzyonBoyut; yeni?: true; istisna?: FuzyonIstisna }
 
 /**
  * Vekiller (görevin seçtirdiği dördü raporda gerekçeli; DECISIONS.md KESIM-VE-EKLEME):
@@ -26,6 +27,53 @@ const VEKIL = {
   penguen: { id: 'crab', tr: 'Penguen', en: 'Penguin' },
   yunus: { id: 'reef-shark', tr: 'Yunus', en: 'Dolphin' },
   fenerBaligi: { id: 'piranha', tr: 'Fener balığı', en: 'Anglerfish' },
+} as const;
+
+/**
+ * Görev FUZYON-50 vekilleri. Kural: her SRD yaratığı en çok bir füzyonun ebeveyni (ilk 30 füzyonla birlikte). Kullanılmamış SRD
+ * Beast'leri 31 (sürüler hariç) ve 20 füzyon 40 ebeveyn istediği için, uygun Beast kalmayan yerde hayvan biçimli SRD yaratığı
+ * (Monstrosity/Celestial/Fey: Axe Beak, Giant Owl, Giant Eagle, Giant Vulture, Pegasus, Hippogriff, Blink Dog, Worg, Giant Elk,
+ * Flying Snake, Stirge) vekil; füzyonun türü yine Beast. Gerekçeler DECISIONS.md FUZYON-50; "zayıf" işaretliler kullanıcı onayı bekler.
+ * Vekil yalnız sayı/özellik kaynağı, Dungeondex'te gerçek hayvanın adı yazar.
+ */
+const V50 = {
+  karinca: { id: 'giant-wasp', tr: 'Karınca', en: 'Ant', ucmaYok: true }, // böcek; kanatsız (uçma ve Flyby yok)
+  zebra: { id: 'pony', tr: 'Zebra', en: 'Zebra' }, // at soyundan orta boy otçul
+  beyazKaplan: { id: 'lion', tr: 'Beyaz kaplan', en: 'White tiger' }, // Tiger (Dikenli Kaplan) ve Saber-Toothed Tiger kullanıldı
+  timsah: { id: 'constrictor-snake', tr: 'Timsah', en: 'Crocodile' }, // Crocodile ve Giant Crocodile kullanıldı; iri, yüzen sürüngen
+  ornitorenk: { id: 'venomous-snake', tr: 'Ornitorenk', en: 'Platypus' }, // küçük, yüzen, zehirli
+  inek: { id: 'draft-horse', tr: 'İnek', en: 'Cow' }, // SRD'de sığır yok; iri çiftlik otçulu
+  // FUZYON-50 ek (kullanıcı, 2026-12-21): çizimde kanat yok, uçma (ve Flyby) alınmaz.
+  flamingo: { id: 'pteranodon', tr: 'Flamingo', en: 'Flamingo', ucmaYok: true }, // uzun gagalı, sığ suda avlanan
+  zurafa: { id: 'giant-elk', tr: 'Zürafa', en: 'Giraffe' }, // uzun boylu iri otçul (Celestial)
+  angora: { id: 'rat', tr: 'Angora tavşanı', en: 'Angora rabbit' }, // SRD'de tavşan yok; küçük tüylü memeli
+  muhabbet: { id: 'hawk', tr: 'Muhabbet kuşu', en: 'Budgie' }, // küçük kuş
+  armadillo: { id: 'giant-centipede', tr: 'Armadillo', en: 'Armadillo' }, // zayıf: halkalı zırhlı küçük gövde (Badger/Giant Badger kullanıldı)
+  devekusu: { id: 'axe-beak', tr: 'Deve kuşu', en: 'Ostrich' }, // uçamayan iri koşucu kuş (Monstrosity)
+  murenPapagan: { id: 'hunter-shark', tr: 'Müren', en: 'Moray eel' }, // iri yırtıcı balık (Water Breathing)
+  // Küçük resif balığı. SRD Seahorse'un saldırısı yok (oyun kaydındaki "Vuruş" SRD dışı): yalnız sayılar.
+  papaganBaligi: { id: 'seahorse', tr: 'Papağan balığı', en: 'Parrotfish', yalnizStat: true },
+  mors: { id: 'plesiosaurus', tr: 'Mors', en: 'Walrus' }, // iri, kıyıya çıkan deniz hayvanı; nefes tutar (Killer Whale İnek Balina'da)
+  yak: { id: 'mule', tr: 'Yak', en: 'Yak' }, // dağ yük hayvanı (Beast of Burden)
+  tukan: { id: 'giant-owl', tr: 'Tukan', en: 'Toucan', ucmaYok: true }, // iri gagalı orman kuşu; görselde kanat yok (Celestial)
+  tapir: { id: 'pegasus', tr: 'Tapir', en: 'Tapir', ucmaYok: true }, // zayıf: atgillerin akrabası; kanatsız (Celestial)
+  kapibara: { id: 'giant-weasel', tr: 'Kapibara', en: 'Capybara' }, // orta boy memeli (Giant Rat kullanıldı)
+  kaplumbaga: { id: 'giant-crab', tr: 'Bağa kaplumbağası', en: 'Snapping turtle' }, // kabuklu, yüzen, kıskaçlı/çeneli (Archelon kullanıldı)
+  olm: { id: 'frog', tr: 'Olm', en: 'Olm' }, // mağara amfibisi
+  murenOlm: { id: 'giant-venomous-snake', tr: 'Müren', en: 'Moray eel' }, // uzun gövdeli yüzücü (yüzme 40)
+  cita: { id: 'giant-hyena', tr: 'Çita', en: 'Cheetah' }, // zayıf: savanda koşan avcı (Panther, Tiger, Lion kullanıldı)
+  katipKusu: { id: 'giant-vulture', tr: 'Kâtip kuşu', en: 'Secretary bird', ucmaYok: true }, // yırtıcı kuş; görselde kanat yok
+  kostebek: { id: 'weasel', tr: 'Köstebek', en: 'Mole' }, // küçük, toprakta avlanan memeli (kazma hızlı Badger'lar kullanıldı)
+  murekkep: { id: 'giant-constrictor-snake', tr: 'Mürekkep balığı', en: 'Cuttlefish' }, // zayıf: kollarıyla sarılan (ahtapotlar kullanıldı)
+  kartal: { id: 'giant-eagle', tr: 'Kartal', en: 'Eagle', ucmaYok: true }, // Eagle (Kanatlı Geyik) kullanıldı; kanatsız (görev)
+  kanguru: { id: 'hippogriff', tr: 'Kanguru', en: 'Kangaroo', ucmaYok: true }, // zayıf: iri, iki pençe/tekme saldırısı; uçmaz
+  sempanze: { id: 'blink-dog', tr: 'Şempanze', en: 'Chimpanzee' }, // zayıf: zeki, çevik orta boy (Ape, Giant Ape, Baboon kullanıldı)
+  kurt: { id: 'worg', tr: 'Kurt', en: 'Wolf' }, // Wolf ve Dire Wolf kullanıldı; iri kurt (Fey)
+  koyun: { id: 'deer', tr: 'Koyun', en: 'Sheep' }, // orta boy otçul (Goat ve Giant Goat kullanıldı)
+  komodo: { id: 'giant-lizard', tr: 'Komodo ejderi', en: 'Komodo dragon' }, // iri kertenkele
+  semender: { id: 'flying-snake', tr: 'Semender', en: 'Salamander', ucmaYok: true }, // zayıf: küçük, yüzen, zehirli; uçmaz; ateş yok
+  sivrisinek: { id: 'stirge', tr: 'Sivrisinek', en: 'Mosquito' }, // görev: Stirge'in kan emme kalıbı
+  filBoyu: { id: 'ankylosaurus', tr: 'Fil', en: 'Elephant', yalnizStat: true }, // Elephant kullanıldı; Huge kara hayvanı, yalnız sayılar
 } as const;
 
 const TANIMLAR: Tanim[] = [
@@ -55,6 +103,33 @@ const TANIMLAR: Tanim[] = [
   { id: 'trunk-penguin', en: 'Trunk Penguin', tr: 'Hortumlu Penguen', a: 'elephant', b: VEKIL.penguen },
   { id: 'hornback-ape', en: 'Hornback Ape', tr: 'Gergedan Maymun', a: 'giant-ape', b: 'rhinoceros' },
   { id: 'dusk-panther', en: 'Dusk Panther', tr: 'Yarasa Panter', a: 'panther', b: 'giant-bat' },
+  // Görev FUZYON-50: 20 yeni füzyon; boyut ebeveyn ortalaması (Dev Sivrisinek Huge).
+  { id: 'ant-zebra', en: 'Ant Zebra', tr: 'Karınca Zebra', a: V50.karinca, b: V50.zebra, boyut: 'ortalama', yeni: true },
+  { id: 'web-tiger', en: 'Web Tiger', tr: 'Örümcek Kaplan', a: 'giant-spider', b: V50.beyazKaplan, boyut: 'ortalama', yeni: true },
+  { id: 'platypus-croc', en: 'Armored Platypus', tr: 'Zırhlı Ornitorenk', a: V50.timsah, b: V50.ornitorenk, boyut: 'ortalama', yeni: true },
+  { id: 'whale-cow', en: 'Whale Cow', tr: 'İnek Balina', a: V50.inek, b: 'killer-whale', boyut: 'ortalama', yeni: true },
+  { id: 'tentacle-cat', en: 'Tentacle Cat', tr: 'Ahtapot Kedi', a: 'cat', b: 'giant-octopus', boyut: 'ortalama', yeni: true },
+  { id: 'flamingo-giraffe', en: 'Flamingo Giraffe', tr: 'Flamingo Zürafa', a: V50.flamingo, b: V50.zurafa, boyut: 'ortalama', yeni: true },
+  { id: 'angora-budgie', en: 'Angora Budgie', tr: 'Angora Muhabbet', a: V50.angora, b: V50.muhabbet, boyut: 'ortalama', yeni: true },
+  { id: 'armor-ostrich', en: 'Armored Ostrich', tr: 'Zırhlı Deve Kuşu', a: V50.armadillo, b: V50.devekusu, boyut: 'ortalama', yeni: true },
+  { id: 'parrot-moray', en: 'Parrot Moray', tr: 'Papağan Müren', a: V50.murenPapagan, b: V50.papaganBaligi, boyut: 'ortalama', yeni: true },
+  { id: 'walrus-yak', en: 'Walrus Yak', tr: 'Mors Yak', a: V50.mors, b: V50.yak, boyut: 'ortalama', yeni: true },
+  { id: 'toucan-tapir', en: 'Toucan Tapir', tr: 'Tukan Tapir', a: V50.tukan, b: V50.tapir, boyut: 'ortalama', yeni: true },
+  { id: 'capy-snapper', en: 'Capy Snapper', tr: 'Kapibara Kaplumbağa', a: V50.kapibara, b: V50.kaplumbaga, boyut: 'ortalama', yeni: true },
+  { id: 'olm-moray', en: 'Olm Moray', tr: 'Olm Müren', a: V50.olm, b: V50.murenOlm, boyut: 'ortalama', yeni: true },
+  { id: 'cheetah-secretary', en: 'Secretary Cheetah', tr: 'Çita Kâtip', a: V50.cita, b: V50.katipKusu, boyut: 'ortalama', yeni: true,
+    istisna: { size: 'M' } }, // FUZYON-50 ek: çizim ölçeği; statlar ortalama
+  { id: 'mole-cuttle', en: 'Mole Cuttle', tr: 'Köstebek Mürekkep', a: V50.kostebek, b: V50.murekkep, boyut: 'ortalama', yeni: true },
+  { id: 'eagle-horse', en: 'Eagle Horse', tr: 'Kartal At', a: V50.kartal, b: 'warhorse', boyut: 'ortalama', yeni: true },
+  { id: 'kanga-chimp', en: 'Kanga Chimp', tr: 'Kanguru Şempanze', a: V50.kanguru, b: V50.sempanze, boyut: 'ortalama', yeni: true,
+    // FUZYON-50 ek (kullanıcı kararı): güçlendirme, Medium; Multiattack yumruk + tekme (zar ve bonus ortalamadan).
+    istisna: { cr: '1', hp: 38, ac: 13, size: 'M', saldiri: { Rend: { ad: 'Kick', tur: 'bludgeoning' }, Bite: { ad: 'Fist', tur: 'bludgeoning' } } } },
+  { id: 'wolf-sheep', en: 'Sheep Wolf', tr: 'Koyun Kurt', a: V50.kurt, b: V50.koyun, boyut: 'ortalama', yeni: true,
+    istisna: { size: 'M' } }, // FUZYON-50 ek: çizim ölçeği; statlar ortalama
+  { id: 'komodo-salamander', en: 'Komodo Salamander', tr: 'Komodo Semender', a: V50.komodo, b: V50.semender, boyut: 'ortalama', yeni: true },
+  { id: 'giant-mosquito', en: 'Giant Mosquito', tr: 'Dev Sivrisinek', a: V50.sivrisinek, b: V50.filBoyu, boyut: 'H', yeni: true,
+    // FUZYON-50 ek (kullanıcı kararı): güçlendirme; yapışma kalıbı aynı, saldırı +2, hasar zarı bir kademe yukarı.
+    istisna: { cr: '3', hp: 59, ac: 14, bonusEk: 2, zarKademe: 1 } },
 ];
 
 // ------------------------------------------------------------------ veri
@@ -82,6 +157,7 @@ function ebeveyn(e: Ebeveyn): FuzyonEbeveyn & { vekil?: { tr: string; en: string
   return {
     m, hiz, duyu, ekler, ad: typeof e === 'string' ? m.name : e.en,
     ...(typeof e !== 'string' && 'ucmaYok' in e && e.ucmaYok ? { ucmaYok: true } : {}),
+    ...(typeof e !== 'string' && 'yalnizStat' in e && e.yalnizStat ? { yalnizStat: true } : {}),
     ...(typeof e === 'string' ? {} : { vekil: { tr: e.tr, en: e.en } }),
   };
 }
@@ -92,6 +168,14 @@ const kalan = (metin: string | undefined, isaret: RegExp) => {
   const m = isaret.exec(metin);
   return m ? metin.slice(m.index + m[0].length).trim() : '';
 };
+/** FUZYON-50: ilk hasar cümlesi "hasar ve …"/"hasarı."/"damage, and …" biçimindeyse (Stirge, Giant Elk) ek kısım; ilk 26'da kullanılmaz (yalnız yeni kayıtlar). */
+const kalanYedek = (metin: string | undefined, isaret: RegExp) => {
+  const k = kalan(metin, isaret);
+  return k ? k[0]!.toUpperCase() + k.slice(1) : '';
+};
+/** FUZYON-50: ad gönderimi ebeveynin adından çıkmayan ebeveynler (EN "the horse", TR "at"). */
+const EN_TAKMA: Record<string, string[]> = { warhorse: ['horse'] };
+const TR_TAKMA: Record<string, RegExp> = { warhorse: /(?<!\p{L})at(?!\p{L})/gu };
 const parantez = (metin: string | undefined) => /^[^,;(]*\+\d+ (\([^)]*\))/.exec(metin ?? '')?.[1];
 
 interface Def { t: Tanim; A: ReturnType<typeof ebeveyn>; B: ReturnType<typeof ebeveyn>; s: FuzyonSonuc; features: Array<[string, string, string, string, string?]>; ortam: string[] }
@@ -101,7 +185,7 @@ function enAd(metin: string, e: ReturnType<typeof ebeveyn>, yeni: string): strin
   const parca = e.m.name.split(' ');
   const adlar = [...new Set([e.m.name, parca[0] as string, parca[parca.length - 1] as string].map((x) => x.toLowerCase()))];
   let s = metin;
-  for (const a of adlar) s = s.replace(new RegExp(`\\b(the|The) ${a}\\b`, 'g'), `$1 ${yeni.toLowerCase()}`);
+  for (const a of [...adlar, ...(EN_TAKMA[e.m.id] ?? [])]) s = s.replace(new RegExp(`\\b(the|The) ${a}\\b`, 'g'), `$1 ${yeni.toLowerCase()}`);
   // Füzyonda olmayan saldırıya gönderme (ebeveynin Tail'i) atılır.
   return s.replace(/ and can’t be targeted by the [^.]*’s Tail/, '');
 }
@@ -110,7 +194,10 @@ const TR_HAYVAN = /(?<!\p{L})(yaban domuzu|domuz|kurt|timsah|köpekbalığı|ay�
 const HAL: Record<string, string> = { nın: 'ın', nin: 'ın', nun: 'ın', nün: 'ın', ın: 'ın', in: 'ın', un: 'ın', ün: 'ın', ya: 'a', ye: 'a', a: 'a', e: 'a', yı: 'ı', yi: 'ı', ı: 'ı', i: 'ı', u: 'ı', ü: 'ı' };
 const YARATIK: Record<string, string> = { ın: 'yaratığın', a: 'yaratığa', ı: 'yaratığı' };
 /** Füzyonda olmayan saldırıya gönderme (ebeveynin Tail'i) de atılır. */
-const trAd = (metin: string) => metin
+const trAd = (metin: string, ebeveyn?: string) => metin
+  .replace(TR_TAKMA[ebeveyn ?? ''] ?? /(?!)/g, 'yaratık')
+  .replace(/(?<!\p{L})stirge'nin/gu, 'yaratığın').replace(/(?<!\p{L})Stirge'nin/gu, 'Yaratığın')
+  .replace(/(?<!\p{L})stirge(?!\p{L})/gu, 'yaratık').replace(/(?<!\p{L})Stirge(?!\p{L})/gu, 'Yaratık')
   .replace(TR_HAYVAN, (_m, _a, ek?: string) => YARATIK[HAL[(ek ?? '').toLowerCase()] ?? ''] ?? 'yaratık')
   .replace(/ ve (?:yaratığın )?Tail saldırısıyla hedeflenemez/, '');
 
@@ -118,7 +205,7 @@ const DEFS: Def[] = TANIMLAR.map((t) => {
   const A = ebeveyn(t.a), B = ebeveyn(t.b);
   const avatar = GORSEL.fuzyon[t.id]?.dosya;
   if (!avatar || !fs.existsSync(P(`public/${avatar}`))) console.warn(`görsel yok: ${t.id}`);
-  const s = fuzyonUret({ id: t.id, name: t.en, avatar }, A, B);
+  const s = fuzyonUret({ id: t.id, name: t.en, avatar, ...(t.boyut ? { boyut: t.boyut } : {}), ...(t.istisna ? { istisna: t.istisna } : {}) }, A, B);
   const features: Def['features'] = [];
   for (const o of s.secim.ozellikler) {
     const k = `${o.ebeveyn}/trait:${slug(o.ad)}`;
@@ -135,7 +222,9 @@ const DEFS: Def[] = TANIMLAR.map((t) => {
     const a = atk.find((x) => x.name === sa.yeniAd)!;
     const k = `${sa.ebeveyn}/action:${slug(sa.ad)}`;
     const e = sa.ebeveyn === A.m.id ? A : B;
-    const trEk = trAd(kalan(TR[k], /hasar\./)), enEk = enAd(kalan(EN[k], /damage\./), e, t.en);
+    const yedek = t.yeni;
+    const trEk = trAd(kalan(TR[k], /hasar\./) || (yedek ? kalanYedek(TR[k], /hasarı\.|hasar ve /) : ''), sa.ebeveyn);
+    const enEk = enAd(kalan(EN[k], /damage\./) || (yedek ? kalanYedek(EN[k], /damage, and / ) : ''), e, t.en);
     const trP = parantez(TR[k]), enP = parantez(EN[k]);
     const zar = a.damageDice!.replace(/([+-])/, ' $1 ');
     const tur = { acid: 'asit', bludgeoning: 'ezici', cold: 'soğuk', fire: 'ateş', piercing: 'delici', poison: 'zehir', slashing: 'kesici' }[a.damageType ?? ''] ?? a.damageType;
@@ -173,7 +262,7 @@ const KEYS = ['id', 'name', 'size', 'ac', 'hp', 'speed', 'fly', 'swim', 'avatar'
   'unsupported', 'creatureType', 'kaynak', 'riders'] as const;
 const pick = (o: Monster) => Object.fromEntries(KEYS.filter((k) => o[k] !== undefined).map((k) => [k, o[k]]));
 const cikti = {
-  _not: 'Görev KESIM-VE-EKLEME B: 26 füzyon hayvanın taban kaydı (iki ebeveynin ortalaması; kural src/rules/fuzyon.ts, tablo harita/belgeler/YENI-CANAVARLAR-TASARIM.md §5). `npx vite-node scripts/fuzyon-canavarlar.ts` üretir, elle düzenlenmez. `canavarlar`: Monster biçimi (`kaynak: fuzyon`, tür Beast); `loadMonsters` `katalogMonsters` dizisine ekler (SRD listesi 330 kalır; Wild Shape/Polymorph havuzları yalnız SRD listesinden, füzyon girmez). `kaynak`: iki ebeveynin kimliği (vekilde vekil kaydın kimliği, `vekil` gerçek hayvan adı). `yer`: grup "Füzyon" ve ortam (ebeveyn ortamlarının birleşimi). `dex`: Dungeondex yan tablosu. `adlar`: TR/EN ad. `ebeveyn`: Dungeondex\'te yazan ebeveyn adları. `ozellikler`: Dungeondex özellik/eylem listesi. `cr`: etiket ve CR tahmincisi (data/cr-tahmini.json).',
+  _not: 'Görev KESIM-VE-EKLEME B: 26 füzyon hayvanın taban kaydı (iki ebeveynin ortalaması; kural src/rules/fuzyon.ts, tablo harita/belgeler/YENI-CANAVARLAR-TASARIM.md §5). `npx vite-node scripts/fuzyon-canavarlar.ts` üretir, elle düzenlenmez. `canavarlar`: Monster biçimi (`kaynak: fuzyon`, tür Beast); `loadMonsters` `katalogMonsters` dizisine ekler (SRD listesi 330 kalır; Wild Shape/Polymorph havuzları yalnız SRD listesinden, füzyon girmez). `kaynak`: iki ebeveynin kimliği (vekilde vekil kaydın kimliği, `vekil` gerçek hayvan adı). `yer`: grup "Füzyon" ve ortam (ebeveyn ortamlarının birleşimi). `dex`: Dungeondex yan tablosu. `adlar`: TR/EN ad. `ebeveyn`: Dungeondex\'te yazan ebeveyn adları. `ozellikler`: Dungeondex özellik/eylem listesi. `cr`: etiket ve CR tahmincisi (data/cr-tahmini.json). `secenek` (FUZYON-50): üretim seçenekleri (boyut kuralı; `ucmaYok`/`yalnizStat` ebeveyn kimlikleri), test aynı seçeneklerle yeniden üretir.',
   canavarlar: DEFS.map((d) => pick(d.s.rec)),
   kaynak: Object.fromEntries(DEFS.map((d) => [d.t.id, [d.A.m.id, d.B.m.id]])),
   vekil: Object.fromEntries(DEFS.filter((d) => d.A.vekil || d.B.vekil).map((d) => [d.t.id, Object.fromEntries([d.A, d.B].filter((e) => e.vekil).map((e) => [e.m.id, e.vekil]))])),
@@ -182,9 +271,19 @@ const cikti = {
   adlar: Object.fromEntries(DEFS.map((d) => [d.t.id, { tr: d.t.tr, en: d.t.en }])),
   ebeveyn: Object.fromEntries(DEFS.map((d) => [d.t.id, [d.A, d.B].map((e) => (e.vekil ? { ...e.vekil } : { tr: e.m.name, en: e.m.name }))])),
   // ANLATI-VE-MEKANIK 6: tek cümlelik betimleme (iki ebeveynden ne aldığı + yaşadığı yer; scripts/lib/yeni-anlati.mjs).
-  anlati: Object.fromEntries(DEFS.map((d) => [d.t.id, FUZYON_ANLATI[d.t.id as keyof typeof FUZYON_ANLATI]])),
+  // FUZYON-50: yeni 20 kaydın anlatısının sonunda köken cümlesi (FUZYON-EK-4 ile aynı).
+  anlati: Object.fromEntries(DEFS.map((d) => {
+    const a = FUZYON_ANLATI[d.t.id as keyof typeof FUZYON_ANLATI] as { tr: string; en: string } | undefined;
+    if (!a) console.warn(`anlatı yok: ${d.t.id}`);
+    return [d.t.id, a && d.t.yeni ? { tr: `${a.tr} ${FUZYON_EK_NOT.tr}`, en: `${a.en} ${FUZYON_EK_NOT.en}` } : a];
+  })),
   ozellikler: Object.fromEntries(DEFS.map((d) => [d.t.id, d.features.map((f) => ({ anahtar: featKey(d.t.id, f), ad: f[1], tur: f[0] }))])),
   cr: Object.fromEntries(DEFS.map((d) => [d.t.id, { etiket: d.s.crEtiket, tahmin: d.s.crTahmin.cr, savunma: d.s.crTahmin.defensive, saldiri: d.s.crTahmin.offensive }])),
+  secenek: Object.fromEntries(DEFS.flatMap((d) => {
+    const bay = (k: 'ucmaYok' | 'yalnizStat') => [d.A, d.B].filter((e) => e[k]).map((e) => e.m.id);
+    const o = { ...(d.t.boyut ? { boyut: d.t.boyut } : {}), ...(d.t.istisna ? { istisna: d.t.istisna } : {}), ...(bay('ucmaYok').length ? { ucmaYok: bay('ucmaYok') } : {}), ...(bay('yalnizStat').length ? { yalnizStat: bay('yalnizStat') } : {}) };
+    return Object.keys(o).length ? [[d.t.id, o]] : [];
+  })),
 };
 fs.writeFileSync(P('data/canavarlar-fuzyon.json'), `${JSON.stringify(cikti, null, 1)}\n`);
 aciklamaYaz(DEFS.map((d) => ({ id: d.t.id, features: d.features })), ours);
@@ -213,6 +312,25 @@ for (const d of DEFS) {
   }
 }
 fs.writeFileSync(P('data/canavar-yetenekleri.json'), JSON.stringify(YET, null, 1));
+
+// FUZYON-50: Dev Sivrisinek'in kan emmesi Stirge'nin yapışma kalıbı (KARAR104 A2 `yapisma`; motor `<canavar>:<saldırı>` anahtarıyla okur).
+// Ebeveynin aynı saldırısının A2 eki füzyonun kimliğine tek satır olarak yazılır (yeni mekanik yok); dosyanın biçimi korunur.
+const A2_KOPYA: Array<[string, string, string]> = [['giant-mosquito', 'stirge', 'Proboscis']];
+{
+  const yol = P('data/canavar-ekleri-a2.json');
+  const a2 = JSON.parse(fs.readFileSync(yol, 'utf8')) as { ekler: Record<string, unknown> };
+  let metin = fs.readFileSync(yol, 'utf8').replace(/\r\n/g, '\n');
+  for (const [id, eb, ad] of A2_KOPYA) {
+    const k = `${id}:${ad}`, kaynakEk = a2.ekler[`${eb}:${ad}`];
+    if (!kaynakEk) throw new Error(`A2 eki yok: ${eb}:${ad}`);
+    metin = metin.split('\n').filter((l) => !l.startsWith(`  ${JSON.stringify(k)}: `)).join('\n');
+    metin = metin.replace(/,(\n }\n}\s*)$/, '$1'); // önceki çalıştırmanın satırı silinince kalan virgül
+    const son = metin.lastIndexOf('\n }\n}');
+    metin = `${metin.slice(0, son)},\n  ${JSON.stringify(k)}: ${JSON.stringify({ ...(kaynakEk as object), not_: `Görev FUZYON-50: ${eb}:${ad} ekinin kopyası (füzyonun kan emmesi; scripts/fuzyon-canavarlar.ts yazar).` })}${metin.slice(son)}`;
+  }
+  JSON.parse(metin);
+  fs.writeFileSync(yol, metin);
+}
 fs.writeFileSync(P('data/ws92.json'), `${JSON.stringify(WS, null, 2)}\n`);
 const metinOzellik = DEFS.flatMap((d) => d.s.secim.ozellikler.filter((o) => !(motorlu.get(d.t.id) ?? []).includes(o.ad)).map((o) => `${d.t.id}: ${o.ad}`));
 belgeBolumu('harita/belgeler/YENI-CANAVARLAR-TASARIM.md', 'fuzyon-stat',

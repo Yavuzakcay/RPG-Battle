@@ -45,12 +45,12 @@ describe('Dungeondex kataloğu', () => {
     expect(muhur.size).toBe(30);
     const boss = new Set(['hex', 'tarvok', 'mora']);
     // Görev KESIM-VE-EKLEME: + 35 yeni yaratık (`data/canavarlar-yeni.json`; Kaşgarlı Mamut NPC, kaydı yok).
-    // Görev KESIM-VE-EKLEME B: + 26 füzyon (`data/canavarlar-fuzyon.json`); hiçbir SRD hayvanı düşmez.
+    // Görev KESIM-VE-EKLEME B: + 26 füzyon, Görev FUZYON-50: + 20 (`data/canavarlar-fuzyon.json`); hiçbir SRD hayvanı düşmez.
     const yeni = new Set([...yeniMonsters(), ...fuzyonMonsters()].map((m) => m.id));
-    expect(yeni.size).toBe(35 + 26);
+    expect(yeni.size).toBe(35 + 26 + 20);
     expect(dex.canavar).toHaveLength(330 + muhur.size + kadim.size + boss.size + yeni.size);
     // MONSTER-BOSS-DENGE: + 5 Kadim mücevher evresi; toplam 390. KESIM-VE-EKLEME: + 35.
-    expect(dex.canavar).toHaveLength(390 + 35 + 26);
+    expect(dex.canavar).toHaveLength(390 + 35 + 26 + 20);
     expect(dex.canavar.filter((e) => gizli.has(e.id))).toEqual([]);
     for (const e of dex.canavar) if (!kadim.has(e.id) && !muhur.has(e.id) && !boss.has(e.id) && !yeni.has(e.id)) expect((srdMonsters.monsters as Record<string, unknown>)[e.id], e.id).toBeDefined();
     const armorCount = armor.filter((a) => (a as { srd?: string }).srd).length;
@@ -94,10 +94,11 @@ describe('Dungeondex kataloğu', () => {
     expect(dexSearch(dex.durum, 'sağır', {}).map((e) => e.id)).toEqual(['deafened']);
     expect(dexSearch(dex.durum, 'SAGIR', {}).map((e) => e.id)).toEqual(['deafened']);
     expect(dexSearch(dex.buyu, '', { level: '3' }).every((e) => e.f.level === '3')).toBe(true);
-    // FUZYON-KUYRUK 2: Füzyon sekmesi tek veri işaretinden (`isFusionMonster`): 26 füzyon hayvan + FUZYON-EK-4'ün dört yaratığı, arama sekmede de çalışır.
+    // FUZYON-KUYRUK 2: Füzyon sekmesi tek veri işaretinden (`isFusionMonster`): 46 füzyon hayvan (FUZYON-50: + 20) + FUZYON-EK-4'ün dört yaratığı, arama sekmede de çalışır.
     expect(dexSearch(dex.canavar, '', { grup: 'fuzyon' }).map((e) => e.id).sort()).toEqual([...fuzyonMonsters().map((m) => m.id), ...fuzyonEk].sort());
-    expect(dexSearch(dex.canavar, '', { grup: 'fuzyon' })).toHaveLength(30);
-    expect(dexSearch(dex.canavar, 'deve kusu', { grup: 'fuzyon' }).map((e) => e.id)).toEqual(['kiwi-camel']);
+    expect(dexSearch(dex.canavar, '', { grup: 'fuzyon' })).toHaveLength(50);
+    // FUZYON-50: Zırhlı Deve Kuşu da eşleşir.
+    expect(dexSearch(dex.canavar, 'deve kusu', { grup: 'fuzyon' }).map((e) => e.id).sort()).toEqual(['armor-ostrich', 'kiwi-camel']);
     expect(dexSearch(dex.canavar, 'wolf', { grup: 'fuzyon' }).every((e) => e.f.grup === 'fuzyon')).toBe(true);
     expect(dexSearch(dex.buyu, '', { cls: 'wizard' }).length).toBeGreaterThan(50);
     expect(dexSearch(dex.canavar, '', { type: 'dragon' }).length).toBeGreaterThan(10);

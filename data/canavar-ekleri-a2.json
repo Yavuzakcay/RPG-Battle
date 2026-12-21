@@ -1042,6 +1042,7 @@
   "horned-devil:Hurl Flame": {"tutustur": true, "tur": "tutusturma", "surum": 136, "not_": "YAKINDA-SIFIR: yanıcı nesneye isabet (attack_object) altıgenini alev yüzeyi yapar."},
   "aboleth:Dominate Mind": {"effect": {"name": "Dominate Mind", "sure": "rounds:14400", "grants": ["Charmed"], "dominate": true, "damageSave": {"ability": "wis", "dc": 16}, "endsIfSourceDown": true, "icon": "🧠"}, "tur": "kontrol", "surum": 136, "not_": "YAKINDA-SIFIR: Charmed + taraf değiştirme (allegianceSwap), hasar alınca WIS 16 tekrar; aboleth düşünce biter.", "kalan": "60 ft denetim sınırı ve telepati yok; aboleth Incapacitated olunca da biter"},
   "otyugh:Bite": {"hastalik": {"ad": "Otyugh", "dc": 15, "zar": "1d10"}, "tur": "hastalik", "surum": 136, "not_": "YAKINDA-SIFIR: savaş sonunda Poisoned sürüyorsa karaktere hastalık; her uzun dinlenmede CON 15: başarısız azami HP −1d10, başarı zehri bitirir."},
-  "vampire:Bite": {"vampirTohumu": "vampire-spawn", "tur": "donusum", "surum": 136, "not_": "YAKINDA-SIFIR: 0 HP'ye düşen Humanoid ölürse sonraki turun başında vampirin tarafında Vampire Spawn olarak kalkar (gömme + gün batımı savaşa sıkıştırıldı, yorum)."}
+  "vampire:Bite": {"vampirTohumu": "vampire-spawn", "tur": "donusum", "surum": 136, "not_": "YAKINDA-SIFIR: 0 HP'ye düşen Humanoid ölürse sonraki turun başında vampirin tarafında Vampire Spawn olarak kalkar (gömme + gün batımı savaşa sıkıştırıldı, yorum)."},
+  "giant-mosquito:Proboscis": {"yapisma":{"blocked":"self","sourceTurnDamage":{"dice":"2d4","type":"necrotic"},"auto":true,"help":true},"surum":104,"tur":"yapisma","not_":"Görev FUZYON-50: stirge:Proboscis ekinin kopyası (füzyonun kan emmesi; scripts/fuzyon-canavarlar.ts yazar)."}
  }
 }
