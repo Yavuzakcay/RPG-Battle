@@ -79,6 +79,8 @@ export interface Kit {
   centroid: (hexes: Offset[]) => Offset;
   radius: (hexCount: number) => number;
   coneLen: (from: Offset, hexes: Offset[]) => number;
+  /** Büyük alanın opaklık sınırı; büyülerle ortak kural (`fxPlan` `bigArea`, veri `buyukAlan`). */
+  limit: (at: Offset, hexes: Offset[]) => { alpha?: number };
   /** Etiket bağlı bir büyü (kendi yolundan çizilir) ya da nefes tablosunda. */
   bound: (label: string | undefined, c: Combatant | undefined) => boolean;
   /** Hasar türünün genel ışını (çizgi alan) var mı; darbe sprite'ı ve tonu. */
@@ -157,7 +159,7 @@ export function monsterFx(events: BattleEvent[], before: BattleState, kit: Kit):
       default: return false;
     }
   };
-  const areaAt = (r: Look, at: Offset, hexes: number, key: string) => kit.pushOnce(`m:alan:${key}`, kit.sp(r.sprite), { at, scale: r.olcek ?? 2 * kit.radius(hexes) + 1.2, ...look(r) });
+  const areaAt = (r: Look, at: Offset, hexes: Offset[], key: string) => kit.pushOnce(`m:alan:${key}`, kit.sp(r.sprite), { at, scale: r.olcek ?? 2 * kit.radius(hexes.length) + 1.2, ...kit.limit(at, hexes), ...look(r) });
   const far = (a: Combatant, t: Combatant): boolean => !adjacentFt(gap(before, a, t), before);
 
   /** Hasarı tepkiyle azaltan canavar (Stone's Endurance): olay hasar etkilerinin içinde. */
@@ -202,14 +204,14 @@ export function monsterFx(events: BattleEvent[], before: BattleState, kit: Kit):
           const s = kit.sp(r.sprite);
           if (r.yol === 'koni' && s) { kit.pushOnce(`m:alan:${key}`, s, { from: a.pos, to: e.aim ?? kit.centroid(e.hexes), cone: true, scale: kit.coneLen(a.pos, e.hexes), ...look(r) }); return true; }
           if (r.yol === 'bag') { const f = kit.farthest(a.pos, e.hexes); kit.pushOnce(`m:bag:${key}`, kit.sp(data.cekim.sprite), { from: a.pos, to: f, link: true, scale: 1, ton: r.ton ?? data.cekim.zincir }); return false; }
-          if (r.yol === 'alan') { areaAt(r, e.shape === 'emanation' ? a.pos : e.aim ?? kit.centroid(e.hexes), e.hexes.length, key); return true; }
+          if (r.yol === 'alan') { areaAt(r, e.shape === 'emanation' ? a.pos : e.aim ?? kit.centroid(e.hexes), e.hexes, key); return true; }
           for (const id of e.targetIds) rowOn(r, a, who(id));
           return true;
         }
         if (!e.damageType) {
           // Hasarsız alan (kükreme, heybet, gaz): binen durumdan.
           const l = statusLook(e.targetIds);
-          if (l) areaAt(l.alan, e.shape === 'emanation' ? a.pos : e.aim ?? kit.centroid(e.hexes), e.hexes.length, key);
+          if (l) areaAt(l.alan, e.shape === 'emanation' ? a.pos : e.aim ?? kit.centroid(e.hexes), e.hexes, key);
           return false;
         }
         if (e.shape === 'line' && !kit.hasBeam(e.damageType)) {
@@ -241,7 +243,7 @@ export function monsterFx(events: BattleEvent[], before: BattleState, kit: Kit):
         const src = t && events.find((x) => x.type === 'effect_added' && x.targetId === t.id && x.effect.name.includes('Frozen Dread'));
         const g = src?.type === 'effect_added' ? who(src.effect.sourceId) : undefined;
         const r = M.eylem['Frozen Dread'];
-        if (g?.pos && r && !e.success) areaAt({ ...r, olcek: 5 }, g.pos, 0, `${g.id}:Frozen Dread`);
+        if (g?.pos && r && !e.success) areaAt({ ...r, olcek: 5 }, g.pos, [], `${g.id}:Frozen Dread`);
         return false;
       }
       case 'effect_added': {
@@ -354,9 +356,9 @@ export function monsterFx(events: BattleEvent[], before: BattleState, kit: Kit):
           return false;
         }
         const r = M.eylem[ctx.en];
-        if (r?.yol === 'alan' && ctx.c.pos) areaAt({ olcek: data.deprem.olcek, ...r }, ctx.c.pos, 0, `${ctx.c.id}:${ctx.en}`);
+        if (r?.yol === 'alan' && ctx.c.pos) areaAt({ olcek: data.deprem.olcek, ...r }, ctx.c.pos, [], `${ctx.c.id}:${ctx.en}`);
         else if (r && r.yol !== 'kendi') rowOn(r, ctx.c, t);
-        else if (ctx.kind === 'quake' && ctx.c.pos) areaAt(data.deprem, ctx.c.pos, 0, `${ctx.c.id}:${ctx.en}`);
+        else if (ctx.kind === 'quake' && ctx.c.pos) areaAt(data.deprem, ctx.c.pos, [], `${ctx.c.id}:${ctx.en}`);
         return false;
       }
       default:
