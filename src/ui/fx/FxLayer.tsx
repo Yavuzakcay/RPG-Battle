@@ -11,6 +11,7 @@ import type { CSSProperties } from 'react';
 import type { Offset } from '../../rules/hex';
 import type { BattleEvent, BattleState, Combatant } from '../../battle/types';
 import { FX, SCREEN_BUDGET, SU, allocate, deathShots, fxShots, groundFx, hexVariant, stillFrame, waterHexes, type FxShot, type FxSprite, type GroundPatch, type WaterHex } from './fxPlan';
+import { hash01 } from './flames';
 import './fx.css';
 
 const BASE = import.meta.env.BASE_URL;
@@ -99,6 +100,37 @@ function BreathBeam({ id, s, a, len, ph, animated, delay }: { id: string; s: FxS
   );
 }
 
+/**
+ * EFEKT-KESIM-1c: serbest şekilli alan alevi (Fire Storm). Taban: seçilen altıgenlerin birleşimi, kenarı bulanık kor rengi ve hash'ten seçilen
+ * altıgenlerde daha sıcak közler (tek katman, tek saydamlık animasyonu). Üstünde alevler: alttaki (öndeki) sona çizilir. Durağan görünümde
+ * her alev `still` karesinde (komşular aynı kareyi göstermez). Alevler normal karışımla çizilir: ekran karışımında önde/arkada ayrımı kaybolurdu.
+ */
+function FireArea({ id, s, fire, geo }: { id: string; s: Live; fire: NonNullable<FxShot['fire']>; geo: Geo }) {
+  const W = geo.hexW; const { body, kor } = fire;
+  const total = s.sprite.ms + Math.max(0, ...fire.flames.map((f) => f.delay));
+  const placed = fire.flames.map((f) => { const c = geo.hexCenter(f.at); return { f, x: c.x + f.x * W, y: c.y + f.y * W, d: f.size * W }; })
+    .sort((a, b) => (a.y + body.bottom * a.d) - (b.y + body.bottom * b.d));
+  return (
+    <g className="fx-fire">
+      <defs><filter id={`fx-kor-${id}`} x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation={W * 0.13} /></filter>
+        <clipPath id={`fx-kor-sekil-${id}`}><path d={hexPath(fire.hexes, geo, 1.02)} /></clipPath></defs>
+      <g className={`fx-kor${s.animated ? '' : ' still'}`} style={{ '--kor': kor.opaklik, animationDuration: `${total}ms`, animationDelay: `${s.delay}ms` } as CSSProperties}>
+        <g filter={`url(#fx-kor-${id})`}><g clipPath={`url(#fx-kor-sekil-${id})`}>
+          <path d={hexPath(fire.hexes, geo, 1.02)} fill={kor.taban} />
+          {fire.hexes.filter((h) => hash01(h, 8) < 0.45).map((h) => {
+            const c = geo.hexCenter(h);
+            return <ellipse key={`${h.col},${h.row}`} cx={c.x + (hash01(h, 9) - 0.5) * W * 0.9} cy={c.y + (hash01(h, 10) - 0.5) * W * 0.8} rx={W * (0.25 + 0.4 * hash01(h, 11))} ry={W * (0.14 + 0.2 * hash01(h, 12))} fill={kor.koz} />;
+          })}
+        </g></g>
+      </g>
+      {placed.map(({ f, x, y, d }) => {
+        const strip = <Strip s={{ ...s.sprite, still: f.still, blend: 'normal' }} x={x - body.cx * d} y={y - body.cy * d} w={d} h={d} animated={s.animated} delay={s.delay + (s.animated ? f.delay : 0)} />;
+        return <g key={`${f.at.col},${f.at.row}`} className="fx-flame" transform={f.flip ? `translate(${2 * x} 0) scale(-1 1)` : undefined}>{strip}</g>;
+      })}
+    </g>
+  );
+}
+
 /** Kuyruk E2: koni dokusu kırpma yolu (çıkıştan nişana, SRD genişliği = uzaklık: yarı açı ≈ 26,6°). */
 const CONE_TAN = 0.5;
 
@@ -111,6 +143,7 @@ export function FxShots({ state, events, enabled, reduceMotion, geo, lead, onAct
   const seen = useRef(events.length);
   const prev = useRef(state);
   const [live, setLive] = useState<Live[]>([]);
+  const count = live.reduce((n, s) => n + (s.animated ? s.fire ? s.fire.flames.length + 1 : 1 : 0), 0);
   useEffect(() => {
     const fresh = events.slice(seen.current);
     const before = prev.current;
@@ -123,15 +156,22 @@ export function FxShots({ state, events, enabled, reduceMotion, geo, lead, onAct
     // Bütçe: tek seferlikler önce; jeton başına ve ekranda sınır (aşan statik tek kare).
     const keyed = shots.map((s, i) => ({ ...s, id: Math.random() + i, delay: s.delay + start }));
     const anim = allocate(keyed.map((s) => ({ key: String(s.id), tokenId: s.targetId })), { enabled, reduceMotion, used: 0 });
-    const items: Live[] = keyed.map((s) => ({ ...s, animated: anim.has(String(s.id)) }));
+    // EFEKT-KESIM-1c: her alev ayrı animasyon. Alevler bütçede kalan yere sığar; fazlası çizilmez, yerinde yalnız kor tabanı kalır.
+    let room = Math.max(0, SCREEN_BUDGET - count - anim.size);
+    const items: Live[] = keyed.map((s) => {
+      const animated = anim.has(String(s.id));
+      if (!s.fire || !animated) return { ...s, animated };
+      const flames = s.fire.flames.slice(0, room); // `anim`'daki yeri kor tabanının
+      room -= flames.length;
+      return { ...s, animated, fire: { ...s.fire, flames } };
+    });
     setLive((l) => [...l, ...items]);
-    const end = Math.max(...items.map((s) => s.delay + Math.max(0, ...(s.points ?? []).map((q) => q.delay)) + s.sprite.ms * (s.sprite.loop ? 2 : 1)));
+    const end = Math.max(...items.map((s) => s.delay + Math.max(0, ...(s.points ?? s.fire?.flames ?? []).map((q) => q.delay)) + s.sprite.ms * (s.sprite.loop ? 2 : 1)));
     const timer = window.setTimeout(() => setLive((l) => l.filter((x) => !items.includes(x))), end + 80);
     return () => window.clearTimeout(timer);
   }, [events, state]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const targets = useMemo(() => new Set(live.flatMap((s) => (s.targetId ? [s.targetId] : []))), [live]);
-  const count = live.filter((s) => s.animated).length;
   useEffect(() => { onActive({ targets, count, loopBudget: Math.max(0, SCREEN_BUDGET - count) }); }, [targets, count]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const tints = [...new Set(live.flatMap((s) => (s.ton && !s.link ? [s.ton] : [])))];
@@ -211,14 +251,15 @@ export function FxShots({ state, events, enabled, reduceMotion, geo, lead, onAct
         if (!p) return null;
         const w = geo.hexW * s.scale * (s.sprite.kind === 'alan' ? 0.75 : 0.55);
         const h = w * s.sprite.h / s.sprite.w;
+        if (s.fire) return <FireArea key={s.id} id={String(s.id).replace('.', '')} s={s} fire={s.fire} geo={geo} />;
         if (s.points) {
           // EFEKT-KESIM-1b: alan parçalarla kaplanır; öndeki (alttaki) parça üstte. Aynı gecikmedeki parçalar tek deseni (tek animasyon)
           // paylaşır: animasyon sayısı altıgen sayısından bağımsız (en çok 4). Karışım kipi dikdörtgende (desenin içi yalıtılmıştır).
           const pid = `fx-dose-${String(s.id).replace('.', '')}`;
           const waits = [...new Set(s.points.map((q) => q.delay))];
-          const dy = s.anchor !== undefined ? geo.hexH * 0.36 - (s.anchor - 0.5) * h : 0;
           return (
-            <g key={s.id} className="fx-dose">
+            // Opaklık bütün parçaların birleşiminde (üst üste binen parçalar sınırı aşmaz).
+            <g key={s.id} className="fx-dose" style={s.alpha !== undefined ? { opacity: s.alpha, mixBlendMode: s.sprite.blend === 'screen' ? 'screen' : 'normal' } : undefined}>
               <defs>
                 {waits.map((ms) => (
                   <pattern key={ms} id={`${pid}-${ms}`} width={1} height={1} viewBox={`0 0 ${w} ${h}`}>
@@ -228,7 +269,7 @@ export function FxShots({ state, events, enabled, reduceMotion, geo, lead, onAct
               </defs>
               {[...s.points].sort((a, b) => geo.hexCenter(a.at).y - geo.hexCenter(b.at).y).map((q) => {
                 const c0 = geo.hexCenter(q.at);
-                return <rect key={`${q.at.col},${q.at.row}`} x={c0.x - w / 2} y={c0.y - h / 2 + dy} width={w} height={h} fill={`url(#${pid}-${q.delay})`} style={{ mixBlendMode: s.sprite.blend === 'screen' ? 'screen' : 'normal', opacity: s.alpha }} />;
+                return <rect key={`${q.at.col},${q.at.row}`} x={c0.x - w / 2} y={c0.y - h / 2} width={w} height={h} fill={`url(#${pid}-${q.delay})`} style={{ mixBlendMode: s.sprite.blend === 'screen' ? 'screen' : 'normal' }} />;
               })}
             </g>
           );

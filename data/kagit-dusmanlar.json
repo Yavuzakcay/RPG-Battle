@@ -808,6 +808,2064 @@
         }
       }
     },
+    "malek-kizil": {
+      "olusturucu": {
+        "method": "roll",
+        "rolled": [
+          18,
+          15,
+          14,
+          14,
+          14,
+          8
+        ],
+        "classSkills": [
+          "persuasion",
+          "insight"
+        ],
+        "otherSkills": [
+          "arcana",
+          "history",
+          "perception"
+        ]
+      },
+      "cekirdek": [
+        {
+          "ad": "Üç Tepki",
+          "durum": "kismi",
+          "not": "Her yaratığın turunda en çok bir tepki (pkReactive); turda en çok üç sınırı motorda yok."
+        },
+        {
+          "ad": "Yakan Söz",
+          "durum": "kismi",
+          "not": "Kâğıtta eylem taşıyıcısı yok: efsanevi eylem (turda bir, 1 hak). Ölenin Zombie olarak kalkması planlı."
+        }
+      ],
+      "sheet": {
+        "name": "Kızıl Malek",
+        "raceId": "human",
+        "lineageId": "tenhausser",
+        "gender": "erkek",
+        "classId": "sorcerer",
+        "subclassId": "alevbaz",
+        "level": 20,
+        "classes": [
+          {
+            "classId": "sorcerer",
+            "level": 17,
+            "subclassId": "alevbaz"
+          },
+          {
+            "classId": "wizard",
+            "level": 3,
+            "subclassId": "evoker"
+          }
+        ],
+        "baseScores": {
+          "str": 8,
+          "dex": 14,
+          "con": 15,
+          "int": 14,
+          "wis": 14,
+          "cha": 18
+        },
+        "backgroundId": "sage",
+        "backgroundBonuses": {
+          "con": 2,
+          "int": 1
+        },
+        "speciesFeat": "alert",
+        "armorName": "Zırhsız",
+        "shield": false,
+        "itemNames": [],
+        "weapons": [],
+        "skills": [
+          "arcana",
+          "history",
+          "perception",
+          "persuasion",
+          "insight"
+        ],
+        "expertise": [
+          "arcana"
+        ],
+        "advancements": [
+          {
+            "level": 4,
+            "featId": "ability-score-improvement",
+            "abilities": {
+              "cha": 2
+            },
+            "classId": "sorcerer"
+          },
+          {
+            "level": 8,
+            "featId": "ability-score-improvement",
+            "abilities": {
+              "con": 2
+            },
+            "classId": "sorcerer"
+          },
+          {
+            "level": 12,
+            "featId": "ability-score-improvement",
+            "abilities": {
+              "dex": 2
+            },
+            "classId": "sorcerer"
+          },
+          {
+            "level": 16,
+            "featId": "ability-score-improvement",
+            "abilities": {
+              "dex": 2
+            },
+            "classId": "sorcerer"
+          }
+        ],
+        "spellNames": [
+          "Fire Bolt",
+          "Sorcerous Burst",
+          "Burning Hands",
+          "Scorching Ray",
+          "Misty Step",
+          "Mirror Image",
+          "Fireball",
+          "Counterspell",
+          "Wall of Fire",
+          "Greater Invisibility",
+          "Fire Shield",
+          "Hold Monster",
+          "Globe of Invulnerability",
+          "Delayed Blast Fireball",
+          "Fire Storm",
+          "Incendiary Cloud",
+          "Meteor Swarm",
+          "Power Word Kill",
+          "Hold Person",
+          "Dimension Door",
+          "Slow",
+          "Light",
+          "Magic Missile",
+          "Flaming Sphere",
+          "Blur",
+          "Web",
+          "Shatter",
+          "Thunderwave"
+        ],
+        "spellbook": [
+          "Magic Missile",
+          "Flaming Sphere",
+          "Blur",
+          "Web",
+          "Shatter",
+          "Thunderwave",
+          "Fog Cloud",
+          "Grease",
+          "Sleep",
+          "Ice Knife"
+        ],
+        "metamagic": [
+          "empowered",
+          "quickened",
+          "heightened",
+          "seeking",
+          "transmuted",
+          "distant"
+        ],
+        "magicInitiate": {
+          "wizard": {
+            "cantrips": [
+              "True Strike",
+              "Mage Hand"
+            ],
+            "spell": "Shield",
+            "ability": "cha"
+          }
+        },
+        "spellClass": {
+          "Light": "wizard",
+          "Magic Missile": "wizard",
+          "Flaming Sphere": "wizard",
+          "Blur": "wizard",
+          "Web": "wizard",
+          "Shatter": "wizard",
+          "Thunderwave": "wizard"
+        },
+        "bossProfili": {
+          "efsanevi": {
+            "uses": 3,
+            "actions": [
+              {
+                "id": "malek-kizil-yakan-soz",
+                "tr": "Yakan Söz",
+                "en": "Searing Word",
+                "kind": "save",
+                "oncePerTurn": true,
+                "save": "con",
+                "dc": 19,
+                "rangeFt": 120,
+                "damage": "8d8+30",
+                "damageType": "fire",
+                "half": true
+              },
+              {
+                "id": "malek-kizil-isin",
+                "tr": "Kor Işını",
+                "en": "Ember Ray",
+                "kind": "rays",
+                "count": 1,
+                "dice": "3d8",
+                "damageType": "fire",
+                "bonus": 11,
+                "rangeFt": 120,
+                "oncePerTurn": true
+              },
+              {
+                "id": "malek-kizil-adim",
+                "tr": "Çekirdek Adımı",
+                "en": "Core Step",
+                "kind": "teleport",
+                "ft": 30,
+                "away": true
+              },
+              {
+                "id": "malek-kizil-alan",
+                "tr": "Köz Soluğu",
+                "en": "Cinder Breath",
+                "kind": "save",
+                "oncePerTurn": true,
+                "save": "dex",
+                "dc": 19,
+                "area": {
+                  "shape": "cone",
+                  "sizeFt": 30,
+                  "origin": "self"
+                },
+                "damage": "3d8",
+                "damageType": "fire",
+                "half": true
+              }
+            ]
+          },
+          "lr": 3,
+          "fazlar": [
+            {
+              "esik": 0.5,
+              "geciciCan": "20d10",
+              "efsaneviEk": 1,
+              "not": {
+                "tr": "Çekirdek kızarır: alev bedenini sarar",
+                "en": "The core reddens: flame wraps his body"
+              }
+            }
+          ],
+          "buyusuzSilah": "bagisik",
+          "canEk": 168,
+          "katalog": "malek-kizil",
+          "gorsel": "malek-kizil",
+          "cr": "21",
+          "yz": {
+            "rol": "hasarci",
+            "kaynak": {
+              "carpan": 0.3,
+              "guclu": {
+                "yuvaEnAz": 5,
+                "zaman": "hep"
+              }
+            },
+            "buyuOnceligi": {
+              "buyuler": [
+                "Meteor Swarm",
+                "Fire Storm",
+                "Incendiary Cloud",
+                "Delayed Blast Fireball"
+              ],
+              "turEnCok": 3
+            }
+          }
+        }
+      }
+    },
+    "malek-ak": {
+      "olusturucu": {
+        "method": "roll",
+        "rolled": [
+          18,
+          15,
+          14,
+          14,
+          14,
+          8
+        ],
+        "classSkills": [
+          "investigation",
+          "insight"
+        ],
+        "otherSkills": [
+          "arcana",
+          "history",
+          "perception"
+        ]
+      },
+      "cekirdek": [
+        {
+          "ad": "Üç Tepki",
+          "durum": "kismi",
+          "not": "Her yaratığın turunda en çok bir tepki (pkReactive); turda en çok üç sınırı motorda yok."
+        },
+        {
+          "ad": "Sözü Kesen",
+          "durum": "planli",
+          "not": "Slotsuz Counterspell tepkisi ve 3d8 karşı hasar için taşıyıcı yok; hâl kendi Counterspell'ini slotla ve üç tepkiyle yapar."
+        }
+      ],
+      "sheet": {
+        "name": "Ak Malek",
+        "raceId": "human",
+        "lineageId": "tenhausser",
+        "gender": "erkek",
+        "classId": "wizard",
+        "subclassId": "siginak-ogretisi",
+        "level": 20,
+        "classes": [
+          {
+            "classId": "wizard",
+            "level": 17,
+            "subclassId": "siginak-ogretisi"
+          },
+          {
+            "classId": "sorcerer",
+            "level": 3,
+            "subclassId": "titan-kani"
+          }
+        ],
+        "baseScores": {
+          "str": 8,
+          "dex": 14,
+          "con": 15,
+          "int": 18,
+          "wis": 14,
+          "cha": 14
+        },
+        "backgroundId": "sage",
+        "backgroundBonuses": {
+          "int": 2,
+          "con": 1
+        },
+        "speciesFeat": "alert",
+        "armorName": "Zırhsız",
+        "shield": false,
+        "itemNames": [],
+        "weapons": [],
+        "skills": [
+          "arcana",
+          "history",
+          "perception",
+          "investigation",
+          "insight"
+        ],
+        "expertise": [
+          "arcana"
+        ],
+        "advancements": [
+          {
+            "level": 4,
+            "featId": "ability-score-improvement",
+            "abilities": {
+              "con": 1,
+              "dex": 1
+            },
+            "classId": "wizard"
+          },
+          {
+            "level": 8,
+            "featId": "ability-score-improvement",
+            "abilities": {
+              "con": 2
+            },
+            "classId": "wizard"
+          },
+          {
+            "level": 12,
+            "featId": "ability-score-improvement",
+            "abilities": {
+              "dex": 1,
+              "wis": 1
+            },
+            "classId": "wizard"
+          },
+          {
+            "level": 16,
+            "featId": "ability-score-improvement",
+            "abilities": {
+              "dex": 2
+            },
+            "classId": "wizard"
+          }
+        ],
+        "spellNames": [
+          "Ray of Frost",
+          "Light",
+          "Ice Knife",
+          "Misty Step",
+          "Mirror Image",
+          "Blur",
+          "Counterspell",
+          "Sleet Storm",
+          "Dispel Magic",
+          "Slow",
+          "Ice Storm",
+          "Stoneskin",
+          "Greater Invisibility",
+          "Banishment",
+          "Cone of Cold",
+          "Wall of Force",
+          "Hold Monster",
+          "Wall of Ice",
+          "Freezing Sphere",
+          "Globe of Invulnerability",
+          "Forcecage",
+          "Prismatic Spray",
+          "Maze",
+          "Time Stop",
+          "Shocking Grasp",
+          "Dancing Lights",
+          "Chromatic Orb",
+          "Magic Missile",
+          "Thunderwave",
+          "Hold Person",
+          "Shatter",
+          "Fog Cloud"
+        ],
+        "spellbook": [
+          "Light",
+          "Ice Knife",
+          "Misty Step",
+          "Mirror Image",
+          "Blur",
+          "Counterspell",
+          "Sleet Storm",
+          "Dispel Magic",
+          "Slow",
+          "Ice Storm",
+          "Stoneskin",
+          "Greater Invisibility",
+          "Banishment",
+          "Cone of Cold",
+          "Wall of Force",
+          "Hold Monster",
+          "Wall of Ice",
+          "Freezing Sphere",
+          "Globe of Invulnerability",
+          "Forcecage",
+          "Prismatic Spray",
+          "Maze",
+          "Time Stop",
+          "Prismatic Wall",
+          "Fly",
+          "Resilient Sphere",
+          "Fog Cloud",
+          "Wall of Stone",
+          "Antimagic Field",
+          "Mind Blank",
+          "Power Word Kill",
+          "Power Word Stun",
+          "Haste",
+          "Web",
+          "Hold Person",
+          "Lightning Bolt",
+          "Grease"
+        ],
+        "metamagic": [
+          "empowered",
+          "quickened"
+        ],
+        "magicInitiate": {
+          "wizard": {
+            "cantrips": [
+              "True Strike",
+              "Mage Hand"
+            ],
+            "spell": "Shield",
+            "ability": "int"
+          }
+        },
+        "spellClass": {
+          "Shocking Grasp": "sorcerer",
+          "Dancing Lights": "sorcerer",
+          "Chromatic Orb": "sorcerer",
+          "Magic Missile": "sorcerer",
+          "Thunderwave": "sorcerer",
+          "Hold Person": "sorcerer",
+          "Shatter": "sorcerer",
+          "Fog Cloud": "sorcerer"
+        },
+        "bossProfili": {
+          "efsanevi": {
+            "uses": 3,
+            "actions": [
+              {
+                "id": "malek-ak-isin",
+                "tr": "Kırağı Işını",
+                "en": "Rime Ray",
+                "kind": "rays",
+                "count": 1,
+                "dice": "6d8",
+                "damageType": "cold",
+                "bonus": 11,
+                "rangeFt": 120,
+                "oncePerTurn": true
+              },
+              {
+                "id": "malek-ak-adim",
+                "tr": "Çekirdek Adımı",
+                "en": "Core Step",
+                "kind": "teleport",
+                "ft": 30,
+                "away": true
+              },
+              {
+                "id": "malek-ak-alan",
+                "tr": "Ayaz Soluğu",
+                "en": "Frost Breath",
+                "kind": "save",
+                "oncePerTurn": true,
+                "save": "con",
+                "dc": 19,
+                "area": {
+                  "shape": "cone",
+                  "sizeFt": 30,
+                  "origin": "self"
+                },
+                "damage": "6d8",
+                "damageType": "cold",
+                "half": true,
+                "conditions": [
+                  "Restrained"
+                ],
+                "rounds": 1
+              }
+            ]
+          },
+          "lr": 3,
+          "fazlar": [
+            {
+              "esik": 0.5,
+              "geciciCan": "20d10",
+              "efsaneviEk": 1,
+              "not": {
+                "tr": "Çekirdek donar: kalkanı buz tutar",
+                "en": "The core freezes: his ward ices over"
+              }
+            }
+          ],
+          "buyusuzSilah": "bagisik",
+          "canEk": 168,
+          "katalog": "malek-ak",
+          "gorsel": "malek-ak",
+          "cr": "21",
+          "yz": {
+            "rol": "hasarci",
+            "kaynak": {
+              "carpan": 0.3,
+              "guclu": {
+                "yuvaEnAz": 5,
+                "zaman": "hep"
+              }
+            },
+            "buyuOnceligi": {
+              "buyuler": [
+                "Prismatic Spray",
+                "Cone of Cold",
+                "Wall of Force",
+                "Hold Monster"
+              ],
+              "turEnCok": 3
+            }
+          }
+        }
+      }
+    },
+    "malek-altin": {
+      "olusturucu": {
+        "method": "roll",
+        "rolled": [
+          18,
+          15,
+          14,
+          14,
+          14,
+          8
+        ],
+        "classSkills": [
+          "persuasion",
+          "insight"
+        ],
+        "otherSkills": [
+          "arcana",
+          "history",
+          "perception"
+        ]
+      },
+      "cekirdek": [
+        {
+          "ad": "Üç Tepki",
+          "durum": "kismi",
+          "not": "Her yaratığın turunda en çok bir tepki (pkReactive); turda en çok üç sınırı motorda yok."
+        },
+        {
+          "ad": "Kayma",
+          "durum": "kismi",
+          "not": "Bonus eylem yerine efsanevi eylem (1 hak)."
+        }
+      ],
+      "sheet": {
+        "name": "Altın Malek",
+        "raceId": "human",
+        "lineageId": "tenhausser",
+        "gender": "erkek",
+        "classId": "sorcerer",
+        "subclassId": "paratoner",
+        "level": 20,
+        "classes": [
+          {
+            "classId": "sorcerer",
+            "level": 17,
+            "subclassId": "paratoner"
+          },
+          {
+            "classId": "cleric",
+            "level": 3,
+            "subclassId": "firtina-alani"
+          }
+        ],
+        "baseScores": {
+          "str": 8,
+          "dex": 14,
+          "con": 15,
+          "int": 14,
+          "wis": 14,
+          "cha": 18
+        },
+        "backgroundId": "sage",
+        "backgroundBonuses": {
+          "con": 2,
+          "wis": 1
+        },
+        "speciesFeat": "alert",
+        "armorName": "Zırhsız",
+        "shield": false,
+        "itemNames": [],
+        "weapons": [],
+        "skills": [
+          "arcana",
+          "history",
+          "perception",
+          "persuasion",
+          "insight"
+        ],
+        "expertise": [],
+        "advancements": [
+          {
+            "level": 4,
+            "featId": "ability-score-improvement",
+            "abilities": {
+              "cha": 2
+            },
+            "classId": "sorcerer"
+          },
+          {
+            "level": 8,
+            "featId": "ability-score-improvement",
+            "abilities": {
+              "con": 2
+            },
+            "classId": "sorcerer"
+          },
+          {
+            "level": 12,
+            "featId": "ability-score-improvement",
+            "abilities": {
+              "dex": 2
+            },
+            "classId": "sorcerer"
+          },
+          {
+            "level": 16,
+            "featId": "ability-score-improvement",
+            "abilities": {
+              "dex": 2
+            },
+            "classId": "sorcerer"
+          }
+        ],
+        "featureChoices": {
+          "cleric:divine-order": "thaumaturge"
+        },
+        "spellNames": [
+          "Shocking Grasp",
+          "Sorcerous Burst",
+          "Thunderwave",
+          "Chromatic Orb",
+          "Misty Step",
+          "Shatter",
+          "Mirror Image",
+          "Lightning Bolt",
+          "Counterspell",
+          "Blink",
+          "Slow",
+          "Greater Invisibility",
+          "Dimension Door",
+          "Hold Monster",
+          "Banishment",
+          "Chain Lightning",
+          "Globe of Invulnerability",
+          "Reverse Gravity",
+          "Prismatic Spray",
+          "Power Word Stun",
+          "Time Stop",
+          "Sacred Flame",
+          "Guidance",
+          "Resistance",
+          "Healing Word",
+          "Shield of Faith",
+          "Command",
+          "Hold Person",
+          "Silence",
+          "Guiding Bolt"
+        ],
+        "metamagic": [
+          "quickened",
+          "heightened",
+          "transmuted",
+          "distant",
+          "empowered",
+          "twinned"
+        ],
+        "magicInitiate": {
+          "wizard": {
+            "cantrips": [
+              "True Strike",
+              "Mage Hand"
+            ],
+            "spell": "Shield",
+            "ability": "cha"
+          }
+        },
+        "spellClass": {
+          "Sacred Flame": "cleric",
+          "Guidance": "cleric",
+          "Resistance": "cleric",
+          "Healing Word": "cleric",
+          "Shield of Faith": "cleric",
+          "Command": "cleric",
+          "Hold Person": "cleric",
+          "Silence": "cleric",
+          "Guiding Bolt": "cleric"
+        },
+        "bossProfili": {
+          "efsanevi": {
+            "uses": 3,
+            "actions": [
+              {
+                "id": "malek-altin-adim",
+                "tr": "Kayma",
+                "en": "Slide",
+                "kind": "teleport",
+                "ft": 30,
+                "away": false,
+                "burst": {
+                  "radiusFt": 10,
+                  "dice": "2d6",
+                  "type": "lightning",
+                  "at": "dest"
+                },
+                "oncePerTurn": true
+              },
+              {
+                "id": "malek-altin-isin",
+                "tr": "Şimşek Işını",
+                "en": "Lightning Ray",
+                "kind": "rays",
+                "count": 1,
+                "dice": "6d8",
+                "damageType": "lightning",
+                "bonus": 11,
+                "rangeFt": 120,
+                "oncePerTurn": true
+              },
+              {
+                "id": "malek-altin-alan",
+                "tr": "Gök Gürültüsü",
+                "en": "Thunderclap",
+                "kind": "save",
+                "oncePerTurn": true,
+                "save": "con",
+                "dc": 19,
+                "area": {
+                  "shape": "cone",
+                  "sizeFt": 30,
+                  "origin": "self"
+                },
+                "damage": "6d8",
+                "damageType": "thunder",
+                "half": true
+              }
+            ]
+          },
+          "lr": 3,
+          "fazlar": [
+            {
+              "esik": 0.5,
+              "geciciCan": "20d10",
+              "efsaneviEk": 1,
+              "not": {
+                "tr": "Çekirdek çatırdar: şimşek durmadan sıçrar",
+                "en": "The core crackles: lightning leaps without rest"
+              }
+            }
+          ],
+          "buyusuzSilah": "bagisik",
+          "canEk": 168,
+          "katalog": "malek-altin",
+          "gorsel": "malek-altin",
+          "cr": "21",
+          "yz": {
+            "rol": "hasarci",
+            "kaynak": {
+              "carpan": 0.3,
+              "guclu": {
+                "yuvaEnAz": 5,
+                "zaman": "hep"
+              }
+            },
+            "buyuOnceligi": {
+              "buyuler": [
+                "Chain Lightning",
+                "Chromatic Orb",
+                "Lightning Bolt",
+                "Prismatic Spray"
+              ],
+              "turEnCok": 3
+            }
+          }
+        }
+      }
+    },
+    "malek-yesim": {
+      "olusturucu": {
+        "method": "roll",
+        "rolled": [
+          18,
+          15,
+          14,
+          14,
+          14,
+          8
+        ],
+        "classSkills": [
+          "nature",
+          "insight"
+        ],
+        "otherSkills": [
+          "arcana",
+          "history",
+          "perception"
+        ]
+      },
+      "cekirdek": [
+        {
+          "ad": "Üç Tepki",
+          "durum": "kismi",
+          "not": "Her yaratığın turunda en çok bir tepki (pkReactive); turda en çok üç sınırı motorda yok."
+        },
+        {
+          "ad": "Geri Tepen Kabuk",
+          "durum": "kismi",
+          "not": "Yakın dövüşle vurana 4d6, tepki harcamadan (meleeRetaliate); menzilli isabet ve ardından 30 ft ışınlanma planlı."
+        }
+      ],
+      "sheet": {
+        "name": "Yeşim Malek",
+        "raceId": "human",
+        "lineageId": "tenhausser",
+        "gender": "erkek",
+        "classId": "druid",
+        "subclassId": "curuyus-cemberi",
+        "level": 20,
+        "classes": [
+          {
+            "classId": "druid",
+            "level": 17,
+            "subclassId": "curuyus-cemberi"
+          },
+          {
+            "classId": "warlock",
+            "level": 3,
+            "subclassId": "gulyabani"
+          }
+        ],
+        "baseScores": {
+          "str": 8,
+          "dex": 14,
+          "con": 15,
+          "int": 14,
+          "wis": 18,
+          "cha": 14
+        },
+        "backgroundId": "sage",
+        "backgroundBonuses": {
+          "wis": 2,
+          "con": 1
+        },
+        "speciesFeat": "alert",
+        "armorName": "Zırhsız",
+        "shield": false,
+        "itemNames": [],
+        "weapons": [],
+        "skills": [
+          "arcana",
+          "history",
+          "perception",
+          "nature",
+          "insight"
+        ],
+        "expertise": [],
+        "advancements": [
+          {
+            "level": 4,
+            "featId": "ability-score-improvement",
+            "abilities": {
+              "con": 1,
+              "dex": 1
+            },
+            "classId": "druid"
+          },
+          {
+            "level": 8,
+            "featId": "ability-score-improvement",
+            "abilities": {
+              "con": 2
+            },
+            "classId": "druid"
+          },
+          {
+            "level": 12,
+            "featId": "ability-score-improvement",
+            "abilities": {
+              "dex": 1,
+              "cha": 1
+            },
+            "classId": "druid"
+          },
+          {
+            "level": 16,
+            "featId": "ability-score-improvement",
+            "abilities": {
+              "dex": 2
+            },
+            "classId": "druid"
+          }
+        ],
+        "featureChoices": {
+          "druid:primal-order": "magician",
+          "druid:elemental-fury": "potent-spellcasting"
+        },
+        "spellNames": [
+          "Poison Spray",
+          "Guidance",
+          "Resistance",
+          "Hold Person",
+          "Conjure Animals",
+          "Dispel Magic",
+          "Blight",
+          "Stoneskin",
+          "Giant Insect",
+          "Conjure Woodland Beings",
+          "Confusion",
+          "Contagion",
+          "Insect Plague",
+          "Conjure Elemental",
+          "Heal",
+          "Wall of Thorns",
+          "Sunburst",
+          "Reverse Gravity",
+          "Incendiary Cloud",
+          "Befuddlement",
+          "Storm of Vengeance",
+          "True Strike",
+          "Misty Step",
+          "Mirror Image",
+          "Hellish Rebuke",
+          "Ray of Enfeeblement"
+        ],
+        "invocations": [
+          "eldritch-mind",
+          "fiendish-vigor",
+          "devils-sight"
+        ],
+        "magicInitiate": {
+          "wizard": {
+            "cantrips": [
+              "True Strike",
+              "Mage Hand"
+            ],
+            "spell": "Shield",
+            "ability": "wis"
+          }
+        },
+        "spellClass": {
+          "True Strike": "warlock",
+          "Misty Step": "warlock",
+          "Mirror Image": "warlock",
+          "Hellish Rebuke": "warlock",
+          "Ray of Enfeeblement": "warlock"
+        },
+        "bossProfili": {
+          "efsanevi": {
+            "uses": 3,
+            "actions": [
+              {
+                "id": "malek-yesim-isin",
+                "tr": "Asit Işını",
+                "en": "Acid Ray",
+                "kind": "rays",
+                "count": 1,
+                "dice": "4d8",
+                "damageType": "acid",
+                "bonus": 11,
+                "rangeFt": 120,
+                "oncePerTurn": true
+              },
+              {
+                "id": "malek-yesim-adim",
+                "tr": "Çekirdek Adımı",
+                "en": "Core Step",
+                "kind": "teleport",
+                "ft": 30,
+                "away": true
+              },
+              {
+                "id": "malek-yesim-alan",
+                "tr": "Çürük Soluk",
+                "en": "Rotting Breath",
+                "kind": "save",
+                "oncePerTurn": true,
+                "save": "con",
+                "dc": 19,
+                "area": {
+                  "shape": "cone",
+                  "sizeFt": 30,
+                  "origin": "self"
+                },
+                "damage": "4d8",
+                "damageType": "poison",
+                "half": true
+              }
+            ]
+          },
+          "lr": 3,
+          "fazlar": [
+            {
+              "esik": 0.5,
+              "geciciCan": "20d10",
+              "efsaneviEk": 1,
+              "not": {
+                "tr": "Çekirdek sızar: bedeninden asit damlar",
+                "en": "The core leaks: acid drips from his body"
+              }
+            }
+          ],
+          "buyusuzSilah": "bagisik",
+          "canEk": 168,
+          "katalog": "malek-yesim",
+          "gorsel": "malek-yesim",
+          "cr": "21",
+          "yz": {
+            "rol": "kontrolcu",
+            "kaynak": {
+              "carpan": 0.3,
+              "guclu": {
+                "yuvaEnAz": 5,
+                "zaman": "hep"
+              }
+            },
+            "buyuOnceligi": {
+              "buyuler": [
+                "Storm of Vengeance",
+                "Incendiary Cloud",
+                "Befuddlement",
+                "Insect Plague"
+              ],
+              "turEnCok": 3
+            }
+          }
+        }
+      }
+    },
+    "malek-mor": {
+      "olusturucu": {
+        "method": "roll",
+        "rolled": [
+          18,
+          15,
+          14,
+          14,
+          14,
+          8
+        ],
+        "classSkills": [
+          "investigation",
+          "insight"
+        ],
+        "otherSkills": [
+          "arcana",
+          "history",
+          "deception"
+        ]
+      },
+      "cekirdek": [
+        {
+          "ad": "Üç Tepki",
+          "durum": "kismi",
+          "not": "Her yaratığın turunda en çok bir tepki (pkReactive); turda en çok üç sınırı motorda yok."
+        },
+        {
+          "ad": "Fısıltı Seli",
+          "durum": "kismi",
+          "not": "Recharge 5–6 yerine efsanevi eylem (turda bir, 1 hak)."
+        }
+      ],
+      "sheet": {
+        "name": "Mor Malek",
+        "raceId": "human",
+        "lineageId": "tenhausser",
+        "gender": "erkek",
+        "classId": "wizard",
+        "subclassId": "serap-ogretisi",
+        "level": 20,
+        "classes": [
+          {
+            "classId": "wizard",
+            "level": 17,
+            "subclassId": "serap-ogretisi"
+          },
+          {
+            "classId": "bard",
+            "level": 3,
+            "subclassId": "islik-koleji",
+            "ekBeceri": "perception"
+          }
+        ],
+        "baseScores": {
+          "str": 8,
+          "dex": 14,
+          "con": 15,
+          "int": 18,
+          "wis": 14,
+          "cha": 14
+        },
+        "backgroundId": "sage",
+        "backgroundBonuses": {
+          "int": 2,
+          "con": 1
+        },
+        "speciesFeat": "alert",
+        "armorName": "Zırhsız",
+        "shield": false,
+        "itemNames": [],
+        "weapons": [],
+        "skills": [
+          "arcana",
+          "history",
+          "deception",
+          "investigation",
+          "insight",
+          "perception"
+        ],
+        "expertise": [
+          "arcana",
+          "insight",
+          "investigation"
+        ],
+        "advancements": [
+          {
+            "level": 4,
+            "featId": "ability-score-improvement",
+            "abilities": {
+              "con": 1,
+              "dex": 1
+            },
+            "classId": "wizard"
+          },
+          {
+            "level": 8,
+            "featId": "ability-score-improvement",
+            "abilities": {
+              "con": 2
+            },
+            "classId": "wizard"
+          },
+          {
+            "level": 12,
+            "featId": "ability-score-improvement",
+            "abilities": {
+              "dex": 1,
+              "cha": 1
+            },
+            "classId": "wizard"
+          },
+          {
+            "level": 16,
+            "featId": "ability-score-improvement",
+            "abilities": {
+              "dex": 2
+            },
+            "classId": "wizard"
+          }
+        ],
+        "spellNames": [
+          "Light",
+          "Mind Spike",
+          "Phantasmal Force",
+          "Misty Step",
+          "Mirror Image",
+          "Blur",
+          "Counterspell",
+          "Hypnotic Pattern",
+          "Fear",
+          "Slow",
+          "Phantasmal Killer",
+          "Greater Invisibility",
+          "Confusion",
+          "Hold Monster",
+          "Dominate Person",
+          "Mass Suggestion",
+          "Irresistible Dance",
+          "Forcecage",
+          "Befuddlement",
+          "Dominate Monster",
+          "Weird",
+          "Power Word Stun",
+          "Eyebite",
+          "Vicious Mockery",
+          "Dancing Lights",
+          "Dissonant Whispers",
+          "Hideous Laughter",
+          "Hold Person",
+          "Suggestion",
+          "Bane"
+        ],
+        "spellbook": [
+          "Light",
+          "Mind Spike",
+          "Phantasmal Force",
+          "Misty Step",
+          "Mirror Image",
+          "Blur",
+          "Counterspell",
+          "Hypnotic Pattern",
+          "Fear",
+          "Slow",
+          "Phantasmal Killer",
+          "Greater Invisibility",
+          "Confusion",
+          "Hold Monster",
+          "Dominate Person",
+          "Mass Suggestion",
+          "Irresistible Dance",
+          "Forcecage",
+          "Befuddlement",
+          "Dominate Monster",
+          "Weird",
+          "Power Word Stun",
+          "Eyebite",
+          "Time Stop",
+          "Sleep",
+          "Disintegrate",
+          "Prismatic Spray",
+          "Polymorph",
+          "Charm Monster",
+          "Fly",
+          "Dispel Magic",
+          "Web",
+          "Blindness/Deafness",
+          "Color Spray",
+          "Hideous Laughter",
+          "Mislead",
+          "Maze"
+        ],
+        "magicInitiate": {
+          "wizard": {
+            "cantrips": [
+              "True Strike",
+              "Mage Hand"
+            ],
+            "spell": "Shield",
+            "ability": "int"
+          }
+        },
+        "spellClass": {
+          "Vicious Mockery": "bard",
+          "Dancing Lights": "bard",
+          "Dissonant Whispers": "bard",
+          "Hideous Laughter": "bard",
+          "Hold Person": "bard",
+          "Suggestion": "bard",
+          "Bane": "bard"
+        },
+        "bossProfili": {
+          "efsanevi": {
+            "uses": 3,
+            "actions": [
+              {
+                "id": "malek-mor-fisilti-seli",
+                "tr": "Fısıltı Seli",
+                "en": "Flood of Whispers",
+                "kind": "save",
+                "oncePerTurn": true,
+                "save": "wis",
+                "dc": 19,
+                "area": {
+                  "shape": "cone",
+                  "sizeFt": 60,
+                  "origin": "self"
+                },
+                "damage": "6d8",
+                "damageType": "psychic",
+                "half": true,
+                "conditions": [
+                  "Frightened"
+                ]
+              },
+              {
+                "id": "malek-mor-isin",
+                "tr": "Zihin Işını",
+                "en": "Mind Ray",
+                "kind": "rays",
+                "count": 1,
+                "dice": "3d8",
+                "damageType": "psychic",
+                "bonus": 11,
+                "rangeFt": 120,
+                "oncePerTurn": true
+              },
+              {
+                "id": "malek-mor-adim",
+                "tr": "Çekirdek Adımı",
+                "en": "Core Step",
+                "kind": "teleport",
+                "ft": 30,
+                "away": true
+              }
+            ]
+          },
+          "lr": 3,
+          "fazlar": [
+            {
+              "esik": 0.5,
+              "geciciCan": "20d10",
+              "efsaneviEk": 1,
+              "not": {
+                "tr": "Çekirdek fısıldar: sesler çoğalır",
+                "en": "The core whispers: the voices multiply"
+              }
+            }
+          ],
+          "buyusuzSilah": "bagisik",
+          "canEk": 168,
+          "katalog": "malek-mor",
+          "gorsel": "malek-mor",
+          "cr": "21",
+          "yz": {
+            "rol": "kontrolcu",
+            "kaynak": {
+              "carpan": 0.3,
+              "guclu": {
+                "yuvaEnAz": 5,
+                "zaman": "hep"
+              }
+            },
+            "buyuOnceligi": {
+              "buyuler": [
+                "Forcecage",
+                "Weird",
+                "Mass Suggestion",
+                "Hypnotic Pattern"
+              ],
+              "turEnCok": 3
+            }
+          }
+        }
+      }
+    },
+    "malek-azurit": {
+      "olusturucu": {
+        "method": "roll",
+        "rolled": [
+          18,
+          15,
+          14,
+          14,
+          8,
+          8
+        ],
+        "classSkills": [
+          "investigation",
+          "insight"
+        ],
+        "otherSkills": [
+          "arcana",
+          "history",
+          "perception"
+        ]
+      },
+      "cekirdek": [
+        {
+          "ad": "Üç Tepki",
+          "durum": "kismi",
+          "not": "Her yaratığın turunda en çok bir tepki (pkReactive); turda en çok üç sınırı motorda yok."
+        },
+        {
+          "ad": "Felç Eden Dokunuş",
+          "durum": "kismi",
+          "not": "Büyü saldırısı yerine CON kurtarması (efsanevi eylem, turda bir)."
+        }
+      ],
+      "sheet": {
+        "name": "Azurit Malek",
+        "raceId": "human",
+        "lineageId": "tenhausser",
+        "gender": "erkek",
+        "classId": "wizard",
+        "subclassId": "kilic-sarkisi-ogretisi",
+        "level": 20,
+        "classes": [
+          {
+            "classId": "wizard",
+            "level": 14,
+            "subclassId": "kilic-sarkisi-ogretisi"
+          },
+          {
+            "classId": "warlock",
+            "level": 3,
+            "subclassId": "kargisci"
+          },
+          {
+            "classId": "fighter",
+            "level": 3,
+            "subclassId": "hissi-kablel"
+          }
+        ],
+        "baseScores": {
+          "str": 8,
+          "dex": 15,
+          "con": 14,
+          "int": 18,
+          "wis": 8,
+          "cha": 14
+        },
+        "backgroundId": "sage",
+        "backgroundBonuses": {
+          "int": 2,
+          "con": 1
+        },
+        "speciesFeat": "savage-attacker",
+        "armorName": "Zırhsız",
+        "shield": false,
+        "itemNames": [],
+        "weapons": [
+          {
+            "name": "Scimitar"
+          },
+          {
+            "name": "Shortsword"
+          }
+        ],
+        "offHand": "Shortsword",
+        "weaponMasteries": [
+          "scimitar",
+          "shortsword",
+          "dagger"
+        ],
+        "skills": [
+          "arcana",
+          "history",
+          "perception",
+          "investigation",
+          "insight"
+        ],
+        "expertise": [
+          "arcana"
+        ],
+        "advancements": [
+          {
+            "level": 4,
+            "featId": "ability-score-improvement",
+            "abilities": {
+              "dex": 1,
+              "con": 1
+            },
+            "classId": "wizard"
+          },
+          {
+            "level": 8,
+            "featId": "ability-score-improvement",
+            "abilities": {
+              "con": 2
+            },
+            "classId": "wizard"
+          },
+          {
+            "level": 12,
+            "featId": "ability-score-improvement",
+            "abilities": {
+              "dex": 2
+            },
+            "classId": "wizard"
+          },
+          {
+            "level": 1,
+            "featId": "two-weapon-fighting",
+            "classId": "fighter"
+          }
+        ],
+        "spellNames": [
+          "Light",
+          "Jump",
+          "Misty Step",
+          "Mirror Image",
+          "Blur",
+          "Counterspell",
+          "Haste",
+          "Slow",
+          "Greater Invisibility",
+          "Stoneskin",
+          "Fire Shield",
+          "Wall of Force",
+          "Hold Monster",
+          "Arcane Hand",
+          "Disintegrate",
+          "Globe of Invulnerability",
+          "Arcane Sword",
+          "Forcecage",
+          "Banishment",
+          "True Strike",
+          "Hellish Rebuke",
+          "Hold Person",
+          "Bane"
+        ],
+        "spellbook": [
+          "Light",
+          "Jump",
+          "Misty Step",
+          "Mirror Image",
+          "Blur",
+          "Counterspell",
+          "Haste",
+          "Slow",
+          "Greater Invisibility",
+          "Stoneskin",
+          "Fire Shield",
+          "Wall of Force",
+          "Hold Monster",
+          "Arcane Hand",
+          "Disintegrate",
+          "Globe of Invulnerability",
+          "Arcane Sword",
+          "Forcecage",
+          "Banishment",
+          "Dimension Door",
+          "Fly",
+          "Web",
+          "Dispel Magic",
+          "Hold Person",
+          "Conjure Elemental",
+          "Finger of Death",
+          "Magic Weapon",
+          "Thunderwave",
+          "Hypnotic Pattern"
+        ],
+        "invocations": [
+          "eldritch-mind",
+          "fiendish-vigor",
+          "armor-of-shadows"
+        ],
+        "magicInitiate": {
+          "wizard": {
+            "cantrips": [
+              "True Strike",
+              "Mage Hand"
+            ],
+            "spell": "Shield",
+            "ability": "int"
+          }
+        },
+        "spellClass": {
+          "True Strike": "warlock",
+          "Hellish Rebuke": "warlock",
+          "Hold Person": "warlock",
+          "Bane": "warlock"
+        },
+        "bossProfili": {
+          "efsanevi": {
+            "uses": 3,
+            "actions": [
+              {
+                "id": "malek-azurit-felc",
+                "tr": "Felç Eden Dokunuş",
+                "en": "Paralyzing Touch",
+                "kind": "save",
+                "oncePerTurn": true,
+                "save": "con",
+                "dc": 19,
+                "rangeFt": 6,
+                "damage": "3d6",
+                "damageType": "force",
+                "conditions": [
+                  "Paralyzed"
+                ],
+                "rounds": 1
+              },
+              {
+                "id": "malek-azurit-hamle",
+                "tr": "Pençe Hamlesi",
+                "en": "Claw Rush",
+                "kind": "strike",
+                "halfMove": true
+              },
+              {
+                "id": "malek-azurit-isin",
+                "tr": "Kuvvet Işını",
+                "en": "Force Ray",
+                "kind": "rays",
+                "count": 1,
+                "dice": "6d8",
+                "damageType": "force",
+                "bonus": 11,
+                "rangeFt": 120,
+                "oncePerTurn": true
+              },
+              {
+                "id": "malek-azurit-alan",
+                "tr": "Kuvvet Dalgası",
+                "en": "Force Wave",
+                "kind": "save",
+                "oncePerTurn": true,
+                "save": "str",
+                "dc": 19,
+                "area": {
+                  "shape": "cone",
+                  "sizeFt": 30,
+                  "origin": "self"
+                },
+                "damage": "6d8",
+                "damageType": "force",
+                "half": true
+              },
+              {
+                "id": "malek-azurit-adim",
+                "tr": "Çekirdek Adımı",
+                "en": "Core Step",
+                "kind": "teleport",
+                "ft": 30,
+                "away": true
+              }
+            ]
+          },
+          "lr": 3,
+          "fazlar": [
+            {
+              "esik": 0.5,
+              "geciciCan": "20d10",
+              "efsaneviEk": 1,
+              "not": {
+                "tr": "Çekirdek uğuldar: pençeler hızlanır",
+                "en": "The core hums: the claws quicken"
+              }
+            }
+          ],
+          "buyusuzSilah": "bagisik",
+          "canEk": 168,
+          "katalog": "malek-azurit",
+          "gorsel": "malek-azurit",
+          "cr": "21",
+          "yz": {
+            "rol": "hasarci",
+            "kaynak": {
+              "carpan": 0.3,
+              "guclu": {
+                "yuvaEnAz": 5,
+                "zaman": "hep"
+              }
+            },
+            "buyuOnceligi": {
+              "buyuler": [
+                "Hold Monster",
+                "Disintegrate",
+                "Haste"
+              ],
+              "turEnCok": 2
+            }
+          }
+        }
+      }
+    },
+    "malek-kara": {
+      "olusturucu": {
+        "method": "roll",
+        "rolled": [
+          18,
+          15,
+          14,
+          14,
+          14,
+          8
+        ],
+        "classSkills": [
+          "investigation",
+          "insight"
+        ],
+        "otherSkills": [
+          "arcana",
+          "history",
+          "perception"
+        ]
+      },
+      "cekirdek": [
+        {
+          "ad": "Üç Tepki",
+          "durum": "kismi",
+          "not": "Her yaratığın turunda en çok bir tepki (pkReactive); turda en çok üç sınırı motorda yok."
+        },
+        {
+          "ad": "Yakan Söz",
+          "durum": "kismi",
+          "not": "Kâğıtta eylem taşıyıcısı yok: efsanevi eylem (turda bir, 1 hak). Ölenin Zombie olarak kalkması planlı."
+        },
+        {
+          "ad": "Sözü Kesen",
+          "durum": "planli",
+          "not": "Slotsuz Counterspell tepkisi ve 3d8 karşı hasar için taşıyıcı yok; hâl kendi Counterspell'ini slotla ve üç tepkiyle yapar."
+        },
+        {
+          "ad": "Kayma",
+          "durum": "kismi",
+          "not": "Bonus eylem yerine efsanevi eylem (1 hak)."
+        },
+        {
+          "ad": "Geri Tepen Kabuk",
+          "durum": "kismi",
+          "not": "Yakın dövüşle vurana 4d6, tepki harcamadan (meleeRetaliate); menzilli isabet ve ardından 30 ft ışınlanma planlı."
+        },
+        {
+          "ad": "Fısıltı Seli",
+          "durum": "kismi",
+          "not": "Recharge 5–6 yerine efsanevi eylem (turda bir, 1 hak)."
+        },
+        {
+          "ad": "Felç Eden Dokunuş",
+          "durum": "kismi",
+          "not": "Büyü saldırısı yerine CON kurtarması (efsanevi eylem, turda bir)."
+        }
+      ],
+      "sheet": {
+        "name": "Kara Malek",
+        "raceId": "human",
+        "lineageId": "tenhausser",
+        "gender": "erkek",
+        "classId": "wizard",
+        "subclassId": "diriltme-ogretisi",
+        "level": 20,
+        "classes": [
+          {
+            "classId": "wizard",
+            "level": 17,
+            "subclassId": "diriltme-ogretisi"
+          },
+          {
+            "classId": "warlock",
+            "level": 3,
+            "subclassId": "imza_astrolog"
+          }
+        ],
+        "baseScores": {
+          "str": 8,
+          "dex": 14,
+          "con": 15,
+          "int": 18,
+          "wis": 14,
+          "cha": 14
+        },
+        "backgroundId": "sage",
+        "backgroundBonuses": {
+          "int": 2,
+          "con": 1
+        },
+        "speciesFeat": "alert",
+        "armorName": "Zırhsız",
+        "shield": false,
+        "itemNames": [],
+        "weapons": [],
+        "skills": [
+          "arcana",
+          "history",
+          "perception",
+          "investigation",
+          "insight"
+        ],
+        "expertise": [
+          "arcana"
+        ],
+        "advancements": [
+          {
+            "level": 4,
+            "featId": "ability-score-improvement",
+            "abilities": {
+              "con": 1,
+              "dex": 1
+            },
+            "classId": "wizard"
+          },
+          {
+            "level": 8,
+            "featId": "ability-score-improvement",
+            "abilities": {
+              "con": 2
+            },
+            "classId": "wizard"
+          },
+          {
+            "level": 12,
+            "featId": "ability-score-improvement",
+            "abilities": {
+              "dex": 1,
+              "cha": 1
+            },
+            "classId": "wizard"
+          },
+          {
+            "level": 16,
+            "featId": "ability-score-improvement",
+            "abilities": {
+              "dex": 2
+            },
+            "classId": "wizard"
+          }
+        ],
+        "spellNames": [
+          "Chill Touch",
+          "Light",
+          "Misty Step",
+          "Mirror Image",
+          "Counterspell",
+          "Vampiric Touch",
+          "Animate Dead",
+          "Slow",
+          "Bestow Curse",
+          "Blight",
+          "Greater Invisibility",
+          "Stoneskin",
+          "Banishment",
+          "Hold Monster",
+          "Wall of Force",
+          "Circle of Death",
+          "Eyebite",
+          "Globe of Invulnerability",
+          "Finger of Death",
+          "Forcecage",
+          "Power Word Stun",
+          "Time Stop",
+          "Power Word Kill",
+          "Blindness/Deafness",
+          "True Strike",
+          "Hellish Rebuke",
+          "Hold Person",
+          "Bane"
+        ],
+        "spellbook": [
+          "Light",
+          "Misty Step",
+          "Mirror Image",
+          "Counterspell",
+          "Vampiric Touch",
+          "Animate Dead",
+          "Slow",
+          "Bestow Curse",
+          "Blight",
+          "Greater Invisibility",
+          "Stoneskin",
+          "Banishment",
+          "Hold Monster",
+          "Wall of Force",
+          "Circle of Death",
+          "Eyebite",
+          "Globe of Invulnerability",
+          "Finger of Death",
+          "Forcecage",
+          "Power Word Stun",
+          "Time Stop",
+          "Power Word Kill",
+          "Blindness/Deafness",
+          "Fear",
+          "Dispel Magic",
+          "Fly",
+          "Ray of Sickness",
+          "False Life",
+          "Blur",
+          "Web",
+          "Cloudkill",
+          "Weird",
+          "Maze",
+          "Dimension Door",
+          "Resilient Sphere",
+          "Disintegrate",
+          "Ray of Enfeeblement"
+        ],
+        "invocations": [
+          "eldritch-mind",
+          "fiendish-vigor",
+          "armor-of-shadows"
+        ],
+        "magicInitiate": {
+          "wizard": {
+            "cantrips": [
+              "True Strike",
+              "Mage Hand"
+            ],
+            "spell": "Shield",
+            "ability": "int"
+          }
+        },
+        "spellClass": {
+          "True Strike": "warlock",
+          "Hellish Rebuke": "warlock",
+          "Hold Person": "warlock",
+          "Bane": "warlock"
+        },
+        "bossProfili": {
+          "efsanevi": {
+            "uses": 3,
+            "actions": [
+              {
+                "id": "malek-kara-adim",
+                "tr": "Kayma",
+                "en": "Slide",
+                "kind": "teleport",
+                "ft": 30,
+                "away": true,
+                "oncePerTurn": true,
+                "burst": {
+                  "radiusFt": 10,
+                  "dice": "2d6",
+                  "type": "necrotic",
+                  "at": "dest"
+                }
+              },
+              {
+                "id": "malek-kara-felc",
+                "tr": "Felç Eden Dokunuş",
+                "en": "Paralyzing Touch",
+                "kind": "save",
+                "oncePerTurn": true,
+                "save": "con",
+                "dc": 19,
+                "rangeFt": 6,
+                "damage": "3d6",
+                "damageType": "cold",
+                "conditions": [
+                  "Paralyzed"
+                ],
+                "rounds": 1
+              },
+              {
+                "id": "malek-kara-isin",
+                "tr": "Kor Karası Işın",
+                "en": "Coal-Black Ray",
+                "kind": "rays",
+                "count": 1,
+                "dice": "3d8",
+                "damageType": "necrotic",
+                "bonus": 11,
+                "rangeFt": 120,
+                "oncePerTurn": true
+              },
+              {
+                "id": "malek-kara-yakan-soz",
+                "tr": "Yakan Söz",
+                "en": "Searing Word",
+                "kind": "save",
+                "oncePerTurn": true,
+                "save": "con",
+                "dc": 19,
+                "rangeFt": 120,
+                "damage": "8d8+30",
+                "damageType": "necrotic",
+                "half": true
+              },
+              {
+                "id": "malek-kara-fisilti-seli",
+                "tr": "Fısıltı Seli",
+                "en": "Flood of Whispers",
+                "kind": "save",
+                "oncePerTurn": true,
+                "save": "wis",
+                "dc": 19,
+                "area": {
+                  "shape": "cone",
+                  "sizeFt": 60,
+                  "origin": "self"
+                },
+                "damage": "8d8",
+                "damageType": "necrotic",
+                "half": true,
+                "conditions": [
+                  "Frightened"
+                ]
+              }
+            ]
+          },
+          "lr": 4,
+          "fazlar": [
+            {
+              "esik": 0.5,
+              "geciciCan": "20d10",
+              "efsaneviEk": 1,
+              "not": {
+                "tr": "Altı parça birden yanar: Kara Malek bütün gücünü çağırır",
+                "en": "All six shards burn at once: Malek the Black calls up his full power"
+              }
+            }
+          ],
+          "buyusuzSilah": "bagisik",
+          "buyuSeviyeBagisik": 6,
+          "canEk": 300,
+          "katalog": "malek-kara",
+          "gorsel": "malek-kara",
+          "cr": "24",
+          "yz": {
+            "rol": "hasarci",
+            "kaynak": {
+              "carpan": 0.3,
+              "guclu": {
+                "yuvaEnAz": 5,
+                "zaman": "hep"
+              }
+            },
+            "buyuOnceligi": {
+              "buyuler": [
+                "Time Stop",
+                "Forcecage",
+                "Power Word Kill",
+                "Finger of Death"
+              ],
+              "turEnCok": 3
+            }
+          }
+        }
+      }
+    },
     "hodbin": {
       "olusturucu": {
         "method": "standard",

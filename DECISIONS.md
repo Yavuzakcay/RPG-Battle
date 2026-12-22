@@ -17,6 +17,54 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Ölçüm aracı:** `sim:boss -- --katki` (`src/sim/katki.ts`).
 - **Test listesi:** altı eski kâğıt boss regresyonu canavar tabanlı kâğıtları gezmez (kayıtlar altınlardan sonra eklendi); altınlar değişmedi.
 - **Doğrulama:** typecheck, build (ana parça 464,01 kB / 500); motor, kural ve veri 5498 geçti, 1 atlandı; 64 regresyon dosyası 326/326. Tam `npm test` çalıştırılmadı; `check:harita` ve `check:ses`: dokunulmadı.
+## EFEKT-KESIM-1d: canavar alanlarında da %65 opaklık sınırı (2026-12-22; yalnız görünüm, kural ve kayıt sürümü değişmedi)
+
+- 1c'nin sınırı (yarıçapı 30 ft'ten büyük alan en çok %65 opak) EFEKT-BAGLA-1'in ayrı yoldan çizdiği canavar alanlarına da uygulanıyor. Tek kural ve tek veri: `fxPlan.ts` `bigArea` + `buyukAlan`; `monsterFx.ts` ona `Kit.limit`
+  ile ulaşıyor, kendi sabiti yok.
+- Yarıçap büyülerdeki gibi: çizimin merkezinden alanın en uzak altıgenine. Yayılımda (emanation) yaratığın gövdesi de sayılır.
+- Gerçek motorda sınıra girenler: Captive Dragon Crushing Presence ve Wing Storm; Dragon of Hexonia Sovereign Presence; Ocean-Nightmare Ink Cloud; Titan of Nightmare Abyssal Toxic Ink; Alphawyrm Tidal Surge; Mire Catfish Shock;
+  Harpy Luring Song; Sphinx of Lore Mind-Rending Roar; Sphinx of Valor First Roar; Rakshasa Baleful Command. Koniler ve çizgiler 1c'deki gibi kapsam dışı.
+- Görünüm: `harita/belgeler/EFEKT-KESIM-1/canavar-alan.jpg`. Doğrulama: typecheck, ilgili testler ve build. Tam `npm test` ve `check:harita` çalıştırılmadı; `check:ses`: dokunulmadı.
+- **Kalıcı birleştirme kuralı (kullanıcı kararı):** iki tarafın da yalnız içe aktarma (import) satırı eklediği çakışmada iki satır da tutulur; typecheck geçiyorsa sorulmaz. Başka kod çakışmasında durulur.
+
+## EFEKT-KESIM-1c: Fire Storm büyük örtüşen alevlerle, büyük alanlarda opaklık sınırı (2026-12-22; yalnız görünüm, kural ve kayıt sürümü değişmedi)
+
+- **Fire Storm:** 1b'nin altıgen başına alevi kalktı (duvar kâğıdı gibi görünüyordu). Seçilen şekle kırpılmış, yumuşak kenarlı kor tabanı; üstünde altıgenlerin yaklaşık üçte birinden çıkan alevler
+  (`src/ui/fx/flames.ts`, ayar `buyu.fire-storm.dose.alev`/`kor`). Yer, boy (1,6–2,6 altıgen en), ayna ve 0–300 ms gecikme altıgenden hash ile: aynı seçim hep aynı görünür. Öndeki satır üstte çizilir;
+  bunun için alevler normal karışımda.
+- **Taşma:** alevin görünen gövdesi (ölçülmüş silüet) şeklin dışına en çok yarım altıgen taşar. Sığmayan alev önce içeri çekilir, sonra küçülür; tek sıra şekilde 1,4 altıgene kadar iner (1,6 orada yarım altıgeni aşıyor).
+- **Bütçe:** her alev ve kor tabanı ayrı animasyon sayılır (ekranda 12). En çok 10 alev; başka efektler yer tutuyorsa azı çizilir, kalan yerde yalnız kor. Sınıra takılan geniş alanda (3 ft ızgarada tam alan 111 altıgen)
+  alevler aralığın büyük yarısından. 4 ve daha az altıgende tek büyük alev.
+- **Ölçü haritanın kendi altıgeni:** 3 ft ızgarada da "üçte bir" ve "1,6–2,6 altıgen" aynen (Claude; 5 ft'e çevrilince alevler az ve iriydi).
+- **Hareketi azalt:** kor sabit, her alev kendi karesinde (üç kareden hash ile); animasyon yok.
+- **Büyük alan (kullanıcı kararı):** yarıçapı 30 ft'ten (6 adet 5 ft altıgen) büyük patlama en çok %65 opak (`buyukAlan`): Meteor Swarm, Sunburst, Freezing Sphere, Circle of Death. Meteor Swarm'da sınır dört patlamanın
+  birleşiminde. Sınır ft ile: 3 ft ızgarada 20 ft'lik Fireball da 6 altıgeni aşıyor ama kapsam dışı. Koniler ve kalıcı zeminler kapsam dışı.
+- **Aynı "her altıgende aynı kare" görünümü (yalnız liste, dokunulmadı):** (1) duvarlar, altıgen başına aynı parça aynı karede: Wall of Fire, Force, Ice, Stone, Thorns, Wind Wall, Blade Barrier, Prismatic Wall, Çizili Duvar;
+  (2) ışınlar, parçalar uç uca aynı karede (uzun hatta belirgin: Lightning Bolt, Sunbeam, Gust of Wind; kısa: Eldritch Blast, Ray of Frost, Scorching Ray gibi); (3) işaret karoları (`SpriteZone` `MarkTiles`), aynı karo
+  birlikte nabız atar. Yüzey yamaları altıgen başına faz farklı; deprem yarığı ve su 3–6 altıgenlik aynalı karo.
+- **Doğrulama:** typecheck, 324 ilgili test, build (ana parça 464,07 kB / 500), `e2-dogrula` 222/222 ve `check:harita` (166 varyant) geçti. Tam `npm test` çalıştırılmadı; `check:ses`: dokunulmadı.
+  Görünüm: `harita/belgeler/EFEKT-KESIM-1/buyuler-3.jpg` (büyük alanlar en parlak anında).
+## KARA-MALEK-KAGIT: Malek yedi hâlli kâğıt düşman (2026-12-22; kural ve kayıt sürümü aynı; TASLAK)
+
+- **Malek canavar kaydı değil, kâğıt düşman** (kullanıcı): yedi hâl `data/kagit-dusmanlar.json`'da, `canavarTabani` kullanılmaz. Kızıl (Fire), Ak (Cold), Altın (Lightning/Thunder), Yeşim (Poison/Acid),
+  Mor (Psychic), Azurit (Force + silah) ve son hâl **Kara Malek** (Necrotic).
+- **Bağışıklık:** yedisi büyüsüz silaha, Kara ayrıca 6. seviye ve altı büyüye. Yedisi de turda birden çok tepki kullanır (her yaratığın turunda bir; "en çok üç" sınırı motorda yok).
+- **Çekirdek:** Yakan Söz Kızıl'da, Sözü Kesen Ak'ta, Kayma Altın'da, Geri Tepen Kabuk Yeşim'de, Fısıltı Seli Mor'da, Felç Eden Dokunuş Azurit'te; altısı birden Kara'da. Sözü Kesen planlı, ötekiler kısmi.
+- **Eşya yok:** büyülü eşya, imza eşyası, iksir ve ganimet verilmez.
+- **Hedef (kullanıcı):** ilk altı savaş dinlenmesiz, birikimli 90/80/70/50/40/30 (kaynak tasarrufu); sonra uzun dinlenme; Kara taze partiye karşı %20 (var gücüyle savaş).
+- **Değerler (ölçümle):** can eki sıraya bağlı (`data/boss-kademe.json`): 1–6 için 168, Kara için 300. Taze partide altı hâl %85–98, Kara %21.
+- **Açık:** dinlenmesiz zincir hedef eğrisine ulaşmıyor, karar kullanıcıda. Kara'nın savaşlarının %32'si bitmiyor (`harita/belgeler/KARA-MALEK-KAGIT.md` bölüm 3); düzeltme önerildi, uygulanmadı.
+- **Yalnız not:** Serüven'de altı hâlden sonra Kara'nın teklifi; kabul edilirse savaşsız "Lich Sonu". Kurulmadı.
+
+## EFEKT-BAGLA-1: canavar eylemleri depodaki efektlere bağlandı (2026-12-22; yalnız görünüm, kural ve kayıt sürümü değişmedi)
+
+- **Tek tablo:** canavar ve kâğıt boss eylemleri `data/canavar-efekt.json`, çizim `src/ui/fx/monsterFx.ts`. Sıra: büyü ve nefes tablosu, sonra eylemin adı, sonra hasar türü kuralı. Oyuncu karakterinin eylemleri kapsam dışı.
+- **Sonuç** (CANAVAR-EFEKT-TARAMA): A 150 → 36, B 114 → 37. #200 ile 22 satır, bağlamayla 169 satır kapandı. A'da hiç çizilmeyen satır kalmadı.
+- **Aura rengi etkisinden:** düşmana hasar, korku, zayıflatma ya da engel veren aura kırmızı (hasar türünün kendi rengi varsa o), içeri çeken girdap, dosta yarayan altın. Cursed Oathbreaker, Gamma, Pit Fiend ve Pit Fiend tabanlı kâğıtlar aynı kuraldan.
+- **Psişik ve ses ışını** tonlu `isin-isik`: Delta'nın nefes sprite'ı #202'de yelpaze olduğundan düz ışında kullanılamaz (test korur).
+- **Yutma saldırısı** menzili olsa da mermi atmaz; üstüne sıçrayan yaratık da.
+- **Doğrulama:** her bağlama gerçek motorda en az bir kez çizilir (142/142, `data/canavar-efekt-dogrulama.json`); eksik anahtar testi kırar. Soğuk ve asit mermisi hazır yaratıklarda yok, özel canavar için duruyor ve türü değiştirilmiş saldırıyla doğrulandı.
+- **Kalan görsel:** taramadaki 40 öneriden 11'i, iki sayfa (`harita/belgeler/CANAVAR-EFEKT-TARAMA.md` §8).
 ## MESAFE-GOVDE-3: hedefin yanına varış, yüzeyler ve yapay zekâ aramaları gövdeden (2026-12-22; kural sürümü 169, SAVE_VERSION 43 aynı)
 
 - **Kapı:** `src/battle/govde169.ts` `govde169On`: sürüm 169+ ve altıgen 5 ft'ten ince. 5 ft ızgarada 169 = 166; 166 ve altındaki kayıtlar aynı. 167 ve 168 başka işlere ayrıldı.

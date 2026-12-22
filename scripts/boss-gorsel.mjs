@@ -223,7 +223,8 @@ if (!DRY) {
       ...Object.fromEntries(Object.entries(KADIM_ORTAK).filter(([, src]) => kadim[src]?.dosya).map(([id, src]) => [id, { dosya: kadim[src].dosya, ortak: src }])),
       ...Object.fromEntries(Object.entries(KADIM_ESYA).filter(([, e]) => fs.existsSync(`public/esya/${e}.webp`)).map(([id, e]) => [id, { dosya: `esya/${e}.webp`, esya: e }])),
     },
-    ana: order(ana, ANA),
+    // Malek'in yedi hâli (KARA-MALEK-KAGIT) scripts/yeni-canavar-gorsel.mjs'te kesilir; kayıtları burada korunur.
+    ana: order(ana, [...ANA, ...Object.keys(ana).filter((id) => !ANA.includes(id))]),
     kadimEjderha: order(kadimEjderha, KADIM_EJDERHA_IDS),
     // MAHSER-YOL-A pilot: elle eklenen bölüm (kesim başka betiklerde).
     ...(prev.mahser ? { mahser: prev.mahser } : {}),

@@ -95,10 +95,10 @@ const YARATIK = [
 ];
 /** Boss giriş görselleri (kesilmez; geniş sahne). */
 const GIRIS = [{ id: 'gonca-i-bukrek', dosya: 'sand-worm-giris' }];
-/** Kara Malek: görsel kimliği → dosya (ilki maskenin kaynağı). */
+/** Malek'in yedi hâli: görsel kimliği = kâğıt kimliği (`data/kagit-dusmanlar.json`; Görev KARA-MALEK-KAGIT) → ham dosya (ilki maskenin kaynağı). */
 const KARA_MALEK = [
-  ['kara-malek', 'kara-malek'], ['kara-malek-kizil', 'kara-malek-bordo'], ['kara-malek-ak', 'kara-malek-kul'], ['kara-malek-sari', 'kara-malek-hardal'],
-  ['kara-malek-yesil', 'kara-malek-yesil'], ['kara-malek-kara', 'kara-malek-komur'], ['kara-malek-mor', 'kara-malek-mor'],
+  ['malek-azurit', 'kara-malek'], ['malek-kizil', 'kara-malek-bordo'], ['malek-ak', 'kara-malek-kul'], ['malek-altin', 'kara-malek-hardal'],
+  ['malek-yesim', 'kara-malek-yesil'], ['malek-kara', 'kara-malek-komur'], ['malek-mor', 'kara-malek-mor'],
 ];
 /**
  * Füzyonlar. Sayfa (2×2, bağlı bileşen): `hucre` 0 sol üst, 1 sağ üst, 2 sol alt, 3 sağ alt. Kolaj: `kutu` [x0, y0, x1, y1] kaynak px,
@@ -346,7 +346,7 @@ if (!GRUP || GRUP === 'karaMalek') {
         zemin = hex(zemin);
       }
       yaz(OUT, id, webp);
-      veri.karaMalek[id] = { dosya: `boss/${id}.webp`, kaynak: path.basename(src), bagli: false, maske: kendi ? 'kendi' : 'ortak', uyum: Number((uyum * 100).toFixed(2)), boyut, zemin, ...(yesilTemiz ? { yesilTemiz } : {}) };
+      veri.karaMalek[id] = { dosya: `boss/${id}.webp`, kaynak: path.basename(src), bagli: true, maske: kendi ? 'kendi' : 'ortak', uyum: Number((uyum * 100).toFixed(2)), boyut, zemin, ...(yesilTemiz ? { yesilTemiz } : {}) };
       kontrol.karaMalek.push([id, webp]);
       console.log(id.padEnd(20), boyut.join('x'), kendi ? 'KENDİ' : 'ortak maske', `uyum ${(uyum * 100).toFixed(2)} %`);
     }

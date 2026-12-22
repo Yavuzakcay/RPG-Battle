@@ -43,14 +43,15 @@ describe('Dungeondex kataloğu', () => {
     const kadim = new Set(kadimMonsters().filter((m) => !gizli.has(m.id)).map((m) => m.id));
     const muhur = new Set(muhurMonsters().map((m) => m.id));
     expect(muhur.size).toBe(30);
-    const boss = new Set(['hex', 'tarvok', 'mora']);
+    // Görev KARA-MALEK-KAGIT: + 7 kâğıt boss (Malek'in yedi hâli).
+    const boss = new Set(['hex', 'tarvok', 'mora', 'malek-azurit', 'malek-kizil', 'malek-yesim', 'malek-altin', 'malek-ak', 'malek-mor', 'malek-kara']);
     // Görev KESIM-VE-EKLEME: + 35 yeni yaratık (`data/canavarlar-yeni.json`; Kaşgarlı Mamut NPC, kaydı yok).
     // Görev KESIM-VE-EKLEME B: + 26 füzyon, Görev FUZYON-50: + 20 (`data/canavarlar-fuzyon.json`); hiçbir SRD hayvanı düşmez.
     const yeni = new Set([...yeniMonsters(), ...fuzyonMonsters()].map((m) => m.id));
     expect(yeni.size).toBe(35 + 26 + 20);
     expect(dex.canavar).toHaveLength(330 + muhur.size + kadim.size + boss.size + yeni.size);
     // MONSTER-BOSS-DENGE: + 5 Kadim mücevher evresi; toplam 390. KESIM-VE-EKLEME: + 35.
-    expect(dex.canavar).toHaveLength(390 + 35 + 26 + 20);
+    expect(dex.canavar).toHaveLength(390 + 35 + 26 + 20 + 7);
     expect(dex.canavar.filter((e) => gizli.has(e.id))).toEqual([]);
     for (const e of dex.canavar) if (!kadim.has(e.id) && !muhur.has(e.id) && !boss.has(e.id) && !yeni.has(e.id)) expect((srdMonsters.monsters as Record<string, unknown>)[e.id], e.id).toBeDefined();
     const armorCount = armor.filter((a) => (a as { srd?: string }).srd).length;
