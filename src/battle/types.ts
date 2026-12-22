@@ -459,7 +459,8 @@ export interface ActiveEffect {
   absorb?: string[];
   onDamageFx?: Array<{ type: string; effect: Partial<ActiveEffect>; name: string }>;
   bloodiedAdv?: { attack?: boolean; save?: boolean };
-  bloodFrenzy?: boolean;
+  /** BATIK-KILIT-161: dizi = yalnız bu adlı saldırılar (Fener Yunusu: Piranha'nın ısırığı). */
+  bloodFrenzy?: boolean | string[];
   authority?: number;
   passCreatures?: boolean;
   attackAdv?: boolean;
@@ -1021,6 +1022,8 @@ export interface Combatant {
   burrowed?: true;
   /** Görev OMEGA-YZ-150 (150+, yalnız yapay zekânın okuduğu sayaç): kendi turunu art arda yer altında bitirme sayısı (reducer `turn_ended`). */
   yerAltiTur?: number;
+  /** BATIK-KILIT-161 (161+): art arda batık bitirdiği tur sayısı (yapay zekâ; reducer `turn_ended`, olay yok). */
+  batikTur?: number;
   senses?: { blindsight?: number; truesight?: number; tremorsense?: number };
   /** Kuyruk 19: içinde bulunduğu auranın verdiği dirençler (Aura of Life; reducer `syncAuras`). */
   auraResist?: string[];
