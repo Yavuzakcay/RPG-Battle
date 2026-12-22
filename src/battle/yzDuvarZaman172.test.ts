@@ -4,9 +4,10 @@
  */
 import { afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { kagitSheet, sheetFoeCombatant } from '../app/sheetFoe';
+import { spells } from '../data';
 import { hexKey, type Offset } from '../rules/hex';
 import { chooseCommand, scoredCandidates } from './ai';
-import { duvarDegeri, duvarYollari, hedefler, takildi } from './ai/duvar172';
+import { duvarDegeri, duvarYollari, hedefler, konsSakli, takildi } from './ai/duvar172';
 import { zamanda } from './ai/zaman172';
 import { setDefaultRuleVersion } from './create';
 import { boss172, duvarIzi } from './duvarIzi172';
@@ -96,6 +97,22 @@ describe('duvar', () => {
     const s = alan(V, ak, parti());
     const B = { ...s.combatants.B!, concentration: { spell: 'Blur' } } as Combatant;
     expect(duvarlar({ ...s, combatants: { ...s.combatants, B } })).toEqual([]);
+  });
+});
+
+describe('konsantrasyon saklama', () => {
+  it('profilin öncelikli konsantrasyon büyüsü yapılabilirken yeri doldurulmaz; tur sınırından sonra serbest', () => {
+    const s = alan(V, kara, parti());
+    const B = s.combatants.B!;
+    const [kafes, duvar, gorunmez] = ['Forcecage', 'Wall of Force', 'Greater Invisibility'].map((n) => spells.find((x) => x.name === n)!) as [never, never, never];
+    expect(konsSakli(s, B, [kafes, duvar], duvar)).toBe(true);
+    expect(konsSakli(s, B, [kafes, gorunmez], gorunmez)).toBe(true);
+    expect(konsSakli(s, B, [kafes, duvar], kafes)).toBe(false);
+    expect(konsSakli(s, B, [duvar], duvar)).toBe(false);
+    expect(konsSakli({ ...s, round: B.bossProfil!.yz!.buyuOnceligi!.turEnCok! + 1 }, B, [kafes, duvar], duvar)).toBe(false);
+    // Ak'ta duvarın kendisi listede, Hold Monster'dan önde.
+    const a = alan(V, ak, parti());
+    expect(konsSakli(a, a.combatants.B!, [spells.find((x) => x.name === 'Hold Monster')!, duvar], duvar)).toBe(false);
   });
 });
 
