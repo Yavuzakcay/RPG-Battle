@@ -159,6 +159,10 @@ describe('yeni yol ve savrulma', () => {
 
 describe('AL2 dönüm noktası ↔ Moral "yeni yol"', () => {
   const only = (duzen: number, eksen: Partial<Axes>) => ({ duzen, iyilik: 0, eksenler: { ...equalAxes(duzen, 50), ...eksen } });
+  it('yeni yol eşiği (34) etiket eşiğinden (12) ayrı: etiket Good olur, ödül yok', () => {
+    const r = applyAlignAct(at(0, 10), free('iyilik', 10), 'gm', Z, ctx(3));
+    expect([r.alignment.kova?.iyilik, r.alignment.eksenKova?.sevgi, r.delta]).toEqual(['pos', 'neu', 0]);
+  });
   it('eksen eşiği aşarak değişirse Moral +2, eksen başına bir kez; bağ kapalıyken ya da kova değişmezse yok', () => {
     const a = at(50, 50);
     const r = applyTurningPoint(a, only(50, { sevgi: -60 }), 'İhanet', 'Yemini bozdu', 'gm', Z, ctx(3));
@@ -188,8 +192,8 @@ describe('yeni yol tavanı (karakter başına toplam +6)', () => {
     expect(a.gunluk.at(-3)?.yeniYolTavan).toBeUndefined();
   });
   it('tavan sonrası etiket değişimi: dokuz kareli etiket ve geçmişi yine değişir', () => {
-    const a: Alignment = { ...at(30, 0), vicdan: { yeniYolToplam: 6 } };
-    const r = applyAlignAct(a, free('duzen', 10), 'gm', Z, ctx(3, 20));
+    const a: Alignment = { ...at(0, 0, { hukuk: 30 }), vicdan: { yeniYolToplam: 6 } };
+    const r = applyAlignAct(a, free('duzen', 10), 'gm', Z, ctx(3, 20)); // Rules 30 → 40 (yeni yol eşiği), Düzen 8 → 18 (etiket eşiği)
     expect([r.delta, r.nedenler, r.alignment.kova?.duzen, r.alignment.etiketGecmisi?.length]).toEqual([0, [], 'pos', 1]);
     expect(r.alignment.gunluk.at(-1)?.yeniYolTavan).toBe(true);
     const tp = applyTurningPoint(a, { duzen: -60, iyilik: 0 }, 'B', 'g', 'gm', Z, ctx(3, 20));

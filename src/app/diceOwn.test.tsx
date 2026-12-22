@@ -1,7 +1,7 @@
 /** SD8 eki: Alignment zarları kalıcı açılır, karakter başına zar seçimi, seçim otomatik değişmez, kilitliler listelenmez. */
 import { describe, expect, it } from 'vitest';
 import cfg from '../../data/hizalanma.json';
-import { ALIGN_DICE_IDS, ALIGN_ESIK, alignDiceOf, ownedAlignDice, withAlignDice } from '../rules/alignDice';
+import { ALIGN_DICE_IDS, ALIGN_ESIK, ALIGN_HISTEREZIS, alignDiceOf, ownedAlignDice, withAlignDice } from '../rules/alignDice';
 import { ownedDice, resolveDice, savedChoice } from './diceOwn';
 import { emptyStore, themeForRoll, unlock } from './diceUnlock';
 import { newAlignment } from '../rules/alignment';
@@ -16,7 +16,7 @@ const lg = { duzen: 40, iyilik: 40 }; // Lawful Good
 const ce = { duzen: -40, iyilik: -40 }; // Chaotic Evil
 
 describe('SD8 eki: Alignment zarları', () => {
-  it('eşik sabiti hizalanma.json ile aynı', () => { expect(ALIGN_ESIK).toBe(cfg.esik); });
+  it('eşik ve histerezis sabiti hizalanma.json ile aynı', () => { expect([ALIGN_ESIK, ALIGN_HISTEREZIS]).toEqual([cfg.esik, cfg.histerezis]); });
   it('9 kare kimliği, ızgara sırasıyla; kareden zar', () => {
     expect(ALIGN_DICE_IDS).toHaveLength(9);
     expect(new Set(ALIGN_DICE_IDS).size).toBe(9);
