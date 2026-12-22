@@ -8,8 +8,11 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
   `gerekce.en` yeni İngilizce çeviri. Eksen değerleri aynı.
 - **Eksen adları:** metindeki eksen etiketleri iki dilde İngilizce (Görev SD4): "(Öfke)" → "(Wrath)", "İffet'i" → "Chastity'yi". Küçük harfle
   geçen olağan sözcükler ("cesaret ve gayret") Türkçe kalır. Test: Türkçe eksen etiketi kalmadı, parantez içi etiketler iki dilde aynı.
-- **Kullanılmayan sütun:** xlsx'in "Tema (Düzen)" sütunu veriye alınmadı (istenen "Tema" sütunu erdem temasıdır); oluşturucuda gerekçe tek satır.
-- **Doğrulama:** typecheck, ilgili 4 test dosyası (102 test) ve build geçti (ana parça 461,96 kB). Tam `npm test` çalıştırılmadı;
+- **Düzen gerekçesi (kullanıcı kararı):** xlsx'in "Tema (Düzen)" sütunu aynı yöntemle yeni alan `gerekceDuzen` ({tr, en}) olarak veride
+  (Türkçe eksen etiketi yoktu, metin aynen; EN yeni çeviri). Şimdilik yalnız veri: oluşturucu tabloda `gerekce`yi gösterir, `gerekceDuzen`i okumaz.
+- **Test:** iki gerekçede de Türkçe eksen etiketi yok (Düzen adları Özgürlük…Kuralcılık dahil; cümle başındaki olağan sözcük sayılmaz),
+  parantez içi etiketler iki dilde aynı.
+- **Doğrulama:** typecheck, ilgili 4 test dosyası (102 test; Düzen eki sonrası 3 dosya, 79 test) ve build geçti (ana parça 461,96 kB). Tam `npm test` çalıştırılmadı;
   `check:harita`, `check:ses`: dokunulmadı.
 
 ## HIZALANMA-MORAL-12: vicdan ve iç huzur on iki eksende ayrı (2026-12-22; ev kuralı, savaşa ve kural sürümüne girmez)
