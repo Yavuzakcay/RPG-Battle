@@ -32,6 +32,7 @@ import { freeHexVersionOn } from './freeHexSurum';
 import type { BattleEvent, BattleState, Combatant, Command, SpellZone } from './types';
 import { hexToFt } from '../rules/hexScale';
 import { uzak166 } from './mesafe166';
+import { ayak169 } from './govde169';
 
 type CastCommand = Extract<Command, { type: 'cast_spell' }>;
 
@@ -86,13 +87,13 @@ export function greaseIgniteEvents(state: BattleState, hexes: Offset[], actorId:
 /** Komutun ateşinin değdiği altıgenler: alan, alanlı saldırı, isabet eden ateş saldırısının hedefi, ateş hasarı alan yaratık. */
 function fireHexesOf(next: BattleState, events: BattleEvent[]): Offset[] {
   const out: Offset[] = [];
-  const at = (id: string) => next.combatants[id]?.pos;
+  const at = (id: string) => ayak169(next, next.combatants[id]);
   for (const e of events) {
     if (e.type === 'spell_cast' && e.area?.damageType === 'fire') out.push(...e.area.hexes);
     else if (e.type === 'area_used' && e.damageType === 'fire') out.push(...e.hexes);
-    else if (e.type === 'attack_resolved' && e.hit && e.damageType === 'fire') { const p = at(e.targetId); if (p) out.push(p); }
-    else if (e.type === 'save_resolved' && e.damageType === 'fire' && e.appliedDamage > 0) { const p = at(e.targetId); if (p) out.push(p); }
-    else if (e.type === 'map_effect' && e.damage?.type === 'fire' && e.damage.applied > 0) { const p = at(e.targetId); if (p) out.push(p); }
+    else if (e.type === 'attack_resolved' && e.hit && e.damageType === 'fire') out.push(...at(e.targetId));
+    else if (e.type === 'save_resolved' && e.damageType === 'fire' && e.appliedDamage > 0) out.push(...at(e.targetId));
+    else if (e.type === 'map_effect' && e.damage?.type === 'fire' && e.damage.applied > 0) out.push(...at(e.targetId));
   }
   return out;
 }

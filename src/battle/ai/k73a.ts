@@ -18,11 +18,12 @@ import { meleeOf } from '../features';
 import { moveCostFn, speedHexes } from '../movement';
 import { landingFt, standAlt, standingOn } from '../stand';
 import { bodyZeminFt } from '../vertical';
-import { distance, hexKey, type Offset } from '../../rules/hex';
+import { hexKey, type Offset } from '../../rules/hex';
 import { adjacentHexes, ftToHex } from '../../rules/hexScale';
 import { foeField } from './climbAi';
 import type { BattleState, Combatant } from '../types';
 import { uzak166 } from '../mesafe166';
+import { uzak169 } from '../govde169';
 
 export const K73A_VERSION = 62;
 export const k73aOn = (s: Pick<BattleState, 'kuralSurumu'>): boolean => (s.kuralSurumu ?? 1) >= K73A_VERSION;
@@ -128,7 +129,7 @@ export function groundOf(state: BattleState, c: Combatant, at: Offset = c.pos as
 export function highGroundBonus(state: BattleState, actor: Combatant, foes: Combatant[], at: Offset, alt: number): number {
   const mine = groundOf(state, actor, at, alt);
   if (mine === null) return 0;
-  const near = foes.filter((f) => f.pos && f.hp > 0).sort((a, b) => distance(a.pos as Offset, at) - distance(b.pos as Offset, at))[0];
+  const near = foes.filter((f) => f.pos && f.hp > 0).sort((a, b) => uzak169(state, a, { ...actor, pos: at }) - uzak169(state, b, { ...actor, pos: at }))[0];
   if (!near?.pos) return 0;
   const theirs = bodyZeminFt(state, near, near.pos) + (standAlt(state, near) ?? altitudeOf(near));
   return mine - theirs >= HG_FT ? K73A.yuksekZeminPuan : 0;

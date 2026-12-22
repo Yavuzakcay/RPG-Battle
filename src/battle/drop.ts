@@ -12,8 +12,7 @@
 import { fail, finish, type CommandResult } from './common';
 import { fall } from './fall';
 import { opportunityAttacks } from './features';
-import { enterHexEvents } from './maprules';
-import { checkMover, occupantAt, terrainAt } from './movement';
+import { arrivalEnterEvents, checkMover, occupantAt, terrainAt } from './movement';
 import { applyEvents, speedHexes } from './reduce';
 import { altitudeOf } from './altitude';
 import { bandOf } from './cells';
@@ -94,6 +93,6 @@ export function executeJumpDown(state: BattleState, actor: Combatant, to: Offset
   if (quiet) push([{ type: 'altitude_changed', targetId: actor.id, altitudeFt: plan.land, label: 'atladı', ...(plan.land > 0 ? { stand: true as const } : {}) }]);
   else push(fall(s, actor.id, plan.ft, 'atlama', rng, { at: to, altitudeTo: plan.land, label: plan.land > 0 ? 'aşağı atladı' : 'atladı' }));
   const after = me();
-  if (plan.land === 0 && after.hp > 0 && after.pos) push(enterHexEvents(s, after, after.pos, rng).events);
+  if (plan.land === 0 && after.hp > 0 && after.pos) push(arrivalEnterEvents(s, after, null, after.pos, rng));
   return finish(state, events);
 }
