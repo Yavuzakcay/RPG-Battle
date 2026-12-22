@@ -53,7 +53,7 @@ describe('başlangıç hesabı', () => {
 describe('uç buildler (taslak v1.1, 3. seviye)', () => {
   // HIZALANMA-8EKSEN: eski beklentiler (±50, tek İyilik) yerine kırpılmış on iki eksen; Düzen ilk dördün, İyilik son sekizin ortalaması. Kırpılan eksen ortalamayı
   // merkeze çeker: Paladin İyilik 96 → 79, Düzen 90 → 82, Imparator −72 → −59, İnfazcı −96 → −81; Bard'da Love 150 → 100 ile 36 → 30 (< 34) kalır, ×1 çarpanla
-  // artık Neutral (yeni karakterin ×1,8 çarpanında Good; aşağıda).
+  // artık Neutral (yeni karakterin ×3 çarpanında Good; aşağıda).
   const cases: Array<[string, string, string, string, string | undefined, number, number, Axes, string]> = [
     ['paladin', 'acolyte', 'imza_hizir', 'celestial', undefined, 82, 79, ax(100, 77, 52, 100, 97, 100, 48, 100, 48, 65, 73, 100), 'Lawful Good'],
     ['bard', 'criminal', 'imza_sair', 'elf', undefined, -65, 30, ax(-100, -49, -50, -62, -20, 23, 100, 64, 18, 80, -15, -12), 'Chaotic Neutral'],
@@ -75,7 +75,7 @@ describe('uç buildler (taslak v1.1, 3. seviye)', () => {
       expect(labelOf(newAlignment(v, 'otomatik'), 'tr')).toBe(label);
     });
   }
-  it('yeni karakterin çarpanıyla (×1,8) dört uç build dört köşede', () => {
+  it('yeni karakterin çarpanıyla (×3) dört uç build dört köşede', () => {
     const l = cases.slice(0, 4).map(([c, b, s, r]) => labelOf(newAlignment(startValue(startContributions(sheetOf(c, b, s, r))), 'otomatik'), 'en'));
     expect(l).toEqual(['Lawful Good', 'Chaotic Good', 'Lawful Evil', 'Chaotic Evil']);
   });
@@ -274,8 +274,8 @@ import { CHARACTER_SAVE_VERSION, loadCharacters, saveCharacters } from '../app/s
 import { classes, races } from '../data';
 
 describe('SD12: katkı çarpanı ve kare seçimi', () => {
-  it('çarpan veride tek değer; dağılım raporundaki aralıkta (True Neutral ≈ %40)', () => {
-    expect(KATKI_CARPANI).toBe(1.8);
+  it('çarpan veride tek değer; dağılım raporundaki aralıkta (True Neutral %20–30)', () => {
+    expect(KATKI_CARPANI).toBe(3);
     const bgs = Object.keys((tablo as unknown as { gecmis: Record<string, unknown> }).gecmis);
     const variants: Array<{ raceId: string; lineageId?: string }> = [];
     for (const r of races) { if (r.lineages?.length) for (const l of r.lineages) variants.push({ raceId: r.id, lineageId: l.id }); else variants.push({ raceId: r.id }); }
@@ -286,7 +286,7 @@ describe('SD12: katkı çarpanı ve kare seçimi', () => {
       const sq = squareOf(v); seen.add(`${sq.d}-${sq.g}`);
       if (sq.d === 'neu' && sq.g === 'neu') tn++; n++;
     }
-    expect(tn / n).toBeGreaterThan(0.15); expect(tn / n).toBeLessThan(0.45); // HIZALANMA-8EKSEN: eksen başına kırpma ortalamayı merkeze çeker; çarpan (kullanıcı kararı) değişmedi
+    expect(tn / n).toBeGreaterThan(0.15); expect(tn / n).toBeLessThan(0.35);
     expect(seen.size).toBeGreaterThanOrEqual(8);
   });
   it('karenin merkezi: kare → değerler; True Neutral 0,0; kare seçimi kayıtta başlangıç türü kare', () => {
