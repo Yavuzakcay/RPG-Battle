@@ -54,8 +54,8 @@
   },
   "yerlesimler": {
    "default": true,
-   "tr": "Yerleşimler (Batı Kıyısı'nda Kral Kalesi ve Beyaz Şehir hub'ı)",
-   "en": "Settlements (King's Castle and White City hubs on the West Coast)"
+   "tr": "Yerleşimler (Batı Kıyısı'nda Kral Kalesi ve Saf Kent hub'ı)",
+   "en": "Settlements (King's Castle and Marble City hubs on the West Coast)"
   },
   "yerlesimKapi": {
    "default": true,
@@ -605,8 +605,8 @@
      ],
      "yerlesim": "beyaz-sehir",
      "ad": {
-      "tr": "Beyaz Şehir",
-      "en": "White City"
+      "tr": "Saf Kent",
+      "en": "Marble City"
      }
     },
     {

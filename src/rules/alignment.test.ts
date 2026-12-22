@@ -54,16 +54,17 @@ describe('uç buildler (taslak v1.1, 3. seviye)', () => {
   // HIZALANMA-8EKSEN: eski beklentiler (±50, tek İyilik) yerine kırpılmış on iki eksen; Düzen ilk dördün, İyilik son sekizin ortalaması. Kırpılan eksen ortalamayı
   // merkeze çeker: Paladin İyilik 96 → 79, Düzen 90 → 82, Imparator −72 → −59, İnfazcı −96 → −81; Bard'da Love 150 → 100 ile 36 → 30; etiket
   // eşiği 12 olduğundan (kullanıcı kararı, HIZALANMA-ESIK-12) Good.
+  // GECMIS-GUNCELLE: Acolyte, Criminal ve Soldier satırları değişti (Paladin Düzen 82 → 79, Bard İyilik 30 → 44, Imparator −59 → −61, İnfazcı −81 → −72); dört etiket aynı.
   const cases: Array<[string, string, string, string, string | undefined, number, number, Axes, string]> = [
-    ['paladin', 'acolyte', 'imza_hizir', 'celestial', undefined, 82, 79, ax(100, 77, 52, 100, 97, 100, 48, 100, 48, 65, 73, 100), 'Lawful Good'],
-    ['bard', 'criminal', 'imza_sair', 'elf', undefined, -65, 30, ax(-100, -49, -50, -62, -20, 23, 100, 64, 18, 80, -15, -12), 'Chaotic Good'],
-    ['fighter', 'soldier', 'imza_imparator', 'goliath', undefined, 56, -59, ax(100, 22, 66, 34, -100, -94, -100, -100, -16, -58, -58, 51), 'Lawful Evil'],
-    ['rogue', 'criminal', 'imza_infazci', 'tiefling', undefined, -66, -81, ax(-42, -23, -100, -100, -100, -100, -100, -100, -74, -74, -74, -24), 'Chaotic Evil'],
+    ['paladin', 'acolyte', 'imza_hizir', 'celestial', undefined, 79, 79, ax(100, 62, 52, 100, 97, 100, 48, 100, 48, 65, 73, 100), 'Lawful Good'],
+    ['bard', 'criminal', 'imza_sair', 'elf', undefined, -59, 44, ax(-100, -53, -34, -49, -11, 49, 100, 73, 27, 89, -6, 27), 'Chaotic Good'],
+    ['fighter', 'soldier', 'imza_imparator', 'goliath', undefined, 56, -61, ax(100, 22, 66, 34, -100, -94, -100, -100, -16, -58, -58, 41), 'Lawful Evil'],
+    ['rogue', 'criminal', 'imza_infazci', 'tiefling', undefined, -69, -72, ax(-51, -27, -100, -100, -100, -100, -100, -100, -65, -65, -65, 15), 'Chaotic Evil'],
     // Kuyruk AS1a/AS1a-2: aynı dört uç build alt soyla (alt soy satırı ırk satırının yerine geçer).
-    ['paladin', 'acolyte', 'imza_hizir', 'celestial', 'parlayan-ruh', 86, 78, ax(100, 84, 58, 100, 98, 100, 49, 100, 49, 66, 63, 100), 'Lawful Good'],
-    ['bard', 'criminal', 'imza_sair', 'elf', 'wood-elf', -73, 31, ax(-100, -67, -66, -59, 20, 25, 100, 91, 20, 20, -14, -11), 'Chaotic Good'],
-    ['fighter', 'soldier', 'imza_imparator', 'goliath', 'stone', 59, -53, ax(100, 45, 50, 40, -100, -96, -59, -100, 13, -35, -60, 11), 'Lawful Evil'],
-    ['rogue', 'criminal', 'imza_infazci', 'tiefling', 'abyssal', -66, -85, ax(-42, -23, -100, -100, -100, -100, -76, -100, -77, -77, -97, -56), 'Chaotic Evil'],
+    ['paladin', 'acolyte', 'imza_hizir', 'celestial', 'parlayan-ruh', 82, 78, ax(100, 69, 58, 100, 98, 100, 49, 100, 49, 66, 63, 100), 'Lawful Good'],
+    ['bard', 'criminal', 'imza_sair', 'elf', 'wood-elf', -67, 45, ax(-100, -71, -50, -46, 29, 51, 100, 100, 29, 29, -5, 28), 'Chaotic Good'],
+    ['fighter', 'soldier', 'imza_imparator', 'goliath', 'stone', 59, -54, ax(100, 45, 50, 40, -100, -96, -59, -100, 13, -35, -60, 1), 'Lawful Evil'],
+    ['rogue', 'criminal', 'imza_infazci', 'tiefling', 'abyssal', -69, -76, ax(-51, -27, -99, -100, -100, -100, -67, -100, -68, -68, -88, -17), 'Chaotic Evil'],
   ];
   const sheetOf = (classId: string, backgroundId: string, subclassId: string, raceId: string, lin?: string) => ({ classId, backgroundId, subclassId, raceId,
     ...(lin ? { level: 3, ...(raceId === 'celestial' ? { celestialAwakening: lin } : { lineageId: lin }) } : {}) });
@@ -369,8 +370,8 @@ const UCLAR: Array<[string, string]> = [['zafer-yemini', 'kefaret-yemini'], ['th
 describe('HIZALANMA-8EKSEN', () => {
   type Row = { eksenler: number[]; gerekce: { tr: string; en: string }; gerekceDuzen: { tr: string; en: string } };
   const D = tablo as unknown as Record<string, Record<string, Row>>;
-  it('veri: 12 sınıf, 12 geçmiş, 121 alt sınıf, 10 ırk, 41 alt soy; satırda 12 değer ±100, grup ortalamaları çift tam sayı, TR + EN gerekçe', () => {
-    expect(['sinif', 'gecmis', 'altSinif', 'irk', 'altSoy'].map((k) => Object.keys(D[k]!).length)).toEqual([12, 12, 121, 10, 41]);
+  it('veri: 12 sınıf, 13 geçmiş, 121 alt sınıf, 10 ırk, 41 alt soy; satırda 12 değer ±100, grup ortalamaları çift tam sayı, TR + EN gerekçe', () => {
+    expect(['sinif', 'gecmis', 'altSinif', 'irk', 'altSoy'].map((k) => Object.keys(D[k]!).length)).toEqual([12, 13, 121, 10, 41]);
     expect((tablo as { sira: string[] }).sira).toEqual([...EKSENLER]);
     expect(ALIGN.eksenler.map((x) => x.id)).toEqual([...EKSENLER]);
     for (const k of ['sinif', 'gecmis', 'altSinif', 'irk', 'altSoy']) for (const [id, r] of Object.entries(D[k]!)) {
@@ -378,9 +379,23 @@ describe('HIZALANMA-8EKSEN', () => {
       expect(r.eksenler.every((v) => Number.isInteger(v) && Math.abs(v) <= 100), id).toBe(true);
       const sum = (x: number[]) => x.reduce((n, v) => n + v, 0);
       // HIZALANMA-UC: ekseninin ucu olan 16 alt sınıfta İyilik ortalaması artık çift tam sayı olmak zorunda değil.
-      expect([Math.abs(sum(r.eksenler.slice(0, 4)) % 8), k === 'altSinif' && UCLAR.flat().includes(id) ? 0 : Math.abs(sum(r.eksenler.slice(4)) % 16)], id).toEqual([0, 0]); // eski Düzen × 2 ve İyilik × 2 (tam)
+      // GECMIS-GUNCELLE: geçmiş satırları kullanıcının tablosundan eksen eksen yazıldı; ortalamaları tam sayı olmak zorunda değil (`pointOf` yuvarlar).
+      if (k !== 'gecmis') expect([Math.abs(sum(r.eksenler.slice(0, 4)) % 8), k === 'altSinif' && UCLAR.flat().includes(id) ? 0 : Math.abs(sum(r.eksenler.slice(4)) % 16)], id).toEqual([0, 0]); // eski Düzen × 2 ve İyilik × 2 (tam)
       expect(r.gerekce.tr.length > 4 && r.gerekce.en.length > 4, id).toBe(true);
     }
+  });
+  it('GECMIS-GUNCELLE: geçmiş satırları kullanıcının tablosundaki değerlerde', () => {
+    expect(Object.fromEntries(Object.entries(D.gecmis!).map(([id, r]) => [id, r.eksenler]))).toEqual({
+      acolyte: [30, 25, 5, 5, 30, 5, 5, 5, 5, 22, 4, 4], criminal: [-15, -10, -20, -35, 0, -25, 0, 0, 0, 0, 0, 0],
+      sage: [-3, 0, -3, 15, -10, -1, -1, -1, 32, -1, -2, -2], soldier: [40, 5, 30, 5, -3, -3, -3, -25, -3, -3, -3, 25],
+      'buz-madencisi': [5, 15, 26, 4, 0, 21, 0, 0, 28, 0, 0, -1], ciftci: [-3, 26, 20, -3, 6, 6, 15, 6, 34, 6, 6, 6],
+      tuccar: [6, 6, -18, 15, -3, -25, -3, -3, 26, -3, -3, -3], denizci: [-54, -6, 18, 10, 2, 2, 2, 2, 2, -15, 2, 46],
+      'gezgin-ozan': [-40, -30, -5, -5, 30, 5, 5, 5, 5, 5, -15, 5], 'sifaci-yardimcisi': [0, -1, 26, -1, 13, 35, 13, 50, 13, 13, 13, 13],
+      'avci-izci': [11, 11, -20, -26, -4, -20, -4, -8, -5, -5, -5, -5], soylu: [52, 39, 7, 6, -15, 24, 2, 2, 1, 1, 1, 1],
+      'akhalat-korsani': [-30, 0, 25, 10, 0, -15, 0, 0, 0, 0, 0, 0],
+    });
+    // Her geçmişin satırı var, satırı olmayan geçmiş yok.
+    expect(Object.keys(D.gecmis!)).toEqual((backgrounds as unknown as { backgrounds: Array<{ id: string }> }).backgrounds.map((b) => b.id));
   });
   it('HIZALANMA-UC: sekiz erdem ekseninin iki ucunda (−100 / +100) yalnız seçilen alt sınıf; metni eksenin ucunu anlatır', () => {
     ERDEM_EKSENLERI.forEach((e, i) => {
@@ -506,9 +521,10 @@ describe('HIZALANMA-8EKSEN: eski kaydın taşınması (kayıt sürümü 5)', () 
     expect(loadCharacters()[0]!.hizalanma).toEqual(list[0]!.hizalanma);
   });
   it('eski karakter düzenlenince başlangıcı oynamaz (eşit dağılım, eski yuvarlama); alt sınıf değişince güncellenir', () => {
-    const sh = { classId: 'cleric', backgroundId: 'soldier', raceId: 'elf', lineageId: 'high-elf' };
-    // Eski hesap (±50, ×1,8): Düzen 18 + 18 + 2, İyilik 18 − 5 + 5
-    const old: Alignment = { duzen: 38, iyilik: 18, baslangic: { duzen: 38, iyilik: 18 }, baslangicTuru: 'otomatik', katkiCarpani: 1.8, gunluk: [] };
+    // GECMIS-GUNCELLE: örnek geçmişsiz (Soldier satırı değişti; eski tablodan kalan başlangıcı artık `withAlignment` korur, src/screens/hizalanmaKaydir.test.tsx).
+    const sh = { classId: 'cleric', raceId: 'elf', lineageId: 'high-elf' };
+    // Eski hesap (±50, ×1,8): Düzen 18 + 2, İyilik 18 + 5
+    const old: Alignment = { duzen: 20, iyilik: 23, baslangic: { duzen: 20, iyilik: 23 }, baslangicTuru: 'otomatik', katkiCarpani: 1.8, gunluk: [] };
     const m = migrateAlignment(old);
     const same = startValue(startContributions(sh, true, 1.8, m.esitBaslangic));
     expect(onSubclassChange(m, same, 'x', Z).changed).toBe(false);

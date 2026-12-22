@@ -113,7 +113,7 @@ describe('hizalanma alt soy tablosu', () => {
   });
   it('uç buildler alt soyla: toplam hesaplanır, ±100 içinde', () => {
     const v = startValue(startContributions({ classId: 'rogue', backgroundId: 'criminal', subclassId: 'imza_infazci', raceId: 'tiefling', lineageId: 'abyssal' }, true, 1));
-    expect(v).toMatchObject({ duzen: -66, iyilik: -85 }); // HIZALANMA-8EKSEN: eksenler ayrı kırpılır, ortalamalar −90/−102 yerine −66/−85. SD12: tablo değerleri ×1 çarpanla (katkiCarpani yalnız yeni karakter hesabını ölçekler)
+    expect(v).toMatchObject({ duzen: -69, iyilik: -76 }); // HIZALANMA-8EKSEN: eksenler ayrı kırpılır; GECMIS-GUNCELLE: Criminal satırı değişti (−66/−85 → −69/−76). SD12: tablo değerleri ×1 çarpanla (katkiCarpani yalnız yeni karakter hesabını ölçekler)
     expect(v.duzen).toBeGreaterThanOrEqual(-100);
   });
   it('Celestial: uyanış 3. seviyeden etkin; seçilince yeniden hesaplanır', () => {

@@ -334,7 +334,7 @@ const tr = {
     jailNow: 'Hapse at (Hapishane Adası)', prisonTitle: 'Hapishane Adası', prisonNoRules: 'Hapishane kuralları kapalı: ekipman ve büyüler yerinde.',
     prisonConfiscated: (g: number, p: number, i: number) => `Emanette: ${g} altın, ${p} iksir, ${i} eşya ve ekipman (iskeledeki sandıkta).`,
     prisonReturned: 'Emanet geri alındı.', prisonAlarm: (n: number) => (n > 0 ? `Alarm düzeyi ${n}: nöbetçiler takviyeli.` : 'Alarm yok: sessiz ilerleme.'),
-    collarOn: 'Büyü bastırıcı tasma', collarHelp: 'Büyü yapılamaz; sınıf özellikleri çalışır. Anahtarı müdür kulesinde ya da Beyaz Şehir tapınağında çıkar.',
+    collarOn: 'Büyü bastırıcı tasma', collarHelp: 'Büyü yapılamaz; sınıf özellikleri çalışır. Anahtarı müdür kulesinde ya da Saf Kent tapınağında çıkar.',
     hubTemple: 'Tapınak', collarPay: (n: number) => `Tasmayı çıkar (${n} altın)`, collarServe: 'Tapınağa hizmet et (tasma çıkar, zaman geçer)',
     crimeJob: 'iş', crimeRaid: 'muhafız baskını', crimeStart: 'İşe başla', crimeResist: 'Baskına karşı koy', crimeSurrender: 'Teslim ol', soon: 'Kapıları kapalı', soonNote: 'Kapılar sürgülü, surların ardından ses gelmiyor. Yolcular sur dışında soluklanıp yollarına devam ediyor; yol buradan geçer.', soonGm: 'Game Master notu: bu yerleşimin içi yok; parti yalnız yoldan geçer (kapı açılmaz).',
     riverFind: (dc: number) => `Yeraltı nehri girişini ara (Hayatta Kalma ya da Doğa, DC ${dc})`, riverGo: 'Yeraltı nehrine in', riverRest: 'Yeniden denemek için uzun dinlenme gerekir.', riverDays: (n: number) => `(${n} gün)`, secretPass: 'Gizli geçit',
