@@ -2,6 +2,7 @@
  * Olayları duruma uygular. Saf fonksiyondur: aynı olaylar aynı sırayla uygulanınca
  * her cihazda ve sunucuda tamamen aynı durum çıkar.
  */
+import { kabukIzi } from './elmasKabuk';
 import { omegaYzOn } from './omegaYzSurum';
 import { s161On } from './s161Surum';
 import { submerged } from './underwaterCore';
@@ -532,6 +533,13 @@ function damageSourceId(before: BattleState, event: BattleEvent): string | undef
   }
 }
 
+/** Görev MAHSER-YOL-A PR2b: `elmasKabuk.ts` `kabukIzi` (kabuksuz hedefte aynı durum döner). */
+function kabukYaz(before: BattleState, next: BattleState, event: Extract<BattleEvent, { type: 'attack_resolved' | 'save_resolved' }>): BattleState {
+  const kabukVurus = kabukIzi(before, event);
+  const a = kabukVurus && next.combatants[event.actorId];
+  return a ? withCombatant(next, a.id, { economy: { ...a.economy, kabukVurus } }) : next;
+}
+
 /**
  * Görev B3: hasar alan (HP'si düşen) savaşçıda hasarla biten etkiler kalkar (Hypnotic Pattern…). Görev K2c:
  * `casterSide` etkiler (Charm Person, Animal Friendship) yalnızca hasarı koyanın tarafından biri verdiyse.
@@ -695,6 +703,8 @@ function applyRaw(state: BattleState, event: BattleEvent): BattleState {
         next = withCombatant(next, diver.id, { economy: { ...diver.economy, dalisZorunlu: true } });
       }
       next = refreshRage(next, event.actorId, event.targetId);
+      // Görev MAHSER-YOL-A PR2b: Elmas Kabuklu hedefe isabetin izi (Smite aynı hasar örneği).
+      next = kabukYaz(state, next, event);
       // Yakın dövüş silah isabeti: bu tur smite büyüleri bu hedefe yapılabilir.
       const hitter = next.combatants[event.actorId];
       if ((event.melee || event.meleeWeapon) && event.hit && hitter) {
@@ -1178,7 +1188,7 @@ function applyRaw(state: BattleState, event: BattleEvent): BattleState {
       const c = state.combatants[event.targetId];
       if (!c) throw new Error(`Savaşçı bulunamadı: ${event.targetId}`);
       const conditions = [...c.conditions, ...event.conditionsAdded.filter((x) => !c.conditions.includes(x) && !immuneTo(c, x, state, event.actorId) && !wardedFrom(state, c.id, event.actorId, x))];
-      let next = withCombatant(state, event.targetId, { hp: event.targetHpAfter, conditions });
+      let next = kabukYaz(state, withCombatant(state, event.targetId, { hp: event.targetHpAfter, conditions }), event);
       // Görev B95-B (97+): düşmana save yaptırmak (Intimidating Presence…) Rage'i uzatır (SRD 5.2.1 s. 29).
       if (sinif97On(state)) next = refreshRage(next, event.actorId, event.targetId);
       for (const x of event.conditionsAdded) next = linkCondition(next, event.actorId, event.label, event.targetId, x);

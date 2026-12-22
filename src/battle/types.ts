@@ -675,6 +675,8 @@ export interface Economy {
   offhandUsed?: boolean;
   /** Bu tur yakın dövüş silahıyla son vurduğu hedef (smite büyüleri; kritik vuruşta smite zarları iki kat). */
   meleeHit?: { targetId: string; critical: boolean; martialArts?: boolean; pact?: boolean; /** Görev B95-B (97+): Unarmed Strike / Monk silahı isabeti (zırh şartı yok). */ unarmed?: boolean; monkWeapon?: boolean };
+  /** Görev MAHSER-YOL-A PR2b: Elmas Kabuklu hedefe son isabetin izi (Smite aynı hasar örneğine eklenir; `elmasKabuk.ts`). */
+  kabukVurus?: import('./elmasKabuk').KabukVurus;
   /** Görev F: bu tur son saldırılan yaratık (Horde Breaker). */
   lastTargetId?: string;
   /** Görev B94 (sürüm 94+, Horde Breaker): bu tur kendi turunda saldırılan yaratıklar ve son saldırının silahı (etiketin kökü). */
