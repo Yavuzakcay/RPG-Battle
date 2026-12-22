@@ -3,6 +3,8 @@
 Görev CANAVAR-EFEKT-TARAMA (2026-12-22, `birlesik` @ `94cdb410`). **Salt okuma:** kod, veri ve görsel değişmedi.
 Satır satır liste: `CANAVAR-EFEKT-TARAMA.csv` (874 satır mevcut yaratık + 136 satır Mahşer).
 
+> **Tarama sonrası (2026-12-22):** EFEKT-KESIM-1 (PR #200) birleşti; 33 büyü ve 20 ejderha nefesi artık kendi efektinde. Aşağıdaki sayılar `94cdb410` anına aittir, #200'den öncedir.
+
 ## 1. Sonuç
 
 - Bakılan 153 özgün yaratıkta **hiçbir eylemin canavara özel efekti yok.** Oyunda canavar adına ya da yeteneğine bağlı efekt tablosu bulunmuyor. Her şey hasar türünden ya da olayın cinsinden gelen ortak efekt; "özel" görünen 65 satır, adı bir büyüyle aynı olanlar (3 kâğıt boss'un büyüleri, Misty Step, Quarry Mark).
@@ -190,11 +192,14 @@ Melek hayvanları yalnız kafa şekli olduğu için efekt satırı yok.
 
 ## 6. Kapsam dışı ve belirsiz
 
+- **Güncelleme (kullanıcı, 2026-12-22):** Kara Malek kâğıt düşman olarak kuruluyor (KARA-MALEK-KAGIT), Cuggul kayıtları yazılıyor (CUGGUL-KAYIT). "Mantar boss" ayrı bir yaratık değil: her biyom Cuggul'unun 4. hâli (`cuggul-<biyom>-boss`). Kayıtlar gelince bu yaratıklar ayrıca taranmalı.
 - **Görseli olup savaş kaydı olmayanlar** (eylemi yok, taranamaz): Kara Malek, Cuggul kabileleri (8 × 4 + 4), sunak hayvanları, `iblis-*` ve `melek-*` boss görselleri (Mahşer kadrosu, §4), Dragonborn ara formları.
 - **Taş ejderha yumurtaları:** yalnız veri, savaş kaydı yok. Ember Egg'in kaydı var, saldırısı yok.
 - **Kraken** SRD kaydıdır, kapsam dışı; özgün karşılığı Ocean-Nightmare tarandı.
-- **"Mantar boss":** bu adla bir savaş kaydı bulunamadı. Mantar Zombisi (paket çağrısı) tarandı.
+- **"Mantar boss":** tarama sırasında bu adla savaş kaydı yoktu (yukarıdaki güncellemeye bakın). Mantar Zombisi (paket çağrısı) tarandı.
 
-## 7. Yolda bulunan hata (düzeltilmedi)
+## 7. Yolda bulunan hata (sonradan düzeltildi)
+
+**MESAFE-GOVDE-3FT (PR #197, kural sürümü 165) ile düzeltildi ve birleşti.** Tarama anındaki durum:
 
 3 ft'lik (v2) haritalarda Huge yaratığın yanına çağırma yeteneği hiç çalışmıyor: Bone Keeper *Raise the Bones*, Leech Mother *Release the Brood*, Walking Grove *Release the Birds*. `src/battle/monsterAbilities.ts` `summonEvents` boş yeri yalnız yaratığın merkez altıgeninin çevresinde arıyor, orası gövdenin kendisiyle dolu. Çok altıgen kapalıyken çalışıyor.

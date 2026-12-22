@@ -7,7 +7,8 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Belge:** `harita/belgeler/CANAVAR-EFEKT-TARAMA.md` ve `.csv` (153 özgün yaratık, 874 satır; Mahşer kadrosu 136 satır). Eylemler savaş motorunda oynatıldı, ekranda gözle bakılmadı.
 - **Bulgu:** canavara özel efekt tablosu yok, hepsi hasar türünden ya da olay cinsinden ortak efekt. A (çizilmiyor ya da yalnız yan izi) 150 satır, B (çiziliyor ama anlatmıyor) 114, C (ortak efekt yetebilir) 374.
 - **Gereken yeni görsel (öneri):** A 17, B 20; isteğe bağlı vuruş 5; Mahşer 3. A ve B'nin 90 satırı yalnız bağlamayla kapanır. Sıra ve adlar kullanıcı kararı bekliyor.
-- **Bulunan hata (düzeltilmedi):** 3 ft haritada Huge yaratığın bitişik çağırması çalışmıyor (`monsterAbilities.ts` `summonEvents`: Raise the Bones, Release the Brood, Release the Birds).
+- **Bulunan hata:** 3 ft haritada Huge yaratığın bitişik çağırması çalışmıyordu (`monsterAbilities.ts` `summonEvents`); MESAFE-GOVDE-3FT (PR #197, kural sürümü 165) ile düzeldi.
+- **Sonrası:** sayılar EFEKT-KESIM-1'den (PR #200: 33 büyü, 20 ejderha nefesi) öncedir. Kara Malek (KARA-MALEK-KAGIT) ve Cuggul (CUGGUL-KAYIT; "mantar boss" = biyom Cuggul'unun 4. hâli) kayıtları gelince ayrıca taranmalı.
 - **Doğrulama:** typecheck, test ve build çalıştırılmadı (yalnız belge). `check:harita`, `check:ses`: dokunulmadı.
 ## MESAFE-GOVDE-3FT: 3 ft ızgarada mesafe gövdeden, çağrı yeri gövdenin dışında (2026-12-22; kural sürümü 165, SAVE_VERSION 43 aynı)
 
