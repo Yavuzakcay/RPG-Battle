@@ -2,6 +2,12 @@
 
 5. seviye 5 kişilik parti (Bor, Mira, Tavi, Sela, Kael), her senaryo 200 savaş, tohum 1–200, iki taraf da yapay zekâ ile. Komut: `npm run sim -- 200`. Hedef: parti galibiyeti %60–80. Canavar sayıları ve değerleri değiştirilmedi.
 
+## Not: AURA-YERLESIM-162 (2026-12-22, kural sürümü 162) — auralı canavar satırları eski, ölçülmedi
+
+162'den önceki ölçümlerde partiden sonra konan auralı canavarlar aurasız oynadı; 162'de bu canavarlar güçlendi. Etkilenebilecek sim satırları: Volkan 5, Dungeon /
+merdiven / hazine 3 ve 5, Derinlikler merdiven, mezar ve lav 5–7, Dağ Nöbetçi 5, Kale 20; yeni yaratıklardan cursed-oathbreaker ve walking-grove. Bu görevde yalnız 4 senaryolu
+hızlı regresyon koşuldu; yeniden ölçüm tam test turuna kalır.
+
 ## Not: GEM-KADEME (2026-12-21, kural sürümü 159) — taş ejderha satırları katı hedefe, kol başına 1 kademe
 
 Ayrıntı DECISIONS.md GEM-KADEME. Kullanıcı çerçevesi: bütün gem satırları katı hedefe gelene dek iki yönlü ayar (parti fazla

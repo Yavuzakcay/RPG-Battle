@@ -2,6 +2,30 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## AURA-YERLESIM-162: partiden sonra yerleşen canavarın aurası siliniyordu (2026-12-22; motor hata düzeltmesi, kural sürümü 162, kayıt sürümü 43 aynı)
+
+- **Hata:** canavarın alan olarak kurulan aurası savaş başında, savaşçılar haritaya konmadan yazılıyor. `reduce.ts` `pruneZones` her olaydan sonra konumu olmayan sahibin
+  alanını sildiği için ilk yerleştirme, henüz konmamış canavarların aurasını kalıcı siliyordu. Çok altıgen açıkken büyük gövdeler önce konduğundan onlar kurtuluyordu.
+- **Düzeltme (162+):** yerleşmeyi bekleyen sahibin alanı durur (konum yokken altıgeni yok, kimseyi etkilemez), sahip konunca işler. Ölen, kaybolan, sürülen ve haritadan
+  ayrılan (`offFloor`: kat değişimi, çekilme, ele geçirme) sahibin alanı eskisi gibi biter. 161 ve altı aynen (kayıt ve replay). Tek sabit `src/battle/auraYerlesimSurum.ts`.
+- **Tarama:** 470 canavarın (SRD + katalog) hepsi, 5. seviye standart parti, tohum 1. 13 kayıtta alan olarak kurulan aura var:
+  Gibbering Mouther (Aberrant Ground, Gibbering), Sea Hag (Vile Appearance), Salamander, Balor, Azer Sentinel ve Fire Elemental (Fire Aura), Pit Fiend (Fear Aura), Ghast ve Hezrou (Stench),
+  Dragon of Hexonia A ve B (Kıta Ölçeği), Cursed Oathbreaker (Aura of Dread), Walking Grove (Tangled Roots).
+
+  | Harita | 161'de aurasını kaybeden | 162 |
+  |---|---|---|
+  | Kale Avlusu (5 ft) | 13'ün 13'ü | 0 |
+  | Çöl, Patika, Lav Adaları (3 ft) | 4: Gibbering Mouther, Sea Hag, Azer Sentinel, Ghast | 0 |
+
+  Etki olarak yürüyen auralar (`syncAuras`; taş ejderhalar, katalog aura etkileri) alan değildir, bu hatadan etkilenmiyordu.
+- **Gerçek davranış değişimi:** auralı canavarlı savaşta 162 imzası 161 ile aynı olmak zorunda değil; canavarlar metinlerindeki güce kavuştu. Aurasız savaşta 162 = 161.
+- **Regresyon (4 senaryo, 1 tohum):** Çöl ve Kale (aurasız) 161 = 162; Dungeon merdiven ve Lav Salonu'nda canavar aurası 0 → 3, savaş çökmeden bitiyor, imza değişiyor (merdivende
+  test fikstürünün tek tohumunda rastlantıyla aynı, gerçek alt sınıf paketleriyle farklı).
+- **Numara:** 160 GUMUS-KILIT-160; 161 bu işte kullanılmadı.
+- **Denge:** yeniden ölçülmedi; etkilenen satırlar DENGE.md'de.
+- **Doğrulama:** typecheck, ilgili testler (auraYerlesim162, regresyon, 16 ilgili dosya; modulBaslatma ve kancaYaprak dahil) ve build geçti (ana parça 461,96 kB / 500). Tam `npm test`
+  çalıştırılmadı; `check:harita`, `check:ses`: dokunulmadı.
+
 ## GUMUS-KILIT-160: yerine geçen kullanıma inmiş Multiattack'ta yaklaşma (2026-12-22; kural sürümü 159 → 160, SAVE_VERSION 43 aynı)
 
 - **Neden (teşhis, 2026-12-22):** Gümüş Kadim (k29-buzul-acik, 20. seviye) 159'da 30 tohumun 11 / 10'unda tur sınırına takılıyordu.
