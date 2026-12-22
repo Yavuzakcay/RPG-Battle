@@ -24,6 +24,7 @@ import { checkBase, ruleVersion } from './ruleVersion';
 import { globalRule, ruleEnabled, withParams } from './ruleControl';
 import { isLiquidTile, waterWalks } from './deepWater';
 import { senseSees, sightSenseFt } from './sight';
+import { govde165, hexGap165 } from './mesafe165';
 import { extrasTotal, rollExtras, type ExtraDie } from '../rules/attack';
 import { finishCheck, saveDice } from './effectDice';
 import { saveMode } from './durations';
@@ -309,6 +310,12 @@ function drown(c: Combatant, rule: string, rng: Rng): BattleEvent {
   return { type: 'map_effect', rule, targetId: c.id, text: 'boğuldu', hpAfter: fx.hpAfter, effects: fx.effects };
 }
 
+/** Üstünde durulabilen zemin: engel, ölümcül ya da batak değil (`nearestSolid`, `cagriYeri165.ts`). */
+export function solidGround(state: BattleState, h: Offset): boolean {
+  const t = tileAt(state, h);
+  return t.movement !== 'blocked' && t.movement !== 'deadly' && !isBog(state, h);
+}
+
 /** En yakın sağlam, boş altıgen (bataktan çıkış); `near` verilirse eşitlikte ona yakın olan. */
 export function nearestSolid(state: BattleState, from: Offset, moverId: string, near?: Offset): Offset | null {
   const size = sizeOf(state);
@@ -316,10 +323,7 @@ export function nearestSolid(state: BattleState, from: Offset, moverId: string, 
     (c) => c.id !== moverId && c.pos !== null && sameHex(c.pos, h) && isTargetable(c));
   for (let r = 1; r <= 4; r++) {
     const ring = withinRange(from, r, size).filter((h) => distance(from, h) === r)
-      .filter((h) => {
-        const t = tileAt(state, h);
-        return t.movement !== 'blocked' && t.movement !== 'deadly' && !isBog(state, h) && !taken(h);
-      })
+      .filter((h) => solidGround(state, h) && !taken(h))
       .sort((a, b) => (near ? distance(a, near) - distance(b, near) : 0) || a.row - b.row || a.col - b.col);
     if (ring[0]) return ring[0];
   }
@@ -718,7 +722,7 @@ export function lightLevelAt(state: BattleState, at: Offset): LightLevel {
 export function perceivedLevel(state: BattleState, observer: Combatant, at: Offset): LightLevel {
   const lv = lightLevelAt(state, at);
   if (lv === 'bright' || !observer.pos) return lv;
-  const d = distance(observer.pos, at);
+  const d = hexGap165(state, observer, observer.pos, at);
   if (observer.traits?.includes('devils-sight') && hexToFt(d, state) <= 120) return 'bright';
   // Kuyruk K67b: Blindsight (fiziksel görmeye dayanmaz) ve Truesight (normal ve büyülü karanlığı deler) menzilinde ceza yok.
   const sense = sightSenseFt(state, observer);
@@ -750,8 +754,10 @@ function zoneLight(state: BattleState): Array<{ hexes: Offset[]; r: number; dim:
     const r = dimOnly ? -1 : spec?.light;
     if (r === undefined) continue;
     const dim = dimLightOn(state) ? spec?.lightDim ?? 0 : 0;
-    const anchor = z.anchorId ? state.combatants[z.anchorId]?.pos : undefined;
-    if (anchor) out.push(dimOnly ? { hexes: [anchor], r: -1, dim: (z.radius ?? 1) + dim } : { hexes: [anchor], r: (z.radius ?? 1) + r, dim });
+    const owner = z.anchorId ? state.combatants[z.anchorId] : undefined;
+    // 165+ ince ızgara: ışık da alan gibi gövdeden (`mesafe165.ts`); değilse çapa.
+    const from = owner?.pos ? govde165(state, owner, owner.pos) : undefined;
+    if (from) out.push(dimOnly ? { hexes: from, r: -1, dim: (z.radius ?? 1) + dim } : { hexes: from, r: (z.radius ?? 1) + r, dim });
     else out.push({ hexes: z.hexes, r, dim });
   }
   return out;

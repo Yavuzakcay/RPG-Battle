@@ -14,7 +14,7 @@
 import { beceriSrdOn } from './beceriSrdSurum';
 import { passiveSkill } from './helpCheck';
 import { distance, neighbors, ring, sameHex, type Offset } from '../rules/hex';
-import { adjacentFt, ftToHex, hexToFt } from '../rules/hexScale';
+import { adjacentFt, ftToHex, hexesWithin, hexToFt } from '../rules/hexScale';
 import tagData from '../../data/zemin-etiketleri.json';
 import { yakindaOn } from './yakindaSurum';
 import { temizlikOn } from './temizlikSurum';
@@ -26,6 +26,9 @@ import { applyEvents } from './reduce';
 import { homeSide } from './allegiance';
 import { isIncapacitated } from '../rules/conditions';
 import { registerAfterStep, registerCommandEnd, registerTurnStart } from './turnHooks';
+import { mesafe165On } from './mesafe165';
+import { cagriYerleri165 } from './cagriYeri165';
+import { occupantAt } from './movement';
 import { registerAfterAttack, registerCastHook } from './reactionHooks';
 import type { ActiveEffect, BattleEvent, BattleState, Combatant, SpellZone } from './types';
 import { cmpCode } from '../rules/order';
@@ -43,7 +46,9 @@ const foesOf = (s: BattleState, c: Combatant) => Object.values(s.combatants).fil
 const alive = (c: Combatant | undefined): c is Combatant => !!c && c.hp > 0 && c.life !== 'dead';
 
 /** Merkeze en yakın boş, yürünür altıgen (1–4 halka). */
-function freeNear(s: BattleState, at: Offset, taken: Offset[]): Offset | null {
+function freeNear(s: BattleState, at: Offset, taken: Offset[], owner?: Combatant['size'], size?: Combatant['size']): Offset | null {
+  // MESAFE-GOVDE-3FT (165+ ince ızgara): sahibinin gövdesinin dışında, 20 ft içinde (eskiden bağlı gövde sahibinin içine konuyordu).
+  if (owner && size && mesafe165On(s)) return cagriYerleri165(s, { size: owner, pos: at }, size, 1, hexesWithin(20, s), (h) => walkable(s, h))[0] ?? null;
   for (let r = 1; r <= 4; r++) {
     for (const h of ring(at, r, sizeOf(s))) if (walkable(s, h) && !occupied(s, h) && !taken.some((x) => sameHex(x, h))) return h;
   }
@@ -58,7 +63,7 @@ function farthestFree(s: BattleState, me: Combatant): Offset | null {
   let score = -1;
   for (let row = 0; row < rows; row++) for (let col = 0; col < cols; col++) {
     const h = { col, row };
-    if (!walkable(s, h) || occupied(s, h)) continue;
+    if (!walkable(s, h) || occupied(s, h) || (mesafe165On(s) && occupantAt(s, h))) continue;
     const d = foes.length ? Math.min(...foes.map((f) => distance(f.pos as Offset, h))) : distance(me.pos as Offset, h);
     if (d > score) { score = d; best = h; }
   }
@@ -173,7 +178,7 @@ export function yeniImzaStartEvents(state: BattleState): BattleEvent[] {
       const ids: string[] = [];
       const taken: Offset[] = [];
       for (let k = 1; k <= y.kivrim.sayi; k++) {
-        const at = freeNear(s, cur.pos as Offset, taken);
+        const at = freeNear(s, cur.pos as Offset, taken, cur.size, 'L');
         if (!at) break;
         taken.push(at);
         const id = `${c.id}-kivrim-${k}`;
@@ -186,7 +191,7 @@ export function yeniImzaStartEvents(state: BattleState): BattleEvent[] {
     // Görev TEMIZLIK-DND (137+): Living Inn/Throne: can yalnız kalpte (ocak, taht): yanında kalp gövdesi, ortak can havuzu; mekânın
     // gövdesi her hasara bağışık (vurulan gövde değil kalp). Kalp düşünce havuz biter, mekân da yıkılır.
     if (y.kalp && temizlikOn(s)) {
-      const at = freeNear(s, cur.pos as Offset, []);
+      const at = freeNear(s, cur.pos as Offset, [], cur.size, 'M');
       if (at) {
         const id = `${c.id}-kalp`;
         emit({ type: 'effect_added', targetId: c.id, effect: { id: `yeni:kalp:${c.id}`, name: `${y.kalp.ad}: can kalpte`, sourceId: c.id, immuneDamage: HER_HASAR } as ActiveEffect });
