@@ -260,6 +260,20 @@ function outcomeOf(before: BattleState, r: RunOut): Outcome {
 }
 
 /**
+ * Görev YZ-BAGISIKLIK (170+): saldırılar isabet ettirilip (doğal 19; tutmazsa 20) kurtarmalar başarısız sayılınca komut karşı taraftaki
+ * yaratıklara hasar ya da etki (durum, süren etki, itme, ışınlama) veriyor mu. Tam önizlemenin tek çalıştırmalık hâli (YZ süresi).
+ */
+export function isabetIseYarar(state: BattleState, cmd: Command, actor: Combatant): boolean {
+  const dene = (attack: AttackClass) => run(state, cmd, ctxOf(actor), { attack, save: 'fail', dice: 'mid' }, 19);
+  let r = dene('hit');
+  if (r.ok && r.events.some((e) => e.type === 'attack_resolved' && e.actorId === actor.id && !e.hit)) r = dene('crit');
+  if (!r.ok) return true;
+  const o = outcomeOf(state, r);
+  return Object.values(state.combatants).some((c) => c.side !== actor.side
+    && ((o.delta[c.id] ?? 0) > 0 || o.dead[c.id] || !!o.conds[c.id]?.length || !!o.effs[c.id]?.length || !!o.flags[c.id]?.length || !!o.pushed[c.id] || !!o.tele[c.id]));
+}
+
+/**
  * Kuru çalıştırma. `ctx` verilmezse komutu veren yaratığın bağlamı (düşman: Game Master). Komut geçersizse
  * `ok: false` ve motorun hata metni.
  */
