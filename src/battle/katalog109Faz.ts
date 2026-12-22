@@ -6,7 +6,7 @@
  * 108 ve altında boş. Saf.
  */
 import { distance, ring, withinRange, type Offset } from '../rules/hex';
-import { ftToHex } from '../rules/hexScale';
+import { ftToHex, hexesWithin } from '../rules/hexScale';
 import { getMonster } from '../data';
 import { gucKimligi, gucOf } from './katalog109Data';
 import { katalog109On } from './katalog109Surum';
@@ -15,6 +15,8 @@ import { lateSummonEvents } from './monsterSetup';
 import { occupantAt, terrainAt } from './movement';
 import { isWater, surfaceEvent } from './surfaces';
 import { registerTurnStart } from './turnHooks';
+import { mesafe165On } from './mesafe165';
+import { cagriYerleri165 } from './cagriYeri165';
 import type { BattleEvent, BattleState, Combatant, SpellZone, SurfaceKind } from './types';
 
 const sizeOf = (s: BattleState) => ({ cols: s.map?.tiles[0]?.length ?? 0, rows: s.map?.tiles.length ?? 0 });
@@ -24,10 +26,12 @@ const free = (s: BattleState, h: Offset) => !occupantAt(s, h) && terrainAt(s, h)
 export function spawnMonsters(state: BattleState, owner: Combatant, monsterId: string, count: number, tag: string): BattleEvent[] {
   if (!state.map || !owner.pos || count <= 0) return [];
   const size = sizeOf(state);
-  const spots: Offset[] = [];
-  for (let r = 1; r <= 4 && spots.length < count; r++) for (const h of ring(owner.pos, r, size)) if (spots.length < count && free(state, h) && terrainAt(state, h).movement === 'normal') spots.push(h);
   let m;
   try { m = getMonster(monsterId); } catch { return []; }
+  const spots: Offset[] = [];
+  // MESAFE-GOVDE-3FT (165+ ince ızgara): yer gövdenin dışında, 20 ft içinde (`cagriYeri165.ts`).
+  if (mesafe165On(state)) spots.push(...cagriYerleri165(state, { size: owner.size, pos: owner.pos }, m.size ?? 'M', count, hexesWithin(20, state), (h) => terrainAt(state, h).movement === 'normal'));
+  else for (let r = 1; r <= 4 && spots.length < count; r++) for (const h of ring(owner.pos, r, size)) if (spots.length < count && free(state, h) && terrainAt(state, h).movement === 'normal') spots.push(h);
   const out: BattleEvent[] = [];
   const idx = state.order.indexOf(owner.id) + 1;
   for (const [k, pos] of spots.entries()) {

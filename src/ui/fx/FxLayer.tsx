@@ -69,6 +69,38 @@ const softEnds = (ratio: number): CSSProperties => {
   return { maskImage: g, WebkitMaskImage: g };
 };
 
+/**
+ * EFEKT-KESIM-1: nefes ışını: `a`dan sağa `len` boyunca, `ph` kalınlığında parçalar. Parça eni boya tam bölünür (uç taşmaz); `mirror`
+ * sprite'ta her ikinci parça aynalanır (iki ucu uyuşmayan şeritte dikiş kalmaz). İki uç SVG maskesiyle söner (çıkışta kısa); maskeli
+ * grup yalıtıldığı için karışım kipi gruba verilir. `fan`: aynı çıkıştan bu açılarla birden çok ışın.
+ */
+function BreathBeam({ id, s, a, len, ph, fan = [0], animated, delay }: { id: string; s: FxSprite; a: Pt; len: number; ph: number; fan?: number[]; animated: boolean; delay: number }) {
+  const n = Math.max(1, Math.round(len / ((ph * s.w) / s.h)));
+  const pw = len / n;
+  return (
+    <>
+      <defs>
+        <linearGradient id={`${id}-g`} gradientUnits="userSpaceOnUse" x1={a.x} y1={0} x2={a.x + len} y2={0}>
+          <stop offset="0" stopColor="#fff" stopOpacity="0" /><stop offset={Math.min(0.1, (ph * 0.3) / len)} stopColor="#fff" />
+          <stop offset={Math.max(0.7, 1 - ph / len)} stopColor="#fff" /><stop offset="1" stopColor="#fff" stopOpacity="0" />
+        </linearGradient>
+        <mask id={`${id}-m`} maskUnits="userSpaceOnUse" x={a.x} y={a.y - ph / 2} width={len} height={ph}>
+          <rect x={a.x} y={a.y - ph / 2} width={len} height={ph} fill={`url(#${id}-g)`} />
+        </mask>
+      </defs>
+      {fan.map((d) => (
+        <g key={d} transform={d ? `rotate(${d} ${a.x} ${a.y})` : undefined} mask={`url(#${id}-m)`} style={{ mixBlendMode: s.blend === 'screen' ? 'screen' : 'normal' }}>
+          {Array.from({ length: n }, (_, i) => {
+            const x = a.x + i * pw;
+            const strip = <Strip key={i} s={s} x={x} y={a.y - ph / 2} w={pw} h={ph} animated={animated} delay={delay} loop />;
+            return s.mirror && i % 2 === 1 ? <g key={i} transform={`translate(${2 * x + pw} 0) scale(-1 1)`}>{strip}</g> : strip;
+          })}
+        </g>
+      ))}
+    </>
+  );
+}
+
 /** Kuyruk E2: koni dokusu kırpma yolu (çıkıştan nişana, SRD genişliği = uzaklık: yarı açı ≈ 26,6°). */
 const CONE_TAN = 0.5;
 
@@ -121,12 +153,22 @@ export function FxShots({ state, events, enabled, reduceMotion, geo, lead, onAct
           const a = geo.hexCenter(s.from); const b = geo.hexCenter(s.to);
           const len = s.scale * geo.hexW * 0.87; const half = len * CONE_TAN;
           const deg = (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI;
+          // EFEKT-KESIM-1: nefes konisi: şekil sprite'ın alfasında (yumuşak kenar), kırpma yok.
+          if (s.breath && !s.fan) {
+            return (
+              <g key={s.id} className="fx-cone" transform={`rotate(${deg} ${a.x} ${a.y})`}>
+                <Strip s={s.sprite} x={a.x} y={a.y - half} w={len} h={half * 2} animated={s.animated} delay={s.delay} loop />
+              </g>
+            );
+          }
           const clip = `fx-cone-${String(s.id).replace('.', '')}`;
           return (
             <g key={s.id} className="fx-cone" transform={`rotate(${deg} ${a.x} ${a.y})`}>
               <defs><clipPath id={clip}><path d={`M ${a.x} ${a.y} L ${a.x + len} ${a.y - half} L ${a.x + len} ${a.y + half} Z`} /></clipPath></defs>
-              <g clipPath={`url(#${clip})`}>
-                <Strip s={s.sprite} x={a.x} y={a.y - half} w={len} h={half * 2} animated={s.animated} delay={s.delay} loop hue={s.hue} tint={s.ton} />
+              <g clipPath={`url(#${clip})`} style={s.fan ? { mixBlendMode: 'screen' } : undefined}>
+                {s.fan
+                  ? <BreathBeam id={clip} s={s.sprite} a={a} len={len} ph={len * (s.fanWidth ?? 0.27)} fan={s.fan} animated={s.animated} delay={s.delay} />
+                  : <Strip s={s.sprite} x={a.x} y={a.y - half} w={len} h={half * 2} animated={s.animated} delay={s.delay} loop hue={s.hue} tint={s.ton} />}
               </g>
             </g>
           );
@@ -149,6 +191,15 @@ export function FxShots({ state, events, enabled, reduceMotion, geo, lead, onAct
           // Işın: parçalar uç uca (`overlap` kadar bindirilir), çıkıştan hedefe döndürülür.
           const a = geo.hexCenter(s.from); const b = geo.hexCenter(s.to);
           const len = Math.hypot(b.x - a.x, b.y - a.y);
+          if (s.breath) {
+            // EFEKT-KESIM-1: nefes çizgisi: kalınlık alanın eninden, uç son altıgenin ortasını yarım altıgen geçer.
+            const deg = (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI;
+            return (
+              <g key={s.id} className="fx-beam" transform={`rotate(${deg} ${a.x} ${a.y})`}>
+                <BreathBeam id={`fx-breath-${String(s.id).replace('.', '')}`} s={s.sprite} a={a} len={len + geo.hexW * 0.4} ph={geo.hexW * 1.25 * s.scale} animated={s.animated} delay={s.delay} />
+              </g>
+            );
+          }
           const pw = geo.hexW; const ph = pw * s.sprite.h / s.sprite.w;
           const stepW = pw * (1 - s.sprite.overlap);
           const n = Math.max(1, Math.ceil(len / stepW));

@@ -9,6 +9,7 @@
  */
 import { hasImza, imzaOn, imzaPasifler } from './imzaCore';
 import { adjacentFt, hexToFt } from '../rules/hexScale';
+import { gap165 } from './mesafe165';
 import { ruleVersion } from './ruleVersion';
 import { canReact, reactionUsed, strikeApi } from './reactions';
 import { registerAfterAttack } from './reactionHooks';
@@ -44,7 +45,7 @@ export function freeVerdict(state: BattleState, r: Combatant): boolean {
 export function pursuitKnows(state: Pick<BattleState, 'kuralSurumu' | 'map'> & Partial<Pick<BattleState, 'houseRules' | 'hexFeet'>>, observer: Combatant, target: Combatant): boolean {
   const prm = pasif(state, observer, 'relentless-pursuit')?.takip as { bilFt: number } | undefined;
   if (!prm || !condemnedBy(target, observer.id) || isIncapacitated(observer.conditions)) return false;
-  return !observer.pos || !target.pos || hexToFt(distance(observer.pos, target.pos), state) <= prm.bilFt;
+  return !observer.pos || !target.pos || hexToFt(gap165(state, observer, target), state) <= prm.bilFt;
 }
 
 const sizeOf = (s: BattleState) => ({ cols: s.map?.tiles[0]?.length ?? 0, rows: s.map?.tiles.length ?? 0 });

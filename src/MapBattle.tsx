@@ -156,6 +156,7 @@ import { autoplayEnemyTurns, autoplayPartyTurn, autoplaySummonTurn } from './ui/
 import { shiftHexes } from './battle/shift';
 import { brutalOptions, brutalReady, type BrutalBlow } from './battle/brutal';
 import { steedActions } from './battle/steed';
+import { handReaches } from './battle/arcaneHand';
 import { ramTargets, steerableSummon, steerHexes, summonDef } from './battle/summons';
 import { zoneHexes, zoneSpecOf } from './battle/zones';
 import { fireHexProblem, fireHexSpell, freeHexAnyOn, freeHexRule, hexCastable } from './battle/ignite';
@@ -1716,7 +1717,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
       // Seçici "Ez"i göstermez (yalnız taşımada): gösterilenle gönderilen aynı olsun diye Ez → Clenched Fist.
       const handFx = summonDef(spell.id)?.handK19 && globalRule(state, 'spellsK19') ? (handPick === 'crush' ? 'fist' : handPick) : null;
       const near = handFx && handFx !== 'interpose' ? Object.values(state.combatants)
-        .filter((c) => c.side !== actor?.side && !c.civilian && c.hp > 0 && c.pos && distance(c.pos, h) === adjacentHexes(state)).sort((a, b) => a.hp - b.hp)[0] : undefined;
+        .filter((c) => c.side !== actor?.side && !c.civilian && c.hp > 0 && handReaches(state, h, c)).sort((a, b) => a.hp - b.hp)[0] : undefined;
       run({ type: 'cast_spell', actorId, spellName: spell.name, targetHex: h,
         ...(handFx ? { choice: handFx, ...(near ? { targetId: near.id } : {}) } : choicePick ? { choice: choicePick } : {}), ...slotFields(slotPick) });
       return;
@@ -1726,7 +1727,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
       if (!summonKeys.has(hexKey(h))) return;
       const s = steerableSummon(state, actor);
       if (s?.summon?.hand) {
-        const near = Object.values(state.combatants).filter((c) => c.side !== actor.side && !c.civilian && c.hp > 0 && c.pos && distance(c.pos, h) === adjacentHexes(state))
+        const near = Object.values(state.combatants).filter((c) => c.side !== actor.side && !c.civilian && c.hp > 0 && handReaches(state, h, c))
           .sort((a, b) => (handPick === 'crush' ? Number(b.grapple?.by === s.id) - Number(a.grapple?.by === s.id) : 0) || a.hp - b.hp)[0];
         run({ type: 'summon_move', actorId, to: h, hand: handPick, ...(near && handPick !== 'interpose' ? { ramId: near.id } : {}) });
         return;

@@ -26,7 +26,7 @@ const E2_SHEETS = ['buyu-yardimci', 'donusum-kanat', 'duman-ag-kafes', 'gokten-d
 describe('Kuyruk E2: içe aktarılan sayfalar', () => {
   it('12 sayfanın kesim kaydı var; şerit kayıtları dosyalı, kare sayısı ızgarayla tutarlı', () => {
     for (const s of E2_SHEETS) expect(sheets[s]?.klasor, s).toBe('efekt');
-    expect(Object.keys(recs)).toHaveLength(119); // 52 (E2) + 10 (E4: zemin-ek 6, isin-ek 4) + 12 (E4b: bıçak 2, duvar-ek 3, prizma 2, yerçekimi 2, durum-ek 1, su 2) + 5 (E4c: efekt-eksik) + 13 (E5: rozet-efekt-13) + 2 (Control Water: halka, sarmal) + 11 (EFEKT-BAGLA: isin-zehir 2, efekt-eksik-2 4, efekt-tek-kare-2 5) + 14 (EFEKT-IKI-SAYFA: efekt-tek-kare-3 8, efekt-imza-buyu 6)
+    expect(Object.keys(recs)).toHaveLength(172); // 119 + 53 (EFEKT-KESIM-1: alan 8, koruma 11, iyileştirme/ışınlanma 5, çağırma/darbe 5, tek kare 4, nefes 20); 52 (E2) + 10 (E4: zemin-ek 6, isin-ek 4) + 12 (E4b: bıçak 2, duvar-ek 3, prizma 2, yerçekimi 2, durum-ek 1, su 2) + 5 (E4c: efekt-eksik) + 13 (E5: rozet-efekt-13) + 2 (Control Water: halka, sarmal) + 11 (EFEKT-BAGLA: isin-zehir 2, efekt-eksik-2 4, efekt-tek-kare-2 5) + 14 (EFEKT-IKI-SAYFA: efekt-tek-kare-3 8, efekt-imza-buyu 6)
     for (const [name, r] of Object.entries(recs)) {
       expect(files.has(r.yol), name).toBe(true);
       expect(r.yol).toBe(`efekt/${name}`);
@@ -129,8 +129,8 @@ describe('Kuyruk E2: kod maddeleri', () => {
     expect(shots.find((x) => x.sprite.kind === 'isaret')?.targetId).toBe('B');
     expect(shots.some((x) => x.link)).toBe(true);
   });
-  it('4: dokunuş darbesi tonu (Shocking Grasp: darbe-buyu + yıldırım tonu)', () => {
-    const ev = { type: 'attack_resolved', actorId: 'A', targetId: 'N', label: 'Shocking Grasp', hit: true, critical: false, damageType: 'lightning' } as unknown as BattleEvent;
+  it('4: dokunuş darbesi tonu (kendi efekti olmayan yıldırım isabeti: darbe-buyu + yıldırım tonu)', () => {
+    const ev = { type: 'attack_resolved', actorId: 'A', targetId: 'N', label: 'Yıldırım Dokunuşu', hit: true, critical: false, damageType: 'lightning' } as unknown as BattleEvent;
     expect(fxShots([ev], field(spells[0]!))[0]).toMatchObject({ sprite: { id: 'darbe-buyu' }, ton: (B as unknown as { darbeTon: Record<string, string> }).darbeTon.lightning });
   });
   it('6: Spirit Guardians yayılımı (konsantrasyon) aura olarak çizilir', () => {

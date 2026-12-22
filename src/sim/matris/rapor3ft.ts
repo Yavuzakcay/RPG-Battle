@@ -6,23 +6,23 @@ import { defaultRuleVersion } from '../../battle/create';
 import type { Satir } from './ortak';
 
 type Kategori = 'menzil' | 'alan şekli' | 'aşırı yakınlık' | 'diğer' | 'sınıflandırılmamış';
-interface Grup { id: string; kategori: Kategori; tur: 'motor' | 'ölçüm'; baslik: string; neden: string; yer: string; eslesir: (r: Satir) => boolean }
+interface Grup { id: string; /** Düzelten kural sürümü (MESAFE-GOVDE-3FT). */ duzeltildi?: number; kategori: Kategori; tur: 'motor' | 'ölçüm'; baslik: string; neden: string; yer: string; eslesir: (r: Satir) => boolean }
 const ad = (r: Satir, n: string) => r.ad === n || r.ad.startsWith(`${n}:`);
 
 export const GRUPLAR: Grup[] = [
-  { id: 'I1', kategori: 'aşırı yakınlık', tur: 'motor', baslik: 'Arcane Hand: elin 5 ft\'i çapadan ölçülüyor',
+  { id: 'I1', duzeltildi: 165, kategori: 'aşırı yakınlık', tur: 'motor', baslik: 'Arcane Hand: elin 5 ft\'i çapadan ölçülüyor',
     neden: 'Large el 3 ft ızgarada 7 altıgen. Etki koşulu "hedef elin 5 ft içinde" iki çapa altıgeni arasında ≤ 1 istiyor; gövdeler çakışmadan çapalar en az 2 altıgen uzakta kaldığı için el yapımda hedefin dibine konsa da Clenched Fist hiç vurmuyor (slot harcanıyor, etki yok).',
     yer: '`src/battle/arcaneHand.ts` `handEffectEvents`: `adjacentFt(distance(t.pos, hand.pos), state)`', eslesir: (r) => ad(r, 'Arcane Hand') },
-  { id: 'I2', kategori: 'aşırı yakınlık', tur: 'motor', baslik: 'Conjure Elemental: ruhun alanı kendi gövdesinin içinde kalıyor',
+  { id: 'I2', duzeltildi: 165, kategori: 'aşırı yakınlık', tur: 'motor', baslik: 'Conjure Elemental: ruhun alanı kendi gövdesinin içinde kalıyor',
     neden: 'Yaratığa bağlı alan (`anchorId` + yarıçap) çapa altıgeninden çiziliyor. Large ruhun 5 ft\'lik alanı = 1 altıgen = ruhun kendi 7 altıgeni; bitişikteki düşman alanda sayılmıyor, save hiç atılmıyor. Aynı ölçü bütün bağlı alanlarda geçerli (Spirit Guardians, canavar auraları bu matriste Medium taşıyıcıyla doğru çıktı; büyük taşıyıcıda alan kısa kalır).',
     yer: '`src/battle/zones.ts` `zoneHexes`: `withinRange(at, z.radius)`', eslesir: (r) => ad(r, 'Conjure Elemental') },
-  { id: 'I3', kategori: 'aşırı yakınlık', tur: 'motor', baslik: 'Tree Stride: "ağacın 5 ft yanı" yalnız çapa altıgeninin komşularında aranıyor',
+  { id: 'I3', duzeltildi: 165, kategori: 'aşırı yakınlık', tur: 'motor', baslik: 'Tree Stride: "ağacın 5 ft yanı" yalnız çapa altıgeninin komşularında aranıyor',
     neden: 'Gövdenin öteki altıgenleri ağaca bitişikken çapası değilse büyü reddediliyor. Etkisi sınırlı: çapası ağaca bitişen başka bir varış altıgeni seçilebilir; başlangıçta ise büyücünün yer değiştirmesi gerekir.',
     yer: '`src/battle/teleport.ts` `byTree`', eslesir: (r) => ad(r, 'Tree Stride') },
-  { id: 'I4', kategori: 'alan şekli', tur: 'motor', baslik: 'Control Water girdabı: slot başına +5 ft her adımda aşağı yuvarlanıyor',
+  { id: 'I4', duzeltildi: 165, kategori: 'alan şekli', tur: 'motor', baslik: 'Control Water girdabı: slot başına +5 ft her adımda aşağı yuvarlanıyor',
     neden: 'Yarıçap ⌊10/3⌋ + n × ⌊5/3⌋ = 3 + n altıgen; doğrusu ⌊(10 + 5n)/3⌋. Slot 5: 12 ft (15 olmalı), slot 6: 15 (18), slot 7: 18 (24), slot 8: 21 (24). Slot 4 ve 9 doğru.',
     yer: '`src/battle/girdap.ts` `whirlpoolSize`', eslesir: (r) => ad(r, 'Control Water') },
-  { id: 'I5', kategori: 'menzil', tur: 'motor', baslik: 'Blindsight/Truesight menzili çapadan ölçülüyor',
+  { id: 'I5', duzeltildi: 165, kategori: 'menzil', tur: 'motor', baslik: 'Blindsight/Truesight menzili çapadan ölçülüyor',
     neden: '10 ft Blindsight\'lı Large/Huge canavar, gövdesinden 9 ft ötedeki görünmez hedefi göremiyor (çapadan 12 ft ve üstü): saldırı dezavantajlı. Yalnız kısa menzilli duyularda ve büyük gövdede ortaya çıkar.',
     yer: '`src/battle/sight.ts` `senseSees`: `distance(observer.pos, target.pos)`', eslesir: (r) => r.tur === 'canavar' && r.baglam.startsWith('hedef Invisible') },
   { id: 'O1', kategori: 'diğer', tur: 'ölçüm', baslik: 'Thunderwave: itilen hedef sahnedeki ikinci düşmana çarpıyor',
@@ -31,19 +31,24 @@ export const GRUPLAR: Grup[] = [
 ];
 
 /** Aynı ölçüm sahnesiyle ölçülen sürümler (`--izgara 3 --kural-surumu N`, 2026-12-22). */
-const SURUMLER: Array<[number, number, number]> = [[162, 6583, 32], [163, 6583, 32], [164, 6583, 32]];
+const SURUMLER: Array<[number, number, number]> = [[162, 6583, 32], [163, 6583, 32], [164, 6583, 32], [165, 6614, 1]];
 
 const YONTEM_3FT = `## Yöntem
 
 - Satırlar 5 ft matrisiyle birebir aynı (aynı kahin, aynı zar). Yalnız sahne değişir (\`src/sim/matris/izgara.ts\`): konumlar ft kafesinde yazılıdır, motora giderken altıgen mesafesi ⌊ft / 3⌋ olacak biçimde yerleşir.
 - Mesafe gövde kenarından gövde kenarına tutturulur (3 ft'te Medium 3, Large 7, Huge 19, Gargantuan 37 altıgen). Nişan noktası, siper bandı, yüzey ve ağaç da ft konumundan çevrilir; gövdeler çakışmaz.
 - Tutturulamayan mesafe varsa satırın notunda "sahne sapması" yazar. Aşağıdaki yanlış satırların hiçbirinde sapma yok.
-- **Motor hatası kanıtı:** I1–I5'in beş ölçüsü depo dışı bir deneme kopyasında değiştirildi (çapa yerine gövde; ft toplanıp bir kez yuvarlanıyor). 31 satırın hepsi doğruya döndü, başka satır bozulmadı. Bu değişiklikler depoya girmedi; düzeltme kullanıcı kararı bekliyor.
+- **Düzeltme (Görev MESAFE-GOVDE-3FT, kural sürümü 165):** I1–I5 \`src/battle/mesafe165.ts\` kapısıyla yalnız 5 ft'ten ince ızgarada düzeltildi. 164 ve altı ile 5 ft matrisi (6615/6615) aynı.
 
 ## Sınırlar
 
 - Mesafeler 3 ft'in katına aşağı yuvarlanır (5 ft → 1 altıgen = 3 ft, 10 ft → 9 ft): SRD'nin tam sınır değerleri değil, motorun kendi "N ft içinde" tanımı ölçülür.
 - Alan kenarları ayrıntılı ölçülmez; yalnız açıkça içeride ve dışarıda konumlar.
+- **Matris satırı olmayan, düzeltilmeyen çapa ölçüleri (kullanıcı kararı bekliyor):**
+  - Flaming Sphere'in çarpması (\`src/battle/summons.ts\` \`ramStop\`): 3 ft'te Large ve üstü hedefe çarptırılamıyor, çünkü hedefin çapasının komşuları kendi gövdesinde kalıyor (yoklandı; Medium ve altında çalışıyor). Alanı hedefi yine etkiler.
+  - Etki auraları (\`src/battle/body.ts\` \`auraGap\`, K69 kararı): merkez sahibin çapası. 3 ft'te Gargantuan'ın 10 ft'lik aurası bitişiğindeki yaratığa ulaşmıyor. Boss auralarını büyüteceği için denge kararı gerekir.
+  - "5 ft / N ft içinde" denetimlerinin bir bölümü (dokunma eylemleri, Aura of Courage, Healing Touch, çağrıya komut menzili…) hâlâ iki çapa arasını ölçüyor (kod okuması, ölçülmedi).
+- **Matris satırı olmayan, 165'te düzeltilen (kaynak: CANAVAR-EFEKT-TARAMA):** çağrılan yaratığın yeri çağıranın çapasının çevresinde aranıyordu; 3 ft'te Huge gövde orayı kendisi kaplıyordu (\`src/battle/cagriYeri165.ts\`, testler \`src/battle/cagri165.test.ts\`).
 - **Matris satırı olmayan gözlem (yorum gerekir):** alan ve saldırı hasarının yüzey tepkimesi yalnız hedefin çapa altıgenine bakıyor (\`src/battle/hexResolver.ts\`). Gövdesinin bir altıgeni suda, çapası kuruda olan yaratıkta tepkime olmuyor. Matriste hedefin bütün gövdesi yüzeye konduğu için satırlar doğru.
 `;
 
@@ -55,7 +60,7 @@ export function yaz3ft(rows: Satir[], sayac: { sahne: number; sapmali: number; o
     `Üretim: \`npx vite-node src/sim/mekanikMatris.ts -- --izgara 3 --yaz\`. Kural sürümü ${defaultRuleVersion()}. 5 ft raporu: [\`MEKANIK-MATRIS.md\`](MEKANIK-MATRIS.md).`, '',
     '## Özet', '', `- Doğru: **${rows.length - kotu.length}/${rows.length}**; doğru olmayan ${kotu.length}.`,
     `- Motor hatası **${say('motor')}** satır (${GRUPLAR.filter((g) => g.tur === 'motor' && kotu.some((r) => grupOf(r) === g)).length} kök neden), ölçüm hatası **${say('ölçüm')}** satır, sınıflandırılmamış **${kotu.filter((r) => !grupOf(r)).length}** satır.`,
-    '- Hiçbiri düzeltilmedi (yalnız rapor).', '',
+    '- Beş motor hatası (I1–I5) kural sürümü 165\'te düzeltildi (MESAFE-GOVDE-3FT); ayrıntı aşağıda.', '',
     '| Kural sürümü | Doğru | Yanlış |', '|---:|---:|---:|', ...SURUMLER.map(([v, d, y]) => `| ${v} | ${d} | ${y} |`), '',
     '## Sebep kategorisi', '', '| Kategori | Satır | Motor hatası | Ölçüm hatası |', '|---|---:|---:|---:|'];
   for (const k of ['menzil', 'alan şekli', 'aşırı yakınlık', 'diğer', 'sınıflandırılmamış'] as Kategori[]) {
@@ -66,6 +71,11 @@ export function yaz3ft(rows: Satir[], sayac: { sahne: number; sapmali: number; o
   for (const g of GRUPLAR) {
     const rs = kotu.filter((r) => grupOf(r) === g);
     if (rs.length) L.push(`### ${g.id} — ${g.baslik} (${g.kategori}; ${g.tur} hatası; ${rs.length} satır)`, '', `- **Neden:** ${g.neden}`, `- **Yer:** ${g.yer}`, '');
+  }
+  const biten = GRUPLAR.filter((g) => g.duzeltildi && !kotu.some((r) => grupOf(r) === g));
+  if (biten.length) {
+    L.push('## Düzeltilen motor hataları', '');
+    for (const g of biten) L.push(`### ${g.id} — ${g.baslik} (${g.kategori}; kural sürümü ${g.duzeltildi}'te düzeltildi)`, '', `- **164 ve altında:** ${g.neden}`, `- **Yer:** ${g.yer}`, '');
   }
   L.push('## Doğru olmayan satırlar', '', '| Grup | Büyü/saldırı | Bağlam | Beklenen | Gerçek |', '|---|---|---|---|---|');
   const t = (x: string) => x.replace(/\|/g, '/').slice(0, 170);
