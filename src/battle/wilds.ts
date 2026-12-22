@@ -18,12 +18,13 @@
  * Saf; zarlar rng'den.
  */
 import { footprintOf, touchesHexes } from './body';
+import { gap165 } from './mesafe165';
 import { K74, k74bOn } from './k74Surum';
 import { AXIAL_DIRECTIONS, addAxial, axialToOffset, directionTo, distance, neighbors, offsetToAxial, sameHex, type Offset } from '../rules/hex';
 import type { Rng } from '../rules/dice';
 import { getMonster } from '../data';
 import { combatantFromMonster } from './create';
-import { checkEffect, nearestSolid, ruleHex, ruleOf, saveEffect } from './maprules';
+import { checkEffect, ruleHex, ruleOf, saveEffect } from './maprules';
 import { fail, finish, type CommandResult } from './common';
 import { applyEvents } from './reduce';
 import { isAirborne } from './flight';
@@ -32,6 +33,7 @@ import { forcedMoveEvents, pushOutcome } from './forced';
 import { WIND_VEC, windDir } from './forest';
 import { avalancheSweep, avalancheWarnEvents, k26On } from './highlands';
 import { lateSummonEvents } from './monsterSetup';
+import { haritaCagriYeri } from './cagriYeri165';
 import type { BattleEvent, BattleState, Combatant, MapObject, ObjectAction } from './types';
 import { sightSenseFt } from './sight';
 import { havaOn } from './havaSurum';
@@ -88,7 +90,7 @@ export function fogSenses(state: BattleState, o: Combatant, t: Combatant): boole
   if (!o.pos || !t.pos) return false;
   const tremor = isAirborne(t) ? 0 : Math.max(o.senses?.tremorsense ?? 0, ...(o.effects ?? []).map((e) => e.tremorsense ?? 0));
   const ft = Math.max(sightSenseFt(state, o), o.senses?.blindsight ?? 0, o.senses?.truesight ?? 0, tremor);
-  return ft > 0 && hexToFt(distance(o.pos, t.pos), state) <= ft;
+  return ft > 0 && hexToFt(gap165(state, o, t), state) <= ft;
 }
 
 /** Şiddetli karda açık kar (.) zorlu zemin (taş dibi hariç). */
@@ -331,7 +333,7 @@ export function wildsAfterEvents(before: BattleState, next: BattleState, events:
       const mon = getMonster(str(seal.monster, 'ice-mephit'));
       let s = applyEvents(next, out);
       for (let i = 1; i <= Math.max(1, num(seal.count, 2)); i++) {
-        const at = nearestSolid(s, melted.at, '');
+        const at = haritaCagriYeri(s, { pos: melted.at }, mon.size);
         if (!at) break;
         const c = { ...combatantFromMonster(mon, { id: `muhur-${i}`, name: `${mon.name} (mühür ${i})`, kuralSurumu: next.kuralSurumu ?? 1 }), side: 'enemies' as const, pos: at, initiative: 0 };
         // Görev D2 (88+): savaş başındaki gibi canavar özellikleri ve yetenekleri (Ice Mephit Death Burst).

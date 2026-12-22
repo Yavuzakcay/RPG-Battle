@@ -43,6 +43,14 @@ describe('mekanik matris (duman)', () => {
       expect(rows.filter((r) => r.sonuc !== 'doğru')).toEqual([]);
     } finally { setMatrisFt(5); }
   });
+  it('MESAFE-GOVDE-3FT: beş mesafe hatasının 3 ft satırları doğru', () => {
+    setMatrisFt(3);
+    try {
+      const rows = [...tumBuyuSatirlari(['Arcane Hand', 'Conjure Elemental', 'Tree Stride', 'Control Water']), ...saldiriSatirlari(['Giant Constrictor Snake', 'Half-Dragon', 'Giant Venomous Snake', 'Shield Guardian'])];
+      expect(rows.length).toBeGreaterThan(80);
+      expect(rows.filter((r) => r.sonuc !== 'doğru').map((r) => `${r.ad} | ${r.baglam}`)).toEqual([]);
+    } finally { setMatrisFt(5); }
+  });
   it('bulgu kimlikleri tekil', () => {
     expect(new Set(KATALOG.map((k) => k.id)).size).toBe(KATALOG.length);
   });

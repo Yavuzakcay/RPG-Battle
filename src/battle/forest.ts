@@ -23,6 +23,9 @@ import { AXIAL_DIRECTIONS, addAxial, axialToOffset, distance, hexKey, offsetToAx
 import type { Rng } from '../rules/dice';
 import type { Skill } from '../rules/skills';
 import { lateSummonEvents } from './monsterSetup';
+import { haritaCagriYeri } from './cagriYeri165';
+import { mesafe165On } from './mesafe165';
+import { bodyFitProblem } from './movement';
 import { skillBonus } from '../rules/skills';
 import { getMonster } from '../data';
 import { alarmEvent } from './alarm';
@@ -354,9 +357,9 @@ function reinforceEvents(state: BattleState): BattleEvent[] {
   for (let i = 0; i < n; i++) {
     const idx = count + i;
     const tent = tents[idx % tents.length] as MapObject;
-    const at = nearestSolid(s, tent.at, '');
-    if (!at) continue;
     const mon = getMonster(list[idx % list.length] as string);
+    const at = haritaCagriYeri(s, { pos: tent.at }, mon.size);
+    if (!at) continue;
     const c = { ...combatantFromMonster(mon, { id: `takviye-${idx + 1}`, name: `${mon.name} (takviye ${idx + 1})`, kuralSurumu: state.kuralSurumu ?? 1 }), side: 'enemies' as const, pos: at, initiative: 0 };
     // Görev D2 (88+): savaş başındaki gibi canavar özellikleri ve yetenekleri.
     const evs = lateSummonEvents(s, { type: 'summoned', ownerId: 'harita', spell: 'Alarm boynuzu', combatant: c, index: s.order.length });
@@ -377,8 +380,8 @@ function boneEvents(state: BattleState): BattleEvent[] {
   let s = state;
   let n = Object.keys(state.combatants).filter((id) => id.startsWith('kemik-')).length;
   for (const p of piles) {
-    const busy = standing(s).some((c) => sameHex(c.pos as Offset, p.at));
-    const at = busy ? nearestSolid(s, p.at, '') : p.at;
+    const busy = standing(s).some((c) => sameHex(c.pos as Offset, p.at)) || (mesafe165On(s) && !!bodyFitProblem(s, { id: '__kemik', name: mon.name, size: mon.size ?? 'M' }, p.at));
+    const at = busy ? haritaCagriYeri(s, { pos: p.at }, mon.size) : p.at;
     n++;
     const evs: BattleEvent[] = [{ type: 'object_removed', objectId: p.id }];
     if (at) {

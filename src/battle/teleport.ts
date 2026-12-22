@@ -10,6 +10,7 @@ import { sightBlockedBetween } from './cover';
 import { canSee } from './maprules';
 import { arrivalOccupant, bodyFitProblem, hexLabel, placeProblem, stackFitProblem } from './movement';
 import { reachToHex } from './body';
+import { govde165 } from './mesafe165';
 import type { BattleEvent, BattleState, Combatant } from './types';
 import { hexToFt } from '../rules/hexScale';
 
@@ -37,7 +38,7 @@ export function teleportProblem(state: BattleState, actor: Combatant, to: Offset
   // Kuyruk MB3 (69+, B11): binicisini taşıyan bineğin (Fey Step) varışında yığın tavana ve döşemeye sığmalı.
   const stack = stackFitProblem(state, actor, to);
   if (stack) return stack;
-  if (spec.trees && (!byTree(state, actor.pos) || !byTree(state, to))) return 'Tree Stride: başlangıç ve varış yerinin yanında ağaç olmalı.';
+  if (spec.trees && (!bodyByTree(state, actor, actor.pos) || !bodyByTree(state, actor, to))) return 'Tree Stride: başlangıç ve varış yerinin yanında ağaç olmalı.';
   if (spec.sight) {
     const wall = sightBlockedBetween(state, actor.pos, to, { from: actor });
     if (wall) return `${hexLabel(to)} görülmüyor (${wall}).`;
@@ -59,6 +60,9 @@ export function teleportHexes(state: BattleState, actor: Combatant, spec: Telepo
 
 export const teleportEvent = (actor: Combatant, to: Offset, label: string): BattleEvent =>
   ({ type: 'teleported', actorId: actor.id, from: actor.pos as Offset, to, label });
+
+/** Tree Stride "ağacın 5 ft yanı": gövdenin herhangi bir altıgeni ağaca bitişik (165+ ince ızgara); değilse çapa. */
+const bodyByTree = (state: BattleState, c: Combatant, at: Offset): boolean => govde165(state, c, at).some((h) => byTree(state, h));
 
 /** Kuyruk 18 H2: altıgenin kendisi ya da bir komşusu ağaç mı (zemin `a`, ya da ağaç nesnesi). */
 function byTree(state: BattleState, h: Offset): boolean {
