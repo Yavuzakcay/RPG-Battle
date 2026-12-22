@@ -1,8 +1,6 @@
 kategori,kimlik,tür,ne eksik,önerilen dosya adı
-buyu,acid-splash,savaş büyüsü,büyüye özel efekt yok (genel: alan-asit),public/efekt/efekt-acid-splash.webp
 buyu,alarm,savaş dışı büyü,görsel yok (savaş dışı; kartta okul glifi),public/buyu/alarm.webp
 buyu,animal-messenger,savaş dışı büyü,görsel yok (savaş dışı; kartta okul glifi),public/buyu/animal-messenger.webp
-buyu,animate-dead,savaş büyüsü,büyüye özel efekt yok (genel: cagir-ruh),public/efekt/efekt-animate-dead.webp
 buyu,antipathy-sympathy,savaş dışı büyü,görsel yok (savaş dışı; kartta okul glifi),public/buyu/antipathy-sympathy.webp
 buyu,arcane-eye,savaş dışı büyü,görsel yok (savaş dışı; kartta okul glifi),public/buyu/arcane-eye.webp
 buyu,arcane-lock,savaş dışı büyü,görsel yok (savaş dışı; kartta okul glifi),public/buyu/arcane-lock.webp
@@ -10,10 +8,7 @@ buyu,arcanists-magic-aura,savaş dışı büyü,görsel yok (savaş dışı; kar
 buyu,astral-projection,savaş dışı büyü,görsel yok (savaş dışı; kartta okul glifi),public/buyu/astral-projection.webp
 buyu,augury,savaş dışı büyü,görsel yok (savaş dışı; kartta okul glifi),public/buyu/augury.webp
 buyu,awaken,savaş dışı büyü,görsel yok (savaş dışı; kartta okul glifi),public/buyu/awaken.webp
-buyu,barkskin,savaş büyüsü,büyüye özel efekt yok (genel: koruma-kalkan),public/efekt/efekt-barkskin.webp
-buyu,beacon-of-hope,savaş büyüsü,büyüye özel efekt yok (genel: koruma-kutsama),public/efekt/efekt-beacon-of-hope.webp
 buyu,burning-hands,savaş büyüsü,büyüye özel efekt yok (genel: koni-ates),public/efekt/efekt-burning-hands.webp
-buyu,circle-of-death,savaş büyüsü,büyüye özel efekt yok (genel: alan-nekrotik),public/efekt/efekt-circle-of-death.webp
 buyu,clairvoyance,savaş dışı büyü,görsel yok (savaş dışı; kartta okul glifi),public/buyu/clairvoyance.webp
 buyu,clone,savaş dışı büyü,görsel yok (savaş dışı; kartta okul glifi),public/buyu/clone.webp
 buyu,commune,savaş dışı büyü,görsel yok (savaş dışı; kartta okul glifi),public/buyu/commune.webp
@@ -32,7 +27,6 @@ buyu,detect-evil-and-good,savaş dışı büyü,görsel yok (savaş dışı; kar
 buyu,detect-magic,savaş dışı büyü,görsel yok (savaş dışı; kartta okul glifi),public/buyu/detect-magic.webp
 buyu,detect-poison-and-disease,savaş dışı büyü,görsel yok (savaş dışı; kartta okul glifi),public/buyu/detect-poison-and-disease.webp
 buyu,detect-thoughts,savaş dışı büyü,görsel yok (savaş dışı; kartta okul glifi),public/buyu/detect-thoughts.webp
-buyu,dimension-door,savaş büyüsü,büyüye özel efekt yok (genel: isinlan-cikis),public/efekt/efekt-dimension-door.webp
 buyu,disguise-self,savaş dışı büyü,görsel yok (savaş dışı; kartta okul glifi),public/buyu/disguise-self.webp
 buyu,divination,savaş dışı büyü,görsel yok (savaş dışı; kartta okul glifi),public/buyu/divination.webp
 buyu,dragons-breath,savaş büyüsü,büyüye özel efekt yok (genel: koni-ates),public/efekt/efekt-dragons-breath.webp
@@ -41,19 +35,12 @@ buyu,druidcraft,savaş dışı büyü,görsel yok (savaş dışı; kartta okul g
 buyu,elementalism,savaş dışı büyü,görsel yok (savaş dışı; kartta okul glifi),public/buyu/elementalism.webp
 buyu,enhance-ability,savaş dışı büyü,yalnız rozet (sayı oku),public/buyu/enhance-ability.webp
 buyu,enthrall,savaş dışı büyü,görsel yok (savaş dışı; kartta okul glifi),public/buyu/enthrall.webp
-buyu,eyebite,savaş büyüsü,yalnız durum ikonu/jeton filtresi (Unconscious),public/efekt/efekt-eyebite.webp
 buyu,fabricate,savaş dışı büyü,görsel yok (savaş dışı; kartta okul glifi),public/buyu/fabricate.webp
-buyu,find-familiar,savaş büyüsü,büyüye özel efekt yok (genel: cagir-dogal),public/efekt/efekt-find-familiar.webp
-buyu,find-steed,savaş büyüsü,büyüye özel efekt yok (genel: cagir-dogal),public/efekt/efekt-find-steed.webp
 buyu,find-the-path,savaş dışı büyü,görsel yok (savaş dışı; kartta okul glifi),public/buyu/find-the-path.webp
 buyu,find-traps,savaş dışı büyü,görsel yok (savaş dışı; kartta okul glifi),public/buyu/find-traps.webp
-buyu,fire-storm,savaş büyüsü,büyüye özel efekt yok (genel: alan-ates),public/efekt/efekt-fire-storm.webp
 buyu,floating-disk,savaş dışı büyü,görsel yok (savaş dışı; kartta okul glifi),public/buyu/floating-disk.webp
 buyu,forbiddance,savaş dışı büyü,görsel yok (savaş dışı; kartta okul glifi),public/buyu/forbiddance.webp
 buyu,foresight,savaş dışı büyü,görsel yok (savaş dışı; kartta okul glifi),public/buyu/foresight.webp
-buyu,freedom-of-movement,savaş büyüsü,büyüye özel efekt yok (genel: koruma-ruh),public/efekt/efekt-freedom-of-movement.webp
-buyu,freezing-sphere,savaş büyüsü,büyüye özel efekt yok (genel: alan-buz),public/efekt/efekt-freezing-sphere.webp
-buyu,gaseous-form,savaş büyüsü,büyüye özel efekt yok (genel: koruma-ruh),public/efekt/efekt-gaseous-form.webp
 buyu,gate,savaş dışı büyü,görsel yok (savaş dışı; kartta okul glifi),public/buyu/gate.webp
 buyu,geas,savaş dışı büyü,görsel yok (savaş dışı; kartta okul glifi),public/buyu/geas.webp
 buyu,gentle-repose,savaş dışı büyü,görsel yok (savaş dışı; kartta okul glifi),public/buyu/gentle-repose.webp
@@ -61,13 +48,9 @@ buyu,giant-insect,savaş büyüsü,büyüye özel efekt yok (genel: cagir-dogal)
 buyu,glyph-of-warding,savaş dışı büyü,görsel yok (savaş dışı; kartta okul glifi),public/buyu/glyph-of-warding.webp
 buyu,goodberry,savaş dışı büyü,görsel yok (savaş dışı; kartta okul glifi),public/buyu/goodberry.webp
 buyu,guards-and-wards,savaş dışı büyü,görsel yok (savaş dışı; kartta okul glifi),public/buyu/guards-and-wards.webp
-buyu,guidance,savaş büyüsü,büyüye özel efekt yok (genel: koruma-kutsama),public/efekt/efekt-guidance.webp
 buyu,hallow,savaş dışı büyü,görsel yok (savaş dışı; kartta okul glifi),public/buyu/hallow.webp
 buyu,hallucinatory-terrain,savaş dışı büyü,görsel yok (savaş dışı; kartta okul glifi),public/buyu/hallucinatory-terrain.webp
-buyu,heal,savaş büyüsü,büyüye özel efekt yok (genel: iyilestir-buyuk),public/efekt/efekt-heal.webp
 buyu,heroes-feast,savaş dışı büyü,görsel yok (savaş dışı; kartta okul glifi),public/buyu/heroes-feast.webp
-buyu,heroism,savaş büyüsü,büyüye özel efekt yok (genel: koruma-ruh),public/efekt/efekt-heroism.webp
-buyu,hideous-laughter,savaş büyüsü,büyüye özel efekt yok (durum döngüsü: incapacitated),public/efekt/efekt-hideous-laughter.webp
 buyu,identify,savaş dışı büyü,görsel yok (savaş dışı; kartta okul glifi),public/buyu/identify.webp
 buyu,illusory-script,savaş dışı büyü,görsel yok (savaş dışı; kartta okul glifi),public/buyu/illusory-script.webp
 buyu,imprisonment,savaş dışı büyü,görsel yok (savaş dışı; kartta okul glifi),public/buyu/imprisonment.webp
@@ -77,18 +60,15 @@ buyu,legend-lore,savaş dışı büyü,görsel yok (savaş dışı; kartta okul 
 buyu,locate-animals-or-plants,savaş dışı büyü,görsel yok (savaş dışı; kartta okul glifi),public/buyu/locate-animals-or-plants.webp
 buyu,locate-creature,savaş dışı büyü,görsel yok (savaş dışı; kartta okul glifi),public/buyu/locate-creature.webp
 buyu,locate-object,savaş dışı büyü,görsel yok (savaş dışı; kartta okul glifi),public/buyu/locate-object.webp
-buyu,mage-armor,savaş büyüsü,büyüye özel efekt yok (genel: koruma-kalkan),public/efekt/efekt-mage-armor.webp
 buyu,mage-hand,savaş dışı büyü,görsel yok (savaş dışı; kartta okul glifi),public/buyu/mage-hand.webp
 buyu,magic-circle,savaş dışı büyü,görsel yok (savaş dışı; kartta okul glifi),public/buyu/magic-circle.webp
 buyu,magic-jar,savaş dışı büyü,görsel yok (savaş dışı; kartta okul glifi),public/buyu/magic-jar.webp
 buyu,magic-mouth,savaş dışı büyü,görsel yok (savaş dışı; kartta okul glifi),public/buyu/magic-mouth.webp
 buyu,magnificent-mansion,savaş dışı büyü,görsel yok (savaş dışı; kartta okul glifi),public/buyu/magnificent-mansion.webp
 buyu,major-image,savaş dışı büyü,görsel yok (savaş dışı; kartta okul glifi),public/buyu/major-image.webp
-buyu,mass-heal,savaş büyüsü,büyüye özel efekt yok (genel: iyilestir-buyuk),public/efekt/efekt-mass-heal.webp
 buyu,meld-into-stone,savaş dışı büyü,görsel yok (savaş dışı; kartta okul glifi),public/buyu/meld-into-stone.webp
 buyu,mending,savaş dışı büyü,görsel yok (savaş dışı; kartta okul glifi),public/buyu/mending.webp
 buyu,message,savaş dışı büyü,görsel yok (savaş dışı; kartta okul glifi),public/buyu/message.webp
-buyu,mind-blank,savaş büyüsü,büyüye özel efekt yok (genel: koruma-ruh),public/efekt/efekt-mind-blank.webp
 buyu,minor-illusion,savaş dışı büyü,görsel yok (savaş dışı; kartta okul glifi),public/buyu/minor-illusion.webp
 buyu,mirage-arcane,savaş dışı büyü,görsel yok (savaş dışı; kartta okul glifi),public/buyu/mirage-arcane.webp
 buyu,modify-memory,savaş dışı büyü,büyüye özel efekt yok (durum döngüsü: incapacitated),public/buyu/modify-memory.webp
@@ -98,14 +78,11 @@ buyu,passwall,savaş dışı büyü,görsel yok (savaş dışı; kartta okul gli
 buyu,phantom-steed,savaş dışı büyü,görsel yok (savaş dışı; kartta okul glifi),public/buyu/phantom-steed.webp
 buyu,planar-ally,savaş dışı büyü,görsel yok (savaş dışı; kartta okul glifi),public/buyu/planar-ally.webp
 buyu,planar-binding,savaş dışı büyü,görsel yok (savaş dışı; kartta okul glifi),public/buyu/planar-binding.webp
-buyu,power-word-heal,savaş büyüsü,büyüye özel efekt yok (genel: iyilestir-buyuk),public/efekt/efekt-power-word-heal.webp
 buyu,prayer-of-healing,savaş dışı büyü,görsel yok (savaş dışı; kartta okul glifi),public/buyu/prayer-of-healing.webp
 buyu,prestidigitation,savaş dışı büyü,görsel yok (savaş dışı; kartta okul glifi),public/buyu/prestidigitation.webp
 buyu,private-sanctum,savaş dışı büyü,görsel yok (savaş dışı; kartta okul glifi),public/buyu/private-sanctum.webp
 buyu,programmed-illusion,savaş dışı büyü,görsel yok (savaş dışı; kartta okul glifi),public/buyu/programmed-illusion.webp
 buyu,project-image,savaş dışı büyü,görsel yok (savaş dışı; kartta okul glifi),public/buyu/project-image.webp
-buyu,protection-from-energy,savaş büyüsü,büyüye özel efekt yok (genel: koruma-ruh),public/efekt/efekt-protection-from-energy.webp
-buyu,protection-from-poison,savaş büyüsü,büyüye özel efekt yok (genel: koruma-ruh),public/efekt/efekt-protection-from-poison.webp
 buyu,purify-food-and-drink,savaş dışı büyü,görsel yok (savaş dışı; kartta okul glifi),public/buyu/purify-food-and-drink.webp
 buyu,raise-dead,savaş dışı büyü,görsel yok (savaş dışı; kartta okul glifi),public/buyu/raise-dead.webp
 buyu,regenerate,savaş dışı büyü,görsel yok (savaş dışı; kartta okul glifi),public/buyu/regenerate.webp
@@ -117,17 +94,12 @@ buyu,secret-chest,savaş dışı büyü,görsel yok (savaş dışı; kartta okul
 buyu,seeming,savaş dışı büyü,görsel yok (savaş dışı; kartta okul glifi),public/buyu/seeming.webp
 buyu,sending,savaş dışı büyü,görsel yok (savaş dışı; kartta okul glifi),public/buyu/sending.webp
 buyu,sequester,savaş dışı büyü,görsel yok (savaş dışı; kartta okul glifi),public/buyu/sequester.webp
-buyu,shatter,savaş büyüsü,büyüye özel efekt yok (genel: alan-ses),public/efekt/efekt-shatter.webp
-buyu,shocking-grasp,savaş büyüsü,büyüye özel efekt yok (genel: darbe-buyu),public/efekt/efekt-shocking-grasp.webp
 buyu,silent-image,savaş dışı büyü,görsel yok (savaş dışı; kartta okul glifi),public/buyu/silent-image.webp
 buyu,simulacrum,savaş dışı büyü,görsel yok (savaş dışı; kartta okul glifi),public/buyu/simulacrum.webp
 buyu,speak-with-animals,savaş dışı büyü,görsel yok (savaş dışı; kartta okul glifi),public/buyu/speak-with-animals.webp
 buyu,speak-with-dead,savaş dışı büyü,görsel yok (savaş dışı; kartta okul glifi),public/buyu/speak-with-dead.webp
 buyu,speak-with-plants,savaş dışı büyü,görsel yok (savaş dışı; kartta okul glifi),public/buyu/speak-with-plants.webp
-buyu,stinking-cloud,savaş büyüsü,büyüye özel alan dokusu yok,public/efekt/efekt-stinking-cloud.webp
 buyu,stone-shape,savaş dışı büyü,görsel yok (savaş dışı; kartta okul glifi),public/buyu/stone-shape.webp
-buyu,stoneskin,savaş büyüsü,büyüye özel efekt yok (genel: koruma-ruh),public/efekt/efekt-stoneskin.webp
-buyu,sunburst,savaş büyüsü,büyüye özel efekt yok (genel: alan-isik),public/efekt/efekt-sunburst.webp
 buyu,symbol,savaş dışı büyü,görsel yok (savaş dışı; kartta okul glifi),public/buyu/symbol.webp
 buyu,telepathic-bond,savaş dışı büyü,görsel yok (savaş dışı; kartta okul glifi),public/buyu/telepathic-bond.webp
 buyu,teleport,savaş dışı büyü,görsel yok (savaş dışı; kartta okul glifi),public/buyu/teleport.webp
@@ -136,15 +108,10 @@ buyu,thaumaturgy,savaş dışı büyü,görsel yok (savaş dışı; kartta okul 
 buyu,tiny-hut,savaş dışı büyü,görsel yok (savaş dışı; kartta okul glifi),public/buyu/tiny-hut.webp
 buyu,tongues,savaş dışı büyü,görsel yok (savaş dışı; kartta okul glifi),public/buyu/tongues.webp
 buyu,transport-via-plants,savaş dışı büyü,görsel yok (savaş dışı; kartta okul glifi),public/buyu/transport-via-plants.webp
-buyu,tree-stride,savaş büyüsü,büyüye özel efekt yok (genel: isinlan-giris),public/efekt/efekt-tree-stride.webp
 buyu,true-resurrection,savaş dışı büyü,büyüye özel efekt yok (genel: iyilestir-buyuk),public/buyu/true-resurrection.webp
 buyu,tsunami,savaş dışı büyü,görsel yok (savaş dışı; kartta okul glifi),public/buyu/tsunami.webp
 buyu,unseen-servant,savaş dışı büyü,görsel yok (savaş dışı; kartta okul glifi),public/buyu/unseen-servant.webp
-buyu,vampiric-touch,savaş büyüsü,büyüye özel efekt yok (genel: darbe-buyu),public/efekt/efekt-vampiric-touch.webp
-buyu,vitriolic-sphere,savaş büyüsü,büyüye özel efekt yok (genel: alan-asit),public/efekt/efekt-vitriolic-sphere.webp
 buyu,water-breathing,savaş dışı büyü,görsel yok (savaş dışı; kartta okul glifi),public/buyu/water-breathing.webp
-buyu,weird,savaş büyüsü,büyüye özel efekt yok (genel: alan-psisik),public/efekt/efekt-weird.webp
 buyu,wind-walk,savaş dışı büyü,görsel yok (savaş dışı; kartta okul glifi),public/buyu/wind-walk.webp
-buyu,wish,savaş büyüsü,savaşta görsel yok (döküm gözlenemedi),public/efekt/efekt-wish.webp
 buyu,word-of-recall,savaş dışı büyü,görsel yok (savaş dışı; kartta okul glifi),public/buyu/word-of-recall.webp
 buyu,zone-of-truth,savaş dışı büyü,görsel yok (savaş dışı; kartta okul glifi),public/buyu/zone-of-truth.webp
