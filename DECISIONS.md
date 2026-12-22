@@ -2,6 +2,17 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## MAHSER-YOL-A PR1: kâğıt bossa canavar tabanı (2026-12-22; kural sürümü 163 → 164, SAVE_VERSION 43 aynı)
+
+- **Karar (kullanıcı):** Yol A üç PR'da; her birinden sonra rapor ve onay. Kural sürümü 163 YAKLASMA-163'ün (#189). Aynı işi yapan KILIT-163 dalı bırakıldı, denge ölçümü yazılmadı.
+- **Ne yapar:** boss profilinde `canavarTabani` (`kimlik`, `acEk`, `dcEk`, `hasarEk`, `kapali`). Tabanın saldırıları, Multiattack'ı, yetenekleri, auraları, duyuları, bağışıklıkları ve
+  efsanevi eylemleri kâğıda eklenir (`src/battle/taban.ts`, tek sabit `tabanSurum.ts`). Savaşçıda ayrı `tabanId`; `monsterId` boş kalır, canavar aramaları `formMonsterId` kapısından geçer.
+- **Yorum (Claude):** AC, HP, hız ve yetenek puanında yüksek olan kalır, ekler üstüne gelir. Rage sürerken taban büyüleri kapalı (kullanıcı, SRD).
+- **PR2'ye kalan:** tabanın Spellcasting büyüleri, büyü DC'si ayrımı, imza silahı, yapay zekânın eylem seçimi. Cebin'in Elmas Kabuk'u onay bekliyor, bu PR'da yok.
+- **Tabansız regresyon:** `monsterId` geçen 186 satır tarandı; 59 doğrudan okumanın kararı `tabanTarama.test.ts`'te kilitli. 470 canavarın bütün eylemleri, dört senaryo ve üç kâğıt boss
+  (Mora, Tarvok, Hex) 164 = 163. Hiçbir oyun kaydında taban yok: bugünkü savaşlar değişmez.
+- **Doğrulama:** typecheck, ilgili testler ve build geçti (ana parça 462,04 kB / 500). Tam `npm test` çalıştırılmadı; `check:harita`, `check:ses`: dokunulmadı.
+
 ## YAKLASMA-163: çok altıgenli düşmana yaklaşma alanı gövdeden (2026-12-22; kural sürümü 162 → 163, SAVE_VERSION 43 aynı)
 
 - **Neden:** Gammanite (Fighter, tohum 51) satırı tur sınırına takılıyordu. 184/184 HP'lik Fighter 28 tur yerinde bekliyor, 4 HP'lik Huge ejderha da bekliyordu. Yapay zekânın yaklaşma alanı (`ai/climbAi.ts` `foeField`, K73a `approachField`) düşmanın yalnız çapa altıgeninin komşularından başlıyordu. Çok altıgenli düşmanda bu komşular gövdenin içinde kalıyor, alan boş çıkıyor, düşman "erişilemez" görünüyordu (gövdenin dışındaki boş komşu altıgenlere yürünebildiği hâlde). 3 ft (v2) haritalarda çok altıgen varsayılan açık olduğu için orta boy yaratıklar da birkaç altıgen kaplar.
