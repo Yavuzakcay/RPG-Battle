@@ -2,6 +2,35 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## HIZALANMA-ESIK-12: katkı çarpanı ×0,7, etiket eşiği 12, histerezis 3 (2026-12-22; kural ve kayıt sürümü değişmedi)
+
+- **Karar (kullanıcı):** `data/hizalanma.json` `katkiCarpani` 0,7 (yalnız yeni karakter), `esik` 12, `histerezis` 3 (uç etiket 12'de başlar, 9'un altında
+  biter). HIZALANMA-CARPAN-3'teki ×3 ve açık soru bununla kapandı.
+- **Moral eşikleri ayrı ve 34:** `moral.esik` (vicdan çatışması, iç huzur) ve yeni `moral.yeniYolEsik` 34 / `moral.yeniYolHisterezis` 4 (yeni yol ödülünün
+  eksen kovası, `axisBucketOf`). Etiket eşiği değişince bunlar oynamaz.
+- **⚠ Eşik 12 = etiket daha oynak:** tek büyük olay Düzen ya da İyilik'i 10 puana kadar değiştirir; bir iki olay etiketi değiştirebilir (34'te daha uzun sürüyordu).
+- **Dağılım, ×3 / 34 → ×0,7 / 12 (685.152 kombinasyon, %):**
+
+| | Lawful | Neutral | Chaotic |
+|---|---:|---:|---:|
+| Good | 15,9 → 18,9 | 12,9 → 11,9 | 2,9 → 4,3 |
+| Neutral | 17,6 → 19,1 | 29,0 → 23,7 | 10,2 → 10,6 |
+| Evil | 1,3 → 1,7 | 5,9 → 4,7 | 4,2 → 5,1 |
+
+- **±100'e dayanma:** en az bir ekseni ±100'de başlayan %99,9 → %4,2; tek eksende en çok %1,0 (Pragmatism ↔ Rules). Alt sınıfı kendi sınıfıyla eşleyen
+  62.244 kombinasyonda True Neutral %23,2, dayanma %5,9 (`harita/belgeler/ALIGNMENT-BASLANGIC.md`).
+- **Baskın etiket değişenler:** Rogue TN → CE, Wizard TN → LN; Dwarf, Goliath, Orc TN → LN; Suçlu TN → CE, Köylü TN → LG, Tüccar TN → LN, Şifacı NG → LG.
+  En uçlar: Paladin %82 LG, Monk %58 LN, Cleric %53 LG.
+- **Seyrek etiketler:** dokuz etiketin hepsi görülür; %1 altındaki hücre sınıfta 21 → 23, ırkta 8 → 6, geçmişte 17 → 16 (çoğu Lawful Evil ve Chaotic Good).
+- **Uç buildler (Düzen/İyilik):** Paladin 64/63 LG, Bard + Criminal + Şair −50/25 CG, Fighter + İmparator 47/−47 LE, Rogue + İnfazcı −61/−65 CE.
+- **Mevcut karakterler:** değerleri aynı kalır, etiketleri yeni eşikle okunur. Kayıttaki eski kova değerle yeniden okunur (`kovaOf`, `alignDiceOf`): etiket, ızgara ve
+  Alignment zarı aynı kareyi gösterir; yalnız eşikten doğan değişim etiket geçmişine yazılmaz, yeni karenin zarı açılır, eskisi silinmez.
+- **Izgara:** ibre eskiden doğrusaldı (kare sınırı ±33), eşik 12'de komşu karede kalıyordu; kare sınırı artık etiket eşiği (`gridPos`). Çubuklar doğrusal.
+- **Değişmeyen:** elle seçilen karenin merkezi ±66 (`kareMerkezi`). Önerilen kare artık daha küçük değerle başladığından elle seçilen kare ondan daha köklü başlar.
+- Karşılaştırma tabloları kullanıcıda; depoda yalnız bu özet var.
+- **Doğrulama:** typecheck, ilgili 17 test dosyası ve build geçti (ana parça 461,96 kB), ızgara tarayıcıda görüldü. Tam `npm test` çalıştırılmadı;
+  `check:harita`, `check:ses`: dokunulmadı.
+
 ## HIZALANMA-MORAL-12: vicdan ve iç huzur on iki eksende ayrı (2026-12-22; ev kuralı, savaşa ve kural sürümüne girmez)
 
 - **Karar (kullanıcı):** vicdan çatışması ve iç huzur dört Düzen ve sekiz erdem ekseninin her birinde ayrı: eksen değeri |≥ 34| iken
