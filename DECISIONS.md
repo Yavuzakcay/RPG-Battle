@@ -2,6 +2,16 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## HIZALANMA-GEREKCE: başlangıç gerekçeleri xlsx "Tema" metniyle (2026-12-22; yalnız veri metni, kural ve kayıt sürümü değişmedi)
+
+- **Karar (kullanıcı):** `data/hizalanma-8eksen.json` 196 satırında `gerekce.tr` = `HIZALANMA-8EKSEN-TASLAK.xlsx` "Tema (gerekçe)" sütunu;
+  `gerekce.en` yeni İngilizce çeviri. Eksen değerleri aynı.
+- **Eksen adları:** metindeki eksen etiketleri iki dilde İngilizce (Görev SD4): "(Öfke)" → "(Wrath)", "İffet'i" → "Chastity'yi". Küçük harfle
+  geçen olağan sözcükler ("cesaret ve gayret") Türkçe kalır. Test: Türkçe eksen etiketi kalmadı, parantez içi etiketler iki dilde aynı.
+- **Kullanılmayan sütun:** xlsx'in "Tema (Düzen)" sütunu veriye alınmadı (istenen "Tema" sütunu erdem temasıdır); oluşturucuda gerekçe tek satır.
+- **Doğrulama:** typecheck, ilgili 4 test dosyası (102 test) ve build geçti (ana parça 461,96 kB). Tam `npm test` çalıştırılmadı;
+  `check:harita`, `check:ses`: dokunulmadı.
+
 ## HIZALANMA-MORAL-12: vicdan ve iç huzur on iki eksende ayrı (2026-12-22; ev kuralı, savaşa ve kural sürümüne girmez)
 
 - **Karar (kullanıcı):** vicdan çatışması ve iç huzur dört Düzen ve sekiz erdem ekseninin her birinde ayrı: eksen değeri |≥ 34| iken
