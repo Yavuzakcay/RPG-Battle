@@ -11,6 +11,7 @@
  *   inince kalkar.
  * 108 ve altında hiçbiri yok. Saf; `rng` enjekte.
  */
+import { sarjBekler, sarjIndex } from './nefesKip';
 import { type Offset } from '../rules/hex';
 import { getMonster } from '../data';
 import { gucKimligi, gucOf } from './katalog109Data';
@@ -72,7 +73,7 @@ export function eggHatchEvents(state: BattleState, id: string): BattleEvent[] {
   const i = r.yenile ? o.attacks.findIndex((a) => a.name === r.yenile) : -1;
   return [{ type: 'map_note', text: `${egg.name} çatlıyor: ${o.name} küllerinden doğuyor.` },
     { type: 'hp_adjusted', targetId: o.id, hpAfter: Math.min(o.maxHp, r.hp), life: 'alive' },
-    ...(i >= 0 && o.rechargeUsed.includes(i) ? [{ type: 'recharge_rolled', actorId: o.id, attackIndex: i, d6: 6, recharged: true } as BattleEvent] : []),
+    ...(i >= 0 && sarjBekler(o, i) ? [{ type: 'recharge_rolled', actorId: o.id, attackIndex: sarjIndex(o, i), d6: 6, recharged: true } as BattleEvent] : []),
     { type: 'hp_adjusted', targetId: egg.id, hpAfter: 0, life: 'dead' }];
 }
 

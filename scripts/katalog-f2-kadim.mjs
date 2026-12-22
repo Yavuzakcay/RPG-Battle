@@ -195,14 +195,25 @@ const trMelee = (bonus, reach, dice, type, extras = [], tail = '') => `Yakın d�
 const enMelee = (atk) => `Melee Attack Roll: +${atk.bonus}, reach ${atk.reachFt} ft. Hit: ${atk.damage}`;
 const ALL10 = ['acid', 'cold', 'fire', 'force', 'lightning', 'necrotic', 'poison', 'psychic', 'radiant', 'thunder'];
 
+// ------------------------------------------------------------------ NEFES-IKI-KIP (kural sürümü 171; belge §1 Eylem 8, §2 Eylem 11–12)
+// Nefesin iki kipi: kaydın kendisi IŞIN (çizgi; 170 ve altı savaşın tek nefesi), `kipler` NEFES (koni). Değerler belgede açık yazılır,
+// burada hesaplanmaz: koni uzunluğu çizginin 3/4'ü, zar sayısı %75 (aşağı). `sarj`: aynı adlı grubun ortak şarjı. Motor yaratık adına bakmaz.
+/** Işın kaydına ortak şarj ve nefes kipi; `o` saveAttack seçenekleri, `koni` nefes kipinin değerleri, `ek` ek veri alanları (`dostIyilestir`, `herZayiflik`…). */
+function ikiKip(name, o, koni, ek = {}, koniEk = {}) {
+  const isin = saveAttack(name, o);
+  const nefes = saveAttack(name, { ...o, dice: koni.dice, ...(koni.extras ? { extras: koni.extras } : {}), area: { shape: 'cone', sizeFt: koni.sizeFt, origin: 'self', targets: o.area.targets } });
+  return { ...isin, sarj: 'nefes', kip: 'isin', ...ek, kipler: [{ kip: 'nefes', damage: nefes.damage, damageDice: nefes.damageDice, range: nefes.range, rider: nefes.rider, area: nefes.area, ...(koni.extras ? { saveEk: koni.extras } : {}), ...koniEk }] };
+}
+
 // ------------------------------------------------------------------ 1. Captive Dragon (belge §1)
 function captiveDragon() {
   const bite = melee('Bite', 19, '3d10+10', 'piercing', 15, 1, [{ dice: '3d8', type: 'force' }]);
   const claw = melee('Claw', 19, '3d8+10', 'slashing', 15, 2);
   const tail = melee('Tail', 19, '3d10+10', 'bludgeoning', 25, 0, [], 'The target is pushed 20 feet');
   const presence = saveAttack('Crushing Presence', { ability: 'wis', dc: 25, area: { shape: 'emanation', sizeFt: 60, origin: 'self', targets: 'enemies' }, half: false, failText: 'the target has the Frightened condition for 1 minute' });
-  const breath = saveAttack('Continent Roar Breath', { ability: 'con', dc: 26, dice: '15d8', type: 'force', extras: [{ dice: '8d8', type: 'thunder' }], recharge: 5,
-    area: { shape: 'line', sizeFt: 120, widthFt: 20, origin: 'self', targets: 'all' }, failText: 'the target is flung 30 feet back and has the Prone condition; the hexes become permanent Cracked Rock' });
+  const breath = ikiKip('Continent Roar Breath', { ability: 'con', dc: 26, dice: '15d8', type: 'force', extras: [{ dice: '8d8', type: 'thunder' }], recharge: 5,
+    area: { shape: 'line', sizeFt: 120, widthFt: 20, origin: 'self', targets: 'all' }, failText: 'the target is flung 30 feet back and has the Prone condition; the hexes become permanent Cracked Rock' },
+    { sizeFt: 90, dice: '11d8', extras: [{ dice: '6d8', type: 'thunder' }] });
   return {
     id: 'tutsak-dragon', name: 'Captive Dragon', size: 'G', ac: 24, hp: 697, speed: 50, fly: 100, swim: 50,
     abilities: { str: 30, dex: 12, con: 30, int: 22, wis: 24, cha: 28 }, saves: { str: 19, con: 19, wis: 16, cha: 18 }, skills: { perception: 16 },
@@ -240,7 +251,8 @@ function captiveDragon() {
       ['action', 'Bite', trMelee(19, 15, '3d10+10', 'piercing', [{ dice: '3d8', type: 'force' }]), enMelee(bite.atk)],
       ['action', 'Claw', trMelee(19, 15, '3d8+10', 'slashing'), enMelee(claw.atk)],
       ['action', 'Tail', trMelee(19, 25, '3d10+10', 'bludgeoning', [], ' ve hedef 20 ft itilir'), `${enMelee(tail.atk).replace(/\.$/, '')}, and the target is pushed 20 feet.`],
-      ['action', 'Continent Roar Breath (Recharge 5–6)', '120 ft uzunluğunda, 20 ft genişliğinde hatta şok dalgası üfler. Hattaki herkes DC 26 CON kurtarma zarı atar; kaybeden 15d8 kuvvet ve 8d8 gök gürültüsü hasarı alır, 30 ft geri savrulur ve Prone olur; başaran yarı hasar alır. Altıgenler kalıcı Çatlak Kaya yüzeyine döner.', breath.damage],
+      ['action', 'Continent Roar Breath (Recharge 5–6)', 'Şok dalgası üfler; kullanırken iki kipten birini seçer. Işın: 120 ft uzunluğunda, 20 ft genişliğinde hat; 15d8 kuvvet ve 8d8 gök gürültüsü hasarı. Nefes: 90 ft koni; 11d8 kuvvet ve 6d8 gök gürültüsü hasarı. İki kipte de alandaki herkes DC 26 CON kurtarma zarı atar; kaybeden hasarı alır, 30 ft geri savrulur ve Prone olur; başaran yarı hasar alır. Altıgenler kalıcı Çatlak Kaya yüzeyine döner. İki kipin şarjı ortaktır.',
+        `The dragon chooses one of two modes, which share one Recharge. Beam: ${breath.damage} Breath: ${breath.kipler[0].damage}`],
       ['legendary', 'Tail', 'Tail saldırısı yapar (25 ft erişim, 3d10 + 10 ezici hasar ve 20 ft itme).', 'The dragon makes one Tail attack (reach 25 ft, 3d10 + 10 Bludgeoning damage and a 20-foot push).'],
       ['legendary', 'Wing Storm', '25 ft yarıçaptaki herkes DC 26 DEX kurtarma zarı atar; kaybeden 3d8 + 10 ezici hasar alır ve Prone olur. Ardından ejderha 50 ft uçar.', 'Dexterity Saving Throw: DC 26, each creature within 25 feet. Failure: 3d8 + 10 Bludgeoning damage and the Prone condition. The dragon then flies up to 50 feet.'],
       ['legendary', 'Seal Pull', 'Mühür Taşı taşıyan bir hedef DC 25 STR kurtarma zarı atar; kaybederse 30 ft ejderhaya çekilir.', 'Strength Saving Throw: DC 25, one target carrying a Seal Stone. Failure: the target is pulled 30 feet toward the dragon.'],
@@ -254,15 +266,20 @@ function dragonOfHexonia(variant) {
   const claw = melee('Shaper Claw', 25, '5d10+13', 'slashing', 20, 2, [{ dice: '4d10', type: 'force' }], 'The target takes a −3 penalty to AC for 1 round');
   const tail = melee('Landslide Tail', 25, '5d12+13', 'bludgeoning', 30, 1, [], 'Each creature within 15 feet of the target is flung 40 feet and has the Prone condition');
   const presence = saveAttack('Sovereign Presence', { ability: 'wis', dc: 32, area: { shape: 'emanation', sizeFt: 60, origin: 'self', targets: 'enemies' }, half: false, failText: 'the target has the Paralyzed condition for 1 minute' });
-  const breath = saveAttack('Judgment Breath', { ability: 'con', dc: 32, dice: '30d10', type: 'force', extras: [{ dice: '20d10', type: 'radiant' }], recharge: 5,
-    area: { shape: 'line', sizeFt: 300, widthFt: 30, origin: 'self', targets: 'enemies' }, failText: 'a foe reduced to 0 Hit Points is disintegrated; allies and cities take no damage' });
+  const nefes = { ability: 'con', dc: 32, dice: '30d10', type: 'force', extras: [{ dice: '20d10', type: 'radiant' }], recharge: 5,
+    area: { shape: 'line', sizeFt: 300, widthFt: 30, origin: 'self', targets: 'enemies' }, failText: 'a foe reduced to 0 Hit Points is disintegrated; allies and cities take no damage' };
+  const koni = { sizeFt: 225, dice: '22d10', extras: [{ dice: '15d10', type: 'radiant' }] };
+  // Judgment Breath alandaki dostu iyileştirir (`dostIyilestir`: ışında 100, nefeste 75 HP); Ten Seals Breath iyileştirmez, hedefin her
+  // zayıflığını tetikler (`herZayiflik`). İkisinin şarjı ortak (`sarj`).
+  const breath = ikiKip('Judgment Breath', nefes, koni, { dostIyilestir: { hp: 100 } }, { dostIyilestir: { hp: 75 } });
+  const tenSeals = { ...ikiKip('Ten Seals Breath', nefes, koni, { herZayiflik: true }), surum: 171, adTr: 'On Mühür Nefesi' };
   return {
     id: `dragon-of-hexonia-${variant}`, name: 'Dragon of Hexonia', size: 'G', ac: 30, hp: 2500, speed: 80, fly: 200, swim: 100,
     abilities: { str: 36, dex: 18, con: 36, int: 30, wis: 32, cha: 34 }, saves: { str: 25, dex: 16, con: 25, int: 22, wis: 23, cha: 24 }, skills: { perception: 23 },
     cr: '40', multiattack: true, creatureType: 'dragon',
     // Görev BOSS-ADLARI-DEX + DEX-DUZELT: eski saldırı adları (ilk ve ara adlar) → yeni (yarım kalmış kayıtlı savaştaki savaşçının ekleri; kimlikler/anahtarlar aynı).
     eskiAdlar: { 'Continent-Shaper Claw': 'Shaper Claw', 'Continent Tail': 'Landslide Tail', 'Tectonic Tail': 'Landslide Tail', 'Crushing Continental Presence': 'Sovereign Presence', 'Crushing Presence': 'Sovereign Presence', 'Continent Judgment Breath': 'Judgment Breath' },
-    attacks: [bite.atk, claw.atk, tail.atk, presence, breath],
+    attacks: [bite.atk, claw.atk, tail.atk, presence, breath, tenSeals],
     traits: 'Uçma 200 ft. Legendary Resistance (6/Day), Continent Scale, Ten Seals Core, Out-of-Time Storm, Spell-Reflecting Crystal Shell, Size Shift. Multiattack: The dragon uses Sovereign Presence, then makes one World-Breaker Bite, two Shaper Claw, and one Landslide Tail attack.',
     immunities: [...ALL10],
     unsupported: [
@@ -306,7 +323,10 @@ function dragonOfHexonia(variant) {
       ['action', 'World-Breaker Bite', trMelee(25, 20, '6d12+13', 'piercing', [{ dice: '6d10', type: 'force' }, { dice: '6d10', type: 'radiant' }]), enMelee(bite.atk)],
       ['action', 'Shaper Claw', trMelee(25, 20, '5d10+13', 'slashing', [{ dice: '4d10', type: 'force' }], '; hedefin AC\'si 1 tur 3 düşer'), `${enMelee(claw.atk).replace(/\.$/, '')}, and the target takes a −3 penalty to AC for 1 round.`, 'continent-shaper-claw'],
       ['action', 'Landslide Tail', trMelee(25, 30, '5d12+13', 'bludgeoning', [], '; hedefin 15 ft yarıçapındaki herkes 40 ft savrulur ve Prone olur'), `${enMelee(tail.atk).replace(/\.$/, '')}. Each creature within 15 feet of the target is flung 40 feet and has the Prone condition.`, 'continent-tail'],
-      ['action', 'Judgment Breath (Recharge 5–6)', '300 ft uzunluğunda, 30 ft genişliğinde hatta (ya da gökten 60 ft yarıçaplı dikey sütunda) kozmik ışık ateşler. Alandaki düşmanlar DC 32 CON kurtarma zarı atar; kaybeden 30d10 kuvvet ve 20d10 ışıltı hasarı alır, başaran yarısını. 0 HP\'ye inen düşman atomlarına ayrılır. Dost birimlere ve şehirlere hiç zarar vermez.', breath.damage, 'continent-judgment-breath'],
+      ['action', 'Judgment Breath (Recharge 5–6)', 'Kozmik ışık ateşler; iki kipten birini seçer. Işın: 300 ft uzunluğunda, 30 ft genişliğinde hat (ya da gökten 60 ft yarıçaplı sütun); 30d10 kuvvet ve 20d10 ışıltı. Nefes: 225 ft koni; 22d10 kuvvet ve 15d10 ışıltı. Düşmanlar DC 32 CON kurtarma zarı atar, başaran yarı hasar alır; 0 HP\'ye inen atomlarına ayrılır. Dostlar zarar görmez, Işında 100, Nefeste 75 can iyileşir (0 HP\'deki de; ölü iyileşmez). Şarjı Ten Seals Breath ile ortaktır: şarj başına ikisinden biri.',
+        `The dragon chooses one of two modes. Beam: ${breath.damage} Breath: ${breath.kipler[0].damage} In either mode, allies in the area regain Hit Points: 100 with the Beam or 75 with the Breath (an ally at 0 Hit Points is healed too, but not a dead one). It shares its Recharge with Ten Seals Breath: one of the two per Recharge.`, 'continent-judgment-breath'],
+      ['action', 'Ten Seals Breath (Recharge 5–6)', 'On Mühür Nefesi: kipleri, alanı, kurtarma zarı ve hasarı Judgment Breath ile aynıdır (Işın 30d10 kuvvet + 20d10 ışıltı, Nefes 22d10 + 15d10; DC 32 CON, başarıda yarı) ama dostları iyileştirmez. Hedefin aleyhine her hasar türünden sayılır: herhangi bir türe zayıflığı varsa hasar iki katına çıkar (bir kez), herhangi bir hasar türüne karşı kurtarma dezavantajı varsa bu zarda da işler. Direnç ve bağışıklık gerçek türe göre kalır. Şarjı Judgment Breath ile ortaktır.',
+        `The dragon chooses one of two modes, with the same area, saving throw, and damage as Judgment Breath. Beam: ${tenSeals.damage} Breath: ${tenSeals.kipler[0].damage} It doesn't heal allies. It counts as every damage type against the target: if the target has Vulnerability to any damage type, this breath's damage is doubled (once, even with several Vulnerabilities), and if the target has Disadvantage on saving throws against any damage type, that Disadvantage applies to this save. It shares its Recharge with Judgment Breath: one of the two per Recharge.`],
       ['action', 'Seal That Strips Darkness (1/Long Rest)', '300 ft içindeki bir eserin ya da hedefin bütün lanetlerini siler. Hex zırhını parçalar, kılıcı Devrim Simgesi\'ne çevirir ve partiye Koruyucu Ejderha Mührü verir.', 'It removes every curse from an artifact or target within 300 feet. It shatters Hex\'s armor, turns the sword into the Symbol of Revolution, and grants the party the Guardian Dragon Seal.'],
       ['legendary', 'Tectonic Shift', '60 ft\'lik bir alanı 30 ft yükseltir ya da çökertir; alandakiler Prone olur.', 'It raises or sinks a 60-foot area by 30 feet; creatures there have the Prone condition.'],
       ['legendary', 'Lightning Spear Rain', '4 altıgendeki herkes DC 32 DEX kurtarma zarı atar; kaybeden 8d10 yıldırım ve 8d10 kuvvet hasarı alır.', 'Dexterity Saving Throw: DC 32, each creature in 4 hexes. Failure: 8d10 Lightning damage plus 8d10 Force damage.'],
@@ -319,13 +339,17 @@ function dragonOfHexonia(variant) {
 function cosmicPhoenix(id) {
   const beak = melee('Cosmic Beak', 19, '3d10+10', 'piercing', 10, 1, [{ dice: '4d8', type: 'fire' }], 'The target gains a Star Mark for 1 round');
   const talons = melee('Starfire Talons', 19, '3d8+10', 'slashing', 10, 2, [{ dice: '4d8', type: 'fire' }], 'The target gains a Star Mark for 1 round');
-  const glide = saveAttack('Celestial Glide', { ability: 'dex', dc: 27, dice: '14d10', type: 'fire', recharge: 5,
-    area: { shape: 'line', sizeFt: 120, widthFt: 15, origin: 'self', targets: 'enemies' }, failText: 'the hexes become Cosmic Phoenix Flame for 3 rounds' });
+  const hat = { ability: 'dex', dc: 27, dice: '14d10', type: 'fire', recharge: 5, area: { shape: 'line', sizeFt: 120, widthFt: 15, origin: 'self', targets: 'enemies' } };
+  // NEFES-IKI-KIP eki (171): Star Flame Breath, Celestial Glide ile ortak şarjlı (`sarj`), iki kipli. Dostu engel tanımadan iyileştirir ve
+  // diriltir (`dostIyilestir`), hasarı direnci ve bağışıklığı yok sayar (`direncYokSay`); yüzey bırakmaz, Anka'yı taşımaz.
+  const glide = { ...saveAttack('Celestial Glide', { ...hat, failText: 'the hexes become Cosmic Phoenix Flame for 3 rounds' }), sarj: 'nefes' };
+  const starFlame = { ...ikiKip('Star Flame Breath', hat, { sizeFt: 90, dice: '10d10' }, { dostIyilestir: { hp: 60, engelsiz: true, diriltir: true }, direncYokSay: true },
+    { dostIyilestir: { hp: 45, engelsiz: true, diriltir: true } }), surum: 171, adTr: 'Yıldız Alevi Nefesi' };
   return {
     id, name: 'Cosmic Phoenix', size: 'H', ac: 26, hp: 780, speed: 40, fly: 150,
     abilities: { str: 24, dex: 30, con: 30, int: 22, wis: 30, cha: 28 }, saves: { dex: 19, con: 19, wis: 19, cha: 18 }, skills: { perception: 19 },
     cr: '32', multiattack: true, creatureType: 'celestial',
-    attacks: [beak.atk, talons.atk, glide],
+    attacks: [beak.atk, talons.atk, glide, starFlame],
     traits: 'Uçma 150 ft. Legendary Resistance (4/Day), Cosmic Star Flame, Halo That Burns Veil and Sleep, Hunter Soul Bond, Rebirth from Ashes. Multiattack: The phoenix makes one Cosmic Beak attack and two Starfire Talons attacks.',
     immunities: ['fire', 'radiant', 'necrotic', 'psychic'],
     faz2: { esik: 0.05, geciciCan: 450, nefesDoldur: true, not: { tr: 'Rebirth from Ashes (yaklaşık): Kozmik Anka 450 geçici canla ve yenilenmiş Celestial Glide ile göğe yükselir.', en: 'Rebirth from Ashes (approximate): the Cosmic Phoenix rises with 450 Temporary Hit Points and a recharged Celestial Glide.' } },
@@ -358,7 +382,9 @@ function cosmicPhoenix(id) {
       ['action', 'Multiattack', 'Bir Cosmic Beak ve iki Starfire Talons saldırısı yapar. İsabet alan hedef 1 tur Star Mark taşır: görünmez olamaz, mesafe dezavantajı veremez ve konsantrasyon bonuslarını kaybeder.', 'The phoenix makes one Cosmic Beak attack and two Starfire Talons attacks. A target hit bears a Star Mark for 1 round: it can\'t become invisible, can\'t impose range Disadvantage, and loses its Concentration bonuses.'],
       ['action', 'Cosmic Beak', trMelee(19, 10, '3d10+10', 'piercing', [{ dice: '4d8', type: 'fire' }], ' (Yıldız Alevi)'), enMelee(beak.atk)],
       ['action', 'Starfire Talons', trMelee(19, 10, '3d8+10', 'slashing', [{ dice: '4d8', type: 'fire' }], ' (Yıldız Alevi)'), enMelee(talons.atk)],
-      ['action', 'Celestial Glide (Recharge 5–6)', 'Fırsat saldırısına uğramadan 120 ft düz hatta süzülür. 3 altıgen genişliğindeki koridordaki düşmanlar DC 27 DEX kurtarma zarı atar; kaybeden 14d10 Yıldız Alevi hasarı alır, başaran yarısını. Altıgenler 3 tur Kozmik Anka Alevi yüzeyi olur: düşmanlara tur başı 4d8 vurur, dostları her tur başı 3d8 + 10 can iyileştirir.', glide.damage],
+      ['action', 'Celestial Glide (Recharge 5–6)', 'Fırsat saldırısına uğramadan 120 ft düz hatta süzülür. 3 altıgen genişliğindeki koridordaki düşmanlar DC 27 DEX kurtarma zarı atar; kaybeden 14d10 Yıldız Alevi hasarı alır, başaran yarısını. Altıgenler 3 tur Kozmik Anka Alevi yüzeyi olur: düşmanlara tur başı 4d8 vurur, dostları her tur başı 3d8 + 10 can iyileştirir. Şarjı Star Flame Breath ile ortaktır.', `${glide.damage} It shares its Recharge with Star Flame Breath: one of the two per Recharge.`],
+      ['action', 'Star Flame Breath (Recharge 5–6)', 'Yıldız Alevi Nefesi: yerinden oynamadan iki kipten biriyle üfler. Işın: 120 ft uzunluğunda, 15 ft genişliğinde hat, 14d10 Yıldız Alevi. Nefes: 90 ft koni, 10d10. Düşmanlar DC 27 DEX kurtarma zarı atar, başaran yarı hasar alır; hasar direnci ve bağışıklığı yok sayar, zayıflık işler. Dostlar Işında 60, Nefeste 45 can iyileşir; hiçbir etki bunu engelleyemez. Bu savaşta ölmüş dost aynı canla dirilir (kaybolmuş çağrı ve bedeni kalmayan dirilmez). Kendini iyileştirmez, yüzey bırakmaz. Şarjı Celestial Glide ile ortaktır.',
+        `The phoenix stays in place and chooses one of two modes. Beam: ${starFlame.damage} Breath: ${starFlame.kipler[0].damage} This damage ignores Resistance and Immunity; Vulnerability applies as normal. In either mode, allies in the area regain Hit Points: 60 with the Beam or 45 with the Breath. Nothing that prevents healing can stop this; an ally at 0 Hit Points gets up, and an ally that died during this battle returns to life with the same number of Hit Points (but not a summoned creature that vanished or a creature whose body is gone). The phoenix doesn't heal itself and leaves no surface. It shares its Recharge with Celestial Glide: one of the two per Recharge.`],
       ['legendary', 'Ember Wing Flap', '25 ft içindekilere 4d8 Yıldız Alevi hasarı verir, karanlık yüzeyleri siler ve 50 ft uçar.', 'It deals 4d8 Starfire damage to creatures within 25 feet, erases dark surfaces, and flies up to 50 feet.'],
       ['legendary', 'Seal-Melting Talon', 'Hedef 1 tur boyunca 0 HP\'de ölüm kurtarma zarı atmaz ama iyileşemez.', 'For 1 round, the target doesn\'t make Death Saving Throws at 0 Hit Points but can\'t regain Hit Points.'],
       ['legendary', 'Star Tear', '60 ft içindeki bir müttefikin olumsuz durumlarını siler ve onu 6d10 + 10 can iyileştirir.', 'It removes the negative conditions of an ally within 60 feet and restores 6d10 + 10 Hit Points to it.'],

@@ -11,6 +11,7 @@
  * - `spellGlobe` / `antimagic` (Globe of Invulnerability, Antimagic Field: içerideki yaratıklar dışarıdan gelen büyüden
  *   etkilenmez; Antimagic içinde büyü yapılamaz).
  */
+import { nefesKipOn } from './nefesKipSurum';
 import { sakatlikAdaylari, sakatlikBuyuHepsi } from './sakatlik';
 import { sakatlikSurumOn } from './sakatlikSurum';
 import { b94On } from './b94Surum';
@@ -98,7 +99,10 @@ export function after69(before: BattleState, state: BattleState, actor: Combatan
   // Disintegrate: 0 HP'ye düşen toz olur (ölü).
   if (m.dustAtZero) for (const e of [...out]) if (e.type === 'save_resolved' && e.targetHpAfter === 0) {
     const t = cur.combatants[e.targetId];
-    if (t && t.life !== 'dead') add([damageEffect(t, 'spells69', `${spell.name}: toz oldu`, { dice: String(t.maxHp * 2), type: 'force' }, rng)]);
+    // NEFES-IKI-KIP (171+): toz olanın bedeni kalmaz (`bedensiz`); 0 HP'de zaten ölü canavar da işaretlenir.
+    const iz = nefesKipOn(cur) ? { bedensiz: true as const } : null;
+    if (t && t.life !== 'dead') add([{ ...damageEffect(t, 'spells69', `${spell.name}: toz oldu`, { dice: String(t.maxHp * 2), type: 'force' }, rng), ...iz } as BattleEvent]);
+    else if (t && iz) add([{ type: 'map_effect', rule: 'spells69', targetId: t.id, text: `${spell.name}: toz oldu`, ...iz }]);
   }
   // Finger of Death: ölen Humanoid büyücünün kontrolünde zombi olarak kalkar.
   if (m.riseZombie) for (const e of [...out]) if (e.type === 'save_resolved' && e.targetHpAfter === 0) {

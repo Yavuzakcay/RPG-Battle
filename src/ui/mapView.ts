@@ -4,6 +4,7 @@
  * yürüme ve atlama komutları zar atmadığı için motor üzerinde denenerek bulunur, saldırı
  * önizlemesi motorun menzil/siper/görüş denetimini kullanır.
  */
+import { sarjBekler } from '../battle/nefesKip';
 import { needsWilling } from '../battle/crossSide';
 import { nesneOn } from '../battle/nesneSurum';
 import { objectWeightLb, weightClassOf } from '../battle/nesneAgirlik';
@@ -199,7 +200,7 @@ export function attackChoices(state: BattleState, actorId: string, targetId: str
   actor.attacks.forEach((a, i) => {
     // Haritalı savaşta alanlı saldırı (nefes, koni, çizgi) hedefle değil "Nefes / alan" menüsünden, önizlemeyle (Görev R4).
     if (state.map && a.area) return;
-    const used = a.recharge !== undefined && actor.rechargeUsed.includes(i);
+    const used = sarjBekler(actor, i);
     if (used) out.push({ id: `m${i}`, label: a.name, command: null, detail: t().view.noRecharge });
     else add(`m${i}`, a.name, monsterAttackReach(a), { type: 'monster_attack', actorId, targetId, attackIndex: i }, hostile);
   });

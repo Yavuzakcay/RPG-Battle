@@ -1188,6 +1188,9 @@ export interface Environment {
   rules: EnvironmentRule[];
 }
 
+/** NEFES-IKI-KIP (171+): alandaki dostlara etki: `hp` iyileşme; `engelsiz` iyileşme yasağını ve çarpanını yok sayar; `diriltir` bu savaşta ölmüş dostu aynı HP ile diriltir. */
+export interface DostIyilestir { hp: number; engelsiz?: true; diriltir?: true }
+
 export interface MonsterAttack {
   name: string;
   /** Kuyruk 19: bonus eylemle yapılan saldırı (Multiattack'a girmez; Giant Insect: Venomous Spew). */
@@ -1217,6 +1220,24 @@ export interface MonsterAttack {
    * Yoksa canavarın doğal ve silah saldırısı büyüsüzdür.
    */
   buyulu?: boolean;
+  /** Görev NEFES-IKI-KIP (171+): nefesin kipi (`isin` çizgi, `nefes` koni); aynı adlı saldırının iki girdisini ayırır. */
+  kip?: 'isin' | 'nefes';
+  /** NEFES-IKI-KIP: ortak şarj grubu (aynı değerli saldırılar tek Recharge hakkı). */
+  sarj?: string;
+  /** NEFES-IKI-KIP: alandaki dostları bu kadar HP iyileştirir (kurtarma yok; kendisi ve ölüler hariç, 0 HP'deki dahil). */
+  dostIyilestir?: DostIyilestir;
+  /** NEFES-IKI-KIP eki 2 (Star Flame Breath): hasar hedefin direncini ve bağışıklığını (emme dahil) yok sayar; zayıflık işler. */
+  direncYokSay?: true;
+  /** NEFES-IKI-KIP: hedefin herhangi bir hasar türüne zayıflığı ve kurtarma dezavantajı bu saldırıda işler. */
+  herZayiflik?: true;
+  /** NEFES-IKI-KIP: saldırının kendi ek hasar zarları (yoksa `data/katalog-gucler.json` `saveEk`, saldırı adıyla). */
+  saveEk?: Array<{ dice: string; type: string }>;
+  /** NEFES-IKI-KIP: saldırı bu kural sürümünden beri var. */
+  surum?: number;
+  /** NEFES-IKI-KIP: Türkçe arayüzde görünen ad (yoksa `name`; olaylarda hep `name`). */
+  adTr?: string;
+  /** NEFES-IKI-KIP: saldırının öteki kipleri (verilen alanlar üstüne yazılır; `src/battle/nefesKip.ts` `kipliSaldirilar`). */
+  kipler?: Array<{ kip: 'nefes' } & Pick<MonsterAttack, 'damage' | 'damageDice' | 'area' | 'range' | 'rider' | 'saveEk' | 'dostIyilestir'>>;
 }
 
 /** Yaratık boyutu (SRD 5.2.1): Tiny, Small, Medium, Large, Huge, Gargantuan. */

@@ -57,8 +57,10 @@ put('tutsak-dragon', ekler={"Tail": {"push": {"mode": "push", "ft": 20}, "tur": 
 for h in ['dragon-of-hexonia-a', 'dragon-of-hexonia-b']:
     put(h, ekler={"Shaper Claw": {"effect": fx("Kıta Pençesi", "rounds:1", ac=-3), "tur": "süre"},
                   "Landslide Tail": {"splash": {"radiusFt": 15, "pushFt": 40, "prone": True}, "tur": "itme"},
-                  "Judgment Breath": {"zeroHp": {"dies": True}, "tur": "0 HP"}},
-        saveEk={"Judgment Breath": [{"dice": "20d10", "type": "radiant"}]},
+                  "Judgment Breath": {"zeroHp": {"dies": True, "bedensiz": True}, "tur": "0 HP"},
+                  # NEFES-IKI-KIP (171): Ten Seals Breath aynı eklerle; nefes kipinin ek zarı kayıtta (`kipler[].saveEk`).
+                  "Ten Seals Breath": {"zeroHp": {"dies": True, "bedensiz": True}, "tur": "0 HP"}},
+        saveEk={"Judgment Breath": [{"dice": "20d10", "type": "radiant"}], "Ten Seals Breath": [{"dice": "20d10", "type": "radiant"}]},
         pasif={"k109": {"pierceResist": {"ignoreImmune": True}, "forcedImmune": True}},
         # Görev BOSS-ADLARI-DEX + DEX-DUZELT: eski saldırı adları (ilk ve ara adlar) → yeni (yarım kalmış kayıtlı savaştaki savaşçı eski adla arar; katalog109Data açar).
         eskiAdlar={"Continent-Shaper Claw": "Shaper Claw", "Continent Tail": "Landslide Tail", "Tectonic Tail": "Landslide Tail", "Crushing Continental Presence": "Sovereign Presence", "Crushing Presence": "Sovereign Presence", "Continent Judgment Breath": "Judgment Breath"})

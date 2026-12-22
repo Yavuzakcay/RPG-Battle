@@ -120,9 +120,10 @@ import {
   placeHexes, terrainInfo, HEX_W,
 } from './ui/mapView';
 import {
-  areaActCommand, areaActPreview, areaActSpec, areaExcludable, areaFreeShape, areaPathRules, areaPointCount, areaWallPath, areaAttacksOf, attackTargets, bubbleAt, directionAims, effectTargets, hasSlotFor, onceFree, isSpellChoice, radialLayout,
+  areaActCommand, areaActExtras, areaActPreview, areaActSpec, areaExcludable, areaFreeShape, areaPathRules, areaPointCount, areaWallPath, areaAttacksOf, attackTargets, bubbleAt, directionAims, effectTargets, hasSlotFor, onceFree, isSpellChoice, radialLayout,
   featureTeleportHexes, offCombatOnly, slotChoices, spellLightFt, spellMenu, spellTargets, summonHexes, teleportTargets, waterChoices, type AreaAct, type Box, type Point,
 } from './ui/hud';
+import { attackLabel } from './ui/attackLabel';
 import { SECENEK_ADI } from './battle/girdapSurum';
 import { effectIcons, effectRows } from './ui/effectsView';
 import { SakatlikGlyph } from './ui/sakatlikGlyph';
@@ -447,7 +448,7 @@ function Drawer(props: { c: Combatant; state: BattleState; onClose: () => void; 
         <ul>{c.weaponOptions.map((o) => <li key={o.label}>{D.weapon(o.label, mod(o.attackBonus), o.damage, o.damageType ?? '', o.range ? D.range(o.range[0], o.range[1]) : D.reach(o.reachFt ?? 5))}</li>)}</ul>
       )}
       {c.attacks.length > 0 && (
-        <ul>{c.attacks.map((a) => <li key={a.name}>{a.name}: {a.save ? `DC ${a.save.dc} ${a.save.ability.toUpperCase()}` : mod(a.bonus)} · {a.text}{a.repeat > 1 ? ` ×${a.repeat}` : ''}</li>)}</ul>
+        <ul>{c.attacks.map((a, i) => <li key={i}>{attackLabel(a)}: {a.save ? `DC ${a.save.dc} ${a.save.ability.toUpperCase()}` : mod(a.bonus)} · {a.text}{a.repeat > 1 ? ` ×${a.repeat}` : ''}</li>)}</ul>
       )}
       {c.spellNames.length > 0 && <p>{D.spells(c.spellNames.join(', '))}</p>}
       {/* Görev K3: soy yetenekleri ("Drow: Faerie Fire"); oyunda olmayan ya da kısmi olanda ⓘ ipucu. */}
@@ -1494,6 +1495,9 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
   const area = areaInfo?.hexes ?? [];
   const areaFriends = new Set((areaInfo?.friends ?? []).map((c) => c.id));
   const areaFoes = new Set((areaInfo?.foes ?? []).map((c) => c.id));
+  // NEFES-IKI-KIP: iyileşecek dostlar (yeşil) ve zayıflığı tetiklenen hedefler.
+  const areaExtras = areaInfo && !areaInfo.error && areaAct && actor ? areaActExtras(state, actor, areaAct, aimHex, areaInfo.foes) : null;
+  const areaHeals = new Set((areaExtras?.heals ?? []).map((h) => h.c.id));
 
   // Görev H1: geniş haritada (dünya standart pencereden büyük) kamera; 15×7'de eski formül (bit bit aynı).
   const px = (o: Offset): Point => {
@@ -2547,7 +2551,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
             // Oyun akışı işaretleri (Görev V2): altıgen tabanından yukarı ışık hüzmesi, bütün jetonların arkasında ayrı katman.
             const beamOf = (c: Combatant): BeamKind | null => beamFor({
               turn: c.id === actorId && active, selected: c.id === selected && setup, target: c.id === targetId,
-              picked: mode === 'effect' && picked.includes(c.id), pickable: targeting && glowing.has(c.id),
+              picked: (mode === 'effect' && picked.includes(c.id)) || areaHeals.has(c.id), pickable: targeting && glowing.has(c.id),
               'area-foe': areaFoes.has(c.id), 'area-friend': areaFriends.has(c.id),
             });
             const beams = (
@@ -3642,6 +3646,9 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                     {foes.length + friends.length > 0 && <><br />{[...foes, ...friends].map((c) => c.name).join(', ')}</>}
                   </small>
                 )}
+                {/* NEFES-IKI-KIP: iyileşecek dostlar ve zayıflığı tetiklenen hedefler. */}
+                {ready && [false, true].map((rev) => { const l = (areaExtras?.heals ?? []).filter((h) => h.revive === rev).map((h) => `${h.c.name} +${h.amount}`).join(', '); return l && <small key={String(rev)} className="area-heal">{rev ? A.revives(l) : A.heals(l)}</small>; })}
+                {ready && !!areaExtras?.triggers.length && <small className="area-trigger">{A.triggers(areaExtras.triggers.map((c) => c.name).join(', '))}</small>}
                 {/* Kuyruk K67a: ışık büyüsünün parlak ve loş halkası. */}
                 {areaAct.kind === 'spell' && ((lf) => (lf ? <small>{B.k67.light(lf.bright, lf.dim)}</small> : null))(spellLightFt(state, areaAct.spell))}
                 {/* Kuyruk K66b: Earthquake: alandaki yapılar (50 hasar, çökecekler ve çöküşün vuracakları). */}
