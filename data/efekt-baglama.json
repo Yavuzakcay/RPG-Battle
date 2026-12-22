@@ -116,7 +116,7 @@
     "flame-strike": { "yol": "gokten", "sprite": "gokten-sutun", "ton": "#ff9a50" },
     "conjure-celestial": { "yol": "gokten", "sprite": "gokten-sutun" },
     "divine-word": { "yol": "gokten", "sprite": "gokten-sutun", "hedefBasina": true },
-    "meteor-swarm": { "yol": "gokten", "sprite": "gokten-meteor", "hedefBasina": true },
+    "meteor-swarm": { "yol": "gokten", "sprite": "gokten-meteor", "hedefBasina": true, "dose": { "yaricapFt": 40, "sprite": "alan-fireball", "araMs": 220, "opaklik": 0.8 } },
     "storm-of-vengeance": { "yol": "gokten", "sprite": "gokten-yildirim" },
     "ice-storm": { "yol": "alan", "sprite": "alan-buz" },
     "spiritual-weapon": { "yol": "hedef", "sprite": "ruh-balta", "ton": "#fff0b0" },
@@ -208,7 +208,7 @@
     "acid-splash": { "yol": "alan", "sprite": "acid-splash" },
     "vitriolic-sphere": { "yol": "alan", "sprite": "vitriolic-sphere" },
     "circle-of-death": { "yol": "alan", "sprite": "circle-of-death" },
-    "fire-storm": { "yol": "alan", "sprite": "fire-storm" },
+    "fire-storm": { "yol": "alan", "sprite": "fire-storm", "dose": { "olcek": 2.3, "ankraj": 0.93, "araMs": 60 } },
     "freezing-sphere": { "yol": "alan", "sprite": "freezing-sphere" },
     "shatter": { "yol": "alan", "sprite": "shatter" },
     "sunburst": { "yol": "alan", "sprite": "sunburst" },
@@ -235,9 +235,13 @@
     "hideous-laughter": { "yol": "hedef", "sprite": "hideous-laughter", "olcek": 2.8, "basarisiz": true },
     "wish": { "yol": "kendi", "sprite": "wish", "olcek": 3 }
   },
+  "alanIcerik": {
+    "_not": "EFEKT-KESIM-1b: alan sprite'ında içeriğin yarıçapı (kare yarısına oran; node scripts/efekt-icerik.mjs). Alan efekti, içeriği alanın en uzak altıgenine ulaşacak kadar büyütülür (küçültülmez). Tabloda olmayan sprite eski ölçekte.",
+    "alan-ates": 0.6, "alan-yildirim": 0.63, "alan-isik": 0.63, "alan-nekrotik": 0.93, "alan-psisik": 0.82, "alan-kuvvet": 0.81, "alan-ses": 0.88, "alan-buz": 0.73, "alan-asit": 0.73, "alan-zehir": 0.8, "alan-toprak": 0.82, "alan-fireball": 0.87, "alan-gokgurultu": 0.92, "acid-splash": 0.83, "vitriolic-sphere": 0.8, "circle-of-death": 1.01, "fire-storm": 0.87, "freezing-sphere": 0.8, "shatter": 0.85, "sunburst": 0.75, "weird": 0.89, "moral-huzur": 0.77, "gokten-sutun": 0.93, "gokten-yildirim": 0.98
+  },
+  "auraGizle": { "_not": "EFEKT-KESIM-1b: çizilmeyen auralar (aura kimliği; mekanik ve tehlike katmanı aynı). attr20-cha: Sigma ejderhalarının 60 ft pasif Blinded/Charmed bağışıklığı; altın halka bütün haritayı kaplayıp nefesin üstüne biniyordu.", "kimlikler": ["attr20-cha"] },
   "nefes": {
-    "_not": "EFEKT-KESIM-1 (yalnız görünüm): canavar nefesi → özel efekt. Canavar kimliği (biçimdeyse biçimin) + eylem adı (`area_used.label`) → sprite; boy ve kalınlık eylemin alanından (yaş evresi ayrı satır istemez). Hasarsız nefesler (uyku, itme, yavaşlatma, zayıflatma, felç) de buradan çizilir. Eşleşmeyen nefes (Dragonborn, Dragon's Breath, çağrı ejderhası) hasar türünün `koni`/`isin` satırında kalır. Taş ejderhalarında ikinci ad eylemin eski adıdır. yelpaze: ışın çizimli sprite koni alanda bu açılarla (derece) yelpaze olarak çizilir; yelpazeKalinlik: ışın kalınlığı (koni boyunun katı).",
-    "yelpaze": [-17, 0, 17], "yelpazeKalinlik": 0.27,
+    "_not": "EFEKT-KESIM-1 (yalnız görünüm): canavar nefesi → özel efekt. Canavar kimliği (biçimdeyse biçimin) + eylem adı (`area_used.label`) → sprite; boy ve kalınlık eylemin alanından (yaş evresi ayrı satır istemez). Hasarsız nefesler (uyku, itme, yavaşlatma, zayıflatma, felç) de buradan çizilir. Eşleşmeyen nefes (Dragonborn, Dragon's Breath, çağrı ejderhası) hasar türünün `koni`/`isin` satırında kalır. Taş ejderhalarında ikinci ad eylemin eski adıdır. Alfa ve Delta: çizim ışın, alan koni; kesimde üç ışınlık yelpaze konisine çevrilir (`efekt-kesim.json` `yelpaze`).",
     "satirlar": [
       { "kimlikler": ["black-dragon-wyrmling", "young-black-dragon", "adult-black-dragon", "ancient-black-dragon"], "eylemler": { "Acid Breath": "black-dragon-acid" } },
       { "kimlikler": ["blue-dragon-wyrmling", "young-blue-dragon", "adult-blue-dragon", "ancient-blue-dragon"], "eylemler": { "Lightning Breath": "blue-dragon-lightning" } },

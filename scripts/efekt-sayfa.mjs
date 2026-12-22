@@ -178,6 +178,72 @@ function wedge(c, [pay, gecis]) {
   return c;
 }
 
+/**
+ * EFEKT-KESIM-1b: `renk` { hedef: [r,g,b], guc }: soluk (doygunluğu düşük) pikselleri hedef renge çeker; parlaklık ve alfa aynı kalır,
+ * zaten renkli pikseller değişmez (siyah ejderha asidinin gri-beyaz gövdesi).
+ */
+function recolor(c, { hedef, guc }) {
+  for (let i = 0; i < c.buf.length; i += 4) {
+    const mx = Math.max(c.buf[i], c.buf[i + 1], c.buf[i + 2]);
+    if (!mx || !c.buf[i + 3]) continue;
+    const sat = (mx - Math.min(c.buf[i], c.buf[i + 1], c.buf[i + 2])) / mx;
+    const k = guc * (1 - sat);
+    for (let q = 0; q < 3; q++) c.buf[i + q] = Math.round(c.buf[i + q] * (1 - k) + (hedef[q] * mx / 255) * k);
+  }
+  return c;
+}
+
+/** EFEKT-KESIM-1b: `gama` [renk, alfa]: (v/255)^g; solgun renk koyulaşır ve doyar, yarı parlak alfa düşer, ayrıntı kalır (altın ejderhanın alevi). */
+function gamma(c, [renk, alfa]) {
+  const lut = (g) => Uint8Array.from({ length: 256 }, (_, v) => Math.round(255 * (v / 255) ** g));
+  const R = lut(renk); const A = lut(alfa);
+  for (let i = 0; i < c.buf.length; i += 4) { for (let q = 0; q < 3; q++) c.buf[i + q] = R[c.buf[i + q]]; c.buf[i + 3] = A[c.buf[i + 3]]; }
+  return c;
+}
+
+/**
+ * EFEKT-KESIM-1b: `yelpaze` { aci: [derece], bas, son, us }: ışın şeridinden koni karesi. Aynı çıkıştan (sol kenarın ortası) ayrılan ışınlar;
+ * yarı kalınlık u uzaklığında bas + (son − bas)·u^us (koni boyu 1), yani çıkışta ince, uca doğru açılır ve ışınlar birbirine binmez. Şerit
+ * boyuna dönüşümlü aynalanır; çıkış yumuşak belirir, uç söner. Üst üste binen yerde ekran karışımı.
+ */
+export function fanFrame(strip, fw, fh, S, { aci, bas, son, us }) {
+  const out = Buffer.alloc(S * S * 4);
+  const ease = (t) => { const k = Math.min(1, Math.max(0, t)); return k * k * (3 - 2 * k); };
+  const piece = (2 * son * fw) / fh;
+  const beams = aci.map((d) => [Math.cos((d * Math.PI) / 180), Math.sin((d * Math.PI) / 180)]);
+  const px = [0, 0, 0, 0];
+  const sample = (sx, sy) => {
+    const x0 = Math.min(fw - 1, Math.max(0, Math.floor(sx))); const y0 = Math.min(fh - 1, Math.max(0, Math.floor(sy)));
+    const x1 = Math.min(fw - 1, x0 + 1); const y1 = Math.min(fh - 1, y0 + 1); const tx = Math.min(1, Math.max(0, sx - x0)); const ty = Math.min(1, Math.max(0, sy - y0));
+    px.fill(0);
+    for (const [x, y, w] of [[x0, y0, (1 - tx) * (1 - ty)], [x1, y0, tx * (1 - ty)], [x0, y1, (1 - tx) * ty], [x1, y1, tx * ty]]) {
+      const i = (y * fw + x) * 4; const a = (strip[i + 3] / 255) * w;
+      px[0] += strip[i] * a; px[1] += strip[i + 1] * a; px[2] += strip[i + 2] * a; px[3] += a;
+    }
+    return px;
+  };
+  for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
+    const X = (x + 0.5) / S; const Y = (y + 0.5) / S - 0.5;
+    const keep = [1, 1, 1];
+    for (const [cs, sn] of beams) {
+      const u = X * cs + Y * sn; const v = Y * cs - X * sn;
+      if (u <= 0) continue;
+      const hw = bas + (son - bas) * u ** us;
+      if (Math.abs(v) >= hw) continue;
+      const m = (u / piece) % 2;
+      const p = sample((m > 1 ? 2 - m : m) * fw - 0.5, (v / hw * 0.5 + 0.5) * fh - 0.5);
+      const k = (0.15 + 0.85 * ease(u / 0.3)) * ease(u / 0.04) * ease((1 - X) / 0.2);
+      for (let q = 0; q < 3; q++) keep[q] *= 1 - Math.min(1, (p[q] / 255) * k);
+    }
+    const c = keep.map((t) => 1 - t); const a = Math.max(...c);
+    if (a <= 0) continue;
+    const i = (y * S + x) * 4;
+    for (let q = 0; q < 3; q++) out[i + q] = Math.round((c[q] / a) * 255);
+    out[i + 3] = Math.round(a * 255);
+  }
+  return out;
+}
+
 /** Bir sayfayı keser: { ad → { frames: Buffer[], fw, fh } } + ızgara raporu. */
 export async function sliceSheet(file, spec, emptyThr = 0.04) {
   const img = await rawOf(file);
@@ -221,7 +287,9 @@ export async function sliceSheet(file, spec, emptyThr = 0.04) {
       }
       // GORSEL-KUCUK-ISLER: `siyahHucre` (ad → 1 tabanlı hücre → siyah eşiği; zemini tam siyah olmayan, kutu izi kalan kare).
       const black = spec.siyahHucre?.[ad]?.[String(ci)] ?? spec.siyahlar?.[ad] ?? spec.siyah ?? BLACK;
-      const cell = cellRgba(img, x0, y0, x1, y1, black, !!spec.opak?.includes(ad) && !spec.catlak?.[ad], spec.kazanc?.[ad]?.[String(ci)] ?? 1, spec.yumusatKenar?.[ad] ?? spec.yumusat?.[ad] ?? spec.yumusatKenar?.['*'] ?? spec.yumusat?.['*'] ?? 0, spec.catlak?.[ad] ?? null);
+      const cell = cellRgba(img, x0, y0, x1, y1, black, !!spec.opak?.includes(ad) && !spec.catlak?.[ad], spec.kazanc?.[ad]?.[String(ci)] ?? spec.kazanc?.[ad]?.['*'] ?? 1, spec.yumusatKenar?.[ad] ?? spec.yumusat?.[ad] ?? spec.yumusatKenar?.['*'] ?? spec.yumusat?.['*'] ?? 0, spec.catlak?.[ad] ?? null, !!spec.renkKoru?.includes(ad));
+      if (spec.gama?.[ad]) gamma(cell, spec.gama[ad]);
+      if (spec.renk?.[ad]) recolor(cell, spec.renk[ad]);
       return spec.kama ? wedge(cell, spec.kama) : cell;
     }));
     // Sondaki boş kareler (ızgarada var, içerik yok) atılır.
@@ -247,6 +315,8 @@ export async function sliceSheet(file, spec, emptyThr = 0.04) {
       fw = bs; fh = Math.max(8, Math.round(bs * (bot - top + 1) / cw));
       frames = await Promise.all(used.map((c) => sharp(c.buf, { raw: { width: c.w, height: c.h, channels: 4 } })
         .extract({ left: Math.floor((c.w - cw) / 2), top, width: cw, height: bot - top + 1 }).resize(fw, fh, { fit: 'fill' }).raw().toBuffer()));
+      const fan = spec.yelpaze?.[ad];
+      if (fan) { frames = frames.map((f) => fanFrame(f, fw, fh, bs, fan)); fh = bs; }
     } else {
       // Kare: hücreler en büyük kenarlı kare tuvale, hücre ortası tuval ortasına; sonra hedef boya.
       const S = Math.max(...used.map((c) => Math.max(c.w, c.h)));
