@@ -426,7 +426,7 @@ export function unboundRows(): GRow[] {
   ekle('sunak', ic.sunak, 'sunak hayvanı');
   ekle('cuggul', ic.cuggul, 'Cuggul');
   ekle('kadim ejderha', read<Record<string, Record<string, K>>>('data/boss-gorsel.json').kadimEjderha, 'kadim taş ejderhası');
-  // Görev KESIM-VE-EKLEME: Kara Malek'in yedi rengi (3. görev KARA-MALEK-KAGIT bağlayacak) ve Kaşgarlı Mamut (NPC; kişi kaydı düzeni yok).
+  // Görev KESIM-VE-EKLEME: Malek'in yedi hâli (Görev KARA-MALEK-KAGIT: kâğıt boss, `bagli: true`, burada görünmez) ve Kaşgarlı Mamut (NPC; kişi kaydı düzeni yok).
   const yg = fs.existsSync(path.join(ROOT, 'data/yeni-canavar-gorsel.json')) ? read<Record<string, Record<string, K>>>('data/yeni-canavar-gorsel.json') : {};
   ekle('Kara Malek', yg.karaMalek, 'Kara Malek (karakter kâğıdı bekliyor)');
   ekle('NPC', yg.npc, 'Kaşgarlı Mamut (NPC)');

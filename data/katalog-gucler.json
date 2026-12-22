@@ -3205,6 +3205,151 @@
      }
     }
    }
+  },
+  "malek-kizil": {
+   "pasif": {
+    "name": "Çekirdek: Üç Tepki",
+    "icon": "✴",
+    "pkReactive": true
+   },
+   "baslangic": [
+    {
+     "tur": 11,
+     "etki": {
+      "name": "Mirror Image",
+      "srd": "spells:mirror-image",
+      "images": 3,
+      "sensesPierce": true,
+      "icon": "👥"
+     }
+    }
+   ]
+  },
+  "malek-ak": {
+   "pasif": {
+    "name": "Çekirdek: Üç Tepki",
+    "icon": "✴",
+    "pkReactive": true
+   },
+   "baslangic": [
+    {
+     "tur": 11,
+     "etki": {
+      "name": "Mirror Image",
+      "srd": "spells:mirror-image",
+      "images": 3,
+      "sensesPierce": true,
+      "icon": "👥"
+     }
+    }
+   ]
+  },
+  "malek-altin": {
+   "pasif": {
+    "name": "Çekirdek: Üç Tepki",
+    "icon": "✴",
+    "pkReactive": true
+   },
+   "baslangic": [
+    {
+     "tur": 11,
+     "etki": {
+      "name": "Mirror Image",
+      "srd": "spells:mirror-image",
+      "images": 3,
+      "sensesPierce": true,
+      "icon": "👥"
+     }
+    }
+   ]
+  },
+  "malek-yesim": {
+   "pasif": {
+    "name": "Çekirdek: Üç Tepki, Geri Tepen Kabuk",
+    "icon": "✴",
+    "pkReactive": true,
+    "k109": {
+     "meleeRetaliate": {
+      "dice": "4d6",
+      "type": "acid"
+     }
+    }
+   },
+   "baslangic": [
+    {
+     "tur": 11,
+     "etki": {
+      "name": "Mirror Image",
+      "srd": "spells:mirror-image",
+      "images": 3,
+      "sensesPierce": true,
+      "icon": "👥"
+     }
+    }
+   ]
+  },
+  "malek-mor": {
+   "pasif": {
+    "name": "Çekirdek: Üç Tepki",
+    "icon": "✴",
+    "pkReactive": true
+   },
+   "baslangic": [
+    {
+     "tur": 11,
+     "etki": {
+      "name": "Mirror Image",
+      "srd": "spells:mirror-image",
+      "images": 3,
+      "sensesPierce": true,
+      "icon": "👥"
+     }
+    }
+   ]
+  },
+  "malek-azurit": {
+   "pasif": {
+    "name": "Çekirdek: Üç Tepki",
+    "icon": "✴",
+    "pkReactive": true
+   },
+   "baslangic": [
+    {
+     "tur": 11,
+     "etki": {
+      "name": "Mirror Image",
+      "srd": "spells:mirror-image",
+      "images": 3,
+      "sensesPierce": true,
+      "icon": "👥"
+     }
+    }
+   ]
+  },
+  "malek-kara": {
+   "pasif": {
+    "name": "Çekirdek: Üç Tepki, Geri Tepen Kabuk",
+    "icon": "✴",
+    "pkReactive": true,
+    "k109": {
+     "meleeRetaliate": {
+      "dice": "4d6",
+      "type": "necrotic"
+     }
+    }
+   },
+   "baslangic": [
+    {
+     "tur": 11,
+     "etki": {
+      "name": "Mirror Image",
+      "srd": "spells:mirror-image",
+      "images": 3,
+      "sensesPierce": true,
+      "icon": "👥"
+     }
+    }
+   ]
   }
  }
 }

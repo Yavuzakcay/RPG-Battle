@@ -2,6 +2,17 @@
 
 5. seviye 5 kişilik parti (Bor, Mira, Tavi, Sela, Kael), her senaryo 200 savaş, tohum 1–200, iki taraf da yapay zekâ ile. Komut: `npm run sim -- 200`. Hedef: parti galibiyeti %60–80. Canavar sayıları ve değerleri değiştirilmedi.
 
+## Not: KARA-MALEK-KAGIT (2026-12-22, kural sürümü değişmedi) — yedi kâğıt boss taze partiye göre ayarlı; zincir KARAR BEKLİYOR
+
+`boss-hedef-buyulu` (4 kişi, 20. seviye, +1 silahlı), Çöl gündüz, Normal. Altı renkli hâl 40'ar, Kara Malek 100 savaş. Ayrıntı `KARA-MALEK-KAGIT.md`, kademe tablosu `data/boss-kademe.json`.
+
+| Azurit | Kızıl | Yeşim | Altın | Ak | Mor | Kara (hedef %20) |
+|---|---|---|---|---|---|---|
+| 98 | 85 | 90 | 90 | 85 | 85 | 21 (32 savaş 40 turda bitmedi, kayıp sayıldı) |
+
+- **Zincir karar bekliyor:** dinlenmesiz altı savaşın hedefi birikimli 90/80/70/50/40/30. Ayar düğmeleri en alttayken bile 24 zincirde 100/88/33/13/0/0. Neden: parti yapay zekâsı büyük slotlarını ilk üç savaşta bitiriyor.
+- **Kara Malek kilidi:** bitmeyen 32 savaşta tek kişi ayakta; büyüsüz silahı bağışıklığa takılıyor, Kara'nın da slotu bitmiş oluyor. Düzeltilirse yeniden ölçülmeli.
+
 ## Not: MESAFE-GOVDE, üç boss yoklaması (2026-12-22, kural sürümü 164–166) — yalnız not, ayar yok
 
 3 ft (v2) ızgarada gövdeden ölçüm ve çağrı yeri düzeltmelerinin (165, 166) üç çağırıcı bossa etkisi. Normal, 10 tohum; parti kazanması. 10 tohum kesin sonuç değil (bir savaş = 10 puan).

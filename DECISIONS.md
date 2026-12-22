@@ -2,6 +2,18 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## KARA-MALEK-KAGIT: Malek yedi hâlli kâğıt düşman (2026-12-22; kural ve kayıt sürümü aynı; TASLAK)
+
+- **Malek canavar kaydı değil, kâğıt düşman** (kullanıcı): yedi hâl `data/kagit-dusmanlar.json`'da, `canavarTabani` kullanılmaz. Kızıl (Fire), Ak (Cold), Altın (Lightning/Thunder), Yeşim (Poison/Acid),
+  Mor (Psychic), Azurit (Force + silah) ve son hâl **Kara Malek** (Necrotic).
+- **Bağışıklık:** yedisi büyüsüz silaha, Kara ayrıca 6. seviye ve altı büyüye. Yedisi de turda birden çok tepki kullanır (her yaratığın turunda bir; "en çok üç" sınırı motorda yok).
+- **Çekirdek:** Yakan Söz Kızıl'da, Sözü Kesen Ak'ta, Kayma Altın'da, Geri Tepen Kabuk Yeşim'de, Fısıltı Seli Mor'da, Felç Eden Dokunuş Azurit'te; altısı birden Kara'da. Sözü Kesen planlı, ötekiler kısmi.
+- **Eşya yok:** büyülü eşya, imza eşyası, iksir ve ganimet verilmez.
+- **Hedef (kullanıcı):** ilk altı savaş dinlenmesiz, birikimli 90/80/70/50/40/30 (kaynak tasarrufu); sonra uzun dinlenme; Kara taze partiye karşı %20 (var gücüyle savaş).
+- **Değerler (ölçümle):** can eki sıraya bağlı (`data/boss-kademe.json`): 1–6 için 168, Kara için 300. Taze partide altı hâl %85–98, Kara %21.
+- **Açık:** dinlenmesiz zincir hedef eğrisine ulaşmıyor, karar kullanıcıda. Kara'nın savaşlarının %32'si bitmiyor (`harita/belgeler/KARA-MALEK-KAGIT.md` bölüm 3); düzeltme önerildi, uygulanmadı.
+- **Yalnız not:** Serüven'de altı hâlden sonra Kara'nın teklifi; kabul edilirse savaşsız "Lich Sonu". Kurulmadı.
+
 ## EFEKT-BAGLA-1: canavar eylemleri depodaki efektlere bağlandı (2026-12-22; yalnız görünüm, kural ve kayıt sürümü değişmedi)
 
 - **Tek tablo:** canavar ve kâğıt boss eylemleri `data/canavar-efekt.json`, çizim `src/ui/fx/monsterFx.ts`. Sıra: büyü ve nefes tablosu, sonra eylemin adı, sonra hasar türü kuralı. Oyuncu karakterinin eylemleri kapsam dışı.

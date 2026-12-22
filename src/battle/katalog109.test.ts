@@ -3,6 +3,7 @@
  * tepki yok, Cosmic Madness, dost aurası, temizleme), eski sürümde kapalı.
  */
 import { describe, expect, it } from 'vitest';
+import kagit from '../../data/kagit-dusmanlar.json';
 import { getMonster } from '../data';
 import { combatantFromMonster, startBattle } from './create';
 import { auraTriggerEvents, passiveAuraOf } from './auraCore';
@@ -30,7 +31,8 @@ describe('KATALOG-GUC-TAM: sürüm', () => {
     expect(KATALOG109_VERSION).toBe(109);
     expect(CURRENT_RULES).toBeGreaterThanOrEqual(109);
     expect(katalog109On({ kuralSurumu: 108 })).toBe(false);
-    for (const id of Object.keys(allGuc())) expect(() => getMonster(id)).not.toThrow();
+    // Görev KARA-MALEK-KAGIT: kâğıt düşmanın katalog satırı (`bossProfili.katalog`) canavar kaydı değildir.
+    for (const id of Object.keys(allGuc())) if (!(id in kagit.kagitlar)) expect(() => getMonster(id), id).not.toThrow();
   });
 });
 

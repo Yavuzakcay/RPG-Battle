@@ -25,7 +25,9 @@ const esya = (id: string) => ES.find((e) => e.id === id)!;
 describe('BOSS-IMZA-GORSEL', () => {
   it('üç ana bossun görseli var; Hex ve Mora kapalı alanda yalnız saf macentayı siler', () => {
     const A = (boss as unknown as { ana: Record<string, { dosya: string; icBosluk: string }> }).ana;
-    expect(Object.keys(A)).toEqual(['hex', 'tarvok', 'mora']);
+    // Görev KARA-MALEK-KAGIT: + Malek'in yedi hâli (kesimi yeni-canavar-gorsel.mjs).
+    expect(Object.keys(A).slice(0, 3)).toEqual(['hex', 'tarvok', 'mora']);
+    expect(Object.keys(A).slice(3).sort()).toEqual(['malek-ak', 'malek-altin', 'malek-azurit', 'malek-kara', 'malek-kizil', 'malek-mor', 'malek-yesim']);
     for (const [id, g] of Object.entries(A)) { expect(g.dosya, id).toBe(`boss/${id}.webp`); expect(files.has(g.dosya), id).toBe(true); }
     expect(A.hex!.icBosluk).toBe('saf');
     expect(A.mora!.icBosluk).toBe('saf+ton');

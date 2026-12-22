@@ -11,7 +11,8 @@ import { setDefaultRuleVersion } from '../battle/create';
 import { CURRENT_RULES } from '../battle/ruleVersion';
 import type { CharacterSheet } from '../rules/stats';
 
-const K = Object.entries((registry as unknown as { kagitlar: Record<string, { sheet: CharacterSheet }> }).kagitlar).filter(([, k]) => k.sheet.bossProfili);
+// Görev KARA-MALEK-KAGIT: altın yalnız dondurulduğu ağaçtaki kâğıtları tutar; sonradan eklenen kâğıdın eski imzası yoktur. Altındaki kâğıt kayıttan silinirse test düşer.
+const K = Object.keys(altin).filter((id) => !id.startsWith('_')).map((id): [string, { sheet: CharacterSheet }] => [id, (registry as unknown as { kagitlar: Record<string, { sheet: CharacterSheet }> }).kagitlar[id]!]);
 const GOLD = altin as unknown as Record<string, Record<string, string>>;
 afterEach(() => setDefaultRuleVersion(CURRENT_RULES));
 

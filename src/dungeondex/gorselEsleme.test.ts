@@ -57,8 +57,8 @@ describe('Dungeondex görsel eşlemesi', () => {
     for (const id of Object.keys((srdMonsters as unknown as { monsters: Record<string, unknown> }).monsters)) has('canavar', id);
     // Görev KATALOG-F2: + Dungeondex'teki kadim yaratıklar (görsel hazırlanıyor: yedek glifi).
     // KATALOG-DEX-DENGE-HAZIRLIK: + Mühür Ruhu (30).
-    // Görev BOSS-ADLARI-DEX: + 3 kâğıt boss (portre data/boss-gorsel.json ana).
-    const boss = new Set(['hex', 'tarvok', 'mora']);
+    // Görev BOSS-ADLARI-DEX: + 3 kâğıt boss (portre data/boss-gorsel.json ana); KARA-MALEK-KAGIT: + Malek'in yedi hâli.
+    const boss = new Set(['hex', 'tarvok', 'mora', 'malek-azurit', 'malek-kizil', 'malek-yesim', 'malek-altin', 'malek-ak', 'malek-mor', 'malek-kara']);
     expect(Object.keys(E.kategoriler.canavar)).toHaveLength(monsters.length + dex.canavar.filter((e) => katalogMonsters.some((m) => m.id === e.id) || boss.has(e.id)).length);
     for (const id of boss) expect(E.kategoriler.canavar[id], id).toMatchObject({ kaynak: 'jeton', ref: `boss/${id}.webp`, durum: 'var' });
     for (const id of srdIds((srdFeats as unknown as { feats: Array<{ id: string }> }).feats)) has('feat', id);
