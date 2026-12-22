@@ -2,6 +2,17 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## HIZALANMA-GEREKCE: başlangıç gerekçeleri xlsx "Tema" metniyle (2026-12-22; yalnız veri metni, kural ve kayıt sürümü değişmedi)
+
+- **Karar (kullanıcı):** `data/hizalanma-8eksen.json` 196 satırında `gerekce.tr` = `HIZALANMA-8EKSEN-TASLAK.xlsx` "Tema (gerekçe)" sütunu;
+  `gerekce.en` yeni İngilizce çeviri. Eksen değerleri aynı.
+- **Eksen adları:** metindeki eksen etiketleri iki dilde İngilizce (Görev SD4): "(Öfke)" → "(Wrath)", "İffet'i" → "Chastity'yi". Küçük harfle
+  geçen olağan sözcükler ("cesaret ve gayret") Türkçe kalır. Test: Türkçe eksen etiketi kalmadı, parantez içi etiketler iki dilde aynı.
+- **Düzen gerekçesi (kullanıcı kararı):** xlsx'in "Tema (Düzen)" sütunu aynı yöntemle yeni alan `gerekceDuzen` ({tr, en}) olarak veride
+  (Türkçe eksen etiketi yoktu, metin aynen; EN yeni çeviri). Şimdilik yalnız veri: oluşturucu tabloda `gerekce`yi gösterir, `gerekceDuzen`i okumaz.
+- **Test:** iki gerekçede de Türkçe eksen etiketi yok (Düzen adları Özgürlük…Kuralcılık dahil; cümle başındaki olağan sözcük sayılmaz),
+  parantez içi etiketler iki dilde aynı.
+- **Doğrulama:** typecheck, ilgili 4 test dosyası (102 test; Düzen eki sonrası 3 dosya, 79 test) ve build geçti (ana parça 461,96 kB). Tam `npm test` çalıştırılmadı;
 ## HIZALANMA-KARE-35: elle seçilen kare merkezi ±66 → ±35 (2026-12-22; yalnız veri, kural ve kayıt sürümü değişmedi)
 
 - **Karar (kullanıcı):** `data/hizalanma.json` `kareMerkezi` 35. Etiket eşiği 12'nin rahatça ötesinde, önerilen (×0,7) başlangıçlara yakın; ±66'da elle seçilen

@@ -354,7 +354,7 @@ describe('AL2 panel', () => {
 });
 
 describe('HIZALANMA-8EKSEN', () => {
-  type Row = { eksenler: number[]; gerekce: { tr: string; en: string } };
+  type Row = { eksenler: number[]; gerekce: { tr: string; en: string }; gerekceDuzen: { tr: string; en: string } };
   const D = tablo as unknown as Record<string, Record<string, Row>>;
   it('veri: 12 sınıf, 12 geçmiş, 121 alt sınıf, 10 ırk, 41 alt soy; satırda 12 değer ±100, grup ortalamaları çift tam sayı, TR + EN gerekçe', () => {
     expect(['sinif', 'gecmis', 'altSinif', 'irk', 'altSoy'].map((k) => Object.keys(D[k]!).length)).toEqual([12, 12, 121, 10, 41]);
@@ -367,6 +367,22 @@ describe('HIZALANMA-8EKSEN', () => {
       expect([Math.abs(sum(r.eksenler.slice(0, 4)) % 8), Math.abs(sum(r.eksenler.slice(4)) % 16)], id).toEqual([0, 0]); // eski Düzen × 2 ve İyilik × 2 (tam)
       expect(r.gerekce.tr.length > 4 && r.gerekce.en.length > 4, id).toBe(true);
     }
+  });
+  it('HIZALANMA-GEREKCE: gerekçeler xlsx "Tema" ve "Tema (Düzen)" metni; eksen adları iki dilde İngilizce (Türkçe eksen etiketi yok)', () => {
+    const tr = /(?<![\p{L}])(Kibir|Tevazu|Açgözlülük|Cömertlik|Haset|Sevgi|Öfke|Merhamet|Tembellik|Gayret|Oburluk|İtidal|Şehvet|İffet|Korkaklık|Cesaret|Özgürlük|Otorite|Değişim|Gelenek|Bireycilik|Toplulukçuluk|Pragmatizm|Kuralcılık)(?![\p{L}])/u;
+    const ad = new Set(ALIGN.eksenler.flatMap((x) => [x.neg, x.pos]));
+    // Parantez içindeki etiketler (iki dilde aynı) eksen adıdır ve iki metinde aynı sırada geçer.
+    const etiket = (x: string) => [...x.matchAll(/\(([^)]*)\)/g)].flatMap((m) => m[1]!.split(/[,:]\s*/)).filter((w) => ad.has(w));
+    for (const k of ['sinif', 'gecmis', 'altSinif', 'irk', 'altSoy']) for (const [id, r] of Object.entries(D[k]!)) {
+      for (const g of [r.gerekce, r.gerekceDuzen]) {
+        expect(g.tr.length > 4 && g.en.length > 4, `${k}.${id}`).toBe(true);
+        // Cümle başındaki büyük harf etiket değil, olağan sözcüktür ("Gelenek ve zanaat emeği").
+        expect(tr.test(g.tr.replace(/(^|[.:;!?]\s+)\p{L}+/gu, '$1')), `${k}.${id}`).toBe(false);
+        expect(etiket(g.en), `${k}.${id}`).toEqual(etiket(g.tr));
+      }
+    }
+    expect(D.sinif!.barbarian!.gerekce.tr).toBe('Öfkesini savaşta salar (Wrath) ve korkusuzca öne atılır (Courage).');
+    expect(D.sinif!.barbarian!.gerekceDuzen).toEqual({ tr: 'Kimseden buyruk almaz, öfkesinin sesini dinler.', en: 'Takes orders from no one, listens to the voice of their rage.' });
   });
   it('kırpma eksen başına: taşan pay başka eksene geçmez', () => {
     const g = { gerekce: { tr: '', en: '' } };
