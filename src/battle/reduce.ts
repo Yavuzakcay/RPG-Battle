@@ -5,6 +5,7 @@
 import { kabukIzi } from './elmasKabuk';
 import { omegaYzOn } from './omegaYzSurum';
 import { s161On } from './s161Surum';
+import { yzBagisikOn } from './yzBagisikSurum';
 import { submerged } from './underwaterCore';
 import { dalisSpec } from './dalisCore';
 import { b94On, weaponBase } from './b94Surum';
@@ -114,6 +115,13 @@ function syncWater(state: BattleState, id: string): BattleState {
   if (!c || !c.swimFt || !yuzmeOn(state)) return state;
   const w = !!c.pos && waterHexAt(state, c.pos);
   return (c.inWater ?? false) === w ? state : { ...state, combatants: { ...state.combatants, [id]: { ...c, inWater: w } } };
+}
+
+/** YZ-BAGISIKLIK (170+): isteyerek yer değiştiren yaratığın bıraktığı yer (irtifasıyla) tur izine yazılır. */
+function izYaz(state: BattleState, before: Combatant): BattleState {
+  const c = state.combatants[before.id];
+  if (!yzBagisikOn(state) || !c || !before.pos || (c.pos?.col === before.pos.col && c.pos?.row === before.pos.row)) return state;
+  return withCombatant(state, c.id, { turIzi: [...(before.turIzi ?? []), { ...before.pos, ft: before.altitudeFt ?? 0 }] });
 }
 
 function withCombatant(state: BattleState, id: string, patch: Partial<Combatant>): BattleState {
@@ -747,6 +755,12 @@ function applyRaw(state: BattleState, event: BattleEvent): BattleState {
           next = { ...next, combatants: { ...next.combatants, [ender.id]: batik ? { ...rest, batikTur: (ender.batikTur ?? 0) + 1 } : rest } };
         }
       }
+      // YZ-BAGISIKLIK (170+): tur içi yer izi biten turla silinir (alan kalkar).
+      if (yzBagisikOn(next)) for (const c of Object.values(next.combatants)) {
+        if (!c.turIzi) continue;
+        const { turIzi: _i, ...rest } = c;
+        next = { ...next, combatants: { ...next.combatants, [c.id]: rest } };
+      }
       if (ender?.rage?.refreshed) next = withCombatant(next, ender.id, { rage: { ...ender.rage, refreshed: false } });
       // Kuyruk 19 (11–20): "geçerli turun sonuna dek" süren etkiler (Superior Hunter's Defense) biten turla biter.
       for (const c of Object.values(next.combatants)) {
@@ -829,6 +843,7 @@ function applyRaw(state: BattleState, event: BattleEvent): BattleState {
         ? { pos: last ?? c.pos, run, economy: { ...c.economy, shiftLeft: Math.max(0, (c.economy.shiftLeft ?? 0) - event.cost) } }
         // Hazırla (Ready, sürüm 90): tepkiyle hareket turun hareketinden düşmez.
         : event.reaction ? { pos: last ?? c.pos, run } : { pos: last ?? c.pos, movementUsed: c.movementUsed + event.cost, run });
+      if (!event.reaction) moved = izYaz(moved, c);
       moved = syncWater(moved, event.actorId);
       // Kuyruk 19: Resilient Sphere: taşınan küre taşıyanın bir arkasındaki altıgende kalır.
       const behind = event.path.length > 1 ? event.path[event.path.length - 2] : c.pos;
@@ -840,10 +855,10 @@ function applyRaw(state: BattleState, event: BattleEvent): BattleState {
     case 'jumped': {
       const c = state.combatants[event.actorId];
       if (!c) throw new Error(`Savaşçı bulunamadı: ${event.actorId}`);
-      return withCombatant(state, event.actorId, {
+      return izYaz(withCombatant(state, event.actorId, {
         pos: event.to, movementUsed: c.movementUsed + event.cost, run: null,
         ...(event.traitTurns ? { traitTurns: { ...c.traitTurns, ...event.traitTurns } } : {}),
-      });
+      }), c);
     }
     case 'hide_attempted':
       return event.success ? withCombatant(state, event.actorId, { hidden: { dc: event.total } }) : state;

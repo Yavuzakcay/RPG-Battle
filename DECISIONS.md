@@ -15,6 +15,31 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Aura:** canavarın zararlı aurası `aura-dehset`. Hasar türünün kendi rengi varsa o kalır; kimliğiyle ayrılanlar `aura.kimlik` tablosunda. Oyuncunun ve büyülerin auraları aynı.
 - **Tek sayfa kesimi:** `npm run sprite-ice -- --efekt --yalniz <sayfa,…>` yalnız o sayfaları keser, öteki kayıtlara ve görsellere dokunmaz.
 - Boyut: 21 dosya 2,60 MiB (APK'ya aynen eklenir). `check:ses`: dokunulmadı; tam `npm test` çalıştırılmadı (hafif doğrulama).
+## MAHSER-YOL-A PR3 pilot: Hodbin ve Yavuz ayarı (2026-12-22; kural sürümü 165 aynı, SAVE_VERSION aynı)
+
+- **Yapay zekâ (yalnız `canavarTabani` olan kâğıt):** bu tur hazır yeteneği ya da erişebileceği bir düşman varken eylemini Bless'e harcamaz. Abjure Foes yalnız etkisi hiçbir düşmanda sürmüyorsa ve menzilde
+  korkmamış, bağışık olmayan en az iki düşman (tek düşman kaldıysa bir) varsa aday. Dört senaryonun karar imzası aynı (Çöl 833c031f, Kale 88f70c51, Mağara eee527e1, Orman 92d76562).
+- **Hodbin:** +100 HP (437), turda 3 efsanevi hak, eylem Taç Kıran. Vuruş canavar saldırısı yolundan gider: sınıf ekleri (Radiant Strikes, Smite) işlemez. Önceki denemede (%7, 30 tohum) işliyordu.
+  Diğer 7 iblis aynı şablonla başlar (`harita/belgeler/BOSS-PROFIL-SEMA.md`).
+- **Yavuz:** 16. seviye %19 verdi; tek ek tur can ekiyle: −50 HP (247). `canEk` artık −200…500 (0 olmaz).
+- **Sonuç (100 tohum):** Hodbin kadrosu %15 (hedef %5–15), tek başına %1; Yavuz kadrosu %31 (hedef %25–35), tek başına %69. Tablo ve katkı payları `DENGE.md`.
+- **Süre (telefon tahmini, kadroyla 8'er savaş, boş makine; ort. / p95 / en uzun ms):** Hodbin 152 / 628 / 1012, Yavuz 177 / 592 / 1128. Hodbin'in 2911 ms'lik yürüyüşü adım maliyeti önbelleğinin
+  aynı savaşçının iki kopyası arasında silinmesindendi; ayrıca yaratığa bağlı alanın gövde sorusu durum başına bir kez (`movement.ts`, `zones.ts`; sonuç aynı).
+- **Ayar sırası:** yapay zekâ hatası → can eki → efsanevi eylem → sınıf seviyesi (11–20); kayıt başına en çok 2 tur, deneme 30, son ölçüm 100 tohum.
+- **Jeton:** `boss-gorsel.json` `mahser` bölümü (`iblis-hodbin`, `melek-cesaret`); görsellere dokunulmadı. Dungeondex boss listesine eklenmedi (istenmedi).
+- **Ölçüm aracı:** `sim:boss -- --katki` (`src/sim/katki.ts`).
+- **Test listesi:** altı eski kâğıt boss regresyonu canavar tabanlı kâğıtları gezmez (kayıtlar altınlardan sonra eklendi); altınlar değişmedi.
+- **Doğrulama:** typecheck, build (ana parça 464,01 kB / 500); motor, kural ve veri 5498 geçti, 1 atlandı; 64 regresyon dosyası 326/326. Tam `npm test` çalıştırılmadı; `check:harita` ve `check:ses`: dokunulmadı.
+## YZ-BAGISIKLIK: yapay zekâ boş saldırmaz, bıraktığı yere dönmez (2026-12-22; kural sürümü 170, SAVE_VERSION 43 aynı)
+
+- **Kapsam (kullanıcı kararı):** yalnız yapay zekâ kararı, iki taraf, genel kural; yaratık adına özel kod yok. Oyuncu komutları ve motor kuralları aynı. 167 ve 168 başka işlere ayrıldı.
+- **Boş saldırı:** hedefin hasar türüne ya da büyüsüz silaha bağışık olduğu, 0 hasar verecek ve hiçbir etki (durum, süren etki, itme, ışınlama) bırakmayacak saldırı aday değil (`src/battle/ai/bagisik170.ts` `bosSaldiri`). Ek hasar (alev, Sneak Attack) motorun kuru çalıştırmasından okunur.
+- **Boş sayılmayan:** ek etkisi olan vuruş (Prone, itme); smite, Eldritch Smite ya da Stunning Strike'a kapı açan yakın dövüş isabeti. Silah ustalığının Sap ve Vex işareti etki sayılmaz.
+- **Menzilli sayılma:** bütün menzilli silahları boşa gidecek karakter düşmandan uzak durmaz, yaklaşır.
+- **Geri dönüş:** yaratık bu tur bıraktığı yere aynı irtifada dönmez. Kural istisnasızdır: vurup eski yerine çekilme de yok. İz `Combatant.turIzi`; reducer hareket ve atlamada yazar, tur bitince siler, olay yok.
+- **Tek kapı:** ikisi de `ai.ts` `tryCmd` içinde (`yz170`).
+- **Sonuç** (Kara Malek, 20 savaş): 0 hasarlı isabet 472 → 0, geri dönüş 327 → 0; **bitmeyen savaş 4 → 6, yani kilit açılmadı**. Kalan neden karşı hasar: yapay zekâ Kara'ya vurmayı kendine zarar sayıp itmeyi seçiyor (DENGE.md). Çözümü kullanıcı kararı.
+- **Doğrulama:** 160–166 ve 169 imzaları dört senaryoda, 5 ft ve 3 ft ızgarada aynı.
 
 ## EFEKT-KESIM-1d: canavar alanlarında da %65 opaklık sınırı (2026-12-22; yalnız görünüm, kural ve kayıt sürümü değişmedi)
 

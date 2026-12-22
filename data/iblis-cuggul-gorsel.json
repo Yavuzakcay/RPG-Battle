@@ -4,7 +4,7 @@
   "iblis-hodbin": {
    "dosya": "boss/iblis-hodbin.webp",
    "kaynak": "iblis-hodbin.jpg",
-   "bagli": false,
+   "bagli": true,
    "boyut": [
     481,
     512
