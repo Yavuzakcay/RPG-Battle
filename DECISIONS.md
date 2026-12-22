@@ -2,6 +2,13 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## HIZALANMA-KARE-25: elle seçilen kare merkezi ±35 → ±25 (2026-12-22; yalnız veri, kural ve kayıt sürümü değişmedi)
+
+- **Karar (kullanıcı):** `data/hizalanma.json` `kareMerkezi` 25. Etiket eşiği 12'nin üstünde; Moral bağının eksen eşiği 34'ün altında: vicdan çatışması ve iç huzur
+  baştan kapalı, yeni yol ödülü için bir eksende aynı yöne 9 puan gerekir. (±33 vicdanı kapatırdı, ama yeni yol aynı yöne 1 puanla gelirdi.)
+- **Mevcut karakterler:** değişmez; kayıtlı ±66 ve ±35 seçimleri aynen kalır (test).
+- **Doğrulama:** typecheck, ilgili 8 test dosyası (126 test) ve build geçti (ana parça 461,96 kB). Tam `npm test` çalıştırılmadı; `check:harita`, `check:ses`: dokunulmadı.
+
 ## HIZALANMA-GEREKCE: başlangıç gerekçeleri xlsx "Tema" metniyle (2026-12-22; yalnız veri metni, kural ve kayıt sürümü değişmedi)
 
 - **Karar (kullanıcı):** `data/hizalanma-8eksen.json` 196 satırında `gerekce.tr` = `HIZALANMA-8EKSEN-TASLAK.xlsx` "Tema (gerekçe)" sütunu;
@@ -19,7 +26,8 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
   etiketi değiştirmek önerilene göre çok uzun sürüyordu (HIZALANMA-ESIK-12'deki "Değişmeyen" maddesi kapandı).
 - **Mevcut karakterler:** değişmez. Seçilen başlangıç kayıtta durur (`baslangic`), `kareMerkezi` yalnız yeni seçimde okunur; eski ±66 seçimi ±66 kalır (test).
 - **⚠ Yan etki (Moral bağı, dokunulmadı):** ±35 eksen eşiği 34'ün hemen üstünde. Elle seçilen uç karede vicdan ve iç huzur ±66'daki gibi baştan açık; ama bir eksen
-  ters yönde 6 puanlık tek olayla 30'un altına inip yeni yol ödülü (+2, toplam tavan +6) verebilir. ±33 ve altı ikisini de baştan kapatırdı.
+  ters yönde 6 puanlık tek olayla 30'un altına inip yeni yol ödülü (+2, toplam tavan +6) verebilir.
+  (Düzeltme: buradaki "±33 ve altı ikisini de baştan kapatır" notu yanlıştı; doğrusu HIZALANMA-KARE-25.)
 - **Doğrulama:** typecheck, ilgili 8 test dosyası (124 test) ve build geçti (ana parça 461,96 kB). Tam `npm test` çalıştırılmadı; `check:harita`, `check:ses`: dokunulmadı.
 
 ## HIZALANMA-ESIK-12: katkı çarpanı ×0,7, etiket eşiği 12, histerezis 3 (2026-12-22; kural ve kayıt sürümü değişmedi)
