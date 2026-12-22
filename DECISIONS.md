@@ -2,6 +2,21 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## YZ-KILIT-161: batık yüzücü bekleme kilidi ve çok altıgenli düşmana yaklaşma alanı (2026-12-22; kural sürümü 160 → 161, SAVE_VERSION 43 aynı)
+
+**Neden.** GEM-KADEME'de (#165) "bekliyor" kalan 6 satırın tur sınırına takılan tohumları (GUMUS-KILIT-160'ta teşhis) iki ayrı yapay zekâ hatasıydı; denge ayarı yapılmadı (Game Master kontrol edecek). Deltazar 67 (uzun savaş) ve Omegazar 16 (kilit değil) bilerek dışarıda.
+
+**Ne (yalnız yapay zekâ kararı; oyuncu mekaniği, olay ve kayıt alanı yok; tek sabit `src/battle/yzKilit161Surum.ts` `YZ_KILIT161_VERSION`).**
+- *Batık yüzücü (Alphatiny 24/37/45, Alphanite 96, Alphanair 42).* Canı kaçış eşiğinin altındaki yüzücü kıyıdaki menzilli karakterden kaçıp dalıyor, tehdit sürdükçe (GEM-IMZA-DOGRULA 140 kuralı) batık kalıp turlarını boş geçiriyordu; kıyıdaki karakter de ona ulaşamıyordu. 161'de yüzücü kendi turunu art arda `data/yapay-zeka.json` `k161.batikBosTur` (2) kez batık ve eylemsiz bitirdiyse tehdit sürse de batık kalmaz: yüzeye çıkar, ardından normal yapay zekâyla saldırır ya da hedefe yüzer; yüzeyde yeniden kaçış dalışı da yapmaz (`ai.ts` `swimFlees` → `batikKilit161`). Sayaç `Combatant.batikBos` reducer'da `turn_ended`'den türetilir (OMEGA-YZ-150 `yerAltiTur` kalıbı): batık ve eylemsiz biten tur +1, batıkken eylemli tur (ör. su altından nefes) sıfırlar, yüzeyde biten tur değiştirmez. ⚠ Yorum: "ulaşılabilir hedef yokken" ayrı bir koşul olarak eklenmedi; iki boş tur kuralı o durumu da kapsıyor.
+- *Çok altıgenli düşmana yaklaşma alanı (Gammanite 51).* Neden: erişilemez konum değil, yapay zekânın yanlış hesabı. Yaklaşma alanı (`ai/climbAi.ts` `foeField`, K73a `approachField`) düşmanın yalnız çapa altıgeninin komşularından başlıyordu; çok altıgen açıkken bunların hepsi düşmanın kendi gövdesi, alan boş kalıyor, 184 HP'lik Fighter 4 altıgen ötedeki 4 HP'lik ejderhaya hiç yürümüyordu (ejderhanın 19 altıgenlik gövdesi ise koridora gerçekten sığmıyor). 161'de tohumlar gövdenin (`body.ts` `bodyOf`) komşuları; çok altıgen kapalıyken gövde tek altıgen, sonuç aynı. GOVDE-YZ-157'nin "bitişiklik gövdeden" düzeltmesinin atlanmış yeri.
+
+**Doğrulama (tam ölçüm yok).**
+- 6 tohum, 160 → 161: Alphatiny F 24 tur sınırı → ejderha 8. tur; W 37 → ejderha 12. tur; W 45 → parti 10. tur; Alphanite F 96 → ejderha 28. tur; Alphanair F 42 → ejderha 22. tur; Gammanite F 51 → parti 13. tur. Altısı da tur sınırından çıktı.
+- Ablasyon: yaklaşma alanı düzeltmesi kapalıyken 5 Alfa tohumu yine biter, batık düzeltmesi kapalıyken beşi de tur sınırında kalır; Gammanite 51 yalnız yaklaşma alanı düzeltmesiyle biter.
+- Hızlı regresyon (Çöl, Kale, Mağara, Orman; 1 tohum, `src/sim/yzKilit161Regresyon.test.ts`): eski kod (birlesik `58671c88`) 160 = yeni kod 160 = yeni kod 161 (`1a0eb5a9b82e`, `051f5fe7e414`, `256c522cd5ef`, `54d545add574`); bu senaryolarda batık yüzücü ve çok altıgenli düşman yok.
+- Birim testleri `src/battle/yzKilit161.test.ts`; typecheck, ilgili testler (K73a/b/e, OMEGA-YZ-150, GOVDE-157/158, GEM-IMZA-DOGRULA, GUMUS-KILIT-160, determinizm, modül başlatma) ve build yeşil.
+- ⚠ Yaklaşma alanı değişikliği 3 ft (v2) haritalarda da geçerli (orada Medium yaratık da birden çok altıgen kaplar); 161 savaşlarında çok altıgenli düşmana yaklaşma kararları değişebilir, kazanma oranları ölçülmedi (denge ayarı yok, kullanıcı kararı).
+
 ## GUMUS-KILIT-160: yerine geçen kullanıma inmiş Multiattack'ta yaklaşma (2026-12-22; kural sürümü 159 → 160, SAVE_VERSION 43 aynı)
 
 - **Neden (teşhis, 2026-12-22):** Gümüş Kadim (k29-buzul-acik, 20. seviye) 159'da 30 tohumun 11 / 10'unda tur sınırına takılıyordu.
