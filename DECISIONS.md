@@ -2,15 +2,19 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
-## EFEKT-KESIM-2: 11 canavar efekti (2026-12-22; yalnız görünüm, kural ve kayıt sürümü değişmedi)
+## EFEKT-KESIM-2: canavar efektleri ve ejder nefesleri (2026-12-22; yalnız görünüm, kural ve kayıt sürümü değişmedi)
 
 - İki ham sayfadan (`assets-ham/efekt/efekt-canavar-1.jpg`, `-2.jpg`) 11 şerit kesildi; taramanın A ve B kalanı 0. Bağlamalar ve Mahşer durumu: `harita/belgeler/CANAVAR-EFEKT-TARAMA.md` §9.
 - **Opak gövde:** parlaklık alfası kaya, diş, parşömen, tüy ve metalin koyu yüzünü saydamlaştırıyordu. Kesim tablosunda yeni `nesne` alanı gövdeyi maskeler (içi opak ve ham renkte), çevresindeki parıltı parlaklık alfasında
   kalır; beş şerit normal karışım. `nabiz`: neredeyse aynı karelere hafif büyüme ve sönme (`aura-dehset`).
 - **Zincir:** altı kare tek uzun şeridin ardışık parçaları ve sonu başına oturuyor (ölçüldü), ayna gerekmedi. Kayıtta `ardisik`: ışında i. parça i. kareyi gösterir. Parça eni iki uca tam bölünür.
+- **Ek (üçüncü sayfa ve altı şerit):** `efekt-canavar-3.jpg`'den yalnız kozmik alev ve süpernova (1., 3., 4. satır iptal, kullanıcı kararı; Anka'nın alev alanları eski hâlinde); ejderin üç ışını ve üç nefesi, Anka'nın birer ışını ve nefesi.
+  Pembe zemin köşeden örneklenir (`anahtar`): siyah damar opak, renkten zeminin payı çıkarılır. Işınlar da ardışık; döngü `kapat` ile kapanır (son parçanın kuyruğu, sonu 1. parçaya uyan parçanınkine geçer).
+- **Işın akışı:** ardışık ışında kareler hat boyunca 1→6 sırayla dizilir ve şerit ağızdan uca kayar (bütün ardışık ışınlarda aynı). Geniş ışın nişan ekseninde gider; eskiden hattın uzak köşesine eğiliyordu.
+- **İki kipli nefes:** `efekt-baglama.json` `nefes` satırında { cizgi, koni }; seçim `area_used.label` + `shape`. Koni kipleri, Ten Seals Breath ve Star Flame Breath oyuna NEFES-IKI-KIP ile gelir; o güne dek doğrulama `bekleyen` yazar.
 - **Aura:** canavarın zararlı aurası `aura-dehset`. Hasar türünün kendi rengi varsa o kalır; kimliğiyle ayrılanlar `aura.kimlik` tablosunda. Oyuncunun ve büyülerin auraları aynı.
 - **Tek sayfa kesimi:** `npm run sprite-ice -- --efekt --yalniz <sayfa,…>` yalnız o sayfaları keser, öteki kayıtlara ve görsellere dokunmaz.
-- Boyut: 11 dosya 1,09 MiB (APK'ya aynen eklenir). `check:ses`: dokunulmadı; tam `npm test` çalıştırılmadı (hafif doğrulama).
+- Boyut: 21 dosya 2,60 MiB (APK'ya aynen eklenir). `check:ses`: dokunulmadı; tam `npm test` çalıştırılmadı (hafif doğrulama).
 
 ## EFEKT-KESIM-1d: canavar alanlarında da %65 opaklık sınırı (2026-12-22; yalnız görünüm, kural ve kayıt sürümü değişmedi)
 

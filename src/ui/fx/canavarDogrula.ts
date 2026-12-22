@@ -14,8 +14,9 @@ import type { BattleEvent, BattleState, Combatant, Command } from '../../battle/
 import { sheetFoeCombatant } from '../../app/sheetFoe';
 import { getMonster, katalogMonsters, monsters } from '../../data';
 import { seededRng } from '../../rules/dice';
+import { areaHexes } from '../../rules/area';
 import type { Offset } from '../../rules/hex';
-import { fxShots, groundFx } from './fxPlan';
+import { fxShots, groundFx, NEFES } from './fxPlan';
 import { M } from './monsterFx';
 
 type Any = any; // eslint-disable-line @typescript-eslint/no-explicit-any
@@ -65,7 +66,7 @@ const near: FieldOpts[] = [
   { prep: (s) => ({ ...s, combatants: { ...s.combatants, A: { ...s.combatants.A!, conditions: ['Restrained', 'Poisoned', 'Frightened'] } } }) as BattleState }, { tile: 'w' },
   { hero: { size: 'T' } as Partial<Combatant> }, { pos: { A: o(20, 10), B: o(21, 10), C: o(22, 10) } }, { single: true }, { single: true, pos: { A: o(20, 10), B: o(21, 10), C: o(22, 10) } },
 ];
-export interface Proof { key: string; ok: boolean; how: string }
+export interface Proof { key: string; ok: boolean; how: string; /** Bağlama hazır, eylem (ya da kipi) henüz oyunda yok; hata değil. */ bekliyor?: true }
 /** Beklenen efektlerin hepsi çizilene dek düzen ve tohum dener. */
 export function prove(key: string, id: string, what: string, want: string[], run: Run, fields: FieldOpts[] = near): Proof {
   let last = '';
@@ -111,7 +112,7 @@ export const phaseRun: Run = (s, seed) => commandEndHookEvents(s, hurt(s, (c) =>
 const turnRun: Run = (s, seed) => turnStartHookEvents(s, 'D', seededRng(seed), applyEvents as Any);
 const melee = { ...sword, attackBonus: 40, weaponId: 'longsword' } as Any;
 const bow = { ...sword, label: 'Longbow', ranged: true, range: [150, 600], attackBonus: 40, weaponId: 'longbow', damageType: 'piercing' } as Any;
-const heroHit = (option: Any = melee): Run => (s, seed) => cmd({ ...s, turnIndex: 1 }, { type: 'attack', actorId: 'A', targetId: 'D', option }, seed);
+export const heroHit = (option: Any = melee): Run => (s, seed) => cmd({ ...s, turnIndex: 1 }, { type: 'attack', actorId: 'A', targetId: 'D', option }, seed);
 const heroSpell: Run = (s, seed) => cmd({ ...s, turnIndex: 1 }, { type: 'cast_spell', actorId: 'A', spellName: 'Fire Bolt', slotLevel: 0, targetId: 'D' }, seed);
 const caster = { spellNames: ['Fire Bolt'], spellAttack: 5, spellSaveDc: 20, spellMod: 5 } as Any;
 const away = { A: o(19, 10) };
@@ -157,7 +158,7 @@ const SPECIAL: Special[] = [
   ['gunluk:Out-of-Time Storm', 'dragon-of-hexonia-a', 'Out-of-Time Storm', ['zaman-kadran'], heroHit()],
   ["eylem:Stone's Endurance", 'kagit:tarvok', "Stone's Endurance", ['koruma-kalkan'], heroHit()],
   ['eylem:Kaya Yankısı', 'kagit:tarvok', 'Kaya Yankısı', ['alan-ses'], heroHit()],
-  ['gunluk:Rebirth from Ashes — Supernova!', 'kozmik-anka', 'Supernova', ['sunburst'], heroHit(), [{ boss: { hp: 1 } }]],
+  ['gunluk:Rebirth from Ashes — Supernova!', 'kozmik-anka', 'Supernova', ['alan-supernova'], heroHit(), [{ boss: { hp: 1 } }]],
   ['gunluk:küllerinden doğuyor', 'kozmik-anka', 'Hatching (Ember Egg)', ['shatter'], (s, seed) => {
     const egg = Object.values(s.combatants).find((c) => c.name.startsWith('Ember Egg'));
     return egg ? turnStartHookEvents(s, egg.id, seededRng(seed), applyEvents as Any) : null;
@@ -204,12 +205,30 @@ const SPECIAL: Special[] = [
   ['zemin:yeni:curut', 'hullworm', 'Deck Breaker', ['zemin:zemin-deprem-yarigi'], (s, seed) => cmd(s, { type: 'move', actorId: 'D', to: o(11, 10) }, seed), [{ tile: 'p' }]],
 ];
 
+/** EFEKT-KESIM-2: şekle göre bağlı nefesler (`nefes` tablosundaki { cizgi, koni } satırları). */
+const SEKIL = { cizgi: 'line', koni: 'cone' } as const;
+export const breathRows = NEFES.satirlar.flatMap((r) => r.kimlikler.flatMap((id) => Object.entries(r.eylemler).flatMap(([ad, x]) => (typeof x === 'string' ? []
+  : (Object.keys(SEKIL) as Array<keyof typeof SEKIL>).flatMap((sekil) => (x[sekil] ? [{ id, ad, sekil, sprite: x[sekil]!, key: `nefes:${id}:${ad}:${sekil}` }] : []))))));
+/** Elle kurulan `area_used` (yalnız çizim): eylemi ya da kipi henüz oyunda olmayan nefes. */
+export const breathEvent = (s: BattleState, ad: string, sekil: keyof typeof SEKIL, sizeFt: number, widthFt?: number): BattleEvent[] => {
+  const from = s.combatants.D!.pos!; const aim = s.combatants.A!.pos!; const shape = SEKIL[sekil];
+  const hexes = areaHexes({ shape, sizeFt, origin: 'self', widthFt }, from, aim, { cols: s.map!.tiles[0]!.length, rows: s.map!.tiles.length }, s);
+  return [{ type: 'area_used', actorId: 'D', label: ad, shape, sizeFt, widthFt, aim, hexes, targetIds: ['A'], damageType: 'force', dc: 20 } as unknown as BattleEvent];
+};
+function proveBreath({ id, ad, sekil, sprite, key }: (typeof breathRows)[number]): Proof {
+  const s = monsterField(id);
+  if (s.combatants.D!.attacks?.some((a) => a.name === ad && a.area?.shape === SEKIL[sekil])) return prove(key, id, ad, [sprite], attackRun(ad));
+  const got = drawn(s, breathEvent(s, ad, sekil, 60));
+  return { key, ok: got.includes(sprite), bekliyor: true, how: `${id} / ${ad} (${sekil}): eylem bekliyor; elle kurulan olayda ${got.join('+')}` };
+}
+
 /** Bütün bağlamalar; `filter` verilirse yalnız o anahtarlar. */
 export function verifyMonsterFx(filter?: (key: string) => boolean): Proof[] {
   const out = new Map<string, Proof>();
   const add = (p: Proof) => { const q = out.get(p.key); if (!q || (!q.ok && p.ok)) out.set(p.key, p); };
   const want = (key: string) => (!filter || filter(key)) && !out.get(key)?.ok;
   for (const [key, id, what, w, run, fields] of SPECIAL) if (want(key)) add(prove(key, id, what, w, run, fields));
+  for (const r of breathRows) if (want(r.key)) add(proveBreath(r));
   const ids = [...katalogMonsters.map((m) => m.id), ...Object.keys(kagit).map((k) => `kagit:${k}`), ...monsters.map((m) => m.id)];
   const katalog = new Set(katalogMonsters.map((m) => m.id));
   const spriteOf = (r: { yol: string; sprite?: string }) => (r.yol === 'bag' ? ['isin-zincir'] : r.yol === 'cekim' ? ['bag', 'emme-akis'] : [r.sprite!]);

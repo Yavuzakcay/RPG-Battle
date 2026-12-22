@@ -250,7 +250,7 @@ Taramadaki 40 öneriden 11'i kaldı. Hepsi 6 kare, siyah zemin.
 
 ## 9. EFEKT-KESIM-2 sonrası (2026-12-22)
 
-§8'in 11 görseli iki ham sayfadan kesildi ve bağlandı. Kural değişmedi. Görüntü: `EFEKT-KESIM-2/kontak.jpg`.
+§8'in 11 görseli iki ham sayfadan kesildi ve bağlandı; ek olarak Anka'nın iki efekti ve sekiz nefes şeridi (altı ejder, iki Anka). Kural değişmedi. Görüntü: `EFEKT-KESIM-2/kontak.jpg`.
 
 | | §8'de kalan | Kapanan | Kalan |
 |---|---|---|---|
@@ -270,8 +270,15 @@ Refakatçi ve hayvan satırları (Harpy, Chain Devil, Erinyes) ile Pit Fiend tab
 | `aura-dehset` | canavarın zararlı aurası; hasar türünün kendi rengi varsa (ateş, soğuk, nekrotik) o kalır |
 | `aura-nota` | Çan Sarsıntısı, Song of Oblivion, Harpy'nin Luring Song'u |
 | `mermi-silah` | yedi melek silahının fırlatması, silah başına ton |
+| `isin-kozmik-alev` | Cosmic Phoenix Celestial Glide (yerdeki alev alanları eski hâlinde) |
+| `alan-supernova` | Ember Wing Flap ve Anka'nın 0 can patlaması |
+| `ejder-isin-hexonia`, `ejder-nefes-hexonia` | Dragon of Hexonia (a, b) Judgment Breath: çizgi / koni |
+| `ejder-isin-tutsak`, `ejder-nefes-tutsak` | Captive Dragon Continent Roar Breath: çizgi / koni |
+| `ejder-isin-muhur`, `ejder-nefes-muhur` | Dragon of Hexonia (a, b) Ten Seals Breath: çizgi / koni |
+| `anka-isin`, `anka-nefes` | Cosmic Phoenix (iki kaydı) Star Flame Breath: çizgi / koni |
 | `aura-uyku`, `goz-tavus` | tabloda hazır (`canavar-efekt.json` `hazir`); Atalet ve Yalın'ın özellikleri henüz oyunda yok |
 
 - **Mahşer:** imza silahları oyunda (`data/imza-silahlari.json`), bu yüzden fırlatmalar ve Kasap Çengeli şimdiden bağlı; bossun kaydı gelince kendiliğinden görünür. Hodbin ve Yavuz'un kayıtları `birlesik`'te henüz yok (PR #205): Yavuz'un yatağanı `mermi-silah`, Hodbin'in Pit Fiend tabanı `aura-dehset` alacak. İkisi de aynı tabanlı kâğıt bossla motorda denendi. Fettan'ın Siren Ezgisi de `hazir` tablosunda (`aura-nota`).
 - **Kırmızı halkada bilerek kalanlar:** Lightaur'un Kör Güneş'i ve Cosmic Phoenix'in ışık halesi (dehşet değil, kör eden ışık).
-- **Doğrulama:** `data/canavar-efekt-dogrulama.json` 162/162. Ayrıca CSV'de bekleyen, oyunda olan 77 satırın 72'si kendi yaratığıyla tek tek oynatıldı; kalan 5'i (Edict, üç eşya eylemi, Pit Fiend tabanı) kendi sahnesiyle doğrulandı.
+- **Eylem bekleyenler:** koni kipleri, Ten Seals Breath ve Star Flame Breath NEFES-IKI-KIP (kural sürümü 171) ile geliyor. Bağlama eylem adı ve alan şekline göre (`efekt-baglama.json` `nefes`, { cizgi, koni }) hazır; doğrulama 11 satırı `bekleyen` yazar, hata saymaz. Kontak görüntüsünde bu altısı (dört koni, On Mühür ve Anka ışını) elle kurulmuş olayla çizildi.
+- **Doğrulama:** `data/canavar-efekt-dogrulama.json` 168 bağlama motorda, 11 bekleyen, 0 başarısız. Ayrıca CSV'de bekleyen, oyunda olan 77 satırın 72'si kendi yaratığıyla tek tek oynatıldı; kalan 5'i (Edict, üç eşya eylemi, Pit Fiend tabanı) kendi sahnesiyle doğrulandı.

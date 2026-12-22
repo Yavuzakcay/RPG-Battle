@@ -52,6 +52,7 @@
     "eylem:Deadly Leap": "bulette / Deadly Leap: alan-toprak",
     "eylem:Dream Call": "titan-of-nightmare / Dream Call: rozet-uyku",
     "eylem:Eldritch Storm Bolt": "titan-of-nightmare / Eldritch Storm Bolt: gokten-yildirim",
+    "eylem:Ember Wing Flap": "kozmik-anka / Ember Wing Flap: alan-supernova",
     "eylem:Entangling Rope": "erinyes / Entangling Rope: isin-zincir",
     "eylem:Ethereal Stride": "nightmare / Ethereal Stride: isinlan-sis",
     "eylem:False Shadow": "mirage / False Shadow: donusum-flas",
@@ -124,7 +125,7 @@
     "gunluk:Lightless — ": "zulmet / Lightless: zemin-kara-halka",
     "gunluk:Old Friend — ": "yar-i-kadim / Old Friend (maske düşer): donusum-flas",
     "gunluk:Out-of-Time Storm": "dragon-of-hexonia-a / Out-of-Time Storm: zaman-kadran",
-    "gunluk:Rebirth from Ashes — Supernova!": "kozmik-anka / Supernova: sunburst",
+    "gunluk:Rebirth from Ashes — Supernova!": "kozmik-anka / Supernova: alan-supernova",
     "gunluk:Spell-Reflecting Crystal Shell": "dragon-of-hexonia-a / Spell-Reflecting Crystal Shell: shatter",
     "gunluk:küllerinden doğuyor": "kozmik-anka / Hatching (Ember Egg): shatter",
     "gunluk:mobilyalar saldırıyor": "han-i-yagma / Living Inn: carpma-enkaz",
@@ -146,6 +147,11 @@
     "mermi:radiant": "priest-acolyte / Radiant Flame: isin-isik",
     "mermi:slashing": "werebear / Handaxe (menzilli): mermi-ok",
     "mermi:thunder": "cloud-giant / Thundercloud: isin-isik",
+    "nefes:dragon-of-hexonia-a:Judgment Breath:cizgi": "dragon-of-hexonia-a / Judgment Breath: ejder-isin-hexonia",
+    "nefes:dragon-of-hexonia-b:Judgment Breath:cizgi": "dragon-of-hexonia-b / Judgment Breath: ejder-isin-hexonia",
+    "nefes:kozmik-anka-savas:Celestial Glide:cizgi": "kozmik-anka-savas / Celestial Glide: isin-kozmik-alev",
+    "nefes:kozmik-anka:Celestial Glide:cizgi": "kozmik-anka / Celestial Glide: isin-kozmik-alev",
+    "nefes:tutsak-dragon:Continent Roar Breath:cizgi": "tutsak-dragon / Continent Roar Breath: ejder-isin-tutsak",
     "ortu": "deltlet / Storm Veil (ıskalayan menzilli saldırı): kalkan-kure",
     "pusu:Under the Ice": "ice-lurker / Under the Ice (buz altından pusu): alan-su",
     "yansima": "sigmlet / Prism Ward: shatter",
@@ -163,6 +169,19 @@
     "zemin:srd19:stench": "ghast / Stench (bağlı alan): zemin-spor",
     "zemin:yeni:curut": "hullworm / Deck Breaker: zemin:zemin-deprem-yarigi",
     "zihin": "kagit:mora / Zihin Bükücü (zihin atlama): emme-akis + donusum-flas"
+  },
+  "bekleyen": {
+    "nefes:dragon-of-hexonia-a:Judgment Breath:koni": "dragon-of-hexonia-a / Judgment Breath (koni): eylem bekliyor; elle kurulan olayda ejder-nefes-hexonia",
+    "nefes:dragon-of-hexonia-a:Ten Seals Breath:cizgi": "dragon-of-hexonia-a / Ten Seals Breath (cizgi): eylem bekliyor; elle kurulan olayda ejder-isin-muhur",
+    "nefes:dragon-of-hexonia-a:Ten Seals Breath:koni": "dragon-of-hexonia-a / Ten Seals Breath (koni): eylem bekliyor; elle kurulan olayda ejder-nefes-muhur",
+    "nefes:dragon-of-hexonia-b:Judgment Breath:koni": "dragon-of-hexonia-b / Judgment Breath (koni): eylem bekliyor; elle kurulan olayda ejder-nefes-hexonia",
+    "nefes:dragon-of-hexonia-b:Ten Seals Breath:cizgi": "dragon-of-hexonia-b / Ten Seals Breath (cizgi): eylem bekliyor; elle kurulan olayda ejder-isin-muhur",
+    "nefes:dragon-of-hexonia-b:Ten Seals Breath:koni": "dragon-of-hexonia-b / Ten Seals Breath (koni): eylem bekliyor; elle kurulan olayda ejder-nefes-muhur",
+    "nefes:tutsak-dragon:Continent Roar Breath:koni": "tutsak-dragon / Continent Roar Breath (koni): eylem bekliyor; elle kurulan olayda ejder-nefes-tutsak",
+    "nefes:kozmik-anka:Star Flame Breath:cizgi": "kozmik-anka / Star Flame Breath (cizgi): eylem bekliyor; elle kurulan olayda anka-isin",
+    "nefes:kozmik-anka:Star Flame Breath:koni": "kozmik-anka / Star Flame Breath (koni): eylem bekliyor; elle kurulan olayda anka-nefes",
+    "nefes:kozmik-anka-savas:Star Flame Breath:cizgi": "kozmik-anka-savas / Star Flame Breath (cizgi): eylem bekliyor; elle kurulan olayda anka-isin",
+    "nefes:kozmik-anka-savas:Star Flame Breath:koni": "kozmik-anka-savas / Star Flame Breath (koni): eylem bekliyor; elle kurulan olayda anka-nefes"
   },
   "basarisiz": []
 }

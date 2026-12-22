@@ -130,6 +130,55 @@ export function crackPixel(r, g, b, p) {
  * `keep` (Control Water girdabı, `renkKoru` listesi): renk ham kalır (alfaya bölünmez), alfa parlaklıktan × kazanç. Normal karışımlı
  * zemin dokusunda koyu gölgeler açık zeminde de okunur (alfaya bölünen renk yalnız siyah üstündeki `screen` görünümünü korur).
  */
+/** Hücre kenarı yumuşatma çarpanı: `edge` sayı (dört kenar, px) ya da GORSEL-KUCUK-ISLER `yumusatKenar` (yalnız verilen kenarlar: ust/alt/sol/sag). */
+function edgeFade(x, y, cw, ch, edge) {
+  const s = (d, e) => { if (!(e > 0) || d >= e) return 1; const u = d / e; return u * u * (3 - 2 * u); };
+  if (typeof edge === 'number') return s(Math.min(x + 1, y + 1, cw - x, ch - y), edge);
+  return edge ? s(y + 1, edge.ust) * s(ch - y, edge.alt) * s(x + 1, edge.sol) * s(cw - x, edge.sag) : 1;
+}
+
+/** EFEKT-KESIM-2: renkli zemin (pembe sayfa) köşelerden örneklenir: dört köşenin 8×8 karesinde kanal ortancası. */
+export function cornerColor({ data, w, h }) {
+  const v = [[], [], []];
+  for (const [X, Y] of [[0, 0], [w - 8, 0], [0, h - 8], [w - 8, h - 8]]) for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) for (let q = 0; q < 3; q++) v[q].push(data[((Y + y) * w + X + x) * 3 + q]);
+  return v.map((c) => c.sort((a, b) => a - b)[c.length >> 1]);
+}
+/**
+ * EFEKT-KESIM-2: renkli zeminden ayırma (`anahtar` { alt, kazanc }). Alfa, pikselin zeminden türeyebileceği en küçük örtme payı (siyah damar ve
+ * parlak camgöbeği 1; zemin 0); `alt` altı sıfır (jpeg benzeri gürültü), `kazanc` gövdeyi opaklaştırır. Renkten zeminin payı çıkarılır (pembe hale kalmaz);
+ * `kirmizi: false`: çizimde kırmızı yok, yarı saydam damarda kalan bordo ton da silinir (kırmızı en çok yeşil kadar).
+ */
+export function keyPixel(rgb, bg, { alt = 0.08, kazanc = 1, kirmizi = true } = {}) {
+  const a0 = Math.max(...rgb.map((c, q) => (c < bg[q] ? (bg[q] - c) / bg[q] : (c - bg[q]) / Math.max(1, 255 - bg[q]) * (255 - bg[q] < 24 ? 0 : 1))));
+  const a = Math.min(1, Math.max(0, (a0 - alt) / (1 - alt)) * kazanc);
+  if (a <= 0) return [0, 0, 0, 0];
+  const k = Math.max(a, a0);
+  const [r, g, b] = rgb.map((c, q) => Math.round(Math.min(255, Math.max(0, (c - (1 - k) * bg[q]) / k))));
+  return [kirmizi ? r : Math.min(r, g), g, b, a];
+}
+function keyCell(img, x0, y0, x1, y1, bg, p, edge) {
+  const cw = x1 - x0; const ch = y1 - y0; const buf = Buffer.alloc(cw * ch * 4); let peak = 0;
+  for (let y = 0; y < ch; y++) for (let x = 0; x < cw; x++) {
+    const s = ((y0 + y) * img.w + x0 + x) * 3; const [r, g, b, a0] = keyPixel([img.data[s], img.data[s + 1], img.data[s + 2]], bg, p);
+    const a = a0 * edgeFade(x, y, cw, ch, edge); if (a > peak) peak = a;
+    buf.set([r, g, b, Math.round(a * 255)], (y * cw + x) * 4);
+  }
+  return { buf, w: cw, h: ch, peak };
+}
+/**
+ * EFEKT-KESIM-2: `kapat[ad]` [px, k]: ardışık şeridin son parçasının son `px` sütunu k. (1 tabanlı) parçanın kuyruğuna yumuşak geçer. k. parça ham
+ * sayfada 1. parçaya uyuyorsa döngü (6 → 1) dikişsiz olur.
+ */
+function closeLoop(cells, [px, k]) {
+  const c = cells[cells.length - 1]; const d = cells[k - 1];
+  for (let y = 0; y < c.h; y++) for (let i = 1; i <= px; i++) {
+    const p = (y * c.w + c.w - i) * 4; const q = (y * d.w + d.w - i) * 4; const u = 1 - (i - 1) / px; const t = u * u * (3 - 2 * u);
+    const a = c.buf[p + 3] * (1 - t); const b = d.buf[q + 3] * t; if (a + b <= 0) continue;
+    for (let j = 0; j < 3; j++) c.buf[p + j] = Math.round((c.buf[p + j] * a + d.buf[q + j] * b) / (a + b));
+    c.buf[p + 3] = Math.round(a + b);
+  }
+}
+
 function cellRgba(img, x0, y0, x1, y1, black = BLACK, opaque = false, gain = 1, edge = 0, crack = null, keep = false) {
   const cw = x1 - x0; const ch = y1 - y0;
   const out = Buffer.alloc(cw * ch * 4);
@@ -143,17 +192,7 @@ function cellRgba(img, x0, y0, x1, y1, black = BLACK, opaque = false, gain = 1, 
     const a0 = lumAlpha(r, g, b, black);
     // Kuyruk E4c: `kazanc` (loş kareye parlaklık: alfa kazançla çarpılır, renk özgün alfaya bölünür → toplamalı karışımda r·kazanç) ve
     // `yumusat` (hücre kenarından `edge` px içeride alfa 0'dan 1'e smoothstep: kenara değen ışın/sütun dikişsiz biter).
-    let a = Math.min(1, a0 * gain);
-    if (typeof edge === 'number' && edge > 0) {
-      const dEdge = Math.min(x + 1, y + 1, cw - x, ch - y);
-      if (dEdge < edge) { const u = dEdge / edge; a *= u * u * (3 - 2 * u); }
-    } else if (edge && typeof edge === 'object') {
-      // GORSEL-KUCUK-ISLER: `yumusatKenar` (yalnız verilen kenarlar, ad başına px: ust/alt/sol/sag; ışın hücrenin üst kenarından başlıyor).
-      for (const [k, d] of [['ust', y + 1], ['alt', ch - y], ['sol', x + 1], ['sag', cw - x]]) {
-        const e = edge[k];
-        if (e > 0 && d < e) { const u = d / e; a *= u * u * (3 - 2 * u); }
-      }
-    }
+    const a = Math.min(1, a0 * gain) * edgeFade(x, y, cw, ch, edge);
     if (a > peak) peak = a;
     out[d] = keep ? r : a0 > 0 ? Math.min(255, Math.round(r / a0)) : 0;
     out[d + 1] = keep ? g : a0 > 0 ? Math.min(255, Math.round(g / a0)) : 0;
@@ -318,6 +357,7 @@ export function fanFrame(strip, fw, fh, S, { aci, bas, son, us }) {
 export async function sliceSheet(file, spec, emptyThr = 0.04) {
   const img = await rawOf(file);
   const g = grid(img, spec);
+  const bg = spec.anahtar ? cornerColor(img) : null;
   const report = { file: path.basename(file), size: `${img.w}×${img.h}`, rows: g.length, cols: g.map((r) => r.cols.length) };
   if (g.length !== spec.satir || g.some((r, i) => r.cols.length !== (spec.sutunlar?.[i] ?? spec.sutun))) {
     throw new Error(`${report.file}: ızgara ${g.length} satır × [${report.cols.join(',')}] sütun; beklenen ${spec.satir}×${spec.sutunlar ? `[${spec.sutunlar.join(',')}]` : spec.sutun}`);
@@ -357,7 +397,8 @@ export async function sliceSheet(file, spec, emptyThr = 0.04) {
       }
       // GORSEL-KUCUK-ISLER: `siyahHucre` (ad → 1 tabanlı hücre → siyah eşiği; zemini tam siyah olmayan, kutu izi kalan kare).
       const black = spec.siyahHucre?.[ad]?.[String(ci)] ?? spec.siyahlar?.[ad] ?? spec.siyah ?? BLACK;
-      const cell = cellRgba(img, x0, y0, x1, y1, black, !!spec.opak?.includes(ad) && !spec.catlak?.[ad], spec.kazanc?.[ad]?.[String(ci)] ?? spec.kazanc?.[ad]?.['*'] ?? 1, spec.yumusatKenar?.[ad] ?? spec.yumusat?.[ad] ?? spec.yumusatKenar?.['*'] ?? spec.yumusat?.['*'] ?? 0, spec.catlak?.[ad] ?? null, !!spec.renkKoru?.includes(ad));
+      const edge = spec.yumusatKenar?.[ad] ?? spec.yumusat?.[ad] ?? spec.yumusatKenar?.['*'] ?? spec.yumusat?.['*'] ?? 0;
+      const cell = spec.anahtar?.[ad] ? keyCell(img, x0, y0, x1, y1, bg, spec.anahtar[ad], edge) : cellRgba(img, x0, y0, x1, y1, black, !!spec.opak?.includes(ad) && !spec.catlak?.[ad], spec.kazanc?.[ad]?.[String(ci)] ?? spec.kazanc?.[ad]?.['*'] ?? 1, edge, spec.catlak?.[ad] ?? null, !!spec.renkKoru?.includes(ad));
       if (spec.gama?.[ad]) gamma(cell, spec.gama[ad]);
       if (spec.renk?.[ad]) recolor(cell, spec.renk[ad]);
       // EFEKT-KESIM-2: `nesne[ad]` { '*': ortak ayar, '<1 tabanlı hücre>': fark ya da null (o karede nesne yok) }.
@@ -365,6 +406,7 @@ export async function sliceSheet(file, spec, emptyThr = 0.04) {
       if (N && N[String(ci)] !== null) solid(img, x0, y0, cell, { ...N['*'], ...N[String(ci)] });
       return spec.kama ? wedge(cell, spec.kama) : cell;
     }));
+    if (spec.kapat?.[ad]) closeLoop(cells, spec.kapat[ad]);
     // Sondaki boş kareler (ızgarada var, içerik yok) atılır.
     let count = cells.length;
     while (count > 1 && cells[count - 1].peak < emptyThr) count--;

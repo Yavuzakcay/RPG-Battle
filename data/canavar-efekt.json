@@ -60,6 +60,7 @@
 
     "Wing Sweep": { "yol": "alan", "sprite": "alan-ruzgar" },
     "Wing Storm": { "yol": "alan", "sprite": "alan-ruzgar" },
+    "Ember Wing Flap": { "yol": "alan", "sprite": "alan-supernova" },
     "Wing Buffet": { "yol": "alan", "sprite": "alan-ruzgar" },
     "Tidal Surge": { "yol": "alan", "sprite": "alan-su" },
     "Reflection Sweep": { "yol": "alan", "sprite": "alan-psisik" },
@@ -169,7 +170,7 @@
       { "ara": "Spell-Reflecting Crystal Shell", "sprite": "shatter", "olcek": 2.2 },
       { "ara": "Adhesive Hide", "sprite": "ag", "olcek": 2 },
       { "ara": "Out-of-Time Storm", "sprite": "zaman-kadran", "olcek": 2.6 },
-      { "ara": "Rebirth from Ashes — Supernova!", "sprite": "sunburst", "ton": "#ffb060", "olcek": 7 },
+      { "ara": "Rebirth from Ashes — Supernova!", "sprite": "alan-supernova", "olcek": 16 },
       { "ara": "küllerinden doğuyor", "sprite": "shatter", "ton": "#ffb060", "olcek": 2.2 },
       { "ara": "Lightless — ", "sprite": "zemin-kara-halka", "olcek": 3 },
       { "ara": "mobilyalar saldırıyor", "sprite": "carpma-enkaz", "olcek": 5 },

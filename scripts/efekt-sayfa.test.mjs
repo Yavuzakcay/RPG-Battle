@@ -2,7 +2,7 @@
 import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 import { pulse } from './efekt-canlandir.mjs';
-import { cuts, e2Text, effectRecord, fanFrame, gutterRuns, keepsFile, lumAlpha, objectMask } from './efekt-sayfa.mjs';
+import { cornerColor, cuts, e2Text, effectRecord, fanFrame, gutterRuns, keepsFile, keyPixel, lumAlpha, objectMask } from './efekt-sayfa.mjs';
 
 describe('efekt sayfası kesimi', () => {
   it('parlaklık alfası: (max − 12) / 243, 0..1', () => {
@@ -74,6 +74,22 @@ describe('EFEKT-KESIM-1b: ışın şeridinden yelpaze konisi', () => {
     const sum = (x) => runs(x).reduce((a, b) => a + b, 0);
     expect(sum(Math.round(S * 0.12))).toBeLessThan(S * 0.1);
     expect(sum(Math.round(S * 0.7))).toBeGreaterThan(sum(Math.round(S * 0.12)) * 3);
+  });
+});
+
+describe('EFEKT-KESIM-2: renkli zemin anahtarı', () => {
+  const bg = [255, 100, 172];
+  it('zemin köşelerden; zemin saydam, siyah damar ve parlak camgöbeği opak, yarı saydamda pembe kalmaz', () => {
+    const w = 20; const data = Buffer.alloc(w * w * 3); for (let i = 0; i < w * w; i++) data.set(i === 210 ? [0, 0, 0] : bg, i * 3);
+    expect(cornerColor({ data, w, h: w })).toEqual(bg);
+    expect(keyPixel(bg, bg)[3]).toBe(0);
+    expect(keyPixel([252, 103, 170], bg)[3]).toBe(0);
+    expect(keyPixel([0, 0, 0], bg)).toEqual([0, 0, 0, 1]);
+    expect(keyPixel([90, 230, 255], bg)[3]).toBe(1);
+    const [r, g, b, a] = keyPixel([128, 50, 86], bg, { alt: 0.08, kazanc: 1.35, kirmizi: false });
+    expect(a).toBeGreaterThan(0.5);
+    expect(Math.max(r, g, b)).toBeLessThan(80);
+    expect(r).toBeLessThanOrEqual(g);
   });
 });
 

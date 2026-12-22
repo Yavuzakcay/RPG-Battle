@@ -14,7 +14,7 @@ import { loadClassData, loadMonsters } from '../data';
 import { ensureLang } from '../i18n';
 import type { Offset } from '../rules/hex';
 import { AvatarCircle } from '../ui/Avatar';
-import { abilityRun, attackRun, legendRun, monsterField, phaseRun, type FieldOpts } from '../ui/fx/canavarDogrula';
+import { abilityRun, attackRun, breathEvent, heroHit, legendRun, monsterField, phaseRun, type FieldOpts } from '../ui/fx/canavarDogrula';
 import { FxGround, FxShots, Strip } from '../ui/fx/FxLayer';
 import { FX } from '../ui/fx/fxPlan';
 import { HEX_W, hexCenter, hexPoints } from '../ui/mapView';
@@ -24,6 +24,9 @@ import { bossFigure, tokenScaleAt } from '../ui/tokenSize';
 const o = (col: number, row: number): Offset => ({ col, row });
 const uzak: FieldOpts = { pos: { A: o(20, 9), B: o(20, 11), C: o(19, 12) }, single: true };
 const yakin: FieldOpts = { pos: { A: o(17, 10), B: o(19, 11), C: o(18, 12) }, single: true };
+/** Yaratığın kendi haleleri çizilmez (Anka'nın ateş halesi önizlenen efekti örter). */
+const sade = (s: BattleState): BattleState => ({ ...s, map: { ...s.map!, zones: [] }, combatants: { ...s.combatants, D: { ...s.combatants.D!, effects: [] } } });
+const genis: FieldOpts = { pos: { D: o(4, 10), A: o(12, 10), B: o(16, 9), C: o(20, 11) }, single: true };
 type Run = ReturnType<typeof attackRun>;
 const yok: Run = () => [];
 const SAHNE: Array<[id: string, baslik: string, not: string, run: Run, f: FieldOpts, genislik?: number, temsili?: { sprite: string; en: number }]> = [
@@ -42,7 +45,7 @@ const SAHNE: Array<[id: string, baslik: string, not: string, run: Run, f: FieldO
 ];
 const faz2 = (s: BattleState) => applyEvents(s, phaseRun(s, 3) ?? []);
 const kucuk = (s: BattleState) => ({ ...s, combatants: { ...s.combatants, A: { ...s.combatants.A!, size: 'T', grapple: { by: 'D', escapeDc: 30, restrained: true }, conditions: ['Grappled', 'Restrained'] } } }) as BattleState;
-/** `?kume=kesim2`: EFEKT-KESIM-2'nin 11 efekti. Oyunda kaydı olmayan ikisi temsilî (sprite doğrudan jetonun yerinde). */
+/** `?kume=kesim2`: EFEKT-KESIM-2'nin efektleri. Oyunda kaydı olmayan ikisi temsilî (sprite doğrudan jetonun yerinde). */
 const KESIM2: typeof SAHNE = [
   ['cimbombom', 'faz-patlama · Cimbombom', 'faz geçişi: Taş Uyanışı', phaseRun, yakin, 10],
   ['mire-catfish', 'yutma-agiz · Mire Catfish', 'Swallow', attackRun('Bite'), { ...yakin, prep: kucuk }, 6.5],
@@ -55,6 +58,17 @@ const KESIM2: typeof SAHNE = [
   ['gongar', 'aura-nota · Gongar', 'Çan Sarsıntısı (Faz 2)', yok, { ...yakin, prep: faz2 }, 13],
   ['taban:solar:vanguard-yatagan', 'mermi-silah · Serdengeçti Yatağanı', 'fırlatma (Solar tabanlı kâğıt boss)', (s, t) => { const w = s.combatants.D!.weaponOptions.find((x) => x.label.includes('(menzilli)')); const i = (s.combatants.D!.attacks ?? []).findIndex((a) => a.name.includes('Yatağanı (menzilli)'));
     const r = execute(s, (i >= 0 ? { type: 'monster_attack', actorId: 'D', attackIndex: i, targetId: 'A' } : { type: 'attack', actorId: 'D', targetId: 'A', option: w }) as never, { playerId: 'gm', isGm: true }, seededRng(t)); return r.ok ? r.events : null; }, uzak, 9],
+  ['kozmik-anka', 'isin-kozmik-alev · Cosmic Phoenix', 'Celestial Glide', attackRun('Celestial Glide'), { ...genis, prep: sade }, 24],
+  ['kozmik-anka', 'alan-supernova · Cosmic Phoenix', 'Ember Wing Flap', legendRun('Ember Wing Flap'), { ...yakin, prep: sade }, 16],
+  ['kozmik-anka', 'alan-supernova · Cosmic Phoenix', '0 can: Rebirth from Ashes', heroHit(), { ...yakin, pos: { ...yakin.pos, A: o(16, 10) }, boss: { hp: 1 }, prep: sade }, 16],
+  ['dragon-of-hexonia-a', 'ejder-isin-hexonia · Dragon of Hexonia', 'Judgment Breath (çizgi)', attackRun('Judgment Breath'), genis, 24],
+  ['tutsak-dragon', 'ejder-isin-tutsak · Captive Dragon', 'Continent Roar Breath (çizgi)', attackRun('Continent Roar Breath'), genis, 24],
+  ['dragon-of-hexonia-a', 'ejder-isin-muhur · Dragon of Hexonia', 'önizleme: Ten Seals Breath henüz oyunda yok', (s) => breathEvent(s, 'Ten Seals Breath', 'cizgi', 300, 30), genis, 24],
+  ['dragon-of-hexonia-a', 'ejder-nefes-hexonia · Dragon of Hexonia', 'önizleme: Judgment Breath koni kipi', (s) => breathEvent(s, 'Judgment Breath', 'koni', 90), genis, 24],
+  ['tutsak-dragon', 'ejder-nefes-tutsak · Captive Dragon', 'önizleme: Continent Roar Breath koni kipi', (s) => breathEvent(s, 'Continent Roar Breath', 'koni', 90), genis, 24],
+  ['dragon-of-hexonia-a', 'ejder-nefes-muhur · Dragon of Hexonia', 'önizleme: Ten Seals Breath koni kipi', (s) => breathEvent(s, 'Ten Seals Breath', 'koni', 90), genis, 24],
+  ['kozmik-anka', 'anka-isin · Cosmic Phoenix', 'önizleme: Star Flame Breath henüz oyunda yok', (s) => breathEvent(s, 'Star Flame Breath', 'cizgi', 120, 20), { ...genis, prep: sade }, 24],
+  ['kozmik-anka', 'anka-nefes · Cosmic Phoenix', 'önizleme: Star Flame Breath koni kipi', (s) => breathEvent(s, 'Star Flame Breath', 'koni', 90), { ...genis, prep: sade }, 24],
   ['taban:solar:vanguard-yatagan', 'aura-uyku · Ağır Uyku Havası', 'temsilî: Atalet henüz oyunda yok', yok, yakin, 11, { sprite: 'aura-uyku', en: 9 }],
   ['taban:solar:vanguard-yatagan', 'goz-tavus · Bin Göz', 'temsilî: Yalın henüz oyunda yok', yok, yakin, 7.5, { sprite: 'goz-tavus', en: 3 }],
 ];
@@ -81,7 +95,7 @@ function Kare({ s: [id, baslik, not, run, f, genislik = 6.9, temsili] }: { s: (t
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const merkez = genislik > 12 ? hexCenter(o(15, 10)) : { x: hexCenter(o(17, 10)).x + HEX_W * 0.15, y: hexCenter(o(17, 10)).y };
   const w = HEX_W * genislik; const h = (w * H) / W;
-  const jeton = Object.values(state.combatants).filter((c) => c.pos && c.id !== 'E' && !c.poolId?.includes('yok') && Math.abs(c.pos.col - CX) < 8);
+  const jeton = Object.values(state.combatants).filter((c) => c.pos && c.id !== 'E' && !c.poolId?.includes('yok') && (genislik > 20 || Math.abs(c.pos.col - CX) < 8));
   return (
     <figure style={{ margin: 0, background: '#15181e', borderRadius: 6, overflow: 'hidden', width: W }}>
       <svg width={W} height={H} viewBox={`${merkez.x - w / 2} ${merkez.y - h / 2} ${w} ${h}`} style={{ display: 'block', background: '#3a4038', isolation: 'isolate' }}>

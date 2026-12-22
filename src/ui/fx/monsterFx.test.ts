@@ -10,10 +10,11 @@ import { planParticipants, createMapBattle } from '../../app/setup';
 import { execute, startBattle } from '../../battle';
 import { mk, P1, sword } from '../../battle/fixtures';
 import { seededRng } from '../../rules/dice';
+import type { BattleEvent } from '../../battle/types';
 import type { CharacterSheet } from '../../rules/stats';
 import { partyAt } from '../../sim/balance';
 import { dispatch, GM_CONTEXT } from '../session';
-import { abilityRun, attackRun, drawn, legendRun, monsterField, phaseRun, verifyMonsterFx } from './canavarDogrula';
+import { abilityRun, attackRun, breathEvent, breathRows, drawn, legendRun, monsterField, phaseRun, verifyMonsterFx } from './canavarDogrula';
 import { FX, fxShots, groundFx } from './fxPlan';
 import { auraNature, isMonster, M, zoneNature } from './monsterFx';
 
@@ -105,12 +106,31 @@ describe('EFEKT-BAGLA-1: örnekler', () => {
     expect(yay).toHaveLength(1);
     expect(yay[0]!.rotate).toBeDefined();
     // Faz patlamasının rengi: fazın hasar türü, yoksa yaratığın nefesi (Wolfgang soğuk); ateş kendi kızılında.
-    const faz = (id: string) => { const f = monsterField(id); return fxShots(phaseRun(f, 3), f).find((x) => x.sprite.id === 'faz-patlama')?.hue; };
+    const faz = (id: string) => { const f = monsterField(id); return fxShots((phaseRun(f, 3) ?? []) as BattleEvent[], f).find((x) => x.sprite.id === 'faz-patlama')?.hue; };
     expect([faz('wolfgang'), faz('cerbones'), faz('cimbombom')]).toEqual([ham.faz.hue.cold, ham.faz.hue.necrotic, undefined]);
     const halo = (id: string) => [...new Set(groundFx(monsterField(id)).auras.filter((x) => x.ownerId === 'D' && x.radius > 0).map((x) => x.sprite.id))];
     expect(halo('koro-yi-nisyan')).toEqual(['aura-nota']);
     expect(halo('balor')).toEqual(['aura-kirmizi']);
     expect(got('harpy', attackRun('Luring Song'))).toContain('aura-nota');
+  });
+  it('EFEKT-KESIM-2: ejder nefesi eylem adı ve alan şekline göre; eylemi gelmeyen satır bekler, hata sayılmaz', () => {
+    const p = verifyMonsterFx((k) => k.startsWith('nefes:'));
+    expect(p).toHaveLength(breathRows.length);
+    expect(p.filter((x) => !x.ok)).toEqual([]);
+    // Oyunda olan çizgiler gerçek motorda çizilir (bekleyen değil).
+    const real = p.filter((x) => !x.bekliyor).map((x) => x.key);
+    for (const k of ['dragon-of-hexonia-a:Judgment Breath', 'dragon-of-hexonia-b:Judgment Breath', 'tutsak-dragon:Continent Roar Breath', 'kozmik-anka:Celestial Glide', 'kozmik-anka-savas:Celestial Glide']) expect(real).toContain(`nefes:${k}:cizgi`);
+    const s = monsterField('dragon-of-hexonia-b');
+    const shot = (ad: string, sekil: 'cizgi' | 'koni') => fxShots(breathEvent(s, ad, sekil, 60, 30), s).filter((x) => x.breath).map((x) => [x.sprite.id, !!x.cone, !!x.sprite.chained, x.sprite.blend]);
+    expect(shot('Judgment Breath', 'cizgi')).toEqual([['ejder-isin-hexonia', false, true, 'normal']]);
+    expect(shot('Judgment Breath', 'koni')).toEqual([['ejder-nefes-hexonia', true, false, 'normal']]);
+    expect(shot('Ten Seals Breath', 'cizgi')).toEqual([['ejder-isin-muhur', false, true, 'screen']]);
+    expect(shot('Ten Seals Breath', 'koni')).toEqual([['ejder-nefes-muhur', true, false, 'screen']]);
+    // Geniş hatta (30 ft) ışın nişan ekseninde: ucun satırı nişanınkiyle aynı, köşeye kaymaz.
+    expect(fxShots(breathEvent(s, 'Judgment Breath', 'cizgi', 60, 30), s).find((x) => x.breath)!.to!.row).toBe(s.combatants.A!.pos!.row);
+    const anka = monsterField('kozmik-anka-savas');
+    expect((['cizgi', 'koni'] as const).map((x) => fxShots(breathEvent(anka, 'Star Flame Breath', x, 60, 20), anka).find((y) => y.breath)?.sprite.id)).toEqual(['anka-isin', 'anka-nefes']);
+    expect(got('kozmik-anka', legendRun('Ember Wing Flap'))).toContain('alan-supernova');
   });
   it('EFEKT-KESIM-2: oyunda henüz kaydı olmayan efektler tabloda hazır', () => {
     const rows = Object.values(ham.hazir).filter((r): r is Exclude<typeof r, string> => typeof r !== 'string');

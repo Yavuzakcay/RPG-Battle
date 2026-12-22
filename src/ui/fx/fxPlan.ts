@@ -150,6 +150,14 @@ export function summonSprite(c: Pick<Combatant, 'summon'>): FxSprite | null {
 const farthest = (from: Offset, hexes: Offset[]): Offset =>
   hexes.reduce((b, h) => (Math.hypot(h.col - from.col, h.row - from.row) > Math.hypot(b.col - from.col, b.row - from.row) ? h : b), hexes[0]!);
 
+/** EFEKT-KESIM-2: geniş çizginin ucu: nişan ekseninde en ilerideki altıgen (en uzak altıgen köşededir, ışını eğer). */
+const axisEnd = (from: Offset, hexes: Offset[], aim: Offset | undefined): Offset => {
+  if (!aim || (aim.col === from.col && aim.row === from.row)) return farthest(from, hexes);
+  const a = center(from); const b = center(aim); const d = Math.hypot(b.x - a.x, b.y - a.y);
+  const score = (h: Offset) => { const p = center(h); const x = p.x - a.x; const y = p.y - a.y; return (x * (b.x - a.x) + y * (b.y - a.y) - 3 * Math.abs(x * (b.y - a.y) - y * (b.x - a.x))) / d; };
+  return hexes.reduce((m, h) => (score(h) > score(m) ? h : m), hexes[0]!);
+};
+
 /** Alanın kapladığı yarıçap (altıgen): altıgen sayısından (1 + 3r(r+1) ≈ n). */
 const radiusOf = (n: number): number => Math.max(1, (-3 + Math.sqrt(9 + 12 * Math.max(0, n - 1))) / 6);
 /** MESAFE-GOVDE-3FT (165+ ince ızgara): yaratığa bağlı alan gövdeden ölçülür; aura çizimi gövdenin yarıçapı kadar büyür (tek altıgende 0). */
@@ -194,13 +202,17 @@ export function coverPoints(hexes: Offset[], r: number, max = 12): { points: Off
 }
 
 /** EFEKT-KESIM-1: nefes tablosu (data/efekt-baglama.json `nefes`): canavar kimliği → eylem adı → sprite kimliği. */
-export interface BreathTable { satirlar: Array<{ kimlikler: string[]; eylemler: Record<string, string> }> }
+/** EFEKT-KESIM-2: iki kipli nefes (çizgi ışın, koni nefes) alanın şekline göre iki sprite. */
+export type BreathLook = string | { cizgi?: string; koni?: string };
+export interface BreathTable { satirlar: Array<{ kimlikler: string[]; eylemler: Record<string, BreathLook> }> }
 export const NEFES = (baglama as unknown as { nefes: BreathTable }).nefes;
 const BREATH = new Map(NEFES.satirlar.flatMap((r) => r.kimlikler.map((id) => [id, r.eylemler] as const)));
 /** Canavarın (biçimdeyse biçimin) bu adlı eyleminin nefes efekti; yoksa null (genel koni/ışın). */
-export function breathSprite(c: Pick<Combatant, 'monsterId' | 'shape' | 'tabanId'> | undefined, label: string | undefined): FxSprite | null {
+export function breathSprite(c: Pick<Combatant, 'monsterId' | 'shape' | 'tabanId'> | undefined, label: string | undefined, shape?: string): FxSprite | null {
   const id = c && formMonsterId(c);
-  return sp((id && label && BREATH.get(id)?.[label]) || undefined);
+  const x = (id && label && BREATH.get(id)?.[label]) || undefined;
+  // Şekil verilmediyse (yalnız "bağlı mı" sorusu) eldeki görsel.
+  return sp(typeof x === 'object' ? (shape === 'cone' ? x.koni : shape === 'line' ? x.cizgi : x.cizgi ?? x.koni) : x);
 }
 
 /** Bu olaylardaki tek seferlik efektler (sırayla; `stagger` ms aralıkla). `before`: olaylardan önceki durum (konumlar). */
@@ -268,10 +280,10 @@ export function fxShots(events: BattleEvent[], before: BattleState, stagger = 12
       }
       case 'area_used': {
         const from = posOf(e.actorId);
-        const s = from && e.hexes.length ? breathSprite(before.combatants[e.actorId], e.label) : null;
+        const s = from && e.hexes.length ? breathSprite(before.combatants[e.actorId], e.label, e.shape) : null;
         if (s && from && (e.shape === 'cone' || e.shape === 'line')) {
           push(s, e.shape === 'line'
-            ? { from, to: farthest(from, e.hexes), breath: true, scale: Math.max(1, ftToHex(e.widthFt ?? 5, before)) }
+            ? { from, to: axisEnd(from, e.hexes, e.aim), breath: true, scale: Math.max(1, ftToHex(e.widthFt ?? 5, before)) }
             : { from, to: e.aim ?? centroid(e.hexes), breath: true, cone: true, scale: coneLen(from, e.hexes) });
           break;
         }
