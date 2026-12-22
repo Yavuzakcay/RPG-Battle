@@ -30,13 +30,15 @@ Hepsi bulutta (`origin/birlesik`). Birleşmemiş dallarda Malek ya da Cuggul kay
 
 ### Taş ejderhaları (CR / can)
 
+Can ve CSV'deki AC savaştaki değerdir: güncel kural sürümünün denge katmanı (`data/gem-tam3.json`) kayıttakini değiştirir.
+
 | Hat | Yavru | Genç | Yetişkin | Kadim |
 |---|---|---|---|---|
-| Alfa | Alphatiny 7 / 155 | Alphanair 14 / 200 | Alphanite 21 / 378 | Alphazar 29 / 669 |
-| Omega | Omegatiny 10 / 178 | Omeganair 16 / 230 | Omeganite 22 / 420 | Omegazar 27 / 613 |
-| Delta | Deltatiny 10 / 178 | Deltanair 17 / 250 | Deltanite 20 / 335 | Deltazar 28 / 640 |
-| Sigma | Sigmatiny 9 / 159 | Sigmanair 15 / 210 | Sigmanite 22 / 420 | Sigmazar 26 / 585 |
-| Gamma | Gammatiny 11 / 182 | Gammanair 19 / 307 | Gammanite 20 / 335 | Gammazar 30 / 697 |
+| Alfa | Alphatiny 7 / 183 | Alphanair 14 / 220 | Alphanite 21 / 473 | Alphazar 29 / 836 |
+| Omega | Omegatiny 10 / 134 | Omeganair 16 / 276 | Omeganite 22 / 378 | Omegazar 27 / 766 |
+| Delta | Deltatiny 10 / 142 | Deltanair 17 / 213 | Deltanite 20 / 285 | Deltazar 28 / 544 |
+| Sigma | Sigmatiny 9 / 127 | Sigmanair 15 / 241 | Sigmanite 22 / 357 | Sigmazar 26 / 497 |
+| Gamma | Gammatiny 11 / 167 | Gammanair 19 / 276 | Gammanite 20 / 335 | Gammazar 30 / 662 |
 
 ### Mühür Ruhları (CR / can)
 
