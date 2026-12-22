@@ -21,7 +21,7 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Gerçek davranış değişimi:** auralı canavarlı savaşta 162 imzası 161 ile aynı olmak zorunda değil; canavarlar metinlerindeki güce kavuştu. Aurasız savaşta 162 = 161.
 - **Regresyon (4 senaryo, 1 tohum):** Çöl ve Kale (aurasız) 161 = 162; Dungeon merdiven ve Lav Salonu'nda canavar aurası 0 → 3, savaş çökmeden bitiyor, imza değişiyor (merdivende
   test fikstürünün tek tohumunda rastlantıyla aynı, gerçek alt sınıf paketleriyle farklı).
-- **Numara:** 160 GUMUS-KILIT-160'a ayrıldı (ayrı PR); 161 bu işte kullanılmadı.
+- **Numara:** 160 GUMUS-KILIT-160; 161 bu işte kullanılmadı.
 - **Denge:** yeniden ölçülmedi; etkilenen satırlar DENGE.md'de.
 - **Doğrulama:** typecheck, ilgili testler (auraYerlesim162, regresyon, 16 ilgili dosya; modulBaslatma ve kancaYaprak dahil) ve build geçti (ana parça 461,96 kB / 500). Tam `npm test`
   çalıştırılmadı; `check:harita`, `check:ses`: dokunulmadı.
