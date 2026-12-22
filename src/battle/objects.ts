@@ -18,6 +18,7 @@
  *   - kolu çek (eylem; yürüyen merdiveni durdurur, Kuyruk 21 D2b).
  * Bütün sonuçlar olaylarda; zarlar rng'den (zar defteri, replay). Saf.
  */
+import { canavarKimligi } from './shapeMonsterCore';
 import { beceriSrdOn } from './beceriSrdSurum';
 import { helpBase, helpFor, helpUsed, proficientIn } from './helpCheck';
 import { carriersOf, liftPlan, nesneOn, putEvents } from './nesneAgirlik';
@@ -199,7 +200,7 @@ export function executeAttackObject(state: BattleState, actor: Combatant, object
   const evs = damageObjectEvents(state, obj, dealt, option.damageType ?? 'bludgeoning', actor.id, `${actor.name}: ${option.label}`, rng, 0, roll);
   // Görev YAKINDA-SIFIR (136): "If the target is a flammable object that isn't being worn or carried, it starts burning" (Hurl Flame):
   // yıkılmayan yanıcı nesnenin altıgeni alev yüzeyi olur.
-  if (r.hit && yakindaOn(state) && OBJECTS[obj.kind]?.flammable && a2Of(state, actor.monsterId, option.label)?.tutustur && !evs.some((e) => e.type === 'object_destroyed')) {
+  if (r.hit && yakindaOn(state) && OBJECTS[obj.kind]?.flammable && a2Of(state, option.weaponId ? actor.monsterId : canavarKimligi(actor), option.label)?.tutustur && !evs.some((e) => e.type === 'object_destroyed')) {
     const s1 = applyEvents(state, evs);
     const lit = surfaceEvent(s1, 'fire', [obj.at], actor.id, actor.side);
     evs.push(lit, ...elementReactionEvents(applyEvents(s1, [lit]), 'fire', [obj.at], actor.id, `${actor.name}: ${option.label}`, rng));

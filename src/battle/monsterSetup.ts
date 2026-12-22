@@ -7,6 +7,7 @@
  * `monsterAbilitySetup`). 87 ve altı: eski davranış (sonradan eklenen kurulumsuz). Multiattack planı ve etkin yetenekler
  * çalışma anında `monsterId`'den okunur (her yolda vardı). Saf.
  */
+import { canavarKimligi } from './shapeMonsterCore';
 import { globalRule } from './ruleControl';
 import { monsterTraitSetup } from './monsterTraits';
 import { monsterAbilitySetup } from './monsterAbilities';
@@ -16,7 +17,7 @@ import type { BattleEvent, BattleState, Combatant, SpellZone } from './types';
 
 /** Canavarın kurulumu (savaş başındakiyle aynı işlevler). `m`: `monsters.json`'da olmayan kayıt (çağrı bloğu). */
 export function setupMonster(state: BattleState, c: Combatant, m?: Monster): { combatant: Combatant; zones: SpellZone[] } {
-  if (!c.monsterId || !globalRule(state, 'srdK19')) return { combatant: c, zones: [] };
+  if (!canavarKimligi(c) || !globalRule(state, 'srdK19')) return { combatant: c, zones: [] };
   const t = monsterTraitSetup(state, c, m);
   const a = monsterAbilitySetup(state, t.c, m);
   return { combatant: a.c, zones: [...t.zones, ...a.zones] };

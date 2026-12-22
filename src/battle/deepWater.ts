@@ -6,6 +6,7 @@
  * önbellekte durur (`tile_changed` yeni satır dizisi üretir: yeniden hesaplanır). Yol bulma ve yapay zekâ `moveCostFn`
  * üstünden aynı kuralı kullanır. Saf.
  */
+import { canavarKimligi } from './shapeMonsterCore';
 import { swimsByTrait } from './flight';
 import data from '../../data/derin-su.json';
 import { neighbors, type Offset } from '../rules/hex';
@@ -21,8 +22,10 @@ const SWIMMERS = new Set<string>(data.swimmers);
 /** Kuyruk K73f (sürüm 66+): hız satırında Swim olup ilk listede olmayan 17 canavar. */
 const SWIMMERS66 = new Set<string>(data.swimmers66);
 /** Canavar yüzücü listesinde mi (66+ ek liste dahil; sürümsüz çağrıda eski liste). */
-export const listedSwimmer = (c: Pick<Combatant, 'monsterId'>, state?: Pick<BattleState, 'kuralSurumu'>): boolean =>
-  !!c.monsterId && (SWIMMERS.has(c.monsterId) || (!!state && k73fOn(state) && SWIMMERS66.has(c.monsterId)));
+export const listedSwimmer = (c: Pick<Combatant, 'monsterId' | 'tabanId'>, state?: Pick<BattleState, 'kuralSurumu'>): boolean => {
+  const id = canavarKimligi(c);
+  return !!id && (SWIMMERS.has(id) || (!!state && k73fOn(state) && SWIMMERS66.has(id)));
+};
 const WATER_WALK = new Set<string>(data.waterWalkEffects);
 const cache = new WeakMap<readonly string[], Int16Array>();
 

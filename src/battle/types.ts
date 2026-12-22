@@ -1167,6 +1167,11 @@ export interface Combatant {
   /** Canavardan geldiyse canavar kimliği (saldırı etkileri `data/condition-effects.json` için). */
   monsterId?: string;
   /**
+   * Görev MAHSER-YOL-A (164+): kâğıt bossun canavar tabanı. `monsterId` boş kalır (kâğıt kuralları, yapay zekâ ve profil korunur);
+   * canavar verisi aramaları `formMonsterId`/`canavarKimligi` ile bunu da okur. Ayar ekleri ve kapatılanlar `bossProfil.canavarTabani`'nda.
+   */
+  tabanId?: string;
+  /**
    * Görev BOSS-ATOLYESI (B, 124+): Game Master'ın kayıtlı canavarı. `monsterId` şablonun kimliğidir (şablonun yetenek, tepki,
    * efsanevi eylem, büyü ve saldırı eki verisi bu kimlikle bulunur); burada kaydın kimliği, kapatılan şablon yetenekleri
    * (`src/app/bossAtolye.ts` `sablonYetenekleri` anahtarları) ve kaydın kendi notları (hız, durum bağışıklığı, özellikler;

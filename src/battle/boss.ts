@@ -4,7 +4,7 @@
  * (Volkan `lairEruption`): tur başında (inisiyatif 20) lav püskürmesi. Uçan boss yapay zekâsı `ai.ts`'te
  * (`bossFlightMove`). Hepsi Game Master anahtarı; eski savaşlar (sürüm < 11) birebir aynı.
  */
-import { ozelKapali, ozelOf } from './ozelCanavar';
+import { kapaliListe, ozelKapali } from './ozelCanavar';
 import { bossDengeLegendary } from './bossDenge';
 import { gemTamLegendary } from './gemTamEski';
 import { gucKimligi, k109Legendary } from './katalog109Data';
@@ -79,7 +79,8 @@ export function legendaryOf(state: BattleState, c: Combatant): LegendarySpec | n
   if (c.yeniBag) return null;
   // Görev WS91: Polymorph biçimindeki canavarın efsanevi eylemleri yok (biçimin stat bloğu).
   const id = formMonsterId(c);
-  if (id && DATA.monsters[id]) {
+  // Görev MAHSER-YOL-A: canavar tabanlı kâğıtta profilin kendi efsanevi eylemleri tabanınkinin yerine geçer.
+  if (id && DATA.monsters[id] && !(c.tabanId && !c.shape?.monster && c.bossProfil?.efsanevi)) {
     // Görev MONSTER-BOSS-DENGE (120): 119 ve altında değişen katalog bosslarının eski efsanevi kaydı.
     // GEM-TAM Faz 1 (132): 131 ve altı eski kayıt; 119 ve altında MONSTER-BOSS-DENGE katmanı önce (eskiden yeniye).
     const spec = bossDengeLegendary<LegendarySpec>(id, ruleVersion(state)) ?? gemTamLegendary<LegendarySpec>(id, ruleVersion(state)) ?? (DATA.monsters[id] as LegendarySpec);
@@ -89,7 +90,7 @@ export function legendaryOf(state: BattleState, c: Combatant): LegendarySpec | n
     // Görev KATALOG-GUC-TAM (109+): katalog efsanevi yamaları ve eklemeleri.
     const acts0 = k109Legendary(state, id, spec2.actions);
     // Görev BOSS-ATOLYESI (B, 124+): kayıtlı canavarda kapatılan şablon efsanevi eylemleri (`efsanevi:<id>`); hiçbiri kalmazsa yok.
-    const acts = ozelOf(c, id)?.kapali.length ? acts0.filter((a) => !ozelKapali(c, `efsanevi:${a.id}`, id)) : acts0;
+    const acts = kapaliListe(c, id)?.length ? acts0.filter((a) => !ozelKapali(c, `efsanevi:${a.id}`, id)) : acts0;
     if (!acts.length) return null;
     return acts === spec2.actions ? spec2 : { ...spec2, actions: acts };
   }
@@ -98,7 +99,7 @@ export function legendaryOf(state: BattleState, c: Combatant): LegendarySpec | n
   const p = c.bossProfil?.efsanevi;
   if (p && !c.monsterId && !c.shape?.monster) {
     // Görev DUSMAN-KAGIT-2B (109+): bağlı katalog kaydının efsanevi yamaları ve eklemeleri (kimlik eşleşirse; canavardaki gibi).
-    const acts = k109Legendary(state, gucKimligi(c), p.actions);
+    const acts = k109Legendary(state, c.katalogId, p.actions);
     return acts === p.actions ? p : { ...p, actions: acts };
   }
   return null;
