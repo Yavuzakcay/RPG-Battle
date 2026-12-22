@@ -19,6 +19,7 @@ import type { ActiveEffect, BattleEvent, BattleState, Combatant, SpellZone } fro
 import { govde165 } from '../../battle/mesafe165';
 import { mesafe166On } from '../../battle/mesafe166';
 import { tokenScaleAt } from '../tokenSize';
+import { M as CANAVAR, auraNature, monsterFx, zoneNature, type AuraNature } from './monsterFx';
 
 export interface FxSprite {
   /** Sprite adı (efekt- öneki olmadan, ör. `darbe-kesik`). */
@@ -198,7 +199,13 @@ export function fxShots(events: BattleEvent[], before: BattleState, stagger = 12
   const spells = collectSpells(events);
   const once = new Set<string>();
   const pushOnce = (key: string, s: FxSprite | null, x: Parameters<typeof push>[1]) => { if (!s || once.has(key)) return; once.add(key); push(s, x); };
-  for (const e of events) {
+  // EFEKT-BAGLA-1: canavar ve kâğıt boss eylemleri (data/canavar-efekt.json); `true`: olayın genel efekti çizilmez.
+  const own = monsterFx(events, before, {
+    sp, push, pushOnce, wait: (ms) => { d += ms; }, angle: angleDeg, farthest, centroid, radius: radiusOf, coneLen, impact: impactOf,
+    bound: (label, c) => !!SPELL_FX[spellSlug(label)] || !!breathSprite(c, label), hasBeam: (t) => !!sp((B.isin as Record<string, string>)[t]),
+  });
+  for (const [i, e] of events.entries()) {
+    if (own(e, i)) continue;
     switch (e.type) {
       case 'attack_resolved':
         if (e.hit && !replaces(e.label)) {
@@ -273,6 +280,12 @@ export function fxShots(events: BattleEvent[], before: BattleState, stagger = 12
   return out;
 }
 
+/** EFEKT-BAGLA-1: hasar türünün darbe efekti ve (kendi sprite'ı yoksa) tonu; saldırı darbesiyle aynı tablo. */
+export function impactOf(type: string): { sprite: FxSprite | null; ton?: string } {
+  const named = (B.darbe as Record<string, string>)[type];
+  const ton = named ? undefined : (B as unknown as { darbeTon?: Record<string, string> }).darbeTon?.[type];
+  return { sprite: sp(named ?? B.darbe.varsayilan), ...(ton ? { ton } : {}) };
+}
 /** Kuyruk E2: koni dokusu (hasar türü → satır; yoksa varsayılan). */
 function coneOf(type: string | undefined): { sprite: string; hue?: number } | undefined {
   const K = (B as unknown as { koni?: Record<string, { sprite: string; hue?: number }> }).koni ?? {};
@@ -426,10 +439,10 @@ export function deathShots(before: BattleState, after: BattleState): FxShot[] {
   return out;
 }
 
-/** Aura rengi: hasar türü (ateş/nekrotik kırmızı, soğuk buz), düşmana yönelik kırmızı, yoksa altın. */
-function auraSprite(type: string | undefined, filter: string | undefined): FxSprite | null {
+/** Aura rengi: hasar türü (ateş/nekrotik kırmızı, soğuk buz); yoksa etkisinden (EFEKT-BAGLA-1 `auraNature`): düşmana zarar kırmızı, içeri çeken girdap, dosta yarar altın. */
+function auraSprite(type: string | undefined, nature: AuraNature): FxSprite | null {
   const A = B.aura as Record<string, string>;
-  return sp((type && A[type]) || (filter === 'enemies' ? A.enemies : undefined) || A.varsayilan);
+  return sp((type && A[type]) || (nature === 'cekim' ? CANAVAR.aura.cekim : nature === 'zararli' ? A.enemies : A.varsayilan));
 }
 
 export interface GroundAura {
@@ -470,6 +483,8 @@ const GRID = new Set((B as unknown as { zeminIzgara?: { liste: string[] } }).zem
 const RADIUS_CAP = ((B as unknown as { zeminYaricap?: Record<string, number> }).zeminYaricap ?? {});
 /** EFEKT-KESIM-1: alanı yüzey olarak kurulan büyünün kendi yüzey türü (`zeminYuzey`, Stinking Cloud); dokusu yalnız o tür sürerken çizilir. */
 const OWN_SURFACE = ((B as unknown as { zeminYuzey?: Record<string, string> }).zeminYuzey ?? {});
+/** EFEKT-BAGLA-1: canavar alanlarının dokusu (alan kimliği → sprite). */
+const ZEMIN_CANAVAR: Record<string, string> = Object.fromEntries(Object.entries(CANAVAR.zemin).map(([id, r]) => [id, r.sprite]));
 export function zoneSprite(spellId: string, hexCount: number, Z: Record<string, string>, s: HexScaleSrc): string | undefined {
   const k = SMALL[spellId];
   if (k && typeof k === 'object' && radiusOf(hexCount) <= hexesWithin(k.enCokYaricapFt, s) + 1e-6) return k.efekt;
@@ -501,6 +516,9 @@ export function groundFx(state: BattleState): { auras: GroundAura[]; walls: Grou
     // Kuyruk E5: süren etkiye bağlı döngü (Irresistible Dance: etki sürdükçe jetonun üstünde döner; `etkiHalka[büyü kimliği]` → sprite).
     const EH = (B as unknown as { etkiHalka?: Record<string, { sprite: string; olcek: number }> }).etkiHalka ?? {};
     for (const e of c.effects ?? []) {
+      const ch = CANAVAR.etkiHalka[e.name];
+      const cs = ch && sp(ch.sprite);
+      if (cs) auras.push({ key: `${c.id}:canavar:${e.id}`, ownerId: c.id, radius: 0, sprite: cs, ring: tokenScaleAt(c, state) * ch.olcek });
       const id = spellSlug(e.name);
       const es = EH[id] && sp(EH[id].sprite);
       if (es) auras.push({ key: `${c.id}:etki:${id}`, ownerId: c.id, radius: 0, sprite: es, ring: tokenScaleAt(c, state) * EH[id]!.olcek });
@@ -508,22 +526,23 @@ export function groundFx(state: BattleState): { auras: GroundAura[]; walls: Grou
     for (const e of c.effects ?? []) {
       for (const a of [...(e.aura ? [e.aura] : []), ...(e.auras ?? [])]) {
         const type = a.effect.kind === 'damage' ? a.effect.type : undefined;
-        const s = auraSprite(type, a.filter);
+        const s = auraSprite(type, auraNature(a.effect, a.filter));
         if (s) auras.push({ key: `${c.id}:${e.id}:${a.id}`, ownerId: c.id, radius: a.radius + (mesafe166On(state) ? govdePayi(state, c) : 0), sprite: s });
       }
     }
   }
   const zones: SpellZone[] = state.map?.zones ?? [];
-  const Z = (B as unknown as { zemin?: Record<string, string> }).zemin ?? {};
+  const Z = { ...((B as unknown as { zemin?: Record<string, string> }).zemin ?? {}), ...ZEMIN_CANAVAR };
   for (const z of zones) {
-    const zs = (!z.surface || z.surface === OWN_SURFACE[z.spellId]) && z.hexes.length ? sp(zoneSprite(z.spellId, z.hexes.length, Z, state)) : null;
-    if (zs) patches.push({ key: `zp:${z.id}`, at: centroid(z.hexes), radius: Math.min(radiusOf(z.hexes.length), linearHexesAt(RADIUS_CAP[zs.id] ?? Infinity, state)), sprite: zs, hexes: z.hexes, loop: zs.loop, ...(KARO[zs.id] ? { karo: KARO[zs.id]! } : {}), ...(GRID.has(zs.id) ? { grid: true } : {}) });
+    const zid = CANAVAR.zemin[`ad:${z.name}`] ? `ad:${z.name}` : z.spellId;
+    const zs = (!z.surface || z.surface === OWN_SURFACE[z.spellId]) && z.hexes.length ? sp(zoneSprite(zid, z.hexes.length, Z, state)) : null;
+    if (zs) patches.push({ key: `zp:${z.id}`, at: centroid(z.hexes), radius: Math.min(radiusOf(z.hexes.length), linearHexesAt(RADIUS_CAP[zs.id] ?? Infinity, state)), sprite: zs, hexes: z.hexes, loop: zs.loop, ...(KARO[zs.id] ? { karo: KARO[zs.id]! } : {}), ...(GRID.has(zs.id) ? { grid: true } : {}), ...(CANAVAR.zemin[zid]?.ton ? { ton: CANAVAR.zemin[zid]!.ton! } : {}) });
     if (z.anchorId && z.radius !== undefined && state.combatants[z.anchorId]?.pos && !z.surface) {
       // EFEKT-BAGLA: yaratığa bağlı alanın (Flaming Sphere, ruh sürüsü, Conjure Elemental) altıgen listesi boş; `zemin` bağlaması
       // varsa doku bağlı yaratıkla yürüyen aura olarak çizilir (varsayılan renkli aura yerine). Bağlı yaratığın `auraBuyu` aurası bu
       // çizimde zaten varsa (Antilife Shell, Spirit Guardians konsantrasyonda) varsayılan aura ikinci kez çizilmez.
       const zb = Z[z.spellId] ? sp(Z[z.spellId]) : null;
-      const s = zb ?? (auras.some((a) => a.key === `${z.anchorId}:buyu:${z.spellId}`) ? null : auraSprite(z.spec?.damageType, undefined));
+      const s = zb ?? (auras.some((a) => a.key === `${z.anchorId}:buyu:${z.spellId}`) ? null : auraSprite(z.spec?.damageType, zoneNature(z)));
       if (s) auras.push({ key: `z:${z.id}`, ownerId: z.anchorId, radius: z.radius + govdePayi(state, state.combatants[z.anchorId]!), sprite: s, ...(zb ? { zemin: true } : {}) });
     }
     const D = B.duvar as Record<string, string>;
