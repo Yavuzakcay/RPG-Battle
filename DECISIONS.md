@@ -17,7 +17,7 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Aynı "her altıgende aynı kare" görünümü (yalnız liste, dokunulmadı):** (1) duvarlar, altıgen başına aynı parça aynı karede: Wall of Fire, Force, Ice, Stone, Thorns, Wind Wall, Blade Barrier, Prismatic Wall, Çizili Duvar;
   (2) ışınlar, parçalar uç uca aynı karede (uzun hatta belirgin: Lightning Bolt, Sunbeam, Gust of Wind; kısa: Eldritch Blast, Ray of Frost, Scorching Ray gibi); (3) işaret karoları (`SpriteZone` `MarkTiles`), aynı karo
   birlikte nabız atar. Yüzey yamaları altıgen başına faz farklı; deprem yarığı ve su 3–6 altıgenlik aynalı karo.
-- **Doğrulama:** @@
+- **Doğrulama:** typecheck, 324 ilgili test, build (ana parça 464,07 kB / 500), `e2-dogrula` 222/222 ve `check:harita` (166 varyant) geçti. Tam `npm test` çalıştırılmadı; `check:ses`: dokunulmadı.
   Görünüm: `harita/belgeler/EFEKT-KESIM-1/buyuler-3.jpg` (büyük alanlar en parlak anında).
 
 ## EFEKT-KESIM-1b: nefes ve alan efekti düzeltmeleri (2026-12-22; yalnız görünüm, kural ve kayıt sürümü değişmedi)
