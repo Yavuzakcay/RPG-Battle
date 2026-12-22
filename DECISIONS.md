@@ -2,6 +2,13 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## MELEK-UNVAN: Candan ve Rafet'in unvanı yer değiştirdi (2026-12-22; yalnız veri, kural ve kayıt sürümü değişmedi)
+
+- **Kullanıcı onayı:** `data/melek-adlari.json`'da Candan Gece Meleği / Angel of Night, Rafet Güneş Meleği / Angel of the Sun (KESIM-MELEK-NUR-2'de tersti). MAHSER-KADRO
+  belgeleriyle uyuşmazlık kapandı.
+- **Armağan:** "Irmak Meleği" → "Akarsu Meleği": kullanıcının listesinde Türkçe karşılık Akarsu; EN Angel of Stream aynı. Diğer beş unvan aynı.
+- **Bağ:** hiçbir ekran okumuyor. Doğrulama: typecheck, `melekAdlari.test.ts` ve build geçti; `check:harita`, `check:ses`: dokunulmadı.
+
 ## MAHSER-KADRO-KALIP: kalıp, alt sınıf adayları, geçmişler, ölçüm planı (2026-12-22; yalnız belge, alt sınıf seçimi ve Yol A onayı bekliyor)
 
 - **Kalıp (kullanıcı):** ırk Celestial (melek yükselmiş, iblis Fallen Angel) + canavar tabanı (iblis Pit Fiend, melek SRD gök canavarı) + geçmiş + sınıf ve alt sınıf. Alttaki
