@@ -26,6 +26,8 @@ import { distance, neighbors, type Offset } from '../rules/hex';
 import { resourceLeft, type BattleEvent, type BattleState, type Combatant } from './types';
 import { hexToFt, adjacentFt } from '../rules/hexScale';
 import { uzak166 } from './mesafe166';
+import { govde169On } from './govde169';
+import { yanindaYer169 } from './cagriYeri165';
 
 export const K54_VERSION = (data as { surumK54?: number }).surumK54 ?? 25;
 /** K54 özellikleri bu savaşta mı (sürüm 25+ ve alt sınıfın ev kuralı açık). */
@@ -120,6 +122,8 @@ function spotBeside(state: BattleState, p: Combatant, ally: Combatant, attacker:
   const melee = !!attacker?.pos && adjacentFt(uzak166(state, attacker, ally), state);
   const okFor = (h: Offset) => !melee || adjacentFt(uzak166(state, { ...p, pos: h }, attacker!), state);
   if (adjacentFt(uzak166(state, p, ally), state) && okFor(p.pos)) return p.pos;
+  // MESAFE-GOVDE-3 (169+ ince ızgara): dostun gövdesinin yanında, kendi gövdesi sığacak biçimde.
+  if (govde169On(state)) return yanindaYer169(state, p, ally, () => true, (h) => okFor(h) && !teleportProblem(state, p, h, { rangeFt: rangeFt + 5, sight: false }));
   return neighbors(ally.pos, sizeOf(state)).filter((h) => okFor(h) && !occupantAt(state, h) && !teleportProblem(state, p, h, { rangeFt: rangeFt + 5, sight: false }))
     .sort((a, b) => distance(a, p.pos!) - distance(b, p.pos!) || a.row - b.row || a.col - b.col)[0] ?? null;
 }

@@ -17,6 +17,7 @@ import { WIND_VEC } from './forest';
 import { ruleOf } from './maprules';
 import { groundBound } from './flight';
 import type { BattleEvent, BattleState, Side, SpellZone, SurfaceReaction } from './types';
+import { ayak169 } from './govde169';
 
 export const MIX_PARAMS = table.params;
 export const MIX_TABLE = table.etkilesimler;
@@ -76,8 +77,8 @@ function touchesOf(s: BattleState, events: BattleEvent[]): Touch[] {
   const out: Touch[] = areaDamageOf(events).map((a) => ({ type: a.damageType, hexes: a.hexes, actorId: a.actorId, label: a.label }));
   for (const e of events) {
     if (e.type !== 'attack_resolved' || !e.hit) continue;
-    const pos = s.combatants[e.targetId]?.pos;
-    if (pos) out.push({ type: e.damageType, hexes: [pos], actorId: e.actorId, label: e.label });
+    const pos = ayak169(s, s.combatants[e.targetId]);
+    if (pos.length) out.push({ type: e.damageType, hexes: pos, actorId: e.actorId, label: e.label });
   }
   return out;
 }

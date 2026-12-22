@@ -10,7 +10,7 @@
  * - Sarf eşyası: yaralıyken iyileştirme iksiri (kendine ya da 5 ft içindeki dosta).
  * Saf.
  */
-import { distance, ring, type Offset } from '../../rules/hex';
+import { ring, type Offset } from '../../rules/hex';
 import { items } from '../../data';
 import { IMZA_SPECS } from '../imza';
 import { occupantAt, terrainAt } from '../movement';
@@ -24,7 +24,9 @@ import { registerAction, type AiHelpers } from './actions';
 import { difficultyOf } from './evaluate';
 import { playerThrowObject, throwProblem } from '../objectMotion';
 import { adjacentFt, ftToHex, hexToFt, withinFt } from '../../rules/hexScale';
-import { nesneUzak166, uzak166 } from '../mesafe166';
+import { cevre166, nesneUzak166, uzak166 } from '../mesafe166';
+import { govde169On, uzak169 } from '../govde169';
+import { govdeSigar169 } from '../cagriYeri165';
 
 const sizeOf = (s: BattleState) => ({ cols: s.map?.tiles[0]?.length ?? 0, rows: s.map?.tiles.length ?? 0 });
 const free = (s: BattleState, h: Offset, self?: string) => !occupantAt(s, h, self) && terrainAt(s, h).movement !== 'blocked';
@@ -36,8 +38,9 @@ function shoveSpots(s: BattleState, foe: Combatant, r: number, h: AiHelpers, n =
   const out: Array<{ to: Offset; v: number }> = [];
   for (let k = 1; k <= r; k++) {
     for (const to of ring(foe.pos, k, sizeOf(s))) {
-      if (occupantAt(s, to, foe.id)) continue;
-      const ally = h.allies.reduce((m, a) => Math.min(m, a.pos ? distance(a.pos, to) : 99), 99);
+      // MESAFE-GOVDE-3 (169+ ince ızgara): itilenin bütün gövdesi sığmalı.
+      if (occupantAt(s, to, foe.id) || (govde169On(s) && !govdeSigar169(s, foe, to, (x) => terrainAt(s, x).movement !== 'blocked'))) continue;
+      const ally = h.allies.reduce((m, a) => Math.min(m, a.pos ? uzak169(s, a, { ...foe, pos: to }) : 99), 99);
       out.push({ to, v: h.risk(foe, to) * 2 + Math.min(ally, 4) });
     }
   }
@@ -64,7 +67,7 @@ export function mindCands(s: BattleState, a: Combatant, h: AiHelpers, bonus: boo
       // Nesne ya da (yoksa) zemin enkazı: hedefin yanındaki ya da büyücünün yanındaki boş altıgen.
       for (const f of foes) {
         const objs = (s.map?.objects ?? []).filter((o) => o.at && a.pos && nesneUzak166(s, a, o) <= range && o.hp > 0 && !o.carriedBy).map((o) => o.at as Offset);
-        const debris = a.pos ? ring(a.pos, 1, sizeOf(s)).filter((x) => free(s, x, a.id)).slice(0, 1) : [];
+        const debris = a.pos ? (govde169On(s) ? cevre166(s, a, a.pos, 1, sizeOf(s)).filter((x) => uzak169(s, a, x) === 1) : ring(a.pos, 1, sizeOf(s))).filter((x) => free(s, x, a.id)).slice(0, 1) : [];
         for (const to of [...objs.slice(0, 2), ...debris]) out.push(cmd({ targetId: f.id, to }));
       }
     }
@@ -91,7 +94,7 @@ export function teleportEscapeCands(s: BattleState, a: Combatant, h: AiHelpers):
     const eff = f.effect as { kind: string; rangeFt?: number; sight?: boolean };
     if (eff.kind !== 'teleport' && eff.kind !== 'blinkStep') continue;
     if (f.type === 'bonus' && a.economy.bonus) continue;
-    const far = (x: Offset) => Math.min(...h.foes.filter((y) => y.pos).map((y) => distance(x, y.pos as Offset)));
+    const far = (x: Offset) => Math.min(...h.foes.filter((y) => y.pos).map((y) => uzak169(s, { ...a, pos: x }, y)));
     const hexes = teleportHexes(s, a, { rangeFt: eff.rangeFt ?? 30, sight: eff.sight ?? true })
       .map((x) => ({ x, d: far(x), r: h.risk(a, x) })).filter((x) => !adjacentFt(x.d, s) && x.r < 50)
       .sort((p, q) => q.d - p.d || p.r - q.r).slice(0, 2);

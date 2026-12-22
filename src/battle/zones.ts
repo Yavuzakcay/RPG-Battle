@@ -64,6 +64,7 @@ import { karar104On } from './karar104Surum';
 import { ftToHex, hexesWithin, hexToFt } from '../rules/hexScale';
 import { around165, hexGap165, mesafe165On } from './mesafe165';
 import { uzak166 } from './mesafe166';
+import { ayak169 } from './govde169';
 
 type CastCommand = Extract<Command, { type: 'cast_spell' }>;
 
@@ -367,7 +368,8 @@ export function vortexOf(state: BattleState, c: Combatant): { center: Offset; dc
   if (!c.pos || !globalRule(state, 'spellsK19')) return null;
   for (const z of state.map?.zones ?? []) {
     const v = zoneSpecOf(z)?.vortex;
-    if (v && z.center && z.hexes.some((h) => sameHex(h, c.pos as Offset)) && isLiquidTile(tileTerrain(state, c.pos))) return { center: z.center, dc: z.dc, zone: z, pull: v.pull };
+    // MESAFE-GOVDE-3 (169+ ince ızgara): gövdenin herhangi bir altıgeni girdabın suyunda.
+    if (v && z.center && ayak169(state, c).some((b) => z.hexes.some((h) => sameHex(h, b)) && isLiquidTile(tileTerrain(state, b)))) return { center: z.center, dc: z.dc, zone: z, pull: v.pull };
   }
   return null;
 }
@@ -379,7 +381,9 @@ function vortexPullEvents(state: BattleState, c: Combatant): BattleEvent[] {
   let at = c.pos;
   const size = sizeOf(state);
   for (let i = 0; i < v.pull && !sameHex(at, v.center); i++) {
-    const next = neighbors(at, size).filter((h) => distance(h, v.center) < distance(at, v.center) && !Object.values(state.combatants).some((o) => o.id !== c.id && o.hp > 0 && o.pos && sameHex(o.pos, h)) && tileTerrain(state, h).movement !== 'blocked')
+    // 169+ ince ızgara: çekilen gövdenin hiçbir altıgeni engele ya da başka gövdeye girmez.
+    const bos = (h: Offset) => !Object.values(state.combatants).some((o) => o.id !== c.id && o.hp > 0 && o.pos && ayak169(state, o).some((b) => sameHex(b, h))) && tileTerrain(state, h).movement !== 'blocked';
+    const next = neighbors(at, size).filter((h) => distance(h, v.center) < distance(at, v.center) && ayak169(state, { ...c, pos: h }).every(bos))
       .sort((a, b) => distance(a, v.center) - distance(b, v.center))[0];
     if (!next) break;
     out.push({ type: 'pushed', targetId: c.id, from: at, to: next, by: v.zone.casterId });

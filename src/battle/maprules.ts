@@ -50,6 +50,7 @@ import { havaOn } from './havaSurum';
 import { havaArada, havaFirtina, havaKapali, withWeatherRules } from './hava';
 import { withOldWeatherRules } from '../map/havaEski';
 import { alanda166, mesafe166On, uzak166 } from './mesafe166';
+import { ayak169, govde169On } from './govde169';
 
 // ---------------------------------------------------------------------------------------------
 // Kural verisi
@@ -269,7 +270,7 @@ export function isUnderwater(state: BattleState, c: Combatant): boolean {
 
 /** Savaşçı batağa saplanmış mı (yürüyemez; çık veya çekilmeli). */
 export function stuckInBog(state: BattleState, c: Combatant): boolean {
-  return c.pos !== null && c.mapStatus.sink > 0 && isBog(state, c.pos);
+  return c.pos !== null && c.mapStatus.sink > 0 && ayak169(state, c).some((h) => isBog(state, h));
 }
 
 /** Batma kuralı olan su (derin su, hendek) ve parametreleri; altıgen öyle değilse undefined. */
@@ -384,7 +385,8 @@ export function turnStartMapEvents(state: BattleState, c: Combatant, rng: Rng): 
     }
   }
   const lavaEdge = ruleOf(state, 'lavaEdge');
-  if (lavaEdge && !lavaSafe(c) && adjacentToLava(state, c.pos)) {
+  // MESAFE-GOVDE-3 (169+ ince ızgara): gövdenin herhangi bir altıgeni (lav kenarı, batma suyu); yaratık başına bir kez.
+  if (lavaEdge && !lavaSafe(c) && ayak169(state, c).some((h) => adjacentToLava(state, h))) {
     events.push(damageEffect(c, 'lavaEdge', 'lav kenarında sıcak dalga', { dice: text(lavaEdge, 'damage'), type: text(lavaEdge, 'damageType') }, rng));
   }
   const bog = ruleOf(state, 'bog');
@@ -400,7 +402,7 @@ export function turnStartMapEvents(state: BattleState, c: Combatant, rng: Rng): 
     const lp = obj(bog, 'lingeringPoison');
     events.push(damageEffect(c, 'bog', 'batak zehri sürüyor', { dice: text(lp, 'damage'), type: text(lp, 'damageType') }, rng));
   }
-  const water = !lavaSafe(c) && !(waterWalks(state, c) && isLiquidTile(tileAt(state, c.pos))) ? sinkingWater(state, c.pos) : undefined;
+  const water = lavaSafe(c) ? undefined : ayak169(state, c).filter((h) => !(waterWalks(state, c) && isLiquidTile(tileAt(state, h)))).map((h) => sinkingWater(state, h)).find((x) => x);
   if (water && c.heavyArmor) {
     const ev = checkEffect(c, 'deepWater', 'ağır zırhla suda', skill(water.skill), num(water, 'dc'), rng, state);
     if (!ev.roll?.success) {
@@ -461,12 +463,16 @@ export function turnEndMapEvents(state: BattleState, c: Combatant, rng: Rng): Ba
   return events;
 }
 
+/** Batma sayacı sıfırlanır mı: `at` sudan ve bataktan çıkmış; 169+ ince ızgarada gövdenin bütün altıgenleri çıkmış. */
+const sudanCikti = (state: BattleState, c: Combatant, at: Offset): boolean =>
+  c.mapStatus.sink > 0 && (govde169On(state) ? ayak169(state, c) : [at]).every((h) => !sinkingWater(state, h) && !isBog(state, h));
+
 /** Kuyruk U1a: süzülenin girdiği altıgenin olayları (alev zemini, sudan çıkış). */
 function hoverEnterEvents(state: BattleState, c: Combatant, at: Offset, rng: Rng): { events: BattleEvent[]; stop: boolean } {
   const events: BattleEvent[] = [];
   const t = tileAt(state, at);
   if (t.hazard) events.push(damageEffect({ ...c, pos: at }, 'fire', `${t.name} altıgenine girdi`, { dice: t.hazard.damage, type: t.hazard.damageType }, rng));
-  if (c.mapStatus.sink > 0 && !sinkingWater(state, at) && !isBog(state, at)) events.push({ type: 'map_effect', rule: 'deepWater', targetId: c.id, text: 'sudan çıktı', mapStatus: { sink: 0 } });
+  if (sudanCikti(state, c, at)) events.push({ type: 'map_effect', rule: 'deepWater', targetId: c.id, text: 'sudan çıktı', mapStatus: { sink: 0 } });
   return { events, stop: events.some((e) => e.type === 'map_effect' && (e.hpAfter ?? 1) <= 0) };
 }
 
@@ -487,7 +493,7 @@ export function enterHexEvents(state: BattleState, c: Combatant, at: Offset, rng
     events.push(damageEffect(mover, 'fire', `${t.name} altıgenine girdi`, { dice: t.hazard.damage, type: t.hazard.damageType }, rng));
   }
   // Sudan çıkınca batma sayacı sıfırlanır.
-  if (c.mapStatus.sink > 0 && !sinkingWater(state, at) && !isBog(state, at)) {
+  if (sudanCikti(state, c, at)) {
     events.push({ type: 'map_effect', rule: 'deepWater', targetId: c.id, text: 'sudan çıktı', mapStatus: { sink: 0 } });
   }
   const ice = ruleOf(state, 'ice');
@@ -912,10 +918,13 @@ export function roundStartMapEvents(state: BattleState): BattleEvent[] {
   const warn = state.map?.lavaWarning;
   if (!warn || warn.round >= state.round) return [];
   const events: BattleEvent[] = [];
+  const dusen = new Set<string>();
   for (const h of warn.hexes) {
     events.push({ type: 'tile_changed', at: h, to: '~' });
     for (const c of Object.values(state.combatants)) {
-      if (c.pos && sameHex(c.pos, h) && !lavaSafe(c) && c.life !== 'dead') events.push({ type: 'fell_into_lava', actorId: c.id, at: h });
+      if (dusen.has(c.id) || !ayak169(state, c).some((b) => sameHex(b, h)) || lavaSafe(c) || c.life === 'dead') continue;
+      dusen.add(c.id);
+      events.push({ type: 'fell_into_lava', actorId: c.id, at: h });
     }
   }
   return events;

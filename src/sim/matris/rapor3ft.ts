@@ -31,7 +31,7 @@ export const GRUPLAR: Grup[] = [
 ];
 
 /** Aynı ölçüm sahnesiyle ölçülen sürümler (`--izgara 3 --kural-surumu N`, 2026-12-22). */
-const SURUMLER: Array<[number, number, number]> = [[162, 6583, 32], [163, 6583, 32], [164, 6583, 32], [165, 6614, 1], [166, 6614, 1]];
+const SURUMLER: Array<[number, number, number]> = [[162, 6583, 32], [163, 6583, 32], [164, 6583, 32], [165, 6614, 1], [166, 6614, 1], [169, 6614, 1]];
 
 const YONTEM_3FT = `## Yöntem
 
@@ -49,9 +49,11 @@ const YONTEM_3FT = `## Yöntem
   - Etki auraları (\`src/battle/body.ts\` \`auraGap\`, Spirit Guardians \`inAura\`): sahibin gövdesinin kenarından. Aura of Protection, Countercharm ve Pass without Trace'in sabit altıgen yazılmış menzili ft'e çevrildi (10 ft = 3, 30 ft = 10 altıgen).
   - Kalan "5 ft / N ft içinde" denetimleri (dokunma eylemleri, nesneler, Healing Touch, çağrıya komut menzili, efsanevi eylemler, ek paket ve imza özellikleri…), yaratıktan çıkan ışık ve patlama alanları gövdeden.
   - İtme yönü (\`forced.ts\` \`shoveHex\`), hücum (\`grapple.ts\` \`chargeHolds\`) ve çekmenin durağı (\`motion.ts\` \`forcedMove\`): iki gövdenin değdiği yerden. 165'te Shove bitişik konumların çoğunda yön bulamıyor, hücum tutmuyor, çekilen çekenin gövdesine çarpıyordu.
-- **Kalan (mesafe denetimi değil, varış yeri):** hedefin yanına ışınlanma/sıçrama/kayma yeri hâlâ çapanın komşularında aranıyor (İnfazcı ve K54 "yanına geç", canavar sıçraması ve ışınlanması, efsanevi sıçrama, Vertigo, yapışık yaratığın takibi); büyük gövdede yer bulunmayabilir. Yapay zekânın duvar/kapı yolu, sivile yürüme aramaları da çapanın komşularına bakıyor.
+- **Matris satırı olmayan, 169'da düzeltilen son üç yer (Görev MESAFE-GOVDE-3, \`src/battle/govde169.ts\`; testler \`src/battle/govde169.test.ts\`):**
+  - Hedefin yanına ışınlanma, sıçrama ve kayma: varış hedefin gövdesinin dışında, bitişik ve gelenin bütün gövdesi sığacak biçimde (\`src/battle/cagriYeri165.ts\` \`yanindaYer169\`).
+  - Yüzey tepkimesi ve yüzeyde durma: yaratığın kapladığı altıgenler, yaratık başına bir kez (\`ayak169\`). Matriste hedefin bütün gövdesi yüzeye konduğu için satırlar önceden de doğruydu.
+  - Yapay zekânın yol ve hedef aramaları: gövdeden (\`uzak169\`, \`yakinCapalar169\`); yaklaşma alanı yaklaşanın kendi gövdesini de sayar (166'da Huge yaratık Large düşmanı erişilemez sanıyordu).
 - **Matris satırı olmayan, 165'te düzeltilen (kaynak: CANAVAR-EFEKT-TARAMA):** çağrılan yaratığın yeri çağıranın çapasının çevresinde aranıyordu; 3 ft'te Huge gövde orayı kendisi kaplıyordu (\`src/battle/cagriYeri165.ts\`, testler \`src/battle/cagri165.test.ts\`).
-- **Matris satırı olmayan gözlem (yorum gerekir):** alan ve saldırı hasarının yüzey tepkimesi yalnız hedefin çapa altıgenine bakıyor (\`src/battle/hexResolver.ts\`). Gövdesinin bir altıgeni suda, çapası kuruda olan yaratıkta tepkime olmuyor. Matriste hedefin bütün gövdesi yüzeye konduğu için satırlar doğru.
 `;
 
 export function yaz3ft(rows: Satir[], sayac: { sahne: number; sapmali: number; ornek: Map<string, number> }, fs: { writeFileSync(p: string, d: string): void }): string {

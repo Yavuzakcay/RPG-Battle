@@ -40,6 +40,8 @@ import { formMonsterId } from './shapeMonsterCore';
 import { ftToHex, hexToFt, adjacentFt } from '../rules/hexScale';
 import { cmpCode } from '../rules/order';
 import { uzak166 } from './mesafe166';
+import { govde169On, uzak169 } from './govde169';
+import { govdeSigar169, yanindaYer169 } from './cagriYeri165';
 export { registerLegendaryCaster } from './castHook';
 
 export interface LegendaryAction {
@@ -229,7 +231,7 @@ export function pounceMove(state: BattleState, b: Combatant, foes: Combatant[], 
     const [col, row] = key.split(',').map(Number) as [number, number];
     const to = { col, row };
     if (occupantAt(state, to, b.id) || terrainAt(state, to).movement !== 'normal' && terrainAt(state, to).movement !== 'difficult') continue;
-    const d = Math.min(...foes.map((f) => distance(to, f.pos as Offset)));
+    const d = Math.min(...foes.map((f) => uzak169(state, f, { ...b, pos: to })));
     if (!best || d < best.d || (d === best.d && cost < best.cost)) best = { to, d, cost };
   }
   if (!best || (!adjacentFt(best.d, state) && !allowFar)) return [];
@@ -333,6 +335,12 @@ export function k19Legendary(s: BattleState, b: Combatant, a: LegendaryAction, f
       const r = Math.floor(ftToHex(a.teleportFt, s));
       const spots = foes.filter((f) => uzak166(s, f, b) <= r + 1 && canSee(s, b, f))
         .flatMap((f) => ring(hexOf(f), 1, sizeOfMap(s))).filter((h) => distance(h, hexOf(b)) <= r && freeHex(s, h, b.id));
+      // MESAFE-GOVDE-3 (169+ ince ızgara): düşmanın gövdesinin yanında, kendi gövdesi sığacak biçimde.
+      if (govde169On(s)) {
+        const yer = foes.filter((f) => uzak166(s, f, b) <= r + 1 && canSee(s, b, f))
+          .map((f) => yanindaYer169(s, b, f, (h) => terrainAt(s, h).movement === 'normal', (h) => distance(h, hexOf(b)) <= r)).find((h) => h);
+        spots.splice(0, spots.length, ...(yer ? [yer] : []));
+      }
       if (spots[0] && !foes.some((f) => adjacentFt(uzak166(s, f, b), s))) {
         pre = [{ type: 'teleported', actorId: b.id, from: hexOf(b), to: spots[0], label: a.tr }];
         cur = applyEvents(s, pre);
@@ -417,7 +425,7 @@ export function retreatMove(s: BattleState, b: Combatant, foes: Combatant[], rng
     const [col, row] = key.split(',').map(Number) as [number, number];
     const to = { col, row };
     if (!freeHex(s, to, b.id)) continue;
-    const d = Math.min(...foes.map((f) => distance(to, hexOf(f))));
+    const d = Math.min(...foes.map((f) => uzak169(s, f, { ...b, pos: to })));
     if (!best || d > best.d) best = { to, d };
   }
   if (!best) return [];
@@ -489,13 +497,16 @@ export function legendaryTeleport(s: BattleState, b: Combatant, a: LegendaryActi
   for (let row = 0; row < size.rows; row++) for (let col = 0; col < size.cols; col++) {
     const h = { col, row };
     if (distance(h, hexOf(b)) > r || sameHex(h, hexOf(b)) || !freeHex(s, h, b.id)) continue;
+    // MESAFE-GOVDE-3 (169+ ince ızgara): varışta bütün gövde sığar.
+    if (govde169On(s) && !govdeSigar169(s, b, h, (x) => terrainAt(s, x).movement === 'normal')) continue;
     cand.push(h);
   }
   if (!cand.length) return [];
   let to: Offset;
   if (a.away) {
     if (!near(hexOf(b), burstR).length) return [];
-    to = cand.sort((x, y) => Math.min(...foes.map((f) => distance(hexOf(f), y))) - Math.min(...foes.map((f) => distance(hexOf(f), x))))[0] as Offset;
+    const enYakin = new Map(cand.map((h) => [h, Math.min(...foes.map((f) => uzak169(s, f, { ...b, pos: h })))]));
+    to = cand.sort((x, y) => (enYakin.get(y) as number) - (enYakin.get(x) as number))[0] as Offset;
   } else {
     const scored = cand.map((h) => ({ h, n: near(h, burstR).length, al: Object.values(s.combatants).filter((c) => c.side === b.side && c.id !== b.id && c.pos && hexToFt(uzak166(s, c, { ...b, pos: h }), s) <= burstR).length }))
       .filter((x) => x.n >= 2 && x.al === 0).sort((x, y) => y.n - x.n);

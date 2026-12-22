@@ -16,13 +16,14 @@
  * - agAt (Dalgıç Ağ At): 15 ft içinde ağa sığan, ağda olmayan menzilli saldırılı ya da kaçan (canı ≤ %25 ya da Frightened) düşman.
  * Saf.
  */
-import { distance, line, type Offset } from '../rules/hex';
+import { line, type Offset } from '../rules/hex';
 import { ftToHex, hexesWithin, withinFt } from '../rules/hexScale';
 import { occupantAt, terrainAt } from './movement';
 import type { ImzaSpec } from './imza';
 import { harpoonedBy } from './imza122';
 import type { BattleState, Combatant, Command } from './types';
 import { uzak166 } from './mesafe166';
+import { govde169On, uzak169 } from './govde169';
 
 const zonesOf = (s: BattleState, owner: string, spellId: string) => (s.map?.zones ?? []).filter((z) => z.casterId === owner && z.spellId === spellId);
 
@@ -48,9 +49,9 @@ export function imzaHintCmds(state: BattleState, actor: Combatant, key: string, 
     }
     case 'duvar': {
       const out: Command[] = [];
-      for (const f of foes.filter((x) => x.pos && uzak166(state, actor, x) >= hexesWithin(10, state) && withinFt(uzak166(state, actor, x), 25, state)).sort((a, b) => distance(me, a.pos as Offset) - distance(me, b.pos as Offset))) {
+      for (const f of foes.filter((x) => x.pos && uzak166(state, actor, x) >= hexesWithin(10, state) && withinFt(uzak166(state, actor, x), 25, state)).sort((a, b) => uzak169(state, actor, a) - uzak169(state, actor, b))) {
         const path = line(f.pos as Offset, me);
-        const h = path[1];
+        const h = govde169On(state) ? path.find((x) => uzak169(state, f, x) === 1) : path[1];
         if (h && !occupantAt(state, h) && terrainAt(state, h).movement !== 'blocked') out.push(cmd({ to: h }));
       }
       return out.slice(0, 3);

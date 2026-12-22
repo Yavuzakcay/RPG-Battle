@@ -32,6 +32,8 @@ import { formMonsterId } from './shapeMonsterCore';
 import type { ActiveEffect, BattleEvent, BattleState, Combatant } from './types';
 import { ftToHex, adjacentFt, costHexes } from '../rules/hexScale';
 import { uzak166 } from './mesafe166';
+import { govde169On } from './govde169';
+import { yanindaYer169 } from './cagriYeri165';
 
 export interface AttachSpec {
   maxSize?: string;
@@ -150,6 +152,8 @@ function takenByType(events: readonly BattleEvent[], id: string, lost: number): 
 
 function followSpot(state: BattleState, a: Combatant, host: Combatant): Offset | null {
   if (!host.pos || !a.pos) return null;
+  // MESAFE-GOVDE-3 (169+ ince ızgara): taşıyanın gövdesinin yanında.
+  if (govde169On(state)) return yanindaYer169(state, a, host, (h) => isAirborne(a) || !placeProblem(state, h, a));
   const size = { cols: state.map?.tiles[0]?.length ?? 0, rows: state.map?.tiles.length ?? 0 };
   const free = neighbors(host.pos, size).filter((h) => !occupantAt(state, h, a.id) && (isAirborne(a) || !placeProblem(state, h, a)));
   return free.sort((x, y) => distance(x, a.pos as Offset) - distance(y, a.pos as Offset) || x.row - y.row || x.col - y.col)[0] ?? null;
