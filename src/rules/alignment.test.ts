@@ -363,8 +363,8 @@ describe('AL2 panel', () => {
 });
 
 /** HIZALANMA-UC (kullanıcı seçimi): `ERDEM_EKSENLERI` sırasıyla [günah ucu, erdem ucu]. */
-const UCLAR: Array<[string, string]> = [['zafer-yemini', 'kefaret-yemini'], ['fiend-patron', 'life-domain'], ['illuzyonist', 'yakamoz-alani'], ['intikam-yemini', 'azizlik-disiplini'],
-  ['imza_dunganga', 'hattat-ogretisi'], ['curuyus-cemberi', 'circle-of-the-land'], ['arzu-koleji', 'oath-of-devotion'], ['karanlik-disiplini', 'samuray']];
+const UCLAR: Array<[string, string]> = [['zafer-yemini', 'kefaret-yemini'], ['thief', 'melek'], ['illuzyonist', 'yakamoz-alani'], ['path-of-the-berserker', 'azizlik-disiplini'],
+  ['imza_dunganga', 'demirci-alani'], ['ilkelligin-yolu', 'circle-of-the-land'], ['arzu-koleji', 'oath-of-devotion'], ['cift-dikis', 'samuray']];
 
 describe('HIZALANMA-8EKSEN', () => {
   type Row = { eksenler: number[]; gerekce: { tr: string; en: string }; gerekceDuzen: { tr: string; en: string } };

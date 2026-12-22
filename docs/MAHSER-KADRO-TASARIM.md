@@ -10,13 +10,13 @@
 | İblis | Alt sınıf | Melek | Alt sınıf |
 |---|---|---|---|
 | Hodbin (Kibir) | Paladin, Zafer Töresi | Yalın (Tevazu) | Paladin, Kefaret Töresi |
-| Haris (Açgözlülük) | Warlock, Zebani | Armağan (Cömertlik) | Cleric, Yaşam Manastırı |
+| Haris (Açgözlülük) | Rogue, Hırsız | Armağan (Cömertlik) | Warlock, Melek |
 | Hasid (Haset) | Rogue, İllüzyonist | Candan (Sevgi) | Cleric, Yakamoz Manastırı |
-| Gazab (Öfke) | Paladin, İntikam Töresi | Rafet (Merhamet) | Monk, Azizlik Disiplini |
-| Atalet (Tembellik) | Sorcerer, Dunganga | Mahir (Gayret) | Wizard, Hattat Öğretisi |
-| Semiz (Oburluk) | Druid, Çürüyüş Çemberi | Mutedil (İtidal) | Druid, Toprak Çemberi |
+| Gazab (Öfke) | Barbarian, Berserker Yolu | Rafet (Merhamet) | Monk, Azizlik Disiplini |
+| Atalet (Tembellik) | Sorcerer, Dunganga | Mahir (Gayret) | Cleric, Demirci Manastırı |
+| Semiz (Oburluk) | Barbarian, İlkelliğin Yolu | Mutedil (İtidal) | Druid, Toprak Çemberi |
 | Fettan (Şehvet) | Bard, Arzu Koleji | Duru (İffet) | Paladin, Sadakat Töresi |
-| Cebin (Korkaklık) | Monk, Karanlık Disiplini | Yavuz (Cesaret) | Fighter, Yeniçeri |
+| Cebin (Korkaklık) | Fighter, Çift Dikiş | Yavuz (Cesaret) | Fighter, Yeniçeri |
 
 Seçimlerin çatışma notları ve çözüm önerileri xlsx "Ölçüm planı"nda, karar bekleyenler "Açık sorular"da.
 
@@ -41,7 +41,7 @@ savaşçıda çalıştı. Eksikler: tür özellikleri ve profildeki efsanevi eyl
 - **Sürümler (tahmin):** kural sürümü 163'ten sonraki ilk boş numara (163 yüzücü ejderha ve Blood Frenzy işinin); kayıt sürümü 43'te kalır (yeni olay gerekirse 44). Ana parçaya etkisi ≈ 0 kB (motor tembel parçada).
 - **CR üst sınırı:** motor ve XP tablosu 30'da bitiyor; yalnız ölçümden 30 üstü çıkarsa uzatılır.
 - **İş: büyük, üç PR:** taban ve kurulum; büyü kaynağı ve yapay zekâ; 16 kayıt ve denge.
-- **Riskler:** `monsterId`'yi doğrudan okuyan ≈177 satır, iki setin üst üste binen gücü, yapay zekâ süresi, Rage sürerken taban büyüleri kapalı (SRD, karar; seçilen 16'da Rage yok).
+- **Riskler:** `monsterId`'yi doğrudan okuyan ≈177 satır, iki setin üst üste binen gücü, yapay zekâ süresi, Rage sürerken taban büyüleri kapalı (SRD, karar): Gazab ve Semiz, ölçümde Rage açık ve kapalı ayrı yazılır.
 
 ## 3. Yol B: canavar kaydı, alt sınıf veriyle
 
