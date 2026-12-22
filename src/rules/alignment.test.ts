@@ -284,6 +284,9 @@ import { blankCharacter } from './builder';
 import { CHARACTER_SAVE_VERSION, loadCharacters, saveCharacters } from '../app/storage';
 import { classes, races } from '../data';
 
+/** Kaydet + yükle: karakterin hizalanması. */
+const migrateRoundTrip = (a: Alignment) => { saveCharacters([{ ...blankCharacter('m'), hizalanma: a }]); return loadCharacters().map((x) => x.hizalanma as Alignment); };
+
 describe('SD12: katkı çarpanı ve kare seçimi', () => {
   it('çarpan veride tek değer; dağılım raporundaki aralıkta (True Neutral %15–35)', () => {
     expect(KATKI_CARPANI).toBe(0.7);
@@ -300,10 +303,18 @@ describe('SD12: katkı çarpanı ve kare seçimi', () => {
     expect(tn / n).toBeGreaterThan(0.15); expect(tn / n).toBeLessThan(0.35);
     expect(seen.size).toBeGreaterThanOrEqual(8);
   });
+  it('seçilen dokuz karenin her biri kendi etiketinde başlar; eski ±66 seçimi kayıtta aynen kalır', () => {
+    const B = ['pos', 'neu', 'neg'] as const;
+    for (const d of B) for (const g of B) expect(squareOf(newAlignmentAt(d, g))).toEqual({ d, g });
+    const eski: Alignment = { ...newAlignmentAt('pos', 'neg'), ...pointOf(equalAxes(66, -66)), baslangic: pointOf(equalAxes(66, -66)) };
+    const [c] = migrateRoundTrip(eski);
+    expect([c!.baslangic.duzen, c!.duzen, c!.iyilik]).toEqual([66, 66, -66]);
+    expect(addFree(c!, 'hukuk', 4, 'x', 'gm', Z).duzen).toBe(67); // sonraki olay da eski başlangıçtan sürer
+  });
   it('karenin merkezi: kare → değerler; True Neutral 0,0; kare seçimi kayıtta başlangıç türü kare', () => {
     expect(squareCenter('neu', 'neu')).toEqual({ duzen: 0, iyilik: 0, eksenler: equalAxes(0, 0) });
     const a = newAlignmentAt('pos', 'neg');
-    expect([a.baslangic, a.baslangicTuru, a.duzen, a.iyilik]).toEqual([{ duzen: 66, iyilik: -66, eksenler: equalAxes(66, -66) }, 'kare', 66, -66]);
+    expect([a.baslangic, a.baslangicTuru, a.duzen, a.iyilik]).toEqual([{ duzen: 35, iyilik: -35, eksenler: equalAxes(35, -35) }, 'kare', 35, -35]);
     expect(alignDiceOf(a)).toBe('hizalanma-lawful-evil');
     const tn = newAlignmentAt('neu', 'neu');
     expect(alignDiceOf(tn)).toBe('hizalanma-true-neutral');
