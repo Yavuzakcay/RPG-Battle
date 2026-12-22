@@ -7,6 +7,7 @@
  * (`swallowedBy`, monsterAbilities.ts) ve Corrosive Form cezası (`corroded`). Çağrı yeri `riderConditionEvents` (isabet,
  * tek hedefli save ve alan save'i yolları) ve hasar eklentisi için `withA2Extras`/`a2AreaDamage`. Saf.
  */
+import { nefesKipOn } from './nefesKipSurum';
 import { imzaSilahEvents } from './imzaSilahEtki';
 import { imzaSilahOfKey } from './imzaSilah';
 import { omegaNoHealDropped } from './gemImzaCore';
@@ -50,7 +51,7 @@ export interface A2Spec {
   extra?: Part[];
   areaDamage?: Part;
   kill?: { hpAtMost: number; dies?: boolean; else?: Part & { dice2?: string; type2?: string } };
-  zeroHp?: { dies?: boolean; stable?: boolean; conditions?: Array<Spec & { condition: string }> };
+  zeroHp?: { dies?: boolean; /** NEFES-IKI-KIP (171+): beden kalmaz (atomlarına ayrılır). */ bedensiz?: boolean; stable?: boolean; conditions?: Array<Spec & { condition: string }> };
   swallow?: { dice: string; type: string; escapeDamage: number; escapeDc: number; maxSize?: string; grappledOnly?: boolean; escapeCheck?: number;
     /** Görev KATALOG-GUC-TAM (109; yalnız katalog `ekler`): ikinci tur başı hasarı (Titan: 6d6 psişik). */
     dice2?: string; type2?: string;
@@ -209,7 +210,7 @@ export function a2Events(state: BattleState, actor: Combatant, target: Combatant
   if (target.hp <= 0) {
     const z = a.zeroHp;
     if (!z || target.life === 'dead') return out;
-    if (z.dies) { out.push({ type: 'hp_adjusted', targetId: target.id, hpAfter: 0, life: 'dead' }); return out; }
+    if (z.dies) { out.push({ type: 'hp_adjusted', targetId: target.id, hpAfter: 0, life: 'dead', ...(z.bedensiz && nefesKipOn(state) ? { bedensiz: true as const } : {}) }); return out; }
     if (z.stable && PARTY_LIKE(target)) out.push({ type: 'life_restored', targetId: target.id, hpAfter: 0, life: 'stable', label });
     for (const c of z.conditions ?? []) {
       out.push({ type: 'condition_changed', targetId: target.id, condition: c.condition, present: true, reason: label, sourceId: actor.id,

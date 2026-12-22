@@ -853,6 +853,22 @@ export interface CombatantAttack {
   text: string;
   /** Alanlı save saldırısı (nefes, Cone/Line…; Görev R4): metinden ya da çağırma verisinden. */
   area?: AttackArea;
+  /** Görev NEFES-IKI-KIP (171+): nefesin kipi (`isin` çizgi, `nefes` koni); aynı adlı saldırının iki girdisini ayırır. */
+  kip?: 'isin' | 'nefes';
+  /** NEFES-IKI-KIP: ortak şarj grubu (aynı değerli saldırılar tek Recharge hakkı). */
+  sarj?: string;
+  /** NEFES-IKI-KIP: alandaki dostları bu kadar HP iyileştirir (kurtarma yok; kendisi ve ölüler hariç, 0 HP'deki dahil). */
+  dostIyilestir?: import('../data/types').DostIyilestir;
+  /** NEFES-IKI-KIP eki 2 (Star Flame Breath): hasar hedefin direncini ve bağışıklığını (emme dahil) yok sayar; zayıflık işler. */
+  direncYokSay?: true;
+  /** NEFES-IKI-KIP: hedefin herhangi bir hasar türüne zayıflığı ve kurtarma dezavantajı bu saldırıda işler. */
+  herZayiflik?: true;
+  /** NEFES-IKI-KIP: saldırının kendi ek hasar zarları (yoksa `data/katalog-gucler.json` `saveEk`, saldırı adıyla). */
+  saveEk?: Array<{ dice: string; type: string }>;
+  /** NEFES-IKI-KIP: saldırı bu kural sürümünden beri var. */
+  surum?: number;
+  /** NEFES-IKI-KIP: Türkçe arayüzde görünen ad (yoksa `name`; olaylarda hep `name`). */
+  adTr?: string;
 }
 
 /**
@@ -1342,6 +1358,8 @@ export interface Combatant {
   poolId?: string;
   /** Görev B1: öldüğü tur (Revivify: en çok 10 tur önce ölmüş olmalı). */
   diedRound?: number;
+  /** NEFES-IKI-KIP (171+): ölünce bedeni kalmadı (atomlarına ayrıldı, toz oldu): `diriltir` işlemez. */
+  bedensiz?: true;
   deathSaves: { successes: number; failures: number };
   /** Karakterin silah saldırı seçenekleri (canavarlarda boş; onların `attacks` listesi var). */
   weaponOptions: AttackOption[];
@@ -2551,6 +2569,8 @@ export type BattleEvent =
   | { type: 'spell_immune'; actorId: string; targetId: string; label: string; level: number; immuneTo: number }
   | {
       type: 'map_effect'; rule: string; targetId: string; text: string;
+      /** NEFES-IKI-KIP (171+): bedeni kalmadı (Disintegrate). */
+      bedensiz?: true;
       roll?: { label: string; dc: number; d20: number[]; natural: number; total: number; success: boolean; mode: RollMode };
       damage?: { rolls: number[]; raw: number; applied: number; type: string; note: DamageNote };
       hpAfter?: number;
@@ -2616,6 +2636,8 @@ export type BattleEvent =
       conditionsAdded: string[];
       effects: DamageEffect[];
       rider?: string;
+      /** Görev NEFES-IKI-KIP (171+): saldırı hedefin her zayıflığını tetikler (`saveWhy.ts` kurtarma kipinin nedeni). */
+      herZayiflik?: true;
       /** DEX save'ine eklenen siper bonusu. */
       cover?: 2 | 5;
       /** Kuyruk 19: ikinci hasar türü (Ice Storm, Flame Strike): ana tür `damageType`'ta, buradaki ayrıca uygulanır. */
@@ -2629,7 +2651,7 @@ export type BattleEvent =
       /** G01 (yalnız görünüm): save kipinin kaynakları (durum, süren etki, özellik); reducer yok sayar (`saveWhy.ts`). */
       modeWhy?: SaveWhy[];
     }
-  | { type: 'healed'; actorId: string; targetId: string; label: string; amount: number; targetHpAfter: number; /** Kuyruk P11: iyileştirme zarları (ve paket değişikliği). */ rolls?: number[]; changed?: string }
+  | { type: 'healed'; actorId: string; targetId: string; label: string; amount: number; targetHpAfter: number; /** Kuyruk P11: iyileştirme zarları (ve paket değişikliği). */ rolls?: number[]; changed?: string; /** NEFES-IKI-KIP: iyileşme yasağını ve çarpanını yok sayar. */ engelsiz?: true }
   /** Kuyruk 19: savaşta HP zarı harcandı (Lifedrinker). */
   | { type: 'hit_die_spent'; actorId: string; left: number; /** Görev MC4: çoklu sınıfta harcanan zarın türü (savaş kaydı 27). */ die?: number }
   /** Kuyruk 19: Animate Objects emri (bonus eylem; ekonomi `summonCommand`). */
@@ -2801,7 +2823,7 @@ export type BattleEvent =
   | { type: 'recharge_used'; actorId: string; attackIndex: number }
   | { type: 'recharge_rolled'; actorId: string; attackIndex: number; d6: number; recharged: boolean }
   | { type: 'regeneration'; actorId: string; amount: number; blocked: boolean; died: boolean; hpAfter: number }
-  | { type: 'hp_adjusted'; targetId: string; hpAfter: number; life: Combatant['life'] }
+  | { type: 'hp_adjusted'; targetId: string; hpAfter: number; life: Combatant['life']; /** NEFES-IKI-KIP (171+): bedeni kalmadı (atomlarına ayrıldı). */ bedensiz?: true }
   /** Görev S1: büyüyle stabil etme ya da diriltme (Spare the Dying, Revivify). */
   | { type: 'life_restored'; targetId: string; hpAfter: number; life: 'alive' | 'stable'; label: string }
   /** Görev S1: ışınlanma (fırsat saldırısı tetiklemez; sıra ve konsantrasyon korunur). */
