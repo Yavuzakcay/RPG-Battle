@@ -264,5 +264,26 @@
    "karar bekliyor": 0
   },
   "bulgu": {}
+ },
+ {
+  "etiket": "GECE-TAM-TEST",
+  "surum": 162,
+  "satir": 6615,
+  "sonuc": {
+   "doğru": 6320,
+   "yanlış": 295,
+   "çökme": 0,
+   "uygulanmıyor": 0,
+   "karar bekliyor": 0
+  },
+  "bulgu": {
+   "B15": 1,
+   "B21": 2,
+   "B10": 13,
+   "B22": 1,
+   "K04": 4,
+   "U02": 12,
+   "B01": 15
+  }
  }
 ]
