@@ -2,6 +2,15 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## HIZALANMA-KARE-35: elle seçilen kare merkezi ±66 → ±35 (2026-12-22; yalnız veri, kural ve kayıt sürümü değişmedi)
+
+- **Karar (kullanıcı):** `data/hizalanma.json` `kareMerkezi` 35. Etiket eşiği 12'nin rahatça ötesinde, önerilen (×0,7) başlangıçlara yakın; ±66'da elle seçilen
+  etiketi değiştirmek önerilene göre çok uzun sürüyordu (HIZALANMA-ESIK-12'deki "Değişmeyen" maddesi kapandı).
+- **Mevcut karakterler:** değişmez. Seçilen başlangıç kayıtta durur (`baslangic`), `kareMerkezi` yalnız yeni seçimde okunur; eski ±66 seçimi ±66 kalır (test).
+- **⚠ Yan etki (Moral bağı, dokunulmadı):** ±35 eksen eşiği 34'ün hemen üstünde. Elle seçilen uç karede vicdan ve iç huzur ±66'daki gibi baştan açık; ama bir eksen
+  ters yönde 6 puanlık tek olayla 30'un altına inip yeni yol ödülü (+2, toplam tavan +6) verebilir. ±33 ve altı ikisini de baştan kapatırdı.
+- **Doğrulama:** typecheck, ilgili 8 test dosyası (124 test) ve build geçti (ana parça 461,96 kB). Tam `npm test` çalıştırılmadı; `check:harita`, `check:ses`: dokunulmadı.
+
 ## HIZALANMA-ESIK-12: katkı çarpanı ×0,7, etiket eşiği 12, histerezis 3 (2026-12-22; kural ve kayıt sürümü değişmedi)
 
 - **Karar (kullanıcı):** `data/hizalanma.json` `katkiCarpani` 0,7 (yalnız yeni karakter), `esik` 12, `histerezis` 3 (uç etiket 12'de başlar, 9'un altında
