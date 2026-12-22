@@ -2,6 +2,18 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## HIZALANMA-CARPAN-3: katkı çarpanı ×1,8 → ×3 (2026-12-22; yalnız veri, kural ve kayıt sürümü değişmedi)
+
+- **Karar (kullanıcı):** `data/hizalanma.json` `katkiCarpani` 3. Yalnız yeni karakterleri etkiler; eski karakter kayıttaki kendi çarpanıyla kalır.
+- **Dağılım (685.152 kombinasyon):** True Neutral %39,9 → **%29,0** (hedef %20–30 içinde). LG 15,9 · NG 12,9 · CG 2,9 · LN 17,6 · CN 10,2 · LE 1,3 ·
+  NE 5,9 · CE 4,2. Alt sınıfı yalnız kendi sınıfıyla eşleyen 62.244 kombinasyonda %29,1 (`harita/belgeler/ALIGNMENT-BASLANGIC.md`).
+- **Uç buildler:** Lawful Good, Chaotic Good, Lawful Evil, Chaotic Evil; Bard + Criminal + Şair Chaotic Good (İyilik 35, eşik 34: sınırda).
+- **⚠ Açık soru (kullanıcı kararı):** başlangıçta en az bir ekseni ±100'e dayanan kombinasyon **%99,9** (sınır %15 istenmişti), ortalama 5,1 eksen.
+  ×2,5 bunu çözmez: %99,6, ortalama 4,2 eksen, True Neutral %31,9. ×1,8'de %94,9, ×1'de bile %33,1. Çarpan tek başına iki hedefi birden
+  tutturamaz; ölçülen seçenek ×0,7 çarpan + etiket eşiği 12: dayanan %4,2, True Neutral %23,7 (eşik mevcut karakterlerin etiketini de değiştirir).
+- Moral yan etkisine (vicdan −2 ile yeni yol +2 aynı olayda) dokunulmadı.
+- **Doğrulama:** typecheck, ilgili 9 test dosyası (141 test) ve build geçti (461,96 kB); tam `npm test` çalıştırılmadı; `check:harita`, `check:ses`: dokunulmadı.
+
 ## HIZALANMA-8EKSEN: on iki eksenli hizalanma (2026-12-22; ev kuralı, savaşa ve kural sürümüne girmez; karakter kaydı 5)
 
 - **Ne (kullanıcı kararları):** 12 eksen, her biri ±100. Düzen = dört eksenin ortalaması (Freedom↔Authority, Change↔Tradition,
