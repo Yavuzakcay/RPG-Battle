@@ -1,6 +1,6 @@
 # Mekanik doğrulama matrisi (APK öncesi)
 
-Üretim: `npx vite-node src/sim/mekanikMatris.ts -- --yaz` (tek süreç, ≈5 sn). Kural sürümü 91.
+Üretim: `npx vite-node src/sim/mekanikMatris.ts -- --yaz` (tek süreç, ≈19 sn). Kural sürümü 164.
 Satır satır sonuçlar: [`mekanik-matris.csv`](mekanik-matris.csv) (UTF-8, virgülle ayrılmış; sütunlar: tür, büyü/saldırı, seviye, sınıflar, mekanik, bağlam, bağlam sınıfı, beklenen, gerçek, sonuç, bulgu, not).
 
 ## Özet
@@ -31,41 +31,43 @@ Satır satır sonuçlar: [`mekanik-matris.csv`](mekanik-matris.csv) (UTF-8, virg
 | Son ölçüm (B21, B22, B23, G02) | 83 | 6589 | 6588 | 0 | 0 | 1 | 0 | 100.0% |
 | Control Water dört seçenek (+4 satır) | 84 | 6606 | 6606 | 0 | 0 | 0 | 0 | 100.0% |
 | WS87 Wild Shape (sürüm 87) | 87 | 6606 | 6606 | 0 | 0 | 0 | 0 | 100.0% |
+| GECE-TAM-TEST | 162 | 6615 | 6615 | 0 | 0 | 0 | 0 | 100.0% |
+| MATRIS-SAHNE: 5 ft sabit sahne | 164 | 6615 | 6615 | 0 | 0 | 0 | 0 | 100.0% |
 
 Bulgu başına doğru olmayan satır (aşama sırasıyla):
 
-| Bulgu | İlk ölçüm (3116efd) | Kahin/ölçüm düzeltmesi, sürüm 82 | Grup 1 sonrası (Ç01, B01, B02, B03, B05) | Grup 2 sonrası (B07, B09, B11, B12, B17, B19, U01) | Grup 3 sonrası (B04, B06, B08, B10, B13, B14, B15, B16, B18, B20) | Karşılaştırma: sürüm 82, son kahinle | Kararlar sonrası (K01, K02, K03, K04) | Son ölçüm (B21, B22, B23, G02) | Control Water dört seçenek (+4 satır) | WS87 Wild Shape (sürüm 87) | Düzeltme |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| B01 | 72 | 72 | 1 | 1 | 0 | 72 | 0 | 0 | 0 | 0 | sürüm 83: `saveMode` Restrained DEX dezavantajı (`srd83` işareti) |
-| B02 | 38 | 38 | 0 | 0 | 0 | 38 | 0 | 0 | 0 | 0 | sürüm 83: görülmeyen hedef reddi, alanda görülmeyen etkilenmez (`data/gorme-gerekir.json`, `seenTargets.ts`) |
-| Ç01 | 9 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | sürümsüz: sabit hasar tek sabit, yetenek değiştiricisi yok (SRD Damage Rolls) |
-| B03 | 5 | 5 | 0 | 0 | 0 | 5 | 0 | 0 | 0 | 0 | sürüm 83: durdurulan büyüde yapım sonrası kancalar yok (`spell_cast.countered`); görünmez büyücüye Counterspell yok |
-| B04 | 4 | 4 | 4 | 4 | 0 | 4 | 0 | 0 | 0 | 0 | sürüm 83: `castingTime: reaction` büyüleri `cast_spell` komutunda reddedilir; tetik akışı (`reactions.ts`) aynen |
-| B21 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | sürüm 83: `zones.ts` `zoneDriftEnterEvents`: kayınca yeni kaplanan yaratığa giriş tetiği (`once`) |
-| B05 | 68 | 68 | 0 | 0 | 0 | 65 | 0 | 0 | 0 | 0 | sürüm 83: büyü verisinde `m83` bloğu; yapım anı tetiğinde siper, tek hasar zarı, eşzamanlı etki |
-| B06 | 10 | 10 | 10 | 10 | 0 | 0 | 0 | 0 | 0 | 0 | sürümsüz: yanlış bulgu: motor zaten DEX save ve yarı hasar veriyor (`saveEffect`); ölçüm hatası (save `map_effect.roll` ile, d20 etiketsiz), motor değişmedi |
-| B07 | 1 | 1 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | sürüm 83: boyut kodu L/H/G ile karşılaştırma |
-| B08 | 2 | 2 | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | sürüm 83: büyü verisinde `m83` `ignoresCover`; DEX save'e siper eklenmez |
-| B09 | 6 | 6 | 6 | 0 | 0 | 6 | 0 | 0 | 0 | 0 | sürüm 83: büyü verisinde `m83` `addCastingMod` |
-| B10 | 14 | 14 | 14 | 14 | 0 | 0 | 0 | 0 | 0 | 0 | sürümsüz: arayüz: yapımda el etkisi seçici (`hand-cast-pick`); motor `cast_spell.choice` ile zaten uyguluyordu, arayüz ve ölçüm sormuyordu |
-| B22 | 0 | 0 | 0 | 0 | 2 | 2 | 2 | 0 | 0 | 0 | sürüm 83: yumrukta büyücünün Charmed yasağı ve Frightened dezavantajı (`arcaneHand.ts`, `range.ts` `charmedAgainst`) |
-| B23 | 0 | 0 | 0 | 0 | 1 | 1 | 1 | 0 | 0 | 0 | sürüm 83: metal silah/zırh yoksa save yok (tepki de harcanmaz); silah yoksa ceza metal zırhın AC'sine (`reactions.ts` `corrodeEvents`) |
-| B11 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | sürümsüz: yanlış bulgu: motor zaten yarı hasar veriyor; ölçüm hatası (ışın save'i `kind: save` etiketsiz), motor değişmedi |
-| B12 | 1 | 1 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | sürüm 83: sıçrama 3 + (slot − 6) |
-| B13 | 3 | 3 | 3 | 3 | 0 | 1 | 0 | 0 | 0 | 0 | sürüm 83: büyü verisinde `m83` `allyAura`: büyücüde 30 ft yayılım, içindeki dostlar `syncAuras` ile yararlanır |
-| B14 | 1 | 1 | 1 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | sürüm 83: büyü verisinde `m83` `areaTargets: enemies` |
-| B15 | 1 | 1 | 1 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | sürüm 83: büyü verisinde `m83` `area83`: büyücü merkezli 30 ft yayılım, düşmanlar (`spellAreaAt`) |
-| B16 | 4 | 4 | 4 | 4 | 0 | 2 | 0 | 0 | 0 | 0 | sürüm 83: süren buyruk (`commandPersist`) büyü süresince; Mass Suggestion `m83` Charmed |
-| B17 | 1 | 1 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | sürüm 83: büyü verisinde `m83` 600 tur |
-| B18 | 1 | 1 | 1 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | sürüm 83: büyü verisinde `m83` `smiteReveal`: hedefe konsantrasyona bağlı `revealed` |
-| B19 | 3 | 3 | 3 | 0 | 0 | 3 | 0 | 0 | 0 | 0 | sürüm 83: `spell_cast.area.parts`, yüzey çözücüsü her türü ayrı işler |
-| B20 | 1 | 1 | 4 | 4 | 0 | 5 | 0 | 0 | 0 | 0 | sürüm 83: alan tetiği olaylarında `zoneId`, duvar kesmesi `wallCut`: `incomingOf` hasar türünde element üretir |
-| U01 | 1 | 1 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | sürüm 83: büyü verisinde `m83` Charmed, yalnız DEX save dezavantajı |
-| U02 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 0 | 0 | sürüm 84: kullanıcı kararı (2026-11-19): girdap alanı hedef yaratığın altıgeninde (su gerekmez), slotla büyür, STR save, yakalanma, çekme; Game Master anahtarı `controlWaterWhirlpool` (`girdap.ts`); taşkın/hendek/akış savaş dışı |
-| K01 | 20 | 20 | 20 | 20 | 22 | 26 | 0 | 0 | 0 | 0 | sürüm 83: kullanıcı kararı: `spellHarms` zarar vermeyen büyüyü ayırır, `checkReach` 83'te yasaklamaz |
-| K02 | 2 | 2 | 2 | 2 | 2 | 2 | 0 | 0 | 0 | 0 | sürüm 83: kullanıcı kararı: `executeAreaCast` yayılım büyüsünde yapım anı save'i yok (`auraQuiet`) |
-| K03 | 3 | 3 | 3 | 3 | 3 | 3 | 0 | 0 | 0 | 0 | sürüm 83: kullanıcı kararı: Prone ve otomatik kritik 5 ft gücün yerinden; Arcane Sword `m83` güç modeli (`lingering: weapon`, 30 ft) |
-| K04 | 2 | 2 | 2 | 2 | 2 | 2 | 0 | 0 | 0 | 0 | sürüm 83: kullanıcı kararı: yakalama etkisinde `startSave.skip` (yakalandığı tur); ilk tekrar sonraki turda |
+| Bulgu | İlk ölçüm (3116efd) | Kahin/ölçüm düzeltmesi, sürüm 82 | Grup 1 sonrası (Ç01, B01, B02, B03, B05) | Grup 2 sonrası (B07, B09, B11, B12, B17, B19, U01) | Grup 3 sonrası (B04, B06, B08, B10, B13, B14, B15, B16, B18, B20) | Karşılaştırma: sürüm 82, son kahinle | Kararlar sonrası (K01, K02, K03, K04) | Son ölçüm (B21, B22, B23, G02) | Control Water dört seçenek (+4 satır) | WS87 Wild Shape (sürüm 87) | GECE-TAM-TEST | MATRIS-SAHNE: 5 ft sabit sahne | Düzeltme |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| B01 | 72 | 72 | 1 | 1 | 0 | 72 | 0 | 0 | 0 | 0 | 0 | 0 | sürüm 83: `saveMode` Restrained DEX dezavantajı (`srd83` işareti) |
+| B02 | 38 | 38 | 0 | 0 | 0 | 38 | 0 | 0 | 0 | 0 | 0 | 0 | sürüm 83: görülmeyen hedef reddi, alanda görülmeyen etkilenmez (`data/gorme-gerekir.json`, `seenTargets.ts`) |
+| Ç01 | 9 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | sürümsüz: sabit hasar tek sabit, yetenek değiştiricisi yok (SRD Damage Rolls) |
+| B03 | 5 | 5 | 0 | 0 | 0 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | sürüm 83: durdurulan büyüde yapım sonrası kancalar yok (`spell_cast.countered`); görünmez büyücüye Counterspell yok |
+| B04 | 4 | 4 | 4 | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | sürüm 83: `castingTime: reaction` büyüleri `cast_spell` komutunda reddedilir; tetik akışı (`reactions.ts`) aynen |
+| B21 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | sürüm 83: `zones.ts` `zoneDriftEnterEvents`: kayınca yeni kaplanan yaratığa giriş tetiği (`once`) |
+| B05 | 68 | 68 | 0 | 0 | 0 | 65 | 0 | 0 | 0 | 0 | 0 | 0 | sürüm 83: büyü verisinde `m83` bloğu; yapım anı tetiğinde siper, tek hasar zarı, eşzamanlı etki |
+| B06 | 10 | 10 | 10 | 10 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | sürümsüz: yanlış bulgu: motor zaten DEX save ve yarı hasar veriyor (`saveEffect`); ölçüm hatası (save `map_effect.roll` ile, d20 etiketsiz), motor değişmedi |
+| B07 | 1 | 1 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | sürüm 83: boyut kodu L/H/G ile karşılaştırma |
+| B08 | 2 | 2 | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | sürüm 83: büyü verisinde `m83` `ignoresCover`; DEX save'e siper eklenmez |
+| B09 | 6 | 6 | 6 | 0 | 0 | 6 | 0 | 0 | 0 | 0 | 0 | 0 | sürüm 83: büyü verisinde `m83` `addCastingMod` |
+| B10 | 14 | 14 | 14 | 14 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | sürümsüz: arayüz: yapımda el etkisi seçici (`hand-cast-pick`); motor `cast_spell.choice` ile zaten uyguluyordu, arayüz ve ölçüm sormuyordu |
+| B22 | 0 | 0 | 0 | 0 | 2 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | sürüm 83: yumrukta büyücünün Charmed yasağı ve Frightened dezavantajı (`arcaneHand.ts`, `range.ts` `charmedAgainst`) |
+| B23 | 0 | 0 | 0 | 0 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | sürüm 83: metal silah/zırh yoksa save yok (tepki de harcanmaz); silah yoksa ceza metal zırhın AC'sine (`reactions.ts` `corrodeEvents`) |
+| B11 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | sürümsüz: yanlış bulgu: motor zaten yarı hasar veriyor; ölçüm hatası (ışın save'i `kind: save` etiketsiz), motor değişmedi |
+| B12 | 1 | 1 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | sürüm 83: sıçrama 3 + (slot − 6) |
+| B13 | 3 | 3 | 3 | 3 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | sürüm 83: büyü verisinde `m83` `allyAura`: büyücüde 30 ft yayılım, içindeki dostlar `syncAuras` ile yararlanır |
+| B14 | 1 | 1 | 1 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | sürüm 83: büyü verisinde `m83` `areaTargets: enemies` |
+| B15 | 1 | 1 | 1 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | sürüm 83: büyü verisinde `m83` `area83`: büyücü merkezli 30 ft yayılım, düşmanlar (`spellAreaAt`) |
+| B16 | 4 | 4 | 4 | 4 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | sürüm 83: süren buyruk (`commandPersist`) büyü süresince; Mass Suggestion `m83` Charmed |
+| B17 | 1 | 1 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | sürüm 83: büyü verisinde `m83` 600 tur |
+| B18 | 1 | 1 | 1 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | sürüm 83: büyü verisinde `m83` `smiteReveal`: hedefe konsantrasyona bağlı `revealed` |
+| B19 | 3 | 3 | 3 | 0 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | sürüm 83: `spell_cast.area.parts`, yüzey çözücüsü her türü ayrı işler |
+| B20 | 1 | 1 | 4 | 4 | 0 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | sürüm 83: alan tetiği olaylarında `zoneId`, duvar kesmesi `wallCut`: `incomingOf` hasar türünde element üretir |
+| U01 | 1 | 1 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | sürüm 83: büyü verisinde `m83` Charmed, yalnız DEX save dezavantajı |
+| U02 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | sürüm 84: kullanıcı kararı (2026-11-19): girdap alanı hedef yaratığın altıgeninde (su gerekmez), slotla büyür, STR save, yakalanma, çekme; Game Master anahtarı `controlWaterWhirlpool` (`girdap.ts`); taşkın/hendek/akış savaş dışı |
+| K01 | 20 | 20 | 20 | 20 | 22 | 26 | 0 | 0 | 0 | 0 | 0 | 0 | sürüm 83: kullanıcı kararı: `spellHarms` zarar vermeyen büyüyü ayırır, `checkReach` 83'te yasaklamaz |
+| K02 | 2 | 2 | 2 | 2 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | sürüm 83: kullanıcı kararı: `executeAreaCast` yayılım büyüsünde yapım anı save'i yok (`auraQuiet`) |
+| K03 | 3 | 3 | 3 | 3 | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | sürüm 83: kullanıcı kararı: Prone ve otomatik kritik 5 ft gücün yerinden; Arcane Sword `m83` güç modeli (`lingering: weapon`, 30 ft) |
+| K04 | 2 | 2 | 2 | 2 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | sürüm 83: kullanıcı kararı: yakalama etkisinde `startSave.skip` (yakalandığı tur); ilk tekrar sonraki turda |
 
 ## Yanlış dağılımı
 
@@ -530,7 +532,7 @@ Sembol: ✓ doğru, ✗ yanlış, ‼ çökme, ∅ uygulanmıyor, ? karar bekliy
 
 ## Yöntem
 
-- **Sahne:** düz 31×45 altıgen zemin (kale-onu haritası, "Düz zemin" ortamı: ortam kuralı yok; zemin, nesne ve alanlar temiz), güncel kural sürümü, varsayılan Game Master anahtarları ve ev kuralları. Ev kuralı `carpmaHasari` (varsayılan açık, SRD'de yok) itmeli alan bağlamlarına karışmasın diye ikinci düşman itme ekseninin dışında.
+- **Sahne:** düz 31×45 altıgen zemin, sahnenin kendi 5 ft'lik haritası (`src/sim/matris/izgara.ts`; "Düz zemin" ortamı: ortam kuralı yok; zemin, nesne ve alanlar temiz; oyunun haritalarına ve v2 ızgarasına bağlı değil), güncel kural sürümü, varsayılan Game Master anahtarları ve ev kuralları. Ev kuralı `carpmaHasari` (varsayılan açık, SRD'de yok) itmeli alan bağlamlarına karışmasın diye ikinci düşman itme ekseninin dışında.
 - **Büyücü:** 20. seviye, büyü DC 18, büyü saldırısı +10, büyü değiştiricisi +4, her seviyeden 4 slot, sınıf özelliği yok. **Hedef:** AC 15, 300 HP, save değiştiricileri 0, türü SRD metnine göre (Beast, Humanoid…). **Canavar saldırısının hedefi:** AC 15, 999 HP, save +5.
 - **Zar (kancalı Rng):** motorun zar istekleri amaçla yanıtlanır. Büyü saldırısı d20 tek zarda 8, çift zarda 2/16 (silah ve canavarda 19 ve 5/19); kip, motorun tuttuğu doğal zardan doğrulanır. Kritik 20, ıska 1. Save d20: başarısız 1, başarılı 20; dezavantaj sondası 19/3; yarım siper sondası 16 (yalnız +2 ile geçer), ¾ siper sondası 14 (yalnız +5 ile geçer). Hasar zarları yüze bağlı sabit (⌊yüz/2⌋ + 1: d4 3, d6 4, d8 5, d10 6, d12 7): toplam yalnız zar sayısına bağlı; zar ifadesi kanonik biçimde (yüz başına toplam zar + sabit) karşılaştırılır. Tepki ve seçim istemleri kancayla (Shield, Counterspell, Hellish Rebuke kullanılır; diğer tepkiler kullanılmaz).
 - **Kahin (beklenen):** SRD 5.2.1 kaydından (data/srd/spells.json, data/srd/weapons.json) otomatik ayrıştırma — saldırı/save türü, hasar zarı ve türü, yarı hasar, durumlar, süre, konsantrasyon, yukarı slot, kantrip kademesi, alan, hedef türü, "görebildiğin yaratık", "creatures of your choice", "Advantage if you or your allies are fighting it" — ve SRD metninden elle okunan özel tablo (`src/sim/matris/ozel.ts`: yapım anı ya da tetik davranışı, seçimli büyüler, Ice Knife patlaması, Acid Arrow ıskası…). Motor kodu kahinde kullanılmaz; motorun büyü verisi yalnız komutun biçimini (alan nişanı, seçim) belirlemek için okunur.
@@ -556,13 +558,14 @@ Kahin motoru haklı çıkarmak için değiştirilmez; her değişiklik SRD alın
 - **K01 kararı (kahin):** SRD 5.2.1 Charmed: "You can't attack the charmer or target the charmer with damaging abilities or magical effects." Kullanıcı kararı: yalnız saldırı ve zarar veren yetenek/büyü yasak; zarar vermeyen büyüler serbest. Kahin: saldırı zarlı büyü her zaman red; diğerleri SRD metninde hasar ifadesi varsa red, yoksa kabul (`srd.ts` `zararVerir`). Eskiden etki büyülerinin bu satırları "karar bekliyor", save büyülerininki (Hold Person, Blindness/Deafness, Command, Eyebite, Flesh to Stone, Hold Monster) koşulsuz "red" bekliyordu; ikisi de karara çekildi.
 - **K02 kararı (kahin):** Spirit Guardians "whenever the Emanation enters a creature's space and whenever a creature enters the Emanation or ends its turn there"; Conjure Woodland Beings aynı kalıp; yapım cümlesi yok. Kullanıcı kararı: save zamanı metne göre. Kahin yapımda hedefe etki beklemez (`ozel.ts` `yapim: { tur: 'yok' }`; eskiden "karar bekliyor").
 - **Karşılaştırma satırı (sürüm 82, son kahinle):** aynı son kahin ve ölçümle eski kurallar (`--kural-surumu 82`): önce/sonra farkının yalnız motor düzeltmelerinden geldiğini gösterir (82: yanlış 245, 83: 3). İlk ölçümden (235) farkı kahin/ölçüm düzeltmeleri ve K01–K04 kararları: karar bekleyen 29 satır karara göre doğru/yanlış sayılır; B22/B23 yeni bulgu satırları.
+- **Sahne ızgarası (Görev MATRIS-SAHNE, 2026-12-22):** sahne eskiden `kale-onu` haritasıyla kuruluyordu. Bu harita 145. sürümden beri 3 ft altıgenle açılıyor; konumlar ve beklenenler ise 5 ft altıgenle yazılıydı. Bu yüzden 145–157'de 198, 158–162'de 295 satır yanlış görünüyordu ("doğruluk %95,5"). Motor hatası değildi: aynı satırlar 5 ft sahnede 162 ve 164'te 6615/6615 doğru. Sahne artık kendi 5 ft haritasında; geçmişteki "GECE-TAM-TEST" kaydı bu sahneyle yeniden ölçüldü. 3 ft ızgara ayrı ölçülüyor: [`MEKANIK-MATRIS-3FT.md`](MEKANIK-MATRIS-3FT.md).
 - **Görünüm notu G01 (sonucu etkilemez; 2026-11-19 düzeltildi):** günlük save satırı kipi eskiden `mode` alanından "normal" yazıyordu; artık save olaylarındaki `modeWhy` ile kip rozeti ve neden satırı ("Dezavantaj: Restrained (DEX save)") gösteriliyor. Matris kipi yine atılan zardan ölçer.
 
 ## Kapsam ve sınırlar
 
 - 339 büyünün hepsi matriste; savaş dışı işaretli (ya da SRD'de 1 dakika ve üstü yapım süreli) büyüler tek satır: SRD etkisi savaşta anlamlıysa *uygulanmıyor*, değilse *doğru*.
 - Silah: SRD Weapons tablosunun 38 silahı + fırlatma biçimleri + Unarmed Strike, 5. seviye Fighter (STR 16, DEX 14), ustalık seçilmemiş (Graze, Topple… karışmasın diye).
-- Ölçülmeyenler: canavar saldırı ek etkileri (A2 envanteri ayrı), Multiattack, sınıf özellikleri (Sneak Attack, Rage…), sihirli eşyalar, çok altıgen gövde, irtifa/dikey, büyülerin sonraki turlardaki tekrarı (`spell_followup`), süren etkilerin sonraki zarlardaki sayısal katkısı (Bless +1d4 gibi: yalnız etkinin varlığı, süresi, konsantrasyon bağı ölçüldü), alan geometrisinin kenar altıgenleri (yalnız açıkça içeride/dışarıda konumlar).
+- Ölçülmeyenler: canavar saldırı ek etkileri (A2 envanteri ayrı), Multiattack, sınıf özellikleri (Sneak Attack, Rage…), sihirli eşyalar, çok altıgen gövde (3 ft raporunda), irtifa/dikey, büyülerin sonraki turlardaki tekrarı (`spell_followup`), süren etkilerin sonraki zarlardaki sayısal katkısı (Bless +1d4 gibi: yalnız etkinin varlığı, süresi, konsantrasyon bağı ölçüldü), alan geometrisinin kenar altıgenleri (yalnız açıkça içeride/dışarıda konumlar).
 - Telekinesis'in STR save'i yapılandırılmış olay (`save_resolved`) yerine günlük notuyla kaydediliyor; yalnız durum sonucu karşılaştırıldı.
 - "Doğru" bir senaryonun doğru olduğunu söyler; bütün zar kombinasyonlarını değil.
 - Yeniden üretmek için: `npx vite-node src/sim/mekanikMatris.ts -- --yaz`; tek büyü/saldırı ayrıntısı: `npx vite-node src/sim/mekanikMatris.ts -- --buyu "Fireball" --hepsi`; eski sürümle ölçüm: `-- --kural-surumu 82`; önce/sonra tablosuna aşama ekleme: `-- --etiket "Grup 1 sonrası"`.
