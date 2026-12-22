@@ -46,6 +46,8 @@ import { saveVs } from './te99Surum';
 // Görev KALE-DONGU-DUZELT: kanca kayıtları yaprak modülde (`reactionHooks.ts`); eski içe aktarmalar için yeniden dışa aktarılır.
 import { afterHooks, allyHitHooks, castHooks, hookSlots, targetHooks } from './reactionHooks';
 import { uzak166 } from './mesafe166';
+import { govde169On } from './govde169';
+import { govdeSigar169 } from './cagriYeri165';
 export { registerAfterAttack, registerAllyHit, registerCastHook, registerInk, registerStrikes, registerTargeted, strikeApi } from './reactionHooks';
 export type { AfterAttackHook, AllyHitHook, CastHook, Strikes, TargetedHook } from './reactionHooks';
 
@@ -495,6 +497,8 @@ function whirlwindEvents(state: BattleState, m: Combatant, spec: ReactionSpec): 
     const d = distance(h, m.pos);
     const ch = map.tiles[row]?.[col] ?? '#';
     if (d === 0 || d > r || taken.has(`${col},${row}`) || !WALKABLE.test(ch)) continue;
+    // MESAFE-GOVDE-3 (169+ ince ızgara): varışta bütün gövde boş, yürünebilir altıgenlere sığar.
+    if (govde169On(state) && !govdeSigar169(state, m, h, (x) => WALKABLE.test(map.tiles[x.row]?.[x.col] ?? '#'))) continue;
     const n = foes.filter((f) => adjacentFt(uzak166(state, f, { ...m, pos: h }), state)).length;
     if (!best || n > best.n || (n === best.n && d < best.d)) best = { h, n, d };
   }

@@ -11,9 +11,9 @@ import type { Rng } from '../rules/dice';
 import { enterCost, terrainOf, type TerrainType } from '../map/terrain';
 import { fail, finish, type CommandResult } from './common';
 import { applyEvents, speedHexes } from './reduce';
-import { checkMover, occupantAt, terrainAt } from './movement';
+import { arrivalEnterEvents, checkMover, occupantAt, terrainAt } from './movement';
 import { opportunityAttacks } from './features';
-import { checkEffect, enterHexEvents, fallEffect } from './maprules';
+import { checkEffect, fallEffect } from './maprules';
 import { fallReactions } from './reactions';
 import { climbs, fliesOrHovers, isAirborne } from './flight';
 import { climbDc, heightAt, heightDelta, heightFallRule, heightMoveRule, isCliff, katmanOn, layerActive, levelCost, levelFeet } from './heights';
@@ -111,7 +111,7 @@ function executeWallClimb(state: BattleState, actor: Combatant, from: Offset, to
   if ((s.combatants[actor.id]?.hp ?? 0) <= 0) return finish(state, events);
   push([{ type: 'moved', actorId: actor.id, path: [to], cost },
     { type: 'altitude_changed', targetId: actor.id, altitudeFt: endFt, label: kind === 'up' ? 'sur tepesine çıktı' : 'surdan indi', ...(endFt > 0 ? { stand: true as const } : {}) }]);
-  if (endFt === 0 && (s.combatants[actor.id]?.hp ?? 0) > 0) push(enterHexEvents(s, s.combatants[actor.id] as Combatant, to, rng).events);
+  if (endFt === 0 && (s.combatants[actor.id]?.hp ?? 0) > 0) push(arrivalEnterEvents(s, s.combatants[actor.id] as Combatant, from, to, rng));
   return finish(state, events);
 }
 
@@ -219,7 +219,7 @@ export function executeClimb(state: BattleState, actor: Combatant, to: Offset, r
     push(fr.events);
     push([fallEffect(me(), feet, rng, fr)]);
   }
-  if (me().hp > 0) push(enterHexEvents(s, me(), to, rng).events);
+  if (me().hp > 0) push(arrivalEnterEvents(s, me(), from, to, rng));
   return finish(state, events);
 }
 
@@ -256,7 +256,7 @@ function executeClimb59(state: BattleState, actor: Combatant, from: Offset, to: 
   push([{ type: 'moved', actorId: actor.id, path: [to], cost }]);
   if (upFt < 0 && heightFallRule(state)) push(fall(s, actor.id, -upFt, 'atlama', rng, { at: to, ...(alt ? { altitudeTo: 0 } : {}) }));
   else if (alt !== 0) push([{ type: 'altitude_changed', targetId: actor.id, altitudeFt: 0, label: upFt > 0 ? 'uçurumun üstüne çıktı' : 'indi' }]);
-  if (me().hp > 0) push(enterHexEvents(s, me(), to, rng).events);
+  if (me().hp > 0) push(arrivalEnterEvents(s, me(), from, to, rng));
   return finish(state, events);
 }
 

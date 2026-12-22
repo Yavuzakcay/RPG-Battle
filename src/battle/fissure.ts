@@ -43,6 +43,7 @@ import { registerCommandEnd } from './turnHooks';
 import { zoneSpecOf } from './zones';
 import type { BattleEvent, BattleState, Combatant, SpellZone } from './types';
 import { dataHexes, dikeyFtWithin, dikeyHexes, hexToFt, adjacentHexes } from '../rules/hexScale';
+import { ayak169, uzak169 } from './govde169';
 
 export const FISSURE_VERSION = 50;
 export const fissureOn = (s: Pick<BattleState, 'kuralSurumu'>): boolean => ruleVersion(s) >= FISSURE_VERSION;
@@ -319,7 +320,7 @@ export function fissureAim(s: BattleState, actor: Combatant, foes: Combatant[]):
   const baseCut = g.cutOf(pendingHexes);
   const before = g.label(baseCut);
   // Hedef: hatta düşmeyecek düşmanların altıgeni ve komşuları (yarığa düşen düşmana yol aranmaz).
-  const goalsOf = (cut: Uint8Array) => live.filter((f) => !cut[g.idx(f.pos as Offset)]).flatMap((f) => { const i = g.idx(f.pos as Offset); return [i, ...(g.nbrs[i] as number[])]; });
+  const goalsOf = (cut: Uint8Array) => live.filter((f) => !ayak169(s, f).some((h) => cut[g.idx(h)])).flatMap((f) => ayak169(s, f).flatMap((h) => { const i = g.idx(h); return [i, ...(g.nbrs[i] as number[])]; }));
   const reach = (comp: Int32Array, w: number, goals: number[]) => goals.some((x) => x === w || (comp[w] as number) >= 0 && comp[x] === comp[w]);
   let best: { at: Offset; dir: number; hexes: Offset[]; cut: number } | null = null;
   const seen = new Set<string>();
@@ -365,7 +366,7 @@ export function fissureClimbCommand(s: BattleState, actor: Combatant, foes: Comb
     const cost = moveCostFn(s, actor);
     const exits = neighbors(actor.pos, sizeOf(s)).filter((h) => !fissureAt(s, h) && !occupantAt(s, h, actor.id) && cost(h, actor.pos as Offset) !== null
       && need + (cost(h, actor.pos as Offset) as number) <= left);
-    const near = (h: Offset) => Math.min(99, ...foes.filter((f) => f.pos && f.hp > 0).map((f) => distance(h, f.pos as Offset)));
+    const near = (h: Offset) => Math.min(99, ...foes.filter((f) => f.pos && f.hp > 0).map((f) => uzak169(s, { ...actor, pos: h }, f)));
     const to = exits.sort((a, b) => near(a) - near(b) || a.row - b.row || a.col - b.col)[0];
     if (to) return { toFt: 0, to };
   }

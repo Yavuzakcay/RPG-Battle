@@ -19,7 +19,6 @@ import { applyEvents } from './reduce';
 import { compelEvents, pfegRepeatAdv } from './mind';
 import { canSee } from './maprules';
 import { ruleVersion } from './ruleVersion';
-import { distance } from '../rules/hex';
 import { lineOfFire } from './cover';
 import { strikeApi } from './reactions';
 import { teleportEvent, teleportHexes } from './teleport';
@@ -31,6 +30,7 @@ import type { ActiveEffect, BattleEvent, BattleState, Combatant } from './types'
 import { autoSucceedsType } from './spellVersion';
 import { saveVs } from './te99Surum';
 import { uzak166 } from './mesafe166';
+import { uzak169 } from './govde169';
 
 const profileOf = (c: Combatant) => damageProfile(c);
 
@@ -189,7 +189,7 @@ export function blinkReturnEvents(state: BattleState, id: string, rng: Rng): Bat
   const hexes = teleportHexes(state, c, { rangeFt: 10, sight: false });
   if (!hexes.length) return [];
   const foes = Object.values(state.combatants).filter((x) => x.side !== c.side && x.hp > 0 && x.pos);
-  const safety = (h: Offset) => (foes.length ? Math.min(...foes.map((f) => distance(f.pos as Offset, h))) : 0);
+  const safety = (h: Offset) => (foes.length ? Math.min(...foes.map((f) => uzak169(state, f, { ...c, pos: h }))) : 0);
   const here = safety(c.pos);
   const best = [...hexes].sort((a, b) => safety(b) - safety(a))[0];
   const suggested = best && safety(best) > here ? hexKey(best) : null;

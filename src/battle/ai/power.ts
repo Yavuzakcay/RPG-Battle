@@ -11,10 +11,10 @@
  */
 import aiData from '../../../data/yapay-zeka.json';
 import { spells } from '../../data';
-import { distance } from '../../rules/hex';
 import { adjacentFt, adjacentHexes, ftToHex } from '../../rules/hexScale';
 import type { BattleState, Combatant, Side } from '../types';
 import { cmpCode } from '../../rules/order';
+import { uzak169 } from '../govde169';
 
 const P = (aiData as unknown as { guc: GucParams }).guc;
 
@@ -222,7 +222,7 @@ function sidePower(state: BattleState, side: Side, all: Combatant[]): Omit<SideP
   const foesPos = all.filter((c) => c.side !== side && c.pos);
   for (const c of list) {
     if (!c.pos || !foesPos.length) { contact = Math.min(contact, 0); continue; }
-    const near = Math.min(...foesPos.map((f) => distance(c.pos!, f.pos!)));
+    const near = Math.min(...foesPos.map((f) => uzak169(state, c, f)));
     const sp = ftToHex(speedOf(c), state);
     const t = adjacentFt(near, state) ? 0 : sp > 0 ? Math.ceil((near - adjacentHexes(state)) / sp) : P.temasTavanTur;
     contact = Math.min(contact, t);
