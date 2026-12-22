@@ -32,6 +32,10 @@ describe('Kuyruk 42: geçmişler', () => {
       expect(s('akhalat-korsani')).toContain('Akhalat'); expect(s('akhalat-korsani')).not.toContain('Khadyrga');
       expect(s('denizci')).toContain('Khadyrga'); expect(s('denizci')).not.toContain('Akhalat');
       expect(s('soylu')).toContain('Saf Kent');
+      for (const id of ['criminal', 'soldier']) expect(s(id), id).toContain('Saf Kent');
+      expect(s('sage')).toContain(l === 'tr' ? 'Batakvadi' : 'Bogvale');
+      for (const id of ['buz-madencisi', 'gezgin-ozan']) { expect(s(id), id).toContain(l === 'tr' ? 'Taş Eyer' : 'Stonesaddle'); expect(s(id), id).toContain('Karkedon'); }
+      expect(s('tuccar')).toContain('Khadyrga');
       for (const b of backgrounds) expect(b.summary[l], b.id).not.toMatch(/Beyaz Şehir|White City|Pure City|Marble City/);
     }
   });

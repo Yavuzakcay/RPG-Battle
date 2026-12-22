@@ -24,8 +24,8 @@
         "en": "Calligrapher's Supplies"
       },
       "summary": {
-        "tr": "Bir tapınakta yetiştin. Zekâ, Bilgelik ya da Karizma artar; Cleric listesinden iki cantrip ve bir 1. seviye büyü (Magic Initiate); Sezgi ve Din becerileri.",
-        "en": "You served in a temple. Raises Intelligence, Wisdom or Charisma; two Cleric cantrips and one level 1 spell (Magic Initiate); Insight and Religion."
+        "tr": "Bir tapınakta yetiştin; eski tapınaklar artık şifahane olsa da ayinleri ve duaları sürdürenlerin arasında büyüdün. Zekâ, Bilgelik ya da Karizma artar; Cleric listesinden iki cantrip ve bir 1. seviye büyü (Magic Initiate); Sezgi ve Din becerileri.",
+        "en": "You were raised among those who kept the old rites alive, in a temple that is now mostly a healing house. Raises Intelligence, Wisdom or Charisma; two Cleric cantrips and one level 1 spell (Magic Initiate); Insight and Religion."
       }
     },
     {
@@ -50,8 +50,8 @@
         "en": "Thieves' Tools"
       },
       "summary": {
-        "tr": "Karanlık sokaklarda yaşadın. Çeviklik, Dayanıklılık ya da Zekâ artar; Alert ile inisiyatifte yetkinlik bonusu; El Çabukluğu ve Gizlilik becerileri.",
-        "en": "You lived in dark alleys. Raises Dexterity, Constitution or Intelligence; Alert adds your Proficiency Bonus to Initiative; Sleight of Hand and Stealth."
+        "tr": "Saf Kent'in karanlık sokaklarında ya da bir şehrin surlarının dışındaki kamplarda yaşadın; çoğu zaman kötülükten değil, adaletsiz bir düzenden kaçarak. Çeviklik, Dayanıklılık ya da Zekâ artar; Alert ile inisiyatifte yetkinlik bonusu; El Çabukluğu ve Gizlilik becerileri.",
+        "en": "You lived in the dark alleys of Saf Kent or in camps outside a city's walls, often fleeing an unjust order rather than evil itself. Raises Dexterity, Constitution or Intelligence; Alert adds your Proficiency Bonus to Initiative; Sleight of Hand and Stealth."
       },
       "toolId": "thieves-tools"
     },
@@ -78,8 +78,8 @@
         "en": "Calligrapher's Supplies"
       },
       "summary": {
-        "tr": "Kütüphanelerde, eski metinlerin başında büyüdün. Dayanıklılık, Zekâ ya da Bilgelik artar; Wizard listesinden iki cantrip ve bir 1. seviye büyü (Magic Initiate); Arcana ve Tarih becerileri.",
-        "en": "You grew up among libraries and old texts. Raises Constitution, Intelligence or Wisdom; two Wizard cantrips and one level 1 spell (Magic Initiate); Arcana and History."
+        "tr": "Batakvadi'nin üniversite salonlarında ya da bir şehrin kütüphanelerinde, eski metinlerin başında büyüdün. Dayanıklılık, Zekâ ya da Bilgelik artar; Wizard listesinden iki cantrip ve bir 1. seviye büyü (Magic Initiate); Arcana ve Tarih becerileri.",
+        "en": "You grew up in the university halls of Bogvale or the libraries of a city, over old texts. Raises Constitution, Intelligence or Wisdom; two Wizard cantrips and one level 1 spell (Magic Initiate); Arcana and History."
       }
     },
     {
@@ -104,8 +104,8 @@
         "en": "One kind of Gaming Set"
       },
       "summary": {
-        "tr": "Bir orduda savaşmayı öğrendin. Güç, Çeviklik ya da Dayanıklılık artar; Savage Attacker ile turda bir kez silah hasarını iki kez atıp iyisini seçersin; Atletizm ve Gözdağı becerileri.",
-        "en": "You trained in an army. Raises Strength, Dexterity or Constitution; Savage Attacker rolls weapon damage twice once per turn, keeping the better; Athletics and Intimidation."
+        "tr": "Saf Kent'in, Tenhausser'ın ya da Khadyrga'nın birliklerinden birinde savaşmayı öğrendin. Güç, Çeviklik ya da Dayanıklılık artar; Savage Attacker ile turda bir kez silah hasarını iki kez atıp iyisini seçersin; Atletizm ve Gözdağı becerileri.",
+        "en": "You trained in the ranks of Saf Kent, Tenhausser or Khadyrga. Raises Strength, Dexterity or Constitution; Savage Attacker rolls weapon damage twice once per turn, keeping the better; Athletics and Intimidation."
       }
     },
     {
@@ -131,8 +131,8 @@
         "en": "Mason's Tools"
       },
       "summary": {
-        "tr": "Buzul ile Dağ arasındaki donmuş damarlarda kazma salladın, göçükleri ve soğuğu tanırsın. Güç, Dayanıklılık ya da Bilgelik artar; Savage Attacker; Hayatta Kalma ve Araştırma.",
-        "en": "You swung a pick in the frozen veins between the Glacier and the Mountains, and you know cave-ins and cold. Raises Strength, Constitution or Wisdom; Savage Attacker; Survival and Investigation."
+        "tr": "Buzul ile Dağ arasındaki donmuş damarlarda, Taş Eyer'in loncaları ya da Karkedon'un kampları yanında kazma salladın; göçükleri ve soğuğu tanırsın. Güç, Dayanıklılık ya da Bilgelik artar; Savage Attacker; Hayatta Kalma ve Araştırma.",
+        "en": "You swung a pick in the frozen veins between the Glacier and the Mountains, beside Stonesaddle's guilds or Karkedon's camps, and you know cave-ins and cold. Raises Strength, Constitution or Wisdom; Savage Attacker; Survival and Investigation."
       }
     },
     {
@@ -159,8 +159,8 @@
         "en": "Carpenter's Tools"
       },
       "summary": {
-        "tr": "Orman kıyısında tarla sürdün, hayvan baktın; ninenden kalan bereket duaları dilinde. Güç, Dayanıklılık ya da Bilgelik artar; Druid listesinden Magic Initiate; Hayvan Terbiyesi ve Doğa.",
-        "en": "You ploughed fields and kept animals on the forest edge, your grandmother's harvest prayers still on your lips. Raises Strength, Constitution or Wisdom; Magic Initiate (Druid); Animal Handling and Nature."
+        "tr": "Orman kıyısında tarla sürdün, hayvan baktın; geçim hep dardı ama ninenden kalan bereket duaları dilinde. Güç, Dayanıklılık ya da Bilgelik artar; Druid listesinden Magic Initiate; Hayvan Terbiyesi ve Doğa.",
+        "en": "You ploughed fields and kept animals on the forest edge; living was always tight, but your grandmother's harvest prayers stayed on your lips. Raises Strength, Constitution or Wisdom; Magic Initiate (Druid); Animal Handling and Nature."
       }
     },
     {
@@ -186,8 +186,8 @@
         "en": "Cartographer's Tools"
       },
       "summary": {
-        "tr": "Çöl kervanlarıyla vaha vaha mal taşıdın; pazarlık ve yalan sezmek senin ekmeğin. Çeviklik, Zekâ ya da Karizma artar; Skilled; İkna ve Sezgi.",
-        "en": "You hauled goods oasis to oasis with the desert caravans; haggling and sniffing out lies were your bread. Raises Dexterity, Intelligence or Charisma; Skilled; Persuasion and Insight."
+        "tr": "Khadyrga'nın pazarlarından çöl kervanlarıyla vaha vaha mal taşıdın; haraç ve rüşvet payını hesaba katmayı, pazarlık etmeyi ve yalan sezmeyi iyi bilirsin. Çeviklik, Zekâ ya da Karizma artar; Skilled; İkna ve Sezgi.",
+        "en": "You hauled goods from Khadyrga's markets oasis to oasis with the desert caravans, knowing how to count in the tolls and bribes, haggle and sniff out lies. Raises Dexterity, Intelligence or Charisma; Skilled; Persuasion and Insight."
       }
     },
     {
@@ -241,8 +241,8 @@
         "en": "One Musical Instrument"
       },
       "summary": {
-        "tr": "Dağ hanlarında ve cüce salonlarında türkü söyleyip masal anlattın; birkaç sihirli numara da öğrendin. Çeviklik, Zekâ ya da Karizma artar; Wizard listesinden Magic Initiate; Gösteri ve Aldatma.",
-        "en": "You sang and told tales in mountain inns and dwarven halls, and picked up a few magic tricks. Raises Dexterity, Intelligence or Charisma; Magic Initiate (Wizard); Performance and Deception."
+        "tr": "Dağ hanlarında, Taş Eyer ve Karkedon'un salonlarında türkü ve destan söyledin; birkaç sihirli numara da öğrendin. Çeviklik, Zekâ ya da Karizma artar; Wizard listesinden Magic Initiate; Gösteri ve Aldatma.",
+        "en": "You sang songs and epics in mountain inns and in the halls of Stonesaddle and Karkedon, and picked up a few magic tricks. Raises Dexterity, Intelligence or Charisma; Magic Initiate (Wizard); Performance and Deception."
       }
     },
     {
@@ -269,8 +269,8 @@
         "en": "Herbalism Kit"
       },
       "summary": {
-        "tr": "Bataklık köylerinde ateşli hastaların başında bekledin, ot topladın, yara sardın. Dayanıklılık, Bilgelik ya da Karizma artar; Cleric listesinden Magic Initiate; Tıp ve Doğa.",
-        "en": "You sat with fevered patients in the swamp villages, gathered herbs and bound wounds. Raises Constitution, Wisdom or Charisma; Magic Initiate (Cleric); Medicine and Nature."
+        "tr": "Bataklık köylerinde, eski tapınaktan dönme şifahanelerde ateşli hastaların başında bekledin, ot topladın, yara sardın. Dayanıklılık, Bilgelik ya da Karizma artar; Cleric listesinden Magic Initiate; Tıp ve Doğa.",
+        "en": "You sat with fevered patients in the healing houses the swamp villages made of their old temples, gathered herbs and bound wounds. Raises Constitution, Wisdom or Charisma; Magic Initiate (Cleric); Medicine and Nature."
       }
     },
     {
@@ -296,8 +296,8 @@
         "en": "Leatherworker's Tools"
       },
       "summary": {
-        "tr": "Ork kamplarının ve kemik açıklıklarının arasında iz sürdün, tuzak kurdun, nöbetçiyi önce sen gördün. Çeviklik, Dayanıklılık ya da Bilgelik artar; Alert; Hayatta Kalma ve Algı.",
-        "en": "You tracked between orc camps and bone clearings, set snares and always spotted the sentry first. Raises Dexterity, Constitution or Wisdom; Alert; Survival and Perception."
+        "tr": "Ork kamplarının ve kemik açıklıklarının arasında iz sürdün, tuzak kurdun, nöbetçiyi önce sen gördün; peşindeki kaçakların kimi suçlu, kimi adaletsiz bir sürgünün kurbanıydı. Çeviklik, Dayanıklılık ya da Bilgelik artar; Alert; Hayatta Kalma ve Algı.",
+        "en": "You tracked between orc camps and bone clearings, set snares and always spotted the sentry first; some of those you hunted were guilty, some victims of an unjust exile. Raises Dexterity, Constitution or Wisdom; Alert; Survival and Perception."
       }
     },
     {
