@@ -89,7 +89,7 @@ Hedefler kadronundur, boss tek başına ayrıca raporlanır. Pilot: Hodbin ve Ya
 
 **Tür doğrulaması:** 24 iblis refakatçisi Fiend, 24 melek refakatçisi Celestial (`data/srd/monsters.json`); değişiklik gerekmedi.
 
-**Elmas Kabuk (Cebin, onaylandı; PR2'de):** AC 14; tek vuruşun ham toplamı 10'un altındaysa hasar yok; B/P/S (büyülü dahil) yarıya iner; force ve psychic geçer. Alan büyüsünde
+**Elmas Kabuk (Cebin, onaylandı; PR2'de):** AC 14; tek vuruşun ham toplamı (saldırının ek zarları ve Smite dahil) 10'un altındaysa hasar yok; B/P/S (büyülü dahil) yarıya iner; force ve psychic geçer. Alan büyüsünde
 hedefe gelen hasar, çok ışınlı büyüde her ışın ayrı örnektir. Süregelen hasar, aura ve zemin eşiğe takılmaz, yalnız direnç uygulanır. Yapay zekâ beklenen hasarı kabuktan geçirir. Ayrıntı xlsx "Zırh" sayfasının altında.
 
 ## Yolda bulunan hata (ayrı görev)

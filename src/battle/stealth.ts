@@ -33,6 +33,7 @@ import { havaArada, havaYagmur } from './hava';
 import { sightSenseFt } from './sight';
 import { canSee, darkvisionOf, dimLightOn, isUnlit, litHexes, mapHideSources, nightStealth, perceivedLevel, ruleNumber, ruleOf, trapHexes } from './maprules';
 import { distance, neighbors } from '../rules/hex';
+import { hexGap165 } from './mesafe165';
 import { combineModes } from '../rules/modes';
 import { terrainAt } from './movement';
 import { applyEvents } from './reduce';
@@ -91,7 +92,7 @@ const watching = (w: Combatant, of: Combatant): boolean =>
 export function rainPenalty(state: BattleState, watcher: Combatant, at: Offset): number {
   if (!havaYagmur(state) || !havaArada(state, watcher.pos, at)) return 0;
   const ft = watcher.pos ? sightSenseFt(state, watcher) : 0;
-  return ft > 0 && watcher.pos && hexToFt(distance(watcher.pos, at), state) <= ft ? 0 : s2rules.hafifOrtu.passivePenalty;
+  return ft > 0 && watcher.pos && hexToFt(hexGap165(state, watcher, watcher.pos, at), state) <= ft ? 0 : s2rules.hafifOrtu.passivePenalty;
 }
 
 /** Gözcünün pasif Algısı (10 + Algı); gece ışıksız altıgendeki hedefe karşı karanlık görüşsüzse ceza. */

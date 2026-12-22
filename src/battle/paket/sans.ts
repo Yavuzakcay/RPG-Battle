@@ -33,7 +33,18 @@ export interface PkSans {
   reaction?: boolean;
 }
 
-const prims = (c: Combatant, tur: string) => (c.paket?.ozellikler ?? []).flatMap((f) => f.ilkeller.map((p, i) => ({ f, p, i }))).filter((x) => x.p.tur === tur);
+type Paket = NonNullable<Combatant['paket']>;
+type PrimRow = { f: Paket['ozellikler'][number]; p: Paket['ozellikler'][number]['ilkeller'][number]; i: number };
+/** Paket verisi savaşta değişmez nesne: (paket, tür) başına bir kez süzülür (her olayda sorulur; YZ süresi, MAHSER-YOL-A PR2b). */
+const primCache = new WeakMap<Paket, Map<string, PrimRow[]>>();
+const prims = (c: Combatant, tur: string): PrimRow[] => {
+  if (!c.paket) return [];
+  let m = primCache.get(c.paket);
+  if (!m) { m = new Map(); primCache.set(c.paket, m); }
+  let v = m.get(tur);
+  if (!v) { v = (c.paket.ozellikler ?? []).flatMap((f) => f.ilkeller.map((p, i) => ({ f, p, i }))).filter((x) => x.p.tur === tur); m.set(tur, v); }
+  return v;
+};
 const resKey = (c: Combatant, id: string) => c.paket?.kaynaklar?.[id] ?? id;
 const ready = (c: Combatant) => c.hp > 0 && c.life !== 'dead' && !c.summon?.gone && !isIncapacitated(c.conditions);
 

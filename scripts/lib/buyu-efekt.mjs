@@ -236,7 +236,7 @@ export function e2Visual(ctx, s, m) {
   const eh = B.etkiHalka?.[id];
   if (eh && ctx.fx(eh.sprite)) keys.push(`aura:${eh.sprite}`);
   const c = B.cagirRenk?.[id];
-  if (c && m.kind === 'summon' && ctx.fx(c.sprite)) keys.push(`cagir:${c.sprite}+ton`);
+  if (c && m.kind === 'summon' && ctx.fx(c.sprite)) keys.push(`cagir:${c.sprite}${c.ton ? '+ton' : ''}`);
   const dt = m.damageType;
   const shape = s.area?.shape;
   if (!keys.length && s.area && (m.kind === 'save' || m.kind === 'sleep') && !m.zone && dt) {

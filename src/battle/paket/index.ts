@@ -5,7 +5,7 @@
  * yapay zekâ açıklayıcısı (`ai/actions.ts`; puan kuru çalıştırmayla). Tanımsız/kapalı ilkel çökmez, etkisiz kalır.
  * Saf; zar `rng` ile. Paketsiz savaşta kancalar hiçbir olay üretmez.
  */
-import { tekParca } from '../elmasKabuk';
+import { tekParca, vurusaEkle } from '../elmasKabuk';
 import { gap64 } from '../adjacency';
 import { adjacentFt, ftToHex, hexToFt } from '../../rules/hexScale';
 import { damageProfile as profileOf, fail, finish, type CommandResult } from '../common';
@@ -27,6 +27,7 @@ import { applyEvents } from '../reduce';
 import { turnKey } from '../economy';
 import { surfaceEvent } from '../surfaces';
 import { damageEffect, hitEffect } from '../maprules';
+import { terrainAt } from '../movement';
 import { isAirborne } from '../flight';
 import { barrierEvents } from '../barriers';
 import { sizeRank } from '../forced';
@@ -66,6 +67,8 @@ import { binekMb7On } from '../binekSurum';
 import { binekMb2On } from '../binekMb2Surum';
 import { mountRuleOf } from '../riderCore';
 import { lateSummonEvents } from '../monsterSetup';
+import { mesafe165On } from '../mesafe165';
+import { cagriYerleri165 } from '../cagriYeri165';
 import { olayTaramasi, olayTuruOf, olayUygun, type Olay136 } from './p136';
 import { yakindaOn } from '../yakindaSurum';
 import { paket155On } from '../paket155Surum';
@@ -211,11 +214,13 @@ function saveEvent(state: BattleState, c: Ctx, t: Combatant, dice: string | null
   const roll = dice && (!success || half) ? rollDice(dice, rollTag(c.rng, { kind: 'damage', by: c.actor.id })) : { rolls: [] as number[], total: 0 };
   const raw = save ? saveDamage(t, ab, success, roll.total, half) : roll.total;
   const adj = raw > 0 ? adjustDamage(raw, type, profileOf(t)) : { amount: 0, note: null };
-  const fx = damageEffects(t, adj.amount, type, false, c.rng, undefined, tekParca(raw, adj.amount, type));
+  // MAHSER-YOL-A PR2b: isabetin kurtulmasız ek hasarı o isabetle tek hasar örneği (Elmas Kabuk).
+  const kb = !save && !c.manual && c.hit?.id === t.id ? vurusaEkle(state.combatants[c.actor.id] ?? c.actor, t, raw, adj.amount, type) : { vurus: tekParca(raw, adj.amount, type), geri: 0 };
+  const fx = damageEffects(t, adj.amount + kb.geri, type, false, c.rng, undefined, kb.vurus);
   return {
     success,
     ev: { type: 'save_resolved', actorId: c.actor.id, targetId: t.id, label: nameOf(c), ability: ab, dc, mode: sv ? saveMode('normal', t, ab, c.actor, saveCtx77) : 'normal', reasons: [],
-      d20: sv?.d20?.rolls ?? [], natural: sv?.d20?.kept ?? null, total: sv?.total ?? 0, success, damageRolls: roll.rolls, rawDamage: roll.total, appliedDamage: adj.amount,
+      d20: sv?.d20?.rolls ?? [], natural: sv?.d20?.kept ?? null, total: sv?.total ?? 0, success, damageRolls: roll.rolls, rawDamage: roll.total, appliedDamage: adj.amount + kb.geri,
       damageType: type, damageNote: adj.note, targetHpAfter: fx.hpAfter, conditionsAdded: [], effects: fx.effects, ...(sv?.extra ? { bonusDice: sv.extra } : {}) },
   };
 }
@@ -785,8 +790,11 @@ function creatureMonster(def: Record<string, unknown>, owner: Combatant, monster
 }
 
 /** Sahibine en yakın boş altıgen (menzil içinde). */
-function freeHexNear(state: BattleState, owner: Combatant, rangeFt: number, prefer?: Offset): Offset | null {
+function freeHexNear(state: BattleState, owner: Combatant, rangeFt: number, prefer?: Offset, size?: Combatant['size']): Offset | null {
   if (!state.map || !owner.pos) return null;
+  // MESAFE-GOVDE-3FT (165+ ince ızgara): çağıranın gövdesinin dışında, çağrılanın gövdesi sığacak biçimde; menzil gövdeden.
+  if (size && mesafe165On(state)) return cagriYerleri165(state, { size: owner.size, pos: owner.pos }, size, 1, Math.max(1, Math.floor(ftToHex(rangeFt, state))),
+    (h) => !'#WwLl'.includes(state.map?.tiles[h.row]?.[h.col] ?? '#') && terrainAt(state, h).movement !== 'blocked', prefer)[0] ?? null;
   const taken = new Set(Object.values(state.combatants).filter((x) => x.pos && !x.summon?.gone && x.hp > 0).map((x) => `${x.pos?.col},${x.pos?.row}`));
   const cands = hexesAround(state, prefer ?? owner.pos, Math.max(1, Math.floor(ftToHex(rangeFt, state))))
     .filter((h) => !taken.has(`${h.col},${h.row}`) && hexToFt(distance(owner.pos as Offset, h), state) <= rangeFt && !'#WwLl'.includes(state.map?.tiles[h.row]?.[h.col] ?? '#'))
@@ -835,7 +843,7 @@ function summonEvents(state: BattleState, c: Ctx): BattleEvent[] | string {
   for (let k = 0; k < count; k++) {
     const corpse = olenden ? corpses[k] : undefined;
     if (corpse) { const used: BattleEvent = { type: 'trait_turn', actorId: a.id, trait: `pk-ceset:${corpse.id}`, key: 'kullanildi' }; out.push(used); cur = applyEvents(cur, [used]); }
-    const at = corpse?.pos ?? (state.map ? freeHexNear(cur, a, ft(p, 'menzilFt', a), k === 0 ? c.to : undefined) : null);
+    const at = corpse?.pos ?? (state.map ? freeHexNear(cur, a, ft(p, 'menzilFt', a), k === 0 ? c.to : undefined, monster.size) : null);
     if (state.map && !at) break;
     let n = 1;
     while (cur.combatants[`${a.id}-cagri${n}`]) n++;

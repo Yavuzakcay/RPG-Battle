@@ -47,7 +47,7 @@ export function expectedKeys(spell: Spell): string[] {
   const out: string[] = [];
   const f = SPELL_FX[id];
   if (f) out.push(f.yol === 'isaret' ? `simge:${simgeSprite('isaret', f.simge)?.id}` : f.sprite!);
-  const T = B as unknown as { zemin?: Record<string, string>; auraBuyu?: Record<string, { sprite: string }>; cagirRenk?: Record<string, { ton: string }>;
+  const T = B as unknown as { zemin?: Record<string, string>; auraBuyu?: Record<string, { sprite: string }>; cagirRenk?: Record<string, { sprite: string; ton?: string }>;
     koni?: Record<string, { sprite: string }>; darbeTon?: Record<string, string>; isin: Record<string, string> };
   if (T.zemin?.[id] && m.zone) out.push(`zemin:${T.zemin[id]}`);
   // Kuyruk E4b: duvar bağlaması (`duvar[<id>]`; sürdüren alan duvar parçası olarak çizilir).
@@ -57,7 +57,7 @@ export function expectedKeys(spell: Spell): string[] {
   // Kuyruk E5: süren etkiye bağlı döngü (`etkiHalka`; çizimde `aura:` anahtarı).
   const EH = (B as unknown as { etkiHalka?: Record<string, { sprite: string }> }).etkiHalka?.[id];
   if (EH) out.push(`aura:${EH.sprite}`);
-  if (T.cagirRenk?.[id] && m.kind === 'summon') out.push(`ton:${T.cagirRenk[id]!.ton}`);
+  if (T.cagirRenk?.[id] && m.kind === 'summon') out.push(T.cagirRenk[id]!.ton ? `ton:${T.cagirRenk[id]!.ton}` : T.cagirRenk[id]!.sprite);
   const dt = m.damageType;
   const shape = spell.area?.shape;
   if (!out.length && spell.area && (m.kind === 'save' || m.kind === 'sleep') && !m.zone && dt) {
@@ -96,6 +96,11 @@ const PREP: Array<[(s: BattleState) => BattleState, (s: BattleState) => Partial<
   [(s) => s, () => ({ targetId: 'N' })],
   [(s) => s, () => ({ targetId: 'E' })],
   [(s) => s, () => ({ targetId: 'F' })],
+  // EFEKT-KESIM-1: kurulum ritüelleri (Find Familiar, Animate Dead), ağaçtan ağaca Tree Stride, büyü kopyalayan Wish.
+  [(s) => ({ ...s, status: 'setup' }), () => ({ form: 'owl' })],
+  [(s) => ({ ...s, status: 'setup' }), () => ({ form: 'skeleton' })],
+  [(s) => ({ ...s, map: { ...s.map!, tiles: OPEN.map((r, i) => (i === 4 ? `${r.slice(0, 6)}a${r.slice(7, 12)}a${r.slice(13)}` : r)) } }), () => ({ targetHex: o(12, 5) })],
+  [(s) => s, () => ({ choice: 'Fireball', targetHex: o(12, 5) })],
 ];
 const ATTEMPTS: Array<(s: BattleState) => Partial<Command>> = [
   () => ({ targetId: 'B' }),

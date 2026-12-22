@@ -1,7 +1,7 @@
 // Görev E1: efekt sayfası kesim yardımcıları (parlaklık alfası, karanlık kesim, oluk koşuları).
 import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
-import { cuts, e2Text, effectRecord, gutterRuns, lumAlpha } from './efekt-sayfa.mjs';
+import { cuts, e2Text, effectRecord, gutterRuns, keepsFile, lumAlpha } from './efekt-sayfa.mjs';
 
 describe('efekt sayfası kesimi', () => {
   it('parlaklık alfası: (max − 12) / 243, 0..1', () => {
@@ -47,6 +47,13 @@ describe('kesim → kayıt gidiş-dönüşü (alan kaybı yok)', () => {
     const rec = JSON.parse(fs.readFileSync('data/efekt-e2.json', 'utf8')).efektler['efekt-zemin-deprem-yarigi'];
     expect(T.sayfalar[rec.kaynak].alfa['zemin-deprem-yarigi']).toBe(0.64);
     expect(rec).toMatchObject({ alfa: 0.64, ton: ['#28120e', '#802c16'] });
+  });
+  it('koru: ham sayfadan üretilemeyen şeridin var olan dosyası toplu kesimde yazılmaz', () => {
+    const spec = T.sayfalar['efekt-tek-kare-3'];
+    expect(keepsFile(spec, 'rozet-hipnoz', 'public/efekt/efekt-rozet-hipnoz.webp')).toBe(true);
+    expect(keepsFile(spec, 'rozet-hipnoz', 'public/efekt/yok.webp')).toBe(false);
+    expect(keepsFile(spec, 'rozet-uyku', 'public/efekt/efekt-rozet-uyku.webp')).toBe(false);
+    for (const s of Object.values(T.sayfalar)) for (const ad of s.koru ?? []) expect(s.adlar, ad).toContain(ad);
   });
   it('data/sprite-esleme.json efektler: her kayıt kesim tablosundan aynı', () => {
     const recs = JSON.parse(fs.readFileSync('data/sprite-esleme.json', 'utf8')).efektler;
