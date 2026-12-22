@@ -15,9 +15,10 @@ import { rollDice, rollTag, type Rng } from './dice';
 import { SKILL_IDS, SKILLS, type Skill } from './skills';
 import { backgroundById, backgroundOf, backgroundSkills, bonusesOf, magicInitiateProblems, otherSkillMax, speciesSkillChoice } from './backgrounds';
 import { MAX_ATTUNED, attunementCount, bareScores, classLockMet, classSkillProblem, deriveStats, finalScores, proficientSkills, requirementMet, spellSlotsFor, type CharacterSheet, type Scores } from './stats';
-import { advancementIssues, featEffects, fitAdvancements, isStyleChoice, knownClasses, sheetFeatCtx, sheetFeats, slottedSheet, speciesFeatClash, type Advancement } from './advancement';
+import { activeSheet, advancementIssues, featEffects, fitAdvancements, isStyleChoice, knownClasses, sheetFeatCtx, sheetFeats, slottedSheet, speciesFeatClash, type Advancement } from './advancement';
 import { classesOf, isMultiSheet as isMulticlass, mcImpl } from './mcHook';
 import { classKit, gainedFeatures, optionTraining, subclassLevel, subclassesOf, tableValue } from './classFeatures';
+import { subclassMissing } from './subclasses';
 import { masteryProblems } from './mastery';
 import { carryLoad, type CarryRule } from './carry';
 import { offHandProblem } from './hands';
@@ -303,7 +304,8 @@ export function classScoped(s: CharacterSheet): CharacterSheet {
  * gelenler boş yuvalarına döner. Geçmişin feat'iyle çakışan tür feat'i boşalır. Değişiklik yoksa aynı nesne.
  */
 export function settleAdvancements(c: SavedCharacter, restore = false): SavedCharacter {
-  const s = speciesFeatClash(c.sheet) ? { ...c.sheet, speciesFeat: undefined } : c.sheet;
+  const missing = classesOf(c.sheet).some((e) => subclassMissing(e.classId, e.subclassId));
+  const s = speciesFeatClash(c.sheet) && !missing ? { ...c.sheet, speciesFeat: undefined } : c.sheet;
   if (!knownClasses(s)) return c;
   const old = c.looseAdvancements ?? [];
   const back = restore ? old : [];
@@ -398,8 +400,8 @@ export interface CharacterIssue { step: BuilderStep; text: string; slot?: string
 export function characterIssues(c0: SavedCharacter, opts: { carryRule?: CarryRule } = {}): CharacterIssue[] {
   // Görev K20: eski kayıtta Skilled becerileri diğer becerilerin içinde.
   const c = normalizeFeatSkills(c0);
-  // Görev K17: başka sınıfa ait seçimler sessizce yok sayılır.
-  const s = classScoped(c.sheet);
+  // Görev K17: başka sınıfa ait seçimler sessizce yok sayılır; OLUSTURUCU-YUVA-HATASI: yuvaya oturmayan seçimler de.
+  const s = activeSheet(classScoped(c.sheet));
   // Görev MC2: çoklu sınıf (tek sınıfta `entries` tek öğe, aşağıdaki denetimler eskisi gibi).
   const multi = isMulticlass(s);
   const entries = classesOf(s);
@@ -615,7 +617,7 @@ export function needsSubclass(s: Pick<CharacterSheet, 'classId' | 'level'>): boo
 /** Oluşturucunun formu kayıtlı karaktere çevirmesi: beceri listesi sınıf + diğerleri. */
 /** Görev K20: Skilled'ın gerektirdiği beceri sayısı (seçili feat'lerden; sınıf bilinmiyorsa 0). */
 export function featSkillCount(c: SavedCharacter): number {
-  return classes.some((k) => k.id === c.sheet.classId) ? featEffects(sheetFeats(c.sheet)).extraSkills : 0;
+  return classes.some((k) => k.id === c.sheet.classId) ? featEffects(sheetFeats(activeSheet(c.sheet))).extraSkills : 0;
 }
 
 /**

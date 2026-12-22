@@ -52,7 +52,7 @@ import { activeItemNames, armorProficient, effectItemNames, deriveStats, raceRes
 import { bindNameOf, muhurSlot, slotAllowsBind } from '../rules/sigilSlot';
 import { armor, getClass, getMonster, getRace, items, spells, weapons, type Lineage, type MasteryId, type Monster, type ReactionMechanic } from '../data';
 import { lineageOf, lineageSpells, raceDarkvision } from '../rules/lineage';
-import { featEffects, sheetFeats } from '../rules/advancement';
+import { activeSheet, featEffects, sheetFeats } from '../rules/advancement';
 import { backgroundById, featFreeSpells, featResources, magicInitiateAbilities, magicInitiateSpells } from '../rules/backgrounds';
 import { carryLoad, carrySpeedPenalty, heavilyLoaded, type CarryRule } from '../rules/carry';
 import { GIANT_RESOURCE } from './giant';
@@ -235,13 +235,14 @@ export function combatantFromSheet(
 export const sheetFoe = (c: Combatant): boolean => c.side === 'enemies' && !c.monsterId && !c.summon && !c.civilian && !c.allegiance && c.level > 0;
 
 function combatantFromSheetSide(
-  sheet: CharacterSheet,
+  raw: CharacterSheet,
   opts: { id: string; ownerId: string; height?: Height; carryRule?: CarryRule },
 ): Combatant {
+  const sheet = activeSheet(raw);
   return withSockets(sheet, ((): Combatant => {
     if (!isMultiSheet(sheet)) return combatantFromSheet0(sheet, opts);
     // Görev MC3: kural sürümü 104 ve altında çoklu sınıflı sayfa MC öncesi gibi (ilk sınıf + toplam seviye); 105+ büyü parçaları.
-    if (defaultRuleVersion() < MC3_VERSION) { const { classes: _c, spellClass: _s, ...old } = sheet; return combatantFromSheet0(old, opts); }
+    if (defaultRuleVersion() < MC3_VERSION) { const { classes: _c, spellClass: _s, ...old } = sheet; return combatantFromSheet0({ ...old, yuvaKapali: true }, opts); }
     return mcCombatant(combatantFromSheet0(sheet, opts), sheet);
   })());
 }

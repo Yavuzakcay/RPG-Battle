@@ -46,7 +46,7 @@ import { findSubclass, genderVisible, isOtherClassSubclass, subclassForGender, s
 import { wishPickKey } from '../battle/paket/bag';
 import {
   ASI_FEAT, advSlotKey, casterCtx, featTaken, fitAdvancements, sheetAdvancementSlots, sheetFeatCtx, asiCanRaise, asiPointsLeft, asiStep, scoresBeforeSlot, featById, featMechanic, featOptions, featEffects, featProblem, isStyleChoice, slotAlternativeById,
-  originFeats, sheetFeats, type Advancement, type AdvancementSlot, type Scores,
+  originFeats, sheetFeats, type Advancement, type AdvancementSlot, type Scores, activeSheet,
 } from '../rules/advancement';
 import { offHandOptionProblem, offHandProblem } from '../rules/hands';
 import { masteryOptions, masteryRight, masteryText, weaponMasteryId, weaponProficient } from '../rules/mastery';
@@ -1469,7 +1469,7 @@ function SummaryBody(props: { final: SavedCharacter; derived: DerivedStats | nul
           <li>{T.sumSpells((s.spellNames ?? []).slice(0, 5).join(', ') + ((s.spellNames ?? []).length > 5 ? '…' : ''), derived.spellSaveDc, mod(derived.spellAttack ?? 0))}</li>
         )}
         {(s.weaponMasteries ?? []).length > 0 && <li>{T.sumMastery(masteryLabels(s).join(', '))}</li>}
-        {sheetFeats(s).length > 0 && <li>{T.sumFeats(sheetFeats(s).map((id) => featById(id)?.name ?? slotAlternativeById(id)?.name ?? id).join(', '))}</li>}
+        {sheetFeats(activeSheet(s)).length > 0 && <li>{T.sumFeats(sheetFeats(activeSheet(s)).map((id) => featById(id)?.name ?? slotAlternativeById(id)?.name ?? id).join(', '))}</li>}
         {s.level >= expFrom && <li className="warn">{T.experimental(expFrom)}</li>}
         {/* Görev K9e: dağıtılmamış geçmiş bonusu eksik sayılmaz (kaydı engellemez); yalnızca yumuşak uyarı. */}
         {pattern !== '2-1' && pattern !== '1-1-1' && <li className="soft-warn">⚠ {T.sumNoBackground}</li>}

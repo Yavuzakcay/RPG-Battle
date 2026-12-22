@@ -7,7 +7,7 @@
  * Boş yuva sorun sayılmaz (seçilmemiş artış: skorlar 1. seviyedeki gibi kalır); yalnızca kurala aykırı seçim sorundur.
  */
 import { lessonsFeats } from './backgrounds';
-import { classData, classes, getClass, getProgression, type FeatMechanic, type SrdFeat } from '../data';
+import { classData, classDataLoaded, classes, getClass, getProgression, type FeatMechanic, type SrdFeat } from '../data';
 import { ABILITIES, type Ability } from './abilities';
 import { classKit } from './classFeatures';
 import { originFeatOf, speciesFeatOf } from './backgrounds';
@@ -294,7 +294,8 @@ export const advSlotKey = (sheet: { classId: string }, s: AdvancementSlot): stri
  * Seçim kendi sınıfının (`classId`, yoksa ilk sınıf) o seviyedeki boş yuvasına oturur: Fighting Style önce stil yuvasına, yoksa
  * ASI/Epic yuvasına (TE99); Blessed/Druidic Warrior yalnız kendi stil yuvasına. `loose`: yuvası olmayanlar ve tekrar alınamayan
  * feat'in ikinci kaydı (geçmiş ve türün feat'i önce sayılır); bunlar sorun sayılmaz, yok sayılır. `kept`: kalanlar (sırası aynı).
- * Alt sınıfı kayıtta olmayan ("içerik eksik") sınıfın yuvasız seçimi silinmez, `kept`'te kalır: içerik gelince yerine oturur.
+ * Sınıflarından birinin alt sınıfı yüklü değilken ("içerik eksik") `loose` boştur: uymayanların hepsi `kept`'te kalır (yuvada
+ * görünmez, işlemez, silinmez); içerik gelince yerlerine oturur.
  */
 export interface AdvancementFit { slots: AdvancementSlot[]; bySlot: Map<string, Advancement>; kept: Advancement[]; loose: Advancement[] }
 export function fitAdvancements(sheet: AdvSheet, opts: {
@@ -304,6 +305,7 @@ export function fitAdvancements(sheet: AdvSheet, opts: {
   const kept: Advancement[] = [];
   const loose: Advancement[] = [];
   const entries = classesOf(sheet);
+  const out = entries.some((e) => subclassMissing(e.classId, e.subclassId)) ? kept : loose;
   const max = Object.fromEntries(ABILITIES.map((ab) => [ab, 30])) as Scores;
   const ctx = opts.strict ? sheetFeatCtx(sheet, max) : null;
   const taken = new Set([originFeatOf(sheet), speciesFeatOf(sheet)].filter((x): x is string => !!x));
@@ -317,9 +319,9 @@ export function fitAdvancements(sheet: AdvSheet, opts: {
       if (e && classKit(e.classId, e.level, e.subclassId).slotAlternatives.some((x) => x.id === a.featId && x.level === a.level)) slot = free.find((s) => s.kind === 'style');
     } else {
       slot = (isStyleChoice(a.featId) ? free.find((s) => s.kind === 'style') : undefined) ?? free.find((s) => s.kind !== 'style');
-      if (slot && f && ((!f.repeatable && taken.has(f.id)) || (ctx && featProblem(f, slot, ctx)))) { loose.push(a); continue; }
+      if (slot && f && ((!f.repeatable && taken.has(f.id)) || (ctx && featProblem(f, slot, ctx)))) { out.push(a); continue; }
     }
-    if (!slot) { (e && subclassMissing(e.classId, e.subclassId) ? kept : loose).push(a); continue; }
+    if (!slot) { out.push(a); continue; }
     bySlot.set(advSlotKey(sheet, slot), a);
     kept.push(a);
     taken.add(a.featId);
@@ -340,11 +342,23 @@ export const speciesFeatClash = (sheet: AdvSheet): boolean => {
 };
 
 /**
- * Görev OLUSTURUCU-YUVA-HATASI: yuvasız seçimler ve geçmişle çakışan tür feat'i atılmış sayfa (kayıt, yükleme, sorun denetimi).
- * Değişiklik yoksa aynı nesne.
+ * Görev OLUSTURUCU-YUVA-HATASI: hesapta geçerli sayfa: yuvaya oturmayan seçimler ve geçmişle çakışan tür feat'i yok sayılır (kayıt
+ * değişmez). Türetmenin girişleri (`bareScores`, `deriveStats`, `combatantFromSheet`) bunu kullanır. Değişiklik yoksa aynı nesne.
+ */
+export function activeSheet<T extends AdvSheet & { yuvaKapali?: boolean }>(sheet: T): T {
+  if (sheet.yuvaKapali || !classDataLoaded() || (!sheet.speciesFeat && !sheet.advancements?.length) || !knownClasses(sheet)) return sheet;
+  const out = speciesFeatClash(sheet) ? { ...sheet, speciesFeat: undefined } : sheet;
+  if (!out.advancements?.length) return out;
+  const on = new Set(fitAdvancements(out).bySlot.values());
+  return on.size === out.advancements.length ? out : { ...out, advancements: out.advancements.filter((a) => on.has(a)) };
+}
+
+/**
+ * Görev OLUSTURUCU-YUVA-HATASI: kaydedilecek sayfa: yuvasız seçimler ve geçmişle çakışan tür feat'i silinmiş. Yalnız oyuncu
+ * kaydedince (`classScoped`); alt sınıfın içeriği yüklü değilse hiçbir şey silinmez. Değişiklik yoksa aynı nesne.
  */
 export function slottedSheet<T extends AdvSheet>(sheet: T): T {
-  if (!knownClasses(sheet)) return sheet;
+  if (!knownClasses(sheet) || classesOf(sheet).some((e) => subclassMissing(e.classId, e.subclassId))) return sheet;
   const out = speciesFeatClash(sheet) ? { ...sheet, speciesFeat: undefined } : sheet;
   if (out !== sheet) delete out.speciesFeat;
   if (!out.advancements?.length) return out;

@@ -382,7 +382,7 @@
    "seviye": 2
   },
   "fighter:fighter-subclass": {
-   "ne": "Bir Fighter alt sınıfı seçersin; alt sınıf belirli Fighter seviyelerinde ek özellikler verir. SRD'de örnek alt sınıf Champion.",
+   "ne": "Bir Fighter alt sınıfı seçersin; alt sınıf belirli Fighter seviyelerinde ek özellikler verir. Örnek alt sınıf: Gladyatör.",
    "nasil": "Seçimden sonra kariyerin boyunca Fighter seviyene eşit ya da altındaki bütün alt sınıf özelliklerini kazanırsın.",
    "sinif": "fighter",
    "seviye": 3

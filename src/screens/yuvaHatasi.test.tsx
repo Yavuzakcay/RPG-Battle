@@ -7,12 +7,14 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { classData, classes } from '../data';
 import { applyStoredContent, loadLocalFolder } from '../content/store';
-import { setExternalSubclasses } from '../rules/subclasses';
+import { findSubclass, setExternalSubclasses, subclassMissing } from '../rules/subclasses';
 import { subclassLevel, subclassesOf } from '../rules/classFeatures';
-import { ASI_FEAT, advSlotKey, featById, featOptions, featTaken, fitAdvancements, sheetAdvancementSlots, sheetFeatCtx, slottedSheet, type Advancement } from '../rules/advancement';
+import { ASI_FEAT, activeSheet, advSlotKey, featById, featOptions, featTaken, fitAdvancements, sheetAdvancementSlots, sheetFeatCtx, slottedSheet, type Advancement } from '../rules/advancement';
 import { blankCharacter, characterIssues, newCharacter, savableCharacter, settleAdvancements, switchClass, suggestedScores, withSkills, type SavedCharacter } from '../rules/builder';
 import { classesOf } from '../rules/mcHook';
-import { finalScores, type CharacterSheet, type ClassEntry } from '../rules/stats';
+import { fullStatus } from '../rules/characterRest';
+import { setLang } from '../i18n';
+import { deriveStats, finalScores, type CharacterSheet, type ClassEntry } from '../rules/stats';
 import { backgrounds, originFeatOf, speciesFeatOf } from '../rules/backgrounds';
 import { seededRng as seeded } from '../rules/dice';
 import { afterStep, applyReco, clearReco, reSuggestAfterBackground, reSuggestAfterClassSwitch, reSuggestAfterLevel, reSuggestAfterRace, reSuggestAfterSubclass, withSuggestions } from './builderDefaults';
@@ -22,11 +24,10 @@ import { Builder } from './Builder';
 const FILES = import.meta.glob('../../icerik/ek-*.json', { query: '?raw', import: 'default' }) as Record<string, () => Promise<string>>;
 const mem = () => { const m = new Map<string, string>(); return { getItem: (k: string) => m.get(k) ?? null, setItem: (k: string, v: string) => { m.set(k, v); } }; };
 const saved = [...classData.subclasses];
+const loadIcerik = async () => { const store = mem(); await loadLocalFolder(store, FILES); applyStoredContent(store); };
 beforeAll(async () => {
   classData.subclasses = saved.filter((s) => s.ev);
-  const store = mem();
-  await loadLocalFolder(store, FILES);
-  applyStoredContent(store);
+  await loadIcerik();
 });
 afterAll(async () => {
   classData.subclasses = saved;
@@ -50,6 +51,7 @@ const pick = (c: SavedCharacter, key: string, next: Omit<Advancement, 'level'> |
   const rest = (x.sheet.advancements ?? []).filter((a) => a !== bySlot.get(key));
   return patch(x, { advancements: next ? [...rest, { level: slot.level, ...next, ...(slot.classId ? { classId: slot.classId } : {}) }] : rest });
 }, sg);
+const byLevel = (l: Advancement[] | undefined) => (l ?? []).map((a) => `${a.level}:${a.featId}`).sort();
 const fresh = (id = 'yeni') => withSuggestions(newCharacter(id));
 const issues = (c: SavedCharacter) => characterIssues(withSkills(c));
 const at = (c: SavedCharacter, key: string) => fitAdvancements(c.sheet).bySlot.get(key)?.featId;
@@ -62,10 +64,10 @@ function slotErrors(c: SavedCharacter): string[] {
     ...(new Set(ids).size !== ids.length ? [`tekrar ${ids.join(',')}`] : []), ...issues(c).filter((x) => /yuva yok|bir kez alınabilir/.test(x.text)).map((x) => x.text)];
 }
 
-describe('belirti: Fighter 17+, Champion → Pehlivan, ASI yuvalarında dövüş stili (kullanıcının listesi)', () => {
+describe('belirti: Fighter 17+, Gladyatör (kimlik `champion`) → Pehlivan, ASI yuvalarında dövüş stili (kullanıcının listesi)', () => {
   const pehlivan = () => setSub(setLevel(fresh(), 17), 'pehlivan');
 
-  it('öneriler Champion\'ın 7. seviye yuvasına Archery koyar; Pehlivan seçilince düşer, Champion\'a dönünce geri gelir', () => {
+  it('öneriler Gladyatör\'ün 7. seviye yuvasına Archery koyar; Pehlivan seçilince düşer, Gladyatör\'e dönünce geri gelir', () => {
     const champ = setLevel(fresh(), 17);
     expect([champ.sheet.subclassId, at(champ, 'fighter:7:style')]).toEqual(['champion', 'archery']);
     const p = setSub(champ, 'pehlivan');
@@ -96,7 +98,7 @@ describe('belirti: Fighter 17+, Champion → Pehlivan, ASI yuvalarında dövüş
       asi(8), asi(12), asi(14), st(16, 'great-weapon-fighting'), asi(16)] });
   };
 
-  it('eski kayıt: sorun yok, karakter bozulmaz; yükleme ve kayıt aynı temiz sayfayı verir', () => {
+  it('eski kayıt: sorun yok, karakter bozulmaz; yuvasız seçim hesapta yok sayılır, kaydedince silinir', () => {
     const c = old();
     expect(issues(c)).toEqual([]);
     const clean = slottedSheet(c.sheet);
@@ -104,6 +106,10 @@ describe('belirti: Fighter 17+, Champion → Pehlivan, ASI yuvalarında dövüş
     expect(slottedSheet(clean)).toBe(clean);
     expect(savableCharacter(c).sheet.advancements).toEqual(clean.advancements);
     expect({ ...clean, advancements: [] }).toEqual({ ...c.sheet, advancements: [] });
+    // Kaydedilmeden de aynı değerler: savaşta ve kartta yuvasız seçim işlemez.
+    expect(deriveStats(c.sheet)).toEqual(deriveStats(clean));
+    expect(fullStatus(c.sheet)).toEqual(fullStatus(clean));
+    expect(c.sheet.advancements).toHaveLength(12);
   });
 
   it('eski kayıt oluşturucuda açılır: "Eksik yok"; 4. seviye yuvası boş görünür', () => {
@@ -112,10 +118,50 @@ describe('belirti: Fighter 17+, Champion → Pehlivan, ASI yuvalarında dövüş
     expect(m).toContain('data-slot="fighter:4:asi"');
   });
 
-  it('içeriği yüklenmemiş alt sınıfın yuvasız seçimi sorun değil ama silinmez', () => {
-    const c = patch(old(), { subclassId: 'olmayan-alt-sinif', advancements: [{ level: 1, featId: 'defense' }, { level: 7, featId: 'archery' }] });
-    expect(slottedSheet(c.sheet)).toBe(c.sheet);
-    expect(issues(c)).toEqual([]);
+  it('içerik eksikken hiçbir seçim silinmez, yalnız yok sayılır; içerik gelince yerinde ve etkin', async () => {
+    const c = setLevel(fresh(), 17);
+    expect([c.sheet.subclassId, at(c, 'fighter:7:style')]).toEqual(['champion', 'archery']);
+    // Yuvaya oturmayan bir yinelenen seçim de var: içerik eksikken o da silinmez.
+    const dup = patch(c, { advancements: [...c.sheet.advancements!, { level: 4, featId: 'defense' }] });
+    const full = deriveStats(c.sheet);
+    let kept: SavedCharacter;
+    await loadLocalFolder(mem(), {});
+    setExternalSubclasses([]);
+    try {
+      expect(subclassMissing('fighter', 'champion')).toBe(true);
+      expect(slottedSheet(dup.sheet)).toBe(dup.sheet);
+      expect(issues(dup).filter((x) => x.slot || /yuva/.test(x.text))).toEqual([]);
+      // Yok sayılır: 7. seviyenin yuvası yok, Archery işlemez.
+      expect(activeSheet(dup.sheet).advancements!.some((a) => a.level === 7)).toBe(false);
+      // Oluşturucuda açıp başka bir şey değiştirip kaydetmek: seçimlerin hepsi yerinde.
+      const opened = settleAdvancements(dup);
+      expect(opened.looseAdvancements).toBeUndefined();
+      kept = savableCharacter(withSkills(step(opened, (x) => patch(x, { name: 'Yeni ad' }), false)));
+      expect(byLevel(kept.sheet.advancements)).toEqual(byLevel(dup.sheet.advancements));
+    } finally { await loadIcerik(); }
+    expect(subclassMissing('fighter', 'champion')).toBe(false);
+    expect(at(kept, 'fighter:7:style')).toBe('archery');
+    expect(deriveStats(kept.sheet).scores).toEqual(full.scores);
+    // İçerik yüklüyken oyuncu kaydedince yalnız yuvasız olan silinir.
+    expect(byLevel(savableCharacter(kept).sheet.advancements)).toEqual(byLevel(c.sheet.advancements));
+  });
+
+  it('oyuncunun gördüğü ad Gladyatör / Gladiator; `champion` yalnız kimlik', () => {
+    const c = withSkills(setLevel(fresh(), 17));
+    const def = findSubclass('fighter', 'champion')!;
+    expect([def.name.tr, def.name.en]).toEqual(['Gladyatör', 'Gladiator']);
+    // Eksikli hâli de çizilir (eksik satırı ve "Düzelt").
+    const bad = patch(c, { advancements: c.sheet.advancements!.map((a) => (a.featId === ASI_FEAT ? { ...a, abilities: { str: 1 } } : a)) });
+    for (const lang of ['tr', 'en'] as const) {
+      setLang(lang);
+      try {
+        const m = [c, bad].flatMap((x) => (['character', 'scores', 'skills', 'progress', 'equipment', 'spells', 'summary'] as const).map((s) => renderToStaticMarkup(<Builder initial={x} step={s} onSave={() => {}} onCancel={() => {}} />)))
+          .concat(characterIssues(bad).map((x) => x.text)).join(' ').replace(/<[^>]*>/g, ' ');
+        expect(m).toContain(lang === 'tr' ? 'Gladyatör' : 'Gladiator');
+        // Eşya adları ("Champion's Crescent Halberd"…) alt sınıf adı değil.
+        expect(m).not.toMatch(/Champion(?!&#x27;s C)/);
+      } finally { setLang('tr'); }
+    }
   });
 });
 

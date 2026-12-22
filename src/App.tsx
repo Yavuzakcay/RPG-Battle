@@ -11,7 +11,6 @@ import type { BattleState } from './battle/types';
 import { applyBattleResult } from './app/partyStatus';
 import { newCharacter, type CharacterIssue, type SavedCharacter } from './rules/builder';
 import { migrateLineages } from './rules/lineage';
-import { slottedSheet } from './rules/advancement';
 import { migrateItemNames } from './rules/itemRename';
 import { newPendingLineages } from './app/lineageNotice';
 import { repairSlots } from './rules/characterRest';
@@ -213,15 +212,12 @@ function Screens({ screen, setScreen }: { screen: Screen; setScreen: (s: Screen)
     // Görev BOSS-IMZA-GORSEL: adı değişen eşyalar (Kaltakkıran → Hex'in zırhı, kılıç Kaltakkıran) eski kayıtta yeni ada çevrilir.
     const m = { list: migrateItemNames(characters) };
     // Görev K3: soyu boş (ya da bulunmayan) Elf/Gnome/Goliath/Tiefling/Dragonborn karakterlere ilk soy (bir kerelik not).
-    // Görev OLUSTURUCU-YUVA-HATASI: eski kayıttaki yuvasız ya da yinelenen seviye seçimleri düşer (oluşturucudaki kural).
-    const y = m.list.map((c) => { const sheet = slottedSheet(c.sheet); return sheet === c.sheet ? c : { ...c, sheet }; });
-    const slotted = y.some((c, i) => c !== m.list[i]);
-    const g = migrateLineages(slotted ? y : m.list);
+    const g = migrateLineages(m.list);
     // H-SLOT: eski kayıtlı durumda (slot en çoğu yok) slotlar sınıf ve seviyenin tablosuna tamamlanır.
     const r = repairSlots(g.list);
     // Kuyruk AS1a: soyu isteğe bağlı türdeki eski kayıtlar soysuz kalır; her karakter için yalnızca bir kez bildirilir.
     const pick = newPendingLineages(g.pending);
-    if (m.list === characters && !slotted && g.assigned.length === 0 && r.list === g.list && pick.length === 0) return;
+    if (m.list === characters && g.assigned.length === 0 && r.list === g.list && pick.length === 0) return;
     store(r.list);
     if (g.assigned.length === 0 && r.repaired.length === 0 && pick.length === 0) return;
     setSubclassNotice([
