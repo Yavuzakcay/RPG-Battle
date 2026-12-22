@@ -12,7 +12,7 @@
 import { loadTrExtra } from '../i18n';
 import { loadClassData, loadMonsters } from '../data';
 import kademe from '../../data/boss-kademe.json';
-import type { BattleEvent, BattleState } from '../battle';
+import type { BattleEvent, BattleState, Combatant } from '../battle';
 import type { SavedCharacter } from '../rules/builder';
 import type { CharacterStatus } from '../rules/characterRest';
 import type { CharacterSheet } from '../rules/stats';
@@ -62,6 +62,18 @@ async function kos(): Promise<void> {
   const parti = opt('--parti') ?? 'boss-hedef-buyulu';
   const cikti = opt('--cikti');
   const uzunHer = Number(opt('--uzun') ?? 0);
+  // Bilgi seçenekleri (zincir karşılaştırması; oyunda karşılığı yok): `--parti-kaynak C` parti üyelerine boss profilindeki
+  // `yz.kaynak.carpan` (yapay zekâ taraf ayırmadan okur; kâğıt yükleyicisi yalnız düşmana kopyalar), `--parti-sakla N` ile N. seviye ve üstü
+  // slotlar yarı canın altına saklanır; `--yuva-yok 8,9` altı renkli hâl o seviyelerin slotlarını harcamış başlar (Kara Malek hariç).
+  const pKaynak = opt('--parti-kaynak');
+  const pSakla = opt('--parti-sakla');
+  const tutumlu = (c: Combatant): Combatant => (pKaynak || pSakla ? { ...c, bossProfil: { yz: { kaynak: {
+    ...(pKaynak ? { carpan: Number(pKaynak) } : {}), ...(pSakla ? { guclu: { yuvaEnAz: Number(pSakla), zaman: 'yariCan' as const } } : {}) } } } } : c);
+  const yuvaYok = new Set((opt('--yuva-yok') ?? '').split(',').filter(Boolean).map(Number));
+  const parca = (c: Combatant, k: number): Combatant => (yuvaYok.size && !Z!.kademeler[k - 1]!.dinlenme ? { ...c, spellSlots: c.spellSlots.map((n, i) => (yuvaYok.has(i + 1) ? 0 : n)) } : c);
+  const dokumTum = Number(opt('--dokum-tum') ?? 0);
+  // `--adim N`: bir turda en çok N komut (bilgi; varsayılan 12 = balance.ts).
+  const adimSiniri = Number(opt('--adim') ?? 12);
   const maxTur = Number(opt('--tur') ?? roundLimit(20));
   const sc = SCENARIOS.find((s) => s.id === (opt('--senaryo') ?? 'col'));
   if (!sc?.map) throw new Error('senaryo yok');
@@ -82,8 +94,8 @@ async function kos(): Promise<void> {
     for (const s of st) for (const [id, n] of Object.entries(s.resources)) if (n > 0) inc(kaynaklar, id, n);
     const varis = { uye: giren.length, can: st.reduce((n, s, i) => n + s.hp / fullStatus(giren[i]!.sheet).hp, 0) / chars.length, s5: st.reduce((n, s) => n + top(s.slots, 4), 0), s7: st.reduce((n, s) => n + top(s.slots, 6), 0), kaynak: kaynaklar };
     const session = createMapBattle([
-      ...giren.map((c, i) => withStatus(combatantFromSheet(c.sheet, { id: `pc${i + 1}`, ownerId: c.id }), c)),
-      sheetFoeCombatant(boss, { id: `${hal}-1` })], { ...sc!.map!, mirrored: false }, rng);
+      ...giren.map((c, i) => tutumlu(withStatus(combatantFromSheet(c.sheet, { id: `pc${i + 1}`, ownerId: c.id }), c))),
+      parca(sheetFoeCombatant(boss, { id: `${hal}-1` }), k)], { ...sc!.map!, mirrored: false }, rng);
     const begun = execute(session.state, { type: 'start_battle' }, { playerId: 'gm', isGm: true }, rng);
     if (!begun.ok) throw new Error(begun.error);
     let state: BattleState = begun.state;
@@ -109,6 +121,11 @@ async function kos(): Promise<void> {
       const adim = (cmd: Parameters<typeof execute>[1]): boolean => {
         const r = execute(state, cmd, contextFor(state, 'actorId' in cmd ? cmd.actorId : ''), rng);
         if (!r.ok) return false;
+        // `--dokum-tum N`: N. turdan sonra herkesin komutu, yeri ve günlüğü.
+        if (dokumTum && state.round >= dokumTum) {
+          const c = state.combatants[a]!;
+          console.log(`T${state.round} ${c.name} HP ${c.hp}/${c.maxHp} @${c.pos?.col},${c.pos?.row} [${c.conditions.join('+')}|${(c.effects ?? []).map((e) => e.name).join('+')}] » ${cmd.type} ${JSON.stringify({ ...cmd, type: undefined, actorId: undefined })}`, r.events.map((e) => describeEvent(e, state)).filter(Boolean).join(' | ').slice(0, 500));
+        }
         if (a === B) {
           inc(boy.komut, cmd.type);
           // `--dokum`: bossun kendi turundaki komutları ve günlük satırları (nedeni bulmak için).
@@ -129,7 +146,7 @@ async function kos(): Promise<void> {
         state = r.state;
         return true;
       };
-      for (let step = 0; step < 12; step++) {
+      for (let step = 0; step < adimSiniri; step++) {
         const cmd = chooseCommand(state);
         if (cmd.type === 'end_turn' || !adim(cmd)) break;
         if (state.status !== 'active' || currentActorId(state) !== a) break;

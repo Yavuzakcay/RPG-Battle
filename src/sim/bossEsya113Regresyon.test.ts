@@ -18,7 +18,8 @@ import mc3 from './mc3-altin.json';
 import { signature } from './mc3EskiYeni';
 import { BOSS_ESYA113_VERSION } from '../battle/bossEsya113Surum';
 
-const KAYITLAR = Object.entries((registry as unknown as { kagitlar: Record<string, { sheet: CharacterSheet }> }).kagitlar).filter(([, k]) => k.sheet.bossProfili);
+// Görev KARA-MALEK-KAGIT: altın yalnız dondurulduğu ağaçtaki kâğıtları tutar; sonradan eklenen kâğıdın eski imzası yoktur. Altındaki kâğıt kayıttan silinirse test düşer.
+const KAYITLAR = Object.keys(altin).filter((id) => !id.startsWith('_')).map((id): [string, { sheet: CharacterSheet }] => [id, (registry as unknown as { kagitlar: Record<string, { sheet: CharacterSheet }> }).kagitlar[id]!]);
 const GOLD = altin as unknown as Record<string, string>;
 
 function fnv(s: string): string {
