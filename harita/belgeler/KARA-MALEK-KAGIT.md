@@ -21,6 +21,7 @@ Parti: `boss-hedef-buyulu` (Mora ölçümünün 4 kişilik 20. seviye partisi, L
 
 - 40 savaşta %90'ın belirsizliği yaklaşık ±9 puan; altı hâl ayırt edilebilir düzeyde farklı değil.
 - **Kara'nın %21'i kesin değil:** 100 savaşın 21'ini parti, 47'sini Kara kazandı, 32'si 40 turda bitmedi ve partiye kayıp sayıldı. Yalnız biten savaşlarda oran %31. Bölüm 3'teki kilit düzelirse Kara yeniden ölçülmeli.
+- **Sürüm:** ölçümler kural sürümü 164'te. 166 ile denenen iki Ak savaşı aynı, bir Kara savaşı farklı çıktı (görev sırasında birlesik 166'ya geçti). Kara'nın oranı 166'da ayrıca kontrol edilecek.
 - Kara'nın can eki 500'den 300'e indi: 500 ile 29 savaşta 3 galibiyet vardı.
 - **Toplam can:** yedi hâl 2604 + Faz 2'nin geçici canı ortalama 770 = yaklaşık 3370 (hedef ≈ 3500, aralık 3000–4500).
 - **Kademe tablosu** `data/boss-kademe.json`: değerler hâle değil sıraya bağlı.
@@ -48,7 +49,7 @@ Sayılar `check:icerik`: çalışır / kısmi / çalışmıyor (hikâye özelli�
 **Bor neden hasar veremiyor?**
 - Tek büyülü silahı kılıcı. Kara her turda onun turundan sonra 30 ft ışınlanıyor, sonra yürüyerek uzaklaşıyor; Bor yetişemeyip büyüsüz cirit atıyor. Üç dökümde 224 saldırının tamamı cirit, isabet eden 198'i bağışıklıktan 0 hasar.
 - Yapay zekâ bu bağışıklığı görmüyor: 0 hasar verecek ciriti tekrar tekrar seçiyor.
-- Diğer iki dökümde Kara kılıç menzilinde duruyor ama Bor hızı bitene kadar iki altıgen arasında gidip geliyor. Turda 12 komut sınırının 10'u buna gidiyor; çoğu tur hiç vuramıyor, vurduğunda bir kez vuruyor.
+- Diğer iki dökümde Kara kılıç menzilinde duruyor ama Bor hızı bitene kadar iki altıgen arasında gidip geliyor. Çoğu tur hiç vurmuyor, vurduğunda bir kez vuruyor. Simülasyonun turda 12 komut sınırı asıl neden değil: sınır 40 iken aynı 40 savaşın yine 11'i bitmedi (12 iken de 11).
 
 **Kara neden bitiremiyor?**
 - Slotları bitiyor. Kalan tek saldırısı Chill Touch, SRD 5.2.1'de dokunma büyüsü. Kendi ışınlanması onu uzaklaştırdığı için bir tur koşup bir tur vuruyor, üstelik çoğu zaman dezavantajla.
