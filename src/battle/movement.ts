@@ -269,9 +269,9 @@ export function moveCostFn(state: BattleState, actor: Combatant, dyn?: AltRef): 
   // kez sorar; geniş haritada saniyeler). Durum ve savaşçı değişmez, sonuç aynı.
   if (dyn) return moveCostRaw(state, actor, dyn);
   let m = ADIM.get(state);
-  if (!m) { m = new Map(); ADIM.set(state, m); }
-  const eski = m.get(actor.id);
-  if (eski?.actor === actor) return eski.fn;
+  if (!m) { m = new WeakMap(); ADIM.set(state, m); }
+  const eski = m.get(actor);
+  if (eski) return eski;
   let ham: ((h: Offset, prev: Offset) => number | null) | null = null;
   const sutun = sizeOf(state).cols + 2, bellek = new Map<number, number | null>();
   const fn = (h: Offset, prev: Offset): number | null => {
@@ -281,10 +281,10 @@ export function moveCostFn(state: BattleState, actor: Combatant, dyn?: AltRef): 
     if (v === undefined) { v = (ham ??= moveCostRaw(state, actor))(h, prev); bellek.set(k, v); }
     return v;
   };
-  m.set(actor.id, { actor, fn });
+  m.set(actor, fn);
   return fn;
 }
-const ADIM = new WeakMap<BattleState, Map<string, { actor: Combatant; fn: (h: Offset, prev: Offset) => number | null }>>();
+const ADIM = new WeakMap<BattleState, WeakMap<Combatant, (h: Offset, prev: Offset) => number | null>>();
 const RISK = new WeakMap<BattleState, Map<string, boolean>>();
 /** `isRiskyHex` durum başına bir kez (yol aramalarının ortak sorusu). */
 function riskliHex(state: BattleState, h: Offset): boolean {

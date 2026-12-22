@@ -146,7 +146,7 @@ export async function loadDexBossStubs(): Promise<DexBossStub[]> {
   const K = (kagit.default as unknown as { kagitlar: Record<string, Kayit> }).kagitlar;
   const G = gorsel.default as unknown as Record<string, Record<string, Gorsel> | undefined>;
   const pic = (key: string, depth = 0): string | undefined => {
-    for (const s of ['ana', 'gorseller', 'kadim', 'mucevher']) {
+    for (const s of ['ana', 'mahser', 'gorseller', 'kadim', 'mucevher']) {
       const e = G[s]?.[key];
       if (e) return e.ortak && e.ortak !== key && depth < 1 ? pic(e.ortak, depth + 1) ?? e.dosya ?? undefined : e.dosya ?? undefined;
     }

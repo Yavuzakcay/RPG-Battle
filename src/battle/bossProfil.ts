@@ -250,7 +250,7 @@ export function bossProfilHatalari(p: unknown, where = 'bossProfili'): string[] 
     const k = b.elmasKabuk as Record<string, unknown> | null;
     if (!k || typeof k !== 'object' || Object.keys(k).length !== 1 || !Number.isInteger(k.esik) || (k.esik as number) < 1 || (k.esik as number) > 30) out.push(`${where}.elmasKabuk: { esik: 1–30 } olmalı`);
   }
-  if (b.canEk !== undefined && !(Number.isInteger(b.canEk) && (b.canEk as number) >= 1 && (b.canEk as number) <= 500)) out.push(`${where}.canEk: 1–500 tam sayı olmalı`);
+  if (b.canEk !== undefined && !(Number.isInteger(b.canEk) && b.canEk !== 0 && (b.canEk as number) >= -200 && (b.canEk as number) <= 500)) out.push(`${where}.canEk: −200…500 arası, 0 olmayan tam sayı olmalı`);
   return out;
 }
 

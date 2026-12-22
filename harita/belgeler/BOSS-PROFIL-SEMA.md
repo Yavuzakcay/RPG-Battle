@@ -37,6 +37,27 @@ savaşçının kopyasını taşır, replay veri dosyasından bağımsızdır.
 `efsanevi` içindeki `strike` eylemi kâğıtta saldırı adı **vermeden** yazılır: en iyi yakın dövüş silahıyla vurur
 (`attack` adı canavar saldırısı arar; kâğıtta bulunmaz).
 
+Canavar tabanlı kâğıtta (`canavarTabani`) `attack` **yazılır** ve imza silahının Türkçe adıdır (`data/imza-silahlari.json` `ad.tr`):
+vuruş canavar saldırısı yolundan gider; silahın kendi ek zarı ve etkisi işler, sınıf ekleri (Radiant Strikes, Smite, yemin gücü) işlemez.
+Ad verilmezse sınıfın silah saldırısı kullanılır ve sınıf ekleri de girer (test: `src/battle/mahserPilot.test.ts`).
+
+## Mahşer kaydının ayar sırası (MAHSER-YOL-A pilot)
+
+Ayarlar kaydın kendi profilinde durur; taban canavara ve `data/monsters.json`'a dokunulmaz. Sıra: yapay zekâ hatası → can eki (`canEk`) →
+efsanevi eylem (`efsanevi`) → sınıf seviyesi (11–20). Kayıt başına en çok iki ayar turu; deneme 30 tohum, son ölçüm 100 tohum. Tutmayan
+satır `DENGE.md`'ye yazılır.
+
+İblis başlangıç şablonu (Pit Fiend tabanında efsanevi eylem yok; her iblis bununla başlar, sonra ölçülür):
+
+```json
+"bossProfili": {
+  "gorsel": "iblis-<ad>", "canEk": 100, "canavarTabani": { "kimlik": "pit-fiend", "silah": "<imza silahı>" },
+  "efsanevi": { "uses": 3, "actions": [{ "id": "<silah>", "tr": "<silahın TR adı>", "en": "<EN adı>", "kind": "strike", "attack": "<silahın TR adı>" }] }
+}
+```
+
+Ölçüm: `npm run sim:boss -- 100 --boss mahser-<ad> --zorluk normal --parti k18-fighter --katki` (`--katki`: birim başına hasar payı ve ayakta kaldığı tur).
+
 ## Örnek
 
 ```json

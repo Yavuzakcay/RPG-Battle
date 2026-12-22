@@ -62,7 +62,7 @@ import { START_PULL } from './zoneHooks';
 import { te99On } from './te99Surum';
 import { karar104On } from './karar104Surum';
 import { ftToHex, hexesWithin, hexToFt } from '../rules/hexScale';
-import { around165, hexGap165 } from './mesafe165';
+import { around165, hexGap165, mesafe165On } from './mesafe165';
 
 type CastCommand = Extract<Command, { type: 'cast_spell' }>;
 
@@ -105,8 +105,19 @@ const inZone = (state: BattleState, z: SpellZone, at: Offset | null, anchorAt?: 
   if (!c || !isInside(at, sizeOf(state))) return false;
   const r = z.radius ?? 1;
   // Çapadan içerideyse gövdeden de içeridedir (gövde hesabı yalnız gerekince).
-  return distance(c, at) <= r || (!!owner && hexGap165(state, owner, c, at) <= r);
+  if (distance(c, at) <= r) return true;
+  if (!owner || !mesafe165On(state)) return false;
+  // YZ süresi (MAHSER-YOL-A pilot): yol aramaları aynı altıgeni yüzlerce kez sorar: durum + alan + çapa başına bir kez (sonuç aynı).
+  let m = GOVDE_ALAN.get(state);
+  if (!m) { m = new WeakMap(); GOVDE_ALAN.set(state, m); }
+  let k = m.get(z);
+  if (!k) { k = new Map(); m.set(z, k); }
+  const key = `${owner.size}|${c.col},${c.row}|${at.col},${at.row}`;
+  let v = k.get(key);
+  if (v === undefined) { v = hexGap165(state, owner, c, at) <= r; k.set(key, v); }
+  return v;
 };
+const GOVDE_ALAN = new WeakMap<BattleState, WeakMap<SpellZone, Map<string, boolean>>>();
 
 /** Kuyruk 43: yaratığın `at` çapasındaki gövdesinin herhangi bir altıgeni alanda mı (tek altıgenlide `inZone`). */
 export const bodyInZone = (state: BattleState, z: SpellZone, c: Combatant, at: Offset | null, anchorAt?: Offset | null): boolean =>

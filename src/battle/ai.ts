@@ -68,6 +68,8 @@ import { adjustDamage } from '../rules/damage';
 import { monsters, spells } from '../data';
 import { availableForms, wildShapeFeature } from './druid';
 import { costsFrom, distance, hexKey, neighbors, offsetToAxial, sameHex, withinRange, type Offset } from '../rules/hex';
+import { effectImmune } from './srdD3';
+import type { UsableFeature } from './types';
 import { adjacentFt, adjacentHexes, dikeyFtWithin, dikeyHexes, ftToHex, hexesWithin, hexToFt, withinFt } from '../rules/hexScale';
 import { execute } from './commands';
 import { canSneak, meleeOf, spellOf } from './features';
@@ -1163,6 +1165,30 @@ function tabanKaba(state: BattleState, actor: Combatant, cmd: Command): number {
 
 /** Tabanlı kâğıdın saldırı yeri taramasında en çok yer (bitişik ve öteki, ayrı ayrı). */
 const TABAN_YER = 24;
+/**
+ * MAHSER-YOL-A pilot: canavar tabanlı kâğıt bu tur güçlü bir saldırı eylemi yapabilir mi: hazır eylem yeteneği (Hellfire) ya da
+ * yürüyerek/uçarak erişebileceği (ya da menzilindeki) bir düşman. Kaba soru: kuş uçuşu mesafe, kuru çalıştırma yok.
+ */
+function tabanSaldirabilir(state: BattleState, actor: Combatant): boolean {
+  if (!actor.tabanId || actor.summon) return false;
+  if (abilityCommand(state, actor)) return true;
+  const yol = Math.max(0, speedHexes(actor, state) - actor.movementUsed);
+  const erisim = Math.max(1, ...actor.weaponOptions.map((o) => Math.floor(ftToHex(o.ranged ? o.range?.[0] ?? 0 : o.reachFt ?? 5, state))));
+  return foesOf(state, actor).some((f) => !state.map || gap(state, f, actor) <= yol + erisim);
+}
+
+/**
+ * MAHSER-YOL-A pilot: Abjure Foes'un yeni hedefi var mı: kendi etkisi hiçbir düşmanda sürmüyor, menzilinde Frightened olmayan ve
+ * ona bağışık olmayan en az iki düşman (tek düşman kaldıysa bir) var.
+ */
+function abjureYeni(state: BattleState, actor: Combatant, foes: Combatant[], f: UsableFeature): boolean {
+  if (f.effect.kind !== 'abjure') return false;
+  const ft = f.effect.rangeFt, id = `${f.key}-${actor.id}`;
+  if (Object.values(state.combatants).some((c) => c.side !== actor.side && c.hp > 0 && c.effects?.some((e) => e.id === id))) return false;
+  const yeni = foes.filter((c) => (!state.map || withinFt(gap(state, c, actor), ft, state)) && !c.conditions.includes('Frightened') && !effectImmune(state, c, 'Frightened', actor.id));
+  return yeni.length >= Math.min(2, foes.length) && yeni.length > 0;
+}
+
 /**
  * PR2b (YZ süresi): tabanlı kâğıtta eski kural zincirinin yerine yalnız ucuz soru: buradan silahla (yakın ya da menzilli) hangi
  * düşmana vurulur, yoksa Multiattack. Alan, Hellfire, nefes ve sınıf büyüleri değerlendiricinin kendi adayları (`eski:alan`,
@@ -2437,7 +2463,8 @@ function decide(state: BattleState, actor: Combatant, end: Command): Command {
   // Saldırı zarı güçlendirmesi (Bless; basit kural, veriden: dostlara saldırı zarı eklentisi veren etki büyüsü): eylemi
   // duruyorsa, konsantre değilse ve sürdürülen daha güçlü konsantrasyon büyüsü (Spirit Guardians, Spiritual Weapon)
   // yoksa; menzildeki dostlar (önce kendisi), hedef sayısı kadar. Konsantrasyonu bozmaz (`castable` süzer).
-  if (pcSide(actor) && !actor.economy.action && !actor.concentration && foesOf(state, actor).length > 0) {
+  // MAHSER-YOL-A pilot: canavar tabanlı kâğıtta yalnız bu tur saldıramıyorsa (eylemini dost güçlendirmesine harcamaz).
+  if (pcSide(actor) && !actor.economy.action && !actor.concentration && foesOf(state, actor).length > 0 && !tabanSaldirabilir(state, actor)) {
     const lingering = castable(actor).some((s) => s.concentration && !!s.mechanics.lingering);
     const buff = lingering ? undefined : castable(actor).find((s) => s.mechanics.kind === 'effect' && s.mechanics.effect?.side === 'ally'
       && s.mechanics.effect.dice?.on.includes('attack'));
@@ -4144,8 +4171,8 @@ registerAction({ id: 'eski:yetenek', rule: true, kind: 'damage', note: 'SRD cana
 registerAction({ id: 'eski:alanSaldiri', rule: true, kind: 'damage', note: 'canavar alanlı saldırısı / nefes', gen: (s, a) => (monsterBranch(a) ? [areaAttack(s, a)] : []) });
 registerAction({
   id: 'taban:abjure', kind: 'control', note: 'canavar tabanlı Paladin: Abjure Foes (kontrol puanıyla; MAHSER-YOL-A PR2)',
-  gen: (s, a, h) => (a.tabanId && h.canAct && h.foes.filter((c) => !c.conditions.includes('Frightened')).length >= 2
-    ? (a.features ?? []).filter((f) => f.effect.kind === 'abjure').map((f): Command => ({ type: 'use_feature', actorId: a.id, feature: f.key })) : []),
+  gen: (s, a, h) => (a.tabanId && h.canAct
+    ? (a.features ?? []).filter((f) => f.effect.kind === 'abjure' && abjureYeni(s, a, h.foes, f)).map((f): Command => ({ type: 'use_feature', actorId: a.id, feature: f.key })) : []),
 });
 registerAction({ id: 'eski:coklu', rule: true, kind: 'damage', note: 'SRD Multiattack planı', gen: (s, a, h) => (monsterBranch(a) ? [multiPlanCommand(s, a, h.foes)] : []) });
 registerAction({

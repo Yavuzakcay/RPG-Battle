@@ -930,6 +930,20 @@
           "canavarTabani": {
             "kimlik": "pit-fiend",
             "silah": "crownbreaker"
+          },
+          "gorsel": "iblis-hodbin",
+          "canEk": 100,
+          "efsanevi": {
+            "uses": 3,
+            "actions": [
+              {
+                "id": "tac-kiran",
+                "tr": "Taç Kıran",
+                "en": "Crownbreaker",
+                "kind": "strike",
+                "attack": "Taç Kıran"
+              }
+            ]
           }
         }
       }
@@ -950,7 +964,7 @@
         "gender": "erkek",
         "classId": "fighter",
         "subclassId": "samuray",
-        "level": 20,
+        "level": 16,
         "baseScores": {
           "str": 15,
           "dex": 14,
@@ -1028,13 +1042,6 @@
             "abilities": {
               "con": 2
             }
-          },
-          {
-            "level": 19,
-            "featId": "ability-score-improvement",
-            "abilities": {
-              "wis": 2
-            }
           }
         ],
         "weaponMasteries": [
@@ -1049,7 +1056,8 @@
           "canavarTabani": {
             "kimlik": "solar",
             "silah": "vanguard-yatagan"
-          }
+          },
+          "gorsel": "melek-cesaret"
         }
       }
     }
