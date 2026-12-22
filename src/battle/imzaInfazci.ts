@@ -25,6 +25,8 @@ import { distance, isInside, neighbors, type Offset } from '../rules/hex';
 import type { Rng } from '../rules/dice';
 import type { BattleEvent, BattleState, Combatant } from './types';
 import { uzak166 } from './mesafe166';
+import { govde169On, uzak169 } from './govde169';
+import { govdeSigar169, yanindaYer169 } from './cagriYeri165';
 
 export const INFAZ_VERSION = 27;
 const MARK = (rogueId: string) => `imza:imza_infazci/verdict:${rogueId}`;
@@ -50,9 +52,12 @@ export function pursuitKnows(state: Pick<BattleState, 'kuralSurumu' | 'map'> & P
 }
 
 const sizeOf = (s: BattleState) => ({ cols: s.map?.tiles[0]?.length ?? 0, rows: s.map?.tiles.length ?? 0 });
+const gecer = (state: BattleState, h: Offset) => !['blocked', 'deadly'].includes(terrainAt(state, h).movement);
 /** Hedefin yanındaki, `steps` altıgen içinde ulaşılabilir (düz uzaklık) en yakın boş altıgen; zaten yanındaysa null. */
 function besideWithin(state: BattleState, r: Combatant, t: Combatant, steps: number): Offset | null {
   if (!r.pos || !t.pos || adjacentFt(uzak166(state, r, t), state)) return null;
+  // MESAFE-GOVDE-3 (169+ ince ızgara): hükümlünün gövdesinin yanında, kendi gövdesi sığacak biçimde.
+  if (govde169On(state)) return yanindaYer169(state, r, t, (h) => gecer(state, h), (h) => distance(r.pos as Offset, h) <= steps);
   return neighbors(t.pos, sizeOf(state)).filter((h) => isInside(h, sizeOf(state)) && !occupantAt(state, h) && terrainAt(state, h).movement !== 'blocked'
     && terrainAt(state, h).movement !== 'deadly' && distance(r.pos as Offset, h) <= steps)
     .sort((a, b) => distance(r.pos as Offset, a) - distance(r.pos as Offset, b) || a.row - b.row || a.col - b.col)[0] ?? null;
@@ -61,13 +66,17 @@ function besideWithin(state: BattleState, r: Combatant, t: Combatant, steps: num
 function toward(state: BattleState, r: Combatant, t: Combatant, steps: number): Offset | null {
   const near = besideWithin(state, r, t, steps);
   if (near || !r.pos || !t.pos || adjacentFt(uzak166(state, r, t), state)) return near;
+  const g169 = govde169On(state);
+  const uzak = (h: Offset) => uzak169(state, { ...r, pos: h }, t);
   let best: Offset | null = null;
   for (let row = 0; row < sizeOf(state).rows; row++) for (let col = 0; col < sizeOf(state).cols; col++) {
     const h = { col, row };
-    if (distance(r.pos, h) > steps || occupantAt(state, h) || terrainAt(state, h).movement === 'blocked' || terrainAt(state, h).movement === 'deadly') continue;
-    if (!best || distance(h, t.pos) < distance(best, t.pos)) best = h;
+    if (distance(r.pos, h) > steps || occupantAt(state, h, g169 ? r.id : undefined) || terrainAt(state, h).movement === 'blocked' || terrainAt(state, h).movement === 'deadly') continue;
+    if (best && uzak(h) >= uzak(best)) continue;
+    if (g169 && !govdeSigar169(state, r, h, (x) => gecer(state, x))) continue;
+    best = h;
   }
-  return best && distance(best, t.pos) < distance(r.pos, t.pos) ? best : null;
+  return best && uzak(best) < uzak(r.pos) ? best : null;
 }
 const half = (state: BattleState, r: Combatant) => Math.max(1, Math.floor(speedHexes(r, state) / 2));
 

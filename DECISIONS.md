@@ -17,6 +17,21 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Ölçüm aracı:** `sim:boss -- --katki` (`src/sim/katki.ts`).
 - **Test listesi:** altı eski kâğıt boss regresyonu canavar tabanlı kâğıtları gezmez (kayıtlar altınlardan sonra eklendi); altınlar değişmedi.
 - **Doğrulama:** typecheck, build (ana parça 464,01 kB / 500); motor, kural ve veri 5498 geçti, 1 atlandı; 64 regresyon dosyası 326/326. Tam `npm test` çalıştırılmadı; `check:harita` ve `check:ses`: dokunulmadı.
+## MESAFE-GOVDE-3: hedefin yanına varış, yüzeyler ve yapay zekâ aramaları gövdeden (2026-12-22; kural sürümü 169, SAVE_VERSION 43 aynı)
+
+- **Kapı:** `src/battle/govde169.ts` `govde169On`: sürüm 169+ ve altıgen 5 ft'ten ince. 5 ft ızgarada 169 = 166; 166 ve altındaki kayıtlar aynı. 167 ve 168 başka işlere ayrıldı.
+- **Varış yeri (kullanıcı kararı):** hedefin yanına ışınlanma ve sıçrama, çağırmanın ortak yer arayıcısıyla hedefin gövdesinin dışında, tam bitişik ve gelenin bütün gövdesi sığacak biçimde (`cagriYeri165.ts` `yanindaYer169`).
+  Bağlananlar: canavar sıçraması ve koşusu (Leap, Trampling Charge), takip, Arcane Prowl, Deathly/Radiant Teleport, canavarın Tree Stride'ı, Whirlwind of Sand, İnfazcı ve Hızır'ın "yanına geç" güçleri,
+  Dimension Door yoldaşı, Spiritual Weapon'ın gücü, yapışık yaratığın takibi, mideden çıkış, ek paketin yaklaşma/uzaklaşma ışınlanmaları. Yer yoksa hareket olmaz (gövdenin içine konmaz).
+- **Yüzeyler (kullanıcı kararı; K69 kuralı):** element dokunuşu ve yüzeyde durma yaratığın kapladığı altıgenlerden, yaratık başına bir kez (`ayak169`): tepkime, gres tutuşması, "suda / buzda / çalılıkta" koşulları, lav kenarı, yükselen lav,
+  batak ve ağır zırhla batma, girdap, yürüyen merdiven, kale kapısı bölgeleri, alan direnci ve siperi. Işınlanma, itme, düşme ve tırmanmayla varışta da gövdenin değdiği her zemin türü bir kez işler (`arrivalEnterEvents`; eskiden yalnız çapa).
+  Batma sayacı bütün gövde sudan/bataktan çıkınca sıfırlanır; bataktan çıkan yaratık bütün gövdesi sağlam zemine sığan yere konur.
+- **Yapay zekâ (kullanıcı kararı):** yaklaşma alanı, duvar/kapı yolu, kaçış, en yakın düşman, nesneye ve sivile yürüme, uçuş yerleri ve risk puanı gövdeden. Bulunan hata: yaklaşma alanı 163'ten beri düşmanın gövdesini sayıyor,
+  yaklaşanınkini saymıyordu; Huge yaratık Large düşmanı erişilemez sanıp düz mesafeye düşüyordu. Yürüyüş yolu (oyuncununki de) tehlikeli altıgenden bütün gövdeyle kaçınır; kaçınamıyorsa eskisi gibi en ucuz yol.
+- **Çapadan kalanlar (bilerek):** batma/su altı (`isUnderwater`, `inWater`), sessizlik, yoğun örtü ve ışık seviyesi, sıcak/soğuk barınağı, hedef altıgenine varma (`reach`/`retrieve` çıkışı) ve devriye noktası, merdiven altıgeni,
+  duvar ve kafes yerleşirken itilen yaratığın çıkış yeri, yer takası, kat değişimi. Bunların kuralı "yaratığın çapası bu altıgende mi" diye tanımlı ya da ayrı bir karar ister.
+- **Ölçüm:** 5 ft matris 6615/6615, 3 ft matris 6614/6615 (166 ile aynı; kalan tek satır Thunderwave sahnesinin ölçüm kusuru). 160–166 imzaları iki ızgarada, dört senaryoda 169 öncesi ağaçla aynı; 5 ft'te 169 = 166.
+  On beş haritada birer savaş (on dördü 3 ft) 169'da çökmeden bitti; bu bir denge ölçümü değil. Yapay zekâ karar süresi 3 ft fikstürde aynı düzeyde (ortalama 127 → 124 ms, tek savaş).
 
 ## EFEKT-KESIM-1b: nefes ve alan efekti düzeltmeleri (2026-12-22; yalnız görünüm, kural ve kayıt sürümü değişmedi)
 

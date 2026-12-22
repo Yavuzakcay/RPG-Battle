@@ -12,6 +12,7 @@ import { hexKey, neighbors, type Offset } from '../rules/hex';
 import { globalRule } from './ruleControl';
 import { surfaceEvent } from './surfaces';
 import type { BattleEvent, BattleState, SpellZone, SurfaceKind } from './types';
+import { ayak169 } from './govde169';
 
 export interface TerrainRow { id: string; element: string; hepsi: string[]; haric?: string[]; yuzey: SurfaceKind; sure: number; yayilma: number; tr: string; en: string }
 export const TERRAIN_ROWS = table.satirlar as TerrainRow[];
@@ -91,8 +92,10 @@ export function terrainEndangersSide(state: BattleState, events: BattleEvent[], 
   const near = new Set<string>();
   for (const c of Object.values(state.combatants)) {
     if (c.side !== side || c.hp <= 0 || !c.pos) continue;
-    near.add(hexKey(c.pos));
-    for (const n of neighbors(c.pos)) near.add(hexKey(n));
+    for (const h of ayak169(state, c)) {
+      near.add(hexKey(h));
+      for (const n of neighbors(h)) near.add(hexKey(n));
+    }
   }
   return events.some((e) => e.type === 'surface_reacted' && e.reaction === 'terrain' && e.hexes.some((h) => near.has(hexKey(h))));
 }

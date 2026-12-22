@@ -97,7 +97,8 @@ import { hiddenTo } from './k74Surum';
 import { attackCtx96 } from './genel96';
 import { te99On } from './te99Surum';
 import { bumerangProblem, bumerangThrowEvents } from './bumerang';
-import { uzak166 } from './mesafe166';
+import { cevre166, uzak166 } from './mesafe166';
+import { govde169On } from './govde169';
 
 const profileOf = (c: Combatant) => damageProfile(c);
 
@@ -750,7 +751,8 @@ export function executeSecondWind(state: BattleState, actor: Combatant, rng: Rng
 export function weaponHexNear(state: BattleState, target: Combatant, from: Offset | null | undefined): Offset | undefined {
   if (!state.map || !target.pos) return undefined;
   const size = { cols: state.map.tiles[0]?.length ?? 0, rows: state.map.tiles.length };
-  const around = neighbors(target.pos, size);
+  // MESAFE-GOVDE-3 (169+ ince ızgara): hedefin gövdesinin yanındaki altıgenler.
+  const around = govde169On(state) ? cevre166(state, target, target.pos, 1, size).filter((h) => uzak166(state, target, h) === 1) : neighbors(target.pos, size);
   if (!from) return around[0];
   return [...around].sort((a, b) => distance(a, from) - distance(b, from))[0];
 }

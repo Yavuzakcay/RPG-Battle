@@ -14,6 +14,7 @@ import { AXIAL_DIRECTIONS, addAxial, axialToOffset, directionTo, hexKey, isInsid
 import { ruleOf } from './maprules';
 import { terrainOf } from '../map/terrain';
 import type { BattleEvent, BattleState, Combatant } from './types';
+import { ayak169 } from './govde169';
 
 export const CONVEYOR_CHAR = 'Y';
 /** Yön adı → AXIAL_DIRECTIONS indeksi (flat-top: 0 GD, 1 KD, 2 K, 3 KB, 4 GB, 5 G). */
@@ -56,8 +57,11 @@ export function conveyorSlideEvents(state: BattleState, moverId: string, at: Off
   const flow = conveyorFlow(state);
   if (flow === null) return [];
   const size = { cols: state.map?.tiles[0]?.length ?? 0, rows: state.map?.tiles.length ?? 0 };
-  const busy = new Set(Object.values(state.combatants).filter((c) => c.id !== moverId && c.pos && c.hp > 0).map((c) => hexKey(c.pos as Offset)));
-  const free = (h: Offset) => {
+  const busy = new Set(Object.values(state.combatants).filter((c) => c.id !== moverId && c.pos && c.hp > 0).flatMap((c) => ayak169(state, c)).map(hexKey));
+  // MESAFE-GOVDE-3 (169+ ince ızgara): kayan yaratığın bütün gövdesi boş altıgenlere sığar.
+  const me = state.combatants[moverId];
+  const free = (h: Offset): boolean => (me ? ayak169(state, { ...me, pos: h }) : [h]).every(free1);
+  const free1 = (h: Offset) => {
     if (!isInside(h, size) || busy.has(hexKey(h))) return false;
     const t = terrainOf(state.map?.tiles[h.row]?.[h.col] ?? '#');
     if (t.movement === 'blocked' || t.movement === 'deadly') return false;

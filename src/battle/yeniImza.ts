@@ -33,6 +33,7 @@ import { registerAfterAttack, registerCastHook } from './reactionHooks';
 import type { ActiveEffect, BattleEvent, BattleState, Combatant, SpellZone } from './types';
 import { cmpCode } from '../rules/order';
 import { uzak166 } from './mesafe166';
+import { ayak169, uzak169 } from './govde169';
 
 const TAGS = (tagData as { zemin: Record<string, string[]> }).zemin;
 const FAR = 600;
@@ -240,7 +241,7 @@ function dalisa(state: BattleState, horse: Combatant, ft: number): BattleEvent[]
   const water: Offset[] = [];
   for (let row = 0; row < rows; row++) for (let col = 0; col < cols; col++) if (isWater(state, { col, row })) water.push({ col, row });
   if (!water.length) return [];
-  const goal = (h: Offset) => Math.min(...water.map((w) => distance(h, w)));
+  const goal = (h: Offset) => Math.min(...water.map((w) => uzak169(state, { ...horse, pos: h }, w)));
   const free = (h: Offset) => (walkable(state, h) || isWater(state, h)) && !Object.values(state.combatants).some((o) => o.pos && o.hp > 0 && o.id !== horse.id && o.id !== horse.rider && sameHex(o.pos, h));
   const path: Offset[] = [];
   let at = at0;
@@ -410,7 +411,7 @@ registerCommandEnd((before, next, events, cmd, rng) => {
   // Kidnap: yakaladığı masumla harita kenarında turunu bitiren ikisiyle birlikte savaştan çıkar.
   if (cmd.type === 'end_turn') {
     const k = before.combatants[cmd.actorId];
-    if (k && alive(k) && yeniOzel(before, k)?.kacir && kenarMi(before, k.pos)) {
+    if (k && alive(k) && yeniOzel(before, k)?.kacir && ayak169(before, k).some((h) => kenarMi(before, h))) {
       const v = Object.values(before.combatants).find((o) => o.grapple?.by === k.id && o.civilian && alive(o));
       if (v) {
         out.push({ type: 'map_note', text: `${k.name}: ${v.name} kaçırıldı (Kidnap).` },

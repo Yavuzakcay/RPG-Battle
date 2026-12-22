@@ -41,6 +41,8 @@ import {
 } from './p12core';
 import { ftToHex, hexToFt, adjacentFt, type HexScaleSrc } from '../../rules/hexScale';
 import { uzak166 } from '../mesafe166';
+import { govde169On } from '../govde169';
+import { yanindaYer169 } from '../cagriYeri165';
 
 const nameOf = (r: Ref): string => (r.p.ad as string | undefined) ?? r.feat.ad;
 const foesOf = (state: BattleState, a: Combatant) => Object.values(state.combatants).filter((c) => alive(c) && c.side !== a.side && !c.civilian);
@@ -385,7 +387,8 @@ registerAction({
       if ((mode === 'isinlan' || mode === 'hemen') && actor.pos && state.map) {
         const foe = foesOf(state, actor).filter((x) => x.pos).sort((x, y) => feetTo(actor, x, state) - feetTo(actor, y, state))[0];
         if (!foe?.pos || adjacentFt(uzak166(state, foe, actor), state)) continue;
-        const spot = [...neighbors(foe.pos)].sort((p, q) => distance(p, actor.pos as Offset) - distance(q, actor.pos as Offset)).find((h) => !p12Problem(state, actor, f, undefined, h));
+        // MESAFE-GOVDE-3 (169+ ince ızgara): düşmanın gövdesinin yanında.
+        const spot = govde169On(state) ? yanindaYer169(state, actor, foe, () => true, (h) => !p12Problem(state, actor, f, undefined, h)) : [...neighbors(foe.pos)].sort((p, q) => distance(p, actor.pos as Offset) - distance(q, actor.pos as Offset)).find((h) => !p12Problem(state, actor, f, undefined, h));
         if (spot) out.push({ type: 'use_feature' as const, actorId: actor.id, feature: f.key, to: spot });
       }
     }
