@@ -124,6 +124,8 @@ import { terrainEndangersSide } from './terrainSpell';
 import type { Spell } from '../data/types';
 import aiData from '../../data/yapay-zeka.json';
 import { kapiKolOn } from './kapiKolSurum';
+import { yzBagisikOn } from './yzBagisikSurum';
+import { bosSaldiri, geriDonus, izde, silahaBagisik } from './ai/bagisik170';
 import { omegaYzOn } from './omegaYzSurum';
 import { menzilliSaldiri, ucusYz152On } from './ucusYz152Surum';
 import { govdeYzOn } from './govdeYzSurum';
@@ -194,8 +196,10 @@ const tryCmd = (state: BattleState, actor: Combatant, cmd: Command) => {
   aiStats.tries++;
   if (hit) return hit;
   aiStats.tryMisses++;
-  // MAHSER-YOL-A PR3b: canavar tabanlı boss saldırabileceği düşman varken dostuna destek için hamle harcamaz (bütün kurallar buradan geçer).
-  const r = tabanDestek(state, actor, cmd) ? { ok: false as const, error: TABAN_DESTEK } : execute(state, cmd, ctxOf(actor), noRoll);
+  // MAHSER-YOL-A PR3b: canavar tabanlı boss (170'in süzgecinden geçen) bir saldırı yapabiliyorken dostuna destek için hamle harcamaz.
+  let r = tabanDestek(state, actor, cmd) ? { ok: false as const, error: TABAN_DESTEK } : execute(state, cmd, ctxOf(actor), noRoll);
+  // Görev YZ-BAGISIKLIK (170+): bağışık hedefe boş saldırı ve bu tur bırakılan yere dönüş yapay zekâ için geçersiz.
+  if (r.ok && yzBagisikOn(state) && (geriDonus(actor, cmd) || bosSaldiri(state, actor, cmd, r.events))) r = { ok: false, error: 'yz170' };
   m.set(k, r);
   return r;
 };
@@ -1177,6 +1181,18 @@ function tabanKaba(state: BattleState, actor: Combatant, cmd: Command): number {
 /** Tabanlı kâğıdın saldırı yeri taramasında en çok yer (bitişik ve öteki, ayrı ayrı). */
 const TABAN_YER = 24;
 /**
+ * PR3b + YZ-BAGISIKLIK (170+): bossun bu düşmana boşa gitmeyen bir vuruşu var mı. Ucuz soru ana hasar türüne bakar; hepsi bağışıksa
+ * hedef yanındaymış gibi denenir (ek hasar ve Multiattack 170'in kendi süzgecinden geçer). 169 ve altı: her düşman sayılır.
+ */
+function tabanIseYarar(state: BattleState, actor: Combatant, f: Combatant): boolean {
+  if (!yzBagisikOn(state) || actor.weaponOptions.some((o) => !silahaBagisik(state, actor, f, o))) return true;
+  const yan = actor.pos ? neighbors(actor.pos as Offset, { cols: state.map?.tiles[0]?.length ?? 0, rows: state.map?.tiles.length ?? 0 })[0] : undefined;
+  const taze: Combatant = { ...actor, economy: { ...actor.economy, action: false, attacksLeft: 0 } };
+  const st: BattleState = { ...state, combatants: { ...state.combatants, [actor.id]: taze, [f.id]: yan ? { ...f, pos: yan } : f } };
+  const komutlar: Command[] = [...actor.weaponOptions.map((option): Command => ({ type: 'attack', actorId: actor.id, targetId: f.id, option })), { type: 'multiattack', actorId: actor.id, targetId: f.id }];
+  return komutlar.some((c) => { const r = execute(st, c, ctxOf(taze), noRoll); return r.ok && !bosSaldiri(st, taze, c, r.events); });
+}
+/**
  * MAHSER-YOL-A pilot: canavar tabanlı kâğıt bu tur güçlü bir saldırı eylemi yapabilir mi: hazır eylem yeteneği (Hellfire) ya da
  * yürüyerek/uçarak erişebileceği (ya da menzilindeki) bir düşman. Kaba soru: kuş uçuşu mesafe, kuru çalıştırma yok.
  */
@@ -1184,7 +1200,7 @@ function tabanSaldirabilir(state: BattleState, actor: Combatant): boolean {
   if (!actor.tabanId || actor.summon) return false;
   const yol = Math.max(0, speedHexes(actor, state) - actor.movementUsed);
   const erisim = Math.max(1, ...actor.weaponOptions.map((o) => Math.floor(ftToHex(o.ranged ? o.range?.[0] ?? 0 : o.reachFt ?? 5, state))));
-  return foesOf(state, actor).some((f) => !state.map || gap(state, f, actor) <= yol + erisim) || (!actor.economy.action && !!abilityCommand(state, actor));
+  return foesOf(state, actor).some((f) => (!state.map || gap(state, f, actor) <= yol + erisim) && tabanIseYarar(state, actor, f)) || (!actor.economy.action && !!abilityCommand(state, actor));
 }
 
 /**
@@ -1306,6 +1322,12 @@ function multiPlanCommand(state: BattleState, actor: Combatant, foes: Combatant[
     if (r.spell && !foes.some((f) => (spec.names ?? []).some((n) => inReach(n, f)))) { steps.push({ spell: r.spell, targetId: foes[0]!.id }); left -= r.cost; break; }
   }
   const hpLeft = new Map(foes.map((f) => [f.id, f.hp]));
+  // Görev YZ-BAGISIKLIK (170+): bağışık hedefe boş saldırı plana girmez (tek saldırı olarak denenir).
+  const bos = (n: string, f: Combatant): boolean => {
+    if (!yzBagisikOn(state)) return false;
+    const r = tryCmd(state, actor, { type: 'monster_attack', actorId: actor.id, targetId: f.id, attackIndex: idx(n) });
+    return !r.ok && r.error === 'yz170';
+  };
   const per: Record<string, number> = {};
   for (let k = 0; k < left; k++) {
     let best: { n: string; f: Combatant; v: number } | null = null;
@@ -1313,7 +1335,7 @@ function multiPlanCommand(state: BattleState, actor: Combatant, foes: Combatant[
       if ((hpLeft.get(f.id) ?? 0) <= 0) continue;
       for (const n of spec.names ?? []) {
         if (spec.max?.[n] !== undefined && (per[n] ?? 0) >= spec.max[n]!) continue;
-        if (!inReach(n, f)) continue;
+        if (!inReach(n, f) || bos(n, f)) continue;
         const v = avg(ready(n)?.damageDice);
         if (!best || v > best.v) best = { n, f, v };
       }
@@ -1327,7 +1349,7 @@ function multiPlanCommand(state: BattleState, actor: Combatant, foes: Combatant[
   for (const n of spec.extra ?? []) {
     const a = ready(n);
     if (!a || a.damageDice === undefined && !a.save) continue;
-    const f = foes.find((x) => a.area ? true : reachOk(state, actor, x, atkReach(a)).ok);
+    const f = foes.find((x) => a.area ? true : reachOk(state, actor, x, atkReach(a)).ok && !bos(n, x));
     if (!f) continue;
     steps.push(a.area ? { attack: n, targetHex: f.pos as Offset } : { attack: n, targetId: f.id });
     if (!spec.extraTwice) break;
@@ -1544,6 +1566,7 @@ function reachableUncached(state: BattleState, actor: Combatant): Spot[] {
     if (occupantAt(state, to, actor.id) || terrainAt(state, to).movement === 'deadly' || terrainAt(state, to).movement === 'blocked') continue;
     // Kuyruk MB5 (73+): gövdesi sığmayan çapa (dar geçit, gövde altıgeninde dost) aday sayılmaz; motor zaten reddederdi.
     if (bodyUnfit(state, actor, to)) continue;
+    if (izde(actor, to)) continue;
     out.push({ to, cost, kind: 'move' });
   }
   kenarBedeli(state, actor, size, budget, out);
@@ -1553,7 +1576,7 @@ function reachableUncached(state: BattleState, actor: Combatant): Spot[] {
   if (k73eOn(state) && (actor.burrowed || submerged(state, actor))) return out;
   // MAHSER-YOL-A PR2b (YZ süresi): uçan tabanlı boss atlamaz.
   if (actor.tabanId && flySpeed(actor) > 0) return out;
-  return [...out, ...jumps(state, actor).filter((j) => !walk.has(hexKey(j.to)))];
+  return [...out, ...jumps(state, actor).filter((j) => !walk.has(hexKey(j.to)) && !izde(actor, j.to))];
 }
 
 /** Dar kenar (145+): kenardan geçmeden varılamayan yerlere yolun en düşük kenar DC'sinin puanı maliyet olarak eklenir. */
@@ -2740,7 +2763,9 @@ function decide(state: BattleState, actor: Combatant, end: Command): Command {
   const spots0 = reachable(state, actor);
   let spots = cellsOn(state) ? [...spots0, ...airSpots(state, actor, spots0)] : spots0;
   // MAHSER-YOL-A PR2: imza silahı fırlatılabilen yakın dövüşçü boss "menzilli" sayılmaz (bitişikten kaçınmaz).
-  const ranged = pcSide(actor) && actor.weaponOptions.some((o) => o.ranged) && !(actor.tabanId && meleeMinded(actor));
+  // Görev YZ-BAGISIKLIK (170+): görünen bütün düşmanların bağışık olduğu menzilli silah yaratığı "menzilli" yapmaz (yaklaşır).
+  const yarar = (o: AttackOption) => !yzBagisikOn(state) || foes.some((f) => !silahaBagisik(state, actor, f, o));
+  const ranged = pcSide(actor) && actor.weaponOptions.some((o) => o.ranged && yarar(o)) && !(actor.tabanId && meleeMinded(actor));
   // Kuyruk 43: `h` çapasındaki gövdeden hedefin gövdesine (çok altıgen kapalıyken `distance`).
   const gapFrom = (h: Offset, t: Combatant) => footprintDistance(bodyAt(state, actor, h), bodyOf(state, t));
   const enemyNear = (h: Offset) => foes.some((f) => f.pos && gapFrom(h, f) === adjacentHexes(state));
@@ -2748,10 +2773,10 @@ function decide(state: BattleState, actor: Combatant, end: Command): Command {
   // Eylem yapabileceği en ucuz ve en güvenli altıgen (menzilli parti üyesi bitişikten kaçınır).
   // Y1 G2: menzilli yaratık yükseklik kuralı açıkken yüksek zemini tercih eder (seviye başına 1 maliyet indirimi).
   // Kuyruk K71d (sürüm 59+, K8): havadaki/yüzdeki yaratık yüksek zemin sayılmaz (tercih yok).
-  const lift0 = (h: Offset) => (!state.yz?.eski && heightCombatRule(state) && !(katmanOn(state) && (s0Aloft(actor))) && (ranged || actor.weaponOptions.some((o) => o.ranged) || actor.attacks.some((a) => a.ranged)) ? heightAt(state, h) : 0);
+  const lift0 = (h: Offset) => (!state.yz?.eski && heightCombatRule(state) && !(katmanOn(state) && (s0Aloft(actor))) && (ranged || actor.weaponOptions.some((o) => o.ranged && yarar(o)) || actor.attacks.some((a) => a.ranged)) ? heightAt(state, h) : 0);
   // Kuyruk K73a (sürüm 62+): menzilli yaratık K8 yüksek zemini (mutlak zemin + duruş yüksekliği, en yakın düşmandan ≥ 10 ft)
   // ek indirimle tercih eder (katmansız haritada sur tepesi/kat da); havadaki/süzülen için yok (K8 vermez).
-  const rangedAny = ranged || actor.weaponOptions.some((o) => o.ranged) || actor.attacks.some((a) => a.ranged);
+  const rangedAny = ranged || actor.weaponOptions.some((o) => o.ranged && yarar(o)) || actor.attacks.some((a) => a.ranged);
   const k73 = k73aOn(state) && rangedAny;
   const lift = (h: Offset, alt?: number) => lift0(h) + (k73 ? highGroundBonus(state, actor, foes, h, alt ?? altitudeOf(actor)) : 0);
   const scoreOf = (list: Spot[]) => list
@@ -4270,10 +4295,13 @@ function withUpcast(state: BattleState, actor: Combatant, cands: Candidate[]): C
 }
 
 /** Adayların puanlı listesi (testler ve K58 açıklaması için de). */
+/** Görev YZ-BAGISIKLIK (170+): boş saldırı ve geri dönüş adayları düşer (`tryCmd`); motorun başka nedenle reddettiği aday eskisi gibi değerlendirmede düşer. */
+const adaylar170 = (state: BattleState, actor: Combatant, cands: Candidate[]): Candidate[] => (!yzBagisikOn(state) ? cands
+  : cands.filter((c) => { const r = tryCmd(state, actor, c.cmd); return r.ok || r.error !== 'yz170'; }));
 export function scoredCandidates(state: BattleState, actor: Combatant, suzgecsiz = false) {
   const legacy = bestNow(state, actor);
   const h = aiHelpers(state, actor);
-  const temel = bossFirst(state, actor, candidatesFor(state, actor, h)).slice(0, MAX_CANDIDATES);
+  const temel = bossFirst(state, actor, adaylar170(state, actor, candidatesFor(state, actor, h))).slice(0, MAX_CANDIDATES);
   const olc = (list: Candidate[]) => evaluateCandidates(state, actor, destekSiz(state, actor, list), h, roleOf(actor, spellKinds(actor)), legacy, difficultyOf(state, actor.side));
   const ekle = (list: Candidate[]) => { if (legacy && !list.some((c) => JSON.stringify(c.cmd) === JSON.stringify(legacy))) list.push({ cmd: legacy, desc: LEGACY }); return list; };
   if (!actor.tabanId || actor.summon) return { legacy, helpers: h, scored: olc(ekle(withUpcast(state, actor, temel))) };

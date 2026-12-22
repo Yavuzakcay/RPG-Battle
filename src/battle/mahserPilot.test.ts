@@ -97,6 +97,20 @@ describe('tabanlı kâğıdın yapay zekâ kuralları', () => {
     const kendine = scoredCandidates(yarali, bossOf(yarali)).scored.some((x) => x.cmd.type === 'use_feature' && 'targetId' in x.cmd && x.cmd.targetId === b.id) || (() => { const c = chooseCommand(yarali); return c.type === 'use_feature' && c.targetId === b.id; })();
     expect(kendine).toBe(true);
   });
+  it('bütün saldırıları bağışık hedefe boşa giden boss dostuna destek olabilir; tek hedef bile hasar alıyorsa olmaz (170 süzgeci)', () => {
+    const s0 = sirada(diz(savas('gazab').state, 2)); const b = bossOf(s0);
+    const e = Object.values(s0.combatants).find((c) => c.side === 'enemies' && c.id !== b.id)!;
+    const TUM = ['acid', 'bludgeoning', 'cold', 'fire', 'force', 'lightning', 'necrotic', 'piercing', 'poison', 'psychic', 'radiant', 'slashing', 'thunder'];
+    // Rage sürerken tabanın Hellfire'ı kapalı; etkisiz düz bir silah (imza silahının isabet etkisi bağışık hedefte de işe yarar, 170 onu elemez).
+    const kur2 = (bagisik: (i: number) => boolean): BattleState => ({ ...s0, combatants: { ...s0.combatants,
+      ...Object.fromEntries(parti(s0).map((c, i) => [c.id, bagisik(i) ? { ...c, immunities: TUM } : c])),
+      [b.id]: { ...bossOf(s0), rage: { refreshed: true, added: [] }, multiattack: false, attacks: [], weaponOptions: [{ label: 'Kılıç', attackBonus: 14, damage: '2d8+8', damageType: 'slashing', ranged: false, spell: false, reachFt: 5, tag: 'kılıç' }] }, [e.id]: { ...e, hp: 5, pos: { col: 15, row: 5 } } } });
+    const dosta = (st: BattleState) => { const l = scoredCandidates(st, bossOf(st)).scored.map((x) => x.cmd); return [chooseCommand(st), ...l].filter((c) => 'targetId' in c && c.targetId === e.id); };
+    const hepsi = kur2(() => true);
+    expect(dosta(hepsi).length).toBeGreaterThan(0);
+    expect(chooseCommand(hepsi).type).not.toBe('end_turn');
+    expect(dosta(kur2((i) => i > 0))).toEqual([]);
+  });
   it('yolu ve görüşü kesen duvarda hasarsız zayıflatmayı tekrarlamaz: yer değiştirir, eylemini boşa harcamaz; duvar yokken aday listesi süzülmez', () => {
     const s0 = sirada(diz(savas('atalet').state, 3)); const b = bossOf(s0);
     const satir = s0.map!.tiles.length;

@@ -2,6 +2,21 @@
 
 5. seviye 5 kişilik parti (Bor, Mira, Tavi, Sela, Kael), her senaryo 200 savaş, tohum 1–200, iki taraf da yapay zekâ ile. Komut: `npm run sim -- 200`. Hedef: parti galibiyeti %60–80. Canavar sayıları ve değerleri değiştirilmedi.
 
+## Not: YZ-BAGISIKLIK (2026-12-22, kural sürümü 170) — boş saldırı bitti, Kara Malek kilidi AÇILMADI
+
+Kara Malek (`malek-kara`), `boss-hedef-buyulu`, Çöl gündüz (3 ft), Normal, tohum 1–20, tur sınırı 40. Aynı veri, yalnız kural sürümü farklı.
+
+| Ölçü | Önce (169) | Sonra (170) |
+|---|---|---|
+| Bitmeyen savaş | 4/20 (tohum 4, 5, 6, 10) | 6/20 (2, 5, 12, 14, 16, 19) |
+| Parti kazandı | 4/20 | 6/20 |
+| Partinin isabet edip 0 hasar veren saldırısı | 472 | 0 |
+| Aynı turda bırakılan yere dönüş | 327 | 0 |
+
+- 20 savaşta 4 ile 6 arasındaki fark ölçüm belirsizliğinin içinde; bitmeyen savaş azaldı denemez.
+- **Kalan neden** (tohum 16'nın dökümü): Bor kılıç menzilindeyken bile vurmayıp itiyor. Kara'ya isabet eden vuruş ortalama 14 karşı hasar döndürüyor; yapay zekâ bunu kılıcın yaklaşık 11 beklenen hasarından ağır sayıyor.
+- **Denendi, eklenmedi:** karşı hasar cezası beklenen hasarın yarısıyla sınırlandı. Tamamlanan 15 savaşta 3 bitmeyen, 3 parti galibiyeti (aynı 15 tohumda 170: 4 ve 5). Belirgin iyileşme yok.
+
 ## MAHSER-YOL-A pilot: Hodbin ve Yavuz (2026-12-22; kural sürümü 165)
 
 100 tohum (1–100), Normal, 4 kişilik 20. seviye parti (`k18-fighter`), Açık Buzul (`k29-buzul-acik`). Komut:
