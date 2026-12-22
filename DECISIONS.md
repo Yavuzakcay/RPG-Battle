@@ -2,6 +2,21 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## MAHSER-SECIM + HIZALANMA-UC: 16 alt sınıf seçimi ve eksen uçları (2026-12-22; belge + hizalanma verisi, kural ve kayıt sürümü değişmedi)
+
+- **Seçim (kullanıcı, aynı gün iki kez güncellendi, son liste):** Hodbin Zafer Töresi, Haris Hırsız, Hasid İllüzyonist, Gazab Berserker Yolu, Atalet Dunganga, Semiz İlkelliğin
+  Yolu, Fettan Arzu Koleji, Cebin Çift Dikiş; Yalın Kefaret Töresi, Armağan Melek, Candan Yakamoz Manastırı, Rafet Azizlik Disiplini, Mahir Demirci Manastırı, Mutedil Toprak
+  Çemberi, Duru Sadakat Töresi, Yavuz Yeniçeri. Çift aynı sınıftan olmak zorunda değil. Gazab ve Semiz Rage sürerken taban büyüsü yapamaz (SRD); ölçümde Rage açık ve kapalı ayrı
+  yazılır. Yol A onaylandı (üç PR, her birinden sonra onay).
+- **Belge:** Kadro ve "Alt sınıf adayları" (X) dolduruldu; çatışma notları ve çözüm önerileri "Ölçüm planı"nda, bekleyen beş karar "Açık sorular"da. Geçmişler aynı.
+- **Eksen uçları (kullanıcı):** bu 16 alt sınıf `data/hizalanma-8eksen.json`'da kendi ekseninde ±100. Öbür eksenler, Düzen, İmparator, İnfazcı, Hızır, geçmiş ve sınıf satırları
+  aynı; Karadul Çemberi Chastity −86 ile ikinci. Gerekçeler TR/EN yeniden yazıldı, `HIZALANMA-8EKSEN-TASLAK.xlsx` aynı değerlerde. Bu satırlarda "ortalama = eski İyilik × 2"
+  kuralı artık yok (testte istisna).
+- **Kayıtlı karakter (düzeltme):** `Builder` kayıtlı "otomatik" karakteri her kaydedişte bugünkü tablodan yeniden hesaplıyordu; tablo değişince yalnız adı değişen karakter de
+  kayardı. Artık sınıf, geçmiş, alt sınıf ve ırk/soy aynıysa kayıtlı başlangıç aynen kalır (`sameSources`). Bunlardan biri değişirse eskisi gibi güncel tablodan hesaplanır.
+- **Dağılım (62.244 kombinasyon, ×0,7):** True Neutral %23,2 → %22,9; en az bir ekseni ±100 başlayan %5,9 → %7,5; dokuz etiketin hepsi görülüyor. 16 alt sınıfın tablosu
+  `harita/belgeler/ALIGNMENT-BASLANGIC.md`. Çarpan 0,7 olduğundan alt sınıf tek başına ±70 verir.
+- **Doğrulama:** typecheck, ilgili testler ve build geçti. Tam `npm test` çalıştırılmadı; `check:harita`, `check:ses`: dokunulmadı.
 ## MELEK-UNVAN: Candan ve Rafet'in unvanı yer değiştirdi (2026-12-22; yalnız veri, kural ve kayıt sürümü değişmedi)
 
 - **Kullanıcı onayı:** `data/melek-adlari.json`'da Candan Gece Meleği / Angel of Night, Rafet Güneş Meleği / Angel of the Sun (KESIM-MELEK-NUR-2'de tersti). MAHSER-KADRO

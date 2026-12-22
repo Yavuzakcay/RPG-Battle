@@ -358,17 +358,24 @@ export function Builder(props: { initial: SavedCharacter; onSave: (c: SavedChara
 }
 
 
+/** HIZALANMA-UC: iki karakterin başlangıç kaynakları (sınıf, geçmiş, alt sınıf, ırk/soy) aynı mı; tablo değişse de kayıtlı başlangıç oynamaz. */
+const sameSources = (a: SavedCharacter, b: SavedCharacter): boolean => {
+  const key = (c: SavedCharacter) => startContributions(c.sheet, alignmentRace()).map((x) => `${x.kaynak}:${x.id}`).join('|');
+  return key(a) === key(b);
+};
+
 /**
  * Kuyruk K51: kayıtta hizalanma (ev kuralı açıkken). Yeni karakter: seçilen başlangıç (seçilmediyse otomatik). Kayıtlı
- * karakter: başlangıcı otomatik kabul etmişse yeni toplama güncellenir (alt sınıf değişince); orta nokta/çizgi
+ * karakter: başlangıcı otomatik kabul etmişse ve kaynaklarından biri (ör. alt sınıf) değiştiyse yeni toplama güncellenir; orta nokta/çizgi
  * seçtiyse değişmez. Kural kapalıyken alan olduğu gibi kalır.
  */
-function withAlignment(ch: SavedCharacter, initial: SavedCharacter): SavedCharacter {
+export function withAlignment(ch: SavedCharacter, initial: SavedCharacter): SavedCharacter {
   if (!alignmentEnabled()) return ch;
   // SD12: eski karakter kendi çarpanıyla (yoksa 1) hesaplanır: değerlerine dokunulmaz; yeni karakter güncel çarpanla.
   if (initial.hizalanma) {
     const old = migrateAlignment(initial.hizalanma);
     const computed = startValue(startContributions(ch.sheet, alignmentRace(), old.katkiCarpani ?? 1, old.esitBaslangic));
+    if (sameSources(ch, initial)) return { ...ch, hizalanma: old };
     return { ...ch, hizalanma: onSubclassChange(old, computed, 'oluşturucu', new Date().toISOString()).alignment };
   }
   // Yeni karakter: oyuncunun karesi ya da kaydırdığı eksenler, değilse güncel otomatik hesap.
@@ -398,7 +405,7 @@ function alignmentShown(c: SavedCharacter, initial: SavedCharacter): Alignment {
   const old = initial.hizalanma && migrateAlignment(initial.hizalanma);
   const carpan = old ? old.katkiCarpani ?? 1 : KATKI_CARPANI; // eski karakter kendi çarpanıyla (kayıttakiyle aynı hesap)
   const computed = startValue(startContributions(c.sheet, alignmentRace(), carpan, old?.esitBaslangic));
-  return old ? onSubclassChange(old, computed, '', '').alignment : creationAlignment(c.hizalanma, computed, alignmentAutoOnly());
+  return old ? (sameSources(c, initial) ? old : onSubclassChange(old, computed, '', '').alignment) : creationAlignment(c.hizalanma, computed, alignmentAutoOnly());
 }
 
 /**
