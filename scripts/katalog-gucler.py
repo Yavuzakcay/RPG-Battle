@@ -271,6 +271,12 @@ for hat, ids in G2['kimlikler'].items():
             e.setdefault('ekler', {})['Tidal Surge'] = {"push": {"mode": "push", "ft": dg['itmeFt'][evre]}, "tur": "dalga"}
             e.setdefault('alanBirak', {})['Tidal Surge'] = {"yuzey": {"kind": "water", "rounds": dg['suTur']}}
 
+# Görev KARA-MALEK-KAGIT: kâğıt bossların kendi kaydı (`bossProfili.katalog` = kâğıt kimliği) bu betikte üretilmez; dosyadaki satır korunur.
+_eski = json.load(open('data/katalog-gucler.json', encoding='utf-8'))['canavarlar']
+for kid, k in json.load(open('data/kagit-dusmanlar.json', encoding='utf-8'))['kagitlar'].items():
+    if k['sheet'].get('bossProfili', {}).get('katalog') == kid and kid in _eski:
+        C.setdefault(kid, _eski[kid])
+
 out = {"_not": "Görev KATALOG-GUC-TAM (kural sürümü 109): KATALOG-SIGMAYAN.md güçlerinin verisi, canavar kimliğine göre (src/battle/katalog109Types.ts K109Monster). 108 ve altında okunmaz. Elle düzenlenir; aura ve bağlı alan yarıçapı ft (`radiusFt`; savaşta ⌊ft / hexFeet⌋ altıgen, Görev V2-HARITA B2). Kaynak harita/belgeler/KATALOG-F2-OZELLIKLER.md, KATALOG-F-TASARIM.md.", "canavarlar": C}
 json.dump(out, open('data/katalog-gucler.json','w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print(len(C), 'canavar yazıldı')

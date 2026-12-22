@@ -1,0 +1,56 @@
+/**
+ * Görev KARA-MALEK-KAGIT: kademe tablosu (`data/boss-kademe.json`) ve ona bağlı kâğıtlar. Kâğıttaki can eki, Faz 2 geçici canı ve efsanevi
+ * hasar referans sıranın kademesiyle aynı olmalı; ayar tablodan yapılır, kâğıt ona uyar.
+ */
+import { describe, expect, it } from 'vitest';
+import kademeJson from '../../data/boss-kademe.json';
+import kagitJson from '../../data/kagit-dusmanlar.json';
+import guclerJson from '../../data/katalog-gucler.json';
+import simBoss from '../../data/sim-boss.json';
+import type { CharacterSheet } from '../rules/stats';
+import { kademeSheet, zarCarp, type KademeZinciri } from './kademe';
+
+const Z = (kademeJson as unknown as { zincirler: Record<string, KademeZinciri> }).zincirler.malek!;
+type Guc = { ad: string; durum: string; not?: string };
+const K = (kagitJson as unknown as { kagitlar: Record<string, { cekirdek?: Guc[]; sheet: CharacterSheet }> }).kagitlar;
+
+describe('kademe tablosu (Malek zinciri)', () => {
+  it('zar çarpanı: zar sayısı ve sabit ek ölçeklenir, en az bir zar', () => {
+    expect([zarCarp('8d8+30', 0.5), zarCarp('3d8', 0.1), zarCarp('2d6', 1.5), zarCarp('8d8', 1)]).toEqual(['4d8+15', '1d8', '3d6', '8d8']);
+  });
+
+  it('yedi hâl, yedi kademe; hedef eğrisi 90/80/70/50/40/30, dinlenme yalnız Kara Malek\'ten önce', () => {
+    expect(Z.sira).toHaveLength(7);
+    expect(new Set(Z.sira).size).toBe(7);
+    expect(Z.sira[6]).toBe('malek-kara');
+    expect(Z.kademeler.map((k) => k.hedef)).toEqual([90, 80, 70, 50, 40, 30, 20]);
+    expect(Z.kademeler.map((k) => !!k.dinlenme)).toEqual([false, false, false, false, false, false, true]);
+  });
+
+  it('kâğıtlar referans sıranın kademesinde; ortak kurallar (eşyasız, bağışıklık, üç tepki, açılış koruması)', () => {
+    Z.sira.forEach((id, i) => {
+      const s = K[id]!.sheet, p = s.bossProfili!, k = Z.kademeler[i]!;
+      expect(p.canEk ?? 0, id).toBe(k.canEk);
+      expect(p.fazlar?.map((f) => [f.esik, f.geciciCan, f.efsaneviEk]), id).toEqual([[0.5, k.faz2Can, 1]]);
+      expect(p.buyusuzSilah, id).toBe('bagisik');
+      expect(p.buyuSeviyeBagisik, id).toBe(id === 'malek-kara' ? 6 : undefined);
+      expect(p.lr, id).toBe(id === 'malek-kara' ? 4 : 3);
+      expect([p.canavarTabani, p.zihinAtlama], id).toEqual([undefined, undefined]);
+      expect(s.itemNames, id).toEqual([]);
+      const g = (guclerJson as unknown as { canavarlar: Record<string, { pasif?: { pkReactive?: boolean }; baslangic?: Array<{ etki: { images?: number } }> }> }).canavarlar[id]!;
+      expect([p.katalog, g.pasif?.pkReactive, g.baslangic?.[0]?.etki.images], id).toEqual([id, true, 3]);
+      expect(K[id]!.cekirdek!.length, id).toBe(id === 'malek-kara' ? 7 : 2);
+      for (const c of K[id]!.cekirdek!) expect(['tam', 'kismi', 'planli'], `${id} ${c.ad}`).toContain(c.durum);
+      expect((simBoss as unknown as { bosslar: Array<{ id: string }> }).bosslar.some((b) => b.id === id), id).toBe(true);
+    });
+  });
+
+  it('kademeSheet yalnız can eki, Faz 2 canı ve efsanevi hasarı değiştirir', () => {
+    const s = K['malek-kizil']!.sheet;
+    const r = kademeSheet(s, { canEk: 10, faz2Can: '4d10', efsaneviCarpan: 0.5 });
+    expect({ ...r, bossProfili: undefined }).toEqual({ ...s, bossProfili: undefined });
+    expect([r.bossProfili!.canEk, r.bossProfili!.fazlar![0]!.geciciCan]).toEqual([10, '4d10']);
+    expect(r.bossProfili!.efsanevi!.actions[0]!.damage).toBe('4d8+15');
+    expect(r.bossProfili!.yz).toEqual(s.bossProfili!.yz);
+  });
+});

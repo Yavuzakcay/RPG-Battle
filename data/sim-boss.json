@@ -574,6 +574,90 @@
       }
     },
     {
+      "id": "malek-azurit",
+      "ad": "Azurit Malek (kâğıt boss; zincir 1. kademe, bkz. boss-kademe.json)",
+      "senaryo": "col",
+      "seviye": 20,
+      "normal": {
+        "kagit:malek-azurit": 1
+      },
+      "kolay": {
+        "kagit:malek-azurit": 1
+      }
+    },
+    {
+      "id": "malek-kizil",
+      "ad": "Kızıl Malek (kâğıt boss; zincir 2. kademe, bkz. boss-kademe.json)",
+      "senaryo": "col",
+      "seviye": 20,
+      "normal": {
+        "kagit:malek-kizil": 1
+      },
+      "kolay": {
+        "kagit:malek-kizil": 1
+      }
+    },
+    {
+      "id": "malek-yesim",
+      "ad": "Yeşim Malek (kâğıt boss; zincir 3. kademe, bkz. boss-kademe.json)",
+      "senaryo": "col",
+      "seviye": 20,
+      "normal": {
+        "kagit:malek-yesim": 1
+      },
+      "kolay": {
+        "kagit:malek-yesim": 1
+      }
+    },
+    {
+      "id": "malek-altin",
+      "ad": "Altın Malek (kâğıt boss; zincir 4. kademe, bkz. boss-kademe.json)",
+      "senaryo": "col",
+      "seviye": 20,
+      "normal": {
+        "kagit:malek-altin": 1
+      },
+      "kolay": {
+        "kagit:malek-altin": 1
+      }
+    },
+    {
+      "id": "malek-ak",
+      "ad": "Ak Malek (kâğıt boss; zincir 5. kademe, bkz. boss-kademe.json)",
+      "senaryo": "col",
+      "seviye": 20,
+      "normal": {
+        "kagit:malek-ak": 1
+      },
+      "kolay": {
+        "kagit:malek-ak": 1
+      }
+    },
+    {
+      "id": "malek-mor",
+      "ad": "Mor Malek (kâğıt boss; zincir 6. kademe, bkz. boss-kademe.json)",
+      "senaryo": "col",
+      "seviye": 20,
+      "normal": {
+        "kagit:malek-mor": 1
+      },
+      "kolay": {
+        "kagit:malek-mor": 1
+      }
+    },
+    {
+      "id": "malek-kara",
+      "ad": "Kara Malek (kâğıt boss; zincir 7. kademe, bkz. boss-kademe.json)",
+      "senaryo": "col",
+      "seviye": 20,
+      "normal": {
+        "kagit:malek-kara": 1
+      },
+      "kolay": {
+        "kagit:malek-kara": 1
+      }
+    },
+    {
       "id": "sigmlet",
       "ad": "Sigmatiny (Yavru)",
       "senaryo": "k35-kasaba-demirci-tapinak",
@@ -2027,14 +2111,14 @@
       "seviye": 20,
       "normal": {
         "kagit:yavuz": 1,
+        "sphinx-of-wonder": 1,
         "couatl": 1,
-        "sphinx-of-lore": 1,
         "sphinx-of-valor": 1
       },
       "kolay": {
         "kagit:yavuz": 1,
+        "sphinx-of-wonder": 1,
         "couatl": 1,
-        "sphinx-of-lore": 1,
         "sphinx-of-valor": 1
       },
       "mahser": true

@@ -152,11 +152,11 @@ export async function loadDexBossStubs(): Promise<DexBossStub[]> {
     }
     return undefined;
   };
-  return (list.default as unknown as { bosslar: Array<{ kagit: string; ozet: { tr: string; en: string } }> }).bosslar.flatMap((b): DexBossStub[] => {
+  return (list.default as unknown as { bosslar: Array<{ kagit: string; ad?: { tr: string; en: string }; ozet: { tr: string; en: string } }> }).bosslar.flatMap((b): DexBossStub[] => {
     const k = K[b.kagit];
     if (!k) return [];
     const img = k.sheet.bossProfili?.gorsel ? pic(k.sheet.bossProfili.gorsel) : undefined;
-    return [{ id: b.kagit, name: k.sheet.name, cr: k.cr ?? k.sheet.bossProfili?.cr ?? '—', ...(img ? { img } : {}), ozet: b.ozet, pending: true }];
+    return [{ id: b.kagit, name: b.ad?.[getLang()] ?? k.sheet.name, cr: k.cr ?? k.sheet.bossProfili?.cr ?? '—', ...(img ? { img } : {}), ozet: b.ozet, pending: true }];
   });
 }
 
@@ -208,7 +208,7 @@ export async function loadDexBosses(): Promise<DexBoss[]> {
   const [list, foe, stats, bp, lbl, itemName] = await Promise.all([import('../../data/dungeondex-bosslar.json'), import('../app/sheetFoe'), import('../rules/stats'),
     import('../battle/bossProfil'), import('../ui/classLabel'), import('../rules/itemRename'), loadClassData()]);
   const out: DexBoss[] = [];
-  for (const b of (list.default as unknown as { bosslar: Array<{ kagit: string; ozet: { tr: string; en: string } }> }).bosslar) {
+  for (const b of (list.default as unknown as { bosslar: Array<{ kagit: string; ad?: { tr: string; en: string }; ozet: { tr: string; en: string } }> }).bosslar) {
     const sheet = foe.kagitSheet(`${foe.KAGIT_PREFIX}${b.kagit}`);
     if (!sheet) continue;
     try {
@@ -225,7 +225,7 @@ export async function loadDexBosses(): Promise<DexBoss[]> {
         ...(o.reachFt ? { reachFt: o.reachFt } : {}), ...(o.range ? { rangeFt: o.range[0] } : {}) }));
       const gorsel = p?.gorsel ? bp.bossGorsel(p.gorsel)?.dosya ?? undefined : undefined;
       out.push({
-        id: b.kagit, name: c.name, cr: p?.cr ?? foe.sheetFoeCr(sheet).cr, size: c.size ?? 'M', type: c.creatureType ?? 'humanoid',
+        id: b.kagit, name: b.ad?.[getLang()] ?? c.name, cr: p?.cr ?? foe.sheetFoeCr(sheet).cr, size: c.size ?? 'M', type: c.creatureType ?? 'humanoid',
         ac: c.ac, hp: c.maxHp, speed: c.speed, fly: c.fly ?? 0, darkvision: c.darkvision ?? 0,
         scores: stats.deriveStats(sheet).scores as unknown as Record<string, number>, classLabel: lbl.sheetClassLevel(sheet),
         raceId: sheet.raceId, ...(sheet.lineageId ? { lineageId: sheet.lineageId } : {}),
