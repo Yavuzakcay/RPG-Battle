@@ -25,7 +25,9 @@ import { KAPSAM103_VERSION } from './kapsam103Surum';
 import { FAZ2_VERSION } from './faz2Surum';
 import { BOSS_ATOLYE_VERSION } from './bossAtolyeSurum';
 import { bossGuardsOf, stripBossGuards } from './bossFazlar';
-import { withBossProfil } from './bossProfil';
+import { bossProfilHatalari, withBossProfil } from './bossProfil';
+import { withTaban } from './taban';
+import { TABAN_VERSION } from './tabanSurum';
 import { STONE_ID } from './karar101';
 import srdSpells from '../../data/srd/spells.json';
 import { B94_VERSION } from './b94Surum';
@@ -209,6 +211,14 @@ export function combatantFromSheet(
   opts: { id: string; ownerId: string; height?: Height; carryRule?: CarryRule; side?: Side },
 ): Combatant {
   const { bossProfili, ...plain } = sheet;
+  // Görev MAHSER-YOL-A (164+): canavar tabanı (yalnız düşman ve geçerli profil).
+  const v = defaultRuleVersion();
+  const tp = opts.side === 'enemies' && v >= TABAN_VERSION && bossProfili?.canavarTabani && !bossProfilHatalari(bossProfili).length ? bossProfili.canavarTabani : undefined;
+  if (tp) {
+    const m = getMonster(tp.kimlik);
+    const c = combatantFromSheetSide({ ...plain, tabanPuanlari: { ...m.abilities } }, opts);
+    return withBossProfil({ ...withTaban(c, combatantFromMonster(m, { id: opts.id, kuralSurumu: v }), tp), side: 'enemies', ownerId: null }, bossProfili, v);
+  }
   const c = combatantFromSheetSide(bossProfili ? plain : sheet, opts);
   // Görev DUSMAN-KAGIT-1: karakter kâğıdından düşman (Game Master'ın tarafı: sahibi yok, ölüm save'i yok, savaş sonu
   // karaktere yazılmaz). Varsayılan parti: savaşçı aynen.

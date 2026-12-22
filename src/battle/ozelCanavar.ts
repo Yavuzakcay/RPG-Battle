@@ -15,8 +15,12 @@ export function ozelOf(c: Pick<Combatant, 'ozel' | 'monsterId' | 'shape'>, id?: 
 }
 
 /** Şablon yeteneği kapatılmış mı (`yetenek:<id>`, `efsanevi:<id>`, `tepki:<id>`, `buyu`, `pasif`). */
-export const ozelKapali = (c: Pick<Combatant, 'ozel' | 'monsterId' | 'shape'>, key: string, id?: string): boolean =>
-  !!ozelOf(c, id)?.kapali.includes(key);
+export const ozelKapali = (c: Pick<Combatant, 'ozel' | 'monsterId' | 'shape' | 'tabanId' | 'bossProfil'>, key: string, id?: string): boolean =>
+  !!kapaliListe(c, id)?.includes(key);
+
+/** Kapatılanlar: kayıtlı canavarın şablonu ya da kâğıt bossun canavar tabanı (Görev MAHSER-YOL-A), biçim değişmemişken. */
+export const kapaliListe = (c: Pick<Combatant, 'ozel' | 'monsterId' | 'shape' | 'tabanId' | 'bossProfil'>, id?: string): string[] | undefined =>
+  ozelOf(c, id)?.kapali ?? (c.tabanId && !c.shape?.monster && (id === undefined || id === c.tabanId) ? c.bossProfil?.canavarTabani?.kapali : undefined);
 
 /** Canavar notları (`Monster.unsupported`): kayıtlı canavarda kaydın kendi notları, yoksa canavar kaydının. */
 export function notesOf(c: Pick<Combatant, 'ozel' | 'monsterId' | 'shape'>, m: { id: string; unsupported?: string[] }): string[] {

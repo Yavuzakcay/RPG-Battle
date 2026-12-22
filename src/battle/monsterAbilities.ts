@@ -11,7 +11,7 @@
  */
 import { basariBagisikId, basariBagisikOn } from './basariBagisikSurum';
 import { yakindaOn } from './yakindaSurum';
-import { notesOf, ozelKapali, ozelOf } from './ozelCanavar';
+import { kapaliListe, notesOf, ozelKapali } from './ozelCanavar';
 import { adjacentFt, adjacentHexes, costHexes, ftToHex, hexesWithin, hexToFt, withinFt } from '../rules/hexScale';
 import { forcedMove, MOTION_VERSION } from './motion';
 import { ruleVersion } from './ruleVersion';
@@ -39,7 +39,7 @@ import { speedHexes } from './reduce';
 import { timedCondition } from './durations';
 import { combatantFromMonster } from './create';
 import type { ActiveEffect, BattleEvent, BattleState, Combatant, SpellZone } from './types';
-import { formMonsterId } from './shapeMonsterCore';
+import { canavarKimligi, formMonsterId, tabanDcEk } from './shapeMonsterCore';
 import { swarm95On } from './swarm95Surum';
 import { s161On } from './s161Surum';
 import { ws92On } from './ws92Surum';
@@ -113,11 +113,11 @@ export const entryOf = (c: Combatant, s?: Pick<BattleState, 'kuralSurumu'>): Ent
   ((id) => ozelEntry(c, id ? srdKayit('data/canavar-yetenekleri.json', id, DATA[id], s ? s.kuralSurumu ?? 1 : undefined) : undefined))(formMonsterId(c));
 /** Görev BOSS-ATOLYESI (B, 124+): kayıtlı canavarda kapatılan şablon yetenekleri (`yetenek:<id>`) ve pasifler (`pasif`) yok. */
 function ozelEntry(c: Combatant, e: Entry | undefined): Entry | undefined {
-  const o = ozelOf(c);
-  if (!e || !o || !o.kapali.length) return e;
+  const kapali = kapaliListe(c);
+  if (!e || !kapali?.length) return e;
   const { passive, ...rest } = e;
-  return { ...rest, ...(e.abilities ? { abilities: e.abilities.filter((a) => !o.kapali.includes(`yetenek:${a.id}`)) } : {}),
-    ...(passive && !o.kapali.includes('pasif') ? { passive } : {}) };
+  return { ...rest, ...(e.abilities ? { abilities: e.abilities.filter((a) => !kapali.includes(`yetenek:${a.id}`)) } : {}),
+    ...(passive && !kapali.includes('pasif') ? { passive } : {}) };
 }
 export const passiveOf = (s: BattleState, c: Combatant): MonsterPassive | undefined => (on(s) ? entryOf(c, s)?.passive : undefined);
 // Yetenekle çağrılan yaratığın (Animate Trees ağacı) özel yeteneği yok (SRD: yalnızca Slam); zincirleme çağırma olmaz.
@@ -125,7 +125,7 @@ export const passiveOf = (s: BattleState, c: Combatant): MonsterPassive | undefi
 export const abilitiesOf = (s: BattleState, c: Combatant): MonsterAbility[] => (on(s) && !c.summon?.spellId.startsWith('mab:') && !c.yeniBag
   // Görev KATALOG-GUC-TAM (109+): katalog yetenek yamaları ve eklemeleri (`data/katalog-gucler.json`).
   ? k109Abilities(s, formMonsterId(c), (entryOf(c, s)?.abilities ?? []).filter((a) => !a.surum || ruleVersion(s) >= a.surum))
-    .filter((a) => !ozelKapali(c, `yetenek:${a.id}`)).concat(gemAbility(s, c)) : []);
+    .filter((a) => !ozelKapali(c, `yetenek:${a.id}`)).map((a) => (a.dc && tabanDcEk(c) ? { ...a, dc: a.dc + tabanDcEk(c) } : a)).concat(gemAbility(s, c)) : []);
 
 /** Görev GEM-IMZA-HAREKET (130+): taş ejderha imzası (bonus eylem; Gamma Recharge). Biçim değil, kendi canavar kimliği. */
 function gemAbility(s: BattleState, c: Combatant): MonsterAbility[] {
@@ -135,8 +135,11 @@ function gemAbility(s: BattleState, c: Combatant): MonsterAbility[] {
   return [{ id: GEM_IMZA_ID, kind: 'gemImza', tr: n.tr, en: n.en, cost: 'bonus', ...(spec.recharge ? { recharge: spec.recharge } : {}) } as MonsterAbility];
 }
 
+/** Canavar tabanlı kâğıtta Rage sürerken büyü yeteneği kapalı. */
+const tabanBuyuKapali = (c: Combatant, a: MonsterAbility): boolean => !!c.tabanId && !!c.rage && a.kind === 'spell';
 /** Kullanılabilir mi (kullanım hakkı, şarj). */
 export function abilityReady(c: Combatant, a: MonsterAbility): boolean {
+  if (tabanBuyuKapali(c, a)) return false;
   if (a.uses !== undefined && (c.resources[`mab:${a.id}`] ?? a.uses) <= 0) return false;
   return !(a.recharge !== undefined && c.abilityRecharge?.includes(a.id));
 }
@@ -151,7 +154,7 @@ export function abilityReady(c: Combatant, a: MonsterAbility): boolean {
 export function monsterAbilitySetup(state: BattleState, c0: Combatant, m0?: Monster): { c: Combatant; zones: SpellZone[] } {
   const zones: SpellZone[] = [];
   if (!on(state)) return { c: c0, zones };
-  if (!c0.monsterId) {
+  if (!canavarKimligi(c0)) {
     // Görev DUSMAN-KAGIT-2B: katalog kaydına bağlı kâğıt boss (`katalogId`) canavarla aynı katalog kurulum geçişinden geçer
     // (aura/pasif, duyular, kuşatma, binek bağı, başlangıç etkileri, bağlı alanlar); canavara özgü SRD yetenekleri yok.
     if (!c0.katalogId) return { c: c0, zones };
@@ -173,7 +176,7 @@ export function monsterAbilitySetup(state: BattleState, c0: Combatant, m0?: Mons
   if (p.onDamage) fx.onDamageFx = p.onDamage;
   if (p.greaterMagicResistance) fx.saveAdvAgainst = ['spell'];
   // Görev WS92 (92+): atlama özellikleri Jump büyüsü modeli değil, doğal atlamanın kuralı (SRD Standing/Running Leap, Jumper; `data/ws92.json`).
-  const leap = ws92On(state) ? (ws92Data.atlama as Record<string, ActiveEffect['leap']>)[formMonsterId(c0) ?? c0.monsterId ?? ''] : undefined;
+  const leap = ws92On(state) ? (ws92Data.atlama as Record<string, ActiveEffect['leap']>)[formMonsterId(c0) ?? ''] : undefined;
   if (leap) fx.leap = leap;
   else if (p.jump) fx.jumpFt = p.jump.long;
   if (p.bloodied) fx.bloodiedAdv = p.bloodied;
@@ -182,7 +185,7 @@ export function monsterAbilitySetup(state: BattleState, c0: Combatant, m0?: Mons
   if (p.authority) fx.authority = p.authority.radiusFt;
   if (p.passCreatures || p.swarm) fx.passCreatures = true;
   // Burrow: yer altında ilerler (yaratıkların altından geçer, zorlu arazi yok); Earth Glide / Tunneler: taş ve kayanın içinden.
-  const burrow = ((m0: string[]) => m0.some((u) => /Burrow \d+ ft/.test(u)))(((() => { try { return notesOf(c, m0 ?? getMonster(c.monsterId as string)); } catch { return []; } })()) as string[]);
+  const burrow = ((m0: string[]) => m0.some((u) => /Burrow \d+ ft/.test(u)))(((() => { try { return notesOf(c, m0 ?? getMonster(canavarKimligi(c) as string)); } catch { return []; } })()) as string[]);
   // Burrow yalnızca hareketi etkiler (Freedom of Movement değil): yaratıkların altından geçer, zorlu arazi yok.
   if (burrow) { fx.passCreatures = true; fx.burrow = true; }
   if (p.earthGlide || p.tunneler) fx.phase = { difficult: false } as ActiveEffect['phase'];
@@ -203,7 +206,7 @@ export function monsterAbilitySetup(state: BattleState, c0: Combatant, m0?: Mons
   if (p.loathsomeLimbs) res['mab:loathsome-limbs'] = p.loathsomeLimbs.uses;
   if (Object.keys(res).length) c.resources = { ...c.resources, ...res };
   // SRD "1/Day" saldırıları (eski veride Recharge 6 yaklaşığı): savaşta bir kez (şarj olmaz).
-  let m; try { m = m0 ?? getMonster(c.monsterId as string); } catch { m = undefined; }
+  let m; try { m = m0 ?? getMonster(canavarKimligi(c) as string); } catch { m = undefined; }
   const notes = m ? notesOf(c, m) : [];
   const daily = notes.filter((u: string) => /: 1\/Day \(Recharge 6 olarak\)/.test(u)).map((u: string) => u.split(':')[0]!.trim());
   if (daily.length) c.attacks = c.attacks.map((a) => (daily.includes(a.name) ? { ...a, recharge: 7 } : a));
@@ -225,7 +228,7 @@ export function monsterAbilitySetup(state: BattleState, c0: Combatant, m0?: Mons
   // Görev KATALOG-GUC-TAM (109+): sahibine bağlı alanlar (Continent Scale).
   zones.push(...k109SetupZones(state, c0));
   for (const au of p.auras ?? []) {
-    zones.push({ id: `srd19:${id}:${au.name}`, spellId: `srd19:${au.name}`, name: au.name, casterId: id, side: c.side, dc: au.dc ?? 0, slotLevel: 0, hexes: [],
+    zones.push({ id: `srd19:${id}:${au.name}`, spellId: `srd19:${au.name}`, name: au.name, casterId: id, side: c.side, dc: au.dc ? au.dc + tabanDcEk(c) : 0, slotLevel: 0, hexes: [],
       anchorId: id, radius: Math.floor(ftToHex(au.radiusFt, state)),
       spec: au.difficult ? { difficult: 2, targets: 'all', color: '#6b5a3a', icon: '🫧' }
         : { on: au.on ?? ['start'], targets: au.targets ?? 'enemies', save: au.save, conditions: au.conditions, hold: 'turn', ...(au.gibbering ? { gibbering: true } : {}), color: '#5b3a6b', icon: '😱' } } as SpellZone);
@@ -276,6 +279,8 @@ export function executeMonsterAbility(state: BattleState, actor: Combatant, abil
   rng: Rng, opt?: string, /** Görev OYUNCU-HEDEF-DOST: onaylı karşı taraf hedefi. */ cross = false): CommandResult {
   const a = abilitiesOf(state, actor).find((x) => x.id === abilityId);
   if (!a) return fail('Bu yaratığın böyle bir yeteneği yok.');
+  // Görev MAHSER-YOL-A (kullanıcı kararı; SRD Rage "you can't … cast spells"): Rage sürerken tabanın büyüleri kapalı.
+  if (tabanBuyuKapali(actor, a)) return fail(`${a.tr}: Rage sürerken büyü yapılamaz.`);
   if (!abilityReady(actor, a)) return fail(`${a.tr}: kullanım hakkı yok ya da şarj olmadı.`);
   if (a.kind === 'gemImza') { const why = gemImzaProblem(state, actor); if (why) return fail(`${a.tr}: ${why}`); }
   const events = abilityEvents(state, actor, a, targetId, targetHex, rng, opt, cross);
@@ -284,7 +289,7 @@ export function executeMonsterAbility(state: BattleState, actor: Combatant, abil
   if (a.uses !== undefined) cost.push({ type: 'feature_used', actorId: actor.id, feature: `mab:${a.id}`, remaining: (actor.resources[`mab:${a.id}`] ?? a.uses) - 1 });
   if (a.recharge !== undefined) cost.push({ type: 'ability_recharge', actorId: actor.id, abilityId: a.id, used: true });
   // Görev D1 (86+): Multiattack'ı bu tur kullanıma bağlı yetenek (Clay Golem Hasten) turun işaretini bırakır.
-  if (srdD1On(state) && IF_USED.has(`${actor.monsterId}:${a.id}`)) cost.push({ type: 'trait_turn', actorId: actor.id, trait: `mab:${a.id}`, key: turnKey(state) });
+  if (srdD1On(state) && IF_USED.has(`${canavarKimligi(actor)}:${a.id}`)) cost.push({ type: 'trait_turn', actorId: actor.id, trait: `mab:${a.id}`, key: turnKey(state) });
   return finish(state, [...cost, { type: 'map_note', text: `${actor.name}: ${a.tr} (${a.en}).` }, ...events]);
 }
 
@@ -801,7 +806,7 @@ export function monsterAfterEvents(state: BattleState, rng: Rng, cmdEvents: Batt
     if (!(typed || becameBloodied)) continue;
     const half = Math.floor(c.hp / 2);
     const smaller = c.size === 'L' ? 'M' : 'S';
-    const twin = summonEvents(cur, c, { id: 'split', en: 'Split', tr: 'Bölünme', cost: 'action', kind: 'summon', monster: c.monsterId, count: 1, adjacent: true } as MonsterAbility)
+    const twin = summonEvents(cur, c, { id: 'split', en: 'Split', tr: 'Bölünme', cost: 'action', kind: 'summon', monster: canavarKimligi(c), count: 1, adjacent: true } as MonsterAbility)
       .map((e) => (e.type === 'summoned' ? { ...e, combatant: { ...e.combatant, hp: half, maxHp: half, size: smaller, summon: undefined, name: `${c.name} (bölünmüş)` } } as BattleEvent : e));
     if (!twin.length) continue;
     const ev: BattleEvent[] = [{ type: 'reaction_used', actorId: c.id, reaction: 'split', name: 'Split', trigger: 'damaged' as never },

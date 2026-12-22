@@ -26,6 +26,16 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
   hesaplanır.
 - **Dağılım (67.431 kombinasyon, ×0,7):** True Neutral %22,9 → %25,8; en az bir ekseni ±100 başlayan %7,5 → %5,6; dokuz etiketin hepsi görülüyor (en az Lawful Evil, %1,0).
 - **Doğrulama:** typecheck, ilgili testler ve build geçti. Tam `npm test` çalıştırılmadı; `check:harita`, `check:ses`: dokunulmadı.
+## MAHSER-YOL-A PR1: kâğıt bossa canavar tabanı (2026-12-22; kural sürümü 163 → 164, SAVE_VERSION 43 aynı)
+
+- **Karar (kullanıcı):** Yol A üç PR'da; her birinden sonra rapor ve onay. Kural sürümü 163 YAKLASMA-163'ün (#189). Aynı işi yapan KILIT-163 dalı bırakıldı, denge ölçümü yazılmadı.
+- **Ne yapar:** boss profilinde `canavarTabani` (`kimlik`, `acEk`, `dcEk`, `hasarEk`, `kapali`). Tabanın saldırıları, Multiattack'ı, yetenekleri, auraları, duyuları, bağışıklıkları ve
+  efsanevi eylemleri kâğıda eklenir (`src/battle/taban.ts`, tek sabit `tabanSurum.ts`). Savaşçıda ayrı `tabanId`; `monsterId` boş kalır, canavar aramaları `formMonsterId` kapısından geçer.
+- **Yorum (Claude):** AC, HP, hız ve yetenek puanında yüksek olan kalır, ekler üstüne gelir. Rage sürerken taban büyüleri kapalı (kullanıcı, SRD).
+- **PR2'ye kalan:** tabanın Spellcasting büyüleri, büyü DC'si ayrımı, imza silahı, yapay zekânın eylem seçimi. Cebin'in Elmas Kabuk'u onay bekliyor, bu PR'da yok.
+- **Tabansız regresyon:** `monsterId` geçen 186 satır tarandı; 59 doğrudan okumanın kararı `tabanTarama.test.ts`'te kilitli. 470 canavarın bütün eylemleri, dört senaryo ve üç kâğıt boss
+  (Mora, Tarvok, Hex) 164 = 163. Hiçbir oyun kaydında taban yok: bugünkü savaşlar değişmez.
+- **Doğrulama:** typecheck, ilgili testler ve build geçti (ana parça 462,04 kB / 500). Tam `npm test` çalıştırılmadı; `check:harita`, `check:ses`: dokunulmadı.
 ## MAHSER-KADRO-ONERI: savaş kadrosu, imza silahı ve zırh (2026-12-22; yalnız belge)
 
 - **Onaylandı (kullanıcı):** 16 imza silahı (ortalama hasar tabanla aynı: iblis 43, melek 58), 48 refakatçi, iblis hayvanları (Saber-Toothed Tiger, Griffon (kuzgun

@@ -1,4 +1,5 @@
 /** Olayları insanın okuyacağı satırlara çevirir (geçerli dilde; metinler src/i18n/strings.ts `log`). */
+import { canavarKimligi } from '../battle/shapeMonsterCore';
 import { defenseReason } from './reasons';
 import { sakatlikAd, sakatlikBilgi } from '../battle/sakatlik';
 import { featureName, groupName, heldItemName } from './heldItemName';
@@ -80,9 +81,11 @@ function damagePart(rolls: number[], raw: number, applied: number, type: string,
 function riderPart(state: BattleState, actorId: string, label: string, rider: string | undefined): string | null {
   if (!rider) return null;
   const L = t().log;
-  const spec = riderOf(state.combatants[actorId]?.monsterId, label);
+  const who = state.combatants[actorId];
+  const kimlik = who ? canavarKimligi(who) : undefined;
+  const spec = riderOf(kimlik, label);
   // Görev YAKINDA-SIFIR: eki A2/katalog yolundan bağlı saldırıda "uygulanmadı" yazılmaz (etki kendi olaylarıyla günlükte).
-  if (riderHandled(state, state.combatants[actorId]?.monsterId, label)) return null;
+  if (riderHandled(state, kimlik, label)) return null;
   if (!spec) return L.riderNone(rider);
   return spec.unsupported ? L.riderPartial(spec.unsupported, spec.text ?? '') : null;
 }

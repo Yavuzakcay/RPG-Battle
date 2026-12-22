@@ -9,7 +9,12 @@ import type { ActiveEffect, Combatant, ShapeMonster, ShapeMonsterPrev } from './
  * Canavar aramalarının (yetenek verisi, ek etkiler, Multiattack planı, efsanevi eylemler, su soluma) kimliği: 91+ Wild
  * Shape/Polymorph biçimindeyse biçimin, değilse canavarın kendi kimliği.
  */
-export const formMonsterId = (c: Pick<Combatant, 'monsterId' | 'shape'>): string | undefined => (c.shape?.monster ? c.shape.form : c.monsterId);
+export const formMonsterId = (c: Pick<Combatant, 'monsterId' | 'shape' | 'tabanId'>): string | undefined => (c.shape?.monster ? c.shape.form : canavarKimligi(c));
+
+/** Savaşçının kendi canavar kimliği (biçimden bağımsız): canavarda `monsterId`, canavar tabanlı kâğıtta `tabanId` (Görev MAHSER-YOL-A). */
+export const canavarKimligi = (c: Pick<Combatant, 'monsterId' | 'tabanId'>): string | undefined => c.monsterId ?? c.tabanId;
+/** Tabanın DC eki (`canavarTabani.dcEk`; yetenekler ve auralar; tabansızda 0). */
+export const tabanDcEk = (c: Pick<Combatant, 'tabanId' | 'bossProfil'>): number => (c.tabanId ? c.bossProfil?.canavarTabani?.dcEk ?? 0 : 0);
 
 /** Biçimden önceki değerlerin anlık görüntüsü (yeni biçimin kaynak ve etki kimlikleri için de; varsa eskisi korunur). */
 export function monsterPrevOf(c: Combatant, part: ShapeMonster, old?: ShapeMonsterPrev): ShapeMonsterPrev {
