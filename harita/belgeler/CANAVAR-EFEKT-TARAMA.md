@@ -4,6 +4,8 @@ Görev CANAVAR-EFEKT-TARAMA (2026-12-22, `birlesik` @ `94cdb410`). **Salt okuma:
 Satır satır liste: `CANAVAR-EFEKT-TARAMA.csv` (874 satır mevcut yaratık + 136 satır Mahşer).
 
 > **Tarama sonrası (2026-12-22):** EFEKT-KESIM-1 (PR #200) birleşti; 33 büyü ve 20 ejderha nefesi artık kendi efektinde. Aşağıdaki sayılar `94cdb410` anına aittir, #200'den öncedir.
+>
+> **EFEKT-BAGLA-1 (2026-12-22):** eksiklerin çoğu depodaki efektlerle bağlandı: **A 150 → 36, B 114 → 37.** Güncel durum ve hâlâ istenen görseller **§8**'de; CSV'nin son üç sütunu satır satır gösterir. §1–§5 tarama anını anlatır.
 
 ## 1. Sonuç
 
@@ -203,3 +205,43 @@ Melek hayvanları yalnız kafa şekli olduğu için efekt satırı yok.
 **MESAFE-GOVDE-3FT (PR #197, kural sürümü 165) ile düzeltildi ve birleşti.** Tarama anındaki durum:
 
 3 ft'lik (v2) haritalarda Huge yaratığın yanına çağırma yeteneği hiç çalışmıyor: Bone Keeper *Raise the Bones*, Leech Mother *Release the Brood*, Walking Grove *Release the Birds*. `src/battle/monsterAbilities.ts` `summonEvents` boş yeri yalnız yaratığın merkez altıgeninin çevresinde arıyor, orası gövdenin kendisiyle dolu. Çok altıgen kapalıyken çalışıyor.
+
+## 8. EFEKT-BAGLA-1 sonrası (2026-12-22)
+
+Yalnız bağlama: yeni görsel üretilmedi, kural değişmedi. Bağlamalar `data/canavar-efekt.json`, çizim `src/ui/fx/monsterFx.ts`. Her bağlama gerçek motorda en az bir kez çizdirildi (`data/canavar-efekt-dogrulama.json`, 142/142). 12 örnek: `EFEKT-BAGLA-1/kontak.jpg`.
+
+| | Tarama | #200 ile kapanan | Bağlamayla kapanan | Kalan |
+|---|---|---|---|---|
+| **A** | 150 | 2 | 112 | **36** |
+| **B** | 114 | 20 | 57 | **37** |
+
+- **#200 ile kapananlar:** taş ejderhaların 20 nefesi (ses, psişik ve gaz dahil), Mora'nın Eyebite ve Hideous Laughter büyüleri.
+- **A'da artık hiç çizilmeyen satır yok.** Kalan 36 satırda en yakın efekt çiziliyor, ama eylemi tam anlatmıyor.
+- Sigma'nın Attribute 20 halkası EFEKT-KESIM-1b (#202) kararıyla çizilmiyor; satırları kapandı sayıldı.
+- **B'de kalan 37:** 19 süpürme (toprak patlaması), 18 aura (rengi doğru, şekli ortak halka).
+- Refakatçi ve hayvanların A ve B'deki 20 satırının 17'si kapandı. Mahşer'in ortak tabanından gelen Slaying Bow ve Blinding Gaze de kapandı; ötekiler özellikleri oyuna girince bağlanacak.
+
+**Aura rengi:** renk artık yaratığın adına değil auranın etkisine bağlı. Düşmana hasar, korku, zayıflatma ya da engel veren aura kırmızı (hasar türünün kendi rengi varsa o), içeri çeken aura girdap, dosta yarayan aura altın. Cursed Oathbreaker, Gamma'nın iyileştirme engeli ve Pit Fiend'in Fear Aura'sı düzeldi; Pit Fiend tabanlı Mahşer iblisleri aynı kuraldan kırmızı alıyor (testte denetleniyor). §3'teki öteki yanlış izlenimler de düzeldi.
+
+### Hâlâ yeni görsel isteyenler
+
+Taramadaki 40 öneriden 11'i kaldı. Hepsi 6 kare, siyah zemin.
+
+| Görsel | Grup | Tür | Kapattığı satır | Sayfa | Bugün çizilen |
+|---|---|---|---|---|---|
+| `supurme-yay` | B5 | alan | 19: kuyruk, gövde, zincir süpürmeleri (Mühür Ruhu 8, taş ejderha 8, Chained Colossus, Tarvok 2) | 2 | `alan-toprak` |
+| `faz-patlama` | A9 | jeton | 18: bütün yarı can geçişleri (tonlanabilir çizilsin) | 1 | `donusum-flas` |
+| `aura-dehset` | B2 | aura | 16 + 8 iblisin Fear Aura'sı: korku, zayıflatma, engel auraları | 2 | `aura-kirmizi` (alevli halka) |
+| `yutma-agiz` | A6 | jeton | 8: Swallow, Abyssal Swallow | 1 | `zemin-girdap` |
+| `isin-zincir` | A10 | ışın | 6 + 3: Hook, Hook Chain, Chain ×2, Zincirli Mermi, Boğucu Kıskaç; Chain Devil, Erinyes, Semiz | 2 | kesik çizgi |
+| `mermi-kaya` | A13 | mermi | 3: Log Throw, Anchor Fling, Boulder Throw | 1 | `mermi-kure` (toprak ton) |
+| `aura-nota` | B2 | aura | 2 + 2: Çan Sarsıntısı, Song of Oblivion; Harpy, Fettan | 2 | `aura-kirmizi` |
+| `ferman-tomar` | A11 | jeton | 1: Edict | 1 | `rozet-tutma` |
+| `mermi-silah` | Mahşer | mermi | 7 melek silahının fırlatması (tonlanabilir çizilsin) | 1 | henüz oyunda yok |
+| `aura-uyku` | Mahşer | aura | 1: Atalet, Ağır Uyku Havası | 2 | henüz oyunda yok |
+| `goz-tavus` | Mahşer | jeton | 1: Yalın, Bin Göz | 1 | henüz oyunda yok |
+
+- **Sayfa 1, jeton ve mermi:** 6 satır × 6 kare, kare 192 px (1152 × 1152): `faz-patlama`, `yutma-agiz`, `ferman-tomar`, `goz-tavus`, `mermi-kaya`, `mermi-silah`.
+- **Sayfa 2, alan, aura ve ışın:** 5 satır × 6 kare, kare 256 px (1536 × 1280): `supurme-yay`, `aura-dehset`, `aura-nota`, `aura-uyku`, `isin-zincir`.
+- **Listeden düşenler:** taramanın öteki 29 önerisini depodaki bir efekt ya da onun tonu yeterince karşılıyor (ör. bakış için `eyebite`, korku alanı için `circle-of-death`, psişik ve ses ışını için tonlu `isin-isik`, mürekkep için koyu tonlu `stinking-cloud`). `aura-kabus` ve `aura-mucevher`, `aura-dehset` ile birleşti.
+- C1'in beş vuruş görseli (ısırık, pençe, kuyruk, dokunaç, boynuz) hâlâ isteğe bağlı, bu listede yok.
