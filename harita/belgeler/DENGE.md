@@ -4,7 +4,7 @@
 
 ## Not: KARA-MALEK-2 (2026-12-23, ölçümler kural sürümü 169) — Kara %22, dinlenmesiz zincir 6. kademede hedefte
 
-`boss-hedef-buyulu`, Çöl gündüz, Normal, tur sınırı 40. Ayrıntı `KARA-MALEK-KAGIT.md` bölüm 3, 4, 6. 170 (YZ-BAGISIKLIK) partinin oyununu değiştirir; bu sayılar 170'te yeniden ölçülmedi.
+`boss-hedef-buyulu`, Çöl gündüz, Normal; tur sınırı Kara'da 40, zincirde 30. Ayrıntı `KARA-MALEK-KAGIT.md` bölüm 3, 4, 6. 170 (YZ-BAGISIKLIK) partinin oyununu değiştirir; bu sayılar 170'te yeniden ölçülmedi.
 
 - **Kara Malek:** 100 savaşta %22 (hedef 14–26), 1 bitmeyen (önce 32). Yalnız veri: Yakan Söz efsanevi listede ilk sırada, can eki 300 → 100.
 - **Dinlenmesiz zincir, 100 zincir** (`data/boss-kademe.json` `malek-dinlenmesiz`):
