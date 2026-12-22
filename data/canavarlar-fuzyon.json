@@ -215,7 +215,7 @@
     {
      "name": "Sting",
      "bonus": 2,
-     "damage": "1 Piercing damage.",
+     "damage": "1 Piercing damage plus 3 (1d6) Poison damage.",
      "damageDice": "1",
      "damageType": "piercing",
      "rider": "+ 1d6 poison",
@@ -994,7 +994,7 @@
     {
      "name": "Sting",
      "bonus": 3,
-     "damage": "5 (1d8 + 1) Piercing damage.",
+     "damage": "5 (1d8 + 1) Piercing damage plus 11 (2d10) Poison damage.",
      "damageDice": "1d8+1",
      "damageType": "piercing",
      "rider": "+ 2d10 poison",
@@ -1065,7 +1065,7 @@
     {
      "name": "Bite (Spider)",
      "bonus": 4,
-     "damage": "1 Piercing damage.",
+     "damage": "1 Piercing damage plus 2 (1d4) Poison damage.",
      "damageDice": "1",
      "damageType": "piercing",
      "rider": "+ 1d4 poison",
