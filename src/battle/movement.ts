@@ -68,6 +68,7 @@ import { swarm95On } from './swarm95Surum';
 import { isSwarm, swarmShareOk } from './swarmShare';
 import { karar104On } from './karar104Surum';
 import { ftToHex, hexToFt, adjacentFt, adjacentHexes, costHexes } from '../rules/hexScale';
+import { ayak169, govde169On } from './govde169';
 
 /** Kullanıcıya gösterilen 1 tabanlı konum metni. */
 export const hexLabel = (o: Offset): string => `sütun ${o.col + 1}, satır ${o.row + 1}`;
@@ -599,7 +600,11 @@ function sphereLimit(state: BattleState, actor: Combatant): ((h: Offset, prev: O
 export function walkPath(state: BattleState, actor: Combatant, to: Offset, cost: EnterCost, remaining: number): ReturnType<typeof findPath> {
   const size = sizeOf(state);
   const from = actor.pos as Offset;
-  const risky = (h: Offset) => !sameHex(h, to) && riskliHex(state, h);
+  // MESAFE-GOVDE-3 (169+ ince ızgara): tehlikeden kaçınma gövdenin bütün altıgenlerinden (kalkış ve varış gövdesi hariç).
+  const g169 = govde169On(state);
+  const muaf = new Set(g169 ? [...ayak169(state, actor), ...ayak169(state, { ...actor, pos: to })].map(hexKey) : []);
+  const risky = (h: Offset) => (g169 ? !sameHex(h, to) && ayak169(state, { ...actor, pos: h }).some((b) => !muaf.has(hexKey(b)) && riskliHex(state, b))
+    : !sameHex(h, to) && riskliHex(state, h));
   const safe = (h: Offset, prev: Offset) => (risky(h) ? null : cost(h, prev));
   if (kenarVerisi(state) && kenardaYurur(actor)) {
     const dc = new Map<string, number>();
@@ -755,10 +760,10 @@ export function executeMove(state: BattleState, actor: Combatant, to: Offset, rn
  * Kuyruk 43: girilen altıgenin harita kuralları. Çok altıgenli gövdede (bayrak açık) çapanın yanında gövdenin bu adımda
  * yeni girdiği altıgenler de sayılır; aynı zemin harfi bir adımda bir kez (lav iki altıgenden iki kez yakmaz).
  */
-export function bodyEnterEvents(state: BattleState, me: Combatant, prev: Offset, step: Offset, rng: Rng): { events: BattleEvent[]; stop: boolean } {
+export function bodyEnterEvents(state: BattleState, me: Combatant, prev: Offset | null, step: Offset, rng: Rng): { events: BattleEvent[]; stop: boolean } {
   const first = enterHexEvents(state, me, step, rng);
   if (!isMultiHex(state, me)) return first;
-  const before = bodyAt(state, me, prev);
+  const before = prev ? bodyAt(state, me, prev) : [];
   const fresh = bodyAt(state, me, step).filter((h) => !sameHex(h, step) && !before.some((b) => sameHex(b, h)));
   const letter = (h: Offset) => state.map?.tiles[h.row]?.[h.col] ?? '#';
   const seen = new Set([letter(step)]);
@@ -775,6 +780,13 @@ export function bodyEnterEvents(state: BattleState, me: Combatant, prev: Offset,
   }
   return { events, stop };
 }
+
+/**
+ * MESAFE-GOVDE-3 (169+ ince ızgara): yürümeden varışta (ışınlanma, itme, düşme, tırmanma) girilen altıgenin olayları gövdenin
+ * bütün yeni altıgenlerinden, zemin türü başına bir kez (`from` null: gövdenin hepsi yeni); değilse yalnız çapa.
+ */
+export const arrivalEnterEvents = (state: BattleState, me: Combatant, from: Offset | null, to: Offset, rng: Rng): BattleEvent[] =>
+  (govde169On(state) ? bodyEnterEvents(state, me, from, to, rng) : enterHexEvents(state, me, to, rng)).events;
 
 /** Kuyruk 21 D2b: atlayışın iniş altıgeni çalışan yürüyen merdivense iniş akış yönünde kayar (uçan muaf). */
 function landingSlide(state: BattleState, actor: Combatant, jumped: BattleEvent): BattleEvent[] {

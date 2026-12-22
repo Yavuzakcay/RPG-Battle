@@ -68,7 +68,8 @@ import { binekMb2On } from '../binekMb2Surum';
 import { mountRuleOf } from '../riderCore';
 import { lateSummonEvents } from '../monsterSetup';
 import { mesafe165On } from '../mesafe165';
-import { cagriYerleri165 } from '../cagriYeri165';
+import { cagriYerleri165, yanindaYer169 } from '../cagriYeri165';
+import { govde169On } from '../govde169';
 import { olayTaramasi, olayTuruOf, olayUygun, type Olay136 } from './p136';
 import { yakindaOn } from '../yakindaSurum';
 import { paket155On } from '../paket155Surum';
@@ -1374,7 +1375,9 @@ registerAction({
         const foe = h.foes[0];
         if (!foe?.pos) continue;
         const tele = d.prims.some((x) => x.p.tur === 'isinlan');
-        const hexes = tele ? hexesAround(state, foe.pos, 1).filter((x) => !Object.values(state.combatants).some((c) => c.pos && c.pos.col === x.col && c.pos.row === x.row)).slice(0, 2) : [foe.pos];
+        // MESAFE-GOVDE-3 (169+ ince ızgara): ışınlanma adayı düşmanın gövdesinin yanında.
+        const yan = tele && govde169On(state) ? yanindaYer169(state, actor, foe, (x) => !['blocked', 'deadly'].includes(terrainAt(state, x).movement)) : null;
+        const hexes = tele && govde169On(state) ? (yan ? [yan] : []) : tele ? hexesAround(state, foe.pos, 1).filter((x) => !Object.values(state.combatants).some((c) => c.pos && c.pos.col === x.col && c.pos.row === x.row)).slice(0, 2) : [foe.pos];
         for (const hx of hexes) out.push({ ...base, ...(t ? { targetId: t.id } : {}), to: hx } as Command);
       }
     }

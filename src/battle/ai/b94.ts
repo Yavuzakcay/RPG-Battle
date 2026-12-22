@@ -4,16 +4,17 @@
  * - Land's Aid (`landsAid`): 0 HP'deki dost alandaysa onu kaldırmak için, yoksa iki ya da daha çok düşman kümesine.
  * - Nature's Sanctuary (`sanctuary`): yarı canın altındaki kendisi ya da bitişik dost, yakında düşman varken.
  */
-import { distance, type Offset } from '../../rules/hex';
+import { type Offset } from '../../rules/hex';
 import { b94On } from '../b94Surum';
-import { adjacentFt, ftToHex, hexToFt, type HexScaleSrc } from '../../rules/hexScale';
+import { adjacentFt, ftToHex, hexToFt } from '../../rules/hexScale';
 import { resourceLeft, type BattleState, type Combatant, type Command, type UsableFeature } from '../types';
 import { uzak166 } from '../mesafe166';
+import { uzak169 } from '../govde169';
 
 type Ok = (c: Command) => boolean;
 /** Bu modülün baktığı özellik etkisi türleri (ai.ts ön süzgeci). */
 export const B94_KINDS = ['landsAid', 'sanctuary', 'nimbus', 'abjure', 'healPool', 'condition', 'tempHp'];
-const ftBetween = (a: Offset, b: Offset, S: HexScaleSrc) => hexToFt(distance(a, b), S);
+const ftBetween = (a: Combatant, b: Combatant, S: BattleState) => hexToFt(uzak169(S, a, b), S);
 const usable = (actor: Combatant, f: UsableFeature) => !f.resource || resourceLeft(actor, f.resource) > 0;
 
 /** Eylemle kullanılan Druid kararları (Land's Aid, Nature's Sanctuary). */
@@ -25,8 +26,8 @@ export function druidChoice94(state: BattleState, actor: Combatant, foes: Combat
   if (aid && aid.effect.kind === 'landsAid') {
     const e = aid.effect;
     const r = Math.round(ftToHex(e.radiusFt, state));
-    const down = allies.find((c) => c.hp <= 0 && ftBetween(actor.pos!, c.pos!, state) <= e.rangeFt);
-    const spots: Offset[] = down ? [down.pos!] : foes.filter((c) => c.pos && ftBetween(actor.pos!, c.pos, state) <= e.rangeFt)
+    const down = allies.find((c) => c.hp <= 0 && ftBetween(actor, c, state) <= e.rangeFt);
+    const spots: Offset[] = down ? [down.pos!] : foes.filter((c) => c.pos && ftBetween(actor, c, state) <= e.rangeFt)
       .map((c) => ({ at: c.pos!, n: foes.filter((o) => o.pos && uzak166(state, o, c) <= r).length }))
       .filter((x) => x.n >= 2).sort((a, b) => b.n - a.n).slice(0, 2).map((x) => x.at);
     for (const to of spots) {
@@ -37,7 +38,7 @@ export function druidChoice94(state: BattleState, actor: Combatant, foes: Combat
   const sanct = feats.find((f) => f.effect.kind === 'sanctuary' && usable(actor, f));
   if (sanct && !state.map.zones?.some((z) => z.casterId === actor.id && z.spellId === `feature:${sanct.key}`)) {
     const hurt = allies.filter((c) => c.hp > 0 && c.hp < c.maxHp / 2 && adjacentFt(uzak166(state, c, actor), state));
-    const near = foes.some((c) => c.pos && ftBetween(c.pos, actor.pos!, state) <= 30);
+    const near = foes.some((c) => c.pos && ftBetween(c, actor, state) <= 30);
     if (hurt.length && near) {
       const cmd: Command = { type: 'use_feature', actorId: actor.id, feature: sanct.key, to: actor.pos };
       if (ok(cmd)) return cmd;
@@ -55,7 +56,7 @@ export function druidChoice94(state: BattleState, actor: Combatant, foes: Combat
 export function paladinChoice94(state: BattleState, actor: Combatant, foes: Combatant[], canAct: boolean, ok: Ok): Command | null {
   if (!b94On(state) || foes.length === 0) return null;
   const feats = actor.features ?? [];
-  const within = (c: Combatant, ft: number) => !state.map || (!!c.pos && !!actor.pos && ftBetween(c.pos, actor.pos, state) <= ft);
+  const within = (c: Combatant, ft: number) => !state.map || (!!c.pos && !!actor.pos && ftBetween(c, actor, state) <= ft);
   if (!actor.economy.bonus) {
     const nimbus = feats.find((f) => f.effect.kind === 'nimbus' && !!f.resource && resourceLeft(actor, f.resource) > 0);
     if (nimbus && nimbus.effect.kind === 'nimbus' && !(actor.effects ?? []).some((e) => e.id === nimbus.key) && foes.some((c) => within(c, nimbus.effect.kind === 'nimbus' ? nimbus.effect.radiusFt : 30))) {
@@ -91,7 +92,7 @@ export function paladinChoice94(state: BattleState, actor: Combatant, foes: Comb
 export function rangerChoice94(state: BattleState, actor: Combatant, foes: Combatant[], canAct: boolean, ok: Ok): Command | null {
   if (!b94On(state) || foes.length === 0 || actor.hp <= 0) return null;
   const feats = actor.features ?? [];
-  const near = foes.some((c) => !state.map || (!!c.pos && !!actor.pos && ftBetween(c.pos, actor.pos, state) <= 30));
+  const near = foes.some((c) => !state.map || (!!c.pos && !!actor.pos && ftBetween(c, actor, state) <= 30));
   if (!actor.economy.bonus && actor.hp < actor.maxHp / 2 && near && !actor.conditions.includes('Invisible')) {
     const veil = feats.find((f) => f.effect.kind === 'condition' && f.effect.condition === 'Invisible' && f.type === 'bonus' && usable(actor, f));
     const cmd: Command | null = veil ? { type: 'use_feature', actorId: actor.id, feature: veil.key } : null;

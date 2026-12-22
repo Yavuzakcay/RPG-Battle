@@ -102,6 +102,8 @@ import { giantHit, type GiantHit } from './giant';
 import { te99On } from './te99Surum';
 import { ftToHex, hexToFt, withinFt, adjacentFt, costHexes } from '../rules/hexScale';
 import { nesneUzak166, type Uc, uzak166 } from './mesafe166';
+import { govde169On } from './govde169';
+import { yanindaYer169 } from './cagriYeri165';
 
 type CastCommand = Extract<Command, { type: 'cast_spell' }>;
 
@@ -2267,7 +2269,10 @@ function executeTeleport(state: BattleState, actor: Combatant, cmd: CastCommand,
   if (ally) {
     if (ally.side !== actor.side || !ally.pos || !actor.pos || ally.hp <= 0 || !adjacentFt(uzak166(state, ally, actor), state)) return fail(`${spell.name}: yanında götürülecek dost 5 ft içinde olmalı.`);
     const size = { cols: state.map?.tiles[0]?.length ?? 0, rows: state.map?.tiles.length ?? 0 };
-    const spot = neighbors(cmd.targetHex, size).find((h) => !(h.col === actor.pos?.col && h.row === actor.pos?.row) && teleportProblem(state, ally, h, { ...spec, rangeFt: 10000, sight: false }) === null);
+    // MESAFE-GOVDE-3 (169+ ince ızgara): dost büyücünün varış gövdesinin yanında (ışınlanma sonrası durumda aranır).
+    const varis = { ...actor, pos: cmd.targetHex };
+    const spot = govde169On(state) ? ((s2) => yanindaYer169(s2, ally, varis, () => true, (h) => teleportProblem(s2, ally, h, { ...spec, rangeFt: 10000, sight: false }) === null))({ ...state, combatants: { ...state.combatants, [actor.id]: varis } })
+      : neighbors(cmd.targetHex, size).find((h) => !(h.col === actor.pos?.col && h.row === actor.pos?.row) && teleportProblem(state, ally, h, { ...spec, rangeFt: 10000, sight: false }) === null);
     if (!spot) {
       for (const who of [actor, ally]) {
         const d = rollDice('4d6', rollTag(rng, { kind: 'damage', by: actor.id }));

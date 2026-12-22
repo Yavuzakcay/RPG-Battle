@@ -26,9 +26,9 @@ import { AXIAL_DIRECTIONS, axialToOffset, directionTo, distance, isInside, neigh
 import { fail, finish, isTargetable, type CommandResult } from './common';
 import { auraStepEvents } from './features';
 import { zoneStepEvents } from './zones';
-import { enterHexEvents, fallEffect, hitEffect, isBog, ruleOf } from './maprules';
+import { fallEffect, hitEffect, isBog, ruleOf } from './maprules';
 import { fallReactions } from './reactions';
-import { arrivalOccupant, hexLabel, occupantAt, terrainAt } from './movement';
+import { arrivalEnterEvents, arrivalOccupant, hexLabel, occupantAt, terrainAt } from './movement';
 import { bodyAt, bodyOf, gap, isMultiHex } from './body';
 import { applyEvents } from './reduce';
 import type { BattleEvent, BattleState, Combatant } from './types';
@@ -256,7 +256,7 @@ export function forcedMoveEvents(state: BattleState, targetId: string, out: Extr
   }
   const at = out.land ?? out.to;
   const me = current.combatants[targetId] as Combatant;
-  if (me.hp > 0 || me.regenPending) push(enterHexEvents(current, me, at, rng).events);
+  if (me.hp > 0 || me.regenPending) push(arrivalEnterEvents(current, me, target.pos, at, rng));
   if ((current.combatants[targetId]?.hp ?? 0) > 0) push(auraStepEvents(current, targetId, target.pos, at, rng));
   // Görev B2: büyü alanlarına itilmek (girince, Spike Growth).
   if ((current.combatants[targetId]?.hp ?? 0) > 0) push(zoneStepEvents(current, targetId, target.pos, at, rng));

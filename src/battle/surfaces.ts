@@ -41,6 +41,7 @@ import type { BattleEvent, BattleState, Side, SpellZone, SurfaceKind, SurfaceRea
 import { moduleSlots } from './moduleHooks';
 import { yakindaOn } from './yakindaSurum';
 import { cmpCode } from '../rules/order';
+import { ayak169 } from './govde169';
 
 interface SurfaceDef { tr: string; en: string; rounds: number | null; dc: number; srd: string; aiRisk: number; zone: { icon?: string; color?: string } }
 /** Kuyruk K55: çözücünün ham verisi (su/donma zeminleri, zincir). */
@@ -129,18 +130,18 @@ function hitsOf(next: BattleState, events: BattleEvent[]): Hit[] {
       out.push({ element: gemYuzeyEk(next, e.label) as Hit['element'], hexes: e.hexes, actorId: e.actorId, dc: e.dc ?? 10,
         damage: firstRaw(i + 1, e.damageType), hitIds: new Set(e.targetIds), label: e.label });
     } else if (e.type === 'attack_resolved' && e.hit && ELEMENTS.has(e.damageType)) {
-      const pos = next.combatants[e.targetId]?.pos;
+      const pos = ayak169(next, next.combatants[e.targetId]);
       const actor = next.combatants[e.actorId];
-      if (pos) out.push({ element: e.damageType as Hit['element'], hexes: [pos], actorId: e.actorId, dc: actor?.spellSaveDc ?? 10,
+      if (pos.length) out.push({ element: e.damageType as Hit['element'], hexes: pos, actorId: e.actorId, dc: actor?.spellSaveDc ?? 10,
         damage: e.rawDamage, hitIds: new Set([e.targetId]), label: e.label });
     }
     // Görev YAKINDA-SIFIR (136+): isabetin element türlü ek hasarları da (eşya/silah ek hasarı: sudaki hedefe yıldırım ek hasarı zincir).
     if (e.type === 'attack_resolved' && e.hit && yakindaOn(next)) {
-      const pos = next.combatants[e.targetId]?.pos;
+      const pos = ayak169(next, next.combatants[e.targetId]);
       const actor = next.combatants[e.actorId];
       for (const x of e.extra ?? []) {
-        if (!pos || !ELEMENTS.has(x.type) || x.type === e.damageType) continue;
-        out.push({ element: x.type as Hit['element'], hexes: [pos], actorId: e.actorId, dc: actor?.spellSaveDc ?? 10, damage: x.raw, hitIds: new Set([e.targetId]), label: x.label });
+        if (!pos.length || !ELEMENTS.has(x.type) || x.type === e.damageType) continue;
+        out.push({ element: x.type as Hit['element'], hexes: pos, actorId: e.actorId, dc: actor?.spellSaveDc ?? 10, damage: x.raw, hitIds: new Set([e.targetId]), label: x.label });
       }
     }
   });
