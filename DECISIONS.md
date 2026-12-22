@@ -2,6 +2,14 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## MATRIS-SAHNE: mekanik matris kendi 5 ft haritasında, 3 ft ayrı ölçülüyor (2026-12-22; sürüm yok, oyun kodu aynı)
+
+- **Sorun:** matris sahnesi `kale-onu` haritasıyla kuruluyordu. Harita 145'ten beri 3 ft altıgenle açılıyor, konumlar ve beklenenler 5 ft altıgenle yazılıydı; 162'de 295 satır yanlış
+  göründü ("doğruluk %95,5"). Motor hatası değildi.
+- **Karar:** sahne kendi düz 5 ft haritasında (`src/sim/matris/izgara.ts`; başka ızgaraya kayarsa hata verir). 162 ve 164'te 6615/6615. Geçmişteki "GECE-TAM-TEST" kaydı yeni ölçümle değişti.
+- **3 ft sahnesi:** `--izgara 3`; aynı satırlar, konumlar ft'ten çevrilir, mesafe gövde kenarından. 162, 163 ve 164'te 6583/6615. Gece koşusunun parçası değil.
+- **Kalan 32 satır:** 31'i beş motor hatası (Arcane Hand 13, Control Water 8, Conjure Elemental 4, Blindsight 4, Tree Stride 2), 1'i sahne kusuru (Thunderwave). Hiçbiri düzeltilmedi, kullanıcı
+  kararı bekliyor. Ayrıntı `harita/belgeler/MEKANIK-MATRIS-3FT.md`.
 ## MAHSER-YOL-A PR2: imza silahı, Elmas Kabuk, büyü kaynağı ve yapay zekâ (2026-12-22; kural sürümü 164 aynı, SAVE_VERSION 43 aynı)
 
 - **Kapsam:** yalnız mekanizma ve fikstür. Oyuna kayıt girmedi (16 kayıt PR3); tabansız ve kabuksuz savaşlar değişmez.

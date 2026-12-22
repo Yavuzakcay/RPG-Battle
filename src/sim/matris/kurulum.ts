@@ -1,15 +1,16 @@
 /**
- * Mekanik matris: sahne kurulumu. Düz, kuralsız, 31×45 altıgenlik zemin (kale-onu haritasının "Düz zemin" ortamı;
- * ortam kuralları zara avantaj/dezavantaj eklemesin diye). Yaratıklar eksen sütununda (flat-top odd-q'da aynı sütun düz
- * bir hattır): büyücü üstte, hedefler aşağıda.
+ * Mekanik matris: sahne kurulumu. Düz, kuralsız zemin ("Düz zemin" ortamı; ortam kuralları zara avantaj/dezavantaj
+ * eklemesin diye), sahnenin kendi haritasında (`izgara.ts` `sahneHaritasi`; oyunun haritaları v2 ızgarasına geçse de ölçek değişmez).
+ * Konumlar 31×45'lik FT kafesinde: bir adım 5 ft (`izgara.ts` seçilen ızgaraya çevirir). Yaratıklar eksen sütununda (flat-top
+ * odd-q'da aynı sütun düz bir hattır): büyücü üstte, hedefler aşağıda.
  */
 import { startBattle } from '../../battle/create';
 import { mk, zero } from '../../battle/fixtures';
 import type { ActiveEffect, BattleState, Combatant } from '../../battle/types';
 import type { Offset } from '../../rules/hex';
+import { COLS, KAFES_FT, matrisFt, ROWS, sahneHaritasi } from './izgara';
 
-export const COLS = 31;
-export const ROWS = 45;
+export { COLS, ROWS };
 /** Eksen sütunu ve büyücünün satırı. */
 export const AX = 15;
 export const A_ROW = 2;
@@ -50,7 +51,10 @@ export function ally(id: string, pos: Offset, extra: Partial<Combatant> = {}): C
 
 /** Savaşı kurar; sıra listedeki ilk yaratıkta (büyücü). */
 export function scene(parts: Combatant[], tiles: string[] = flatTiles()): BattleState {
-  const st = startBattle('matris', 'matris', parts.map((p) => ({ ...p, pos: null })), () => 0.5, { map: { id: 'kale-onu', variantId: 'gunduz' } }).state;
+  const id = sahneHaritasi();
+  const st = startBattle('matris', 'matris', parts.map((p) => ({ ...p, pos: null })), () => 0.5, { map: { id, variantId: 'duz' } }).state;
+  // Bilinmeyen kimlik ilk haritaya düşer: sahne sessizce başka ızgaraya kaymasın.
+  if (st.map?.id !== id || (st.hexFeet ?? KAFES_FT) !== matrisFt()) throw new Error(`Matris sahnesi beklenen ızgarada kurulmadı (${st.map?.id}, ${st.hexFeet ?? KAFES_FT} ft).`);
   const combatants: Record<string, Combatant> = {};
   for (const p of parts) combatants[p.id] = { ...(st.combatants[p.id] as Combatant), pos: p.pos, initiative: 0 };
   const map = st.map as NonNullable<BattleState['map']>;

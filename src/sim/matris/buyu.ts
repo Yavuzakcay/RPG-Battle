@@ -17,7 +17,7 @@ import {
   frightenedBy, hex, scene, shieldCaster,
 } from './kurulum';
 import { D20_CRIT, D20_MISS, D20_NORMAL, SAVE_DIS_PROBE, SAVE_FAIL, SAVE_HALF_COVER, SAVE_OK, SAVE_TQ_COVER, exprTotal, kullan, plan, type D20, type Plan } from './zar';
-import { adjust, alan, ctxOf, fmt, kanon, kanonExpr, mode as modeOf, run, type Alan, type Gozlem, type Mode, type Satir, type Sonuc } from './ortak';
+import { adjust, alan, ctxOf, ekle, fmt, kanon, kanonExpr, mode as modeOf, run, type Alan, type Gozlem, type Mode, type Satir, type Sonuc } from './ortak';
 
 /** Ölçülen kural sürümü (`--kural-surumu N`; yoksa güncel): komut biçimi o sürümün büyü verisinden. */
 const ST = { get kuralSurumu(): number { return defaultRuleVersion(); } };
@@ -163,11 +163,11 @@ export function runCtx(sp: Spell, s: SrdSpell, geo: Geo, c: Ctx, cmdBase: Partia
   if (g.cokme) return { ...base, beklenen: c.refuse ? 'red' : 'kabul', gercek: `istisna: ${g.cokme}`, sonuc: 'çökme', not: 'Komut istisna fırlattı.' };
   if (c.refuse) {
     const ok = !g.kabul;
-    return { ...base, beklenen: 'red (yapılamaz)', gercek: g.kabul ? 'kabul edildi' : `red: ${g.hata}`, sonuc: ok ? 'doğru' : 'yanlış', not: ok ? '' : (c.not ?? '') };
+    return { ...base, beklenen: 'red (yapılamaz)', gercek: g.kabul ? 'kabul edildi' : `red: ${g.hata}`, sonuc: ok ? 'doğru' : 'yanlış', not: ok ? '' : ekle(c.not ?? '', g) };
   }
   if (!g.kabul) {
     const w = why(g, []);
-    return { ...base, beklenen: 'kabul', gercek: `red: ${g.hata}`, sonuc: w.sonuc, not: w.not };
+    return { ...base, beklenen: 'kabul', gercek: `red: ${g.hata}`, sonuc: w.sonuc, not: ekle(w.not, g) };
   }
   const want = c.bek(g);
   const diff = want.filter((a) => a.b !== a.g);
@@ -175,7 +175,7 @@ export function runCtx(sp: Spell, s: SrdSpell, geo: Geo, c: Ctx, cmdBase: Partia
   const gercek = want.map((a) => `${a.k}=${a.g}`).join('; ');
   if (!diff.length) return { ...base, beklenen, gercek, sonuc: 'doğru', not: c.not ?? '' };
   const w = why(g, diff);
-  return { ...base, beklenen, gercek, sonuc: w.sonuc, not: [`fark: ${diff.map((a) => a.k).join(', ')}`, w.not, c.not].filter(Boolean).join(' — ') };
+  return { ...base, beklenen, gercek, sonuc: w.sonuc, not: ekle([`fark: ${diff.map((a) => a.k).join(', ')}`, w.not, c.not].filter(Boolean).join(' — '), g) };
 }
 
 const T0 = (g: Gozlem) => g.saldirilar.filter((x) => x.hedef === 'T');

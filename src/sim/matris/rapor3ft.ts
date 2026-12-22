@@ -1,0 +1,78 @@
+/**
+ * Mekanik matrisin 3 ft ızgara raporu (Görev MATRIS-SAHNE): doğru olmayan satırların sebep kategorisi ve motor/ölçüm ayrımı.
+ * 5 ft raporunun bulgu kataloğu (`rapor.ts` `KATALOG`) burada kullanılmaz: o bulgular düzeltildi, 3 ft'teki nedenler başka.
+ */
+import { defaultRuleVersion } from '../../battle/create';
+import type { Satir } from './ortak';
+
+type Kategori = 'menzil' | 'alan şekli' | 'aşırı yakınlık' | 'diğer' | 'sınıflandırılmamış';
+interface Grup { id: string; kategori: Kategori; tur: 'motor' | 'ölçüm'; baslik: string; neden: string; yer: string; eslesir: (r: Satir) => boolean }
+const ad = (r: Satir, n: string) => r.ad === n || r.ad.startsWith(`${n}:`);
+
+export const GRUPLAR: Grup[] = [
+  { id: 'I1', kategori: 'aşırı yakınlık', tur: 'motor', baslik: 'Arcane Hand: elin 5 ft\'i çapadan ölçülüyor',
+    neden: 'Large el 3 ft ızgarada 7 altıgen. Etki koşulu "hedef elin 5 ft içinde" iki çapa altıgeni arasında ≤ 1 istiyor; gövdeler çakışmadan çapalar en az 2 altıgen uzakta kaldığı için el yapımda hedefin dibine konsa da Clenched Fist hiç vurmuyor (slot harcanıyor, etki yok).',
+    yer: '`src/battle/arcaneHand.ts` `handEffectEvents`: `adjacentFt(distance(t.pos, hand.pos), state)`', eslesir: (r) => ad(r, 'Arcane Hand') },
+  { id: 'I2', kategori: 'aşırı yakınlık', tur: 'motor', baslik: 'Conjure Elemental: ruhun alanı kendi gövdesinin içinde kalıyor',
+    neden: 'Yaratığa bağlı alan (`anchorId` + yarıçap) çapa altıgeninden çiziliyor. Large ruhun 5 ft\'lik alanı = 1 altıgen = ruhun kendi 7 altıgeni; bitişikteki düşman alanda sayılmıyor, save hiç atılmıyor. Aynı ölçü bütün bağlı alanlarda geçerli (Spirit Guardians, canavar auraları bu matriste Medium taşıyıcıyla doğru çıktı; büyük taşıyıcıda alan kısa kalır).',
+    yer: '`src/battle/zones.ts` `zoneHexes`: `withinRange(at, z.radius)`', eslesir: (r) => ad(r, 'Conjure Elemental') },
+  { id: 'I3', kategori: 'aşırı yakınlık', tur: 'motor', baslik: 'Tree Stride: "ağacın 5 ft yanı" yalnız çapa altıgeninin komşularında aranıyor',
+    neden: 'Gövdenin öteki altıgenleri ağaca bitişikken çapası değilse büyü reddediliyor. Etkisi sınırlı: çapası ağaca bitişen başka bir varış altıgeni seçilebilir; başlangıçta ise büyücünün yer değiştirmesi gerekir.',
+    yer: '`src/battle/teleport.ts` `byTree`', eslesir: (r) => ad(r, 'Tree Stride') },
+  { id: 'I4', kategori: 'alan şekli', tur: 'motor', baslik: 'Control Water girdabı: slot başına +5 ft her adımda aşağı yuvarlanıyor',
+    neden: 'Yarıçap ⌊10/3⌋ + n × ⌊5/3⌋ = 3 + n altıgen; doğrusu ⌊(10 + 5n)/3⌋. Slot 5: 12 ft (15 olmalı), slot 6: 15 (18), slot 7: 18 (24), slot 8: 21 (24). Slot 4 ve 9 doğru.',
+    yer: '`src/battle/girdap.ts` `whirlpoolSize`', eslesir: (r) => ad(r, 'Control Water') },
+  { id: 'I5', kategori: 'menzil', tur: 'motor', baslik: 'Blindsight/Truesight menzili çapadan ölçülüyor',
+    neden: '10 ft Blindsight\'lı Large/Huge canavar, gövdesinden 9 ft ötedeki görünmez hedefi göremiyor (çapadan 12 ft ve üstü): saldırı dezavantajlı. Yalnız kısa menzilli duyularda ve büyük gövdede ortaya çıkar.',
+    yer: '`src/battle/sight.ts` `senseSees`: `distance(observer.pos, target.pos)`', eslesir: (r) => r.tur === 'canavar' && r.baglam.startsWith('hedef Invisible') },
+  { id: 'O1', kategori: 'diğer', tur: 'ölçüm', baslik: 'Thunderwave: itilen hedef sahnedeki ikinci düşmana çarpıyor',
+    neden: 'İkinci düşman 5 ft\'te itme ekseninin dışında; 3 ft\'te 3 altıgenlik gövdeler yolda kesişiyor. Motor ev kuralı `carpmaHasari`\'nı (3d6) doğru uyguluyor; beklenen değer çarpmasız yazıldığı için fark çıkıyor. SRD hasarı iki hedefte de doğru.',
+    yer: '`src/sim/matris/buyu.ts` "alan içi hedefler" sahnesi', eslesir: (r) => ad(r, 'Thunderwave') && r.baglam.startsWith('alan içi') },
+];
+
+/** Aynı ölçüm sahnesiyle ölçülen sürümler (`--izgara 3 --kural-surumu N`, 2026-12-22). */
+const SURUMLER: Array<[number, number, number]> = [[162, 6583, 32], [163, 6583, 32], [164, 6583, 32]];
+
+const YONTEM_3FT = `## Yöntem
+
+- Satırlar 5 ft matrisiyle birebir aynı (aynı kahin, aynı zar). Yalnız sahne değişir (\`src/sim/matris/izgara.ts\`): konumlar ft kafesinde yazılıdır, motora giderken altıgen mesafesi ⌊ft / 3⌋ olacak biçimde yerleşir.
+- Mesafe gövde kenarından gövde kenarına tutturulur (3 ft'te Medium 3, Large 7, Huge 19, Gargantuan 37 altıgen). Nişan noktası, siper bandı, yüzey ve ağaç da ft konumundan çevrilir; gövdeler çakışmaz.
+- Tutturulamayan mesafe varsa satırın notunda "sahne sapması" yazar. Aşağıdaki yanlış satırların hiçbirinde sapma yok.
+- **Motor hatası kanıtı:** I1–I5'in beş ölçüsü depo dışı bir deneme kopyasında değiştirildi (çapa yerine gövde; ft toplanıp bir kez yuvarlanıyor). 31 satırın hepsi doğruya döndü, başka satır bozulmadı. Bu değişiklikler depoya girmedi; düzeltme kullanıcı kararı bekliyor.
+
+## Sınırlar
+
+- Mesafeler 3 ft'in katına aşağı yuvarlanır (5 ft → 1 altıgen = 3 ft, 10 ft → 9 ft): SRD'nin tam sınır değerleri değil, motorun kendi "N ft içinde" tanımı ölçülür.
+- Alan kenarları ayrıntılı ölçülmez; yalnız açıkça içeride ve dışarıda konumlar.
+- **Matris satırı olmayan gözlem (yorum gerekir):** alan ve saldırı hasarının yüzey tepkimesi yalnız hedefin çapa altıgenine bakıyor (\`src/battle/hexResolver.ts\`). Gövdesinin bir altıgeni suda, çapası kuruda olan yaratıkta tepkime olmuyor. Matriste hedefin bütün gövdesi yüzeye konduğu için satırlar doğru.
+`;
+
+export function yaz3ft(rows: Satir[], sayac: { sahne: number; sapmali: number; ornek: Map<string, number> }, fs: { writeFileSync(p: string, d: string): void }): string {
+  const kotu = rows.filter((r) => r.sonuc !== 'doğru');
+  const grupOf = (r: Satir) => GRUPLAR.find((g) => g.eslesir(r));
+  const say = (tur: Grup['tur']) => kotu.filter((r) => grupOf(r)?.tur === tur).length;
+  const L = ['# Mekanik doğrulama matrisi: 3 ft (v2) ızgara', '',
+    `Üretim: \`npx vite-node src/sim/mekanikMatris.ts -- --izgara 3 --yaz\`. Kural sürümü ${defaultRuleVersion()}. 5 ft raporu: [\`MEKANIK-MATRIS.md\`](MEKANIK-MATRIS.md).`, '',
+    '## Özet', '', `- Doğru: **${rows.length - kotu.length}/${rows.length}**; doğru olmayan ${kotu.length}.`,
+    `- Motor hatası **${say('motor')}** satır (${GRUPLAR.filter((g) => g.tur === 'motor' && kotu.some((r) => grupOf(r) === g)).length} kök neden), ölçüm hatası **${say('ölçüm')}** satır, sınıflandırılmamış **${kotu.filter((r) => !grupOf(r)).length}** satır.`,
+    '- Hiçbiri düzeltilmedi (yalnız rapor).', '',
+    '| Kural sürümü | Doğru | Yanlış |', '|---:|---:|---:|', ...SURUMLER.map(([v, d, y]) => `| ${v} | ${d} | ${y} |`), '',
+    '## Sebep kategorisi', '', '| Kategori | Satır | Motor hatası | Ölçüm hatası |', '|---|---:|---:|---:|'];
+  for (const k of ['menzil', 'alan şekli', 'aşırı yakınlık', 'diğer', 'sınıflandırılmamış'] as Kategori[]) {
+    const rs = kotu.filter((r) => (grupOf(r)?.kategori ?? 'sınıflandırılmamış') === k);
+    if (rs.length || k !== 'sınıflandırılmamış') L.push(`| ${k} | ${rs.length} | ${rs.filter((r) => grupOf(r)?.tur === 'motor').length} | ${rs.filter((r) => grupOf(r)?.tur === 'ölçüm').length} |`);
+  }
+  L.push('', '## Kök nedenler', '');
+  for (const g of GRUPLAR) {
+    const rs = kotu.filter((r) => grupOf(r) === g);
+    if (rs.length) L.push(`### ${g.id} — ${g.baslik} (${g.kategori}; ${g.tur} hatası; ${rs.length} satır)`, '', `- **Neden:** ${g.neden}`, `- **Yer:** ${g.yer}`, '');
+  }
+  L.push('## Doğru olmayan satırlar', '', '| Grup | Büyü/saldırı | Bağlam | Beklenen | Gerçek |', '|---|---|---|---|---|');
+  const t = (x: string) => x.replace(/\|/g, '/').slice(0, 170);
+  for (const r of kotu) L.push(`| ${grupOf(r)?.id ?? '?'} | ${r.ad} | ${r.baglam} | ${t(r.beklenen)} | ${t(r.gercek)} |`);
+  L.push('', YONTEM_3FT, `- **Sahne sapması:** ${sayac.sahne} sahne kurulumunun ${sayac.sapmali} tanesinde en az bir önemli mesafe tam tutturulamadı (gövdeler sığmadığı için). Bu satırlar doğru çıktı ama ölçtükleri mesafe tabloda yazdığı kadar farklı:`, '',
+    '| Sapma | Kurulum |', '|---|---:|', ...[...sayac.ornek].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).map(([k, n]) => `| ${k} | ${n} |`), '');
+  const p = 'harita/belgeler/MEKANIK-MATRIS-3FT.md';
+  fs.writeFileSync(p, L.join('\n'));
+  return p;
+}
