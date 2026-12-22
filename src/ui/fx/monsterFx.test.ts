@@ -113,6 +113,12 @@ describe('EFEKT-BAGLA-1: örnekler', () => {
     expect(halo('balor')).toEqual(['aura-kirmizi']);
     expect(got('harpy', attackRun('Luring Song'))).toContain('aura-nota');
   });
+  it('EFEKT-KESIM-2: Hodbin ve Yavuz kendi kayıtlarıyla (dehşet aurası, yatağan fırlatması)', () => {
+    expect(groundFx(monsterField('kagit:hodbin')).auras.filter((a) => a.ownerId === 'D').map((a) => a.sprite.id)).toContain('aura-dehset');
+    const s = monsterField('kagit:yavuz', { pos: { A: { col: 20, row: 10 } } });
+    expect(drawn(s, attackRun('Serdengeçti Yatağanı (menzilli)')(s, 11) ?? [])).toContain('mermi-silah');
+  }, 60_000);
+
   it('EFEKT-KESIM-2: ejder nefesi eylem adı ve alan şekline göre; eylemi gelmeyen satır bekler, hata sayılmaz', () => {
     const p = verifyMonsterFx((k) => k.startsWith('nefes:'));
     expect(p).toHaveLength(breathRows.length);
@@ -127,7 +133,8 @@ describe('EFEKT-BAGLA-1: örnekler', () => {
     expect(shot('Ten Seals Breath', 'cizgi')).toEqual([['ejder-isin-muhur', false, true, 'screen']]);
     expect(shot('Ten Seals Breath', 'koni')).toEqual([['ejder-nefes-muhur', true, false, 'screen']]);
     // Geniş hatta (30 ft) ışın nişan ekseninde: ucun satırı nişanınkiyle aynı, köşeye kaymaz.
-    expect(fxShots(breathEvent(s, 'Judgment Breath', 'cizgi', 60, 30), s).find((x) => x.breath)!.to!.row).toBe(s.combatants.A!.pos!.row);
+    const duz = monsterField('dragon-of-hexonia-b', { pos: { A: { col: 23, row: 10 } } });
+    expect(fxShots(breathEvent(duz, 'Judgment Breath', 'cizgi', 60, 30), duz).find((x) => x.breath)!.to!.row).toBe(10);
     const anka = monsterField('kozmik-anka-savas');
     expect((['cizgi', 'koni'] as const).map((x) => fxShots(breathEvent(anka, 'Star Flame Breath', x, 60, 20), anka).find((y) => y.breath)?.sprite.id)).toEqual(['anka-isin', 'anka-nefes']);
     expect(got('kozmik-anka', legendRun('Ember Wing Flap'))).toContain('alan-supernova');
