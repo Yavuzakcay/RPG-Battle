@@ -2,6 +2,35 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## MAHSER-KADRO-KALIP: kalıp, alt sınıf adayları, geçmişler, ölçüm planı (2026-12-22; yalnız belge, alt sınıf seçimi ve Yol A onayı bekliyor)
+
+- **Kalıp (kullanıcı):** ırk Celestial (melek yükselmiş, iblis Fallen Angel) + canavar tabanı (iblis Pit Fiend, melek SRD gök canavarı) + geçmiş + sınıf ve alt sınıf. Alttaki
+  MAHSER-KADRO-TASLAK girdisinin CR aralıkları, CR farkı, tabanları ve seçilmiş alt sınıfları geçersiz; adlar ve hayvanlar aynı.
+- **CR (kullanıcı):** hedef değil, hepsi "ölçülecek". Tahmini CR ve CR'den türetilen HP, AC ve hasar sütunları belgeden kalktı.
+- **Alt sınıf:** xlsx "Alt sınıf adayları" sayfasında günah/erdem başına 3 aday (48 satır), 121 alt sınıfın özellik metninden. Kadroda seçim yok, kullanıcı seçecek.
+  Zafer Töresi Hodbin'de 2. aday: İmparator'un metni doğrudan taht ve emir anlatıyor; Paladin kalacaksa ilk aday odur.
+- **Geçmiş (kullanıcı atamayı devretti):** Hodbin Soylu (örnek), Haris Tüccar, Hasid Suçlu, Gazab Asker, Atalet Bilge, Semiz Köylü, Fettan Soytarı, Cebin Madenci; Yalın Köylü,
+  Armağan Tüccar, Candan Mürit, Rafet Şifacı, Mahir Madenci, Mutedil Mürit, Duru Mürit, Yavuz Asker. İkinci seçenekler xlsx'te.
+- **Yorum:** kullanıcının uyum notundaki "melek için Solar" sözüne göre sekiz meleğin tabanı Solar; Planetar ve Deva yedek.
+- **Ölçüm planı:** `sim:boss`, 100 tohum, seviye 20 (17 kontrol), melek %30–50, iblis %5–15; CR, aynı koşulda ölçülen SRD bosslarının kazanma oranı eğrisinden. Kollar: seviye dağılımı,
+  HP eki, efsanevi ek, eşlikçi; canavar verisi değişmez.
+- **Sıra:** belge → onaydan sonra Yol A (aura düzeltmesinden sonra) → 16 kayıt → ölçüm ve CR atama.
+- **Doğrulama:** xlsx üretildi, hata hücresi yok, aday kimlikleri ve özellik adları alt sınıf verisiyle eşleşiyor. typecheck, test, build, `check:harita`, `check:ses`: dokunulmadı.
+
+## MAHSER-KADRO-TASLAK: 8 melek + 8 iblis kadrosu taslağı, onaylı adlar ve hayvanlar (2026-12-22; yalnız belge, kod onayı bekliyor)
+
+- **Kapsam (kullanıcı):** iblis = Celestial (Düşmüş) kâğıdı + Pit Fiend'in bütün eylemleri + alt sınıf, CR 27–34; melek = Celestial kâğıdı + SRD gök canavarı + alt
+  sınıf, CR 18–25. Hayvan yalnız görünüş ve bir imza özellik. Yeni mekanik **yalnız bu kadro için** serbest. Onaysız kod yok.
+- **Belgeler:** `harita/belgeler/MAHSER-KADRO-TASLAK.xlsx`, `docs/MAHSER-KADRO-TASARIM.md`.
+- **Onaylanan (kullanıcı, 2026-12-22):** Yalın (Tevazu, tavus kuşu, Earth), Armağan (Cömertlik, meyve yarasası, Stream), Candan (Sevgi, yunus, Night), Rafet (Merhamet,
+  gazel, Sun), Mutedil (İtidal, fil, Sea), Duru (İffet, kuğu, Snow), Mahir (Gayret, şahin, Dawn), Yavuz (Cesaret, aslan, War); Cebin'in hayvanı armadillo. CR 31–34 kalır.
+  Melek–iblis aynı sınıf eşleşmesi, CR farkı (iblis = melek + 9), CR'ler, tabanlar ve alt sınıflar değişmedi.
+- **İmza özellikler hayvanı izledi (öneri):** Keskin Gözlem Mahir'e, Sarsılmaz Mutedil'e, Kurtaran Dalga Candan'a, Kanat Siperi Duru'ya geçti; Armağan'a Meyve Payı,
+  Cebin'e Zırhına Kapan yazıldı; Tek Ayak Dengesi ve Kaçak düştü.
+- **Uyuşmazlık (karar bekliyor):** `data/melek-adlari.json` (KESIM-MELEK-NUR-2) Candan'ı Güneş, Rafet'i Gece yazıyor; bu onayda tersi. Belge bu onaya göre, veri dosyasına dokunulmadı.
+- **Bulgu:** bugün kurulabilir hibrit yok; yürütücü iki eylem setini aynı savaşçıda kabul ediyor, kurulum yolu, büyü DC ayrımı ve yapay zekâ eksik.
+- **Öneri (karar değil):** Yol A, boss profilinde `canavarTabani` (yeni kural sürümü, kayıt 43 aynı, büyük iş). Yedek: Yol B, canavar kaydı. Aura düzeltmesinden sonra ayrı onayla.
+- **Doğrulama:** xlsx formülleri hesaplandı, hata yok. Sayılar ölçülmemiş tahmin. typecheck, test, build, `check:harita`, `check:ses`: dokunulmadı.
 ## AURA-YERLESIM-162: partiden sonra yerleşen canavarın aurası siliniyordu (2026-12-22; motor hata düzeltmesi, kural sürümü 162, kayıt sürümü 43 aynı)
 
 - **Hata:** canavarın alan olarak kurulan aurası savaş başında, savaşçılar haritaya konmadan yazılıyor. `reduce.ts` `pruneZones` her olaydan sonra konumu olmayan sahibin
