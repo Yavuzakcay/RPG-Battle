@@ -7,7 +7,7 @@ import kayit from '../../data/kagit-dusmanlar.json';
 import boss from '../../data/boss-gorsel.json';
 import { createMapBattle, planParticipants } from '../app/setup';
 import { kagitSheet, sheetFoeCombatant } from '../app/sheetFoe';
-import { getMonster } from '../data';
+import { getMonster, spells } from '../data';
 import { seededRng } from '../rules/dice';
 import { partyAt } from '../sim/balance';
 import { contextFor, dispatch, GM_CONTEXT, type Session } from '../ui/session';
@@ -96,6 +96,20 @@ describe('tabanlı kâğıdın yapay zekâ kuralları', () => {
     const yarali = sirada(s, { hp: 60 });
     const kendine = scoredCandidates(yarali, bossOf(yarali)).scored.some((x) => x.cmd.type === 'use_feature' && 'targetId' in x.cmd && x.cmd.targetId === b.id) || (() => { const c = chooseCommand(yarali); return c.type === 'use_feature' && c.targetId === b.id; })();
     expect(kendine).toBe(true);
+  });
+  it('yolu ve görüşü kesen duvarda hasarsız zayıflatmayı tekrarlamaz: yer değiştirir, eylemini boşa harcamaz; duvar yokken aday listesi süzülmez', () => {
+    const s0 = sirada(diz(savas('atalet').state, 3)); const b = bossOf(s0);
+    const satir = s0.map!.tiles.length;
+    const duvar = { id: 'z-duvar', name: 'Wall of Ice', spellId: 'wall-of-ice', casterId: b.id, side: 'enemies', dc: 21, slotLevel: 6, hexes: Array.from({ length: satir }, (_, row) => [{ col: 12, row }, { col: 13, row }]).flat(),
+      spec: spells.find((x) => x.id === 'wall-of-ice')?.mechanics.k62?.zone };
+    const s: BattleState = { ...s0, map: { ...s0.map!, zones: [...(s0.map!.zones ?? []), duvar as never] } };
+    const hasarli = (st: BattleState, suzgecsiz = false) => scoredCandidates(st, bossOf(st), suzgecsiz).scored;
+    const ham = hasarli(s, true);
+    expect(ham.length).toBeGreaterThan(0);
+    expect(ham.some((x) => (x.parts.hasar ?? 0) > 0)).toBe(false);
+    expect(hasarli(s).filter((x) => x.desc.id !== 'y1:duvar')).toEqual([]);
+    expect(chooseCommand(s).type).not.toBe('end_turn');
+    expect(JSON.stringify(hasarli(s0).map((x) => x.cmd))).toBe(JSON.stringify(hasarli(s0, true).map((x) => x.cmd)));
   });
   it('Abjure Foes: etkisi sürerken, hedefler korkmuşken ya da menzilde kimse yokken aday değil', () => {
     const s = sirada(diz(savas('hodbin').state, 4)); const b = bossOf(s);
