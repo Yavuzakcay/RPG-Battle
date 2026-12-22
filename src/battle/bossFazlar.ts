@@ -9,7 +9,7 @@ import type { Combatant } from './types';
 
 type GorselKaydi = { dosya?: string | null; ortak?: string; olcek?: number };
 const GORSEL = gorselData as unknown as Record<string, unknown>;
-const SECTIONS = ['ana', 'gorseller', 'kadim', 'mucevher'] as const;
+const SECTIONS = ['ana', 'mahser', 'gorseller', 'kadim', 'mucevher'] as const;
 
 /** `boss-gorsel.json` anahtarının kaydı (bölümler sırayla; `ortak` bir kez izlenir). */
 export function bossGorsel(key: string): GorselKaydi | undefined {

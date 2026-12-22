@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import adlar from '../../data/melek-adlari.json';
+import boss from '../../data/boss-gorsel.json';
 import gorsel from '../../data/melek-nur-gorsel.json';
 import { ERDEM_EKSENLERI } from '../rules/alignmentMigrate';
 
@@ -13,6 +14,6 @@ describe('KESIM-MELEK-NUR-2: melek adları', () => {
   it('ad ve unvan tekrarsız, iki dilde dolu; görseller bağlanmamış', () => {
     for (const f of [M.map(([, m]) => m.ad), M.map(([, m]) => m.unvan.tr), M.map(([, m]) => m.unvan.en)]) expect(new Set(f).size).toBe(8);
     expect(M.every(([, m]) => m.unvan.tr.endsWith(' Meleği') && m.unvan.en.startsWith('Angel of '))).toBe(true);
-    expect(Object.values(gorsel.melek).every((g) => g.bagli === false)).toBe(true);
+    expect(Object.entries(gorsel.melek).filter(([, g]) => g.bagli).map(([k]) => k)).toEqual(Object.keys(boss.mahser).filter((k) => k.startsWith('melek-')));
   });
 });
