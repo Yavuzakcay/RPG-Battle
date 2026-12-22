@@ -14,7 +14,8 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Öteki alan büyüleri:** içerik en uzak altıgene ulaşacak kadar büyütülür (`alanIcerik` ← `node scripts/efekt-icerik.mjs`). Eksik kalanlar: Sunburst, Freezing Sphere, Ice Storm, Vitriolic Sphere, Circle of Death, Weird,
   Fireball, Faerie Fire. Thunderwave küpü nişan altıgenine değil alanın ortasına oturur. Meteor Swarm dört noktada da patlar (eskiden yalnız hedef jetonlarda meteor). Kalıcı zeminler ve Forcecage zaten kaplıyordu.
 - **APK (kullanıcı kararı):** yeni sayfalarda 6 kare, jeton üstü 192 px, alan ve koni 256 px kabul. q75 şimdilik yok.
-- **Doğrulama:** @@
+- **Doğrulama:** `birlesik` ile eşitlendikten sonra typecheck, 322 ilgili test, build (ana parça 464,01 kB / 500) ve `check:harita` (166 varyant; biri zaman aşımından sonra ikinci denemede) geçti. `e2-dogrula` 222/222 (eşitlemeden önce);
+  172 şerit yeniden kesilince aynı. Tam `npm test` çalıştırılmadı; `check:ses`: dokunulmadı.
   Görünüm: `harita/belgeler/EFEKT-KESIM-1/nefesler-2.jpg`, `buyuler-2.jpg`.
 ## MESAFE-GOVDE-3FT: 3 ft ızgarada mesafe gövdeden, çağrı yeri gövdenin dışında (2026-12-22; kural sürümü 165, SAVE_VERSION 43 aynı)
 
