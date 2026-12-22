@@ -53,7 +53,7 @@ async function kos(): Promise<void> {
   const { createMapBattle } = await import('../app/setup');
   const { applyBattleResult, statusBlock, withStatus } = await import('../app/partyStatus');
   const { kagitSheet, sheetFoeCombatant } = await import('../app/sheetFoe');
-  const { currentStatus, fullStatus, shortRestStatus } = await import('../rules/characterRest');
+  const { currentStatus, fullStatus, longRestStatus, shortRestStatus } = await import('../rules/characterRest');
   const { describeEvent } = await import('../ui/log');
 
   const runs = Number(args.find((a) => /^\d+$/.test(a)) ?? 40);
@@ -190,14 +190,17 @@ async function kos(): Promise<void> {
       }
     }
   } else {
-    const havuz = kip === 'havuz' ? read(opt('--havuz')!).filter((s) => s.kazandi && s.durum.length) : [];
+    // Havuz: `--havuz-kademe N` yalnız N. kademeyi geçen partiler; `--havuz-uzun` savaştan önce kurallı bir uzun dinlenme (ölü üye ölü kalır,
+    // 0 candaki 1 canla kalkar; `longRestStatus`).
+    const hk = Number(opt('--havuz-kademe') ?? 0);
+    const havuz = kip === 'havuz' ? read(opt('--havuz')!).filter((s) => s.kazandi && s.durum.length && (!hk || s.kademe === hk)) : [];
     if (kip === 'havuz' && !havuz.length) throw new Error('havuz boş');
     const hal = opt('--hal')!;
     const k = Number(opt('--kademe') ?? Z!.sira.indexOf(hal) + 1);
     for (let i = 0; i < runs; i++) {
       const tohum = ilk + i;
       const d = havuz.length ? havuz[(tohum - 1) % havuz.length]!.durum : null;
-      const chars = taze().map((c) => { const s = d?.find((x) => x.id === c.id); return s ? { ...c, status: s.status } : c; });
+      const chars = taze().map((c) => { const s = d?.find((x) => x.id === c.id); return s ? { ...c, status: args.includes('--havuz-uzun') ? longRestStatus(c.sheet, s.status, seeded(tohum * 1000 + k)) : s.status } : c; });
       satirlar.push(savas(chars, hal, k, tohum).satir);
     }
   }
