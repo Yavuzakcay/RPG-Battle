@@ -2,6 +2,23 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## KESIM-MELEK-NUR-2: sekizinci melek, iblis Cebin ve armadillosu, erdem kimlikleri (2026-12-22; yalnız kesim ve ad verisi, kural ve kayıt sürümü değişmedi)
+
+- **Yeni kesim (3):** `public/boss/melek-comertlik.webp` (yarasa), `iblis-cebin.webp`, `sunak-armadillo.webp` (Cebin'in sunak hayvanı; ad kuralı
+  öbür günahların `iblis-<ad>` / `sunak-<hayvan>` çiftiyle aynı). Aynı betik (`scripts/melek-nur-kesim.mjs`), aynı `konturAyir` çekirdeği (değişmedi).
+- **Kimlikler (kullanıcı kararı):** melek kimliği `melek-<erdem>`, erdem = hizalanma ekseni kimliği (`ERDEM_EKSENLERI`), hayvan eki yok:
+  adalet-sahin → `melek-gayret`, umut-yunus → `melek-sevgi`, sevgi-kugu → `melek-iffet`, sabir-fil → `melek-itidal`; tevazu, merhamet ve
+  cesarette erdem aynı, yalnız hayvan eki düştü (yorum: sekizi tek biçimde olsun). Yedi dosyanın içeriği bayt bayt aynı. Dikkat: eski "sevgi" (kuğu)
+  artık iffet, yeni "sevgi" yunustur; ham dosyalar eski adlarıyla kalır, eşleme betikteki `MELEK` tablosunda.
+- **Ad ve unvan:** `data/melek-adlari.json` (ad, erdem TR/EN, unvan TR/EN): Yalın Toprak/Earth, Armağan Irmak/Stream, Candan Güneş/Sun, Rafet Gece/Night,
+  Mutedil Deniz/Sea, Duru Kar/Snow, Mahir Şafak/Dawn, Yavuz Savaş/War. "Irmak" karşılığı seçimdir (Stream; "Dere" de olur). Hiçbir ekran okumaz.
+- **Bağlı değil:** üç yeni kayıt da `bagli: false`; geliştirici galerisinde "Bağlanmamış" 72 → 75. Stat, CR, Dungeondex, seçici yok.
+- **Kenar:** üçü de temiz. Koyu gri zeminde çizilen Cömertlik'in halkası rengini koruyor (açık zeminli meleklerdeki soluk sis yok); yarı saydam kalanlar
+  halka parıltısı, eldeki yıldız ve Cebin'in vizör dumanı. Armadillonun altındaki toprak çizimin parçası sayıldı, silinmedi.
+- **Boyut:** +232.332 bayt (0,22 MiB); 16 görsel toplam 1.175.992 bayt (1,12 MiB). Kontak sayfası `harita/belgeler/melek-nur-kontrol/kontrol.jpg`.
+- **Doğrulama:** typecheck, ilgili 7 test dosyası (34 test) ve build geçti (ana parça 461,96 kB / 500). Tam `npm test` çalıştırılmadı;
+  `check:harita`, `check:ses`: dokunulmadı.
+
 ## HIZALANMA-ESIK-12: katkı çarpanı ×0,7, etiket eşiği 12, histerezis 3 (2026-12-22; kural ve kayıt sürümü değişmedi)
 
 - **Karar (kullanıcı):** `data/hizalanma.json` `katkiCarpani` 0,7 (yalnız yeni karakter), `esik` 12, `histerezis` 3 (uç etiket 12'de başlar, 9'un altında
