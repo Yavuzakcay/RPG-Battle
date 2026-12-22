@@ -2,7 +2,7 @@
  * Kuyruk K51: hizalanma (ev kuralı `hizalanma`; savaş hesabına girmez, kural sürümüne dokunmaz). HIZALANMA-8EKSEN: dört
  * Düzen ekseni (+ Lawful / − Chaotic yönü) ve sekiz erdem ekseni (+ erdem / − günah), hepsi −100…+100
  * (`alignmentMigrate.ts` `EKSENLER`). Düzen ve İyilik ayrı tutulmaz: kırpılmış eksenlerin grup ortalamalarıdır (türetilir). Değer = başlangıç + günlükteki
- * geri alınmamış kayıtların toplamı, her eksen ayrı kırpılır. Etiket 9 kutu (Düzen × İyilik; eşik ±34, 4 puan histerezis).
+ * geri alınmamış kayıtların toplamı, her eksen ayrı kırpılır. Etiket 9 kutu (Düzen × İyilik; eşik ±12, 3 puan histerezis; Moral bağının eksen eşikleri ayrı: 34).
  * Başlangıç sınıf, geçmiş, alt sınıf ve (anahtar açıksa) ırk katkılarının toplamı. Veriler `data/hizalanma*.json`. Saf.
  */
 import cfg from '../../data/hizalanma.json';
@@ -70,7 +70,7 @@ export interface Alignment {
   gizli?: boolean;
   /** Son etiket kovaları (histerezis). */
   kova?: { duzen: Bucket; iyilik: Bucket };
-  /** Eksen başına kova (Moral "yeni yol"; aynı eşik ve histerezis). */
+  /** Eksen başına kova (Moral "yeni yol"; kendi eşiği `moral.yeniYolEsik`). */
   eksenKova?: Axes<Bucket>;
   /** Hex'in arınması: sekiz erdem ekseninin negatif yarısı kilitli (0'ın altına inemez). */
   arinma?: true;
@@ -114,15 +114,19 @@ export const spreadAxes = (duzen: number, iyilik: number, agirlik?: Partial<Axes
 /** Hazır olayın eksen ağırlıkları (`data/hizalanma-eylem-eksen.json`; satır yoksa eşit dağılım). */
 export const eventWeights = (olayId: string): Partial<Axes> | undefined => (spread.olaylar as Record<string, Partial<Axes>>)[olayId];
 
-/** Eksen kovası (histerezis: içinde olunan kovadan çıkmak için eşiğin 4 puan altına inmek gerekir). */
-export function bucketOf(v: number, prev?: Bucket): Bucket {
-  const e = cfg.esik, h = cfg.histerezis;
+/** Etiket kovası (Düzen / İyilik; histerezis: içinde olunan kovadan çıkmak için eşiğin `histerezis` puan altına inmek gerekir). */
+export function bucketOf(v: number, prev?: Bucket, e: number = cfg.esik, h: number = cfg.histerezis): Bucket {
   if (prev === 'pos' && v >= e - h) return 'pos';
   if (prev === 'neg' && v <= -(e - h)) return 'neg';
   if (v >= e) return 'pos';
   if (v <= -e) return 'neg';
   return 'neu';
 }
+/** Tek eksenin "yeni yol" kovası (Moral bağı): etiket eşiğinden ayrı eşik ve histerezis. */
+export const axisBucketOf = (v: number, prev?: Bucket): Bucket => bucketOf(v, prev, cfg.moral.yeniYolEsik, cfg.moral.yeniYolHisterezis);
+/** Kaydın şimdiki etiket kovaları: yazılı kova değerle yeniden okunur (eski eşikle yazılmış kayıt da bugünküne uyar). */
+export const kovaOf = (a: Pick<Alignment, 'duzen' | 'iyilik' | 'kova'>): { duzen: Bucket; iyilik: Bucket } =>
+  ({ duzen: bucketOf(a.duzen, a.kova?.duzen), iyilik: bucketOf(a.iyilik, a.kova?.iyilik) });
 /** Etiket (dil). */
 export function alignmentLabel(duzen: Bucket, iyilik: Bucket, _lang: 'tr' | 'en'): string {
   // Görev SD4: etiket adları (Lawful Good, True Neutral, Chaotic Evil…) her arayüz dilinde İngilizce; `_lang` API uyumu için kalır.
@@ -201,18 +205,17 @@ export function applyStartKind(kind: StartKind, v: Point): Required<Point> {
 
 /**
  * Değer = başlangıç + geri alınmamış günlük kayıtları (eksen başına ±100; arınmada erdem eksenlerinin alt sınırı 0). Düzen
- * ve İyilik kırpılmış eksenlerin ortalaması. Kovalar histerezisle güncellenir.
+ * ve İyilik kırpılmış eksenlerin ortalaması. Etiket kovaları ve eksen kovaları histerezisle güncellenir.
  */
 export function recompute(a: Alignment): Alignment {
   const live = a.gunluk.filter((e) => !e.geriAlindi), base = axesOf(a.baslangic);
   const p = pointOf(mapAxes((k) => clamp(base[k] + live.reduce((s, e) => s + axesOf(e)[k], 0), cfg.eksen, a.arinma && !isDuzen(k) ? 0 : undefined)));
-  return { ...a, ...p, kova: { duzen: bucketOf(p.duzen, a.kova?.duzen), iyilik: bucketOf(p.iyilik, a.kova?.iyilik) },
-    eksenKova: mapAxes((k) => bucketOf(p.eksenler[k], a.eksenKova?.[k])) };
+  return { ...a, ...p, kova: kovaOf({ ...p, kova: kovaOf(a) }),
+    eksenKova: mapAxes((k) => axisBucketOf(p.eksenler[k], a.eksenKova?.[k])) };
 }
-/** Kuyruk AL2: etiket değiştiyse (kova farkı) etiket geçmişine bir satır ekler; değişmediyse aynen. Histerezis `recompute`'taki kovayla korunur. */
+/** Kuyruk AL2: etiket değiştiyse (kova farkı) etiket geçmişine bir satır ekler; değişmediyse aynen. Histerezis `recompute`'taki kovayla korunur; yalnız eşik değişimi satır yazmaz. */
 export function withLabelHistory(prev: Alignment, next: Alignment, neden: string, zaman: string): Alignment {
-  const a = prev.kova ?? { duzen: bucketOf(prev.duzen), iyilik: bucketOf(prev.iyilik) };
-  const b = next.kova ?? { duzen: bucketOf(next.duzen), iyilik: bucketOf(next.iyilik) };
+  const a = kovaOf(prev), b = kovaOf(next);
   if (a.duzen === b.duzen && a.iyilik === b.iyilik) return next;
   return { ...next, etiketGecmisi: [...(next.etiketGecmisi ?? []), { zaman, duzen: b.duzen, iyilik: b.iyilik, neden, eski: a }] };
 }
@@ -244,7 +247,7 @@ export function newAlignmentAt(d: Bucket, g: Bucket, carpan: number = KATKI_CARP
 export const squareOf = (v: { duzen: number; iyilik: number }): { d: Bucket; g: Bucket } => ({ d: bucketOf(v.duzen), g: bucketOf(v.iyilik) });
 /** Kayıttaki hizalanma: alan yoksa 0/0 ve boş günlük; eski ölçekteyse taşınmış hâli. */
 export const alignmentOf = (a: Alignment | undefined): Alignment => (a ? migrateAlignment(a) : undefined) ?? recompute({ duzen: 0, iyilik: 0, baslangic: { duzen: 0, iyilik: 0 }, baslangicTuru: 'orta', gunluk: [] });
-export const labelOf = (a0: Alignment, lang: 'tr' | 'en'): string => { const a = migrateAlignment(a0); return alignmentLabel(a.kova?.duzen ?? bucketOf(a.duzen), a.kova?.iyilik ?? bucketOf(a.iyilik), lang); };
+export const labelOf = (a0: Alignment, lang: 'tr' | 'en'): string => { const k = kovaOf(migrateAlignment(a0)); return alignmentLabel(k.duzen, k.iyilik, lang); };
 
 /** Kuyruk K52: savrulma çarpanı (yarım yukarı, işaret korunur; ×1'de aynen). Yuvarlama `adim` katlarına: ±50 ölçeğindeki sonuçların tam iki katı. */
 const scaled = (x: number, k: number, r: (n: number) => number): number => (k === 1 || !x || !k ? (k ? x : 0) : Math.sign(x) * r((Math.abs(x) / cfg.adim) * k) * cfg.adim);
@@ -306,7 +309,7 @@ export const lastAnchorIndex = (a: Alignment): number => a.gunluk.reduce((n, e, 
  * isteğe bağlı "kartta gizli".
  */
 export function turningPoint(a: Alignment, to: Point, baslik: string, gerekce: string, kim: string, zaman: string, gizli?: boolean): Alignment {
-  const eski = { ...pointOf(axesOf(a)), kova: { duzen: a.kova?.duzen ?? bucketOf(a.duzen), iyilik: a.kova?.iyilik ?? bucketOf(a.iyilik) } };
+  const eski = { ...pointOf(axesOf(a)), kova: kovaOf(a) };
   const moved = recompute({ ...a, baslangic: anchorFor(a, to) });
   const yeni = { ...pointOf(axesOf(moved)), kova: moved.kova as { duzen: Bucket; iyilik: Bucket } };
   const entry: AlignmentEntry = { id: entryId(zaman), tur: 'donum', kim, duzen: 0, iyilik: 0, gerekce: `${baslik}: ${gerekce}`, zaman, donum: { eski, yeni, baslik } };
