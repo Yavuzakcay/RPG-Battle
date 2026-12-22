@@ -24,13 +24,15 @@ const P1 = { playerId: 'p1', isGm: false };
 const o = (col: number, row: number): Offset => ({ col, row });
 const fill = (ch: string) => Array.from({ length: 21 }, () => ch.repeat(31));
 const kagit = (kagitData as unknown as { kagitlar: Record<string, { sheet: Any }> }).kagitlar;
+/** `taban:<canavar>:<silah>`: canavar tabanlı, imza silahlı kâğıt boss (Mahşer kadrosu; kendi kaydı gelmeden denenebilsin). */
+const sheetOf = (id: string): Any => { const [k, a, silah] = id.split(':'); return k === 'taban' ? { ...kagit.tarvok!.sheet, bossProfili: { canavarTabani: { kimlik: a, ...(silah ? { silah } : {}) } } } : k === 'kagit' ? kagit[a!]!.sheet : undefined; };
 
 export interface FieldOpts { pos?: Record<string, Offset>; tile?: string; hero?: Partial<Combatant>; boss?: Partial<Combatant>; prep?: (s: BattleState) => BattleState; order?: string[];
   /** `start_battle` komutu da çalışsın (savaş başı imza kurulumu: kılık, kopya, saklı baş, kıvrım, kalp). */
   setup?: boolean; /** Çok altıgenli gövde kapalı (çekme gibi uzaklık isteyen eylemler). */ single?: boolean }
 /** Yaratık (`D`) düz bir 31×21 alanda üç kahramana (A bitişik, B yakın, C uzak) karşı, D'nin turunda. */
 export function monsterField(id: string, opts: FieldOpts = {}): BattleState {
-  const base = id.startsWith('kagit:') ? sheetFoeCombatant(kagit[id.slice(6)]!.sheet, { id: 'D' }) : combatantFromMonster(getMonster(id), { id: 'D' });
+  const base = sheetOf(id) ? sheetFoeCombatant(sheetOf(id), { id: 'D' }) : combatantFromMonster(getMonster(id), { id: 'D' });
   const low = { str: -30, dex: -30, con: -30, int: -30, wis: -30, cha: -30 };
   const hero = (k: string) => mk(k, { ownerId: 'p1', ac: 1, hp: 3000, maxHp: 3000, level: 10, saves: low, speed: 30, weaponOptions: [{ ...sword, attackBonus: 40, weaponId: 'longsword' }] as Any, ...opts.hero });
   const D = { ...base, id: 'D', initiativeBonus: 90, ...opts.boss } as Combatant;
@@ -125,17 +127,25 @@ const featureRun = (ad: string): Run => (s, seed) => {
 };
 const paketFeatures = (c: Combatant): Array<{ key: string; ad: string }> => (c.features ?? []).filter((f) => f.effect?.kind === 'paket').map((f) => ({ key: f.key, ad: f.name }));
 
+const imza = [['Toprak Asası', 'earthen-staff'], ['Yakamoz Orağı', 'moonglade-sickle'], ['Şefkat Eli', 'hand-of-mercy'], ['Şafak Çekici', 'dawnhammer'], ['Medcezir Mızrağı', 'tidal-spear'], ['Kar Yemini', 'oath-of-snow'], ['Serdengeçti Yatağanı', 'vanguard-yatagan']] as const;
+/** Kâğıt bossun imza silahı: canavar saldırısı satırından ya da silah seçeneğinden. */
+const weaponRun = (ad: string): Run => (s, seed) => {
+  const ev = attackRun(ad)(s, seed); if (ev) return ev;
+  const w = s.combatants.D!.weaponOptions.find((x) => x.label === ad);
+  return w ? cmd(s, { type: 'attack', actorId: 'D', targetId: 'A', option: w }, seed) : null;
+};
+
 /** Kendi sahnesi gereken bağlamalar (tepki, kanca, tur başı, biçim). */
 type Special = [key: string, id: string, what: string, want: string[], run: Run, fields?: FieldOpts[]];
 const SPECIAL: Special[] = [
   // Hazır yaratıklarda yalnız nefeste görülen türler: Game Master'ın özel canavarı gibi menzilli saldırıyla.
   ...(['cold', 'acid'] as const).map((t): Special => [`mermi:${t}`, 'manticore', `özel canavar, menzilli ${t} saldırısı`, [M.mermi[t]!.sprite!], attackRun('Tail Spike'),
     [{ pos: away, prep: (s) => patch('D', { attacks: s.combatants.D!.attacks!.map((a) => ({ ...a, damageType: t })) as Any })(s) }]]),
-  ['faz', 'cimbombom', 'faz geçişi', ['donusum-flas'], phaseRun],
+  ['faz', 'cimbombom', 'faz geçişi', ['faz-patlama'], phaseRun],
   ['zemin:k109:faz:Kör Güneş Işığı', 'lightaur', 'Kör Güneş Işığı', ['zemin:zemin-gunisigi'], phaseRun],
   ['zemin:k109:faz:Erime Gölü', 'hydraxe', 'Erime Gölü', ['zemin:zemin-yag'], phaseRun],
   ['eylem:Frozen Dread', 'gammawyrm', 'Frozen Dread (tur başı)', ['circle-of-death'], turnRun],
-  ['gunluk:Ferman — ', 'cursed-judge', 'Edict ilanı', ['rozet-tutma'], turnRun],
+  ['gunluk:Ferman — ', 'cursed-judge', 'Edict ilanı', ['ferman-tomar'], turnRun],
   ['gunluk:mobilyalar saldırıyor', 'han-i-yagma', 'Living Inn', ['carpma-enkaz'], turnRun],
   ['gunluk:Lightless — ', 'zulmet', 'Lightless', ['zemin-kara-halka'], turnRun, [{ prep: patch('A', { effects: [{ id: 'isik', name: 'Light', sourceId: 'A', light: 4 }] as Any }) }]],
   ['gunluk:Old Friend — ', 'yar-i-kadim', 'Old Friend (maske düşer)', ['donusum-flas'], turnRun, [{ setup: true }, { setup: true, hero: { skills: { insight: 40 } } as Any }]],
@@ -155,11 +165,11 @@ const SPECIAL: Special[] = [
   ['gunluk:(Hidden Head)', 'cursed-executioner', 'Hidden Head', ['cagir-ruh'], (s, seed) => turnStartHookEvents(s, 'D-bas', seededRng(seed), applyEvents as Any), [{ setup: true, prep: patch('D', { hp: 0, life: 'dead' }) }]],
   ['gunluk:(Kidnap)', 'snatcher', 'Kidnap', ['isinlan-cikis'], endHook(() => [], { type: 'end_turn', actorId: 'D' }), [{ pos: { D: o(0, 10), A: o(1, 10) }, prep: patch('A', { civilian: true, grapple: { by: 'D', escapeDc: 13, restrained: false } }) }]],
   ['gunluk:Adhesive Hide', 'lake-horse', 'Adhesive Hide: Touch', ['ag'], heroHit()],
-  ['gunluk:Edict (', 'cursed-judge', 'Edict cezası', ['rozet-tutma'],
+  ['gunluk:Edict (', 'cursed-judge', 'Edict cezası', ['ferman-tomar'],
     (s, seed) => cmd({ ...s, turnIndex: 1 }, { type: 'cast_spell', actorId: 'A', spellName: 'Bane', slotLevel: 1, targetId: 'D' }, seed), [{ hero: { ...caster, spellNames: ['Bane'], spellSlots: [4] }, prep: (s) => { const n = applyEvents(s, turnStartHookEvents(s, 'D', seededRng(1), applyEvents as Any)); return n; } }]],
   ['kilik', 'scarecrow', 'False Appearance (açığa çıkar)', ['donusum-flas'], attackRun('Sickle'), [{ setup: true }]],
   ['etkiKimligi:yeni:kopya', 'nazire', 'Mirror Copy', ['donusum-flas'], (s) => { const r = execute({ ...s, status: 'setup' } as BattleState, { type: 'start_battle' }, GM, seededRng(3)); return r.ok ? r.events : null; }, [{}]],
-  ['etkiKimligi:yeni:ferman', 'cursed-judge', 'Edict', ['rozet-tutma'], turnRun],
+  ['etkiKimligi:yeni:ferman', 'cursed-judge', 'Edict', ['ferman-tomar'], turnRun],
   ['etkiKimligi:gem130:gorunmez', 'sigmlet', 'Crystal Invisibility', ['rozet-gorunmezlik'], abilityRun('Crystal Invisibility')],
   ['etkiKimligi:gem130:sig', 'omeglet', 'Burrow In (sığ)', ['alan-toprak'], abilityRun('Burrow In')],
   ['kazma', 'omegadrake', 'Burrow In (derin)', ['alan-toprak'], abilityRun('Burrow In')],
@@ -168,7 +178,7 @@ const SPECIAL: Special[] = [
   ['dalis', 'alphawyrm', 'Deep Dive', ['alan-su'], (s, seed) => cmd(s, { type: 'dive', actorId: 'D' }, seed),
     [{ tile: 'w', prep: (s) => applyEvents(s, attackRun('Bite')(s, 11) ?? []) }]],
   ['dalisVurus', 'deltawyrm', 'Dalış (alçalışta vuruş)', ['carpma-sok'], attackRun('Bite'), [{ prep: (s) => patch('D', { effects: [...(s.combatants.D!.effects ?? []), { id: 'gem131:dalis:D', name: 'Dalış', sourceId: 'D' }] as Any })(s) }]],
-  ['yutma', 'mire-catfish', 'Swallow', ['zemin-girdap'], attackRun('Bite'), [{ prep: patch('A', { size: 'T', grapple: { by: 'D', escapeDc: 30, restrained: true }, conditions: ['Grappled', 'Restrained'] } as Any) }, { hero: { size: 'S' } as Any }]],
+  ['yutma', 'mire-catfish', 'Swallow', ['yutma-agiz'], attackRun('Bite'), [{ prep: patch('A', { size: 'T', grapple: { by: 'D', escapeDc: 30, restrained: true }, conditions: ['Grappled', 'Restrained'] } as Any) }, { hero: { size: 'S' } as Any }]],
   ['zihin', 'kagit:mora', 'Zihin Bükücü (zihin atlama)', ['emme-akis', 'donusum-flas'], (s, seed) => cmd(s, { type: 'mind_jump', actorId: 'D' }, seed)],
   ['cekim', 'kongark', 'Gravity Pull', ['bag', 'emme-akis'], abilityRun('Gravity Pull'), [{ single: true, pos: { A: o(20, 10), B: o(28, 10), C: o(28, 11) }, prep: patch('A', { conditions: ['Restrained'] }) }]],
   ['eylem:Seal Pull', 'tutsak-dragon', 'Seal Pull', ['bag', 'emme-akis'], legendRun('Seal Pull'), [{ single: true, pos: { A: o(20, 10), B: o(28, 10), C: o(28, 11) }, hero: { carried: ['ember-core'] } as Any }]],
@@ -182,11 +192,15 @@ const SPECIAL: Special[] = [
   ['eylem:Zihin Perdesi', 'kagit:mora', 'Zihin Perdesi', ['rozet-gorunmezlik'], featureRun('Zihin Perdesi')],
   ['eylem:Yüzyıllık Ninni', 'kagit:mora', 'Yüzyıllık Ninni', ['brass-dragon-sleep'], featureRun('Yüzyıllık Ninni')],
   ['eylem:Kör Nokta Perdesi', 'kagit:mora', 'Kör Nokta Perdesi', ['iptal-muhur'], heroHit()],
-  ['eylem:Zincirli Mermi', 'kagit:tarvok', 'Zincirli Mermi', ['bag'], featureRun('Zincirli Mermi')],
+  ['eylem:Zincirli Mermi', 'kagit:tarvok', 'Zincirli Mermi', ['isin-zincir'], featureRun('Zincirli Mermi')],
+  ['eylem:Dairesel Yıkım', 'kagit:tarvok', 'Dairesel Yıkım', ['supurme-yay'], featureRun('Dairesel Yıkım')],
+  // Mahşer imza silahları (kural sürümü 164): fırlatma ve çengel.
+  ...imza.map(([ad, silah]): Special => [`eylem:${ad} (menzilli)`, `taban:solar:${silah}`, `${ad} (fırlatma)`, ['mermi-silah'], weaponRun(`${ad} (menzilli)`), [{ pos: away }]]),
+  ['eylem:Kasap Çengeli', 'taban:pit-fiend:butchers-hook', 'Kasap Çengeli', ['isin-zincir'], weaponRun('Kasap Çengeli'), [{ single: true, pos: { A: o(17, 10) } }, {}]],
   ['eylem:"Sağlam Oyuncak!" Meydan Okuması', 'kagit:tarvok', '"Sağlam Oyuncak!"', ['rozet-command'], featureRun('Sağlam Oyuncak')],
   ['zemin:ad:Sütun Sarsıntısı', 'kagit:tarvok', 'Sütun Sarsıntısı (kritik)', ['zemin:zemin-deprem-yarigi'], (s, seed) => { const w = s.combatants.D!.weaponOptions.find((x) => !x.ranged && !x.spell); return w ? cmd(s, { type: 'attack', actorId: 'D', targetId: 'A', option: w }, seed) : null; }, [{ hero: { conditions: ['Paralyzed'] } as Any }]],
   ['eylem:Çift Form', 'kagit:hex', 'Çift Form', ['donusum-flas'], featureRun('Çift Form')],
-  ['eylem:Boğucu Kıskaç ve Zaaf Akımı', 'kagit:hex', 'Boğucu Kıskaç', ['bag'], featureRun('Boğucu Kıskaç')],
+  ['eylem:Boğucu Kıskaç ve Zaaf Akımı', 'kagit:hex', 'Boğucu Kıskaç', ['isin-zincir'], featureRun('Boğucu Kıskaç')],
   ['zemin:yeni:curut', 'hullworm', 'Deck Breaker', ['zemin:zemin-deprem-yarigi'], (s, seed) => cmd(s, { type: 'move', actorId: 'D', to: o(11, 10) }, seed), [{ tile: 'p' }]],
 ];
 
@@ -198,7 +212,7 @@ export function verifyMonsterFx(filter?: (key: string) => boolean): Proof[] {
   for (const [key, id, what, w, run, fields] of SPECIAL) if (want(key)) add(prove(key, id, what, w, run, fields));
   const ids = [...katalogMonsters.map((m) => m.id), ...Object.keys(kagit).map((k) => `kagit:${k}`), ...monsters.map((m) => m.id)];
   const katalog = new Set(katalogMonsters.map((m) => m.id));
-  const spriteOf = (r: { yol: string; sprite?: string }) => (r.yol === 'bag' ? ['bag'] : r.yol === 'cekim' ? ['bag', 'emme-akis'] : [r.sprite!]);
+  const spriteOf = (r: { yol: string; sprite?: string }) => (r.yol === 'bag' ? ['isin-zincir'] : r.yol === 'cekim' ? ['bag', 'emme-akis'] : [r.sprite!]);
   for (const id of ids) {
     let s: BattleState;
     try { s = monsterField(id); } catch { continue; }

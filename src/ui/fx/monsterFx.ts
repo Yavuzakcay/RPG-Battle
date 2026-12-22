@@ -19,7 +19,7 @@ import type { FxShot, FxSprite } from './fxPlan';
 
 type Yol = 'alan' | 'koni' | 'isin' | 'mermi' | 'hedef' | 'kendi' | 'bag' | 'cekim' | 'cagir';
 interface Look { sprite?: string; ton?: string; hue?: number; olcek?: number }
-export interface MonsterRow extends Look { yol: Yol; sahip?: string; sahipOlcek?: number }
+export interface MonsterRow extends Look { yol: Yol; sahip?: string; sahipOlcek?: number; /** Alan efekti hedeflere döner (süpürme yayı). */ don?: boolean }
 interface NoteRow extends Look { ara: string; kim?: 'oteki' }
 type Table<T> = Record<string, T>;
 /** `not` satırları (açıklama) dışındaki tablo. */
@@ -135,18 +135,18 @@ export function monsterFx(events: BattleEvent[], before: BattleState, kit: Kit):
   const fly = (r: MonsterRow | undefined, from: Combatant, to: Combatant): boolean => {
     const s = r && kit.sp(r.sprite);
     if (!r || !s || !from.pos || !to.pos) return false;
-    kit.push(s, { from: from.pos, to: to.pos, scale: 1, ...(r.yol === 'mermi' ? { travel: true } : {}), ...look(r) });
+    kit.push(s, { from: from.pos, to: to.pos, scale: r.olcek ?? 1, ...(r.yol === 'mermi' ? { travel: true } : {}), ...look(r) });
     kit.wait(PUSH_WAIT);
     return true;
   };
-  const chain = (from: Combatant, to: Combatant, ton: string = data.cekim.zincir) => {
-    const s = kit.sp(data.cekim.sprite);
-    if (from.pos && to.pos) kit.pushOnce(`m:bag:${from.id}:${to.id}`, s, { from: from.pos, to: to.pos, link: true, scale: 1, ton });
+  /** Zincir (EFEKT-KESIM-2: tek uzun zincir şeridi); `iz` verilirse yalnız kesik çizgi (zincirsiz çekme). */
+  const chain = (from: Combatant, to: Combatant, r: Look = {}, iz?: string) => {
+    if (from.pos && to.pos) kit.pushOnce(`m:bag:${from.id}:${to.id}`, kit.sp(iz ? data.cekim.sprite : data.cekim.zincir), { from: from.pos, to: to.pos, scale: 1, ...(iz ? { link: true, ton: iz } : look(r)) });
   };
-  /** Çekme: çekene bağ çizgisi ve hedeften çekene akan iz (itme tozunun yerine; hedef başına bir kez). */
+  /** Çekme: çekene bağ çizgisi (zincirli saldırıda zaten çizilmiş zincir) ve hedeften çekene akan iz (itme tozunun yerine; hedef başına bir kez). */
   const pull = (from: Combatant, to: Combatant) => {
     if (!from.pos || !to.pos) return;
-    chain(from, to, data.cekim.iz);
+    chain(from, to, {}, data.cekim.iz);
     kit.pushOnce(`m:cekim:${to.id}`, kit.sp(data.cekim.sprite), { targetId: to.id, scale: data.cekim.olcek, rotate: kit.angle(from.pos, to.pos) });
   };
   const rowOn = (r: MonsterRow, a: Combatant, t: Combatant | undefined): boolean => {
@@ -154,12 +154,18 @@ export function monsterFx(events: BattleEvent[], before: BattleState, kit: Kit):
       case 'kendi': on(r, a.id); return true;
       case 'hedef': if (t) on(r, t.id); return !!t;
       case 'mermi': case 'isin': return !!t && fly(r, a, t);
-      case 'bag': if (t) chain(a, t, r.ton); return !!t;
+      case 'bag': if (t) chain(a, t, r); return !!t;
       case 'cekim': if (t) pull(a, t); return !!t;
       default: return false;
     }
   };
-  const areaAt = (r: Look, at: Offset, hexes: Offset[], key: string) => kit.pushOnce(`m:alan:${key}`, kit.sp(r.sprite), { at, scale: r.olcek ?? 2 * kit.radius(hexes.length) + 1.2, ...kit.limit(at, hexes), ...look(r) });
+  const areaAt = (r: Look & { don?: boolean }, at: Offset, hexes: Offset[], key: string, ids: string[] = []) => {
+    const s = kit.sp(r.sprite);
+    const near = r.don ? ids.flatMap((id) => who(id)?.pos ?? []).find((h) => h.col !== at.col || h.row !== at.row) : undefined;
+    // Halka sprite'ı alan patlamasından küçük çizilir (FxLayer 0,55 / 0,75): alanın kenarına otursun.
+    const k = s?.kind === 'aura' ? 0.75 / 0.55 : 1;
+    kit.pushOnce(`m:alan:${key}`, s, { at, scale: r.olcek ?? k * (2 * kit.radius(hexes.length) + 1.2), ...(near ? { rotate: kit.angle(at, near) } : {}), ...kit.limit(at, hexes), ...look(r) });
+  };
   const far = (a: Combatant, t: Combatant): boolean => !adjacentFt(gap(before, a, t), before);
 
   /** Hasarı tepkiyle azaltan canavar (Stone's Endurance): olay hasar etkilerinin içinde. */
@@ -203,8 +209,8 @@ export function monsterFx(events: BattleEvent[], before: BattleState, kit: Kit):
         if (r) {
           const s = kit.sp(r.sprite);
           if (r.yol === 'koni' && s) { kit.pushOnce(`m:alan:${key}`, s, { from: a.pos, to: e.aim ?? kit.centroid(e.hexes), cone: true, scale: kit.coneLen(a.pos, e.hexes), ...look(r) }); return true; }
-          if (r.yol === 'bag') { const f = kit.farthest(a.pos, e.hexes); kit.pushOnce(`m:bag:${key}`, kit.sp(data.cekim.sprite), { from: a.pos, to: f, link: true, scale: 1, ton: r.ton ?? data.cekim.zincir }); return false; }
-          if (r.yol === 'alan') { areaAt(r, e.shape === 'emanation' ? a.pos : e.aim ?? kit.centroid(e.hexes), e.hexes, key); return true; }
+          if (r.yol === 'bag') { const f = kit.farthest(a.pos, e.hexes); kit.pushOnce(`m:bag:${key}`, kit.sp(data.cekim.zincir), { from: a.pos, to: f, scale: 1, ...look(r) }); return false; }
+          if (r.yol === 'alan') { areaAt(r, e.shape === 'emanation' ? a.pos : e.aim ?? kit.centroid(e.hexes), e.hexes, key, e.targetIds); return true; }
           for (const id of e.targetIds) rowOn(r, a, who(id));
           return true;
         }
@@ -306,11 +312,11 @@ export function monsterFx(events: BattleEvent[], before: BattleState, kit: Kit):
       case 'phase_changed': {
         const c = who(e.targetId);
         if (!isMonster(c)) return false;
-        // Faz geçişi: patlamanın tonu fazın getirdiği hasar türünden.
+        // Faz geçişi: patlamanın rengi fazın getirdiği hasar türünden, yoksa yaratığın nefesinden (kızıl sprite'ın tonu döner; satırı olmayan türde kendi rengi).
         const fx = e.effect as (ActiveEffect & { hitType?: string }) | undefined;
-        const type = fx?.hitType ?? fx?.auras?.map((a) => (a.effect.kind === 'damage' ? a.effect.type : undefined)).find(Boolean);
-        const ton = type ? kit.impact(type).ton : undefined;
-        kit.pushOnce(`m:faz:${c.id}`, kit.sp(data.faz.sprite), { targetId: c.id, scale: data.faz.olcek, ...(ton ? { ton } : {}) });
+        const type = fx?.hitType ?? fx?.auras?.map((a) => (a.effect.kind === 'damage' ? a.effect.type : undefined)).find(Boolean) ?? c.attacks?.find((a) => a.area && a.damageType)?.damageType;
+        const hue = type ? (data.faz.hue as Record<string, number>)[type] : undefined;
+        kit.pushOnce(`m:faz:${c.id}`, kit.sp(data.faz.sprite), { targetId: c.id, scale: data.faz.olcek, ...(hue ? { hue } : {}) });
         return false;
       }
       case 'mind_jump': {

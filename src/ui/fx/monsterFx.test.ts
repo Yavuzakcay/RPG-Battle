@@ -13,11 +13,12 @@ import { seededRng } from '../../rules/dice';
 import type { CharacterSheet } from '../../rules/stats';
 import { partyAt } from '../../sim/balance';
 import { dispatch, GM_CONTEXT } from '../session';
-import { abilityRun, attackRun, drawn, legendRun, monsterField, verifyMonsterFx } from './canavarDogrula';
+import { abilityRun, attackRun, drawn, legendRun, monsterField, phaseRun, verifyMonsterFx } from './canavarDogrula';
 import { FX, fxShots, groundFx } from './fxPlan';
 import { auraNature, isMonster, M, zoneNature } from './monsterFx';
 
-const RED = ['aura-kirmizi', 'aura-mor'];
+/** Düşmana zarar veren auranın halkaları (canavarda `aura-dehset`; hasar türünün kendi rengi varsa o). */
+const RED = ['aura-kirmizi', 'aura-mor', 'aura-dehset'];
 const got = (id: string, run: ReturnType<typeof attackRun>, opts = {}) => { const s = monsterField(id, opts); return drawn(s, run(s, 11) ?? []); };
 const far = { pos: { A: { col: 20, row: 10 }, B: { col: 21, row: 10 }, C: { col: 22, row: 10 } } };
 
@@ -54,13 +55,13 @@ describe('EFEKT-BAGLA-1: aura rengi etkisinden', () => {
     expect(zoneNature({ spec: { save: 'wis', conditions: ['Frightened'], targets: 'enemies' } as never })).toBe('zararli');
     expect(zoneNature({ spec: { targets: 'allies', save: 'wis' } as never })).toBe('yararli');
   });
-  it.each(['cursed-oathbreaker', 'pit-fiend', 'gammatiny'])('%s: düşmana zarar veren aura kırmızı', (id) => {
+  it.each(['cursed-oathbreaker', 'pit-fiend', 'gammatiny'])('%s: düşmana zarar veren aura dehşet halkası', (id) => {
     const real = id === 'gammatiny' ? 'gammyr' : id;
     const a = groundFx(monsterField(real)).auras.filter((x) => x.radius > 0 && !x.zemin);
     expect(a.length).toBeGreaterThan(0);
-    for (const x of a) expect(RED, `${id} ${x.key}`).toContain(x.sprite.id);
+    for (const x of a) expect(x.sprite.id, `${id} ${x.key}`).toBe('aura-dehset');
   });
-  it('Pit Fiend tabanlı kâğıt boss (Mahşer iblisi) aynı kuraldan kırmızı; oyuncu Paladin aurası altın', () => {
+  it('Pit Fiend tabanlı kâğıt boss (Mahşer iblisi) aynı kuraldan dehşet halkası; oyuncu Paladin aurası altın', () => {
     const party = partyAt(20, 'standart');
     const sheet = { ...party.find((s) => s.classId === 'fighter')!, name: 'Tabanlı', bossProfili: { canavarTabani: { kimlik: 'pit-fiend' } } } as CharacterSheet;
     const s = dispatch(createMapBattle(planParticipants({ party: party.map((x, i) => ({ id: `k${i + 1}`, sheet: x })), enemies: [], sheetEnemies: [{ id: 'b', sheet }], mapId: 'col', variantId: 'gunduz' }),
@@ -69,7 +70,7 @@ describe('EFEKT-BAGLA-1: aura rengi etkisinden', () => {
     expect([boss.tabanId, boss.monsterId, isMonster(boss)]).toEqual(['pit-fiend', undefined, true]);
     const own = groundFx(s).auras.filter((x) => x.ownerId === boss.id && x.radius > 0);
     expect(own.length).toBeGreaterThan(0);
-    for (const x of own) expect(RED).toContain(x.sprite.id);
+    for (const x of own) expect(x.sprite.id).toBe('aura-dehset');
     for (const x of groundFx(s).auras.filter((y) => s.combatants[y.ownerId]?.side === 'party' && y.radius > 0)) expect(RED).not.toContain(x.sprite.id);
   });
 });
@@ -88,10 +89,33 @@ describe('EFEKT-BAGLA-1: örnekler', () => {
     expect(alpha('tutsak-dragon', attackRun('Crushing Presence'))).toEqual([max]);
     expect(alpha('adult-blue-dragon', legendRun('Wing Attack')).concat(alpha('vrock', attackRun('Spores')))).not.toContain(max);
   });
-  it('yutma ok atmaz, ağız yerine girdap', () => {
+  it('yutma ok atmaz, kapanan ağız', () => {
     const x = got('titan-of-nightmare', attackRun('Abyssal Swallow'));
-    expect(x).toContain('zemin-girdap');
+    expect(x).toContain('yutma-agiz');
     expect(x).not.toContain('mermi-ok');
+  });
+  it('EFEKT-KESIM-2: zincir, kaya, süpürme yayı, şarkı ve hasar türü renkli aura', () => {
+    const s = monsterField('cursed-jailer', { pos: { A: { col: 17, row: 10 }, B: { col: 20, row: 12 } } });
+    const bag = fxShots(attackRun('Chain')(s, 11) ?? [], s).filter((x) => x.from && !x.travel);
+    expect(bag.map((x) => [x.sprite.id, x.link ?? false])).toEqual([['isin-zincir', false]]);
+    expect([FX['isin-zincir']!.chained, FX['isin-zincir']!.blend, FX['mermi-kaya']!.blend, FX['yutma-agiz']!.blend, FX['ferman-tomar']!.blend, FX['goz-tavus']!.blend]).toEqual([true, 'normal', 'normal', 'normal', 'normal', 'normal']);
+    expect(got('walking-grove', attackRun('Boulder Throw'), far)).toContain('mermi-kaya');
+    const c = monsterField('cimbombom');
+    const yay = fxShots(legendRun('Tail Sweep')(c, 11) ?? [], c).filter((x) => x.sprite.id === 'supurme-yay');
+    expect(yay).toHaveLength(1);
+    expect(yay[0]!.rotate).toBeDefined();
+    // Faz patlamasının rengi: fazın hasar türü, yoksa yaratığın nefesi (Wolfgang soğuk); ateş kendi kızılında.
+    const faz = (id: string) => { const f = monsterField(id); return fxShots(phaseRun(f, 3), f).find((x) => x.sprite.id === 'faz-patlama')?.hue; };
+    expect([faz('wolfgang'), faz('cerbones'), faz('cimbombom')]).toEqual([ham.faz.hue.cold, ham.faz.hue.necrotic, undefined]);
+    const halo = (id: string) => [...new Set(groundFx(monsterField(id)).auras.filter((x) => x.ownerId === 'D' && x.radius > 0).map((x) => x.sprite.id))];
+    expect(halo('koro-yi-nisyan')).toEqual(['aura-nota']);
+    expect(halo('balor')).toEqual(['aura-kirmizi']);
+    expect(got('harpy', attackRun('Luring Song'))).toContain('aura-nota');
+  });
+  it('EFEKT-KESIM-2: oyunda henüz kaydı olmayan efektler tabloda hazır', () => {
+    const rows = Object.values(ham.hazir).filter((r): r is Exclude<typeof r, string> => typeof r !== 'string');
+    expect(rows.map((r) => r.sprite).sort()).toEqual(['aura-nota', 'aura-uyku', 'goz-tavus']);
+    for (const r of rows) expect(FX[r.sprite], r.sprite).toBeDefined();
   });
   it('ejderha nefesi tablosu ve oyuncu saldırısı aynı', () => {
     expect(got('adult-red-dragon', attackRun('Fire Breath')).some((x) => x.startsWith('red-dragon') || x.includes('dragon'))).toBe(true);

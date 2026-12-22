@@ -212,7 +212,7 @@ export function FxShots({ state, events, enabled, reduceMotion, geo, lead, onAct
         if (s.from && s.to && s.travel) {
           // Kuyruk E2: mermi büyücüden hedefe uçar (CSS translate; hareketi azaltta hedefte tek kare).
           const a = geo.hexCenter(s.from); const b = geo.hexCenter(s.to);
-          const w = geo.hexW * 0.9; const deg = (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI;
+          const w = geo.hexW * 0.9 * s.scale; const deg = (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI;
           const moving = s.animated;
           const at = moving ? a : b;
           const fly: CSSProperties | undefined = moving
@@ -233,6 +233,18 @@ export function FxShots({ state, events, enabled, reduceMotion, geo, lead, onAct
             return (
               <g key={s.id} className="fx-beam" transform={`rotate(${deg} ${a.x} ${a.y})`}>
                 <BreathBeam id={`fx-breath-${String(s.id).replace('.', '')}`} s={s.sprite} a={a} len={len + geo.hexW * 0.4} ph={geo.hexW * 1.25 * s.scale} animated={s.animated} delay={s.delay} />
+              </g>
+            );
+          }
+          if (s.sprite.chained) {
+            // EFEKT-KESIM-2: zincir: parçalar tek şeridin ardışık kareleri, uçları iki altıgenin ortasında (parça eni boya tam bölünür).
+            const k = Math.max(1, Math.round(len / (geo.hexW * 1.35))); const cw = len / k; const ch = (geo.hexW * 1.35 * s.sprite.h) / s.sprite.w;
+            const deg = (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI; const step = s.sprite.ms / s.sprite.frames;
+            return (
+              <g key={s.id} className="fx-beam" transform={`rotate(${deg} ${a.x} ${a.y})`} style={s.delay > 0 ? { animation: `fx-appear 1ms step-end ${s.delay}ms both` } : undefined}>
+                {Array.from({ length: k }, (_, i) => (
+                  <Strip key={i} s={{ ...s.sprite, still: i % s.sprite.frames }} x={a.x + i * cw} y={a.y - ch / 2} w={cw} h={ch} animated={s.animated} delay={-(i % s.sprite.frames) * step} loop tint={s.ton} hue={s.hue} />
+                ))}
               </g>
             );
           }

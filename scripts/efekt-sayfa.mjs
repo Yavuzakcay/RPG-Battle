@@ -4,7 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
-import { animate } from './efekt-canlandir.mjs';
+import { animate, pulse } from './efekt-canlandir.mjs';
 
 const BLACK = 12;
 /** Parlaklıktan alfa (0..1): (max(R,G,B) − siyah) / (255 − siyah); `siyah` varsayılan 12 (Kuyruk E2: sayfa başına `siyah`, gri yamalı zemin). */
@@ -179,6 +179,76 @@ function wedge(c, [pay, gecis]) {
 }
 
 /**
+ * EFEKT-KESIM-2: opak nesne maskesi (siyah zeminli karede kaya, diş, parşömen, metal; parlaklık alfası koyu yüzünü saydamlaştırır). `rgb(i)`:
+ * hücrenin i. pikseli [r,g,b]. Seçim: parlaklık > `esik` ve doygunluk ≤ `doy` (renkli parıltı ve toz dışarıda); `kapa`/`ac` px kapama/açma,
+ * `enAz` px'ten küçük parça atılır, `kabuk` dışbükey zarf (ağız, kaya) ya da `doldur` çevrili delikler; `genislet`, `yumusat` px kenar, `guc` 0–1.
+ */
+export function objectMask(rgb, w, h, p) {
+  let m = new Uint8Array(w * h);
+  for (let i = 0; i < w * h; i++) {
+    const [r, g, b] = rgb(i); const mx = Math.max(r, g, b);
+    if (mx > p.esik && (p.doy === undefined || (mx - Math.min(r, g, b)) / mx <= p.doy)) m[i] = 1;
+  }
+  // v = 1 genişletir, v = 0 aşındırır (kare pencere, iki geçiş; hücre dışı boş).
+  const morph = (src, r, v) => [[1, 0], [0, 1]].reduce((a, [dx, dy]) => {
+    const o = new Uint8Array(w * h);
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      let hit = 1 - v;
+      for (let k = -r; k <= r; k++) { const X = x + dx * k; const Y = y + dy * k; if ((X < 0 || Y < 0 || X >= w || Y >= h ? 0 : a[Y * w + X]) === v) { hit = v; break; } }
+      o[y * w + x] = hit;
+    }
+    return o;
+  }, src);
+  if (p.kapa) m = morph(morph(m, p.kapa, 1), p.kapa, 0);
+  if (p.ac) m = morph(morph(m, p.ac, 0), p.ac, 1);
+  const flood = (seeds, open) => {
+    const seen = new Uint8Array(w * h); const all = []; const st = seeds.filter(open);
+    while (st.length) {
+      const j = st.pop(); if (seen[j] || !open(j)) continue;
+      seen[j] = 1; all.push(j); const x = j % w;
+      if (j >= w) st.push(j - w); if (j < w * (h - 1)) st.push(j + w); if (x) st.push(j - 1); if (x < w - 1) st.push(j + 1);
+    }
+    return { seen, all };
+  };
+  if (p.enAz) {
+    const left = Uint8Array.from(m);
+    for (let i = 0; i < w * h; i++) if (left[i]) { const { all } = flood([i], (j) => left[j] === 1); for (const j of all) { left[j] = 0; if (all.length < p.enAz) m[j] = 0; } }
+  }
+  if (p.kabuk) {
+    const pts = [];
+    for (let y = 0; y < h; y++) { let a = -1; let b = -1; for (let x = 0; x < w; x++) if (m[y * w + x]) { if (a < 0) a = x; b = x; } if (a >= 0) pts.push([a, y], [b, y]); }
+    pts.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    const side = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+    const half = (q) => { const o = []; for (const t of q) { while (o.length > 1 && side(o[o.length - 2], o[o.length - 1], t) <= 0) o.pop(); o.push(t); } o.pop(); return o; };
+    const hull = [...half(pts), ...half([...pts].reverse())];
+    if (hull.length > 2) for (let i = 0; i < w * h; i++) m[i] = hull.every((a, k) => side(a, hull[(k + 1) % hull.length], [i % w, Math.floor(i / w)]) >= 0) ? 1 : 0;
+  } else if (p.doldur) {
+    const rim = []; for (let x = 0; x < w; x++) rim.push(x, (h - 1) * w + x); for (let y = 0; y < h; y++) rim.push(y * w, y * w + w - 1);
+    const { seen } = flood(rim, (j) => !m[j]); for (let i = 0; i < w * h; i++) m[i] = seen[i] ? 0 : 1;
+  }
+  if (p.genislet) m = morph(m, p.genislet, 1);
+  let f = Float32Array.from(m, (v) => v * (p.guc ?? 1)); const R = p.yumusat ?? 1;
+  for (const [dx, dy] of [[1, 0], [0, 1], [1, 0], [0, 1]]) {
+    const o = new Float32Array(w * h);
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { let a = 0; for (let k = -R; k <= R; k++) a += f[Math.min(h - 1, Math.max(0, y + dy * k)) * w + Math.min(w - 1, Math.max(0, x + dx * k))]; o[y * w + x] = a / (2 * R + 1); }
+    f = o;
+  }
+  return f;
+}
+/** Maskenin içi opak ve ham renkte; dışındaki parıltı parlaklık alfasında kalır (siyah üstünde görünüm aynı). */
+function solid(img, x0, y0, c, p) {
+  const at = (i) => { const s = ((y0 + Math.floor(i / c.w)) * img.w + x0 + (i % c.w)) * 3; return [img.data[s], img.data[s + 1], img.data[s + 2]]; };
+  const m = objectMask(at, c.w, c.h, p);
+  for (let i = 0; i < c.w * c.h; i++) {
+    if (!m[i]) continue;
+    const a0 = c.buf[i * 4 + 3] / 255; const a = m[i] + (1 - m[i]) * a0; const raw = at(i);
+    for (let q = 0; q < 3; q++) c.buf[i * 4 + q] = Math.round((m[i] * raw[q] + (1 - m[i]) * a0 * c.buf[i * 4 + q]) / a);
+    c.buf[i * 4 + 3] = Math.round(a * 255);
+  }
+  return c;
+}
+
+/**
  * EFEKT-KESIM-1b: `renk` { hedef: [r,g,b], guc }: soluk (doygunluğu düşük) pikselleri hedef renge çeker; parlaklık ve alfa aynı kalır,
  * zaten renkli pikseller değişmez (siyah ejderha asidinin gri-beyaz gövdesi).
  */
@@ -290,6 +360,9 @@ export async function sliceSheet(file, spec, emptyThr = 0.04) {
       const cell = cellRgba(img, x0, y0, x1, y1, black, !!spec.opak?.includes(ad) && !spec.catlak?.[ad], spec.kazanc?.[ad]?.[String(ci)] ?? spec.kazanc?.[ad]?.['*'] ?? 1, spec.yumusatKenar?.[ad] ?? spec.yumusat?.[ad] ?? spec.yumusatKenar?.['*'] ?? spec.yumusat?.['*'] ?? 0, spec.catlak?.[ad] ?? null, !!spec.renkKoru?.includes(ad));
       if (spec.gama?.[ad]) gamma(cell, spec.gama[ad]);
       if (spec.renk?.[ad]) recolor(cell, spec.renk[ad]);
+      // EFEKT-KESIM-2: `nesne[ad]` { '*': ortak ayar, '<1 tabanlı hücre>': fark ya da null (o karede nesne yok) }.
+      const N = spec.nesne?.[ad];
+      if (N && N[String(ci)] !== null) solid(img, x0, y0, cell, { ...N['*'], ...N[String(ci)] });
       return spec.kama ? wedge(cell, spec.kama) : cell;
     }));
     // Sondaki boş kareler (ızgarada var, içerik yok) atılır.
@@ -305,7 +378,8 @@ export async function sliceSheet(file, spec, emptyThr = 0.04) {
     const used = sira ? sira.map((i) => cells[i - 1]) : cells.slice(skip, count);
     if (sira) count = cells.length;
     let fw; let fh; let frames;
-    if (spec.kare === 'serit') {
+    // EFEKT-KESIM-2: `kareler[ad]`: sayfada farklı düzenli satır (zincir şeridi).
+    if ((spec.kareler?.[ad] ?? spec.kare) === 'serit') {
       // En-boy korunur; bütün karelerin içerik bandına (dikey) kırpılır, aynı pencere (titreme yok).
       let top = Infinity; let bot = -1;
       for (const c of used) for (let y = 0; y < c.h; y++) for (let x = 0; x < c.w; x++) if (c.buf[(y * c.w + x) * 4 + 3] > 8) { top = Math.min(top, y); bot = Math.max(bot, y); }
@@ -338,6 +412,8 @@ export async function sliceSheet(file, spec, emptyThr = 0.04) {
         return sharp(canvas, { raw: { width: S, height: S, channels: 4 } }).resize(fw, fh, { kernel: 'lanczos3' }).raw().toBuffer();
       }));
     }
+    // EFEKT-KESIM-2: `nabiz[ad]` { olcek, sonuk }: neredeyse aynı karelere hafif büyüme-küçülme ve parlaklık nabzı (döngüde dikişsiz).
+    if (spec.nabiz?.[ad]) frames = pulse(frames, fw, fh, spec.nabiz[ad]);
     result[spec.adlar[n]] = { frames, fw, fh, dropped: cells.length - count, grid: cells.length };
   }
   return { result, report };
@@ -407,6 +483,8 @@ export function effectRecord(sheet, spec, ad, r) {
     ...(spec.ton?.[ad] !== undefined ? { ton: spec.ton[ad] } : {}),
     // EFEKT-KESIM-1: ışın parçaları dönüşümlü aynalanır (parçanın iki ucu uyuşmayan şerit dikişsiz döşenir).
     ...(spec.ayna?.includes(ad) ? { ayna: true } : {}),
+    // EFEKT-KESIM-2: kareler tek uzun şeridin ardışık parçaları; ışın boyunca i. parça i. kareyi gösterir.
+    ...(spec.ardisik?.includes(ad) ? { ardisik: true } : {}),
     ...(spec.klasor ? { yol: `${spec.klasor}/${name}` } : {}),
   };
 }
@@ -427,10 +505,11 @@ export function e2Text(efektler, simgeler) {
 /**
  * Kuyruk E2: `klasor` alanlı sayfa (E2 sayfaları) `public/<klasor>/`'e yazılır ve kaydı `data/efekt-e2.json`'a gider
  * (`efektler` + ikon sayfalarında `simgeler[onek]`; yalnızca tembel efekt parçası okur, ana paket büyümez). `kontrol`: verilirse
- * her sayfanın kontrol görseli `<kontrol>/<sayfa>.png`.
+ * her sayfanın kontrol görseli `<kontrol>/<sayfa>.png`. `yalniz` (EFEKT-KESIM-2): yalnız bu `klasor` sayfaları kesilir; öteki kayıtlar ve
+ * sprite-esleme olduğu gibi kalır.
  */
 export async function importEffects({ src = 'assets-ham/efekt', out = 'public/sprites', table = 'data/efekt-kesim.json', esleme = 'data/sprite-esleme.json',
-  e2File = 'data/efekt-e2.json', publicDir = 'public', kontrol = null, processSprite } = {}) {
+  e2File = 'data/efekt-e2.json', publicDir = 'public', kontrol = null, yalniz = null, processSprite } = {}) {
   const T = JSON.parse(fs.readFileSync(table, 'utf8'));
   if (!fs.existsSync(src)) { console.log(`${src} yok; işlenecek efekt sayfası yok.`); return null; }
   const files = fs.readdirSync(src).filter((f) => /\.(png|jpe?g|webp)$/i.test(f));
@@ -439,7 +518,9 @@ export async function importEffects({ src = 'assets-ham/efekt', out = 'public/sp
   if (kontrol) fs.mkdirSync(kontrol, { recursive: true });
   const records = {}; const icons = {}; const missing = []; const notes = [];
   const e2 = { efektler: {}, simgeler: {} };
+  for (const s of yalniz ?? []) if (!T.sayfalar[s]?.klasor) throw new Error(`--yalniz ${s}: kesim tablosunda klasor alanlı sayfa değil`);
   for (const [sheet, spec] of Object.entries(T.sayfalar)) {
+    if (yalniz && !yalniz.includes(sheet)) { byName.delete(sheet); continue; }
     const f = byName.get(sheet);
     if (!f) { missing.push(sheet); continue; }
     byName.delete(sheet);
@@ -474,6 +555,13 @@ export async function importEffects({ src = 'assets-ham/efekt', out = 'public/sp
       else records[name] = rec;
       console.log(`  ${name}.webp ${r.frames.length} kare ${r.fw}×${r.fh}${r.dropped ? ` (sondaki ${r.dropped} kare atıldı: boş ya da kare sınırı)` : ''}${kept ? ' (koru: var olan dosya yazılmadı)' : ''}`);
     }
+  }
+  if (yalniz) {
+    const old = JSON.parse(fs.readFileSync(e2File, 'utf8'));
+    e2.efektler = { ...Object.fromEntries(Object.entries(old.efektler).filter(([, r]) => !yalniz.includes(r.kaynak))), ...e2.efektler };
+    e2.simgeler = { ...old.simgeler, ...e2.simgeler };
+    fs.writeFileSync(e2File, e2Text(e2.efektler, e2.simgeler));
+    return { records, icons, missing, unmatched: [], notes, e2 };
   }
   // Elle biçimlenmiş dosya korunur: üretilen bölümler en sonda (varsa önce kesilir), kayıtlar tek satır.
   const text = fs.readFileSync(esleme, 'utf8');
