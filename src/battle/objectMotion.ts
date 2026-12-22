@@ -23,6 +23,7 @@ import { formatDice, parseDice, rollDice, rollTag, type Rng } from '../rules/dic
 import { distance, neighbors, offsetToAxial, type Offset } from '../rules/hex';
 import type { BattleEvent, BattleState, Combatant, MapObject } from './types';
 import { ftToHex, hexToFt, adjacentFt, type HexScaleSrc } from '../rules/hexScale';
+import { nesneUzak166 } from './mesafe166';
 
 export const OBJECT_MOTION = data;
 type Weight = keyof typeof data.agirlik;
@@ -146,7 +147,7 @@ export function throwObject(state: BattleState, from: Offset, objectId: string, 
 export function throwProblem(state: BattleState, actor: Combatant, obj: MapObject | undefined): string | null {
   if (!objectMotionOn(state)) return 'Nesne hareketi kapalı (Game Master anahtarı "Nesne hareketi").';
   if (!obj || obj.carriedBy || !state.map?.objects?.some((o) => o.id === obj.id)) return 'Nesne yok.';
-  if (!actor.pos || !adjacentFt(distance(actor.pos, obj.at), state)) return 'Nesneye bitişik olmalısın.';
+  if (!actor.pos || !adjacentFt(nesneUzak166(state, actor, obj), state)) return 'Nesneye bitişik olmalısın.';
   const w = weightOf(obj, state);
   if (!w) return 'Bu nesne fırlatılamaz.';
   if (!(data.oyuncuFirlatma as Record<string, unknown>)[w]) return 'Bu nesne fırlatılamayacak kadar ağır.';

@@ -36,6 +36,7 @@ import { registerCommandEnd } from './turnHooks';
 import './gemTam';
 import type { ActiveEffect, BattleEvent, BattleState, Combatant, Command } from './types';
 import type { Rng } from '../rules/dice';
+import { menzil166 } from './mesafe166';
 
 export { gemSpec };
 
@@ -221,7 +222,7 @@ function dengeEvents(before: BattleState, cur: BattleState, events: BattleEvent[
     const marked = hasFx(a, gemFx131('dalis', a.id));
     if (fell && !marked) out.push(marker(cur, a, 'dalis', 'Dalış', '🦅'));
     const hit = marked ? events.find((e): e is Extract<BattleEvent, { type: 'attack_resolved' }> => e.type === 'attack_resolved' && e.actorId === a.id && e.hit
-      && !e.opportunity && !!cur.combatants[e.targetId] && gap3D(cur, a, cur.combatants[e.targetId] as Combatant) <= 2) : undefined;
+      && !e.opportunity && !!cur.combatants[e.targetId] && gap3D(cur, a, cur.combatants[e.targetId] as Combatant) <= menzil166(cur, 10)) : undefined;
     const t = hit ? cur.combatants[hit.targetId] : undefined;
     if (hit && t) {
       out.push({ type: 'effect_ended', targetId: a.id, effectId: gemFx131('dalis', a.id), name: 'Dalış', reason: 'expired' });

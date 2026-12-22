@@ -19,6 +19,7 @@ import { senseSees } from './sight';
 import type { ActiveEffect, BattleEvent, BattleState, Combatant } from './types';
 import { ruleVersion } from './ruleVersion';
 import { isIncapacitated } from '../rules/conditions';
+import { uzak166 } from './mesafe166';
 
 /** Protection from Evil and Good'un koruduğu türler (büyü verisinden; ward `disadvantageFromTypes`). */
 /** Kuyruk K64a: Protection from Evil and Good'un koruduğu türler (ele geçirme engeli `possession.ts`). */
@@ -47,7 +48,7 @@ export function conditionAura(state: BattleState, targetId: string, condition: s
   const trait = condition === 'Frightened' ? 'aura-of-courage' : 'aura-of-devotion';
   return Object.values(state.combatants).some((p) => p.hp > 0 && p.side === t.side && p.traits?.includes(trait) && !isIncapacitated(p.conditions)
     // Kuyruk 19: Aura Expansion (Paladin 18): 30 ft.
-    && (p.id === t.id || (!!p.pos && !!t.pos && withinFt(distance(p.pos, t.pos), featureLevel(p, 'paladin:aura-of-protection') >= 18 ? 30 : 10, state))));
+    && (p.id === t.id || (!!p.pos && !!t.pos && withinFt(uzak166(state, p, t), featureLevel(p, 'paladin:aura-of-protection') >= 18 ? 30 : 10, state))));
 }
 
 /**
@@ -88,7 +89,7 @@ export function compelEvents(state: BattleState, id: string, e: ActiveEffect, mo
   const me = current.combatants[id] as Combatant;
   const budget = speedHexes(me, state) - me.movementUsed;
   if (budget <= 0) return events;
-  if (mode === 'approach' && adjacentFt(distance(me.pos as Offset, src.pos), current)) return events;
+  if (mode === 'approach' && adjacentFt(uzak166(current, me, src), current)) return events;
   const size = { cols: current.map?.tiles[0]?.length ?? 0, rows: current.map?.tiles.length ?? 0 };
   const costs = costsFrom(me.pos as Offset, size, moveCostFn(current, me), budget);
   const here = distance(me.pos as Offset, src.pos);

@@ -63,6 +63,7 @@ import { te99On } from './te99Surum';
 import { karar104On } from './karar104Surum';
 import { ftToHex, hexesWithin, hexToFt } from '../rules/hexScale';
 import { around165, hexGap165 } from './mesafe165';
+import { uzak166 } from './mesafe166';
 
 type CastCommand = Extract<Command, { type: 'cast_spell' }>;
 
@@ -644,7 +645,7 @@ function castHexes(state: BattleState, actor: Combatant, spell: Spell, aim: Offs
   }
   if (cg) {
     if (!aim) return fail(`${spell.name}: hedef altıgen seç.`);
-    if (hexToFt(distance(actor.pos, aim), state) > spell.rangeFt) return fail(`${spell.name}: hedef menzil dışında (${spell.rangeFt} ft).`);
+    if (hexToFt(uzak166(state, actor, aim), state) > spell.rangeFt) return fail(`${spell.name}: hedef menzil dışında (${spell.rangeFt} ft).`);
     return castCageHexes(state, aim, cmd?.choice === 'cage' ? 'bars' : 'box', hexesWithin(cg.barsRadiusFt, state));
   }
   // Kuyruk K67b (sürüm 51, Dancing Lights): ayrı ışık noktaları (en çok 4, `targetHexes`) ya da birleşik biçim (tek nokta).

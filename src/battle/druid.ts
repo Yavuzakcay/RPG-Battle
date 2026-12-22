@@ -23,7 +23,7 @@ import { getMonster, type Monster } from '../data';
 import { resolveSave } from '../rules/attack';
 import { isIncapacitated } from '../rules/conditions';
 import { rollDice, rollTag, type Rng } from '../rules/dice';
-import { distance, type Offset } from '../rules/hex';
+import { type Offset } from '../rules/hex';
 import { adjustDamage, halfDamage } from '../rules/damage';
 import { applyHealing } from '../rules/damage';
 import { creatureTypeAt, monsterAt, swimSpeedAt } from './srdD1';
@@ -43,6 +43,7 @@ import { monsterAvatar } from './avatar';
 import { turnKey } from './economy';
 import { resourceLeft, type AttackOption, type BattleEvent, type BattleState, type Combatant, type ShapeStats, type UsableFeature } from './types';
 import { hexToFt } from '../rules/hexScale';
+import { uzak166 } from './mesafe166';
 
 const crValue = (cr: string) => (cr.includes('/') ? Number(cr.split('/')[0]) / Number(cr.split('/')[1]) : Number(cr));
 
@@ -250,7 +251,7 @@ export function landsAidProblem(state: BattleState, actor: Combatant, f: UsableF
   if (f.resource && resourceLeft(actor, f.resource) <= 0) return `${f.name}: Wild Shape kullanımı kalmadı.`;
   if (!state.map) return null;
   if (!to) return 'Bir nokta seçmelisin.';
-  if (actor.pos && hexToFt(distance(actor.pos, to), state) > e.rangeFt) return `${e.rangeFt} ft içinde olmalı.`;
+  if (actor.pos && hexToFt(uzak166(state, actor, to), state) > e.rangeFt) return `${e.rangeFt} ft içinde olmalı.`;
   return null;
 }
 
@@ -260,7 +261,7 @@ export function executeLandsAid(state: BattleState, actor: Combatant, f: UsableF
   const e = f.effect;
   if (e.kind !== 'landsAid') return fail('Land\'s Aid yok.');
   const n = Object.entries(e.dice).filter(([l]) => featureLevel(actor, f.key) >= Number(l)).reduce((m, [, v]) => Math.max(m, v), 0);
-  const inside = (c: Combatant) => !state.map || (!!to && !!c.pos && hexToFt(distance(c.pos, to), state) <= e.radiusFt);
+  const inside = (c: Combatant) => !state.map || (!!to && !!c.pos && hexToFt(uzak166(state, c, to), state) <= e.radiusFt);
   const living = Object.values(state.combatants).filter((c) => c.hp > 0 && !c.civilian && !c.summon?.gone && inside(c));
   const events: BattleEvent[] = [];
   if (f.resource) events.push({ type: 'feature_used', actorId: actor.id, feature: f.resource, remaining: resourceLeft(actor, f.resource) - 1 });

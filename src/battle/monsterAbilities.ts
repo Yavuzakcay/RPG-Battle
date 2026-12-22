@@ -52,6 +52,7 @@ import { gucKimligi, gucOf, k109Abilities, k109SetupEffect, k109SetupZones, k109
 import type { K109AbilityPatch } from './katalog109Types';
 import { gemImzaSetup, gemSpec, gemImzaName, GEM_IMZA_ID } from './gemImzaCore';
 import { gemImzaEvents, gemImzaProblem } from './gemImza';
+import { cevre166, mesafe166On, uzak166 } from './mesafe166';
 
 export interface MonsterAbility extends Omit<LegendaryAction, 'kind'>, Pick<K109AbilityPatch, 'pre'> {
   kind: LegendaryAction['kind'] | 'grant' | 'heal' | 'pull' | 'drop' | 'swallow' | 'summon' | 'ethereal'
@@ -327,7 +328,7 @@ export function abilityEvents(state: BattleState, actor: Combatant, a: MonsterAb
   if (a.pre && a.pre.kind === 'pull') {
     const pre: BattleEvent[] = [];
     let cur = state;
-    for (const f of foesOf(state, actor).filter((x) => hexToFt(distance(hexOf(x), hexOf(actor)), state) <= (a.pre?.rangeFt ?? 30) && !adjacentFt(distance(hexOf(x), hexOf(actor)), state))) {
+    for (const f of foesOf(state, actor).filter((x) => hexToFt(uzak166(state, x, actor), state) <= (a.pre?.rangeFt ?? 30) && !adjacentFt(uzak166(state, x, actor), state))) {
       const t = cur.combatants[f.id] as Combatant;
       const sv = a.pre.save ? saveEffect(t, 'katalog109', a.tr, a.pre.save.ability, a.pre.save.dc, rng) : null;
       const evs = sv ? [sv] : [];
@@ -354,7 +355,7 @@ export function abilityEvents(state: BattleState, actor: Combatant, a: MonsterAb
       return k19Legendary(state, actor, { ...a, kind: 'strike', alt: a.alt ?? a.attack } as LegendaryAction, foes, rng);
     }
     case 'save': {
-      if (a.needsCondition) foes = foes.filter((f) => f.conditions.includes(a.needsCondition as string) && hexToFt(distance(hexOf(f), hexOf(actor)), state) <= (a.rangeFt ?? 5));
+      if (a.needsCondition) foes = foes.filter((f) => f.conditions.includes(a.needsCondition as string) && hexToFt(uzak166(state, f, actor), state) <= (a.rangeFt ?? 5));
       // Kural sürümü 139: başarılı kurtarmadan sonra bu kaynağın bu yeteneğine bağışık olan seçilmez.
       const bagisik = a.basariBagisik && basariBagisikOn(state) ? basariBagisikId(actor.id, a.id) : null;
       if (bagisik) foes = foes.filter((f) => !(f.effects ?? []).some((e) => e.id === bagisik));
@@ -363,7 +364,7 @@ export function abilityEvents(state: BattleState, actor: Combatant, a: MonsterAb
       let cur = state;
       if (a.leapFt || a.trample) {
         // Bulette Leap / Trampling Charge: hedefin yanına sıçrar (5 ft hareket) ya da fırsat saldırısız koşar; varışta save.
-        const t = foes.find((f) => hexToFt(distance(hexOf(f), hexOf(actor)), state) <= (a.leapFt ?? actor.speed) + 5);
+        const t = foes.find((f) => hexToFt(uzak166(state, f, actor), state) <= (a.leapFt ?? actor.speed) + 5);
         if (!t) return [];
         const spot = ring(hexOf(t), 1, { cols: state.map?.tiles[0]?.length ?? 0, rows: state.map?.tiles.length ?? 0 })
           .filter((h) => !occupantAt(state, h, actor.id) && terrainAt(state, h).movement === 'normal').sort((x, y) => distance(x, hexOf(actor)) - distance(y, hexOf(actor)))[0];
@@ -373,7 +374,7 @@ export function abilityEvents(state: BattleState, actor: Combatant, a: MonsterAb
       const me = cur.combatants[actor.id] as Combatant;
       const spec = { ...a, kind: 'save', ...(a.noHalf ? { half: false } : {}) } as LegendaryAction;
       if (a.sleepUnder !== undefined) {
-        const t = foes.find((f) => hexToFt(distance(hexOf(f), hexOf(me)), cur) <= (a.rangeFt ?? 60));
+        const t = foes.find((f) => hexToFt(uzak166(cur, f, me), cur) <= (a.rangeFt ?? 60));
         if (!t) return [];
         if (t.hp <= a.sleepUnder) {
           const ev = saveEffect(t, 'srdK19', `${a.tr}`, a.save as 'wis', a.dc ?? 15, rng);
@@ -420,7 +421,7 @@ export function abilityEvents(state: BattleState, actor: Combatant, a: MonsterAb
           ...(a.breakOnAct ? { breakOnAct: true } : {}), ...(a.light ? { light: a.light } : {}), until: state.round + (a.toggle ? 6000 : 100) } as ActiveEffect }];
       }
       // War Cry: kendisi ya da görülen bir dost: geçici HP ve saldırılarda avantaj (sonraki turunun başına dek).
-      const allies = Object.values(state.combatants).filter((c) => c.side === actor.side && c.hp > 0 && c.pos && hexToFt(distance(hexOf(c), hexOf(actor)), state) <= (a.rangeFt ?? 60))
+      const allies = Object.values(state.combatants).filter((c) => c.side === actor.side && c.hp > 0 && c.pos && hexToFt(uzak166(state, c, actor), state) <= (a.rangeFt ?? 60))
         .sort((x, y) => (targetId ? Number(y.id === targetId) - Number(x.id === targetId) : x.hp / x.maxHp - y.hp / y.maxHp));
       const t = allies[0];
       if (!t) return [];
@@ -435,7 +436,7 @@ export function abilityEvents(state: BattleState, actor: Combatant, a: MonsterAb
         const r = Math.floor(ftToHex(a.jumpFt, state));
         const spot = ring(hexOf(t), 1, { cols: state.map?.tiles[0]?.length ?? 0, rows: state.map?.tiles.length ?? 0 })
           .filter((h) => distance(h, hexOf(actor)) <= r && !occupantAt(state, h, actor.id) && terrainAt(state, h).movement === 'normal')[0];
-        return spot && !adjacentFt(distance(hexOf(t), hexOf(actor)), state) ? [{ type: 'teleported', actorId: actor.id, from: hexOf(actor), to: spot, label: a.tr, cost: 2 }] : [];
+        return spot && !adjacentFt(uzak166(state, t, actor), state) ? [{ type: 'teleported', actorId: actor.id, from: hexOf(actor), to: spot, label: a.tr, cost: 2 }] : [];
       }
       // Görev WS92 (92+; SRD Seahorse/Giant Seahorse Bubble Dash): yalnız bu hareket fırsat saldırısız, turun hareketinden düşmez.
       if (a.swimDash && ws92On(state)) return swimDashEvents(state, actor, a.swimDash, foesOf(state, actor), targetHex, rng);
@@ -452,7 +453,7 @@ export function abilityEvents(state: BattleState, actor: Combatant, a: MonsterAb
     }
     case 'heal': {
       // Consume Life: 5 ft içindeki 0 HP'deki canlı: CON save; başarısızsa ölür, wisp 3d6 HP kazanır.
-      const t = Object.values(state.combatants).find((c) => c.id !== actor.id && c.hp <= 0 && c.life !== 'dead' && c.pos && adjacentFt(distance(hexOf(c), hexOf(actor)), state)
+      const t = Object.values(state.combatants).find((c) => c.id !== actor.id && c.hp <= 0 && c.life !== 'dead' && c.pos && adjacentFt(uzak166(state, c, actor), state)
         && !['undead', 'construct'].includes(c.creatureType ?? ''));
       if (!t) return [];
       const ev = saveEffect(t, 'srdK19', a.tr, a.save as 'con', a.dc ?? 10, rng);
@@ -464,7 +465,7 @@ export function abilityEvents(state: BattleState, actor: Combatant, a: MonsterAb
     case 'pull': {
       // Reel: Restrained/Grappled hedefi düz çizgide kendine çeker.
       const t = Object.values(state.combatants).find((c) => (c.side !== actor.side || (cross && c.id === targetId)) && c.id !== actor.id && c.hp > 0 && c.pos && c.conditions.includes(a.needsCondition ?? 'Restrained')
-        && hexToFt(distance(hexOf(c), hexOf(actor)), state) <= (a.rangeFt ?? 30) && !adjacentFt(distance(hexOf(c), hexOf(actor)), state) && (!targetId || c.id === targetId));
+        && hexToFt(uzak166(state, c, actor), state) <= (a.rangeFt ?? 30) && !adjacentFt(uzak166(state, c, actor), state) && (!targetId || c.id === targetId));
       if (!t) return [];
       return pullToward(state, actor, t, Math.floor(ftToHex(a.pullFt ?? 25, state)), rng);
     }
@@ -529,7 +530,7 @@ export function abilityEvents(state: BattleState, actor: Combatant, a: MonsterAb
 
 /** Saldırı zarlı yetenek (Storm Bolt): menzilli saldırı, isabette hasar ve Large ya da küçükse Prone. */
 function attackLike(state: BattleState, actor: Combatant, a: MonsterAbility, foes: Combatant[], rng: Rng): BattleEvent[] {
-  const t = foes.find((f) => hexToFt(distance(hexOf(f), hexOf(actor)), state) <= (a.rangeFt ?? 120));
+  const t = foes.find((f) => hexToFt(uzak166(state, f, actor), state) <= (a.rangeFt ?? 120));
   if (!t) return [];
   const d = rollDie(20, rollTag(rng, { by: actor.id, kind: 'attack' }));
   const hit = d === 20 || (d !== 1 && d + (a.attackBonus ?? 0) >= t.ac);
@@ -679,7 +680,7 @@ function summonEvents(state: BattleState, actor: Combatant, a: MonsterAbility, b
     const bos = (x: Offset) => !ince || govde165(state, { size: cagriBoyu }, x).every((b) => b.col >= 0 && b.row >= 0 && b.col < size.cols && b.row < size.rows && !alinan.has(`${b.col},${b.row}`) && !occupantAt(state, b));
     for (let row = 0; row < size.rows; row++) for (let col = 0; col < size.cols; col++) {
       const h = { col, row };
-      if (hexToFt(distance(h, hexOf(actor)), state) <= 60 && /ağaç|tree/i.test(terrainAt(state, h).name ?? '')) {
+      if (hexToFt(uzak166(state, h, actor), state) <= 60 && /ağaç|tree/i.test(terrainAt(state, h).name ?? '')) {
         const n = [h, ...ring(h, 1, size)].find((x) => !occupantAt(state, x) && terrainAt(state, x).movement === 'normal' && !spots.some((y) => y.col === x.col && y.row === x.row) && bos(x));
         if (n) { spots.push(n); if (ince) for (const b of govde165(state, { size: cagriBoyu }, n)) alinan.add(`${b.col},${b.row}`); }
       }
@@ -713,7 +714,7 @@ export function monsterTurnEvents(state: BattleState, c: Combatant, when: 'start
       if (t.when !== when || (t.underwater && !isUnderwater(state, c))) continue;
       for (const o of Object.values(state.combatants)) {
         if (o.id === c.id || o.hp <= 0 || !o.pos) continue;
-        const near = t.grappled ? (o.grapple?.by === c.id || c.grapple?.by === o.id) : hexToFt(distance(hexOf(o), hexOf(c)), state) <= (t.radiusFt ?? 5);
+        const near = t.grappled ? (o.grapple?.by === c.id || c.grapple?.by === o.id) : hexToFt(uzak166(state, o, c), state) <= (t.radiusFt ?? 5);
         if (!near) continue;
         if (t.save) {
           const ev = saveEffect(o, 'srdK19', t.name ?? 'aura', t.save, t.dc ?? 10, rng);
@@ -908,7 +909,7 @@ export function inkEvents(state: BattleState, id: string, on: 'turnEnd' | 'damag
   if (!spec) return [];
   const size = { cols: state.map.tiles[0]?.length ?? 0, rows: state.map.tiles.length };
   // PR-B3: 10 ft ve üstü bulut kendi altıgeni + 5 ft içindekiler (5 ft ızgarada bir halka).
-  const hexes = (spec.sizeFt ?? 5) >= 10 ? [o.pos, ...Array.from({ length: adjacentHexes(state) }, (_, i) => ring(o.pos as Offset, i + 1, size)).flat()] : [o.pos];
+  const hexes = (spec.sizeFt ?? 5) >= 10 && mesafe166On(state) ? cevre166(state, o, o.pos, adjacentHexes(state), size) : (spec.sizeFt ?? 5) >= 10 ? [o.pos, ...Array.from({ length: adjacentHexes(state) }, (_, i) => ring(o.pos as Offset, i + 1, size)).flat()] : [o.pos];
   const zone: SpellZone = { id: `ink:${o.id}:${state.round}`, spellId: 'ink-cloud', name: spec.name, casterId: o.id, side: o.side, dc: 0, slotLevel: 0, hexes,
     until: state.round + 10, spec: { obscured: 'heavy', color: '#1d1a2e', icon: '🦑' } } as SpellZone;
   const out: BattleEvent[] = [reactionUsed(o, spec, on === 'damaged' ? 'damaged' : 'turnStart'), { type: 'zone_created', zone }];
@@ -935,14 +936,14 @@ export function reactionTurnEndEvents(state: BattleState, enderId: string, rng: 
     if (c.side === ender.side || !c.pos || !c.reactions?.length) continue;
     const me = cur.combatants[c.id] as Combatant;
     if (!me.pos || !canReact(me)) continue;
-    if (me.reactions?.some((r) => r.kind === 'ink') && adjacentFt(distance(me.pos, ender.pos), cur)) {
+    if (me.reactions?.some((r) => r.kind === 'ink') && adjacentFt(uzak166(cur, me, ender), cur)) {
       const ev = inkEvents(cur, me.id, 'turnEnd', rng);
       out.push(...ev); cur = applyEvents(cur, ev);
       continue;
     }
     const spec = me.reactions?.find((r) => r.kind === 'pursuit' && reactionUsable(me, r));
     if (!spec || (ender.movementUsed ?? 0) <= 0 || !canSee(cur, me, ender)) continue;
-    const d = distance(me.pos, ender.pos);
+    const d = uzak166(state, me, ender);
     if (hexToFt(d, cur) > (spec.rangeFt ?? 120) || withinFt(d, 10, cur)) continue;
     const size = { cols: cur.map!.tiles[0]?.length ?? 0, rows: cur.map!.tiles.length };
     // PR-B3: 10 ft içindeki altıgenler (5 ft ızgarada 1. ve 2. halka).

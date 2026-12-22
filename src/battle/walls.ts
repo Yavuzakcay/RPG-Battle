@@ -22,6 +22,7 @@ import { globalRule } from './ruleControl';
 import type { AttackOption, BattleEvent, BattleState, Combatant, SpellZone } from './types';
 import { spells, type ZoneSpec } from '../data';
 import { ftToHex, hexesWithin, hexToFt } from '../rules/hexScale';
+import { uzak166 } from './mesafe166';
 
 export const PANEL_AC = 15;
 export const PANEL_HP = 90;
@@ -146,7 +147,7 @@ function frigidAirEvent(zone: SpellZone, hex: Offset, fa: NonNullable<ZoneSpec['
 export function executeAttackPanel(state: BattleState, actor: Combatant, id: string, option: AttackOption, rng: Rng): CommandResult {
   const p = panelOf(state, id);
   if (!p || !actor.pos) return fail('Duvar paneli yok.');
-  const d = distance(actor.pos, p.hex);
+  const d = uzak166(state, actor, p.hex);
   if (option.ranged ? hexToFt(d, state) > (option.range?.[1] ?? Infinity) : hexToFt(d, state) > (option.reachFt ?? 5)) return fail('Panel erişim dışında.');
   const r = resolveAttack({ attackBonus: option.attackBonus, targetAc: panelStats(p.zone).ac, mode: 'normal', damage: option.damage, autoCritical: false }, rollTag(rng, { by: actor.id }));
   const dealt = r.hit ? r.damage?.total ?? 0 : 0;

@@ -12,6 +12,7 @@ import { distance, type Offset } from '../rules/hex';
 import { saveDice } from './effectDice';
 import { saveMode } from './durations';
 import { resourceLeft, type BattleEvent, type BattleState, type Combatant, type UsableFeature } from './types';
+import { uzak166 } from './mesafe166';
 
 export const LEASH = 'leash';
 
@@ -41,7 +42,7 @@ export function leashProblem(state: BattleState, actor: Combatant, f: UsableFeat
   if (!targetId) return 'Bir hedef seçmelisin.';
   const t = state.combatants[targetId];
   if (!t || t.side === actor.side || t.hp <= 0 || t.summon?.intangible) return 'Ayakta bir düşman seçmelisin.';
-  if (state.map && actor.pos && t.pos && hexToFt(distance(actor.pos, t.pos), state) > e.rangeFt) return `${e.rangeFt} ft içinde olmalı.`;
+  if (state.map && actor.pos && t.pos && hexToFt(uzak166(state, actor, t), state) > e.rangeFt) return `${e.rangeFt} ft içinde olmalı.`;
   return null;
 }
 

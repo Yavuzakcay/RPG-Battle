@@ -151,6 +151,7 @@ import { heroic112On } from './heroic112Surum';
 import { executeBridgeCatch, executeGateGmOpen, executeGateLift, executeGatePick, gateRoundEvents } from './kaleKapi';
 import { bumerangProblem, bumerangThrowEvents } from './bumerang';
 import type { AttackOption } from './types';
+import { uzak166 } from './mesafe166';
 
 /** Görev BUMERANG PR 1 (147+): nesne/kapı saldırısında atılan bumerang uçuşa geçer (savaş bitişinden önce kaydedilir). */
 function withBumerangThrow(state: BattleState, actor: Combatant, option: AttackOption, r: CommandResult): CommandResult {
@@ -803,7 +804,7 @@ function executeCommand(state: BattleState, cmd: Command, ctx: CommandContext, r
       // Kuyruk 19: Animate Objects: sahibi bonus eylemle emretmediyse nesne yalnızca Kaçın yapar (turu geçer).
       const nx = current.combatants[next.id];
       const ownerOf = nx?.summon?.commandBonus ? current.combatants[nx.summon.by] : undefined;
-      const outOfRange = !!nx?.summon?.commandFt && !!ownerOf?.pos && !!nx.pos && hexToFt(distance(ownerOf.pos, nx.pos), current) > nx.summon.commandFt;
+      const outOfRange = !!nx?.summon?.commandFt && !!ownerOf?.pos && !!nx.pos && hexToFt(uzak166(current, ownerOf, nx), current) > nx.summon.commandFt;
       if (nx && ownerOf && (!ownerOf.economy.summonCommand || outOfRange) && nx.hp > 0 && (globalRule(current, 'spellsK19') || !!nx.summon?.commandFt)) {
         const dodge = [timedCondition(current, nx.id, { condition: DODGE, owner: 'target', end: 'turnStart' }, nx.id, 'Kaçın (emir yok)')];
         events.push(...dodge);

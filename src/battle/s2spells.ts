@@ -12,13 +12,14 @@
 import rules from '../../data/s2-kurallar.json';
 import { hexToFt } from '../rules/hexScale';
 import { spells, type Spell } from '../data';
-import { distance, type Offset } from '../rules/hex';
+import { type Offset } from '../rules/hex';
 import { fail, finish, type CommandResult } from './common';
 import { OBJECTS } from './objectData';
 import { concentrationEvent, spendSlot } from './slots';
 import { mechanicsAt } from './spellVersion';
 import { registerCommandEnd } from './turnHooks';
 import type { BattleEvent, BattleState, Combatant, Command, MapObject } from './types';
+import { nesneUzak166 } from './mesafe166';
 
 type CastCommand = Extract<Command, { type: 'cast_spell' }>;
 const SIZES = rules.nesneBoyut;
@@ -55,7 +56,7 @@ const objectAt = (state: BattleState, h: Offset | undefined): MapObject | undefi
 function targetObject(state: BattleState, actor: Combatant, cmd: CastCommand, spell: Spell): MapObject | string {
   const o = objectAt(state, cmd.targetHex);
   if (!o) return 'Bu altıgende taşınmayan bir nesne yok.';
-  if (!actor.pos || hexToFt(distance(actor.pos, o.at), state) > spell.rangeFt) return `Nesne menzil dışında (${spell.rangeFt} ft).`;
+  if (!actor.pos || hexToFt(nesneUzak166(state, actor, o), state) > spell.rangeFt) return `Nesne menzil dışında (${spell.rangeFt} ft).`;
   return o;
 }
 

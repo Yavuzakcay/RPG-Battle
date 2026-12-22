@@ -40,10 +40,11 @@ import {
   DILEK, VERTIGO, VERTIGO_FX, p12On, p12Ref, refsOf, rowName, vertigoRow, vertigoSides, wishCount, wishList, type Ref, type VertigoRow,
 } from './p12core';
 import { ftToHex, hexToFt, adjacentFt, type HexScaleSrc } from '../../rules/hexScale';
+import { uzak166 } from '../mesafe166';
 
 const nameOf = (r: Ref): string => (r.p.ad as string | undefined) ?? r.feat.ad;
 const foesOf = (state: BattleState, a: Combatant) => Object.values(state.combatants).filter((c) => alive(c) && c.side !== a.side && !c.civilian);
-const feetTo = (a: Combatant, b: { pos?: Offset | null }, s: HexScaleSrc) => (a.pos && b.pos ? hexToFt(distance(a.pos, b.pos), s) : 0);
+const feetTo = (a: Combatant, b: Combatant, s: HexScaleSrc) => (a.pos && b.pos ? hexToFt(uzak166(s, a, b), s) : 0);
 
 // ------------------------------------------------------------------ güç deposu (kaynaklı sayaç)
 
@@ -201,7 +202,7 @@ const kontrol = (c: Combatant | undefined, mod: string): Ref | undefined => refs
 const rowRank = (row: VertigoRow | undefined, state: BattleState, c: Combatant): number => {
   if (!row) return 0;
   const r = Math.floor(ftToHex(row.yaricapFt ?? 10, state));
-  const foes = foesOf(state, c).filter((f) => f.pos && c.pos && distance(f.pos, c.pos) <= r).length;
+  const foes = foesOf(state, c).filter((f) => f.pos && c.pos && uzak166(state, f, c) <= r).length;
   if (row.etki === 'patlama' || row.etki === 'isik') return foes * 2 + (row.tekrar ? 1 : 0);
   if (row.etki === 'acBonusu') return 1.5;
   return foes ? 1 : 2.5; // ışınlanma: düşman yakında değilse değerli
@@ -228,7 +229,7 @@ function rowBurst(state: BattleState, c: Combatant, r: Ref, row: VertigoRow, rng
   const rad = Math.floor(ftToHex(row.yaricapFt ?? 10, state));
   const name = `${nameOf(r)}: ${rowName(row)}`;
   const pool = row.suzgec === 'hepsi' ? Object.values(state.combatants).filter((t) => alive(t) && t.id !== c.id && !t.civilian) : foesOf(state, c);
-  const ts = pool.filter((t) => !state.map || (t.pos && c.pos && distance(t.pos, c.pos) <= rad));
+  const ts = pool.filter((t) => !state.map || (t.pos && c.pos && uzak166(state, t, c) <= rad));
   if (!ts.length) return [];
   const out: BattleEvent[] = [];
   const save = row.save;
@@ -383,7 +384,7 @@ registerAction({
       if (mode === 'tekrar' && !p12Problem(state, actor, f) && rowBurstWorth(state, actor, act.row)) out.push({ type: 'use_feature' as const, actorId: actor.id, feature: f.key });
       if ((mode === 'isinlan' || mode === 'hemen') && actor.pos && state.map) {
         const foe = foesOf(state, actor).filter((x) => x.pos).sort((x, y) => feetTo(actor, x, state) - feetTo(actor, y, state))[0];
-        if (!foe?.pos || adjacentFt(distance(foe.pos, actor.pos), state)) continue;
+        if (!foe?.pos || adjacentFt(uzak166(state, foe, actor), state)) continue;
         const spot = [...neighbors(foe.pos)].sort((p, q) => distance(p, actor.pos as Offset) - distance(q, actor.pos as Offset)).find((h) => !p12Problem(state, actor, f, undefined, h));
         if (spot) out.push({ type: 'use_feature' as const, actorId: actor.id, feature: f.key, to: spot });
       }
@@ -393,7 +394,7 @@ registerAction({
 });
 const rowBurstWorth = (state: BattleState, c: Combatant, row: VertigoRow) => {
   const rad = Math.floor(ftToHex(row.yaricapFt ?? 10, state));
-  return foesOf(state, c).some((f) => f.pos && c.pos && distance(f.pos, c.pos) <= rad);
+  return foesOf(state, c).some((f) => f.pos && c.pos && uzak166(state, f, c) <= rad);
 };
 
 /** Okul ikiz büyüsü: bilinen okul büyüsünü en yakın iki düşmana (kuru çalıştırma puanlar). */

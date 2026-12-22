@@ -22,6 +22,7 @@ import { distance, hexKey, type Offset } from '../../rules/hex';
 import { adjacentHexes, ftToHex } from '../../rules/hexScale';
 import { foeField } from './climbAi';
 import type { BattleState, Combatant } from '../types';
+import { uzak166 } from '../mesafe166';
 
 export const K73A_VERSION = 62;
 export const k73aOn = (s: Pick<BattleState, 'kuralSurumu'>): boolean => (s.kuralSurumu ?? 1) >= K73A_VERSION;
@@ -83,7 +84,6 @@ export function landingWanted(state: BattleState, c: Combatant): number | null {
  */
 export function riseFt(state: BattleState, actor: Combatant, foes: Combatant[]): number | null {
   if (!actor.pos || flySpeed(actor) <= 0) return null;
-  const pos = actor.pos;
   let need = -1;
   for (const f of foes) {
     if (!f.pos || f.hp <= 0 || fliesOrHovers(f)) continue;
@@ -92,7 +92,7 @@ export function riseFt(state: BattleState, actor: Combatant, foes: Combatant[]):
     const r = Math.max(1, Math.floor(ftToHex(m.reachFt, state)));
     // Dikey erişim düzeyi (prizma düzeyi 5 ft; altıgen ölçeğinden bağımsız).
     const rLvl = Math.max(1, Math.floor(m.reachFt / 5));
-    if (distance(f.pos, pos) > speedHexes(f, state) + r) continue;
+    if (uzak166(state, f, actor) > speedHexes(f, state) + r) continue;
     need = Math.max(need, bandOf(f).hi + rLvl + 1);
   }
   if (need < 0) return null;
@@ -105,12 +105,11 @@ export function riseFt(state: BattleState, actor: Combatant, foes: Combatant[]):
 /** Bitişik ya da erişimindeki bir düşman yükselmede fırsat saldırısı yapabilir mi (yaklaşık: yatay 2 altıgen içinde). */
 export function engaged(state: Pick<BattleState, 'hexFeet'>, actor: Combatant, foes: Combatant[]): boolean {
   if (!actor.pos) return false;
-  const pos = actor.pos;
   return foes.some((f) => {
     if (!f.pos || f.hp <= 0) return false;
     const m = meleeOf(f);
     const r = m ? Math.max(1, Math.floor(ftToHex(m.reachFt, state))) : adjacentHexes(state);
-    return distance(f.pos, pos) <= r;
+    return uzak166(state, f, actor) <= r;
   });
 }
 

@@ -43,6 +43,7 @@ import { sinif97On } from './sinif97Surum';
 import { kalan100On } from './kalan100Surum';
 import { v2HaritaOn } from './v2HaritaSurum';
 import { adjacentFt, adjacentHexes } from '../rules/hexScale';
+import { degenYonler, mesafe166On } from './mesafe166';
 
 /** Bir yükseklik seviyesi kaç ft (tırmanma 2 altıgen = 10 ft). */
 export const LEVEL_FEET = 10;
@@ -202,15 +203,25 @@ function nearestFree(state: BattleState, target: Combatant, from: Offset, char: 
 }
 
 /** Saldıranın hedefi iteceği altıgen: eksen yönünün devamı (bitişik değillerse null). */
-export function shoveHex(attacker: Combatant, target: Combatant, state?: Pick<BattleState, 'multiHex' | 'multiHexMax' | 'hexFeet'>): Offset | null {
+export function shoveHex(attacker: Combatant, target: Combatant, state?: Pick<BattleState, 'multiHex' | 'multiHexMax' | 'hexFeet' | 'kuralSurumu'>): Offset | null {
   if (!attacker.pos || !target.pos) return null;
+  // MESAFE-GOVDE-2 (166+ ince ızgara): bitişiklik ve yön iki gövdenin değdiği yerden (çapa değil).
+  if (state && mesafe166On(state)) {
+    const d = degenYonler(state, attacker, target)[0];
+    return d === undefined ? null : adimla(target.pos, d);
+  }
   // Kuyruk 43: çok altıgenli hedefte yön saldıranın bitişiğindeki gövde altıgenine doğru; çapa o yönde kayar.
   const near = state && isMultiHex(state, target) ? bodyOf(state, target).find((h) => distance(attacker.pos as Offset, h) === adjacentHexes(state)) : target.pos;
   if (!near) return null;
   const dir = directionTo(attacker.pos, near);
   if (dir === null || distance(attacker.pos, near) !== adjacentHexes(state)) return null;
+  return adimla(target.pos, dir);
+}
+
+/** `from`dan `dir` yönünde bir altıgen. */
+function adimla(from: Offset, dir: number): Offset {
   const step = AXIAL_DIRECTIONS[dir] as { q: number; r: number };
-  const a = offsetToAxial(target.pos);
+  const a = offsetToAxial(from);
   return axialToOffset({ q: a.q + step.q, r: a.r + step.r });
 }
 

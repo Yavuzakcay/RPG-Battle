@@ -3,7 +3,6 @@
  * Canavar saldırısında ve Attack eyleminde aynı yol: `ridersA2.ts` `a2Events` (anahtar `imza-silah:<kimlik>`).
  */
 import type { Rng } from '../rules/dice';
-import { distance, type Offset } from '../rules/hex';
 import { adjacentFt, hexToFt } from '../rules/hexScale';
 import { cmpCode } from '../rules/order';
 import { gap } from './body';
@@ -14,6 +13,7 @@ import { forcedMove } from './motion';
 import { applyEvents } from './reduce';
 import { tabanDcEk } from './shapeMonsterCore';
 import type { ActiveEffect, BattleEvent, BattleState, Combatant } from './types';
+import { uzak166 } from './mesafe166';
 
 const MARK = 'imza-silah';
 export function imzaSilahEvents(state: BattleState, actor: Combatant, target: Combatant, key: string, rng: Rng,
@@ -27,7 +27,7 @@ export function imzaSilahEvents(state: BattleState, actor: Combatant, target: Co
   const at = (): BattleState => applyEvents(state, out);
   if (e.dostIyilestir && actor.pos) {
     const h = e.dostIyilestir;
-    const t = Object.values(state.combatants).filter((c) => c.side === actor.side && c.hp > 0 && c.hp < c.maxHp && c.pos && !c.summon?.gone && hexToFt(distance(c.pos, actor.pos as Offset), state) <= h.ft)
+    const t = Object.values(state.combatants).filter((c) => c.side === actor.side && c.hp > 0 && c.hp < c.maxHp && c.pos && !c.summon?.gone && hexToFt(uzak166(state, c, actor), state) <= h.ft)
       .sort((a, b) => a.hp / a.maxHp - b.hp / b.maxHp || cmpCode(a.id, b.id))[0];
     if (t && !t.effects?.some((x) => x.noHeal)) {
       const hp = Math.min(t.maxHp, t.hp + h.hp);
