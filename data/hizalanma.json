@@ -1,11 +1,32 @@
 {
- "not": "K51: hizalanma parametreleri (eksen aralığı, başlangıç kırpması, etiket eşiği, histerezis, serbest giriş sınırı) ve 9 etiket.",
- "eksen": 50,
- "baslangicKirp": 50, "katkiCarpani": 1.8, "kareMerkezi": 33,
- "esik": 17,
- "histerezis": 2,
- "tekrar": { "not": "AL2: aynı hazır olay türü pencere içinde tekrar ederse etki çarpanı (1., 2., 3., 4+. kez). Pencere son uzun dinlenmeye kadar (alignmentLongRest sıfırlar); serbest giriş azalmaz.", "pencere": "uzunDinlenme", "carpanlar": [1, 0.5, 0.25, 0] },
- "serbestEnCok": 10,
+ "not": "Hizalanma parametreleri (HIZALANMA-8EKSEN: dört Düzen ve sekiz erdem ekseni ±100; Düzen = dördün, İyilik = sekizin ortalaması). Eksen aralığı, başlangıç kırpması (eksen başına), etiket eşiği, histerezis, serbest giriş sınırı, 9 etiket ve eksen adları (iki dilde İngilizce).",
+ "eksen": 100,
+ "adim": 2,
+ "baslangicKirp": 100,
+ "katkiCarpani": 1.8,
+ "kareMerkezi": 66,
+ "esik": 34,
+ "histerezis": 4,
+ "tekrar": {
+  "not": "AL2: aynı hazır olay türü pencere içinde tekrar ederse etki çarpanı (1., 2., 3., 4+. kez). Pencere son uzun dinlenmeye kadar (alignmentLongRest sıfırlar); serbest giriş azalmaz.",
+  "pencere": "uzunDinlenme",
+  "carpanlar": [1, 0.5, 0.25, 0]
+ },
+ "serbestEnCok": 20,
+ "eksenler": [
+  { "id": "yonetim", "neg": "Freedom", "pos": "Authority" },
+  { "id": "toplumsal", "neg": "Change", "pos": "Tradition" },
+  { "id": "aidiyet", "neg": "Individualism", "pos": "Community" },
+  { "id": "hukuk", "neg": "Pragmatism", "pos": "Rules" },
+  { "id": "tevazu", "neg": "Pride", "pos": "Humility" },
+  { "id": "comertlik", "neg": "Greed", "pos": "Generosity" },
+  { "id": "sevgi", "neg": "Envy", "pos": "Love" },
+  { "id": "merhamet", "neg": "Wrath", "pos": "Mercy" },
+  { "id": "gayret", "neg": "Sloth", "pos": "Diligence" },
+  { "id": "itidal", "neg": "Gluttony", "pos": "Temperance" },
+  { "id": "iffet", "neg": "Lust", "pos": "Chastity" },
+  { "id": "cesaret", "neg": "Cowardice", "pos": "Courage" }
+ ],
  "duzen": {
   "pos": {
    "tr": "Düzenli",
@@ -39,19 +60,20 @@
   "en": "True Neutral"
  },
  "moral": {
-  "not": "Kuyruk K52: Moral (Motivasyon) bağı (ev kuralı hizalanmaMoral; hizalanma ve moralSistemi de açıkken). Sayılar Moral denge turunda ayarlanacak.",
-  "esik": 17,
-  "catismaEnAz": 3,
-  "catismaBuyuk": 5,
+  "not": "Kuyruk K52: Moral (Motivasyon) bağı (ev kuralı hizalanmaMoral; hizalanma ve moralSistemi de açıkken). Sayılar Moral denge turunda ayarlanacak. HIZALANMA-8EKSEN: eksen eşikleri ±100 ölçeğinde (×2). `yeniYolTavan`: yeni yol ödülünün karakter başına toplam tavanı.",
+  "esik": 34,
+  "catismaEnAz": 6,
+  "catismaBuyuk": 10,
   "kayip": 1,
   "kayipBuyuk": 2,
   "olayEnCok": 2,
   "gunlukEnCok": 3,
   "taban": 1,
-  "huzurEnAz": 3,
+  "huzurEnAz": 6,
   "huzur": 1,
   "huzurDinlenmeEnCok": 1,
   "yeniYol": 2,
+  "yeniYolTavan": 6,
   "savrulmaCarpan": 1.5
  }
 }

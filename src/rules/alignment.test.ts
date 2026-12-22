@@ -9,6 +9,7 @@ import { createElement } from 'react';
 import {
   addEvent, addFree, alignmentLabel, alignmentOf, applyStartKind, bucketOf, gmRedetermine, labelOf, newAlignment, onSubclassChange,
   rejectOptions, startContributions, startValue, toggleUndo, ALIGN_EVENTS, repeatFactor, turningPoint, correctValue, labelPath, lastAnchorIndex, type Alignment,
+  EKSENLER, axesOf, equalAxes, eventWeights, migrateAlignment, pointOf, setPurified, spreadAxes, ALIGN, type Axes,
 } from './alignment';
 import { alignmentLongRest } from './alignmentRest';
 import backgrounds from '../../data/backgrounds.json';
@@ -26,19 +27,22 @@ const mem = new Map<string, string>();
 (globalThis as { localStorage?: unknown }).localStorage = { getItem: (k: string) => mem.get(k) ?? null, setItem: (k: string, v: string) => { mem.set(k, v); }, removeItem: (k: string) => { mem.delete(k); } };
 const sheet = (p: Record<string, string>) => ({ classId: 'fighter', raceId: 'human', ...p });
 const Z = '2026-11-05T10:00:00.000Z';
+/** Sekiz erdem ekseni (Düzen eksenleri 0) ya da on ikisi, `EKSENLER` sırasıyla. */
+const ax = (...w: number[]): Axes => ax12(...(w.length === 8 ? [0, 0, 0, 0, ...w] : w));
+const ax12 = (...v: number[]): Axes => Object.fromEntries(EKSENLER.map((k, i) => [k, v[i]])) as Axes;
 afterEach(() => { setRoomOverlay(null); try { localStorage.removeItem('rpg-battle-deneysel'); } catch { /* yok */ } });
 
 // SD12: tablo değerleri ×1 çarpanla sınanır (katkiCarpani yalnız yeni karakterlerin hesabını ölçekler); dağılım ve çarpan testleri aşağıda.
 describe('başlangıç hesabı', () => {
-  it('katkılar toplanır, ±50 kırpılır; ırk satırı en sonda; tabloda olmayan kalem 0 (çökme yok)', () => {
+  it('katkılar toplanır, her eksen ayrı ±100 kırpılır, ortalama kırpılmıştan; ırk satırı en sonda; tabloda olmayan kalem 0 (çökme yok)', () => {
     const list = startContributions(sheet({ classId: 'paladin', backgroundId: 'acolyte', subclassId: 'oath-of-devotion', raceId: 'dwarf' }), true, 1);
     expect(list.map((x) => x.kaynak)).toEqual(['sinif', 'gecmis', 'altSinif', 'irk']);
-    expect(startValue(list)).toEqual({ duzen: 50, iyilik: 31 }); // 20+10+13+8 = 51 → 50; 15+5+13−2 = 31
+    expect(startValue(list)).toEqual({ duzen: 86, iyilik: 59, eksenler: ax(100, 100, 45, 100, 80, -21, 31, 91, 67, 48, 79, 100) }); // Düzen ham 102, üç ekseni kırpılır: 86; Courage 120 → 100: ortalama 62 yerine 59
     const g = { gerekce: { tr: '', en: '' } };
-    expect(startValue([{ kaynak: 'sinif', id: 'a', duzen: 40, iyilik: -40, ...g }, { kaynak: 'irk', id: 'b', duzen: 30, iyilik: -30, ...g }])).toEqual({ duzen: 50, iyilik: -50 });
+    expect(startValue([{ kaynak: 'sinif', id: 'a', duzen: 80, iyilik: -80, ...g }, { kaynak: 'irk', id: 'b', duzen: 60, iyilik: -60, ...g }])).toEqual({ duzen: 100, iyilik: -100, eksenler: equalAxes(100, -100) });
     const unknown = startContributions(sheet({ classId: 'yok-sinif', backgroundId: 'yok', subclassId: 'yok', raceId: 'yok' }));
     expect(unknown).toEqual([]);
-    expect(startValue(unknown)).toEqual({ duzen: 0, iyilik: 0 });
+    expect(startValue(unknown)).toEqual({ duzen: 0, iyilik: 0, eksenler: equalAxes(0, 0) });
   });
   it('ırk anahtarı kapalıyken ırk satırı yok', () => {
     expect(startContributions(sheet({ raceId: 'dwarf' }), false).some((x) => x.kaynak === 'irk')).toBe(false);
@@ -47,70 +51,70 @@ describe('başlangıç hesabı', () => {
 });
 
 describe('uç buildler (taslak v1.1, 3. seviye)', () => {
-  const cases: Array<[string, string, string, string, number, number, string]> = [
-    ['paladin', 'acolyte', 'imza_hizir', 'celestial', 45, 48, 'Lawful Good'],
-    ['bard', 'criminal', 'imza_sair', 'elf', -36, 18, 'Chaotic Good'],
-    ['fighter', 'soldier', 'imza_imparator', 'goliath', 36, -36, 'Lawful Evil'],
-    ['rogue', 'criminal', 'imza_infazci', 'tiefling', -45, -48, 'Chaotic Evil'],
+  // HIZALANMA-8EKSEN: eski beklentiler (±50, tek İyilik) yerine kırpılmış on iki eksen; Düzen ilk dördün, İyilik son sekizin ortalaması. Kırpılan eksen ortalamayı
+  // merkeze çeker: Paladin İyilik 96 → 79, Düzen 90 → 82, Imparator −72 → −59, İnfazcı −96 → −81; Bard'da Love 150 → 100 ile 36 → 30 (< 34) kalır, ×1 çarpanla
+  // artık Neutral (yeni karakterin ×1,8 çarpanında Good; aşağıda).
+  const cases: Array<[string, string, string, string, string | undefined, number, number, Axes, string]> = [
+    ['paladin', 'acolyte', 'imza_hizir', 'celestial', undefined, 82, 79, ax(100, 77, 52, 100, 97, 100, 48, 100, 48, 65, 73, 100), 'Lawful Good'],
+    ['bard', 'criminal', 'imza_sair', 'elf', undefined, -65, 30, ax(-100, -49, -50, -62, -20, 23, 100, 64, 18, 80, -15, -12), 'Chaotic Neutral'],
+    ['fighter', 'soldier', 'imza_imparator', 'goliath', undefined, 56, -59, ax(100, 22, 66, 34, -100, -94, -100, -100, -16, -58, -58, 51), 'Lawful Evil'],
+    ['rogue', 'criminal', 'imza_infazci', 'tiefling', undefined, -66, -81, ax(-42, -23, -100, -100, -100, -100, -100, -100, -74, -74, -74, -24), 'Chaotic Evil'],
+    // Kuyruk AS1a/AS1a-2: aynı dört uç build alt soyla (alt soy satırı ırk satırının yerine geçer).
+    ['paladin', 'acolyte', 'imza_hizir', 'celestial', 'parlayan-ruh', 86, 78, ax(100, 84, 58, 100, 98, 100, 49, 100, 49, 66, 63, 100), 'Lawful Good'],
+    ['bard', 'criminal', 'imza_sair', 'elf', 'wood-elf', -73, 31, ax(-100, -67, -66, -59, 20, 25, 100, 91, 20, 20, -14, -11), 'Chaotic Neutral'],
+    ['fighter', 'soldier', 'imza_imparator', 'goliath', 'stone', 59, -53, ax(100, 45, 50, 40, -100, -96, -59, -100, 13, -35, -60, 11), 'Lawful Evil'],
+    ['rogue', 'criminal', 'imza_infazci', 'tiefling', 'abyssal', -66, -85, ax(-42, -23, -100, -100, -100, -100, -76, -100, -77, -77, -97, -56), 'Chaotic Evil'],
   ];
-  for (const [classId, backgroundId, subclassId, raceId, d, g, label] of cases) {
-    it(`${classId} + ${backgroundId} + ${subclassId} + ${raceId} = (${d}, ${g}) ${label}`, () => {
-      const v = startValue(startContributions({ classId, backgroundId, subclassId, raceId }, true, 1));
-      expect(v).toEqual({ duzen: d, iyilik: g });
+  const sheetOf = (classId: string, backgroundId: string, subclassId: string, raceId: string, lin?: string) => ({ classId, backgroundId, subclassId, raceId,
+    ...(lin ? { level: 3, ...(raceId === 'celestial' ? { celestialAwakening: lin } : { lineageId: lin }) } : {}) });
+  for (const [c, b, s, r, lin, d, g, eksenler, label] of cases) {
+    it(`${c} + ${b} + ${s} + ${r}${lin ? `/${lin}` : ''} = (${d}, ${g}) ${label}`, () => {
+      const v = startValue(startContributions(sheetOf(c, b, s, r, lin), true, 1));
+      expect(v).toEqual({ duzen: d, iyilik: g, eksenler });
+      expect(v).toEqual(pointOf(v.eksenler));
       expect(labelOf(newAlignment(v, 'otomatik'), 'tr')).toBe(label);
     });
   }
-  // Kuyruk AS1a/AS1a-2: aynı dört uç build alt soyla (alt soy satırı ırk satırının yerine geçer; soysuz kayıt yukarıdaki eski değere düşer; değerler AS1a-2 doğru tablosundan).
-  const altCases: Array<[string, string, string, string, string, number, number, number, string]> = [
-    ['paladin', 'acolyte', 'imza_hizir', 'celestial', 'parlayan-ruh', 3, 47, 49, 'Lawful Good'],
-    ['bard', 'criminal', 'imza_sair', 'elf', 'wood-elf', 3, -38, 20, 'Chaotic Good'],
-    ['fighter', 'soldier', 'imza_imparator', 'goliath', 'stone', 3, 38, -32, 'Lawful Evil'],
-    ['rogue', 'criminal', 'imza_infazci', 'tiefling', 'abyssal', 3, -45, -50, 'Chaotic Evil'],
-  ];
-  for (const [classId, backgroundId, subclassId, raceId, lin, level, d, g, label] of altCases) {
-    it(`alt soyla: ${classId} + ${backgroundId} + ${subclassId} + ${raceId}/${lin} = (${d}, ${g}) ${label}`, () => {
-      const sh = { classId, backgroundId, subclassId, raceId, level, ...(raceId === 'celestial' ? { celestialAwakening: lin } : { lineageId: lin }) };
-      const v = startValue(startContributions(sh, true, 1));
-      expect(v).toEqual({ duzen: d, iyilik: g });
-      expect(labelOf(newAlignment(v, 'otomatik'), 'tr')).toBe(label);
-    });
-  }
+  it('yeni karakterin çarpanıyla (×1,8) dört uç build dört köşede', () => {
+    const l = cases.slice(0, 4).map(([c, b, s, r]) => labelOf(newAlignment(startValue(startContributions(sheetOf(c, b, s, r))), 'otomatik'), 'en'));
+    expect(l).toEqual(['Lawful Good', 'Chaotic Good', 'Lawful Evil', 'Chaotic Evil']);
+  });
   it('"Kabul etme" artık çoğu karakterde görünür (Paladin + Soldier + Human)', () => {
     expect(rejectOptions(startValue(startContributions({ classId: 'paladin', backgroundId: 'soldier', raceId: 'human' }, true, 1)))).toContain('orta');
   });
 });
 
 describe('etiket ve histerezis', () => {
-  it('9 etiket; eşik ±17; 2 puan histerezis', () => {
+  it('9 etiket; eşik ±34; 4 puan histerezis', () => {
     // Görev SD4: etiket adları her arayüz dilinde İngilizce (kimlikler ve kayıt biçimi aynı).
     expect(alignmentLabel('pos', 'pos', 'tr')).toBe('Lawful Good');
     expect(alignmentLabel('neg', 'neg', 'tr')).toBe('Chaotic Evil');
     expect(alignmentLabel('neu', 'neu', 'tr')).toBe('True Neutral');
     expect(alignmentLabel('neg', 'neg', 'en')).toBe('Chaotic Evil');
-    expect(bucketOf(17)).toBe('pos');
-    expect(bucketOf(16)).toBe('neu');
-    expect(bucketOf(-17)).toBe('neg');
-    expect(bucketOf(15, 'pos')).toBe('pos'); // histerezis: 17−2
-    expect(bucketOf(14, 'pos')).toBe('neu');
-    expect(bucketOf(16, 'neu')).toBe('neu');
+    expect(bucketOf(34)).toBe('pos');
+    expect(bucketOf(33)).toBe('neu');
+    expect(bucketOf(-34)).toBe('neg');
+    expect(bucketOf(30, 'pos')).toBe('pos'); // histerezis: 34−4
+    expect(bucketOf(29, 'pos')).toBe('neu');
+    expect(bucketOf(33, 'neu')).toBe('neu');
   });
 });
 
 describe('başlangıç seçenekleri', () => {
   it('üç geçiş; orta çizgideki seçenek gizli; True Neutral ise kabul etmeme yok', () => {
-    expect(rejectOptions({ duzen: 20, iyilik: 20 })).toEqual(['orta', 'satir-orta', 'sutun-orta']);
-    expect(rejectOptions({ duzen: 5, iyilik: 20 })).toEqual(['orta', 'sutun-orta']);
-    expect(rejectOptions({ duzen: 20, iyilik: -3 })).toEqual(['orta', 'satir-orta']);
+    expect(rejectOptions({ duzen: 40, iyilik: 40 })).toEqual(['orta', 'satir-orta', 'sutun-orta']);
+    expect(rejectOptions({ duzen: 10, iyilik: 40 })).toEqual(['orta', 'sutun-orta']);
+    expect(rejectOptions({ duzen: 40, iyilik: -6 })).toEqual(['orta', 'satir-orta']);
     expect(rejectOptions({ duzen: 3, iyilik: -3 })).toEqual([]);
-    expect(applyStartKind('orta', { duzen: 20, iyilik: 18 })).toEqual({ duzen: 0, iyilik: 0 });
-    expect(applyStartKind('satir-orta', { duzen: 20, iyilik: 18 })).toEqual({ duzen: 0, iyilik: 18 });
-    expect(applyStartKind('sutun-orta', { duzen: 20, iyilik: 18 })).toEqual({ duzen: 20, iyilik: 0 });
+    expect(applyStartKind('orta', { duzen: 20, iyilik: 18 })).toEqual({ duzen: 0, iyilik: 0, eksenler: equalAxes(0, 0) });
+    expect(applyStartKind('satir-orta', { duzen: 20, iyilik: 18 })).toEqual({ duzen: 0, iyilik: 18, eksenler: equalAxes(0, 18) });
+    expect(applyStartKind('sutun-orta', { duzen: 20, iyilik: 18 })).toEqual({ duzen: 20, iyilik: 0, eksenler: equalAxes(20, 0) });
   });
   it('alt sınıf sonradan: kabul etmişse güncellenir ve günlüğe yazılır; orta çizgiye geçmişse değişmez, öneri döner', () => {
     const auto = newAlignment({ duzen: 10, iyilik: 5 }, 'otomatik');
     const r = onSubclassChange(auto, { duzen: 18, iyilik: 13 }, 'oluşturucu', Z);
     expect(r.changed).toBe(true);
-    expect(r.alignment.baslangic).toEqual({ duzen: 18, iyilik: 13 });
+    expect(r.alignment.baslangic).toEqual({ duzen: 18, iyilik: 13, eksenler: equalAxes(18, 13) });
     expect(r.alignment.gunluk.at(-1)?.tur).toBe('altSinif');
     const mid = newAlignment({ duzen: 20, iyilik: 5 }, 'satir-orta');
     const r2 = onSubclassChange(mid, { duzen: 25, iyilik: 9 }, 'oluşturucu', Z);
@@ -121,22 +125,22 @@ describe('başlangıç seçenekleri', () => {
 });
 
 describe('günlük', () => {
-  it('olay ekle, geri al, geri getir; serbest giriş −10…+10', () => {
+  it('olay ekle, geri al, geri getir; serbest giriş −20…+20', () => {
     let a = newAlignment({ duzen: 0, iyilik: 0 }, 'otomatik');
     a = addEvent(a, 'fedakarlik', 'gm', Z);
-    expect(a.iyilik).toBe(5);
+    expect(a.iyilik).toBe(10);
     a = toggleUndo(a, a.gunluk[0]!.id);
     expect(a.iyilik).toBe(0);
     a = toggleUndo(a, a.gunluk[0]!.id);
-    expect(a.iyilik).toBe(5);
+    expect(a.iyilik).toBe(10);
     a = addFree(a, 'duzen', 40, 'deneme', 'gm', Z);
-    expect(a.duzen).toBe(10);
+    expect(a.duzen).toBe(20);
     expect(a.gunluk.at(-1)).toMatchObject({ tur: 'serbest', kim: 'gm', gerekce: 'deneme' });
   });
   it('AL2 tekrar azalımı: pencerede aynı olay 1. tam, 2. yarı, 3. çeyrek, 4+ etkisiz; serbest giriş muaf', () => {
     let a = newAlignment({ duzen: 0, iyilik: 0 }, 'otomatik');
     for (let i = 0; i < 5; i++) a = addEvent(a, 'zulum', 'gm', Z);
-    expect(a.gunluk.map((e) => e.iyilik)).toEqual([-5, -3, -2, 0, 0]);
+    expect(a.gunluk.map((e) => e.iyilik)).toEqual([-10, -6, -4, 0, 0]);
     expect(a.gunluk.map((e) => e.azalim)).toEqual([undefined, 0.5, 0.25, 0, 0]);
     expect(a.gunluk[1]?.yarim).toBe(true);
     expect(repeatFactor(a, 'zulum')).toBe(0);
@@ -159,14 +163,14 @@ describe('günlük', () => {
     // eski kayıt (pencereBas yok, uzun günlük): ilk olay tam etkili, sayaç oradan başlar
     const old: Alignment = { ...newAlignment({ duzen: 0, iyilik: 0 }, 'otomatik'), gunluk: Array.from({ length: 6 }, (_, i) => ({ id: `o${i}`, tur: 'olay' as const, kim: 'gm', olay: 'zulum', duzen: 0, iyilik: -5, gerekce: 'x', zaman: Z })) };
     expect(repeatFactor(old, 'zulum')).toBe(1);
-    expect(addEvent(old, 'zulum', 'gm', Z).gunluk.at(-1)?.iyilik).toBe(-5);
+    expect(addEvent(old, 'zulum', 'gm', Z).gunluk.at(-1)?.iyilik).toBe(-10);
   });
   it('AL2 dönüm noktası: ◆ kaydı, etiket geçmişi (yalnız etiket değişince), sayaç sıfırlanır; Düzelt geçmişe girmez', () => {
-    let a = newAlignment({ duzen: 25, iyilik: 25 }, 'otomatik'); // Lawful Good
+    let a = newAlignment({ duzen: 50, iyilik: 50 }, 'otomatik'); // Lawful Good
     a = addEvent(a, 'zulum', 'gm', Z);
     expect(a.etiketGecmisi ?? []).toEqual([]); // etiket değişmedi
-    const t = turningPoint(a, { duzen: 0, iyilik: -30 }, 'İhanet', 'Yemini bozdu', 'gm', Z);
-    expect(t.duzen).toBe(0); expect(t.iyilik).toBe(-30);
+    const t = turningPoint(a, { duzen: 0, iyilik: -60 }, 'İhanet', 'Yemini bozdu', 'gm', Z);
+    expect(t.duzen).toBe(0); expect(t.iyilik).toBe(-60);
     const e = t.gunluk.at(-1)!;
     expect(e.tur).toBe('donum');
     expect(e.donum?.eski.kova).toEqual({ duzen: 'pos', iyilik: 'pos' });
@@ -189,10 +193,10 @@ describe('günlük', () => {
     expect(lastAnchorIndex(t)).toBe(t.gunluk.length - 1);
   });
   it('AL2 etiket geçmişi histerezisi korur: eşiğin hemen altına inince etiket geri dönmez', () => {
-    let a = newAlignment({ duzen: 0, iyilik: 18 }, 'otomatik'); // Good (≥17)
-    a = addFree(a, 'iyilik', -2, 'azaldı', 'gm', Z); // 16: histerezis (≥15) → hâlâ Good, geçmiş yok
+    let a = newAlignment({ duzen: 0, iyilik: 36 }, 'otomatik'); // Good (≥34)
+    a = addFree(a, 'iyilik', -4, 'azaldı', 'gm', Z); // 32: histerezis (≥30) → hâlâ Good, geçmiş yok
     expect(a.etiketGecmisi ?? []).toEqual([]);
-    a = addFree(a, 'iyilik', -2, 'daha azaldı', 'gm', Z); // 14 < 15 → Neutral
+    a = addFree(a, 'iyilik', -4, 'daha azaldı', 'gm', Z); // 28 < 30 → Neutral
     expect(a.etiketGecmisi?.length).toBe(1);
   });
   it('Game Master yeniden belirler: yeni başlangıç, günlük kaydı, değişimler korunur', () => {
@@ -200,7 +204,7 @@ describe('günlük', () => {
     a = gmRedetermine(a, { duzen: -20, iyilik: 0 }, 'gm', Z, 'yeniden');
     expect(a.baslangicTuru).toBe('gm');
     expect(a.duzen).toBe(-20);
-    expect(a.iyilik).toBe(4); // K52: Masumu korudu İ +4 (taslak)
+    expect(a.iyilik).toBe(8); // K52: Masumu korudu İ +4 (taslak) × 2
     expect(a.gunluk.at(-1)?.tur).toBe('yeniden');
   });
   it('eski kayıt (alan yok) 0/0 açılır; etiket True Neutral', () => {
@@ -242,34 +246,35 @@ describe('kural her zaman açık (ALIGNMENT-HER-ZAMAN-ACIK)', () => {
     expect(characterIssues(c).some((i) => (i.step as string) === 'alignment')).toBe(false);
   });
   it('kart etiketi: gizli işaretliyse çizilmez', () => {
-    const a = newAlignment({ duzen: 20, iyilik: 20 }, 'otomatik');
+    const a = newAlignment({ duzen: 40, iyilik: 40 }, 'otomatik');
     expect(renderToStaticMarkup(createElement(AlignmentBadge, { value: a }))).toContain('Lawful Good');
     expect(renderToStaticMarkup(createElement(AlignmentBadge, { value: { ...a, gizli: true } }))).toBe('');
   });
 });
 
 describe('duman testi', () => {
-  it('12 sınıf × bütün geçmişler × bütün ırklar: çökme yok, ±50 içinde', () => {
+  it('12 sınıf × bütün geçmişler × bütün ırklar: çökme yok, her eksen ±100 içinde', () => {
     const bgs = (backgrounds as unknown as { backgrounds: Array<{ id: string }> }).backgrounds.map((b) => b.id);
     let n = 0;
     for (const c of classes) for (const b of bgs) for (const r of races) for (const irk of [true, false]) {
       const v = startValue(startContributions({ classId: c.id, backgroundId: b, raceId: r.id }, irk, 1));
-      expect(Math.abs(v.duzen)).toBeLessThanOrEqual(50);
-      expect(Math.abs(v.iyilik)).toBeLessThanOrEqual(50);
+      expect(Math.max(Math.abs(v.duzen), ...Object.values(v.eksenler).map(Math.abs))).toBeLessThanOrEqual(100);
       n++;
     }
     expect(n).toBeGreaterThanOrEqual(12 * bgs.length * races.length);
   });
 });
 
-import tablo from '../../data/hizalanma-baslangic.json';
+import tablo from '../../data/hizalanma-8eksen.json';
+import eylem from '../../data/hizalanma-eylem-eksen.json';
 import { KATKI_CARPANI, newAlignmentAt, squareCenter, squareOf } from './alignment';
 import { alignDiceOf, withAlignDice } from './alignDice';
 import { blankCharacter } from './builder';
+import { CHARACTER_SAVE_VERSION, loadCharacters, saveCharacters } from '../app/storage';
 import { classes, races } from '../data';
 
 describe('SD12: katkı çarpanı ve kare seçimi', () => {
-  it('çarpan veride tek değer; dağılım raporundaki aralıkta (True Neutral %20–30)', () => {
+  it('çarpan veride tek değer; dağılım raporundaki aralıkta (True Neutral ≈ %40)', () => {
     expect(KATKI_CARPANI).toBe(1.8);
     const bgs = Object.keys((tablo as unknown as { gecmis: Record<string, unknown> }).gecmis);
     const variants: Array<{ raceId: string; lineageId?: string }> = [];
@@ -281,13 +286,13 @@ describe('SD12: katkı çarpanı ve kare seçimi', () => {
       const sq = squareOf(v); seen.add(`${sq.d}-${sq.g}`);
       if (sq.d === 'neu' && sq.g === 'neu') tn++; n++;
     }
-    expect(tn / n).toBeGreaterThan(0.15); expect(tn / n).toBeLessThan(0.35);
+    expect(tn / n).toBeGreaterThan(0.15); expect(tn / n).toBeLessThan(0.45); // HIZALANMA-8EKSEN: eksen başına kırpma ortalamayı merkeze çeker; çarpan (kullanıcı kararı) değişmedi
     expect(seen.size).toBeGreaterThanOrEqual(8);
   });
   it('karenin merkezi: kare → değerler; True Neutral 0,0; kare seçimi kayıtta başlangıç türü kare', () => {
-    expect(squareCenter('neu', 'neu')).toEqual({ duzen: 0, iyilik: 0 });
+    expect(squareCenter('neu', 'neu')).toEqual({ duzen: 0, iyilik: 0, eksenler: equalAxes(0, 0) });
     const a = newAlignmentAt('pos', 'neg');
-    expect([a.baslangic, a.baslangicTuru, a.duzen, a.iyilik]).toEqual([{ duzen: 33, iyilik: -33 }, 'kare', 33, -33]);
+    expect([a.baslangic, a.baslangicTuru, a.duzen, a.iyilik]).toEqual([{ duzen: 66, iyilik: -66, eksenler: equalAxes(66, -66) }, 'kare', 66, -66]);
     expect(alignDiceOf(a)).toBe('hizalanma-lawful-evil');
     const tn = newAlignmentAt('neu', 'neu');
     expect(alignDiceOf(tn)).toBe('hizalanma-true-neutral');
@@ -310,14 +315,136 @@ describe('AL2 panel', () => {
   it('Game Master paneli: Dönüm noktası + Düzelt düğmeleri, ◆ günlük satırı, yol haritası, tekrar çarpanı; çapadan önceki kayıtta Geri al yok', async () => {
     const { AlignmentPanel } = await import('../ui/gm/AlignmentPanel');
     const { demoCharacters } = await import('../screens/fixtures');
-    let a = newAlignment({ duzen: 25, iyilik: 25 }, 'otomatik');
+    let a = newAlignment({ duzen: 50, iyilik: 50 }, 'otomatik');
     a = addEvent(addEvent(a, 'zulum', 'gm', Z), 'zulum', 'gm', Z);
-    a = turningPoint(a, { duzen: 0, iyilik: -30 }, 'İhanet', 'Yemini bozdu', 'gm', Z);
+    a = turningPoint(a, { duzen: 0, iyilik: -60 }, 'İhanet', 'Yemini bozdu', 'gm', Z);
     const c = { ...demoCharacters()[0]!, hizalanma: a };
     const html = renderToStaticMarkup(createElement(AlignmentPanel, { characters: [c], onUpdate: () => {} }));
     expect(html).toContain('Dönüm noktası'); expect(html).toContain('Düzelt');
     expect(html).toContain('◆ İhanet'); expect(html).toContain('Yol:'); expect(html).toContain('Lawful Good → Neutral Evil');
     expect(html).not.toContain('×0.'); // dönüm noktası sayaçları sıfırladı
     expect(html).not.toContain('Geri al');
+    // HIZALANMA-8EKSEN: on iki eksen katlı bölümde ve serbest girişte
+    for (const x of ['Pride', 'Humility', 'Cowardice', 'Courage', 'Freedom', 'Authority', 'Pragmatism', 'Rules']) expect(html).toContain(x);
+    expect(html.match(/data-eksen=/g)).toHaveLength(12);
+    expect(html).toContain('Hex&#x27;in arınması');
+  });
+});
+
+describe('HIZALANMA-8EKSEN', () => {
+  type Row = { eksenler: number[]; gerekce: { tr: string; en: string } };
+  const D = tablo as unknown as Record<string, Record<string, Row>>;
+  it('veri: 12 sınıf, 12 geçmiş, 121 alt sınıf, 10 ırk, 41 alt soy; satırda 12 değer ±100, grup ortalamaları çift tam sayı, TR + EN gerekçe', () => {
+    expect(['sinif', 'gecmis', 'altSinif', 'irk', 'altSoy'].map((k) => Object.keys(D[k]!).length)).toEqual([12, 12, 121, 10, 41]);
+    expect((tablo as { sira: string[] }).sira).toEqual([...EKSENLER]);
+    expect(ALIGN.eksenler.map((x) => x.id)).toEqual([...EKSENLER]);
+    for (const k of ['sinif', 'gecmis', 'altSinif', 'irk', 'altSoy']) for (const [id, r] of Object.entries(D[k]!)) {
+      expect(r.eksenler, id).toHaveLength(12);
+      expect(r.eksenler.every((v) => Number.isInteger(v) && Math.abs(v) <= 100), id).toBe(true);
+      const sum = (x: number[]) => x.reduce((n, v) => n + v, 0);
+      expect([Math.abs(sum(r.eksenler.slice(0, 4)) % 8), Math.abs(sum(r.eksenler.slice(4)) % 16)], id).toEqual([0, 0]); // eski Düzen × 2 ve İyilik × 2 (tam)
+      expect(r.gerekce.tr.length > 4 && r.gerekce.en.length > 4, id).toBe(true);
+    }
+  });
+  it('kırpma eksen başına: taşan pay başka eksene geçmez', () => {
+    const g = { gerekce: { tr: '', en: '' } };
+    const v = startValue([1, 2].map((i) => ({ kaynak: 'sinif' as const, id: `${i}`, duzen: 0, iyilik: 0, eksenler: ax(90, -10, 0, 0, 0, 0, 0, 0), ...g })));
+    expect(v.eksenler).toEqual(ax(100, -20, 0, 0, 0, 0, 0, 0));
+    expect(v.iyilik).toBe(10);
+  });
+  it('olay dağılımı: payların ortalaması tam Düzen ve İyilik etkisi; eşlemesi olmayan eşit; eşlemedeki kimlikler geçerli', () => {
+    for (const e of ALIGN_EVENTS) {
+      const x = Object.values(spreadAxes(e.duzen, e.iyilik, eventWeights(e.id)));
+      expect([x.slice(0, 4).reduce((n, v) => n + v, 0), x.slice(4).reduce((n, v) => n + v, 0)], e.id).toEqual([e.duzen * 4, e.iyilik * 8]);
+    }
+    expect(spreadAxes(4, -6)).toEqual(equalAxes(4, -6));
+    for (const [id, w] of Object.entries(eylem.olaylar)) {
+      expect(ALIGN_EVENTS.some((e) => e.id === id), id).toBe(true);
+      expect(Object.keys(w).every((k) => (EKSENLER as readonly string[]).includes(k)), id).toBe(true);
+    }
+    const a = addEvent(newAlignment({ duzen: 0, iyilik: 0 }, 'otomatik'), 'merhamet', 'gm', Z);
+    expect(a.iyilik).toBe(6);
+    expect(a.eksenler!.merhamet).toBeGreaterThan(a.eksenler!.sevgi);
+    expect(a.eksenler!.sevgi).toBeGreaterThan(a.eksenler!.iffet);
+    const i = addEvent(a, 'isyan', 'gm', Z); // Düzen −8: en çok Yönetim (Freedom)
+    expect([i.duzen, i.iyilik]).toEqual([-8, 6]);
+    expect(Math.min(...Object.values(i.eksenler!))).toBe(i.eksenler!.yonetim);
+    expect(i.gunluk.at(-1)?.eksenler?.yonetim).toBe(i.eksenler!.yonetim);
+  });
+  it('tek eksene serbest giriş yalnız o ekseni oynatır; İyilik ortalamayla değişir; geri alınır', () => {
+    const a = addFree(newAlignment({ duzen: 0, iyilik: 0 }, 'otomatik'), 'cesaret', -16, 'kaçtı', 'gm', Z);
+    expect(a.eksenler).toEqual(ax(0, 0, 0, 0, 0, 0, 0, -16));
+    expect([a.iyilik, a.duzen, a.gunluk[0]?.eksen]).toEqual([-2, 0, 'cesaret']);
+    expect(toggleUndo(a, a.gunluk[0]!.id).eksenler).toEqual(equalAxes(0, 0));
+    const h = addFree(a, 'hukuk', 20, 'x', 'gm', Z);
+    expect([h.eksenler!.hukuk, h.eksenler!.yonetim, h.duzen, h.iyilik]).toEqual([20, 0, 5, -2]);
+    expect(addFree(a, 'duzen', 20, 'x', 'gm', Z).eksenler).toEqual(ax(20, 20, 20, 20, 0, 0, 0, 0, 0, 0, 0, -16));
+  });
+  it('dönüm noktası ve Düzelt eksenleri ayrı ayrı yazar', () => {
+    const to = { duzen: 10, iyilik: 0, eksenler: ax(40, -100, 60, 40, 50, -40, 0, 0, 0, 0, 0, 100) };
+    const a = addEvent(newAlignment({ duzen: 50, iyilik: 50 }, 'otomatik'), 'zulum', 'gm', Z);
+    expect(turningPoint(a, to, 'B', 'g', 'gm', Z).eksenler).toEqual(to.eksenler);
+    expect(correctValue(a, to, 'gm', Z).eksenler).toEqual(to.eksenler);
+  });
+  it('Hex\'in arınması: negatif yarı kilitli (sekiz erdem ekseni 0\'ın altına inmez), Düzen eksenleri etkilenmez; kaldırılınca yine inebilir', () => {
+    const start = newAlignment({ duzen: -50, iyilik: 0, eksenler: ax(-50, -50, -50, -50, -80, 40, -10, 0, 0, 0, 0, 0) }, 'otomatik');
+    const p = setPurified(start, true, 'gm', Z);
+    expect(p.eksenler).toEqual(ax(-50, -50, -50, -50, 0, 40, 0, 0, 0, 0, 0, 0));
+    expect([p.duzen, p.iyilik]).toEqual([-50, 5]);
+    const down = addEvent(p, 'masum-oldurdu', 'gm', Z);
+    expect(Math.min(...Object.values(down.eksenler!).slice(4))).toBe(0);
+    expect(down.duzen).toBe(-54);
+    expect(addFree(p, 'tevazu', 10, 'x', 'gm', Z).eksenler!.tevazu).toBe(10); // eski eksi borç kalmaz
+    const off = setPurified(p, false, 'gm', Z);
+    expect(off.eksenler).toEqual(p.eksenler);
+    expect(addFree(off, 'tevazu', -10, 'x', 'gm', Z).eksenler!.tevazu).toBe(-10);
+  });
+});
+
+describe('HIZALANMA-8EKSEN: eski kaydın taşınması (kayıt sürümü 5)', () => {
+  const eski = (): Alignment => ({
+    duzen: 13, iyilik: 16, baslangic: { duzen: 15, iyilik: 20 }, baslangicTuru: 'otomatik', kova: { duzen: 'neu', iyilik: 'pos' }, pencereBas: 1,
+    gunluk: [
+      { id: 'a', tur: 'olay', kim: 'gm', olay: 'teslim-oldurdu', duzen: -2, iyilik: -5, gerekce: 'Teslim olanı öldürdü 1/2', zaman: Z },
+      { id: 'b', tur: 'serbest', kim: 'gm', duzen: 0, iyilik: 4, gerekce: 'geri', zaman: Z, geriAlindi: true },
+      { id: 'c', tur: 'serbest', kim: 'gm', duzen: 0, iyilik: 1, gerekce: 'x', zaman: Z },
+      { id: 'd', tur: 'duzelt', kim: 'gm', duzen: 0, iyilik: 0, gerekce: '-5/10 → 13/16', zaman: Z },
+    ],
+    vicdan: { gun: '2026-11-05', kayip: 1, yeniYol: { duzen: true, iyilik: true } as never },
+  });
+  it('Düzen ×2 dört, İyilik ×2 sekiz eksene eşit; günlük, geri alma ve etiket (histerezis dahil) korunur; ikinci kez taşınmaz', () => {
+    const m = migrateAlignment(eski());
+    expect([m.duzen, m.iyilik]).toEqual([26, 32]);
+    expect(m.eksenler).toEqual(equalAxes(26, 32));
+    expect(labelOf(m, 'en')).toBe('Neutral Good'); // 16 (< 17) histerezisle Good'du: 32 (< 34) de öyle
+    expect(labelOf(eski(), 'en')).toBe('Neutral Good');
+    expect(m.gunluk.map((e) => [e.id, e.duzen, e.iyilik, e.geriAlindi])).toEqual([['a', -4, -10, undefined], ['b', 0, 8, true], ['c', 0, 2, undefined], ['d', 0, 0, undefined]]);
+    expect(m.gunluk.map((e) => e.gerekce)).toEqual(['Teslim olanı öldürdü 1/2', 'geri', 'x', '-10/20 → 26/32']);
+    expect(axesOf(m.gunluk[0]!)).toEqual(equalAxes(-4, -10));
+    const back = toggleUndo(m, 'b');
+    expect([back.duzen, back.iyilik]).toEqual([26, 40]);
+    expect(m.vicdan).toEqual({ gun: '2026-11-05', kayip: 1 });
+    expect(migrateAlignment(m)).toBe(m);
+  });
+  it('localStorage: eski liste yüklenirken taşınır, sürüm 5 ile yazılır', () => {
+    const c = { ...blankCharacter('x'), hizalanma: eski(), surum: 4 };
+    localStorage.setItem('rpg-battle-characters', JSON.stringify([c, { ...blankCharacter('y') }]));
+    const list = loadCharacters();
+    expect(list[0]!.hizalanma!.eksenler).toEqual(equalAxes(26, 32));
+    expect(list[1]!.hizalanma).toBeUndefined();
+    saveCharacters(list);
+    const raw = JSON.parse(localStorage.getItem('rpg-battle-characters')!) as Array<{ surum: number }>;
+    expect(raw[0]!.surum).toBe(5); expect(CHARACTER_SAVE_VERSION).toBe(5);
+    expect(loadCharacters()[0]!.hizalanma).toEqual(list[0]!.hizalanma);
+  });
+  it('eski karakter düzenlenince başlangıcı oynamaz (eşit dağılım, eski yuvarlama); alt sınıf değişince güncellenir', () => {
+    const sh = { classId: 'cleric', backgroundId: 'soldier', raceId: 'elf', lineageId: 'high-elf' };
+    // Eski hesap (±50, ×1,8): Düzen 18 + 18 + 2, İyilik 18 − 5 + 5
+    const old: Alignment = { duzen: 38, iyilik: 18, baslangic: { duzen: 38, iyilik: 18 }, baslangicTuru: 'otomatik', katkiCarpani: 1.8, gunluk: [] };
+    const m = migrateAlignment(old);
+    const same = startValue(startContributions(sh, true, 1.8, m.esitBaslangic));
+    expect(onSubclassChange(m, same, 'x', Z).changed).toBe(false);
+    const sub = startValue(startContributions({ ...sh, subclassId: 'life-domain' }, true, 1.8, m.esitBaslangic));
+    expect(onSubclassChange(m, sub, 'x', Z).changed).toBe(true);
   });
 });

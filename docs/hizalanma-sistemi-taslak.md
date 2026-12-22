@@ -1,5 +1,7 @@
 # Hizalanma (Alignment) sistemi, taslak v1.1 (2026-11-05)
 
+> **HIZALANMA-8EKSEN (2026-12-22):** ölçek ±100 (eşik 34 ± 4) ve on iki eksen oldu; katkı tabloları `data/hizalanma-8eksen.json`, `data/hizalanma-baslangic.json` kaldırıldı. Aşağıdaki ±50 sayıları tarihîdir; güncel kural DECISIONS.md HIZALANMA-8EKSEN.
+
 Kullanıcı isteği: GM, karakterlerin kararlarına göre hizalama ibresini oynatsın. Başlangıç konumu karakter oluşturmanın sonunda geçmiş, sınıf, alt sınıf ve ırka göre **otomatik** yapılır; oyuncu kabul etmezse yalnız orta noktaya ya da bulunduğu satır/sütunun orta çizgisine geçebilir. Serüven'de otomatik olsun (Serüven kilitli: otomatik kısım sonra; veri modeli şimdiden buna hazır).
 
 ## Çerçeve

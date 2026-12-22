@@ -6,6 +6,7 @@
 import { CHARACTER_SAVE_VERSION } from '../../app/storage';
 import { MAX_PARTY } from '../../app/limits';
 import { savableCharacter, type SavedCharacter } from '../../rules/builder';
+import { migrateCharacterAlignment } from '../../rules/alignmentMigrate';
 import { cleanStory } from '../../rules/story';
 import { externalSubclasses } from '../../rules/subclasses';
 
@@ -45,7 +46,7 @@ export function parseCharacterFile(text: string): ParsedImport {
   if (typeof c.id !== 'string' || !c.id || !okSheet || !Array.isArray(c.classSkills) || !Array.isArray(c.otherSkills)) return { ok: false, error: 'fields' };
   const { hikaye, ...rest } = c as unknown as SavedCharacter & { hikaye?: unknown };
   const h = cleanStory(hikaye);
-  const character = { ...rest, ...(h ? { hikaye: h } : {}) } as SavedCharacter;
+  const character = migrateCharacterAlignment({ ...rest, ...(h ? { hikaye: h } : {}) } as SavedCharacter);
   return { ok: true, character, file: raw as unknown as CharacterFile };
 }
 

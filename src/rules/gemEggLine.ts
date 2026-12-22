@@ -1,6 +1,6 @@
 /**
  * Görev GEM-TAM Faz 1 (E4): Carrier's Imprint. Mücevher yumurtasının çatlayacağı hat, Taşıyıcı'nın hizalanmasından (iki eksen
- * ±50, `src/rules/alignment.ts`) ve en çok attığı yetenek/beceri zarlarından. Tablo `data/gem-yumurta.json`. Saf ve deterministik.
+ * ±100, `src/rules/alignment.ts`) ve en çok attığı yetenek/beceri zarlarından. Tablo `data/gem-yumurta.json`. Saf ve deterministik.
  *
  * Puan = hizalanma yakınlığı (1 − uzaklık / en büyük uzaklık) + zar payı (hattın baskın niteliklerine düşen zarların ağırlıklı
  * oranı; beceri zarı kendi niteliğine sayılır). Eşitlikte yalnız beceri zarlarının payı, o da eşitse tablo sırası.
@@ -16,7 +16,7 @@ export type GemLineId = 'sigma' | 'omega' | 'delta' | 'alpha' | 'gamma';
 export interface GemEggCounts { yetenek?: Partial<Record<Ability, number>>; beceri?: Partial<Record<Skill, number>> }
 interface LineRow { hizalanma: { duzen: number; iyilik: number }; yetenekler: Partial<Record<Ability, number>> }
 const D = data as unknown as { sira: GemLineId[]; hatlar: Record<GemLineId, LineRow> };
-const MAX_DIST = Math.hypot(100, 100);
+const MAX_DIST = Math.hypot(200, 200);
 
 /** Zarların hattın baskın niteliklerine düşen ağırlıklı payı (0–1). */
 function share(row: LineRow, byAbility: Partial<Record<Ability, number>>): number {

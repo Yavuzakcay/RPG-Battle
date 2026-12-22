@@ -18,7 +18,7 @@ import { LookFrame } from '../ui/LookFrame';
 import { celestialThresholds, wingTable as WING_DATA } from '../ui/wingData';
 import { TokenFigure } from '../ui/Avatar';
 import { lineageTint, sheetAvatar } from '../battle/avatar';
-import hizalanma from '../../data/hizalanma-baslangic.json';
+import hizalanma from '../../data/hizalanma-8eksen.json';
 import gorunum from '../../data/alt-soy-gorunum.json';
 import soyRenkleri from '../../data/soy-renkleri.json';
 import kuralSurumu from '../../data/kural-surumu.json';
@@ -26,7 +26,7 @@ import kuralSurumu from '../../data/kural-surumu.json';
 const COUNTS: Record<string, number> = { dragonborn: 10, goliath: 6, elf: 3, tiefling: 4, gnome: 3, dwarf: 3, halfling: 2, orc: 3, human: 4 };
 const NEW = ['tiefling/winged', 'gnome/subterranean', 'dwarf/crag', 'dwarf/knoll', 'dwarf/undervault', 'halfling/slender', 'halfling/sturdy', 'orc/glacier', 'orc/wildwood', 'orc/fen',
   'human/tenhausser', 'human/khadyrga', 'human/pure-city', 'human/outwall'];
-const ALT = (hizalanma as unknown as { altSoy: Record<string, { duzen: number; iyilik: number; gerekce: { tr: string; en: string } }> }).altSoy;
+const ALT = (hizalanma as unknown as { altSoy: Record<string, { eksenler: number[]; gerekce: { tr: string; en: string } }> }).altSoy;
 const ids = (): string[] => [...races.flatMap((r) => (r.lineages ?? []).map((l) => `${r.id}/${l.id}`)), ...AWAKENING_OPTIONS.map((a) => `celestial/${a}`)];
 const char = (patch: Partial<SavedCharacter['sheet']>): SavedCharacter => { const b = blankCharacter('as1'); return { ...b, sheet: { ...b.sheet, name: 'Alt', ...patch } }; };
 const html = (c: SavedCharacter, step: 'character' | 'summary' = 'character') => renderToStaticMarkup(<Builder initial={c} onSave={() => {}} onCancel={() => {}} step={step} />);
@@ -92,11 +92,10 @@ describe('41 alt soy', () => {
 });
 
 describe('hizalanma alt soy tablosu', () => {
-  it('tam 41 satır, kimlikler soy/uyanışla bire bir; ±50, TR/EN gerekçe', () => {
+  it('tam 41 satır, kimlikler soy/uyanışla bire bir; ±100, TR/EN gerekçe', () => {
     expect(Object.keys(ALT).sort()).toEqual(ids().sort());
     for (const [k, v] of Object.entries(ALT)) {
-      expect(Math.abs(v.duzen), k).toBeLessThanOrEqual(50);
-      expect(Math.abs(v.iyilik), k).toBeLessThanOrEqual(50);
+      expect(Math.max(...v.eksenler.map(Math.abs)), k).toBeLessThanOrEqual(100);
       expect(v.gerekce.tr.length, k).toBeGreaterThan(5);
       expect(v.gerekce.en.length, k).toBeGreaterThan(5);
     }
@@ -107,14 +106,15 @@ describe('hizalanma alt soy tablosu', () => {
     expect(none.id).toBe('dwarf');
     const crag = startContributions({ ...base, lineageId: 'crag' }, true, 1).filter((x) => x.kaynak === 'irk');
     expect(crag.length).toBe(1);
-    expect(crag[0]).toMatchObject({ id: 'dwarf/crag', duzen: ALT['dwarf/crag']!.duzen, iyilik: ALT['dwarf/crag']!.iyilik });
+    expect(crag[0]).toMatchObject({ id: 'dwarf/crag' });
+    expect(Object.values(crag[0]!.eksenler!)).toEqual(ALT['dwarf/crag']!.eksenler);
     expect(startContributions({ ...base, lineageId: 'crag' }, false).some((x) => x.kaynak === 'irk')).toBe(false);
     expect(startContributions({ ...base, lineageId: 'yok-soy' }).find((x) => x.kaynak === 'irk')!.id).toBe('dwarf');
   });
-  it('uç buildler alt soyla: toplam hesaplanır, ±50 içinde', () => {
+  it('uç buildler alt soyla: toplam hesaplanır, ±100 içinde', () => {
     const v = startValue(startContributions({ classId: 'rogue', backgroundId: 'criminal', subclassId: 'imza_infazci', raceId: 'tiefling', lineageId: 'abyssal' }, true, 1));
-    expect(v).toEqual({ duzen: -45, iyilik: -50 }); // SD12: tablo değerleri ×1 çarpanla (katkiCarpani yalnız yeni karakter hesabını ölçekler)
-    expect(v.duzen).toBeGreaterThanOrEqual(-50);
+    expect(v).toMatchObject({ duzen: -66, iyilik: -85 }); // HIZALANMA-8EKSEN: eksenler ayrı kırpılır, ortalamalar −90/−102 yerine −66/−85. SD12: tablo değerleri ×1 çarpanla (katkiCarpani yalnız yeni karakter hesabını ölçekler)
+    expect(v.duzen).toBeGreaterThanOrEqual(-100);
   });
   it('Celestial: uyanış 3. seviyeden etkin; seçilince yeniden hesaplanır', () => {
     const base = { classId: 'cleric', backgroundId: 'acolyte', raceId: 'celestial' };
@@ -128,11 +128,11 @@ describe('hizalanma alt soy tablosu', () => {
     const a = newAlignment(l2, 'otomatik');
     expect(a.baslangic).toEqual(l2);
   });
-  it('duman: 12 sınıf kadar ırk × soy, her toplam ±50 içinde', () => {
+  it('duman: 12 sınıf kadar ırk × soy, her toplam ±100 içinde', () => {
     for (const k of ['barbarian', 'paladin', 'rogue', 'monk']) for (const key of ids()) {
       const [raceId, lineageId] = key.split('/') as [string, string];
       const v = startValue(startContributions({ classId: k, backgroundId: 'soldier', raceId, lineageId, celestialAwakening: raceId === 'celestial' ? lineageId : undefined, level: 5 }));
-      expect(Math.abs(v.duzen) <= 50 && Math.abs(v.iyilik) <= 50, key).toBe(true);
+      expect([v.duzen, ...Object.values(v.eksenler)].every((x) => Math.abs(x) <= 100), key).toBe(true);
     }
   });
 });
