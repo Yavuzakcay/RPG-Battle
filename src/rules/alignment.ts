@@ -234,7 +234,7 @@ export function newAlignment(computed: Point, kind: StartKind, carpan: number = 
   const start = applyStartKind(kind, computed);
   return recompute({ duzen: 0, iyilik: 0, baslangic: start, baslangicTuru: kind, katkiCarpani: carpan, gunluk: [] });
 }
-/** SD12: karenin merkez değeri (`kareMerkezi`: Düzenli/İyi +35, Tarafsız 0, Kaotik/Kötü −35; eksenler eşit; yalnız yeni seçimde okunur). */
+/** SD12: karenin merkez değeri (`kareMerkezi`: Düzenli/İyi +25, Tarafsız 0, Kaotik/Kötü −25; eksenler eşit; yalnız yeni seçimde okunur). */
 export function squareCenter(d: Bucket, g: Bucket): Required<Point> {
   const m = cfg.kareMerkezi;
   const v = (b: Bucket) => (b === 'pos' ? m : b === 'neg' ? -m : 0);
