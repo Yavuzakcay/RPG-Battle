@@ -42,6 +42,7 @@ import { havaOn } from './havaSurum';
 import { havaArada } from './hava';
 import type { BattleEvent, BattleState, Combatant, MapObject, ObjectAction } from './types';
 import { adjacentFt, dataHexes, hexesWithin } from '../rules/hexScale';
+import { nesneUzak166 } from './mesafe166';
 
 const FLOW: Record<string, number> = { SE: 0, NE: 1, N: 2, NW: 3, SW: 4, S: 5 };
 const num = (v: unknown, d: number): number => (typeof v === 'number' ? v : d);
@@ -66,7 +67,7 @@ function hexMap(s: BattleState, raw: unknown): Record<string, Offset[]> {
 export function executeForestUse(state: BattleState, actor: Combatant, objectId: string, action: ObjectAction, rng: Rng): CommandResult | null {
   const obj = objOf(state, objectId);
   if (!obj || !['statueEye', 'tent', 'tree', 'bonePile'].includes(obj.kind)) return null;
-  if (!actor.pos || !adjacentFt(distance(actor.pos, obj.at), state)) return fail('Nesneye bitişik olmalısın.');
+  if (!actor.pos || !adjacentFt(nesneUzak166(state, actor, obj), state)) return fail('Nesneye bitişik olmalısın.');
   const name = `${actor.name}: ${OBJECTS[obj.kind].tr}`;
   if (obj.kind === 'statueEye' && action === 'solve') {
     const r = ruleOf(state, 'waterfall');

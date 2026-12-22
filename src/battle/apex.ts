@@ -34,6 +34,7 @@ import { b94On } from './b94Surum';
 import { resourceLeft, type ActiveEffect, type BattleEvent, type BattleState, type Combatant, type UsableFeature } from './types';
 import { te99On } from './te99Surum';
 import { ftToHex, hexToFt } from '../rules/hexScale';
+import { uzak166 } from './mesafe166';
 
 type Use = { feature: string; targetId?: string; to?: Offset; choice?: string };
 export const APEX_KINDS = ['fearAura', 'nimbus', 'wings', 'quiveringPalm', 'sanctuary', 'blinkStep', 'shadowMerge', 'selfEffect'] as const;
@@ -41,7 +42,7 @@ export const isApex = (f: UsableFeature): boolean => (APEX_KINDS as readonly str
 
 const on = (state: BattleState) => !!globalRule(state, 'featuresK19');
 const within = (state: BattleState, a: Combatant, b: Combatant, ft: number) =>
-  !state.map || (!!a.pos && !!b.pos && hexToFt(distance(a.pos, b.pos), state) <= ft);
+  !state.map || (!!a.pos && !!b.pos && hexToFt(uzak166(state, a, b), state) <= ft);
 
 const fearTargets = (state: BattleState, actor: Combatant, ft: number) => Object.values(state.combatants)
   .filter((c) => c.side !== actor.side && !c.civilian && isTargetable(c) && c.hp > 0 && within(state, actor, c, ft) && (!state.map || canSee(state, actor, c)));
@@ -125,10 +126,10 @@ export function apexProblem(state: BattleState, actor: Combatant, f: UsableFeatu
       const from = live.center ?? live.hexes[0];
       if (from && hexToFt(distance(from, cmd.to), state) > e.moveFt) return `Küp en çok ${e.moveFt} ft taşınır.`;
       // Görev B94 (sürüm 94+, SRD 5.2.1 s. 46 "to a space within 120 feet of yourself"): yeni yer Druid'in menzilinde.
-      if (b94On(state) && (!actor.pos || hexToFt(distance(actor.pos, cmd.to), state) > e.rangeFt)) return `Menzil ${e.rangeFt} ft.`;
+      if (b94On(state) && (!actor.pos || hexToFt(uzak166(state, actor, cmd.to), state) > e.rangeFt)) return `Menzil ${e.rangeFt} ft.`;
       return null;
     }
-    if (!actor.pos || hexToFt(distance(actor.pos, cmd.to), state) > e.rangeFt) return `Menzil ${e.rangeFt} ft.`;
+    if (!actor.pos || hexToFt(uzak166(state, actor, cmd.to), state) > e.rangeFt) return `Menzil ${e.rangeFt} ft.`;
     return payment(actor, f) ? null : `${f.name}: Wild Shape kullanımı kalmadı.`;
   }
   return null;

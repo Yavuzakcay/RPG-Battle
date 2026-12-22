@@ -3,11 +3,11 @@
  * ve konum; `areaAttack.ts`, `maprules.ts`, `hexResolver.ts`, `create.ts` buradan okur, döngü yok).
  */
 import data from '../../data/gem-tam2.json';
-import { distance } from '../rules/hex';
 import { hexToFt } from '../rules/hexScale';
 import { GEM_TAM2_VERSION, gemTam2On } from './gemTam2Surum';
 import type { Monster } from '../data';
 import type { BattleState, Combatant } from './types';
+import { uzak166 } from './mesafe166';
 
 export type GemHat5 = 'alpha' | 'omega' | 'delta' | 'sigma' | 'gamma';
 interface Nefes { ad: string; eski: string; durum?: string[]; etki?: Record<string, unknown> & { name: string; icon?: string }; yuzeyEk?: string }
@@ -66,7 +66,7 @@ export function gemStormVeilOn(state: BattleState, c: Combatant | undefined, at 
   for (const o of Object.values(state.combatants)) {
     const h = gemHatOf(o.monsterId);
     if (!h || h.hat !== 'delta' || o.hp <= 0 || !o.pos || o.side === c.side || o.summon?.gone) continue;
-    if (hexToFt(distance(o.pos, at), state) <= (GEM2.ortu.yaricapFt[h.evre] ?? 0)) return true;
+    if (hexToFt(uzak166(state, o, at), state) <= (GEM2.ortu.yaricapFt[h.evre] ?? 0)) return true;
   }
   return false;
 }

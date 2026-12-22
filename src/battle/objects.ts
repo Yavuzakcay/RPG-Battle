@@ -52,6 +52,7 @@ import { yakindaOn } from './yakindaSurum';
 import { a2Of } from './ridersA2';
 // Görev KALE-DONGU-DUZELT: kapı koruması kayıtla (`kaleKapi.ts` `registerGateGuard`); doğrudan içe aktarma döngü kuruyordu.
 import { moduleSlots } from './moduleHooks';
+import { alanda166 } from './mesafe166';
 
 const sizeOf = (s: BattleState) => ({ cols: s.map?.tiles[0]?.length ?? 0, rows: s.map?.tiles.length ?? 0 });
 const tileOf = (s: BattleState, h: Offset) => terrainOf(s.map?.tiles[h.row]?.[h.col] ?? '#');
@@ -120,7 +121,7 @@ function explosionEvents(state: BattleState, obj: MapObject, actorId: string, rn
   const push = (evs: BattleEvent[]) => { out.push(...evs); s = applyEvents(s, evs); };
   for (const c0 of Object.values(s.combatants)) {
     const c = s.combatants[c0.id] as Combatant;
-    if (!c.pos || !keys.has(hexKey(c.pos)) || c.hp <= 0 || !isTargetable(c)) continue;
+    if (!c.pos || !alanda166(state, c, keys) || c.hp <= 0 || !isTargetable(c)) continue;
     const save = resolveSave({ extra: saveDice(c, 'dex'), modifier: c.saves.dex, dc: k.dc, mode: saveMode('normal', c, 'dex'), autoFail: autoFailsStrDexSave(c.conditions) }, rollTag(rng, { by: c.id }));
     const amount = saveDamage(c, 'dex', save.success, roll.total, k.half);
     const adj = amount > 0 ? adjustDamage(amount, k.damageType, damageProfile(c)) : { amount: 0, note: null };

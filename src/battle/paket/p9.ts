@@ -32,6 +32,7 @@ import type { Ability } from '../../rules/abilities';
 import type { ActiveEffect, BattleEvent, BattleState, Combatant } from '../types';
 import { alive, amount, canPay, costOf, dcOf, flatNum, formul, kosulOk, markId, p10On, p9On, usedKey, usedThisTurn, val, within, type Ilkel, type PaketOzellik } from './core';
 import { cmpCode } from '../../rules/order';
+import { uzak166 } from '../mesafe166';
 
 interface Ref { feat: PaketOzellik; p: Ilkel; i: number }
 const refs = (c: Combatant | undefined, pick: (p: Ilkel) => boolean): Ref[] =>
@@ -100,7 +101,7 @@ export function moveHex(state: BattleState, g: Combatant, from: Combatant, yon: 
 function approachHex(state: BattleState, g: Combatant, from: Combatant): Offset | null {
   if (!state.map || !g.pos || !from.pos) return null;
   const r = Math.floor(speedHexes(g, state) / 2);
-  if (r < 1 || adjacentFt(distance(g.pos, from.pos), state)) return null;
+  if (r < 1 || adjacentFt(uzak166(state, g, from), state)) return null;
   const size = { cols: state.map.tiles[0]?.length ?? 0, rows: state.map.tiles.length };
   let best: { h: Offset; d: number } | null = null;
   for (let row = g.pos.row - r - 1; row <= g.pos.row + r + 1; row++) for (let col = g.pos.col - r - 1; col <= g.pos.col + r + 1; col++) {

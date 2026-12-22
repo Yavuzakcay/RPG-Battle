@@ -21,7 +21,7 @@ import data from '../../data/kale-kapi.json';
 import { adjacentFt, type HexScaleSrc } from '../rules/hexScale';
 import { adjustDamage } from '../rules/damage';
 import { rollD20, rollDice, rollTag, type Rng } from '../rules/dice';
-import { distance, hexKey, type Offset } from '../rules/hex';
+import { hexKey, type Offset } from '../rules/hex';
 import { resolveAttack } from '../rules/attack';
 import { damageEffects } from './damage-effects';
 import { effectiveAc } from './divine';
@@ -40,6 +40,7 @@ import type { Ability } from '../rules/abilities';
 import type { Skill } from '../rules/skills';
 import type { BattleEvent, BattleState, Combatant, KapiDurum, KapiKademe, KapiKurali, MapObject } from './types';
 import { cmpCode } from '../rules/order';
+import { nesneUzak166 } from './mesafe166';
 
 type KaleKapiData = {
   kopruZemini: string;
@@ -86,7 +87,7 @@ export const bridgeHexes = (state: BattleState, rule = gateRule(state)): Offset[
 export const gateFrontHexes = (state: BattleState, rule = gateRule(state)): Offset[] => hexesOf(state, rule?.kapiOnu);
 
 const standing = (c: Combatant | undefined): c is Combatant => !!c && !!c.pos && c.life !== 'dead' && c.hp > 0 && !c.summon?.gone && !c.offFloor;
-const adjacentTo = (c: Combatant, o: MapObject | undefined, s: HexScaleSrc) => !!o && !!c.pos && adjacentFt(distance(c.pos, o.at), s);
+const adjacentTo = (c: Combatant, o: MapObject | undefined, s: HexScaleSrc) => !!o && !!c.pos && adjacentFt(nesneUzak166(s, c, o), s);
 
 /**
  * Kapı nesnesine hasar işlemez mi (nesnenin kendi türü dışında): zincir yalnız köprü kalkıkken, kapı yalnız kepenk

@@ -12,7 +12,6 @@ import { spells } from '../data';
 import { resolveSave } from '../rules/attack';
 import { adjustDamage } from '../rules/damage';
 import { rollDice, rollTag, type Rng } from '../rules/dice';
-import { distance } from '../rules/hex';
 import { damageEffects } from './damage-effects';
 import { saveMode } from './durations';
 import { saveDice } from './effectDice';
@@ -20,6 +19,7 @@ import { turnKey } from './economy';
 import { ruleVersion } from './ruleVersion';
 import type { BattleEvent, BattleState, Command, Combatant } from './types';
 import { hexToFt } from '../rules/hexScale';
+import { uzak166 } from './mesafe166';
 
 const ATTACKS = new Set(['attack', 'offhand_attack', 'bonus_strike', 'monster_attack', 'multiattack', 'horde_breaker', 'haste_action']);
 
@@ -74,7 +74,7 @@ export function bondEvents(before: BattleState, after: BattleState, rng: Rng): B
         const fx = damageEffects(caster, lost, '', false, rng);
         events.push({ type: 'bond_damage', targetId: caster.id, fromId: t.id, label: e.name, amount: lost, targetHpAfter: fx.hpAfter, effects: fx.effects });
       }
-      const far = !!after.map && !!caster?.pos && !!t.pos && hexToFt(distance(caster.pos, t.pos), after) > 60;
+      const far = !!after.map && !!caster?.pos && !!t.pos && hexToFt(uzak166(after, caster, t), after) > 60;
       const casterDown = !caster || (events.find((x) => x.type === 'bond_damage' && x.targetId === caster.id && x.targetHpAfter <= 0) !== undefined) || caster.hp <= 0;
       if (far || casterDown) events.push({ type: 'effect_ended', targetId: t.id, effectId: e.id, name: e.name, reason: 'expired' });
     }

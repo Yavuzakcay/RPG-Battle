@@ -45,6 +45,7 @@ import { hiddenTo } from './k74Surum';
 import { saveVs } from './te99Surum';
 // Görev KALE-DONGU-DUZELT: kanca kayıtları yaprak modülde (`reactionHooks.ts`); eski içe aktarmalar için yeniden dışa aktarılır.
 import { afterHooks, allyHitHooks, castHooks, hookSlots, targetHooks } from './reactionHooks';
+import { uzak166 } from './mesafe166';
 export { registerAfterAttack, registerAllyHit, registerCastHook, registerInk, registerStrikes, registerTargeted, strikeApi } from './reactionHooks';
 export type { AfterAttackHook, AllyHitHook, CastHook, Strikes, TargetedHook } from './reactionHooks';
 
@@ -494,13 +495,13 @@ function whirlwindEvents(state: BattleState, m: Combatant, spec: ReactionSpec): 
     const d = distance(h, m.pos);
     const ch = map.tiles[row]?.[col] ?? '#';
     if (d === 0 || d > r || taken.has(`${col},${row}`) || !WALKABLE.test(ch)) continue;
-    const n = foes.filter((f) => adjacentFt(distance(f.pos!, h), state)).length;
+    const n = foes.filter((f) => adjacentFt(uzak166(state, f, { ...m, pos: h }), state)).length;
     if (!best || n > best.n || (n === best.n && d < best.d)) best = { h, n, d };
   }
   if (!best) return [];
   const out: BattleEvent[] = [{ type: 'teleported', actorId: m.id, from: m.pos, to: best.h, label: spec.name }];
   for (const f of foes) {
-    if (!adjacentFt(distance(f.pos!, best.h), state) || f.conditions.includes('Blinded')) continue;
+    if (!adjacentFt(uzak166(state, f, { ...m, pos: best.h }), state) || f.conditions.includes('Blinded')) continue;
     out.push({ type: 'effect_added', targetId: f.id, effect: { id: `whirlwind:${m.id}:${f.id}`, name: spec.name, sourceId: m.id, grants: ['Blinded'], turnEndOf: m.id, icon: '🌪' } });
   }
   return out;

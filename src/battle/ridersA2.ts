@@ -31,6 +31,7 @@ import { applyEvents } from './reduce';
 import { ruleVersion } from './ruleVersion';
 import type { ActiveEffect, BattleEvent, BattleState, Combatant } from './types';
 import { saveVs } from './te99Surum';
+import { uzak166 } from './mesafe166';
 
 /** A2 eklerinin kural sürümü. */
 export const RIDERS_A2_VERSION = 30;
@@ -281,7 +282,7 @@ export function a2Events(state: BattleState, actor: Combatant, target: Combatant
   if (a.splash && target.pos && actor.pos) {
     const sp = a.splash;
     const center = target.pos;
-    const hit = Object.values(state.combatants).filter((o) => o.id !== actor.id && o.hp > 0 && o.pos && !o.summon?.gone && hexToFt(distance(o.pos, center), state) <= sp.radiusFt);
+    const hit = Object.values(state.combatants).filter((o) => o.id !== actor.id && o.hp > 0 && o.pos && !o.summon?.gone && hexToFt(uzak166(state, o, center), state) <= sp.radiusFt);
     for (const o of hit) {
       const cur = applyEvents(state, out);
       out.push(...forcedMove(cur, o.id, 'push', sp.pushFt, actor.id, rng, { origin: actor.pos }));

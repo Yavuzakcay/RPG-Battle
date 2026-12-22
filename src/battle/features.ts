@@ -97,6 +97,7 @@ import { hiddenTo } from './k74Surum';
 import { attackCtx96 } from './genel96';
 import { te99On } from './te99Surum';
 import { bumerangProblem, bumerangThrowEvents } from './bumerang';
+import { uzak166 } from './mesafe166';
 
 const profileOf = (c: Combatant) => damageProfile(c);
 
@@ -622,7 +623,8 @@ export function inAura(state: BattleState, caster: Combatant, victimAt: Offset |
   const r = auraRadius(caster, state);
   if (r === null) return false;
   if (!state.map) return heightOf(state, caster) === heightOf(state, victim);
-  return !!victimAt && !!casterAt && distance(victimAt, casterAt) <= r;
+  // MESAFE-GOVDE-2 (166+ ince ızgara): yayılım gövdeden gövdeye.
+  return !!victimAt && !!casterAt && uzak166(state, { ...victim, pos: victimAt }, { ...caster, pos: casterAt }) <= r;
 }
 
 /** Yayılımın içinden geçmek: hız yarıya iner (altıgen maliyeti iki katı). */
@@ -784,8 +786,8 @@ export function executeFollowup(state: BattleState, actor: Combatant, targetId: 
   if (conc.turn === turnKey(state)) return fail(`${spell.name} sonraki turlarda sürdürülür.`);
   // Kuyruk A6: gücün/ruhun yer değiştirme menzili veride (`lingerMoveFt`; Spiritual Weapon 20 ft, Conjure Fey 30 ft).
   const reachHex = ftToHex(spell.mechanics.lingerMoveFt ?? 20, state) + 1;
-  if (state.map && conc.pos && target.pos && distance(conc.pos, target.pos) > reachHex) {
-    return fail(`Hedef güce uzak: güç ${spell.mechanics.lingerMoveFt ?? 20} ft gidip yanındakine saldırır (${distance(conc.pos, target.pos)} altıgen).`);
+  if (state.map && conc.pos && target.pos && uzak166(state, conc.pos, target) > reachHex) {
+    return fail(`Hedef güce uzak: güç ${spell.mechanics.lingerMoveFt ?? 20} ft gidip yanındakine saldırır (${uzak166(state, conc.pos, target)} altıgen).`);
   }
   const m = spell.mechanics;
   const env = getEnvironment(state.environmentId);

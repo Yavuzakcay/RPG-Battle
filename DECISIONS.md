@@ -2,6 +2,19 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## MESAFE-GOVDE-2: auralar ve kalan "N ft içinde" denetimleri gövdeden, Flaming Sphere büyük hedefe çarpar (2026-12-22; kural sürümü 166, SAVE_VERSION 43 aynı)
+
+- **Kapı:** `src/battle/mesafe166.ts` `mesafe166On`: sürüm 166+ ve altıgen 5 ft'ten ince. 5 ft ızgarada (çok altıgen açıkken de) 166 = 165; 165 ve altındaki kayıtlar aynı.
+- **Flaming Sphere (kullanıcı kararı):** küre hedefin gövdesinin dibinde durup çarpar; Large, Huge ve Gargantuan hedefe de. Eskiden duracağı yer hedefin çapasının komşularında aranıyordu, orası büyük gövdenin içiydi.
+- **Auralar (kullanıcı kararı; SRD Emanation):** sahibin gövdesinin kenarından. K69'un "aura sahibin çapasından" kararı 3 ft'te geçersiz, 5 ft'te sürer.
+- **"N ft içinde" denetimleri (kullanıcı kararı):** dokunma, nesne kullanma, çağrıya komut, efsanevi eylem, canavar yeteneği, ek paket, imza, yapay zekâ süzgeçleri ve arayüz önizlemesi tek işlevden (`uzak166`).
+  Yaratıktan çıkan ışık ve patlama alanındaki isabet de gövdeden. 3 ft'te iki Medium'un çapaları bitişikken en az 2 altıgen uzak olduğundan dosta iksir gibi eylemler hiç tutmuyordu.
+- **Tararken bulunan ve aynı kapıyla düzeltilenler:** Aura of Protection, Countercharm ve Pass without Trace'in menzili sabit altıgen yazılıydı (10 ft = 2 altıgen; 3 ft'te 6 ft ediyordu), artık ft'ten; Shove'un
+  yönü bitişik konumların çoğunda bulunamıyordu; hücum hiç tutmuyordu; çekilen yaratık çekenin gövdesine çarpıp ikisine de çarpma hasarı yazdırıyordu.
+- **Çapadan kalanlar (bilerek):** yaratığın kendi hareketi, itme/yaklaşma yönü, yakınlık sıralaması, yapay zekâ puanları, devriye noktası.
+- **Kalan (ayrı iş):** hedefin yanına varış yeri aramaları ve yapay zekânın duvar/kapı yol araması hâlâ çapanın komşularına bakıyor; yüzey tepkimesi yalnız çapaya bakıyor. Liste PR açıklamasında ve `harita/belgeler/MEKANIK-MATRIS-3FT.md`.
+- **Ölçüm:** 5 ft matris 6615/6615, 3 ft matris 6614/6615 (165 ile aynı). 160–165 imzaları iki ızgarada, dört senaryoda 166 öncesi ağaçla aynı. Üç boss'un yoklaması `harita/belgeler/DENGE.md`'de, ayar yapılmadı.
+
 ## SECICI-BOSS-GORUNUR: Mühür Ruhu, taş ejderhası ve Kadim kayıtları düşman seçicisinde (2026-12-22; yalnız görünürlük, kural ve kayıt sürümü değişmedi)
 
 - **Kullanıcı kararı:** 59 kayıt (30 Mühür Ruhu, 20 taş ejderhası, 9 Kadim) Game Master düşman seçicisinde görünür; önceden yalnız Boss Atölyesi

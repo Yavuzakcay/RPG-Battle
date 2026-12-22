@@ -11,6 +11,7 @@ import type { Skill } from '../rules/skills';
 import { soyCheckHook } from './altSoySurum';
 import { genel96On } from './genel96Surum';
 import type { BattleState, Combatant } from './types';
+import { uzak166 } from './mesafe166';
 
 export const CURRENT_RULES: number = data.surum;
 export const ruleVersion = (s: Pick<BattleState, 'kuralSurumu'>): number => s.kuralSurumu ?? 1;
@@ -46,7 +47,7 @@ export function inProtectiveAura(state: BattleState, c: Combatant, trait: string
   if (!globalRule(state, 'featuresK19')) return false;
   return Object.values(state.combatants).some((p) => p.hp > 0 && p.side === c.side && p.traits?.includes(trait) && !p.conditions.some((x) => INCAP.includes(x))
     // Aura Expansion (Paladin 18): 30 ft.
-    && (p.id === c.id || (!!p.pos && !!c.pos && withinFt(distance(p.pos, c.pos), (p.level ?? 0) >= 18 ? 30 : 10, state))));
+    && (p.id === c.id || (!!p.pos && !!c.pos && withinFt(uzak166(state, p, c), (p.level ?? 0) >= 18 ? 30 : 10, state))));
 }
 
 export function frightenedNow(state: BattleState, c: Combatant): boolean {

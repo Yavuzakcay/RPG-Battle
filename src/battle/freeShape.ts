@@ -19,6 +19,7 @@ import { hexLabel, terrainAt } from './movement';
 import { mechanicsAt } from './spellVersion';
 import type { BattleState, Combatant } from './types';
 import { cmpCode } from '../rules/order';
+import { uzak166 } from './mesafe166';
 
 export interface FreeShape {
   /** En çok altıgen (Fire Storm: 10 küp × 4). */
@@ -78,7 +79,7 @@ export function connected(hexes: Offset[]): boolean {
 export function freeHexProblem(state: BattleState, actor: Combatant, spell: Spell, fs: FreeShape, h: Offset, first: boolean): string | null {
   if (!isInside(h, sizeOf(state))) return 'Altıgen harita dışında.';
   if (!actor.pos) return 'Büyücü haritada değil.';
-  const d = distance(actor.pos, h);
+  const d = uzak166(state, actor, h);
   if ((fs.rangeAll || first) && hexToFt(d, state) > spell.rangeFt) return `${hexLabel(h)} menzil dışında: ${hexToFt(d, state)} ft, menzil ${spell.rangeFt} ft.`;
   if (first && fs.sightFirst) {
     const t = terrainAt(state, h);
@@ -212,7 +213,7 @@ export function pathProblem(state: BattleState, actor: Combatant, spell: Spell, 
     if (path.slice(0, i).some((x) => sameHex(x, h))) return 'Duvar yolu aynı altıgenden iki kez geçemez.';
     if (i > 0 && distance(path[i - 1] as Offset, h) !== 1) return 'Duvar yolunun altıgenleri birbirine bitişik olmalı.';
   }
-  if (!actor.pos || (path[0] && hexToFt(distance(actor.pos, path[0]), state) > spell.rangeFt)) return `${spell.name}: duvarın başı menzil dışında (${spell.rangeFt} ft).`;
+  if (!actor.pos || (path[0] && hexToFt(uzak166(state, actor, path[0]), state) > spell.rangeFt)) return `${spell.name}: duvarın başı menzil dışında (${spell.rangeFt} ft).`;
   // Kuyruk K65c (sürüm 49, panelli duvarlar): her altıgen menzilde, ilk altıgen görüşte (K65a/b serbest şekille aynı kural).
   if (rules) {
     const fs: FreeShape = { maxHexes: max, rangeAll: rules.rangeAll, sightFirst: rules.sightFirst };
