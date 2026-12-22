@@ -2,6 +2,21 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## EFEKT-KESIM-1b: nefes ve alan efekti düzeltmeleri (2026-12-22; yalnız görünüm, kural ve kayıt sürümü değişmedi)
+
+- **Alfa ve Delta:** çizimde üç tam kalınlıkta ışın çıkışta üst üste binip beyaz üçgen yapıyordu. Yelpaze artık kesimde (`yelpaze`: açı, çıkış/uç kalınlığı): ışınlar ince başlar, uca doğru açılır, araları boş.
+  Çizimdeki `fan` yolu ve `nefes.yelpaze` verisi kalktı.
+- **Sigma:** soluk ikinci patlama nefes değildi; `attr20-cha` (Attribute 20 Lock, 60 ft sürekli aura) halkasıydı. Halka çizilmez (`auraGizle`); mekanik ve tehlike katmanı aynı. Öteki taş ejderhası halkaları duruyor.
+- **Omega:** koyu duman ekran karışımında kayboluyordu: normal karışım, ham renk, yoğunluk ×3.
+- **Gold Fire:** yeni `gama` kesim alanı; orman zemininde ortalama parlaklık 208 → 181 (Red Fire 181), aşırı parlak piksel %27 → %0.
+- **Black asit:** yeni `renk` kesim alanı soluk pikselleri yeşile çeker (parlaklık aynı); dört yaşın ortak sprite'ı.
+- **Fire Storm:** seçilen her altıgende bir alev (`dose`); en çok dört animasyon, altıgen sayısından bağımsız.
+- **Öteki alan büyüleri:** içerik en uzak altıgene ulaşacak kadar büyütülür (`alanIcerik` ← `node scripts/efekt-icerik.mjs`). Eksik kalanlar: Sunburst, Freezing Sphere, Ice Storm, Vitriolic Sphere, Circle of Death, Weird,
+  Fireball, Faerie Fire. Thunderwave küpü nişan altıgenine değil alanın ortasına oturur. Meteor Swarm dört noktada da patlar (eskiden yalnız hedef jetonlarda meteor). Kalıcı zeminler ve Forcecage zaten kaplıyordu.
+- **APK (kullanıcı kararı):** yeni sayfalarda 6 kare, jeton üstü 192 px, alan ve koni 256 px kabul. q75 şimdilik yok.
+- **Doğrulama:** `birlesik` ile eşitlendikten sonra typecheck, 322 ilgili test, build (ana parça 464,01 kB / 500) ve `check:harita` (166 varyant; biri zaman aşımından sonra ikinci denemede) geçti. `e2-dogrula` 222/222 (eşitlemeden önce);
+  172 şerit yeniden kesilince aynı. Tam `npm test` çalıştırılmadı; `check:ses`: dokunulmadı.
+  Görünüm: `harita/belgeler/EFEKT-KESIM-1/nefesler-2.jpg`, `buyuler-2.jpg`.
 ## MESAFE-GOVDE-2: auralar ve kalan "N ft içinde" denetimleri gövdeden, Flaming Sphere büyük hedefe çarpar (2026-12-22; kural sürümü 166, SAVE_VERSION 43 aynı)
 
 - **Kapı:** `src/battle/mesafe166.ts` `mesafe166On`: sürüm 166+ ve altıgen 5 ft'ten ince. 5 ft ızgarada (çok altıgen açıkken de) 166 = 165; 165 ve altındaki kayıtlar aynı.
