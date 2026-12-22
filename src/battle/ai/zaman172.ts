@@ -11,7 +11,7 @@ import { mechanicsAt } from '../spellVersion';
 import { boss172 } from '../duvarIzi172';
 import type { ActiveEffect, BattleEvent, BattleState, Combatant, Command } from '../types';
 import type { AiHelpers } from './actions';
-import { Y172 } from './duvar172';
+import { konsSakli, Y172 } from './duvar172';
 
 const Z = Y172.zaman;
 const averageOf = (d: string | null | undefined): number => {
@@ -53,13 +53,13 @@ export function hazirliklar(state: BattleState, actor: Combatant, spells: Spell[
   const tehdit = h.foes.reduce((n, f) => n + h.threat(f), 0);
   const eksik = Math.max(0, actor.maxHp - actor.hp);
   const out: Hazirlik[] = duvarlar.map((d) => ({ ...d, kons: true, bonus: false }));
-  if (boncuk) {
-    const sp = spells.find((x) => x.name === (boncuk as { spellName: string }).spellName);
-    out.push({ cmd: boncuk, deger: averageOf(sp?.mechanics.damage ?? undefined), kons: true, bonus: false });
+  const boncukB = boncuk ? spells.find((x) => x.name === (boncuk as { spellName: string }).spellName) : undefined;
+  if (boncuk && boncukB && !konsSakli(state, actor, spells, boncukB)) {
+    out.push({ cmd: boncuk, deger: averageOf(boncukB.mechanics.damage ?? undefined), kons: true, bonus: false });
   }
   for (const sp of spells) {
     const bonus = sp.castingTime === 'bonus';
-    if (bonus ? actor.economy.bonus : actor.economy.action) continue;
+    if ((bonus ? actor.economy.bonus : actor.economy.action) || konsSakli(state, actor, spells, sp)) continue;
     const m = mechanicsAt(state, sp);
     let deger = 0;
     if (m.kind === 'effect' && m.effect?.side === 'ally' && !suruyor(actor, sp)) {

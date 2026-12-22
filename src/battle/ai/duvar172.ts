@@ -37,6 +37,17 @@ export const duvarBuyusu = (state: BattleState, s: Spell): boolean => {
   return !!m.pathRules && !!wallPathOf(m, state) && !!m.zone?.solid;
 };
 
+/**
+ * Konsantrasyonu daha değerli bir büyüye saklar: profilin öncelik listesinde (`yz.buyuOnceligi`, tur sınırı içinde) daha önde duran ve
+ * şu an yapılabilen başka bir konsantrasyon büyüsü varken bu büyü konsantrasyonu almaz.
+ */
+export function konsSakli(state: BattleState, actor: Combatant, spells: Spell[], s: Spell): boolean {
+  const p = actor.bossProfil?.yz?.buyuOnceligi;
+  if (!s.concentration || !p || (p.turEnCok !== undefined && state.round > p.turEnCok)) return false;
+  const kendi = p.buyuler.indexOf(s.name);
+  return p.buyuler.some((n, i) => n !== s.name && (kendi < 0 || i < kendi) && spells.some((x) => x.name === n && x.concentration));
+}
+
 /** Karar başına bir kez: engeller, şimdiki hatlar ve bossa yürüme uzaklıkları. */
 interface Zemin { kapali: Set<string>; dolu: Set<string>; uzak: Map<string, number>; hat: Set<string>; dostHat: Map<string, string[]>; dostlar: Combatant[] }
 const zeminCache = new WeakMap<BattleState, Map<string, Zemin>>();
@@ -177,7 +188,7 @@ const duvarCache = new WeakMap<BattleState, Map<string, Array<{ cmd: Command; de
  */
 export function duvarAdaylari(state: BattleState, actor: Combatant, spells: Spell[], h: Yardim, dene: (cmd: Command) => { ok: boolean; state?: BattleState; events?: ReadonlyArray<{ type: string }> }): Array<{ cmd: Command; deger: number }> {
   if (!boss172(state, actor) || !state.map || !actor.pos || actor.concentration || actor.economy.action) return [];
-  const walls = spells.filter((s) => duvarBuyusu(state, s));
+  const walls = spells.filter((s) => duvarBuyusu(state, s) && !konsSakli(state, actor, spells, s));
   const foes = h.foes.filter((f) => f.pos && f.hp > 0);
   if (!walls.length || foes.length < 2) return [];
   let m = duvarCache.get(state);
