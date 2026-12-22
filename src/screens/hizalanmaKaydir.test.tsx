@@ -1,10 +1,10 @@
 /** HIZALANMA-KAYDIR: oluşturucuda eksen kaydırıcıları, denge göstergesi ve gerekçeler; kayıtlı karakterde kaydırıcı yok, değerleri aynı. */
 import { afterEach, describe, expect, it } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { Builder } from './Builder';
+import { Builder, withAlignment } from './Builder';
 import { newCharacter } from '../rules/builder';
 import { withSuggestions } from './builderDefaults';
-import { ALIGN, axesOf, equalAxes, newAlignmentAt, pointOf, startContributions, startValue, type Alignment } from '../rules/alignment';
+import { ALIGN, axesOf, equalAxes, newAlignment, newAlignmentAt, pointOf, startContributions, startValue, type Alignment } from '../rules/alignment';
 import { pickSquare, shiftAxis, withShift } from '../rules/alignmentShift';
 import { setLang, t } from '../i18n';
 
@@ -41,5 +41,14 @@ describe('HIZALANMA-KAYDIR oluşturucu', () => {
       expect(h).toContain(`${t().view.hizalanma.law} ${a.duzen}<`);
       expect(h).toContain(`${t().view.hizalanma.good} ${a.iyilik}<`);
     }
+  });
+  it('HIZALANMA-UC: kayıtlı otomatik karakterin değeri tablo değişse de sihirbazda aynı kalır; alt sınıfı değişince yeni tablodan', () => {
+    // Eski tablodan kalma başlangıç: bugünkü hesapla aynı değil.
+    const eski = newAlignment(pointOf(equalAxes(17, -9)), 'otomatik');
+    const c = { ...fresh(), hizalanma: eski };
+    expect(withAlignment({ ...c, name: 'Yeni ad' } as typeof c, c).hizalanma).toEqual(eski);
+    expect(draw(c)).toContain(`${t().view.hizalanma.good} ${eski.iyilik}<`);
+    const baska = { ...c, sheet: { ...c.sheet, subclassId: 'zafer-yemini' } };
+    expect(withAlignment(baska, c).hizalanma!.baslangic).toEqual(startValue(startContributions(baska.sheet)));
   });
 });

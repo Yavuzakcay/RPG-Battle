@@ -1,9 +1,24 @@
 # Mahşer kadrosu: tasarım notu (MAHSER-KADRO-TASLAK)
 
-**Durum:** alt sınıf seçimi ve Yol A onayı bekliyor; kod ve oyun verisi değişmedi. Kadro: `harita/belgeler/MAHSER-KADRO-TASLAK.xlsx`. Yeni mekanik yalnız bu kadro için serbesttir.
+**Durum:** 16 alt sınıf seçildi, Yol A onaylandı (kullanıcı, 2026-12-22); kod ve oyun verisi henüz değişmedi. Kadro: `harita/belgeler/MAHSER-KADRO-TASLAK.xlsx`. Yeni mekanik yalnız bu kadro için serbesttir.
 
 **Kalıp:** her varlık = Celestial (melek yükselmiş, iblis Fallen Angel) + canavar tabanı (iblis Pit Fiend, melek Solar) + geçmiş + sınıf ve alt sınıf + hayvandan bir imza
-özellik. Örnek: Hodbin = Celestial Fallen Angel + Pit Fiend + Soylu + Paladin (Zafer Töresi örnek satırda, son seçim "Alt sınıf adayları" sayfasında).
+özellik. Örnek: Hodbin = Celestial Fallen Angel + Pit Fiend + Soylu + Paladin (Zafer Töresi).
+
+**Seçilen alt sınıflar** (melek–iblis çifti aynı sınıftan olmak zorunda değil, tema önce):
+
+| İblis | Alt sınıf | Melek | Alt sınıf |
+|---|---|---|---|
+| Hodbin (Kibir) | Paladin, Zafer Töresi | Yalın (Tevazu) | Paladin, Kefaret Töresi |
+| Haris (Açgözlülük) | Rogue, Hırsız | Armağan (Cömertlik) | Warlock, Melek |
+| Hasid (Haset) | Rogue, İllüzyonist | Candan (Sevgi) | Cleric, Yakamoz Manastırı |
+| Gazab (Öfke) | Barbarian, Berserker Yolu | Rafet (Merhamet) | Monk, Azizlik Disiplini |
+| Atalet (Tembellik) | Sorcerer, Dunganga | Mahir (Gayret) | Cleric, Demirci Manastırı |
+| Semiz (Oburluk) | Barbarian, İlkelliğin Yolu | Mutedil (İtidal) | Druid, Toprak Çemberi |
+| Fettan (Şehvet) | Bard, Arzu Koleji | Duru (İffet) | Paladin, Sadakat Töresi |
+| Cebin (Korkaklık) | Fighter, Çift Dikiş | Yavuz (Cesaret) | Fighter, Yeniçeri |
+
+Seçimlerin çatışma notları ve çözüm önerileri xlsx "Ölçüm planı"nda, karar bekleyenler "Açık sorular"da.
 
 **CR:** hepsi "ölçülecek". Tahmini CR ve CR'den türetilen hedefler kaldırıldı (bkz. 5).
 
@@ -17,16 +32,16 @@ birleştirir ama yalnız Beast, geçici ve büyüsüzdür. Polymorph sınıf öz
 Depo dışı denemede Celestial Berserker'a Pit Fiend kimliği elle eklendi: silah, Rage, Berserker özellikleri, Multiattack, Magic Resistance ve Hellfire aynı
 savaşçıda çalıştı. Eksikler: tür özellikleri ve profildeki efsanevi eylem atlandı, büyü DC'si canavarınkiyle ezildi (Paladin + Solar), yapay zekâ setlerden yalnız birini oynadı.
 
-## 2. Yol A: kâğıda canavar tabanı (öneri)
+## 2. Yol A: kâğıda canavar tabanı (onaylandı)
 
 - **Eklenecek:** boss profilinde `canavarTabani` (kimlik + ekler). Savaşçıda ayrı `tabanId`; `monsterId` boş kalır. Tabanın saldırıları, Multiattack'ı, yetenekleri,
   auraları, duyuları ve büyüleri kâğıda eklenir; Attack ile Multiattack aynı eylemin iki seçeneği olur; canavar büyüsü kendi DC'siyle yapılır.
 - **Etkilenen:** `bossProfil.ts`, `create.ts`, `monsterSetup.ts`, `monsterTraits.ts`, `monsterAbilities.ts`, `shapeMonsterCore.ts`, `boss.ts`, `mc3.ts`, `ai.ts`, `MapBattle.tsx`.
 - **Yapay zekâ:** kâğıt ve canavar adayları tek havuzda puanlanır; önce güçlendirme ve Hellfire, sonra en yüksek beklenen hasar.
-- **Sürümler (tahmin):** kural sürümü 163 ya da sonraki boş numara; kayıt sürümü 43'te kalır (yeni olay gerekirse 44). Ana parçaya etkisi ≈ 0 kB (motor tembel parçada).
+- **Sürümler (tahmin):** kural sürümü 163'ten sonraki ilk boş numara (163 yüzücü ejderha ve Blood Frenzy işinin); kayıt sürümü 43'te kalır (yeni olay gerekirse 44). Ana parçaya etkisi ≈ 0 kB (motor tembel parçada).
 - **CR üst sınırı:** motor ve XP tablosu 30'da bitiyor; yalnız ölçümden 30 üstü çıkarsa uzatılır.
 - **İş: büyük, üç PR:** taban ve kurulum; büyü kaynağı ve yapay zekâ; 16 kayıt ve denge.
-- **Riskler:** `monsterId`'yi doğrudan okuyan ≈177 satır, iki setin üst üste binen gücü, yapay zekâ süresi, Rage sürerken büyü yasağı (Gazab, Rafet).
+- **Riskler:** `monsterId`'yi doğrudan okuyan ≈177 satır, iki setin üst üste binen gücü, yapay zekâ süresi, Rage sürerken taban büyüleri kapalı (SRD, karar): Gazab ve Semiz, ölçümde Rage açık ve kapalı ayrı yazılır.
 
 ## 3. Yol B: canavar kaydı, alt sınıf veriyle
 
@@ -50,4 +65,4 @@ bosslar da ucuzlar. İlk PR ölçümde takılırsa B'ye dönülür. Güç, aşa�
 ## Yolda bulunan hata (ayrı görev)
 
 Partiden sonra yerleşen auralı canavarın aurası, sahibi henüz haritada olmadığı için savaş başlamadan siliniyor (`reduce.ts` `pruneZones`). Düzeltmesi ayrı PR'da (#182), kural
-sürümü 162. Yol A bundan sonra ve ayrı onayla başlar.
+sürümü 162. Birleşti.
