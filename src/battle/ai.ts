@@ -28,6 +28,7 @@ import { ownDroppedNear } from './heldItems';
 import { TRANSMUTE_TYPES } from './sorcerer';
 import { buyucu93On } from './buyucu93Surum';
 import { dengeSifirOn } from './dengeSifirSurum';
+import { s161On } from './s161Surum';
 import { gemDogrulaOn } from './gemDogrulaSurum';
 import { omegaHolds } from './gemTam2Core';
 import { B94_KINDS, druidChoice94, paladinChoice94, rangerChoice94 } from './ai/b94';
@@ -3499,6 +3500,14 @@ function dalgicDive(state: BattleState, actor: Combatant): Command | null {
 /** GEM-IMZA-DOGRULA (140+): menzilli tehditten dalış yalnız kaçışta (can ≤ `kacisCan`); 139 ve altı her zaman. */
 const swimFlees = (state: BattleState, actor: Combatant): boolean => !gemDogrulaOn(state) || actor.hp <= actor.maxHp * K73E.kacisCan;
 
+/**
+ * BATIK-KILIT-161 (161+): kaçan (yaralı) yüzücü art arda `k161.batikTur` turunu batık bitirdiyse bu tur yüzeye çıkar, dövüşür ve yeniden dalmaz
+ * (batık düşman varken ve batık dövüşen Dalgıç'ta sınır yok). OMEGA-YZ-150'nin yer altı sınırının su altı karşılığı: savaş batıkta kilitlenmez.
+ */
+const K161 = (aiData as unknown as { k161: { batikTur: number } }).k161;
+const batikSinir = (state: BattleState, actor: Combatant): boolean => s161On(state) && (actor.batikTur ?? 0) >= K161.batikTur
+  && swimFlees(state, actor) && !hasImza(actor, 'imza_dalgic') && !foesOf(state, actor).some((f) => submerged(state, f));
+
 function waterCommand65(state: BattleState, actor: Combatant, now: Command | null): Command | null {
   if (!actor.pos || !mapHasDeepWater(state)) return null;
   if (submerged(state, actor)) {
@@ -3512,6 +3521,7 @@ function waterCommand65(state: BattleState, actor: Combatant, now: Command | nul
     };
     const air = !breathesWater(actor) && (actor.mapStatus.breath ?? 0) >= breathLimit(actor) * K73E.nefesOrani;
     if (air) { const c = up(); if (c) k73eStats.airUp++; return c; }
+    if (batikSinir(state, actor)) { const c = up(); if (c) return c; }
     if (now) return null;
     const foes = foesOf(state, actor);
     if (foes.some((f) => inWater(state, f))) return null;
@@ -3523,6 +3533,7 @@ function waterCommand65(state: BattleState, actor: Combatant, now: Command | nul
   if (!inWater(state, actor) || altitudeOf(actor) !== 0 || !hasSwimSpeed(actor, state)) return null;
   const dive: Command = { type: 'vertical_move', actorId: actor.id, toFt: -5 };
   if (rangedThreat(state, actor) && swimFlees(state, actor)) {
+    if (batikSinir(state, actor)) return null; // bu tur yüzeye çıkan yeniden dalmaz
     if (tryCmd(state, actor, dive).ok) { k73eStats.diveAvoid++; return dive; }
     return null;
   }

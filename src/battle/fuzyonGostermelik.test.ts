@@ -83,6 +83,22 @@ describe('20 füzyonun taraması', () => {
     }
   });
 
+  it('motordaki ek hasar zarı kartta da yazar (TR ve EN); Compression ve Mimicry savaş dışı notlu', () => {
+    let n = 0;
+    for (const id of YENI) for (const a of getMonster(id).attacks) for (const x of allRiders()[`${id}:${a.name}`]?.extra ?? []) {
+      n += 1;
+      const k = `${id}/action:${a.name.toLowerCase().replace(/[()]/g, '').replace(/ /g, '-')}`;
+      expect(TR[k], k).toContain(` ve ${x.dice} `);
+      expect(EN[k]?.toLowerCase(), k).toContain(`(${x.dice}) ${x.type} damage`);
+      expect(a.damage, k).toContain(`(${x.dice})`);
+    }
+    expect(n).toBe(8);
+    for (const k of ['reachhorse/trait:compression', 'ravenbaboon/trait:mimicry']) {
+      expect(TR[k], k).toMatch(/Savaş dışı/);
+      expect(EN[k], k).toMatch(/Out of combat/);
+    }
+  });
+
   it('açıklamada ebeveynin adı kalmaz', () => {
     for (const id of YENI) for (const [k, v] of Object.entries(TR)) if (k.startsWith(`${id}/`)) expect(v, k).not.toMatch(/worg|stirge|kırkaya/i);
     for (const m of fuzyonMonsters()) expect(TR[`${m.id}/action:bite`] ?? '', m.id).not.toMatch(/Worg/);

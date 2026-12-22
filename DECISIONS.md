@@ -17,6 +17,36 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Dağılım (62.244 kombinasyon, ×0,7):** True Neutral %23,2 → %22,9; en az bir ekseni ±100 başlayan %5,9 → %7,5; dokuz etiketin hepsi görülüyor. 16 alt sınıfın tablosu
   `harita/belgeler/ALIGNMENT-BASLANGIC.md`. Çarpan 0,7 olduğundan alt sınıf tek başına ±70 verir.
 - **Doğrulama:** typecheck, ilgili testler ve build geçti. Tam `npm test` çalıştırılmadı; `check:harita`, `check:ses`: dokunulmadı.
+## MELEK-UNVAN: Candan ve Rafet'in unvanı yer değiştirdi (2026-12-22; yalnız veri, kural ve kayıt sürümü değişmedi)
+
+- **Kullanıcı onayı:** `data/melek-adlari.json`'da Candan Gece Meleği / Angel of Night, Rafet Güneş Meleği / Angel of the Sun (KESIM-MELEK-NUR-2'de tersti). MAHSER-KADRO
+  belgeleriyle uyuşmazlık kapandı.
+- **Armağan:** "Irmak Meleği" → "Akarsu Meleği": kullanıcının listesinde Türkçe karşılık Akarsu; EN Angel of Stream aynı. Diğer beş unvan aynı.
+- **Bağ:** hiçbir ekran okumuyor. Doğrulama: typecheck, `melekAdlari.test.ts` ve build geçti; `check:harita`, `check:ses`: dokunulmadı.
+## BATIK-KILIT-161: batık yüzücü kilitlenmesi, "canı tam olmayana avantajlı" ve füzyon kart metinleri (2026-12-22; kural sürümü 160 → 161, SAVE_VERSION 43 aynı)
+
+- **Karar (kullanıcı):** iki düzeltme tek kural sürümünde. Tek sabit `src/battle/s161Surum.ts` `S161_VERSION`; 160 ve altı aynen.
+- **Sıra:** AURA-YERLESIM-162 bundan önce birleşti; güncel sürüm 162, bu iş 161 ve üstünde işler. Aradaki kısa sürede 162 ile başlamış savaş
+  sürerse 161 kurallarını da alır (olaylar kayıttan oynandığı için replay aynı). PR 186 çakışma işaretleriyle birleşti ve `birlesik` kısa süre
+  derlenmedi (Claude'un hatası: birleştirme komutu çakışmada durmadı); bir sonraki PR onardı.
+- **1. Batık yüzücü (yalnız yapay zekâ, iki taraf):** canı yarının altına düşen Alfa ejderhası menzilli tehditten kaçmak için dalıyor, su
+  altından yalnız nefesi dolunca vuruyor, parti ona yakından ulaşamıyor, savaş tur sınırına takılıyordu (GUMUS-KILIT-160'ın açık işi). Artık art
+  arda `data/yapay-zeka.json` `k161.batikTur` (2) turunu batık bitirdiyse o tur çıkar, dövüşür ve yeniden dalmaz (OMEGA-YZ-150'nin yer altı
+  sınırıyla aynı kalıp). Sayaç `Combatant.batikTur` `turn_ended`'den türer; yeni olay yok. Batık düşman varken ve Dalgıç'ta sınır yok.
+  - Kilitlenen beş tohumun beşi de bitiyor: Alphatiny Fighter 24, Wizard 37 ve 45; Alphanite Fighter 96; Alphanair Fighter 42.
+    Gammanite, Deltazar ve Omegazar satırları başka nedenle takılıyor, kapsam dışı.
+  - **Denenip bırakılan:** her batık turdan sonra çıkmak kilidi çözdü ama Alphatiny'yi çok zayıflattı (aşağıda %82).
+  - **⚠ Denge (Alphatiny, 30 tohum, Normal, hazırlıklı, aynı tohumlar; parti kazanma):** 160 %55 → 161 %68 (Fighter 57 → 67, Wizard 53 → 70;
+    sınır 3 olsa da %68). Ayar yapılmadı, kilit kaydı yazılmadı; Alphanair ve Alphanite 161'de ölçülmedi (denge Game Master'da).
+- **2. "With Advantage if the target doesn't have all its Hit Points" (SRD 5.2.1):** Piranha, Swarm of Piranhas, Hunter Shark, Giant Shark ve Fener
+  Yunusu'nun Bite (Anglerfish)'i. `canavar-yetenekleri.json` pasifi `yarali` (true ya da saldırı adları) mevcut `bloodFrenzy` etkisine bağlanır;
+  Wild Shape biçiminde de. Papağan Müren'in sürümsüz kaydı (FUZYON-GOSTERMELIK) aynen. `data/monsters.json` aynı.
+- **3. Kart metni (davranış aynı; `scripts/fuzyon-canavarlar.ts`):** sekiz yeni füzyonun ek zehir/ışıltı hasarı TR ve EN kartta yazar; Kollu Denizatı
+  Compression ve Kuzgun Şebek Mimicry "Savaş dışı: savaşta etkisi yok." notu aldı.
+  Dokunulmadı: eski 26'da üç kartta daha ek zehir yazmıyor (Akrep Porsuk 1d6, Kor Akrep 2d10, İp Yarasası 1d4).
+- **Doğrulama:** `src/battle/s161.test.ts`; regresyon `src/sim/s161Regresyon.test.ts` (Çöl/Kale/Mağara/Orman 1 tohum 161 = 160; Alphatiny tohum
+  24'ün 160 imzası eski kodun altınıyla aynı, 161'de biter; dört senaryonun 160 imzası da eski kodla aynı). Typecheck, ilgili testler, build (ana parça
+  461,96 kB / 500). Tam `npm test` çalıştırılmadı; `check:harita`, `check:ses`: dokunulmadı.
 
 ## MAHSER-KADRO-KALIP: kalıp, alt sınıf adayları, geçmişler, ölçüm planı (2026-12-22; yalnız belge, alt sınıf seçimi ve Yol A onayı bekliyor)
 
@@ -98,6 +128,7 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
   - Deltazar (Fighter 67): kilitlenme yok; ejderha her tur hareket edip saldırıyor, savaş 30 turda bitmiyor (uzun savaş).
   - Omegazar (Wizard 16): ejderha yanındaki baygın karakteri vuruyor, ayakta kalan tek büyücü uzaktan iyileştiriyor; Omegazar ona yürümüyor
     (Multiattack planı tam, yerine geçen kullanıma inmiş değil).
+
 ## FUZYON-GOSTERMELIK: 20 füzyonun göstermelik taraması ve düzeltmesi (2026-12-22; yeni mekanik yok, kural ve kayıt sürümü değişmedi)
 
 - **Neden:** motor bazı canavar etkilerini `<canavar>:<saldırı>` ya da canavar kimliğiyle okur. FUZYON-50 metni ebeveynden aldı, bu kayıtları

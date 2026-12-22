@@ -1500,7 +1500,7 @@
     {
      "name": "Sting",
      "bonus": 3,
-     "damage": "4 (1d6 + 1) Piercing damage.",
+     "damage": "4 (1d6 + 1) Piercing damage plus 5 (2d4) Poison damage.",
      "damageDice": "1d6+1",
      "damageType": "piercing",
      "rider": "+ 2d4 poison",
@@ -1555,7 +1555,7 @@
     {
      "name": "Bite",
      "bonus": 5,
-     "damage": "7 (1d8 + 3) Piercing damage.",
+     "damage": "7 (1d8 + 3) Piercing damage plus 7 (2d6) Poison damage.",
      "damageDice": "1d8+3",
      "damageType": "piercing",
      "rider": "+ 2d6 poison",
@@ -1625,7 +1625,7 @@
     {
      "name": "Bite (Platypus)",
      "bonus": 4,
-     "damage": "4 (1d4 + 2) Piercing damage.",
+     "damage": "4 (1d4 + 2) Piercing damage plus 3 (1d6) Poison damage.",
      "damageDice": "1d4+2",
      "damageType": "piercing",
      "rider": "+ 1d6 poison",
@@ -1787,7 +1787,7 @@
     {
      "name": "Ram",
      "bonus": 5,
-     "damage": "10 (2d6 + 3) Bludgeoning damage. If the target is a Huge or smaller creature and the flamingo giraffe moved 20+ feet straight toward it immediately before the hit, the target takes an extra 5 (2d4) Bludgeoning damage and has the Prone condition.",
+     "damage": "10 (2d6 + 3) Bludgeoning damage plus 5 (2d4) Radiant damage. If the target is a Huge or smaller creature and the flamingo giraffe moved 20+ feet straight toward it immediately before the hit, the target takes an extra 5 (2d4) Bludgeoning damage and has the Prone condition.",
      "damageDice": "2d6+3",
      "damageType": "bludgeoning",
      "rider": "+ 2d4 radiant If the target is a Huge or smaller creature and the elk moved 20+ feet straight toward it immediately before the hit, the target takes an extra 5 (2d4) Bludgeoning damage and has the Prone condition.",
@@ -2040,7 +2040,7 @@
     {
      "name": "Hooves",
      "bonus": 5,
-     "damage": "6 (1d6 + 3) Bludgeoning damage.",
+     "damage": "6 (1d6 + 3) Bludgeoning damage plus 5 (2d4) Radiant damage.",
      "damageDice": "1d6+3",
      "damageType": "bludgeoning",
      "rider": "+ 2d4 radiant",
@@ -2154,7 +2154,7 @@
     {
      "name": "Bite (Moray eel)",
      "bonus": 5,
-     "damage": "5 (1d4 + 3) Piercing damage.",
+     "damage": "5 (1d4 + 3) Piercing damage plus 4 (1d8) Poison damage.",
      "damageDice": "1d4+3",
      "damageType": "piercing",
      "rider": "+ 1d8 poison",
@@ -2303,7 +2303,7 @@
     {
      "name": "Rend",
      "bonus": 5,
-     "damage": "5 (1d4 + 3) Slashing damage.",
+     "damage": "5 (1d4 + 3) Slashing damage plus 3 (1d6) Radiant damage.",
      "damageDice": "1d4+3",
      "damageType": "slashing",
      "rider": "+ 1d6 radiant",
@@ -2482,7 +2482,7 @@
     {
      "name": "Bite (Salamander)",
      "bonus": 4,
-     "damage": "1 Piercing damage.",
+     "damage": "1 Piercing damage plus 5 (2d4) Poison damage.",
      "damageDice": "1",
      "damageType": "piercing",
      "rider": "+ 2d4 poison",
