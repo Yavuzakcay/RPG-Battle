@@ -126,7 +126,7 @@ function Temas() {
     baslik = `Yeni yaratıklar savaş jetonu ölçüsünde (altıgene göre): ${list.length}`;
     govde = <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'flex-start' }}><GoncaVeParti />{list.map((m) => <YaratikJeton key={m.id} m={m} />)}</div>;
   } else if (grup === 'malek') {
-    baslik = 'Kara Malek: yedi renk (aynı siluet; bağlanmadı)';
+    baslik = 'Kara Malek: yedi renk (aynı siluet)';
     govde = <div style={izgara('repeat(7, 1fr)')}>{Object.entries(g.karaMalek).map(([id, r]) => <Resim key={id} ad={id} dosya={r.dosya} boy={250} />)}</div>;
   } else {
     const list = fuzyonMonsters();

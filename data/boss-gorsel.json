@@ -829,6 +829,76 @@
         2048
       ],
       "zemin": "#fd01fc"
+    },
+    "malek-azurit": {
+      "dosya": "boss/malek-azurit.webp",
+      "kaynak": "kara-malek.jpg",
+      "icBosluk": "ortak",
+      "boyut": [
+        482,
+        512
+      ],
+      "zemin": "#fc00fd"
+    },
+    "malek-kizil": {
+      "dosya": "boss/malek-kizil.webp",
+      "kaynak": "kara-malek-bordo.jpg",
+      "icBosluk": "ortak",
+      "boyut": [
+        482,
+        512
+      ],
+      "zemin": "#fc00fd"
+    },
+    "malek-ak": {
+      "dosya": "boss/malek-ak.webp",
+      "kaynak": "kara-malek-kul.jpg",
+      "icBosluk": "ortak",
+      "boyut": [
+        482,
+        512
+      ],
+      "zemin": "#fc00fd"
+    },
+    "malek-altin": {
+      "dosya": "boss/malek-altin.webp",
+      "kaynak": "kara-malek-hardal.jpg",
+      "icBosluk": "ortak",
+      "boyut": [
+        482,
+        512
+      ],
+      "zemin": "#fc00fd"
+    },
+    "malek-yesim": {
+      "dosya": "boss/malek-yesim.webp",
+      "kaynak": "kara-malek-yesil.jpg",
+      "icBosluk": "ortak",
+      "boyut": [
+        482,
+        512
+      ],
+      "zemin": "#fc00fd"
+    },
+    "malek-kara": {
+      "dosya": "boss/malek-kara.webp",
+      "kaynak": "kara-malek-komur.jpg",
+      "icBosluk": "ortak",
+      "boyut": [
+        482,
+        512
+      ],
+      "zemin": "#fc00fd"
+    },
+    "malek-mor": {
+      "dosya": "boss/malek-mor.webp",
+      "kaynak": "kara-malek-mor.jpg",
+      "icBosluk": "ortak",
+      "boyut": [
+        482,
+        512
+      ],
+      "zemin": "#00ff01"
     }
   },
   "kadimEjderha": {

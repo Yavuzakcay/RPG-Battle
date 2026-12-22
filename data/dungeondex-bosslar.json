@@ -1,5 +1,5 @@
 {
- "_aciklama": "Görev BOSS-ADLARI-DEX: Dungeondex canavar kategorisindeki kâğıt bosslar (savaşta seçilebilen canavar listesine girmez). `kagit`: data/kagit-dusmanlar.json kaydı; ad, CR, AC, HP, hız, yetenekler, sınıf/seviye, saldırılar, eşyalar, Legendary Resistance, efsanevi eylemler ve Faz 2 kâğıttan ve boss profilinden, savaştaki kâğıt düşmanla aynı yoldan (src/app/sheetFoe.ts sheetFoeCombatant) Dungeondex açılırken türetilir; burada yalnız liste ve kısa özet. Görsel boss profilinin `gorsel` anahtarıyla data/boss-gorsel.json'dan. `ozet`: TR/EN kısa betimleme (savaş tarzı; hikâye ve nerede çıktığı yazılmaz).",
+ "_aciklama": "Görev BOSS-ADLARI-DEX: Dungeondex canavar kategorisindeki kâğıt bosslar (savaşta seçilebilen canavar listesine girmez). `kagit`: data/kagit-dusmanlar.json kaydı; ad, CR, AC, HP, hız, yetenekler, sınıf/seviye, saldırılar, eşyalar, Legendary Resistance, efsanevi eylemler ve Faz 2 kâğıttan ve boss profilinden, savaştaki kâğıt düşmanla aynı yoldan (src/app/sheetFoe.ts sheetFoeCombatant) Dungeondex açılırken türetilir; burada yalnız liste ve kısa özet. Görsel boss profilinin `gorsel` anahtarıyla data/boss-gorsel.json'dan. `ozet`: TR/EN kısa betimleme (savaş tarzı; hikâye ve nerede çıktığı yazılmaz). `ad` (isteğe bağlı): arayüz diline göre görünen ad (yoksa kâğıttaki ad). Görev KARA-MALEK-KAGIT: Malek'in yedi hâli (referans sırayla; metin hikâyeyi de içerir, kullanıcı kararı).",
  "bosslar": [
   {
    "kagit": "hex",
@@ -20,6 +20,83 @@
    "ozet": {
     "tr": "Drow soyundan bir büyücü; Wizard, Sorcerer ve Warlock büyülerini harmanlayan bir kontrolcü. Yanılsama, korku ve zihin büyüleriyle savaş alanını yönetir, gölgeler arasında kayarak mesafesini korur. Zihin Bükücü ile düşmanların zihnine atlayıp onları kendi dostlarına saldırtır. Canı yarıya inince ikinci evresine geçer.",
     "en": "A Drow spellcaster who blends Wizard, Sorcerer and Warlock magic into a battlefield controller. Rules the fight with illusion, fear and mind magic and keeps its distance by slipping through shadows. With Mindbender it leaps into its foes' minds and turns them against their own allies. At half Hit Points it enters a second phase."
+   }
+  },
+  {
+   "kagit": "malek-azurit",
+   "ad": {
+    "tr": "Azurit Malek",
+    "en": "Malek the Azurite"
+   },
+   "ozet": {
+    "tr": "Malek, göğe ait bir enkazın başında aklını yitirip ölümsüzleşmiş kadim bir büyücüdür: Bataklık'ta kendi adıyla anılan kraterdeki gemiyi söktü, parçalarını etine taktı. Asa, yüzük, tılsım taşımaz; gereci kendi bedenidir. Bütün bilinçli canlıları tek bir zihinde toplayıp dünyayı dışarıdan gelecek tehditlere karşı savunacağına inanır; kendini kurtarıcı sayar. Azurit hâli konuşmaz. Lacivert cübbesinin altından çıkan mekanik pençelerle dövüşür, ham kuvvetle ezer; dokunduğunu olduğu yerde dondurur. Gözleri camgöbeği yanar.",
+    "en": "Malek is an ancient mage who lost his mind and his mortality over a wreck that fell from the sky: he stripped the ship in the swamp crater that now bears his name and set its parts into his own flesh. He carries no staff, ring or charm; his body is his instrument. He means to gather every thinking creature into a single mind that can guard the world against what may come from beyond, and he takes himself for its savior. The Azurite form does not speak. It fights with the mechanical claws under its deep blue robe, crushes with raw force and freezes in place whatever it touches. Its eyes burn cyan."
+   }
+  },
+  {
+   "kagit": "malek-kizil",
+   "ad": {
+    "tr": "Kızıl Malek",
+    "en": "Malek the Crimson"
+   },
+   "ozet": {
+    "tr": "Malek, göğe ait bir enkazın başında aklını yitirip ölümsüzleşmiş kadim bir büyücüdür: Bataklık'ta kendi adıyla anılan kraterdeki gemiyi söktü, parçalarını etine taktı. Asa, yüzük, tılsım taşımaz; gereci kendi bedenidir. Bütün bilinçli canlıları tek bir zihinde toplayıp dünyayı dışarıdan gelecek tehditlere karşı savunacağına inanır; kendini kurtarıcı sayar. Kızıl hâli öfkedir. Bordo cübbeli, kırmızı gözlü bu beden ateşten başka söz bilmez; yedi hâlin en yıkıcısı ve en kırılganıdır. Yaktığı kimi zaman ayağa kalkıp ona hizmet eder.",
+    "en": "Malek is an ancient mage who lost his mind and his mortality over a wreck that fell from the sky: he stripped the ship in the swamp crater that now bears his name and set its parts into his own flesh. He carries no staff, ring or charm; his body is his instrument. He means to gather every thinking creature into a single mind that can guard the world against what may come from beyond, and he takes himself for its savior. The Crimson form is rage. Red-eyed in a robe of dark wine, it knows no word but fire; it is the most ruinous of the seven and the most fragile. What it burns sometimes rises to serve it."
+   }
+  },
+  {
+   "kagit": "malek-yesim",
+   "ad": {
+    "tr": "Yeşim Malek",
+    "en": "Malek the Jade"
+   },
+   "ozet": {
+    "tr": "Malek, göğe ait bir enkazın başında aklını yitirip ölümsüzleşmiş kadim bir büyücüdür: Bataklık'ta kendi adıyla anılan kraterdeki gemiyi söktü, parçalarını etine taktı. Asa, yüzük, tılsım taşımaz; gereci kendi bedenidir. Bütün bilinçli canlıları tek bir zihinde toplayıp dünyayı dışarıdan gelecek tehditlere karşı savunacağına inanır; kendini kurtarıcı sayar. Yeşim hâli çürütür. Yeşil cübbesinden spor ve asit sızar, bastığı yer yaşanmaz olur; savaşı kazanmaz, rakibinin tükenmesini bekler. Ona vuran, vurduğuna pişman olur.",
+    "en": "Malek is an ancient mage who lost his mind and his mortality over a wreck that fell from the sky: he stripped the ship in the swamp crater that now bears his name and set its parts into his own flesh. He carries no staff, ring or charm; his body is his instrument. He means to gather every thinking creature into a single mind that can guard the world against what may come from beyond, and he takes himself for its savior. The Jade form rots. Spores and acid seep from its green robe and the ground it stands on turns foul; it does not win a fight so much as wait for its foes to wither. Those who strike it regret the blow."
+   }
+  },
+  {
+   "kagit": "malek-altin",
+   "ad": {
+    "tr": "Altın Malek",
+    "en": "Malek the Golden"
+   },
+   "ozet": {
+    "tr": "Malek, göğe ait bir enkazın başında aklını yitirip ölümsüzleşmiş kadim bir büyücüdür: Bataklık'ta kendi adıyla anılan kraterdeki gemiyi söktü, parçalarını etine taktı. Asa, yüzük, tılsım taşımaz; gereci kendi bedenidir. Bütün bilinçli canlıları tek bir zihinde toplayıp dünyayı dışarıdan gelecek tehditlere karşı savunacağına inanır; kendini kurtarıcı sayar. Altın hâli yerinde duramaz. Hardal cübbesi bir yıldırımdan ötekine savrulur, göz açıp kapayana dek başka yerdedir; ardında gök gürültüsü ve sekerek çoğalan şimşek kalır.",
+    "en": "Malek is an ancient mage who lost his mind and his mortality over a wreck that fell from the sky: he stripped the ship in the swamp crater that now bears his name and set its parts into his own flesh. He carries no staff, ring or charm; his body is his instrument. He means to gather every thinking creature into a single mind that can guard the world against what may come from beyond, and he takes himself for its savior. The Golden form cannot keep still. Its mustard robe whips from one bolt to the next and it is elsewhere before the eye can follow, leaving thunder and leaping lightning behind."
+   }
+  },
+  {
+   "kagit": "malek-ak",
+   "ad": {
+    "tr": "Ak Malek",
+    "en": "Malek the White"
+   },
+   "ozet": {
+    "tr": "Malek, göğe ait bir enkazın başında aklını yitirip ölümsüzleşmiş kadim bir büyücüdür: Bataklık'ta kendi adıyla anılan kraterdeki gemiyi söktü, parçalarını etine taktı. Asa, yüzük, tılsım taşımaz; gereci kendi bedenidir. Bütün bilinçli canlıları tek bir zihinde toplayıp dünyayı dışarıdan gelecek tehditlere karşı savunacağına inanır; kendini kurtarıcı sayar. Ak hâli sabırlıdır. Kül beyazı cübbesiyle bekler, büyüleri daha söylenirken susturur, partiyi görünmez duvarlarla böler ve soğuğun işini bitirmesine izin verir.",
+    "en": "Malek is an ancient mage who lost his mind and his mortality over a wreck that fell from the sky: he stripped the ship in the swamp crater that now bears his name and set its parts into his own flesh. He carries no staff, ring or charm; his body is his instrument. He means to gather every thinking creature into a single mind that can guard the world against what may come from beyond, and he takes himself for its savior. The White form is patient. It waits in its ash-white robe, silences spells while they are still being spoken, splits its enemies with unseen walls and lets the cold finish the work."
+   }
+  },
+  {
+   "kagit": "malek-mor",
+   "ad": {
+    "tr": "Mor Malek",
+    "en": "Malek the Violet"
+   },
+   "ozet": {
+    "tr": "Malek, göğe ait bir enkazın başında aklını yitirip ölümsüzleşmiş kadim bir büyücüdür: Bataklık'ta kendi adıyla anılan kraterdeki gemiyi söktü, parçalarını etine taktı. Asa, yüzük, tılsım taşımaz; gereci kendi bedenidir. Bütün bilinçli canlıları tek bir zihinde toplayıp dünyayı dışarıdan gelecek tehditlere karşı savunacağına inanır; kendini kurtarıcı sayar. Mor hâli fısıldar. Eflatun gözleriyle bakışı yakaladığında akla korku ve yalan doldurur; dostu dosta düşürür, en sağlam savaşçıyı bile olduğu yerde şaşkın bırakır.",
+    "en": "Malek is an ancient mage who lost his mind and his mortality over a wreck that fell from the sky: he stripped the ship in the swamp crater that now bears his name and set its parts into his own flesh. He carries no staff, ring or charm; his body is his instrument. He means to gather every thinking creature into a single mind that can guard the world against what may come from beyond, and he takes himself for its savior. The Violet form whispers. Once its lilac gaze catches yours it pours fear and lies into the mind, sets friend against friend and leaves even the steadiest warrior standing dazed."
+   }
+  },
+  {
+   "kagit": "malek-kara",
+   "ad": {
+    "tr": "Kara Malek",
+    "en": "Malek the Black"
+   },
+   "ozet": {
+    "tr": "Malek, göğe ait bir enkazın başında aklını yitirip ölümsüzleşmiş kadim bir büyücüdür: Bataklık'ta kendi adıyla anılan kraterdeki gemiyi söktü, parçalarını etine taktı. Asa, yüzük, tılsım taşımaz; gereci kendi bedenidir. Bütün bilinçli canlıları tek bir zihinde toplayıp dünyayı dışarıdan gelecek tehditlere karşı savunacağına inanır; kendini kurtarıcı sayar. Kara Malek son hâldir; altı renkli hâl yenilmeden ortaya çıkmaz. Çekirdeğin altı parçasını kömür rengi cübbesinin altında birleştirmiştir: öteki hâllerin toplamıdır. Ölüleri kaldırır, zamanı durdurur, zayıf büyüleri hiç hissetmez. Güçlü bulduğuna önce saf değiştirmeyi teklif eder.",
+    "en": "Malek is an ancient mage who lost his mind and his mortality over a wreck that fell from the sky: he stripped the ship in the swamp crater that now bears his name and set its parts into his own flesh. He carries no staff, ring or charm; his body is his instrument. He means to gather every thinking creature into a single mind that can guard the world against what may come from beyond, and he takes himself for its savior. Malek the Black is the last form and does not appear until the six colored ones have fallen. Beneath a robe the color of coal it has joined all six shards of the core: it is the sum of the others. It raises the dead, halts time and does not even feel lesser spells. To those it finds strong, it first offers a place at its side."
    }
   }
  ]

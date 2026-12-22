@@ -3205,6 +3205,67 @@
      }
     }
    }
+  },
+  "malek-kizil": {
+   "pasif": {
+    "name": "Çekirdek: Üç Tepki",
+    "icon": "✴",
+    "pkReactive": true
+   }
+  },
+  "malek-ak": {
+   "pasif": {
+    "name": "Çekirdek: Üç Tepki",
+    "icon": "✴",
+    "pkReactive": true
+   }
+  },
+  "malek-altin": {
+   "pasif": {
+    "name": "Çekirdek: Üç Tepki",
+    "icon": "✴",
+    "pkReactive": true
+   }
+  },
+  "malek-yesim": {
+   "pasif": {
+    "name": "Çekirdek: Üç Tepki, Geri Tepen Kabuk",
+    "icon": "✴",
+    "pkReactive": true,
+    "k109": {
+     "meleeRetaliate": {
+      "dice": "4d6",
+      "type": "acid"
+     }
+    }
+   }
+  },
+  "malek-mor": {
+   "pasif": {
+    "name": "Çekirdek: Üç Tepki",
+    "icon": "✴",
+    "pkReactive": true
+   }
+  },
+  "malek-azurit": {
+   "pasif": {
+    "name": "Çekirdek: Üç Tepki",
+    "icon": "✴",
+    "pkReactive": true
+   }
+  },
+  "malek-kara": {
+   "pasif": {
+    "name": "Çekirdek: Üç Tepki, Geri Tepen Kabuk",
+    "icon": "✴",
+    "pkReactive": true,
+    "k109": {
+     "meleeRetaliate": {
+      "dice": "4d6",
+      "type": "necrotic"
+     }
+    }
+   }
   }
  }
 }
