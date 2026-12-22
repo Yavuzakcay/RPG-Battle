@@ -17,6 +17,17 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Ölçüm aracı:** `sim:boss -- --katki` (`src/sim/katki.ts`).
 - **Test listesi:** altı eski kâğıt boss regresyonu canavar tabanlı kâğıtları gezmez (kayıtlar altınlardan sonra eklendi); altınlar değişmedi.
 - **Doğrulama:** typecheck, build (ana parça 464,01 kB / 500); motor, kural ve veri 5498 geçti, 1 atlandı; 64 regresyon dosyası 326/326. Tam `npm test` çalıştırılmadı; `check:harita` ve `check:ses`: dokunulmadı.
+## YZ-BAGISIKLIK: yapay zekâ boş saldırmaz, bıraktığı yere dönmez (2026-12-22; kural sürümü 170, SAVE_VERSION 43 aynı)
+
+- **Kapsam (kullanıcı kararı):** yalnız yapay zekâ kararı, iki taraf, genel kural; yaratık adına özel kod yok. Oyuncu komutları ve motor kuralları aynı. 167 ve 168 başka işlere ayrıldı.
+- **Boş saldırı:** hedefin hasar türüne ya da büyüsüz silaha bağışık olduğu, 0 hasar verecek ve hiçbir etki (durum, süren etki, itme, ışınlama) bırakmayacak saldırı aday değil (`src/battle/ai/bagisik170.ts` `bosSaldiri`). Ek hasar (alev, Sneak Attack) motorun kuru çalıştırmasından okunur.
+- **Boş sayılmayan:** ek etkisi olan vuruş (Prone, itme); smite, Eldritch Smite ya da Stunning Strike'a kapı açan yakın dövüş isabeti. Silah ustalığının Sap ve Vex işareti etki sayılmaz.
+- **Menzilli sayılma:** bütün menzilli silahları boşa gidecek karakter düşmandan uzak durmaz, yaklaşır.
+- **Geri dönüş:** yaratık bu tur bıraktığı yere aynı irtifada dönmez. Kural istisnasızdır: vurup eski yerine çekilme de yok. İz `Combatant.turIzi`; reducer hareket ve atlamada yazar, tur bitince siler, olay yok.
+- **Tek kapı:** ikisi de `ai.ts` `tryCmd` içinde (`yz170`).
+- **Sonuç** (Kara Malek, 20 savaş): 0 hasarlı isabet 472 → 0, geri dönüş 327 → 0; **bitmeyen savaş 4 → 6, yani kilit açılmadı**. Kalan neden karşı hasar: yapay zekâ Kara'ya vurmayı kendine zarar sayıp itmeyi seçiyor (DENGE.md). Çözümü kullanıcı kararı.
+- **Doğrulama:** 160–166 ve 169 imzaları dört senaryoda, 5 ft ve 3 ft ızgarada aynı.
+
 ## EFEKT-KESIM-1d: canavar alanlarında da %65 opaklık sınırı (2026-12-22; yalnız görünüm, kural ve kayıt sürümü değişmedi)
 
 - 1c'nin sınırı (yarıçapı 30 ft'ten büyük alan en çok %65 opak) EFEKT-BAGLA-1'in ayrı yoldan çizdiği canavar alanlarına da uygulanıyor. Tek kural ve tek veri: `fxPlan.ts` `bigArea` + `buyukAlan`; `monsterFx.ts` ona `Kit.limit`
