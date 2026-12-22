@@ -2,6 +2,57 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## AURA-YERLESIM-162: partiden sonra yerleşen canavarın aurası siliniyordu (2026-12-22; motor hata düzeltmesi, kural sürümü 162, kayıt sürümü 43 aynı)
+
+- **Hata:** canavarın alan olarak kurulan aurası savaş başında, savaşçılar haritaya konmadan yazılıyor. `reduce.ts` `pruneZones` her olaydan sonra konumu olmayan sahibin
+  alanını sildiği için ilk yerleştirme, henüz konmamış canavarların aurasını kalıcı siliyordu. Çok altıgen açıkken büyük gövdeler önce konduğundan onlar kurtuluyordu.
+- **Düzeltme (162+):** yerleşmeyi bekleyen sahibin alanı durur (konum yokken altıgeni yok, kimseyi etkilemez), sahip konunca işler. Ölen, kaybolan, sürülen ve haritadan
+  ayrılan (`offFloor`: kat değişimi, çekilme, ele geçirme) sahibin alanı eskisi gibi biter. 161 ve altı aynen (kayıt ve replay). Tek sabit `src/battle/auraYerlesimSurum.ts`.
+- **Tarama:** 470 canavarın (SRD + katalog) hepsi, 5. seviye standart parti, tohum 1. 13 kayıtta alan olarak kurulan aura var:
+  Gibbering Mouther (Aberrant Ground, Gibbering), Sea Hag (Vile Appearance), Salamander, Balor, Azer Sentinel ve Fire Elemental (Fire Aura), Pit Fiend (Fear Aura), Ghast ve Hezrou (Stench),
+  Dragon of Hexonia A ve B (Kıta Ölçeği), Cursed Oathbreaker (Aura of Dread), Walking Grove (Tangled Roots).
+
+  | Harita | 161'de aurasını kaybeden | 162 |
+  |---|---|---|
+  | Kale Avlusu (5 ft) | 13'ün 13'ü | 0 |
+  | Çöl, Patika, Lav Adaları (3 ft) | 4: Gibbering Mouther, Sea Hag, Azer Sentinel, Ghast | 0 |
+
+  Etki olarak yürüyen auralar (`syncAuras`; taş ejderhalar, katalog aura etkileri) alan değildir, bu hatadan etkilenmiyordu.
+- **Gerçek davranış değişimi:** auralı canavarlı savaşta 162 imzası 161 ile aynı olmak zorunda değil; canavarlar metinlerindeki güce kavuştu. Aurasız savaşta 162 = 161.
+- **Regresyon (4 senaryo, 1 tohum):** Çöl ve Kale (aurasız) 161 = 162; Dungeon merdiven ve Lav Salonu'nda canavar aurası 0 → 3, savaş çökmeden bitiyor, imza değişiyor (merdivende
+  test fikstürünün tek tohumunda rastlantıyla aynı, gerçek alt sınıf paketleriyle farklı).
+- **Numara:** 160 GUMUS-KILIT-160'a ayrıldı (ayrı PR); 161 bu işte kullanılmadı.
+- **Denge:** yeniden ölçülmedi; etkilenen satırlar DENGE.md'de.
+- **Doğrulama:** typecheck, ilgili testler (auraYerlesim162, regresyon, 16 ilgili dosya; modulBaslatma ve kancaYaprak dahil) ve build geçti (ana parça 461,96 kB / 500). Tam `npm test`
+  çalıştırılmadı; `check:harita`, `check:ses`: dokunulmadı.
+
+## GUMUS-KILIT-160: yerine geçen kullanıma inmiş Multiattack'ta yaklaşma (2026-12-22; kural sürümü 159 → 160, SAVE_VERSION 43 aynı)
+
+- **Neden (teşhis, 2026-12-22):** Gümüş Kadim (k29-buzul-acik, 20. seviye) 159'da 30 tohumun 11 / 10'unda tur sınırına takılıyordu.
+  Tek tohum günlüğü (tohum 2, Fighter): ejderha 30 tur aynı yerde (28,6) kalıyor, her tur Multiattack'ı yalnız Paralyzing Breath'e iniyor
+  (bir Rend'in yerine; erişimde düşman olmadığından kalan iki Rend boşa), parti sürekli felçli, kimse ölmüyor. GOVDE-158'den beri koni
+  gövde kenarından çıktığı için 90 ft'lik nefes partiye uzaktan yetişiyor; iki yaklaşma kuralı da bu durumu kapsamıyordu: DENGE-SIFIR
+  yalnız büyüye inmiş plan, GOVDE-158 yalnız Multiattack olmayan hamle.
+- **Ne (160, yalnız yapay zekâ kararı, iki taraf için aynı yol):** Multiattack planında Multiattack'ın kendi saldırılarından (`names`)
+  hiçbiri yoksa (plan yalnız yerine geçen büyü olmayan kullanıma, alan saldırısına ya da ek kullanıma inmiş) canavar DENGE-SIFIR kuralıyla
+  yürür: düşmana bitişik, güvenli en ucuz yerler, oradaki en iyi aday şimdikinden iyiyse (`ai.ts` `yerineOnly`). Eşik `data/yapay-zeka.json`
+  `dengeSifir.yerineOran` 1 (DENGE-SIFIR'ın 1,25'i değil): yerine geçen kullanım yakında da planda kalır, Rend'ler eklenir. Tohum 2'de yakın
+  yerde Paralyzing Breath + 2 Rend 412, uzakta yalnız nefes 363; 1,25 eşiği (455) yürümeyi engelliyordu. Kural (SRD), veri ve GOVDE-158'in
+  yürüme kuralı değişmedi (kullanıcı: Y kuralı daraltılmaz). Tek sabit `src/battle/gumusKilitSurum.ts`; 159 ve altı aynen.
+- **Doğrulama:** typecheck; `gumusKilit160.test.ts` (Yetişkin Gümüş: 159'da uzaktan yalnız nefes, 160'ta bitişik yere yürür),
+  `dengeSifir`, `govde158`, `determinizm` (sürüm sabitlemesi 159 → 160), `bossDengeKilit`, `modulBaslatma` + `kancaYaprak` yeşil; hızlı
+  regresyon `src/sim/gumusKilit160Regresyon.test.ts` (Çöl/Kale/Mağara/Orman, 1 tohum: 160 = 159) yeşil; eski kod (birlesik) ile yeni kodun
+  159 imzası dört senaryoda aynı; build yeşil (ana parça 461,96 kB / 500 kB). `check:harita`, `check:ses` dokunulmadı; tam `npm test` yok.
+- **Gümüş Kadim tur sınırı (30 tohum, Normal, hazırlıklı kol):** 159'da Fighter z11 / Wizard z10 → 160'ta z0 / z0 (kazanma %10 / %10,
+  ort. tur 10). Denge ayarı yapılmadı ve kilit kaydı yazılmadı (kullanıcı kararı 2026-12-22: renkli ve taş ejderha dengesini Game Master
+  kontrol edecek; 40 satırlık ölçüm, hedef tablo ve `sim-boss.json` ayarı yok).
+- **GEM-KADEME'nin "bekliyor" 6 satırı (159, aynı tohumlar kayıtla birebir):** hiçbiri bu kalıpta değil, 160 onları kapsamıyor, düzeltme yok:
+  - Alphatiny (Fighter 24, Wizard 37, 45), Alphanite (Fighter 96), Alphanair (Fighter 42; eşlikçi Alphatiny): canı kaçış eşiğinin altına
+    düşen yüzücü ejderha su altında batık kalıp turunu boş geçiriyor, ayakta kalan karakter batığa ulaşamıyor (K73e/GEM-IMZA-DOGRULA kaçış kuralı).
+  - Gammanite (Fighter 51): 4 HP'lik ejderha ile tam canlı son karakter birbirine ulaşamıyor; ikisi de 20 tur boş geçiyor (dag-karakol'da karşılıklı erişimsizlik).
+  - Deltazar (Fighter 67): kilitlenme yok; ejderha her tur hareket edip saldırıyor, savaş 30 turda bitmiyor (uzun savaş).
+  - Omegazar (Wizard 16): ejderha yanındaki baygın karakteri vuruyor, ayakta kalan tek büyücü uzaktan iyileştiriyor; Omegazar ona yürümüyor
+    (Multiattack planı tam, yerine geçen kullanıma inmiş değil).
 ## FUZYON-GOSTERMELIK: 20 füzyonun göstermelik taraması ve düzeltmesi (2026-12-22; yeni mekanik yok, kural ve kayıt sürümü değişmedi)
 
 - **Neden:** motor bazı canavar etkilerini `<canavar>:<saldırı>` ya da canavar kimliğiyle okur. FUZYON-50 metni ebeveynden aldı, bu kayıtları
