@@ -2,6 +2,21 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## MESAFE-GOVDE-3FT: 3 ft ızgarada mesafe gövdeden, çağrı yeri gövdenin dışında (2026-12-22; kural sürümü 165, SAVE_VERSION 43 aynı)
+
+- **Kapı:** `src/battle/mesafe165.ts` `mesafe165On`: sürüm 165+ ve altıgen 5 ft'ten ince. 5 ft ızgarada (çok altıgen açıkken de) ve tek altıgenli gövdede sonuç 164 ile aynı.
+- **Beş mesafe hatası (kaynak: 3 ft matrisi):** Arcane Hand'in 5 ft'i, yaratığa bağlı alan (Conjure Elemental, Spirit Guardians, canavar alanları, ışık), Tree Stride'ın ağaca bitişikliği ve
+  duyu menzilleri (Blindsight, Truesight, Tremorsense…) gövdenin en yakın altıgeninden; Control Water girdabı ft toplanıp bir kez yuvarlanır (slot 7: 24 ft).
+- **Çağrı yeri (kaynak: CANAVAR-EFEKT-TARAMA, `src/battle/cagriYeri165.ts`):** boş yer çağıranın gövdesinin dışında, çağrılanın bütün gövdesi sığacak biçimde aranır. Bone Keeper, Leech Mother ve
+  Walking Grove 3 ft'te hiç çağıramıyordu. Aynı kalıptan taranıp düzeltilenler: Orc Hornblower, Horned Huntsman, Mirage, Wraith, Treant, Cerbones iskeletleri, Gonca-i Bükrek kıvrımları, Living Inn/Throne kalbi,
+  Cursed Executioner'ın saklı başı, jöle ve uzuv bölünmesi, ek paket `cagir` ilkeli, haritanın çağrıları (kum pususu, ork takviyesi, kemik yığını, buz mühür).
+- **Değişmeyenler:** büyüyle çağırma (K69'dan beri gövdeye bakıyor), cesetten/yerinde kalkanlar (likantrop, vampir, Ember Egg, Finger of Death).
+- **Ölçüm:** 5 ft matris 6615/6615 (aynı), 3 ft matris 6583 → 6614 (32 yanlış → 1: Thunderwave, sahne kusuru). 160–164 imzaları iki ızgarada, dört senaryoda 165 öncesi ağaçla aynı.
+- **Denge ayrıca ayarlanmadı:** 3 ft'te 10 tohumluk yoklama (Normal liste, parti kazanması 164 → 165): Bone Keeper %100 → %100, Leech Mother %0 → %40 (çağırmaya eylem harcıyor),
+  Walking Grove %0 → %0. Listeler 3 ft'te zaten hedef aralığın (%45–65) dışında; 10 tohum kesin sonuç değil.
+- **Düzeltilmedi (kullanıcı kararı):** Flaming Sphere'in Large+ hedefe çarpması, etki auralarının merkezi (`auraGap`, K69), dokunma ve "N ft içinde" denetimlerinin bir bölümü, yüzey tepkimesinin yalnız çapaya
+  bakması. Liste `harita/belgeler/MEKANIK-MATRIS-3FT.md`.
+
 ## MATRIS-SAHNE: mekanik matris kendi 5 ft haritasında, 3 ft ayrı ölçülüyor (2026-12-22; sürüm yok, oyun kodu aynı)
 
 - **Sorun:** matris sahnesi `kale-onu` haritasıyla kuruluyordu. Harita 145'ten beri 3 ft altıgenle açılıyor, konumlar ve beklenenler 5 ft altıgenle yazılıydı; 162'de 295 satır yanlış
