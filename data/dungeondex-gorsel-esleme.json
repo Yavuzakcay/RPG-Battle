@@ -2297,19 +2297,22 @@
     "kara-malek-mor": {"kaynak":"jeton","ref":"boss/kara-malek-mor.webp","durum":"var","ad":"kara-malek-mor","not":"bağlanmamış (Kara Malek)"},
     "kasgarli-mamut": {"kaynak":"jeton","ref":"boss/kasgarli-mamut.webp","durum":"var","ad":"kasgarli-mamut","not":"bağlanmamış (NPC)"},
     "kasgarli-mamut-arena": {"kaynak":"jeton","ref":"boss/kasgarli-mamut-arena.webp","durum":"var","ad":"kasgarli-mamut-arena","not":"bağlanmamış (NPC)"},
-    "melek-adalet-sahin": {"kaynak":"jeton","ref":"boss/melek-adalet-sahin.webp","durum":"var","ad":"melek-adalet-sahin","not":"bağlanmamış (melek)"},
-    "melek-merhamet-gazel": {"kaynak":"jeton","ref":"boss/melek-merhamet-gazel.webp","durum":"var","ad":"melek-merhamet-gazel","not":"bağlanmamış (melek)"},
-    "melek-umut-yunus": {"kaynak":"jeton","ref":"boss/melek-umut-yunus.webp","durum":"var","ad":"melek-umut-yunus","not":"bağlanmamış (melek)"},
-    "melek-sevgi-kugu": {"kaynak":"jeton","ref":"boss/melek-sevgi-kugu.webp","durum":"var","ad":"melek-sevgi-kugu","not":"bağlanmamış (melek)"},
-    "melek-sabir-fil": {"kaynak":"jeton","ref":"boss/melek-sabir-fil.webp","durum":"var","ad":"melek-sabir-fil","not":"bağlanmamış (melek)"},
-    "melek-tevazu-tavus": {"kaynak":"jeton","ref":"boss/melek-tevazu-tavus.webp","durum":"var","ad":"melek-tevazu-tavus","not":"bağlanmamış (melek)"},
-    "melek-cesaret-aslan": {"kaynak":"jeton","ref":"boss/melek-cesaret-aslan.webp","durum":"var","ad":"melek-cesaret-aslan","not":"bağlanmamış (melek)"},
+    "melek-gayret": {"kaynak":"jeton","ref":"boss/melek-gayret.webp","durum":"var","ad":"melek-gayret","not":"bağlanmamış (melek)"},
+    "melek-merhamet": {"kaynak":"jeton","ref":"boss/melek-merhamet.webp","durum":"var","ad":"melek-merhamet","not":"bağlanmamış (melek)"},
+    "melek-sevgi": {"kaynak":"jeton","ref":"boss/melek-sevgi.webp","durum":"var","ad":"melek-sevgi","not":"bağlanmamış (melek)"},
+    "melek-iffet": {"kaynak":"jeton","ref":"boss/melek-iffet.webp","durum":"var","ad":"melek-iffet","not":"bağlanmamış (melek)"},
+    "melek-itidal": {"kaynak":"jeton","ref":"boss/melek-itidal.webp","durum":"var","ad":"melek-itidal","not":"bağlanmamış (melek)"},
+    "melek-tevazu": {"kaynak":"jeton","ref":"boss/melek-tevazu.webp","durum":"var","ad":"melek-tevazu","not":"bağlanmamış (melek)"},
+    "melek-cesaret": {"kaynak":"jeton","ref":"boss/melek-cesaret.webp","durum":"var","ad":"melek-cesaret","not":"bağlanmamış (melek)"},
+    "melek-comertlik": {"kaynak":"jeton","ref":"boss/melek-comertlik.webp","durum":"var","ad":"melek-comertlik","not":"bağlanmamış (melek)"},
     "cuggul-light-1": {"kaynak":"jeton","ref":"boss/cuggul-light-1.webp","durum":"var","ad":"cuggul-light-1","not":"bağlanmamış (cuggul)"},
     "cuggul-light-2": {"kaynak":"jeton","ref":"boss/cuggul-light-2.webp","durum":"var","ad":"cuggul-light-2","not":"bağlanmamış (cuggul)"},
     "cuggul-light-3": {"kaynak":"jeton","ref":"boss/cuggul-light-3.webp","durum":"var","ad":"cuggul-light-3","not":"bağlanmamış (cuggul)"},
     "cuggul-light-boss": {"kaynak":"jeton","ref":"boss/cuggul-light-boss.webp","durum":"var","ad":"cuggul-light-boss","not":"bağlanmamış (cuggul)"},
     "dragonborn-ara-form-erkek": {"kaynak":"jeton","ref":"boss/dragonborn-ara-form-erkek.webp","durum":"var","ad":"dragonborn-ara-form-erkek","not":"bağlanmamış (Dragonborn ara form)"},
-    "dragonborn-ara-form-kadin": {"kaynak":"jeton","ref":"boss/dragonborn-ara-form-kadin.webp","durum":"var","ad":"dragonborn-ara-form-kadin","not":"bağlanmamış (Dragonborn ara form)"}
+    "dragonborn-ara-form-kadin": {"kaynak":"jeton","ref":"boss/dragonborn-ara-form-kadin.webp","durum":"var","ad":"dragonborn-ara-form-kadin","not":"bağlanmamış (Dragonborn ara form)"},
+    "iblis-cebin": {"kaynak":"jeton","ref":"boss/iblis-cebin.webp","durum":"var","ad":"iblis-cebin","not":"bağlanmamış (iblis)"},
+    "sunak-armadillo": {"kaynak":"jeton","ref":"boss/sunak-armadillo.webp","durum":"var","ad":"sunak-armadillo","not":"bağlanmamış (sunak)"}
   }
  }
 }

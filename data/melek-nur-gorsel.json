@@ -1,9 +1,9 @@
 {
- "_not": "KESIM-MELEK-NUR: yedi melek, Cuggul light kabilesi ve Dragonborn ara formu; node scripts/melek-nur-kesim.mjs üretir (kaynak depo dışı assets-ham/), elle düzenlenmez. Yalnız kesim: stat yok, oyuna bağlı değil (`bagli: false`); geliştirici galerisinde \"Bağlanmamış\" (npm run dd-gorsel). Cuggul evreleri aynı ölçekte; `figur` 512 karedeki figürün boyu.",
+ "_not": "KESIM-MELEK-NUR(-2): sekiz melek (`erdem` = hizalanma ekseni kimliği; ad ve unvan data/melek-adlari.json), Cuggul light kabilesi, Dragonborn ara formu, iblis Cebin ve armadillosu; node scripts/melek-nur-kesim.mjs üretir (kaynak depo dışı assets-ham/), elle düzenlenmez. Yalnız kesim: stat yok, oyuna bağlı değil (`bagli: false`); geliştirici galerisinde \"Bağlanmamış\" (npm run dd-gorsel). Cuggul evreleri aynı ölçekte; `figur` 512 karedeki figürün boyu.",
  "melek": {
-  "melek-adalet-sahin": {
-   "dosya": "boss/melek-adalet-sahin.webp",
-   "erdem": "adalet",
+  "melek-gayret": {
+   "dosya": "boss/melek-gayret.webp",
+   "erdem": "gayret",
    "hayvan": "sahin",
    "kaynak": "melek-adalet-sahin.jpg",
    "bagli": false,
@@ -18,8 +18,8 @@
    "sayfaOlcek": 0.266,
    "zemin": "#d6d6d5"
   },
-  "melek-merhamet-gazel": {
-   "dosya": "boss/melek-merhamet-gazel.webp",
+  "melek-merhamet": {
+   "dosya": "boss/melek-merhamet.webp",
    "erdem": "merhamet",
    "hayvan": "gazel",
    "kaynak": "melek-merhamet-gazel.jpg",
@@ -35,9 +35,9 @@
    "sayfaOlcek": 0.2784,
    "zemin": "#d6d6d4"
   },
-  "melek-umut-yunus": {
-   "dosya": "boss/melek-umut-yunus.webp",
-   "erdem": "umut",
+  "melek-sevgi": {
+   "dosya": "boss/melek-sevgi.webp",
+   "erdem": "sevgi",
    "hayvan": "yunus",
    "kaynak": "melek-umut-yunus.jpg",
    "bagli": false,
@@ -52,9 +52,9 @@
    "sayfaOlcek": 0.2659,
    "zemin": "#d6d6d4"
   },
-  "melek-sevgi-kugu": {
-   "dosya": "boss/melek-sevgi-kugu.webp",
-   "erdem": "sevgi",
+  "melek-iffet": {
+   "dosya": "boss/melek-iffet.webp",
+   "erdem": "iffet",
    "hayvan": "kugu",
    "kaynak": "melek-sevgi-kugu.jpg",
    "bagli": false,
@@ -69,9 +69,9 @@
    "sayfaOlcek": 0.2795,
    "zemin": "#d6d6d4"
   },
-  "melek-sabir-fil": {
-   "dosya": "boss/melek-sabir-fil.webp",
-   "erdem": "sabir",
+  "melek-itidal": {
+   "dosya": "boss/melek-itidal.webp",
+   "erdem": "itidal",
    "hayvan": "fil",
    "kaynak": "melek-sabir-fil.jpg",
    "bagli": false,
@@ -86,8 +86,8 @@
    "sayfaOlcek": 0.2801,
    "zemin": "#d6d6d4"
   },
-  "melek-tevazu-tavus": {
-   "dosya": "boss/melek-tevazu-tavus.webp",
+  "melek-tevazu": {
+   "dosya": "boss/melek-tevazu.webp",
    "erdem": "tevazu",
    "hayvan": "tavus",
    "kaynak": "melek-tevazu-tavus.jpg",
@@ -103,8 +103,8 @@
    "sayfaOlcek": 0.2748,
    "zemin": "#d6d6d4"
   },
-  "melek-cesaret-aslan": {
-   "dosya": "boss/melek-cesaret-aslan.webp",
+  "melek-cesaret": {
+   "dosya": "boss/melek-cesaret.webp",
    "erdem": "cesaret",
    "hayvan": "aslan",
    "kaynak": "melek-cesaret-aslan.jpg",
@@ -119,6 +119,23 @@
    ],
    "sayfaOlcek": 0.2659,
    "zemin": "#d6d6d4"
+  },
+  "melek-comertlik": {
+   "dosya": "boss/melek-comertlik.webp",
+   "erdem": "comertlik",
+   "hayvan": "yarasa",
+   "kaynak": "melek-comertlik-yarasa.jpg",
+   "bagli": false,
+   "boyut": [
+    512,
+    512
+   ],
+   "figur": [
+    507,
+    485
+   ],
+   "sayfaOlcek": 0.266,
+   "zemin": "#555555"
   }
  },
  "cuggul": {
@@ -227,6 +244,41 @@
    ],
    "sayfaOlcek": 0.2525,
    "zemin": "#373735"
+  }
+ },
+ "iblis": {
+  "iblis-cebin": {
+   "dosya": "boss/iblis-cebin.webp",
+   "kaynak": "iblis-cebin.jpg",
+   "bagli": false,
+   "boyut": [
+    512,
+    512
+   ],
+   "figur": [
+    420,
+    507
+   ],
+   "sayfaOlcek": 0.2741,
+   "zemin": "#424146"
+  }
+ },
+ "sunak": {
+  "sunak-armadillo": {
+   "dosya": "boss/sunak-armadillo.webp",
+   "iblis": "iblis-cebin",
+   "kaynak": "iblis-hayvan-armadillo.jpg",
+   "bagli": false,
+   "boyut": [
+    512,
+    512
+   ],
+   "figur": [
+    507,
+    418
+   ],
+   "sayfaOlcek": 0.2678,
+   "zemin": "#45464a"
   }
  }
 }
