@@ -24,7 +24,7 @@ import type { LegendaryAction, LegendarySpec } from './boss';
 import { FAZ2_VERSION } from './faz2Surum';
 import { BOSS_ESYA113_VERSION } from './bossEsya113Surum';
 import { MORA_DENGE_VERSION } from './moraDengeSurum';
-import { items } from '../data';
+import { items, monsters } from '../data';
 import { allGuc, allyOnlyMonster } from './katalog109Data';
 import type { Ability } from '../rules/abilities';
 import type { Avatar, Combatant } from './types';
@@ -61,6 +61,8 @@ export interface BossProfil {
    * kâğıdın türetilmiş canının üstüne, denge kolu). 1–500.
    */
   canEk?: number;
+  /** Görev MAHSER-YOL-A (kural sürümü 164+; 163 ve altında okunmaz): canavar tabanı (`taban.ts`). */
+  canavarTabani?: CanavarTabani;
   /** Görev BOSS-ATOLYESI (A3, kural sürümü 124+): sıralı faz geçişleri (en çok 3; varsa `faz2` yerine). */
   fazlar?: FazBlock[];
   /** Görev BOSS-ATOLYESI (A1, 124+): büyüsüz silah saldırısının B/P/S hasarına bağışıklık ya da direnç. */
@@ -87,6 +89,25 @@ export interface ZihinAtlama {
    * atlayanın 1. turdaki bonus eylemi harcanır. Zincir sayacına ve tavana girmez (`zihinAtlama.ts` `mindOpeningEvents`).
    */
   acilis?: { eylem: 'bonus' };
+}
+/**
+ * Görev MAHSER-YOL-A: kâğıda eklenen canavar (`kimlik`: canavar kimliği) ve ayar ekleri: `acEk`, `dcEk` (taban saldırı ve yetenek
+ * DC'leri), `hasarEk` (taban saldırılarının sabit hasarı); HP eki profildeki `canEk`. `kapali`: tabandan alınmayanlar
+ * (`saldiri:<ad>`, `multiattack`, `yetenek:<id>`, `pasif`, `efsanevi:<id>`).
+ */
+export interface CanavarTabani { kimlik: string; acEk?: number; dcEk?: number; hasarEk?: number; kapali?: string[] }
+const KAPALI_RE = /^(multiattack|pasif|(saldiri|yetenek|efsanevi):.+)$/;
+function tabanHatalari(t: unknown, where: string): string[] {
+  const w = `${where}.canavarTabani`;
+  if (!t || typeof t !== 'object' || Array.isArray(t)) return [`${w}: nesne olmalı`];
+  const x = t as Record<string, unknown>;
+  const out: string[] = [];
+  for (const k of Object.keys(x)) if (!['kimlik', 'acEk', 'dcEk', 'hasarEk', 'kapali'].includes(k)) out.push(`${w}: bilinmeyen alan "${k}"`);
+  // Canavar verisi tembel: yüklenmemişse kimlik burada denetlenmez (kurulumda `getMonster` hata verir).
+  if (typeof x.kimlik !== 'string' || !x.kimlik || (monsters.length > 0 && !monsters.some((m) => m.id === x.kimlik))) out.push(`${w}.kimlik: oyunun canavar kimliği olmalı "${String(x.kimlik)}"`);
+  for (const k of ['acEk', 'dcEk', 'hasarEk']) if (x[k] !== undefined && !(Number.isInteger(x[k]) && Math.abs(x[k] as number) <= 10)) out.push(`${w}.${k}: −10…10 tam sayı olmalı`);
+  if (x.kapali !== undefined && (!Array.isArray(x.kapali) || x.kapali.some((k) => typeof k !== 'string' || !KAPALI_RE.test(k)))) out.push(`${w}.kapali: "saldiri:<ad>", "multiattack", "yetenek:<id>", "pasif", "efsanevi:<id>" listesi olmalı`);
+  return out;
 }
 export const ZIHIN_TAVAN = 12;
 const ABILITIES: readonly Ability[] = ['str', 'dex', 'con', 'int', 'wis', 'cha'];
@@ -126,7 +147,7 @@ function zihinHatalari(z: unknown, where: string): string[] {
   return out;
 }
 
-const KNOWN = new Set(['efsanevi', 'lr', 'faz2', 'yz', 'tetikler', 'katalog', 'gorsel', 'cr', 'zihinAtlama', 'canEk', 'fazlar', 'buyusuzSilah', 'buyuSeviyeBagisik']);
+const KNOWN = new Set(['efsanevi', 'lr', 'faz2', 'yz', 'tetikler', 'katalog', 'gorsel', 'cr', 'zihinAtlama', 'canEk', 'canavarTabani', 'fazlar', 'buyusuzSilah', 'buyuSeviyeBagisik']);
 /** Görev BOSS-ESYA-KANCA (113): YZ rolleri (`ai/evaluate.ts` `AI_ROLES` ile aynı) ve kaynak kuralı. */
 export type BossYzRol = 'hasarci' | 'kontrolcu' | 'destek' | 'tank';
 export const BOSS_YZ_ROLLERI: readonly BossYzRol[] = ['hasarci', 'kontrolcu', 'destek', 'tank'];
@@ -218,6 +239,7 @@ export function bossProfilHatalari(p: unknown, where = 'bossProfili'): string[] 
   if (b.gorsel !== undefined && (typeof b.gorsel !== 'string' || !bossGorsel(b.gorsel))) out.push(`${where}.gorsel: data/boss-gorsel.json'da olmayan anahtar "${String(b.gorsel)}"`);
   if (b.cr !== undefined && !(typeof b.cr === 'string' && CR_RE.test(b.cr))) out.push(`${where}.cr: CR basamağı olmalı ("1/2", "17"…)`);
   if (b.zihinAtlama !== undefined) out.push(...zihinHatalari(b.zihinAtlama, where));
+  if (b.canavarTabani !== undefined) out.push(...tabanHatalari(b.canavarTabani, where));
   if (b.canEk !== undefined && !(Number.isInteger(b.canEk) && (b.canEk as number) >= 1 && (b.canEk as number) <= 500)) out.push(`${where}.canEk: 1–500 tam sayı olmalı`);
   return out;
 }

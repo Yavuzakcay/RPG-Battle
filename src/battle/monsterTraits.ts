@@ -7,6 +7,7 @@
  *   dezavantajı), Illumination (ışık), Flyby (uçarken fırsat saldırısı almaz), Fire Aura (dokunana/başlayana 1d10
  *   Fire), Stench (5 ft'te tur başlayan CON save ya da Poisoned), Spider Climb, Ice Walk (buz/kar) / Web Walker (ağ).
  */
+import { canavarKimligi } from './shapeMonsterCore';
 import { notesOf, ozelKapali } from './ozelCanavar';
 import { ws92On } from './ws92Surum';
 import ws92Data from '../../data/ws92.json';
@@ -23,9 +24,10 @@ const CONDS = ['Blinded', 'Charmed', 'Deafened', 'Exhaustion', 'Frightened', 'Gr
 /** `m0`: canavar kaydı (Görev D2: çağrı bloğu gibi `monsters.json`'da olmayan kayıt için); yoksa `getMonster(c.monsterId)`. */
 export function monsterTraitParts(state: BattleState, c: Combatant, m0?: Monster): { effects: ActiveEffect[]; traits: string[]; senses?: Combatant['senses']; zones: SpellZone[] } {
   const out = { effects: [] as ActiveEffect[], traits: [] as string[], zones: [] as SpellZone[] } as { effects: ActiveEffect[]; traits: string[]; senses?: Combatant['senses']; zones: SpellZone[] };
-  if (!c.monsterId) return out;
+  const kimlik = canavarKimligi(c);
+  if (!kimlik) return out;
   let m;
-  try { m = m0 ?? getMonster(c.monsterId); } catch { return out; }
+  try { m = m0 ?? getMonster(kimlik); } catch { return out; }
   // Görev D1: veri savaşın kural sürümünde (85 ve altı: eksik durum bağışıklığı notları SRD düzeltmesi öncesi gibi yok).
   m = monsterAt(m, state.kuralSurumu ?? 1);
   // Görev BOSS-ATOLYESI (B, 124+): kayıtlı canavarda kaydın kendi notları (hız, durum bağışıklığı, açık bırakılan özellikler).
@@ -35,14 +37,14 @@ export function monsterTraitParts(state: BattleState, c: Combatant, m0?: Monster
     // Görev WS91 (91+; SRD s. 305 Archmage "Charmed (with Mind Blank)"): koşullu bağışıklık, koşulun büyüsü stat bloğunda
     // "cast before combat" yazılıysa savaşta geçerli (`beforeCombat`).
     if (s.startsWith('Durum bağışıklığı:')) fx.immune = s.slice(18).split(',').map((x) => x.trim())
-      .map((x) => (shape91On(state) ? withSpell(x, c.monsterId as string) : x)).filter((x) => CONDS.includes(x));
+      .map((x) => (shape91On(state) ? withSpell(x, kimlik) : x)).filter((x) => CONDS.includes(x));
     // Görev WS91 (91+; SRD s. 183 "Flying", "Hover"): süzülen canavar Prone/Incapacitated/hız 0 iken düşmez (`altitude.ts`).
     else if (s === 'Hover' && shape91On(state)) out.traits.push('hover');
     else if (s.startsWith('Hız: Climb') || s === 'Trait: Spider Climb') fx.climb = true;
     else if (s.startsWith('Hız: Swim')) out.traits.push('gift-of-the-depths');
     else if (s.startsWith('Duyu:')) {
       const sense = /(Blindsight|Truesight|Tremorsense) (\d+)/.exec(s);
-      if (sense) out.senses = { ...(out.senses ?? c.senses ?? {}), [sense[1]!.toLowerCase()]: Number(sense[2]) };
+      if (sense) out.senses = { ...(out.senses ?? c.senses ?? {}), [sense[1]!.toLowerCase()]: Math.max(Number(sense[2]), c.tabanId ? c.senses?.[sense[1]!.toLowerCase() as keyof NonNullable<Combatant['senses']>] ?? 0 : 0) };
     } else if (s === 'Trait: Magic Resistance') fx.saveAdvAgainst = ['spell'];
     else if (s === 'Trait: Sunlight Sensitivity' && state.map && !hasDarkness(state)) fx.attackDis = {};
     // Kuyruk A7: karanlık haritada güneş ışığına (Daylight) girince (sürüm 36+, `divine.ts` wardSources).
@@ -67,7 +69,7 @@ export function monsterTraitParts(state: BattleState, c: Combatant, m0?: Monster
     }
   }
   // Görev D3 (89+): efendi istisnası (Vampire Familiar: efendisi Vampire'dan Charmed olur; `data/srd-d3.json`).
-  const except = srdD3On(state) && fx.immune?.length ? masterExceptions(c.monsterId) : undefined;
+  const except = srdD3On(state) && fx.immune?.length ? masterExceptions(kimlik) : undefined;
   if (except) {
     const own = Object.fromEntries(Object.entries(except).filter(([k]) => fx.immune?.includes(k)));
     if (Object.keys(own).length) fx.immuneExcept = own;
@@ -101,6 +103,7 @@ type MonsterSpellRec = {
 export function monsterSpellParts(c: Combatant): Partial<Combatant> | null {
   // Görev BOSS-ATOLYESI (B, 124+): kayıtlı canavarda şablonun büyüleri kapatılabilir (`buyu`).
   if (ozelKapali(c, 'buyu')) return null;
+  // Görev MAHSER-YOL-A: canavar tabanlı kâğıdın taban büyüleri burada eklenmez (sınıfın DC'sini ezerdi; PR2 kaynağı ayırır).
   const rec = c.monsterId ? (monsterSpells[c.monsterId] as MonsterSpellRec | undefined) : undefined;
   if (!rec) return null;
   const known = (r: SpellRef) => { const sp = spells.find((x) => x.name === r.name); return sp && !sp.mechanics.offCombat && r.note !== 'included in AC' ? sp : undefined; };

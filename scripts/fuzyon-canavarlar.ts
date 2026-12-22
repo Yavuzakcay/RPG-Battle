@@ -240,8 +240,8 @@ const DEFS: Def[] = TANIMLAR.map((t) => {
     const zar = a.damageDice!.replace(/([+-])/, ' $1 ');
     const turTr = (x?: string) => ({ acid: 'asit', bludgeoning: 'ezici', cold: 'soğuk', fire: 'ateş', piercing: 'delici', poison: 'zehir', radiant: 'ışıltı', slashing: 'kesici' } as Record<string, string>)[x ?? ''] ?? x;
     const tur = turTr(a.damageType);
-    // Ek hasar zarı (motorda `riders.extra`) kartta da yazar; yalnız yeni kayıtlar (ilk 26'nın metni aynı kalır).
-    const ekZar = t.yeni ? ((s.rec.riders as Record<string, { extra?: Array<{ dice: string; type: string }> }> | undefined)?.[a.name]?.extra ?? []) : [];
+    // Ek hasar zarı (motorda `riders.extra`) kartta da yazar (bütün füzyonlar; yalnız metin).
+    const ekZar = (s.rec.riders as Record<string, { extra?: Array<{ dice: string; type: string }> }> | undefined)?.[a.name]?.extra ?? [];
     const trZar = ekZar.map((x) => ` ve ${x.dice} ${turTr(x.type)} hasarı`).join('');
     const ortZar = (d: string) => { const [n, y] = d.split('d').map(Number) as [number, number]; return Math.floor((n * (y + 1)) / 2); };
     if (ekZar.length) a.damage = `${a.damage.replace(/\.$/, '')}${ekZar.map((x) => ` plus ${ortZar(x.dice)} (${x.dice}) ${x.type[0]!.toUpperCase()}${x.type.slice(1)} damage`).join('')}.`;

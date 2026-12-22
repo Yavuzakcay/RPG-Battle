@@ -2,6 +2,55 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## MAHSER-YOL-A PR1: kâğıt bossa canavar tabanı (2026-12-22; kural sürümü 163 → 164, SAVE_VERSION 43 aynı)
+
+- **Karar (kullanıcı):** Yol A üç PR'da; her birinden sonra rapor ve onay. Kural sürümü 163 YAKLASMA-163'ün (#189). Aynı işi yapan KILIT-163 dalı bırakıldı, denge ölçümü yazılmadı.
+- **Ne yapar:** boss profilinde `canavarTabani` (`kimlik`, `acEk`, `dcEk`, `hasarEk`, `kapali`). Tabanın saldırıları, Multiattack'ı, yetenekleri, auraları, duyuları, bağışıklıkları ve
+  efsanevi eylemleri kâğıda eklenir (`src/battle/taban.ts`, tek sabit `tabanSurum.ts`). Savaşçıda ayrı `tabanId`; `monsterId` boş kalır, canavar aramaları `formMonsterId` kapısından geçer.
+- **Yorum (Claude):** AC, HP, hız ve yetenek puanında yüksek olan kalır, ekler üstüne gelir. Rage sürerken taban büyüleri kapalı (kullanıcı, SRD).
+- **PR2'ye kalan:** tabanın Spellcasting büyüleri, büyü DC'si ayrımı, imza silahı, yapay zekânın eylem seçimi. Cebin'in Elmas Kabuk'u onay bekliyor, bu PR'da yok.
+- **Tabansız regresyon:** `monsterId` geçen 186 satır tarandı; 59 doğrudan okumanın kararı `tabanTarama.test.ts`'te kilitli. 470 canavarın bütün eylemleri, dört senaryo ve üç kâğıt boss
+  (Mora, Tarvok, Hex) 164 = 163. Hiçbir oyun kaydında taban yok: bugünkü savaşlar değişmez.
+- **Doğrulama:** typecheck, ilgili testler ve build geçti (ana parça 462,04 kB / 500). Tam `npm test` çalıştırılmadı; `check:harita`, `check:ses`: dokunulmadı.
+## MAHSER-KADRO-ONERI: savaş kadrosu, imza silahı ve zırh (2026-12-22; yalnız belge)
+
+- **Onaylandı (kullanıcı):** 16 imza silahı (ortalama hasar tabanla aynı: iblis 43, melek 58), 48 refakatçi, iblis hayvanları (Saber-Toothed Tiger, Griffon (kuzgun
+  görünümüyle), Swarm of Venomous Snakes, Minotaur of Baphomet, Werebear, Wereboar, Harpy, Bulette). İblis kadrosu boss + 3 Fiend + hayvan (5 birim), melek kadrosu boss + 3 Celestial (4 birim; hayvan yalnız kafa şekli). Refakatçi ve hayvan yalnız SRD'den.
+- **Tür doğrulaması:** 24 iblis refakatçisi Fiend, 24 melek refakatçisi Celestial (`data/srd/monsters.json`); değişen yok.
+- **Kutsal Silah (Duru):** kendi imza silahında çalışır, toplam isabet bonusu en çok +17 (Solar +15).
+- **AC:** Mahir 24, Cebin 14 (kullanıcı: 12–15, 16 kaydın en düşüğü), diğerleri 21. Cebin'in önceki AC 25 kararı geçersiz.
+- **Elmas Kabuk (Cebin, onaylandı; PR2'de, kural sürümü 164):** ham eşik 10, B/P/S direnci (büyülü dahil), force ve psychic geçer. Süregelen hasar, aura ve zemin eşiğe takılmaz,
+  yalnız direnç uygulanır (kullanıcı düzeltmesi). Eşik dirençten önce ölçülür: sim partisinin Fighter'ı isabet başına ortalama 9,4 vuruyor, dirençten sonra 8 bile onu durduruyor (20 deneme savaşı, Pit Fiend, AC 14:
+  ıska %12; ham 8 isabetin %22'sini, 10 %41'ini, 12 %70'ini sıfırlıyor).
+- Hedefler kadronundur (melek %30–50, iblis %5–15), boss tek başına ayrıca raporlanır; pilot Hodbin ve Yavuz. Oyun verisine ve koda dokunulmadı.
+
+## YAKLASMA-163: çok altıgenli düşmana yaklaşma alanı gövdeden (2026-12-22; kural sürümü 162 → 163, SAVE_VERSION 43 aynı)
+
+- **Neden:** Gammanite (Fighter, tohum 51) satırı tur sınırına takılıyordu. 184/184 HP'lik Fighter 28 tur yerinde bekliyor, 4 HP'lik Huge ejderha da bekliyordu. Yapay zekânın yaklaşma alanı (`ai/climbAi.ts` `foeField`, K73a `approachField`) düşmanın yalnız çapa altıgeninin komşularından başlıyordu. Çok altıgenli düşmanda bu komşular gövdenin içinde kalıyor, alan boş çıkıyor, düşman "erişilemez" görünüyordu (gövdenin dışındaki boş komşu altıgenlere yürünebildiği hâlde). 3 ft (v2) haritalarda çok altıgen varsayılan açık olduğu için orta boy yaratıklar da birkaç altıgen kaplar.
+- **Ne (yalnız yapay zekâ kararı, iki taraf):** 163+ savaşta alan gövdenin (`body.ts` `bodyOf`) bütün altıgenlerinin komşularından başlar. Tek altıgenli düşmanda gövde = çapa, 163 = 162. Tek sabit `src/battle/yaklasma163Surum.ts`; yeni olay ya da alan yok.
+- **Sıra:** Bu düzeltme önce YZ-KILIT-161 adıyla (PR #188) batık yüzücü düzeltmesiyle birlikte hazırlanmıştı. Aynı sırada BATIK-KILIT-161 (PR 186/187) aynı batık kilidini kendi sayacıyla çözüp 161'i aldı. Kullanıcı kararıyla PR #188 kapandı: batık düzeltmesi atıldı (BATIK-KILIT-161 beş Alfa tohumunu bitiriyor), yalnız yaklaşma alanı 163'e taşındı. Blood Frenzy ve füzyon kart metni işi, 163'ün ayrıldığı iş, BATIK-KILIT-161'de birleşti. Mahşer Yol A 164 ya da sonraki boş sürüm.
+- **Doğrulama (163, birleşik hâl: birlesik `bc8ad051` üstüne):**
+  - Gammanite F 51: 162'de 31. turda tur sınırı, 163'te 13. turda parti kazanıyor.
+  - Beş Alfa tohumu BATIK-KILIT-161 ile 163'te de bitiyor:
+    - Alphatiny F 24: ejderha, 6. tur.
+    - Alphatiny W 37: ejderha, 10. tur.
+    - Alphatiny W 45: ejderha, 7. tur.
+    - Alphanite F 96: ejderha, 12. tur.
+    - Alphanair F 42: parti, 15. tur.
+  - Daha önce tek başına ölçülen ablasyon (yaklaşma alanı kapalıyken Gammanite takılıyor, Alfa tohumları etkilenmiyor) aynı sonucu veriyor.
+  - Hızlı regresyon (Çöl, Kale, Mağara, Orman; 1 tohum): 160 = 161 = 162 = 163 (`yaklasma163Regresyon`, `s161Regresyon`, `auraYerlesim162Regresyon` geçti).
+  - `src/battle/yaklasma163.test.ts`, typecheck, ilgili testler ve build yeşil (ana parça 461,96 kB / 500).
+  - Tam `npm test` çalıştırılmadı. `check:harita` ve `check:ses`: dokunulmadı.
+- ⚠ Değişiklik 3 ft (v2) haritalarda bütün çok altıgenli yaratıklara yaklaşmayı etkiler. Kazanma oranları ölçülmedi (denge Game Master'da).
+## FUZYON-ZEHIR-METNI + ALFA-162-OLCUM (2026-12-22; yalnız metin ve ölçüm, kural ve kayıt sürümü değişmedi)
+
+- **Kart metni:** eski 26 füzyondan üçünün motorda zaten işleyen ek zehir hasarı TR ve EN kartta yazar: Akrep Porsuk Sting 1d6, Kor Akrep Sting
+  2d10, İp Yarasası Bite (Spider) 1d4 (ışıltı hasarı olan yok). `scripts/fuzyon-canavarlar.ts` ek hasarı artık bütün füzyonlarda yazar; test
+  `src/battle/fuzyonGostermelik.test.ts` 46 kaydın hepsini denetler (11 ek).
+- **Ölçüm (162, 30 tohum, Normal, hazırlıklı, iki parti ortalaması):** Alphanair %72 (hedef %50–65, 160'ta %63), Alphanite %52 (hedef %30–50, 160'ta
+  %55). İkisi de hedefin üstünde; belirsizlik ≈ ±12 puan, ayar yapılmadı (kullanıcı kararı). Tablo `harita/belgeler/DENGE.md`.
+- **Doğrulama:** typecheck, ilgili 19 test dosyası, build (ana parça 461,96 kB / 500). Tam `npm test` çalıştırılmadı; `check:harita`, `check:ses`: dokunulmadı.
+
 ## MAHSER-SECIM + HIZALANMA-UC: 16 alt sınıf seçimi ve eksen uçları (2026-12-22; belge + hizalanma verisi, kural ve kayıt sürümü değişmedi)
 
 - **Seçim (kullanıcı, aynı gün iki kez güncellendi, son liste):** Hodbin Zafer Töresi, Haris Hırsız, Hasid İllüzyonist, Gazab Berserker Yolu, Atalet Dunganga, Semiz İlkelliğin

@@ -74,6 +74,8 @@ export interface CharacterSheet {
   celestialAwakening?: string;
   /** Kuyruk AS1b: savaş sürümü < 71'de oluşan savaşçı için alt soy mekaniği kapalı (yalnız savaş kurulumu yazar; kayda girmez). */
   soyKapali?: true;
+  /** Görev MAHSER-YOL-A: savaş kurulumunun yazdığı taban canavar puanları (yüksek olan kalır); kayda ve oluşturucuya girmez. */
+  tabanPuanlari?: Scores;
   /** Kuyruk AS1a: Human ten tonu (`data/alt-soy-gorunum.json` `ten.tonlar`); kültürden bağımsız, yalnızca görünüm. */
   skinTone?: string;
   /** Görev AS1b düzeltmesi: Human Sur Dışı'nın sürgün kültürü (yalnız görünüm; buff/debuff Sur Dışı'nınki). Eski kayıtta yok. */
@@ -341,6 +343,7 @@ export function finalScores(sheet: CharacterSheet): Scores {
       if (v !== undefined) s[a] = Math.max(s[a], v);
     }
   }
+  if (sheet.tabanPuanlari) for (const a of ABILITIES) s[a] = Math.max(s[a], sheet.tabanPuanlari[a]);
   return s;
 }
 

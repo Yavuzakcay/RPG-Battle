@@ -65,7 +65,7 @@ export function gucOf(s: Pick<BattleState, 'kuralSurumu'> | undefined, monsterId
  * Görev DUSMAN-KAGIT-2B: savaşçının katalog kaydı kimliği: canavar kimliği, yoksa kâğıt bossun kurulumda bağlanan katalog
  * kimliği (`katalogId`; profilin `katalog` alanından, yalnız B aşamasından sonra kurulan savaşçıda). Canavar yolu aynen.
  */
-export const gucKimligi = (c: Pick<Combatant, 'monsterId' | 'katalogId'>): string | undefined => c.monsterId ?? c.katalogId;
+export const gucKimligi = (c: Pick<Combatant, 'monsterId' | 'katalogId' | 'tabanId'>): string | undefined => c.monsterId ?? c.katalogId ?? c.tabanId;
 /** Bütün kayıtlar (testler ve belgeler için). */
 export const allGuc = (): Record<string, K109Monster> => DATA;
 
