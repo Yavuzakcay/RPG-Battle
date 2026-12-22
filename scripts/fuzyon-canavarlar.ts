@@ -180,8 +180,10 @@ const EN_TAKMA: Record<string, string[]> = { warhorse: ['horse'] };
 const TR_TAKMA: Record<string, RegExp> = { warhorse: /(?<!\p{L})at(?!\p{L})/gu };
 const parantez = (metin: string | undefined) => /^[^,;(]*\+\d+ (\([^)]*\))/.exec(metin ?? '')?.[1];
 
-/** FUZYON-GOSTERMELIK: oyunda savaş karşılığı olmayan özelliğin açıklamasına eklenen dürüst not (yalnız yeni kayıtlar). */
+/** FUZYON-GOSTERMELIK: oyunda savaş karşılığı olmayan özelliğin açıklamasına eklenen dürüst not. */
 const SAVAS_DISI: Record<string, { tr: string; en: string }> = {
+  Compression: { tr: 'Savaş dışı: savaşta etkisi yok.', en: 'Out of combat: it has no effect in battle.' },
+  Mimicry: { tr: 'Savaş dışı: savaşta etkisi yok.', en: 'Out of combat: it has no effect in battle.' },
   'Beast of Burden': { tr: 'Savaş dışı: savaşta etkisi yok.', en: 'Out of combat: it has no effect in battle.' },
 };
 
@@ -219,7 +221,7 @@ const DEFS: Def[] = TANIMLAR.map((t) => {
     const k = `${o.ebeveyn}/trait:${slug(o.ad)}`;
     if (!TR[k] || !EN[k]) console.warn(`özellik açıklaması yok: ${k}`);
     const e = o.ebeveyn === A.m.id ? A : B;
-    const not = t.yeni ? SAVAS_DISI[o.ad] : undefined;
+    const not = SAVAS_DISI[o.ad];
     features.push(['trait', o.ad, trAd(TR[k] ?? '') + (not ? ` ${not.tr}` : ''), enAd(EN[k] ?? '', e, t.en) + (not ? ` ${not.en}` : '')]);
   }
   const atk = s.rec.attacks;
@@ -236,10 +238,16 @@ const DEFS: Def[] = TANIMLAR.map((t) => {
     const enEk = enAd(kalan(EN[k], /damage\./) || (yedek ? kalanYedek(EN[k], /damage, and / ) : ''), e, t.en);
     const trP = parantez(TR[k]), enP = parantez(EN[k]);
     const zar = a.damageDice!.replace(/([+-])/, ' $1 ');
-    const tur = { acid: 'asit', bludgeoning: 'ezici', cold: 'soğuk', fire: 'ateş', piercing: 'delici', poison: 'zehir', slashing: 'kesici' }[a.damageType ?? ''] ?? a.damageType;
+    const turTr = (x?: string) => ({ acid: 'asit', bludgeoning: 'ezici', cold: 'soğuk', fire: 'ateş', piercing: 'delici', poison: 'zehir', radiant: 'ışıltı', slashing: 'kesici' } as Record<string, string>)[x ?? ''] ?? x;
+    const tur = turTr(a.damageType);
+    // Ek hasar zarı (motorda `riders.extra`) kartta da yazar; yalnız yeni kayıtlar (ilk 26'nın metni aynı kalır).
+    const ekZar = t.yeni ? ((s.rec.riders as Record<string, { extra?: Array<{ dice: string; type: string }> }> | undefined)?.[a.name]?.extra ?? []) : [];
+    const trZar = ekZar.map((x) => ` ve ${x.dice} ${turTr(x.type)} hasarı`).join('');
+    const ortZar = (d: string) => { const [n, y] = d.split('d').map(Number) as [number, number]; return Math.floor((n * (y + 1)) / 2); };
+    if (ekZar.length) a.damage = `${a.damage.replace(/\.$/, '')}${ekZar.map((x) => ` plus ${ortZar(x.dice)} (${x.dice}) ${x.type[0]!.toUpperCase()}${x.type.slice(1)} damage`).join('')}.`;
     const trMetin = a.ranged
-      ? `Menzilli saldırı ${isaretli(a.bonus)}${trP ? ` ${trP}` : ''}, menzil ${a.range?.[0]}/${a.range?.[1]} ft; isabette ${zar} ${tur} hasar.`
-      : `Yakın dövüş saldırısı ${isaretli(a.bonus)}${trP ? ` ${trP}` : ''}, erişim ${a.reachFt} ft; isabette ${zar} ${tur} hasar.`;
+      ? `Menzilli saldırı ${isaretli(a.bonus)}${trP ? ` ${trP}` : ''}, menzil ${a.range?.[0]}/${a.range?.[1]} ft; isabette ${zar} ${tur} hasar${trZar}.`
+      : `Yakın dövüş saldırısı ${isaretli(a.bonus)}${trP ? ` ${trP}` : ''}, erişim ${a.reachFt} ft; isabette ${zar} ${tur} hasar${trZar}.`;
     if (enEk) a.damage = `${a.damage} ${enEk}`;
     const enMetin = a.ranged
       ? `Ranged Attack Roll: ${isaretli(a.bonus)}${enP ? ` ${enP}` : ''}, range ${a.range?.[0]}/${a.range?.[1]} ft. Hit: ${a.damage}`
@@ -300,7 +308,7 @@ aciklamaYaz(DEFS.map((d) => ({ id: d.t.id, features: d.features })), ours);
 // Kimliğe bağlı ebeveyn özellikleri (motor canavar kimliğiyle okur): ebeveynin aynı değerleri füzyonun kimliğine yazılır, yeni mekanik yok.
 // Bloodied Fury → canavar-yetenekleri `passive.bloodied`; Running Leap → `passive.jump` + ws92 `atlama`; Illumination → ws92 `illumination`.
 // Görev FUZYON-GOSTERMELIK: Agile → `passive.traits`; Jumper → Running Leap ile aynı iki yer; saldırının "canı tam değilse avantajlı"
-// parantezi → `passive.bloodFrenzy` (yaratığın bütün saldırılarına işler; bu yüzden yalnız tek saldırılı kayıtta).
+// parantezi → `passive.bloodFrenzy` (tek saldırılı yeni kayıtta) ya da `passive.yarali` (saldırı adıyla, kural sürümü 161+).
 // Diğerleri adıyla çalışır (`packTactics`, `unsupported` "Trait: …": Amphibious, Water Breathing, Hold Breath, Spider Climb, Flyby) ya da yalnız metindir.
 type Yetenek = Record<string, { passive?: Record<string, unknown> } & Record<string, unknown>>;
 const YET = oku<Yetenek>('data/canavar-yetenekleri.json');
@@ -314,7 +322,9 @@ const isle = (id: string, ad: string) => motorlu.set(id, [...(motorlu.get(id) ??
 for (const d of DEFS) {
   const pas = (k: string, v: unknown) => { YET[d.t.id] = { ...(YET[d.t.id] ?? {}), passive: { ...(YET[d.t.id]?.passive ?? {}), [k]: v } }; };
   const tek = d.s.secim.saldirilar.length === 1 ? d.s.secim.saldirilar[0] : undefined;
-  if (d.t.yeni && tek && /doesn’t have all its Hit Points/.test(parantez(EN[`${tek.ebeveyn}/action:${slug(tek.ad)}`]) ?? '')) pas('bloodFrenzy', true);
+  const yarali = d.s.secim.saldirilar.filter((x) => /doesn’t have all its Hit Points/.test(parantez(EN[`${x.ebeveyn}/action:${slug(x.ad)}`]) ?? '')).map((x) => x.yeniAd);
+  if (d.t.yeni && tek && yarali.length) pas('bloodFrenzy', true);
+  else if (yarali.length) pas('yarali', yarali); // kural sürümü 161+, yalnız bu adlı saldırı (Fener Yunusu)
   for (const o of d.s.secim.ozellikler) {
     const py = YET[o.ebeveyn]?.passive;
     if (MOTOR_AD.has(o.ad)) isle(d.t.id, o.ad);
