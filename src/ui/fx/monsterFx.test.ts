@@ -26,6 +26,11 @@ describe('EFEKT-BAGLA-1: veri', () => {
     expect(names.length).toBeGreaterThan(80);
     expect([...new Set(names)].filter((n) => !FX[n])).toEqual([]);
   });
+  it('düz ışınlar ejderha nefesi yelpazesini ödünç almaz (parça parça döşenince ok dizisi olur)', () => {
+    const rows = [M.mermi, M.isin, M.cizgi, M.eylem].flatMap((t) => Object.values(t)).filter((r) => r.yol === 'isin');
+    expect(rows.length).toBeGreaterThan(8);
+    expect(rows.filter((r) => r.sprite!.includes('dragon')).map((r) => r.sprite)).toEqual([]);
+  });
   it('her bağlama anahtarı gerçek motorda görülmüş (doğrulama kaydı güncel)', () => {
     const ok = new Set(Object.keys(kayit.dogrulanan));
     const need = [...Object.keys(M.eylem).map((k) => `eylem:${k}`), ...Object.keys(M.mermi).map((k) => `mermi:${k}`), ...Object.keys(M.isin).map((k) => `efsanevi-isin:${k}`),

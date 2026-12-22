@@ -19,8 +19,8 @@
     "necrotic": { "yol": "isin", "sprite": "isin-nekrotik" },
     "radiant": { "yol": "isin", "sprite": "isin-isik" },
     "force": { "yol": "isin", "sprite": "isin-kuvvet" },
-    "psychic": { "yol": "isin", "sprite": "delta-gem-dragon-beam", "hue": 150 },
-    "thunder": { "yol": "isin", "sprite": "delta-gem-dragon-beam", "hue": 45 }
+    "psychic": { "yol": "isin", "sprite": "isin-isik", "ton": "#ff8ad8" },
+    "thunder": { "yol": "isin", "sprite": "isin-isik", "ton": "#8fb4ff" }
   },
   "isin": {
     "not": "Efsanevi ışınlar (kind: rays) ve çizgi alan: hasar türü → ışın; yoksa mermi satırı.",
@@ -28,7 +28,7 @@
   },
   "cizgi": {
     "not": "Çizgi alan (area_used line): efekt-baglama.json isin tablosunda satırı olmayan hasar türleri.",
-    "thunder": { "yol": "isin", "sprite": "delta-gem-dragon-beam", "hue": 45 },
+    "thunder": { "yol": "isin", "sprite": "isin-isik", "ton": "#8fb4ff" },
     "bludgeoning": { "yol": "isin", "sprite": "isin-isik", "ton": "#a9744a" }
   },
   "kurtarma": {
@@ -47,8 +47,8 @@
     "Lesser Void Roar": { "yol": "koni", "sprite": "gamma-gem-dragon-sound" },
     "Bell Roar": { "yol": "koni", "sprite": "bronze-dragon-repulsion" },
     "Lesser Bell Roar": { "yol": "koni", "sprite": "bronze-dragon-repulsion" },
-    "Crematorium Breath": { "yol": "koni", "sprite": "omega-gem-dragon-smoke", "hue": 240 },
-    "Lesser Crematorium Breath": { "yol": "koni", "sprite": "omega-gem-dragon-smoke", "hue": 240 },
+    "Crematorium Breath": { "yol": "koni", "sprite": "omega-gem-dragon-smoke", "hue": 285 },
+    "Lesser Crematorium Breath": { "yol": "koni", "sprite": "omega-gem-dragon-smoke", "hue": 285 },
     "Mind Wave": { "yol": "koni", "sprite": "gamma-gem-dragon-sound", "hue": 40 },
     "Lesser Mind Wave": { "yol": "koni", "sprite": "gamma-gem-dragon-sound", "hue": 40 },
     "Wail": { "yol": "koni", "sprite": "gamma-gem-dragon-sound", "hue": 40 },

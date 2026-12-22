@@ -1,7 +1,7 @@
 /**
  * EFEKT-BAGLA-1 kontrol sayfası (yalnız geliştirme; `npm run dev` → /onizleme-canavar-efekt.html; build girdisi değil). Temsilî
  * canavar eylemleri gerçek motorla oynatılır (`canavarDogrula.ts`), olaylar savaş ekranının efekt katmanıyla (`FxShots`, `FxGround`)
- * çizilir. Kareler sabittir (hareketi azalt kipi). Kontak görüntüsü: node scripts/canavar-efekt-kontak.mjs.
+ * çizilir. Kareler sabittir (hareketi azalt kipi). `?eylem=cerbones:Crematorium Breath,mirage:Mind Wave` yalnız verilenleri çizer. Kontak görüntüsü: node scripts/canavar-efekt-kontak.mjs.
  */
 import { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
@@ -42,6 +42,12 @@ const CX = 17.2; const W = 470; const H = 330;
 const jetonYeri = (c: Combatant) => hexCenter(c.pos as Offset);
 const geo = { hexCenter, tokenCenter: jetonYeri, hexW: HEX_W, hexH: HEX_W * Math.sqrt(3) / 2 };
 
+/** `?eylem=<kimlik>:<ad>,…`: saldırı, yetenek ya da efsanevi eylem; hangisiyse. */
+const istenen = new URLSearchParams(location.search).get('eylem')?.split(',').map((x): (typeof SAHNE)[number] => {
+  const i = x.lastIndexOf(':'); const id = x.slice(0, i); const ad = x.slice(i + 1);
+  return [id, `${id} · ${ad}`, '', (s, t) => attackRun(ad)(s, t) ?? abilityRun(ad)(s, t) ?? legendRun(ad)(s, t), uzak, 12];
+});
+
 function Kare({ s: [id, baslik, not, run, f, genislik = 6.9] }: { s: (typeof SAHNE)[number] }) {
   const [{ state, events, hata }, set] = useState<{ state: BattleState; events: BattleEvent[]; hata?: string }>(() => ({ state: monsterField(id, f), events: [] }));
   useEffect(() => {
@@ -74,6 +80,6 @@ await Promise.all([loadMonsters(), loadClassData(), ensureLang()]);
 removeStaticSplash();
 createRoot(document.getElementById('root')!).render(
   <div data-testid="kontak" style={{ display: 'grid', gridTemplateColumns: `repeat(4, ${W}px)`, gap: 10, padding: 12, background: '#1c1f26', color: '#ddd', fontFamily: 'sans-serif', width: 'max-content' }}>
-    {SAHNE.map((s) => <Kare key={s[1]} s={s} />)}
+    {(istenen ?? SAHNE).map((s) => <Kare key={s[1]} s={s} />)}
   </div>,
 );
