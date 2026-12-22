@@ -8,6 +8,16 @@ import { getLang, t } from '../i18n';
 import './alignment.css';
 
 const pct = (v: number) => `${((ALIGN.eksen - v) / (2 * ALIGN.eksen)) * 100}%`;
+/**
+ * Izgaradaki yer (0–100, artı uç 0): kare sınırları etiket eşiğinde (eşiğin altı orta üçte bir, üstü dış üçte bir), ibre etiketin
+ * karesinde durur. Çubuklar doğrusal (`pct`).
+ */
+export function gridPos(v: number): number {
+  const e = ALIGN.esik - 0.5, a = Math.abs(v), third = 100 / 3;
+  const off = a <= e ? (a / e) * (third / 2) : third / 2 + ((a - e) / (ALIGN.eksen - e)) * third;
+  return 50 - Math.sign(v) * off;
+}
+const gridPct = (v: number) => `${gridPos(v)}%`;
 const idx: Record<Bucket, number> = { pos: 0, neu: 1, neg: 2 };
 
 /**
@@ -66,8 +76,8 @@ export function AlignmentGrid(props: { value: Point; start?: { duzen: number; iy
             </button>
           );
         }))}
-        {props.start && !props.noNeedle && <i className="align-start" style={{ left: pct(props.start.duzen), top: pct(props.start.iyilik) }} title={H.start} />}
-        {!props.noNeedle && <i className="align-needle" style={{ left: pct(props.value.duzen), top: pct(props.value.iyilik) }} title={H.now} />}
+        {props.start && !props.noNeedle && <i className="align-start" style={{ left: gridPct(props.start.duzen), top: gridPct(props.start.iyilik) }} title={H.start} />}
+        {!props.noNeedle && <i className="align-needle" style={{ left: gridPct(props.value.duzen), top: gridPct(props.value.iyilik) }} title={H.now} />}
       </div>
       {props.label && <b className="align-label">{labelOf(props.label, getLang())}</b>}
       {props.bars && (

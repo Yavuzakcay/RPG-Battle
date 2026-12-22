@@ -40,8 +40,8 @@ function run(carpan: number) {
   return { count, n, capped };
 }
 const SQ: Array<[string, string, string]> = [['pos', 'pos', 'Lawful Good'], ['neu', 'pos', 'Neutral Good'], ['neg', 'pos', 'Chaotic Good'], ['pos', 'neu', 'Lawful Neutral'], ['neu', 'neu', 'True Neutral'], ['neg', 'neu', 'Chaotic Neutral'], ['pos', 'neg', 'Lawful Evil'], ['neu', 'neg', 'Neutral Evil'], ['neg', 'neg', 'Chaotic Evil']];
-const L: string[] = ['# Alignment başlangıç karesi dağılımı (SD12)', '', 'Üretim: `npx vite-node scripts/alignment-baslangic.ts`. Kombinasyon = sınıf × geçmiş × alt sınıf (tablodaki alt sınıflar + alt sınıf yok) × ırk/soy. Eksen başına kırpma ±100, Düzen dört, İyilik sekiz eksenin ortalaması, etiket eşiği 34/4; tek ayar `data/hizalanma.json` `katkiCarpani`.', ''];
-const mults = [1, 1.5, 1.8, 2, 2.5, 3, 4];
+const L: string[] = ['# Alignment başlangıç karesi dağılımı (SD12)', '', 'Üretim: `npx vite-node scripts/alignment-baslangic.ts`. Kombinasyon = sınıf × geçmiş × alt sınıf (tablodaki alt sınıflar + alt sınıf yok) × ırk/soy. Eksen başına kırpma ±100, Düzen dört, İyilik sekiz eksenin ortalaması, etiket eşiği 12, histerezis 3; ayarlar `data/hizalanma.json` `katkiCarpani`, `esik`.', ''];
+const mults = [0.5, 0.7, 1, 1.8, 3];
 L.push('| Çarpan | ' + SQ.map((x) => x[2]).join(' | ') + ' | TN % | En az bir eksen ±100 % |', '|---|' + SQ.map(() => '---:').join('|') + '|---:|---:|');
 const out: Record<number, ReturnType<typeof run>> = {};
 for (const m of mults) {
@@ -49,6 +49,6 @@ for (const m of mults) {
   const pct = (a: string, b: string) => ((100 * (r.count[names(a, b)] ?? 0)) / r.n).toFixed(1);
   L.push(`| ×${m} | ${SQ.map((x) => pct(x[0], x[1])).join(' | ')} | **${pct('neu', 'neu')}** | ${((100 * r.capped) / r.n).toFixed(1)} |`);
 }
-L.push('', `Kombinasyon sayısı (çarpandan bağımsız): ${out[1]?.n}.`, '', '**Seçilen çarpan: ×3** (kullanıcı kararı 2026-12-22; önce ×1.8). Son sütun: başlangıçta en az bir ekseni ±100 kırpmasına dayanan (o yönde ilerleyemeyen) kombinasyonlar.', '');
+L.push('', `Kombinasyon sayısı (çarpandan bağımsız): ${out[0.7]?.n}.`, '', '**Seçilen ayar: ×0.7 ve etiket eşiği 12** (kullanıcı kararı 2026-12-22; önce ×3 ve eşik 34). Son sütun: başlangıçta en az bir ekseni ±100 kırpmasına dayanan (o yönde ilerleyemeyen) kombinasyonlar.', '');
 fs.writeFileSync('harita/belgeler/ALIGNMENT-BASLANGIC.md', L.join('\n'));
 console.log(L.join('\n'));
