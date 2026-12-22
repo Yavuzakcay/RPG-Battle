@@ -2035,6 +2035,14 @@ function guardMove(state: BattleState, actor: Combatant, cmd: Command | null): C
 
 /** Sırası gelen savaşçı için bir sonraki komut. */
 export function chooseCommand(state: BattleState): Command {
+  const cmd = kararVer(state);
+  const actor = state.combatants[currentActorId(state)];
+  if (cmd.type !== 'end_turn' || !actor?.tabanId || actor.summon || !duvarVar(state) || actor.economy.action || actor.hp <= 0 || isIncapacitated(controlConditions(actor))) return cmd;
+  // MAHSER-YOL-A PR3b: duvarın ardına ulaşacak yer bulunamadıysa eylem boşa gitmez, süzgeçsiz en iyi aday.
+  const en = scoredCandidates(state, actor, true).scored[0];
+  return en && en.score > 0 ? en.cmd : cmd;
+}
+function kararVer(state: BattleState): Command {
   const actorId = currentActorId(state);
   const actor = state.combatants[actorId];
   const end: Command = { type: 'end_turn', actorId };
@@ -4262,16 +4270,29 @@ function withUpcast(state: BattleState, actor: Combatant, cands: Candidate[]): C
 }
 
 /** Adayların puanlı listesi (testler ve K58 açıklaması için de). */
-export function scoredCandidates(state: BattleState, actor: Combatant) {
+export function scoredCandidates(state: BattleState, actor: Combatant, suzgecsiz = false) {
   const legacy = bestNow(state, actor);
   const h = aiHelpers(state, actor);
-  const cands = withUpcast(state, actor, bossFirst(state, actor, candidatesFor(state, actor, h)).slice(0, MAX_CANDIDATES));
-  if (legacy && !cands.some((c) => JSON.stringify(c.cmd) === JSON.stringify(legacy))) cands.push({ cmd: legacy, desc: LEGACY });
-  return { legacy, helpers: h, scored: evaluateCandidates(state, actor, destekSiz(state, actor, cands), h, roleOf(actor, spellKinds(actor)), legacy, difficultyOf(state, actor.side)) };
+  const temel = bossFirst(state, actor, candidatesFor(state, actor, h)).slice(0, MAX_CANDIDATES);
+  const olc = (list: Candidate[]) => evaluateCandidates(state, actor, destekSiz(state, actor, list), h, roleOf(actor, spellKinds(actor)), legacy, difficultyOf(state, actor.side));
+  const ekle = (list: Candidate[]) => { if (legacy && !list.some((c) => JSON.stringify(c.cmd) === JSON.stringify(legacy))) list.push({ cmd: legacy, desc: LEGACY }); return list; };
+  if (!actor.tabanId || actor.summon) return { legacy, helpers: h, scored: olc(ekle(withUpcast(state, actor, temel))) };
+  // MAHSER-YOL-A PR3b (karar süresi): büyücü bossun yukarı yuva kopyaları yalnız taban puanı en iyi birkaç büyüye açılır.
+  const ilk = olc(ekle([...temel]));
+  const iyi = ilk.filter((x) => x.cmd.type === 'cast_spell' && x.cmd.slotLevel === undefined && x.score > 0).slice(0, TABAN_YUKARI).map((x) => ({ cmd: x.cmd, desc: x.desc }));
+  const ust = withUpcast(state, actor, iyi).slice(iyi.length);
+  const hepsi = ust.length ? [...ilk, ...olc(ust)].sort((x, y) => y.score - x.score) : ilk;
+  // Haritada duvar varken (dostunki de olabilir: Ice Devil'ın Wall of Ice'ı) hasar veren aday yoksa zayıflatma tekrarlanmaz: düşman duvarı kırılır, yoksa karar yer değiştirmeye kalır.
+  return { legacy, helpers: h, scored: !suzgecsiz && h.canAct && duvarVar(state) && !hepsi.some((x) => (x.parts.hasar ?? 0) > 0) ? hepsi.filter((x) => x.desc.id === 'y1:duvar') : hepsi };
 }
+const duvarVar = (state: BattleState): boolean => (state.map?.zones ?? []).some((z) => z.spellId === 'wall-of-force' || z.hexes.some((x) => panelOf(state, panelId(z, x))));
+/** Tabanlı bossta yukarı yuvası denenen büyü sayısı. */
+const TABAN_YUKARI = 2;
 
 /** K59: `yzYaklas` işaretli imza eylemi için yaklaşma (bkz. `decide`). */
 function nearImzaMove(state: BattleState, actor: Combatant, canAct: boolean, now: Command | null): Command | null {
+  // Tabanlı boss imza alanına girmek için yer aramaz: menzilli ve uçan taban zaten yaklaşır (karar süresi).
+  if (actor.tabanId) return null;
   if (!canAct || state.yz?.eski || actor.civilian || !actor.pos || !state.map || actor.movementUsed >= speedHexes(actor, state)) return null;
   const keys = (actor.features ?? []).filter((f) => (IMZA_SPECS[f.key] as { yzYaklas?: boolean } | undefined)?.yzYaklas).map((f) => f.key);
   if (!keys.length) return null;

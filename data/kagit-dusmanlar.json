@@ -932,7 +932,6 @@
             "silah": "crownbreaker"
           },
           "gorsel": "iblis-hodbin",
-          "canEk": 100,
           "efsanevi": {
             "uses": 1,
             "actions": [
@@ -944,7 +943,8 @@
                 "attack": "Taç Kıran"
               }
             ]
-          }
+          },
+          "canEk": 150
         }
       }
     },
@@ -1058,7 +1058,7 @@
             "silah": "vanguard-yatagan"
           },
           "gorsel": "melek-cesaret",
-          "canEk": -120
+          "canEk": -50
         }
       }
     },
@@ -1280,7 +1280,8 @@
           "canavarTabani": {
             "kimlik": "pit-fiend",
             "silah": "green-eye"
-          }
+          },
+          "canEk": -180
         }
       }
     },
@@ -1301,7 +1302,7 @@
         "gender": "erkek",
         "classId": "barbarian",
         "subclassId": "path-of-the-berserker",
-        "level": 20,
+        "level": 12,
         "backgroundId": "soldier",
         "backgroundBonuses": {
           "str": 2,
@@ -1354,13 +1355,6 @@
             "abilities": {
               "con": 2
             }
-          },
-          {
-            "level": 16,
-            "featId": "ability-score-improvement",
-            "abilities": {
-              "dex": 2
-            }
           }
         ],
         "weaponMasteries": [
@@ -1372,7 +1366,8 @@
           "canavarTabani": {
             "kimlik": "pit-fiend",
             "silah": "red-horn"
-          }
+          },
+          "canEk": -200
         }
       }
     },
@@ -1503,7 +1498,8 @@
           "canavarTabani": {
             "kimlik": "pit-fiend",
             "silah": "lullaby-bell"
-          }
+          },
+          "canEk": -200
         }
       }
     },
@@ -1524,7 +1520,7 @@
         "gender": "erkek",
         "classId": "barbarian",
         "subclassId": "ilkelligin-yolu",
-        "level": 20,
+        "level": 16,
         "backgroundId": "ciftci",
         "backgroundBonuses": {
           "str": 2,
@@ -1604,7 +1600,8 @@
           "canavarTabani": {
             "kimlik": "pit-fiend",
             "silah": "butchers-hook"
-          }
+          },
+          "canEk": -200
         }
       }
     },
@@ -1736,7 +1733,8 @@
           "canavarTabani": {
             "kimlik": "pit-fiend",
             "silah": "scarlet-plume"
-          }
+          },
+          "canEk": -190
         }
       }
     },
@@ -1756,7 +1754,7 @@
         "gender": "erkek",
         "classId": "fighter",
         "subclassId": "cift-dikis",
-        "level": 20,
+        "level": 11,
         "backgroundId": "buz-madencisi",
         "backgroundBonuses": {
           "str": 2,
@@ -1812,27 +1810,6 @@
             "abilities": {
               "con": 2
             }
-          },
-          {
-            "level": 12,
-            "featId": "ability-score-improvement",
-            "abilities": {
-              "dex": 2
-            }
-          },
-          {
-            "level": 14,
-            "featId": "ability-score-improvement",
-            "abilities": {
-              "dex": 2
-            }
-          },
-          {
-            "level": 16,
-            "featId": "ability-score-improvement",
-            "abilities": {
-              "dex": 2
-            }
           }
         ],
         "weaponMasteries": [
@@ -1848,7 +1825,8 @@
           },
           "elmasKabuk": {
             "esik": 10
-          }
+          },
+          "canEk": -200
         }
       }
     }
