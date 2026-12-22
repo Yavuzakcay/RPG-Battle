@@ -284,6 +284,9 @@ import { blankCharacter } from './builder';
 import { CHARACTER_SAVE_VERSION, loadCharacters, saveCharacters } from '../app/storage';
 import { classes, races } from '../data';
 
+/** Kaydet + yükle: karakterin hizalanması. */
+const migrateRoundTrip = (a: Alignment) => { saveCharacters([{ ...blankCharacter('m'), hizalanma: a }]); return loadCharacters().map((x) => x.hizalanma as Alignment); };
+
 describe('SD12: katkı çarpanı ve kare seçimi', () => {
   it('çarpan veride tek değer; dağılım raporundaki aralıkta (True Neutral %15–35)', () => {
     expect(KATKI_CARPANI).toBe(0.7);
@@ -300,10 +303,27 @@ describe('SD12: katkı çarpanı ve kare seçimi', () => {
     expect(tn / n).toBeGreaterThan(0.15); expect(tn / n).toBeLessThan(0.35);
     expect(seen.size).toBeGreaterThanOrEqual(8);
   });
+  it('seçilen kare (±25) Moral eksen eşiğinin (34) altında başlar: yeni yol kovası aynı yöne 9 puanda değişir', () => {
+    const a = newAlignmentAt('pos', 'neg');
+    expect(new Set(Object.values(a.eksenKova!))).toEqual(new Set(['neu']));
+    expect(addFree(a, 'hukuk', 8, 'x', 'gm', Z).eksenKova?.hukuk).toBe('neu');
+    expect(addFree(a, 'hukuk', 9, 'x', 'gm', Z).eksenKova?.hukuk).toBe('pos');
+    expect(addFree(a, 'hukuk', -20, 'x', 'gm', Z).eksenKova?.hukuk).toBe('neu');
+  });
+  it('seçilen dokuz karenin (±25) her biri kendi etiketinde başlar; eski ±66 ve ±35 seçimi kayıtta aynen kalır', () => {
+    const B = ['pos', 'neu', 'neg'] as const;
+    for (const d of B) for (const g of B) expect(squareOf(newAlignmentAt(d, g))).toEqual({ d, g });
+    for (const m of [66, 35]) {
+      const p = pointOf(equalAxes(m, -m));
+      const [c] = migrateRoundTrip({ ...newAlignmentAt('pos', 'neg'), ...p, baslangic: p });
+      expect([c!.baslangic.duzen, c!.duzen, c!.iyilik]).toEqual([m, m, -m]);
+      expect(addFree(c!, 'hukuk', 4, 'x', 'gm', Z).duzen).toBe(m + 1); // sonraki olay da eski başlangıçtan sürer
+    }
+  });
   it('karenin merkezi: kare → değerler; True Neutral 0,0; kare seçimi kayıtta başlangıç türü kare', () => {
     expect(squareCenter('neu', 'neu')).toEqual({ duzen: 0, iyilik: 0, eksenler: equalAxes(0, 0) });
     const a = newAlignmentAt('pos', 'neg');
-    expect([a.baslangic, a.baslangicTuru, a.duzen, a.iyilik]).toEqual([{ duzen: 66, iyilik: -66, eksenler: equalAxes(66, -66) }, 'kare', 66, -66]);
+    expect([a.baslangic, a.baslangicTuru, a.duzen, a.iyilik]).toEqual([{ duzen: 25, iyilik: -25, eksenler: equalAxes(25, -25) }, 'kare', 25, -25]);
     expect(alignDiceOf(a)).toBe('hizalanma-lawful-evil');
     const tn = newAlignmentAt('neu', 'neu');
     expect(alignDiceOf(tn)).toBe('hizalanma-true-neutral');
@@ -343,7 +363,7 @@ describe('AL2 panel', () => {
 });
 
 describe('HIZALANMA-8EKSEN', () => {
-  type Row = { eksenler: number[]; gerekce: { tr: string; en: string } };
+  type Row = { eksenler: number[]; gerekce: { tr: string; en: string }; gerekceDuzen: { tr: string; en: string } };
   const D = tablo as unknown as Record<string, Record<string, Row>>;
   it('veri: 12 sınıf, 12 geçmiş, 121 alt sınıf, 10 ırk, 41 alt soy; satırda 12 değer ±100, grup ortalamaları çift tam sayı, TR + EN gerekçe', () => {
     expect(['sinif', 'gecmis', 'altSinif', 'irk', 'altSoy'].map((k) => Object.keys(D[k]!).length)).toEqual([12, 12, 121, 10, 41]);
@@ -356,6 +376,22 @@ describe('HIZALANMA-8EKSEN', () => {
       expect([Math.abs(sum(r.eksenler.slice(0, 4)) % 8), Math.abs(sum(r.eksenler.slice(4)) % 16)], id).toEqual([0, 0]); // eski Düzen × 2 ve İyilik × 2 (tam)
       expect(r.gerekce.tr.length > 4 && r.gerekce.en.length > 4, id).toBe(true);
     }
+  });
+  it('HIZALANMA-GEREKCE: gerekçeler xlsx "Tema" ve "Tema (Düzen)" metni; eksen adları iki dilde İngilizce (Türkçe eksen etiketi yok)', () => {
+    const tr = /(?<![\p{L}])(Kibir|Tevazu|Açgözlülük|Cömertlik|Haset|Sevgi|Öfke|Merhamet|Tembellik|Gayret|Oburluk|İtidal|Şehvet|İffet|Korkaklık|Cesaret|Özgürlük|Otorite|Değişim|Gelenek|Bireycilik|Toplulukçuluk|Pragmatizm|Kuralcılık)(?![\p{L}])/u;
+    const ad = new Set(ALIGN.eksenler.flatMap((x) => [x.neg, x.pos]));
+    // Parantez içindeki etiketler (iki dilde aynı) eksen adıdır ve iki metinde aynı sırada geçer.
+    const etiket = (x: string) => [...x.matchAll(/\(([^)]*)\)/g)].flatMap((m) => m[1]!.split(/[,:]\s*/)).filter((w) => ad.has(w));
+    for (const k of ['sinif', 'gecmis', 'altSinif', 'irk', 'altSoy']) for (const [id, r] of Object.entries(D[k]!)) {
+      for (const g of [r.gerekce, r.gerekceDuzen]) {
+        expect(g.tr.length > 4 && g.en.length > 4, `${k}.${id}`).toBe(true);
+        // Cümle başındaki büyük harf etiket değil, olağan sözcüktür ("Gelenek ve zanaat emeği").
+        expect(tr.test(g.tr.replace(/(^|[.:;!?]\s+)\p{L}+/gu, '$1')), `${k}.${id}`).toBe(false);
+        expect(etiket(g.en), `${k}.${id}`).toEqual(etiket(g.tr));
+      }
+    }
+    expect(D.sinif!.barbarian!.gerekce.tr).toBe('Öfkesini savaşta salar (Wrath) ve korkusuzca öne atılır (Courage).');
+    expect(D.sinif!.barbarian!.gerekceDuzen).toEqual({ tr: 'Kimseden buyruk almaz, öfkesinin sesini dinler.', en: 'Takes orders from no one, listens to the voice of their rage.' });
   });
   it('kırpma eksen başına: taşan pay başka eksene geçmez', () => {
     const g = { gerekce: { tr: '', en: '' } };
