@@ -1,0 +1,45 @@
+/** HIZALANMA-KAYDIR: oluşturucuda eksen kaydırıcıları, denge göstergesi ve gerekçeler; kayıtlı karakterde kaydırıcı yok, değerleri aynı. */
+import { afterEach, describe, expect, it } from 'vitest';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { Builder } from './Builder';
+import { newCharacter } from '../rules/builder';
+import { withSuggestions } from './builderDefaults';
+import { ALIGN, axesOf, equalAxes, newAlignmentAt, pointOf, startContributions, startValue, type Alignment } from '../rules/alignment';
+import { pickSquare, shiftAxis, withShift } from '../rules/alignmentShift';
+import { setLang, t } from '../i18n';
+
+const fresh = () => withSuggestions(newCharacter('hk'));
+const draw = (c: ReturnType<typeof fresh>) => { const h = renderToStaticMarkup(<Builder initial={c} step={'summary' as never} onSave={() => {}} onCancel={() => {}} />); return h.slice(h.indexOf('class="align-step"')); };
+const values = (h: string) => [...h.matchAll(/<input type="range"[^>]*class="align-range"[^>]*value="(-?\d+)"/g)].map((m) => Number(m[1]));
+afterEach(() => setLang('tr'));
+
+describe('HIZALANMA-KAYDIR oluşturucu', () => {
+  it('yeni karakter: on iki kaydırıcı önerilen değerde, denge kalan 0, "Öneriye dön" kapalı', () => {
+    const c = fresh(), h = draw(c), x = axesOf(startValue(startContributions(c.sheet)));
+    expect(values(h)).toEqual(Object.values(x));
+    expect((h.match(/align-balance/g) ?? []).length).toBe(2);
+    expect((h.match(/Kalan 0/g) ?? []).length).toBe(2);
+    expect(h).toMatch(new RegExp(`disabled=""[^>]*>${t().view.hizalanma.shiftReset}`));
+  });
+  it('gerekçeler: her kaynağın Düzen ve erdem gerekçesi, TR ve EN', () => {
+    const c = fresh(), list = startContributions(c.sheet);
+    for (const lang of ['tr', 'en'] as const) {
+      setLang(lang);
+      const h = draw(c), r = h.slice(h.indexOf('class="align-reasons"'));
+      expect((r.match(/data-gerekce="duzen"/g) ?? []).length).toBe(list.length);
+      expect((r.match(/data-gerekce="erdem"/g) ?? []).length).toBe(list.length);
+      const text = renderToStaticMarkup(<i>{list[0]!.gerekceDuzen![lang]}</i>).slice(3, -4);
+      expect(r).toContain(text);
+    }
+  });
+  it('kayıtlı karakter: kaydırıcı yok; eski ±66 ve kaydırılmış başlangıç aynen', () => {
+    const p = pointOf(equalAxes(66, -66)), s = pickSquare('pos', 'neg', startValue(startContributions(fresh().sheet)));
+    const moved = withShift(s, shiftAxis(axesOf(s), 'cesaret', ALIGN.eksen));
+    for (const a of [{ ...newAlignmentAt('pos', 'neg'), ...p, baslangic: p } as Alignment, moved]) {
+      const h = draw({ ...fresh(), hizalanma: a });
+      expect(values(h)).toEqual([]);
+      expect(h).toContain(`${t().view.hizalanma.law} ${a.duzen}<`);
+      expect(h).toContain(`${t().view.hizalanma.good} ${a.iyilik}<`);
+    }
+  });
+});
