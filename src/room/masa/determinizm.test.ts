@@ -155,9 +155,9 @@ describe('ODA-8: masa araçları savaşa dokunmaz', () => {
     expect(JSON.stringify(planParticipants(plan(hazir.enemies)))).toBe(JSON.stringify(planParticipants(plan(elle))));
   });
 
-  // Kural sürümünü masa araçları değil GOVDE-158 ve SIGMA-GORUNMEZ (159), karakter kaydını HIZALANMA-8EKSEN (5) artırdı; masa dilimleri sürüm değiştirmez.
-  it('sürümler değişmedi (kural 159, kayıt 43, karakter kaydı 5)', () => {
-    expect(CURRENT_RULES).toBe(159);
+  // Kural sürümünü masa araçları değil GOVDE-158, SIGMA-GORUNMEZ (159) ve GUMUS-KILIT-160, karakter kaydını HIZALANMA-8EKSEN (5) artırdı; masa dilimleri sürüm değiştirmez.
+  it('sürümler değişmedi (kural 160, kayıt 43, karakter kaydı 5)', () => {
+    expect(CURRENT_RULES).toBe(160);
     expect(SAVE_VERSION).toBe(43);
     expect(CHARACTER_SAVE_VERSION).toBe(5);
   });

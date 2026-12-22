@@ -101,6 +101,7 @@ import { kenarDc, kenardaYurur, kenarPuani, kenarRiski, kenarsiz, kenarVerisi, k
 import { bonusOptionsOf, freeCast } from './economy';
 import { areaHarmlessTo, bestAim, monsterAreaOf, pickArea } from './areaAttack';
 import { govde158On } from './govde158Surum';
+import { gumusKilitOn } from './gumusKilitSurum';
 import { multiSpecOf, multiTotal } from './monsters';
 import { abilitiesOf, abilityReady } from './monsterAbilities';
 import { checkReach as reachOk, monsterAttackReach as atkReach } from './range';
@@ -2539,14 +2540,22 @@ function decide(state: BattleState, actor: Combatant, end: Command): Command {
   const multiYakin = !spellOnly && govde158On(state) && isMultiHex(state, actor) && !!now && now.type !== 'multiattack' && canAct && !pcSide(actor) && !!actor.monsterId
     && !actor.civilian && !!actor.pos && !!actor.multiattack && actor.movementUsed < speedHexes(actor, state)
     && !foesOf(state, actor).some((f) => f.pos && adjacentFt(gap(state, actor, f), state));
-  if (spellOnly || multiYakin) {
+  // Görev GUMUS-KILIT-160 (160+): Multiattack'ı erişimde düşman olmadığı için yalnız yerine geçen kullanıma (büyü olmayan alan
+  // saldırısı ya da ek kullanım; Gümüş ejderhanın Paralyzing Breath'i) inmiş canavar da aynı kuralla yürür. Eskiden ne DENGE-SIFIR
+  // (yalnız büyü) ne GOVDE-158 (Multiattack olmayan hamle) kapsıyordu: Gümüş Kadim yerinde kalıp her tur yalnız felç ediyordu.
+  const yerineOnly = !spellOnly && gumusKilitOn(state) && now?.type === 'multiattack' && canAct && !pcSide(actor) && !!actor.monsterId
+    && !actor.civilian && !!actor.pos && (now.plan ?? []).length > 0 && actor.movementUsed < speedHexes(actor, state)
+    && !(now.plan ?? []).some((st) => !!st.attack && (multiSpecOf(state, actor)?.names ?? []).includes(st.attack));
+  if (spellOnly || multiYakin || yerineOnly) {
     const here = scoredCandidates(state, actor).scored[0]?.score ?? 0;
     const foes0 = foesOf(state, actor).filter((f) => f.pos);
     const spots = reachable(state, actor).filter((sp) => sp.kind === 'move' && risk(state, actor, sp.to) < 50
       && foes0.some((f) => adjacentFt(gapFromSpot(state, actor, sp.to, f), state))).sort((a, b) => a.cost - b.cost).slice(0, DS.yerAday);
     const better = spots.filter((sp) => {
       const there = at(state, actor, sp.to);
-      return (scoredCandidates(there, there.combatants[actor.id] as Combatant).scored[0]?.score ?? 0) >= Math.max(here, 0) * DS.oran + 1;
+      // GUMUS-KILIT-160: yerine geçen kullanım yakında da planda kalır (Paralyzing Breath + Rend'ler), eşik şimdikinden iyi olmak.
+      const oran = yerineOnly ? DS.yerineOran : DS.oran;
+      return (scoredCandidates(there, there.combatants[actor.id] as Combatant).scored[0]?.score ?? 0) >= Math.max(here, 0) * oran + 1;
     });
     const go = guardMove(state, actor, firstMove(state, actor, better));
     if (go) return go;
