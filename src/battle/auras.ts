@@ -120,6 +120,9 @@ export function burstOf(state: BattleState, c: Combatant): Combatant['burstBy'] 
   return undefined;
 }
 
+/** Küçük kayıt eşitliği (yazım sırası dahil); aynı nesne, iki boş liste ya da biri yoksa dizeye çevrilmez. */
+const ayni = (a: unknown, b: unknown): boolean => a === b || (Array.isArray(a) && Array.isArray(b) && !a.length && !b.length)
+  || (a !== undefined && b !== undefined && JSON.stringify(a) === JSON.stringify(b));
 /**
  * Mekanik matris B13 (sürüm 83+): Holy Aura (SRD 5.2.1: "you emit an aura in a 30-foot Emanation. While in the aura,
  * creatures of your choice have Advantage on all saving throws, and other creatures have Disadvantage on attack rolls
@@ -203,11 +206,11 @@ export function syncAuras(state: BattleState): BattleState {
     const fateBy = anyFate ? fateHolder(state, c, true) : undefined;
     const fateFoe = anyFate ? fateHolder(state, c, false) : undefined;
     const burst = anyBurst ? burstOf(state, c) : undefined;
-    if (JSON.stringify(c.burstBy) === JSON.stringify(burst) && (c.auraSave ?? 0) === want && c.countercharmBy === by && !!c.inspireFix === fix && !!c.inspireChain === chain && !!c.inspireAsk === ask && (c.auraResist ?? []).join() === life.join() && !!c.k19Traits === k19
-      && c.fateBy === fateBy && c.fateFoe === fateFoe && (c.imzaWisSave ?? 0) === throne && (c.wardSave ?? 0) === ward && JSON.stringify(c.shoulderBy) === JSON.stringify(shoulder)
+    if (ayni(c.burstBy, burst) && (c.auraSave ?? 0) === want && c.countercharmBy === by && !!c.inspireFix === fix && !!c.inspireChain === chain && !!c.inspireAsk === ask && (c.auraResist ?? []).join() === life.join() && !!c.k19Traits === k19
+      && c.fateBy === fateBy && c.fateFoe === fateFoe && (c.imzaWisSave ?? 0) === throne && (c.wardSave ?? 0) === ward && ayni(c.shoulderBy, shoulder)
       && (c.auraImmune ?? []).join() === (core?.immune ?? []).join() && !!c.auraNoHeal === !!core?.noHeal && (c.auraHealMult ?? 1) === (core?.healMult ?? 1) && !!c.auraDeathDis === !!core?.deathDis && !!c.auraDeathAdv === !!core?.deathAdv
-      && JSON.stringify(c.pkSans ?? []) === JSON.stringify(pkSans) && !!c.auraSaveDis === sdis && (c.auraSaveDisVs ?? []).join() === (core?.saveDisVs ?? []).join() && !!c.silenced === hush && !!c.packStrAdv === pack && !!c.srd83 === m83 && !!c.srd96 === g96 && !!c.te99 === t99
-      && JSON.stringify(c.allyAura) === JSON.stringify(aa) && (c.auraAc ?? 0) === (core?.ac ?? 0) && !!c.auraNoTeleport === !!core?.noTeleport) continue;
+      && ayni(c.pkSans ?? [], pkSans) && !!c.auraSaveDis === sdis && (c.auraSaveDisVs ?? []).join() === (core?.saveDisVs ?? []).join() && !!c.silenced === hush && !!c.packStrAdv === pack && !!c.srd83 === m83 && !!c.srd96 === g96 && !!c.te99 === t99
+      && ayni(c.allyAura, aa) && (c.auraAc ?? 0) === (core?.ac ?? 0) && !!c.auraNoTeleport === !!core?.noTeleport) continue;
     const { auraSave: _a, countercharmBy: _b, inspireFix: _c, inspireChain: _i, inspireAsk: _ia, auraResist: _d, k19Traits: _e, fateBy: _f, fateFoe: _g, burstBy: _h, imzaWisSave: _j, auraImmune: _k, auraNoHeal: _l, auraHealMult: _hm, auraDeathDis: _m, auraDeathAdv: _n, wardSave: _w, shoulderBy: _s, pkSans: _pk, auraSaveDis: _sd, auraSaveDisVs: _sdv, silenced: _hu, packStrAdv: _pa, srd83: _m83, srd96: _g96, te99: _t99, allyAura: _aa, auraAc: _ac, auraNoTeleport: _nt, ...rest } = next.combatants[c.id] as Combatant;
     next = { ...next, combatants: { ...next.combatants, [c.id]: { ...rest, ...(m83 ? { srd83: true } : {}), ...(g96 ? { srd96: true } : {}), ...(t99 ? { te99: true } : {}), ...(aa ? { allyAura: aa } : {}), ...(want > 0 ? { auraSave: want } : {}), ...(by ? { countercharmBy: by } : {}),
       ...(fix ? { inspireFix: true } : {}), ...(chain ? { inspireChain: true } : {}), ...(ask ? { inspireAsk: true } : {}), ...(life.length ? { auraResist: life } : {}), ...(k19 ? { k19Traits: true } : {}),

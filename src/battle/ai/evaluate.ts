@@ -106,7 +106,7 @@ function exposure(state: BattleState, actor: Combatant, h: Offset, helpers: AiHe
 
 /** Tek komutun puanı ve bileşenleri. */
 export function scoreCommand(state: BattleState, actor: Combatant, cmd: Command, helpers: AiHelpers, role: AiRole, p?: CommandPreview, diff: AiDifficulty = 'normal'): { score: number; parts: Record<string, number>; preview: CommandPreview } {
-  const preview = p ?? previewCommand(state, cmd, undefined, { range: false });
+  const preview = p ?? previewCommand(state, cmd, undefined, { range: false, ...(actor.tabanId ? { hizli: true } : {}) });
   const parts: Record<string, number> = {};
   const add = (k: string, v: number) => { if (v) parts[k] = (parts[k] ?? 0) + v; };
   if (!preview.ok) return { score: -Infinity, parts, preview };
