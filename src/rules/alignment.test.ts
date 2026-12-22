@@ -303,18 +303,27 @@ describe('SD12: katkı çarpanı ve kare seçimi', () => {
     expect(tn / n).toBeGreaterThan(0.15); expect(tn / n).toBeLessThan(0.35);
     expect(seen.size).toBeGreaterThanOrEqual(8);
   });
-  it('seçilen dokuz karenin her biri kendi etiketinde başlar; eski ±66 seçimi kayıtta aynen kalır', () => {
+  it('seçilen kare (±25) Moral eksen eşiğinin (34) altında başlar: yeni yol kovası aynı yöne 9 puanda değişir', () => {
+    const a = newAlignmentAt('pos', 'neg');
+    expect(new Set(Object.values(a.eksenKova!))).toEqual(new Set(['neu']));
+    expect(addFree(a, 'hukuk', 8, 'x', 'gm', Z).eksenKova?.hukuk).toBe('neu');
+    expect(addFree(a, 'hukuk', 9, 'x', 'gm', Z).eksenKova?.hukuk).toBe('pos');
+    expect(addFree(a, 'hukuk', -20, 'x', 'gm', Z).eksenKova?.hukuk).toBe('neu');
+  });
+  it('seçilen dokuz karenin (±25) her biri kendi etiketinde başlar; eski ±66 ve ±35 seçimi kayıtta aynen kalır', () => {
     const B = ['pos', 'neu', 'neg'] as const;
     for (const d of B) for (const g of B) expect(squareOf(newAlignmentAt(d, g))).toEqual({ d, g });
-    const eski: Alignment = { ...newAlignmentAt('pos', 'neg'), ...pointOf(equalAxes(66, -66)), baslangic: pointOf(equalAxes(66, -66)) };
-    const [c] = migrateRoundTrip(eski);
-    expect([c!.baslangic.duzen, c!.duzen, c!.iyilik]).toEqual([66, 66, -66]);
-    expect(addFree(c!, 'hukuk', 4, 'x', 'gm', Z).duzen).toBe(67); // sonraki olay da eski başlangıçtan sürer
+    for (const m of [66, 35]) {
+      const p = pointOf(equalAxes(m, -m));
+      const [c] = migrateRoundTrip({ ...newAlignmentAt('pos', 'neg'), ...p, baslangic: p });
+      expect([c!.baslangic.duzen, c!.duzen, c!.iyilik]).toEqual([m, m, -m]);
+      expect(addFree(c!, 'hukuk', 4, 'x', 'gm', Z).duzen).toBe(m + 1); // sonraki olay da eski başlangıçtan sürer
+    }
   });
   it('karenin merkezi: kare → değerler; True Neutral 0,0; kare seçimi kayıtta başlangıç türü kare', () => {
     expect(squareCenter('neu', 'neu')).toEqual({ duzen: 0, iyilik: 0, eksenler: equalAxes(0, 0) });
     const a = newAlignmentAt('pos', 'neg');
-    expect([a.baslangic, a.baslangicTuru, a.duzen, a.iyilik]).toEqual([{ duzen: 35, iyilik: -35, eksenler: equalAxes(35, -35) }, 'kare', 35, -35]);
+    expect([a.baslangic, a.baslangicTuru, a.duzen, a.iyilik]).toEqual([{ duzen: 25, iyilik: -25, eksenler: equalAxes(25, -25) }, 'kare', 25, -25]);
     expect(alignDiceOf(a)).toBe('hizalanma-lawful-evil');
     const tn = newAlignmentAt('neu', 'neu');
     expect(alignDiceOf(tn)).toBe('hizalanma-true-neutral');
