@@ -33,7 +33,7 @@
 | Halfling | Kalın / Sturdy Halfling | Güç +1, Dayanıklılık +1.; Taşıma kapasiten ×1,5. | Hızın −5 ft. | +5 / +5 | çalışır |
 | Human | Tenhausser / Tenhausser | Güç +1, Dayanıklılık +1. | Diplomasi (Persuasion) ve Gizlen (Stealth) kontrollerinde −1. | +8 / -2 | çalışır |
 | Human | Khadyrga / Khadyrga | Zekâ +1, Karizma +1. | Zorlu arazide hızın −5 ft. | -3 / -3 | çalışır |
-| Human | Saf Kent / Pure City | Bilgelik +1, Çeviklik +1. | Zırhsızken AC −1. | +3 / +3 | çalışır |
+| Human | Saf Kent / Marble City | Bilgelik +1, Çeviklik +1. | Zırhsızken AC −1. | +3 / +3 | çalışır |
 | Human | Sur Dışı / Outwall | Dayanıklılık +1, Bilgelik +1.; Hayatta Kalma (Survival) ve Algı (Perception) +2. | İç mekânda saldırı −2 ve inisiyatif −2.; Yerleşimde Karizma (Charisma) kontrollerinde dezavantaj. | -8 / +2 | çalışır |
 | Orc | Buzul / Glacier Orc | Soğuk hasarına direnç. | Ateş hasarına karşı kurtarma zarlarında dezavantaj. | +7 / -3 | çalışır |
 | Orc | Orman / Wildwood Orc | Bitkisel zorlu araziyi yok sayarsın. | Zehir hasarına karşı kurtarma zarlarında dezavantaj. | +3 / -1 | çalışır |

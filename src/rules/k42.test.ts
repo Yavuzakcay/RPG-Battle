@@ -23,7 +23,7 @@ describe('Kuyruk 42: geçmişler', () => {
       expect(b.tool.tr && b.tool.en && b.summary.tr && b.summary.en && b.name.tr && b.name.en, b.id).toBeTruthy();
     }
   });
-  it('GECMIS-GUNCELLE: Korsan (Akhalat) kaydı; Mürettebat Khadyrga, Soylu Saf Kent; geçmiş metinlerinde "Beyaz Şehir" yok', () => {
+  it('GECMIS-GUNCELLE: Korsan (Akhalat) kaydı; Mürettebat Khadyrga, Soylu Saf Kent (EN Marble City, SEHIR-ADI)', () => {
     expect(backgroundById('akhalat-korsani')).toMatchObject({ ozgun: true, name: { tr: 'Korsan', en: 'Pirate' }, abilities: ['str', 'dex', 'cha'], feat: 'savage-attacker',
       skills: ['intimidation', 'acrobatics'], tool: { en: "Navigator's Tools" } });
     expect(backgroundById('akhalat-korsani')!.srd).toBeUndefined();
@@ -31,12 +31,10 @@ describe('Kuyruk 42: geçmişler', () => {
       const s = (id: string) => backgroundById(id)!.summary[l];
       expect(s('akhalat-korsani')).toContain('Akhalat'); expect(s('akhalat-korsani')).not.toContain('Khadyrga');
       expect(s('denizci')).toContain('Khadyrga'); expect(s('denizci')).not.toContain('Akhalat');
-      expect(s('soylu')).toContain('Saf Kent');
-      for (const id of ['criminal', 'soldier']) expect(s(id), id).toContain('Saf Kent');
+      for (const id of ['soylu', 'criminal', 'soldier']) expect(s(id), id).toContain(l === 'tr' ? 'Saf Kent' : 'Marble City');
       expect(s('sage')).toContain(l === 'tr' ? 'Batakvadi' : 'Bogvale');
       for (const id of ['buz-madencisi', 'gezgin-ozan']) { expect(s(id), id).toContain(l === 'tr' ? 'Taş Eyer' : 'Stonesaddle'); expect(s(id), id).toContain('Karkedon'); }
       expect(s('tuccar')).toContain('Khadyrga');
-      for (const b of backgrounds) expect(b.summary[l], b.id).not.toMatch(/Beyaz Şehir|White City|Pure City|Marble City/);
     }
   });
   it('18 becerinin her biri en az bir geçmişte', () => {

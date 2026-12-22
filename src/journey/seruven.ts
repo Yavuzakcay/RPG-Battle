@@ -782,7 +782,7 @@ function hapisCommand(state: SeruvenState, page: SeruvenPage, cmd: SeruvenComman
     case 'suc_basla': {
       if (state.hapis || state.suc) return fail('Zaten bir suç zinciri ya da hapis sürüyor.');
       const y = state.yerlesim ? yerlesimById(state.yerlesim.id) : undefined;
-      if (y?.id !== HAPIS.hub || !y.hub.gorevler.some((g) => gorevById(g)?.zincir === 'buyuk-suc')) return fail('Büyük suç yalnızca Beyaz Şehir\'de.');
+      if (y?.id !== HAPIS.hub || !y.hub.gorevler.some((g) => gorevById(g)?.zincir === 'buyuk-suc')) return fail('Büyük suç yalnızca Saf Kent\'te.');
       if (!sucById(cmd.suc)) return fail('Böyle bir suç yok.');
       return done(state, [{ type: 'seruven_hapis', label: 'suc', patch: { suc: { id: cmd.suc, asama: 'on' } } }]);
     }

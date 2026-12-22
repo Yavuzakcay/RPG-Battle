@@ -183,7 +183,7 @@ def dis_kapi():
     players = [(c, r) for r in (9, 10) for c in (7, 8, 9, 10, 11, 12)]
     enemies = [(c, r) for r in (6, 7) for c in (9, 10, 11, 12)] + [(14, 7), (15, 8)]
     return g, players, enemies, [(8, 2), (12, 2), (3, 7), (17, 7)], {
-        'name': 'Beyaz Şehir Kapısı', 'nameEn': 'White City Gate',
+        'name': 'Saf Kent Kapısı', 'nameEn': 'Marble City Gate',
         'tasarim': 'Beyaz sur ve kuleler geçilmez; kuru hendek (t) zorlu zemin; taş köprü (10. sütun) ve kapı ana yol. Batıda pazar çadırları, iki yanda kazıklar ve araba siper.',
     }
 
