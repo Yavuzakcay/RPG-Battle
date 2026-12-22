@@ -12,10 +12,11 @@ import { partyAt } from '../sim/balance';
 import { contextFor, dispatch, GM_CONTEXT, type Session } from '../ui/session';
 import { bossProfilHatalari, type BossProfil } from './bossProfil';
 import { chooseCommand, scoredCandidates } from './ai';
+import { aiStats, previewCommand, resetAiStats } from './ai/preview';
 import { applyEvents } from './reduce';
 import { damageEffects } from './damage-effects';
-import { withBuffs } from './divine';
-import { kabukKeser, tekParca, vurusParcalari } from './elmasKabuk';
+import { smiteEvents, withBuffs } from './divine';
+import { KABUK_BPS, kabukKeser, tekParca, vurusParcalari } from './elmasKabuk';
 import { effectTurnStartEvents } from './effects';
 import { imzaSilahi, imzaSilahKey, imzaSilahKimlikleri } from './imzaSilah';
 import { damageEffect } from './maprules';
@@ -88,6 +89,47 @@ describe('Elmas Kabuk', () => {
       return out;
     };
     expect(new Map([...vur('1d4+7')].sort((x, y) => x[0] - y[0]))).toEqual(new Map([[8, 0], [9, 0], [10, 5], [11, 5]]));
+  });
+  it('Smite vurduğu isabetle tek hasar örneği: toplam eşiği aşarsa ikisi de işler, aşmazsa ikisi de sıfır; force/psychic geçer', () => {
+    const { s } = duel(battle(kagit(uye('rogue', 'rogue'), CEBIN)));
+    const b = boss(s); const pal = Object.values(s.state.combatants).find((c) => c.spellNames.includes('Divine Smite')) ?? Object.values(s.state.combatants).find((c) => c.side === 'party')!;
+    const sahne = (silah: number, tur = 'slashing') => {
+      const adj = KABUK_BPS.includes(tur) ? Math.floor(silah / 2) : silah;
+      const fx = damageEffects(b, adj, tur, false, sabit(0.5), undefined, tekParca(silah, adj, tur));
+      const e: BattleEvent = { type: 'attack_resolved', actorId: pal.id, targetId: b.id, label: 'Longsword', mode: 'normal', reasons: [], d20: [15], natural: 15, total: 25, targetAc: 14, hit: true, critical: false,
+        fumble: false, damageRolls: [silah], rawDamage: silah, appliedDamage: adj, damageType: tur, damageNote: null, targetHpAfter: fx.hpAfter, effects: fx.effects, melee: true };
+      return applyEvents(s.state, [e]);
+    };
+    // Smite zarı sabit: 2d8, yüz `yuz`.
+    const smite = (st: BattleState, yuz: number) => applyEvents(st, smiteEvents(st, st.combatants[pal.id]!, st.combatants[b.id]!, 'Divine Smite', 1, sabit((yuz - 0.5) / 8)));
+    const can = (st: BattleState) => b.hp - st.combatants[b.id]!.hp;
+    // 5 kesici tek başına kesilir; + 4 radiant = 9: ikisi de sıfır.
+    expect(can(sahne(5))).toBe(0);
+    expect(can(smite(sahne(5), 2))).toBe(0);
+    // 6 kesici (3) + 4 radiant = 10: kesilen 3 de döner.
+    const gecen = smite(sahne(6), 2);
+    expect(can(gecen)).toBe(7);
+    // Geri dönen hasar bir kez: ikinci ek yalnız kendi hasarını verir.
+    expect(can(smite(gecen, 1))).toBe(9);
+    // Silah eşiği tek başına geçtiyse küçük Smite de işler.
+    expect(can(smite(sahne(12), 1))).toBe(8);
+    // Force isabet geçer ama eşiğe sayılmaz: 8 force + 4 radiant → yalnız force.
+    expect(can(smite(sahne(8, 'force'), 2))).toBe(8);
+    // Kendiliğinden isabet (Magic Missile gibi zarsız olay) Smite sayılmaz: önceki isabetin toplamına eklenmez.
+    const once = sahne(5); const iz = once.combatants[pal.id]!.economy.kabukVurus;
+    expect(iz).toMatchObject({ ham: 5, yakin: true });
+    const mm: BattleEvent = { type: 'attack_resolved', actorId: pal.id, targetId: b.id, label: 'Magic Missile (otomatik isabet)', mode: 'normal', reasons: [], d20: [], natural: 0, total: 0, targetAc: 14, hit: true, critical: false,
+      fumble: false, damageRolls: [4], rawDamage: 4, appliedDamage: 4, damageType: 'force', damageNote: null, targetHpAfter: b.hp - 4, effects: [] };
+    expect(applyEvents(once, [mm]).combatants[pal.id]!.economy.kabukVurus).toMatchObject({ ham: 0, kesilen: 0, yakin: false });
+    // Başka saldıranın isabeti sayılmaz.
+    const baska = sahne(6); const pc = baska.combatants[pal.id]!;
+    expect(can(smite({ ...baska, combatants: { ...baska.combatants, [pc.id]: { ...pc, economy: { ...pc.economy, kabukVurus: undefined } } } } as BattleState, 2))).toBe(0);
+  });
+  it('kabuksuz hedefte Smite aynen; iz tutulmaz', () => {
+    const { s } = duel(battle(kagit(uye('rogue', 'rogue'), taban('pit-fiend'))));
+    const pal = Object.values(s.state.combatants).find((c) => c.side === 'party')!;
+    const e = smiteEvents(s.state, pal, boss(s), 'Divine Smite', 1, sabit(0.2))[0];
+    expect(e?.type === 'attack_resolved' && [e.appliedDamage === e.rawDamage, e.extra]).toEqual([true, undefined]);
   });
   it('süregelen hasar, aura/zemin alanı ve harita/yüzey hasarı eşiğe takılmaz; yalnız direnç', () => {
     const { s } = duel(battle(kagit(uye('rogue', 'rogue'), CEBIN)));
@@ -254,6 +296,34 @@ describe('yapay zekâ', () => {
     expect([...tur]).toEqual(expect.arrayContaining(['attack', 'monster_ability']));
     expect(tur.has('multiattack')).toBe(true);
     expect(scored.some((x) => x.cmd.type === 'monster_ability' && x.cmd.option === 'Hold Monster')).toBe(true);
+  });
+  it('PR2b: Attack sürerken kalan saldırılar yeniden tartılmaz, hedef sürer; düşen hedeften sonra sıradakine geçer', () => {
+    const { s, foe } = duel(battle(kagit(uye('fighter'), taban('solar', { silah: 'vanguard-yatagan' }))));
+    const b = boss(s);
+    // Açık zemin (siperli hedefte yapay zekâ önce yer değiştirebilir; o dal eskisi gibi).
+    const st = { ...s.state, combatants: { ...s.state.combatants, [foe]: { ...s.state.combatants[foe]!, pos: { col: 4, row: 3 } },
+      [b.id]: { ...b, pos: { col: 5, row: 3 }, economy: { ...b.economy, action: true, attacksLeft: 2, lastTargetId: foe } } } };
+    resetAiStats();
+    const cmd = chooseCommand(st);
+    expect(cmd).toMatchObject({ type: 'attack', targetId: foe });
+    expect(aiStats.candidates).toBe(0);
+    const olu = { ...st, combatants: { ...st.combatants, [foe]: { ...st.combatants[foe]!, hp: 0, life: 'dead' as const } } };
+    const sonra = chooseCommand(olu);
+    expect('targetId' in sonra ? sonra.targetId : null).not.toBe(foe);
+  });
+  it('PR2b: hızlı önizleme daha az çalıştırır; isabet aynı, beklenen hasar %10 içinde', () => {
+    for (const [kimlik, silah] of [['pit-fiend', 'crownbreaker'], ['solar', 'vanguard-yatagan']] as const) {
+      const { s } = duel(battle(kagit(uye('fighter'), taban(kimlik, { silah }))));
+      const cmds = scoredCandidates(s.state, boss(s)).scored.map((x) => x.cmd).filter((c) => ['attack', 'multiattack', 'monster_ability'].includes(c.type));
+      expect(cmds.length).toBeGreaterThan(1);
+      for (const c of cmds) {
+        const tam = previewCommand(s.state, c, undefined, { range: false }); const hizli = previewCommand(s.state, c, undefined, { range: false, hizli: true });
+        const top = (p: typeof tam) => p.targets.reduce((n, t) => n + (t.ally || t.self ? 0 : t.damage.avg), 0);
+        expect(hizli.runs, JSON.stringify(c)).toBeLessThan(tam.runs);
+        expect(hizli.targets.map((t) => t.hitP)).toEqual(tam.targets.map((t) => t.hitP));
+        expect(Math.abs(top(hizli) - top(tam)), JSON.stringify(c)).toBeLessThanOrEqual(0.1 * top(tam) + 0.5);
+      }
+    }
   });
   it('tur içinde iki altıgen arasında gidip gelmez, eylemini kullanır', () => {
     for (const [cls, kimlik, silah] of [['fighter', 'solar', 'vanguard-yatagan'], ['paladin', 'pit-fiend', 'crownbreaker']] as const) {

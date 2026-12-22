@@ -14,6 +14,7 @@ import e2 from '../../../data/efekt-e2.json';
 import baglama from '../../../data/efekt-baglama.json';
 import { distance, neighbors, type Offset } from '../../rules/hex';
 import { ftToHex, hexesWithin, linearHexesAt, type HexScaleSrc } from '../../rules/hexScale';
+import { formMonsterId } from '../../battle/shapeMonsterCore';
 import type { ActiveEffect, BattleEvent, BattleState, Combatant, SpellZone } from '../../battle/types';
 import { govde165 } from '../../battle/mesafe165';
 import { tokenScaleAt } from '../tokenSize';
@@ -24,15 +25,17 @@ export interface FxSprite {
   dir: 'sag' | null; blend: string; overlap: number;
   /** Kuyruk E4c: hareketi azaltta gösterilen kare (0 tabanlı; yoksa ortadaki). */
   still?: number;
+  /** EFEKT-KESIM-1: ışın parçaları dönüşümlü aynalanır (iki ucu uyuşmayan şerit; dikiş görünmez). */
+  mirror?: boolean;
 }
-interface Rec { kare: number; sure: number; tur: string; karisim: string; yon: string | null; en: number; boy: number; dongu: boolean; ortusme?: number; yol?: string; sabit?: number }
+interface Rec { kare: number; sure: number; tur: string; karisim: string; yon: string | null; en: number; boy: number; dongu: boolean; ortusme?: number; yol?: string; sabit?: number; ayna?: boolean }
 
 // Kuyruk E2: E2 sayfaları ayrı kayıtta (data/efekt-e2.json, public/efekt/; yalnızca bu tembel parça okur).
 const RECS = { ...((esleme as unknown as { efektler?: Record<string, Rec> }).efektler ?? {}), ...((e2 as unknown as { efektler?: Record<string, Rec> }).efektler ?? {}) };
 export const FX: Record<string, FxSprite> = Object.fromEntries(Object.entries(RECS).map(([name, r]) => {
   const id = name.replace(/^efekt-/, '');
   return [id, { id, file: r.yol ? `${r.yol}.webp` : `sprites/${name}.webp`, frames: r.kare, ms: r.sure, kind: r.tur, loop: r.dongu, w: r.en, h: r.boy,
-    dir: r.yon === 'sag' ? 'sag' : null, blend: r.karisim, overlap: r.ortusme ?? 0, ...(r.sabit !== undefined ? { still: r.sabit } : {}) }];
+    dir: r.yon === 'sag' ? 'sag' : null, blend: r.karisim, overlap: r.ortusme ?? 0, ...(r.sabit !== undefined ? { still: r.sabit } : {}), ...(r.ayna ? { mirror: true } : {}) }];
 }));
 /** Kuyruk E2: ikon sayfaları (işaret simgeleri, sayı okları): önek → ad → public/ yolu (uzantısız). */
 export const SIMGE: Record<string, Record<string, string>> = (e2 as unknown as { simgeler?: Record<string, Record<string, string>> }).simgeler ?? {};
@@ -68,6 +71,10 @@ export interface FxShot {
   travel?: boolean;
   /** Kuyruk E2: koni dokusu (`from` çıkış, `to` nişan; `scale` boy altıgen). */
   cone?: boolean;
+  /** EFEKT-KESIM-1: ejderha nefesi (`nefes` tablosu). Çizgide `scale` kalınlıktır (altıgen eni katı); konide şekil sprite'ın alfasında
+   *  (kırpma yok), ışın çizimli sprite'ta `fan` açılarıyla yelpaze (kalınlık `fanWidth` × boy, koniye kırpılır). */
+  breath?: boolean;
+  fan?: number[]; fanWidth?: number;
   /** Kuyruk E2: bağ çizgisi (`from`→`to`, sprite yok sayılır). */
   link?: boolean;
   /** Kuyruk E2: renk çarpanı (beyaz sprite) ve CSS hue-rotate derecesi. */
@@ -129,6 +136,10 @@ export function summonSprite(c: Pick<Combatant, 'summon'>): FxSprite | null {
   return sp(C.varsayilan);
 }
 
+/** Çıkıştan en uzak alan altıgeni (çizgi alanın ucu). */
+const farthest = (from: Offset, hexes: Offset[]): Offset =>
+  hexes.reduce((b, h) => (Math.hypot(h.col - from.col, h.row - from.row) > Math.hypot(b.col - from.col, b.row - from.row) ? h : b), hexes[0]!);
+
 /** Alanın kapladığı yarıçap (altıgen): altıgen sayısından (1 + 3r(r+1) ≈ n). */
 const radiusOf = (n: number): number => Math.max(1, (-3 + Math.sqrt(9 + 12 * Math.max(0, n - 1))) / 6);
 /** MESAFE-GOVDE-3FT (165+ ince ızgara): yaratığa bağlı alan gövdeden ölçülür; aura çizimi gövdenin yarıçapı kadar büyür (tek altıgende 0). */
@@ -139,6 +150,16 @@ const centroid = (hexes: Offset[]): Offset => {
   const p = { col: c.col / hexes.length, row: c.row / hexes.length };
   return hexes.reduce((b, h) => (Math.hypot(h.col - p.col, h.row - p.row) < Math.hypot(b.col - p.col, b.row - p.row) ? h : b), hexes[0]!);
 };
+
+/** EFEKT-KESIM-1: nefes tablosu (data/efekt-baglama.json `nefes`): canavar kimliği → eylem adı → sprite kimliği. */
+export interface BreathTable { yelpaze: number[]; yelpazeKalinlik: number; satirlar: Array<{ kimlikler: string[]; eylemler: Record<string, string> }> }
+export const NEFES = (baglama as unknown as { nefes: BreathTable }).nefes;
+const BREATH = new Map(NEFES.satirlar.flatMap((r) => r.kimlikler.map((id) => [id, r.eylemler] as const)));
+/** Canavarın (biçimdeyse biçimin) bu adlı eyleminin nefes efekti; yoksa null (genel koni/ışın). */
+export function breathSprite(c: Pick<Combatant, 'monsterId' | 'shape' | 'tabanId'> | undefined, label: string | undefined): FxSprite | null {
+  const id = c && formMonsterId(c);
+  return sp((id && label && BREATH.get(id)?.[label]) || undefined);
+}
 
 /** Bu olaylardaki tek seferlik efektler (sırayla; `stagger` ms aralıkla). `before`: olaylardan önceki durum (konumlar). */
 export function fxShots(events: BattleEvent[], before: BattleState, stagger = 120): FxShot[] {
@@ -165,7 +186,7 @@ export function fxShots(events: BattleEvent[], before: BattleState, stagger = 12
     }
     if (shape === 'line' && from) {
       // Çizgi alan: ışın parçaları, çıkıştan en uzak altıgene.
-      const far = hexes.reduce((b, h) => (Math.hypot(h.col - from.col, h.row - from.row) > Math.hypot(b.col - from.col, b.row - from.row) ? h : b), hexes[0]!);
+      const far = farthest(from, hexes);
       push(sp((B.isin as Record<string, string>)[type]), { from, to: far, scale: 1 });
       return;
     }
@@ -196,9 +217,18 @@ export function fxShots(events: BattleEvent[], before: BattleState, stagger = 12
         push(t ?? sp(B.isinlan.giris), { at: e.to, delay: B.isinlan.girisGecikme, ...(t && own?.olcek ? { scale: own.olcek } : {}) });
         break;
       }
-      case 'area_used':
+      case 'area_used': {
+        const from = posOf(e.actorId);
+        const s = from && e.hexes.length ? breathSprite(before.combatants[e.actorId], e.label) : null;
+        if (s && from && (e.shape === 'cone' || e.shape === 'line')) {
+          push(s, e.shape === 'line'
+            ? { from, to: farthest(from, e.hexes), breath: true, scale: Math.max(1, ftToHex(e.widthFt ?? 5, before)) }
+            : { from, to: e.aim ?? centroid(e.hexes), breath: true, cone: true, scale: coneLen(from, e.hexes), ...(s.kind === 'isin' ? { fan: NEFES.yelpaze, fanWidth: NEFES.yelpazeKalinlik } : {}) });
+          break;
+        }
         area(e.actorId, e.hexes, e.damageType, e.shape, e.aim);
         break;
+      }
       case 'spell_cast':
         if (e.area && !areaBound(spells.get(spellSlug(e.label)))) area(e.actorId, e.area.hexes.length ? e.area.hexes : e.area.airHexes ?? [], e.area.damageType, e.area.shape, e.area.aim);
         break;
@@ -327,7 +357,7 @@ function spellShots(id: string, u: SpellUse, before: BattleState, push: Push, pu
       const hits = u.hits.length ? u.hits : targets;
       const line = f.yol === 'isin' && u.area?.shape === 'line' && u.area.hexes.length;
       if (line) {
-        const far = u.area!.hexes.reduce((b, h) => (Math.hypot(h.col - from.col, h.row - from.row) > Math.hypot(b.col - from.col, b.row - from.row) ? h : b), u.area!.hexes[0]!);
+        const far = farthest(from, u.area!.hexes);
         push(s, { from, to: far, scale: 1, ...tint });
         break;
       }
@@ -437,6 +467,8 @@ const SMALL = ((B as unknown as { zeminKucuk?: Record<string, { efekt: string; e
 const GRID = new Set((B as unknown as { zeminIzgara?: { liste: string[] } }).zeminIzgara?.liste ?? []);
 /** EFEKT-BAGLA: zemin dokusunun en büyük çizim yarıçapı (5 ft altıgeni; DBF boncuğu patlama alanının merkezinde küçük kalır). V2-HARITA B3: fiziksel uzunluk, ızgaraya `linearHexesAt`. */
 const RADIUS_CAP = ((B as unknown as { zeminYaricap?: Record<string, number> }).zeminYaricap ?? {});
+/** EFEKT-KESIM-1: alanı yüzey olarak kurulan büyünün kendi yüzey türü (`zeminYuzey`, Stinking Cloud); dokusu yalnız o tür sürerken çizilir. */
+const OWN_SURFACE = ((B as unknown as { zeminYuzey?: Record<string, string> }).zeminYuzey ?? {});
 export function zoneSprite(spellId: string, hexCount: number, Z: Record<string, string>, s: HexScaleSrc): string | undefined {
   const k = SMALL[spellId];
   if (k && typeof k === 'object' && radiusOf(hexCount) <= hexesWithin(k.enCokYaricapFt, s) + 1e-6) return k.efekt;
@@ -483,7 +515,7 @@ export function groundFx(state: BattleState): { auras: GroundAura[]; walls: Grou
   const zones: SpellZone[] = state.map?.zones ?? [];
   const Z = (B as unknown as { zemin?: Record<string, string> }).zemin ?? {};
   for (const z of zones) {
-    const zs = !z.surface && z.hexes.length ? sp(zoneSprite(z.spellId, z.hexes.length, Z, state)) : null;
+    const zs = (!z.surface || z.surface === OWN_SURFACE[z.spellId]) && z.hexes.length ? sp(zoneSprite(z.spellId, z.hexes.length, Z, state)) : null;
     if (zs) patches.push({ key: `zp:${z.id}`, at: centroid(z.hexes), radius: Math.min(radiusOf(z.hexes.length), linearHexesAt(RADIUS_CAP[zs.id] ?? Infinity, state)), sprite: zs, hexes: z.hexes, loop: zs.loop, ...(KARO[zs.id] ? { karo: KARO[zs.id]! } : {}), ...(GRID.has(zs.id) ? { grid: true } : {}) });
     if (z.anchorId && z.radius !== undefined && state.combatants[z.anchorId]?.pos && !z.surface) {
       // EFEKT-BAGLA: yaratığa bağlı alanın (Flaming Sphere, ruh sürüsü, Conjure Elemental) altıgen listesi boş; `zemin` bağlaması

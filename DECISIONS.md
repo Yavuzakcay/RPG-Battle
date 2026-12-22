@@ -17,6 +17,37 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Düzeltilmedi (kullanıcı kararı):** Flaming Sphere'in Large+ hedefe çarpması, etki auralarının merkezi (`auraGap`, K69), dokunma ve "N ft içinde" denetimlerinin bir bölümü, yüzey tepkimesinin yalnız çapaya
   bakması. Liste `harita/belgeler/MEKANIK-MATRIS-3FT.md`.
 
+## MAHSER-YOL-A PR2b: ek zarlar tek hasar örneği, tabanlı bossun karar süresi (2026-12-22; kural sürümü 164 aynı, SAVE_VERSION 43 aynı)
+
+- **Elmas Kabuk (kullanıcı kararı):** hasar örneği saldırının toplam hasarıdır. Smite ve paketin kurtulmasız isabet hasarı, vurduğu isabetle toplanıp eşiğe karşı denenir; toplam geçerse önce kesilen silah hasarı
+  da işler, geçmezse ikisi de sıfırdır. Force ve psychic eşiğe sayılmaz, geçer. PR2'deki "Smite kendi örneği sayılır ⚠" kararı geçersiz. Kurtulmalı ekler ve başka hedefe giden hasar ayrı örnek kalır.
+- **Uygulama:** son isabetin izi `economy.kabukVurus` (yalnız kabuklu hedefte); yeni olay yok. Kabuksuz hedefte sonuç aynı.
+- **Karar süresi (yalnız tabanlı boss):** eski kural zincirinin yerine ucuz yer denemesi, en çok iki silah hedefi, tek Hellfire seçeneği, tek Multiattack hedefi; Attack sürerken kalan saldırılar yeniden tartılmaz;
+  önizleme 13 yerine 6 çalıştırma. Herkes için aynı sonuçlu önbellekler (`reachable`, paket ilkelleri, aura eşitliği).
+- **Süre (telefon tahmini ×4, boş makinede tek süreç, 6'şar savaş; ort. / p95 / en uzun ms):** Cebin 192 / 501 / 938, Hodbin 166 / 594 / 659, Yavuz 113 / 510 / 906, Duru 78 / 244 / 315. Hedef (250 / 1500) **tutuyor**.
+  Başka yükle paralel ölçümde Cebin 271–429 / 2780–2958'e çıkıyor; ölçüm tek süreçte yapılır.
+- **Güç:** aynı 6 tohumda parti kazanması PR2 ile: Cebin 2/6 = 2/6, Hodbin 4/6 ↔ 2/6 (küçük örnek).
+- **Zırh (Cebin, 15 savaş):** ıskalama %8 (57/674), sıfırlanan isabet %29 (182/617; uyarı sınırı %50), kesilen hasar %49.
+- **Doğrulama:** typecheck ve build (ana parça 464,01 kB / 500); motor, kural ve veri testleri 5436/5436; 64 regresyon dosyası 324/324; eski 20. seviye savaşın karar imzası aynı (88f70c51). Tam `npm test` çalıştırılmadı;
+  `check:harita` ve `check:ses`: dokunulmadı.
+
+## EFEKT-KESIM-1: büyüye özel 33 efekt ve ejderha nefesleri (2026-12-22; yalnız görünüm, kural ve kayıt sürümü değişmedi)
+
+- **Kesim:** dokuz sayfa (`efekt-ozel-*`, `data/efekt-kesim.json`) → 53 şerit (`public/efekt/`, 6,53 MiB). Tepe karesi hücre kenarına değen satırlarda `yumusat` geniş
+  (Heal'de kenar başına). Yeni kesim alanları: `kesim: "aralik"` (ölçülen panel sınırları), `atla`, `ayna`, `kama` (nefes konisi: alfa SRD konisine yumuşak kenarla sınırlanır).
+- **giant-insect kesilmedi** (`atla`: kelebek çizilmiş); büyü eski genel çağırma efektinde. Yeni sayfa gelince `atla` kalkar, `cagirRenk` satırı eklenir.
+- **Kesim betiği düzeltmesi:** `importEffects`, `sprite-esleme.json`'da efekt bölümlerinden sonra gelen anahtarları (`seyirci`) siliyordu; artık korunur.
+- **`efekt-rozet-hipnoz` sabitlendi:** depodaki dosya ham sayfadan kesilmemişti; ilk kesimin webp'si açılıp 4. ve 5. karesinin alfası düşürülmüş ve yeniden kodlanmıştı (KUCUK-ARTIKLAR-2 B3; aynı işlem
+  tekrarlanınca bayt bayt aynı çıkıyor). Taze kesim bir kez sıkıştırıldığı için farklıydı. Kesim kaydında `koru: ["rozet-hipnoz"]`: dosya varsa üzerine yazılmaz, kaydı yine üretilir. `klasor` alanlı
+  35 sayfa geçici klasörde yeniden kesildi: 172 şeridin hepsi depodakiyle bayt bayt aynı. Bilerek yenilemek için ad `koru`'dan çıkarılır.
+- **APK boyutu:** 6,53 MiB ham boyut; APK'nın webp sıkıştırmasından sonra 6,33 MiB. Sonraki efektler için kalite/boyut önerisi `harita/belgeler/APK-BOYUT.md` §6 (uygulanmadı).
+- **Büyüler:** 33 büyü kendi efektinde. Koruma, iyileştirme ve darbe efektleri genel efektin yerine geçer ve yalnız etkilenende oynar; Vampiric Touch hem kurbanda hem can alan büyücüde. Stinking Cloud'un alanı
+  yüzey olduğu için `zeminYuzey`: doku yalnız yüzey hâlâ zehirken çizilir.
+- **Nefes tablosu:** `efekt-baglama.json` `nefes` (canavar kimliği + eylem adı → sprite; `breathSprite`, `fxPlan.ts`): 10 SRD ejderhasının 15 nefesi, 5 taş ejderhasının nefesi. Boy ve çizgi kalınlığı
+  eylemin alanından; yaş evresi için ayrı satır yok. Hasarsız nefesler (uyku, itme, yavaşlatma, zayıflatma, felç) ilk kez çiziliyor. Wild Shape/Shapechange biçiminde biçimin nefesi.
+- **Alfa ve Delta:** çizimleri ışın, eylemlerinin alanı koni: aynı çıkıştan üç ışınlık yelpaze (`yelpaze`), koniye kırpılı.
+- **Değişmeyen:** Dragon's Breath, Dragonborn nefesi, çağrı ejderhası ve öteki canavar nefesleri hasar türünün genel konisinde/ışınında (renksiz özel koni sayfası sonra).
+- **Doğrulama:** `e2-dogrula` 222/222; typecheck, ilgili testler (34 dosya), build (ana parça 464 kB) ve `check:harita` (166 varyant) geçti. Görünüm: `harita/belgeler/EFEKT-KESIM-1/` (18 nefes, 12 büyü). Tam `npm test` çalıştırılmadı; `check:ses`: dokunulmadı.
 ## MATRIS-SAHNE: mekanik matris kendi 5 ft haritasında, 3 ft ayrı ölçülüyor (2026-12-22; sürüm yok, oyun kodu aynı)
 
 - **Sorun:** matris sahnesi `kale-onu` haritasıyla kuruluyordu. Harita 145'ten beri 3 ft altıgenle açılıyor, konumlar ve beklenenler 5 ft altıgenle yazılıydı; 162'de 295 satır yanlış

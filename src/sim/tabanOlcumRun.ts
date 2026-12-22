@@ -3,6 +3,7 @@
  * `npx vite-node src/sim/tabanOlcumRun.ts -- [savaş] [--id cebin,hodbin,yavuz,duru] [--seviye 20] [--parti standart] [--tohum N] [--tabansiz] [--iz]`
  * Çıktı: bossun karar süresi (telefon bütçesi `data/yapay-zeka.json` `butce`), kullandığı eylemler ve Elmas Kabuk "zırh" satırı.
  */
+import { smiteOlayi } from '../battle/elmasKabuk';
 import { aiStats, resetAiStats } from '../battle/ai/preview';
 import aiData from '../../data/yapay-zeka.json';
 import { createMapBattle, planParticipants } from '../app/setup';
@@ -40,7 +41,7 @@ for (const id of ids) {
   if (!f) throw new Error(`--id ${Object.keys(F).join(',')}`);
   const sheet = { ...partyAt(level, f.parti).find((s) => s.classId === f.sinif)!, name: id, ...(f.alt ? { subclassId: f.alt } : {}), ...(tabansiz ? {} : { bossProfili: f.profil }) };
   const sure: number[] = []; const hepsi: number[] = []; const eylem: Record<string, number> = {};
-  let saldiri = 0; let iska = 0; let isabet = 0; let sifir = 0; let ham = 0; let kesilen = 0; let islenen = 0; let muaf = 0; let kazanan = 0; let tur = 0;
+  let saldiri = 0; let iska = 0; let isabet = 0; let sifir = 0; let ham = 0; let kesilen = 0; let islenen = 0; let muaf = 0; let kazanan = 0; let tur = 0; let sonSifir = false;
   for (let seed = ilk; seed < ilk + runs; seed++) {
     const rng = seededRng(seed);
     let s = createMapBattle(planParticipants({ party: partyAt(level, parti).map((x, i) => ({ id: `k${i + 1}`, sheet: x })), enemies: [], sheetEnemies: [{ id: 'b', sheet }],
@@ -66,9 +67,16 @@ for (const id of ids) {
         const fx = (e as { effects?: Array<{ kind: string; effectId?: string; amount?: number }> }).effects?.find((q) => q.kind === 'reduced' && q.effectId === 'elmas-kabuk');
         const kes = fx?.amount ?? 0;
         if (e.type === 'attack_resolved') {
-          saldiri++; if (!e.hit) { iska++; continue; }
+          // PR2b: Smite son isabetin ekidir: ayrı saldırı sayılmaz; toplam eşiği geçip geri dönen hasar kesilenden düşer.
+          if (smiteOlayi(e)) {
+            const geri = (e.extra ?? []).reduce((n, q) => n + q.applied, 0);
+            ham += e.rawDamage; kesilen += kes - geri; islenen += e.appliedDamage - kes;
+            if (sonSifir && e.appliedDamage - kes > 0) { sifir--; sonSifir = false; }
+            continue;
+          }
+          sonSifir = false; saldiri++; if (!e.hit) { iska++; continue; }
           isabet++; ham += e.rawDamage + (e.extra ?? []).reduce((n, q) => n + q.raw, 0); kesilen += kes; islenen += e.appliedDamage - kes;
-          if (e.appliedDamage - kes <= 0) sifir++;
+          if (e.appliedDamage - kes <= 0) { sifir++; sonSifir = true; }
         } else if (e.type === 'effect_tick' || e.type === 'map_effect') muaf += (e as { appliedDamage?: number }).appliedDamage ?? 0;
         else if (e.type === 'save_resolved') { islenen += e.appliedDamage - kes; kesilen += kes; ham += e.success ? Math.floor(e.rawDamage / 2) : e.rawDamage; }
       }
@@ -77,8 +85,8 @@ for (const id of ids) {
     tur += st.round;
     if (st.status !== 'active' && !(st.combatants[bid] && st.combatants[bid]!.hp > 0)) kazanan++;
   }
-  const ort = sure.reduce((n, x) => n + x, 0) / Math.max(1, sure.length); const max = Math.max(0, ...sure);
-  console.log(`${id}: ${runs} savaş, parti kazandı ${kazanan}, ort. tur ${(tur / runs).toFixed(1)} | boss kararı ${sure.length}, ort ${ort.toFixed(1)} ms (telefon ${(ort * B.telefonCarpan).toFixed(0)} / ${B.ortMs}), en uç ${max.toFixed(0)} ms (telefon ${(max * B.telefonCarpan).toFixed(0)} / ${B.tekMs})`);
+  const ort = sure.reduce((n, x) => n + x, 0) / Math.max(1, sure.length); const max = Math.max(0, ...sure); const p95 = [...sure].sort((x, y) => x - y)[Math.max(0, Math.ceil(sure.length * 0.95) - 1)] ?? 0;
+  console.log(`${id}: ${runs} savaş, parti kazandı ${kazanan}, ort. tur ${(tur / runs).toFixed(1)} | boss kararı ${sure.length}, ort ${ort.toFixed(1)} ms (telefon ${(ort * B.telefonCarpan).toFixed(0)} / ${B.ortMs}), p95 ${p95.toFixed(0)} ms (telefon ${(p95 * B.telefonCarpan).toFixed(0)}), en uç ${max.toFixed(0)} ms (telefon ${(max * B.telefonCarpan).toFixed(0)} / ${B.tekMs})`);
   const genel = hepsi.reduce((n, x) => n + x, 0) / Math.max(1, hepsi.length);
   console.log(`  savaş geneli (bütün yaratıklar): karar ${hepsi.length}, ort ${genel.toFixed(1)} ms (telefon ${(genel * B.telefonCarpan).toFixed(0)} / ${B.ortMs})`);
   console.log(`  eylemler: ${Object.entries(eylem).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${k} ${n}`).join(', ')}`);
