@@ -19,6 +19,8 @@ import { TABAN_VERSION } from './tabanSurum';
 import data from '../../data/canavar-yetenekleri.json';
 import { srdKayit } from './srdD1';
 import { lateSummonEvents } from './monsterSetup';
+import { gap165, govde165, mesafe165On } from './mesafe165';
+import { cagriYerleri165 } from './cagriYeri165';
 import { srdD1On } from './srdD1Surum';
 import { turnKey } from './economy';
 import multiData from '../../data/multiattack.json';
@@ -650,22 +652,36 @@ function swimDashEvents(state: BattleState, actor: Combatant, kind: 'full' | 'ha
 }
 
 /** Çağırma (Animate Trees, Create Specter): SRD stat bloğuyla yeni savaşçı, sahibinin hemen ardından oynar. */
-function summonEvents(state: BattleState, actor: Combatant, a: MonsterAbility): BattleEvent[] {
+function summonEvents(state: BattleState, actor: Combatant, a: MonsterAbility, boy?: Combatant['size']): BattleEvent[] {
   if (!a.monster || !state.map) return [];
   let spots: Offset[] = [];
+  // Görev MESAFE-GOVDE-3FT (165+ ince ızgara): yer gövdenin dışında ve çağrılanın gövdesi sığacak biçimde (`cagriYeri165.ts`).
+  const ince = mesafe165On(state);
+  const cagriBoyu = boy ?? getMonster(a.monster).size ?? 'M';
+  const duz = (h: Offset) => terrainAt(state, h).movement === 'normal';
   if (a.fromCorpse) {
-    const corpse = Object.values(state.combatants).find((c) => c.life === 'dead' && c.creatureType === 'humanoid' && c.pos && withinFt(distance(hexOf(c), hexOf(actor)), 10, state) && !c.summon);
+    const corpse = Object.values(state.combatants).find((c) => c.life === 'dead' && c.creatureType === 'humanoid' && c.pos && withinFt(gap165(state, c, actor), 10, state) && !c.summon);
     if (!corpse) return [];
     spots = [hexOf(corpse), ...ring(hexOf(corpse), 1, { cols: state.map.tiles[0]?.length ?? 0, rows: state.map.tiles.length })].filter((h) => !occupantAt(state, h));
+    if (ince) {
+      const gecer = (h: Offset) => terrainAt(state, h).movement !== 'blocked';
+      const yerinde = !bodyFitProblem(state, { id: '__cagri', name: a.en, size: cagriBoyu }, hexOf(corpse));
+      spots = yerinde ? [hexOf(corpse)] : cagriYerleri165(state, { size: 'T', pos: hexOf(corpse) }, cagriBoyu, 1, 2, gecer);
+    }
+  } else if (a.adjacent && ince) {
+    spots = cagriYerleri165(state, { size: actor.size, pos: hexOf(actor) }, cagriBoyu, a.count ?? 1, adjacentHexes(state), duz);
   } else if (a.adjacent) {
     spots = ring(hexOf(actor), 1, { cols: state.map.tiles[0]?.length ?? 0, rows: state.map.tiles.length }).filter((h) => !occupantAt(state, h) && terrainAt(state, h).movement === 'normal');
   } else {
     const size = { cols: state.map.tiles[0]?.length ?? 0, rows: state.map.tiles.length };
+    // 165+ ince ızgara: canlanan ağacın gövdesi (Huge) başka yaratıkla ve öbür ağaçla çakışmaz (ağaç zemini serbest).
+    const alinan = new Set<string>();
+    const bos = (x: Offset) => !ince || govde165(state, { size: cagriBoyu }, x).every((b) => b.col >= 0 && b.row >= 0 && b.col < size.cols && b.row < size.rows && !alinan.has(`${b.col},${b.row}`) && !occupantAt(state, b));
     for (let row = 0; row < size.rows; row++) for (let col = 0; col < size.cols; col++) {
       const h = { col, row };
       if (hexToFt(distance(h, hexOf(actor)), state) <= 60 && /ağaç|tree/i.test(terrainAt(state, h).name ?? '')) {
-        const n = [h, ...ring(h, 1, size)].find((x) => !occupantAt(state, x) && terrainAt(state, x).movement === 'normal' && !spots.some((y) => y.col === x.col && y.row === x.row));
-        if (n) spots.push(n);
+        const n = [h, ...ring(h, 1, size)].find((x) => !occupantAt(state, x) && terrainAt(state, x).movement === 'normal' && !spots.some((y) => y.col === x.col && y.row === x.row) && bos(x));
+        if (n) { spots.push(n); if (ince) for (const b of govde165(state, { size: cagriBoyu }, n)) alinan.add(`${b.col},${b.row}`); }
       }
     }
   }
@@ -833,7 +849,7 @@ export function monsterAfterEvents(state: BattleState, rng: Rng, cmdEvents: Batt
     if (!(typed || becameBloodied)) continue;
     const half = Math.floor(c.hp / 2);
     const smaller = c.size === 'L' ? 'M' : 'S';
-    const twin = summonEvents(cur, c, { id: 'split', en: 'Split', tr: 'Bölünme', cost: 'action', kind: 'summon', monster: canavarKimligi(c), count: 1, adjacent: true } as MonsterAbility)
+    const twin = summonEvents(cur, c, { id: 'split', en: 'Split', tr: 'Bölünme', cost: 'action', kind: 'summon', monster: canavarKimligi(c), count: 1, adjacent: true } as MonsterAbility, smaller)
       .map((e) => (e.type === 'summoned' ? { ...e, combatant: { ...e.combatant, hp: half, maxHp: half, size: smaller, summon: undefined, name: `${c.name} (bölünmüş)` } } as BattleEvent : e));
     if (!twin.length) continue;
     const ev: BattleEvent[] = [{ type: 'reaction_used', actorId: c.id, reaction: 'split', name: 'Split', trigger: 'damaged' as never },
