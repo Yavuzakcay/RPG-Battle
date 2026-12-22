@@ -322,6 +322,11 @@ export function simulate(s: Scenario, seed: number, maxRounds = 20, level: numbe
   };
 }
 
+/** MAHSER-YOL-A pilot: ölçüm gözlemcisi (`sim:boss -- --katki`): her komutun olayları ve komuttan önceki durum. Sonucu değiştirmez. */
+type Gozlemci = (once: BattleState, olaylar: readonly BattleEvent[], sonra: BattleState) => void;
+let gozlemci: Gozlemci | null = null;
+export const setGozlemci = (g: Gozlemci | null): void => { gozlemci = g; };
+
 /** Başlamış savaşı yapay zekâyla sonuna (ya da tur sınırına) dek oynatır (Görev Y4 zinciri de kullanır). */
 export function playBattle(start: BattleState, rng: Rng, maxRounds = 20): BattleState {
   let state = start;
@@ -329,6 +334,7 @@ export function playBattle(start: BattleState, rng: Rng, maxRounds = 20): Battle
     const actorId = 'actorId' in cmd ? cmd.actorId : '';
     const r = execute(state, cmd, contextFor(state, actorId), rng);
     if (!r.ok) return false;
+    gozlemci?.(state, r.events, r.state);
     state = r.state;
     return true;
   };

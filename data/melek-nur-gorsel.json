@@ -108,7 +108,7 @@
    "erdem": "cesaret",
    "hayvan": "aslan",
    "kaynak": "melek-cesaret-aslan.jpg",
-   "bagli": false,
+   "bagli": true,
    "boyut": [
     512,
     512

@@ -2246,7 +2246,6 @@
     "boss-tutsak-ejderha": {"kaynak":"ikon","ref":"zarlar/boss-tutsak-ejderha/d20.webp","durum":"var","ad":"Tutsak Ejderha"}
   },
   "bagsiz": {
-    "iblis-hodbin": {"kaynak":"jeton","ref":"boss/iblis-hodbin.webp","durum":"var","ad":"iblis-hodbin","not":"bağlanmamış (iblis)"},
     "iblis-haris": {"kaynak":"jeton","ref":"boss/iblis-haris.webp","durum":"var","ad":"iblis-haris","not":"bağlanmamış (iblis)"},
     "iblis-fettan": {"kaynak":"jeton","ref":"boss/iblis-fettan.webp","durum":"var","ad":"iblis-fettan","not":"bağlanmamış (iblis)"},
     "iblis-hasid": {"kaynak":"jeton","ref":"boss/iblis-hasid.webp","durum":"var","ad":"iblis-hasid","not":"bağlanmamış (iblis)"},
@@ -2304,7 +2303,6 @@
     "melek-iffet": {"kaynak":"jeton","ref":"boss/melek-iffet.webp","durum":"var","ad":"melek-iffet","not":"bağlanmamış (melek)"},
     "melek-itidal": {"kaynak":"jeton","ref":"boss/melek-itidal.webp","durum":"var","ad":"melek-itidal","not":"bağlanmamış (melek)"},
     "melek-tevazu": {"kaynak":"jeton","ref":"boss/melek-tevazu.webp","durum":"var","ad":"melek-tevazu","not":"bağlanmamış (melek)"},
-    "melek-cesaret": {"kaynak":"jeton","ref":"boss/melek-cesaret.webp","durum":"var","ad":"melek-cesaret","not":"bağlanmamış (melek)"},
     "melek-comertlik": {"kaynak":"jeton","ref":"boss/melek-comertlik.webp","durum":"var","ad":"melek-comertlik","not":"bağlanmamış (melek)"},
     "cuggul-light-1": {"kaynak":"jeton","ref":"boss/cuggul-light-1.webp","durum":"var","ad":"cuggul-light-1","not":"bağlanmamış (cuggul)"},
     "cuggul-light-2": {"kaynak":"jeton","ref":"boss/cuggul-light-2.webp","durum":"var","ad":"cuggul-light-2","not":"bağlanmamış (cuggul)"},

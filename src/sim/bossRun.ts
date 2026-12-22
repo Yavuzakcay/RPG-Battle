@@ -12,6 +12,7 @@
  * üç kademesi. Satır başına süre (sn) yazılır.
  *   npm run sim:boss -- 100 --boss wolfgang --partiler k18
  * Görev V2-KILIT: `--cok-altigen acik|kapali` çok altıgeni zorlar (yoksa haritanın varsayılanı).
+ * MAHSER-YOL-A pilot: `--katki` düşman birimi başına toplam hasar, düştüğü savaş sayısı ve ayakta kaldığı tur (`katkiSayaci`).
  * GEM-KILIT-158: `--ilk-tohum N` tohumları N'den başlatır (varsayılan 1; parçalı ölçüm birleştirilir: 1–50 + 51–100).
  */
 import { loadTrExtra } from '../i18n';
@@ -20,7 +21,7 @@ import data from '../../data/sim-boss.json';
 await Promise.all([loadMonsters(), loadClassData(), loadTrExtra()]);
 // Görev AS2: alt sınıf paketi (icerik/ ya da 12 kaydın fikstürü).
 await (await import('./simIcerik')).loadSimContent();
-const { SCENARIOS, PARTY_KINDS, measure, setPartyKind, setPartyResist, setPartySupport, setEnemyRider, setMultiHex } = await import('./balance');
+const { SCENARIOS, PARTY_KINDS, measure, setPartyKind, setPartyResist, setPartySupport, setEnemyRider, setMultiHex, setGozlemci } = await import('./balance');
 type PartySupport = import('./balance').PartySupport;
 
 declare const process: { argv: string[] };
@@ -55,6 +56,7 @@ const parties = partyArg === 'k18' ? Object.keys(PARTY_KINDS).filter((k) => k.st
   : partyArg ? partyArg.split(',') : [opt('--parti') ?? 'standart'];
 const kolArg = opt('--kol');
 const kollar = (b: Boss): Array<'dirençsiz' | 'hazırlıklı'> => (!b.element ? ['dirençsiz'] : kolArg === 'dirençsiz' || kolArg === 'hazırlıklı' ? [kolArg] : ['dirençsiz', 'hazırlıklı']);
+const { katkiSayaci } = await import('./katki');
 const t0 = Date.now();
 for (const b of list) {
   // Görev YZ-DUZELT: `--senaryo <kimlik>` boss satırının senaryosunu ezer (açık/kapalı harita karşılaştırması).
@@ -79,11 +81,14 @@ for (const b of list) {
       for (const p of parties) {
         setPartyKind(p);
         const t = Date.now();
+        const katki = args.includes('--katki') ? katkiSayaci() : null;
+        setGozlemci(katki ? katki.gozle : null);
         const r = measure(s, runs, ilkTohum, lvl);
         const pct = Math.round((100 * r.partyWins) / r.runs);
         pcts.push(pct);
         const extra = parties.length > 1 || b.element ? ` | ${p} | ${kol}` : '';
         console.log(`| ${b.ad} | ${lvl}${extra} | ${d === 'kolay' ? 'Kolay' : 'Normal'} | ${pct}% (${r.partyWins}/${r.runs})${r.timeouts ? ` z${r.timeouts}` : ''} | ort. tur ${r.avgRounds.toFixed(1)} | ${((Date.now() - t) / 1000).toFixed(0)} sn |`);
+        if (katki) for (const l of katki.satirlar()) console.log(l);
       }
       if (parties.length > 1) {
         const mean = Math.round(pcts.reduce((a, x) => a + x, 0) / pcts.length);

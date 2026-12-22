@@ -29,7 +29,7 @@ import type { Session } from '../ui/session';
  * Boss savaşlarının senaryoları (`data/sim-boss.json`): üreteç almaz. RENKLI-KADIM-DENGE: `renkli` satırlar (SRD renkli/metalik
  * ejderha boss ölçümü) yalnız sim içindir, sıradan senaryoları (orman, col…) paylaşır: Serüven üretecini kapatmaz.
  */
-const BOSS_SCENARIOS = new Set((bossData as { bosslar: Array<{ senaryo: string; renkli?: boolean }> }).bosslar.filter((b) => !b.renkli).map((b) => b.senaryo));
+const BOSS_SCENARIOS = new Set((bossData as { bosslar: Array<{ senaryo: string; renkli?: boolean; mahser?: boolean }> }).bosslar.filter((b) => !b.renkli && !b.mahser).map((b) => b.senaryo));
 
 /**
  * 2026-11-19: 6+ seviyede düğümün düşmanları (`journey/seruvenEnemies`): tam liste → en yakın alt 6+ liste → (yalnız sıradan
