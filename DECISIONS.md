@@ -14,6 +14,15 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Açık:** dinlenmesiz zincir hedef eğrisine ulaşmıyor, karar kullanıcıda. Kara'nın savaşlarının %32'si bitmiyor (`harita/belgeler/KARA-MALEK-KAGIT.md` bölüm 3); düzeltme önerildi, uygulanmadı.
 - **Yalnız not:** Serüven'de altı hâlden sonra Kara'nın teklifi; kabul edilirse savaşsız "Lich Sonu". Kurulmadı.
 
+## EFEKT-BAGLA-1: canavar eylemleri depodaki efektlere bağlandı (2026-12-22; yalnız görünüm, kural ve kayıt sürümü değişmedi)
+
+- **Tek tablo:** canavar ve kâğıt boss eylemleri `data/canavar-efekt.json`, çizim `src/ui/fx/monsterFx.ts`. Sıra: büyü ve nefes tablosu, sonra eylemin adı, sonra hasar türü kuralı. Oyuncu karakterinin eylemleri kapsam dışı.
+- **Sonuç** (CANAVAR-EFEKT-TARAMA): A 150 → 36, B 114 → 37. #200 ile 22 satır, bağlamayla 169 satır kapandı. A'da hiç çizilmeyen satır kalmadı.
+- **Aura rengi etkisinden:** düşmana hasar, korku, zayıflatma ya da engel veren aura kırmızı (hasar türünün kendi rengi varsa o), içeri çeken girdap, dosta yarayan altın. Cursed Oathbreaker, Gamma, Pit Fiend ve Pit Fiend tabanlı kâğıtlar aynı kuraldan.
+- **Psişik ve ses ışını** tonlu `isin-isik`: Delta'nın nefes sprite'ı #202'de yelpaze olduğundan düz ışında kullanılamaz (test korur).
+- **Yutma saldırısı** menzili olsa da mermi atmaz; üstüne sıçrayan yaratık da.
+- **Doğrulama:** her bağlama gerçek motorda en az bir kez çizilir (142/142, `data/canavar-efekt-dogrulama.json`); eksik anahtar testi kırar. Soğuk ve asit mermisi hazır yaratıklarda yok, özel canavar için duruyor ve türü değiştirilmiş saldırıyla doğrulandı.
+- **Kalan görsel:** taramadaki 40 öneriden 11'i, iki sayfa (`harita/belgeler/CANAVAR-EFEKT-TARAMA.md` §8).
 ## MESAFE-GOVDE-3: hedefin yanına varış, yüzeyler ve yapay zekâ aramaları gövdeden (2026-12-22; kural sürümü 169, SAVE_VERSION 43 aynı)
 
 - **Kapı:** `src/battle/govde169.ts` `govde169On`: sürüm 169+ ve altıgen 5 ft'ten ince. 5 ft ızgarada 169 = 166; 166 ve altındaki kayıtlar aynı. 167 ve 168 başka işlere ayrıldı.
