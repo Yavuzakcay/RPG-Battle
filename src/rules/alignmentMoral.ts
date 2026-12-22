@@ -2,17 +2,19 @@
  * Kuyruk K52: Hizalanma ↔ Moral (Motivasyon) bağı (ev kuralı `hizalanmaMoral`; yalnız `hizalanma` ve `moralSistemi` de
  * açıkken; `docs/hizalanma-sistemi-taslak.md` "Moral bağı"). Savaş motoruna girmez, kural sürümü yok: Game Master
  * olay düğmesi / serbest giriş uygulanırken karakterin Moral'i buradan hesaplanır. Saf.
- * - Vicdan çatışması: eksen |değer| ≥ 34 iken olay ibreyi ters yöne ≥ 6 çekerse Moral −1 (≥ 10 ise −2); olay başına en
+ * - Vicdan çatışması: bir eksenin |değeri| ≥ 34 iken olay ibreyi ters yöne ≥ 6 çekerse Moral −1 (≥ 10 ise −2); olay başına en
  *   çok −2, günde en çok −3; Moral'i 1'in altına indirmez.
  * - İç huzur: aynı koşulda aynı yöne ≥ 6 → Moral +1; uzun dinlenme başına en çok bir kez.
  * - Yeni yol: on iki eksenden biri eşiği aşarak kova değiştirirse tek seferlik Moral +2 (eksen başına
  *   bir kez; karakter başına toplam en çok `yeniYolTavan`, aşan kısım verilmez ve günlükte `yeniYolTavan` işaretlenir).
  * - Savrulma: Moral ≤ 1/3 iken olay puanı ×1.5.
- * HIZALANMA-8EKSEN: vicdan ve huzur Düzen ile İyilik'e (eksen ortalamaları) bakar; tek eksene yazılan serbest
- * girişte o eksene. Hesap yalnız olayın `hizalanmaEtki`sinden (günlük kaydının eksen puanları) türer; ayrı moral etkisi yok.
+ * HIZALANMA-MORAL-12: vicdan ve huzur on iki eksenin her birinde ayrı bakar (eksen değeri ve günlük kaydının o eksene düşen
+ * payı); olay başına ve günlük sınırlar aynı. Bir gruba birden yazılan serbest giriş ("dört/sekiz eksene birden") tek çatışma
+ * sayılır: grubun eksenlerinden en ağırı bir kez. Hesap yalnız günlük kaydının eksen paylarından türer (hazır olayda
+ * `data/hizalanma-eylem-eksen.json` ağırlıklarıyla dağıtılmış puan); ayrı moral etkisi yok.
  */
 import cfg from '../../data/hizalanma.json';
-import { addEvent, addFree, axesOf, bucketOf, EKSENLER, turningPoint, type Alignment, type Axis, type ConscienceBook, type Eksen, type MoralReasonA, type Point } from './alignment';
+import { addEvent, addFree, axesOf, bucketOf, DUZEN_EKSENLERI, EKSENLER, ERDEM_EKSENLERI, turningPoint, type Alignment, type Axis, type ConscienceBook, type Eksen, type MoralReasonA, type Point } from './alignment';
 import { moralMaxFrom, moralNow, moralThird } from './moral';
 import { deriveStats, type CharacterSheet } from './stats';
 import type { CharacterStatus } from './characterRest';
@@ -34,6 +36,16 @@ function newPath(a: Alignment, next: Alignment, book: ConscienceBook): { road: n
   const road = Math.max(0, Math.min(hak, ALIGN_MORAL.yeniYolTavan - once));
   book.yeniYol = yeni; book.yeniYolToplam = once + road;
   return { road, tavan: road < hak };
+}
+
+/**
+ * HIZALANMA-MORAL-12: vicdan/huzur için eksen grupları. Hazır olayda her eksen ayrı grup (12); tek eksene serbest girişte o eksen;
+ * "dört/sekiz eksene birden" serbest girişte o grubun bütün eksenleri tek grup (tek çatışma).
+ */
+export function conscienceGroups(act: AlignAct): Eksen[][] {
+  if (act.kind === 'olay') return EKSENLER.map((k) => [k]);
+  if (isEksen(act.eksen)) return [[act.eksen]];
+  return [act.eksen === 'duzen' ? [...DUZEN_EKSENLERI] : [...ERDEM_EKSENLERI]];
 }
 
 /** Kuyruk K52: Moral bağı çalışır mı (üç ev kuralı birden). */
@@ -67,12 +79,17 @@ export function applyAlignAct(a: Alignment, act: AlignAct, kim: string, zaman: s
   const book: ConscienceBook = { ...(a.vicdan ?? {}) };
   if (book.gun !== ctx.day) { book.gun = ctx.day; book.kayip = 0; }
   let loss = 0, gain = 0;
-  const ax = act.kind === 'serbest' && isEksen(act.eksen) ? act.eksen : null;
-  const pairs: Array<[number, number]> = ax ? [[axesOf(a)[ax], axesOf(e)[ax]]] : [[a.duzen, e.duzen], [a.iyilik, e.iyilik]];
-  for (const [v, d] of pairs) {
-    if (Math.abs(v) < M.esik || Math.abs(d) < M.catismaEnAz) continue;
-    if (Math.sign(d) !== Math.sign(v)) loss += Math.abs(d) >= M.catismaBuyuk ? M.kayipBuyuk : M.kayip;
-    else if (Math.abs(d) >= M.huzurEnAz) gain = M.huzur;
+  const va = axesOf(a), de = axesOf(e);
+  for (const ks of conscienceGroups(act)) {
+    // Bir grup tek çatışma: eksenlerinden en ağır kaybı (ve huzuru) bir kez verir.
+    let l = 0;
+    for (const k of ks) {
+      const v = va[k], d = de[k];
+      if (Math.abs(v) < M.esik || Math.abs(d) < M.catismaEnAz) continue;
+      if (Math.sign(d) !== Math.sign(v)) l = Math.max(l, Math.abs(d) >= M.catismaBuyuk ? M.kayipBuyuk : M.kayip);
+      else if (Math.abs(d) >= M.huzurEnAz) gain = M.huzur;
+    }
+    loss += l;
   }
   loss = Math.max(0, Math.min(loss, M.olayEnCok, M.gunlukEnCok - (book.kayip ?? 0)));
   if (book.huzurAlindi) gain = 0;
