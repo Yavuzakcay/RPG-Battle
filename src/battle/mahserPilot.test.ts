@@ -48,9 +48,10 @@ describe('pilot kâğıtları', () => {
       for (const a of p.efsanevi?.actions ?? []) if (a.kind === 'strike') expect(c.attacks.map((x) => x.name), `${k} ${a.id}`).toContain(a.attack);
     }
   });
-  it('ayarlar kaydın kendisinde: Hodbin tabanın canı + 100 ve 3 hak; Pit Fiend değişmez', () => {
-    expect(kur('hodbin').maxHp).toBe(getMonster('pit-fiend').hp + 100);
-    expect(legendaryOf(savas('hodbin').state, bossOf(savas('hodbin').state))?.uses).toBe(3);
+  it('ayarlar kaydın kendisinde: Hodbin için can eki ve hakkı kâğıttan; Pit Fiend değişmez', () => {
+    const pr = kur('hodbin').bossProfil!;
+    expect(kur('hodbin').maxHp).toBe(getMonster('pit-fiend').hp + (pr.canEk ?? 0));
+    expect(legendaryOf(savas('hodbin').state, bossOf(savas('hodbin').state))?.uses).toBe(pr.efsanevi!.uses);
     expect(kur('yavuz').attacksPerAction).toBe(3);
   });
   it('efsanevi vuruş yalnız silahın kendisi: sınıf eki (Radiant Strikes, Smite) işlemez', () => {
@@ -81,6 +82,20 @@ describe('tabanlı kâğıdın yapay zekâ kuralları', () => {
     const b = bossOf(s);
     const eski = sirada(s, { tabanId: undefined, concentration: undefined, features: [], economy: { ...b.economy, bonus: true } });
     expect(ilkEylem(eski)).toBe('Bless');
+  });
+  it('saldırabilecekken dostuna Lay On Hands ya da şifa yok; kendini iyileştirmek serbest', () => {
+    const s0 = sirada(diz(savas('hodbin').state, 1)); const b = bossOf(s0);
+    const e = Object.values(s0.combatants).find((c) => c.side === 'enemies' && c.id !== b.id)!;
+    const dusmus = (st: BattleState): BattleState => ({ ...st, combatants: { ...st.combatants, [e.id]: { ...st.combatants[e.id]!, hp: 5, pos: { col: 15, row: 5 } } } });
+    const dosta = (c: ReturnType<typeof chooseCommand>) => 'targetId' in c && c.targetId === e.id;
+    const adaylar = (st: BattleState) => scoredCandidates(st, bossOf(st)).scored.map((x) => x.cmd).filter(dosta);
+    const s = dusmus(s0);
+    expect(adaylar(s)).toEqual([]);
+    expect(dosta(chooseCommand(s))).toBe(false);
+    // Kendisi: canı üçte birin altındayken havuz yine kendine.
+    const yarali = sirada(s, { hp: 60 });
+    const kendine = scoredCandidates(yarali, bossOf(yarali)).scored.some((x) => x.cmd.type === 'use_feature' && 'targetId' in x.cmd && x.cmd.targetId === b.id) || (() => { const c = chooseCommand(yarali); return c.type === 'use_feature' && c.targetId === b.id; })();
+    expect(kendine).toBe(true);
   });
   it('Abjure Foes: etkisi sürerken, hedefler korkmuşken ya da menzilde kimse yokken aday değil', () => {
     const s = sirada(diz(savas('hodbin').state, 4)); const b = bossOf(s);

@@ -991,6 +991,55 @@
         512,
         512
       ]
+    },
+    "iblis-haris": {
+      "dosya": "boss/iblis-haris.webp",
+      "boyut": [
+        419,
+        512
+      ]
+    },
+    "iblis-hasid": {
+      "dosya": "boss/iblis-hasid.webp",
+      "boyut": [
+        479,
+        512
+      ]
+    },
+    "iblis-gazab": {
+      "dosya": "boss/iblis-gazab.webp",
+      "boyut": [
+        507,
+        512
+      ]
+    },
+    "iblis-atalet": {
+      "dosya": "boss/iblis-atalet.webp",
+      "boyut": [
+        512,
+        350
+      ]
+    },
+    "iblis-semiz": {
+      "dosya": "boss/iblis-semiz.webp",
+      "boyut": [
+        489,
+        512
+      ]
+    },
+    "iblis-fettan": {
+      "dosya": "boss/iblis-fettan.webp",
+      "boyut": [
+        432,
+        512
+      ]
+    },
+    "iblis-cebin": {
+      "dosya": "boss/iblis-cebin.webp",
+      "boyut": [
+        512,
+        512
+      ]
     }
   }
 }

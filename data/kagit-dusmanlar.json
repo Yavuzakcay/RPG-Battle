@@ -934,7 +934,7 @@
           "gorsel": "iblis-hodbin",
           "canEk": 100,
           "efsanevi": {
-            "uses": 3,
+            "uses": 1,
             "actions": [
               {
                 "id": "tac-kiran",
@@ -1058,7 +1058,797 @@
             "silah": "vanguard-yatagan"
           },
           "gorsel": "melek-cesaret",
-          "canEk": -50
+          "canEk": -120
+        }
+      }
+    },
+    "haris": {
+      "olusturucu": {
+        "method": "standard",
+        "classSkills": [
+          "acrobatics",
+          "sleightOfHand",
+          "stealth",
+          "investigation"
+        ],
+        "otherSkills": [],
+        "featSkills": [
+          "perception",
+          "deception",
+          "intimidation"
+        ]
+      },
+      "sheet": {
+        "name": "Haris",
+        "raceId": "celestial",
+        "celestialAwakening": "gece-gozyasi",
+        "gender": "erkek",
+        "classId": "rogue",
+        "subclassId": "thief",
+        "level": 20,
+        "backgroundId": "tuccar",
+        "backgroundBonuses": {
+          "dex": 2,
+          "int": 1
+        },
+        "baseScores": {
+          "dex": 15,
+          "con": 14,
+          "cha": 13,
+          "wis": 12,
+          "int": 10,
+          "str": 8
+        },
+        "armorName": "Studded Leather Armor",
+        "shield": false,
+        "itemNames": [],
+        "weapons": [
+          {
+            "name": "Rapier"
+          },
+          {
+            "name": "Shortbow"
+          }
+        ],
+        "skills": [
+          "persuasion",
+          "insight",
+          "acrobatics",
+          "sleightOfHand",
+          "stealth",
+          "investigation",
+          "perception",
+          "deception",
+          "intimidation"
+        ],
+        "advancements": [
+          {
+            "level": 4,
+            "featId": "ability-score-improvement",
+            "abilities": {
+              "dex": 2
+            }
+          },
+          {
+            "level": 8,
+            "featId": "ability-score-improvement",
+            "abilities": {
+              "con": 2
+            }
+          },
+          {
+            "level": 10,
+            "featId": "ability-score-improvement",
+            "abilities": {
+              "con": 2
+            }
+          },
+          {
+            "level": 12,
+            "featId": "ability-score-improvement",
+            "abilities": {
+              "con": 2
+            }
+          },
+          {
+            "level": 16,
+            "featId": "ability-score-improvement",
+            "abilities": {
+              "int": 2
+            }
+          }
+        ],
+        "weaponMasteries": [
+          "shortbow",
+          "rapier"
+        ],
+        "expertise": [
+          "stealth",
+          "sleightOfHand",
+          "acrobatics",
+          "investigation"
+        ],
+        "bossProfili": {
+          "gorsel": "iblis-haris",
+          "canavarTabani": {
+            "kimlik": "pit-fiend",
+            "silah": "cutpurse"
+          }
+        }
+      }
+    },
+    "hasid": {
+      "olusturucu": {
+        "method": "standard",
+        "classSkills": [
+          "acrobatics",
+          "investigation",
+          "deception",
+          "intimidation"
+        ],
+        "otherSkills": []
+      },
+      "sheet": {
+        "name": "Hasid",
+        "raceId": "celestial",
+        "celestialAwakening": "gece-gozyasi",
+        "gender": "erkek",
+        "classId": "rogue",
+        "subclassId": "illuzyonist",
+        "level": 20,
+        "backgroundId": "criminal",
+        "backgroundBonuses": {
+          "dex": 2,
+          "con": 1
+        },
+        "baseScores": {
+          "dex": 15,
+          "int": 14,
+          "con": 13,
+          "cha": 12,
+          "wis": 10,
+          "str": 8
+        },
+        "armorName": "Studded Leather Armor",
+        "shield": false,
+        "itemNames": [],
+        "weapons": [
+          {
+            "name": "Rapier"
+          },
+          {
+            "name": "Shortbow"
+          }
+        ],
+        "skills": [
+          "sleightOfHand",
+          "stealth",
+          "acrobatics",
+          "investigation",
+          "deception",
+          "intimidation"
+        ],
+        "advancements": [
+          {
+            "level": 4,
+            "featId": "ability-score-improvement",
+            "abilities": {
+              "dex": 2
+            }
+          },
+          {
+            "level": 8,
+            "featId": "ability-score-improvement",
+            "abilities": {
+              "con": 2
+            }
+          },
+          {
+            "level": 10,
+            "featId": "ability-score-improvement",
+            "abilities": {
+              "con": 2
+            }
+          },
+          {
+            "level": 12,
+            "featId": "ability-score-improvement",
+            "abilities": {
+              "con": 2
+            }
+          },
+          {
+            "level": 16,
+            "featId": "ability-score-improvement",
+            "abilities": {
+              "int": 2
+            }
+          }
+        ],
+        "weaponMasteries": [
+          "shortbow",
+          "rapier"
+        ],
+        "expertise": [
+          "stealth",
+          "sleightOfHand",
+          "acrobatics",
+          "investigation"
+        ],
+        "bossProfili": {
+          "gorsel": "iblis-hasid",
+          "canavarTabani": {
+            "kimlik": "pit-fiend",
+            "silah": "green-eye"
+          }
+        }
+      }
+    },
+    "gazab": {
+      "olusturucu": {
+        "method": "standard",
+        "classSkills": [
+          "animalHandling",
+          "perception",
+          "survival"
+        ],
+        "otherSkills": []
+      },
+      "sheet": {
+        "name": "Gazab",
+        "raceId": "celestial",
+        "celestialAwakening": "gece-gozyasi",
+        "gender": "erkek",
+        "classId": "barbarian",
+        "subclassId": "path-of-the-berserker",
+        "level": 20,
+        "backgroundId": "soldier",
+        "backgroundBonuses": {
+          "str": 2,
+          "con": 1
+        },
+        "baseScores": {
+          "str": 15,
+          "con": 14,
+          "dex": 13,
+          "wis": 12,
+          "cha": 10,
+          "int": 8
+        },
+        "armorName": "Zırhsız",
+        "shield": false,
+        "itemNames": [],
+        "weapons": [
+          {
+            "name": "Greataxe"
+          },
+          {
+            "name": "Handaxe"
+          }
+        ],
+        "skills": [
+          "athletics",
+          "intimidation",
+          "animalHandling",
+          "perception",
+          "survival"
+        ],
+        "advancements": [
+          {
+            "level": 4,
+            "featId": "ability-score-improvement",
+            "abilities": {
+              "str": 2
+            }
+          },
+          {
+            "level": 8,
+            "featId": "ability-score-improvement",
+            "abilities": {
+              "con": 2
+            }
+          },
+          {
+            "level": 12,
+            "featId": "ability-score-improvement",
+            "abilities": {
+              "con": 2
+            }
+          },
+          {
+            "level": 16,
+            "featId": "ability-score-improvement",
+            "abilities": {
+              "dex": 2
+            }
+          }
+        ],
+        "weaponMasteries": [
+          "handaxe",
+          "greataxe"
+        ],
+        "bossProfili": {
+          "gorsel": "iblis-gazab",
+          "canavarTabani": {
+            "kimlik": "pit-fiend",
+            "silah": "red-horn"
+          }
+        }
+      }
+    },
+    "atalet": {
+      "olusturucu": {
+        "method": "standard",
+        "classSkills": [
+          "deception",
+          "intimidation"
+        ],
+        "otherSkills": []
+      },
+      "sheet": {
+        "name": "Atalet",
+        "raceId": "celestial",
+        "celestialAwakening": "gece-gozyasi",
+        "gender": "erkek",
+        "classId": "sorcerer",
+        "subclassId": "imza_dunganga",
+        "level": 20,
+        "backgroundId": "sage",
+        "backgroundBonuses": {
+          "con": 2,
+          "wis": 1
+        },
+        "baseScores": {
+          "cha": 15,
+          "con": 14,
+          "dex": 13,
+          "wis": 12,
+          "int": 10,
+          "str": 8
+        },
+        "armorName": "Zırhsız",
+        "shield": false,
+        "itemNames": [],
+        "weapons": [
+          {
+            "name": "Dagger"
+          }
+        ],
+        "skills": [
+          "arcana",
+          "history",
+          "deception",
+          "intimidation"
+        ],
+        "advancements": [
+          {
+            "level": 4,
+            "featId": "ability-score-improvement",
+            "abilities": {
+              "cha": 2
+            }
+          },
+          {
+            "level": 8,
+            "featId": "ability-score-improvement",
+            "abilities": {
+              "cha": 2
+            }
+          },
+          {
+            "level": 12,
+            "featId": "ability-score-improvement",
+            "abilities": {
+              "con": 2
+            }
+          },
+          {
+            "level": 16,
+            "featId": "ability-score-improvement",
+            "abilities": {
+              "con": 2
+            }
+          }
+        ],
+        "metamagic": [
+          "careful",
+          "distant",
+          "empowered",
+          "extended",
+          "heightened",
+          "quickened"
+        ],
+        "spellNames": [
+          "Fire Bolt",
+          "Ray of Frost",
+          "Acid Splash",
+          "Chill Touch",
+          "Shocking Grasp",
+          "Mage Hand",
+          "Shield",
+          "Sleep",
+          "Magic Missile",
+          "Misty Step",
+          "Hold Person",
+          "Mirror Image",
+          "Counterspell",
+          "Slow",
+          "Fear",
+          "Fireball",
+          "Banishment",
+          "Confusion",
+          "Hold Monster",
+          "Cone of Cold",
+          "Disintegrate",
+          "Circle of Death",
+          "Finger of Death",
+          "Fire Storm",
+          "Sunburst",
+          "Power Word Stun",
+          "Meteor Swarm",
+          "Power Word Kill"
+        ],
+        "magicInitiate": {
+          "wizard": {
+            "cantrips": [
+              "Shocking Grasp",
+              "Poison Spray"
+            ],
+            "spell": "Sleep",
+            "ability": "cha"
+          }
+        },
+        "bossProfili": {
+          "gorsel": "iblis-atalet",
+          "canavarTabani": {
+            "kimlik": "pit-fiend",
+            "silah": "lullaby-bell"
+          }
+        }
+      }
+    },
+    "semiz": {
+      "olusturucu": {
+        "method": "standard",
+        "classSkills": [
+          "athletics",
+          "perception",
+          "survival"
+        ],
+        "otherSkills": []
+      },
+      "sheet": {
+        "name": "Semiz",
+        "raceId": "celestial",
+        "celestialAwakening": "gece-gozyasi",
+        "gender": "erkek",
+        "classId": "barbarian",
+        "subclassId": "ilkelligin-yolu",
+        "level": 20,
+        "backgroundId": "ciftci",
+        "backgroundBonuses": {
+          "str": 2,
+          "con": 1
+        },
+        "baseScores": {
+          "str": 15,
+          "con": 14,
+          "dex": 13,
+          "wis": 12,
+          "cha": 10,
+          "int": 8
+        },
+        "armorName": "Zırhsız",
+        "shield": false,
+        "itemNames": [],
+        "weapons": [
+          {
+            "name": "Greataxe"
+          },
+          {
+            "name": "Handaxe"
+          }
+        ],
+        "skills": [
+          "animalHandling",
+          "nature",
+          "athletics",
+          "perception",
+          "survival"
+        ],
+        "advancements": [
+          {
+            "level": 4,
+            "featId": "ability-score-improvement",
+            "abilities": {
+              "str": 2
+            }
+          },
+          {
+            "level": 8,
+            "featId": "ability-score-improvement",
+            "abilities": {
+              "con": 2
+            }
+          },
+          {
+            "level": 12,
+            "featId": "ability-score-improvement",
+            "abilities": {
+              "con": 2
+            }
+          },
+          {
+            "level": 16,
+            "featId": "ability-score-improvement",
+            "abilities": {
+              "dex": 2
+            }
+          }
+        ],
+        "weaponMasteries": [
+          "handaxe",
+          "greataxe"
+        ],
+        "magicInitiate": {
+          "druid": {
+            "cantrips": [
+              "Produce Flame",
+              "Shillelagh"
+            ],
+            "spell": "Cure Wounds"
+          }
+        },
+        "bossProfili": {
+          "gorsel": "iblis-semiz",
+          "canavarTabani": {
+            "kimlik": "pit-fiend",
+            "silah": "butchers-hook"
+          }
+        }
+      }
+    },
+    "fettan": {
+      "olusturucu": {
+        "method": "standard",
+        "classSkills": [
+          "intimidation",
+          "persuasion",
+          "acrobatics"
+        ],
+        "otherSkills": []
+      },
+      "sheet": {
+        "name": "Fettan",
+        "raceId": "celestial",
+        "celestialAwakening": "gece-gozyasi",
+        "gender": "erkek",
+        "classId": "bard",
+        "subclassId": "arzu-koleji",
+        "level": 20,
+        "backgroundId": "gezgin-ozan",
+        "backgroundBonuses": {
+          "cha": 2,
+          "dex": 1
+        },
+        "baseScores": {
+          "cha": 15,
+          "dex": 14,
+          "con": 13,
+          "wis": 12,
+          "int": 10,
+          "str": 8
+        },
+        "armorName": "Leather Armor",
+        "shield": false,
+        "itemNames": [],
+        "weapons": [
+          {
+            "name": "Rapier"
+          },
+          {
+            "name": "Dagger"
+          }
+        ],
+        "skills": [
+          "performance",
+          "deception",
+          "intimidation",
+          "persuasion",
+          "acrobatics"
+        ],
+        "advancements": [
+          {
+            "level": 4,
+            "featId": "ability-score-improvement",
+            "abilities": {
+              "cha": 2
+            }
+          },
+          {
+            "level": 8,
+            "featId": "ability-score-improvement",
+            "abilities": {
+              "dex": 2
+            }
+          },
+          {
+            "level": 12,
+            "featId": "ability-score-improvement",
+            "abilities": {
+              "dex": 2
+            }
+          },
+          {
+            "level": 16,
+            "featId": "ability-score-improvement",
+            "abilities": {
+              "con": 2
+            }
+          }
+        ],
+        "spellNames": [
+          "Vicious Mockery",
+          "Minor Illusion",
+          "Mage Hand",
+          "Prestidigitation",
+          "Dissonant Whispers",
+          "Healing Word",
+          "Charm Person",
+          "Command",
+          "Hideous Laughter",
+          "Hold Person",
+          "Mirror Image",
+          "Suggestion",
+          "Hypnotic Pattern",
+          "Slow",
+          "Fear",
+          "Mass Healing Word",
+          "Charm Monster",
+          "Confusion",
+          "Phantasmal Killer",
+          "Hold Monster",
+          "Dominate Person",
+          "Mass Suggestion",
+          "Eyebite",
+          "Irresistible Dance",
+          "Power Word Stun",
+          "Power Word Kill"
+        ],
+        "magicInitiate": {
+          "wizard": {
+            "cantrips": [
+              "Fire Bolt",
+              "Ray of Frost"
+            ],
+            "spell": "Magic Missile",
+            "ability": "cha"
+          }
+        },
+        "expertise": [
+          "performance",
+          "deception",
+          "intimidation",
+          "persuasion"
+        ],
+        "bossProfili": {
+          "gorsel": "iblis-fettan",
+          "canavarTabani": {
+            "kimlik": "pit-fiend",
+            "silah": "scarlet-plume"
+          }
+        }
+      }
+    },
+    "cebin": {
+      "olusturucu": {
+        "method": "standard",
+        "classSkills": [
+          "athletics",
+          "acrobatics"
+        ],
+        "otherSkills": []
+      },
+      "sheet": {
+        "name": "Cebin",
+        "raceId": "celestial",
+        "celestialAwakening": "gece-gozyasi",
+        "gender": "erkek",
+        "classId": "fighter",
+        "subclassId": "cift-dikis",
+        "level": 20,
+        "backgroundId": "buz-madencisi",
+        "backgroundBonuses": {
+          "str": 2,
+          "con": 1
+        },
+        "baseScores": {
+          "str": 15,
+          "con": 14,
+          "dex": 13,
+          "wis": 12,
+          "cha": 10,
+          "int": 8
+        },
+        "armorName": "Chain Mail",
+        "shield": true,
+        "itemNames": [],
+        "weapons": [
+          {
+            "name": "Longsword"
+          },
+          {
+            "name": "Javelin"
+          }
+        ],
+        "skills": [
+          "survival",
+          "investigation",
+          "athletics",
+          "acrobatics"
+        ],
+        "advancements": [
+          {
+            "level": 1,
+            "featId": "defense"
+          },
+          {
+            "level": 4,
+            "featId": "ability-score-improvement",
+            "abilities": {
+              "str": 2
+            }
+          },
+          {
+            "level": 6,
+            "featId": "ability-score-improvement",
+            "abilities": {
+              "con": 2
+            }
+          },
+          {
+            "level": 8,
+            "featId": "ability-score-improvement",
+            "abilities": {
+              "con": 2
+            }
+          },
+          {
+            "level": 12,
+            "featId": "ability-score-improvement",
+            "abilities": {
+              "dex": 2
+            }
+          },
+          {
+            "level": 14,
+            "featId": "ability-score-improvement",
+            "abilities": {
+              "dex": 2
+            }
+          },
+          {
+            "level": 16,
+            "featId": "ability-score-improvement",
+            "abilities": {
+              "dex": 2
+            }
+          }
+        ],
+        "weaponMasteries": [
+          "javelin",
+          "longsword"
+        ],
+        "bossProfili": {
+          "gorsel": "iblis-cebin",
+          "canavarTabani": {
+            "kimlik": "pit-fiend",
+            "silah": "fugitive-harpoon",
+            "acEk": -7
+          },
+          "elmasKabuk": {
+            "esik": 10
+          }
         }
       }
     }

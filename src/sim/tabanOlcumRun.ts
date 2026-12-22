@@ -64,7 +64,9 @@ for (const satir of satirlar ? satirlar.split(',') : ids) {
         if (iz) console.log(st.round, ms.toFixed(0), `[aday ${aiStats.candidates} kuru ${aiStats.previewMisses} deneme ${aiStats.tryMisses}]`, JSON.stringify(cmd).slice(0, 170));
         sure.push(ms);
         const x = cmd as { type: string; option?: unknown; feature?: string; spellName?: string; abilityId?: string };
-        const k = cmd.type === 'use_feature' ? `özellik:${x.feature}` : cmd.type === 'cast_spell' ? `büyü:${x.spellName}` : cmd.type === 'monster_ability' ? `yetenek:${x.abilityId}${typeof x.option === 'string' ? `+${x.option}` : ''}` : cmd.type;
+        const hd = cmd as { targetId?: string; targetIds?: string[] };
+        const dost = [hd.targetId, ...(hd.targetIds ?? [])].some((q) => !!q && q !== bid && st.combatants[q]?.side === 'enemies') ? '→dost' : '';
+        const k = (cmd.type === 'use_feature' ? `özellik:${x.feature}` : cmd.type === 'cast_spell' ? `büyü:${x.spellName}` : cmd.type === 'monster_ability' ? `yetenek:${x.abilityId}${typeof x.option === 'string' ? `+${x.option}` : ''}` : cmd.type) + dost;
         if (k !== 'end_turn' && k !== 'move') eylem[k] = (eylem[k] ?? 0) + 1;
       }
       let r = execute(st, cmd, contextFor(st, a), rng);

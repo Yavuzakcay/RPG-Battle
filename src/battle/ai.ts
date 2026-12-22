@@ -193,10 +193,23 @@ const tryCmd = (state: BattleState, actor: Combatant, cmd: Command) => {
   aiStats.tries++;
   if (hit) return hit;
   aiStats.tryMisses++;
-  const r = execute(state, cmd, ctxOf(actor), noRoll);
+  // MAHSER-YOL-A PR3b: canavar tabanlı boss saldırabileceği düşman varken dostuna destek için hamle harcamaz (bütün kurallar buradan geçer).
+  const r = tabanDestek(state, actor, cmd) ? { ok: false as const, error: TABAN_DESTEK } : execute(state, cmd, ctxOf(actor), noRoll);
   m.set(k, r);
   return r;
 };
+const TABAN_DESTEK = 'Yapay zekâ: saldırabilecekken dostuna destek yok.';
+/** Komut dostunu (kendisi dışında) hedefleyen büyü, özellik, eşya ya da Yardım mı ve boss bu tur bir düşmana erişebiliyor mu. */
+function tabanDestek(state: BattleState, actor: Combatant, cmd: Command): boolean {
+  if (!actor.tabanId || actor.summon || !('actorId' in cmd) || cmd.actorId !== actor.id || !DESTEK.has(cmd.type)) return false;
+  const x = cmd as { targetId?: string; targetIds?: string[] };
+  const dost = [x.targetId, ...(x.targetIds ?? [])].some((id) => !!id && id !== actor.id && state.combatants[id]?.side === actor.side);
+  return dost && tabanSaldirabilir(state, actor);
+}
+/** Aday listesinden dost desteğini çıkarır (yalnız canavar tabanlı boss; diğerlerinde aynı liste). */
+const destekSiz = <T extends { cmd: Command }>(state: BattleState, actor: Combatant, list: T[]): T[] =>
+  (actor.tabanId ? list.filter((c) => !tabanDestek(state, actor, c.cmd)) : list);
+const DESTEK = new Set<Command['type']>(['cast_spell', 'use_feature', 'use_item', 'help', 'spell_followup', 'steed_action', 'moral_rally', 'stabilize']);
 
 /**
  * Kuyruk K48 (ev kuralı, basit kural): Karadul. Biçimde değilken menzildeki en güçlü uygun düşmana Büyüleyici Bakış;
@@ -1171,10 +1184,9 @@ const TABAN_YER = 24;
  */
 function tabanSaldirabilir(state: BattleState, actor: Combatant): boolean {
   if (!actor.tabanId || actor.summon) return false;
-  if (abilityCommand(state, actor)) return true;
   const yol = Math.max(0, speedHexes(actor, state) - actor.movementUsed);
   const erisim = Math.max(1, ...actor.weaponOptions.map((o) => Math.floor(ftToHex(o.ranged ? o.range?.[0] ?? 0 : o.reachFt ?? 5, state))));
-  return foesOf(state, actor).some((f) => !state.map || gap(state, f, actor) <= yol + erisim);
+  return foesOf(state, actor).some((f) => !state.map || gap(state, f, actor) <= yol + erisim) || (!actor.economy.action && !!abilityCommand(state, actor));
 }
 
 /**
@@ -4245,7 +4257,7 @@ export function scoredCandidates(state: BattleState, actor: Combatant) {
   const h = aiHelpers(state, actor);
   const cands = withUpcast(state, actor, bossFirst(state, actor, candidatesFor(state, actor, h)).slice(0, MAX_CANDIDATES));
   if (legacy && !cands.some((c) => JSON.stringify(c.cmd) === JSON.stringify(legacy))) cands.push({ cmd: legacy, desc: LEGACY });
-  return { legacy, helpers: h, scored: evaluateCandidates(state, actor, cands, h, roleOf(actor, spellKinds(actor)), legacy, difficultyOf(state, actor.side)) };
+  return { legacy, helpers: h, scored: evaluateCandidates(state, actor, destekSiz(state, actor, cands), h, roleOf(actor, spellKinds(actor)), legacy, difficultyOf(state, actor.side)) };
 }
 
 /** K59: `yzYaklas` işaretli imza eylemi için yaklaşma (bkz. `decide`). */

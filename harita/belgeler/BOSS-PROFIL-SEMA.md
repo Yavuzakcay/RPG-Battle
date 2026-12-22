@@ -47,12 +47,12 @@ Ayarlar kaydın kendi profilinde durur; taban canavara ve `data/monsters.json`'a
 efsanevi eylem (`efsanevi`) → sınıf seviyesi (11–20). Kayıt başına en çok iki ayar turu; deneme 30 tohum, son ölçüm 100 tohum. Tutmayan
 satır `DENGE.md`'ye yazılır.
 
-İblis başlangıç şablonu (Pit Fiend tabanında efsanevi eylem yok; her iblis bununla başlar, sonra ölçülür):
+Her kayıt taban değerlerden başlar (can eki ve efsanevi vuruş yok), ölçülür ve gerekirse şu iki kolla ayarlanır:
 
 ```json
 "bossProfili": {
-  "gorsel": "iblis-<ad>", "canEk": 100, "canavarTabani": { "kimlik": "pit-fiend", "silah": "<imza silahı>" },
-  "efsanevi": { "uses": 3, "actions": [{ "id": "<silah>", "tr": "<silahın TR adı>", "en": "<EN adı>", "kind": "strike", "attack": "<silahın TR adı>" }] }
+  "gorsel": "iblis-<ad>", "canavarTabani": { "kimlik": "pit-fiend", "silah": "<imza silahı>" }, "canEk": 50,
+  "efsanevi": { "uses": 1, "actions": [{ "id": "<silah>", "tr": "<silahın TR adı>", "en": "<EN adı>", "kind": "strike", "attack": "<silahın TR adı>" }] }
 }
 ```
 
