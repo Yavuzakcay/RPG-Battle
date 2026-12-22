@@ -2,6 +2,15 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## MAHSER-KADRO-ONERI: savaş kadrosu, imza silahı ve zırh önerileri (2026-12-22; yalnız belge, tablolar kullanıcı onayı bekliyor)
+
+- **Kararlar (kullanıcı):** her kayıt kendi imza silahını taşır; iblis kadrosu boss + 3 Fiend + hayvan yoldaş (5 birim), melek kadrosu boss + 3 Celestial (4 birim, hayvan yalnız kafa
+  şekli). Refakatçi ve hayvan yalnız SRD'den. Mahir'in zırh eki Solar'ın AC'sine eklenir, Cebin'in AC'si en yüksek. Kutsal Silah kaydın kendi silahında çalışır. Hedefler kadronundur
+  (melek %30–50, iblis %5–15), boss tek başına ayrıca raporlanır. Pilot Hodbin ve Yavuz.
+- **Öneriler (onay bekliyor):** xlsx'te üç yeni sayfa (İmza silahları, Refakatçiler, Zırh) ve Kadro'da dört sütun. Silahların ortalama hasarı tabanla aynı (iblis 43, melek 58).
+  AC: Cebin 25, Mahir 24, diğerleri 21; +11 isabetle ıska %65, %60, %45. SRD'de karşılığı olmayan hayvanlara en yakını önerildi: kobra, panda, domuz, armadillo.
+- **Uyarı:** SRD hayvanlarının çoğu 20. seviyede ilk isabette düşer; ölçümde yaşadıkları tur sayısı yazılacak.
+- Oyun verisine ve koda dokunulmadı.
 ## MAHSER-SECIM + HIZALANMA-UC: 16 alt sınıf seçimi ve eksen uçları (2026-12-22; belge + hizalanma verisi, kural ve kayıt sürümü değişmedi)
 
 - **Seçim (kullanıcı, aynı gün iki kez güncellendi, son liste):** Hodbin Zafer Töresi, Haris Hırsız, Hasid İllüzyonist, Gazab Berserker Yolu, Atalet Dunganga, Semiz İlkelliğin
