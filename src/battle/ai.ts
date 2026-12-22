@@ -140,6 +140,8 @@ import { altitudeCapFt, altitudeOf, climbCapFt, climbingAloft, wallHex } from '.
 import { legendaryOf } from './boss';
 import { bodyAt, bodyOf, gap, gapAt, isMultiHex, touchesHexes } from './body';
 import { whirlpoolCast, whirlpoolSize } from './girdap';
+import { gap165 } from './mesafe165';
+import { handReaches } from './arcaneHand';
 import { footprintDistance } from '../rules/footprint';
 import { globalRule } from './ruleControl';
 import { teleportHexes } from './teleport';
@@ -1949,14 +1951,15 @@ function steerCommand(state: BattleState, actor: Combatant): Command | null {
   const hexes = steerHexes(state, actor);
   const radius = (state.map.zones ?? []).find((z) => z.anchorId === s.id)?.radius ?? 1;
   const near = (h: Offset) => Math.min(...foes.map((f) => distance(f.pos as Offset, h)));
-  const covered = (h: Offset) => foes.filter((f) => distance(f.pos as Offset, h) <= radius).length;
+  // 165+ ince ızgara: alan çağrının gövdesinden (motor `zones.ts` ile aynı ölçü); değilse iki çapa arası.
+  const covered = (h: Offset) => foes.filter((f) => gap165(state, { ...s, pos: h }, f) <= radius).length;
   // Kuyruk 19: Arcane Hand: yakaladığını ezer, yoksa en düşük HP'li düşmanın yanına gidip yumruk atar.
   if (s.summon.hand) {
     const held = foes.find((f) => f.grapple?.by === s.id);
     const crush: Command | null = held ? { type: 'summon_move', actorId: actor.id, to: s.pos, ramId: held.id, hand: 'crush' } : null;
     if (crush && tryCmd(state, actor, crush).ok) return crush;
     for (const f of [...foes].sort((a, b) => a.hp - b.hp)) {
-      const spot = [s.pos, ...hexes].filter((h) => distance(h, f.pos as Offset) === adjacentHexes(state)).sort((a, b) => distance(a, s.pos as Offset) - distance(b, s.pos as Offset))[0];
+      const spot = [s.pos, ...hexes].filter((h) => handReaches(state, h, f)).sort((a, b) => distance(a, s.pos as Offset) - distance(b, s.pos as Offset))[0];
       const cmd: Command | null = spot ? { type: 'summon_move', actorId: actor.id, to: spot, ramId: f.id, hand: 'fist' } : null;
       if (cmd && tryCmd(state, actor, cmd).ok) return cmd;
     }
@@ -3733,8 +3736,8 @@ function companionCommand(state: BattleState, actor: Combatant, canAct: boolean,
   const enemyOnly = zone ? spellOf(zone.name)?.mechanics.zone?.targets === 'enemies' : false;
   const foes = foesOf(state, actor);
   const friends = Object.values(state.combatants).filter((c) => c.side === actor.side && c.id !== actor.id && c.hp > 0 && c.pos && !(c.summon?.intangible));
-  const score = (h: Offset) => foes.filter((f) => f.pos && distance(f.pos, h) <= radius).length * 10
-    - (enemyOnly ? 0 : friends.filter((f) => f.pos && distance(f.pos as Offset, h) <= radius).length * 15)
+  const score = (h: Offset) => foes.filter((f) => f.pos && gap165(state, { ...actor, pos: h }, f) <= radius).length * 10
+    - (enemyOnly ? 0 : friends.filter((f) => f.pos && gap165(state, { ...actor, pos: h }, f) <= radius).length * 15)
     - (foes.length ? Math.min(...foes.map((f) => distance(f.pos as Offset, h))) : 0) * 0.1;
   if (actor.pos && actor.movementUsed < speedHexes(actor, state)) {
     const here = score(actor.pos);

@@ -16,6 +16,7 @@ import { distance, neighbors, type Offset } from '../../rules/hex';
 import { ftToHex, hexesWithin, linearHexesAt, type HexScaleSrc } from '../../rules/hexScale';
 import { formMonsterId } from '../../battle/shapeMonsterCore';
 import type { ActiveEffect, BattleEvent, BattleState, Combatant, SpellZone } from '../../battle/types';
+import { govde165 } from '../../battle/mesafe165';
 import { tokenScaleAt } from '../tokenSize';
 
 export interface FxSprite {
@@ -141,6 +142,9 @@ const farthest = (from: Offset, hexes: Offset[]): Offset =>
 
 /** Alanın kapladığı yarıçap (altıgen): altıgen sayısından (1 + 3r(r+1) ≈ n). */
 const radiusOf = (n: number): number => Math.max(1, (-3 + Math.sqrt(9 + 12 * Math.max(0, n - 1))) / 6);
+/** MESAFE-GOVDE-3FT (165+ ince ızgara): yaratığa bağlı alan gövdeden ölçülür; aura çizimi gövdenin yarıçapı kadar büyür (tek altıgende 0). */
+const govdePayi = (state: BattleState, c: Combatant): number =>
+  c.pos ? (-3 + Math.sqrt(9 + 12 * (govde165(state, c, c.pos).length - 1))) / 6 : 0;
 const centroid = (hexes: Offset[]): Offset => {
   const c = hexes.reduce((s, h) => ({ col: s.col + h.col, row: s.row + h.row }), { col: 0, row: 0 });
   const p = { col: c.col / hexes.length, row: c.row / hexes.length };
@@ -475,6 +479,7 @@ export function zoneSprite(spellId: string, hexCount: number, Z: Record<string, 
 export function groundFx(state: BattleState): { auras: GroundAura[]; walls: GroundWall[]; patches: GroundPatch[] } {
   const auras: GroundAura[] = []; const walls: GroundWall[] = []; const patches: GroundPatch[] = [];
   const AB = (B as unknown as { auraBuyu?: Record<string, { sprite: string; ft: number }> }).auraBuyu ?? {};
+  const anchored = (id: string, spellId: string) => (state.map?.zones ?? []).some((z) => z.anchorId === id && z.spellId === spellId);
   for (const c of Object.values(state.combatants)) {
     if (!c.pos || c.hp <= 0 || c.summon?.gone) continue;
     // Kuyruk E2: konsantrasyon yayılımı (Spirit Guardians) ve kendi üstündeki aura büyüleri (Fire Shield).
@@ -484,7 +489,7 @@ export function groundFx(state: BattleState): { auras: GroundAura[]; walls: Grou
     for (const id of own) {
       const a = AB[id];
       const s = a && sp(a.sprite);
-      if (s) auras.push({ key: `${c.id}:buyu:${id}`, ownerId: c.id, radius: Math.max(1, Math.round(ftToHex(a.ft, state))), sprite: s });
+      if (s) auras.push({ key: `${c.id}:buyu:${id}`, ownerId: c.id, radius: Math.max(1, Math.round(ftToHex(a.ft, state))) + (anchored(c.id, id) ? govdePayi(state, c) : 0), sprite: s });
     }
     // Kuyruk E4b: durum halkası (Petrified → taş halka; Flesh to Stone'un üçüncü başarısızlığı ve her taşlaşma).
     const H = (B as unknown as { durumHalka?: Record<string, string> }).durumHalka ?? {};
@@ -518,7 +523,7 @@ export function groundFx(state: BattleState): { auras: GroundAura[]; walls: Grou
       // çizimde zaten varsa (Antilife Shell, Spirit Guardians konsantrasyonda) varsayılan aura ikinci kez çizilmez.
       const zb = Z[z.spellId] ? sp(Z[z.spellId]) : null;
       const s = zb ?? (auras.some((a) => a.key === `${z.anchorId}:buyu:${z.spellId}`) ? null : auraSprite(z.spec?.damageType, undefined));
-      if (s) auras.push({ key: `z:${z.id}`, ownerId: z.anchorId, radius: z.radius, sprite: s, ...(zb ? { zemin: true } : {}) });
+      if (s) auras.push({ key: `z:${z.id}`, ownerId: z.anchorId, radius: z.radius + govdePayi(state, state.combatants[z.anchorId]!), sprite: s, ...(zb ? { zemin: true } : {}) });
     }
     const D = B.duvar as Record<string, string>;
     const name = (z.barrier && D[z.barrier.kind]) || D[z.spellId];

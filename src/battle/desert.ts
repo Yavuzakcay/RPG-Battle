@@ -30,6 +30,8 @@ import { havaOn } from './havaSurum';
 import { havaArada } from './hava';
 import type { BattleEvent, BattleState, Combatant } from './types';
 import { lateSummonEvents } from './monsterSetup';
+import { haritaCagriYeri } from './cagriYeri165';
+import { mesafe165On } from './mesafe165';
 import { cmpCode } from '../rules/order';
 
 const num = (v: unknown, d: number): number => (typeof v === 'number' ? v : d);
@@ -145,11 +147,14 @@ function wormEvents(state: BattleState, r: Record<string, unknown>, rng: Rng): B
   const sense = checkEffect(target, 'wormAmbush', 'kumdaki titreşimi seziyor', 'perception', num(r.dc, 12), rng, state);
   out.push(sense);
   let s = applyEvents(state, out);
-  const spot = neighbors(target.pos as Offset, sizeOf(s)).find((h) => sand.has(tileCh(s, h)) && !standing(s).some((c) => sameHex(c.pos as Offset, h)))
-    ?? nearestSolid(s, target.pos as Offset, target.id);
-  if (!spot) return out;
   // ANLATI-VE-MEKANIK 4 (ANLATI-BIRLESTIR: 123+): yaratık kuralın `canavar` parametresinden; 122 ve altı her zaman Ankheg.
   const mon = getMonster(kumPusu123On(state) ? str(r.canavar, 'ankheg') : 'ankheg');
+  // MESAFE-GOVDE-3FT (165+ ince ızgara): hedefin gövdesinin dışında, yaratığın gövdesi sığacak yerde (önce kum).
+  const av = { size: target.size, pos: target.pos as Offset };
+  const spot = mesafe165On(s) ? haritaCagriYeri(s, av, mon.size, target.id, (h) => sand.has(tileCh(s, h))) ?? haritaCagriYeri(s, av, mon.size, target.id)
+    : neighbors(target.pos as Offset, sizeOf(s)).find((h) => sand.has(tileCh(s, h)) && !standing(s).some((c) => sameHex(c.pos as Offset, h)))
+    ?? nearestSolid(s, target.pos as Offset, target.id);
+  if (!spot) return out;
   const worm = { ...combatantFromMonster(mon, { id: WORM_ID, name: `${mon.name} (kumdan)`, kuralSurumu: state.kuralSurumu ?? 1 }), side: 'enemies' as const, pos: spot, initiative: 0 };
   out.push({ type: 'map_note', text: sense.roll?.success ? `${target.name} titreşimi sezdi: kumdan çıkan yaratıktan sıçrayıp kurtuldu!` : `Kumdan bir yaratık fırladı ve ${target.name} hedefini yakaladı!` },
     // Görev D2 (88+): savaş başındaki gibi canavar özellikleri ve yetenekleri (Ankheg).

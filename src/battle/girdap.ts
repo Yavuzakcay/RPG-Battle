@@ -22,6 +22,7 @@ import { girdapOn, SECENEK_ADI } from './girdapSurum';
 import { trAciklama } from '../data';
 import { altitudeInZone } from './altitude';
 import { bodyAt } from './body';
+import { mesafe165On, type Mesafe165State } from './mesafe165';
 import { occupantAt } from './movement';
 import { affects, bodyInZone, newZoneId, whirlEffectId, zoneSpecOf } from './zones';
 import { registerZoneStartPull } from './zoneHooks';
@@ -40,13 +41,15 @@ export const whirlpoolCast = (state: Pick<BattleState, 'kuralSurumu' | 'map'>, s
 
 /**
  * Slot seviyesinde girdabın yarıçapı (altıgen) ve hasar zarı. Görev V2-HARITA B2: taban/üst sınır ft (`data/girdap.json`), altıgene
- * ⌊ft / hexFeet⌋ (`s`: savaş durumu; yoksa 5 ft ızgara).
+ * ⌊ft / hexFeet⌋ (`s`: savaş durumu; yoksa 5 ft ızgara). 165+ ince ızgarada ft toplanıp bir kez yuvarlanır (slot 7: 25 ft → 8 altıgen,
+ * 24 ft); 164 ve altında taban ve artış ayrı ayrı yuvarlanırdı (slot başına 2 ft kayıp).
  */
-export function whirlpoolSize(spell: Pick<Spell, 'mechanics' | 'level'>, slotLevel: number, s: HexScaleSrc): { radius: number; dice: string } {
+export function whirlpoolSize(spell: Pick<Spell, 'mechanics' | 'level'>, slotLevel: number, s: HexScaleSrc & Mesafe165State): { radius: number; dice: string } {
   const b = whirlpoolBlock(spell);
   const up = Math.max(0, slotLevel - Math.max(spell.level, cfg.tabanSlot));
-  const perHex = hexesWithin(b?.upcast?.radiusFt ?? 0, s);
-  const radius = Math.min(hexesWithin(cfg.azamiYaricapFt, s), hexesWithin(cfg.tabanYaricapFt, s) + up * perHex);
+  const perFt = b?.upcast?.radiusFt ?? 0;
+  const grown = mesafe165On(s) ? hexesWithin(cfg.tabanYaricapFt + up * perFt, s) : hexesWithin(cfg.tabanYaricapFt, s) + up * hexesWithin(perFt, s);
+  const radius = Math.min(hexesWithin(cfg.azamiYaricapFt, s), grown);
   const base = parseDice(b?.damage ?? '2d8');
   const per = b?.upcast?.dice ? parseDice(b.upcast.dice).count : 0;
   return { radius, dice: formatDice(base.count + up * per, base.sides, base.bonus) };
