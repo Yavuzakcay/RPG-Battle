@@ -31,3 +31,16 @@
 .align-note { margin-left: 6px; font-size: 11px; opacity: .85; }
 .align-moral.bad { color: #d77; }
 .align-moral.good { color: #7c9; }
+.align-bar.axis { background: linear-gradient(90deg, #a66, #555 50%, #6a8); }
+.align-axis { display: flex; justify-content: space-between; gap: 8px; }
+.align-axis span { flex: 1; opacity: .8; }
+.align-axis span:last-child { text-align: right; }
+.align-axes { width: min(300px, 100%); font-size: 13px; }
+.align-axes > summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; }
+.align-axes > summary::before { content: '▸'; margin-right: 6px; }
+.align-axes[open] > summary::before { content: '▾'; }
+.align-axes > p { margin: 0 0 8px; }
+.align-axes .align-bars + .align-bars { margin-top: 12px; }
+.align-point { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 6px; width: 100%; }
+.align-point label { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; }
+.align-point input { width: 4.8em; min-height: 40px; }

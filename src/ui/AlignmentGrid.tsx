@@ -1,13 +1,13 @@
 /**
  * Kuyruk K51: hizalanma 3×3 ızgarası (sütunlar Düzenli · Tarafsız · Kaotik, satırlar İyi · Tarafsız · Kötü). İbre
- * değerin yeri (Düzen +50 solda, İyilik +50 üstte), isteğe bağlı başlangıç işareti; etkin kutu vurgulu. İki eksen
- * çubuğu ve etiket isteğe bağlı. Oluşturucu, Game Master paneli ve karakter kartı ortak kullanır.
+ * değerin yeri (Düzen +100 solda, İyilik +100 üstte), isteğe bağlı başlangıç işareti; etkin kutu vurgulu. İki eksen
+ * çubuğu, katlanır on iki eksen (`axes`; HIZALANMA-8EKSEN) ve etiket isteğe bağlı. Oluşturucu, Game Master paneli ve karakter kartı ortak kullanır.
  */
-import { bucketOf, labelOf, type Alignment, type Bucket } from '../rules/alignment';
+import { ALIGN, axesOf, bucketOf, DUZEN_EKSENLERI, eksenAdi, ERDEM_EKSENLERI, labelOf, type Alignment, type Axes, type Bucket, type Point } from '../rules/alignment';
 import { getLang, t } from '../i18n';
 import './alignment.css';
 
-const pct = (v: number) => `${((50 - v) / 100) * 100}%`;
+const pct = (v: number) => `${((ALIGN.eksen - v) / (2 * ALIGN.eksen)) * 100}%`;
 const idx: Record<Bucket, number> = { pos: 0, neu: 1, neg: 2 };
 
 /**
@@ -18,7 +18,28 @@ const idx: Record<Bucket, number> = { pos: 0, neu: 1, neg: 2 };
 export interface GridPick { rec: { d: Bucket; g: Bucket }; sel: { d: Bucket; g: Bucket }; locked: boolean; onPick: (d: Bucket, g: Bucket) => void }
 const ORDER: Bucket[] = ['pos', 'neu', 'neg'];
 
-export function AlignmentGrid(props: { value: { duzen: number; iyilik: number }; start?: { duzen: number; iyilik: number }; bars?: boolean; label?: Alignment; small?: boolean; pick?: GridPick; noNeedle?: boolean }) {
+/** HIZALANMA-8EKSEN: dört Düzen ve sekiz erdem ekseni çubukları, katlı (eksi uç solda; Düzen ve İyilik bunların ortalaması). */
+export function AxisBars(props: { value: Axes }) {
+  const H = t().view.hizalanma;
+  return (
+    <details className="align-axes">
+      <summary>{H.axes}</summary>
+      <p className="mute">{H.axesHelp}</p>
+      {([[H.law, DUZEN_EKSENLERI], [H.good, ERDEM_EKSENLERI]] as const).map(([title, list]) => <div key={title} className="align-bars">
+        <b>{title}</b>
+        {list.map((k) => {
+          const n = eksenAdi(k), v = props.value[k];
+          return (
+            <label key={k} data-eksen={k}><span className="align-axis"><span>{n.neg}</span><b>{v > 0 ? `+${v}` : v}</b><span>{n.pos}</span></span>
+              <span className="align-bar axis"><i style={{ left: pct(-v) }} /></span></label>
+          );
+        })}
+      </div>)}
+    </details>
+  );
+}
+
+export function AlignmentGrid(props: { value: Point; start?: { duzen: number; iyilik: number }; bars?: boolean; axes?: boolean; label?: Alignment; small?: boolean; pick?: GridPick; noNeedle?: boolean }) {
   const H = t().view.hizalanma;
   const d = bucketOf(props.value.duzen, props.label?.kova?.duzen), g = bucketOf(props.value.iyilik, props.label?.kova?.iyilik);
   const pick = props.pick;
@@ -57,6 +78,7 @@ export function AlignmentGrid(props: { value: { duzen: number; iyilik: number };
           ))}
         </div>
       )}
+      {(props.bars || props.axes) && <AxisBars value={axesOf(props.value)} />}
     </div>
   );
 }

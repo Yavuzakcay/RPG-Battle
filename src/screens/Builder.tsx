@@ -38,7 +38,7 @@ import { DiceStep } from '../ui/DiceStep';
 import { RecoBar, RecoProvider, RecoTag, useRecoSets } from './builder/Reco';
 import { applyReco, clearReco } from './builderDefaults';
 import '../app/alignDiceHook';
-import { KATKI_CARPANI, labelOf, newAlignment, newAlignmentAt, onSubclassChange, squareOf, startContributions, startValue, type Alignment, type Bucket } from '../rules/alignment';
+import { KATKI_CARPANI, labelOf, migrateAlignment, newAlignment, newAlignmentAt, onSubclassChange, samePoint, squareCenter, squareOf, startContributions, startValue, type Alignment, type Bucket } from '../rules/alignment';
 import { AWAKENING_OPTIONS, CELESTIAL, type AwakeningOption } from '../rules/celestialData';
 import { classKit, EXPERIMENTAL_FROM, experimentalFrom, gainedFeatures, subclassLevel, subclassesOf } from '../rules/classFeatures';
 import { findSubclass, genderVisible, isOtherClassSubclass, subclassForGender, subclassMissing, subclassPlainName } from '../rules/subclasses';
@@ -366,8 +366,9 @@ function withAlignment(ch: SavedCharacter, initial: SavedCharacter): SavedCharac
   if (!alignmentEnabled()) return ch;
   // SD12: eski karakter kendi çarpanıyla (yoksa 1) hesaplanır: değerlerine dokunulmaz; yeni karakter güncel çarpanla.
   if (initial.hizalanma) {
-    const computed = startValue(startContributions(ch.sheet, alignmentRace(), initial.hizalanma.katkiCarpani ?? 1));
-    return { ...ch, hizalanma: onSubclassChange(initial.hizalanma, computed, 'oluşturucu', new Date().toISOString()).alignment };
+    const old = migrateAlignment(initial.hizalanma);
+    const computed = startValue(startContributions(ch.sheet, alignmentRace(), old.katkiCarpani ?? 1, old.esitBaslangic));
+    return { ...ch, hizalanma: onSubclassChange(old, computed, 'oluşturucu', new Date().toISOString()).alignment };
   }
   // Yeni karakter: oyuncu kare seçtiyse o ('kare'), değilse güncel otomatik hesap.
   if (ch.hizalanma?.baslangicTuru === 'kare' && !alignmentAutoOnly()) return ch;
@@ -381,10 +382,9 @@ function withAlignment(ch: SavedCharacter, initial: SavedCharacter): SavedCharac
  */
 export function AlignmentPicker(props: { rec: { d: Bucket; g: Bucket }; sel: { d: Bucket; g: Bucket }; locked: boolean; onPick: (d: Bucket, g: Bucket) => void;
   value?: Alignment; start?: { duzen: number; iyilik: number } }) {
-  const mid: Record<Bucket, number> = { pos: 33, neu: 0, neg: -33 };
   return (
     <div className="align-picker">
-      <AlignmentGrid value={props.value ?? { duzen: mid[props.sel.d], iyilik: mid[props.sel.g] }} start={props.start} label={props.value} bars={!!props.value}
+      <AlignmentGrid value={props.value ?? squareCenter(props.sel.d, props.sel.g)} start={props.start} label={props.value} bars={!!props.value}
         noNeedle={!props.value} pick={{ rec: props.rec, sel: props.sel, locked: props.locked, onPick: props.onPick }} />
     </div>
   );
@@ -392,9 +392,9 @@ export function AlignmentPicker(props: { rec: { d: Bucket; g: Bucket }; sel: { d
 
 /** Oluşturucuda önizlenen Alignment (kayıtlı karakterde güncellenmiş hâli, yeni karakterde seçilen kare ya da otomatik). */
 function alignmentShown(c: SavedCharacter, initial: SavedCharacter): Alignment {
-  const old = initial.hizalanma;
-  const carpan = old?.katkiCarpani ?? KATKI_CARPANI;
-  const computed = startValue(startContributions(c.sheet, alignmentRace(), carpan));
+  const old = initial.hizalanma && migrateAlignment(initial.hizalanma);
+  const carpan = old ? old.katkiCarpani ?? 1 : KATKI_CARPANI; // eski karakter kendi çarpanıyla (kayıttakiyle aynı hesap)
+  const computed = startValue(startContributions(c.sheet, alignmentRace(), carpan, old?.esitBaslangic));
   const picked = c.hizalanma?.baslangicTuru === 'kare' && !alignmentAutoOnly() ? c.hizalanma : undefined;
   return old ? onSubclassChange(old, computed, '', '').alignment : picked ?? newAlignment(computed, 'otomatik', carpan);
 }
@@ -418,9 +418,9 @@ function AlignmentFold(props: { c: SavedCharacter; setC: (f: (x: SavedCharacter)
 function AlignmentStep(props: { c: SavedCharacter; setC: (f: (x: SavedCharacter) => SavedCharacter) => void; initial: SavedCharacter }) {
   const H = t().view.hizalanma;
   const lang = getLang();
-  const old = props.initial.hizalanma;
-  const carpan = old?.katkiCarpani ?? KATKI_CARPANI; // eski karakter kendi çarpanıyla
-  const list = startContributions(props.c.sheet, alignmentRace(), carpan);
+  const old = props.initial.hizalanma && migrateAlignment(props.initial.hizalanma);
+  const carpan = old ? old.katkiCarpani ?? 1 : KATKI_CARPANI; // eski karakter kendi çarpanıyla (kayıttakiyle aynı hesap)
+  const list = startContributions(props.c.sheet, alignmentRace(), carpan, old?.esitBaslangic);
   const computed = startValue(list);
   const autoOnly = alignmentAutoOnly();
   const picked = props.c.hizalanma?.baslangicTuru === 'kare' && !autoOnly ? props.c.hizalanma : undefined;
@@ -444,7 +444,7 @@ function AlignmentStep(props: { c: SavedCharacter; setC: (f: (x: SavedCharacter)
       </tbody></table>
       {old ? (
         <p className="mute">{H.locked} {old.baslangicTuru === 'otomatik'
-          ? (old.baslangic.duzen !== computed.duzen || old.baslangic.iyilik !== computed.iyilik ? H.updated(computed.duzen, computed.iyilik) : '')
+          ? (!samePoint(old.baslangic, computed) ? H.updated(computed.duzen, computed.iyilik) : '')
           : H.suggested(computed.duzen, computed.iyilik)}</p>
       ) : (
         <>

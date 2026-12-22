@@ -1,6 +1,6 @@
 # Alt soy tablosu (Kuyruk AS1a, AS1a-2, AS1b)
 
-41 alt soy = 38 ırk soyu + 3 Celestial Göksel Uyanış. **AS1a toplu (kural sürümü 77)**: kurtarma dezavantajı bütün kurtarma yollarında, 13 kısmi → çalışır. **AS1b (kural sürümü 71)**: buff/debuff mekaniği çalışır (`data/races.json` `lineages[].etki`; kodda alt soy adıyla koşul yok; savaş sürümü ≥ 71, 70 ve altı aynen). Alt soy metni yalnız taban türe göre FARKI yazar (taban türün özellikleri tür seçiminde görünür; taban özellikle aynı etki tekrar edilmez). "Düzen / İyilik" hizalanma başlangıç değeridir (`data/hizalanma-baslangic.json` `altSoy`, mutlak değer; ırk satırının yerine geçer). Bu dosya veriden türetilmiştir; doğru kaynak `data/races.json`, `data/celestial.json` ve `data/hizalanma-baslangic.json`.
+41 alt soy = 38 ırk soyu + 3 Celestial Göksel Uyanış. **AS1a toplu (kural sürümü 77)**: kurtarma dezavantajı bütün kurtarma yollarında, 13 kısmi → çalışır. **AS1b (kural sürümü 71)**: buff/debuff mekaniği çalışır (`data/races.json` `lineages[].etki`; kodda alt soy adıyla koşul yok; savaş sürümü ≥ 71, 70 ve altı aynen). Alt soy metni yalnız taban türe göre FARKI yazar (taban türün özellikleri tür seçiminde görünür; taban özellikle aynı etki tekrar edilmez). "Düzen / İyilik" hizalanma başlangıç değeridir (`data/hizalanma-8eksen.json` `altSoy`, mutlak değer; ırk satırının yerine geçer). Bu dosya veriden türetilmiştir; doğru kaynak `data/races.json`, `data/celestial.json` ve `data/hizalanma-8eksen.json`.
 
 | Irk | Alt soy (TR / EN) | Buff | Debuff | Düzen / İyilik | Durum |
 |---|---|---|---|---|---|

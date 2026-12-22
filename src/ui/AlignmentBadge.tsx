@@ -13,7 +13,7 @@ export default function AlignmentBadge(props: { value: Alignment | undefined }) 
   if (a.gizli) return null;
   const H = t().view.hizalanma;
   const last = [...a.gunluk].reverse().find((e) => !e.geriAlindi);
-  const note = last?.moral ? H.cardNote(H.cardTag[last.moral.nedenler[0] ?? 'vicdan'] ?? '', last.moral.delta) : null;
+  const note = last?.moral ? H.cardNote(H.cardTag[last.moral.nedenler[0] ?? 'vicdan'] ?? '', last.moral.delta) : last?.yeniYolTavan ? H.pathCap : null;
   return (
     <span className="align-badge">
       <button type="button" className="align-chip" aria-expanded={open} title={t().view.hizalanma.title} onClick={() => setOpen((o) => !o)}>
@@ -21,7 +21,7 @@ export default function AlignmentBadge(props: { value: Alignment | undefined }) 
       </button>
       {note && <small className="align-note">{note}</small>}
       {open && labelPath(a, getLang()).length > 0 && <small className="align-path">{H.path}: {labelPath(a, getLang()).join(' → ')}</small>}
-      {open && <span className="align-pop"><AlignmentGrid value={a} start={a.baslangic} small /></span>}
+      {open && <span className="align-pop"><AlignmentGrid value={a} start={a.baslangic} small axes /></span>}
     </span>
   );
 }

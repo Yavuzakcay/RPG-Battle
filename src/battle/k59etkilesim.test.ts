@@ -228,12 +228,11 @@ describe('K59 G2.3: ışınlanma × geçici engel × yüzey', () => {
 describe('K59 G2.4: hizalanma × Moral vicdanı × Motivasyon günlüğü', () => {
   const day = '2026-11-06';
   it('ardışık çatışan olaylar: olay başına en çok −2, günde en çok −3, taban 1; günlük farkları toplamı = değişim', () => {
-    let a = newAlignment({ duzen: 40, iyilik: 0 }, 'orta');
-    a = { ...a, duzen: 40, baslangic: { duzen: 40, iyilik: 0 }, kova: { duzen: 'pos', iyilik: 'neu' } };
+    let a = newAlignment({ duzen: 80, iyilik: 0 }, 'gm');
     let moral = 6;
     const start = moral;
     for (let i = 0; i < 4; i++) {
-      const res = applyAlignAct(a, { kind: 'serbest', eksen: 'duzen', miktar: -6, gerekce: 'kaos' }, 'gm', `t${i}`, { moral, max: 6, day });
+      const res = applyAlignAct(a, { kind: 'serbest', eksen: 'duzen', miktar: -12, gerekce: 'kaos' }, 'gm', `t${i}`, { moral, max: 6, day });
       expect(res.delta).toBeGreaterThanOrEqual(-2);
       a = res.alignment; moral = res.moral;
       expect(moral).toBeGreaterThanOrEqual(1);
@@ -247,13 +246,12 @@ describe('K59 G2.4: hizalanma × Moral vicdanı × Motivasyon günlüğü', () =
     expect(undone.gunluk.find((e) => e.id === last.id)?.moral).toEqual(last.moral);
   });
   it('düşük Moral (≤ 1/3): savrulma ×1.5 olay puanına (günlükte çarpan) ve yeni gün sınırı sıfırlanır', () => {
-    let a = newAlignment({ duzen: 40, iyilik: 0 }, 'orta');
-    a = { ...a, duzen: 40, baslangic: { duzen: 40, iyilik: 0 }, kova: { duzen: 'pos', iyilik: 'neu' } };
-    const res = applyAlignAct(a, { kind: 'serbest', eksen: 'duzen', miktar: -4, gerekce: 'kaos' }, 'gm', 't', { moral: 2, max: 6, day });
+    let a = newAlignment({ duzen: 80, iyilik: 0 }, 'gm');
+    const res = applyAlignAct(a, { kind: 'serbest', eksen: 'duzen', miktar: -8, gerekce: 'kaos' }, 'gm', 't', { moral: 2, max: 6, day });
     const e = res.alignment.gunluk[res.alignment.gunluk.length - 1]!;
     expect(e.carpan).toBe(1.5);
-    expect(e.duzen).toBe(-6);
-    const next = applyAlignAct(res.alignment, { kind: 'serbest', eksen: 'duzen', miktar: -6, gerekce: 'kaos' }, 'gm', 't2', { moral: 6, max: 6, day: '2026-11-07' });
+    expect(e.duzen).toBe(-12);
+    const next = applyAlignAct(res.alignment, { kind: 'serbest', eksen: 'duzen', miktar: -12, gerekce: 'kaos' }, 'gm', 't2', { moral: 6, max: 6, day: '2026-11-07' });
     expect(next.alignment.vicdan?.gun).toBe('2026-11-07');
     expect(next.delta).toBeLessThan(0);
   });

@@ -7,15 +7,15 @@ import type { SavedCharacter } from './builder';
 
 type B = 'pos' | 'neu' | 'neg';
 /** Eşik (`data/hizalanma.json` `esik`; JSON ana parçaya girmesin diye sabit, test eşitliği denetler). */
-export const ALIGN_ESIK = 17;
-const esik = ALIGN_ESIK;
+export const ALIGN_ESIK = 34;
 const LAW = ['lawful', 'neutral', 'chaotic'], GOOD = ['good', 'neutral', 'evil'];
-const ix = (b: B | undefined, v: number): number => (b ? (b === 'pos' ? 0 : b === 'neu' ? 1 : 2) : v >= esik ? 0 : v <= -esik ? 2 : 1);
+const ix = (b: B | undefined, v: number, esik: number): number => (b ? (b === 'pos' ? 0 : b === 'neu' ? 1 : 2) : v >= esik ? 0 : v <= -esik ? 2 : 1);
 const idAt = (d: number, g: number): string => (d === 1 && g === 1 ? 'hizalanma-true-neutral' : `hizalanma-${LAW[d]}-${GOOD[g]}`);
 
 /** Alignment kaydının (kayıtlı kova, yoksa değerden) bulunduğu karenin zar kimliği. */
-export function alignDiceOf(a: { duzen: number; iyilik: number; kova?: { duzen: B; iyilik: B } } | undefined): string | null {
-  return a ? idAt(ix(a.kova?.duzen, a.duzen), ix(a.kova?.iyilik, a.iyilik)) : null;
+export function alignDiceOf(a: { duzen: number; iyilik: number; eksenler?: unknown; kova?: { duzen: B; iyilik: B } } | undefined): string | null {
+  const e = a?.eksenler ? ALIGN_ESIK : ALIGN_ESIK / 2; // taşınmamış eski kayıt ±50 ölçeğinde
+  return a ? idAt(ix(a.kova?.duzen, a.duzen, e), ix(a.kova?.iyilik, a.iyilik, e)) : null;
 }
 
 /** Kayda yazılacak hâli: bulunduğu karenin zarı listeye eklenir (kare değişince yenisi eklenir, eskisi kalır). Değişmediyse aynı nesne. Ana parçada: küçük tutuldu. */

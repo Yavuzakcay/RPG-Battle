@@ -1,0 +1,21 @@
+{
+ "not": "HIZALANMA-8EKSEN: hazır olayın Düzen etkisinin dört Düzen eksenine, İyilik etkisinin sekiz erdem eksenine dağılımı (eksen → ağırlık). Yazılmayan eksenin ağırlığı `dolgu`; olayın o grupta satırı yoksa eşit dağılım. Payların ortalaması her zaman olayın etkisine eşittir (kırpmadan önce).",
+ "dolgu": 1,
+ "olaylar": {
+  "merhamet": {"merhamet": 5, "sevgi": 2},
+  "teslim-oldurdu": {"hukuk": 5, "merhamet": 5},
+  "yardim": {"cesaret": 3, "merhamet": 3, "sevgi": 2},
+  "zulum": {"merhamet": 5, "tevazu": 3},
+  "hirsizlik": {"hukuk": 3, "aidiyet": 2, "comertlik": 6},
+  "fedakarlik": {"cesaret": 4, "comertlik": 4},
+  "bencillik": {"comertlik": 4, "sevgi": 3},
+  "masum-oldurdu": {"hukuk": 3, "aidiyet": 3, "merhamet": 5},
+  "ihanet": {"aidiyet": 5, "sevgi": 5, "cesaret": 2},
+  "adalet": {"hukuk": 5, "tevazu": 2, "merhamet": 2, "itidal": 2},
+  "soz-tuttu": {"hukuk": 4},
+  "soz-bozdu": {"hukuk": 4, "aidiyet": 2},
+  "yasa-cigner": {"hukuk": 3, "yonetim": 3},
+  "yasaya-uydu": {"hukuk": 3, "yonetim": 3},
+  "isyan": {"yonetim": 5}
+ }
+}
