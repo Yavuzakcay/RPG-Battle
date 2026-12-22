@@ -2,6 +2,22 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## HIZALANMA-MORAL-12: vicdan ve iç huzur on iki eksende ayrı (2026-12-22; ev kuralı, savaşa ve kural sürümüne girmez)
+
+- **Karar (kullanıcı):** vicdan çatışması ve iç huzur dört Düzen ve sekiz erdem ekseninin her birinde ayrı: eksen değeri |≥ 34| iken
+  günlük kaydının o eksene düşen payı (hazır olayda `data/hizalanma-eylem-eksen.json` ağırlıklarıyla) ters yönde ≥ 6 ise −1, ≥ 10 ise −2;
+  aynı yönde ≥ 6 ise iç huzur. Olay başına −2, günde −3, uzun dinlenme başına bir huzur sınırları aynı. Eskiden yalnız Düzen/İyilik
+  ortalamasına bakılıyordu (Mercy +90, İyilik ortalaması < 34 olan karakterin zulmü vicdana takılmıyordu).
+- **Grup girişi:** "dört eksene birden" ya da "sekiz eksene birden" yazılan serbest giriş **tek çatışma**: grubun eksenlerinden en ağır
+  sonuç bir kez sayılır (`alignmentMoral.ts` `conscienceGroups`). Tek eksene serbest giriş yalnız o eksene bakar (değişmedi).
+- **Değişmeyenler:** Hex arınması Düzen eksenlerine uzanmaz (HIZALANMA-8EKSEN kararı kalır). Serbest giriş sınırı ±20 (eski ±10 ×2).
+- **Korkaklık 8. günah (kullanıcı notu, HIZALANMA-8EKSEN'deki "Cowardice↔Courage yalnız hizalanmayı etkiler" cümlesinin yerine):**
+  Korkaklık sekizinci günahtır; Cebin'in kendi sunağı olacak ve ileride sunak/iblis seçimi Korkaklık eksenini de öbür yedi günah gibi
+  okuyacak. Bugün sunak/iblis seçimi kodda yok; kod değişmedi.
+- **Test beklentisi:** hırsızlık İyilik +60 karakterde 0 → −2 (Generosity payı −15).
+- **Doğrulama:** typecheck, ilgili 15 test dosyası (221 test) ve build geçti (ana parça 461,96 kB). Tam `npm test` çalıştırılmadı;
+  `check:harita`, `check:ses`: dokunulmadı.
+
 ## HIZALANMA-CARPAN-3: katkı çarpanı ×1,8 → ×3 (2026-12-22; yalnız veri, kural ve kayıt sürümü değişmedi)
 
 - **Karar (kullanıcı):** `data/hizalanma.json` `katkiCarpani` 3. Yalnız yeni karakterleri etkiler; eski karakter kayıttaki kendi çarpanıyla kalır.
