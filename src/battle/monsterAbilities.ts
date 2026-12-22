@@ -41,6 +41,7 @@ import { combatantFromMonster } from './create';
 import type { ActiveEffect, BattleEvent, BattleState, Combatant, SpellZone } from './types';
 import { formMonsterId } from './shapeMonsterCore';
 import { swarm95On } from './swarm95Surum';
+import { s161On } from './s161Surum';
 import { ws92On } from './ws92Surum';
 import ws92Data from '../../data/ws92.json';
 import { insideEffect } from './swallow92';
@@ -84,7 +85,9 @@ export interface MonsterPassive {
   auras?: Aura[]; ownerTurn?: OwnerTurn[];
   deathBurst?: { radiusFt: number; save: 'dex' | 'con'; dc: number; dice?: string; type?: string; dice2?: string; type2?: string; half?: boolean; conditions?: string[] };
   blurred?: boolean; lightSensitivity?: boolean; sunlightWeak?: boolean; sunlight?: { dice: string; type: string }; runningWater?: { dice: string; type: string };
-  bloodied?: { attack?: boolean; save?: boolean }; bloodFrenzy?: boolean; authority?: { radiusFt: number };
+  bloodied?: { attack?: boolean; save?: boolean }; bloodFrenzy?: boolean;
+  /** Kural sürümü 161: "with Advantage if the target doesn't have all its Hit Points" (true: bütün saldırılar; dizi: yalnız bu adlılar). */
+  yarali?: true | string[]; authority?: { radiusFt: number };
   heads?: number; berserk?: boolean; mistyEscape?: boolean; transparent?: number; siegeMonster?: boolean; greaterMagicResistance?: boolean;
   reflectiveCarapace?: boolean; corrosive?: boolean; swarm?: boolean; passCreatures?: boolean; fireForm?: { dice: string; type: string };
   waterSusceptible?: { dice: string; type: string }; earthGlide?: boolean; tunneler?: boolean; abduct?: boolean; jump?: { long: number }; roarSequence?: string[];
@@ -175,6 +178,7 @@ export function monsterAbilitySetup(state: BattleState, c0: Combatant, m0?: Mons
   else if (p.jump) fx.jumpFt = p.jump.long;
   if (p.bloodied) fx.bloodiedAdv = p.bloodied;
   if (p.bloodFrenzy) fx.bloodFrenzy = true;
+  else if (p.yarali && s161On(state)) fx.bloodFrenzy = p.yarali;
   if (p.authority) fx.authority = p.authority.radiusFt;
   if (p.passCreatures || p.swarm) fx.passCreatures = true;
   // Burrow: yer altında ilerler (yaratıkların altından geçer, zorlu arazi yok); Earth Glide / Tunneler: taş ve kayanın içinden.

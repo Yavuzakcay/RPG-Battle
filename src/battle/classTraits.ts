@@ -34,7 +34,7 @@ export const usedThisTurn = (state: BattleState, c: Combatant, trait: string): b
  * Saldırana ve hedefe bağlı kaynaklar: Steady Aim (bu turki sonraki saldırı avantajlı), Precise Hunter (kendi Hunter's
  * Mark'ının hedefine avantaj), Escape the Horde (hedefe fırsat saldırısı dezavantajlı).
  */
-export function traitSources(state: BattleState, actor: Combatant, target: Combatant, opts: { opportunity?: boolean } = {}): ModeSource[] {
+export function traitSources(state: BattleState, actor: Combatant, target: Combatant, opts: { opportunity?: boolean; attack?: string } = {}): ModeSource[] {
   const out: ModeSource[] = [];
   if (actor.steadyAim && actor.steadyAim === turnKey(state)) out.push({ effect: 'advantage', reason: 'Steady Aim' });
   const c = actor.concentration;
@@ -45,7 +45,7 @@ export function traitSources(state: BattleState, actor: Combatant, target: Comba
   // Kuyruk 19 (srdK19 canavar yetenekleri): Bloodied Fury/Frenzy, Blood Frenzy, War Cry, Aura of Authority.
   const fx = actor.effects ?? [];
   if (fx.some((e) => e.bloodiedAdv?.attack) && actor.hp <= actor.maxHp / 2) out.push({ effect: 'advantage', reason: 'Bloodied Fury' });
-  else if (fx.some((e) => e.bloodFrenzy) && target.hp < target.maxHp) out.push({ effect: 'advantage', reason: 'Blood Frenzy' });
+  else if (fx.some((e) => (Array.isArray(e.bloodFrenzy) ? e.bloodFrenzy.some((a) => opts.attack?.startsWith(a)) : e.bloodFrenzy)) && target.hp < target.maxHp) out.push({ effect: 'advantage', reason: 'Blood Frenzy' });
   else if (fx.some((e) => e.attackAdv)) out.push({ effect: 'advantage', reason: 'War Cry' });
   else if (actor.authorityAdv) out.push({ effect: 'advantage', reason: 'Aura of Authority' });
   return out;

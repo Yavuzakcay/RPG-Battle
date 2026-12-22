@@ -3,6 +3,8 @@
  * her cihazda ve sunucuda tamamen aynı durum çıkar.
  */
 import { omegaYzOn } from './omegaYzSurum';
+import { s161On } from './s161Surum';
+import { submerged } from './underwaterCore';
 import { dalisSpec } from './dalisCore';
 import { b94On, weaponBase } from './b94Surum';
 import { sourceDown } from './sourceDown';
@@ -722,6 +724,14 @@ function applyRaw(state: BattleState, event: BattleEvent): BattleState {
       if (ender && omegaYzOn(next) && (ender.burrowed || ender.yerAltiTur !== undefined)) {
         const { yerAltiTur: _y, ...rest } = ender;
         next = { ...next, combatants: { ...next.combatants, [ender.id]: ender.burrowed ? { ...rest, yerAltiTur: (ender.yerAltiTur ?? 0) + 1 } : rest } };
+      }
+      // BATIK-KILIT-161 (161+): aynı sayaç batık yüzücüde: turunu batık bitiren +1, yüzeyde bitiren sıfırlanır (alan kalkar).
+      if (ender && s161On(next)) {
+        const batik = submerged(next, ender);
+        if (batik || ender.batikTur !== undefined) {
+          const { batikTur: _b, ...rest } = next.combatants[ender.id] as Combatant;
+          next = { ...next, combatants: { ...next.combatants, [ender.id]: batik ? { ...rest, batikTur: (ender.batikTur ?? 0) + 1 } : rest } };
+        }
       }
       if (ender?.rage?.refreshed) next = withCombatant(next, ender.id, { rage: { ...ender.rage, refreshed: false } });
       // Kuyruk 19 (11–20): "geçerli turun sonuna dek" süren etkiler (Superior Hunter's Defense) biten turla biter.

@@ -283,7 +283,7 @@ export function weaponAttackEvents(
   // Kuyruk 19 (SRD Heavy): STR (yakın) ya da DEX (menzilli) 13'ten azsa Heavy silahla dezavantaj.
   if (option.heavyDis && globalRule(state, 'srdK19')) sources.push({ effect: 'disadvantage', reason: 'Heavy' });
   // Görev F: Steady Aim, Precise Hunter, Escape the Horde; Elusive avantajı düşürür.
-  const traitSrc = traitSources(state, actor, target, { opportunity });
+  const traitSrc = traitSources(state, actor, target, { opportunity, attack: option.label });
   // KANCA-122 D (122+): silaha bağlı eşyanın pasif avantajı yalnız o silahla (`attackAdvWeapon`; Bükrek Dişi Kurtuluş Dişi).
   const boundAdv = option.weaponId ? actor.effects?.find((e) => !!e.attackAdvWeapon && e.attackAdvWeapon === option.weaponId) : undefined;
   if (boundAdv) traitSrc.push({ effect: 'advantage', reason: boundAdv.name });

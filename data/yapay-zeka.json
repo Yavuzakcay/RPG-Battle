@@ -81,5 +81,9 @@
     "_aciklama": "Görev OMEGA-YZ-150 (kural sürümü 150; yalnız yapay zekâ): kazan yaratık kendi turunu art arda yerAltiTur kez yer altında bitirdiyse o tur yüzeye çıkar ve yeniden kazmaz; yüzeye çıkış engelliyse yer altında en yakın çıkılabilir yere yürür (en çok adayEnCok yer denenir, en ucuzdan).",
     "yerAltiTur": 2,
     "adayEnCok": 80
+  },
+  "k161": {
+    "_aciklama": "Görev BATIK-KILIT-161 (kural sürümü 161; yalnız yapay zekâ): menzilli tehditten kaçan yaralı yüzücü turunu art arda batikTur kez batık bitirdiyse o tur yüzeye çıkar, dövüşür ve yeniden dalmaz (batık düşman varken ve Dalgıç'ta sınır yok). k150.yerAltiTur'un su altı karşılığı.",
+    "batikTur": 2
   }
 }
