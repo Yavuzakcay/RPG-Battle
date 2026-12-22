@@ -57,10 +57,40 @@ bosslar da ucuzlar. İlk PR ölçümde takılırsa B'ye dönülür. Güç, aşa�
 
 - **Araç:** `npm run sim:boss -- 100`, satırlar `data/sim-boss.json` (`kagit:<kimlik>`), partiler `k18-fighter` ve `k18-wizard`, harita `k29-buzul-acik`.
 - **Parti seviyesi:** 20 (CR buradan), 17 (kontrol). **Tohum:** 100; son ayar 101–200 ile doğrulanır.
-- **Hedef parti kazanması:** melek %30–50, iblis %5–15.
+- **Hedef parti kazanması (kadro):** melek %30–50, iblis %5–15.
 - **CR'nin türetilmesi:** CR'si bilinen SRD bossları (Pit Fiend 20, Solar 21, Kadim ejderhalar 20–24) aynı koşulda ölçülür, kazanma oranı → CR eğrisi çıkarılır. Varlığın oranı bu
   eğride hangi CR'ye düşüyorsa o yazılır; hata payı da not edilir. En güçlü referansın altına inen oran "30 üstü" sayılır, kesin sayı kullanıcıya sorulur.
 - **Ayar kolları (turda bir, en çok 4 tur):** seviye dağılımı, profildeki HP eki, efsanevi eylem ve Legendary Resistance, eşlikçi. `data/monsters.json` değişmez.
+
+## 6. Savaş kadrosu, imza silahı, zırh (onaylandı, 2026-12-22)
+
+Kararlar (kullanıcı, 2026-12-22): iblis kadrosu boss + 3 Fiend + hayvan yoldaş (5 birim), melek kadrosu boss + 3 Celestial (4 birim; melek hayvanı yalnız kafa şekli). Refakatçi ve
+hayvan yalnız SRD'den, yeni stat bloğu yok. Hayvan kendi turu olan ayrı birimdir. Her kayıt kendi imza silahını taşır; Duru'nun Kutsal Silah'ı kendi silahında çalışır, toplam isabet en çok +17.
+Hedefler kadronundur, boss tek başına ayrıca raporlanır. Pilot: Hodbin ve Yavuz. Değerler ve gerekçeler xlsx "İmza silahları", "Refakatçiler", "Zırh" sayfalarında.
+
+| Kayıt | İmza silahı | AC | Refakatçiler (CR) | Hayvan yoldaş |
+|---|---|---|---|---|
+| Hodbin | Taç Kıran | 21 | Bearded Devil (3), Lamia (4), Erinyes (12) | Saber-Toothed Tiger (2) |
+| Haris | Kesesiz | 21 | Quasit (1), Night Hag (5), Glabrezu (9) | Griffon (2), kuzgun görünümüyle |
+| Hasid | Yeşil Göz | 21 | Incubus (4), Spirit Naga (8), Rakshasa (13) | Swarm of Venomous Snakes (2) |
+| Gazab | Kızıl Boynuz | 21 | Hell Hound (3), Vrock (6), Horned Devil (11) | Minotaur of Baphomet (3) |
+| Atalet | Ninni Çanı | 21 | Nightmare (3), Oni (7), Ice Devil (14) | Werebear (5) |
+| Semiz | Kasap Çengeli | 21 | Dretch (1/4), Hezrou (8), Nalfeshnee (13) | Wereboar (4) |
+| Fettan | Kızıl Tüy | 21 | Succubus (4), Chain Devil (8), Erinyes (12) | Harpy (1) |
+| Cebin | Kaçak Zıpkın | 14 | Imp (1), Barbed Devil (5), Bone Devil (9) | Bulette (5) |
+| Yalın | Toprak Asası | 21 | Giant Owl (1/4), Unicorn (5), Deva (10) | yok |
+| Armağan | Pınar Yayı | 21 | Sphinx of Wonder (1), Unicorn (5), Planetar (16) | yok |
+| Candan | Yakamoz Orağı | 21 | Pegasus (2), Couatl (4), Deva (10) | yok |
+| Rafet | Şefkat Eli | 21 | Giant Elk (2), Unicorn (5), Deva (10) | yok |
+| Mahir | Şafak Çekici | 24 | Giant Eagle (1), Couatl (4), Planetar (16) | yok |
+| Mutedil | Medcezir Mızrağı | 21 | Giant Owl (1/4), Couatl (4), Sphinx of Lore (11) | yok |
+| Duru | Kar Yemini | 21 | Pegasus (2), Unicorn (5), Guardian Naga (10) | yok |
+| Yavuz | Serdengeçti Yatağanı | 21 | Sphinx of Wonder (1), Couatl (4), Sphinx of Valor (17) | yok |
+
+**Tür doğrulaması:** 24 iblis refakatçisi Fiend, 24 melek refakatçisi Celestial (`data/srd/monsters.json`); değişiklik gerekmedi.
+
+**Elmas Kabuk (Cebin, onaylandı; PR2'de):** AC 14; tek vuruşun ham toplamı 10'un altındaysa hasar yok; B/P/S (büyülü dahil) yarıya iner; force ve psychic geçer. Alan büyüsünde
+hedefe gelen hasar, çok ışınlı büyüde her ışın ayrı örnektir. Süregelen hasar, aura ve zemin eşiğe takılmaz, yalnız direnç uygulanır. Yapay zekâ beklenen hasarı kabuktan geçirir. Ayrıntı xlsx "Zırh" sayfasının altında.
 
 ## Yolda bulunan hata (ayrı görev)
 
