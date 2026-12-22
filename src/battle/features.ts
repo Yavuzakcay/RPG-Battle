@@ -9,6 +9,8 @@
  * Haritasız savaşta konum yok: "yanında" ve "yayılımın içinde" aynı yükseklik bandı sayılır
  * (bkz. DECISIONS.md).
  */
+import { imzaSilahOfKey } from './imzaSilah';
+import { vurusParcalari } from './elmasKabuk';
 import { dominantType } from './sakatlik';
 import { adjacentFt, ftToHex, hexToFt, type HexScaleSrc } from '../rules/hexScale';
 import { resourceLevel } from './classLevel';
@@ -317,7 +319,7 @@ export function weaponAttackEvents(
   const sealed = sealAutoHit(state, actor, target, turnKey(state));
   const rolled = resolveAttack(
     {
-      attackBonus: option.attackBonus + itemAttackPlus(actor, option, k19i) - corrodedOf(actor, option) + m136.bonus, targetAc, mode, ...(k19i && target.effects?.some((e) => e.noCrit) ? { noCrit: true } : {}), damage: swap?.dice ?? option.damage, autoCritical: isAutoCritical(target.conditions, withinFiveFt(state, actor, target, !option.ranged)) || kissReady(state, actor, target, option),
+      attackBonus: Math.min(option.isabetTavan ?? Infinity, option.attackBonus + itemAttackPlus(actor, option, k19i) - corrodedOf(actor, option) + m136.bonus), targetAc, mode, ...(k19i && target.effects?.some((e) => e.noCrit) ? { noCrit: true } : {}), damage: swap?.dice ?? option.damage, autoCritical: isAutoCritical(target.conditions, withinFiveFt(state, actor, target, !option.ranged)) || kissReady(state, actor, target, option),
       // Kuyruk K54c: Yazgı Mührü: mühürlüye turun ilk saldırısı kendiliğinden isabet (kritik değil).
       extra: sealed ? [{ label: 'Yazgı Mührü', die: 'hit', sign: 1, reroll: 'success' }, ...attackDice(actor)] : attackDice(actor),
       // Kuyruk MB1 (68+, B23): binekte tek elle tutulan Lance (diğer el dolu) iki elli sayılmaz: Great Weapon Fighting yok.
@@ -416,7 +418,7 @@ export function weaponAttackEvents(
   // KARAR101 (101+, SRD 5.2.1 s. 17 Knocking Out): yakın dövüşle 0 HP'ye düşüren saldıran bayıltmayı seçebilir.
   // Görev BOSS-ESYA-KANCA (113+): isabet tepkisi harcandıysa hasar tepkisi onu görür (aynı saldırıda iki tepki yok).
   const hurtT = reactedTarget(state, target, hr?.events);
-  const fx = knockOutFx(state, actor, target, !option.ranged, damageEffects(hurtT, total, dmgType ?? '', result.critical, rng, target.sakatlikOn ? dominantType([{ amount: adjusted.amount, type: dmgType }, ...bonus.extras.map((x) => ({ amount: x.applied, type: x.type }))]) : undefined), rng);
+  const fx = knockOutFx(state, actor, target, !option.ranged, damageEffects(hurtT, total, dmgType ?? '', result.critical, rng, target.sakatlikOn ? dominantType([{ amount: adjusted.amount, type: dmgType }, ...bonus.extras.map((x) => ({ amount: x.applied, type: x.type }))]) : undefined, vurusParcalari(rawDamage, adjusted.amount, dmgType, bonus.extras)), rng, !!option.weaponId && !!imzaSilahOfKey(option.weaponId)?.bayiltir);
   const attackEvent: BattleEvent = {
     type: 'attack_resolved', actorId: actor.id, targetId: target.id, label: option.label, mode,
     reasons: sources.map((s) => s.reason), d20: result.d20.rolls, natural: result.d20.kept, total: result.total,
@@ -820,7 +822,7 @@ export function executeFollowup(state: BattleState, actor: Combatant, targetId: 
   const hit = hr ? hr.hit : res.hit;
   if (!hit) bonus = { extras: [] };
   const total = hit ? hr?.damage ?? 0 : 0;
-  const fx = damageEffects(reactedTarget(state, target, hr?.events), total, m.damageType ?? '', res.critical, rng);
+  const fx = damageEffects(reactedTarget(state, target, hr?.events), total, m.damageType ?? '', res.critical, rng, undefined, vurusParcalari(raw, adj.amount, m.damageType, bonus.extras));
   const pos = weaponHexNear(state, target, conc.pos);
   const events: BattleEvent[] = [
     ...(pos ? [{ type: 'concentration_moved', actorId: actor.id, pos } as BattleEvent] : []),

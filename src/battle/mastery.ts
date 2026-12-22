@@ -9,6 +9,7 @@
  * Nick saldırıya değil yan el ek saldırısının ekonomisine etki eder (`economy.ts` `offhand_attack`, Görev P1).
  * Parametreler `data/class-features.json` "masteries"ten.
  */
+import { tekParca } from './elmasKabuk';
 import { adjacent3D, k73bOn } from './adjacency';
 import { saveDice } from './effectDice';
 import { resolveSave } from '../rules/attack';
@@ -121,7 +122,7 @@ export function masteryEvents(
       if (amount === 0) return [];
       const type = option.damageType ?? '';
       const adj = adjustDamage(amount, type, profileOf(target));
-      const fx = damageEffects(target, adj.amount, type, false, rng);
+      const fx = damageEffects(target, adj.amount, type, false, rng, undefined, tekParca(amount, adj.amount, type));
       return [{ ...base, damage: { raw: amount, applied: adj.amount, type, note: adj.note }, hpAfter: fx.hpAfter, effects: fx.effects }];
     }
     case 'cleave': {

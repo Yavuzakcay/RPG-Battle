@@ -9,6 +9,7 @@
  * - Land's Aid (`landsAid` etkisi): 60 ft içinde 10 ft küre, seçilen yaratıklar CON save, Necrotic; bir dost iyileşir.
  * Saf.
  */
+import { tekParca } from './elmasKabuk';
 import { featureLevel } from './classLevel';
 import { karar104On } from './karar104Surum';
 import { srd106On } from './srd106Surum';
@@ -272,7 +273,7 @@ export function executeLandsAid(state: BattleState, actor: Combatant, f: UsableF
     const save = resolveSave({ extra: saveDice(t, 'con'), modifier: t.saves.con, dc: actor.spellSaveDc ?? 0, mode: saveMode('normal', t, 'con') }, rollTag(rng, { by: t.id }));
     const raw = save.success ? halfDamage(dmg.total) : dmg.total;
     const adj = adjustDamage(raw, 'necrotic', t);
-    const fx = damageEffects(t, adj.amount, 'necrotic', false, rng);
+    const fx = damageEffects(t, adj.amount, 'necrotic', false, rng, undefined, tekParca(raw, adj.amount, 'necrotic'));
     events.push({ type: 'save_resolved', actorId: actor.id, targetId: t.id, label: f.name, ability: 'con', dc: actor.spellSaveDc ?? 0, mode: 'normal', reasons: [],
       d20: save.d20?.rolls ?? [], natural: save.d20?.kept ?? null, total: save.total, success: save.success,
       damageRolls: dmg.rolls, rawDamage: raw, appliedDamage: adj.amount, damageType: 'necrotic', damageNote: adj.note, targetHpAfter: fx.hpAfter,

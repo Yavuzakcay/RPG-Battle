@@ -190,9 +190,9 @@ export function optionReach(o: { ranged: boolean; reachFt?: number; range?: [num
 }
 
 /** Canavar saldırısının erişimi: save'li etki, menzilli saldırı veya yakın dövüş. */
-export function monsterAttackReach(a: { save?: unknown; ranged: boolean; reachFt?: number; range?: [number, number]; name?: string }): Reach {
+export function monsterAttackReach(a: { save?: unknown; ranged: boolean; reachFt?: number; range?: [number, number]; name?: string; imzaSilah?: string }): Reach {
   if (a.save) return { kind: 'effect', rangeFt: a.range?.[1] ?? Infinity };
-  if (a.ranged) return { kind: 'ranged', normalFt: a.range?.[0] ?? Infinity, longFt: a.range?.[1] ?? Infinity, ...(a.name ? { label: a.name } : {}) };
+  if (a.ranged) return { kind: 'ranged', normalFt: a.range?.[0] ?? Infinity, longFt: a.range?.[1] ?? Infinity, ...(a.name ? { label: a.name } : {}), ...(a.imzaSilah ? { noAdjacentDis: true } : {}) };
   return { kind: 'melee', reachFt: a.reachFt ?? 5 };
 }
 

@@ -7,6 +7,7 @@
  *   her hasar yolunda); büyücü 0 HP'ye düşünce ya da aralarında 60 ft'ten fazla olunca biter.
  * Saf; `execute` çağırır.
  */
+import { tekParca } from './elmasKabuk';
 import { spells } from '../data';
 import { resolveSave } from '../rules/attack';
 import { adjustDamage } from '../rules/damage';
@@ -96,7 +97,7 @@ export function curseSpellEvents(state: BattleState, events: BattleEvent[], rng:
     done.add(t.id);
     const d = rollDice(curse.curseDamage.dice, rollTag(rng, { kind: 'damage', by: ev.actorId }));
     const adj = adjustDamage(d.total, curse.curseDamage.type, t);
-    const fx = damageEffects(t, adj.amount, curse.curseDamage.type, false, rng);
+    const fx = damageEffects(t, adj.amount, curse.curseDamage.type, false, rng, undefined, tekParca(d.total, adj.amount, curse.curseDamage.type));
     out.push({ type: 'extra_damage', actorId: ev.actorId, targetId: t.id, label: curse.name, rolls: d.rolls, raw: d.total, applied: adj.amount,
       damageType: curse.curseDamage.type, damageNote: adj.note, targetHpAfter: fx.hpAfter, effects: fx.effects });
   }

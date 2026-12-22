@@ -1054,7 +1054,11 @@
     "spell": "Fireball",
     "level": 5,
     "dc": 21,
-    "twice": true
+    "twice": true,
+    "alternatif": [
+     { "spell": "Hold Monster", "level": 7 },
+     { "spell": "Wall of Fire" }
+    ]
    }
   ],
   "passive": {

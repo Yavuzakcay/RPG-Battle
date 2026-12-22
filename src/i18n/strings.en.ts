@@ -1371,6 +1371,7 @@ export const en: Strings = {
     savage: (a: number, b: number, kept: number) => `Savage Attacker: damage rolled twice (${a} / ${b}), used ${kept}`,
     tempAbsorbed: (n: number, left: number) => `temporary HP absorbed ${n} (left ${left})`,
     gemShield: (n: number, left: number) => `force shield absorbed ${n} (left ${left})`,
+    shellCut: (_label: string, amount: number) => `Diamond Shell: hit below the threshold, damage −${amount}`,
     reducedBy: (label: string, roll: number, amount: number) => `${label}: 1d4 = ${roll}, damage −${amount}`,
     effectAdded: (who: string, name: string, src: string) => `${who}: ${name} effect (${src}).`,
     effectEnded: (who: string, name: string, why: string) => `${who}: ${name} ended (${why}).`,

@@ -7,6 +7,8 @@
  * (`swallowedBy`, monsterAbilities.ts) ve Corrosive Form cezası (`corroded`). Çağrı yeri `riderConditionEvents` (isabet,
  * tek hedefli save ve alan save'i yolları) ve hasar eklentisi için `withA2Extras`/`a2AreaDamage`. Saf.
  */
+import { imzaSilahEvents } from './imzaSilahEtki';
+import { imzaSilahOfKey } from './imzaSilah';
 import { omegaNoHealDropped } from './gemImzaCore';
 import { hexToFt } from '../rules/hexScale';
 import { gucOf } from './katalog109Data';
@@ -192,6 +194,8 @@ const armored = (c: Combatant): boolean => PARTY_LIKE(c) && c.ac > 10 + (c.modif
 export function a2Events(state: BattleState, actor: Combatant, target: Combatant, attackName: string, rng: Rng, monsterId: string | undefined = actor.monsterId,
   /** Görev GEM-TAM Faz 2 (134+): imza nefesinin kademeyle ölçeklenmiş eki (`gemTam2Breath.ts`); yoksa veriden. */
   override?: A2Spec): BattleEvent[] {
+  // Görev MAHSER-YOL-A PR2: imza silahının isabet etkisi (turda bir).
+  if (monsterId && imzaSilahOfKey(monsterId)) return imzaSilahEvents(state, actor, target, monsterId, rng, (t, save, o, condition) => saveFails(t, save, rng, o, condition));
   const a = override ?? a2Of(state, monsterId, attackName);
   if (!a) return [];
   const out: BattleEvent[] = [];

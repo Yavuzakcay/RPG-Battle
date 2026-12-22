@@ -8,6 +8,7 @@
  * `monsterId` boş kalır, kimlik `tabanId`'dedir (`shapeMonsterCore.ts` `formMonsterId`, `canavarKimligi`). Durum bağışıklıkları,
  * Magic Resistance, yetenekler ve auralar savaş başındaki canavar kurulumundan gelir (`monsterSetup.ts`). Kod hiçbir canavar adı bilmez.
  */
+import { imzaSaldirilari, imzaSecenekleri } from './imzaSilah';
 import type { CanavarTabani } from './bossProfil';
 import type { Combatant, CombatantAttack } from './types';
 
@@ -26,11 +27,11 @@ const plusFlat = (dice: string, n: number): string => {
 };
 
 function tabanSaldirilari(b: Combatant, p: CanavarTabani): CombatantAttack[] {
-  return b.attacks.filter((a) => !p.kapali?.includes(`saldiri:${a.name}`)).map((a) => ({
+  return imzaSaldirilari(b.attacks.filter((a) => !p.kapali?.includes(`saldiri:${a.name}`)).map((a) => ({
     ...a,
     ...(p.dcEk && a.save ? { save: { ...a.save, dc: a.save.dc + p.dcEk } } : {}),
     ...(p.hasarEk && a.damageDice ? { damageDice: plusFlat(a.damageDice, p.hasarEk) } : {}),
-  }));
+  })), p.silah, p.hasarEk);
 }
 
 /** Kâğıdın savaşçısı (`c`) + taban canavarın savaşçısı (`b`). Saf. */
@@ -42,8 +43,11 @@ export function withTaban(c: Combatant, b: Combatant, p: CanavarTabani): Combata
   const traits = union(c.traits, b.traits);
   const swimFt = Math.max(c.swimFt ?? 0, b.swimFt ?? 0);
   const burrowFt = Math.max(c.burrowFt ?? 0, b.burrowFt ?? 0);
+  // PR2: imza silahı Attack eyleminin tek silahı (kâğıdın silahları ve yan eli yerine); zorla düşmez.
+  const silahlar = imzaSecenekleri(attacks, p.silah, c.modifiers.str);
+  const { offHandOption: _o, ...rest } = c;
   return {
-    ...c,
+    ...(silahlar.length ? { ...rest, weaponOptions: silahlar, bonded: union(c.bonded, [silahlar[0]!.weaponId as string]) } : c),
     tabanId: p.kimlik,
     size,
     ac: Math.max(c.ac, b.ac) + (p.acEk ?? 0),
