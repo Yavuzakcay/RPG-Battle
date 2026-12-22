@@ -2,6 +2,29 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## HIZALANMA-8EKSEN: on iki eksenli hizalanma (2026-12-22; ev kuralı, savaşa ve kural sürümüne girmez; karakter kaydı 5)
+
+- **Ne (kullanıcı kararları):** 12 eksen, her biri ±100. Düzen = dört eksenin ortalaması (Freedom↔Authority, Change↔Tradition,
+  Individualism↔Community, Pragmatism↔Rules), İyilik = sekiz eksenin ortalaması (Pride↔Humility, Greed↔Generosity, Envy↔Love, Wrath↔Mercy,
+  Sloth↔Diligence, Gluttony↔Temperance, Lust↔Chastity, Cowardice↔Courage). Etiket eşiği 34 ± 4. Katkılar `data/hizalanma-8eksen.json`
+  (taslak xlsx'in değerleri), toplanır, her eksen ayrı ±100'de kırpılır; yayma yok. Taslaktaki iki açık soru böyle kapandı. Tutarlılık
+  (Z ekseni) fikri iptal. Cowardice↔Courage yalnız hizalanmayı etkiler. `data/hizalanma-baslangic.json` kaldırıldı (değer ve gerekçeler yeni dosyada).
+- **Olaylar:** `data/hizalanma-eylem-eksen.json` ağırlıklarıyla ilgili eksenlere dağılır (yoksa eşit); payların ortalaması olayın Düzen/İyilik
+  değerine tam eşit, günlük kaydı eksen paylarını taşır. Olay, savrulma ve yumurta hattı değerleri ×2.
+- **Eski kayıt:** Düzen ×2 dört, İyilik ×2 sekiz eksene eşit; günlük ×2 ile korunur, etiket değişmez (`src/rules/alignmentMigrate.ts`, tekrar
+  çalışınca aynı). Görevde "sürüm 2→3" yazıyordu; 3 ve 4 dolu olduğu için **5**. Eski iki eksenli yeni yol işaretleri düşer, sayaç 0'dan başlar.
+- **Moral:** eşikler ×2, davranış aynı. Vicdan ve iç huzur iki ortalamaya, tek eksene serbest girişte o eksene bakar. Yeni yol on iki
+  eksenin her birinde +2, karakter başına toplam en çok +6 (`moral.yeniYolTavan`); bir olay birden çok ekseni aşırırsa kalan hak kadar.
+  Tavandan sonra etiket ve günlük işler, "tavan doldu" yazar. ⚠ Yan etki: bir ekseni eşiğin altına iten kötü olay vicdan −2 ile yeni yol +2'yi
+  aynı anda verebilir (60/60'taki karakter teslim olanı öldürürse net 0).
+- **Hex arınması:** kodda yoktu. `setPurified` + Game Master panelinde onay kutusu: sekiz erdem ekseni 0'ın altına inmez, Düzen etkilenmez.
+- **Varsayılan:** görevde "varsayılan kapalı" yazıyordu; ALIGNMENT-HER-ZAMAN-ACIK kararı değiştirilmedi, kural her zaman açık (oda kapatabilir).
+- **Açık soru (kullanıcı kararı):** katkı çarpanı ×1,8 (SD12) korundu, ama eksen başına kırpma ortalamayı merkeze çekiyor: True Neutral
+  aynı 685.152 kombinasyonda eski kuralla %29,2, yeni kuralla %39,9 (SD12 hedefi %20–30). Öneri ×3 (≈ %29). `harita/belgeler/ALIGNMENT-BASLANGIC.md`.
+- **Etiketi değişen uç build:** Bard + Criminal + Şair (Elf, Wood Elf) ×1 çarpanda Chaotic Good → Chaotic Neutral (İyilik 30–31 < 34).
+- **Doğrulama:** typecheck, dokunulan 25 test dosyası (310 test) ve build geçti (ana parça 461,96 kB). Tam `npm test` çalıştırılmadı;
+  `check:harita`, `check:ses`: dokunulmadı.
+
 ## HIZALANMA-8EKSEN-TASLAK: 8 alt eksenli hizalanma taslağı (2026-12-21; yalnız belge, data/ ve motor değişmedi)
 
 - **Ne:** `harita/belgeler/HIZALANMA-8EKSEN-TASLAK.xlsx`: `data/hizalanma-baslangic.json` değerlerinin dışa aktarımı (Sınıf 12, Geçmiş 12,
