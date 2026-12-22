@@ -5,6 +5,9 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 ## BATIK-KILIT-161: batık yüzücü kilitlenmesi, "canı tam olmayana avantajlı" ve füzyon kart metinleri (2026-12-22; kural sürümü 160 → 161, SAVE_VERSION 43 aynı)
 
 - **Karar (kullanıcı):** iki düzeltme tek kural sürümünde. Tek sabit `src/battle/s161Surum.ts` `S161_VERSION`; 160 ve altı aynen.
+- **Sıra:** AURA-YERLESIM-162 bundan önce birleşti; güncel sürüm 162, bu iş 161 ve üstünde işler. Aradaki kısa sürede 162 ile başlamış savaş
+  sürerse 161 kurallarını da alır (olaylar kayıttan oynandığı için replay aynı). PR 186 çakışma işaretleriyle birleşti ve `birlesik` kısa süre
+  derlenmedi (Claude'un hatası: birleştirme komutu çakışmada durmadı); bir sonraki PR onardı.
 - **1. Batık yüzücü (yalnız yapay zekâ, iki taraf):** canı yarının altına düşen Alfa ejderhası menzilli tehditten kaçmak için dalıyor, su
   altından yalnız nefesi dolunca vuruyor, parti ona yakından ulaşamıyor, savaş tur sınırına takılıyordu (GUMUS-KILIT-160'ın açık işi). Artık art
   arda `data/yapay-zeka.json` `k161.batikTur` (2) turunu batık bitirdiyse o tur çıkar, dövüşür ve yeniden dalmaz (OMEGA-YZ-150'nin yer altı
