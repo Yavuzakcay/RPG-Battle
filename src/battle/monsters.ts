@@ -1,4 +1,6 @@
 /** Canavar saldırıları: şablondan gelen saldırılar, nefes (save), Recharge ve Multiattack. */
+import { imzaSilahOf, imzaSilahOfKey, type ImzaSilahi } from './imzaSilah';
+import { tekParca, vurusParcalari } from './elmasKabuk';
 import { ozelOf } from './ozelCanavar';
 import { reactedTarget } from './bossEsya113';
 import { dominantType } from './sakatlik';
@@ -127,7 +129,7 @@ export function monsterAttackEvents(
     const raw = sDice ? rollDice(sDice, rollTag(rng, { kind: 'damage', by: actor.id })) : { rolls: [] as number[], total: 0 };
     const amount = saveDamage(target, atk.save.ability, save.success, raw.total, !!atk.save.halfOnSave);
     const adj = amount > 0 ? adjustDamage(amount, sType, profileIn(state, target, false, katalog109On(state) ? actor : undefined)) : { amount: 0, note: null };
-    const fx = damageEffects(target, adj.amount, sType ?? '', false, rng);
+    const fx = damageEffects(target, adj.amount, sType ?? '', false, rng, undefined, tekParca(amount, adj.amount, sType ?? ''));
     events.push({
       type: 'save_resolved', actorId: actor.id, targetId: target.id, label: atk.name,
       ability: atk.save.ability, dc: atk.save.dc, mode, reasons: reasons.map((r) => r.reason),
@@ -188,7 +190,9 @@ export function monsterAttackEvents(
     const targetAc = effectiveAc(state, target) + inReach.cover + (atk.ranged && k19i ? Math.max(0, ...(target.effects ?? []).map((e) => e.acRanged ?? 0)) : 0);
     // Ek etkiler (rider, data/attack-riders.json): koşulu tutarsa hasar ifadesi değişir (Bloodied sürü, avantajlı Chimera).
     // Kuyruk A2 (sürüm 30+): veriden ek hasar (Kültist +1 nekrotik, Yarı-Ejderha pençesi).
-    const spec = withA2Extras(state, riderOf(formMonsterId(actor), atk.name, ruleVersion(state)), formMonsterId(actor), atk.name);
+    // Görev MAHSER-YOL-A PR2: imza silahının eki kendi anahtarıyla (tabanın saldırı eki değil).
+    const mid = atk.imzaSilah ?? formMonsterId(actor);
+    const spec = withA2Extras(state, riderOf(mid, atk.name, ruleVersion(state)), mid, atk.name);
     const swap = riderReplace(spec, mode, actor, target, state);
     const dmgDice = swap?.dice ?? atk.damageDice;
     const dmgType0 = swap?.type ?? atk.damageType;
@@ -253,7 +257,7 @@ export function monsterAttackEvents(
     damageType = dmgType ?? '';
     // KARAR101 (101+, SRD Knocking Out): yakın dövüş canavar saldırısında da (oyuncunun yönettiği çağrı/biçim; yapay zekâ bayıltmaz).
     // Görev BOSS-ESYA-KANCA (113+): isabet tepkisi harcandıysa hasar tepkisi onu görür.
-    const fx = knockOutFx(state, actor, target, !atk.ranged, damageEffects(reactedTarget(state, target, hr?.events), dealt, dmgType ?? '', critical, rng, target.sakatlikOn ? dominantType([{ amount: adj.amount, type: dmgType }, ...extras.map((x) => ({ amount: x.applied, type: x.type }))]) : undefined), rng);
+    const fx = knockOutFx(state, actor, target, !atk.ranged, damageEffects(reactedTarget(state, target, hr?.events), dealt, dmgType ?? '', critical, rng, target.sakatlikOn ? dominantType([{ amount: adj.amount, type: dmgType }, ...extras.map((x) => ({ amount: x.applied, type: x.type }))]) : undefined, vurusParcalari(raw, adj.amount, dmgType, extras)), rng, !!imzaSilahOfKey(atk.imzaSilah)?.bayiltir);
     events.push({
       type: 'attack_resolved', actorId: actor.id, targetId: target.id, label: atk.name, mode,
       reasons: sources.map((s) => s.reason), d20, natural, total, targetAc: hr?.ac ?? targetAc, hit, critical, fumble,
@@ -277,7 +281,7 @@ export function monsterAttackEvents(
     // Süreli etki (Wyvern zehri, Ghoul felci…): isabette, varsa hedefin kurtarma zarından sonra.
     if (hit) events.push(...attackEffectEvents(state, actor, { ...target, hp: fx.hpAfter }, formMonsterId(actor), atk.name, rng));
     // Rider durum etkileri (Prone, yakalama, hücum, süreli durumlar; attack-riders.json): isabette.
-    if (hit) events.push(...riderConditionEvents(state, actor, { ...target, hp: fx.hpAfter }, spec, atk.name, rng));
+    if (hit) events.push(...riderConditionEvents(state, actor, { ...target, hp: fx.hpAfter }, spec, atk.name, rng, ...(atk.imzaSilah ? [atk.imzaSilah] : [])));
     // Görev KARAR104 (sürüm 104, A2): yapışma (Darkmantle örtmesi avantajlı saldırıda).
     if (hit) events.push(...attachEvents(applyEvents(state, events), actor, { ...target, hp: fx.hpAfter }, atk.name, mode === 'advantage'));
   }
@@ -340,6 +344,13 @@ export interface MultiSpec {
    */
   secenekler?: Array<Record<string, number>>;
 }
+function imzaPlani(at: MultiSpec, w: ImzaSilahi): MultiSpec {
+  const ad = (n: string) => (n === w.yerine ? w.ad.tr : n === `${w.yerine} (menzilli)` ? `${w.ad.tr} (menzilli)` : n);
+  const max = (m: Record<string, number>) => Object.fromEntries(Object.entries(m).map(([k, v]) => [ad(k), v]));
+  // Fırlatılan yakın dövüş silahı planda da kullanılabilir (SRD "Melee or Ranged").
+  const uzak = w.erisimFt && w.menzil && (at.names ?? []).includes(w.yerine) ? [`${w.ad.tr} (menzilli)`] : [];
+  return { ...at, ...(at.names ? { names: [...new Set([...at.names.map(ad), ...uzak])] } : {}), ...(at.max ? { max: max(at.max) } : {}), ...(at.secenekler ? { secenekler: at.secenekler.map(max) } : {}) };
+}
 export function multiSpecOf(state: BattleState, actor: Combatant): MultiSpec | null {
   // Görev WS91: biçimdeyken (Polymorph) biçimin planı.
   const id = formMonsterId(actor);
@@ -348,6 +359,9 @@ export function multiSpecOf(state: BattleState, actor: Combatant): MultiSpec | n
   // Görev D1: plan savaşın kural sürümünde (85 ve altı: Clay Golem hep 3).
   const rec = (multiData as Record<string, unknown>)[id] as MultiSpec | undefined;
   const at = rec ? srdKayit('data/multiattack.json', id, rec, state.kuralSurumu ?? 1) : null;
+  // Görev MAHSER-YOL-A PR2: Multiattack planında imza silahı yerini aldığı saldırının adıyla değişir.
+  const imza = at && !actor.shape ? imzaSilahOf(actor) : undefined;
+  if (at && imza) return imzaPlani(at, imza);
   if (at?.secenekler && !ws87On(state)) { const { secenekler: _s, ...rest } = at; return rest; }
   return at;
 }

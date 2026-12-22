@@ -6,6 +6,7 @@
  * Hand (sahibine elin altıgeninden gelen ya da içinden geçen etkilere yarım siper; altıgen düşmanlara zorlu arazi).
  * El yer kaplamaz (`noSpace`).
  */
+import { tekParca } from './elmasKabuk';
 import { adjustDamage } from '../rules/damage';
 import { resolveSave } from '../rules/attack';
 import { rollDice, rollTag, type Rng } from '../rules/dice';
@@ -64,7 +65,7 @@ export function handEffectEvents(state: BattleState, owner: Combatant, hand: Com
     if (t.grapple?.by !== hand.id) return 'El bu yaratığı yakalamıyor.';
     const d = rollDice(`4d6${mod ? `+${mod}` : ''}`, rollTag(rng, { kind: 'damage', by: owner.id }));
     const adj = adjustDamage(d.total, 'bludgeoning', damageProfile(t));
-    const fx = damageEffects(t, adj.amount, 'bludgeoning', false, rng);
+    const fx = damageEffects(t, adj.amount, 'bludgeoning', false, rng, undefined, tekParca(d.total, adj.amount, 'bludgeoning'));
     return [...out, { type: 'effect_tick', targetId: t.id, effectId: 'spells:arcane-hand', name: 'Grasping Hand: ezme', damageRolls: d.rolls, appliedDamage: adj.amount, damageType: 'bludgeoning', targetHpAfter: fx.hpAfter, effects: fx.effects }];
   }
   const ability = effect === 'force' ? 'str' : 'dex';

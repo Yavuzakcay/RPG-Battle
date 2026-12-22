@@ -7,7 +7,7 @@
  *   dezavantajı), Illumination (ışık), Flyby (uçarken fırsat saldırısı almaz), Fire Aura (dokunana/başlayana 1d10
  *   Fire), Stench (5 ft'te tur başlayan CON save ya da Poisoned), Spider Climb, Ice Walk (buz/kar) / Web Walker (ağ).
  */
-import { canavarKimligi } from './shapeMonsterCore';
+import { canavarKimligi, tabanDcEk } from './shapeMonsterCore';
 import { notesOf, ozelKapali } from './ozelCanavar';
 import { ws92On } from './ws92Surum';
 import ws92Data from '../../data/ws92.json';
@@ -103,8 +103,9 @@ type MonsterSpellRec = {
 export function monsterSpellParts(c: Combatant): Partial<Combatant> | null {
   // Görev BOSS-ATOLYESI (B, 124+): kayıtlı canavarda şablonun büyüleri kapatılabilir (`buyu`).
   if (ozelKapali(c, 'buyu')) return null;
-  // Görev MAHSER-YOL-A: canavar tabanlı kâğıdın taban büyüleri burada eklenmez (sınıfın DC'sini ezerdi; PR2 kaynağı ayırır).
-  const rec = c.monsterId ? (monsterSpells[c.monsterId] as MonsterSpellRec | undefined) : undefined;
+  // Görev MAHSER-YOL-A PR2: canavar tabanlı kâğıtta büyüler ayrı kaynak olur (`tabanBuyu`, `spellByClass.taban`): sınıf DC'si değişmez.
+  const kimlik = canavarKimligi(c);
+  const rec = kimlik ? (monsterSpells[kimlik] as MonsterSpellRec | undefined) : undefined;
   if (!rec) return null;
   const known = (r: SpellRef) => { const sp = spells.find((x) => x.name === r.name); return sp && !sp.mechanics.offCombat && r.note !== 'included in AC' ? sp : undefined; };
   const names: string[] = []; const atWill: Record<string, 'any'> = {}; const resources: Record<string, number> = {};
@@ -126,6 +127,15 @@ export function monsterSpellParts(c: Combatant): Partial<Combatant> | null {
   const ability = (sc?.ability ?? 'cha') as keyof Combatant['modifiers'];
   const mod = c.modifiers[ability] ?? 0;
   const dc = sc?.dc || 8 + mod + 2;
+  if (!c.monsterId) {
+    const ek = tabanDcEk(c);
+    return {
+      spellNames: [...new Set([...c.spellNames, ...names])],
+      tabanBuyu: Object.fromEntries(names.map((n) => [n, { ...(c.spellNames.includes(n) ? {} : { yalniz: true as const }), ...(levels[n] ? { level: levels[n] } : {}) }])),
+      spellByClass: { ...(c.spellByClass ?? {}), taban: { dc: dc + ek, attack: (sc?.attack ?? dc - 8) + ek, mod } },
+      atWill: { ...atWill, ...(c.atWill ?? {}) }, resources: { ...resources, ...c.resources }, freeSpells: { ...free, ...(c.freeSpells ?? {}) },
+    };
+  }
   return {
     spellNames: [...new Set([...c.spellNames, ...names])], spellSaveDc: dc, spellAttack: sc?.attack ?? dc - 8, spellMod: mod,
     atWill: { ...(c.atWill ?? {}), ...atWill }, resources: { ...c.resources, ...resources }, freeSpells: { ...(c.freeSpells ?? {}), ...free },

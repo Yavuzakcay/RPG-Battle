@@ -5,6 +5,7 @@
  * yapay zekâ açıklayıcısı (`ai/actions.ts`; puan kuru çalıştırmayla). Tanımsız/kapalı ilkel çökmez, etkisiz kalır.
  * Saf; zar `rng` ile. Paketsiz savaşta kancalar hiçbir olay üretmez.
  */
+import { tekParca } from '../elmasKabuk';
 import { gap64 } from '../adjacency';
 import { adjacentFt, ftToHex, hexToFt } from '../../rules/hexScale';
 import { damageProfile as profileOf, fail, finish, type CommandResult } from '../common';
@@ -210,7 +211,7 @@ function saveEvent(state: BattleState, c: Ctx, t: Combatant, dice: string | null
   const roll = dice && (!success || half) ? rollDice(dice, rollTag(c.rng, { kind: 'damage', by: c.actor.id })) : { rolls: [] as number[], total: 0 };
   const raw = save ? saveDamage(t, ab, success, roll.total, half) : roll.total;
   const adj = raw > 0 ? adjustDamage(raw, type, profileOf(t)) : { amount: 0, note: null };
-  const fx = damageEffects(t, adj.amount, type, false, c.rng);
+  const fx = damageEffects(t, adj.amount, type, false, c.rng, undefined, tekParca(raw, adj.amount, type));
   return {
     success,
     ev: { type: 'save_resolved', actorId: c.actor.id, targetId: t.id, label: nameOf(c), ability: ab, dc, mode: sv ? saveMode('normal', t, ab, c.actor, saveCtx77) : 'normal', reasons: [],

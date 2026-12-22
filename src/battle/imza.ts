@@ -5,6 +5,7 @@
  * `surum` (23) ve alt sınıfın ev kuralı (`evKurali`; Birlik Manastırı'nda null: her zaman). Kural kapalıyken ya da eski
  * savaşta özellikler yok. Süreli etkiler mevcut `ActiveEffect` alanlarıyla (yeni durum eklemeden). Saf.
  */
+import { tekParca } from './elmasKabuk';
 import { healRoll } from './healMax';
 import { resistImmunityEvent, resistImmunityId } from './auraCore';
 import data from '../../data/imza.json';
@@ -360,7 +361,7 @@ export function executeImza(state: BattleState, actor0: Combatant, f: UsableFeat
       const dmg = spec.hasar && (failed || spec.yari) ? rollDice(dice, rollTag(rng, { kind: 'damage', by: actor.id })) : { rolls: [] as number[], total: 0 };
       const amount = spec.hasar ? saveDamage(t, ab, sv.success, sc(dmg.total), !!spec.yari) : 0;
       const adj = amount > 0 ? adjustDamage(amount, spec.hasar?.tur ?? '', profileOf(t)) : { amount: 0, note: null };
-      const fx = damageEffects(t, adj.amount, spec.hasar?.tur ?? '', false, rng);
+      const fx = damageEffects(t, adj.amount, spec.hasar?.tur ?? '', false, rng, undefined, tekParca(amount, adj.amount, spec.hasar?.tur ?? ''));
       applied = adj.amount;
       events.push({ type: 'save_resolved', actorId: actor.id, targetId: t.id, label: spec.ad, ability: ab, dc, mode, reasons: [],
         d20: sv.d20?.rolls ?? [], natural: sv.d20?.kept ?? null, total: sv.total, success: sv.success,
@@ -374,7 +375,7 @@ export function executeImza(state: BattleState, actor0: Combatant, f: UsableFeat
       // Kurtulmasız hasar (Mantar).
       const d = rollDice(expr(byLevel(spec.hasar.zar, imzaLevel(actor)) ?? '0', actor), rollTag(rng, { kind: 'damage', by: actor.id }));
       const adj = adjustDamage(sc(d.total), spec.hasar.tur, profileOf(t));
-      const fx = damageEffects(t, adj.amount, spec.hasar.tur, false, rng);
+      const fx = damageEffects(t, adj.amount, spec.hasar.tur, false, rng, undefined, tekParca(sc(d.total), adj.amount, spec.hasar.tur));
       applied = adj.amount;
       events.push({ type: 'save_resolved', actorId: actor.id, targetId: t.id, label: spec.ad, ability: 'con', dc: 0, mode: 'normal', reasons: [],
         d20: [], natural: null, total: 0, success: false, damageRolls: d.rolls, rawDamage: d.total, appliedDamage: adj.amount, damageType: spec.hasar.tur,

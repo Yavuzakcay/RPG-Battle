@@ -72,7 +72,8 @@ export function paladinChoice94(state: BattleState, actor: Combatant, foes: Comb
   }
   if (canAct) {
     const abjure = feats.find((f) => f.effect.kind === 'abjure' && usable(actor, f));
-    if (abjure && abjure.effect.kind === 'abjure') {
+    // MAHSER-YOL-A PR2: canavar tabanlı kâğıtta kural değil aday (`taban:abjure`): Hellfire ve Multiattack'la aynı ölçekte tartılır.
+    if (abjure && abjure.effect.kind === 'abjure' && !actor.tabanId) {
       const open = foes.filter((c) => within(c, abjure.effect.kind === 'abjure' ? abjure.effect.rangeFt : 60) && !c.conditions.includes('Frightened'));
       const cmd: Command = { type: 'use_feature', actorId: actor.id, feature: abjure.key };
       if (open.length >= 2 && ok(cmd)) return cmd;

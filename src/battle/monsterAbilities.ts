@@ -15,13 +15,14 @@ import { kapaliListe, notesOf, ozelKapali } from './ozelCanavar';
 import { adjacentFt, adjacentHexes, costHexes, ftToHex, hexesWithin, hexToFt, withinFt } from '../rules/hexScale';
 import { forcedMove, MOTION_VERSION } from './motion';
 import { ruleVersion } from './ruleVersion';
+import { TABAN_VERSION } from './tabanSurum';
 import data from '../../data/canavar-yetenekleri.json';
 import { srdKayit } from './srdD1';
 import { lateSummonEvents } from './monsterSetup';
 import { srdD1On } from './srdD1Surum';
 import { turnKey } from './economy';
 import multiData from '../../data/multiattack.json';
-import { getMonster, type Monster } from '../data';
+import { getMonster, spells, type Monster } from '../data';
 import { costsFrom, distance, ring, type Offset } from '../rules/hex';
 import { rollDice, rollDie, rollTag, type Rng } from '../rules/dice';
 import { globalRule } from './ruleControl';
@@ -68,6 +69,7 @@ export interface MonsterAbility extends Omit<LegendaryAction, 'kind'>, Pick<K109
   attackBonus?: number; trample?: boolean; grappleDc?: number; untilEscape?: boolean; attackAdv?: boolean; grants?: string[];
   breakOnAct?: boolean; concentration?: boolean; light?: number; toggle?: boolean; healDice?: string; pullFt?: number;
   monster?: string; count?: number; onlyAttacks?: string[]; fromCorpse?: boolean; noRepeat?: boolean; spells?: string[]; ally?: boolean; twice?: boolean;
+  /** MAHSER-YOL-A PR2 (164+): `twice`'ın bir büyüsünün yerine geçebilenler (komutta `option`). */ alternatif?: Array<{ spell: string; level?: number }>;
   /** Görev D1 (yutma): en büyük yutulabilen boyut (`small`'ın yerine), hasar zamanı, kusma (Giant Frog). */
   maxSize?: 'T' | 'S' | 'M' | 'L' | 'H'; at?: 'start' | 'end'; disgorge?: boolean;
   /** Görev WS92 (92+): midede yaratık varken kullanılamayan saldırılar (Bite); bir seferde tek yutulan (Giant Toad). */
@@ -293,6 +295,29 @@ export function executeMonsterAbility(state: BattleState, actor: Combatant, abil
   return finish(state, [...cost, { type: 'map_note', text: `${actor.name}: ${a.tr} (${a.en}).` }, ...events]);
 }
 
+/**
+ * Görev MAHSER-YOL-A PR2 (164+; SRD Hellfire Spellcasting "It can replace one Fireball with Hold Monster (level 7 version) or Wall of
+ * Fire"): önce seçilen büyü (hedef verilen/ilk düşman; yukarı slotun ek hedefleri 30 ft içindekiler), sonra bir Fireball.
+ */
+function hellfireAlt(state: BattleState, actor: Combatant, a: MonsterAbility, alt: { spell: string; level?: number }, foes: Combatant[], targetHex: Offset | undefined, rng: Rng): BattleEvent[] {
+  const t = foes[0];
+  const sp = spells.find((x) => x.name === alt.spell);
+  if (!t || !sp || !a.spell) return [];
+  const opts = { ...(alt.level ? { level: alt.level } : {}), ...(a.dc ? { dc: a.dc } : {}) };
+  const n = 1 + Math.max(0, (alt.level ?? sp.level) - sp.level) * (sp.mechanics.upcast?.targets ?? 0);
+  const ids = [t, ...foesOf(state, actor).filter((f) => f.id !== t.id)].slice(0, n).map((f) => f.id);
+  const evs = (sp.area ? castWithoutAction(state, actor, alt.spell, { targetHex: targetHex ?? hexOf(t) }, rng, opts)
+    : (ids.length > 1 ? castWithoutAction(state, actor, alt.spell, { targetId: t.id, targetIds: ids }, rng, opts) : null) ?? castWithoutAction(state, actor, alt.spell, { targetId: t.id }, rng, opts));
+  if (!evs) return [];
+  const cur = applyEvents(state, evs);
+  const me = cur.combatants[actor.id] as Combatant;
+  for (const f of foesOf(cur, me)) {
+    const fb = castWithoutAction(cur, me, a.spell, { targetHex: hexOf(f) }, rng, { ...(a.level ? { level: a.level } : {}), ...(a.dc ? { dc: a.dc } : {}) });
+    if (fb && !fb.some((e) => e.type === 'save_resolved' && e.targetId !== actor.id && cur.combatants[e.targetId]?.side === actor.side)) return [...evs, ...fb];
+  }
+  return evs;
+}
+
 /** Yeteneğin olayları (yapay zekâ da kullanır; boşsa kullanılamaz). */
 export function abilityEvents(state: BattleState, actor: Combatant, a: MonsterAbility, targetId: string | undefined, targetHex: Offset | undefined,
   rng: Rng, opt?: string, cross = false): BattleEvent[] {
@@ -454,6 +479,8 @@ export function abilityEvents(state: BattleState, actor: Combatant, a: MonsterAb
     case 'gemImza': return gemImzaEvents(state, actor);
     case 'summon': return summonEvents(state, actor, a);
     case 'spell': {
+      const alt = a.alternatif?.find((x) => x.spell === opt);
+      if (alt && ruleVersion(state) >= TABAN_VERSION) return hellfireAlt(state, actor, a, alt, foes, targetHex, rng);
       const list = a.spells ?? (a.spell ? [a.spell] : []);
       const pick = opt && list.includes(opt) ? [opt] : list;
       const targets = a.self ? [actor] : a.ally ? Object.values(state.combatants).filter((c) => c.side === actor.side && c.hp > 0 && c.pos && (!targetId || c.id === targetId))

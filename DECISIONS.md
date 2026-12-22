@@ -10,6 +10,25 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **3 ft sahnesi:** `--izgara 3`; aynı satırlar, konumlar ft'ten çevrilir, mesafe gövde kenarından. 162, 163 ve 164'te 6583/6615. Gece koşusunun parçası değil.
 - **Kalan 32 satır:** 31'i beş motor hatası (Arcane Hand 13, Control Water 8, Conjure Elemental 4, Blindsight 4, Tree Stride 2), 1'i sahne kusuru (Thunderwave). Hiçbiri düzeltilmedi, kullanıcı
   kararı bekliyor. Ayrıntı `harita/belgeler/MEKANIK-MATRIS-3FT.md`.
+## MAHSER-YOL-A PR2: imza silahı, Elmas Kabuk, büyü kaynağı ve yapay zekâ (2026-12-22; kural sürümü 164 aynı, SAVE_VERSION 43 aynı)
+
+- **Kapsam:** yalnız mekanizma ve fikstür. Oyuna kayıt girmedi (16 kayıt PR3); tabansız ve kabuksuz savaşlar değişmez.
+- **Büyü kaynağı:** taban canavarın büyüsü onun DC'si ve hakkıyla, sınıf büyüsü sınıfın DC'si ve yuvasıyla; konsantrasyon tek. Sonraki turda büyücünün DC'sini okuyan etkiler sınıfınkini görür (MC3'teki ⚠ aynı).
+- **Eylem seçimi (Claude):** Attack ile Multiattack aynı eylemin iki seçeneği. Rage, Smite, Sneak Attack, Kutsal Silah ve Extra Attack yalnız Attack eylemindeki imza silahına işler;
+  Multiattack tabanın saf saldırısıdır. Gerekçe: SRD'de bu ekler kendi silahına ve Attack eylemine bağlı; iki set üst üste binmez.
+- **İmza silahları:** 16 kayıt `data/imza-silahlari.json`; tabanın ve kâğıdın silahının yerine geçer. Kar Yemini'nde (Duru) `isabetTavan` 17 veride.
+- **Hellfire:** bir Fireball yerine Hold Monster (7. seviye) ya da Wall of Fire (4. seviye). Komut 164+ her Pit Fiend'e açık, yapay zekâ yalnız tabanlı kâğıtta kullanır.
+- **Elmas Kabuk (Cebin):** AC 14, dirençten önceki ham eşik 10, B/P/S direnci (büyülü dahil), force ve psychic ikisinden de geçer. Her ışın ayrı örnek, alanda hedefin payı tek örnek; süregelen hasar, aura ve
+  zemin eşiğe takılmaz, yalnız direnç. Smite kendi örneği sayılır ⚠ (Claude).
+- **Yapay zekâ:** iki set tek havuzda. Attack kalan bütün saldırılarıyla tartılır (eskiden tek vuruş sayılıyordu: boss iki altıgen arasında 30–50 kez gidip geliyordu, teste bağlandı). Abjure Foes tabanlı kâğıtta
+  kural değil aday (yoksa üç tur üst üste kullanılıyordu). Yer taraması tabanlıda sınırlı.
+- **Süre (telefon tahmini ×4; bütçe ort. 250, en uç 1500 ms; ölçümler üç süreç paralelken):** savaş geneli ortalama 192–280 ms. Yalnız boss kararı ortalama 211–496 ms, en uç 1649–6622 ms: bütçe **tutmuyor**.
+  Karşılaştırma: eski bir 20. seviye savaş (`sim:yz-sure -- 1 kale --parti standart --seviye 20`) PR1'de 268 / 1765, bu dalda 260 / 1804, karar imzası aynı (88f70c51).
+- **Zırh ölçümü (Cebin, 20. seviye standart parti, 15 savaş):** ıskalama %7 (56/747), sıfırlanan isabet %29 (199/691; uyarı sınırı %50), kesilen hasar %52 (ham 9231, işlenen 4425). Bu partide süregelen/aura hasarı
+  çıkmadı; işlediği `tabanPr2.test.ts`'te sınanır.
+- **Eski savaşlar:** 64 regresyon dosyası (323 test) altınlarla aynı. Bağlı alan denetimi (`zones.ts` `inZone`) uzaklıkla hesaplanır, sonuç aynı.
+- **Tablo düzeltmesi:** `MAHSER-KADRO-TASLAK.xlsx` #192'de eski hâliyle kalmıştı; düzeltilmiş dosya bu PR'da.
+- **Doğrulama:** typecheck, ilgili testler ve build geçti (ana parça 464,01 kB / 500). `src/battle` + `src/rules` ve ilgili uygulama testleri 5397/5397. `check:harita` üç haritada (col, buzul-acik, volkan) 12/12. Tam `npm test` çalıştırılmadı; `check:ses`: dokunulmadı.
 
 ## SEHIR-ADI: şehrin tek görünen adı Saf Kent / Marble City (2026-12-22; yalnız görünen metin, kural ve kayıt sürümü değişmedi)
 
