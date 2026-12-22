@@ -24,6 +24,7 @@ import { distance, hexKey, isInside, neighbors, withinRange, type Offset } from 
 import type { Rng } from '../rules/dice';
 import type { BattleEvent, BattleState, Combatant, SpellZone } from './types';
 import { dataHexes, ftToHex, hexesWithin, hexToFt, type HexScaleSrc } from '../rules/hexScale';
+import { cevre166, uzak166 } from './mesafe166';
 
 export const HARITA_VERSION = 27;
 type Param = Record<string, unknown>;
@@ -47,7 +48,7 @@ export function haritaProblem(state: BattleState, actor: Combatant, ozel: string
   if (!to) return 'Bir altıgen seç.';
   if (!isInside(to, sizeOf(state))) return 'Harita dışında.';
   const range = Number(p.menzilFt ?? 60);
-  if (hexToFt(distance(actor.pos, to), state) > range) return `${range} ft içinde olmalı.`;
+  if (hexToFt(uzak166(state, actor, to), state) > range) return `${range} ft içinde olmalı.`;
   if (ozel === 'duvar') {
     if (!barriersOn(state)) return 'Geçici engeller kapalı (Game Master anahtarı).';
     if (occupantAt(state, to)) return 'Yaratığın üzerine duvar çizilemez.';
@@ -114,7 +115,7 @@ function planProblem(state: BattleState, actor: Combatant, p: Param, ally: Comba
   if (!ally?.pos) return 'Bir dost seç.';
   if (!to) return 'Varış altıgenini seç.';
   const range = Number(p.menzilFt ?? 60);
-  if (hexToFt(distance(actor.pos as Offset, to), state) > range || hexToFt(distance(actor.pos as Offset, ally.pos), state) > range) return `${range} ft içinde olmalı.`;
+  if (hexToFt(uzak166(state, actor, to), state) > range || hexToFt(uzak166(state, actor, ally), state) > range) return `${range} ft içinde olmalı.`;
   if (to.col === ally.pos.col && to.row === ally.pos.row) return 'Dost zaten orada.';
   const other = occupantAt(state, to, ally.id);
   if (other) return other.side === actor.side && other.hp > 0 ? null : 'Varış altıgeni dolu.';
@@ -142,13 +143,13 @@ registerTurnStart((state, id) => {
   const out: BattleEvent[] = [{ type: 'trait_turn', actorId: c.id, trait: 'imza:arazi', key: 'bilindi' }];
   const known = new Set([...(state.map.trapsFound ?? []), ...(state.map.trapsSprung ?? [])]);
   for (const h of [...trapHexes(state), ...vineHexes(state)]) {
-    if (known.has(hexKey(h)) || distance(c.pos, h) > r) continue;
+    if (known.has(hexKey(h)) || uzak166(state, c, h) > r) continue;
     known.add(hexKey(h));
     out.push({ type: 'map_note', text: `${c.name} araziyi okudu: tuzak (${h.col + 1},${h.row + 1}).`, trapFound: h });
   }
-  const near = withinRange(c.pos, r, sizeOf(state));
+  const near = cevre166(state, c, c.pos, r, sizeOf(state));
   const hazards = near.filter((h) => { const t = terrainAt(state, h); return !!t.hazard || t.movement === 'deadly'; }).length;
-  const surf = new Set((state.map.zones ?? []).filter((z) => z.surface && z.hexes.some((h) => distance(c.pos as Offset, h) <= r)).map((z) => z.name));
+  const surf = new Set((state.map.zones ?? []).filter((z) => z.surface && z.hexes.some((h) => uzak166(state, c, h) <= r)).map((z) => z.name));
   if (hazards || surf.size) out.push({ type: 'map_note', text: `${c.name} araziyi okudu: ${hazards} tehlikeli zemin altıgeni${surf.size ? `, yüzeyler: ${[...surf].join(', ')}` : ''}.` });
   return out;
 });

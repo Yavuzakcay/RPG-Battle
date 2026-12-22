@@ -5,8 +5,8 @@
  * Faz olayının (`phase_changed`) hemen ardından üretilir; reducer bilinen olaylarla (`zone_created`, `summoned`) uygular.
  * 108 ve altında boş. Saf.
  */
-import { distance, ring, withinRange, type Offset } from '../rules/hex';
-import { ftToHex } from '../rules/hexScale';
+import { ring, type Offset } from '../rules/hex';
+import { ftToHex, hexesWithin } from '../rules/hexScale';
 import { getMonster } from '../data';
 import { gucKimligi, gucOf } from './katalog109Data';
 import { katalog109On } from './katalog109Surum';
@@ -15,7 +15,10 @@ import { lateSummonEvents } from './monsterSetup';
 import { occupantAt, terrainAt } from './movement';
 import { isWater, surfaceEvent } from './surfaces';
 import { registerTurnStart } from './turnHooks';
+import { mesafe165On } from './mesafe165';
+import { cagriYerleri165 } from './cagriYeri165';
 import type { BattleEvent, BattleState, Combatant, SpellZone, SurfaceKind } from './types';
+import { cevre166, uzak166 } from './mesafe166';
 
 const sizeOf = (s: BattleState) => ({ cols: s.map?.tiles[0]?.length ?? 0, rows: s.map?.tiles.length ?? 0 });
 const free = (s: BattleState, h: Offset) => !occupantAt(s, h) && terrainAt(s, h).movement !== 'blocked';
@@ -24,10 +27,12 @@ const free = (s: BattleState, h: Offset) => !occupantAt(s, h) && terrainAt(s, h)
 export function spawnMonsters(state: BattleState, owner: Combatant, monsterId: string, count: number, tag: string): BattleEvent[] {
   if (!state.map || !owner.pos || count <= 0) return [];
   const size = sizeOf(state);
-  const spots: Offset[] = [];
-  for (let r = 1; r <= 4 && spots.length < count; r++) for (const h of ring(owner.pos, r, size)) if (spots.length < count && free(state, h) && terrainAt(state, h).movement === 'normal') spots.push(h);
   let m;
   try { m = getMonster(monsterId); } catch { return []; }
+  const spots: Offset[] = [];
+  // MESAFE-GOVDE-3FT (165+ ince ızgara): yer gövdenin dışında, 20 ft içinde (`cagriYeri165.ts`).
+  if (mesafe165On(state)) spots.push(...cagriYerleri165(state, { size: owner.size, pos: owner.pos }, m.size ?? 'M', count, hexesWithin(20, state), (h) => terrainAt(state, h).movement === 'normal'));
+  else for (let r = 1; r <= 4 && spots.length < count; r++) for (const h of ring(owner.pos, r, size)) if (spots.length < count && free(state, h) && terrainAt(state, h).movement === 'normal') spots.push(h);
   const out: BattleEvent[] = [];
   const idx = state.order.indexOf(owner.id) + 1;
   for (const [k, pos] of spots.entries()) {
@@ -65,7 +70,7 @@ export function k109PhaseEvents(state: BattleState, c: Combatant): BattleEvent[]
     const r = Math.floor(ftToHex(f.yuzey.radiusFt, state));
     // GECE-KATALOG-KALAN (110; `s110` verisinde `kenar`): haritanın kenar altıgenleri (arena kenarı).
     const edge = (): Offset[] => { const out: Offset[] = []; for (let row = 0; row < size.rows; row++) for (let col = 0; col < size.cols; col++) if (row === 0 || col === 0 || row === size.rows - 1 || col === size.cols - 1) out.push({ col, row }); return out; };
-    const hexes = (f.yuzey.kenar ? edge() : f.yuzey.halka ? ring(c.pos, r, size) : withinRange(c.pos, r, size)).filter((h) => distance(h, c.pos as Offset) > 0 && free(state, h));
+    const hexes = (f.yuzey.kenar ? edge() : f.yuzey.halka ? ring(c.pos, r, size) : cevre166(state, c, c.pos, r, size)).filter((h) => uzak166(state, h, c) > 0 && free(state, h));
     if (hexes.length) {
       const ev = surfaceEvent(state, f.yuzey.kind as SurfaceKind, hexes, c.id, c.side);
       if (ev.type === 'zone_created') ev.zone.until = state.round + f.yuzey.rounds;
@@ -73,7 +78,7 @@ export function k109PhaseEvents(state: BattleState, c: Combatant): BattleEvent[]
     }
   }
   if (f.alan) {
-    const hexes = withinRange(c.pos, Math.floor(ftToHex(f.alan.radiusFt, state)), size).filter((h) => distance(h, c.pos as Offset) > 0);
+    const hexes = cevre166(state, c, c.pos, Math.floor(ftToHex(f.alan.radiusFt, state)), size).filter((h) => uzak166(state, h, c) > 0);
     out.push(zone(f.alan.name, hexes, f.alan.rounds, f.alan.spec));
   }
   for (const [mid, n] of Object.entries(f.cagir ?? {})) out.push(...spawnMonsters(state, c, mid, n, `faz2-${mid}`));

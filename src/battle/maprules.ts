@@ -24,6 +24,7 @@ import { checkBase, ruleVersion } from './ruleVersion';
 import { globalRule, ruleEnabled, withParams } from './ruleControl';
 import { isLiquidTile, waterWalks } from './deepWater';
 import { senseSees, sightSenseFt } from './sight';
+import { govde165, hexGap165 } from './mesafe165';
 import { extrasTotal, rollExtras, type ExtraDie } from '../rules/attack';
 import { finishCheck, saveDice } from './effectDice';
 import { saveMode } from './durations';
@@ -48,6 +49,8 @@ import { soyFallMult } from './altSoySurum';
 import { havaOn } from './havaSurum';
 import { havaArada, havaFirtina, havaKapali, withWeatherRules } from './hava';
 import { withOldWeatherRules } from '../map/havaEski';
+import { alanda166, mesafe166On, uzak166 } from './mesafe166';
+import { ayak169, govde169On } from './govde169';
 
 // ---------------------------------------------------------------------------------------------
 // Kural verisi
@@ -267,7 +270,7 @@ export function isUnderwater(state: BattleState, c: Combatant): boolean {
 
 /** Savaşçı batağa saplanmış mı (yürüyemez; çık veya çekilmeli). */
 export function stuckInBog(state: BattleState, c: Combatant): boolean {
-  return c.pos !== null && c.mapStatus.sink > 0 && isBog(state, c.pos);
+  return c.pos !== null && c.mapStatus.sink > 0 && ayak169(state, c).some((h) => isBog(state, h));
 }
 
 /** Batma kuralı olan su (derin su, hendek) ve parametreleri; altıgen öyle değilse undefined. */
@@ -309,6 +312,12 @@ function drown(c: Combatant, rule: string, rng: Rng): BattleEvent {
   return { type: 'map_effect', rule, targetId: c.id, text: 'boğuldu', hpAfter: fx.hpAfter, effects: fx.effects };
 }
 
+/** Üstünde durulabilen zemin: engel, ölümcül ya da batak değil (`nearestSolid`, `cagriYeri165.ts`). */
+export function solidGround(state: BattleState, h: Offset): boolean {
+  const t = tileAt(state, h);
+  return t.movement !== 'blocked' && t.movement !== 'deadly' && !isBog(state, h);
+}
+
 /** En yakın sağlam, boş altıgen (bataktan çıkış); `near` verilirse eşitlikte ona yakın olan. */
 export function nearestSolid(state: BattleState, from: Offset, moverId: string, near?: Offset): Offset | null {
   const size = sizeOf(state);
@@ -316,10 +325,7 @@ export function nearestSolid(state: BattleState, from: Offset, moverId: string, 
     (c) => c.id !== moverId && c.pos !== null && sameHex(c.pos, h) && isTargetable(c));
   for (let r = 1; r <= 4; r++) {
     const ring = withinRange(from, r, size).filter((h) => distance(from, h) === r)
-      .filter((h) => {
-        const t = tileAt(state, h);
-        return t.movement !== 'blocked' && t.movement !== 'deadly' && !isBog(state, h) && !taken(h);
-      })
+      .filter((h) => solidGround(state, h) && !taken(h))
       .sort((a, b) => (near ? distance(a, near) - distance(b, near) : 0) || a.row - b.row || a.col - b.col);
     if (ring[0]) return ring[0];
   }
@@ -347,7 +353,7 @@ export function turnStartMapEvents(state: BattleState, c: Combatant, rng: Rng): 
     for (const h of trapHexes(state)) {
       // Görev BECERI-SRD (144+, D6): pasif Algı Gizlen'deki gibi (avantaj +5 / dezavantaj −5: loş ışık, hafif örtü, Poisoned, alt soy).
       const passive = beceriSrdOn(state) ? passiveAt(state, c, h) : passive0;
-      if (!known.has(trapKey(h)) && distance(c.pos, h) <= numHexes(state, hidden, 'radiusFt', 'radiusHexes') && passive >= dc) {
+      if (!known.has(trapKey(h)) && uzak166(state, c, h) <= numHexes(state, hidden, 'radiusFt', 'radiusHexes') && passive >= dc) {
         events.push({ type: 'map_note', text: `${c.name} pasif Algıyla (${passive} / DC ${dc}) bir tuzak fark etti (${h.col + 1},${h.row + 1}).`, trapFound: h });
       }
     }
@@ -361,7 +367,7 @@ export function turnStartMapEvents(state: BattleState, c: Combatant, rng: Rng): 
     const dc = num(vine, 'perceptionDc');
     for (const h of vineHexes(state)) {
       const passive = beceriSrdOn(state) ? passiveAt(state, c, h) : passive0;
-      if (!known.has(trapKey(h)) && distance(c.pos, h) <= (dataHexes(vine, 'radiusFt', state, 'radiusHexes') ?? hexesWithin(10, state)) && passive >= dc) {
+      if (!known.has(trapKey(h)) && uzak166(state, c, h) <= (dataHexes(vine, 'radiusFt', state, 'radiusHexes') ?? hexesWithin(10, state)) && passive >= dc) {
         events.push({ type: 'map_note', text: `${c.name} pasif Algıyla (${passive} / DC ${dc}) otların arasında sarmaşık kapanı fark etti (${h.col + 1},${h.row + 1}).`, trapFound: h });
       }
     }
@@ -379,7 +385,8 @@ export function turnStartMapEvents(state: BattleState, c: Combatant, rng: Rng): 
     }
   }
   const lavaEdge = ruleOf(state, 'lavaEdge');
-  if (lavaEdge && !lavaSafe(c) && adjacentToLava(state, c.pos)) {
+  // MESAFE-GOVDE-3 (169+ ince ızgara): gövdenin herhangi bir altıgeni (lav kenarı, batma suyu); yaratık başına bir kez.
+  if (lavaEdge && !lavaSafe(c) && ayak169(state, c).some((h) => adjacentToLava(state, h))) {
     events.push(damageEffect(c, 'lavaEdge', 'lav kenarında sıcak dalga', { dice: text(lavaEdge, 'damage'), type: text(lavaEdge, 'damageType') }, rng));
   }
   const bog = ruleOf(state, 'bog');
@@ -395,7 +402,7 @@ export function turnStartMapEvents(state: BattleState, c: Combatant, rng: Rng): 
     const lp = obj(bog, 'lingeringPoison');
     events.push(damageEffect(c, 'bog', 'batak zehri sürüyor', { dice: text(lp, 'damage'), type: text(lp, 'damageType') }, rng));
   }
-  const water = !lavaSafe(c) && !(waterWalks(state, c) && isLiquidTile(tileAt(state, c.pos))) ? sinkingWater(state, c.pos) : undefined;
+  const water = lavaSafe(c) ? undefined : ayak169(state, c).filter((h) => !(waterWalks(state, c) && isLiquidTile(tileAt(state, h)))).map((h) => sinkingWater(state, h)).find((x) => x);
   if (water && c.heavyArmor) {
     const ev = checkEffect(c, 'deepWater', 'ağır zırhla suda', skill(water.skill), num(water, 'dc'), rng, state);
     if (!ev.roll?.success) {
@@ -456,12 +463,16 @@ export function turnEndMapEvents(state: BattleState, c: Combatant, rng: Rng): Ba
   return events;
 }
 
+/** Batma sayacı sıfırlanır mı: `at` sudan ve bataktan çıkmış; 169+ ince ızgarada gövdenin bütün altıgenleri çıkmış. */
+const sudanCikti = (state: BattleState, c: Combatant, at: Offset): boolean =>
+  c.mapStatus.sink > 0 && (govde169On(state) ? ayak169(state, c) : [at]).every((h) => !sinkingWater(state, h) && !isBog(state, h));
+
 /** Kuyruk U1a: süzülenin girdiği altıgenin olayları (alev zemini, sudan çıkış). */
 function hoverEnterEvents(state: BattleState, c: Combatant, at: Offset, rng: Rng): { events: BattleEvent[]; stop: boolean } {
   const events: BattleEvent[] = [];
   const t = tileAt(state, at);
   if (t.hazard) events.push(damageEffect({ ...c, pos: at }, 'fire', `${t.name} altıgenine girdi`, { dice: t.hazard.damage, type: t.hazard.damageType }, rng));
-  if (c.mapStatus.sink > 0 && !sinkingWater(state, at) && !isBog(state, at)) events.push({ type: 'map_effect', rule: 'deepWater', targetId: c.id, text: 'sudan çıktı', mapStatus: { sink: 0 } });
+  if (sudanCikti(state, c, at)) events.push({ type: 'map_effect', rule: 'deepWater', targetId: c.id, text: 'sudan çıktı', mapStatus: { sink: 0 } });
   return { events, stop: events.some((e) => e.type === 'map_effect' && (e.hpAfter ?? 1) <= 0) };
 }
 
@@ -482,7 +493,7 @@ export function enterHexEvents(state: BattleState, c: Combatant, at: Offset, rng
     events.push(damageEffect(mover, 'fire', `${t.name} altıgenine girdi`, { dice: t.hazard.damage, type: t.hazard.damageType }, rng));
   }
   // Sudan çıkınca batma sayacı sıfırlanır.
-  if (c.mapStatus.sink > 0 && !sinkingWater(state, at) && !isBog(state, at)) {
+  if (sudanCikti(state, c, at)) {
     events.push({ type: 'map_effect', rule: 'deepWater', targetId: c.id, text: 'sudan çıktı', mapStatus: { sink: 0 } });
   }
   const ice = ruleOf(state, 'ice');
@@ -629,12 +640,14 @@ function lightSources(state: BattleState, rule: MapRuleData): Array<{ at: Offset
     const tileR = dataHexes(dark, 'tileLightRadiusFt', state, 'tileLightRadiusHexes') ?? (light ? hexesWithin(light.radiusFt, state) : undefined);
     if (light && tileR !== undefined) sources.push({ at: { col, row: r }, r: tileR, dim: tileDim });
   }));
+  // MESAFE-GOVDE-2 (166+ ince ızgara): yaratıktan çıkan ışık gövdesinin her altıgeninden; değilse çapasından.
+  const isik = (c: Combatant | undefined): Offset[] => (c?.pos ? (mesafe166On(state) ? govde165(state, c, c.pos) : [c.pos]) : []);
   // Görev B4: büyü ışıkları (Light, Daylight, Faerie Fire, Flame Blade); K67a: süren etkide ek loş `lightDim`.
   for (const c of Object.values(state.combatants)) {
     if (!c.pos || c.hp <= 0) continue;
     const r = Math.max(-1, ...(c.effects ?? []).map((e) => e.light ?? -1));
     const outer = dimLightOn(state) ? Math.max(-1, ...(c.effects ?? []).map((e) => (e.lightDim ? Math.max(e.light ?? -1, 0) + e.lightDim : e.light ?? -1))) : r;
-    if (r >= 0 || outer >= 0) sources.push({ at: c.pos, r, dim: Math.max(0, outer - Math.max(r, 0)) });
+    if (r >= 0 || outer >= 0) for (const at of isik(c)) sources.push({ at, r, dim: Math.max(0, outer - Math.max(r, 0)) });
   }
   // Kuyruk K67b (sürüm 51, Shining Smite `wardLight`): konsantrasyon hedefi parlak ışık saçar.
   if (dimLightOn(state)) for (const c of Object.values(state.combatants)) {
@@ -643,16 +656,16 @@ function lightSources(state: BattleState, rule: MapRuleData): Array<{ at: Offset
     const sp = spells.find((x) => x.name === conc.spell);
     const wl = sp ? mechanicsAt(state, sp).wardLight : undefined;
     const t = state.combatants[conc.targetId];
-    if (wl !== undefined && t?.pos && t.hp > 0) sources.push({ at: t.pos, r: wl, dim: 0 });
+    if (wl !== undefined && t?.pos && t.hp > 0) for (const at of isik(t)) sources.push({ at, r: wl, dim: 0 });
   }
   // Kuyruk A7 (sürüm 36): nesneye bağlı ışık (Light, Continual Flame): taşıyanın yerinde ya da nesnenin altıgeninde;
   // K67a: ek loş büyünün sürüm verisinden (`objectLightDim`).
   for (const o of state.map?.objects ?? []) {
     if (o.light === undefined) continue;
-    const at = o.carriedBy ? state.combatants[o.carriedBy]?.pos : o.at;
+    const by = o.carriedBy ? state.combatants[o.carriedBy] : undefined;
     const sp = o.lightSpell ? spells.find((x) => x.id === o.lightSpell) : undefined;
     const dim = sp && dimLightOn(state) ? mechanicsAt(state, sp).objectLightDim ?? 0 : 0;
-    if (at) sources.push({ at, r: o.light, dim });
+    for (const at of o.carriedBy ? isik(by) : [o.at]) sources.push({ at, r: o.light, dim });
   }
   return sources;
 }
@@ -718,7 +731,7 @@ export function lightLevelAt(state: BattleState, at: Offset): LightLevel {
 export function perceivedLevel(state: BattleState, observer: Combatant, at: Offset): LightLevel {
   const lv = lightLevelAt(state, at);
   if (lv === 'bright' || !observer.pos) return lv;
-  const d = distance(observer.pos, at);
+  const d = hexGap165(state, observer, observer.pos, at);
   if (observer.traits?.includes('devils-sight') && hexToFt(d, state) <= 120) return 'bright';
   // Kuyruk K67b: Blindsight (fiziksel görmeye dayanmaz) ve Truesight (normal ve büyülü karanlığı deler) menzilinde ceza yok.
   const sense = sightSenseFt(state, observer);
@@ -750,8 +763,10 @@ function zoneLight(state: BattleState): Array<{ hexes: Offset[]; r: number; dim:
     const r = dimOnly ? -1 : spec?.light;
     if (r === undefined) continue;
     const dim = dimLightOn(state) ? spec?.lightDim ?? 0 : 0;
-    const anchor = z.anchorId ? state.combatants[z.anchorId]?.pos : undefined;
-    if (anchor) out.push(dimOnly ? { hexes: [anchor], r: -1, dim: (z.radius ?? 1) + dim } : { hexes: [anchor], r: (z.radius ?? 1) + r, dim });
+    const owner = z.anchorId ? state.combatants[z.anchorId] : undefined;
+    // 165+ ince ızgara: ışık da alan gibi gövdeden (`mesafe165.ts`); değilse çapa.
+    const from = owner?.pos ? govde165(state, owner, owner.pos) : undefined;
+    if (from) out.push(dimOnly ? { hexes: from, r: -1, dim: (z.radius ?? 1) + dim } : { hexes: from, r: (z.radius ?? 1) + r, dim });
     else out.push({ hexes: z.hexes, r, dim });
   }
   return out;
@@ -903,10 +918,13 @@ export function roundStartMapEvents(state: BattleState): BattleEvent[] {
   const warn = state.map?.lavaWarning;
   if (!warn || warn.round >= state.round) return [];
   const events: BattleEvent[] = [];
+  const dusen = new Set<string>();
   for (const h of warn.hexes) {
     events.push({ type: 'tile_changed', at: h, to: '~' });
     for (const c of Object.values(state.combatants)) {
-      if (c.pos && sameHex(c.pos, h) && !lavaSafe(c) && c.life !== 'dead') events.push({ type: 'fell_into_lava', actorId: c.id, at: h });
+      if (dusen.has(c.id) || !ayak169(state, c).some((b) => sameHex(b, h)) || lavaSafe(c) || c.life === 'dead') continue;
+      dusen.add(c.id);
+      events.push({ type: 'fell_into_lava', actorId: c.id, at: h });
     }
   }
   return events;
@@ -932,7 +950,7 @@ export function executeMapTrigger(state: BattleState, rule: string, at: Offset |
     const area = withinRange(at, numHexes(state, r, 'radiusFt', 'radius'), sizeOf(state));
     const rolled = rollDice(text(r, 'damage'), rollTag(rng, { kind: 'damage' }));
     events.push({ type: 'map_note', text: `Yanardağ patlaması: merkez ${at.col + 1},${at.row + 1}, hasar ${rolled.rolls.join('+')} = ${rolled.total}.` });
-    for (const c of victims.filter((v) => area.some((h) => sameHex(h, v.pos as Offset)))) {
+    for (const c of victims.filter((v) => alanda166(state, v, new Set(area.map(trapKey))))) {
       events.push(saveEffect(c, 'eruption', 'yanardağ patlaması', ability(r.save), num(r, 'dc'), rng,
         { hit: { dice: text(r, 'damage'), type: text(r, 'damageType'), rolled, halfOnSave: r.halfOnSave === true } }));
     }

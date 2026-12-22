@@ -19,6 +19,7 @@ import { auraCoreOn, passiveAuraOf } from './auraCore';
 import { imzaAuraBonus } from './imzaCore';
 import { isIncapacitated } from '../rules/conditions';
 import { auraDist, gap64, rangeGap } from './adjacency';
+import { menzil166 } from './mesafe166';
 import { gap } from './body';
 import { globalRule } from './ruleControl';
 import { b94On } from './b94Surum';
@@ -32,6 +33,7 @@ import { silencedAt, zoneSpecOf } from './zones';
 import { fateHolder, shadowyFormResist } from './boons';
 import type { BattleState, Combatant } from './types';
 import { hexToFt, adjacentFt } from '../rules/hexScale';
+import { ayak169 } from './govde169';
 /** Görev ALPHAZAR-HAREKET-SETI (127+): batık yaratığın direnç listesi (bütün hasar türleri). */
 const ALL_DAMAGE_127 = ['acid', 'bludgeoning', 'cold', 'fire', 'force', 'lightning', 'necrotic', 'piercing', 'poison', 'psychic', 'radiant', 'slashing', 'thunder'];
 
@@ -39,7 +41,7 @@ const TRAIT = 'aura-of-protection';
 /** Kuyruk 19 (11–20): durum bilmeyen yollarda `featuresK19` gereken işaretler (savaşçıda `k19Traits`). */
 const K19_SYNC = ['peerless-skill', 'improved-primal-strike', 'improved-blessed-strikes', 'arcane-apotheosis', 'peerless-aim', 'boon-truesight', 'overcome-defenses'];
 // Görev MC4: Aura Expansion Paladin seviyesiyle.
-const radiusOf = (p: Combatant): number => (featureLevel(p, 'paladin:aura-of-protection') >= 18 ? 6 : 2);
+const radiusOf = (state: BattleState, p: Combatant): number => menzil166(state, featureLevel(p, 'paladin:aura-of-protection') >= 18 ? 30 : 10);
 const bonusOf = (p: Combatant): number => Math.max(1, p.modifiers.cha);
 
 /**
@@ -67,7 +69,7 @@ function othersAura(state: BattleState, c: Combatant): number {
   for (const p of Object.values(state.combatants)) {
     if (p.id === c.id || p.side !== c.side || p.hp <= 0 || !p.pos || !p.traits?.includes(TRAIT) || isIncapacitated(p.conditions)) continue;
     // Kuyruk K73b (sürüm 63+): 3B uzaklık, döşeme keser.
-    if (auraDist(state, p, c) > radiusOf(p)) continue;
+    if (auraDist(state, p, c) > radiusOf(state, p)) continue;
     best = Math.max(best, bonusOf(p));
   }
   return best;
@@ -80,7 +82,7 @@ function othersAura(state: BattleState, c: Combatant): number {
 export function countercharmOf(state: BattleState, c: Combatant): string | undefined {
   if (c.hp <= 0 || !c.pos) return undefined;
   return Object.values(state.combatants).find((b) => b.side === c.side && b.hp > 0 && !!b.pos && b.traits?.includes('countercharm')
-    && !b.economy.reaction && !isIncapacitated(b.conditions) && (b.id === c.id || rangeGap(state, b, c) <= 6))?.id;
+    && !b.economy.reaction && !isIncapacitated(b.conditions) && (b.id === c.id || rangeGap(state, b, c) <= menzil166(state, 30)))?.id;
 }
 
 /** Kuyruk 19: Aura of Life: taşıyan ve menzilindeki dostlar için dirençler. */
@@ -101,7 +103,7 @@ export function auraResistOf(state: BattleState, c: Combatant): string[] {
   for (const r of shadowyFormResist(state, c)) out.add(r);
   // Kuyruk 19 (11–20): Nature's Sanctuary: alandaki dostlara Nature's Ward direnci.
   for (const z of state.map?.zones ?? []) {
-    if (z.side === c.side && z.spec?.resist?.length && z.hexes.some((h) => h.col === c.pos?.col && h.row === c.pos?.row)) for (const r of z.spec.resist) out.add(r);
+    if (z.side === c.side && z.spec?.resist?.length && ayak169(state, c).some((b) => z.hexes.some((h) => h.col === b.col && h.row === b.row))) for (const r of z.spec.resist) out.add(r);
   }
   return [...out].sort();
 }
@@ -120,6 +122,9 @@ export function burstOf(state: BattleState, c: Combatant): Combatant['burstBy'] 
   return undefined;
 }
 
+/** Küçük kayıt eşitliği (yazım sırası dahil); aynı nesne, iki boş liste ya da biri yoksa dizeye çevrilmez. */
+const ayni = (a: unknown, b: unknown): boolean => a === b || (Array.isArray(a) && Array.isArray(b) && !a.length && !b.length)
+  || (a !== undefined && b !== undefined && JSON.stringify(a) === JSON.stringify(b));
 /**
  * Mekanik matris B13 (sürüm 83+): Holy Aura (SRD 5.2.1: "you emit an aura in a 30-foot Emanation. While in the aura,
  * creatures of your choice have Advantage on all saving throws, and other creatures have Disadvantage on attack rolls
@@ -203,11 +208,11 @@ export function syncAuras(state: BattleState): BattleState {
     const fateBy = anyFate ? fateHolder(state, c, true) : undefined;
     const fateFoe = anyFate ? fateHolder(state, c, false) : undefined;
     const burst = anyBurst ? burstOf(state, c) : undefined;
-    if (JSON.stringify(c.burstBy) === JSON.stringify(burst) && (c.auraSave ?? 0) === want && c.countercharmBy === by && !!c.inspireFix === fix && !!c.inspireChain === chain && !!c.inspireAsk === ask && (c.auraResist ?? []).join() === life.join() && !!c.k19Traits === k19
-      && c.fateBy === fateBy && c.fateFoe === fateFoe && (c.imzaWisSave ?? 0) === throne && (c.wardSave ?? 0) === ward && JSON.stringify(c.shoulderBy) === JSON.stringify(shoulder)
+    if (ayni(c.burstBy, burst) && (c.auraSave ?? 0) === want && c.countercharmBy === by && !!c.inspireFix === fix && !!c.inspireChain === chain && !!c.inspireAsk === ask && (c.auraResist ?? []).join() === life.join() && !!c.k19Traits === k19
+      && c.fateBy === fateBy && c.fateFoe === fateFoe && (c.imzaWisSave ?? 0) === throne && (c.wardSave ?? 0) === ward && ayni(c.shoulderBy, shoulder)
       && (c.auraImmune ?? []).join() === (core?.immune ?? []).join() && !!c.auraNoHeal === !!core?.noHeal && (c.auraHealMult ?? 1) === (core?.healMult ?? 1) && !!c.auraDeathDis === !!core?.deathDis && !!c.auraDeathAdv === !!core?.deathAdv
-      && JSON.stringify(c.pkSans ?? []) === JSON.stringify(pkSans) && !!c.auraSaveDis === sdis && (c.auraSaveDisVs ?? []).join() === (core?.saveDisVs ?? []).join() && !!c.silenced === hush && !!c.packStrAdv === pack && !!c.srd83 === m83 && !!c.srd96 === g96 && !!c.te99 === t99
-      && JSON.stringify(c.allyAura) === JSON.stringify(aa) && (c.auraAc ?? 0) === (core?.ac ?? 0) && !!c.auraNoTeleport === !!core?.noTeleport) continue;
+      && ayni(c.pkSans ?? [], pkSans) && !!c.auraSaveDis === sdis && (c.auraSaveDisVs ?? []).join() === (core?.saveDisVs ?? []).join() && !!c.silenced === hush && !!c.packStrAdv === pack && !!c.srd83 === m83 && !!c.srd96 === g96 && !!c.te99 === t99
+      && ayni(c.allyAura, aa) && (c.auraAc ?? 0) === (core?.ac ?? 0) && !!c.auraNoTeleport === !!core?.noTeleport) continue;
     const { auraSave: _a, countercharmBy: _b, inspireFix: _c, inspireChain: _i, inspireAsk: _ia, auraResist: _d, k19Traits: _e, fateBy: _f, fateFoe: _g, burstBy: _h, imzaWisSave: _j, auraImmune: _k, auraNoHeal: _l, auraHealMult: _hm, auraDeathDis: _m, auraDeathAdv: _n, wardSave: _w, shoulderBy: _s, pkSans: _pk, auraSaveDis: _sd, auraSaveDisVs: _sdv, silenced: _hu, packStrAdv: _pa, srd83: _m83, srd96: _g96, te99: _t99, allyAura: _aa, auraAc: _ac, auraNoTeleport: _nt, ...rest } = next.combatants[c.id] as Combatant;
     next = { ...next, combatants: { ...next.combatants, [c.id]: { ...rest, ...(m83 ? { srd83: true } : {}), ...(g96 ? { srd96: true } : {}), ...(t99 ? { te99: true } : {}), ...(aa ? { allyAura: aa } : {}), ...(want > 0 ? { auraSave: want } : {}), ...(by ? { countercharmBy: by } : {}),
       ...(fix ? { inspireFix: true } : {}), ...(chain ? { inspireChain: true } : {}), ...(ask ? { inspireAsk: true } : {}), ...(life.length ? { auraResist: life } : {}), ...(k19 ? { k19Traits: true } : {}),

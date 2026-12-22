@@ -14,7 +14,7 @@
 import { beceriSrdOn } from './beceriSrdSurum';
 import { passiveSkill } from './helpCheck';
 import { distance, neighbors, ring, sameHex, type Offset } from '../rules/hex';
-import { adjacentFt, ftToHex, hexToFt } from '../rules/hexScale';
+import { adjacentFt, ftToHex, hexesWithin, hexToFt } from '../rules/hexScale';
 import tagData from '../../data/zemin-etiketleri.json';
 import { yakindaOn } from './yakindaSurum';
 import { temizlikOn } from './temizlikSurum';
@@ -26,9 +26,14 @@ import { applyEvents } from './reduce';
 import { homeSide } from './allegiance';
 import { isIncapacitated } from '../rules/conditions';
 import { registerAfterStep, registerCommandEnd, registerTurnStart } from './turnHooks';
+import { mesafe165On } from './mesafe165';
+import { cagriYerleri165 } from './cagriYeri165';
+import { occupantAt } from './movement';
 import { registerAfterAttack, registerCastHook } from './reactionHooks';
 import type { ActiveEffect, BattleEvent, BattleState, Combatant, SpellZone } from './types';
 import { cmpCode } from '../rules/order';
+import { uzak166 } from './mesafe166';
+import { ayak169, uzak169 } from './govde169';
 
 const TAGS = (tagData as { zemin: Record<string, string[]> }).zemin;
 const FAR = 600;
@@ -43,7 +48,9 @@ const foesOf = (s: BattleState, c: Combatant) => Object.values(s.combatants).fil
 const alive = (c: Combatant | undefined): c is Combatant => !!c && c.hp > 0 && c.life !== 'dead';
 
 /** Merkeze en yakın boş, yürünür altıgen (1–4 halka). */
-function freeNear(s: BattleState, at: Offset, taken: Offset[]): Offset | null {
+function freeNear(s: BattleState, at: Offset, taken: Offset[], owner?: Combatant['size'], size?: Combatant['size']): Offset | null {
+  // MESAFE-GOVDE-3FT (165+ ince ızgara): sahibinin gövdesinin dışında, 20 ft içinde (eskiden bağlı gövde sahibinin içine konuyordu).
+  if (owner && size && mesafe165On(s)) return cagriYerleri165(s, { size: owner, pos: at }, size, 1, hexesWithin(20, s), (h) => walkable(s, h))[0] ?? null;
   for (let r = 1; r <= 4; r++) {
     for (const h of ring(at, r, sizeOf(s))) if (walkable(s, h) && !occupied(s, h) && !taken.some((x) => sameHex(x, h))) return h;
   }
@@ -58,7 +65,7 @@ function farthestFree(s: BattleState, me: Combatant): Offset | null {
   let score = -1;
   for (let row = 0; row < rows; row++) for (let col = 0; col < cols; col++) {
     const h = { col, row };
-    if (!walkable(s, h) || occupied(s, h)) continue;
+    if (!walkable(s, h) || occupied(s, h) || (mesafe165On(s) && occupantAt(s, h))) continue;
     const d = foes.length ? Math.min(...foes.map((f) => distance(f.pos as Offset, h))) : distance(me.pos as Offset, h);
     if (d > score) { score = d; best = h; }
   }
@@ -173,7 +180,7 @@ export function yeniImzaStartEvents(state: BattleState): BattleEvent[] {
       const ids: string[] = [];
       const taken: Offset[] = [];
       for (let k = 1; k <= y.kivrim.sayi; k++) {
-        const at = freeNear(s, cur.pos as Offset, taken);
+        const at = freeNear(s, cur.pos as Offset, taken, cur.size, 'L');
         if (!at) break;
         taken.push(at);
         const id = `${c.id}-kivrim-${k}`;
@@ -186,7 +193,7 @@ export function yeniImzaStartEvents(state: BattleState): BattleEvent[] {
     // Görev TEMIZLIK-DND (137+): Living Inn/Throne: can yalnız kalpte (ocak, taht): yanında kalp gövdesi, ortak can havuzu; mekânın
     // gövdesi her hasara bağışık (vurulan gövde değil kalp). Kalp düşünce havuz biter, mekân da yıkılır.
     if (y.kalp && temizlikOn(s)) {
-      const at = freeNear(s, cur.pos as Offset, []);
+      const at = freeNear(s, cur.pos as Offset, [], cur.size, 'M');
       if (at) {
         const id = `${c.id}-kalp`;
         emit({ type: 'effect_added', targetId: c.id, effect: { id: `yeni:kalp:${c.id}`, name: `${y.kalp.ad}: can kalpte`, sourceId: c.id, immuneDamage: HER_HASAR } as ActiveEffect });
@@ -234,7 +241,7 @@ function dalisa(state: BattleState, horse: Combatant, ft: number): BattleEvent[]
   const water: Offset[] = [];
   for (let row = 0; row < rows; row++) for (let col = 0; col < cols; col++) if (isWater(state, { col, row })) water.push({ col, row });
   if (!water.length) return [];
-  const goal = (h: Offset) => Math.min(...water.map((w) => distance(h, w)));
+  const goal = (h: Offset) => Math.min(...water.map((w) => uzak169(state, { ...horse, pos: h }, w)));
   const free = (h: Offset) => (walkable(state, h) || isWater(state, h)) && !Object.values(state.combatants).some((o) => o.pos && o.hp > 0 && o.id !== horse.id && o.id !== horse.rider && sameHex(o.pos, h));
   const path: Offset[] = [];
   let at = at0;
@@ -273,7 +280,7 @@ registerTurnStart((state, id, rng) => {
   if (fake) {
     const dc = typeof y?.eskiDost === 'object' ? y.eskiDost.dc : 0;
     const seer = dc > 0 && (state.round ?? 1) < 2 ? Object.values(state.combatants).find((o) => alive(o) && o.pos && !o.civilian && homeSide(o) !== homeSide(c)
-      && !isIncapacitated(o.conditions) && hexToFt(distance(o.pos, c.pos as Offset), state) <= 30
+      && !isIncapacitated(o.conditions) && hexToFt(uzak166(state, o, c), state) <= 30
       // Görev BECERI-SRD (144+, D7): pasif Sezgi ortak yoldan (Jack of All Trades, beceri eki; avantaj +5 / dezavantaj −5).
       && (beceriSrdOn(state) ? passiveSkill(state, o, 'insight') : 10 + (o.skills.insight ?? o.modifiers.wis)) >= dc) : undefined;
     if (seer) {
@@ -314,7 +321,7 @@ registerTurnStart((state, id, rng) => {
   }
   // Lightless: yakındaki yaratıkların ışık etkileri ve ışıklı alanlar söner.
   if (y.isiksiz) {
-    const near = (h: Offset) => hexToFt(distance(h, c.pos as Offset), state) <= (y.isiksiz?.sondurFt ?? 30);
+    const near = (h: Offset) => hexToFt(uzak166(state, h, c), state) <= (y.isiksiz?.sondurFt ?? 30);
     for (const o of Object.values(state.combatants)) {
       if (!o.pos || !near(o.pos)) continue;
       for (const e of o.effects ?? []) if (e.light) out.push({ type: 'effect_ended', targetId: o.id, effectId: e.id, name: e.name, reason: 'dispelled' });
@@ -327,7 +334,7 @@ registerTurnStart((state, id, rng) => {
   // Living Inn / Throne: mobilya saldırısı (her düşman DEX; başaran yarı hasar).
   if (y.mobilya) {
     const m = y.mobilya;
-    const hit = foesOf(state, c).filter((o) => o.pos && !o.offFloor && hexToFt(distance(o.pos, c.pos as Offset), state) <= m.radiusFt);
+    const hit = foesOf(state, c).filter((o) => o.pos && !o.offFloor && hexToFt(uzak166(state, o, c), state) <= m.radiusFt);
     if (hit.length) out.push({ type: 'map_note', text: `${c.name}: ${m.ad} — mobilyalar saldırıyor.` });
     for (const o of hit) out.push(saveEffect(o, 'yakinda', m.ad, 'dex', m.dc, rng, { hit: { dice: m.dice, type: m.type, halfOnSave: true } }));
   }
@@ -338,7 +345,7 @@ registerTurnStart((state, id, rng) => {
     for (const o of Object.values(state.combatants)) for (const e of o.effects ?? []) if (e.ferman?.by === c.id) out.push({ type: 'effect_ended', targetId: o.id, effectId: e.id, name: e.name, reason: 'expired' });
     out.push({ type: 'map_note', text: `${c.name}: Ferman — ${FERMAN_ADI[yasak] ?? yasak} yasak!` });
     for (const o of foesOf(state, c)) {
-      if (!o.pos || hexToFt(distance(o.pos, c.pos), state) > f.radiusFt) continue;
+      if (!o.pos || hexToFt(uzak166(state, o, c), state) > f.radiusFt) continue;
       out.push({ type: 'effect_added', targetId: o.id, effect: { id: `yeni:ferman:${c.id}`, name: `Edict: ${FERMAN_ADI[yasak] ?? yasak}`, sourceId: c.id, until: (state.round ?? 1) + 2,
         ferman: { yasak, dice: f.dice, type: f.type, by: c.id } } as ActiveEffect });
     }
@@ -363,7 +370,7 @@ registerCommandEnd((before, next, events, cmd, rng) => {
     const y = yeniOzel(next, h);
     if (h && alive(h) && h.pos && y?.binekTuzak && !h.rider) {
       const lured = Object.values(next.combatants).find((o) => alive(o) && o.pos && o.id !== h.id && !o.riding && !o.rider && rank(o) < rank(h)
-        && (o.altitudeFt ?? 0) === (h.altitudeFt ?? 0) && adjacentFt(distance(o.pos, h.pos as Offset), next)
+        && (o.altitudeFt ?? 0) === (h.altitudeFt ?? 0) && adjacentFt(uzak166(next, o, h), next)
         && o.effects?.some((e) => e.sourceId === h.id && e.id.startsWith(`leg:${h.id}:lure`) && !before.combatants[o.id]?.effects?.some((b) => b.id === e.id)));
       if (lured) {
         out.push({ type: 'map_note', text: `${h.name}: Lure — ${lured.name} sırtına çıkıyor ve yapışıyor.` }, { type: 'mounted', actorId: lured.id, mountId: h.id, cost: 0 });
@@ -404,7 +411,7 @@ registerCommandEnd((before, next, events, cmd, rng) => {
   // Kidnap: yakaladığı masumla harita kenarında turunu bitiren ikisiyle birlikte savaştan çıkar.
   if (cmd.type === 'end_turn') {
     const k = before.combatants[cmd.actorId];
-    if (k && alive(k) && yeniOzel(before, k)?.kacir && kenarMi(before, k.pos)) {
+    if (k && alive(k) && yeniOzel(before, k)?.kacir && ayak169(before, k).some((h) => kenarMi(before, h))) {
       const v = Object.values(before.combatants).find((o) => o.grapple?.by === k.id && o.civilian && alive(o));
       if (v) {
         out.push({ type: 'map_note', text: `${k.name}: ${v.name} kaçırıldı (Kidnap).` },
@@ -425,7 +432,7 @@ registerAfterStep((state, moverId, _from, rng) => {
   if (!alive(m) || !m.pos || (m.altitudeFt ?? 0) > 0) return [];
   for (const l of Object.values(state.combatants)) {
     const b = yeniOzel(state, l)?.buzPatlama;
-    if (!b || !alive(l) || !l.hidden || l.side === m.side || !l.pos || !adjacentFt(distance(l.pos, m.pos), state)) continue;
+    if (!b || !alive(l) || !l.hidden || l.side === m.side || !l.pos || !adjacentFt(uzak166(state, l, m), state)) continue;
     const sv = saveEffect(m, 'yakinda', 'Under the Ice', 'dex', b.dc, rng, { onFailCondition: 'Prone' });
     const out: BattleEvent[] = [{ type: 'revealed', actorId: l.id, reason: 'Under the Ice: buzu kırıp çıkıyor' }, sv];
     if (sv.type === 'map_effect' && sv.roll && !sv.roll.success && !m.grapple) out.push({ type: 'grappled', targetId: m.id, by: l.id, escapeDc: b.dc, restrained: false, label: `${l.name}: Under the Ice` });
@@ -440,7 +447,7 @@ registerCastHook((state, caster, spellName, spellLevel) => {
   const events: BattleEvent[] = [];
   for (const e of Object.values(state.combatants)) {
     const y = yeniOzel(state, e)?.buyuYiyen;
-    if (!y || !alive(e) || e.side === caster.side || !e.pos || hexToFt(distance(e.pos, caster.pos), state) > y.radiusFt) continue;
+    if (!y || !alive(e) || e.side === caster.side || !e.pos || hexToFt(uzak166(state, e, caster), state) > y.radiusFt) continue;
     const amount = y.can * Math.max(1, spellLevel);
     events.push({ type: 'map_note', text: `${e.name}: Spell Eater — ${spellName} (${amount} geçici can).` },
       { type: 'temp_hp', targetId: e.id, amount, label: 'Spell Eater' },

@@ -7,7 +7,7 @@
  * nesnede `flag` varsa keşif bayrağı (`map_note.flag` → `BattleState.flags`). Kapalıyken ya da eski savaşta eski davranış.
  * Saf.
  */
-import { distance, type Offset } from '../rules/hex';
+import { type Offset } from '../rules/hex';
 import { globalRule } from './ruleControl';
 import { skillBonus } from '../rules/skills';
 import { beceriSrdOn } from './beceriSrdSurum';
@@ -17,6 +17,7 @@ import { terrainAt } from './movement';
 import { terrainOf } from '../map/terrain';
 import type { BattleEvent, BattleState, Combatant, MapObject } from './types';
 import { adjacentFt, dataHexes, hexesWithin } from '../rules/hexScale';
+import { nesneUzak166 } from './mesafe166';
 
 const num = (v: unknown, d: number): number => (typeof v === 'number' ? v : d);
 
@@ -38,7 +39,7 @@ function foundEvents(state: BattleState, c: Combatant, o: MapObject, how: string
 /** Parti üyesi `at` altıgenine girdi: komşudaki gizli nesneler bulunur. */
 export function discoverOnEnter(state: BattleState, c: Combatant, at: Offset): BattleEvent[] {
   if (!seeker(c) || !hiddenObjectsActive(state)) return [];
-  return (state.map?.objects ?? []).filter((o) => concealed(state, o) && adjacentFt(distance(o.at, at), state))
+  return (state.map?.objects ?? []).filter((o) => concealed(state, o) && adjacentFt(nesneUzak166(state, { ...c, pos: at }, o), state))
     .flatMap((o) => foundEvents(state, c, o, 'gizli nesneyi fark etti (yanında).'));
 }
 
@@ -50,7 +51,7 @@ export function discoverOnTurnStart(state: BattleState, c: Combatant): BattleEve
   const out: BattleEvent[] = [];
   for (const o of state.map?.objects ?? []) {
     if (!concealed(state, o)) continue;
-    const d = distance(o.at, c.pos);
+    const d = nesneUzak166(state, c, o);
     // Görev BECERI-SRD (144+, D6): pasif Algı Gizlen'deki gibi ±5 (loş ışık, hafif örtü, Poisoned, alt soy).
     const passive = beceriSrdOn(state) ? passiveAt(state, c, o.at) : passive0;
     if (adjacentFt(d, state)) out.push(...foundEvents(state, c, o, 'gizli nesneyi fark etti (yanında).'));

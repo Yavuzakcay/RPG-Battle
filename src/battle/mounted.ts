@@ -45,6 +45,7 @@ import { anyRiders, bodyOutsideSpots, fallOffSpot, riderOnMount } from './riderC
 import { bodyAt, covers, isMultiHex53 } from './body';
 import type { BattleEvent, BattleState, Combatant } from './types';
 import { adjacentFt, adjacentHexes, ftToHex } from '../rules/hexScale';
+import { uzak166 } from './mesafe166';
 
 /** Binme/inme maliyeti (altıgen). 68+: hızın yarısı 5 ft'e aşağı, en az 1 altıgen (B3); öncesi yukarı yuvarlama. */
 const halfSpeed = (state: Pick<BattleState, 'kuralSurumu' | 'hexFeet'>, c: Combatant) => (binekOn(state) ? Math.max(1, Math.floor(ftToHex(c.speed / 2, state))) : Math.ceil(ftToHex(c.speed / 2, state)));
@@ -85,7 +86,7 @@ export function mountProblem(state: BattleState, actor: Combatant, mountId: stri
     const under = binekMb4On(state) && isMultiHex53(state, m) ? bodyAt(state, m, m.pos).flatMap((h) => slabsAt(state, h)) : slabsAt(state, m.pos);
     const slab = under.find((f) => f > (m.altitudeFt ?? 0) && f < top);
     if (slab !== undefined) return `Kat döşemesi alçak (${slab} ft): binekle birlikte sığmazsın.`;
-  } else if (state.map && (!actor.pos || !m.pos || !adjacentFt(distance(actor.pos, m.pos), state))) return 'Bineğe bitişik olmalısın.';
+  } else if (state.map && (!actor.pos || !m.pos || !adjacentFt(uzak166(state, actor, m), state))) return 'Bineğe bitişik olmalısın.';
   if (binekOn(state)) {
     if (actor.conditions.includes('Prone')) return 'Yerde yatarken binilmez: önce kalk.';
     // B11 (⚠ SRD'de boy yok): bineğin boyu + binicinin boyu tavanın altına sığmalı.

@@ -16,12 +16,14 @@
  * - agAt (Dalgıç Ağ At): 15 ft içinde ağa sığan, ağda olmayan menzilli saldırılı ya da kaçan (canı ≤ %25 ya da Frightened) düşman.
  * Saf.
  */
-import { distance, line, type Offset } from '../rules/hex';
+import { line, type Offset } from '../rules/hex';
 import { ftToHex, hexesWithin, withinFt } from '../rules/hexScale';
 import { occupantAt, terrainAt } from './movement';
 import type { ImzaSpec } from './imza';
 import { harpoonedBy } from './imza122';
 import type { BattleState, Combatant, Command } from './types';
+import { uzak166 } from './mesafe166';
+import { govde169On, uzak169 } from './govde169';
 
 const zonesOf = (s: BattleState, owner: string, spellId: string) => (s.map?.zones ?? []).filter((z) => z.casterId === owner && z.spellId === spellId);
 
@@ -30,7 +32,7 @@ export function imzaHintCmds(state: BattleState, actor: Combatant, key: string, 
   if (!actor.pos) return [];
   const me = actor.pos;
   const cmd = (extra: Partial<Extract<Command, { type: 'use_feature' }>>): Command => ({ type: 'use_feature', actorId: actor.id, feature: key, ...extra });
-  const near = (a: Offset, n: number) => foes.filter((f) => f.pos && distance(a, f.pos) <= n);
+  const near = (a: Offset, n: number) => foes.filter((f) => f.pos && uzak166(state, a, f) <= n);
   // Eylem harcayan kontrol/zemin ipuçları güçlü büyünün yerine geçmesin: 3.+ seviye slot dururken yalnız çok hedefte.
   const bigSlots = actor.spellSlots.slice(2).some((n) => n > 0);
   // Y1: değerlendirici (`ai/evaluate.ts`) slotla imza eylemini puanla karşılaştırır; kapı yalnız eski kural zincirinde.
@@ -41,33 +43,33 @@ export function imzaHintCmds(state: BattleState, actor: Combatant, key: string, 
   switch (spec.yz) {
     case 'mevzi': {
       if (zonesOf(state, actor.id, 'imza:mevzi').length) return [];
-      return allies.filter((a) => a.pos && withinFt(distance(me, a.pos), 60, state) && near(a.pos, hexesWithin(10, state)).length)
+      return allies.filter((a) => a.pos && withinFt(uzak166(state, actor, a), 60, state) && near(a.pos, hexesWithin(10, state)).length)
         .sort((a, b) => near(b.pos as Offset, hexesWithin(10, state)).length - near(a.pos as Offset, hexesWithin(10, state)).length)
         .map((a) => cmd({ to: a.pos as Offset }));
     }
     case 'duvar': {
       const out: Command[] = [];
-      for (const f of foes.filter((x) => x.pos && distance(me, x.pos) >= hexesWithin(10, state) && withinFt(distance(me, x.pos), 25, state)).sort((a, b) => distance(me, a.pos as Offset) - distance(me, b.pos as Offset))) {
+      for (const f of foes.filter((x) => x.pos && uzak166(state, actor, x) >= hexesWithin(10, state) && withinFt(uzak166(state, actor, x), 25, state)).sort((a, b) => uzak169(state, actor, a) - uzak169(state, actor, b))) {
         const path = line(f.pos as Offset, me);
-        const h = path[1];
+        const h = govde169On(state) ? path.find((x) => uzak169(state, f, x) === 1) : path[1];
         if (h && !occupantAt(state, h) && terrainAt(state, h).movement !== 'blocked') out.push(cmd({ to: h }));
       }
       return out.slice(0, 3);
     }
     case 'zeminDusman': {
       const r = Math.floor(ftToHex(Number(spec.param?.yaricapFt ?? 20), state));
-      return foes.filter((f) => f.pos && withinFt(distance(me, f.pos), 60, state) && near(f.pos, r).length >= 3 && !allies.some((a) => a.pos && distance(a.pos, f.pos as Offset) <= r))
+      return foes.filter((f) => f.pos && withinFt(uzak166(state, actor, f), 60, state) && near(f.pos, r).length >= 3 && !allies.some((a) => a.pos && uzak166(state, a, f) <= r))
         .map((f) => cmd({ to: f.pos as Offset }));
     }
     case 'cagri':
       return near(me, hexesWithin(30, state)).length >= 2 ? [cmd({})] : [];
     case 'aglaBir': {
       const n = near(me, hexesWithin(15, state)).length;
-      const hurt = allies.some((a) => a.pos && withinFt(distance(me, a.pos), 15, state) && a.hp <= a.maxHp * 0.6);
+      const hurt = allies.some((a) => a.pos && withinFt(uzak166(state, actor, a), 15, state) && a.hp <= a.maxHp * 0.6);
       return n >= 2 || (n >= 1 && hurt) ? [cmd({})] : [];
     }
     case 'plan':
-      return allies.filter((a) => a.pos && withinFt(distance(me, a.pos), 60, state)).length >= 3 ? [cmd({})] : [];
+      return allies.filter((a) => a.pos && withinFt(uzak166(state, actor, a), 60, state)).length >= 3 ? [cmd({})] : [];
     case 'kontrol': {
       if (spec.hedef === 'enemy') {
         return foes.filter((f) => !f.effects?.some((e) => e.grants?.includes('Incapacitated')) && !f.conditions.includes('Incapacitated'))
@@ -83,24 +85,24 @@ export function imzaHintCmds(state: BattleState, actor: Combatant, key: string, 
     }
     case 'ovgu': {
       // Övgü: en yaralı (yarı canın altı) ya da çökmüş dost; geçici canı yoksa.
-      return allies.filter((a) => a.id !== actor.id && a.pos && withinFt(distance(me, a.pos), 60, state) && !(a.tempHp ?? 0)
+      return allies.filter((a) => a.id !== actor.id && a.pos && withinFt(uzak166(state, actor, a), 60, state) && !(a.tempHp ?? 0)
         && (a.hp <= a.maxHp * 0.5 || a.effects?.some((e) => e.id === 'moral:cokmus')))
         .sort((a, b) => a.hp / a.maxHp - b.hp / b.maxHp).slice(0, 3).map((a) => cmd({ targetId: a.id }));
     }
     case 'hiciv':
       // Hiciv: en düşük canlı görülen düşman (öldürme şansı) ya da hiç ovgu yoksa yakındaki düşman.
-      return [...foes].filter((f) => f.pos && withinFt(distance(me, f.pos), 60, state)).sort((a, b) => a.hp - b.hp).slice(0, 3).map((f) => cmd({ targetId: f.id }));
+      return [...foes].filter((f) => f.pos && withinFt(uzak166(state, actor, f), 60, state)).sort((a, b) => a.hp - b.hp).slice(0, 3).map((f) => cmd({ targetId: f.id }));
     case 'fal': {
       // Yıldız Falı (Uğur): Uğurlu olmayan, en çok saldırılı dost (kendisi dahil).
-      return allies.filter((a) => a.pos && withinFt(distance(me, a.pos), 60, state) && !a.effects?.some((e) => e.name === 'Uğurlu'))
+      return allies.filter((a) => a.pos && withinFt(uzak166(state, actor, a), 60, state) && !a.effects?.some((e) => e.name === 'Uğurlu'))
         .sort((a, b) => b.attacksPerAction - a.attacksPerAction || b.hp - a.hp).slice(0, 2).map((a) => cmd({ targetId: a.id }));
     }
     case 'falDusman':
-      return [...foes].filter((f) => f.pos && withinFt(distance(me, f.pos), 60, state) && !f.effects?.some((e) => e.name === 'Uğursuz'))
+      return [...foes].filter((f) => f.pos && withinFt(uzak166(state, actor, f), 60, state) && !f.effects?.some((e) => e.name === 'Uğursuz'))
         .sort((a, b) => b.hp - a.hp).slice(0, 2).map((f) => cmd({ targetId: f.id }));
     case 'bag': {
       const bonded = Object.values(state.combatants).some((c) => c.hp > 0 && c.effects?.some((e) => e.id === `${key}:${actor.id}`));
-      return !bonded && allies.filter((a) => a.id !== actor.id && a.pos && withinFt(distance(me, a.pos), 30, state)).length >= 1 ? [cmd({})] : [];
+      return !bonded && allies.filter((a) => a.id !== actor.id && a.pos && withinFt(uzak166(state, actor, a), 30, state)).length >= 1 ? [cmd({})] : [];
     }
     case 'nobet': {
       const bonded = allies.filter((c) => c.effects?.some((e) => e.id === `imza:imza_birlik/forge-bond:${actor.id}`));
@@ -111,7 +113,7 @@ export function imzaHintCmds(state: BattleState, actor: Combatant, key: string, 
     case 'agAt': {
       const ranged = (f: Combatant) => !!f.weaponOptions?.some((o) => o.ranged) || f.spellSlots.some((n) => n > 0);
       const fleeing = (f: Combatant) => f.hp <= f.maxHp * 0.25 || f.conditions.includes('Frightened');
-      return foes.filter((f) => f.pos && withinFt(distance(me, f.pos), 15, state) && !f.conditions.includes('Restrained') && (ranged(f) || fleeing(f)))
+      return foes.filter((f) => f.pos && withinFt(uzak166(state, actor, f), 15, state) && !f.conditions.includes('Restrained') && (ranged(f) || fleeing(f)))
         .sort((a, b) => b.hp - a.hp).slice(0, 3).map((f) => cmd({ targetId: f.id }));
     }
     default:

@@ -13,12 +13,14 @@ import { yz119On } from '../yz119Surum';
 import { mechanicsAt } from '../spellVersion';
 import aiData from '../../../data/yapay-zeka.json';
 import { spells } from '../../data';
-import { distance, type Offset } from '../../rules/hex';
+import { type Offset } from '../../rules/hex';
 import { adjacentFt, adjacentHexes, ftToHex } from '../../rules/hexScale';
 import data from '../../../data/yz-roller.json';
 import type { BattleState, Combatant, Command } from '../types';
 import { aiStats, previewCommand, type CommandPreview } from './preview';
 import type { AiHelpers, Candidate } from './actions';
+import { uzak166 } from '../mesafe166';
+import { uzak169 } from '../govde169';
 
 export type AiRole = 'hasarci' | 'kontrolcu' | 'destek' | 'tank';
 export type AiDifficulty = 'kolay' | 'normal' | 'usta';
@@ -94,7 +96,7 @@ function exposure(state: BattleState, actor: Combatant, h: Offset, helpers: AiHe
   let t = 0;
   for (const f of helpers.foes) {
     if (!f.pos) continue;
-    const d = distance(f.pos, h);
+    const d = uzak169(state, f, { ...actor, pos: h });
     const ranged = f.weaponOptions.some((o) => o.ranged) || (f.attacks ?? []).some((a) => a.ranged);
     if (adjacentFt(d, state)) t += helpers.threat(f);
     else if (ranged) t += helpers.threat(f) * 0.3;
@@ -106,7 +108,7 @@ function exposure(state: BattleState, actor: Combatant, h: Offset, helpers: AiHe
 
 /** Tek komutun puanı ve bileşenleri. */
 export function scoreCommand(state: BattleState, actor: Combatant, cmd: Command, helpers: AiHelpers, role: AiRole, p?: CommandPreview, diff: AiDifficulty = 'normal'): { score: number; parts: Record<string, number>; preview: CommandPreview } {
-  const preview = p ?? previewCommand(state, cmd, undefined, { range: false });
+  const preview = p ?? previewCommand(state, cmd, undefined, { range: false, ...(actor.tabanId ? { hizli: true } : {}) });
   const parts: Record<string, number> = {};
   const add = (k: string, v: number) => { if (v) parts[k] = (parts[k] ?? 0) + v; };
   if (!preview.ok) return { score: -Infinity, parts, preview };
@@ -236,13 +238,13 @@ function kipParts(state: BattleState, actor: Combatant, cmd: Command, kip: 'teki
     if (cmd.type === 'cast_spell' && !actor.concentration && spells.find((s) => s.name === cmd.spellName)?.concentration) out.tekilKons = Y114.tekil.konsantrasyonBonus;
     if (cmd.type === 'attack' && cmd.option.ranged && !cmd.option.spell && roleOf(actor) === 'tank' && meleeMinded(actor) && actor.pos) {
       const reach = Math.floor(ftToHex(actor.speed, state)) + adjacentHexes(state);
-      if (foes.some((f) => f.pos && distance(f.pos, actor.pos as Offset) <= reach)) out.kapan114 = -Y114.tekil.kapanCeza;
+      if (foes.some((f) => f.pos && uzak166(state, f, actor) <= reach)) out.kapan114 = -Y114.tekil.kapanCeza;
     }
   } else {
     const tid = (cmd as { targetId?: string }).targetId;
     const t = tid ? state.combatants[tid] : undefined;
     if (t && t.side !== actor.side && t.pos && Object.values(state.combatants).some((a) => a.side === actor.side && a.id !== actor.id && a.hp > 0 && a.spellNames.length > 0
-      && a.spellSaveDc !== null && a.pos && adjacentFt(distance(a.pos, t.pos as Offset), state))) out.koruma114 = Y114.grup.korumaOncelik;
+      && a.spellSaveDc !== null && a.pos && adjacentFt(uzak166(state, a, t), state))) out.koruma114 = Y114.grup.korumaOncelik;
   }
   return out;
 }

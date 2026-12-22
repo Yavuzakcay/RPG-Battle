@@ -12,6 +12,7 @@ import type { BattleState, Combatant } from '../battle/types';
 import { gridOf } from './mapView';
 import { ruleOf } from '../battle/maprules';
 import { kenarVerisi } from '../battle/darKenar';
+import { cevre166, mesafe166On, uzak166 } from '../battle/mesafe166';
 import k74 from '../../data/k74.json';
 
 export type HazardKind = 'surface' | 'aura' | 'barrier' | 'fireSpread' | 'mud' | 'edge' | 'move' | 'oa' | 'threat';
@@ -61,18 +62,22 @@ export function hazardHexes(state: BattleState, o: { actorId?: string; movable?:
     for (const e of Object.values(state.combatants)) {
       if (e.side === actor.side || !live(e) || !canReact(e) || !e.pos) continue;
       const r = meleeReachHexes(e, state);
-      ringsAround(e.pos, r).forEach((h) => add(h, 'oa'));
+      ringsAround(state, e, r).forEach((h) => add(h, 'oa'));
     }
   }
   const th = o.threatId ? state.combatants[o.threatId] : undefined;
-  if (th?.pos && live(th)) ringsAround(th.pos, Math.ceil(ftToHex(Math.max(th.speed, th.fly ?? 0), state)) + meleeReachHexes(th, state)).forEach((h) => add(h, 'threat'));
+  if (th?.pos && live(th)) ringsAround(state, th, Math.ceil(ftToHex(Math.max(th.speed, th.fly ?? 0), state)) + meleeReachHexes(th, state)).forEach((h) => add(h, 'threat'));
   const g = gridOf(state);
   if (g) for (const k of [...out.keys()]) { const [c, r] = k.split(',').map(Number) as [number, number]; if (c >= g.cols || r >= g.rows) out.delete(k); }
   return out;
 }
 
-/** Merkezden `r` altıgen içindekiler (merkez hariç), haritada kalanlar. */
-function ringsAround(c: Offset, r: number): Offset[] {
+/** Yaratıktan `r` altıgen içindekiler (kendi yeri hariç), haritada kalanlar; 166+ ince ızgarada gövdeden (motorla aynı ölçü). */
+function ringsAround(state: BattleState, who: Combatant, r: number): Offset[] {
+  const c = who.pos;
+  if (!c) return [];
+  const g = gridOf(state);
+  if (g && mesafe166On(state)) return cevre166(state, who, c, r, g).filter((h) => uzak166(state, who, h) > 0);
   const out: Offset[] = [];
   for (let dc = -r * 2; dc <= r * 2; dc++) for (let dr = -r * 2; dr <= r * 2; dr++) {
     const h = { col: c.col + dc, row: c.row + dr };

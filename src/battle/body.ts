@@ -4,11 +4,12 @@
  * (varsayılan) ve Medium ve altında gövde tek altıgendir: bu modülün bütün yardımcıları eski hesapla birebir aynıdır.
  */
 import { footprint, footprintDistance, isMultiSize, shapesFor, type FootprintSize } from '../rules/footprint';
-import { hexFeetOf } from '../rules/hexScale';
+import { HEX_FEET_DEFAULT, hexFeetOf } from '../rules/hexScale';
 import { distance, offsetToAxial, sameHex, type Offset } from '../rules/hex';
 import { ruleVersion } from './ruleVersion';
 import { binekMb4On } from './binekSurum';
 import type { BattleState, Combatant } from './types';
+import { MESAFE166_VERSION } from './mesafe166Surum';
 
 /** Kuyruk K69: test sayacı: çok altıgen yoluna kaç kez girildi (bayrak kapalıyken hiç artmamalı: hızlı yol). */
 export const bodyStats = { multi: 0 };
@@ -144,5 +145,7 @@ export const touchesHexes = (state: MHV, c: Pick<Combatant, 'size' | 'pos'>, hex
 export function auraGap(state: MHV, owner: Pick<Combatant, 'size' | 'pos'>, c: Pick<Combatant, 'size' | 'pos'>): number {
   if (!owner.pos || !c.pos) return Infinity;
   if (!isMultiHex53(state, owner) && !isMultiHex53(state, c)) return gap(state, owner, c);
+  // MESAFE-GOVDE-2 (166+ ince ızgara): aura sahibinin gövdesinin kenarından (SRD Emanation); öncesinde ve 5 ft'te çapadan.
+  if (ruleVersion(state) >= MESAFE166_VERSION && hexFeetOf(state) < HEX_FEET_DEFAULT) return gap(state, owner, c);
   return footprintDistance([owner.pos], footprintOf(state, c));
 }

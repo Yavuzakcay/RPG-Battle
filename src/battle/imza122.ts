@@ -27,7 +27,7 @@ import { rollDice, rollTag, type RollMode, type Rng } from '../rules/dice';
 import type { Ability } from '../rules/abilities';
 import { resourceLeft, type ActiveEffect, type BattleEvent, type BattleState, type Combatant, type ExtraDamage } from './types';
 import { ftToHex, hexToFt } from '../rules/hexScale';
-import { distance } from '../rules/hex';
+import { gap165 } from './mesafe165';
 import { isIncapacitated } from '../rules/conditions';
 import { registerKnowsWhere } from './moduleHooks';
 import { temizlikOn } from './temizlikSurum';
@@ -230,6 +230,6 @@ export function webSenseKnows(state: Pick<BattleState, 'map' | 'kuralSurumu'> & 
   if (!observer.pos || !target.pos) return false;
   const yerde = (c: Combatant) => (c.altitudeFt ?? 0) <= 0 && !c.effects?.some((e) => e.airborne || e.hover);
   if (!yerde(observer) || !yerde(target)) return false;
-  return hexToFt(distance(observer.pos, target.pos), state as BattleState) <= (observer.senses?.tremorsense ?? 0);
+  return hexToFt(gap165(state, observer, target), state as BattleState) <= (observer.senses?.tremorsense ?? 0);
 }
 registerKnowsWhere(webSenseKnows);

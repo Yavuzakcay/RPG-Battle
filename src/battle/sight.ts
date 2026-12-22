@@ -7,7 +7,7 @@ import { isAirborne } from './flight';
 import { withinFiveFt } from './common';
 import { frightenedNow, grappleAttackRule, srdConditions } from './ruleVersion';
 import { globalRule } from './ruleControl';
-import { distance } from '../rules/hex';
+import { gap165 } from './mesafe165';
 import { genel96On } from './genel96Surum';
 import type { BattleState, Combatant } from './types';
 import { KNOWS } from './moduleHooks';
@@ -42,12 +42,12 @@ export const TRUESIGHT_VERSION = 47;
  * Kuyruk K63: tek sorgu: `observer`, `target`'ı Truesight menzilinde mi görüyor (SRD 5.2.1 Truesight: normal ve büyülü
  * karanlıkta görür, Invisible yaratık ve nesneleri görür, görsel yanılsamayı otomatik fark eder ve onlara karşı save'leri
  * geçer, şekil değiştirenin ya da büyüyle dönüşenin asıl biçimini algılar, Ethereal Plane'i görür). Sürüm 47+ ve haritalı
- * savaşta; menzil iki altıgen arası (çok altıgenli gövdede en yakın çift değil, çapa; `senseSees` ile aynı ölçü).
+ * savaşta; menzil iki altıgen arası (çok altıgenli gövdede çapadan; 165+ ince ızgarada gövdeden: `mesafe165.ts`, `senseSees` ile aynı ölçü).
  */
 export function truesightSees(state: Pick<BattleState, 'map' | 'kuralSurumu'> | undefined, observer: Combatant, target: Combatant): boolean {
   if (!state || (state.kuralSurumu ?? 1) < TRUESIGHT_VERSION || !observer.pos || !target.pos) return false;
   const ft = truesightRange(state, observer);
-  return ft > 0 && hexToFt(distance(observer.pos, target.pos), scaleOf(state)) <= ft;
+  return ft > 0 && hexToFt(gap165(scaleOf(state), observer, target), scaleOf(state)) <= ft;
 }
 
 /** Gizlenmiş (Hide) yaratık Truesight sahibinden saklanamaz (Hide Invisible verir; sürüm 47+). */
@@ -79,7 +79,7 @@ export function senseSees(state: Pick<BattleState, 'map' | 'kuralSurumu'> | unde
   const tremor = !isAirborne(target) && !genel96On(state) ? Math.max(0, ...(observer.effects ?? []).map((e) => e.tremorsense ?? 0)) : 0;
   const blind = observer.senses && globalRule(state, 'specialSenses') ? observer.senses.blindsight ?? 0 : 0;
   const ft = Math.max(blind, ts, feral, tremor);
-  return ft > 0 && hexToFt(distance(observer.pos, target.pos), scaleOf(state)) <= ft;
+  return ft > 0 && hexToFt(gap165(scaleOf(state), observer, target), scaleOf(state)) <= ft;
 }
 const drop = (conds: string[]) => conds.filter((x) => x !== 'Invisible');
 
@@ -99,7 +99,7 @@ export function knowsWhere(state: Pick<BattleState, 'map' | 'kuralSurumu'> & Par
   if (!globalRule(state, 'featuresK19') || !target.creatureType) return false;
   if (observer.conditions.some((x) => ['Incapacitated', 'Stunned', 'Paralyzed', 'Unconscious', 'Petrified'].includes(x))) return false;
   return (observer.effects ?? []).some((e) => e.senseTypes && e.senseTypes.types.includes(target.creatureType as string)
-    && (!observer.pos || !target.pos || hexToFt(distance(observer.pos, target.pos), scaleOf(state)) <= e.senseTypes.ft));
+    && (!observer.pos || !target.pos || hexToFt(gap165(scaleOf(state), observer, target), scaleOf(state)) <= e.senseTypes.ft));
 }
 
 /**

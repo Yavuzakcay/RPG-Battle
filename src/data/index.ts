@@ -62,8 +62,10 @@ export const fuzyonEk = new Set<string>();
 export const isFusionMonster = (m: Monster): boolean => m.kaynak === FUZYON_KAYNAK || fuzyonEk.has(m.id);
 export const yeniMonsters = (): Monster[] => katalogMonsters.filter((m) => m.kaynak === YENI_KAYNAK);
 export const fuzyonMonsters = (): Monster[] => katalogMonsters.filter((m) => m.kaynak === FUZYON_KAYNAK);
-/** Game Master düşman seçicisinde SRD listesinin yanında görünen katalog canavarları (yeni yaratıklar ve füzyonlar). */
-export const selectableKatalogMonsters = (): Monster[] => katalogMonsters.filter((m) => m.kaynak === YENI_KAYNAK || m.kaynak === FUZYON_KAYNAK);
+/** SECICI-BOSS-GORUNUR: Mühür Ruhu, taş ejderhası ve Kadim kayıtları (59); seçicide kendi katında, ortamı olmadığı için her haritada. */
+export const isBossKatalogMonster = (m: Monster): boolean => m.kaynak === MUHUR_KAYNAK || m.kaynak === KADIM_KAYNAK;
+/** Game Master düşman seçicisinde SRD listesinin yanında görünen katalog canavarları (yeni yaratıklar, füzyonlar, Mühür/taş ejderhası/Kadim). */
+export const selectableKatalogMonsters = (): Monster[] => katalogMonsters.filter((m) => m.kaynak === YENI_KAYNAK || m.kaynak === FUZYON_KAYNAK || isBossKatalogMonster(m));
 /**
  * Görev KESIM-VE-EKLEME: seçilebilir katalog canavarlarının grubu (tema) ve ortamı (harita kimlikleri); `data/monster-ortamlari.json`
  * ile aynı biçim. `loadMonsters` doldurur; `data/monsterEnv.ts` `monsterEnv`/`fitsMap` SRD tablosunda olmayan kimliği buradan okur.

@@ -69,6 +69,36 @@ const softEnds = (ratio: number): CSSProperties => {
   return { maskImage: g, WebkitMaskImage: g };
 };
 
+/**
+ * EFEKT-KESIM-1: nefes ışını: `a`dan sağa `len` boyunca, `ph` kalınlığında parçalar. Parça eni boya tam bölünür (uç taşmaz); `mirror`
+ * sprite'ta her ikinci parça aynalanır (iki ucu uyuşmayan şeritte dikiş kalmaz). İki uç SVG maskesiyle söner (çıkışta kısa); maskeli
+ * grup yalıtıldığı için karışım kipi gruba verilir.
+ */
+function BreathBeam({ id, s, a, len, ph, animated, delay }: { id: string; s: FxSprite; a: Pt; len: number; ph: number; animated: boolean; delay: number }) {
+  const n = Math.max(1, Math.round(len / ((ph * s.w) / s.h)));
+  const pw = len / n;
+  return (
+    <>
+      <defs>
+        <linearGradient id={`${id}-g`} gradientUnits="userSpaceOnUse" x1={a.x} y1={0} x2={a.x + len} y2={0}>
+          <stop offset="0" stopColor="#fff" stopOpacity="0" /><stop offset={Math.min(0.1, (ph * 0.3) / len)} stopColor="#fff" />
+          <stop offset={Math.max(0.7, 1 - ph / len)} stopColor="#fff" /><stop offset="1" stopColor="#fff" stopOpacity="0" />
+        </linearGradient>
+        <mask id={`${id}-m`} maskUnits="userSpaceOnUse" x={a.x} y={a.y - ph / 2} width={len} height={ph}>
+          <rect x={a.x} y={a.y - ph / 2} width={len} height={ph} fill={`url(#${id}-g)`} />
+        </mask>
+      </defs>
+      <g mask={`url(#${id}-m)`} style={{ mixBlendMode: s.blend === 'screen' ? 'screen' : 'normal' }}>
+        {Array.from({ length: n }, (_, i) => {
+          const x = a.x + i * pw;
+          const strip = <Strip key={i} s={s} x={x} y={a.y - ph / 2} w={pw} h={ph} animated={animated} delay={delay} loop />;
+          return s.mirror && i % 2 === 1 ? <g key={i} transform={`translate(${2 * x + pw} 0) scale(-1 1)`}>{strip}</g> : strip;
+        })}
+      </g>
+    </>
+  );
+}
+
 /** Kuyruk E2: koni dokusu kırpma yolu (çıkıştan nişana, SRD genişliği = uzaklık: yarı açı ≈ 26,6°). */
 const CONE_TAN = 0.5;
 
@@ -95,7 +125,7 @@ export function FxShots({ state, events, enabled, reduceMotion, geo, lead, onAct
     const anim = allocate(keyed.map((s) => ({ key: String(s.id), tokenId: s.targetId })), { enabled, reduceMotion, used: 0 });
     const items: Live[] = keyed.map((s) => ({ ...s, animated: anim.has(String(s.id)) }));
     setLive((l) => [...l, ...items]);
-    const end = Math.max(...items.map((s) => s.delay + s.sprite.ms * (s.sprite.loop ? 2 : 1)));
+    const end = Math.max(...items.map((s) => s.delay + Math.max(0, ...(s.points ?? []).map((q) => q.delay)) + s.sprite.ms * (s.sprite.loop ? 2 : 1)));
     const timer = window.setTimeout(() => setLive((l) => l.filter((x) => !items.includes(x))), end + 80);
     return () => window.clearTimeout(timer);
   }, [events, state]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -121,6 +151,14 @@ export function FxShots({ state, events, enabled, reduceMotion, geo, lead, onAct
           const a = geo.hexCenter(s.from); const b = geo.hexCenter(s.to);
           const len = s.scale * geo.hexW * 0.87; const half = len * CONE_TAN;
           const deg = (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI;
+          // EFEKT-KESIM-1: nefes konisi: şekil sprite'ın alfasında (yumuşak kenar), kırpma yok.
+          if (s.breath) {
+            return (
+              <g key={s.id} className="fx-cone" transform={`rotate(${deg} ${a.x} ${a.y})`}>
+                <Strip s={s.sprite} x={a.x} y={a.y - half} w={len} h={half * 2} animated={s.animated} delay={s.delay} loop />
+              </g>
+            );
+          }
           const clip = `fx-cone-${String(s.id).replace('.', '')}`;
           return (
             <g key={s.id} className="fx-cone" transform={`rotate(${deg} ${a.x} ${a.y})`}>
@@ -149,6 +187,15 @@ export function FxShots({ state, events, enabled, reduceMotion, geo, lead, onAct
           // Işın: parçalar uç uca (`overlap` kadar bindirilir), çıkıştan hedefe döndürülür.
           const a = geo.hexCenter(s.from); const b = geo.hexCenter(s.to);
           const len = Math.hypot(b.x - a.x, b.y - a.y);
+          if (s.breath) {
+            // EFEKT-KESIM-1: nefes çizgisi: kalınlık alanın eninden, uç son altıgenin ortasını yarım altıgen geçer.
+            const deg = (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI;
+            return (
+              <g key={s.id} className="fx-beam" transform={`rotate(${deg} ${a.x} ${a.y})`}>
+                <BreathBeam id={`fx-breath-${String(s.id).replace('.', '')}`} s={s.sprite} a={a} len={len + geo.hexW * 0.4} ph={geo.hexW * 1.25 * s.scale} animated={s.animated} delay={s.delay} />
+              </g>
+            );
+          }
           const pw = geo.hexW; const ph = pw * s.sprite.h / s.sprite.w;
           const stepW = pw * (1 - s.sprite.overlap);
           const n = Math.max(1, Math.ceil(len / stepW));
@@ -164,6 +211,28 @@ export function FxShots({ state, events, enabled, reduceMotion, geo, lead, onAct
         if (!p) return null;
         const w = geo.hexW * s.scale * (s.sprite.kind === 'alan' ? 0.75 : 0.55);
         const h = w * s.sprite.h / s.sprite.w;
+        if (s.points) {
+          // EFEKT-KESIM-1b: alan parçalarla kaplanır; öndeki (alttaki) parça üstte. Aynı gecikmedeki parçalar tek deseni (tek animasyon)
+          // paylaşır: animasyon sayısı altıgen sayısından bağımsız (en çok 4). Karışım kipi dikdörtgende (desenin içi yalıtılmıştır).
+          const pid = `fx-dose-${String(s.id).replace('.', '')}`;
+          const waits = [...new Set(s.points.map((q) => q.delay))];
+          const dy = s.anchor !== undefined ? geo.hexH * 0.36 - (s.anchor - 0.5) * h : 0;
+          return (
+            <g key={s.id} className="fx-dose">
+              <defs>
+                {waits.map((ms) => (
+                  <pattern key={ms} id={`${pid}-${ms}`} width={1} height={1} viewBox={`0 0 ${w} ${h}`}>
+                    <Strip s={s.sprite} x={0} y={0} w={w} h={h} animated={s.animated} delay={s.delay + ms} tint={s.ton} hue={s.hue} />
+                  </pattern>
+                ))}
+              </defs>
+              {[...s.points].sort((a, b) => geo.hexCenter(a.at).y - geo.hexCenter(b.at).y).map((q) => {
+                const c0 = geo.hexCenter(q.at);
+                return <rect key={`${q.at.col},${q.at.row}`} x={c0.x - w / 2} y={c0.y - h / 2 + dy} width={w} height={h} fill={`url(#${pid}-${q.delay})`} style={{ mixBlendMode: s.sprite.blend === 'screen' ? 'screen' : 'normal', opacity: s.alpha }} />;
+              })}
+            </g>
+          );
+        }
         // Kuyruk E4c: çapa (karenin üstten oranı) jetonun tabanına (merkez + 0,36 altıgen yüksekliği) oturur: yükselen toz jetonun altından çıkar.
         const y = s.anchor !== undefined ? p.y + geo.hexH * 0.36 - (s.anchor - 0.5) * h : p.y + (s.dy ?? 0) * geo.hexW;
         return <Strip key={s.id} s={s.sprite} x={p.x - w / 2} y={y - h / 2} w={w} h={h} animated={s.animated} delay={s.delay} rotate={s.rotate} tint={s.ton} hue={s.hue}

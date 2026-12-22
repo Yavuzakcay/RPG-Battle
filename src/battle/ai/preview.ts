@@ -25,7 +25,7 @@ import roles from '../../../data/yz-roller.json';
 
 type AttackClass = 'miss' | 'hit' | 'crit';
 type SaveClass = 'success' | 'fail';
-type DieLevel = 'low' | 'high' | 'min' | 'max';
+type DieLevel = 'low' | 'high' | 'min' | 'max' | 'mid';
 
 export interface Range { min: number; avg: number; max: number }
 
@@ -86,6 +86,11 @@ export interface CommandPreview {
 export interface PreviewOptions {
   /** En düşük/en yüksek zar senaryoları da (2 çalıştırma daha). Varsayılan: açık. */
   range?: boolean;
+  /**
+   * MAHSER-YOL-A PR2b (YZ süresi; yalnız tabanlı boss): ıska, kritik ve başarılı kurtarma tek (ortalama zarlı)
+   * çalıştırma; ıska ve kritikte kurtarma kolu ayrıca denenmez. Saldırı + kurtarmada 13 yerine 6 çalıştırma, ortalama korunur.
+   */
+  hizli?: boolean;
 }
 
 interface Scenario { attack: AttackClass; save: SaveClass; dice: DieLevel }
@@ -147,11 +152,11 @@ function forcedRng(sc: Scenario | 'probe', hitFace: number, seen?: { varied: boo
     const lvl = sc === 'probe' ? 'low' : sc.dice;
     // K59: alt/üst senaryo zar toplamının %25/%75 yüzdeliği (normal yaklaşım; ortalama korunur). Eskiden her zar
     // ortanın altı/üstüydü: çok zarda iki nokta ortalamaya yapışık, öldürme olasılığı (canı az hedef) %100'e kayıyordu.
-    if (quartiles && (lvl === 'low' || lvl === 'high') && req.sides > 1 && n > 0) {
+    if (quartiles && (lvl === 'low' || lvl === 'high' || lvl === 'mid') && req.sides > 1 && n > 0) {
       const s = req.sides;
       const mean = n * (s + 1) / 2;
       const sd = Math.sqrt(n * (s * s - 1) / 12);
-      const sum = Math.max(n, Math.min(n * s, Math.round(mean + (lvl === 'low' ? -1 : 1) * QUARTILE_Z * sd)));
+      const sum = Math.max(n, Math.min(n * s, Math.round(mean + (lvl === 'low' ? -1 : lvl === 'mid' ? 0 : 1) * QUARTILE_Z * sd)));
       const base = Math.floor(sum / n);
       const extra = sum - base * n;
       return Array.from({ length: n }, (_, i) => base + (i < extra ? 1 : 0));
@@ -262,7 +267,7 @@ export function previewCommand(state: BattleState, cmd: Command, ctx?: CommandCo
   // Y2 G2: aynı durumda aynı komutun önizlemesi önbellekte (durum değişmez nesne; kuru çalıştırma saf).
   let m = previewCache.get(state);
   if (!m) { m = new Map(); previewCache.set(state, m); }
-  const k = `${ctx ? `${ctx.playerId}|${ctx.isGm ? 1 : 0}` : '-'}|${opts.range === false ? 0 : 1}|${JSON.stringify(cmd)}`;
+  const k = `${ctx ? `${ctx.playerId}|${ctx.isGm ? 1 : 0}` : '-'}|${opts.range === false ? 0 : 1}${opts.hizli ? 'h' : ''}|${JSON.stringify(cmd)}`;
   const hit = m.get(k);
   aiStats.previews++;
   if (hit) return hit;
@@ -330,6 +335,16 @@ function previewUncached(state: BattleState, cmd: Command, ctx: CommandContext |
   // düşük/en yüksek çalıştırmalar aynı sonucu verir (zar dışında her şey deterministik): yeniden çalıştırılmaz.
   const noDice = new Set<string>();
   for (const attack of aClasses) for (const save of sClasses) for (const dice of ['low', 'high'] as DieLevel[]) {
+    const tek = !!opts.hizli && (attack !== 'hit' || (hasSave && save === 'success'));
+    if (tek && dice === 'high') { const o = outs.get(key({ attack, save, dice: 'low' })); if (o) outs.set(key({ attack, save, dice }), o); continue; }
+    // Hızlı kipte ıska ve kritiğin başarılı kurtarma kolu kurtaramayan koldan okunur (aşağıda).
+    if (tek && hasSave && attack !== 'hit' && save === 'success') continue;
+    if (tek) {
+      const r = run(state, cmd, context, { attack, save, dice: 'mid' }, hitFace);
+      runs++;
+      if (r.ok) outs.set(key({ attack, save, dice }), outcomeOf(state, r));
+      continue;
+    }
     const sc = { attack, save, dice };
     const twin = dice === 'high' && noDice.has(`${attack}/${save}`) ? outs.get(key({ attack, save, dice: 'low' })) : undefined;
     if (twin) { outs.set(key(sc), twin); continue; }
@@ -350,6 +365,10 @@ function previewUncached(state: BattleState, cmd: Command, ctx: CommandContext |
       runs++;
       if (r.ok) outs.set(key(sc), outcomeOf(state, r));
     }
+  }
+  if (opts.hizli && hasAtt && hasSave) for (const a of ['miss', 'crit'] as AttackClass[]) for (const d of ['low', 'high'] as DieLevel[]) {
+    const o = outs.get(key({ attack: a, save: 'fail', dice: d }));
+    if (o) outs.set(key({ attack: a, save: 'success', dice: d }), o);
   }
   const get = (a: AttackClass, s: SaveClass, d: DieLevel) => outs.get(`${a}/${s}/${d}`);
 

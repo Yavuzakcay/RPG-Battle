@@ -18,12 +18,13 @@
  * Saf; zarlar rng'den.
  */
 import { footprintOf, touchesHexes } from './body';
+import { gap165 } from './mesafe165';
 import { K74, k74bOn } from './k74Surum';
-import { AXIAL_DIRECTIONS, addAxial, axialToOffset, directionTo, distance, neighbors, offsetToAxial, sameHex, type Offset } from '../rules/hex';
+import { AXIAL_DIRECTIONS, addAxial, axialToOffset, directionTo, neighbors, offsetToAxial, sameHex, type Offset } from '../rules/hex';
 import type { Rng } from '../rules/dice';
 import { getMonster } from '../data';
 import { combatantFromMonster } from './create';
-import { checkEffect, nearestSolid, ruleHex, ruleOf, saveEffect } from './maprules';
+import { checkEffect, ruleHex, ruleOf, saveEffect } from './maprules';
 import { fail, finish, type CommandResult } from './common';
 import { applyEvents } from './reduce';
 import { isAirborne } from './flight';
@@ -32,11 +33,13 @@ import { forcedMoveEvents, pushOutcome } from './forced';
 import { WIND_VEC, windDir } from './forest';
 import { avalancheSweep, avalancheWarnEvents, k26On } from './highlands';
 import { lateSummonEvents } from './monsterSetup';
+import { haritaCagriYeri } from './cagriYeri165';
 import type { BattleEvent, BattleState, Combatant, MapObject, ObjectAction } from './types';
 import { sightSenseFt } from './sight';
 import { havaOn } from './havaSurum';
 import { havaArada, havaKapali } from './hava';
 import { hexToFt, adjacentFt, dataHexes, hexesWithin } from '../rules/hexScale';
+import { nesneUzak166, uzak166 } from './mesafe166';
 
 const num = (v: unknown, d: number): number => (typeof v === 'number' ? v : d);
 const str = (v: unknown, d: string): string => (typeof v === 'string' ? v : d);
@@ -77,7 +80,7 @@ export function weatherAttack(state: BattleState, attacker: Combatant, target: C
   // Görev HAVA-H3 (125+): sis Blindsight/Truesight/Tremorsense menzilindeki hedefte etkisiz.
   const w = weatherOf(state, havaOn(state) && !!attacker.pos && !!target.pos && fogSenses(state, attacker, target));
   if (!w || !attacker.pos || !target.pos) return { sources: [] };
-  const d = distance(attacker.pos, target.pos);
+  const d = uzak166(state, attacker, target);
   if (d > w.sight) return { sources: [], fail: `${w.label}: ${w.sight} altıgenden uzağı görülmez (${d}).` };
   const cover = w.snow && w.label === 'Kar yağışı' && sheltered(state, attacker.pos);
   return { sources: ranged && d > w.disBeyond && !cover ? [{ effect: 'disadvantage', reason: w.label }] : [] };
@@ -88,7 +91,7 @@ export function fogSenses(state: BattleState, o: Combatant, t: Combatant): boole
   if (!o.pos || !t.pos) return false;
   const tremor = isAirborne(t) ? 0 : Math.max(o.senses?.tremorsense ?? 0, ...(o.effects ?? []).map((e) => e.tremorsense ?? 0));
   const ft = Math.max(sightSenseFt(state, o), o.senses?.blindsight ?? 0, o.senses?.truesight ?? 0, tremor);
-  return ft > 0 && hexToFt(distance(o.pos, t.pos), state) <= ft;
+  return ft > 0 && hexToFt(gap165(state, o, t), state) <= ft;
 }
 
 /** Şiddetli karda açık kar (.) zorlu zemin (taş dibi hariç). */
@@ -172,7 +175,7 @@ export function wildsTurnStartEvents(state: BattleState, c: Combatant, rng: Rng)
   const gaze = ruleOf(state, 'sentinelGaze');
   if (gaze && c.side === 'party' && !c.civilian && !(c.effects ?? []).some((e) => e.id === 'nobetci-bakis')) {
     const statue = ruleHex(state, gaze.statue);
-    if (distance(c.pos, statue) <= (dataHexes(gaze, 'radiusFt', state, 'radius') ?? hexesWithin(10, state))) {
+    if (uzak166(state, c, statue) <= (dataHexes(gaze, 'radiusFt', state, 'radius') ?? hexesWithin(10, state))) {
       const ev = saveEffect(c, 'sentinelGaze', 'heykelin parlayan gözü', 'wis', num(gaze.dc, 12), rng);
       out.push(ev);
       if (ev.type === 'map_effect' && !ev.roll?.success) {
@@ -265,7 +268,7 @@ export function executeWildsUse(state: BattleState, actor: Combatant, objectId: 
   const obj = state.map?.objects?.find((o) => o.id === objectId && !o.carriedBy);
   if (!obj || !['plaque', 'boulderPile', 'cauldron', 'brazier'].includes(obj.kind)) return null;
   if (obj.kind === 'brazier' && action !== 'douse') return null;
-  if (!actor.pos || !adjacentFt(distance(actor.pos, obj.at), state)) return fail('Nesneye bitişik olmalısın.');
+  if (!actor.pos || !adjacentFt(nesneUzak166(state, actor, obj), state)) return fail('Nesneye bitişik olmalısın.');
   if (obj.kind === 'plaque' && action === 'read') {
     const r = ruleOf(state, 'sentinelPuzzle');
     if (!r) return fail(OFF);
@@ -331,7 +334,7 @@ export function wildsAfterEvents(before: BattleState, next: BattleState, events:
       const mon = getMonster(str(seal.monster, 'ice-mephit'));
       let s = applyEvents(next, out);
       for (let i = 1; i <= Math.max(1, num(seal.count, 2)); i++) {
-        const at = nearestSolid(s, melted.at, '');
+        const at = haritaCagriYeri(s, { pos: melted.at }, mon.size);
         if (!at) break;
         const c = { ...combatantFromMonster(mon, { id: `muhur-${i}`, name: `${mon.name} (mühür ${i})`, kuralSurumu: next.kuralSurumu ?? 1 }), side: 'enemies' as const, pos: at, initiative: 0 };
         // Görev D2 (88+): savaş başındaki gibi canavar özellikleri ve yetenekleri (Ice Mephit Death Burst).

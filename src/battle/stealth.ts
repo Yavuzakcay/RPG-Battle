@@ -32,7 +32,8 @@ import { globalRule } from './ruleControl';
 import { havaArada, havaYagmur } from './hava';
 import { sightSenseFt } from './sight';
 import { canSee, darkvisionOf, dimLightOn, isUnlit, litHexes, mapHideSources, nightStealth, perceivedLevel, ruleNumber, ruleOf, trapHexes } from './maprules';
-import { distance, neighbors } from '../rules/hex';
+import { neighbors } from '../rules/hex';
+import { hexGap165 } from './mesafe165';
 import { combineModes } from '../rules/modes';
 import { terrainAt } from './movement';
 import { applyEvents } from './reduce';
@@ -41,6 +42,7 @@ import { te99On } from './te99Surum';
 import { karar104On } from './karar104Surum';
 import { yakindaOn } from './yakindaSurum';
 import { registerPassivePerception } from './moduleHooks';
+import { menzil166, uzak166 } from './mesafe166';
 
 /** SRD 5.2.1 Hide eyleminin zorluğu (data/stealth.json). */
 export const HIDE_DC: number = stealthJson.dc;
@@ -91,7 +93,7 @@ const watching = (w: Combatant, of: Combatant): boolean =>
 export function rainPenalty(state: BattleState, watcher: Combatant, at: Offset): number {
   if (!havaYagmur(state) || !havaArada(state, watcher.pos, at)) return 0;
   const ft = watcher.pos ? sightSenseFt(state, watcher) : 0;
-  return ft > 0 && watcher.pos && hexToFt(distance(watcher.pos, at), state) <= ft ? 0 : s2rules.hafifOrtu.passivePenalty;
+  return ft > 0 && watcher.pos && hexToFt(hexGap165(state, watcher, watcher.pos, at), state) <= ft ? 0 : s2rules.hafifOrtu.passivePenalty;
 }
 
 /** Gözcünün pasif Algısı (10 + Algı); gece ışıksız altıgendeki hedefe karşı karanlık görüşsüzse ceza. */
@@ -147,7 +149,7 @@ export function hideCheck(state: BattleState, actor: Combatant, at: Offset | nul
   if (!state.map || !at) return base;
   // Kuyruk 19 (Halfling Naturally Stealthy): en az bir boy büyük bir yaratığın yanında da gizlenebilir.
   const shield = actor.traits?.includes('naturally-stealthy') && Object.values(state.combatants).some((o) => o.id !== actor.id && o.hp > 0 && !!o.pos
-    && adjacentFt(distance(o.pos, at), state) && sizeRank(o.size) > sizeRank(actor.size));
+    && adjacentFt(uzak166(state, o, { ...actor, pos: at }), state) && sizeRank(o.size) > sizeRank(actor.size));
   const spot = hideSpot(state, at) ?? (shield ? { bonus: 0, char: 'creature', adjacent: true } : null);
   const lit = litHexes(state);
   const unlit = isUnlit(state, at, lit);
@@ -155,7 +157,7 @@ export function hideCheck(state: BattleState, actor: Combatant, at: Offset | nul
   const me = { ...actor, pos: at };
   const foes = Object.values(state.combatants).filter((w) => w.id !== actor.id && watching(w, actor));
   const adjacent = stealthJson.adjacentEnemyNotices
-    ? foes.find((w) => adjacentFt(distance(w.pos as Offset, at), state) && canSee(state, w, me, lit)) : undefined;
+    ? foes.find((w) => adjacentFt(uzak166(state, w, me), state) && canSee(state, w, me, lit)) : undefined;
   let watcher: HideCheck['watcher'] = null;
   for (const w of foes) {
     if (!canSee(state, w, me, lit) || lineOfFire(state, w, me).blocked) continue;
@@ -171,7 +173,7 @@ export function hideCheck(state: BattleState, actor: Combatant, at: Offset | nul
 export function stealthAuraFor(state: BattleState, c: Combatant): boolean {
   if (!c.pos) return false;
   return Object.values(state.combatants).some((o) => o.side === c.side && o.hp > 0 && o.pos
-    && (o.effects ?? []).some((e) => e.stealthAura !== undefined && distance(o.pos as Offset, c.pos as Offset) <= e.stealthAura));
+    && (o.effects ?? []).some((e) => e.stealthAura !== undefined && uzak166(state, o, c) <= menzil166(state, e.stealthAura * 5)));
 }
 
 export function executeHide(state: BattleState, actor: Combatant, rng: Rng): CommandResult {
@@ -219,7 +221,7 @@ export function noticeEvents(state: BattleState, c: Combatant): BattleEvent[] {
   if (!Object.values(state.combatants).some((h) => h.hidden)) return [];
   const lit = litHexes(state);
   return Object.values(state.combatants)
-    .filter((h) => h.hidden && h.pos && watching(c, h) && adjacentFt(distance(h.pos, c.pos as Offset), state) && canSee(state, c, h, lit))
+    .filter((h) => h.hidden && h.pos && watching(c, h) && adjacentFt(uzak166(state, h, c), state) && canSee(state, c, h, lit))
     .map((h) => ({ type: 'revealed', actorId: h.id, reason: `${c.name} yanı başında fark etti` }));
 }
 
@@ -249,9 +251,8 @@ export function executeSearch(state: BattleState, actor: Combatant, rng: Rng): C
   // Tuzaklar (Adım 8): 6 altıgen içindeki, bulunmamış ve tetiklenmemiş tuzak Perception DC'sine karşı.
   const trap = ruleOf(state, 'trap');
   const known = new Set([...(state.map.trapsFound ?? []), ...(state.map.trapsSprung ?? [])]);
-  const pos = actor.pos;
   for (const h of trapHexes(state)) {
-    if (trap && !known.has(`${h.col},${h.row}`) && withinFt(distance(pos, h), 30, state) && total - rainAt(h) >= ruleNumber(trap, 'perceptionDc')) {
+    if (trap && !known.has(`${h.col},${h.row}`) && withinFt(uzak166(state, actor, h), 30, state) && total - rainAt(h) >= ruleNumber(trap, 'perceptionDc')) {
       events.push({ type: 'map_note', text: `${actor.name} bir tuzak buldu (${h.col + 1},${h.row + 1}).`, trapFound: h });
     }
   }

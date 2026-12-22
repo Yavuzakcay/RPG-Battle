@@ -39,6 +39,9 @@ import { castWithoutAction } from './castHook';
 import { formMonsterId } from './shapeMonsterCore';
 import { ftToHex, hexToFt, adjacentFt } from '../rules/hexScale';
 import { cmpCode } from '../rules/order';
+import { uzak166 } from './mesafe166';
+import { govde169On, uzak169 } from './govde169';
+import { govdeSigar169, yanindaYer169 } from './cagriYeri165';
 export { registerLegendaryCaster } from './castHook';
 
 export interface LegendaryAction {
@@ -175,7 +178,7 @@ export function legendaryEvents(state: BattleState, endedId: string, rng: Rng): 
       if (a.oncePerTurn && b.legendaryUsed?.includes(a.id)) continue;
       if (a.kind === 'rays') {
         const pool = a.target === 'far' ? [...foes].reverse() : foes;
-        const t = pool.find((f) => hexToFt(distance(f.pos as Offset, b.pos as Offset), cur) <= (a.rangeFt ?? 120) && canSee(cur, b, f));
+        const t = pool.find((f) => hexToFt(uzak166(cur, f, b), cur) <= (a.rangeFt ?? 120) && canSee(cur, b, f));
         if (!t) continue;
         done = rayEvents(cur, b, a, t, rng); used = a; break;
       }
@@ -228,7 +231,7 @@ export function pounceMove(state: BattleState, b: Combatant, foes: Combatant[], 
     const [col, row] = key.split(',').map(Number) as [number, number];
     const to = { col, row };
     if (occupantAt(state, to, b.id) || terrainAt(state, to).movement !== 'normal' && terrainAt(state, to).movement !== 'difficult') continue;
-    const d = Math.min(...foes.map((f) => distance(to, f.pos as Offset)));
+    const d = Math.min(...foes.map((f) => uzak169(state, f, { ...b, pos: to })));
     if (!best || d < best.d || (d === best.d && cost < best.cost)) best = { to, d, cost };
   }
   if (!best || (!adjacentFt(best.d, state) && !allowFar)) return [];
@@ -245,7 +248,7 @@ export function pounceMove(state: BattleState, b: Combatant, foes: Combatant[], 
  */
 function commandEvents(state: BattleState, b: Combatant, a: LegendaryAction, foes: Combatant[], rng: Rng): BattleEvent[] {
   const range = ftToHex(a.rangeFt ?? 60, state);
-  const pick = foes.filter((f) => distance(f.pos as Offset, b.pos as Offset) <= range && canSee(state, b, f) && !f.effects?.some((e) => e.command))
+  const pick = foes.filter((f) => uzak166(state, f, b) <= range && canSee(state, b, f) && !f.effects?.some((e) => e.command))
     .sort((x, y) => Number(y.spellNames.length > 0) - Number(x.spellNames.length > 0) || y.hp - x.hp).slice(0, a.count ?? 2);
   const events: BattleEvent[] = [];
   for (const t of pick) {
@@ -330,9 +333,15 @@ export function k19Legendary(s: BattleState, b: Combatant, a: LegendaryAction, f
     if (a.teleportFt) {
       // Arcane Prowl: görülen bir düşmanın yanındaki boş altıgene ışınlanır (yoksa yerinde vurur).
       const r = Math.floor(ftToHex(a.teleportFt, s));
-      const spots = foes.filter((f) => distance(hexOf(f), hexOf(b)) <= r + 1 && canSee(s, b, f))
+      const spots = foes.filter((f) => uzak166(s, f, b) <= r + 1 && canSee(s, b, f))
         .flatMap((f) => ring(hexOf(f), 1, sizeOfMap(s))).filter((h) => distance(h, hexOf(b)) <= r && freeHex(s, h, b.id));
-      if (spots[0] && !foes.some((f) => adjacentFt(distance(hexOf(f), hexOf(b)), s))) {
+      // MESAFE-GOVDE-3 (169+ ince ızgara): düşmanın gövdesinin yanında, kendi gövdesi sığacak biçimde.
+      if (govde169On(s)) {
+        const yer = foes.filter((f) => uzak166(s, f, b) <= r + 1 && canSee(s, b, f))
+          .map((f) => yanindaYer169(s, b, f, (h) => terrainAt(s, h).movement === 'normal', (h) => distance(h, hexOf(b)) <= r)).find((h) => h);
+        spots.splice(0, spots.length, ...(yer ? [yer] : []));
+      }
+      if (spots[0] && !foes.some((f) => adjacentFt(uzak166(s, f, b), s))) {
         pre = [{ type: 'teleported', actorId: b.id, from: hexOf(b), to: spots[0], label: a.tr }];
         cur = applyEvents(s, pre);
       }
@@ -354,7 +363,7 @@ export function k19Legendary(s: BattleState, b: Combatant, a: LegendaryAction, f
   if (a.kind === 'teleport') return legendaryTeleport(s, b, a, foes, rng);
   if (a.kind === 'buff') {
     // Shimmering Shield: en düşük HP'li dost (kendisi dahil) 60 ft içinde: geçici HP ve AC +2 (sonraki turunun sonuna dek).
-    const allies = Object.values(s.combatants).filter((c) => c.side === b.side && c.hp > 0 && c.pos && hexToFt(distance(hexOf(c), hexOf(b)), s) <= (a.rangeFt ?? 60))
+    const allies = Object.values(s.combatants).filter((c) => c.side === b.side && c.hp > 0 && c.pos && hexToFt(uzak166(s, c, b), s) <= (a.rangeFt ?? 60))
       .sort((x, y) => x.hp / x.maxHp - y.hp / y.maxHp);
     const t = allies[0];
     if (!t) return [];
@@ -364,12 +373,12 @@ export function k19Legendary(s: BattleState, b: Combatant, a: LegendaryAction, f
   }
   if (a.kind === 'quake') {
     // World-Shaking Movement: hızı kadar yürür; 60 ft'teki herkes konsantrasyonu kaybeder, Medium ve küçükler Prone.
-    const moved = foes.some((f) => adjacentFt(distance(hexOf(f), hexOf(b)), s)) ? [] : pounceMove({ ...s, combatants: { ...s.combatants, [b.id]: { ...b, movementUsed: -speedHexes(b, s) } } }, b, foes, rng);
+    const moved = foes.some((f) => adjacentFt(uzak166(s, f, b), s)) ? [] : pounceMove({ ...s, combatants: { ...s.combatants, [b.id]: { ...b, movementUsed: -speedHexes(b, s) } } }, b, foes, rng);
     const cur = applyEvents(s, moved);
     const me = cur.combatants[b.id] as Combatant;
     const out: BattleEvent[] = [...moved];
     for (const c of Object.values(cur.combatants)) {
-      if (c.id === me.id || c.hp <= 0 || !c.pos || isAirborne(c) || hexToFt(distance(hexOf(c), hexOf(me)), cur) > (a.radiusFt ?? 60)) continue;
+      if (c.id === me.id || c.hp <= 0 || !c.pos || isAirborne(c) || hexToFt(uzak166(cur, c, me), cur) > (a.radiusFt ?? 60)) continue;
       if (c.concentration) out.push({ type: 'concentration_ended', actorId: c.id, label: a.tr });
       if (!['L', 'H', 'G'].includes(c.size ?? 'M') && !c.conditions.includes('Prone')) out.push({ type: 'map_effect', rule: 'legendaryActions', targetId: c.id, text: `${a.tr}: Prone`, addCondition: 'Prone' });
     }
@@ -398,7 +407,7 @@ function legendarySpell(s: BattleState, b: Combatant, a: LegendaryAction, foes: 
     if (a.self && a.flyHalf) {
       const after = applyEvents(s, evs);
       const mover = after.combatants[b.id] as Combatant;
-      return [...evs, ...(foes.some((f) => adjacentFt(distance(hexOf(f), hexOf(mover)), after)) ? retreatMove(after, mover, foes, rng) : [])];
+      return [...evs, ...(foes.some((f) => adjacentFt(uzak166(after, f, mover), after)) ? retreatMove(after, mover, foes, rng) : [])];
     }
     return evs;
   }
@@ -416,7 +425,7 @@ export function retreatMove(s: BattleState, b: Combatant, foes: Combatant[], rng
     const [col, row] = key.split(',').map(Number) as [number, number];
     const to = { col, row };
     if (!freeHex(s, to, b.id)) continue;
-    const d = Math.min(...foes.map((f) => distance(to, hexOf(f))));
+    const d = Math.min(...foes.map((f) => uzak169(s, f, { ...b, pos: to })));
     if (!best || d > best.d) best = { to, d };
   }
   if (!best) return [];
@@ -438,7 +447,7 @@ export function legendarySave(s: BattleState, b: Combatant, a: LegendaryAction, 
   if (a.area) {
     const visible = new Set(foes.map((f) => f.id));
     if (a.area.origin === 'self' && a.area.shape === 'emanation') {
-      const inside = Object.values(s.combatants).filter((c) => c.id !== b.id && c.hp > 0 && c.pos && hexToFt(distance(hexOf(c), hexOf(b)), s) <= a.area!.sizeFt);
+      const inside = Object.values(s.combatants).filter((c) => c.id !== b.id && c.hp > 0 && c.pos && hexToFt(uzak166(s, c, b), s) <= a.area!.sizeFt);
       if (!inside.some((c) => visible.has(c.id)) || inside.some((c) => c.side === b.side && !(a.skipTypes ?? []).includes(c.creatureType ?? ''))) return [];
       r = monsterAreaEvents(s, fake, 0, hexOf(b), null, rng);
     } else {
@@ -447,7 +456,7 @@ export function legendarySave(s: BattleState, b: Combatant, a: LegendaryAction, 
       r = monsterAreaEvents(s, fake, 0, best.aim ?? hexOf(foes[0] as Combatant), null, rng);
     }
   } else {
-    const t = foes.find((f) => hexToFt(distance(hexOf(f), hexOf(b)), s) <= (a.rangeFt ?? 120) && canSee(s, b, f) && !(a.conditions?.length && a.conditions.every((c) => f.conditions.includes(c))));
+    const t = foes.find((f) => hexToFt(uzak166(s, f, b), s) <= (a.rangeFt ?? 120) && canSee(s, b, f) && !(a.conditions?.length && a.conditions.every((c) => f.conditions.includes(c))));
     if (!t) return [];
     r = monsterAttackEvents(s, fake, t, 0, rng);
   }
@@ -481,22 +490,25 @@ export function legendarySave(s: BattleState, b: Combatant, a: LegendaryAction, 
 export function legendaryTeleport(s: BattleState, b: Combatant, a: LegendaryAction, foes: Combatant[], rng: Rng): BattleEvent[] {
   if (!s.map || !b.pos) return [];
   const r = Math.floor(ftToHex(a.ft ?? 60, s));
-  const near = (h: Offset, rad: number) => foes.filter((f) => hexToFt(distance(hexOf(f), h), s) <= rad);
+  const near = (h: Offset, rad: number) => foes.filter((f) => hexToFt(uzak166(s, f, { ...b, pos: h }), s) <= rad);
   const burstR = a.burst?.radiusFt ?? 10;
   const cand: Offset[] = [];
   const size = sizeOfMap(s);
   for (let row = 0; row < size.rows; row++) for (let col = 0; col < size.cols; col++) {
     const h = { col, row };
     if (distance(h, hexOf(b)) > r || sameHex(h, hexOf(b)) || !freeHex(s, h, b.id)) continue;
+    // MESAFE-GOVDE-3 (169+ ince ızgara): varışta bütün gövde sığar.
+    if (govde169On(s) && !govdeSigar169(s, b, h, (x) => terrainAt(s, x).movement === 'normal')) continue;
     cand.push(h);
   }
   if (!cand.length) return [];
   let to: Offset;
   if (a.away) {
     if (!near(hexOf(b), burstR).length) return [];
-    to = cand.sort((x, y) => Math.min(...foes.map((f) => distance(hexOf(f), y))) - Math.min(...foes.map((f) => distance(hexOf(f), x))))[0] as Offset;
+    const enYakin = new Map(cand.map((h) => [h, Math.min(...foes.map((f) => uzak169(s, f, { ...b, pos: h })))]));
+    to = cand.sort((x, y) => (enYakin.get(y) as number) - (enYakin.get(x) as number))[0] as Offset;
   } else {
-    const scored = cand.map((h) => ({ h, n: near(h, burstR).length, al: Object.values(s.combatants).filter((c) => c.side === b.side && c.id !== b.id && c.pos && hexToFt(distance(hexOf(c), h), s) <= burstR).length }))
+    const scored = cand.map((h) => ({ h, n: near(h, burstR).length, al: Object.values(s.combatants).filter((c) => c.side === b.side && c.id !== b.id && c.pos && hexToFt(uzak166(s, c, { ...b, pos: h }), s) <= burstR).length }))
       .filter((x) => x.n >= 2 && x.al === 0).sort((x, y) => y.n - x.n);
     if (!scored[0]) return [];
     to = scored[0].h;
@@ -505,7 +517,7 @@ export function legendaryTeleport(s: BattleState, b: Combatant, a: LegendaryActi
   const out: BattleEvent[] = [{ type: 'teleported', actorId: b.id, from, to, label: a.tr }];
   const center = a.burst?.at === 'dest' ? to : from;
   for (const c of Object.values(s.combatants)) {
-    if (c.id === b.id || c.hp <= 0 || !c.pos || hexToFt(distance(hexOf(c), center), s) > burstR || !a.burst) continue;
+    if (c.id === b.id || c.hp <= 0 || !c.pos || hexToFt(uzak166(s, c, { ...b, pos: center }), s) > burstR || !a.burst) continue;
     if (a.burst.at === 'dest' && c.side === b.side) continue;
     out.push(a.burst.save
       ? saveEffect(c, 'legendaryActions', `${a.tr}`, a.burst.save, a.dc ?? 15, rng, { hit: { dice: a.burst.dice, type: a.burst.type, halfOnSave: !!a.burst.half } })

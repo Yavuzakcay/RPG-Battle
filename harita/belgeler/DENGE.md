@@ -13,6 +13,20 @@
 - **Zincir karar bekliyor:** dinlenmesiz altı savaşın hedefi birikimli 90/80/70/50/40/30. Ayar düğmeleri en alttayken bile 24 zincirde 100/88/33/13/0/0. Neden: parti yapay zekâsı büyük slotlarını ilk üç savaşta bitiriyor.
 - **Kara Malek kilidi:** bitmeyen 32 savaşta tek kişi ayakta; büyüsüz silahı bağışıklığa takılıyor, Kara'nın da slotu bitmiş oluyor. Düzeltilirse yeniden ölçülmeli.
 
+## Not: MESAFE-GOVDE, üç boss yoklaması (2026-12-22, kural sürümü 164–166) — yalnız not, ayar yok
+
+3 ft (v2) ızgarada gövdeden ölçüm ve çağrı yeri düzeltmelerinin (165, 166) üç çağırıcı bossa etkisi. Normal, 10 tohum; parti kazanması. 10 tohum kesin sonuç değil (bir savaş = 10 puan).
+Hedef Normal %45–65. Komut: `npx vite-node src/sim/yeniDengeRun.ts -- 10 --id leech-mother --zorluk normal --kural-surumu 166`.
+
+| Boss | Liste (parti) | 164 | 165 | 166 | Hedefe göre |
+|---|---|---|---|---|---|
+| Bone Keeper | ×2 + Ghoul ×3 (sv. 9) | %100 | %100 | %100 | çok kolay |
+| Leech Mother | ×2 (sv. 8) | %0 | %40 | %20 | zor |
+| Walking Grove | ×4 (sv. 9) | %0 | %0 | %0 | çok zor |
+
+165'te üçü de çağırmaya başladı; Leech Mother eylemini çağırmaya harcadığı için 164'e göre kolaylaştı. 165 → 166 farkı (iki savaş) ölçüm belirsizliğinin içinde.
+3 ft'te listeler zaten hedefin dışındaydı; liste ayarı ve 100 tohumluk ölçüm ayrı işe kalır.
+
 ## Not: Alfa Genç ve Yetişkin, 162 ölçümü (2026-12-22) — yalnız ölçüm, ayar yok
 
 BATIK-KILIT-161 sonrası. 30 tohum (1–30), Normal, hazırlıklı, `k18-fighter` / `k18-wizard`; 160 sütunu aynı tohumlarla. İki partinin

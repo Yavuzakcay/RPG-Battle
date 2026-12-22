@@ -97,6 +97,8 @@ import { hiddenTo } from './k74Surum';
 import { attackCtx96 } from './genel96';
 import { te99On } from './te99Surum';
 import { bumerangProblem, bumerangThrowEvents } from './bumerang';
+import { cevre166, uzak166 } from './mesafe166';
+import { govde169On } from './govde169';
 
 const profileOf = (c: Combatant) => damageProfile(c);
 
@@ -622,7 +624,8 @@ export function inAura(state: BattleState, caster: Combatant, victimAt: Offset |
   const r = auraRadius(caster, state);
   if (r === null) return false;
   if (!state.map) return heightOf(state, caster) === heightOf(state, victim);
-  return !!victimAt && !!casterAt && distance(victimAt, casterAt) <= r;
+  // MESAFE-GOVDE-2 (166+ ince ızgara): yayılım gövdeden gövdeye.
+  return !!victimAt && !!casterAt && uzak166(state, { ...victim, pos: victimAt }, { ...caster, pos: casterAt }) <= r;
 }
 
 /** Yayılımın içinden geçmek: hız yarıya iner (altıgen maliyeti iki katı). */
@@ -748,7 +751,8 @@ export function executeSecondWind(state: BattleState, actor: Combatant, rng: Rng
 export function weaponHexNear(state: BattleState, target: Combatant, from: Offset | null | undefined): Offset | undefined {
   if (!state.map || !target.pos) return undefined;
   const size = { cols: state.map.tiles[0]?.length ?? 0, rows: state.map.tiles.length };
-  const around = neighbors(target.pos, size);
+  // MESAFE-GOVDE-3 (169+ ince ızgara): hedefin gövdesinin yanındaki altıgenler.
+  const around = govde169On(state) ? cevre166(state, target, target.pos, 1, size).filter((h) => uzak166(state, target, h) === 1) : neighbors(target.pos, size);
   if (!from) return around[0];
   return [...around].sort((a, b) => distance(a, from) - distance(b, from))[0];
 }
@@ -784,8 +788,8 @@ export function executeFollowup(state: BattleState, actor: Combatant, targetId: 
   if (conc.turn === turnKey(state)) return fail(`${spell.name} sonraki turlarda sürdürülür.`);
   // Kuyruk A6: gücün/ruhun yer değiştirme menzili veride (`lingerMoveFt`; Spiritual Weapon 20 ft, Conjure Fey 30 ft).
   const reachHex = ftToHex(spell.mechanics.lingerMoveFt ?? 20, state) + 1;
-  if (state.map && conc.pos && target.pos && distance(conc.pos, target.pos) > reachHex) {
-    return fail(`Hedef güce uzak: güç ${spell.mechanics.lingerMoveFt ?? 20} ft gidip yanındakine saldırır (${distance(conc.pos, target.pos)} altıgen).`);
+  if (state.map && conc.pos && target.pos && uzak166(state, conc.pos, target) > reachHex) {
+    return fail(`Hedef güce uzak: güç ${spell.mechanics.lingerMoveFt ?? 20} ft gidip yanındakine saldırır (${uzak166(state, conc.pos, target)} altıgen).`);
   }
   const m = spell.mechanics;
   const env = getEnvironment(state.environmentId);

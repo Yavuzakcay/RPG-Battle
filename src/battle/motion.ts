@@ -16,7 +16,7 @@ import { yakindaOn } from './yakindaSurum';
 import { applyEvents } from './reduce';
 import { auraStepEvents } from './features';
 import { zoneStepEvents } from './zones';
-import { enterHexEvents, hitEffect } from './maprules';
+import { hitEffect } from './maprules';
 import { forcedMoveEvents, pushOutcome } from './forced';
 import { teleportEvent, teleportHexes, teleportProblem, type TeleportSpec } from './teleport';
 import { globalRule } from './ruleControl';
@@ -24,7 +24,7 @@ import { houseRule } from './houseRules';
 import { ruleVersion } from './ruleVersion';
 import { isAirborne } from './flight';
 import { cageStepBlocked, cageTeleport } from './forcecage';
-import { occupantAt } from './movement';
+import { arrivalEnterEvents, occupantAt } from './movement';
 import { bodyAt, isMultiHex53 } from './body';
 import { rollTag, type Rng } from '../rules/dice';
 import { resolveSave } from '../rules/attack';
@@ -32,6 +32,7 @@ import { saveDice } from './effectDice';
 import { distance, neighbors, offsetToAxial, type Offset } from '../rules/hex';
 import type { BattleEvent, BattleState, Combatant } from './types';
 import motionData from '../../data/hareket.json';
+import { mesafe166On, uzak166 } from './mesafe166';
 
 export const MOTION = motionData;
 export const MOTION_VERSION = motionData.surum;
@@ -53,7 +54,7 @@ export function arrivalEvents(after: BattleState, id: string, from: Offset, to: 
   const push = (evs: BattleEvent[]) => { out.push(...evs); cur = applyEvents(cur, evs); };
   const me = cur.combatants[id];
   if (!me) return out;
-  if (me.hp > 0 || me.regenPending) push(enterHexEvents(cur, me, to, rng).events);
+  if (me.hp > 0 || me.regenPending) push(arrivalEnterEvents(cur, me, null, to, rng));
   if ((cur.combatants[id]?.hp ?? 0) > 0) push(auraStepEvents(cur, id, from, to, rng));
   if ((cur.combatants[id]?.hp ?? 0) > 0) push(zoneStepEvents(cur, id, from, to, rng));
   return out;
@@ -162,6 +163,12 @@ function pushResist(state: BattleState, targetId: string, by: string, rng: Rng):
   return r.success ? [{ type: 'map_note', text: `${t.name}: zorla harekete direndi (STR ${r.total} / DC ${dc})` }] : null;
 }
 
+/** Çekmenin kaynağında (`origin` = çekenin çapası) duran yaratık hedefe gövdeden bitişik mi. */
+function cekenBitisik(state: BattleState, t: Combatant, origin: Offset | undefined): boolean {
+  const src = origin && Object.values(state.combatants).find((c) => c.id !== t.id && c.pos?.col === origin.col && c.pos.row === origin.row && !c.riding && !c.summon?.gone);
+  return !!src && uzak166(state, src, t) <= 1;
+}
+
 /**
  * Tek zorla hareket girişi. `feet` 5'in katı; her adım ayrı `pushed` + varış kuralları. Adım engelde kalırsa (duvar, nesne,
  * yaratık, harita kenarı) hareket biter ve çarpma kuralı açıksa hasar uygulanır. Lav/düşme gibi adımdan sonra durur.
@@ -191,6 +198,8 @@ export function forcedMove(state: BattleState, targetId: string, mode: ForcedMod
     const t = current.combatants[targetId];
     if (!t?.pos || t.hp <= 0 || t.life === 'dead') break;
     const here = t.pos;
+    // MESAFE-GOVDE-2 (166+ ince ızgara): çekilen, çekenin gövdesine bitişince durur (çapaya değil; kendisine çarpmaz).
+    if (mode === 'pull' && mesafe166On(current) && cekenBitisik(current, t, o.origin)) break;
     const nx = nextHex(current, here, mode, o);
     if (nx === null) break;
     const out = nx === 'edge' || cageStepBlocked(current, here, nx) ? null : pushOutcome(current, t, here, nx);

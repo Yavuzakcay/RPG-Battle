@@ -9,7 +9,7 @@ import { spells, type Spell } from '../data';
 import type { SpellMechanics } from '../data/types';
 import { execute, type BattleState, type Combatant, type Command } from '../battle';
 import { summonDef } from '../battle/summons';
-import { axialToOffset, distance, isInside, offsetToAxial, withinRange, type Offset } from '../rules/hex';
+import { axialToOffset, isInside, offsetToAxial, withinRange, type Offset } from '../rules/hex';
 import { ftToHex, hexToFt, type HexScaleSrc } from '../rules/hexScale';
 import { pickArea, type AreaPick, type AreaTargetSpec } from '../battle/areaAttack';
 import { mechanicsAt } from '../battle/spellVersion';
@@ -22,6 +22,7 @@ import { teleportHexes } from '../battle/teleport';
 import { freeCast } from '../battle/economy';
 import { airCenterProblem, airSpanFt, cylinderHeightFt, inAirSpan } from '../battle/airArea';
 import { cloudOf, cloudPointProblem, stormSourceOf } from '../battle/cloud';
+import { uzak166 } from '../battle/mesafe166';
 
 export interface Point {
   x: number;
@@ -219,7 +220,7 @@ export function featureTeleportHexes(state: BattleState, actorId: string, featur
     const out: Offset[] = [];
     for (let row = 0; row < state.map.tiles.length; row++) {
       for (let col = 0; col < (state.map.tiles[row]?.length ?? 0); col++) {
-        if (hexToFt(distance(actor.pos, { col, row }), state) <= e.rangeFt) out.push({ col, row });
+        if (hexToFt(uzak166(state, actor, { col, row }), state) <= e.rangeFt) out.push({ col, row });
       }
     }
     return out;
@@ -239,7 +240,7 @@ export function summonHexes(state: BattleState, actorId: string, spell: Spell, c
   for (let row = 0; row < rows; row++) {
     for (let col = 0; col < cols; col++) {
       const at = { col, row };
-      if (hexToFt(distance(actor.pos, at), state) > def.rangeFt) continue;
+      if (hexToFt(uzak166(state, actor, at), state) > def.rangeFt) continue;
       const cmd: Command = { type: 'cast_spell', actorId, spellName: spell.name, targetHex: at, ...(choice ? { choice } : {}) };
       if (execute(state, cmd, contextFor(state, actorId), () => 0.5).ok) out.push(at);
     }

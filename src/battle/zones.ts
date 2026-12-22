@@ -62,6 +62,9 @@ import { START_PULL } from './zoneHooks';
 import { te99On } from './te99Surum';
 import { karar104On } from './karar104Surum';
 import { ftToHex, hexesWithin, hexToFt } from '../rules/hexScale';
+import { around165, hexGap165 } from './mesafe165';
+import { uzak166 } from './mesafe166';
+import { ayak169 } from './govde169';
 
 type CastCommand = Extract<Command, { type: 'cast_spell' }>;
 
@@ -88,16 +91,23 @@ const sizeOf = (state: BattleState) => ({ cols: state.map?.tiles[0]?.length ?? 0
 /** Alanın şu anki altıgenleri (yürüyen alanda bağlı yaratığın çevresi). */
 export function zoneHexes(state: BattleState, z: SpellZone, anchorAt?: Offset | null): Offset[] {
   if (!z.anchorId) return z.hexes;
-  const at = anchorAt !== undefined ? anchorAt : state.combatants[z.anchorId]?.pos ?? null;
-  return at ? withinRange(at, z.radius ?? 1, sizeOf(state)) : [];
+  const owner = state.combatants[z.anchorId];
+  const at = anchorAt !== undefined ? anchorAt : owner?.pos ?? null;
+  if (!at) return [];
+  // 165+ ince ızgara: yayılım bağlı yaratığın gövdesinin çevresi (çapadan ölçülünce Large ruhun 5 ft'i kendi gövdesinde kalıyordu).
+  return owner ? around165(state, owner, at, z.radius ?? 1, sizeOf(state)) : withinRange(at, z.radius ?? 1, sizeOf(state));
 }
 
 /** Altıgen alanda mı. Bağlı alanda uzaklıkla (listeyi kurmadan; `zoneHexes` ile aynı sonuç, YZ süresi: MAHSER-YOL-A PR2). */
 const inZone = (state: BattleState, z: SpellZone, at: Offset | null, anchorAt?: Offset | null): boolean => {
   if (!at) return false;
   if (!z.anchorId) return z.hexes.some((h) => sameHex(h, at));
-  const c = anchorAt !== undefined ? anchorAt : state.combatants[z.anchorId]?.pos ?? null;
-  return !!c && isInside(at, sizeOf(state)) && distance(c, at) <= (z.radius ?? 1);
+  const owner = state.combatants[z.anchorId];
+  const c = anchorAt !== undefined ? anchorAt : owner?.pos ?? null;
+  if (!c || !isInside(at, sizeOf(state))) return false;
+  const r = z.radius ?? 1;
+  // Çapadan içerideyse gövdeden de içeridedir (gövde hesabı yalnız gerekince).
+  return distance(c, at) <= r || (!!owner && hexGap165(state, owner, c, at) <= r);
 };
 
 /** Kuyruk 43: yaratığın `at` çapasındaki gövdesinin herhangi bir altıgeni alanda mı (tek altıgenlide `inZone`). */
@@ -347,7 +357,8 @@ export function vortexOf(state: BattleState, c: Combatant): { center: Offset; dc
   if (!c.pos || !globalRule(state, 'spellsK19')) return null;
   for (const z of state.map?.zones ?? []) {
     const v = zoneSpecOf(z)?.vortex;
-    if (v && z.center && z.hexes.some((h) => sameHex(h, c.pos as Offset)) && isLiquidTile(tileTerrain(state, c.pos))) return { center: z.center, dc: z.dc, zone: z, pull: v.pull };
+    // MESAFE-GOVDE-3 (169+ ince ızgara): gövdenin herhangi bir altıgeni girdabın suyunda.
+    if (v && z.center && ayak169(state, c).some((b) => z.hexes.some((h) => sameHex(h, b)) && isLiquidTile(tileTerrain(state, b)))) return { center: z.center, dc: z.dc, zone: z, pull: v.pull };
   }
   return null;
 }
@@ -359,7 +370,9 @@ function vortexPullEvents(state: BattleState, c: Combatant): BattleEvent[] {
   let at = c.pos;
   const size = sizeOf(state);
   for (let i = 0; i < v.pull && !sameHex(at, v.center); i++) {
-    const next = neighbors(at, size).filter((h) => distance(h, v.center) < distance(at, v.center) && !Object.values(state.combatants).some((o) => o.id !== c.id && o.hp > 0 && o.pos && sameHex(o.pos, h)) && tileTerrain(state, h).movement !== 'blocked')
+    // 169+ ince ızgara: çekilen gövdenin hiçbir altıgeni engele ya da başka gövdeye girmez.
+    const bos = (h: Offset) => !Object.values(state.combatants).some((o) => o.id !== c.id && o.hp > 0 && o.pos && ayak169(state, o).some((b) => sameHex(b, h))) && tileTerrain(state, h).movement !== 'blocked';
+    const next = neighbors(at, size).filter((h) => distance(h, v.center) < distance(at, v.center) && ayak169(state, { ...c, pos: h }).every(bos))
       .sort((a, b) => distance(a, v.center) - distance(b, v.center))[0];
     if (!next) break;
     out.push({ type: 'pushed', targetId: c.id, from: at, to: next, by: v.zone.casterId });
@@ -636,7 +649,7 @@ function castHexes(state: BattleState, actor: Combatant, spell: Spell, aim: Offs
   }
   if (cg) {
     if (!aim) return fail(`${spell.name}: hedef altıgen seç.`);
-    if (hexToFt(distance(actor.pos, aim), state) > spell.rangeFt) return fail(`${spell.name}: hedef menzil dışında (${spell.rangeFt} ft).`);
+    if (hexToFt(uzak166(state, actor, aim), state) > spell.rangeFt) return fail(`${spell.name}: hedef menzil dışında (${spell.rangeFt} ft).`);
     return castCageHexes(state, aim, cmd?.choice === 'cage' ? 'bars' : 'box', hexesWithin(cg.barsRadiusFt, state));
   }
   // Kuyruk K67b (sürüm 51, Dancing Lights): ayrı ışık noktaları (en çok 4, `targetHexes`) ya da birleşik biçim (tek nokta).

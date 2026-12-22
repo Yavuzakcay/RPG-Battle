@@ -15,6 +15,8 @@ import { registerCommandEnd } from './turnHooks';
 import { formMonsterId } from './shapeMonsterCore';
 import type { SurfaceKind } from './types';
 import type { BattleEvent, BattleState, SpellZone } from './types';
+import { govde169On } from './govde169';
+import { govdeSigar169 } from './cagriYeri165';
 
 /** Etiketin (saldırı adı ya da yetenek adı) `alanBirak` kaydı. */
 function leaveOf(state: BattleState, actorId: string, label: string) {
@@ -53,7 +55,8 @@ export function areaLeaveEvents(state: BattleState, events: BattleEvent[]): Batt
     }
     if (spec.tasi && actor.pos) {
       const far = [...e.hexes].sort((x, y) => distance(y, actor.pos as Offset) - distance(x, actor.pos as Offset))
-        .find((h) => !occupantAt(state, h, actor.id) && terrainAt(state, h).movement === 'normal');
+        .find((h) => !occupantAt(state, h, actor.id) && terrainAt(state, h).movement === 'normal'
+          && (!govde169On(state) || govdeSigar169(state, actor, h, (x) => terrainAt(state, x).movement === 'normal')));
       if (far) out.push({ type: 'teleported', actorId: actor.id, from: actor.pos, to: far, label: e.label });
     }
   }

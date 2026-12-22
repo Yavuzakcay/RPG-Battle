@@ -4,11 +4,12 @@
  * silah/saldırısı yok), yalnız bitişik, boş, eğitimli (kontrollü) dost bineğe, yalnız düşman bir hareket turundan uzaktayken.
  * İnme: binek ağır yaralıysa (can ≤ `INME_CAN`).
  */
-import { distance } from '../../rules/hex';
 import { adjacentFt, ftToHex } from '../../rules/hexScale';
 import { mountControlled } from '../binekMb2';
 import { k75On } from '../k75Surum';
 import type { BattleState, Combatant, Command } from '../types';
+import { uzak166 } from '../mesafe166';
+import { uzak169 } from '../govde169';
 
 /** Bineğin canı bu oranın altındaysa binici iner. */
 export const INME_CAN = 0.25;
@@ -27,12 +28,12 @@ export function mountDecision(state: BattleState, actor: Combatant, ok: (c: Comm
   if (actor.movementUsed > 0 || !meleeOnly(actor)) return null;
   const foes = Object.values(state.combatants).filter((c) => c.side !== actor.side && c.hp > 0 && c.pos && !c.summon?.gone);
   if (!foes.length) return null;
-  const nearest = Math.min(...foes.map((f) => distance(actor.pos!, f.pos!)));
+  const nearest = Math.min(...foes.map((f) => uzak169(state, actor, f)));
   // Düşman kendi hızıyla zaten ulaşılabilir uzaklıktaysa binmeye hareket harcanmaz.
   if (nearest <= Math.floor(ftToHex(actor.speed, state))) return null;
   for (const m of Object.values(state.combatants)) {
     if (m.side !== actor.side || m.hp <= 0 || m.rider || m.id === actor.id || !m.pos || !mountControlled(m)) continue;
-    if (!adjacentFt(distance(actor.pos, m.pos), state)) continue;
+    if (!adjacentFt(uzak166(state, actor, m), state)) continue;
     const cmd: Command = { type: 'mount', actorId: actor.id, mountId: m.id };
     if (ok(cmd)) return cmd;
   }

@@ -50,6 +50,7 @@ import type { BattleEvent, BattleState, Combatant } from './types';
 import { formMonsterId } from './shapeMonsterCore';
 import { saveVs } from './te99Surum';
 import { ftToHex, hexToFt } from '../rules/hexScale';
+import { uzak166 } from './mesafe166';
 
 export type AreaTargetSpec = AreaSpec & { targets: 'all' | 'enemies' };
 
@@ -350,7 +351,7 @@ export function bestAim(state: BattleState, actor: Combatant, spec: AreaTargetSp
       const aim = { col, row };
       if (foeHexes && !foeHexes.has(`${col},${row}`)) continue;
       if (sameHex(aim, actor.pos)) continue;
-      if (spec.origin === 'point' && hexToFt(distance(actor.pos, aim), state) > rangeFt) continue;
+      if (spec.origin === 'point' && hexToFt(uzak166(state, actor, aim), state) > rangeFt) continue;
       // Yaratıktan çıkan alanda yön için yalnızca alanın boyu kadar uzaklıktaki (ya da kenardaki) altıgenler yeter.
       if (spec.origin === 'self' && distance(actor.pos, aim) > Math.max(1, Math.floor(ftToHex(spec.sizeFt, state)))) continue;
       const pick = pickArea(state, actor, spec, rangeFt, aim, undefined, undefined, lofMemo);

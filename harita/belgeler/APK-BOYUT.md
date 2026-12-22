@@ -173,3 +173,35 @@ Play Console yardımı paket başına 1,5 GB ve temel + install-time toplam 4 GB
 **Öneri (uygulandı):** A jetonlarla tamamlandı (`characters` 256 px, `monsters`, `boss` → `acik`; `characters/kucuk` kapalı):
 zip 180,6 MiB, sınırın ≈19 MiB altı, ek mühendislik yok. B planı içerik büyüyünce (her yeni jeton seti ≈1–3 MB; ≈20 MiB pay) kabukla birlikte uygulanır; build:apk'ın
 raporu sınırı izler. C'nin v1 harita kalemi bekletilir.
+
+## 6. EFEKT-KESIM-1 sonrası (2026-12-22)
+
+53 yeni efekt şeridi (33 büyü, 20 nefes). Ölçüm: yeni dosyalar `apk-sikistir.mjs`'in `efekt` kuralıyla (q85, effort 5) ayrı bir klasörde sıkıştırıldı; dosyalar birbirinden bağımsız
+işlendiği için fark tam yapıdakiyle aynıdır. Tam `build:apk` çalıştırılmadı.
+
+| | MiB |
+|---|---:|
+| Ham (`public/efekt/`, web yapısı) | 6,53 |
+| APK sıkıştırmasından sonra (53 dosyanın 38'i küçüldü) | 6,33 |
+| zip -9 (AAB indirmesine yakın) | 6,33 |
+| Paketlenen veri (`efekt-e2.json`, `efekt-baglama.json`; zip öncesi) | ≈ 0,02 |
+
+≈18 MiB'lik paydan ≈11,7 MiB kalır. Efekt başına ortalama 0,12 MiB: aynı ayarla 40 efekt daha ≈4,8 MiB, pay ≈6,9 MiB'a iner.
+
+**Karar (kullanıcı, 2026-12-22, EFEKT-KESIM-1b):** 2 ve 3 (yeni sayfalarda 192/256 px, 6 kare) kabul; 1 (q75) şimdilik yok. EFEKT-KESIM-1b sonrası 53 dosyanın ham boyutu 6,51 MiB.
+
+**Öneri:**
+
+| Seçenek | 53 dosya, MiB | Not |
+|---|---:|---|
+| Bugünkü (kesim q86, alfa q90) | 6,53 | |
+| q80, alfa q90 | 5,97 | SSIM ort. 0,9984, en düşük 0,9950 |
+| **q75, alfa q80** | **5,26** | SSIM ort. 0,9969, en düşük 0,9904; bugünkü `esya` kuralının ölçülen kaybından az |
+| q70, alfa q75 | 4,55 | SSIM ort. 0,9960, en düşük 0,9889 |
+| Yalnız 13 nefes konisi 320 → 256 px | 5,72 | koniler 2,19 → 1,38; q75 ile 1,12 |
+
+1. `data/apk-sikistirma.json` `efekt` kuralı q75, alfa q80: yalnız APK küçülür (≈1,3 MiB bu 53 dosyada), web ve `public/` aynı kalır. Açmadan önce `--ornek` sayfasına gözle bakılmalı.
+2. Yeni sayfalarda kare boyu: jeton üstü efekt 192 px, alan ve koni 256 px; 320 px yalnız ekranda gerçekten büyük görünen tek tük efekte.
+3. Kare sayısı 6; 8 kare yalnız patlama gibi hızlı değişen satırlarda. Boyut kare sayısıyla doğru orantılı büyüyor.
+
+SSIM, depodaki webp'ye göre ölçüldü (ham sayfaya göre değil). Yeni efektler bu üç ayarla yaklaşık 0,07 MiB'a iner (tahmin): 40 efekt ≈3 MiB.

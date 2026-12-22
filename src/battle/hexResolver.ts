@@ -39,6 +39,7 @@ import { terrainSpellEvents } from './terrainSpell';
 import { freeHexVersionOn } from './freeHexSurum';
 import { alevYayilmaOn } from './alevYayilmaSurum';
 import type { BattleEvent, BattleState, Side, SpellZone, SurfaceKind, SurfaceReaction } from './types';
+import { ayak169 } from './govde169';
 
 export const RESOLVER_VERSION = 26;
 type Gate = { tur: 'srd' | 'ev' | 'anahtar' | 'anahtarDegil'; id?: string };
@@ -362,7 +363,8 @@ export function incomingOf(next: BattleState, events: BattleEvent[]): Incoming[]
     }
     return null;
   };
-  const pos = (id: string) => next.combatants[id]?.pos;
+  // MESAFE-GOVDE-3 (169+ ince ızgara): element yaratığın gövdesinin bütün altıgenlerine değer (olay başına tek girdi: bir kez).
+  const pos = (id: string) => { const h = ayak169(next, next.combatants[id]); return h.length ? h : null; };
   events.forEach((e, i) => {
     if (e.type === 'spell_cast' && e.area?.parts?.length) {
       for (const p of e.area.parts) {
@@ -380,28 +382,28 @@ export function incomingOf(next: BattleState, events: BattleEvent[]): Incoming[]
       if (ek) out.push({ kind: 'element', element: ek, hexes: e.hexes, actorId: e.actorId, dc: e.dc ?? 10, damage: firstRaw(i + 1, e.damageType), hitIds: e.targetIds, label: e.label });
     } else if (e.type === 'attack_resolved' && e.hit) {
       const p = pos(e.targetId);
-      if (p) out.push({ kind: 'element', element: e.damageType, hexes: [p], actorId: e.actorId, dc: next.combatants[e.actorId]?.spellSaveDc ?? 10, damage: e.rawDamage, hitIds: [e.targetId], label: e.label });
+      if (p) out.push({ kind: 'element', element: e.damageType, hexes: p, actorId: e.actorId, dc: next.combatants[e.actorId]?.spellSaveDc ?? 10, damage: e.rawDamage, hitIds: [e.targetId], label: e.label });
       // Görev YAKINDA-SIFIR (136+): isabetin farklı türlü ek hasarları da kendi elementiyle.
-      if (p && yakindaOn(next)) for (const x of e.extra ?? []) if (x.type && x.type !== e.damageType) out.push({ kind: 'element', element: x.type, hexes: [p], actorId: e.actorId, dc: next.combatants[e.actorId]?.spellSaveDc ?? 10, damage: x.raw, hitIds: [e.targetId], label: x.label });
+      if (p && yakindaOn(next)) for (const x of e.extra ?? []) if (x.type && x.type !== e.damageType) out.push({ kind: 'element', element: x.type, hexes: p, actorId: e.actorId, dc: next.combatants[e.actorId]?.spellSaveDc ?? 10, damage: x.raw, hitIds: [e.targetId], label: x.label });
     } else if ((e.type === 'save_resolved' || e.type === 'effect_tick') && e.zoneId && e.damageType && e.damageRolls.length) {
       // Mekanik matris B20 (sürüm 83+; olayda `zoneId`): alan tetiğinin hasarı (Wall of Fire, Blade Barrier, Incendiary Cloud,
       // Storm of Vengeance …) değdiği yaratığın altıgeninde hasar türünde element; tablonun bütün satırları (yalnız "geniş" değil).
       const p = pos(e.targetId);
       const z = next.map?.zones?.find((x) => x.id === e.zoneId);
       const raw = e.type === 'save_resolved' ? e.rawDamage : e.damageRolls.reduce((n, x) => n + x, 0);
-      if (p) out.push({ kind: 'element', element: e.damageType, hexes: [p], actorId: e.type === 'save_resolved' ? e.actorId : z?.casterId ?? 'harita',
+      if (p) out.push({ kind: 'element', element: e.damageType, hexes: p, actorId: e.type === 'save_resolved' ? e.actorId : z?.casterId ?? 'harita',
         dc: e.type === 'save_resolved' ? e.dc : z?.dc ?? 10, damage: raw, hitIds: [e.targetId], label: e.type === 'save_resolved' ? e.label : e.name });
     } else if (e.type === 'map_effect' && e.rule === 'wallCut' && e.damage?.type && matrisOn(next)) {
       // Mekanik matris B20 (sürüm 83+): duvarın kestiği yaratığın hasarı (Wall of Ice: Cold) değdiği altıgende element.
       const p = pos(e.targetId);
       const z = next.map?.zones?.find((x) => x.name === e.text);
-      if (p) out.push({ kind: 'element', element: e.damage.type, hexes: [p], actorId: z?.casterId ?? 'harita', dc: z?.dc ?? 10, damage: null, hitIds: [e.targetId], label: e.text ?? e.damage.type });
+      if (p) out.push({ kind: 'element', element: e.damage.type, hexes: p, actorId: z?.casterId ?? 'harita', dc: z?.dc ?? 10, damage: null, hitIds: [e.targetId], label: e.text ?? e.damage.type });
     } else if (e.type === 'save_resolved' && e.damageType === 'fire' && e.appliedDamage > 0) {
       const p = pos(e.targetId);
-      if (p) out.push({ kind: 'element', element: 'fire', hexes: [p], actorId: e.actorId, dc: e.dc, damage: null, hitIds: [], label: e.label, genis: true });
+      if (p) out.push({ kind: 'element', element: 'fire', hexes: p, actorId: e.actorId, dc: e.dc, damage: null, hitIds: [], label: e.label, genis: true });
     } else if (e.type === 'map_effect' && e.damage?.type === 'fire' && e.damage.applied > 0) {
       const p = pos(e.targetId);
-      if (p) out.push({ kind: 'element', element: 'fire', hexes: [p], actorId: 'harita', dc: 10, damage: null, hitIds: [], label: e.text ?? 'ateş', genis: true });
+      if (p) out.push({ kind: 'element', element: 'fire', hexes: p, actorId: 'harita', dc: 10, damage: null, hitIds: [], label: e.text ?? 'ateş', genis: true });
     } else if (e.type === 'zone_created' && e.zone.yayilma === undefined && next.map?.zones?.some((z) => z.id === e.zone.id)) {
       // Görev ALEV-YAYILMA (115+): yayılmayla doğan alev çözücünün kendi çıktısı (tur başı yayılması dahil): yeniden işlenmez.
       out.push({ kind: 'zone', zoneId: e.zone.id });

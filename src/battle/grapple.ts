@@ -37,6 +37,8 @@ import { flySpeed } from './flight';
 import { globalRule } from './ruleControl';
 import { saveVs } from './te99Surum';
 import { ftToHex, hexToFt, adjacentFt, adjacentHexes, costHexes, type HexScaleSrc } from '../rules/hexScale';
+import { degenYonler, mesafe166On } from './mesafe166';
+import type { Mesafe165State } from './mesafe165';
 
 const SIZES = ['T', 'S', 'M', 'L', 'H', 'G'] as const;
 /** Hedef boyut sınırına uyuyor mu ("Large or smaller"). */
@@ -165,7 +167,9 @@ function dragSpot(state: BattleState, g: Combatant, c: Combatant, prefer: Offset
 }
 
 /** Hücum tutuyor mu: turdaki son düz koşu en az `feet` ve hedef o yönde bitişik. */
-export function chargeHolds(actor: Combatant, target: Combatant, feet: number, s: HexScaleSrc): boolean {
+export function chargeHolds(actor: Combatant, target: Combatant, feet: number, s: Mesafe165State): boolean {
+  // MESAFE-GOVDE-2 (166+ ince ızgara): hedef koşu yönünde gövdeden bitişik.
+  if (mesafe166On(s)) return !!actor.run && hexToFt(actor.run.hexes, s) >= feet && degenYonler(s, actor, target).includes(actor.run.dir);
   if (!actor.run || !actor.pos || !target.pos || distance(actor.pos, target.pos) !== adjacentHexes(s)) return false;
   return hexToFt(actor.run.hexes, s) >= feet && directionTo(actor.pos, target.pos) === actor.run.dir;
 }

@@ -18,10 +18,12 @@ import { meleeOf } from '../features';
 import { moveCostFn, speedHexes } from '../movement';
 import { landingFt, standAlt, standingOn } from '../stand';
 import { bodyZeminFt } from '../vertical';
-import { distance, hexKey, type Offset } from '../../rules/hex';
+import { hexKey, type Offset } from '../../rules/hex';
 import { adjacentHexes, ftToHex } from '../../rules/hexScale';
 import { foeField } from './climbAi';
 import type { BattleState, Combatant } from '../types';
+import { uzak166 } from '../mesafe166';
+import { uzak169 } from '../govde169';
 
 export const K73A_VERSION = 62;
 export const k73aOn = (s: Pick<BattleState, 'kuralSurumu'>): boolean => (s.kuralSurumu ?? 1) >= K73A_VERSION;
@@ -83,7 +85,6 @@ export function landingWanted(state: BattleState, c: Combatant): number | null {
  */
 export function riseFt(state: BattleState, actor: Combatant, foes: Combatant[]): number | null {
   if (!actor.pos || flySpeed(actor) <= 0) return null;
-  const pos = actor.pos;
   let need = -1;
   for (const f of foes) {
     if (!f.pos || f.hp <= 0 || fliesOrHovers(f)) continue;
@@ -92,7 +93,7 @@ export function riseFt(state: BattleState, actor: Combatant, foes: Combatant[]):
     const r = Math.max(1, Math.floor(ftToHex(m.reachFt, state)));
     // Dikey erişim düzeyi (prizma düzeyi 5 ft; altıgen ölçeğinden bağımsız).
     const rLvl = Math.max(1, Math.floor(m.reachFt / 5));
-    if (distance(f.pos, pos) > speedHexes(f, state) + r) continue;
+    if (uzak166(state, f, actor) > speedHexes(f, state) + r) continue;
     need = Math.max(need, bandOf(f).hi + rLvl + 1);
   }
   if (need < 0) return null;
@@ -105,12 +106,11 @@ export function riseFt(state: BattleState, actor: Combatant, foes: Combatant[]):
 /** Bitişik ya da erişimindeki bir düşman yükselmede fırsat saldırısı yapabilir mi (yaklaşık: yatay 2 altıgen içinde). */
 export function engaged(state: Pick<BattleState, 'hexFeet'>, actor: Combatant, foes: Combatant[]): boolean {
   if (!actor.pos) return false;
-  const pos = actor.pos;
   return foes.some((f) => {
     if (!f.pos || f.hp <= 0) return false;
     const m = meleeOf(f);
     const r = m ? Math.max(1, Math.floor(ftToHex(m.reachFt, state))) : adjacentHexes(state);
-    return distance(f.pos, pos) <= r;
+    return uzak166(state, f, actor) <= r;
   });
 }
 
@@ -129,7 +129,7 @@ export function groundOf(state: BattleState, c: Combatant, at: Offset = c.pos as
 export function highGroundBonus(state: BattleState, actor: Combatant, foes: Combatant[], at: Offset, alt: number): number {
   const mine = groundOf(state, actor, at, alt);
   if (mine === null) return 0;
-  const near = foes.filter((f) => f.pos && f.hp > 0).sort((a, b) => distance(a.pos as Offset, at) - distance(b.pos as Offset, at))[0];
+  const near = foes.filter((f) => f.pos && f.hp > 0).sort((a, b) => uzak169(state, a, { ...actor, pos: at }) - uzak169(state, b, { ...actor, pos: at }))[0];
   if (!near?.pos) return 0;
   const theirs = bodyZeminFt(state, near, near.pos) + (standAlt(state, near) ?? altitudeOf(near));
   return mine - theirs >= HG_FT ? K73A.yuksekZeminPuan : 0;

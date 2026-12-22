@@ -10,12 +10,12 @@
 import data from '../../data/nesne-agirlik.json';
 import tasima from '../../data/tasima.json';
 import { isIncapacitated } from '../rules/conditions';
-import { distance } from '../rules/hex';
 import { fail, finish, type CommandResult } from './common';
 import { OBJECTS } from './objectData';
 import { nesneOn } from './nesneSurum';
 import type { BattleEvent, BattleState, Combatant, MapObject } from './types';
 import { adjacentFt } from '../rules/hexScale';
+import { nesneUzak166, uzak166 } from './mesafe166';
 
 export const AGIRLIK = data;
 export { nesneOn };
@@ -71,7 +71,7 @@ export function liftPlan(state: BattleState, actor: Combatant, obj: MapObject): 
   const mine = freeOf(state, actor, obj.id);
   if (w <= mine) return { helpers: [] };
   const near = Object.values(state.combatants)
-    .filter((c) => c.id !== actor.id && c.side === actor.side && canCarry(c) && c.pos && actor.pos && obj.at && adjacentFt(distance(c.pos, obj.at), state) && adjacentFt(distance(c.pos, actor.pos), state))
+    .filter((c) => c.id !== actor.id && c.side === actor.side && canCarry(c) && c.pos && actor.pos && obj.at && adjacentFt(nesneUzak166(state, c, obj), state) && adjacentFt(uzak166(state, c, actor), state))
     .sort((a, b) => freeOf(state, b, obj.id) - freeOf(state, a, obj.id));
   const helpers: string[] = [];
   let sum = mine;

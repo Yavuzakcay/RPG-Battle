@@ -19,7 +19,6 @@ import { applyEvents } from './reduce';
 import { compelEvents, pfegRepeatAdv } from './mind';
 import { canSee } from './maprules';
 import { ruleVersion } from './ruleVersion';
-import { distance } from '../rules/hex';
 import { lineOfFire } from './cover';
 import { strikeApi } from './reactions';
 import { teleportEvent, teleportHexes } from './teleport';
@@ -30,6 +29,8 @@ import { hexKey, type Offset } from '../rules/hex';
 import type { ActiveEffect, BattleEvent, BattleState, Combatant } from './types';
 import { autoSucceedsType } from './spellVersion';
 import { saveVs } from './te99Surum';
+import { uzak166 } from './mesafe166';
+import { uzak169 } from './govde169';
 
 const profileOf = (c: Combatant) => damageProfile(c);
 
@@ -84,7 +85,7 @@ export function effectTurnStartEvents(state: BattleState, id: string, rng: Rng):
       // Kuyruk S2 (sürüm 41, Phantasmal Force): hasar yalnız hedef yanılsamanın içinde ya da 5 ft yakınındayken.
       if (e.illusionZone && ruleVersion(current) >= 41) {
         const z = current.map?.zones?.find((q) => q.id === e.illusionZone);
-        if (!z || !t.pos || !z.hexes.some((h) => adjacentFt(distance(h, t.pos as Offset), current))) continue;
+        if (!z || !t.pos || !z.hexes.some((h) => adjacentFt(uzak166(current, h, t), current))) continue;
       }
       const st = e.sourceTurnDamage as NonNullable<typeof e.sourceTurnDamage>;
       const d = rollDice(st.dice, rollTag(rng, { kind: 'damage', by: id }));
@@ -169,7 +170,7 @@ export function effectTurnStartEvents(state: BattleState, id: string, rng: Rng):
       const after = applyEvents(current, moved);
       const me = after.combatants[id];
       const src = after.combatants[e.sourceId];
-      const free = e.command === 'approach' && !e.commandPersist && ruleVersion(state) >= 36 && !!me?.pos && !!src?.pos && !adjacentFt(distance(me.pos, src.pos), state);
+      const free = e.command === 'approach' && !e.commandPersist && ruleVersion(state) >= 36 && !!me?.pos && !!src?.pos && !adjacentFt(uzak166(state, me, src), state);
       evs = free ? [...moved, { type: 'effect_ended' as const, targetId: id, effectId: e.id, name: e.name, reason: 'turn' as const }]
         : [...moved, { type: 'turn_lost', actorId: id, label: e.name, command: e.command },
           ...(e.commandPersist ? [] : [{ type: 'effect_ended' as const, targetId: id, effectId: e.id, name: e.name, reason: 'turn' as const }])];
@@ -188,7 +189,7 @@ export function blinkReturnEvents(state: BattleState, id: string, rng: Rng): Bat
   const hexes = teleportHexes(state, c, { rangeFt: 10, sight: false });
   if (!hexes.length) return [];
   const foes = Object.values(state.combatants).filter((x) => x.side !== c.side && x.hp > 0 && x.pos);
-  const safety = (h: Offset) => (foes.length ? Math.min(...foes.map((f) => distance(f.pos as Offset, h))) : 0);
+  const safety = (h: Offset) => (foes.length ? Math.min(...foes.map((f) => uzak169(state, f, { ...c, pos: h }))) : 0);
   const here = safety(c.pos);
   const best = [...hexes].sort((a, b) => safety(b) - safety(a))[0];
   const suggested = best && safety(best) > here ? hexKey(best) : null;
@@ -315,12 +316,12 @@ function berserkTurn(state: BattleState, id: string, e: ActiveEffect, rng: Rng):
   const me0 = state.combatants[id];
   if (!me0?.pos || me0.hp <= 0) return { events: [], skip: false };
   const others = (s: BattleState): Combatant[] => Object.values(s.combatants).filter((c) => c.id !== id && c.hp > 0 && !!c.pos && !c.summon?.gone && !c.offFloor);
-  const near60 = others(state).filter((c) => hexToFt(distance(me0.pos as Offset, c.pos as Offset), state) <= 60);
+  const near60 = others(state).filter((c) => hexToFt(uzak166(state, me0, c), state) <= 60);
   if (!near60.length) return { events: [{ type: 'effect_ended', targetId: id, effectId: e.id, name: e.name, reason: 'expired' }], skip: false };
   const nearest = (s: BattleState): Combatant | undefined => {
     const me = s.combatants[id];
     if (!me?.pos) return undefined;
-    const list = others(s).map((c) => ({ c, d: distance(me.pos as Offset, c.pos as Offset) }));
+    const list = others(s).map((c) => ({ c, d: uzak166(state, me, c) }));
     if (!list.length) return undefined;
     const min = Math.min(...list.map((x) => x.d));
     const ties = list.filter((x) => x.d === min).map((x) => x.c);
