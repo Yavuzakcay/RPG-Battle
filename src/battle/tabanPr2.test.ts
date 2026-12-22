@@ -115,6 +115,12 @@ describe('Elmas Kabuk', () => {
     expect(can(smite(sahne(12), 1))).toBe(8);
     // Force isabet geçer ama eşiğe sayılmaz: 8 force + 4 radiant → yalnız force.
     expect(can(smite(sahne(8, 'force'), 2))).toBe(8);
+    // Kendiliğinden isabet (Magic Missile gibi zarsız olay) Smite sayılmaz: önceki isabetin toplamına eklenmez.
+    const once = sahne(5); const iz = once.combatants[pal.id]!.economy.kabukVurus;
+    expect(iz).toMatchObject({ ham: 5, yakin: true });
+    const mm: BattleEvent = { type: 'attack_resolved', actorId: pal.id, targetId: b.id, label: 'Magic Missile (otomatik isabet)', mode: 'normal', reasons: [], d20: [], natural: 0, total: 0, targetAc: 14, hit: true, critical: false,
+      fumble: false, damageRolls: [4], rawDamage: 4, appliedDamage: 4, damageType: 'force', damageNote: null, targetHpAfter: b.hp - 4, effects: [] };
+    expect(applyEvents(once, [mm]).combatants[pal.id]!.economy.kabukVurus).toMatchObject({ ham: 0, kesilen: 0, yakin: false });
     // Başka saldıranın isabeti sayılmaz.
     const baska = sahne(6); const pc = baska.combatants[pal.id]!;
     expect(can(smite({ ...baska, combatants: { ...baska.combatants, [pc.id]: { ...pc, economy: { ...pc.economy, kabukVurus: undefined } } } } as BattleState, 2))).toBe(0);

@@ -3,6 +3,7 @@
  * `npx vite-node src/sim/tabanOlcumRun.ts -- [savaş] [--id cebin,hodbin,yavuz,duru] [--seviye 20] [--parti standart] [--tohum N] [--tabansiz] [--iz]`
  * Çıktı: bossun karar süresi (telefon bütçesi `data/yapay-zeka.json` `butce`), kullandığı eylemler ve Elmas Kabuk "zırh" satırı.
  */
+import { smiteOlayi } from '../battle/elmasKabuk';
 import { aiStats, resetAiStats } from '../battle/ai/preview';
 import aiData from '../../data/yapay-zeka.json';
 import { createMapBattle, planParticipants } from '../app/setup';
@@ -66,8 +67,8 @@ for (const id of ids) {
         const fx = (e as { effects?: Array<{ kind: string; effectId?: string; amount?: number }> }).effects?.find((q) => q.kind === 'reduced' && q.effectId === 'elmas-kabuk');
         const kes = fx?.amount ?? 0;
         if (e.type === 'attack_resolved') {
-          // PR2b: zarsız olay (Smite) son isabetin ekidir: ayrı saldırı sayılmaz; toplam eşiği geçip geri dönen hasar kesilenden düşer.
-          if (e.d20.length === 0) {
+          // PR2b: Smite son isabetin ekidir: ayrı saldırı sayılmaz; toplam eşiği geçip geri dönen hasar kesilenden düşer.
+          if (smiteOlayi(e)) {
             const geri = (e.extra ?? []).reduce((n, q) => n + q.applied, 0);
             ham += e.rawDamage; kesilen += kes - geri; islenen += e.appliedDamage - kes;
             if (sonSifir && e.appliedDamage - kes > 0) { sifir--; sonSifir = false; }
