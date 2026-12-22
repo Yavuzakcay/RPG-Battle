@@ -32,6 +32,8 @@ interface Satir {
   olen: number; dusen: number; bossHp: number; bossMax: number;
   boss: { buyu: Say; slot: Say; tepki: Say; efsanevi: Say; ozellik: Say; komut: Say; faz: number; lr: number; turTepki: number; tepkiTur: number };
   parti7: { hasar: Record<string, number>; s7: number; sonra: Say };
+  /** Yapay zekâ karar süreleri (ms). */
+  sure: Record<'boss' | 'diger', { n: number; toplam: number; enUzun: number; neyi: string }>;
   durum: Array<{ id: string; status: CharacterStatus }>;
 }
 const inc = (o: Say, k: string, n = 1) => { o[k] = (o[k] ?? 0) + n; };
@@ -103,6 +105,8 @@ async function kos(): Promise<void> {
     const boy: Satir['boss'] = { buyu: {}, slot: {}, tepki: {}, efsanevi: {}, ozellik: {}, komut: {}, faz: 0, lr: 0, turTepki: 0, tepkiTur: 0 };
     const p7: Satir['parti7'] = { hasar: {}, s7: 0, sonra: {} };
     const lr0 = state.combatants[B]!.resources.legendaryResistance ?? 0;
+    // Karar süreleri (ms, bu makinede; telefon tahmini `data/yapay-zeka.json` `butce.telefonCarpan`).
+    const sure = { boss: { n: 0, toplam: 0, enUzun: 0, neyi: '' }, diger: { n: 0, toplam: 0, enUzun: 0, neyi: '' } };
     const tepkiler: Say = {};
     const caster = new Set(Object.values(state.combatants).filter((c) => c.side === 'party' && (c.spellSlots ?? []).slice(6).some((n) => n > 0)).map((c) => c.id));
     const canOf = (s: BattleState) => { const c = s.combatants[B]; return c ? Math.max(0, c.hp) + (c.tempHp ?? 0) : 0; };
@@ -147,7 +151,11 @@ async function kos(): Promise<void> {
         return true;
       };
       for (let step = 0; step < adimSiniri; step++) {
+        const c0 = performance.now();
         const cmd = chooseCommand(state);
+        const su = sure[a === B ? 'boss' : 'diger'], c1 = performance.now() - c0;
+        su.n++; su.toplam += c1;
+        if (c1 > su.enUzun) { su.enUzun = c1; su.neyi = `T${state.round} ${cmd.type} ${'spellName' in cmd ? cmd.spellName : ''}`; }
         if (cmd.type === 'end_turn' || !adim(cmd)) break;
         if (state.status !== 'active' || currentActorId(state) !== a) break;
       }
@@ -163,7 +171,7 @@ async function kos(): Promise<void> {
     const pcs = Object.values(state.combatants).filter((c) => !c.summon && /^pc\d+$/.test(c.id));
     const satir: Satir = { tohum, kip, parti, hal, kademe: k, kazandi, sinir: state.status !== 'finished', tur: state.round, ms: Date.now() - t0, varis,
       olen: pcs.filter((c) => c.life === 'dead').length, dusen: pcs.filter((c) => c.life !== 'dead' && c.hp <= 0).length, bossHp: Math.max(0, son.hp), bossMax: son.maxHp,
-      boss: boy, parti7: p7, durum: kazandi ? sonra.flatMap((c) => (c.status ? [{ id: c.id, status: c.status }] : [])) : [] };
+      boss: boy, parti7: p7, sure, durum: kazandi ? sonra.flatMap((c) => (c.status ? [{ id: c.id, status: c.status }] : [])) : [] };
     if (cikti) fs.appendFileSync(cikti, `${JSON.stringify(satir)}\n`);
     return { satir, sonra };
   };
