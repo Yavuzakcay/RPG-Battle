@@ -2,16 +2,26 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## SEHIR-ADI: şehrin tek görünen adı Saf Kent / Marble City (2026-12-22; yalnız görünen metin, kural ve kayıt sürümü değişmedi)
+
+- **Kullanıcı kararı:** görünen metinde TR "Saf Kent", EN "Marble City". "Beyaz Şehir", "White City" ve "Pure City" kalktı: Serüven düğümü ve anahtarı, yerleşim adı, harita adı
+  (Saf Kent Kapısı / Marble City Gate) ve açıklaması, tasma yardımı, Büyük suç uyarısı, sim senaryo adları, Human kültürü ve sürgünü, geçmişlerin İngilizcesi.
+- **Kimlikler aynı:** `beyaz-sehir*`, `beyaz_sehir*`, `yer_beyaz_sehir`, `k34-beyaz-sehir-*`, `pure-city`, `kiyi/Beyaz Şehir` (veri anahtarı), dosya ve görsel adları.
+- **Dungeondex:** Human kültürleri yer adı sayılır, başlıkta yalnız arayüz dilindeki ad (TR "Saf Kent", "Sur Dışı"; eskiden İngilizce ad + altında Türkçesi). Öbür soylar SD4'teki gibi.
+- **Bilerek kalan:** kod yorumları, geliştirici notları, eski belgeler ve Gemini görsel prompt'ları (`harita-referans.json`).
+- **Kilit testi:** `src/data/sehirAdi.test.ts` (eski ad veri ve ekran metninde kırmızı; TR/EN çiftlerinde ad doğru dilde).
+- **Doğrulama:** typecheck, ilgili testler, build ve iki şehir haritasında `check:harita` geçti. Tam `npm test` çalıştırılmadı; `check:ses`: dokunulmadı.
+
 ## GECMIS-GUNCELLE: geçmiş hizalanma satırları, Korsan ve Saf Kent (2026-12-22; yalnız veri ve metin, kural ve kayıt sürümü değişmedi)
 
 - **Hizalanma (kullanıcı tablosu):** `data/hizalanma-8eksen.json` `gecmis` satırlarında 12 geçmişin yalnız tabloda yazan eksenleri değişti, gerekçeler (TR/EN) yeni değerlere
   göre yazıldı. Geçmiş satırlarında "ortalama tam sayı" kuralı yok. `HIZALANMA-8EKSEN-TASLAK.xlsx` güncellenmedi: geçmişlerin kaynağı artık kullanıcının tablosu.
 - **Yeni geçmiş (kullanıcı):** Korsan / Pirate (`akhalat-korsani`, özgün): STR/DEX/CHA, Savage Attacker, Intimidation + Acrobatics, Navigator's Tools. `kita` = `bati-kiyisi`:
   Akhalat'ın doğrudan gemi hattı (74 mil) Khadyrga'ya. Sur Dışılı, Nöbetçi, Saray Görevlisi ve Lonca Zanaatkârı eklenmedi.
-- **Metin:** Soylu'da "Beyaz Şehir" → Saf Kent (EN de Saf Kent; `kita` zaten Saf Kent'in sayfası), Mürettebat Khadyrga donanması ya da ticaret gemisi. Yetenek, feat, beceri ve
+- **Metin:** Soylu'da "Beyaz Şehir" → Saf Kent (EN Marble City, SEHIR-ADI; `kita` zaten Saf Kent'in sayfası), Mürettebat Khadyrga donanması ya da ticaret gemisi. Yetenek, feat, beceri ve
   alet alanları aynı.
 - **Kalan on geçmişin anlatısı (kullanıcı onaylı metinler, aynen):** Mürit, Suçlu, Bilge, Asker, Madenci, Köylü, Tüccar, Soytarı, Şifacı ve Ödül Avcısı
-  (TR/EN); bonus cümleleri aynı. Saf Kent geçmiş metinlerinde iki dilde de "Saf Kent"; başka yerlerdeki "Pure City" ve "Marble City" bilerek değişmedi.
+  (TR/EN); bonus cümleleri aynı. Şehrin İngilizce adı sonradan Marble City oldu (SEHIR-ADI).
 - **Kayıtlı karakter:** başlangıcı aynen kalır (`sameSources`, 13 geçmişte sınanır). Sınıfı, geçmişi, alt sınıfı ya da ırkı/soyu değiştirilirse eskisi gibi güncel tablodan
   hesaplanır.
 - **Dağılım (67.431 kombinasyon, ×0,7):** True Neutral %22,9 → %25,8; en az bir ekseni ±100 başlayan %7,5 → %5,6; dokuz etiketin hepsi görülüyor (en az Lawful Evil, %1,0).
