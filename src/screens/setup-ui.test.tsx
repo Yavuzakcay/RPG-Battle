@@ -4,7 +4,8 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { GmScreen } from './GmScreen';
 import { demoCharacters } from './fixtures';
 import { MAX_PARTY } from '../app/limits';
-import { isFusionMonster, selectableKatalogMonsters } from '../data';
+import { getMonster, isBossKatalogMonster, isFusionMonster, selectableKatalogMonsters } from '../data';
+import { combatantFromMonster } from '../battle';
 import { fitsMap } from '../data/monsterEnv';
 
 const html = (initial: Parameters<typeof GmScreen>[0]['initial']) =>
@@ -54,7 +55,7 @@ describe('GM kurulum ekranı: canavar listesi', () => {
     expect(names).not.toContain('Commoner');
     expect(names).toContain('Wolf'); // başlangıçta seçili (2 Wolf), Volkan'a uymasa da görünür
     // FUZYON-KUYRUK 2: füzyonlar kademelerin dışında kendi katında ("Füzyon", sonda); katta yalnız füzyonlar.
-    expect(tiers(m)).toEqual(['Giriş Seviye', 'Orta', 'Güçlü', 'Boss', 'Efsanevi', 'Füzyon']);
+    expect(tiers(m)).toEqual(['Giriş Seviye', 'Orta', 'Güçlü', 'Boss', 'Efsanevi', 'Füzyon', 'Mühür Ruhları, taş ejderhaları ve Kadimler']);
     const fold = /<details class="tier-fold fusion-fold">([\s\S]*?)<\/details>/.exec(m)?.[1] ?? '';
     const fusionNames = new Set(selectableKatalogMonsters().filter(isFusionMonster).map((x) => x.name));
     expect(rows(fold).length).toBeGreaterThan(0);
@@ -69,7 +70,7 @@ describe('GM kurulum ekranı: canavar listesi', () => {
     expect(m).toMatch(/<input type="checkbox" aria-label="Tüm canavarlar"\/>/);
   });
   it('Taverna: Giriş Seviye, Orta, Güçlü kademeleri; boss yok', () => {
-    expect(tiers(html({ mapId: 'taverna' }))).toEqual(['Giriş Seviye', 'Orta', 'Güçlü', 'Füzyon']);
+    expect(tiers(html({ mapId: 'taverna' }))).toEqual(['Giriş Seviye', 'Orta', 'Güçlü', 'Füzyon', 'Mühür Ruhları, taş ejderhaları ve Kadimler']);
   });
   it('"Tüm canavarlar" açıkken 330 SRD canavarının hepsi + yeni yaratıklar ve füzyonlar', () => {
     const m = html({ mapId: 'volkan', allMonsters: true });
@@ -80,6 +81,18 @@ describe('GM kurulum ekranı: canavar listesi', () => {
     expect(rows(m)).toContain('Commoner');
     expect(rows(m)).toContain('Gonca-i Bükrek');
     expect(m).toContain(`Tüm canavarlar (${330 + ek})`);
+  });
+  it('SECICI-BOSS-GORUNUR: 30 Mühür Ruhu + 20 taş ejderhası + 9 Kadim kendi katında, her haritada; hepsi savaşçıya dönüşür', () => {
+    const boss = selectableKatalogMonsters().filter(isBossKatalogMonster);
+    expect(boss).toHaveLength(59);
+    const fold = /<details class="tier-fold boss-fold">([\s\S]*?)<\/details>/.exec(html({ mapId: 'taverna' }))?.[1] ?? '';
+    expect(rows(fold).sort()).toEqual(boss.map((x) => x.name).sort());
+    expect(fold.match(/2\. görünüm/g)).toHaveLength(2);
+    // Satırdaki can ve AC savaştaki değerle aynı (taş ejderhalarında denge katmanı: Alphatiny kaydı 155, savaşta 183).
+    for (const x of boss) {
+      const c = combatantFromMonster(getMonster(x.id), { id: x.id });
+      expect(fold, x.id).toContain(`<b>${x.name}</b> <small>CR ${x.cr} · HP ${c.maxHp} · AC ${c.ac}`);
+    }
   });
 });
 
