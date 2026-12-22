@@ -29,7 +29,7 @@ import { partyAt } from '../sim/balance';
 import { dispatch, GM_CONTEXT, type Session } from '../ui/session';
 import { createMapBattle, planParticipants } from './setup';
 
-interface Kayit { sheet: CharacterSheet; cr?: string; olusturucu?: Pick<SavedCharacter, 'method' | 'rolled' | 'classSkills' | 'otherSkills'> }
+interface Kayit { sheet: CharacterSheet; cr?: string; olusturucu?: Pick<SavedCharacter, 'method' | 'rolled' | 'classSkills' | 'otherSkills' | 'featSkills'> }
 const KAYITLAR = Object.entries((registry as unknown as { kagitlar: Record<string, Kayit> }).kagitlar);
 const BOSSLAR = KAYITLAR.filter(([, k]) => k.sheet.bossProfili);
 const KATALOG = new Map((katalog as unknown as { esyalar: Array<{ id: string; name: string }> }).esyalar.map((e) => [e.name, e.id]));
@@ -51,7 +51,10 @@ describe('boss kâğıtları: veri', () => {
       expect(sheetFoe(c)).toBe(true);
       expect(c.bossProfil).toBeDefined();
       expect(c.maxHp).toBeGreaterThan(0);
-      expect(c.resources.legendaryResistance).toBe(k.sheet.bossProfili!.lr ?? undefined);
+      // Canavar tabanlı kâğıtta Legendary Resistance tabandan da gelir (MAHSER-YOL-A).
+      const taban = k.sheet.bossProfili!.canavarTabani?.kimlik;
+      if (taban) expect(c.tabanId).toBe(taban);
+      else expect(c.resources.legendaryResistance).toBe(k.sheet.bossProfili!.lr ?? undefined);
     });
 
     it(`${id}: eşyalar ve yuva taşları veride; tetik varyantı var`, () => {

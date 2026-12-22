@@ -1,5 +1,5 @@
 {
-  "_aciklama": "Kuyruk 43: boss savaşları dengesi (npm run sim:boss). Her boss: senaryo (data/sim-senaryolar.json), parti seviyesi, Normal ve Kolay düşman listeleri. Hedef Normal %45–65, Kolay %70–85. Savaş motoru kuralı değişmez; yalnızca liste/sayı. BOSS-ESYA-KANCA: düşman listesinde `kagit:<kimlik>` karakter kâğıdı boss (data/kagit-dusmanlar.json; sim yalnız ölçer); `--kural-surumu N` önce/sonra. RENKLI-KADIM-DENGE: `renkli: true` satırlar SRD renkli/metalik ejderhalar (aile, evre 1–4; hedef Yavru ≥%70, Genç %65–70, Yetişkin %50–65, Kadim %30–50, hazırlıklı kol; eşlikçi yalnız aynı aileden; RENKLI-KADIM-DENGE-2: Kolay listesi ayrı ayarlı, satırda isteğe bağlı `kolaySenaryo` / `kolaySeviye` yalnız Kolay'da okunur; Serüven bu satırları boss senaryosu saymaz; DENGE.md).",
+  "_aciklama": "Kuyruk 43: boss savaşları dengesi (npm run sim:boss). Her boss: senaryo (data/sim-senaryolar.json), parti seviyesi, Normal ve Kolay düşman listeleri. Hedef Normal %45–65, Kolay %70–85. Savaş motoru kuralı değişmez; yalnızca liste/sayı. BOSS-ESYA-KANCA: düşman listesinde `kagit:<kimlik>` karakter kâğıdı boss (data/kagit-dusmanlar.json; sim yalnız ölçer); `--kural-surumu N` önce/sonra. RENKLI-KADIM-DENGE: `renkli: true` satırlar SRD renkli/metalik ejderhalar (aile, evre 1–4; hedef Yavru ≥%70, Genç %65–70, Yetişkin %50–65, Kadim %30–50, hazırlıklı kol; eşlikçi yalnız aynı aileden; RENKLI-KADIM-DENGE-2: Kolay listesi ayrı ayarlı, satırda isteğe bağlı `kolaySenaryo` / `kolaySeviye` yalnız Kolay'da okunur; Serüven bu satırları boss senaryosu saymaz; DENGE.md). MAHSER-YOL-A PR3: `mahser: true` satırlar Mahşer kadrosu (parti kazanması iblis %5–15, melek %35–50, Yavuz ≈%30; `-tek` boss tek başına, hedefsiz; Kolay listesi Normal ile aynı, ayrı ayarlanmadı; Serüven boss senaryosu saymaz).",
   "bosslar": [
     {
       "id": "beyaz-sehir",
@@ -1759,6 +1759,72 @@
         ],
         "geciciCan": 400
       }
+    },
+    {
+      "id": "mahser-hodbin",
+      "ad": "Mahşer: Hodbin kadrosu (boss + 3 iblis + hayvan)",
+      "senaryo": "k29-buzul-acik",
+      "seviye": 20,
+      "normal": {
+        "kagit:hodbin": 1,
+        "bearded-devil": 1,
+        "lamia": 1,
+        "erinyes": 1,
+        "saber-toothed-tiger": 1
+      },
+      "kolay": {
+        "kagit:hodbin": 1,
+        "bearded-devil": 1,
+        "lamia": 1,
+        "erinyes": 1,
+        "saber-toothed-tiger": 1
+      },
+      "mahser": true
+    },
+    {
+      "id": "mahser-hodbin-tek",
+      "ad": "Mahşer: Hodbin tek başına",
+      "senaryo": "k29-buzul-acik",
+      "seviye": 20,
+      "normal": {
+        "kagit:hodbin": 1
+      },
+      "kolay": {
+        "kagit:hodbin": 1
+      },
+      "mahser": true
+    },
+    {
+      "id": "mahser-yavuz",
+      "ad": "Mahşer: Yavuz kadrosu (boss + 3 göksel)",
+      "senaryo": "k29-buzul-acik",
+      "seviye": 20,
+      "normal": {
+        "kagit:yavuz": 1,
+        "sphinx-of-wonder": 1,
+        "couatl": 1,
+        "sphinx-of-valor": 1
+      },
+      "kolay": {
+        "kagit:yavuz": 1,
+        "sphinx-of-wonder": 1,
+        "couatl": 1,
+        "sphinx-of-valor": 1
+      },
+      "mahser": true
+    },
+    {
+      "id": "mahser-yavuz-tek",
+      "ad": "Mahşer: Yavuz tek başına",
+      "senaryo": "k29-buzul-acik",
+      "seviye": 20,
+      "normal": {
+        "kagit:yavuz": 1
+      },
+      "kolay": {
+        "kagit:yavuz": 1
+      },
+      "mahser": true
     }
   ]
 }
