@@ -2,9 +2,9 @@
  "_not": "KESIM-MELEK-NUR-2: sekiz meleğin görünen adı ve unvanı (kullanıcı kararı). Anahtar görsel kimliğidir (data/melek-nur-gorsel.json, public/boss/<kimlik>.webp); `erdem` hizalanma ekseni kimliği (src/rules/alignmentMigrate.ts ERDEM_EKSENLERI). `ad` iki dilde aynı. Oyuna bağlı değil: hiçbir ekran okumaz.",
  "melekler": {
   "melek-tevazu": {"erdem": "tevazu", "ad": "Yalın", "erdemAd": {"tr": "Tevazu", "en": "Humility"}, "unvan": {"tr": "Toprak Meleği", "en": "Angel of Earth"}},
-  "melek-comertlik": {"erdem": "comertlik", "ad": "Armağan", "erdemAd": {"tr": "Cömertlik", "en": "Generosity"}, "unvan": {"tr": "Irmak Meleği", "en": "Angel of Stream"}},
-  "melek-sevgi": {"erdem": "sevgi", "ad": "Candan", "erdemAd": {"tr": "Sevgi", "en": "Love"}, "unvan": {"tr": "Güneş Meleği", "en": "Angel of Sun"}},
-  "melek-merhamet": {"erdem": "merhamet", "ad": "Rafet", "erdemAd": {"tr": "Merhamet", "en": "Mercy"}, "unvan": {"tr": "Gece Meleği", "en": "Angel of Night"}},
+  "melek-comertlik": {"erdem": "comertlik", "ad": "Armağan", "erdemAd": {"tr": "Cömertlik", "en": "Generosity"}, "unvan": {"tr": "Akarsu Meleği", "en": "Angel of Stream"}},
+  "melek-sevgi": {"erdem": "sevgi", "ad": "Candan", "erdemAd": {"tr": "Sevgi", "en": "Love"}, "unvan": {"tr": "Gece Meleği", "en": "Angel of Night"}},
+  "melek-merhamet": {"erdem": "merhamet", "ad": "Rafet", "erdemAd": {"tr": "Merhamet", "en": "Mercy"}, "unvan": {"tr": "Güneş Meleği", "en": "Angel of the Sun"}},
   "melek-itidal": {"erdem": "itidal", "ad": "Mutedil", "erdemAd": {"tr": "İtidal", "en": "Temperance"}, "unvan": {"tr": "Deniz Meleği", "en": "Angel of Sea"}},
   "melek-iffet": {"erdem": "iffet", "ad": "Duru", "erdemAd": {"tr": "İffet", "en": "Chastity"}, "unvan": {"tr": "Kar Meleği", "en": "Angel of Snow"}},
   "melek-gayret": {"erdem": "gayret", "ad": "Mahir", "erdemAd": {"tr": "Gayret", "en": "Diligence"}, "unvan": {"tr": "Şafak Meleği", "en": "Angel of Dawn"}},

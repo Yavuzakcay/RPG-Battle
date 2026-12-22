@@ -2,6 +2,12 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## MELEK-UNVAN: Candan ve Rafet'in unvanı yer değiştirdi (2026-12-22; yalnız veri, kural ve kayıt sürümü değişmedi)
+
+- **Kullanıcı onayı:** `data/melek-adlari.json`'da Candan Gece Meleği / Angel of Night, Rafet Güneş Meleği / Angel of the Sun (KESIM-MELEK-NUR-2'de tersti). MAHSER-KADRO
+  belgeleriyle uyuşmazlık kapandı.
+- **Armağan:** "Irmak Meleği" → "Akarsu Meleği": kullanıcının listesinde Türkçe karşılık Akarsu; EN Angel of Stream aynı. Diğer beş unvan aynı.
+- **Bağ:** hiçbir ekran okumuyor. Doğrulama: typecheck, `melekAdlari.test.ts` ve build geçti; `check:harita`, `check:ses`: dokunulmadı.
 ## BATIK-KILIT-161: batık yüzücü kilitlenmesi, "canı tam olmayana avantajlı" ve füzyon kart metinleri (2026-12-22; kural sürümü 160 → 161, SAVE_VERSION 43 aynı)
 
 - **Karar (kullanıcı):** iki düzeltme tek kural sürümünde. Tek sabit `src/battle/s161Surum.ts` `S161_VERSION`; 160 ve altı aynen.
