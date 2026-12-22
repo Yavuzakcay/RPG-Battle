@@ -4,13 +4,13 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
 ## MAHSER-KADRO-ONERI: savaş kadrosu, imza silahı ve zırh (2026-12-22; yalnız belge)
 
-- **Onaylandı (kullanıcı):** 16 imza silahı (ortalama hasar tabanla aynı: iblis 43, melek 58), 48 refakatçi, iblis hayvanları (Saber-Toothed Tiger, Minotaur of Baphomet, Werebear,
-  Wereboar, Harpy, Bulette). İblis kadrosu boss + 3 Fiend + hayvan (5 birim), melek kadrosu boss + 3 Celestial (4 birim; hayvan yalnız kafa şekli). Refakatçi ve hayvan yalnız SRD'den.
+- **Onaylandı (kullanıcı):** 16 imza silahı (ortalama hasar tabanla aynı: iblis 43, melek 58), 48 refakatçi, iblis hayvanları (Saber-Toothed Tiger, Griffon (kuzgun
+  görünümüyle), Swarm of Venomous Snakes, Minotaur of Baphomet, Werebear, Wereboar, Harpy, Bulette). İblis kadrosu boss + 3 Fiend + hayvan (5 birim), melek kadrosu boss + 3 Celestial (4 birim; hayvan yalnız kafa şekli). Refakatçi ve hayvan yalnız SRD'den.
 - **Tür doğrulaması:** 24 iblis refakatçisi Fiend, 24 melek refakatçisi Celestial (`data/srd/monsters.json`); değişen yok.
 - **Kutsal Silah (Duru):** kendi imza silahında çalışır, toplam isabet bonusu en çok +17 (Solar +15).
 - **AC:** Mahir 24, Cebin 14 (kullanıcı: 12–15, 16 kaydın en düşüğü), diğerleri 21. Cebin'in önceki AC 25 kararı geçersiz.
-- **Onay bekliyor:** Haris hayvanı (öneri Griffon), Hasid hayvanı (öneri Swarm of Venomous Snakes), Cebin'in Elmas Kabuk'u: ham eşik 10, B/P/S direnci (büyülü dahil), force ve psychic
-  geçer. Eşik dirençten önce ölçülür: sim partisinin Fighter'ı isabet başına ortalama 9,4 vuruyor, dirençten sonra 8 bile onu durduruyor (20 deneme savaşı, Pit Fiend, AC 14:
+- **Elmas Kabuk (Cebin, onaylandı; PR2'de, kural sürümü 164):** ham eşik 10, B/P/S direnci (büyülü dahil), force ve psychic geçer. Süregelen hasar, aura ve zemin eşiğe takılmaz,
+  yalnız direnç uygulanır (kullanıcı düzeltmesi). Eşik dirençten önce ölçülür: sim partisinin Fighter'ı isabet başına ortalama 9,4 vuruyor, dirençten sonra 8 bile onu durduruyor (20 deneme savaşı, Pit Fiend, AC 14:
   ıska %12; ham 8 isabetin %22'sini, 10 %41'ini, 12 %70'ini sıfırlıyor).
 - Hedefler kadronundur (melek %30–50, iblis %5–15), boss tek başına ayrıca raporlanır; pilot Hodbin ve Yavuz. Oyun verisine ve koda dokunulmadı.
 
