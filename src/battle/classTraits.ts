@@ -3,6 +3,7 @@
  * savaşçıda `traits` işaretiyle (veriden: `data/class-features.json` ve `data/subclasses.json` `trait`); kodda sınıf adı
  * yok. Saf; saldırı, save ve hareket kodu buradan sorar. SRD 5.2.1.
  */
+import { tekParca } from './elmasKabuk';
 import { karar104On } from './karar104Surum';
 import { askChoice } from '../rules/choice';
 import { sinif97On } from './sinif97Surum';
@@ -173,7 +174,7 @@ export function superiorPreyEvents(state: BattleState, actor: Combatant, first: 
   const second = cands.find((c) => c.id === pickId);
   if (!second) return [];
   const adj = adjustDamage(mark.raw, mark.type, second);
-  const fx = damageEffects(second, adj.amount, mark.type, false, rng);
+  const fx = damageEffects(second, adj.amount, mark.type, false, rng, undefined, tekParca(mark.raw, adj.amount, mark.type));
   return [{
     type: 'extra_damage', actorId: actor.id, targetId: second.id, label: "Superior Hunter's Prey", rolls: mark.rolls, raw: mark.raw,
     applied: adj.amount, damageType: mark.type, damageNote: adj.note, targetHpAfter: fx.hpAfter, effects: fx.effects,

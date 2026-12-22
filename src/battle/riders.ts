@@ -7,6 +7,7 @@
  * Uygulanamayan kısım `unsupported` ve `text` ile işaretli; günlükte "uygulanmadı" diye görünür.
  */
 import { yakindaOn } from './yakindaSurum';
+import { imzaSilahOfKey } from './imzaSilah';
 import { attackRiders } from '../data';
 import type { HexScaleSrc } from '../rules/hexScale';
 import type { Ability } from '../rules/abilities';
@@ -58,6 +59,9 @@ export const registerSummonRider = (key: string, spec: RiderSpec): void => { SUM
 /** `v`: savaşın kural sürümü (Görev MONSTER-BOSS-DENGE: 120 altında değişen katalog bosslarının eski eki; verilmezse güncel). */
 export const riderOf = (monsterId: string | undefined, attackName: string, v?: number): RiderSpec | undefined => {
   if (!monsterId) return undefined;
+  // Görev MAHSER-YOL-A PR2: imza silahının ek zarı (`data/imza-silahlari.json`).
+  const imza = imzaSilahOfKey(monsterId);
+  if (imza) return { extra: imza.ek, status: 'uygulandı' };
   // Katmanlar eskiden yeniye: 119 ve altında önce MONSTER-BOSS-DENGE'nin eki (GEM-TAM öncesi gibi), sonra GEM-TAM Faz 1'in
   // 131 ve altı eski eki (eski kayıtta eki olmayan saldırı: yok).
   const boss = bossDengeRider<RiderSpec>(monsterId, attackName, v);

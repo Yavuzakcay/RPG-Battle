@@ -10,6 +10,7 @@
  * - `coat` (Kuyruk 19): Basic Poison: sonraki isabetlere ek hasar (1 dakika ya da hasar verene dek).
  * Kuyruk 19 eklentileri `srdK19` Game Master anahtarına bağlı.
  */
+import { tekParca } from './elmasKabuk';
 import { healRoll } from './healMax';
 import { items } from '../data';
 import { resolveSave } from '../rules/attack';
@@ -113,7 +114,7 @@ export function executeUseItem(state: BattleState, actor: Combatant, itemId: str
   const typeOk = !u.vs || u.vs.includes((t.creatureType ?? '').toLowerCase());
   const d = !save.success && u.damage && typeOk ? rollDice(u.damage, rollTag(rng, { kind: 'damage', by: actor.id })) : { rolls: [] as number[], total: 0 };
   const adj = d.total > 0 ? adjustDamage(d.total, u.damageType, damageProfile(t)) : { amount: 0, note: null };
-  const fx = damageEffects(t, adj.amount, u.damageType ?? '', false, rng);
+  const fx = damageEffects(t, adj.amount, u.damageType ?? '', false, rng, undefined, tekParca(d.total, adj.amount, u.damageType));
   events.push({
     type: 'save_resolved', actorId: actor.id, targetId: t.id, label: it.name, ability: u.save, dc, mode: 'normal', reasons: [],
     d20: save.d20?.rolls ?? [], natural: save.d20?.kept ?? null, total: save.total, success: save.success,
