@@ -2,6 +2,14 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## SECICI-BOSS-GORUNUR: Mühür Ruhu, taş ejderhası ve Kadim kayıtları düşman seçicisinde (2026-12-22; yalnız görünürlük, kural ve kayıt sürümü değişmedi)
+
+- **Kullanıcı kararı:** 59 kayıt (30 Mühür Ruhu, 20 taş ejderhası, 9 Kadim) Game Master düşman seçicisinde görünür; önceden yalnız Boss Atölyesi
+  şablonu ve simülasyondaydı. Sonda ayrı katlı grup; ortam verileri olmadığı için her haritada listelenir. Canavar verisi aynı.
+- Taş ejderhasının satırında savaştaki (denge katmanlı) can ve AC yazar, Dungeondex ile aynı kaynak (`gemTam3Monster`).
+- Aynı adlı ikinci kayıt (Dragon of Hexonia b, Cosmic Phoenix savaş varyantı) "2. görünüm" etiketi alır. Dragon of Hexonia kaydındaki
+  "yalnız dost" notu durur; seçiciden düşman olarak eklenebilir.
+
 ## CANAVAR-EFEKT-TARAMA: özgün yaratıkların efekt taraması (2026-12-22; yalnız belge, kod/veri/görsel değişmedi)
 
 - **Belge:** `harita/belgeler/CANAVAR-EFEKT-TARAMA.md` ve `.csv` (153 özgün yaratık, 874 satır; Mahşer kadrosu 136 satır). Eylemler savaş motorunda oynatıldı, ekranda gözle bakılmadı.
