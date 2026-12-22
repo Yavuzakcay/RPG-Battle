@@ -17,6 +17,7 @@ import { ftToHex, hexesWithin, linearHexesAt, type HexScaleSrc } from '../../rul
 import { formMonsterId } from '../../battle/shapeMonsterCore';
 import type { ActiveEffect, BattleEvent, BattleState, Combatant, SpellZone } from '../../battle/types';
 import { govde165 } from '../../battle/mesafe165';
+import { mesafe166On } from '../../battle/mesafe166';
 import { tokenScaleAt } from '../tokenSize';
 
 export interface FxSprite {
@@ -534,7 +535,7 @@ export function groundFx(state: BattleState): { auras: GroundAura[]; walls: Grou
     for (const id of own) {
       const a = AB[id];
       const s = a && sp(a.sprite);
-      if (s) auras.push({ key: `${c.id}:buyu:${id}`, ownerId: c.id, radius: Math.max(1, Math.round(ftToHex(a.ft, state))) + (anchored(c.id, id) ? govdePayi(state, c) : 0), sprite: s });
+      if (s) auras.push({ key: `${c.id}:buyu:${id}`, ownerId: c.id, radius: Math.max(1, Math.round(ftToHex(a.ft, state))) + (anchored(c.id, id) || mesafe166On(state) ? govdePayi(state, c) : 0), sprite: s });
     }
     // Kuyruk E4b: durum halkası (Petrified → taş halka; Flesh to Stone'un üçüncü başarısızlığı ve her taşlaşma).
     const H = (B as unknown as { durumHalka?: Record<string, string> }).durumHalka ?? {};
@@ -554,7 +555,7 @@ export function groundFx(state: BattleState): { auras: GroundAura[]; walls: Grou
         if (HIDDEN_AURAS.has(a.id)) continue;
         const type = a.effect.kind === 'damage' ? a.effect.type : undefined;
         const s = auraSprite(type, a.filter);
-        if (s) auras.push({ key: `${c.id}:${e.id}:${a.id}`, ownerId: c.id, radius: a.radius, sprite: s });
+        if (s) auras.push({ key: `${c.id}:${e.id}:${a.id}`, ownerId: c.id, radius: a.radius + (mesafe166On(state) ? govdePayi(state, c) : 0), sprite: s });
       }
     }
   }

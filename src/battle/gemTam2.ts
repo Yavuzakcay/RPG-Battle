@@ -14,7 +14,6 @@
  */
 import { resolveSave } from '../rules/attack';
 import { rollTag, type Rng } from '../rules/dice';
-import { distance } from '../rules/hex';
 import { hexToFt } from '../rules/hexScale';
 import { sightBlockedBetween } from './cover';
 import { saveMode } from './durations';
@@ -26,6 +25,7 @@ import { applyEvents } from './reduce';
 import { saveVs } from './te99Surum';
 import { registerCommandEnd, registerTurnStart } from './turnHooks';
 import type { ActiveEffect, BattleEvent, BattleState, Combatant } from './types';
+import { uzak166 } from './mesafe166';
 
 const SIZE = ['T', 'S', 'M', 'L', 'H', 'G'];
 /** Taş ejderhanın imza nefesinin DC'si (saldırı listesinden). */
@@ -46,7 +46,7 @@ export function frozenDreadEvents(state: BattleState, id: string, rng: Rng): Bat
   const out: BattleEvent[] = [];
   for (const t of Object.values(state.combatants)) {
     if (t.side === g.side || t.hp <= 0 || !t.pos || t.summon?.gone || t.offFloor) continue;
-    if (hexToFt(distance(g.pos, t.pos), state) > range) continue;
+    if (hexToFt(uzak166(state, g, t), state) > range) continue;
     if (t.effects?.some((e) => e.id === korkuBagisikId(g.id) || e.id === korkuId(g.id))) continue;
     if (t.conditions.includes('Blinded') || !canSee(state, t, g) || sightBlockedBetween(state, t.pos, g.pos, { from: t, to: g })) continue;
     const r = resolveSave({ extra: saveDice(t, 'wis'), modifier: t.saves.wis, dc, mode: saveMode('normal', t, 'wis', g, { against: ['Frightened'] }), ...saveVs(t, ['Frightened']) },

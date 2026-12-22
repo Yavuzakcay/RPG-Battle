@@ -10,7 +10,7 @@
  * Saf; zarlar rng'den.
  */
 import { touches } from './body';
-import { distance, hexKey, type Offset } from '../rules/hex';
+import { hexKey, type Offset } from '../rules/hex';
 import { rollDice, rollTag, type Rng } from '../rules/dice';
 import type { Spell } from '../data';
 import { fail, finish, type CommandResult } from './common';
@@ -31,6 +31,7 @@ import { groundBound } from './flight';
 import { freeHexVersionOn } from './freeHexSurum';
 import type { BattleEvent, BattleState, Combatant, Command, SpellZone } from './types';
 import { hexToFt } from '../rules/hexScale';
+import { uzak166 } from './mesafe166';
 
 type CastCommand = Extract<Command, { type: 'cast_spell' }>;
 
@@ -133,7 +134,7 @@ export function fireHexProblem(state: BattleState, actor: Combatant, spell: Spel
   if (!greaseRule(state) && !free) return 'Yanıcı hane hedeflemesi kapalı (Game Master).';
   if (!free && !flammableAt(state, at)) return 'Bu altıgende tutuşacak bir şey yok.';
   if (!actor.pos) return 'Konum yok.';
-  if (hexToFt(distance(actor.pos, at), state) > Math.max(5, spell.rangeFt)) return `Altıgen menzil dışında (${hexToFt(distance(actor.pos, at), state)} ft).`;
+  if (hexToFt(uzak166(state, actor, at), state) > Math.max(5, spell.rangeFt)) return `Altıgen menzil dışında (${hexToFt(uzak166(state, actor, at), state)} ft).`;
   const wall = sightBlockedBetween(state, actor.pos, at, { from: actor });
   if (wall) return `Altıgen görünmüyor: araya ${wall} giriyor.`;
   return null;

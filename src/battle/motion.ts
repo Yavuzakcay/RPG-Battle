@@ -32,6 +32,7 @@ import { saveDice } from './effectDice';
 import { distance, neighbors, offsetToAxial, type Offset } from '../rules/hex';
 import type { BattleEvent, BattleState, Combatant } from './types';
 import motionData from '../../data/hareket.json';
+import { mesafe166On, uzak166 } from './mesafe166';
 
 export const MOTION = motionData;
 export const MOTION_VERSION = motionData.surum;
@@ -162,6 +163,12 @@ function pushResist(state: BattleState, targetId: string, by: string, rng: Rng):
   return r.success ? [{ type: 'map_note', text: `${t.name}: zorla harekete direndi (STR ${r.total} / DC ${dc})` }] : null;
 }
 
+/** Çekmenin kaynağında (`origin` = çekenin çapası) duran yaratık hedefe gövdeden bitişik mi. */
+function cekenBitisik(state: BattleState, t: Combatant, origin: Offset | undefined): boolean {
+  const src = origin && Object.values(state.combatants).find((c) => c.id !== t.id && c.pos?.col === origin.col && c.pos.row === origin.row && !c.riding && !c.summon?.gone);
+  return !!src && uzak166(state, src, t) <= 1;
+}
+
 /**
  * Tek zorla hareket girişi. `feet` 5'in katı; her adım ayrı `pushed` + varış kuralları. Adım engelde kalırsa (duvar, nesne,
  * yaratık, harita kenarı) hareket biter ve çarpma kuralı açıksa hasar uygulanır. Lav/düşme gibi adımdan sonra durur.
@@ -191,6 +198,8 @@ export function forcedMove(state: BattleState, targetId: string, mode: ForcedMod
     const t = current.combatants[targetId];
     if (!t?.pos || t.hp <= 0 || t.life === 'dead') break;
     const here = t.pos;
+    // MESAFE-GOVDE-2 (166+ ince ızgara): çekilen, çekenin gövdesine bitişince durur (çapaya değil; kendisine çarpmaz).
+    if (mode === 'pull' && mesafe166On(current) && cekenBitisik(current, t, o.origin)) break;
     const nx = nextHex(current, here, mode, o);
     if (nx === null) break;
     const out = nx === 'edge' || cageStepBlocked(current, here, nx) ? null : pushOutcome(current, t, here, nx);

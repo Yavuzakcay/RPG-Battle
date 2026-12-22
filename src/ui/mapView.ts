@@ -33,6 +33,7 @@ import { hexText } from './log';
 import { getLang, t } from '../i18n';
 import { SURFACES, surfacesAt } from '../battle/surfaces';
 import { CONVEYOR_CHAR, conveyorFlow, flowAngle } from '../battle/conveyor';
+import { uzak166 } from '../battle/mesafe166';
 
 /** Standart (15×7) harita görselinin piksel boyutu; ızgara bu koordinatlarda çizilir. */
 export const VIEW = { w: 1280, h: 715 };
@@ -112,7 +113,7 @@ export function movableHexes(state: BattleState, actorId: string): Map<string, n
   const size = gridOf(state);
   const varis = size ? costsFrom(actor.pos, size, moveCostFn(deneme, deneme.combatants[actorId] as Combatant), speedHexes(actor, state) - actor.movementUsed) : null;
   for (const h of allHexes(size)) {
-    const uzak = distance(actor.pos, h);
+    const uzak = uzak166(state, actor, h);
     if (uzak > reach || (varis && uzak > 1 && !varis.has(hexKey(h)))) continue;
     const r = tryCommand(deneme, { type: 'move', actorId, to: h });
     const ev = r.ok ? r.events[0] : undefined;
@@ -151,7 +152,7 @@ function previewText(state: BattleState, actor: Combatant, target: Combatant, re
   const V = t().view;
   const parts: string[] = [];
   if (actor.pos && target.pos) {
-    const d = distance(actor.pos, target.pos);
+    const d = uzak166(state, actor, target);
     parts.push(V.distance(d, hexToFt(d, state)));
   }
   if (r.cover) parts.push(V.cover(r.cover));

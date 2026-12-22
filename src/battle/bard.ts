@@ -7,9 +7,9 @@
 import { b94On } from './b94Surum';
 import { hexToFt } from '../rules/hexScale';
 import { canSee } from './maprules';
-import { distance } from '../rules/hex';
 import { ruleVersion } from './ruleVersion';
 import { resourceLeft, type BattleEvent, type BattleState, type Combatant, type UsableFeature } from './types';
+import { uzak166 } from './mesafe166';
 
 export const INSPIRATION = 'bard:bardic-inspiration';
 
@@ -61,7 +61,7 @@ export function inspireProblem(state: BattleState, actor: Combatant, f: UsableFe
   if (!t || t.id === actor.id) return 'Kendinden başka bir dost seçmelisin.';
   // Görev OYUNCU-HEDEF-DOST: SRD "another creature within 60 feet" (onaylı karşı taraf da).
   if ((t.side !== actor.side && !cross) || t.hp <= 0) return 'Ayakta bir dost seçmelisin.';
-  if (state.map && actor.pos && t.pos && hexToFt(distance(actor.pos, t.pos), state) > e.rangeFt) return `${e.rangeFt} ft içinde olmalı.`;
+  if (state.map && actor.pos && t.pos && hexToFt(uzak166(state, actor, t), state) > e.rangeFt) return `${e.rangeFt} ft içinde olmalı.`;
   if (t.effects?.some((x) => x.inspire)) return `${t.name} zaten bir Bardic Inspiration zarı taşıyor.`;
   if (b94On(state) && !perceives(state, t, actor)) return `${t.name} seni göremiyor ve duyamıyor.`;
   return null;

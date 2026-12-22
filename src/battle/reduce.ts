@@ -25,7 +25,7 @@ import { applyFloorChange } from './floorState';
 import { globalRule } from './ruleControl';
 import { applyPoolEvent, trackPools } from './hpPool';
 import { isIncapacitated, speedZero } from '../rules/conditions';
-import { directionTo, distance, isInside, neighbors, type Offset } from '../rules/hex';
+import { directionTo, isInside, neighbors, type Offset } from '../rules/hex';
 import { terrainOf } from '../map/terrain';
 import { defaultCivilianLook, withCivilianLook } from './civilianLooks';
 import { slowFeet, tickMarks } from './marks';
@@ -50,6 +50,7 @@ import { syncKarar101 } from './karar101';
 import { sakatlikEffect, sakatlikKaldirPatch, sakatlikPatch } from './sakatlik';
 import { ftToHex, hexToFt, withinFt, type HexScaleSrc } from '../rules/hexScale';
 import { bumerangPrune } from './bumerang';
+import { uzak166 } from './mesafe166';
 
 /** Yürüyüşün sonundaki düz koşuyu bulur; önceki koşu aynı yönde sürüyorsa üstüne ekler. */
 function runAfter(start: Offset, path: Offset[], before: Combatant['run']): Combatant['run'] {
@@ -561,7 +562,7 @@ function dropOnDamage(before: BattleState, after: BattleState, event: BattleEven
     // hasar alınca biter.
     for (const o of Object.values(next.combatants)) {
       if (!o.effects?.some((e) => e.indifferentTo)) continue;
-      const near = o.id === c.id || (o.side === c.side && !!o.pos && !!c.pos && withinFt(distance(o.pos, c.pos), 30, next));
+      const near = o.id === c.id || (o.side === c.side && !!o.pos && !!c.pos && withinFt(uzak166(next, o, c), 30, next));
       if (near) next = dropEffects(next, o.id, (e) => !!e.indifferentTo);
     }
     // Görev WIZARD (Sleep): hasar alan uyanır (hasarla biten süreli durumlar).

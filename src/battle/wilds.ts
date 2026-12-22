@@ -20,7 +20,7 @@
 import { footprintOf, touchesHexes } from './body';
 import { gap165 } from './mesafe165';
 import { K74, k74bOn } from './k74Surum';
-import { AXIAL_DIRECTIONS, addAxial, axialToOffset, directionTo, distance, neighbors, offsetToAxial, sameHex, type Offset } from '../rules/hex';
+import { AXIAL_DIRECTIONS, addAxial, axialToOffset, directionTo, neighbors, offsetToAxial, sameHex, type Offset } from '../rules/hex';
 import type { Rng } from '../rules/dice';
 import { getMonster } from '../data';
 import { combatantFromMonster } from './create';
@@ -39,6 +39,7 @@ import { sightSenseFt } from './sight';
 import { havaOn } from './havaSurum';
 import { havaArada, havaKapali } from './hava';
 import { hexToFt, adjacentFt, dataHexes, hexesWithin } from '../rules/hexScale';
+import { nesneUzak166, uzak166 } from './mesafe166';
 
 const num = (v: unknown, d: number): number => (typeof v === 'number' ? v : d);
 const str = (v: unknown, d: string): string => (typeof v === 'string' ? v : d);
@@ -79,7 +80,7 @@ export function weatherAttack(state: BattleState, attacker: Combatant, target: C
   // Görev HAVA-H3 (125+): sis Blindsight/Truesight/Tremorsense menzilindeki hedefte etkisiz.
   const w = weatherOf(state, havaOn(state) && !!attacker.pos && !!target.pos && fogSenses(state, attacker, target));
   if (!w || !attacker.pos || !target.pos) return { sources: [] };
-  const d = distance(attacker.pos, target.pos);
+  const d = uzak166(state, attacker, target);
   if (d > w.sight) return { sources: [], fail: `${w.label}: ${w.sight} altıgenden uzağı görülmez (${d}).` };
   const cover = w.snow && w.label === 'Kar yağışı' && sheltered(state, attacker.pos);
   return { sources: ranged && d > w.disBeyond && !cover ? [{ effect: 'disadvantage', reason: w.label }] : [] };
@@ -174,7 +175,7 @@ export function wildsTurnStartEvents(state: BattleState, c: Combatant, rng: Rng)
   const gaze = ruleOf(state, 'sentinelGaze');
   if (gaze && c.side === 'party' && !c.civilian && !(c.effects ?? []).some((e) => e.id === 'nobetci-bakis')) {
     const statue = ruleHex(state, gaze.statue);
-    if (distance(c.pos, statue) <= (dataHexes(gaze, 'radiusFt', state, 'radius') ?? hexesWithin(10, state))) {
+    if (uzak166(state, c, statue) <= (dataHexes(gaze, 'radiusFt', state, 'radius') ?? hexesWithin(10, state))) {
       const ev = saveEffect(c, 'sentinelGaze', 'heykelin parlayan gözü', 'wis', num(gaze.dc, 12), rng);
       out.push(ev);
       if (ev.type === 'map_effect' && !ev.roll?.success) {
@@ -267,7 +268,7 @@ export function executeWildsUse(state: BattleState, actor: Combatant, objectId: 
   const obj = state.map?.objects?.find((o) => o.id === objectId && !o.carriedBy);
   if (!obj || !['plaque', 'boulderPile', 'cauldron', 'brazier'].includes(obj.kind)) return null;
   if (obj.kind === 'brazier' && action !== 'douse') return null;
-  if (!actor.pos || !adjacentFt(distance(actor.pos, obj.at), state)) return fail('Nesneye bitişik olmalısın.');
+  if (!actor.pos || !adjacentFt(nesneUzak166(state, actor, obj), state)) return fail('Nesneye bitişik olmalısın.');
   if (obj.kind === 'plaque' && action === 'read') {
     const r = ruleOf(state, 'sentinelPuzzle');
     if (!r) return fail(OFF);

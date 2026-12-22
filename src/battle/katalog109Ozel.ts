@@ -11,7 +11,7 @@
  *   inince kalkar.
  * 108 ve altında hiçbiri yok. Saf; `rng` enjekte.
  */
-import { distance, type Offset } from '../rules/hex';
+import { type Offset } from '../rules/hex';
 import { getMonster } from '../data';
 import { gucKimligi, gucOf } from './katalog109Data';
 import { katalog109On } from './katalog109Surum';
@@ -21,12 +21,13 @@ import { saveEffect } from './maprules';
 import { registerCommandEnd, registerTurnStart } from './turnHooks';
 import { resourceLeft, type ActiveEffect, type BattleEvent, type BattleState, type Combatant } from './types';
 import { hexToFt, type HexScaleSrc } from '../rules/hexScale';
+import { uzak166 } from './mesafe166';
 
 interface Rebirth { radiusFt: number; dc: number; dice: string; type: string; healAllies: number; egg: string; hp: number; yenile?: string }
 interface SoulBond { sinif: string; radiusFt: number; pay: number }
 const rebirthOf = (s: BattleState, c: Combatant) => gucOf(s, gucKimligi(c))?.ozel?.rebirth as Rebirth | undefined;
 const bondOf = (s: Pick<BattleState, 'kuralSurumu'>, c: Combatant) => gucOf(s, gucKimligi(c))?.ozel?.soulBond as SoulBond | undefined;
-const near = (a: Combatant, b: Combatant, ft: number, S: HexScaleSrc) => !!a.pos && !!b.pos && hexToFt(distance(a.pos, b.pos), S) <= ft;
+const near = (a: Combatant, b: Combatant, ft: number, S: HexScaleSrc) => !!a.pos && !!b.pos && hexToFt(uzak166(S, a, b), S) <= ft;
 const MARK = 'k109:rebirth';
 
 /** Faz 2 bloğu bu yaratıkta yeniden doğuşla değişti mi (faz2.ts atlar). */

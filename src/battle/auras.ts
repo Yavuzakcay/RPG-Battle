@@ -19,6 +19,7 @@ import { auraCoreOn, passiveAuraOf } from './auraCore';
 import { imzaAuraBonus } from './imzaCore';
 import { isIncapacitated } from '../rules/conditions';
 import { auraDist, gap64, rangeGap } from './adjacency';
+import { menzil166 } from './mesafe166';
 import { gap } from './body';
 import { globalRule } from './ruleControl';
 import { b94On } from './b94Surum';
@@ -39,7 +40,7 @@ const TRAIT = 'aura-of-protection';
 /** Kuyruk 19 (11–20): durum bilmeyen yollarda `featuresK19` gereken işaretler (savaşçıda `k19Traits`). */
 const K19_SYNC = ['peerless-skill', 'improved-primal-strike', 'improved-blessed-strikes', 'arcane-apotheosis', 'peerless-aim', 'boon-truesight', 'overcome-defenses'];
 // Görev MC4: Aura Expansion Paladin seviyesiyle.
-const radiusOf = (p: Combatant): number => (featureLevel(p, 'paladin:aura-of-protection') >= 18 ? 6 : 2);
+const radiusOf = (state: BattleState, p: Combatant): number => menzil166(state, featureLevel(p, 'paladin:aura-of-protection') >= 18 ? 30 : 10);
 const bonusOf = (p: Combatant): number => Math.max(1, p.modifiers.cha);
 
 /**
@@ -67,7 +68,7 @@ function othersAura(state: BattleState, c: Combatant): number {
   for (const p of Object.values(state.combatants)) {
     if (p.id === c.id || p.side !== c.side || p.hp <= 0 || !p.pos || !p.traits?.includes(TRAIT) || isIncapacitated(p.conditions)) continue;
     // Kuyruk K73b (sürüm 63+): 3B uzaklık, döşeme keser.
-    if (auraDist(state, p, c) > radiusOf(p)) continue;
+    if (auraDist(state, p, c) > radiusOf(state, p)) continue;
     best = Math.max(best, bonusOf(p));
   }
   return best;
@@ -80,7 +81,7 @@ function othersAura(state: BattleState, c: Combatant): number {
 export function countercharmOf(state: BattleState, c: Combatant): string | undefined {
   if (c.hp <= 0 || !c.pos) return undefined;
   return Object.values(state.combatants).find((b) => b.side === c.side && b.hp > 0 && !!b.pos && b.traits?.includes('countercharm')
-    && !b.economy.reaction && !isIncapacitated(b.conditions) && (b.id === c.id || rangeGap(state, b, c) <= 6))?.id;
+    && !b.economy.reaction && !isIncapacitated(b.conditions) && (b.id === c.id || rangeGap(state, b, c) <= menzil166(state, 30)))?.id;
 }
 
 /** Kuyruk 19: Aura of Life: taşıyan ve menzilindeki dostlar için dirençler. */

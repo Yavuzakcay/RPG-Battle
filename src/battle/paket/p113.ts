@@ -36,7 +36,7 @@ import { autoFailsStrDexSave } from '../../rules/conditions';
 import { adjustDamage } from '../../rules/damage';
 import { rollDice, rollTag, type Rng } from '../../rules/dice';
 import { askReaction } from '../../rules/reactionChoice';
-import { distance, isInside, type Offset } from '../../rules/hex';
+import { isInside, type Offset } from '../../rules/hex';
 import type { Ability } from '../../rules/abilities';
 import type { ActiveEffect, BattleEvent, BattleState, Combatant, DamageEffect, SpellZone } from '../types';
 import { escapeHex } from './kacis';
@@ -49,6 +49,7 @@ import { zoneHexes, zoneSpecOf } from '../zones';
 import { isCloudZone } from '../surfaceMix';
 import { surfaceEvent } from '../surfaces';
 import { spells } from '../../data';
+import { uzak166 } from '../mesafe166';
 
 type Ref = { feat: PaketOzellik; p: Ilkel; i: number };
 const refs = (c: Combatant | undefined, pred: (p: Ilkel) => boolean): Ref[] =>
@@ -520,7 +521,7 @@ registerTurnStart((state, id, rng) => {
   for (const e of me?.effects?.filter((x) => x.p113?.suret) ?? []) {
     const s = e.p113!.suret!;
     for (const f of foesOf(cur, me as Combatant)) {
-      if (!f.pos || !adjacentFt(distance(f.pos, s.at), state)) continue;
+      if (!f.pos || !adjacentFt(uzak166(state, f, s.at), state)) continue;
       const t = cur.combatants[f.id] as Combatant;
       const mode = saveMode('normal', t, s.ability, me, { damage: s.type, genis: true });
       const sv = resolveSave({ extra: saveDice(t, s.ability), modifier: t.saves[s.ability], dc: s.dc, mode }, rollTag(rng, { by: t.id }));

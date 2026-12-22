@@ -1,6 +1,6 @@
 # Mekanik doğrulama matrisi: 3 ft (v2) ızgara
 
-Üretim: `npx vite-node src/sim/mekanikMatris.ts -- --izgara 3 --yaz`. Kural sürümü 165. 5 ft raporu: [`MEKANIK-MATRIS.md`](MEKANIK-MATRIS.md).
+Üretim: `npx vite-node src/sim/mekanikMatris.ts -- --izgara 3 --yaz`. Kural sürümü 166. 5 ft raporu: [`MEKANIK-MATRIS.md`](MEKANIK-MATRIS.md).
 
 ## Özet
 
@@ -14,6 +14,7 @@
 | 163 | 6583 | 32 |
 | 164 | 6583 | 32 |
 | 165 | 6614 | 1 |
+| 166 | 6614 | 1 |
 
 ## Sebep kategorisi
 
@@ -75,10 +76,12 @@
 
 - Mesafeler 3 ft'in katına aşağı yuvarlanır (5 ft → 1 altıgen = 3 ft, 10 ft → 9 ft): SRD'nin tam sınır değerleri değil, motorun kendi "N ft içinde" tanımı ölçülür.
 - Alan kenarları ayrıntılı ölçülmez; yalnız açıkça içeride ve dışarıda konumlar.
-- **Matris satırı olmayan, düzeltilmeyen çapa ölçüleri (kullanıcı kararı bekliyor):**
-  - Flaming Sphere'in çarpması (`src/battle/summons.ts` `ramStop`): 3 ft'te Large ve üstü hedefe çarptırılamıyor, çünkü hedefin çapasının komşuları kendi gövdesinde kalıyor (yoklandı; Medium ve altında çalışıyor). Alanı hedefi yine etkiler.
-  - Etki auraları (`src/battle/body.ts` `auraGap`, K69 kararı): merkez sahibin çapası. 3 ft'te Gargantuan'ın 10 ft'lik aurası bitişiğindeki yaratığa ulaşmıyor. Boss auralarını büyüteceği için denge kararı gerekir.
-  - "5 ft / N ft içinde" denetimlerinin bir bölümü (dokunma eylemleri, Aura of Courage, Healing Touch, çağrıya komut menzili…) hâlâ iki çapa arasını ölçüyor (kod okuması, ölçülmedi).
+- **Matris satırı olmayan, 166'da düzeltilen çapa ölçüleri (Görev MESAFE-GOVDE-2, `src/battle/mesafe166.ts`; testler `src/battle/mesafe166.test.ts`):**
+  - Flaming Sphere'in çarpması (`src/battle/summons.ts` `ramStop`, `carpar`): 3 ft'te Large ve üstü hedefe de çarptırılabiliyor; küre hedefin gövdesinin dibinde durur.
+  - Etki auraları (`src/battle/body.ts` `auraGap`, Spirit Guardians `inAura`): sahibin gövdesinin kenarından. Aura of Protection, Countercharm ve Pass without Trace'in sabit altıgen yazılmış menzili ft'e çevrildi (10 ft = 3, 30 ft = 10 altıgen).
+  - Kalan "5 ft / N ft içinde" denetimleri (dokunma eylemleri, nesneler, Healing Touch, çağrıya komut menzili, efsanevi eylemler, ek paket ve imza özellikleri…), yaratıktan çıkan ışık ve patlama alanları gövdeden.
+  - İtme yönü (`forced.ts` `shoveHex`), hücum (`grapple.ts` `chargeHolds`) ve çekmenin durağı (`motion.ts` `forcedMove`): iki gövdenin değdiği yerden. 165'te Shove bitişik konumların çoğunda yön bulamıyor, hücum tutmuyor, çekilen çekenin gövdesine çarpıyordu.
+- **Kalan (mesafe denetimi değil, varış yeri):** hedefin yanına ışınlanma/sıçrama/kayma yeri hâlâ çapanın komşularında aranıyor (İnfazcı ve K54 "yanına geç", canavar sıçraması ve ışınlanması, efsanevi sıçrama, Vertigo, yapışık yaratığın takibi); büyük gövdede yer bulunmayabilir. Yapay zekânın duvar/kapı yolu, sivile yürüme aramaları da çapanın komşularına bakıyor.
 - **Matris satırı olmayan, 165'te düzeltilen (kaynak: CANAVAR-EFEKT-TARAMA):** çağrılan yaratığın yeri çağıranın çapasının çevresinde aranıyordu; 3 ft'te Huge gövde orayı kendisi kaplıyordu (`src/battle/cagriYeri165.ts`, testler `src/battle/cagri165.test.ts`).
 - **Matris satırı olmayan gözlem (yorum gerekir):** alan ve saldırı hasarının yüzey tepkimesi yalnız hedefin çapa altıgenine bakıyor (`src/battle/hexResolver.ts`). Gövdesinin bir altıgeni suda, çapası kuruda olan yaratıkta tepkime olmuyor. Matriste hedefin bütün gövdesi yüzeye konduğu için satırlar doğru.
 

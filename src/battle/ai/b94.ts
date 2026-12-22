@@ -8,6 +8,7 @@ import { distance, type Offset } from '../../rules/hex';
 import { b94On } from '../b94Surum';
 import { adjacentFt, ftToHex, hexToFt, type HexScaleSrc } from '../../rules/hexScale';
 import { resourceLeft, type BattleState, type Combatant, type Command, type UsableFeature } from '../types';
+import { uzak166 } from '../mesafe166';
 
 type Ok = (c: Command) => boolean;
 /** Bu modülün baktığı özellik etkisi türleri (ai.ts ön süzgeci). */
@@ -26,7 +27,7 @@ export function druidChoice94(state: BattleState, actor: Combatant, foes: Combat
     const r = Math.round(ftToHex(e.radiusFt, state));
     const down = allies.find((c) => c.hp <= 0 && ftBetween(actor.pos!, c.pos!, state) <= e.rangeFt);
     const spots: Offset[] = down ? [down.pos!] : foes.filter((c) => c.pos && ftBetween(actor.pos!, c.pos, state) <= e.rangeFt)
-      .map((c) => ({ at: c.pos!, n: foes.filter((o) => o.pos && distance(o.pos, c.pos!) <= r).length }))
+      .map((c) => ({ at: c.pos!, n: foes.filter((o) => o.pos && uzak166(state, o, c) <= r).length }))
       .filter((x) => x.n >= 2).sort((a, b) => b.n - a.n).slice(0, 2).map((x) => x.at);
     for (const to of spots) {
       const cmd: Command = { type: 'use_feature', actorId: actor.id, feature: aid.key, to };
@@ -35,7 +36,7 @@ export function druidChoice94(state: BattleState, actor: Combatant, foes: Combat
   }
   const sanct = feats.find((f) => f.effect.kind === 'sanctuary' && usable(actor, f));
   if (sanct && !state.map.zones?.some((z) => z.casterId === actor.id && z.spellId === `feature:${sanct.key}`)) {
-    const hurt = allies.filter((c) => c.hp > 0 && c.hp < c.maxHp / 2 && adjacentFt(distance(c.pos!, actor.pos!), state));
+    const hurt = allies.filter((c) => c.hp > 0 && c.hp < c.maxHp / 2 && adjacentFt(uzak166(state, c, actor), state));
     const near = foes.some((c) => c.pos && ftBetween(c.pos, actor.pos!, state) <= 30);
     if (hurt.length && near) {
       const cmd: Command = { type: 'use_feature', actorId: actor.id, feature: sanct.key, to: actor.pos };
@@ -65,7 +66,7 @@ export function paladinChoice94(state: BattleState, actor: Combatant, foes: Comb
     if (pool && pool.effect.kind === 'healPool') {
       const cures = pool.effect.cures;
       const ally = Object.values(state.combatants).find((c) => c.side === actor.side && c.hp > 0 && !c.civilian && !c.summon
-        && (c.id === actor.id || (!!c.pos && !!actor.pos && adjacentFt(distance(c.pos, actor.pos), state))) && c.conditions.some((x) => cures.includes(x) && x !== 'Poisoned'));
+        && (c.id === actor.id || (!!c.pos && !!actor.pos && adjacentFt(uzak166(state, c, actor), state))) && c.conditions.some((x) => cures.includes(x) && x !== 'Poisoned'));
       const cmd: Command | null = ally ? { type: 'use_feature', actorId: actor.id, feature: pool.key, targetId: ally.id, amount: 0, cure: true } : null;
       if (cmd && ok(cmd)) return cmd;
     }

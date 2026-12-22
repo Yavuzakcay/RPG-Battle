@@ -9,7 +9,7 @@
 import armorData from '../../data/armor.json';
 import weaponData from '../../data/weapons.json';
 import { isIncapacitated } from '../rules/conditions';
-import { distance, hexKey } from '../rules/hex';
+import { hexKey } from '../rules/hex';
 import { fail, finish, type CommandResult } from './common';
 import { ruleVersion } from './ruleVersion';
 import { genel96On } from './genel96Surum';
@@ -19,6 +19,7 @@ import { economyCost } from './economy';
 import type { BattleEvent, BattleState, Combatant } from './types';
 import { adjacentFt } from '../rules/hexScale';
 import { bumerangOn } from './bumerangSurum';
+import { nesneUzak166 } from './mesafe166';
 
 export const handsOn = (s: Pick<BattleState, 'kuralSurumu'>): boolean => ruleVersion(s) >= 41;
 
@@ -71,7 +72,7 @@ export function executePickUp(state: BattleState, actor: Combatant, objectId: st
   if (!handsOn(state)) return fail('Yerden alma bu kural sürümünde yok.');
   const o = state.map?.objects?.find((x) => x.id === objectId);
   if (!o || o.kind !== 'droppedItem' || !o.item) return fail('Yerde alınacak eşya yok.');
-  if (!actor.pos || !adjacentFt(distance(actor.pos, o.at), state)) return fail('Eşyaya bitişik olmalısın.');
+  if (!actor.pos || !adjacentFt(nesneUzak166(state, actor, o), state)) return fail('Eşyaya bitişik olmalısın.');
   const extra: BattleEvent[] = [];
   if (actor.economy.interacted) {
     // GENEL96 A33 (sürüm 96+; SRD 5.2.1 s. 13 "If you want to interact with a second object, you need to take the Utilize
@@ -98,7 +99,7 @@ export function bondRecallEvents(state: BattleState, c: Combatant, label: string
 
 /** Yerdeki eşyalar (arayüz ve yapay zekâ). */
 export const groundItemsNear = (state: BattleState, c: Combatant) =>
-  (state.map?.objects ?? []).filter((o) => o.kind === 'droppedItem' && o.item && c.pos && adjacentFt(distance(c.pos, o.at), state));
+  (state.map?.objects ?? []).filter((o) => o.kind === 'droppedItem' && o.item && c.pos && adjacentFt(nesneUzak166(state, c, o), state));
 export { hexKey };
 
 /**

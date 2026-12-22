@@ -19,14 +19,14 @@ import { registerCommandEnd } from './turnHooks';
 import { moraleOn } from './morale';
 import { askReaction } from '../rules/reactionChoice';
 import { isIncapacitated } from '../rules/conditions';
-import { distance } from '../rules/hex';
 import { resourceLeft, type ActiveEffect, type BattleEvent, type BattleState, type Combatant } from './types';
 import { hexToFt, type HexScaleSrc } from '../rules/hexScale';
 import { cmpCode } from '../rules/order';
+import { uzak166 } from './mesafe166';
 
 export const K54C_VERSION = 28;
 type Etki = Record<string, unknown>;
-const ftOf = (a: Combatant, b: Combatant, s: HexScaleSrc) => (a.pos && b.pos ? hexToFt(distance(a.pos, b.pos), s) : 0);
+const ftOf = (a: Combatant, b: Combatant, s: HexScaleSrc) => (a.pos && b.pos ? hexToFt(uzak166(s, a, b), s) : 0);
 const alive = (c: Combatant | undefined): c is Combatant => !!c && c.hp > 0 && c.life !== 'dead' && !c.summon?.gone;
 /** K54c pasifinin etkisi (alt sınıf, seviye, sürüm 28+, ev kuralı). */
 export function pasif28(state: BattleState, c: Combatant | undefined, ozellik: string): Etki | null {
