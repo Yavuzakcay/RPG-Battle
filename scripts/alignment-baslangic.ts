@@ -50,5 +50,22 @@ for (const m of mults) {
   L.push(`| ×${m} | ${SQ.map((x) => pct(x[0], x[1])).join(' | ')} | **${pct('neu', 'neu')}** | ${((100 * r.capped) / r.n).toFixed(1)} |`);
 }
 L.push('', `Kombinasyon sayısı (çarpandan bağımsız): ${out[0.7]?.n}.`, '', '**Seçilen ayar: ×0.7 ve etiket eşiği 12** (kullanıcı kararı 2026-12-22; önce ×3 ve eşik 34). Son sütun: başlangıçta en az bir ekseni ±100 kırpmasına dayanan (o yönde ilerleyemeyen) kombinasyonlar.', '');
+// HIZALANMA-UC: kendi ekseninin ucu (±100) olan alt sınıflarla başlayan karakterler (kendi sınıfı × geçmiş × ırk/soy, seçilen çarpanla).
+const AD = tablo.altSinif as unknown as Record<string, { eksenler: number[] }>;
+L.push('## Ekseninin ucundaki 16 alt sınıfla başlangıç (×0,7)', '', '| Alt sınıf | Eksen | ' + SQ.map((x) => x[2]).join(' | ') + ' | Kendi ekseni ±100 % | Herhangi eksen ±100 % |', '|---|---|' + SQ.map(() => '---:').join('|') + '|---:|---:|');
+const uc = EKSENLER.flatMap((e, i) => [-100, 100].flatMap((v) => subclassTable.filter((id) => AD[id]!.eksenler[i] === v).map((id) => ({ id, e, v }))));
+const top: Record<string, number> = {}; let topN = 0, topCap = 0;
+for (const { id, e, v } of uc) {
+  const c: Record<string, number> = {}; let n = 0, own = 0, any = 0;
+  for (const bg of bgs) for (const rv of raceVariants) {
+    const x = startValue(startContributions({ classId: SUB_CLASS[id]!, backgroundId: bg, subclassId: id, raceId: rv.raceId, lineageId: rv.lineageId }, true, 0.7));
+    const key = names(bucketOf(x.duzen), bucketOf(x.iyilik));
+    c[key] = (c[key] ?? 0) + 1; top[key] = (top[key] ?? 0) + 1; n++; topN++;
+    if (Math.abs(x.eksenler[e]) >= 100) own++;
+    if (EKSENLER.some((k) => Math.abs(x.eksenler[k]) >= 100)) { any++; topCap++; }
+  }
+  L.push(`| ${id} | ${e} ${v > 0 ? '+' : '−'}100 | ${SQ.map((q) => ((100 * (c[names(q[0], q[1])] ?? 0)) / n).toFixed(1)).join(' | ')} | ${((100 * own) / n).toFixed(1)} | ${((100 * any) / n).toFixed(1)} |`);
+}
+L.push(`| **16'sı** | | ${SQ.map((q) => ((100 * (top[names(q[0], q[1])] ?? 0)) / topN).toFixed(1)).join(' | ')} | | ${((100 * topCap) / topN).toFixed(1)} |`, '');
 fs.writeFileSync('harita/belgeler/ALIGNMENT-BASLANGIC.md', L.join('\n'));
 console.log(L.join('\n'));

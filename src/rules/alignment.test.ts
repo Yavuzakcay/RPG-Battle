@@ -9,7 +9,7 @@ import { createElement } from 'react';
 import {
   addEvent, addFree, alignmentLabel, alignmentOf, applyStartKind, axisBucketOf, bucketOf, gmRedetermine, labelOf, newAlignment, onSubclassChange,
   rejectOptions, startContributions, startValue, toggleUndo, ALIGN_EVENTS, repeatFactor, turningPoint, correctValue, labelPath, lastAnchorIndex, type Alignment,
-  EKSENLER, axesOf, equalAxes, eventWeights, migrateAlignment, pointOf, setPurified, spreadAxes, ALIGN, type Axes,
+  EKSENLER, ERDEM_EKSENLERI, axesOf, equalAxes, eventWeights, migrateAlignment, pointOf, setPurified, spreadAxes, ALIGN, type Axes,
 } from './alignment';
 import { alignmentLongRest } from './alignmentRest';
 import backgrounds from '../../data/backgrounds.json';
@@ -37,7 +37,7 @@ describe('başlangıç hesabı', () => {
   it('katkılar toplanır, her eksen ayrı ±100 kırpılır, ortalama kırpılmıştan; ırk satırı en sonda; tabloda olmayan kalem 0 (çökme yok)', () => {
     const list = startContributions(sheet({ classId: 'paladin', backgroundId: 'acolyte', subclassId: 'oath-of-devotion', raceId: 'dwarf' }), true, 1);
     expect(list.map((x) => x.kaynak)).toEqual(['sinif', 'gecmis', 'altSinif', 'irk']);
-    expect(startValue(list)).toEqual({ duzen: 86, iyilik: 59, eksenler: ax(100, 100, 45, 100, 80, -21, 31, 91, 67, 48, 79, 100) }); // Düzen ham 102, üç ekseni kırpılır: 86; Courage 120 → 100: ortalama 62 yerine 59
+    expect(startValue(list)).toEqual({ duzen: 86, iyilik: 62, eksenler: ax(100, 100, 45, 100, 80, -21, 31, 91, 67, 48, 100, 100) }); // Düzen ham 102, üç ekseni kırpılır: 86; Courage 120 ve (HIZALANMA-UC, Sadakat Töresi +62 → +100) Chastity 117 → 100
     const g = { gerekce: { tr: '', en: '' } };
     expect(startValue([{ kaynak: 'sinif', id: 'a', duzen: 80, iyilik: -80, ...g }, { kaynak: 'irk', id: 'b', duzen: 60, iyilik: -60, ...g }])).toEqual({ duzen: 100, iyilik: -100, eksenler: equalAxes(100, -100) });
     const unknown = startContributions(sheet({ classId: 'yok-sinif', backgroundId: 'yok', subclassId: 'yok', raceId: 'yok' }));
@@ -362,6 +362,10 @@ describe('AL2 panel', () => {
   });
 });
 
+/** HIZALANMA-UC (kullanıcı seçimi): `ERDEM_EKSENLERI` sırasıyla [günah ucu, erdem ucu]. */
+const UCLAR: Array<[string, string]> = [['zafer-yemini', 'kefaret-yemini'], ['fiend-patron', 'life-domain'], ['illuzyonist', 'yakamoz-alani'], ['intikam-yemini', 'azizlik-disiplini'],
+  ['imza_dunganga', 'hattat-ogretisi'], ['curuyus-cemberi', 'circle-of-the-land'], ['arzu-koleji', 'oath-of-devotion'], ['karanlik-disiplini', 'samuray']];
+
 describe('HIZALANMA-8EKSEN', () => {
   type Row = { eksenler: number[]; gerekce: { tr: string; en: string }; gerekceDuzen: { tr: string; en: string } };
   const D = tablo as unknown as Record<string, Record<string, Row>>;
@@ -373,9 +377,26 @@ describe('HIZALANMA-8EKSEN', () => {
       expect(r.eksenler, id).toHaveLength(12);
       expect(r.eksenler.every((v) => Number.isInteger(v) && Math.abs(v) <= 100), id).toBe(true);
       const sum = (x: number[]) => x.reduce((n, v) => n + v, 0);
-      expect([Math.abs(sum(r.eksenler.slice(0, 4)) % 8), Math.abs(sum(r.eksenler.slice(4)) % 16)], id).toEqual([0, 0]); // eski Düzen × 2 ve İyilik × 2 (tam)
+      // HIZALANMA-UC: ekseninin ucu olan 16 alt sınıfta İyilik ortalaması artık çift tam sayı olmak zorunda değil.
+      expect([Math.abs(sum(r.eksenler.slice(0, 4)) % 8), k === 'altSinif' && UCLAR.flat().includes(id) ? 0 : Math.abs(sum(r.eksenler.slice(4)) % 16)], id).toEqual([0, 0]); // eski Düzen × 2 ve İyilik × 2 (tam)
       expect(r.gerekce.tr.length > 4 && r.gerekce.en.length > 4, id).toBe(true);
     }
+  });
+  it('HIZALANMA-UC: sekiz erdem ekseninin iki ucunda (−100 / +100) yalnız seçilen alt sınıf; metni eksenin ucunu anlatır', () => {
+    ERDEM_EKSENLERI.forEach((e, i) => {
+      const at = EKSENLER.indexOf(e), [gunah, erdem] = UCLAR[i]!;
+      const v = (id: string) => D.altSinif![id]!.eksenler[at]!;
+      expect([v(gunah), v(erdem)], e).toEqual([-100, 100]);
+      for (const id of Object.keys(D.altSinif!)) if (id !== gunah && id !== erdem) expect(Math.abs(v(id)), `${e} ${id}`).toBeLessThanOrEqual(95);
+      const ad = ALIGN.eksenler.find((x) => x.id === e)!;
+      for (const [id, l] of [[gunah, ad.neg], [erdem, ad.pos]] as const) for (const g of [D.altSinif![id]!.gerekce.tr, D.altSinif![id]!.gerekce.en]) expect(g, id).toContain(`(${l})`);
+    });
+    expect(D.altSinif!['zafer-yemini']!.eksenler[EKSENLER.indexOf('cesaret')]).toBe(32);
+    // İffet: Arzu Koleji −100, ikinci Karadul Çemberi −86 (satırı değişmedi).
+    const iffet = Object.entries(D.altSinif!).map(([id, r]) => [r.eksenler[EKSENLER.indexOf('iffet')]!, id] as const).sort((x, y) => x[0] - y[0]);
+    expect(iffet.slice(0, 2)).toEqual([[-100, 'arzu-koleji'], [-86, 'karadul-cemberi']]);
+    expect([D.altSinif!.imza_imparator, D.altSinif!.imza_infazci, D.altSinif!.imza_hizir].map((r) => r!.eksenler)).toEqual([
+      [93, 12, 12, -21, -95, -79, -42, -95, -42, -42, -42, -43], [-6, -7, -39, -52, -95, -51, -51, -95, -52, -52, -52, 32], [5, 30, 40, 5, 20, 72, 20, 95, 20, 20, 20, 53]]);
   });
   it('HIZALANMA-GEREKCE: gerekçeler xlsx "Tema" ve "Tema (Düzen)" metni; eksen adları iki dilde İngilizce (Türkçe eksen etiketi yok)', () => {
     const tr = /(?<![\p{L}])(Kibir|Tevazu|Açgözlülük|Cömertlik|Haset|Sevgi|Öfke|Merhamet|Tembellik|Gayret|Oburluk|İtidal|Şehvet|İffet|Korkaklık|Cesaret|Özgürlük|Otorite|Değişim|Gelenek|Bireycilik|Toplulukçuluk|Pragmatizm|Kuralcılık)(?![\p{L}])/u;
