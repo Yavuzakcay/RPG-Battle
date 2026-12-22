@@ -1,5 +1,5 @@
 {
- "not": "K52: Game Master hazır eylem düğmeleri; her olay tek `hizalanmaEtki` (±50 ölçeği) taşır, Moral bağı (hizalanmaMoral) bundan türer. İlk 9 olay docs/hizalanma-sistemi-taslak.md 'GM aracı' listesi (kaynak taslak), kalan 6 K51 varsayılanı. Aynı olay art arda 3. kez yarı etki (`azalanGetiri`).",
+ "not": "K52: Game Master hazır eylem düğmeleri; her olay tek `hizalanmaEtki` (±100 ölçeği, HIZALANMA-8EKSEN'de × 2; `iyilik` sekiz eksenin ortalamasındaki değişim, eksenlere dağılımı data/hizalanma-eylem-eksen.json) taşır, Moral bağı (hizalanmaMoral) bundan türer. İlk 9 olay docs/hizalanma-sistemi-taslak.md 'GM aracı' listesi (kaynak taslak), kalan 6 K51 varsayılanı. Aynı olay art arda 3. kez yarı etki (`azalanGetiri`).",
  "azalanGetiri": {
   "tekrar": 3,
   "carpan": 0.5
@@ -13,7 +13,7 @@
    },
    "hizalanmaEtki": {
     "duzen": 0,
-    "iyilik": 3
+    "iyilik": 6
    },
    "kaynak": "taslak"
   },
@@ -24,8 +24,8 @@
     "en": "Killed one who surrendered"
    },
    "hizalanmaEtki": {
-    "duzen": -2,
-    "iyilik": -5
+    "duzen": -4,
+    "iyilik": -10
    },
    "kaynak": "taslak"
   },
@@ -36,7 +36,7 @@
     "en": "Kept their word"
    },
    "hizalanmaEtki": {
-    "duzen": 3,
+    "duzen": 6,
     "iyilik": 0
    },
    "kaynak": "taslak"
@@ -48,7 +48,7 @@
     "en": "Broke an oath"
    },
    "hizalanmaEtki": {
-    "duzen": -5,
+    "duzen": -10,
     "iyilik": 0
    },
    "kaynak": "taslak"
@@ -60,7 +60,7 @@
     "en": "Broke the law (for a just cause)"
    },
    "hizalanmaEtki": {
-    "duzen": -3,
+    "duzen": -6,
     "iyilik": 0
    },
    "kaynak": "taslak"
@@ -73,7 +73,7 @@
    },
    "hizalanmaEtki": {
     "duzen": 0,
-    "iyilik": 4
+    "iyilik": 8
    },
    "kaynak": "taslak"
   },
@@ -85,7 +85,7 @@
    },
    "hizalanmaEtki": {
     "duzen": 0,
-    "iyilik": -5
+    "iyilik": -10
    },
    "kaynak": "taslak"
   },
@@ -96,8 +96,8 @@
     "en": "Bribery/theft"
    },
    "hizalanmaEtki": {
-    "duzen": -3,
-    "iyilik": -2
+    "duzen": -6,
+    "iyilik": -4
    },
    "kaynak": "taslak"
   },
@@ -109,7 +109,7 @@
    },
    "hizalanmaEtki": {
     "duzen": 0,
-    "iyilik": 5
+    "iyilik": 10
    },
    "kaynak": "taslak"
   },
@@ -121,7 +121,7 @@
    },
    "hizalanmaEtki": {
     "duzen": 0,
-    "iyilik": -2
+    "iyilik": -4
    },
    "kaynak": "K51"
   },
@@ -132,8 +132,8 @@
     "en": "Killed an innocent"
    },
    "hizalanmaEtki": {
-    "duzen": -2,
-    "iyilik": -8
+    "duzen": -4,
+    "iyilik": -16
    },
    "kaynak": "K51"
   },
@@ -144,7 +144,7 @@
     "en": "Obeyed the law"
    },
    "hizalanmaEtki": {
-    "duzen": 2,
+    "duzen": 4,
     "iyilik": 0
    },
    "kaynak": "K51"
@@ -156,7 +156,7 @@
     "en": "Defied authority"
    },
    "hizalanmaEtki": {
-    "duzen": -4,
+    "duzen": -8,
     "iyilik": 0
    },
    "kaynak": "K51"
@@ -168,8 +168,8 @@
     "en": "Betrayed an ally"
    },
    "hizalanmaEtki": {
-    "duzen": -4,
-    "iyilik": -3
+    "duzen": -8,
+    "iyilik": -6
    },
    "kaynak": "K51"
   },
@@ -180,8 +180,8 @@
     "en": "Judged fairly"
    },
    "hizalanmaEtki": {
-    "duzen": 2,
-    "iyilik": 2
+    "duzen": 4,
+    "iyilik": 4
    },
    "kaynak": "K51"
   }

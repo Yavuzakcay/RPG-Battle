@@ -1,0 +1,16 @@
+{
+ "not": "HIZALANMA-8EKSEN (taslak): hazır olayın İyilik etkisinin sekiz eksene dağılımı. Eksenin payı = `taban` + olaydaki ek ağırlık; toplam pay her zaman İyilik etkisi × 8 (ortalama aynı kalır). Listede olmayan olay eşit dağılır.",
+ "taban": 1,
+ "olaylar": {
+  "merhamet": {"merhamet": 4, "sevgi": 2},
+  "teslim-oldurdu": {"merhamet": 4, "cesaret": 2},
+  "yardim": {"cesaret": 4, "sevgi": 2},
+  "zulum": {"merhamet": 4, "tevazu": 2},
+  "hirsizlik": {"comertlik": 4, "gayret": 2},
+  "fedakarlik": {"cesaret": 4, "sevgi": 2, "comertlik": 2},
+  "bencillik": {"comertlik": 4, "sevgi": 2},
+  "masum-oldurdu": {"merhamet": 4, "sevgi": 2},
+  "ihanet": {"sevgi": 4, "cesaret": 2},
+  "adalet": {"tevazu": 3, "merhamet": 3}
+ }
+}

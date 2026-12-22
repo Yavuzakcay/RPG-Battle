@@ -3,6 +3,7 @@
  * döner, kayıt sessizce yalnızca oturumda kalır. Online sürümde sunucuya taşınacak.
  */
 import { cleanStory } from '../rules/story';
+import { migrateCharacterAlignment } from '../rules/alignmentMigrate';
 import type { SavedCharacter } from '../rules/builder';
 
 const KEY = 'rpg-battle-characters';
@@ -11,8 +12,10 @@ const KEY = 'rpg-battle-characters';
  * Görev MC1: 4 = çoklu sınıf alanı `classes` (yalnız 2+ sınıfta yazılır; tek sınıflı karakter 3'tekiyle aynı yazılır,
  * eski kayıtlar göçsüz yüklenir). Sürüm, yeni kaydı açan eski uygulamanın çoklu sınıfı tek sınıf + toplam seviye
  * olarak göreceğini işaretler.
+ * HIZALANMA-8EKSEN: 5 = hizalanma ±100 / sekiz eksen; eski kayıt yüklenirken taşınır (`migrateCharacterAlignment`), hizalanması
+ * olmayan karakter aynen yüklenir.
  */
-export const CHARACTER_SAVE_VERSION = 4;
+export const CHARACTER_SAVE_VERSION = 5;
 let memory: SavedCharacter[] | null = null;
 
 export function loadCharacters(): SavedCharacter[] {
@@ -20,7 +23,7 @@ export function loadCharacters(): SavedCharacter[] {
     const raw = localStorage.getItem(KEY);
     if (raw) {
       const list = JSON.parse(raw) as unknown;
-      if (Array.isArray(list)) return list as SavedCharacter[];
+      if (Array.isArray(list)) return (list as SavedCharacter[]).map(migrateCharacterAlignment);
     }
   } catch {
     // Bellek yok ya da bozuk.

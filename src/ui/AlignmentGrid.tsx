@@ -1,13 +1,13 @@
 /**
  * Kuyruk K51: hizalanma 3×3 ızgarası (sütunlar Düzenli · Tarafsız · Kaotik, satırlar İyi · Tarafsız · Kötü). İbre
- * değerin yeri (Düzen +50 solda, İyilik +50 üstte), isteğe bağlı başlangıç işareti; etkin kutu vurgulu. İki eksen
+ * değerin yeri (Düzen +100 solda, İyilik +100 üstte; İyilik sekiz eksenin ortalaması), isteğe bağlı başlangıç işareti; etkin kutu vurgulu. İki eksen
  * çubuğu ve etiket isteğe bağlı. Oluşturucu, Game Master paneli ve karakter kartı ortak kullanır.
  */
-import { bucketOf, labelOf, type Alignment, type Bucket } from '../rules/alignment';
+import { ALIGN, bucketOf, labelOf, type Alignment, type Bucket } from '../rules/alignment';
 import { getLang, t } from '../i18n';
 import './alignment.css';
 
-const pct = (v: number) => `${((50 - v) / 100) * 100}%`;
+const pct = (v: number) => `${((ALIGN.eksen - v) / (2 * ALIGN.eksen)) * 100}%`;
 const idx: Record<Bucket, number> = { pos: 0, neu: 1, neg: 2 };
 
 /**

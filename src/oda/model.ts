@@ -12,6 +12,7 @@ import { MAX_PARTY } from '../app/limits';
 import type { GoalsDraft } from './hedef';
 import { normalizeDraft } from './hedef';
 import type { SavedCharacter } from '../rules/builder';
+import { migrateCharacterAlignment } from '../rules/alignmentMigrate';
 
 /** 2: çevrimiçi parti girdileri `cevrimici` (Görev ODA-1); 1 kayıtları aynen okunur (alan boş). */
 export const ODA_SURUM = 2;
@@ -150,7 +151,7 @@ function cevrimiciOf(v: unknown): CevrimiciGirdi[] {
     const k = g.kopya as { id?: unknown; sheet?: unknown } | null;
     if (typeof g.karakterId !== 'string' || typeof g.istemciId !== 'string' || !k || typeof k !== 'object' || k.id !== g.karakterId || !k.sheet) continue;
     if (out.some((o) => o.karakterId === g.karakterId)) continue;
-    out.push({ karakterId: g.karakterId, istemciId: g.istemciId, kopya: g.kopya as SavedCharacter, kopyaZamani: typeof g.kopyaZamani === 'string' ? g.kopyaZamani : '', ...(Number.isInteger(g.rev) && (g.rev as number) > 0 ? { rev: g.rev as number } : {}) });
+    out.push({ karakterId: g.karakterId, istemciId: g.istemciId, kopya: migrateCharacterAlignment(g.kopya as SavedCharacter), kopyaZamani: typeof g.kopyaZamani === 'string' ? g.kopyaZamani : '', ...(Number.isInteger(g.rev) && (g.rev as number) > 0 ? { rev: g.rev as number } : {}) });
   }
   return out.slice(0, MAX_PARTY);
 }

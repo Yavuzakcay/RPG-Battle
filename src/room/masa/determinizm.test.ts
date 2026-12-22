@@ -156,9 +156,9 @@ describe('ODA-8: masa araçları savaşa dokunmaz', () => {
   });
 
   // Kural sürümünü masa araçları değil GOVDE-158 ve SIGMA-GORUNMEZ (159) artırdı; masa dilimleri sürüm değiştirmez.
-  it('sürümler değişmedi (kural 159, kayıt 43, karakter kaydı 4)', () => {
+  it('sürümler değişmedi (kural 159, kayıt 43, karakter kaydı 5: HIZALANMA-8EKSEN)', () => {
     expect(CURRENT_RULES).toBe(159);
     expect(SAVE_VERSION).toBe(43);
-    expect(CHARACTER_SAVE_VERSION).toBe(4);
+    expect(CHARACTER_SAVE_VERSION).toBe(5);
   });
 });

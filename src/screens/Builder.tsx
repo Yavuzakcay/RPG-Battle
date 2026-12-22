@@ -34,11 +34,12 @@ import { LEVEL_CAP } from '../app/limits';
 import { roomOverlay } from '../oda/active';
 import { alignmentAutoOnly, alignmentEnabled, alignmentRace } from '../app/features';
 import { AlignmentGrid } from '../ui/AlignmentGrid';
+import { AlignmentAxes } from '../ui/AlignmentAxes';
 import { DiceStep } from '../ui/DiceStep';
 import { RecoBar, RecoProvider, RecoTag, useRecoSets } from './builder/Reco';
 import { applyReco, clearReco } from './builderDefaults';
 import '../app/alignDiceHook';
-import { KATKI_CARPANI, labelOf, newAlignment, newAlignmentAt, onSubclassChange, squareOf, startContributions, startValue, type Alignment, type Bucket } from '../rules/alignment';
+import { alignmentOf, axisValues, KATKI_CARPANI, labelOf, newAlignment, newAlignmentAt, onSubclassChange, squareCenter, squareOf, startContributions, startValue, type AlignValue, type Alignment, type Bucket } from '../rules/alignment';
 import { AWAKENING_OPTIONS, CELESTIAL, type AwakeningOption } from '../rules/celestialData';
 import { classKit, EXPERIMENTAL_FROM, experimentalFrom, gainedFeatures, subclassLevel, subclassesOf } from '../rules/classFeatures';
 import { findSubclass, genderVisible, isOtherClassSubclass, subclassForGender, subclassMissing, subclassPlainName } from '../rules/subclasses';
@@ -365,13 +366,17 @@ export function Builder(props: { initial: SavedCharacter; onSave: (c: SavedChara
 function withAlignment(ch: SavedCharacter, initial: SavedCharacter): SavedCharacter {
   if (!alignmentEnabled()) return ch;
   // SD12: eski karakter kendi çarpanıyla (yoksa 1) hesaplanır: değerlerine dokunulmaz; yeni karakter güncel çarpanla.
-  if (initial.hizalanma) {
-    const computed = startValue(startContributions(ch.sheet, alignmentRace(), initial.hizalanma.katkiCarpani ?? 1));
-    return { ...ch, hizalanma: onSubclassChange(initial.hizalanma, computed, 'oluşturucu', new Date().toISOString()).alignment };
-  }
+  if (initial.hizalanma) return { ...ch, hizalanma: savedAlignment(ch, initial, 'oluşturucu', new Date().toISOString()).alignment };
   // Yeni karakter: oyuncu kare seçtiyse o ('kare'), değilse güncel otomatik hesap.
   if (ch.hizalanma?.baslangicTuru === 'kare' && !alignmentAutoOnly()) return ch;
   return { ...ch, hizalanma: newAlignment(startValue(startContributions(ch.sheet, alignmentRace())), 'otomatik') };
+}
+
+/** Kayıtlı karakterin düzenlemeden sonraki hizalanması (eski karakter kendi çarpanıyla; taşınmış kayıt yalnız kaynakları değişince). */
+function savedAlignment(c: SavedCharacter, initial: SavedCharacter, kim = '', zaman = ''): ReturnType<typeof onSubclassChange> {
+  const old = alignmentOf(initial.hizalanma);
+  const of = (s: CharacterSheet) => startValue(startContributions(s, alignmentRace(), old.katkiCarpani ?? 1));
+  return onSubclassChange(old, of(c.sheet), kim, zaman, of(initial.sheet));
 }
 
 /**
@@ -380,11 +385,10 @@ function withAlignment(ch: SavedCharacter, initial: SavedCharacter): SavedCharac
  * `onPick` aynı. `value` verilmezse ibre çizilmez (yalnız seçim).
  */
 export function AlignmentPicker(props: { rec: { d: Bucket; g: Bucket }; sel: { d: Bucket; g: Bucket }; locked: boolean; onPick: (d: Bucket, g: Bucket) => void;
-  value?: Alignment; start?: { duzen: number; iyilik: number } }) {
-  const mid: Record<Bucket, number> = { pos: 33, neu: 0, neg: -33 };
+  value?: Alignment; start?: AlignValue }) {
   return (
     <div className="align-picker">
-      <AlignmentGrid value={props.value ?? { duzen: mid[props.sel.d], iyilik: mid[props.sel.g] }} start={props.start} label={props.value} bars={!!props.value}
+      <AlignmentGrid value={props.value ?? squareCenter(props.sel.d, props.sel.g)} start={props.start} label={props.value} bars={!!props.value}
         noNeedle={!props.value} pick={{ rec: props.rec, sel: props.sel, locked: props.locked, onPick: props.onPick }} />
     </div>
   );
@@ -392,11 +396,10 @@ export function AlignmentPicker(props: { rec: { d: Bucket; g: Bucket }; sel: { d
 
 /** Oluşturucuda önizlenen Alignment (kayıtlı karakterde güncellenmiş hâli, yeni karakterde seçilen kare ya da otomatik). */
 function alignmentShown(c: SavedCharacter, initial: SavedCharacter): Alignment {
-  const old = initial.hizalanma;
-  const carpan = old?.katkiCarpani ?? KATKI_CARPANI;
-  const computed = startValue(startContributions(c.sheet, alignmentRace(), carpan));
+  if (initial.hizalanma) return savedAlignment(c, initial).alignment;
+  const computed = startValue(startContributions(c.sheet, alignmentRace()));
   const picked = c.hizalanma?.baslangicTuru === 'kare' && !alignmentAutoOnly() ? c.hizalanma : undefined;
-  return old ? onSubclassChange(old, computed, '', '').alignment : picked ?? newAlignment(computed, 'otomatik', carpan);
+  return picked ?? newAlignment(computed, 'otomatik');
 }
 
 /**
@@ -418,7 +421,8 @@ function AlignmentFold(props: { c: SavedCharacter; setC: (f: (x: SavedCharacter)
 function AlignmentStep(props: { c: SavedCharacter; setC: (f: (x: SavedCharacter) => SavedCharacter) => void; initial: SavedCharacter }) {
   const H = t().view.hizalanma;
   const lang = getLang();
-  const old = props.initial.hizalanma;
+  const old = props.initial.hizalanma ? alignmentOf(props.initial.hizalanma) : undefined;
+  const saved = old ? savedAlignment(props.c, props.initial) : undefined;
   const carpan = old?.katkiCarpani ?? KATKI_CARPANI; // eski karakter kendi çarpanıyla
   const list = startContributions(props.c.sheet, alignmentRace(), carpan);
   const computed = startValue(list);
@@ -427,7 +431,7 @@ function AlignmentStep(props: { c: SavedCharacter; setC: (f: (x: SavedCharacter)
   const sorted = [...list.filter((x) => x.kaynak !== 'irk'), ...list.filter((x) => x.kaynak === 'irk')];
   const sign = (n: number) => (n > 0 ? `+${n}` : String(n));
   const auto = newAlignment(computed, 'otomatik', carpan);
-  const shown: Alignment = old ? onSubclassChange(old, computed, '', '').alignment : picked ?? auto;
+  const shown: Alignment = saved?.alignment ?? picked ?? auto;
   const rec = squareOf(computed);
   const sel = squareOf((old ?? picked ?? auto).baslangic);
   const differs = !old && picked !== undefined && (sel.d !== rec.d || sel.g !== rec.g);
@@ -444,7 +448,7 @@ function AlignmentStep(props: { c: SavedCharacter; setC: (f: (x: SavedCharacter)
       </tbody></table>
       {old ? (
         <p className="mute">{H.locked} {old.baslangicTuru === 'otomatik'
-          ? (old.baslangic.duzen !== computed.duzen || old.baslangic.iyilik !== computed.iyilik ? H.updated(computed.duzen, computed.iyilik) : '')
+          ? (saved?.changed ? H.updated(computed.duzen, computed.iyilik) : '')
           : H.suggested(computed.duzen, computed.iyilik)}</p>
       ) : (
         <>
@@ -456,6 +460,7 @@ function AlignmentStep(props: { c: SavedCharacter; setC: (f: (x: SavedCharacter)
           <p className="mute">{H.chosen(H.kinds[picked ? 'kare' : 'otomatik'] ?? '')}</p>
         </>
       )}
+      <Fold title={H.axesTitle} summary={H.axesHelp} className="align-axes-fold"><AlignmentAxes value={axisValues(shown)} /></Fold>
     </div>
   );
 }

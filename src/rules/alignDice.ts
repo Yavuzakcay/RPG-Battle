@@ -7,7 +7,7 @@ import type { SavedCharacter } from './builder';
 
 type B = 'pos' | 'neu' | 'neg';
 /** Eşik (`data/hizalanma.json` `esik`; JSON ana parçaya girmesin diye sabit, test eşitliği denetler). */
-export const ALIGN_ESIK = 17;
+export const ALIGN_ESIK = 34;
 const esik = ALIGN_ESIK;
 const LAW = ['lawful', 'neutral', 'chaotic'], GOOD = ['good', 'neutral', 'evil'];
 const ix = (b: B | undefined, v: number): number => (b ? (b === 'pos' ? 0 : b === 'neu' ? 1 : 2) : v >= esik ? 0 : v <= -esik ? 2 : 1);

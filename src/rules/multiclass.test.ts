@@ -139,7 +139,7 @@ describe('MC1 kayıt: sürüm 4, tek sınıflı karakter sürüm 3 gibi yazılı
   });
   const singles = (): SavedCharacter[] => [...demoCharacters(), newCharacter('mc1-yeni')];
 
-  it('kayıt sürümü 4', () => expect(CHARACTER_SAVE_VERSION).toBe(4));
+  it('kayıt sürümü 5 (HIZALANMA-8EKSEN)', () => expect(CHARACTER_SAVE_VERSION).toBe(5));
   it('tek sınıflı karakter: yazılan JSON sürüm 3 yazımıyla yalnız `surum` değerinde ayrışır; `classes` yazılmaz', () => {
     const list = singles();
     saveCharacters(list);
@@ -147,7 +147,7 @@ describe('MC1 kayıt: sürüm 4, tek sınıflı karakter sürüm 3 gibi yazılı
     expect(raw).not.toContain('"classes"');
     // Sürüm 3 yazımı: aynı liste, `surum: 3` (MC1 öncesi saveCharacters bu dökümü üretiyordu; kancasız ve hikâyesiz liste).
     const v3 = JSON.stringify(list.map((c) => ({ ...c, surum: 3 })));
-    expect(raw).toBe(v3.replaceAll('"surum":3', '"surum":4'));
+    expect(raw).toBe(v3.replaceAll('"surum":3', '"surum":5'));
     for (const c of list) expect(syncClassFields(c.sheet), c.sheet.name).toBe(c.sheet);
   });
   it('sürüm 3 kaydı göçsüz yüklenir; karakter tek sınıf, sayfa bayt bayt aynı', () => {
@@ -166,7 +166,7 @@ describe('MC1 kayıt: sürüm 4, tek sınıflı karakter sürüm 3 gibi yazılı
     const sheet = syncClassFields({ ...c!.sheet, classes: [{ classId: 'fighter', level: 3 }, { classId: 'wizard', level: 2 }] });
     saveCharacters([{ ...c!, sheet }]);
     const back = loadCharacters()[0]!;
-    expect(back.surum).toBe(4);
+    expect(back.surum).toBe(5);
     expect(classesOf(back.sheet).map((x) => [x.classId, x.level])).toEqual([['fighter', 3], ['wizard', 2]]);
     expect(back.sheet).toMatchObject({ classId: 'fighter', level: 5 });
   });
