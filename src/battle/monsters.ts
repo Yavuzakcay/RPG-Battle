@@ -177,7 +177,7 @@ export function monsterAttackEvents(
     sources.push(...marks.sources);
     events.push(...marks.used);
     // Görev F: Escape the Horde (fırsat saldırısı dezavantajlı); Elusive hedefe avantaj yok.
-    sources.push(...traitSources(state, actor, target, { opportunity }));
+    sources.push(...traitSources(state, actor, target, { opportunity, attack: atk.name }));
     // Hedefin korumaları (Shield of Faith AC, Shining Smite, Protection from Evil and Good; Görev P-Paladin).
     sources.push(...wardSources(state, actor, target, { melee: !atk.ranged }));
     const kept = [...elusiveFilter(target, sources)];

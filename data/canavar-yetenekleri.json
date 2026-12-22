@@ -1211,7 +1211,8 @@
  },
  "swarm-of-piranhas": {
   "passive": {
-   "swarm": true
+   "swarm": true,
+   "yarali": true
   }
  },
  "swarm-of-rats": {
@@ -2019,6 +2020,28 @@
   "passive": {
    "traits": [
     "agile"
+   ]
+  }
+ },
+ "piranha": {
+  "passive": {
+   "yarali": true
+  }
+ },
+ "hunter-shark": {
+  "passive": {
+   "yarali": true
+  }
+ },
+ "giant-shark": {
+  "passive": {
+   "yarali": true
+  }
+ },
+ "lanternfin": {
+  "passive": {
+   "yarali": [
+    "Bite (Anglerfish)"
    ]
   }
  }
