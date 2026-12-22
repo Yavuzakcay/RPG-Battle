@@ -23,30 +23,32 @@ import { damageProfile } from '../common';
 import { featWeaponOk, flatNum, formul, kosulOk, tetikOf, val } from './core';
 import type { ModeSource } from '../../rules/modes';
 import type { BattleEvent, BattleState, Combatant, Command, ExtraDamage } from '../types';
+import { ayak169 } from '../govde169';
 
 const NOT_LIVING = ['undead', 'construct'];
 
 /** Altıgen loş ya da karanlık (ışık modeli `lightLevelAt`). */
 const dimAt = (state: BattleState, c: Combatant | undefined): boolean => !!(state.map && c?.pos) && lightLevelAt(state, c.pos) !== 'bright';
 const brightAt = (state: BattleState, c: Combatant | undefined): boolean => !!(state.map && c?.pos) && lightLevelAt(state, c.pos) === 'bright';
-const waterAt = (state: BattleState, c: Combatant | undefined): boolean => !!(state.map && c?.pos) && isWater(state, c.pos);
+const waterAt = (state: BattleState, c: Combatant | undefined): boolean => !!state.map && ayak169(state, c).some((h) => isWater(state, h));
 function surfaceIs(state: BattleState, c: Combatant | undefined, kinds: string[]): boolean {
   if (!state.map || !c?.pos) return false;
-  if (kinds.includes('water') && isWater(state, c.pos)) return true;
-  if (surfacesAt(state, c.pos).some((z) => !!z.surface && kinds.includes(z.surface))) return true;
+  // MESAFE-GOVDE-3 (169+ ince ızgara): gövdenin herhangi bir altıgeni (değilse çapa).
+  const ayak = ayak169(state, c);
+  if (kinds.includes('water') && ayak.some((h) => isWater(state, h))) return true;
+  if (ayak.some((h) => surfacesAt(state, h).some((z) => !!z.surface && kinds.includes(z.surface)))) return true;
   // Tur 4: çalılık zemini (`g`).
-  if (kinds.includes('calilik') && tileChar(state, c) === 'g') return true;
+  if (kinds.includes('calilik') && tileChars(state, c).includes('g')) return true;
   // Büyü alanı (kimliğiyle: entangle, plant-growth, spike-growth…).
-  const at = `${c.pos.col},${c.pos.row}`;
-  return (state.map?.zones ?? []).some((z) => kinds.includes(z.spellId) && z.hexes.some((h) => `${h.col},${h.row}` === at));
+  const at = new Set(ayak.map((h) => `${h.col},${h.row}`));
+  return (state.map?.zones ?? []).some((z) => kinds.includes(z.spellId) && z.hexes.some((h) => at.has(`${h.col},${h.row}`)));
 }
-/** Altıgenin taban zemin harfi. */
-const tileChar = (state: BattleState, c: Combatant | undefined): string | undefined => (c?.pos ? state.map?.tiles?.[c.pos.row]?.[c.pos.col] : undefined);
+/** Üstünde durduğu altıgenlerin taban zemin harfleri. */
+const tileChars = (state: BattleState, c: Combatant | undefined): string[] => ayak169(state, c).map((h) => state.map?.tiles?.[h.row]?.[h.col] ?? '').filter(Boolean);
 function iceAt(state: BattleState, c: Combatant | undefined): boolean {
   if (!state.map || !c?.pos) return false;
   if (surfaceIs(state, c, ['ice'])) return true;
-  const n = terrainAt(state, c.pos).name.toLocaleLowerCase('tr');
-  return /buz|kar|ice|snow/.test(n);
+  return ayak169(state, c).some((h) => /buz|kar|ice|snow/.test(terrainAt(state, h).name.toLocaleLowerCase('tr')));
 }
 /** Yanıyor: Burning durumu ya da süren yanma/ateş etkisi. */
 export const burning = (c: Combatant): boolean => c.conditions.includes('Burning') || !!c.effects?.some((e) => e.ongoing?.extinguish || e.ongoing?.type === 'fire');
@@ -94,7 +96,7 @@ registerKosul136((state, actor, k, target) => {
   if (k.startsWith('kendiYuzey:')) return on && surfaceIs(state, actor, k.slice(11).split('/'));
   if (k.startsWith('hedefYuzey:')) return on && surfaceIs(state, target, k.slice(11).split('/'));
   if (k.startsWith('hedefBoyutEnCok:')) return on && !!target && 'TSMLHG'.indexOf(target.size ?? 'M') <= 'TSMLHG'.indexOf(k.slice(16));
-  if (k.startsWith('kendiZemin:')) { const ch = tileChar(state, actor); return on && !!ch && k.slice(11).includes(ch); }
+  if (k.startsWith('kendiZemin:')) return on && tileChars(state, actor).some((ch) => k.slice(11).includes(ch));
   if (k.startsWith('kendiMod:')) { const [, ab, n] = k.split(':'); return on && ((actor.modifiers as Record<string, number>)[ab as string] ?? 0) >= Number(n); }
   // Tur 5: hedefin bu türe direnci var (Arsonist's Tincture).
   if (k.startsWith('hedefDirenc:')) return on && !!target && k.slice(12).split('/').some((x) => damageProfile(target).resistances.includes(x));

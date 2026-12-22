@@ -33,6 +33,7 @@ import { silencedAt, zoneSpecOf } from './zones';
 import { fateHolder, shadowyFormResist } from './boons';
 import type { BattleState, Combatant } from './types';
 import { hexToFt, adjacentFt } from '../rules/hexScale';
+import { ayak169 } from './govde169';
 /** Görev ALPHAZAR-HAREKET-SETI (127+): batık yaratığın direnç listesi (bütün hasar türleri). */
 const ALL_DAMAGE_127 = ['acid', 'bludgeoning', 'cold', 'fire', 'force', 'lightning', 'necrotic', 'piercing', 'poison', 'psychic', 'radiant', 'slashing', 'thunder'];
 
@@ -102,7 +103,7 @@ export function auraResistOf(state: BattleState, c: Combatant): string[] {
   for (const r of shadowyFormResist(state, c)) out.add(r);
   // Kuyruk 19 (11–20): Nature's Sanctuary: alandaki dostlara Nature's Ward direnci.
   for (const z of state.map?.zones ?? []) {
-    if (z.side === c.side && z.spec?.resist?.length && z.hexes.some((h) => h.col === c.pos?.col && h.row === c.pos?.row)) for (const r of z.spec.resist) out.add(r);
+    if (z.side === c.side && z.spec?.resist?.length && ayak169(state, c).some((b) => z.hexes.some((h) => h.col === b.col && h.row === b.row))) for (const r of z.spec.resist) out.add(r);
   }
   return [...out].sort();
 }

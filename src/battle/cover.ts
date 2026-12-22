@@ -30,6 +30,7 @@ import { katlarOf, slabBetween, standAlt, standingOn } from './stand';
 import { hovers } from './flight';
 import { u1aOn } from './flightPrim';
 import type { BattleState, Combatant } from './types';
+import { ayak169 } from './govde169';
 
 
 export interface LineOfFire {
@@ -282,7 +283,7 @@ function grantedHalfCover(state: BattleState, target: Combatant): boolean {
   if (target.pos && Object.values(state.combatants).some((p) => p.side === target.side && !sourceDown(p) && !!p.pos
     && p.effects?.some((e) => e.coverAura !== undefined && (p.id === target.id || auraDist(state, p, target) <= (e.coverAura ?? 0))))) return true;
   return !!target.pos && !!state.map?.zones?.some((z) => z.spec?.coverFor === 'allies' && z.side === target.side
-    && z.hexes.some((h) => sameHex(h, target.pos as Offset)));
+    && ayak169(state, target).some((b) => z.hexes.some((h) => sameHex(h, b))));
 }
 const withGranted = (state: BattleState, target: Combatant, r: LineOfFire): LineOfFire =>
   !r.blocked && r.cover < 2 && grantedHalfCover(state, target) ? { ...r, cover: 2 } : r;

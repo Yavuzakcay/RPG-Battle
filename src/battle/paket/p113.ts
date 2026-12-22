@@ -50,6 +50,7 @@ import { isCloudZone } from '../surfaceMix';
 import { surfaceEvent } from '../surfaces';
 import { spells } from '../../data';
 import { uzak166 } from '../mesafe166';
+import { ayak169 } from '../govde169';
 
 type Ref = { feat: PaketOzellik; p: Ilkel; i: number };
 const refs = (c: Combatant | undefined, pred: (p: Ilkel) => boolean): Ref[] =>
@@ -65,7 +66,7 @@ const untilRounds = (state: BattleState, n: unknown): Partial<ActiveEffect> => (
 function duvarAsarReached(state: BattleState, a: Combatant, spec: AreaTargetSpec, hexes: Offset[]): Array<{ c: Combatant; cover: number }> {
   const keys = new Set(hexes.map((h) => `${h.col},${h.row}`));
   return Object.values(state.combatants)
-    .filter((c) => isTargetable(c) && !c.summon?.intangible && c.pos && keys.has(`${c.pos.col},${c.pos.row}`) && (spec.targets === 'all' || c.side !== a.side) && !c.burrowed)
+    .filter((c) => isTargetable(c) && !c.summon?.intangible && c.pos && ayak169(state, c).some((h) => keys.has(`${h.col},${h.row}`)) && (spec.targets === 'all' || c.side !== a.side) && !c.burrowed)
     .map((c) => ({ c, cover: 0 }));
 }
 
@@ -259,7 +260,7 @@ export function alanKurtulmaRun(state: BattleState, a: Combatant, p: Record<stri
   // 137 `dostGecici`: alandaki dostlar zarar görmez, geçici can kazanır (bir kez atılır; Koruyucunun Nefesi).
   if (t137 && p.dostGecici !== undefined) {
     const keys = new Set(area.hexes.map((h) => `${h.col},${h.row}`));
-    const allies = Object.values(cur.combatants).filter((x) => x.id !== a.id && x.side === a.side && x.hp > 0 && x.life !== 'dead' && !x.civilian && x.pos && keys.has(`${x.pos.col},${x.pos.row}`));
+    const allies = Object.values(cur.combatants).filter((x) => x.id !== a.id && x.side === a.side && x.hp > 0 && x.life !== 'dead' && !x.civilian && x.pos && ayak169(cur, x).some((h) => keys.has(`${h.col},${h.row}`)));
     if (allies.length) {
       const n = rollDice(formul(p.dostGecici, a), rollTag(rng, { kind: 'heal', by: a.id })).total;
       for (const x of allies) { const ev: BattleEvent = { type: 'temp_hp', targetId: x.id, amount: n, label: name }; events.push(ev); cur = applyEvents(cur, [ev]); }
@@ -296,7 +297,7 @@ function zoneSyncEvents(state: BattleState): BattleEvent[] {
   for (const c of Object.values(state.combatants)) {
     if (!c.pos || c.hp <= 0) continue;
     for (const z of zones) {
-      const inside = z.hexes.some((h) => h.col === c.pos!.col && h.row === c.pos!.row);
+      const inside = ayak169(state, c).some((b) => z.hexes.some((h) => h.col === b.col && h.row === b.row));
       const has = !!c.effects?.some((e) => e.id === sisId(z));
       const d = z.p113!.saveDice!;
       if (inside && !has) out.push({ type: 'effect_added', targetId: c.id, effect: { id: sisId(z), name: z.name, sourceId: z.casterId, icon: '☁', dice: { die: d.die, sign: d.sign, on: ['save'], ability: d.ability } } });

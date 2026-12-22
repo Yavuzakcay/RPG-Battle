@@ -13,17 +13,26 @@ import { helpBase, helpFor, helpUsed } from './helpCheck';
 import { resolveAttack } from '../rules/attack';
 import { sameHex, type Offset } from '../rules/hex';
 import { fail, type CommandResult } from './common';
-import { checkEffect, nearestSolid, ruleHex, ruleObject, ruleOf, ruleNumber, ruleSkill, stuckInBog } from './maprules';
+import { checkEffect, nearestSolid, ruleHex, ruleObject, ruleOf, ruleNumber, ruleSkill, solidGround, stuckInBog } from './maprules';
 import { occupantAt } from './movement';
 import { applyEvents } from './reduce';
 import type { AttackOption, BattleEvent, BattleState, Combatant } from './types';
 import { ftToHex, hexToFt, adjacentHexes, costHexes } from '../rules/hexScale';
 import { uzak166 } from './mesafe166';
+import { distance, withinRange } from '../rules/hex';
+import { hexesWithin } from '../rules/hexScale';
+import { govde169On } from './govde169';
+import { govdeSigar169 } from './cagriYeri165';
 
 /** Bataktan çıkış başarılıysa: en yakın sağlam altıgen, sayaç sıfır, kalıcı zehir başlar. */
 function freed(state: BattleState, ev: Extract<BattleEvent, { type: 'map_effect' }>, who: Combatant, near?: Offset): string | null {
   if (!ev.roll?.success || !who.pos) return null;
-  const to = nearestSolid(state, who.pos, who.id, near);
+  // MESAFE-GOVDE-3 (169+ ince ızgara): bütün gövde sağlam zemine sığar.
+  const at = who.pos, size = { cols: state.map?.tiles[0]?.length ?? 0, rows: state.map?.tiles.length ?? 0 };
+  const to = !govde169On(state) ? nearestSolid(state, at, who.id, near)
+    : withinRange(at, hexesWithin(20, state), size).filter((h) => distance(at, h) > 0)
+      .sort((a, b) => distance(at, a) - distance(at, b) || (near ? distance(a, near) - distance(b, near) : 0) || a.row - b.row || a.col - b.col)
+      .find((h) => govdeSigar169(state, who, h, (x) => solidGround(state, x))) ?? null;
   if (!to) return 'Yakında çıkılacak sağlam ve boş altıgen yok.';
   ev.moveTo = to;
   ev.mapStatus = { sink: 0, lingeringPoison: ruleOf(state, 'bog')?.lingeringPoison !== undefined };

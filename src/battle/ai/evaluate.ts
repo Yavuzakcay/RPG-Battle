@@ -13,13 +13,14 @@ import { yz119On } from '../yz119Surum';
 import { mechanicsAt } from '../spellVersion';
 import aiData from '../../../data/yapay-zeka.json';
 import { spells } from '../../data';
-import { distance, type Offset } from '../../rules/hex';
+import { type Offset } from '../../rules/hex';
 import { adjacentFt, adjacentHexes, ftToHex } from '../../rules/hexScale';
 import data from '../../../data/yz-roller.json';
 import type { BattleState, Combatant, Command } from '../types';
 import { aiStats, previewCommand, type CommandPreview } from './preview';
 import type { AiHelpers, Candidate } from './actions';
 import { uzak166 } from '../mesafe166';
+import { uzak169 } from '../govde169';
 
 export type AiRole = 'hasarci' | 'kontrolcu' | 'destek' | 'tank';
 export type AiDifficulty = 'kolay' | 'normal' | 'usta';
@@ -95,7 +96,7 @@ function exposure(state: BattleState, actor: Combatant, h: Offset, helpers: AiHe
   let t = 0;
   for (const f of helpers.foes) {
     if (!f.pos) continue;
-    const d = distance(f.pos, h);
+    const d = uzak169(state, f, { ...actor, pos: h });
     const ranged = f.weaponOptions.some((o) => o.ranged) || (f.attacks ?? []).some((a) => a.ranged);
     if (adjacentFt(d, state)) t += helpers.threat(f);
     else if (ranged) t += helpers.threat(f) * 0.3;

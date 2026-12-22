@@ -18,6 +18,8 @@ import { speedHexes } from '../reduce';
 import type { BattleState, Combatant, Command } from '../types';
 import { bodyOf } from '../body';
 import { yaklasma163On } from '../yaklasma163Surum';
+import { govde169On, yakinCapalar169 } from '../govde169';
+import { govdeSigar169 } from '../cagriYeri165';
 
 type Try = (state: BattleState, actor: Combatant, cmd: Command) => { ok: boolean };
 type Cost = (h: Offset, prev: Offset) => number | null;
@@ -38,11 +40,13 @@ export function foeField(state: BattleState, actor: Combatant, foes: Combatant[]
   const open: Array<{ hex: Offset; cost: number }> = [];
   // YAKLASMA-163: çok altıgenli düşmanda başlangıç gövdenin komşuları (çapanın komşuları gövdenin içinde kalır).
   const v163 = yaklasma163On(state);
+  // MESAFE-GOVDE-3 (169+ ince ızgara): yaklaşanın kendi gövdesi de sayılır: gövdesi düşmana bitişik ve sığan çapalar.
+  const v169 = govde169On(state);
   for (const f of foes) {
     if (!f.pos) continue;
     const seeds = v163 ? bodyOf(state, f).flatMap((h) => neighbors(h, size)) : neighbors(f.pos, size);
-    for (const n of seeds) {
-      if (!standable(state, n, actor.id) && !(actor.pos && n.col === actor.pos.col && n.row === actor.pos.row)) continue;
+    for (const n of v169 ? yakinCapalar169(state, actor, f, size) : seeds) {
+      if (v169 ? !govdeSigar169(state, actor, n, (h) => standable(state, h, actor.id)) : !standable(state, n, actor.id) && !(actor.pos && n.col === actor.pos.col && n.row === actor.pos.row)) continue;
       if (best.has(hexKey(n))) continue;
       best.set(hexKey(n), 0);
       open.push({ hex: n, cost: 0 });

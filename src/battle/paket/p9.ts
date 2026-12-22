@@ -33,6 +33,7 @@ import type { ActiveEffect, BattleEvent, BattleState, Combatant } from '../types
 import { alive, amount, canPay, costOf, dcOf, flatNum, formul, kosulOk, markId, p10On, p9On, usedKey, usedThisTurn, val, within, type Ilkel, type PaketOzellik } from './core';
 import { cmpCode } from '../../rules/order';
 import { uzak166 } from '../mesafe166';
+import { uzak169 } from '../govde169';
 
 interface Ref { feat: PaketOzellik; p: Ilkel; i: number }
 const refs = (c: Combatant | undefined, pick: (p: Ilkel) => boolean): Ref[] =>
@@ -107,11 +108,11 @@ function approachHex(state: BattleState, g: Combatant, from: Combatant): Offset 
   for (let row = g.pos.row - r - 1; row <= g.pos.row + r + 1; row++) for (let col = g.pos.col - r - 1; col <= g.pos.col + r + 1; col++) {
     const h = { col, row };
     if (!isInside(h, size) || distance(g.pos, h) > r || teleportProblem(state, g, h, { rangeFt: hexToFt(r, state), sight: true })) continue;
-    const d = distance(from.pos, h);
+    const d = uzak169(state, from, { ...g, pos: h });
     if (d < 1) continue;
     if (!best || d < best.d || (d === best.d && distance(g.pos, h) < distance(g.pos, best.h))) best = { h, d };
   }
-  return best && best.d < distance(from.pos, g.pos) ? best.h : null;
+  return best && best.d < uzak169(state, from, g) ? best.h : null;
 }
 function fleeHex(state: BattleState, g: Combatant, from: Combatant): Offset | null {
   if (!state.map || !g.pos || !from.pos) return null;
@@ -122,10 +123,10 @@ function fleeHex(state: BattleState, g: Combatant, from: Combatant): Offset | nu
   for (let row = g.pos.row - r - 1; row <= g.pos.row + r + 1; row++) for (let col = g.pos.col - r - 1; col <= g.pos.col + r + 1; col++) {
     const h = { col, row };
     if (!isInside(h, size) || distance(g.pos, h) > r || teleportProblem(state, g, h, { rangeFt: hexToFt(r, state), sight: true })) continue;
-    const d = distance(from.pos, h);
+    const d = uzak169(state, from, { ...g, pos: h });
     if (!best || d > best.d || (d === best.d && (h.row - best.h.row || h.col - best.h.col) < 0)) best = { h, d };
   }
-  return best && best.d > distance(from.pos, g.pos) ? best.h : null;
+  return best && best.d > uzak169(state, from, g) ? best.h : null;
 }
 
 // ------------------------------------------------------------------ saldırı sonrası
