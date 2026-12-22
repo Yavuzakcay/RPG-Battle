@@ -24,7 +24,7 @@ const x2Text = (e: AlignmentEntry): string => (e.tur === 'duzelt' || e.tur === '
 
 /**
  * Eski kayıt (`eksenler` yok) → yeni ölçek: Düzen ×2 dört, İyilik ×2 sekiz eksene eşit; günlükteki her kayıt aynı biçimde. Etiket
- * değişmez (eşik ve histerezis de ×2). Eski iki eksenin "yeni yol" işaretleri eksenlerle birlikte kalkar (toplam sayaç 0'dan başlar). Yeni kayıt aynen döner (tekrar çağırmak zararsız).
+ * bugünkü eşikle okunur (`kovaOf`). Eski iki eksenin "yeni yol" işaretleri eksenlerle birlikte kalkar (toplam sayaç 0'dan başlar). Yeni kayıt aynen döner (tekrar çağırmak zararsız).
  */
 export function migrateAlignment(a: Alignment): Alignment {
   if (a.eksenler) return a;

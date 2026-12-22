@@ -3,10 +3,10 @@
  "eksen": 100,
  "adim": 2,
  "baslangicKirp": 100,
- "katkiCarpani": 1.8,
- "kareMerkezi": 66,
- "esik": 34,
- "histerezis": 4,
+ "katkiCarpani": 0.7,
+ "kareMerkezi": 25,
+ "esik": 12,
+ "histerezis": 3,
  "tekrar": {
   "not": "AL2: aynı hazır olay türü pencere içinde tekrar ederse etki çarpanı (1., 2., 3., 4+. kez). Pencere son uzun dinlenmeye kadar (alignmentLongRest sıfırlar); serbest giriş azalmaz.",
   "pencere": "uzunDinlenme",
@@ -60,8 +60,10 @@
   "en": "True Neutral"
  },
  "moral": {
-  "not": "Kuyruk K52: Moral (Motivasyon) bağı (ev kuralı hizalanmaMoral; hizalanma ve moralSistemi de açıkken). Sayılar Moral denge turunda ayarlanacak. HIZALANMA-8EKSEN: eksen eşikleri ±100 ölçeğinde (×2). `yeniYolTavan`: yeni yol ödülünün karakter başına toplam tavanı.",
+  "not": "Kuyruk K52: Moral (Motivasyon) bağı (ev kuralı hizalanmaMoral; hizalanma ve moralSistemi de açıkken). Sayılar Moral denge turunda ayarlanacak. HIZALANMA-8EKSEN: eksen eşikleri ±100 ölçeğinde (×2). `yeniYolTavan`: yeni yol ödülünün karakter başına toplam tavanı. Etiket eşiğinden (üstteki `esik`) ayrı: `esik` vicdan çatışması ve iç huzur, `yeniYolEsik`/`yeniYolHisterezis` yeni yolun eksen kovası içindir.",
   "esik": 34,
+  "yeniYolEsik": 34,
+  "yeniYolHisterezis": 4,
   "catismaEnAz": 6,
   "catismaBuyuk": 10,
   "kayip": 1,

@@ -2,6 +2,108 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## KESIM-MELEK-NUR-2: sekizinci melek, iblis Cebin ve armadillosu, erdem kimlikleri (2026-12-22; yalnız kesim ve ad verisi, kural ve kayıt sürümü değişmedi)
+
+- **Yeni kesim (3):** `public/boss/melek-comertlik.webp` (yarasa), `iblis-cebin.webp`, `sunak-armadillo.webp` (Cebin'in sunak hayvanı; ad kuralı
+  öbür günahların `iblis-<ad>` / `sunak-<hayvan>` çiftiyle aynı). Aynı betik (`scripts/melek-nur-kesim.mjs`), aynı `konturAyir` çekirdeği (değişmedi).
+- **Kimlikler (kullanıcı kararı):** melek kimliği `melek-<erdem>`, erdem = hizalanma ekseni kimliği (`ERDEM_EKSENLERI`), hayvan eki yok:
+  adalet-sahin → `melek-gayret`, umut-yunus → `melek-sevgi`, sevgi-kugu → `melek-iffet`, sabir-fil → `melek-itidal`; tevazu, merhamet ve
+  cesarette erdem aynı, yalnız hayvan eki düştü (yorum: sekizi tek biçimde olsun). Yedi dosyanın içeriği bayt bayt aynı. Dikkat: eski "sevgi" (kuğu)
+  artık iffet, yeni "sevgi" yunustur; ham dosyalar eski adlarıyla kalır, eşleme betikteki `MELEK` tablosunda.
+- **Ad ve unvan:** `data/melek-adlari.json` (ad, erdem TR/EN, unvan TR/EN): Yalın Toprak/Earth, Armağan Irmak/Stream, Candan Güneş/Sun, Rafet Gece/Night,
+  Mutedil Deniz/Sea, Duru Kar/Snow, Mahir Şafak/Dawn, Yavuz Savaş/War. "Irmak" karşılığı seçimdir (Stream; "Dere" de olur). Hiçbir ekran okumaz.
+- **Bağlı değil:** üç yeni kayıt da `bagli: false`; geliştirici galerisinde "Bağlanmamış" 72 → 75. Stat, CR, Dungeondex, seçici yok.
+- **Kenar:** üçü de temiz. Koyu gri zeminde çizilen Cömertlik'in halkası rengini koruyor (açık zeminli meleklerdeki soluk sis yok); yarı saydam kalanlar
+  halka parıltısı, eldeki yıldız ve Cebin'in vizör dumanı. Armadillonun altındaki toprak çizimin parçası sayıldı, silinmedi.
+- **Boyut:** +232.332 bayt (0,22 MiB); 16 görsel toplam 1.175.992 bayt (1,12 MiB). Kontak sayfası `harita/belgeler/melek-nur-kontrol/kontrol.jpg`.
+- **Doğrulama:** typecheck, ilgili 7 test dosyası (34 test) ve build geçti (ana parça 461,96 kB / 500). Tam `npm test` çalıştırılmadı;
+  `check:harita`, `check:ses`: dokunulmadı.
+
+## HIZALANMA-KARE-25: elle seçilen kare merkezi ±35 → ±25 (2026-12-22; yalnız veri, kural ve kayıt sürümü değişmedi)
+
+- **Karar (kullanıcı):** `data/hizalanma.json` `kareMerkezi` 25. Etiket eşiği 12'nin üstünde; Moral bağının eksen eşiği 34'ün altında: vicdan çatışması ve iç huzur
+  baştan kapalı, yeni yol ödülü için bir eksende aynı yöne 9 puan gerekir. (±33 vicdanı kapatırdı, ama yeni yol aynı yöne 1 puanla gelirdi.)
+- **Mevcut karakterler:** değişmez; kayıtlı ±66 ve ±35 seçimleri aynen kalır (test).
+- **Doğrulama:** typecheck, ilgili 8 test dosyası (126 test) ve build geçti (ana parça 461,96 kB). Tam `npm test` çalıştırılmadı; `check:harita`, `check:ses`: dokunulmadı.
+
+## HIZALANMA-GEREKCE: başlangıç gerekçeleri xlsx "Tema" metniyle (2026-12-22; yalnız veri metni, kural ve kayıt sürümü değişmedi)
+
+- **Karar (kullanıcı):** `data/hizalanma-8eksen.json` 196 satırında `gerekce.tr` = `HIZALANMA-8EKSEN-TASLAK.xlsx` "Tema (gerekçe)" sütunu;
+  `gerekce.en` yeni İngilizce çeviri. Eksen değerleri aynı.
+- **Eksen adları:** metindeki eksen etiketleri iki dilde İngilizce (Görev SD4): "(Öfke)" → "(Wrath)", "İffet'i" → "Chastity'yi". Küçük harfle
+  geçen olağan sözcükler ("cesaret ve gayret") Türkçe kalır. Test: Türkçe eksen etiketi kalmadı, parantez içi etiketler iki dilde aynı.
+- **Düzen gerekçesi (kullanıcı kararı):** xlsx'in "Tema (Düzen)" sütunu aynı yöntemle yeni alan `gerekceDuzen` ({tr, en}) olarak veride
+  (Türkçe eksen etiketi yoktu, metin aynen; EN yeni çeviri). Şimdilik yalnız veri: oluşturucu tabloda `gerekce`yi gösterir, `gerekceDuzen`i okumaz.
+- **Test:** iki gerekçede de Türkçe eksen etiketi yok (Düzen adları Özgürlük…Kuralcılık dahil; cümle başındaki olağan sözcük sayılmaz),
+  parantez içi etiketler iki dilde aynı.
+- **Doğrulama:** typecheck, ilgili 4 test dosyası (102 test; Düzen eki sonrası 3 dosya, 79 test) ve build geçti (ana parça 461,96 kB). Tam `npm test` çalıştırılmadı;
+## HIZALANMA-KARE-35: elle seçilen kare merkezi ±66 → ±35 (2026-12-22; yalnız veri, kural ve kayıt sürümü değişmedi)
+
+- **Karar (kullanıcı):** `data/hizalanma.json` `kareMerkezi` 35. Etiket eşiği 12'nin rahatça ötesinde, önerilen (×0,7) başlangıçlara yakın; ±66'da elle seçilen
+  etiketi değiştirmek önerilene göre çok uzun sürüyordu (HIZALANMA-ESIK-12'deki "Değişmeyen" maddesi kapandı).
+- **Mevcut karakterler:** değişmez. Seçilen başlangıç kayıtta durur (`baslangic`), `kareMerkezi` yalnız yeni seçimde okunur; eski ±66 seçimi ±66 kalır (test).
+- **⚠ Yan etki (Moral bağı, dokunulmadı):** ±35 eksen eşiği 34'ün hemen üstünde. Elle seçilen uç karede vicdan ve iç huzur ±66'daki gibi baştan açık; ama bir eksen
+  ters yönde 6 puanlık tek olayla 30'un altına inip yeni yol ödülü (+2, toplam tavan +6) verebilir.
+  (Düzeltme: buradaki "±33 ve altı ikisini de baştan kapatır" notu yanlıştı; doğrusu HIZALANMA-KARE-25.)
+- **Doğrulama:** typecheck, ilgili 8 test dosyası (124 test) ve build geçti (ana parça 461,96 kB). Tam `npm test` çalıştırılmadı; `check:harita`, `check:ses`: dokunulmadı.
+
+## HIZALANMA-ESIK-12: katkı çarpanı ×0,7, etiket eşiği 12, histerezis 3 (2026-12-22; kural ve kayıt sürümü değişmedi)
+
+- **Karar (kullanıcı):** `data/hizalanma.json` `katkiCarpani` 0,7 (yalnız yeni karakter), `esik` 12, `histerezis` 3 (uç etiket 12'de başlar, 9'un altında
+  biter). HIZALANMA-CARPAN-3'teki ×3 ve açık soru bununla kapandı.
+- **Moral eşikleri ayrı ve 34:** `moral.esik` (vicdan çatışması, iç huzur) ve yeni `moral.yeniYolEsik` 34 / `moral.yeniYolHisterezis` 4 (yeni yol ödülünün
+  eksen kovası, `axisBucketOf`). Etiket eşiği değişince bunlar oynamaz.
+- **⚠ Eşik 12 = etiket daha oynak:** tek büyük olay Düzen ya da İyilik'i 10 puana kadar değiştirir; bir iki olay etiketi değiştirebilir (34'te daha uzun sürüyordu).
+- **Dağılım, ×3 / 34 → ×0,7 / 12 (685.152 kombinasyon, %):**
+
+| | Lawful | Neutral | Chaotic |
+|---|---:|---:|---:|
+| Good | 15,9 → 18,9 | 12,9 → 11,9 | 2,9 → 4,3 |
+| Neutral | 17,6 → 19,1 | 29,0 → 23,7 | 10,2 → 10,6 |
+| Evil | 1,3 → 1,7 | 5,9 → 4,7 | 4,2 → 5,1 |
+
+- **±100'e dayanma:** en az bir ekseni ±100'de başlayan %99,9 → %4,2; tek eksende en çok %1,0 (Pragmatism ↔ Rules). Alt sınıfı kendi sınıfıyla eşleyen
+  62.244 kombinasyonda True Neutral %23,2, dayanma %5,9 (`harita/belgeler/ALIGNMENT-BASLANGIC.md`).
+- **Baskın etiket değişenler:** Rogue TN → CE, Wizard TN → LN; Dwarf, Goliath, Orc TN → LN; Suçlu TN → CE, Köylü TN → LG, Tüccar TN → LN, Şifacı NG → LG.
+  En uçlar: Paladin %82 LG, Monk %58 LN, Cleric %53 LG.
+- **Seyrek etiketler:** dokuz etiketin hepsi görülür; %1 altındaki hücre sınıfta 21 → 23, ırkta 8 → 6, geçmişte 17 → 16 (çoğu Lawful Evil ve Chaotic Good).
+- **Uç buildler (Düzen/İyilik):** Paladin 64/63 LG, Bard + Criminal + Şair −50/25 CG, Fighter + İmparator 47/−47 LE, Rogue + İnfazcı −61/−65 CE.
+- **Mevcut karakterler:** değerleri aynı kalır, etiketleri yeni eşikle okunur. Kayıttaki eski kova değerle yeniden okunur (`kovaOf`, `alignDiceOf`): etiket, ızgara ve
+  Alignment zarı aynı kareyi gösterir; yalnız eşikten doğan değişim etiket geçmişine yazılmaz, yeni karenin zarı açılır, eskisi silinmez.
+- **Izgara:** ibre eskiden doğrusaldı (kare sınırı ±33), eşik 12'de komşu karede kalıyordu; kare sınırı artık etiket eşiği (`gridPos`). Çubuklar doğrusal.
+- **Değişmeyen:** elle seçilen karenin merkezi ±66 (`kareMerkezi`). Önerilen kare artık daha küçük değerle başladığından elle seçilen kare ondan daha köklü başlar.
+- Karşılaştırma tabloları kullanıcıda; depoda yalnız bu özet var.
+- **Doğrulama:** typecheck, ilgili 17 test dosyası ve build geçti (ana parça 461,96 kB), ızgara tarayıcıda görüldü. Tam `npm test` çalıştırılmadı;
+  `check:harita`, `check:ses`: dokunulmadı.
+
+## HIZALANMA-MORAL-12: vicdan ve iç huzur on iki eksende ayrı (2026-12-22; ev kuralı, savaşa ve kural sürümüne girmez)
+
+- **Karar (kullanıcı):** vicdan çatışması ve iç huzur dört Düzen ve sekiz erdem ekseninin her birinde ayrı: eksen değeri |≥ 34| iken
+  günlük kaydının o eksene düşen payı (hazır olayda `data/hizalanma-eylem-eksen.json` ağırlıklarıyla) ters yönde ≥ 6 ise −1, ≥ 10 ise −2;
+  aynı yönde ≥ 6 ise iç huzur. Olay başına −2, günde −3, uzun dinlenme başına bir huzur sınırları aynı. Eskiden yalnız Düzen/İyilik
+  ortalamasına bakılıyordu (Mercy +90, İyilik ortalaması < 34 olan karakterin zulmü vicdana takılmıyordu).
+- **Grup girişi:** "dört eksene birden" ya da "sekiz eksene birden" yazılan serbest giriş **tek çatışma**: grubun eksenlerinden en ağır
+  sonuç bir kez sayılır (`alignmentMoral.ts` `conscienceGroups`). Tek eksene serbest giriş yalnız o eksene bakar (değişmedi).
+- **Değişmeyenler:** Hex arınması Düzen eksenlerine uzanmaz (HIZALANMA-8EKSEN kararı kalır). Serbest giriş sınırı ±20 (eski ±10 ×2).
+- **Korkaklık 8. günah (kullanıcı notu, HIZALANMA-8EKSEN'deki "Cowardice↔Courage yalnız hizalanmayı etkiler" cümlesinin yerine):**
+  Korkaklık sekizinci günahtır; Cebin'in kendi sunağı olacak ve ileride sunak/iblis seçimi Korkaklık eksenini de öbür yedi günah gibi
+  okuyacak. Bugün sunak/iblis seçimi kodda yok; kod değişmedi.
+- **Test beklentisi:** hırsızlık İyilik +60 karakterde 0 → −2 (Generosity payı −15).
+- **Doğrulama:** typecheck, ilgili 15 test dosyası (221 test) ve build geçti (ana parça 461,96 kB). Tam `npm test` çalıştırılmadı;
+  `check:harita`, `check:ses`: dokunulmadı.
+
+## HIZALANMA-CARPAN-3: katkı çarpanı ×1,8 → ×3 (2026-12-22; yalnız veri, kural ve kayıt sürümü değişmedi)
+
+- **Karar (kullanıcı):** `data/hizalanma.json` `katkiCarpani` 3. Yalnız yeni karakterleri etkiler; eski karakter kayıttaki kendi çarpanıyla kalır.
+- **Dağılım (685.152 kombinasyon):** True Neutral %39,9 → **%29,0** (hedef %20–30 içinde). LG 15,9 · NG 12,9 · CG 2,9 · LN 17,6 · CN 10,2 · LE 1,3 ·
+  NE 5,9 · CE 4,2. Alt sınıfı yalnız kendi sınıfıyla eşleyen 62.244 kombinasyonda %29,1 (`harita/belgeler/ALIGNMENT-BASLANGIC.md`).
+- **Uç buildler:** Lawful Good, Chaotic Good, Lawful Evil, Chaotic Evil; Bard + Criminal + Şair Chaotic Good (İyilik 35, eşik 34: sınırda).
+- **⚠ Açık soru (kullanıcı kararı):** başlangıçta en az bir ekseni ±100'e dayanan kombinasyon **%99,9** (sınır %15 istenmişti), ortalama 5,1 eksen.
+  ×2,5 bunu çözmez: %99,6, ortalama 4,2 eksen, True Neutral %31,9. ×1,8'de %94,9, ×1'de bile %33,1. Çarpan tek başına iki hedefi birden
+  tutturamaz; ölçülen seçenek ×0,7 çarpan + etiket eşiği 12: dayanan %4,2, True Neutral %23,7 (eşik mevcut karakterlerin etiketini de değiştirir).
+- Moral yan etkisine (vicdan −2 ile yeni yol +2 aynı olayda) dokunulmadı.
+- **Doğrulama:** typecheck, ilgili 9 test dosyası (141 test) ve build geçti (461,96 kB); tam `npm test` çalıştırılmadı; `check:harita`, `check:ses`: dokunulmadı.
+
 ## HIZALANMA-8EKSEN: on iki eksenli hizalanma (2026-12-22; ev kuralı, savaşa ve kural sürümüne girmez; karakter kaydı 5)
 
 - **Ne (kullanıcı kararları):** 12 eksen, her biri ±100. Düzen = dört eksenin ortalaması (Freedom↔Authority, Change↔Tradition,

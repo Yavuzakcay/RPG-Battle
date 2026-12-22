@@ -1,5 +1,5 @@
 /**
- * Kuyruk K52: hizalanma ↔ Moral bağı. Vicdan çatışması (±34, ≥6, ≥10), olay ve gün üst sınırları, iç huzur (uzun dinlenme
+ * Kuyruk K52: hizalanma ↔ Moral bağı (HIZALANMA-MORAL-12: on iki eksende ayrı). Vicdan çatışması (±34, ≥6, ≥10), olay ve gün üst sınırları, iç huzur (uzun dinlenme
  * başına 1), Moral 1 tabanı, simetri, yeni yol (eksen başına bir kez), savrulma ×1.5, anahtarlar, olay listesi (taslak).
  */
 import { describe, expect, it } from 'vitest';
@@ -51,7 +51,9 @@ describe('anahtarlar', () => {
 
 describe('vicdan çatışması', () => {
   it('|değer| ≥ 34 ve ters yön: ≥6 → −1, ≥10 → −2; |değer| < 34 ya da < 6 puan → yok', () => {
-    expect(applyAlignAct(at(0, 60), ev('hirsizlik'), 'gm', Z, ctx(5)).delta).toBe(0); // İ −4 (< 6) çatışma değil; Düzen 0 (tarafsız)
+    // HIZALANMA-MORAL-12: hırsızlığın Generosity payı −15 (≥ 10) → −2; aynı olay Generosity 20'deyken (< 34) çatışma değil (öbür paylar < 6).
+    expect(applyAlignAct(at(0, 60), ev('hirsizlik'), 'gm', Z, ctx(5)).delta).toBe(-2);
+    expect(applyAlignAct(at(0, 60, { comertlik: 20 }), ev('hirsizlik'), 'gm', Z, ctx(5)).delta).toBe(0);
     expect(applyAlignAct(at(0, 60), free('iyilik', -6), 'gm', Z, ctx(5)).delta).toBe(-1);
     expect(applyAlignAct(at(0, 60), free('iyilik', -10), 'gm', Z, ctx(5)).delta).toBe(-2);
     expect(applyAlignAct(at(0, 60), free('iyilik', -4), 'gm', Z, ctx(5)).delta).toBe(0);
@@ -81,6 +83,33 @@ describe('vicdan çatışması', () => {
   it('günlüğe kaynak satırı (vicdan çatışması)', () => {
     const r = applyAlignAct(at(0, 60), free('iyilik', -10), 'gm', Z, ctx(5));
     expect(r.alignment.gunluk.at(-1)?.moral).toEqual({ delta: -2, nedenler: ['vicdan'] });
+  });
+});
+
+describe('on iki eksen ayrı (HIZALANMA-MORAL-12)', () => {
+  it('ortalama eşiğin altındayken tek eksen eşikteyse vicdan işler', () => {
+    const a = at(0, 10, { merhamet: 90 }); // İyilik ortalaması < 34, Mercy +90
+    expect(applyAlignAct(a, ev('zulum'), 'gm', Z, ctx(5)).delta).toBe(-2); // Mercy payı −28
+    expect(applyAlignAct(at(0, 10), ev('zulum'), 'gm', Z, ctx(5)).delta).toBe(0);
+  });
+  it('Düzen eksenleri de ayrı: Rules +60 iken hırsızlık', () => {
+    expect(applyAlignAct(at(0, 0, { hukuk: 60 }), ev('hirsizlik'), 'gm', Z, ctx(5)).delta).toBe(-2); // Rules payı −10
+    expect(applyAlignAct(at(0, 0, { yonetim: 60 }), ev('hirsizlik'), 'gm', Z, ctx(5)).delta).toBe(0); // Authority payı −4 (< 6)
+  });
+  it('iç huzur tek eksende de: Generosity +60 iken fedakârlık', () => {
+    const r = applyAlignAct(at(0, 0, { comertlik: 60 }), ev('fedakarlik'), 'gm', Z, ctx(3));
+    expect([r.delta, r.nedenler]).toEqual([1, ['huzur']]);
+  });
+  it('"sekiz/dört eksene birden" serbest giriş tek çatışma sayılır', () => {
+    // Sekiz eksen ayrı sayılsa −6 × 8 olay sınırına (−2) dayanırdı; tek çatışma −1.
+    expect(applyAlignAct(at(0, 60), free('iyilik', -6), 'gm', Z, ctx(5)).delta).toBe(-1);
+    expect(applyAlignAct(at(60, 0), free('duzen', -6), 'gm', Z, ctx(5)).delta).toBe(-1);
+    // Grupta yalnız bir eksen eşikte: yine o tek çatışma.
+    expect(applyAlignAct(at(0, 0, { merhamet: 60 }), free('iyilik', -6), 'gm', Z, ctx(5)).delta).toBe(-1);
+    // Günlük sınır aynı: üç grup girişi −2, −1, 0.
+    let a = at(80, 80); let m = 6;
+    for (let i = 0; i < 3; i++) { const r = applyAlignAct(a, free('iyilik', -10), 'gm', Z, ctx(m)); a = r.alignment; m = r.moral; }
+    expect(m).toBe(3);
   });
 });
 
@@ -130,6 +159,10 @@ describe('yeni yol ve savrulma', () => {
 
 describe('AL2 dönüm noktası ↔ Moral "yeni yol"', () => {
   const only = (duzen: number, eksen: Partial<Axes>) => ({ duzen, iyilik: 0, eksenler: { ...equalAxes(duzen, 50), ...eksen } });
+  it('yeni yol eşiği (34) etiket eşiğinden (12) ayrı: etiket Good olur, ödül yok', () => {
+    const r = applyAlignAct(at(0, 10), free('iyilik', 10), 'gm', Z, ctx(3));
+    expect([r.alignment.kova?.iyilik, r.alignment.eksenKova?.sevgi, r.delta]).toEqual(['pos', 'neu', 0]);
+  });
   it('eksen eşiği aşarak değişirse Moral +2, eksen başına bir kez; bağ kapalıyken ya da kova değişmezse yok', () => {
     const a = at(50, 50);
     const r = applyTurningPoint(a, only(50, { sevgi: -60 }), 'İhanet', 'Yemini bozdu', 'gm', Z, ctx(3));
@@ -159,8 +192,8 @@ describe('yeni yol tavanı (karakter başına toplam +6)', () => {
     expect(a.gunluk.at(-3)?.yeniYolTavan).toBeUndefined();
   });
   it('tavan sonrası etiket değişimi: dokuz kareli etiket ve geçmişi yine değişir', () => {
-    const a: Alignment = { ...at(30, 0), vicdan: { yeniYolToplam: 6 } };
-    const r = applyAlignAct(a, free('duzen', 10), 'gm', Z, ctx(3, 20));
+    const a: Alignment = { ...at(0, 0, { hukuk: 30 }), vicdan: { yeniYolToplam: 6 } };
+    const r = applyAlignAct(a, free('duzen', 10), 'gm', Z, ctx(3, 20)); // Rules 30 → 40 (yeni yol eşiği), Düzen 8 → 18 (etiket eşiği)
     expect([r.delta, r.nedenler, r.alignment.kova?.duzen, r.alignment.etiketGecmisi?.length]).toEqual([0, [], 'pos', 1]);
     expect(r.alignment.gunluk.at(-1)?.yeniYolTavan).toBe(true);
     const tp = applyTurningPoint(a, { duzen: -60, iyilik: 0 }, 'B', 'g', 'gm', Z, ctx(3, 20));

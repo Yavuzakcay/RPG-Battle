@@ -7,7 +7,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { createElement } from 'react';
 import {
-  addEvent, addFree, alignmentLabel, alignmentOf, applyStartKind, bucketOf, gmRedetermine, labelOf, newAlignment, onSubclassChange,
+  addEvent, addFree, alignmentLabel, alignmentOf, applyStartKind, axisBucketOf, bucketOf, gmRedetermine, labelOf, newAlignment, onSubclassChange,
   rejectOptions, startContributions, startValue, toggleUndo, ALIGN_EVENTS, repeatFactor, turningPoint, correctValue, labelPath, lastAnchorIndex, type Alignment,
   EKSENLER, axesOf, equalAxes, eventWeights, migrateAlignment, pointOf, setPurified, spreadAxes, ALIGN, type Axes,
 } from './alignment';
@@ -52,16 +52,16 @@ describe('başlangıç hesabı', () => {
 
 describe('uç buildler (taslak v1.1, 3. seviye)', () => {
   // HIZALANMA-8EKSEN: eski beklentiler (±50, tek İyilik) yerine kırpılmış on iki eksen; Düzen ilk dördün, İyilik son sekizin ortalaması. Kırpılan eksen ortalamayı
-  // merkeze çeker: Paladin İyilik 96 → 79, Düzen 90 → 82, Imparator −72 → −59, İnfazcı −96 → −81; Bard'da Love 150 → 100 ile 36 → 30 (< 34) kalır, ×1 çarpanla
-  // artık Neutral (yeni karakterin ×1,8 çarpanında Good; aşağıda).
+  // merkeze çeker: Paladin İyilik 96 → 79, Düzen 90 → 82, Imparator −72 → −59, İnfazcı −96 → −81; Bard'da Love 150 → 100 ile 36 → 30; etiket
+  // eşiği 12 olduğundan (kullanıcı kararı, HIZALANMA-ESIK-12) Good.
   const cases: Array<[string, string, string, string, string | undefined, number, number, Axes, string]> = [
     ['paladin', 'acolyte', 'imza_hizir', 'celestial', undefined, 82, 79, ax(100, 77, 52, 100, 97, 100, 48, 100, 48, 65, 73, 100), 'Lawful Good'],
-    ['bard', 'criminal', 'imza_sair', 'elf', undefined, -65, 30, ax(-100, -49, -50, -62, -20, 23, 100, 64, 18, 80, -15, -12), 'Chaotic Neutral'],
+    ['bard', 'criminal', 'imza_sair', 'elf', undefined, -65, 30, ax(-100, -49, -50, -62, -20, 23, 100, 64, 18, 80, -15, -12), 'Chaotic Good'],
     ['fighter', 'soldier', 'imza_imparator', 'goliath', undefined, 56, -59, ax(100, 22, 66, 34, -100, -94, -100, -100, -16, -58, -58, 51), 'Lawful Evil'],
     ['rogue', 'criminal', 'imza_infazci', 'tiefling', undefined, -66, -81, ax(-42, -23, -100, -100, -100, -100, -100, -100, -74, -74, -74, -24), 'Chaotic Evil'],
     // Kuyruk AS1a/AS1a-2: aynı dört uç build alt soyla (alt soy satırı ırk satırının yerine geçer).
     ['paladin', 'acolyte', 'imza_hizir', 'celestial', 'parlayan-ruh', 86, 78, ax(100, 84, 58, 100, 98, 100, 49, 100, 49, 66, 63, 100), 'Lawful Good'],
-    ['bard', 'criminal', 'imza_sair', 'elf', 'wood-elf', -73, 31, ax(-100, -67, -66, -59, 20, 25, 100, 91, 20, 20, -14, -11), 'Chaotic Neutral'],
+    ['bard', 'criminal', 'imza_sair', 'elf', 'wood-elf', -73, 31, ax(-100, -67, -66, -59, 20, 25, 100, 91, 20, 20, -14, -11), 'Chaotic Good'],
     ['fighter', 'soldier', 'imza_imparator', 'goliath', 'stone', 59, -53, ax(100, 45, 50, 40, -100, -96, -59, -100, 13, -35, -60, 11), 'Lawful Evil'],
     ['rogue', 'criminal', 'imza_infazci', 'tiefling', 'abyssal', -66, -85, ax(-42, -23, -100, -100, -100, -100, -76, -100, -77, -77, -97, -56), 'Chaotic Evil'],
   ];
@@ -75,7 +75,7 @@ describe('uç buildler (taslak v1.1, 3. seviye)', () => {
       expect(labelOf(newAlignment(v, 'otomatik'), 'tr')).toBe(label);
     });
   }
-  it('yeni karakterin çarpanıyla (×1,8) dört uç build dört köşede', () => {
+  it('yeni karakterin çarpanıyla (×0,7) dört uç build dört köşede', () => {
     const l = cases.slice(0, 4).map(([c, b, s, r]) => labelOf(newAlignment(startValue(startContributions(sheetOf(c, b, s, r))), 'otomatik'), 'en'));
     expect(l).toEqual(['Lawful Good', 'Chaotic Good', 'Lawful Evil', 'Chaotic Evil']);
   });
@@ -85,18 +85,28 @@ describe('uç buildler (taslak v1.1, 3. seviye)', () => {
 });
 
 describe('etiket ve histerezis', () => {
-  it('9 etiket; eşik ±34; 4 puan histerezis', () => {
+  it('9 etiket; eşik ±12; 3 puan histerezis; yeni yol eksen kovası ayrı (34 / 4)', () => {
     // Görev SD4: etiket adları her arayüz dilinde İngilizce (kimlikler ve kayıt biçimi aynı).
     expect(alignmentLabel('pos', 'pos', 'tr')).toBe('Lawful Good');
     expect(alignmentLabel('neg', 'neg', 'tr')).toBe('Chaotic Evil');
     expect(alignmentLabel('neu', 'neu', 'tr')).toBe('True Neutral');
     expect(alignmentLabel('neg', 'neg', 'en')).toBe('Chaotic Evil');
-    expect(bucketOf(34)).toBe('pos');
-    expect(bucketOf(33)).toBe('neu');
-    expect(bucketOf(-34)).toBe('neg');
-    expect(bucketOf(30, 'pos')).toBe('pos'); // histerezis: 34−4
-    expect(bucketOf(29, 'pos')).toBe('neu');
-    expect(bucketOf(33, 'neu')).toBe('neu');
+    expect([bucketOf(12), bucketOf(11), bucketOf(-12)]).toEqual(['pos', 'neu', 'neg']);
+    expect([bucketOf(9, 'pos'), bucketOf(8, 'pos'), bucketOf(11, 'neu')]).toEqual(['pos', 'neu', 'neu']); // histerezis: 12−3
+    expect([axisBucketOf(34), axisBucketOf(33), axisBucketOf(-34), axisBucketOf(30, 'pos'), axisBucketOf(29, 'pos')]).toEqual(['pos', 'neu', 'neg', 'pos', 'neu']);
+  });
+  it('ızgara ibresi etiketin karesinde: sınır etiket eşiğinde, uçlar kenarda', () => {
+    const cell = (v: number) => Math.floor(gridPos(v) / (100 / 3));
+    expect([100, 34, 12, 11, 0, -11, -12, -34].map(cell)).toEqual([0, 0, 0, 1, 1, 1, 2, 2]);
+    expect([gridPos(100), gridPos(0), gridPos(-100)].map((x) => Math.round(x))).toEqual([0, 50, 100]);
+  });
+  it('eski eşikle (34) yazılmış kova: etiket, zar ve etiket geçmişi bugünkü eşikle okunur', () => {
+    const eski: Alignment = { ...newAlignment({ duzen: 0, iyilik: 20 }, 'otomatik'), kova: { duzen: 'neu', iyilik: 'neu' } };
+    expect(labelOf(eski, 'en')).toBe('Neutral Good');
+    expect(alignDiceOf(eski)).toBe('hizalanma-neutral-good');
+    const a = addFree(eski, 'iyilik', -10, 'x', 'gm', Z); // 10: histerezis (≥ 9) Good'da tutar; eşik değişimi geçmişe yazılmaz
+    expect([a.kova?.iyilik, a.etiketGecmisi ?? []]).toEqual(['pos', []]);
+    expect(alignDiceOf(a)).toBe('hizalanma-neutral-good');
   });
 });
 
@@ -193,10 +203,10 @@ describe('günlük', () => {
     expect(lastAnchorIndex(t)).toBe(t.gunluk.length - 1);
   });
   it('AL2 etiket geçmişi histerezisi korur: eşiğin hemen altına inince etiket geri dönmez', () => {
-    let a = newAlignment({ duzen: 0, iyilik: 36 }, 'otomatik'); // Good (≥34)
-    a = addFree(a, 'iyilik', -4, 'azaldı', 'gm', Z); // 32: histerezis (≥30) → hâlâ Good, geçmiş yok
+    let a = newAlignment({ duzen: 0, iyilik: 14 }, 'otomatik'); // Good (≥12)
+    a = addFree(a, 'iyilik', -4, 'azaldı', 'gm', Z); // 10: histerezis (≥9) → hâlâ Good, geçmiş yok
     expect(a.etiketGecmisi ?? []).toEqual([]);
-    a = addFree(a, 'iyilik', -4, 'daha azaldı', 'gm', Z); // 28 < 30 → Neutral
+    a = addFree(a, 'iyilik', -4, 'daha azaldı', 'gm', Z); // 6 < 9 → Neutral
     expect(a.etiketGecmisi?.length).toBe(1);
   });
   it('Game Master yeniden belirler: yeni başlangıç, günlük kaydı, değişimler korunur', () => {
@@ -269,13 +279,17 @@ import tablo from '../../data/hizalanma-8eksen.json';
 import eylem from '../../data/hizalanma-eylem-eksen.json';
 import { KATKI_CARPANI, newAlignmentAt, squareCenter, squareOf } from './alignment';
 import { alignDiceOf, withAlignDice } from './alignDice';
+import { gridPos } from '../ui/AlignmentGrid';
 import { blankCharacter } from './builder';
 import { CHARACTER_SAVE_VERSION, loadCharacters, saveCharacters } from '../app/storage';
 import { classes, races } from '../data';
 
+/** Kaydet + yükle: karakterin hizalanması. */
+const migrateRoundTrip = (a: Alignment) => { saveCharacters([{ ...blankCharacter('m'), hizalanma: a }]); return loadCharacters().map((x) => x.hizalanma as Alignment); };
+
 describe('SD12: katkı çarpanı ve kare seçimi', () => {
-  it('çarpan veride tek değer; dağılım raporundaki aralıkta (True Neutral ≈ %40)', () => {
-    expect(KATKI_CARPANI).toBe(1.8);
+  it('çarpan veride tek değer; dağılım raporundaki aralıkta (True Neutral %15–35)', () => {
+    expect(KATKI_CARPANI).toBe(0.7);
     const bgs = Object.keys((tablo as unknown as { gecmis: Record<string, unknown> }).gecmis);
     const variants: Array<{ raceId: string; lineageId?: string }> = [];
     for (const r of races) { if (r.lineages?.length) for (const l of r.lineages) variants.push({ raceId: r.id, lineageId: l.id }); else variants.push({ raceId: r.id }); }
@@ -286,13 +300,30 @@ describe('SD12: katkı çarpanı ve kare seçimi', () => {
       const sq = squareOf(v); seen.add(`${sq.d}-${sq.g}`);
       if (sq.d === 'neu' && sq.g === 'neu') tn++; n++;
     }
-    expect(tn / n).toBeGreaterThan(0.15); expect(tn / n).toBeLessThan(0.45); // HIZALANMA-8EKSEN: eksen başına kırpma ortalamayı merkeze çeker; çarpan (kullanıcı kararı) değişmedi
+    expect(tn / n).toBeGreaterThan(0.15); expect(tn / n).toBeLessThan(0.35);
     expect(seen.size).toBeGreaterThanOrEqual(8);
+  });
+  it('seçilen kare (±25) Moral eksen eşiğinin (34) altında başlar: yeni yol kovası aynı yöne 9 puanda değişir', () => {
+    const a = newAlignmentAt('pos', 'neg');
+    expect(new Set(Object.values(a.eksenKova!))).toEqual(new Set(['neu']));
+    expect(addFree(a, 'hukuk', 8, 'x', 'gm', Z).eksenKova?.hukuk).toBe('neu');
+    expect(addFree(a, 'hukuk', 9, 'x', 'gm', Z).eksenKova?.hukuk).toBe('pos');
+    expect(addFree(a, 'hukuk', -20, 'x', 'gm', Z).eksenKova?.hukuk).toBe('neu');
+  });
+  it('seçilen dokuz karenin (±25) her biri kendi etiketinde başlar; eski ±66 ve ±35 seçimi kayıtta aynen kalır', () => {
+    const B = ['pos', 'neu', 'neg'] as const;
+    for (const d of B) for (const g of B) expect(squareOf(newAlignmentAt(d, g))).toEqual({ d, g });
+    for (const m of [66, 35]) {
+      const p = pointOf(equalAxes(m, -m));
+      const [c] = migrateRoundTrip({ ...newAlignmentAt('pos', 'neg'), ...p, baslangic: p });
+      expect([c!.baslangic.duzen, c!.duzen, c!.iyilik]).toEqual([m, m, -m]);
+      expect(addFree(c!, 'hukuk', 4, 'x', 'gm', Z).duzen).toBe(m + 1); // sonraki olay da eski başlangıçtan sürer
+    }
   });
   it('karenin merkezi: kare → değerler; True Neutral 0,0; kare seçimi kayıtta başlangıç türü kare', () => {
     expect(squareCenter('neu', 'neu')).toEqual({ duzen: 0, iyilik: 0, eksenler: equalAxes(0, 0) });
     const a = newAlignmentAt('pos', 'neg');
-    expect([a.baslangic, a.baslangicTuru, a.duzen, a.iyilik]).toEqual([{ duzen: 66, iyilik: -66, eksenler: equalAxes(66, -66) }, 'kare', 66, -66]);
+    expect([a.baslangic, a.baslangicTuru, a.duzen, a.iyilik]).toEqual([{ duzen: 25, iyilik: -25, eksenler: equalAxes(25, -25) }, 'kare', 25, -25]);
     expect(alignDiceOf(a)).toBe('hizalanma-lawful-evil');
     const tn = newAlignmentAt('neu', 'neu');
     expect(alignDiceOf(tn)).toBe('hizalanma-true-neutral');
@@ -332,7 +363,7 @@ describe('AL2 panel', () => {
 });
 
 describe('HIZALANMA-8EKSEN', () => {
-  type Row = { eksenler: number[]; gerekce: { tr: string; en: string } };
+  type Row = { eksenler: number[]; gerekce: { tr: string; en: string }; gerekceDuzen: { tr: string; en: string } };
   const D = tablo as unknown as Record<string, Record<string, Row>>;
   it('veri: 12 sınıf, 12 geçmiş, 121 alt sınıf, 10 ırk, 41 alt soy; satırda 12 değer ±100, grup ortalamaları çift tam sayı, TR + EN gerekçe', () => {
     expect(['sinif', 'gecmis', 'altSinif', 'irk', 'altSoy'].map((k) => Object.keys(D[k]!).length)).toEqual([12, 12, 121, 10, 41]);
@@ -345,6 +376,22 @@ describe('HIZALANMA-8EKSEN', () => {
       expect([Math.abs(sum(r.eksenler.slice(0, 4)) % 8), Math.abs(sum(r.eksenler.slice(4)) % 16)], id).toEqual([0, 0]); // eski Düzen × 2 ve İyilik × 2 (tam)
       expect(r.gerekce.tr.length > 4 && r.gerekce.en.length > 4, id).toBe(true);
     }
+  });
+  it('HIZALANMA-GEREKCE: gerekçeler xlsx "Tema" ve "Tema (Düzen)" metni; eksen adları iki dilde İngilizce (Türkçe eksen etiketi yok)', () => {
+    const tr = /(?<![\p{L}])(Kibir|Tevazu|Açgözlülük|Cömertlik|Haset|Sevgi|Öfke|Merhamet|Tembellik|Gayret|Oburluk|İtidal|Şehvet|İffet|Korkaklık|Cesaret|Özgürlük|Otorite|Değişim|Gelenek|Bireycilik|Toplulukçuluk|Pragmatizm|Kuralcılık)(?![\p{L}])/u;
+    const ad = new Set(ALIGN.eksenler.flatMap((x) => [x.neg, x.pos]));
+    // Parantez içindeki etiketler (iki dilde aynı) eksen adıdır ve iki metinde aynı sırada geçer.
+    const etiket = (x: string) => [...x.matchAll(/\(([^)]*)\)/g)].flatMap((m) => m[1]!.split(/[,:]\s*/)).filter((w) => ad.has(w));
+    for (const k of ['sinif', 'gecmis', 'altSinif', 'irk', 'altSoy']) for (const [id, r] of Object.entries(D[k]!)) {
+      for (const g of [r.gerekce, r.gerekceDuzen]) {
+        expect(g.tr.length > 4 && g.en.length > 4, `${k}.${id}`).toBe(true);
+        // Cümle başındaki büyük harf etiket değil, olağan sözcüktür ("Gelenek ve zanaat emeği").
+        expect(tr.test(g.tr.replace(/(^|[.:;!?]\s+)\p{L}+/gu, '$1')), `${k}.${id}`).toBe(false);
+        expect(etiket(g.en), `${k}.${id}`).toEqual(etiket(g.tr));
+      }
+    }
+    expect(D.sinif!.barbarian!.gerekce.tr).toBe('Öfkesini savaşta salar (Wrath) ve korkusuzca öne atılır (Courage).');
+    expect(D.sinif!.barbarian!.gerekceDuzen).toEqual({ tr: 'Kimseden buyruk almaz, öfkesinin sesini dinler.', en: 'Takes orders from no one, listens to the voice of their rage.' });
   });
   it('kırpma eksen başına: taşan pay başka eksene geçmez', () => {
     const g = { gerekce: { tr: '', en: '' } };
@@ -412,12 +459,12 @@ describe('HIZALANMA-8EKSEN: eski kaydın taşınması (kayıt sürümü 5)', () 
     ],
     vicdan: { gun: '2026-11-05', kayip: 1, yeniYol: { duzen: true, iyilik: true } as never },
   });
-  it('Düzen ×2 dört, İyilik ×2 sekiz eksene eşit; günlük, geri alma ve etiket (histerezis dahil) korunur; ikinci kez taşınmaz', () => {
+  it('Düzen ×2 dört, İyilik ×2 sekiz eksene eşit; günlük ve geri alma korunur, etiket bugünkü eşikle okunur; ikinci kez taşınmaz', () => {
     const m = migrateAlignment(eski());
     expect([m.duzen, m.iyilik]).toEqual([26, 32]);
     expect(m.eksenler).toEqual(equalAxes(26, 32));
-    expect(labelOf(m, 'en')).toBe('Neutral Good'); // 16 (< 17) histerezisle Good'du: 32 (< 34) de öyle
-    expect(labelOf(eski(), 'en')).toBe('Neutral Good');
+    expect(labelOf(m, 'en')).toBe('Lawful Good'); // HIZALANMA-ESIK-12: 26 ve 32 ≥ 12 (eski eşikte Neutral Good)
+    expect(labelOf(eski(), 'en')).toBe('Lawful Good');
     expect(m.gunluk.map((e) => [e.id, e.duzen, e.iyilik, e.geriAlindi])).toEqual([['a', -4, -10, undefined], ['b', 0, 8, true], ['c', 0, 2, undefined], ['d', 0, 0, undefined]]);
     expect(m.gunluk.map((e) => e.gerekce)).toEqual(['Teslim olanı öldürdü 1/2', 'geri', 'x', '-10/20 → 26/32']);
     expect(axesOf(m.gunluk[0]!)).toEqual(equalAxes(-4, -10));
