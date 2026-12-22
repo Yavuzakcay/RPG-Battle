@@ -10,6 +10,7 @@ import type { BattleEvent, BattleState, Combatant, Command } from '../../battle/
 import { sword } from '../../battle/fixtures';
 import { ally, caster, enemy, hex, scene } from './kurulum';
 import type { Satir } from './ortak';
+import { cevir } from './izgara';
 
 const P1 = { playerId: 'p1', isGm: false };
 const GM = { playerId: 'gm', isGm: true };
@@ -17,7 +18,9 @@ const SRD = 'SRD 5.2.1 s.186–187 Ready';
 const bow = { ...sword, label: 'Longbow', ranged: true, range: [150, 600] as [number, number] };
 
 type Step = { cmd: Command; ctx: typeof P1 };
-function play(state: BattleState, steps: Step[]): { state: BattleState; events: BattleEvent[]; error?: string } {
+function play(state0: BattleState, steps0: Step[]): { state: BattleState; events: BattleEvent[]; error?: string } {
+  const { state, cmds } = cevir(state0, steps0.map((x) => x.cmd));
+  const steps = steps0.map((x, i) => ({ ...x, cmd: cmds[i] as Command }));
   let s = state;
   const events: BattleEvent[] = [];
   const rng = seededRng(7);
