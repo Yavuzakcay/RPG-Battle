@@ -4,6 +4,7 @@
  * Poisoned (1 tur; imza `sure` 1 ile aynı süre modeli). Sayılar `data/imza.json` pasifinde (`savunmaSporu`). 121 ve altı savaşta
  * hiç çalışmaz. Kayıtla bağlanır (`registerAfterAttack`; döngüsel içe aktarma yok). Saf.
  */
+import { tekParca } from './elmasKabuk';
 import { byLevel, hasImza, imzaLevelOf, imzaOn, imzaPasifler } from './imzaCore';
 import { kanca122On } from './kanca122Surum';
 import { canReact, reactionUsed } from './reactions';
@@ -186,7 +187,7 @@ function vurgunEvents(state: BattleState, actorId: string, pulled: string[], rng
     const d = rollDice(v.zar, rollTag(rng, { kind: 'damage', by: actorId }));
     const amount = saveDamage(t, v.save, sv.success, d.total, true);
     const adj = amount > 0 ? adjustDamage(amount, v.tur, damageProfile(t)) : { amount: 0, note: null };
-    const fx = damageEffects(t, adj.amount, v.tur, false, rng);
+    const fx = damageEffects(t, adj.amount, v.tur, false, rng, undefined, tekParca(amount, adj.amount, v.tur));
     out.push(saveEvent(me, t, 'Vurgun', v.save, dc, sv, mode, { rolls: d.rolls, raw: d.total, applied: adj.amount, type: v.tur, note: adj.note, hpAfter: fx.hpAfter, effects: fx.effects as never }));
     if (!sv.success && fx.hpAfter > 0 && !effectImmune(s, t, 'Stunned', actorId)) {
       out.push({ type: 'effect_added', targetId: id, effect: { id: `imza:${DALGIC}/vurgun:${actorId}`, name: 'Vurgun', sourceId: actorId,

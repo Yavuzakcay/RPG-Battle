@@ -92,8 +92,13 @@ export function zoneHexes(state: BattleState, z: SpellZone, anchorAt?: Offset | 
   return at ? withinRange(at, z.radius ?? 1, sizeOf(state)) : [];
 }
 
-const inZone = (state: BattleState, z: SpellZone, at: Offset | null, anchorAt?: Offset | null): boolean =>
-  !!at && zoneHexes(state, z, anchorAt).some((h) => sameHex(h, at));
+/** Altıgen alanda mı. Bağlı alanda uzaklıkla (listeyi kurmadan; `zoneHexes` ile aynı sonuç, YZ süresi: MAHSER-YOL-A PR2). */
+const inZone = (state: BattleState, z: SpellZone, at: Offset | null, anchorAt?: Offset | null): boolean => {
+  if (!at) return false;
+  if (!z.anchorId) return z.hexes.some((h) => sameHex(h, at));
+  const c = anchorAt !== undefined ? anchorAt : state.combatants[z.anchorId]?.pos ?? null;
+  return !!c && isInside(at, sizeOf(state)) && distance(c, at) <= (z.radius ?? 1);
+};
 
 /** Kuyruk 43: yaratığın `at` çapasındaki gövdesinin herhangi bir altıgeni alanda mı (tek altıgenlide `inZone`). */
 export const bodyInZone = (state: BattleState, z: SpellZone, c: Combatant, at: Offset | null, anchorAt?: Offset | null): boolean =>

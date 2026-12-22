@@ -9,6 +9,7 @@ import { spells } from '../data';
 import { stoneEnduranceFx } from './karar101';
 import { sakatlikFor } from './sakatlik';
 
+import { kabukKeser, type HasarParcasi } from './elmasKabuk';
 import { REDUCE_HOOKS } from './damageReduceHook';
 
 export function damageEffects(
@@ -19,11 +20,16 @@ export function damageEffects(
   rng: Rng,
   /** Görev SAKATLIK-S1: çok türlü vuruşun baskın türü (`dominantType`); yoksa `damageType`. Yalnız sakatlık türünü seçer. */
   injuryType?: string,
+  /** Görev MAHSER-YOL-A PR2: doğrudan vuruşun ham parçaları (Elmas Kabuk eşiği); süregelen, aura ve zemin hasarı vermez. */
+  vurus?: readonly HasarParcasi[],
 ): { hpAfter: number; effects: DamageEffect[] } {
   const type = damageType.trim().toLowerCase();
   const effects: DamageEffect[] = [];
   // Kuyruk 19 (Fire/Lightning/Acid Absorption): emilen hasar (eksi miktar) HP verir.
   if (applied < 0) return { hpAfter: Math.min(target.maxHp, target.hp - applied), effects: [{ kind: 'absorbed', amount: -applied }] };
+  // Görev MAHSER-YOL-A PR2: Elmas Kabuk (yalnız işaretli kâğıt boss): eşik dirençten önceki ham toplama bakar.
+  const kesilen = kabukKeser(target, applied, vurus);
+  if (kesilen > 0) { effects.push({ kind: 'reduced', label: 'Elmas Kabuk', effectId: 'elmas-kabuk', roll: kesilen, amount: kesilen }); applied -= kesilen; }
   // Kuyruk 19 (Freeze, Aversion to Fire; srdK19): belirli türde hasar alınca süreli etki (sonraki turunun sonuna dek).
   for (const e of target.effects ?? []) for (const fx of e.onDamageFx ?? []) {
     if (applied > 0 && fx.type === type) effects.push({ kind: 'trait_fx', name: fx.name, effect: fx.effect });

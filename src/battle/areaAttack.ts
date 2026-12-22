@@ -7,6 +7,7 @@
  * - `areaSaveEvents`: hasar bir kez atılır (SRD: bütün hedefler için aynı zar), her hedef ayrı save yapar (elle zarda
  *   her hedef için ayrı istek), başarıda yarım hasar; hasar alanın tepkisi (Hellish Rebuke) her hedeften sonra.
  */
+import { tekParca } from './elmasKabuk';
 import { ruleVersion } from './ruleVersion';
 import { katalog109On } from './katalog109Surum';
 import { saveExtraEvents, saveExtraRolls, saveExtraTypes } from './katalog109Hit';
@@ -229,7 +230,7 @@ export function areaSaveEvents(state: BattleState, actor: Combatant, pick0: Area
     const prof0 = profileIn(state, t, !!save.fromSpell, actor);
     const prof = shd.length && save.damageType ? { ...prof0, resistances: [...prof0.resistances, save.damageType] } : prof0;
     const adj = amount > 0 ? adjustDamage(amount, save.damageType, prof) : { amount: 0, note: null };
-    const fx = damageEffects(t, adj.amount, save.damageType ?? '', false, rng);
+    const fx = damageEffects(t, adj.amount, save.damageType ?? '', false, rng, undefined, tekParca(amount, adj.amount, save.damageType ?? ''));
     const ev: BattleEvent = {
       type: 'save_resolved', actorId: actor.id, targetId: t.id, label: save.label,
       ability: save.ability, dc: save.dc, mode, reasons: reasons.map((x) => x.reason),

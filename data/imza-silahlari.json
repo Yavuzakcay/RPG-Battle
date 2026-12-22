@@ -1,0 +1,411 @@
+{
+ "not": "Görev MAHSER-YOL-A PR2 (kural sürümü 164; DECISIONS.md): Mahşer kadrosunun imza silahları (`src/battle/imzaSilah.ts`). `yerine`: tabanın yerini aldığı saldırı (isabet bonusu ondan); `ek`: her isabette ek zar; `etki`: turda bir, isabette; `isabetTavan`: güçlendirmelerle toplam isabet bonusunun tavanı. Profilde `canavarTabani.silah` ile seçilir.",
+ "silahlar": {
+  "crownbreaker": {
+   "ad": {
+    "tr": "Taç Kıran",
+    "en": "Crownbreaker"
+   },
+   "yerine": "Fiery Mace",
+   "zar": "4d6+8",
+   "tur": "slashing",
+   "ek": [
+    {
+     "dice": "6d6",
+     "type": "radiant"
+    }
+   ],
+   "erisimFt": 10,
+   "etki": {
+    "save": {
+     "ability": "str",
+     "dc": 21
+    },
+    "yerde": true
+   }
+  },
+  "cutpurse": {
+   "ad": {
+    "tr": "Kesesiz",
+    "en": "Cutpurse"
+   },
+   "yerine": "Fiery Mace",
+   "zar": "4d6+8",
+   "tur": "piercing",
+   "ek": [
+    {
+     "dice": "6d6",
+     "type": "necrotic"
+    }
+   ],
+   "erisimFt": 5,
+   "finesse": true,
+   "menzil": [
+    20,
+    60
+   ],
+   "etki": {
+    "save": {
+     "ability": "str",
+     "dc": 21
+    },
+    "elindenDusur": true
+   }
+  },
+  "green-eye": {
+   "ad": {
+    "tr": "Yeşil Göz",
+    "en": "Green Eye"
+   },
+   "yerine": "Fiery Mace",
+   "zar": "4d6+8",
+   "tur": "piercing",
+   "ek": [
+    {
+     "dice": "6d6",
+     "type": "psychic"
+    }
+   ],
+   "erisimFt": 10,
+   "finesse": true,
+   "etki": {
+    "hedefEtki": {
+     "noHeal": true
+    }
+   }
+  },
+  "red-horn": {
+   "ad": {
+    "tr": "Kızıl Boynuz",
+    "en": "Red Horn"
+   },
+   "yerine": "Fiery Mace",
+   "zar": "4d12+8",
+   "tur": "slashing",
+   "ek": [
+    {
+     "dice": "2d8",
+     "type": "fire"
+    }
+   ],
+   "erisimFt": 10,
+   "etki": {
+    "save": {
+     "ability": "str",
+     "dc": 21
+    },
+    "it": 10
+   }
+  },
+  "lullaby-bell": {
+   "ad": {
+    "tr": "Ninni Çanı",
+    "en": "Lullaby Bell"
+   },
+   "yerine": "Fiery Mace",
+   "zar": "4d6+8",
+   "tur": "bludgeoning",
+   "ek": [
+    {
+     "dice": "6d6",
+     "type": "thunder"
+    }
+   ],
+   "erisimFt": 15,
+   "etki": {
+    "hedefEtki": {
+     "speedFt": -10
+    }
+   }
+  },
+  "butchers-hook": {
+   "ad": {
+    "tr": "Kasap Çengeli",
+    "en": "Butcher's Hook"
+   },
+   "yerine": "Fiery Mace",
+   "zar": "4d6+8",
+   "tur": "piercing",
+   "ek": [
+    {
+     "dice": "6d6",
+     "type": "acid"
+    }
+   ],
+   "erisimFt": 15,
+   "etki": {
+    "save": {
+     "ability": "str",
+     "dc": 21
+    },
+    "cek": 10
+   }
+  },
+  "scarlet-plume": {
+   "ad": {
+    "tr": "Kızıl Tüy",
+    "en": "Scarlet Plume"
+   },
+   "yerine": "Fiery Mace",
+   "zar": "4d6+8",
+   "tur": "slashing",
+   "ek": [
+    {
+     "dice": "6d6",
+     "type": "psychic"
+    }
+   ],
+   "erisimFt": 20,
+   "finesse": true,
+   "etki": {
+    "save": {
+     "ability": "wis",
+     "dc": 21
+    },
+    "durum": "Charmed"
+   }
+  },
+  "fugitive-harpoon": {
+   "ad": {
+    "tr": "Kaçak Zıpkın",
+    "en": "Fugitive Harpoon"
+   },
+   "yerine": "Fiery Mace",
+   "zar": "4d6+8",
+   "tur": "piercing",
+   "ek": [
+    {
+     "dice": "6d6",
+     "type": "force"
+    }
+   ],
+   "menzil": [
+    60,
+    180
+   ],
+   "etki": {
+    "geriCekil": 10
+   }
+  },
+  "earthen-staff": {
+   "ad": {
+    "tr": "Toprak Asası",
+    "en": "Earthen Staff"
+   },
+   "yerine": "Flying Sword",
+   "zar": "4d6+8",
+   "tur": "bludgeoning",
+   "ek": [
+    {
+     "dice": "8d8",
+     "type": "radiant"
+    }
+   ],
+   "erisimFt": 10,
+   "menzil": [
+    120,
+    120
+   ],
+   "etki": {
+    "isaret": "sap"
+   }
+  },
+  "wellspring-bow": {
+   "ad": {
+    "tr": "Pınar Yayı",
+    "en": "Wellspring Bow"
+   },
+   "yerine": "Flying Sword",
+   "zar": "4d6+8",
+   "tur": "piercing",
+   "ek": [
+    {
+     "dice": "8d8",
+     "type": "radiant"
+    }
+   ],
+   "menzil": [
+    120,
+    120
+   ],
+   "etki": {
+    "dostIyilestir": {
+     "ft": 30,
+     "hp": 10
+    }
+   }
+  },
+  "moonglade-sickle": {
+   "ad": {
+    "tr": "Yakamoz Orağı",
+    "en": "Moonglade Sickle"
+   },
+   "yerine": "Flying Sword",
+   "zar": "4d6+8",
+   "tur": "slashing",
+   "ek": [
+    {
+     "dice": "4d8",
+     "type": "cold"
+    },
+    {
+     "dice": "4d8",
+     "type": "radiant"
+    }
+   ],
+   "erisimFt": 10,
+   "menzil": [
+    120,
+    120
+   ],
+   "etki": {
+    "hedefEtki": {
+     "attackedAdv": true,
+     "revealed": true
+    }
+   }
+  },
+  "hand-of-mercy": {
+   "ad": {
+    "tr": "Şefkat Eli",
+    "en": "Hand of Mercy"
+   },
+   "yerine": "Flying Sword",
+   "zar": "4d6+8",
+   "tur": "bludgeoning",
+   "ek": [
+    {
+     "dice": "8d8",
+     "type": "radiant"
+    }
+   ],
+   "erisimFt": 5,
+   "menzil": [
+    120,
+    120
+   ],
+   "silahsiz": true,
+   "bayiltir": true,
+   "etki": {
+    "hedefEtki": {
+     "noReactions": true
+    }
+   }
+  },
+  "dawnhammer": {
+   "ad": {
+    "tr": "Şafak Çekici",
+    "en": "Dawnhammer"
+   },
+   "yerine": "Flying Sword",
+   "zar": "4d6+8",
+   "tur": "bludgeoning",
+   "ek": [
+    {
+     "dice": "8d8",
+     "type": "fire"
+    }
+   ],
+   "erisimFt": 10,
+   "menzil": [
+    120,
+    120
+   ],
+   "etki": {
+    "hedefEtki": {
+     "ac": -2
+    }
+   }
+  },
+  "tidal-spear": {
+   "ad": {
+    "tr": "Medcezir Mızrağı",
+    "en": "Tidal Spear"
+   },
+   "yerine": "Flying Sword",
+   "zar": "4d6+8",
+   "tur": "piercing",
+   "ek": [
+    {
+     "dice": "4d8",
+     "type": "cold"
+    },
+    {
+     "dice": "4d8",
+     "type": "radiant"
+    }
+   ],
+   "erisimFt": 15,
+   "menzil": [
+    120,
+    120
+   ],
+   "etki": {
+    "save": {
+     "ability": "str",
+     "dc": 21
+    },
+    "it": 10,
+    "yaDaCek": true
+   }
+  },
+  "oath-of-snow": {
+   "ad": {
+    "tr": "Kar Yemini",
+    "en": "Oath of Snow"
+   },
+   "yerine": "Flying Sword",
+   "zar": "4d6+8",
+   "tur": "slashing",
+   "ek": [
+    {
+     "dice": "4d8",
+     "type": "cold"
+    },
+    {
+     "dice": "4d8",
+     "type": "radiant"
+    }
+   ],
+   "erisimFt": 10,
+   "menzil": [
+    120,
+    120
+   ],
+   "isabetTavan": 17,
+   "etki": {
+    "hedefEtki": {
+     "speedMult": 0.5
+    }
+   }
+  },
+  "vanguard-yatagan": {
+   "ad": {
+    "tr": "Serdengeçti Yatağanı",
+    "en": "Vanguard Yatagan"
+   },
+   "yerine": "Flying Sword",
+   "zar": "4d6+8",
+   "tur": "slashing",
+   "ek": [
+    {
+     "dice": "4d8",
+     "type": "fire"
+    },
+    {
+     "dice": "4d8",
+     "type": "radiant"
+    }
+   ],
+   "erisimFt": 10,
+   "menzil": [
+    120,
+    120
+   ],
+   "finesse": true,
+   "etki": {
+    "isaret": "vex"
+   }
+  }
+ }
+}

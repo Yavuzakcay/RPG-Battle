@@ -15,7 +15,7 @@ import type { Offset } from '../../rules/hex';
 import { SRD_WEAPONS, type SrdWeapon } from './srd';
 import { A_ROW, AX, ally, band, caster, charmedBy, enemy, flatTiles, frightenedBy, hex, scene, shieldCaster } from './kurulum';
 import { SAVE_DIS_PROBE, SAVE_FAIL, SAVE_OK, exprTotal, kullan, plan, type D20, type Plan } from './zar';
-import { adjust, alan, kanon, kanonExpr, mode as modeOf, run, type Alan, type Gozlem, type Mode, type Satir, type Sonuc } from './ortak';
+import { adjust, alan, ekle, kanon, kanonExpr, mode as modeOf, run, type Alan, type Gozlem, type Mode, type Satir, type Sonuc } from './ortak';
 
 const AC = 15;
 /** Saldırı zarı: tek zarda 19 (kritik değil, çoğu bonusla isabet), çiftte 5/19 (avantaj 19, dezavantaj 5). */
@@ -48,13 +48,13 @@ interface Ctx {
 function row(base: Omit<Satir, 'beklenen' | 'gercek' | 'sonuc' | 'not' | 'baglam' | 'kategori'>, c: Ctx, g: Gozlem, approx?: string): Satir {
   const head = { ...base, baglam: c.ad, kategori: c.kategori };
   if (g.cokme) return { ...head, beklenen: c.refuse ? 'red' : 'kabul', gercek: `istisna: ${g.cokme}`, sonuc: 'çökme', not: 'Komut istisna fırlattı.' };
-  if (c.refuse) return { ...head, beklenen: 'red (yapılamaz)', gercek: g.kabul ? 'kabul edildi' : `red: ${g.hata}`, sonuc: g.kabul ? 'yanlış' : 'doğru', not: g.kabul ? c.not ?? '' : '' };
-  if (!g.kabul) return { ...head, beklenen: 'kabul', gercek: `red: ${g.hata}`, sonuc: 'yanlış', not: `Motor reddetti: ${g.hata}` };
+  if (c.refuse) return { ...head, beklenen: 'red (yapılamaz)', gercek: g.kabul ? 'kabul edildi' : `red: ${g.hata}`, sonuc: g.kabul ? 'yanlış' : 'doğru', not: g.kabul ? ekle(c.not ?? '', g) : '' };
+  if (!g.kabul) return { ...head, beklenen: 'kabul', gercek: `red: ${g.hata}`, sonuc: 'yanlış', not: ekle(`Motor reddetti: ${g.hata}`, g) };
   const want = c.bek(g);
   const diff = want.filter((a) => a.b !== a.g);
   const sonuc: Sonuc = diff.length ? 'yanlış' : 'doğru';
   return { ...head, beklenen: want.map((a) => `${a.k}=${a.b}`).join('; '), gercek: want.map((a) => `${a.k}=${a.g}`).join('; '), sonuc,
-    not: [diff.length ? `fark: ${diff.map((a) => a.k).join(', ')}` : '', diff.length && approx ? `Veride yaklaşık: ${approx}` : '', c.not ?? ''].filter(Boolean).join(' — ') };
+    not: ((n: string) => (diff.length ? ekle(n, g) : n))([diff.length ? `fark: ${diff.map((a) => a.k).join(', ')}` : '', diff.length && approx ? `Veride yaklaşık: ${approx}` : '', c.not ?? ''].filter(Boolean).join(' — ')) };
 }
 
 const atk = (g: Gozlem, by: string, t: string) => g.saldirilar.filter((x) => x.hedef === t);

@@ -13,6 +13,7 @@
  * Döngüsel içe aktarmayı önlemek için saldırı yapan tepkiler (Riposte, Retaliation) saldırıyı çağıranın verdiği
  * fonksiyonla yapar (`Strikes`).
  */
+import { tekParca } from './elmasKabuk';
 import { sinif97On } from './sinif97Surum';
 import { adjacentFt, ftToHex, hexToFt } from '../rules/hexScale';
 import { heldMetal, wearsMetal } from './heldItems';
@@ -472,7 +473,7 @@ function retortEvents(state: BattleState, holderId: string, attackerId: string, 
   if (!h || !a || !e?.retort || a.hp <= 0 || !globalRule(state, 'spellsK19') || feetBetween(state, h, a) > 5) return [];
   const d = rollDice(e.retort.dice, rollTag(rng, { kind: 'damage', by: holderId }));
   const adj = adjustDamage(d.total, e.retort.type, damageProfile(a));
-  const fx = damageEffects(a, adj.amount, e.retort.type, false, rng);
+  const fx = damageEffects(a, adj.amount, e.retort.type, false, rng, undefined, tekParca(d.total, adj.amount, e.retort.type));
   return [{ type: 'effect_tick', targetId: attackerId, effectId: e.id, name: e.name, damageRolls: d.rolls, appliedDamage: adj.amount, damageType: e.retort.type,
     targetHpAfter: fx.hpAfter, effects: fx.effects }];
 }
@@ -616,7 +617,7 @@ function saveDamage(actor: Combatant, target: Combatant, label: string, ability:
   const d = rollDice(dice, rollTag(rng, { kind: 'damage', by: actor.id }));
   const amount = !save.success ? d.total : halfOnSave ? halfDamage(d.total) : 0;
   const adj = amount > 0 ? adjustDamage(amount, damageType, profileOf(target)) : { amount: 0, note: null };
-  const fx = damageEffects(target, adj.amount, damageType, false, rng);
+  const fx = damageEffects(target, adj.amount, damageType, false, rng, undefined, tekParca(amount, adj.amount, damageType));
   return {
     type: 'save_resolved', actorId: actor.id, targetId: target.id, label, ability, dc, mode: 'normal', reasons: [],
     d20: save.d20?.rolls ?? [], natural: save.d20?.kept ?? null, total: save.total, success: save.success,
@@ -705,7 +706,7 @@ export function damagedReactions(state: BattleState, victimId: string, sourceId:
     const type = spec.damageType ?? 'thunder';
     const d = rollDice(spec.dice ?? '1d8', rollTag(rng, { kind: 'damage', by: v.id }));
     const adj = adjustDamage(d.total, type, damageProfile(src));
-    const fx = damageEffects(src, adj.amount, type, false, rng);
+    const fx = damageEffects(src, adj.amount, type, false, rng, undefined, tekParca(d.total, adj.amount, type));
     events.push({ type: 'extra_damage', actorId: v.id, targetId: src.id, label: spec.name, rolls: d.rolls, raw: d.total, applied: adj.amount,
       damageType: type, damageNote: adj.note, targetHpAfter: fx.hpAfter, effects: fx.effects });
     return events;

@@ -115,6 +115,8 @@ export function abilityCands(s: BattleState, a: Combatant, h: AiHelpers): Comman
     if (ab.id === GEM_IMZA_ID && gemDogrulaOn(s) && omegaHolds(s, a)) continue;
     out.push({ type: 'monster_ability', actorId: a.id, abilityId: ab.id });
     if (ab.kind === 'pull' || ab.kind === 'save' || ab.kind === 'swallow') for (const f of h.foes.slice(0, 2)) out.push({ type: 'monster_ability', actorId: a.id, abilityId: ab.id, targetId: f.id });
+    // Görev MAHSER-YOL-A PR2: tabanlı kâğıtta Hellfire seçenekleri (konsantrasyon boşken, en tehlikeli düşmana; puanı kuru çalıştırmadan).
+    if (a.tabanId && !a.concentration) for (const alt of ab.alternatif ?? []) for (const f of [...h.foes].sort((x, y) => h.threat(y) - h.threat(x)).slice(0, 1)) out.push({ type: 'monster_ability', actorId: a.id, abilityId: ab.id, targetId: f.id, option: alt.spell });
   }
   return out;
 }

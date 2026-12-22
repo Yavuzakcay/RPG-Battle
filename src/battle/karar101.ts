@@ -27,11 +27,12 @@ const DROP_ON_KO: ReadonlySet<DamageEffect['kind']> = new Set(['dying', 'instant
 export function knockOutFx(
   state: BattleState, actor: Combatant, target: Combatant, melee: boolean,
   fx: { hpAfter: number; effects: DamageEffect[] }, rng: Rng,
+  /** Görev MAHSER-YOL-A PR2: bayıltan imza silahı (Şefkat Eli): öneri bayıltmak. */ bayilt = false,
 ): { hpAfter: number; effects: DamageEffect[] } {
   if (!karar101On(state) || !melee || fx.hpAfter !== 0 || target.hp <= 0 || target.id === actor.id) return fx;
   const pick = askChoice(rng, {
     actorId: actor.id, sourceId: target.id, label: `Knocking Out: ${target.name}`,
-    options: [{ id: 'knockout', label: 'Bayılt: 1 HP + Unconscious' }], suggested: null,
+    options: [{ id: 'knockout', label: 'Bayılt: 1 HP + Unconscious' }], suggested: bayilt ? 'knockout' : null,
   });
   if (pick !== 'knockout') return fx;
   return { hpAfter: 1, effects: [...fx.effects.filter((e) => !DROP_ON_KO.has(e.kind)), { kind: 'knocked_out', by: actor.id }] };

@@ -2,6 +2,7 @@
  * Görev WARLOCK (SRD 5.2.1; veriden, kodda sınıf adı yok): Eldritch Smite (`eldritch_smite` komutu, `eldritch-smite`
  * işareti) ve Dark One's Blessing (`dark-ones-blessing` işareti; her komutun sonunda). Saf.
  */
+import { tekParca } from './elmasKabuk';
 import { featureLevel } from './classLevel';
 import { withinFt } from '../rules/hexScale';
 import { rollDice, rollTag, type Rng } from '../rules/dice';
@@ -38,7 +39,7 @@ export function executeEldritchSmite(state: BattleState, actor: Combatant, rng: 
   const dice = (1 + level) * (hit.critical ? 2 : 1);
   const d = rollDice(`${dice}d8`, rollTag(rng, { kind: 'damage', by: actor.id }));
   const adj = adjustDamage(d.total, 'force', t);
-  const fx = damageEffects(t, adj.amount, 'force', false, rng);
+  const fx = damageEffects(t, adj.amount, 'force', false, rng, undefined, tekParca(d.total, adj.amount, 'force'));
   const events: BattleEvent[] = [
     { type: 'slot_spent', actorId: actor.id, level, remaining: (actor.spellSlots[level - 1] ?? 1) - 1 },
     { type: 'extra_damage', actorId: actor.id, targetId: t.id, label: 'Eldritch Smite', rolls: d.rolls, raw: d.total, applied: adj.amount,

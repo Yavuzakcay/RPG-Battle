@@ -12,6 +12,7 @@
  * - `tasYankisi`: Stone's Endurance zarına ek + azaltılanın yarısı saldırgana.
  * Saf; zar `rng` ile. Kancasız (s113'süz) savaşta olay üretmez.
  */
+import { tekParca } from '../elmasKabuk';
 import { gap64 } from '../adjacency';
 import { bestAim, pickArea, type AreaTargetSpec } from '../areaAttack';
 import { BOSS_ESYA113_VERSION, bossEsya113On } from '../bossEsya113Surum';
@@ -149,7 +150,7 @@ export function alanKurtulmaRun(state: BattleState, a: Combatant, p: Record<stri
     const first = rolls[0];
     const raw0 = first ? saveDamage(t0, ab, r.success, first.roll.total, half) : 0;
     const adj0 = first && raw0 > 0 ? adjustDamage(raw0, first.hasarTuru, profileOf(t0)) : { amount: 0, note: null };
-    const fx = damageEffects(t0, adj0.amount, first?.hasarTuru ?? '', false, rng);
+    const fx = damageEffects(t0, adj0.amount, first?.hasarTuru ?? '', false, rng, undefined, tekParca(raw0, adj0.amount, first?.hasarTuru ?? ''));
     local.push({ type: 'save_resolved', actorId: a.id, targetId: t0.id, label: name, ability: ab, dc, mode, reasons: [],
       d20: r.d20?.rolls ?? [], natural: r.d20?.kept ?? null, total: r.total, success: r.success, damageRolls: first?.roll.rolls ?? [], rawDamage: first?.roll.total ?? 0,
       appliedDamage: adj0.amount, damageType: first?.hasarTuru ?? '', damageNote: adj0.note, targetHpAfter: fx.hpAfter, effects: fx.effects, conditionsAdded: [],
