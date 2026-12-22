@@ -16,7 +16,7 @@ import type { BattleEvent, BattleState, Combatant } from '../battle';
 import type { SavedCharacter } from '../rules/builder';
 import type { CharacterStatus } from '../rules/characterRest';
 import type { CharacterSheet } from '../rules/stats';
-import { kademeSheet, type KademeZinciri } from './kademe';
+import { kademeSavasci, kademeSheet, type KademeZinciri } from './kademe';
 
 declare const process: { argv: string[] };
 const args = process.argv.slice(2).filter((a) => a !== '--');
@@ -95,7 +95,7 @@ async function kos(): Promise<void> {
     const varis = { uye: giren.length, can: st.reduce((n, s, i) => n + s.hp / fullStatus(giren[i]!.sheet).hp, 0) / chars.length, s5: st.reduce((n, s) => n + top(s.slots, 4), 0), s7: st.reduce((n, s) => n + top(s.slots, 6), 0), kaynak: kaynaklar };
     const session = createMapBattle([
       ...giren.map((c, i) => tutumlu(withStatus(combatantFromSheet(c.sheet, { id: `pc${i + 1}`, ownerId: c.id }), c))),
-      parca(sheetFoeCombatant(boss, { id: `${hal}-1` }), k)], { ...sc!.map!, mirrored: false }, rng);
+      kademeSavasci(parca(sheetFoeCombatant(boss, { id: `${hal}-1` }), k), Z!.kademeler[k - 1]!)], { ...sc!.map!, mirrored: false }, rng);
     const begun = execute(session.state, { type: 'start_battle' }, { playerId: 'gm', isGm: true }, rng);
     if (!begun.ok) throw new Error(begun.error);
     let state: BattleState = begun.state;
