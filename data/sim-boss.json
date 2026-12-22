@@ -3,7 +3,7 @@
   "bosslar": [
     {
       "id": "beyaz-sehir",
-      "ad": "Beyaz Şehir — Saray Avlusu (muhafız komutanı)",
+      "ad": "Saf Kent — Saray Avlusu (muhafız komutanı)",
       "senaryo": "k34-beyaz-sehir-saray-avlusu",
       "seviye": 5,
       "normal": {

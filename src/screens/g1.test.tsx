@@ -145,7 +145,7 @@ describe('kayıt sürümü', () => {
 });
 
 describe('duman testi', () => {
-  it('12 sınıf × 12 geçmiş: Karakter, Puanlar, Beceriler, İlerleme adımları çizilir, savaşçı oluşur', () => {
+  it('12 sınıf × 13 geçmiş: Karakter, Puanlar, Beceriler, İlerleme adımları çizilir, savaşçı oluşur', () => {
     const failed: string[] = [];
     let n = 0;
     for (const k of classes) for (const bg of backgrounds) {
@@ -168,8 +168,8 @@ describe('duman testi', () => {
       }
       n++;
     }
-    // Kuyruk 42: 12 sınıf × 12 geçmiş.
-    expect(n).toBe(144);
+    // 12 sınıf × 13 geçmiş (Kuyruk 42: 12; GECMIS-GUNCELLE: + Korsan).
+    expect(n).toBe(156);
     expect(failed).toEqual([]);
   });
 });

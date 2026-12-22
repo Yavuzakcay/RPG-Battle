@@ -70,7 +70,7 @@ describe('AS1b düzeltmesi: Human kültürleri ve Sur Dışı sürgünü', () =>
   it('eski kayıt (sürgün alanı yok) etkilenmez; TR/EN metinler', () => {
     expect(html(char({ raceId: 'human', lineageId: 'outwall' }))).toContain('Sürgün');
     expect(Object.keys(EXILE.ad).sort()).toEqual(['khadyrga', 'pure-city', 'tenhausser']);
-    expect(exileName('pure-city', 'en')).toBe('Pure City Exile');
+    expect(exileName('pure-city', 'en')).toBe('Marble City Exile');
     setLang('en');
     const en = html(char({ raceId: 'human', lineageId: 'outwall' }));
     expect(en).toContain('Tenhausser Exile');

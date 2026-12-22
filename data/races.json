@@ -839,10 +839,10 @@
       },
       {
         "id": "pure-city",
-        "name": "Pure City",
+        "name": "Marble City",
         "ad": {
           "tr": "Saf Kent",
-          "en": "Pure City"
+          "en": "Marble City"
         },
         "resistances": [],
         "summary": {

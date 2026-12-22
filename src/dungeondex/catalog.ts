@@ -5,7 +5,8 @@
  * hiçbir kartta kullanılmaz. Tembel parça: yalnız `src/screens/Dungeondex.tsx` içe aktarır.
  */
 import { armor, classes, fuzyonEk, isFusionMonster, isMagicItem, items, katalogMonsters, MUHUR_KAYNAK, monsters, obtainable, races, spells, spellDescriptions, trAciklama, weapons, classData, enDescriptions, loadMonsterDescriptions, loadEnMonsterDescriptions, loadClassData } from '../data';
-import type { BuyusuzSilah, FazBlock, Item, Monster, Spell, SubclassDef, Weapon } from '../data';
+import { lineageName } from '../rules/lineage';
+import type { BuyusuzSilah, FazBlock, Item, Lineage, Monster, Spell, SubclassDef, Weapon } from '../data';
 import { defenseReason, spellDefenseLine, weaponDefenseLine } from '../ui/reasons';
 import { allFeats } from '../rules/advancement';
 import { backgrounds } from '../rules/backgrounds';
@@ -340,6 +341,9 @@ function phaseSections(list: FazBlock[] | undefined, title: string, lang: Lang):
   return [{ title, rows }];
 }
 
+/** Görev SEHIR-ADI: Human kültürleri yer adıdır; başlıkta yalnız arayüz dilindeki adı (TR Saf Kent, EN Marble City). Öbür soylar İngilizce adıyla (SD4). */
+const dexLineageName = (raceId: string, l: Lineage): string => (raceId === 'human' ? lineageName(l, getLang()) : l.name);
+
 function bossCard(b: DexBoss, condName: (id: string) => string, typeName: (type: string) => string, spellsByName: Map<string, Spell>): DexEntry {
   const { L, K, dmg, ab, actName, actText } = katFmt(condName, getLang());
   const B = L.boss;
@@ -347,7 +351,8 @@ function bossCard(b: DexBoss, condName: (id: string) => string, typeName: (type:
   const z = b.zihin;
   const size = L.size[b.size] ?? b.size;
   const race = races.find((r) => r.id === b.raceId);
-  const lineage = race?.lineages?.find((l) => l.id === b.lineageId)?.name;
+  const lin = race?.lineages?.find((l) => l.id === b.lineageId);
+  const lineage = race && lin ? dexLineageName(race.id, lin) : undefined;
   const dmgList = (l: string[]) => l.map((d) => L.pro.dmg[d] ?? d).join(', ');
   const itemList = b.items.flatMap((id) => { const it = items.find((i) => i.id === id); return it ? [it] : []; });
   const spellList = [...new Map(b.spells.flatMap((n) => { const s = spellsByName.get(spellKey(n)); return s ? [[s.id, s] as const] : []; })).values()];
@@ -599,7 +604,7 @@ export function buildDex(x: DexExtras): Record<DexCat, DexEntry[]> {
     const rows: DexRow[] = isCel
       ? cel.ozellikler.map((o) => ({ name: o.en, text: { tr: o.metin.tr, en: en('tur', `celestial/${o.id}`) ?? o.metin.en } }))
       : (sp?.traits ?? []).map((tr) => ({ name: tr.name, text: { tr: trAciklama('tur', `${r.id}/${tr.id}`), en: en('tur', `${r.id}/${tr.id}`) } }));
-    const lineages = (r.lineages ?? []).map((l) => ({ id: `${r.id}/${l.id}`, name: l.name }));
+    const lineages = (r.lineages ?? []).map((l) => ({ id: `${r.id}/${l.id}`, name: dexLineageName(r.id, l) }));
     // DUNGEONDEX-CILA K3: Celestial'ın soyu yok; Göksel Uyanış seçenekleri alt soy listesinde değil, tür kartında bölüm (eksisi metnin sonunda).
     const awakening: DexRow[] = isCel ? Object.values(cel.awakening.secenekler).map((o) => {
       const with_ = (m: string, d: string | undefined) => (d ? `${m} ${L.sec.debuff}: ${d}` : m);
@@ -626,14 +631,14 @@ export function buildDex(x: DexExtras): Record<DexCat, DexEntry[]> {
       const lx = l as unknown as { ad?: { tr: string; en: string }; summary?: { tr: string; en?: string }; durum?: string };
       const m = soyMetin[key];
       return {
-        cat: 'altsoy', id: key, name: l.name, ...(lx.ad?.tr && lx.ad.tr !== l.name ? { alt: lx.ad.tr } : {}), header: `${L.lineageOf(r.name)}`,
+        cat: 'altsoy', id: key, name: dexLineageName(r.id, l), ...(lx.ad?.tr && r.id !== 'human' && lx.ad.tr !== l.name ? { alt: lx.ad.tr } : {}), header: `${L.lineageOf(r.name)}`,
         desc: lx.summary ? { tr: lx.summary.tr, en: lx.summary.en } : undefined,
         facts: [...(l.resistances?.length ? [[L.fact.resist, l.resistances.join(', ')] as [string, string]] : [])],
         sections: [
           ...(m?.buff?.length ? [{ title: L.sec.buff, rows: m.buff.map((b) => ({ name: '+', text: { tr: b.tr, en: b.en } })) }] : []),
           ...(m?.debuff?.length ? [{ title: L.sec.debuff, rows: m.debuff.map((b) => ({ name: '−', text: { tr: b.tr, en: b.en } })) }] : []),
         ],
-        links: [{ cat: 'tur', id: r.id, label: r.name }], tags: lx.durum ? [L.status[lx.durum] ?? lx.durum] : [], f: { species: r.id }, sort: `${r.name}${l.name}`,
+        links: [{ cat: 'tur', id: r.id, label: r.name }], tags: lx.durum ? [L.status[lx.durum] ?? lx.durum] : [], f: { species: r.id }, sort: `${r.name}${dexLineageName(r.id, l)}`,
       };
     })),
   ];
