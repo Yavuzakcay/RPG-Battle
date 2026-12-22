@@ -32,9 +32,9 @@ describe('alt sınıf görünümü', () => {
 });
 
 describe('geçmiş adları (yalnız görünen ad; kimlikler aynı)', () => {
-  it('sekiz özgün geçmiş yeni adlarla', () => {
+  it('özgün geçmişler yeni adlarla', () => {
     const tr = Object.fromEntries(backgrounds.map((b) => [b.id, b.name.tr]));
-    expect(tr).toMatchObject({ 'buz-madencisi': 'Madenci', tuccar: 'Tüccar', 'gezgin-ozan': 'Soytarı', 'sifaci-yardimcisi': 'Şifacı', soylu: 'Soylu', denizci: 'Mürettebat', ciftci: 'Köylü', 'avci-izci': 'Ödül Avcısı' });
+    expect(tr).toMatchObject({ 'buz-madencisi': 'Madenci', tuccar: 'Tüccar', 'gezgin-ozan': 'Soytarı', 'sifaci-yardimcisi': 'Şifacı', soylu: 'Soylu', denizci: 'Mürettebat', ciftci: 'Köylü', 'avci-izci': 'Ödül Avcısı', 'akhalat-korsani': 'Korsan' });
   });
 });
 

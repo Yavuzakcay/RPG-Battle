@@ -2040,6 +2040,7 @@
   "gecmis": {
     "soldier": {"kaynak":"yedek","ref":"yedek:gecmis","durum":"yedek","ad":"Asker","not":"kategori glifi"},
     "sage": {"kaynak":"yedek","ref":"yedek:gecmis","durum":"yedek","ad":"Bilge","not":"kategori glifi"},
+    "akhalat-korsani": {"kaynak":"yedek","ref":"yedek:gecmis","durum":"yedek","ad":"Korsan","not":"kategori glifi"},
     "ciftci": {"kaynak":"yedek","ref":"yedek:gecmis","durum":"yedek","ad":"Köylü","not":"kategori glifi"},
     "buz-madencisi": {"kaynak":"yedek","ref":"yedek:gecmis","durum":"yedek","ad":"Madenci","not":"kategori glifi"},
     "denizci": {"kaynak":"yedek","ref":"yedek:gecmis","durum":"yedek","ad":"Mürettebat","not":"kategori glifi"},

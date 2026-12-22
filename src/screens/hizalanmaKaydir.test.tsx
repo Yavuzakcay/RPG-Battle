@@ -7,6 +7,7 @@ import { withSuggestions } from './builderDefaults';
 import { ALIGN, axesOf, equalAxes, newAlignment, newAlignmentAt, pointOf, startContributions, startValue, type Alignment } from '../rules/alignment';
 import { pickSquare, shiftAxis, withShift } from '../rules/alignmentShift';
 import { setLang, t } from '../i18n';
+import { backgrounds } from '../rules/backgrounds';
 
 const fresh = () => withSuggestions(newCharacter('hk'));
 const draw = (c: ReturnType<typeof fresh>) => { const h = renderToStaticMarkup(<Builder initial={c} step={'summary' as never} onSave={() => {}} onCancel={() => {}} />); return h.slice(h.indexOf('class="align-step"')); };
@@ -48,6 +49,15 @@ describe('HIZALANMA-KAYDIR oluşturucu', () => {
     const c = { ...fresh(), hizalanma: eski };
     expect(withAlignment({ ...c, name: 'Yeni ad' } as typeof c, c).hizalanma).toEqual(eski);
     expect(draw(c)).toContain(`${t().view.hizalanma.good} ${eski.iyilik}<`);
+    // GECMIS-GUNCELLE: tablosu değişen (ve yeni) geçmişlerin kayıtlı karakteri de aynı kalır; yeni karakter yeni satırı alır.
+    for (const b of backgrounds) {
+      const k = { ...c, sheet: { ...c.sheet, backgroundId: b.id } };
+      expect(withAlignment({ ...k, name: 'x' } as typeof k, k).hizalanma, b.id).toEqual(eski);
+      const tasinan = { ...k, hizalanma: { ...eski, katkiCarpani: 1.8, esitBaslangic: true as const } }; // ±50 kaydından taşınmış
+      expect(withAlignment({ ...tasinan, name: 'x' } as typeof k, tasinan).hizalanma, b.id).toEqual(tasinan.hizalanma);
+      const { hizalanma: _h, ...yeni } = k;
+      expect(withAlignment(yeni as typeof k, yeni as typeof k).hizalanma!.baslangic, b.id).toEqual(startValue(startContributions(k.sheet)));
+    }
     const baska = { ...c, sheet: { ...c.sheet, subclassId: 'zafer-yemini' } };
     expect(withAlignment(baska, c).hizalanma!.baslangic).toEqual(startValue(startContributions(baska.sheet)));
   });

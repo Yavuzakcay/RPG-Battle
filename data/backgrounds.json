@@ -1,5 +1,5 @@
 {
-  "note": "Görev G1: SRD 5.2.1 geçmişleri (Character Origins > Background Descriptions, s. 83; ayrıştırılmış kayıt data/srd/backgrounds.json). Yetenekler: bu üçünden birine +2 ve birine +1 ya da üçüne +1 (en çok 20). Köken feat'i geçmişten gelir; Magic Initiate büyü listesi featList. Alet yetkinliği yalnızca metin. Kuyruk 42: SRD'nin 4 geçmişine ek 8 özgün geçmiş (`ozgun: true`, SRD kaydı yok; kural yapısı SRD 5.2.1 geçmiş kuralıyla aynı: üç yetenek, bir köken feat'i SRD listesinden, iki beceri, bir SRD aleti). Serüven kıtalarına bağlı (`kita`).",
+  "note": "Görev G1: SRD 5.2.1 geçmişleri (Character Origins > Background Descriptions, s. 83; ayrıştırılmış kayıt data/srd/backgrounds.json). Yetenekler: bu üçünden birine +2 ve birine +1 ya da üçüne +1 (en çok 20). Köken feat'i geçmişten gelir; Magic Initiate büyü listesi featList. Alet yetkinliği yalnızca metin. Kuyruk 42: SRD'nin 4 geçmişine ek 9 özgün geçmiş (dokuzuncusu Korsan, GECMIS-GUNCELLE) (`ozgun: true`, SRD kaydı yok; kural yapısı SRD 5.2.1 geçmiş kuralıyla aynı: üç yetenek, bir köken feat'i SRD listesinden, iki beceri, bir SRD aleti). Serüven kıtalarına bağlı (`kita`).",
   "backgrounds": [
     {
       "id": "acolyte",
@@ -213,8 +213,8 @@
         "en": "Navigator's Tools"
       },
       "summary": {
-        "tr": "Batı Kıyısı'nın limanlarında halat çektin, direğe tırmandın, fırtınada ufku gözledin. Güç, Çeviklik ya da Bilgelik artar; Savage Attacker; Akrobasi ve Algı.",
-        "en": "You hauled lines, climbed masts and watched the horizon through storms in the ports of the West Coast. Raises Strength, Dexterity or Wisdom; Savage Attacker; Acrobatics and Perception."
+        "tr": "Khadyrga donanmasında ya da bir ticaret gemisinde halat çektin, direğe tırmandın, fırtınada ufku gözledin. Güç, Çeviklik ya da Bilgelik artar; Savage Attacker; Akrobasi ve Algı.",
+        "en": "You hauled lines, climbed masts and watched the horizon through storms in the Khadyrga navy or aboard a merchant ship. Raises Strength, Dexterity or Wisdom; Savage Attacker; Acrobatics and Perception."
       }
     },
     {
@@ -323,8 +323,35 @@
         "en": "One kind of Gaming Set"
       },
       "summary": {
-        "tr": "Beyaz Şehir'in saray avlularında büyüdün; soy kütükleri, entrikalar ve kılıç dersleri gençliğindi. Güç, Zekâ ya da Karizma artar; Skilled; İkna ve Tarih.",
-        "en": "You grew up in the palace courtyards of the White City; lineages, intrigue and fencing lessons filled your youth. Raises Strength, Intelligence or Charisma; Skilled; Persuasion and History."
+        "tr": "Saf Kent'in saray avlularında büyüdün; soy kütükleri, entrikalar ve kılıç dersleri gençliğindi. Güç, Zekâ ya da Karizma artar; Skilled; İkna ve Tarih.",
+        "en": "You grew up in the palace courtyards of Saf Kent; lineages, intrigue and fencing lessons filled your youth. Raises Strength, Intelligence or Charisma; Skilled; Persuasion and History."
+      }
+    },
+    {
+      "id": "akhalat-korsani",
+      "ozgun": true,
+      "kita": "bati-kiyisi",
+      "name": {
+        "tr": "Korsan",
+        "en": "Pirate"
+      },
+      "abilities": [
+        "str",
+        "dex",
+        "cha"
+      ],
+      "feat": "savage-attacker",
+      "skills": [
+        "intimidation",
+        "acrobatics"
+      ],
+      "tool": {
+        "tr": "Denizci aletleri (Navigator's Tools)",
+        "en": "Navigator's Tools"
+      },
+      "summary": {
+        "tr": "Akhalat'a kayıtlı bir gemide, kuralları, payları ve sözleşmesiyle örgütlü bir tayfada çalıştın. Kayıtsız gemiler senin gibilerin hedefi. Güç, Çeviklik ya da Karizma artar; Savage Attacker; Gözdağı ve Akrobasi.",
+        "en": "You worked aboard a ship registered to Akhalat, in an organized crew with its own rules, shares and contract. Unregistered ships are the prey of your kind. Raises Strength, Dexterity or Charisma; Savage Attacker; Intimidation and Acrobatics."
       }
     }
   ]
