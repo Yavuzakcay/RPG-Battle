@@ -1,0 +1,1011 @@
+﻿yaratık,eylem/yetenek,tür,mevcut efekt,eksik mi,gereken efekt,grup,kaynak
+"Cimbombom, Lion of the Hell [cimbombom]",Bite,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing); rozet 🔥,"evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Mühür Ruhu
+"Cimbombom, Lion of the Hell [cimbombom]",Claw,saldırı,genel efekt: darbe-kesik (efekt-baglama.json darbe.slashing),"evet, öncelik C (C1)","yeni: vurus-pence (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Mühür Ruhu
+"Cimbombom, Lion of the Hell [cimbombom]",Hellfire Roar,nefes (koni),genel efekt: koni-ates (efekt-baglama.json koni.fire),"evet, öncelik C (C2)",ortak efekt yeterli,C2,Mühür Ruhu
+"Cimbombom, Lion of the Hell [cimbombom]",Molten Anvil Burst,yetenek,"genel efekt: alan-ates (efekt-baglama.json alan.fire), itme-toz (efekt-baglama.json itme), yüzey fire (sprite-esleme.json zones); çarparsa carpma-sok","evet, öncelik C (C2)",ortak efekt yeterli,C2,Mühür Ruhu
+"Cimbombom, Lion of the Hell [cimbombom]",Ember Halo,efsanevi eylem,genel efekt: alan-ates (efekt-baglama.json alan.fire),"evet, öncelik C (C2)",ortak efekt yeterli,C2,Mühür Ruhu
+"Cimbombom, Lion of the Hell [cimbombom]",Flame Spit,efsanevi eylem,genel efekt: jetonda burn (efekt-sprites.json),"evet, öncelik A (A1)",yalnız bağlama: isin-ates,A1,Mühür Ruhu
+"Cimbombom, Lion of the Hell [cimbombom]",Tail Sweep,efsanevi eylem,genel efekt: alan-toprak (efekt-baglama.json alanEk.bludgeoning); jeton filtresi prone (statusFx.ts),"evet, öncelik B (B5)",yeni: supurme-yay (alan patlaması (yayılım)),B5,Mühür Ruhu
+"Cimbombom, Lion of the Hell [cimbombom]","Taş Uyanışı (Kor Sıcağı aurası, ateş halkası)",faz geçişi,"genel efekt: aura-kirmizi (efekt-baglama.json aura), yüzey fire (sprite-esleme.json zones); geçiş anında yalnız rozet Ⅱ","evet, öncelik A (A9)","yeni: faz-patlama (jeton üstü efekt (tek kare + canlandırma, 256 px), tonlu)",A9,Mühür Ruhu
+"Cimbombom, Lion of the Hell [cimbombom]",Kor Sıcağı,aura (Faz 2),genel efekt: aura-kirmizi (efekt-baglama.json aura),"evet, öncelik C (C2)",ortak efekt yeterli,C2,Mühür Ruhu
+Cim [cim],Bite,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),"evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Mühür Ruhu
+Cimbom [cimbom],Bite,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),"evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Mühür Ruhu
+Cimbom [cimbom],Lesser Hellfire Roar,nefes (koni),genel efekt: koni-ates (efekt-baglama.json koni.fire),"evet, öncelik C (C2)",ortak efekt yeterli,C2,Mühür Ruhu
+"Kongark, Kong of the Void [kongark]",Fist,saldırı,genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning),"evet, öncelik C (C1)","yeni: vurus-kuyruk (jeton üstü efekt (tek kare + canlandırma, 256 px); gövde ve yumruk da)",C1,Mühür Ruhu
+"Kongark, Kong of the Void [kongark]",Grab,saldırı,genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning); durum döngüsü grappled (efekt-sprites.json),"evet, öncelik C (C1)","yeni: vurus-pence (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Mühür Ruhu
+"Kongark, Kong of the Void [kongark]",Void Roar,nefes (koni),genel efekt: koni-isik+hue220 (efekt-baglama.json koni.force); jeton filtresi prone (statusFx.ts),"evet, öncelik B (B1)",yeni: koni-kuvvet (koni dokusu),B1,Mühür Ruhu
+"Kongark, Kong of the Void [kongark]",Star Collapse,yetenek,"genel efekt: itme-toz (efekt-baglama.json itme), alan-kuvvet (efekt-baglama.json alan.force); jeton filtresi prone (statusFx.ts), çarparsa carpma-sok","evet, öncelik C (C2)",ortak efekt yeterli,C2,Mühür Ruhu
+"Kongark, Kong of the Void [kongark]",Gravity Pull,yetenek,genel efekt (yalnız itme tozu): itme-toz (efekt-baglama.json itme); çarparsa carpma-sok,"evet, öncelik A (A10)","yeni: cekim-iz (jeton üstü efekt (tek kare + canlandırma, 256 px), yönlü)",A10,Mühür Ruhu
+"Kongark, Kong of the Void [kongark]",Gravity Ring,efsanevi eylem,genel efekt: alan-kuvvet (efekt-baglama.json alan.force); jeton filtresi prone (statusFx.ts),"evet, öncelik C (C2)",ortak efekt yeterli,C2,Mühür Ruhu
+"Kongark, Kong of the Void [kongark]",Void Stone,efsanevi eylem,hiçbir efekt (yalnız hasar sayısı ve günlük),"evet, öncelik A (A1)",yalnız bağlama: isin-kuvvet,A1,Mühür Ruhu
+"Kongark, Kong of the Void [kongark]",Backhand Sweep,efsanevi eylem,"genel efekt: alan-toprak (efekt-baglama.json alanEk.bludgeoning), itme-toz (efekt-baglama.json itme); çarparsa carpma-sok","evet, öncelik B (B5)",yeni: supurme-yay (alan patlaması (yayılım)),B5,Mühür Ruhu
+"Kongark, Kong of the Void [kongark]",Taş Uyanışı (Boşluk Çekimi aurası),faz geçişi,genel efekt: aura-kirmizi (efekt-baglama.json aura); geçiş anında yalnız rozet Ⅱ,"evet, öncelik A (A9)","yeni: faz-patlama (jeton üstü efekt (tek kare + canlandırma, 256 px), tonlu)",A9,Mühür Ruhu
+"Kongark, Kong of the Void [kongark]",Boşluk Çekimi,aura (Faz 2),genel efekt: aura-kirmizi (efekt-baglama.json aura),"evet, öncelik B (B2)","yeni: aura-girdap (aura halkası (12 kare, 192 px))",B2,Mühür Ruhu
+Kongcuk [kongcuk],Fist,saldırı,genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning),"evet, öncelik C (C1)","yeni: vurus-kuyruk (jeton üstü efekt (tek kare + canlandırma, 256 px); gövde ve yumruk da)",C1,Mühür Ruhu
+Kongilla [kongilla],Fist,saldırı,genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning),"evet, öncelik C (C1)","yeni: vurus-kuyruk (jeton üstü efekt (tek kare + canlandırma, 256 px); gövde ve yumruk da)",C1,Mühür Ruhu
+Kongilla [kongilla],Lesser Void Roar,nefes (koni),genel efekt: koni-isik+hue220 (efekt-baglama.json koni.force); jeton filtresi prone (statusFx.ts),"evet, öncelik B (B1)",yeni: koni-kuvvet (koni dokusu),B1,Mühür Ruhu
+"Cerbones, Crematorium [cerbones]",Bite,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),"evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Mühür Ruhu
+"Cerbones, Crematorium [cerbones]",Crematorium Breath,nefes (koni),genel efekt: koni-yesil+hue160 (efekt-baglama.json koni.necrotic),"evet, öncelik B (B1)",yeni: koni-nekrotik (koni dokusu),B1,Mühür Ruhu
+"Cerbones, Crematorium [cerbones]",Black Flame Cleave,yetenek,genel efekt: isin-nekrotik (efekt-baglama.json isin.necrotic),"evet, öncelik C (C2)",ortak efekt yeterli,C2,Mühür Ruhu
+"Cerbones, Crematorium [cerbones]",Ash Halo,efsanevi eylem,genel efekt: alan-nekrotik (efekt-baglama.json alan.necrotic),"evet, öncelik C (C2)",ortak efekt yeterli,C2,Mühür Ruhu
+"Cerbones, Crematorium [cerbones]",Black Spark,efsanevi eylem,hiçbir efekt (yalnız hasar sayısı ve günlük),"evet, öncelik A (A1)",yalnız bağlama: isin-nekrotik,A1,Mühür Ruhu
+"Cerbones, Crematorium [cerbones]",Tail Sweep,efsanevi eylem,genel efekt: alan-toprak (efekt-baglama.json alanEk.bludgeoning); jeton filtresi prone (statusFx.ts),"evet, öncelik B (B5)",yeni: supurme-yay (alan patlaması (yayılım)),B5,Mühür Ruhu
+"Cerbones, Crematorium [cerbones]","Taş Uyanışı (Krematoryum Gölgesi aurası, tur başı iskelet)",faz geçişi,genel efekt: aura-kirmizi (efekt-baglama.json aura); geçiş anında yalnız rozet Ⅱ,"evet, öncelik A (A9)","yeni: faz-patlama (jeton üstü efekt (tek kare + canlandırma, 256 px), tonlu)",A9,Mühür Ruhu
+"Cerbones, Crematorium [cerbones]",Krematoryum Gölgesi,aura (Faz 2),genel efekt: aura-kirmizi (efekt-baglama.json aura),"evet, öncelik B (B2)","yeni: aura-dehset (aura halkası (12 kare, 192 px))",B2,Mühür Ruhu
+"Cerbones, Crematorium [cerbones]",Tur başı iskelet,çağırma (Faz 2),genel efekt: cagir-portal (efekt-baglama.json cagir.varsayilan),"evet, öncelik B (B4)",yeni: cagir-kemik (çağırma efekti),B4,Mühür Ruhu
+Cerbit [cerbit],Bite,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),"evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Mühür Ruhu
+Cerbedo [cerbedo],Bite,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),"evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Mühür Ruhu
+Cerbedo [cerbedo],Lesser Crematorium Breath,nefes (koni),genel efekt: koni-yesil+hue160 (efekt-baglama.json koni.necrotic),"evet, öncelik B (B1)",yeni: koni-nekrotik (koni dokusu),B1,Mühür Ruhu
+"Mirage, Life Stealer [mirage]",Soul Claw,saldırı,genel efekt: darbe-kesik (efekt-baglama.json darbe.slashing); durum döngüsü charmed (efekt-sprites.json),"evet, öncelik C (C1)","yeni: vurus-pence (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Mühür Ruhu
+"Mirage, Life Stealer [mirage]",Mind Wave,nefes (koni),genel efekt: koni-isik+hue260 (efekt-baglama.json koni.psychic),"evet, öncelik B (B1)",yeni: koni-psisik (koni dokusu),B1,Mühür Ruhu
+"Mirage, Life Stealer [mirage]",Mind-Breaker Scream,yetenek,genel efekt: alan-psisik (efekt-baglama.json alan.psychic); durum döngüsü stunned (efekt-sprites.json),"evet, öncelik C (C2)",ortak efekt yeterli,C2,Mühür Ruhu
+"Mirage, Life Stealer [mirage]",Misty Step,yetenek,özel efekt: isinlan-sis (efekt-baglama.json buyu.misty-step),hayır,—,,Mühür Ruhu
+"Mirage, Life Stealer [mirage]",False Shadow,çağırma,genel efekt: cagir-portal (efekt-baglama.json cagir.varsayilan),"evet, öncelik B (B4)",yalnız bağlama: donusum-flas,B4,Mühür Ruhu
+"Mirage, Life Stealer [mirage]",Mirror Scream,efsanevi eylem,genel efekt: alan-psisik (efekt-baglama.json alan.psychic); durum döngüsü stunned (efekt-sprites.json),"evet, öncelik C (C2)",ortak efekt yeterli,C2,Mühür Ruhu
+"Mirage, Life Stealer [mirage]",Mind Needle,efsanevi eylem,hiçbir efekt (yalnız hasar sayısı ve günlük),"evet, öncelik A (A1)","yeni: isin-psisik (ışın şeridi (4 kare, 256 px))",A1,Mühür Ruhu
+"Mirage, Life Stealer [mirage]",Reflection Sweep,efsanevi eylem,hiçbir efekt; çarparsa carpma-sok (yalnız hasar sayısı ve günlük),"evet, öncelik B (B5)",yeni: supurme-yay (alan patlaması (yayılım)),B5,Mühür Ruhu
+"Mirage, Life Stealer [mirage]","Taş Uyanışı (Vesvese aurası, 3 suret)",faz geçişi,genel efekt: aura-kirmizi (efekt-baglama.json aura); geçiş anında yalnız rozet Ⅱ,"evet, öncelik A (A9)","yeni: faz-patlama (jeton üstü efekt (tek kare + canlandırma, 256 px), tonlu)",A9,Mühür Ruhu
+"Mirage, Life Stealer [mirage]",Vesvese,aura (Faz 2),genel efekt: aura-kirmizi (efekt-baglama.json aura),"evet, öncelik B (B2)","yeni: aura-kabus (aura halkası (12 kare, 192 px))",B2,Mühür Ruhu
+"Mirage, Life Stealer [mirage]",Suretler (3),koruma (Faz 2),hiçbir efekt (images sayısı; yalnız genel rozet ✦),"evet, öncelik A (A11)",yalnız bağlama: donusum-flas,A11,Mühür Ruhu
+Mirit [mirit],Soul Claw,saldırı,genel efekt: darbe-kesik (efekt-baglama.json darbe.slashing),"evet, öncelik C (C1)","yeni: vurus-pence (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Mühür Ruhu
+Mirath [mirath],Soul Claw,saldırı,genel efekt: darbe-kesik (efekt-baglama.json darbe.slashing),"evet, öncelik C (C1)","yeni: vurus-pence (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Mühür Ruhu
+Mirath [mirath],Lesser Mind Wave,nefes (koni),genel efekt: koni-isik+hue260 (efekt-baglama.json koni.psychic),"evet, öncelik B (B1)",yeni: koni-psisik (koni dokusu),B1,Mühür Ruhu
+Mirath [mirath],Misty Step,yetenek,özel efekt: isinlan-sis (efekt-baglama.json buyu.misty-step),hayır,—,,Mühür Ruhu
+"Gongar, Bell Shell Brute [gongar]",Bell Slam,saldırı,genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning),"evet, öncelik C (C1)","yeni: vurus-kuyruk (jeton üstü efekt (tek kare + canlandırma, 256 px); gövde ve yumruk da)",C1,Mühür Ruhu
+"Gongar, Bell Shell Brute [gongar]",Shell Ram,saldırı,genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning); rozet 🔇,"evet, öncelik C (C1)","yeni: vurus-boynuz (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Mühür Ruhu
+"Gongar, Bell Shell Brute [gongar]",Bell Roar,nefes (koni),genel efekt: koni-buz+hue20 (efekt-baglama.json koni.thunder); jeton filtresi prone (statusFx.ts),"evet, öncelik B (B1)",yeni: koni-ses (koni dokusu),B1,Mühür Ruhu
+"Gongar, Bell Shell Brute [gongar]",Canyon Rend,yetenek,"genel efekt (yalnız itme tozu): itme-toz (efekt-baglama.json itme); jeton filtresi prone (statusFx.ts), çarparsa carpma-sok","evet, öncelik A (A2)",yalnız bağlama: isin-ses (A1),A2,Mühür Ruhu
+"Gongar, Bell Shell Brute [gongar]",Bell Tremor,efsanevi eylem,genel efekt: alan-ses (efekt-baglama.json alan.thunder); rozet 🔇,"evet, öncelik C (C2)",ortak efekt yeterli,C2,Mühür Ruhu
+"Gongar, Bell Shell Brute [gongar]",Echo Shot,efsanevi eylem,hiçbir efekt (yalnız hasar sayısı ve günlük),"evet, öncelik A (A1)","yeni: isin-ses (ışın şeridi (4 kare, 256 px))",A1,Mühür Ruhu
+"Gongar, Bell Shell Brute [gongar]",Shell Spin,efsanevi eylem,genel efekt: alan-toprak (efekt-baglama.json alanEk.bludgeoning); jeton filtresi prone (statusFx.ts),"evet, öncelik B (B5)",yeni: supurme-yay (alan patlaması (yayılım)),B5,Mühür Ruhu
+"Gongar, Bell Shell Brute [gongar]",Taş Uyanışı (Çan Sarsıntısı aurası),faz geçişi,genel efekt: aura-kirmizi (efekt-baglama.json aura); geçiş anında yalnız rozet Ⅱ,"evet, öncelik A (A9)","yeni: faz-patlama (jeton üstü efekt (tek kare + canlandırma, 256 px), tonlu)",A9,Mühür Ruhu
+"Gongar, Bell Shell Brute [gongar]",Çan Sarsıntısı,aura (Faz 2),genel efekt: aura-kirmizi (efekt-baglama.json aura),"evet, öncelik B (B2)","yeni: aura-nota (aura halkası (12 kare, 192 px))",B2,Mühür Ruhu
+Twinkle [twinkle],Bell Slam,saldırı,genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning),"evet, öncelik C (C1)","yeni: vurus-kuyruk (jeton üstü efekt (tek kare + canlandırma, 256 px); gövde ve yumruk da)",C1,Mühür Ruhu
+Gongi [gongi],Bell Slam,saldırı,genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning),"evet, öncelik C (C1)","yeni: vurus-kuyruk (jeton üstü efekt (tek kare + canlandırma, 256 px); gövde ve yumruk da)",C1,Mühür Ruhu
+Gongi [gongi],Lesser Bell Roar,nefes (koni),genel efekt: koni-buz+hue20 (efekt-baglama.json koni.thunder); jeton filtresi prone (statusFx.ts),"evet, öncelik B (B1)",yeni: koni-ses (koni dokusu),B1,Mühür Ruhu
+"Lightaur, Bull of Celestial [lightaur]",Gore,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing); jeton filtresi blinded (statusFx.ts),"evet, öncelik C (C1)","yeni: vurus-boynuz (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Mühür Ruhu
+"Lightaur, Bull of Celestial [lightaur]",Hoof,saldırı,genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning),"evet, öncelik C (C1)","yeni: vurus-kuyruk (jeton üstü efekt (tek kare + canlandırma, 256 px); gövde ve yumruk da)",C1,Mühür Ruhu
+"Lightaur, Bull of Celestial [lightaur]",Celestial Breath,nefes (koni),genel efekt: koni-isik (efekt-baglama.json koni.radiant); jeton filtresi blinded (statusFx.ts),"evet, öncelik C (C2)",ortak efekt yeterli,C2,Mühür Ruhu
+"Lightaur, Bull of Celestial [lightaur]",Golden Judgment Pillar,yetenek,genel efekt: alan-isik (efekt-baglama.json alan.radiant); jeton filtresi blinded (statusFx.ts),"evet, öncelik C (C2)",ortak efekt yeterli,C2,Mühür Ruhu
+"Lightaur, Bull of Celestial [lightaur]",Halo Flare,efsanevi eylem,genel efekt: alan-isik (efekt-baglama.json alan.radiant); jeton filtresi blinded (statusFx.ts),"evet, öncelik C (C2)",ortak efekt yeterli,C2,Mühür Ruhu
+"Lightaur, Bull of Celestial [lightaur]",Ray Spear,efsanevi eylem,hiçbir efekt (yalnız hasar sayısı ve günlük),"evet, öncelik A (A1)",yalnız bağlama: isin-isik,A1,Mühür Ruhu
+"Lightaur, Bull of Celestial [lightaur]",Rear Hoof,efsanevi eylem,genel efekt: alan-toprak (efekt-baglama.json alanEk.bludgeoning); çarparsa carpma-sok,"evet, öncelik B (B5)",yeni: supurme-yay (alan patlaması (yayılım)),B5,Mühür Ruhu
+"Lightaur, Bull of Celestial [lightaur]",Taş Uyanışı (Kör Güneş aurası),faz geçişi,"genel efekt: aura-kirmizi (efekt-baglama.json aura), renkli altıgen ""Kör Güneş Işığı"" (.spell-zone); geçiş anında yalnız rozet Ⅱ","evet, öncelik A (A9)","yeni: faz-patlama (jeton üstü efekt (tek kare + canlandırma, 256 px), tonlu)",A9,Mühür Ruhu
+"Lightaur, Bull of Celestial [lightaur]",Kör Güneş,aura (Faz 2),genel efekt: aura-kirmizi (efekt-baglama.json aura),"evet, öncelik B (B2)",yalnız bağlama: aura-altin,B2,Mühür Ruhu
+"Lightaur, Bull of Celestial [lightaur]",Kör Güneş Işığı,bağlı alan (Faz 2),"genel efekt (yalnız renkli altıgen): ""Kör Güneş Işığı"" (.spell-zone)","evet, öncelik B (B3)",yalnız bağlama: zemin-gunisigi,B3,Mühür Ruhu
+Lumbo [lumbo],Gore,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),"evet, öncelik C (C1)","yeni: vurus-boynuz (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Mühür Ruhu
+Lighty [lighty],Gore,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),"evet, öncelik C (C1)","yeni: vurus-boynuz (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Mühür Ruhu
+Lighty [lighty],Lesser Celestial Breath,nefes (koni),genel efekt: koni-isik (efekt-baglama.json koni.radiant); jeton filtresi blinded (statusFx.ts),"evet, öncelik C (C2)",ortak efekt yeterli,C2,Mühür Ruhu
+"Hydraxe, Sulphur Hydra [hydraxe]",Bite,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),"evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Mühür Ruhu
+"Hydraxe, Sulphur Hydra [hydraxe]",Sulphur Spray,nefes (çizgi),genel efekt: isin-asit (efekt-baglama.json isin.acid),"evet, öncelik C (C2)",ortak efekt yeterli,C2,Mühür Ruhu
+"Hydraxe, Sulphur Hydra [hydraxe]",Sulphur Deluge,yetenek,"genel efekt: alan-asit (efekt-baglama.json alanEk.acid), renkli altıgen ""Sülfür Gölü"" (.spell-zone)","evet, öncelik B (B3)","yeni: zemin-asit-gol (zemin dokusu (4 kare, 192 px))",B3,Mühür Ruhu
+"Hydraxe, Sulphur Hydra [hydraxe]",Acid Drool,efsanevi eylem,genel efekt: alan-asit (efekt-baglama.json alanEk.acid),"evet, öncelik C (C2)",ortak efekt yeterli,C2,Mühür Ruhu
+"Hydraxe, Sulphur Hydra [hydraxe]",Acid Spit,efsanevi eylem,genel efekt: jetonda acid (efekt-sprites.json),"evet, öncelik A (A1)",yalnız bağlama: isin-asit,A1,Mühür Ruhu
+"Hydraxe, Sulphur Hydra [hydraxe]",Tail Sweep,efsanevi eylem,genel efekt: alan-toprak (efekt-baglama.json alanEk.bludgeoning); jeton filtresi prone (statusFx.ts),"evet, öncelik B (B5)",yeni: supurme-yay (alan patlaması (yayılım)),B5,Mühür Ruhu
+"Hydraxe, Sulphur Hydra [hydraxe]",Taş Uyanışı (Erime Gölü),faz geçişi,"genel efekt (yalnız renkli altıgen): renkli altıgen ""Erime Gölü"" (.spell-zone); geçiş anında yalnız rozet Ⅱ","evet, öncelik A (A9)","yeni: faz-patlama (jeton üstü efekt (tek kare + canlandırma, 256 px), tonlu)",A9,Mühür Ruhu
+"Hydraxe, Sulphur Hydra [hydraxe]",Erime Gölü,kalıcı alan (Faz 2),"genel efekt (yalnız renkli altıgen): ""Erime Gölü"" (.spell-zone)","evet, öncelik B (B3)","yeni: zemin-asit-gol (zemin dokusu (4 kare, 192 px))",B3,Mühür Ruhu
+Hydrop [hydrop],Bite,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),"evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Mühür Ruhu
+Hydras [hydras],Bite,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),"evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Mühür Ruhu
+Hydras [hydras],Lesser Sulphur Spray,nefes (çizgi),genel efekt: isin-asit (efekt-baglama.json isin.acid),"evet, öncelik C (C2)",ortak efekt yeterli,C2,Mühür Ruhu
+"Mothraq, Spore Moth [mothraq]",Proboscis,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing); durum döngüsü poison (efekt-sprites.json),"evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Mühür Ruhu
+"Mothraq, Spore Moth [mothraq]",Wing,saldırı,genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning),"evet, öncelik C (C1)","yeni: vurus-kuyruk (jeton üstü efekt (tek kare + canlandırma, 256 px); gövde ve yumruk da)",C1,Mühür Ruhu
+"Mothraq, Spore Moth [mothraq]",Spore Storm,nefes (koni),genel efekt: koni-yesil (efekt-baglama.json koni.poison); durum döngüsü poison (efekt-sprites.json),"evet, öncelik C (C2)",ortak efekt yeterli,C2,Mühür Ruhu
+"Mothraq, Spore Moth [mothraq]",Plague Cloud,yetenek,"genel efekt: alan-zehir (efekt-baglama.json alanEk.poison), yüzey poison (sprite-esleme.json zones); durum döngüsü poison (efekt-sprites.json)","evet, öncelik C (C2)",ortak efekt yeterli,C2,Mühür Ruhu
+"Mothraq, Spore Moth [mothraq]",Spore Pull,yetenek,genel efekt (yalnız itme tozu): itme-toz (efekt-baglama.json itme); çarparsa carpma-sok,"evet, öncelik A (A10)","yeni: cekim-iz (jeton üstü efekt (tek kare + canlandırma, 256 px), yönlü)",A10,Mühür Ruhu
+"Mothraq, Spore Moth [mothraq]",Spore Burst,efsanevi eylem,genel efekt: alan-zehir (efekt-baglama.json alanEk.poison); durum döngüsü poison (efekt-sprites.json),"evet, öncelik C (C2)",ortak efekt yeterli,C2,Mühür Ruhu
+"Mothraq, Spore Moth [mothraq]",Venom Needle,efsanevi eylem,genel efekt: jetonda poison (efekt-sprites.json),"evet, öncelik A (A1)",yalnız bağlama: isin-zehir,A1,Mühür Ruhu
+"Mothraq, Spore Moth [mothraq]",Wing Sweep,efsanevi eylem,"genel efekt: alan-toprak (efekt-baglama.json alanEk.bludgeoning), itme-toz (efekt-baglama.json itme); çarparsa carpma-sok","evet, öncelik B (B5)",yalnız bağlama: alan-ruzgar,B5,Mühür Ruhu
+"Mothraq, Spore Moth [mothraq]",Taş Uyanışı (zehir yüzeyi),faz geçişi,genel efekt: yüzey poison (sprite-esleme.json zones); geçiş anında yalnız rozet Ⅱ,"evet, öncelik A (A9)","yeni: faz-patlama (jeton üstü efekt (tek kare + canlandırma, 256 px), tonlu)",A9,Mühür Ruhu
+Sporlet [sporlet],Proboscis,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),"evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Mühür Ruhu
+Mothcoon [mothcoon],Proboscis,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),"evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Mühür Ruhu
+Mothcoon [mothcoon],Lesser Spore Storm,nefes (koni),genel efekt: koni-yesil (efekt-baglama.json koni.poison); durum döngüsü poison (efekt-sprites.json),"evet, öncelik C (C2)",ortak efekt yeterli,C2,Mühür Ruhu
+Mothcoon [mothcoon],Spore Pull,yetenek,genel efekt (yalnız itme tozu): itme-toz (efekt-baglama.json itme); çarparsa carpma-sok,"evet, öncelik A (A10)","yeni: cekim-iz (jeton üstü efekt (tek kare + canlandırma, 256 px), yönlü)",A10,Mühür Ruhu
+"Stormer, Thunder Stallion [stormer]",Hoof,saldırı,genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning),"evet, öncelik C (C1)","yeni: vurus-kuyruk (jeton üstü efekt (tek kare + canlandırma, 256 px); gövde ve yumruk da)",C1,Mühür Ruhu
+"Stormer, Thunder Stallion [stormer]",Lightning Gale,nefes (çizgi),genel efekt: isin-sok (efekt-baglama.json isin.lightning),"evet, öncelik C (C2)",ortak efekt yeterli,C2,Mühür Ruhu
+"Stormer, Thunder Stallion [stormer]",Sky Spear,yetenek,"genel efekt: alan-yildirim (efekt-baglama.json alan.lightning), yüzey water (sprite-esleme.json zones)","evet, öncelik C (C2)",ortak efekt yeterli,C2,Mühür Ruhu
+"Stormer, Thunder Stallion [stormer]",Thunder Hoof,efsanevi eylem,genel efekt: alan-yildirim (efekt-baglama.json alan.lightning),"evet, öncelik C (C2)",ortak efekt yeterli,C2,Mühür Ruhu
+"Stormer, Thunder Stallion [stormer]",Chain Lightning,efsanevi eylem,hiçbir efekt (yalnız hasar sayısı ve günlük),"evet, öncelik A (A1)",yalnız bağlama: isin-sok,A1,Mühür Ruhu
+"Stormer, Thunder Stallion [stormer]",Back Kick,efsanevi eylem,genel efekt: alan-toprak (efekt-baglama.json alanEk.bludgeoning); çarparsa carpma-sok,"evet, öncelik B (B5)",yeni: supurme-yay (alan patlaması (yayılım)),B5,Mühür Ruhu
+"Stormer, Thunder Stallion [stormer]",Taş Uyanışı (su yüzeyi),faz geçişi,genel efekt: yüzey water (sprite-esleme.json zones); geçiş anında yalnız rozet Ⅱ,"evet, öncelik A (A9)","yeni: faz-patlama (jeton üstü efekt (tek kare + canlandırma, 256 px), tonlu)",A9,Mühür Ruhu
+Sparkle [sparkle],Hoof,saldırı,genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning),"evet, öncelik C (C1)","yeni: vurus-kuyruk (jeton üstü efekt (tek kare + canlandırma, 256 px); gövde ve yumruk da)",C1,Mühür Ruhu
+Thunderse [thunderse],Hoof,saldırı,genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning),"evet, öncelik C (C1)","yeni: vurus-kuyruk (jeton üstü efekt (tek kare + canlandırma, 256 px); gövde ve yumruk da)",C1,Mühür Ruhu
+Thunderse [thunderse],Lesser Lightning Gale,nefes (çizgi),genel efekt: isin-sok (efekt-baglama.json isin.lightning),"evet, öncelik C (C2)",ortak efekt yeterli,C2,Mühür Ruhu
+"Wolfgang, Blizzard Wolf [wolfgang]",Bite,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing); durum döngüsü restrained (efekt-sprites.json),"evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Mühür Ruhu
+"Wolfgang, Blizzard Wolf [wolfgang]",Claw,saldırı,genel efekt: darbe-kesik (efekt-baglama.json darbe.slashing),"evet, öncelik C (C1)","yeni: vurus-pence (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Mühür Ruhu
+"Wolfgang, Blizzard Wolf [wolfgang]",Blizzard Breath,nefes (koni),genel efekt: koni-buz (efekt-baglama.json koni.cold); durum döngüsü restrained (efekt-sprites.json),"evet, öncelik C (C2)",ortak efekt yeterli,C2,Mühür Ruhu
+"Wolfgang, Blizzard Wolf [wolfgang]",Rime Breath,yetenek,"genel efekt: koni-buz (efekt-baglama.json koni.cold), yüzey ice (sprite-esleme.json zones); durum döngüsü restrained (efekt-sprites.json)","evet, öncelik C (C2)",ortak efekt yeterli,C2,Mühür Ruhu
+"Wolfgang, Blizzard Wolf [wolfgang]",Frost Halo,efsanevi eylem,genel efekt: alan-buz (efekt-baglama.json alanEk.cold),"evet, öncelik C (C2)",ortak efekt yeterli,C2,Mühür Ruhu
+"Wolfgang, Blizzard Wolf [wolfgang]",Ice Spear,efsanevi eylem,genel efekt: jetonda freeze (efekt-sprites.json),"evet, öncelik A (A1)",yalnız bağlama: isin-buz,A1,Mühür Ruhu
+"Wolfgang, Blizzard Wolf [wolfgang]",Tail Sweep,efsanevi eylem,genel efekt: alan-toprak (efekt-baglama.json alanEk.bludgeoning); jeton filtresi prone (statusFx.ts),"evet, öncelik B (B5)",yeni: supurme-yay (alan patlaması (yayılım)),B5,Mühür Ruhu
+"Wolfgang, Blizzard Wolf [wolfgang]",Taş Uyanışı (buz yüzeyi),faz geçişi,genel efekt: yüzey ice (sprite-esleme.json zones); geçiş anında yalnız rozet Ⅱ,"evet, öncelik A (A9)","yeni: faz-patlama (jeton üstü efekt (tek kare + canlandırma, 256 px), tonlu)",A9,Mühür Ruhu
+Doggie [doggie],Bite,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),"evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Mühür Ruhu
+Wolfie [wolfie],Bite,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),"evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Mühür Ruhu
+Wolfie [wolfie],Lesser Blizzard Breath,nefes (koni),genel efekt: koni-buz (efekt-baglama.json koni.cold); durum döngüsü restrained (efekt-sprites.json),"evet, öncelik C (C2)",ortak efekt yeterli,C2,Mühür Ruhu
+Captive Dragon [tutsak-dragon],Bite,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),"evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Kadim ve taş ejderha
+Captive Dragon [tutsak-dragon],Claw,saldırı,genel efekt: darbe-kesik (efekt-baglama.json darbe.slashing),"evet, öncelik C (C1)","yeni: vurus-pence (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Kadim ve taş ejderha
+Captive Dragon [tutsak-dragon],Tail,saldırı,genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning); çarparsa carpma-sok,"evet, öncelik C (C1)","yeni: vurus-kuyruk (jeton üstü efekt (tek kare + canlandırma, 256 px); gövde ve yumruk da)",C1,Kadim ve taş ejderha
+Captive Dragon [tutsak-dragon],Crushing Presence,alan saldırısı,yalnız durum ikonu: durum döngüsü frightened (efekt-sprites.json),"evet, öncelik A (A4)",yeni: alan-dehset (alan patlaması (yayılım)),A4,Kadim ve taş ejderha
+Captive Dragon [tutsak-dragon],Continent Roar Breath,nefes (çizgi),"genel efekt: isin-kuvvet (efekt-baglama.json isin.force), itme-toz (efekt-baglama.json itme), renkli altıgen ""Çatlak Kaya"" (.spell-zone); jeton filtresi prone (statusFx.ts), çarparsa carpma-sok","evet, öncelik B (B3)",yalnız bağlama: zemin-deprem-yarigi,B3,Kadim ve taş ejderha
+Captive Dragon [tutsak-dragon],Tail,efsanevi eylem,genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning); çarparsa carpma-sok,"evet, öncelik C (C1)","yeni: vurus-kuyruk (jeton üstü efekt (tek kare + canlandırma, 256 px); gövde ve yumruk da)",C1,Kadim ve taş ejderha
+Captive Dragon [tutsak-dragon],Wing Storm,efsanevi eylem,genel efekt: alan-toprak (efekt-baglama.json alanEk.bludgeoning); jeton filtresi prone (statusFx.ts),"evet, öncelik B (B5)",yalnız bağlama: alan-ruzgar,B5,Kadim ve taş ejderha
+Captive Dragon [tutsak-dragon],Seal Pull,efsanevi eylem,genel efekt (yalnız itme tozu): itme-toz (efekt-baglama.json itme); çarparsa carpma-sok,"evet, öncelik A (A10)","yeni: cekim-iz (jeton üstü efekt (tek kare + canlandırma, 256 px), yönlü)",A10,Kadim ve taş ejderha
+Captive Dragon [tutsak-dragon],Legendary Resistance (4/Day),pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Kadim ve taş ejderha
+Captive Dragon [tutsak-dragon],Groggy Veil,pasif (süreli),yalnız durum ikonu: rozet 💤,"evet, öncelik A (A4)",yalnız bağlama: rozet-uyku,A4,Kadim ve taş ejderha
+Captive Dragon [tutsak-dragon],Armor's Betrayal,aura,genel efekt: aura-kirmizi (efekt-baglama.json aura.enemies; hedefte zırh yokken de çizilir); rozet ⛓,"evet, öncelik B (B2)","yeni: aura-dehset (aura halkası (12 kare, 192 px))",B2,Kadim ve taş ejderha
+Captive Dragon [tutsak-dragon],Ten Stones Resonance,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Kadim ve taş ejderha
+Dragon of Hexonia [dragon-of-hexonia-a],World-Breaker Bite,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),"evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Kadim ve taş ejderha
+Dragon of Hexonia [dragon-of-hexonia-a],Shaper Claw,saldırı,genel efekt: darbe-kesik (efekt-baglama.json darbe.slashing),"evet, öncelik C (C1)","yeni: vurus-pence (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Kadim ve taş ejderha
+Dragon of Hexonia [dragon-of-hexonia-a],Landslide Tail,saldırı,"genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning), itme-toz (efekt-baglama.json itme); jeton filtresi prone (statusFx.ts), çarparsa carpma-sok","evet, öncelik C (C1)","yeni: vurus-kuyruk (jeton üstü efekt (tek kare + canlandırma, 256 px); gövde ve yumruk da)",C1,Kadim ve taş ejderha
+Dragon of Hexonia [dragon-of-hexonia-a],Sovereign Presence,alan saldırısı,yalnız durum ikonu: durum döngüsü paralyzed (efekt-sprites.json),"evet, öncelik A (A4)",yeni: alan-dehset (alan patlaması (yayılım)),A4,Kadim ve taş ejderha
+Dragon of Hexonia [dragon-of-hexonia-a],Judgment Breath,nefes (çizgi),genel efekt: isin-kuvvet (efekt-baglama.json isin.force),"evet, öncelik C (C2)",ortak efekt yeterli,C2,Kadim ve taş ejderha
+Dragon of Hexonia [dragon-of-hexonia-a],Size Shift,yetenek,yalnız durum ikonu: yalnız genel rozet ✦ (effectsView.ts),"evet, öncelik A (A11)",yalnız bağlama: buyume-halka,A11,Kadim ve taş ejderha
+Dragon of Hexonia [dragon-of-hexonia-a],Tectonic Shift,efsanevi eylem,yalnız durum ikonu: jeton filtresi prone (statusFx.ts),"evet, öncelik A (A15)","yalnız bağlama: alan-toprak, zemin-deprem-yarigi",A15,Kadim ve taş ejderha
+Dragon of Hexonia [dragon-of-hexonia-a],Lightning Spear Rain,efsanevi eylem,genel efekt: alan-yildirim (efekt-baglama.json alan.lightning),"evet, öncelik C (C2)",ortak efekt yeterli,C2,Kadim ve taş ejderha
+Dragon of Hexonia [dragon-of-hexonia-a],Ten Seals Burst,efsanevi eylem,genel efekt: alan-kuvvet (efekt-baglama.json alan.force) (veriden),"evet, öncelik C (C2)",ortak efekt yeterli,C2,Kadim ve taş ejderha
+Dragon of Hexonia [dragon-of-hexonia-a],Legendary Resistance (6/Day),pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Kadim ve taş ejderha
+Dragon of Hexonia [dragon-of-hexonia-a],Continent Scale,aura (bağlı alan),genel efekt: aura-altin (efekt-baglama.json aura.varsayilan),"evet, öncelik B (B2)",yalnız bağlama: zemin-deprem-yarigi (bağlı alan dokusu),B2,Kadim ve taş ejderha
+Dragon of Hexonia [dragon-of-hexonia-a],Ten Seals Core,aura,"genel efekt: aura-altin (efekt-baglama.json aura.varsayilan), tur başı koruma-kutsama (tempHp)","evet, öncelik B (B2)","yeni: aura-muhur (aura halkası (12 kare, 192 px))",B2,Kadim ve taş ejderha
+Dragon of Hexonia [dragon-of-hexonia-a],Out-of-Time Storm,tepki / iptal,hiçbir efekt (yalnız günlük),"evet, öncelik A (A11)","yalnız bağlama: zaman-kadran, iptal-muhur",A11,Kadim ve taş ejderha
+Dragon of Hexonia [dragon-of-hexonia-a],Spell-Reflecting Crystal Shell,tepki / yansıtma,hiçbir efekt (yalnız günlük; seken büyü kendi efektiyle çizilir),"evet, öncelik A (A8)","yeni: kristal-kirilma (jeton üstü efekt (tek kare + canlandırma, 256 px))",A8,Kadim ve taş ejderha
+Dragon of Hexonia [dragon-of-hexonia-a],Seal That Strips Darkness (1/Long Rest),yetenek (savaş dışı),savaşta işlemez (hikâye),hayır (görsel gerekmez),görsel gerekmez,,Kadim ve taş ejderha
+Dragon of Hexonia [dragon-of-hexonia-b],World-Breaker Bite,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),"evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Kadim ve taş ejderha
+Dragon of Hexonia [dragon-of-hexonia-b],Shaper Claw,saldırı,genel efekt: darbe-kesik (efekt-baglama.json darbe.slashing),"evet, öncelik C (C1)","yeni: vurus-pence (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Kadim ve taş ejderha
+Dragon of Hexonia [dragon-of-hexonia-b],Landslide Tail,saldırı,"genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning), itme-toz (efekt-baglama.json itme); jeton filtresi prone (statusFx.ts), çarparsa carpma-sok","evet, öncelik C (C1)","yeni: vurus-kuyruk (jeton üstü efekt (tek kare + canlandırma, 256 px); gövde ve yumruk da)",C1,Kadim ve taş ejderha
+Dragon of Hexonia [dragon-of-hexonia-b],Sovereign Presence,alan saldırısı,yalnız durum ikonu: durum döngüsü paralyzed (efekt-sprites.json),"evet, öncelik A (A4)",yeni: alan-dehset (alan patlaması (yayılım)),A4,Kadim ve taş ejderha
+Dragon of Hexonia [dragon-of-hexonia-b],Judgment Breath,nefes (çizgi),genel efekt: isin-kuvvet (efekt-baglama.json isin.force),"evet, öncelik C (C2)",ortak efekt yeterli,C2,Kadim ve taş ejderha
+Dragon of Hexonia [dragon-of-hexonia-b],Size Shift,yetenek,yalnız durum ikonu: yalnız genel rozet ✦ (effectsView.ts),"evet, öncelik A (A11)",yalnız bağlama: buyume-halka,A11,Kadim ve taş ejderha
+Dragon of Hexonia [dragon-of-hexonia-b],Tectonic Shift,efsanevi eylem,yalnız durum ikonu: jeton filtresi prone (statusFx.ts),"evet, öncelik A (A15)","yalnız bağlama: alan-toprak, zemin-deprem-yarigi",A15,Kadim ve taş ejderha
+Dragon of Hexonia [dragon-of-hexonia-b],Lightning Spear Rain,efsanevi eylem,genel efekt: alan-yildirim (efekt-baglama.json alan.lightning),"evet, öncelik C (C2)",ortak efekt yeterli,C2,Kadim ve taş ejderha
+Dragon of Hexonia [dragon-of-hexonia-b],Ten Seals Burst,efsanevi eylem,genel efekt: alan-kuvvet (efekt-baglama.json alan.force) (veriden),"evet, öncelik C (C2)",ortak efekt yeterli,C2,Kadim ve taş ejderha
+Dragon of Hexonia [dragon-of-hexonia-b],Legendary Resistance (6/Day),pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Kadim ve taş ejderha
+Dragon of Hexonia [dragon-of-hexonia-b],Continent Scale,aura (bağlı alan),genel efekt: aura-altin (efekt-baglama.json aura.varsayilan),"evet, öncelik B (B2)",yalnız bağlama: zemin-deprem-yarigi (bağlı alan dokusu),B2,Kadim ve taş ejderha
+Dragon of Hexonia [dragon-of-hexonia-b],Ten Seals Core,aura,"genel efekt: aura-altin (efekt-baglama.json aura.varsayilan), tur başı koruma-kutsama (tempHp)","evet, öncelik B (B2)","yeni: aura-muhur (aura halkası (12 kare, 192 px))",B2,Kadim ve taş ejderha
+Dragon of Hexonia [dragon-of-hexonia-b],Out-of-Time Storm,tepki / iptal,hiçbir efekt (yalnız günlük),"evet, öncelik A (A11)","yalnız bağlama: zaman-kadran, iptal-muhur",A11,Kadim ve taş ejderha
+Dragon of Hexonia [dragon-of-hexonia-b],Spell-Reflecting Crystal Shell,tepki / yansıtma,hiçbir efekt (yalnız günlük; seken büyü kendi efektiyle çizilir),"evet, öncelik A (A8)","yeni: kristal-kirilma (jeton üstü efekt (tek kare + canlandırma, 256 px))",A8,Kadim ve taş ejderha
+Dragon of Hexonia [dragon-of-hexonia-b],Seal That Strips Darkness (1/Long Rest),yetenek (savaş dışı),savaşta işlemez (hikâye),hayır (görsel gerekmez),görsel gerekmez,,Kadim ve taş ejderha
+Cosmic Phoenix [kozmik-anka],Cosmic Beak,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),"evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Kadim ve taş ejderha
+Cosmic Phoenix [kozmik-anka],Starfire Talons,saldırı,genel efekt: darbe-kesik (efekt-baglama.json darbe.slashing),"evet, öncelik C (C1)","yeni: vurus-pence (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Kadim ve taş ejderha
+Cosmic Phoenix [kozmik-anka],Celestial Glide,nefes (çizgi),"genel efekt: isin-ates (efekt-baglama.json isin.fire), isinlan-cikis (efekt-baglama.json isinlan.cikis), isinlan-giris (efekt-baglama.json isinlan.giris), renkli altıgen ""Kozmik Anka Alevi"" (.spell-zone), renkli altıgen ""Kozmik Anka Alevi (şifa)"" (.spell-zone)","evet, öncelik B (B3)","yeni: zemin-kozmik-alev (zemin dokusu (4 kare, 192 px))",B3,Kadim ve taş ejderha
+Cosmic Phoenix [kozmik-anka],Ember Wing Flap,efsanevi eylem,genel efekt: alan-ates (efekt-baglama.json alan.fire),"evet, öncelik C (C2)",ortak efekt yeterli,C2,Kadim ve taş ejderha
+Cosmic Phoenix [kozmik-anka],Seal-Melting Talon,efsanevi eylem,yalnız durum ikonu: rozet 🔒,"evet, öncelik A (A11)",yalnız bağlama: iptal-muhur,A11,Kadim ve taş ejderha
+Cosmic Phoenix [kozmik-anka],Star Tear,efsanevi eylem,genel efekt: iyilestir-buyuk (efekt-baglama.json iyilestir),"evet, öncelik C (C2)",ortak efekt yeterli,C2,Kadim ve taş ejderha
+Cosmic Phoenix [kozmik-anka],Legendary Resistance (4/Day),pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Kadim ve taş ejderha
+Cosmic Phoenix [kozmik-anka],Cosmic Star Flame,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Kadim ve taş ejderha
+Cosmic Phoenix [kozmik-anka],Halo That Burns Veil and Sleep,aura,genel efekt: aura-altin + aura-kirmizi (efekt-baglama.json aura),"evet, öncelik B (B2)",ortak aura-altin yeterli; kırmızı ikinci halka kaldırılabilir,B2,Kadim ve taş ejderha
+Cosmic Phoenix [kozmik-anka],Hunter Soul Bond,pasif,genel efekt: iyilestir (efekt-baglama.json iyilestir),"evet, öncelik C (C3)",yalnız bağlama: emme-akis,C3,Kadim ve taş ejderha
+Cosmic Phoenix [kozmik-anka],Rebirth from Ashes (1/Day),özel (0 can),"genel efekt: jetonda burn, dostta iyilestir, yumurtada cagir-portal","evet, öncelik B (B7)",yeni: supernova (alan patlaması (yayılım)),B7,Kadim ve taş ejderha
+Cosmic Phoenix [kozmik-anka-savas],Cosmic Beak,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),"evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Kadim ve taş ejderha
+Cosmic Phoenix [kozmik-anka-savas],Starfire Talons,saldırı,genel efekt: darbe-kesik (efekt-baglama.json darbe.slashing),"evet, öncelik C (C1)","yeni: vurus-pence (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Kadim ve taş ejderha
+Cosmic Phoenix [kozmik-anka-savas],Celestial Glide,nefes (çizgi),"genel efekt: isin-ates (efekt-baglama.json isin.fire), isinlan-cikis (efekt-baglama.json isinlan.cikis), isinlan-giris (efekt-baglama.json isinlan.giris), renkli altıgen ""Kozmik Anka Alevi"" (.spell-zone), renkli altıgen ""Kozmik Anka Alevi (şifa)"" (.spell-zone)","evet, öncelik B (B3)","yeni: zemin-kozmik-alev (zemin dokusu (4 kare, 192 px))",B3,Kadim ve taş ejderha
+Cosmic Phoenix [kozmik-anka-savas],Ember Wing Flap,efsanevi eylem,genel efekt: alan-ates (efekt-baglama.json alan.fire),"evet, öncelik C (C2)",ortak efekt yeterli,C2,Kadim ve taş ejderha
+Cosmic Phoenix [kozmik-anka-savas],Seal-Melting Talon,efsanevi eylem,yalnız durum ikonu: rozet 🔒,"evet, öncelik A (A11)",yalnız bağlama: iptal-muhur,A11,Kadim ve taş ejderha
+Cosmic Phoenix [kozmik-anka-savas],Star Tear,efsanevi eylem,genel efekt: iyilestir-buyuk (efekt-baglama.json iyilestir),"evet, öncelik C (C2)",ortak efekt yeterli,C2,Kadim ve taş ejderha
+Cosmic Phoenix [kozmik-anka-savas],Legendary Resistance (4/Day),pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Kadim ve taş ejderha
+Cosmic Phoenix [kozmik-anka-savas],Cosmic Star Flame,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Kadim ve taş ejderha
+Cosmic Phoenix [kozmik-anka-savas],Halo That Burns Veil and Sleep,aura,genel efekt: aura-altin + aura-kirmizi (efekt-baglama.json aura),"evet, öncelik B (B2)",ortak aura-altin yeterli; kırmızı ikinci halka kaldırılabilir,B2,Kadim ve taş ejderha
+Cosmic Phoenix [kozmik-anka-savas],Hunter Soul Bond,pasif,genel efekt: iyilestir (efekt-baglama.json iyilestir),"evet, öncelik C (C3)",yalnız bağlama: emme-akis,C3,Kadim ve taş ejderha
+Cosmic Phoenix [kozmik-anka-savas],Rebirth from Ashes (1/Day),özel (0 can),"genel efekt: jetonda burn, dostta iyilestir, yumurtada cagir-portal","evet, öncelik B (B7)",yeni: supernova (alan patlaması (yayılım)),B7,Kadim ve taş ejderha
+Ember Egg [ember-egg],Hatching,özel (tur başı),hiçbir efekt (hp_adjusted),"evet, öncelik B (B7)","yeni: yumurta-catlama (jeton üstü efekt (tek kare + canlandırma, 256 px))",B7,Kadim ve taş ejderha
+Ocean-Nightmare [ocean-nightmare],Tentacle,saldırı,"genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning); durum döngüsü restrained (efekt-sprites.json), durum döngüsü grappled (efekt-sprites.json)","evet, öncelik C (C1)","yeni: vurus-dokunac (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Kadim ve taş ejderha
+Ocean-Nightmare [ocean-nightmare],Fling,saldırı (kurtarmalı),"yalnız durum ikonu: jeton filtresi prone (statusFx.ts), çarparsa carpma-sok","evet, öncelik A (A13)","yeni: mermi-agir (mermi: çapa, kütük, düşman)",A13,Kadim ve taş ejderha
+Ocean-Nightmare [ocean-nightmare],Storm Lightning,saldırı (kurtarmalı),hiçbir efekt (yalnız hasar sayısı ve günlük),"evet, öncelik A (A3)",yalnız bağlama: gokten-yildirim (Void için mor ton),A3,Kadim ve taş ejderha
+Ocean-Nightmare [ocean-nightmare],Tentacle,efsanevi eylem,"genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning); durum döngüsü restrained (efekt-sprites.json), durum döngüsü grappled (efekt-sprites.json)","evet, öncelik C (C1)","yeni: vurus-dokunac (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Kadim ve taş ejderha
+Ocean-Nightmare [ocean-nightmare],Storm Bolt,efsanevi eylem,hiçbir efekt (yalnız hasar sayısı ve günlük),"evet, öncelik A (A3)",yalnız bağlama: gokten-yildirim (Void için mor ton),A3,Kadim ve taş ejderha
+Ocean-Nightmare [ocean-nightmare],Tidal Surge,efsanevi eylem,"genel efekt: alan-toprak (efekt-baglama.json alanEk.bludgeoning), itme-toz (efekt-baglama.json itme); jeton filtresi prone (statusFx.ts), çarparsa carpma-sok","evet, öncelik B (B6)",yalnız bağlama: alan-su,B6,Kadim ve taş ejderha
+Ocean-Nightmare [ocean-nightmare],Amphibious,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Kadim ve taş ejderha
+Ocean-Nightmare [ocean-nightmare],Siege Monster,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Kadim ve taş ejderha
+Ocean-Nightmare [ocean-nightmare],Freedom of Movement,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Kadim ve taş ejderha
+Ocean-Nightmare [ocean-nightmare],"Legendary Resistance (4/Day, or 5/Day in Lair)",pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Kadim ve taş ejderha
+Ocean-Nightmare [ocean-nightmare],Dread Tide,aura,genel efekt: aura-kirmizi (efekt-baglama.json aura.enemies); rozet 🌊,"evet, öncelik B (B2)","yeni: aura-kabus (aura halkası (12 kare, 192 px))",B2,Kadim ve taş ejderha
+Ocean-Nightmare [ocean-nightmare],Alpha Resonance,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Kadim ve taş ejderha
+Ocean-Nightmare [ocean-nightmare],Hull Crusher,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Kadim ve taş ejderha
+Ocean-Nightmare [ocean-nightmare],Ship Sinks,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Kadim ve taş ejderha
+Ocean-Nightmare (Open Sea) [ocean-nightmare-open-sea],Tentacle,saldırı,"genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning); durum döngüsü restrained (efekt-sprites.json), durum döngüsü grappled (efekt-sprites.json)","evet, öncelik C (C1)","yeni: vurus-dokunac (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Kadim ve taş ejderha
+Ocean-Nightmare (Open Sea) [ocean-nightmare-open-sea],Fling,saldırı (kurtarmalı),"yalnız durum ikonu: jeton filtresi prone (statusFx.ts), çarparsa carpma-sok","evet, öncelik A (A13)","yeni: mermi-agir (mermi: çapa, kütük, düşman)",A13,Kadim ve taş ejderha
+Ocean-Nightmare (Open Sea) [ocean-nightmare-open-sea],Storm Lightning,saldırı (kurtarmalı),hiçbir efekt (yalnız hasar sayısı ve günlük),"evet, öncelik A (A3)",yalnız bağlama: gokten-yildirim (Void için mor ton),A3,Kadim ve taş ejderha
+Ocean-Nightmare (Open Sea) [ocean-nightmare-open-sea],Abyssal Swallow,yutma,"yalnız durum ikonu: durum döngüsü restrained (efekt-sprites.json), jeton filtresi blinded (statusFx.ts), rozet 👄","evet, öncelik A (A6)","yeni: yutma-agiz (jeton üstü efekt (tek kare + canlandırma, 256 px))",A6,Kadim ve taş ejderha
+Ocean-Nightmare (Open Sea) [ocean-nightmare-open-sea],Ink Cloud,alan saldırısı,"genel efekt (yalnız renkli altıgen): renkli altıgen ""Mürekkep Bulutu"" (.spell-zone); durum döngüsü poison (efekt-sprites.json), jeton filtresi blinded (statusFx.ts)","evet, öncelik A (A5)","yeni: zemin-murekkep (zemin dokusu (4 kare, 192 px))",A5,Kadim ve taş ejderha
+Ocean-Nightmare (Open Sea) [ocean-nightmare-open-sea],Tentacle,efsanevi eylem,"genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning); durum döngüsü restrained (efekt-sprites.json), durum döngüsü grappled (efekt-sprites.json)","evet, öncelik C (C1)","yeni: vurus-dokunac (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Kadim ve taş ejderha
+Ocean-Nightmare (Open Sea) [ocean-nightmare-open-sea],Storm Bolt,efsanevi eylem,hiçbir efekt (yalnız hasar sayısı ve günlük),"evet, öncelik A (A3)",yalnız bağlama: gokten-yildirim (Void için mor ton),A3,Kadim ve taş ejderha
+Ocean-Nightmare (Open Sea) [ocean-nightmare-open-sea],Tidal Surge,efsanevi eylem,"genel efekt: alan-toprak (efekt-baglama.json alanEk.bludgeoning), itme-toz (efekt-baglama.json itme); jeton filtresi prone (statusFx.ts), çarparsa carpma-sok","evet, öncelik B (B6)",yalnız bağlama: alan-su,B6,Kadim ve taş ejderha
+Ocean-Nightmare (Open Sea) [ocean-nightmare-open-sea],Amphibious,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Kadim ve taş ejderha
+Ocean-Nightmare (Open Sea) [ocean-nightmare-open-sea],Siege Monster,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Kadim ve taş ejderha
+Ocean-Nightmare (Open Sea) [ocean-nightmare-open-sea],Freedom of Movement,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Kadim ve taş ejderha
+Ocean-Nightmare (Open Sea) [ocean-nightmare-open-sea],"Legendary Resistance (4/Day, or 5/Day in Lair)",pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Kadim ve taş ejderha
+Ocean-Nightmare (Open Sea) [ocean-nightmare-open-sea],Dread Tide,aura,genel efekt: aura-kirmizi (efekt-baglama.json aura.enemies); rozet 🌊,"evet, öncelik B (B2)","yeni: aura-kabus (aura halkası (12 kare, 192 px))",B2,Kadim ve taş ejderha
+Ocean-Nightmare (Open Sea) [ocean-nightmare-open-sea],Alpha Resonance,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Kadim ve taş ejderha
+Ocean-Nightmare (Open Sea) [ocean-nightmare-open-sea],Wounded Dreamer,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Kadim ve taş ejderha
+Ocean-Nightmare (Open Sea) [ocean-nightmare-open-sea],Dreamer Stirs,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Kadim ve taş ejderha
+Titan of Nightmare [titan-of-nightmare],Eldritch Tentacle,saldırı,"genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning); durum döngüsü restrained (efekt-sprites.json), durum döngüsü grappled (efekt-sprites.json)","evet, öncelik C (C1)","yeni: vurus-dokunac (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Kadim ve taş ejderha
+Titan of Nightmare [titan-of-nightmare],Maddening Gaze,bakış,yalnız durum ikonu: durum döngüsü stunned (efekt-sprites.json),"evet, öncelik A (A4)","yeni: goz-bakis (jeton üstü efekt (tek kare + canlandırma, 256 px))",A4,Kadim ve taş ejderha
+Titan of Nightmare [titan-of-nightmare],Cosmic Fling,saldırı (kurtarmalı),"yalnız durum ikonu: jeton filtresi prone (statusFx.ts), çarparsa carpma-sok","evet, öncelik A (A13)","yeni: mermi-agir (mermi: çapa, kütük, düşman)",A13,Kadim ve taş ejderha
+Titan of Nightmare [titan-of-nightmare],Void-Lightning Strike,saldırı (kurtarmalı),hiçbir efekt (yalnız hasar sayısı ve günlük),"evet, öncelik A (A3)",yalnız bağlama: gokten-yildirim (Void için mor ton),A3,Kadim ve taş ejderha
+Titan of Nightmare [titan-of-nightmare],Abyssal Swallow,yutma,"yalnız durum ikonu: durum döngüsü restrained (efekt-sprites.json), jeton filtresi blinded (statusFx.ts), rozet 👄","evet, öncelik A (A6)","yeni: yutma-agiz (jeton üstü efekt (tek kare + canlandırma, 256 px))",A6,Kadim ve taş ejderha
+Titan of Nightmare [titan-of-nightmare],Eldritch Storm Bolt,efsanevi eylem,hiçbir efekt (yalnız hasar sayısı ve günlük),"evet, öncelik A (A3)",yalnız bağlama: gokten-yildirim (Void için mor ton),A3,Kadim ve taş ejderha
+Titan of Nightmare [titan-of-nightmare],Abyssal Toxic Ink,efsanevi eylem,"yalnız durum ikonu: durum döngüsü poison (efekt-sprites.json), jeton filtresi blinded (statusFx.ts)","evet, öncelik A (A5)","yeni: zemin-murekkep (zemin dokusu (4 kare, 192 px))",A5,Kadim ve taş ejderha
+Titan of Nightmare [titan-of-nightmare],Dream Call,efsanevi eylem,hiçbir efekt; çarparsa carpma-sok (yalnız hasar sayısı ve günlük),"evet, öncelik A (A4)",yeni: alan-dehset (alan patlaması (yayılım)),A4,Kadim ve taş ejderha
+Titan of Nightmare [titan-of-nightmare],Amphibious,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Kadim ve taş ejderha
+Titan of Nightmare [titan-of-nightmare],Siege Monster,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Kadim ve taş ejderha
+Titan of Nightmare [titan-of-nightmare],"Legendary Resistance (5/Day, or 6/Day in Lair)",pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Kadim ve taş ejderha
+Titan of Nightmare [titan-of-nightmare],Non-Euclidean Aura,aura,genel efekt: aura-kirmizi (efekt-baglama.json aura.enemies); rozet 🌀,"evet, öncelik B (B2)","yeni: aura-kabus (aura halkası (12 kare, 192 px))",B2,Kadim ve taş ejderha
+Titan of Nightmare [titan-of-nightmare],Alpha Resonance,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Kadim ve taş ejderha
+Titan of Nightmare [titan-of-nightmare],The Sleeper Awakens,faz geçişi,yalnız durum ikonu: rozet Ⅱ; aura-kirmizi büyür,"evet, öncelik A (A9)","yeni: faz-patlama (jeton üstü efekt (tek kare + canlandırma, 256 px), tonlu)",A9,Kadim ve taş ejderha
+Alphatiny [alphlet],Bite,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),"evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Kadim ve taş ejderha
+Alphatiny [alphlet],Claw,saldırı,genel efekt: darbe-kesik (efekt-baglama.json darbe.slashing),"evet, öncelik C (C1)","yeni: vurus-pence (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Kadim ve taş ejderha
+Alphatiny [alphlet],Blue Lightning,nefes (koni),"genel efekt: koni-buz+hue20 (efekt-baglama.json koni.thunder), itme-toz (efekt-baglama.json itme); jeton filtresi prone (statusFx.ts), çarparsa carpma-sok","evet, öncelik B (B1)",yeni: koni-ses (koni dokusu) (mavi ton),B1,Kadim ve taş ejderha
+Alphatiny [alphlet],Tidal Surge,alan saldırısı,"genel efekt: alan-toprak (efekt-baglama.json alanEk.bludgeoning), itme-toz (efekt-baglama.json itme), yüzey water (sprite-esleme.json zones); jeton filtresi prone (statusFx.ts), çarparsa carpma-sok","evet, öncelik B (B6)",yalnız bağlama: alan-su,B6,Kadim ve taş ejderha
+Alphatiny [alphlet],Carrier's Imprint,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Kadim ve taş ejderha
+Alphatiny [alphlet],Amphibious,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Kadim ve taş ejderha
+Alphatiny [alphlet],Sea Camouflage,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Kadim ve taş ejderha
+Alphanair [alphyr],Bite,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),"evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Kadim ve taş ejderha
+Alphanair [alphyr],Claw,saldırı,genel efekt: darbe-kesik (efekt-baglama.json darbe.slashing),"evet, öncelik C (C1)","yeni: vurus-pence (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Kadim ve taş ejderha
+Alphanair [alphyr],Blue Lightning,nefes (koni),"genel efekt: koni-buz+hue20 (efekt-baglama.json koni.thunder), itme-toz (efekt-baglama.json itme); jeton filtresi prone (statusFx.ts), çarparsa carpma-sok","evet, öncelik B (B1)",yeni: koni-ses (koni dokusu) (mavi ton),B1,Kadim ve taş ejderha
+Alphanair [alphyr],Tidal Surge,alan saldırısı,"genel efekt: alan-toprak (efekt-baglama.json alanEk.bludgeoning), itme-toz (efekt-baglama.json itme), yüzey water (sprite-esleme.json zones); jeton filtresi prone (statusFx.ts), çarparsa carpma-sok","evet, öncelik B (B6)",yalnız bağlama: alan-su,B6,Kadim ve taş ejderha
+Alphanair [alphyr],Carrier's Imprint,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Kadim ve taş ejderha
+Alphanair [alphyr],Amphibious,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Kadim ve taş ejderha
+Alphanair [alphyr],Sea Camouflage,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Kadim ve taş ejderha
+Alphanair [alphyr],Mount Bond,pasif (binici),yalnız durum ikonu: rozet 💎,hayır (görsel gerekmez),görsel gerekmez,,Kadim ve taş ejderha
+Alphanite [alphadrake],Bite,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),"evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Kadim ve taş ejderha
+Alphanite [alphadrake],Claw,saldırı,genel efekt: darbe-kesik (efekt-baglama.json darbe.slashing),"evet, öncelik C (C1)","yeni: vurus-pence (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Kadim ve taş ejderha
+Alphanite [alphadrake],Tail,saldırı,genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning),"evet, öncelik C (C1)","yeni: vurus-kuyruk (jeton üstü efekt (tek kare + canlandırma, 256 px); gövde ve yumruk da)",C1,Kadim ve taş ejderha
+Alphanite [alphadrake],Blue Lightning,nefes (koni),"genel efekt: koni-buz+hue20 (efekt-baglama.json koni.thunder), itme-toz (efekt-baglama.json itme); jeton filtresi prone (statusFx.ts), çarparsa carpma-sok","evet, öncelik B (B1)",yeni: koni-ses (koni dokusu) (mavi ton),B1,Kadim ve taş ejderha
+Alphanite [alphadrake],Tidal Surge,alan saldırısı,"genel efekt: alan-toprak (efekt-baglama.json alanEk.bludgeoning), itme-toz (efekt-baglama.json itme), yüzey water (sprite-esleme.json zones); jeton filtresi prone (statusFx.ts), çarparsa carpma-sok","evet, öncelik B (B6)",yalnız bağlama: alan-su,B6,Kadim ve taş ejderha
+Alphanite [alphadrake],Tail,efsanevi eylem,genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning),"evet, öncelik C (C1)","yeni: vurus-kuyruk (jeton üstü efekt (tek kare + canlandırma, 256 px); gövde ve yumruk da)",C1,Kadim ve taş ejderha
+Alphanite [alphadrake],Body Sweep,efsanevi eylem,genel efekt: alan-toprak (efekt-baglama.json alanEk.bludgeoning); jeton filtresi prone (statusFx.ts),"evet, öncelik B (B5)",yeni: supurme-yay (alan patlaması (yayılım)),B5,Kadim ve taş ejderha
+Alphanite [alphadrake],Elemental Pulse,efsanevi eylem,genel efekt: alan-ses (efekt-baglama.json alan.thunder),"evet, öncelik C (C2)",ortak efekt yeterli,C2,Kadim ve taş ejderha
+Alphanite [alphadrake],Carrier's Imprint,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Kadim ve taş ejderha
+Alphanite [alphadrake],Amphibious,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Kadim ve taş ejderha
+Alphanite [alphadrake],Sea Camouflage,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Kadim ve taş ejderha
+Alphanite [alphadrake],Legendary Resistance (3/Day),pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Kadim ve taş ejderha
+Alphanite [alphadrake],Attribute 20 Lock,aura,genel efekt: aura-altin (efekt-baglama.json aura.varsayilan),"evet, öncelik B (B2)","yeni: aura-mucevher (aura halkası (12 kare, 192 px), hat rengiyle tonlu)",B2,Kadim ve taş ejderha
+Alphazar [alphawyrm],Bite,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),"evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Kadim ve taş ejderha
+Alphazar [alphawyrm],Claw,saldırı,genel efekt: darbe-kesik (efekt-baglama.json darbe.slashing),"evet, öncelik C (C1)","yeni: vurus-pence (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Kadim ve taş ejderha
+Alphazar [alphawyrm],Tail,saldırı,genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning),"evet, öncelik C (C1)","yeni: vurus-kuyruk (jeton üstü efekt (tek kare + canlandırma, 256 px); gövde ve yumruk da)",C1,Kadim ve taş ejderha
+Alphazar [alphawyrm],Blue Lightning,nefes (koni),"genel efekt: koni-buz+hue20 (efekt-baglama.json koni.thunder), itme-toz (efekt-baglama.json itme); jeton filtresi prone (statusFx.ts), çarparsa carpma-sok","evet, öncelik B (B1)",yeni: koni-ses (koni dokusu) (mavi ton),B1,Kadim ve taş ejderha
+Alphazar [alphawyrm],Tidal Surge,alan saldırısı,"genel efekt: alan-toprak (efekt-baglama.json alanEk.bludgeoning), itme-toz (efekt-baglama.json itme), yüzey water (sprite-esleme.json zones); jeton filtresi prone (statusFx.ts), çarparsa carpma-sok","evet, öncelik B (B6)",yalnız bağlama: alan-su,B6,Kadim ve taş ejderha
+Alphazar [alphawyrm],Tail,efsanevi eylem,genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning),"evet, öncelik C (C1)","yeni: vurus-kuyruk (jeton üstü efekt (tek kare + canlandırma, 256 px); gövde ve yumruk da)",C1,Kadim ve taş ejderha
+Alphazar [alphawyrm],Body Sweep,efsanevi eylem,genel efekt: alan-toprak (efekt-baglama.json alanEk.bludgeoning); jeton filtresi prone (statusFx.ts),"evet, öncelik B (B5)",yeni: supurme-yay (alan patlaması (yayılım)),B5,Kadim ve taş ejderha
+Alphazar [alphawyrm],Elemental Pulse,efsanevi eylem,genel efekt: alan-ses (efekt-baglama.json alan.thunder),"evet, öncelik C (C2)",ortak efekt yeterli,C2,Kadim ve taş ejderha
+Alphazar [alphawyrm],Carrier's Imprint,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Kadim ve taş ejderha
+Alphazar [alphawyrm],Amphibious,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Kadim ve taş ejderha
+Alphazar [alphawyrm],Sea Camouflage,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Kadim ve taş ejderha
+Alphazar [alphawyrm],Legendary Resistance (4/Day),pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Kadim ve taş ejderha
+Alphazar [alphawyrm],Attribute 20 Lock,aura,genel efekt: aura-altin (efekt-baglama.json aura.varsayilan),"evet, öncelik B (B2)","yeni: aura-mucevher (aura halkası (12 kare, 192 px), hat rengiyle tonlu)",B2,Kadim ve taş ejderha
+Alphazar [alphawyrm],Deep Dive,imza (bonus eylem),hiçbir efekt (dive olayı fxShots'ta yok; yalnız derinlik rozeti),"evet, öncelik A (A7)","yeni: dalis-su (jeton üstü efekt (tek kare + canlandırma, 256 px))",A7,Kadim ve taş ejderha
+Omegatiny [omeglet],Bite,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),"evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Kadim ve taş ejderha
+Omegatiny [omeglet],Claw,saldırı,genel efekt: darbe-kesik (efekt-baglama.json darbe.slashing),"evet, öncelik C (C1)","yeni: vurus-pence (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Kadim ve taş ejderha
+Omegatiny [omeglet],Crimson Smoke,nefes (koni),genel efekt: koni-yesil+hue160 (efekt-baglama.json koni.necrotic),"evet, öncelik B (B1)",yeni: koni-nekrotik (koni dokusu) (kızıl ton),B1,Kadim ve taş ejderha
+Omegatiny [omeglet],Burrow In,imza (bonus eylem),genel efekt: koruma-ruh (efekt-baglama.json koruma.resist),"evet, öncelik A (A7)","yeni: kazma-toprak (jeton üstü efekt (tek kare + canlandırma, 256 px))",A7,Kadim ve taş ejderha
+Omegatiny [omeglet],Carrier's Imprint,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Kadim ve taş ejderha
+Omegatiny [omeglet],Earth Bending,pasif,"yalnız durum ikonu: rozet ⛏ (emoji, damageFloats.ts)","evet, öncelik A (A7)","yeni: kazma-toprak (jeton üstü efekt (tek kare + canlandırma, 256 px))",A7,Kadim ve taş ejderha
+Omeganair [omegyr],Bite,saldırı,"genel efekt: darbe-delme (efekt-baglama.json darbe.piercing); durum döngüsü restrained (efekt-sprites.json), jeton filtresi blinded (statusFx.ts), rozet 👄","evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Kadim ve taş ejderha
+Omeganair [omegyr],Claw,saldırı,genel efekt: darbe-kesik (efekt-baglama.json darbe.slashing),"evet, öncelik C (C1)","yeni: vurus-pence (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Kadim ve taş ejderha
+Omeganair [omegyr],Crimson Smoke,nefes (koni),genel efekt: koni-yesil+hue160 (efekt-baglama.json koni.necrotic),"evet, öncelik B (B1)",yeni: koni-nekrotik (koni dokusu) (kızıl ton),B1,Kadim ve taş ejderha
+Omeganair [omegyr],Burrow In,imza (bonus eylem),genel efekt: koruma-ruh (efekt-baglama.json koruma.resist),"evet, öncelik A (A7)","yeni: kazma-toprak (jeton üstü efekt (tek kare + canlandırma, 256 px))",A7,Kadim ve taş ejderha
+Omeganair [omegyr],Carrier's Imprint,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Kadim ve taş ejderha
+Omeganair [omegyr],Earth Bending,pasif,"yalnız durum ikonu: rozet ⛏ (emoji, damageFloats.ts)","evet, öncelik A (A7)","yeni: kazma-toprak (jeton üstü efekt (tek kare + canlandırma, 256 px))",A7,Kadim ve taş ejderha
+Omeganair [omegyr],Mount Bond,pasif (binici),yalnız durum ikonu: rozet 💎,hayır (görsel gerekmez),görsel gerekmez,,Kadim ve taş ejderha
+Omeganair [omegyr],Swallow,yutma,"yalnız durum ikonu: rozet 👄 (damageFloats.ts), durum döngüsü restrained, filtre blinded","evet, öncelik A (A6)","yeni: yutma-agiz (jeton üstü efekt (tek kare + canlandırma, 256 px))",A6,Kadim ve taş ejderha
+Omeganite [omegadrake],Bite,saldırı,"genel efekt: darbe-delme (efekt-baglama.json darbe.piercing); durum döngüsü restrained (efekt-sprites.json), jeton filtresi blinded (statusFx.ts), rozet 👄","evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Kadim ve taş ejderha
+Omeganite [omegadrake],Claw,saldırı,genel efekt: darbe-kesik (efekt-baglama.json darbe.slashing),"evet, öncelik C (C1)","yeni: vurus-pence (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Kadim ve taş ejderha
+Omeganite [omegadrake],Tail,saldırı,genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning),"evet, öncelik C (C1)","yeni: vurus-kuyruk (jeton üstü efekt (tek kare + canlandırma, 256 px); gövde ve yumruk da)",C1,Kadim ve taş ejderha
+Omeganite [omegadrake],Crimson Smoke,nefes (koni),genel efekt: koni-yesil+hue160 (efekt-baglama.json koni.necrotic),"evet, öncelik B (B1)",yeni: koni-nekrotik (koni dokusu) (kızıl ton),B1,Kadim ve taş ejderha
+Omeganite [omegadrake],Burrow In,imza (bonus eylem),yalnız durum ikonu: yalnız genel rozet ✦ (effectsView.ts),"evet, öncelik A (A7)","yeni: kazma-toprak (jeton üstü efekt (tek kare + canlandırma, 256 px))",A7,Kadim ve taş ejderha
+Omeganite [omegadrake],Tail,efsanevi eylem,genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning),"evet, öncelik C (C1)","yeni: vurus-kuyruk (jeton üstü efekt (tek kare + canlandırma, 256 px); gövde ve yumruk da)",C1,Kadim ve taş ejderha
+Omeganite [omegadrake],Body Sweep,efsanevi eylem,genel efekt: alan-toprak (efekt-baglama.json alanEk.bludgeoning); jeton filtresi prone (statusFx.ts),"evet, öncelik B (B5)",yeni: supurme-yay (alan patlaması (yayılım)),B5,Kadim ve taş ejderha
+Omeganite [omegadrake],Elemental Pulse,efsanevi eylem,genel efekt: alan-nekrotik (efekt-baglama.json alan.necrotic),"evet, öncelik C (C2)",ortak efekt yeterli,C2,Kadim ve taş ejderha
+Omeganite [omegadrake],Carrier's Imprint,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Kadim ve taş ejderha
+Omeganite [omegadrake],Earth Bending,pasif,"yalnız durum ikonu: rozet ⛏ (emoji, damageFloats.ts)","evet, öncelik A (A7)","yeni: kazma-toprak (jeton üstü efekt (tek kare + canlandırma, 256 px))",A7,Kadim ve taş ejderha
+Omeganite [omegadrake],Legendary Resistance (3/Day),pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Kadim ve taş ejderha
+Omeganite [omegadrake],Attribute 20 Lock,özel (düşen rakip),genel efekt: koruma-kutsama (tempHp); rozet ⛔,"evet, öncelik C (C2)",ortak efekt yeterli,C2,Kadim ve taş ejderha
+Omeganite [omegadrake],Swallow,yutma,"yalnız durum ikonu: rozet 👄 (damageFloats.ts), durum döngüsü restrained, filtre blinded","evet, öncelik A (A6)","yeni: yutma-agiz (jeton üstü efekt (tek kare + canlandırma, 256 px))",A6,Kadim ve taş ejderha
+Omegazar [omegawyrm],Bite,saldırı,"genel efekt: darbe-delme (efekt-baglama.json darbe.piercing); durum döngüsü restrained (efekt-sprites.json), jeton filtresi blinded (statusFx.ts), rozet 👄","evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Kadim ve taş ejderha
+Omegazar [omegawyrm],Claw,saldırı,genel efekt: darbe-kesik (efekt-baglama.json darbe.slashing),"evet, öncelik C (C1)","yeni: vurus-pence (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Kadim ve taş ejderha
+Omegazar [omegawyrm],Tail,saldırı,genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning),"evet, öncelik C (C1)","yeni: vurus-kuyruk (jeton üstü efekt (tek kare + canlandırma, 256 px); gövde ve yumruk da)",C1,Kadim ve taş ejderha
+Omegazar [omegawyrm],Crimson Smoke,nefes (koni),genel efekt: koni-yesil+hue160 (efekt-baglama.json koni.necrotic),"evet, öncelik B (B1)",yeni: koni-nekrotik (koni dokusu) (kızıl ton),B1,Kadim ve taş ejderha
+Omegazar [omegawyrm],Burrow In,imza (bonus eylem),yalnız durum ikonu: yalnız genel rozet ✦ (effectsView.ts),"evet, öncelik A (A7)","yeni: kazma-toprak (jeton üstü efekt (tek kare + canlandırma, 256 px))",A7,Kadim ve taş ejderha
+Omegazar [omegawyrm],Tail,efsanevi eylem,genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning),"evet, öncelik C (C1)","yeni: vurus-kuyruk (jeton üstü efekt (tek kare + canlandırma, 256 px); gövde ve yumruk da)",C1,Kadim ve taş ejderha
+Omegazar [omegawyrm],Body Sweep,efsanevi eylem,genel efekt: alan-toprak (efekt-baglama.json alanEk.bludgeoning); jeton filtresi prone (statusFx.ts),"evet, öncelik B (B5)",yeni: supurme-yay (alan patlaması (yayılım)),B5,Kadim ve taş ejderha
+Omegazar [omegawyrm],Elemental Pulse,efsanevi eylem,genel efekt: alan-nekrotik (efekt-baglama.json alan.necrotic),"evet, öncelik C (C2)",ortak efekt yeterli,C2,Kadim ve taş ejderha
+Omegazar [omegawyrm],Carrier's Imprint,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Kadim ve taş ejderha
+Omegazar [omegawyrm],Earth Bending,pasif,"yalnız durum ikonu: rozet ⛏ (emoji, damageFloats.ts)","evet, öncelik A (A7)","yeni: kazma-toprak (jeton üstü efekt (tek kare + canlandırma, 256 px))",A7,Kadim ve taş ejderha
+Omegazar [omegawyrm],Legendary Resistance (4/Day),pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Kadim ve taş ejderha
+Omegazar [omegawyrm],Attribute 20 Lock,özel (düşen rakip),genel efekt: koruma-kutsama (tempHp); rozet ⛔,"evet, öncelik C (C2)",ortak efekt yeterli,C2,Kadim ve taş ejderha
+Omegazar [omegawyrm],Swallow,yutma,"yalnız durum ikonu: rozet 👄 (damageFloats.ts), durum döngüsü restrained, filtre blinded","evet, öncelik A (A6)","yeni: yutma-agiz (jeton üstü efekt (tek kare + canlandırma, 256 px))",A6,Kadim ve taş ejderha
+Deltatiny [deltlet],Bite,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),"evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Kadim ve taş ejderha
+Deltatiny [deltlet],Claw,saldırı,genel efekt: darbe-kesik (efekt-baglama.json darbe.slashing),"evet, öncelik C (C1)","yeni: vurus-pence (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Kadim ve taş ejderha
+Deltatiny [deltlet],Jade Beam,nefes (koni),genel efekt: koni-isik+hue260 (efekt-baglama.json koni.psychic),"evet, öncelik B (B1)",yeni: koni-psisik (koni dokusu) (yeşim ton),B1,Kadim ve taş ejderha
+Deltatiny [deltlet],Soar,imza (bonus eylem),hiçbir efekt (yalnız günlük),"evet, öncelik A (A12)",yalnız bağlama: yukselen-toz,A12,Kadim ve taş ejderha
+Deltatiny [deltlet],Carrier's Imprint,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Kadim ve taş ejderha
+Deltatiny [deltlet],Wingless Flight,pasif,yalnız durum ikonu: havadaki jeton (airToken.ts),hayır (görsel gerekmez),görsel gerekmez,,Kadim ve taş ejderha
+Deltatiny [deltlet],Storm Veil,pasif,hiçbir efekt,"evet, öncelik A (A8)",yalnız bağlama: aura-buz ya da kalkan-kure (menzilli saldırı ıskalayınca),A8,Kadim ve taş ejderha
+Deltatiny [deltlet],Dalış (alçalışta vuruş),imza (saldırı eki),"hiçbir efekt (map_effect gemDalis; yalnız hasar sayısı, filtre prone)","evet, öncelik A (A12)",yalnız bağlama: carpma-sok,A12,Kadim ve taş ejderha
+Deltanair [deltyr],Bite,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),"evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Kadim ve taş ejderha
+Deltanair [deltyr],Claw,saldırı,genel efekt: darbe-kesik (efekt-baglama.json darbe.slashing),"evet, öncelik C (C1)","yeni: vurus-pence (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Kadim ve taş ejderha
+Deltanair [deltyr],Jade Beam,nefes (koni),genel efekt: koni-isik+hue260 (efekt-baglama.json koni.psychic),"evet, öncelik B (B1)",yeni: koni-psisik (koni dokusu) (yeşim ton),B1,Kadim ve taş ejderha
+Deltanair [deltyr],Soar,imza (bonus eylem),hiçbir efekt (yalnız günlük),"evet, öncelik A (A12)",yalnız bağlama: yukselen-toz,A12,Kadim ve taş ejderha
+Deltanair [deltyr],Carrier's Imprint,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Kadim ve taş ejderha
+Deltanair [deltyr],Wingless Flight,pasif,yalnız durum ikonu: havadaki jeton (airToken.ts),hayır (görsel gerekmez),görsel gerekmez,,Kadim ve taş ejderha
+Deltanair [deltyr],Mount Bond,pasif (binici),yalnız durum ikonu: rozet 💎,hayır (görsel gerekmez),görsel gerekmez,,Kadim ve taş ejderha
+Deltanair [deltyr],Storm Veil,pasif,hiçbir efekt,"evet, öncelik A (A8)",yalnız bağlama: aura-buz ya da kalkan-kure (menzilli saldırı ıskalayınca),A8,Kadim ve taş ejderha
+Deltanair [deltyr],Dalış (alçalışta vuruş),imza (saldırı eki),"hiçbir efekt (map_effect gemDalis; yalnız hasar sayısı, filtre prone)","evet, öncelik A (A12)",yalnız bağlama: carpma-sok,A12,Kadim ve taş ejderha
+Deltanite [deltadrake],Bite,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),"evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Kadim ve taş ejderha
+Deltanite [deltadrake],Claw,saldırı,genel efekt: darbe-kesik (efekt-baglama.json darbe.slashing),"evet, öncelik C (C1)","yeni: vurus-pence (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Kadim ve taş ejderha
+Deltanite [deltadrake],Tail,saldırı,genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning),"evet, öncelik C (C1)","yeni: vurus-kuyruk (jeton üstü efekt (tek kare + canlandırma, 256 px); gövde ve yumruk da)",C1,Kadim ve taş ejderha
+Deltanite [deltadrake],Jade Beam,nefes (koni),genel efekt: koni-isik+hue260 (efekt-baglama.json koni.psychic); durum döngüsü stunned (efekt-sprites.json),"evet, öncelik B (B1)",yeni: koni-psisik (koni dokusu) (yeşim ton),B1,Kadim ve taş ejderha
+Deltanite [deltadrake],Soar,imza (bonus eylem),hiçbir efekt (yalnız günlük),"evet, öncelik A (A12)",yalnız bağlama: yukselen-toz,A12,Kadim ve taş ejderha
+Deltanite [deltadrake],Tail,efsanevi eylem,genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning),"evet, öncelik C (C1)","yeni: vurus-kuyruk (jeton üstü efekt (tek kare + canlandırma, 256 px); gövde ve yumruk da)",C1,Kadim ve taş ejderha
+Deltanite [deltadrake],Body Sweep,efsanevi eylem,genel efekt: alan-toprak (efekt-baglama.json alanEk.bludgeoning); jeton filtresi prone (statusFx.ts),"evet, öncelik B (B5)",yeni: supurme-yay (alan patlaması (yayılım)),B5,Kadim ve taş ejderha
+Deltanite [deltadrake],Elemental Pulse,efsanevi eylem,genel efekt: alan-psisik (efekt-baglama.json alan.psychic),"evet, öncelik C (C2)",ortak efekt yeterli,C2,Kadim ve taş ejderha
+Deltanite [deltadrake],Carrier's Imprint,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Kadim ve taş ejderha
+Deltanite [deltadrake],Wingless Flight,pasif,yalnız durum ikonu: havadaki jeton (airToken.ts),hayır (görsel gerekmez),görsel gerekmez,,Kadim ve taş ejderha
+Deltanite [deltadrake],Legendary Resistance (3/Day),pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Kadim ve taş ejderha
+Deltanite [deltadrake],Attribute 20 Lock,aura,genel efekt: aura-kirmizi (efekt-baglama.json aura.enemies),"evet, öncelik B (B2)","yeni: aura-mucevher (aura halkası (12 kare, 192 px), hat rengiyle tonlu)",B2,Kadim ve taş ejderha
+Deltanite [deltadrake],Storm Veil,pasif,hiçbir efekt,"evet, öncelik A (A8)",yalnız bağlama: aura-buz ya da kalkan-kure (menzilli saldırı ıskalayınca),A8,Kadim ve taş ejderha
+Deltanite [deltadrake],Dalış (alçalışta vuruş),imza (saldırı eki),"hiçbir efekt (map_effect gemDalis; yalnız hasar sayısı, filtre prone)","evet, öncelik A (A12)",yalnız bağlama: carpma-sok,A12,Kadim ve taş ejderha
+Deltazar [deltawyrm],Bite,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),"evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Kadim ve taş ejderha
+Deltazar [deltawyrm],Claw,saldırı,genel efekt: darbe-kesik (efekt-baglama.json darbe.slashing),"evet, öncelik C (C1)","yeni: vurus-pence (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Kadim ve taş ejderha
+Deltazar [deltawyrm],Tail,saldırı,genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning),"evet, öncelik C (C1)","yeni: vurus-kuyruk (jeton üstü efekt (tek kare + canlandırma, 256 px); gövde ve yumruk da)",C1,Kadim ve taş ejderha
+Deltazar [deltawyrm],Jade Beam,nefes (koni),genel efekt: koni-isik+hue260 (efekt-baglama.json koni.psychic); durum döngüsü stunned (efekt-sprites.json),"evet, öncelik B (B1)",yeni: koni-psisik (koni dokusu) (yeşim ton),B1,Kadim ve taş ejderha
+Deltazar [deltawyrm],Soar,imza (bonus eylem),hiçbir efekt (yalnız günlük),"evet, öncelik A (A12)",yalnız bağlama: yukselen-toz,A12,Kadim ve taş ejderha
+Deltazar [deltawyrm],Tail,efsanevi eylem,genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning),"evet, öncelik C (C1)","yeni: vurus-kuyruk (jeton üstü efekt (tek kare + canlandırma, 256 px); gövde ve yumruk da)",C1,Kadim ve taş ejderha
+Deltazar [deltawyrm],Body Sweep,efsanevi eylem,genel efekt: alan-toprak (efekt-baglama.json alanEk.bludgeoning); jeton filtresi prone (statusFx.ts),"evet, öncelik B (B5)",yeni: supurme-yay (alan patlaması (yayılım)),B5,Kadim ve taş ejderha
+Deltazar [deltawyrm],Elemental Pulse,efsanevi eylem,genel efekt: alan-psisik (efekt-baglama.json alan.psychic),"evet, öncelik C (C2)",ortak efekt yeterli,C2,Kadim ve taş ejderha
+Deltazar [deltawyrm],Carrier's Imprint,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Kadim ve taş ejderha
+Deltazar [deltawyrm],Wingless Flight,pasif,yalnız durum ikonu: havadaki jeton (airToken.ts),hayır (görsel gerekmez),görsel gerekmez,,Kadim ve taş ejderha
+Deltazar [deltawyrm],Legendary Resistance (4/Day),pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Kadim ve taş ejderha
+Deltazar [deltawyrm],Attribute 20 Lock,aura,genel efekt: aura-kirmizi (efekt-baglama.json aura.enemies),"evet, öncelik B (B2)","yeni: aura-mucevher (aura halkası (12 kare, 192 px), hat rengiyle tonlu)",B2,Kadim ve taş ejderha
+Deltazar [deltawyrm],Storm Veil,pasif,hiçbir efekt,"evet, öncelik A (A8)",yalnız bağlama: aura-buz ya da kalkan-kure (menzilli saldırı ıskalayınca),A8,Kadim ve taş ejderha
+Deltazar [deltawyrm],Dalış (alçalışta vuruş),imza (saldırı eki),"hiçbir efekt (map_effect gemDalis; yalnız hasar sayısı, filtre prone)","evet, öncelik A (A12)",yalnız bağlama: carpma-sok,A12,Kadim ve taş ejderha
+Sigmatiny [sigmlet],Bite,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),"evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Kadim ve taş ejderha
+Sigmatiny [sigmlet],Tail Lash,saldırı,genel efekt: darbe-kesik (efekt-baglama.json darbe.slashing),"evet, öncelik C (C1)","yeni: vurus-dokunac (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Kadim ve taş ejderha
+Sigmatiny [sigmlet],Rainbow Burst,nefes (koni),genel efekt: koni-isik (efekt-baglama.json koni.radiant); jeton filtresi blinded (statusFx.ts),"evet, öncelik B (B1)",yeni: koni-gokkusagi (koni dokusu),B1,Kadim ve taş ejderha
+Sigmatiny [sigmlet],Crystal Invisibility,imza (bonus eylem),yalnız durum ikonu: jeton filtresi invisible (statusFx.ts),"evet, öncelik A (A8)",yalnız bağlama: rozet-gorunmezlik,A8,Kadim ve taş ejderha
+Sigmatiny [sigmlet],Carrier's Imprint,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Kadim ve taş ejderha
+Sigmatiny [sigmlet],Prism Ward,tepki / yansıtma,"hiçbir efekt (map_effect gemImza; yalnız hasar sayısı, ateşte jetonda burn)","evet, öncelik A (A8)","yeni: kristal-kirilma (jeton üstü efekt (tek kare + canlandırma, 256 px))",A8,Kadim ve taş ejderha
+Sigmanair [sigmyr],Bite,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),"evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Kadim ve taş ejderha
+Sigmanair [sigmyr],Tail Lash,saldırı,genel efekt: darbe-kesik (efekt-baglama.json darbe.slashing),"evet, öncelik C (C1)","yeni: vurus-dokunac (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Kadim ve taş ejderha
+Sigmanair [sigmyr],Rainbow Burst,nefes (koni),genel efekt: koni-isik (efekt-baglama.json koni.radiant); jeton filtresi blinded (statusFx.ts),"evet, öncelik B (B1)",yeni: koni-gokkusagi (koni dokusu),B1,Kadim ve taş ejderha
+Sigmanair [sigmyr],Crystal Invisibility,imza (bonus eylem),yalnız durum ikonu: jeton filtresi invisible (statusFx.ts),"evet, öncelik A (A8)",yalnız bağlama: rozet-gorunmezlik,A8,Kadim ve taş ejderha
+Sigmanair [sigmyr],Carrier's Imprint,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Kadim ve taş ejderha
+Sigmanair [sigmyr],Mount Bond,pasif (binici),yalnız durum ikonu: rozet 💎,hayır (görsel gerekmez),görsel gerekmez,,Kadim ve taş ejderha
+Sigmanair [sigmyr],Prism Ward,tepki / yansıtma,"hiçbir efekt (map_effect gemImza; yalnız hasar sayısı, ateşte jetonda burn)","evet, öncelik A (A8)","yeni: kristal-kirilma (jeton üstü efekt (tek kare + canlandırma, 256 px))",A8,Kadim ve taş ejderha
+Sigmanite [sigmadrake],Bite,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),"evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Kadim ve taş ejderha
+Sigmanite [sigmadrake],Tail Lash,saldırı,genel efekt: darbe-kesik (efekt-baglama.json darbe.slashing),"evet, öncelik C (C1)","yeni: vurus-dokunac (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Kadim ve taş ejderha
+Sigmanite [sigmadrake],Tail,saldırı,genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning),"evet, öncelik C (C1)","yeni: vurus-kuyruk (jeton üstü efekt (tek kare + canlandırma, 256 px); gövde ve yumruk da)",C1,Kadim ve taş ejderha
+Sigmanite [sigmadrake],Rainbow Burst,nefes (koni),genel efekt: koni-isik (efekt-baglama.json koni.radiant); jeton filtresi blinded (statusFx.ts),"evet, öncelik B (B1)",yeni: koni-gokkusagi (koni dokusu),B1,Kadim ve taş ejderha
+Sigmanite [sigmadrake],Crystal Invisibility,imza (bonus eylem),yalnız durum ikonu: jeton filtresi invisible (statusFx.ts),"evet, öncelik A (A8)",yalnız bağlama: rozet-gorunmezlik,A8,Kadim ve taş ejderha
+Sigmanite [sigmadrake],Tail,efsanevi eylem,genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning),"evet, öncelik C (C1)","yeni: vurus-kuyruk (jeton üstü efekt (tek kare + canlandırma, 256 px); gövde ve yumruk da)",C1,Kadim ve taş ejderha
+Sigmanite [sigmadrake],Wing Buffet,efsanevi eylem,genel efekt: alan-toprak (efekt-baglama.json alanEk.bludgeoning); jeton filtresi prone (statusFx.ts),"evet, öncelik B (B5)",yalnız bağlama: alan-ruzgar,B5,Kadim ve taş ejderha
+Sigmanite [sigmadrake],Elemental Pulse,efsanevi eylem,genel efekt: alan-isik (efekt-baglama.json alan.radiant),"evet, öncelik C (C2)",ortak efekt yeterli,C2,Kadim ve taş ejderha
+Sigmanite [sigmadrake],Carrier's Imprint,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Kadim ve taş ejderha
+Sigmanite [sigmadrake],Legendary Resistance (3/Day),pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Kadim ve taş ejderha
+Sigmanite [sigmadrake],Attribute 20 Lock,aura,genel efekt: aura-altin (efekt-baglama.json aura.varsayilan),"evet, öncelik B (B2)","yeni: aura-mucevher (aura halkası (12 kare, 192 px), hat rengiyle tonlu)",B2,Kadim ve taş ejderha
+Sigmanite [sigmadrake],Prism Ward,tepki / yansıtma,"hiçbir efekt (map_effect gemImza; yalnız hasar sayısı, ateşte jetonda burn)","evet, öncelik A (A8)","yeni: kristal-kirilma (jeton üstü efekt (tek kare + canlandırma, 256 px))",A8,Kadim ve taş ejderha
+Sigmazar [sigmawyrm],Bite,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),"evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Kadim ve taş ejderha
+Sigmazar [sigmawyrm],Tail Lash,saldırı,genel efekt: darbe-kesik (efekt-baglama.json darbe.slashing),"evet, öncelik C (C1)","yeni: vurus-dokunac (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Kadim ve taş ejderha
+Sigmazar [sigmawyrm],Tail,saldırı,genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning),"evet, öncelik C (C1)","yeni: vurus-kuyruk (jeton üstü efekt (tek kare + canlandırma, 256 px); gövde ve yumruk da)",C1,Kadim ve taş ejderha
+Sigmazar [sigmawyrm],Rainbow Burst,nefes (koni),genel efekt: koni-isik (efekt-baglama.json koni.radiant); jeton filtresi blinded (statusFx.ts),"evet, öncelik B (B1)",yeni: koni-gokkusagi (koni dokusu),B1,Kadim ve taş ejderha
+Sigmazar [sigmawyrm],Crystal Invisibility,imza (bonus eylem),yalnız durum ikonu: jeton filtresi invisible (statusFx.ts),"evet, öncelik A (A8)",yalnız bağlama: rozet-gorunmezlik,A8,Kadim ve taş ejderha
+Sigmazar [sigmawyrm],Tail,efsanevi eylem,genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning),"evet, öncelik C (C1)","yeni: vurus-kuyruk (jeton üstü efekt (tek kare + canlandırma, 256 px); gövde ve yumruk da)",C1,Kadim ve taş ejderha
+Sigmazar [sigmawyrm],Wing Buffet,efsanevi eylem,genel efekt: alan-toprak (efekt-baglama.json alanEk.bludgeoning); jeton filtresi prone (statusFx.ts),"evet, öncelik B (B5)",yalnız bağlama: alan-ruzgar,B5,Kadim ve taş ejderha
+Sigmazar [sigmawyrm],Elemental Pulse,efsanevi eylem,genel efekt: alan-isik (efekt-baglama.json alan.radiant),"evet, öncelik C (C2)",ortak efekt yeterli,C2,Kadim ve taş ejderha
+Sigmazar [sigmawyrm],Carrier's Imprint,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Kadim ve taş ejderha
+Sigmazar [sigmawyrm],Legendary Resistance (4/Day),pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Kadim ve taş ejderha
+Sigmazar [sigmawyrm],Attribute 20 Lock,aura,genel efekt: aura-altin (efekt-baglama.json aura.varsayilan),"evet, öncelik B (B2)","yeni: aura-mucevher (aura halkası (12 kare, 192 px), hat rengiyle tonlu)",B2,Kadim ve taş ejderha
+Sigmazar [sigmawyrm],Prism Ward,tepki / yansıtma,"hiçbir efekt (map_effect gemImza; yalnız hasar sayısı, ateşte jetonda burn)","evet, öncelik A (A8)","yeni: kristal-kirilma (jeton üstü efekt (tek kare + canlandırma, 256 px))",A8,Kadim ve taş ejderha
+Gammatiny [gamlet],Bite,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),"evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Kadim ve taş ejderha
+Gammatiny [gamlet],Tail Lash,saldırı,genel efekt: darbe-kesik (efekt-baglama.json darbe.slashing),"evet, öncelik C (C1)","yeni: vurus-dokunac (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Kadim ve taş ejderha
+Gammatiny [gamlet],Violet Soundwave,nefes (koni),"genel efekt: koni-isik+hue220 (efekt-baglama.json koni.force), itme-toz (efekt-baglama.json itme); çarparsa carpma-sok","evet, öncelik B (B1)",yeni: koni-kuvvet (koni dokusu) (menekşe ton),B1,Kadim ve taş ejderha
+Gammatiny [gamlet],Force Shield,imza (bonus eylem),yalnız durum ikonu: yalnız genel rozet ✦ (effectsView.ts),"evet, öncelik A (A8)",yalnız bağlama: kalkan-kure,A8,Kadim ve taş ejderha
+Gammatiny [gamlet],Carrier's Imprint,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Kadim ve taş ejderha
+Gammatiny [gamlet],Frozen Dread,aura (tur başı),"yalnız durum ikonu: durum döngüsü frightened, rozet 🥶","evet, öncelik A (A4)",yeni: alan-dehset (alan patlaması (yayılım)),A4,Kadim ve taş ejderha
+Gammatiny [gamlet],İyileştirme Engeli,aura (imza),genel efekt: aura-altin (efekt-baglama.json aura.varsayilan; engel aurası iyi auralar gibi altın); rozet ⛔,"evet, öncelik B (B2)","yeni: aura-dehset (aura halkası (12 kare, 192 px))",B2,Kadim ve taş ejderha
+Gammanair [gammyr],Bite,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),"evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Kadim ve taş ejderha
+Gammanair [gammyr],Tail Lash,saldırı,genel efekt: darbe-kesik (efekt-baglama.json darbe.slashing),"evet, öncelik C (C1)","yeni: vurus-dokunac (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Kadim ve taş ejderha
+Gammanair [gammyr],Violet Soundwave,nefes (koni),"genel efekt: koni-isik+hue220 (efekt-baglama.json koni.force), itme-toz (efekt-baglama.json itme); çarparsa carpma-sok","evet, öncelik B (B1)",yeni: koni-kuvvet (koni dokusu) (menekşe ton),B1,Kadim ve taş ejderha
+Gammanair [gammyr],Force Shield,imza (bonus eylem),yalnız durum ikonu: yalnız genel rozet ✦ (effectsView.ts),"evet, öncelik A (A8)",yalnız bağlama: kalkan-kure,A8,Kadim ve taş ejderha
+Gammanair [gammyr],Carrier's Imprint,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Kadim ve taş ejderha
+Gammanair [gammyr],Mount Bond,pasif (binici),yalnız durum ikonu: rozet 💎,hayır (görsel gerekmez),görsel gerekmez,,Kadim ve taş ejderha
+Gammanair [gammyr],Frozen Dread,aura (tur başı),"yalnız durum ikonu: durum döngüsü frightened, rozet 🥶","evet, öncelik A (A4)",yeni: alan-dehset (alan patlaması (yayılım)),A4,Kadim ve taş ejderha
+Gammanair [gammyr],İyileştirme Engeli,aura (imza),genel efekt: aura-altin (efekt-baglama.json aura.varsayilan; engel aurası iyi auralar gibi altın); rozet ⛔,"evet, öncelik B (B2)","yeni: aura-dehset (aura halkası (12 kare, 192 px))",B2,Kadim ve taş ejderha
+Gammanite [gammadrake],Bite,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),"evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Kadim ve taş ejderha
+Gammanite [gammadrake],Tail Lash,saldırı,genel efekt: darbe-kesik (efekt-baglama.json darbe.slashing),"evet, öncelik C (C1)","yeni: vurus-dokunac (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Kadim ve taş ejderha
+Gammanite [gammadrake],Tail,saldırı,genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning),"evet, öncelik C (C1)","yeni: vurus-kuyruk (jeton üstü efekt (tek kare + canlandırma, 256 px); gövde ve yumruk da)",C1,Kadim ve taş ejderha
+Gammanite [gammadrake],Violet Soundwave,nefes (koni),"genel efekt: koni-isik+hue220 (efekt-baglama.json koni.force), itme-toz (efekt-baglama.json itme); jeton filtresi prone (statusFx.ts), çarparsa carpma-sok","evet, öncelik B (B1)",yeni: koni-kuvvet (koni dokusu) (menekşe ton),B1,Kadim ve taş ejderha
+Gammanite [gammadrake],Force Shield,imza (bonus eylem),yalnız durum ikonu: yalnız genel rozet ✦ (effectsView.ts),"evet, öncelik A (A8)",yalnız bağlama: kalkan-kure,A8,Kadim ve taş ejderha
+Gammanite [gammadrake],Tail,efsanevi eylem,genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning),"evet, öncelik C (C1)","yeni: vurus-kuyruk (jeton üstü efekt (tek kare + canlandırma, 256 px); gövde ve yumruk da)",C1,Kadim ve taş ejderha
+Gammanite [gammadrake],Body Sweep,efsanevi eylem,genel efekt: alan-toprak (efekt-baglama.json alanEk.bludgeoning); jeton filtresi prone (statusFx.ts),"evet, öncelik B (B5)",yeni: supurme-yay (alan patlaması (yayılım)),B5,Kadim ve taş ejderha
+Gammanite [gammadrake],Elemental Pulse,efsanevi eylem,genel efekt: alan-kuvvet (efekt-baglama.json alan.force),"evet, öncelik C (C2)",ortak efekt yeterli,C2,Kadim ve taş ejderha
+Gammanite [gammadrake],Carrier's Imprint,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Kadim ve taş ejderha
+Gammanite [gammadrake],Legendary Resistance (3/Day),pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Kadim ve taş ejderha
+Gammanite [gammadrake],Attribute 20 Lock,aura,genel efekt: aura-kirmizi (efekt-baglama.json aura.enemies),"evet, öncelik B (B2)","yeni: aura-mucevher (aura halkası (12 kare, 192 px), hat rengiyle tonlu)",B2,Kadim ve taş ejderha
+Gammanite [gammadrake],Frozen Dread,aura (tur başı),"yalnız durum ikonu: durum döngüsü frightened, rozet 🥶","evet, öncelik A (A4)",yeni: alan-dehset (alan patlaması (yayılım)),A4,Kadim ve taş ejderha
+Gammanite [gammadrake],İyileştirme Engeli,aura (imza),genel efekt: aura-altin (efekt-baglama.json aura.varsayilan; engel aurası iyi auralar gibi altın); rozet ⛔,"evet, öncelik B (B2)","yeni: aura-dehset (aura halkası (12 kare, 192 px))",B2,Kadim ve taş ejderha
+Gammazar [gammawyrm],Bite,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),"evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Kadim ve taş ejderha
+Gammazar [gammawyrm],Tail Lash,saldırı,genel efekt: darbe-kesik (efekt-baglama.json darbe.slashing),"evet, öncelik C (C1)","yeni: vurus-dokunac (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Kadim ve taş ejderha
+Gammazar [gammawyrm],Tail,saldırı,genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning),"evet, öncelik C (C1)","yeni: vurus-kuyruk (jeton üstü efekt (tek kare + canlandırma, 256 px); gövde ve yumruk da)",C1,Kadim ve taş ejderha
+Gammazar [gammawyrm],Violet Soundwave,nefes (koni),"genel efekt: koni-isik+hue220 (efekt-baglama.json koni.force), itme-toz (efekt-baglama.json itme); jeton filtresi prone (statusFx.ts), çarparsa carpma-sok","evet, öncelik B (B1)",yeni: koni-kuvvet (koni dokusu) (menekşe ton),B1,Kadim ve taş ejderha
+Gammazar [gammawyrm],Force Shield,imza (bonus eylem),yalnız durum ikonu: yalnız genel rozet ✦ (effectsView.ts),"evet, öncelik A (A8)",yalnız bağlama: kalkan-kure,A8,Kadim ve taş ejderha
+Gammazar [gammawyrm],Tail,efsanevi eylem,genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning),"evet, öncelik C (C1)","yeni: vurus-kuyruk (jeton üstü efekt (tek kare + canlandırma, 256 px); gövde ve yumruk da)",C1,Kadim ve taş ejderha
+Gammazar [gammawyrm],Body Sweep,efsanevi eylem,genel efekt: alan-toprak (efekt-baglama.json alanEk.bludgeoning); jeton filtresi prone (statusFx.ts),"evet, öncelik B (B5)",yeni: supurme-yay (alan patlaması (yayılım)),B5,Kadim ve taş ejderha
+Gammazar [gammawyrm],Elemental Pulse,efsanevi eylem,genel efekt: alan-kuvvet (efekt-baglama.json alan.force),"evet, öncelik C (C2)",ortak efekt yeterli,C2,Kadim ve taş ejderha
+Gammazar [gammawyrm],Carrier's Imprint,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Kadim ve taş ejderha
+Gammazar [gammawyrm],Legendary Resistance (4/Day),pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Kadim ve taş ejderha
+Gammazar [gammawyrm],Attribute 20 Lock,aura,genel efekt: aura-kirmizi (efekt-baglama.json aura.enemies),"evet, öncelik B (B2)","yeni: aura-mucevher (aura halkası (12 kare, 192 px), hat rengiyle tonlu)",B2,Kadim ve taş ejderha
+Gammazar [gammawyrm],Frozen Dread,aura (tur başı),"yalnız durum ikonu: durum döngüsü frightened, rozet 🥶","evet, öncelik A (A4)",yeni: alan-dehset (alan patlaması (yayılım)),A4,Kadim ve taş ejderha
+Gammazar [gammawyrm],İyileştirme Engeli,aura (imza),genel efekt: aura-altin (efekt-baglama.json aura.varsayilan; engel aurası iyi auralar gibi altın); rozet ⛔,"evet, öncelik B (B2)","yeni: aura-dehset (aura halkası (12 kare, 192 px))",B2,Kadim ve taş ejderha
+Scarecrow [scarecrow],Sickle,saldırı,genel efekt: darbe-kesik (efekt-baglama.json darbe.slashing),"evet, öncelik C (C1)",ortak silah darbesi yeterli,C1,Yeni yaratık
+Scarecrow [scarecrow],Terrifying Glare,bakış,yalnız durum ikonu: durum döngüsü frightened (efekt-sprites.json),"evet, öncelik A (A4)","yeni: goz-bakis (jeton üstü efekt (tek kare + canlandırma, 256 px))",A4,Yeni yaratık
+Scarecrow [scarecrow],False Appearance,pusu / kılık,hiçbir efekt (yalnız günlük),"evet, öncelik A (A11)",yalnız bağlama: donusum-flas,A11,Yeni yaratık
+Orc Hornblower [orc-hornblower],Handaxe,saldırı,genel efekt: darbe-kesik (efekt-baglama.json darbe.slashing),"evet, öncelik C (C1)",ortak silah darbesi yeterli,C1,Yeni yaratık
+Orc Hornblower [orc-hornblower],War Horn,çağırma,genel efekt: cagir-portal (efekt-baglama.json cagir.varsayilan),"evet, öncelik B (B4)","yeni: boru-dalga (jeton üstü efekt (tek kare + canlandırma, 256 px))",B4,Yeni yaratık
+Snatcher [snatcher],Club,saldırı,genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning); durum döngüsü grappled (efekt-sprites.json),"evet, öncelik C (C1)",ortak silah darbesi yeterli,C1,Yeni yaratık
+Snatcher [snatcher],Abduct,saldırı eki,ana vuruşla; durum döngüsü grappled,hayır (görsel gerekmez),görsel gerekmez,,Yeni yaratık
+Snatcher [snatcher],Kidnap,özel (kenar),hiçbir efekt (jeton kaybolur),"evet, öncelik A (A11)",yalnız bağlama: isinlan-cikis,A11,Yeni yaratık
+Yeti [yeti],Claw,saldırı,genel efekt: darbe-kesik (efekt-baglama.json darbe.slashing),"evet, öncelik C (C1)","yeni: vurus-pence (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Yeni yaratık
+Yeti [yeti],Chilling Gaze,nefes (koni),genel efekt: koni-buz (efekt-baglama.json koni.cold); durum döngüsü paralyzed (efekt-sprites.json),"evet, öncelik C (C2)",ortak efekt yeterli,C2,Yeni yaratık
+Yeti [yeti],Snow Camouflage,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Yeni yaratık
+Thorned Tiger [quill-pard],Bite,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),"evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Yeni yaratık
+Thorned Tiger [quill-pard],Claw,saldırı,genel efekt: darbe-kesik (efekt-baglama.json darbe.slashing),"evet, öncelik C (C1)","yeni: vurus-pence (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Yeni yaratık
+Thorned Tiger [quill-pard],Pack Tactics,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Yeni yaratık
+Thorned Tiger [quill-pard],Pounce,saldırı eki,ana vuruşla; filtre prone,hayır (görsel gerekmez),görsel gerekmez,,Yeni yaratık
+Thorned Tiger [quill-pard],Quills,tepki (pasif hasar),hiçbir efekt (yalnız hasar sayısı),"evet, öncelik A (A8)",yalnız bağlama: zemin-dikenli ya da darbe-delme,A8,Yeni yaratık
+Lake Horse [lake-horse],Hooves,saldırı,genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning),"evet, öncelik C (C1)","yeni: vurus-kuyruk (jeton üstü efekt (tek kare + canlandırma, 256 px); gövde ve yumruk da)",C1,Yeni yaratık
+Lake Horse [lake-horse],Bite,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing); durum döngüsü grappled (efekt-sprites.json),"evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Yeni yaratık
+Lake Horse [lake-horse],Lure,yetenek,"genel efekt (yalnız itme tozu): itme-toz (efekt-baglama.json itme); durum döngüsü charmed (efekt-sprites.json), durum döngüsü grappled (efekt-sprites.json), çarparsa carpma-sok","evet, öncelik A (A10)","yeni: cekim-iz (jeton üstü efekt (tek kare + canlandırma, 256 px), yönlü)",A10,Yeni yaratık
+Lake Horse [lake-horse],Amphibious,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Yeni yaratık
+Lake Horse [lake-horse],Adhesive Hide,pasif,yalnız durum ikonu: durum döngüsü grappled,hayır (görsel gerekmez),görsel gerekmez,,Yeni yaratık
+Lake Horse [lake-horse],False Appearance,pusu / kılık,hiçbir efekt (yalnız günlük),"evet, öncelik A (A11)",yalnız bağlama: donusum-flas,A11,Yeni yaratık
+Lake Horse [lake-horse],Adhesive Hide: Touch,pasif,yalnız durum ikonu: durum döngüsü grappled,"evet, öncelik A (A10)",yalnız bağlama: ag,A10,Yeni yaratık
+Lake Horse [lake-horse],Drag Under,özel (tur başı),genel efekt: itme-toz (efekt-baglama.json itme); rozet 🌊 / derinlik,"evet, öncelik A (A7)","yeni: dalis-su (jeton üstü efekt (tek kare + canlandırma, 256 px))",A7,Yeni yaratık
+Bone Serpent [bone-serpent],Bite,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),"evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Yeni yaratık
+Bone Serpent [bone-serpent],Tail,saldırı,"genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning); durum döngüsü restrained (efekt-sprites.json), durum döngüsü grappled (efekt-sprites.json)","evet, öncelik C (C1)","yeni: vurus-kuyruk (jeton üstü efekt (tek kare + canlandırma, 256 px); gövde ve yumruk da)",C1,Yeni yaratık
+Bone Serpent [bone-serpent],Constrict,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Yeni yaratık
+Bone Serpent [bone-serpent],False Appearance,pusu / kılık,hiçbir efekt (yalnız günlük),"evet, öncelik A (A11)",yalnız bağlama: donusum-flas,A11,Yeni yaratık
+Bükrek Hatchling [bukrek-yavrusu],Bite,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing); durum döngüsü grappled (efekt-sprites.json),"evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Yeni yaratık
+Bükrek Hatchling [bukrek-yavrusu],Mandibles,saldırı,genel efekt: darbe-kesik (efekt-baglama.json darbe.slashing),"evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Yeni yaratık
+Bükrek Hatchling [bukrek-yavrusu],Eyeless,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Yeni yaratık
+Ice Lurker [ice-lurker],Bite,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing); durum döngüsü grappled (efekt-sprites.json),"evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Yeni yaratık
+Ice Lurker [ice-lurker],Claw,saldırı,genel efekt: darbe-kesik (efekt-baglama.json darbe.slashing); durum döngüsü grappled (efekt-sprites.json),"evet, öncelik C (C1)","yeni: vurus-pence (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Yeni yaratık
+Ice Lurker [ice-lurker],Amphibious,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Yeni yaratık
+Ice Lurker [ice-lurker],Under the Ice,pusu,"yalnız durum ikonu: durum döngüsü grappled, filtre prone","evet, öncelik A (A7)","yeni: dalis-su (jeton üstü efekt (tek kare + canlandırma, 256 px)) (buz kırığı tonuyla)",A7,Yeni yaratık
+Ash Reptile [ash-reptile],Bite,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),"evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Yeni yaratık
+Ash Reptile [ash-reptile],Claw,saldırı,genel efekt: darbe-kesik (efekt-baglama.json darbe.slashing),"evet, öncelik C (C1)","yeni: vurus-pence (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Yeni yaratık
+Ash Reptile [ash-reptile],Ember Spit,nefes (koni),genel efekt: koni-ates (efekt-baglama.json koni.fire),"evet, öncelik C (C2)",ortak efekt yeterli,C2,Yeni yaratık
+Nazire [nazire],Longsword,saldırı,genel efekt: darbe-kesik (efekt-baglama.json darbe.slashing),"evet, öncelik C (C1)",ortak silah darbesi yeterli,C1,Yeni yaratık
+Nazire [nazire],Slam,saldırı,genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning),"evet, öncelik C (C1)","yeni: vurus-kuyruk (jeton üstü efekt (tek kare + canlandırma, 256 px); gövde ve yumruk da)",C1,Yeni yaratık
+Nazire [nazire],Mirror Copy,özel (savaş başı),yalnız durum ikonu: yalnız genel rozet ✦,"evet, öncelik A (A11)",yalnız bağlama: donusum-flas,A11,Yeni yaratık
+Mora's Company [mora-company],Spear,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),"evet, öncelik C (C1)",ortak silah darbesi yeterli,C1,Yeni yaratık
+Mora's Company [mora-company],Shield Bash,saldırı,genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning),"evet, öncelik C (C1)","yeni: vurus-kuyruk (jeton üstü efekt (tek kare + canlandırma, 256 px); gövde ve yumruk da)",C1,Yeni yaratık
+Mora's Company [mora-company],Company,faz geçişi,yalnız durum ikonu: rozet Ⅱ,"evet, öncelik A (A9)","yeni: faz-patlama (jeton üstü efekt (tek kare + canlandırma, 256 px), tonlu)",A9,Yeni yaratık
+Moss Giant [moss-giant],Slam,saldırı,genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning); durum döngüsü grappled (efekt-sprites.json),"evet, öncelik C (C1)","yeni: vurus-kuyruk (jeton üstü efekt (tek kare + canlandırma, 256 px); gövde ve yumruk da)",C1,Yeni yaratık
+Moss Giant [moss-giant],Log Throw,menzilli saldırı,genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning),"evet, öncelik A (A13)","yeni: mermi-agir (mermi: çapa, kütük, düşman)",A13,Yeni yaratık
+Moss Giant [moss-giant],Grasp,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Yeni yaratık
+Old Friend [yar-i-kadim],Walking Stick,saldırı,genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning),"evet, öncelik C (C1)",ortak silah darbesi yeterli,C1,Yeni yaratık
+Old Friend [yar-i-kadim],Clutching Hands,saldırı,genel efekt: darbe-kesik (efekt-baglama.json darbe.slashing),"evet, öncelik C (C1)","yeni: vurus-pence (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Yeni yaratık
+Old Friend [yar-i-kadim],Old Friend,"özel (savaş başı, ihanet)",yalnız durum ikonu: yalnız genel rozet ✦,"evet, öncelik A (A11)",yalnız bağlama: donusum-flas,A11,Yeni yaratık
+The Hungry Inn [han-i-yagma],Bite,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),"evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Yeni yaratık
+The Hungry Inn [han-i-yagma],Tongue,saldırı,genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning),"evet, öncelik C (C1)","yeni: vurus-dokunac (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Yeni yaratık
+The Hungry Inn [han-i-yagma],Bite,efsanevi eylem,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),"evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Yeni yaratık
+The Hungry Inn [han-i-yagma],Legendary Resistance (1/Day),pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Yeni yaratık
+The Hungry Inn [han-i-yagma],Living Inn,özel (tur başı),hiçbir efekt (yalnız hasar sayısı); kalp cagir-portal ile belirir,"evet, öncelik A (A14)","yeni: mobilya-savrulma (jeton üstü efekt (tek kare + canlandırma, 256 px))",A14,Yeni yaratık
+Drowned Crew [drowned-crew],Cutlass,saldırı,genel efekt: darbe-kesik (efekt-baglama.json darbe.slashing),"evet, öncelik C (C1)",ortak silah darbesi yeterli,C1,Yeni yaratık
+Drowned Crew [drowned-crew],Hook,saldırı,"genel efekt: darbe-delme (efekt-baglama.json darbe.piercing), itme-toz (efekt-baglama.json itme); çarparsa carpma-sok","evet, öncelik A (A10)","yeni: isin-zincir (ışın şeridi (4 kare, 256 px))",A10,Yeni yaratık
+Drowned Crew [drowned-crew],Amphibious,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Yeni yaratık
+Drowned Crew [drowned-crew],Hook Chain,saldırı eki (çekme),genel efekt: itme-toz (efekt-baglama.json itme),"evet, öncelik A (A10)","yeni: isin-zincir (ışın şeridi (4 kare, 256 px))",A10,Yeni yaratık
+Drowned Crew [drowned-crew],Company,faz geçişi,yalnız durum ikonu: rozet Ⅱ,"evet, öncelik A (A9)","yeni: faz-patlama (jeton üstü efekt (tek kare + canlandırma, 256 px), tonlu)",A9,Yeni yaratık
+Bone Keeper [bone-keeper],Claw,saldırı,genel efekt: darbe-kesik (efekt-baglama.json darbe.slashing),"evet, öncelik C (C1)","yeni: vurus-pence (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Yeni yaratık
+Bone Keeper [bone-keeper],Antler Gore,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),"evet, öncelik C (C1)","yeni: vurus-boynuz (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Yeni yaratık
+Bone Keeper [bone-keeper],Raise the Bones,çağırma,genel efekt: cagir-portal (efekt-baglama.json cagir.varsayilan),"evet, öncelik B (B4)",yeni: cagir-kemik (çağırma efekti),B4,Yeni yaratık
+Bone Keeper [bone-keeper],Claw,efsanevi eylem,genel efekt: darbe-kesik (efekt-baglama.json darbe.slashing),"evet, öncelik C (C1)","yeni: vurus-pence (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Yeni yaratık
+Bone Keeper [bone-keeper],Legendary Resistance (2/Day),pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Yeni yaratık
+Chained Colossus [statue-golem],Slam,saldırı,genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning),"evet, öncelik C (C1)","yeni: vurus-kuyruk (jeton üstü efekt (tek kare + canlandırma, 256 px); gövde ve yumruk da)",C1,Yeni yaratık
+Chained Colossus [statue-golem],Chain Sweep,alan saldırısı,genel efekt: alan-toprak (efekt-baglama.json alanEk.bludgeoning),"evet, öncelik B (B5)",yeni: supurme-yay (alan patlaması (yayılım)),B5,Yeni yaratık
+Chained Colossus [statue-golem],Slam,efsanevi eylem,genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning),"evet, öncelik C (C1)","yeni: vurus-kuyruk (jeton üstü efekt (tek kare + canlandırma, 256 px); gövde ve yumruk da)",C1,Yeni yaratık
+Chained Colossus [statue-golem],Legendary Resistance (2/Day),pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Yeni yaratık
+Chained Colossus [statue-golem],Magic Resistance,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Yeni yaratık
+Chained Colossus [statue-golem],Broken Chains,faz geçişi,yalnız durum ikonu: rozet Ⅱ,"evet, öncelik A (A9)","yeni: faz-patlama (jeton üstü efekt (tek kare + canlandırma, 256 px), tonlu)",A9,Yeni yaratık
+Mire Catfish [mire-catfish],Bite,saldırı,"genel efekt: darbe-delme (efekt-baglama.json darbe.piercing); durum döngüsü restrained (efekt-sprites.json), jeton filtresi blinded (statusFx.ts), rozet 👄","evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Yeni yaratık
+Mire Catfish [mire-catfish],Tail,saldırı,genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning),"evet, öncelik C (C1)","yeni: vurus-kuyruk (jeton üstü efekt (tek kare + canlandırma, 256 px); gövde ve yumruk da)",C1,Yeni yaratık
+Mire Catfish [mire-catfish],Shock,alan saldırısı,genel efekt: alan-yildirim (efekt-baglama.json alan.lightning),"evet, öncelik C (C2)",ortak efekt yeterli,C2,Yeni yaratık
+Mire Catfish [mire-catfish],Amphibious,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Yeni yaratık
+Mire Catfish [mire-catfish],Swallow,yutma,"yalnız durum ikonu: rozet 👄 (damageFloats.ts), durum döngüsü restrained, filtre blinded","evet, öncelik A (A6)","yeni: yutma-agiz (jeton üstü efekt (tek kare + canlandırma, 256 px))",A6,Yeni yaratık
+Mire Catfish [mire-catfish],Mud Camouflage,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Yeni yaratık
+Cursed Gladiator [cursed-gladiator],Stocks,saldırı,genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning),"evet, öncelik C (C1)","yeni: vurus-boynuz (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Yeni yaratık
+Cursed Gladiator [cursed-gladiator],Fist,saldırı,genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning),"evet, öncelik C (C1)","yeni: vurus-kuyruk (jeton üstü efekt (tek kare + canlandırma, 256 px); gövde ve yumruk da)",C1,Yeni yaratık
+Cursed Gladiator [cursed-gladiator],Stocks,efsanevi eylem,genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning),"evet, öncelik C (C1)","yeni: vurus-boynuz (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Yeni yaratık
+Cursed Gladiator [cursed-gladiator],Legendary Resistance (1/Day),pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Yeni yaratık
+Cursed Gladiator [cursed-gladiator],Battering Ram,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Yeni yaratık
+Cursed Gladiator [cursed-gladiator],Blind Helm,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Yeni yaratık
+Cursed Gladiator [cursed-gladiator],Battering Ram: Push,saldırı eki,genel efekt: itme-toz (efekt-baglama.json itme),"evet, öncelik C (C2)",ortak efekt yeterli,C2,Yeni yaratık
+Cursed Gladiator [cursed-gladiator],Bound Weapon,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Yeni yaratık
+Cursed King [cursed-king],Rotting Fist,saldırı,genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning),"evet, öncelik C (C1)","yeni: vurus-kuyruk (jeton üstü efekt (tek kare + canlandırma, 256 px); gövde ve yumruk da)",C1,Yeni yaratık
+Cursed King [cursed-king],Claw,saldırı,genel efekt: darbe-buyu (efekt-baglama.json darbe.varsayilan + darbeTon),"evet, öncelik C (C2)",ortak efekt yeterli,C2,Yeni yaratık
+Cursed King [cursed-king],Wail,nefes (koni),genel efekt: koni-isik+hue260 (efekt-baglama.json koni.psychic); durum döngüsü frightened (efekt-sprites.json),"evet, öncelik B (B1)",yeni: koni-psisik (koni dokusu),B1,Yeni yaratık
+Cursed King [cursed-king],Lesser Wail,efsanevi eylem,yalnız durum ikonu: durum döngüsü frightened (efekt-sprites.json),"evet, öncelik A (A4)",yeni: alan-dehset (alan patlaması (yayılım)),A4,Yeni yaratık
+Cursed King [cursed-king],Rotting Fist,efsanevi eylem,genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning),"evet, öncelik C (C1)","yeni: vurus-kuyruk (jeton üstü efekt (tek kare + canlandırma, 256 px); gövde ve yumruk da)",C1,Yeni yaratık
+Cursed King [cursed-king],Legendary Resistance (2/Day),pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Yeni yaratık
+Zulmet [zulmet],Claw,saldırı,genel efekt: darbe-kesik (efekt-baglama.json darbe.slashing),"evet, öncelik C (C1)","yeni: vurus-pence (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Yeni yaratık
+Zulmet [zulmet],Bite,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),"evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Yeni yaratık
+Zulmet [zulmet],Claw,efsanevi eylem,genel efekt: darbe-kesik (efekt-baglama.json darbe.slashing),"evet, öncelik C (C1)","yeni: vurus-pence (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Yeni yaratık
+Zulmet [zulmet],Legendary Resistance (1/Day),pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Yeni yaratık
+Zulmet [zulmet],Lightless,özel (tur başı),hiçbir efekt (ışık katmanı söner; yalnız günlük),"evet, öncelik A (A11)",yalnız bağlama: zemin-kara-halka,A11,Yeni yaratık
+Hullworm [hullworm],Bite,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),"evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Yeni yaratık
+Hullworm [hullworm],Ram,saldırı,genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning),"evet, öncelik C (C1)","yeni: vurus-boynuz (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Yeni yaratık
+Hullworm [hullworm],Beam Sweep,nefes (çizgi),hiçbir efekt (yalnız hasar sayısı ve günlük),"evet, öncelik A (A2)","yeni: isin-toprak (ışın şeridi (4 kare, 256 px))",A2,Yeni yaratık
+Hullworm [hullworm],Amphibious,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Yeni yaratık
+Hullworm [hullworm],Siege Monster,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Yeni yaratık
+Hullworm [hullworm],Beam Armor,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Yeni yaratık
+Hullworm [hullworm],Deck Breaker,özel (geçtiği altıgen),"genel efekt (yalnız renkli altıgen): ""Deck Breaker"" (.spell-zone)","evet, öncelik B (B3)","yeni: zemin-curuk-guverte (zemin dokusu (4 kare, 192 px))",B3,Yeni yaratık
+Cursed Oathbreaker [cursed-oathbreaker],Longsword,saldırı,genel efekt: darbe-kesik (efekt-baglama.json darbe.slashing),"evet, öncelik C (C1)",ortak silah darbesi yeterli,C1,Yeni yaratık
+Cursed Oathbreaker [cursed-oathbreaker],Hooves,saldırı,genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning),"evet, öncelik C (C1)","yeni: vurus-kuyruk (jeton üstü efekt (tek kare + canlandırma, 256 px); gövde ve yumruk da)",C1,Yeni yaratık
+Cursed Oathbreaker [cursed-oathbreaker],Longsword,efsanevi eylem,genel efekt: darbe-kesik (efekt-baglama.json darbe.slashing),"evet, öncelik C (C1)",ortak silah darbesi yeterli,C1,Yeni yaratık
+Cursed Oathbreaker [cursed-oathbreaker],Legendary Resistance (2/Day),pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Yeni yaratık
+Cursed Oathbreaker [cursed-oathbreaker],Trampling Charge,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Yeni yaratık
+Cursed Oathbreaker [cursed-oathbreaker],Aura of Dread,aura (bağlı alan),genel efekt: aura-altin (efekt-baglama.json aura.varsayilan; korku aurası altın çiziliyor),"evet, öncelik B (B2)","yeni: aura-dehset (aura halkası (12 kare, 192 px))",B2,Yeni yaratık
+Cursed Oathbreaker [cursed-oathbreaker],Hooves on the Fallen,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Yeni yaratık
+The Hungry Throne [taht-i-yagma],Bite,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),"evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Yeni yaratık
+The Hungry Throne [taht-i-yagma],Carpet Tongue,saldırı,genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning),"evet, öncelik C (C1)","yeni: vurus-dokunac (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Yeni yaratık
+The Hungry Throne [taht-i-yagma],Bite,efsanevi eylem,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),"evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Yeni yaratık
+The Hungry Throne [taht-i-yagma],Legendary Resistance (2/Day),pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Yeni yaratık
+The Hungry Throne [taht-i-yagma],Living Throne,özel (tur başı),hiçbir efekt (yalnız hasar sayısı); kalp cagir-portal ile belirir,"evet, öncelik A (A14)","yeni: mobilya-savrulma (jeton üstü efekt (tek kare + canlandırma, 256 px))",A14,Yeni yaratık
+Leech Mother [leech-mother],Bite,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing); durum döngüsü grappled (efekt-sprites.json),"evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Yeni yaratık
+Leech Mother [leech-mother],Body Slam,saldırı,genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning),"evet, öncelik C (C1)","yeni: vurus-kuyruk (jeton üstü efekt (tek kare + canlandırma, 256 px); gövde ve yumruk da)",C1,Yeni yaratık
+Leech Mother [leech-mother],Release the Brood,çağırma,genel efekt: cagir-portal (efekt-baglama.json cagir.varsayilan),"evet, öncelik B (B4)",yalnız bağlama: cagir-dogal,B4,Yeni yaratık
+Leech Mother [leech-mother],Bite,efsanevi eylem,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing); durum döngüsü grappled (efekt-sprites.json),"evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Yeni yaratık
+Leech Mother [leech-mother],Amphibious,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Yeni yaratık
+Leech Mother [leech-mother],Legendary Resistance (2/Day),pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Yeni yaratık
+Leech Mother [leech-mother],Latch,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Yeni yaratık
+Leech Mother [leech-mother],Blood Drain,özel (tur başı),genel efekt: iyilestir (efekt-baglama.json iyilestir),"evet, öncelik C (C3)",yalnız bağlama: emme-akis,C3,Yeni yaratık
+Cursed Executioner [cursed-executioner],Greataxe,saldırı,genel efekt: darbe-kesik (efekt-baglama.json darbe.slashing),"evet, öncelik C (C1)",ortak silah darbesi yeterli,C1,Yeni yaratık
+Cursed Executioner [cursed-executioner],Chain,saldırı,genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning),"evet, öncelik A (A10)","yeni: isin-zincir (ışın şeridi (4 kare, 256 px))",A10,Yeni yaratık
+Cursed Executioner [cursed-executioner],Greataxe,efsanevi eylem,genel efekt: darbe-kesik (efekt-baglama.json darbe.slashing),"evet, öncelik C (C1)",ortak silah darbesi yeterli,C1,Yeni yaratık
+Cursed Executioner [cursed-executioner],Legendary Resistance (2/Day),pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Yeni yaratık
+Cursed Executioner [cursed-executioner],Hidden Head,özel (0 can),genel efekt: baş belirirken cagir-portal; kalkışta hiçbir efekt,"evet, öncelik B (B4)",yalnız bağlama: cagir-ruh,B4,Yeni yaratık
+Spelltoad [efsunbaga],Bite,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),"evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Yeni yaratık
+Spelltoad [efsunbaga],Tongue,saldırı,genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning),"evet, öncelik C (C1)","yeni: vurus-dokunac (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Yeni yaratık
+Spelltoad [efsunbaga],Bite,efsanevi eylem,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),"evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Yeni yaratık
+Spelltoad [efsunbaga],Legendary Resistance (2/Day),pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Yeni yaratık
+Spelltoad [efsunbaga],Spell Eater,tepki (büyüye),genel efekt: koruma-kutsama (efekt-baglama.json tempHp),"evet, öncelik C (C3)",yalnız bağlama: emme-akis,C3,Yeni yaratık
+Horned Huntsman [horned-huntsman],Longbow,menzilli saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),"evet, öncelik A (A13)",yalnız bağlama: mermi-ok,A13,Yeni yaratık
+Horned Huntsman [horned-huntsman],Hunting Knife,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),"evet, öncelik C (C1)",ortak silah darbesi yeterli,C1,Yeni yaratık
+Horned Huntsman [horned-huntsman],Quarry Mark,yetenek,"özel efekt: isaret-nisan (efekt-baglama.json buyu.hunters-mark), isaret-nisan (efekt-baglama.json buyu.hunters-mark)",hayır,—,,Yeni yaratık
+Horned Huntsman [horned-huntsman],Hunting Horn,çağırma,genel efekt: cagir-portal (efekt-baglama.json cagir.varsayilan),"evet, öncelik B (B4)","yeni: boru-dalga (jeton üstü efekt (tek kare + canlandırma, 256 px)) + yalnız bağlama: cagir-dogal",B4,Yeni yaratık
+Horned Huntsman [horned-huntsman],Longbow,efsanevi eylem,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),"evet, öncelik A (A13)",yalnız bağlama: mermi-ok,A13,Yeni yaratık
+Horned Huntsman [horned-huntsman],Vanish,efsanevi eylem,"genel efekt: isinlan-cikis (efekt-baglama.json isinlan.cikis), isinlan-giris (efekt-baglama.json isinlan.giris)","evet, öncelik C (C2)",ortak efekt yeterli,C2,Yeni yaratık
+Horned Huntsman [horned-huntsman],Legendary Resistance (2/Day),pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Yeni yaratık
+Horned Huntsman [horned-huntsman],Hide,bonus eylem,yalnız durum ikonu: gizlenme görünümü (ortak Hide),hayır (görsel gerekmez),görsel gerekmez,,Yeni yaratık
+Horned Huntsman [horned-huntsman],Forest Only,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Yeni yaratık
+Cursed Judge [cursed-judge],Scepter,saldırı,genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning),"evet, öncelik C (C1)",ortak silah darbesi yeterli,C1,Yeni yaratık
+Cursed Judge [cursed-judge],Grasp,saldırı,genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning),"evet, öncelik C (C1)","yeni: vurus-pence (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Yeni yaratık
+Cursed Judge [cursed-judge],Scepter,efsanevi eylem,genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning),"evet, öncelik C (C1)",ortak silah darbesi yeterli,C1,Yeni yaratık
+Cursed Judge [cursed-judge],Legendary Resistance (2/Day),pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Yeni yaratık
+Cursed Judge [cursed-judge],Edict,özel (tur başı) ve ceza,yalnız durum ikonu: yalnız genel rozet ✦; ceza hasarında yalnız sayı,"evet, öncelik A (A11)","yeni: ferman-tomar (jeton üstü efekt (tek kare + canlandırma, 256 px))",A11,Yeni yaratık
+Maelstrom Maw [maelstrom-maw],Bite,saldırı,"genel efekt: darbe-delme (efekt-baglama.json darbe.piercing); durum döngüsü restrained (efekt-sprites.json), jeton filtresi blinded (statusFx.ts), rozet 👄","evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Yeni yaratık
+Maelstrom Maw [maelstrom-maw],Tendril,saldırı,genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning); durum döngüsü grappled (efekt-sprites.json),"evet, öncelik C (C1)","yeni: vurus-dokunac (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Yeni yaratık
+Maelstrom Maw [maelstrom-maw],Anchor Fling,menzilli saldırı,genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning),"evet, öncelik A (A13)","yeni: mermi-agir (mermi: çapa, kütük, düşman)",A13,Yeni yaratık
+Maelstrom Maw [maelstrom-maw],Tendril,efsanevi eylem,genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning); durum döngüsü grappled (efekt-sprites.json),"evet, öncelik C (C1)","yeni: vurus-dokunac (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Yeni yaratık
+Maelstrom Maw [maelstrom-maw],Undertow,efsanevi eylem,hiçbir efekt; çarparsa carpma-sok (yalnız hasar sayısı ve günlük),"evet, öncelik A (A10)","yeni: cekim-iz (jeton üstü efekt (tek kare + canlandırma, 256 px), yönlü)",A10,Yeni yaratık
+Maelstrom Maw [maelstrom-maw],Amphibious,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Yeni yaratık
+Maelstrom Maw [maelstrom-maw],Legendary Resistance (2/Day),pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Yeni yaratık
+Maelstrom Maw [maelstrom-maw],Maelstrom,aura (çekme),"genel efekt: aura-kirmizi (efekt-baglama.json aura.enemies), çekilende itme-toz","evet, öncelik B (B2)","yeni: aura-girdap (aura halkası (12 kare, 192 px))",B2,Yeni yaratık
+Maelstrom Maw [maelstrom-maw],Swallow,yutma,"yalnız durum ikonu: rozet 👄 (damageFloats.ts), durum döngüsü restrained, filtre blinded","evet, öncelik A (A6)","yeni: yutma-agiz (jeton üstü efekt (tek kare + canlandırma, 256 px))",A6,Yeni yaratık
+Walking Grove [walking-grove],Branch Slam,saldırı,genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning),"evet, öncelik C (C1)","yeni: vurus-kuyruk (jeton üstü efekt (tek kare + canlandırma, 256 px); gövde ve yumruk da)",C1,Yeni yaratık
+Walking Grove [walking-grove],Root Lash,saldırı,"genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning); durum döngüsü restrained (efekt-sprites.json), durum döngüsü grappled (efekt-sprites.json)","evet, öncelik C (C1)","yeni: vurus-dokunac (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Yeni yaratık
+Walking Grove [walking-grove],Boulder Throw,menzilli saldırı,genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning),"evet, öncelik A (A13)",yeni: mermi-kaya (mermi),A13,Yeni yaratık
+Walking Grove [walking-grove],Release the Birds,çağırma,genel efekt: cagir-portal (efekt-baglama.json cagir.varsayilan),"evet, öncelik B (B4)",yalnız bağlama: cagir-dogal,B4,Yeni yaratık
+Walking Grove [walking-grove],Branch Slam,efsanevi eylem,genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning),"evet, öncelik C (C1)","yeni: vurus-kuyruk (jeton üstü efekt (tek kare + canlandırma, 256 px); gövde ve yumruk da)",C1,Yeni yaratık
+Walking Grove [walking-grove],Legendary Resistance (2/Day),pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Yeni yaratık
+Walking Grove [walking-grove],Tangled Roots,aura (bağlı alan),genel efekt: aura-altin (efekt-baglama.json aura.varsayilan),"evet, öncelik B (B2)",yalnız bağlama: zemin-bitki,B2,Yeni yaratık
+Walking Grove [walking-grove],Root Snare,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Yeni yaratık
+Cursed Jailer [cursed-jailer],Cage Slam,saldırı,genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning),"evet, öncelik C (C1)","yeni: vurus-kuyruk (jeton üstü efekt (tek kare + canlandırma, 256 px); gövde ve yumruk da)",C1,Yeni yaratık
+Cursed Jailer [cursed-jailer],Chain,saldırı,"genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning); durum döngüsü restrained (efekt-sprites.json), durum döngüsü grappled (efekt-sprites.json)","evet, öncelik A (A10)","yeni: isin-zincir (ışın şeridi (4 kare, 256 px))",A10,Yeni yaratık
+Cursed Jailer [cursed-jailer],Cage Slam,efsanevi eylem,genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning),"evet, öncelik C (C1)","yeni: vurus-kuyruk (jeton üstü efekt (tek kare + canlandırma, 256 px); gövde ve yumruk da)",C1,Yeni yaratık
+Cursed Jailer [cursed-jailer],Legendary Resistance (3/Day),pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Yeni yaratık
+Cursed Jailer [cursed-jailer],Cage,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Yeni yaratık
+Cursed Jailer [cursed-jailer],Blindsight,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Yeni yaratık
+Choir of Oblivion [koro-yi-nisyan],Bite,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing); durum döngüsü grappled (efekt-sprites.json),"evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Yeni yaratık
+Choir of Oblivion [koro-yi-nisyan],Slam,saldırı,genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning),"evet, öncelik C (C1)","yeni: vurus-kuyruk (jeton üstü efekt (tek kare + canlandırma, 256 px); gövde ve yumruk da)",C1,Yeni yaratık
+Choir of Oblivion [koro-yi-nisyan],Frost Breath,nefes (koni),genel efekt: koni-buz (efekt-baglama.json koni.cold),"evet, öncelik C (C2)",ortak efekt yeterli,C2,Yeni yaratık
+Choir of Oblivion [koro-yi-nisyan],Bite,efsanevi eylem,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing); durum döngüsü grappled (efekt-sprites.json),"evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Yeni yaratık
+Choir of Oblivion [koro-yi-nisyan],Legendary Resistance (3/Day),pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Yeni yaratık
+Choir of Oblivion [koro-yi-nisyan],Song of Oblivion,aura,genel efekt: aura-kirmizi (efekt-baglama.json aura.enemies); rozet 🎵,"evet, öncelik B (B2)","yeni: aura-nota (aura halkası (12 kare, 192 px))",B2,Yeni yaratık
+Choir of Oblivion [koro-yi-nisyan],Burning Note,tepki,"hiçbir efekt (save_resolved, bağlaması yok; yalnız hasar sayısı)","evet, öncelik A (A3)",yalnız bağlama: alan-ates,A3,Yeni yaratık
+Choir of Oblivion [koro-yi-nisyan],Deaf to the Song,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Yeni yaratık
+Choir of Oblivion [koro-yi-nisyan],Nine Voices,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Yeni yaratık
+Choir of Oblivion [koro-yi-nisyan],Relentless,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Yeni yaratık
+Gonca-i Bükrek [gonca-i-bukrek],Bite,saldırı,"genel efekt: darbe-delme (efekt-baglama.json darbe.piercing); durum döngüsü restrained (efekt-sprites.json), jeton filtresi blinded (statusFx.ts), rozet 👄","evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Yeni yaratık
+Gonca-i Bükrek [gonca-i-bukrek],Body Slam,saldırı,genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning),"evet, öncelik C (C1)","yeni: vurus-kuyruk (jeton üstü efekt (tek kare + canlandırma, 256 px); gövde ve yumruk da)",C1,Yeni yaratık
+Gonca-i Bükrek [gonca-i-bukrek],Sand Spray,nefes (koni),genel efekt: koni-isik (efekt-baglama.json koni.varsayilan),"evet, öncelik B (B1)",yeni: koni-toprak (koni dokusu),B1,Yeni yaratık
+Gonca-i Bükrek [gonca-i-bukrek],Bite,efsanevi eylem,"genel efekt: darbe-delme (efekt-baglama.json darbe.piercing); durum döngüsü restrained (efekt-sprites.json), jeton filtresi blinded (statusFx.ts), rozet 👄","evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Yeni yaratık
+Gonca-i Bükrek [gonca-i-bukrek],Legendary Resistance (4/Day),pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Yeni yaratık
+Gonca-i Bükrek [gonca-i-bukrek],Eyeless,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Yeni yaratık
+Gonca-i Bükrek [gonca-i-bukrek],Swallow,yutma,"yalnız durum ikonu: rozet 👄 (damageFloats.ts), durum döngüsü restrained, filtre blinded","evet, öncelik A (A6)","yeni: yutma-agiz (jeton üstü efekt (tek kare + canlandırma, 256 px))",A6,Yeni yaratık
+Gonca-i Bükrek [gonca-i-bukrek],The Bloom Opens,faz geçişi,yalnız durum ikonu: rozet Ⅱ,"evet, öncelik A (A9)","yeni: faz-patlama (jeton üstü efekt (tek kare + canlandırma, 256 px), tonlu)",A9,Yeni yaratık
+Gonca-i Bükrek [gonca-i-bukrek],Bükrek Coils,özel (savaş başı),genel efekt: cagir-portal (efekt-baglama.json cagir.varsayilan),"evet, öncelik B (B4)",yalnız kazma-toprak (A7),B4,Yeni yaratık
+Tuskwolf [tuskwolf],Bite,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing); jeton filtresi prone (statusFx.ts),"evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Füzyon
+Tuskwolf [tuskwolf],Gore,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),"evet, öncelik C (C1)","yeni: vurus-boynuz (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Füzyon
+Tuskwolf [tuskwolf],Pack Tactics,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Füzyon
+Tuskwolf [tuskwolf],Bloodied Fury,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Füzyon
+Finjaw [finjaw],Bite (Crocodile),saldırı,"genel efekt: darbe-delme (efekt-baglama.json darbe.piercing); durum döngüsü restrained (efekt-sprites.json), durum döngüsü grappled (efekt-sprites.json)","evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Füzyon
+Finjaw [finjaw],Bite (Reef Shark),saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),"evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Füzyon
+Finjaw [finjaw],Hold Breath,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Füzyon
+Finjaw [finjaw],Pack Tactics,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Füzyon
+Sky Jackal [sky-jackal],Bite,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),"evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Füzyon
+Sky Jackal [sky-jackal],Beak,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),"evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Füzyon
+Sky Jackal [sky-jackal],Pack Tactics,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Füzyon
+Stingbadger [stingbadger],Bite,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),"evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Füzyon
+Stingbadger [stingbadger],Sting,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),"evet, öncelik C (C1)","yeni: vurus-kuyruk (jeton üstü efekt (tek kare + canlandırma, 256 px); gövde ve yumruk da)",C1,Füzyon
+Hornbear [hornbear],Rend,saldırı,genel efekt: darbe-kesik (efekt-baglama.json darbe.slashing),"evet, öncelik C (C1)","yeni: vurus-pence (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Füzyon
+Hornbear [hornbear],Ram,saldırı,genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning),"evet, öncelik C (C1)","yeni: vurus-boynuz (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Füzyon
+Snapjaw [snapjaw],Bite (Archelon),saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),"evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Füzyon
+Snapjaw [snapjaw],Bite (Giant Crocodile),saldırı,"genel efekt: darbe-delme (efekt-baglama.json darbe.piercing); durum döngüsü restrained (efekt-sprites.json), durum döngüsü grappled (efekt-sprites.json)","evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Füzyon
+Snapjaw [snapjaw],Amphibious,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Füzyon
+Snapjaw [snapjaw],Hold Breath,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Füzyon
+Rat Hyena [rat-hyena],Bite (Hyena),saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),"evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Füzyon
+Rat Hyena [rat-hyena],Bite (Giant Rat),saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),"evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Füzyon
+Rat Hyena [rat-hyena],Pack Tactics,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Füzyon
+Bogmaw [bogmaw],Bite (Hippopotamus),saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),"evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Füzyon
+Bogmaw [bogmaw],Bite (Giant Frog),saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing); durum döngüsü grappled (efekt-sprites.json),"evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Füzyon
+Bogmaw [bogmaw],Hold Breath,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Füzyon
+Bogmaw [bogmaw],Amphibious,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Füzyon
+Reachhorse [reachhorse],Ram,saldırı,genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning),"evet, öncelik C (C1)","yeni: vurus-boynuz (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Füzyon
+Reachhorse [reachhorse],Tentacles,saldırı,genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning),"evet, öncelik C (C1)","yeni: vurus-dokunac (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Füzyon
+Reachhorse [reachhorse],Water Breathing,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Füzyon
+Reachhorse [reachhorse],Compression,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Füzyon
+Tuskbear [tuskbear],Gore,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),"evet, öncelik C (C1)","yeni: vurus-boynuz (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Füzyon
+Tuskbear [tuskbear],Bite,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),"evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Füzyon
+Owlwolf [owlwolf],Bite,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing); jeton filtresi prone (statusFx.ts),"evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Füzyon
+Owlwolf [owlwolf],Talons,saldırı,genel efekt: darbe-kesik (efekt-baglama.json darbe.slashing),"evet, öncelik C (C1)","yeni: vurus-pence (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Füzyon
+Owlwolf [owlwolf],Pack Tactics,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Füzyon
+Owlwolf [owlwolf],Flyby,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Füzyon
+Skyelk [skyelk],Ram,saldırı,genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning),"evet, öncelik C (C1)","yeni: vurus-boynuz (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Füzyon
+Skyelk [skyelk],Talons,saldırı,genel efekt: darbe-kesik (efekt-baglama.json darbe.slashing),"evet, öncelik C (C1)","yeni: vurus-pence (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Füzyon
+Hornfang [hornfang],Rend,saldırı,genel efekt: darbe-kesik (efekt-baglama.json darbe.slashing),"evet, öncelik C (C1)","yeni: vurus-pence (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Füzyon
+Hornfang [hornfang],Ram,saldırı,genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning),"evet, öncelik C (C1)","yeni: vurus-boynuz (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Füzyon
+Hornfang [hornfang],Running Leap,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Füzyon
+Burrowboar [burrowboar],Gore,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),"evet, öncelik C (C1)","yeni: vurus-boynuz (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Füzyon
+Burrowboar [burrowboar],Bite,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),"evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Füzyon
+Burrowboar [burrowboar],Bloodied Fury,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Füzyon
+Chameleape [chameleape],Fist,saldırı,genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning),"evet, öncelik C (C1)","yeni: vurus-kuyruk (jeton üstü efekt (tek kare + canlandırma, 256 px); gövde ve yumruk da)",C1,Füzyon
+Chameleape [chameleape],Bite,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),"evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Füzyon
+Chameleape [chameleape],Spider Climb,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Füzyon
+Carrion Raptor [carrion-raptor],Bite,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),"evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Füzyon
+Carrion Raptor [carrion-raptor],Beak,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),"evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Füzyon
+Carrion Raptor [carrion-raptor],Pack Tactics,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Füzyon
+Ravenbaboon [ravenbaboon],Bite,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),"evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Füzyon
+Ravenbaboon [ravenbaboon],Beak,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),"evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Füzyon
+Ravenbaboon [ravenbaboon],Pack Tactics,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Füzyon
+Ravenbaboon [ravenbaboon],Mimicry,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Füzyon
+Emberscorp [emberscorp],Sting,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),"evet, öncelik C (C1)","yeni: vurus-kuyruk (jeton üstü efekt (tek kare + canlandırma, 256 px); gövde ve yumruk da)",C1,Füzyon
+Emberscorp [emberscorp],Bite,saldırı,genel efekt: darbe-buyu (efekt-baglama.json darbe.varsayilan + darbeTon),"evet, öncelik C (C2)",ortak efekt yeterli,C2,Füzyon
+Emberscorp [emberscorp],Illumination,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Füzyon
+Silkbat [silkbat],Bite (Bat),saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),"evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Füzyon
+Silkbat [silkbat],Bite (Spider),saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),"evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Füzyon
+Silkbat [silkbat],Spider Climb,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Füzyon
+Horned Tyrant [horned-tyrant],Bite,saldırı,"genel efekt: darbe-delme (efekt-baglama.json darbe.piercing); durum döngüsü restrained (efekt-sprites.json), durum döngüsü grappled (efekt-sprites.json)","evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Füzyon
+Horned Tyrant [horned-tyrant],Gore,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),"evet, öncelik C (C1)","yeni: vurus-boynuz (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Füzyon
+Lanternfin [lanternfin],Bite (Dolphin),saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),"evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Füzyon
+Lanternfin [lanternfin],Bite (Anglerfish),saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),"evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Füzyon
+Lanternfin [lanternfin],Pack Tactics,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Füzyon
+Lanternfin [lanternfin],Water Breathing,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Füzyon
+Camel Bird [kiwi-camel],Bite,saldırı,genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning),"evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Füzyon
+Camel Bird [kiwi-camel],Talons,saldırı,genel efekt: darbe-kesik (efekt-baglama.json darbe.slashing),"evet, öncelik C (C1)","yeni: vurus-pence (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Füzyon
+Bearhound [bearhound],Rend,saldırı,genel efekt: darbe-kesik (efekt-baglama.json darbe.slashing),"evet, öncelik C (C1)","yeni: vurus-pence (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Füzyon
+Bearhound [bearhound],Bite,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing); jeton filtresi prone (statusFx.ts),"evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Füzyon
+Trunk Penguin [trunk-penguin],Gore,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),"evet, öncelik C (C1)","yeni: vurus-boynuz (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Füzyon
+Trunk Penguin [trunk-penguin],Claw,saldırı,genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning),"evet, öncelik C (C1)","yeni: vurus-pence (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Füzyon
+Trunk Penguin [trunk-penguin],Amphibious,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Füzyon
+Hornback Ape [hornback-ape],Fist,saldırı,genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning),"evet, öncelik C (C1)","yeni: vurus-kuyruk (jeton üstü efekt (tek kare + canlandırma, 256 px); gövde ve yumruk da)",C1,Füzyon
+Hornback Ape [hornback-ape],Gore,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),"evet, öncelik C (C1)","yeni: vurus-boynuz (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Füzyon
+Dusk Panther [dusk-panther],Rend,saldırı,genel efekt: darbe-kesik (efekt-baglama.json darbe.slashing),"evet, öncelik C (C1)","yeni: vurus-pence (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Füzyon
+Dusk Panther [dusk-panther],Bite,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),"evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Füzyon
+Ant Zebra [ant-zebra],Sting,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),"evet, öncelik C (C1)","yeni: vurus-kuyruk (jeton üstü efekt (tek kare + canlandırma, 256 px); gövde ve yumruk da)",C1,Füzyon
+Ant Zebra [ant-zebra],Hooves,saldırı,genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning),"evet, öncelik C (C1)","yeni: vurus-kuyruk (jeton üstü efekt (tek kare + canlandırma, 256 px); gövde ve yumruk da)",C1,Füzyon
+Web Tiger [web-tiger],Bite,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),"evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Füzyon
+Web Tiger [web-tiger],Rend,saldırı,genel efekt: darbe-kesik (efekt-baglama.json darbe.slashing),"evet, öncelik C (C1)","yeni: vurus-pence (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Füzyon
+Web Tiger [web-tiger],Spider Climb,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Füzyon
+Web Tiger [web-tiger],Pack Tactics,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Füzyon
+Armored Platypus [platypus-croc],Bite (Crocodile),saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),"evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Füzyon
+Armored Platypus [platypus-croc],Bite (Platypus),saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),"evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Füzyon
+Whale Cow [whale-cow],Hooves,saldırı,genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning),"evet, öncelik C (C1)","yeni: vurus-kuyruk (jeton üstü efekt (tek kare + canlandırma, 256 px); gövde ve yumruk da)",C1,Füzyon
+Whale Cow [whale-cow],Bite,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),"evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Füzyon
+Whale Cow [whale-cow],Hold Breath,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Füzyon
+Tentacle Cat [tentacle-cat],Scratch,saldırı,genel efekt: darbe-kesik (efekt-baglama.json darbe.slashing),"evet, öncelik C (C1)","yeni: vurus-kuyruk (jeton üstü efekt (tek kare + canlandırma, 256 px); gövde ve yumruk da)",C1,Füzyon
+Tentacle Cat [tentacle-cat],Tentacles,saldırı,"genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning); durum döngüsü restrained (efekt-sprites.json), durum döngüsü grappled (efekt-sprites.json)","evet, öncelik C (C1)","yeni: vurus-dokunac (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Füzyon
+Tentacle Cat [tentacle-cat],Jumper,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Füzyon
+Tentacle Cat [tentacle-cat],Water Breathing,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Füzyon
+Flamingo Giraffe [flamingo-giraffe],Bite,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),"evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Füzyon
+Flamingo Giraffe [flamingo-giraffe],Ram,saldırı,genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning),"evet, öncelik C (C1)","yeni: vurus-boynuz (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Füzyon
+Angora Budgie [angora-budgie],Bite,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),"evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Füzyon
+Angora Budgie [angora-budgie],Talons,saldırı,genel efekt: darbe-kesik (efekt-baglama.json darbe.slashing),"evet, öncelik C (C1)","yeni: vurus-pence (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Füzyon
+Angora Budgie [angora-budgie],Agile,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Füzyon
+Armored Ostrich [armor-ostrich],Bite,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing); durum döngüsü poison (efekt-sprites.json),"evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Füzyon
+Armored Ostrich [armor-ostrich],Beak,saldırı,genel efekt: darbe-kesik (efekt-baglama.json darbe.slashing),"evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Füzyon
+Parrot Moray [parrot-moray],Bite,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),"evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Füzyon
+Parrot Moray [parrot-moray],Water Breathing,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Füzyon
+Walrus Yak [walrus-yak],Bite,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),"evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Füzyon
+Walrus Yak [walrus-yak],Hooves,saldırı,genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning),"evet, öncelik C (C1)","yeni: vurus-kuyruk (jeton üstü efekt (tek kare + canlandırma, 256 px); gövde ve yumruk da)",C1,Füzyon
+Walrus Yak [walrus-yak],Hold Breath,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Füzyon
+Walrus Yak [walrus-yak],Beast of Burden,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Füzyon
+Toucan Tapir [toucan-tapir],Talons,saldırı,genel efekt: darbe-kesik (efekt-baglama.json darbe.slashing),"evet, öncelik C (C1)","yeni: vurus-pence (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Füzyon
+Toucan Tapir [toucan-tapir],Hooves,saldırı,genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning),"evet, öncelik C (C1)","yeni: vurus-kuyruk (jeton üstü efekt (tek kare + canlandırma, 256 px); gövde ve yumruk da)",C1,Füzyon
+Capy Snapper [capy-snapper],Bite,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),"evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Füzyon
+Capy Snapper [capy-snapper],Claw,saldırı,genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning); durum döngüsü grappled (efekt-sprites.json),"evet, öncelik C (C1)","yeni: vurus-pence (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Füzyon
+Capy Snapper [capy-snapper],Amphibious,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Füzyon
+Olm Moray [olm-moray],Bite (Olm),saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),"evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Füzyon
+Olm Moray [olm-moray],Bite (Moray eel),saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),"evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Füzyon
+Olm Moray [olm-moray],Amphibious,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Füzyon
+Secretary Cheetah [cheetah-secretary],Bite,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),"evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Füzyon
+Secretary Cheetah [cheetah-secretary],Gouge,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing); durum döngüsü poison (efekt-sprites.json),"evet, öncelik C (C1)","yeni: vurus-kuyruk (jeton üstü efekt (tek kare + canlandırma, 256 px); gövde ve yumruk da)",C1,Füzyon
+Secretary Cheetah [cheetah-secretary],Pack Tactics,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Füzyon
+Mole Cuttle [mole-cuttle],Bite (Mole),saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),"evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Füzyon
+Mole Cuttle [mole-cuttle],Bite (Cuttlefish),saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),"evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Füzyon
+Eagle Horse [eagle-horse],Rend,saldırı,genel efekt: darbe-kesik (efekt-baglama.json darbe.slashing),"evet, öncelik C (C1)","yeni: vurus-pence (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Füzyon
+Eagle Horse [eagle-horse],Hooves,saldırı,genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning),"evet, öncelik C (C1)","yeni: vurus-kuyruk (jeton üstü efekt (tek kare + canlandırma, 256 px); gövde ve yumruk da)",C1,Füzyon
+Kanga Chimp [kanga-chimp],Kick,saldırı,genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning),"evet, öncelik C (C1)","yeni: vurus-kuyruk (jeton üstü efekt (tek kare + canlandırma, 256 px); gövde ve yumruk da)",C1,Füzyon
+Kanga Chimp [kanga-chimp],Fist,saldırı,genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning),"evet, öncelik C (C1)","yeni: vurus-kuyruk (jeton üstü efekt (tek kare + canlandırma, 256 px); gövde ve yumruk da)",C1,Füzyon
+Sheep Wolf [wolf-sheep],Bite,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),"evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Füzyon
+Sheep Wolf [wolf-sheep],Ram,saldırı,genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning),"evet, öncelik C (C1)","yeni: vurus-boynuz (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Füzyon
+Sheep Wolf [wolf-sheep],Agile,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Füzyon
+Komodo Salamander [komodo-salamander],Bite (Komodo dragon),saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),"evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Füzyon
+Komodo Salamander [komodo-salamander],Bite (Salamander),saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),"evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Füzyon
+Komodo Salamander [komodo-salamander],Spider Climb,pasif,hiçbir efekt,hayır (görsel gerekmez),görsel gerekmez,,Füzyon
+Giant Mosquito [giant-mosquito],Proboscis,saldırı,"genel efekt: darbe-delme (efekt-baglama.json darbe.piercing), isinlan-cikis (efekt-baglama.json isinlan.cikis), isinlan-giris (efekt-baglama.json isinlan.giris)","evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Füzyon
+Al-İha Mora [mora],Quarterstaff,silah saldırısı,genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning),"evet, öncelik C (C1)",ortak silah darbesi yeterli,C1,Kâğıt boss
+Al-İha Mora [mora],Unarmed Strike,silah saldırısı,genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning),"evet, öncelik C (C1)","yeni: vurus-kuyruk (jeton üstü efekt (tek kare + canlandırma, 256 px); gövde ve yumruk da)",C1,Kâğıt boss
+Al-İha Mora [mora],Psychic Lance,efsanevi eylem,hiçbir efekt (yalnız hasar sayısı ve günlük),"evet, öncelik A (A1)","yeni: isin-psisik (ışın şeridi (4 kare, 256 px))",A1,Kâğıt boss
+Al-İha Mora [mora],Shadow Slip,efsanevi eylem,"genel efekt: isinlan-cikis (efekt-baglama.json isinlan.cikis), isinlan-giris (efekt-baglama.json isinlan.giris)","evet, öncelik C (C2)",ortak efekt yeterli,C2,Kâğıt boss
+Al-İha Mora [mora],Century Lullaby,efsanevi eylem,genel efekt: koni-isik+hue260 (efekt-baglama.json koni.psychic); durum döngüsü frightened (efekt-sprites.json),"evet, öncelik B (B1)",yeni: koni-psisik (koni dokusu),B1,Kâğıt boss
+Al-İha Mora [mora],Çatlayan Mühür (Faz 2),faz geçişi,yalnız durum ikonu: rozet Ⅱ; geçişte görsel yok,"evet, öncelik A (A9)","yeni: faz-patlama (jeton üstü efekt (tek kare + canlandırma, 256 px), tonlu)",A9,Kâğıt boss
+Al-İha Mora [mora],Korku Beslemesi (Abandoned Phylactery Pendulum),aura (eşya),genel efekt: aura-kirmizi (efekt-baglama.json aura.enemies),"evet, öncelik B (B2)","yeni: aura-kabus (aura halkası (12 kare, 192 px))",B2,Kâğıt boss
+Al-İha Mora [mora],Zihin Bükücü (zihin atlama),imza (bonus eylem),yalnız durum ikonu: rozet 👤 / 🧠 (mind_jump fxShots'ta yok),"evet, öncelik A (A11)","yalnız bağlama: emme-akis, donusum-flas",A11,Kâğıt boss
+Al-İha Mora [mora],Fire Bolt,büyü,özel efekt: mermi-kure (efekt-baglama.json buyu.fire-bolt),hayır,—,,Kâğıt boss
+Al-İha Mora [mora],Ray of Frost,büyü,özel efekt: isin-buz (efekt-baglama.json buyu.ray-of-frost),hayır,—,,Kâğıt boss
+Al-İha Mora [mora],Shocking Grasp,büyü,"genel efekt: darbe-buyu (efekt-baglama.json, hasar türünden)","evet, öncelik C (C2)",ortak efekt yeterli,C2,Kâğıt boss
+Al-İha Mora [mora],Chill Touch,büyü,özel efekt: hedef-iskelet-el (efekt-baglama.json buyu.chill-touch),hayır,—,,Kâğıt boss
+Al-İha Mora [mora],Minor Illusion,büyü,savaş dışı,hayır (savaş dışı),görsel gerekmez,,Kâğıt boss
+Al-İha Mora [mora],Shield,büyü (tepki),özel efekt: koruma-kalkan (efekt-baglama.json buyu.shield),hayır,—,,Kâğıt boss
+Al-İha Mora [mora],Magic Missile,büyü,özel efekt: mermi-ok (efekt-baglama.json buyu.magic-missile),hayır,—,,Kâğıt boss
+Al-İha Mora [mora],Misty Step,büyü,özel efekt: isinlan-sis (efekt-baglama.json buyu.misty-step),hayır,—,,Kâğıt boss
+Al-İha Mora [mora],Hold Person,büyü,özel efekt: rozet-tutma (efekt-baglama.json buyu.hold-person),hayır,—,,Kâğıt boss
+Al-İha Mora [mora],Mind Spike,büyü,özel efekt: alan-psisik (efekt-baglama.json buyu.mind-spike),hayır,—,,Kâğıt boss
+Al-İha Mora [mora],Mirror Image,büyü,özel efekt: donusum-flas (efekt-baglama.json buyu.mirror-image),hayır,—,,Kâğıt boss
+Al-İha Mora [mora],Counterspell,büyü (tepki),özel efekt: iptal-muhur (efekt-baglama.json buyu.counterspell),hayır,—,,Kâğıt boss
+Al-İha Mora [mora],Fear,büyü,özel efekt: koni-yesil (efekt-baglama.json buyu.fear),hayır,—,,Kâğıt boss
+Al-İha Mora [mora],Hypnotic Pattern,büyü,özel efekt: rozet-hipnoz (efekt-baglama.json buyu.hypnotic-pattern),hayır,—,,Kâğıt boss
+Al-İha Mora [mora],Dispel Magic,büyü,özel efekt: iptal-muhur (efekt-baglama.json buyu.dispel-magic),hayır,—,,Kâğıt boss
+Al-İha Mora [mora],Phantasmal Killer,büyü,özel efekt: alan-psisik (efekt-baglama.json buyu.phantasmal-killer),hayır,—,,Kâğıt boss
+Al-İha Mora [mora],Greater Invisibility,büyü,özel efekt: rozet-gorunmezlik (efekt-baglama.json buyu.greater-invisibility),hayır,—,,Kâğıt boss
+Al-İha Mora [mora],Confusion,büyü,özel efekt: alan-psisik (efekt-baglama.json buyu.confusion),hayır,—,,Kâğıt boss
+Al-İha Mora [mora],Hold Monster,büyü,özel efekt: rozet-tutma (efekt-baglama.json buyu.hold-monster),hayır,—,,Kâğıt boss
+Al-İha Mora [mora],Dominate Person,büyü,özel efekt: kristal (efekt-baglama.json buyu.dominate-person),hayır,—,,Kâğıt boss
+Al-İha Mora [mora],Eyebite,büyü,"yalnız durum ikonu: jeton filtresi unconscious, prone","evet, öncelik A (A4)",yalnız bağlama: goz-nabiz,A4,Kâğıt boss
+Al-İha Mora [mora],Mass Suggestion,büyü,özel efekt: rozet-hipnoz (efekt-baglama.json buyu.mass-suggestion),hayır,—,,Kâğıt boss
+Al-İha Mora [mora],Forcecage,büyü,özel efekt: kafes (efekt-baglama.json buyu.forcecage),hayır,—,,Kâğıt boss
+Al-İha Mora [mora],Sorcerous Burst,büyü,özel efekt: mermi-kivilcim (efekt-baglama.json buyu.sorcerous-burst),hayır,—,,Kâğıt boss
+Al-İha Mora [mora],Poison Spray,büyü,özel efekt: isin-zehir-puskurtme (efekt-baglama.json buyu.poison-spray),hayır,—,,Kâğıt boss
+Al-İha Mora [mora],Mage Hand,büyü,savaş dışı,hayır (savaş dışı),görsel gerekmez,,Kâğıt boss
+Al-İha Mora [mora],Message,büyü,savaş dışı,hayır (savaş dışı),görsel gerekmez,,Kâğıt boss
+Al-İha Mora [mora],Chromatic Orb,büyü,özel efekt: mermi-kure (efekt-baglama.json buyu.chromatic-orb),hayır,—,,Kâğıt boss
+Al-İha Mora [mora],Charm Person,büyü,özel efekt: rozet-buyulenme (efekt-baglama.json buyu.charm-person),hayır,—,,Kâğıt boss
+Al-İha Mora [mora],Color Spray,büyü,özel efekt: koni-isik (efekt-baglama.json buyu.color-spray),hayır,—,,Kâğıt boss
+Al-İha Mora [mora],Suggestion,büyü,özel efekt: rozet-hipnoz (efekt-baglama.json buyu.suggestion),hayır,—,,Kâğıt boss
+Al-İha Mora [mora],Phantasmal Force,büyü,özel efekt: alan-psisik (efekt-baglama.json buyu.phantasmal-force),hayır,—,,Kâğıt boss
+Al-İha Mora [mora],Blindness/Deafness,büyü,özel efekt: rozet-korluk (efekt-baglama.json buyu.blindness-deafness),hayır,—,,Kâğıt boss
+Al-İha Mora [mora],Eldritch Blast,büyü,özel efekt: isin-isik (efekt-baglama.json buyu.eldritch-blast),hayır,—,,Kâğıt boss
+Al-İha Mora [mora],True Strike,büyü,özel efekt: silah-kivilcim (efekt-baglama.json buyu.true-strike),hayır,—,,Kâğıt boss
+Al-İha Mora [mora],Hex,büyü,özel efekt: lanet (efekt-baglama.json buyu.hex),hayır,—,,Kâğıt boss
+Al-İha Mora [mora],Bane,büyü,özel efekt: rozet-bane (efekt-baglama.json buyu.bane),hayır,—,,Kâğıt boss
+Al-İha Mora [mora],Darkness,büyü,özel efekt: zemin-kara-halka (efekt-baglama.json zemin.darkness),hayır,—,,Kâğıt boss
+Al-İha Mora [mora],Hellish Rebuke,büyü (tepki),özel efekt: alan-ates (efekt-baglama.json buyu.hellish-rebuke),hayır,—,,Kâğıt boss
+Al-İha Mora [mora],Acid Splash,büyü,"genel efekt: alan-asit (efekt-baglama.json, hasar türünden)","evet, öncelik C (C2)",ortak efekt yeterli,C2,Kâğıt boss
+Al-İha Mora [mora],Dancing Lights,büyü,özel efekt: zemin-dans-isik (efekt-baglama.json zemin.dancing-lights),hayır,—,,Kâğıt boss
+Al-İha Mora [mora],Hideous Laughter,büyü,yalnız durum ikonu: durum döngüsü incapacitated,"evet, öncelik A (A4)",yalnız bağlama: rozet-dans,A4,Kâğıt boss
+Dağezen Tarvok [tarvok],Maul,silah saldırısı,genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning); jeton filtresi prone (statusFx.ts),"evet, öncelik C (C1)",ortak silah darbesi yeterli,C1,Kâğıt boss
+Dağezen Tarvok [tarvok],Javelin,silah saldırısı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),"evet, öncelik C (C1)",ortak silah darbesi yeterli,C1,Kâğıt boss
+Dağezen Tarvok [tarvok],Javelin (fırlatma),silah saldırısı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),"evet, öncelik C (C1)",ortak silah darbesi yeterli,C1,Kâğıt boss
+Dağezen Tarvok [tarvok],Unarmed Strike,silah saldırısı,genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning),"evet, öncelik C (C1)","yeni: vurus-kuyruk (jeton üstü efekt (tek kare + canlandırma, 256 px); gövde ve yumruk da)",C1,Kâğıt boss
+Dağezen Tarvok [tarvok],Monolith Swing,efsanevi eylem,genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning); jeton filtresi prone (statusFx.ts),"evet, öncelik C (C1)",ortak silah darbesi yeterli,C1,Kâğıt boss
+Dağezen Tarvok [tarvok],Circular Ruin,efsanevi eylem,"genel efekt: alan-toprak (efekt-baglama.json alanEk.bludgeoning), itme-toz (efekt-baglama.json itme); jeton filtresi prone (statusFx.ts), çarparsa carpma-sok","evet, öncelik B (B5)",yeni: supurme-yay (alan patlaması (yayılım)),B5,Kâğıt boss
+Dağezen Tarvok [tarvok],Blood Warming,efsanevi eylem,genel efekt: koruma-kutsama (efekt-baglama.json koruma / tempHp),"evet, öncelik C (C2)",ortak efekt yeterli,C2,Kâğıt boss
+Dağezen Tarvok [tarvok],Dağın Gazabı (Faz 2),faz geçişi,yalnız durum ikonu: rozet Ⅱ; geçişte görsel yok,"evet, öncelik A (A9)","yeni: faz-patlama (jeton üstü efekt (tek kare + canlandırma, 256 px), tonlu)",A9,Kâğıt boss
+Dağezen Tarvok [tarvok],Rage,bonus eylem,"yalnız durum ikonu: rozet (öfke filtresi yalnız Berserker'de, statusFx.ts)","evet, öncelik C (C2)",yalnız bağlama: rage filtresi,C2,Kâğıt boss
+Dağezen Tarvok [tarvok],Stone's Endurance,tepki,hiçbir efekt (yalnız günlük),"evet, öncelik A (A8)",yalnız bağlama: koruma-kalkan,A8,Kâğıt boss
+"Hex, Princeps Tenebrarum [hex]",Greatsword,silah saldırısı,genel efekt: darbe-kesik (efekt-baglama.json darbe.slashing),"evet, öncelik C (C1)",ortak silah darbesi yeterli,C1,Kâğıt boss
+"Hex, Princeps Tenebrarum [hex]",Unarmed Strike,silah saldırısı,genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning),"evet, öncelik C (C1)","yeni: vurus-kuyruk (jeton üstü efekt (tek kare + canlandırma, 256 px); gövde ve yumruk da)",C1,Kâğıt boss
+"Hex, Princeps Tenebrarum [hex]",Kaltakkıran Swing,efsanevi eylem,genel efekt: darbe-kesik (efekt-baglama.json darbe.slashing),"evet, öncelik C (C1)",ortak silah darbesi yeterli,C1,Kâğıt boss
+"Hex, Princeps Tenebrarum [hex]",Dread Aspect,efsanevi eylem,yalnız durum ikonu: durum döngüsü frightened (efekt-sprites.json),"evet, öncelik A (A4)",yeni: alan-dehset (alan patlaması (yayılım)),A4,Kâğıt boss
+"Hex, Princeps Tenebrarum [hex]",Razor Recoil,efsanevi eylem,"genel efekt (yalnız itme tozu): itme-toz (efekt-baglama.json itme); jeton filtresi prone (statusFx.ts), çarparsa carpma-sok","evet, öncelik A (A10)","yeni: isin-zincir (ışın şeridi (4 kare, 256 px))",A10,Kâğıt boss
+"Hex, Princeps Tenebrarum [hex]",Kara Gölge Kanatları (Faz 2),faz geçişi,yalnız durum ikonu: rozet Ⅱ; geçişte görsel yok,"evet, öncelik A (A9)","yeni: faz-patlama (jeton üstü efekt (tek kare + canlandırma, 256 px), tonlu) + yalnız bağlama: kanat-golge",A9,Kâğıt boss
+"Hex, Princeps Tenebrarum [hex]",Command,büyü,özel efekt: rozet-command (efekt-baglama.json buyu.command),hayır,—,,Kâğıt boss
+"Hex, Princeps Tenebrarum [hex]",Divine Smite,büyü,özel efekt: silah-kivilcim (efekt-baglama.json buyu.divine-smite),hayır,—,,Kâğıt boss
+"Hex, Princeps Tenebrarum [hex]",Searing Smite,büyü,özel efekt: silah-kivilcim (efekt-baglama.json buyu.searing-smite),hayır,—,,Kâğıt boss
+"Hex, Princeps Tenebrarum [hex]",Bless,büyü,özel efekt: hedef-kutsama (efekt-baglama.json buyu.bless),hayır,—,,Kâğıt boss
+"Hex, Princeps Tenebrarum [hex]",Shield of Faith,büyü,özel efekt: koruma-kalkan (efekt-baglama.json buyu.shield-of-faith),hayır,—,,Kâğıt boss
+"Hex, Princeps Tenebrarum [hex]",Divine Favor,büyü,özel efekt: silah-kilic (efekt-baglama.json buyu.divine-favor),hayır,—,,Kâğıt boss
+"Hex, Princeps Tenebrarum [hex]",Shining Smite,büyü,özel efekt: silah-kivilcim (efekt-baglama.json buyu.shining-smite),hayır,—,,Kâğıt boss
+"Hex, Princeps Tenebrarum [hex]",Magic Weapon,büyü,özel efekt: silah-kilic (efekt-baglama.json buyu.magic-weapon),hayır,—,,Kâğıt boss
+"Hex, Princeps Tenebrarum [hex]",Aid,büyü,özel efekt: koruma-kutsama (efekt-baglama.json buyu.aid),hayır,—,,Kâğıt boss
+"Hex, Princeps Tenebrarum [hex]",Dispel Magic,büyü,özel efekt: iptal-muhur (efekt-baglama.json buyu.dispel-magic),hayır,—,,Kâğıt boss
+"Hex, Princeps Tenebrarum [hex]",Eldritch Blast,büyü,özel efekt: isin-isik (efekt-baglama.json buyu.eldritch-blast),hayır,—,,Kâğıt boss
+"Hex, Princeps Tenebrarum [hex]",Chill Touch,büyü,özel efekt: hedef-iskelet-el (efekt-baglama.json buyu.chill-touch),hayır,—,,Kâğıt boss
+"Hex, Princeps Tenebrarum [hex]",True Strike,büyü,özel efekt: silah-kivilcim (efekt-baglama.json buyu.true-strike),hayır,—,,Kâğıt boss
+"Hex, Princeps Tenebrarum [hex]",Hex,büyü,özel efekt: lanet (efekt-baglama.json buyu.hex),hayır,—,,Kâğıt boss
+"Hex, Princeps Tenebrarum [hex]",Hellish Rebuke,büyü (tepki),özel efekt: alan-ates (efekt-baglama.json buyu.hellish-rebuke),hayır,—,,Kâğıt boss
+"Hex, Princeps Tenebrarum [hex]",Misty Step,büyü,özel efekt: isinlan-sis (efekt-baglama.json buyu.misty-step),hayır,—,,Kâğıt boss
+"Hex, Princeps Tenebrarum [hex]",Hold Person,büyü,özel efekt: rozet-tutma (efekt-baglama.json buyu.hold-person),hayır,—,,Kâğıt boss
+"Hex, Princeps Tenebrarum [hex]",Counterspell,büyü (tepki),özel efekt: iptal-muhur (efekt-baglama.json buyu.counterspell),hayır,—,,Kâğıt boss
+"Hex, Princeps Tenebrarum [hex]",Fear,büyü,özel efekt: koni-yesil (efekt-baglama.json buyu.fear),hayır,—,,Kâğıt boss
+"Hex, Princeps Tenebrarum [hex]",Sorcerous Burst,büyü,özel efekt: mermi-kivilcim (efekt-baglama.json buyu.sorcerous-burst),hayır,—,,Kâğıt boss
+"Hex, Princeps Tenebrarum [hex]",Shocking Grasp,büyü,"genel efekt: darbe-buyu (efekt-baglama.json, hasar türünden)","evet, öncelik C (C2)",ortak efekt yeterli,C2,Kâğıt boss
+"Hex, Princeps Tenebrarum [hex]",Fire Bolt,büyü,özel efekt: mermi-kure (efekt-baglama.json buyu.fire-bolt),hayır,—,,Kâğıt boss
+"Hex, Princeps Tenebrarum [hex]",Mage Hand,büyü,savaş dışı,hayır (savaş dışı),görsel gerekmez,,Kâğıt boss
+"Hex, Princeps Tenebrarum [hex]",Prestidigitation,büyü,savaş dışı,hayır (savaş dışı),görsel gerekmez,,Kâğıt boss
+"Hex, Princeps Tenebrarum [hex]",Shield,büyü (tepki),özel efekt: koruma-kalkan (efekt-baglama.json buyu.shield),hayır,—,,Kâğıt boss
+"Hex, Princeps Tenebrarum [hex]",Chromatic Orb,büyü,özel efekt: mermi-kure (efekt-baglama.json buyu.chromatic-orb),hayır,—,,Kâğıt boss
+"Hex, Princeps Tenebrarum [hex]",Magic Missile,büyü,özel efekt: mermi-ok (efekt-baglama.json buyu.magic-missile),hayır,—,,Kâğıt boss
+"Hex, Princeps Tenebrarum [hex]",Mirror Image,büyü,özel efekt: donusum-flas (efekt-baglama.json buyu.mirror-image),hayır,—,,Kâğıt boss
+"Hex, Princeps Tenebrarum [hex]",Blur,büyü,özel efekt: donusum-flas (efekt-baglama.json buyu.blur),hayır,—,,Kâğıt boss
+"Hex, Princeps Tenebrarum [hex]",Scorching Ray,büyü,özel efekt: isin-ates (efekt-baglama.json buyu.scorching-ray),hayır,—,,Kâğıt boss
+"Hex, Princeps Tenebrarum [hex]",Shatter,büyü,"genel efekt: alan-ses (efekt-baglama.json, hasar türünden)","evet, öncelik C (C2)",ortak efekt yeterli,C2,Kâğıt boss
+Al-İha Mora [mora],Yüzyıllık Ninni (Phylactery Pendulum),eşya eylemi,"genel efekt: koni-isik+hue260 (efekt-baglama.json koni.psychic); durum döngüsü frightened, uyku (veriden)","evet, öncelik B (B1)",yeni: koni-psisik (koni dokusu),B1,Kâğıt boss
+Al-İha Mora [mora],Boş Filakterinin Yankısı (Phylactery Pendulum),eşya (0 can),"genel efekt: alan-psisik (efekt-baglama.json alan.psychic), itme-toz, koruma-kutsama (veriden)","evet, öncelik C (C2)",ortak efekt yeterli,C2,Kâğıt boss
+Al-İha Mora [mora],Kör Nokta Perdesi (Phylactery Pendulum),tepki (eşya),hiçbir efekt (yalnız günlük; kayma hareketi) (veriden),"evet, öncelik A (A8)","yalnız bağlama: iptal-muhur, koruma-kalkan",A8,Kâğıt boss
+Al-İha Mora [mora],Gölge Kayması (Robe of the Blindspot),tepki (eşya),"genel efekt: isinlan-cikis, isinlan-giris (efekt-baglama.json isinlan) (veriden)","evet, öncelik C (C2)",ortak efekt yeterli,C2,Kâğıt boss
+Al-İha Mora [mora],Zihin Perdesi (Robe of the Blindspot),bonus eylem (eşya),yalnız durum ikonu: jeton filtresi invisible (statusFx.ts) (veriden),"evet, öncelik A (A8)",yalnız bağlama: rozet-gorunmezlik,A8,Kâğıt boss
+Dağezen Tarvok [tarvok],Dairesel Yıkım (Chained Monolith),eşya eylemi,"genel efekt: alan-toprak (efekt-baglama.json alanEk.bludgeoning), itme-toz; jeton filtresi prone (veriden)","evet, öncelik B (B5)",yeni: supurme-yay (alan patlaması (yayılım)),B5,Kâğıt boss
+Dağezen Tarvok [tarvok],Zincirli Mermi (Chained Monolith),eşya eylemi (çizgi),hiçbir efekt (bludgeoning ışını yok; çekmede itme-toz) (veriden),"evet, öncelik A (A10)","yeni: isin-zincir (ışın şeridi (4 kare, 256 px))",A10,Kâğıt boss
+Dağezen Tarvok [tarvok],Sütun Sarsıntısı (Chained Monolith),eşya (kritik),genel efekt (yalnız renkli altıgen) (.spell-zone) (veriden),"evet, öncelik B (B3)",yalnız bağlama: zemin-deprem-yarigi,B3,Kâğıt boss
+Dağezen Tarvok [tarvok],Kaya Yankısı (Crag Harness),eşya (yakın isabet),hiçbir efekt (yalnız hasar sayısı) (veriden),"evet, öncelik A (A8)",yalnız bağlama: alan-ses (küçük),A8,Kâğıt boss
+Dağezen Tarvok [tarvok],"""Sağlam Oyuncak!"" Meydan Okuması (Crag Harness)",bonus eylem (eşya),yalnız durum ikonu: yalnız genel rozet ✦ (veriden),"evet, öncelik A (A11)",yalnız bağlama: isaret-meydan,A11,Kâğıt boss
+"Hex, Princeps Tenebrarum [hex]",Çift Form: Kilitli Kılıç / Açık Zincir (Kaltakkıran),bonus eylem (eşya),yalnız durum ikonu: yalnız genel rozet ✦ (veriden),"evet, öncelik A (A11)",yalnız bağlama: donusum-flas,A11,Kâğıt boss
+"Hex, Princeps Tenebrarum [hex]",Boğucu Kıskaç ve Zaaf Akımı (Kaltakkıran),eşya eylemi,yalnız durum ikonu: durum döngüsü restrained; tur başı necrotic hasar sayısı (veriden),"evet, öncelik A (A10)","yeni: isin-zincir (ışın şeridi (4 kare, 256 px))",A10,Kâğıt boss
+"Hex, Princeps Tenebrarum [hex]",Jiletli Geri Çekiş (Kaltakkıran),bonus eylem (eşya),genel efekt (yalnız itme tozu): itme-toz (efekt-baglama.json itme); jeton filtresi prone (veriden),"evet, öncelik A (A10)","yeni: cekim-iz (jeton üstü efekt (tek kare + canlandırma, 256 px), yönlü); isin-zincir (ışın şeridi (4 kare, 256 px))",A10,Kâğıt boss
+Melodi Kuklası [paket çağrısı],Melodi Darbesi,saldırı,genel efekt: darbe-buyu (efekt-baglama.json darbe) (veriden),"evet, öncelik C (C2)",ortak efekt yeterli,C2,Paket çağrısı
+Ruhani Zombi [paket çağrısı],Ruh Darbesi,saldırı,genel efekt: darbe-ezme (efekt-baglama.json darbe) (veriden),"evet, öncelik C (C1)","yeni: vurus-kuyruk (jeton üstü efekt (tek kare + canlandırma, 256 px); gövde ve yumruk da)",C1,Paket çağrısı
+Mantar Zombisi [paket çağrısı],Spor Darbesi,saldırı,genel efekt: darbe-buyu (efekt-baglama.json darbe) (veriden),"evet, öncelik C (C2)",ortak efekt yeterli,C2,Paket çağrısı
+Gölge Klon [paket çağrısı],Gölge Darbesi,saldırı,genel efekt: darbe-buyu (efekt-baglama.json darbe) (veriden),"evet, öncelik C (C2)",ortak efekt yeterli,C2,Paket çağrısı
+Sadık Yoldaş [paket çağrısı],Isırık,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe) (veriden),"evet, öncelik C (C1)","yeni: vurus-isirik (jeton üstü efekt (tek kare + canlandırma, 256 px))",C1,Paket çağrısı
+Küçük Ejderha [paket çağrısı],Isırık,saldırı,genel efekt: darbe-buyu (efekt-baglama.json darbe) (veriden),"evet, öncelik C (C2)",ortak efekt yeterli,C2,Paket çağrısı
+Gölge Tazısı [paket çağrısı],Gölge Isırığı,saldırı,genel efekt: darbe-buyu (efekt-baglama.json darbe) (veriden),"evet, öncelik C (C2)",ortak efekt yeterli,C2,Paket çağrısı
+Hayalet Hizmetkâr [paket çağrısı],Hayalet Dokunuşu,saldırı,genel efekt: darbe-buyu (efekt-baglama.json darbe) (veriden),"evet, öncelik C (C2)",ortak efekt yeterli,C2,Paket çağrısı
+Koruyucu Hayvan (kurt) [paket çağrısı],SRD canavarının saldırıları,saldırı,genel efekt: darbe (efekt-baglama.json darbe) (veriden),"evet, öncelik C (C1)",ortak silah darbesi yeterli,C1,Paket çağrısı
+Peri Müttefik (sprite) [paket çağrısı],SRD canavarının saldırıları,saldırı,genel efekt: darbe (efekt-baglama.json darbe) (veriden),"evet, öncelik C (C1)",ortak silah darbesi yeterli,C1,Paket çağrısı
+"Hodbin [Mahşer, plan]","Taç Kıran: radiant ek hasar, Prone",imza silahı,prone jeton filtresi + darbe-kesik (plandan),hayır (karşılanıyor),isteğe bağlı bağlama: alan-isik,,Mahşer (plan)
+"Haris [Mahşer, plan]","Kesesiz: necrotic, fırlatılır, elindekini düşürtür",imza silahı,darbe-delme; düşen eşya haritada simgeyle (plandan),"evet, bağlama yeter",mermi: ruh-hancer (mor ton),,Mahşer (plan)
+"Hasid [Mahşer, plan]","Yeşil Göz: psychic, bir tur can kazanamaz",imza silahı,darbe-delme; genel rozet (plandan),"evet, bağlama yeter",goz-nabiz (yeşil ton),,Mahşer (plan)
+"Gazab [Mahşer, plan]","Kızıl Boynuz: fire, 10 ft itme",imza silahı,darbe-kesik + itme-toz (plandan),hayır (karşılanıyor),—,,Mahşer (plan)
+"Atalet [Mahşer, plan]","Ninni Çanı: thunder, hız −10 ft",imza silahı,darbe-ezme; genel rozet (plandan),"evet, bağlama yeter",alan-ses (küçük) + ok hiz-eksi rozeti,,Mahşer (plan)
+"Semiz [Mahşer, plan]","Kasap Çengeli: acid, 10 ft çekme",imza silahı,darbe-delme + itme-toz (yönü ters okunur) (plandan),"evet, yeni görsel (A10)",isin-zincir (A10),A10,Mahşer (plan)
+"Fettan [Mahşer, plan]","Kızıl Tüy: psychic, Charmed",imza silahı,darbe-kesik + durum döngüsü charmed (plandan),hayır (karşılanıyor),isteğe bağlı bağlama: rozet-buyulenme,,Mahşer (plan)
+"Cebin [Mahşer, plan]","Kaçak Zıpkın: force, 60/180 ft, 10 ft geri çekilme",imza silahı,darbe-delme; mermi yok (plandan),"evet, bağlama yeter",mermi-ok (mavi ton) + yukselen-toz,,Mahşer (plan)
+"Cebin [Mahşer, plan]","Elmas Kabuk: eşik 10, B/P/S yarı (PR2)",pasif,hiçbir efekt; hasar notu günlükte (plandan),"evet, yeni görsel (A8)","kristal-kirilma (A8, elmas ton) + isaret run-kalkan rozeti",A8,Mahşer (plan)
+"Yalın [Mahşer, plan]","Toprak Asası: radiant, sonraki saldırı dezavantajlı",imza silahı,darbe-ezme; genel rozet (plandan),"evet, bağlama yeter (M)",ok dezavantaj rozeti; fırlatmada mermi-silah (M),M,Mahşer (plan)
+"Armağan [Mahşer, plan]","Pınar Yayı: radiant, en yaralı dost 10 can",imza silahı,darbe-delme + iyilestir-kucuk (plandan),"evet, bağlama yeter",mermi-ok (altın ton) + emme-akis (dosta),,Mahşer (plan)
+"Candan [Mahşer, plan]","Yakamoz Orağı: cold + radiant, hedef parlar, saldırılar avantajlı",imza silahı,darbe-kesik; genel rozet (plandan),"evet, bağlama yeter (M)",konturBuyu (Faerie Fire konturu) + ok avantaj rozeti; fırlatmada mermi-silah (M),M,Mahşer (plan)
+"Rafet [Mahşer, plan]","Şefkat Eli: radiant, tepki yok, bayıltır",imza silahı,darbe-ezme; genel rozet (plandan),"evet, bağlama yeter (M)",rozet-sersem; bayıltmada rozet-uyku; fırlatmada mermi-silah (M),M,Mahşer (plan)
+"Mahir [Mahşer, plan]","Şafak Çekici: fire, AC −2",imza silahı,darbe-ezme; genel rozet (plandan),"evet, bağlama yeter (M)",ok ac-eksi rozeti + silah-kivilcim; fırlatmada mermi-silah (M),M,Mahşer (plan)
+"Mutedil [Mahşer, plan]","Medcezir Mızrağı: cold + radiant, 10 ft itme ya da çekme",imza silahı,darbe-delme + itme-toz (plandan),"evet, yeni görsel (A10)",çekmede cekim-iz (A10); isteğe bağlı su-dalga; fırlatmada mermi-silah (M),A10,Mahşer (plan)
+"Duru [Mahşer, plan]","Kar Yemini: cold + radiant, hız yarıya",imza silahı,darbe-kesik; genel rozet (plandan),"evet, bağlama yeter (M)",ok hiz-eksi rozeti + zaman-kadran (Slow); fırlatmada mermi-silah (M),M,Mahşer (plan)
+"Duru [Mahşer, plan]","Kutsal Silah (Sacred Weapon): isabet bonusu, 20 ft ışık",sınıf özelliği,yalnız ışık katmanı ve ✦ rozet; dökümde efekt yok (plandan),"evet, bağlama yeter",silah-kilic (altın ton),,Mahşer (plan)
+"Yavuz [Mahşer, plan]","Serdengeçti Yatağanı: fire + radiant, aynı hedefe avantaj",imza silahı,darbe-kesik; genel rozet (plandan),"evet, bağlama yeter (M)",isaret capraz-kilic + ok avantaj rozeti; fırlatmada mermi-silah (M),M,Mahşer (plan)
+"Hodbin [Mahşer, plan]","Kükreyen Gurur: 30 ft kükreme, Frightened",imza özellik (öneri),durum döngüsü frightened (plandan),"evet, yeni görsel (A4)",alan-dehset (A4),A4,Mahşer (plan)
+"Haris [Mahşer, plan]",Parlayanı Kap: geçici can çalar,imza özellik (öneri),koruma-kutsama (plandan),"evet, bağlama yeter (C3)",emme-akis,C3,Mahşer (plan)
+"Hasid [Mahşer, plan]","Kem Göz: hedef işareti, avantaj",imza özellik (öneri),genel rozet (plandan),"evet, yeni görsel (A4)",goz-bakis (A4),A4,Mahşer (plan)
+"Gazab [Mahşer, plan]","Boynuz Hücumu: 15 ft itme, Prone",imza özellik (öneri),itme-toz + prone filtresi (plandan),hayır (karşılanıyor),isteğe bağlı vurus-boynuz (C1),,Mahşer (plan)
+"Atalet [Mahşer, plan]","Ağır Uyku Havası: 20 ft aura: yavaşlatma, tepki yok",imza özellik (öneri),aura-kirmizi (plandan),"evet, yeni görsel (M)",aura-uyku (M),M,Mahşer (plan)
+"Semiz [Mahşer, plan]",Doymaz: ısırıktan can kazanır,imza özellik (öneri),iyilestir-kucuk (plandan),"evet, bağlama yeter (C3)",emme-akis,C3,Mahşer (plan)
+"Fettan [Mahşer, plan]","Siren Ezgisi: 20 ft yaklaştırma, Charmed",imza özellik (öneri),durum döngüsü charmed (plandan),"evet, yeni görsel (B2)",aura-nota (B2) + cekim-iz (A10),B2,Mahşer (plan)
+"Cebin [Mahşer, plan]","Zırhına Kapan: hasar yarı, 30 ft yuvarlanma",imza özellik (öneri),koruma-ruh (plandan),"evet, bağlama yeter",kalkan-kure + yukselen-toz,,Mahşer (plan)
+"Yalın [Mahşer, plan]","Bin Göz: 30 ft, Blinded",imza özellik (öneri),blinded jeton filtresi (plandan),"evet, yeni görsel (M)",goz-tavus (M),M,Mahşer (plan)
+"Armağan [Mahşer, plan]","Meyve Payı: dosta 20 geçici can, zehir biter",imza özellik (öneri),koruma-kutsama + iyilestir (plandan),hayır (karşılanıyor),—,,Mahşer (plan)
+"Candan [Mahşer, plan]","Kurtaran Dalga: dostu 30 ft çeker, 20 geçici can",imza özellik (öneri),itme-toz + koruma-kutsama (plandan),"evet, yeni görsel (A10)",cekim-iz (A10) + su-dalga,A10,Mahşer (plan)
+"Rafet [Mahşer, plan]",Gazel Sıçrayışı: 30 ft sıçrama,imza özellik (öneri),hareket çizimi; dostta koruma-kutsama (plandan),"evet, bağlama yeter (A12)",yukselen-toz,A12,Mahşer (plan)
+"Mahir [Mahşer, plan]",Keskin Gözlem: 120 ft: gizlenme ve yanılsama işlemez,imza özellik (öneri),hiçbir efekt (plandan),"evet, bağlama yeter",goz-nabiz (altın ton),,Mahşer (plan)
+"Mutedil [Mahşer, plan]",Sarsılmaz: Prone ve itme yok,imza özellik (öneri),hiçbir efekt (plandan),"evet, bağlama yeter",koruma-kalkan (denendiğinde),,Mahşer (plan)
+"Duru [Mahşer, plan]",Kanat Siperi: tepkiyle hasar yarı,imza özellik (öneri),hiçbir efekt (plandan),"evet, bağlama yeter",kanat-melek + koruma-kalkan,,Mahşer (plan)
+"Yavuz [Mahşer, plan]","Cesaret Kükremesi: korkuyu kaldırır, 15 geçici can",imza özellik (öneri),koruma-kutsama (plandan),"evet, bağlama yeter",alan-isik,,Mahşer (plan)
+"8 iblis [Mahşer, plan]",Fear Aura (Pit Fiend tabanı): 20 ft Frightened,taban aurası,aura-altin (korku aurası altın çiziliyor) (plandan),"evet, yeni görsel (B2)",aura-dehset (B2),B2,Mahşer (plan)
+"8 iblis [Mahşer, plan]","Bite, Devilish Claw, Hellfire Spellcasting (Pit Fiend tabanı): poison, necrotic; Fireball vb.",taban saldırısı,"darbe-delme, darbe-buyu (mor); Fireball alan-fireball (plandan)",hayır (karşılanıyor),—,,Mahşer (plan)
+"8 melek [Mahşer, plan]",Radiant Teleport (Solar tabanı): ışınlanma,taban efsanevi eylemi,isinlan-cikis/giris (plandan),hayır (karşılanıyor),isteğe bağlı bağlama: alan-isik (varışta),,Mahşer (plan)
+"8 melek [Mahşer, plan]",Slaying Bow (Solar tabanı): kurtarma ya da ölüm,taban saldırısı,hiçbir efekt (plandan),"evet, bağlama yeter (A13)",mermi-ok (altın ton),A13,Mahşer (plan)
+"8 melek [Mahşer, plan]",Blinding Gaze (Solar tabanı): Blinded,taban efsanevi eylemi,blinded jeton filtresi (plandan),"evet, yeni görsel (A4)",goz-bakis (A4),A4,Mahşer (plan)
+Dretch [dretch; Semiz],Rend,saldırı,genel efekt: darbe-kesik (efekt-baglama.json darbe.slashing),hayır (karşılanıyor),—,,Mahşer refakatçisi / hayvanı
+Dretch [dretch; Semiz],Fetid Cloud,alan saldırısı,yalnız durum ikonu: durum döngüsü poison (efekt-sprites.json),"evet, bağlama yeter (A4)",alan-zehir,A4,Mahşer refakatçisi / hayvanı
+Harpy [harpy; Fettan (hayvan)],Claw,saldırı,genel efekt: darbe-kesik (efekt-baglama.json darbe.slashing),hayır (karşılanıyor),—,,Mahşer refakatçisi / hayvanı
+Harpy [harpy; Fettan (hayvan)],Luring Song,alan saldırısı,"yalnız durum ikonu: durum döngüsü incapacitated (efekt-sprites.json), durum döngüsü charmed (efekt-sprites.json)","evet, yeni görsel (B2)",aura-nota (B2),B2,Mahşer refakatçisi / hayvanı
+Quasit [quasit; Haris],Rend,saldırı,genel efekt: darbe-kesik (efekt-baglama.json darbe.slashing); durum döngüsü poison (efekt-sprites.json),hayır (karşılanıyor),—,,Mahşer refakatçisi / hayvanı
+Quasit [quasit; Haris],Scare,saldırı (kurtarmalı),yalnız durum ikonu: durum döngüsü frightened (efekt-sprites.json),"evet, yeni görsel (A4)",goz-bakis (A4),A4,Mahşer refakatçisi / hayvanı
+Nightmare [nightmare; Atalet],Hooves,saldırı,genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning),hayır (karşılanıyor),—,,Mahşer refakatçisi / hayvanı
+Nightmare [nightmare; Atalet],Ethereal Stride,yetenek,yalnız durum ikonu: yalnız genel rozet ✦ (effectsView.ts),"evet, bağlama yeter (A11)",isinlan-sis,A11,Mahşer refakatçisi / hayvanı
+Incubus [incubus; Hasid],Restless Touch,saldırı,genel efekt: darbe-buyu (efekt-baglama.json darbe.varsayilan + darbeTon),hayır (karşılanıyor),—,,Mahşer refakatçisi / hayvanı
+Incubus [incubus; Hasid],Nightmare,yetenek,hiçbir efekt (yalnız hasar sayısı ve günlük),"evet, bağlama yeter (A4)",rozet-uyku,A4,Mahşer refakatçisi / hayvanı
+Succubus [succubus; Fettan],Fiendish Touch,saldırı,genel efekt: darbe-buyu (efekt-baglama.json darbe.varsayilan + darbeTon),hayır (karşılanıyor),—,,Mahşer refakatçisi / hayvanı
+Succubus [succubus; Fettan],Draining Kiss,saldırı (kurtarmalı),hiçbir efekt (yalnız hasar sayısı ve günlük),"evet, bağlama yeter (C3)",emme-akis,C3,Mahşer refakatçisi / hayvanı
+Bulette [bulette; Cebin (hayvan)],Bite,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),hayır (karşılanıyor),—,,Mahşer refakatçisi / hayvanı
+Bulette [bulette; Cebin (hayvan)],Deadly Leap,saldırı (kurtarmalı),yalnız durum ikonu: jeton filtresi prone (statusFx.ts),"evet, bağlama yeter (A15)",alan-toprak + yukselen-toz,A15,Mahşer refakatçisi / hayvanı
+Bulette [bulette; Cebin (hayvan)],Leap,yetenek,"genel efekt: isinlan-cikis (efekt-baglama.json isinlan.cikis), isinlan-giris (efekt-baglama.json isinlan.giris); jeton filtresi prone (statusFx.ts)",hayır (karşılanıyor),—,,Mahşer refakatçisi / hayvanı
+Vrock [vrock; Gazab],Shred,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),hayır (karşılanıyor),—,,Mahşer refakatçisi / hayvanı
+Vrock [vrock; Gazab],Spores,alan saldırısı,yalnız durum ikonu: durum döngüsü poison (efekt-sprites.json),"evet, bağlama yeter (A4)",zemin-spor,A4,Mahşer refakatçisi / hayvanı
+Vrock [vrock; Gazab],Stunning Screech,alan saldırısı,genel efekt: alan-ses (efekt-baglama.json alan.thunder); durum döngüsü stunned (efekt-sprites.json),hayır (karşılanıyor),—,,Mahşer refakatçisi / hayvanı
+Oni [oni; Atalet],Claw,saldırı,genel efekt: darbe-kesik (efekt-baglama.json darbe.slashing),hayır (karşılanıyor),—,,Mahşer refakatçisi / hayvanı
+Oni [oni; Atalet],Nightmare Ray,menzilli saldırı,genel efekt: darbe-buyu (efekt-baglama.json darbe.varsayilan + darbeTon); durum döngüsü frightened (efekt-sprites.json),"evet, yeni görsel (A1)",isin-psisik (A1),A1,Mahşer refakatçisi / hayvanı
+Oni [oni; Atalet],Invisibility,yetenek,özel efekt: rozet-gorunmezlik (efekt-baglama.json rozet-gorunmezlik); jeton filtresi invisible (statusFx.ts),hayır (karşılanıyor),—,,Mahşer refakatçisi / hayvanı
+Chain Devil [chain-devil; Fettan],Chain,saldırı,"genel efekt: darbe-kesik (efekt-baglama.json darbe.slashing); durum döngüsü restrained (efekt-sprites.json), durum döngüsü grappled (efekt-sprites.json)",hayır (karşılanıyor),—,,Mahşer refakatçisi / hayvanı
+Chain Devil [chain-devil; Fettan],Conjure Infernal Chain,saldırı (kurtarmalı),yalnız durum ikonu: durum döngüsü restrained (efekt-sprites.json),"evet, yeni görsel (A10)",isin-zincir (A10),A10,Mahşer refakatçisi / hayvanı
+Spirit Naga [spirit-naga; Hasid],Bite,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),hayır (karşılanıyor),—,,Mahşer refakatçisi / hayvanı
+Spirit Naga [spirit-naga; Hasid],Necrotic Ray,menzilli saldırı,genel efekt: darbe-buyu (efekt-baglama.json darbe.varsayilan + darbeTon),"evet, bağlama yeter (A1)",isin-nekrotik,A1,Mahşer refakatçisi / hayvanı
+Guardian Naga [guardian-naga; Duru],Bite,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),hayır (karşılanıyor),—,,Mahşer refakatçisi / hayvanı
+Guardian Naga [guardian-naga; Duru],Poisonous Spittle,saldırı (kurtarmalı),yalnız durum ikonu: jeton filtresi blinded (statusFx.ts),"evet, bağlama yeter (A1)",isin-zehir-puskurtme,A1,Mahşer refakatçisi / hayvanı
+Horned Devil [horned-devil; Gazab],Searing Fork,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),hayır (karşılanıyor),—,,Mahşer refakatçisi / hayvanı
+Horned Devil [horned-devil; Gazab],Hurl Flame,menzilli saldırı,genel efekt: darbe-buyu (efekt-baglama.json darbe.varsayilan + darbeTon),"evet, bağlama yeter (A13)",mermi-kure (ateş ton),A13,Mahşer refakatçisi / hayvanı
+Horned Devil [horned-devil; Gazab],Infernal Tail,saldırı (kurtarmalı),yalnız durum ikonu: yalnız genel rozet ✦ (effectsView.ts),"evet, bağlama yeter (C1)",darbe-delme,C1,Mahşer refakatçisi / hayvanı
+Barbed Devil [barbed-devil; Cebin],Claws,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing); durum döngüsü grappled (efekt-sprites.json),hayır (karşılanıyor),—,,Mahşer refakatçisi / hayvanı
+Barbed Devil [barbed-devil; Cebin],Tail,saldırı,genel efekt: darbe-kesik (efekt-baglama.json darbe.slashing),hayır (karşılanıyor),—,,Mahşer refakatçisi / hayvanı
+Barbed Devil [barbed-devil; Cebin],Hurl Flame,menzilli saldırı,genel efekt: darbe-buyu (efekt-baglama.json darbe.varsayilan + darbeTon),"evet, bağlama yeter (A13)",mermi-kure (ateş ton),A13,Mahşer refakatçisi / hayvanı
+Sphinx of Lore [sphinx-of-lore; Mutedil],Claw,saldırı,genel efekt: darbe-kesik (efekt-baglama.json darbe.slashing),hayır (karşılanıyor),—,,Mahşer refakatçisi / hayvanı
+Sphinx of Lore [sphinx-of-lore; Mutedil],Mind-Rending Roar,alan saldırısı,genel efekt: alan-psisik (efekt-baglama.json alan.psychic); durum döngüsü incapacitated (efekt-sprites.json),hayır (karşılanıyor),—,,Mahşer refakatçisi / hayvanı
+Sphinx of Lore [sphinx-of-lore; Mutedil],Weight of Years,efsanevi eylem,yalnız durum ikonu: jeton filtresi exhaustion (statusFx.ts),"evet, bağlama yeter (A4)",zaman-kumsaati,A4,Mahşer refakatçisi / hayvanı
+Sphinx of Lore [sphinx-of-lore; Mutedil],Arcane Prowl,efsanevi eylem,"genel efekt: isinlan-cikis (efekt-baglama.json isinlan.cikis), isinlan-giris (efekt-baglama.json isinlan.giris), darbe-kesik (efekt-baglama.json darbe.slashing)",hayır (karşılanıyor),—,,Mahşer refakatçisi / hayvanı
+Sphinx of Valor [sphinx-of-valor; Yavuz],Claw,saldırı,genel efekt: darbe-kesik (efekt-baglama.json darbe.slashing),hayır (karşılanıyor),—,,Mahşer refakatçisi / hayvanı
+Sphinx of Valor [sphinx-of-valor; Yavuz],First Roar,alan saldırısı,yalnız durum ikonu: durum döngüsü frightened (efekt-sprites.json),"evet, yeni görsel (A4)",alan-dehset (A4),A4,Mahşer refakatçisi / hayvanı
+Sphinx of Valor [sphinx-of-valor; Yavuz],Second Roar,alan saldırısı,motorda tetiklenmedi,"evet, yeni görsel (A4)",alan-dehset (A4),A4,Mahşer refakatçisi / hayvanı
+Sphinx of Valor [sphinx-of-valor; Yavuz],Third Roar,alan saldırısı,motorda tetiklenmedi,"evet, bağlama yeter (C2)",alan-ses (motorda tetiklenmedi),C2,Mahşer refakatçisi / hayvanı
+Sphinx of Valor [sphinx-of-valor; Yavuz],Weight of Years,efsanevi eylem,yalnız durum ikonu: jeton filtresi exhaustion (statusFx.ts),"evet, bağlama yeter (A4)",zaman-kumsaati,A4,Mahşer refakatçisi / hayvanı
+Sphinx of Valor [sphinx-of-valor; Yavuz],Arcane Prowl,efsanevi eylem,"genel efekt: isinlan-cikis (efekt-baglama.json isinlan.cikis), isinlan-giris (efekt-baglama.json isinlan.giris), darbe-kesik (efekt-baglama.json darbe.slashing)",hayır (karşılanıyor),—,,Mahşer refakatçisi / hayvanı
+"Erinyes [erinyes; Hodbin, Fettan]",Withering Sword,saldırı,genel efekt: darbe-kesik (efekt-baglama.json darbe.slashing),hayır (karşılanıyor),—,,Mahşer refakatçisi / hayvanı
+"Erinyes [erinyes; Hodbin, Fettan]",Entangling Rope,saldırı (kurtarmalı),yalnız durum ikonu: durum döngüsü restrained (efekt-sprites.json),"evet, yeni görsel (A10)",isin-zincir (A10),A10,Mahşer refakatçisi / hayvanı
+Nalfeshnee [nalfeshnee; Semiz],Rend,saldırı,genel efekt: darbe-kesik (efekt-baglama.json darbe.slashing),hayır (karşılanıyor),—,,Mahşer refakatçisi / hayvanı
+Nalfeshnee [nalfeshnee; Semiz],Teleport,yetenek,"genel efekt: isinlan-cikis (efekt-baglama.json isinlan.cikis), isinlan-giris (efekt-baglama.json isinlan.giris)",hayır (karşılanıyor),—,,Mahşer refakatçisi / hayvanı
+Nalfeshnee [nalfeshnee; Semiz],Horror Nimbus,yetenek,genel efekt: alan-psisik (efekt-baglama.json alan.psychic); durum döngüsü frightened (efekt-sprites.json),hayır (karşılanıyor),—,,Mahşer refakatçisi / hayvanı
+Rakshasa [rakshasa; Hasid],Cursed Touch,saldırı,genel efekt: darbe-kesik (efekt-baglama.json darbe.slashing),hayır (karşılanıyor),—,,Mahşer refakatçisi / hayvanı
+Rakshasa [rakshasa; Hasid],Baleful Command,alan saldırısı,"genel efekt: alan-psisik (efekt-baglama.json alan.psychic); durum döngüsü incapacitated (efekt-sprites.json), durum döngüsü frightened (efekt-sprites.json)",hayır (karşılanıyor),—,,Mahşer refakatçisi / hayvanı
+Ice Devil [ice-devil; Atalet],Ice Spear,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),hayır (karşılanıyor),—,,Mahşer refakatçisi / hayvanı
+Ice Devil [ice-devil; Atalet],Ice Spear (menzilli),menzilli saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),hayır (karşılanıyor),—,,Mahşer refakatçisi / hayvanı
+Ice Devil [ice-devil; Atalet],Tail,saldırı,genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning),hayır (karşılanıyor),—,,Mahşer refakatçisi / hayvanı
+Ice Devil [ice-devil; Atalet],Ice Wall,yetenek,"genel efekt: itme-toz (efekt-baglama.json itme), duvar-buz (efekt-baglama.json duvar-buz), jetonda freeze (efekt-sprites.json)",hayır (karşılanıyor),—,,Mahşer refakatçisi / hayvanı
+"Planetar [planetar; Armağan, Mahir]",Radiant Sword,saldırı,genel efekt: darbe-kesik (efekt-baglama.json darbe.slashing),hayır (karşılanıyor),—,,Mahşer refakatçisi / hayvanı
+"Planetar [planetar; Armağan, Mahir]",Holy Burst,alan saldırısı,genel efekt: alan-isik (efekt-baglama.json alan.radiant),hayır (karşılanıyor),—,,Mahşer refakatçisi / hayvanı
+Lamia [lamia; Hodbin],Claw,saldırı,genel efekt: darbe-kesik (efekt-baglama.json darbe.slashing),hayır (karşılanıyor),—,,Mahşer refakatçisi / hayvanı
+Lamia [lamia; Hodbin],Corrupting Touch,saldırı (kurtarmalı),"yalnız durum ikonu: durum döngüsü charmed (efekt-sprites.json), durum döngüsü poison (efekt-sprites.json)","evet, bağlama yeter (C2)",darbe-buyu (pembe ton),C2,Mahşer refakatçisi / hayvanı
+"Unicorn [unicorn; Yalın, Armağan, Rafet, Duru]",Hooves,saldırı,genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning),hayır (karşılanıyor),—,,Mahşer refakatçisi / hayvanı
+"Unicorn [unicorn; Yalın, Armağan, Rafet, Duru]",Radiant Horn,saldırı,genel efekt: darbe-buyu (efekt-baglama.json darbe.varsayilan + darbeTon),hayır (karşılanıyor),—,,Mahşer refakatçisi / hayvanı
+"Unicorn [unicorn; Yalın, Armağan, Rafet, Duru]",Unicorn’s Blessing,yetenek,özel efekt: hedef-sifa (efekt-baglama.json hedef-sifa),hayır (karşılanıyor),—,,Mahşer refakatçisi / hayvanı
+"Unicorn [unicorn; Yalın, Armağan, Rafet, Duru]",Charging Horn,efsanevi eylem,genel efekt: darbe-buyu (efekt-baglama.json darbe.varsayilan + darbeTon),hayır (karşılanıyor),—,,Mahşer refakatçisi / hayvanı
+"Unicorn [unicorn; Yalın, Armağan, Rafet, Duru]",Shimmering Shield,efsanevi eylem,"genel efekt: koruma-kutsama (efekt-baglama.json koruma / tempHp), koruma-kalkan (efekt-baglama.json koruma.ac)",hayır (karşılanıyor),—,,Mahşer refakatçisi / hayvanı
+Glabrezu [glabrezu; Haris],Pincer,saldırı,genel efekt: darbe-kesik (efekt-baglama.json darbe.slashing); durum döngüsü grappled (efekt-sprites.json),hayır (karşılanıyor),—,,Mahşer refakatçisi / hayvanı
+Glabrezu [glabrezu; Haris],Pummel,saldırı (kurtarmalı),hiçbir efekt (yalnız hasar sayısı ve günlük),"evet, bağlama yeter (C1)",darbe-ezme,C1,Mahşer refakatçisi / hayvanı
+Hell Hound [hell-hound; Gazab],Bite,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),hayır (karşılanıyor),—,,Mahşer refakatçisi / hayvanı
+Hell Hound [hell-hound; Gazab],Fire Breath,nefes (koni),genel efekt: koni-ates (efekt-baglama.json koni.fire),hayır (karşılanıyor),—,,Mahşer refakatçisi / hayvanı
+"Couatl [couatl; Candan, Mahir, Mutedil, Yavuz]",Bite,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing); durum döngüsü poison (efekt-sprites.json),hayır (karşılanıyor),—,,Mahşer refakatçisi / hayvanı
+"Couatl [couatl; Candan, Mahir, Mutedil, Yavuz]",Constrict,saldırı (kurtarmalı),"yalnız durum ikonu: durum döngüsü restrained (efekt-sprites.json), durum döngüsü grappled (efekt-sprites.json)","evet, bağlama yeter (C1)",darbe-ezme,C1,Mahşer refakatçisi / hayvanı
+Hezrou [hezrou; Semiz],Rend,saldırı,genel efekt: darbe-kesik (efekt-baglama.json darbe.slashing),hayır (karşılanıyor),—,,Mahşer refakatçisi / hayvanı
+Imp [imp; Cebin],Sting,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),hayır (karşılanıyor),—,,Mahşer refakatçisi / hayvanı
+Bone Devil [bone-devil; Cebin],Claw,saldırı,genel efekt: darbe-kesik (efekt-baglama.json darbe.slashing),hayır (karşılanıyor),—,,Mahşer refakatçisi / hayvanı
+Bone Devil [bone-devil; Cebin],Infernal Sting,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing); durum döngüsü poison (efekt-sprites.json),hayır (karşılanıyor),—,,Mahşer refakatçisi / hayvanı
+"Deva [deva; Yalın, Candan, Rafet]",Holy Mace,saldırı,genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning),hayır (karşılanıyor),—,,Mahşer refakatçisi / hayvanı
+Night Hag [night-hag; Haris],Claw,saldırı,genel efekt: darbe-kesik (efekt-baglama.json darbe.slashing),hayır (karşılanıyor),—,,Mahşer refakatçisi / hayvanı
+Bearded Devil [bearded-devil; Hodbin],Beard,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing); durum döngüsü poison (efekt-sprites.json),hayır (karşılanıyor),—,,Mahşer refakatçisi / hayvanı
+Bearded Devil [bearded-devil; Hodbin],Infernal Glaive,saldırı,genel efekt: darbe-kesik (efekt-baglama.json darbe.slashing),hayır (karşılanıyor),—,,Mahşer refakatçisi / hayvanı
+"Giant Owl [giant-owl; Yalın, Mutedil]",Talons,saldırı,genel efekt: darbe-kesik (efekt-baglama.json darbe.slashing),hayır (karşılanıyor),—,,Mahşer refakatçisi / hayvanı
+Giant Eagle [giant-eagle; Mahir],Rend,saldırı,genel efekt: darbe-kesik (efekt-baglama.json darbe.slashing),hayır (karşılanıyor),—,,Mahşer refakatçisi / hayvanı
+Giant Elk [giant-elk; Rafet],Ram,saldırı,genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning),hayır (karşılanıyor),—,,Mahşer refakatçisi / hayvanı
+"Pegasus [pegasus; Candan, Duru]",Hooves,saldırı,genel efekt: darbe-ezme (efekt-baglama.json darbe.bludgeoning),hayır (karşılanıyor),—,,Mahşer refakatçisi / hayvanı
+"Sphinx of Wonder [sphinx-of-wonder; Armağan, Yavuz]",Rend,saldırı,genel efekt: darbe-kesik (efekt-baglama.json darbe.slashing),hayır (karşılanıyor),—,,Mahşer refakatçisi / hayvanı
+Griffon [griffon; Haris (hayvan)],Rend,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing); durum döngüsü grappled (efekt-sprites.json),hayır (karşılanıyor),—,,Mahşer refakatçisi / hayvanı
+Saber-Toothed Tiger [saber-toothed-tiger; Hodbin (hayvan)],Rend,saldırı,genel efekt: darbe-kesik (efekt-baglama.json darbe.slashing),hayır (karşılanıyor),—,,Mahşer refakatçisi / hayvanı
+Swarm of Venomous Snakes [swarm-of-venomous-snakes; Hasid (hayvan)],Bites,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),hayır (karşılanıyor),—,,Mahşer refakatçisi / hayvanı
+Minotaur of Baphomet [minotaur-of-baphomet; Gazab (hayvan)],Abyssal Glaive,saldırı,genel efekt: darbe-kesik (efekt-baglama.json darbe.slashing),hayır (karşılanıyor),—,,Mahşer refakatçisi / hayvanı
+Minotaur of Baphomet [minotaur-of-baphomet; Gazab (hayvan)],Gore,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),hayır (karşılanıyor),—,,Mahşer refakatçisi / hayvanı
+Werebear [werebear; Atalet (hayvan)],Bite,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),hayır (karşılanıyor),—,,Mahşer refakatçisi / hayvanı
+Werebear [werebear; Atalet (hayvan)],Handaxe,saldırı,genel efekt: darbe-kesik (efekt-baglama.json darbe.slashing),hayır (karşılanıyor),—,,Mahşer refakatçisi / hayvanı
+Werebear [werebear; Atalet (hayvan)],Handaxe (menzilli),menzilli saldırı,genel efekt: darbe-kesik (efekt-baglama.json darbe.slashing),hayır (karşılanıyor),—,,Mahşer refakatçisi / hayvanı
+Werebear [werebear; Atalet (hayvan)],Rend,saldırı,genel efekt: darbe-kesik (efekt-baglama.json darbe.slashing),hayır (karşılanıyor),—,,Mahşer refakatçisi / hayvanı
+Wereboar [wereboar; Semiz (hayvan)],Gore,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),hayır (karşılanıyor),—,,Mahşer refakatçisi / hayvanı
+Wereboar [wereboar; Semiz (hayvan)],Javelin,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),hayır (karşılanıyor),—,,Mahşer refakatçisi / hayvanı
+Wereboar [wereboar; Semiz (hayvan)],Javelin (menzilli),menzilli saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),hayır (karşılanıyor),—,,Mahşer refakatçisi / hayvanı
+Wereboar [wereboar; Semiz (hayvan)],Tusk,saldırı,genel efekt: darbe-delme (efekt-baglama.json darbe.piercing),hayır (karşılanıyor),—,,Mahşer refakatçisi / hayvanı
+Chain Devil [chain-devil; Fettan],Unnerving Gaze,tepki,yalnız durum ikonu: durum döngüsü frightened (veriden),"evet, yeni görsel (A4)",goz-bakis (A4),A4,Mahşer refakatçisi / hayvanı
+Hezrou [hezrou; Semiz],Stench,aura,genel efekt: aura-altin (efekt-baglama.json aura.varsayilan),"evet, bağlama yeter (B2)",zemin-spor,B2,Mahşer refakatçisi / hayvanı

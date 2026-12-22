@@ -8,7 +8,7 @@ import { NO_WEATHER } from '../map/weather';
 import { sheetClassLevel } from '../ui/classLabel';
 import { storedCarryRule } from '../ui/carrySetting';
 import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
-import { classes, fuzyonEk, isFusionMonster, monsters, selectableKatalogMonsters, type Monster } from '../data';
+import { classes, fuzyonEk, isBossKatalogMonster, isFusionMonster, monsters, selectableKatalogMonsters, type Monster } from '../data';
 import type { DragonWakeMode } from '../battle/types';
 import { isWideMap, maps, pickerVisible, variantLabel } from '../map/maps';
 import { alignmentEnabled, characterHouseRules } from '../app/features';
@@ -28,6 +28,8 @@ import { regenWarning } from '../battle/encounterWarn';
 import { planDifficulty } from '../app/karsilasmaZorluk';
 import { gargantuanMinGrid, hexCountAt } from '../rules/footprint';
 import { multiHexDefault } from '../battle/create';
+import { gemTam3Monster } from '../battle/gemTam3Core';
+import { CURRENT_RULES } from '../battle/ruleVersion';
 import { createMapBattle, gargantuanNoRoom, gargantuanTooBig, customMonster, customMonsterCr, customMonsterProblems, planParticipants, planProblems, type CustomMonsterInput, civilianHexProblem, civilianRule, dragonSetup, maxCivilians, type CivilianPlacement } from '../app/setup';
 import { allHexes, hexCenter, hexPoints, worldOf } from '../ui/mapView';
 import type { Offset } from '../rules/hex';
@@ -251,8 +253,11 @@ export function GmScreen(props: {
       .sort((a, b) => cold(a) - cold(b) || crNumber(a.cr) - crNumber(b.cr) || a.name.localeCompare(b.name));
   }, [all, pool, query, counts, variant, tierFilter]);
   // FUZYON-KUYRUK 2: füzyonlar kademelerin dışında kendi katında (tek işaret `isFusionMonster`; arama, kademe süzgeci ve "Tüm canavarlar" aynı).
-  const tiers = TIERS.map((t) => ({ tier: t, list: shown.filter((m) => !isFusionMonster(m) && tierOf(m.cr) === t) })).filter((g) => g.list.length > 0);
+  const tiers = TIERS.map((t) => ({ tier: t, list: shown.filter((m) => !isFusionMonster(m) && !isBossKatalogMonster(m) && tierOf(m.cr) === t) })).filter((g) => g.list.length > 0);
   const fusions = shown.filter(isFusionMonster);
+  // SECICI-BOSS-GORUNUR: Mühür Ruhu, taş ejderhası ve Kadim kayıtları da kendi katında; aynı adlı ikinci kayıt (Dragon of Hexonia, Cosmic Phoenix) işaretlenir.
+  const bosses = shown.filter(isBossKatalogMonster);
+  const secondLook = (m: Monster) => isBossKatalogMonster(m) && all.find((o) => isBossKatalogMonster(o) && o.name === m.name) !== m;
   const resolved = resolveDraft(goalDraft);
   if (!map || !variant) return null;
   const optional = optionalRules(map.id, variant.id);
@@ -303,9 +308,11 @@ export function GmScreen(props: {
   const tierName = (id: string) => G.tierNames[id] ?? id;
 
   // ARAYUZ-SADE-3: canavar satırı (seçilenler ve kademe katları ortak).
+  // Taş ejderhasının canı ve AC'si savaştaki (denge katmanlı) değer; Dungeondex ile aynı kaynak.
+  const guncel = (m: Monster) => gemTam3Monster(m, CURRENT_RULES);
   const monsterRow = (m: Monster) => (
           <div className="monster-row" key={m.id}>
-            <span><b>{m.name}</b>{winterPick(m.id, variant.id) && <span className="winter" title={G.winter}> ❄</span>}{multiHex && (smallMap || noRoomMap) && m.size === 'G' && <span className="garg-small" title={smallMap ? gargSmallText : gargNoRoomText}> ⚠</span>} <small>CR {m.cr} · HP {m.hp} · AC {m.ac}{fuzyonEk.has(m.id) ? ` · ${G.fusionGroup}` : ''}{monsterEnv(m.id) ? ` · ${monsterEnv(m.id)?.tema}` : ''}</small></span>
+            <span><b>{m.name}</b>{winterPick(m.id, variant.id) && <span className="winter" title={G.winter}> ❄</span>}{multiHex && (smallMap || noRoomMap) && m.size === 'G' && <span className="garg-small" title={smallMap ? gargSmallText : gargNoRoomText}> ⚠</span>} <small>CR {m.cr} · HP {guncel(m).hp} · AC {guncel(m).ac}{fuzyonEk.has(m.id) ? ` · ${G.fusionGroup}` : ''}{secondLook(m) ? ` · ${G.secondLook}` : ''}{monsterEnv(m.id) ? ` · ${monsterEnv(m.id)?.tema}` : ''}</small></span>
             {customs.some((x) => x.id === m.id) && (confirmDelete === m.id
               ? <span className="confirm">
                   <button className="danger" onClick={() => {
@@ -556,6 +563,12 @@ export function GmScreen(props: {
                 {fl.map((m) => monsterRow(m))}
               </details>
             ))(fusions.filter((m) => !picked.includes(m)))}
+            {((bl) => bl.length > 0 && (
+              <details key="k-boss" className="tier-fold boss-fold" open={searching}>
+                <summary><h3 className="monster-tier">{G.bossGroup} <small>· {bl.length}</small></h3></summary>
+                {bl.map((m) => monsterRow(m))}
+              </details>
+            ))(bosses.filter((m) => !picked.includes(m)))}
           </div>
           {valid.length > 0 && (
             <details className="sheet-foes" open={plan.sheetEnemies.length > 0}>

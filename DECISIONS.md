@@ -15,6 +15,22 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Kalan (ayrı iş):** hedefin yanına varış yeri aramaları ve yapay zekânın duvar/kapı yol araması hâlâ çapanın komşularına bakıyor; yüzey tepkimesi yalnız çapaya bakıyor. Liste PR açıklamasında ve `harita/belgeler/MEKANIK-MATRIS-3FT.md`.
 - **Ölçüm:** 5 ft matris 6615/6615, 3 ft matris 6614/6615 (165 ile aynı). 160–165 imzaları iki ızgarada, dört senaryoda 166 öncesi ağaçla aynı. Üç boss'un yoklaması `harita/belgeler/DENGE.md`'de, ayar yapılmadı.
 
+## SECICI-BOSS-GORUNUR: Mühür Ruhu, taş ejderhası ve Kadim kayıtları düşman seçicisinde (2026-12-22; yalnız görünürlük, kural ve kayıt sürümü değişmedi)
+
+- **Kullanıcı kararı:** 59 kayıt (30 Mühür Ruhu, 20 taş ejderhası, 9 Kadim) Game Master düşman seçicisinde görünür; önceden yalnız Boss Atölyesi
+  şablonu ve simülasyondaydı. Sonda ayrı katlı grup; ortam verileri olmadığı için her haritada listelenir. Canavar verisi aynı.
+- Taş ejderhasının satırında savaştaki (denge katmanlı) can ve AC yazar, Dungeondex ile aynı kaynak (`gemTam3Monster`).
+- Aynı adlı ikinci kayıt (Dragon of Hexonia b, Cosmic Phoenix savaş varyantı) "2. görünüm" etiketi alır. Dragon of Hexonia kaydındaki
+  "yalnız dost" notu durur; seçiciden düşman olarak eklenebilir.
+
+## CANAVAR-EFEKT-TARAMA: özgün yaratıkların efekt taraması (2026-12-22; yalnız belge, kod/veri/görsel değişmedi)
+
+- **Belge:** `harita/belgeler/CANAVAR-EFEKT-TARAMA.md` ve `.csv` (153 özgün yaratık, 874 satır; Mahşer kadrosu 136 satır). Eylemler savaş motorunda oynatıldı, ekranda gözle bakılmadı.
+- **Bulgu:** canavara özel efekt tablosu yok, hepsi hasar türünden ya da olay cinsinden ortak efekt. A (çizilmiyor ya da yalnız yan izi) 150 satır, B (çiziliyor ama anlatmıyor) 114, C (ortak efekt yetebilir) 374.
+- **Gereken yeni görsel (öneri):** A 17, B 20; isteğe bağlı vuruş 5; Mahşer 3. A ve B'nin 90 satırı yalnız bağlamayla kapanır. Sıra ve adlar kullanıcı kararı bekliyor.
+- **Bulunan hata:** 3 ft haritada Huge yaratığın bitişik çağırması çalışmıyordu (`monsterAbilities.ts` `summonEvents`); MESAFE-GOVDE-3FT (PR #197, kural sürümü 165) ile düzeldi.
+- **Sonrası:** sayılar EFEKT-KESIM-1'den (PR #200: 33 büyü, 20 ejderha nefesi) öncedir. Kara Malek (KARA-MALEK-KAGIT) ve Cuggul (CUGGUL-KAYIT; "mantar boss" = biyom Cuggul'unun 4. hâli) kayıtları gelince ayrıca taranmalı.
+- **Doğrulama:** typecheck, test ve build çalıştırılmadı (yalnız belge). `check:harita`, `check:ses`: dokunulmadı.
 ## MESAFE-GOVDE-3FT: 3 ft ızgarada mesafe gövdeden, çağrı yeri gövdenin dışında (2026-12-22; kural sürümü 165, SAVE_VERSION 43 aynı)
 
 - **Kapı:** `src/battle/mesafe165.ts` `mesafe165On`: sürüm 165+ ve altıgen 5 ft'ten ince. 5 ft ızgarada (çok altıgen açıkken de) ve tek altıgenli gövdede sonuç 164 ile aynı.
