@@ -2,6 +2,19 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## GECMIS-GUNCELLE: geçmiş hizalanma satırları, Korsan ve Saf Kent (2026-12-22; yalnız veri ve metin, kural ve kayıt sürümü değişmedi)
+
+- **Hizalanma (kullanıcı tablosu):** `data/hizalanma-8eksen.json` `gecmis` satırlarında 12 geçmişin yalnız tabloda yazan eksenleri değişti, gerekçeler (TR/EN) yeni değerlere
+  göre yazıldı. Geçmiş satırlarında "ortalama tam sayı" kuralı yok. `HIZALANMA-8EKSEN-TASLAK.xlsx` güncellenmedi: geçmişlerin kaynağı artık kullanıcının tablosu.
+- **Yeni geçmiş (kullanıcı):** Korsan / Pirate (`akhalat-korsani`, özgün): STR/DEX/CHA, Savage Attacker, Intimidation + Acrobatics, Navigator's Tools. `kita` = `bati-kiyisi`:
+  Akhalat'ın doğrudan gemi hattı (74 mil) Khadyrga'ya. Sur Dışılı, Nöbetçi, Saray Görevlisi ve Lonca Zanaatkârı eklenmedi.
+- **Metin:** Soylu'da "Beyaz Şehir" → Saf Kent (EN de Saf Kent; `kita` zaten Saf Kent'in sayfası), Mürettebat Khadyrga donanması ya da ticaret gemisi. Yetenek, feat, beceri ve
+  alet alanları aynı.
+- **Bekleyen:** öbür on geçmişin anlatısı değişmedi: onaylı metinlerin olduğu `GECMIS-GUNCELLEME-ONERISI.xlsx` depoda yok.
+- **Kayıtlı karakter:** başlangıcı aynen kalır (`sameSources`, 13 geçmişte sınanır). Sınıfı, geçmişi, alt sınıfı ya da ırkı/soyu değiştirilirse eskisi gibi güncel tablodan
+  hesaplanır.
+- **Dağılım (67.431 kombinasyon, ×0,7):** True Neutral %22,9 → %25,8; en az bir ekseni ±100 başlayan %7,5 → %5,6; dokuz etiketin hepsi görülüyor (en az Lawful Evil, %1,0).
+- **Doğrulama:** typecheck, ilgili testler ve build geçti. Tam `npm test` çalıştırılmadı; `check:harita`, `check:ses`: dokunulmadı.
 ## MAHSER-SECIM + HIZALANMA-UC: 16 alt sınıf seçimi ve eksen uçları (2026-12-22; belge + hizalanma verisi, kural ve kayıt sürümü değişmedi)
 
 - **Seçim (kullanıcı, aynı gün iki kez güncellendi, son liste):** Hodbin Zafer Töresi, Haris Hırsız, Hasid İllüzyonist, Gazab Berserker Yolu, Atalet Dunganga, Semiz İlkelliğin
