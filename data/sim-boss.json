@@ -1866,14 +1866,14 @@
         "kagit:haris": 1,
         "glabrezu": 1,
         "horned-devil": 1,
-        "marilith": 1,
+        "balor": 1,
         "griffon": 1
       },
       "kolay": {
         "kagit:haris": 1,
         "glabrezu": 1,
         "horned-devil": 1,
-        "marilith": 1,
+        "balor": 1,
         "griffon": 1
       },
       "mahser": true
@@ -1900,14 +1900,14 @@
         "kagit:hasid": 1,
         "spirit-naga": 1,
         "rakshasa": 1,
-        "marilith": 1,
+        "balor": 1,
         "swarm-of-venomous-snakes": 1
       },
       "kolay": {
         "kagit:hasid": 1,
         "spirit-naga": 1,
         "rakshasa": 1,
-        "marilith": 1,
+        "balor": 1,
         "swarm-of-venomous-snakes": 1
       },
       "mahser": true
@@ -1967,13 +1967,15 @@
       "normal": {
         "kagit:atalet": 1,
         "oni": 1,
-        "ice-devil": 2,
+        "ice-devil": 1,
+        "balor": 1,
         "werebear": 1
       },
       "kolay": {
         "kagit:atalet": 1,
         "oni": 1,
-        "ice-devil": 2,
+        "ice-devil": 1,
+        "balor": 1,
         "werebear": 1
       },
       "mahser": true
@@ -1999,13 +2001,15 @@
       "normal": {
         "kagit:semiz": 1,
         "hezrou": 1,
-        "nalfeshnee": 2,
+        "nalfeshnee": 1,
+        "balor": 1,
         "wereboar": 1
       },
       "kolay": {
         "kagit:semiz": 1,
         "hezrou": 1,
-        "nalfeshnee": 2,
+        "nalfeshnee": 1,
+        "balor": 1,
         "wereboar": 1
       },
       "mahser": true
@@ -2032,14 +2036,14 @@
         "kagit:fettan": 1,
         "chain-devil": 1,
         "erinyes": 1,
-        "marilith": 1,
+        "balor": 1,
         "harpy": 1
       },
       "kolay": {
         "kagit:fettan": 1,
         "chain-devil": 1,
         "erinyes": 1,
-        "marilith": 1,
+        "balor": 1,
         "harpy": 1
       },
       "mahser": true

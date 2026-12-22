@@ -71,12 +71,12 @@ Hedefler kadronundur, boss tek başına ayrıca raporlanır. Pilot: Hodbin ve Ya
 | Kayıt | İmza silahı | AC | Refakatçiler (CR) | Hayvan yoldaş |
 |---|---|---|---|---|
 | Hodbin | Taç Kıran | 21 | yok (tek savaşır) | yok |
-| Haris | Kesesiz | 21 | Glabrezu (9), Horned Devil (11), Marilith (16) | Griffon (2), kuzgun görünümüyle |
-| Hasid | Yeşil Göz | 21 | Spirit Naga (8), Rakshasa (13), Marilith (16) | Swarm of Venomous Snakes (2) |
+| Haris | Kesesiz | 21 | Glabrezu (9), Horned Devil (11), Balor (19) | Griffon (2), kuzgun görünümüyle |
+| Hasid | Yeşil Göz | 21 | Spirit Naga (8), Rakshasa (13), Balor (19) | Swarm of Venomous Snakes (2) |
 | Gazab | Kızıl Boynuz | 21 | Vrock (6), Horned Devil (11), Balor (19) | Minotaur of Baphomet (3) |
-| Atalet | Ninni Çanı | 21 | Oni (7), Ice Devil (14), Ice Devil (14) | Werebear (5) |
-| Semiz | Kasap Çengeli | 21 | Hezrou (8), Nalfeshnee (13), Nalfeshnee (13) | Wereboar (4) |
-| Fettan | Kızıl Tüy | 21 | Chain Devil (8), Erinyes (12), Marilith (16) | Harpy (1) |
+| Atalet | Ninni Çanı | 21 | Oni (7), Ice Devil (14), Balor (19) | Werebear (5) |
+| Semiz | Kasap Çengeli | 21 | Hezrou (8), Nalfeshnee (13), Balor (19) | Wereboar (4) |
+| Fettan | Kızıl Tüy | 21 | Chain Devil (8), Erinyes (12), Balor (19) | Harpy (1) |
 | Cebin | Kaçak Zıpkın | 14 | Barbed Devil (5), Bone Devil (9), Balor (19) | Bulette (5) |
 | Yalın | Toprak Asası | 21 | Unicorn (5), Deva (10), Planetar (16) | yok |
 | Armağan | Pınar Yayı | 21 | Unicorn (5), Sphinx of Lore (11), Planetar (16) | yok |
@@ -87,7 +87,7 @@ Hedefler kadronundur, boss tek başına ayrıca raporlanır. Pilot: Hodbin ve Ya
 | Duru | Kar Yemini | 21 | Unicorn (5), Guardian Naga (10), Planetar (16) | yok |
 | Yavuz | Serdengeçti Yatağanı | 21 | Couatl (4), Sphinx of Lore (11), Sphinx of Valor (17) | yok |
 
-**Refakatçi kuralı (kullanıcı, ikinci liste):** üç SRD refakatçisi, ortalama CR 10–14 (toplam 30–42); en düşük CR iblislerde 5, göksellerde 4; Pit Fiend ve Solar refakatçi olmaz. Hodbin tek başına savaşır.
+**Refakatçi kuralı (kullanıcı, son liste):** üç SRD refakatçisi, yedi iblis kadrosunun hepsinde en güçlüsü Balor; ortalama CR 10–14 (toplam 30–42); en düşük CR iblislerde 5, göksellerde 4; Pit Fiend ve Solar refakatçi olmaz. Hodbin tek başına savaşır.
 
 **Elmas Kabuk (Cebin, onaylandı; PR2'de):** AC 14; tek vuruşun ham toplamı (saldırının ek zarları ve Smite dahil) 10'un altındaysa hasar yok; B/P/S (büyülü dahil) yarıya iner; force ve psychic geçer. Alan büyüsünde
 hedefe gelen hasar, çok ışınlı büyüde her ışın ayrı örnektir. Süregelen hasar, aura ve zemin eşiğe takılmaz, yalnız direnç uygulanır. Yapay zekâ beklenen hasarı kabuktan geçirir. Ayrıntı xlsx "Zırh" sayfasının altında.
