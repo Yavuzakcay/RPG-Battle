@@ -51,7 +51,7 @@ Sayılar `check:icerik`: çalışır / kısmi / çalışmıyor (hikâye özelli�
 
 **Sonuç:** 100 savaşta 1 bitmeyen (%1; hedef %5'in altı). Kara güçlendiği için can eki tek turda 300'den 100'e indi.
 
-Parti yapay zekâsının 0 hasar verecek saldırıyı seçmesi ve iki altıgen arasında gidip gelmesi ayrı görevde (kural sürümü 170). O görev Kara'nın oranını değiştirebilir.
+Parti yapay zekâsının 0 hasar verecek saldırıyı seçmesi ve iki altıgen arasında gidip gelmesi ayrı görevde düzeltildi (YZ-BAGISIKLIK, kural sürümü 170; DENGE.md). O görevin kendi ölçümünde boş saldırı ve geri dönüş bitti, bitmeyen savaş azalmadı (eski Kara kurulumuyla, 20 savaşta 4 → 6). Bu belgedeki sayılar 170 öncesidir; 170'in Kara'nın oranını nasıl değiştirdiği burada ölçülmedi.
 
 ## 4. Zincir: karar bekliyor
 
