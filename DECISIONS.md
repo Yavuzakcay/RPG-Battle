@@ -2,6 +2,14 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## CANAVAR-EFEKT-TARAMA: özgün yaratıkların efekt taraması (2026-12-22; yalnız belge, kod/veri/görsel değişmedi)
+
+- **Belge:** `harita/belgeler/CANAVAR-EFEKT-TARAMA.md` ve `.csv` (153 özgün yaratık, 874 satır; Mahşer kadrosu 136 satır). Eylemler savaş motorunda oynatıldı, ekranda gözle bakılmadı.
+- **Bulgu:** canavara özel efekt tablosu yok, hepsi hasar türünden ya da olay cinsinden ortak efekt. A (çizilmiyor ya da yalnız yan izi) 150 satır, B (çiziliyor ama anlatmıyor) 114, C (ortak efekt yetebilir) 374.
+- **Gereken yeni görsel (öneri):** A 17, B 20; isteğe bağlı vuruş 5; Mahşer 3. A ve B'nin 90 satırı yalnız bağlamayla kapanır. Sıra ve adlar kullanıcı kararı bekliyor.
+- **Bulunan hata (düzeltilmedi):** 3 ft haritada Huge yaratığın bitişik çağırması çalışmıyor (`monsterAbilities.ts` `summonEvents`: Raise the Bones, Release the Brood, Release the Birds).
+- **Doğrulama:** typecheck, test ve build çalıştırılmadı (yalnız belge). `check:harita`, `check:ses`: dokunulmadı.
+
 ## SEHIR-ADI: şehrin tek görünen adı Saf Kent / Marble City (2026-12-22; yalnız görünen metin, kural ve kayıt sürümü değişmedi)
 
 - **Kullanıcı kararı:** görünen metinde TR "Saf Kent", EN "Marble City". "Beyaz Şehir", "White City" ve "Pure City" kalktı: Serüven düğümü ve anahtarı, yerleşim adı, harita adı
