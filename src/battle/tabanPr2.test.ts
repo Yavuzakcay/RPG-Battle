@@ -12,6 +12,7 @@ import { partyAt } from '../sim/balance';
 import { contextFor, dispatch, GM_CONTEXT, type Session } from '../ui/session';
 import { bossProfilHatalari, type BossProfil } from './bossProfil';
 import { chooseCommand, scoredCandidates } from './ai';
+import { aiStats, previewCommand, resetAiStats } from './ai/preview';
 import { applyEvents } from './reduce';
 import { damageEffects } from './damage-effects';
 import { smiteEvents, withBuffs } from './divine';
@@ -289,6 +290,34 @@ describe('yapay zekâ', () => {
     expect([...tur]).toEqual(expect.arrayContaining(['attack', 'monster_ability']));
     expect(tur.has('multiattack')).toBe(true);
     expect(scored.some((x) => x.cmd.type === 'monster_ability' && x.cmd.option === 'Hold Monster')).toBe(true);
+  });
+  it('PR2b: Attack sürerken kalan saldırılar yeniden tartılmaz, hedef sürer; düşen hedeften sonra sıradakine geçer', () => {
+    const { s, foe } = duel(battle(kagit(uye('fighter'), taban('solar', { silah: 'vanguard-yatagan' }))));
+    const b = boss(s);
+    // Açık zemin (siperli hedefte yapay zekâ önce yer değiştirebilir; o dal eskisi gibi).
+    const st = { ...s.state, combatants: { ...s.state.combatants, [foe]: { ...s.state.combatants[foe]!, pos: { col: 4, row: 3 } },
+      [b.id]: { ...b, pos: { col: 5, row: 3 }, economy: { ...b.economy, action: true, attacksLeft: 2, lastTargetId: foe } } } };
+    resetAiStats();
+    const cmd = chooseCommand(st);
+    expect(cmd).toMatchObject({ type: 'attack', targetId: foe });
+    expect(aiStats.candidates).toBe(0);
+    const olu = { ...st, combatants: { ...st.combatants, [foe]: { ...st.combatants[foe]!, hp: 0, life: 'dead' as const } } };
+    const sonra = chooseCommand(olu);
+    expect('targetId' in sonra ? sonra.targetId : null).not.toBe(foe);
+  });
+  it('PR2b: hızlı önizleme daha az çalıştırır; isabet aynı, beklenen hasar %10 içinde', () => {
+    for (const [kimlik, silah] of [['pit-fiend', 'crownbreaker'], ['solar', 'vanguard-yatagan']] as const) {
+      const { s } = duel(battle(kagit(uye('fighter'), taban(kimlik, { silah }))));
+      const cmds = scoredCandidates(s.state, boss(s)).scored.map((x) => x.cmd).filter((c) => ['attack', 'multiattack', 'monster_ability'].includes(c.type));
+      expect(cmds.length).toBeGreaterThan(1);
+      for (const c of cmds) {
+        const tam = previewCommand(s.state, c, undefined, { range: false }); const hizli = previewCommand(s.state, c, undefined, { range: false, hizli: true });
+        const top = (p: typeof tam) => p.targets.reduce((n, t) => n + (t.ally || t.self ? 0 : t.damage.avg), 0);
+        expect(hizli.runs, JSON.stringify(c)).toBeLessThan(tam.runs);
+        expect(hizli.targets.map((t) => t.hitP)).toEqual(tam.targets.map((t) => t.hitP));
+        expect(Math.abs(top(hizli) - top(tam)), JSON.stringify(c)).toBeLessThanOrEqual(0.1 * top(tam) + 0.5);
+      }
+    }
   });
   it('tur içinde iki altıgen arasında gidip gelmez, eylemini kullanır', () => {
     for (const [cls, kimlik, silah] of [['fighter', 'solar', 'vanguard-yatagan'], ['paladin', 'pit-fiend', 'crownbreaker']] as const) {
