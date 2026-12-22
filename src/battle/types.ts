@@ -1021,6 +1021,8 @@ export interface Combatant {
   burrowed?: true;
   /** Görev OMEGA-YZ-150 (150+, yalnız yapay zekânın okuduğu sayaç): kendi turunu art arda yer altında bitirme sayısı (reducer `turn_ended`). */
   yerAltiTur?: number;
+  /** Görev YZ-KILIT-161 (161+, yalnız yapay zekânın okuduğu sayaç): kendi turunu art arda batık ve eylemsiz bitirme sayısı (reducer `turn_ended`; batıkken eylemli tur sıfırlar, yüzeyde biten tur değiştirmez). */
+  batikBos?: number;
   senses?: { blindsight?: number; truesight?: number; tremorsense?: number };
   /** Kuyruk 19: içinde bulunduğu auranın verdiği dirençler (Aura of Life; reducer `syncAuras`). */
   auraResist?: string[];

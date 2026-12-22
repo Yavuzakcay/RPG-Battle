@@ -3,6 +3,8 @@
  * her cihazda ve sunucuda tamamen aynı durum çıkar.
  */
 import { omegaYzOn } from './omegaYzSurum';
+import { yzKilit161On } from './yzKilit161Surum';
+import { submerged } from './underwaterCore';
 import { dalisSpec } from './dalisCore';
 import { b94On, weaponBase } from './b94Surum';
 import { sourceDown } from './sourceDown';
@@ -722,6 +724,12 @@ function applyRaw(state: BattleState, event: BattleEvent): BattleState {
       if (ender && omegaYzOn(next) && (ender.burrowed || ender.yerAltiTur !== undefined)) {
         const { yerAltiTur: _y, ...rest } = ender;
         next = { ...next, combatants: { ...next.combatants, [ender.id]: ender.burrowed ? { ...rest, yerAltiTur: (ender.yerAltiTur ?? 0) + 1 } : rest } };
+      }
+      // Görev YZ-KILIT-161 (161+): batık bekleme sayacı: batık ve eylemsiz biten tur +1, batıkken eylemli tur sıfırlar (alan kalkar).
+      const ender161 = next.combatants[event.actorId];
+      if (ender161 && yzKilit161On(next) && submerged(next, ender161)) {
+        const { batikBos: _b, ...rest } = ender161;
+        next = { ...next, combatants: { ...next.combatants, [ender161.id]: ender161.economy.action ? rest : { ...rest, batikBos: (ender161.batikBos ?? 0) + 1 } } };
       }
       if (ender?.rage?.refreshed) next = withCombatant(next, ender.id, { rage: { ...ender.rage, refreshed: false } });
       // Kuyruk 19 (11–20): "geçerli turun sonuna dek" süren etkiler (Superior Hunter's Defense) biten turla biter.

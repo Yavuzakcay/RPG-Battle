@@ -102,6 +102,7 @@ import { bonusOptionsOf, freeCast } from './economy';
 import { areaHarmlessTo, bestAim, monsterAreaOf, pickArea } from './areaAttack';
 import { govde158On } from './govde158Surum';
 import { gumusKilitOn } from './gumusKilitSurum';
+import { yzKilit161On } from './yzKilit161Surum';
 import { multiSpecOf, multiTotal } from './monsters';
 import { abilitiesOf, abilityReady } from './monsterAbilities';
 import { checkReach as reachOk, monsterAttackReach as atkReach } from './range';
@@ -3497,7 +3498,11 @@ function dalgicDive(state: BattleState, actor: Combatant): Command | null {
 }
 
 /** GEM-IMZA-DOGRULA (140+): menzilli tehditten dalış yalnız kaçışta (can ≤ `kacisCan`); 139 ve altı her zaman. */
-const swimFlees = (state: BattleState, actor: Combatant): boolean => !gemDogrulaOn(state) || actor.hp <= actor.maxHp * K73E.kacisCan;
+const swimFlees = (state: BattleState, actor: Combatant): boolean =>
+  (!gemDogrulaOn(state) || actor.hp <= actor.maxHp * K73E.kacisCan) && !batikKilit161(state, actor);
+const K161 = (aiData as unknown as { k161: { batikBosTur: number } }).k161;
+/** Görev YZ-KILIT-161 (161+): turunu art arda `k161.batikBosTur` kez batık ve eylemsiz bitirmiş yüzücü artık tehditten kaçıp batık kalmaz. */
+const batikKilit161 = (state: BattleState, actor: Combatant): boolean => yzKilit161On(state) && (actor.batikBos ?? 0) >= K161.batikBosTur;
 
 function waterCommand65(state: BattleState, actor: Combatant, now: Command | null): Command | null {
   if (!actor.pos || !mapHasDeepWater(state)) return null;

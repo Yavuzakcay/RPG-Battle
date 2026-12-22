@@ -16,6 +16,8 @@ import { climbOdds, dexClimber, holdSurface, surfacesNear } from '../climbing';
 import { moveCostFn, occupantAt, terrainAt } from '../movement';
 import { speedHexes } from '../reduce';
 import type { BattleState, Combatant, Command } from '../types';
+import { bodyOf } from '../body';
+import { yzKilit161On } from '../yzKilit161Surum';
 
 type Try = (state: BattleState, actor: Combatant, cmd: Command) => { ok: boolean };
 type Cost = (h: Offset, prev: Offset) => number | null;
@@ -34,9 +36,12 @@ export function foeField(state: BattleState, actor: Combatant, foes: Combatant[]
   const size = sizeOf(state);
   const best = new Map<string, number>();
   const open: Array<{ hex: Offset; cost: number }> = [];
+  // Görev YZ-KILIT-161 (161+): çok altıgenli düşmanda tohumlar gövdenin komşuları (çapanın komşuları gövdenin içidir).
+  const v161 = yzKilit161On(state);
   for (const f of foes) {
     if (!f.pos) continue;
-    for (const n of neighbors(f.pos, size)) {
+    const seeds = v161 ? bodyOf(state, f).flatMap((h) => neighbors(h, size)) : neighbors(f.pos, size);
+    for (const n of seeds) {
       if (!standable(state, n, actor.id) && !(actor.pos && n.col === actor.pos.col && n.row === actor.pos.row)) continue;
       if (best.has(hexKey(n))) continue;
       best.set(hexKey(n), 0);
