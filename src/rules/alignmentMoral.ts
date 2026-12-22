@@ -5,7 +5,7 @@
  * - Vicdan çatışması: bir eksenin |değeri| ≥ 34 iken olay ibreyi ters yöne ≥ 6 çekerse Moral −1 (≥ 10 ise −2); olay başına en
  *   çok −2, günde en çok −3; Moral'i 1'in altına indirmez.
  * - İç huzur: aynı koşulda aynı yöne ≥ 6 → Moral +1; uzun dinlenme başına en çok bir kez.
- * - Yeni yol: on iki eksenden biri eşiği aşarak kova değiştirirse tek seferlik Moral +2 (eksen başına
+ * - Yeni yol: on iki eksenden biri kendi eşiğini (±34, `yeniYolEsik`; etiket eşiğinden ayrı) aşarak kova değiştirirse tek seferlik Moral +2 (eksen başına
  *   bir kez; karakter başına toplam en çok `yeniYolTavan`, aşan kısım verilmez ve günlükte `yeniYolTavan` işaretlenir).
  * - Savrulma: Moral ≤ 1/3 iken olay puanı ×1.5.
  * HIZALANMA-MORAL-12: vicdan ve huzur on iki eksenin her birinde ayrı bakar (eksen değeri ve günlük kaydının o eksene düşen
@@ -14,7 +14,7 @@
  * `data/hizalanma-eylem-eksen.json` ağırlıklarıyla dağıtılmış puan); ayrı moral etkisi yok.
  */
 import cfg from '../../data/hizalanma.json';
-import { addEvent, addFree, axesOf, bucketOf, DUZEN_EKSENLERI, EKSENLER, ERDEM_EKSENLERI, turningPoint, type Alignment, type Axis, type ConscienceBook, type Eksen, type MoralReasonA, type Point } from './alignment';
+import { addEvent, addFree, axesOf, axisBucketOf, DUZEN_EKSENLERI, EKSENLER, ERDEM_EKSENLERI, turningPoint, type Alignment, type Axis, type ConscienceBook, type Eksen, type MoralReasonA, type Point } from './alignment';
 import { moralMaxFrom, moralNow, moralThird } from './moral';
 import { deriveStats, type CharacterSheet } from './stats';
 import type { CharacterStatus } from './characterRest';
@@ -27,7 +27,7 @@ function newPath(a: Alignment, next: Alignment, book: ConscienceBook): { road: n
   const yeni = { ...(book.yeniYol ?? {}) };
   let hak = 0;
   for (const ax of EKSENLER) {
-    const before = a.eksenKova?.[ax] ?? bucketOf(axesOf(a)[ax]);
+    const before = a.eksenKova?.[ax] ?? axisBucketOf(axesOf(a)[ax]);
     const after = next.eksenKova?.[ax];
     if (after && after !== before && !yeni[ax]) { hak += ALIGN_MORAL.yeniYol; yeni[ax] = true; }
   }
