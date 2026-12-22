@@ -1,4 +1,6 @@
 /** Karakter formundan ve canavar şablonundan savaşçı oluşturma, savaşı başlatma. */
+import { kipAlanlari, kipliSaldirilar, nefesKipRevert } from './nefesKip';
+import { NEFES_KIP_VERSION } from './nefesKipSurum';
 import { BECERI_SRD_VERSION } from './beceriSrdSurum';
 import { YENILENME_VERSION, YENILENME151_VERSION, sifirdanKalkar } from './yenilenmeSurum';
 import { hexV2On } from './hexV2Surum';
@@ -782,7 +784,8 @@ export function combatantFromMonster(
     spellAttack: null,
     spellNames: [],
     casterTag: monster.name.toLowerCase(),
-    attacks: monster.attacks.map((a) => ({
+    // Görev NEFES-IKI-KIP (171+): nefesin kipleri ayrı girdi, koniler sonda; 170 ve altında yalnız çizgi nefes.
+    attacks: kipliSaldirilar(monster.attacks, v).map((a) => ({
       name: a.name,
       bonus: a.bonus,
       damageDice: a.damageDice,
@@ -798,6 +801,7 @@ export function combatantFromMonster(
       ...(a.range ? { range: a.range } : {}),
       // Alanlı save saldırısı (nefes, koni, çizgi…; Görev R4).
       ...(a.save && (a.area ?? monsterAttackArea(a.damage)) ? { area: a.area ?? monsterAttackArea(a.damage) } : {}),
+      ...kipAlanlari(a),
       text: a.damage,
     })),
     multiattack: monster.multiattack ?? false,
@@ -1070,6 +1074,8 @@ export function startBattle(
   if (rules < SRD_D1_VERSION) participants = participants.map((p) => srdD1Revert(p, rules));
   // Görev WS92: 92'de düzeltilen saldırı zarı (sabit 1 hasar) daha eski kural sürümüyle başlayan savaşta eski değerle.
   if (rules < WS92_VERSION) participants = participants.map((p) => ws92DiceRevert(p, rules));
+  // Görev NEFES-IKI-KIP: 170 ve altı savaşta yalnız çizgi nefes (koni kipi, ortak şarj ve 171 saldırıları yok).
+  if (rules < NEFES_KIP_VERSION) participants = participants.map((p) => nefesKipRevert(p, rules));
   // Görev B94 (A2, sürüm 94+): Aura of Protection'ın Paladin'e kendi bonusu sheet'ten çıkar, aura yolundan (`auraSaveOf`)
   // gelir: Incapacitated/0 HP iken sürmez (SRD 5.2.1 s. 55).
   if (rules >= B94_VERSION) participants = participants.map(unbakeOwnAura);

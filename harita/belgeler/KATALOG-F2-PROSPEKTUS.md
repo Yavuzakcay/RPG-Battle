@@ -97,8 +97,8 @@ hattın türü, CON, 20 ft yayılım, yarı hasar. DC'ler hattın nefes DC'si. E
 |---|---|
 | Mücevher (15) | yetenek puanları (evre tabanı Yavru 19/12/17/12/12/14, Genç 23/12/21/14/13/17, Yetişkin 27/14/25/16/15/21 + 1. baskın nitelik +4, 2. +2); DEX/WIS kurtarması (yeterlilik CR'den); Perception = WIS + 2 × yeterlilik, Stealth = DEX + yeterlilik; kendi nefes türüne bağışıklık; karanlık görüş 120 ft; Recharge 5–6, başarıda yarı hasar. Legendary Resistance yok (belge vermiyor). Boyut: 1×1 Medium, 2×2 Large, 3×3 Huge (7 altıgen) |
 | Captive Dragon | Bite/Claw erişimi 15 ft (Tail 25 ft belgeden); Crushing Presence alanı 60 ft |
-| Dragon of Hexonia | World-Breaker Bite / Shaper Claw erişimi 20 ft, Landslide Tail 30 ft; Sovereign Presence alanı 60 ft; Lightning Spear Rain "4 altıgen" → 10 ft küre, 120 ft menzil |
-| Cosmic Phoenix | gaga/pençe erişimi 10 ft; Ember Wing Flap için DC 27 DEX kurtarma, yarı hasar |
+| Dragon of Hexonia | World-Breaker Bite / Shaper Claw erişimi 20 ft, Landslide Tail 30 ft; Sovereign Presence alanı 60 ft; Lightning Spear Rain "4 altıgen" → 10 ft küre, 120 ft menzil; Judgment ve Ten Seals Breath koni kipi: uzunluk 3/4, zar %75 (kural sürümü 171) |
+| Cosmic Phoenix | gaga/pençe erişimi 10 ft; Ember Wing Flap için DC 27 DEX kurtarma, yarı hasar; Star Flame Breath (171) DC, zar ve hasar türü Celestial Glide'dan |
 | Ember Egg | boyut Medium, CR 0, yetenek puanları, ateş/ışıltı bağışıklığı, durum bağışıklıkları |
 | Ocean-Nightmare | Abyssal Swallow menzili 30 ft (dokunaç erişimi); Storm Bolt / Tidal Surge efsanevi kurtarmaları yarı hasarsız |
 | Titan of Nightmare | Abyssal Swallow menzili 45 ft |
