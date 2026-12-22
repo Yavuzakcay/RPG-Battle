@@ -50,6 +50,18 @@ export function mcCastView(state: BattleState, cmd: Command): { state: BattleSta
   if (cmd.type !== 'cast_spell' || !mc3On(state)) return null;
   const c = state.combatants[cmd.actorId];
   if (!c) return null;
+  // Görev MAHSER-YOL-A PR2: tabanın büyüsü tabanın DC'si ve kendi kullanım hakkıyla; sınıf yuvasıyla yapılırsa sınıfın büyüsü.
+  const tb = c.tabanBuyu?.[cmd.spellName];
+  if (tb && !cmd.fromReady) {
+    const src = c.freeSpells?.[cmd.spellName];
+    const hak = cmd.slotLevel === undefined && !cmd.pact && (!!c.atWill?.[cmd.spellName] || (!!src?.startsWith('mspell') && (c.resources[src] ?? 0) > 0));
+    if (!hak && tb.yalniz) return { error: `${cmd.spellName}: tabanın büyüsü; kullanım hakkı kalmadı.` };
+    const v = c.spellByClass?.taban;
+    if (hak && v) {
+      const golge: Combatant = { ...c, spellSaveDc: v.dc, spellAttack: v.attack, spellMod: v.mod, ...(tb.level ? { castLevels: { ...(c.castLevels ?? {}), [cmd.spellName]: tb.level } } : {}) };
+      return { state: { ...state, combatants: { ...state.combatants, [c.id]: golge } }, mapEvents: (e) => e };
+    }
+  }
   if (cmd.pact && !c.pactSlots) return { error: 'Ayrı Pact havuzu yok.' };
   const cls = c.spellClassOf?.[cmd.spellName];
   const by = cls ? c.spellByClass?.[cls] : undefined;

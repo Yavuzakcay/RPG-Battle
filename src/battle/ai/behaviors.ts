@@ -115,6 +115,16 @@ export function abilityCands(s: BattleState, a: Combatant, h: AiHelpers): Comman
     if (ab.id === GEM_IMZA_ID && gemDogrulaOn(s) && omegaHolds(s, a)) continue;
     out.push({ type: 'monster_ability', actorId: a.id, abilityId: ab.id });
     if (ab.kind === 'pull' || ab.kind === 'save' || ab.kind === 'swallow') for (const f of h.foes.slice(0, 2)) out.push({ type: 'monster_ability', actorId: a.id, abilityId: ab.id, targetId: f.id });
+    // Görev MAHSER-YOL-A PR2: tabanlı kâğıtta Hellfire seçenekleri (konsantrasyon boşken, en tehlikeli düşmana; puanı kuru çalıştırmadan).
+    // PR2b (YZ süresi): karar başına tek seçenek: kurtulma şansı yarının altındaki en tehlikeli düşmana Hold Monster, yoksa Wall of Fire.
+    if (a.tabanId && !a.concentration && ab.alternatif?.length) {
+      const sirali = [...h.foes].sort((x, y) => h.threat(y) - h.threat(x));
+      const dc = ab.dc ?? a.spellSaveDc ?? 0;
+      const tutulur = sirali.find((t) => t.saves.wis + 10 < dc && !t.conditions.includes('Paralyzed'));
+      const alt = ab.alternatif.find((x) => (x.spell === 'Hold Monster') === !!tutulur) ?? ab.alternatif[0];
+      const hedef = tutulur ?? sirali[0];
+      if (alt && hedef) out.push({ type: 'monster_ability', actorId: a.id, abilityId: ab.id, targetId: hedef.id, option: alt.spell });
+    }
   }
   return out;
 }

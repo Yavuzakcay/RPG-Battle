@@ -106,7 +106,7 @@ function exposure(state: BattleState, actor: Combatant, h: Offset, helpers: AiHe
 
 /** Tek komutun puanı ve bileşenleri. */
 export function scoreCommand(state: BattleState, actor: Combatant, cmd: Command, helpers: AiHelpers, role: AiRole, p?: CommandPreview, diff: AiDifficulty = 'normal'): { score: number; parts: Record<string, number>; preview: CommandPreview } {
-  const preview = p ?? previewCommand(state, cmd, undefined, { range: false });
+  const preview = p ?? previewCommand(state, cmd, undefined, { range: false, ...(actor.tabanId ? { hizli: true } : {}) });
   const parts: Record<string, number> = {};
   const add = (k: string, v: number) => { if (v) parts[k] = (parts[k] ?? 0) + v; };
   if (!preview.ok) return { score: -Infinity, parts, preview };
@@ -307,6 +307,9 @@ export function evaluateCandidates(state: BattleState, actor: Combatant, cands: 
     const r = scoreCommand(state, actor, c.cmd, helpers, role, undefined, diff);
     if (!Number.isFinite(r.score)) continue;
     let score = r.score;
+    // Görev MAHSER-YOL-A PR2: canavar tabanlı kâğıtta Attack ile Multiattack aynı eylemin iki seçeneği: Attack kalan bütün saldırılarıyla tartılır.
+    const ek = actor.tabanId && c.cmd.type === 'attack' ? ((actor.economy.attacksLeft || actor.attacksPerAction) - 1) * (r.parts.hasar ?? 0) : 0;
+    if (ek > 0) { score += ek; r.parts.ekSaldiri = ek; }
     if (legacyKey && JSON.stringify(c.cmd) === legacyKey) { score += C.eskiOncelik; r.parts.eski = C.eskiOncelik; }
     if (c.desc.rule) {
       const v = RULE[c.desc.id] ?? C.kuralOncelik;

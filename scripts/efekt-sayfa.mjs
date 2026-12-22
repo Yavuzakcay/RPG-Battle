@@ -78,6 +78,10 @@ function grid(img, spec) {
   const { w, h, lum } = img;
   // Kuyruk E2: satır başına sütun sayısı (`sutunlar`; donusum-kanat: kanat satırlarında bir kare iki hücre).
   const colsOf = (i) => spec.sutunlar?.[i] ?? spec.sutun;
+  if (spec.kesim === 'aralik') {
+    // EFEKT-KESIM-1: ölçülen panel sınırları (`araliklar.x`/`.y`: [baş, son) px; paneller arası siyah oluk hücreye girmez, dikişli şeritte kenar tam panel kenarı).
+    return spec.araliklar.y.map((y) => ({ y, cols: spec.araliklar.x }));
+  }
   if (spec.kesim === 'esit') {
     // Düzenli ızgara: eşit bölme, her hücre çizgi kalınlığı kadar (`kenar`) içeriden.
     const k = spec.kenar ?? 0;
@@ -159,6 +163,21 @@ function cellRgba(img, x0, y0, x1, y1, black = BLACK, opaque = false, gain = 1, 
   return { buf: out, w: cw, h: ch, peak };
 }
 
+/**
+ * EFEKT-KESIM-1: `kama` [pay, geçiş] (nefes konisi): alfa, tepesi sol kenarın ortasında olan SRD konisine (uzaklık u'da yarı genişlik u/2)
+ * `pay` kadar taşarak sınırlanır ve `geçiş` boyunca söner; çizimde ayrıca kırpma gerekmez, kenar yumuşak kalır.
+ */
+function wedge(c, [pay, gecis]) {
+  for (let y = 0; y < c.h; y++) for (let x = 0; x < c.w; x++) {
+    const over = Math.abs((y + 0.5) / c.h - 0.5) - ((x + 0.5) / c.w) / 2 - pay;
+    if (over <= 0) continue;
+    const u = Math.max(0, 1 - over / gecis);
+    const i = (y * c.w + x) * 4 + 3;
+    c.buf[i] = Math.round(c.buf[i] * u * u * (3 - 2 * u));
+  }
+  return c;
+}
+
 /** Bir sayfayı keser: { ad → { frames: Buffer[], fw, fh } } + ızgara raporu. */
 export async function sliceSheet(file, spec, emptyThr = 0.04) {
   const img = await rawOf(file);
@@ -189,6 +208,8 @@ export async function sliceSheet(file, spec, emptyThr = 0.04) {
   const result = {};
   for (let n = 0; n < spec.adlar.length; n++) {
     const ad = spec.adlar[n];
+    // EFEKT-KESIM-1: `atla` (satır sayfada var ama kesilmez: yanlış çıkan çizim, yeniden üretilecek).
+    if (spec.atla?.includes(ad)) continue;
     let ci = 0;
     const cells = g.slice(n * per, n * per + per).flatMap((r) => r.cols.map((c) => {
       ci++;
@@ -200,7 +221,8 @@ export async function sliceSheet(file, spec, emptyThr = 0.04) {
       }
       // GORSEL-KUCUK-ISLER: `siyahHucre` (ad → 1 tabanlı hücre → siyah eşiği; zemini tam siyah olmayan, kutu izi kalan kare).
       const black = spec.siyahHucre?.[ad]?.[String(ci)] ?? spec.siyahlar?.[ad] ?? spec.siyah ?? BLACK;
-      return cellRgba(img, x0, y0, x1, y1, black, !!spec.opak?.includes(ad) && !spec.catlak?.[ad], spec.kazanc?.[ad]?.[String(ci)] ?? 1, spec.yumusatKenar?.[ad] ?? spec.yumusat?.[ad] ?? 0, spec.catlak?.[ad] ?? null);
+      const cell = cellRgba(img, x0, y0, x1, y1, black, !!spec.opak?.includes(ad) && !spec.catlak?.[ad], spec.kazanc?.[ad]?.[String(ci)] ?? 1, spec.yumusatKenar?.[ad] ?? spec.yumusat?.[ad] ?? spec.yumusatKenar?.['*'] ?? spec.yumusat?.['*'] ?? 0, spec.catlak?.[ad] ?? null);
+      return spec.kama ? wedge(cell, spec.kama) : cell;
     }));
     // Sondaki boş kareler (ızgarada var, içerik yok) atılır.
     let count = cells.length;
@@ -250,6 +272,12 @@ export async function sliceSheet(file, spec, emptyThr = 0.04) {
   }
   return { result, report };
 }
+
+/**
+ * `koru` (kesim kaydında ad listesi): şerit ham sayfadan bayt bayt üretilemiyor (kesimden sonra işlenmiş); dosya varsa üzerine yazılmaz,
+ * kaydı yine üretilir. Bilerek yenilemek için ad listeden çıkarılır.
+ */
+export const keepsFile = (spec, ad, file) => !!spec.koru?.includes(ad) && fs.existsSync(file);
 
 /** Kareleri yatay şeride birleştirip webp yazar. */
 export async function writeStrip(outFile, { frames, fw, fh }) {
@@ -307,6 +335,8 @@ export function effectRecord(sheet, spec, ad, r) {
     // Kesim tablosundaki bilgi alanları (eskiden kayda elle eklenmişti; tam kesimde kayboluyordu).
     ...(spec.alfa?.[ad] !== undefined ? { alfa: spec.alfa[ad] } : {}),
     ...(spec.ton?.[ad] !== undefined ? { ton: spec.ton[ad] } : {}),
+    // EFEKT-KESIM-1: ışın parçaları dönüşümlü aynalanır (parçanın iki ucu uyuşmayan şerit dikişsiz döşenir).
+    ...(spec.ayna?.includes(ad) ? { ayna: true } : {}),
     ...(spec.klasor ? { yol: `${spec.klasor}/${name}` } : {}),
   };
 }
@@ -365,12 +395,14 @@ export async function importEffects({ src = 'assets-ham/efekt', out = 'public/sp
     if (kontrol) await contactSheet(path.join(kontrol, `${sheet}.png`), Object.values(result));
     for (const [ad, r] of Object.entries(result)) {
       const name = `efekt-${ad}`;
-      await writeStrip(path.join(dir, `${name}.webp`), r);
+      const outFile = path.join(dir, `${name}.webp`);
+      const kept = keepsFile(spec, ad, outFile);
+      if (!kept) await writeStrip(outFile, r);
       if (r.dropped) notes.push(`${name}: ızgarada ${r.grid} kare, sondaki ${r.dropped} kare atıldı (boş ya da kare sınırı) → ${r.frames.length}`);
       const rec = effectRecord(sheet, spec, ad, r);
       if (spec.klasor) e2.efektler[name] = rec;
       else records[name] = rec;
-      console.log(`  ${name}.webp ${r.frames.length} kare ${r.fw}×${r.fh}${r.dropped ? ` (sondaki ${r.dropped} kare atıldı: boş ya da kare sınırı)` : ''}`);
+      console.log(`  ${name}.webp ${r.frames.length} kare ${r.fw}×${r.fh}${r.dropped ? ` (sondaki ${r.dropped} kare atıldı: boş ya da kare sınırı)` : ''}${kept ? ' (koru: var olan dosya yazılmadı)' : ''}`);
     }
   }
   // Elle biçimlenmiş dosya korunur: üretilen bölümler en sonda (varsa önce kesilir), kayıtlar tek satır.
@@ -379,11 +411,14 @@ export async function importEffects({ src = 'assets-ham/efekt', out = 'public/sp
   const head = (cut >= 0 ? text.slice(0, cut) : text.slice(0, text.lastIndexOf('}'))).replace(/\s+$/, '');
   const one = (v) => JSON.stringify(v).replace(/^\{/, '{ ').replace(/\}$/, ' }').replace(/":/g, '": ').replace(/,"/g, ', "');
   const block = (o, ind = '  ') => `{\n${Object.entries(o).map(([k, v]) => `${ind}  ${JSON.stringify(k)}: ${typeof v === 'object' ? one(v) : JSON.stringify(v)}`).join(',\n')}\n${ind}}`;
+  // Üretilen bölümlerden sonraki elle/başka betikle yazılmış anahtarlar (ör. `seyirci`) aynen korunur.
+  const at = text.indexOf('\n  "efektIkonlari"');
+  const tail = at >= 0 ? text.slice(text.indexOf('\n  }', at) + 4) : '\n}\n';
   const E = {};
   E.efektNotu = 'Görev E1 (npm run sprite-ice -- --efekt üretir; elle düzenlenmez): efekt-<ad> → kare sayısı, toplam süre (ms), tür, karışım (screen: siyah zeminli sayfa, parlaklıktan alfa), yön (şeridin baktığı yön; null yönsüz), kare boyu (en×boy px), döngü, kaynak sayfa; ışında ortusme parçaların üst üste binme oranı. efektIkonlari: durum (SRD adı küçük harf) → ikon sprite adı (128 px, macenta anahtarla).';
   E.efektler = Object.fromEntries(Object.entries(records).sort(([a], [b]) => a.localeCompare(b)));
   E.efektIkonlari = icons;
-  fs.writeFileSync(esleme, `${head},\n  "efektNotu": ${JSON.stringify(E.efektNotu)},\n  "efektler": ${block(E.efektler)},\n  "efektIkonlari": ${block(E.efektIkonlari)}\n}\n`);
+  fs.writeFileSync(esleme, `${head},\n  "efektNotu": ${JSON.stringify(E.efektNotu)},\n  "efektler": ${block(E.efektler)},\n  "efektIkonlari": ${block(E.efektIkonlari)}${tail}`);
   JSON.parse(fs.readFileSync(esleme, 'utf8'));
   // Kuyruk E2 kayıtları: ayrı dosya (tembel efekt parçası).
   fs.writeFileSync(e2File, e2Text(e2.efektler, e2.simgeler));

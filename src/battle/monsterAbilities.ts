@@ -15,13 +15,16 @@ import { kapaliListe, notesOf, ozelKapali } from './ozelCanavar';
 import { adjacentFt, adjacentHexes, costHexes, ftToHex, hexesWithin, hexToFt, withinFt } from '../rules/hexScale';
 import { forcedMove, MOTION_VERSION } from './motion';
 import { ruleVersion } from './ruleVersion';
+import { TABAN_VERSION } from './tabanSurum';
 import data from '../../data/canavar-yetenekleri.json';
 import { srdKayit } from './srdD1';
 import { lateSummonEvents } from './monsterSetup';
+import { gap165, govde165, mesafe165On } from './mesafe165';
+import { cagriYerleri165 } from './cagriYeri165';
 import { srdD1On } from './srdD1Surum';
 import { turnKey } from './economy';
 import multiData from '../../data/multiattack.json';
-import { getMonster, type Monster } from '../data';
+import { getMonster, spells, type Monster } from '../data';
 import { costsFrom, distance, ring, type Offset } from '../rules/hex';
 import { rollDice, rollDie, rollTag, type Rng } from '../rules/dice';
 import { globalRule } from './ruleControl';
@@ -68,6 +71,7 @@ export interface MonsterAbility extends Omit<LegendaryAction, 'kind'>, Pick<K109
   attackBonus?: number; trample?: boolean; grappleDc?: number; untilEscape?: boolean; attackAdv?: boolean; grants?: string[];
   breakOnAct?: boolean; concentration?: boolean; light?: number; toggle?: boolean; healDice?: string; pullFt?: number;
   monster?: string; count?: number; onlyAttacks?: string[]; fromCorpse?: boolean; noRepeat?: boolean; spells?: string[]; ally?: boolean; twice?: boolean;
+  /** MAHSER-YOL-A PR2 (164+): `twice`'ın bir büyüsünün yerine geçebilenler (komutta `option`). */ alternatif?: Array<{ spell: string; level?: number }>;
   /** Görev D1 (yutma): en büyük yutulabilen boyut (`small`'ın yerine), hasar zamanı, kusma (Giant Frog). */
   maxSize?: 'T' | 'S' | 'M' | 'L' | 'H'; at?: 'start' | 'end'; disgorge?: boolean;
   /** Görev WS92 (92+): midede yaratık varken kullanılamayan saldırılar (Bite); bir seferde tek yutulan (Giant Toad). */
@@ -293,6 +297,29 @@ export function executeMonsterAbility(state: BattleState, actor: Combatant, abil
   return finish(state, [...cost, { type: 'map_note', text: `${actor.name}: ${a.tr} (${a.en}).` }, ...events]);
 }
 
+/**
+ * Görev MAHSER-YOL-A PR2 (164+; SRD Hellfire Spellcasting "It can replace one Fireball with Hold Monster (level 7 version) or Wall of
+ * Fire"): önce seçilen büyü (hedef verilen/ilk düşman; yukarı slotun ek hedefleri 30 ft içindekiler), sonra bir Fireball.
+ */
+function hellfireAlt(state: BattleState, actor: Combatant, a: MonsterAbility, alt: { spell: string; level?: number }, foes: Combatant[], targetHex: Offset | undefined, rng: Rng): BattleEvent[] {
+  const t = foes[0];
+  const sp = spells.find((x) => x.name === alt.spell);
+  if (!t || !sp || !a.spell) return [];
+  const opts = { ...(alt.level ? { level: alt.level } : {}), ...(a.dc ? { dc: a.dc } : {}) };
+  const n = 1 + Math.max(0, (alt.level ?? sp.level) - sp.level) * (sp.mechanics.upcast?.targets ?? 0);
+  const ids = [t, ...foesOf(state, actor).filter((f) => f.id !== t.id)].slice(0, n).map((f) => f.id);
+  const evs = (sp.area ? castWithoutAction(state, actor, alt.spell, { targetHex: targetHex ?? hexOf(t) }, rng, opts)
+    : (ids.length > 1 ? castWithoutAction(state, actor, alt.spell, { targetId: t.id, targetIds: ids }, rng, opts) : null) ?? castWithoutAction(state, actor, alt.spell, { targetId: t.id }, rng, opts));
+  if (!evs) return [];
+  const cur = applyEvents(state, evs);
+  const me = cur.combatants[actor.id] as Combatant;
+  for (const f of foesOf(cur, me)) {
+    const fb = castWithoutAction(cur, me, a.spell, { targetHex: hexOf(f) }, rng, { ...(a.level ? { level: a.level } : {}), ...(a.dc ? { dc: a.dc } : {}) });
+    if (fb && !fb.some((e) => e.type === 'save_resolved' && e.targetId !== actor.id && cur.combatants[e.targetId]?.side === actor.side)) return [...evs, ...fb];
+  }
+  return evs;
+}
+
 /** Yeteneğin olayları (yapay zekâ da kullanır; boşsa kullanılamaz). */
 export function abilityEvents(state: BattleState, actor: Combatant, a: MonsterAbility, targetId: string | undefined, targetHex: Offset | undefined,
   rng: Rng, opt?: string, cross = false): BattleEvent[] {
@@ -454,6 +481,8 @@ export function abilityEvents(state: BattleState, actor: Combatant, a: MonsterAb
     case 'gemImza': return gemImzaEvents(state, actor);
     case 'summon': return summonEvents(state, actor, a);
     case 'spell': {
+      const alt = a.alternatif?.find((x) => x.spell === opt);
+      if (alt && ruleVersion(state) >= TABAN_VERSION) return hellfireAlt(state, actor, a, alt, foes, targetHex, rng);
       const list = a.spells ?? (a.spell ? [a.spell] : []);
       const pick = opt && list.includes(opt) ? [opt] : list;
       const targets = a.self ? [actor] : a.ally ? Object.values(state.combatants).filter((c) => c.side === actor.side && c.hp > 0 && c.pos && (!targetId || c.id === targetId))
@@ -623,22 +652,36 @@ function swimDashEvents(state: BattleState, actor: Combatant, kind: 'full' | 'ha
 }
 
 /** Çağırma (Animate Trees, Create Specter): SRD stat bloğuyla yeni savaşçı, sahibinin hemen ardından oynar. */
-function summonEvents(state: BattleState, actor: Combatant, a: MonsterAbility): BattleEvent[] {
+function summonEvents(state: BattleState, actor: Combatant, a: MonsterAbility, boy?: Combatant['size']): BattleEvent[] {
   if (!a.monster || !state.map) return [];
   let spots: Offset[] = [];
+  // Görev MESAFE-GOVDE-3FT (165+ ince ızgara): yer gövdenin dışında ve çağrılanın gövdesi sığacak biçimde (`cagriYeri165.ts`).
+  const ince = mesafe165On(state);
+  const cagriBoyu = boy ?? getMonster(a.monster).size ?? 'M';
+  const duz = (h: Offset) => terrainAt(state, h).movement === 'normal';
   if (a.fromCorpse) {
-    const corpse = Object.values(state.combatants).find((c) => c.life === 'dead' && c.creatureType === 'humanoid' && c.pos && withinFt(distance(hexOf(c), hexOf(actor)), 10, state) && !c.summon);
+    const corpse = Object.values(state.combatants).find((c) => c.life === 'dead' && c.creatureType === 'humanoid' && c.pos && withinFt(gap165(state, c, actor), 10, state) && !c.summon);
     if (!corpse) return [];
     spots = [hexOf(corpse), ...ring(hexOf(corpse), 1, { cols: state.map.tiles[0]?.length ?? 0, rows: state.map.tiles.length })].filter((h) => !occupantAt(state, h));
+    if (ince) {
+      const gecer = (h: Offset) => terrainAt(state, h).movement !== 'blocked';
+      const yerinde = !bodyFitProblem(state, { id: '__cagri', name: a.en, size: cagriBoyu }, hexOf(corpse));
+      spots = yerinde ? [hexOf(corpse)] : cagriYerleri165(state, { size: 'T', pos: hexOf(corpse) }, cagriBoyu, 1, 2, gecer);
+    }
+  } else if (a.adjacent && ince) {
+    spots = cagriYerleri165(state, { size: actor.size, pos: hexOf(actor) }, cagriBoyu, a.count ?? 1, adjacentHexes(state), duz);
   } else if (a.adjacent) {
     spots = ring(hexOf(actor), 1, { cols: state.map.tiles[0]?.length ?? 0, rows: state.map.tiles.length }).filter((h) => !occupantAt(state, h) && terrainAt(state, h).movement === 'normal');
   } else {
     const size = { cols: state.map.tiles[0]?.length ?? 0, rows: state.map.tiles.length };
+    // 165+ ince ızgara: canlanan ağacın gövdesi (Huge) başka yaratıkla ve öbür ağaçla çakışmaz (ağaç zemini serbest).
+    const alinan = new Set<string>();
+    const bos = (x: Offset) => !ince || govde165(state, { size: cagriBoyu }, x).every((b) => b.col >= 0 && b.row >= 0 && b.col < size.cols && b.row < size.rows && !alinan.has(`${b.col},${b.row}`) && !occupantAt(state, b));
     for (let row = 0; row < size.rows; row++) for (let col = 0; col < size.cols; col++) {
       const h = { col, row };
       if (hexToFt(distance(h, hexOf(actor)), state) <= 60 && /ağaç|tree/i.test(terrainAt(state, h).name ?? '')) {
-        const n = [h, ...ring(h, 1, size)].find((x) => !occupantAt(state, x) && terrainAt(state, x).movement === 'normal' && !spots.some((y) => y.col === x.col && y.row === x.row));
-        if (n) spots.push(n);
+        const n = [h, ...ring(h, 1, size)].find((x) => !occupantAt(state, x) && terrainAt(state, x).movement === 'normal' && !spots.some((y) => y.col === x.col && y.row === x.row) && bos(x));
+        if (n) { spots.push(n); if (ince) for (const b of govde165(state, { size: cagriBoyu }, n)) alinan.add(`${b.col},${b.row}`); }
       }
     }
   }
@@ -806,7 +849,7 @@ export function monsterAfterEvents(state: BattleState, rng: Rng, cmdEvents: Batt
     if (!(typed || becameBloodied)) continue;
     const half = Math.floor(c.hp / 2);
     const smaller = c.size === 'L' ? 'M' : 'S';
-    const twin = summonEvents(cur, c, { id: 'split', en: 'Split', tr: 'Bölünme', cost: 'action', kind: 'summon', monster: canavarKimligi(c), count: 1, adjacent: true } as MonsterAbility)
+    const twin = summonEvents(cur, c, { id: 'split', en: 'Split', tr: 'Bölünme', cost: 'action', kind: 'summon', monster: canavarKimligi(c), count: 1, adjacent: true } as MonsterAbility, smaller)
       .map((e) => (e.type === 'summoned' ? { ...e, combatant: { ...e.combatant, hp: half, maxHp: half, size: smaller, summon: undefined, name: `${c.name} (bölünmüş)` } } as BattleEvent : e));
     if (!twin.length) continue;
     const ev: BattleEvent[] = [{ type: 'reaction_used', actorId: c.id, reaction: 'split', name: 'Split', trigger: 'damaged' as never },

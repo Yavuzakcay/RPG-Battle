@@ -4,6 +4,7 @@
 import { execute } from '../../battle/commands';
 import type { BattleEvent, BattleState, Combatant, Command, CommandContext } from '../../battle/types';
 import type { Offset } from '../../rules/hex';
+import { cevir } from './izgara';
 import { makeRng, type Logged, type Plan } from './zar';
 
 export type Sonuc = 'doğru' | 'yanlış' | 'çökme' | 'uygulanmıyor' | 'karar bekliyor';
@@ -61,6 +62,8 @@ export interface Gozlem {
   ilk: BattleState | null;
   ilkSay: number;
   eylem: string[];
+  /** Izgarada tutturulamayan sahne mesafeleri (`izgara.ts`; 5 ft'te hep boş). */
+  sapma: string;
 }
 
 /** Komut bağlamı: oyuncunun yaratığı P1, düşman Game Master. */
@@ -73,13 +76,26 @@ export const ctxOf = (state: BattleState, actorId: string): CommandContext => {
  * Komutu (ve ardından gelenleri: tur sonu, saldırı) çalıştırır; gözlem bütün olaylardan ve ilk/son durum farkından.
  * İlk komut reddedilirse `kabul` yanlış; sonraki bir komut reddedilirse `sonraHata`.
  */
-export function run(state: BattleState, cmd: Command | Command[], ctx: CommandContext, p: Plan): Gozlem {
+export function run(state0: BattleState, cmd0: Command | Command[], ctx: CommandContext, p: Plan): Gozlem {
+  const kafes = Array.isArray(cmd0) ? cmd0 : [cmd0];
+  // Sahne ve komutlar ft kafesinden seçili ızgaraya; çağrının/elin gövdesi nişana sığmıyorsa sığan en yakın altıgen denenir.
+  let last: Gozlem | null = null;
+  for (let atla = 0; atla <= 60; atla++) {
+    const c = cevir(state0, kafes, atla);
+    const g = { ...runIzgara(c.state, c.cmds, ctx, p), sapma: c.sapma };
+    if (!/sığmıyor/.test(g.hata ?? '') || !(kafes[0] as { targetHex?: Offset }).targetHex) return { ...g, after: g.after && c.geri(g.after) };
+    last ??= g;
+  }
+  return last as Gozlem;
+}
+
+function runIzgara(state: BattleState, cmd: Command[], ctx: CommandContext, p: Plan): Gozlem {
   const log: Logged[] = [];
   const rng = makeRng(p, log);
-  const cmds = Array.isArray(cmd) ? cmd : [cmd];
+  const cmds = cmd;
   const main = cmds[0] as Command;
   const g: Gozlem = { kabul: false, hp: {}, gecici: {}, durum: {}, saldirilar: [], saveler: [], slot: [], slotBy: {}, kons: null, konsBitti: [], konsSave: [], tepki: [],
-    iyilesme: {}, zarlar: [], yuzey: [], etkiler: {}, alan: null, olaylar: [], after: null, ilk: null, ilkSay: 0, eylem: [] };
+    iyilesme: {}, zarlar: [], yuzey: [], etkiler: {}, alan: null, olaylar: [], after: null, ilk: null, ilkSay: 0, eylem: [], sapma: '' };
   let cur = state;
   const events: BattleEvent[] = [];
   for (let i = 0; i < cmds.length; i++) {
@@ -158,6 +174,9 @@ export function run(state: BattleState, cmd: Command | Command[], ctx: CommandCo
   }
   return g;
 }
+
+/** Doğru olmayan satırın notuna sahne sapması (yalnız 3 ft; ölçüm mü motor mu ayrımı için). */
+export const ekle = (not: string, g: Gozlem): string => [not, g.sapma ? `sahne sapması: ${g.sapma}` : ''].filter(Boolean).join(' — ');
 
 /** Karşılaştırma alanı: ad, beklenen, gerçek (metin). Eşit değilse fark. */
 export interface Alan { k: string; b: string; g: string }

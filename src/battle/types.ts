@@ -675,6 +675,8 @@ export interface Economy {
   offhandUsed?: boolean;
   /** Bu tur yakın dövüş silahıyla son vurduğu hedef (smite büyüleri; kritik vuruşta smite zarları iki kat). */
   meleeHit?: { targetId: string; critical: boolean; martialArts?: boolean; pact?: boolean; /** Görev B95-B (97+): Unarmed Strike / Monk silahı isabeti (zırh şartı yok). */ unarmed?: boolean; monkWeapon?: boolean };
+  /** Görev MAHSER-YOL-A PR2b: Elmas Kabuklu hedefe son isabetin izi (Smite aynı hasar örneğine eklenir; `elmasKabuk.ts`). */
+  kabukVurus?: import('./elmasKabuk').KabukVurus;
   /** Görev F: bu tur son saldırılan yaratık (Horde Breaker). */
   lastTargetId?: string;
   /** Görev B94 (sürüm 94+, Horde Breaker): bu tur kendi turunda saldırılan yaratıklar ve son saldırının silahı (etiketin kökü). */
@@ -845,6 +847,8 @@ export interface CombatantAttack {
   range?: [number, number];
   /** Görev BOSS-ATOLYESI (A1, 124+): büyülü saldırı (büyüsüz silah savunmasını aşar). */
   buyulu?: boolean;
+  /** Görev MAHSER-YOL-A PR2: imza silahının saldırısı (`imza-silah:<kimlik>`; ek zar ve etki buradan). */
+  imzaSilah?: string;
   /** Orijinal hasar metni. */
   text: string;
   /** Alanlı save saldırısı (nefes, Cone/Line…; Görev R4): metinden ya da çağırma verisinden. */
@@ -1171,6 +1175,10 @@ export interface Combatant {
    * canavar verisi aramaları `formMonsterId`/`canavarKimligi` ile bunu da okur. Ayar ekleri ve kapatılanlar `bossProfil.canavarTabani`'nda.
    */
   tabanId?: string;
+  /** Görev MAHSER-YOL-A PR2: tabanın kendi büyüleri (`yalniz`: sınıfın listesinde yok, sınıf yuvasıyla yapılamaz; `level`: SRD'nin yazdığı seviye). */
+  tabanBuyu?: Record<string, { yalniz?: true; level?: number }>;
+  /** Görev MAHSER-YOL-A PR2: Elmas Kabuk (`elmasKabuk.ts`; yalnız profilden). */
+  elmasKabuk?: { esik: number; gecen: string[] };
   /**
    * Görev BOSS-ATOLYESI (B, 124+): Game Master'ın kayıtlı canavarı. `monsterId` şablonun kimliğidir (şablonun yetenek, tepki,
    * efsanevi eylem, büyü ve saldırı eki verisi bu kimlikle bulunur); burada kaydın kimliği, kapatılan şablon yetenekleri
@@ -1961,6 +1969,8 @@ export interface AttackOption {
   hitExtra?: { label: string; expr: string; type: string };
   /** Görev KANCA-122 (122+; paket `ekSaldiri.silah.yakinDezavantajYok`): yanında düşman varken menzilli saldırı dezavantajsız. */
   noAdjacentDis?: boolean;
+  /** Görev MAHSER-YOL-A PR2: güçlendirmelerle toplam isabet bonusunun tavanı (Kar Yemini 17). */
+  isabetTavan?: number;
 }
 
 /** Görev DRUID: Wild Shape biçiminin savaş değerleri. */

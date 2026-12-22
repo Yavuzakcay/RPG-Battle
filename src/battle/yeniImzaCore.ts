@@ -9,6 +9,7 @@ import { hexToFt } from '../rules/hexScale';
 import tagData from '../../data/zemin-etiketleri.json';
 import { gucKimligi, gucOf } from './katalog109Data';
 import { yakindaOn } from './yakindaSurum';
+import { gap165 } from './mesafe165';
 import type { BattleState, Combatant } from './types';
 
 /** Zemin koşulu: kar/buz, çamur/su (ıslak etiketli zemin), orman (çalılık ya da ağaç dibi). */
@@ -105,6 +106,6 @@ export function kenarMi(s: Pick<BattleState, 'map'>, h: Offset | null | undefine
 export function zulmetGizli(s: BattleState, attacker: Combatant, target: Combatant, light: (h: Offset) => string, truesightFt: number): boolean {
   if (!yeniOzel(s, target)?.isiksiz || !target.pos || !attacker.pos || !s.map) return false;
   if (light(target.pos) !== 'dark') return false;
-  const ft = hexToFt(distance(attacker.pos, target.pos), s);
+  const ft = hexToFt(gap165(s, attacker, target), s);
   return Math.max(attacker.senses?.blindsight ?? 0, truesightFt) < ft;
 }

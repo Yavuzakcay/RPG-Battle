@@ -1,3 +1,4 @@
+import { tekParca } from './elmasKabuk';
 import { karar104On } from './karar104Surum';
 import { hexToFt } from '../rules/hexScale';
 import { featureLevel } from './classLevel';
@@ -172,7 +173,7 @@ export function executeClericFeature(state: BattleState, actor: Combatant, f: Us
       const save = resolveSave({ extra: saveDice(t, e.save), modifier: t.saves[e.save], dc, mode: saveMode('normal', t, e.save) }, rollTag(rng, { by: t.id }));
       const raw = !save.success && searRoll ? searRoll.total : 0;
       const adj = raw > 0 ? adjustDamage(raw, 'radiant', damageProfile(t)) : { amount: 0, note: null };
-      const fx = damageEffects(t, adj.amount, 'radiant', false, rng);
+      const fx = damageEffects(t, adj.amount, 'radiant', false, rng, undefined, tekParca(raw, adj.amount, 'radiant'));
       events.push({
         type: 'save_resolved', actorId: actor.id, targetId: t.id, label: f.name, ability: e.save, dc, mode: 'normal', reasons: [],
         d20: save.d20?.rolls ?? [], natural: save.d20?.kept ?? null, total: save.total, success: save.success,
@@ -242,7 +243,7 @@ function saveDamageEvent(t: Combatant, actor: Combatant, label: string, ability:
   const d = rollDice(expr, rollTag(rng, { kind: 'damage', by: actor.id }));
   const raw = Math.max(0, save.success ? (half ? Math.floor(d.total / 2) : 0) : d.total);
   const adj = raw > 0 ? adjustDamage(raw, type, damageProfile(t)) : { amount: 0, note: null };
-  const fx = damageEffects(t, adj.amount, type, false, rng);
+  const fx = damageEffects(t, adj.amount, type, false, rng, undefined, tekParca(raw, adj.amount, type));
   return {
     type: 'save_resolved', actorId: actor.id, targetId: t.id, label, ability, dc, mode: 'normal', reasons: [],
     d20: save.d20?.rolls ?? [], natural: save.d20?.kept ?? null, total: save.total, success: save.success,

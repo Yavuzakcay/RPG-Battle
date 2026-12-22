@@ -18,6 +18,7 @@
  *   - kolu çek (eylem; yürüyen merdiveni durdurur, Kuyruk 21 D2b).
  * Bütün sonuçlar olaylarda; zarlar rng'den (zar defteri, replay). Saf.
  */
+import { tekParca } from './elmasKabuk';
 import { canavarKimligi } from './shapeMonsterCore';
 import { beceriSrdOn } from './beceriSrdSurum';
 import { helpBase, helpFor, helpUsed, proficientIn } from './helpCheck';
@@ -123,7 +124,7 @@ function explosionEvents(state: BattleState, obj: MapObject, actorId: string, rn
     const save = resolveSave({ extra: saveDice(c, 'dex'), modifier: c.saves.dex, dc: k.dc, mode: saveMode('normal', c, 'dex'), autoFail: autoFailsStrDexSave(c.conditions) }, rollTag(rng, { by: c.id }));
     const amount = saveDamage(c, 'dex', save.success, roll.total, k.half);
     const adj = amount > 0 ? adjustDamage(amount, k.damageType, damageProfile(c)) : { amount: 0, note: null };
-    const fx = damageEffects(c, adj.amount, k.damageType, false, rng);
+    const fx = damageEffects(c, adj.amount, k.damageType, false, rng, undefined, tekParca(amount, adj.amount, k.damageType));
     push([{ type: 'save_resolved', actorId, targetId: c.id, label, ability: 'dex', dc: k.dc, mode: 'normal', reasons: [],
       d20: save.d20?.rolls ?? [], natural: save.d20?.kept ?? null, total: save.total, success: save.success,
       damageRolls: roll.rolls, rawDamage: roll.total, appliedDamage: adj.amount, damageType: k.damageType, damageNote: adj.note,

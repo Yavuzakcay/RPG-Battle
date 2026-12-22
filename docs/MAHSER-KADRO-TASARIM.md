@@ -1,6 +1,6 @@
 # Mahşer kadrosu: tasarım notu (MAHSER-KADRO-TASLAK)
 
-**Durum:** 16 alt sınıf seçildi, Yol A onaylandı (kullanıcı, 2026-12-22); kod ve oyun verisi henüz değişmedi. Kadro: `harita/belgeler/MAHSER-KADRO-TASLAK.xlsx`. Yeni mekanik yalnız bu kadro için serbesttir.
+**Durum:** 16 alt sınıf seçildi, Yol A onaylandı (kullanıcı, 2026-12-22); PR1 (taban) birleşti, PR2 (imza silahı, Elmas Kabuk, büyü kaynağı, yapay zekâ) yalnız mekanizma; 16 kayıt PR3'te oyuna girer. Kadro: `harita/belgeler/MAHSER-KADRO-TASLAK.xlsx`. Yeni mekanik yalnız bu kadro için serbesttir.
 
 **Kalıp:** her varlık = Celestial (melek yükselmiş, iblis Fallen Angel) + canavar tabanı (iblis Pit Fiend, melek Solar) + geçmiş + sınıf ve alt sınıf + hayvandan bir imza
 özellik. Örnek: Hodbin = Celestial Fallen Angel + Pit Fiend + Soylu + Paladin (Zafer Töresi).
@@ -89,7 +89,7 @@ Hedefler kadronundur, boss tek başına ayrıca raporlanır. Pilot: Hodbin ve Ya
 
 **Tür doğrulaması:** 24 iblis refakatçisi Fiend, 24 melek refakatçisi Celestial (`data/srd/monsters.json`); değişiklik gerekmedi.
 
-**Elmas Kabuk (Cebin, onaylandı; PR2'de):** AC 14; tek vuruşun ham toplamı 10'un altındaysa hasar yok; B/P/S (büyülü dahil) yarıya iner; force ve psychic geçer. Alan büyüsünde
+**Elmas Kabuk (Cebin, onaylandı; PR2'de):** AC 14; tek vuruşun ham toplamı (saldırının ek zarları ve Smite dahil) 10'un altındaysa hasar yok; B/P/S (büyülü dahil) yarıya iner; force ve psychic geçer. Alan büyüsünde
 hedefe gelen hasar, çok ışınlı büyüde her ışın ayrı örnektir. Süregelen hasar, aura ve zemin eşiğe takılmaz, yalnız direnç uygulanır. Yapay zekâ beklenen hasarı kabuktan geçirir. Ayrıntı xlsx "Zırh" sayfasının altında.
 
 ## Yolda bulunan hata (ayrı görev)

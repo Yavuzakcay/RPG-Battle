@@ -264,5 +264,44 @@
    "karar bekliyor": 0
   },
   "bulgu": {}
+ },
+ {
+  "etiket": "GECE-TAM-TEST",
+  "surum": 162,
+  "satir": 6615,
+  "sonuc": {
+   "doğru": 6615,
+   "yanlış": 0,
+   "çökme": 0,
+   "uygulanmıyor": 0,
+   "karar bekliyor": 0
+  },
+  "bulgu": {}
+ },
+ {
+  "etiket": "MATRIS-SAHNE: 5 ft sabit sahne",
+  "surum": 164,
+  "satir": 6615,
+  "sonuc": {
+   "doğru": 6615,
+   "yanlış": 0,
+   "çökme": 0,
+   "uygulanmıyor": 0,
+   "karar bekliyor": 0
+  },
+  "bulgu": {}
+ },
+ {
+  "etiket": "MESAFE-GOVDE-3FT",
+  "surum": 165,
+  "satir": 6615,
+  "sonuc": {
+   "doğru": 6615,
+   "yanlış": 0,
+   "çökme": 0,
+   "uygulanmıyor": 0,
+   "karar bekliyor": 0
+  },
+  "bulgu": {}
  }
 ]

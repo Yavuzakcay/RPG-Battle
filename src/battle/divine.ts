@@ -9,6 +9,7 @@
  *   Protection from Evil and Good (belli türlerin saldırıları dezavantajlı).
  * - Süren güçlendirmeler (`buffs`): Divine Favor (+1d4 radiant), Magic Weapon (+1), Sacred Weapon.
  */
+import { vurusaEkle } from './elmasKabuk';
 import { sinif97On } from './sinif97Surum';
 import { adjacentFt, hexToFt } from '../rules/hexScale';
 import { b94On } from './b94Surum';
@@ -261,7 +262,7 @@ export function withBuffs(state: BattleState, actor: Combatant, option0: AttackO
     if (m) { const bonus = Number(m[2] ?? 0) + damage; dmg = `${m[1]}${bonus === 0 ? '' : bonus > 0 ? `+${bonus}` : bonus}`; }
   }
   const radiant = buffs.some((b) => b.radiant);
-  return { ...option, attackBonus: option.attackBonus + attack, damage: dmg, ...(radiant ? { radiantOption: true } : {}) };
+  return { ...option, attackBonus: Math.min(option.isabetTavan ?? Infinity, option.attackBonus + attack), damage: dmg, ...(radiant ? { radiantOption: true } : {}) };
 }
 
 /**
@@ -418,12 +419,15 @@ export function smiteEvents(
     total += r.total;
   }
   const adj = adjustDamage(total, m.damageType, { resistances: target.resistances, immunities: target.immunities, vulnerabilities: target.vulnerabilities });
-  const fx = damageEffects(target, adj.amount, m.damageType ?? '', crit, rng);
+  // Görev MAHSER-YOL-A PR2b: Smite, vurduğu isabetle tek hasar örneği (Elmas Kabuk): toplam eşiği geçerse kesilen silah hasarı da işler.
+  const kb = vurusaEkle(actor, target, total, adj.amount, m.damageType, true);
+  const fx = damageEffects(target, adj.amount + kb.geri, m.damageType ?? '', crit, rng, undefined, kb.vurus);
   return [{
     type: 'attack_resolved', actorId: actor.id, targetId: target.id, label: `${spell.name}${crit ? ' (kritik)' : ''}`,
     mode: 'normal', reasons: [], d20: [], natural: 0, total: 0, targetAc: target.ac, hit: true, critical: false, fumble: false,
-    damageRolls: rolls, rawDamage: total, appliedDamage: adj.amount, damageType: m.damageType ?? '', damageNote: adj.note,
+    damageRolls: rolls, rawDamage: total, appliedDamage: adj.amount + kb.geri, damageType: m.damageType ?? '', damageNote: adj.note,
     targetHpAfter: fx.hpAfter, effects: fx.effects,
+    ...(kb.geri > 0 ? { extra: [{ label: 'Elmas Kabuk', rolls: [], raw: kb.ham, applied: kb.geri, type: actor.weaponOptions.find((o) => !o.ranged)?.damageType ?? '', note: null }] } : {}),
   }];
 }
 

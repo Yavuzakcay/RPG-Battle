@@ -8,7 +8,7 @@
 
 | Kategori | Kayıt | Var | Genel | Yedek | Kaynak (eşlemede) |
 |---|---|---|---|---|---|
-| Büyü | 339 | 190 | 40 | 109 | efekt 228, ikon 2, yedek 109 |
+| Büyü | 339 | 223 | 8 | 108 | efekt 230, ikon 1, yedek 108 |
 | Eşya | 920 | 920 | 0 | 0 | ikon 920 |
 | Canavar | 471 | 471 | 0 | 0 | jeton 471 |
 | Tür | 10 | 10 | 0 | 0 | jeton 10 |
@@ -24,9 +24,9 @@
 | Harita nesnesi | 34 | 34 | 0 | 0 | efekt 34 |
 | Büyü alanı (savaşta) | 36 | 36 | 0 | 0 | efekt 36 |
 | Zar teması | 80 | 80 | 0 | 0 | ikon 80 |
-| **Toplam** | **2156** | **1932** | **47** | **177** | |
+| **Toplam** | **2156** | **1965** | **15** | **176** | |
 
-Dungeondex denetimi: Dungeondex'in 1989 kaydının hepsi eşlemede, her `ref` çözülüyor (public/ dosyası ya da `yedekler` anahtarı): sorun 0. CSV 149 satır.
+Dungeondex denetimi: Dungeondex'in 1989 kaydının hepsi eşlemede, her `ref` çözülüyor (public/ dosyası ya da `yedekler` anahtarı): sorun 0. CSV 116 satır.
 
 ## Eksik ve düzeltilecek
 
@@ -35,10 +35,10 @@ Büyükten küçüğe (kayıt sayısı × oyuncunun gördüğü yer). Görsel ek
 | # | Eksik | Kayıt | Etki | Çözüm |
 |---|---|---|---|---|
 | 1 | Eşya ikonu | 920/920 yok | Hiçbir ekranda eşya ikonu yok (bkz. h): oluşturucu, karakter kâğıdı, savaş Eşya menüsü, Dungeondex, dükkân yalnız ad | Gemini: `public/esya/<kimlik>.webp` (öncelik: 319 sihirli eşya; nadirlik rengi çerçevede). Ara çözüm: tür glifi + nadirlik çerçevesi (eşlemede hazır) |
-| 2 | Büyü kart görseli (savaş dışı) | 108 savaş dışı + 1 savaşta görselsiz | Dungeondex büyü kartında görsel yok; savaşta görsel üretmeyen 1 büyü (wish) | Gemini: `public/buyu/<kimlik>.webp` kart ikonu; ara çözüm okul glifi |
+| 2 | Büyü kart görseli (savaş dışı) | 108 savaş dışı + 0 savaşta görselsiz | Dungeondex büyü kartında görsel yok; savaşta görsel üretmeyen 0 büyü () | Gemini: `public/buyu/<kimlik>.webp` kart ikonu; ara çözüm okul glifi |
 | 3 | Harita nesnesi sprite'ı | 0/34 emoji | Haritada nesne emoji (yazı tipine göre değişir, telefonda farklı görünür) | Gemini: `assets-ham/sprite/nesne-<ad>.png` → `npm run sprite-ice` |
 | 4 | Zar temaları | 80 tanımlı, 80 setli; 0 Alignment seti yok; 100 hedefine 20 tema tanımsız | Alignment zarları klasik görselle (3D renkleri farklı) | Gemini: 9 Alignment seti + 20 yeni tema (bkz. e) |
-| 5 | Büyüye özel efekt (genel efektli savaş büyüsü) | 36 | Savaşta aile efekti oynuyor (ör. `darbe-buyu`, `alan-psisik`, durum döngüsü); oyun çalışır, ayırt edicilik düşük | İsteğe bağlı: `efekt-<kimlik>` hücreleri (E-serisi sayfa) |
+| 5 | Büyüye özel efekt (genel efektli savaş büyüsü) | 4 | Savaşta aile efekti oynuyor (ör. `darbe-buyu`, `alan-psisik`, durum döngüsü); oyun çalışır, ayırt edicilik düşük | İsteğe bağlı: `efekt-<kimlik>` hücreleri (E-serisi sayfa) |
 | 6 | Ejderha yaş görselleri | 0 canavar (10 renk × 4 yaş) aynı çözülmüş görüntü | Yaş farkı yalnız boyla görünür | Gemini: 30 yeni çizim (young/adult/ancient), dosya adı aynı kalır |
 | 7 | Kalıcı büyü alanı dokusu | 0 renkli altıgen + 0 varsayılan aura |  | Gemini: zemin hücresi (`efekt-zemin-<kimlik>`) |
 | 8 | Mobil okunabilirlik | — | 390×844 dikeyde jeton ≈ 21 px, rozet ≈ 7 px (bkz. f) | Kod/tasarım: dar ekranda yakınlaştırma ya da rozet ölçeği (bu görevde değiştirilmedi) |
@@ -54,47 +54,44 @@ Yöntem: her büyü açık bir 21×11 haritada gerçek `cast_spell` komutuyla d�
 
 | | Toplam | Var (büyüye özel) | Genel | Yedek (görsel yok) |
 |---|---|---|---|---|
-| Savaşta | 225 | 188 | 36 | 1 |
+| Savaşta | 225 | 221 | 4 | 0 |
 | Savaş dışı | 114 | 2 | 4 | 108 |
 
 Büyüye özel = çizilen efekt büyünün kendi bağlamasından (`efekt-baglama.json` `buyu`, `zemin`, `duvar`, `auraBuyu`, `etkiHalka`, `cagirRenk` ya da `sprite-esleme.json` `zones["spells:<kimlik>"]`).
 
 **Savaşta genel görselli büyüler (alt türler):**
 
-- aile/paylaşılan sprite (31): `acid-splash`, `barkskin`, `beacon-of-hope`, `burning-hands`, `circle-of-death`, `cone-of-cold`, `dimension-door`, `dragons-breath`, `find-steed`, `fire-storm`, `freedom-of-movement`, `freezing-sphere`, `gaseous-form`, `giant-insect`, `guidance`, `heal`, `heroism`, `mage-armor`, `mass-heal`, `mind-blank`, `power-word-heal`, `protection-from-energy`, `protection-from-poison`, `shatter`, `shocking-grasp`, `stinking-cloud`, `stoneskin`, `sunburst`, `vampiric-touch`, `vitriolic-sphere`, `weird`
-- kural tahmini (döküm gözlenemedi) (3): `animate-dead`, `find-familiar`, `tree-stride`
-- yalnız durum ikonu / jeton filtresi (1): `eyebite`
-- yalnız durum döngüsü (1): `hideous-laughter`
+- aile/paylaşılan sprite (4): `burning-hands`, `cone-of-cold`, `dragons-breath`, `giant-insect`
 
-**Savaşta görselsiz (1):** `wish` (döküm gözlenemedi). Light ve Continual Flame yalnız ışık katmanında (gece görüşü) görünür; Wish kopyaladığı büyünün efektini oynatır.
+**Savaşta görselsiz (0):** —. Light ve Continual Flame yalnız ışık katmanında (gece görüşü) görünür; Wish kopyaladığı büyünün efektini oynatır.
 
 **Savaş dışı ama döküldüğünde efekt oynatan (6):** `animal-shapes`, `control-water`, `enhance-ability`, `modify-memory`, `resurrection`, `true-resurrection`.
 
 **Yalnız rozetli (1):** `enhance-ability`. `rozetBuyu`'ya bağlı 17 büyüden 16 tanesi rozetin yanında sprite efekti de oynatıyor (E5 canlandırması ya da koruma satırı).
 
-**Birden çok büyünün paylaştığı efekt** (gözlenen çizimlerde; 45 efekt ≥ 2 büyüde, ilk 20):
+**Birden çok büyünün paylaştığı efekt** (gözlenen çizimlerde; 42 efekt ≥ 2 büyüde, ilk 20):
 
 | Efekt | Büyü | Büyüler |
 |---|---|---|
-| `darbe-buyu` | 21 | acid-arrow, arcane-sword, chromatic-orb, conjure-fey, divine-smite, eldritch-blast, fire-bolt, guiding-bolt, magic-missile, poison-spray, produce-flame, ray-of-frost … |
-| `koruma-ruh` | 12 | calm-emotions, feather-fall, fire-shield, freedom-of-movement, gaseous-form, heroism, mind-blank, protection-from-energy, protection-from-evil-and-good, protection-from-poison, stoneskin, summon-dragon |
-| `iyilestir-buyuk` | 9 | conjure-celestial, greater-restoration, heal, mass-heal, power-word-heal, resurrection, revivify, spare-the-dying, true-resurrection |
-| `koruma-kutsama` | 8 | aid, animal-shapes, beacon-of-hope, false-life, guidance, polymorph, shapechange, true-polymorph |
-| `alan-psisik` | 8 | befuddlement, confusion, dissonant-whispers, mind-spike, phantasmal-force, phantasmal-killer, vicious-mockery, weird |
+| `darbe-buyu` | 19 | acid-arrow, arcane-sword, chromatic-orb, conjure-fey, divine-smite, eldritch-blast, fire-bolt, guiding-bolt, magic-missile, poison-spray, produce-flame, ray-of-frost … |
 | `donusum-flas` | 7 | alter-self, animal-shapes, blur, mirror-image, polymorph, shapechange, true-polymorph |
+| `alan-psisik` | 7 | befuddlement, confusion, dissonant-whispers, mind-spike, phantasmal-force, phantasmal-killer, vicious-mockery |
 | `itme-toz` | 7 | forcecage, gust-of-wind, prismatic-wall, thunderwave, wall-of-force, wall-of-ice, wall-of-stone |
-| `koruma-kalkan` | 6 | barkskin, haste, mage-armor, shield, shield-of-faith, warding-bond |
+| `koruma-kutsama` | 6 | aid, animal-shapes, false-life, polymorph, shapechange, true-polymorph |
+| `iyilestir-buyuk` | 6 | conjure-celestial, greater-restoration, resurrection, revivify, spare-the-dying, true-resurrection |
 | `run-cember` | 5 | banishment, blink, etherealness, maze, plane-shift |
+| `koruma-ruh` | 5 | calm-emotions, feather-fall, fire-shield, protection-from-evil-and-good, summon-dragon |
 | `gokten-sutun` | 5 | conjure-celestial, divine-word, flame-strike, moonbeam, sacred-flame |
 | `silah-kivilcim` | 5 | divine-smite, ensnaring-strike, searing-smite, shining-smite, true-strike |
 | `cagir-portal` | 4 | animate-objects, arcane-hand, conjure-elemental, summon-dragon |
 | `kalkan-kure` | 4 | antilife-shell, antimagic-field, globe-of-invulnerability, resilient-sphere |
 | `aura:aura-altin` | 4 | aura-of-life, conjure-woodland-beings, holy-aura, spirit-guardians |
-| `alan-nekrotik` | 4 | blight, circle-of-death, harm, inflict-wounds |
 | `rozet-hipnoz` | 4 | compulsion, hypnotic-pattern, mass-suggestion, suggestion |
 | `iptal-muhur` | 4 | counterspell, dispel-evil-and-good, dispel-magic, remove-curse |
 | `hedef-sifa` | 4 | cure-wounds, healing-word, mass-cure-wounds, mass-healing-word |
+| `koruma-kalkan` | 4 | haste, shield, shield-of-faith, warding-bond |
 | `rozet-buyulenme` | 3 | animal-friendship, charm-monster, charm-person |
+| `alan-nekrotik` | 3 | blight, harm, inflict-wounds |
 | `mermi-kure` | 3 | chromatic-orb, fire-bolt, produce-flame |
 
 **Yanlış eşleşme denetimi:** hasar türü ile çizilen element sprite'ı (alan/ışın/koni) karşılaştırıldı. Uyuşmayanlar (2) bağlamada bilinçli ödünç: `contagion` necrotic → `alan-zehir`; `eldritch-blast` force → `isin-isik` (hue 230°: renk düzeltilmiş). Zehir ışını sprite'ı yok (Poison Spray asit ışınını, Ray of Sickness nekrotik ışını ödünç alır); düzeltme yeni sprite ister (Gemini), kod değil. E3 tablosu (BUYU-EFEKT-TABLOSU.md) aynı sonucu verir: savaştaki 225 büyünün 223'ü "hazır".
@@ -1175,7 +1172,7 @@ Bütün glifler eşlemenin `yedekler` tablosunda (tek kaynak); galeri ve vitrin 
 ## Öneri (sıra)
 
 1. Eşya ikonları (920; önce 319 sihirli eşya ve 38 silah): Gemini, 128 px saydam, `public/esya/<kimlik>.webp`; eşleme betiği dosyayı görünce `kaynak: ikon` yapar (yeniden `npm run dd-gorsel`).
-2. Görselsiz büyülerin kart ikonları (savaş dışı 108 + savaşta 1): `public/buyu/<kimlik>.webp` (betik görünce `kaynak: ikon`).
+2. Görselsiz büyülerin kart ikonları (savaş dışı 108 + savaşta 0): `public/buyu/<kimlik>.webp` (betik görünce `kaynak: ikon`).
 3. Harita nesnesi sprite'ları (0 emoji): mevcut `nesne-<ad>` hattı (`npm run sprite-ice`).
 4. Zar: 0 Alignment seti, sonra 100 hedefine 20 tema (önce kimlik listesi kullanıcıdan).
 5. Mobil: dar dikey ekranda rozet ölçeği ve klasik haritada kamera (kod görevi).

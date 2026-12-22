@@ -9,6 +9,79 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Gereken yeni görsel (öneri):** A 17, B 20; isteğe bağlı vuruş 5; Mahşer 3. A ve B'nin 90 satırı yalnız bağlamayla kapanır. Sıra ve adlar kullanıcı kararı bekliyor.
 - **Bulunan hata (düzeltilmedi):** 3 ft haritada Huge yaratığın bitişik çağırması çalışmıyor (`monsterAbilities.ts` `summonEvents`: Raise the Bones, Release the Brood, Release the Birds).
 - **Doğrulama:** typecheck, test ve build çalıştırılmadı (yalnız belge). `check:harita`, `check:ses`: dokunulmadı.
+## MESAFE-GOVDE-3FT: 3 ft ızgarada mesafe gövdeden, çağrı yeri gövdenin dışında (2026-12-22; kural sürümü 165, SAVE_VERSION 43 aynı)
+
+- **Kapı:** `src/battle/mesafe165.ts` `mesafe165On`: sürüm 165+ ve altıgen 5 ft'ten ince. 5 ft ızgarada (çok altıgen açıkken de) ve tek altıgenli gövdede sonuç 164 ile aynı.
+- **Beş mesafe hatası (kaynak: 3 ft matrisi):** Arcane Hand'in 5 ft'i, yaratığa bağlı alan (Conjure Elemental, Spirit Guardians, canavar alanları, ışık), Tree Stride'ın ağaca bitişikliği ve
+  duyu menzilleri (Blindsight, Truesight, Tremorsense…) gövdenin en yakın altıgeninden; Control Water girdabı ft toplanıp bir kez yuvarlanır (slot 7: 24 ft).
+- **Çağrı yeri (kaynak: CANAVAR-EFEKT-TARAMA, `src/battle/cagriYeri165.ts`):** boş yer çağıranın gövdesinin dışında, çağrılanın bütün gövdesi sığacak biçimde aranır. Bone Keeper, Leech Mother ve
+  Walking Grove 3 ft'te hiç çağıramıyordu. Aynı kalıptan taranıp düzeltilenler: Orc Hornblower, Horned Huntsman, Mirage, Wraith, Treant, Cerbones iskeletleri, Gonca-i Bükrek kıvrımları, Living Inn/Throne kalbi,
+  Cursed Executioner'ın saklı başı, jöle ve uzuv bölünmesi, ek paket `cagir` ilkeli, haritanın çağrıları (kum pususu, ork takviyesi, kemik yığını, buz mühür).
+- **Değişmeyenler:** büyüyle çağırma (K69'dan beri gövdeye bakıyor), cesetten/yerinde kalkanlar (likantrop, vampir, Ember Egg, Finger of Death).
+- **Ölçüm:** 5 ft matris 6615/6615 (aynı), 3 ft matris 6583 → 6614 (32 yanlış → 1: Thunderwave, sahne kusuru). 160–164 imzaları iki ızgarada, dört senaryoda 165 öncesi ağaçla aynı.
+- **Denge ayrıca ayarlanmadı:** 3 ft'te 10 tohumluk yoklama (Normal liste, parti kazanması 164 → 165): Bone Keeper %100 → %100, Leech Mother %0 → %40 (çağırmaya eylem harcıyor),
+  Walking Grove %0 → %0. Listeler 3 ft'te zaten hedef aralığın (%45–65) dışında; 10 tohum kesin sonuç değil.
+- **Düzeltilmedi (kullanıcı kararı):** Flaming Sphere'in Large+ hedefe çarpması, etki auralarının merkezi (`auraGap`, K69), dokunma ve "N ft içinde" denetimlerinin bir bölümü, yüzey tepkimesinin yalnız çapaya
+  bakması. Liste `harita/belgeler/MEKANIK-MATRIS-3FT.md`.
+
+## MAHSER-YOL-A PR2b: ek zarlar tek hasar örneği, tabanlı bossun karar süresi (2026-12-22; kural sürümü 164 aynı, SAVE_VERSION 43 aynı)
+
+- **Elmas Kabuk (kullanıcı kararı):** hasar örneği saldırının toplam hasarıdır. Smite ve paketin kurtulmasız isabet hasarı, vurduğu isabetle toplanıp eşiğe karşı denenir; toplam geçerse önce kesilen silah hasarı
+  da işler, geçmezse ikisi de sıfırdır. Force ve psychic eşiğe sayılmaz, geçer. PR2'deki "Smite kendi örneği sayılır ⚠" kararı geçersiz. Kurtulmalı ekler ve başka hedefe giden hasar ayrı örnek kalır.
+- **Uygulama:** son isabetin izi `economy.kabukVurus` (yalnız kabuklu hedefte); yeni olay yok. Kabuksuz hedefte sonuç aynı.
+- **Karar süresi (yalnız tabanlı boss):** eski kural zincirinin yerine ucuz yer denemesi, en çok iki silah hedefi, tek Hellfire seçeneği, tek Multiattack hedefi; Attack sürerken kalan saldırılar yeniden tartılmaz;
+  önizleme 13 yerine 6 çalıştırma. Herkes için aynı sonuçlu önbellekler (`reachable`, paket ilkelleri, aura eşitliği).
+- **Süre (telefon tahmini ×4, boş makinede tek süreç, 6'şar savaş; ort. / p95 / en uzun ms):** Cebin 192 / 501 / 938, Hodbin 166 / 594 / 659, Yavuz 113 / 510 / 906, Duru 78 / 244 / 315. Hedef (250 / 1500) **tutuyor**.
+  Başka yükle paralel ölçümde Cebin 271–429 / 2780–2958'e çıkıyor; ölçüm tek süreçte yapılır.
+- **Güç:** aynı 6 tohumda parti kazanması PR2 ile: Cebin 2/6 = 2/6, Hodbin 4/6 ↔ 2/6 (küçük örnek).
+- **Zırh (Cebin, 15 savaş):** ıskalama %8 (57/674), sıfırlanan isabet %29 (182/617; uyarı sınırı %50), kesilen hasar %49.
+- **Doğrulama:** typecheck ve build (ana parça 464,01 kB / 500); motor, kural ve veri testleri 5436/5436; 64 regresyon dosyası 324/324; eski 20. seviye savaşın karar imzası aynı (88f70c51). Tam `npm test` çalıştırılmadı;
+  `check:harita` ve `check:ses`: dokunulmadı.
+
+## EFEKT-KESIM-1: büyüye özel 33 efekt ve ejderha nefesleri (2026-12-22; yalnız görünüm, kural ve kayıt sürümü değişmedi)
+
+- **Kesim:** dokuz sayfa (`efekt-ozel-*`, `data/efekt-kesim.json`) → 53 şerit (`public/efekt/`, 6,53 MiB). Tepe karesi hücre kenarına değen satırlarda `yumusat` geniş
+  (Heal'de kenar başına). Yeni kesim alanları: `kesim: "aralik"` (ölçülen panel sınırları), `atla`, `ayna`, `kama` (nefes konisi: alfa SRD konisine yumuşak kenarla sınırlanır).
+- **giant-insect kesilmedi** (`atla`: kelebek çizilmiş); büyü eski genel çağırma efektinde. Yeni sayfa gelince `atla` kalkar, `cagirRenk` satırı eklenir.
+- **Kesim betiği düzeltmesi:** `importEffects`, `sprite-esleme.json`'da efekt bölümlerinden sonra gelen anahtarları (`seyirci`) siliyordu; artık korunur.
+- **`efekt-rozet-hipnoz` sabitlendi:** depodaki dosya ham sayfadan kesilmemişti; ilk kesimin webp'si açılıp 4. ve 5. karesinin alfası düşürülmüş ve yeniden kodlanmıştı (KUCUK-ARTIKLAR-2 B3; aynı işlem
+  tekrarlanınca bayt bayt aynı çıkıyor). Taze kesim bir kez sıkıştırıldığı için farklıydı. Kesim kaydında `koru: ["rozet-hipnoz"]`: dosya varsa üzerine yazılmaz, kaydı yine üretilir. `klasor` alanlı
+  35 sayfa geçici klasörde yeniden kesildi: 172 şeridin hepsi depodakiyle bayt bayt aynı. Bilerek yenilemek için ad `koru`'dan çıkarılır.
+- **APK boyutu:** 6,53 MiB ham boyut; APK'nın webp sıkıştırmasından sonra 6,33 MiB. Sonraki efektler için kalite/boyut önerisi `harita/belgeler/APK-BOYUT.md` §6 (uygulanmadı).
+- **Büyüler:** 33 büyü kendi efektinde. Koruma, iyileştirme ve darbe efektleri genel efektin yerine geçer ve yalnız etkilenende oynar; Vampiric Touch hem kurbanda hem can alan büyücüde. Stinking Cloud'un alanı
+  yüzey olduğu için `zeminYuzey`: doku yalnız yüzey hâlâ zehirken çizilir.
+- **Nefes tablosu:** `efekt-baglama.json` `nefes` (canavar kimliği + eylem adı → sprite; `breathSprite`, `fxPlan.ts`): 10 SRD ejderhasının 15 nefesi, 5 taş ejderhasının nefesi. Boy ve çizgi kalınlığı
+  eylemin alanından; yaş evresi için ayrı satır yok. Hasarsız nefesler (uyku, itme, yavaşlatma, zayıflatma, felç) ilk kez çiziliyor. Wild Shape/Shapechange biçiminde biçimin nefesi.
+- **Alfa ve Delta:** çizimleri ışın, eylemlerinin alanı koni: aynı çıkıştan üç ışınlık yelpaze (`yelpaze`), koniye kırpılı.
+- **Değişmeyen:** Dragon's Breath, Dragonborn nefesi, çağrı ejderhası ve öteki canavar nefesleri hasar türünün genel konisinde/ışınında (renksiz özel koni sayfası sonra).
+- **Doğrulama:** `e2-dogrula` 222/222; typecheck, ilgili testler (34 dosya), build (ana parça 464 kB) ve `check:harita` (166 varyant) geçti. Görünüm: `harita/belgeler/EFEKT-KESIM-1/` (18 nefes, 12 büyü). Tam `npm test` çalıştırılmadı; `check:ses`: dokunulmadı.
+## MATRIS-SAHNE: mekanik matris kendi 5 ft haritasında, 3 ft ayrı ölçülüyor (2026-12-22; sürüm yok, oyun kodu aynı)
+
+- **Sorun:** matris sahnesi `kale-onu` haritasıyla kuruluyordu. Harita 145'ten beri 3 ft altıgenle açılıyor, konumlar ve beklenenler 5 ft altıgenle yazılıydı; 162'de 295 satır yanlış
+  göründü ("doğruluk %95,5"). Motor hatası değildi.
+- **Karar:** sahne kendi düz 5 ft haritasında (`src/sim/matris/izgara.ts`; başka ızgaraya kayarsa hata verir). 162 ve 164'te 6615/6615. Geçmişteki "GECE-TAM-TEST" kaydı yeni ölçümle değişti.
+- **3 ft sahnesi:** `--izgara 3`; aynı satırlar, konumlar ft'ten çevrilir, mesafe gövde kenarından. 162, 163 ve 164'te 6583/6615. Gece koşusunun parçası değil.
+- **Kalan 32 satır:** 31'i beş motor hatası (Arcane Hand 13, Control Water 8, Conjure Elemental 4, Blindsight 4, Tree Stride 2), 1'i sahne kusuru (Thunderwave). Hiçbiri düzeltilmedi, kullanıcı
+  kararı bekliyor. Ayrıntı `harita/belgeler/MEKANIK-MATRIS-3FT.md`.
+## MAHSER-YOL-A PR2: imza silahı, Elmas Kabuk, büyü kaynağı ve yapay zekâ (2026-12-22; kural sürümü 164 aynı, SAVE_VERSION 43 aynı)
+
+- **Kapsam:** yalnız mekanizma ve fikstür. Oyuna kayıt girmedi (16 kayıt PR3); tabansız ve kabuksuz savaşlar değişmez.
+- **Büyü kaynağı:** taban canavarın büyüsü onun DC'si ve hakkıyla, sınıf büyüsü sınıfın DC'si ve yuvasıyla; konsantrasyon tek. Sonraki turda büyücünün DC'sini okuyan etkiler sınıfınkini görür (MC3'teki ⚠ aynı).
+- **Eylem seçimi (Claude):** Attack ile Multiattack aynı eylemin iki seçeneği. Rage, Smite, Sneak Attack, Kutsal Silah ve Extra Attack yalnız Attack eylemindeki imza silahına işler;
+  Multiattack tabanın saf saldırısıdır. Gerekçe: SRD'de bu ekler kendi silahına ve Attack eylemine bağlı; iki set üst üste binmez.
+- **İmza silahları:** 16 kayıt `data/imza-silahlari.json`; tabanın ve kâğıdın silahının yerine geçer. Kar Yemini'nde (Duru) `isabetTavan` 17 veride.
+- **Hellfire:** bir Fireball yerine Hold Monster (7. seviye) ya da Wall of Fire (4. seviye). Komut 164+ her Pit Fiend'e açık, yapay zekâ yalnız tabanlı kâğıtta kullanır.
+- **Elmas Kabuk (Cebin):** AC 14, dirençten önceki ham eşik 10, B/P/S direnci (büyülü dahil), force ve psychic ikisinden de geçer. Her ışın ayrı örnek, alanda hedefin payı tek örnek; süregelen hasar, aura ve
+  zemin eşiğe takılmaz, yalnız direnç. Smite kendi örneği sayılır ⚠ (Claude).
+- **Yapay zekâ:** iki set tek havuzda. Attack kalan bütün saldırılarıyla tartılır (eskiden tek vuruş sayılıyordu: boss iki altıgen arasında 30–50 kez gidip geliyordu, teste bağlandı). Abjure Foes tabanlı kâğıtta
+  kural değil aday (yoksa üç tur üst üste kullanılıyordu). Yer taraması tabanlıda sınırlı.
+- **Süre (telefon tahmini ×4; bütçe ort. 250, en uç 1500 ms; ölçümler üç süreç paralelken):** savaş geneli ortalama 192–280 ms. Yalnız boss kararı ortalama 211–496 ms, en uç 1649–6622 ms: bütçe **tutmuyor**.
+  Karşılaştırma: eski bir 20. seviye savaş (`sim:yz-sure -- 1 kale --parti standart --seviye 20`) PR1'de 268 / 1765, bu dalda 260 / 1804, karar imzası aynı (88f70c51).
+- **Zırh ölçümü (Cebin, 20. seviye standart parti, 15 savaş):** ıskalama %7 (56/747), sıfırlanan isabet %29 (199/691; uyarı sınırı %50), kesilen hasar %52 (ham 9231, işlenen 4425). Bu partide süregelen/aura hasarı
+  çıkmadı; işlediği `tabanPr2.test.ts`'te sınanır.
+- **Eski savaşlar:** 64 regresyon dosyası (323 test) altınlarla aynı. Bağlı alan denetimi (`zones.ts` `inZone`) uzaklıkla hesaplanır, sonuç aynı.
+- **Tablo düzeltmesi:** `MAHSER-KADRO-TASLAK.xlsx` #192'de eski hâliyle kalmıştı; düzeltilmiş dosya bu PR'da.
+- **Doğrulama:** typecheck, ilgili testler ve build geçti (ana parça 464,01 kB / 500). `src/battle` + `src/rules` ve ilgili uygulama testleri 5397/5397. `check:harita` üç haritada (col, buzul-acik, volkan) 12/12. Tam `npm test` çalıştırılmadı; `check:ses`: dokunulmadı.
 
 ## SEHIR-ADI: şehrin tek görünen adı Saf Kent / Marble City (2026-12-22; yalnız görünen metin, kural ve kayıt sürümü değişmedi)
 

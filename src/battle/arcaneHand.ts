@@ -6,6 +6,7 @@
  * Hand (sahibine elin altıgeninden gelen ya da içinden geçen etkilere yarım siper; altıgen düşmanlara zorlu arazi).
  * El yer kaplamaz (`noSpace`).
  */
+import { tekParca } from './elmasKabuk';
 import { adjustDamage } from '../rules/damage';
 import { resolveSave } from '../rules/attack';
 import { rollDice, rollTag, type Rng } from '../rules/dice';
@@ -21,13 +22,23 @@ import { charmedAgainst } from './range';
 import { frightenedNow } from './ruleVersion';
 import { applyEvents } from './reduce';
 import type { BattleEvent, BattleState, Combatant } from './types';
-import { adjacentFt } from '../rules/hexScale';
+import { adjacentFt, adjacentHexes } from '../rules/hexScale';
+import { gap165, mesafe165On } from './mesafe165';
 
 export type HandEffect = 'fist' | 'force' | 'grasp' | 'crush' | 'interpose';
 export const HAND_EFFECTS: HandEffect[] = ['fist', 'force', 'grasp', 'crush', 'interpose'];
 const INTERPOSE = 'arcane-hand:interpose';
 
 export const isHand = (c: Combatant | undefined) => !!c?.summon && c.summon.spellId === 'arcane-hand' && !!c.summon.hand;
+
+/**
+ * El `at` altıgenindeyken etkisi `c`'ye yetişir mi (arayüz ve yapay zekânın yer seçimi; el Large, yer kaplamaz). 165+ ince
+ * ızgarada gövdeden (`handEffectEvents` ile aynı ölçü); değilse eski seçim: çapalar tam bitişik.
+ */
+export function handReaches(state: BattleState, at: Offset, c: Combatant): boolean {
+  if (!c.pos) return false;
+  return mesafe165On(state) ? adjacentFt(gap165(state, { size: 'L', pos: at }, c), state) : distance(c.pos, at) === adjacentHexes(state);
+}
 
 /** Elin etkisi; hedef gerekenlerde `targetId` (elin 5 ft içinde). Hata metni ya da olaylar. */
 export function handEffectEvents(state: BattleState, owner: Combatant, hand: Combatant, effect: HandEffect, targetId: string | undefined, rng: Rng): BattleEvent[] | string {
@@ -40,7 +51,8 @@ export function handEffectEvents(state: BattleState, owner: Combatant, hand: Com
   }
   const t = targetId ? state.combatants[targetId] : undefined;
   if (!t?.pos || !hand.pos || t.hp <= 0) return 'Elin hedefi yok.';
-  if (!adjacentFt(distance(t.pos, hand.pos), state)) return 'Hedef elin 5 ft içinde olmalı.';
+  // 165+ ince ızgara: elin ve hedefin gövdeleri arası (Large el 7 altıgen; çapalar gövdeler çakışmadan bitişemez).
+  if (!adjacentFt(gap165(state, t, hand), state)) return 'Hedef elin 5 ft içinde olmalı.';
   const dc = owner.spellSaveDc ?? 10;
   const mod = owner.spellMod;
   if (effect === 'fist') {
@@ -64,7 +76,7 @@ export function handEffectEvents(state: BattleState, owner: Combatant, hand: Com
     if (t.grapple?.by !== hand.id) return 'El bu yaratığı yakalamıyor.';
     const d = rollDice(`4d6${mod ? `+${mod}` : ''}`, rollTag(rng, { kind: 'damage', by: owner.id }));
     const adj = adjustDamage(d.total, 'bludgeoning', damageProfile(t));
-    const fx = damageEffects(t, adj.amount, 'bludgeoning', false, rng);
+    const fx = damageEffects(t, adj.amount, 'bludgeoning', false, rng, undefined, tekParca(d.total, adj.amount, 'bludgeoning'));
     return [...out, { type: 'effect_tick', targetId: t.id, effectId: 'spells:arcane-hand', name: 'Grasping Hand: ezme', damageRolls: d.rolls, appliedDamage: adj.amount, damageType: 'bludgeoning', targetHpAfter: fx.hpAfter, effects: fx.effects }];
   }
   const ability = effect === 'force' ? 'str' : 'dex';

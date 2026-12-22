@@ -62,6 +62,7 @@ import { START_PULL } from './zoneHooks';
 import { te99On } from './te99Surum';
 import { karar104On } from './karar104Surum';
 import { ftToHex, hexesWithin, hexToFt } from '../rules/hexScale';
+import { around165, hexGap165 } from './mesafe165';
 
 type CastCommand = Extract<Command, { type: 'cast_spell' }>;
 
@@ -88,12 +89,24 @@ const sizeOf = (state: BattleState) => ({ cols: state.map?.tiles[0]?.length ?? 0
 /** Alanın şu anki altıgenleri (yürüyen alanda bağlı yaratığın çevresi). */
 export function zoneHexes(state: BattleState, z: SpellZone, anchorAt?: Offset | null): Offset[] {
   if (!z.anchorId) return z.hexes;
-  const at = anchorAt !== undefined ? anchorAt : state.combatants[z.anchorId]?.pos ?? null;
-  return at ? withinRange(at, z.radius ?? 1, sizeOf(state)) : [];
+  const owner = state.combatants[z.anchorId];
+  const at = anchorAt !== undefined ? anchorAt : owner?.pos ?? null;
+  if (!at) return [];
+  // 165+ ince ızgara: yayılım bağlı yaratığın gövdesinin çevresi (çapadan ölçülünce Large ruhun 5 ft'i kendi gövdesinde kalıyordu).
+  return owner ? around165(state, owner, at, z.radius ?? 1, sizeOf(state)) : withinRange(at, z.radius ?? 1, sizeOf(state));
 }
 
-const inZone = (state: BattleState, z: SpellZone, at: Offset | null, anchorAt?: Offset | null): boolean =>
-  !!at && zoneHexes(state, z, anchorAt).some((h) => sameHex(h, at));
+/** Altıgen alanda mı. Bağlı alanda uzaklıkla (listeyi kurmadan; `zoneHexes` ile aynı sonuç, YZ süresi: MAHSER-YOL-A PR2). */
+const inZone = (state: BattleState, z: SpellZone, at: Offset | null, anchorAt?: Offset | null): boolean => {
+  if (!at) return false;
+  if (!z.anchorId) return z.hexes.some((h) => sameHex(h, at));
+  const owner = state.combatants[z.anchorId];
+  const c = anchorAt !== undefined ? anchorAt : owner?.pos ?? null;
+  if (!c || !isInside(at, sizeOf(state))) return false;
+  const r = z.radius ?? 1;
+  // Çapadan içerideyse gövdeden de içeridedir (gövde hesabı yalnız gerekince).
+  return distance(c, at) <= r || (!!owner && hexGap165(state, owner, c, at) <= r);
+};
 
 /** Kuyruk 43: yaratığın `at` çapasındaki gövdesinin herhangi bir altıgeni alanda mı (tek altıgenlide `inZone`). */
 export const bodyInZone = (state: BattleState, z: SpellZone, c: Combatant, at: Offset | null, anchorAt?: Offset | null): boolean =>
