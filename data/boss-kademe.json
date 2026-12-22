@@ -1,0 +1,17 @@
+{
+  "_not": "Görev KARA-MALEK-KAGIT: art arda oynanan kâğıt boss zincirlerinin kademe tablosu. Ayar düğmeleri (can eki, Faz 2 geçici canı, efsanevi eylem hasar çarpanı) hâle değil SIRAYA bağlıdır: k. savaşta hangi hâl gelirse gelsin k. kademenin değerlerini alır (src/sim/kademeZincir.ts). `sira`: referans sıra; data/kagit-dusmanlar.json kâğıtlarındaki `canEk` ve Faz 2 geçici canı bu sıranın değerleridir (veri testi denetler). `dinlenme`: o kademeden önce uzun dinlenme. `hedef`: birikimli kazanma %; `kosullu`: varan partinin kazanma %. Değerler yedi hâli TAZE partiye karşı eşitler (altısı %82-96, Kara Malek %20 hedefi); dinlenmesiz zincirin hedef eğrisine bu düğmelerle ulaşılamadı (harita/belgeler/KARA-MALEK-KAGIT.md).",
+  "zincirler": {
+    "malek": {
+      "sira": ["malek-azurit", "malek-kizil", "malek-yesim", "malek-altin", "malek-ak", "malek-mor", "malek-kara"],
+      "kademeler": [
+        { "canEk": 168, "faz2Can": "20d10", "efsaneviCarpan": 1, "hedef": 90, "kosullu": 90 },
+        { "canEk": 168, "faz2Can": "20d10", "efsaneviCarpan": 1, "hedef": 80, "kosullu": 89 },
+        { "canEk": 168, "faz2Can": "20d10", "efsaneviCarpan": 1, "hedef": 70, "kosullu": 88 },
+        { "canEk": 168, "faz2Can": "20d10", "efsaneviCarpan": 1, "hedef": 50, "kosullu": 71 },
+        { "canEk": 168, "faz2Can": "20d10", "efsaneviCarpan": 1, "hedef": 40, "kosullu": 80 },
+        { "canEk": 168, "faz2Can": "20d10", "efsaneviCarpan": 1, "hedef": 30, "kosullu": 75 },
+        { "canEk": 300, "faz2Can": "20d10", "efsaneviCarpan": 1, "hedef": 20, "kosullu": 20, "dinlenme": true }
+      ]
+    }
+  }
+}

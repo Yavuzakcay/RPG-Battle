@@ -193,11 +193,11 @@ describe('KESIM-VE-EKLEME: yeni yaratık kayıtları', () => {
     expect(F.anlati.bearhound!.tr).toContain('beyaz');
   });
 
-  it('Kara Malek (yedi renk) ve Kaşgarlı Mamut (iki görünüm) yalnız görsel, bağlanmamış', () => {
+  it('Malek (yedi hâl) kâğıt kimliğiyle bağlı, canavar kaydı yok; Kaşgarlı Mamut (iki görünüm) yalnız görsel, bağlanmamış', () => {
     const km = Object.entries(G.karaMalek!);
-    expect(km.map(([id]) => id).sort()).toEqual(['kara-malek', 'kara-malek-ak', 'kara-malek-kara', 'kara-malek-kizil', 'kara-malek-mor', 'kara-malek-sari', 'kara-malek-yesil']);
+    expect(km.map(([id]) => id).sort()).toEqual(['malek-ak', 'malek-altin', 'malek-azurit', 'malek-kara', 'malek-kizil', 'malek-mor', 'malek-yesim']);
     for (const [id, k] of km) {
-      expect(k.bagli, id).toBe(false);
+      expect(k.bagli, id).toBe(true);
       expect(pub(k.dosya), id).toBe(true);
       expect(() => getMonster(id), id).toThrow();
     }

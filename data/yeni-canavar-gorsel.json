@@ -869,10 +869,10 @@
   }
  },
  "karaMalek": {
-  "kara-malek": {
-   "dosya": "boss/kara-malek.webp",
+  "malek-azurit": {
+   "dosya": "boss/malek-azurit.webp",
    "kaynak": "kara-malek.jpg",
-   "bagli": false,
+   "bagli": true,
    "maske": "ortak",
    "uyum": 99.71,
    "boyut": [
@@ -881,10 +881,10 @@
    ],
    "zemin": "#fc00fd"
   },
-  "kara-malek-kizil": {
-   "dosya": "boss/kara-malek-kizil.webp",
+  "malek-kizil": {
+   "dosya": "boss/malek-kizil.webp",
    "kaynak": "kara-malek-bordo.jpg",
-   "bagli": false,
+   "bagli": true,
    "maske": "ortak",
    "uyum": 99.7,
    "boyut": [
@@ -893,10 +893,10 @@
    ],
    "zemin": "#fc00fd"
   },
-  "kara-malek-ak": {
-   "dosya": "boss/kara-malek-ak.webp",
+  "malek-ak": {
+   "dosya": "boss/malek-ak.webp",
    "kaynak": "kara-malek-kul.jpg",
-   "bagli": false,
+   "bagli": true,
    "maske": "ortak",
    "uyum": 99.7,
    "boyut": [
@@ -905,10 +905,10 @@
    ],
    "zemin": "#fc00fd"
   },
-  "kara-malek-sari": {
-   "dosya": "boss/kara-malek-sari.webp",
+  "malek-altin": {
+   "dosya": "boss/malek-altin.webp",
    "kaynak": "kara-malek-hardal.jpg",
-   "bagli": false,
+   "bagli": true,
    "maske": "ortak",
    "uyum": 99.7,
    "boyut": [
@@ -917,10 +917,10 @@
    ],
    "zemin": "#fc00fd"
   },
-  "kara-malek-yesil": {
-   "dosya": "boss/kara-malek-yesil.webp",
+  "malek-yesim": {
+   "dosya": "boss/malek-yesim.webp",
    "kaynak": "kara-malek-yesil.jpg",
-   "bagli": false,
+   "bagli": true,
    "maske": "ortak",
    "uyum": 99.7,
    "boyut": [
@@ -929,10 +929,10 @@
    ],
    "zemin": "#fc00fd"
   },
-  "kara-malek-kara": {
-   "dosya": "boss/kara-malek-kara.webp",
+  "malek-kara": {
+   "dosya": "boss/malek-kara.webp",
    "kaynak": "kara-malek-komur.jpg",
-   "bagli": false,
+   "bagli": true,
    "maske": "ortak",
    "uyum": 99.7,
    "boyut": [
@@ -941,10 +941,10 @@
    ],
    "zemin": "#fc00fd"
   },
-  "kara-malek-mor": {
-   "dosya": "boss/kara-malek-mor.webp",
+  "malek-mor": {
+   "dosya": "boss/malek-mor.webp",
    "kaynak": "kara-malek-mor.jpg",
-   "bagli": false,
+   "bagli": true,
    "maske": "ortak",
    "uyum": 99.77,
    "boyut": [
