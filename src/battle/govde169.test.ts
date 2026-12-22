@@ -3,7 +3,7 @@
  * zekânın aramaları gövdeden. 166 ve altı ile 5 ft ızgara aynen.
  */
 import { describe, expect, it } from 'vitest';
-import { GM, mk, P1 } from './fixtures';
+import { GM, mk, P1, sword } from './fixtures';
 import { bodyAt, gap } from './body';
 import { approachField } from './ai/k73a';
 import { chooseCommand } from './ai';
@@ -131,7 +131,7 @@ describe('(b) yüzeyler kaplanan altıgenlerden, bir kez', () => {
   it('yalnız kenarı yağa basan Huge yaratığa ateş isabeti yağı tutuşturur, yanma hasarı bir kez (166: tutuşmaz)', () => {
     const dene = (surum: number) => {
       const bos = sahne([b]);
-      const a = kisi('A', 'M', yakinCapalar169(bos, { size: 'M' }, b, SIZE)[0] as Offset, { ownerId: 'p1', weaponOptions: [{ weapon: 'Test', label: 'Test', attackBonus: 50, damage: '1d1+1', damageType: 'fire', ranged: false, reachFt: 5 }] as never });
+      const a = kisi('A', 'M', yakinCapalar169(bos, { size: 'M' }, b, SIZE)[0] as Offset, { ownerId: 'p1', weaponOptions: [{ ...sword, damageType: 'fire', attackBonus: 50 }] as never });
       let s = sahne([a, b], { surum });
       s = applyEvents(s, [surfaceEvent(s, 'oil', [kenar(s)], 'A', 'party')]);
       const r = execute(s, { type: 'attack', actorId: 'A', targetId: 'B', option: of(s, 'A').weaponOptions[0]! }, P1, seeded(4));
