@@ -151,5 +151,5 @@ Kullanıcının kuralı: kıtanın hayvanları iki hayvanın karışımıdır. 2
 | komodo-salamander | Komodo Semender | Komodo ejderi (vekil Giant Lizard) + Semender (vekil Flying Snake) | M | 13 | 12 | 35, yüzme 30, tırmanma 40 | Bite (Komodo dragon) +2 1d8; Bite (Salamander) +4 1 | Spider Climb | 1/4 | 1/4 |
 | giant-mosquito | Dev Sivrisinek | Sivrisinek (vekil Stirge) + Fil (vekil Ankylosaurus) | H | 14 | 59 | 20, uçma 40 | Proboscis +6 1d8+2 | — | 3 | 1/2 |
 
-Motorda çalışmayan, yalnız metin olarak duran ebeveyn özellikleri (2. görev): finjaw: Hold Breath; snapjaw: Hold Breath; bogmaw: Hold Breath; reachhorse: Compression; ravenbaboon: Mimicry; whale-cow: Hold Breath; tentacle-cat: Jumper; angora-budgie: Agile; walrus-yak: Hold Breath; walrus-yak: Beast of Burden; wolf-sheep: Agile.
+Motorda çalışmayan, yalnız metin olarak duran ebeveyn özellikleri (2. görev): reachhorse: Compression; ravenbaboon: Mimicry; walrus-yak: Beast of Burden.
 <!-- /uret:fuzyon-stat -->

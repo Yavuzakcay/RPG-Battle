@@ -180,6 +180,11 @@ const EN_TAKMA: Record<string, string[]> = { warhorse: ['horse'] };
 const TR_TAKMA: Record<string, RegExp> = { warhorse: /(?<!\p{L})at(?!\p{L})/gu };
 const parantez = (metin: string | undefined) => /^[^,;(]*\+\d+ (\([^)]*\))/.exec(metin ?? '')?.[1];
 
+/** FUZYON-GOSTERMELIK: oyunda savaş karşılığı olmayan özelliğin açıklamasına eklenen dürüst not (yalnız yeni kayıtlar). */
+const SAVAS_DISI: Record<string, { tr: string; en: string }> = {
+  'Beast of Burden': { tr: 'Savaş dışı: savaşta etkisi yok.', en: 'Out of combat: it has no effect in battle.' },
+};
+
 interface Def { t: Tanim; A: ReturnType<typeof ebeveyn>; B: ReturnType<typeof ebeveyn>; s: FuzyonSonuc; features: Array<[string, string, string, string, string?]>; ortam: string[] }
 
 /** Ebeveynin İngilizce açıklamasındaki "the wolf" gibi gönderimler füzyonun adıyla (vekil adı geçmez). */
@@ -198,6 +203,7 @@ const YARATIK: Record<string, string> = { ın: 'yaratığın', a: 'yaratığa', 
 /** Füzyonda olmayan saldırıya gönderme (ebeveynin Tail'i) de atılır. */
 const trAd = (metin: string, ebeveyn?: string) => metin
   .replace(TR_TAKMA[ebeveyn ?? ''] ?? /(?!)/g, 'yaratık')
+  .replace(/(?<!\p{L})(?:worg'un|kırkayağın)/gu, 'bu yaratığın').replace(/(?<!\p{L})(?:Worg'un|Kırkayağın)/gu, 'Yaratığın')
   .replace(/(?<!\p{L})stirge'nin/gu, 'yaratığın').replace(/(?<!\p{L})Stirge'nin/gu, 'Yaratığın')
   .replace(/(?<!\p{L})stirge(?!\p{L})/gu, 'yaratık').replace(/(?<!\p{L})Stirge(?!\p{L})/gu, 'Yaratık')
   .replace(TR_HAYVAN, (_m, _a, ek?: string) => YARATIK[HAL[(ek ?? '').toLowerCase()] ?? ''] ?? 'yaratık')
@@ -213,7 +219,8 @@ const DEFS: Def[] = TANIMLAR.map((t) => {
     const k = `${o.ebeveyn}/trait:${slug(o.ad)}`;
     if (!TR[k] || !EN[k]) console.warn(`özellik açıklaması yok: ${k}`);
     const e = o.ebeveyn === A.m.id ? A : B;
-    features.push(['trait', o.ad, trAd(TR[k] ?? ''), enAd(EN[k] ?? '', e, t.en)]);
+    const not = t.yeni ? SAVAS_DISI[o.ad] : undefined;
+    features.push(['trait', o.ad, trAd(TR[k] ?? '') + (not ? ` ${not.tr}` : ''), enAd(EN[k] ?? '', e, t.en) + (not ? ` ${not.en}` : '')]);
   }
   const atk = s.rec.attacks;
   if (s.rec.multiattack) {
@@ -292,46 +299,70 @@ aciklamaYaz(DEFS.map((d) => ({ id: d.t.id, features: d.features })), ours);
 
 // Kimliğe bağlı ebeveyn özellikleri (motor canavar kimliğiyle okur): ebeveynin aynı değerleri füzyonun kimliğine yazılır, yeni mekanik yok.
 // Bloodied Fury → canavar-yetenekleri `passive.bloodied`; Running Leap → `passive.jump` + ws92 `atlama`; Illumination → ws92 `illumination`.
-// Diğerleri adıyla çalışır (`packTactics`, `unsupported` "Trait: …": Amphibious, Water Breathing, Spider Climb, Flyby) ya da yalnız metindir.
+// Görev FUZYON-GOSTERMELIK: Agile → `passive.traits`; Jumper → Running Leap ile aynı iki yer; saldırının "canı tam değilse avantajlı"
+// parantezi → `passive.bloodFrenzy` (yaratığın bütün saldırılarına işler; bu yüzden yalnız tek saldırılı kayıtta).
+// Diğerleri adıyla çalışır (`packTactics`, `unsupported` "Trait: …": Amphibious, Water Breathing, Hold Breath, Spider Climb, Flyby) ya da yalnız metindir.
 type Yetenek = Record<string, { passive?: Record<string, unknown> } & Record<string, unknown>>;
 const YET = oku<Yetenek>('data/canavar-yetenekleri.json');
 const WS = oku<{ illumination: Record<string, number[]>; atlama: Record<string, unknown> } & Record<string, unknown>>('data/ws92.json');
-for (const t of [YET, WS.illumination, WS.atlama] as Array<Record<string, unknown>>) for (const id of Object.keys(t)) if (ours(id)) delete t[id];
-const MOTOR_AD = new Set(['Pack Tactics', 'Amphibious', 'Water Breathing', 'Spider Climb', 'Flyby']);
+const eskiYet = new Set(Object.keys(YET).filter(ours)); // yerinde yenilenir: dosyadaki sıra korunur
+for (const id of eskiYet) YET[id] = {};
+for (const t of [WS.illumination, WS.atlama] as Array<Record<string, unknown>>) for (const id of Object.keys(t)) if (ours(id)) delete t[id];
+const MOTOR_AD = new Set(['Pack Tactics', 'Amphibious', 'Water Breathing', 'Hold Breath', 'Spider Climb', 'Flyby']);
 const motorlu = new Map<string, string[]>();
 const isle = (id: string, ad: string) => motorlu.set(id, [...(motorlu.get(id) ?? []), ad]);
 for (const d of DEFS) {
+  const pas = (k: string, v: unknown) => { YET[d.t.id] = { ...(YET[d.t.id] ?? {}), passive: { ...(YET[d.t.id]?.passive ?? {}), [k]: v } }; };
+  const tek = d.s.secim.saldirilar.length === 1 ? d.s.secim.saldirilar[0] : undefined;
+  if (d.t.yeni && tek && /doesn’t have all its Hit Points/.test(parantez(EN[`${tek.ebeveyn}/action:${slug(tek.ad)}`]) ?? '')) pas('bloodFrenzy', true);
   for (const o of d.s.secim.ozellikler) {
     const py = YET[o.ebeveyn]?.passive;
-    const pas = (k: string, v: unknown) => { YET[d.t.id] = { ...(YET[d.t.id] ?? {}), passive: { ...(YET[d.t.id]?.passive ?? {}), [k]: v } }; };
     if (MOTOR_AD.has(o.ad)) isle(d.t.id, o.ad);
     else if (o.ad === 'Bloodied Fury' && py?.bloodied) { pas('bloodied', py.bloodied); isle(d.t.id, o.ad); }
-    else if (o.ad === 'Running Leap' && (py?.jump || WS.atlama[o.ebeveyn])) {
+    else if (o.ad === 'Agile' && Array.isArray(py?.traits)) { pas('traits', py.traits); isle(d.t.id, o.ad); }
+    else if ((o.ad === 'Running Leap' || o.ad === 'Jumper') && (py?.jump || WS.atlama[o.ebeveyn])) {
       if (py?.jump) pas('jump', py.jump);
       if (WS.atlama[o.ebeveyn]) WS.atlama[d.t.id] = WS.atlama[o.ebeveyn];
       isle(d.t.id, o.ad);
     } else if (o.ad === 'Illumination' && WS.illumination[o.ebeveyn]) { WS.illumination[d.t.id] = WS.illumination[o.ebeveyn]!; isle(d.t.id, o.ad); }
   }
 }
+for (const id of eskiYet) if (!Object.keys(YET[id]!).length) delete YET[id];
 fs.writeFileSync(P('data/canavar-yetenekleri.json'), JSON.stringify(YET, null, 1));
 
-// FUZYON-50: Dev Sivrisinek'in kan emmesi Stirge'nin yapışma kalıbı (KARAR104 A2 `yapisma`; motor `<canavar>:<saldırı>` anahtarıyla okur).
-// Ebeveynin aynı saldırısının A2 eki füzyonun kimliğine tek satır olarak yazılır (yeni mekanik yok); dosyanın biçimi korunur.
-const A2_KOPYA: Array<[string, string, string]> = [['giant-mosquito', 'stirge', 'Proboscis']];
+// Saldırıya bağlı ebeveyn etkileri: motor ikisini de `<canavar>:<saldırı>` anahtarıyla okur; seçilen saldırının ebeveyndeki kaydı füzyonun
+// kimliğine tek satır olarak yazılır (yeni mekanik yok, dosyanın biçimi korunur). A2 eki (Stirge yapışması, Worg'un avantajı)
+// `canavar-ekleri-a2.json`'a, süreli durum (Giant Vulture'ın Gouge'u) `condition-effects.json`'a.
+const secilenler = DEFS.flatMap((d) => d.s.secim.saldirilar.map((x) => ({ t: d.t, eb: `${x.ebeveyn}:${x.ad}`, k: `${d.t.id}:${x.yeniAd}`, ad: x.yeniAd })));
+const bizimSatir = (l: string) => /^ +"([^":]+):[^"]+": /.test(l) && ours(/^ +"([^":]+):/.exec(l)![1]!);
 {
   const yol = P('data/canavar-ekleri-a2.json');
-  const a2 = JSON.parse(fs.readFileSync(yol, 'utf8')) as { ekler: Record<string, unknown> };
-  let metin = fs.readFileSync(yol, 'utf8').replace(/\r\n/g, '\n');
-  for (const [id, eb, ad] of A2_KOPYA) {
-    const k = `${id}:${ad}`, kaynakEk = a2.ekler[`${eb}:${ad}`];
-    if (!kaynakEk) throw new Error(`A2 eki yok: ${eb}:${ad}`);
-    metin = metin.split('\n').filter((l) => !l.startsWith(`  ${JSON.stringify(k)}: `)).join('\n');
-    metin = metin.replace(/,(\n }\n}\s*)$/, '$1'); // önceki çalıştırmanın satırı silinince kalan virgül
+  const ekler = oku<{ ekler: Record<string, { effect?: object }> }>('data/canavar-ekleri-a2.json').ekler;
+  let metin = fs.readFileSync(yol, 'utf8').replace(/\r\n/g, '\n').split('\n').filter((l) => !bizimSatir(l)).join('\n');
+  metin = metin.replace(/,(\n }\n}\s*)$/, '$1'); // önceki çalıştırmanın satırları silinince kalan virgül
+  for (const { t, eb, k, ad } of secilenler) {
+    const kaynakEk = ekler[eb];
+    if (!kaynakEk) continue;
     const son = metin.lastIndexOf('\n }\n}');
-    metin = `${metin.slice(0, son)},\n  ${JSON.stringify(k)}: ${JSON.stringify({ ...(kaynakEk as object), not_: `Görev FUZYON-50: ${eb}:${ad} ekinin kopyası (füzyonun kan emmesi; scripts/fuzyon-canavarlar.ts yazar).` })}${metin.slice(son)}`;
+    const kopya = { ...kaynakEk, ...(kaynakEk.effect ? { effect: { ...kaynakEk.effect, name: `${t.en} ${ad}` } } : {}),
+      not_: `Görev FUZYON-50: ${eb} ekinin kopyası (scripts/fuzyon-canavarlar.ts yazar).` };
+    metin = `${metin.slice(0, son)},\n  ${JSON.stringify(k)}: ${JSON.stringify(kopya)}${metin.slice(son)}`;
   }
   JSON.parse(metin);
   fs.writeFileSync(yol, metin);
+}
+{
+  const yol = P('data/condition-effects.json');
+  const satirlar = fs.readFileSync(yol, 'utf8').replace(/\r\n/g, '\n').split('\n').filter((l) => !bizimSatir(l));
+  for (const { eb, k } of secilenler) {
+    const i = satirlar.findIndex((l) => l.trimStart().startsWith(`${JSON.stringify(eb)}: {`));
+    if (i < 0) continue;
+    // Ebeveynin satırından önce: son satır olsa bile virgül doğru kalır.
+    const l = satirlar[i]!.replace(JSON.stringify(eb), JSON.stringify(k));
+    satirlar.splice(i, 0, l.endsWith(',') ? l : `${l},`);
+  }
+  JSON.parse(satirlar.join('\n'));
+  fs.writeFileSync(yol, satirlar.join('\n'));
 }
 fs.writeFileSync(P('data/ws92.json'), `${JSON.stringify(WS, null, 2)}\n`);
 const metinOzellik = DEFS.flatMap((d) => d.s.secim.ozellikler.filter((o) => !(motorlu.get(d.t.id) ?? []).includes(o.ad)).map((o) => `${d.t.id}: ${o.ad}`));

@@ -53,6 +53,9 @@
     "hornfang": {
       "long": 25,
       "running": true
+    },
+    "tentacle-cat": {
+      "dex": true
     }
   },
   "bilesim": {
