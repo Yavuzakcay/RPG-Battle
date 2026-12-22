@@ -2,6 +2,21 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## MAHSER-KADRO-TASLAK: 8 melek + 8 iblis kadrosu taslağı, onaylı adlar ve hayvanlar (2026-12-22; yalnız belge, kod onayı bekliyor)
+
+- **Kapsam (kullanıcı):** iblis = Celestial (Düşmüş) kâğıdı + Pit Fiend'in bütün eylemleri + alt sınıf, CR 27–34; melek = Celestial kâğıdı + SRD gök canavarı + alt
+  sınıf, CR 18–25. Hayvan yalnız görünüş ve bir imza özellik. Yeni mekanik **yalnız bu kadro için** serbest. Onaysız kod yok.
+- **Belgeler:** `harita/belgeler/MAHSER-KADRO-TASLAK.xlsx`, `docs/MAHSER-KADRO-TASARIM.md`.
+- **Onaylanan (kullanıcı, 2026-12-22):** Yalın (Tevazu, tavus kuşu, Earth), Armağan (Cömertlik, meyve yarasası, Stream), Candan (Sevgi, yunus, Night), Rafet (Merhamet,
+  gazel, Sun), Mutedil (İtidal, fil, Sea), Duru (İffet, kuğu, Snow), Mahir (Gayret, şahin, Dawn), Yavuz (Cesaret, aslan, War); Cebin'in hayvanı armadillo. CR 31–34 kalır.
+  Melek–iblis aynı sınıf eşleşmesi, CR farkı (iblis = melek + 9), CR'ler, tabanlar ve alt sınıflar değişmedi.
+- **İmza özellikler hayvanı izledi (öneri):** Keskin Gözlem Mahir'e, Sarsılmaz Mutedil'e, Kurtaran Dalga Candan'a, Kanat Siperi Duru'ya geçti; Armağan'a Meyve Payı,
+  Cebin'e Zırhına Kapan yazıldı; Tek Ayak Dengesi ve Kaçak düştü.
+- **Uyuşmazlık (karar bekliyor):** `data/melek-adlari.json` (KESIM-MELEK-NUR-2) Candan'ı Güneş, Rafet'i Gece yazıyor; bu onayda tersi. Belge bu onaya göre, veri dosyasına dokunulmadı.
+- **Bulgu:** bugün kurulabilir hibrit yok; yürütücü iki eylem setini aynı savaşçıda kabul ediyor, kurulum yolu, büyü DC ayrımı ve yapay zekâ eksik.
+- **Öneri (karar değil):** Yol A, boss profilinde `canavarTabani` (yeni kural sürümü, kayıt 43 aynı, büyük iş). Yedek: Yol B, canavar kaydı. Aura düzeltmesinden sonra ayrı onayla.
+- **Doğrulama:** xlsx formülleri hesaplandı, hata yok. Sayılar ölçülmemiş tahmin. typecheck, test, build, `check:harita`, `check:ses`: dokunulmadı.
+
 ## FUZYON-GOSTERMELIK: 20 füzyonun göstermelik taraması ve düzeltmesi (2026-12-22; yeni mekanik yok, kural ve kayıt sürümü değişmedi)
 
 - **Neden:** motor bazı canavar etkilerini `<canavar>:<saldırı>` ya da canavar kimliğiyle okur. FUZYON-50 metni ebeveynden aldı, bu kayıtları
