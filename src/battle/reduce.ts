@@ -42,6 +42,7 @@ import { genel96On } from './genel96Surum';
 import { helpOnlySelf } from './genel96';
 import { te99On } from './te99Surum';
 import { karar101On } from './karar101Surum';
+import { yerlesmeyiBekler } from './auraYerlesimSurum';
 import { syncKarar101 } from './karar101';
 import { sakatlikEffect, sakatlikKaldirPatch, sakatlikPatch } from './sakatlik';
 import { ftToHex, hexToFt, withinFt, type HexScaleSrc } from '../rules/hexScale';
@@ -491,7 +492,9 @@ function pruneZones(state: BattleState): BattleState {
     if (z.endsIfCasterDown && sourceDown(caster)) return false;
     if (z.anchorId) {
       const a = state.combatants[z.anchorId];
-      if (!a || a.summon?.gone || a.hp <= 0 || !a.pos) return false;
+      if (!a || a.summon?.gone || a.hp <= 0) return false;
+      // Görev AURA-YERLESIM-162 (162+): savaş başında henüz konmamış sahibin aurası budanmaz.
+      if (!a.pos && !yerlesmeyiBekler(state, a)) return false;
     }
     return true;
   });
