@@ -3211,21 +3211,57 @@
     "name": "Çekirdek: Üç Tepki",
     "icon": "✴",
     "pkReactive": true
-   }
+   },
+   "baslangic": [
+    {
+     "tur": 11,
+     "etki": {
+      "name": "Mirror Image",
+      "srd": "spells:mirror-image",
+      "images": 3,
+      "sensesPierce": true,
+      "icon": "👥"
+     }
+    }
+   ]
   },
   "malek-ak": {
    "pasif": {
     "name": "Çekirdek: Üç Tepki",
     "icon": "✴",
     "pkReactive": true
-   }
+   },
+   "baslangic": [
+    {
+     "tur": 11,
+     "etki": {
+      "name": "Mirror Image",
+      "srd": "spells:mirror-image",
+      "images": 3,
+      "sensesPierce": true,
+      "icon": "👥"
+     }
+    }
+   ]
   },
   "malek-altin": {
    "pasif": {
     "name": "Çekirdek: Üç Tepki",
     "icon": "✴",
     "pkReactive": true
-   }
+   },
+   "baslangic": [
+    {
+     "tur": 11,
+     "etki": {
+      "name": "Mirror Image",
+      "srd": "spells:mirror-image",
+      "images": 3,
+      "sensesPierce": true,
+      "icon": "👥"
+     }
+    }
+   ]
   },
   "malek-yesim": {
    "pasif": {
@@ -3238,21 +3274,57 @@
       "type": "acid"
      }
     }
-   }
+   },
+   "baslangic": [
+    {
+     "tur": 11,
+     "etki": {
+      "name": "Mirror Image",
+      "srd": "spells:mirror-image",
+      "images": 3,
+      "sensesPierce": true,
+      "icon": "👥"
+     }
+    }
+   ]
   },
   "malek-mor": {
    "pasif": {
     "name": "Çekirdek: Üç Tepki",
     "icon": "✴",
     "pkReactive": true
-   }
+   },
+   "baslangic": [
+    {
+     "tur": 11,
+     "etki": {
+      "name": "Mirror Image",
+      "srd": "spells:mirror-image",
+      "images": 3,
+      "sensesPierce": true,
+      "icon": "👥"
+     }
+    }
+   ]
   },
   "malek-azurit": {
    "pasif": {
     "name": "Çekirdek: Üç Tepki",
     "icon": "✴",
     "pkReactive": true
-   }
+   },
+   "baslangic": [
+    {
+     "tur": 11,
+     "etki": {
+      "name": "Mirror Image",
+      "srd": "spells:mirror-image",
+      "images": 3,
+      "sensesPierce": true,
+      "icon": "👥"
+     }
+    }
+   ]
   },
   "malek-kara": {
    "pasif": {
@@ -3265,7 +3337,19 @@
       "type": "necrotic"
      }
     }
-   }
+   },
+   "baslangic": [
+    {
+     "tur": 11,
+     "etki": {
+      "name": "Mirror Image",
+      "srd": "spells:mirror-image",
+      "images": 3,
+      "sensesPierce": true,
+      "icon": "👥"
+     }
+    }
+   ]
   }
  }
 }
