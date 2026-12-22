@@ -2,6 +2,27 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## NEFES-IKI-KIP: iki kipli nefesler, Ten Seals Breath ve Star Flame Breath (2026-12-23; kural sürümü 171, kayıt sürümü 44)
+
+- **Kapsam (kullanıcı kararı):** Dragon of Hexonia (a ve b), Captive Dragon, Cosmic Phoenix (`kozmik-anka`, `kozmik-anka-savas`). Kayıtlar kaynak belge + `scripts/katalog-f2-kadim.mjs`'ten; `data/monsters.json` ve başka yaratık değişmedi.
+- **İki kip:** Işın bugünkü çizgi, Nefes koni (uzunluk 3/4, zar sayısı %75 aşağı yuvarlanmış; değerler veride açık yazılı). Judgment 300 ft / 225 ft, 30d10 + 20d10 / 22d10 + 15d10; Continent Roar 120 ft / 90 ft, 15d8 + 8d8 / 11d8 + 6d8. Kipler ayrı saldırı girdisi
+  (aynı `name`, `kip`), koniler listenin sonunda; şarj `sarj` grubunun ilk girdisinde tutulur, birini kullanmak hepsini kapatır.
+- **Judgment Breath** alandaki dostu 100 (nefeste 75) HP iyileştirir: 0 HP'deki dahil, ölü ve düşman hariç. Kendini iyileştirmez (Claude: kendi alanının dışında).
+- **Ten Seals Breath (On Mühür Nefesi):** alan, DC ve zarlar Judgment ile aynı, iyileştirme yok. Hedefin herhangi bir zayıflığı hasarı bir kez iki katına çıkarır, herhangi bir hasar türüne bağlı kurtarma dezavantajı işler; direnç ve bağışıklık gerçek türe göre, önce direnç sonra zayıflık.
+- **Star Flame Breath (Yıldız Alevi Nefesi):** 120 ft × 15 ft çizgi 14d10 ya da 90 ft koni 10d10, DC 27 DEX; şarj Celestial Glide ile ortak. Anka yerinden oynamaz, yüzey kalmaz. Dost 60 / 45 HP iyileşir (iyileşme yasağı, iyileşme çarpanı ve yaratık türü kısıtı tanınmaz);
+  bu savaşta ölen dost aynı HP ile dirilir. Direnç ve bağışıklık yok sayılır, zayıflık işler; Celestial Glide ve Cosmic Star Flame değişmedi.
+- **Yorumlar (Claude):** "bağışıklık" emmeyi de (Fire Absorption) kapsar. Resilient Sphere ve zihni başka bedende olan hedefin koruması yaratığın bağışıklığı sayılmaz, Glide'daki gibi kalır. Superior Hunter's Defense tepkisi bu hasara boşa harcanmaz.
+- **Bedeni kalmayan:** `bedensiz` işareti Judgment ve Ten Seals'ın 0 HP'ye indirdiğine ve Disintegrate'in toz ettiğine yazılır (171+). Savaş başlarken zaten ölü olan ve kaybolmuş çağrı dirilmez.
+- **Yapay zekâ:** değer = beklenen hasar + iyileştirme + kaldırma/diriltme payı (`data/yapay-zeka.json` `nefes171`: 60 / 120); eylem ve kip birlikte seçilir, eşitlikte düşük dizin (Glide). Yaralı dost ile tetiklenen hedef birlikteyse toplamı büyük olan kazanır.
+  Düşman kapsamayan nefes yalnız bir dost ayağa kalkacak ya da dirilecekse atılır.
+- **Genel veri alanları:** `kip`, `kipler`, `sarj`, `dostIyilestir` {hp, engelsiz, diriltir}, `direncYokSay`, `herZayiflik`, `saveEk`, `surum`, `adTr`; kodda yaratık adı yok. Olayda eylem hep İngilizce `label` ve `shape` (line/cone); efekt bağlaması ayrı görevde.
+- **Kayıt 44:** `healed.engelsiz`, `hp_adjusted.bedensiz`, `map_effect.bedensiz`, `save_resolved.herZayiflik`, `life_restored.to`.
+- **Dirilenin yeri (kullanıcı kararı):** altıgeni doluysa gövdesinin sığdığı en yakın boş altıgende dirilir (`src/battle/dirilis.ts` `dirilisYeri` ← `appearSpot`; `life_restored.to`). Aynı hata diriltme büyülerinde de vardı
+  (Revivify ve aynı yoldan geçenler); 171 kapısıyla onlarda da düzeldi, 170 ve altı aynı. Üst üste ölmüş iki dost ayrı altıgenlerde kalkar.
+- **Atomlarına ayrılma (kullanıcı kararı):** Judgment ve Ten Seals'ta hedefi 0 HP'ye kuvvet de ışıltı da indirse işler (171+; `a2ZeroHpEvents`). Kurtarması başarılı olan eskisi gibi: 0 HP'ye inerse ölmekte kalır, atomlarına ayrılmaz.
+- **Test çakışması kuralı (kullanıcı kararı, kalıcı):** iki tarafın da yalnız beklenen sürüm sayısını artırdığı test çakışmasında büyük olan sayı kalır, sorulmaz. İki işin aynı numarayı sahiplenmesinde yine durulur.
+- **Kalanlar (dokunulmadı):** ikinci hasar türü (radiant/thunder) Ten Seals Core delmesini ve süren etki direncini kullanmıyor; bedeni yutan başka canavar ekleri (Gibbering Mouther) `bedensiz` yazmıyor.
+- **Doğrulama:** typecheck, ilgili testler, build (ana parça 464,22 kB / 500), 160–170 imzaları dört senaryoda 5 ft ve 3 ft ızgarada aynı (1 tohum), `check:harita` geçti (166 satır). Tam `npm test` çalıştırılmadı; `check:ses`: dokunulmadı. Denge ayarı yapılmadı.
 ## MAHSER-YOL-A PR3 pilot: Hodbin ve Yavuz ayarı (2026-12-22; kural sürümü 165 aynı, SAVE_VERSION aynı)
 
 - **Yapay zekâ (yalnız `canavarTabani` olan kâğıt):** bu tur hazır yeteneği ya da erişebileceği bir düşman varken eylemini Bless'e harcamaz. Abjure Foes yalnız etkisi hiçbir düşmanda sürmüyorsa ve menzilde

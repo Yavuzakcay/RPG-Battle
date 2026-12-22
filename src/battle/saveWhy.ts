@@ -14,7 +14,7 @@ export function saveWhyFor(before: BattleState, after: BattleState, e: Extract<B
   const t = before.combatants[e.targetId] ?? after.combatants[e.targetId];
   if (!t) return [];
   const src = before.combatants[e.actorId] ?? after.combatants[e.actorId];
-  const { why } = saveModeWhy('normal', t, e.ability, src, e.damageType ? { damage: e.damageType } : undefined);
+  const { why } = saveModeWhy('normal', t, e.ability, src, e.damageType ? { damage: e.damageType, ...(e.herZayiflik ? { herHasar: true as const } : {}) } : undefined);
   const adv = why.some((w) => w.kip === 'adv'), dis = why.some((w) => w.kip === 'dis');
   const consistent = adv && dis ? e.d20.length === 1 : (adv || dis) && e.d20.length === 2;
   return consistent ? why : [];

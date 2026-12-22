@@ -1,4 +1,5 @@
 /** Büyü yapma: slot harcama, saldırı ve save büyüleri, iyileştirme, durumlar. */
+import { dirilisYeri } from './dirilis';
 import { tekParca, vurusParcalari } from './elmasKabuk';
 import { yakindaOn } from './yakindaSurum';
 import { spellTargetHookEvents } from './spellTargetHook';
@@ -2216,7 +2217,7 @@ function executeRestore(state: BattleState, actor: Combatant, cmd: CastCommand, 
     if (t.life !== 'dead') return fail(`${t.name} ölü değil.`);
     // Görev B1: son bir dakika (10 tur) içinde ölmüş olmalı.
     if (!withinMinute(state, t)) return fail(`${t.name} bir dakikadan (10 tur) uzun süre önce öldü.`);
-    ev = { type: 'life_restored', targetId: t.id, hpAfter: 1, life: 'alive', label: spell.name };
+    ev = { type: 'life_restored', targetId: t.id, hpAfter: 1, life: 'alive', label: spell.name, ...dirilisYeri(state, t) };
   }
   if (t.id !== actor.id) {
     const reachSpell = spare96 && spell.level === 0 ? { ...spell, rangeFt: spell.rangeFt * 2 ** ((actor.level >= 5 ? 1 : 0) + (actor.level >= 11 ? 1 : 0) + (actor.level >= 17 ? 1 : 0)) } : spell;

@@ -968,7 +968,7 @@ export const TR_EXTRA = {
     regen: (a: string, n: number) => `${a}: ${n} HP yenilendi.`,
     hpAdjusted: (a: string, hp: number) => `${a}: HP elle ayarlandı → ${hp}.`,
     teleported: (a: string, what: string) => `${a} ışınlandı (${what}).`,
-    lifeRestored: (a: string, alive: boolean, what: string) => (alive ? `${a} dirildi (${what}): 1 HP.` : `${a} stabil (${what}).`),
+    lifeRestored: (a: string, alive: boolean, what: string, hp = 1) => (alive ? `${a} dirildi (${what}): ${hp} HP.` : `${a} stabil (${what}).`),
     hpPoolCreated: (names: string, hp: number, max: number) => `Ortak can havuzu: ${names} (${hp}/${max} HP).`,
     hpPoolSynced: (names: string, hp: number) => `Ortak can havuzu: ${names} ${hp} HP.`,
     heroicGranted: (to: string, from: string | null) => (from ? `${from} zaten Heroic Inspiration taşıyordu; yeni hak ${to} karakterine geçti (Game Master).` : `${to}: Heroic Inspiration kazandı (Game Master).`),

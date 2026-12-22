@@ -436,6 +436,10 @@ const tr = {
     recharge: 'şarj olmadı (Recharge)',
     noUses: 'kullanım kalmadı (uzun dinlenme)',
     breathShape: (shape: string, size: number): string => `Breath Weapon: ${size} ft ${shape === 'cone' ? 'koni' : 'çizgi'}`,
+    kip: { isin: 'Işın', nefes: 'Nefes' },
+    heals: (list: string): string => `İyileşecek dostlar: ${list}`,
+    revives: (list: string): string => `Dirilecek dostlar: ${list}`,
+    triggers: (list: string): string => `Zayıflığı tetiklenen: ${list}`,
   },
   summons: {
     hint: (spell: string): string => `${spell}: çağırma yerini seç (vurgulu altıgenler).`,
