@@ -3,6 +3,7 @@
  * kaydı `npx vite-node scripts/canavar-efekt-dogrula.ts` → data/canavar-efekt-dogrulama.json; burada kapsam, aura kuralı ve örnekler.
  */
 import { describe, expect, it } from 'vitest';
+import baglama from '../../../data/efekt-baglama.json';
 import ham from '../../../data/canavar-efekt.json';
 import kayit from '../../../data/canavar-efekt-dogrulama.json';
 import { planParticipants, createMapBattle } from '../../app/setup';
@@ -80,6 +81,12 @@ describe('EFEKT-BAGLA-1: örnekler', () => {
     expect(got('horned-devil', attackRun('Hurl Flame'), far)).toContain('mermi-kure');
     expect(got('scarecrow', abilityRun('Terrifying Glare'), far)).toContain('eyebite');
     expect(got('nazire', abilityRun('yok'))).toEqual([]);
+  });
+  it('EFEKT-KESIM-1d: 30 ft yarıçaptan büyük canavar alanı büyülerle aynı sınırda (buyukAlan); küçüğünde ve tek hedefte sınır yok', () => {
+    const alpha = (id: string, run: ReturnType<typeof attackRun>) => { const s = monsterField(id); return fxShots(run(s, 11) ?? [], s).filter((x) => x.at).map((x) => x.alpha); };
+    const max = baglama.buyukAlan.opaklik;
+    expect(alpha('tutsak-dragon', attackRun('Crushing Presence'))).toEqual([max]);
+    expect(alpha('adult-blue-dragon', legendRun('Wing Attack')).concat(alpha('vrock', attackRun('Spores')))).not.toContain(max);
   });
   it('yutma ok atmaz, ağız yerine girdap', () => {
     const x = got('titan-of-nightmare', attackRun('Abyssal Swallow'));
