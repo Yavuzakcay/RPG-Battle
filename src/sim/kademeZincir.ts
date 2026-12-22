@@ -35,7 +35,9 @@ interface Satir {
   durum: Array<{ id: string; status: CharacterStatus }>;
 }
 const inc = (o: Say, k: string, n = 1) => { o[k] = (o[k] ?? 0) + n; };
-const Z = (kademe.zincirler as unknown as Record<string, KademeZinciri>)[opt('--zincir') ?? 'malek'];
+// `--kademeler <json>`: aynı biçimde başka bir tablo (derlenmiş araçla ayar turu; yoksa depodaki tablo).
+const tablo = opt('--kademeler') ? JSON.parse(fs.readFileSync(opt('--kademeler')!, 'utf8')) as typeof kademe : kademe;
+const Z = (tablo.zincirler as unknown as Record<string, KademeZinciri>)[opt('--zincir') ?? 'malek'];
 if (!Z) throw new Error('zincir yok');
 
 if (opt('--ozet')) { ozetle(read(opt('--ozet')!)); } else { await kos(); }

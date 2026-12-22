@@ -1226,7 +1226,7 @@
           "Freezing Sphere",
           "Globe of Invulnerability",
           "Forcecage",
-          "Reverse Gravity",
+          "Prismatic Spray",
           "Maze",
           "Time Stop",
           "Shocking Grasp",
@@ -1259,7 +1259,7 @@
           "Freezing Sphere",
           "Globe of Invulnerability",
           "Forcecage",
-          "Reverse Gravity",
+          "Prismatic Spray",
           "Maze",
           "Time Stop",
           "Prismatic Wall",
@@ -1311,7 +1311,7 @@
                 "en": "Rime Ray",
                 "kind": "rays",
                 "count": 1,
-                "dice": "3d8",
+                "dice": "6d8",
                 "damageType": "cold",
                 "bonus": 11,
                 "rangeFt": 120,
@@ -1338,9 +1338,13 @@
                   "sizeFt": 30,
                   "origin": "self"
                 },
-                "damage": "3d8",
+                "damage": "6d8",
                 "damageType": "cold",
-                "half": true
+                "half": true,
+                "conditions": [
+                  "Restrained"
+                ],
+                "rounds": 1
               }
             ]
           },
@@ -1362,7 +1366,7 @@
           "gorsel": "malek-ak",
           "cr": "21",
           "yz": {
-            "rol": "tank",
+            "rol": "hasarci",
             "kaynak": {
               "carpan": 0.3,
               "guclu": {
@@ -1372,9 +1376,9 @@
             },
             "buyuOnceligi": {
               "buyuler": [
-                "Forcecage",
+                "Prismatic Spray",
+                "Cone of Cold",
                 "Wall of Force",
-                "Maze",
                 "Hold Monster"
               ],
               "turEnCok": 3
@@ -1565,18 +1569,6 @@
             "uses": 3,
             "actions": [
               {
-                "id": "malek-altin-isin",
-                "tr": "Şimşek Işını",
-                "en": "Lightning Ray",
-                "kind": "rays",
-                "count": 1,
-                "dice": "3d8",
-                "damageType": "lightning",
-                "bonus": 11,
-                "rangeFt": 120,
-                "oncePerTurn": true
-              },
-              {
                 "id": "malek-altin-adim",
                 "tr": "Kayma",
                 "en": "Slide",
@@ -1588,7 +1580,20 @@
                   "dice": "2d6",
                   "type": "lightning",
                   "at": "dest"
-                }
+                },
+                "oncePerTurn": true
+              },
+              {
+                "id": "malek-altin-isin",
+                "tr": "Şimşek Işını",
+                "en": "Lightning Ray",
+                "kind": "rays",
+                "count": 1,
+                "dice": "6d8",
+                "damageType": "lightning",
+                "bonus": 11,
+                "rangeFt": 120,
+                "oncePerTurn": true
               },
               {
                 "id": "malek-altin-alan",
@@ -1603,7 +1608,7 @@
                   "sizeFt": 30,
                   "origin": "self"
                 },
-                "damage": "3d8",
+                "damage": "6d8",
                 "damageType": "thunder",
                 "half": true
               }
@@ -1638,9 +1643,9 @@
             "buyuOnceligi": {
               "buyuler": [
                 "Chain Lightning",
-                "Reverse Gravity",
-                "Power Word Stun",
-                "Hold Monster"
+                "Chromatic Orb",
+                "Lightning Bolt",
+                "Prismatic Spray"
               ],
               "turEnCok": 3
             }
@@ -1827,7 +1832,7 @@
                 "en": "Acid Ray",
                 "kind": "rays",
                 "count": 1,
-                "dice": "3d8",
+                "dice": "4d8",
                 "damageType": "acid",
                 "bonus": 11,
                 "rangeFt": 120,
@@ -1854,7 +1859,7 @@
                   "sizeFt": 30,
                   "origin": "self"
                 },
-                "damage": "3d8",
+                "damage": "4d8",
                 "damageType": "poison",
                 "half": true
               }
@@ -2127,7 +2132,7 @@
                   "sizeFt": 60,
                   "origin": "self"
                 },
-                "damage": "8d8",
+                "damage": "6d8",
                 "damageType": "psychic",
                 "half": true,
                 "conditions": [
@@ -2328,7 +2333,7 @@
         ],
         "spellNames": [
           "Light",
-          "Magic Missile",
+          "Jump",
           "Misty Step",
           "Mirror Image",
           "Blur",
@@ -2353,7 +2358,7 @@
         ],
         "spellbook": [
           "Light",
-          "Magic Missile",
+          "Jump",
           "Misty Step",
           "Mirror Image",
           "Blur",
@@ -2415,7 +2420,7 @@
                 "oncePerTurn": true,
                 "save": "con",
                 "dc": 19,
-                "rangeFt": 5,
+                "rangeFt": 6,
                 "damage": "3d6",
                 "damageType": "force",
                 "conditions": [
@@ -2424,12 +2429,19 @@
                 "rounds": 1
               },
               {
+                "id": "malek-azurit-hamle",
+                "tr": "Pençe Hamlesi",
+                "en": "Claw Rush",
+                "kind": "strike",
+                "halfMove": true
+              },
+              {
                 "id": "malek-azurit-isin",
                 "tr": "Kuvvet Işını",
                 "en": "Force Ray",
                 "kind": "rays",
                 "count": 1,
-                "dice": "3d8",
+                "dice": "6d8",
                 "damageType": "force",
                 "bonus": 11,
                 "rangeFt": 120,
@@ -2448,7 +2460,7 @@
                   "sizeFt": 30,
                   "origin": "self"
                 },
-                "damage": "3d8",
+                "damage": "6d8",
                 "damageType": "force",
                 "half": true
               },
@@ -2490,12 +2502,11 @@
             },
             "buyuOnceligi": {
               "buyuler": [
-                "Forcecage",
                 "Hold Monster",
-                "Haste",
-                "Disintegrate"
+                "Disintegrate",
+                "Haste"
               ],
-              "turEnCok": 3
+              "turEnCok": 2
             }
           }
         }
@@ -2760,7 +2771,7 @@
                 "oncePerTurn": true,
                 "save": "con",
                 "dc": 19,
-                "rangeFt": 5,
+                "rangeFt": 6,
                 "damage": "3d6",
                 "damageType": "cold",
                 "conditions": [
