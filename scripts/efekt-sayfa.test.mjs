@@ -1,7 +1,7 @@
 // Görev E1: efekt sayfası kesim yardımcıları (parlaklık alfası, karanlık kesim, oluk koşuları).
 import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
-import { cuts, e2Text, effectRecord, gutterRuns, keepsFile, lumAlpha } from './efekt-sayfa.mjs';
+import { cuts, e2Text, effectRecord, fanFrame, gutterRuns, keepsFile, lumAlpha } from './efekt-sayfa.mjs';
 
 describe('efekt sayfası kesimi', () => {
   it('parlaklık alfası: (max − 12) / 243, 0..1', () => {
@@ -59,5 +59,19 @@ describe('kesim → kayıt gidiş-dönüşü (alan kaybı yok)', () => {
     const recs = JSON.parse(fs.readFileSync('data/sprite-esleme.json', 'utf8')).efektler;
     const again = regen(recs);
     for (const [name, rec] of Object.entries(recs)) expect(JSON.stringify(again[name]), name).toBe(JSON.stringify(rec));
+  });
+});
+
+describe('EFEKT-KESIM-1b: ışın şeridinden yelpaze konisi', () => {
+  it('çıkış ince, uç geniş; ışınlar arasında boşluk var', () => {
+    const S = 128;
+    const f = fanFrame(Buffer.alloc(32 * 8 * 4, 255), 32, 8, S, { aci: [-17, 0, 17], bas: 0.006, son: 0.14, us: 1.3 });
+    expect(f.length).toBe(S * S * 4);
+    // Sütundaki dolu bölümler (alfa > 40).
+    const runs = (x) => { const r = []; let n = 0; for (let y = 0; y < S; y++) { if (f[(y * S + x) * 4 + 3] > 40) n++; else if (n) { r.push(n); n = 0; } } return n ? [...r, n] : r; };
+    expect(runs(Math.round(S * 0.7))).toHaveLength(3);
+    const sum = (x) => runs(x).reduce((a, b) => a + b, 0);
+    expect(sum(Math.round(S * 0.12))).toBeLessThan(S * 0.1);
+    expect(sum(Math.round(S * 0.7))).toBeGreaterThan(sum(Math.round(S * 0.12)) * 3);
   });
 });

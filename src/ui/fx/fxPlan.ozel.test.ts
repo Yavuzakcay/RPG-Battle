@@ -6,12 +6,14 @@ import { describe, expect, it } from 'vitest';
 import kesim from '../../../data/efekt-kesim.json';
 import { applyEvents, execute, startBattle } from '../../battle';
 import { combatantFromMonster } from '../../battle/create';
-import { GM, mk } from '../../battle/fixtures';
+import { GM, P1, mk } from '../../battle/fixtures';
 import type { BattleEvent, BattleState, Combatant } from '../../battle/types';
-import { getMonster } from '../../data';
+import { getMonster, spells } from '../../data';
 import { seededRng } from '../../rules/dice';
+import { distance, type Offset } from '../../rules/hex';
 import { ftToHex } from '../../rules/hexScale';
-import { B, FX, NEFES, SPELL_FX, breathSprite, fxShots, groundFx, summonSprite } from './fxPlan';
+import { field } from './e2Verify';
+import { B, CONTENT, FX, NEFES, SPELL_FX, areaSpot, breathSprite, coverPoints, fxShots, groundFx, summonSprite } from './fxPlan';
 
 const sheets = (kesim as unknown as { sayfalar: Record<string, { adlar: string[]; atla?: string[] }> }).sayfalar;
 const OZEL = Object.keys(sheets).filter((k) => k.startsWith('efekt-ozel-'));
@@ -80,8 +82,8 @@ describe('EFEKT-KESIM-1: ejderha nefesleri (gerçek motor)', () => {
         expect(!!shot.cone).toBe(area.shape === 'cone');
         if (area.shape === 'line') expect(shot.scale).toBe(Math.max(1, ftToHex(area.widthFt ?? 5, s)));
         else expect(shot.scale).toBeGreaterThan(ftToHex(area.sizeFt, s) * 0.6 - 0.01);
-        // Işın çizimli sprite koni alanda yelpaze (Alfa, Delta).
-        expect(!!shot.fan).toBe(area.shape === 'cone' && shot.sprite.kind === 'isin');
+        // EFEKT-KESIM-1b: koni alanda çizim de koni (Alfa ve Delta yelpazesi kesimde).
+        expect(shot.sprite.kind).toBe(area.shape === 'cone' ? 'koni' : 'isin');
         len.push(area.sizeFt);
       }
       expect(len.length, sprite).toBeGreaterThanOrEqual(3);
@@ -99,5 +101,54 @@ describe('EFEKT-KESIM-1: ejderha nefesleri (gerçek motor)', () => {
     }
     // Biçim (Shapechange, Polymorph): biçimin nefesi; kendi kimliği değil.
     expect(breathSprite({ monsterId: undefined, shape: { form: 'young-red-dragon', monster: true } } as never, 'Fire Breath')?.id).toBe('red-dragon-fire');
+  });
+});
+
+describe('EFEKT-KESIM-1b: alan efekti alanın bütün altıgenlerini kaplar', () => {
+  const o = (col: number, row: number): Offset => ({ col, row });
+  function cast(name: string, x: object) {
+    const sp = spells.find((q) => q.name === name)!;
+    const s = field(sp);
+    const r = execute(s, { type: 'cast_spell', actorId: 'A', spellName: name, slotLevel: Math.max(1, sp.level), ...x } as never, P1, seededRng(11));
+    if (!r.ok) throw new Error(`${name}: ${r.error}`);
+    const area = r.events.find((e): e is Extract<BattleEvent, { type: 'spell_cast' }> => e.type === 'spell_cast')!.area!;
+    return { hexes: area.hexes, shots: fxShots(r.events, s) };
+  }
+  it('Fire Storm: seçilen her altıgende bir parça, en çok dört farklı gecikme', () => {
+    const secim = [o(8, 2), o(9, 2), o(10, 3), o(11, 3), o(12, 4), o(12, 5), o(12, 6), o(13, 6), o(14, 7)];
+    const shot = cast('Fire Storm', { targetHexes: secim }).shots.find((s) => s.points)!;
+    expect(shot.sprite.id).toBe('fire-storm');
+    expect(shot.points!.map((p) => `${p.at.col},${p.at.row}`).sort()).toEqual(secim.map((h) => `${h.col},${h.row}`).sort());
+    expect(new Set(shot.points!.map((p) => p.delay)).size).toBeLessThanOrEqual(4);
+  });
+  it('Meteor Swarm: patlamalar dört noktanın alanını kaplar, meteorlar yine hedeflerde', () => {
+    const { hexes, shots } = cast('Meteor Swarm', { targetHexes: [o(3, 2), o(17, 2), o(3, 9), o(17, 9)] });
+    const shot = shots.find((s) => s.points)!;
+    expect(shot.sprite.id).toBe('alan-fireball');
+    const r = (shot.scale * 0.75 * CONTENT['alan-fireball']!) / Math.sqrt(3);
+    for (const h of hexes) expect(Math.min(...shot.points!.map((p) => distance(p.at, h)))).toBeLessThanOrEqual(r + 0.01);
+    expect(shots.some((s) => s.sprite.id === 'gokten-meteor')).toBe(true);
+  });
+  it('tek patlamalı alan büyüleri: içerik en uzak altıgenin merkezine ulaşır; küpte merkez alanın ortası', () => {
+    for (const name of ['Sunburst', 'Freezing Sphere', 'Circle of Death', 'Weird', 'Vitriolic Sphere', 'Fireball', 'Ice Storm', 'Faerie Fire', 'Shatter', 'Thunderwave']) {
+      const { hexes, shots } = cast(name, { targetHex: name === 'Thunderwave' ? o(7, 5) : o(12, 5) });
+      const shot = shots.find((s) => CONTENT[s.sprite.id] && s.at)!;
+      const r = (shot.scale * 0.75 * CONTENT[shot.sprite.id]!) / Math.sqrt(3);
+      for (const h of hexes) expect(distance(shot.at!, h), `${name} ${shot.sprite.id}`).toBeLessThanOrEqual(r + 0.01);
+    }
+  });
+  it('coverPoints bütün altıgenleri kaplar, parça sınırı aşılırsa yarıçapı büyütür; tabloda olmayan sprite eski ölçekte', () => {
+    const line = Array.from({ length: 30 }, (_, i) => o(i, 5));
+    const { points, radius } = coverPoints(line, 1, 4);
+    expect(points.length).toBeLessThanOrEqual(4);
+    expect(radius).toBeGreaterThan(1);
+    for (const h of line) expect(points.some((p) => distance(p, h) <= radius)).toBe(true);
+    expect(areaSpot({ id: 'yok' } as never, [o(5, 5)], o(5, 5), 'sphere').scale).toBe(3.2);
+  });
+  it('Sigma ejderhasının attr20-cha aurası çizilmez, öteki auralar çizilir', () => {
+    const s = arena('sigmadrake');
+    expect(s.combatants.D!.effects?.flatMap((e) => e.auras ?? []).some((a) => a.id === 'attr20-cha')).toBe(true);
+    expect(groundFx(s).auras).toEqual([]);
+    expect(groundFx(arena('gammyr')).auras.length).toBeGreaterThan(0);
   });
 });
