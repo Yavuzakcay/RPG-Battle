@@ -1995,5 +1995,31 @@
     "adjacent": true
    }
   ]
+ },
+ "tentacle-cat": {
+  "passive": {
+   "jump": {
+    "long": 15
+   }
+  }
+ },
+ "angora-budgie": {
+  "passive": {
+   "traits": [
+    "agile"
+   ]
+  }
+ },
+ "parrot-moray": {
+  "passive": {
+   "bloodFrenzy": true
+  }
+ },
+ "wolf-sheep": {
+  "passive": {
+   "traits": [
+    "agile"
+   ]
+  }
  }
 }

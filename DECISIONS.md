@@ -29,6 +29,30 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
   - Deltazar (Fighter 67): kilitlenme yok; ejderha her tur hareket edip saldırıyor, savaş 30 turda bitmiyor (uzun savaş).
   - Omegazar (Wizard 16): ejderha yanındaki baygın karakteri vuruyor, ayakta kalan tek büyücü uzaktan iyileştiriyor; Omegazar ona yürümüyor
     (Multiattack planı tam, yerine geçen kullanıma inmiş değil).
+## FUZYON-GOSTERMELIK: 20 füzyonun göstermelik taraması ve düzeltmesi (2026-12-22; yeni mekanik yok, kural ve kayıt sürümü değişmedi)
+
+- **Neden:** motor bazı canavar etkilerini `<canavar>:<saldırı>` ya da canavar kimliğiyle okur. FUZYON-50 metni ebeveynden aldı, bu kayıtları
+  (yalnız Dev Sivrisinek hariç) füzyonun kimliğine yazmadı. `gostermelikYok.test.ts` yalnız saldırı ekini gördüğünden birini yakaladı.
+- **Tarama (20 kayıt):** altı göstermelik etki, beş kayıtta + savaşta karşılığı olmayan bir özellik. Diğer 14 kayıt temiz.
+  | Kayıt | Kartta yazan | Yapılan |
+  |---|---|---|
+  | Koyun Kurt (`wolf-sheep`) | Bite: hedefe sonraki ilk saldırı avantajlı | Worg'un A2 eki kopyalandı |
+  | Koyun Kurt, Angora Muhabbet (`angora-budgie`) | Agile: fırsat saldırısı yemez | Deer/Rat pasifi `agile` |
+  | Ahtapot Kedi (`tentacle-cat`) | Jumper: atlama DEX ile | Cat'in atlama kaydı (`ws92.json`) |
+  | Çita Kâtip (`cheetah-secretary`) | Gouge: Poisoned | Giant Vulture'ın süreli durumu (`condition-effects.json`) |
+  | Papağan Müren (`parrot-moray`) | Bite: canı tam olmayana avantajlı | mevcut `bloodFrenzy` pasifi (tek saldırısı Bite) |
+  | Mors Yak (`walrus-yak`) | Beast of Burden: taşıma kapasitesi | karşılığı yok; açıklamaya "Savaş dışı: savaşta etkisi yok." |
+- **Nerede:** `scripts/fuzyon-canavarlar.ts` (ebeveynin kaydını okur ve yazar; yeniden çalıştırınca fark çıkmaz). `data/monsters.json`, CR ve HP aynı.
+  İki TR açıklamada kalan ebeveyn adı ("Worg'un", "kırkayağın") düzeldi.
+- **Sürüm:** artmadı. Olaylar kayıttan oynatıldığı için eski replay aynı; süren savaşta Koyun Kurt ve Çita Kâtip saldırı etkileri hemen,
+  pasifler (Agile, Jumper, Papağan Müren) yeni savaşta işler.
+- **Dokunulmadı (bulgu):** (1) sekiz yeni füzyonun ek hasarı motorda var, kartta yazmıyor (Karınca Zebra, Örümcek Kaplan, Zırhlı Ornitorenk, Flamingo
+  Zürafa, Tukan Tapir, Olm Müren, Kartal At, Komodo Semender); (2) "canı tam değilse avantajlı" SRD Piranha, Hunter Shark, Giant Shark, Swarm of Piranhas ve
+  ilk 26'daki Fener Yunusu'nda motorda yok; (3) ilk 26'da Kollu Denizatı Compression ve Kuzgun Şebek Mimicry yalnız metin.
+- **Doğrulama:** yeni `src/battle/fuzyonGostermelik.test.ts` (20 kaydın kilidi + beş davranış gerçek savaşta); `gostermelikYok.test.ts` yeşil.
+  Kapak sayacı testi 448 → 468 (FUZYON-50'de güncellenmemişti). Typecheck, ilgili testler ve build geçti (ana parça 461,96 kB / 500).
+  Tam `npm test` çalıştırılmadı; `check:harita`, `check:ses`: dokunulmadı.
+
 ## HIZALANMA-KAYDIR: oluşturma anında eksen kaydırma (2026-12-22; ev kuralı, yalnız oluşturucu; kural ve kayıt sürümü değişmedi)
 
 - **Karar (kullanıcı):** seçilen karenin merkezi (`kareMerkezi`) ortalamayı sabitler: dört Düzen ekseninin toplamı 4 ×, sekiz erdem ekseninin toplamı 8 × merkez.
