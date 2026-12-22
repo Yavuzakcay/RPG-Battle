@@ -2,6 +2,54 @@
 
 5. seviye 5 kişilik parti (Bor, Mira, Tavi, Sela, Kael), her senaryo 200 savaş, tohum 1–200, iki taraf da yapay zekâ ile. Komut: `npm run sim -- 200`. Hedef: parti galibiyeti %60–80. Canavar sayıları ve değerleri değiştirilmedi.
 
+## Not: YZ-BAGISIKLIK (2026-12-22, kural sürümü 170) — boş saldırı bitti, Kara Malek kilidi AÇILMADI
+
+Kara Malek (`malek-kara`), `boss-hedef-buyulu`, Çöl gündüz (3 ft), Normal, tohum 1–20, tur sınırı 40. Aynı veri, yalnız kural sürümü farklı.
+
+| Ölçü | Önce (169) | Sonra (170) |
+|---|---|---|
+| Bitmeyen savaş | 4/20 (tohum 4, 5, 6, 10) | 6/20 (2, 5, 12, 14, 16, 19) |
+| Parti kazandı | 4/20 | 6/20 |
+| Partinin isabet edip 0 hasar veren saldırısı | 472 | 0 |
+| Aynı turda bırakılan yere dönüş | 327 | 0 |
+
+- 20 savaşta 4 ile 6 arasındaki fark ölçüm belirsizliğinin içinde; bitmeyen savaş azaldı denemez.
+- **Kalan neden** (tohum 16'nın dökümü): Bor kılıç menzilindeyken bile vurmayıp itiyor. Kara'ya isabet eden vuruş ortalama 14 karşı hasar döndürüyor; yapay zekâ bunu kılıcın yaklaşık 11 beklenen hasarından ağır sayıyor.
+- **Denendi, eklenmedi:** karşı hasar cezası beklenen hasarın yarısıyla sınırlandı. Tamamlanan 15 savaşta 3 bitmeyen, 3 parti galibiyeti (aynı 15 tohumda 170: 4 ve 5). Belirgin iyileşme yok.
+
+## MAHSER-YOL-A pilot: Hodbin ve Yavuz (2026-12-22; kural sürümü 165)
+
+100 tohum (1–100), Normal, 4 kişilik 20. seviye parti (`k18-fighter`), Açık Buzul (`k29-buzul-acik`). Komut:
+`npm run sim:boss -- 100 --boss mahser-<ad> --zorluk normal --parti k18-fighter --katki`. Tur sınırına takılan savaş yok.
+
+| Satır | Ayar öncesi | Şimdi | Hedef | Ort. tur |
+|---|---:|---:|---|---:|
+| Hodbin kadrosu (5 birim) | %82 | **%15** | %5–15 (üst sınırda) | 10,9 |
+| Hodbin tek başına | %51 | %1 | – | 7,5 |
+| Yavuz kadrosu (4 birim) | %2 | **%31** | %25–35 | 4,9 |
+| Yavuz tek başına | %10 | %69 | – | 3,0 |
+
+Ayarlar: Hodbin +100 HP ve turda 3 efsanevi Taç Kıran; Yavuz 16. seviye (tek başına bu ayar %19 verdi, 100 tohum) ve −50 HP
+(30 tohumda −30: %27, −50: %33, −70: %33).
+
+| Birim | Hasar payı | Ayakta kaldığı ort. tur | Düştüğü savaş |
+|---|---:|---:|---:|
+| Hodbin | %89,8 | 10,8 | 15 |
+| Erinyes | %8,4 | 8,4 | 49 |
+| Saber-Toothed Tiger | %0,8 | 2,9 | 90 |
+| Lamia | %0,6 | 3,5 | 95 |
+| Bearded Devil | %0,3 | 2,7 | 95 |
+| Yavuz | %88,1 | 4,7 | 31 |
+| Sphinx of Valor | %9,2 | 3,2 | 67 |
+| Couatl | %1,3 | 3,1 | 63 |
+| Sphinx of Wonder | %0,2 | 1,8 | 82 |
+
+Kalan pay kaynağı ayrılamayan süregelen hasar. Gözlem: Hodbin refakatçileriyle, tek başına hâlinden zayıf (%15 ↔ %1); tur başına hasarı
+106 ↔ 154. Kadroluyken Lay On Hands ve Abjure Foes'a daha çok hamle ayırıyor (ayar yapılmadı).
+
+**169'da kontrol (30 tohum, birleştirme öncesi; yukarıdaki sayılar 165'in):** #206 büyük gövdelerin mesafesini değiştirdi. Hodbin kadrosu %3 (1/30; 166'da %10),
+Yavuz kadrosu %23 (7/30; 166'da %30). İkisi de hedefin biraz altında; yeniden ayarlanmadı, PR3b iki kadroyu da değiştirip yeniden ayarlıyor.
+
 ## Not: KARA-MALEK-KAGIT (2026-12-22, kural sürümü değişmedi) — yedi kâğıt boss taze partiye göre ayarlı; zincir KARAR BEKLİYOR
 
 `boss-hedef-buyulu` (4 kişi, 20. seviye, +1 silahlı), Çöl gündüz, Normal. Altı renkli hâl 40'ar, Kara Malek 100 savaş. Ayrıntı `KARA-MALEK-KAGIT.md`, kademe tablosu `data/boss-kademe.json`.

@@ -20,7 +20,7 @@ savaşçının kopyasını taşır, replay veri dosyasından bağımsızdır.
 | `faz2` | `Faz2Block` | Yarı can fazı; canavar kaydındaki `faz2` bloğunun aynısı (doğrulama `faz2Errors`) | `Combatant.faz2` → `faz2.ts` (kural sürümü 107+) |
 | `yz.ucus` | boolean | Uçan boss yapay zekâsı (efsanevi eylemli, uçan boss eyleminden sonra kalan hareketle yerdeki düşmandan uzaklaşır). Varsayılan açık; `false` kapatır | `ai.ts` `bossFlightMove` (Game Master anahtarı `bossFlight`) |
 | `yz.buyuOnceligi` | `{ buyuler: [büyü adı], turEnCok?: 1–20 }` | MORA-CUBBE-VE-DENGE 3a (yalnız YZ kararı; kural sürümü 118+): listedeki güçlü kontrol büyüleri savaşın ilk `turEnCok` turunda (yoksa her tur) her görülen düşmana aday olur (alanlıda düşmanın altıgenine), aday kesiminden önce öne alınır ve düşmanlarda beklenen etkiyle (durum/etkisiz bırakma/süren etki olasılığı, en çok 1; hedefsiz kafes 1) `bossYz113.buyuOncelik` × sıra katsayısı değer alır | `ai.ts` `bossSpellCands`, `bossFirst`; `ai/evaluate.ts` `bossSpellRank`, `bossYzParts` |
-| `canEk` | 1–500 | MORA-CUBBE-VE-DENGE 3d (kural sürümü 118+): kâğıt bossun can eki (en yüksek ve başlangıç HP'ye). Denge kolu; Mora (115) ve Malek hâlleri (KARA-MALEK-KAGIT: altısında 168, Kara Malek 500; değerler `data/boss-kademe.json` kademe tablosundan, `src/sim/kademe.test.ts` kâğıtla uyumu denetler) | `bossProfil.ts` `withBossProfil` |
+| `canEk` | −200…500 (0 olmaz) | MORA-CUBBE-VE-DENGE 3d (kural sürümü 118+): kâğıt bossun can eki (en yüksek ve başlangıç HP'ye). Denge kolu; eksi değer canı düşürür. Mora (115), Malek hâlleri (KARA-MALEK-KAGIT: altısında 168, Kara Malek 500; değerler `data/boss-kademe.json` kademe tablosundan, `src/sim/kademe.test.ts` kâğıtla uyumu denetler), Hodbin (+100) ve Yavuz (−50) | `bossProfil.ts` `withBossProfil` |
 | `canavarTabani` | `{ kimlik, acEk?, dcEk?, hasarEk?, silah?, kapali? }` | MAHSER-YOL-A (kural sürümü 164+; 163 ve altında okunmaz): kâğıda bir canavarın seti eklenir (saldırılar, Multiattack, tepkiler, yetenekler, auralar, duyular, bağışıklıklar, boyut, Legendary Resistance, efsanevi eylemler). Yetenek puanı, kurtarma, beceri, AC, HP ve hızda yüksek olan kalır. Ekler −10…10 (`acEk` AC, `dcEk` taban saldırı/yetenek/aura DC'si, `hasarEk` taban saldırılarının sabit hasarı). `kapali`: `saldiri:<ad>`, `multiattack`, `yetenek:<id>`, `pasif`, `efsanevi:<id>`. Profilin `efsanevi` ve `lr` alanı varsa tabanınkinin yerine geçer. Taban canavarın Spellcasting büyüleri canavarın DC’si ve hakkıyla gelir (PR2), sınıf büyüleri sınıfın DC’si ve yuvasıyla kalır; konsantrasyon tektir | `taban.ts` `withTaban`, `create.ts` `combatantFromSheet` |
 | `canavarTabani.silah` | `data/imza-silahlari.json` kimliği | MAHSER-YOL-A PR2 (164+): imza silahı tabanın kendi silah saldırısının ve kâğıdın silahlarının yerine geçer (zar, tür, erişim/menzil, etki veriden; `isabetTavan` toplam isabeti sınırlar). Attack eyleminde sınıf ekleri (Rage, Smite, Sneak Attack, Kutsal Silah, Extra Attack) işler; Multiattack'ta tabanın kendi hasarı | `taban.ts`, `imzaSilah.ts`, `imzaSilahEtki.ts` |
 | `elmasKabuk` | `{ esik: 1–30 }` | MAHSER-YOL-A PR2 (164+): Elmas Kabuk. Doğrudan vuruş ya da büyü örneğinin dirençten önceki hasarı eşiğin altındaysa 0; B/P/S direnci (büyülü dahil); force ve psychic eşiğe ve dirence takılmaz. Her ışın ayrı, alanda hedefin payı tek örnek. Saldırının bütün ek zarları (Sneak Attack, Divine Strike, Colossus Slayer, paketin kurtulmasız isabet hasarı) ve isabetten sonra yapılan Smite aynı örnektir: toplam eşiği geçerse kesilen silah hasarı Smite'la birlikte işler (`economy.kabukVurus`, PR2b). Süregelen hasar, aura ve zemin eşiğe takılmaz, yalnız direnç | `elmasKabuk.ts` → `damage-effects.ts` |
@@ -36,6 +36,27 @@ savaşçının kopyasını taşır, replay veri dosyasından bağımsızdır.
 
 `efsanevi` içindeki `strike` eylemi kâğıtta saldırı adı **vermeden** yazılır: en iyi yakın dövüş silahıyla vurur
 (`attack` adı canavar saldırısı arar; kâğıtta bulunmaz).
+
+Canavar tabanlı kâğıtta (`canavarTabani`) `attack` **yazılır** ve imza silahının Türkçe adıdır (`data/imza-silahlari.json` `ad.tr`):
+vuruş canavar saldırısı yolundan gider; silahın kendi ek zarı ve etkisi işler, sınıf ekleri (Radiant Strikes, Smite, yemin gücü) işlemez.
+Ad verilmezse sınıfın silah saldırısı kullanılır ve sınıf ekleri de girer (test: `src/battle/mahserPilot.test.ts`).
+
+## Mahşer kaydının ayar sırası (MAHSER-YOL-A pilot)
+
+Ayarlar kaydın kendi profilinde durur; taban canavara ve `data/monsters.json`'a dokunulmaz. Sıra: yapay zekâ hatası → can eki (`canEk`) →
+efsanevi eylem (`efsanevi`) → sınıf seviyesi (11–20). Kayıt başına en çok iki ayar turu; deneme 30 tohum, son ölçüm 100 tohum. Tutmayan
+satır `DENGE.md`'ye yazılır.
+
+İblis başlangıç şablonu (Pit Fiend tabanında efsanevi eylem yok; her iblis bununla başlar, sonra ölçülür):
+
+```json
+"bossProfili": {
+  "gorsel": "iblis-<ad>", "canEk": 100, "canavarTabani": { "kimlik": "pit-fiend", "silah": "<imza silahı>" },
+  "efsanevi": { "uses": 3, "actions": [{ "id": "<silah>", "tr": "<silahın TR adı>", "en": "<EN adı>", "kind": "strike", "attack": "<silahın TR adı>" }] }
+}
+```
+
+Ölçüm: `npm run sim:boss -- 100 --boss mahser-<ad> --zorluk normal --parti k18-fighter --katki` (`--katki`: birim başına hasar payı ve ayakta kaldığı tur).
 
 ## Örnek
 

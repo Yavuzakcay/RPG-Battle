@@ -1044,6 +1044,8 @@ export interface Combatant {
   yerAltiTur?: number;
   /** BATIK-KILIT-161 (161+): art arda batık bitirdiği tur sayısı (yapay zekâ; reducer `turn_ended`, olay yok). */
   batikTur?: number;
+  /** YZ-BAGISIKLIK (170+): bu tur bırakılan yerler ve irtifaları (yapay zekâ geri dönmez; reducer yazar, tur sonunda silinir, olay yok). */
+  turIzi?: Array<{ col: number; row: number; ft: number }>;
   senses?: { blindsight?: number; truesight?: number; tremorsense?: number };
   /** Kuyruk 19: içinde bulunduğu auranın verdiği dirençler (Aura of Life; reducer `syncAuras`). */
   auraResist?: string[];

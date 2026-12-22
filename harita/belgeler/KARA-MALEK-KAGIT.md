@@ -60,7 +60,7 @@ Sayılar `check:icerik`: çalışır / kısmi / çalışmıyor (hikâye özelli�
 **Öneriler (uygulanmadı):**
 1. Kâğıt (kod gerekmez): Kara'ya menzilli bir necrotic cantrip yerine geçecek güç. En basiti Kor Karası Işın'ı güçlendirmek (3d8 → 5d8) ya da Warlock 3'ten Eldritch Blast almak. Savaş kilitlenmek yerine Kara'nın galibiyetiyle biter.
 2. Kâğıt: Kayma'yı yalnız Kara yakın dövüşte tehdit altındayken anlamlı kılacak menzil kısıtı (30 ft → 15 ft) kovalamacayı kısaltır.
-3. Yapay zekâ kodu (ayrı görev, kural sürümü ister): 0 hasar verecek saldırı aday olmasın; aynı turda bırakılan altıgene geri dönülmesin. İkisi de Kara'ya özgü değil, büyüsüz silaha bağışık her düşmanda işler.
+3. Yapay zekâ kodu (**uygulandı**, YZ-BAGISIKLIK, kural sürümü 170; boş saldırı ve geri dönüş bitti ama bitmeyen savaş azalmadı, DENGE.md): 0 hasar verecek saldırı aday olmasın; aynı turda bırakılan altıgene geri dönülmesin. İkisi de Kara'ya özgü değil, büyüsüz silaha bağışık her düşmanda işler.
 4. Ölçüm partisi: Bor'a +1 cirit. Görev dosyası "kendi silahının +1 sürümü" dediği için eklenmedi; kullanıcı kararı.
 
 Önerim 1 ve 3; sonra Kara yeniden ölçülmeli.
