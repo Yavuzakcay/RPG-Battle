@@ -2,6 +2,16 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## EFEKT-KESIM-1d: canavar alanlarında da %65 opaklık sınırı (2026-12-22; yalnız görünüm, kural ve kayıt sürümü değişmedi)
+
+- 1c'nin sınırı (yarıçapı 30 ft'ten büyük alan en çok %65 opak) EFEKT-BAGLA-1'in ayrı yoldan çizdiği canavar alanlarına da uygulanıyor. Tek kural ve tek veri: `fxPlan.ts` `bigArea` + `buyukAlan`; `monsterFx.ts` ona `Kit.limit`
+  ile ulaşıyor, kendi sabiti yok.
+- Yarıçap büyülerdeki gibi: çizimin merkezinden alanın en uzak altıgenine. Yayılımda (emanation) yaratığın gövdesi de sayılır.
+- Gerçek motorda sınıra girenler: Captive Dragon Crushing Presence ve Wing Storm; Dragon of Hexonia Sovereign Presence; Ocean-Nightmare Ink Cloud; Titan of Nightmare Abyssal Toxic Ink; Alphawyrm Tidal Surge; Mire Catfish Shock;
+  Harpy Luring Song; Sphinx of Lore Mind-Rending Roar; Sphinx of Valor First Roar; Rakshasa Baleful Command. Koniler ve çizgiler 1c'deki gibi kapsam dışı.
+- Görünüm: `harita/belgeler/EFEKT-KESIM-1/canavar-alan.jpg`. Doğrulama: typecheck, ilgili testler ve build. Tam `npm test` ve `check:harita` çalıştırılmadı; `check:ses`: dokunulmadı.
+- **Kalıcı birleştirme kuralı (kullanıcı kararı):** iki tarafın da yalnız içe aktarma (import) satırı eklediği çakışmada iki satır da tutulur; typecheck geçiyorsa sorulmaz. Başka kod çakışmasında durulur.
+
 ## EFEKT-KESIM-1c: Fire Storm büyük örtüşen alevlerle, büyük alanlarda opaklık sınırı (2026-12-22; yalnız görünüm, kural ve kayıt sürümü değişmedi)
 
 - **Fire Storm:** 1b'nin altıgen başına alevi kalktı (duvar kâğıdı gibi görünüyordu). Seçilen şekle kırpılmış, yumuşak kenarlı kor tabanı; üstünde altıgenlerin yaklaşık üçte birinden çıkan alevler

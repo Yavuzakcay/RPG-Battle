@@ -166,10 +166,12 @@ const coverScale = (s: FxSprite, base: number, r: number): number => (CONTENT[s.
 /** EFEKT-KESIM-1c: büyük alanda (`buyukAlan.yaricap` 5 ft altıgenden geniş) opaklık sınırı. */
 const BIG = (baglama as unknown as { buyukAlan: { yaricap: number; opaklik: number } }).buyukAlan;
 const bigArea = (r: number, src: HexScaleSrc): { alpha?: number } => (r > linearHexesAt(BIG.yaricap, src) + 1e-9 ? { alpha: BIG.opaklik } : {});
+/** Alanın merkezden en uzak altıgenine uzaklığı (altıgen). */
+const reachOf = (at: Offset, hexes: Offset[]): number => Math.max(0, ...hexes.map((h) => distance(at, h)));
 /** Alan patlamasının yeri ve ölçeği. Küpte nişan kenarda olabilir: merkez alanın ortası. Yarıçap merkezden en uzak altıgene (harita kenarında kesilen küre tam boy). */
 export function areaSpot(s: FxSprite, hexes: Offset[], aim: Offset | undefined, shape: string | undefined, src: HexScaleSrc): { at: Offset; scale: number; alpha?: number } {
   const at = (shape !== 'cube' && aim) || centroid(hexes);
-  const r = Math.max(0, ...hexes.map((h) => distance(at, h)));
+  const r = reachOf(at, hexes);
   return { at, scale: coverScale(s, 2 * radiusOf(hexes.length) + 1.2, r), ...bigArea(r, src) };
 }
 /** `points` parçalarının en çok bu kadar farklı gecikmesi olur (çizimde gecikme başına tek animasyon). */
@@ -238,6 +240,7 @@ export function fxShots(events: BattleEvent[], before: BattleState, stagger = 12
   // EFEKT-BAGLA-1: canavar ve kâğıt boss eylemleri (data/canavar-efekt.json); `true`: olayın genel efekti çizilmez.
   const own = monsterFx(events, before, {
     sp, push, pushOnce, wait: (ms) => { d += ms; }, angle: angleDeg, farthest, centroid, radius: radiusOf, coneLen, impact: impactOf,
+    limit: (at, hexes) => bigArea(reachOf(at, hexes), before),
     bound: (label, c) => !!SPELL_FX[spellSlug(label)] || !!breathSprite(c, label), hasBeam: (t) => !!sp((B.isin as Record<string, string>)[t]),
   });
   for (const [i, e] of events.entries()) {
