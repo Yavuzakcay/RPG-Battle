@@ -29,6 +29,21 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
   - Deltazar (Fighter 67): kilitlenme yok; ejderha her tur hareket edip saldırıyor, savaş 30 turda bitmiyor (uzun savaş).
   - Omegazar (Wizard 16): ejderha yanındaki baygın karakteri vuruyor, ayakta kalan tek büyücü uzaktan iyileştiriyor; Omegazar ona yürümüyor
     (Multiattack planı tam, yerine geçen kullanıma inmiş değil).
+## HIZALANMA-KAYDIR: oluşturma anında eksen kaydırma (2026-12-22; ev kuralı, yalnız oluşturucu; kural ve kayıt sürümü değişmedi)
+
+- **Karar (kullanıcı):** seçilen karenin merkezi (`kareMerkezi`) ortalamayı sabitler: dört Düzen ekseninin toplamı 4 ×, sekiz erdem ekseninin toplamı 8 × merkez.
+  Dağılım kaynakların profilinden önerilir; oyuncu eksenler arasında sıfır toplamlı puan kaydırır. Etiket değişmez. Oluşturma sonrası düzenleme yalnız Game Master'da.
+- **"Ortalamaya ölçekleme" = eşit kaydırma:** profilin bütün eksenlerine aynı miktar eklenir (çarpılmaz: ortalaması 0 olan ya da ters işaretli profilde çarpma tanımsız/ters
+  sonuç verir). ±100'e dayanan eksenin payı öbürlerine kalır; bölünmeyen artık ilk eksenlere 1'er yazılır. Kaydırmada karşılığı aynı grubun öbür eksenleri eşit verir;
+  bu yüzden "Kalan" hep 0'dır. Aynı eksen sürüklenirken hesap sürüklemenin başındaki dağılımdan yapılır (gidip gelmek öbür eksenleri bozmaz).
+- **Önerilen kare (otomatik):** eskisi gibi ×0,7 toplamın kendisi, ±25'e çekilmez; o da kaydırılabilir, toplamı kendi değerinde sabit kalır.
+- **Kayıt:** kaydırılan başlangıç `baslangicTuru: 'kare'` + isteğe bağlı `kaydirma: true`. Kaydırılmamış kare, sınıf/geçmiş/ırk değişince yeniden önerilir; kaydırılmış
+  dağılım korunur, "Öneriye dön" ya da kare seçimi sıfırlar. Kayıtlı karakterde kaydırıcı yok ve değerler aynen (test).
+- **⚠ Moral bağı:** etiket ve ortalama sabit, ama Moral eşiği 34 eksen başınadır: öneri ya da kaydırma tek bir ekseni 34'ün üstünde başlatabilir, vicdan ve iç huzur o eksende
+  baştan açık olur (HIZALANMA-KARE-25'teki "baştan kapalı" yalnız düz dağılımda geçerliydi).
+- **Gerekçeler (kullanıcı eki):** "On iki eksen" altında katlı "Gerekçeler": kaynak başına `gerekceDuzen` ve `gerekce` yan yana, TR/EN. Yalnız oluşturucuda.
+- **Doğrulama:** typecheck, ilgili testler ve build geçti (yeni kod tembel oluşturucu parçasında; ana parça 461,96 kB); akış tarayıcıda denendi. Tam `npm test` çalıştırılmadı;
+  `check:harita`, `check:ses`: dokunulmadı. İlgisiz kırmızı: `src/data/gostermelikYok.test.ts` (`wolf-sheep` Bite, FUZYON-50 verisi) bu daldan bağımsız.
 
 ## KESIM-MELEK-NUR-2: sekizinci melek, iblis Cebin ve armadillosu, erdem kimlikleri (2026-12-22; yalnız kesim ve ad verisi, kural ve kayıt sürümü değişmedi)
 

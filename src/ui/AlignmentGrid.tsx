@@ -3,9 +3,30 @@
  * değerin yeri (Düzen +100 solda, İyilik +100 üstte), isteğe bağlı başlangıç işareti; etkin kutu vurgulu. İki eksen
  * çubuğu, katlanır on iki eksen (`axes`; HIZALANMA-8EKSEN) ve etiket isteğe bağlı. Oluşturucu, Game Master paneli ve karakter kartı ortak kullanır.
  */
-import { ALIGN, axesOf, bucketOf, DUZEN_EKSENLERI, eksenAdi, ERDEM_EKSENLERI, labelOf, type Alignment, type Axes, type Bucket, type Point } from '../rules/alignment';
+import { ALIGN, axesOf, bucketOf, DUZEN_EKSENLERI, eksenAdi, ERDEM_EKSENLERI, labelOf, type Alignment, type Axes, type Bucket, type Contribution, type Eksen, type Point } from '../rules/alignment';
 import { getLang, t } from '../i18n';
 import './alignment.css';
+
+/** HIZALANMA-KAYDIR: oluşturucuda eksen kaydırıcıları (toplam sabit; hesap çağıranda). `target`: grubun sabit toplamı. */
+export interface AxisEdit { onShift: (k: Eksen, v: number) => void; onReset: () => void; shifted: boolean; target: { duzen: number; iyilik: number } }
+
+/** Başlangıcın gerekçeleri, kaynak başına Düzen ve erdem gerekçesi yan yana (katlı; metinler `data/hizalanma-8eksen.json`). */
+function AxisReasons(props: { list: readonly Contribution[] }) {
+  const H = t().view.hizalanma, lang = getLang();
+  if (!props.list.length) return null;
+  return (
+    <details className="align-reasons">
+      <summary>{H.axisReasons}</summary>
+      <dl>{props.list.map((x) => (
+        <div key={`${x.kaynak}:${x.id}`}>
+          <dt>{H.sources[x.kaynak]}</dt>
+          <dd>{x.gerekceDuzen && <p data-gerekce="duzen"><small className="mute">{H.law}</small> {x.gerekceDuzen[lang]}</p>}
+            <p data-gerekce="erdem"><small className="mute">{H.good}</small> {x.gerekce[lang]}</p></dd>
+        </div>
+      ))}</dl>
+    </details>
+  );
+}
 
 const pct = (v: number) => `${((ALIGN.eksen - v) / (2 * ALIGN.eksen)) * 100}%`;
 /**
@@ -29,27 +50,32 @@ export interface GridPick { rec: { d: Bucket; g: Bucket }; sel: { d: Bucket; g: 
 const ORDER: Bucket[] = ['pos', 'neu', 'neg'];
 
 /** HIZALANMA-8EKSEN: dört Düzen ve sekiz erdem ekseni çubukları, katlı (eksi uç solda; Düzen ve İyilik bunların ortalaması). */
-export function AxisBars(props: { value: Axes }) {
-  const H = t().view.hizalanma;
+export function AxisBars(props: { value: Axes; edit?: AxisEdit; reasons?: readonly Contribution[] }) {
+  const H = t().view.hizalanma, edit = props.edit;
   return (
     <details className="align-axes">
       <summary>{H.axes}</summary>
-      <p className="mute">{H.axesHelp}</p>
-      {([[H.law, DUZEN_EKSENLERI], [H.good, ERDEM_EKSENLERI]] as const).map(([title, list]) => <div key={title} className="align-bars">
+      <p className="mute">{H.axesHelp}{edit ? ` ${H.shiftHelp}` : ''}</p>
+      {([[H.law, DUZEN_EKSENLERI, edit?.target.duzen], [H.good, ERDEM_EKSENLERI, edit?.target.iyilik]] as const).map(([title, list, target]) => <div key={title} className="align-bars">
         <b>{title}</b>
+        {target !== undefined && <small className="mute align-balance" role="status">{H.balance(list.reduce((n, k) => n + props.value[k], 0), target)}</small>}
         {list.map((k) => {
           const n = eksenAdi(k), v = props.value[k];
           return (
             <label key={k} data-eksen={k}><span className="align-axis"><span>{n.neg}</span><b>{v > 0 ? `+${v}` : v}</b><span>{n.pos}</span></span>
-              <span className="align-bar axis"><i style={{ left: pct(-v) }} /></span></label>
+              {edit
+                ? <input type="range" className="align-range" min={-ALIGN.eksen} max={ALIGN.eksen} step={1} value={v} aria-label={`${n.neg} ↔ ${n.pos}`} onChange={(e: { target: { value: string } }) => edit.onShift(k, Number(e.target.value))} />
+                : <span className="align-bar axis"><i style={{ left: pct(-v) }} /></span>}</label>
           );
         })}
       </div>)}
+      {edit && <div className="align-actions"><button type="button" className="ghost" disabled={!edit.shifted} onClick={edit.onReset}>{H.shiftReset}</button></div>}
+      {props.reasons && <AxisReasons list={props.reasons} />}
     </details>
   );
 }
 
-export function AlignmentGrid(props: { value: Point; start?: { duzen: number; iyilik: number }; bars?: boolean; axes?: boolean; label?: Alignment; small?: boolean; pick?: GridPick; noNeedle?: boolean }) {
+export function AlignmentGrid(props: { value: Point; start?: { duzen: number; iyilik: number }; bars?: boolean; axes?: boolean; label?: Alignment; small?: boolean; pick?: GridPick; noNeedle?: boolean; edit?: AxisEdit; reasons?: readonly Contribution[] }) {
   const H = t().view.hizalanma;
   const d = bucketOf(props.value.duzen, props.label?.kova?.duzen), g = bucketOf(props.value.iyilik, props.label?.kova?.iyilik);
   const pick = props.pick;
@@ -88,7 +114,7 @@ export function AlignmentGrid(props: { value: Point; start?: { duzen: number; iy
           ))}
         </div>
       )}
-      {(props.bars || props.axes) && <AxisBars value={axesOf(props.value)} />}
+      {(props.bars || props.axes) && <AxisBars value={axesOf(props.value)} edit={props.edit} reasons={props.reasons} />}
     </div>
   );
 }
