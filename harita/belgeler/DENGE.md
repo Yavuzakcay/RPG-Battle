@@ -2,6 +2,18 @@
 
 5. seviye 5 kişilik parti (Bor, Mira, Tavi, Sela, Kael), her senaryo 200 savaş, tohum 1–200, iki taraf da yapay zekâ ile. Komut: `npm run sim -- 200`. Hedef: parti galibiyeti %60–80. Canavar sayıları ve değerleri değiştirilmedi.
 
+## Not: Alfa Genç ve Yetişkin, 162 ölçümü (2026-12-22) — yalnız ölçüm, ayar yok
+
+BATIK-KILIT-161 sonrası. 30 tohum (1–30), Normal, hazırlıklı, `k18-fighter` / `k18-wizard`; 160 sütunu aynı tohumlarla. İki partinin
+ortalamasında (60 savaş) ölçüm belirsizliği yaklaşık ±12 puan.
+
+| Satır | Hedef | 160 (Fighter / Wizard) | 162 (Fighter / Wizard) | Hedefe göre |
+|---|---|---|---|---|
+| Alphanair (Genç, sv. 10) | %50–65 | %63 (63 / 63) | **%72** (77 / 67) | 7 puan üstünde |
+| Alphanite (Yetişkin, sv. 15) | %30–50 | %55 (63 / 47) | **%52** (60 / 43) | 2 puan üstünde |
+
+162'de tur sınırına takılan tohum yok (z0). Kilit kaydı ve ejderha verisi değişmedi.
+
 ## Not: AURA-YERLESIM-162 (2026-12-22, kural sürümü 162) — auralı canavar satırları eski, ölçülmedi
 
 162'den önceki ölçümlerde partiden sonra konan auralı canavarlar aurasız oynadı; 162'de bu canavarlar güçlendi. Etkilenebilecek sim satırları: Volkan 5, Dungeon /

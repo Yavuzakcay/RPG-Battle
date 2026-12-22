@@ -2,6 +2,15 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## FUZYON-ZEHIR-METNI + ALFA-162-OLCUM (2026-12-22; yalnız metin ve ölçüm, kural ve kayıt sürümü değişmedi)
+
+- **Kart metni:** eski 26 füzyondan üçünün motorda zaten işleyen ek zehir hasarı TR ve EN kartta yazar: Akrep Porsuk Sting 1d6, Kor Akrep Sting
+  2d10, İp Yarasası Bite (Spider) 1d4 (ışıltı hasarı olan yok). `scripts/fuzyon-canavarlar.ts` ek hasarı artık bütün füzyonlarda yazar; test
+  `src/battle/fuzyonGostermelik.test.ts` 46 kaydın hepsini denetler (11 ek).
+- **Ölçüm (162, 30 tohum, Normal, hazırlıklı, iki parti ortalaması):** Alphanair %72 (hedef %50–65, 160'ta %63), Alphanite %52 (hedef %30–50, 160'ta
+  %55). İkisi de hedefin üstünde; belirsizlik ≈ ±12 puan, ayar yapılmadı (kullanıcı kararı). Tablo `harita/belgeler/DENGE.md`.
+- **Doğrulama:** typecheck, ilgili 19 test dosyası, build (ana parça 461,96 kB / 500). Tam `npm test` çalıştırılmadı; `check:harita`, `check:ses`: dokunulmadı.
+
 ## MAHSER-SECIM + HIZALANMA-UC: 16 alt sınıf seçimi ve eksen uçları (2026-12-22; belge + hizalanma verisi, kural ve kayıt sürümü değişmedi)
 
 - **Seçim (kullanıcı, aynı gün iki kez güncellendi, son liste):** Hodbin Zafer Töresi, Haris Hırsız, Hasid İllüzyonist, Gazab Berserker Yolu, Atalet Dunganga, Semiz İlkelliğin
