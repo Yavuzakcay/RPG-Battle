@@ -85,14 +85,14 @@ describe('20 füzyonun taraması', () => {
 
   it('motordaki ek hasar zarı kartta da yazar (TR ve EN); Compression ve Mimicry savaş dışı notlu', () => {
     let n = 0;
-    for (const id of YENI) for (const a of getMonster(id).attacks) for (const x of allRiders()[`${id}:${a.name}`]?.extra ?? []) {
+    for (const { id } of F.canavarlar) for (const a of getMonster(id).attacks) for (const x of allRiders()[`${id}:${a.name}`]?.extra ?? []) {
       n += 1;
       const k = `${id}/action:${a.name.toLowerCase().replace(/[()]/g, '').replace(/ /g, '-')}`;
       expect(TR[k], k).toContain(` ve ${x.dice} `);
       expect(EN[k]?.toLowerCase(), k).toContain(`(${x.dice}) ${x.type} damage`);
       expect(a.damage, k).toContain(`(${x.dice})`);
     }
-    expect(n).toBe(8);
+    expect(n).toBe(11); // 8 yeni + Akrep Porsuk, Kor Akrep, İp Yarasası
     for (const k of ['reachhorse/trait:compression', 'ravenbaboon/trait:mimicry']) {
       expect(TR[k], k).toMatch(/Savaş dışı/);
       expect(EN[k], k).toMatch(/Out of combat/);
