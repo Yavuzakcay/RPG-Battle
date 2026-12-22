@@ -2,6 +2,33 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## GUMUS-KILIT-160: yerine geçen kullanıma inmiş Multiattack'ta yaklaşma (2026-12-22; kural sürümü 159 → 160, SAVE_VERSION 43 aynı)
+
+- **Neden (teşhis, 2026-12-22):** Gümüş Kadim (k29-buzul-acik, 20. seviye) 159'da 30 tohumun 11 / 10'unda tur sınırına takılıyordu.
+  Tek tohum günlüğü (tohum 2, Fighter): ejderha 30 tur aynı yerde (28,6) kalıyor, her tur Multiattack'ı yalnız Paralyzing Breath'e iniyor
+  (bir Rend'in yerine; erişimde düşman olmadığından kalan iki Rend boşa), parti sürekli felçli, kimse ölmüyor. GOVDE-158'den beri koni
+  gövde kenarından çıktığı için 90 ft'lik nefes partiye uzaktan yetişiyor; iki yaklaşma kuralı da bu durumu kapsamıyordu: DENGE-SIFIR
+  yalnız büyüye inmiş plan, GOVDE-158 yalnız Multiattack olmayan hamle.
+- **Ne (160, yalnız yapay zekâ kararı, iki taraf için aynı yol):** Multiattack planında Multiattack'ın kendi saldırılarından (`names`)
+  hiçbiri yoksa (plan yalnız yerine geçen büyü olmayan kullanıma, alan saldırısına ya da ek kullanıma inmiş) canavar DENGE-SIFIR kuralıyla
+  yürür: düşmana bitişik, güvenli en ucuz yerler, oradaki en iyi aday şimdikinden iyiyse (`ai.ts` `yerineOnly`). Eşik `data/yapay-zeka.json`
+  `dengeSifir.yerineOran` 1 (DENGE-SIFIR'ın 1,25'i değil): yerine geçen kullanım yakında da planda kalır, Rend'ler eklenir. Tohum 2'de yakın
+  yerde Paralyzing Breath + 2 Rend 412, uzakta yalnız nefes 363; 1,25 eşiği (455) yürümeyi engelliyordu. Kural (SRD), veri ve GOVDE-158'in
+  yürüme kuralı değişmedi (kullanıcı: Y kuralı daraltılmaz). Tek sabit `src/battle/gumusKilitSurum.ts`; 159 ve altı aynen.
+- **Doğrulama:** typecheck; `gumusKilit160.test.ts` (Yetişkin Gümüş: 159'da uzaktan yalnız nefes, 160'ta bitişik yere yürür),
+  `dengeSifir`, `govde158`, `determinizm` (sürüm sabitlemesi 159 → 160), `bossDengeKilit`, `modulBaslatma` + `kancaYaprak` yeşil; hızlı
+  regresyon `src/sim/gumusKilit160Regresyon.test.ts` (Çöl/Kale/Mağara/Orman, 1 tohum: 160 = 159) yeşil; eski kod (birlesik) ile yeni kodun
+  159 imzası dört senaryoda aynı; build yeşil (ana parça 461,96 kB / 500 kB). `check:harita`, `check:ses` dokunulmadı; tam `npm test` yok.
+- **Gümüş Kadim tur sınırı (30 tohum, Normal, hazırlıklı kol):** 159'da Fighter z11 / Wizard z10 → 160'ta z0 / z0 (kazanma %10 / %10,
+  ort. tur 10). Denge ayarı yapılmadı ve kilit kaydı yazılmadı (kullanıcı kararı 2026-12-22: renkli ve taş ejderha dengesini Game Master
+  kontrol edecek; 40 satırlık ölçüm, hedef tablo ve `sim-boss.json` ayarı yok).
+- **GEM-KADEME'nin "bekliyor" 6 satırı (159, aynı tohumlar kayıtla birebir):** hiçbiri bu kalıpta değil, 160 onları kapsamıyor, düzeltme yok:
+  - Alphatiny (Fighter 24, Wizard 37, 45), Alphanite (Fighter 96), Alphanair (Fighter 42; eşlikçi Alphatiny): canı kaçış eşiğinin altına
+    düşen yüzücü ejderha su altında batık kalıp turunu boş geçiriyor, ayakta kalan karakter batığa ulaşamıyor (K73e/GEM-IMZA-DOGRULA kaçış kuralı).
+  - Gammanite (Fighter 51): 4 HP'lik ejderha ile tam canlı son karakter birbirine ulaşamıyor; ikisi de 20 tur boş geçiyor (dag-karakol'da karşılıklı erişimsizlik).
+  - Deltazar (Fighter 67): kilitlenme yok; ejderha her tur hareket edip saldırıyor, savaş 30 turda bitmiyor (uzun savaş).
+  - Omegazar (Wizard 16): ejderha yanındaki baygın karakteri vuruyor, ayakta kalan tek büyücü uzaktan iyileştiriyor; Omegazar ona yürümüyor
+    (Multiattack planı tam, yerine geçen kullanıma inmiş değil).
 ## FUZYON-GOSTERMELIK: 20 füzyonun göstermelik taraması ve düzeltmesi (2026-12-22; yeni mekanik yok, kural ve kayıt sürümü değişmedi)
 
 - **Neden:** motor bazı canavar etkilerini `<canavar>:<saldırı>` ya da canavar kimliğiyle okur. FUZYON-50 metni ebeveynden aldı, bu kayıtları
