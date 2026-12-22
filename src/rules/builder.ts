@@ -15,7 +15,7 @@ import { rollDice, rollTag, type Rng } from './dice';
 import { SKILL_IDS, SKILLS, type Skill } from './skills';
 import { backgroundById, backgroundOf, backgroundSkills, bonusesOf, magicInitiateProblems, otherSkillMax, speciesSkillChoice } from './backgrounds';
 import { MAX_ATTUNED, attunementCount, bareScores, classLockMet, classSkillProblem, deriveStats, finalScores, proficientSkills, requirementMet, spellSlotsFor, type CharacterSheet, type Scores } from './stats';
-import { advancementProblems, featEffects, sheetFeatCtx, sheetFeats } from './advancement';
+import { advancementIssues, featEffects, fitAdvancements, isStyleChoice, knownClasses, sheetFeatCtx, sheetFeats, slottedSheet, speciesFeatClash, type Advancement } from './advancement';
 import { classesOf, isMultiSheet as isMulticlass, mcImpl } from './mcHook';
 import { classKit, gainedFeatures, optionTraining, subclassLevel, subclassesOf, tableValue } from './classFeatures';
 import { masteryProblems } from './mastery';
@@ -64,6 +64,11 @@ export interface SavedCharacter {
    * dönünce uyanları geri gelir). Kayıtlı karaktere yazılmaz (`savableCharacter`).
    */
   classDrafts?: Record<string, ClassDraft>;
+  /**
+   * Görev OLUSTURUCU-YUVA-HATASI: oluşturucu taslağı; yuvası kalmayan seviye seçimleri (sınıflarıyla). Yuva geri gelince ve boşsa
+   * yerine döner. Kayıtlı karaktere yazılmaz (`savableCharacter`).
+   */
+  looseAdvancements?: Advancement[];
 }
 
 /** Görev K17: sınıfa bağlı seçimler (büyüler, Invocation, Metamagic, pact silahı, biçimler, alt sınıf, seviye yuvaları…). */
@@ -288,7 +293,32 @@ export function classScoped(s: CharacterSheet): CharacterSheet {
     const kept = Object.entries(s.featureChoices).filter(([k]) => { const c = choiceClass(k); return c === null || own0.some((e) => e.classId === c); });
     if (kept.length) out.featureChoices = Object.fromEntries(kept); else delete out.featureChoices;
   }
-  return out;
+  // Görev OLUSTURUCU-YUVA-HATASI: yuvası olmayan ya da yinelenen seviye seçimleri de yok sayılır ve kayda yazılmaz.
+  return slottedSheet(out);
+}
+
+/**
+ * Görev OLUSTURUCU-YUVA-HATASI: oluşturucuda her adımdan sonra sayfa yuvalara oturtulur: yuvası kalmayan seçimler taslağa
+ * (`looseAdvancements`, sınıf + seviye + tür başına en yenisi) iner, `restore` ile (sınıf, alt sınıf, seviye değişti) yuvası geri
+ * gelenler boş yuvalarına döner. Geçmişin feat'iyle çakışan tür feat'i boşalır. Değişiklik yoksa aynı nesne.
+ */
+export function settleAdvancements(c: SavedCharacter, restore = false): SavedCharacter {
+  const s = speciesFeatClash(c.sheet) ? { ...c.sheet, speciesFeat: undefined } : c.sheet;
+  if (!knownClasses(s)) return c;
+  const old = c.looseAdvancements ?? [];
+  const back = restore ? old : [];
+  const list = s.advancements ?? [];
+  const fit = fitAdvancements({ ...s, advancements: [...list, ...back] }, { strict: true });
+  const fresh = fit.loose.filter((a) => !back.includes(a));
+  if (s === c.sheet && fresh.length === 0 && fit.kept.length === list.length) return c;
+  const loose = new Map<string, Advancement>();
+  for (const a of [...(restore ? fit.loose.filter((x) => back.includes(x)) : old), ...fresh]) {
+    const own = { ...a, classId: a.classId ?? s.classId };
+    loose.set(`${own.classId}:${own.level}:${isStyleChoice(own.featId)}`, own);
+  }
+  const { looseAdvancements: _old, ...rest } = c;
+  const advancements = [...fit.kept].sort((x, y) => x.level - y.level);
+  return { ...rest, sheet: { ...s, ...(s.advancements || advancements.length ? { advancements } : {}) }, ...(loose.size ? { looseAdvancements: [...loose.values()] } : {}) };
 }
 
 /**
@@ -352,7 +382,7 @@ export function switchClass(c: SavedCharacter, id: string, opts: { baseScores?: 
 
 /** Görev K17: kayda giden karakter: taslak alanı ve başka sınıfa ait seçimler yazılmaz. */
 export function savableCharacter(c: SavedCharacter): SavedCharacter {
-  const { classDrafts: _drafts, hikaye: story, ...rest } = c;
+  const { classDrafts: _drafts, looseAdvancements: _loose, hikaye: story, ...rest } = c;
   const hikaye = cleanStory(story);
   return { ...rest, ...(hikaye ? { hikaye } : {}), sheet: classScoped(c.sheet) };
 }
@@ -361,7 +391,8 @@ export function savableCharacter(c: SavedCharacter): SavedCharacter {
 /** Görev K1: sihirbazın adımları (oluşturucu ekranı; sorunlar adıma bağlanır). */
 /** Görev K3: kimlik, tür (soy) ve sınıf tek ilk adımda (`character`). */
 export type BuilderStep = 'character' | 'scores' | 'skills' | 'progress' | 'equipment' | 'spells' | 'story' | 'summary' | 'alignment';
-export interface CharacterIssue { step: BuilderStep; text: string }
+/** `slot`: Görev OLUSTURUCU-YUVA-HATASI: "Düzelt"in götüreceği yer (İlerleme adımında yuva anahtarı ya da `origin`). */
+export interface CharacterIssue { step: BuilderStep; text: string; slot?: string }
 
 /** Karakterin sorunları (kaydetmeyi engeller), her biri ilgili sihirbaz adımıyla. Kurallar `characterProblems` ile aynı. */
 export function characterIssues(c0: SavedCharacter, opts: { carryRule?: CarryRule } = {}): CharacterIssue[] {
@@ -374,7 +405,7 @@ export function characterIssues(c0: SavedCharacter, opts: { carryRule?: CarryRul
   const entries = classesOf(s);
   const out: CharacterIssue[] = [];
   let step: BuilderStep = 'character';
-  const push = (text: string) => out.push({ step, text });
+  const push = (text: string, slot?: string) => out.push({ step, text, ...(slot ? { slot } : {}) });
   if (s.name.trim() === '') push(I().nameEmpty);
   const race = races.find((r) => r.id === s.raceId);
   if (!race) push(I().raceMissing);
@@ -506,7 +537,7 @@ export function characterIssues(c0: SavedCharacter, opts: { carryRule?: CarryRul
     // sayılmaz (kayıt, Game Master ve oda listesi engellenmez). Serüven'de alt sınıfa geçiş kapıyla (ALT-SINIF-KAPI-3).
     // Görev MC2/MC3: ön koşul, sınır, sınıf başına alt sınıf ve büyü hazırlama (tembel çoklu sınıf modülü).
     // Görev BECERI-SRD (D13): ek beceri denetimi oluşturucunun kendi seçtiği becerilerle (kayıtlı sayfa ek beceriyi de taşıyabilir).
-    if (multi) mcImpl().issueTexts(s, withSkills(c).sheet.skills).forEach(push);
+    if (multi) mcImpl().issueTexts(s, withSkills(c).sheet.skills).forEach((x) => push(x));
     // Görev MC2: sınıfa bağlı seçimler, o özelliği veren sınıfın kendi seviyesiyle (Metamagic, Invocation, uzmanlık).
     const of = (has: (e: { classId: string; level: number; subclassId?: string }) => boolean) => entries.find(has) ?? entries[0]!;
     // Görev SORCERER: Metamagic seçenekleri (sayı sınıf verisinden).
@@ -517,18 +548,18 @@ export function characterIssues(c0: SavedCharacter, opts: { carryRule?: CarryRul
     if (mm && picked.some((id) => mm.costs[id] === undefined)) push(I().metamagicUnknown);
     // Görev WARLOCK: Eldritch Invocations (sayı SRD tablosundan) ve pact silahı.
     const invE = of((e) => !!invocationSlots(e.classId, e.level));
-    invocationProblems(invE.classId, invE.level, s.invocations, s.spellNames ?? []).forEach(push);
+    invocationProblems(invE.classId, invE.level, s.invocations, s.spellNames ?? []).forEach((x) => push(x));
     // Görev B93 (SRD 5.2.1 s. 74): pact silahı Simple ya da Martial Melee silah olmalı (menzilli silah uyarılır).
     if (invocationKit(invE.classId, invE.level, s.invocations).pactWeapon && (!(s.weapons ?? []).some((w) => w.name === s.pactWeapon)
       || !!weapons.find((w) => w.name === s.pactWeapon)?.ranged)) {
       push(I().pactBlade);
     }
     step = 'progress';
-    featSkillProblems(c).forEach(push);
+    featSkillProblems(c).forEach((x) => push(x, 'origin'));
     // Görev G1: Magic Initiate (Acolyte, Sage) iki cantrip ve bir 1. seviye büyü.
-    magicInitiateProblems(s).forEach(push);
+    magicInitiateProblems(s).forEach((x) => push(x));
     try {
-      advancementProblems(s, sheetFeatCtx(s, finalScores({ ...s, advancements: [] }))).forEach(push);
+      advancementIssues(s, sheetFeatCtx(s, finalScores({ ...s, advancements: [] }))).forEach((x) => push(x.text, x.slot));
     } catch (e) {
       push(e instanceof Error ? e.message : String(e));
     }

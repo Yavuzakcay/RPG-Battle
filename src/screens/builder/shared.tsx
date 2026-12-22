@@ -51,10 +51,10 @@ export function TermTip(props: { name: string; text: string }) {
  * Gelişmiş bölümü (SD3): varsayılan kapalı katlanan alan. `open` verilirse (ör. eksik seçim varken) açık başlar. Başlık
  * satırında kısa özet (şu anki seçim) görünür; iç liste her zaman DOM'da (yerel katlama).
  */
-export function Fold(props: { title: ReactNode; summary?: ReactNode; open?: boolean; className?: string; onOpenChange?: (open: boolean) => void; children: ReactNode }) {
+export function Fold(props: { /** "Düzelt"in bulduğu yuva anahtarı (`data-slot`). */ slot?: string; title: ReactNode; summary?: ReactNode; open?: boolean; className?: string; onOpenChange?: (open: boolean) => void; children: ReactNode }) {
   const [open, setOpen] = useState(!!props.open);
   return (
-    <details className={`wiz-fold${props.className ? ` ${props.className}` : ''}`} open={open}
+    <details className={`wiz-fold${props.className ? ` ${props.className}` : ''}`} open={open} data-slot={props.slot}
       onToggle={(e: { currentTarget: { open: boolean } }) => { setOpen(e.currentTarget.open); props.onOpenChange?.(e.currentTarget.open); }}>
       <summary><span className="fold-title">{props.title}</span>{props.summary ? <small className="mute fold-sum"> {props.summary}</small> : null}</summary>
       <div className="fold-body">{props.children}</div>

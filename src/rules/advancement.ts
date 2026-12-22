@@ -7,10 +7,11 @@
  * Boş yuva sorun sayılmaz (seçilmemiş artış: skorlar 1. seviyedeki gibi kalır); yalnızca kurala aykırı seçim sorundur.
  */
 import { lessonsFeats } from './backgrounds';
-import { classData, getClass, getProgression, type FeatMechanic, type SrdFeat } from '../data';
+import { classData, classes, getClass, getProgression, type FeatMechanic, type SrdFeat } from '../data';
 import { ABILITIES, type Ability } from './abilities';
 import { classKit } from './classFeatures';
 import { originFeatOf, speciesFeatOf } from './backgrounds';
+import { subclassMissing } from './subclasses';
 import { I } from './issueText';
 import { classesOf, isMultiSheet as isMulticlass, mcImpl } from './mcHook';
 import type { ClassEntry } from './stats';
@@ -279,53 +280,106 @@ export function featEffects(featIds: string[]): {
   };
 }
 
-/** Seçimlerin kurala uygunluğu (oluşturucu): sorun listesi. Boş yuva sorun değildir. */
-export function advancementProblems(
-  sheet: { classId: string; level: number; subclassId?: string; originFeat?: string; backgroundId?: string; advancements?: Advancement[]; raceId?: string; speciesFeat?: string; classes?: ClassEntry[] },
-  ctx: FeatCtx,
-): string[] {
-  const out: string[] = [];
-  const origin = originFeatOf(sheet);
-  if (origin) {
-    const f = featById(origin);
-    if (!f) out.push(I().originUnknown(origin));
-    else if (f.category !== 'Origin') out.push(I().originNot(f.name));
-  }
-  // Görev TE99 (SRD 5.2.1 s. 86 Versatile "an Origin feat of your choice"): Human'ın ek köken feat'i.
-  const species = speciesFeatOf(sheet);
-  if (species) {
-    const f = featById(species);
-    if (!f) out.push(I().originUnknown(species));
-    else if (f.category !== 'Origin') out.push(I().originNot(f.name));
-    else if (species === origin && !f.repeatable) out.push(I().featOnce(f.name));
-  }
-  // Görev MC2: çoklu sınıfta yuva sınıfıyla eşleşir (`Advancement.classId`, yoksa ilk sınıf); tek sınıfta eskisi gibi.
+type AdvSheet = { classId: string; level: number; subclassId?: string; classes?: ClassEntry[]; originFeat?: string; backgroundId?: string;
+  raceId?: string; speciesFeat?: string; advancements?: Advancement[] };
+
+/** Sayfanın bütün sınıfları veride var mı (bozuk kayıtta yuva hesaplanmaz). */
+export const knownClasses = (sheet: AdvSheet): boolean => classesOf(sheet).every((e) => classes.some((k) => k.id === e.classId));
+
+/** Yuvanın karakter içindeki anahtarı (sınıf, seviye, tür); tek sınıfta sınıf karakterin sınıfı. */
+export const advSlotKey = (sheet: { classId: string }, s: AdvancementSlot): string => `${s.classId ?? sheet.classId}:${s.level}:${s.kind}`;
+
+/**
+ * Görev OLUSTURUCU-YUVA-HATASI: seçimlerin yuvalara eşlenmesi; oluşturucunun, önerinin, sorun denetiminin ve kaydın tek kaynağı.
+ * Seçim kendi sınıfının (`classId`, yoksa ilk sınıf) o seviyedeki boş yuvasına oturur: Fighting Style önce stil yuvasına, yoksa
+ * ASI/Epic yuvasına (TE99); Blessed/Druidic Warrior yalnız kendi stil yuvasına. `loose`: yuvası olmayanlar ve tekrar alınamayan
+ * feat'in ikinci kaydı (geçmiş ve türün feat'i önce sayılır); bunlar sorun sayılmaz, yok sayılır. `kept`: kalanlar (sırası aynı).
+ * Alt sınıfı kayıtta olmayan ("içerik eksik") sınıfın yuvasız seçimi silinmez, `kept`'te kalır: içerik gelince yerine oturur.
+ */
+export interface AdvancementFit { slots: AdvancementSlot[]; bySlot: Map<string, Advancement>; kept: Advancement[]; loose: Advancement[] }
+export function fitAdvancements(sheet: AdvSheet, opts: {
+  /** Oluşturucu: sınıf dağılımı yüzünden artık alınamayan seçim de (stil özelliği, büyücülük ya da seviye gitti) `loose`. */ strict?: boolean } = {}): AdvancementFit {
   const slots = sheetAdvancementSlots(sheet);
-  const slotKey = (s: AdvancementSlot) => `${s.classId ?? ''}${s.level}${s.kind}`;
-  const ofClass = (s: AdvancementSlot, a: Advancement) => !s.classId || s.classId === (a.classId ?? sheet.classId);
-  const used = new Set<string>();
-  const taken: string[] = [...(origin ? [origin] : []), ...(species ? [species] : [])];
+  const bySlot = new Map<string, Advancement>();
+  const kept: Advancement[] = [];
+  const loose: Advancement[] = [];
+  const entries = classesOf(sheet);
+  const max = Object.fromEntries(ABILITIES.map((ab) => [ab, 30])) as Scores;
+  const ctx = opts.strict ? sheetFeatCtx(sheet, max) : null;
+  const taken = new Set([originFeatOf(sheet), speciesFeatOf(sheet)].filter((x): x is string => !!x));
   for (const a of sheet.advancements ?? []) {
-    const slot = slots.find((s) => s.level === a.level && ofClass(s, a) && !used.has(slotKey(s))
-      && (s.kind === 'style' ? isStyleChoice(a.featId) : true));
-    // Yuvanın seçeneği (Blessed Warrior): yalnızca o sınıfın Fighting Style yuvasında.
-    if (slotAlternativeById(a.featId)) {
-      const e = classesOf(sheet).find((x) => x.classId === (slot?.classId ?? sheet.classId)) ?? classesOf(sheet)[0]!;
-      const own = classKit(e.classId, e.level, e.subclassId).slotAlternatives.some((x) => x.id === a.featId && x.level === a.level);
-      if (!slot || slot.kind !== 'style' || !own) { out.push(I().noSlotAlt(a.level, slotAlternativeById(a.featId)?.name ?? a.featId)); continue; }
-      used.add(slotKey(slot));
-      continue;
-    }
+    const cls = a.classId ?? sheet.classId;
+    const free = slots.filter((s) => s.level === a.level && (s.classId ?? sheet.classId) === cls && !bySlot.has(advSlotKey(sheet, s)));
+    const e = entries.find((x) => x.classId === cls);
     const f = featById(a.featId);
-    if (!f) { out.push(I().featUnknown(a.featId)); continue; }
-    if (!slot) { out.push(I().noSlotAlt(a.level, f.name)); continue; }
-    used.add(slotKey(slot));
-    const p = featProblem(f, slot, ctx);
-    if (p) out.push(p);
-    if (taken.includes(f.id) && !f.repeatable) out.push(I().featOnce(f.name));
-    taken.push(f.id);
+    let slot: AdvancementSlot | undefined;
+    if (slotAlternativeById(a.featId)) {
+      if (e && classKit(e.classId, e.level, e.subclassId).slotAlternatives.some((x) => x.id === a.featId && x.level === a.level)) slot = free.find((s) => s.kind === 'style');
+    } else {
+      slot = (isStyleChoice(a.featId) ? free.find((s) => s.kind === 'style') : undefined) ?? free.find((s) => s.kind !== 'style');
+      if (slot && f && ((!f.repeatable && taken.has(f.id)) || (ctx && featProblem(f, slot, ctx)))) { loose.push(a); continue; }
+    }
+    if (!slot) { (e && subclassMissing(e.classId, e.subclassId) ? kept : loose).push(a); continue; }
+    bySlot.set(advSlotKey(sheet, slot), a);
+    kept.push(a);
+    taken.add(a.featId);
+  }
+  return { slots, bySlot, kept, loose };
+}
+
+/** Görev OLUSTURUCU-YUVA-HATASI: seçim karakterde zaten var mı (tekrar alınamayan feat; `except` yuvanın kendi seçimi). */
+export function featTaken(sheet: AdvSheet, id: string, except?: string): boolean {
+  if (id === except || featById(id)?.repeatable) return false;
+  return [originFeatOf(sheet), speciesFeatOf(sheet), ...(sheet.advancements ?? []).map((a) => a.featId)].includes(id);
+}
+
+/** Türün ek köken feat'i geçmişinkiyle aynı mı (tekrar alınamaz): yok sayılır. */
+export const speciesFeatClash = (sheet: AdvSheet): boolean => {
+  const x = speciesFeatOf(sheet);
+  return !!x && x === originFeatOf(sheet) && !featById(x)?.repeatable;
+};
+
+/**
+ * Görev OLUSTURUCU-YUVA-HATASI: yuvasız seçimler ve geçmişle çakışan tür feat'i atılmış sayfa (kayıt, yükleme, sorun denetimi).
+ * Değişiklik yoksa aynı nesne.
+ */
+export function slottedSheet<T extends AdvSheet>(sheet: T): T {
+  if (!knownClasses(sheet)) return sheet;
+  const out = speciesFeatClash(sheet) ? { ...sheet, speciesFeat: undefined } : sheet;
+  if (out !== sheet) delete out.speciesFeat;
+  if (!out.advancements?.length) return out;
+  const { kept } = fitAdvancements(out);
+  return kept.length === out.advancements.length ? out : { ...out, advancements: kept };
+}
+
+/** İlerleme sorunu; `slot`: giderileceği yuvanın anahtarı (`advSlotKey`) ya da `origin` (köken kutusu). */
+export interface AdvancementIssue { text: string; slot?: string }
+
+/**
+ * Seçimlerin kurala uygunluğu (oluşturucu): sorun listesi. Boş yuva sorun değildir; yuvası olmayan ve yinelenen seçim de sorun
+ * değildir, yok sayılır (`fitAdvancements`).
+ */
+export function advancementIssues(sheet: AdvSheet, ctx: FeatCtx): AdvancementIssue[] {
+  const out: AdvancementIssue[] = [];
+  // Köken feat'i ve (Görev TE99, SRD 5.2.1 s. 86 Versatile "an Origin feat of your choice") Human'ın ek köken feat'i.
+  for (const id of [originFeatOf(sheet), speciesFeatOf(sheet)]) {
+    if (!id) continue;
+    const f = featById(id);
+    if (!f) out.push({ text: I().originUnknown(id), slot: 'origin' });
+    else if (f.category !== 'Origin') out.push({ text: I().originNot(f.name), slot: 'origin' });
+  }
+  const { slots, bySlot } = fitAdvancements(sheet);
+  for (const s of slots) {
+    const key = advSlotKey(sheet, s);
+    const a = bySlot.get(key);
+    if (!a || slotAlternativeById(a.featId)) continue;
+    const f = featById(a.featId);
+    if (!f) { out.push({ text: I().featUnknown(a.featId), slot: key }); continue; }
+    const p = featProblem(f, s, ctx);
+    if (p) out.push({ text: p, slot: key });
     const inc = increaseProblem(a);
-    if (inc) out.push(I().featLine(a.level, f.name, inc));
+    if (inc) out.push({ text: I().featLine(a.level, f.name, inc), slot: key });
   }
   return out;
 }
+export const advancementProblems = (sheet: AdvSheet, ctx: FeatCtx): string[] => advancementIssues(sheet, ctx).map((x) => x.text);
