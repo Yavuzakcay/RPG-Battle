@@ -1654,6 +1654,7 @@ function applyRaw(state: BattleState, event: BattleEvent): BattleState {
       return withCombatant(state, c.id, {
         hp: event.hpAfter, life: event.life, deathSaves: { successes: 0, failures: 0 },
         conditions: event.life === 'alive' ? c.conditions.filter((x) => x !== 'Unconscious') : c.conditions,
+        ...(event.to ? { pos: event.to } : {}),
       });
     }
     case 'mounted': {

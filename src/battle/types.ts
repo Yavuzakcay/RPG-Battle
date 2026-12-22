@@ -2827,7 +2827,7 @@ export type BattleEvent =
   | { type: 'regeneration'; actorId: string; amount: number; blocked: boolean; died: boolean; hpAfter: number }
   | { type: 'hp_adjusted'; targetId: string; hpAfter: number; life: Combatant['life']; /** NEFES-IKI-KIP (171+): bedeni kalmadı (atomlarına ayrıldı). */ bedensiz?: true }
   /** Görev S1: büyüyle stabil etme ya da diriltme (Spare the Dying, Revivify). */
-  | { type: 'life_restored'; targetId: string; hpAfter: number; life: 'alive' | 'stable'; label: string }
+  | { type: 'life_restored'; targetId: string; hpAfter: number; life: 'alive' | 'stable'; label: string; /** NEFES-IKI-KIP (171+): yeri doluydu, buradaki boş altıgende dirildi. */ to?: Offset }
   /** Görev S1: ışınlanma (fırsat saldırısı tetiklemez; sıra ve konsantrasyon korunur). */
   /** Kuyruk S2: irtifa (ft) değişti (yaratık ya da nesne); `cost` harcanan hareket (altıgen), `turn`/`moved` Levitate turluk sınırı. */
   | { type: 'altitude_changed'; targetId?: string; objectId?: string; altitudeFt: number; label: string; cost?: number; turn?: string; moved?: number; byId?: string; /** Levitate: bitince süzülerek iner. */ gentle?: boolean; /** Kuyruk K68b: tırmanma (duvar/tavan). */ climb?: true; /** Kuyruk K72 (sürüm 60+): duruş yüzeyinde (sur tepesi, kat döşemesi): tırmanma işareti kalkar. */ stand?: true; /** Kuyruk K73c (sürüm 64+): kazarak yer altına (irtifa eksi). */ burrow?: true }

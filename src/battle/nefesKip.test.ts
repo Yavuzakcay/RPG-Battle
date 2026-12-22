@@ -9,13 +9,16 @@ import { chooseCommand } from './ai';
 import { nefesSec } from './ai/nefesSec';
 import { execute } from './commands';
 import { combatantFromMonster, startBattle } from './create';
-import { GM, mk, scripted } from './fixtures';
+import { GM, mk, P1, scripted } from './fixtures';
 import { kipliSaldirilar, nefesKipRevert, sarjBekler } from './nefesKip';
 import { NEFES_KIP_VERSION, nefesKipOn } from './nefesKipSurum';
 import { applyEvents } from './reduce';
 import { CURRENT_RULES } from './ruleVersion';
 import { saveWhyFor } from './saveWhy';
 import { areaActExtras } from '../ui/hud';
+import { distance } from '../rules/hex';
+import { bodyOf } from './body';
+import { occupantAt } from './movement';
 import type { ActiveEffect, BattleEvent, BattleState, Combatant } from './types';
 
 const HEX = ['dragon-of-hexonia-a', 'dragon-of-hexonia-b'];
@@ -371,5 +374,68 @@ describe('NEFES-IKI-KIP eki: Star Flame Breath (Cosmic Phoenix)', () => {
     expect(sec(bos(dost('Y', 4)))).toBeNull();
     expect(sec(oldur(bos(dost('OLU', 4)), 'OLU'))).toBe(ISIN);
     expect(sec(bos(dost('SIFIR', 4, { hp: 0, life: 'dying' })))).toBe(ISIN);
+  });
+  it('dirilenin altıgeni doluysa gövdesi sığan en yakın boş altıgende dirilir; üst üste ölenler ayrı altıgenlerde', () => {
+    for (const [i] of KIPLER) {
+      let s = arena(ANKA[0]!, [foe('A', 11), dost('OLU', 5), dost('OLU2', 5), dost('BOS', 7), dost('USTTE', 5, { hp: 400 })]);
+      s = oldur(oldur(oldur(s, 'OLU'), 'OLU2'), 'BOS');
+      const ev = ufle(s, i);
+      const s2 = applyEvents(s, ev);
+      expect(dirilen(ev).map((x) => x[0])).toEqual(['OLU', 'OLU2', 'BOS']);
+      expect(C(s2, 'USTTE').pos).toEqual(at(5));
+      // Yeri boş olan yerinde kalır, olayda `to` yoktur.
+      expect(ev.find((e) => e.type === 'life_restored' && e.targetId === 'BOS')).not.toHaveProperty('to');
+      expect(C(s2, 'BOS').pos).toEqual(at(7));
+      const yerler = ['D', 'A', 'USTTE', 'OLU', 'OLU2', 'BOS'].map((id) => JSON.stringify(C(s2, id).pos));
+      expect(new Set(yerler).size).toBe(yerler.length);
+      for (const id of ['OLU', 'OLU2']) expect(distance(C(s2, id).pos!, at(5))).toBe(1);
+    }
+  });
+  it('çok altıgenli dirilen: gövdesinin hiçbir altıgeni başka yaratıkla ya da engelle çakışmaz', () => {
+    let s: BattleState = { ...arena(ANKA[0]!, [foe('A', 13), dost('DEV', 7, { size: 'L' }), dost('USTTE', 7, { hp: 400 })], CURRENT_RULES, { pos: at(2) }), multiHex: true };
+    s = oldur(s, 'DEV');
+    const s2 = applyEvents(s, ufle(s, ISIN));
+    const dev = bodyOf(s2, C(s2, 'DEV'));
+    expect(C(s2, 'DEV').life).toBe('alive');
+    expect(dev.length).toBe(3);
+    for (const h of dev) expect(occupantAt(s2, h, 'DEV'), JSON.stringify(h)).toBeUndefined();
+  });
+  it('Revivify de aynı kuralı izler (171+); 170 ve altında yerinde kalır; replay aynı', () => {
+    for (const v of [170, 171]) {
+      const buyucu = foe('B', 6, { spellNames: ['Revivify'], spellSlots: [9, 9, 9, 9, 9, 9, 9, 9, 9], spellMod: 3, spellSaveDc: 13, spellAttack: 5 }, 4);
+      let s = arena(HEX[0]!, [buyucu, foe('OLU', 6, { hp: 20 }), foe('USTTE', 6)], v);
+      s = { ...oldur(s, 'OLU'), turnIndex: s.order.indexOf('B') };
+      const r = execute(s, { type: 'cast_spell', actorId: 'B', spellName: 'Revivify', targetId: 'OLU' }, P1, ORTA);
+      if (!r.ok) throw new Error(r.error);
+      expect(C(r.state, 'OLU')).toMatchObject({ hp: 1, life: 'alive' });
+      const p = C(r.state, 'OLU').pos!;
+      expect(distance(p, at(6))).toBe(v === 171 ? 1 : 0);
+      if (v === 171) expect(occupantAt(r.state, p, 'OLU')).toBeUndefined();
+      expect(applyEvents(s, r.events)).toEqual(r.state);
+    }
+  });
+});
+
+describe('NEFES-IKI-KIP: atomlarına ayrılma hasar parçasına bakmaz', () => {
+  /** Işın ORTA zarla 180 kuvvet + 120 ışıltı, nefes 132 + 90 (başarısız kurtarma). */
+  const sonuc = (i: number, hp: number, v = CURRENT_RULES, p: Partial<Combatant> = {}) => {
+    const s = arena(HEX[0]!, [foe('A', 6, { hp, ...p })], v);
+    const ev = ufle(s, i);
+    const c = C(applyEvents(s, ev), 'A');
+    return { life: c.life, hp: c.hp, bedensiz: !!c.bedensiz, olum: ev.filter((e) => e.type === 'hp_adjusted').length };
+  };
+  it('kuvvet, yalnız ışıltı, kuvvete bağışık: hepsi atomlarına ayrılır (iki eylem, iki kip)', () => {
+    for (const [i, kuvvet] of [[J_ISIN, 180], [T_ISIN, 180], [J_NEFES, 132], [T_NEFES, 132]] as const) {
+      const ayrildi = { life: 'dead', hp: 0, bedensiz: true, olum: 1 };
+      expect(sonuc(i, kuvvet), 'kuvvet').toEqual(ayrildi);
+      expect(sonuc(i, kuvvet + 1), 'ışıltı').toEqual(ayrildi);
+      expect(sonuc(i, 50, CURRENT_RULES, { immunities: ['force'] }), 'yalnız ışıltı').toEqual(ayrildi);
+      expect(sonuc(i, 1000)).toMatchObject({ life: 'alive', bedensiz: false, olum: 0 });
+    }
+  });
+  it('170: ışıltıyla düşen ölmekte kalır; Continent Roar Breath düşürdüğünü öldürmez', () => {
+    expect(sonuc(4, 181, 170)).toMatchObject({ life: 'dying', bedensiz: false, olum: 0 });
+    const s = arena('tutsak-dragon', [foe('A', 6, { hp: 80 })]);
+    expect(C(applyEvents(s, ufle(s, 4)), 'A')).toMatchObject({ hp: 0, life: 'dying' });
   });
 });

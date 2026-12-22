@@ -1,7 +1,7 @@
 /**
  * Görev NEFES-IKI-KIP (kural sürümü 171) regresyonu: Çöl/Kale/Mağara/Orman, 1 tohum. 167–170 altını `nefesKip171-altin.json` 171 öncesi
- * ağaçtan (`4cc95656`; 167, 168 ve 170 orada ayrılmış sürümler), 160–166 `mesafe165-altin.json`, `mesafe166-altin.json` ve
- * `govde169-altin.json`'dan (`<ızgara>:<senaryo>:<sürüm>`, ızgara 1 = 5 ft v1, 2 = 3 ft v2). Kip alanı olmayan yaratıklarda 171 = 169.
+ * ağaçtan (167–169 `4cc95656`, 170 `5b5739f0`; 167 ve 168 ayrılmış sürümler), 160–166 `mesafe165-altin.json`, `mesafe166-altin.json` ve
+ * `govde169-altin.json`'dan (`<ızgara>:<senaryo>:<sürüm>`, ızgara 1 = 5 ft v1, 2 = 3 ft v2). Kip alanı olmayan yaratıklarda 171 = 170.
  * Bütün sürümler (160–170) ve bütün 3 ft senaryoları: `$env:NEFES171_TAM=1` (tek senaryo: `$env:NEFES171_SENARYO="col"`).
  */
 import { afterEach, describe, expect, it } from 'vitest';
@@ -27,9 +27,9 @@ afterEach(() => { setDefaultRuleVersion(CURRENT_RULES); setVarsayilanIzgara(1); 
 describe('NEFES-IKI-KIP: eski sürümler aynı', () => {
   it('altın eksiksiz', () => expect(Object.keys(ALTIN).length).toBe(2 * HEPSI.length * 11));
   for (const id of SENARYOLAR) {
-    it(`5 ft ${id}: ${SURUMLER.join(', ')} altınla, 171 = 169`, () => {
+    it(`5 ft ${id}: ${SURUMLER.join(', ')} altınla, 171 = 170`, () => {
       for (const v of SURUMLER) expect(signature(id, 1, v), `sürüm ${v}`).toBe(ALTIN[`1:${id}:${v}`]);
-      expect(signature(id, 1, NEFES_KIP_VERSION)).toBe(ALTIN[`1:${id}:169`]);
+      expect(signature(id, 1, NEFES_KIP_VERSION)).toBe(ALTIN[`1:${id}:170`]);
     }, 1_800_000);
   }
   for (const id of TAM ? SENARYOLAR : ['orman']) {

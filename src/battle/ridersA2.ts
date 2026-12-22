@@ -189,6 +189,26 @@ function yakindaA2Events(state: BattleState, actor: Combatant, target: Combatant
 /** Zırhlı mı (yaklaşım: canavar giydiği zırh sayılmaz; karakterde AC > 10 + DEX). */
 const armored = (c: Combatant): boolean => PARTY_LIKE(c) && c.ac > 10 + (c.modifiers?.dex ?? 0);
 
+/** 0 HP'de tetiklenen ek (`zeroHp`; bu saldırı düşürdüyse): ölüm ya da Stable + durumlar. */
+function zeroHpEvents(state: BattleState, actor: Combatant, target: Combatant, a: A2Spec, label: string): BattleEvent[] {
+  const z = a.zeroHp;
+  if (!z || target.life === 'dead') return [];
+  const out: BattleEvent[] = [];
+  if (z.dies) { out.push({ type: 'hp_adjusted', targetId: target.id, hpAfter: 0, life: 'dead', ...(z.bedensiz && nefesKipOn(state) ? { bedensiz: true as const } : {}) }); return out; }
+  if (z.stable && PARTY_LIKE(target)) out.push({ type: 'life_restored', targetId: target.id, hpAfter: 0, life: 'stable', label });
+  for (const c of z.conditions ?? []) {
+    out.push({ type: 'condition_changed', targetId: target.id, condition: c.condition, present: true, reason: label, sourceId: actor.id,
+      timer: makeTimer(state, c, c.condition, actor.id, target.id, label) });
+  }
+  return out;
+}
+
+/** NEFES-IKI-KIP (171+): saldırının yalnız 0 HP eki (ikinci hasar türü düşürünce; öteki ekler ana hasarda işlendi). */
+export function a2ZeroHpEvents(state: BattleState, actor: Combatant, target: Combatant, attackName: string, monsterId: string | undefined): BattleEvent[] {
+  const a = a2Of(state, monsterId, attackName);
+  return a ? zeroHpEvents(state, actor, target, a, `${actor.name}: ${attackName}`) : [];
+}
+
 /**
  * Saldırının A2 ekleri (isabette ya da save başarısızken; `target` saldırı sonrası HP'siyle). `riderConditionEvents`
  * çağırır (0 HP'de de: `zeroHp`).
@@ -208,14 +228,7 @@ export function a2Events(state: BattleState, actor: Combatant, target: Combatant
   if (yakindaOn(state)) out.push(...yakindaA2Events(state, actor, target, a));
   // 0 HP'de tetiklenen (bu saldırı düşürdüyse): ölüm ya da Stable + durumlar.
   if (target.hp <= 0) {
-    const z = a.zeroHp;
-    if (!z || target.life === 'dead') return out;
-    if (z.dies) { out.push({ type: 'hp_adjusted', targetId: target.id, hpAfter: 0, life: 'dead', ...(z.bedensiz && nefesKipOn(state) ? { bedensiz: true as const } : {}) }); return out; }
-    if (z.stable && PARTY_LIKE(target)) out.push({ type: 'life_restored', targetId: target.id, hpAfter: 0, life: 'stable', label });
-    for (const c of z.conditions ?? []) {
-      out.push({ type: 'condition_changed', targetId: target.id, condition: c.condition, present: true, reason: label, sourceId: actor.id,
-        timer: makeTimer(state, c, c.condition, actor.id, target.id, label) });
-    }
+    out.push(...zeroHpEvents(state, actor, target, a, label));
     return out;
   }
   // HP eşiği (save başarısızken): eşik altındaysa ölür / 0 HP; değilse hasar.

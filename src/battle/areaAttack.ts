@@ -12,10 +12,12 @@ import { ruleVersion } from './ruleVersion';
 import { katalog109On } from './katalog109Surum';
 import { saveExtraEvents, saveExtraRolls, saveExtraTypes } from './katalog109Hit';
 import { direncsizProfil, dirilirDurum, herZayiflikProfili, iyilesmeMiktari, sarjBekler, sarjIndex } from './nefesKip';
+import { nefesKipOn } from './nefesKipSurum';
+import { dirilisYeri } from './dirilis';
 import type { DostIyilestir } from '../data/types';
 import { isBurrowed } from './burrow';
 import { breathOf } from './breath';
-import { a2AreaDamage, a2Of } from './ridersA2';
+import { a2AreaDamage, a2Of, a2ZeroHpEvents } from './ridersA2';
 import { bodyOf, isMultiHex, reachToHex } from './body';
 import { govde158On } from './govde158Surum';
 import { profileIn } from './zones';
@@ -218,12 +220,18 @@ export function areaHealTargets(state: BattleState, actor: Combatant, spec: Atta
 function areaHealEvents(state: BattleState, actor: Combatant, spec: AttackArea, save: AreaSave, aim: Offset | null): BattleEvent[] {
   const d = save.dostIyilestir;
   if (!d) return [];
-  return areaHealTargets(state, actor, spec, d, aim).map(({ c, revive, amount }): BattleEvent => {
-    if (revive) return { type: 'life_restored', targetId: c.id, hpAfter: amount, life: 'alive', label: save.label };
+  const events: BattleEvent[] = [];
+  let current = state;
+  for (const { c, revive, amount } of areaHealTargets(state, actor, spec, d, aim)) {
     // İyileşme çarpanını reducer uygular: olay çarpansız miktarı taşır.
     const n = Math.min(c.maxHp - c.hp, d.hp);
-    return { type: 'healed', actorId: actor.id, targetId: c.id, label: save.label, amount: n, targetHpAfter: c.hp + n, ...(d.engelsiz ? { engelsiz: true as const } : {}) };
-  });
+    // Dirilenin yeri öncekilerin dirildiği duruma göre: aynı altıgende ölmüş iki dost üst üste kalkmaz.
+    const ev: BattleEvent = revive ? { type: 'life_restored', targetId: c.id, hpAfter: amount, life: 'alive', label: save.label, ...dirilisYeri(current, c) }
+      : { type: 'healed', actorId: actor.id, targetId: c.id, label: save.label, amount: n, targetHpAfter: c.hp + n, ...(d.engelsiz ? { engelsiz: true as const } : {}) };
+    events.push(ev);
+    if (revive) current = applyEvents(current, [ev]);
+  }
+  return events;
 }
 
 /** Alandaki her hedefin save'i ve hasarı (hasar bir kez atılır); `area_used` olayıyla başlar. */
@@ -299,7 +307,14 @@ export function areaSaveEvents(state: BattleState, actor: Combatant, pick0: Area
       local.push(...drainEvents(current, actor, t, riderOf(formMonsterId(actor), save.monster.attackName, ruleVersion(state)),
         adj.amount, save.damageType ?? '', [], save.monster.attackName, rng));
     }
-    if (extraRolls.length) local.push(...saveExtraEvents({ ...t, hp: fx.hpAfter }, save.label, extraRolls, r.success, !!save.halfOnSave, !!save.herZayiflik));
+    if (extraRolls.length) {
+      const ek = saveExtraEvents({ ...t, hp: fx.hpAfter }, save.label, extraRolls, r.success, !!save.halfOnSave, !!save.herZayiflik);
+      local.push(...ek);
+      // NEFES-IKI-KIP (171+): ana hasar değil ikinci hasar türü 0 HP'ye indirdiyse de 0 HP kuralı (atomlarına ayrılma) işler.
+      if (save.monster && !r.success && fx.hpAfter > 0 && nefesKipOn(state) && ek.some((e) => e.type === 'map_effect' && e.hpAfter === 0)) {
+        local.push(...a2ZeroHpEvents(current, actor, { ...t, hp: 0 }, save.monster.attackName, formMonsterId(actor)));
+      }
+    }
     events.push(...local);
     current = applyEvents(current, local);
     // Hasar alanın tepkisi (Hellish Rebuke; Görev R1).
