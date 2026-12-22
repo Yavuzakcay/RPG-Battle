@@ -2,6 +2,34 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## HIZALANMA-8EKSEN: hizalanma Düzen + sekiz eksen (2026-12-22; ev kuralı alanı, savaşa ve kural sürümüne girmez; karakter kaydı 5)
+
+- **Kullanıcı kararları:** her eksen ±100, + erdem; İyilik = sekiz eksenin ortalaması, Düzen ayrı; eşik 34 ± 4; kaynaklar toplanır, her eksen
+  ayrı kırpılır (yayma yok); Korkaklık↔Cesaret yalnız hizalanmayı etkiler; yeni yol ödülü karakter başına toplam en çok +6
+  (`data/hizalanma.json` `moral.yeniYolTavan`).
+- **Veri:** `data/hizalanma-8eksen.json` (12 sınıf, 12 geçmiş, 121 alt sınıf, 10 ırk, 41 alt soy) taslak xlsx'ten; `hizalanma-baslangic.json`
+  silindi (iki doğruluk kaynağı kalmasın), gerekçeleri taşındı. 96 paket alt sınıfının EN gerekçesi taslağın TR Tema cümlesinden çevrildi.
+- **Kayıt sürümü 4 → 5:** görev 2 → 3 diyordu; sürüm MC1'den beri 4. Taşıma biçimden tanınır (`eksenler` yok), idempotent: karakter listesi,
+  karakter dosyası, oda kopyası, `alignmentOf`. Her eksen = eski İyilik × 2, Düzen × 2; günlük, etiket, Moral sayaçları kalır. Taşınmış
+  karakterin değeri düzenlemede yalnız sınıf/geçmiş/alt sınıf/ırk gerçekten değişince yeni tabloyla hesaplanır (`tasindi`).
+- **Eylem → eksen (taslak, `data/hizalanma-eylem-eksen.json`):** eksen payı = taban 1 + olayın ek ağırlığı; toplam = İyilik etkisi × 8,
+  yani kırpma yoksa ortalama eskisi kadar oynar. Listede olmayan olay eşit dağılır. Serbest giriş: Düzen, hepsi ya da tek eksen, ±20.
+- **Yuvarlama:** tekrar azalımı ve savrulma `olayAdimi` 2'ye yuvarlanır; hazır olaylarda sonuç eskinin tam × 2'si (Moral eşikleri aynı davranır).
+- **Yeni yol:** kullanıcının "9 eksen" ifadesine göre Düzen + sekiz eksen, İyilik ayrıca sayılmaz. Vicdan ve iç huzur Düzen ve ortalama üzerinden,
+  eskisi gibi. **Bilinen sonuç:** sekiz ekseni eşit olan karakterde (taşınmış kayıt, elle kare seçimi, "hepsi" girişi) eksenler eşiği birlikte
+  aşabilir; tek olay eskiden +2 verirken tavanın tamamını (+6) verebilir. Tavana takılan eksen sayılmış olur, "tavan doldu" notu eksen
+  başına bir kez düşer. Eski kayıtta toplam sayacı 0'dan başlar.
+- **Arınma:** Hex zırhının arınması yalnız anlatımda (`data/katalog-anlatim.json`, `durum: anlatim`); Kararma sayacı ve sahne motorda yok. Kural
+  `purify` (`src/rules/alignment.ts`) olarak yazıldı: negatif eksenler 0'a çıkar, bir daha altına inmez, Düzen etkilenmez. Henüz çağıran yok;
+  Serüven'in arınma sahnesi yapılınca bağlanır.
+- **Uç buildler (çarpan ×1):** İyilik 79 / 30 / −59 / −81; iki Bard bu çarpanda Chaotic Neutral. Oyundaki ×1,8'de sekizi de eski etiketinde.
+- **⚠ Kullanıcı kararı bekliyor (çarpan):** başlangıçta True Neutral payı %23,8 → %32,9 (SD12 hedefi %20–30; `ALIGNMENT-BASLANGIC.md`): 96 alt
+  sınıfın ortalaması 0, kırpma da ortalamayı 0'a çekiyor. `katkiCarpani` 1,8 bırakıldı; ×2 %29,0, ×2,5 %20,7.
+- `data/gem-yumurta.json` hedefleri ve `gemEggLine` uzaklığı × 2 (aynı sonuç).
+- **Doğrulama:** oturumda npm kayıt sunucusu kapalıydı; `npm run typecheck`, vitest ve `npm run build` ÇALIŞTIRILAMADI. Yerine (depo dışı düzenek):
+  `bun test` ile 24 ilgili dosya; tsc 6 + yer tutucu React/vitest tipleriyle öncesi/sonrası hata listesi aynı; esbuild paketi açılıyor, açılış
+  kodu ≈ +0,9 kB (son yayında ana parça 460,90 kB / 500). `gostermelikYok.test.ts` `wolf-sheep:Bite` yüzünden kırmızı; bu iş öncesinde de öyle.
+
 ## HIZALANMA-8EKSEN-TASLAK: 8 alt eksenli hizalanma taslağı (2026-12-21; yalnız belge, data/ ve motor değişmedi)
 
 - **Ne:** `harita/belgeler/HIZALANMA-8EKSEN-TASLAK.xlsx`: `data/hizalanma-baslangic.json` değerlerinin dışa aktarımı (Sınıf 12, Geçmiş 12,
