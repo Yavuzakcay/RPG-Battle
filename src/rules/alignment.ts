@@ -13,7 +13,7 @@ import { races } from '../data';
 import { CELESTIAL } from './celestialData';
 import { DUZEN_EKSENLERI, EKSENLER, equalAxes, ERDEM_EKSENLERI, isDuzen, mapAxes, migrateAlignment, type Axes, type Eksen, type Point } from './alignmentMigrate';
 
-export { DUZEN_EKSENLERI, EKSENLER, equalAxes, ERDEM_EKSENLERI, migrateAlignment, type Axes, type Eksen, type Point };
+export { DUZEN_EKSENLERI, EKSENLER, equalAxes, ERDEM_EKSENLERI, isDuzen, migrateAlignment, type Axes, type Eksen, type Point };
 
 /** `duzen` / `iyilik`: dört / sekiz eksene birden eşit yazılan giriş. */
 export type Axis = 'duzen' | 'iyilik' | Eksen;
@@ -63,6 +63,8 @@ export interface Alignment {
   eksenler?: Axes;
   baslangic: Point;
   baslangicTuru: StartKind;
+  /** HIZALANMA-KAYDIR: oyuncu oluştururken eksenler arasında puan kaydırdı (yalnız oluşturucu okur; `alignmentShift.ts`). */
+  kaydirma?: true;
   /** SD12: başlangıç katkılarının hesaplandığı çarpan (yoksa 1: eski karakter, değerlerine dokunulmaz). */
   katkiCarpani?: number;
   gunluk: AlignmentEntry[];
@@ -83,13 +85,13 @@ export interface Alignment {
   /** Kuyruk AL2: etiket geçmişi (yalnız etiket değişince; kova, neden, zaman). Eski kayıtta yok. */
   etiketGecmisi?: Array<{ zaman: string; duzen: Bucket; iyilik: Bucket; neden: string; /** Değişimden önceki etiket kovaları. */ eski: { duzen: Bucket; iyilik: Bucket } }>;
 }
-export interface Contribution { kaynak: 'sinif' | 'gecmis' | 'altSinif' | 'irk'; id: string; duzen: number; iyilik: number; eksenler?: Axes; gerekce: { tr: string; en: string } }
+export interface Contribution { kaynak: 'sinif' | 'gecmis' | 'altSinif' | 'irk'; id: string; duzen: number; iyilik: number; eksenler?: Axes; gerekce: { tr: string; en: string }; /** Düzen (Law / Chaos) gerekçesi; `gerekce` erdem eksenlerinindir. */ gerekceDuzen?: { tr: string; en: string } }
 
 export const ALIGN = cfg;
 /** Hazır olaylar: her biri tek `hizalanmaEtki` (Moral bağı bundan türer; ayrı moral etkisi yok). */
 export const ALIGN_EVENTS = (events.olaylar as Array<{ id: string; ad: { tr: string; en: string }; hizalanmaEtki: { duzen: number; iyilik: number } }>)
   .map((e) => ({ ...e, duzen: e.hizalanmaEtki.duzen, iyilik: e.hizalanmaEtki.iyilik }));
-interface Row { eksenler: number[]; gerekce: { tr: string; en: string } }
+interface Row { eksenler: number[]; gerekce: { tr: string; en: string }; gerekceDuzen?: { tr: string; en: string } }
 const T = table as unknown as Record<'sinif' | 'gecmis' | 'altSinif' | 'irk' | 'altSoy', Record<string, Row>> & { sira: Eksen[] };
 
 const clamp = (v: number, n: number, low = -n) => Math.max(low, Math.min(n, Math.round(v))) + 0; // + 0: −0 yazılmaz
@@ -161,7 +163,7 @@ export function startContributions(sheet: { classId: string; backgroundId?: stri
     const ax = Object.fromEntries(T.sira.map((e, i) => [e, r.eksenler[i] ?? 0])) as Axes;
     const raw = pointOf(ax);
     const p = pointOf(esit ? equalAxes(eski(raw.duzen), eski(raw.iyilik)) : mapAxes((e) => k(ax[e])));
-    out.push({ kaynak, id, ...p, gerekce: r.gerekce });
+    out.push({ kaynak, id, ...p, gerekce: r.gerekce, ...(r.gerekceDuzen ? { gerekceDuzen: r.gerekceDuzen } : {}) });
   };
   const add = (kaynak: Contribution['kaynak'], id: string | undefined) => {
     const r = id ? T[kaynak][id] : undefined;

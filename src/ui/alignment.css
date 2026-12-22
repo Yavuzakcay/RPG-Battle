@@ -32,6 +32,17 @@
 .align-moral.bad { color: #d77; }
 .align-moral.good { color: #7c9; }
 .align-bar.axis { background: linear-gradient(90deg, #a66, #555 50%, #6a8); }
+.align-range { width: 100%; min-height: 32px; margin: 0; accent-color: #e9c46a; touch-action: pan-y; }
+.align-axes .align-actions { margin-top: 10px; }
+.align-axes .align-reasons { margin-top: 10px; }
+.align-reasons > summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; }
+.align-reasons > summary::before { content: '▸'; margin-right: 6px; }
+.align-reasons[open] > summary::before { content: '▾'; }
+.align-reasons dl { margin: 0; display: grid; gap: 8px; }
+.align-reasons dt { font-weight: 600; }
+.align-reasons dd { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.align-reasons dd p { margin: 0; }
+.align-reasons dd small { display: block; }
 .align-axis { display: flex; justify-content: space-between; gap: 8px; }
 .align-axis span { flex: 1; opacity: .8; }
 .align-axis span:last-child { text-align: right; }

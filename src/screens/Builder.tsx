@@ -11,7 +11,7 @@ import { SpellComps, componentsInfo } from '../ui/SpellComps';
 import { spellRitual } from '../rules/spellComponents';
 import { eligibleForms, shapeLimits } from '../battle/druid';
 import { eligibleCantrips, invocationKit, invocationSlots, LESSON_FEATS, parseInvocation } from '../rules/invocations';
-import { Suspense, lazy, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { Suspense, lazy, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { armor, classDataLoaded, classes, getClass, items, loadMonsters, monsters, monstersLoaded, races, spells, weapons } from '../data';
 import { classBlurb, featInfo, raceBlurb, raceTraitLines } from '../ui/descriptions';
 import { describeTr } from '../ui/trDesc';
@@ -33,12 +33,13 @@ import karadulData from '../../data/karadul.json';
 import { LEVEL_CAP } from '../app/limits';
 import { roomOverlay } from '../oda/active';
 import { alignmentAutoOnly, alignmentEnabled, alignmentRace } from '../app/features';
-import { AlignmentGrid } from '../ui/AlignmentGrid';
+import { AlignmentGrid, type AxisEdit } from '../ui/AlignmentGrid';
+import { creationAlignment, groupTotal, shiftAxis, suggestedFor, withShift } from '../rules/alignmentShift';
 import { DiceStep } from '../ui/DiceStep';
 import { RecoBar, RecoProvider, RecoTag, useRecoSets } from './builder/Reco';
 import { applyReco, clearReco } from './builderDefaults';
 import '../app/alignDiceHook';
-import { KATKI_CARPANI, labelOf, migrateAlignment, newAlignment, newAlignmentAt, onSubclassChange, samePoint, squareCenter, squareOf, startContributions, startValue, type Alignment, type Bucket } from '../rules/alignment';
+import { axesOf, DUZEN_EKSENLERI, ERDEM_EKSENLERI, KATKI_CARPANI, labelOf, migrateAlignment, onSubclassChange, samePoint, squareCenter, squareOf, startContributions, startValue, type Alignment, type Axes, type Bucket, type Contribution, type Eksen } from '../rules/alignment';
 import { AWAKENING_OPTIONS, CELESTIAL, type AwakeningOption } from '../rules/celestialData';
 import { classKit, EXPERIMENTAL_FROM, experimentalFrom, gainedFeatures, subclassLevel, subclassesOf } from '../rules/classFeatures';
 import { findSubclass, genderVisible, isOtherClassSubclass, subclassForGender, subclassMissing, subclassPlainName } from '../rules/subclasses';
@@ -370,9 +371,8 @@ function withAlignment(ch: SavedCharacter, initial: SavedCharacter): SavedCharac
     const computed = startValue(startContributions(ch.sheet, alignmentRace(), old.katkiCarpani ?? 1, old.esitBaslangic));
     return { ...ch, hizalanma: onSubclassChange(old, computed, 'oluşturucu', new Date().toISOString()).alignment };
   }
-  // Yeni karakter: oyuncu kare seçtiyse o ('kare'), değilse güncel otomatik hesap.
-  if (ch.hizalanma?.baslangicTuru === 'kare' && !alignmentAutoOnly()) return ch;
-  return { ...ch, hizalanma: newAlignment(startValue(startContributions(ch.sheet, alignmentRace())), 'otomatik') };
+  // Yeni karakter: oyuncunun karesi ya da kaydırdığı eksenler, değilse güncel otomatik hesap.
+  return { ...ch, hizalanma: creationAlignment(ch.hizalanma, startValue(startContributions(ch.sheet, alignmentRace())), alignmentAutoOnly()) };
 }
 
 /**
@@ -381,22 +381,24 @@ function withAlignment(ch: SavedCharacter, initial: SavedCharacter): SavedCharac
  * `onPick` aynı. `value` verilmezse ibre çizilmez (yalnız seçim).
  */
 export function AlignmentPicker(props: { rec: { d: Bucket; g: Bucket }; sel: { d: Bucket; g: Bucket }; locked: boolean; onPick: (d: Bucket, g: Bucket) => void;
-  value?: Alignment; start?: { duzen: number; iyilik: number } }) {
+  value?: Alignment; start?: { duzen: number; iyilik: number }; edit?: AxisEdit; reasons?: readonly Contribution[] }) {
   return (
     <div className="align-picker">
       <AlignmentGrid value={props.value ?? squareCenter(props.sel.d, props.sel.g)} start={props.start} label={props.value} bars={!!props.value}
-        noNeedle={!props.value} pick={{ rec: props.rec, sel: props.sel, locked: props.locked, onPick: props.onPick }} />
+        noNeedle={!props.value} edit={props.edit} reasons={props.reasons} pick={{ rec: props.rec, sel: props.sel, locked: props.locked, onPick: props.onPick }} />
     </div>
   );
 }
+
+/** Yeni karakterde oyuncunun seçimi: kare ya da kaydırılmış eksenler; otomatikte yok. */
+const startKindOf = (a: Alignment): 'kare' | 'kaydirma' | undefined => (a.kaydirma ? 'kaydirma' : a.baslangicTuru === 'kare' ? 'kare' : undefined);
 
 /** Oluşturucuda önizlenen Alignment (kayıtlı karakterde güncellenmiş hâli, yeni karakterde seçilen kare ya da otomatik). */
 function alignmentShown(c: SavedCharacter, initial: SavedCharacter): Alignment {
   const old = initial.hizalanma && migrateAlignment(initial.hizalanma);
   const carpan = old ? old.katkiCarpani ?? 1 : KATKI_CARPANI; // eski karakter kendi çarpanıyla (kayıttakiyle aynı hesap)
   const computed = startValue(startContributions(c.sheet, alignmentRace(), carpan, old?.esitBaslangic));
-  const picked = c.hizalanma?.baslangicTuru === 'kare' && !alignmentAutoOnly() ? c.hizalanma : undefined;
-  return old ? onSubclassChange(old, computed, '', '').alignment : picked ?? newAlignment(computed, 'otomatik', carpan);
+  return old ? onSubclassChange(old, computed, '', '').alignment : creationAlignment(c.hizalanma, computed, alignmentAutoOnly());
 }
 
 /**
@@ -406,9 +408,9 @@ function alignmentShown(c: SavedCharacter, initial: SavedCharacter): Alignment {
 function AlignmentFold(props: { c: SavedCharacter; setC: (f: (x: SavedCharacter) => SavedCharacter) => void; initial: SavedCharacter; open?: boolean }) {
   const H = t().view.hizalanma;
   const shown = alignmentShown(props.c, props.initial);
-  const picked = !props.initial.hizalanma && props.c.hizalanma?.baslangicTuru === 'kare' && !alignmentAutoOnly();
+  const kind = props.initial.hizalanma ? undefined : startKindOf(shown);
   return (
-    <Fold title={t().builder.wiz.steps.alignment} summary={`${labelOf(shown, getLang())} · ${picked ? H.kinds.kare : t().reco.tag}`} open={props.open} className="align-fold">
+    <Fold title={t().builder.wiz.steps.alignment} summary={`${labelOf(shown, getLang())} · ${kind ? H.kinds[kind] : t().reco.tag}`} open={props.open} className="align-fold">
       <AlignmentStep c={props.c} setC={props.setC} initial={props.initial} />
     </Fold>
   );
@@ -423,19 +425,33 @@ function AlignmentStep(props: { c: SavedCharacter; setC: (f: (x: SavedCharacter)
   const list = startContributions(props.c.sheet, alignmentRace(), carpan, old?.esitBaslangic);
   const computed = startValue(list);
   const autoOnly = alignmentAutoOnly();
-  const picked = props.c.hizalanma?.baslangicTuru === 'kare' && !autoOnly ? props.c.hizalanma : undefined;
   const sorted = [...list.filter((x) => x.kaynak !== 'irk'), ...list.filter((x) => x.kaynak === 'irk')];
   const sign = (n: number) => (n > 0 ? `+${n}` : String(n));
-  const auto = newAlignment(computed, 'otomatik', carpan);
-  const shown: Alignment = old ? onSubclassChange(old, computed, '', '').alignment : picked ?? auto;
+  const shown = alignmentShown(props.c, props.initial);
+  const kind = old ? undefined : startKindOf(shown);
+  const put = (a: Alignment) => props.setC((x) => ({ ...x, hizalanma: a }));
   const rec = squareOf(computed);
-  const sel = squareOf((old ?? picked ?? auto).baslangic);
-  const differs = !old && picked !== undefined && (sel.d !== rec.d || sel.g !== rec.g);
+  const sel = squareOf((old ?? shown).baslangic);
+  const differs = kind !== undefined && (sel.d !== rec.d || sel.g !== rec.g);
+  // HIZALANMA-KAYDIR: aynı eksen sürüklenirken hesap hep sürüklemenin başındaki dağılımdan (ileri geri kaydırma öbür eksenleri bozmaz).
+  const drag = useRef<{ k: Eksen; from: Axes; to: Alignment } | null>(null);
+  const x0 = axesOf(shown.baslangic);
+  const edit: AxisEdit | undefined = old || autoOnly ? undefined : {
+    target: { duzen: groupTotal(x0, DUZEN_EKSENLERI), iyilik: groupTotal(x0, ERDEM_EKSENLERI) },
+    shifted: !!shown.kaydirma,
+    onShift: (k, v) => {
+      const from = drag.current?.k === k && samePoint(drag.current.to, shown) ? drag.current.from : x0;
+      const to = withShift(shown, shiftAxis(from, k, v));
+      drag.current = { k, from, to };
+      put(to);
+    },
+    onReset: () => put(suggestedFor(sel.d, sel.g, computed)),
+  };
   return (
     <div className="align-step">
       <p className="mute">{H.intro}</p>
       {/* ARAYUZ-SADE-8 (S15): yeni karakterde ızgara aynı zamanda seçici; kayıtlı karakterde yalnız gösterim. */}
-      {old ? <AlignmentGrid value={shown} start={old.baslangic} label={shown} bars /> : null}
+      {old ? <AlignmentGrid value={shown} start={old.baslangic} label={shown} bars reasons={sorted} /> : null}
       <table className="align-contrib"><tbody>
         {sorted.map((x) => (
           <tr key={`${x.kaynak}:${x.id}`}><td>{H.sources[x.kaynak]}: {x.gerekce[lang]}</td><td className="num">{H.law} {sign(x.duzen)} · {H.good} {sign(x.iyilik)}</td></tr>
@@ -449,11 +465,11 @@ function AlignmentStep(props: { c: SavedCharacter; setC: (f: (x: SavedCharacter)
       ) : (
         <>
           <p className="mute">{autoOnly ? H.autoOnly : H.pickHelp}</p>
-          <AlignmentPicker rec={rec} sel={sel} locked={autoOnly} value={shown} start={shown.baslangic}
-            onPick={(d, g) => props.setC((x) => ({ ...x, hizalanma: d === rec.d && g === rec.g ? newAlignment(computed, 'otomatik') : newAlignmentAt(d, g) }))} />
-          {!autoOnly && picked && <div className="align-actions"><button type="button" className="ghost" onClick={() => props.setC((x) => ({ ...x, hizalanma: newAlignment(computed, 'otomatik') }))}>{H.backAuto}</button></div>}
+          <AlignmentPicker rec={rec} sel={sel} locked={autoOnly} value={shown} start={shown.baslangic} edit={edit} reasons={sorted}
+            onPick={(d, g) => put(suggestedFor(d, g, computed))} />
+          {kind && (differs || !shown.kaydirma) && <div className="align-actions"><button type="button" className="ghost" onClick={() => put(suggestedFor(rec.d, rec.g, computed))}>{H.backAuto}</button></div>}
           {differs && <p className="mute">{H.differs}</p>}
-          <p className="mute">{H.chosen(H.kinds[picked ? 'kare' : 'otomatik'] ?? '')}</p>
+          <p className="mute">{H.chosen(H.kinds[kind ?? 'otomatik'] ?? '')}</p>
         </>
       )}
     </div>
