@@ -12,6 +12,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
 import { zeminAyir, bilesenler, figurler, figurTampon, kutu, kirp, hex } from './lib/zemin-kesim.mjs';
+// MAHSER-YOL-A: oyuna bağlanan iblis/melek jetonları (`boss-gorsel.json` `mahser`).
+const BAGLI = new Set(Object.keys(JSON.parse(fs.readFileSync('data/boss-gorsel.json', 'utf8')).mahser ?? {}));
 
 const args = process.argv.slice(2);
 const opt = (n) => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : undefined; };
@@ -99,7 +101,7 @@ if (!GRUP || GRUP === 'iblis') for (const ad of IBLIS) {
   if (!fs.existsSync(dosya)) { atlanan.push(`${id}: kaynak yok`); continue; }
   const r = await tekFigur(dosya);
   yaz(id, r.b);
-  veri.iblis[id] = { dosya: `boss/${id}.webp`, kaynak: path.basename(dosya), bagli: false, boyut: r.boyut, zemin: r.zemin };
+  veri.iblis[id] = { dosya: `boss/${id}.webp`, kaynak: path.basename(dosya), bagli: BAGLI.has(id), boyut: r.boyut, zemin: r.zemin };
   kontrol.iblis.push([id, r.b]);
   console.log(id, r.boyut.join('x'), `atılan ${r.atilanPx} px`);
 }

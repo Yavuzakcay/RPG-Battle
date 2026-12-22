@@ -1,16 +1,18 @@
 /**
  * Görev MAHSER-YOL-A PR2: canavar tabanlı kâğıt boss fikstürlerinin ölçümü (oyun verisi değil; 16 kayıt PR3'te).
- * `npx vite-node src/sim/tabanOlcumRun.ts -- [savaş] [--id cebin,hodbin,yavuz,duru] [--seviye 20] [--parti standart] [--tohum N] [--tabansiz] [--iz]`
+ * `npx vite-node src/sim/tabanOlcumRun.ts -- [savaş] [--id cebin,hodbin,yavuz,duru] [--seviye 20] [--parti standart] [--tohum N] [--tabansiz] [--iz] [--satir mahser-hodbin,mahser-yavuz]`
  * Çıktı: bossun karar süresi (telefon bütçesi `data/yapay-zeka.json` `butce`), kullandığı eylemler ve Elmas Kabuk "zırh" satırı.
  */
 import { smiteOlayi } from '../battle/elmasKabuk';
+import simBoss from '../../data/sim-boss.json';
+import { isKagitKey, kagitSheet } from '../app/sheetFoe';
 import { aiStats, resetAiStats } from '../battle/ai/preview';
 import aiData from '../../data/yapay-zeka.json';
 import { createMapBattle, planParticipants } from '../app/setup';
 import { currentActorId, execute, type Command } from '../battle';
 import { chooseCommand } from '../battle/ai';
 import type { BossProfil } from '../battle/bossProfil';
-import { loadClassData, loadMonsters } from '../data';
+import { getMonster, loadClassData, loadMonsters } from '../data';
 import { loadTrExtra } from '../i18n';
 import { seededRng } from '../rules/dice';
 import { contextFor, dispatch, GM_CONTEXT } from '../ui/session';
@@ -23,7 +25,8 @@ let args = process.argv.slice(2).filter((x) => x !== '--');
 const opt = (k: string, d: string): string => { const i = args.indexOf(k); if (i < 0) return d; const v = args[i + 1] ?? d; args = args.filter((_, j) => j !== i && j !== i + 1); return v; };
 const ids = opt('--id', 'cebin,hodbin,yavuz,duru').split(',');
 const level = Number(opt('--seviye', '20'));
-const parti = opt('--parti', 'standart');
+// PR3: `--satir mahser-hodbin,…` data/sim-boss.json satırının kadrosu (kâğıt boss + refakatçi) ve `--parti` (yoksa k18-fighter, 4 kişi).
+const satirlar = opt('--satir', ''); const parti = opt('--parti', satirlar ? 'k18-fighter' : 'standart');
 const ilk = Number(opt('--tohum', '1'));
 const tabansiz = args.includes('--tabansiz'); const iz = args.includes('--iz'); args = args.filter((x) => !x.startsWith('--'));
 const runs = Number(args[0] ?? 5) || 5;
@@ -36,15 +39,20 @@ const F: Record<string, { parti: string; sinif: string; alt?: string; profil: Bo
 };
 const B = (aiData as unknown as { butce: { telefonCarpan: number; ortMs: number; tekMs: number } }).butce;
 const yuzde = (a: number, b: number) => (b ? `%${Math.round((100 * a) / b)}` : '–');
-for (const id of ids) {
-  const f = F[id];
+type Satir = { id: string; seviye: number; normal: Record<string, number> };
+for (const satir of satirlar ? satirlar.split(',') : ids) {
+  const row = satirlar ? (simBoss.bosslar as unknown as Satir[]).find((b) => b.id === satir) : undefined;
+  if (satirlar && !row) throw new Error(`satır yok: ${satir}`);
+  const kagit = row && Object.keys(row.normal).find(isKagitKey); const kagitSh = kagit ? kagitSheet(kagit)! : undefined;
+  const id = kagitSh?.name ?? satir; const kadro = Object.entries(row?.normal ?? {}).filter(([k]) => !isKagitKey(k)).map(([m, count]) => ({ monster: getMonster(m), count }));
+  const f = kagitSh ? { parti, sinif: kagitSh.classId, profil: kagitSh.bossProfili! } as (typeof F)[string] : F[id];
   if (!f) throw new Error(`--id ${Object.keys(F).join(',')}`);
-  const sheet = { ...partyAt(level, f.parti).find((s) => s.classId === f.sinif)!, name: id, ...(f.alt ? { subclassId: f.alt } : {}), ...(tabansiz ? {} : { bossProfili: f.profil }) };
+  const sheet = kagitSh ?? { ...partyAt(level, f.parti).find((s) => s.classId === f.sinif)!, name: id, ...(f.alt ? { subclassId: f.alt } : {}), ...(tabansiz ? {} : { bossProfili: f.profil }) };
   const sure: number[] = []; const hepsi: number[] = []; const eylem: Record<string, number> = {};
   let saldiri = 0; let iska = 0; let isabet = 0; let sifir = 0; let ham = 0; let kesilen = 0; let islenen = 0; let muaf = 0; let kazanan = 0; let tur = 0; let sonSifir = false;
   for (let seed = ilk; seed < ilk + runs; seed++) {
     const rng = seededRng(seed);
-    let s = createMapBattle(planParticipants({ party: partyAt(level, parti).map((x, i) => ({ id: `k${i + 1}`, sheet: x })), enemies: [], sheetEnemies: [{ id: 'b', sheet }],
+    let s = createMapBattle(planParticipants({ party: partyAt(level, parti).map((x, i) => ({ id: `k${i + 1}`, sheet: x })), enemies: kadro, sheetEnemies: [{ id: 'b', sheet }],
       mapId: 'buzul-acik', variantId: 'gunduz' }), { mapId: 'buzul-acik', variantId: 'gunduz' }, rng);
     s = dispatch(s, { type: 'start_battle' }, rng, GM_CONTEXT);
     let st = s.state;
@@ -86,7 +94,7 @@ for (const id of ids) {
     if (st.status !== 'active' && !(st.combatants[bid] && st.combatants[bid]!.hp > 0)) kazanan++;
   }
   const ort = sure.reduce((n, x) => n + x, 0) / Math.max(1, sure.length); const max = Math.max(0, ...sure); const p95 = [...sure].sort((x, y) => x - y)[Math.max(0, Math.ceil(sure.length * 0.95) - 1)] ?? 0;
-  console.log(`${id}: ${runs} savaş, parti kazandı ${kazanan}, ort. tur ${(tur / runs).toFixed(1)} | boss kararı ${sure.length}, ort ${ort.toFixed(1)} ms (telefon ${(ort * B.telefonCarpan).toFixed(0)} / ${B.ortMs}), p95 ${p95.toFixed(0)} ms (telefon ${(p95 * B.telefonCarpan).toFixed(0)}), en uç ${max.toFixed(0)} ms (telefon ${(max * B.telefonCarpan).toFixed(0)} / ${B.tekMs})`);
+  console.log(`${satirlar ? satir : id}: ${runs} savaş, parti kazandı ${kazanan}, ort. tur ${(tur / runs).toFixed(1)} | boss kararı ${sure.length}, ort ${ort.toFixed(1)} ms (telefon ${(ort * B.telefonCarpan).toFixed(0)} / ${B.ortMs}), p95 ${p95.toFixed(0)} ms (telefon ${(p95 * B.telefonCarpan).toFixed(0)}), en uç ${max.toFixed(0)} ms (telefon ${(max * B.telefonCarpan).toFixed(0)} / ${B.tekMs})`);
   const genel = hepsi.reduce((n, x) => n + x, 0) / Math.max(1, hepsi.length);
   console.log(`  savaş geneli (bütün yaratıklar): karar ${hepsi.length}, ort ${genel.toFixed(1)} ms (telefon ${(genel * B.telefonCarpan).toFixed(0)} / ${B.ortMs})`);
   console.log(`  eylemler: ${Object.entries(eylem).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${k} ${n}`).join(', ')}`);

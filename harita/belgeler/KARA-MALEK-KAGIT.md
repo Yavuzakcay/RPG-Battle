@@ -3,11 +3,11 @@
 2026-12-22. Kural sürümü ve kayıt sürümü değişmedi. Yapay zekâ koduna, `data/monsters.json`'a, mevcut sim partilerine ve Mora/Tarvok/Hex kâğıtlarına dokunulmadı.
 Hepsi taslaktır, son kararı kullanıcı verir.
 
-**Durum:** yedi kâğıt oyunda ve taze partiye göre ayarlı. Kara'nın bitmeyen savaşları düzeldi (Görev KARA-MALEK-2, bölüm 3). Dinlenmesiz zincir için hedef eğriye yaklaşan bir kurulum bulundu, **karar bekliyor** (bölüm 4).
+**Durum:** yedi kâğıt oyunda ve taze partiye göre ayarlı. Kara'nın bitmeyen savaşları düzeldi (Görev KARA-MALEK-2, bölüm 3). Dinlenmesiz zincir için hedef eğriye yaklaşan bir kurulum bulundu, kullanıcı kabul etti; 100 zincirde altıncı kademe tam hedefte (bölüm 4). Zincir henüz oyuna bağlı değil.
 
 ## 1. Taze partiye karşı sonuç
 
-Parti: `boss-hedef-buyulu` (Mora ölçümünün 4 kişilik 20. seviye partisi, Longsword yerine Longsword +1). Harita Çöl, gündüz; Normal; eşliksiz. Altı hâl 40'ar savaş (tur sınırı 60), Kara 100 savaş (tur sınırı 40).
+Parti: `boss-hedef-buyulu` (Mora ölçümünün 4 kişilik 20. seviye partisi, Longsword yerine Longsword +1). Harita Çöl, gündüz; Normal; eşliksiz. Altı hâl 40'ar savaş (tur sınırı 60; **kural sürümü 164**), Kara 100 savaş (tur sınırı 40; **kural sürümü 169**).
 
 | Kademe | Hâl | Savaş | Kazanma % | Hedef % | Tur | Bitmeyen | Ölen + 0 HP | Boss canı (can eki) | Faz 2 |
 |---|---|---|---|---|---|---|---|---|---|
@@ -53,42 +53,67 @@ Sayılar `check:icerik`: çalışır / kısmi / çalışmıyor (hikâye özelli�
 
 Parti yapay zekâsının 0 hasar verecek saldırıyı seçmesi ve iki altıgen arasında gidip gelmesi ayrı görevde düzeltildi (YZ-BAGISIKLIK, kural sürümü 170; DENGE.md). O görevin kendi ölçümünde boş saldırı ve geri dönüş bitti, bitmeyen savaş azalmadı (eski Kara kurulumuyla, 20 savaşta 4 → 6). Bu belgedeki sayılar 170 öncesidir; 170'in Kara'nın oranını nasıl değiştirdiği burada ölçülmedi.
 
-## 4. Zincir: karar bekliyor
+## 4. Dinlenmesiz zincir (kullanıcı kabul etti)
 
-Hedef (birikimli): 90/80/70/50/40/30. Üç ayar düğmesiyle (can eki, Faz 2 canı, efsanevi çarpan) bu eğriye ulaşılamıyor.
-- **1. kademe** taze değerlerle tutuyor: Azurit 46/48.
-- **2. kademe** tutmuyor: Kızıl, can eki 30 / Faz 2 6d10 / çarpan 0,7 ile koşullu %35; düğmeler en alttayken (1 / 1d4 / 0,1) %75. Hedef %89.
-- **Düğmeler bütün kademelerde en altta**, dinlenmesiz 24 zincir:
+Altı renkli hâl art arda, arada hiç dinlenme yok. Kurulum kademeye bağlı, `data/boss-kademe.json` `malek-dinlenmesiz`:
+
+| Kademe | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|---|
+| Can eki | 50 | 25 | 10 | 1 | 1 | 1 |
+| Hâlin en yüksek büyü seviyesi | 7 | 7 | 6 | 5 | 4 | 3 |
+| Faz 2 geçici canı | 1d4 | 1d4 | 1d4 | 1d4 | 1d4 | 1d4 |
+| Efsanevi eylem hasar çarpanı | 0,1 | 0,1 | 0,1 | 0,1 | 0,1 | 0,1 |
+
+**Son ölçüm: 100 zincir, kural sürümü 169** (tohum 101–200, tur sınırı 40; biten savaşlar yalnız kazanılınca geçer, sınırda kalan savaş kayıp sayılır):
 
 | Savaştan sonra | 1 | 2 | 3 | 4 | 5 | 6 |
 |---|---|---|---|---|---|---|
 | Hedef (birikimli %) | 90 | 80 | 70 | 50 | 40 | 30 |
-| Ölçülen (birikimli %) | 100 | 88 | 33 | 13 | 0 | 0 |
-| Varışta parti canı % | 100 | 83 | 61 | 37 | 11 | – |
-| Varışta 5+ slot | 18,0 | 14,4 | 8,7 | 0,9 | 0,0 | – |
-| Varışta 7+ slot | 8,0 | 4,7 | 2,3 | 0,0 | 0,0 | – |
+| Ölçülen (birikimli %) | 99 | 99 | 91 | 81 | 51 | **30** |
+| Fark (puan) | +9 | +19 | +21 | +31 | +11 | 0 |
+| Varan partinin kazanması % | 99 | 100 | 92 | 89 | 63 | 59 |
+| 40 turda bitmeyen (sayı) | 0 | 0 | 6 | 0 | 18 | 17 |
+| Varışta parti canı % | 100 | 81 | 63 | 44 | 27 | 27 |
+| Varışta 5+ slot | 18,0 | 13,7 | 8,3 | 1,3 | 0,8 | 0,3 |
 
-**Neden:** parti yapay zekâsı kaynaklarını erken harcıyor. İlk savaşta 7+ slotlarının 3,3'ünü kullanıyor, 4. savaşa hiç 7+ slotla varmıyor. Parti tarafında veriden açılabilen bir "sona sakla" ayarı yok (`bossProfili.yz.kaynak` yalnız düşmana işler). Gerçek oyuncu daha idareli oynar, bu yüzden eğri oyuncular için olduğundan karamsardır.
+- İlk dört kademenin hedefin üstünde kalması **kullanıcı kabulüdür**; başka ayar turu yok. 5. kademe de 11 puan üstte.
+- 5. ve 6. kademedeki kayıpların çoğu bitmeyen savaştır (30 kaybın 18'i, 21 kaybın 17'si): iki tarafın da slotu bitmiş olur.
 
-Seçeneklerin karşılaştırma tablosu (dinlenme, tutumlu parti, parça gücü) ayrı ölçülüyor. Şunlar da zincir kararından sonra ölçülecek, çünkü zincirin son hâline bağlı: 100 başlangıçlık zincir, ters sıra, 6 kişilik parti, Legendary eşyalı parti ve büyülü silahsız parti.
+**Kurulumlar yan yana** (birikimli %; ilk üçü 24 zincir):
 
-## 5. Çekirdek güçleri
+| Kurulum | Kural sürümü | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|---|---|
+| A: düğmeler en altta (1 / 1d4 / 0,1) | 164 | 100 | 88 | 33 | 13 | 0 | 0 |
+| E: en altta + 8. ve 9. seviye yuvasız | 164 | 100 | 100 | 88 | 58 | 13 | 0 |
+| E: dengeli can eki, 8. ve 9. seviye yuvasız | 164 | 96 | 63 | 4 | 0 | 0 | 0 |
+| **Seçilen kurulum (100 zincir)** | 169 | 99 | 99 | 91 | 81 | 51 | 30 |
 
-| Güç | Durum | Nasıl kuruldu, ne eksik |
-|---|---|---|
-| Üç Tepki | kısmi | Her yaratığın turunda en çok bir tepki. "Turda en çok üç" sınırı motorda yok; ölçümde en çok 5 görüldü. |
-| Yakan Söz | kısmi | Efsanevi eylem (turda bir). Kâğıtta eylem taşıyıcısı yok; ölenin Zombie olarak kalkması planlı. |
-| Sözü Kesen | planlı | Slotsuz Counterspell ve karşı hasar için taşıyıcı yok. Ak ve Kara kendi Counterspell'ini slotla yapar. |
-| Kayma | kısmi | Bonus eylem yerine efsanevi eylem. |
-| Geri Tepen Kabuk | kısmi | Yalnız yakın vuruşta 4d6, tepki harcamaz; menzilli isabet ve ışınlanma planlı. |
-| Fısıltı Seli | kısmi | Recharge 5–6 yerine efsanevi eylem (turda bir). |
-| Felç Eden Dokunuş | kısmi | Büyü saldırısı yerine CON kurtarması. |
+**Zincirin sonunda Kara Malek** (kural sürümü 169, yalnız bilgi, ayar yapılmadı): altı hâli geçen 30 parti Kara'nın taze parti kurulumuyla (can eki 100) savaştı.
+
+| Kara'dan önce | Kazanan parti | Altıyı geçenlerin %'si | 100 zincirin %'si | Tur | Varışta can % | Varışta 5+ slot |
+|---|---|---|---|---|---|---|
+| Dinlenme yok | 0 / 30 | 0 | 0 | 6,5 | 30 | 0,0 |
+| Bir uzun dinlenme | 5 / 30 | 17 | 5 | 14,9 | 88 | 15,0 |
+
+- Uzun dinlenme ölüyü diriltmez: altıyı geçen partilerde toplam 7 ölü vardı, 30 partinin 7'si Kara'ya bir eksik çıktı. 0 candaki üye dinlenmeyle 1 canla kalkar.
+- Taze partide Kara %22; dinlenmiş zincir partisinde %17 (30 savaşta belirsizlik yaklaşık ±13 puan).
+
+**Kurulum henüz oyunda değil.** Kademe can eki, `enYuksekBuyu`, Faz 2 canı ve efsanevi çarpan yalnız ölçüm aracında uygulanır (`src/sim/kademeZincir.ts --zincir malek-dinlenmesiz`); oyunda her hâl kâğıdındaki taze parti değerleriyle gelir. **Dördü de zincir oyuna bağlanırken yapılacak.**
 
 Yaratık türü Humanoid kaldı: kâğıt düşmana Undead verecek alan yok.
 
 ## 6. Kullanım sayımı (savaş başına; altı hâl 40, Kara 100 savaş)
 
-Tablodaki Kara sütunu Yakan Söz düzeltmesinden önceki ölçümdür; sonrasında ışın 8,8, Kayma 3,3, Fısıltı Seli 5,0, Faz 2'ye geçiş 57/100.
+**Kara'nın efsanevi eylemleri, son hâl** (kural sürümü 169, 100 savaş; Yakan Söz ilk sırada):
+
+| | Yakan Söz | Işın | Fısıltı Seli | Kayma | Felç Eden Dokunuş |
+|---|---|---|---|---|---|
+| Savaş başına | 12,6 | 8,8 | 5,0 | 3,3 | 0,3 |
+| En az bir kez kullanıldığı savaş | 100 | 100 | 100 | 69 | 14 |
+
+Yakan Söz öne alınınca Kayma ve ışın kullanılmaya devam ediyor; Kayma seyrekleşti (9,9 → 3,3).
+
+Aşağıdaki tabloda altı renkli hâl kural sürümü 164'te; Kara sütunu Yakan Söz düzeltmesinden önceki ilk ölçümdür. Son hâlde Kara'nın Faz 2'ye geçişi 57/100.
 
 | | Azurit | Kızıl | Yeşim | Altın | Ak | Mor | Kara |
 |---|---|---|---|---|---|---|---|
@@ -118,7 +143,7 @@ Tablodaki Kara sütunu Yakan Söz düzeltmesinden önceki ölçümdür; sonrası
 ## 8. Not: "Malek Seferi" (bu görevde kurulmadı)
 
 Altı renkli hâl → uzun dinlenme durağı → teklif (anlatım; kabul = savaşsız "Lich Sonu", ret = devam) → Kara Malek. Yenilen son uzun dinlenmeye döner.
-Beklenen deneme sayısı: hedef oranlarla 3,3 zincir + 5 Kara. Ölçülen oranlarla Kara 4,8 deneme; zincir için sayı verilemiyor (24 zincirin hiçbiri bitmedi).
+Beklenen deneme sayısı: hedef oranlarla 3,3 zincir + 5 Kara. Ölçülen oranlarla (169) 3,3 zincir + 6 Kara (zincirden çıkan parti uzun dinlenmeyle %17; taze partiyle %22, 4,5 deneme).
 
 ## 9. Son kurulumlar
 

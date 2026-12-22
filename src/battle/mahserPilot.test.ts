@@ -1,0 +1,95 @@
+/**
+ * MAHSER-YOL-A pilot: Hodbin ve Yavuz kâğıtları (ayar katmanı, jeton, efsanevi vuruş) ve canavar tabanlı kâğıdın iki yapay zekâ kuralı
+ * (dost güçlendirmesi yalnız saldıramıyorken; Abjure Foes yalnız yeni hedefe).
+ */
+import { describe, expect, it } from 'vitest';
+import kayit from '../../data/kagit-dusmanlar.json';
+import boss from '../../data/boss-gorsel.json';
+import { createMapBattle, planParticipants } from '../app/setup';
+import { kagitSheet, sheetFoeCombatant } from '../app/sheetFoe';
+import { getMonster } from '../data';
+import { seededRng } from '../rules/dice';
+import { partyAt } from '../sim/balance';
+import { contextFor, dispatch, GM_CONTEXT, type Session } from '../ui/session';
+import type { BattleEvent, BattleState, Combatant } from '.';
+import { chooseCommand, scoredCandidates } from './ai';
+import { legendaryOf } from './boss';
+import { bossGorsel } from './bossFazlar';
+
+const TABANLI = Object.entries(kayit.kagitlar as unknown as Record<string, { sheet: { bossProfili?: { canavarTabani?: unknown } } }>)
+  .filter(([, k]) => k.sheet.bossProfili?.canavarTabani).map(([k]) => k);
+const kur = (k: string): Combatant => sheetFoeCombatant(kagitSheet(`kagit:${k}`)!, { id: 'b' });
+function savas(k: string): Session {
+  const s = createMapBattle(planParticipants({ party: partyAt(20, 'k18-fighter').map((x, i) => ({ id: `k${i + 1}`, sheet: x })), enemies: [{ monster: getMonster('erinyes'), count: 1 }],
+    sheetEnemies: [{ id: 'b', sheet: kagitSheet(`kagit:${k}`)! }], mapId: 'buzul-acik', variantId: 'gunduz' }), { mapId: 'buzul-acik', variantId: 'gunduz' }, seededRng(3));
+  return dispatch(s, { type: 'start_battle' }, seededRng(3), GM_CONTEXT);
+}
+const bossOf = (s: BattleState): Combatant => Object.values(s.combatants).find((c) => c.bossProfil)!;
+const sirada = (s: BattleState, ek: Partial<Combatant> = {}): BattleState => {
+  const b = bossOf(s);
+  return { ...s, turnIndex: s.order.indexOf(b.id), combatants: { ...s.combatants, [b.id]: { ...b, ...ek } } };
+};
+const parti = (s: BattleState) => Object.values(s.combatants).filter((c) => c.side === 'party');
+/** Partiyi bossun `uzak` altıgen soluna dizer. */
+const diz = (s: BattleState, uzak: number): BattleState => {
+  const b = bossOf(s);
+  const at = { col: 14, row: 5 };
+  const yer = Object.fromEntries(parti(s).map((c, i) => [c.id, { ...c, pos: { col: at.col - uzak, row: 3 + i } }]));
+  return { ...s, combatants: { ...s.combatants, ...yer, [b.id]: { ...s.combatants[b.id]!, pos: at } } };
+};
+
+describe('pilot kâğıtları', () => {
+  it('jeton bağlı; efsanevi vuruşun saldırı adı kâğıdın saldırılarında', () => {
+    expect(TABANLI).toEqual(expect.arrayContaining(['hodbin', 'yavuz']));
+    for (const k of TABANLI) {
+      const c = kur(k); const p = c.bossProfil!;
+      expect(c.avatar.src, k).toBe(bossGorsel(p.gorsel!)!.dosya);
+      expect(Object.keys(boss.mahser), k).toContain(p.gorsel);
+      for (const a of p.efsanevi?.actions ?? []) if (a.kind === 'strike') expect(c.attacks.map((x) => x.name), `${k} ${a.id}`).toContain(a.attack);
+    }
+  });
+  it('ayarlar kaydın kendisinde: Hodbin tabanın canı + 100 ve 3 hak; Pit Fiend değişmez', () => {
+    expect(kur('hodbin').maxHp).toBe(getMonster('pit-fiend').hp + 100);
+    expect(legendaryOf(savas('hodbin').state, bossOf(savas('hodbin').state))?.uses).toBe(3);
+    expect(kur('yavuz').attacksPerAction).toBe(3);
+  });
+  it('efsanevi vuruş yalnız silahın kendisi: sınıf eki (Radiant Strikes, Smite) işlemez', () => {
+    let vurus = 0;
+    for (let seed = 1; seed <= 12 && vurus < 3; seed++) {
+      let s = savas('hodbin'); const st0 = diz(s.state, 1);
+      const p0 = parti(st0)[0]!; s = { ...s, state: { ...st0, turnIndex: st0.order.indexOf(p0.id) } };
+      const r = dispatch(s, { type: 'end_turn', actorId: p0.id }, seededRng(seed), contextFor(s.state, p0.id));
+      const ev: BattleEvent[] = r.events.slice(s.events.length);
+      const i = ev.findIndex((e) => e.type === 'legendary_used');
+      expect(i).toBeGreaterThanOrEqual(0);
+      for (const e of ev.slice(i)) {
+        if (e.type !== 'attack_resolved' || !e.hit || e.actorId !== bossOf(s.state).id) continue;
+        vurus++;
+        expect((e.extra ?? []).map((x) => [x.type, x.rolls.length])).toEqual([['radiant', e.critical ? 12 : 6]]);
+      }
+      expect(ev.some((e) => e.type === 'spell_cast')).toBe(false);
+    }
+    expect(vurus).toBeGreaterThan(0);
+  });
+});
+
+describe('tabanlı kâğıdın yapay zekâ kuralları', () => {
+  it('saldırabilecekken eylemini Bless\'e harcamaz; tabansız aynı kâğıt eski kuralla atar', () => {
+    const s = sirada(diz(savas('hodbin').state, 4));
+    const ilkEylem = (st: BattleState) => { const c = chooseCommand(st); return c.type === 'cast_spell' ? c.spellName : c.type; };
+    expect(ilkEylem(s)).not.toBe('Bless');
+    const b = bossOf(s);
+    const eski = sirada(s, { tabanId: undefined, concentration: undefined, features: [], economy: { ...b.economy, bonus: true } });
+    expect(ilkEylem(eski)).toBe('Bless');
+  });
+  it('Abjure Foes: etkisi sürerken, hedefler korkmuşken ya da menzilde kimse yokken aday değil', () => {
+    const s = sirada(diz(savas('hodbin').state, 4)); const b = bossOf(s);
+    const key = b.features!.find((f) => f.effect.kind === 'abjure')!.key;
+    const aday = (st: BattleState) => scoredCandidates(st, bossOf(st)).scored.some((x) => x.cmd.type === 'use_feature' && x.cmd.feature === key);
+    const partiye = (p: (c: Combatant, i: number) => Partial<Combatant>): BattleState => ({ ...s, combatants: { ...s.combatants, ...Object.fromEntries(parti(s).map((c, i) => [c.id, { ...c, ...p(c, i) }])) } });
+    expect(aday(s)).toBe(true);
+    expect(aday(partiye((_, i) => (i ? {} : { effects: [{ id: `${key}-${b.id}`, name: 'Abjure Foes', sourceId: b.id, until: 99 }] })))).toBe(false);
+    expect(aday(partiye(() => ({ conditions: ['Frightened'] })))).toBe(false);
+    expect(aday(diz(s, 13))).toBe(false);
+  });
+});

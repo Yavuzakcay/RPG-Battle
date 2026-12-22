@@ -2,6 +2,31 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## KARA-MALEK-2: Kara'nın kilidi ve dinlenmesiz zincir kurulumu (2026-12-23; yalnız veri ve ölçüm aracı, kural ve kayıt sürümü aynı)
+
+- **Kara'nın bitmeyen savaşları:** neden efsanevi liste sırasıydı; listede ilk uygun eylem seçildiği için tek düşman kalınca Yakan Söz hiç gelmiyordu. Yakan Söz ilk sıraya alındı, can eki 300 → 100. 100 savaşta %22, 1 bitmeyen (kullanıcı kabulü).
+- **Zincirde dinlenme yok** (kullanıcı kararı). Seçilen kurulum `data/boss-kademe.json` `malek-dinlenmesiz`: can eki 50/25/10/1/1/1, en yüksek büyü seviyesi 7/7/6/5/4/3, Faz 2 1d4, efsanevi çarpan 0,1.
+- **100 zincir** (kural sürümü 169): birikimli %99/99/91/81/51/30, hedef 90/80/70/50/40/30. İlk dört kademenin hedefin üstünde kalması kullanıcı kabulü; başka ayar turu yok.
+- **Zincirin sonunda Kara:** dinlenmeden 0/30, bir uzun dinlenmeyle 5/30. Yalnız bilgi.
+- **Zincir oyuna bağlanırken yapılacak:** kademe can eki, `enYuksekBuyu`, Faz 2 canı ve efsanevi çarpan şimdilik yalnız ölçüm aracında (`src/sim/kademe.ts`).
+- **Etiket:** Kara ve zincir 169'da, altı renkli hâlin taze ölçümü 164'te. 170'te yeniden ölçülmedi.
+- **Sonra:** Ak'ın duvarı ve Kara'nın Time Stop'u veriyle açılmıyor; ayrı görev YZ-DUVAR-ZAMAN (kural sürümü 172).
+
+## MAHSER-YOL-A PR3 pilot: Hodbin ve Yavuz ayarı (2026-12-22; kural sürümü 165 aynı, SAVE_VERSION aynı)
+
+- **Yapay zekâ (yalnız `canavarTabani` olan kâğıt):** bu tur hazır yeteneği ya da erişebileceği bir düşman varken eylemini Bless'e harcamaz. Abjure Foes yalnız etkisi hiçbir düşmanda sürmüyorsa ve menzilde
+  korkmamış, bağışık olmayan en az iki düşman (tek düşman kaldıysa bir) varsa aday. Dört senaryonun karar imzası aynı (Çöl 833c031f, Kale 88f70c51, Mağara eee527e1, Orman 92d76562).
+- **Hodbin:** +100 HP (437), turda 3 efsanevi hak, eylem Taç Kıran. Vuruş canavar saldırısı yolundan gider: sınıf ekleri (Radiant Strikes, Smite) işlemez. Önceki denemede (%7, 30 tohum) işliyordu.
+  Diğer 7 iblis aynı şablonla başlar (`harita/belgeler/BOSS-PROFIL-SEMA.md`).
+- **Yavuz:** 16. seviye %19 verdi; tek ek tur can ekiyle: −50 HP (247). `canEk` artık −200…500 (0 olmaz).
+- **Sonuç (100 tohum):** Hodbin kadrosu %15 (hedef %5–15), tek başına %1; Yavuz kadrosu %31 (hedef %25–35), tek başına %69. Tablo ve katkı payları `DENGE.md`.
+- **Süre (telefon tahmini, kadroyla 8'er savaş, boş makine; ort. / p95 / en uzun ms):** Hodbin 152 / 628 / 1012, Yavuz 177 / 592 / 1128. Hodbin'in 2911 ms'lik yürüyüşü adım maliyeti önbelleğinin
+  aynı savaşçının iki kopyası arasında silinmesindendi; ayrıca yaratığa bağlı alanın gövde sorusu durum başına bir kez (`movement.ts`, `zones.ts`; sonuç aynı).
+- **Ayar sırası:** yapay zekâ hatası → can eki → efsanevi eylem → sınıf seviyesi (11–20); kayıt başına en çok 2 tur, deneme 30, son ölçüm 100 tohum.
+- **Jeton:** `boss-gorsel.json` `mahser` bölümü (`iblis-hodbin`, `melek-cesaret`); görsellere dokunulmadı. Dungeondex boss listesine eklenmedi (istenmedi).
+- **Ölçüm aracı:** `sim:boss -- --katki` (`src/sim/katki.ts`).
+- **Test listesi:** altı eski kâğıt boss regresyonu canavar tabanlı kâğıtları gezmez (kayıtlar altınlardan sonra eklendi); altınlar değişmedi.
+- **Doğrulama:** typecheck, build (ana parça 464,01 kB / 500); motor, kural ve veri 5498 geçti, 1 atlandı; 64 regresyon dosyası 326/326. Tam `npm test` çalıştırılmadı; `check:harita` ve `check:ses`: dokunulmadı.
 ## YZ-BAGISIKLIK: yapay zekâ boş saldırmaz, bıraktığı yere dönmez (2026-12-22; kural sürümü 170, SAVE_VERSION 43 aynı)
 
 - **Kapsam (kullanıcı kararı):** yalnız yapay zekâ kararı, iki taraf, genel kural; yaratık adına özel kod yok. Oyuncu komutları ve motor kuralları aynı. 167 ve 168 başka işlere ayrıldı.
