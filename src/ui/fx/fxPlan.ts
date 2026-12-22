@@ -19,6 +19,7 @@ import type { ActiveEffect, BattleEvent, BattleState, Combatant, SpellZone } fro
 import { govde165 } from '../../battle/mesafe165';
 import { mesafe166On } from '../../battle/mesafe166';
 import { tokenScaleAt } from '../tokenSize';
+import { flameBody, planFlames, type Flame, type FlameSpec } from './flames';
 import { M as CANAVAR, auraNature, monsterFx, zoneNature, type AuraNature } from './monsterFx';
 
 export interface FxSprite {
@@ -75,7 +76,9 @@ export interface FxShot {
   cone?: boolean;
   /** EFEKT-KESIM-1: ejderha nefesi (`nefes` tablosu). Çizgide `scale` kalınlıktır (altıgen eni katı); konide şekil sprite'ın alfasında (kırpma yok). */
   breath?: boolean;
-  /** EFEKT-KESIM-1b: aynı sprite bu altıgenlerin her birinde, kendi gecikmesiyle (serbest şekilli ya da çok noktalı alan; bütçede tek efekt). */
+  /** EFEKT-KESIM-1c: serbest şekilli alan alevi: kor tabanı (`hexes`) ve üstünde öncelik sıralı alevler (her biri bütçede bir animasyon). */
+  fire?: { hexes: Offset[]; flames: Flame[]; body: ReturnType<typeof flameBody>; kor: { taban: string; koz: string; opaklik: number } };
+  /** EFEKT-KESIM-1b: aynı sprite bu altıgenlerin her birinde, kendi gecikmesiyle (çok noktalı alan: Meteor Swarm; bütçede tek efekt). */
   points?: Array<{ at: Offset; delay: number }>;
   /** Kuyruk E2: bağ çizgisi (`from`→`to`, sprite yok sayılır). */
   link?: boolean;
@@ -97,9 +100,9 @@ export interface SpellFx { yol: 'mermi' | 'isin' | 'hedef' | 'kendi' | 'alan' | 
   /** GORSEL-KUCUK-ISLER: yalnız etkilenen hedefte (kurtarmada başarısız, isabet, etki kazanan); `yerine`: bu büyünün genel
    *  efekti (iyileşme, koruma, darbe) çizilmez, kendi efekti onun yerine. `isinlan` yolu: sprite çıkışta ve varışta. */
   basarisiz?: boolean; yerine?: boolean;
-  /** EFEKT-KESIM-1b: serbest şekilli / çok noktalı alan. `yaricapFt`: altıgenler bu yarıçapta parçalarla kaplanır (`coverPoints`; Meteor Swarm);
-   *  yoksa altıgen başına bir parça (Fire Storm; `olcek`, `ankraj` parçanın). `sprite` yoksa büyünün kendi sprite'ı; `araMs` parçalar arası gecikme. */
-  dose?: { yaricapFt?: number; sprite?: string; olcek?: number; ankraj?: number; araMs: number; opaklik?: number } }
+  /** Alan parçalarla kaplanır. `yaricapFt` (Meteor Swarm): bu yarıçapta parçalar (`coverPoints`), `sprite` yoksa büyünün kendi sprite'ı, `araMs`
+   *  parçalar arası gecikme. `alev` + `kor` (EFEKT-KESIM-1c, Fire Storm): kor tabanı üstünde büyük örtüşen alevler (`flames.ts`). */
+  dose?: { yaricapFt?: number; sprite?: string; araMs?: number; alev?: FlameSpec; kor?: { taban: string; koz: string; opaklik: number } } }
 export const SPELL_FX = (baglama as unknown as { buyu?: Record<string, SpellFx> }).buyu ?? {};
 /** GORSEL-KUCUK-ISLER: bu büyünün kendi efekti genel efektin yerine geçer (`yerine`). */
 const replaces = (label: string | undefined): boolean => !!label && !!SPELL_FX[spellSlug(label)]?.yerine;
@@ -160,10 +163,14 @@ const centroid = (hexes: Offset[]): Offset => {
 export const CONTENT = (baglama as unknown as { alanIcerik: Record<string, number> }).alanIcerik;
 /** Alan efektinin ölçeği: eski ölçek, ama içerik en uzak altıgenin merkezine (`r` altıgen) ulaşacak kadar (çizimde kare = ölçek × 0,75 altıgen eni). */
 const coverScale = (s: FxSprite, base: number, r: number): number => (CONTENT[s.id] ? Math.max(base, (2 * r * (Math.sqrt(3) / 2)) / (0.75 * CONTENT[s.id]!)) : base);
+/** EFEKT-KESIM-1c: büyük alanda (`buyukAlan.yaricap` 5 ft altıgenden geniş) opaklık sınırı. */
+const BIG = (baglama as unknown as { buyukAlan: { yaricap: number; opaklik: number } }).buyukAlan;
+const bigArea = (r: number, src: HexScaleSrc): { alpha?: number } => (r > linearHexesAt(BIG.yaricap, src) + 1e-9 ? { alpha: BIG.opaklik } : {});
 /** Alan patlamasının yeri ve ölçeği. Küpte nişan kenarda olabilir: merkez alanın ortası. Yarıçap merkezden en uzak altıgene (harita kenarında kesilen küre tam boy). */
-export function areaSpot(s: FxSprite, hexes: Offset[], aim: Offset | undefined, shape: string | undefined): { at: Offset; scale: number } {
+export function areaSpot(s: FxSprite, hexes: Offset[], aim: Offset | undefined, shape: string | undefined, src: HexScaleSrc): { at: Offset; scale: number; alpha?: number } {
   const at = (shape !== 'cube' && aim) || centroid(hexes);
-  return { at, scale: coverScale(s, 2 * radiusOf(hexes.length) + 1.2, Math.max(0, ...hexes.map((h) => distance(at, h)))) };
+  const r = Math.max(0, ...hexes.map((h) => distance(at, h)));
+  return { at, scale: coverScale(s, 2 * radiusOf(hexes.length) + 1.2, r), ...bigArea(r, src) };
 }
 /** `points` parçalarının en çok bu kadar farklı gecikmesi olur (çizimde gecikme başına tek animasyon). */
 const PHASES = 4;
@@ -222,7 +229,7 @@ export function fxShots(events: BattleEvent[], before: BattleState, stagger = 12
       return;
     }
     const s = sp(alanOf(type));
-    if (s) push(s, areaSpot(s, hexes, aim, shape));
+    if (s) push(s, areaSpot(s, hexes, aim, shape, before));
   };
   // Kuyruk E2: bu olaylardaki bağlı büyüler (kimlik → büyücü, alan, hedefler); bağlı büyünün alanı genel patlamayla yinelenmez.
   const spells = collectSpells(events);
@@ -421,18 +428,21 @@ function spellShots(id: string, u: SpellUse, before: BattleState, push: Push, pu
     }
     case 'alan':
     case 'gokten': {
-      if (u.area && f.dose) {
-        // EFEKT-KESIM-1b: Fire Storm'un seçilen altıgenleri, Meteor Swarm'un dört noktası: alan parçalarla kaplanır.
+      if (u.area && f.dose?.alev && f.dose.kor) {
+        // EFEKT-KESIM-1c: Fire Storm: seçilen şekilde kor tabanı, üstünde altıgenlerin üçte birinden çıkan alevler.
+        const { alev, kor } = f.dose;
+        push(s, { at: u.area.hexes[0]!, scale: 1, fire: { hexes: u.area.hexes, flames: planFlames(u.area.hexes, alev), body: flameBody(alev), kor } });
+      } else if (u.area && f.dose?.yaricapFt) {
+        // EFEKT-KESIM-1b: Meteor Swarm'un dört noktası: alan parçalarla kaplanır.
         const ds = f.dose.sprite ? sp(f.dose.sprite) : s;
-        const { points, radius } = f.dose.yaricapFt ? coverPoints(u.area.hexes, Math.max(1, Math.round(ftToHex(f.dose.yaricapFt, before)))) : { points: u.area.hexes, radius: 0 };
-        const wait = f.dose.araMs;
+        const { points, radius } = coverPoints(u.area.hexes, Math.max(1, Math.round(ftToHex(f.dose.yaricapFt, before))));
+        const wait = f.dose.araMs ?? 0;
         if (ds) {
-          push(ds, { at: points[0]!, points: points.map((at, i) => ({ at, delay: (radius ? i % PHASES : (at.col * 3 + at.row * 5) % PHASES) * wait })), scale: f.dose.olcek ?? coverScale(ds, 2 * radius + 1.2, radius),
-            ...(f.dose.ankraj !== undefined ? { anchor: f.dose.ankraj } : {}), ...(f.dose.opaklik !== undefined ? { alpha: f.dose.opaklik } : {}), ...tint });
+          push(ds, { at: points[0]!, points: points.map((at, i) => ({ at, delay: (i % PHASES) * wait })), scale: coverScale(ds, 2 * radius + 1.2, radius), ...bigArea(radius, before), ...tint });
         }
       } else if (u.area && !f.hedefBasina) {
-        const a = areaSpot(s, u.area.hexes, u.area.aim, u.area.shape);
-        push(s, { at: a.at, scale: f.olcek ?? a.scale, ...tint });
+        const a = areaSpot(s, u.area.hexes, u.area.aim, u.area.shape, before);
+        push(s, { ...a, scale: f.olcek ?? a.scale, ...tint });
       }
       if (u.area && !f.hedefBasina) break;
       const list = targets.length ? targets : u.actorId ? [u.actorId] : [];

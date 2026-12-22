@@ -13,6 +13,7 @@ import { seededRng } from '../../rules/dice';
 import { distance, type Offset } from '../../rules/hex';
 import { ftToHex } from '../../rules/hexScale';
 import { field } from './e2Verify';
+import { flameOverflow, planFlames, type FlameSpec } from './flames';
 import { B, CONTENT, FX, NEFES, SPELL_FX, areaSpot, breathSprite, coverPoints, fxShots, groundFx, summonSprite } from './fxPlan';
 
 const sheets = (kesim as unknown as { sayfalar: Record<string, { adlar: string[]; atla?: string[] }> }).sayfalar;
@@ -114,12 +115,48 @@ describe('EFEKT-KESIM-1b: alan efekti alanın bütün altıgenlerini kaplar', ()
     const area = r.events.find((e): e is Extract<BattleEvent, { type: 'spell_cast' }> => e.type === 'spell_cast')!.area!;
     return { hexes: area.hexes, shots: fxShots(r.events, s) };
   }
-  it('Fire Storm: seçilen her altıgende bir parça, en çok dört farklı gecikme', () => {
-    const secim = [o(8, 2), o(9, 2), o(10, 3), o(11, 3), o(12, 4), o(12, 5), o(12, 6), o(13, 6), o(14, 7)];
-    const shot = cast('Fire Storm', { targetHexes: secim }).shots.find((s) => s.points)!;
-    expect(shot.sprite.id).toBe('fire-storm');
-    expect(shot.points!.map((p) => `${p.at.col},${p.at.row}`).sort()).toEqual(secim.map((h) => `${h.col},${h.row}`).sort());
-    expect(new Set(shot.points!.map((p) => p.delay)).size).toBeLessThanOrEqual(4);
+  const BLOK = Array.from({ length: 40 }, (_, k) => o(8 + (k % 8), 2 + Math.floor(k / 8)));
+  const YILAN = [o(8, 2), o(9, 2), o(10, 3), o(11, 3), o(12, 4), o(12, 5), o(12, 6), o(13, 6), o(14, 7), o(15, 7), o(16, 8), o(17, 8)];
+  const ALEV = (SPELL_FX['fire-storm']!.dose as { alev: FlameSpec }).alev;
+  it('Fire Storm (1c): altıgenlerin yaklaşık üçte birinden örtüşen alev; boy 1,6–2,6 altıgen, taşma en çok yarım altıgen, sayı sınırlı', () => {
+    for (const secim of [BLOK, YILAN, BLOK.slice(0, 9), YILAN.slice(0, 5)]) {
+      const shot = cast('Fire Storm', { targetHexes: secim }).shots.find((s) => s.fire)!;
+      const { flames, hexes } = shot.fire!;
+      expect(hexes).toHaveLength(secim.length);
+      expect(flames).toHaveLength(Math.min(ALEV.enCok, Math.round(secim.length * ALEV.oran)));
+      expect(new Set(flames.map((f) => `${f.at.col},${f.at.row}`)).size).toBe(flames.length);
+      for (const f of flames) {
+        expect(flameOverflow(f, hexes, ALEV.siluet)).toBeLessThanOrEqual(ALEV.tasma);
+        const en = f.size * 0.71;
+        expect(en).toBeGreaterThanOrEqual(ALEV.enAz - 0.01);
+        expect(en).toBeLessThanOrEqual(ALEV.en[1] + 0.01);
+        expect(f.delay).toBeGreaterThanOrEqual(0);
+        expect(f.delay).toBeLessThanOrEqual(300);
+      }
+    }
+    // Duvar kâğıdı değil: boy, gecikme, ayna ve durağan kare değişir; aynı seçim hep aynı görünür.
+    const a = planFlames(BLOK, ALEV);
+    expect(new Set(a.map((f) => f.delay)).size).toBeGreaterThan(5);
+    expect(new Set(a.map((f) => f.size.toFixed(2))).size).toBeGreaterThan(4);
+    expect(new Set(a.map((f) => f.flip)).size).toBe(2);
+    expect(new Set(a.map((f) => f.still)).size).toBeGreaterThan(1);
+    expect(planFlames(BLOK, ALEV)).toEqual(a);
+  });
+  it('Fire Storm (1c): küçük seçimde tek büyük alev; sayı sınırına takılan geniş alanda alevler büyük', () => {
+    const { flames } = cast('Fire Storm', { targetHexes: [o(11, 5), o(12, 5), o(12, 6)] }).shots.find((s) => s.fire)!.fire!;
+    expect(flames).toHaveLength(1);
+    expect(flames[0]!.size * 0.71).toBeGreaterThan(1.6);
+    expect(planFlames([o(5, 5)], ALEV)).toHaveLength(1);
+    // 3 ft ızgarada tam alan 111 altıgen: iç alevler en az 2,1 altıgen.
+    const genis = planFlames(Array.from({ length: 111 }, (_, k) => o(3 + (k % 12), 3 + Math.floor(k / 12))), ALEV);
+    expect(genis).toHaveLength(ALEV.enCok);
+    expect(genis.filter((f) => f.size * 0.71 >= 2.09).length).toBeGreaterThan(ALEV.enCok / 2);
+  });
+  it('1c: yarıçapı 6 altıgenden büyük alan patlaması en çok %65 opak; küçüğünde sınır yok', () => {
+    const alpha = (name: string, x: object) => cast(name, x).shots.find((s) => CONTENT[s.sprite.id] && s.at)!.alpha;
+    for (const name of ['Sunburst', 'Freezing Sphere', 'Circle of Death']) expect(alpha(name, { targetHex: o(12, 5) }), name).toBe(0.65);
+    expect(alpha('Meteor Swarm', { targetHexes: [o(3, 2), o(17, 2), o(3, 9), o(17, 9)] })).toBe(0.65);
+    for (const name of ['Fireball', 'Shatter', 'Weird']) expect(alpha(name, { targetHex: o(12, 5) }), name).toBeUndefined();
   });
   it('Meteor Swarm: patlamalar dört noktanın alanını kaplar, meteorlar yine hedeflerde', () => {
     const { hexes, shots } = cast('Meteor Swarm', { targetHexes: [o(3, 2), o(17, 2), o(3, 9), o(17, 9)] });
@@ -143,7 +180,7 @@ describe('EFEKT-KESIM-1b: alan efekti alanın bütün altıgenlerini kaplar', ()
     expect(points.length).toBeLessThanOrEqual(4);
     expect(radius).toBeGreaterThan(1);
     for (const h of line) expect(points.some((p) => distance(p, h) <= radius)).toBe(true);
-    expect(areaSpot({ id: 'yok' } as never, [o(5, 5)], o(5, 5), 'sphere').scale).toBe(3.2);
+    expect(areaSpot({ id: 'yok' } as never, [o(5, 5)], o(5, 5), 'sphere', null).scale).toBe(3.2);
   });
   it('Sigma ejderhasının attr20-cha aurası çizilmez, öteki auralar çizilir', () => {
     const s = arena('sigmadrake');

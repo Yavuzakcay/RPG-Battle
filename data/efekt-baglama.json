@@ -116,7 +116,7 @@
     "flame-strike": { "yol": "gokten", "sprite": "gokten-sutun", "ton": "#ff9a50" },
     "conjure-celestial": { "yol": "gokten", "sprite": "gokten-sutun" },
     "divine-word": { "yol": "gokten", "sprite": "gokten-sutun", "hedefBasina": true },
-    "meteor-swarm": { "yol": "gokten", "sprite": "gokten-meteor", "hedefBasina": true, "dose": { "yaricapFt": 40, "sprite": "alan-fireball", "araMs": 220, "opaklik": 0.8 } },
+    "meteor-swarm": { "yol": "gokten", "sprite": "gokten-meteor", "hedefBasina": true, "dose": { "yaricapFt": 40, "sprite": "alan-fireball", "araMs": 220 } },
     "storm-of-vengeance": { "yol": "gokten", "sprite": "gokten-yildirim" },
     "ice-storm": { "yol": "alan", "sprite": "alan-buz" },
     "spiritual-weapon": { "yol": "hedef", "sprite": "ruh-balta", "ton": "#fff0b0" },
@@ -208,7 +208,10 @@
     "acid-splash": { "yol": "alan", "sprite": "acid-splash" },
     "vitriolic-sphere": { "yol": "alan", "sprite": "vitriolic-sphere" },
     "circle-of-death": { "yol": "alan", "sprite": "circle-of-death" },
-    "fire-storm": { "yol": "alan", "sprite": "fire-storm", "dose": { "olcek": 2.3, "ankraj": 0.93, "araMs": 60 } },
+    "fire-storm": { "yol": "alan", "sprite": "fire-storm", "dose": {
+      "alev": { "oran": 0.33, "enCok": 10, "en": [1.6, 2.6], "enAz": 1.4, "kayma": 0.25, "tasma": 0.5, "gecikmeMs": 300, "sabit": [2, 3, 4],
+        "siluet": [null, [0.32, 0.77], [0.21, 0.71], [0.23, 0.76], [0.15, 0.8], [0.14, 0.85], [0.17, 0.84], [0.14, 0.82], [0.18, 0.81], [0.21, 0.77]] },
+      "kor": { "taban": "#c22e0a", "koz": "#ff8a24", "opaklik": 0.6 } } },
     "freezing-sphere": { "yol": "alan", "sprite": "freezing-sphere" },
     "shatter": { "yol": "alan", "sprite": "shatter" },
     "sunburst": { "yol": "alan", "sprite": "sunburst" },
@@ -235,6 +238,7 @@
     "hideous-laughter": { "yol": "hedef", "sprite": "hideous-laughter", "olcek": 2.8, "basarisiz": true },
     "wish": { "yol": "kendi", "sprite": "wish", "olcek": 3 }
   },
+  "buyukAlan": { "_not": "EFEKT-KESIM-1c: yarıçapı bu kadar 5 ft altıgenden büyük alan patlaması en çok bu opaklıkta çizilir (patlama anında jetonlar seçilsin).", "yaricap": 6, "opaklik": 0.65 },
   "alanIcerik": {
     "_not": "EFEKT-KESIM-1b: alan sprite'ında içeriğin yarıçapı (kare yarısına oran; node scripts/efekt-icerik.mjs). Alan efekti, içeriği alanın en uzak altıgenine ulaşacak kadar büyütülür (küçültülmez). Tabloda olmayan sprite eski ölçekte.",
     "alan-ates": 0.6, "alan-yildirim": 0.63, "alan-isik": 0.63, "alan-nekrotik": 0.93, "alan-psisik": 0.82, "alan-kuvvet": 0.81, "alan-ses": 0.88, "alan-buz": 0.73, "alan-asit": 0.73, "alan-zehir": 0.8, "alan-toprak": 0.82, "alan-fireball": 0.87, "alan-gokgurultu": 0.92, "acid-splash": 0.83, "vitriolic-sphere": 0.8, "circle-of-death": 1.01, "fire-storm": 0.87, "freezing-sphere": 0.8, "shatter": 0.85, "sunburst": 0.75, "weird": 0.89, "moral-huzur": 0.77, "gokten-sutun": 0.93, "gokten-yildirim": 0.98

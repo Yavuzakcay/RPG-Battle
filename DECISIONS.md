@@ -2,6 +2,23 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## EFEKT-KESIM-1c: Fire Storm büyük örtüşen alevlerle, büyük alanlarda opaklık sınırı (2026-12-22; yalnız görünüm, kural ve kayıt sürümü değişmedi)
+
+- **Fire Storm:** 1b'nin altıgen başına alevi kalktı (duvar kâğıdı gibi görünüyordu). Seçilen şekle kırpılmış, yumuşak kenarlı kor tabanı; üstünde altıgenlerin yaklaşık üçte birinden çıkan alevler
+  (`src/ui/fx/flames.ts`, ayar `buyu.fire-storm.dose.alev`/`kor`). Yer, boy (1,6–2,6 altıgen en), ayna ve 0–300 ms gecikme altıgenden hash ile: aynı seçim hep aynı görünür. Öndeki satır üstte çizilir;
+  bunun için alevler normal karışımda.
+- **Taşma:** alevin görünen gövdesi (ölçülmüş silüet) şeklin dışına en çok yarım altıgen taşar. Sığmayan alev önce içeri çekilir, sonra küçülür; tek sıra şekilde 1,4 altıgene kadar iner (1,6 orada yarım altıgeni aşıyor).
+- **Bütçe:** her alev ve kor tabanı ayrı animasyon sayılır (ekranda 12). En çok 10 alev; başka efektler yer tutuyorsa azı çizilir, kalan yerde yalnız kor. Sınıra takılan geniş alanda (3 ft ızgarada tam alan 111 altıgen)
+  alevler aralığın büyük yarısından. 4 ve daha az altıgende tek büyük alev.
+- **Ölçü haritanın kendi altıgeni:** 3 ft ızgarada da "üçte bir" ve "1,6–2,6 altıgen" aynen (Claude; 5 ft'e çevrilince alevler az ve iriydi).
+- **Hareketi azalt:** kor sabit, her alev kendi karesinde (üç kareden hash ile); animasyon yok.
+- **Büyük alan (kullanıcı kararı):** yarıçapı 30 ft'ten (6 adet 5 ft altıgen) büyük patlama en çok %65 opak (`buyukAlan`): Meteor Swarm, Sunburst, Freezing Sphere, Circle of Death. Meteor Swarm'da sınır dört patlamanın
+  birleşiminde. Sınır ft ile: 3 ft ızgarada 20 ft'lik Fireball da 6 altıgeni aşıyor ama kapsam dışı. Koniler ve kalıcı zeminler kapsam dışı.
+- **Aynı "her altıgende aynı kare" görünümü (yalnız liste, dokunulmadı):** (1) duvarlar, altıgen başına aynı parça aynı karede: Wall of Fire, Force, Ice, Stone, Thorns, Wind Wall, Blade Barrier, Prismatic Wall, Çizili Duvar;
+  (2) ışınlar, parçalar uç uca aynı karede (uzun hatta belirgin: Lightning Bolt, Sunbeam, Gust of Wind; kısa: Eldritch Blast, Ray of Frost, Scorching Ray gibi); (3) işaret karoları (`SpriteZone` `MarkTiles`), aynı karo
+  birlikte nabız atar. Yüzey yamaları altıgen başına faz farklı; deprem yarığı ve su 3–6 altıgenlik aynalı karo.
+- **Doğrulama:** typecheck, 324 ilgili test, build (ana parça 464,07 kB / 500), `e2-dogrula` 222/222 ve `check:harita` (166 varyant) geçti. Tam `npm test` çalıştırılmadı; `check:ses`: dokunulmadı.
+  Görünüm: `harita/belgeler/EFEKT-KESIM-1/buyuler-3.jpg` (büyük alanlar en parlak anında).
 ## KARA-MALEK-KAGIT: Malek yedi hâlli kâğıt düşman (2026-12-22; kural ve kayıt sürümü aynı; TASLAK)
 
 - **Malek canavar kaydı değil, kâğıt düşman** (kullanıcı): yedi hâl `data/kagit-dusmanlar.json`'da, `canavarTabani` kullanılmaz. Kızıl (Fire), Ak (Cold), Altın (Lightning/Thunder), Yeşim (Poison/Acid),
