@@ -1057,7 +1057,8 @@
             "kimlik": "solar",
             "silah": "vanguard-yatagan"
           },
-          "gorsel": "melek-cesaret"
+          "gorsel": "melek-cesaret",
+          "canEk": -50
         }
       }
     }

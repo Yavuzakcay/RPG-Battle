@@ -43,7 +43,8 @@ const sigAt = (sheet: CharacterSheet, v: number, surum: number, kanca: boolean) 
   fnv(JSON.stringify(bossSignature(sheet, 7, v).session.events, stripTo(surum, kanca)));
 
 const ONCEKI = BOSS_ATOLYE_VERSION - 1;
-const K = Object.entries((registry as unknown as { kagitlar: Record<string, { sheet: CharacterSheet }> }).kagitlar).filter(([, k]) => k.sheet.bossProfili);
+// MAHSER-YOL-A pilot: canavar tabanlı kâğıtlar (164+) altından sonra eklendi (denetimleri `tabanRegresyon`, `mahserPilot`).
+const K = Object.entries((registry as unknown as { kagitlar: Record<string, { sheet: CharacterSheet }> }).kagitlar).filter(([, k]) => k.sheet.bossProfili && !k.sheet.bossProfili.canavarTabani);
 const GOLD = altin as unknown as {
   bosslar: Record<string, string>; senaryolar: Record<string, string>;
   surum122: { bosslar: Record<string, string>; senaryolar: Record<string, string> };

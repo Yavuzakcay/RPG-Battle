@@ -18,7 +18,8 @@ import mc3 from './mc3-altin.json';
 import { signature } from './mc3EskiYeni';
 import { BOSS_ESYA113_VERSION } from '../battle/bossEsya113Surum';
 
-const KAYITLAR = Object.entries((registry as unknown as { kagitlar: Record<string, { sheet: CharacterSheet }> }).kagitlar).filter(([, k]) => k.sheet.bossProfili);
+// MAHSER-YOL-A pilot: canavar tabanlı kâğıtlar (164+) altından sonra eklendi (denetimleri `tabanRegresyon`, `mahserPilot`).
+const KAYITLAR = Object.entries((registry as unknown as { kagitlar: Record<string, { sheet: CharacterSheet }> }).kagitlar).filter(([, k]) => k.sheet.bossProfili && !k.sheet.bossProfili.canavarTabani);
 const GOLD = altin as unknown as Record<string, string>;
 
 function fnv(s: string): string {

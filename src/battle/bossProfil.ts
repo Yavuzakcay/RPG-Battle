@@ -61,7 +61,7 @@ export interface BossProfil {
   zihinAtlama?: ZihinAtlama;
   /**
    * Görev MORA-CUBBE-VE-DENGE 3d (kural sürümü 118+; 117 ve altında okunmaz): kâğıt bossun can eki (en yüksek ve başlangıç HP'ye;
-   * kâğıdın türetilmiş canının üstüne, denge kolu). 1–500.
+   * kâğıdın türetilmiş canının üstüne, denge kolu). −200…500 (MAHSER-YOL-A pilot: eksi değer canı düşürür), 0 olmaz.
    */
   canEk?: number;
   /** Görev MAHSER-YOL-A (kural sürümü 164+; 163 ve altında okunmaz): canavar tabanı (`taban.ts`). */
