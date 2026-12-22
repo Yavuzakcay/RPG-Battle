@@ -1996,7 +1996,7 @@
   "parrot-moray/trait:water-breathing": "The parrot moray can breathe only underwater.",
   "parrot-moray/action:bite": "Melee Attack Roll: +2 (with Advantage if the target doesn’t have all its Hit Points), reach 5 ft. Hit: 10 (3d6) Piercing damage.",
   "walrus-yak/trait:hold-breath": "The walrus yak can hold its breath for 1 hour.",
-  "walrus-yak/trait:beast-of-burden": "The walrus yak counts as one size larger for the purpose of determining its carrying capacity.",
+  "walrus-yak/trait:beast-of-burden": "The walrus yak counts as one size larger for the purpose of determining its carrying capacity. Out of combat: it has no effect in battle.",
   "walrus-yak/action:bite": "Melee Attack Roll: +5, reach 10 ft. Hit: 10 (2d6 + 3) Piercing damage.",
   "walrus-yak/action:hooves": "Melee Attack Roll: +5, reach 5 ft. Hit: 5 (1d4 + 3) Bludgeoning damage.",
   "toucan-tapir/action:talons": "Melee Attack Roll: +4, reach 5 ft. Hit: 7 (1d10 + 2) Slashing damage.",

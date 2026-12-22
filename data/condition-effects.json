@@ -7,6 +7,7 @@
     "ghast:Claw": { "condition": "Paralyzed", "save": { "ability": "con", "dc": 10}, "owner": "target", "end": "turnEnd" },
     "mummy:Dreadful Glare": { "condition": "Frightened", "owner": "source", "end": "turnEnd" },
     "ettercap:Bite": { "condition": "Poisoned", "owner": "source", "end": "turnStart" },
+    "cheetah-secretary:Gouge": { "condition": "Poisoned", "owner": "target", "end": "turnEnd" },
     "giant-vulture:Gouge": { "condition": "Poisoned", "owner": "target", "end": "turnEnd" },
     "merrow:Bite": { "condition": "Poisoned", "owner": "source", "end": "turnEnd" },
     "homunculus:Bite": { "condition": "Poisoned", "save": { "ability": "con", "dc": 12}, "owner": "source", "end": "turnEnd" },
