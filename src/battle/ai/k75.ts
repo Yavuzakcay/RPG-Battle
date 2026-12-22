@@ -9,6 +9,7 @@ import { adjacentFt, ftToHex } from '../../rules/hexScale';
 import { mountControlled } from '../binekMb2';
 import { k75On } from '../k75Surum';
 import type { BattleState, Combatant, Command } from '../types';
+import { uzak166 } from '../mesafe166';
 
 /** Bineğin canı bu oranın altındaysa binici iner. */
 export const INME_CAN = 0.25;
@@ -32,7 +33,7 @@ export function mountDecision(state: BattleState, actor: Combatant, ok: (c: Comm
   if (nearest <= Math.floor(ftToHex(actor.speed, state))) return null;
   for (const m of Object.values(state.combatants)) {
     if (m.side !== actor.side || m.hp <= 0 || m.rider || m.id === actor.id || !m.pos || !mountControlled(m)) continue;
-    if (!adjacentFt(distance(actor.pos, m.pos), state)) continue;
+    if (!adjacentFt(uzak166(state, actor, m), state)) continue;
     const cmd: Command = { type: 'mount', actorId: actor.id, mountId: m.id };
     if (ok(cmd)) return cmd;
   }

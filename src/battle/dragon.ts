@@ -25,6 +25,7 @@ import { ruleOf } from './maprules';
 import type { BattleEvent, BattleState, Combatant, Command, CommandContext } from './types';
 import { hiddenTo } from './k74Surum';
 import { hexToFt, adjacentHexes } from '../rules/hexScale';
+import { uzak166, type Uc } from './mesafe166';
 
 interface WakeRule {
   onDamage: boolean;
@@ -62,19 +63,19 @@ export function isLoud(state: BattleState, name: string, damageType?: string): b
 }
 
 /** Komutun gürültüsü: kaynak altıgen(ler)i; gürültüsüzse boş. */
-function loudSources(state: BattleState, cmd: Command): Offset[] {
+function loudSources(state: BattleState, cmd: Command): Uc[] {
   if (!('actorId' in cmd)) return [];
   const actor = state.combatants[cmd.actorId];
   if (!actor?.pos) return [];
   if (cmd.type === 'cast_spell') {
     const sp = spells.find((s) => s.name === cmd.spellName);
     if (!sp || !isLoud(state, sp.name, sp.mechanics.damageType)) return [];
-    const target = cmd.targetId ? state.combatants[cmd.targetId]?.pos : undefined;
-    return [actor.pos, ...(cmd.targetHex ? [cmd.targetHex] : []), ...(target ? [target] : [])];
+    const target = cmd.targetId ? state.combatants[cmd.targetId] : undefined;
+    return [actor, ...(cmd.targetHex ? [cmd.targetHex] : []), ...(target?.pos ? [target] : [])];
   }
   if (cmd.type === 'monster_attack' || cmd.type === 'multiattack') {
     const atks = cmd.type === 'monster_attack' ? [actor.attacks[cmd.attackIndex]] : actor.attacks.filter((a) => (a.repeat ?? 1) > 0 && !a.recharge);
-    return atks.some((a) => a && isLoud(state, a.name, a.damageType)) ? [actor.pos] : [];
+    return atks.some((a) => a && isLoud(state, a.name, a.damageType)) ? [actor] : [];
   }
   return [];
 }
@@ -108,7 +109,7 @@ export function dragonWakeAfter(before: BattleState, after: BattleState, events:
     }
   }
   const loud = loudSources(before, cmd);
-  if (loud.some((h) => hexToFt(distance(h, at), before) <= w.loudFt)) {
+  if (loud.some((h) => hexToFt(uzak166(before, h, d), before) <= w.loudFt)) {
     return { type: 'dragon_woke', actorId: d.id, reason: 'gürültü', byId: 'actorId' in cmd ? cmd.actorId : undefined };
   }
   return null;
@@ -119,10 +120,9 @@ export function dragonRoundEvents(state: BattleState, rng: Rng): BattleEvent[] {
   const d = sleepingDragon(state);
   if (!d?.pos) return [];
   const w = wakeRule(state);
-  const at = d.pos;
   const events: BattleEvent[] = [];
   const watchers = Object.values(state.combatants)
-    .filter((c) => c.side === 'party' && !c.civilian && c.hp > 0 && !hiddenTo(state, d, c) && c.pos && hexToFt(distance(c.pos, at), state) <= w.perceptionFt);
+    .filter((c) => c.side === 'party' && !c.civilian && c.hp > 0 && !hiddenTo(state, d, c) && c.pos && hexToFt(uzak166(state, c, d), state) <= w.perceptionFt);
   const bonus = skillBonus(d, 'perception');
   // Görev BECERI-SRD (144+, D5): ortak kontrol yolu (Poisoned/Frightened, Exhaustion, eklenti zarları, ikinci şans).
   const srd = beceriSrdOn(state);
@@ -167,7 +167,7 @@ export function executeRouse(state: BattleState, actor: Combatant, rng: Rng): Co
   const roll = rollDie(100, rollTag(rng, { kind: 'percent', by: actor.id })) - 1;
   const success = roll < conf.chancePct;
   const events: BattleEvent[] = [{ type: 'rouse_roll', actorId: actor.id, roll, pct: conf.chancePct, success, turn: key }];
-  if (success && actor.pos && d.pos && hexToFt(distance(actor.pos, d.pos), state) <= wakeRule(state).loudFt) {
+  if (success && actor.pos && d.pos && hexToFt(uzak166(state, actor, d), state) <= wakeRule(state).loudFt) {
     events.push({ type: 'dragon_woke', actorId: d.id, reason: 'gürültü', byId: actor.id });
   }
   return finish(state, events);

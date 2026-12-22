@@ -28,6 +28,7 @@ import { affects, bodyInZone, newZoneId, whirlEffectId, zoneSpecOf } from './zon
 import { registerZoneStartPull } from './zoneHooks';
 import type { Spell, SpellMechanics, ZoneSpec } from '../data/types';
 import type { BattleEvent, BattleState, Combatant, Command, SpellZone } from './types';
+import { uzak166 } from './mesafe166';
 
 type CastCommand = Extract<Command, { type: 'cast_spell' }>;
 
@@ -71,7 +72,7 @@ export function executeWhirlpool(state: BattleState, actor: Combatant, cmd: Cast
   const target = cmd.targetId ? state.combatants[cmd.targetId] : cmd.targetHex ? occupantAt(state, cmd.targetHex) ?? undefined : undefined;
   if (!target?.pos || target.hp <= 0 || target.offFloor) return fail('Girdap bir yaratığın altıgenine açılır: hedef seç.');
   const at = target.pos;
-  if (hexToFt(distance(actor.pos, at), state) > spell.rangeFt) return fail(`Menzil dışında (en çok ${spell.rangeFt} ft).`);
+  if (hexToFt(uzak166(state, actor, at), state) > spell.rangeFt) return fail(`Menzil dışında (en çok ${spell.rangeFt} ft).`);
   const wall = target.id === actor.id ? null : sightBlockedBetween(state, actor.pos, at, { from: actor, to: target });
   if (wall) return fail(`Hedefe açık yol yok (${wall}).`);
   const slot = spendSlot(actor, spell.level, cmd.slotLevel, spell.name, cmd.free);
@@ -100,7 +101,7 @@ export function executeWhirlpool(state: BattleState, actor: Combatant, cmd: Cast
 export function executeWaterOption(state: BattleState, actor: Combatant, cmd: CastCommand, spell: Spell): CommandResult {
   const choice = cmd.choice ?? '';
   if (!SECENEK_ADI[choice] || choice === 'whirlpool') return fail(`Bilinmeyen seçenek: ${choice}.`);
-  if (cmd.targetHex && actor.pos && hexToFt(distance(actor.pos, cmd.targetHex), state) > spell.rangeFt) return fail(`Menzil dışında (en çok ${spell.rangeFt} ft).`);
+  if (cmd.targetHex && actor.pos && hexToFt(uzak166(state, actor, cmd.targetHex), state) > spell.rangeFt) return fail(`Menzil dışında (en çok ${spell.rangeFt} ft).`);
   const slot = spendSlot(actor, spell.level, cmd.slotLevel, spell.name, cmd.free);
   if (!slot.ok) return slot;
   const level = slot.slotLevel ?? spell.level;

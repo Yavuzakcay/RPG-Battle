@@ -31,7 +31,6 @@ import { canSee } from './maprules';
 import { adjustDamage, applyHealing } from '../rules/damage';
 import { resolveSave } from '../rules/attack';
 import { rollDice, rollTag, type Rng } from '../rules/dice';
-import { distance } from '../rules/hex';
 import { usedThisTurn } from './classTraits';
 import { damageProfile, fail, finish, isTargetable, type CommandResult } from './common';
 import { damageEffects } from './damage-effects';
@@ -39,6 +38,7 @@ import { saveDice } from './effectDice';
 import { saveMode } from './durations';
 import { turnKey } from './economy';
 import { resourceLeft, type AttackOption, type BattleEvent, type BattleState, type Combatant, type ExtraDamage, type UsableFeature } from './types';
+import { uzak166 } from './mesafe166';
 
 export type ClericUse = { feature: string; targetId?: string; choice?: string };
 const has = (c: Combatant, trait: string) => !!c.traits?.includes(trait);
@@ -46,7 +46,7 @@ const has = (c: Combatant, trait: string) => !!c.traits?.includes(trait);
 /** Menzil (ft) içinde mi (haritasız savaşta her zaman). */
 function within(state: BattleState, a: Combatant, b: Combatant, ft: number): boolean {
   if (!state.map) return true;
-  return !!a.pos && !!b.pos && hexToFt(distance(a.pos, b.pos), state) <= ft;
+  return !!a.pos && !!b.pos && hexToFt(uzak166(state, a, b), state) <= ft;
 }
 
 /** Seviye eşiklerinden zar sayısı ({"2":1,"7":2,…}). */

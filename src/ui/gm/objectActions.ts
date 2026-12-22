@@ -12,9 +12,10 @@ import { nesneOn } from '../../battle/nesneSurum';
 
 const hasBrazierLight = (s: BattleState) => !!ruleOf(s, 'brazierLight');
 import type { BattleState, Combatant, Command, MapObject } from '../../battle/types';
+import { nesneUzak166 } from '../../battle/mesafe166';
 
 export function objectCommand(state: BattleState, actor: Combatant, obj: MapObject): Command | null {
-  if (!actor.pos || !adjacentFt(distance(actor.pos, obj.at), state)) return null;
+  if (!actor.pos || !adjacentFt(nesneUzak166(state, actor, obj), state)) return null;
   const base = { type: 'object_use' as const, actorId: actor.id, objectId: obj.id };
   if (obj.kind === 'chest' && !obj.carriedBy) return { ...base, action: 'take' };
   // Kuyruk KQ3 NA1 (sürüm 80): taşınabilir her nesne alınır; taşıdığına dokunan bırakır (kapasite aşımı motordan gerekçeyle reddedilir).

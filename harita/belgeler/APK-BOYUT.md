@@ -188,7 +188,9 @@ işlendiği için fark tam yapıdakiyle aynıdır. Tam `build:apk` çalıştır�
 
 ≈18 MiB'lik paydan ≈11,7 MiB kalır. Efekt başına ortalama 0,12 MiB: aynı ayarla 40 efekt daha ≈4,8 MiB, pay ≈6,9 MiB'a iner.
 
-**Öneri (uygulanmadı, kullanıcı kararı):**
+**Karar (kullanıcı, 2026-12-22, EFEKT-KESIM-1b):** 2 ve 3 (yeni sayfalarda 192/256 px, 6 kare) kabul; 1 (q75) şimdilik yok. EFEKT-KESIM-1b sonrası 53 dosyanın ham boyutu 6,51 MiB.
+
+**Öneri:**
 
 | Seçenek | 53 dosya, MiB | Not |
 |---|---:|---|

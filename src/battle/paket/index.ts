@@ -76,6 +76,7 @@ import { paket156On } from '../paket156Surum';
 import { escapeHex } from './kacis';
 import { temizlikOn } from '../temizlikSurum';
 import { cmpCode } from '../../rules/order';
+import { uzak166 } from '../mesafe166';
 
 export { paketHex, paketTargeted, withPaket } from './core';
 
@@ -186,16 +187,16 @@ function targetsOf(state: BattleState, c: Ctx): Combatant[] | string {
       if (!v?.pos) return 'Hedef yok.';
       const r = Math.max(0, Math.floor(ftToHex(yaricap || 5, state)));
       // Görev TEMIZLIK-DND D (137+): `herkes`: çevredeki bütün yaratıklar (dostlar ve sen dahil; asıl metnin "tüm yaratıklar"ı).
-      const list = cap((herkesOf(state, c) ?? foesOf(state, a)).filter((x) => x.pos && (x.id !== v.id || p.vurulanHaric !== true) && distance(x.pos, v.pos as Offset) <= r)
+      const list = cap((herkesOf(state, c) ?? foesOf(state, a)).filter((x) => x.pos && (x.id !== v.id || p.vurulanHaric !== true) && uzak166(state, x, v) <= r)
         .sort((x, y) => (x.id === v.id ? -1 : y.id === v.id ? 1 : distance(x.pos as Offset, v.pos as Offset) - distance(y.pos as Offset, v.pos as Offset))));
       return list.length ? list : 'Çevrede düşman yok.';
     }
     case 'alan': {
       const center = c.to ?? t?.pos ?? (c.manual ? undefined : c.hit?.pos ?? foesOf(state, a).sort((x, y) => near(state, a)(x) - near(state, a)(y))[0]?.pos);
       if (!center) return 'Alanın merkezini seç.';
-      if (state.map && a.pos && menzil !== undefined && hexToFt(distance(a.pos, center), state) > menzil) return `${menzil} ft içinde olmalı.`;
+      if (state.map && a.pos && menzil !== undefined && hexToFt(uzak166(state, a, center), state) > menzil) return `${menzil} ft içinde olmalı.`;
       const r = Math.floor(ftToHex(yaricap, state));
-      const list = cap((herkesOf(state, c) ?? foesOf(state, a)).filter((x) => x.pos && distance(x.pos, center) <= r));
+      const list = cap((herkesOf(state, c) ?? foesOf(state, a)).filter((x) => x.pos && uzak166(state, x, center) <= r));
       return list.length ? list : 'Alanda düşman yok.';
     }
     default: return [a];
@@ -496,7 +497,7 @@ function runPrim(state: BattleState, c: Ctx): BattleEvent[] | string {
       // P7: otomatik tetikte merkez: vurulan/öldürülen, yoksa sahibinin altıgeni.
       const center = c.to ?? c.hit?.pos ?? (c.manual ? undefined : a.pos ?? undefined);
       if (!state.map || !center) return 'Yüzeyin yerini seç.';
-      if (a.pos && hexToFt(distance(a.pos, center), state) > ft(p, 'menzilFt', a)) return `${ft(p, 'menzilFt', a)} ft içinde olmalı.`;
+      if (a.pos && hexToFt(uzak166(state, a, center), state) > ft(p, 'menzilFt', a)) return `${ft(p, 'menzilFt', a)} ft içinde olmalı.`;
       const hexes = hexesAround(state, center, Math.floor(ftToHex(ft(p, 'yaricapFt', a), state)));
       const kind = p.yuzey as string;
       if (kind.startsWith('engel:')) {
@@ -678,7 +679,7 @@ function runPrim(state: BattleState, c: Ctx): BattleEvent[] | string {
       if (!yakindaOn(state)) return [];
       const t0 = c.hit ?? (c.targetId ? state.combatants[c.targetId] : undefined);
       if (!t0) return 'Hedef seç.';
-      if (!c.hit && a.pos && t0.pos && hexToFt(distance(a.pos, t0.pos), state) > ft(p, 'menzilFt', a)) return `${ft(p, 'menzilFt', a)} ft içinde olmalı.`;
+      if (!c.hit && a.pos && t0.pos && hexToFt(uzak166(state, a, t0), state) > ft(p, 'menzilFt', a)) return `${ft(p, 'menzilFt', a)} ft içinde olmalı.`;
       if (!c.hit && t0.side === a.side) return 'Düşman seç.';
       return aniOlumRun(state, c, t0, name);
     }
@@ -829,7 +830,7 @@ function summonEvents(state: BattleState, c: Ctx): BattleEvent[] | string {
     && (x.life === 'dead' || (x.side !== a.side && x.hp <= 0)) && a.traitTurns?.[`pk-ceset:${x.id}`] !== 'kullanildi'
     && (taraf === 'hepsi' || (taraf === 'dost') === (x.side === a.side)) && sizeRank(x.size) <= sizeRank(lim as Combatant['size'])
     && !Object.values(cur.combatants).some((o) => o.id !== x.id && o.hp > 0 && !o.summon?.gone && o.pos && x.pos && o.pos.col === x.pos.col && o.pos.row === x.pos.row)
-    && (!a.pos || !x.pos || hexToFt(distance(a.pos, x.pos), state) <= ft(p, 'menzilFt', a)))
+    && (!a.pos || !x.pos || hexToFt(uzak166(state, a, x), state) <= ft(p, 'menzilFt', a)))
     .sort((x, y) => (a.pos && x.pos && y.pos ? distance(a.pos, x.pos) - distance(a.pos, y.pos) : 0) || cmpCode(x.id, y.id)) : [];
   if (olenden && !corpses.length) return 'Menzilde diriltilecek ölü yok.';
   const count = Math.max(1, Math.min(8, flatNum(val(p, 'sayi'), a), olenden ? corpses.length : 8));

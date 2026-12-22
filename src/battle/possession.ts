@@ -15,7 +15,7 @@
  */
 import data from '../../data/ele-gecirme.json';
 import { monsters } from '../data';
-import { distance, neighbors, ring, withinRange, hexKey, type Offset } from '../rules/hex';
+import { neighbors, ring, withinRange, hexKey, type Offset } from '../rules/hex';
 import { isIncapacitated } from '../rules/conditions';
 import { bodyOf, gap } from './body';
 import { canControl } from './common';
@@ -35,6 +35,7 @@ import { k62acikOn } from './k62acikSurum';
 import type { Rng } from '../rules/dice';
 import type { BattleEvent, BattleState, Combatant, Command, CommandContext, ShapeStats } from './types';
 import { ftToHex, hexToFt, adjacentFt } from '../rules/hexScale';
+import { uzak166 } from './mesafe166';
 
 type CastCommand = Extract<Command, { type: 'cast_spell' }>;
 
@@ -282,7 +283,7 @@ export function executeSetupWard(state: BattleState, cmd: CastCommand, ctx: Comm
   if (!spell || !w || !actor.spellNames.includes(spell.name)) return fail('Bu büyüyü bilmiyor.');
   if (!actor.pos) return fail(`${actor.name} henüz yerleşmedi.`);
   const center = cmd.targetHex ?? actor.pos;
-  if (hexToFt(distance(center, actor.pos), state) > w.rangeFt) return fail(`${spell.name}: merkez ${w.rangeFt} ft içinde olmalı.`);
+  if (hexToFt(uzak166(state, center, actor), state) > w.rangeFt) return fail(`${spell.name}: merkez ${w.rangeFt} ft içinde olmalı.`);
   const opts = (cmd.choice ?? '').split(';').map((x) => x.trim()).filter(Boolean);
   const kv = (k: string) => opts.find((o) => o.startsWith(`${k}=`))?.slice(k.length + 1);
   const picked = (kv('tur') ?? '').split(',').map((x) => x.trim().toLowerCase()).filter((x) => w.types.includes(x));

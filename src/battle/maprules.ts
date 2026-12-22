@@ -49,6 +49,7 @@ import { soyFallMult } from './altSoySurum';
 import { havaOn } from './havaSurum';
 import { havaArada, havaFirtina, havaKapali, withWeatherRules } from './hava';
 import { withOldWeatherRules } from '../map/havaEski';
+import { alanda166, mesafe166On, uzak166 } from './mesafe166';
 
 // ---------------------------------------------------------------------------------------------
 // Kural verisi
@@ -351,7 +352,7 @@ export function turnStartMapEvents(state: BattleState, c: Combatant, rng: Rng): 
     for (const h of trapHexes(state)) {
       // Görev BECERI-SRD (144+, D6): pasif Algı Gizlen'deki gibi (avantaj +5 / dezavantaj −5: loş ışık, hafif örtü, Poisoned, alt soy).
       const passive = beceriSrdOn(state) ? passiveAt(state, c, h) : passive0;
-      if (!known.has(trapKey(h)) && distance(c.pos, h) <= numHexes(state, hidden, 'radiusFt', 'radiusHexes') && passive >= dc) {
+      if (!known.has(trapKey(h)) && uzak166(state, c, h) <= numHexes(state, hidden, 'radiusFt', 'radiusHexes') && passive >= dc) {
         events.push({ type: 'map_note', text: `${c.name} pasif Algıyla (${passive} / DC ${dc}) bir tuzak fark etti (${h.col + 1},${h.row + 1}).`, trapFound: h });
       }
     }
@@ -365,7 +366,7 @@ export function turnStartMapEvents(state: BattleState, c: Combatant, rng: Rng): 
     const dc = num(vine, 'perceptionDc');
     for (const h of vineHexes(state)) {
       const passive = beceriSrdOn(state) ? passiveAt(state, c, h) : passive0;
-      if (!known.has(trapKey(h)) && distance(c.pos, h) <= (dataHexes(vine, 'radiusFt', state, 'radiusHexes') ?? hexesWithin(10, state)) && passive >= dc) {
+      if (!known.has(trapKey(h)) && uzak166(state, c, h) <= (dataHexes(vine, 'radiusFt', state, 'radiusHexes') ?? hexesWithin(10, state)) && passive >= dc) {
         events.push({ type: 'map_note', text: `${c.name} pasif Algıyla (${passive} / DC ${dc}) otların arasında sarmaşık kapanı fark etti (${h.col + 1},${h.row + 1}).`, trapFound: h });
       }
     }
@@ -633,12 +634,14 @@ function lightSources(state: BattleState, rule: MapRuleData): Array<{ at: Offset
     const tileR = dataHexes(dark, 'tileLightRadiusFt', state, 'tileLightRadiusHexes') ?? (light ? hexesWithin(light.radiusFt, state) : undefined);
     if (light && tileR !== undefined) sources.push({ at: { col, row: r }, r: tileR, dim: tileDim });
   }));
+  // MESAFE-GOVDE-2 (166+ ince ızgara): yaratıktan çıkan ışık gövdesinin her altıgeninden; değilse çapasından.
+  const isik = (c: Combatant | undefined): Offset[] => (c?.pos ? (mesafe166On(state) ? govde165(state, c, c.pos) : [c.pos]) : []);
   // Görev B4: büyü ışıkları (Light, Daylight, Faerie Fire, Flame Blade); K67a: süren etkide ek loş `lightDim`.
   for (const c of Object.values(state.combatants)) {
     if (!c.pos || c.hp <= 0) continue;
     const r = Math.max(-1, ...(c.effects ?? []).map((e) => e.light ?? -1));
     const outer = dimLightOn(state) ? Math.max(-1, ...(c.effects ?? []).map((e) => (e.lightDim ? Math.max(e.light ?? -1, 0) + e.lightDim : e.light ?? -1))) : r;
-    if (r >= 0 || outer >= 0) sources.push({ at: c.pos, r, dim: Math.max(0, outer - Math.max(r, 0)) });
+    if (r >= 0 || outer >= 0) for (const at of isik(c)) sources.push({ at, r, dim: Math.max(0, outer - Math.max(r, 0)) });
   }
   // Kuyruk K67b (sürüm 51, Shining Smite `wardLight`): konsantrasyon hedefi parlak ışık saçar.
   if (dimLightOn(state)) for (const c of Object.values(state.combatants)) {
@@ -647,16 +650,16 @@ function lightSources(state: BattleState, rule: MapRuleData): Array<{ at: Offset
     const sp = spells.find((x) => x.name === conc.spell);
     const wl = sp ? mechanicsAt(state, sp).wardLight : undefined;
     const t = state.combatants[conc.targetId];
-    if (wl !== undefined && t?.pos && t.hp > 0) sources.push({ at: t.pos, r: wl, dim: 0 });
+    if (wl !== undefined && t?.pos && t.hp > 0) for (const at of isik(t)) sources.push({ at, r: wl, dim: 0 });
   }
   // Kuyruk A7 (sürüm 36): nesneye bağlı ışık (Light, Continual Flame): taşıyanın yerinde ya da nesnenin altıgeninde;
   // K67a: ek loş büyünün sürüm verisinden (`objectLightDim`).
   for (const o of state.map?.objects ?? []) {
     if (o.light === undefined) continue;
-    const at = o.carriedBy ? state.combatants[o.carriedBy]?.pos : o.at;
+    const by = o.carriedBy ? state.combatants[o.carriedBy] : undefined;
     const sp = o.lightSpell ? spells.find((x) => x.id === o.lightSpell) : undefined;
     const dim = sp && dimLightOn(state) ? mechanicsAt(state, sp).objectLightDim ?? 0 : 0;
-    if (at) sources.push({ at, r: o.light, dim });
+    for (const at of o.carriedBy ? isik(by) : [o.at]) sources.push({ at, r: o.light, dim });
   }
   return sources;
 }
@@ -938,7 +941,7 @@ export function executeMapTrigger(state: BattleState, rule: string, at: Offset |
     const area = withinRange(at, numHexes(state, r, 'radiusFt', 'radius'), sizeOf(state));
     const rolled = rollDice(text(r, 'damage'), rollTag(rng, { kind: 'damage' }));
     events.push({ type: 'map_note', text: `Yanardağ patlaması: merkez ${at.col + 1},${at.row + 1}, hasar ${rolled.rolls.join('+')} = ${rolled.total}.` });
-    for (const c of victims.filter((v) => area.some((h) => sameHex(h, v.pos as Offset)))) {
+    for (const c of victims.filter((v) => alanda166(state, v, new Set(area.map(trapKey))))) {
       events.push(saveEffect(c, 'eruption', 'yanardağ patlaması', ability(r.save), num(r, 'dc'), rng,
         { hit: { dice: text(r, 'damage'), type: text(r, 'damageType'), rolled, halfOnSave: r.halfOnSave === true } }));
     }

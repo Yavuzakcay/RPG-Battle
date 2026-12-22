@@ -147,7 +147,7 @@ import { handReaches } from './arcaneHand';
 import { footprintDistance } from '../rules/footprint';
 import { globalRule } from './ruleControl';
 import { teleportHexes } from './teleport';
-import { steerableSummon, steerHexes } from './summons';
+import { steerableSummon, carpar, steerHexes } from './summons';
 import { steedActions } from './steed';
 import { IMZA_SPECS } from './imza';
 import { imzaHintCmds } from './imzaAi';
@@ -169,6 +169,7 @@ import { yz121On } from './yz121Surum';
 import { kenarMi, yeniOzel } from './yeniImzaCore';
 import { temizlikOn } from './temizlikSurum';
 import { cmpCode } from '../rules/order';
+import { uzak166 } from './mesafe166';
 
 const noRoll = () => 0.5;
 const ctxOf = (c: Combatant): CommandContext =>
@@ -693,7 +694,7 @@ function lightCommand(state: BattleState, actor: Combatant, allies: Combatant[])
     const m = mechanicsAt(state, s);
     const cmds: Command[] = [];
     if (m.zone) {
-      const inRange = foes.filter((f) => hexToFt(distance(me, f.pos as Offset), state) <= s.rangeFt).map((f) => f.pos as Offset);
+      const inRange = foes.filter((f) => hexToFt(uzak166(state, actor, f), state) <= s.rangeFt).map((f) => f.pos as Offset);
       const first = inRange[0];
       if (!first) continue;
       if (m.lightPoints) {
@@ -729,7 +730,7 @@ function lightMoveCommand(state: BattleState, actor: Combatant, allies: Combatan
   const m = mechanicsAt(state, s);
   const inRange = Object.values(state.combatants).filter((c) => c.side !== actor.side && !c.civilian && c.pos && c.hp > 0 && !c.offFloor)
     .sort((a, b) => distance(me, a.pos as Offset) - distance(me, b.pos as Offset))
-    .filter((f) => hexToFt(distance(me, f.pos as Offset), state) <= s.rangeFt).map((f) => f.pos as Offset);
+    .filter((f) => hexToFt(uzak166(state, actor, f), state) <= s.rangeFt).map((f) => f.pos as Offset);
   const first = inRange[0];
   if (!first) return null;
   // Ayrı ayrı: ışık sayısı aynı kalır (motor bunu ister); bağlı düşmanlar, eksik kalırsa ilk düşmanın çevresi.
@@ -864,9 +865,8 @@ function climbAwayCmd(state: BattleState, actor: Combatant, foes: Combatant[]): 
  */
 function wallCommand(state: BattleState, actor: Combatant, foes: Combatant[]): Command | null {
   if (!state.map || !actor.pos || ruleVersion(state) < 49) return null;
-  const me = actor.pos;
-  const close = foes.filter((f) => f.pos && f.hp > 0 && withinFt(distance(me, f.pos), 30, state));
-  if (close.length < 2 || close.some((f) => distance(me, f.pos as Offset) < hexesWithin(15, state))) return null;
+  const close = foes.filter((f) => f.pos && f.hp > 0 && withinFt(uzak166(state, actor, f), 30, state));
+  if (close.length < 2 || close.some((f) => uzak166(state, actor, f) < hexesWithin(15, state))) return null;
   for (const s of castable(actor)) {
     const m = mechanicsAt(state, s);
     const wp = wallPathOf(m, state);
@@ -1906,7 +1906,7 @@ function withCunning(state: BattleState, actor: Combatant, cmd: Command): Comman
   const t = state.combatants[cmd.targetId];
   if (!t) return cmd;
   const allyNear = Object.values(state.combatants).some((c) => c.side === actor.side && c.id !== actor.id && c.hp > 0 && !c.civilian
-    && c.pos && t.pos && distance(c.pos, t.pos) === adjacentHexes(state));
+    && c.pos && t.pos && uzak166(state, c, t) === adjacentHexes(state));
   const picks: CunningOption[] = [];
   if (allyNear && !t.conditions.includes('Prone') && sizeRank(t.size) <= sizeRank('L')) picks.push('trip');
   else if (!cmd.option.ranged && actor.hp < actor.maxHp / 2) picks.push('withdraw');
@@ -1922,7 +1922,7 @@ function withBrutal(state: BattleState, actor: Combatant, cmd: Command): Command
   if (cmd.type !== 'attack' || cmd.brutal || !actor.traits?.includes('brutal-strike') || cmd.option.ability !== 'str') return cmd;
   const t = state.combatants[cmd.targetId];
   if (!t || t.hp < 20) return cmd;
-  const adjacentFoes = foesOf(state, actor).filter((f) => f.hp > 0 && f.pos && actor.pos && distance(f.pos, actor.pos) === adjacentHexes(state)).length;
+  const adjacentFoes = foesOf(state, actor).filter((f) => f.hp > 0 && f.pos && actor.pos && uzak166(state, f, actor) === adjacentHexes(state)).length;
   const next: Command = { ...cmd, brutal: adjacentFoes === 1 ? 'forceful' : 'hamstring' };
   const r = tryCmd(state, actor, next);
   return r.ok && r.events.some((e) => e.type === 'attack_resolved' && e.brutal) ? next : cmd;
@@ -1993,7 +1993,7 @@ function steerCommand(state: BattleState, actor: Combatant): Command | null {
   }
   if (s.summon.ownerBonus.ram) {
     for (const f of [...foes].sort((a, b) => a.hp - b.hp)) {
-      const spot = hexes.filter((h) => distance(h, f.pos as Offset) === adjacentHexes(state)).sort((a, b) => distance(a, s.pos as Offset) - distance(b, s.pos as Offset))[0];
+      const spot = hexes.filter((h) => carpar(state, s, h, f)).sort((a, b) => distance(a, s.pos as Offset) - distance(b, s.pos as Offset))[0];
       const cmd: Command | null = spot ? { type: 'summon_move', actorId: actor.id, to: spot, ramId: f.id } : null;
       if (cmd && tryCmd(state, actor, cmd).ok) return cmd;
     }
@@ -2053,9 +2053,9 @@ export function chooseCommand(state: BattleState): Command {
   // Yakın dövüşe girmiş (bitişiğinde düşman olan) karakter yerinde kalır: Algı zarını göze alır.
   const engaged = actor.pos && foesOf(state, actor).some((f) => f.pos && actor.pos && gap(state, f, actor) === adjacentHexes(state));
   if (dragon?.pos && actor.side === 'party' && !actor.civilian && actor.pos && !actor.hidden && !engaged
-    && hexToFt(distance(actor.pos, dragon.pos), state) <= wakeRule(state).perceptionFt) {
+    && hexToFt(uzak166(state, actor, dragon), state) <= wakeRule(state).perceptionFt) {
     const away = reachable(state, actor)
-      .filter((s) => hexToFt(distance(s.to, dragon.pos as Offset), state) > wakeRule(state).perceptionFt && risk(state, actor, s.to) < 50)
+      .filter((s) => hexToFt(uzak166(state, { ...actor, pos: s.to }, dragon), state) > wakeRule(state).perceptionFt && risk(state, actor, s.to) < 50)
       .sort((a, b) => a.cost - b.cost);
     const go = firstMove(state, actor, away);
     if (go) return go;
@@ -2983,7 +2983,6 @@ function enemyObjective(state: BattleState, actor: Combatant, canAct: boolean): 
   if (actor.side !== 'enemies' || actor.civilian || actor.summon || !actor.pos) return null;
   const runner = objectiveRunner(state);
   if (!runner?.pos) return null;
-  const pos = actor.pos;
   if (canAct) {
     for (const cmd of monsterCommands(actor, runner.id, !!state.map)) if (tryCmd(state, actor, cmd).ok) return null; // şimdi vurabilir: normal akış (byPriority) vurur
     const spots = reachable(state, actor).filter((sp) => risk(state, actor, sp.to) < 50).sort((a, b) => a.cost - b.cost).slice(0, 30)
@@ -2991,7 +2990,7 @@ function enemyObjective(state: BattleState, actor: Combatant, canAct: boolean): 
     const go = firstMove(state, actor, spots);
     if (go) return go;
   }
-  const engaged = Object.values(state.combatants).some((c) => c.side === 'party' && c.hp > 0 && c.pos && distance(c.pos, pos) === adjacentHexes(state));
+  const engaged = Object.values(state.combatants).some((c) => c.side === 'party' && c.hp > 0 && c.pos && uzak166(state, c, actor) === adjacentHexes(state));
   if (engaged) return null;
   // Yol kapatma: koşucunun çıkışa giden yolunda, koşucuya yakın altıgenler (çıkış altıgenleri ve koşucunun yanı).
   const exit = runner.exit.reduce((b, h) => (distance(h, runner.pos as Offset) < distance(b, runner.pos as Offset) ? h : b), runner.exit[0] as Offset);
@@ -3008,7 +3007,7 @@ function enemyKeg(state: BattleState, actor: Combatant): Command | null {
   const r = kegRadius(state);
   for (const ob of objs) {
     if (!OBJECTS[ob.kind]?.explodes || ob.carriedBy || ob.hp <= 0) continue;
-    const inBlast = (c: Combatant) => !!c.pos && c.hp > 0 && distance(c.pos, ob.at) <= r;
+    const inBlast = (c: Combatant) => !!c.pos && c.hp > 0 && uzak166(state, c, ob.at) <= r;
     const foes = Object.values(state.combatants).filter((c) => c.side === 'party' && !c.civilian && inBlast(c)).length;
     const friends = Object.values(state.combatants).filter((c) => c.side === 'enemies' && inBlast(c)).length;
     if (foes < ALARM.kegMinFoes || friends > 0) continue;
@@ -3039,7 +3038,7 @@ function partyTent(state: BattleState, actor: Combatant): Command | null {
   }
   // Saldırı ve yürüme yalnızca 4 altıgen içinde görülen düşman yokken ve en çok iki düşman görülürken.
   const foes = foesOf(state, actor);
-  if (foes.length > 2 || foes.some((f) => f.pos && withinFt(distance(f.pos, pos), 20, state))) return null;
+  if (foes.length > 2 || foes.some((f) => f.pos && withinFt(uzak166(state, f, actor), 20, state))) return null;
   for (const t of near) {
     const cmd = objectAttackCommand(actor, t, state);
     if (cmd && tryCmd(state, actor, cmd).ok) return cmd;
@@ -3174,8 +3173,7 @@ function climbToward(state: BattleState, actor: Combatant, near: (h: Offset) => 
  */
 function goalCommand(state: BattleState, actor: Combatant, canAct: boolean): Command | null {
   if (!state.goals || actor.side !== 'party' || actor.summon || actor.civilian || !actor.pos || !state.map) return null;
-  const pos = actor.pos;
-  const engaged = foesOf(state, actor).some((f) => f.pos && distance(f.pos, pos) === adjacentHexes(state));
+  const engaged = foesOf(state, actor).some((f) => f.pos && uzak166(state, f, actor) === adjacentHexes(state));
   // Kuyruk 14 K14A: sızma (uyuyan/habersiz grup varken ve açık sızma hedefi varken): gözcü yakındaysa gizlenir, gizli
   // ilerler; habersiz ya da uyuyan bir gözcünün fark edeceği altıgenlerden kaçınır (SRD 5.2.1 Hide).
   const watchers = ALARM.aiHide !== false && (state.groups ?? []).some((g) => g.state !== 'alarmed') && sneaking(state)
@@ -3185,7 +3183,7 @@ function goalCommand(state: BattleState, actor: Combatant, canAct: boolean): Com
     return !watchers.some((w) => noticesHero(state, w, me));
   };
   if (watchers.length && !engaged) {
-    const close = watchers.some((w) => hexToFt(distance(w.pos as Offset, pos), state) <= ALARM.calmSightFt + hexToFt(speedHexes(actor, state), state));
+    const close = watchers.some((w) => hexToFt(uzak166(state, w, actor), state) <= ALARM.calmSightFt + hexToFt(speedHexes(actor, state), state));
     if (close && !actor.hidden) {
       const hide: Command = { type: 'hide', actorId: actor.id, ...(actor.economy.action && bonusOptionsOf(actor).includes('hide') ? { bonus: true } : {}) };
       if (hideCheck(state, actor).ok && tryCmd(state, actor, hide).ok) return hide;
@@ -3458,8 +3456,7 @@ const hasRangedOption = (c: Combatant): boolean => c.weaponOptions.some((o) => o
  */
 function rangedThreat(state: BattleState, actor: Combatant): boolean {
   if (!actor.pos) return false;
-  const pos = actor.pos;
-  return foesOf(state, actor).some((f) => f.pos && !inWater(state, f) && hasRangedOption(f) && withinFt(distance(f.pos, pos), K73E.tehditMenzilFt, state));
+  return foesOf(state, actor).some((f) => f.pos && !inWater(state, f) && hasRangedOption(f) && withinFt(uzak166(state, f, actor), K73E.tehditMenzilFt, state));
 }
 
 /** Yer altını sezebilen (tremorsense ya da kazma hızı) düşman var mı. */
@@ -3580,8 +3577,7 @@ function burrowCommand65(state: BattleState, actor: Combatant, now: Command | nu
 function dalgicDive(state: BattleState, actor: Combatant): Command | null {
   if (!hasImza(actor, 'imza_dalgic') || !kanca122On(state) || !actor.pos || !mapHasDeepWater(state)) return null;
   if (!inWater(state, actor) || altitudeOf(actor) !== 0 || !hasSwimSpeed(actor, state)) return null;
-  const pos = actor.pos;
-  if (!foesOf(state, actor).some((f) => f.pos && inWater(state, f) && withinFt(distance(f.pos, pos), 30, state))) return null;
+  if (!foesOf(state, actor).some((f) => f.pos && inWater(state, f) && withinFt(uzak166(state, f, actor), 30, state))) return null;
   const dive: Command = { type: 'vertical_move', actorId: actor.id, toFt: -5 };
   return tryCmd(state, actor, dive).ok ? dive : null;
 }

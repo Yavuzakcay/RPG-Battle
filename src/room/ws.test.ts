@@ -130,7 +130,8 @@ describe('oda O2: ws aktarıcısı, canlı savaş', () => {
     for (const k of m.gm.calisan) tek = dispatch(tek, k.cmd, rng, k.ctx);
     expect(tek.state).toEqual(m.gm.s.state);
     expect(tek.events).toEqual(m.gm.s.events);
-  });
+    // 80 adımlık yapay zekâ kararı işlemci yüküne bağlı (yük altında varsayılan 5 sn'yi aşıyordu); takılmayı `kadar` (4 sn) yakalar.
+  }, 20_000);
 
   it('yetkisiz komut reddedilir: başkasının karakteri, düşman, GM komutu, izleyici', async () => {
     const m = await masa();

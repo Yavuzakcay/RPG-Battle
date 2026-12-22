@@ -17,7 +17,7 @@ import { b94On } from './b94Surum';
 import { buyucu93On } from './buyucu93Surum';
 import { healBonus, healSelfAfter } from './cleric';
 import { ruleVersion } from './ruleVersion';
-import { distance, type Offset } from '../rules/hex';
+import { type Offset } from '../rules/hex';
 import { rollDice, rollDie, rollTag, type Rng } from '../rules/dice';
 import { spells, getMonster, type Spell } from '../data';
 import { globalRule } from './ruleControl';
@@ -32,6 +32,7 @@ import type { ActiveEffect, BattleEvent, BattleState, Combatant } from './types'
 import { matrisOn } from './matrisSurum';
 import { lateSummonEvents } from './monsterSetup';
 import { hexToFt, type HexScaleSrc } from '../rules/hexScale';
+import { uzak166 } from './mesafe166';
 
 type M = Spell['mechanics'] & {
   extraTargets?: number; extraWithinFt?: number; dustAtZero?: boolean; notBelowOne?: boolean; maxHpDrain?: boolean; cures?: string[];
@@ -40,7 +41,7 @@ type M = Spell['mechanics'] & {
 };
 const on = (s: BattleState) => !!globalRule(s, 'spells69');
 const hexOf = (c: Combatant) => c.pos as Offset;
-const ft = (a: Combatant, b: Combatant, S: HexScaleSrc) => (a.pos && b.pos ? hexToFt(distance(a.pos, b.pos), S) : Infinity);
+const ft = (a: Combatant, b: Combatant, S: HexScaleSrc) => (a.pos && b.pos ? hexToFt(uzak166(S, a, b), S) : Infinity);
 
 /** 6.+ seviye büyü yapılabilir mi (anahtar; Antimagic Field içinde büyü yok). */
 export function spells69Problem(state: BattleState, actor: Combatant, spell: Spell): string | null {
@@ -237,7 +238,7 @@ function reverseGravityEvents(state: BattleState, actor: Combatant, spell: Spell
   if (!aim) return [];
   const out: BattleEvent[] = [];
   for (const c of Object.values(state.combatants)) {
-    if (c.hp <= 0 || !c.pos || hexToFt(distance(c.pos, aim), state) > 50) continue;
+    if (c.hp <= 0 || !c.pos || hexToFt(uzak166(state, c, aim), state) > 50) continue;
     const ev = saveEffect(c, 'spells69', spell.name, 'dex', actor.spellSaveDc ?? 15, rng);
     out.push(ev);
     if (ev.type === 'map_effect' && ev.roll && !ev.roll.success) {

@@ -32,6 +32,20 @@ Ayarlar: Hodbin +100 HP ve turda 3 efsanevi Taç Kıran; Yavuz 16. seviye (tek b
 Kalan pay kaynağı ayrılamayan süregelen hasar. Gözlem: Hodbin refakatçileriyle, tek başına hâlinden zayıf (%15 ↔ %1); tur başına hasarı
 106 ↔ 154. Kadroluyken Lay On Hands ve Abjure Foes'a daha çok hamle ayırıyor (ayar yapılmadı).
 
+## Not: MESAFE-GOVDE, üç boss yoklaması (2026-12-22, kural sürümü 164–166) — yalnız not, ayar yok
+
+3 ft (v2) ızgarada gövdeden ölçüm ve çağrı yeri düzeltmelerinin (165, 166) üç çağırıcı bossa etkisi. Normal, 10 tohum; parti kazanması. 10 tohum kesin sonuç değil (bir savaş = 10 puan).
+Hedef Normal %45–65. Komut: `npx vite-node src/sim/yeniDengeRun.ts -- 10 --id leech-mother --zorluk normal --kural-surumu 166`.
+
+| Boss | Liste (parti) | 164 | 165 | 166 | Hedefe göre |
+|---|---|---|---|---|---|
+| Bone Keeper | ×2 + Ghoul ×3 (sv. 9) | %100 | %100 | %100 | çok kolay |
+| Leech Mother | ×2 (sv. 8) | %0 | %40 | %20 | zor |
+| Walking Grove | ×4 (sv. 9) | %0 | %0 | %0 | çok zor |
+
+165'te üçü de çağırmaya başladı; Leech Mother eylemini çağırmaya harcadığı için 164'e göre kolaylaştı. 165 → 166 farkı (iki savaş) ölçüm belirsizliğinin içinde.
+3 ft'te listeler zaten hedefin dışındaydı; liste ayarı ve 100 tohumluk ölçüm ayrı işe kalır.
+
 ## Not: Alfa Genç ve Yetişkin, 162 ölçümü (2026-12-22) — yalnız ölçüm, ayar yok
 
 BATIK-KILIT-161 sonrası. 30 tohum (1–30), Normal, hazırlıklı, `k18-fighter` / `k18-wizard`; 160 sütunu aynı tohumlarla. İki partinin

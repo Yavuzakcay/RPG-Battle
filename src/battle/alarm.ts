@@ -21,9 +21,10 @@ import { applyEvents } from './reduce';
 import type { BattleEvent, BattleState, Combatant, Command, CommandContext, SleepGroup } from './types';
 import { hexToFt, adjacentFt, type HexScaleSrc } from '../rules/hexScale';
 import { yakindaOn } from './yakindaSurum';
+import { type Uc, uzak166 } from './mesafe166';
 
 export const ALARM = data;
-const ft = (a: Offset, b: Offset, S: HexScaleSrc) => hexToFt(distance(a, b), S);
+const ft = (a: Uc, b: Uc, S: HexScaleSrc) => hexToFt(uzak166(S, a, b), S);
 const dormant = (g: SleepGroup) => g.state !== 'alarmed';
 
 /** Savaş başı: grup alanında duran düşmanlar üye olur. */
@@ -66,22 +67,23 @@ export function notices(state: BattleState, w: Combatant, c: Combatant): boolean
   if (!w.pos || !c.pos || w.hp <= 0) return false;
   const passive = passivePerception(state, w, c.pos) - (w.asleep ? ALARM.asleepPassivePenalty : 0);
   if (w.asleep) {
-    if (ft(w.pos, c.pos, state) > ALARM.asleepHearFt) return false;
+    if (ft(w, c, state) > ALARM.asleepHearFt) return false;
     return passive >= (c.hidden ? c.hidden.dc : ALARM.asleepNoticeDc);
   }
-  if (ft(w.pos, c.pos, state) > ALARM.calmSightFt || !canSee(state, w, c) || lineOfFire(state, w, c).blocked) return false;
+  if (ft(w, c, state) > ALARM.calmSightFt || !canSee(state, w, c) || lineOfFire(state, w, c).blocked) return false;
   return c.hidden ? passive >= c.hidden.dc : true;
 }
 
 /** Komuttaki gürültü kaynakları (yer + yarıçap ft). */
-function noises(before: BattleState, after: BattleState, events: BattleEvent[], cmd: Command): Array<{ at: Offset; ft: number; label: string }> {
-  const out: Array<{ at: Offset; ft: number; label: string }> = [];
+function noises(before: BattleState, after: BattleState, events: BattleEvent[], cmd: Command): Array<{ at: Uc; ft: number; label: string }> {
+  const out: Array<{ at: Uc; ft: number; label: string }> = [];
   const actor = 'actorId' in cmd ? before.combatants[cmd.actorId] : undefined;
   for (const e of events) {
     const dt = (e as { damageType?: string }).damageType;
     if (dt === 'thunder') {
       const t = (e as { targetId?: string }).targetId;
-      const at = (t && after.combatants[t]?.pos) || actor?.pos;
+      const hit = t ? after.combatants[t] : undefined;
+      const at = hit?.pos ? hit : actor?.pos ? actor : undefined;
       if (at) out.push({ at, ft: ALARM.noise.thunderFt, label: 'gök gürültüsü' });
     }
     if (e.type === 'object_destroyed') {
@@ -98,9 +100,9 @@ function noises(before: BattleState, after: BattleState, events: BattleEvent[], 
       const near = Object.values(after.combatants).some((c) => {
         const was = before.combatants[c.id]?.pos;
         if (c.id === sh.id || !c.pos || c.hp <= 0 || (was && was.col === c.pos.col && was.row === c.pos.row)) return false;
-        return ft(c.pos, sh.pos as Offset, after) <= S.tetikFt && (!was || ft(was, sh.pos as Offset, after) > S.tetikFt);
+        return ft(c, sh, after) <= S.tetikFt && (!was || ft({ ...c, pos: was }, sh, after) > S.tetikFt);
       });
-      if (near) out.push({ at: sh.pos, ft: S.sesFt, label: 'çığlık' });
+      if (near) out.push({ at: sh, ft: S.sesFt, label: 'çığlık' });
     }
   }
   return out;
@@ -122,7 +124,7 @@ export function alarmEvents(before: BattleState, after: BattleState, events: Bat
       const m = after.combatants[id];
       if (!m || !was) continue;
       if (m.hp < was.hp) { why.set(g.id, { reason: 'hasar', ...(byId ? { byId } : {}) }); break; }
-      const loud = m.pos ? sounds.find((n) => ft(n.at, m.pos as Offset, after) <= n.ft) : undefined;
+      const loud = m.pos ? sounds.find((n) => ft(n.at, m, after) <= n.ft) : undefined;
       if (loud) { why.set(g.id, { reason: loud.label, ...(byId ? { byId } : {}) }); break; }
       const seen = party.find((c) => notices(after, m, c));
       if (seen) { why.set(g.id, { reason: m.asleep ? 'uykusunda duydu' : 'gördü', byId: seen.id }); break; }

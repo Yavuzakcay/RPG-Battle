@@ -19,6 +19,7 @@ import { newZoneId } from './zones';
 import type { BattleEvent, BattleState, Combatant, Command } from './types';
 import type { Spell } from '../data';
 import { hexToFt, withinFt, adjacentFt, adjacentHexes } from '../rules/hexScale';
+import { uzak166 } from './mesafe166';
 
 type CastCommand = Extract<Command, { type: 'cast_spell' }>;
 const STONE = new Set(['s', 'c', 'v', 'm']);
@@ -51,19 +52,19 @@ export function executeTerraform(state: BattleState, actor: Combatant, cmd: Cast
   const at = cmd.targetHex;
   if (!at) return fail('Hedef altıgeni seç.');
   const range = spell.rangeFt;
-  if (hexToFt(distance(actor.pos, at), state) > Math.max(5, range)) return fail(`Menzil dışında (en çok ${range} ft).`);
+  if (hexToFt(uzak166(state, actor, at), state) > Math.max(5, range)) return fail(`Menzil dışında (en çok ${range} ft).`);
   const tiles: Array<{ at: Offset; to: string; from: string }> = [];
   let zoneExtra: Partial<import('./types').SpellZone> | null = null;
   if (mode === 'passwall') {
     if (!WOOD_OR_STONE.has(tileAt(state, at))) return fail('Passwall taş ya da ahşap bir yüzeye yapılır.');
     const wall = sightBlockedBetween(state, actor.pos, at, { from: actor });
-    if (wall && !adjacentFt(distance(actor.pos, at), state)) return fail(`Yüzey görülmüyor (${wall}).`);
+    if (wall && !adjacentFt(uzak166(state, actor, at), state)) return fail(`Yüzey görülmüyor (${wall}).`);
     for (const h of lineFrom(state, actor.pos, at, 4)) {
       if (!WOOD_OR_STONE.has(tileAt(state, h))) break;
       tiles.push({ at: h, to: '.', from: tileAt(state, h) });
     }
   } else if (mode === 'stoneShape') {
-    if (distance(actor.pos, at) !== adjacentHexes(state)) return fail('Stone Shape dokunmayla (bitişik).');
+    if (uzak166(state, actor, at) !== adjacentHexes(state)) return fail('Stone Shape dokunmayla (bitişik).');
     if (cmd.choice === 'seal') {
       if (tileAt(state, at) !== 'O') return fail('Mühürlenecek kapalı kapı yok.');
       tiles.push({ at, to: 's', from: 'O' });

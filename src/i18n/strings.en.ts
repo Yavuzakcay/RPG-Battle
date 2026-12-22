@@ -1179,7 +1179,7 @@ export const en: Strings = {
     enemies: (n: number) => `Enemies (${n})`,
     search: (n: number) => `Search: name or "CR 5" (${n} monsters)`, searchLabel: 'Search monsters',
     tier: 'Power level', tierOptions: 'Power level options', tierSummary: (names: string) => `Power: ${names}`,
-    allMonsters: 'All monsters', fusionGroup: 'Fusion', scopeAll: (n: number) => `All monsters (${n})`,
+    allMonsters: 'All monsters', fusionGroup: 'Fusion', bossGroup: 'Seal Spirits, gem dragons and Ancients', secondLook: '2nd look', scopeAll: (n: number) => `All monsters (${n})`,
     scopeMap: (map: string, n: number) => `Fit for ${map} (${n}); chosen ones always stay listed.`,
     winter: 'Winter monster',
     dec: (name: string) => `Fewer ${name}`, inc: (name: string) => `More ${name}`, del: (name: string) => `Delete ${name}`,

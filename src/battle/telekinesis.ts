@@ -27,6 +27,7 @@ import { concentrationEvent, spendSlot } from './slots';
 import { turnKey } from './economy';
 import type { BattleEvent, BattleState, Combatant } from './types';
 import type { Spell } from '../data/types';
+import { nesneUzak166, uzak166 } from './mesafe166';
 
 const ID = 'spells:telekinesis';
 export const telekinesisOn = (state: BattleState, spell: Spell | undefined) => !!spell?.mechanics.telekinesis && globalRule(state, 'spellsK19');
@@ -37,7 +38,7 @@ export function executeTelekinesis(state: BattleState, actor: Combatant, spell: 
   const range = Math.floor(ftToHex(spell.rangeFt, state));
   const destOk = (from: Offset, d: Offset, who?: string): string | null => {
     if (!withinFt(distance(from, d), 30, state)) return `${hexLabel(d)} 30 ft'ten uzak.`;
-    if (distance(actor.pos as Offset, d) > range) return `${hexLabel(d)} büyü menzili dışında.`;
+    if (uzak166(state, actor, d) > range) return `${hexLabel(d)} büyü menzili dışında.`;
     const p = placeProblem(state, d);
     if (p) return p;
     if (who !== undefined && occupantAt(state, d, who)) return `${hexLabel(d)} dolu.`;
@@ -58,7 +59,7 @@ export function executeTelekinesis(state: BattleState, actor: Combatant, spell: 
     if (e && c.id !== t?.id) events.push(...releaseEvents(applyEvents(state, events), c.id, rng));
   }
   if (obj) {
-    if (!obj.at || distance(actor.pos, obj.at) > range) return fail(`${obj.kind}: büyü menzili dışında.`);
+    if (!obj.at || nesneUzak166(state, actor, obj) > range) return fail(`${obj.kind}: büyü menzili dışında.`);
     if (!o.dest) return fail('Nesnenin taşınacağı altıgeni seç.');
     const why = destOk(obj.at, o.dest);
     if (why) return fail(why);

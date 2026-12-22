@@ -34,6 +34,7 @@ import type { BattleEvent, BattleState, Combatant, MapObject, ObjectAction } fro
 import nesneler from '../../data/nesneler.json';
 import { hexToFt, adjacentFt } from '../rules/hexScale';
 import { cmpCode } from '../rules/order';
+import { nesneUzak166 } from './mesafe166';
 
 /** Kuyruk K71d (sürüm 59+): balista namlusunun zeminden yüksekliği (ft; görüş hattının ucu, `data/nesneler.json` `namluFt`). */
 const BALLISTA_EYE = (nesneler.kinds as Record<string, { namluFt?: number }>).ballista?.namluFt ?? 5;
@@ -62,7 +63,7 @@ export function executeHighlandsUse(state: BattleState, actor: Combatant, object
   if (obj.kind === 'lever' && action === 'pull') {
     const r = ruleOf(state, 'gateLever');
     if (!r || str(r.lever, '') !== obj.id) return mapHasRule(state, 'gateLever') ? fail(OFF) : null;
-    if (!actor.pos || !adjacentFt(distance(actor.pos, obj.at), state)) return fail('Kola bitişik olmalısın.');
+    if (!actor.pos || !adjacentFt(nesneUzak166(state, actor, obj), state)) return fail('Kola bitişik olmalısın.');
     const gate = state.map?.objects?.find((o) => o.id === str(r.gate, ''));
     if (!gate) return fail('Kolun bağlı olduğu kapı yok (kırılmış).');
     const opening = gate.state !== 'open';
@@ -75,7 +76,7 @@ export function executeHighlandsUse(state: BattleState, actor: Combatant, object
   if (obj.kind !== 'ballista') return null;
   const r = ruleOf(state, 'ballista');
   if (!r) return fail(OFF);
-  if (!actor.pos || !adjacentFt(distance(actor.pos, obj.at), state)) return fail('Balistaya bitişik olmalısın.');
+  if (!actor.pos || !adjacentFt(nesneUzak166(state, actor, obj), state)) return fail('Balistaya bitişik olmalısın.');
   if (action === 'load') {
     if (obj.state !== 'spent') return fail('Balista zaten yüklü.');
     return finish(state, [{ type: 'object_changed', objectId: obj.id, state: 'loaded', label: `${actor.name} balistayı yükledi` }]);
@@ -85,7 +86,7 @@ export function executeHighlandsUse(state: BattleState, actor: Combatant, object
   const target = to ? Object.values(state.combatants).find((c) => c.pos && sameHex(c.pos, to) && isTargetable(c)) : undefined;
   if (!target?.pos) return fail('Balista hedefi yok.');
   if (target.id === actor.id) return fail('Kendine ateş edemezsin.');
-  const d = hexToFt(distance(obj.at, target.pos), state);
+  const d = hexToFt(nesneUzak166(state, target, obj), state);
   const [normal, long] = Array.isArray(r.range) ? (r.range as number[]) : [120, 480];
   if (d > (long ?? 480)) return fail(`Hedef menzil dışında (${d} ft).`);
   const wall = sightBlockedBetween(state, obj.at, target.pos, { to: target, fromEyeFt: BALLISTA_EYE });
@@ -194,7 +195,7 @@ export function ballistaTarget(state: BattleState, actor: Combatant, obj: MapObj
   if (!r) return null;
   const long = Array.isArray(r.range) ? num((r.range as number[])[1], 480) : 480;
   const foes = Object.values(state.combatants).filter((c) => c.pos && c.side !== actor.side && c.hp > 0 && isTargetable(c)
-    && hexToFt(distance(obj.at, c.pos), state) <= long && !sightBlockedBetween(state, obj.at, c.pos, { to: c, fromEyeFt: BALLISTA_EYE }) && !c.civilian)
+    && hexToFt(nesneUzak166(state, c, obj), state) <= long && !sightBlockedBetween(state, obj.at, c.pos, { to: c, fromEyeFt: BALLISTA_EYE }) && !c.civilian)
     .sort((a, b) => distance(obj.at, a.pos as Offset) - distance(obj.at, b.pos as Offset) || cmpCode(a.id, b.id));
   return foes[0]?.pos ?? null;
 }

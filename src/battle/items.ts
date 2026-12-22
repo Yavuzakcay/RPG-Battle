@@ -16,7 +16,6 @@ import { items } from '../data';
 import { resolveSave } from '../rules/attack';
 import { adjustDamage } from '../rules/damage';
 import { rollDice, rollTag, type Rng } from '../rules/dice';
-import { distance } from '../rules/hex';
 import { damageProfile, fail, finish, isTargetable, type CommandResult } from './common';
 import { damageEffects } from './damage-effects';
 import { saveMode } from './durations';
@@ -27,6 +26,7 @@ import { saveVs } from './te99Surum';
 import { te99On } from './te99Surum';
 import { srd106On } from './srd106Surum';
 import { hexToFt } from '../rules/hexScale';
+import { uzak166 } from './mesafe166';
 
 /** Kullanılabilecek sarf eşyaları (adı, adedi). */
 export function consumablesOf(c: Combatant): Array<{ id: string; name: string; count: number }> {
@@ -47,13 +47,13 @@ export function useItemProblem(state: BattleState, actor: Combatant, itemId: str
     // Görev OYUNCU-HEDEF-DOST: onaylı dost hedefe de (SRD "a creature").
     if (t.side === actor.side && !cross) return 'Fırlatma bir düşmana.';
     if (!isTargetable(t)) return 'Hedef alınamaz.';
-    if (state.map && (!t.pos || !actor.pos || hexToFt(distance(t.pos, actor.pos), state) > u.rangeFt)) return `Hedef ${u.rangeFt} ft içinde olmalı.`;
+    if (state.map && (!t.pos || !actor.pos || hexToFt(uzak166(state, t, actor), state) > u.rangeFt)) return `Hedef ${u.rangeFt} ft içinde olmalı.`;
     return null;
   }
   if (u.kind === 'coat') return t.id === actor.id ? null : 'Silahını zehirlemek için kendini seç.';
   // Görev OYUNCU-HEDEF-DOST: iksir "administer it to another creature" (onaylı karşı taraf da).
   if (t.side !== actor.side && !cross) return 'Yalnızca kendine ya da bir dosta.';
-  if (t.id !== actor.id && state.map && (!t.pos || !actor.pos || hexToFt(distance(t.pos, actor.pos), state) > u.reachFt)) return `Hedef ${u.reachFt} ft içinde olmalı.`;
+  if (t.id !== actor.id && state.map && (!t.pos || !actor.pos || hexToFt(uzak166(state, t, actor), state) > u.reachFt)) return `Hedef ${u.reachFt} ft içinde olmalı.`;
   return null;
 }
 

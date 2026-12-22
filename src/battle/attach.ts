@@ -31,6 +31,7 @@ import type { ModeSource } from '../rules/modes';
 import { formMonsterId } from './shapeMonsterCore';
 import type { ActiveEffect, BattleEvent, BattleState, Combatant } from './types';
 import { ftToHex, adjacentFt, costHexes } from '../rules/hexScale';
+import { uzak166 } from './mesafe166';
 
 export interface AttachSpec {
   maxSize?: string;
@@ -188,7 +189,7 @@ registerCommandEnd((before, next, events) => {
       const a = s.combatants[e.attachedBy];
       const end = (): void => push([{ type: 'effect_ended', targetId: host.id, effectId: e.id, name: e.name, reason: 'expired' }]);
       if (!a || a.hp <= 0 || a.summon?.gone || a.offFloor || host.life === 'dead' || host.offFloor || !a.pos || !host.pos) { end(); continue; }
-      if (adjacentFt(distance(a.pos, host.pos), s)) continue;
+      if (adjacentFt(uzak166(s, a, host), s)) continue;
       const to = followSpot(s, a, host);
       if (!to) { end(); continue; }
       push([{ type: 'teleported', actorId: a.id, from: a.pos, to, label: 'yapışık: hedefle birlikte' }]);
