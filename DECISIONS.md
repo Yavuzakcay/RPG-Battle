@@ -2,6 +2,24 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## EFEKT-KESIM-1: büyüye özel 33 efekt ve ejderha nefesleri (2026-12-22; yalnız görünüm, kural ve kayıt sürümü değişmedi)
+
+- **Kesim:** dokuz sayfa (`efekt-ozel-*`, `data/efekt-kesim.json`) → 53 şerit (`public/efekt/`, 6,53 MiB). Tepe karesi hücre kenarına değen satırlarda `yumusat` geniş
+  (Heal'de kenar başına). Yeni kesim alanları: `kesim: "aralik"` (ölçülen panel sınırları), `atla`, `ayna`, `kama` (nefes konisi: alfa SRD konisine yumuşak kenarla sınırlanır).
+- **giant-insect kesilmedi** (`atla`: kelebek çizilmiş); büyü eski genel çağırma efektinde. Yeni sayfa gelince `atla` kalkar, `cagirRenk` satırı eklenir.
+- **Kesim betiği düzeltmesi:** `importEffects`, `sprite-esleme.json`'da efekt bölümlerinden sonra gelen anahtarları (`seyirci`) siliyordu; artık korunur.
+- **`efekt-rozet-hipnoz` sabitlendi:** depodaki dosya ham sayfadan kesilmemişti; ilk kesimin webp'si açılıp 4. ve 5. karesinin alfası düşürülmüş ve yeniden kodlanmıştı (KUCUK-ARTIKLAR-2 B3; aynı işlem
+  tekrarlanınca bayt bayt aynı çıkıyor). Taze kesim bir kez sıkıştırıldığı için farklıydı. Kesim kaydında `koru: ["rozet-hipnoz"]`: dosya varsa üzerine yazılmaz, kaydı yine üretilir. `klasor` alanlı
+  35 sayfa geçici klasörde yeniden kesildi: 172 şeridin hepsi depodakiyle bayt bayt aynı. Bilerek yenilemek için ad `koru`'dan çıkarılır.
+- **APK boyutu:** 6,53 MiB ham boyut; APK'nın webp sıkıştırmasından sonra 6,33 MiB. Sonraki efektler için kalite/boyut önerisi `harita/belgeler/APK-BOYUT.md` §6 (uygulanmadı).
+- **Büyüler:** 33 büyü kendi efektinde. Koruma, iyileştirme ve darbe efektleri genel efektin yerine geçer ve yalnız etkilenende oynar; Vampiric Touch hem kurbanda hem can alan büyücüde. Stinking Cloud'un alanı
+  yüzey olduğu için `zeminYuzey`: doku yalnız yüzey hâlâ zehirken çizilir.
+- **Nefes tablosu:** `efekt-baglama.json` `nefes` (canavar kimliği + eylem adı → sprite; `breathSprite`, `fxPlan.ts`): 10 SRD ejderhasının 15 nefesi, 5 taş ejderhasının nefesi. Boy ve çizgi kalınlığı
+  eylemin alanından; yaş evresi için ayrı satır yok. Hasarsız nefesler (uyku, itme, yavaşlatma, zayıflatma, felç) ilk kez çiziliyor. Wild Shape/Shapechange biçiminde biçimin nefesi.
+- **Alfa ve Delta:** çizimleri ışın, eylemlerinin alanı koni: aynı çıkıştan üç ışınlık yelpaze (`yelpaze`), koniye kırpılı.
+- **Değişmeyen:** Dragon's Breath, Dragonborn nefesi, çağrı ejderhası ve öteki canavar nefesleri hasar türünün genel konisinde/ışınında (renksiz özel koni sayfası sonra).
+- **Doğrulama:** `e2-dogrula` 222/222; typecheck, ilgili testler (34 dosya), build (ana parça 464 kB) ve `check:harita` (166 varyant) geçti. Görünüm: `harita/belgeler/EFEKT-KESIM-1/` (18 nefes, 12 büyü). Tam `npm test` çalıştırılmadı; `check:ses`: dokunulmadı.
+
 ## SEHIR-ADI: şehrin tek görünen adı Saf Kent / Marble City (2026-12-22; yalnız görünen metin, kural ve kayıt sürümü değişmedi)
 
 - **Kullanıcı kararı:** görünen metinde TR "Saf Kent", EN "Marble City". "Beyaz Şehir", "White City" ve "Pure City" kalktı: Serüven düğümü ve anahtarı, yerleşim adı, harita adı

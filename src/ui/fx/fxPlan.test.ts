@@ -106,7 +106,7 @@ describe('olay → efekt', () => {
     expect(ids([eff('C'), eff('B')])).toEqual(['koruma-kalkan']);
     const sum = (spellId: string, intangible = false) => ({ type: 'summoned', ownerId: 'A', spell: '', index: 3,
       combatant: mk('S', { pos: { col: 1, row: 1 }, summon: { ownerId: 'A', spellId, intangible } as never }) }) as BattleEvent;
-    expect(ids([sum('find-steed'), sum('summon-dragon'), sum('flaming-sphere', true)])).toEqual(['cagir-dogal', 'cagir-portal', 'cagir-ruh']);
+    expect(ids([sum('conjure-animals'), sum('summon-dragon'), sum('flaming-sphere', true)])).toEqual(['cagir-dogal', 'cagir-portal', 'cagir-ruh']);
   });
   it('ölüm: haritadaki jeton ölünce/0 HP canavar düşünce toz; ölmekte olan karakterde yok', () => {
     const before = st();
