@@ -53,7 +53,7 @@ async function kos(): Promise<void> {
   const { createMapBattle } = await import('../app/setup');
   const { applyBattleResult, statusBlock, withStatus } = await import('../app/partyStatus');
   const { kagitSheet, sheetFoeCombatant } = await import('../app/sheetFoe');
-  const { currentStatus, fullStatus } = await import('../rules/characterRest');
+  const { currentStatus, fullStatus, shortRestStatus } = await import('../rules/characterRest');
   const { describeEvent } = await import('../ui/log');
 
   const runs = Number(args.find((a) => /^\d+$/.test(a)) ?? 40);
@@ -61,6 +61,7 @@ async function kos(): Promise<void> {
   const kip = opt('--kip') ?? 'tek';
   const parti = opt('--parti') ?? 'boss-hedef-buyulu';
   const cikti = opt('--cikti');
+  const uzunHer = Number(opt('--uzun') ?? 0);
   const maxTur = Number(opt('--tur') ?? roundLimit(20));
   const sc = SCENARIOS.find((s) => s.id === (opt('--senaryo') ?? 'col'));
   if (!sc?.map) throw new Error('senaryo yok');
@@ -162,6 +163,13 @@ async function kos(): Promise<void> {
         satirlar.push(r.satir);
         if (!r.satir.kazandi) break;
         chars = r.sonra;
+        // Bilgi seçenekleri (görevin zinciri dinlenmesiz): `--uzun N` her N savaştan sonra uzun dinlenme (tam kadro), `--kisa` her savaştan
+        // sonra kısa dinlenme (kalan bütün can zarlarıyla; 0 HP'deki üye dinlenemez).
+        if (uzunHer && k % uzunHer === 0) chars = taze();
+        else if (args.includes('--kisa')) chars = chars.map((c) => {
+          const s = currentStatus(c.sheet, c.status);
+          return s.hp <= 0 ? c : { ...c, status: shortRestStatus(c.sheet, c.status, Math.max(0, c.sheet.level - (s.hitDiceSpent ?? 0)), seeded((ilk + i) * 1000 + k)).status };
+        });
       }
     }
   } else {

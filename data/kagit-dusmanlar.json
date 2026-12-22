@@ -1061,7 +1061,7 @@
             }
           ],
           "buyusuzSilah": "bagisik",
-          "canEk": 118,
+          "canEk": 168,
           "katalog": "malek-kizil",
           "gorsel": "malek-kizil",
           "cr": "21",
@@ -2487,7 +2487,7 @@
             }
           ],
           "buyusuzSilah": "bagisik",
-          "canEk": 118,
+          "canEk": 168,
           "katalog": "malek-azurit",
           "gorsel": "malek-azurit",
           "cr": "21",
@@ -2843,7 +2843,7 @@
           "canEk": 500,
           "katalog": "malek-kara",
           "gorsel": "malek-kara",
-          "cr": "21",
+          "cr": "24",
           "yz": {
             "rol": "hasarci",
             "kaynak": {
