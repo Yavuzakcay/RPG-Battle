@@ -2,6 +2,20 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## MAHSER-YOL-A PR2b: ek zarlar tek hasar örneği, tabanlı bossun karar süresi (2026-12-22; kural sürümü 164 aynı, SAVE_VERSION 43 aynı)
+
+- **Elmas Kabuk (kullanıcı kararı):** hasar örneği saldırının toplam hasarıdır. Smite ve paketin kurtulmasız isabet hasarı, vurduğu isabetle toplanıp eşiğe karşı denenir; toplam geçerse önce kesilen silah hasarı
+  da işler, geçmezse ikisi de sıfırdır. Force ve psychic eşiğe sayılmaz, geçer. PR2'deki "Smite kendi örneği sayılır ⚠" kararı geçersiz. Kurtulmalı ekler ve başka hedefe giden hasar ayrı örnek kalır.
+- **Uygulama:** son isabetin izi `economy.kabukVurus` (yalnız kabuklu hedefte); yeni olay yok. Kabuksuz hedefte sonuç aynı.
+- **Karar süresi (yalnız tabanlı boss):** eski kural zincirinin yerine ucuz yer denemesi, en çok iki silah hedefi, tek Hellfire seçeneği, tek Multiattack hedefi; Attack sürerken kalan saldırılar yeniden tartılmaz;
+  önizleme 13 yerine 6 çalıştırma. Herkes için aynı sonuçlu önbellekler (`reachable`, paket ilkelleri, aura eşitliği).
+- **Süre (telefon tahmini ×4, boş makinede tek süreç, 6'şar savaş; ort. / p95 / en uzun ms):** Cebin 192 / 501 / 938, Hodbin 166 / 594 / 659, Yavuz 113 / 510 / 906, Duru 78 / 244 / 315. Hedef (250 / 1500) **tutuyor**.
+  Başka yükle paralel ölçümde Cebin 271–429 / 2780–2958'e çıkıyor; ölçüm tek süreçte yapılır.
+- **Güç:** aynı 6 tohumda parti kazanması PR2 ile: Cebin 2/6 = 2/6, Hodbin 4/6 ↔ 2/6 (küçük örnek).
+- **Zırh (Cebin, 15 savaş):** ıskalama %8 (57/674), sıfırlanan isabet %29 (182/617; uyarı sınırı %50), kesilen hasar %49.
+- **Doğrulama:** typecheck ve build (ana parça 464,01 kB / 500); motor, kural ve veri testleri 5436/5436; 64 regresyon dosyası 324/324; eski 20. seviye savaşın karar imzası aynı (88f70c51). Tam `npm test` çalıştırılmadı;
+  `check:harita` ve `check:ses`: dokunulmadı.
+
 ## EFEKT-KESIM-1: büyüye özel 33 efekt ve ejderha nefesleri (2026-12-22; yalnız görünüm, kural ve kayıt sürümü değişmedi)
 
 - **Kesim:** dokuz sayfa (`efekt-ozel-*`, `data/efekt-kesim.json`) → 53 şerit (`public/efekt/`, 6,53 MiB). Tepe karesi hücre kenarına değen satırlarda `yumusat` geniş
