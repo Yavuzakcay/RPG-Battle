@@ -346,6 +346,17 @@ describe('HIZALANMA-8EKSEN', () => {
       expect(r.gerekce.tr.length > 4 && r.gerekce.en.length > 4, id).toBe(true);
     }
   });
+  it('HIZALANMA-GEREKCE: gerekçeler xlsx "Tema" metni; eksen adları iki dilde İngilizce (Türkçe eksen etiketi yok)', () => {
+    const tr = /(?<![\p{L}])(Kibir|Tevazu|Açgözlülük|Cömertlik|Haset|Sevgi|Öfke|Merhamet|Tembellik|Gayret|Oburluk|İtidal|Şehvet|İffet|Korkaklık|Cesaret)(?![\p{L}])/u;
+    const ad = new Set(ALIGN.eksenler.flatMap((x) => [x.neg, x.pos]));
+    for (const k of ['sinif', 'gecmis', 'altSinif', 'irk', 'altSoy']) for (const [id, r] of Object.entries(D[k]!)) {
+      expect(tr.test(r.gerekce.tr), `${k}.${id}`).toBe(false);
+      // Parantez içindeki etiketler (iki dilde aynı) eksen adıdır ve iki metinde aynı sırada geçer.
+      const etiket = (x: string) => [...x.matchAll(/\(([^)]*)\)/g)].flatMap((m) => m[1]!.split(/[,:]\s*/)).filter((w) => ad.has(w));
+      expect(etiket(r.gerekce.en), `${k}.${id}`).toEqual(etiket(r.gerekce.tr));
+    }
+    expect(D.sinif!.barbarian!.gerekce.tr).toBe('Öfkesini savaşta salar (Wrath) ve korkusuzca öne atılır (Courage).');
+  });
   it('kırpma eksen başına: taşan pay başka eksene geçmez', () => {
     const g = { gerekce: { tr: '', en: '' } };
     const v = startValue([1, 2].map((i) => ({ kaynak: 'sinif' as const, id: `${i}`, duzen: 0, iyilik: 0, eksenler: ax(90, -10, 0, 0, 0, 0, 0, 0), ...g })));
