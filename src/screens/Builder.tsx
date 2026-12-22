@@ -20,7 +20,7 @@ import { offHandAttackOption, weaponAttackOption } from '../battle/weapons';
 import { ABILITIES, abilityModifier, type Ability } from '../rules/abilities';
 import {
   POINT_BUY_BUDGET, STANDARD_ARRAY, alternativeCantrips, tomeCantrips, assignScore, resetScores, suggestScores, rollAbilityScores, rolledScores, backgroundPattern, canRaiseBonus, characterIssues, discoveryCap, discoveredSpells, secretsOpen, pointBuyCost, spellCounts, usesStandardArray, spellLimits, spellOptions, suggestedScores,
-  classScoped, classSkillRule, classSkillTotal, expertiseKit, featSkillCount, normalizeFeatSkills, otherSkillsOf, savableCharacter, switchClass, withSkills, type BuilderStep, type SavedCharacter,
+  classScoped, classSkillRule, classSkillTotal, expertiseKit, featSkillCount, normalizeFeatSkills, otherSkillsOf, savableCharacter, settleAdvancements, switchClass, withSkills, type BuilderStep, type CharacterIssue, type SavedCharacter,
 } from '../rules/builder';
 import { averageDamage } from '../rules/crEstimate';
 import { I } from '../rules/issueText';
@@ -45,8 +45,8 @@ import { classKit, EXPERIMENTAL_FROM, experimentalFrom, gainedFeatures, subclass
 import { findSubclass, genderVisible, isOtherClassSubclass, subclassForGender, subclassMissing, subclassPlainName } from '../rules/subclasses';
 import { wishPickKey } from '../battle/paket/bag';
 import {
-  ASI_FEAT, advancementSlots, casterCtx, sheetAdvancementSlots, sheetFeatCtx, asiCanRaise, asiPointsLeft, asiStep, scoresBeforeSlot, featById, featMechanic, featOptions, featEffects, featProblem, isStyleChoice, slotAlternativeById,
-  originFeats, sheetFeats, type Advancement, type AdvancementSlot, type Scores,
+  ASI_FEAT, advSlotKey, casterCtx, featTaken, fitAdvancements, sheetAdvancementSlots, sheetFeatCtx, asiCanRaise, asiPointsLeft, asiStep, scoresBeforeSlot, featById, featMechanic, featOptions, featEffects, featProblem, isStyleChoice, slotAlternativeById,
+  originFeats, sheetFeats, type Advancement, type AdvancementSlot, type Scores, activeSheet,
 } from '../rules/advancement';
 import { offHandOptionProblem, offHandProblem } from '../rules/hands';
 import { masteryOptions, masteryRight, masteryText, weaponMasteryId, weaponProficient } from '../rules/mastery';
@@ -61,7 +61,7 @@ import { getLang, t } from '../i18n';
 import { Fold, InfoPop, InfoTip, toggle } from './builder/shared';
 import { GlyphBadges, GlyphText } from '../ui/glyph/Glyph';
 import { spellGlyphs } from '../ui/glyph/glyphs';
-import { recommendedAsi, reSuggestAfterBackground, reSuggestAfterLevel, reSuggestAfterClassSwitch, reSuggestAfterRace, reSuggestName, withRecommendedAsi, withSuggestions } from './builderDefaults';
+import { afterStep, recommendedAsi, reSuggestAfterBackground, reSuggestAfterLevel, reSuggestAfterSubclass, reSuggestAfterClassSwitch, reSuggestAfterRace, reSuggestName, withRecommendedAsi, withSuggestions } from './builderDefaults';
 import onerilen from '../../data/onerilen-baslangic.json';
 import { EquipmentStep } from './builder/Equipment';
 import { FeaturesPanel } from './builder/Features';
@@ -159,7 +159,7 @@ function NameComps(props: { name: string }) {
   return sp ? <SpellComps spell={sp} compact /> : null;
 }
 
-export function Builder(props: { initial: SavedCharacter; onSave: (c: SavedCharacter) => void; onCancel: () => void; step?: BuilderStep;
+export function Builder(props: { initial: SavedCharacter; onSave: (c: SavedCharacter) => void; onCancel: () => void; step?: BuilderStep; /** Görev OLUSTURUCU-YUVA-HATASI: karttaki "Düzelt": açılışta gidilecek yuva (`CharacterIssue.slot`). */ slot?: string;
   /** Görev SD3: yeni karakter: ad, beceri, geçmiş bonusu, donanım, büyü ve yetenek artışı önerileri hazır gelir. */ suggest?: boolean;
   /**
    * Görev B93 (A2): Serüven seviye atlama / uzun dinlenme seçimleri: yalnız sınıf güçleri ve alt sınıf, uzmanlık, ilerleme
@@ -175,16 +175,19 @@ export function Builder(props: { initial: SavedCharacter; onSave: (c: SavedChara
     const b = clearInvalidSubclass(props.initial);
     // Görev K20: eski kayıtta Skilled becerileri diğer becerilerin içinde: ayrılır.
     if (!classDataLoaded()) return b;
-    const scoped = normalizeFeatSkills({ ...b.character, sheet: classScoped(b.character.sheet) });
+    const scoped = settleAdvancements(normalizeFeatSkills({ ...b.character, sheet: classScoped(b.character.sheet) }));
     return { ...b, character: props.suggest ? withSuggestions(scoped, props.takenNames) : scoped };
   });
-  const [c, setC] = useState<SavedCharacter>(boot.character);
+  const [c, setC0] = useState<SavedCharacter>(boot.character);
+  // Görev OLUSTURUCU-YUVA-HATASI: her adımdan sonra seçimler yuvalara oturur (`afterStep`); yuvasız seçim sayfada kalmaz.
+  const setC = (f: (x: SavedCharacter) => SavedCharacter) => setC0((x) => afterStep(x, f(x), !!props.suggest));
   const s = c.sheet;
   // ARAYUZ-SADE-2: yeni karakterde tür değişince önerilen kültür/soy ve türün ek köken feat'i (Human Versatile) yenilenir.
   const set = (patch: Partial<CharacterSheet>) => setC((x) => {
     const next0 = { ...x, sheet: { ...x.sheet, ...patch } };
     // AD-HAVUZU: cinsiyet değişince dokunulmamış ad yeni havuzdan.
     const next = props.suggest && patch.gender !== undefined ? reSuggestName(x, next0, props.takenNames) : next0;
+    if (props.suggest && 'subclassId' in patch && patch.subclassId !== x.sheet.subclassId) return reSuggestAfterSubclass(x, next);
     return props.suggest && patch.raceId !== undefined && patch.raceId !== x.sheet.raceId ? reSuggestAfterRace(next) : next;
   });
   const race = races.find((r) => r.id === s.raceId);
@@ -216,7 +219,11 @@ export function Builder(props: { initial: SavedCharacter; onSave: (c: SavedChara
   const [saveHint, setSaveHint] = useState(false);
   // Kuyruk KQ4 CK1: karakter kâğıdı (tembel parça) son ekranda.
   const [sheetOpen, setSheetOpen] = useState(false);
-  const go = (id: BuilderStep) => { setStepId(id); setVisited((v) => new Set([...v, id])); setMissingOpen(false); setSaveHint(false); };
+  // Görev OLUSTURUCU-YUVA-HATASI: "Düzelt" ilgili adıma ve (İlerleme'de) yuvaya götürür; `n` aynı yuvaya yeniden gidişte de çalışsın.
+  const [target, setTarget] = useState<{ slot: string; n: number } | null>(props.slot ? { slot: props.slot, n: 0 } : null);
+  const go = (id: BuilderStep, slot?: string) => { setTarget((x) => (slot ? { slot, n: (x?.n ?? 0) + 1 } : null)); setStepId(id); setVisited((v) => new Set([...v, id])); setMissingOpen(false); setSaveHint(false); };
+  // Hızlı kurdayken önce sihirbaz açılır.
+  const fix = (x: CharacterIssue) => { setQuick(false); go(x.step, x.slot); };
   const issuesOf = (id: BuilderStep) => issues.filter((x) => x.step === id);
   // SD3: eksik varken Kaydet nedenini söyler; ARAYUZ-SADE-2: eksik yokken her adımda (ve Hızlı kurda) aynı kayıt.
   const save = () => (problems.length > 0 ? setSaveHint(true) : props.onSave(withAlignment(savableCharacter(final), props.initial)));
@@ -245,7 +252,7 @@ export function Builder(props: { initial: SavedCharacter; onSave: (c: SavedChara
   const missingList = (
     <ul className="wiz-missing">
       {issues.map((x) => (
-        <li key={`${x.step}:${x.text}`}><button className="danger" title={W.goTo(stepLabel(x.step))} onClick={() => go(x.step)}>{stepLabel(x.step)}: {x.text}</button></li>
+        <li key={`${x.step}:${x.text}`}><button className="danger" title={W.goTo(stepLabel(x.step))} onClick={() => fix(x)}>{stepLabel(x.step)}: {x.text} <b className="wiz-fix">{L.common.fix} ›</b></button></li>
       ))}
     </ul>
   );
@@ -299,7 +306,7 @@ export function Builder(props: { initial: SavedCharacter; onSave: (c: SavedChara
             {current === 'character' && (props.choices ? <ClassStep c={c} setC={setC} set={set} lockClass /> : <CharacterStep c={c} setC={setC} set={set} suggest={props.suggest} taken={props.takenNames} />)}
             {current === 'scores' && <ScoresStep c={c} setC={setC} set={set} />}
             {current === 'skills' && <SkillsStep c={c} setC={setC} set={set} expertiseOnly={props.choices} />}
-            {current === 'progress' && <ProgressStep c={c} setC={setC} set={set} />}
+            {current === 'progress' && <ProgressStep c={c} setC={setC} set={set} target={target} />}
             {current === 'equipment' && <EquipmentStep sheet={s} set={set} carryRule={carryRule} />}
             {current === 'spells' && (isMultiSheet(s) ? <McSpellsStep sheet={s} set={set} /> : <SpellsStep sheet={s} set={set} />)}
             </RecoProvider>
@@ -319,7 +326,7 @@ export function Builder(props: { initial: SavedCharacter; onSave: (c: SavedChara
             {saveHint && issues.length > 0 && (
               <div className="warn wiz-save-hint" role="alert">
                 <p><b>{W.saveFirst(issues.length)}</b> {issues[0]?.text}</p>
-                <button className="danger" onClick={() => go((issues[0] as { step: BuilderStep }).step)}>{W.goTo(stepLabel((issues[0] as { step: BuilderStep }).step))}</button>
+                <button className="danger" onClick={() => fix(issues[0] as CharacterIssue)}>{W.goTo(stepLabel((issues[0] as { step: BuilderStep }).step))}</button>
               </div>
             )}
             <div className="wiz-nav">
@@ -579,7 +586,7 @@ function IdentityStep({ c, setC, set, suggest }: StepProps) {
       sheet: {
         ...x.sheet, level,
         // Görev K6: seviye düşünce fazla büyüler ayıklanmaz; Özet'te eksik olarak görünür.
-        advancements: (x.sheet.advancements ?? []).filter((a) => a.level <= level),
+        // Görev OLUSTURUCU-YUVA-HATASI: yuvası kalmayan seviye seçimleri `afterStep`'te iner, seviye geri çıkınca döner.
         expertise: (x.sheet.expertise ?? []).slice(0, nextKit.expertise),
         weaponMasteries: (x.sheet.weaponMasteries ?? []).slice(0, nextKit.weaponMastery?.count ?? 0),
       },
@@ -1230,9 +1237,16 @@ function SkillsStep({ c, setC, set, expertiseOnly }: StepProps & { /** Görev B9
 }
 
 /** 6. Seviye ilerlemesi: köken feat'i (ayrı kutu, Skilled becerileri), ASI/feat yuvaları, Fighting Style. */
-function ProgressStep({ c, setC, set }: StepProps) {
-  const [featMode, setFeatMode] = useState<Record<number, boolean>>({});
-  return <><RecoBar part="asi" /><AdvancementPanel c={c} setC={setC} sheet={c.sheet} set={set} featMode={featMode} setFeatMode={(level, on) => setFeatMode((m) => ({ ...m, [level]: on }))} /></>;
+function ProgressStep({ c, setC, set, target }: StepProps & { target?: { slot: string; n: number } | null }) {
+  const [featMode, setFeatMode] = useState<Record<string, boolean>>({});
+  // Görev OLUSTURUCU-YUVA-HATASI: "Düzelt"in yuvası açık gelir (`Fold` `open`), görünür alana kayar ve odaklanır.
+  useEffect(() => {
+    if (!target) return;
+    const el = [...document.querySelectorAll<HTMLElement>('[data-slot]')].find((x) => x.dataset.slot === target.slot);
+    el?.scrollIntoView({ block: 'center' });
+    (el?.querySelector<HTMLElement>('summary, select, button'))?.focus({ preventScroll: true });
+  }, [target]);
+  return <><RecoBar part="asi" /><AdvancementPanel c={c} setC={setC} sheet={c.sheet} set={set} target={target} featMode={featMode} setFeatMode={(key, on) => setFeatMode((m) => ({ ...m, [key]: on }))} /></>;
 }
 
 /**
@@ -1455,7 +1469,7 @@ function SummaryBody(props: { final: SavedCharacter; derived: DerivedStats | nul
           <li>{T.sumSpells((s.spellNames ?? []).slice(0, 5).join(', ') + ((s.spellNames ?? []).length > 5 ? '…' : ''), derived.spellSaveDc, mod(derived.spellAttack ?? 0))}</li>
         )}
         {(s.weaponMasteries ?? []).length > 0 && <li>{T.sumMastery(masteryLabels(s).join(', '))}</li>}
-        {sheetFeats(s).length > 0 && <li>{T.sumFeats(sheetFeats(s).map((id) => featById(id)?.name ?? slotAlternativeById(id)?.name ?? id).join(', '))}</li>}
+        {sheetFeats(activeSheet(s)).length > 0 && <li>{T.sumFeats(sheetFeats(activeSheet(s)).map((id) => featById(id)?.name ?? slotAlternativeById(id)?.name ?? id).join(', '))}</li>}
         {s.level >= expFrom && <li className="warn">{T.experimental(expFrom)}</li>}
         {/* Görev K9e: dağıtılmamış geçmiş bonusu eksik sayılmaz (kaydı engellemez); yalnızca yumuşak uyarı. */}
         {pattern !== '2-1' && pattern !== '1-1-1' && <li className="soft-warn">⚠ {T.sumNoBackground}</li>}
@@ -1469,20 +1483,6 @@ function SummaryBody(props: { final: SavedCharacter; derived: DerivedStats | nul
 }
 
 const ABILITY_OPTIONS = ABILITIES;
-
-/** Yuvadaki seçim (Fighting Style yuvası ile aynı seviyedeki ASI yuvası ayrılır). */
-function slotAdvancement(list: Advancement[], slot: AdvancementSlot, first?: string): Advancement | undefined {
-  // Görev MC5: çoklu sınıfta yuva sınıfıyla eşleşir (sınıfsız eski seçim ilk sınıfın).
-  return list.find((a) => a.level === slot.level && (!slot.classId || (a.classId ?? first) === slot.classId)
-    && (slot.kind === 'style' ? isStyleChoice(a.featId) : !isStyleChoice(a.featId)));
-}
-
-/** Yuvanın seçimini değiştirir (null: yuva boşalır); seviye sırası korunur. */
-function withSlot(list: Advancement[], slot: AdvancementSlot, next: Advancement | null, first?: string): Advancement[] {
-  const old = slotAdvancement(list, slot, first);
-  const rest = list.filter((a) => a !== old);
-  return next ? [...rest, next].sort((x, y) => x.level - y.level) : rest;
-}
 
 /** Yetenek artışı (ASI) alabilen yuvalar: ASI yuvaları ve ASI'ye izin veren Epic Boon yuvası. */
 function asiCapableSlots(s: CharacterSheet, scores: Scores): AdvancementSlot[] {
@@ -1543,20 +1543,25 @@ function MagicInitiatePicker({ sheet: s, set, list }: { sheet: CharacterSheet; s
 function AdvancementPanel(props: {
   c: SavedCharacter; setC: StepProps['setC'];
   sheet: CharacterSheet; set: (patch: Partial<CharacterSheet>) => void;
-  featMode: Record<number, boolean>; setFeatMode: (level: number, on: boolean) => void;
+  featMode: Record<string, boolean>; setFeatMode: (key: string, on: boolean) => void; target?: { slot: string; n: number } | null;
 }) {
   const T = t().builder;
   const s = props.sheet;
   const bg = backgroundOf(s);
   // Görev MC5: çoklu sınıfta yuvalar sınıf başına, kendi seviyesiyle (`Advancement.classId`).
-  const slots = sheetAdvancementSlots(s);
+  // Görev OLUSTURUCU-YUVA-HATASI: yuvadaki seçim tek eşlemeden (`fitAdvancements`): ASI yuvasındaki Fighting Style de görünür.
+  const { slots, bySlot } = fitAdvancements(s);
   const ctx = sheetFeatCtx(s, finalScores({ ...s, advancements: [] }));
-  const sk = (x: AdvancementSlot) => `${x.classId ?? ''}${x.level}:${x.kind}`;
+  const sk = (x: AdvancementSlot) => advSlotKey(s, x);
   const asiOk = new Set(asiCapableSlots(s, ctx.scores).map(sk));
   const list = s.advancements ?? [];
-  const put = (slot: AdvancementSlot, next: Advancement | null) => props.set({ advancements: withSlot(list, slot, next && slot.classId ? { ...next, classId: slot.classId } : next, s.classId) });
-  /** Yuvanın Feat kipi anahtarı (çoklu sınıfta sınıf sırası × 100). */
-  const fm = (x: AdvancementSlot) => x.level + 100 * Math.max(0, classesOf(s).findIndex((e) => e.classId === x.classId));
+  /** Yuvanın seçimini değiştirir (null: yuva boşalır); seviye sırası korunur. */
+  const put = (slot: AdvancementSlot, next: Advancement | null) => {
+    const rest = list.filter((a) => a !== bySlot.get(sk(slot)));
+    props.set({ advancements: next ? [...rest, slot.classId ? { ...next, classId: slot.classId } : next].sort((x, y) => x.level - y.level) : rest });
+  };
+  /** Tekrar alınamayan ve karakterde zaten olan feat seçilemez (nedeni yanında). */
+  const taken = (id: string, own?: string) => featTaken(s, id, own);
   const slotTitle = (x: AdvancementSlot) => (x.classId && isMultiSheet(s) ? `${getClass(x.classId).name} · ${T.slot[x.kind](x.level)}` : T.slot[x.kind](x.level));
   const originId = originFeatOf(s);
   const slotSummary = (slot: AdvancementSlot, a: Advancement | undefined): string => {
@@ -1571,7 +1576,7 @@ function AdvancementPanel(props: {
     <section className="panel">
       {/* ARAYUZ-SADE-8 (S11): kart başlığı "İlerleme" tek; iç "Seviye ilerlemesi" başlığı kalktı. */}
       {/* Görev K20: köken feat'i ayrı kutuda (ASI/feat yuvalarından ayrı). SD3: tek satır + kısa açıklama; ayrıntı ⓘ'de. */}
-      <div className="origin-box">
+      <div className="origin-box" data-slot="origin">
         <h3>{T.originTitle} <InfoPop text={T.originHelp} /></h3>
         {/* Görev G1: geçmiş seçiliyse köken feat'i geçmişten, kilitli bilgi; eski kayıtta serbest seçim + "Geçmiş seç" önerisi. */}
         {bg ? (
@@ -1600,7 +1605,7 @@ function AdvancementPanel(props: {
                 <option value="">{T.versatileNone}</option>
                 {originFeats().flatMap((f) => f.id === 'magic-initiate'
                   ? MI_LISTS.map((l) => <option key={`${f.id}@${l}`} value={`${f.id}@${l}`}>{`${f.name} (${getClass(l).name})`}</option>)
-                  : [<option key={f.id} value={f.id}>{f.name}</option>])}
+                  : [<option key={f.id} value={f.id} disabled={taken(f.id, s.speciesFeat)}>{f.name}{taken(f.id, s.speciesFeat) ? ` (${T.featTaken})` : ''}</option>])}
               </select>
             </label>
             {s.speciesFeat?.startsWith('magic-initiate@') && <MagicInitiatePicker sheet={s} set={props.set} list={s.speciesFeat.split('@')[1]} />}
@@ -1615,28 +1620,29 @@ function AdvancementPanel(props: {
       </div>
       {slots.length > 0 && <h3>{T.slotsTitle}</h3>}
       {slots.map((slot) => {
-        const a = slotAdvancement(list, slot, s.classId);
+        const a = bySlot.get(sk(slot));
         const canAsi = asiOk.has(sk(slot));
-        const featChosen = a ? a.featId !== ASI_FEAT : !!props.featMode[fm(slot)];
+        const featChosen = a ? a.featId !== ASI_FEAT : !!props.featMode[sk(slot)];
         const asiMode = canAsi && !featChosen;
         const inc = a && a.featId !== ASI_FEAT ? featMechanic(a.featId)?.abilityIncrease : undefined;
-        const options = featOptions(slot, ctx).filter((f) => f.id !== ASI_FEAT);
+        // Seçili feat ön koşulu tutmasa da listede görünür (sorunu burada giderilir).
+        const options = [...new Set([...featOptions(slot, ctx), ...(a ? [featById(a.featId)].filter((x) => !!x) : [])])].filter((f) => f.id !== ASI_FEAT);
         // Fighting Style yuvasında feat yerine seçenek (Blessed Warrior; veriden).
         const se = classesOf(s).find((e) => e.classId === (slot.classId ?? s.classId)) ?? { classId: s.classId, level: s.level, subclassId: s.subclassId };
         const alts = slot.kind === 'style' ? classKit(se.classId, se.level, se.subclassId).slotAlternatives.filter((x) => x.level === slot.level) : [];
         const incomplete = !a || (asiMode && asiPointsLeft(a) > 0);
         return (
-          <Fold key={sk(slot)} title={slotTitle(slot)} summary={slotSummary(slot, a)}
-            open={incomplete || slots.length === 1} className="advancement">
+          <Fold key={props.target?.slot === sk(slot) ? `${sk(slot)}:${props.target.n}` : sk(slot)} title={slotTitle(slot)} summary={slotSummary(slot, a)}
+            open={incomplete || slots.length === 1 || props.target?.slot === sk(slot)} className="advancement" slot={sk(slot)}>
             {canAsi && (
               <div className="form-row">
                 <span className="toggle-group" role="radiogroup" aria-label={T.slot[slot.kind](slot.level)}>
                   <label className="toggle"><input type="radio" checked={asiMode} onChange={() => {
-                    props.setFeatMode(fm(slot), false);
+                    props.setFeatMode(sk(slot), false);
                     put(slot, { level: slot.level, featId: ASI_FEAT, abilities: {} });
                   }} /> {T.asiChoice.asi}</label>
                   <label className="toggle"><input type="radio" checked={!asiMode} onChange={() => {
-                    props.setFeatMode(fm(slot), true);
+                    props.setFeatMode(sk(slot), true);
                     put(slot, null);
                   }} /> {T.asiChoice.feat}</label>
                 </span>
@@ -1650,7 +1656,7 @@ function AdvancementPanel(props: {
                   <select aria-label={T.slot[slot.kind](slot.level)} value={a?.featId ?? ''} onChange={(e: { target: { value: string } }) =>
                     put(slot, e.target.value ? { level: slot.level, featId: e.target.value } : null)}>
                     <option value="">{T.noFeat}</option>
-                    {options.map((f) => <option key={f.id} value={f.id}>{f.name}</option>)}
+                    {options.map((f) => <option key={f.id} value={f.id} disabled={taken(f.id, a?.featId)}>{f.name}{taken(f.id, a?.featId) ? ` (${T.featTaken})` : ''}</option>)}
                     {alts.map((x) => <option key={x.id} value={x.id}>{T.altOption(x.name, x.cantrips)}</option>)}
                   </select>
                 </label>

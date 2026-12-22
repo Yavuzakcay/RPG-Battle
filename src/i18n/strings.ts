@@ -25,7 +25,7 @@ const tr = {
     // Kuyruk AS1a: soyu isteğe bağlı türlerde (Dwarf, Halfling, Orc, Human) eski kayıt soysuz kalır; bir kerelik bildirim.
     lineagePick: (list: string) => `Alt soy seç: ${list}. Seçilene dek alt soy etkisi yoktur. Oluşturucudan seçebilirsin.`,
     slotsRepaired: (list: string) => `Büyü yuvaları ve sınıf kaynakları sınıf ve seviyeye göre tamamlandı (${list}).`,
-    gm: 'Game Master', unnamed: '(adsız)', incomplete: 'eksik', problems: (n: number) => `${n} sorun`, ft: 'ft',
+    gm: 'Game Master', unnamed: '(adsız)', incomplete: 'eksik', problems: (n: number) => `${n} sorun`, fix: 'Düzelt', ft: 'ft',
     theme: { auto: 'Tema: otomatik', light: 'Tema: açık', dark: 'Tema: koyu' },
   },
   home: {
@@ -141,8 +141,8 @@ const tr = {
     noIncrease: (name: string) => `${name} yetenek artışı vermez.`, asiRule: 'ASI: bir skora +2 ya da iki skora +1.',
     oneScore: (n: number) => `Bir skora +${n}.`, onlyAbilities: (list: string) => `Yalnızca ${list}.`, orWord: ' ya da ',
     originUnknown: (id: string) => `Bilinmeyen köken feat'i: ${id}`, originNot: (name: string) => `${name} bir köken (Origin) feat'i değil.`,
-    noSlotAlt: (lvl: number, name: string) => `${lvl}. seviyede ${name} için yuva yok.`, featUnknown: (id: string) => `Bilinmeyen feat: ${id}`,
-    featOnce: (name: string) => `${name} bir kez alınabilir.`, featLine: (lvl: number, name: string, why: string) => `${lvl}. seviye ${name}: ${why}`,
+    featUnknown: (id: string) => `Bilinmeyen feat: ${id}`,
+    featLine: (lvl: number, name: string, why: string) => `${lvl}. seviye ${name}: ${why}`,
     invNone: 'Bu sınıfta Invocation yok.', invCount: (n: number, k: number) => `Eldritch Invocations: ${n} seçilmeli (${k} seçildi).`,
     invUnknown: (id: string) => `Bilinmeyen Invocation: ${id}.`, invLevel: (name: string, lvl: number) => `${name} ${lvl}. seviyeden.`,
     invRequires: (name: string, req: string) => `${name} için önce ${req}.`, invCantrip: (name: string) => `${name}: uygun bir cantrip seçilmeli.`,

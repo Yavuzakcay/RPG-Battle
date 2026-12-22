@@ -426,7 +426,7 @@ export const en: Strings = {
     // Kuyruk AS1a: species with an optional lineage (Dwarf, Halfling, Orc, Human) keep old saves lineage-less; one-time notice.
     lineagePick: (list: string) => `Pick a sub-lineage: ${list}. Until you do, no sub-lineage effect applies. You can pick it in the builder.`,
     slotsRepaired: (list: string) => `Spell slots and class resources were filled in from class and level (${list}).`,
-    gm: 'Game Master', unnamed: '(unnamed)', incomplete: 'incomplete', problems: (n: number) => `${n} problem${n === 1 ? '' : 's'}`, ft: 'ft',
+    gm: 'Game Master', unnamed: '(unnamed)', incomplete: 'incomplete', problems: (n: number) => `${n} problem${n === 1 ? '' : 's'}`, fix: 'Fix', ft: 'ft',
     theme: { auto: 'Theme: auto', light: 'Theme: light', dark: 'Theme: dark' },
   },
   dex: {
@@ -841,7 +841,7 @@ export const en: Strings = {
       asi: (l: number) => `Level ${l}: Ability Score Improvement or feat`, epic: (l: number) => `Level ${l}: Epic Boon`,
       style: (l: number) => `Level ${l}: Fighting Style`,
     } as Record<'asi' | 'epic' | 'style', (l: number) => string>,
-    asiChoice: { asi: 'Ability Score Improvement', feat: 'Feat' },
+    asiChoice: { asi: 'Ability Score Improvement', feat: 'Feat' }, featTaken: 'already taken',
     asiTabs: 'Level increase points', bgShort: 'Background', asiStepTag: 'Level',
     asiLeft: (n: number) => `Left: ${n}`,
     asiAllFeats: 'Every slot takes a feat: no score increase.',
@@ -1019,8 +1019,8 @@ export const en: Strings = {
     noIncrease: (name: string) => `${name} gives no ability increase.`, asiRule: 'ASI: +2 to one score or +1 to two scores.',
     oneScore: (n: number) => `+${n} to one score.`, onlyAbilities: (list: string) => `Only ${list}.`, orWord: ' or ',
     originUnknown: (id: string) => `Unknown origin feat: ${id}`, originNot: (name: string) => `${name} is not an Origin feat.`,
-    noSlotAlt: (lvl: number, name: string) => `No slot for ${name} at level ${lvl}.`, featUnknown: (id: string) => `Unknown feat: ${id}`,
-    featOnce: (name: string) => `${name} can be taken only once.`, featLine: (lvl: number, name: string, why: string) => `Level ${lvl} ${name}: ${why}`,
+    featUnknown: (id: string) => `Unknown feat: ${id}`,
+    featLine: (lvl: number, name: string, why: string) => `Level ${lvl} ${name}: ${why}`,
     invNone: 'This class has no Invocations.', invCount: (n: number, k: number) => `Eldritch Invocations: pick ${n} (${k} chosen).`,
     invUnknown: (id: string) => `Unknown Invocation: ${id}.`, invLevel: (name: string, lvl: number) => `${name} needs level ${lvl}.`,
     invRequires: (name: string, req: string) => `${name} needs ${req} first.`, invCantrip: (name: string) => `${name}: pick a fitting cantrip.`,

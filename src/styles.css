@@ -877,6 +877,8 @@ header.brand .brand-title, main.app h1, main.app section.panel > h2, .home-card-
 .wizard .danger { background: color-mix(in srgb, var(--wz-bad) 22%, var(--panel)); border-color: var(--wz-bad); color: var(--ink); text-align: left; min-height: 44px; }
 .wiz-missing { list-style: none; padding: 0; margin: 4px 0; display: grid; gap: 4px; }
 .wiz-missing button { width: 100%; font-size: 13px; }
+.wiz-fix { white-space: nowrap; }
+.char-card .card-fix { align-self: flex-start; font-size: 13px; }
 .wiz-mobile-sum { display: none; }
 .wizard .seg { display: inline-flex; flex-wrap: wrap; gap: 4px; margin: 4px 0 10px; }
 .wizard .seg button { min-height: 44px; }

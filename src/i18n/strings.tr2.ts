@@ -127,7 +127,7 @@ export const TR_EXTRA = {
       asi: (l: number) => `${l}. seviye: Yetenek Artışı (Ability Score Improvement) ya da feat`, epic: (l: number) => `${l}. seviye: Destansı Lütuf (Epic Boon)`,
       style: (l: number) => `${l}. seviye: Dövüş Stili (Fighting Style)`,
     } as Record<'asi' | 'epic' | 'style', (l: number) => string>,
-    asiChoice: { asi: 'Yetenek artışı (ASI)', feat: 'Feat' },
+    asiChoice: { asi: 'Yetenek artışı (ASI)', feat: 'Feat' }, featTaken: 'zaten alındı',
     asiTabs: 'Seviye artışı puanı', bgShort: 'Geçmiş', asiStepTag: 'Seviye',
     asiLeft: (n: number) => `Kalan: ${n}`,
     asiAllFeats: 'Bütün yuvalarda feat seçili: skor artışı yok.',

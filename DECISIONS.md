@@ -2,6 +2,26 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## OLUSTURUCU-YUVA-HATASI: seviye yuvasına uymayan seçim (2026-12-22; kural sürümü 171 ve kayıt sürümü 44 aynı)
+
+- **Kapsam:** karakter oluşturucu, karakter denetimi ve kâğıdın türetilmesi. Savaş kuralları, canavar verisi ve alt sınıf mekanikleri aynı; kâğıttan savaşçı kurulurken (`create.ts`) yalnız geçersiz seçim süzülür.
+- **Kök neden (yayındaki yedi satır tarayıcıda birebir üretildi):**
+  1. ASI yuvasında alınan Fighting Style feat'i (TE99) arayüzde görünmüyordu: seçim kayda ekleniyor, liste "Seçilmedi" kalıyordu. Her deneme yeni kayıt ekliyor, "Yetenek artışı"na dönünce eskisi silinmiyordu. Etkilenen: Fighter, Paladin, Ranger'ın bütün alt sınıfları ve bunları içeren çoklu sınıflar.
+  2. Alt sınıf değişince eski önerinin yuvası gidiyor, seçimi kalıyordu: ek stil yuvası yalnız Gladyatör'de (Gladiator; iç kimlik `champion`; 7. seviye), varsayılan öneri de Gladyatör. Etkilenen: Gladyatör dışındaki bütün Fighter alt sınıfları.
+  3. Çoklu sınıfta öneri toplam seviye ve ilk sınıfla hesaplanıyor, ilk sınıf çıkarılınca seçimler öbür sınıfa kayıyordu. Etkilenen: bütün çoklu sınıflılar.
+- **Tek kaynak:** yuva eşlemesi `src/rules/advancement.ts` `fitAdvancements`; oluşturucu, öneri, sorun denetimi, Serüven seviye seçimi ve kayıt bunu kullanır.
+- **Yok sayılan seçim:** yuvası olmayan ya da tekrar alınamayan feat'in ikinci kaydı sorun değildir; hesapta yok sayılır (`activeSheet`: puanlar, feat'ler, savaşçı, dinlenmiş durum). "Yuva yok" ve "bir kez alınabilir" metinleri kaldırıldı.
+- **Silme (kullanıcı kararı):** uygulama açılırken kayda dokunulmaz. Yuvasız seçim yalnız sınıf içeriği yüklüyken ve oyuncu kaydedince silinir (`slottedSheet`). Alt sınıflarından biri yüklü olmayan ("içerik eksik") karakterde hiçbir seçim silinmez; içerik gelince yerlerine oturur ve yeniden işler.
+- **Görünen ad:** `champion` yalnız iç kimlik; oyuncu Gladyatör / Gladiator görür. Kalan iki metin düzeltildi: Dungeondex'te Fighter Subclass açıklaması ve Game Master panelinde Heroic Warrior. Ad benzerliği olan eşyalar (Champion's Crag Harness, Champion's Crescent Halberd), Barbarian'ın Primal Champion'ı ve arena şampiyonu NPC unvanları alt sınıf adı değil, aynı kaldı.
+- **Oluşturucu açıkken:** yuvası giden seçim taslakta bekler (`looseAdvancements`, kayda girmez), yuva geri gelince döner.
+- **Öneri:** boş yeni yuvayı seçili alt sınıfa göre doldurur, alınmış feat'i önermez. Alınmış feat listede "(zaten alındı)" ve seçilemez.
+- **Öneri açıkları da kapandı** (kapsamlı testte çıktı): Lore Bard becerileri, alt sınıf değişince uzmanlık, Metamagic ve Invocation sayısı, Evoker'ın büyü kitabı.
+- **"Düzelt":** sihirbazda her eksikte, karakter kartında sorun düğmesinde; ilgili adımı ve yuvayı açar.
+- **Güncellenen eski testler:** `advancement`, `mc2`, `te99` bu iki sorunu bekliyordu; artık yok sayıldığını sınıyorlar.
+- **Sonraki iş:** çoklu sınıflı karakterde "bütün önerileri uygula" beceri ve büyüyü hâlâ ilk sınıf + toplam seviyeyle önerir (yuva sorunu üretmez; bu PR'da dokunulmadı).
+- **Regresyon:** Çöl, Kale, Mağara, Orman'da 170 imzası altınla aynı, 171 = 170. `data/sim-partiler.json` ve `data/kagit-dusmanlar.json` kâğıtlarının (2667 kâğıt; partiler 1–20. seviye, 12 kâğıt düşman) türetilmiş değerleri ve 171, 104, 70 sürümlü savaşçıları öncesiyle birebir aynı.
+- **Doğrulama:** typecheck; `src/screens/yuvaHatasi.test.tsx` 24 test (12 sınıf × bütün alt sınıflar × 1–20, rastgele adım dizileri, belirti listesi); `src/rules`, `src/screens`, `src/journey`, `src/room`, i18n, modül başlatma ve karakter kuran savaş testleri yeşil; build (ana parça 466,47 kB / 500). Tarayıcıda aynı adımlar sonunda "Eksik yok"; karttaki "Düzelt" İlerleme adımını ve doğru yuvayı açtı. Tam `npm test` çalıştırılmadı; `check:harita` ve `check:ses`: dokunulmadı.
+
 ## NEFES-IKI-KIP: iki kipli nefesler, Ten Seals Breath ve Star Flame Breath (2026-12-23; kural sürümü 171, kayıt sürümü 44)
 
 - **Kapsam (kullanıcı kararı):** Dragon of Hexonia (a ve b), Captive Dragon, Cosmic Phoenix (`kozmik-anka`, `kozmik-anka-savas`). Kayıtlar kaynak belge + `scripts/katalog-f2-kadim.mjs`'ten; `data/monsters.json` ve başka yaratık değişmedi.

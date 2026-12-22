@@ -17,9 +17,14 @@ import { InfoPop } from './shared';
 
 const className = (id: string): string => classes.find((k) => k.id === id)?.name ?? id;
 
-/** Sınıf listesini sayfaya yazar (değişmezler `syncClassFields`: tek öğe eski üç alana katlanır). */
+/**
+ * Sınıf listesini sayfaya yazar (değişmezler `syncClassFields`: tek öğe eski üç alana katlanır). Görev OLUSTURUCU-YUVA-HATASI:
+ * ilk sınıf değişirse sınıfsız yazılmış seviye seçimleri eski ilk sınıfa bağlanır (yeni ilk sınıfın yuvalarına kaymaz).
+ */
 export function withClasses(sheet: CharacterSheet, list: ClassEntry[]): CharacterSheet {
-  return syncClassFields({ ...sheet, classes: list });
+  const own = sheet.advancements?.some((a) => !a.classId) && list[0] && list[0].classId !== sheet.classId
+    ? { advancements: sheet.advancements.map((a) => (a.classId ? a : { ...a, classId: sheet.classId })) } : {};
+  return syncClassFields({ ...sheet, ...own, classes: list });
 }
 
 /** Eklenemeyen sınıfın kısa nedeni (TR/EN). */
