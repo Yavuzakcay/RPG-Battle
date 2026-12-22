@@ -1,6 +1,6 @@
 /**
  * Geçmişler (Görev G1; SRD 5.2.1 "Character Origins > Background Descriptions"): Acolyte, Criminal, Sage, Soldier;
- * Kuyruk 42: 8 özgün geçmiş (`ozgun`, SRD kaydı yok; aynı kural yapısı, köken feat'i SRD listesinden).
+ * Kuyruk 42 ve GECMIS-GUNCELLE: 9 özgün geçmiş (`ozgun`, SRD kaydı yok; aynı kural yapısı, köken feat'i SRD listesinden).
  * Veri `data/backgrounds.json` (SRD kaydı `data/srd/backgrounds.json`). Geçmiş üç yetenek (bonus yalnızca bunlara),
  * köken feat'i, iki beceri ve alet (yalnızca metin) verir. Geçmişi olmayan eski kayıtta serbest köken feat'i ve
  * bonus olduğu gibi kalır. Geçmiş değişince geçersiz kalan seçimler silinmez, sessizce yok sayılır (geri dönünce

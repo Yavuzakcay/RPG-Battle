@@ -62,7 +62,7 @@ export function belge(x: BelgeIn): string {
     `| 7 | Kalıcı büyü alanı dokusu | ${cnt(ex.alan, 'yedek')} renkli altıgen + ${cnt(ex.alan, 'genel')} varsayılan aura | ${ex.alan.filter((r) => r.durum !== 'var').map((r) => r.id).join(', ')} | Gemini: zemin hücresi (\`efekt-zemin-<kimlik>\`) |`,
     `| 8 | Mobil okunabilirlik | — | 390×844 dikeyde jeton ≈ 21 px, rozet ≈ 7 px (bkz. f) | Kod/tasarım: dar ekranda yakınlaştırma ya da rozet ölçeği (bu görevde değiştirilmedi) |`,
     `| 9 | Yüzey \`warning\` | 1 | Çığ uyarı yüzeyi renkli altıgen | Gemini: \`yuzey-warning-1\` |`, '',
-    '**Kayda özel resim GEREKMEYENLER** (ortak çerçeve + kategori glifi yeterli; CSV\'ye girmez): feat 17, geçmiş 12, Eldritch Invocation 28, Metamagic 10, sınıf özelliği satırı 185 (bkz. g). Bilinçli "orijinal" alt soy görünümleri de eksik sayılmaz.', '',
+    '**Kayda özel resim GEREKMEYENLER** (ortak çerçeve + kategori glifi yeterli; CSV\'ye girmez): feat 17, geçmiş 13, Eldritch Invocation 28, Metamagic 10, sınıf özelliği satırı 185 (bkz. g). Bilinçli "orijinal" alt soy görünümleri de eksik sayılmaz.', '',
     '**Bu görevde kodla çözülen:** `data/dungeondex-gorsel-esleme.json` `yedekler` tablosu (eşya türü, büyü okulu, feat kategorisi, geçmiş, Invocation, Metamagic, eylem türü, hasar türü, nesne, alan, zar: tek kaynak, galeri ve vitrin aynı glifi çizer) ve `nadirlikRenkleri` (oluşturucunun kenar şeridiyle aynı). Oyun ekranlarında eşleme/efekt/boyut kodu değişmedi: aşağıda yanlış eşleşmiş efekt bulunmadı (ödünç renkler bilinçli), boyut oranı ve rozet ölçeği tasarım kararı (öneri f).', '');
 
   // ── (a) Büyüler
@@ -184,7 +184,7 @@ export function belge(x: BelgeIn): string {
     `| Feat | ${classData.feats.length} (${[...featCat.entries()].map(([k, v]) => `${k} ${v}`).join(', ')}) | yok | oluşturucu (köken/ASI adımı), kâğıt, Dungeondex | çerçeve + kategori glifi (\`feat-origin/general/fighting-style/epic-boon\`) | 0 |`,
     '| Eldritch Invocation | 28 | yok | oluşturucu (Warlock), kâğıt, Dungeondex | çerçeve + `invocation` glifi | 0 |',
     '| Metamagic | 10 | yok | oluşturucu (Sorcerer), savaş büyü seçicisi, Dungeondex | çerçeve + `metamagic` glifi | 0 |',
-    `| Geçmiş | ${cats.gecmis!.length} | yok | oluşturucu "Karakter"/hikâye adımı, Dungeondex | çerçeve + \`gecmis\` glifi (vitrin için isteğe bağlı sahne resmi: 12) | 0 (isteğe bağlı 12) |`,
+    `| Geçmiş | ${cats.gecmis!.length} | yok | oluşturucu "Karakter"/hikâye adımı, Dungeondex | çerçeve + \`gecmis\` glifi (vitrin için isteğe bağlı sahne resmi: ${cats.gecmis!.length}) | 0 (isteğe bağlı ${cats.gecmis!.length}) |`,
     `| Büyü okulu | ${schools.length} (${schools.join(', ')}) | yok | Dungeondex büyü kartı başlığı ve süzgeci | çerçeve + okul glifi (\`okul-*\`); büyü kartının yedeği de bu | 0 |`,
     `| Hasar türü | ${dmg.length} | 4 emoji yalnız hasar sayısında (ateş 🔥, zehir ☠, soğuk ❄, asit 💧: \`damageFloats.ts\` \`FLOAT_ICON\`) | savaş hasar sayıları, günlük, Dungeondex olgu satırı | çerçeve + hasar glifi (\`hasar-*\`, 13) | 0 |`, '',
     'Bütün glifler eşlemenin `yedekler` tablosunda (tek kaynak); galeri ve vitrin aynı çerçeveyi çizer. Kayda özel resim gerektiren yok: bu grupların ayırt edici bilgisi metin (ad, tür, maliyet), resim değil.', '');

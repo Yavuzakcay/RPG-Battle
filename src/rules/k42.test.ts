@@ -1,5 +1,5 @@
 /**
- * Kuyruk 42: 12 geçmiş (SRD'nin 4'ü + 8 özgün). Kural yapısı, beceri kapsamı ve çökme duman testi.
+ * Kuyruk 42: 13 geçmiş (SRD'nin 4'ü + 9 özgün; dokuzuncusu Korsan, GECMIS-GUNCELLE). Kural yapısı, beceri kapsamı ve çökme duman testi.
  */
 import { describe, expect, it } from 'vitest';
 import { backgrounds, backgroundById, backgroundSkills, bonusesOf, originFeatOf } from './backgrounds';
@@ -11,8 +11,8 @@ import { SKILLS, type Skill } from './skills';
 const ORIGIN = ['alert', 'magic-initiate', 'savage-attacker', 'skilled'];
 
 describe('Kuyruk 42: geçmişler', () => {
-  it('12 geçmiş; SRD\'nin 4\'ü aynı, 8 özgün; her birinde 3 yetenek, SRD köken feat\'i, 2 beceri, alet, TR/EN tanım', () => {
-    expect(backgrounds.length).toBe(12);
+  it('13 geçmiş; SRD\'nin 4\'ü aynı, 9 özgün; her birinde 3 yetenek, SRD köken feat\'i, 2 beceri, alet, TR/EN tanım', () => {
+    expect(backgrounds.length).toBe(13);
     expect(backgrounds.filter((b) => !b.ozgun).map((b) => b.id)).toEqual(['acolyte', 'criminal', 'sage', 'soldier']);
     for (const b of backgrounds) {
       expect(new Set(b.abilities).size, b.id).toBe(3);
@@ -21,6 +21,20 @@ describe('Kuyruk 42: geçmişler', () => {
       expect(b.skills.length, b.id).toBe(2);
       for (const s of b.skills) expect(SKILLS[s as Skill], `${b.id}:${s}`).toBeTruthy();
       expect(b.tool.tr && b.tool.en && b.summary.tr && b.summary.en && b.name.tr && b.name.en, b.id).toBeTruthy();
+    }
+  });
+  it('GECMIS-GUNCELLE: Korsan (Akhalat) kaydı; Mürettebat Khadyrga, Soylu Saf Kent (EN Marble City, SEHIR-ADI)', () => {
+    expect(backgroundById('akhalat-korsani')).toMatchObject({ ozgun: true, name: { tr: 'Korsan', en: 'Pirate' }, abilities: ['str', 'dex', 'cha'], feat: 'savage-attacker',
+      skills: ['intimidation', 'acrobatics'], tool: { en: "Navigator's Tools" } });
+    expect(backgroundById('akhalat-korsani')!.srd).toBeUndefined();
+    for (const l of ['tr', 'en'] as const) {
+      const s = (id: string) => backgroundById(id)!.summary[l];
+      expect(s('akhalat-korsani')).toContain('Akhalat'); expect(s('akhalat-korsani')).not.toContain('Khadyrga');
+      expect(s('denizci')).toContain('Khadyrga'); expect(s('denizci')).not.toContain('Akhalat');
+      for (const id of ['soylu', 'criminal', 'soldier']) expect(s(id), id).toContain(l === 'tr' ? 'Saf Kent' : 'Marble City');
+      expect(s('sage')).toContain(l === 'tr' ? 'Batakvadi' : 'Bogvale');
+      for (const id of ['buz-madencisi', 'gezgin-ozan']) { expect(s(id), id).toContain(l === 'tr' ? 'Taş Eyer' : 'Stonesaddle'); expect(s(id), id).toContain('Karkedon'); }
+      expect(s('tuccar')).toContain('Khadyrga');
     }
   });
   it('18 becerinin her biri en az bir geçmişte', () => {
@@ -39,7 +53,7 @@ describe('Kuyruk 42: geçmişler', () => {
     expect(newCharacter('x').sheet.backgroundId).toBe('soldier');
     expect(backgroundById(undefined)).toBeUndefined();
   });
-  it('duman testi: 12 geçmiş × 12 sınıf × 2 seviye (288 ≥ 180 kombinasyon; ırklar dönerek) çökmez, köken feat\'i kilitli', () => {
+  it('duman testi: 13 geçmiş × 12 sınıf × 2 seviye (312 ≥ 180 kombinasyon; ırklar dönerek) çökmez, köken feat\'i kilitli', () => {
     let n = 0;
     for (const b of backgrounds) {
       for (const [ci, cls] of classes.entries()) {

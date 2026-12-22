@@ -1,7 +1,7 @@
 <!-- npm run varlik-indeks üretir (Kuyruk 19 D3/19C); elle düzenlemeyin, harita/_ortak/harita-bolgeleri.json'u düzenleyin. -->
 # Yerleşimler (`yerlesim`)
 
-Kuyruk 34a: yerleşim savaş haritaları (Kral Kalesi önü, avlusu ve taht salonu; kasaba hanı; Beyaz Şehir dış kapısı ve saray avlusu). 21×11 (taht salonu 15×7, tek iç mekân), gündüz ve gece. Serüven yerleşim düğümleri K34b'de bağlanacak.
+Kuyruk 34a: yerleşim savaş haritaları (Kral Kalesi önü, avlusu ve taht salonu; kasaba hanı; Saf Kent dış kapısı ve saray avlusu). 21×11 (taht salonu 15×7, tek iç mekân), gündüz ve gece. Serüven yerleşim düğümleri K34b'de bağlanacak.
 
 | Yol | İçerik |
 |---|---|
@@ -15,7 +15,7 @@ Kuyruk 34a: yerleşim savaş haritaları (Kral Kalesi önü, avlusu ve taht salo
 
 | Kimlik | Ad (dosya tabanı) | Harita | Varyant |
 |---|---|---|---|
-| `beyaz-sehir-dis-kapi` | `beyaz-sehir-dis-kapi` | Beyaz Şehir Kapısı | `gunduz`, `gece` |
+| `beyaz-sehir-dis-kapi` | `beyaz-sehir-dis-kapi` | Saf Kent Kapısı | `gunduz`, `gece` |
 | `beyaz-sehir-saray-avlusu` | `beyaz-sehir-saray-avlusu` | Saray Avlusu | `gunduz`, `gece` |
 | `kale-ic-avlu` | `kale-avlu` | Kale Avlusu | `gunduz`, `gece` |
 | `kale-onu` | `kale-onu` | Kale Önü | `gunduz`, `gece` |
