@@ -1,5 +1,5 @@
 {
-  "_not": "BOSS-GORSEL-1: Mühür Ruhu yaratık görselleri; scripts/boss-gorsel.mjs üretir (kaynak depo dışı assets-ham/boss/; ejderhalar assets-ham/dragon/), elle düzenlenmez. `dosya` public/ altındaki yol; görsel yoksa null (jeton yedek görünüme düşer). `olcek`: jeton görsel boyutu boss yüksekliğine göre (Sv.1 0.25, Sv.2 0.6, Sv.3 1); görsele gömülmez. `mucevher` (GORSEL-MUCEVHER-EJDERHA): 15 mücevher ejderhası (`hat`, `evre` 1 Yavru / 2 Genç / 3 Yetişkin, `kaynak` ham dosya); ölçek yok, jeton boyutu boyut sınıfından; scripts/katalog-f2-kadim.mjs `avatar` olarak bağlar. `kadim` (KATALOG-DEX-DENGE-HAZIRLIK): kadim yaratıklar, aynı biçim; `ortak` = görseli paylaşılan kaydın kimliği (ayrı dosya yok); `esya` (IKON-KUCUK-TUR) = jetonu eşya ikonu olan kayıt (Ember Egg → Kor Yumurtası); `ayna`: kaynak yatay aynalandı (yan tabloda `yon: sol`). `ana` (BOSS-IMZA-GORSEL): üç ana boss (hex = Hex, Princeps Tenebrarum; tarvok = Dağezen Tarvok; mora = Al-İha Mora; adlar i18n `dex.pro.anaBoss`), `icBosluk` iç boşluk kipi (yok: yalnız kenardan; saf: kapalı alanda yalnız saf #FF00FF). `kadimEjderha` (EJDERHA-ICE-AKTAR): beş kadim taş ejderhası (`evre` 4) ve Alfa `-b` (geniş) sürümleri; kesildi; beş kadim ejderha MONSTER-BOSS-DENGE’den beri Kadim evre olarak bağlı (`bagli: true`), `-b` sürümleri (Alfa Yetişkin ve Kadim, SIGMA-GAMMA-YENI-BICIM’den beri Sigma ve Gamma Yetişkin geniş sürümleri) bağlı değil. SIGMA-GAMMA-YENI-BICIM: Sigma kristal couatl, Gamma ametist basilisk (v2 hamlar; eskiler assets-ham/dragon/eski/). Ejderha hamları assets-ham/dragon/. Kontrol: harita/belgeler/BOSS-GORSEL-KONTROL.md. `mahser` (MAHSER-YOL-A pilot): Mahşer kâğıt bosslarının jetonu (`iblis-<ad>`, `melek-<erdem>`; kesim data/iblis-cuggul-gorsel.json ve data/melek-nur-gorsel.json), elle eklenir, betik korur.",
+  "_not": "BOSS-GORSEL-1: Mühür Ruhu yaratık görselleri; scripts/boss-gorsel.mjs üretir (kaynak depo dışı assets-ham/boss/; ejderhalar assets-ham/dragon/), elle düzenlenmez. `dosya` public/ altındaki yol; görsel yoksa null (jeton yedek görünüme düşer). `olcek`: jeton görsel boyutu boss yüksekliğine göre (Sv.1 0.25, Sv.2 0.6, Sv.3 1); görsele gömülmez. `mucevher` (GORSEL-MUCEVHER-EJDERHA): 15 mücevher ejderhası (`hat`, `evre` 1 Yavru / 2 Genç / 3 Yetişkin, `kaynak` ham dosya); ölçek yok, jeton boyutu boyut sınıfından; scripts/katalog-f2-kadim.mjs `avatar` olarak bağlar. `kadim` (KATALOG-DEX-DENGE-HAZIRLIK): kadim yaratıklar, aynı biçim; `ortak` = görseli paylaşılan kaydın kimliği (ayrı dosya yok); `esya` (IKON-KUCUK-TUR) = jetonu eşya ikonu olan kayıt (Ember Egg → Kor Yumurtası); `ayna`: kaynak yatay aynalandı (yan tabloda `yon: sol`). `ana` (BOSS-IMZA-GORSEL): üç ana boss (hex = Hex, Princeps Tenebrarum; tarvok = Dağezen Tarvok; mora = Al-İha Mora; adlar i18n `dex.pro.anaBoss`), `icBosluk` iç boşluk kipi (yok: yalnız kenardan; saf: kapalı alanda yalnız saf #FF00FF). `kadimEjderha` (EJDERHA-ICE-AKTAR): beş kadim taş ejderhası (`evre` 4) ve Alfa `-b` (geniş) sürümleri; kesildi; beş kadim ejderha MONSTER-BOSS-DENGE’den beri Kadim evre olarak bağlı (`bagli: true`), `-b` sürümleri (Alfa Yetişkin ve Kadim, SIGMA-GAMMA-YENI-BICIM’den beri Sigma ve Gamma Yetişkin geniş sürümleri) bağlı değil. SIGMA-GAMMA-YENI-BICIM: Sigma kristal couatl, Gamma ametist basilisk (v2 hamlar; eskiler assets-ham/dragon/eski/). Ejderha hamları assets-ham/dragon/. Kontrol: harita/belgeler/BOSS-GORSEL-KONTROL.md. `mahser` (MAHSER-YOL-A pilot): Mahşer kâğıt bosslarının jetonu (`iblis-<ad>`, `melek-<erdem>`; kesim data/iblis-cuggul-gorsel.json ve data/melek-nur-gorsel.json), elle eklenir, betik korur. `uyku` (TUTSAK-UYKU): uyuyan jeton (anahtar yaratık kimliği; dosya `boss/<kimlik>-uyku.webp`), katalog üreticisi `avatarUyku` olarak bağlar; yalnız savaşta, uyurken çizilir.",
   "olcek": {
     "1": 0.25,
     "2": 0.6,
@@ -1045,6 +1045,21 @@
         1440
       ],
       "zemin": "#4c4c4c"
+    }
+  },
+  "uyku": {
+    "tutsak-dragon": {
+      "dosya": "boss/tutsak-dragon-uyku.webp",
+      "kaynak": "tutsak-dragon-uyku.jpg",
+      "boyut": [
+        512,
+        226
+      ],
+      "hamBoyut": [
+        2048,
+        2048
+      ],
+      "zemin": "#ff02fe"
     }
   },
   "mahser": {

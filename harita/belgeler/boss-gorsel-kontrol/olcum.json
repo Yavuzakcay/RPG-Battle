@@ -1798,5 +1798,33 @@
   "silinenParca": 2,
   "kalanParca": 0,
   "kenarSizinti": 0
+ },
+ {
+  "id": "tutsak-dragon-uyku",
+  "file": "tutsak-dragon-uyku.jpg",
+  "ham": [
+   2048,
+   2048
+  ],
+  "cikti": [
+   512,
+   226
+  ],
+  "zemin": "#ff02fe",
+  "koseler": [
+   "#ff02fd",
+   "#ff01ff",
+   "#ff01ff",
+   "#fe03fd"
+  ],
+  "gurultu": 2,
+  "esik": [
+   28,
+   83
+  ],
+  "icBosluk": 5,
+  "silinenParca": 0,
+  "kalanParca": 0,
+  "kenarSizinti": 0
  }
 ]

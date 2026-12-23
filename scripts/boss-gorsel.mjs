@@ -32,7 +32,7 @@ const opt = (n) => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : un
 const SRC = opt('--kaynak') ?? 'assets-ham/boss';
 // EJDERHA-ICE-AKTAR: ejderha hamları ayrı klasörde (mücevher ejderhaları, Tutsak Ejderha, Dragon of Hexonia); öbür bosslar SRC'de.
 const SRC_EJDERHA = opt('--ejderha-kaynak') ?? 'assets-ham/dragon';
-const EJDERHA_DOSYA = (ad) => /^dragon-|^tutsak-dragon$/.test(ad);
+const EJDERHA_DOSYA = (ad) => /^dragon-|^tutsak-dragon(-uyku)?$/.test(ad);
 const DRY = args.includes('--kuru');
 const GRUP = opt('--grup'); // muhur | mucevher | kadim | (hepsi)
 const ONLY = opt('--kimlik')?.split(',');
@@ -91,6 +91,12 @@ const KADIM_ORTAK = { 'ocean-nightmare-open-sea': 'ocean-nightmare' };
 const KADIM_ESYA = { 'ember-egg': 'kor-yumurtasi' };
 const KADIM_DEX = fs.existsSync('data/canavarlar-kadim.json') ? JSON.parse(fs.readFileSync('data/canavarlar-kadim.json', 'utf8')).dex ?? {} : {};
 const AYNA = new Set(KADIM.filter((id) => KADIM_DEX[id]?.yon === 'sol'));
+/**
+ * TUTSAK-UYKU: uyuyan jetonu olan kayıtlar (yaratık kimliği; `--grup uyku`). Kaynak dosya adı `<kimlik>-uyku`, çıktı `boss/<kimlik>-uyku.webp`,
+ * kayıt `boss-gorsel.json` `uyku` bölümüne yaratık kimliğiyle; katalog üreticisi `avatarUyku` olarak bağlar. Yeni uyuyan jeton = bu listeye kimlik.
+ */
+const UYKU = ['tutsak-dragon'];
+const UYKU_IDS = UYKU.map((id) => `${id}-uyku`);
 /** Ana bosslar ve iç boşluk kipi (bkz. başlık). Tarvok'un yedeği tarvok-sert.jpg bağlanmaz. */
 const ANA = ['hex', 'tarvok', 'mora'];
 const ANA_IC = { hex: 'saf', tarvok: 'varsayilan', mora: 'saf+ton' };
@@ -172,7 +178,7 @@ async function processOne(id) {
 const MUHUR_IDS = Object.values(CIZGI).flat();
 const MUCEVHER_IDS = Object.values(MUCEVHER).flat();
 const KADIM_EJDERHA_IDS = Object.keys(KADIM_EJDERHA);
-const GRUPLAR = { muhur: MUHUR_IDS, mucevher: MUCEVHER_IDS, kadim: KADIM, ana: ANA, kadimEjderha: KADIM_EJDERHA_IDS };
+const GRUPLAR = { muhur: MUHUR_IDS, mucevher: MUCEVHER_IDS, kadim: KADIM, ana: ANA, kadimEjderha: KADIM_EJDERHA_IDS, uyku: UYKU_IDS };
 const ids = Object.entries(GRUPLAR).filter(([g]) => !GRUP || GRUP === g).flatMap(([, v]) => v).filter((id) => !ONLY || ONLY.includes(id));
 const rows = [];
 for (const id of ids) { const r = await processOne(id); rows.push(r); console.log(id, r.yok ? 'YOK' : `${r.file} → ${r.cikti.join('x')} zemin ${r.zemin} sızıntı ${r.kenarSizinti} silinen ${r.silinenParca}`); }
@@ -190,7 +196,12 @@ if (!DRY) {
   const kadim = { ...(prev.kadim ?? {}) };
   const ana = { ...(prev.ana ?? {}) };
   const kadimEjderha = { ...(prev.kadimEjderha ?? {}) };
+  const uyku = { ...(prev.uyku ?? {}) };
   for (const r of rows) {
+    if (UYKU_IDS.includes(r.id)) {
+      uyku[r.id.replace(/-uyku$/, '')] = r.yok ? { dosya: null, kaynak: r.id } : { dosya: `boss/${r.id}.webp`, kaynak: r.file, boyut: r.cikti, hamBoyut: r.ham, zemin: r.zemin };
+      continue;
+    }
     if (ANA.includes(r.id)) {
       ana[r.id] = r.yok ? { dosya: null, kaynak: r.id } : { dosya: `boss/${r.id}.webp`, kaynak: r.file, icBosluk: ANA_IC[r.id], boyut: r.cikti, hamBoyut: r.ham, zemin: r.zemin };
       continue;
@@ -214,7 +225,7 @@ if (!DRY) {
   }
   const order = (o, list) => Object.fromEntries(list.filter((id) => o[id]).map((id) => [id, o[id]]));
   const out = {
-    _not: 'BOSS-GORSEL-1: Mühür Ruhu yaratık görselleri; scripts/boss-gorsel.mjs üretir (kaynak depo dışı assets-ham/boss/; ejderhalar assets-ham/dragon/), elle düzenlenmez. `dosya` public/ altındaki yol; görsel yoksa null (jeton yedek görünüme düşer). `olcek`: jeton görsel boyutu boss yüksekliğine göre (Sv.1 0.25, Sv.2 0.6, Sv.3 1); görsele gömülmez. `mucevher` (GORSEL-MUCEVHER-EJDERHA): 15 mücevher ejderhası (`hat`, `evre` 1 Yavru / 2 Genç / 3 Yetişkin, `kaynak` ham dosya); ölçek yok, jeton boyutu boyut sınıfından; scripts/katalog-f2-kadim.mjs `avatar` olarak bağlar. `kadim` (KATALOG-DEX-DENGE-HAZIRLIK): kadim yaratıklar, aynı biçim; `ortak` = görseli paylaşılan kaydın kimliği (ayrı dosya yok); `esya` (IKON-KUCUK-TUR) = jetonu eşya ikonu olan kayıt (Ember Egg → Kor Yumurtası); `ayna`: kaynak yatay aynalandı (yan tabloda `yon: sol`). `ana` (BOSS-IMZA-GORSEL): üç ana boss (hex = Hex, Princeps Tenebrarum; tarvok = Dağezen Tarvok; mora = Al-İha Mora; adlar i18n `dex.pro.anaBoss`), `icBosluk` iç boşluk kipi (yok: yalnız kenardan; saf: kapalı alanda yalnız saf #FF00FF). `kadimEjderha` (EJDERHA-ICE-AKTAR): beş kadim taş ejderhası (`evre` 4) ve Alfa `-b` (geniş) sürümleri; kesildi; beş kadim ejderha MONSTER-BOSS-DENGE’den beri Kadim evre olarak bağlı (`bagli: true`), `-b` sürümleri (Alfa Yetişkin ve Kadim, SIGMA-GAMMA-YENI-BICIM’den beri Sigma ve Gamma Yetişkin geniş sürümleri) bağlı değil. SIGMA-GAMMA-YENI-BICIM: Sigma kristal couatl, Gamma ametist basilisk (v2 hamlar; eskiler assets-ham/dragon/eski/). Ejderha hamları assets-ham/dragon/. Kontrol: harita/belgeler/BOSS-GORSEL-KONTROL.md. `mahser` (MAHSER-YOL-A pilot): Mahşer kâğıt bosslarının jetonu (`iblis-<ad>`, `melek-<erdem>`; kesim data/iblis-cuggul-gorsel.json ve data/melek-nur-gorsel.json), elle eklenir, betik korur.',
+    _not: 'BOSS-GORSEL-1: Mühür Ruhu yaratık görselleri; scripts/boss-gorsel.mjs üretir (kaynak depo dışı assets-ham/boss/; ejderhalar assets-ham/dragon/), elle düzenlenmez. `dosya` public/ altındaki yol; görsel yoksa null (jeton yedek görünüme düşer). `olcek`: jeton görsel boyutu boss yüksekliğine göre (Sv.1 0.25, Sv.2 0.6, Sv.3 1); görsele gömülmez. `mucevher` (GORSEL-MUCEVHER-EJDERHA): 15 mücevher ejderhası (`hat`, `evre` 1 Yavru / 2 Genç / 3 Yetişkin, `kaynak` ham dosya); ölçek yok, jeton boyutu boyut sınıfından; scripts/katalog-f2-kadim.mjs `avatar` olarak bağlar. `kadim` (KATALOG-DEX-DENGE-HAZIRLIK): kadim yaratıklar, aynı biçim; `ortak` = görseli paylaşılan kaydın kimliği (ayrı dosya yok); `esya` (IKON-KUCUK-TUR) = jetonu eşya ikonu olan kayıt (Ember Egg → Kor Yumurtası); `ayna`: kaynak yatay aynalandı (yan tabloda `yon: sol`). `ana` (BOSS-IMZA-GORSEL): üç ana boss (hex = Hex, Princeps Tenebrarum; tarvok = Dağezen Tarvok; mora = Al-İha Mora; adlar i18n `dex.pro.anaBoss`), `icBosluk` iç boşluk kipi (yok: yalnız kenardan; saf: kapalı alanda yalnız saf #FF00FF). `kadimEjderha` (EJDERHA-ICE-AKTAR): beş kadim taş ejderhası (`evre` 4) ve Alfa `-b` (geniş) sürümleri; kesildi; beş kadim ejderha MONSTER-BOSS-DENGE’den beri Kadim evre olarak bağlı (`bagli: true`), `-b` sürümleri (Alfa Yetişkin ve Kadim, SIGMA-GAMMA-YENI-BICIM’den beri Sigma ve Gamma Yetişkin geniş sürümleri) bağlı değil. SIGMA-GAMMA-YENI-BICIM: Sigma kristal couatl, Gamma ametist basilisk (v2 hamlar; eskiler assets-ham/dragon/eski/). Ejderha hamları assets-ham/dragon/. Kontrol: harita/belgeler/BOSS-GORSEL-KONTROL.md. `mahser` (MAHSER-YOL-A pilot): Mahşer kâğıt bosslarının jetonu (`iblis-<ad>`, `melek-<erdem>`; kesim data/iblis-cuggul-gorsel.json ve data/melek-nur-gorsel.json), elle eklenir, betik korur. `uyku` (TUTSAK-UYKU): uyuyan jeton (anahtar yaratık kimliği; dosya `boss/<kimlik>-uyku.webp`), katalog üreticisi `avatarUyku` olarak bağlar; yalnız savaşta, uyurken çizilir.',
     olcek: OLCEK,
     gorseller: order(gorseller, [...MUHUR_IDS, ...Object.keys(gorseller).filter((id) => !MUHUR_IDS.includes(id))]),
     mucevher: order(mucevher, MUCEVHER_IDS),
@@ -226,6 +237,7 @@ if (!DRY) {
     // Malek'in yedi hâli (KARA-MALEK-KAGIT) scripts/yeni-canavar-gorsel.mjs'te kesilir; kayıtları burada korunur.
     ana: order(ana, [...ANA, ...Object.keys(ana).filter((id) => !ANA.includes(id))]),
     kadimEjderha: order(kadimEjderha, KADIM_EJDERHA_IDS),
+    uyku: order(uyku, UYKU),
     // MAHSER-YOL-A pilot: elle eklenen bölüm (kesim başka betiklerde).
     ...(prev.mahser ? { mahser: prev.mahser } : {}),
   };
