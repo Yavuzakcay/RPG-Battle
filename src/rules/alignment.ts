@@ -63,7 +63,7 @@ export interface Alignment {
   eksenler?: Axes;
   baslangic: Point;
   baslangicTuru: StartKind;
-  /** HIZALANMA-KAYDIR: oyuncu oluştururken eksenler arasında puan kaydırdı (yalnız oluşturucu okur; `alignmentShift.ts`). */
+  /** HIZALANMA-SERBEST: oyuncu oluştururken eksen kaydırıcısı kullandı (yalnız oluşturucu okur; `alignmentShift.ts`). */
   kaydirma?: true;
   /** SD12: başlangıç katkılarının hesaplandığı çarpan (yoksa 1: eski karakter, değerlerine dokunulmaz). */
   katkiCarpani?: number;
