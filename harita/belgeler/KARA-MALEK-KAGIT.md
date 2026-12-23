@@ -7,7 +7,7 @@ Hepsi taslaktır, son kararı kullanıcı verir.
 
 ## 1. Taze partiye karşı sonuç
 
-Parti: `boss-hedef-buyulu` (Mora ölçümünün 4 kişilik 20. seviye partisi, Longsword yerine Longsword +1). Harita Çöl, gündüz; Normal; eşliksiz. Altı hâl 40'ar savaş (tur sınırı 30; **kural sürümü 164**), Kara 100 savaş (tur sınırı 40; **kural sürümü 169**).
+Parti: `boss-hedef-buyulu` (Mora ölçümünün 4 kişilik 20. seviye partisi, Longsword yerine Longsword +1). Harita Çöl, gündüz; Normal; eşliksiz. Ak 100 savaş (tur sınırı 30) ve Kara 100 savaş (tur sınırı 40) **kural sürümü 176**'da; öteki beş hâl 40'ar savaş, **164**'te.
 
 | Kademe | Hâl | Savaş | Kazanma % | Hedef % | Tur | Bitmeyen | Ölen + 0 HP | Boss canı (can eki) | Faz 2 |
 |---|---|---|---|---|---|---|---|---|---|
@@ -15,14 +15,14 @@ Parti: `boss-hedef-buyulu` (Mora ölçümünün 4 kişilik 20. seviye partisi, L
 | 2 | Kızıl | 40 | 85 | ≈ 90 | 10,3 | 0 | 0,86 | 350 (168) | 20d10 |
 | 3 | Yeşim | 40 | 90 | ≈ 90 | 11,3 | 1 | 0,40 | 371 (168) | 20d10 |
 | 4 | Altın | 40 | 90 | ≈ 90 | 10,0 | 0 | 0,65 | 353 (168) | 20d10 |
-| 5 | Ak | 40 | 85 | ≈ 90 | 9,8 | 0 | 0,85 | 353 (168) | 20d10 |
+| 5 | Ak | 100 | 88 | ≈ 90 | 11,0 | 0 | 0,74 | 353 (168) | 20d10 |
 | 6 | Mor | 40 | 85 | ≈ 90 | 16,9 | 1 | 0,70 | 353 (168) | 20d10 |
-| 7 | Kara | 100 | **22** | 20 (14–26) | 14,7 | 1 | 3,45 | 285 (100) | 20d10 |
+| 7 | Kara | 100 | 29 (bilgi) | yok | 16,5 | 1 | 3,10 | 485 (300) | 20d10 |
 
 - 40 savaşta %90'ın belirsizliği yaklaşık ±9 puan; altı hâl ayırt edilebilir düzeyde farklı değil.
-- **Kara** kural sürümü 169'da, KARA-MALEK-2'nin son hâliyle ölçüldü. Altı renkli hâl 164'te ölçüldü, yeniden ölçülmedi.
-- Kara'nın can eki sırasıyla: 500 ile 29 savaşta 3 galibiyet; 300 ile %21 (32 bitmeyen); Yakan Söz öne alınınca 300 ile %9 (1 bitmeyen); 100 ile %22.
-- **Toplam can:** yedi hâl 2404 + Faz 2'nin geçici canı ortalama 770 = yaklaşık 3170 (hedef ≈ 3500, aralık 3000–4500).
+- **Kara'nın taze parti hedefi kalktı** (kullanıcı kararı 2026-12-23): hedef, altı hâli geçip bir uzun dinlenen partiye karşı %20 (bölüm 4). Buradaki oran yalnız bilgi.
+- Kara'nın can eki sırasıyla: 500 ile 29 savaşta 3 galibiyet; 300 ile %21 (32 bitmeyen); Yakan Söz öne alınınca 300 ile %9 (1 bitmeyen); 100 ile %22 (169). Kural sürümü 176'da 300 ile %29.
+- **Toplam can:** yedi hâl 2604 + Faz 2'nin geçici canı ortalama 770 = yaklaşık 3370 (hedef ≈ 3500, aralık 3000–4500).
 - **Kademe tablosu** `data/boss-kademe.json`: değerler hâle değil sıraya bağlı.
 
 ## 2. Alt sınıf doğrulaması
@@ -49,7 +49,7 @@ Sayılar `check:icerik`: çalışır / kısmi / çalışmıyor (hikâye özelli�
 
 **Düzeltme (yalnız veri):** Yakan Söz, Kara'nın efsanevi listesinde ilk sıraya alındı. Başka bir şey eklenmedi: Eldritch Blast yok, Kayma 30 ft, Bor'a +1 cirit yok.
 
-**Sonuç:** 100 savaşta 1 bitmeyen (%1; hedef %5'in altı). Kara güçlendiği için can eki tek turda 300'den 100'e indi.
+**Sonuç:** 100 savaşta 1 bitmeyen (%1; hedef %5'in altı). Kara güçlendiği için can eki tek turda 300'den 100'e indi (YZ-DUVAR-ZAMAN'da yeniden 300, bölüm 4).
 
 Parti yapay zekâsının 0 hasar verecek saldırıyı seçmesi ve iki altıgen arasında gidip gelmesi ayrı görevde düzeltildi (YZ-BAGISIKLIK, kural sürümü 170; DENGE.md). O görevin kendi ölçümünde boş saldırı ve geri dönüş bitti, bitmeyen savaş azalmadı (eski Kara kurulumuyla, 20 savaşta 4 → 6). Bu belgedeki sayılar 170 öncesidir; 170'in Kara'nın oranını nasıl değiştirdiği burada ölçülmedi.
 
@@ -132,21 +132,26 @@ Aşağıdaki tabloda altı renkli hâl kural sürümü 164'te; Kara sütunu Yaka
 
 - **Çekirdek güçleri:** Yakan Söz Kızıl'da 9,7, Kara'da 12,6; Fısıltı Seli Mor'da 16,8, Kara'da 5,0; Felç Eden Dokunuş Azurit'te 5,4, Kara'da 0,3 (Kara yakına girmiyor).
 - **Açılış koruması** (Mirror Image) savaş başı etkisidir, slot harcamaz. 3–5. seviye slotların çoğu Counterspell'e gidiyor.
-- **Hiç kullanılmayan büyüler:** Kara Time Stop, Yeşim Storm of Vengeance, Azurit Haste, Ak Wall of Force. Dördü de öncelik listesinde. Time Stop, Haste ve Wall of Force'ta öncelik eki işlemiyor, çünkü ek yalnız düşmana doğrudan etki veren büyüye veriliyor. Storm of Vengeance'ta yapay zekâ 9. seviye slotu her savaşta Insect Plague'e harcıyor. Neden yapay zekâ kodu, dokunulmadı.
-- **Ak'ın duvarı veriyle açılmıyor.** Yapay zekânın hazır duvar kuralı 30 ft içinde en az iki düşman, 15 ft içinde hiç düşman olmamasını ister. Dökümü alınan savaşta parti 10 tur boyunca 33–57 ft uzaktaydı. Wall of Force ve Wall of Ice ayrı ayrı öncelik listesinin başına alındı: 12'şer savaşta 0 kullanım. Gereken: kuralın menzil koşulunun genişlemesi (kod).
-- **Kara'nın Time Stop'u veriyle açılmıyor.** Power Word Kill çıkarılıp Time Stop ilk sıraya alındı: 8 savaşta 0 kullanım. Gereken: Time Stop'a değer biçen ve kazanılan turları planlayan bir kural (kod). İki deneme de geri alındı.
+- **Hiç kullanılmayan büyüler** (164–169 ölçümü): Yeşim Storm of Vengeance, Azurit Haste (o ölçümde Kara Time Stop ve Ak Wall of Force da; aşağıda). Öncelik listesindeler. Haste'te öncelik eki işlemiyor, çünkü ek yalnız düşmana doğrudan etki veren büyüye veriliyor. Storm of Vengeance'ta yapay zekâ 9. seviye slotu her savaşta Insect Plague'e harcıyor. Neden yapay zekâ kodu, dokunulmadı.
+- **Duvar ve Time Stop artık kullanılıyor** (YZ-DUVAR-ZAMAN, kural sürümü 176; 100'er taze savaş, büyünün yapıldığı savaş oranı; öncesinde ikisi de 0):
+
+| | Wall of Force | Time Stop | Forcecage |
+|---|---|---|---|
+| Ak | %72 | %61 | %8 |
+| Kara | %59 | %38 | %86 |
+
 - **Kara'ya karşı büyücüler** (son hâl): Cleric ve Wizard savaşta 3,0 adet 7+ slot kullanıyor, bossa giden hasarın %24'ü onlardan (Cleric %15, Wizard %9). Hasarın %66'sı +1 silahlı Rogue'dan (Sela), %9'u Fighter'dan (Bor).
 
 ## 7. Öneri
 
 - **Hazır:** Azurit, Kızıl, Yeşim, Altın, Ak, Mor (taze partiye göre).
-- **Kara da hazır:** oran hedefte, savaşlar bitiyor. Tek eksiği "zamanı durdurur" tarifi: Time Stop kullanılmıyor.
-- **Ak** savunmacı tarifinden sapıyor: rolü `hasarci`, partiyi duvarla bölmüyor. İkisi de kod ister.
+- **Kara da hazır:** oran hedefte, savaşlar bitiyor. "Zamanı durdurur" tarifi 176'dan beri işliyor.
+- **Ak** 176'dan beri partiyi duvarla bölüyor; rolü hâlâ `hasarci`.
 
 ## 8. Not: "Malek Seferi" (bu görevde kurulmadı)
 
 Altı renkli hâl → uzun dinlenme durağı → teklif (anlatım; kabul = savaşsız "Lich Sonu", ret = devam) → Kara Malek. Yenilen son uzun dinlenmeye döner.
-Beklenen deneme sayısı: hedef oranlarla 3,3 zincir + 5 Kara. Ölçülen oranlarla (169) 3,3 zincir + 6 Kara (zincirden çıkan parti uzun dinlenmeyle %17; taze partiyle %22, 4,5 deneme).
+Beklenen deneme sayısı: hedef oranlarla 3,3 zincir + 5 Kara. Ölçülen oranlarla (176) 1,9 zincir + 6 Kara (altıncı kademe %53, dinlenmiş zincir partisi Kara'ya karşı %17).
 
 ## 9. Son kurulumlar
 
