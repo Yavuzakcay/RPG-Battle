@@ -18,6 +18,26 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Aura:** canavarın zararlı aurası `aura-dehset`. Hasar türünün kendi rengi varsa o kalır; kimliğiyle ayrılanlar `aura.kimlik` tablosunda. Oyuncunun ve büyülerin auraları aynı.
 - **Tek sayfa kesimi:** `npm run sprite-ice -- --efekt --yalniz <sayfa,…>` yalnız o sayfaları keser, öteki kayıtlara ve görsellere dokunmaz.
 - Boyut: 21 dosya 2,60 MiB (APK'ya aynen eklenir). `check:ses`: dokunulmadı; tam `npm test` çalıştırılmadı (hafif doğrulama).
+## HIZALANMA-SERBEST: oluştururken on iki eksen serbest (2026-12-23; yalnız oluşturucu, kural ve kayıt sürümü değişmedi)
+
+- **Karar (kullanıcı):** rol yapmada kısıt olmasın. HIZALANMA-KAYDIR'ın yerini alır: sıfır toplam kuralı, "Toplam / Kalan" satırı ve öbür eksenleri
+  iten mantık kalktı. Her eksen birbirinden bağımsız −100…+100 (`src/rules/alignmentShift.ts` `withAxis`).
+- **Öneri aynı:** ırk, alt soy, sınıf, alt sınıf ve geçmişin ×0,7 toplamı. Dokunulmadıysa kaynak değişince yeniden hesaplanır; kaydırıcı ya da kare
+  dokunuşu korunur (eskiden kaydırılmamış kare yeniden önerilirdi). "Öneriye dön" artık tek düğme ve hep kaynakların önerisine döner.
+- **Canlı etiket:** eşik 12, oluştururken histerezis yok. Sonuç satırı (etiket + iki ortalama) kaydırıcıların üstünde, kaydırınca ekranda kalır.
+- **Kare = hızlı ayar:** şimdiki dağılım grup içinde eşit kayar, ortalamalar ±25 merkezine gelir; ±100'e dayanan eksenin payı öbürlerine kalır.
+  Önerilen kareye dokunmak da merkeze çeker. Vurgulu kare canlı etiketi izler.
+- **Değişmeyen:** kayıtlı karakterlerin değerleri, oluşturma sonrası düzenleme (yalnız Game Master), Moral kuralları. Oluştururken verilen değer eşik
+  aşımı değildir: kovalar değerle birlikte kurulur, ilk olay yeni yol ya da savrulma doğurmaz (test).
+- **⚠ Moral bağı:** oyuncu bir ekseni baştan ±34'ün üstüne koyabilir; vicdan çatışması ve iç huzur o eksende ilk olaydan açık olur. Eşiğin içine dönen
+  eksen, bugünkü kuralla bir kez yeni yol ödülü alabilir.
+- **Dar ekran:** kaydırıcı 44 px yüksek, topuz 28 px. Sihirbazın alt düğmeleri 390 px'te 17 px taşıyordu, artık alt satıra geçer.
+- **Doğrulama kuralı (kullanıcı kararı 2026-12-24):** PR başına `check:harita` yalnız harita verisi/görseli, savaş ekranı ya da harita çizimi
+  (`src/MapBattle.tsx`, `src/ui/`, `src/map/`, `harita/`, `public/maps/`) veya App/ekran yüklemesi değişince; `check:ses` yalnız ses kodu, `data/ses*.json` ya da
+  `public/ses/` değişince. Diğerinde "atlandı (ilgisiz)"; GECE-TAM-TEST'te ikisi de her zaman. CLAUDE.md "Hafif doğrulama modu".
+- **Doğrulama:** typecheck, ilgili testler, build (ana parça 467,19 kB / 500), telefon akışı tarayıcıda. `check:ses` 15 kontrol, 0 hata. `check:harita` kullanıcı isteğiyle
+  yarıda kesildi (140 satır, hepsi tamam; bu PR `src/ui/`'ye dokunduğu için kurala göre gerekirdi). Tam `npm test` çalıştırılmadı.
+
 ## TUTSAK-UYKU: uyuyan Captive Dragon görseli (2026-12-23; yalnız görünüm, kural ve kayıt sürümü değişmedi)
 
 - **Kesim:** `tutsak-dragon-uyku.jpg` uyanık jetonla aynı üreticiden (`scripts/boss-gorsel.mjs`, yeni `uyku` grubu) → `public/boss/tutsak-dragon-uyku.webp` (512×226). Zincir halkaları arasındaki küçük macenta cepler `yalniz-cep` kipiyle saydam. Ham dosya değişmedi.
