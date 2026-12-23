@@ -15,7 +15,7 @@ savaşçının kopyasını taşır, replay veri dosyasından bağımsızdır.
 
 | Alan | Tür | Ne yapar | Motorda okunduğu yer |
 |---|---|---|---|
-| `efsanevi` | `{ uses, actions[] }` | Efsanevi eylemler; `data/efsanevi.json` `monsters[<id>]` biçiminin aynısı (`kind`: strike, rays, command, spell, save, teleport, buff, quake, drain, heal, seal, pull) | `boss.ts` `legendaryOf` (canavar kaydı yoksa profil). Hak yenilenmesi, `oncePerTurn`, Faz 2'nin `efsaneviEk`'i, uçan boss YZ'si aynı yoldan. Game Master anahtarı `legendaryActions` kapalıysa yok. Polymorph biçimindeyken yok. |
+| `efsanevi` | `{ uses, actions[] }` | Efsanevi eylemler (`uses` en az 1; `canavarTabani` olan kâğıtta 0 = tabanın efsanevi eylemleri kapalı); `data/efsanevi.json` `monsters[<id>]` biçiminin aynısı (`kind`: strike, rays, command, spell, save, teleport, buff, quake, drain, heal, seal, pull) | `boss.ts` `legendaryOf` (canavar kaydı yoksa profil). Hak yenilenmesi, `oncePerTurn`, Faz 2'nin `efsaneviEk`'i, uçan boss YZ'si aynı yoldan. Game Master anahtarı `legendaryActions` kapalıysa yok. Polymorph biçimindeyken yok. |
 | `lr` | 0–10 | Legendary Resistance (N/Day): başarısız save'i başarıya çevirir | Kaynak `resources.legendaryResistance` (canavardaki gibi; `effectDice.ts`) |
 | `faz2` | `Faz2Block` | Yarı can fazı; canavar kaydındaki `faz2` bloğunun aynısı (doğrulama `faz2Errors`) | `Combatant.faz2` → `faz2.ts` (kural sürümü 107+) |
 | `yz.ucus` | boolean | Uçan boss yapay zekâsı (efsanevi eylemli, uçan boss eyleminden sonra kalan hareketle yerdeki düşmandan uzaklaşır). Varsayılan açık; `false` kapatır | `ai.ts` `bossFlightMove` (Game Master anahtarı `bossFlight`) |

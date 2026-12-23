@@ -2,6 +2,20 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## MAHSER-YOL-A: yedi melek kadrosu ve Yavuz (2026-12-23; kural sürümü 174 ve kayıt sürümü aynı; ölçümler 173'te)
+
+- **Kapsam:** Yalın, Armağan, Candan, Rafet, Mahir, Mutedil, Duru kâğıt boss oldu; Yavuz yeni kadrosuyla ayarlandı. On altı Mahşer varlığının hepsi artık kayıtlı.
+- **Yavuz (kullanıcı kararı):** hedef %25–35 değil ≈%5 (kabul %3–8), en zor melek. 20. seviye iki turda da %0 verdi; 16. seviye +20 canla %3.
+- **Hafif kadro (kullanıcı kararı):** Armağan, Rafet, Mahir ve Yalın'ın en güçlü refakatçisi CR 10–11 bir göksele indi. Mahir'de Planetar çıktı (Claude): Sphinx of Valor'dan bir CR düşük ama hasarı üç kata yakındı. Armağan, Rafet ve Yalın'da ortalama CR 8,7.
+- **Sonuç (100 savaş, hedef %35–50):** Mahir %36, Candan %42, Mutedil %48, Yalın %49. **Ayar bekleyenler:** Duru %30, Rafet %31, Armağan %53; tur hakları bitti.
+- **Rafet:** hasarının %93'ü menzilli Şefkat Eli vuruşundan. Bütün düğmeler en altta; sonraki adım kullanıcının kararı.
+- **Efsanevi hak 0:** yalnız `canavarTabani` olan kâğıtta geçerli ve tabanın efsanevi eylemlerini kapatır (`bossProfil.ts`); öbür kâğıtlarda en az 1 kaldı. Şu an yalnız Rafet kullanıyor.
+- **Ölçüm aracı (`katki.ts`):** partinin düştüğü tur (`YENILGI`) ve bossun hasarı eyleme göre (`EYLEM`).
+- **Süre sınırı (250 / 1500 ms, telefon tahmini):** Yavuz, Mahir, Candan ve Armağan aşıyor; Hodbin de 259 / 1585. Optimizasyon yapılmadı (kullanıcı kararı), doğrulama turunda yeniden ölçülür.
+- **Görsel:** yedi jeton bağlandı, dosyalara dokunulmadı; galeri "bağlanmamış" sayısı 59 − 7 = 52.
+- **Sıradaki:** 174'te doğrulama turu, 16 kadro × 100 savaş (172 beklenmez); Fettan yeniden ayarlanır, Atalet kesinleşir.
+- **Doğrulama:** typecheck, 553 ilgili test, build (ana parça 467,22 kB / 500). Tam `npm test` çalıştırılmadı; `check:harita` 166/166, `check:ses` 15/15.
+
 ## SANCTUARY-MENZIL: geçersiz saldırı korumaya ulaşmaz, koruma her saldırıda sorulur (2026-12-23; kural sürümü 174, kayıt sürümü 44 aynı)
 
 - **Belirti:** Sanctuary türü korumada (SRD Sanctuary, Fettan'ın Taçlı Dokunulmazlık'ı) WIS kurtarması menzil denetiminden önce atılıyordu. Yapay zekânın kuru denemesinde menzil dışı saldırı korumaya takılıp "geçerli" görünüyor, gerçek hamle reddediliyor, tur boşa gidiyordu. Ayrıca birçok saldırı yolu korumayı hiç sormuyordu.

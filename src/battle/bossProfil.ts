@@ -210,7 +210,8 @@ export function bossProfilHatalari(p: unknown, where = 'bossProfili'): string[] 
   for (const k of Object.keys(b)) if (!KNOWN.has(k)) out.push(`${where}: bilinmeyen alan "${k}"`);
   if (b.efsanevi !== undefined) {
     const e = b.efsanevi as Partial<LegendarySpec> | null;
-    if (!e || typeof e !== 'object' || !Number.isInteger(e.uses) || (e.uses as number) < 1) out.push(`${where}.efsanevi.uses: pozitif tam sayı olmalı`);
+    // Görev MAHSER-YOL-A: canavar tabanlı kâğıtta 0 = tabanın efsanevi eylemleri kapalı.
+    if (!e || typeof e !== 'object' || !Number.isInteger(e.uses) || (e.uses as number) < (b.canavarTabani ? 0 : 1)) out.push(`${where}.efsanevi.uses: pozitif tam sayı olmalı`);
     if (!Array.isArray(e?.actions) || !e.actions.length) out.push(`${where}.efsanevi.actions: boş olmayan liste olmalı`);
     else e.actions.forEach((a, i) => {
       if (!a || typeof a.id !== 'string' || typeof a.tr !== 'string' || typeof a.en !== 'string') out.push(`${where}.efsanevi.actions[${i}]: id, tr, en metin olmalı`);

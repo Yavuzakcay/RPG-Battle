@@ -1,6 +1,6 @@
 # Mahşer kadrosu: tasarım notu (MAHSER-KADRO-TASLAK)
 
-**Durum:** 16 alt sınıf seçildi, Yol A onaylandı (kullanıcı, 2026-12-22); PR1 (taban) birleşti, PR2 (imza silahı, Elmas Kabuk, büyü kaynağı, yapay zekâ) yalnız mekanizma; Hodbin ve Yavuz pilotta (#205), kalan yedi iblis PR3b'de kayıt oldu (ayar ve ölçüm `harita/belgeler/DENGE.md`), melekler sıradaki PR'da. Kadro: `harita/belgeler/MAHSER-KADRO-TASLAK.xlsx`. Yeni mekanik yalnız bu kadro için serbesttir.
+**Durum:** 16 alt sınıf seçildi, Yol A onaylandı (kullanıcı, 2026-12-22); PR1 (taban) birleşti, PR2 (imza silahı, Elmas Kabuk, büyü kaynağı, yapay zekâ) yalnız mekanizma; Hodbin ve Yavuz pilotta (#205), kalan yedi iblis PR3b'de kayıt oldu (ayar ve ölçüm `harita/belgeler/DENGE.md`), melekler sıradaki PR'da. Kadro: `harita/belgeler/MAHSER-KADRO-TASLAK.xlsx`. Yeni mekanik yalnız bu kadro için serbesttir. Yedi melek ve Yavuz'un yeni kadrosu da kayıt oldu; tutmayanlar "ayar bekliyor" (`DENGE.md`).
 
 **Kalıp:** her varlık = Celestial (melek yükselmiş, iblis Fallen Angel) + canavar tabanı (iblis Pit Fiend, melek Solar) + geçmiş + sınıf ve alt sınıf + hayvandan bir imza
 özellik. Örnek: Hodbin = Celestial Fallen Angel + Pit Fiend + Soylu + Paladin (Zafer Töresi).
@@ -57,7 +57,7 @@ bosslar da ucuzlar. İlk PR ölçümde takılırsa B'ye dönülür. Güç, aşa�
 
 - **Araç:** `npm run sim:boss -- 100`, satırlar `data/sim-boss.json` (`kagit:<kimlik>`), partiler `k18-fighter` ve `k18-wizard`, harita `k29-buzul-acik`.
 - **Parti seviyesi:** 20 (CR buradan), 17 (kontrol). **Tohum:** 100; son ayar 101–200 ile doğrulanır.
-- **Hedef parti kazanması (kadro):** iblis %5–15 (Hodbin tek başına), melek %35–50, Yavuz %25–35 ve en zor melek.
+- **Hedef parti kazanması (kadro):** iblis %5–15 (Hodbin tek başına), melek %35–50, Yavuz ≈%5 (kabul %3–8; Hodbin kadar güçlü) ve en zor melek.
 - **CR'nin türetilmesi:** CR'si bilinen SRD bossları (Pit Fiend 20, Solar 21, Kadim ejderhalar 20–24) aynı koşulda ölçülür, kazanma oranı → CR eğrisi çıkarılır. Varlığın oranı bu
   eğride hangi CR'ye düşüyorsa o yazılır; hata payı da not edilir. En güçlü referansın altına inen oran "30 üstü" sayılır, kesin sayı kullanıcıya sorulur.
 - **Ayar kolları (kayıt başına en çok 2 tur):** yapay zekâ hatası, can eki, efsanevi vuruş, sınıf seviyesi (11–20). `data/monsters.json` değişmez.
@@ -78,16 +78,16 @@ Hedefler kadronundur, boss tek başına ayrıca raporlanır. Pilot: Hodbin ve Ya
 | Semiz | Kasap Çengeli | 21 | Hezrou (8), Nalfeshnee (13), Balor (19) | Wereboar (4) |
 | Fettan | Kızıl Tüy | 21 | Chain Devil (8), Erinyes (12), Balor (19) | Harpy (1) |
 | Cebin | Kaçak Zıpkın | 14 | Barbed Devil (5), Bone Devil (9), Balor (19) | Bulette (5) |
-| Yalın | Toprak Asası | 21 | Unicorn (5), Deva (10), Planetar (16) | yok |
-| Armağan | Pınar Yayı | 21 | Unicorn (5), Sphinx of Lore (11), Planetar (16) | yok |
+| Yalın | Toprak Asası | 21 | Unicorn (5), Deva (10), Sphinx of Lore (11) | yok |
+| Armağan | Pınar Yayı | 21 | Unicorn (5), Deva (10), Sphinx of Lore (11) | yok |
 | Candan | Yakamoz Orağı | 21 | Couatl (4), Deva (10), Planetar (16) | yok |
-| Rafet | Şefkat Eli | 21 | Unicorn (5), Deva (10), Sphinx of Valor (17) | yok |
-| Mahir | Şafak Çekici | 24 | Couatl (4), Planetar (16), Sphinx of Valor (17) | yok |
+| Rafet | Şefkat Eli | 21 | Unicorn (5), Deva (10), Sphinx of Lore (11) | yok |
+| Mahir | Şafak Çekici | 24 | Couatl (4), Deva (10), Sphinx of Valor (17) | yok |
 | Mutedil | Medcezir Mızrağı | 21 | Couatl (4), Sphinx of Lore (11), Planetar (16) | yok |
 | Duru | Kar Yemini | 21 | Unicorn (5), Guardian Naga (10), Planetar (16) | yok |
 | Yavuz | Serdengeçti Yatağanı | 21 | Couatl (4), Sphinx of Lore (11), Sphinx of Valor (17) | yok |
 
-**Refakatçi kuralı (kullanıcı, son liste):** üç SRD refakatçisi, yedi iblis kadrosunun hepsinde en güçlüsü Balor; ortalama CR 10–14 (toplam 30–42); en düşük CR iblislerde 5, göksellerde 4; Pit Fiend ve Solar refakatçi olmaz. Hodbin tek başına savaşır.
+**Refakatçi kuralı (kullanıcı, son liste):** üç SRD refakatçisi, yedi iblis kadrosunun hepsinde en güçlüsü Balor; ortalama CR 10–14 (toplam 30–42); en düşük CR iblislerde 5, göksellerde 4; Pit Fiend ve Solar refakatçi olmaz. Hodbin tek başına savaşır. İstisna: ayarda zor kalan Yalın, Armağan ve Rafet'in en güçlü refakatçisi CR 10–11 bir göksele indi (ortalama 8,7), Mahir'inki de (10,3).
 
 **Elmas Kabuk (Cebin, onaylandı; PR2'de):** AC 14; tek vuruşun ham toplamı (saldırının ek zarları ve Smite dahil) 8'in (PR3b'ye dek 10) altındaysa hasar yok; B/P/S (büyülü dahil) yarıya iner; force ve psychic geçer. Alan büyüsünde
 hedefe gelen hasar, çok ışınlı büyüde her ışın ayrı örnektir. Süregelen hasar, aura ve zemin eşiğe takılmaz, yalnız direnç uygulanır. Yapay zekâ beklenen hasarı kabuktan geçirir. Ayrıntı xlsx "Zırh" sayfasının altında.
