@@ -18,6 +18,31 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Aura:** canavarın zararlı aurası `aura-dehset`. Hasar türünün kendi rengi varsa o kalır; kimliğiyle ayrılanlar `aura.kimlik` tablosunda. Oyuncunun ve büyülerin auraları aynı.
 - **Tek sayfa kesimi:** `npm run sprite-ice -- --efekt --yalniz <sayfa,…>` yalnız o sayfaları keser, öteki kayıtlara ve görsellere dokunmaz.
 - Boyut: 21 dosya 2,60 MiB (APK'ya aynen eklenir). `check:ses`: dokunulmadı; tam `npm test` çalıştırılmadı (hafif doğrulama).
+## ACILIS-YAZI-2: ana menü yazısının altına koyu hale (2026-12-23; yalnız arayüz, sürümler aynı)
+
+- **Sorun:** telefon koyu temada (lav geçidi) turuncu "&" geçidin önünde kayboluyordu; masaüstü açık temada (yüzen adalar) arka plan kalabalıktı.
+- **Çözüm:** yalnız `.home2-brand .brand-yazi` (`src/styles.css`): açılıştaki üç gölge aynen, altına yazı enine oranlı üç koyu `drop-shadow` (harflerin şeklini izler, plaka ya da kutu yok). "&" için ayrı çözüm gerekmedi.
+- **Değişmeyen:** açılış ekranı (`.logo-yazi`, `src/ui/splash.css`), yazı görseli, logo ve ölçüler (yazı kutusu masaüstünde 414 px, telefonda 335 px).
+- **İki yerde aynı ışıma:** CSS `filter` birleşmediği için ilk üç gölge menü kuralında yinelenir; `src/ui/logo.test.tsx` ikisinin aynı kaldığını denetler.
+- **Görüntüler (önce/sonra):** `docs/sabah/acilis-yazi-2/`.
+
+## ONERI-ROL: oluşturucu önerileri role ve veriye göre (2026-12-23; yalnız öneri, kural ve kayıt sürümü değişmedi)
+
+- **Sorun:** öneriler sabit listeden sırayla seçiyordu: 11. seviye Wizard en çok 3. seviye büyü hazırlıyor, 9. seviye Fighter'ın 4 ustalık hakkından 2'si boş kalıyor, Invocation'lar alfabetik geliyordu.
+- **Büyü:** her büyünün tek ana rolü var (tek hedef hasar, alan hasarı, kontrol, iyileştirme, savunma, güçlendirme, zayıflatma, hareket, çağırma, tepki, yardımcı). Rol mekanik veriden türetilir (`src/screens/spellReco.ts` `spellRole`); yanıldığı iki büyü ve sınıfların rol sırası `data/buyu-rolleri.json`'da. `pickSpells` tur tur her rolden birini alır.
+- **Güç kademesi (kullanıcı kararı):** yalnız seviyeye bakmak Wizard'da Fireball ve Mage Armor'ı düşürüp Passwall öneriyordu. Artık her savaş büyüsünün kademesi var (`kademe`: 3 vazgeçilmez, 2 iyi, 1 durumsal, 0 salt yardımcı; puanlar Claude'un). Rol içinde sıra: kademe, seviye, `buyuOnceligi` (sınıfınki, sonra ortak `genel` liste). Kademe 2–3 aday varken kademe 1 seçilmez, rol boş kalsa bile; salt yardımcı ve savaş dışı büyü en sonda.
+- **Çekirdek:** sınıf başına 5–7 büyü (`cekirdek`), hak ve seviye yetince önce. Mage Armor yalnız zırhsızken ve sınıfın zırhsız AC'si daha iyi değilken (Draconic Sorcerer'da önerilmez); zırh değişince dokunulmamış öneri yenilenir.
+- **Sınırlar:** slotu olan her seviyeden en az bir büyü; konsantrasyonlu en çok yarı; bir rol en çok yarı; savaş dışı büyü en sona; aynı hasar türünden iki cantrip yok. Hak başka türlü dolmuyorsa önce seviye, sonra konsantrasyon, sonra rol payı gevşer; kademe en son düşer.
+- **Seviye payı (Claude'un eki):** bir seviyeden en çok (slot sayısı + 1) büyü, kitapta orantılı. Olmasa 11. seviye Wizard tek 6. seviye slotuna beş büyü hazırlıyordu. Pact Magic'te yok.
+- **Aynı yardımcıdan:** Wizard kitabı (okul kotası korunur), Warlock, Paladin, Ranger, Magic Initiate (sınıfın bildiği ya da her zaman hazır büyüsünü yinelemez; dokunulmamışsa seviyeyle yenilenir), Mystic Arcanum, Spell Mastery, Signature Spells (bu üçünün önceden önerisi yoktu).
+- **Invocation / Metamagic:** sıra veride. Ön koşulu tutmayan atlanır, gereken Invocation zincirle gelir; Metamagic motorun kendi denetimiyle süzülür (`metamagicProblem`), büyülerinde kullanılamayan seçilmez.
+- **Ustalık:** taşınan silahlardan sonra kalan hak, yeteneğe uyan ve ustalığı farklı silahlarla dolar.
+- **Donanım:** sınıf seti varsayılan; koşullu setler (`setler`: STR/DEX, alt sınıf) veride. Zırh eğitime ve STR şartına uymazsa yedek zırh. Sihirli eşya önerilmez. **Değişen varsayılanlar:** Cleric Chain Mail + Warhammer (Protector eğitimi, STR yeterliyse; eskiden Chain Shirt + Mace), Bard'da yetkin olmadığı Rapier kalktı.
+- **Beceri:** sınıf başına sıra `beceriOnceligi`.
+- **Kapsam:** yeni karakter ve "Önerilenleri seç". Kayıtlı karakter değişmez. Seviye atlayınca oyuncunun seçtikleri kalır, yalnız yeni hak dolar; dokunulmamış öneri yenilenir.
+- **Test:** `src/screens/oneriRol.test.ts` (12 sınıf × 1/5/11/17). `sd3.test.tsx`'te ustalık beklentisi 2/3 → 3/3.
+- **Doğrulama:** typecheck, `src/screens` testlerinin tamamı + ilgili 5 dosya (59 dosya, 431 test), build (ana parça 467,28 kB / 500). check:harita ve check:ses atlandı (ilgisiz). Tam `npm test` çalıştırılmadı.
+
 ## HIZALANMA-SERBEST: oluştururken on iki eksen serbest (2026-12-23; yalnız oluşturucu, kural ve kayıt sürümü değişmedi)
 
 - **Karar (kullanıcı):** rol yapmada kısıt olmasın. HIZALANMA-KAYDIR'ın yerini alır: sıfır toplam kuralı, "Toplam / Kalan" satırı ve öbür eksenleri
