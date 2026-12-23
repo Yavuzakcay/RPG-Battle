@@ -304,4 +304,18 @@ describe('Giriş ekranı başlığı', () => {
     expect(html).not.toContain('logo-mobil');
     expect(html).not.toContain('RPG Battle');
   });
+  it('ACILIS-YAZI-2: menü yazısının gölgesi açılıştaki ışımayla başlar, koyu hale onun altında; açılış kuralı halesiz', async () => {
+    const fs = await import('node:fs');
+    const golgeler = (dosya: string, secici: string): string[] => {
+      const css = fs.readFileSync(dosya, 'utf8') as string;
+      const bas = css.indexOf(`${secici} { filter:`), blok = css.slice(bas, css.indexOf('}', bas));
+      return blok.slice(blok.indexOf('drop-shadow')).replace(/\s+/g, ' ').replace(/; $/, '').split(/ (?=drop-shadow)/);
+    };
+    const acilis = golgeler('src/ui/splash.css', '.logo-yazi');
+    const menu = golgeler('src/styles.css', '.home2-brand .brand-yazi');
+    expect(acilis).toHaveLength(3);
+    expect(menu.slice(0, 3)).toEqual(acilis);
+    expect(menu).toHaveLength(6);
+    for (const g of menu.slice(3)) expect(g).toMatch(/^drop-shadow\(0 0 calc\(var\(--yazi-w\) \* 0\.\d+\) rgba\(8, 6, 5, /);
+  });
 });

@@ -2,9 +2,11 @@
 .fx-e1, .fx-e1 image { pointer-events: none; }
 .fx-e1 { mix-blend-mode: screen; }
 .fx-aura { opacity: 0.85; }
+/* EFEKT-KESIM-2: ardışık parçalı ışın çıkıştan uca kayar (bir tam döngü = altı parça). */
+@keyframes fx-flow { from { transform: translateX(calc(-1 * var(--flow))); } to { transform: none; } }
 @keyframes fx-appear { from { opacity: 0; } to { opacity: 1; } }
 /* Hareketi azalt: animasyon yok (bileşen zaten statik tek kare çizer; bu ikinci güvence). */
-@media (prefers-reduced-motion: reduce) { .fx-e1 image { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .fx-e1 image, .fx-flow { animation: none !important; } }
 /* Durum ikon görselleri ve bitkinlik seviyesi (jeton rozetleri). */
 .token .status-icons .status-img { image-rendering: pixelated; }
 .token .status-icons .status-count { font-size: 12px; font-weight: 700; fill: #fff; text-anchor: middle; paint-order: stroke; stroke: rgba(0, 0, 0, 0.8); stroke-width: 3px; }

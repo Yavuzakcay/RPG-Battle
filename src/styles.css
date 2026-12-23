@@ -1041,6 +1041,7 @@ p.soft-warn { color: #9a7a3a; border-left: 3px dashed #c9a24d; padding-left: 8px
   .wiz-side { display: none; }
   .score-row, .bonus-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .wizard { padding-bottom: 84px; }
+  .wiz-nav { flex-wrap: wrap; }
   .wiz-mobile-sum { display: flex; position: fixed; left: 0; right: 0; bottom: 0; align-items: center; gap: 10px; padding: 8px 12px; background: var(--panel);
     border-top: 1px solid var(--line); flex-wrap: wrap; z-index: 20; backdrop-filter: blur(6px); font-size: 14px; }
   .wiz-mobile-sum > span:first-child { flex: 1; }
@@ -1145,6 +1146,14 @@ body:has(.home-screen) .menu-bg-shade { display: none; }
 /* Görev ACILIS-YAZI: yazı görseli logonun tam altında ortalı; eni kanat açıklığı kadar (dar ve kısa ekranda da okunur). */
 .home2-brand { --yazi-w: min(340px, 86vw); }
 .home2-brand .brand-yazi { display: block; width: var(--yazi-w); height: auto; }
+/* Görev ACILIS-YAZI-2: menünün kalabalık arka planlarında yazı ayrışsın. İlk üç gölge açılıştaki ışımanın aynısıdır (`.logo-yazi`,
+   splash.css); son üçü onun altında, harflerin şeklini izleyen yumuşak koyu hale. Açılış ekranı bu kuralı almaz. */
+.home2-brand .brand-yazi { filter: drop-shadow(0 calc(var(--yazi-w) * 0.003) calc(var(--yazi-w) * 0.006) rgba(8, 6, 5, 0.85))
+  drop-shadow(0 0 calc(var(--yazi-w) * 0.008) rgba(255, 138, 48, 0.55))
+  drop-shadow(0 0 calc(var(--yazi-w) * 0.03) rgba(255, 98, 16, 0.42))
+  drop-shadow(0 0 calc(var(--yazi-w) * 0.006) rgba(8, 6, 5, 1))
+  drop-shadow(0 0 calc(var(--yazi-w) * 0.012) rgba(8, 6, 5, 1))
+  drop-shadow(0 0 calc(var(--yazi-w) * 0.03) rgba(8, 6, 5, 0.9)); }
 /* `.home > p` kuralı tema mürekkebini (--ink) yazar; arka plan üstündeki sürüm satırında sahne rengi geçerli. */
 .menu-screen .home2 > p.home2-version { color: var(--g-title); }
 /* Cam panel */

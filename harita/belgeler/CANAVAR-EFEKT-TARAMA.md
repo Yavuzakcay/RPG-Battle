@@ -6,6 +6,8 @@ Satır satır liste: `CANAVAR-EFEKT-TARAMA.csv` (874 satır mevcut yaratık + 13
 > **Tarama sonrası (2026-12-22):** EFEKT-KESIM-1 (PR #200) birleşti; 33 büyü ve 20 ejderha nefesi artık kendi efektinde. Aşağıdaki sayılar `94cdb410` anına aittir, #200'den öncedir.
 >
 > **EFEKT-BAGLA-1 (2026-12-22):** eksiklerin çoğu depodaki efektlerle bağlandı: **A 150 → 36, B 114 → 37.** Güncel durum ve hâlâ istenen görseller **§8**'de; CSV'nin son üç sütunu satır satır gösterir. §1–§5 tarama anını anlatır.
+>
+> **EFEKT-KESIM-2 (2026-12-22):** kalan 11 görsel kesildi ve bağlandı: **A 36 → 0, B 37 → 0.** Güncel durum **§9**'da.
 
 ## 1. Sonuç
 
@@ -223,7 +225,7 @@ Yalnız bağlama: yeni görsel üretilmedi, kural değişmedi. Bağlamalar `data
 
 **Aura rengi:** renk artık yaratığın adına değil auranın etkisine bağlı. Düşmana hasar, korku, zayıflatma ya da engel veren aura kırmızı (hasar türünün kendi rengi varsa o), içeri çeken aura girdap, dosta yarayan aura altın. Cursed Oathbreaker, Gamma'nın iyileştirme engeli ve Pit Fiend'in Fear Aura'sı düzeldi; Pit Fiend tabanlı Mahşer iblisleri aynı kuraldan kırmızı alıyor (testte denetleniyor). §3'teki öteki yanlış izlenimler de düzeldi.
 
-### Hâlâ yeni görsel isteyenler
+### Hâlâ yeni görsel isteyenler (EFEKT-KESIM-2 ile kapandı, §9)
 
 Taramadaki 40 öneriden 11'i kaldı. Hepsi 6 kare, siyah zemin.
 
@@ -245,3 +247,38 @@ Taramadaki 40 öneriden 11'i kaldı. Hepsi 6 kare, siyah zemin.
 - **Sayfa 2, alan, aura ve ışın:** 5 satır × 6 kare, kare 256 px (1536 × 1280): `supurme-yay`, `aura-dehset`, `aura-nota`, `aura-uyku`, `isin-zincir`.
 - **Listeden düşenler:** taramanın öteki 29 önerisini depodaki bir efekt ya da onun tonu yeterince karşılıyor (ör. bakış için `eyebite`, korku alanı için `circle-of-death`, psişik ve ses ışını için tonlu `isin-isik`, mürekkep için koyu tonlu `stinking-cloud`). `aura-kabus` ve `aura-mucevher`, `aura-dehset` ile birleşti.
 - C1'in beş vuruş görseli (ısırık, pençe, kuyruk, dokunaç, boynuz) hâlâ isteğe bağlı, bu listede yok.
+
+## 9. EFEKT-KESIM-2 sonrası (2026-12-22)
+
+§8'in 11 görseli iki ham sayfadan kesildi ve bağlandı; ek olarak Anka'nın iki efekti ve sekiz nefes şeridi (altı ejder, iki Anka). Kural değişmedi. Görüntü: `EFEKT-KESIM-2/kontak.jpg`.
+
+| | §8'de kalan | Kapanan | Kalan |
+|---|---|---|---|
+| **A** | 36 | 36 | **0** |
+| **B** | 37 | 37 | **0** |
+
+Refakatçi ve hayvan satırları (Harpy, Chain Devil, Erinyes) ile Pit Fiend tabanının Fear Aura'sı da kapandı. CSV'de yeni görsel isteyen satır kalmadı.
+
+| Görsel | Bağlandığı yer |
+|---|---|
+| `faz-patlama` | bütün yarı can geçişleri (18); rengi fazın hasar türünden, yoksa yaratığın nefesinden; türü olmayanda kızıl |
+| `yutma-agiz` | bütün yutmalar (8) |
+| `mermi-kaya` | Log Throw, Anchor Fling, Boulder Throw |
+| `ferman-tomar` | Edict ilanı ve cezası |
+| `isin-zincir` | Hook, Hook Chain, Chain ×2, Zincirli Mermi, Boğucu Kıskaç, Conjure Infernal Chain, Entangling Rope (ip tonu), Kasap Çengeli |
+| `supurme-yay` | 19 süpürme; yay ilk hedefe döner |
+| `aura-dehset` | canavarın zararlı aurası; hasar türünün kendi rengi varsa (ateş, soğuk, nekrotik) o kalır |
+| `aura-nota` | Çan Sarsıntısı, Song of Oblivion, Harpy'nin Luring Song'u |
+| `mermi-silah` | yedi melek silahının fırlatması, silah başına ton |
+| `isin-kozmik-alev` | Cosmic Phoenix Celestial Glide (yerdeki alev alanları eski hâlinde) |
+| `alan-supernova` | Ember Wing Flap ve Anka'nın 0 can patlaması |
+| `ejder-isin-hexonia`, `ejder-nefes-hexonia` | Dragon of Hexonia (a, b) Judgment Breath: çizgi / koni |
+| `ejder-isin-tutsak`, `ejder-nefes-tutsak` | Captive Dragon Continent Roar Breath: çizgi / koni |
+| `ejder-isin-muhur`, `ejder-nefes-muhur` | Dragon of Hexonia (a, b) Ten Seals Breath: çizgi / koni |
+| `anka-isin`, `anka-nefes` | Cosmic Phoenix (iki kaydı) Star Flame Breath: çizgi / koni |
+| `aura-uyku`, `goz-tavus` | tabloda hazır (`canavar-efekt.json` `hazir`); Atalet ve Yalın'ın özellikleri henüz oyunda yok |
+
+- **Mahşer:** imza silahları oyunda (`data/imza-silahlari.json`), bu yüzden fırlatmalar ve Kasap Çengeli şimdiden bağlı; bossun kaydı gelince kendiliğinden görünür. Hodbin ve Yavuz PR #205 ile oyunda: Hodbin'de `aura-dehset`, Yavuz'un yatağan fırlatmasında `mermi-silah` kendi kayıtlarıyla motorda doğrulandı. İmza özellikleri (Kükreyen Gurur, Cesaret Kükremesi) henüz oyunda değil. Fettan'ın Siren Ezgisi de `hazir` tablosunda (`aura-nota`).
+- **Kırmızı halkada bilerek kalanlar:** Lightaur'un Kör Güneş'i ve Cosmic Phoenix'in ışık halesi (dehşet değil, kör eden ışık).
+- **Eylem bekleyenler:** iki kipli nefesler (Judgment, Ten Seals, Continent Roar ve Star Flame Breath; ışın + koni) NEFES-IKI-KIP (#212) ile oyunda; 11 satırın hepsi gerçek eylemle doğrulandı, kontakta da gerçek eylemle çizildi. **İmza gücü bekleniyor** (yalnız `hazir` tablosu): Atalet / Ağır Uyku Havası (`aura-uyku`), Yalın / Bin Göz (`goz-tavus`), Fettan / Siren Ezgisi (`aura-nota`; efektin kendisi başka yaratıklarda oyunda). Üçünün de kâğıdı oyunda (#221, #224), ama bu imza güçleri henüz yok. Güçler oyuna girince satırlar ilgili tabloya taşınır ve `npx vite-node scripts/canavar-efekt-dogrula.ts` yeniden koşulur.
+- **Doğrulama:** `data/canavar-efekt-dogrulama.json` 179 bağlama motorda, 3 bekleyen, 0 başarısız. Ayrıca CSV'de bekleyen, oyunda olan 77 satırın 72'si kendi yaratığıyla tek tek oynatıldı; kalan 5'i (Edict, üç eşya eylemi, Pit Fiend tabanı) kendi sahnesiyle doğrulandı.

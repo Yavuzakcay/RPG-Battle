@@ -2,6 +2,67 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## EFEKT-KESIM-2: canavar efektleri ve ejder nefesleri (2026-12-22; yalnız görünüm, kural ve kayıt sürümü değişmedi)
+
+- İki ham sayfadan (`assets-ham/efekt/efekt-canavar-1.jpg`, `-2.jpg`) 11 şerit kesildi; taramanın A ve B kalanı 0. Bağlamalar ve Mahşer durumu: `harita/belgeler/CANAVAR-EFEKT-TARAMA.md` §9.
+- **Opak gövde:** parlaklık alfası kaya, diş, parşömen, tüy ve metalin koyu yüzünü saydamlaştırıyordu. Kesim tablosunda yeni `nesne` alanı gövdeyi maskeler (içi opak ve ham renkte), çevresindeki parıltı parlaklık alfasında
+  kalır; beş şerit normal karışım. `nabiz`: neredeyse aynı karelere hafif büyüme ve sönme (`aura-dehset`).
+- **Zincir:** altı kare tek uzun şeridin ardışık parçaları ve sonu başına oturuyor (ölçüldü), ayna gerekmedi. Kayıtta `ardisik`: ışında i. parça i. kareyi gösterir. Parça eni iki uca tam bölünür.
+- **Ek (üçüncü sayfa ve altı şerit):** `efekt-canavar-3.jpg`'den yalnız kozmik alev ve süpernova (1., 3., 4. satır iptal, kullanıcı kararı; Anka'nın alev alanları eski hâlinde); ejderin üç ışını ve üç nefesi, Anka'nın birer ışını ve nefesi.
+  Pembe zemin köşeden örneklenir (`anahtar`): siyah damar opak, renkten zeminin payı çıkarılır. Işınlar da ardışık; döngü `kapat` ile kapanır (son parçanın kuyruğu, sonu 1. parçaya uyan parçanınkine geçer).
+- **Işın akışı:** ardışık ışında kareler hat boyunca 1→6 sırayla dizilir ve şerit ağızdan uca kayar (bütün ardışık ışınlarda aynı). Geniş ışın nişan ekseninde gider; eskiden hattın uzak köşesine eğiliyordu.
+- **İki kipli nefes:** `efekt-baglama.json` `nefes` satırında { cizgi, koni }; seçim `area_used.label` + `shape`. NEFES-IKI-KIP (#212) sonrası bütün satırlar gerçek eylemle doğrulandı; oyunda karşılığı olmayan üç satır `hazir` tablosundan `bekleyen` yazılır.
+- **Koni ucu:** dört iki kipli koni (`nefes.yaySondur`) uzak uçta yay boyunca söner (`ArcCone`); şerit açısı korunarak 1,16 kat çizilir, kendi düz kenarı yayın dışında kalır. Ham görseller aynı.
+- **Büyük aura (`buyukAura`):** kuralının yarıçapı 30 ft'i aşan aura en çok %65 opak; aynı yaratığın aynı görünen büyük auraları (Ten Seals'ın üç kuralı) tek çizilir. Animasyonsuz hâli (hareketi azalt, efekt ayarı kapalı, bütçe dolu) soluk dolgu + kenar halkası.
+- **Haritayı kaplayan aura çizilmez** (kullanıcı kararı): aura savaş haritasının bütün altıgenlerini kapsıyorsa dolgu da halka da yok, hareketli ve "hareketi azalt" kipinde aynı (`fxPlan.ts` `coversMap`; ölçüt geometri, yaratık adı değil: Ten Seals 300 ft her yerde, Armor's Betrayal 60 ft yalnız ortadayken). Jetondaki rozet/durum halkası, yaratığa bağlı alanın dokusu ve tehlike katmanı aynen; kenarı haritaya düşen auralar (Anka 40 ft) çizilir.
+- **Aura:** canavarın zararlı aurası `aura-dehset`. Hasar türünün kendi rengi varsa o kalır; kimliğiyle ayrılanlar `aura.kimlik` tablosunda. Oyuncunun ve büyülerin auraları aynı.
+- **Tek sayfa kesimi:** `npm run sprite-ice -- --efekt --yalniz <sayfa,…>` yalnız o sayfaları keser, öteki kayıtlara ve görsellere dokunmaz.
+- Boyut: 21 dosya 2,60 MiB (APK'ya aynen eklenir). `check:ses`: dokunulmadı; tam `npm test` çalıştırılmadı (hafif doğrulama).
+## ACILIS-YAZI-2: ana menü yazısının altına koyu hale (2026-12-23; yalnız arayüz, sürümler aynı)
+
+- **Sorun:** telefon koyu temada (lav geçidi) turuncu "&" geçidin önünde kayboluyordu; masaüstü açık temada (yüzen adalar) arka plan kalabalıktı.
+- **Çözüm:** yalnız `.home2-brand .brand-yazi` (`src/styles.css`): açılıştaki üç gölge aynen, altına yazı enine oranlı üç koyu `drop-shadow` (harflerin şeklini izler, plaka ya da kutu yok). "&" için ayrı çözüm gerekmedi.
+- **Değişmeyen:** açılış ekranı (`.logo-yazi`, `src/ui/splash.css`), yazı görseli, logo ve ölçüler (yazı kutusu masaüstünde 414 px, telefonda 335 px).
+- **İki yerde aynı ışıma:** CSS `filter` birleşmediği için ilk üç gölge menü kuralında yinelenir; `src/ui/logo.test.tsx` ikisinin aynı kaldığını denetler.
+- **Görüntüler (önce/sonra):** `docs/sabah/acilis-yazi-2/`.
+
+## ONERI-ROL: oluşturucu önerileri role ve veriye göre (2026-12-23; yalnız öneri, kural ve kayıt sürümü değişmedi)
+
+- **Sorun:** öneriler sabit listeden sırayla seçiyordu: 11. seviye Wizard en çok 3. seviye büyü hazırlıyor, 9. seviye Fighter'ın 4 ustalık hakkından 2'si boş kalıyor, Invocation'lar alfabetik geliyordu.
+- **Büyü:** her büyünün tek ana rolü var (tek hedef hasar, alan hasarı, kontrol, iyileştirme, savunma, güçlendirme, zayıflatma, hareket, çağırma, tepki, yardımcı). Rol mekanik veriden türetilir (`src/screens/spellReco.ts` `spellRole`); yanıldığı iki büyü ve sınıfların rol sırası `data/buyu-rolleri.json`'da. `pickSpells` tur tur her rolden birini alır.
+- **Güç kademesi (kullanıcı kararı):** yalnız seviyeye bakmak Wizard'da Fireball ve Mage Armor'ı düşürüp Passwall öneriyordu. Artık her savaş büyüsünün kademesi var (`kademe`: 3 vazgeçilmez, 2 iyi, 1 durumsal, 0 salt yardımcı; puanlar Claude'un). Rol içinde sıra: kademe, seviye, `buyuOnceligi` (sınıfınki, sonra ortak `genel` liste). Kademe 2–3 aday varken kademe 1 seçilmez, rol boş kalsa bile; salt yardımcı ve savaş dışı büyü en sonda.
+- **Çekirdek:** sınıf başına 5–7 büyü (`cekirdek`), hak ve seviye yetince önce. Mage Armor yalnız zırhsızken ve sınıfın zırhsız AC'si daha iyi değilken (Draconic Sorcerer'da önerilmez); zırh değişince dokunulmamış öneri yenilenir.
+- **Sınırlar:** slotu olan her seviyeden en az bir büyü; konsantrasyonlu en çok yarı; bir rol en çok yarı; savaş dışı büyü en sona; aynı hasar türünden iki cantrip yok. Hak başka türlü dolmuyorsa önce seviye, sonra konsantrasyon, sonra rol payı gevşer; kademe en son düşer.
+- **Seviye payı (Claude'un eki):** bir seviyeden en çok (slot sayısı + 1) büyü, kitapta orantılı. Olmasa 11. seviye Wizard tek 6. seviye slotuna beş büyü hazırlıyordu. Pact Magic'te yok.
+- **Aynı yardımcıdan:** Wizard kitabı (okul kotası korunur), Warlock, Paladin, Ranger, Magic Initiate (sınıfın bildiği ya da her zaman hazır büyüsünü yinelemez; dokunulmamışsa seviyeyle yenilenir), Mystic Arcanum, Spell Mastery, Signature Spells (bu üçünün önceden önerisi yoktu).
+- **Invocation / Metamagic:** sıra veride. Ön koşulu tutmayan atlanır, gereken Invocation zincirle gelir; Metamagic motorun kendi denetimiyle süzülür (`metamagicProblem`), büyülerinde kullanılamayan seçilmez.
+- **Ustalık:** taşınan silahlardan sonra kalan hak, yeteneğe uyan ve ustalığı farklı silahlarla dolar.
+- **Donanım:** sınıf seti varsayılan; koşullu setler (`setler`: STR/DEX, alt sınıf) veride. Zırh eğitime ve STR şartına uymazsa yedek zırh. Sihirli eşya önerilmez. **Değişen varsayılanlar:** Cleric Chain Mail + Warhammer (Protector eğitimi, STR yeterliyse; eskiden Chain Shirt + Mace), Bard'da yetkin olmadığı Rapier kalktı.
+- **Beceri:** sınıf başına sıra `beceriOnceligi`.
+- **Kapsam:** yeni karakter ve "Önerilenleri seç". Kayıtlı karakter değişmez. Seviye atlayınca oyuncunun seçtikleri kalır, yalnız yeni hak dolar; dokunulmamış öneri yenilenir.
+- **Test:** `src/screens/oneriRol.test.ts` (12 sınıf × 1/5/11/17). `sd3.test.tsx`'te ustalık beklentisi 2/3 → 3/3.
+- **Doğrulama:** typecheck, `src/screens` testlerinin tamamı + ilgili 5 dosya (59 dosya, 431 test), build (ana parça 467,28 kB / 500). check:harita ve check:ses atlandı (ilgisiz). Tam `npm test` çalıştırılmadı.
+
+## HIZALANMA-SERBEST: oluştururken on iki eksen serbest (2026-12-23; yalnız oluşturucu, kural ve kayıt sürümü değişmedi)
+
+- **Karar (kullanıcı):** rol yapmada kısıt olmasın. HIZALANMA-KAYDIR'ın yerini alır: sıfır toplam kuralı, "Toplam / Kalan" satırı ve öbür eksenleri
+  iten mantık kalktı. Her eksen birbirinden bağımsız −100…+100 (`src/rules/alignmentShift.ts` `withAxis`).
+- **Öneri aynı:** ırk, alt soy, sınıf, alt sınıf ve geçmişin ×0,7 toplamı. Dokunulmadıysa kaynak değişince yeniden hesaplanır; kaydırıcı ya da kare
+  dokunuşu korunur (eskiden kaydırılmamış kare yeniden önerilirdi). "Öneriye dön" artık tek düğme ve hep kaynakların önerisine döner.
+- **Canlı etiket:** eşik 12, oluştururken histerezis yok. Sonuç satırı (etiket + iki ortalama) kaydırıcıların üstünde, kaydırınca ekranda kalır.
+- **Kare = hızlı ayar:** şimdiki dağılım grup içinde eşit kayar, ortalamalar ±25 merkezine gelir; ±100'e dayanan eksenin payı öbürlerine kalır.
+  Önerilen kareye dokunmak da merkeze çeker. Vurgulu kare canlı etiketi izler.
+- **Değişmeyen:** kayıtlı karakterlerin değerleri, oluşturma sonrası düzenleme (yalnız Game Master), Moral kuralları. Oluştururken verilen değer eşik
+  aşımı değildir: kovalar değerle birlikte kurulur, ilk olay yeni yol ya da savrulma doğurmaz (test).
+- **⚠ Moral bağı:** oyuncu bir ekseni baştan ±34'ün üstüne koyabilir; vicdan çatışması ve iç huzur o eksende ilk olaydan açık olur. Eşiğin içine dönen
+  eksen, bugünkü kuralla bir kez yeni yol ödülü alabilir.
+- **Dar ekran:** kaydırıcı 44 px yüksek, topuz 28 px. Sihirbazın alt düğmeleri 390 px'te 17 px taşıyordu, artık alt satıra geçer.
+- **Doğrulama kuralı (kullanıcı kararı 2026-12-24):** PR başına `check:harita` yalnız harita verisi/görseli, savaş ekranı ya da harita çizimi
+  (`src/MapBattle.tsx`, `src/ui/`, `src/map/`, `harita/`, `public/maps/`) veya App/ekran yüklemesi değişince; `check:ses` yalnız ses kodu, `data/ses*.json` ya da
+  `public/ses/` değişince. Diğerinde "atlandı (ilgisiz)"; GECE-TAM-TEST'te ikisi de her zaman. CLAUDE.md "Hafif doğrulama modu".
+- **Doğrulama:** typecheck, ilgili testler, build (ana parça 467,19 kB / 500), telefon akışı tarayıcıda. `check:ses` 15 kontrol, 0 hata. `check:harita` kullanıcı isteğiyle
+  yarıda kesildi (140 satır, hepsi tamam; bu PR `src/ui/`'ye dokunduğu için kurala göre gerekirdi). Tam `npm test` çalıştırılmadı.
+
 ## TUTSAK-UYKU: uyuyan Captive Dragon görseli (2026-12-23; yalnız görünüm, kural ve kayıt sürümü değişmedi)
 
 - **Kesim:** `tutsak-dragon-uyku.jpg` uyanık jetonla aynı üreticiden (`scripts/boss-gorsel.mjs`, yeni `uyku` grubu) → `public/boss/tutsak-dragon-uyku.webp` (512×226). Zincir halkaları arasındaki küçük macenta cepler `yalniz-cep` kipiyle saydam. Ham dosya değişmedi.
