@@ -7,7 +7,7 @@ Hepsi taslaktır, son kararı kullanıcı verir.
 
 ## 1. Taze partiye karşı sonuç
 
-Parti: `boss-hedef-buyulu` (Mora ölçümünün 4 kişilik 20. seviye partisi, Longsword yerine Longsword +1). Harita Çöl, gündüz; Normal; eşliksiz. Altı hâl 40'ar savaş (tur sınırı 60; **kural sürümü 164**), Kara 100 savaş (tur sınırı 40; **kural sürümü 169**).
+Parti: `boss-hedef-buyulu` (Mora ölçümünün 4 kişilik 20. seviye partisi, Longsword yerine Longsword +1). Harita Çöl, gündüz; Normal; eşliksiz. Altı hâl 40'ar savaş (tur sınırı 30; **kural sürümü 164**), Kara 100 savaş (tur sınırı 40; **kural sürümü 169**).
 
 | Kademe | Hâl | Savaş | Kazanma % | Hedef % | Tur | Bitmeyen | Ölen + 0 HP | Boss canı (can eki) | Faz 2 |
 |---|---|---|---|---|---|---|---|---|---|
@@ -64,7 +64,7 @@ Altı renkli hâl art arda, arada hiç dinlenme yok. Kurulum kademeye bağlı, `
 | Faz 2 geçici canı | 1d4 | 1d4 | 1d4 | 1d4 | 1d4 | 1d4 |
 | Efsanevi eylem hasar çarpanı | 0,1 | 0,1 | 0,1 | 0,1 | 0,1 | 0,1 |
 
-**Son ölçüm: 100 zincir, kural sürümü 169** (tohum 101–200, tur sınırı 40; biten savaşlar yalnız kazanılınca geçer, sınırda kalan savaş kayıp sayılır):
+**Son ölçüm: 100 zincir, kural sürümü 169** (tohum 101–200, tur sınırı 30; biten savaşlar yalnız kazanılınca geçer, sınırda kalan savaş kayıp sayılır):
 
 | Savaştan sonra | 1 | 2 | 3 | 4 | 5 | 6 |
 |---|---|---|---|---|---|---|
@@ -72,7 +72,7 @@ Altı renkli hâl art arda, arada hiç dinlenme yok. Kurulum kademeye bağlı, `
 | Ölçülen (birikimli %) | 99 | 99 | 91 | 81 | 51 | **30** |
 | Fark (puan) | +9 | +19 | +21 | +31 | +11 | 0 |
 | Varan partinin kazanması % | 99 | 100 | 92 | 89 | 63 | 59 |
-| 40 turda bitmeyen (sayı) | 0 | 0 | 6 | 0 | 18 | 17 |
+| 30 turda bitmeyen (sayı) | 0 | 0 | 6 | 0 | 18 | 17 |
 | Varışta parti canı % | 100 | 81 | 63 | 44 | 27 | 27 |
 | Varışta 5+ slot | 18,0 | 13,7 | 8,3 | 1,3 | 0,8 | 0,3 |
 
@@ -88,7 +88,7 @@ Altı renkli hâl art arda, arada hiç dinlenme yok. Kurulum kademeye bağlı, `
 | E: dengeli can eki, 8. ve 9. seviye yuvasız | 164 | 96 | 63 | 4 | 0 | 0 | 0 |
 | **Seçilen kurulum (100 zincir)** | 169 | 99 | 99 | 91 | 81 | 51 | 30 |
 
-**Zincirin sonunda Kara Malek** (kural sürümü 169, yalnız bilgi, ayar yapılmadı): altı hâli geçen 30 parti Kara'nın taze parti kurulumuyla (can eki 100) savaştı.
+**Zincirin sonunda Kara Malek** (kural sürümü 169, tur sınırı 40, yalnız bilgi, ayar yapılmadı): altı hâli geçen 30 parti Kara'nın taze parti kurulumuyla (can eki 100) savaştı.
 
 | Kara'dan önce | Kazanan parti | Altıyı geçenlerin %'si | 100 zincirin %'si | Tur | Varışta can % | Varışta 5+ slot |
 |---|---|---|---|---|---|---|

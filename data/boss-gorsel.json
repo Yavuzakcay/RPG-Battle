@@ -1061,6 +1061,104 @@
         512,
         512
       ]
+    },
+    "iblis-haris": {
+      "dosya": "boss/iblis-haris.webp",
+      "boyut": [
+        419,
+        512
+      ]
+    },
+    "iblis-hasid": {
+      "dosya": "boss/iblis-hasid.webp",
+      "boyut": [
+        479,
+        512
+      ]
+    },
+    "iblis-gazab": {
+      "dosya": "boss/iblis-gazab.webp",
+      "boyut": [
+        507,
+        512
+      ]
+    },
+    "iblis-atalet": {
+      "dosya": "boss/iblis-atalet.webp",
+      "boyut": [
+        512,
+        350
+      ]
+    },
+    "iblis-semiz": {
+      "dosya": "boss/iblis-semiz.webp",
+      "boyut": [
+        489,
+        512
+      ]
+    },
+    "iblis-fettan": {
+      "dosya": "boss/iblis-fettan.webp",
+      "boyut": [
+        432,
+        512
+      ]
+    },
+    "iblis-cebin": {
+      "dosya": "boss/iblis-cebin.webp",
+      "boyut": [
+        512,
+        512
+      ]
+    },
+    "melek-tevazu": {
+      "dosya": "boss/melek-tevazu.webp",
+      "boyut": [
+        512,
+        512
+      ]
+    },
+    "melek-comertlik": {
+      "dosya": "boss/melek-comertlik.webp",
+      "boyut": [
+        512,
+        512
+      ]
+    },
+    "melek-sevgi": {
+      "dosya": "boss/melek-sevgi.webp",
+      "boyut": [
+        512,
+        512
+      ]
+    },
+    "melek-merhamet": {
+      "dosya": "boss/melek-merhamet.webp",
+      "boyut": [
+        512,
+        512
+      ]
+    },
+    "melek-gayret": {
+      "dosya": "boss/melek-gayret.webp",
+      "boyut": [
+        512,
+        512
+      ]
+    },
+    "melek-itidal": {
+      "dosya": "boss/melek-itidal.webp",
+      "boyut": [
+        512,
+        512
+      ]
+    },
+    "melek-iffet": {
+      "dosya": "boss/melek-iffet.webp",
+      "boyut": [
+        512,
+        512
+      ]
     }
   }
 }

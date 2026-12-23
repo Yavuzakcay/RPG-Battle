@@ -1,4 +1,5 @@
 /** Büyü yapma: slot harcama, saldırı ve save büyüleri, iyileştirme, durumlar. */
+import { dirilisYeri } from './dirilis';
 import { tekParca, vurusParcalari } from './elmasKabuk';
 import { yakindaOn } from './yakindaSurum';
 import { spellTargetHookEvents } from './spellTargetHook';
@@ -44,6 +45,7 @@ import { formatDice, parseDice, rollD20, rollDie, rollDice, rollTag, YARIM, type
 import { resolveAttack, resolveSave } from '../rules/attack';
 import { combineModes, environmentSources, invertMode, type ModeSource } from '../rules/modes';
 import { checkReach, spellHarms, spellReach } from './range';
+import { korumaKurtarma, korumaOf } from './korumaVurus';
 import { attackHeights, sightBlockedBetween } from './cover';
 import { AXIAL_DIRECTIONS, distance, hexKey, neighbors, offsetToAxial, type Offset } from '../rules/hex';
 import { hasDarkness, inShadowAt, litHexes, ruleOf } from './maprules';
@@ -1275,6 +1277,18 @@ function castSpell(state: BattleState, actor: Combatant, cmd: CastCommand, spell
           options: cands.map((c) => ({ id: c.id, label: c.name })), suggested: nearest?.id ?? null });
         next = id ? current.combatants[id] : undefined;
       }
+      // 174+: sıçrama yeni bir saldırı zarı (komutta adı verilen hedef yapımda soruldu): Sanctuary türü koruma, sonra başka hedef.
+      const ward = next && !cmd.targetIds?.includes(next.id) ? korumaOf(current, actor.id, next.id) : undefined;
+      if (next && ward) {
+        const sv = korumaKurtarma(current.combatants[actor.id] as Combatant, next, ward, rng);
+        events.push(sv);
+        if (!sv.success) {
+          const cands = Object.values(current.combatants).filter((c) => c.id !== actor.id && near(c) && !c.effects?.some((e) => e.sanctuary)).sort(byDist);
+          const id = askChoice(rng, { actorId: actor.id, sourceId: next.id, label: `${ward.name}: yeni hedef`, options: cands.map((c) => ({ id: c.id, label: c.name })),
+            suggested: cands.find((c) => c.side !== actor.side)?.id ?? null });
+          next = id ? current.combatants[id] : undefined;
+        }
+      }
       if (next) { curId = next.id; leapsLeft--; raysLeft++; }
     }
   }
@@ -2254,7 +2268,7 @@ function executeRestore(state: BattleState, actor: Combatant, cmd: CastCommand, 
     if (t.life !== 'dead') return fail(`${t.name} ölü değil.`);
     // Görev B1: son bir dakika (10 tur) içinde ölmüş olmalı.
     if (!withinMinute(state, t)) return fail(`${t.name} bir dakikadan (10 tur) uzun süre önce öldü.`);
-    ev = { type: 'life_restored', targetId: t.id, hpAfter: 1, life: 'alive', label: spell.name };
+    ev = { type: 'life_restored', targetId: t.id, hpAfter: 1, life: 'alive', label: spell.name, ...dirilisYeri(state, t) };
   }
   if (t.id !== actor.id) {
     const reachSpell = spare96 && spell.level === 0 ? { ...spell, rangeFt: spell.rangeFt * 2 ** ((actor.level >= 5 ? 1 : 0) + (actor.level >= 11 ? 1 : 0) + (actor.level >= 17 ? 1 : 0)) } : spell;

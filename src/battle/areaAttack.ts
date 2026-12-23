@@ -11,9 +11,13 @@ import { tekParca } from './elmasKabuk';
 import { ruleVersion } from './ruleVersion';
 import { katalog109On } from './katalog109Surum';
 import { saveExtraEvents, saveExtraRolls, saveExtraTypes } from './katalog109Hit';
+import { direncsizProfil, dirilirDurum, herZayiflikProfili, iyilesmeMiktari, sarjBekler, sarjIndex } from './nefesKip';
+import { nefesKipOn } from './nefesKipSurum';
+import { dirilisYeri } from './dirilis';
+import type { DostIyilestir } from '../data/types';
 import { isBurrowed } from './burrow';
 import { breathOf } from './breath';
-import { a2AreaDamage, a2Of } from './ridersA2';
+import { a2AreaDamage, a2Of, a2ZeroHpEvents } from './ridersA2';
 import { bodyOf, isMultiHex, reachToHex } from './body';
 import { govde158On } from './govde158Surum';
 import { profileIn } from './zones';
@@ -178,7 +182,8 @@ export function areaHarmlessTo(state: BattleState, actor: Combatant, index: numb
   const name = area.save.label;
   if (attackEffect(mid, name) || riderOf(mid, name, ruleVersion(state)) || a2Of(state, mid, name) || gemBreathTier(state, actor, name, 0) !== null) return false;
   if (katalog109On(state) && saveExtraTypes(state, actor, name).length) return false;
-  return immuneToAll(profileIn(state, c, false, actor), [area.save.damageType], true);
+  const p = profileIn(state, c, false, actor);
+  return immuneToAll(area.save.direncYokSay ? direncsizProfil(p, c) : p, [area.save.damageType], true);
 }
 
 /** Alanlı save etkisinin verisi (büyü dışı: canavar nefesi, Dragonborn, Draconic Spirit). */
@@ -192,9 +197,50 @@ export interface AreaSave {
   /** Kuyruk P11: büyü hasarı (`profileIn` büyü direnci). */
   fromSpell?: boolean;
   /** Canavar saldırısı: süreli etki ve rider durumları (save başarısızsa; data/condition-effects.json, attack-riders.json). */
-  monster?: { attackName: string };
+  monster?: { attackName: string; /** NEFES-IKI-KIP (171+): saldırının kendi ek zarları (nefes kipi). */ saveEk?: Array<{ dice: string; type: string }> };
+  /** NEFES-IKI-KIP (171+): alandaki dostlar bu kadar HP iyileşir (`areaHealEvents`). */
+  dostIyilestir?: DostIyilestir;
+  /** NEFES-IKI-KIP: hasar direnci ve bağışıklığı yok sayar. */
+  direncYokSay?: true;
+  /** NEFES-IKI-KIP (171+): hedefin herhangi bir zayıflığı ve hasar türüne bağlı kurtarma dezavantajı bu alanda işler. */
+  herZayiflik?: true;
 }
 
+/**
+ * Görev NEFES-IKI-KIP (171+): `dostIyilestir` alanındaki dostlar: aynı alan (görüş, siper ve dikey kapsam hasarla aynı), sahibinin tarafı,
+ * kendisi hariç. 0 HP'deki dahil; ölü yalnız `diriltir`de (`revive`, bu savaşta ölmüş ve bedeni duran). Kazanacağı HP yoksa listede yok.
+ */
+export function areaHealTargets(state: BattleState, actor: Combatant, spec: AttackArea, heal: DostIyilestir, aim: Offset | null): Array<{ c: Combatant; amount: number; revive: boolean }> {
+  const all: AttackArea = { ...spec, targets: 'all' };
+  const s = heal.diriltir ? dirilirDurum(state, actor.side) : state;
+  const pick = pickArea(s, actor, all, spec.rangeFt ?? 0, aim);
+  if ('ok' in pick) return [];
+  const fromFt = katmanOn(s) ? areaOriginFt(s, actor, all, pick.origin) : undefined;
+  return pick.reached.filter(({ c }) => c.side === actor.side && c.id !== actor.id && (fromFt === undefined || areaReachesAltitude(s, all, c, fromFt)))
+    .map(({ c: { id } }) => {
+      const c = state.combatants[id] as Combatant;
+      const revive = c.life === 'dead';
+      return { c, revive, amount: revive ? Math.min(c.maxHp, heal.hp) : iyilesmeMiktari(c, heal) };
+    }).filter((x) => x.amount > 0);
+}
+
+/** NEFES-IKI-KIP: alandaki dostların iyileşmesi (`healed`) ve dirilmesi (`life_restored`; Revivify ile aynı olay). Kurtarma yok. */
+function areaHealEvents(state: BattleState, actor: Combatant, spec: AttackArea, save: AreaSave, aim: Offset | null): BattleEvent[] {
+  const d = save.dostIyilestir;
+  if (!d) return [];
+  const events: BattleEvent[] = [];
+  let current = state;
+  for (const { c, revive, amount } of areaHealTargets(state, actor, spec, d, aim)) {
+    // İyileşme çarpanını reducer uygular: olay çarpansız miktarı taşır.
+    const n = Math.min(c.maxHp - c.hp, d.hp);
+    // Dirilenin yeri öncekilerin dirildiği duruma göre: aynı altıgende ölmüş iki dost üst üste kalkmaz.
+    const ev: BattleEvent = revive ? { type: 'life_restored', targetId: c.id, hpAfter: amount, life: 'alive', label: save.label, ...dirilisYeri(current, c) }
+      : { type: 'healed', actorId: actor.id, targetId: c.id, label: save.label, amount: n, targetHpAfter: c.hp + n, ...(d.engelsiz ? { engelsiz: true as const } : {}) };
+    events.push(ev);
+    if (revive) current = applyEvents(current, [ev]);
+  }
+  return events;
+}
 
 /** Alandaki her hedefin save'i ve hasarı (hasar bir kez atılır); `area_used` olayıyla başlar. */
 export function areaSaveEvents(state: BattleState, actor: Combatant, pick0: AreaPick, spec: AreaTargetSpec, save: AreaSave, rng: Rng,
@@ -219,7 +265,7 @@ export function areaSaveEvents(state: BattleState, actor: Combatant, pick0: Area
   events.push(...cw.events);
   const damage = { ...damage0, total: cw.total };
   // Görev KATALOG-GUC-TAM (109+): canavar alan saldırısının ikinci hasar türü (zar bir kez).
-  const extraRolls = save.monster && katalog109On(state) && pick.reached.length > 0 ? saveExtraRolls(state, actor, save.monster.attackName, rng) : [];
+  const extraRolls = save.monster && katalog109On(state) && pick.reached.length > 0 ? saveExtraRolls(state, actor, save.monster.attackName, rng, save.monster.saveEk) : [];
   let current = applyEvents(state, events);
   for (const { c, cover } of pick.reached) {
     const t = current.combatants[c.id];
@@ -227,16 +273,18 @@ export function areaSaveEvents(state: BattleState, actor: Combatant, pick0: Area
     const autoFail = (save.ability === 'str' || save.ability === 'dex') && autoFailsStrDexSave(t.conditions);
     const dexCover = save.ability === 'dex' ? cover : 0;
     // Görev MORA-GUC-BAGLA B3 (119+): başarısızlığın sonucu yoksa (bütün hasar türlerine bağışık, durum/etki yok) LR harcanmaz.
-    const noStake = yz119On(state) && immuneToAll(profileIn(state, t, !!save.fromSpell, actor), [save.damageType, ...extraRolls.map((x) => x.type)], !!save.damageDice || extraRolls.length > 0)
+    const noStake = !save.direncYokSay && yz119On(state) && immuneToAll(profileIn(state, t, !!save.fromSpell, actor), [save.damageType, ...extraRolls.map((x) => x.type)], !!save.damageDice || extraRolls.length > 0)
       && !(save.monster && (attackEffect(formMonsterId(actor), save.monster.attackName) || riderOf(formMonsterId(actor), save.monster.attackName, ruleVersion(state))));
-    const r = resolveSave({ extra: withoutLr(saveDice(t, save.ability), noStake), modifier: t.saves[save.ability] + dexCover, dc: save.dc, mode: saveMode(mode, t, save.ability, actor, { damage: save.damageType }), autoFail,
+    const r = resolveSave({ extra: withoutLr(saveDice(t, save.ability), noStake), modifier: t.saves[save.ability] + dexCover, dc: save.dc, mode: saveMode(mode, t, save.ability, actor, { damage: save.damageType, ...(save.herZayiflik ? { herHasar: true as const } : {}) }), autoFail,
       // Görev TE99 (99+): canavar alan saldırısının durumlarına tür save avantajı.
       ...(save.monster ? saveVs(t, attackConditions(formMonsterId(actor), save.monster.attackName, attackEffect(formMonsterId(actor), save.monster.attackName))) : {}) },
       rollTag(rng, { by: t.id }));
     const amount = saveDamage(t, save.ability, r.success, damage.total, !!save.halfOnSave);
     // Kuyruk 19 (11–20): Superior Hunter's Defense alan hasarında da (SRD "hasar aldığında"): tepkiyle o türe direnç.
-    const shd = amount > 0 ? hunterDefenseEvents(current, t, actor.id, save.damageType) : [];
-    const prof0 = profileIn(state, t, !!save.fromSpell, actor);
+    const shd = amount > 0 && !save.direncYokSay ? hunterDefenseEvents(current, t, actor.id, save.damageType) : [];
+    const profIn = profileIn(state, t, !!save.fromSpell, actor);
+    const profGercek = save.direncYokSay ? direncsizProfil(profIn, t) : profIn;
+    const prof0 = save.herZayiflik ? herZayiflikProfili(profGercek, save.damageType) : profGercek;
     const prof = shd.length && save.damageType ? { ...prof0, resistances: [...prof0.resistances, save.damageType] } : prof0;
     const adj = amount > 0 ? adjustDamage(amount, save.damageType, prof) : { amount: 0, note: null };
     const fx = damageEffects(t, adj.amount, save.damageType ?? '', false, rng, undefined, tekParca(amount, adj.amount, save.damageType ?? ''));
@@ -248,6 +296,7 @@ export function areaSaveEvents(state: BattleState, actor: Combatant, pick0: Area
       damageNote: adj.note, targetHpAfter: fx.hpAfter, effects: fx.effects, conditionsAdded: [],
       ...(dexCover === 2 || dexCover === 5 ? { cover: dexCover } : {}),
       ...(r.extra ? { bonusDice: r.extra } : {}),
+      ...(save.herZayiflik ? { herZayiflik: true as const } : {}),
     };
     const local: BattleEvent[] = [...shd, ev];
     // Görev GEM-TAM Faz 2 (134+): taş ejderha imza nefesi: ekler değdiği herkese kurtarma toplamının kademesiyle (`gemTam2Breath.ts`).
@@ -266,7 +315,14 @@ export function areaSaveEvents(state: BattleState, actor: Combatant, pick0: Area
       local.push(...drainEvents(current, actor, t, riderOf(formMonsterId(actor), save.monster.attackName, ruleVersion(state)),
         adj.amount, save.damageType ?? '', [], save.monster.attackName, rng));
     }
-    if (extraRolls.length) local.push(...saveExtraEvents({ ...t, hp: fx.hpAfter }, save.label, extraRolls, r.success, !!save.halfOnSave));
+    if (extraRolls.length) {
+      const ek = saveExtraEvents({ ...t, hp: fx.hpAfter }, save.label, extraRolls, r.success, !!save.halfOnSave, !!save.herZayiflik);
+      local.push(...ek);
+      // NEFES-IKI-KIP (171+): ana hasar değil ikinci hasar türü 0 HP'ye indirdiyse de 0 HP kuralı (atomlarına ayrılma) işler.
+      if (save.monster && !r.success && fx.hpAfter > 0 && nefesKipOn(state) && ek.some((e) => e.type === 'map_effect' && e.hpAfter === 0)) {
+        local.push(...a2ZeroHpEvents(current, actor, { ...t, hp: 0 }, save.monster.attackName, formMonsterId(actor)));
+      }
+    }
     events.push(...local);
     current = applyEvents(current, local);
     // Hasar alanın tepkisi (Hellish Rebuke; Görev R1).
@@ -293,7 +349,9 @@ export function monsterAreaOf(actor: Combatant, index: number, state?: Pick<Batt
     save: { label: atk.name, ability: atk.save.ability, dc: atk.save.dc, halfOnSave: atk.save.halfOnSave,
       ...(atk.damageDice ? { damageDice: atk.damageDice } : {}), ...(atk.damageType ? { damageType: atk.damageType } : {}),
       ...(a2d ? { damageDice: a2d.dice, damageType: a2d.type } : {}),
-      monster: { attackName: atk.name } },
+      monster: { attackName: atk.name, ...(atk.saveEk ? { saveEk: atk.saveEk } : {}) },
+      ...(atk.dostIyilestir ? { dostIyilestir: atk.dostIyilestir } : {}), ...(atk.herZayiflik ? { herZayiflik: true as const } : {}),
+      ...(atk.direncYokSay ? { direncYokSay: true as const } : {}) },
   };
 }
 
@@ -306,13 +364,14 @@ export function monsterAreaEvents(state: BattleState, actor: Combatant, index: n
   const area = monsterAreaOf(actor, index, state);
   const atk = actor.attacks[index];
   if (!area || !atk) return fail('Bu saldırının alanı yok.');
-  if (atk.recharge && actor.rechargeUsed.includes(index)) return fail(`${atk.name} henüz şarj olmadı.`);
+  if (sarjBekler(actor, index)) return fail(`${atk.name} henüz şarj olmadı.`);
   const target = targetId ? state.combatants[targetId] : undefined;
   const pick = pickArea(state, actor, area.spec, area.spec.rangeFt ?? 0, aim ?? target?.pos ?? null);
   if ('ok' in pick) return pick;
   if (target && !pick.reached.some((x) => x.c.id === target.id)) return fail(`${target.name} alanın dışında ya da tam siper arkasında.`);
   const events = areaSaveEvents(state, actor, pick, area.spec, area.save, rng, aim ?? target?.pos ?? null);
-  if (atk.recharge) events.push({ type: 'recharge_used', actorId: actor.id, attackIndex: index });
+  events.push(...areaHealEvents(applyEvents(state, events), actor, area.spec, area.save, aim ?? target?.pos ?? null));
+  if (atk.recharge) events.push({ type: 'recharge_used', actorId: actor.id, attackIndex: sarjIndex(actor, index) });
   return { ok: true, events };
 }
 
@@ -332,7 +391,13 @@ export function executeMonsterArea(state: BattleState, actor: Combatant, index: 
 export function bestAim(state: BattleState, actor: Combatant, spec: AreaTargetSpec, rangeFt: number,
   sees: (c: Combatant) => boolean = () => true,
   /** GOVDE-158: `harmless` alanın zarar vermediği dost (vurulan dost sayılmaz). */
-  opts: { anyPoint?: boolean; harmless?: (c: Combatant) => boolean; /** Yalnız test: hızlı koni yolu kapalı. */ eski?: boolean } = {}): { aim: Offset | null; foes: number; allies: number } | null {
+  opts: { anyPoint?: boolean; harmless?: (c: Combatant) => boolean;
+    /** NEFES-IKI-KIP: nişanın değeri (yalnız dost vurmayan ve düşman kapsayan nişanda sorulur); verilmezse düşman/dost sayısı. */
+    deger?: (pick: AreaPick) => number;
+    /** NEFES-IKI-KIP: düşman kapsamayan nişan da sorulur (dostu ayağa kaldıran ya da dirilten nefes). */
+    dusmansiz?: boolean;
+    /** Yalnız test: hızlı koni yolu kapalı. */
+    eski?: boolean } = {}): { aim: Offset | null; foes: number; allies: number } | null {
   if (!state.map || !actor.pos) return null;
   const size = sizeOf(state);
   const count = (pick: AreaPick) => {
@@ -348,8 +413,9 @@ export function bestAim(state: BattleState, actor: Combatant, spec: AreaTargetSp
     const pick = pickArea(state, actor, spec, rangeFt, null);
     return 'ok' in pick ? null : { aim: null, ...count(pick) };
   }
-  if (spec.shape === 'cone' && spec.origin === 'self' && !opts.anyPoint && !opts.eski) return bestCone(state, actor, spec, count, size);
-  let best: { aim: Offset; foes: number; allies: number; n: number } | null = null;
+  // YZ-DUVAR-ZAMAN: hızlı koni yolu; nefes kipi (`deger`/`dusmansiz`) kendi puanıyla aşağıdaki taramada.
+  if (spec.shape === 'cone' && spec.origin === 'self' && !opts.anyPoint && !opts.eski && !opts.deger && !opts.dusmansiz) return bestCone(state, actor, spec, count, size);
+  let best: { aim: Offset; foes: number; allies: number; n: number; puan: number } | null = null;
   const lofMemo = new Map<string, LineOfFire>();
   const foeHexes = spec.origin === 'point' && !opts.anyPoint
     ? new Set(Object.values(state.combatants).filter((c) => c.pos && c.side !== actor.side && !c.civilian && c.hp > 0 && sees(c))
@@ -367,7 +433,8 @@ export function bestAim(state: BattleState, actor: Combatant, spec: AreaTargetSp
       if ('ok' in pick) continue;
       const c = count(pick);
       const score = (x: { foes: number; allies: number }) => (x.allies === 0 ? 1000 : 0) + x.foes * 10 - x.allies * 20;
-      if (!best || score(c) > score(best) || (score(c) === score(best) && pick.hexes.length < best.n)) best = { aim, ...c, n: pick.hexes.length };
+      const puan = opts.deger ? (c.allies === 0 && (c.foes > 0 || opts.dusmansiz) ? opts.deger(pick) : -1) : score(c);
+      if (!best || puan > best.puan || (puan === best.puan && pick.hexes.length < best.n)) best = { aim, ...c, n: pick.hexes.length, puan };
     }
   }
   return best ? { aim: best.aim, foes: best.foes, allies: best.allies } : null;

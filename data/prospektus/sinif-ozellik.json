@@ -37,7 +37,7 @@
    "seviye": 2
   },
   "barbarian:barbarian-subclass": {
-   "ne": "Bir Barbarian alt sınıfı seçersin; alt sınıf belirli Barbarian seviyelerinde ek özellikler verir. SRD'de örnek alt sınıf Path of the Berserker.",
+   "ne": "Bir Barbarian alt sınıfı seçersin; alt sınıf belirli Barbarian seviyelerinde ek özellikler verir. Örnek alt sınıf: Berserker Yolu.",
    "nasil": "Seçimden sonra kariyerin boyunca Barbarian seviyene eşit ya da altındaki bütün alt sınıf özelliklerini kazanırsın.",
    "sinif": "barbarian",
    "seviye": 3
@@ -153,7 +153,7 @@
    "seviye": 2
   },
   "bard:bard-subclass": {
-   "ne": "Bir Bard alt sınıfı seçersin; alt sınıf belirli Bard seviyelerinde ek özellikler verir. SRD'de örnek alt sınıf College of Lore.",
+   "ne": "Bir Bard alt sınıfı seçersin; alt sınıf belirli Bard seviyelerinde ek özellikler verir. Örnek alt sınıf: Kadim Bilgi Koleji.",
    "nasil": "Seçimden sonra kariyerin boyunca Bard seviyene eşit ya da altındaki bütün alt sınıf özelliklerini kazanırsın.",
    "sinif": "bard",
    "seviye": 3
@@ -219,7 +219,7 @@
    "seviye": 2
   },
   "cleric:cleric-subclass": {
-   "ne": "Bir Cleric alt sınıfı seçersin; alt sınıf belirli Cleric seviyelerinde ek özellikler verir. SRD'de örnek alt sınıf Life Domain.",
+   "ne": "Bir Cleric alt sınıfı seçersin; alt sınıf belirli Cleric seviyelerinde ek özellikler verir. Örnek alt sınıf: Yaşam Manastırı.",
    "nasil": "Seçimden sonra kariyerin boyunca Cleric seviyene eşit ya da altındaki bütün alt sınıf özelliklerini kazanırsın.",
    "sinif": "cleric",
    "seviye": 3
@@ -301,7 +301,7 @@
    "seviye": 2
   },
   "druid:druid-subclass": {
-   "ne": "Bir Druid alt sınıfı seçersin; alt sınıf belirli Druid seviyelerinde ek özellikler verir. SRD'de örnek alt sınıf Circle of the Land.",
+   "ne": "Bir Druid alt sınıfı seçersin; alt sınıf belirli Druid seviyelerinde ek özellikler verir. Örnek alt sınıf: Toprak Çemberi.",
    "nasil": "Seçimden sonra kariyerin boyunca Druid seviyene eşit ya da altındaki bütün alt sınıf özelliklerini kazanırsın.",
    "sinif": "druid",
    "seviye": 3
@@ -382,7 +382,7 @@
    "seviye": 2
   },
   "fighter:fighter-subclass": {
-   "ne": "Bir Fighter alt sınıfı seçersin; alt sınıf belirli Fighter seviyelerinde ek özellikler verir. SRD'de örnek alt sınıf Champion.",
+   "ne": "Bir Fighter alt sınıfı seçersin; alt sınıf belirli Fighter seviyelerinde ek özellikler verir. Örnek alt sınıf: Gladyatör.",
    "nasil": "Seçimden sonra kariyerin boyunca Fighter seviyene eşit ya da altındaki bütün alt sınıf özelliklerini kazanırsın.",
    "sinif": "fighter",
    "seviye": 3
@@ -474,7 +474,7 @@
    "seviye": 3
   },
   "monk:monk-subclass": {
-   "ne": "Bir Monk alt sınıfı seçersin; alt sınıf belirli Monk seviyelerinde ek özellikler verir. SRD'de örnek alt sınıf Warrior of the Open Hand.",
+   "ne": "Bir Monk alt sınıfı seçersin; alt sınıf belirli Monk seviyelerinde ek özellikler verir. Örnek alt sınıf: Sadelik Disiplini.",
    "nasil": "Seçimden sonra kariyerin boyunca Monk seviyene eşit ya da altındaki bütün alt sınıf özelliklerini kazanırsın.",
    "sinif": "monk",
    "seviye": 3
@@ -612,7 +612,7 @@
   },
   "paladin:paladin-subclass": {
    "ne": "Bir Paladin alt sınıfı seçersin; alt sınıf belirli seviyelerde ek özellikler verir ve seviyen yettikçe hepsini kazanırsın.",
-   "nasil": "Seçim bu seviyede bir kez yapılır; SRD'de örnek alt sınıf Oath of Devotion.",
+   "nasil": "Seçim bu seviyede bir kez yapılır. Örnek alt sınıf: Sadakat Töresi.",
    "sinif": "paladin",
    "seviye": 3
   },
@@ -715,7 +715,7 @@
   },
   "ranger:ranger-subclass": {
    "ne": "Bir Ranger alt sınıfı seçersin; alt sınıf belirli seviyelerde ek özellikler verir ve seviyen yettikçe hepsini kazanırsın.",
-   "nasil": "Seçim bu seviyede bir kez yapılır; SRD'de örnek alt sınıf Hunter.",
+   "nasil": "Seçim bu seviyede bir kez yapılır. Örnek alt sınıf: Avcı.",
    "sinif": "ranger",
    "seviye": 3
   },
@@ -822,7 +822,7 @@
   },
   "rogue:rogue-subclass": {
    "ne": "Bir Rogue alt sınıfı seçersin; alt sınıf belirli seviyelerde ek özellikler verir ve seviyen yettikçe hepsini kazanırsın.",
-   "nasil": "Seçim bu seviyede bir kez yapılır; SRD'de örnek alt sınıf Thief.",
+   "nasil": "Seçim bu seviyede bir kez yapılır. Örnek alt sınıf: Hırsız.",
    "sinif": "rogue",
    "seviye": 3
   },
@@ -937,7 +937,7 @@
   },
   "sorcerer:sorcerer-subclass": {
    "ne": "Bir Sorcerer alt sınıfı seçersin; alt sınıf belirli seviyelerde ek özellikler verir ve seviyen yettikçe hepsini kazanırsın.",
-   "nasil": "Seçim bu seviyede bir kez yapılır; SRD'de örnek alt sınıf Draconic Sorcery.",
+   "nasil": "Seçim bu seviyede bir kez yapılır. Örnek alt sınıf: Pulkanat.",
    "sinif": "sorcerer",
    "seviye": 3
   },
@@ -996,7 +996,7 @@
   },
   "warlock:warlock-subclass": {
    "ne": "Bir Warlock alt sınıfı seçersin; alt sınıf belirli seviyelerde ek özellikler verir ve seviyen yettikçe hepsini kazanırsın.",
-   "nasil": "Seçim bu seviyede bir kez yapılır; SRD'de örnek alt sınıf Fiend Patron.",
+   "nasil": "Seçim bu seviyede bir kez yapılır. Örnek alt sınıf: Zebani.",
    "sinif": "warlock",
    "seviye": 3
   },
@@ -1060,7 +1060,7 @@
   },
   "wizard:wizard-subclass": {
    "ne": "Bir Wizard alt sınıfı seçersin; alt sınıf belirli seviyelerde ek özellikler verir ve seviyen yettikçe hepsini kazanırsın.",
-   "nasil": "Seçim bu seviyede bir kez yapılır; SRD'de örnek alt sınıf Evoker.",
+   "nasil": "Seçim bu seviyede bir kez yapılır. Örnek alt sınıf: Azap Öğretisi.",
    "sinif": "wizard",
    "seviye": 3
   },

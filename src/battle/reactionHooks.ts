@@ -45,7 +45,8 @@ export interface Strikes {
   /** KANCA-122: `option` verilirse o saldırı seçeneğinin erişimi/menzili. */
   can: (state: BattleState, attackerId: string, targetId: string, option?: AttackOption) => boolean;
   /** Yakın dövüş saldırısı (`attack` verilirse o adlı canavar saldırısı; KANCA-122: saldırı seçeneği verilirse o silah saldırısı). */
-  strike: (state: BattleState, attackerId: string, targetId: string, rng: Rng, attack?: string | AttackOption) => BattleEvent[];
+  /** `koruma` (174+): Sanctuary türü koruma sorulurken yeni hedef adayları ve kurtarmayı atan (`korumaVurus.ts`). */
+  strike: (state: BattleState, attackerId: string, targetId: string, rng: Rng, attack?: string | AttackOption, koruma?: { adaylar?: string[]; kurtaran?: string }) => BattleEvent[];
 }
 
 /** Tekil kayıtlar (Ink Cloud, kayıtlı saldırı). */

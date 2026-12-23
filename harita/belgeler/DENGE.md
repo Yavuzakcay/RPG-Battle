@@ -2,9 +2,81 @@
 
 5. seviye 5 kişilik parti (Bor, Mira, Tavi, Sela, Kael), her senaryo 200 savaş, tohum 1–200, iki taraf da yapay zekâ ile. Komut: `npm run sim -- 200`. Hedef: parti galibiyeti %60–80. Canavar sayıları ve değerleri değiştirilmedi.
 
+## Not: SANCTUARY-MENZIL (2026-12-23, kural sürümü 174) — sıradan savaş aynı, Fettan kadrosu kolaylaştı ⚠
+
+Geçersiz saldırı artık korumaya ulaşmadan reddediliyor; yapay zekâ menzil dışı yakın dövüş saldırısını seçip turunu boşa harcamıyor. Koruma ayrıca saldırı zarı atan ya da hedefli hasarlı büyü yapan her yolda soruluyor (fırsat saldırısı, efsanevi eylem, tepki…).
+
+**Fettan kadrosu** (`mahser-fettan`, 20. seviye `k18-fighter`, Açık Buzul, tohum 1–30, tur sınırı 30; PR 221'in birleşen kadrosuyla):
+
+| | 173 | 174, yalnız geçerlilik | 174, son hâl |
+|---|---:|---:|---:|
+| Bitmeyen savaş | 1/30 (tohum 7) | 0/30 | 0/30 |
+| Parti kazandı | 1/30 (%3) | 10/30 (%33) | **10/30 (%33)** ⚠ hedef %5–15 |
+| Motorun reddettiği hamle (boş tur) | 58 | 0 | 0 |
+| Atılan koruma kurtarması | 597 | 543 | 588 |
+| Korumaya takılıp boşa giden saldırı | 120 | 78 | 97 |
+| Ortalama tur | 15,9 | 14,3 | 14,8 |
+
+- 173'te kazanılan tek savaş (tohum 23) 174'te de kazanılıyor; dokuz savaş daha partiye döndü. Kadro, partinin olduğundan zayıf oynadığı hâle göre ayarlanmış; ayar yapılmadı.
+- Yeni koruma yolları kazananı değiştirmedi: kazanılan tohumlar aynı (1, 5, 6, 7, 10, 14, 23, 25, 28, 30).
+
+**Sıradan savaş, 174 ↔ 173** (standart parti, 5. seviye, 10 tohum; olay imzası): Çöl, Orman (5 ft ve 3 ft), Kale, Mağara (iki ızgarada aynı): 60 savaşın 60'ı birebir aynı.
+
+## MAHSER-YOL-A: yedi melek kadrosu ve Yavuz (2026-12-23; kural sürümü 173)
+
+100 savaş (tohum 1–100), Normal, 4 kişilik 20. seviye parti (`k18-fighter`), Açık Buzul. Hedef: melek %35–50, Yavuz ≈%5 (kabul %3–8, en zor melek). "Tek başına" 50 savaş. Bitmeyen savaş kayıp sayılır.
+"sv" bossun kendi sınıf seviyesidir. Partinin düştüğü tur: ortanca (en erken–en geç). Süre: bossun kararları, telefon tahmini (ort. / en uzun ms; sınır 250 / 1500), başka ölçüm koşmazken, 4 savaş; aynı koşulda Hodbin 259 / 1585 (PR3b'de 235 / 1425).
+
+| Boss | Ayar | Parti kazandı | Tek başına | Bitmeyen | Partinin düştüğü tur | Bossun hasar payı | Refakatçilerin payı | Refakatçi ort. CR | Bossun düştüğü savaş | Karar süresi |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Yavuz | +20 can, 16. sv | **%3** hedefte | %26 | 0 | 4. (3–9) | %82 | Sphinx of Valor %9, Sphinx of Lore %7, Couatl %1 | 10,7 | 3 | 295 / 1332 ⚠ |
+| Duru | −100 can, 16. sv | **%30** ⚠ ayar bekliyor | %100 | 0 | 5. (4–20) | %56 | Planetar %36, Guardian Naga %6, Unicorn %1 | 10,3 | 37 | 211 / 982 |
+| Rafet | −200 can, 11. sv, efsanevi hak 0 | **%31** ⚠ ayar bekliyor | %94 | 0 | 10. (5–25) | %80 | Deva %10, Sphinx of Lore %9, Unicorn %1 | 8,7 ⚠ | 31 | 151 / 721 |
+| Mahir | −200 can, 17. sv | **%36** hedefte | %98 | 0 | 7. (5–17) | %65 | Deva %16, Sphinx of Valor %16, Couatl %2 | 10,3 | 37 | 257 / 1902 ⚠ |
+| Candan | −110 can, 20. sv | **%42** hedefte | %100 | 0 | 6. (3–15) | %42 | Planetar %42, Deva %14, Couatl %2 | 10,0 | 51 | 276 / 1369 ⚠ |
+| Mutedil | taban, 20. sv | **%48** hedefte | %100 | 3 | 8. (5–27) | %24 | Planetar %53, Sphinx of Lore %17, Couatl %2 | 10,3 | 49 | 110 / 1136 |
+| Yalın | −50 can, 14. sv | **%49** hedefte | %100 | 1 | 8. (4–26) | %43 | Deva %27, Sphinx of Lore %22, Unicorn %3 | 8,7 ⚠ | 50 | 96 / 1199 |
+| Armağan | −180 can, 12. sv | **%53** ⚠ ayar bekliyor | %100 | 0 | 6. (5–23) | %46 | Deva %25, Sphinx of Lore %23, Unicorn %5 | 8,7 ⚠ | 55 | 308 / 2420 ⚠ |
+
+- **Sıralama:** en zor melek Yavuz (%3); hedeflendiği gibi. Tablo zordan kolaya sıralı.
+- **Yavuz 20. seviyede tutmadı:** can eki 0 ve −100 ile 30'ar savaşta %0 (parti ortalama 2–3. turda düşüyor); ek turda 16. seviye.
+- **Hafifletilen kadrolar (kullanıcı kararı):** Armağan'da Planetar → Deva, Yalın'da Planetar → Sphinx of Lore, Rafet'te Sphinx of Valor → Sphinx of Lore, Mahir'de Planetar → Deva (CR'si Sphinx of Valor'dan bir düşük ama hasarı üç kata yakın). ⚠: ortalama CR 10'un altında.
+- **Rafet:** ayarın ucunda (can eki ve seviye en altta, efsanevi eylemler kapalı; efsanevi eylemi açıkken 30 savaşta %3). Hasarının %93'i menzilli Şefkat Eli vuruşundan (1527 isabet, isabet başına 59): Solar'ın uçan kılıcının yerine geçen, 120 ft'ten iki vuruş.
+- **Duru:** −200 canla %73, −100 canla %30; ek tur hakkı kullanıldı.
+- **Mahir:** hafif kadroyla 17. seviyede 30 savaşta %27, 16'da %97 (9. seviye büyüsü Mass Heal gidiyor). Ek tur (17. sv, tek efsanevi eylem Radiant Teleport) %77 çıktı; 17. seviyeye dönüldü, 100 savaşta %36.
+- **Yalın'ın bitmeyen savaşları Sanctuary değil:** 20. seviyede bütün hasara direnç + yarı canın altında her tur iyileşme, kör edilen parti ve bossun Produce Flame'e dönmesi birlikte kilitliyordu. 14. seviyede ikisi de yok.
+- **Armağan:** %53; iki yeni tur ve ek tur kullanıldı (son ayar 30 savaşta %47'ydi).
+- **Bilgi:** 9. seviyede (kayıt sınırı 11) Armağan %53, Rafet %7 (30 savaş, 171, eski kadro).
+
+## Not: YZ-DONUK-HAVA (2026-12-23, kural sürümü 173) — Ice Devil savaşları artık bitiyor
+
+Parti (15. seviye) + 2 Ice Devil, tohum 1–20, tur sınırı 40. Komut: `npx vite-node src/sim/donukHavaRun.ts -- 20 col,kale --parti standart` (`--kural-surumu 172` öncesi). Boş tur: yaratığın hiçbir hamle yapmadığı tur.
+
+| Parti, harita | Bitmeyen: önce (172) | yalnız motor düzeltmesi | sonra (173) | Boş tur: önce → sonra | Parti kazandı: önce → sonra |
+|---|---:|---:|---:|---|---|
+| standart, Çöl | 20/20 | 11/20 | 1/20 | %62,0 → %5,5 | 0 → 18 |
+| standart, Kale | 19/20 | 15/20 | 1/20 | %71,4 → %4,2 | 1 → 19 |
+| büyücü, Çöl | 3/20 | 1/20 | 0/20 | %36,5 → %2,6 | 17 → 20 |
+| büyücü, Kale | 8/20 | 0/20 | 0/20 | %34,1 → %2,2 | 12 → 20 |
+
+- Kalan iki savaş (Çöl 20, Kale 15): duvar kilidi değil. Kale 15'te Ice Devil duvarını yeniden kurdukça panel kırma uzuyor. Çöl 20'de son ayakta kalan Tavi ile bir Ice Devil birbirini karşılıklı itiyor (itme döngüsü, bu görevin konusu değil).
+- **Sıradan savaş, 173 ↔ 171** (duvarsız; Çöl, Kale, Mağara, Orman × standart parti, 5. seviye × 10 tohum): olay imzası 40 savaşın 39'unda aynı; parti kazanma 29/40 ↔ 29/40, bitmeyen 0 ↔ 0. Ayrılan Orman tohum 8'de kazanan ve tur sayısı aynı.
+  - Sayacın ilk hâli ıskalanan turu da sayıyordu; 2 savaş ayrılıyor, kilit kırıcı 6 savaşta devreye giriyordu. Daraltıldı: düşmana saldırı zarı atılan ya da kurtarma attırılan tur sayacı siler. Şimdi kilit kırıcı 2 savaşta (Çöl 8, Orman 8), `olumculYol` hiçbirinde devreye girmiyor.
+  - Bu iki savaşta neden ıskalama değil: yaratık iki turunu iyileştirmeyle ya da yakalamadan kurtulmaya çalışarak geçirmiş.
+  - 5 ft ızgarada (Çöl, Orman) 20 savaşın 20'si aynı; `olumculYol` 1 savaşta (Orman 7) devreye girdi, sonuç aynı.
+- **Karar süresi** (Kale, büyücü partisi, 3 savaş, 765 karar, 171 → 173, karar imzası aynı `a863899b`):
+
+| | Bu makine (ms) | Telefon tahmini, ×4 (ms) | Sınır |
+|---|---|---|---|
+| Ortalama | 36,0 → 35,1 | 144 → 140 | ≤ 250, tutuyor |
+| En uzun | 1503 → 1512 | 6010 → 6050 | ≤ 1500, tutmuyor; **bilinen, 171'de de aynı** |
+
+  Sınırı 765 kararın 5'i aşıyor, iki sürümde de. En uzunu Vex'in 1. turdaki büyü kararı. Hızlandırma ayrı iş.
+- Atalet kadrosu bu ölçümde yok; Mahşer oturumu birleşince yeniden ölçecek.
+
 ## Not: KARA-MALEK-2 (2026-12-23, ölçümler kural sürümü 169) — Kara %22, dinlenmesiz zincir 6. kademede hedefte
 
-`boss-hedef-buyulu`, Çöl gündüz, Normal, tur sınırı 40. Ayrıntı `KARA-MALEK-KAGIT.md` bölüm 3, 4, 6. 170 (YZ-BAGISIKLIK) partinin oyununu değiştirir; bu sayılar 170'te yeniden ölçülmedi.
+`boss-hedef-buyulu`, Çöl gündüz, Normal; tur sınırı Kara'da 40, zincirde 30. Ayrıntı `KARA-MALEK-KAGIT.md` bölüm 3, 4, 6. 170 (YZ-BAGISIKLIK) partinin oyununu değiştirir; bu sayılar 170'te yeniden ölçülmedi.
 
 - **Kara Malek:** 100 savaşta %22 (hedef 14–26), 1 bitmeyen (önce 32). Yalnız veri: Yakan Söz efsanevi listede ilk sırada, can eki 300 → 100.
 - **Dinlenmesiz zincir, 100 zincir** (`data/boss-kademe.json` `malek-dinlenmesiz`):
@@ -18,6 +90,32 @@
 - **Sapma, kullanıcı kabulü:** ilk dört kademe hedefin 9–31 puan üstünde kalır, ayar yapılmaz.
 - **Zincirin sonunda Kara** (yalnız bilgi, altıyı geçen 30 parti): dinlenmeden 0/30; bir uzun dinlenmeyle 5/30 (geçenlerin %17'si, bütün zincirlerin %5'i).
 - Kurulum yalnız ölçüm aracında; zincir oyuna bağlanırken uygulanacak.
+
+## MAHSER-YOL-A PR3b: yedi iblis kadrosu ve Hodbin (2026-12-23; kural sürümü 170)
+
+100 tohum (1–100), Normal, 4 kişilik 20. seviye parti (`k18-fighter`), Açık Buzul; hedef parti kazanması %5–15. "Tek başına" 50 tohum. Bitmeyen savaş kayıp sayılır. Süre: bossun kararları,
+telefon tahmini (ort. / en uzun ms; sınır 250 / 1500), boş makinede; bu makine ilk pilot ölçümündekinden ≈1,5 kat yavaş.
+
+| Boss | Ayar | Parti kazandı | Boss tek başına | Bitmeyen | Ort. tur | Bossun hasar payı | Balor'un payı | Öbür refakatçiler | Bossun düştüğü savaş | Karar süresi |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Hodbin | +150 can, 20. sv, turda 1 efsanevi vuruş | **%4** ⚠ hedefin altında | – | 0 | 10,6 | %100 | – | – | 4 | 235 / 1425 |
+| Haris | −130 can, 20. sv | **%12** | %88 | 1 | 9,9 | %49 | %30 | Horned Devil %15, Glabrezu %5, Griffon %2 | 12 | 230 / 992 |
+| Hasid | −150 can, 18. sv | **%12** | %84 | 0 | 7,7 | %41 | %38 | Spirit Naga %10, Rakshasa %9, Swarm of Venomous Snakes %1 | 12 | 210 / 1097 |
+| Gazab | −200 can, 12. sv | **%10** | %100 | 0 | 7,4 | %44 | %34 | Horned Devil %13, Vrock %7, Minotaur of Baphomet %2 | 10 | 111 / 750 |
+| Semiz | −200 can, 11. sv | **%5** | %100 | 0 | 6,4 | %45 | %31 | Nalfeshnee %17, Hezrou %6, Wereboar %1 | 5 | 112 / 1369 |
+| Fettan | −200 can, 16. sv | **%8** | %66 | 5 | 17,1 | %55 | %30 | Erinyes %12, Chain Devil %3, Harpy %0 | 10 | 189 / 1243 |
+| Cebin | −200 can, 11. sv, kabuk 8 | **%6** | %100 | 0 | 6,0 | %49 | %32 | Bone Devil %10, Bulette %6, Barbed Devil %2 | 6 | ≈315 / 1350 ⚠ |
+| Atalet | −200 can, 11. sv | ölçüm geçici: donuk hava, 173'ten sonra yeniden ölçülecek | %100 | 16/30 | – | – | – | – | – | 377 / 2014 ⚠ |
+
+- **Hodbin** %4 ile hedefin 1 puan altında kabul edildi (kullanıcı kararı).
+- **Atalet:** 2. ayar turunda (30 tohum) 30 savaşın 16'sı bitmedi. Kırılan Wall of Ice panelinin yerindeki donuk hava motorda hâlâ duvar sayılıyor (`movement.ts` `solidWallAt`); düzeltme 173'te, ayrı işte. O zamana dek oran geçerli değil.
+- **Cebin'in Elmas Kabuğu 10 → 8** (kullanıcı onayı): sıfırlanan isabet eşik 10'da %60 (225/378), 8'de %24 (93/383); 24'er savaş. Eşik 10'da kadro %9'du (100 tohum); can ve seviye değişmedi.
+- **Fettan'ın bitmeyen savaşları: "Sanctuary menzil körlüğü"** (genel yapay zekâ hatası, düzeltilmedi). Taçlı Dokunulmazlık'ın koruma kurtarması menzil denetiminden önce atılır (`commands.ts` `sanctuaryCheck`); yapay zekânın kuru
+  denemesinde korumaya takılan menzil dışı saldırı geçerli görünür, gerçek hamle reddedilir ve tur boşa gider (tohum 82: Sela 75 ft'ten Rapier seçiyor, Shortbow'u var). Parti olduğundan zayıf oynar.
+- **Cebin'in süresi tahmindir:** kabuk 10'ken 266 / 1156 ölçüldü; kabuk 8 aynı koşulda (sırayla, ikişer kez) ortalamayı %18, en uzunu %15 uzattı. Doğrudan ölçüm 466–660 / 1556–2307 verdi, ama o sırada makine Hodbin'de de
+  ≈1,4 kat daha yavaştı (235 → 326–344). 171'in etkisi yok (170'li ağaçta aynı). Atalet'in süresi de bu yavaş hâlde ve kilitli savaşlarda alındı.
+- **Harpy** (Fettan'ın hayvanı) 100 savaşın 100'ünde düşüyor, hasar payı %0; değiştirilmedi (kullanıcı kararı).
+- **Genel gözlem:** Charm Person partinin son ayaktaki üyesini taraf değiştirince savaş bitmiyor (Atalet'te 1/30): saldıracak kimse kalmıyor. Motor kuralı, dokunulmadı.
 
 ## Not: YZ-BAGISIKLIK (2026-12-22, kural sürümü 170) — boş saldırı bitti, Kara Malek kilidi AÇILMADI
 

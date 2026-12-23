@@ -228,7 +228,33 @@
       "widthFt": 20,
       "origin": "self",
       "targets": "all"
-     }
+     },
+     "sarj": "nefes",
+     "kip": "isin",
+     "kipler": [
+      {
+       "kip": "nefes",
+       "damage": "Constitution Saving Throw: DC 26, each creature in a 90-foot Cone. Failure: 49 (11d8) Force damage plus 27 (6d8) Thunder damage, and the target is flung 30 feet back and has the Prone condition; the hexes become permanent Cracked Rock. Success: Half damage.",
+       "damageDice": "11d8",
+       "range": [
+        90,
+        90
+       ],
+       "rider": "+ 6d8 thunder. the target is flung 30 feet back and has the Prone condition; the hexes become permanent Cracked Rock",
+       "area": {
+        "shape": "cone",
+        "sizeFt": 90,
+        "origin": "self",
+        "targets": "all"
+       },
+       "saveEk": [
+        {
+         "dice": "6d8",
+         "type": "thunder"
+        }
+       ]
+      }
+     ]
     }
    ],
    "traits": "Uçma 100 ft. Legendary Resistance (4/Day), Groggy Veil, Armor's Betrayal, Ten Stones Resonance. Multiattack: The dragon uses Crushing Presence, then makes one Bite attack and two Claw attacks.",
@@ -397,7 +423,95 @@
       "widthFt": 30,
       "origin": "self",
       "targets": "enemies"
-     }
+     },
+     "sarj": "nefes",
+     "kip": "isin",
+     "dostIyilestir": {
+      "hp": 100
+     },
+     "kipler": [
+      {
+       "kip": "nefes",
+       "damage": "Constitution Saving Throw: DC 32, each enemy in a 225-foot Cone. Failure: 121 (22d10) Force damage plus 82 (15d10) Radiant damage, and a foe reduced to 0 Hit Points is disintegrated; allies and cities take no damage. Success: Half damage.",
+       "damageDice": "22d10",
+       "range": [
+        225,
+        225
+       ],
+       "rider": "+ 15d10 radiant. a foe reduced to 0 Hit Points is disintegrated; allies and cities take no damage",
+       "area": {
+        "shape": "cone",
+        "sizeFt": 225,
+        "origin": "self",
+        "targets": "enemies"
+       },
+       "saveEk": [
+        {
+         "dice": "15d10",
+         "type": "radiant"
+        }
+       ],
+       "dostIyilestir": {
+        "hp": 75
+       }
+      }
+     ]
+    },
+    {
+     "name": "Ten Seals Breath",
+     "bonus": 0,
+     "damage": "Constitution Saving Throw: DC 32, each enemy in a 300-foot-long, 30-foot-wide Line. Failure: 165 (30d10) Force damage plus 110 (20d10) Radiant damage, and a foe reduced to 0 Hit Points is disintegrated; allies and cities take no damage. Success: Half damage.",
+     "save": {
+      "ability": "con",
+      "dc": 32,
+      "halfOnSave": true
+     },
+     "ranged": true,
+     "range": [
+      300,
+      300
+     ],
+     "damageDice": "30d10",
+     "damageType": "force",
+     "rider": "+ 20d10 radiant. a foe reduced to 0 Hit Points is disintegrated; allies and cities take no damage",
+     "recharge": 5,
+     "repeat": 0,
+     "area": {
+      "shape": "line",
+      "sizeFt": 300,
+      "widthFt": 30,
+      "origin": "self",
+      "targets": "enemies"
+     },
+     "sarj": "nefes",
+     "kip": "isin",
+     "herZayiflik": true,
+     "kipler": [
+      {
+       "kip": "nefes",
+       "damage": "Constitution Saving Throw: DC 32, each enemy in a 225-foot Cone. Failure: 121 (22d10) Force damage plus 82 (15d10) Radiant damage, and a foe reduced to 0 Hit Points is disintegrated; allies and cities take no damage. Success: Half damage.",
+       "damageDice": "22d10",
+       "range": [
+        225,
+        225
+       ],
+       "rider": "+ 15d10 radiant. a foe reduced to 0 Hit Points is disintegrated; allies and cities take no damage",
+       "area": {
+        "shape": "cone",
+        "sizeFt": 225,
+        "origin": "self",
+        "targets": "enemies"
+       },
+       "saveEk": [
+        {
+         "dice": "15d10",
+         "type": "radiant"
+        }
+       ]
+      }
+     ],
+     "surum": 171,
+     "adTr": "On Mühür Nefesi"
     }
    ],
    "traits": "Uçma 200 ft. Legendary Resistance (6/Day), Continent Scale, Ten Seals Core, Out-of-Time Storm, Spell-Reflecting Crystal Shell, Size Shift. Multiattack: The dragon uses Sovereign Presence, then makes one World-Breaker Bite, two Shaper Claw, and one Landslide Tail attack.",
@@ -596,7 +710,95 @@
       "widthFt": 30,
       "origin": "self",
       "targets": "enemies"
-     }
+     },
+     "sarj": "nefes",
+     "kip": "isin",
+     "dostIyilestir": {
+      "hp": 100
+     },
+     "kipler": [
+      {
+       "kip": "nefes",
+       "damage": "Constitution Saving Throw: DC 32, each enemy in a 225-foot Cone. Failure: 121 (22d10) Force damage plus 82 (15d10) Radiant damage, and a foe reduced to 0 Hit Points is disintegrated; allies and cities take no damage. Success: Half damage.",
+       "damageDice": "22d10",
+       "range": [
+        225,
+        225
+       ],
+       "rider": "+ 15d10 radiant. a foe reduced to 0 Hit Points is disintegrated; allies and cities take no damage",
+       "area": {
+        "shape": "cone",
+        "sizeFt": 225,
+        "origin": "self",
+        "targets": "enemies"
+       },
+       "saveEk": [
+        {
+         "dice": "15d10",
+         "type": "radiant"
+        }
+       ],
+       "dostIyilestir": {
+        "hp": 75
+       }
+      }
+     ]
+    },
+    {
+     "name": "Ten Seals Breath",
+     "bonus": 0,
+     "damage": "Constitution Saving Throw: DC 32, each enemy in a 300-foot-long, 30-foot-wide Line. Failure: 165 (30d10) Force damage plus 110 (20d10) Radiant damage, and a foe reduced to 0 Hit Points is disintegrated; allies and cities take no damage. Success: Half damage.",
+     "save": {
+      "ability": "con",
+      "dc": 32,
+      "halfOnSave": true
+     },
+     "ranged": true,
+     "range": [
+      300,
+      300
+     ],
+     "damageDice": "30d10",
+     "damageType": "force",
+     "rider": "+ 20d10 radiant. a foe reduced to 0 Hit Points is disintegrated; allies and cities take no damage",
+     "recharge": 5,
+     "repeat": 0,
+     "area": {
+      "shape": "line",
+      "sizeFt": 300,
+      "widthFt": 30,
+      "origin": "self",
+      "targets": "enemies"
+     },
+     "sarj": "nefes",
+     "kip": "isin",
+     "herZayiflik": true,
+     "kipler": [
+      {
+       "kip": "nefes",
+       "damage": "Constitution Saving Throw: DC 32, each enemy in a 225-foot Cone. Failure: 121 (22d10) Force damage plus 82 (15d10) Radiant damage, and a foe reduced to 0 Hit Points is disintegrated; allies and cities take no damage. Success: Half damage.",
+       "damageDice": "22d10",
+       "range": [
+        225,
+        225
+       ],
+       "rider": "+ 15d10 radiant. a foe reduced to 0 Hit Points is disintegrated; allies and cities take no damage",
+       "area": {
+        "shape": "cone",
+        "sizeFt": 225,
+        "origin": "self",
+        "targets": "enemies"
+       },
+       "saveEk": [
+        {
+         "dice": "15d10",
+         "type": "radiant"
+        }
+       ]
+      }
+     ],
+     "surum": 171,
+     "adTr": "On Mühür Nefesi"
     }
    ],
    "traits": "Uçma 200 ft. Legendary Resistance (6/Day), Continent Scale, Ten Seals Core, Out-of-Time Storm, Spell-Reflecting Crystal Shell, Size Shift. Multiattack: The dragon uses Sovereign Presence, then makes one World-Breaker Bite, two Shaper Claw, and one Landslide Tail attack.",
@@ -767,7 +969,66 @@
       "widthFt": 15,
       "origin": "self",
       "targets": "enemies"
-     }
+     },
+     "sarj": "nefes"
+    },
+    {
+     "name": "Star Flame Breath",
+     "bonus": 0,
+     "damage": "Dexterity Saving Throw: DC 27, each enemy in a 120-foot-long, 15-foot-wide Line. Failure: 77 (14d10) Fire damage. Success: Half damage.",
+     "save": {
+      "ability": "dex",
+      "dc": 27,
+      "halfOnSave": true
+     },
+     "ranged": true,
+     "range": [
+      120,
+      120
+     ],
+     "damageDice": "14d10",
+     "damageType": "fire",
+     "recharge": 5,
+     "repeat": 0,
+     "area": {
+      "shape": "line",
+      "sizeFt": 120,
+      "widthFt": 15,
+      "origin": "self",
+      "targets": "enemies"
+     },
+     "sarj": "nefes",
+     "kip": "isin",
+     "dostIyilestir": {
+      "hp": 60,
+      "engelsiz": true,
+      "diriltir": true
+     },
+     "direncYokSay": true,
+     "kipler": [
+      {
+       "kip": "nefes",
+       "damage": "Dexterity Saving Throw: DC 27, each enemy in a 90-foot Cone. Failure: 55 (10d10) Fire damage. Success: Half damage.",
+       "damageDice": "10d10",
+       "range": [
+        90,
+        90
+       ],
+       "area": {
+        "shape": "cone",
+        "sizeFt": 90,
+        "origin": "self",
+        "targets": "enemies"
+       },
+       "dostIyilestir": {
+        "hp": 45,
+        "engelsiz": true,
+        "diriltir": true
+       }
+      }
+     ],
+     "surum": 171,
+     "adTr": "Yıldız Alevi Nefesi"
     }
    ],
    "traits": "Uçma 150 ft. Legendary Resistance (4/Day), Cosmic Star Flame, Halo That Burns Veil and Sleep, Hunter Soul Bond, Rebirth from Ashes. Multiattack: The phoenix makes one Cosmic Beak attack and two Starfire Talons attacks.",
@@ -898,7 +1159,66 @@
       "widthFt": 15,
       "origin": "self",
       "targets": "enemies"
-     }
+     },
+     "sarj": "nefes"
+    },
+    {
+     "name": "Star Flame Breath",
+     "bonus": 0,
+     "damage": "Dexterity Saving Throw: DC 27, each enemy in a 120-foot-long, 15-foot-wide Line. Failure: 77 (14d10) Fire damage. Success: Half damage.",
+     "save": {
+      "ability": "dex",
+      "dc": 27,
+      "halfOnSave": true
+     },
+     "ranged": true,
+     "range": [
+      120,
+      120
+     ],
+     "damageDice": "14d10",
+     "damageType": "fire",
+     "recharge": 5,
+     "repeat": 0,
+     "area": {
+      "shape": "line",
+      "sizeFt": 120,
+      "widthFt": 15,
+      "origin": "self",
+      "targets": "enemies"
+     },
+     "sarj": "nefes",
+     "kip": "isin",
+     "dostIyilestir": {
+      "hp": 60,
+      "engelsiz": true,
+      "diriltir": true
+     },
+     "direncYokSay": true,
+     "kipler": [
+      {
+       "kip": "nefes",
+       "damage": "Dexterity Saving Throw: DC 27, each enemy in a 90-foot Cone. Failure: 55 (10d10) Fire damage. Success: Half damage.",
+       "damageDice": "10d10",
+       "range": [
+        90,
+        90
+       ],
+       "area": {
+        "shape": "cone",
+        "sizeFt": 90,
+        "origin": "self",
+        "targets": "enemies"
+       },
+       "dostIyilestir": {
+        "hp": 45,
+        "engelsiz": true,
+        "diriltir": true
+       }
+      }
+     ],
+     "surum": 171,
+     "adTr": "Yıldız Alevi Nefesi"
     }
    ],
    "traits": "Uçma 150 ft. Legendary Resistance (4/Day), Cosmic Star Flame, Halo That Burns Veil and Sleep, Hunter Soul Bond, Rebirth from Ashes. Multiattack: The phoenix makes one Cosmic Beak attack and two Starfire Talons attacks.",
@@ -4501,6 +4821,11 @@
     "tur": "action"
    },
    {
+    "anahtar": "dragon-of-hexonia-a/action:ten-seals-breath",
+    "ad": "Ten Seals Breath (Recharge 5–6)",
+    "tur": "action"
+   },
+   {
     "anahtar": "dragon-of-hexonia-a/action:seal-that-strips-darkness",
     "ad": "Seal That Strips Darkness (1/Long Rest)",
     "tur": "action"
@@ -4583,6 +4908,11 @@
     "tur": "action"
    },
    {
+    "anahtar": "dragon-of-hexonia-b/action:ten-seals-breath",
+    "ad": "Ten Seals Breath (Recharge 5–6)",
+    "tur": "action"
+   },
+   {
     "anahtar": "dragon-of-hexonia-b/action:seal-that-strips-darkness",
     "ad": "Seal That Strips Darkness (1/Long Rest)",
     "tur": "action"
@@ -4650,6 +4980,11 @@
     "tur": "action"
    },
    {
+    "anahtar": "kozmik-anka/action:star-flame-breath",
+    "ad": "Star Flame Breath (Recharge 5–6)",
+    "tur": "action"
+   },
+   {
     "anahtar": "kozmik-anka/legendary:ember-wing-flap",
     "ad": "Ember Wing Flap",
     "tur": "legendary"
@@ -4709,6 +5044,11 @@
    {
     "anahtar": "kozmik-anka-savas/action:celestial-glide",
     "ad": "Celestial Glide (Recharge 5–6)",
+    "tur": "action"
+   },
+   {
+    "anahtar": "kozmik-anka-savas/action:star-flame-breath",
+    "ad": "Star Flame Breath (Recharge 5–6)",
     "tur": "action"
    },
    {

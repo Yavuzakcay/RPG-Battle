@@ -1,5 +1,5 @@
 /**
- * Görev YZ-DUVAR-ZAMAN (172+): `Combatant.duvarBos` sayacı. Kendi konsantrasyon duvarı sürerken karşı tarafa hasar vermeden biten kendi
+ * Görev YZ-DUVAR-ZAMAN (176+): `Combatant.duvarBos` sayacı. Kendi konsantrasyon duvarı sürerken karşı tarafa hasar vermeden biten kendi
  * turlarının art arda sayısı (`n`); hasar verilince ya da duvar kalkınca sıfırlanır. Yalnız boss profilli kâğıt düşman; Time Stop'un
  * ek turları sayılmaz. Reducer olaylardan türetir (olay yok, replay aynı). Saf.
  */
@@ -8,8 +8,8 @@ import { sheetFoe } from './create';
 import { yzDuvarOn } from './yzDuvarZamanSurum';
 import { zoneSpecOf } from './zones';
 
-/** Boss profilli kâğıt düşman mı (172+). */
-export const boss172 = (state: Pick<BattleState, 'kuralSurumu'>, c: Combatant): boolean => !!c.bossProfil && yzDuvarOn(state) && sheetFoe(c);
+/** Boss profilli kâğıt düşman mı (176+). */
+export const boss176 = (state: Pick<BattleState, 'kuralSurumu'>, c: Combatant): boolean => !!c.bossProfil && yzDuvarOn(state) && sheetFoe(c);
 
 /** Yaratığın süren konsantrasyon duvarı (geçilmez alan) var mı. */
 export const duvariVar = (state: BattleState, c: Combatant): boolean =>
@@ -18,7 +18,7 @@ export const duvariVar = (state: BattleState, c: Combatant): boolean =>
 export function duvarIzi(state: BattleState, event: BattleEvent): BattleState {
   if (event.type !== 'attack_resolved' && event.type !== 'save_resolved' && event.type !== 'turn_ended') return state;
   const c = state.combatants[event.actorId];
-  if (!c || !boss172(state, c)) return state;
+  if (!c || !boss176(state, c)) return state;
   const yaz = (duvarBos: Combatant['duvarBos']): BattleState => {
     const { duvarBos: _d, ...rest } = c;
     return { ...state, combatants: { ...state.combatants, [c.id]: duvarBos ? { ...rest, duvarBos } : rest } };

@@ -7,13 +7,14 @@ import kayit from '../../data/kagit-dusmanlar.json';
 import boss from '../../data/boss-gorsel.json';
 import { createMapBattle, planParticipants } from '../app/setup';
 import { kagitSheet, sheetFoeCombatant } from '../app/sheetFoe';
-import { getMonster } from '../data';
+import { getMonster, spells } from '../data';
 import { seededRng } from '../rules/dice';
 import { partyAt } from '../sim/balance';
 import { contextFor, dispatch, GM_CONTEXT, type Session } from '../ui/session';
 import type { BattleEvent, BattleState, Combatant } from '.';
 import { chooseCommand, scoredCandidates } from './ai';
-import { legendaryOf } from './boss';
+import { legendaryLeft, legendaryOf } from './boss';
+import { bossProfilHatalari } from './bossProfil';
 import { bossGorsel } from './bossFazlar';
 
 const TABANLI = Object.entries(kayit.kagitlar as unknown as Record<string, { sheet: { bossProfili?: { canavarTabani?: unknown } } }>)
@@ -48,9 +49,10 @@ describe('pilot kâğıtları', () => {
       for (const a of p.efsanevi?.actions ?? []) if (a.kind === 'strike') expect(c.attacks.map((x) => x.name), `${k} ${a.id}`).toContain(a.attack);
     }
   });
-  it('ayarlar kaydın kendisinde: Hodbin tabanın canı + 100 ve 3 hak; Pit Fiend değişmez', () => {
-    expect(kur('hodbin').maxHp).toBe(getMonster('pit-fiend').hp + 100);
-    expect(legendaryOf(savas('hodbin').state, bossOf(savas('hodbin').state))?.uses).toBe(3);
+  it('ayarlar kaydın kendisinde: Hodbin için can eki ve hakkı kâğıttan; Pit Fiend değişmez', () => {
+    const pr = kur('hodbin').bossProfil!;
+    expect(kur('hodbin').maxHp).toBe(getMonster('pit-fiend').hp + (pr.canEk ?? 0));
+    expect(legendaryOf(savas('hodbin').state, bossOf(savas('hodbin').state))?.uses).toBe(pr.efsanevi!.uses);
     expect(kur('yavuz').attacksPerAction).toBe(3);
   });
   it('efsanevi vuruş yalnız silahın kendisi: sınıf eki (Radiant Strikes, Smite) işlemez', () => {
@@ -73,6 +75,20 @@ describe('pilot kâğıtları', () => {
   });
 });
 
+describe('efsanevi hak 0', () => {
+  const eylem = { id: 'x', tr: 'X', en: 'X', kind: 'strike', attack: 'X' };
+  it('yalnız canavar tabanlı kâğıtta geçerli', () => {
+    const p = (uses: number, ek: object = {}) => bossProfilHatalari({ ...ek, efsanevi: { uses, actions: [eylem] } }, 'k');
+    expect(p(0, { canavarTabani: { kimlik: 'solar', silah: 'hand-of-mercy' } }).filter((h) => h.includes('uses'))).toEqual([]);
+    expect(p(0).some((h) => h.includes('uses'))).toBe(true);
+  });
+  it('hakkı 0 olan boss hiç efsanevi eylem yapmaz', () => {
+    const s = savas('rafet').state; const b = bossOf(s);
+    expect(legendaryOf(s, b)!.uses).toBe(0);
+    expect(legendaryLeft(b, legendaryOf(s, b)!)).toBe(0);
+  });
+});
+
 describe('tabanlı kâğıdın yapay zekâ kuralları', () => {
   it('saldırabilecekken eylemini Bless\'e harcamaz; tabansız aynı kâğıt eski kuralla atar', () => {
     const s = sirada(diz(savas('hodbin').state, 4));
@@ -81,6 +97,48 @@ describe('tabanlı kâğıdın yapay zekâ kuralları', () => {
     const b = bossOf(s);
     const eski = sirada(s, { tabanId: undefined, concentration: undefined, features: [], economy: { ...b.economy, bonus: true } });
     expect(ilkEylem(eski)).toBe('Bless');
+  });
+  it('saldırabilecekken dostuna Lay On Hands ya da şifa yok; kendini iyileştirmek serbest', () => {
+    const s0 = sirada(diz(savas('hodbin').state, 1)); const b = bossOf(s0);
+    const e = Object.values(s0.combatants).find((c) => c.side === 'enemies' && c.id !== b.id)!;
+    const dusmus = (st: BattleState): BattleState => ({ ...st, combatants: { ...st.combatants, [e.id]: { ...st.combatants[e.id]!, hp: 5, pos: { col: 15, row: 5 } } } });
+    const dosta = (c: ReturnType<typeof chooseCommand>) => 'targetId' in c && c.targetId === e.id;
+    const adaylar = (st: BattleState) => scoredCandidates(st, bossOf(st)).scored.map((x) => x.cmd).filter(dosta);
+    const s = dusmus(s0);
+    expect(adaylar(s)).toEqual([]);
+    expect(dosta(chooseCommand(s))).toBe(false);
+    // Kendisi: canı üçte birin altındayken havuz yine kendine.
+    const yarali = sirada(s, { hp: 60 });
+    const kendine = scoredCandidates(yarali, bossOf(yarali)).scored.some((x) => x.cmd.type === 'use_feature' && 'targetId' in x.cmd && x.cmd.targetId === b.id) || (() => { const c = chooseCommand(yarali); return c.type === 'use_feature' && c.targetId === b.id; })();
+    expect(kendine).toBe(true);
+  });
+  it('bütün saldırıları bağışık hedefe boşa giden boss dostuna destek olabilir; tek hedef bile hasar alıyorsa olmaz (170 süzgeci)', () => {
+    const s0 = sirada(diz(savas('gazab').state, 2)); const b = bossOf(s0);
+    const e = Object.values(s0.combatants).find((c) => c.side === 'enemies' && c.id !== b.id)!;
+    const TUM = ['acid', 'bludgeoning', 'cold', 'fire', 'force', 'lightning', 'necrotic', 'piercing', 'poison', 'psychic', 'radiant', 'slashing', 'thunder'];
+    // Rage sürerken tabanın Hellfire'ı kapalı; etkisiz düz bir silah (imza silahının isabet etkisi bağışık hedefte de işe yarar, 170 onu elemez).
+    const kur2 = (bagisik: (i: number) => boolean): BattleState => ({ ...s0, combatants: { ...s0.combatants,
+      ...Object.fromEntries(parti(s0).map((c, i) => [c.id, bagisik(i) ? { ...c, immunities: TUM } : c])),
+      [b.id]: { ...bossOf(s0), rage: { refreshed: true, added: [] }, multiattack: false, attacks: [], weaponOptions: [{ label: 'Kılıç', attackBonus: 14, damage: '2d8+8', damageType: 'slashing', ranged: false, spell: false, reachFt: 5, tag: 'kılıç' }] }, [e.id]: { ...e, hp: 5, pos: { col: 15, row: 5 } } } });
+    const dosta = (st: BattleState) => { const l = scoredCandidates(st, bossOf(st)).scored.map((x) => x.cmd); return [chooseCommand(st), ...l].filter((c) => 'targetId' in c && c.targetId === e.id); };
+    const hepsi = kur2(() => true);
+    expect(dosta(hepsi).length).toBeGreaterThan(0);
+    expect(chooseCommand(hepsi).type).not.toBe('end_turn');
+    expect(dosta(kur2((i) => i > 0))).toEqual([]);
+  });
+  it('yolu ve görüşü kesen duvarda hasarsız zayıflatmayı tekrarlamaz: yer değiştirir, eylemini boşa harcamaz; duvar yokken aday listesi süzülmez', () => {
+    const s0 = sirada(diz(savas('atalet').state, 3)); const b = bossOf(s0);
+    const satir = s0.map!.tiles.length;
+    const duvar = { id: 'z-duvar', name: 'Wall of Ice', spellId: 'wall-of-ice', casterId: b.id, side: 'enemies', dc: 21, slotLevel: 6, hexes: Array.from({ length: satir }, (_, row) => [{ col: 12, row }, { col: 13, row }]).flat(),
+      spec: spells.find((x) => x.id === 'wall-of-ice')?.mechanics.k62?.zone };
+    const s: BattleState = { ...s0, map: { ...s0.map!, zones: [...(s0.map!.zones ?? []), duvar as never] } };
+    const hasarli = (st: BattleState, suzgecsiz = false) => scoredCandidates(st, bossOf(st), suzgecsiz).scored;
+    const ham = hasarli(s, true);
+    expect(ham.length).toBeGreaterThan(0);
+    expect(ham.some((x) => (x.parts.hasar ?? 0) > 0)).toBe(false);
+    expect(hasarli(s).filter((x) => x.desc.id !== 'y1:duvar')).toEqual([]);
+    expect(chooseCommand(s).type).not.toBe('end_turn');
+    expect(JSON.stringify(hasarli(s0).map((x) => x.cmd))).toBe(JSON.stringify(hasarli(s0, true).map((x) => x.cmd)));
   });
   it('Abjure Foes: etkisi sürerken, hedefler korkmuşken ya da menzilde kimse yokken aday değil', () => {
     const s = sirada(diz(savas('hodbin').state, 4)); const b = bossOf(s);

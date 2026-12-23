@@ -1,5 +1,5 @@
 /**
- * Kural sürümü 172 (YZ-DUVAR-ZAMAN, `yzDuvarZamanSurum.ts`): boss profilli kâğıt düşmanın panelli duvar ve Time Stop kararı. 171 ve altı,
+ * Kural sürümü 176 (YZ-DUVAR-ZAMAN, `yzDuvarZamanSurum.ts`): boss profilli kâğıt düşmanın panelli duvar ve Time Stop kararı. 175 ve altı,
  * parti ve sıradan düşman eski davranış.
  */
 import { afterEach, beforeAll, describe, expect, it } from 'vitest';
@@ -7,10 +7,10 @@ import { kagitSheet, sheetFoeCombatant } from '../app/sheetFoe';
 import { spells } from '../data';
 import { hexKey, type Offset } from '../rules/hex';
 import { chooseCommand, scoredCandidates } from './ai';
-import { duvarDegeri, duvarYollari, hedefler, konsSakli, takildi } from './ai/duvar172';
-import { zamanda } from './ai/zaman172';
+import { duvarDegeri, duvarYollari, hedefler, konsSakli, takildi } from './ai/duvar176';
+import { zamanda } from './ai/zaman176';
 import { setDefaultRuleVersion } from './create';
-import { boss172, duvarIzi } from './duvarIzi172';
+import { boss176, duvarIzi } from './duvarIzi176';
 import { GM, mk } from './fixtures';
 import { execute, startBattle } from './index';
 import { CURRENT_RULES } from './ruleVersion';
@@ -31,7 +31,7 @@ const okcu = (id: string, hp = 180) => mk(id, { ownerId: id, hp, maxHp: 180, ac:
 /** Açık alan, 31×15 altıgen; boss solda, sırası onda. */
 function alan(v: number, boss: Combatant, parti: Array<[Combatant, Offset]>, bossYer = H(2)): BattleState {
   const parts = [boss, ...parti.map(([c]) => c)];
-  const s = startBattle('yz172', 'l-kavurucu-s-cak', parts, () => 0.5, { kuralSurumu: v, map: { id: 'col', variantId: 'gunduz', ruleToggles: { darkness: false, trap: false } } } as never).state;
+  const s = startBattle('yz176', 'l-kavurucu-s-cak', parts, () => 0.5, { kuralSurumu: v, map: { id: 'col', variantId: 'gunduz', ruleToggles: { darkness: false, trap: false } } } as never).state;
   const combatants: Record<string, Combatant> = { ...s.combatants, B: { ...(s.combatants.B as Combatant), pos: bossYer } };
   for (const [c, p] of parti) combatants[c.id] = { ...(s.combatants[c.id] as Combatant), pos: p };
   return { ...s, status: 'active', order: parts.map((c) => c.id), turnIndex: 0, combatants, map: { ...(s.map as NonNullable<BattleState['map']>), tiles: Array.from({ length: 15 }, () => '.'.repeat(31)), objects: [], zones: [] } };
@@ -43,23 +43,23 @@ const yap = (s: BattleState, cmd: Command): BattleState => { const r = execute(s
 const yardim = (s: BattleState) => ({ foes: Object.values(s.combatants).filter((c) => c.side === 'party' && c.hp > 0), threat: () => 10 });
 
 describe('sürüm ve kapsam', () => {
-  it('172; yalnız boss profilli kâğıt düşman', () => {
-    expect(V).toBe(172);
-    expect([yzDuvarOn({ kuralSurumu: 172 }), yzDuvarOn({ kuralSurumu: 171 })]).toEqual([true, false]);
+  it('176; yalnız boss profilli kâğıt düşman', () => {
+    expect(V).toBe(176);
+    expect([yzDuvarOn({ kuralSurumu: 176 }), yzDuvarOn({ kuralSurumu: 175 })]).toEqual([true, false]);
     const s = alan(V, ak, parti());
-    expect(boss172(s, s.combatants.B!)).toBe(true);
-    expect(boss172({ kuralSurumu: 171 }, s.combatants.B!)).toBe(false);
-    expect(boss172(s, s.combatants.P1!)).toBe(false);
-    expect(boss172(s, { ...s.combatants.B!, bossProfil: undefined })).toBe(false);
+    expect(boss176(s, s.combatants.B!)).toBe(true);
+    expect(boss176({ kuralSurumu: 175 }, s.combatants.B!)).toBe(false);
+    expect(boss176(s, s.combatants.P1!)).toBe(false);
+    expect(boss176(s, { ...s.combatants.B!, bossProfil: undefined })).toBe(false);
   });
 });
 
 describe('duvar', () => {
-  it('parti 40–60 ft uzaktayken aday; 171\'de değil', () => {
+  it('parti 40–60 ft uzaktayken aday; 175\'de değil', () => {
     expect(duvarlar(alan(V, ak, parti())).length).toBeGreaterThan(0);
-    // Eski genel aday (tek altıgen, yolsuz) durur; partiyi bölen yol 172'nindir.
+    // Eski genel aday (tek altıgen, yolsuz) durur; partiyi bölen yol 176'nindir.
     expect(duvarlar(alan(V, ak, parti())).every((c) => (c.targetHexes?.length ?? 0) > 1)).toBe(true);
-    expect(duvarlar(alan(171, ak, parti())).some((c) => c.targetHexes)).toBe(false);
+    expect(duvarlar(alan(175, ak, parti())).some((c) => c.targetHexes)).toBe(false);
   });
 
   it('partiyi böler: en az bir düşmanın hattı kesilir, en az biri hedeflenebilir kalır; kimse duvarın altında kalmaz', () => {
@@ -117,7 +117,7 @@ describe('konsantrasyon saklama', () => {
 });
 
 describe('duvarın ardında takılma', () => {
-  it('sayaç: hasarsız biten turda artar, hasar verince ve duvar kalkınca sıfırlanır; 171\'de tutulmaz', () => {
+  it('sayaç: hasarsız biten turda artar, hasar verince ve duvar kalkınca sıfırlanır; 175\'de tutulmaz', () => {
     const s0 = alan(V, ak, parti());
     const s = yap(s0, duvarlar(s0)[0]!);
     const bitti = { type: 'turn_ended', actorId: 'B', nextActorId: 'P1' } as BattleEvent;
@@ -127,7 +127,7 @@ describe('duvarın ardında takılma', () => {
     expect(duvarIzi(duvarIzi(iki, vurdu), bitti).combatants.B!.duvarBos).toEqual({ n: 0 });
     const B = { ...iki.combatants.B!, concentration: null };
     expect(duvarIzi({ ...iki, combatants: { ...iki.combatants, B } }, bitti).combatants.B!.duvarBos).toBeUndefined();
-    expect(duvarIzi({ ...s, kuralSurumu: 171 }, bitti).combatants.B!.duvarBos).toBeUndefined();
+    expect(duvarIzi({ ...s, kuralSurumu: 175 }, bitti).combatants.B!.duvarBos).toBeUndefined();
   });
 
   it('iki tur hasar veremeyip hedef göremezse hedef göreceği yere yürür ya da duvarı bırakır', () => {
@@ -154,9 +154,9 @@ describe('Time Stop', () => {
     const yakin = (hp: number) => alan(V, kara, [[okcu('P1', hp), H(8, 5)], [okcu('P2'), H(12, 9)]]);
     expect([zaman(yakin(90)), sozu(yakin(90))]).toEqual([false, true]);
     expect(zaman(yakin(180))).toBe(true);
-    // 171: yalnız düşmana yöneltilmiş eski genel aday (hazırlık değeri yok).
-    const eski = adaylar({ ...yakin(180), kuralSurumu: 171 }).filter((x) => x.cmd.type === 'cast_spell' && x.cmd.spellName === 'Time Stop');
-    expect(eski.every((x) => 'targetId' in x.cmd && x.parts.zaman172 === undefined)).toBe(true);
+    // 175: yalnız düşmana yöneltilmiş eski genel aday (hazırlık değeri yok).
+    const eski = adaylar({ ...yakin(180), kuralSurumu: 175 }).filter((x) => x.cmd.type === 'cast_spell' && x.cmd.spellName === 'Time Stop');
+    expect(eski.every((x) => 'targetId' in x.cmd && x.parts.zaman176 === undefined)).toBe(true);
   });
 
   it('durmuş turlarda büyüyü bozmaz; en az bir hazırlık yapar; son ek turda serbest', () => {

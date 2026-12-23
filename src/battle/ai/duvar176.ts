@@ -1,8 +1,8 @@
 /**
- * Görev YZ-DUVAR-ZAMAN (kural sürümü 172+; kapı `boss172`): boss profilli kâğıt düşmanın panelli duvar kararı (Wall of Force/Ice/Stone,
+ * Görev YZ-DUVAR-ZAMAN (kural sürümü 176+; kapı `boss176`): boss profilli kâğıt düşmanın panelli duvar kararı (Wall of Force/Ice/Stone,
  * serbest yol `pathRules`). Mesafe koşulu büyünün kendi menzili; değer partiyi bölmesinden: hattı kesilen menzilli saldırgan, yolu
  * kapanan ya da uzayan yakın dövüşçü, dostlarından kopan düşman. Koşullar: boss en az bir düşmanı hedefleyebilir kalır, açık alanda kalır,
- * dostu ondan ayrılmaz; duvar hiçbir yaratığın altıgenine kurulmaz. Parametreler `data/yapay-zeka.json` `yz172.duvar`. Saf, yalnız karar.
+ * dostu ondan ayrılmaz; duvar hiçbir yaratığın altıgenine kurulmaz. Parametreler `data/yapay-zeka.json` `yz176.duvar`. Saf, yalnız karar.
  */
 import type { Spell } from '../../data/types';
 import aiData from '../../../data/yapay-zeka.json';
@@ -10,7 +10,7 @@ import { distance, hexKey, isInside, line, neighbors, ring, type Offset } from '
 import { hexesWithin } from '../../rules/hexScale';
 import { cmpCode } from '../../rules/order';
 import { bodyOf } from '../body';
-import { boss172 } from '../duvarIzi172';
+import { boss176 } from '../duvarIzi176';
 import { pathProblem, wallPathOf } from '../freeShape';
 import { speedHexes, terrainAt } from '../movement';
 import { checkReach } from '../range';
@@ -18,12 +18,12 @@ import { mechanicsAt } from '../spellVersion';
 import type { BattleState, Combatant, Command } from '../types';
 import type { AiHelpers } from './actions';
 
-export const Y172 = (aiData as unknown as { yz172: {
+export const Y176 = (aiData as unknown as { yz176: {
   duvar: { tehditKati: number; hatKesik: number; dolas: number; kapali: number; dostsuz: number; yakinDolas: number; halkaFt: number[]; yaricapEnCok: number; yayAdim: number; aday: number; sonuc: number; enAzAlanFt2: number; dayanim: Record<string, number> };
   takilma: number;
   zaman: { hazirlikEnCok: number; tur: number; cekil: number; cekilFt: number; uzakFt: number; etki: Record<string, number> };
-} }).yz172;
-const D = Y172.duvar;
+} }).yz176;
+const D = Y176.duvar;
 type Yardim = Pick<AiHelpers, 'foes' | 'threat'>;
 
 const sizeOf = (s: BattleState) => ({ cols: s.map?.tiles[0]?.length ?? 0, rows: s.map?.tiles.length ?? 0 });
@@ -187,7 +187,7 @@ const duvarCache = new WeakMap<BattleState, Map<string, Array<{ cmd: Command; de
  * hedefleyebilmeli ve kimse itilmemeli (Time Stop'u bozmaz).
  */
 export function duvarAdaylari(state: BattleState, actor: Combatant, spells: Spell[], h: Yardim, dene: (cmd: Command) => { ok: boolean; state?: BattleState; events?: ReadonlyArray<{ type: string }> }): Array<{ cmd: Command; deger: number }> {
-  if (!boss172(state, actor) || !state.map || !actor.pos || actor.concentration || actor.economy.action) return [];
+  if (!boss176(state, actor) || !state.map || !actor.pos || actor.concentration || actor.economy.action) return [];
   const walls = spells.filter((s) => duvarBuyusu(state, s) && !konsSakli(state, actor, spells, s));
   const foes = h.foes.filter((f) => f.pos && f.hp > 0);
   if (!walls.length || foes.length < 2) return [];
@@ -230,4 +230,4 @@ export function duvarAdaylari(state: BattleState, actor: Combatant, spells: Spel
 
 /** Duvarın ardında takılı mı: art arda `takilma` tur hasar veremedi ve şimdi de kimseyi hedefleyemiyor. */
 export const takildi = (state: BattleState, actor: Combatant, foes: Combatant[]): boolean =>
-  boss172(state, actor) && (actor.duvarBos?.n ?? 0) >= Y172.takilma && !foes.some((f) => f.pos && hedefler(state, actor, f));
+  boss176(state, actor) && (actor.duvarBos?.n ?? 0) >= Y176.takilma && !foes.some((f) => f.pos && hedefler(state, actor, f));

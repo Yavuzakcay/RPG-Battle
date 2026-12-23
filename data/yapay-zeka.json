@@ -82,14 +82,26 @@
     "yerAltiTur": 2,
     "adayEnCok": 80
   },
+  "nefes171": {
+    "_aciklama": "Görev NEFES-IKI-KIP (kural sürümü 171; src/battle/ai/nefesSec.ts): dostu iyileştiren nefesin değerinde kazanılan HP'ye ek: kaldirma = 0 HP'deki dostu ayağa kaldırma, diriltme = ölü dostu diriltme. Düşman kapsamayan nefes yalnız bu ikisinden biri varsa kullanılır.",
+    "kaldirma": 60,
+    "diriltme": 120
+  },
   "k161": {
     "_aciklama": "Görev BATIK-KILIT-161 (kural sürümü 161; yalnız yapay zekâ): menzilli tehditten kaçan yaralı yüzücü turunu art arda batikTur kez batık bitirdiyse o tur yüzeye çıkar, dövüşür ve yeniden dalmaz (batık düşman varken ve Dalgıç'ta sınır yok). k150.yerAltiTur'un su altı karşılığı.",
     "batikTur": 2
   },
-  "yz172": {
-    "_aciklama": "Görev YZ-DUVAR-ZAMAN (kural sürümü 172; yalnız boss profilli kâğıt düşmanın kararı). duvar: panelli duvarın değeri = ayrılan düşmanların tehdidi × ayirma katsayısı × tehditKati × dayanım; hatKesik: menzilli saldırganın hattı kesildi ama kısa dolaşma yolu var, dolas: dolaşma bir tur yürüyüşten uzun, kapali: hiç yol yok, dostsuz: hiçbir dostu onu hedefleyemiyor. Hat halkaları halkaFt yarıçaplarında düşman çevresinde, yaylar bossun çevresinde (yaricapEnCok). Geometri sırasında ilk aday duvarı motor dener. takilma: art arda hasarsız tur sınırı. zaman: Time Stop'un değeri ek turlarda yapılabilecek en iyi hazirlikEnCok hazırlığın toplamı; etki: kendine güçlendirmenin düşmanların toplam tehdidine oranı, tur: sayıldığı tur; cekil: bitişikteki tehdidin oranı.",
+  "yz176": {
+    "_aciklama": "Görev YZ-DUVAR-ZAMAN (kural sürümü 176; yalnız boss profilli kâğıt düşmanın kararı). duvar: panelli duvarın değeri = ayrılan düşmanların tehdidi × ayirma katsayısı × tehditKati × dayanım; hatKesik: menzilli saldırganın hattı kesildi ama kısa dolaşma yolu var, dolas: dolaşma bir tur yürüyüşten uzun, kapali: hiç yol yok, dostsuz: hiçbir dostu onu hedefleyemiyor. Hat halkaları halkaFt yarıçaplarında düşman çevresinde, yaylar bossun çevresinde (yaricapEnCok). Geometri sırasında ilk aday duvarı motor dener. takilma: art arda hasarsız tur sınırı. zaman: Time Stop'un değeri ek turlarda yapılabilecek en iyi hazirlikEnCok hazırlığın toplamı; etki: kendine güçlendirmenin düşmanların toplam tehdidine oranı, tur: sayıldığı tur; cekil: bitişikteki tehdidin oranı.",
     "duvar": { "tehditKati": 2.5, "hatKesik": 0.5, "dolas": 0.8, "kapali": 1.0, "dostsuz": 0.15, "yakinDolas": 0.4, "halkaFt": [5, 10, 15], "yaricapEnCok": 6, "yayAdim": 5, "aday": 3, "sonuc": 2, "enAzAlanFt2": 500, "dayanim": { "wall-of-force": 1.0, "wall-of-stone": 0.85, "wall-of-ice": 0.65 } },
     "takilma": 2,
     "zaman": { "hazirlikEnCok": 2, "tur": 2, "cekil": 0.5, "cekilFt": 30, "uzakFt": 60, "etki": { "images": 0.35, "attackedDis": 0.35, "gorunmez": 0.4, "silahDirenci": 0.3, "blink": 0.35, "spellGlobe": 0.3, "deathWard": 0.3, "extraAction": 0.3, "ac": 0.04, "acMin": 0.1 } }
+  },
+  "k173": {
+    "_aciklama": "Görev YZ-DONUK-HAVA (kural sürümü 173; yalnız yapay zekâ, iki taraf; ai/kilit173.ts): yaratık art arda kilitTur tur hiçbir düşmana hasar verememiş ve yaklaşamamışsa hayatta kalacağı en ucuz yolu arar ve yolu kesen paneli (kendi tarafının duvarı dahil) kırar. panelFt: tam canlı bir duvar panelini kırmanın yol maliyeti (kalan can oranıyla). hasarFt: beklenen alan hasarı canının tamamı kadarsa yol maliyeti (oranla). aramaFt: en uzun yol.",
+    "kilitTur": 2,
+    "panelFt": 60,
+    "hasarFt": 240,
+    "aramaFt": 900
   }
 }

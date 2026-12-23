@@ -2,6 +2,81 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## MAHSER-YOL-A: yedi melek kadrosu ve Yavuz (2026-12-23; kural sürümü 174 ve kayıt sürümü aynı; ölçümler 173'te)
+
+- **Kapsam:** Yalın, Armağan, Candan, Rafet, Mahir, Mutedil, Duru kâğıt boss oldu; Yavuz yeni kadrosuyla ayarlandı. On altı Mahşer varlığının hepsi artık kayıtlı.
+- **Yavuz (kullanıcı kararı):** hedef %25–35 değil ≈%5 (kabul %3–8), en zor melek. 20. seviye iki turda da %0 verdi; 16. seviye +20 canla %3.
+- **Hafif kadro (kullanıcı kararı):** Armağan, Rafet, Mahir ve Yalın'ın en güçlü refakatçisi CR 10–11 bir göksele indi. Mahir'de Planetar çıktı (Claude): Sphinx of Valor'dan bir CR düşük ama hasarı üç kata yakındı. Armağan, Rafet ve Yalın'da ortalama CR 8,7.
+- **Sonuç (100 savaş, hedef %35–50):** Mahir %36, Candan %42, Mutedil %48, Yalın %49. **Ayar bekleyenler:** Duru %30, Rafet %31, Armağan %53; tur hakları bitti.
+- **Rafet:** hasarının %93'ü menzilli Şefkat Eli vuruşundan. Bütün düğmeler en altta; sonraki adım kullanıcının kararı.
+- **Efsanevi hak 0:** yalnız `canavarTabani` olan kâğıtta geçerli ve tabanın efsanevi eylemlerini kapatır (`bossProfil.ts`); öbür kâğıtlarda en az 1 kaldı. Şu an yalnız Rafet kullanıyor.
+- **Ölçüm aracı (`katki.ts`):** partinin düştüğü tur (`YENILGI`) ve bossun hasarı eyleme göre (`EYLEM`).
+- **Süre sınırı (250 / 1500 ms, telefon tahmini):** Yavuz, Mahir, Candan ve Armağan aşıyor; Hodbin de 259 / 1585. Optimizasyon yapılmadı (kullanıcı kararı), doğrulama turunda yeniden ölçülür.
+- **Görsel:** yedi jeton bağlandı, dosyalara dokunulmadı; galeri "bağlanmamış" sayısı 59 − 7 = 52.
+- **Sıradaki:** 174'te doğrulama turu, 16 kadro × 100 savaş (172 beklenmez); Fettan yeniden ayarlanır, Atalet kesinleşir.
+- **Doğrulama:** typecheck, 553 ilgili test, build (ana parça 467,22 kB / 500). Tam `npm test` çalıştırılmadı; `check:harita` 166/166, `check:ses` 15/15.
+
+## SANCTUARY-MENZIL: geçersiz saldırı korumaya ulaşmaz, koruma her saldırıda sorulur (2026-12-23; kural sürümü 174, kayıt sürümü 44 aynı)
+
+- **Belirti:** Sanctuary türü korumada (SRD Sanctuary, Fettan'ın Taçlı Dokunulmazlık'ı) WIS kurtarması menzil denetiminden önce atılıyordu. Yapay zekânın kuru denemesinde menzil dışı saldırı korumaya takılıp "geçerli" görünüyor, gerçek hamle reddediliyor, tur boşa gidiyordu. Ayrıca birçok saldırı yolu korumayı hiç sormuyordu.
+- **1) Sıra (174+):** önce geçerlilik, sonra koruma. Korunan hedefe yönelen saldırı sabit zarla kuru çalıştırılır; menzil, erişim, görüş ya da başka bir nedenle geçersizse zar atılmadan reddedilir. Menzil dışındaki korunana saldırıp hedefi kaydırmak ve menzil dışı büyüde slot harcamak da kalktı.
+- **2) Kapsam (174+, kullanıcı kararı):** koruma, SRD 5.2.1'deki gibi saldırı zarı atan ya da hedefli hasarlı büyü yapan her yolda sorulur. Kurtarma başarısızsa o saldırı kaybedilir (tepki ya da hak harcanmış sayılır) ya da yeni hedef seçilir.
+  - *Eskiden de soranlar:* Attack, yan el, bonus vuruş, canavar saldırısı, Multiattack, hedefli zararlı büyü.
+  - *Kullanıcının saydıkları:* Horde Breaker, fırsat saldırısı, Hazırla salması (saldırı ve hedefli hasarlı büyü), saldırı zarı atan canavar yeteneği.
+  - *Taramada bulunanlar:* efsanevi vuruş, ışın ve büyü; tepki saldırıları (Retaliation, Riposte, paket ve imza tepkileri); Hellish Rebuke; Cleave'in ikinci hedefi; Multiattack planının başka hedefe giden adımı; Arcane Hand; sürdürülen ve saklı büyünün yeni hedefi; Chromatic Orb sıçraması; Chain Lightning'in ek hedefi; balista.
+  - *Sorulmayanlar (SRD):* itme ve yakalama (saldırı zarı yok, hedef kurtarma atar), yalnız kurtarma attıran canavar saldırısı ve yeteneği, alan etkileri. Yalnız kurtarma attıran ve alanlı `monster_attack` 173'e dek soruluyordu, artık sorulmuyor.
+  - *Yaratığın saldırısı olmayanlar da sorulmaz:* kale surundan atılan ok, fırlatılan nesne.
+- **Değiştirilmedi:** hasarsız hedefli büyü (Hold Person gibi) `cast_spell` yolunda eskiden beri soruluyor; SRD yalnız "damaging spell" der. Yeni yollar yalnız hasarlı büyüde sorar.
+- **Yeni hedef:** fırsat saldırısı ve Hellish Rebuke'ta yok (hedef tepkiyi tetikleyendir); öbürlerinde menzildeki uygun hedefler önerilir. Legendary Resistance bu kurtarmayı da başarıya çevirebilir.
+- **Kod:** komut dışı yolların tek girişi `src/battle/korumaVurus.ts` `korumaliVurus`; komutlarda `wards.ts` `sanctuaryCheck`. Eylemsiz büyü döngüsel içe aktarma olmasın diye `eylemsizBuyu.ts`'e ayrıldı.
+- **Ölçüm** (`harita/belgeler/DENGE.md`): sıradan savaşta 174 ↔ 173, 60 savaşın 60'ı aynı. Fettan kadrosu, 30 savaş: bitmeyen 1 → 0, reddedilen hamle 58 → 0, parti galibiyeti 1 → 10 (%33; hedef %5–15). Kadro yeniden ayar ister; bu işte ayar yok.
+- **Son üye taraf değiştirince savaş bitmiyor (bu işte yok):** `winnerOf` Dominate/Charm Person altındaki yaratığı asıl tarafında ayakta sayar, yapay zekâ onu dost görür; iki taraf da turunu boş geçer. Kullanıcı kararı: savaş hemen bitmez, "ayakta sayma" önerisi uygulanmaz; yönetilen üye her tur sonunda yeniden kurtarma atar. Ayrı iş: TARAF-KILIDI (kural sürümü 175).
+- **Sürüm:** 172 Malek işine ayrılmış. 173 ve altı aynen; Çöl, Kale, Mağara, Orman'da 160–173 imzaları (5 ft ve 3 ft, 112 imza) altınla aynı.
+- **Doğrulama:** typecheck; savaş testlerinin tamamı ve içerik, oda, uygulama, kural, ekran testleri; 160 öncesi sürümlerin 69 imza regresyonu dosyası; build (ana parça 467,22 kB / 500); check:harita 166/166; check:ses 15 kontrol, 0 hata. Tam `npm test` tek komut olarak çalıştırılmadı.
+
+## MAHSER-YOL-A PR3b: yedi iblis kadrosu (2026-12-23; kural sürümü 173 ve kayıt sürümü 44 aynı; ölçümler 170'te)
+
+- **Kapsam (kullanıcı kararı):** Haris, Hasid, Gazab, Atalet, Semiz, Fettan, Cebin kâğıt boss oldu (`data/kagit-dusmanlar.json`); her kadroda üç SRD refakatçisi, en güçlüsü Balor, ve bir hayvan. Hodbin tek savaşır (+150 can, turda 1 efsanevi vuruş). Melekler ve Yavuz'un yeni kadrosu sıradaki PR'da.
+- **Sonuç (100 tohum, hedef %5–15):** Haris %12, Hasid %12, Gazab %10, Semiz %5, Fettan %8, Cebin %6; Hodbin %4, kabul edildi. Ayarlar, hasar payları ve süreler `DENGE.md`.
+- **Atalet: ölçüm geçici.** Kırılan Wall of Ice'ın donuk havası motorda duvar sayılıyor, savaşlar kilitleniyor. Düzeltme 173'te birleşti.
+- **Doğrulama turu (kullanıcı kararı):** 172 ve Sanctuary düzeltmesi (174) de birleşince 16 kadronun hepsi güncel sürümde 100'er savaşla yeniden ölçülür; hedef dışına çıkana en çok bir ayar turu.
+- **Cebin'in Elmas Kabuğu 10 → 8:** 10'da isabetlerin %60'ı 0 hasar veriyordu (uyarı sınırı %50), 8'de %24.
+- **Yapay zekâ (yalnız `canavarTabani` olan kâğıt):** saldırabilecekken dostuna destek için hamle harcamaz; "saldırabilir" yalnız 170'in bağışıklık süzgecinden geçen vuruşları sayar, hepsi boşaysa destek serbesttir. Önünde duvar varken hasarsız zayıflatmayı tekrarlamaz: duvarı kırar ya da yer değiştirir.
+  Yukarı yuva yalnız en iyi iki büyüde denenir (süre).
+- **Yeni kural sürümü yok (Claude):** kural yalnız canavar tabanlı kâğıtların kararını değiştirir ve kayıtlar yapay zekâyı yeniden çalıştırmaz. Dört senaryonun imzası birlesik ile aynı.
+- **Hız:** koni altıgenleri önbellekte (`area.ts` `cone`); sonuç aynı.
+- **Kalan bulgular (düzeltilmedi):** Sanctuary menzil körlüğü (`commands.ts` `sanctuaryCheck` menzilden önce); son parti üyesi taraf değiştirince savaşın bitmemesi. İkisi de `DENGE.md`'de.
+- **Süre sınırı:** Cebin ≈315 ms ortalamayla (tahmin, yavaş makine; sınır 250) işaretli. Atalet'inki de aşıyor, 173'ten sonra yeniden ölçülecek.
+- **Görsel:** yedi jeton `boss-gorsel.json` `mahser` bölümünden bağlandı, dosyalara dokunulmadı; galeri "bağlanmamış" sayısı 66 − 7 = 59.
+- **Doğrulama:** typecheck, 1114 ilgili test, build (ana parça 467,22 kB / 500). Tam `npm test` çalıştırılmadı; `check:harita` 166/166, `check:ses` 15/15.
+
+## GECMIS-YETIM: kıtadan bağımsız yeni geçmiş Yetim (2026-12-23; yalnız veri ve metin, kural ve kayıt sürümü değişmedi)
+
+- **Yeni geçmiş (kullanıcı):** Yetim / Orphan (`yetim`, özgün, 14. geçmiş): DEX/CON/CHA, Skilled, Insight + Stealth, Cook's Utensils. Metinler ve hizalanma satırı kullanıcının verdiği gibi.
+- **Kıta yok (kullanıcı kararı):** Yetim her yerden olabilir, `kita` yazılmadı. Alan tipte zaten isteğe bağlıydı (SRD geçmişlerinde de yok). Kodda `kita`yı okuyan, ona göre süzen ya da
+  sıralayan yer yok; Serüven başlangıcı ırktan gelir (`irkBaslangic`). İleride kıtaya göre süzen bir liste yazılırsa kıtasız geçmişi hep gösterir (`src/rules/backgrounds.ts` notu).
+- **Öneri aynı:** oluşturucunun önerdiği geçmişler dört SRD geçmişi (`data/onerilen-baslangic.json` `adaylar`); özgün geçmişler orada yok, Yetim de eklenmedi.
+- **Kayıtlı karakter:** başlangıcı aynen kalır (`sameSources`, 14 geçmişte sınanır).
+- **Dağılım (72.618 kombinasyon, ×0,7; yalnız rapor):** True Neutral %25,8 → %26,1; en az bir ekseni ±100 başlayan %5,6 → %5,4. Dokuz etiketin hepsi görülüyor (en az Lawful Evil, %1,0).
+- **Doğrulama:** typecheck, ilgili 30 test dosyası (362 test) ve build geçti; `check:harita` 166/166 (v1 92, v2 74), `check:ses` 15/15. Tam `npm test` çalıştırılmadı.
+
+## YZ-DONUK-HAVA: donuk hava duvar değildir, yapay zekânın kilit kırıcısı (2026-12-23; kural sürümü 173, kayıt sürümü 44 aynı)
+
+- **Belirti:** Wall of Ice kuran yaratıkla (Ice Devil) savaşlar 40 turda bitmiyordu; iki taraf da turunu boş geçiyordu.
+- **Kök neden motordaydı:** kırılan panelin yerinde kalan donuk hava, büyünün kitap kaydındaki `solid` yüzünden hâlâ katı duvar sayılıyordu: geçilmez, kırılamaz, görüşü keser. Yapay zekâ girmek istese de motor reddediyordu.
+- **Motor düzeltmesi (kullanıcı onayı):** 173+ savaşta alanın kendi kuralı kitap kaydının önündedir (`donukHavaSurum.ts` `duvarKurali`; `movement.ts` `solidWallAt`, `climbing.ts` `surfaceClass`). Donuk hava SRD'deki gibi geçilir. Hasar, CON kurtarması ve süre aynı.
+- **Kilit kırıcı eklendi, çünkü düzeltmeden sonra kilit kaldı** (standart parti 40 savaşın 26'sı bitmiyordu): Ice Devil kendi duvarının arkasında onlarca tur bekliyor, parti her tur en yakın paneli dövüyordu.
+  - Art arda 2 tur düşmana hasar veremeyen ve yaklaşamayan yaratık (`Combatant.kilitTur`) düşmana en ucuz yolu arar; yolu kesen paneli kırar. Kendi tarafının duvarı dahil.
+  - Paneller ve beklenen alan hasarı yolun maliyetidir. En kötü zarda öleceği yola, lava ve yapay zekânın yasak saydığı zemine girmez. Sayılar `data/yapay-zeka.json` `k173`.
+  - Düşmana hasar verince ya da yalnız saldırı zarı atınca veya kurtarma attırınca sayaç silinir (kullanıcı kararı: sıradan ıskalama kilit değildir); yalnız yaklaşmak sayacı artırmaz ama silmez.
+  - İyileştirmeyle ya da yakalamadan kurtulmaya çalışarak geçen tur sonuçsuz sayılır; bugünkü hâli kabul (kullanıcı kararı).
+- **Maliyet tartma (görevin 2. maddesi) eklenmedi:** motor düzeltmesi ve kilit kırıcıdan sonra ona bağlı kilit kalmadı. Kilitli olmayan yaratık donuk havayı eskisi gibi tartar (durduğu yerde risk 20). Tek ek: beklenen alan hasarı canını bitirecek yola girmez (`olumculYol`; Spike Growth gibi alanlarda da).
+- **Donuk hava bölüm başınadır, SRD ile uyumlu (kullanıcı kararı):** her kırık panel ayrı alan kalır; donuk hava kırılan 10 ft'lik bölüm başınadır, bölüm başına turda bir kurtarma.
+- **Sürüm:** 172 YZ-DUVAR-ZAMAN'a ayrıldı. 172 ve altı aynen; Çöl, Kale, Mağara, Orman'da 160–171 imzaları (5 ft ve 3 ft, 96 imza) altınla aynı.
+- **Ölçüm:** `harita/belgeler/DENGE.md` "Not: YZ-DONUK-HAVA": standart partide bitmeyen 39/40 → 2/40, büyücü partisinde 11/40 → 0/40. Duvarsız 40 savaşın 39'u 171 ile birebir aynı, birinde kazanan ve tur sayısı aynı.
+- **Karar süresi değişmedi:** ×4 telefon tahmini ortalama 140 ms (sınır 250); en uzun karar 171'de de 173'te de yaklaşık 6 sn (sınır 1,5 sn, tutmuyor): bilinen, bu işi engellemez; hızlandırma ayrı iş.
+- **Doğrulama:** typecheck; `src/battle/donukHava173.test.ts` ve duvar, yapay zekâ, oda, Serüven, kayıt sürümü, modül başlatma testleri yeşil; build (ana parça 466,47 kB / 500). Tam `npm test` çalıştırılmadı; `check:harita` 166/166 geçti (bir ekran görüntüsü zaman aşımına düşüp yeniden denemede geçti), `check:ses` 15 kontrol, 0 hata.
+
 ## KARA-MALEK-2: Kara'nın kilidi ve dinlenmesiz zincir kurulumu (2026-12-23; yalnız veri ve ölçüm aracı, kural ve kayıt sürümü aynı)
 
 - **Kara'nın bitmeyen savaşları:** neden efsanevi liste sırasıydı; listede ilk uygun eylem seçildiği için tek düşman kalınca Yakan Söz hiç gelmiyordu. Yakan Söz ilk sıraya alındı, can eki 300 → 100. 100 savaşta %22, 1 bitmeyen (kullanıcı kabulü).
@@ -12,6 +87,54 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Etiket:** Kara ve zincir 169'da, altı renkli hâlin taze ölçümü 164'te. 170'te yeniden ölçülmedi.
 - **Sonra:** Ak'ın duvarı ve Kara'nın Time Stop'u veriyle açılmıyor; ayrı görev YZ-DUVAR-ZAMAN (kural sürümü 172).
 
+## ALTSINIF-GORUNEN-AD: oyuncu metninde SRD alt sınıf adı yok (2026-12-22; yalnız metin, sürümler aynı)
+
+- **Kural:** alt sınıfın oyuncuya görünen adı yalnız alt sınıf kaydının `name.tr` / `name.en`'inden gelir (`icerik/ek-*.json`). SRD adı farklıysa oyuncu metnine yazılmaz.
+- **Değişen:** Dungeondex'te 11 sınıfın Subclass açıklaması ("Örnek alt sınıf: <görünen ad>."; Fighter önceki işte), Game Master panelinde Mindless Rage, Wholeness of Body, Supreme Sneak ve Nature's Ward satırları (TR ve EN), savaşta Horde Breaker ipucu (TR).
+- **Aynı kalan:** kimlikler, büyü, eşya, canavar gücü ve özellik adları (Hunter's Mark, Primal Champion, Life Domain Spells…), NPC unvanları. EN adı SRD ile aynı olan dört alt sınıf (Path of the Berserker, Circle of the Land, Hunter, Thief) EN'de aynı görünür.
+- **Test:** `src/data/altsinifGorunenAd.test.ts` veri, paket ve arayüz metinlerini TR/EN tarar; istisnalar gerekçesiyle `data/altsinif-ad-istisna.json`.
+
+## OLUSTURUCU-YUVA-HATASI: seviye yuvasına uymayan seçim (2026-12-22; kural sürümü 171 ve kayıt sürümü 44 aynı)
+
+- **Kapsam:** karakter oluşturucu, karakter denetimi ve kâğıdın türetilmesi. Savaş kuralları, canavar verisi ve alt sınıf mekanikleri aynı; kâğıttan savaşçı kurulurken (`create.ts`) yalnız geçersiz seçim süzülür.
+- **Kök neden (yayındaki yedi satır tarayıcıda birebir üretildi):**
+  1. ASI yuvasında alınan Fighting Style feat'i (TE99) arayüzde görünmüyordu: seçim kayda ekleniyor, liste "Seçilmedi" kalıyordu. Her deneme yeni kayıt ekliyor, "Yetenek artışı"na dönünce eskisi silinmiyordu. Etkilenen: Fighter, Paladin, Ranger'ın bütün alt sınıfları ve bunları içeren çoklu sınıflar.
+  2. Alt sınıf değişince eski önerinin yuvası gidiyor, seçimi kalıyordu: ek stil yuvası yalnız Gladyatör'de (Gladiator; iç kimlik `champion`; 7. seviye), varsayılan öneri de Gladyatör. Etkilenen: Gladyatör dışındaki bütün Fighter alt sınıfları.
+  3. Çoklu sınıfta öneri toplam seviye ve ilk sınıfla hesaplanıyor, ilk sınıf çıkarılınca seçimler öbür sınıfa kayıyordu. Etkilenen: bütün çoklu sınıflılar.
+- **Tek kaynak:** yuva eşlemesi `src/rules/advancement.ts` `fitAdvancements`; oluşturucu, öneri, sorun denetimi, Serüven seviye seçimi ve kayıt bunu kullanır.
+- **Yok sayılan seçim:** yuvası olmayan ya da tekrar alınamayan feat'in ikinci kaydı sorun değildir; hesapta yok sayılır (`activeSheet`: puanlar, feat'ler, savaşçı, dinlenmiş durum). "Yuva yok" ve "bir kez alınabilir" metinleri kaldırıldı.
+- **Silme (kullanıcı kararı):** uygulama açılırken kayda dokunulmaz. Yuvasız seçim yalnız sınıf içeriği yüklüyken ve oyuncu kaydedince silinir (`slottedSheet`). Alt sınıflarından biri yüklü olmayan ("içerik eksik") karakterde hiçbir seçim silinmez; içerik gelince yerlerine oturur ve yeniden işler.
+- **Görünen ad:** `champion` yalnız iç kimlik; oyuncu Gladyatör / Gladiator görür. Kalan iki metin düzeltildi: Dungeondex'te Fighter Subclass açıklaması ve Game Master panelinde Heroic Warrior. Ad benzerliği olan eşyalar (Champion's Crag Harness, Champion's Crescent Halberd), Barbarian'ın Primal Champion'ı ve arena şampiyonu NPC unvanları alt sınıf adı değil, aynı kaldı.
+- **Oluşturucu açıkken:** yuvası giden seçim taslakta bekler (`looseAdvancements`, kayda girmez), yuva geri gelince döner.
+- **Öneri:** boş yeni yuvayı seçili alt sınıfa göre doldurur, alınmış feat'i önermez. Alınmış feat listede "(zaten alındı)" ve seçilemez.
+- **Öneri açıkları da kapandı** (kapsamlı testte çıktı): Lore Bard becerileri, alt sınıf değişince uzmanlık, Metamagic ve Invocation sayısı, Evoker'ın büyü kitabı.
+- **"Düzelt":** sihirbazda her eksikte, karakter kartında sorun düğmesinde; ilgili adımı ve yuvayı açar.
+- **Güncellenen eski testler:** `advancement`, `mc2`, `te99` bu iki sorunu bekliyordu; artık yok sayıldığını sınıyorlar.
+- **Sonraki iş:** çoklu sınıflı karakterde "bütün önerileri uygula" beceri ve büyüyü hâlâ ilk sınıf + toplam seviyeyle önerir (yuva sorunu üretmez; bu PR'da dokunulmadı).
+- **Regresyon:** Çöl, Kale, Mağara, Orman'da 170 imzası altınla aynı, 171 = 170. `data/sim-partiler.json` ve `data/kagit-dusmanlar.json` kâğıtlarının (2667 kâğıt; partiler 1–20. seviye, 12 kâğıt düşman) türetilmiş değerleri ve 171, 104, 70 sürümlü savaşçıları öncesiyle birebir aynı.
+- **Doğrulama:** typecheck; `src/screens/yuvaHatasi.test.tsx` 24 test (12 sınıf × bütün alt sınıflar × 1–20, rastgele adım dizileri, belirti listesi); `src/rules`, `src/screens`, `src/journey`, `src/room`, i18n, modül başlatma ve karakter kuran savaş testleri yeşil; build (ana parça 466,47 kB / 500). Tarayıcıda aynı adımlar sonunda "Eksik yok"; karttaki "Düzelt" İlerleme adımını ve doğru yuvayı açtı. Tam `npm test` çalıştırılmadı; `check:harita` ve `check:ses`: dokunulmadı.
+
+## NEFES-IKI-KIP: iki kipli nefesler, Ten Seals Breath ve Star Flame Breath (2026-12-23; kural sürümü 171, kayıt sürümü 44)
+
+- **Kapsam (kullanıcı kararı):** Dragon of Hexonia (a ve b), Captive Dragon, Cosmic Phoenix (`kozmik-anka`, `kozmik-anka-savas`). Kayıtlar kaynak belge + `scripts/katalog-f2-kadim.mjs`'ten; `data/monsters.json` ve başka yaratık değişmedi.
+- **İki kip:** Işın bugünkü çizgi, Nefes koni (uzunluk 3/4, zar sayısı %75 aşağı yuvarlanmış; değerler veride açık yazılı). Judgment 300 ft / 225 ft, 30d10 + 20d10 / 22d10 + 15d10; Continent Roar 120 ft / 90 ft, 15d8 + 8d8 / 11d8 + 6d8. Kipler ayrı saldırı girdisi
+  (aynı `name`, `kip`), koniler listenin sonunda; şarj `sarj` grubunun ilk girdisinde tutulur, birini kullanmak hepsini kapatır.
+- **Judgment Breath** alandaki dostu 100 (nefeste 75) HP iyileştirir: 0 HP'deki dahil, ölü ve düşman hariç. Kendini iyileştirmez (Claude: kendi alanının dışında).
+- **Ten Seals Breath (On Mühür Nefesi):** alan, DC ve zarlar Judgment ile aynı, iyileştirme yok. Hedefin herhangi bir zayıflığı hasarı bir kez iki katına çıkarır, herhangi bir hasar türüne bağlı kurtarma dezavantajı işler; direnç ve bağışıklık gerçek türe göre, önce direnç sonra zayıflık.
+- **Star Flame Breath (Yıldız Alevi Nefesi):** 120 ft × 15 ft çizgi 14d10 ya da 90 ft koni 10d10, DC 27 DEX; şarj Celestial Glide ile ortak. Anka yerinden oynamaz, yüzey kalmaz. Dost 60 / 45 HP iyileşir (iyileşme yasağı, iyileşme çarpanı ve yaratık türü kısıtı tanınmaz);
+  bu savaşta ölen dost aynı HP ile dirilir. Direnç ve bağışıklık yok sayılır, zayıflık işler; Celestial Glide ve Cosmic Star Flame değişmedi.
+- **Yorumlar (Claude):** "bağışıklık" emmeyi de (Fire Absorption) kapsar. Resilient Sphere ve zihni başka bedende olan hedefin koruması yaratığın bağışıklığı sayılmaz, Glide'daki gibi kalır. Superior Hunter's Defense tepkisi bu hasara boşa harcanmaz.
+- **Bedeni kalmayan:** `bedensiz` işareti Judgment ve Ten Seals'ın 0 HP'ye indirdiğine ve Disintegrate'in toz ettiğine yazılır (171+). Savaş başlarken zaten ölü olan ve kaybolmuş çağrı dirilmez.
+- **Yapay zekâ:** değer = beklenen hasar + iyileştirme + kaldırma/diriltme payı (`data/yapay-zeka.json` `nefes171`: 60 / 120); eylem ve kip birlikte seçilir, eşitlikte düşük dizin (Glide). Yaralı dost ile tetiklenen hedef birlikteyse toplamı büyük olan kazanır.
+  Düşman kapsamayan nefes yalnız bir dost ayağa kalkacak ya da dirilecekse atılır.
+- **Genel veri alanları:** `kip`, `kipler`, `sarj`, `dostIyilestir` {hp, engelsiz, diriltir}, `direncYokSay`, `herZayiflik`, `saveEk`, `surum`, `adTr`; kodda yaratık adı yok. Olayda eylem hep İngilizce `label` ve `shape` (line/cone); efekt bağlaması ayrı görevde.
+- **Kayıt 44:** `healed.engelsiz`, `hp_adjusted.bedensiz`, `map_effect.bedensiz`, `save_resolved.herZayiflik`, `life_restored.to`.
+- **Dirilenin yeri (kullanıcı kararı):** altıgeni doluysa gövdesinin sığdığı en yakın boş altıgende dirilir (`src/battle/dirilis.ts` `dirilisYeri` ← `appearSpot`; `life_restored.to`). Aynı hata diriltme büyülerinde de vardı
+  (Revivify ve aynı yoldan geçenler); 171 kapısıyla onlarda da düzeldi, 170 ve altı aynı. Üst üste ölmüş iki dost ayrı altıgenlerde kalkar.
+- **Atomlarına ayrılma (kullanıcı kararı):** Judgment ve Ten Seals'ta hedefi 0 HP'ye kuvvet de ışıltı da indirse işler (171+; `a2ZeroHpEvents`). Kurtarması başarılı olan eskisi gibi: 0 HP'ye inerse ölmekte kalır, atomlarına ayrılmaz.
+- **Test çakışması kuralı (kullanıcı kararı, kalıcı):** iki tarafın da yalnız beklenen sürüm sayısını artırdığı test çakışmasında büyük olan sayı kalır, sorulmaz. İki işin aynı numarayı sahiplenmesinde yine durulur.
+- **Kalanlar (dokunulmadı):** ikinci hasar türü (radiant/thunder) Ten Seals Core delmesini ve süren etki direncini kullanmıyor; bedeni yutan başka canavar ekleri (Gibbering Mouther) `bedensiz` yazmıyor.
+- **Doğrulama:** typecheck, ilgili testler, build (ana parça 464,22 kB / 500), 160–170 imzaları dört senaryoda 5 ft ve 3 ft ızgarada aynı (1 tohum), `check:harita` geçti (166 satır). Tam `npm test` çalıştırılmadı; `check:ses`: dokunulmadı. Denge ayarı yapılmadı.
 ## MAHSER-YOL-A PR3 pilot: Hodbin ve Yavuz ayarı (2026-12-22; kural sürümü 165 aynı, SAVE_VERSION aynı)
 
 - **Yapay zekâ (yalnız `canavarTabani` olan kâğıt):** bu tur hazır yeteneği ya da erişebileceği bir düşman varken eylemini Bless'e harcamaz. Abjure Foes yalnız etkisi hiçbir düşmanda sürmüyorsa ve menzilde

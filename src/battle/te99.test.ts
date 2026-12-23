@@ -12,7 +12,7 @@ import { applyEvents, replay } from './reduce';
 import { moveCostFn } from './movement';
 import { damageProfile } from './common';
 import { SHIELD, armor, items } from '../data';
-import { advancementProblems, casterCtx, sheetFeats } from '../rules/advancement';
+import { advancementProblems, casterCtx, sheetFeats, slottedSheet } from '../rules/advancement';
 import { magicInitiateAll, otherSkillMax } from '../rules/backgrounds';
 import type { ReactionAnswer, ReactionRequest } from '../rules/reactionChoice';
 import { CURRENT_RULES } from './ruleVersion';
@@ -316,11 +316,14 @@ describe('TE99-13 doğrulanmayan iki satır (F25, D9)', () => {
 });
 
 describe('TE99-8/9 oluşturucu (Versatile, tür becerisi, Fighting Style, Spell Recall, soy büyüsü yeteneği)', () => {
-  it('Human Versatile ikinci köken feat\'i sheetFeats\'e girer; Human olmayanda yok sayılır; geçmişle aynı tekrarsız feat sorun', () => {
+  it('Human Versatile ikinci köken feat\'i sheetFeats\'e girer; Human olmayanda yok sayılır; geçmişle aynı tekrarsız feat yok sayılır', () => {
     expect(sheetFeats({ raceId: 'human', backgroundId: 'soldier', speciesFeat: 'alert' })).toEqual(['savage-attacker', 'alert']);
     expect(sheetFeats({ raceId: 'dwarf', backgroundId: 'soldier', speciesFeat: 'alert' })).toEqual(['savage-attacker']);
     const dup = advancementProblems({ classId: 'fighter', level: 1, raceId: 'human', backgroundId: 'soldier', speciesFeat: 'savage-attacker' }, { scores: suggestedScores('fighter'), casterClass: false });
-    expect(dup.join(' ')).toContain('bir kez');
+    // OLUSTURUCU-YUVA-HATASI: yinelenen tür feat'i giderilemeyen sorun üretmez, yok sayılır ve kayıtta temizlenir.
+    expect(dup).toEqual([]);
+    const clean = slottedSheet({ classId: 'fighter', level: 1, raceId: 'human', backgroundId: 'soldier', speciesFeat: 'savage-attacker' });
+    expect(clean).not.toHaveProperty('speciesFeat');
     // Magic Initiate listeyle: Versatile kaynağı.
     expect(magicInitiateAll({ raceId: 'human', backgroundId: 'soldier', speciesFeat: 'magic-initiate@wizard' }).map((x) => [x.source, x.list])).toEqual([['species', 'wizard']]);
   });

@@ -17,6 +17,7 @@ import { guardExtras, guardedType, magicalMonsterAttack, strikeGuard, withGuard 
 import { ruleVersion } from './ruleVersion';
 import { profileIn } from './zones';
 import { sightConditions } from './sight';
+import { sarjBekler, sarjIndex } from './nefesKip';
 import { attackDice, saveDice } from './effectDice';
 import { attackEffect, saveMode, timedCondition } from './durations';
 import { attackEffectEvents, riderConditionEvents } from './grapple';
@@ -48,7 +49,9 @@ import { srdKayit } from './srdD1';
 import { turnKey } from './economy';
 import { ws87On } from './wildShape87Surum';
 import { a2AreaDamage, withA2Extras } from './ridersA2';
-import { castWithoutAction } from './castHook';
+import { castWithoutAction } from './eylemsizBuyu';
+import { castRaw } from './castHook';
+import { korumaKurtarma, korumaOf } from './korumaVurus';
 import { possessSpecOf, possessionProblem, possessionStartEvents } from './possession';
 import { effectiveAc, wardSources } from './divine';
 import { afterAttackReactions, corrodeEvents, hitReactions, targetedHookReactions, targetedReactions, type HitOutcome } from './reactions';
@@ -72,7 +75,7 @@ export function monsterAttackEvents(
 ): { ok: true; events: BattleEvent[] } | Failure {
   const atk = actor.attacks[index];
   if (!atk) return fail('Böyle bir saldırı yok.');
-  if (atk.recharge && actor.rechargeUsed.includes(index) && !chain) return fail(`${atk.name} henüz şarj olmadı.`);
+  if (sarjBekler(actor, index) && !chain) return fail(`${atk.name} henüz şarj olmadı.`);
   const inReach = checkReach(state, actor, target, monsterAttackReach(atk));
   if (!inReach.ok) return { ok: false, error: `${atk.name}: ${inReach.error}` };
   // Görev KARAR104 (sürüm 104, A2): yapışıkken saldırı kısıtı (Stirge, Cloaker, Darkmantle).
@@ -286,7 +289,7 @@ export function monsterAttackEvents(
     // Görev KARAR104 (sürüm 104, A2): yapışma (Darkmantle örtmesi avantajlı saldırıda).
     if (hit) events.push(...attachEvents(applyEvents(state, events), actor, { ...target, hp: fx.hpAfter }, atk.name, mode === 'advantage'));
   }
-  if (atk.recharge && !chain) events.push({ type: 'recharge_used', actorId: actor.id, attackIndex: index });
+  if (atk.recharge && !chain) events.push({ type: 'recharge_used', actorId: actor.id, attackIndex: sarjIndex(actor, index) });
   // Geri yöneltme, karşılık saldırısı ve hasar alanın tepkisi (Görev R1).
   const after = applyEvents(state, events);
   const dealt = target.hp - (after.combatants[target.id]?.hp ?? target.hp);
@@ -421,13 +424,16 @@ function executeMultiPlan(state: BattleState, actor: Combatant, targetId: string
   if (bad) return fail(bad);
   const events: BattleEvent[] = [];
   let current = state;
+  // 174+: komutun hedefi dışındaki korunana giden adım (Sanctuary türü): hedef başına bir kurtarma, başarısızsa o hedefin adımları düşer.
+  const koruma = new Map<string, boolean>();
   for (const st of plan) {
     const me = current.combatants[actor.id] as Combatant;
     if (me.hp <= 0) break;
     const tId = st.targetId ?? targetId;
     if (st.spell) {
       const r = spec.replace?.find((x) => x.spell === st.spell);
-      const evs = castWithoutAction(current, me, st.spell, { ...(st.targetHex ? { targetHex: st.targetHex } : { targetId: tId }) }, rng, { ...(r?.level ? { level: r.level } : {}) });
+      // Komutun hedefinde koruma `wards.ts`'te soruldu; başka hedefte `castWithoutAction` sorar.
+      const evs = (tId === targetId ? castRaw : castWithoutAction)(current, me, st.spell, { ...(st.targetHex ? { targetHex: st.targetHex } : { targetId: tId }) }, rng, { ...(r?.level ? { level: r.level } : {}) });
       if (!evs) return fail(`${st.spell} yapılamadı.`);
       events.push(...evs); current = applyEvents(current, evs);
       continue;
@@ -437,6 +443,13 @@ function executeMultiPlan(state: BattleState, actor: Combatant, targetId: string
     if (!atk) return fail(`${st.attack} saldırısı yok.`);
     const t = current.combatants[tId];
     if (!atk.area && (!t || !isTargetable(t) || (t.hp <= 0 && !t.regenPending))) continue;
+    const ward = t && tId !== targetId && !atk.area && !atk.save ? korumaOf(current, me.id, tId) : undefined;
+    if (t && ward && koruma.get(tId) === undefined && monsterAttackEvents(current, me, t, i, () => 0.5).ok) {
+      const sv = korumaKurtarma(me, t, ward, rng);
+      koruma.set(tId, sv.success);
+      events.push(sv, ...(sv.success ? [] : [{ type: 'map_note', text: `${me.name}: ${ward.name} — saldırı boşa gitti.` } as BattleEvent]));
+    }
+    if (ward && koruma.get(tId) === false) continue;
     const r = current.map && atk.area ? monsterAreaEvents(current, me, i, st.targetHex ?? t?.pos ?? null, st.targetHex ? null : tId, rng) : monsterAttackEvents(current, me, t as Combatant, i, rng);
     // K59 (duman bulgusu): önceki adımın sonucu (tepkiyle ışınlanma, itme) hedefi erişim/görüş dışına çıkardıysa bu adım
     // atlanır (ölü hedefteki gibi); eskiden bütün komut reddediliyor, canavar eylemini kaybediyordu. Reddedilen komut olay

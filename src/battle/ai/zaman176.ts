@@ -1,19 +1,19 @@
 /**
- * Görev YZ-DUVAR-ZAMAN (kural sürümü 172+; kapı `boss172`): boss profilli kâğıt düşmanın Time Stop kararı. Değer, ek turlarda büyüyü
+ * Görev YZ-DUVAR-ZAMAN (kural sürümü 176+; kapı `boss176`): boss profilli kâğıt düşmanın Time Stop kararı. Değer, ek turlarda büyüyü
  * bozmadan yapılabilecek hazırlıklardan: kendine güçlendirme, kimseye değmeyen duvar, Delayed Blast Fireball boncuğu, kendini
  * iyileştirme, tehdit altından çekilme. Power Word Kill'e uygun (100 HP ve altı, menzilde) düşman varken Time Stop aday değil: tek 9.
  * seviye yuva ona kalır. Durmuş turda (`timeStop.left > 0`) büyüyü bozan komut geçersiz sayılır; son ek tur serbesttir. Parametreler
- * `data/yapay-zeka.json` `yz172.zaman`. Saf, yalnız karar.
+ * `data/yapay-zeka.json` `yz176.zaman`. Saf, yalnız karar.
  */
 import type { Spell } from '../../data/types';
 import { parseDice } from '../../rules/dice';
 import { mechanicsAt } from '../spellVersion';
-import { boss172 } from '../duvarIzi172';
+import { boss176 } from '../duvarIzi176';
 import type { ActiveEffect, BattleEvent, BattleState, Combatant, Command } from '../types';
 import type { AiHelpers } from './actions';
-import { konsSakli, Y172 } from './duvar172';
+import { konsSakli, Y176 } from './duvar176';
 
-const Z = Y172.zaman;
+const Z = Y176.zaman;
 const averageOf = (d: string | null | undefined): number => {
   if (!d) return 0;
   try { const x = parseDice(d); return (x.count * (x.sides + 1)) / 2 + x.bonus; } catch { return Number(d) || 0; }
@@ -23,7 +23,7 @@ export interface Hazirlik { cmd: Command; deger: number; kons: boolean; bonus: b
 type Dene = (cmd: Command) => { ok: boolean; events?: ReadonlyArray<{ type: string }> };
 
 /** Zaman durmuş ve bu, büyüyü bozmaması gereken bir tur mu (son ek tur değil). */
-export const zamanda = (state: BattleState, actor: Combatant): boolean => boss172(state, actor) && state.timeStop?.actorId === actor.id && state.timeStop.left > 0;
+export const zamanda = (state: BattleState, actor: Combatant): boolean => boss176(state, actor) && state.timeStop?.actorId === actor.id && state.timeStop.left > 0;
 /** Komutun olayları durmuş zamanı bozuyor mu (yalnız `zamanda` iken). */
 export const zamaniBozar = (state: BattleState, actor: Combatant, events: readonly BattleEvent[]): boolean => zamanda(state, actor) && events.some((e) => e.type === 'time_stop_ended');
 

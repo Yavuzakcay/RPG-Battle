@@ -22,6 +22,7 @@ import { binekOn } from './binekSurum';
 import { submerged } from './underwaterCore';
 import { hasSwimSpeed } from './deepWater';
 import { k73cOn } from './k73cSurum';
+import { korumaliVurus } from './korumaVurus';
 import { registerVerticalOpportunity } from './verticalHook';
 import { anyAloft, bandGap, bandOf, cellsOn } from './cells';
 import { absBand, k9On } from './vertical';
@@ -505,7 +506,8 @@ export function weaponAttackEvents(
   // Ustalık etkisi (Cleave, Graze, Push, Sap, Slow, Topple, Vex): saldırı uygulanmış durumda.
   const after = masteryEvents(applyEvents(state, before), actor, target.id, option,
     { hit, appliedDamage: total, opportunity }, rng,
-    (s, a, t, o) => { const r = weaponAttackEvents(s, a, t, o, rng, opportunity); return r.ok ? r.events : []; });
+    // 174+: Cleave'in ikinci hedefi de yeni bir saldırı zarı (Sanctuary türü koruma).
+    (s, a, t, o, adaylar) => korumaliVurus(s, a.id, t.id, rng, (id, z) => { const r = weaponAttackEvents(s, a, s.combatants[id] as Combatant, o, z, opportunity); return r.ok ? r.events : []; }, { adaylar }));
   // Geri yöneltme, karşılık saldırısı ve hasar alanın tepkisi (Hellish Rebuke, Retaliation).
   const reacted = afterAttackReactions(applyEvents(state, [...before, ...after]), actor.id, target.id, hr,
     { melee, damageType: dmgType ?? '', dealt: total }, rng);
@@ -588,13 +590,17 @@ export function opportunityAttacks(
     const spent = reactionUsed(o, { id: OPPORTUNITY, name: 'Opportunity Attack' }, 'leave', moverId);
     const ready = applyEvents(current, [spent]);
     const attacker = ready.combatants[o.id] as Combatant;
-    let r: { ok: true; events: BattleEvent[] } | Failure;
-    if (melee.option) r = weaponAttackEvents(ready, attacker, mover, melee.option, rng, true, false, asked.cunning ? { cunning: asked.cunning } : {});
-    else {
-      r = monsterAttackEvents(ready, attacker, mover, melee.attackIndex ?? 0, rng, true);
-      if (r.ok) r = { ok: true, events: r.events.map((e) => (e.type === 'attack_resolved' ? { ...e, opportunity: true } : e)) };
-    }
-    if (!r.ok) continue;
+    let ret = false;
+    const vur = (_id: string, z: Rng): BattleEvent[] => {
+      const r = melee.option ? weaponAttackEvents(ready, attacker, mover, melee.option, z, true, false, asked.cunning ? { cunning: asked.cunning } : {})
+        : monsterAttackEvents(ready, attacker, mover, melee.attackIndex ?? 0, z, true);
+      ret = !r.ok;
+      if (!r.ok) return [];
+      return melee.option ? r.events : r.events.map((e) => (e.type === 'attack_resolved' ? { ...e, opportunity: true } : e));
+    };
+    // 174+: Sanctuary türü koruma fırsat saldırısında da (yürüyen tetikleyen olduğu için yeni hedef yok; tepki harcanır).
+    const r = { events: melee.option || !atk?.save ? korumaliVurus(ready, attacker.id, mover.id, rng, vur) : vur(mover.id, rng) };
+    if (ret) continue;
     events.push(spent, ...r.events);
     current = applyEvents(ready, r.events);
     // Kuyruk P9: fırsat saldırısı sonrası kancaları (ek paket `firsatSaldirisi`).
@@ -874,7 +880,8 @@ registerStrikes({
     const how = a ? (option ? { reach: optionReach(option) } : strikeReach(a)) : null;
     return !!a && !!t && !!how && able(a) && isTargetable(t) && checkReach(s, a, t, how.reach).ok;
   },
-  strike: (s, attackerId, targetId, rng, attack) => {
+  strike: (s, attackerId, targetId0, rng0, attack, koruma) => {
+    const vur = (targetId: string, rng: Rng): BattleEvent[] => {
     const a = s.combatants[attackerId];
     const t = s.combatants[targetId];
     // KANCA-122: paketin kendi saldırı seçeneği (Tek Atım).
@@ -883,6 +890,12 @@ registerStrikes({
     if (!a || !t || !how) return [];
     const r = how.option ? weaponAttackEvents(s, a, t, how.option, rng) : monsterAttackEvents(s, a, t, how.index ?? 0, rng);
     return r.ok ? r.events : [];
+    };
+    // 174+: Sanctuary türü koruma her kayıtlı saldırıda sorulur (yalnız kurtarma attıran canavar saldırısı hariç).
+    const a0 = s.combatants[attackerId];
+    const how0 = a0 && typeof attack !== 'object' ? strikeReach(a0, attack) : null;
+    if (how0?.index !== undefined && a0?.attacks[how0.index]?.save) return vur(targetId0, rng0);
+    return korumaliVurus(s, attackerId, targetId0, rng0, vur, koruma);
   },
 });
 

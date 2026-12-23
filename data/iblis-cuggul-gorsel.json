@@ -14,7 +14,7 @@
   "iblis-haris": {
    "dosya": "boss/iblis-haris.webp",
    "kaynak": "iblis-haris.jpg",
-   "bagli": false,
+   "bagli": true,
    "boyut": [
     419,
     512
@@ -24,7 +24,7 @@
   "iblis-fettan": {
    "dosya": "boss/iblis-fettan.webp",
    "kaynak": "iblis-fettan.jpg",
-   "bagli": false,
+   "bagli": true,
    "boyut": [
     432,
     512
@@ -34,7 +34,7 @@
   "iblis-hasid": {
    "dosya": "boss/iblis-hasid.webp",
    "kaynak": "iblis-hasid.jpg",
-   "bagli": false,
+   "bagli": true,
    "boyut": [
     479,
     512
@@ -44,7 +44,7 @@
   "iblis-semiz": {
    "dosya": "boss/iblis-semiz.webp",
    "kaynak": "iblis-semiz.jpg",
-   "bagli": false,
+   "bagli": true,
    "boyut": [
     489,
     512
@@ -54,7 +54,7 @@
   "iblis-gazab": {
    "dosya": "boss/iblis-gazab.webp",
    "kaynak": "iblis-gazab.jpg",
-   "bagli": false,
+   "bagli": true,
    "boyut": [
     507,
     512
@@ -64,7 +64,7 @@
   "iblis-atalet": {
    "dosya": "boss/iblis-atalet.webp",
    "kaynak": "iblis-atalet.jpg",
-   "bagli": false,
+   "bagli": true,
    "boyut": [
     512,
     350

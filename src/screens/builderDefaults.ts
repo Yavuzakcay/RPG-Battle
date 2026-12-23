@@ -8,10 +8,11 @@ import { ABILITIES, type Ability } from '../rules/abilities';
 import { SKILLS, SKILL_IDS, type Skill } from '../rules/skills';
 import { backgroundById, backgroundOf, backgroundSkills, magicInitiateOf, magicInitiateOptions, originFeatOf, speciesSkillChoice, type Background } from '../rules/backgrounds';
 import { classKit, defaultSubclass, subclassesOf } from '../rules/classFeatures';
-import { ASI_FEAT, advancementSlots, featById, isStyleChoice, scoresBeforeSlot, type Advancement } from '../rules/advancement';
+import { ASI_FEAT, advSlotKey, allFeats, applyIncreases, featById, featTaken, fitAdvancements, isStyleChoice, scoresBeforeSlot, sheetAdvancementSlots, type Advancement } from '../rules/advancement';
+import { classesOf, isMultiSheet } from '../rules/mcHook';
 import { bonusesOf } from '../rules/backgrounds';
 import { masteryOptions } from '../rules/mastery';
-import { backgroundPattern, expertiseKit, needsSubclass, spellLimits, withSkills, type SavedCharacter } from '../rules/builder';
+import { backgroundPattern, expertiseKit, needsSubclass, settleAdvancements, spellLimits, withSkills, type SavedCharacter } from '../rules/builder';
 import { proficientSkills } from '../rules/stats';
 import { invocationSlots } from '../rules/invocations';
 import { genderVisible, packExperimental } from '../rules/subclasses';
@@ -94,7 +95,10 @@ export function recommendedSpells(sheet: CharacterSheet): { spellNames: string[]
   const cantrips = usable.filter((x) => x.level === 0).slice(0, lim.cantrips).map((x) => x.name);
   const leveled = usable.filter((x) => x.level > 0).map((x) => x.name);
   if (lim.spellbook !== null) {
-    const book = leveled.slice(0, lim.spellbook);
+    // Evocation Savant: kitabın ek büyüleri okuldan (`bookSchool`); okul dışı büyüler temel sınırda durur.
+    const free = lim.bookSchool ? lim.spellbook - lim.bookSchool.count : Infinity;
+    let other = 0;
+    const book = usable.filter((x) => x.level > 0 && (x.spell?.school === lim.bookSchool?.school || other++ < free)).slice(0, lim.spellbook).map((x) => x.name);
     return { spellNames: [...cantrips, ...book.slice(0, lim.prepared)], spellbook: book };
   }
   return { spellNames: [...cantrips, ...leveled.slice(0, lim.prepared)] };
@@ -192,25 +196,55 @@ function withRecommendedBackground(before: SavedCharacter, c: SavedCharacter): S
   return withMagicInitiate(reSuggestAfterBackground(c, { ...c, sheet: { ...c.sheet, backgroundId: id } }));
 }
 
+/** Önerilen Metamagic (ilk N) ve ön koşulsuz, tekrarsız, oyunda çalışan Invocation'lar (ilk N); hak yoksa null. */
+function recommendedMetamagic(s: CharacterSheet): { list: string[]; count: number } | null {
+  const mm = classKit(s.classId, s.level, s.subclassId).metamagic;
+  return mm && mm.count > 0 ? { list: Object.keys(mm.costs), count: mm.count } : null;
+}
+function recommendedInvocations(s: CharacterSheet): { list: string[]; count: number } | null {
+  const slots = invocationSlots(s.classId, s.level);
+  if (!slots || slots.count <= 0) return null;
+  const ok = slots.list.filter((v) => !v.requires && !v.repeatable && !v.effect?.rituals && !v.effect?.pactWeapon && v.status !== 'none' && v.minLevel <= s.level);
+  return ok.length >= slots.count ? { list: ok.map((v) => v.id), count: slots.count } : null;
+}
+/**
+ * Görev OLUSTURUCU-YUVA-HATASI: sayılı seçim (Metamagic, Invocation) seviyenin hakkına göre: boş ya da dokunulmamış (önceki
+ * seviyenin önerisi) liste yeniden önerilir; oyuncunun listesi korunur, yalnız eksiği önerilenle tamamlanır. Değişmezse null.
+ */
+function fillChoices(cur: string[] | undefined, rec: { list: string[]; count: number } | null, was?: { list: string[]; count: number } | null): string[] | null {
+  if (!rec) return null;
+  const have = cur ?? [];
+  if (have.length === 0 || (was && sameSet(have, was.list.slice(0, was.count)))) return sameSet(have, rec.list.slice(0, rec.count)) ? null : rec.list.slice(0, rec.count);
+  const add = rec.list.filter((x) => !have.includes(x)).slice(0, Math.max(0, rec.count - have.length));
+  return add.length ? [...have, ...add] : null;
+}
+
+/** Sınıf becerileri hakka göre: dokunulmamış öneri yenilenir, oyuncunun seçimleri kalır ve eksiği önerilenle tamamlanır. */
+function fillSkills(before: SavedCharacter, c: SavedCharacter): Skill[] {
+  const s = c.sheet;
+  const rec = recommendedSkills(s.classId, s.level, s.subclassId, backgroundSkills(s));
+  if (isAutoSkills(before)) return rec;
+  return [...c.classSkills, ...rec.filter((k) => !c.classSkills.includes(k)).slice(0, Math.max(0, rec.length - c.classSkills.length))];
+}
+
 /**
  * Sınıfın zorunlu özel seçimleri boşsa önerilir (yalnız boşken): alt sınıf (SRD'nin ilk alt sınıfı; ev kuralı ve dış paket
  * alt sınıfları seçilmez), Metamagic (ilk N), Eldritch Invocation (ön koşulsuz, tekrarsız, oyunda çalışan ilk N). Böylece
  * "İleri"ye basan çocuğun karakteri bu yüzden eksik kalmaz.
  */
-export function withClassChoices(c: SavedCharacter): SavedCharacter {
+export function withClassChoices(c: SavedCharacter, before?: SavedCharacter): SavedCharacter {
   let s = c.sheet;
-  if (needsSubclass(s) && !s.subclassId) {
+  // Çoklu sınıfta alt sınıf sınıf başına (Sınıflar paneli); `subclassId` tek başına yazılmaz.
+  if (needsSubclass(s) && !s.subclassId && !isMultiSheet(s)) {
     // Görev AS2: önce sınıfın varsayılanı (data/alt-sinif-gorunum.json `varsayilan`), yoksa ilk tam çalışan paket alt sınıfı.
     const sub = recommendedSubclassId(s);
     if (sub) s = { ...s, subclassId: sub };
   }
-  const mm = classKit(s.classId, s.level, s.subclassId).metamagic;
-  if (mm && mm.count > 0 && (s.metamagic ?? []).length === 0) s = { ...s, metamagic: Object.keys(mm.costs).slice(0, mm.count) };
-  const slots = invocationSlots(s.classId, s.level);
-  if (slots && slots.count > 0 && (s.invocations ?? []).length === 0) {
-    const ok = slots.list.filter((v) => !v.requires && !v.repeatable && !v.effect?.rituals && !v.effect?.pactWeapon && v.status !== 'none' && v.minLevel <= s.level);
-    if (ok.length >= slots.count) s = { ...s, invocations: ok.slice(0, slots.count).map((v) => v.id) };
-  }
+  const was = before?.sheet.classId === s.classId ? before.sheet : undefined;
+  const metamagic = fillChoices(s.metamagic, recommendedMetamagic(s), was && recommendedMetamagic(was));
+  if (metamagic) s = { ...s, metamagic };
+  const invocations = fillChoices(s.invocations, recommendedInvocations(s), was && recommendedInvocations(was));
+  if (invocations) s = { ...s, invocations };
   return s === c.sheet ? c : { ...c, sheet: s };
 }
 
@@ -302,7 +336,8 @@ export function withExpertise(c: SavedCharacter): SavedCharacter {
   const s = c.sheet;
   const kit = expertiseKit(s);
   const prof = proficientSkills(withSkills(c).sheet);
-  const kept = s.expertise ?? [];
+  // Yetkinliği kalkan becerinin (alt sınıf ya da sınıf değişti) uzmanlığı düşer, yeri önerilenle dolar.
+  const kept = (s.expertise ?? []).filter((k) => prof.includes(k));
   if (kept.length >= kit.expertise || prof.every((k) => kept.includes(k))) return c;
   const order = getClass(s.classId).abilityPriority;
   const rank = (k: Skill) => { const i = order.indexOf(SKILLS[k].ability as Ability); return i < 0 ? 99 : i; };
@@ -341,7 +376,7 @@ export function withSuggestions(c0: SavedCharacter, takenNames: readonly string[
 
 /** Sınıf değişti: dokunulmamış öneriler yeni sınıfa göre yenilenir; kullanıcının seçimleri ve geri gelen taslak ezilmez. */
 export function reSuggestAfterClassSwitch(before: SavedCharacter, after: SavedCharacter, takenNames: readonly string[] = []): SavedCharacter {
-  let c = reSuggestName(before, withClassChoices(after), takenNames);
+  let c = settleAdvancements(reSuggestName(before, withClassChoices(after), takenNames), true);
   const s = c.sheet;
   if (isAutoSkills(before) && c.classSkills.length === 0) {
     c = { ...c, classSkills: recommendedSkills(s.classId, s.level, s.subclassId, backgroundSkills(s)) };
@@ -360,12 +395,10 @@ export function reSuggestAfterClassSwitch(before: SavedCharacter, after: SavedCh
 export function reSuggestAfterBackground(before: SavedCharacter, after: SavedCharacter): SavedCharacter {
   let c = after;
   if (isAutoBonuses(before)) c = { ...c, sheet: { ...c.sheet, backgroundBonuses: recommendedBonuses(c.sheet.classId, backgroundById(c.sheet.backgroundId)) } };
+  // Dokunulmamış beceri önerisi yeni geçmişe göre hep yenilenir (yoksa çakışma olmayınca eski öneri "oyuncunun seçimi" sayılıyordu).
   const bgSkills = backgroundSkills(c.sheet);
-  if (c.classSkills.some((k) => bgSkills.includes(k))) {
-    const auto = isAutoSkills(before);
-    const kept = c.classSkills.filter((k) => !bgSkills.includes(k));
-    c = { ...c, classSkills: auto ? recommendedSkills(c.sheet.classId, c.sheet.level, c.sheet.subclassId, bgSkills) : kept };
-  }
+  if (c.classSkills.length && isAutoSkills(before)) c = { ...c, classSkills: recommendedSkills(c.sheet.classId, c.sheet.level, c.sheet.subclassId, bgSkills) };
+  else if (c.classSkills.some((k) => bgSkills.includes(k))) c = { ...c, classSkills: c.classSkills.filter((k) => !bgSkills.includes(k)) };
   // ARAYUZ-SADE-2: yeni geçmişin Magic Initiate seçimleri ve türün ek köken feat'i (geçmişin feat'iyle çakışmasın).
   const m = withMagicInitiate(c);
   const sf = withSpeciesFeat(m.sheet);
@@ -387,23 +420,36 @@ export function recommendedAsi(sheet: CharacterSheet, level: number, list: Advan
   return ab ? { level, featId: ASI_FEAT, abilities: { [ab]: 2 } } : null;
 }
 
-/** Yeni karakterde seviye çıkınca: boş yetenek artışı yuvalarına önerilen +2 yazılır (var olan seçimlere dokunulmaz). */
-export function withRecommendedAsi(sheet: CharacterSheet): CharacterSheet {
+/**
+ * Yeni karakterde boş yetenek artışı yuvalarına önerilen +2, boş Fighting Style yuvalarına önerilen stil yazılır (var olan
+ * seçimlere dokunulmaz). Görev OLUSTURUCU-YUVA-HATASI: yuvalar karakterin kendi dağılımından (çoklu sınıfta sınıf başına, seçim
+ * sınıfıyla yazılır; alt sınıf yuvası yalnız seçili alt sınıfta var), aynı feat iki yuvaya önerilmez. `only`: yalnız bu yuvalar.
+ */
+export function withRecommendedAsi(sheet0: CharacterSheet, only?: ReadonlySet<string>): CharacterSheet {
+  const sheet = withSpeciesFeat(sheet0);
   let list = sheet.advancements ?? [];
-  const styles = (STIL[sheet.classId] ?? []).filter((id) => Array.isArray(STIL[sheet.classId]) && isStyleChoice(id));
-  for (const slot of advancementSlots(sheet.classId, sheet.level, sheet.subclassId)) {
+  const bonus = bonusesOf(sheet);
+  const created = Object.fromEntries(ABILITIES.map((ab) => [ab, Math.min(20, sheet.baseScores[ab] + (bonus[ab] ?? 0))])) as Record<Ability, number>;
+  const { slots, bySlot } = fitAdvancements(sheet);
+  const styleFeats = allFeats().filter((f) => f.category === 'Fighting Style').map((f) => f.id);
+  for (const slot of slots) {
+    const key = advSlotKey(sheet, slot);
+    if (bySlot.has(key) || (only && !only.has(key))) continue;
+    const cls = slot.classId ? { classId: slot.classId } : {};
     // ARAYUZ-SADE-2: boş Fighting Style yuvasına verideki sıradan henüz alınmamış ilki (`onerilen-baslangic.json` `stil`).
     if (slot.kind === 'style') {
-      const next = styles.find((id) => !list.some((a) => a.featId === id));
-      if (next && !list.some((a) => a.level === slot.level && isStyleChoice(a.featId))) list = [...list, { level: slot.level, featId: next }];
+      const prio = STIL[slot.classId ?? sheet.classId];
+      const next = [...(Array.isArray(prio) ? prio : []), ...styleFeats].find((id) => isStyleChoice(id) && !featTaken({ ...sheet, advancements: list }, id));
+      if (next) list = [...list, { level: slot.level, featId: next, ...cls }];
       continue;
     }
-    if (slot.kind !== 'asi' || list.some((a) => a.level === slot.level && !isStyleChoice(a.featId))) continue;
-    const next = recommendedAsi(sheet, slot.level, list);
-    if (next) list = [...list, next];
+    if (slot.kind !== 'asi') continue;
+    // Bütün seçimlerin üstüne tam +2 kazandıran ilk yetenek (sonraki yuvalar ya da öbür sınıf 20'ye çıkardıysa sıradaki).
+    const now = applyIncreases(created, list);
+    const ab = getClass(sheet.classId).abilityPriority.find((x) => now[x] + 2 <= 20);
+    if (ab) list = [...list, { level: slot.level, featId: ASI_FEAT, abilities: { [ab]: 2 }, ...cls }];
   }
-  const out = withSpeciesFeat(sheet);
-  return list === (sheet.advancements ?? []) ? out : { ...out, advancements: list };
+  return list.length === (sheet.advancements ?? []).length ? sheet : { ...sheet, advancements: list };
 }
 
 /**
@@ -415,7 +461,8 @@ export function withSpeciesFeat(sheet: CharacterSheet): CharacterSheet {
   const origin = originFeatOf(sheet);
   const cur = sheet.speciesFeat?.split('@')[0];
   if (cur && !(cur === origin && TUR_FEAT.includes(cur))) return sheet;
-  const pick = TUR_FEAT.find((id) => id !== origin && featById(id)?.category === 'Origin');
+  // Görev OLUSTURUCU-YUVA-HATASI: seviye yuvasında zaten alınmış feat de önerilmez.
+  const pick = TUR_FEAT.find((id) => id !== origin && featById(id)?.category === 'Origin' && !featTaken({ ...sheet, speciesFeat: undefined }, id));
   return pick && pick !== sheet.speciesFeat ? { ...sheet, speciesFeat: pick } : sheet;
 }
 
@@ -427,10 +474,38 @@ export function reSuggestAfterRace(c: SavedCharacter): SavedCharacter {
 
 /** Seviye değişti (yeni karakter oturumu): dokunulmamış büyü ve yetenek artışı önerileri yeni seviyeye göre yenilenir. */
 export function reSuggestAfterLevel(before: SavedCharacter, after: SavedCharacter): SavedCharacter {
-  let c = withClassChoices(after);
-  if (isAutoSkills(before)) c = { ...c, classSkills: recommendedSkills(c.sheet.classId, c.sheet.level, c.sheet.subclassId, backgroundSkills(c.sheet)) };
+  return reSuggestAfterSubclass(before, withClassChoices(after, before));
+}
+
+/** Alt sınıf (ya da seviye) değişti: dokunulmamış beceri, büyü, uzmanlık ve boş yuva önerileri yenilenir (alt sınıf seçilmez). */
+export function reSuggestAfterSubclass(before: SavedCharacter, after: SavedCharacter): SavedCharacter {
+  let c = settleAdvancements(after, true);
+  c = { ...c, classSkills: fillSkills(before, c) };
   if (isAutoSpells(before)) c = withSpells(c);
   return withExpertise(withSpeciesSkills({ ...c, sheet: withRecommendedAsi(c.sheet) }));
+}
+
+/** Yuva dağılımını belirleyen alanlar: sınıflar, seviyeleri, alt sınıfları; geçmişin ve türün feat'i. */
+const slotShape = (s: CharacterSheet): string =>
+  JSON.stringify([classesOf(s).map((e) => [e.classId, e.level, e.subclassId ?? null]), originFeatOf(s) ?? null, s.raceId, s.speciesFeat ?? null]);
+
+/**
+ * Görev OLUSTURUCU-YUVA-HATASI: oluşturucudaki her adımın ortak sonu (`Builder` `setC`). Yuvası kalmayan seçimler taslağa iner,
+ * yuvası geri gelenler döner (`settleAdvancements`); yeni karakterde yalnız bu adımın açtığı ya da boşalttığı yuvalar öneriyle
+ * dolar (oyuncunun kendi boşalttığı yuva boş kalır).
+ */
+export function afterStep(before: SavedCharacter, after: SavedCharacter, suggest: boolean): SavedCharacter {
+  if (after === before) return after;
+  const changed = slotShape(before.sheet) !== slotShape(after.sheet);
+  const c = settleAdvancements(after, changed);
+  if (!suggest || !changed) return c;
+  const old = new Set(sheetAdvancementSlots(before.sheet).map((x) => advSlotKey(before.sheet, x)));
+  const was = fitAdvancements(after.sheet, { strict: true });
+  const lost = new Set(was.loose.map((a) => `${a.classId ?? after.sheet.classId}:${a.level}`));
+  const only = new Set(sheetAdvancementSlots(c.sheet).filter((x) => !old.has(advSlotKey(c.sheet, x)) || lost.has(`${x.classId ?? c.sheet.classId}:${x.level}`))
+    .map((x) => advSlotKey(c.sheet, x)));
+  const sheet = withRecommendedAsi(c.sheet, only);
+  return sheet === c.sheet ? c : settleAdvancements({ ...c, sheet });
 }
 
 // ------------------------------------------------------------------ SD11: açık "Önerilen" etiketi ve toplu doldur/temizle
@@ -470,9 +545,9 @@ export function recoSets(c: SavedCharacter) {
 }
 
 const withoutAsi = (s: CharacterSheet): CharacterSheet => {
-  const slots = advancementSlots(s.classId, s.level, s.subclassId).filter((x) => x.kind === 'asi').map((x) => x.level);
-  const list = (s.advancements ?? []).filter((a) => !(slots.includes(a.level) && !isStyleChoice(a.featId)));
-  return { ...s, advancements: list };
+  const { slots, bySlot } = fitAdvancements(s);
+  const asi = new Set(slots.filter((x) => x.kind === 'asi').map((x) => bySlot.get(advSlotKey(s, x))));
+  return { ...s, advancements: (s.advancements ?? []).filter((a) => !asi.has(a)) };
 };
 
 /** Bölümü önerilenle doldurur (mevcut seçimin üstüne yazar). */
@@ -484,7 +559,7 @@ export function applyReco(c: SavedCharacter, part: RecoPart): SavedCharacter {
     case 'skills': return withSpeciesSkills({ ...c, classSkills: recommendedSkills(s.classId, s.level, s.subclassId, backgroundSkills(s)) });
     case 'kit': return withKit({ ...c, sheet: { ...s, offHand: undefined } });
     case 'spells': return withSpells({ ...c, sheet: { ...s, spellNames: [], spellbook: undefined } });
-    case 'class': return withClassChoices({ ...c, sheet: { ...s, subclassId: undefined, metamagic: [], invocations: [] } });
+    case 'class': return withClassChoices({ ...c, sheet: { ...s, ...(isMultiSheet(s) ? {} : { subclassId: undefined }), metamagic: [], invocations: [] } });
     case 'asi': return { ...c, sheet: withRecommendedAsi(withoutAsi(s)) };
   }
 }
@@ -498,7 +573,7 @@ export function clearReco(c: SavedCharacter, part: RecoPart): SavedCharacter {
     case 'skills': return { ...c, classSkills: [] };
     case 'kit': return { ...c, sheet: { ...s, armorName: 'Zırhsız', shield: false, weapons: [], offHand: undefined, weaponMasteries: undefined } };
     case 'spells': return { ...c, sheet: { ...s, spellNames: [], spellbook: undefined } };
-    case 'class': return { ...c, sheet: { ...s, subclassId: undefined, metamagic: [], invocations: [] } };
+    case 'class': return { ...c, sheet: { ...s, ...(isMultiSheet(s) ? {} : { subclassId: undefined }), metamagic: [], invocations: [] } };
     case 'asi': return { ...c, sheet: withoutAsi(s) };
   }
 }
@@ -511,7 +586,7 @@ const pick = (c: SavedCharacter, part: Exclude<RecoPart, 'all'>): unknown => {
     case 'kit': return [s.armorName, !!s.shield, (s.weapons ?? []).map((w) => w.name).sort()];
     case 'spells': return [...(s.spellNames ?? [])].sort();
     case 'class': return [s.subclassId ?? null, [...(s.metamagic ?? [])].sort(), [...(s.invocations ?? [])].sort()];
-    case 'asi': return JSON.stringify((s.advancements ?? []).filter((a) => !isStyleChoice(a.featId)));
+    case 'asi': { const kept = new Set(withoutAsi(s).advancements); return JSON.stringify((s.advancements ?? []).filter((a) => !kept.has(a))); }
   }
 };
 /** Bölümde oyuncunun önerilenden farklı (dolu) seçimi var mı: doldururken tek satır onay gerekir. */

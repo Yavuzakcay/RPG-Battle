@@ -12,7 +12,7 @@ import { lineageLine } from '../ui/lineageText';
 import { carriedWeight, carryLoad, type LoadLevel } from '../rules/carry';
 import { storedCarryRule } from '../ui/carrySetting';
 import { sheetAvatar } from '../battle/avatar';
-import { newCharacter, characterProblems, type SavedCharacter } from '../rules/builder';
+import { newCharacter, characterIssues, type CharacterIssue, type SavedCharacter } from '../rules/builder';
 import { deriveStats } from '../rules/stats';
 import { currentStatus, defaultDiePlan, fontOfMagicStatus, fullStatus, hitDiceLeftBy, isRested, longRestStatus, magicalCunningStatus, recoveryOptions, shortRestStatus } from '../rules/characterRest';
 import { subclassMissing } from '../rules/subclasses';
@@ -211,9 +211,9 @@ function heroicShown(c: SavedCharacter): boolean {
   try { return hasHeroic(currentStatus(c.sheet, c.status)); } catch { return false; }
 }
 
-function CharacterCard(props: { c: SavedCharacter; children?: React.ReactNode; rest?: React.ReactNode }) {
+function CharacterCard(props: { c: SavedCharacter; /** Görev OLUSTURUCU-YUVA-HATASI: ilk sorunun adımına ve yuvasına götürür. */ onFix?: (x: CharacterIssue) => void; children?: React.ReactNode; rest?: React.ReactNode }) {
   const { sheet } = props.c;
-  const problems = characterProblems(props.c);
+  const problems = characterIssues(props.c);
   let line = '';
   try {
     const d = deriveStats(sheet);
@@ -233,7 +233,9 @@ function CharacterCard(props: { c: SavedCharacter; children?: React.ReactNode; r
         {/* Görev K5: kural açıkken yük eşiği aşıldıysa uyarı rozeti (eski kayıt açılır, engellenmez). */}
         {((lvl) => lvl !== 'ok' && <small className="carry-badge error">⚖ {t().carry.level[lvl]} ({carriedWeight(sheet)} lb)</small>)(carryLevel(sheet))}
         {(sheet.weaponMasteries ?? []).length > 0 && <small>{t().player.cardMastery(masteryList(sheet))}</small>}
-        {problems.length > 0 && <small className="error">{t().common.problems(problems.length)}</small>}
+        {problems[0] && (props.onFix
+          ? <button type="button" className="danger card-fix" title={problems.map((x) => x.text).join('\n')} onClick={() => props.onFix?.(problems[0]!)}>{t().common.problems(problems.length)} · {t().common.fix} ›</button>
+          : <small className="error">{t().common.problems(problems.length)}</small>)}
         {subclassMissing(sheet.classId, sheet.subclassId) && <small className="error">{t().content.missing(sheet.subclassId ?? '')}</small>}
         {alignmentEnabled() && <Suspense fallback={null}><AlignmentBadge value={props.c.hizalanma} /></Suspense>}
         {/* SD8 eki: zar seçimi karakter oluşturucunun son ekranında (karakter kaydında `zar`). */}
@@ -409,7 +411,7 @@ function MasteryDrills(props: { c: SavedCharacter; before: string[]; onUpdate: (
 }
 
 export function PlayerScreen(props: {
-  characters: SavedCharacter[]; onEdit: (c: SavedCharacter) => void; onDelete: (id: string) => void;
+  characters: SavedCharacter[]; onEdit: (c: SavedCharacter, fix?: CharacterIssue) => void; onDelete: (id: string) => void;
   onBack: () => void; onUpdate?: (c: SavedCharacter) => void;
   /** Kuyruk KQ4 CK1: notlar, karakter kâğıdı ve JSON içe aktarma (listeyi günceller). */
   onNotes?: (c: SavedCharacter) => void; onSheet?: (c: SavedCharacter) => void; onAdd?: (list: SavedCharacter[]) => void;
@@ -459,7 +461,7 @@ export function PlayerScreen(props: {
           {imp.msg && !imp.pending && <p className="mute" role="status">{imp.msg}</p>}
           {props.characters.length === 0 && <p className="empty-state">{L.player.empty}</p>}
           {props.characters.map((c) => (
-            <CharacterCard key={c.id} c={c} rest={props.onUpdate ? <RestPanel c={c} onUpdate={props.onUpdate} /> : null}>
+            <CharacterCard key={c.id} c={c} onFix={(x) => props.onEdit(c, x)} rest={props.onUpdate ? <RestPanel c={c} onUpdate={props.onUpdate} /> : null}>
               <button onClick={() => props.onEdit(c)}>{L.common.edit}</button>
               {props.onSheet && <button className="ghost" onClick={() => props.onSheet?.(c)}>{L.sheet.button}</button>}
               {/* ARAYUZ-SADE-4: seyrek eylemler (notlar, sil) "Diğer" katında; silme onayı aynen. */}
