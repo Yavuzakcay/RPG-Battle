@@ -1,5 +1,5 @@
 /**
- * Kuyruk 42: 13 geçmiş (SRD'nin 4'ü + 9 özgün; dokuzuncusu Korsan, GECMIS-GUNCELLE). Kural yapısı, beceri kapsamı ve çökme duman testi.
+ * Kuyruk 42: 14 geçmiş (SRD'nin 4'ü + 10 özgün; dokuzuncusu Korsan, GECMIS-GUNCELLE; onuncusu Yetim, GECMIS-YETIM). Kural yapısı, beceri kapsamı ve çökme duman testi.
  */
 import { describe, expect, it } from 'vitest';
 import { backgrounds, backgroundById, backgroundSkills, bonusesOf, originFeatOf } from './backgrounds';
@@ -11,8 +11,8 @@ import { SKILLS, type Skill } from './skills';
 const ORIGIN = ['alert', 'magic-initiate', 'savage-attacker', 'skilled'];
 
 describe('Kuyruk 42: geçmişler', () => {
-  it('13 geçmiş; SRD\'nin 4\'ü aynı, 9 özgün; her birinde 3 yetenek, SRD köken feat\'i, 2 beceri, alet, TR/EN tanım', () => {
-    expect(backgrounds.length).toBe(13);
+  it('14 geçmiş; SRD\'nin 4\'ü aynı, 10 özgün; her birinde 3 yetenek, SRD köken feat\'i, 2 beceri, alet, TR/EN tanım', () => {
+    expect(backgrounds.length).toBe(14);
     expect(backgrounds.filter((b) => !b.ozgun).map((b) => b.id)).toEqual(['acolyte', 'criminal', 'sage', 'soldier']);
     for (const b of backgrounds) {
       expect(new Set(b.abilities).size, b.id).toBe(3);
@@ -37,6 +37,12 @@ describe('Kuyruk 42: geçmişler', () => {
       expect(s('tuccar')).toContain('Khadyrga');
     }
   });
+  it('GECMIS-YETIM: Yetim kaydı; kıtası yok (kıtadan bağımsız), öbür özgün geçmişlerin kıtası var', () => {
+    expect(backgroundById('yetim')).toMatchObject({ ozgun: true, name: { tr: 'Yetim', en: 'Orphan' }, abilities: ['dex', 'con', 'cha'], feat: 'skilled',
+      skills: ['insight', 'stealth'], tool: { tr: "Aşçı takımı (Cook's Utensils)", en: "Cook's Utensils" } });
+    expect(backgroundById('yetim')!.srd).toBeUndefined();
+    expect(backgrounds.filter((b) => b.ozgun && !b.kita).map((b) => b.id)).toEqual(['yetim']);
+  });
   it('18 becerinin her biri en az bir geçmişte', () => {
     const covered = new Set(backgrounds.flatMap((b) => b.skills));
     expect([...Object.keys(SKILLS)].filter((s) => !covered.has(s as Skill))).toEqual([]);
@@ -53,7 +59,7 @@ describe('Kuyruk 42: geçmişler', () => {
     expect(newCharacter('x').sheet.backgroundId).toBe('soldier');
     expect(backgroundById(undefined)).toBeUndefined();
   });
-  it('duman testi: 13 geçmiş × 12 sınıf × 2 seviye (312 ≥ 180 kombinasyon; ırklar dönerek) çökmez, köken feat\'i kilitli', () => {
+  it('duman testi: 14 geçmiş × 12 sınıf × 2 seviye (336 ≥ 180 kombinasyon; ırklar dönerek) çökmez, köken feat\'i kilitli', () => {
     let n = 0;
     for (const b of backgrounds) {
       for (const [ci, cls] of classes.entries()) {

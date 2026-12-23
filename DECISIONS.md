@@ -2,11 +2,12 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
-## MAHSER-YOL-A PR3b: yedi iblis kadrosu (2026-12-23; kural sürümü 171 ve kayıt sürümü 44 aynı; ölçümler 170'te)
+## MAHSER-YOL-A PR3b: yedi iblis kadrosu (2026-12-23; kural sürümü 173 ve kayıt sürümü 44 aynı; ölçümler 170'te)
 
 - **Kapsam (kullanıcı kararı):** Haris, Hasid, Gazab, Atalet, Semiz, Fettan, Cebin kâğıt boss oldu (`data/kagit-dusmanlar.json`); her kadroda üç SRD refakatçisi, en güçlüsü Balor, ve bir hayvan. Hodbin tek savaşır (+150 can, turda 1 efsanevi vuruş). Melekler ve Yavuz'un yeni kadrosu sıradaki PR'da.
 - **Sonuç (100 tohum, hedef %5–15):** Haris %12, Hasid %12, Gazab %10, Semiz %5, Fettan %8, Cebin %6; Hodbin %4, kabul edildi. Ayarlar, hasar payları ve süreler `DENGE.md`.
-- **Atalet: ölçüm geçici.** Kırılan Wall of Ice'ın donuk havası motorda duvar sayılıyor, savaşlar kilitleniyor. Düzeltme 173'te, ayrı işte; birleşince 100 tohumla yeniden ölçülür, gerekirse tek ayar turu.
+- **Atalet: ölçüm geçici.** Kırılan Wall of Ice'ın donuk havası motorda duvar sayılıyor, savaşlar kilitleniyor. Düzeltme 173'te birleşti.
+- **Doğrulama turu (kullanıcı kararı):** 172 ve Sanctuary düzeltmesi (174) de birleşince 16 kadronun hepsi güncel sürümde 100'er savaşla yeniden ölçülür; hedef dışına çıkana en çok bir ayar turu.
 - **Cebin'in Elmas Kabuğu 10 → 8:** 10'da isabetlerin %60'ı 0 hasar veriyordu (uyarı sınırı %50), 8'de %24.
 - **Yapay zekâ (yalnız `canavarTabani` olan kâğıt):** saldırabilecekken dostuna destek için hamle harcamaz; "saldırabilir" yalnız 170'in bağışıklık süzgecinden geçen vuruşları sayar, hepsi boşaysa destek serbesttir. Önünde duvar varken hasarsız zayıflatmayı tekrarlamaz: duvarı kırar ya da yer değiştirir.
   Yukarı yuva yalnız en iyi iki büyüde denenir (süre).
@@ -15,7 +16,33 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Kalan bulgular (düzeltilmedi):** Sanctuary menzil körlüğü (`commands.ts` `sanctuaryCheck` menzilden önce); son parti üyesi taraf değiştirince savaşın bitmemesi. İkisi de `DENGE.md`'de.
 - **Süre sınırı:** Cebin ≈315 ms ortalamayla (tahmin, yavaş makine; sınır 250) işaretli. Atalet'inki de aşıyor, 173'ten sonra yeniden ölçülecek.
 - **Görsel:** yedi jeton `boss-gorsel.json` `mahser` bölümünden bağlandı, dosyalara dokunulmadı; galeri "bağlanmamış" sayısı 66 − 7 = 59.
-- **Doğrulama:** typecheck, 1026 ilgili test, build (ana parça 466,47 kB / 500). Tam `npm test` çalıştırılmadı; `check:harita` ve `check:ses`: dokunulmadı.
+- **Doğrulama:** typecheck, 1114 ilgili test, build (ana parça 467,22 kB / 500). Tam `npm test` çalıştırılmadı; `check:harita` 166/166, `check:ses` 15/15.
+## GECMIS-YETIM: kıtadan bağımsız yeni geçmiş Yetim (2026-12-23; yalnız veri ve metin, kural ve kayıt sürümü değişmedi)
+
+- **Yeni geçmiş (kullanıcı):** Yetim / Orphan (`yetim`, özgün, 14. geçmiş): DEX/CON/CHA, Skilled, Insight + Stealth, Cook's Utensils. Metinler ve hizalanma satırı kullanıcının verdiği gibi.
+- **Kıta yok (kullanıcı kararı):** Yetim her yerden olabilir, `kita` yazılmadı. Alan tipte zaten isteğe bağlıydı (SRD geçmişlerinde de yok). Kodda `kita`yı okuyan, ona göre süzen ya da
+  sıralayan yer yok; Serüven başlangıcı ırktan gelir (`irkBaslangic`). İleride kıtaya göre süzen bir liste yazılırsa kıtasız geçmişi hep gösterir (`src/rules/backgrounds.ts` notu).
+- **Öneri aynı:** oluşturucunun önerdiği geçmişler dört SRD geçmişi (`data/onerilen-baslangic.json` `adaylar`); özgün geçmişler orada yok, Yetim de eklenmedi.
+- **Kayıtlı karakter:** başlangıcı aynen kalır (`sameSources`, 14 geçmişte sınanır).
+- **Dağılım (72.618 kombinasyon, ×0,7; yalnız rapor):** True Neutral %25,8 → %26,1; en az bir ekseni ±100 başlayan %5,6 → %5,4. Dokuz etiketin hepsi görülüyor (en az Lawful Evil, %1,0).
+- **Doğrulama:** typecheck, ilgili 30 test dosyası (362 test) ve build geçti; `check:harita` 166/166 (v1 92, v2 74), `check:ses` 15/15. Tam `npm test` çalıştırılmadı.
+
+## YZ-DONUK-HAVA: donuk hava duvar değildir, yapay zekânın kilit kırıcısı (2026-12-23; kural sürümü 173, kayıt sürümü 44 aynı)
+
+- **Belirti:** Wall of Ice kuran yaratıkla (Ice Devil) savaşlar 40 turda bitmiyordu; iki taraf da turunu boş geçiyordu.
+- **Kök neden motordaydı:** kırılan panelin yerinde kalan donuk hava, büyünün kitap kaydındaki `solid` yüzünden hâlâ katı duvar sayılıyordu: geçilmez, kırılamaz, görüşü keser. Yapay zekâ girmek istese de motor reddediyordu.
+- **Motor düzeltmesi (kullanıcı onayı):** 173+ savaşta alanın kendi kuralı kitap kaydının önündedir (`donukHavaSurum.ts` `duvarKurali`; `movement.ts` `solidWallAt`, `climbing.ts` `surfaceClass`). Donuk hava SRD'deki gibi geçilir. Hasar, CON kurtarması ve süre aynı.
+- **Kilit kırıcı eklendi, çünkü düzeltmeden sonra kilit kaldı** (standart parti 40 savaşın 26'sı bitmiyordu): Ice Devil kendi duvarının arkasında onlarca tur bekliyor, parti her tur en yakın paneli dövüyordu.
+  - Art arda 2 tur düşmana hasar veremeyen ve yaklaşamayan yaratık (`Combatant.kilitTur`) düşmana en ucuz yolu arar; yolu kesen paneli kırar. Kendi tarafının duvarı dahil.
+  - Paneller ve beklenen alan hasarı yolun maliyetidir. En kötü zarda öleceği yola, lava ve yapay zekânın yasak saydığı zemine girmez. Sayılar `data/yapay-zeka.json` `k173`.
+  - Düşmana hasar verince ya da yalnız saldırı zarı atınca veya kurtarma attırınca sayaç silinir (kullanıcı kararı: sıradan ıskalama kilit değildir); yalnız yaklaşmak sayacı artırmaz ama silmez.
+  - İyileştirmeyle ya da yakalamadan kurtulmaya çalışarak geçen tur sonuçsuz sayılır; bugünkü hâli kabul (kullanıcı kararı).
+- **Maliyet tartma (görevin 2. maddesi) eklenmedi:** motor düzeltmesi ve kilit kırıcıdan sonra ona bağlı kilit kalmadı. Kilitli olmayan yaratık donuk havayı eskisi gibi tartar (durduğu yerde risk 20). Tek ek: beklenen alan hasarı canını bitirecek yola girmez (`olumculYol`; Spike Growth gibi alanlarda da).
+- **Donuk hava bölüm başınadır, SRD ile uyumlu (kullanıcı kararı):** her kırık panel ayrı alan kalır; donuk hava kırılan 10 ft'lik bölüm başınadır, bölüm başına turda bir kurtarma.
+- **Sürüm:** 172 YZ-DUVAR-ZAMAN'a ayrıldı. 172 ve altı aynen; Çöl, Kale, Mağara, Orman'da 160–171 imzaları (5 ft ve 3 ft, 96 imza) altınla aynı.
+- **Ölçüm:** `harita/belgeler/DENGE.md` "Not: YZ-DONUK-HAVA": standart partide bitmeyen 39/40 → 2/40, büyücü partisinde 11/40 → 0/40. Duvarsız 40 savaşın 39'u 171 ile birebir aynı, birinde kazanan ve tur sayısı aynı.
+- **Karar süresi değişmedi:** ×4 telefon tahmini ortalama 140 ms (sınır 250); en uzun karar 171'de de 173'te de yaklaşık 6 sn (sınır 1,5 sn, tutmuyor): bilinen, bu işi engellemez; hızlandırma ayrı iş.
+- **Doğrulama:** typecheck; `src/battle/donukHava173.test.ts` ve duvar, yapay zekâ, oda, Serüven, kayıt sürümü, modül başlatma testleri yeşil; build (ana parça 466,47 kB / 500). Tam `npm test` çalıştırılmadı; `check:harita` 166/166 geçti (bir ekran görüntüsü zaman aşımına düşüp yeniden denemede geçti), `check:ses` 15 kontrol, 0 hata.
 
 ## KARA-MALEK-2: Kara'nın kilidi ve dinlenmesiz zincir kurulumu (2026-12-23; yalnız veri ve ölçüm aracı, kural ve kayıt sürümü aynı)
 

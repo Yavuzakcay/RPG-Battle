@@ -6,6 +6,7 @@ import { kabukIzi } from './elmasKabuk';
 import { omegaYzOn } from './omegaYzSurum';
 import { s161On } from './s161Surum';
 import { yzBagisikOn } from './yzBagisikSurum';
+import { kilitDenedi, kilitSay } from './kilitSayaci';
 import { submerged } from './underwaterCore';
 import { dalisSpec } from './dalisCore';
 import { b94On, weaponBase } from './b94Surum';
@@ -458,7 +459,7 @@ function kapiBase(map: NonNullable<BattleState['map']>, stage: KapiKademe): Kapi
 }
 
 export function applyEvent(state: BattleState, event: BattleEvent): BattleState {
-  return syncKarar101(state, syncGroupCarry(syncUnconsciousProne(state, applyEventCore(state, event)), event), event);
+  return kilitDenedi(syncKarar101(state, syncGroupCarry(syncUnconsciousProne(state, applyEventCore(state, event)), event), event), event);
 }
 
 /**
@@ -761,6 +762,8 @@ function applyRaw(state: BattleState, event: BattleEvent): BattleState {
         const { turIzi: _i, ...rest } = c;
         next = { ...next, combatants: { ...next.combatants, [c.id]: rest } };
       }
+      // YZ-DONUK-HAVA (173+): kilit sayacı (hasar vermeden ve yaklaşmadan biten tur).
+      next = kilitSay(next, event.actorId, event.nextActorId);
       if (ender?.rage?.refreshed) next = withCombatant(next, ender.id, { rage: { ...ender.rage, refreshed: false } });
       // Kuyruk 19 (11–20): "geçerli turun sonuna dek" süren etkiler (Superior Hunter's Defense) biten turla biter.
       for (const c of Object.values(next.combatants)) {

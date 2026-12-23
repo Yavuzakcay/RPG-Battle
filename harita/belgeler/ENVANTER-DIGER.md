@@ -38,7 +38,7 @@ Not: CLAUDE.md "Bilinen eksikler" tablosundaki "Relentless Endurance, Luck, Ston
 
 | Kaynak | ÇALIŞIR | KISMİ | YOK | SAVAŞ DIŞI | Not |
 |---|---|---|---|---|---|
-| Geçmişler (4 SRD + 9 özgün) | 13 | 0 | 0 | 0 | Savaşa etkisi köken feat'i ve beceriler; `backgrounds.ts` |
+| Geçmişler (4 SRD + 10 özgün) | 14 | 0 | 0 | 0 | Savaşa etkisi köken feat'i ve beceriler; `backgrounds.ts` |
 | Feat'ler (17 SRD) | 17 | 0 | 0 | 0 | `class-features.json` `feats` hepsi `ok`; Boon'lar Kuyruk 19 `boons.ts` |
 | Silah ustalıkları (8) | 6 | 2 | 0 | 0 | Push yakın dövüşte yalnız eylemin son saldırısında; büyü saldırıları Sap/Vex'e bakmaz |
 
