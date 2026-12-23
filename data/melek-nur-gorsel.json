@@ -1,12 +1,12 @@
 {
- "_not": "KESIM-MELEK-NUR(-2): sekiz melek (`erdem` = hizalanma ekseni kimliği; ad ve unvan data/melek-adlari.json), Cuggul light kabilesi, Dragonborn ara formu, iblis Cebin ve armadillosu; node scripts/melek-nur-kesim.mjs üretir (kaynak depo dışı assets-ham/), elle düzenlenmez. Yalnız kesim: stat yok, oyuna bağlı değil (`bagli: false`); geliştirici galerisinde \"Bağlanmamış\" (npm run dd-gorsel). Cuggul evreleri aynı ölçekte; `figur` 512 karedeki figürün boyu.",
+ "_not": "KESIM-MELEK-NUR(-2): sekiz melek (`erdem` = hizalanma ekseni kimliği; ad ve unvan data/melek-adlari.json), Cuggul light kabilesi, Dragonborn ara formu, iblis Cebin ve armadillosu; node scripts/melek-nur-kesim.mjs üretir (kaynak depo dışı assets-ham/), elle düzenlenmez. Yalnız kesim: stat yok; oyuna bağlı olmayan `bagli: false`; geliştirici galerisinde \"Bağlanmamış\" (npm run dd-gorsel). Cuggul evreleri aynı ölçekte; `figur` 512 karedeki figürün boyu.",
  "melek": {
   "melek-gayret": {
    "dosya": "boss/melek-gayret.webp",
    "erdem": "gayret",
    "hayvan": "sahin",
    "kaynak": "melek-adalet-sahin.jpg",
-   "bagli": false,
+   "bagli": true,
    "boyut": [
     512,
     512
@@ -23,7 +23,7 @@
    "erdem": "merhamet",
    "hayvan": "gazel",
    "kaynak": "melek-merhamet-gazel.jpg",
-   "bagli": false,
+   "bagli": true,
    "boyut": [
     512,
     512
@@ -40,7 +40,7 @@
    "erdem": "sevgi",
    "hayvan": "yunus",
    "kaynak": "melek-umut-yunus.jpg",
-   "bagli": false,
+   "bagli": true,
    "boyut": [
     512,
     512
@@ -57,7 +57,7 @@
    "erdem": "iffet",
    "hayvan": "kugu",
    "kaynak": "melek-sevgi-kugu.jpg",
-   "bagli": false,
+   "bagli": true,
    "boyut": [
     512,
     512
@@ -74,7 +74,7 @@
    "erdem": "itidal",
    "hayvan": "fil",
    "kaynak": "melek-sabir-fil.jpg",
-   "bagli": false,
+   "bagli": true,
    "boyut": [
     512,
     512
@@ -91,7 +91,7 @@
    "erdem": "tevazu",
    "hayvan": "tavus",
    "kaynak": "melek-tevazu-tavus.jpg",
-   "bagli": false,
+   "bagli": true,
    "boyut": [
     512,
     512
@@ -125,7 +125,7 @@
    "erdem": "comertlik",
    "hayvan": "yarasa",
    "kaynak": "melek-comertlik-yarasa.jpg",
-   "bagli": false,
+   "bagli": true,
    "boyut": [
     512,
     512

@@ -12,6 +12,34 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Başka yer yok:** eski yazılı logo yalnız statik açılış karelerindeydi. Dungeondex vitrini zaten yazısız logoyu kullanır; ikon ve favicon kapsam dışı.
 - **Görüntüler:** `docs/sabah/acilis-yazi/`.
 
+## TARAF-KILIDI: özgür üyesi kalmayan taraf her tur yeniden kurtarma atar (2026-12-23; kural sürümü 175, kayıt sürümü 44 aynı)
+
+- **Belirti:** bir tarafın ayaktaki son üyesi Dominate ya da Charm Person ile karşı tarafa geçince savaş bitmiyordu. `winnerOf` onu asıl tarafında ayakta sayıyor, yapay zekâ dost görüyordu; iki taraf da turunu boş geçiyordu (Dominate'te 10 tur, Charm Person'da 1 saat).
+- **Kural (kullanıcı kararı; ev kuralı, SRD'de yok):** bir tarafın ayakta ve özgür üyesi kalmamışsa, karşı tarafın yönettiği her üyesi kendi turunun sonunda yönetim etkisinin kurtarmasını yeniden atar. Başarırsa etki biter, asıl tarafına döner, savaş sürer. Kurtulana dek yinelenir. Önceki "ayakta sayma" önerisi uygulanmadı.
+- **Aynı yetenek ve DC, olağan avantaj/dezavantaj:** etkinin öbür tekrar kurtarmalarıyla aynı hesap, büyülerde Magic Resistance dahil. Dominate ve Charm Person'ın "büyücü ya da dostları onunla dövüşüyorsa avantajlı" kuralı burada yok: kilitte kimse onunla dövüşmez (Claude'un yorumu; kullanıcı kabul etti, 2026-12-23).
+- **Kapsam:** Dominate Beast/Person/Monster, Charm Person, Aboleth Dominate Mind, paket `kontrolEt` (Diriltme Öğretisi, Ring of Elemental Command) ve zihin atlama (Mora'nın Zihin Bükücü'sü). Taranan etkilerin hepsinde yetenek ve DC var; kurtarması olmayan etki çıkmadı.
+- **Zihin atlamada ek değişiklik:** 174'e dek konak asıl tarafını ayakta tutmuyordu, partinin son özgür üyesine atlayan Mora savaşı o anda kazanıyordu. 175'te konak ayakta sayılır ve her tur sonunda kurtarma atar. Kurtulunca zihin bedenine döner; Mora sonraki turunda yeniden atlayabilir. Yani Zihin Bükücü son özgür üyeye atlayınca savaşı artık o anda bitirmez; bu, kullanıcının TARAF-KILIDI kararının kapsamında (kullanıcı onayı, 2026-12-23). Ölçüm: 30 savaşta parti galibiyeti 17 ↔ 17.
+- **Kapsam dışı:** ele geçirme (kendi kuralı), Old Friend kılığı (karşı tarafın yönetimi değil). Çağrılan yaratık ve masum özgür üye sayılmaz (`winnerOf` gibi). Kendi tur sonu kurtarması olan etki aynı turda ikinci kez atmaz.
+- **Günlük:** kurtarma satırı nedenini de yazar: "Dominate Person (yeniden kurtarma: partinin ayakta ve özgür üyesi kalmadı)" / "(repeated save: the party has no free member left standing)".
+- **Kod:** `src/battle/tarafKilidi.ts`; üye ölçütü `common.ts` `tarafiTutar`, etki `allegiance.ts` `yonetenEtki`. Yetenek ve DC etkide yoksa 175+ `yonetimSave` olarak yazılır. Yeni olay türü yok.
+- **Ölçüm** (`harita/belgeler/DENGE.md`): sıradan savaşta 175 ↔ 174, 60 savaşın 60'ı aynı. Fettan kadrosu, 30 savaş: bitmeyen 0 → 0, sonuçların hepsi aynı (kilit hiç oluşmadı). Mora, 30 savaş: parti galibiyeti 17 → 17, ortalama tur 10,3 → 11,8.
+- **Sürüm:** 174 ve altı aynen; Çöl, Kale, Mağara, Orman'da 160–174 imzaları (5 ft ve 3 ft, 120 imza) altınla aynı.
+- **Doğrulama:** typecheck; savaş, arayüz, ekran, oda, uygulama, içerik ve kural testlerinin tamamı (613 dosya); build (ana parça 467,22 kB / 500); check:harita 166/166; check:ses 15 kontrol, 0 hata. Tam `npm test` (simülasyon ve veri testleri dahil) çalıştırılmadı.
+
+## MAHSER-YOL-A: yedi melek kadrosu ve Yavuz (2026-12-23; kural sürümü 174 ve kayıt sürümü aynı; ölçümler 173'te)
+
+- **Kapsam:** Yalın, Armağan, Candan, Rafet, Mahir, Mutedil, Duru kâğıt boss oldu; Yavuz yeni kadrosuyla ayarlandı. On altı Mahşer varlığının hepsi artık kayıtlı.
+- **Yavuz (kullanıcı kararı):** hedef %25–35 değil ≈%5 (kabul %3–8), en zor melek. 20. seviye iki turda da %0 verdi; 16. seviye +20 canla %3.
+- **Hafif kadro (kullanıcı kararı):** Armağan, Rafet, Mahir ve Yalın'ın en güçlü refakatçisi CR 10–11 bir göksele indi. Mahir'de Planetar çıktı (Claude): Sphinx of Valor'dan bir CR düşük ama hasarı üç kata yakındı. Armağan, Rafet ve Yalın'da ortalama CR 8,7.
+- **Sonuç (100 savaş, hedef %35–50):** Mahir %36, Candan %42, Mutedil %48, Yalın %49. **Ayar bekleyenler:** Duru %30, Rafet %31, Armağan %53; tur hakları bitti.
+- **Rafet:** hasarının %93'ü menzilli Şefkat Eli vuruşundan. Bütün düğmeler en altta; sonraki adım kullanıcının kararı.
+- **Efsanevi hak 0:** yalnız `canavarTabani` olan kâğıtta geçerli ve tabanın efsanevi eylemlerini kapatır (`bossProfil.ts`); öbür kâğıtlarda en az 1 kaldı. Şu an yalnız Rafet kullanıyor.
+- **Ölçüm aracı (`katki.ts`):** partinin düştüğü tur (`YENILGI`) ve bossun hasarı eyleme göre (`EYLEM`).
+- **Süre sınırı (250 / 1500 ms, telefon tahmini):** Yavuz, Mahir, Candan ve Armağan aşıyor; Hodbin de 259 / 1585. Optimizasyon yapılmadı (kullanıcı kararı), doğrulama turunda yeniden ölçülür.
+- **Görsel:** yedi jeton bağlandı, dosyalara dokunulmadı; galeri "bağlanmamış" sayısı 59 − 7 = 52.
+- **Sıradaki:** 174'te doğrulama turu, 16 kadro × 100 savaş (172 beklenmez); Fettan yeniden ayarlanır, Atalet kesinleşir.
+- **Doğrulama:** typecheck, 553 ilgili test, build (ana parça 467,22 kB / 500). Tam `npm test` çalıştırılmadı; `check:harita` 166/166, `check:ses` 15/15.
+
 ## SANCTUARY-MENZIL: geçersiz saldırı korumaya ulaşmaz, koruma her saldırıda sorulur (2026-12-23; kural sürümü 174, kayıt sürümü 44 aynı)
 
 - **Belirti:** Sanctuary türü korumada (SRD Sanctuary, Fettan'ın Taçlı Dokunulmazlık'ı) WIS kurtarması menzil denetiminden önce atılıyordu. Yapay zekânın kuru denemesinde menzil dışı saldırı korumaya takılıp "geçerli" görünüyor, gerçek hamle reddediliyor, tur boşa gidiyordu. Ayrıca birçok saldırı yolu korumayı hiç sormuyordu.

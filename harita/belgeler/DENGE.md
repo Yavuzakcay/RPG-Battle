@@ -2,6 +2,22 @@
 
 5. seviye 5 kişilik parti (Bor, Mira, Tavi, Sela, Kael), her senaryo 200 savaş, tohum 1–200, iki taraf da yapay zekâ ile. Komut: `npm run sim -- 200`. Hedef: parti galibiyeti %60–80. Canavar sayıları ve değerleri değiştirilmedi.
 
+## Not: TARAF-KILIDI (2026-12-23, kural sürümü 175) — sonuçlar aynı, Mora savaşı biraz uzuyor
+
+Bir tarafın özgür üyesi kalmayınca yönetilen üyesi her tur sonunda yeniden kurtarma atar.
+
+| | 174 | 175 |
+|---|---:|---:|
+| Sıradan savaş, 4 senaryo (Çöl ve Orman 3 ft ile), 60 savaş | – | 60/60 birebir aynı |
+| Fettan kadrosu (30 savaş): bitmeyen | 0 | 0 |
+| Fettan kadrosu: parti kazandı | 10 (%33) | 10 (%33), 30 savaşın 30'u aynı |
+| Mora (`sim:boss -- --boss mora`, Normal, 20. seviye, tohum 1–30): parti kazandı | 17 (%57) | 17 (%57) |
+| Mora: ortalama tur | 10,3 | 11,8 |
+
+- Fettan'ın 30 savaşında kilit durumu hiç oluşmadı; kural orada sonucu değiştirmiyor.
+- Mora partinin son özgür üyesine atlayınca artık hemen kazanmıyor; kazanma sayısı 30 savaşta değişmedi.
+- Kilit sahnesi (son düşman Charm Person altında, iki tarafı yapay zekâ oynar): 174'te 20 turda çözülmüyor, 175'te çözülüyor (`src/battle/tarafKilidi.test.ts`).
+
 ## Not: SANCTUARY-MENZIL (2026-12-23, kural sürümü 174) — sıradan savaş aynı, Fettan kadrosu kolaylaştı ⚠
 
 Geçersiz saldırı artık korumaya ulaşmadan reddediliyor; yapay zekâ menzil dışı yakın dövüş saldırısını seçip turunu boşa harcamıyor. Koruma ayrıca saldırı zarı atan ya da hedefli hasarlı büyü yapan her yolda soruluyor (fırsat saldırısı, efsanevi eylem, tepki…).
@@ -21,6 +37,32 @@ Geçersiz saldırı artık korumaya ulaşmadan reddediliyor; yapay zekâ menzil 
 - Yeni koruma yolları kazananı değiştirmedi: kazanılan tohumlar aynı (1, 5, 6, 7, 10, 14, 23, 25, 28, 30).
 
 **Sıradan savaş, 174 ↔ 173** (standart parti, 5. seviye, 10 tohum; olay imzası): Çöl, Orman (5 ft ve 3 ft), Kale, Mağara (iki ızgarada aynı): 60 savaşın 60'ı birebir aynı.
+
+## MAHSER-YOL-A: yedi melek kadrosu ve Yavuz (2026-12-23; kural sürümü 173)
+
+100 savaş (tohum 1–100), Normal, 4 kişilik 20. seviye parti (`k18-fighter`), Açık Buzul. Hedef: melek %35–50, Yavuz ≈%5 (kabul %3–8, en zor melek). "Tek başına" 50 savaş. Bitmeyen savaş kayıp sayılır.
+"sv" bossun kendi sınıf seviyesidir. Partinin düştüğü tur: ortanca (en erken–en geç). Süre: bossun kararları, telefon tahmini (ort. / en uzun ms; sınır 250 / 1500), başka ölçüm koşmazken, 4 savaş; aynı koşulda Hodbin 259 / 1585 (PR3b'de 235 / 1425).
+
+| Boss | Ayar | Parti kazandı | Tek başına | Bitmeyen | Partinin düştüğü tur | Bossun hasar payı | Refakatçilerin payı | Refakatçi ort. CR | Bossun düştüğü savaş | Karar süresi |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Yavuz | +20 can, 16. sv | **%3** hedefte | %26 | 0 | 4. (3–9) | %82 | Sphinx of Valor %9, Sphinx of Lore %7, Couatl %1 | 10,7 | 3 | 295 / 1332 ⚠ |
+| Duru | −100 can, 16. sv | **%30** ⚠ ayar bekliyor | %100 | 0 | 5. (4–20) | %56 | Planetar %36, Guardian Naga %6, Unicorn %1 | 10,3 | 37 | 211 / 982 |
+| Rafet | −200 can, 11. sv, efsanevi hak 0 | **%31** ⚠ ayar bekliyor | %94 | 0 | 10. (5–25) | %80 | Deva %10, Sphinx of Lore %9, Unicorn %1 | 8,7 ⚠ | 31 | 151 / 721 |
+| Mahir | −200 can, 17. sv | **%36** hedefte | %98 | 0 | 7. (5–17) | %65 | Deva %16, Sphinx of Valor %16, Couatl %2 | 10,3 | 37 | 257 / 1902 ⚠ |
+| Candan | −110 can, 20. sv | **%42** hedefte | %100 | 0 | 6. (3–15) | %42 | Planetar %42, Deva %14, Couatl %2 | 10,0 | 51 | 276 / 1369 ⚠ |
+| Mutedil | taban, 20. sv | **%48** hedefte | %100 | 3 | 8. (5–27) | %24 | Planetar %53, Sphinx of Lore %17, Couatl %2 | 10,3 | 49 | 110 / 1136 |
+| Yalın | −50 can, 14. sv | **%49** hedefte | %100 | 1 | 8. (4–26) | %43 | Deva %27, Sphinx of Lore %22, Unicorn %3 | 8,7 ⚠ | 50 | 96 / 1199 |
+| Armağan | −180 can, 12. sv | **%53** ⚠ ayar bekliyor | %100 | 0 | 6. (5–23) | %46 | Deva %25, Sphinx of Lore %23, Unicorn %5 | 8,7 ⚠ | 55 | 308 / 2420 ⚠ |
+
+- **Sıralama:** en zor melek Yavuz (%3); hedeflendiği gibi. Tablo zordan kolaya sıralı.
+- **Yavuz 20. seviyede tutmadı:** can eki 0 ve −100 ile 30'ar savaşta %0 (parti ortalama 2–3. turda düşüyor); ek turda 16. seviye.
+- **Hafifletilen kadrolar (kullanıcı kararı):** Armağan'da Planetar → Deva, Yalın'da Planetar → Sphinx of Lore, Rafet'te Sphinx of Valor → Sphinx of Lore, Mahir'de Planetar → Deva (CR'si Sphinx of Valor'dan bir düşük ama hasarı üç kata yakın). ⚠: ortalama CR 10'un altında.
+- **Rafet:** ayarın ucunda (can eki ve seviye en altta, efsanevi eylemler kapalı; efsanevi eylemi açıkken 30 savaşta %3). Hasarının %93'i menzilli Şefkat Eli vuruşundan (1527 isabet, isabet başına 59): Solar'ın uçan kılıcının yerine geçen, 120 ft'ten iki vuruş.
+- **Duru:** −200 canla %73, −100 canla %30; ek tur hakkı kullanıldı.
+- **Mahir:** hafif kadroyla 17. seviyede 30 savaşta %27, 16'da %97 (9. seviye büyüsü Mass Heal gidiyor). Ek tur (17. sv, tek efsanevi eylem Radiant Teleport) %77 çıktı; 17. seviyeye dönüldü, 100 savaşta %36.
+- **Yalın'ın bitmeyen savaşları Sanctuary değil:** 20. seviyede bütün hasara direnç + yarı canın altında her tur iyileşme, kör edilen parti ve bossun Produce Flame'e dönmesi birlikte kilitliyordu. 14. seviyede ikisi de yok.
+- **Armağan:** %53; iki yeni tur ve ek tur kullanıldı (son ayar 30 savaşta %47'ydi).
+- **Bilgi:** 9. seviyede (kayıt sınırı 11) Armağan %53, Rafet %7 (30 savaş, 171, eski kadro).
 
 ## Not: YZ-DONUK-HAVA (2026-12-23, kural sürümü 173) — Ice Devil savaşları artık bitiyor
 
