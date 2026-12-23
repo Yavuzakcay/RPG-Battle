@@ -256,10 +256,10 @@ export function prisonerOutfit(avatar: Avatar, sheet: Pick<CharacterSheet, 'race
     : { ...avatar, outfit: 'mahkum' };
 }
 
-/** Canavar jetonu: `public/monsters/<id>.webp`; uyurken (varsa) `<id>-uyku.webp`. */
+/** Canavar jetonu: `public/monsters/<id>.webp`; uyurken kaydın `avatarUyku`su, yoksa (varsa) `monsters/<id>-uyku.webp`. */
 export function monsterAvatar(monster: Monster): Avatar {
   const words = monster.name.split(' ');
   const label = words.length > 1 ? `${words[0]?.[0] ?? ''}${words[1]?.[0] ?? ''}` : monster.name.slice(0, 2);
-  return { src: monster.avatar ?? `monsters/${monster.id}.webp`, asleepSrc: `monsters/${monster.id}-uyku.webp`, bg: '#6b2a2f', label, ...(monster.jetonOlcek ? { scale: monster.jetonOlcek } : {}) };
+  return { src: monster.avatar ?? `monsters/${monster.id}.webp`, asleepSrc: monster.avatarUyku ?? `monsters/${monster.id}-uyku.webp`, bg: '#6b2a2f', label, ...(monster.jetonOlcek ? { scale: monster.jetonOlcek } : {}) };
 }
 
