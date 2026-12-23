@@ -35,8 +35,11 @@ function targetsOf(state: BattleState, cmd: Command): string[] {
   return [...(cmd.targetId ? [cmd.targetId] : []), ...(cmd.targetIds ?? [])];
 }
 
-/** Sanctuary: korunan hedef varsa saldıranın save'i; başarısızsa `blocked` (komut çalışmaz, yalnızca bu olay). */
-export function sanctuaryCheck(state: BattleState, cmd: Command, rng: Rng): { events: BattleEvent[]; blocked: boolean; refused?: string } | null {
+/**
+ * Sanctuary: korunan hedef varsa saldıranın save'i; başarısızsa `blocked` (komut çalışmaz, yalnızca bu olay).
+ * `ret` (174+, SANCTUARY-MENZIL): komutun kendi ret nedeni; yalnız korunan hedefte sorulur, zardan ve "bu tur başka hedef" reddinden önce.
+ */
+export function sanctuaryCheck(state: BattleState, cmd: Command, rng: Rng, ret?: () => string | null): { events: BattleEvent[]; blocked: boolean; refused?: string } | null {
   if (!('actorId' in cmd)) return null;
   const attacker = state.combatants[cmd.actorId];
   if (!attacker) return null;
@@ -47,6 +50,8 @@ export function sanctuaryCheck(state: BattleState, cmd: Command, rng: Rng): { ev
     const t = state.combatants[id];
     const ward = t?.effects?.find((e) => e.sanctuary);
     if (!t || !ward?.sanctuary || t.side === attacker.side) continue;
+    const gecersiz = ret?.();
+    if (gecersiz) return { events: [], blocked: true, refused: gecersiz };
     if (v35 && attacker.sanctuaryLost?.turn === turnKey(state) && attacker.sanctuaryLost.ids.includes(t.id)) {
       return { events: [], blocked: true, refused: `${t.name} Sanctuary ile korunuyor: bu tur başka bir hedef seç.` };
     }

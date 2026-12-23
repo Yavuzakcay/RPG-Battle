@@ -88,6 +88,7 @@ import { stormStageEvents } from './stormStage';
 import { detachSelfEvents } from './attach';
 import { casterEndZoneEvents, casterTurnZoneEvents, movableZoneOf, repelPushEvents, zoneDriftEnterEvents, zoneDriftEvents, zoneTurnEvents } from './zones';
 import { bondEvents, curseSpellEvents, sanctuaryCheck } from './wards';
+import { sanctuaryMenzilOn } from './sanctuaryMenzilSurum';
 import { askChoice } from '../rules/choice';
 // Kuyruk S1: büyücüye bağlı alanlar (komut sonu kancası).
 import './anchorZones';
@@ -275,7 +276,9 @@ function executeBase(state: BattleState, cmd: Command, ctx: CommandContext, rng:
     spent = cost.event;
   }
   // Görev CLERIC: Sanctuary: korunanı hedef alan saldıran önce WIS save; başarısızsa saldırı/büyü boşa gider.
-  const sanct = spent ? sanctuaryCheck(state, cmd, rng) : null;
+  // Görev SANCTUARY-MENZIL (174+): önce komutun kendisi geçerli mi (kuru çalıştırma, sabit zar): menzil dışı saldırı korumaya ulaşmaz.
+  const ret = sanctuaryMenzilOn(state) ? () => { const r = executeCommand(state, cmd, ctx, () => 0.5); return r.ok ? null : r.error; } : undefined;
+  const sanct = spent ? sanctuaryCheck(state, cmd, rng, ret) : null;
   if (sanct?.refused) return fail(sanct.refused);
   // Kuyruk S1 (sürüm 40, `retargetOnly`): save'i kaçıran hemen yeni bir hedef seçer (seçim istemi) ya da saldırı/büyü
   // boşa gider (eylem ve slot harcanır).
