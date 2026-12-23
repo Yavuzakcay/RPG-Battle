@@ -29,7 +29,14 @@
   animation: splash-wing-open var(--wing-ms) cubic-bezier(0.3, 0.05, 0.25, 1) var(--wing-at) both,
     splash-mask-off 1ms linear calc(var(--wing-at) + var(--wing-ms)) both; }
 @keyframes splash-mask-off { from { -webkit-mask-size: 100% 100%; mask-size: 100% 100%; } to { -webkit-mask-size: 110% 100%; mask-size: 110% 100%; } }
-.splash-yazi { z-index: 8; opacity: 0; filter: drop-shadow(0 0 0.6vmin rgba(255, 196, 150, 0.28)); }
+/* Yazı görseli (Görev ACILIS-YAZI; public/logo/acilis-yazi.webp): açılış ve ana menü aynı dosyayı ve aynı sabit turuncu ışımayı
+   kullanır (geçişte yazı değişmesin; bu stil index.html'de gömülü, menüde de geçerli). Işıma yazının enine (--yazi-w) oranlı;
+   canlanmaz. Önce dar koyu gölge: menünün aydınlık arka planında harf kenarı okunur kalsın (koyu zeminde görünmez). */
+.logo-yazi { filter: drop-shadow(0 calc(var(--yazi-w) * 0.003) calc(var(--yazi-w) * 0.006) rgba(8, 6, 5, 0.85))
+  drop-shadow(0 0 calc(var(--yazi-w) * 0.008) rgba(255, 138, 48, 0.55))
+  drop-shadow(0 0 calc(var(--yazi-w) * 0.03) rgba(255, 98, 16, 0.42)); }
+.splash-yazi { --yazi-w: calc(var(--stage-w) * 0.74); z-index: 8; opacity: 0; }
+.splash.short .splash-yazi, .splash.reduced .splash-yazi { opacity: 1; animation: splash-fade-in 250ms ease-out both; }
 
 /* Zar (Görev L2): sahne 0×0 çapa (logodaki zarın yerinde), gövde preserve-3d, her yüz bir SVG üçgen div. */
 .splash-die-wrap { position: absolute; inset: 0; z-index: 5; pointer-events: none; }

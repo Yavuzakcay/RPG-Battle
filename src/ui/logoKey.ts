@@ -13,6 +13,13 @@ export const WHITE_MIN = 232;
 /** Alfa yumuşatma (Gauss σ, piksel). */
 export const ALPHA_SIGMA = 0.8;
 
+/**
+ * Yeşil perde anahtarı (Görev ACILIS-YAZI; `logo-yazi-draconic-tok.png`): yeşil fazlası G − max(R, B). `low` altı opak,
+ * `high` üstü saydam, arası doğrusal alfa; kapalı bölgeler (D'nin içi, & boşlukları) de aynı kuralla açılır. Yazının
+ * renkleri (demir grisi, turuncu) yeşil fazlası taşımaz.
+ */
+export const GREEN_KEY = { low: 24, high: 190 };
+
 export interface Raw { data: Uint8Array | Uint8ClampedArray; width: number; height: number; channels: number }
 
 const nearWhite = (d: Raw['data'], i: number): boolean => d[i]! > WHITE_MIN && d[i + 1]! > WHITE_MIN && d[i + 2]! > WHITE_MIN;
@@ -434,4 +441,30 @@ export function grayFaces(img: Raw, box: { x0: number; y0: number; x1: number; y
     out.push({ n: px.length, c: f([cx, cy]), corners: [f(c1), f(c2), f(c3)] });
   }
   return out;
+}
+
+/**
+ * Yeşil zemini saydam yapar, kenardaki yeşil karışımı söker (Görev ACILIS-YAZI): kenar pikselinin rengi zemin payı
+ * çıkarılarak geri hesaplanır, kalan yeşil fazlası max(R, B)'ye indirilir. `bg` zemin rengi (köşe ortalaması).
+ */
+export function keyGreen(img: Raw, bg: [number, number, number], key: { low: number; high: number } = GREEN_KEY): Raw {
+  const { width: w, height: h, channels: ch } = img;
+  const out = new Uint8Array(w * h * 4);
+  for (let p = 0; p < w * h; p++) {
+    const i = p * ch;
+    const c = [img.data[i]!, img.data[i + 1]!, img.data[i + 2]!];
+    const excess = c[1]! - Math.max(c[0]!, c[2]!);
+    const a = 1 - Math.min(1, Math.max(0, (excess - key.low) / (key.high - key.low)));
+    if (a <= 0) continue;
+    const [r, g, b] = c.map((v, k) => Math.max(0, Math.min(255, (v - (1 - a) * bg[k]!) / a))) as [number, number, number];
+    out.set([Math.round(r), Math.round(Math.min(g, Math.max(r, b))), Math.round(b), Math.round(a * 255)], p * 4);
+  }
+  return { data: out, width: w, height: h, channels: 4 };
+}
+
+/** Görünür piksellerde (alfa > 8) kalan yeşil: G, max(R, B)'yi `min`'den çok aşıyor (0 olmalı). */
+export function greenSpill(img: Raw, min = 6): number {
+  let n = 0;
+  for (let i = 0; i < img.data.length; i += 4) if (img.data[i + 3]! > 8 && img.data[i + 1]! - Math.max(img.data[i]!, img.data[i + 2]!) > min) n++;
+  return n;
 }

@@ -1,5 +1,5 @@
 {
- "note": "npm run logo (scripts/logo.ts) üretir; elle düzenlenmez. Kaynak assets-ham/logo/*.jpg. Kutular ve noktalar tuval oranı (0–1). Görsellerdeki yazı (\"DICE & HEX\") sabittir; oyun adı değişirse kaynak görsel yeniden üretilmelidir (APP_NAME yalnızca canlı metni değiştirir).",
+ "note": "npm run logo (scripts/logo.ts) üretir; elle düzenlenmez. Kaynak assets-ham/logo/*.jpg ve logo-yazi-draconic-tok.png (yazı). Kutular ve noktalar tuval oranı (0–1). Görsellerdeki yazı (\"DICE & HEX\") sabittir; oyun adı değişirse kaynak görsel yeniden üretilmelidir (APP_NAME yalnızca canlı metni değiştirir).",
  "method": {
   "whiteMin": 232,
   "erodePx": 1,
@@ -8,7 +8,7 @@
  "outputs": {
   "acilis": {
    "file": "public/logo/logo-acilis.webp",
-   "bytes": 114742,
+   "bytes": 83770,
    "width": 1800,
    "height": 1120
   },
@@ -563,14 +563,16 @@
    },
    "yazi": {
     "file": "public/logo/acilis-yazi.webp",
-    "bytes": 31908,
+    "bytes": 80990,
     "width": 1331,
-    "height": 171,
+    "height": 195,
+    "source": "logo-yazi-draconic-tok.png",
+    "greenSpill": 0,
     "box": {
-     "x": 0.13,
+     "x": 0.1301,
      "y": 0.7813,
      "w": 0.7397,
-     "h": 0.1532
+     "h": 0.1739
     }
    }
   }
