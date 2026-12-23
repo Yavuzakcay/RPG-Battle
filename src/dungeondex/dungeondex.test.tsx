@@ -61,7 +61,7 @@ describe('Dungeondex kataloğu', () => {
     // DUNGEONDEX-CILA K3: Celestial'ın 3 Göksel Uyanış seçeneği alt soy listesinden çıktı, Celestial tür kartında bölüm (41 → 38).
     expect(dex.altsoy).toHaveLength(38);
     expect(dex.feat).toHaveLength(17);
-    expect(dex.gecmis).toHaveLength(13); // GECMIS-GUNCELLE: + Korsan
+    expect(dex.gecmis).toHaveLength(14); // GECMIS-GUNCELLE: + Korsan; GECMIS-YETIM: + Yetim
     expect(dex.durum.map((e) => e.id).sort()).toEqual([...CONDITION_IDS].sort());
     // Yüklü her alt sınıf görünür (bulutta fikstür + bizim; yerelde 121, KANCA-122 B3: + Dalgıç).
     expect(dex.altsinif.map((e) => e.id).sort()).toEqual(classes.flatMap((c) => subclassesOf(c.id).map((s) => s.id)).sort());

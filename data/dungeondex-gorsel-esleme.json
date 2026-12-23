@@ -2057,7 +2057,8 @@
     "soylu": {"kaynak":"yedek","ref":"yedek:gecmis","durum":"yedek","ad":"Soylu","not":"kategori glifi"},
     "gezgin-ozan": {"kaynak":"yedek","ref":"yedek:gecmis","durum":"yedek","ad":"Soytarı","not":"kategori glifi"},
     "criminal": {"kaynak":"yedek","ref":"yedek:gecmis","durum":"yedek","ad":"Suçlu","not":"kategori glifi"},
-    "tuccar": {"kaynak":"yedek","ref":"yedek:gecmis","durum":"yedek","ad":"Tüccar","not":"kategori glifi"}
+    "tuccar": {"kaynak":"yedek","ref":"yedek:gecmis","durum":"yedek","ad":"Tüccar","not":"kategori glifi"},
+    "yetim": {"kaynak":"yedek","ref":"yedek:gecmis","durum":"yedek","ad":"Yetim","not":"kategori glifi"}
   },
   "durum": {
     "blinded": {"kaynak":"ikon","ref":"sprites/efekt-ikon-blinded.webp","durum":"var","ad":"Blinded","not":"ikon, CSS jeton filtresi"},

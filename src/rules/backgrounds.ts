@@ -1,6 +1,6 @@
 /**
  * Geçmişler (Görev G1; SRD 5.2.1 "Character Origins > Background Descriptions"): Acolyte, Criminal, Sage, Soldier;
- * Kuyruk 42 ve GECMIS-GUNCELLE: 9 özgün geçmiş (`ozgun`, SRD kaydı yok; aynı kural yapısı, köken feat'i SRD listesinden).
+ * Kuyruk 42, GECMIS-GUNCELLE ve GECMIS-YETIM: 10 özgün geçmiş (`ozgun`, SRD kaydı yok; aynı kural yapısı, köken feat'i SRD listesinden).
  * Veri `data/backgrounds.json` (SRD kaydı `data/srd/backgrounds.json`). Geçmiş üç yetenek (bonus yalnızca bunlara),
  * köken feat'i, iki beceri ve alet (yalnızca metin) verir. Geçmişi olmayan eski kayıtta serbest köken feat'i ve
  * bonus olduğu gibi kalır. Geçmiş değişince geçersiz kalan seçimler silinmez, sessizce yok sayılır (geri dönünce
@@ -18,7 +18,7 @@ export interface Background {
   srd?: string;
   /** Kuyruk 42: oyuna özgü geçmiş (SRD'de yok; kural yapısı SRD 5.2.1 geçmiş kuralıyla aynı). */
   ozgun?: boolean;
-  /** Kuyruk 42: hikâyesel bağlı Serüven kıtası (sayfa kimliği). */
+  /** Kuyruk 42: hikâyesel bağlı Serüven kıtası (sayfa kimliği). Yoksa kıtadan bağımsız (SRD geçmişleri, Yetim): kıtaya göre süzen her liste onu hep gösterir. */
   kita?: string;
   name: { tr: string; en: string };
   abilities: Ability[];
