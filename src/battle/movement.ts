@@ -69,6 +69,7 @@ import { isSwarm, swarmShareOk } from './swarmShare';
 import { karar104On } from './karar104Surum';
 import { ftToHex, hexToFt, adjacentFt, adjacentHexes, costHexes } from '../rules/hexScale';
 import { ayak169, govde169On } from './govde169';
+import { duvarKurali } from './donukHavaSurum';
 
 /** Kullanıcıya gösterilen 1 tabanlı konum metni. */
 export const hexLabel = (o: Offset): string => `sütun ${o.col + 1}, satır ${o.row + 1}`;
@@ -96,11 +97,11 @@ function transparentWallAt(state: BattleState, h: Offset): boolean {
     && globalRule(state, 'spellsK19'));
 }
 
-/** K17 G1: geçilmez büyü duvarı bu altıgende mi (alan verisinde `solid`); varsa duvarın adı. */
+/** K17 G1: geçilmez büyü duvarı bu altıgende mi (alan verisinde `solid`; 173+ alanın kendi kuralı: donuk hava duvar değil); varsa duvarın adı. */
 export function solidWallAt(state: BattleState, h: Offset): string | null {
   for (const z of state.map?.zones ?? []) {
     if (z.surface || !z.hexes.some((x) => x.col === h.col && x.row === h.row)) continue;
-    if (spells.find((s) => s.id === z.spellId)?.mechanics.zone?.solid) return z.name;
+    if (duvarKurali(state, z, spells.find((s) => s.id === z.spellId)?.mechanics.zone)?.solid) return z.name;
   }
   return null;
 }
