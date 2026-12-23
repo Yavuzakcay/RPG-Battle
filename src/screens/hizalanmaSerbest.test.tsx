@@ -1,11 +1,11 @@
-/** HIZALANMA-KAYDIR: oluşturucuda eksen kaydırıcıları, denge göstergesi ve gerekçeler; kayıtlı karakterde kaydırıcı yok, değerleri aynı. */
+/** HIZALANMA-SERBEST: oluşturucuda bağımsız eksen kaydırıcıları, canlı sonuç satırı ve gerekçeler; kayıtlı karakterde kaydırıcı yok, değerleri aynı. */
 import { afterEach, describe, expect, it } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { Builder, withAlignment } from './Builder';
 import { newCharacter } from '../rules/builder';
 import { withSuggestions } from './builderDefaults';
-import { ALIGN, axesOf, equalAxes, newAlignment, newAlignmentAt, pointOf, startContributions, startValue, type Alignment } from '../rules/alignment';
-import { pickSquare, shiftAxis, withShift } from '../rules/alignmentShift';
+import { ALIGN, axesOf, equalAxes, labelOf, newAlignment, newAlignmentAt, pointOf, startContributions, startValue, type Alignment } from '../rules/alignment';
+import { pickSquare, suggestedStart, withAxis } from '../rules/alignmentShift';
 import { setLang, t } from '../i18n';
 import { backgrounds } from '../rules/backgrounds';
 
@@ -14,13 +14,33 @@ const draw = (c: ReturnType<typeof fresh>) => { const h = renderToStaticMarkup(<
 const values = (h: string) => [...h.matchAll(/<input type="range"[^>]*class="align-range"[^>]*value="(-?\d+)"/g)].map((m) => Number(m[1]));
 afterEach(() => setLang('tr'));
 
-describe('HIZALANMA-KAYDIR oluşturucu', () => {
-  it('yeni karakter: on iki kaydırıcı önerilen değerde, denge kalan 0, "Öneriye dön" kapalı', () => {
-    const c = fresh(), h = draw(c), x = axesOf(startValue(startContributions(c.sheet)));
-    expect(values(h)).toEqual(Object.values(x));
-    expect((h.match(/align-balance/g) ?? []).length).toBe(2);
-    expect((h.match(/Kalan 0/g) ?? []).length).toBe(2);
-    expect(h).toMatch(new RegExp(`disabled=""[^>]*>${t().view.hizalanma.shiftReset}`));
+describe('HIZALANMA-SERBEST oluşturucu', () => {
+  it('yeni karakter: on iki kaydırıcı öneride, sonuç satırı etiket ve iki ortalama, toplam/kalan yok, "Öneriye dön" kapalı', () => {
+    const c = fresh(), v = startValue(startContributions(c.sheet));
+    for (const lang of ['tr', 'en'] as const) {
+      setLang(lang);
+      const h = draw(c), H = t().view.hizalanma;
+      expect(values(h)).toEqual(Object.values(axesOf(v)));
+      expect(h).toContain(`role="status"><b>${labelOf(newAlignment(v, 'otomatik'), lang)}</b><span>${H.means(v.duzen, v.iyilik)}</span>`);
+      expect(h).not.toMatch(/align-balance|Kalan|Left /);
+      expect(h).toMatch(new RegExp(`disabled=""[^>]*>${H.backAuto}`));
+    }
+  });
+  const edited = (h: Alignment) => ({ ...fresh(), hizalanma: h });
+  const drawNew = (h: Alignment) => {
+    // Oluşturucudaki taslak: `initial` hizalanmasız yeni karakter, kayıt yolu aynı `creationAlignment`tan geçer.
+    const c = edited(h);
+    return withAlignment(c, fresh()).hizalanma!;
+  };
+  it('dokunulan dağılım kaynak değişse de kayda aynen yazılır; dokunulmamış öneri yeniden hesaplanır', () => {
+    const v = startValue(startContributions(fresh().sheet)), a = withAxis(suggestedStart(v), 'cesaret', -100), k = pickSquare(a, 'neg', 'pos');
+    for (const x of [a, k]) {
+      expect(drawNew(x)).toEqual(x);
+      const c = edited(x);
+      expect(withAlignment({ ...c, sheet: { ...c.sheet, classId: 'rogue' } }, fresh()).hizalanma).toEqual(x);
+    }
+    const c = fresh(), rogue = { ...c.sheet, classId: 'rogue' };
+    expect(withAlignment({ ...c, hizalanma: suggestedStart(v), sheet: rogue }, c).hizalanma!.baslangic).toEqual(startValue(startContributions(rogue)));
   });
   it('gerekçeler: her kaynağın Düzen ve erdem gerekçesi, TR ve EN', () => {
     const c = fresh(), list = startContributions(c.sheet);
@@ -34,8 +54,8 @@ describe('HIZALANMA-KAYDIR oluşturucu', () => {
     }
   });
   it('kayıtlı karakter: kaydırıcı yok; eski ±66 ve kaydırılmış başlangıç aynen', () => {
-    const p = pointOf(equalAxes(66, -66)), s = pickSquare('pos', 'neg', startValue(startContributions(fresh().sheet)));
-    const moved = withShift(s, shiftAxis(axesOf(s), 'cesaret', ALIGN.eksen));
+    const p = pointOf(equalAxes(66, -66)), s = pickSquare(suggestedStart(startValue(startContributions(fresh().sheet))), 'pos', 'neg');
+    const moved = withAxis(s, 'cesaret', ALIGN.eksen);
     for (const a of [{ ...newAlignmentAt('pos', 'neg'), ...p, baslangic: p } as Alignment, moved]) {
       const h = draw({ ...fresh(), hizalanma: a });
       expect(values(h)).toEqual([]);
