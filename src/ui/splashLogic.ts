@@ -140,6 +140,7 @@ export const CLOSED_BODY = timing.closedLayers.body;
 export const CLOSED_WINGS = timing.closedLayers.wings;
 export const SPLASH_ASPECT = acilis.aspect;
 export const layerFile = (id: LayerId): string => `logo/acilis-${id}.webp`;
+/** Statik karelerin (dönüş, hareketi azalt, yedek) geniş logosu: yazısız; yazı üstüne `yazi` katmanı olarak çizilir (Görev ACILIS-YAZI). */
 export const FULL_LOGO = 'logo/logo-acilis.webp';
 
 const kebab = (k: string) => k.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`);
