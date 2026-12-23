@@ -11,8 +11,10 @@ import { hexCenter } from './mapView';
  * `true` = sola bakar (aynalanır). Karşı taraf: parti için düşmanlar, düşman için parti (sivil olanlar hedef değil).
  * Eşit uzaklıkta farklı yönlerde iki yaratık ya da aynı sütunda hedef varsa `prev` korunur (titreme yok);
  * karşı taraf yoksa `prev`, o da yoksa harita ortasına göre (sağ yarıdaki sola bakar).
+ * TUTSAK-UYKU: savaşta (`fighting`) uyuyan yaratık dönmez, `prev` yönünde kalır; uyanınca eski kural. Kurulumda döner.
  */
-export function facesLeft(combatants: Record<string, Combatant>, c: Combatant, worldW: number, prev?: boolean): boolean {
+export function facesLeft(combatants: Record<string, Combatant>, c: Combatant, worldW: number, prev?: boolean, fighting = true): boolean {
+  if (fighting && c.asleep && prev !== undefined) return prev;
   if (!c.pos) return prev ?? false;
   const me = hexCenter(c.pos);
   const foeSide = c.side === 'party' ? 'enemies' : 'party';
