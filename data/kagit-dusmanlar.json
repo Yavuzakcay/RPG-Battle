@@ -4066,7 +4066,7 @@
             "kimlik": "solar",
             "silah": "wellspring-bow"
           },
-          "canEk": -200
+          "canEk": -180
         }
       }
     },
@@ -4336,7 +4336,7 @@
         "gender": "erkek",
         "classId": "cleric",
         "subclassId": "demirci-alani",
-        "level": 16,
+        "level": 17,
         "backgroundId": "buz-madencisi",
         "backgroundBonuses": {
           "wis": 2,
@@ -4417,7 +4417,8 @@
           "Blade Barrier",
           "Fire Storm",
           "Holy Aura",
-          "Sunburst"
+          "Sunburst",
+          "Mass Heal"
         ],
         "bossProfili": {
           "gorsel": "melek-gayret",
@@ -4425,7 +4426,38 @@
             "kimlik": "solar",
             "silah": "dawnhammer"
           },
-          "canEk": -200
+          "canEk": -200,
+          "efsanevi": {
+            "uses": 1,
+            "actions": [
+              {
+                "id": "radiant-teleport",
+                "tr": "Işıltılı Işınlanma",
+                "en": "Radiant Teleport",
+                "kind": "teleport",
+                "save": "dex",
+                "dc": 25,
+                "area": {
+                  "shape": "emanation",
+                  "sizeFt": 10,
+                  "origin": "self"
+                },
+                "damage": "2d10",
+                "damageType": "radiant",
+                "half": true,
+                "ft": 60,
+                "toward": true,
+                "burst": {
+                  "radiusFt": 10,
+                  "dice": "2d10",
+                  "type": "radiant",
+                  "at": "dest",
+                  "save": "dex",
+                  "half": true
+                }
+              }
+            ]
+          }
         }
       }
     },
