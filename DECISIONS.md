@@ -2,6 +2,16 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## ACILIS-YAZI: açılış ve ana menüde yeni "DICE & HEX" yazı görseli (2026-12-23; yalnız arayüz, sürümler aynı)
+
+- **Kaynak:** `assets-ham/logo/logo-yazi-draconic-tok.png` (yeşil zemin, depo dışı). `npm run logo` yazı katmanını artık bundan üretir: yeşil perde anahtarı (`keyGreen`, `src/ui/logoKey.ts`), kenardaki yeşil karışımı sökülür, `public/logo/acilis-yazi.webp` 1331×195, 81 kB (yeşil kalıntı 0).
+- **Logo aynı:** kanat, gövde ve kapalı logo katmanları bayt bayt aynı; `data/logo.json`'da zar, göz, altıgen, katlanma ve hizalama değerleri değişmedi, yalnız yazı kaydı. Yazı eski yazının eninde ve üst kenarında, x'te ortalı.
+- **Eski çizilmiş yazı kalktı:** `logo-acilis.webp` artık yazısız yazılır (115 → 84 kB). Statik açılış, arka plandan dönüş ve hareketi azalt kareleri bu logoyu ve üstüne aynı yazı katmanını çizer. Yazının belirme zamanı aynı.
+- **Ana menü:** canlı metin başlığı yerine aynı görsel (`h1` içinde, alt metin APP_NAME). Eni kanat açıklığı kadar (masaüstü 414 px, telefon en çok 340 px); açılıştaki orandan geniş, çünkü küçük boyda harfler okunur kalmalı.
+- **Işıma:** `.logo-yazi` (`src/ui/splash.css`, index.html'de gömülü olduğundan menüde de geçerli): yazı enine oranlı iki turuncu `drop-shadow`, canlanmaz. Altına dar koyu gölge eklendi; menünün aydınlık arka planında harf kenarları kayboluyordu.
+- **Başka yer yok:** eski yazılı logo yalnız statik açılış karelerindeydi. Dungeondex vitrini zaten yazısız logoyu kullanır; ikon ve favicon kapsam dışı.
+- **Görüntüler:** `docs/sabah/acilis-yazi/`.
+
 ## TARAF-KILIDI: özgür üyesi kalmayan taraf her tur yeniden kurtarma atar (2026-12-23; kural sürümü 175, kayıt sürümü 44 aynı)
 
 - **Belirti:** bir tarafın ayaktaki son üyesi Dominate ya da Charm Person ile karşı tarafa geçince savaş bitmiyordu. `winnerOf` onu asıl tarafında ayakta sayıyor, yapay zekâ dost görüyordu; iki taraf da turunu boş geçiyordu (Dominate'te 10 tur, Charm Person'da 1 saat).
@@ -15,6 +25,7 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Ölçüm** (`harita/belgeler/DENGE.md`): sıradan savaşta 175 ↔ 174, 60 savaşın 60'ı aynı. Fettan kadrosu, 30 savaş: bitmeyen 0 → 0, sonuçların hepsi aynı (kilit hiç oluşmadı). Mora, 30 savaş: parti galibiyeti 17 → 17, ortalama tur 10,3 → 11,8.
 - **Sürüm:** 174 ve altı aynen; Çöl, Kale, Mağara, Orman'da 160–174 imzaları (5 ft ve 3 ft, 120 imza) altınla aynı.
 - **Doğrulama:** typecheck; savaş, arayüz, ekran, oda, uygulama, içerik ve kural testlerinin tamamı (613 dosya); build (ana parça 467,22 kB / 500); check:harita 166/166; check:ses 15 kontrol, 0 hata. Tam `npm test` (simülasyon ve veri testleri dahil) çalıştırılmadı.
+
 ## MAHSER-YOL-A: yedi melek kadrosu ve Yavuz (2026-12-23; kural sürümü 174 ve kayıt sürümü aynı; ölçümler 173'te)
 
 - **Kapsam:** Yalın, Armağan, Candan, Rafet, Mahir, Mutedil, Duru kâğıt boss oldu; Yavuz yeni kadrosuyla ayarlandı. On altı Mahşer varlığının hepsi artık kayıtlı.

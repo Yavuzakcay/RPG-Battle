@@ -1,11 +1,12 @@
 // Logo hattı (Görev L): assets-ham/logo/*.jpg → public/logo/*.webp, uygulama ikonları ve data/logo.json.
 // Çalıştırma: npm run logo  (vite-node; saf görüntü işlemleri src/ui/logoKey.ts, testler sentetik tamponla sınar)
 //
-// 1. Şeffaf logolar: logo-acilis.jpg (yazılı) ve logo-masaustu.jpg (yazısız), beyaz zeminli. Zemin kenardan bağlantılı
+// 1. Şeffaf logolar: logo-acilis.jpg (çizilmiş yazısı çıktıya girmez) ve logo-masaustu.jpg (yazısız), beyaz zeminli. Zemin kenardan bağlantılı
 //    yakın-beyaz flood-fill (tüm kanallar > 232) ile saydam; ön plan 1 px daralır, alfa σ 0,8 yumuşar. Logonun içindeki
 //    parlak vurgular (zar yüzleri, parıltı) kenara bağlı olmadığından korunur. Hale denetimi data/logo.json `checks`.
 // 2. Açılış katmanları (logo-acilis): altıgenin dışındaki sol ve sağ kanat, gövde (altıgen, ejderha, zar; boynuzlar
-//    dahil) ve yazı bandı ayrı WebP; konumları tuval oranı olarak data/logo.json `acilis.layers`. Kanat dönme noktası
+//    dahil) ayrı WebP; yazı katmanı logo-yazi-draconic-tok.png'den (Görev ACILIS-YAZI; yeşil zemin, eski çizilmiş yazının
+//    yerinde ortalı; açılış ve ana menü aynı dosyayı kullanır; logo-acilis.webp yazısız yazılır). Konumları tuval oranı olarak data/logo.json `acilis.layers`. Kanat dönme noktası
 //    kanadın altıgene girdiği kök. Ejderha gözü: başta en parlak turuncu nokta (bulunamazsa sabit oran).
 // 3. Uygulama ikonu: logo-mobil.jpg (kare, koyu kömür zemin); sanat (altıgen dahil) tuvalin %68'ine küçültülüp
 //    #1A1A1C zemine ortalanır. Projede yalnızca web var (PWA manifesti, Capacitor/Electron/Tauri yok): favicon.ico
@@ -13,7 +14,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
-import { DIE_FACES, alphaBounds, backgroundMask, grayFaces, inTriangle, largestComponent, offsetTriangle, type DieVertex, wingEnds, wingMask, enclosedWhite, fillBlob, findDie, findEye, hexBounds, keyDark, haloRatio, inPolygon, keyWhite, type Raw } from '../src/ui/logoKey';
+import { DIE_FACES, alphaBounds, backgroundMask, grayFaces, inTriangle, largestComponent, offsetTriangle, type DieVertex, wingEnds, wingMask, enclosedWhite, fillBlob, findDie, findEye, hexBounds, keyDark, haloRatio, inPolygon, keyGreen, greenSpill, keyWhite, type Raw } from '../src/ui/logoKey';
 
 const root = path.resolve(import.meta.dirname ?? path.dirname(new URL(import.meta.url).pathname), '..');
 const RAW = path.join(root, 'assets-ham/logo');
@@ -46,6 +47,9 @@ const HEX_X = { sol: 0.3316, sag: 0.6696 };
 /** Kapalı logoda kanat çokgenleri (kare kaynak oranı; kuyruk dışarıda; Görev L4). */
 const CLOSED_WING_POLY: Array<[number, number]> = [[0.12, 0.15], [0.38, 0.15], [0.38, 0.36], [0.31, 0.40], [0.282, 0.46], [0.272, 0.70], [0.12, 0.70]];
 const CLOSED_WING_POLY_R: Array<[number, number]> = [[0.88, 0.15], [0.62, 0.15], [0.62, 0.36], [0.70, 0.39], [0.74, 0.43], [0.745, 0.70], [0.88, 0.70]];
+/** Yazı görseli (Görev ACILIS-YAZI): kaynak ve sahnedeki eni (tuval oranı; eski yazıyla aynı en ve üst kenar, x ortası 0,5). */
+const TEXT_SRC = 'logo-yazi-draconic-tok.png';
+const TEXT_BOX = { w: 0.7397, y: 0.7813 };
 /** Yazı bandı: logo ile yazı arasındaki boş satırların ortası (ölçülür; bulunamazsa bu). */
 const TEXT_TOP_FALLBACK = 0.775;
 /** Göz arama kutusu ve sabit yedek. */
@@ -173,7 +177,7 @@ async function icons(): Promise<Record<string, unknown>> {
   return {
     platform: 'web',
     note: 'Projede yalnızca web (Vite) var: PWA manifesti, Capacitor, Electron, Tauri yok. iOS, Android ve Windows uygulama ikonları üretilmez; platform eklenirse 1024 ana ikondan üretilir.',
-    master: { file: path.relative(root, masterFile), size: SIZE, opaque: true, background: '#1A1A1C', art },
+    master: { file: path.relative(root, masterFile).replaceAll('\\', '/'), size: SIZE, opaque: true, background: '#1A1A1C', art },
     files: [
       { file: 'public/favicon.ico', sizes: icoSizes, bytes: icoBuf.length },
       { file: 'public/ikon/apple-touch-icon.png', sizes: [180], bytes: apple.length, opaque: true },
@@ -358,7 +362,10 @@ async function main(): Promise<void> {
     const islands = enclosedWhite(src, backgroundMask(src)).filter((i) => i.size >= 30);
     const keyed = name === 'acilis' ? keyWhite(src, { enclosed: (_x, y) => y >= band }) : plain;
     const scale = WIDTH[name] / src.width;
-    outputs[name] = await writeWebp(keyed, path.join(OUT, `logo-${name}.webp`), WIDTH[name]);
+    // Çizilmiş yazı çıktıya girmez (Görev ACILIS-YAZI): band altı saydam; ölçümler yazılı kaynakta kalır.
+    const textless: Raw = { ...keyed, data: Uint8Array.from(keyed.data) };
+    if (name === 'acilis') textless.data.fill(0, Math.floor(band * src.height) * src.width * 4);
+    outputs[name] = await writeWebp(textless, path.join(OUT, `logo-${name}.webp`), WIDTH[name]);
     const corner = keyed.data[3]! + keyed.data[(src.width - 1) * 4 + 3]! + keyed.data[(src.width * src.height - 1) * 4 + 3]!;
     const halo = haloRatio(keyed);
     const kept = islands.filter((i) => !i.inRegion((_x, y) => y >= band));
@@ -407,13 +414,18 @@ async function main(): Promise<void> {
       'kanat-sol': layer(keyed, wingLayer('sol')),
       'kanat-sag': layer(keyed, wingLayer('sag')),
       govde: layer(keyed, (x, y) => y < tTop && !solidWing('sol')(x, y) && !solidWing('sag')(x, y)),
-      yazi: layer(keyed, (_x, y) => y >= tTop),
     };
     const layers: Record<string, unknown> = {};
     for (const [id, part] of Object.entries(parts)) {
       const out = await writeWebp(part.img, path.join(OUT, `acilis-${id}.webp`), part.img.width * scale);
       layers[id] = { ...out, box: { x: r4(part.box.x), y: r4(part.box.y), w: r4(part.box.w), h: r4(part.box.h) } };
     }
+    // Yazı (Görev ACILIS-YAZI): ayrı kaynak; sahnede ortalı, eni TEXT_BOX, boyu kendi oranından.
+    const textSrc = await readRgb(path.join(RAW, TEXT_SRC));
+    const text = layer(keyGreen(textSrc, avgCorner(textSrc)), () => true).img;
+    const textOut = await writeWebp(text, path.join(OUT, 'acilis-yazi.webp'), TEXT_BOX.w * WIDTH.acilis);
+    const textH = (TEXT_BOX.w * src.width * text.height) / text.width / src.height;
+    layers.yazi = { ...textOut, source: TEXT_SRC, greenSpill: greenSpill(text), box: { x: r4((1 - TEXT_BOX.w) / 2), y: TEXT_BOX.y, w: TEXT_BOX.w, h: r4(textH) } };
     // Logodaki d20 (Görev L2): açılıştaki 3D zar bu kutuya oturtulur.
     const dieRaw = findDie(keyed, DIE_POLY);
     if (!dieRaw) throw new Error('logodaki zar bulunamadı');
@@ -457,7 +469,7 @@ async function main(): Promise<void> {
   }
   const icon = await icons();
   const data = {
-    note: 'npm run logo (scripts/logo.ts) üretir; elle düzenlenmez. Kaynak assets-ham/logo/*.jpg. Kutular ve noktalar tuval oranı (0–1). Görsellerdeki yazı ("DICE & HEX") sabittir; oyun adı değişirse kaynak görsel yeniden üretilmelidir (APP_NAME yalnızca canlı metni değiştirir).',
+    note: 'npm run logo (scripts/logo.ts) üretir; elle düzenlenmez. Kaynak assets-ham/logo/*.jpg ve logo-yazi-draconic-tok.png (yazı). Kutular ve noktalar tuval oranı (0–1). Görsellerdeki yazı ("DICE & HEX") sabittir; oyun adı değişirse kaynak görsel yeniden üretilmelidir (APP_NAME yalnızca canlı metni değiştirir).',
     method: { whiteMin: 232, erodePx: 1, alphaSigma: 0.8 },
     outputs, acilis, icon, checks,
   };
