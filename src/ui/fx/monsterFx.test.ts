@@ -8,16 +8,19 @@ import ham from '../../../data/canavar-efekt.json';
 import kayit from '../../../data/canavar-efekt-dogrulama.json';
 import { planParticipants, createMapBattle } from '../../app/setup';
 import { execute, startBattle } from '../../battle';
+import { setVarsayilanIzgara } from '../../map/maps';
 import { mk, P1, sword } from '../../battle/fixtures';
 import { seededRng } from '../../rules/dice';
+import type { BattleEvent } from '../../battle/types';
 import type { CharacterSheet } from '../../rules/stats';
 import { partyAt } from '../../sim/balance';
 import { dispatch, GM_CONTEXT } from '../session';
-import { abilityRun, attackRun, drawn, legendRun, monsterField, verifyMonsterFx } from './canavarDogrula';
+import { abilityRun, attackRun, breathEvent, breathRows, drawn, legendRun, monsterField, phaseRun, verifyMonsterFx } from './canavarDogrula';
 import { FX, fxShots, groundFx } from './fxPlan';
 import { auraNature, isMonster, M, zoneNature } from './monsterFx';
 
-const RED = ['aura-kirmizi', 'aura-mor'];
+/** Düşmana zarar veren auranın halkaları (canavarda `aura-dehset`; hasar türünün kendi rengi varsa o). */
+const RED = ['aura-kirmizi', 'aura-mor', 'aura-dehset'];
 const got = (id: string, run: ReturnType<typeof attackRun>, opts = {}) => { const s = monsterField(id, opts); return drawn(s, run(s, 11) ?? []); };
 const far = { pos: { A: { col: 20, row: 10 }, B: { col: 21, row: 10 }, C: { col: 22, row: 10 } } };
 
@@ -54,13 +57,13 @@ describe('EFEKT-BAGLA-1: aura rengi etkisinden', () => {
     expect(zoneNature({ spec: { save: 'wis', conditions: ['Frightened'], targets: 'enemies' } as never })).toBe('zararli');
     expect(zoneNature({ spec: { targets: 'allies', save: 'wis' } as never })).toBe('yararli');
   });
-  it.each(['cursed-oathbreaker', 'pit-fiend', 'gammatiny'])('%s: düşmana zarar veren aura kırmızı', (id) => {
+  it.each(['cursed-oathbreaker', 'pit-fiend', 'gammatiny'])('%s: düşmana zarar veren aura dehşet halkası', (id) => {
     const real = id === 'gammatiny' ? 'gammyr' : id;
     const a = groundFx(monsterField(real)).auras.filter((x) => x.radius > 0 && !x.zemin);
     expect(a.length).toBeGreaterThan(0);
-    for (const x of a) expect(RED, `${id} ${x.key}`).toContain(x.sprite.id);
+    for (const x of a) expect(x.sprite.id, `${id} ${x.key}`).toBe('aura-dehset');
   });
-  it('Pit Fiend tabanlı kâğıt boss (Mahşer iblisi) aynı kuraldan kırmızı; oyuncu Paladin aurası altın', () => {
+  it('Pit Fiend tabanlı kâğıt boss (Mahşer iblisi) aynı kuraldan dehşet halkası; oyuncu Paladin aurası altın', () => {
     const party = partyAt(20, 'standart');
     const sheet = { ...party.find((s) => s.classId === 'fighter')!, name: 'Tabanlı', bossProfili: { canavarTabani: { kimlik: 'pit-fiend' } } } as CharacterSheet;
     const s = dispatch(createMapBattle(planParticipants({ party: party.map((x, i) => ({ id: `k${i + 1}`, sheet: x })), enemies: [], sheetEnemies: [{ id: 'b', sheet }], mapId: 'col', variantId: 'gunduz' }),
@@ -69,7 +72,7 @@ describe('EFEKT-BAGLA-1: aura rengi etkisinden', () => {
     expect([boss.tabanId, boss.monsterId, isMonster(boss)]).toEqual(['pit-fiend', undefined, true]);
     const own = groundFx(s).auras.filter((x) => x.ownerId === boss.id && x.radius > 0);
     expect(own.length).toBeGreaterThan(0);
-    for (const x of own) expect(RED).toContain(x.sprite.id);
+    for (const x of own) expect(x.sprite.id).toBe('aura-dehset');
     for (const x of groundFx(s).auras.filter((y) => s.combatants[y.ownerId]?.side === 'party' && y.radius > 0)) expect(RED).not.toContain(x.sprite.id);
   });
 });
@@ -88,10 +91,76 @@ describe('EFEKT-BAGLA-1: örnekler', () => {
     expect(alpha('tutsak-dragon', attackRun('Crushing Presence'))).toEqual([max]);
     expect(alpha('adult-blue-dragon', legendRun('Wing Attack')).concat(alpha('vrock', attackRun('Spores')))).not.toContain(max);
   });
-  it('yutma ok atmaz, ağız yerine girdap', () => {
+  it('yutma ok atmaz, kapanan ağız', () => {
     const x = got('titan-of-nightmare', attackRun('Abyssal Swallow'));
-    expect(x).toContain('zemin-girdap');
+    expect(x).toContain('yutma-agiz');
     expect(x).not.toContain('mermi-ok');
+  });
+  it('EFEKT-KESIM-2: zincir, kaya, süpürme yayı, şarkı ve hasar türü renkli aura', () => {
+    const s = monsterField('cursed-jailer', { pos: { A: { col: 17, row: 10 }, B: { col: 20, row: 12 } } });
+    const bag = fxShots(attackRun('Chain')(s, 11) ?? [], s).filter((x) => x.from && !x.travel);
+    expect(bag.map((x) => [x.sprite.id, x.link ?? false])).toEqual([['isin-zincir', false]]);
+    expect([FX['isin-zincir']!.chained, FX['isin-zincir']!.blend, FX['mermi-kaya']!.blend, FX['yutma-agiz']!.blend, FX['ferman-tomar']!.blend, FX['goz-tavus']!.blend]).toEqual([true, 'normal', 'normal', 'normal', 'normal', 'normal']);
+    expect(got('walking-grove', attackRun('Boulder Throw'), far)).toContain('mermi-kaya');
+    const c = monsterField('cimbombom');
+    const yay = fxShots(legendRun('Tail Sweep')(c, 11) ?? [], c).filter((x) => x.sprite.id === 'supurme-yay');
+    expect(yay).toHaveLength(1);
+    expect(yay[0]!.rotate).toBeDefined();
+    // Faz patlamasının rengi: fazın hasar türü, yoksa yaratığın nefesi (Wolfgang soğuk); ateş kendi kızılında.
+    const faz = (id: string) => { const f = monsterField(id); return fxShots((phaseRun(f, 3) ?? []) as BattleEvent[], f).find((x) => x.sprite.id === 'faz-patlama')?.hue; };
+    expect([faz('wolfgang'), faz('cerbones'), faz('cimbombom')]).toEqual([ham.faz.hue.cold, ham.faz.hue.necrotic, undefined]);
+    const halo = (id: string) => [...new Set(groundFx(monsterField(id, { pos: { D: { col: 2, row: 2 } } })).auras.filter((x) => x.ownerId === 'D' && x.radius > 0).map((x) => x.sprite.id))];
+    expect(halo('koro-yi-nisyan')).toEqual(['aura-nota']);
+    expect(halo('balor')).toEqual(['aura-kirmizi']);
+    expect(got('harpy', attackRun('Luring Song'))).toContain('aura-nota');
+  });
+  it('EFEKT-KESIM-2: Hodbin ve Yavuz kendi kayıtlarıyla (dehşet aurası, yatağan fırlatması)', () => {
+    expect(groundFx(monsterField('kagit:hodbin')).auras.filter((a) => a.ownerId === 'D').map((a) => a.sprite.id)).toContain('aura-dehset');
+    const s = monsterField('kagit:yavuz', { pos: { A: { col: 20, row: 10 } } });
+    expect(drawn(s, attackRun('Serdengeçti Yatağanı (menzilli)')(s, 11) ?? [])).toContain('mermi-silah');
+  }, 60_000);
+
+  it('EFEKT-KESIM-2: ejder nefesi eylem adı ve alan şekline göre; iki kip de gerçek eylemle (bekleyen yok)', () => {
+    const p = verifyMonsterFx((k) => k.startsWith('nefes:'));
+    expect(p).toHaveLength(breathRows.length);
+    expect(p.filter((x) => !x.ok)).toEqual([]);
+    expect(p.filter((x) => x.bekliyor)).toEqual([]);
+    const s = monsterField('dragon-of-hexonia-b');
+    const shot = (ad: string, sekil: 'cizgi' | 'koni') => fxShots(breathEvent(s, ad, sekil, 60, 30), s).filter((x) => x.breath).map((x) => [x.sprite.id, !!x.cone, !!x.sprite.chained, x.sprite.blend]);
+    expect(shot('Judgment Breath', 'cizgi')).toEqual([['ejder-isin-hexonia', false, true, 'normal']]);
+    expect(shot('Judgment Breath', 'koni')).toEqual([['ejder-nefes-hexonia', true, false, 'normal']]);
+    expect(shot('Ten Seals Breath', 'cizgi')).toEqual([['ejder-isin-muhur', false, true, 'screen']]);
+    expect(shot('Ten Seals Breath', 'koni')).toEqual([['ejder-nefes-muhur', true, false, 'screen']]);
+    // Geniş hatta (30 ft) ışın nişan ekseninde: ucun satırı nişanınkiyle aynı, köşeye kaymaz.
+    const duz = monsterField('dragon-of-hexonia-b', { pos: { A: { col: 23, row: 10 } } });
+    expect(fxShots(breathEvent(duz, 'Judgment Breath', 'cizgi', 60, 30), duz).find((x) => x.breath)!.to!.row).toBe(10);
+    const anka = monsterField('kozmik-anka-savas');
+    expect((['cizgi', 'koni'] as const).map((x) => fxShots(breathEvent(anka, 'Star Flame Breath', x, 60, 20), anka).find((y) => y.breath)?.sprite.id)).toEqual(['anka-isin', 'anka-nefes']);
+    expect(got('kozmik-anka', legendRun('Ember Wing Flap'))).toContain('alan-supernova');
+  });
+  it('EFEKT-KESIM-2: 30 ft yarıçaptan büyük aura opaklık sınırında; aynı görünenler tek çizilir', () => {
+    const big = (id: string) => groundFx(monsterField(id, { pos: { D: { col: 2, row: 2 } } })).auras.filter((a) => a.ownerId === 'D' && a.alpha !== undefined).map((a) => [a.sprite.id, a.alpha]);
+    const max = baglama.buyukAlan.opaklik;
+    expect(big('kozmik-anka')).toEqual([['aura-altin', max], ['aura-kirmizi', max]]);
+    expect(big('pit-fiend')).toEqual([]); // 20 ft: sınır yok
+    for (const [id] of [...big('kozmik-anka'), ...big('maelstrom-maw'), ...big('koro-yi-nisyan'), ...big('tutsak-dragon')]) expect(baglama.buyukAura.renk).toHaveProperty(id as string);
+  });
+  it('EFEKT-KESIM-2: haritanın bütün altıgenlerini kapsayan aura çizilmez; ölçüt geometri, durum halkası kalır', () => {
+    const at = (id: string, col: number, row: number) => groundFx(monsterField(id, { pos: { D: { col, row } } })).auras.filter((a) => a.ownerId === 'D' && !a.zemin && a.ring === undefined).map((a) => a.sprite.id);
+    // Ten Seals (300 ft) haritanın her yerinden bütün altıgenleri kapsar; kenarı haritaya düşen Anka (40 ft) kalır.
+    expect([at('dragon-of-hexonia-a', 15, 10), at('dragon-of-hexonia-a', 0, 0)]).toEqual([[], []]);
+    expect(at('kozmik-anka', 15, 10)).toEqual(['aura-altin', 'aura-kirmizi']);
+    // Aynı yaratık, aynı aura (60 ft; v2 ızgara, 3 ft altıgen): ortada haritayı kaplar, köşede kenarı haritada kalır.
+    setVarsayilanIzgara(2);
+    try { expect([at('tutsak-dragon', 15, 10), at('tutsak-dragon', 1, 1)]).toEqual([[], ['aura-dehset']]); } finally { setVarsayilanIzgara(1); }
+    const s = monsterField('dragon-of-hexonia-a');
+    const tas = { ...s, combatants: { ...s.combatants, D: { ...s.combatants.D!, conditions: ['Petrified'] } } } as typeof s;
+    expect(groundFx(tas).auras.some((a) => a.ownerId === 'D' && a.ring !== undefined)).toBe(true);
+  });
+  it('EFEKT-KESIM-2: oyunda henüz kaydı olmayan efektler tabloda hazır', () => {
+    const rows = Object.values(ham.hazir).filter((r): r is Exclude<typeof r, string> => typeof r !== 'string');
+    expect(rows.map((r) => r.sprite).sort()).toEqual(['aura-nota', 'aura-uyku', 'goz-tavus']);
+    for (const r of rows) expect(FX[r.sprite], r.sprite).toBeDefined();
   });
   it('ejderha nefesi tablosu ve oyuncu saldırısı aynı', () => {
     expect(got('adult-red-dragon', attackRun('Fire Breath')).some((x) => x.startsWith('red-dragon') || x.includes('dragon'))).toBe(true);

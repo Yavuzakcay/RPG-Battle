@@ -10,7 +10,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import type { CSSProperties } from 'react';
 import type { Offset } from '../../rules/hex';
 import type { BattleEvent, BattleState, Combatant } from '../../battle/types';
-import { FX, SCREEN_BUDGET, SU, allocate, deathShots, fxShots, groundFx, hexVariant, stillFrame, waterHexes, type FxShot, type FxSprite, type GroundPatch, type WaterHex } from './fxPlan';
+import { ARC_FADE, BIG_AURA, FX, SCREEN_BUDGET, SU, allocate, deathShots, fxShots, groundFx, hexVariant, stillFrame, waterHexes, type FxShot, type FxSprite, type GroundPatch, type WaterHex } from './fxPlan';
 import { hash01 } from './flames';
 import './fx.css';
 
@@ -22,10 +22,12 @@ type Pt = { x: number; y: number };
 interface Geo { hexCenter: (o: Offset) => Pt; tokenCenter: (c: Combatant) => Pt; hexW: number; hexH: number }
 
 /** Tek şerit karesi: animasyonlu (`fx-play`, steps) ya da statik tek kare. Görsel galerisi (`src/ui/galeri/`) de kullanır. */
-export function Strip({ s, x, y, w, h, animated, delay = 0, loop, hold, rotate, cx, cy, tint, outline, className, hue, style }: {
+export function Strip({ s, x, y, w, h, animated, delay = 0, loop, hold, rotate, cx, cy, tint, outline, className, hue, style, inset = 0 }: {
   s: FxSprite; x: number; y: number; w: number; h: number; animated: boolean; delay?: number; loop?: boolean;
   /** Kuyruk E4c: tek seferlik ama kalıcı doku: kareler sırayla oynar, son karede kalır (normal tek seferlik animasyon sonunda boşa kayardı). */
-  hold?: boolean; rotate?: number; cx?: number; cy?: number;
+  hold?: boolean;
+  /** EFEKT-KESIM-2: kare iki yandan bu kadar kaynak piksel içeriden (uç uca parçada kenar saydamla karışıp çizgi bırakmaz). */
+  inset?: number; rotate?: number; cx?: number; cy?: number;
   tint?: string; outline?: string; className?: string; hue?: number; style?: CSSProperties;
 }) {
   const frame = stillFrame(s);
@@ -41,7 +43,7 @@ export function Strip({ s, x, y, w, h, animated, delay = 0, loop, hold, rotate, 
   // Kuyruk E2: simge sayfaları (macenta anahtarlı, saydam) normal karışımla; hue-rotate renk satırı türetir.
   const box: CSSProperties | undefined = (s.blend === 'normal' || hue || style) ? { ...box1, ...(s.blend === 'normal' ? { mixBlendMode: 'normal' } : {}), ...(hue ? { filter: `hue-rotate(${hue}deg)` } : {}), ...style } : box1;
   return (
-    <svg className={`fx-e1${className ? ` ${className}` : ''}`} x={x} y={y} width={w} height={h} viewBox={`0 0 ${s.w} ${s.h}`} overflow="hidden" preserveAspectRatio="none"
+    <svg className={`fx-e1${className ? ` ${className}` : ''}`} x={x} y={y} width={w} height={h} viewBox={`${inset} 0 ${s.w - 2 * inset} ${s.h}`} overflow="hidden" preserveAspectRatio="none"
       style={box} data-fx={s.id} data-animated={animated ? '1' : '0'}
       {...(rotate ? { transform: `rotate(${rotate} ${cx ?? x + w / 2} ${cy ?? y + h / 2})` } : {})}>
       <image href={`${BASE}${s.file}`} width={s.w * s.frames} height={s.h} preserveAspectRatio="none" style={img} filter={tint ? `url(#fx-tint-${tint.slice(1)})` : undefined} />
@@ -73,22 +75,16 @@ const softEnds = (ratio: number): CSSProperties => {
 /**
  * EFEKT-KESIM-1: nefes ışını: `a`dan sağa `len` boyunca, `ph` kalınlığında parçalar. Parça eni boya tam bölünür (uç taşmaz); `mirror`
  * sprite'ta her ikinci parça aynalanır (iki ucu uyuşmayan şeritte dikiş kalmaz). İki uç SVG maskesiyle söner (çıkışta kısa); maskeli
- * grup yalıtıldığı için karışım kipi gruba verilir.
+ * grup yalıtıldığı için karışım kipi gruba verilir. EFEKT-KESIM-2: `chained` şeritte parçalar
+ * tek uzun ışının ardışık kareleridir (1→6, sonra başa); kareler sabit durur, bütün şerit çıkıştan uca kayar (`fx-flow`).
  */
 function BreathBeam({ id, s, a, len, ph, animated, delay }: { id: string; s: FxSprite; a: Pt; len: number; ph: number; animated: boolean; delay: number }) {
   const n = Math.max(1, Math.round(len / ((ph * s.w) / s.h)));
   const pw = len / n;
+  if (s.chained) return <FlowBeam id={id} s={s} a={a} len={len} ph={ph} animated={animated} delay={delay} n={n} pw={pw} />;
   return (
     <>
-      <defs>
-        <linearGradient id={`${id}-g`} gradientUnits="userSpaceOnUse" x1={a.x} y1={0} x2={a.x + len} y2={0}>
-          <stop offset="0" stopColor="#fff" stopOpacity="0" /><stop offset={Math.min(0.1, (ph * 0.3) / len)} stopColor="#fff" />
-          <stop offset={Math.max(0.7, 1 - ph / len)} stopColor="#fff" /><stop offset="1" stopColor="#fff" stopOpacity="0" />
-        </linearGradient>
-        <mask id={`${id}-m`} maskUnits="userSpaceOnUse" x={a.x} y={a.y - ph / 2} width={len} height={ph}>
-          <rect x={a.x} y={a.y - ph / 2} width={len} height={ph} fill={`url(#${id}-g)`} />
-        </mask>
-      </defs>
+      <BeamEnds id={id} a={a} len={len} ph={ph} />
       <g mask={`url(#${id}-m)`} style={{ mixBlendMode: s.blend === 'screen' ? 'screen' : 'normal' }}>
         {Array.from({ length: n }, (_, i) => {
           const x = a.x + i * pw;
@@ -97,6 +93,61 @@ function BreathBeam({ id, s, a, len, ph, animated, delay }: { id: string; s: FxS
         })}
       </g>
     </>
+  );
+}
+/**
+ * EFEKT-KESIM-2: nefes konisi, uzak ucu çıkıştan ölçülen yay boyunca söner (ham görsel aynı). Şeridin kendi sağ kenarı düz söndüğünden
+ * açısı korunarak `ARC_GROW` kat büyük çizilir: düz kenar yayın dışında kalır. Yayın yarıçapı alanın boyundan az uzun (köşeler de dolsun).
+ */
+const ARC_GROW = 1.16; const ARC_R = 1.04;
+function ArcCone({ id, s, a, len, deg }: { id: string; s: Live; a: Pt; len: number; deg: number }) {
+  const w = len * ARC_GROW; const half = w * CONE_TAN;
+  return (
+    <g className="fx-cone" data-yay="1" transform={`rotate(${deg} ${a.x} ${a.y})`}>
+      <defs>
+        <radialGradient id={`${id}-g`} gradientUnits="userSpaceOnUse" cx={a.x} cy={a.y} r={len * ARC_R}>
+          <stop offset="0.78" stopColor="#fff" /><stop offset="0.89" stopColor="#fff" stopOpacity="0.7" /><stop offset="0.95" stopColor="#fff" stopOpacity="0.28" /><stop offset="1" stopColor="#fff" stopOpacity="0" />
+        </radialGradient>
+        <mask id={`${id}-m`} maskUnits="userSpaceOnUse" x={a.x} y={a.y - half} width={w} height={half * 2}>
+          <rect x={a.x} y={a.y - half} width={w} height={half * 2} fill={`url(#${id}-g)`} />
+        </mask>
+      </defs>
+      <g mask={`url(#${id}-m)`} style={{ mixBlendMode: s.sprite.blend === 'screen' ? 'screen' : 'normal' }}>
+        <Strip s={s.sprite} x={a.x} y={a.y - half} w={w} h={half * 2} animated={s.animated} delay={s.delay} loop={s.sprite.loop} />
+      </g>
+    </g>
+  );
+}
+/** Işının iki ucunu söndüren maske (çıkışta kısa). */
+function BeamEnds({ id, a, len, ph }: { id: string; a: Pt; len: number; ph: number }) {
+  return (
+    <defs>
+      <linearGradient id={`${id}-g`} gradientUnits="userSpaceOnUse" x1={a.x} y1={0} x2={a.x + len} y2={0}>
+        <stop offset="0" stopColor="#fff" stopOpacity="0" /><stop offset={Math.min(0.1, (ph * 0.3) / len)} stopColor="#fff" />
+        <stop offset={Math.max(0.7, 1 - ph / len)} stopColor="#fff" /><stop offset="1" stopColor="#fff" stopOpacity="0" />
+      </linearGradient>
+      <mask id={`${id}-m`} maskUnits="userSpaceOnUse" x={a.x} y={a.y - ph / 2} width={len} height={ph}>
+        <rect x={a.x} y={a.y - ph / 2} width={len} height={ph} fill={`url(#${id}-g)`} />
+      </mask>
+    </defs>
+  );
+}
+/** Şeridin tam bir döngüsü (altı parça) kaç kare turunda kayar; ışın ekranda iki tur kalır, yani üç parça boyu akar. */
+const FLOW_TURNS = 4;
+/** EFEKT-KESIM-2: ardışık parçalı ışın. Akışta çıkışın gerisinde bir döngülük parça bekler; maske ışının dışını gizler. */
+function FlowBeam({ id, s, a, len, ph, animated, delay, n, pw }: { id: string; s: FxSprite; a: Pt; len: number; ph: number; animated: boolean; delay: number; n: number; pw: number }) {
+  const back = animated ? s.frames : 0;
+  return (
+    <g style={delay > 0 ? { animation: `fx-appear 1ms step-end ${delay}ms both` } : undefined}>
+      <BeamEnds id={id} a={a} len={len} ph={ph} />
+      <g mask={`url(#${id}-m)`} style={{ mixBlendMode: s.blend === 'screen' ? 'screen' : 'normal' }}>
+        <g className="fx-flow" style={animated ? ({ '--flow': `${pw * s.frames}px`, animation: `fx-flow ${s.ms * FLOW_TURNS}ms linear ${delay}ms infinite` } as CSSProperties) : undefined}>
+          {Array.from({ length: n + back }, (_, i) => (
+            <Strip key={i} s={{ ...s, still: i % s.frames }} x={a.x + i * pw} y={a.y - ph / 2} w={pw + 0.4} h={ph} animated={false} inset={0.5} />
+          ))}
+        </g>
+      </g>
+    </g>
   );
 }
 
@@ -193,9 +244,10 @@ export function FxShots({ state, events, enabled, reduceMotion, geo, lead, onAct
           const deg = (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI;
           // EFEKT-KESIM-1: nefes konisi: şekil sprite'ın alfasında (yumuşak kenar), kırpma yok.
           if (s.breath) {
+            if (ARC_FADE.has(s.sprite.id)) return <ArcCone key={s.id} id={`fx-yay-${String(s.id).replace('.', '')}`} s={s} a={a} len={len} deg={deg} />;
             return (
               <g key={s.id} className="fx-cone" transform={`rotate(${deg} ${a.x} ${a.y})`}>
-                <Strip s={s.sprite} x={a.x} y={a.y - half} w={len} h={half * 2} animated={s.animated} delay={s.delay} loop />
+                <Strip s={s.sprite} x={a.x} y={a.y - half} w={len} h={half * 2} animated={s.animated} delay={s.delay} loop={s.sprite.loop} />
               </g>
             );
           }
@@ -212,7 +264,7 @@ export function FxShots({ state, events, enabled, reduceMotion, geo, lead, onAct
         if (s.from && s.to && s.travel) {
           // Kuyruk E2: mermi büyücüden hedefe uçar (CSS translate; hareketi azaltta hedefte tek kare).
           const a = geo.hexCenter(s.from); const b = geo.hexCenter(s.to);
-          const w = geo.hexW * 0.9; const deg = (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI;
+          const w = geo.hexW * 0.9 * s.scale; const deg = (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI;
           const moving = s.animated;
           const at = moving ? a : b;
           const fly: CSSProperties | undefined = moving
@@ -233,6 +285,18 @@ export function FxShots({ state, events, enabled, reduceMotion, geo, lead, onAct
             return (
               <g key={s.id} className="fx-beam" transform={`rotate(${deg} ${a.x} ${a.y})`}>
                 <BreathBeam id={`fx-breath-${String(s.id).replace('.', '')}`} s={s.sprite} a={a} len={len + geo.hexW * 0.4} ph={geo.hexW * 1.25 * s.scale} animated={s.animated} delay={s.delay} />
+              </g>
+            );
+          }
+          if (s.sprite.chained) {
+            // EFEKT-KESIM-2: zincir: parçalar tek şeridin ardışık kareleri, uçları iki altıgenin ortasında (parça eni boya tam bölünür).
+            const k = Math.max(1, Math.round(len / (geo.hexW * 1.35))); const cw = len / k; const ch = (geo.hexW * 1.35 * s.sprite.h) / s.sprite.w;
+            const deg = (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI; const step = s.sprite.ms / s.sprite.frames;
+            return (
+              <g key={s.id} className="fx-beam" transform={`rotate(${deg} ${a.x} ${a.y})`} style={s.delay > 0 ? { animation: `fx-appear 1ms step-end ${s.delay}ms both` } : undefined}>
+                {Array.from({ length: k }, (_, i) => (
+                  <Strip key={i} s={{ ...s.sprite, still: i % s.sprite.frames }} x={a.x + i * cw} y={a.y - ch / 2} w={cw} h={ch} animated={s.animated} delay={-(i % s.sprite.frames) * step} loop tint={s.ton} hue={s.hue} />
+                ))}
               </g>
             );
           }
@@ -428,14 +492,25 @@ export function FxGround({ state, enabled, reduceMotion, geo, used, tokenUsed }:
           })}
         </g>
       ))}
-      {auras.map((a) => {
+      {auras.map((a, i) => {
         const c = state.combatants[a.ownerId];
         if (!c?.pos) return null;
         const p = geo.tokenCenter(c);
         // Halka içeriği karenin ~%75'i: yarıçap (altıgen) kadar uzağı kapsasın.
         // Kuyruk E4b: durum halkası (taşlaşma) jetonun görsel ölçeğine uyar (halka deliği jetonu kapsar, ortası siyah = saydam).
+        if (a.alpha !== undefined && !anim.has(a.key)) {
+          // EFEKT-KESIM-2: büyük auranın sabit hâli: soluk dolgu + kenar halkası. Aynı yaratığın öteki büyük auraları içe kayar.
+          const nth = auras.slice(0, i).filter((x) => x.ownerId === a.ownerId && x.alpha !== undefined).length;
+          const r = (a.radius + 0.5) * geo.hexH - nth * geo.hexH * 0.45; const ton = BIG_AURA.renk[a.sprite.id] ?? '#d8d0c0';
+          return (
+            <g key={a.key} className="fx-aura-still" data-fx={a.sprite.id} data-animated="0">
+              {nth === 0 && <circle cx={p.x} cy={p.y} r={r} fill={ton} fillOpacity={BIG_AURA.dolgu} />}
+              <circle cx={p.x} cy={p.y} r={r} fill="none" stroke={ton} strokeOpacity={BIG_AURA.halka} strokeWidth={geo.hexH * 0.16} />
+            </g>
+          );
+        }
         const d = a.ring ? RING_D * geo.hexH * Math.max(1, a.ring) : ((2 * a.radius + 1) * geo.hexH) / 0.75;
-        return <Strip key={a.key} s={a.sprite} x={p.x - d / 2} y={p.y - d / 2} w={d} h={d} animated={anim.has(a.key)} loop className={a.ring ? 'fx-aura fx-ring' : 'fx-aura'} />;
+        return <Strip key={a.key} s={a.sprite} x={p.x - d / 2} y={p.y - d / 2} w={d} h={d} animated={anim.has(a.key)} loop className={a.ring ? 'fx-aura fx-ring' : 'fx-aura'} style={a.alpha !== undefined ? { opacity: a.alpha } : undefined} />;
       })}
     </g>
   );

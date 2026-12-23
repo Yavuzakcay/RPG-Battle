@@ -1,10 +1,12 @@
 {
   "not": "Görev EFEKT-BAGLA-1 (yalnız görünüm; src/ui/fx/monsterFx.ts okur). Canavar ve kâğıt boss eylemlerinin depodaki efektlere bağlanması. Büyü bağlaması ve ejderha nefesi tablosu data/efekt-baglama.json'da, burada yok. Alanlar: sprite (efekt- öneki olmadan), ton (renk çarpanı, #rrggbb), hue (hue-rotate derece), olcek (altıgen eni katı).",
   "aura": {
-    "not": "Aura rengi etkiden: zararli (düşmana zarar, korku, zayıflatma) / yararli (dosta). Hasar türü satırları (efekt-baglama.json aura) önce gelir. cekim: içeri çeken aura.",
+    "not": "Aura rengi etkiden: zararli (düşmana zarar, korku, zayıflatma) / yararli (dosta). Hasar türü satırları (efekt-baglama.json aura) önce gelir. cekim: içeri çeken aura. EFEKT-KESIM-2: canavarın zararlı aurası (hasar türünün kendi rengi yoksa) dehset; kimlik: aura kimliğiyle ayrılanlar (şarkı/çan nota, kör eden ışık kırmızı).",
     "zararliTurler": ["damage", "condition", "saveDis", "noHeal", "deathSaveDis", "noTeleport", "pull"],
     "yararliTurler": ["saveBonus", "conditionImmune", "resist", "deathSaveAdv", "tempHp", "heal", "acBonus"],
-    "cekim": "zemin-girdap"
+    "cekim": "zemin-girdap",
+    "dehset": "aura-dehset",
+    "kimlik": { "bell-quake": "aura-nota", "nisyan-song": "aura-nota", "sun-glare": "aura-kirmizi", "halo-reveal": "aura-kirmizi" }
   },
   "mermi": {
     "not": "Menzilli saldırı ve uzaktan tek hedefli kurtarma: hasar türü → uçan mermi ya da ışın (ıskada da uçar).",
@@ -42,7 +44,7 @@
     "Paralyzed": { "alan": { "sprite": "circle-of-death" }, "hedef": { "sprite": "rozet-tutma", "olcek": 2 } }
   },
   "eylem": {
-    "not": "Adıyla (SRD/katalog İngilizce adı) bağlanan eylemler; genel kuralın önüne geçer. yol: alan (alanın kendi boyunda), koni, isin, mermi, hedef, kendi, bag (zincir çizgisi: saldırandan hedefe), cekim, cagir. mesafe: yalnız bitişik değilken.",
+    "not": "Adıyla (SRD/katalog İngilizce adı) bağlanan eylemler; genel kuralın önüne geçer. yol: alan (alanın kendi boyunda), koni, isin, mermi, hedef, kendi, bag (zincir: saldırandan hedefe), cekim, cagir. don: yay hedeflere döner. \"(menzilli)\" ekli ad: imza silahının fırlatma satırı (data/imza-silahlari.json).",
     "Void Roar": { "yol": "koni", "sprite": "gamma-gem-dragon-sound" },
     "Lesser Void Roar": { "yol": "koni", "sprite": "gamma-gem-dragon-sound" },
     "Bell Roar": { "yol": "koni", "sprite": "bronze-dragon-repulsion" },
@@ -58,6 +60,7 @@
 
     "Wing Sweep": { "yol": "alan", "sprite": "alan-ruzgar" },
     "Wing Storm": { "yol": "alan", "sprite": "alan-ruzgar" },
+    "Ember Wing Flap": { "yol": "alan", "sprite": "alan-supernova" },
     "Wing Buffet": { "yol": "alan", "sprite": "alan-ruzgar" },
     "Tidal Surge": { "yol": "alan", "sprite": "alan-su" },
     "Reflection Sweep": { "yol": "alan", "sprite": "alan-psisik" },
@@ -65,8 +68,17 @@
     "Fetid Cloud": { "yol": "alan", "sprite": "alan-zehir" },
     "Abyssal Toxic Ink": { "yol": "alan", "sprite": "stinking-cloud", "ton": "#4a3f6e" },
     "Ink Cloud": { "yol": "alan", "sprite": "stinking-cloud", "ton": "#4a3f6e" },
-    "Luring Song": { "yol": "alan", "sprite": "rozet-buyulenme" },
+    "Luring Song": { "yol": "alan", "sprite": "aura-nota" },
     "Tectonic Shift": { "yol": "alan", "sprite": "alan-toprak" },
+    "Tail Sweep": { "yol": "alan", "sprite": "supurme-yay", "don": true },
+    "Backhand Sweep": { "yol": "alan", "sprite": "supurme-yay", "don": true },
+    "Body Sweep": { "yol": "alan", "sprite": "supurme-yay", "don": true },
+    "Chain Sweep": { "yol": "alan", "sprite": "supurme-yay", "don": true },
+    "Shell Spin": { "yol": "alan", "sprite": "supurme-yay", "don": true },
+    "Rear Hoof": { "yol": "alan", "sprite": "supurme-yay", "don": true },
+    "Back Kick": { "yol": "alan", "sprite": "supurme-yay", "don": true },
+    "Circular Ruin": { "yol": "alan", "sprite": "supurme-yay", "don": true },
+    "Dairesel Yıkım": { "yol": "alan", "sprite": "supurme-yay", "don": true },
     "Frozen Dread": { "yol": "alan", "sprite": "circle-of-death", "ton": "#a8d8ff" },
 
     "Void-Lightning Strike": { "yol": "hedef", "sprite": "gokten-yildirim", "ton": "#c890ff", "olcek": 2 },
@@ -86,6 +98,18 @@
     "Deadly Leap": { "yol": "hedef", "sprite": "alan-toprak", "olcek": 1.8 },
     "Slaying Bow": { "yol": "mermi", "sprite": "mermi-ok", "ton": "#ffe08a" },
 
+    "Log Throw": { "yol": "mermi", "sprite": "mermi-kaya", "olcek": 2.2 },
+    "Anchor Fling": { "yol": "mermi", "sprite": "mermi-kaya", "olcek": 2.2 },
+    "Boulder Throw": { "yol": "mermi", "sprite": "mermi-kaya", "olcek": 2.2 },
+    "Toprak Asası (menzilli)": { "yol": "mermi", "sprite": "mermi-silah", "ton": "#e8c88a", "olcek": 1.8 },
+    "Yakamoz Orağı (menzilli)": { "yol": "mermi", "sprite": "mermi-silah", "ton": "#a8d8ff", "olcek": 1.8 },
+    "Şefkat Eli (menzilli)": { "yol": "mermi", "sprite": "mermi-silah", "ton": "#ffe0f0", "olcek": 1.8 },
+    "Şafak Çekici (menzilli)": { "yol": "mermi", "sprite": "mermi-silah", "ton": "#ff9a4a", "olcek": 1.8 },
+    "Medcezir Mızrağı (menzilli)": { "yol": "mermi", "sprite": "mermi-silah", "ton": "#7ae0e0", "olcek": 1.8 },
+    "Kar Yemini (menzilli)": { "yol": "mermi", "sprite": "mermi-silah", "ton": "#e0f4ff", "olcek": 1.8 },
+    "Serdengeçti Yatağanı (menzilli)": { "yol": "mermi", "sprite": "mermi-silah", "ton": "#ffc070", "olcek": 1.8 },
+
+    "Kasap Çengeli": { "yol": "bag" },
     "Hook": { "yol": "bag" },
     "Chain": { "yol": "bag" },
     "Conjure Infernal Chain": { "yol": "bag" },
@@ -114,13 +138,13 @@
     "War Horn": { "yol": "cagir", "sprite": "cagir-portal", "sahip": "alan-ses", "sahipOlcek": 4 },
     "Hunting Horn": { "yol": "cagir", "sprite": "cagir-dogal", "sahip": "alan-ses", "sahipOlcek": 4 }
   },
-  "yutma": { "sprite": "zemin-girdap", "olcek": 2.2 },
+  "yutma": { "sprite": "yutma-agiz", "olcek": 2.8 },
   "kazma": { "sprite": "alan-toprak", "olcek": 1.8 },
   "dalis": { "sprite": "alan-su", "olcek": 1.8 },
   "yukselme": { "sprite": "yukselen-toz", "olcek": 2.2 },
   "dalisVurus": { "sprite": "carpma-sok", "olcek": 1.9 },
-  "faz": { "sprite": "donusum-flas", "olcek": 4 },
-  "cekim": { "sprite": "emme-akis", "olcek": 2.2, "zincir": "#c8d0dc", "iz": "#b8a8e8" },
+  "faz": { "sprite": "faz-patlama", "olcek": 6.5, "hue": { "cold": 195, "lightning": 215, "thunder": 225, "force": 260, "necrotic": 275, "psychic": 305, "radiant": 35, "poison": 110, "acid": 80 } },
+  "cekim": { "sprite": "emme-akis", "olcek": 2.2, "zincir": "isin-zincir", "iz": "#b8a8e8" },
   "zihin": { "akis": "emme-akis", "flas": "donusum-flas", "ton": "#c89aff" },
   "yansima": { "sprite": "shatter", "olcek": 2.2 },
   "ortu": { "sprite": "kalkan-kure", "olcek": 2.2 },
@@ -138,7 +162,7 @@
     "gem130:gorunmez": { "sprite": "rozet-gorunmezlik", "olcek": 2.2 },
     "gem130:sig": { "sprite": "alan-toprak", "olcek": 1.8, "yerine": true },
     "yeni:kopya": { "sprite": "donusum-flas", "olcek": 2 },
-    "yeni:ferman": { "sprite": "rozet-tutma", "olcek": 1.8 }
+    "yeni:ferman": { "sprite": "ferman-tomar", "olcek": 2.6 }
   },
   "gunluk": {
     "not": "Olayı yalnız günlük satırı olan özellikler: metindeki parça → efekt. kim: sahip (satırın başındaki ad) ya da oteki (metinde adı geçen ikinci yaratık).",
@@ -146,16 +170,22 @@
       { "ara": "Spell-Reflecting Crystal Shell", "sprite": "shatter", "olcek": 2.2 },
       { "ara": "Adhesive Hide", "sprite": "ag", "olcek": 2 },
       { "ara": "Out-of-Time Storm", "sprite": "zaman-kadran", "olcek": 2.6 },
-      { "ara": "Rebirth from Ashes — Supernova!", "sprite": "sunburst", "ton": "#ffb060", "olcek": 7 },
+      { "ara": "Rebirth from Ashes — Supernova!", "sprite": "alan-supernova", "olcek": 16 },
       { "ara": "küllerinden doğuyor", "sprite": "shatter", "ton": "#ffb060", "olcek": 2.2 },
       { "ara": "Lightless — ", "sprite": "zemin-kara-halka", "olcek": 3 },
       { "ara": "mobilyalar saldırıyor", "sprite": "carpma-enkaz", "olcek": 5 },
-      { "ara": "Ferman — ", "sprite": "rozet-tutma", "olcek": 2.4 },
-      { "ara": "Edict (", "sprite": "rozet-tutma", "olcek": 2 },
+      { "ara": "Ferman — ", "sprite": "ferman-tomar", "olcek": 2.6 },
+      { "ara": "Edict (", "sprite": "ferman-tomar", "olcek": 2.6 },
       { "ara": "(Kidnap)", "sprite": "isinlan-cikis", "olcek": 2.4 },
       { "ara": "(Hidden Head)", "sprite": "cagir-ruh", "olcek": 2.4, "kim": "oteki" },
       { "ara": "Old Friend — ", "sprite": "donusum-flas", "olcek": 2 }
     ]
+  },
+  "hazir": {
+    "not": "EFEKT-KESIM-2: kesildi, bağlanacak eylemi oyunda henüz yok (kod okumaz; kayıt gelince ilgili tabloya taşınır).",
+    "Ağır Uyku Havası": { "sahip": "Atalet", "tablo": "aura.kimlik", "sprite": "aura-uyku" },
+    "Bin Göz": { "sahip": "Yalın", "tablo": "eylem", "yol": "kendi", "sprite": "goz-tavus", "olcek": 3 },
+    "Siren Ezgisi": { "sahip": "Fettan", "tablo": "aura.kimlik", "sprite": "aura-nota" }
   },
   "zemin": {
     "not": "Kalıcı alan dokusu (SpellZone.spellId → sprite, ton). `ad:` öneki alanın adıyla (paket alanı). Yaratığa bağlı alanda doku yaratıkla yürür.",
