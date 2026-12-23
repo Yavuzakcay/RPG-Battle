@@ -206,6 +206,8 @@ export interface ActiveEffect {
   charm?: boolean;
   /** Görev B3: hasar alınca kurtarma zarı (Hideous Laughter; avantajlı); başarıda biter. */
   damageSave?: { ability: Ability; dc: number; advantage?: boolean };
+  /** Görev TARAF-KILIDI (175+): taraf değiştiren etkinin (`dominate`) kurtarması; yalnız etkide başka kurtarma kaydı yoksa yazılır. */
+  yonetimSave?: { ability: Ability; dc: number };
   /** Görev B3: koyanın her turunun başında hedefe hasar (Phantasmal Force 2d8 psychic). */
   sourceTurnDamage?: { dice: string; type: string };
   /** Görev B3: yanılsama kopyaları (Mirror Image): isabette her kopya için d6, 3+ ise kopya vurulur. */
@@ -905,7 +907,7 @@ export interface Avatar {
   src: string;
   bg: string;
   label: string;
-  /** Uyurken gösterilecek resim (varsa; yoksa `src`). Canavarlarda `monsters/<id>-uyku.webp`. */
+  /** Uyurken gösterilecek resim (varsa; yoksa `src`). Canavarlarda `Monster.avatarUyku`, yoksa `monsters/<id>-uyku.webp`. */
   asleepSrc?: string;
   /** `src` yüklenemezse sırayla denenecek eski yollar; hiçbiri yoksa `label`. */
   fallbacks?: string[];

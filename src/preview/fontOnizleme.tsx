@@ -1,6 +1,6 @@
 /**
  * Görev BASLIK-FONT kontrol sayfası (yalnız geliştirme; `npm run dev` → /onizleme-font.html; build girdisi değil).
- * Gerçek başlık sınıfları (logo yazısı 700, ana menü kartı 600, ekran başlığı 700, bölüm başlığı 400, Dungeondex kartı 600,
+ * Gerçek başlık sınıfları (ana menü kartı 600, ekran başlığı 700, bölüm başlığı 400, Dungeondex kartı 600,
  * Serüven sayfa adı 400) ve Draconic Text (kart açıklaması, Serüven anlatımı; rakamlar gövde fontunda) TR ve EN metinleriyle yan yana;
  * Türkçe harf satırı ve `lang="tr"` büyük harf dönüşümü (i → İ). Gövde metni sistem fontunda.
  * Durum `data-font` özniteliğinde (yuklendi/yok): dört font dosyası da gerçekten yüklendi mi.
@@ -10,7 +10,6 @@ import { useEffect, useState } from 'react';
 import '../styles.css';
 import { STRINGS_TR } from '../i18n/strings';
 import { en } from '../i18n/strings.en';
-import { APP_NAME } from '../app/appName';
 import { removeStaticSplash } from '../ui/splashBoot';
 
 const HARFLER = { tr: 'çğıiöşü · ÇĞİÖŞÜ · âîû', en: 'çğıiöşü · ÇĞİÖŞÜ · âîû' };
@@ -27,7 +26,7 @@ function Kolon(props: { lang: 'tr' | 'en' }) {
   return (
     <main className="app" lang={props.lang} style={{ flex: 1, minWidth: 0, padding: 12, color: '#f4f2ed' }}>
       <p style={{ margin: 0, opacity: 0.7 }}>{props.lang.toUpperCase()}</p>
-      <div className="home2"><header className="brand home2-brand" style={{ padding: 0 }}><h1 className="brand-title" lang="en">{APP_NAME.split('&')[0]}<span className="amp">&amp;</span>{APP_NAME.split('&')[1]}</h1></header>
+      <div className="home2">
         <div className="home-card" style={{ minHeight: 0 }}><span className="home-card-text"><strong>{H.player}</strong><span>{H.playerDesc}</span></span></div>
         <div className="home-card" style={{ minHeight: 0 }}><span className="home-card-text"><strong>{H.roomCreate}</strong><span>{H.roomCreateDesc}</span></span></div>
         <div className="home-card" style={{ minHeight: 0 }}><span className="home-card-text"><strong>{H.roomJoin}</strong><span>{H.roomJoinDesc}</span></span></div>

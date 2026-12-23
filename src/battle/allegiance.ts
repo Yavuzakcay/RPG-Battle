@@ -12,10 +12,18 @@ import { globalRule } from './ruleControl';
 import { activePossession } from './possessionCore';
 import { mindJumperOf } from './zihinCore';
 import { temizlikOn } from './temizlikSurum';
-import type { BattleState, Combatant, Side } from './types';
+import type { ActiveEffect, BattleState, Combatant, Side } from './types';
 
 /** Yaratığın asıl tarafı (yönetiliyorsa yönetilmeden önceki). */
 export const homeSide = (c: Pick<Combatant, 'side' | 'allegiance'>): Side => c.allegiance?.side ?? c.side;
+
+/** Yaratığı şu an karşı tarafa geçiren süren yönetim etkisi (`dominate`; kaynağı ayakta ve asıl tarafı farklı). Ele geçirme ve zihin atlama hariç. */
+export function yonetenEtki(state: BattleState, c: Combatant): ActiveEffect | undefined {
+  if (!globalRule(state, 'allegianceSwap') || c.hp <= 0 || c.life === 'dead') return undefined;
+  const e = c.effects?.find((x) => x.dominate);
+  const src = e ? state.combatants[e.sourceId] : undefined;
+  return src && src.hp > 0 && homeSide(src) !== homeSide(c) ? e : undefined;
+}
 
 export function syncAllegiance(state: BattleState): BattleState {
   let next = state;

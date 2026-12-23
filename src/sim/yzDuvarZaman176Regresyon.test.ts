@@ -1,10 +1,10 @@
 /**
  * Görev YZ-DUVAR-ZAMAN (kural sürümü 176) regresyonu: Çöl/Kale/Mağara/Orman, 1 tohum, 5 ft (v1) ve 3 ft (v2) ızgara. Kural yalnız boss
- * profilli kâğıt düşmanı değiştirir: bu senaryolarda **176 = 174**. 174 altını `yzDuvarZaman176-altin.json` 176 öncesi ağaçtan
- * (`05e6126a`); 160–173 `sanctuaryMenzil174Regresyon.test.ts` içinde. Tek senaryo: `$env:YZDUVAR_SENARYO="col"`.
+ * profilli kâğıt düşmanı değiştirir: bu senaryolarda **176 = 174**. 174 altını `tarafKilidi175-altin.json`; 176 öncesi ağaçta da ölçüldü
+ * (`05e6126a`); 160–173 `tarafKilidi175Regresyon.test.ts` içinde. Tek senaryo: `$env:YZDUVAR_SENARYO="col"`.
  */
 import { afterEach, describe, expect, it } from 'vitest';
-import altin from './yzDuvarZaman176-altin.json';
+import altin from './tarafKilidi175-altin.json';
 import { signature } from './mc3EskiYeni';
 import { setDefaultRuleVersion } from '../battle/create';
 import { CURRENT_RULES } from '../battle/ruleVersion';

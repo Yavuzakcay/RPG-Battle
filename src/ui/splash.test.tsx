@@ -223,10 +223,13 @@ describe('Açılış bileşeni', () => {
     for (const c of ['eye-core', 'eye-h', 'eye-v', 'eye-d1', 'eye-d2']) expect(html).toContain(c);
     expect(html).not.toContain('splash-full');
   });
-  it('dönüşte zar yok, tek parça logo', () => {
+  it('dönüşte zar yok, yazısız geniş logo + yazı katmanı', () => {
     const html = renderToStaticMarkup(<Splash kind="resume" onDone={() => {}} />);
     expect(html).toContain('class="splash short logo"');
     expect(html).toContain('logo/logo-acilis.webp');
+    // Görev ACILIS-YAZI: geniş logo yazısız; yazı animasyonlu açılıştakiyle aynı katman, aynı yerde.
+    expect(html).toContain('logo/acilis-yazi.webp');
+    expect(html).toContain(`left:${layerStyle('yazi').left};top:${layerStyle('yazi').top}`);
     expect(html).not.toContain('d20f');
   });
   it('göz ışığı geniş logodaki gözde; kapalı logodaki gözden kayar (kutu yüzdesi)', () => {

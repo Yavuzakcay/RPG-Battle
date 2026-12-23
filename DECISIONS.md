@@ -2,6 +2,41 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## TUTSAK-UYKU: uyuyan Captive Dragon görseli (2026-12-23; yalnız görünüm, kural ve kayıt sürümü değişmedi)
+
+- **Kesim:** `tutsak-dragon-uyku.jpg` uyanık jetonla aynı üreticiden (`scripts/boss-gorsel.mjs`, yeni `uyku` grubu) → `public/boss/tutsak-dragon-uyku.webp` (512×226). Zincir halkaları arasındaki küçük macenta cepler `yalniz-cep` kipiyle saydam. Ham dosya değişmedi.
+- **Bağlama veriden:** `data/boss-gorsel.json` `uyku` → `scripts/katalog-f2-kadim.mjs` → kayıtta `avatarUyku` → `Avatar.asleepSrc`. Lav Gölü'nün uyuyan ejderha seçeneği ve uyuyan gruplar aynı alanı kullanır; uyanınca uyanık jeton. Alanı olmayan canavar eski kuralda (`monsters/<id>-uyku.webp`). Kodda yaratık adıyla koşul yok.
+- **Ölçek:** kare olmayan uyku görseli kırpılmaz, gövde uzunluğu uyanıkla eşit (`data/jeton-figur.json` `olcu.esitUzunluk`; fark %5'in altında, testte). Zzz ve durum rozetleri yatan figürün tepesine iner.
+- **Lavın içinde (kullanıcı isteği):** yatan figürün ayak çizgisi görsele özel (`olcu.ayakOzel` 0,61). Ejderha kraterin lavının içinde yatar. Harita, zemin ve ejderhanın altıgeni değişmedi; uyanık jetonun ayak çizgisi eskisi gibi.
+- **Yön (kullanıcı kararı):** savaşta uyuyan hiçbir yaratık en yakın düşmana dönmez; uykuya geçtiği andaki, savaş başında uyuyorsa ilk hesaplanan yönünde kalır, uyanınca eski kural (`src/ui/tokenFacing.ts`). Kurulumda parti yerleşirken döner. Yön kayda girmez: kayıt yeniden açılınca ilk yön yeniden hesaplanır.
+- **Dungeondex:** uyku görseli eşlemede yok, yalnız savaşta görünür (test).
+- **Üretici notu:** `katalog-f2-kadim.mjs` canavar açıklama dosyalarında yalnız anahtar sırasını değiştirdi (içerik aynı), o iki dosya alınmadı.
+- **Boyut:** görsel 46,7 kB; APK sıkıştırma kuralıyla 38,8 kB (tek dosyada ölçüldü, tam APK yapılmadı).
+- **Doğrulama (birlesik 175 ve #219 ile eşitlendikten sonra):** typecheck, ilgili 168 test, build (ana parça 467,26 kB / 500 kB), check:harita 166/166 (v1 92, v2 74), check:ses 15/15. check:ses aynı kodda önce iki kez ilk sayfa açılışında 30 sn zaman aşımına düştü (soğuk Vite, yüklü makine), yinelemede temiz. Bu görev galerinin "bağlanmamış" sayısını değiştirmedi. Tam `npm test` çalıştırılmadı. Ekran: `docs/sabah/tutsak-uyku/`.
+## ACILIS-YAZI: açılış ve ana menüde yeni "DICE & HEX" yazı görseli (2026-12-23; yalnız arayüz, sürümler aynı)
+
+- **Kaynak:** `assets-ham/logo/logo-yazi-draconic-tok.png` (yeşil zemin, depo dışı). `npm run logo` yazı katmanını artık bundan üretir: yeşil perde anahtarı (`keyGreen`, `src/ui/logoKey.ts`), kenardaki yeşil karışımı sökülür, `public/logo/acilis-yazi.webp` 1331×195, 81 kB (yeşil kalıntı 0).
+- **Logo aynı:** kanat, gövde ve kapalı logo katmanları bayt bayt aynı; `data/logo.json`'da zar, göz, altıgen, katlanma ve hizalama değerleri değişmedi, yalnız yazı kaydı. Yazı eski yazının eninde ve üst kenarında, x'te ortalı.
+- **Eski çizilmiş yazı kalktı:** `logo-acilis.webp` artık yazısız yazılır (115 → 84 kB). Statik açılış, arka plandan dönüş ve hareketi azalt kareleri bu logoyu ve üstüne aynı yazı katmanını çizer. Yazının belirme zamanı aynı.
+- **Ana menü:** canlı metin başlığı yerine aynı görsel (`h1` içinde, alt metin APP_NAME). Eni kanat açıklığı kadar (masaüstü 414 px, telefon en çok 340 px); açılıştaki orandan geniş, çünkü küçük boyda harfler okunur kalmalı.
+- **Işıma:** `.logo-yazi` (`src/ui/splash.css`, index.html'de gömülü olduğundan menüde de geçerli): yazı enine oranlı iki turuncu `drop-shadow`, canlanmaz. Altına dar koyu gölge eklendi; menünün aydınlık arka planında harf kenarları kayboluyordu.
+- **Başka yer yok:** eski yazılı logo yalnız statik açılış karelerindeydi. Dungeondex vitrini zaten yazısız logoyu kullanır; ikon ve favicon kapsam dışı.
+- **Görüntüler:** `docs/sabah/acilis-yazi/`.
+
+## TARAF-KILIDI: özgür üyesi kalmayan taraf her tur yeniden kurtarma atar (2026-12-23; kural sürümü 175, kayıt sürümü 44 aynı)
+
+- **Belirti:** bir tarafın ayaktaki son üyesi Dominate ya da Charm Person ile karşı tarafa geçince savaş bitmiyordu. `winnerOf` onu asıl tarafında ayakta sayıyor, yapay zekâ dost görüyordu; iki taraf da turunu boş geçiyordu (Dominate'te 10 tur, Charm Person'da 1 saat).
+- **Kural (kullanıcı kararı; ev kuralı, SRD'de yok):** bir tarafın ayakta ve özgür üyesi kalmamışsa, karşı tarafın yönettiği her üyesi kendi turunun sonunda yönetim etkisinin kurtarmasını yeniden atar. Başarırsa etki biter, asıl tarafına döner, savaş sürer. Kurtulana dek yinelenir. Önceki "ayakta sayma" önerisi uygulanmadı.
+- **Aynı yetenek ve DC, olağan avantaj/dezavantaj:** etkinin öbür tekrar kurtarmalarıyla aynı hesap, büyülerde Magic Resistance dahil. Dominate ve Charm Person'ın "büyücü ya da dostları onunla dövüşüyorsa avantajlı" kuralı burada yok: kilitte kimse onunla dövüşmez (Claude'un yorumu; kullanıcı kabul etti, 2026-12-23).
+- **Kapsam:** Dominate Beast/Person/Monster, Charm Person, Aboleth Dominate Mind, paket `kontrolEt` (Diriltme Öğretisi, Ring of Elemental Command) ve zihin atlama (Mora'nın Zihin Bükücü'sü). Taranan etkilerin hepsinde yetenek ve DC var; kurtarması olmayan etki çıkmadı.
+- **Zihin atlamada ek değişiklik:** 174'e dek konak asıl tarafını ayakta tutmuyordu, partinin son özgür üyesine atlayan Mora savaşı o anda kazanıyordu. 175'te konak ayakta sayılır ve her tur sonunda kurtarma atar. Kurtulunca zihin bedenine döner; Mora sonraki turunda yeniden atlayabilir. Yani Zihin Bükücü son özgür üyeye atlayınca savaşı artık o anda bitirmez; bu, kullanıcının TARAF-KILIDI kararının kapsamında (kullanıcı onayı, 2026-12-23). Ölçüm: 30 savaşta parti galibiyeti 17 ↔ 17.
+- **Kapsam dışı:** ele geçirme (kendi kuralı), Old Friend kılığı (karşı tarafın yönetimi değil). Çağrılan yaratık ve masum özgür üye sayılmaz (`winnerOf` gibi). Kendi tur sonu kurtarması olan etki aynı turda ikinci kez atmaz.
+- **Günlük:** kurtarma satırı nedenini de yazar: "Dominate Person (yeniden kurtarma: partinin ayakta ve özgür üyesi kalmadı)" / "(repeated save: the party has no free member left standing)".
+- **Kod:** `src/battle/tarafKilidi.ts`; üye ölçütü `common.ts` `tarafiTutar`, etki `allegiance.ts` `yonetenEtki`. Yetenek ve DC etkide yoksa 175+ `yonetimSave` olarak yazılır. Yeni olay türü yok.
+- **Ölçüm** (`harita/belgeler/DENGE.md`): sıradan savaşta 175 ↔ 174, 60 savaşın 60'ı aynı. Fettan kadrosu, 30 savaş: bitmeyen 0 → 0, sonuçların hepsi aynı (kilit hiç oluşmadı). Mora, 30 savaş: parti galibiyeti 17 → 17, ortalama tur 10,3 → 11,8.
+- **Sürüm:** 174 ve altı aynen; Çöl, Kale, Mağara, Orman'da 160–174 imzaları (5 ft ve 3 ft, 120 imza) altınla aynı.
+- **Doğrulama:** typecheck; savaş, arayüz, ekran, oda, uygulama, içerik ve kural testlerinin tamamı (613 dosya); build (ana parça 467,22 kB / 500); check:harita 166/166; check:ses 15 kontrol, 0 hata. Tam `npm test` (simülasyon ve veri testleri dahil) çalıştırılmadı.
+
 ## MAHSER-YOL-A: yedi melek kadrosu ve Yavuz (2026-12-23; kural sürümü 174 ve kayıt sürümü aynı; ölçümler 173'te)
 
 - **Kapsam:** Yalın, Armağan, Candan, Rafet, Mahir, Mutedil, Duru kâğıt boss oldu; Yavuz yeni kadrosuyla ayarlandı. On altı Mahşer varlığının hepsi artık kayıtlı.

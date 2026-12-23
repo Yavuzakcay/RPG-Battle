@@ -6,7 +6,7 @@ import { describe, expect, it } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
 import logo from '../../data/logo.json';
 import acilisEkrani from '../../data/acilis-ekrani.json';
-import { alphaBounds, fillBlob, findEye, haloRatio, hexBounds, inPolygon, keyDark, keyWhite, largestComponent, wingEnds, wingMask, type Raw } from './logoKey';
+import { alphaBounds, fillBlob, findEye, haloRatio, hexBounds, greenSpill, inPolygon, keyDark, keyGreen, keyWhite, largestComponent, wingEnds, wingMask, type Raw } from './logoKey';
 import { Home } from '../screens/Screens';
 
 /** 40×30 beyaz zemin; ortada koyu kırmızı dikdörtgen (8..31 × 6..23), içinde kapalı beyaz vurgu ve turuncu göz. */
@@ -60,6 +60,28 @@ describe('Logo şeffaflaştırma (saf)', () => {
     expect(b.x1).toBeLessThanOrEqual(31);
     expect(inPolygon(0.5, 0.5, [[0, 0], [1, 0], [1, 1], [0, 1]])).toBe(true);
     expect(inPolygon(1.5, 0.5, [[0, 0], [1, 0], [1, 1], [0, 1]])).toBe(false);
+  });
+});
+
+describe('Yeşil perde (saf, Görev ACILIS-YAZI)', () => {
+  it('zemin ve kapalı boşluk saydam, gri ve turuncu aynen, karışık kenar yarı saydam ve yeşilsiz', () => {
+    const w = 12, h = 5;
+    const data = new Uint8Array(w * h * 3);
+    for (let p = 0; p < w * h; p++) data.set([1, 255, 1], p * 3);
+    const set = (x: number, y: number, rgb: number[]) => data.set(rgb, (y * w + x) * 3);
+    for (let y = 1; y < 4; y++) for (let x = 3; x < 9; x++) set(x, y, x < 6 ? [90, 92, 96] : [255, 140, 30]);
+    set(4, 2, [1, 255, 1]); // harf içi kapalı boşluk
+    set(2, 2, [46, 174, 48]); // gri ile zeminin yarı yarıya karışımı
+    const k = keyGreen({ data, width: w, height: h, channels: 3 }, [1, 255, 1]);
+    const px = (x: number, y: number) => [...k.data.slice((y * w + x) * 4, (y * w + x) * 4 + 4)];
+    expect(px(0, 0)[3]).toBe(0);
+    expect(px(4, 2)[3]).toBe(0);
+    expect(px(3, 1)).toEqual([90, 92, 96, 255]);
+    expect(px(7, 2)).toEqual([255, 140, 30, 255]);
+    expect(px(2, 2)[3]).toBeGreaterThan(60);
+    expect(px(2, 2)[3]).toBeLessThan(200);
+    expect(px(2, 2)[1]).toBeLessThanOrEqual(Math.max(px(2, 2)[0]!, px(2, 2)[2]!));
+    expect(greenSpill(k)).toBe(0);
   });
 });
 
@@ -240,6 +262,12 @@ describe('Üretilen logolar (data/logo.json, npm run logo)', () => {
     expect(L['kanat-sol']!.box.x + L['kanat-sol']!.box.w).toBeLessThan(0.5);
     expect(L['kanat-sag']!.box.x).toBeGreaterThan(0.5);
     expect(L.yazi!.box.y).toBeGreaterThanOrEqual(logo.acilis.textTop - 0.002);
+    // Görev ACILIS-YAZI: yazı kendi kaynağından; tuvalde ortalı, gövdenin altında, yeşil kalıntısız, en çok 120 kB.
+    const y = logo.acilis.layers.yazi;
+    expect(y).toMatchObject({ file: 'public/logo/acilis-yazi.webp', source: 'logo-yazi-draconic-tok.png', greenSpill: 0 });
+    expect(Math.abs(y.box.x + y.box.w / 2 - 0.5)).toBeLessThan(0.001);
+    expect(y.box.y).toBeGreaterThan(L.govde!.box.y + L.govde!.box.h);
+    expect(y.bytes).toBeLessThanOrEqual(120_000);
     expect(logo.acilis.eye.found).toBe(true);
     expect(logo.acilis.eye.x).toBeGreaterThan(0.48);
     expect(logo.acilis.eye.y).toBeLessThan(0.32);
@@ -267,11 +295,12 @@ describe('Üretilen logolar (data/logo.json, npm run logo)', () => {
 });
 
 describe('Giriş ekranı başlığı', () => {
-  it('yazısız açık kanatlı logo (logo-masaustu) ve canlı ad APP_NAME; kare ikon logosu yok', () => {
+  it('yazısız açık kanatlı logo (logo-masaustu) ve açılıştaki yazı görseli (erişilebilir ad APP_NAME); kare ikon logosu yok', () => {
     const html = renderToStaticMarkup(<Home onPlayer={() => {}} onGm={() => {}} onStatus={() => {}} />);
     expect(html).toContain('logo/logo-masaustu.webp');
-    // Görev M1: ad "Dice & Hex" (APP_NAME; Görev N1), "&" vurgu renginde ayrı span; erişilebilir ad tam ad.
-    expect(html).toContain('class="brand-title" lang="en" aria-label="Dice &amp; Hex">Dice <span class="amp">&amp;</span> Hex</h1>');
+    // Görev ACILIS-YAZI: canlı metin yerine açılışla aynı yazı görseli (geçişte yazı değişmesin); ad alt metinde.
+    expect(html).toMatch(/<h1 class="brand-title"><img class="brand-yazi logo-yazi" src="[^"]*logo\/acilis-yazi\.webp" alt="Dice &amp; Hex"/);
+    expect(html).not.toContain('class="amp"');
     expect(html).not.toContain('logo-mobil');
     expect(html).not.toContain('RPG Battle');
   });

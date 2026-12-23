@@ -62,7 +62,7 @@ describe('ANA-MENU-SADELESTIR ana menü', () => {
     expect(html).not.toContain('class="intro"');
     expect(html).not.toContain('sıra tabanlı taktik');
     expect(html).toContain('logo/logo-masaustu.webp');
-    expect(html).toContain('class="brand-title"');
+    expect(html).toContain('logo/acilis-yazi.webp" alt="Dice &amp; Hex"'); // ACILIS-YAZI: canlı metin yerine açılıştaki yazı görseli
     expect(html).toContain('SRD 5.2.1 kurallarına dayanır');
   });
   it('EN etiketleri', async () => {

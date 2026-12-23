@@ -113,7 +113,6 @@ export function Home(props: { onPlayer: () => void; /** Hızlı savaş (Görev O
   const lang = useLang();
   const L = t();
   const H = L.home;
-  const [name1, name2] = APP_NAME.split('&');
   const [summary] = useState(() => (props.onResume ? savedBattleSummary() : null));
   const mapName = useMapName(summary?.mapId);
   return (
@@ -129,9 +128,7 @@ export function Home(props: { onPlayer: () => void; /** Hızlı savaş (Görev O
         </div>
         <header className="brand home2-brand">
           <img className="brand-logo" src={`${import.meta.env.BASE_URL}logo/logo-masaustu.webp`} alt="" decoding="async" />
-          <h1 className="brand-title" lang="en" aria-label={APP_NAME}>
-            {name2 !== undefined ? <>{name1}<span className="amp">&amp;</span>{name2}</> : APP_NAME}
-          </h1>
+          <h1 className="brand-title"><img className="brand-yazi logo-yazi" src={`${import.meta.env.BASE_URL}logo/acilis-yazi.webp`} alt={APP_NAME} width={1331} height={195} /></h1>
         </header>
         <nav className="home2-panel" aria-label={H.actions}>
           {props.saveProblem && (

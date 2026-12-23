@@ -81,6 +81,7 @@ import { executeBonusStrike, executeFocusAction, executeStunningStrike, metaboli
 import { executeOffhandAttack } from './offhand';
 import { reactionRechargeEvents, turnStartReactions } from './reactions';
 import { effectTurnEndEvents, effectTurnStartEvents } from './effects';
+import { tarafKilidiEvents } from './tarafKilidi';
 import { soyTurnStartEvents } from './soyEtki';
 import { celestialTurnEndEvents, celestialTurnStartEvents } from './celestial';
 import { glideTurnEndEvents, glideTurnStartEvents } from './flightPrim';
@@ -841,6 +842,7 @@ function executeCommand(state: BattleState, cmd: Command, ctx: CommandContext, r
       // Atlanan turun sonu da sayılır: sahibinin turuna bağlı süreler takılı kalmaz.
       const skippedEnd = [...timerEvents(current, next.id, 'turnEnd', rng)];
       skippedEnd.push(...effectTurnEndEvents(applyEvents(current, skippedEnd), next.id, rng));
+      skippedEnd.push(...tarafKilidiEvents(applyEvents(current, skippedEnd), next.id, rng));
       events.push(...skippedEnd);
       current = applyEvents(current, skippedEnd);
       from = next.id;
@@ -1196,6 +1198,8 @@ function turnEndChain(state: BattleState, id: string, rng: Rng, global: boolean)
   // Süren etkilerin tur sonu (Görev B1): gecikmeli hasar (Acid Arrow), tekrar save (Slow, Ray of Enfeeblement).
   const fxEnd = [...effectTurnEndEvents(cur, id, rng)];
   push(fxEnd);
+  // Görev TARAF-KILIDI (175+): tarafın özgür üyesi kalmadıysa yönetilen üye yeniden kurtarma atar.
+  push(tarafKilidiEvents(cur, id, rng));
   // Kuyruk K20 (ev kuralı): Celestial Kırık Kanat iner, Parlayan Ruh aurası.
   const celEnd = celestialTurnEndEvents(cur, id, rng);
   push(celEnd);

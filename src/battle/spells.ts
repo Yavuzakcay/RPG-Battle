@@ -86,6 +86,7 @@ import { pushAwayEvents } from './forced';
 import { applyEvents } from './reduce';
 import { areaOfMechanics, autoSucceedsType, heldFollow, mechanicsAt } from './spellVersion';
 import { buyuTamOn } from './buyuTamSurum';
+import { tarafKilidiOn } from './tarafKilidiSurum';
 import srdSpells from '../../data/srd/spells.json';
 import { executeZoneCast, movableZoneOf, shiftZoneEvents, silencedAt, zoneHexes } from './zones';
 import { executeFireHex, freeHexAnyOn, freeHexSpell, hexCastable } from './ignite';
@@ -2115,7 +2116,8 @@ function executeEffect(state: BattleState, actor: Combatant, cmd: CastCommand, s
     // K17 G1: Banishment (Ethereal gibi hedef alınamaz), Resilient Sphere (hasar bağışıklığı).
     // BUYU-TAM (102): Etherealness'in `ethereal`'ı etkiye yazılır (101 ve altında veri alanı okunmuyordu: büyü etkisizdi).
     ...(spec.ethereal && buyuTamOn(state) ? { ethereal: true } : {}),
-    ...(spec.banished ? { banished: true, ethereal: true } : {}), ...(spec.dominate ? { dominate: true, ...(spec.reactionLink ? { reactionLink: true } : {}) } : {}), ...(spec.polymorph ? { polymorph: true } : {}), ...(spec.sealed ? { sealed: true } : {}),
+    ...(spec.banished ? { banished: true, ethereal: true } : {}), ...(spec.dominate ? { dominate: true, ...(spec.reactionLink ? { reactionLink: true } : {}),
+      ...(tarafKilidiOn(state) && m.save && !spec.damageSave && !spec.repeatSave ? { yonetimSave: { ability: m.save, dc } } : {}) } : {}), ...(spec.polymorph ? { polymorph: true } : {}), ...(spec.sealed ? { sealed: true } : {}),
     // Görev B3: büyüleme, hasarla bitme, hasarla yeniden save, süren zorlama, kaçış, koyanın turunda hasar, kopyalar.
     ...(spec.charm ? { charm: true } : {}), ...(spec.breakOnDamage ? { breakOnDamage: spec.breakOnDamage } : {}), ...(spec.breakOnSpell ? { breakOnSpell: true } : {}),
     ...(spec.damageSave && m.save ? { damageSave: { ability: m.save, dc, ...(spec.damageSave.advantage ? { advantage: true } : {}) } } : {}),
