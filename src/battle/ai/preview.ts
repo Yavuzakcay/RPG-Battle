@@ -129,7 +129,8 @@ const ctxOf = (c: Combatant): CommandContext =>
 /** Standart normalin %75 yüzdeliği (K59 zar senaryoları). */
 const QUARTILE_Z = 0.6745;
 function forcedRng(sc: Scenario | 'probe', hitFace: number, seen?: { varied: boolean }, quartiles = false): () => number {
-  const rng = (() => 0.5) as (() => number) & { dice?: (r: DiceRequest) => number[] };
+  const rng = (() => 0.5) as (() => number) & { dice?: (r: DiceRequest) => number[]; durumsuz?: true };
+  rng.durumsuz = true;
   const dieValue = (s: number): number => {
     const lvl = sc === 'probe' ? 'low' : sc.dice;
     if (lvl === 'min') return 1;
@@ -318,13 +319,24 @@ export const aiStats = { previews: 0, previewMisses: 0, previewRuns: 0, tries: 0
 export function resetAiStats(): void { for (const k of Object.keys(aiStats) as Array<keyof typeof aiStats>) aiStats[k] = 0; }
 
 const previewCache = new WeakMap<BattleState, Map<string, CommandPreview>>();
+/** Aynı durumda aynı komutun çalıştırma izleri (en düşük/en yüksek zarlı ve zarsız önizleme ortak kullanır). */
+const izCache = new WeakMap<BattleState, Map<string, Iz[]>>();
+function izlerOf(state: BattleState, ctx: CommandContext, cmd: Command): Iz[] {
+  let m = izCache.get(state);
+  if (!m) { m = new Map(); izCache.set(state, m); }
+  const k = `${ctx.playerId}|${ctx.isGm ? 1 : 0}|${JSON.stringify(cmd)}`;
+  let l = m.get(k);
+  if (!l) { l = []; m.set(k, l); }
+  return l;
+}
 
 function previewUncached(state: BattleState, cmd: Command, ctx: CommandContext | undefined, opts: PreviewOptions): CommandPreview {
   const actorId = (cmd as { actorId?: string }).actorId ?? '';
   const actor = state.combatants[actorId];
   const context = ctx ?? (actor ? ctxOf(actor) : { playerId: 'gm', isGm: true });
   const empty: CommandPreview = { ok: false, targets: [], friendlyFire: 0, selfDamage: 0, opportunity: [], triggers: [], events: [], spent: { slots: [], resources: {} }, runs: 1 };
-  const izler: Iz[] = [];
+  const izler = izlerOf(state, context, cmd);
+  const izOnce = izler.length;
   const probe = run(state, cmd, context, 'probe', 10, undefined, izler);
   if (!probe.ok) return { ...empty, error: probe.error };
 
@@ -525,7 +537,7 @@ function previewUncached(state: BattleState, cmd: Command, ctx: CommandContext |
       if (d > 0) spent.resources[k] = d;
     }
   }
-  return { ok: true, targets, friendlyFire, selfDamage, opportunity, triggers: [...triggers], events: midEvents, spent, ...(after?.pos ? { actorPos: after.pos } : {}), runs: izler.length };
+  return { ok: true, targets, friendlyFire, selfDamage, opportunity, triggers: [...triggers], events: midEvents, spent, ...(after?.pos ? { actorPos: after.pos } : {}), runs: Math.max(1, izler.length - izOnce) };
 }
 
 /** Kısa yardımcı: komutun bir hedefe beklenen hasarı (yoksa 0). */

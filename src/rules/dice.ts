@@ -41,12 +41,18 @@ export interface DiceRequest extends RollInfo {
  * (Math.random, tohumlu, testlerin betikli Rng'si) hiçbir şey değişmez: aynı çağrılar, aynı sonuçlar.
  */
 export type DiceHook = (req: DiceRequest) => number[];
-type HookedRng = Rng & { dice?: DiceHook; react?: ReactHook };
+type HookedRng = Rng & { /** Bkz. `durumsuz`. */ durumsuz?: true; dice?: DiceHook; react?: ReactHook };
 
 /** Sabit 0,5 (kancasız): yapay zekâ denemesi ve Counterspell öncesi geçerlilik denemesi aynı Rng'yi kullanır (sonuç paylaşılabilir). */
 export const YARIM: Rng = () => 0.5;
 
 const clean = <T extends object>(o: T): T => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined)) as T;
+
+/**
+ * Görev YZ-DUVAR-ZAMAN (hız): yanıtı istek sırasından bağımsız, soru sormayan Rng (yapay zekâ önizlemesi). Counterspell öncesi
+ * geçerlilik denemesi yalnız büyü gerçekten durdurulunca gerekir.
+ */
+export const durumsuz = (rng: Rng): boolean => !!(rng as HookedRng).durumsuz;
 
 export const diceHookOf = (rng: Rng): DiceHook | undefined => (rng as HookedRng).dice;
 
@@ -63,6 +69,7 @@ export function rollTag(rng: Rng, info: RollInfo): Rng {
   // Tepki kancası (Görev R1, `reactionChoice.ts`) etiketli Rng'de de geçerli.
   const react = (rng as HookedRng).react;
   if (react) tagged.react = react;
+  if ((rng as HookedRng).durumsuz) tagged.durumsuz = true;
   return tagged;
 }
 

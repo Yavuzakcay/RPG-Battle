@@ -457,6 +457,13 @@ function bestCone(state: BattleState, actor: Combatant, spec: AreaTargetSpec, co
   const inBody = edge ? new Set(edge.map((h) => `${h.col},${h.row}`)) : null;
   const reach = Math.max(1, Math.floor(ftToHex(spec.sizeFt, state)));
   const tried = new Set<string>();
+  const cevreler = new Map<string, Offset[]>();
+  const cevre = (o: Offset) => {
+    const k = `${o.col},${o.row}`;
+    let l = cevreler.get(k);
+    if (!l) { l = withinRange(o, Math.floor(ftToHex(spec.sizeFt, state)) + 1, size); cevreler.set(k, l); }
+    return l;
+  };
   let best: { aim: Offset; foes: number; allies: number; score: number; n: () => number } | null = null;
   for (let row = 0; row < size.rows; row++) {
     for (let col = 0; col < size.cols; col++) {
@@ -482,7 +489,7 @@ function bestCone(state: BattleState, actor: Combatant, spec: AreaTargetSpec, co
       const score = (c.allies === 0 ? 1000 : 0) + c.foes * 10 - c.allies * 20;
       if (best && score < best.score) continue;
       let memo = -1;
-      const n = () => (memo < 0 ? (memo = probe.count(edge ?? [])) : memo);
+      const n = () => (memo < 0 ? (memo = probe.count(edge ?? [], cevre(origin))) : memo);
       if (!best || score > best.score || n() < best.n()) best = { aim, ...c, score, n };
     }
   }

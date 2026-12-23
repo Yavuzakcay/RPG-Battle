@@ -41,7 +41,7 @@ import type { AreaShape } from '../rules/area';
 import { autoFailsStrDexSave, attackSources, isAutoCritical } from '../rules/conditions';
 import { adjustDamage, applyHealing, halfDamage } from '../rules/damage';
 import { zihinHitBegin, zihinHitEnd } from './zihinCore';
-import { formatDice, parseDice, rollD20, rollDie, rollDice, rollTag, YARIM, type Rng } from '../rules/dice';
+import { formatDice, parseDice, rollD20, rollDie, rollDice, rollTag, YARIM, durumsuz, type Rng } from '../rules/dice';
 import { resolveAttack, resolveSave } from '../rules/attack';
 import { combineModes, environmentSources, invertMode, type ModeSource } from '../rules/modes';
 import { checkReach, spellHarms, spellReach } from './range';
@@ -712,12 +712,16 @@ function executeCastWith2(state: BattleState, actor: Combatant, cmd: CastCommand
     // Kuyruk P9: ek paket tepkisi `dusmanBuyuAtiyor` (büyü yapılırken kancası `registerCastHook`).
     || (!cmd.metamagic?.includes('subtle') && Object.values(state.combatants).some((c) => c.side !== actor.side && c.paket?.ozellikler.some((f) => f.ilkeller.some((p) => p.tur === 'tepki' && p.olay === 'dusmanBuyuAtiyor'))));
   if (!watched) return castSpell(state, actor, cmd, spell, rng);
-  const dry = yarimDeneme(state, actor, cmd, spell);
-  if (!dry.ok) return dry;
+  // Hız: önizlemede geçerlilik denemesi yalnız büyü durdurulduysa (durdurulmayan büyünün hatasını yapımın kendisi verir).
+  const sonra = durumsuz(rng);
+  const dry = sonra ? null : yarimDeneme(state, actor, cmd, spell);
+  if (dry && !dry.ok) return dry;
   const counter = counterspellCheck(state, actor, spell.name, spell.level, rng);
   // Hız: Counterspell olayı yokken ve zar da sabit 0,5 iken (yapay zekâ denemesi) ikinci çalıştırma aynı sonucu verir.
-  if (!counter.countered && !counter.events.length && rng === YARIM) return dry;
+  if (dry && !counter.countered && !counter.events.length && rng === YARIM) return dry;
   if (counter.countered) {
+    const gecerli = dry ?? yarimDeneme(state, actor, cmd, spell);
+    if (!gecerli.ok) return gecerli;
     return finish(state, [...counter.events, { type: 'spell_cast', actorId: actor.id, targetId: cmd.targetId ?? null, label: spell.name, slotLevel: null,
       note: 'Counterspell ile durduruldu: büyü boşa gitti, slot harcanmadı.', ...(matrisOn(state) ? { countered: true as const } : {}) }]);
   }

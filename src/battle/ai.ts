@@ -61,7 +61,7 @@ import { YARIM, parseDice } from '../rules/dice';
 import { homeSide } from './allegiance';
 import { possessorAt, possessorDisabled } from './possessionCore';
 import { hiddenFromTruesight, truesightRange } from './sight';
-import { heldFollow, mechanicsAt } from './spellVersion';
+import { areaOfMechanics, heldFollow, mechanicsAt } from './spellVersion';
 import { breathOf } from './breath';
 import { isIncapacitated } from '../rules/conditions';
 import { adjustDamage } from '../rules/damage';
@@ -481,6 +481,24 @@ function partyOptions(actor: Combatant, target: Combatant, state?: BattleState):
   return out.sort((a, b) => b.score - a.score);
 }
 
+/** Görev YZ-DUVAR-ZAMAN (hız; boss profilli kâğıt): alanın boyu + 1 altıgen içinde ikiden az düşman (alan iki düşmanı kapsayamaz). */
+const azDusman = (state: BattleState, actor: Combatant, foes: Combatant[], yer: Pick<Combatant, 'size' | 'pos'>, boyFt: number): boolean =>
+  boss176(state, actor) && foes.filter((f) => f.pos && gap(state, yer, f) <= Math.floor(ftToHex(boyFt, state)) + 1).length < 2;
+/**
+ * Görev YZ-DUVAR-ZAMAN (hız; karar aynı, boss profilli kâğıt): noktadan çıkan alan büyüsü bu altıgende `areaSpell` koşulunu (en az iki
+ * düşman, hiç dost yok) yalnız geometriyle karşılamıyor mu. Yer taraması aynı büyüyü her altıgenden baştan sona yapıyordu.
+ */
+function bosAlan(state: BattleState, actor: Combatant, s: Spell, aim: Offset): boolean {
+  if (!state.map || !boss176(state, actor) || s.area?.origin !== 'point' || s.area.shape === 'wall' || actor.traits?.includes('sculpt-spells')) return false;
+  const m = mechanicsAt(state, s);
+  if (m.freeShape || m.cloud || m.multiPoint) return false;
+  const p = pickArea(state, actor, areaOfMechanics(m, s.area) ?? s.area, s.rangeFt, aim, 'büyü');
+  if ('ok' in p) return true;
+  let n = 0;
+  for (const { c } of p.reached) { if (c.side === actor.side) return true; if (!c.civilian) n++; }
+  return n < 2;
+}
+
 /**
  * Alan büyüsü: en az iki düşman, hiç müttefik vurmuyorsa (motorda denenerek). Haritasız savaşta
  * yalnızca yayılım (Spirit Guardians: büyücüyle aynı yükseklikteki düşmanlar).
@@ -491,6 +509,7 @@ function areaSpell(state: BattleState, actor: Combatant, foes: Combatant[]): Com
     // Yaratıktan çıkan koni ve çizgi (Görev R4): en çok düşmanı kapsayan, dost vurmayan yön. Noktadan çıkan alan
     // (Fireball, Acid Splash) eskisi gibi aşağıda düşmanların altıgenine (akıllı nokta araması kapalı; DECISIONS.md).
     if (state.map && s.area && s.area.origin === 'self' && s.area.shape !== 'emanation') {
+      if (azDusman(state, actor, foes, actor, s.area.sizeFt)) continue;
       const visible = new Set(foes.map((f) => f.id));
       const best = bestAim(state, actor, s.area, s.rangeFt, (c) => visible.has(c.id));
       if (!best?.aim || best.allies > 0 || best.foes < 2) continue;
@@ -516,6 +535,8 @@ function areaSpell(state: BattleState, actor: Combatant, foes: Combatant[]): Com
       const cmd: Command = state.map
         ? { type: 'cast_spell', actorId: actor.id, spellName: s.name, targetHex: f.pos as Offset }
         : { type: 'cast_spell', actorId: actor.id, spellName: s.name };
+      if (f.pos && s.area?.origin === 'point' && s.area.shape !== 'wall' && azDusman(state, actor, foes, f, s.area.sizeFt)) continue;
+      if (f.pos && bosAlan(state, actor, s, f.pos)) continue;
       const r = tryCmd(state, actor, cmd);
       if (!r.ok) continue;
       const hit = r.events.filter((e) => e.type === 'save_resolved').map((e) => (e.type === 'save_resolved' ? e.targetId : ''));
@@ -2329,7 +2350,7 @@ function withMetamagic0(state: BattleState, actor: Combatant, cmd: Command, end:
   if (cmd.type === end.type && mm.quickened !== undefined && points >= mm.quickened && actor.economy.action && !actor.economy.bonus
     && actor.economy.attacksLeft <= 0) {
     const free: BattleState = { ...state, combatants: { ...state.combatants, [actor.id]: { ...actor, economy: { ...actor.economy, action: false } } } };
-    const alt = decide(free, free.combatants[actor.id] as Combatant, end);
+    const alt = decide(free, free.combatants[actor.id] as Combatant, end, true);
     if (alt.type === 'cast_spell' && spellOf(alt.spellName)?.castingTime === 'action') {
       const quick: Command = { ...alt, metamagic: [...(alt.metamagic ?? []), 'quickened'] };
       if (tryCmd(state, actor, quick).ok) return quick;
@@ -2406,7 +2427,8 @@ function controlledMountStep(state: BattleState, rider: Combatant): Command | nu
   return MOUNT_STEPS.has(c.type) && tryCmd(state, m, c).ok ? c : null;
 }
 
-function decide(state: BattleState, actor: Combatant, end: Command): Command {
+/** `yalnizBuyu`: çağıran yalnız büyü yanıtını kullanır (Quickened yoklaması); yürüyüşle bitecek yer taraması yapılmaz (YZ süresi). */
+function decide(state: BattleState, actor: Combatant, end: Command, yalnizBuyu = false): Command {
   const actorId = actor.id;
   const canAct = !actor.economy.action || actor.economy.attacksLeft > 0;
   const feature = bonusFeature(state, actor, canAct);
@@ -2840,6 +2862,8 @@ function decide(state: BattleState, actor: Combatant, end: Command): Command {
 
   const foes = foesOf(state, actor);
   if (foes.length === 0) return now ?? end;
+  // Bundan sonra büyü yalnız uçuş büyüsünden ya da kilit açmadan gelebilir.
+  if (yalnizBuyu && !now && !kilitli(state, actor) && !castable(actor).some((s) => s.mechanics.kind === 'effect' && (s.mechanics.effect?.fly ?? 0) > 0)) return end;
   // Kuyruk K71c: uçan düşmanın yer ve düşük düzey yerleri (birleşik uçuş).
   const spots0 = reachable(state, actor);
   let spots = cellsOn(state) ? [...spots0, ...airSpots(state, actor, spots0)] : spots0;
@@ -3386,11 +3410,13 @@ function teleportEscape(state: BattleState, actor: Combatant): Command | null {
   const spell = castable(actor).find((s) => s.mechanics.kind === 'teleport' && s.castingTime === 'bonus');
   if (!spell?.mechanics.teleport) return null;
   const far = (h: Offset) => Math.min(...foes.map((f) => uzak169(state, { ...actor, pos: h }, f)));
+  // En uzak yer; eşit uzaklıkta saldırabildiği yer, sonra satır ve sütun. Saldırı yalnız en uzak yerlerde sırayla aranır (YZ süresi).
   const hexes = teleportHexes(state, actor, spell.mechanics.teleport)
-    .map((h) => ({ h, d: far(h), shot: bestNow(at(state, actor, h), { ...actor, pos: h }) !== null }))
+    .map((h) => ({ h, d: far(h) }))
     .filter((x) => !adjacentFt(x.d, state))
-    .sort((a, b) => b.d - a.d || Number(b.shot) - Number(a.shot) || a.h.row - b.h.row || a.h.col - b.h.col);
-  const best = hexes[0];
+    .sort((a, b) => b.d - a.d || a.h.row - b.h.row || a.h.col - b.h.col);
+  const uzaklar = hexes.filter((x) => x.d === hexes[0]?.d);
+  const best = uzaklar.length < 2 ? uzaklar[0] : uzaklar.find(({ h }) => bestNow(at(state, actor, h), { ...actor, pos: h }) !== null) ?? uzaklar[0];
   if (!best) return null;
   const cmd: Command = { type: 'cast_spell', actorId: actor.id, spellName: spell.name, targetHex: best.h };
   return tryCmd(state, actor, cmd).ok ? cmd : null;
