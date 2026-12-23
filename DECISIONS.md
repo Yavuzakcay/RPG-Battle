@@ -14,7 +14,7 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Süre sınırı (250 / 1500 ms, telefon tahmini):** Yavuz, Mahir, Candan ve Armağan aşıyor; Hodbin de 259 / 1585. Optimizasyon yapılmadı (kullanıcı kararı), doğrulama turunda yeniden ölçülür.
 - **Görsel:** yedi jeton bağlandı, dosyalara dokunulmadı; galeri "bağlanmamış" sayısı 59 − 7 = 52.
 - **Sıradaki:** 174'te doğrulama turu, 16 kadro × 100 savaş (172 beklenmez); Fettan yeniden ayarlanır, Atalet kesinleşir.
-- **Doğrulama:** typecheck, 553 ilgili test, build (ana parça 467,22 kB / 500). Tam `npm test` çalıştırılmadı; `check:harita` ve `check:ses`: dokunulmadı.
+- **Doğrulama:** typecheck, 553 ilgili test, build (ana parça 467,22 kB / 500). Tam `npm test` çalıştırılmadı; `check:harita` 166/166, `check:ses` 15/15.
 
 ## SANCTUARY-MENZIL: geçersiz saldırı korumaya ulaşmaz, koruma her saldırıda sorulur (2026-12-23; kural sürümü 174, kayıt sürümü 44 aynı)
 
