@@ -1094,6 +1094,8 @@ export const TR_EXTRA = {
     tarafKilidi: (ad: string, parti: boolean): string => `${ad} (yeniden kurtarma: ${parti ? 'partinin' : 'düşmanın'} ayakta ve özgür üyesi kalmadı)`,
     mindReturned: (by: string, host: string, reason: string, power: string): string => `${power}: ${by} zihni bedenine döndü (${({ hp0: `${host} düştü`, gone: `${host} ayrıldı`, down: 'beden düştü', leave: 'konağı bıraktı' } as Record<string, string>)[reason] ?? reason}).`,
     finishedRetreat: (party: boolean): string => (party ? 'Savaş bitti: düşmanlar haritadan ayrıldı.' : 'Savaş bitti: parti haritadan ayrıldı.'),
+    /** Kural sürümü 177: kaybedenin ayaktaki üyeleri karşı tarafın yönetiminde (günlük + sonuç ekranı). */
+    ozgurUyeYok: 'Ayakta özgür üye kalmadı',
     finished: (party: boolean): string => (party ? 'Savaş bitti: parti kazandı.' : 'Savaş bitti: düşmanlar kazandı.'),
     gmWoke: (a: string) => `Game Master ejderhayı uyandırdı: ${a} uyandı.`,
     woke: (a: string, reason: string, by: string) => `${a} uyandı (${reason}${by ? `: ${by}` : ''}).`,

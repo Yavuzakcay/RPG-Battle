@@ -45,7 +45,7 @@ Ek paket alt sınıfının her özelliği `ilkeller` dizisi taşıyabilir: `"ilk
 | `ortakCan` | Dostları ortak can havuzuna bağlar (hasar havuzdan düşer). | `eylem`, `bonus` | Ortak can havuzu (`hpPool.ts`, `hp_pool_created`; A1). |
 | `yuvaGeriKazan` | Bir büyü yuvası geri kazanılır (en çok `enCokSeviye`; büyücünün en yüksek uygun seviyesinde). | `bonus`, `eylem`, `oldurunce`, `turBasi`, `buyuYuvasi` | `slot_created` olayı (Flexible Casting yolu). Hangi yuvanın harcandığı bilinmez: uygun en yüksek seviye (kısmi değil, sınır veride). 155+ `buyuYuvasi` tetiğinde `okul` ve `dusukSeviye` harcanan slotun büyüsüne ve seviyesine bakar. |
 | `meydanOkuma` | Hedef senden başkasına saldırırken dezavantajlı. | `bonus`, `eylem`, `isabet` | Hedefte süren etki `tauntBy` (`divine.ts` `wardSources`). |
-| `saldirmadanSave` | Sana saldırmak isteyen önce kurtulma atar; başarısızsa başka hedef seçer ya da saldırı boşa gider. | `pasif`, `bonus`, `eylem` | Sanctuary yolu (süren etki `sanctuary`, olay `sanctuary_save`). |
+| `saldirmadanSave` | Sana saldırmak isteyen önce kurtulma atar; başarısızsa başka hedef seçer ya da saldırı boşa gider. | `pasif`, `bonus`, `eylem` | Sanctuary yolu (süren etki `sanctuary`, olay `sanctuary_save`). Hasarsız hedefli büyü de sorulur (SRD Sanctuary büyüsünde 177+ yalnız hasarlı olan). |
 | `kaynakYenile` | Bir kaynaktan kullanım geri kazanılır. | `savasBasi`, `turBasi`, `oldurunce`, `isabet`, `bonus`, `dusmanOlayi` | `feature_used` olayı (kalan artar); üst sınır savaşçıdaki `paket.kaynakBas`. |
 | `tepkiHakki` | Ek tepki hakkı: her yaratığın turunda bir tepki (tur başına bir değil). | `pasif` | Süren etki `pkReactive` (reducer `turn_ended`: `reactive` özelliğiyle aynı yenilenme). Sürüm 38+. |
 | `zarYenile` | Başarısız d20 testini yeniden attırır (kendin ya da menzildeki dost); ikiAtSec: iki zar atılır, iyisi seçilir. | `pasif` | İkinci şans girişi (`effectDice.ts` `secondChances`, `ExtraDie.reroll: d20` + `rerollMode: advantage`); menzil reducer türetimi (`syncAuras` → `pkSans`, tür `yenile`). Sürüm 38+. |
@@ -984,7 +984,7 @@ Hedef senden başkasına saldırırken dezavantajlı.
 Sana saldırmak isteyen önce kurtulma atar; başarısızsa başka hedef seçer ya da saldırı boşa gider.
 
 - Tetikler: `pasif`, `bonus`, `eylem` (varsayılan `pasif`).
-- Sistem ve kanca: Sanctuary yolu (süren etki `sanctuary`, olay `sanctuary_save`).
+- Sistem ve kanca: Sanctuary yolu (süren etki `sanctuary`, olay `sanctuary_save`). Hasarsız hedefli büyü de sorulur (SRD Sanctuary büyüsünde 177+ yalnız hasarlı olan).
 
 | Alan | Tip | Zorunlu | Varsayılan | Açıklama |
 |---|---|---|---|---|

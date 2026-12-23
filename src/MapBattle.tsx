@@ -15,6 +15,7 @@ import { heldBy } from './battle/karar101';
 import { gateActionsFor, gateImage, gateRule, gateState } from './battle/kaleKapi';
 import { activePossession, possessedEffect } from './battle/possessionCore';
 import { mindJumperOf, mindPowerName } from './battle/zihinCore';
+import { homeSide } from './battle/allegiance';
 import { setupWardOf } from './battle/possession';
 import { freeAddProblem, freeRemoveProblem, freeShapeOf, pathAddProblem } from './battle/freeShape';
 import { fissureBudget, fissureProblem, inFissure } from './battle/fissure';
@@ -64,7 +65,7 @@ import { ilhamOf, inspirePayable } from './battle/bard';
 import { bossDefeatsIn, markBossesDefeated } from './app/itemVariant';
 import { loadSettings as loadPreviewSettings, loadStore as loadDiscovery, record as recordDiscovery, saveStore as saveDiscovery } from './app/discovery';
 import { focusActionProblem, stunningProblem } from './battle/martial';
-import { civiliansAlive, isTargetable } from './battle/common';
+import { civiliansAlive, isTargetable, ozgurUyesizBitti } from './battle/common';
 import { hexLabel, highJumpReachFt, occupantAt, occupantsAt, speedHexes } from './battle/movement';
 import { SHARE_SHIFT, planMotes, swarmKind, type SwarmMote } from './ui/swarmView';
 import { altitudeCapFt, atCeiling, ceilingFt, climbingAloft } from './battle/altitude';
@@ -1270,7 +1271,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
   const [explorer, setExplorer] = useState<string | null>(null);
   // Düşmansız Serüven koridorunda (yeraltı nehri) keşif kendiliğinden açık.
   const exploreOn = (exploring && state.status === 'finished' && !!state.explore) || (state.status === 'active' && exploreReady(state));
-  const explorerId = exploreOn ? (explorer && state.combatants[explorer]?.hp ? explorer : Object.values(state.combatants).find((c) => c.side === 'party' && !c.civilian && c.hp > 0 && c.pos)?.id ?? null) : null;
+  const explorerId = exploreOn ? (explorer && state.combatants[explorer]?.hp ? explorer : Object.values(state.combatants).find((c) => homeSide(c) === 'party' && !c.civilian && c.hp > 0 && c.pos)?.id ?? null) : null;
   useEffect(() => setMoveAim(null), [state.round, actorId]);
   const airOn = airView && cellsOn(state);
   const movable = useMemo(() => (exploreOn && explorerId ? movableHexes(exploreView(state, explorerId), explorerId)
@@ -1774,7 +1775,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
   const onToken = (c: Combatant) => {
     if (longPressed.current) { longPressed.current = false; return; }
     if (setup) { setSelected(c.id); return; }
-    if (exploreOn) { if (c.side === 'party' && c.hp > 0) setExplorer(c.id); return; }
+    if (exploreOn) { if (homeSide(c) === 'party' && c.hp > 0) setExplorer(c.id); return; }
     if (!active) return;
     // Alan büyüsü ve patlama merkezi kendi altıgeni de olabilir.
     if (mode === 'aim' && areaAct && c.pos) { aimPoint(c.pos); return; }
@@ -3960,6 +3961,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                 <div className="summary-head">
                   <strong>{state.winner === 'party' ? B.summary.party : B.summary.enemies}</strong>
                   <span>{B.summary.rounds(sum.rounds)}</span>
+                  {ozgurUyesizBitti(state) && <span>{t().log.ozgurUyeYok}</span>}
                   {sum.civilians && <span>{B.summary.civilians(sum.civilians.saved, sum.civilians.dead)}</span>}
                   {state.goals?.list.length ? <span className="goal-results">{t().goals.result}: {state.goals.list.map((g) => {
                     const st = goalStatus(state, g);

@@ -30,7 +30,7 @@ import { hiddenTo } from './k74Surum';
 import { canSee } from './maprules';
 import { monsterAttackEvents } from './monsters';
 import { executeMove } from './movement';
-import { hedefliHasarBuyusu, korumaliVurus } from './korumaVurus';
+import { korumaBuyuyuSorar, korumaliVurus, korumaOf } from './korumaVurus';
 import { checkReach, monsterAttackReach, optionReach } from './range';
 import { canReact, feetBetween, reactionUsed } from './reactions';
 import { registerAfterAttack } from './reactionHooks';
@@ -336,7 +336,7 @@ function release(state: BattleState, c: Combatant, ev: Trigger, rng: Rng): Battl
   };
   // 174+: hedefli hasarlı büyüde Sanctuary türü koruma (slot hazırlarken harcandı; başarısızlıkta büyü kaybedilir).
   const pick = answer.choice ?? '-';
-  const evs = pick !== '-' && hedefliHasarBuyusu(resp.spellName) ? korumaliVurus(sim, c.id, pick, rng, vur, { buyu: resp.spellName, adaylar: (choices ?? []).map((x) => x.id) }) : vur(pick, rng);
+  const evs = pick !== '-' && korumaBuyuyuSorar(sim, korumaOf(sim, c.id, pick), resp.spellName) ? korumaliVurus(sim, c.id, pick, rng, vur, { buyu: resp.spellName, adaylar: (choices ?? []).map((x) => x.id) }) : vur(pick, rng);
   if (!evs.length) return [];
   return [...head, ...dropHeldSlot(evs, c, resp.slotLevel ?? 0)];
 }

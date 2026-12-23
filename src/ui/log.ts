@@ -22,6 +22,7 @@ import { hpModeFor, hpPhrase } from './hpVisibility';
 import terrainTable from '../../data/arazi-buyu-etkileri.json';
 import { saveWhyParts } from './reasons';
 import { homeSide } from '../battle/allegiance';
+import { ozgurUyesizBitti } from '../battle/common';
 import { TARAF_KILIDI_LABEL } from '../battle/tarafKilidiSurum';
 import { DODGE_SAVE_SUFFIX, MIND_SAVE_LABEL, mindPowerName } from '../battle/zihinCore';
 
@@ -534,7 +535,7 @@ export function describeEvent(event: BattleEvent, state: BattleState): string {
     case 'mind_returned':
       return L.mindReturned(n(event.jumperId), n(event.hostId), event.reason, mindName(state, event.jumperId));
     case 'battle_finished':
-      return event.retreat ? L.finishedRetreat(event.winner === 'party') : L.finished(event.winner === 'party');
+      return event.retreat ? L.finishedRetreat(event.winner === 'party') : `${L.finished(event.winner === 'party')}${ozgurUyesizBitti(state) ? ` ${L.ozgurUyeYok}.` : ''}`;
     case 'dragon_woke':
       return event.byId === 'gm' ? L.gmWoke(n(event.actorId))
         : L.woke(n(event.actorId), event.reason, event.byId && event.reason !== 'hasar aldı' && !event.reason.startsWith('Algı') ? n(event.byId) : '');

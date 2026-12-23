@@ -439,7 +439,7 @@ export function battleSummary(events: BattleEvent[], state: BattleState): {
   const rows = new Map<string, SummaryRow>();
   for (const c of Object.values(state.combatants)) {
     rows.set(c.id, {
-      id: c.id, name: c.name, side: c.side, civilian: c.civilian, dealt: 0, taken: 0, healed: 0, downed: 0,
+      id: c.id, name: c.name, side: c.allegiance?.side ?? c.side, civilian: c.civilian, dealt: 0, taken: 0, healed: 0, downed: 0,
       hpEnd: c.hp, maxHp: c.maxHp, status: c.life === 'dead' ? 'öldü' : c.hp > 0 ? 'ayakta' : 'düştü',
     });
   }
