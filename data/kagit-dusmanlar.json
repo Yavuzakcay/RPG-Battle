@@ -2749,6 +2749,19 @@
             "uses": 3,
             "actions": [
               {
+                "id": "malek-kara-yakan-soz",
+                "tr": "Yakan Söz",
+                "en": "Searing Word",
+                "kind": "save",
+                "oncePerTurn": true,
+                "save": "con",
+                "dc": 19,
+                "rangeFt": 120,
+                "damage": "8d8+30",
+                "damageType": "necrotic",
+                "half": true
+              },
+              {
                 "id": "malek-kara-adim",
                 "tr": "Kayma",
                 "en": "Slide",
@@ -2792,19 +2805,6 @@
                 "oncePerTurn": true
               },
               {
-                "id": "malek-kara-yakan-soz",
-                "tr": "Yakan Söz",
-                "en": "Searing Word",
-                "kind": "save",
-                "oncePerTurn": true,
-                "save": "con",
-                "dc": 19,
-                "rangeFt": 120,
-                "damage": "8d8+30",
-                "damageType": "necrotic",
-                "half": true
-              },
-              {
                 "id": "malek-kara-fisilti-seli",
                 "tr": "Fısıltı Seli",
                 "en": "Flood of Whispers",
@@ -2840,7 +2840,7 @@
           ],
           "buyusuzSilah": "bagisik",
           "buyuSeviyeBagisik": 6,
-          "canEk": 300,
+          "canEk": 100,
           "katalog": "malek-kara",
           "gorsel": "malek-kara",
           "cr": "24",

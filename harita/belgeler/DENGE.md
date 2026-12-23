@@ -2,6 +2,23 @@
 
 5. seviye 5 kişilik parti (Bor, Mira, Tavi, Sela, Kael), her senaryo 200 savaş, tohum 1–200, iki taraf da yapay zekâ ile. Komut: `npm run sim -- 200`. Hedef: parti galibiyeti %60–80. Canavar sayıları ve değerleri değiştirilmedi.
 
+## Not: KARA-MALEK-2 (2026-12-23, ölçümler kural sürümü 169) — Kara %22, dinlenmesiz zincir 6. kademede hedefte
+
+`boss-hedef-buyulu`, Çöl gündüz, Normal; tur sınırı Kara'da 40, zincirde 30. Ayrıntı `KARA-MALEK-KAGIT.md` bölüm 3, 4, 6. 170 (YZ-BAGISIKLIK) partinin oyununu değiştirir; bu sayılar 170'te yeniden ölçülmedi.
+
+- **Kara Malek:** 100 savaşta %22 (hedef 14–26), 1 bitmeyen (önce 32). Yalnız veri: Yakan Söz efsanevi listede ilk sırada, can eki 300 → 100.
+- **Dinlenmesiz zincir, 100 zincir** (`data/boss-kademe.json` `malek-dinlenmesiz`):
+
+| Kademe | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|---|
+| Hedef (birikimli %) | 90 | 80 | 70 | 50 | 40 | 30 |
+| Ölçülen | 99 | 99 | 91 | 81 | 51 | 30 |
+| Fark (puan) | +9 | +19 | +21 | +31 | +11 | 0 |
+
+- **Sapma, kullanıcı kabulü:** ilk dört kademe hedefin 9–31 puan üstünde kalır, ayar yapılmaz.
+- **Zincirin sonunda Kara** (yalnız bilgi, altıyı geçen 30 parti): dinlenmeden 0/30; bir uzun dinlenmeyle 5/30 (geçenlerin %17'si, bütün zincirlerin %5'i).
+- Kurulum yalnız ölçüm aracında; zincir oyuna bağlanırken uygulanacak.
+
 ## MAHSER-YOL-A PR3b: yedi iblis kadrosu ve Hodbin (2026-12-23; kural sürümü 170)
 
 100 tohum (1–100), Normal, 4 kişilik 20. seviye parti (`k18-fighter`), Açık Buzul; hedef parti kazanması %5–15. "Tek başına" 50 tohum. Bitmeyen savaş kayıp sayılır. Süre: bossun kararları,
