@@ -2654,7 +2654,9 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                 const dipFt = ucurumDibi(state, c);
                 const cover = view !== 'normal' ? hideCover(state, c.pos as Offset) : null;
                 // Figür altıgen merkezinde ortalı, ölçekle her yöne eşit büyür; Zzz rozeti figürün tepesine yakın.
-                const top = p.y - r * scale;
+                // TUTSAK-UYKU: yatan (alçak) uyku figüründe rozetler figürün sırtına iner (en az bir jeton yarıçapı yukarıda).
+                const uykuFig = c.asleep ? bossFigure(c.avatar.asleepSrc) : null;
+                const top = p.y - r * (uykuFig ? Math.min(scale, Math.max(1, scale * (1 - 2 * uykuFig.ust))) : scale);
                 return (
                   <g key={c.id} className={dipFt === null ? cls : `${cls} dipte`}>
                     {/* GARGANTUAN-UCUS: gölge yerde ayrı katmanda (bütün jetonların altında); ip gölgeden jetonun ayağına. */}
@@ -2663,7 +2665,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                     <g className="token-filter" style={look.filter || look.opacity < 1 ? { filter: look.filter || undefined, opacity: look.opacity } : undefined}
                       transform={look.shrink < 1 || look.tilt ? `translate(${p.x} ${p.y}) rotate(${look.tilt ?? 0}) scale(${look.shrink}) translate(${-p.x} ${-p.y})` : undefined}>
                       <AvatarCircle avatar={c.avatar} cx={p.x} cy={p.y} r={r} asleep={c.asleep === true}
-                        flip={!c.civilian && facesLeft(c)} scale={scale} flying={isAirborne(c)} figure={bossFigure(c.avatar.src)} />
+                        flip={!c.civilian && facesLeft(c)} scale={scale} flying={isAirborne(c)} figure={bossFigure(c.avatar.src)} asleepFigure={uykuFig} />
                       {/* Takım halkası yalnızca resimsiz (baş harfli) jetonda: resimli jetonda `.fig ~ .ring` gizler (Görev V2). */}
                       <circle cx={p.x} cy={p.y} r={r} className="ring" />
                     </g>

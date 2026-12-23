@@ -22,7 +22,8 @@ KARE = 0.02    # en/boy farkı bunun altındaysa görsel kare sayılır, eski ta
 NOT = ('JETON-SIGDIRMA (yalnız görünüm; `python -X utf8 scripts/jeton-figur.py` üretir, elle yalnız `olcu` düzenlenir): kare olmayan boss/füzyon '
        'jetonlarının alfa sınırı. `kutu` = [sol, üst, sağ, alt] görselin eninin/boyunun oranı (saydam kenar dışarıda), `oran` = figürün en / boy oranı. '
        'Figür kırpılmadan, orantılı çizilir; alanı aynı boyut sınıfındaki kare jetonunkine eşit (en × boy = jeton kutusu²), `olcu.enCokEn` ve '
-       '`olcu.enCokBoy` (jeton kutusunun katı) aşılmaz, ayak çizgisi `olcu.ayak`. Jeton ölçeği, tokenReadability alt sınırları, ayak izi ve tıklama '
+       '`olcu.enCokBoy` (jeton kutusunun katı) aşılmaz, ayak çizgisi `olcu.ayak`. `olcu.esitUzunluk` (TUTSAK-UYKU): uyuyan jeton → uyanık jeton; '
+       'uyuyan kayda `en` yazılır, kuyruk–burun uzunluğu uyanıkla eşit (en az jeton kutusu). Jeton ölçeği, tokenReadability alt sınırları, ayak izi ve tıklama '
        'alanı değişmez. `bossFigur` (data/token-sizes.json) listesindeki görseller burada yok.')
 
 
@@ -37,9 +38,25 @@ def basvurular():
     return sorted(s)
 
 
+def govde_eni(a):
+    """Kuyruk–burun uzunluğu / figür eni: figürün alt yarısının alfa eni (üstte kalan kanat uçları ölçüye girmez)."""
+    m = Image.open(os.path.join(KOK, 'public', a)).convert('RGBA').split()[3].point(lambda v: 255 if v > ALFA else 0)
+    m = m.crop(m.getbbox())
+    x0, _, x1, _ = m.crop((0, m.height // 2, m.width, m.height)).getbbox()
+    return (x1 - x0) / m.width
+
+
+def esit_en(j, g, kaynak, gk, olcu):
+    """Çizim eni (jeton kutusunun katı): gövde uzunluğu kaynak jetonunkiyle eşit; jeton kutusundan kısa olmaz (en az 1)."""
+    o = kaynak['oran'] if kaynak else 1
+    en = min(o ** 0.5, olcu['enCokEn'], olcu['enCokBoy'] * o)
+    return round(min(olcu['enCokEn'], max(1, en * gk / g)), 4)
+
+
 def main():
     with open(os.path.join(KOK, 'data', 'token-sizes.json'), encoding='utf-8') as h:
         eski = set(json.load(h)['bossFigur']['oran'])
+    # `olcu` elle düzenlenir; aşağıdaki yalnız dosya yokken kullanılan başlangıç.
     olcu = {'enCokEn': 1.25, 'enCokBoy': 1.15, 'ayak': 0.969}
     if os.path.exists(CIKTI):
         with open(CIKTI, encoding='utf-8') as h:
@@ -57,6 +74,8 @@ def main():
         jeton[a] = {'oran': round((x1 - x0) / (y1 - y0), 4), 'boyut': [w, h]}
         if (x0, y0, x1, y1) != (0, 0, w, h):
             jeton[a]['kutu'] = [round(x0 / w, 4), round(y0 / h, 4), round(x1 / w, 4), round(y1 / h, 4)]
+    for a, b in olcu.get('esitUzunluk', {}).items():
+        jeton[a]['en'] = esit_en(jeton[a], govde_eni(a), jeton.get(b), govde_eni(b), olcu)
     satir = ',\n'.join(f'    {json.dumps(k)}: {json.dumps(v)}' for k, v in jeton.items())
     metin = f'{{\n  "not": {json.dumps(NOT, ensure_ascii=False)},\n  "olcu": {json.dumps(olcu)},\n  "jeton": {{\n{satir}\n  }}\n}}\n'
     if '--denetle' in sys.argv:

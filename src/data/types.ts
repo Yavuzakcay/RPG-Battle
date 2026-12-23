@@ -1349,8 +1349,10 @@ export interface Monster {
   speed: number;
   /** Uçuş hızı (ft). */
   fly?: number;
-  /** `public/` altındaki jeton resmi; verilmezse `monsters/<id>.webp` (uyurken `<id>-uyku.webp`). */
+  /** `public/` altındaki jeton resmi; verilmezse `monsters/<id>.webp` (uyurken `avatarUyku`, o da yoksa `<id>-uyku.webp`). */
   avatar?: string;
+  /** TUTSAK-UYKU: `public/` altındaki uyuyan jeton (yalnız savaşta, uyurken; Dungeondex göstermez). */
+  avatarUyku?: string;
   /** MUHUR-OLCEK: jetonun görsel ölçeği (boyut sınıfı yerine; `data/bosslar-muhur.json`, Mühür Ruhu kademe ölçeği). Yalnız görünüm. */
   jetonOlcek?: number;
   abilities: Record<Ability, number>;

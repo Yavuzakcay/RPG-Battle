@@ -270,8 +270,12 @@ export function TokenFigure(props: { href: string; cx: number; cy: number; w: nu
   );
 }
 
+/** Çizilen görselin figür kutusu: uyku görselinde kendi kutusu (TUTSAK-UYKU), sığdırılmış kutu yalnız ölçüldüğü görselde, yoksa tam kutu. */
+export const drawnFigure = (avatar: AvatarData, src: string, figure?: BossFigure | null, asleepFigure?: BossFigure | null): BossFigure | null =>
+  asleepFigure && src === avatar.asleepSrc ? asleepFigure : figure?.sigdir && src !== avatar.src ? null : figure ?? null;
+
 export function AvatarCircle(props: {
-  avatar: AvatarData; cx: number; cy: number; r: number; asleep?: boolean; flip?: boolean; scale?: number; /** MORA-DENGE-VE-AD: kırpılmış boss görselinin figür kutusu (yalnız savaş jetonu; `tokenSize.ts` `bossFigure`). */ figure?: BossFigure | null; /** Kuyruk AS1c: havada (kanat katmanı açık sprite). */ flying?: boolean; ability?: boolean; /** Karakter ekranları: yüklenmesi beklenmeden ilk görseli çiz (yüklenemezse zincirdeki sıradaki, sonra baş harfler). */ eager?: boolean;
+  avatar: AvatarData; cx: number; cy: number; r: number; asleep?: boolean; flip?: boolean; scale?: number; /** MORA-DENGE-VE-AD: kırpılmış boss görselinin figür kutusu (yalnız savaş jetonu; `tokenSize.ts` `bossFigure`). */ figure?: BossFigure | null; /** TUTSAK-UYKU: uyku görselinin kendi figür kutusu; yalnız uyku görseli çiziliyorsa kullanılır (yüklenemezse uyanık figür). */ asleepFigure?: BossFigure | null; /** Kuyruk AS1c: havada (kanat katmanı açık sprite). */ flying?: boolean; ability?: boolean; /** Karakter ekranları: yüklenmesi beklenmeden ilk görseli çiz (yüklenemezse zincirdeki sıradaki, sonra baş harfler). */ eager?: boolean;
 }) {
   const { avatar, cx, cy, r } = props;
   useWingData();
@@ -287,7 +291,7 @@ export function AvatarCircle(props: {
         {avatar.ring && <ellipse cx={cx} cy={cy + r * 0.78} rx={r * 0.92} ry={r * 0.3} fill="none" stroke={avatar.ring} strokeWidth={Math.max(1.5, r * 0.09)} opacity={0.9} />}
         {/* Görev P0: ek paket yaratığının renk tonu; Kuyruk AS1c: alt soy görünümü `TokenFigure` içinde. */}
         <g className="breathe" style={avatar.hue ? { filter: `hue-rotate(${avatar.hue}deg)` } : undefined}>
-          <TokenFigure href={shown ?? assetSrc(src)} cx={cx} cy={cy} w={w} flip={(props.flip ?? false) !== naturalLeft(src)} crown={crownSpec(src, avatar.look)} look={avatar.look} flying={props.flying} ability={props.ability} wingRoot={wingRoot(src, avatar.look)} src={src} extraFilter={tintFallbackOf(src, avatar) || undefined} figure={props.figure?.sigdir && src !== avatar.src ? null : props.figure ?? null} />
+          <TokenFigure href={shown ?? assetSrc(src)} cx={cx} cy={cy} w={w} flip={(props.flip ?? false) !== naturalLeft(src)} crown={crownSpec(src, avatar.look)} look={avatar.look} flying={props.flying} ability={props.ability} wingRoot={wingRoot(src, avatar.look)} src={src} extraFilter={tintFallbackOf(src, avatar) || undefined} figure={src ? drawnFigure(avatar, src, props.figure, props.asleepFigure) : null} />
         </g>
       </g>
     ) : (

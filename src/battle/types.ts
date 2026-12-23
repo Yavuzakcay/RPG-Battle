@@ -905,7 +905,7 @@ export interface Avatar {
   src: string;
   bg: string;
   label: string;
-  /** Uyurken gösterilecek resim (varsa; yoksa `src`). Canavarlarda `monsters/<id>-uyku.webp`. */
+  /** Uyurken gösterilecek resim (varsa; yoksa `src`). Canavarlarda `Monster.avatarUyku`, yoksa `monsters/<id>-uyku.webp`. */
   asleepSrc?: string;
   /** `src` yüklenemezse sırayla denenecek eski yollar; hiçbiri yoksa `label`. */
   fallbacks?: string[];

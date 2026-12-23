@@ -1,6 +1,6 @@
 {
-  "not": "JETON-SIGDIRMA (yalnız görünüm; `python -X utf8 scripts/jeton-figur.py` üretir, elle yalnız `olcu` düzenlenir): kare olmayan boss/füzyon jetonlarının alfa sınırı. `kutu` = [sol, üst, sağ, alt] görselin eninin/boyunun oranı (saydam kenar dışarıda), `oran` = figürün en / boy oranı. Figür kırpılmadan, orantılı çizilir; alanı aynı boyut sınıfındaki kare jetonunkine eşit (en × boy = jeton kutusu²), `olcu.enCokEn` ve `olcu.enCokBoy` (jeton kutusunun katı) aşılmaz, ayak çizgisi `olcu.ayak`. Jeton ölçeği, tokenReadability alt sınırları, ayak izi ve tıklama alanı değişmez. `bossFigur` (data/token-sizes.json) listesindeki görseller burada yok.",
-  "olcu": {"enCokEn": 1.25, "enCokBoy": 1.15, "ayak": 0.969},
+  "not": "JETON-SIGDIRMA (yalnız görünüm; `python -X utf8 scripts/jeton-figur.py` üretir, elle yalnız `olcu` düzenlenir): kare olmayan boss/füzyon jetonlarının alfa sınırı. `kutu` = [sol, üst, sağ, alt] görselin eninin/boyunun oranı (saydam kenar dışarıda), `oran` = figürün en / boy oranı. Figür kırpılmadan, orantılı çizilir; alanı aynı boyut sınıfındaki kare jetonunkine eşit (en × boy = jeton kutusu²), `olcu.enCokEn` ve `olcu.enCokBoy` (jeton kutusunun katı) aşılmaz, ayak çizgisi `olcu.ayak`. `olcu.esitUzunluk` (TUTSAK-UYKU): uyuyan jeton → uyanık jeton; uyuyan kayda `en` yazılır, kuyruk–burun uzunluğu uyanıkla eşit (en az jeton kutusu). Jeton ölçeği, tokenReadability alt sınırları, ayak izi ve tıklama alanı değişmez. `bossFigur` (data/token-sizes.json) listesindeki görseller burada yok.",
+  "olcu": {"enCokEn": 1.25, "enCokBoy": 1.15, "ayak": 0.969, "esitUzunluk": {"boss/tutsak-dragon-uyku.webp": "boss/tutsak-dragon.webp"}},
   "jeton": {
     "boss/alphadrake-b.webp": {"oran": 2.0159, "boyut": [512, 256], "kutu": [0.0039, 0.0078, 0.9961, 0.9922]},
     "boss/alphadrake.webp": {"oran": 0.9626, "boyut": [492, 512], "kutu": [0.0041, 0.0039, 0.998, 0.9961]},
@@ -119,6 +119,7 @@
     "boss/trunk-penguin.webp": {"oran": 0.7776, "boyut": [397, 512], "kutu": [0.0, 0.0039, 0.995, 0.9961]},
     "boss/tuskbear.webp": {"oran": 1.2062, "boyut": [512, 425], "kutu": [0.002, 0.0024, 0.9961, 0.9953]},
     "boss/tuskwolf.webp": {"oran": 1.1165, "boyut": [512, 459], "kutu": [0.0039, 0.0044, 0.9961, 0.9956]},
+    "boss/tutsak-dragon-uyku.webp": {"oran": 2.2883, "boyut": [512, 226], "kutu": [0.0039, 0.0088, 0.9961, 0.9912], "en": 1},
     "boss/tutsak-dragon.webp": {"oran": 1.0518, "boyut": [512, 487], "kutu": [0.0039, 0.0041, 0.9961, 0.9959]},
     "boss/twinkle.webp": {"oran": 1.0464, "boyut": [512, 479], "kutu": [0.0059, 0.0042, 0.9746, 0.9937]},
     "boss/walking-grove.webp": {"oran": 0.9354, "boyut": [480, 512], "kutu": [0.0021, 0.0, 0.9979, 0.998]},
