@@ -517,10 +517,16 @@ function auraSprite(type: string | undefined, nature: AuraNature, owner?: Combat
   return sp((type && A[type]) || (nature === 'cekim' ? CANAVAR.aura.cekim : nature === 'zararli' ? A.enemies : A.varsayilan));
 }
 
+/** EFEKT-KESIM-2: uzak ucu alanın yayına göre sönen nefes konileri. */
+export const ARC_FADE = new Set((baglama as unknown as { nefes: { yaySondur: string[] } }).nefes.yaySondur);
+/** EFEKT-KESIM-2: büyük auranın sabit hâli (`buyukAura`): soluk dolgu, kenar halkası, şeridin rengi. */
+export const BIG_AURA = (baglama as unknown as { buyukAura: { dolgu: number; halka: number; renk: Record<string, string> } }).buyukAura;
 export interface GroundAura {
   key: string; ownerId: string; radius: number; sprite: FxSprite;
   /** Kuyruk E4b: durum halkası (taşlaşma): yarıçap 0, jetonun görsel ölçeği (halka jetona uyar). */
   ring?: number;
+  /** EFEKT-KESIM-2: büyük auranın (kuralın yarıçapı, gövde payı hariç) opaklık sınırı. */
+  alpha?: number;
   /** EFEKT-BAGLA: yaratığa bağlı alanın `zemin` dokusu (doğrulamada `zemin:` anahtarı). */
   zemin?: boolean;
 }
@@ -603,7 +609,7 @@ export function groundFx(state: BattleState): { auras: GroundAura[]; walls: Grou
         if (HIDDEN_AURAS.has(a.id)) continue;
         const type = a.effect.kind === 'damage' ? a.effect.type : undefined;
         const s = auraSprite(type, auraNature(a.effect, a.filter), c, a.id);
-        if (s) auras.push({ key: `${c.id}:${e.id}:${a.id}`, ownerId: c.id, radius: a.radius + (mesafe166On(state) ? govdePayi(state, c) : 0), sprite: s });
+        if (s) auras.push({ key: `${c.id}:${e.id}:${a.id}`, ownerId: c.id, radius: a.radius + (mesafe166On(state) ? govdePayi(state, c) : 0), sprite: s, ...bigArea(a.radius, state) });
       }
     }
   }
@@ -619,7 +625,7 @@ export function groundFx(state: BattleState): { auras: GroundAura[]; walls: Grou
       // çizimde zaten varsa (Antilife Shell, Spirit Guardians konsantrasyonda) varsayılan aura ikinci kez çizilmez.
       const zb = Z[z.spellId] ? sp(Z[z.spellId]) : null;
       const s = zb ?? (auras.some((a) => a.key === `${z.anchorId}:buyu:${z.spellId}`) ? null : auraSprite(z.spec?.damageType, zoneNature(z), state.combatants[z.anchorId]));
-      if (s) auras.push({ key: `z:${z.id}`, ownerId: z.anchorId, radius: z.radius + govdePayi(state, state.combatants[z.anchorId]!), sprite: s, ...(zb ? { zemin: true } : {}) });
+      if (s) auras.push({ key: `z:${z.id}`, ownerId: z.anchorId, radius: z.radius + govdePayi(state, state.combatants[z.anchorId]!), sprite: s, ...bigArea(z.radius, state), ...(zb ? { zemin: true } : {}) });
     }
     const D = B.duvar as Record<string, string>;
     const name = (z.barrier && D[z.barrier.kind]) || D[z.spellId];
@@ -629,7 +635,10 @@ export function groundFx(state: BattleState): { auras: GroundAura[]; walls: Grou
     const soft = (B as unknown as { duvarYumusak?: Record<string, number> }).duvarYumusak?.[name];
     walls.push({ key: z.id, sprite: s, tint: (B.ton as Record<string, string>)[name], ...(outline ? { outline } : {}), ...(soft ? { soft } : {}), hexes: z.hexes.map((h) => ({ at: h, rotate: wallAngle(h, z.hexes) })) });
   }
-  return { auras, walls, patches };
+  // EFEKT-KESIM-2: aynı yaratığın aynı görünen büyük auraları (Ten Seals'ın üç kuralı) tek çizilir; üst üste binip sınırı aşmasın.
+  const seen = new Set<string>();
+  const once = auras.filter((a) => { if (a.alpha === undefined) return true; const k = `${a.ownerId}:${a.sprite.id}:${a.radius}`; if (seen.has(k)) return false; seen.add(k); return true; });
+  return { auras: once, walls, patches };
 }
 
 /** Duvar parçasının açısı: duvarın komşu altıgenine doğru (üç eksenden biri: dikey eksene göre 0°/60°/120°). */

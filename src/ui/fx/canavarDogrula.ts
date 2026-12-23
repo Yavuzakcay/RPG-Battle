@@ -3,6 +3,7 @@
  * için onu kullanan bir yaratık motorla oynatılır (saldırı, yetenek, efsanevi eylem, tur başı ve komut sonu kancaları, tepkiler) ve
  * `fxShots`/`groundFx` çıktısında beklenen efektin çizildiği denetlenir. Yalnız `scripts/canavar-efekt-dogrula.ts` ve testler içe aktarır.
  */
+import canavarEfekt from '../../../data/canavar-efekt.json';
 import kagitData from '../../../data/kagit-dusmanlar.json';
 import { applyEvents, execute, startBattle } from '../../battle';
 import { legendaryEvents, legendaryOf } from '../../battle/boss';
@@ -16,7 +17,7 @@ import { getMonster, katalogMonsters, monsters } from '../../data';
 import { seededRng } from '../../rules/dice';
 import { areaHexes } from '../../rules/area';
 import type { Offset } from '../../rules/hex';
-import { fxShots, groundFx, NEFES } from './fxPlan';
+import { FX, fxShots, groundFx, NEFES } from './fxPlan';
 import { M } from './monsterFx';
 
 type Any = any; // eslint-disable-line @typescript-eslint/no-explicit-any
@@ -85,8 +86,9 @@ export function prove(key: string, id: string, what: string, want: string[], run
 
 const cmd = (s: BattleState, c: Any, seed: number): BattleEvent[] | null => { const r = execute(s, c as Command, ['A', 'B', 'C'].includes(c.actorId) ? P1 : GM, seededRng(seed)); return r.ok ? r.events : null; };
 const aims = (s: BattleState): Any[] => [{ targetId: 'A' }, { targetId: 'A', targetHex: s.combatants.A!.pos }, { targetId: 'C' }, { targetId: 'C', targetHex: s.combatants.C!.pos }, { targetId: 'D' }];
-export const attackRun = (name: string): Run => (s, seed) => {
-  const i = (s.combatants.D!.attacks ?? []).findIndex((a) => a.name === name);
+/** `sekil`: aynı adlı iki kipten (ışın / koni) alanı bu şekilde olan. */
+export const attackRun = (name: string, sekil?: keyof typeof SEKIL): Run => (s, seed) => {
+  const i = (s.combatants.D!.attacks ?? []).findIndex((a) => a.name === name && (!sekil || a.area?.shape === SEKIL[sekil]));
   for (const t of aims(s)) { const ev = i >= 0 ? cmd(s, { type: 'monster_attack', actorId: 'D', attackIndex: i, ...t }, seed) : null; if (ev) return ev; }
   return null;
 };
@@ -217,7 +219,7 @@ export const breathEvent = (s: BattleState, ad: string, sekil: keyof typeof SEKI
 };
 function proveBreath({ id, ad, sekil, sprite, key }: (typeof breathRows)[number]): Proof {
   const s = monsterField(id);
-  if (s.combatants.D!.attacks?.some((a) => a.name === ad && a.area?.shape === SEKIL[sekil])) return prove(key, id, ad, [sprite], attackRun(ad));
+  if (s.combatants.D!.attacks?.some((a) => a.name === ad && a.area?.shape === SEKIL[sekil])) return prove(key, id, `${ad} (${sekil})`, [sprite], attackRun(ad, sekil));
   const got = drawn(s, breathEvent(s, ad, sekil, 60));
   return { key, ok: got.includes(sprite), bekliyor: true, how: `${id} / ${ad} (${sekil}): eylem bekliyor; elle kurulan olayda ${got.join('+')}` };
 }
@@ -229,6 +231,8 @@ export function verifyMonsterFx(filter?: (key: string) => boolean): Proof[] {
   const want = (key: string) => (!filter || filter(key)) && !out.get(key)?.ok;
   for (const [key, id, what, w, run, fields] of SPECIAL) if (want(key)) add(prove(key, id, what, w, run, fields));
   for (const r of breathRows) if (want(r.key)) add(proveBreath(r));
+  // Kesildi, eylemi oyunda henüz yok (`hazir` tablosu).
+  for (const [ad, r] of Object.entries(canavarEfekt.hazir)) if (typeof r !== 'string' && want(`hazir:${ad}`)) add({ key: `hazir:${ad}`, ok: !!FX[r.sprite], bekliyor: true, how: `${r.sahip} / ${ad}: ${r.sprite} hazır, eylem oyunda yok` });
   const ids = [...katalogMonsters.map((m) => m.id), ...Object.keys(kagit).map((k) => `kagit:${k}`), ...monsters.map((m) => m.id)];
   const katalog = new Set(katalogMonsters.map((m) => m.id));
   const spriteOf = (r: { yol: string; sprite?: string }) => (r.yol === 'bag' ? ['isin-zincir'] : r.yol === 'cekim' ? ['bag', 'emme-akis'] : [r.sprite!]);

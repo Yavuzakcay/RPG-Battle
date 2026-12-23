@@ -10,7 +10,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import type { CSSProperties } from 'react';
 import type { Offset } from '../../rules/hex';
 import type { BattleEvent, BattleState, Combatant } from '../../battle/types';
-import { FX, SCREEN_BUDGET, SU, allocate, deathShots, fxShots, groundFx, hexVariant, stillFrame, waterHexes, type FxShot, type FxSprite, type GroundPatch, type WaterHex } from './fxPlan';
+import { ARC_FADE, BIG_AURA, FX, SCREEN_BUDGET, SU, allocate, deathShots, fxShots, groundFx, hexVariant, stillFrame, waterHexes, type FxShot, type FxSprite, type GroundPatch, type WaterHex } from './fxPlan';
 import { hash01 } from './flames';
 import './fx.css';
 
@@ -93,6 +93,29 @@ function BreathBeam({ id, s, a, len, ph, animated, delay }: { id: string; s: FxS
         })}
       </g>
     </>
+  );
+}
+/**
+ * EFEKT-KESIM-2: nefes konisi, uzak ucu çıkıştan ölçülen yay boyunca söner (ham görsel aynı). Şeridin kendi sağ kenarı düz söndüğünden
+ * açısı korunarak `ARC_GROW` kat büyük çizilir: düz kenar yayın dışında kalır. Yayın yarıçapı alanın boyundan az uzun (köşeler de dolsun).
+ */
+const ARC_GROW = 1.16; const ARC_R = 1.04;
+function ArcCone({ id, s, a, len, deg }: { id: string; s: Live; a: Pt; len: number; deg: number }) {
+  const w = len * ARC_GROW; const half = w * CONE_TAN;
+  return (
+    <g className="fx-cone" data-yay="1" transform={`rotate(${deg} ${a.x} ${a.y})`}>
+      <defs>
+        <radialGradient id={`${id}-g`} gradientUnits="userSpaceOnUse" cx={a.x} cy={a.y} r={len * ARC_R}>
+          <stop offset="0.78" stopColor="#fff" /><stop offset="0.89" stopColor="#fff" stopOpacity="0.7" /><stop offset="0.95" stopColor="#fff" stopOpacity="0.28" /><stop offset="1" stopColor="#fff" stopOpacity="0" />
+        </radialGradient>
+        <mask id={`${id}-m`} maskUnits="userSpaceOnUse" x={a.x} y={a.y - half} width={w} height={half * 2}>
+          <rect x={a.x} y={a.y - half} width={w} height={half * 2} fill={`url(#${id}-g)`} />
+        </mask>
+      </defs>
+      <g mask={`url(#${id}-m)`} style={{ mixBlendMode: s.sprite.blend === 'screen' ? 'screen' : 'normal' }}>
+        <Strip s={s.sprite} x={a.x} y={a.y - half} w={w} h={half * 2} animated={s.animated} delay={s.delay} loop={s.sprite.loop} />
+      </g>
+    </g>
   );
 }
 /** Işının iki ucunu söndüren maske (çıkışta kısa). */
@@ -221,6 +244,7 @@ export function FxShots({ state, events, enabled, reduceMotion, geo, lead, onAct
           const deg = (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI;
           // EFEKT-KESIM-1: nefes konisi: şekil sprite'ın alfasında (yumuşak kenar), kırpma yok.
           if (s.breath) {
+            if (ARC_FADE.has(s.sprite.id)) return <ArcCone key={s.id} id={`fx-yay-${String(s.id).replace('.', '')}`} s={s} a={a} len={len} deg={deg} />;
             return (
               <g key={s.id} className="fx-cone" transform={`rotate(${deg} ${a.x} ${a.y})`}>
                 <Strip s={s.sprite} x={a.x} y={a.y - half} w={len} h={half * 2} animated={s.animated} delay={s.delay} loop={s.sprite.loop} />
@@ -468,14 +492,25 @@ export function FxGround({ state, enabled, reduceMotion, geo, used, tokenUsed }:
           })}
         </g>
       ))}
-      {auras.map((a) => {
+      {auras.map((a, i) => {
         const c = state.combatants[a.ownerId];
         if (!c?.pos) return null;
         const p = geo.tokenCenter(c);
         // Halka içeriği karenin ~%75'i: yarıçap (altıgen) kadar uzağı kapsasın.
         // Kuyruk E4b: durum halkası (taşlaşma) jetonun görsel ölçeğine uyar (halka deliği jetonu kapsar, ortası siyah = saydam).
+        if (a.alpha !== undefined && !anim.has(a.key)) {
+          // EFEKT-KESIM-2: büyük auranın sabit hâli: soluk dolgu + kenar halkası. Aynı yaratığın öteki büyük auraları içe kayar.
+          const nth = auras.slice(0, i).filter((x) => x.ownerId === a.ownerId && x.alpha !== undefined).length;
+          const r = (a.radius + 0.5) * geo.hexH - nth * geo.hexH * 0.45; const ton = BIG_AURA.renk[a.sprite.id] ?? '#d8d0c0';
+          return (
+            <g key={a.key} className="fx-aura-still" data-fx={a.sprite.id} data-animated="0">
+              {nth === 0 && <circle cx={p.x} cy={p.y} r={r} fill={ton} fillOpacity={BIG_AURA.dolgu} />}
+              <circle cx={p.x} cy={p.y} r={r} fill="none" stroke={ton} strokeOpacity={BIG_AURA.halka} strokeWidth={geo.hexH * 0.16} />
+            </g>
+          );
+        }
         const d = a.ring ? RING_D * geo.hexH * Math.max(1, a.ring) : ((2 * a.radius + 1) * geo.hexH) / 0.75;
-        return <Strip key={a.key} s={a.sprite} x={p.x - d / 2} y={p.y - d / 2} w={d} h={d} animated={anim.has(a.key)} loop className={a.ring ? 'fx-aura fx-ring' : 'fx-aura'} />;
+        return <Strip key={a.key} s={a.sprite} x={p.x - d / 2} y={p.y - d / 2} w={d} h={d} animated={anim.has(a.key)} loop className={a.ring ? 'fx-aura fx-ring' : 'fx-aura'} style={a.alpha !== undefined ? { opacity: a.alpha } : undefined} />;
       })}
     </g>
   );

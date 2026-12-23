@@ -119,13 +119,11 @@ describe('EFEKT-BAGLA-1: örnekler', () => {
     expect(drawn(s, attackRun('Serdengeçti Yatağanı (menzilli)')(s, 11) ?? [])).toContain('mermi-silah');
   }, 60_000);
 
-  it('EFEKT-KESIM-2: ejder nefesi eylem adı ve alan şekline göre; eylemi gelmeyen satır bekler, hata sayılmaz', () => {
+  it('EFEKT-KESIM-2: ejder nefesi eylem adı ve alan şekline göre; iki kip de gerçek eylemle (bekleyen yok)', () => {
     const p = verifyMonsterFx((k) => k.startsWith('nefes:'));
     expect(p).toHaveLength(breathRows.length);
     expect(p.filter((x) => !x.ok)).toEqual([]);
-    // Oyunda olan çizgiler gerçek motorda çizilir (bekleyen değil).
-    const real = p.filter((x) => !x.bekliyor).map((x) => x.key);
-    for (const k of ['dragon-of-hexonia-a:Judgment Breath', 'dragon-of-hexonia-b:Judgment Breath', 'tutsak-dragon:Continent Roar Breath', 'kozmik-anka:Celestial Glide', 'kozmik-anka-savas:Celestial Glide']) expect(real).toContain(`nefes:${k}:cizgi`);
+    expect(p.filter((x) => x.bekliyor)).toEqual([]);
     const s = monsterField('dragon-of-hexonia-b');
     const shot = (ad: string, sekil: 'cizgi' | 'koni') => fxShots(breathEvent(s, ad, sekil, 60, 30), s).filter((x) => x.breath).map((x) => [x.sprite.id, !!x.cone, !!x.sprite.chained, x.sprite.blend]);
     expect(shot('Judgment Breath', 'cizgi')).toEqual([['ejder-isin-hexonia', false, true, 'normal']]);
@@ -138,6 +136,14 @@ describe('EFEKT-BAGLA-1: örnekler', () => {
     const anka = monsterField('kozmik-anka-savas');
     expect((['cizgi', 'koni'] as const).map((x) => fxShots(breathEvent(anka, 'Star Flame Breath', x, 60, 20), anka).find((y) => y.breath)?.sprite.id)).toEqual(['anka-isin', 'anka-nefes']);
     expect(got('kozmik-anka', legendRun('Ember Wing Flap'))).toContain('alan-supernova');
+  });
+  it('EFEKT-KESIM-2: 30 ft yarıçaptan büyük aura opaklık sınırında; aynı görünenler tek çizilir', () => {
+    const big = (id: string) => groundFx(monsterField(id)).auras.filter((a) => a.ownerId === 'D').map((a) => [a.sprite.id, a.alpha]);
+    const max = baglama.buyukAlan.opaklik;
+    expect(big('dragon-of-hexonia-a')).toEqual([['aura-altin', max]]);
+    expect(big('kozmik-anka')).toEqual([['aura-altin', max], ['aura-kirmizi', max]]);
+    expect(big('pit-fiend')).toEqual([['aura-dehset', undefined]]);
+    for (const [id] of [...big('kozmik-anka'), ...big('maelstrom-maw'), ...big('koro-yi-nisyan'), ...big('tutsak-dragon')]) expect(baglama.buyukAura.renk).toHaveProperty(id as string);
   });
   it('EFEKT-KESIM-2: oyunda henüz kaydı olmayan efektler tabloda hazır', () => {
     const rows = Object.values(ham.hazir).filter((r): r is Exclude<typeof r, string> => typeof r !== 'string');

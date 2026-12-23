@@ -14,7 +14,7 @@ import { loadClassData, loadMonsters } from '../data';
 import { ensureLang } from '../i18n';
 import type { Offset } from '../rules/hex';
 import { AvatarCircle } from '../ui/Avatar';
-import { abilityRun, attackRun, breathEvent, heroHit, legendRun, monsterField, phaseRun, type FieldOpts } from '../ui/fx/canavarDogrula';
+import { abilityRun, attackRun, heroHit, legendRun, monsterField, phaseRun, type FieldOpts } from '../ui/fx/canavarDogrula';
 import { FxGround, FxShots, Strip } from '../ui/fx/FxLayer';
 import { FX } from '../ui/fx/fxPlan';
 import { HEX_W, hexCenter, hexPoints } from '../ui/mapView';
@@ -61,14 +61,16 @@ const KESIM2: typeof SAHNE = [
   ['kozmik-anka', 'isin-kozmik-alev · Cosmic Phoenix', 'Celestial Glide', attackRun('Celestial Glide'), { ...genis, prep: sade }, 24],
   ['kozmik-anka', 'alan-supernova · Cosmic Phoenix', 'Ember Wing Flap', legendRun('Ember Wing Flap'), { ...yakin, prep: sade }, 16],
   ['kozmik-anka', 'alan-supernova · Cosmic Phoenix', '0 can: Rebirth from Ashes', heroHit(), { ...yakin, pos: { ...yakin.pos, A: o(16, 10) }, boss: { hp: 1 }, prep: sade }, 16],
-  ['dragon-of-hexonia-a', 'ejder-isin-hexonia · Dragon of Hexonia', 'Judgment Breath (çizgi)', attackRun('Judgment Breath'), genis, 24],
-  ['tutsak-dragon', 'ejder-isin-tutsak · Captive Dragon', 'Continent Roar Breath (çizgi)', attackRun('Continent Roar Breath'), genis, 24],
-  ['dragon-of-hexonia-a', 'ejder-isin-muhur · Dragon of Hexonia', 'önizleme: Ten Seals Breath henüz oyunda yok', (s) => breathEvent(s, 'Ten Seals Breath', 'cizgi', 300, 30), genis, 24],
-  ['dragon-of-hexonia-a', 'ejder-nefes-hexonia · Dragon of Hexonia', 'önizleme: Judgment Breath koni kipi', (s) => breathEvent(s, 'Judgment Breath', 'koni', 90), genis, 24],
-  ['tutsak-dragon', 'ejder-nefes-tutsak · Captive Dragon', 'önizleme: Continent Roar Breath koni kipi', (s) => breathEvent(s, 'Continent Roar Breath', 'koni', 90), genis, 24],
-  ['dragon-of-hexonia-a', 'ejder-nefes-muhur · Dragon of Hexonia', 'önizleme: Ten Seals Breath koni kipi', (s) => breathEvent(s, 'Ten Seals Breath', 'koni', 90), genis, 24],
-  ['kozmik-anka', 'anka-isin · Cosmic Phoenix', 'önizleme: Star Flame Breath henüz oyunda yok', (s) => breathEvent(s, 'Star Flame Breath', 'cizgi', 120, 20), { ...genis, prep: sade }, 24],
-  ['kozmik-anka', 'anka-nefes · Cosmic Phoenix', 'önizleme: Star Flame Breath koni kipi', (s) => breathEvent(s, 'Star Flame Breath', 'koni', 90), { ...genis, prep: sade }, 24],
+  ['dragon-of-hexonia-a', 'ejder-isin-hexonia · Dragon of Hexonia', 'Judgment Breath (çizgi; auralar gizli)', attackRun('Judgment Breath', 'cizgi'), { ...genis, prep: sade }, 24],
+  ['tutsak-dragon', 'ejder-isin-tutsak · Captive Dragon', 'Continent Roar Breath (çizgi; auralar gizli)', attackRun('Continent Roar Breath', 'cizgi'), { ...genis, prep: sade }, 24],
+  ['dragon-of-hexonia-a', 'ejder-isin-muhur · Dragon of Hexonia', 'Ten Seals Breath (çizgi; auralar gizli)', attackRun('Ten Seals Breath', 'cizgi'), { ...genis, prep: sade }, 24],
+  ['dragon-of-hexonia-a', 'ejder-nefes-hexonia · Dragon of Hexonia', 'Judgment Breath (koni; auralar gizli)', attackRun('Judgment Breath', 'koni'), { ...genis, prep: sade }, 24],
+  ['tutsak-dragon', 'ejder-nefes-tutsak · Captive Dragon', 'Continent Roar Breath (koni; auralar gizli)', attackRun('Continent Roar Breath', 'koni'), { ...genis, prep: sade }, 24],
+  ['dragon-of-hexonia-a', 'ejder-nefes-muhur · Dragon of Hexonia', 'Ten Seals Breath (koni; auralar gizli)', attackRun('Ten Seals Breath', 'koni'), { ...genis, prep: sade }, 24],
+  ['kozmik-anka', 'anka-isin · Cosmic Phoenix', 'Star Flame Breath (çizgi; auralar gizli)', attackRun('Star Flame Breath', 'cizgi'), { ...genis, prep: sade }, 24],
+  ['kozmik-anka', 'anka-nefes · Cosmic Phoenix', 'Star Flame Breath (koni; auralar gizli)', attackRun('Star Flame Breath', 'koni'), { ...genis, prep: sade }, 24],
+  ['kozmik-anka', 'hareketi azalt · Cosmic Phoenix', 'Halo auraları (65 ft): dolgu + halka', yok, yakin, 36],
+  ['dragon-of-hexonia-a', 'hareketi azalt · Dragon of Hexonia', 'Ten Seals aurası (500 ft, haritayı aşar): yalnız dolgu', yok, yakin, 36],
   ['taban:solar:vanguard-yatagan', 'aura-uyku · Ağır Uyku Havası', 'temsilî: Atalet henüz oyunda yok', yok, yakin, 11, { sprite: 'aura-uyku', en: 9 }],
   ['taban:solar:vanguard-yatagan', 'goz-tavus · Bin Göz', 'temsilî: Yalın henüz oyunda yok', yok, yakin, 7.5, { sprite: 'goz-tavus', en: 3 }],
 ];

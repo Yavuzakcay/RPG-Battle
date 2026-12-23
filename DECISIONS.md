@@ -11,7 +11,9 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Ek (üçüncü sayfa ve altı şerit):** `efekt-canavar-3.jpg`'den yalnız kozmik alev ve süpernova (1., 3., 4. satır iptal, kullanıcı kararı; Anka'nın alev alanları eski hâlinde); ejderin üç ışını ve üç nefesi, Anka'nın birer ışını ve nefesi.
   Pembe zemin köşeden örneklenir (`anahtar`): siyah damar opak, renkten zeminin payı çıkarılır. Işınlar da ardışık; döngü `kapat` ile kapanır (son parçanın kuyruğu, sonu 1. parçaya uyan parçanınkine geçer).
 - **Işın akışı:** ardışık ışında kareler hat boyunca 1→6 sırayla dizilir ve şerit ağızdan uca kayar (bütün ardışık ışınlarda aynı). Geniş ışın nişan ekseninde gider; eskiden hattın uzak köşesine eğiliyordu.
-- **İki kipli nefes:** `efekt-baglama.json` `nefes` satırında { cizgi, koni }; seçim `area_used.label` + `shape`. Koni kipleri, Ten Seals Breath ve Star Flame Breath oyuna NEFES-IKI-KIP ile gelir; o güne dek doğrulama `bekleyen` yazar.
+- **İki kipli nefes:** `efekt-baglama.json` `nefes` satırında { cizgi, koni }; seçim `area_used.label` + `shape`. NEFES-IKI-KIP (#212) sonrası bütün satırlar gerçek eylemle doğrulandı; oyunda karşılığı olmayan üç satır `hazir` tablosundan `bekleyen` yazılır.
+- **Koni ucu:** dört iki kipli koni (`nefes.yaySondur`) uzak uçta yay boyunca söner (`ArcCone`); şerit açısı korunarak 1,16 kat çizilir, kendi düz kenarı yayın dışında kalır. Ham görseller aynı.
+- **Büyük aura (`buyukAura`):** kuralının yarıçapı 30 ft'i aşan aura en çok %65 opak; aynı yaratığın aynı görünen büyük auraları (Ten Seals'ın üç kuralı) tek çizilir. Animasyonsuz hâli (hareketi azalt, efekt ayarı kapalı, bütçe dolu) soluk dolgu + kenar halkası.
 - **Aura:** canavarın zararlı aurası `aura-dehset`. Hasar türünün kendi rengi varsa o kalır; kimliğiyle ayrılanlar `aura.kimlik` tablosunda. Oyuncunun ve büyülerin auraları aynı.
 - **Tek sayfa kesimi:** `npm run sprite-ice -- --efekt --yalniz <sayfa,…>` yalnız o sayfaları keser, öteki kayıtlara ve görsellere dokunmaz.
 - Boyut: 21 dosya 2,60 MiB (APK'ya aynen eklenir). `check:ses`: dokunulmadı; tam `npm test` çalıştırılmadı (hafif doğrulama).
