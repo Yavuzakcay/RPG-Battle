@@ -4426,38 +4426,7 @@
             "kimlik": "solar",
             "silah": "dawnhammer"
           },
-          "canEk": -200,
-          "efsanevi": {
-            "uses": 1,
-            "actions": [
-              {
-                "id": "radiant-teleport",
-                "tr": "Işıltılı Işınlanma",
-                "en": "Radiant Teleport",
-                "kind": "teleport",
-                "save": "dex",
-                "dc": 25,
-                "area": {
-                  "shape": "emanation",
-                  "sizeFt": 10,
-                  "origin": "self"
-                },
-                "damage": "2d10",
-                "damageType": "radiant",
-                "half": true,
-                "ft": 60,
-                "toward": true,
-                "burst": {
-                  "radiusFt": 10,
-                  "dice": "2d10",
-                  "type": "radiant",
-                  "at": "dest",
-                  "save": "dex",
-                  "half": true
-                }
-              }
-            ]
-          }
+          "canEk": -200
         }
       }
     },
