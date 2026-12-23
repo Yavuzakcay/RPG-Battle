@@ -1,5 +1,5 @@
 {
-  "_aciklama": "Görev SD3: oluşturucuda yeni karakter için önerilen başlangıç donanımı (yalnızca öneri; kayda yazılan alanlar mevcut alanlar: zırh, kalkan, silahlar). Ustalık hakkı sınıf tablosundan, uygun silahlardan ilk sırayla doldurulur. Adlar data/armor.json ve data/weapons.json adlarıdır (test denetler). Sim partileriyle (data/sim-partiler.json) ilişkisi yok. buyuOnceligi: sınıf başına önerilen büyülerin öncelik sırası (cantrip ve seviyeli birlikte; uygun olmayanlar atlanır, eksik kalan sıra dışı uygun büyülerle dolar). ARAYUZ-SADE-2: kultur (soyu isteğe bağlı türde önerilen kültür), stil (Fighting Style önerisi), turFeat (Human Versatile önerisi), modlar.normal.gecmis (sınıfa göre geçmiş önerisi; yalnız normal/APK modu); Fighter kiti kalkanla çelişmesin diye Light crossbow yerine Javelin. AD-HAVUZU: adlar yerine adHavuzu (sınıf × cinsiyet × dil).",
+  "_aciklama": "Görev SD3: oluşturucuda yeni karakter için önerilen başlangıç donanımı (yalnızca öneri; kayda yazılan alanlar mevcut alanlar: zırh, kalkan, silahlar). Ustalık hakkı sınıf tablosundan, uygun silahlardan ilk sırayla doldurulur. Adlar data/armor.json ve data/weapons.json adlarıdır (test denetler). Sim partileriyle (data/sim-partiler.json) ilişkisi yok. buyuOnceligi: sınıf başına önerilen büyülerin öncelik sırası (cantrip ve seviyeli birlikte; uygun olmayanlar atlanır, eksik kalan sıra dışı uygun büyülerle dolar). ARAYUZ-SADE-2: kultur (soyu isteğe bağlı türde önerilen kültür), stil (Fighting Style önerisi), turFeat (Human Versatile önerisi), modlar.normal.gecmis (sınıfa göre geçmiş önerisi; yalnız normal/APK modu); Fighter kiti kalkanla çelişmesin diye Light crossbow yerine Javelin. AD-HAVUZU: adlar yerine adHavuzu (sınıf × cinsiyet × dil). Görev ONERI-ROL: siniflar.<sınıf>.setler (koşullu set: kosul.yetenek STR/DEX'ten yükseği, kosul.altSinif; koşulu tutan ve bütün parçalarında yetkin olunan ilk set, yoksa varsayılan), yedekZirh (set zırhı eğitime ya da STR şartına uymazsa), beceriOnceligi, ustalikOnceligi, metamagicOnceligi, invocationOnceligi; büyülerin rol sırası data/buyu-rolleri.json, buyuOnceligi aynı rol ve seviyede eşitliği bozar (önce sınıfınki, sonra bütün sınıfların `genel` listesi).",
   "siniflar": {
     "barbarian": {
       "zirh": "Zırhsız",
@@ -15,6 +15,21 @@
       "silahlar": [
         "Rapier",
         "Dagger"
+      ],
+      "setler": [
+        {
+          "kosul": {
+            "altSinif": [
+              "harp-koleji"
+            ]
+          },
+          "zirh": "Chain Shirt",
+          "kalkan": true,
+          "silahlar": [
+            "Rapier",
+            "Dagger"
+          ]
+        }
       ]
     },
     "cleric": {
@@ -22,6 +37,19 @@
       "kalkan": true,
       "silahlar": [
         "Mace"
+      ],
+      "setler": [
+        {
+          "kosul": {
+            "yetenek": "str"
+          },
+          "zirh": "Chain Mail",
+          "kalkan": true,
+          "silahlar": [
+            "Warhammer",
+            "Javelin"
+          ]
+        }
       ]
     },
     "druid": {
@@ -38,6 +66,46 @@
       "silahlar": [
         "Longsword",
         "Javelin"
+      ],
+      "setler": [
+        {
+          "kosul": {
+            "altSinif": [
+              "sahin-gozlu"
+            ],
+            "yetenek": "str"
+          },
+          "zirh": "Chain Mail",
+          "kalkan": false,
+          "silahlar": [
+            "Longbow",
+            "Longsword"
+          ]
+        },
+        {
+          "kosul": {
+            "altSinif": [
+              "sahin-gozlu"
+            ]
+          },
+          "zirh": "Studded Leather Armor",
+          "kalkan": false,
+          "silahlar": [
+            "Longbow",
+            "Shortsword"
+          ]
+        },
+        {
+          "kosul": {
+            "yetenek": "dex"
+          },
+          "zirh": "Studded Leather Armor",
+          "kalkan": true,
+          "silahlar": [
+            "Rapier",
+            "Dagger"
+          ]
+        }
       ]
     },
     "monk": {
@@ -54,6 +122,19 @@
       "silahlar": [
         "Longsword",
         "Javelin"
+      ],
+      "setler": [
+        {
+          "kosul": {
+            "yetenek": "dex"
+          },
+          "zirh": "Chain Shirt",
+          "kalkan": true,
+          "silahlar": [
+            "Rapier",
+            "Dagger"
+          ]
+        }
       ]
     },
     "ranger": {
@@ -62,6 +143,19 @@
       "silahlar": [
         "Longbow",
         "Shortsword"
+      ],
+      "setler": [
+        {
+          "kosul": {
+            "yetenek": "str"
+          },
+          "zirh": "Chain Shirt",
+          "kalkan": true,
+          "silahlar": [
+            "Longsword",
+            "Javelin"
+          ]
+        }
       ]
     },
     "rogue": {
@@ -84,6 +178,21 @@
       "kalkan": false,
       "silahlar": [
         "Dagger"
+      ],
+      "setler": [
+        {
+          "kosul": {
+            "altSinif": [
+              "kargisci"
+            ]
+          },
+          "zirh": "Leather Armor",
+          "kalkan": false,
+          "silahlar": [
+            "Quarterstaff",
+            "Dagger"
+          ]
+        }
       ]
     },
     "wizard": {
@@ -91,6 +200,165 @@
       "kalkan": false,
       "silahlar": [
         "Quarterstaff"
+      ]
+    }
+  },
+  "yedekZirh": [
+    "Chain Shirt",
+    "Studded Leather Armor",
+    "Leather Armor",
+    "Zırhsız"
+  ],
+  "beceriOnceligi": {
+    "_aciklama": "Görev ONERI-ROL: sınıf başına önerilen beceri sırası (yalnız sınıf listesindekiler seçilir; geçmişten gelen atlanır). Önce sınıfın yüksek yeteneğiyle uyuşan ve oyunda kullanılanlar (Perception, Stealth, Athletics, Acrobatics, Medicine). Yazılmayan beceri sonra, sınıfın yetenek sırasıyla.",
+    "barbarian": [
+      "athletics",
+      "perception",
+      "survival",
+      "intimidation"
+    ],
+    "bard": [
+      "perception",
+      "stealth",
+      "persuasion",
+      "acrobatics",
+      "deception",
+      "insight",
+      "performance",
+      "intimidation"
+    ],
+    "cleric": [
+      "medicine",
+      "insight",
+      "persuasion",
+      "religion",
+      "history"
+    ],
+    "druid": [
+      "perception",
+      "medicine",
+      "survival",
+      "insight",
+      "nature",
+      "animalHandling"
+    ],
+    "fighter": [
+      "athletics",
+      "perception",
+      "acrobatics",
+      "survival",
+      "intimidation",
+      "insight"
+    ],
+    "monk": [
+      "stealth",
+      "acrobatics",
+      "athletics",
+      "insight"
+    ],
+    "paladin": [
+      "athletics",
+      "persuasion",
+      "medicine",
+      "insight",
+      "intimidation",
+      "religion"
+    ],
+    "ranger": [
+      "perception",
+      "stealth",
+      "survival",
+      "athletics",
+      "nature",
+      "insight"
+    ],
+    "rogue": [
+      "stealth",
+      "perception",
+      "acrobatics",
+      "sleightOfHand",
+      "athletics",
+      "investigation"
+    ],
+    "sorcerer": [
+      "persuasion",
+      "insight",
+      "intimidation",
+      "deception",
+      "arcana"
+    ],
+    "warlock": [
+      "intimidation",
+      "deception",
+      "investigation",
+      "arcana",
+      "nature"
+    ],
+    "wizard": [
+      "investigation",
+      "arcana",
+      "medicine",
+      "insight",
+      "nature",
+      "history"
+    ]
+  },
+  "ustalikOnceligi": {
+    "_aciklama": "Görev ONERI-ROL: taşınan silahlardan sonra kalan Weapon Mastery hakkının ustalık sırası (kimlikler data/class-features.json masteries).",
+    "sira": [
+      "topple",
+      "vex",
+      "sap",
+      "graze",
+      "cleave",
+      "push",
+      "slow",
+      "nick"
+    ]
+  },
+  "metamagicOnceligi": {
+    "_aciklama": "Görev ONERI-ROL: Metamagic öneri sırası; karakterin büyülerinde kullanılamayan seçenek atlanır.",
+    "sira": [
+      "quickened",
+      "heightened",
+      "empowered",
+      "twinned",
+      "careful",
+      "transmuted",
+      "seeking",
+      "subtle",
+      "extended",
+      "distant"
+    ]
+  },
+  "invocationOnceligi": {
+    "_aciklama": "Görev ONERI-ROL: Eldritch Invocation öneri sırası (kimlikler). Ön koşulu (seviye, gereken Invocation, cantrip, pact silahı) tutmayan atlanır; gereken Invocation zincirle birlikte seçilir. altSinif: o alt sınıfın önceliği genelden önce. Yazılmayanlar SRD sırasıyla sona.",
+    "genel": [
+      "agonizing-blast",
+      "pact-of-the-tome",
+      "eldritch-mind",
+      "repelling-blast",
+      "fiendish-vigor",
+      "devils-sight",
+      "gift-of-the-protectors",
+      "witch-sight",
+      "investment-of-the-chain-master",
+      "one-with-shadows",
+      "armor-of-shadows",
+      "lessons-of-the-first-ones",
+      "eldritch-spear",
+      "otherworldly-leap",
+      "ascendant-step"
+    ],
+    "altSinif": {
+      "kargisci": [
+        "pact-of-the-blade",
+        "thirsting-blade",
+        "eldritch-smite",
+        "lifedrinker",
+        "devouring-blade",
+        "eldritch-mind",
+        "agonizing-blast"
       ]
     }
   },
@@ -1747,6 +2015,180 @@
       "Plant Growth",
       "Revivify",
       "Wind Wall"
+    ],
+    "genel": [
+      "Meteor Swarm",
+      "Storm of Vengeance",
+      "Mass Heal",
+      "Power Word Heal",
+      "Prismatic Wall",
+      "True Polymorph",
+      "Shapechange",
+      "Wish",
+      "Time Stop",
+      "Power Word Kill",
+      "Dominate Monster",
+      "Power Word Stun",
+      "Maze",
+      "Earthquake",
+      "Sunburst",
+      "Incendiary Cloud",
+      "Holy Aura",
+      "Mind Blank",
+      "Antimagic Field",
+      "Forcecage",
+      "Reverse Gravity",
+      "Divine Word",
+      "Fire Storm",
+      "Delayed Blast Fireball",
+      "Conjure Celestial",
+      "Prismatic Spray",
+      "Finger of Death",
+      "Arcane Sword",
+      "Etherealness",
+      "Plane Shift",
+      "Chain Lightning",
+      "Sunbeam",
+      "Blade Barrier",
+      "Circle of Death",
+      "Freezing Sphere",
+      "Heal",
+      "Mass Suggestion",
+      "Irresistible Dance",
+      "Eyebite",
+      "Flesh to Stone",
+      "Disintegrate",
+      "Harm",
+      "Conjure Fey",
+      "Globe of Invulnerability",
+      "True Seeing",
+      "Wall of Force",
+      "Hold Monster",
+      "Dominate Person",
+      "Telekinesis",
+      "Wall of Stone",
+      "Cone of Cold",
+      "Flame Strike",
+      "Insect Plague",
+      "Cloudkill",
+      "Animate Objects",
+      "Conjure Elemental",
+      "Arcane Hand",
+      "Summon Dragon",
+      "Mass Cure Wounds",
+      "Greater Restoration",
+      "Contagion",
+      "Mislead",
+      "Dispel Evil and Good",
+      "Antilife Shell",
+      "Banishment",
+      "Polymorph",
+      "Black Tentacles",
+      "Confusion",
+      "Charm Monster",
+      "Compulsion",
+      "Dominate Beast",
+      "Wall of Fire",
+      "Ice Storm",
+      "Guardian of Faith",
+      "Conjure Woodland Beings",
+      "Vitriolic Sphere",
+      "Greater Invisibility",
+      "Fire Shield",
+      "Stoneskin",
+      "Death Ward",
+      "Aura of Life",
+      "Dimension Door",
+      "Freedom of Movement",
+      "Blight",
+      "Phantasmal Killer",
+      "Giant Insect",
+      "Conjure Minor Elementals",
+      "Fireball",
+      "Lightning Bolt",
+      "Spirit Guardians",
+      "Call Lightning",
+      "Hypnotic Pattern",
+      "Fear",
+      "Sleet Storm",
+      "Stinking Cloud",
+      "Haste",
+      "Beacon of Hope",
+      "Counterspell",
+      "Fly",
+      "Gaseous Form",
+      "Conjure Animals",
+      "Animate Dead",
+      "Mass Healing Word",
+      "Revivify",
+      "Dispel Magic",
+      "Blink",
+      "Protection from Energy",
+      "Wind Wall",
+      "Slow",
+      "Bestow Curse",
+      "Vampiric Touch",
+      "Web",
+      "Hold Person",
+      "Silence",
+      "Suggestion",
+      "Blindness/Deafness",
+      "Misty Step",
+      "Mirror Image",
+      "Blur",
+      "Invisibility",
+      "Warding Bond",
+      "Barkskin",
+      "Aid",
+      "Enlarge/Reduce",
+      "Magic Weapon",
+      "Spiritual Weapon",
+      "Scorching Ray",
+      "Heat Metal",
+      "Shatter",
+      "Moonbeam",
+      "Flaming Sphere",
+      "Spike Growth",
+      "Lesser Restoration",
+      "See Invisibility",
+      "Pass without Trace",
+      "Healing Word",
+      "Cure Wounds",
+      "Bless",
+      "Shield",
+      "Mage Armor",
+      "Sanctuary",
+      "Shield of Faith",
+      "Sleep",
+      "Entangle",
+      "Command",
+      "Hideous Laughter",
+      "Thunderwave",
+      "Burning Hands",
+      "Magic Missile",
+      "Guiding Bolt",
+      "Chromatic Orb",
+      "Faerie Fire",
+      "Bane",
+      "Find Familiar",
+      "Expeditious Retreat",
+      "Longstrider",
+      "Eldritch Blast",
+      "Fire Bolt",
+      "Sacred Flame",
+      "Produce Flame",
+      "Vicious Mockery",
+      "Ray of Frost",
+      "Starry Wisp",
+      "Chill Touch",
+      "Shocking Grasp",
+      "Light",
+      "Guidance",
+      "Resistance",
+      "Spare the Dying",
+      "Mage Hand",
+      "Minor Illusion",
+      "Prestidigitation"
     ]
   },
   "modlar": {

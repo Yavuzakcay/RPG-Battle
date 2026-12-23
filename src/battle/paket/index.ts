@@ -5,6 +5,7 @@
  * yapay zekâ açıklayıcısı (`ai/actions.ts`; puan kuru çalıştırmayla). Tanımsız/kapalı ilkel çökmez, etkisiz kalır.
  * Saf; zar `rng` ile. Paketsiz savaşta kancalar hiçbir olay üretmez.
  */
+import { tarafKilidiOn } from '../tarafKilidiSurum';
 import { tekParca, vurusaEkle } from '../elmasKabuk';
 import { gap64 } from '../adjacency';
 import { adjacentFt, ftToHex, hexToFt } from '../../rules/hexScale';
@@ -638,7 +639,7 @@ function runPrim(state: BattleState, c: Ctx): BattleEvent[] | string {
           if (sv.success) continue;
         }
         const save = p.save as Record<string, unknown>;
-        out.push(effect(t, { dominate: true, icon: '♛', ...(p.tekrarKurtulma ? { repeatSave: { ability: save.yetenek as Ability, dc: dcOf(save, a) } } : {}) }));
+        out.push(effect(t, { dominate: true, icon: '♛', ...(p.tekrarKurtulma ? { repeatSave: { ability: save.yetenek as Ability, dc: dcOf(save, a) } } : tarafKilidiOn(state) ? { yonetimSave: { ability: save.yetenek as Ability, dc: dcOf(save, a) } } : {}) }));
       }
       return out;
     }

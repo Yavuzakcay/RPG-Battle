@@ -2,6 +2,100 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## ACILIS-YAZI-2: ana menü yazısının altına koyu hale (2026-12-23; yalnız arayüz, sürümler aynı)
+
+- **Sorun:** telefon koyu temada (lav geçidi) turuncu "&" geçidin önünde kayboluyordu; masaüstü açık temada (yüzen adalar) arka plan kalabalıktı.
+- **Çözüm:** yalnız `.home2-brand .brand-yazi` (`src/styles.css`): açılıştaki üç gölge aynen, altına yazı enine oranlı üç koyu `drop-shadow` (harflerin şeklini izler, plaka ya da kutu yok). "&" için ayrı çözüm gerekmedi.
+- **Değişmeyen:** açılış ekranı (`.logo-yazi`, `src/ui/splash.css`), yazı görseli, logo ve ölçüler (yazı kutusu masaüstünde 414 px, telefonda 335 px).
+- **İki yerde aynı ışıma:** CSS `filter` birleşmediği için ilk üç gölge menü kuralında yinelenir; `src/ui/logo.test.tsx` ikisinin aynı kaldığını denetler.
+- **Görüntüler (önce/sonra):** `docs/sabah/acilis-yazi-2/`.
+
+## ONERI-ROL: oluşturucu önerileri role ve veriye göre (2026-12-23; yalnız öneri, kural ve kayıt sürümü değişmedi)
+
+- **Sorun:** öneriler sabit listeden sırayla seçiyordu: 11. seviye Wizard en çok 3. seviye büyü hazırlıyor, 9. seviye Fighter'ın 4 ustalık hakkından 2'si boş kalıyor, Invocation'lar alfabetik geliyordu.
+- **Büyü:** her büyünün tek ana rolü var (tek hedef hasar, alan hasarı, kontrol, iyileştirme, savunma, güçlendirme, zayıflatma, hareket, çağırma, tepki, yardımcı). Rol mekanik veriden türetilir (`src/screens/spellReco.ts` `spellRole`); yanıldığı iki büyü ve sınıfların rol sırası `data/buyu-rolleri.json`'da. `pickSpells` tur tur her rolden birini alır.
+- **Güç kademesi (kullanıcı kararı):** yalnız seviyeye bakmak Wizard'da Fireball ve Mage Armor'ı düşürüp Passwall öneriyordu. Artık her savaş büyüsünün kademesi var (`kademe`: 3 vazgeçilmez, 2 iyi, 1 durumsal, 0 salt yardımcı; puanlar Claude'un). Rol içinde sıra: kademe, seviye, `buyuOnceligi` (sınıfınki, sonra ortak `genel` liste). Kademe 2–3 aday varken kademe 1 seçilmez, rol boş kalsa bile; salt yardımcı ve savaş dışı büyü en sonda.
+- **Çekirdek:** sınıf başına 5–7 büyü (`cekirdek`), hak ve seviye yetince önce. Mage Armor yalnız zırhsızken ve sınıfın zırhsız AC'si daha iyi değilken (Draconic Sorcerer'da önerilmez); zırh değişince dokunulmamış öneri yenilenir.
+- **Sınırlar:** slotu olan her seviyeden en az bir büyü; konsantrasyonlu en çok yarı; bir rol en çok yarı; savaş dışı büyü en sona; aynı hasar türünden iki cantrip yok. Hak başka türlü dolmuyorsa önce seviye, sonra konsantrasyon, sonra rol payı gevşer; kademe en son düşer.
+- **Seviye payı (Claude'un eki):** bir seviyeden en çok (slot sayısı + 1) büyü, kitapta orantılı. Olmasa 11. seviye Wizard tek 6. seviye slotuna beş büyü hazırlıyordu. Pact Magic'te yok.
+- **Aynı yardımcıdan:** Wizard kitabı (okul kotası korunur), Warlock, Paladin, Ranger, Magic Initiate (sınıfın bildiği ya da her zaman hazır büyüsünü yinelemez; dokunulmamışsa seviyeyle yenilenir), Mystic Arcanum, Spell Mastery, Signature Spells (bu üçünün önceden önerisi yoktu).
+- **Invocation / Metamagic:** sıra veride. Ön koşulu tutmayan atlanır, gereken Invocation zincirle gelir; Metamagic motorun kendi denetimiyle süzülür (`metamagicProblem`), büyülerinde kullanılamayan seçilmez.
+- **Ustalık:** taşınan silahlardan sonra kalan hak, yeteneğe uyan ve ustalığı farklı silahlarla dolar.
+- **Donanım:** sınıf seti varsayılan; koşullu setler (`setler`: STR/DEX, alt sınıf) veride. Zırh eğitime ve STR şartına uymazsa yedek zırh. Sihirli eşya önerilmez. **Değişen varsayılanlar:** Cleric Chain Mail + Warhammer (Protector eğitimi, STR yeterliyse; eskiden Chain Shirt + Mace), Bard'da yetkin olmadığı Rapier kalktı.
+- **Beceri:** sınıf başına sıra `beceriOnceligi`.
+- **Kapsam:** yeni karakter ve "Önerilenleri seç". Kayıtlı karakter değişmez. Seviye atlayınca oyuncunun seçtikleri kalır, yalnız yeni hak dolar; dokunulmamış öneri yenilenir.
+- **Test:** `src/screens/oneriRol.test.ts` (12 sınıf × 1/5/11/17). `sd3.test.tsx`'te ustalık beklentisi 2/3 → 3/3.
+- **Doğrulama:** typecheck, `src/screens` testlerinin tamamı + ilgili 5 dosya (59 dosya, 431 test), build (ana parça 467,28 kB / 500). check:harita ve check:ses atlandı (ilgisiz). Tam `npm test` çalıştırılmadı.
+
+## HIZALANMA-SERBEST: oluştururken on iki eksen serbest (2026-12-23; yalnız oluşturucu, kural ve kayıt sürümü değişmedi)
+
+- **Karar (kullanıcı):** rol yapmada kısıt olmasın. HIZALANMA-KAYDIR'ın yerini alır: sıfır toplam kuralı, "Toplam / Kalan" satırı ve öbür eksenleri
+  iten mantık kalktı. Her eksen birbirinden bağımsız −100…+100 (`src/rules/alignmentShift.ts` `withAxis`).
+- **Öneri aynı:** ırk, alt soy, sınıf, alt sınıf ve geçmişin ×0,7 toplamı. Dokunulmadıysa kaynak değişince yeniden hesaplanır; kaydırıcı ya da kare
+  dokunuşu korunur (eskiden kaydırılmamış kare yeniden önerilirdi). "Öneriye dön" artık tek düğme ve hep kaynakların önerisine döner.
+- **Canlı etiket:** eşik 12, oluştururken histerezis yok. Sonuç satırı (etiket + iki ortalama) kaydırıcıların üstünde, kaydırınca ekranda kalır.
+- **Kare = hızlı ayar:** şimdiki dağılım grup içinde eşit kayar, ortalamalar ±25 merkezine gelir; ±100'e dayanan eksenin payı öbürlerine kalır.
+  Önerilen kareye dokunmak da merkeze çeker. Vurgulu kare canlı etiketi izler.
+- **Değişmeyen:** kayıtlı karakterlerin değerleri, oluşturma sonrası düzenleme (yalnız Game Master), Moral kuralları. Oluştururken verilen değer eşik
+  aşımı değildir: kovalar değerle birlikte kurulur, ilk olay yeni yol ya da savrulma doğurmaz (test).
+- **⚠ Moral bağı:** oyuncu bir ekseni baştan ±34'ün üstüne koyabilir; vicdan çatışması ve iç huzur o eksende ilk olaydan açık olur. Eşiğin içine dönen
+  eksen, bugünkü kuralla bir kez yeni yol ödülü alabilir.
+- **Dar ekran:** kaydırıcı 44 px yüksek, topuz 28 px. Sihirbazın alt düğmeleri 390 px'te 17 px taşıyordu, artık alt satıra geçer.
+- **Doğrulama kuralı (kullanıcı kararı 2026-12-24):** PR başına `check:harita` yalnız harita verisi/görseli, savaş ekranı ya da harita çizimi
+  (`src/MapBattle.tsx`, `src/ui/`, `src/map/`, `harita/`, `public/maps/`) veya App/ekran yüklemesi değişince; `check:ses` yalnız ses kodu, `data/ses*.json` ya da
+  `public/ses/` değişince. Diğerinde "atlandı (ilgisiz)"; GECE-TAM-TEST'te ikisi de her zaman. CLAUDE.md "Hafif doğrulama modu".
+- **Doğrulama:** typecheck, ilgili testler, build (ana parça 467,19 kB / 500), telefon akışı tarayıcıda. `check:ses` 15 kontrol, 0 hata. `check:harita` kullanıcı isteğiyle
+  yarıda kesildi (140 satır, hepsi tamam; bu PR `src/ui/`'ye dokunduğu için kurala göre gerekirdi). Tam `npm test` çalıştırılmadı.
+
+## TUTSAK-UYKU: uyuyan Captive Dragon görseli (2026-12-23; yalnız görünüm, kural ve kayıt sürümü değişmedi)
+
+- **Kesim:** `tutsak-dragon-uyku.jpg` uyanık jetonla aynı üreticiden (`scripts/boss-gorsel.mjs`, yeni `uyku` grubu) → `public/boss/tutsak-dragon-uyku.webp` (512×226). Zincir halkaları arasındaki küçük macenta cepler `yalniz-cep` kipiyle saydam. Ham dosya değişmedi.
+- **Bağlama veriden:** `data/boss-gorsel.json` `uyku` → `scripts/katalog-f2-kadim.mjs` → kayıtta `avatarUyku` → `Avatar.asleepSrc`. Lav Gölü'nün uyuyan ejderha seçeneği ve uyuyan gruplar aynı alanı kullanır; uyanınca uyanık jeton. Alanı olmayan canavar eski kuralda (`monsters/<id>-uyku.webp`). Kodda yaratık adıyla koşul yok.
+- **Ölçek:** kare olmayan uyku görseli kırpılmaz, gövde uzunluğu uyanıkla eşit (`data/jeton-figur.json` `olcu.esitUzunluk`; fark %5'in altında, testte). Zzz ve durum rozetleri yatan figürün tepesine iner.
+- **Lavın içinde (kullanıcı isteği):** yatan figürün ayak çizgisi görsele özel (`olcu.ayakOzel` 0,61). Ejderha kraterin lavının içinde yatar. Harita, zemin ve ejderhanın altıgeni değişmedi; uyanık jetonun ayak çizgisi eskisi gibi.
+- **Yön (kullanıcı kararı):** savaşta uyuyan hiçbir yaratık en yakın düşmana dönmez; uykuya geçtiği andaki, savaş başında uyuyorsa ilk hesaplanan yönünde kalır, uyanınca eski kural (`src/ui/tokenFacing.ts`). Kurulumda parti yerleşirken döner. Yön kayda girmez: kayıt yeniden açılınca ilk yön yeniden hesaplanır.
+- **Dungeondex:** uyku görseli eşlemede yok, yalnız savaşta görünür (test).
+- **Üretici notu:** `katalog-f2-kadim.mjs` canavar açıklama dosyalarında yalnız anahtar sırasını değiştirdi (içerik aynı), o iki dosya alınmadı.
+- **Boyut:** görsel 46,7 kB; APK sıkıştırma kuralıyla 38,8 kB (tek dosyada ölçüldü, tam APK yapılmadı).
+- **Doğrulama (birlesik 175 ve #219 ile eşitlendikten sonra):** typecheck, ilgili 168 test, build (ana parça 467,26 kB / 500 kB), check:harita 166/166 (v1 92, v2 74), check:ses 15/15. check:ses aynı kodda önce iki kez ilk sayfa açılışında 30 sn zaman aşımına düştü (soğuk Vite, yüklü makine), yinelemede temiz. Bu görev galerinin "bağlanmamış" sayısını değiştirmedi. Tam `npm test` çalıştırılmadı. Ekran: `docs/sabah/tutsak-uyku/`.
+## ACILIS-YAZI: açılış ve ana menüde yeni "DICE & HEX" yazı görseli (2026-12-23; yalnız arayüz, sürümler aynı)
+
+- **Kaynak:** `assets-ham/logo/logo-yazi-draconic-tok.png` (yeşil zemin, depo dışı). `npm run logo` yazı katmanını artık bundan üretir: yeşil perde anahtarı (`keyGreen`, `src/ui/logoKey.ts`), kenardaki yeşil karışımı sökülür, `public/logo/acilis-yazi.webp` 1331×195, 81 kB (yeşil kalıntı 0).
+- **Logo aynı:** kanat, gövde ve kapalı logo katmanları bayt bayt aynı; `data/logo.json`'da zar, göz, altıgen, katlanma ve hizalama değerleri değişmedi, yalnız yazı kaydı. Yazı eski yazının eninde ve üst kenarında, x'te ortalı.
+- **Eski çizilmiş yazı kalktı:** `logo-acilis.webp` artık yazısız yazılır (115 → 84 kB). Statik açılış, arka plandan dönüş ve hareketi azalt kareleri bu logoyu ve üstüne aynı yazı katmanını çizer. Yazının belirme zamanı aynı.
+- **Ana menü:** canlı metin başlığı yerine aynı görsel (`h1` içinde, alt metin APP_NAME). Eni kanat açıklığı kadar (masaüstü 414 px, telefon en çok 340 px); açılıştaki orandan geniş, çünkü küçük boyda harfler okunur kalmalı.
+- **Işıma:** `.logo-yazi` (`src/ui/splash.css`, index.html'de gömülü olduğundan menüde de geçerli): yazı enine oranlı iki turuncu `drop-shadow`, canlanmaz. Altına dar koyu gölge eklendi; menünün aydınlık arka planında harf kenarları kayboluyordu.
+- **Başka yer yok:** eski yazılı logo yalnız statik açılış karelerindeydi. Dungeondex vitrini zaten yazısız logoyu kullanır; ikon ve favicon kapsam dışı.
+- **Görüntüler:** `docs/sabah/acilis-yazi/`.
+
+## TARAF-KILIDI: özgür üyesi kalmayan taraf her tur yeniden kurtarma atar (2026-12-23; kural sürümü 175, kayıt sürümü 44 aynı)
+
+- **Belirti:** bir tarafın ayaktaki son üyesi Dominate ya da Charm Person ile karşı tarafa geçince savaş bitmiyordu. `winnerOf` onu asıl tarafında ayakta sayıyor, yapay zekâ dost görüyordu; iki taraf da turunu boş geçiyordu (Dominate'te 10 tur, Charm Person'da 1 saat).
+- **Kural (kullanıcı kararı; ev kuralı, SRD'de yok):** bir tarafın ayakta ve özgür üyesi kalmamışsa, karşı tarafın yönettiği her üyesi kendi turunun sonunda yönetim etkisinin kurtarmasını yeniden atar. Başarırsa etki biter, asıl tarafına döner, savaş sürer. Kurtulana dek yinelenir. Önceki "ayakta sayma" önerisi uygulanmadı.
+- **Aynı yetenek ve DC, olağan avantaj/dezavantaj:** etkinin öbür tekrar kurtarmalarıyla aynı hesap, büyülerde Magic Resistance dahil. Dominate ve Charm Person'ın "büyücü ya da dostları onunla dövüşüyorsa avantajlı" kuralı burada yok: kilitte kimse onunla dövüşmez (Claude'un yorumu; kullanıcı kabul etti, 2026-12-23).
+- **Kapsam:** Dominate Beast/Person/Monster, Charm Person, Aboleth Dominate Mind, paket `kontrolEt` (Diriltme Öğretisi, Ring of Elemental Command) ve zihin atlama (Mora'nın Zihin Bükücü'sü). Taranan etkilerin hepsinde yetenek ve DC var; kurtarması olmayan etki çıkmadı.
+- **Zihin atlamada ek değişiklik:** 174'e dek konak asıl tarafını ayakta tutmuyordu, partinin son özgür üyesine atlayan Mora savaşı o anda kazanıyordu. 175'te konak ayakta sayılır ve her tur sonunda kurtarma atar. Kurtulunca zihin bedenine döner; Mora sonraki turunda yeniden atlayabilir. Yani Zihin Bükücü son özgür üyeye atlayınca savaşı artık o anda bitirmez; bu, kullanıcının TARAF-KILIDI kararının kapsamında (kullanıcı onayı, 2026-12-23). Ölçüm: 30 savaşta parti galibiyeti 17 ↔ 17.
+- **Kapsam dışı:** ele geçirme (kendi kuralı), Old Friend kılığı (karşı tarafın yönetimi değil). Çağrılan yaratık ve masum özgür üye sayılmaz (`winnerOf` gibi). Kendi tur sonu kurtarması olan etki aynı turda ikinci kez atmaz.
+- **Günlük:** kurtarma satırı nedenini de yazar: "Dominate Person (yeniden kurtarma: partinin ayakta ve özgür üyesi kalmadı)" / "(repeated save: the party has no free member left standing)".
+- **Kod:** `src/battle/tarafKilidi.ts`; üye ölçütü `common.ts` `tarafiTutar`, etki `allegiance.ts` `yonetenEtki`. Yetenek ve DC etkide yoksa 175+ `yonetimSave` olarak yazılır. Yeni olay türü yok.
+- **Ölçüm** (`harita/belgeler/DENGE.md`): sıradan savaşta 175 ↔ 174, 60 savaşın 60'ı aynı. Fettan kadrosu, 30 savaş: bitmeyen 0 → 0, sonuçların hepsi aynı (kilit hiç oluşmadı). Mora, 30 savaş: parti galibiyeti 17 → 17, ortalama tur 10,3 → 11,8.
+- **Sürüm:** 174 ve altı aynen; Çöl, Kale, Mağara, Orman'da 160–174 imzaları (5 ft ve 3 ft, 120 imza) altınla aynı.
+- **Doğrulama:** typecheck; savaş, arayüz, ekran, oda, uygulama, içerik ve kural testlerinin tamamı (613 dosya); build (ana parça 467,22 kB / 500); check:harita 166/166; check:ses 15 kontrol, 0 hata. Tam `npm test` (simülasyon ve veri testleri dahil) çalıştırılmadı.
+
+## MAHSER-YOL-A: yedi melek kadrosu ve Yavuz (2026-12-23; kural sürümü 174 ve kayıt sürümü aynı; ölçümler 173'te)
+
+- **Kapsam:** Yalın, Armağan, Candan, Rafet, Mahir, Mutedil, Duru kâğıt boss oldu; Yavuz yeni kadrosuyla ayarlandı. On altı Mahşer varlığının hepsi artık kayıtlı.
+- **Yavuz (kullanıcı kararı):** hedef %25–35 değil ≈%5 (kabul %3–8), en zor melek. 20. seviye iki turda da %0 verdi; 16. seviye +20 canla %3.
+- **Hafif kadro (kullanıcı kararı):** Armağan, Rafet, Mahir ve Yalın'ın en güçlü refakatçisi CR 10–11 bir göksele indi. Mahir'de Planetar çıktı (Claude): Sphinx of Valor'dan bir CR düşük ama hasarı üç kata yakındı. Armağan, Rafet ve Yalın'da ortalama CR 8,7.
+- **Sonuç (100 savaş, hedef %35–50):** Mahir %36, Candan %42, Mutedil %48, Yalın %49. **Ayar bekleyenler:** Duru %30, Rafet %31, Armağan %53; tur hakları bitti.
+- **Rafet:** hasarının %93'ü menzilli Şefkat Eli vuruşundan. Bütün düğmeler en altta; sonraki adım kullanıcının kararı.
+- **Efsanevi hak 0:** yalnız `canavarTabani` olan kâğıtta geçerli ve tabanın efsanevi eylemlerini kapatır (`bossProfil.ts`); öbür kâğıtlarda en az 1 kaldı. Şu an yalnız Rafet kullanıyor.
+- **Ölçüm aracı (`katki.ts`):** partinin düştüğü tur (`YENILGI`) ve bossun hasarı eyleme göre (`EYLEM`).
+- **Süre sınırı (250 / 1500 ms, telefon tahmini):** Yavuz, Mahir, Candan ve Armağan aşıyor; Hodbin de 259 / 1585. Optimizasyon yapılmadı (kullanıcı kararı), doğrulama turunda yeniden ölçülür.
+- **Görsel:** yedi jeton bağlandı, dosyalara dokunulmadı; galeri "bağlanmamış" sayısı 59 − 7 = 52.
+- **Sıradaki:** 174'te doğrulama turu, 16 kadro × 100 savaş (172 beklenmez); Fettan yeniden ayarlanır, Atalet kesinleşir.
+- **Doğrulama:** typecheck, 553 ilgili test, build (ana parça 467,22 kB / 500). Tam `npm test` çalıştırılmadı; `check:harita` 166/166, `check:ses` 15/15.
+
 ## SANCTUARY-MENZIL: geçersiz saldırı korumaya ulaşmaz, koruma her saldırıda sorulur (2026-12-23; kural sürümü 174, kayıt sürümü 44 aynı)
 
 - **Belirti:** Sanctuary türü korumada (SRD Sanctuary, Fettan'ın Taçlı Dokunulmazlık'ı) WIS kurtarması menzil denetiminden önce atılıyordu. Yapay zekânın kuru denemesinde menzil dışı saldırı korumaya takılıp "geçerli" görünüyor, gerçek hamle reddediliyor, tur boşa gidiyordu. Ayrıca birçok saldırı yolu korumayı hiç sormuyordu.

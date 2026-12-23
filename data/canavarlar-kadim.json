@@ -127,6 +127,7 @@
    "fly": 100,
    "swim": 50,
    "avatar": "boss/tutsak-dragon.webp",
+   "avatarUyku": "boss/tutsak-dragon-uyku.webp",
    "abilities": {
     "str": 30,
     "dex": 12,

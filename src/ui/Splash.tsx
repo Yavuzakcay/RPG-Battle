@@ -121,7 +121,10 @@ export default function Splash(props: { kind: SplashKind; onDone: () => void }) 
       onPointerDown={() => dispatch({ type: 'skip', at: now() })}>
       <div className="splash-stage" style={{ ['--ar' as string]: String(SPLASH_ASPECT) }}>
         {short ? (
-          <img className="splash-full" src={`${BASE}${FULL_LOGO}`} alt="" style={{ animationDuration: `${fadeIn}ms` }} />
+          <>
+            <img className="splash-full" src={`${BASE}${FULL_LOGO}`} alt="" style={{ animationDuration: `${fadeIn}ms` }} />
+            <img className="splash-layer splash-yazi logo-yazi" src={`${BASE}${layerFile('yazi')}`} alt="" style={{ ...layerStyle('yazi'), animationDuration: `${fadeIn}ms` }} />
+          </>
         ) : (
           <>
             {/* z-sırası (Görev L4): kapalı gövde < geniş gövde < kapalı kanatlar < açık kanatlar (altıgenin önünde) <
@@ -138,7 +141,7 @@ export default function Splash(props: { kind: SplashKind; onDone: () => void }) 
                 <i className="eye-ray eye-h" /><i className="eye-ray eye-v" /><i className="eye-ray eye-d1" /><i className="eye-ray eye-d2" /><i className="eye-core" />
                 <i className="eye-end" />
               </span>
-              <img className="splash-layer splash-yazi" src={`${BASE}${layerFile('yazi')}`} alt="" style={layerStyle('yazi')} />
+              <img className="splash-layer splash-yazi logo-yazi" src={`${BASE}${layerFile('yazi')}`} alt="" style={layerStyle('yazi')} />
             </div>
           </>
         )}

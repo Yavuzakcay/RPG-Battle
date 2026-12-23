@@ -73,7 +73,7 @@ const PROTECTED = [/Thangorodrim/i, /Zettaflare/i, /Ancalagon/i, /Placidusax/i, 
   /Jewel Dragon/i, /Gem Dragon/i, /Continent Dragon/i, /Mücevher Ejderhası/i,
   /Sapphire/i, /Emerald/i, /Amethyst Dragon/i, /Topaz/i, /Ruby/i, /Crystal Dragon/i, /Safir/i, /Zümrüt/i, /Ametist Ejderha/i, /Yakut/i, /Kristal Ejderha/i];
 const MONSTER_KEYS = new Set(['id', 'faz2', 'creatureType', 'swim', 'kaynak', 'riders', 'name', 'initiative', 'srdPage', 'egitimli', 'size', 'ac', 'hp', 'speed', 'fly',
-  'avatar', 'jetonOlcek', 'abilities', 'saves', 'skills', 'darkvision', 'bonusActions', 'cr', 'attacks', 'traits', 'packTactics', 'undeadFortitude', 'multiattack',
+  'avatar', 'avatarUyku', 'jetonOlcek', 'abilities', 'saves', 'skills', 'darkvision', 'bonusActions', 'cr', 'attacks', 'traits', 'packTactics', 'undeadFortitude', 'multiattack',
   'regeneration', 'resistances', 'immunities', 'vulnerabilities', 'unsupported', 'eskiAdlar']);
 const ATTACK_KEYS = new Set(['name', 'bonusAction', 'bonus', 'damage', 'recharge', 'repeat', 'damageDice', 'damageType', 'save', 'rider', 'ranged', 'reachFt', 'range', 'area', 'kip', 'kipler', 'sarj', 'dostIyilestir', 'herZayiflik', 'direncYokSay', 'surum', 'adTr']);
 const DAMAGE = ['acid', 'bludgeoning', 'cold', 'fire', 'force', 'lightning', 'necrotic', 'piercing', 'poison', 'psychic', 'radiant', 'slashing', 'thunder'];
