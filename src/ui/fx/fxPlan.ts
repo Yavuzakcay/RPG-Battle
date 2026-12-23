@@ -573,6 +573,16 @@ export function zoneSprite(spellId: string, hexCount: number, Z: Record<string, 
 /** EFEKT-KESIM-1b: çizilmeyen auralar (data `auraGizle`). */
 const HIDDEN_AURAS = new Set((baglama as unknown as { auraGizle: { kimlikler: string[] } }).auraGizle.kimlikler);
 
+/**
+ * EFEKT-KESIM-2: aura haritanın bütün altıgenlerini kapsıyor: çizilmez (kenarı görünmez, dolgusu bütün haritayı boyar). Durum halkası ve
+ * yaratığa bağlı alanın kendi dokusu aura sayılmaz. Rozetler ve tehlike katmanı (`hazardLayer.ts`) buradan okumaz.
+ */
+function coversMap(state: BattleState, a: GroundAura): boolean {
+  const at = state.combatants[a.ownerId]?.pos; const tiles = state.map?.tiles;
+  if (!at || !tiles?.length || a.ring !== undefined || a.zemin || a.radius <= 0) return false;
+  return tiles.every((row, r) => { for (let col = 0; col < row.length; col++) if (distance(at, { col, row: r }) > a.radius) return false; return true; });
+}
+
 export function groundFx(state: BattleState): { auras: GroundAura[]; walls: GroundWall[]; patches: GroundPatch[] } {
   const auras: GroundAura[] = []; const walls: GroundWall[] = []; const patches: GroundPatch[] = [];
   const AB = (B as unknown as { auraBuyu?: Record<string, { sprite: string; ft: number }> }).auraBuyu ?? {};
@@ -637,7 +647,7 @@ export function groundFx(state: BattleState): { auras: GroundAura[]; walls: Grou
   }
   // EFEKT-KESIM-2: aynı yaratığın aynı görünen büyük auraları (Ten Seals'ın üç kuralı) tek çizilir; üst üste binip sınırı aşmasın.
   const seen = new Set<string>();
-  const once = auras.filter((a) => { if (a.alpha === undefined) return true; const k = `${a.ownerId}:${a.sprite.id}:${a.radius}`; if (seen.has(k)) return false; seen.add(k); return true; });
+  const once = auras.filter((a) => { if (coversMap(state, a)) return false; if (a.alpha === undefined) return true; const k = `${a.ownerId}:${a.sprite.id}:${a.radius}`; if (seen.has(k)) return false; seen.add(k); return true; });
   return { auras: once, walls, patches };
 }
 

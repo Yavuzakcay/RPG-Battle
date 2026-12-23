@@ -182,9 +182,9 @@
     "zihin": "kagit:mora / Zihin Bükücü (zihin atlama): emme-akis + donusum-flas"
   },
   "bekleyen": {
-    "hazir:Ağır Uyku Havası": "Atalet / Ağır Uyku Havası: aura-uyku hazır, eylem oyunda yok",
-    "hazir:Bin Göz": "Yalın / Bin Göz: goz-tavus hazır, eylem oyunda yok",
-    "hazir:Siren Ezgisi": "Fettan / Siren Ezgisi: aura-nota hazır, eylem oyunda yok"
+    "hazir:Ağır Uyku Havası": "Atalet / Ağır Uyku Havası: aura-uyku hazır, yaratık bekleniyor",
+    "hazir:Bin Göz": "Yalın / Bin Göz: goz-tavus hazır, yaratık bekleniyor",
+    "hazir:Siren Ezgisi": "Fettan / Siren Ezgisi: aura-nota hazır, yaratık bekleniyor"
   },
   "basarisiz": []
 }

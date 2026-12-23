@@ -69,8 +69,8 @@ const KESIM2: typeof SAHNE = [
   ['dragon-of-hexonia-a', 'ejder-nefes-muhur · Dragon of Hexonia', 'Ten Seals Breath (koni; auralar gizli)', attackRun('Ten Seals Breath', 'koni'), { ...genis, prep: sade }, 24],
   ['kozmik-anka', 'anka-isin · Cosmic Phoenix', 'Star Flame Breath (çizgi; auralar gizli)', attackRun('Star Flame Breath', 'cizgi'), { ...genis, prep: sade }, 24],
   ['kozmik-anka', 'anka-nefes · Cosmic Phoenix', 'Star Flame Breath (koni; auralar gizli)', attackRun('Star Flame Breath', 'koni'), { ...genis, prep: sade }, 24],
-  ['kozmik-anka', 'hareketi azalt · Cosmic Phoenix', 'Halo auraları (65 ft): dolgu + halka', yok, yakin, 36],
-  ['dragon-of-hexonia-a', 'hareketi azalt · Dragon of Hexonia', 'Ten Seals aurası (500 ft, haritayı aşar): yalnız dolgu', yok, yakin, 36],
+  ['kozmik-anka', 'hareketi azalt · Cosmic Phoenix', 'Halo auraları (40 ft): dolgu + halka', yok, yakin, 36],
+  ['dragon-of-hexonia-a', 'hareketi azalt · Dragon of Hexonia', 'Ten Seals aurası (300 ft) bütün haritayı kapsar: çizilmez', yok, yakin, 36],
   ['taban:solar:vanguard-yatagan', 'aura-uyku · Ağır Uyku Havası', 'temsilî: Atalet henüz oyunda yok', yok, yakin, 11, { sprite: 'aura-uyku', en: 9 }],
   ['taban:solar:vanguard-yatagan', 'goz-tavus · Bin Göz', 'temsilî: Yalın henüz oyunda yok', yok, yakin, 7.5, { sprite: 'goz-tavus', en: 3 }],
 ];

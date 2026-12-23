@@ -8,6 +8,7 @@ import ham from '../../../data/canavar-efekt.json';
 import kayit from '../../../data/canavar-efekt-dogrulama.json';
 import { planParticipants, createMapBattle } from '../../app/setup';
 import { execute, startBattle } from '../../battle';
+import { setVarsayilanIzgara } from '../../map/maps';
 import { mk, P1, sword } from '../../battle/fixtures';
 import { seededRng } from '../../rules/dice';
 import type { BattleEvent } from '../../battle/types';
@@ -108,7 +109,7 @@ describe('EFEKT-BAGLA-1: örnekler', () => {
     // Faz patlamasının rengi: fazın hasar türü, yoksa yaratığın nefesi (Wolfgang soğuk); ateş kendi kızılında.
     const faz = (id: string) => { const f = monsterField(id); return fxShots((phaseRun(f, 3) ?? []) as BattleEvent[], f).find((x) => x.sprite.id === 'faz-patlama')?.hue; };
     expect([faz('wolfgang'), faz('cerbones'), faz('cimbombom')]).toEqual([ham.faz.hue.cold, ham.faz.hue.necrotic, undefined]);
-    const halo = (id: string) => [...new Set(groundFx(monsterField(id)).auras.filter((x) => x.ownerId === 'D' && x.radius > 0).map((x) => x.sprite.id))];
+    const halo = (id: string) => [...new Set(groundFx(monsterField(id, { pos: { D: { col: 2, row: 2 } } })).auras.filter((x) => x.ownerId === 'D' && x.radius > 0).map((x) => x.sprite.id))];
     expect(halo('koro-yi-nisyan')).toEqual(['aura-nota']);
     expect(halo('balor')).toEqual(['aura-kirmizi']);
     expect(got('harpy', attackRun('Luring Song'))).toContain('aura-nota');
@@ -138,12 +139,23 @@ describe('EFEKT-BAGLA-1: örnekler', () => {
     expect(got('kozmik-anka', legendRun('Ember Wing Flap'))).toContain('alan-supernova');
   });
   it('EFEKT-KESIM-2: 30 ft yarıçaptan büyük aura opaklık sınırında; aynı görünenler tek çizilir', () => {
-    const big = (id: string) => groundFx(monsterField(id)).auras.filter((a) => a.ownerId === 'D' && a.alpha !== undefined).map((a) => [a.sprite.id, a.alpha]);
+    const big = (id: string) => groundFx(monsterField(id, { pos: { D: { col: 2, row: 2 } } })).auras.filter((a) => a.ownerId === 'D' && a.alpha !== undefined).map((a) => [a.sprite.id, a.alpha]);
     const max = baglama.buyukAlan.opaklik;
-    expect(big('dragon-of-hexonia-a')).toEqual([['aura-altin', max]]);
     expect(big('kozmik-anka')).toEqual([['aura-altin', max], ['aura-kirmizi', max]]);
     expect(big('pit-fiend')).toEqual([]); // 20 ft: sınır yok
     for (const [id] of [...big('kozmik-anka'), ...big('maelstrom-maw'), ...big('koro-yi-nisyan'), ...big('tutsak-dragon')]) expect(baglama.buyukAura.renk).toHaveProperty(id as string);
+  });
+  it('EFEKT-KESIM-2: haritanın bütün altıgenlerini kapsayan aura çizilmez; ölçüt geometri, durum halkası kalır', () => {
+    const at = (id: string, col: number, row: number) => groundFx(monsterField(id, { pos: { D: { col, row } } })).auras.filter((a) => a.ownerId === 'D' && !a.zemin && a.ring === undefined).map((a) => a.sprite.id);
+    // Ten Seals (300 ft) haritanın her yerinden bütün altıgenleri kapsar; kenarı haritaya düşen Anka (40 ft) kalır.
+    expect([at('dragon-of-hexonia-a', 15, 10), at('dragon-of-hexonia-a', 0, 0)]).toEqual([[], []]);
+    expect(at('kozmik-anka', 15, 10)).toEqual(['aura-altin', 'aura-kirmizi']);
+    // Aynı yaratık, aynı aura (60 ft; v2 ızgara, 3 ft altıgen): ortada haritayı kaplar, köşede kenarı haritada kalır.
+    setVarsayilanIzgara(2);
+    try { expect([at('tutsak-dragon', 15, 10), at('tutsak-dragon', 1, 1)]).toEqual([[], ['aura-dehset']]); } finally { setVarsayilanIzgara(1); }
+    const s = monsterField('dragon-of-hexonia-a');
+    const tas = { ...s, combatants: { ...s.combatants, D: { ...s.combatants.D!, conditions: ['Petrified'] } } } as typeof s;
+    expect(groundFx(tas).auras.some((a) => a.ownerId === 'D' && a.ring !== undefined)).toBe(true);
   });
   it('EFEKT-KESIM-2: oyunda henüz kaydı olmayan efektler tabloda hazır', () => {
     const rows = Object.values(ham.hazir).filter((r): r is Exclude<typeof r, string> => typeof r !== 'string');
