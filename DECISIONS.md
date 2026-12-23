@@ -2,6 +2,17 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## MAHSER-YOL-A doğrulama turu: 16 kadro 174'te yeniden ölçüldü (2026-12-24; yalnız ayar ve ölçüm, kural ve kayıt sürümü aynı)
+
+- **Neden:** ayarlar 170 ve 173'te yapılmıştı; Sanctuary düzeltmesi (174) Fettan'ı %33'e çıkardı. 16 kadronun hepsi 100'er savaşla aynı sürümde ölçüldü (tek tablo `harita/belgeler/DENGE.md`).
+- **Ayarı değişenler:** Fettan −125 can; Atalet −165; Duru −115; Armağan −165; Rafet −200 can, taban hasarı −14, tek efsanevi hak ve yalnız Radiant Teleport (Kör Eden Bakış savaşı kilitliyordu).
+- **Sonuç:** 13 kadro hedefte, Hodbin %4 (kullanıcının kabulü). Yavuz %3, en zor melek. Duru %33, 2 puan altta; ayar hakkı bitti, bırakıldı.
+- **Atalet ayar bekliyor (%23, 17 bitmeyen):** neden kadro değil, motor. Ice Devil Wall of Ice'ı yeniden kurunca eski duvar kalıyor; konsantrasyon yalnız büyünün adıyla denetleniyor. Bu PR'da düzeltilmedi (kullanıcı kararı), yapay zekâ oturumuna verildi.
+- **175 kontrolü:** `birlesik`'teki taraf kilidi kuralı Atalet ve Fettan'ın oranını değiştirmedi; Atalet'te bitmeyen 17 → 14.
+- **Şema:** `canavarTabani.hasarEk` sınırı ±10 → ±15 (Rafet için). `acEk` ve `dcEk` aynı.
+- **Süre:** ortalama sınırını Cebin, Atalet, Armağan ve az farkla Haris, Candan, Hodbin; tek karar sınırını Atalet, Armağan, Mahir aşıyor. Optimizasyon ayrı iş (kullanıcı kararı). `tabanOlcumRun.ts --yavas N` en yavaş kararların aday dökümünü verir.
+- **Doğrulama:** typecheck, ilgili testler (42 dosya), build (ana parça 467,28 kB / 500). check:harita ve check:ses atlandı (ilgisiz). Tam `npm test` çalıştırılmadı.
+
 ## EFEKT-KESIM-2: canavar efektleri ve ejder nefesleri (2026-12-22; yalnız görünüm, kural ve kayıt sürümü değişmedi)
 
 - İki ham sayfadan (`assets-ham/efekt/efekt-canavar-1.jpg`, `-2.jpg`) 11 şerit kesildi; taramanın A ve B kalanı 0. Bağlamalar ve Mahşer durumu: `harita/belgeler/CANAVAR-EFEKT-TARAMA.md` §9.
