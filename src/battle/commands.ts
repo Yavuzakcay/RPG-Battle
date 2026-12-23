@@ -278,7 +278,8 @@ function executeBase(state: BattleState, cmd: Command, ctx: CommandContext, rng:
   // Görev CLERIC: Sanctuary: korunanı hedef alan saldıran önce WIS save; başarısızsa saldırı/büyü boşa gider.
   // Görev SANCTUARY-MENZIL (174+): önce komutun kendisi geçerli mi (kuru çalıştırma, sabit zar): menzil dışı saldırı korumaya ulaşmaz.
   const ret = sanctuaryMenzilOn(state) ? () => { const r = executeCommand(state, cmd, ctx, () => 0.5); return r.ok ? null : r.error; } : undefined;
-  const sanct = spent ? sanctuaryCheck(state, cmd, rng, ret) : null;
+  // Ekonomi harcamayan saldırı da (Horde Breaker) 174'ten beri sorulur; eskiden maliyeti olmayan komut korumayı atlıyordu.
+  const sanct = spent || (actor && sanctuaryMenzilOn(state)) ? sanctuaryCheck(state, cmd, rng, ret) : null;
   if (sanct?.refused) return fail(sanct.refused);
   // Kuyruk S1 (sürüm 40, `retargetOnly`): save'i kaçıran hemen yeni bir hedef seçer (seçim istemi) ya da saldırı/büyü
   // boşa gider (eylem ve slot harcanır).
@@ -451,7 +452,11 @@ function sanctuaryRetarget(state: BattleState, cmd: Command, ctx: CommandContext
   const warded = saveEvents.find((e) => e.type === 'sanctuary_save');
   if (!attacker || !warded || warded.type !== 'sanctuary_save') return finish(state, saveEvents);
   const swap = (id: string): Command | null => {
+    // 174+: Multiattack planında aynı korunana yazılmış adımlar da yeni hedefe geçer.
+    if (cmd.type === 'multiattack' && cmd.plan && sanctuaryMenzilOn(state) && cmd.targetId === warded.targetId) return { ...cmd, targetId: id,
+      plan: cmd.plan.map((st) => (st.targetId === warded.targetId ? { ...st, targetId: id } : st)) };
     if ('targetId' in cmd && typeof cmd.targetId === 'string' && cmd.targetId === warded.targetId) return { ...cmd, targetId: id } as Command;
+    if (cmd.type === 'object_use') { const to = state.combatants[id]?.pos; return to ? { ...cmd, to } : null; }
     if (cmd.type === 'cast_spell' && cmd.targetIds?.includes(warded.targetId)) return { ...cmd, targetIds: cmd.targetIds.map((x) => (x === warded.targetId ? id : x)) };
     return null;
   };
@@ -477,6 +482,13 @@ function sanctuaryRetarget(state: BattleState, cmd: Command, ctx: CommandContext
     if (slot?.ok) lost.push(...slot.events);
     lost.push({ type: 'spell_cast', actorId: attacker.id, targetId: null, label: cmd.spellName, slotLevel: slot?.ok ? slot.slotLevel : null, note: `${warded.label}: büyü boşa gitti` });
   } else lost.push({ type: 'map_note', text: `${attacker.name}: ${warded.label} — saldırı boşa gitti.` });
+  if (sanctuaryMenzilOn(state)) {
+    // Horde Breaker'ın turda bir hakkı ve saklı büyü de harcanır.
+    if (cmd.type === 'horde_breaker') lost.push({ type: 'trait_turn', actorId: attacker.id, trait: 'horde-breaker', key: turnKey(state) });
+    const owner = cmd.type === 'spell_followup' && cmd.choice === 'sakli' ? state.combatants[cmd.sourceId ?? cmd.actorId] : undefined;
+    const fx = owner?.effects?.find((e) => e.storedSpell);
+    if (owner && fx) lost.push({ type: 'effect_ended', targetId: owner.id, effectId: fx.id, name: fx.name, reason: 'used' });
+  }
   return finish(state, [...saveEvents, ...lost]);
 }
 

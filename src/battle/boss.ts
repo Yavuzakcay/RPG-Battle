@@ -35,7 +35,8 @@ import { checkReach, monsterAttackReach, optionReach } from './range';
 import { weaponAttackEvents } from './features';
 import { ws92On } from './ws92Surum';
 import { ring } from '../rules/hex';
-import { castWithoutAction } from './castHook';
+import { castWithoutAction } from './eylemsizBuyu';
+import { korumaliVurus } from './korumaVurus';
 import { formMonsterId } from './shapeMonsterCore';
 import { ftToHex, hexToFt, adjacentFt } from '../rules/hexScale';
 import { cmpCode } from '../rules/order';
@@ -180,7 +181,10 @@ export function legendaryEvents(state: BattleState, endedId: string, rng: Rng): 
         const pool = a.target === 'far' ? [...foes].reverse() : foes;
         const t = pool.find((f) => hexToFt(uzak166(cur, f, b), cur) <= (a.rangeFt ?? 120) && canSee(cur, b, f));
         if (!t) continue;
-        done = rayEvents(cur, b, a, t, rng); used = a; break;
+        // 174+: ışın büyü saldırısı (saldırı zarı): Sanctuary türü koruma, yeni hedef menzildeki görülen düşman.
+        const s0 = cur;
+        const uygun = pool.filter((f) => hexToFt(uzak166(s0, f, b), s0) <= (a.rangeFt ?? 120) && canSee(s0, b, f)).map((f) => f.id);
+        done = korumaliVurus(s0, b.id, t.id, rng, (id, z) => rayEvents(s0, b, a, s0.combatants[id] as Combatant, z), { adaylar: uygun }); used = a; break;
       }
       if (a.kind === 'command') {
         const r = commandEvents(cur, b, a, foes, rng);
@@ -201,12 +205,12 @@ export function legendaryEvents(state: BattleState, endedId: string, rng: Rng): 
         if (moved.length) {
           const after = applyEvents(cur, moved);
           t = foesOf(after, after.combatants[b.id] as Combatant).find((f) => api.can(after, b.id, f.id));
-          if (t) { done = [...moved, ...api.strike(after, b.id, t.id, rng, a.attack)]; used = a; break; }
+          if (t) { done = [...moved, ...api.strike(after, b.id, t.id, rng, a.attack, { adaylar: foes.map((f) => f.id) })]; used = a; break; }
         }
         continue;
       }
       if (!api || !t) continue;
-      done = api.strike(cur, b.id, t.id, rng, a.attack);
+      done = api.strike(cur, b.id, t.id, rng, a.attack, { adaylar: foes.map((f) => f.id) });
       if (!done.length) continue;
       used = a; break;
     }
@@ -312,15 +316,21 @@ function namedStrike(s: BattleState, b: Combatant, names: string[], foes: Combat
     const opt = !atk ? formOption(s, b, n) : undefined;
     if (opt) {
       const t = foes.find((f) => checkReach(s, b, f, optionReach(opt)).ok);
-      const r = t ? weaponAttackEvents(s, b, t, opt, rng) : null;
-      if (r?.ok && r.events.length) return r.events;
+      const evs = t ? korumaliVurus(s, b.id, t.id, rng, (id, z) => { const r = weaponAttackEvents(s, b, s.combatants[id] as Combatant, opt, z); return r.ok ? r.events : []; }, { adaylar: foes.map((f) => f.id) }) : [];
+      if (evs.length) return evs;
       continue;
     }
     if (!atk) continue;
     const t = foes.find((f) => checkReach(s, b, f, monsterAttackReach(atk)).ok);
     if (!t) continue;
-    const r = atk.area && s.map ? monsterAreaEvents(s, b, i, hexOf(t), null, rng) : monsterAttackEvents(s, b, t, i, rng);
-    if (r.ok && r.events.length) return r.events;
+    const vur = (id: string, z: Rng): BattleEvent[] => {
+      const f = s.combatants[id] as Combatant;
+      const r = atk.area && s.map ? monsterAreaEvents(s, b, i, hexOf(f), null, z) : monsterAttackEvents(s, b, f, i, z);
+      return r.ok ? r.events : [];
+    };
+    // 174+: saldırı zarlıysa Sanctuary türü koruma (kurtarmalı ve alanlı saldırıda sorulmaz).
+    const evs = atk.area || atk.save ? vur(t.id, rng) : korumaliVurus(s, b.id, t.id, rng, vur, { adaylar: foes.map((f) => f.id) });
+    if (evs.length) return evs;
   }
   return [];
 }

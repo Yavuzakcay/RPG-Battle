@@ -9,12 +9,13 @@
  */
 import { tekParca } from './elmasKabuk';
 import { spells } from '../data';
-import { resolveSave } from '../rules/attack';
 import { adjustDamage } from '../rules/damage';
 import { rollDice, rollTag, type Rng } from '../rules/dice';
 import { damageEffects } from './damage-effects';
-import { saveMode } from './durations';
-import { saveDice } from './effectDice';
+import { isTargetable } from './common';
+import { hedefliHasarBuyusu, korumaKurtarma } from './korumaVurus';
+import { sanctuaryMenzilOn } from './sanctuaryMenzilSurum';
+import { heldFollow } from './spellVersion';
 import { turnKey } from './economy';
 import { ruleVersion } from './ruleVersion';
 import type { BattleEvent, BattleState, Command, Combatant } from './types';
@@ -23,8 +24,40 @@ import { uzak166 } from './mesafe166';
 
 const ATTACKS = new Set(['attack', 'offhand_attack', 'bonus_strike', 'monster_attack', 'multiattack', 'horde_breaker', 'haste_action']);
 
+/**
+ * 174+ (SANCTUARY-MENZIL): saldırı zarı atan ya da hedefli hasarlı büyü yapan öbür komutların hedefi; yalnız kurtarma attıran ve
+ * alanlı canavar saldırısı sorulmaz (SRD). `undefined`: aşağıdaki eski liste.
+ */
+function targets174(state: BattleState, cmd: Command): string[] | undefined {
+  if (!('actorId' in cmd)) return undefined;
+  const me = state.combatants[cmd.actorId];
+  const zarli = (i: number) => { const a = me?.attacks[i]; return !a || (!a.save && !a.area); };
+  if (cmd.type === 'monster_attack') return zarli(cmd.attackIndex) ? undefined : [];
+  if (cmd.type === 'multiattack') {
+    // Planda hedef adım adım (`monsters.ts` başka korunanı adımında sorar); burada yalnız komutun hedefine giden saldırı ya da büyü.
+    if (cmd.plan?.length) return cmd.plan.some((st) => (st.targetId ?? cmd.targetId) === cmd.targetId && (st.spell ? !st.targetHex && hedefliHasarBuyusu(st.spell)
+      : zarli(me?.attacks.findIndex((a) => a.name === st.attack) ?? -1))) ? undefined : [];
+    return me?.attacks.some((a, i) => !a.recharge && zarli(i)) ? undefined : [];
+  }
+  // Sürdürülen ya da saklı büyünün yeni hedeflemesi (Spiritual Weapon, Vampiric Touch, Heat Metal, saklı büyü).
+  if (cmd.type === 'spell_followup' && !cmd.targetHex && cmd.targetId !== cmd.actorId) {
+    if (cmd.choice === 'bead' || cmd.choice?.startsWith('fissure:')) return undefined;
+    const name = cmd.choice === 'sakli' ? state.combatants[cmd.sourceId ?? cmd.actorId]?.effects?.find((e) => e.storedSpell)?.storedSpell?.spellName
+      : (me && heldFollow(state, me)?.spell) ?? me?.concentration?.spell;
+    return hedefliHasarBuyusu(name) ? [cmd.targetId] : undefined;
+  }
+  // Balista (menzilli saldırı zarı).
+  if (cmd.type === 'object_use' && cmd.action === 'fire' && cmd.to && state.map?.objects?.some((o) => o.id === cmd.objectId && o.kind === 'ballista')) {
+    const at = cmd.to;
+    return Object.values(state.combatants).filter((c) => c.pos && c.pos.col === at.col && c.pos.row === at.row && isTargetable(c)).map((c) => c.id);
+  }
+  return undefined;
+}
+
 /** Komutun hedef aldığı yaratık(lar) (saldırı ya da zararlı tek/çok hedefli büyü); alan ve dost büyüleri hariç. */
 function targetsOf(state: BattleState, cmd: Command): string[] {
+  const yeni = sanctuaryMenzilOn(state) ? targets174(state, cmd) : undefined;
+  if (yeni) return yeni;
   if (ATTACKS.has(cmd.type) && 'targetId' in cmd && typeof cmd.targetId === 'string') return [cmd.targetId];
   if (cmd.type !== 'cast_spell') return [];
   const spell = spells.find((s) => s.name === cmd.spellName);
@@ -55,11 +88,8 @@ export function sanctuaryCheck(state: BattleState, cmd: Command, rng: Rng, ret?:
     if (v35 && attacker.sanctuaryLost?.turn === turnKey(state) && attacker.sanctuaryLost.ids.includes(t.id)) {
       return { events: [], blocked: true, refused: `${t.name} Sanctuary ile korunuyor: bu tur başka bir hedef seç.` };
     }
-    const save = resolveSave({ extra: saveDice(attacker, 'wis'), modifier: attacker.saves.wis, dc: ward.sanctuary.dc, mode: saveMode('normal', attacker, 'wis') },
-      rollTag(rng, { by: attacker.id, kind: 'save' }));
-    const ev: BattleEvent = { type: 'sanctuary_save', actorId: attacker.id, targetId: t.id, label: ward.name, dc: ward.sanctuary.dc,
-      d20: save.d20?.rolls ?? [], total: save.total ?? 0, success: save.success, ...(v35 ? { retarget: turnKey(state) } : {}) };
-    return { events: [ev], blocked: !save.success };
+    const ev = korumaKurtarma(attacker, t, ward, rng, v35 ? turnKey(state) : undefined);
+    return { events: [ev], blocked: !ev.success };
   }
   return null;
 }
