@@ -3116,7 +3116,7 @@
             "silah": "vanguard-yatagan"
           },
           "gorsel": "melek-cesaret",
-          "canEk": -50
+          "canEk": -200
         }
       }
     },
@@ -3964,7 +3964,8 @@
           "canavarTabani": {
             "kimlik": "solar",
             "silah": "earthen-staff"
-          }
+          },
+          "canEk": -150
         }
       }
     },
@@ -3989,7 +3990,7 @@
         "gender": "erkek",
         "classId": "warlock",
         "subclassId": "melek",
-        "level": 20,
+        "level": 14,
         "backgroundId": "tuccar",
         "backgroundBonuses": {
           "cha": 2,
@@ -4041,25 +4042,16 @@
             "abilities": {
               "con": 2
             }
-          },
-          {
-            "level": 16,
-            "featId": "ability-score-improvement",
-            "abilities": {
-              "con": 2
-            }
           }
         ],
         "invocations": [
-          "armor-of-shadows",
-          "ascendant-step",
-          "devils-sight",
           "eldritch-mind",
+          "devils-sight",
+          "armor-of-shadows",
           "fiendish-vigor",
-          "gaze-of-two-minds",
+          "ascendant-step",
           "gift-of-the-depths",
           "mask-of-many-faces",
-          "master-of-myriad-forms",
           "misty-visions"
         ],
         "spellNames": [
@@ -4069,9 +4061,7 @@
           "Mage Hand",
           "Hex",
           "Hellish Rebuke",
-          "Misty Step",
           "Hold Person",
-          "Mirror Image",
           "Counterspell",
           "Hypnotic Pattern",
           "Fear",
@@ -4080,7 +4070,6 @@
           "Banishment",
           "Blight",
           "Hold Monster",
-          "Charm Monster",
           "Bane"
         ],
         "bossProfili": {
@@ -4088,7 +4077,8 @@
           "canavarTabani": {
             "kimlik": "solar",
             "silah": "wellspring-bow"
-          }
+          },
+          "canEk": -200
         }
       }
     },
@@ -4108,7 +4098,7 @@
         "gender": "erkek",
         "classId": "cleric",
         "subclassId": "yakamoz-alani",
-        "level": 20,
+        "level": 18,
         "backgroundId": "acolyte",
         "backgroundBonuses": {
           "wis": 2,
@@ -4189,10 +4179,8 @@
           "Shield of Faith",
           "Spiritual Weapon",
           "Hold Person",
-          "Silence",
           "Spirit Guardians",
           "Mass Healing Word",
-          "Dispel Magic",
           "Banishment",
           "Guardian of Faith",
           "Flame Strike",
@@ -4210,7 +4198,8 @@
           "canavarTabani": {
             "kimlik": "solar",
             "silah": "moonglade-sickle"
-          }
+          },
+          "canEk": -200
         }
       }
     },
@@ -4230,7 +4219,7 @@
         "gender": "erkek",
         "classId": "monk",
         "subclassId": "azizlik-disiplini",
-        "level": 20,
+        "level": 13,
         "backgroundId": "sifaci-yardimcisi",
         "backgroundBonuses": {
           "wis": 2,
@@ -4282,13 +4271,6 @@
             "abilities": {
               "wis": 2
             }
-          },
-          {
-            "level": 16,
-            "featId": "ability-score-improvement",
-            "abilities": {
-              "wis": 2
-            }
           }
         ],
         "magicInitiate": {
@@ -4305,7 +4287,8 @@
           "canavarTabani": {
             "kimlik": "solar",
             "silah": "hand-of-mercy"
-          }
+          },
+          "canEk": -200
         }
       }
     },
@@ -4325,7 +4308,7 @@
         "gender": "erkek",
         "classId": "cleric",
         "subclassId": "demirci-alani",
-        "level": 20,
+        "level": 13,
         "backgroundId": "buz-madencisi",
         "backgroundBonuses": {
           "wis": 2,
@@ -4374,13 +4357,6 @@
             "abilities": {
               "con": 2
             }
-          },
-          {
-            "level": 16,
-            "featId": "ability-score-improvement",
-            "abilities": {
-              "str": 2
-            }
           }
         ],
         "spellNames": [
@@ -4396,10 +4372,8 @@
           "Shield of Faith",
           "Spiritual Weapon",
           "Hold Person",
-          "Silence",
           "Spirit Guardians",
           "Mass Healing Word",
-          "Dispel Magic",
           "Banishment",
           "Guardian of Faith",
           "Flame Strike",
@@ -4407,17 +4381,15 @@
           "Heal",
           "Harm",
           "Blade Barrier",
-          "Fire Storm",
-          "Holy Aura",
-          "Sunburst",
-          "Mass Heal"
+          "Fire Storm"
         ],
         "bossProfili": {
           "gorsel": "melek-gayret",
           "canavarTabani": {
             "kimlik": "solar",
             "silah": "dawnhammer"
-          }
+          },
+          "canEk": -200
         }
       }
     },
@@ -4561,7 +4533,7 @@
         "gender": "erkek",
         "classId": "paladin",
         "subclassId": "oath-of-devotion",
-        "level": 20,
+        "level": 13,
         "backgroundId": "acolyte",
         "backgroundBonuses": {
           "cha": 2,
@@ -4617,13 +4589,6 @@
             "abilities": {
               "cha": 2
             }
-          },
-          {
-            "level": 16,
-            "featId": "ability-score-improvement",
-            "abilities": {
-              "cha": 2
-            }
           }
         ],
         "weaponMasteries": [
@@ -4638,14 +4603,10 @@
           "Searing Smite",
           "Aid",
           "Shining Smite",
-          "Magic Weapon",
           "Dispel Magic",
           "Revivify",
           "Banishment",
-          "Death Ward",
-          "Aura of Life",
-          "Dispel Evil and Good",
-          "Greater Restoration"
+          "Death Ward"
         ],
         "magicInitiate": {
           "cleric": {
@@ -4662,7 +4623,8 @@
           "canavarTabani": {
             "kimlik": "solar",
             "silah": "oath-of-snow"
-          }
+          },
+          "canEk": -200
         }
       }
     }
