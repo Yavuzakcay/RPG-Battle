@@ -2,17 +2,23 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
-## SANCTUARY-MENZIL: geçersiz saldırı korumaya ulaşmaz (2026-12-23; kural sürümü 174, kayıt sürümü 44 aynı)
+## SANCTUARY-MENZIL: geçersiz saldırı korumaya ulaşmaz, koruma her saldırıda sorulur (2026-12-23; kural sürümü 174, kayıt sürümü 44 aynı)
 
-- **Belirti:** Sanctuary türü korumada (SRD Sanctuary, Fettan'ın Taçlı Dokunulmazlık'ı) WIS kurtarması menzil denetiminden önce atılıyordu. Yapay zekânın kuru denemesinde menzil dışı saldırı korumaya takılıp "geçerli" görünüyor, gerçek hamle reddediliyor, tur boşa gidiyordu.
-- **Düzeltme (174+):** korunan hedefe yönelen komut önce sabit zarla kuru çalıştırılır; menzil, erişim, görüş ya da başka bir nedenle geçersizse zar atılmadan aynı nedenle reddedilir (`wards.ts` `sanctuaryCheck` `ret`, tek çağıran `commands.ts` `executeBase`). Korumanın kendisi (WIS kurtarması, yeni hedef, boşa gitme) aynı.
-- **Yan sonuç:** menzil dışındaki korunana saldırıp kurtarmayı kaçırarak saldırıyı yakındaki başkasına kaydırmak ve menzil dışı büyüde slotu boşa harcamak da kalktı.
-- **Korumayı soran yollar:** `attack` (Haste'in ek saldırısı dahil), `offhand_attack`, `bonus_strike`, `monster_attack`, `multiattack`, hedefli zararlı `cast_spell`. Hepsi düzeldi.
-- **Korumayı hiç sormayan yollar (değiştirilmedi, kullanıcı kararı bekliyor):** `horde_breaker` (listede var ama eylem harcamadığı için denetim atlanıyor), canavar yeteneği (`monster_ability`), Hazırla salması, fırsat saldırısı, itme ve yakalama. Bunlarda menzil sorunu yok; eksik olan korumanın kendisi.
+- **Belirti:** Sanctuary türü korumada (SRD Sanctuary, Fettan'ın Taçlı Dokunulmazlık'ı) WIS kurtarması menzil denetiminden önce atılıyordu. Yapay zekânın kuru denemesinde menzil dışı saldırı korumaya takılıp "geçerli" görünüyor, gerçek hamle reddediliyor, tur boşa gidiyordu. Ayrıca birçok saldırı yolu korumayı hiç sormuyordu.
+- **1) Sıra (174+):** önce geçerlilik, sonra koruma. Korunan hedefe yönelen saldırı sabit zarla kuru çalıştırılır; menzil, erişim, görüş ya da başka bir nedenle geçersizse zar atılmadan reddedilir. Menzil dışındaki korunana saldırıp hedefi kaydırmak ve menzil dışı büyüde slot harcamak da kalktı.
+- **2) Kapsam (174+, kullanıcı kararı):** koruma, SRD 5.2.1'deki gibi saldırı zarı atan ya da hedefli hasarlı büyü yapan her yolda sorulur. Kurtarma başarısızsa o saldırı kaybedilir (tepki ya da hak harcanmış sayılır) ya da yeni hedef seçilir.
+  - *Eskiden de soranlar:* Attack, yan el, bonus vuruş, canavar saldırısı, Multiattack, hedefli zararlı büyü.
+  - *Kullanıcının saydıkları:* Horde Breaker, fırsat saldırısı, Hazırla salması (saldırı ve hedefli hasarlı büyü), saldırı zarı atan canavar yeteneği.
+  - *Taramada bulunanlar:* efsanevi vuruş, ışın ve büyü; tepki saldırıları (Retaliation, Riposte, paket ve imza tepkileri); Hellish Rebuke; Cleave'in ikinci hedefi; Multiattack planının başka hedefe giden adımı; Arcane Hand; sürdürülen ve saklı büyünün yeni hedefi; Chromatic Orb sıçraması; Chain Lightning'in ek hedefi; balista.
+  - *Sorulmayanlar (SRD):* itme ve yakalama (saldırı zarı yok, hedef kurtarma atar), yalnız kurtarma attıran canavar saldırısı ve yeteneği, alan etkileri. Yalnız kurtarma attıran ve alanlı `monster_attack` 173'e dek soruluyordu, artık sorulmuyor.
+  - *Yaratığın saldırısı olmayanlar da sorulmaz:* kale surundan atılan ok, fırlatılan nesne.
+- **Değiştirilmedi:** hasarsız hedefli büyü (Hold Person gibi) `cast_spell` yolunda eskiden beri soruluyor; SRD yalnız "damaging spell" der. Yeni yollar yalnız hasarlı büyüde sorar.
+- **Yeni hedef:** fırsat saldırısı ve Hellish Rebuke'ta yok (hedef tepkiyi tetikleyendir); öbürlerinde menzildeki uygun hedefler önerilir. Legendary Resistance bu kurtarmayı da başarıya çevirebilir.
+- **Kod:** komut dışı yolların tek girişi `src/battle/korumaVurus.ts` `korumaliVurus`; komutlarda `wards.ts` `sanctuaryCheck`. Eylemsiz büyü döngüsel içe aktarma olmasın diye `eylemsizBuyu.ts`'e ayrıldı.
 - **Ölçüm** (`harita/belgeler/DENGE.md`): sıradan savaşta 174 ↔ 173, 60 savaşın 60'ı aynı. Fettan kadrosu, 30 savaş: bitmeyen 1 → 0, reddedilen hamle 58 → 0, parti galibiyeti 1 → 10 (%33; hedef %5–15). Kadro yeniden ayar ister; bu işte ayar yok.
-- **Son üye taraf değiştirince savaş bitmiyor (yalnız inceleme, uygulanmadı):** `winnerOf` Dominate/Charm Person altındaki yaratığı asıl tarafında ayakta sayar, ama yapay zekâ onu dost görür: saldıracak kimse yok, iki taraf da turunu boş geçer. İki yönde de oluyor. Dominate Person en çok 1 dakika (10 tur) sürdüğü için savaş sonra devam ediyor; Charm Person 1 saat sürdüğü için 30 turda bitmiyor. Ele geçirilmiş beden ve zihin atlamanın konağı aynı işlevde zaten tarafını ayakta tutmuyor. Öneri: Dominate/Charm Person için de aynı kural (yeni sürüm); kılık değiştirme (`sahteDost`) hariç kalır. Karar bekliyor.
+- **Son üye taraf değiştirince savaş bitmiyor (bu işte yok):** `winnerOf` Dominate/Charm Person altındaki yaratığı asıl tarafında ayakta sayar, yapay zekâ onu dost görür; iki taraf da turunu boş geçer. Kullanıcı kararı: savaş hemen bitmez, "ayakta sayma" önerisi uygulanmaz; yönetilen üye her tur sonunda yeniden kurtarma atar. Ayrı iş: TARAF-KILIDI (kural sürümü 175).
 - **Sürüm:** 172 Malek işine ayrılmış. 173 ve altı aynen; Çöl, Kale, Mağara, Orman'da 160–173 imzaları (5 ft ve 3 ft, 112 imza) altınla aynı.
-- **Doğrulama:** typecheck; `src/battle/sanctuaryMenzil174.test.ts`, koruma, yapay zekâ, paket, oda, kayıt sürümü ve modül başlatma testleri; build (ana parça 467,22 kB / 500); check:harita 166/166; check:ses 15 kontrol, 0 hata. Tam `npm test` çalıştırılmadı.
+- **Doğrulama:** typecheck; savaş testlerinin tamamı ve içerik, oda, uygulama, kural, ekran testleri; 160 öncesi sürümlerin 69 imza regresyonu dosyası; build (ana parça 467,22 kB / 500); check:harita 166/166; check:ses 15 kontrol, 0 hata. Tam `npm test` tek komut olarak çalıştırılmadı.
 
 ## MAHSER-YOL-A PR3b: yedi iblis kadrosu (2026-12-23; kural sürümü 173 ve kayıt sürümü 44 aynı; ölçümler 170'te)
 
