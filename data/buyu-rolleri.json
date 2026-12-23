@@ -1,0 +1,24 @@
+{
+  "_aciklama": "Görev ONERI-ROL: oluşturucunun büyü önerisi (yalnız öneri; kural ve kayıt değişmez; src/screens/spellReco.ts). Her büyünün tek ana kullanım alanı mekanik veriden türetilir; `ezme` yalnız türetmenin yanıldığı büyüler (büyü kimliği → rol). Roller: tekHedefHasar, alanHasar, kontrol, iyilestirme, savunma, guclendirme, zayiflatma, hareket, cagirma, tepki, yardimci. `sira` seviyeli, `cantripSirasi` cantrip önerisinde sınıfın rol sırası (yoksa `genel`; yazılmayan rol sona). `konsantrasyonPayi`: seçilenlerin en çok bu oranı konsantrasyonlu; `rolPayi`: başka rolde aday varken bir rolün en çok payı; `seviyeEk`: birden çok seviyede slotu olan büyücüde bir seviyeden en çok (o seviyenin slot sayısı + bu) büyü (kitapta orantılı), böylece tek slotluk en üst seviyeye yığılmaz.",
+  "konsantrasyonPayi": 0.5,
+  "rolPayi": 0.5,
+  "seviyeEk": 1,
+  "ezme": {
+    "phantom-steed": "hareket",
+    "storm-of-vengeance": "alanHasar"
+  },
+  "sira": {
+    "genel": ["alanHasar", "kontrol", "savunma", "tekHedefHasar", "tepki", "hareket", "guclendirme", "iyilestirme", "cagirma", "zayiflatma", "yardimci"],
+    "wizard": ["alanHasar", "kontrol", "savunma", "tepki", "hareket", "tekHedefHasar", "cagirma", "guclendirme", "zayiflatma", "yardimci"],
+    "sorcerer": ["alanHasar", "tepki", "tekHedefHasar", "kontrol", "hareket", "savunma", "guclendirme", "cagirma", "zayiflatma", "yardimci"],
+    "warlock": ["guclendirme", "kontrol", "alanHasar", "tepki", "hareket", "tekHedefHasar", "savunma", "zayiflatma", "cagirma", "yardimci"],
+    "cleric": ["iyilestirme", "savunma", "alanHasar", "kontrol", "guclendirme", "tekHedefHasar", "zayiflatma", "cagirma", "hareket", "yardimci"],
+    "druid": ["iyilestirme", "kontrol", "alanHasar", "cagirma", "savunma", "tekHedefHasar", "guclendirme", "zayiflatma", "hareket", "yardimci"],
+    "bard": ["iyilestirme", "kontrol", "alanHasar", "zayiflatma", "tekHedefHasar", "savunma", "guclendirme", "hareket", "cagirma", "tepki", "yardimci"],
+    "paladin": ["guclendirme", "iyilestirme", "tekHedefHasar", "savunma", "cagirma", "kontrol", "zayiflatma", "alanHasar", "hareket", "yardimci"],
+    "ranger": ["kontrol", "iyilestirme", "alanHasar", "savunma", "guclendirme", "cagirma", "hareket", "tekHedefHasar", "zayiflatma", "yardimci"]
+  },
+  "cantripSirasi": {
+    "genel": ["tekHedefHasar", "guclendirme", "yardimci", "savunma", "iyilestirme", "alanHasar", "kontrol"]
+  }
+}
