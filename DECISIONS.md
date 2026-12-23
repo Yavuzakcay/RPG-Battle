@@ -2,6 +2,14 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## ACILIS-YAZI-2: ana menü yazısının altına koyu hale (2026-12-23; yalnız arayüz, sürümler aynı)
+
+- **Sorun:** telefon koyu temada (lav geçidi) turuncu "&" geçidin önünde kayboluyordu; masaüstü açık temada (yüzen adalar) arka plan kalabalıktı.
+- **Çözüm:** yalnız `.home2-brand .brand-yazi` (`src/styles.css`): açılıştaki üç gölge aynen, altına yazı enine oranlı üç koyu `drop-shadow` (harflerin şeklini izler, plaka ya da kutu yok). "&" için ayrı çözüm gerekmedi.
+- **Değişmeyen:** açılış ekranı (`.logo-yazi`, `src/ui/splash.css`), yazı görseli, logo ve ölçüler (yazı kutusu masaüstünde 414 px, telefonda 335 px).
+- **İki yerde aynı ışıma:** CSS `filter` birleşmediği için ilk üç gölge menü kuralında yinelenir; `src/ui/logo.test.tsx` ikisinin aynı kaldığını denetler.
+- **Görüntüler (önce/sonra):** `docs/sabah/acilis-yazi-2/`.
+
 ## ACILIS-YAZI: açılış ve ana menüde yeni "DICE & HEX" yazı görseli (2026-12-23; yalnız arayüz, sürümler aynı)
 
 - **Kaynak:** `assets-ham/logo/logo-yazi-draconic-tok.png` (yeşil zemin, depo dışı). `npm run logo` yazı katmanını artık bundan üretir: yeşil perde anahtarı (`keyGreen`, `src/ui/logoKey.ts`), kenardaki yeşil karışımı sökülür, `public/logo/acilis-yazi.webp` 1331×195, 81 kB (yeşil kalıntı 0).
