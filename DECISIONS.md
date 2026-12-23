@@ -2,6 +2,16 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## ACILIS-YAZI: açılış ve ana menüde yeni "DICE & HEX" yazı görseli (2026-12-23; yalnız arayüz, sürümler aynı)
+
+- **Kaynak:** `assets-ham/logo/logo-yazi-draconic-tok.png` (yeşil zemin, depo dışı). `npm run logo` yazı katmanını artık bundan üretir: yeşil perde anahtarı (`keyGreen`, `src/ui/logoKey.ts`), kenardaki yeşil karışımı sökülür, `public/logo/acilis-yazi.webp` 1331×195, 81 kB (yeşil kalıntı 0).
+- **Logo aynı:** kanat, gövde ve kapalı logo katmanları bayt bayt aynı; `data/logo.json`'da zar, göz, altıgen, katlanma ve hizalama değerleri değişmedi, yalnız yazı kaydı. Yazı eski yazının eninde ve üst kenarında, x'te ortalı.
+- **Eski çizilmiş yazı kalktı:** `logo-acilis.webp` artık yazısız yazılır (115 → 84 kB). Statik açılış, arka plandan dönüş ve hareketi azalt kareleri bu logoyu ve üstüne aynı yazı katmanını çizer. Yazının belirme zamanı aynı.
+- **Ana menü:** canlı metin başlığı yerine aynı görsel (`h1` içinde, alt metin APP_NAME). Eni kanat açıklığı kadar (masaüstü 414 px, telefon en çok 340 px); açılıştaki orandan geniş, çünkü küçük boyda harfler okunur kalmalı.
+- **Işıma:** `.logo-yazi` (`src/ui/splash.css`, index.html'de gömülü olduğundan menüde de geçerli): yazı enine oranlı iki turuncu `drop-shadow`, canlanmaz. Altına dar koyu gölge eklendi; menünün aydınlık arka planında harf kenarları kayboluyordu.
+- **Başka yer yok:** eski yazılı logo yalnız statik açılış karelerindeydi. Dungeondex vitrini zaten yazısız logoyu kullanır; ikon ve favicon kapsam dışı.
+- **Görüntüler:** `docs/sabah/acilis-yazi/`.
+
 ## ALTSINIF-GORUNEN-AD: oyuncu metninde SRD alt sınıf adı yok (2026-12-22; yalnız metin, sürümler aynı)
 
 - **Kural:** alt sınıfın oyuncuya görünen adı yalnız alt sınıf kaydının `name.tr` / `name.en`'inden gelir (`icerik/ek-*.json`). SRD adı farklıysa oyuncu metnine yazılmaz.
