@@ -44,6 +44,7 @@ import { gap64 } from './adjacency';
 import { hiddenTo } from './k74Surum';
 import { saveVs } from './te99Surum';
 // Görev KALE-DONGU-DUZELT: kanca kayıtları yaprak modülde (`reactionHooks.ts`); eski içe aktarmalar için yeniden dışa aktarılır.
+import { korumaliVurus } from './korumaVurus';
 import { afterHooks, allyHitHooks, castHooks, hookSlots, targetHooks } from './reactionHooks';
 import { uzak166 } from './mesafe166';
 import { govde169On } from './govde169';
@@ -702,7 +703,8 @@ export function damagedReactions(state: BattleState, victimId: string, sourceId:
     events.push(...slot.events, reactionUsed(v, spec, 'damaged', src.id));
     const extra = Math.max(0, slot.level - 1);
     const dc = spec.dc ?? v.spellSaveDc ?? 10;
-    events.push(saveDamage(v, src, spec.name, spec.save ?? 'dex', dc, `${2 + extra}d10`, 'fire', true, rng));
+    // 174+: hedefli hasarlı büyü: Sanctuary türü koruma (tepki ve slot harcanmış kalır).
+    events.push(...korumaliVurus(state, v.id, src.id, rng, (_id, z) => [saveDamage(v, src, spec.name, spec.save ?? 'dex', dc, `${2 + extra}d10`, 'fire', true, z)], { buyu: spec.name }));
     return events;
   }
   // Görev K3: Storm's Thunder: hasar verene zar kadar hasar (saldırı ya da save yok).

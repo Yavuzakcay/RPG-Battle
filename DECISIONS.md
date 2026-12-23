@@ -12,6 +12,50 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Başka yer yok:** eski yazılı logo yalnız statik açılış karelerindeydi. Dungeondex vitrini zaten yazısız logoyu kullanır; ikon ve favicon kapsam dışı.
 - **Görüntüler:** `docs/sabah/acilis-yazi/`.
 
+## SANCTUARY-MENZIL: geçersiz saldırı korumaya ulaşmaz, koruma her saldırıda sorulur (2026-12-23; kural sürümü 174, kayıt sürümü 44 aynı)
+
+- **Belirti:** Sanctuary türü korumada (SRD Sanctuary, Fettan'ın Taçlı Dokunulmazlık'ı) WIS kurtarması menzil denetiminden önce atılıyordu. Yapay zekânın kuru denemesinde menzil dışı saldırı korumaya takılıp "geçerli" görünüyor, gerçek hamle reddediliyor, tur boşa gidiyordu. Ayrıca birçok saldırı yolu korumayı hiç sormuyordu.
+- **1) Sıra (174+):** önce geçerlilik, sonra koruma. Korunan hedefe yönelen saldırı sabit zarla kuru çalıştırılır; menzil, erişim, görüş ya da başka bir nedenle geçersizse zar atılmadan reddedilir. Menzil dışındaki korunana saldırıp hedefi kaydırmak ve menzil dışı büyüde slot harcamak da kalktı.
+- **2) Kapsam (174+, kullanıcı kararı):** koruma, SRD 5.2.1'deki gibi saldırı zarı atan ya da hedefli hasarlı büyü yapan her yolda sorulur. Kurtarma başarısızsa o saldırı kaybedilir (tepki ya da hak harcanmış sayılır) ya da yeni hedef seçilir.
+  - *Eskiden de soranlar:* Attack, yan el, bonus vuruş, canavar saldırısı, Multiattack, hedefli zararlı büyü.
+  - *Kullanıcının saydıkları:* Horde Breaker, fırsat saldırısı, Hazırla salması (saldırı ve hedefli hasarlı büyü), saldırı zarı atan canavar yeteneği.
+  - *Taramada bulunanlar:* efsanevi vuruş, ışın ve büyü; tepki saldırıları (Retaliation, Riposte, paket ve imza tepkileri); Hellish Rebuke; Cleave'in ikinci hedefi; Multiattack planının başka hedefe giden adımı; Arcane Hand; sürdürülen ve saklı büyünün yeni hedefi; Chromatic Orb sıçraması; Chain Lightning'in ek hedefi; balista.
+  - *Sorulmayanlar (SRD):* itme ve yakalama (saldırı zarı yok, hedef kurtarma atar), yalnız kurtarma attıran canavar saldırısı ve yeteneği, alan etkileri. Yalnız kurtarma attıran ve alanlı `monster_attack` 173'e dek soruluyordu, artık sorulmuyor.
+  - *Yaratığın saldırısı olmayanlar da sorulmaz:* kale surundan atılan ok, fırlatılan nesne.
+- **Değiştirilmedi:** hasarsız hedefli büyü (Hold Person gibi) `cast_spell` yolunda eskiden beri soruluyor; SRD yalnız "damaging spell" der. Yeni yollar yalnız hasarlı büyüde sorar.
+- **Yeni hedef:** fırsat saldırısı ve Hellish Rebuke'ta yok (hedef tepkiyi tetikleyendir); öbürlerinde menzildeki uygun hedefler önerilir. Legendary Resistance bu kurtarmayı da başarıya çevirebilir.
+- **Kod:** komut dışı yolların tek girişi `src/battle/korumaVurus.ts` `korumaliVurus`; komutlarda `wards.ts` `sanctuaryCheck`. Eylemsiz büyü döngüsel içe aktarma olmasın diye `eylemsizBuyu.ts`'e ayrıldı.
+- **Ölçüm** (`harita/belgeler/DENGE.md`): sıradan savaşta 174 ↔ 173, 60 savaşın 60'ı aynı. Fettan kadrosu, 30 savaş: bitmeyen 1 → 0, reddedilen hamle 58 → 0, parti galibiyeti 1 → 10 (%33; hedef %5–15). Kadro yeniden ayar ister; bu işte ayar yok.
+- **Son üye taraf değiştirince savaş bitmiyor (bu işte yok):** `winnerOf` Dominate/Charm Person altındaki yaratığı asıl tarafında ayakta sayar, yapay zekâ onu dost görür; iki taraf da turunu boş geçer. Kullanıcı kararı: savaş hemen bitmez, "ayakta sayma" önerisi uygulanmaz; yönetilen üye her tur sonunda yeniden kurtarma atar. Ayrı iş: TARAF-KILIDI (kural sürümü 175).
+- **Sürüm:** 172 Malek işine ayrılmış. 173 ve altı aynen; Çöl, Kale, Mağara, Orman'da 160–173 imzaları (5 ft ve 3 ft, 112 imza) altınla aynı.
+- **Doğrulama:** typecheck; savaş testlerinin tamamı ve içerik, oda, uygulama, kural, ekran testleri; 160 öncesi sürümlerin 69 imza regresyonu dosyası; build (ana parça 467,22 kB / 500); check:harita 166/166; check:ses 15 kontrol, 0 hata. Tam `npm test` tek komut olarak çalıştırılmadı.
+
+## MAHSER-YOL-A PR3b: yedi iblis kadrosu (2026-12-23; kural sürümü 173 ve kayıt sürümü 44 aynı; ölçümler 170'te)
+
+- **Kapsam (kullanıcı kararı):** Haris, Hasid, Gazab, Atalet, Semiz, Fettan, Cebin kâğıt boss oldu (`data/kagit-dusmanlar.json`); her kadroda üç SRD refakatçisi, en güçlüsü Balor, ve bir hayvan. Hodbin tek savaşır (+150 can, turda 1 efsanevi vuruş). Melekler ve Yavuz'un yeni kadrosu sıradaki PR'da.
+- **Sonuç (100 tohum, hedef %5–15):** Haris %12, Hasid %12, Gazab %10, Semiz %5, Fettan %8, Cebin %6; Hodbin %4, kabul edildi. Ayarlar, hasar payları ve süreler `DENGE.md`.
+- **Atalet: ölçüm geçici.** Kırılan Wall of Ice'ın donuk havası motorda duvar sayılıyor, savaşlar kilitleniyor. Düzeltme 173'te birleşti.
+- **Doğrulama turu (kullanıcı kararı):** 172 ve Sanctuary düzeltmesi (174) de birleşince 16 kadronun hepsi güncel sürümde 100'er savaşla yeniden ölçülür; hedef dışına çıkana en çok bir ayar turu.
+- **Cebin'in Elmas Kabuğu 10 → 8:** 10'da isabetlerin %60'ı 0 hasar veriyordu (uyarı sınırı %50), 8'de %24.
+- **Yapay zekâ (yalnız `canavarTabani` olan kâğıt):** saldırabilecekken dostuna destek için hamle harcamaz; "saldırabilir" yalnız 170'in bağışıklık süzgecinden geçen vuruşları sayar, hepsi boşaysa destek serbesttir. Önünde duvar varken hasarsız zayıflatmayı tekrarlamaz: duvarı kırar ya da yer değiştirir.
+  Yukarı yuva yalnız en iyi iki büyüde denenir (süre).
+- **Yeni kural sürümü yok (Claude):** kural yalnız canavar tabanlı kâğıtların kararını değiştirir ve kayıtlar yapay zekâyı yeniden çalıştırmaz. Dört senaryonun imzası birlesik ile aynı.
+- **Hız:** koni altıgenleri önbellekte (`area.ts` `cone`); sonuç aynı.
+- **Kalan bulgular (düzeltilmedi):** Sanctuary menzil körlüğü (`commands.ts` `sanctuaryCheck` menzilden önce); son parti üyesi taraf değiştirince savaşın bitmemesi. İkisi de `DENGE.md`'de.
+- **Süre sınırı:** Cebin ≈315 ms ortalamayla (tahmin, yavaş makine; sınır 250) işaretli. Atalet'inki de aşıyor, 173'ten sonra yeniden ölçülecek.
+- **Görsel:** yedi jeton `boss-gorsel.json` `mahser` bölümünden bağlandı, dosyalara dokunulmadı; galeri "bağlanmamış" sayısı 66 − 7 = 59.
+- **Doğrulama:** typecheck, 1114 ilgili test, build (ana parça 467,22 kB / 500). Tam `npm test` çalıştırılmadı; `check:harita` 166/166, `check:ses` 15/15.
+
+## GECMIS-YETIM: kıtadan bağımsız yeni geçmiş Yetim (2026-12-23; yalnız veri ve metin, kural ve kayıt sürümü değişmedi)
+
+- **Yeni geçmiş (kullanıcı):** Yetim / Orphan (`yetim`, özgün, 14. geçmiş): DEX/CON/CHA, Skilled, Insight + Stealth, Cook's Utensils. Metinler ve hizalanma satırı kullanıcının verdiği gibi.
+- **Kıta yok (kullanıcı kararı):** Yetim her yerden olabilir, `kita` yazılmadı. Alan tipte zaten isteğe bağlıydı (SRD geçmişlerinde de yok). Kodda `kita`yı okuyan, ona göre süzen ya da
+  sıralayan yer yok; Serüven başlangıcı ırktan gelir (`irkBaslangic`). İleride kıtaya göre süzen bir liste yazılırsa kıtasız geçmişi hep gösterir (`src/rules/backgrounds.ts` notu).
+- **Öneri aynı:** oluşturucunun önerdiği geçmişler dört SRD geçmişi (`data/onerilen-baslangic.json` `adaylar`); özgün geçmişler orada yok, Yetim de eklenmedi.
+- **Kayıtlı karakter:** başlangıcı aynen kalır (`sameSources`, 14 geçmişte sınanır).
+- **Dağılım (72.618 kombinasyon, ×0,7; yalnız rapor):** True Neutral %25,8 → %26,1; en az bir ekseni ±100 başlayan %5,6 → %5,4. Dokuz etiketin hepsi görülüyor (en az Lawful Evil, %1,0).
+- **Doğrulama:** typecheck, ilgili 30 test dosyası (362 test) ve build geçti; `check:harita` 166/166 (v1 92, v2 74), `check:ses` 15/15. Tam `npm test` çalıştırılmadı.
+
 ## YZ-DONUK-HAVA: donuk hava duvar değildir, yapay zekânın kilit kırıcısı (2026-12-23; kural sürümü 173, kayıt sürümü 44 aynı)
 
 - **Belirti:** Wall of Ice kuran yaratıkla (Ice Devil) savaşlar 40 turda bitmiyordu; iki taraf da turunu boş geçiyordu.

@@ -30,6 +30,7 @@ import { hiddenTo } from './k74Surum';
 import { canSee } from './maprules';
 import { monsterAttackEvents } from './monsters';
 import { executeMove } from './movement';
+import { hedefliHasarBuyusu, korumaliVurus } from './korumaVurus';
 import { checkReach, monsterAttackReach, optionReach } from './range';
 import { canReact, feetBetween, reactionUsed } from './reactions';
 import { registerAfterAttack } from './reactionHooks';
@@ -294,9 +295,16 @@ function release(state: BattleState, c: Combatant, ev: Trigger, rng: Rng): Battl
   if (resp.kind === 'attack') {
     const target = s1.combatants[answer.choice ?? ''] as Combatant;
     const cun = resp.cunning?.length && sinif97On(s1) && !cunningProblem(me, resp.cunning) ? { cunning: resp.cunning } : {};
-    const res = resp.option ? weaponAttackEvents(s1, me, target, resp.option, rng, true, false, cun) : monsterAttackEvents(s1, me, target, resp.attackIndex ?? 0, rng, true);
-    if (!res.ok) return [];
-    return [...head, ...res.events.map((e) => {
+    const vur = (id: string, z: Rng): BattleEvent[] => {
+      const t1 = s1.combatants[id] as Combatant;
+      const res = resp.option ? weaponAttackEvents(s1, me, t1, resp.option, z, true, false, cun) : monsterAttackEvents(s1, me, t1, resp.attackIndex ?? 0, z, true);
+      return res.ok ? res.events : [];
+    };
+    // 174+: Sanctuary türü koruma; yeni hedef hazırlanan saldırının öbür geçerli hedefleri (yalnız kurtarma attıran saldırıda sorulmaz).
+    const evs = !resp.option && me.attacks[resp.attackIndex ?? 0]?.save ? vur(target.id, rng)
+      : korumaliVurus(s1, me.id, target.id, rng, vur, { adaylar: (choices ?? []).map((x) => x.id) });
+    if (!evs.length) return [];
+    return [...head, ...evs.map((e) => {
       if (e.type !== 'attack_resolved' || e.actorId !== c.id) return e;
       const { opportunity: _o, ...rest } = e;
       return { ...rest, ready: true };
@@ -321,9 +329,16 @@ function release(state: BattleState, c: Combatant, ev: Trigger, rng: Rng): Battl
   }
   if (!moduleSlots.readyCast) return [];
   const sim = withHeldSlot(s1, { ...me, readied: r });
-  const res = moduleSlots.readyCast(sim, spellCmd(sim, { ...(sim.combatants[c.id] as Combatant), readied: r }, answer.choice ?? '-'), rng);
-  if (!res.ok) return [];
-  return [...head, ...dropHeldSlot(res.events, c, resp.slotLevel ?? 0)];
+  const cast = moduleSlots.readyCast;
+  const vur = (id: string, z: Rng): BattleEvent[] => {
+    const res = cast(sim, spellCmd(sim, { ...(sim.combatants[c.id] as Combatant), readied: r }, id), z);
+    return res.ok ? res.events : [];
+  };
+  // 174+: hedefli hasarlı büyüde Sanctuary türü koruma (slot hazırlarken harcandı; başarısızlıkta büyü kaybedilir).
+  const pick = answer.choice ?? '-';
+  const evs = pick !== '-' && hedefliHasarBuyusu(resp.spellName) ? korumaliVurus(sim, c.id, pick, rng, vur, { buyu: resp.spellName, adaylar: (choices ?? []).map((x) => x.id) }) : vur(pick, rng);
+  if (!evs.length) return [];
+  return [...head, ...dropHeldSlot(evs, c, resp.slotLevel ?? 0)];
 }
 
 /** Olaya bağlı bütün hazırlıklar (sıra düzeninde; her salma bir sonrakini görür). */

@@ -70,10 +70,10 @@ export function markSources(actor: Combatant, target: Combatant, option?: Attack
   return { sources, used };
 }
 
-type Attack = (state: BattleState, actor: Combatant, target: Combatant, option: AttackOption) => BattleEvent[];
+type Attack = (state: BattleState, actor: Combatant, target: Combatant, option: AttackOption, /** Yeni hedef adayları (174+, koruma). */ adaylar?: string[]) => BattleEvent[];
 
-/** Cleave'in ikinci hedefi: ilk hedefin 5 ft yakınında, erişimde, en az HP'li düşman (eşitse sırada önce gelen). */
-function cleaveTarget(state: BattleState, actor: Combatant, first: Combatant, option: AttackOption): Combatant | undefined {
+/** Cleave'in ikinci hedefi adayları: ilk hedefin 5 ft yakınında, erişimde; en az HP'li düşman önce (eşitse sırada önce gelen). */
+function cleaveTargets(state: BattleState, actor: Combatant, first: Combatant, option: AttackOption): Combatant[] {
   return state.order
     .map((id) => state.combatants[id])
     .filter((c): c is Combatant => alive(c) && c.id !== first.id && c.id !== actor.id && c.side !== actor.side && !c.civilian && !hiddenTo(state, actor, c))
@@ -82,7 +82,7 @@ function cleaveTarget(state: BattleState, actor: Combatant, first: Combatant, op
       ? !!c.pos && !!first.pos && (k73bOn(state) ? adjacent3D(state, c, first) : adjacentFt(distance(c.pos, first.pos), state))
       : heightOf(state, c) === heightOf(state, first)))
     .filter((c) => checkReach(state, actor, c, optionReach(option)).ok)
-    .sort((a, b) => a.hp - b.hp)[0];
+    .sort((a, b) => a.hp - b.hp);
 }
 
 /** Cleave hasarı: yetenek değiştiricisi eklenmez (negatifse eklenir). */
@@ -127,13 +127,14 @@ export function masteryEvents(
     }
     case 'cleave': {
       if (!hit.hit || option.ranged || actor.cleaveTurn === turnKey(state)) return [];
-      const second = cleaveTarget(state, actor, target, option);
+      const seconds = cleaveTargets(state, actor, target, option);
+      const second = seconds[0];
       if (!second) return [];
       const mark: BattleEvent = { ...base, targetId: second.id, turn: turnKey(state) };
       const after = applyEvents(state, [mark]);
       const swing = { ...option, damage: cleaveDamage(option), label: `${option.label} (Cleave)` };
       delete swing.mastery;
-      return [mark, ...attack(after, after.combatants[actor.id] as Combatant, after.combatants[second.id] as Combatant, swing)];
+      return [mark, ...attack(after, after.combatants[actor.id] as Combatant, after.combatants[second.id] as Combatant, swing, seconds.map((c) => c.id))];
     }
     case 'push': {
       if (!hit.hit || !alive(target) || !state.map || !actor.pos || !target.pos) return [];

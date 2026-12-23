@@ -69,7 +69,19 @@ export function stepToward(from: Offset, toward: Offset, steps: number): Offset 
 const CONE_EDGE = 0.1;
 const UNIT = Math.sqrt(3);
 
+/** Koni hesabı saf: aynı uç, yön ve ızgara için sonuç saklanır (yapay zekâ aynı koniyi yüzlerce kez dener). */
+const coneCache = new Map<string, Offset[]>();
 function cone(origin: Offset, aim: Offset, lengthHexes: number, size: GridSize): Offset[] {
+  const key = `${origin.col},${origin.row},${aim.col},${aim.row},${lengthHexes},${size.cols},${size.rows}`;
+  let hit = coneCache.get(key);
+  if (!hit) {
+    if (coneCache.size > 5000) coneCache.clear();
+    hit = coneOf(origin, aim, lengthHexes, size);
+    coneCache.set(key, hit);
+  }
+  return hit.map((h) => ({ ...h }));
+}
+function coneOf(origin: Offset, aim: Offset, lengthHexes: number, size: GridSize): Offset[] {
   const o = center(origin);
   const t = center(aim);
   const dir = Math.atan2(t.y - o.y, t.x - o.x);

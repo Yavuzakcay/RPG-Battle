@@ -1845,29 +1845,259 @@
       }
     },
     {
-      "id": "mahser-hodbin",
-      "ad": "Mahşer: Hodbin kadrosu (boss + 3 iblis + hayvan)",
+      "id": "mahser-yavuz-tek",
+      "ad": "Mahşer: Yavuz tek başına",
       "senaryo": "k29-buzul-acik",
       "seviye": 20,
       "normal": {
-        "kagit:hodbin": 1,
-        "bearded-devil": 1,
-        "lamia": 1,
-        "erinyes": 1,
-        "saber-toothed-tiger": 1
+        "kagit:yavuz": 1
       },
       "kolay": {
-        "kagit:hodbin": 1,
-        "bearded-devil": 1,
-        "lamia": 1,
-        "erinyes": 1,
-        "saber-toothed-tiger": 1
+        "kagit:yavuz": 1
       },
       "mahser": true
     },
     {
-      "id": "mahser-hodbin-tek",
-      "ad": "Mahşer: Hodbin tek başına",
+      "id": "mahser-haris",
+      "ad": "Mahşer: Haris kadrosu (boss + 3 iblis + hayvan)",
+      "senaryo": "k29-buzul-acik",
+      "seviye": 20,
+      "normal": {
+        "kagit:haris": 1,
+        "glabrezu": 1,
+        "horned-devil": 1,
+        "balor": 1,
+        "griffon": 1
+      },
+      "kolay": {
+        "kagit:haris": 1,
+        "glabrezu": 1,
+        "horned-devil": 1,
+        "balor": 1,
+        "griffon": 1
+      },
+      "mahser": true
+    },
+    {
+      "id": "mahser-haris-tek",
+      "ad": "Mahşer: Haris tek başına",
+      "senaryo": "k29-buzul-acik",
+      "seviye": 20,
+      "normal": {
+        "kagit:haris": 1
+      },
+      "kolay": {
+        "kagit:haris": 1
+      },
+      "mahser": true
+    },
+    {
+      "id": "mahser-hasid",
+      "ad": "Mahşer: Hasid kadrosu (boss + 3 iblis + hayvan)",
+      "senaryo": "k29-buzul-acik",
+      "seviye": 20,
+      "normal": {
+        "kagit:hasid": 1,
+        "spirit-naga": 1,
+        "rakshasa": 1,
+        "balor": 1,
+        "swarm-of-venomous-snakes": 1
+      },
+      "kolay": {
+        "kagit:hasid": 1,
+        "spirit-naga": 1,
+        "rakshasa": 1,
+        "balor": 1,
+        "swarm-of-venomous-snakes": 1
+      },
+      "mahser": true
+    },
+    {
+      "id": "mahser-hasid-tek",
+      "ad": "Mahşer: Hasid tek başına",
+      "senaryo": "k29-buzul-acik",
+      "seviye": 20,
+      "normal": {
+        "kagit:hasid": 1
+      },
+      "kolay": {
+        "kagit:hasid": 1
+      },
+      "mahser": true
+    },
+    {
+      "id": "mahser-gazab",
+      "ad": "Mahşer: Gazab kadrosu (boss + 3 iblis + hayvan)",
+      "senaryo": "k29-buzul-acik",
+      "seviye": 20,
+      "normal": {
+        "kagit:gazab": 1,
+        "vrock": 1,
+        "horned-devil": 1,
+        "balor": 1,
+        "minotaur-of-baphomet": 1
+      },
+      "kolay": {
+        "kagit:gazab": 1,
+        "vrock": 1,
+        "horned-devil": 1,
+        "balor": 1,
+        "minotaur-of-baphomet": 1
+      },
+      "mahser": true
+    },
+    {
+      "id": "mahser-gazab-tek",
+      "ad": "Mahşer: Gazab tek başına",
+      "senaryo": "k29-buzul-acik",
+      "seviye": 20,
+      "normal": {
+        "kagit:gazab": 1
+      },
+      "kolay": {
+        "kagit:gazab": 1
+      },
+      "mahser": true
+    },
+    {
+      "id": "mahser-atalet",
+      "ad": "Mahşer: Atalet kadrosu (boss + 3 iblis + hayvan)",
+      "senaryo": "k29-buzul-acik",
+      "seviye": 20,
+      "normal": {
+        "kagit:atalet": 1,
+        "oni": 1,
+        "ice-devil": 1,
+        "balor": 1,
+        "werebear": 1
+      },
+      "kolay": {
+        "kagit:atalet": 1,
+        "oni": 1,
+        "ice-devil": 1,
+        "balor": 1,
+        "werebear": 1
+      },
+      "mahser": true
+    },
+    {
+      "id": "mahser-atalet-tek",
+      "ad": "Mahşer: Atalet tek başına",
+      "senaryo": "k29-buzul-acik",
+      "seviye": 20,
+      "normal": {
+        "kagit:atalet": 1
+      },
+      "kolay": {
+        "kagit:atalet": 1
+      },
+      "mahser": true
+    },
+    {
+      "id": "mahser-semiz",
+      "ad": "Mahşer: Semiz kadrosu (boss + 3 iblis + hayvan)",
+      "senaryo": "k29-buzul-acik",
+      "seviye": 20,
+      "normal": {
+        "kagit:semiz": 1,
+        "hezrou": 1,
+        "nalfeshnee": 1,
+        "balor": 1,
+        "wereboar": 1
+      },
+      "kolay": {
+        "kagit:semiz": 1,
+        "hezrou": 1,
+        "nalfeshnee": 1,
+        "balor": 1,
+        "wereboar": 1
+      },
+      "mahser": true
+    },
+    {
+      "id": "mahser-semiz-tek",
+      "ad": "Mahşer: Semiz tek başına",
+      "senaryo": "k29-buzul-acik",
+      "seviye": 20,
+      "normal": {
+        "kagit:semiz": 1
+      },
+      "kolay": {
+        "kagit:semiz": 1
+      },
+      "mahser": true
+    },
+    {
+      "id": "mahser-fettan",
+      "ad": "Mahşer: Fettan kadrosu (boss + 3 iblis + hayvan)",
+      "senaryo": "k29-buzul-acik",
+      "seviye": 20,
+      "normal": {
+        "kagit:fettan": 1,
+        "chain-devil": 1,
+        "erinyes": 1,
+        "balor": 1,
+        "harpy": 1
+      },
+      "kolay": {
+        "kagit:fettan": 1,
+        "chain-devil": 1,
+        "erinyes": 1,
+        "balor": 1,
+        "harpy": 1
+      },
+      "mahser": true
+    },
+    {
+      "id": "mahser-fettan-tek",
+      "ad": "Mahşer: Fettan tek başına",
+      "senaryo": "k29-buzul-acik",
+      "seviye": 20,
+      "normal": {
+        "kagit:fettan": 1
+      },
+      "kolay": {
+        "kagit:fettan": 1
+      },
+      "mahser": true
+    },
+    {
+      "id": "mahser-cebin",
+      "ad": "Mahşer: Cebin kadrosu (boss + 3 iblis + hayvan)",
+      "senaryo": "k29-buzul-acik",
+      "seviye": 20,
+      "normal": {
+        "kagit:cebin": 1,
+        "barbed-devil": 1,
+        "bone-devil": 1,
+        "balor": 1,
+        "bulette": 1
+      },
+      "kolay": {
+        "kagit:cebin": 1,
+        "barbed-devil": 1,
+        "bone-devil": 1,
+        "balor": 1,
+        "bulette": 1
+      },
+      "mahser": true
+    },
+    {
+      "id": "mahser-cebin-tek",
+      "ad": "Mahşer: Cebin tek başına",
+      "senaryo": "k29-buzul-acik",
+      "seviye": 20,
+      "normal": {
+        "kagit:cebin": 1
+      },
+      "kolay": {
+        "kagit:cebin": 1
+      },
+      "mahser": true
+    },
+    {
+      "id": "mahser-hodbin",
+      "ad": "Mahşer: Hodbin (tek başına savaşır)",
       "senaryo": "k29-buzul-acik",
       "seviye": 20,
       "normal": {
@@ -1894,19 +2124,6 @@
         "sphinx-of-wonder": 1,
         "couatl": 1,
         "sphinx-of-valor": 1
-      },
-      "mahser": true
-    },
-    {
-      "id": "mahser-yavuz-tek",
-      "ad": "Mahşer: Yavuz tek başına",
-      "senaryo": "k29-buzul-acik",
-      "seviye": 20,
-      "normal": {
-        "kagit:yavuz": 1
-      },
-      "kolay": {
-        "kagit:yavuz": 1
       },
       "mahser": true
     }

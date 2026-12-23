@@ -10,7 +10,7 @@ import { aiStats, resetAiStats } from '../battle/ai/preview';
 import aiData from '../../data/yapay-zeka.json';
 import { createMapBattle, planParticipants } from '../app/setup';
 import { currentActorId, execute, type Command } from '../battle';
-import { chooseCommand } from '../battle/ai';
+import { chooseCommand, scoredCandidates } from '../battle/ai';
 import type { BossProfil } from '../battle/bossProfil';
 import { getMonster, loadClassData, loadMonsters } from '../data';
 import { loadTrExtra } from '../i18n';
@@ -40,6 +40,7 @@ const F: Record<string, { parti: string; sinif: string; alt?: string; profil: Bo
 const B = (aiData as unknown as { butce: { telefonCarpan: number; ortMs: number; tekMs: number } }).butce;
 const yuzde = (a: number, b: number) => (b ? `%${Math.round((100 * a) / b)}` : '–');
 type Satir = { id: string; seviye: number; normal: Record<string, number> };
+const puan = process.argv.includes('--puan');
 for (const satir of satirlar ? satirlar.split(',') : ids) {
   const row = satirlar ? (simBoss.bosslar as unknown as Satir[]).find((b) => b.id === satir) : undefined;
   if (satirlar && !row) throw new Error(`satır yok: ${satir}`);
@@ -57,16 +58,22 @@ for (const satir of satirlar ? satirlar.split(',') : ids) {
     s = dispatch(s, { type: 'start_battle' }, rng, GM_CONTEXT);
     let st = s.state;
     const bid = Object.values(st.combatants).find((c) => c.name === id)!.id;
+    const sonlar: string[] = [];
     for (let g = 0; g < 4000 && st.status === 'active' && st.round <= 30; g++) {
       const a = currentActorId(st);
       resetAiStats(); const t0 = performance.now(); let cmd: Command = chooseCommand(st); const ms = performance.now() - t0; hepsi.push(ms);
       if (a === bid) {
         if (iz) console.log(st.round, ms.toFixed(0), `[aday ${aiStats.candidates} kuru ${aiStats.previewMisses} deneme ${aiStats.tryMisses}]`, JSON.stringify(cmd).slice(0, 170));
+        if (puan) { const q = st.combatants[bid]!; console.log('   DURUM', q.hp, JSON.stringify(q.pos), q.altitudeFt ?? 0, q.conditions.join(), (q.effects ?? []).map((e) => e.name).join('|'), 'alan:', (st.map?.zones ?? []).map((z) => `${z.name}:${z.side}:${z.hexes.length}`).join('|')); }
+        if (puan && cmd.type !== 'end_turn') for (const q of scoredCandidates(st, st.combatants[bid]!).scored.slice(0, 40)) console.log('     ', q.score.toFixed(1), JSON.stringify(q.cmd).slice(28, 130), JSON.stringify(Object.fromEntries(Object.entries(q.parts).map(([k, v]) => [k, Math.round(v as number * 10) / 10]))));
         sure.push(ms);
         const x = cmd as { type: string; option?: unknown; feature?: string; spellName?: string; abilityId?: string };
-        const k = cmd.type === 'use_feature' ? `özellik:${x.feature}` : cmd.type === 'cast_spell' ? `büyü:${x.spellName}` : cmd.type === 'monster_ability' ? `yetenek:${x.abilityId}${typeof x.option === 'string' ? `+${x.option}` : ''}` : cmd.type;
+        const hd = cmd as { targetId?: string; targetIds?: string[] };
+        const dost = [hd.targetId, ...(hd.targetIds ?? [])].some((q) => !!q && q !== bid && st.combatants[q]?.side === 'enemies') ? '→dost' : '';
+        const k = (cmd.type === 'use_feature' ? `özellik:${x.feature}` : cmd.type === 'cast_spell' ? `büyü:${x.spellName}` : cmd.type === 'monster_ability' ? `yetenek:${x.abilityId}${typeof x.option === 'string' ? `+${x.option}` : ''}` : cmd.type) + dost;
         if (k !== 'end_turn' && k !== 'move') eylem[k] = (eylem[k] ?? 0) + 1;
       }
+      if (process.argv.includes('--son') && st.round >= 27) sonlar.push(`${st.round} ${st.combatants[a]!.name} hp${st.combatants[a]!.hp} ${JSON.stringify(st.combatants[a]!.pos)} ft${st.combatants[a]!.altitudeFt ?? 0} ${st.combatants[a]!.conditions.join()} ${JSON.stringify(cmd).slice(0, 150)}`);
       let r = execute(st, cmd, contextFor(st, a), rng);
       if (!r.ok) { cmd = { type: 'end_turn', actorId: a }; r = execute(st, cmd, contextFor(st, a), rng); }
       if (!r.ok) break;
@@ -90,6 +97,8 @@ for (const satir of satirlar ? satirlar.split(',') : ids) {
       }
       st = r.state;
     }
+    if (st.status === 'active' && process.argv.includes('--son')) { console.log('ALAN', JSON.stringify((st.map?.zones ?? []).map((z) => [z.name, z.side, z.anchorId, z.hexes.map((h) => `${h.col},${h.row}`).join(' ')])).slice(0, 1500)); for (const c of Object.values(st.combatants)) if (c.hp > 0) console.log('CAN', c.name, c.side, c.hp, JSON.stringify(c.pos), c.altitudeFt ?? 0, c.conditions.join(), JSON.stringify((c.effects ?? []).map((e) => [e.name, e.sourceId, e.charm, e.until])).slice(0, 400)); }
+    if (st.status === 'active') console.log(`tohum ${seed} BİTMEDİ\n${sonlar.join('\n')}`);
     tur += st.round;
     if (st.status !== 'active' && !(st.combatants[bid] && st.combatants[bid]!.hp > 0)) kazanan++;
   }
