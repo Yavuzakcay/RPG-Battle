@@ -8,7 +8,7 @@ import kagitJson from '../../data/kagit-dusmanlar.json';
 import guclerJson from '../../data/katalog-gucler.json';
 import simBoss from '../../data/sim-boss.json';
 import type { CharacterSheet } from '../rules/stats';
-import { kademeSheet, zarCarp, type KademeZinciri } from './kademe';
+import { kademeSavasci, kademeSheet, zarCarp, type KademeZinciri } from './kademe';
 
 const Z = (kademeJson as unknown as { zincirler: Record<string, KademeZinciri> }).zincirler.malek!;
 type Guc = { ad: string; durum: string; not?: string };
@@ -43,6 +43,25 @@ describe('kademe tablosu (Malek zinciri)', () => {
       for (const c of K[id]!.cekirdek!) expect(['tam', 'kismi', 'planli'], `${id} ${c.ad}`).toContain(c.durum);
       expect((simBoss as unknown as { bosslar: Array<{ id: string }> }).bosslar.some((b) => b.id === id), id).toBe(true);
     });
+  });
+
+  it('dinlenmesiz zincir (malek-dinlenmesiz): sıra ve hedef aynı; can eki ve büyü seviyesi kademe ilerledikçe büyümez, Kara Malek aynı', () => {
+    const D = (kademeJson as unknown as { zincirler: Record<string, KademeZinciri> }).zincirler['malek-dinlenmesiz']!;
+    expect(D.sira).toEqual(Z.sira);
+    expect(D.kademeler.map((k) => k.hedef)).toEqual(Z.kademeler.map((k) => k.hedef));
+    const alti = D.kademeler.slice(0, 6);
+    alti.slice(1).forEach((k, i) => {
+      expect(k.canEk, `${i + 2}. kademe`).toBeLessThanOrEqual(alti[i]!.canEk);
+      expect(k.enYuksekBuyu!, `${i + 2}. kademe`).toBeLessThanOrEqual(alti[i]!.enYuksekBuyu!);
+    });
+    expect(D.kademeler[6]).toEqual(Z.kademeler[6]);
+  });
+
+  it('kademeSavasci: en yüksek büyü seviyesinin üstündeki slotlar harcanmış; alan yoksa savaşçı aynı', () => {
+    const c = { spellSlots: [4, 3, 3, 3, 3, 2, 2, 1, 1], ad: 'x' };
+    const k = { canEk: 1, faz2Can: '1d4', efsaneviCarpan: 1 };
+    expect(kademeSavasci(c, { ...k, enYuksekBuyu: 5 })).toEqual({ ad: 'x', spellSlots: [4, 3, 3, 3, 3, 0, 0, 0, 0] });
+    expect(kademeSavasci(c, k)).toBe(c);
   });
 
   it('kademeSheet yalnız can eki, Faz 2 canı ve efsanevi hasarı değiştirir', () => {
