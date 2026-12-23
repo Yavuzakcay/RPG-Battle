@@ -92,7 +92,8 @@ describe('SD3 Donanım ekranı', () => {
     expect(m).toContain(`Uyumlu eşya 0/${MAX_ATTUNED}`);
     expect(m).toContain('Silahsız vuruş');
     expect(m).toContain('Zırh: Hafif, Orta, Ağır, Kalkan');
-    expect(m).toContain('Ustalık 2/3');
+    // ONERI-ROL: taşınan iki silahın ardından üçüncü ustalık hakkı da önerilir (hak boş kalmaz).
+    expect(m).toContain('Ustalık 3/3');
     // SD4: adlar İngilizce kalır; açıklama Türkçe.
     expect(m).toContain('<b>Longsword</b>');
     expect(m).not.toContain('İngilizce adı');
