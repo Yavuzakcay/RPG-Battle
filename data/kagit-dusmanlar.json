@@ -4272,7 +4272,6 @@
             "silah": "hand-of-mercy",
             "hasarEk": -14
           },
-          "canEk": -150,
           "efsanevi": {
             "uses": 1,
             "actions": [
@@ -4303,7 +4302,8 @@
                 }
               }
             ]
-          }
+          },
+          "canEk": -200
         }
       }
     },
