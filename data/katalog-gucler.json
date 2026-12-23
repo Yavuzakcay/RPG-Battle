@@ -920,13 +920,27 @@
     },
     "Judgment Breath": {
      "zeroHp": {
-      "dies": true
+      "dies": true,
+      "bedensiz": true
+     },
+     "tur": "0 HP"
+    },
+    "Ten Seals Breath": {
+     "zeroHp": {
+      "dies": true,
+      "bedensiz": true
      },
      "tur": "0 HP"
     }
    },
    "saveEk": {
     "Judgment Breath": [
+     {
+      "dice": "20d10",
+      "type": "radiant"
+     }
+    ],
+    "Ten Seals Breath": [
      {
       "dice": "20d10",
       "type": "radiant"
@@ -1062,13 +1076,27 @@
     },
     "Judgment Breath": {
      "zeroHp": {
-      "dies": true
+      "dies": true,
+      "bedensiz": true
+     },
+     "tur": "0 HP"
+    },
+    "Ten Seals Breath": {
+     "zeroHp": {
+      "dies": true,
+      "bedensiz": true
      },
      "tur": "0 HP"
     }
    },
    "saveEk": {
     "Judgment Breath": [
+     {
+      "dice": "20d10",
+      "type": "radiant"
+     }
+    ],
+    "Ten Seals Breath": [
      {
       "dice": "20d10",
       "type": "radiant"

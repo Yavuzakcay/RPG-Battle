@@ -596,7 +596,7 @@ function markDeaths(before: BattleState, after: BattleState): BattleState {
   let next = after;
   for (const c of Object.values(after.combatants)) {
     if (c.life === 'dead' && before.combatants[c.id]?.life !== 'dead') next = withCombatant(next, c.id, { diedRound: after.round });
-    else if (c.life !== 'dead' && c.diedRound !== undefined) next = withCombatant(next, c.id, { diedRound: undefined });
+    else if (c.life !== 'dead' && c.diedRound !== undefined) next = withCombatant(next, c.id, { diedRound: undefined, ...(c.bedensiz ? { bedensiz: undefined } : {}) });
   }
   return next;
 }
@@ -1063,6 +1063,7 @@ function applyRaw(state: BattleState, event: BattleEvent): BattleState {
       if (event.katCokuk?.length && next.map) next = { ...next, map: { ...next.map, katCokuk: [...new Set([...(next.map.katCokuk ?? []), ...event.katCokuk])] } };
       return withCombatant(next, event.targetId, {
         conditions,
+        ...(event.bedensiz ? { bedensiz: true as const } : {}),
         ...(event.mapStatus ? { mapStatus: { ...c.mapStatus, ...event.mapStatus } } : {}),
         ...(event.moveTo ? { pos: event.moveTo, run: null } : {}),
         ...(event.stopMovement ? { movementUsed: Math.max(c.movementUsed, speedHexes(c, state)) } : event.burnMove ? { movementUsed: c.movementUsed + event.burnMove } : {}),
@@ -1285,9 +1286,10 @@ function applyRaw(state: BattleState, event: BattleEvent): BattleState {
       const c = state.combatants[event.targetId];
       if (!c) throw new Error(`Savaşçı bulunamadı: ${event.targetId}`);
       // Kuyruk 19 (Swarm, Mucus Cloud): HP kazanamaz.
-      if ((c.effects?.some((e) => e.noHeal || e.k109?.sealed) || c.auraNoHeal) && event.targetHpAfter > c.hp) return state;
+      // NEFES-IKI-KIP (171+): `engelsiz` iyileşme yasağı ve çarpan tanımaz.
+      if (!event.engelsiz && (c.effects?.some((e) => e.noHeal || e.k109?.sealed) || c.auraNoHeal) && event.targetHpAfter > c.hp) return state;
       // Görev KATALOG-GUC-TAM (109; alanlar yalnız 109 savaşında oluşur): iyileşme çarpanı (Cerbones Faz 2 aurası, `k109.healMult`).
-      const healK = Math.min(c.auraHealMult ?? 1, ...(c.effects ?? []).map((e) => e.k109?.healMult ?? 1));
+      const healK = event.engelsiz ? 1 : Math.min(c.auraHealMult ?? 1, ...(c.effects ?? []).map((e) => e.k109?.healMult ?? 1));
       const hpTo = healK < 1 && event.targetHpAfter > c.hp ? c.hp + Math.floor((event.targetHpAfter - c.hp) * healK) : event.targetHpAfter;
       // Görev YAKINDA-SIFIR (136; yalnız 136 verisinde oluşur): iyileşince biten etkiler (kanama).
       const bleed = hpTo > c.hp && c.effects?.some((e) => e.endsOnHeal) ? { effects: (c.effects ?? []).filter((e) => !e.endsOnHeal) } : {};
@@ -1642,7 +1644,7 @@ function applyRaw(state: BattleState, event: BattleEvent): BattleState {
       }
       return withCombatant(state, event.targetId, {
         hp: event.hpAfter, life: event.life, deathSaves: { successes: 0, failures: 0 },
-        conditions: event.life === 'dying' ? [...without, 'Unconscious'] : c.conditions,
+        conditions: event.life === 'dying' ? [...without, 'Unconscious'] : c.conditions, ...(event.bedensiz ? { bedensiz: true as const } : {}),
       });
     }
     case 'life_restored': {
@@ -1652,6 +1654,7 @@ function applyRaw(state: BattleState, event: BattleEvent): BattleState {
       return withCombatant(state, c.id, {
         hp: event.hpAfter, life: event.life, deathSaves: { successes: 0, failures: 0 },
         conditions: event.life === 'alive' ? c.conditions.filter((x) => x !== 'Unconscious') : c.conditions,
+        ...(event.to ? { pos: event.to } : {}),
       });
     }
     case 'mounted': {

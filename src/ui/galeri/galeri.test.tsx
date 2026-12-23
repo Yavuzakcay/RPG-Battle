@@ -31,7 +31,8 @@ describe('görsel galerisi', () => {
     // IBLIS-CUGGUL-KES: bağlanmamış kesimler 7 iblis + 7 sunak + 32 Cuggul + 7 kadim taş ejderhası (EJDERHA-ICE-AKTAR; MONSTER-BOSS-DENGE: 5 Kadim evre bağlandı, SIGMA-GAMMA-YENI-BICIM: + sigmadrake-b, gammadrake-b)
     // KESIM-VE-EKLEME: + 7 Kara Malek rengi + 2 Kaşgarlı Mamut görünümü (veri farkı, A1'de güncellenmemişti); KARA-MALEK-KAGIT: yedi renk bağlandı (75 → 68)
     // KESIM-MELEK-NUR: + 7 melek, 4 Cuggul light, 2 Dragonborn ara formu; KESIM-MELEK-NUR-2: + Cömertlik, Cebin, armadillo
-    expect(tabRecords('bagsiz')).toHaveLength(66); // MAHSER-YOL-A PR3 (#205): iblis-hodbin ve melek-cesaret boss kaydına bağlandı (68 → 66)
+    // MAHSER-YOL-A PR3 (#205): iblis-hodbin ve melek-cesaret görselleri Mahşer'e bağlandı (68 → 66)
+    expect(tabRecords('bagsiz')).toHaveLength(66);
     expect(tabRecords('altsinif')).toHaveLength(121); // KANCA-122 B3: + Dalgıç (sınıfın taban jetonu)
     expect(tabRecords('nesne').length).toBeGreaterThan(30);
   });

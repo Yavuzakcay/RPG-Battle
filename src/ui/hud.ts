@@ -11,7 +11,9 @@ import { execute, type BattleState, type Combatant, type Command } from '../batt
 import { summonDef } from '../battle/summons';
 import { axialToOffset, isInside, offsetToAxial, withinRange, type Offset } from '../rules/hex';
 import { ftToHex, hexToFt, type HexScaleSrc } from '../rules/hexScale';
-import { pickArea, type AreaPick, type AreaTargetSpec } from '../battle/areaAttack';
+import { areaHealTargets, monsterAreaOf, pickArea, type AreaPick, type AreaTargetSpec } from '../battle/areaAttack';
+import { herZayiflikTetikler, sarjBekler } from '../battle/nefesKip';
+import { attackLabel } from './attackLabel';
 import { mechanicsAt } from '../battle/spellVersion';
 import { ruleVersion } from '../battle/ruleVersion';
 import { whirlpoolCast } from '../battle/girdap';
@@ -326,7 +328,7 @@ export function areaActSpec(actor: Combatant, act: AreaAct, metamagic?: string[]
   if (act.kind === 'spell') return act.spell.area ? { spec: act.spell.area, rangeFt: act.spell.area.origin === 'self' ? act.spell.rangeFt : distantRange(act.spell.rangeFt, metamagic), label: act.spell.name } : null;
   if (act.kind === 'monster') {
     const a = actor.attacks[act.index];
-    return a?.area ? { spec: a.area, rangeFt: a.area.rangeFt ?? 0, label: a.name } : null;
+    return a?.area ? { spec: a.area, rangeFt: a.area.rangeFt ?? 0, label: attackLabel(a) } : null;
   }
   const s = breathOf(actor)?.spec.shapes.find((x) => x.shape === act.shape);
   return s ? { spec: { shape: s.shape, sizeFt: s.sizeFt, origin: 'self', targets: 'all', ...(s.widthFt ? { widthFt: s.widthFt } : {}) }, rangeFt: 0, label: 'Breath Weapon' } : null;
@@ -466,7 +468,22 @@ export function directionAims(from: Offset, sizeFt: number, s: HexScaleSrc): Arr
   return dirs.map(([dq, dr], i) => ({ dir: i, aim: axialToOffset({ q: a.q + dq * steps, r: a.r + dr * steps }) }));
 }
 
-/** Canavarın alanlı saldırıları (kullanılabilir olanlar; Recharge bekleyen işaretli). */
+/** Canavarın alanlı saldırıları (kullanılabilir olanlar; Recharge bekleyen işaretli). NEFES-IKI-KIP: ad kipiyle, sıra eylem → kip (Işın, Nefes). */
 export function areaAttacksOf(actor: Combatant): Array<{ index: number; name: string; ready: boolean }> {
-  return actor.attacks.flatMap((a, index) => (a.area && a.save ? [{ index, name: a.name, ready: !(a.recharge !== undefined && actor.rechargeUsed.includes(index)) }] : []));
+  const list = actor.attacks.flatMap((a, index) => (a.area && a.save ? [{ index, name: attackLabel(a), ready: !sarjBekler(actor, index), ad: a.name }] : []));
+  const first = (ad: string) => list.findIndex((x) => x.ad === ad);
+  return list.map((x) => ({ x, k: first(x.ad) })).sort((a, b) => a.k - b.k || a.x.index - b.x.index).map(({ x }) => ({ index: x.index, name: x.name, ready: x.ready }));
+}
+
+/**
+ * NEFES-IKI-KIP (171+): alan önizlemesinin eki, motorla aynı veriden: iyileşecek ve dirilecek dostlar, kazanacakları HP (`dostIyilestir`),
+ * zayıflığı ya da hasar türüne bağlı kurtarma dezavantajı tetiklenen hedefler (`herZayiflik`).
+ */
+export function areaActExtras(state: BattleState, actor: Combatant, act: AreaAct, aim: Offset | null, foes: Combatant[]): { heals: Array<{ c: Combatant; amount: number; revive: boolean }>; triggers: Combatant[] } {
+  const area = act.kind === 'monster' ? monsterAreaOf(actor, act.index, state) : null;
+  const heal = area?.save.dostIyilestir;
+  return {
+    heals: area && heal && aim ? areaHealTargets(state, actor, area.spec, heal, aim) : [],
+    triggers: area?.save.herZayiflik ? foes.filter(herZayiflikTetikler) : [],
+  };
 }

@@ -82,6 +82,11 @@
     "yerAltiTur": 2,
     "adayEnCok": 80
   },
+  "nefes171": {
+    "_aciklama": "Görev NEFES-IKI-KIP (kural sürümü 171; src/battle/ai/nefesSec.ts): dostu iyileştiren nefesin değerinde kazanılan HP'ye ek: kaldirma = 0 HP'deki dostu ayağa kaldırma, diriltme = ölü dostu diriltme. Düşman kapsamayan nefes yalnız bu ikisinden biri varsa kullanılır.",
+    "kaldirma": 60,
+    "diriltme": 120
+  },
   "k161": {
     "_aciklama": "Görev BATIK-KILIT-161 (kural sürümü 161; yalnız yapay zekâ): menzilli tehditten kaçan yaralı yüzücü turunu art arda batikTur kez batık bitirdiyse o tur yüzeye çıkar, dövüşür ve yeniden dalmaz (batık düşman varken ve Dalgıç'ta sınır yok). k150.yerAltiTur'un su altı karşılığı.",
     "batikTur": 2
