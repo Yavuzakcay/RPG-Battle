@@ -73,6 +73,8 @@ const DUZELT = {
   // saydam, kalan macenta katkısı bastırılır (`macentaCep`). Zümrüt/altın çizimde mor ton yok, kural bütün görsele güvenle uygulanır.
   // DELTA-YAVRU-AYNA: Yavru v2 çiziminde baş solda; `ayna` kaynağı kesimde yatay aynalar (sprite kuralı: görseller sağa bakar, ham değişmez).
   deltlet: { macentaCep: true, ayna: true }, deltyr: { macentaCep: true }, deltadrake: { macentaCep: true }, deltawyrm: { macentaCep: true },
+  // TUTSAK-UYKU: zincir halkaları arasında kalan küçük macenta cepler saydam; mor-gri boynuz ve pençe tonlarına dokunulmaz (renk bastırma yok).
+  'tutsak-dragon-uyku': { macentaCep: 'yalniz-cep' },
   // Ağızdan çıkan şimşek: gövdeye bağlı değil.
   // Şimşek ve mavi parıltısı; çenenin koyu konturu sınır (yalnız dış zemine bağlı pikseller silinir).
   alphadrake: { efekt: [{ renk: (r, g, b, L) => (lumOf(r, g, b) > L + 6 && b > r + 8) || lumOf(r, g, b) > 165, r: 1, alan: [0.83, 0.3, 1, 0.47] }], kopuk: true },
@@ -128,10 +130,11 @@ async function processOne(id) {
   const kopukSilinen = dz.kopuk ? kopukSil(px, w, h) : 0;
   // DELTA-GORSEL: macenta cep (min(R,B) − G > 18, R ≈ B) → saydam; sonra her opak pikselde macenta fazlası (min(R,B) > G) R ve B'den düşülür.
   let cepSilinen = 0;
+  const yalnizCep = dz.macentaCep === 'yalniz-cep';
   if (dz.macentaCep) for (let j = 0; j < w * h; j++) {
     const i = j * 4; if (px[i + 3] === 0) continue;
     const r = px[i], g = px[i + 1], b = px[i + 2]; const m = Math.min(r, b) - g;
-    if (m > 18 && Math.abs(r - b) < 80) { px[i + 3] = 0; cepSilinen++; } else if (m > 0) { px[i] = r - m; px[i + 2] = b - m; }
+    if (m > (yalnizCep ? 30 : 18) && Math.abs(r - b) < 80) { px[i + 3] = 0; cepSilinen++; } else if (m > 0 && !yalnizCep) { px[i] = r - m; px[i + 2] = b - m; }
   }
   // Küçük yalıtılmış parçalar: alan < %0,15 ve ortalama zemin uzaklığı < T1 + 40 (pembe hale/kırıntı) → sil. Diğerleri kalır.
   const lab = new Int32Array(w * h).fill(-1); let removed = 0, kept = 0;
@@ -160,7 +163,7 @@ async function processOne(id) {
   const ow = Math.round(cw * k), oh = Math.round(ch * k);
   const ayna = AYNA.has(id) || !!dz.ayna;
   let son = ayna ? img.resize(ow, oh).flop() : img.resize(ow, oh);
-  if (dz.macentaCep) { // küçültmenin karıştırdığı kenar piksellerinde de macenta fazlası bastırılır (DELTA-GORSEL)
+  if (dz.macentaCep && !yalnizCep) { // küçültmenin karıştırdığı kenar piksellerinde de macenta fazlası bastırılır (DELTA-GORSEL)
     const o = await son.raw().toBuffer();
     for (let i = 0; i < o.length; i += 4) { const m = Math.min(o[i], o[i + 2]) - o[i + 1]; if (m > 0) { o[i] -= m; o[i + 2] -= m; } }
     son = sharp(o, { raw: { width: ow, height: oh, channels: 4 } });
