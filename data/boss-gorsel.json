@@ -1125,6 +1125,55 @@
         512,
         512
       ]
+    },
+    "melek-tevazu": {
+      "dosya": "boss/melek-tevazu.webp",
+      "boyut": [
+        512,
+        512
+      ]
+    },
+    "melek-comertlik": {
+      "dosya": "boss/melek-comertlik.webp",
+      "boyut": [
+        512,
+        512
+      ]
+    },
+    "melek-sevgi": {
+      "dosya": "boss/melek-sevgi.webp",
+      "boyut": [
+        512,
+        512
+      ]
+    },
+    "melek-merhamet": {
+      "dosya": "boss/melek-merhamet.webp",
+      "boyut": [
+        512,
+        512
+      ]
+    },
+    "melek-gayret": {
+      "dosya": "boss/melek-gayret.webp",
+      "boyut": [
+        512,
+        512
+      ]
+    },
+    "melek-itidal": {
+      "dosya": "boss/melek-itidal.webp",
+      "boyut": [
+        512,
+        512
+      ]
+    },
+    "melek-iffet": {
+      "dosya": "boss/melek-iffet.webp",
+      "boyut": [
+        512,
+        512
+      ]
     }
   }
 }

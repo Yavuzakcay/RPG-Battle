@@ -13,7 +13,8 @@ import { partyAt } from '../sim/balance';
 import { contextFor, dispatch, GM_CONTEXT, type Session } from '../ui/session';
 import type { BattleEvent, BattleState, Combatant } from '.';
 import { chooseCommand, scoredCandidates } from './ai';
-import { legendaryOf } from './boss';
+import { legendaryLeft, legendaryOf } from './boss';
+import { bossProfilHatalari } from './bossProfil';
 import { bossGorsel } from './bossFazlar';
 
 const TABANLI = Object.entries(kayit.kagitlar as unknown as Record<string, { sheet: { bossProfili?: { canavarTabani?: unknown } } }>)
@@ -71,6 +72,20 @@ describe('pilot kâğıtları', () => {
       expect(ev.some((e) => e.type === 'spell_cast')).toBe(false);
     }
     expect(vurus).toBeGreaterThan(0);
+  });
+});
+
+describe('efsanevi hak 0', () => {
+  const eylem = { id: 'x', tr: 'X', en: 'X', kind: 'strike', attack: 'X' };
+  it('yalnız canavar tabanlı kâğıtta geçerli', () => {
+    const p = (uses: number, ek: object = {}) => bossProfilHatalari({ ...ek, efsanevi: { uses, actions: [eylem] } }, 'k');
+    expect(p(0, { canavarTabani: { kimlik: 'solar', silah: 'hand-of-mercy' } }).filter((h) => h.includes('uses'))).toEqual([]);
+    expect(p(0).some((h) => h.includes('uses'))).toBe(true);
+  });
+  it('hakkı 0 olan boss hiç efsanevi eylem yapmaz', () => {
+    const s = savas('rafet').state; const b = bossOf(s);
+    expect(legendaryOf(s, b)!.uses).toBe(0);
+    expect(legendaryLeft(b, legendaryOf(s, b)!)).toBe(0);
   });
 });
 

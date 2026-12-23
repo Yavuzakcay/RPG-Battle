@@ -10,6 +10,8 @@ export function katkiSayaci() {
   const birim = new Map<string, Birim>();
   let savas = 0, toplamTur = 0, ilkTur = Infinity, kilit = 0;
   const yarimlar: string[] = [];
+  const yenilgiler: number[] = [];
+  const bossEylem = new Map<string, { hasar: number; kez: number }>();
   let sahne: { ids: Map<string, { ad: string; son: number; dustu: boolean }>; tur: number; kilit: boolean; yarim: string | null } | null = null;
   const al = (ad: string): Birim => { let b = birim.get(ad); if (!b) { b = { hasar: 0, tur: 0, dusen: 0 }; birim.set(ad, b); } return b; };
   const kapat = () => {
@@ -42,11 +44,20 @@ export function katkiSayaci() {
       const etki = 'effectId' in e ? [...(sonra.combatants[t.id]?.effects ?? []), ...(t.effects ?? [])].find((f) => f.id === e.effectId) : undefined;
       const kim = 'actorId' in e && e.actorId ? e.actorId as string : etki?.sourceId ?? alan?.casterId;
       const src = kim ? sonra.combatants[kim] ?? once.combatants[kim] : undefined;
+      // Bossun hasarı eylemine göre (saldırı, büyü, alan, efsanevi): düzeltmenin nereden başlayacağını gösterir.
+      if (src?.bossProfil && src.side === 'enemies') {
+        const x = e as Record<string, unknown>;
+        const ad = `${e.type}:${[x.attackName, x.label, x.spellName, x.name].find((v) => typeof v === 'string') ?? ''}${x.reaction ? ' (tepki)' : ''}`;
+        const b = bossEylem.get(ad) ?? { hasar: 0, kez: 0 }; b.hasar += e.appliedDamage; b.kez++; bossEylem.set(ad, b);
+      }
       al(src ? (src.side === 'party' ? '(parti kendi)' : src.monsterId && !src.bossProfil ? src.monsterId : src.name) : '(kaynaksız)').hasar += e.appliedDamage;
     }
+    // Partinin düştüğü tur (yenilgiyle biten savaşta son tur).
+    if (sonra.status === 'finished' && !Object.values(sonra.combatants).some((c) => c.hp > 0 && c.side === 'party' && !c.summon)) yenilgiler.push(sonra.round);
     if (sonra.status === 'finished') { kapat(); ilkTur = Infinity; }
   };
-  /** Birim başına satır: `  KATKI <ad>|<toplam hasar>|<ayakta kaldığı tur toplamı>|<düştüğü savaş>|<savaş>|<savaş turu toplamı>` (parçalar toplanabilir); `KILIT <n>`: n savaş son parti üyesi taraf değiştirdiği için bitmedi. */
-  const satirlar = (): string[] => { kapat(); return [...birim].sort((a, b) => b[1].hasar - a[1].hasar).map(([ad, b]) => `  KATKI ${ad}|${b.hasar}|${b.tur}|${b.dusen}|${savas}|${toplamTur}`).concat(kilit ? [`  KILIT ${kilit}`] : [], yarimlar.map((y) => `  YARIM ${y}`)); };
+  /** Birim başına satır: `  KATKI <ad>|<toplam hasar>|<ayakta kaldığı tur toplamı>|<düştüğü savaş>|<savaş>|<savaş turu toplamı>` (parçalar toplanabilir); `YENILGI <tur,…>`: partinin düştüğü turlar; `KILIT <n>`: n savaş son parti üyesi taraf değiştirdiği için bitmedi. */
+  const satirlar = (): string[] => { kapat(); return [...birim].sort((a, b) => b[1].hasar - a[1].hasar).map(([ad, b]) => `  KATKI ${ad}|${b.hasar}|${b.tur}|${b.dusen}|${savas}|${toplamTur}`)
+    .concat([...bossEylem].sort((a, b) => b[1].hasar - a[1].hasar).map(([ad, b]) => `  EYLEM ${ad}|${b.hasar}|${b.kez}`), yenilgiler.length ? [`  YENILGI ${yenilgiler.join(',')}`] : [], kilit ? [`  KILIT ${kilit}`] : [], yarimlar.map((y) => `  YARIM ${y}`)); };
   return { gozle, satirlar };
 }

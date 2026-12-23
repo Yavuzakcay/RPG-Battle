@@ -14,6 +14,6 @@ describe('KESIM-MELEK-NUR-2: melek adları', () => {
   it('ad ve unvan tekrarsız, iki dilde dolu; görseller bağlanmamış', () => {
     for (const f of [M.map(([, m]) => m.ad), M.map(([, m]) => m.unvan.tr), M.map(([, m]) => m.unvan.en)]) expect(new Set(f).size).toBe(8);
     expect(M.every(([, m]) => m.unvan.tr.endsWith(' Meleği') && m.unvan.en.startsWith('Angel of '))).toBe(true);
-    expect(Object.entries(gorsel.melek).filter(([, g]) => g.bagli).map(([k]) => k)).toEqual(Object.keys(boss.mahser).filter((k) => k.startsWith('melek-')));
+    expect(Object.entries(gorsel.melek).filter(([, g]) => g.bagli).map(([k]) => k).sort()).toEqual(Object.keys(boss.mahser).filter((k) => k.startsWith('melek-')).sort());
   });
 });
