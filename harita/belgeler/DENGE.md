@@ -4,20 +4,21 @@
 
 ## Not: SANCTUARY-MENZIL (2026-12-23, kural sürümü 174) — sıradan savaş aynı, Fettan kadrosu kolaylaştı ⚠
 
-Geçersiz saldırı artık korumaya ulaşmadan reddediliyor. Yapay zekâ menzil dışı yakın dövüş saldırısını seçip turunu boşa harcamıyor.
+Geçersiz saldırı artık korumaya ulaşmadan reddediliyor; yapay zekâ menzil dışı yakın dövüş saldırısını seçip turunu boşa harcamıyor. Koruma ayrıca saldırı zarı atan ya da hedefli hasarlı büyü yapan her yolda soruluyor (fırsat saldırısı, efsanevi eylem, tepki…).
 
 **Fettan kadrosu** (`mahser-fettan`, 20. seviye `k18-fighter`, Açık Buzul, tohum 1–30, tur sınırı 30; PR 221'in birleşen kadrosuyla):
 
-| | 173 | 174 |
-|---|---:|---:|
-| Bitmeyen savaş | 1/30 (tohum 7) | 0/30 |
-| Parti kazandı | 1/30 (%3) | **10/30 (%33)** ⚠ hedef %5–15 |
-| Motorun reddettiği hamle (boş tur) | 58 | 0 |
-| Korumaya takılıp boşa giden saldırı | 120 | 78 |
-| Ortalama tur | 15,9 | 14,3 |
+| | 173 | 174, yalnız geçerlilik | 174, son hâl |
+|---|---:|---:|---:|
+| Bitmeyen savaş | 1/30 (tohum 7) | 0/30 | 0/30 |
+| Parti kazandı | 1/30 (%3) | 10/30 (%33) | **10/30 (%33)** ⚠ hedef %5–15 |
+| Motorun reddettiği hamle (boş tur) | 58 | 0 | 0 |
+| Atılan koruma kurtarması | 597 | 543 | 588 |
+| Korumaya takılıp boşa giden saldırı | 120 | 78 | 97 |
+| Ortalama tur | 15,9 | 14,3 | 14,8 |
 
 - 173'te kazanılan tek savaş (tohum 23) 174'te de kazanılıyor; dokuz savaş daha partiye döndü. Kadro, partinin olduğundan zayıf oynadığı hâle göre ayarlanmış; ayar yapılmadı.
-- Bulgudaki örnek (tohum 82): Sela'nın 75 ft'ten Rapier seçtiği beş boş tur kalktı; savaş 31. turda bitmemişken 23. turda bitiyor.
+- Yeni koruma yolları kazananı değiştirmedi: kazanılan tohumlar aynı (1, 5, 6, 7, 10, 14, 23, 25, 28, 30).
 
 **Sıradan savaş, 174 ↔ 173** (standart parti, 5. seviye, 10 tohum; olay imzası): Çöl, Orman (5 ft ve 3 ft), Kale, Mağara (iki ızgarada aynı): 60 savaşın 60'ı birebir aynı.
 
