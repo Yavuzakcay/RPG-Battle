@@ -2,10 +2,11 @@
  * Görev KARA-MALEK-KAGIT: art arda oynanan kâğıt boss zincirinin ölçümü (yalnız simülasyon). Zincir ve kademe tablosu
  * `data/boss-kademe.json` (`--zincir <kimlik>`): can eki, Faz 2 geçici canı ve efsanevi hasar çarpanı hâle değil SIRAYA bağlı
  * (`kademeSheet`). Parti durumu yolculuk zinciriyle aynı yoldan taşınır (`withStatus` / `applyBattleResult`): can, slot, kaynak;
- * ölü ve 0 HP'deki üye sonraki savaşa giremez (yolculuğun kuralı), arada dinlenme yok.
+ * ölü ve 0 HP'deki üye sonraki savaşa giremez (yolculuğun kuralı). Arada dinlenme yok; yalnız kademesinde `dinlenme` olan savaştan önce
+ * kurallı bir uzun dinlenme (ölü üye ölü kalır, 0 candaki 1 canla kalkar; `longRestStatus`).
  *   npx vite-node src/sim/kademeZincir.ts -- 20 --kip tek --hal malek-ak --kademe 5 --cikti <jsonl>     taze parti, tek savaş
  *   … -- 40 --kip havuz --hal malek-ak --kademe 5 --havuz <önceki jsonl[,…]>                              önceki savaşı kazananlardan
- *   … -- 100 --kip zincir [--ters]                                                                        düz zincir (dinlenmeye dek)
+ *   … -- 100 --kip zincir [--son 6] [--ters]                                                              zincir (`--son N`: ilk N savaş)
  * Ayar (veri yazılmaz): `--can-ek N`, `--faz2 XdY`, `--carpan C`. `--parti <sim partisi>`, `--ilk-tohum N` (parçalı ölçüm),
  * `--tur N` tur sınırı (yoksa `roundLimit`). Her savaş bir JSON satırı (`--cikti`, eklenir); `--ozet <jsonl,…>` satırları özetler.
  */
@@ -185,12 +186,15 @@ async function kos(): Promise<void> {
 
   const satirlar: Satir[] = [];
   if (kip === 'zincir') {
+    const n = Math.min(Z!.sira.length, Number(opt('--son') ?? Z!.sira.length));
+    // `--ters`: dinlenmeye kadarki savaşlar ters sırayla (dinlenmeden sonrakiler yerinde).
     const uzun = Z!.kademeler.findIndex((x) => x.dinlenme);
-    const n = uzun < 0 ? Z!.sira.length : uzun;
-    const sira = args.includes('--ters') ? Z!.sira.slice(0, n).reverse() : Z!.sira.slice(0, n);
+    const once = Z!.sira.slice(0, uzun < 0 ? Z!.sira.length : uzun);
+    const sira = args.includes('--ters') ? [...once.reverse(), ...Z!.sira.slice(once.length)] : Z!.sira;
     for (let i = 0; i < runs; i++) {
       let chars = taze();
       for (let k = 1; k <= n; k++) {
+        if (k > 1 && Z!.kademeler[k - 1]!.dinlenme) chars = chars.map((c) => (c.status ? { ...c, status: longRestStatus(c.sheet, c.status, seeded((ilk + i) * 1000 + k)) } : c));
         const r = savas(chars, sira[k - 1]!, k, ilk + i);
         satirlar.push(r.satir);
         if (!r.satir.kazandi) break;
