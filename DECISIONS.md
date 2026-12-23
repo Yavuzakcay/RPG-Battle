@@ -2,6 +2,21 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## MAHSER-YOL-A PR3b: yedi iblis kadrosu (2026-12-23; kural sürümü 171 ve kayıt sürümü 44 aynı; ölçümler 170'te)
+
+- **Kapsam (kullanıcı kararı):** Haris, Hasid, Gazab, Atalet, Semiz, Fettan, Cebin kâğıt boss oldu (`data/kagit-dusmanlar.json`); her kadroda üç SRD refakatçisi, en güçlüsü Balor, ve bir hayvan. Hodbin tek savaşır (+150 can, turda 1 efsanevi vuruş). Melekler ve Yavuz'un yeni kadrosu sıradaki PR'da.
+- **Sonuç (100 tohum, hedef %5–15):** Haris %12, Hasid %12, Gazab %10, Semiz %5, Fettan %8, Cebin %6; Hodbin %4, kabul edildi. Ayarlar, hasar payları ve süreler `DENGE.md`.
+- **Atalet: ölçüm geçici.** Kırılan Wall of Ice'ın donuk havası motorda duvar sayılıyor, savaşlar kilitleniyor. Düzeltme 173'te, ayrı işte; birleşince 100 tohumla yeniden ölçülür, gerekirse tek ayar turu.
+- **Cebin'in Elmas Kabuğu 10 → 8:** 10'da isabetlerin %60'ı 0 hasar veriyordu (uyarı sınırı %50), 8'de %24.
+- **Yapay zekâ (yalnız `canavarTabani` olan kâğıt):** saldırabilecekken dostuna destek için hamle harcamaz; "saldırabilir" yalnız 170'in bağışıklık süzgecinden geçen vuruşları sayar, hepsi boşaysa destek serbesttir. Önünde duvar varken hasarsız zayıflatmayı tekrarlamaz: duvarı kırar ya da yer değiştirir.
+  Yukarı yuva yalnız en iyi iki büyüde denenir (süre).
+- **Yeni kural sürümü yok (Claude):** kural yalnız canavar tabanlı kâğıtların kararını değiştirir ve kayıtlar yapay zekâyı yeniden çalıştırmaz. Dört senaryonun imzası birlesik ile aynı.
+- **Hız:** koni altıgenleri önbellekte (`area.ts` `cone`); sonuç aynı.
+- **Kalan bulgular (düzeltilmedi):** Sanctuary menzil körlüğü (`commands.ts` `sanctuaryCheck` menzilden önce); son parti üyesi taraf değiştirince savaşın bitmemesi. İkisi de `DENGE.md`'de.
+- **Süre sınırı:** Cebin ≈315 ms ortalamayla (tahmin, yavaş makine; sınır 250) işaretli. Atalet'inki de aşıyor, 173'ten sonra yeniden ölçülecek.
+- **Görsel:** yedi jeton `boss-gorsel.json` `mahser` bölümünden bağlandı, dosyalara dokunulmadı; galeri "bağlanmamış" sayısı 66 − 7 = 59.
+- **Doğrulama:** typecheck, 1026 ilgili test, build (ana parça 466,47 kB / 500). Tam `npm test` çalıştırılmadı; `check:harita` ve `check:ses`: dokunulmadı.
+
 ## KARA-MALEK-2: Kara'nın kilidi ve dinlenmesiz zincir kurulumu (2026-12-23; yalnız veri ve ölçüm aracı, kural ve kayıt sürümü aynı)
 
 - **Kara'nın bitmeyen savaşları:** neden efsanevi liste sırasıydı; listede ilk uygun eylem seçildiği için tek düşman kalınca Yakan Söz hiç gelmiyordu. Yakan Söz ilk sıraya alındı, can eki 300 → 100. 100 savaşta %22, 1 bitmeyen (kullanıcı kabulü).
