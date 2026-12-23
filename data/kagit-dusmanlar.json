@@ -3232,7 +3232,7 @@
             "kimlik": "pit-fiend",
             "silah": "cutpurse"
           },
-          "canEk": -200
+          "canEk": -130
         }
       }
     },
@@ -3340,7 +3340,7 @@
             "kimlik": "pit-fiend",
             "silah": "green-eye"
           },
-          "canEk": -200
+          "canEk": -150
         }
       }
     },
@@ -3446,7 +3446,7 @@
         "gender": "erkek",
         "classId": "sorcerer",
         "subclassId": "imza_dunganga",
-        "level": 16,
+        "level": 11,
         "backgroundId": "sage",
         "backgroundBonuses": {
           "con": 2,
@@ -3488,20 +3488,6 @@
             "abilities": {
               "cha": 2
             }
-          },
-          {
-            "level": 12,
-            "featId": "ability-score-improvement",
-            "abilities": {
-              "con": 2
-            }
-          },
-          {
-            "level": 16,
-            "featId": "ability-score-improvement",
-            "abilities": {
-              "con": 2
-            }
           }
         ],
         "metamagic": [
@@ -3530,11 +3516,7 @@
           "Confusion",
           "Hold Monster",
           "Disintegrate",
-          "Circle of Death",
-          "Finger of Death",
-          "Fire Storm",
-          "Sunburst",
-          "Power Word Stun"
+          "Circle of Death"
         ],
         "magicInitiate": {
           "wizard": {
@@ -3573,7 +3555,7 @@
         "gender": "erkek",
         "classId": "barbarian",
         "subclassId": "ilkelligin-yolu",
-        "level": 14,
+        "level": 11,
         "backgroundId": "ciftci",
         "backgroundBonuses": {
           "str": 2,
@@ -3615,13 +3597,6 @@
           },
           {
             "level": 8,
-            "featId": "ability-score-improvement",
-            "abilities": {
-              "con": 2
-            }
-          },
-          {
-            "level": 12,
             "featId": "ability-score-improvement",
             "abilities": {
               "con": 2

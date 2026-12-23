@@ -97,6 +97,7 @@ for (const satir of satirlar ? satirlar.split(',') : ids) {
       }
       st = r.state;
     }
+    if (st.status === 'active' && process.argv.includes('--son')) { console.log('ALAN', JSON.stringify((st.map?.zones ?? []).map((z) => [z.name, z.side, z.anchorId, z.hexes.map((h) => `${h.col},${h.row}`).join(' ')])).slice(0, 1500)); for (const c of Object.values(st.combatants)) if (c.hp > 0) console.log('CAN', c.name, c.side, c.hp, JSON.stringify(c.pos), c.altitudeFt ?? 0, c.conditions.join(), JSON.stringify((c.effects ?? []).map((e) => [e.name, e.sourceId, e.charm, e.until])).slice(0, 400)); }
     if (st.status === 'active') console.log(`tohum ${seed} BİTMEDİ\n${sonlar.join('\n')}`);
     tur += st.round;
     if (st.status !== 'active' && !(st.combatants[bid] && st.combatants[bid]!.hp > 0)) kazanan++;
