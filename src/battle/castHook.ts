@@ -7,15 +7,15 @@ import type { CommandResult } from './common';
 import { FRESH_ECONOMY } from './types';
 import type { BattleEvent, BattleState, Combatant, Command } from './types';
 
-type Cast = Extract<Command, { type: 'cast_spell' }>;
+export type Cast = Extract<Command, { type: 'cast_spell' }>;
 let caster: ((s: BattleState, a: Combatant, cmd: Cast, rng: Rng) => CommandResult) | null = null;
 export const registerLegendaryCaster = (f: typeof caster): void => { caster = f; };
 
 /**
  * Büyüyü eylem harcamadan yapar: canavarın Spellcasting'inden (slotsuz, verilen seviyede, verilen DC). Ekonomi olayları
- * (`action_used`) ayıklanır. Başarısızsa null.
+ * (`action_used`) ayıklanır. Başarısızsa null. Çağıranlar `eylemsizBuyu.ts` `castWithoutAction`'ı kullanır (174+ koruma; bu modül yaprak kalır).
  */
-export function castWithoutAction(s: BattleState, b: Combatant, spell: string, cmd: Omit<Cast, 'type' | 'actorId' | 'spellName'>, rng: Rng,
+export function castRaw(s: BattleState, b: Combatant, spell: string, cmd: Omit<Cast, 'type' | 'actorId' | 'spellName'>, rng: Rng,
   opts: { level?: number; dc?: number } = {}): BattleEvent[] | null {
   if (!caster) return null;
   const a: Combatant = { ...b, economy: FRESH_ECONOMY, spellNames: [...new Set([...b.spellNames, spell])], atWill: { ...(b.atWill ?? {}), [spell]: 'any' },

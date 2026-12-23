@@ -69,7 +69,7 @@ export function handEffectEvents(state: BattleState, owner: Combatant, hand: Com
           { id: 'arcane-hand:frightened', name: `Frightened (${owner.name})`, sourceId: owner.id, attackDis: {} }] } } };
       }
     }
-    return [...out, ...api.strike(probe, hand.id, t.id, rng, 'Clenched Fist')];
+    return [...out, ...api.strike(probe, hand.id, t.id, rng, 'Clenched Fist', { kurtaran: owner.id })];
   }
   if (t.size === 'G') return 'Gargantuan yaratık etkilenmez.';
   if (effect === 'crush') {

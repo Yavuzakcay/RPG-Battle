@@ -18,7 +18,7 @@ import { katalog109On } from './katalog109Surum';
 import { strikeApi, type HitContext } from './reactions';
 import { registerAfterAttack, registerAllyHit } from './reactionHooks';
 import { gucKimligi, gucOf } from './katalog109Data';
-import { castWithoutAction } from './castHook';
+import { castWithoutAction } from './eylemsizBuyu';
 import { applyEvents } from './reduce';
 import { registerCommandEnd, registerTurnStart } from './turnHooks';
 import { damageEffect } from './maprules';
