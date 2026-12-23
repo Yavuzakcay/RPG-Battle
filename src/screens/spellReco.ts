@@ -1,7 +1,8 @@
 /**
  * Görev ONERI-ROL: büyü önerisi (yalnız oluşturucu; kural, komut ya da kayıt alanı eklemez). Her büyünün tek ana kullanım alanı
  * (`spellRole`) mekanik veriden türetilir, türetilemeyen `data/buyu-rolleri.json` `ezme`'den gelir. `pickSpells` hakkı rol
- * turlarıyla doldurur: en az seçilmiş roller önce, rol içinde en yüksek seviyeli büyü. Rol sırası veride; kodda ad yok. Saf.
+ * turlarıyla doldurur: önce sınıfın çekirdeği, sonra en az seçilmiş roller, rol içinde en yüksek güç kademesi ve seviye. Rol sırası,
+ * kademe ve çekirdek veride; kodda ad yok. Saf.
  */
 import type { Spell, SpellMechanics } from '../data/types';
 import { CURRENT_RULES } from '../battle/ruleVersion';
@@ -92,18 +93,20 @@ export function spellRole(spell: Spell): SpellRole {
   return role;
 }
 
-const states = new WeakMap<Spell, { off: boolean; partial: boolean }>();
-/** `off`: savaşta karşılığı yok; `partial`: yaklaşık ya da yalnız Game Master notlu (ölçüt `scripts/lib/buyu-durum.mjs` ile aynı). */
-function stateOf(spell: Spell): { off: boolean; partial: boolean } {
-  const hit = states.get(spell);
-  if (hit) return hit;
-  const m = current(spell);
-  const out = { off: !!m.offCombat, partial: !!(m.approx || (m.gmNote && !m.kapsamDisi && !m.offCombat && !m.sigmayan && !m.gmNoted)) };
-  states.set(spell, out);
-  return out;
-}
+const offs = new WeakMap<Spell, boolean>();
 /** Savaşta karşılığı yok (öneride en sona). */
-export const spellOffCombat = (spell: Spell): boolean => stateOf(spell).off;
+export function spellOffCombat(spell: Spell): boolean {
+  let hit = offs.get(spell);
+  if (hit === undefined) offs.set(spell, hit = !!current(spell).offCombat);
+  return hit;
+}
+const TIER = new Map(Object.entries(data.kademe).flatMap(([t, ids]) => ids.map((id) => [id, Number(t)] as const)));
+/** Güç kademesi (veride): 3 vazgeçilmez, 2 iyi, 1 durumsal, 0 salt yardımcı (yazılmayan da), −1 savaş dışı. */
+export const spellTier = (spell: Spell): number => (spellOffCombat(spell) ? -1 : TIER.get(spell.id) ?? 0);
+/** Sınıfın çekirdek büyüleri (kimlik, veri sırasıyla). */
+export const coreSpells = (classId: string): readonly string[] => (data.cekirdek as Record<string, string[]>)[classId] ?? [];
+/** Büyünün öneri koşulu (`zirhsiz`), yoksa undefined. */
+export const spellCondition = (spell: Spell): string | undefined => (data.kosul as Record<string, string>)[spell.id];
 /** Cantrip'in hasar türü (hasarsızda ve silah türüne bağlı olanda yok). */
 export const cantripDamage = (spell: Spell): string | undefined => (spell.level === 0 && spell.mechanics.damage ? spell.mechanics.damageType : undefined);
 
@@ -124,10 +127,14 @@ export interface PickOptions {
   allow?: (spell: Spell, picked: readonly Spell[]) => boolean;
 }
 
+/** Aday kademeleri: iyi ve vazgeçilmezler bitmeden durumsal, o bitmeden salt yardımcı, en son savaş dışı. */
+const STAGES = [2, 1, 0, -1];
+
 /**
- * Hakkı doldurur. Her adımda en az seçilmiş rol (eşitlikte veri sırası), o rolde en yüksek seviye, sonra tam çalışan, sonra
- * öncelik sırası. Kısıtlar sırayla gevşer: konsantrasyon payı → rol payı (yarı) ve seviye payı → savaş dışı büyüler; hak boş kalmaz.
- * Kalan hak, henüz büyüsü olmayan seviye sayısına inince yalnız o seviyelerden seçilir (slotu olan her seviyeden en az bir).
+ * Hakkı doldurur. Önce sınıfın çekirdeği (veri sırasıyla). Sonra her adımda en az seçilmiş rol (eşitlikte veri sırası), o rolde
+ * en yüksek kademe, sonra en yüksek seviye, sonra öncelik sırası. Kademe 2–3 aday varken kademe 1 seçilmez: önce sınırlar gevşer
+ * (seviye payı → konsantrasyon payı → rol payı), sonra kademe düşer. Kalan hak, henüz büyüsü olmayan seviye sayısına inince yalnız o
+ * seviyelerin iyi büyülerinden seçilir (slotu olan her seviyeden en az bir).
  */
 export function pickSpells(pool: readonly Spell[], o: PickOptions): Spell[] {
   const keep = o.keep ?? [];
@@ -137,12 +144,16 @@ export function pickSpells(pool: readonly Spell[], o: PickOptions): Spell[] {
   const cantrip = pool.every((x) => x.level === 0);
   const table = cantrip ? CANTRIP_ORDER : ORDER;
   const order = [...new Set([...(table[o.classId] ?? table.genel ?? []), ...SPELL_ROLES])] as SpellRole[];
-  const free = pool.map((x, i) => ({ x, i, role: spellRole(x), off: spellOffCombat(x) })).filter(({ x }) => !keep.includes(x));
-  free.sort((a, b) => b.x.level - a.x.level || Number(stateOf(a.x).partial) - Number(stateOf(b.x).partial) || o.rank(a.x.name) - o.rank(b.x.name) || a.i - b.i);
-  const levels = new Set(free.filter((f) => !f.off).map((f) => f.x.level));
+  const free = pool.map((x, i) => ({ x, i, role: spellRole(x), tier: spellTier(x) })).filter(({ x }) => !keep.includes(x));
+  free.sort((a, b) => b.tier - a.tier || b.x.level - a.x.level || o.rank(a.x.name) - o.rank(b.x.name) || a.i - b.i);
+  const levels = new Set(free.filter((f) => f.tier >= 0).map((f) => f.x.level));
   const picked: Spell[] = [];
   const seeds = new Set(o.seeds ?? []);
   const all = () => [...keep, ...picked];
+  for (const id of coreSpells(o.classId)) {
+    const f = free.find(({ x }) => x.id === id);
+    if (f && picked.length < o.count && (!o.allow || o.allow(f.x, all()))) picked.push(f.x);
+  }
   while (picked.length < o.count) {
     const cur = all();
     const n = new Map<SpellRole, number>();
@@ -153,21 +164,23 @@ export function pickSpells(pool: readonly Spell[], o: PickOptions): Spell[] {
     const damage = new Set(cur.map(cantripDamage).filter((t) => t !== undefined));
     const missing = new Set([...levels].filter((l) => !cur.some((x) => x.level === l)));
     const reserve = missing.size > 0 && o.count - picked.length <= missing.size;
-    const ok = (f: (typeof free)[number], relax: number) => !picked.includes(f.x) && (!o.allow || o.allow(f.x, cur))
-      && (relax >= 3 || !f.off)
-      && (relax >= 2 || ((n.get(f.role) ?? 0) < half && !(cantripDamage(f.x) !== undefined && damage.has(cantripDamage(f.x) as string))))
-      && (relax >= 2 || !o.levelCap || cur.filter((x) => x.level === f.x.level).length < o.levelCap(f.x.level))
-      && (relax >= 1 || !f.x.concentration || conc < concMax || f.x.level === 0);
-    const choose = (only: boolean) => {
-      for (let relax = 0; relax <= 3; relax++) {
-        const c = free.filter((f) => ok(f, relax) && (!only || missing.has(f.x.level)));
+    const ok = (f: (typeof free)[number], relax: number) =>
+      (relax >= 3 || ((n.get(f.role) ?? 0) < half && !(cantripDamage(f.x) !== undefined && damage.has(cantripDamage(f.x) as string))))
+      && (relax >= 1 || !o.levelCap || cur.filter((x) => x.level === f.x.level).length < o.levelCap(f.x.level))
+      && (relax >= 2 || !f.x.concentration || conc < concMax || f.x.level === 0);
+    const left = free.filter((f) => !picked.includes(f.x) && (!o.allow || o.allow(f.x, cur)));
+    const choose = (stage: number, only: boolean) => {
+      const at = left.filter((f) => f.tier >= stage && (!only || missing.has(f.x.level)));
+      for (let relax = 0; relax <= 3 && at.length > 0; relax++) {
+        const c = at.filter((f) => ok(f, relax));
         if (!c.length) continue;
         const best = Math.min(...c.map((f) => turn(f.role)));
         return c.find((f) => turn(f.role) === best);
       }
       return undefined;
     };
-    const next = (reserve ? choose(true) : undefined) ?? choose(false);
+    const next = STAGES.map((s) => () => (reserve ? choose(s, true) : undefined) ?? choose(s, false))
+      .reduce<(typeof free)[number] | undefined>((hit, f) => hit ?? f(), undefined);
     if (!next) break;
     picked.push(next.x);
   }

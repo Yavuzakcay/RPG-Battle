@@ -16,7 +16,7 @@ import { CURRENT_RULES } from '../battle/ruleVersion';
 import { bookPicks } from '../battle/create';
 import { metamagicProblem } from '../battle/sorcerer';
 import type { BattleState, Combatant } from '../battle/types';
-import { levelCapOf, pickSpells, spellOffCombat } from './spellReco';
+import { levelCapOf, pickSpells, spellCondition, spellOffCombat } from './spellReco';
 import { backgroundPattern, expertiseKit, needsSubclass, settleAdvancements, spellLimits, withSkills, type SavedCharacter } from '../rules/builder';
 import { bareScores, proficientSkills, sheetArmorProficient, spellSlotsFor } from '../rules/stats';
 import { eligibleCantrips, invocationKit, invocationSlots, parseInvocation } from '../rules/invocations';
@@ -153,6 +153,16 @@ const spellOf = (n: string): Spell | undefined => spells.find((x) => x.name === 
 const spellsOf = (names: readonly string[] | undefined): Spell[] => (names ?? []).map(spellOf).filter((x): x is Spell => !!x);
 const limitsOf = (s: CharacterSheet) => spellLimits(s.classId, ownLevel(s), s.featureChoices, s.invocations, s.subclassId);
 /** Magic Initiate'in (geçmişten) verdiği büyüler: sınıf seçiminde yinelenmez. */
+/** Büyünün öneri koşulu bu karakterde tutuyor mu (`zirhsiz`: zırh yok, sınıfın zırhsız AC'si taban 13'ten iyi değil). */
+function spellFits(s: CharacterSheet, x: Spell): boolean {
+  if (spellCondition(x) !== 'zirhsiz') return true;
+  if (s.armorName !== 'Zırhsız') return false;
+  const ud = classKit(s.classId, ownLevel(s), s.subclassId, s.featureChoices).unarmoredDefense;
+  if (!ud) return true;
+  let scores = s.baseScores;
+  try { scores = bareScores(s); } catch { /* taban puanlar */ }
+  return ud.abilities.filter((a) => a !== 'dex').reduce((n, a) => n + Math.floor((scores[a] - 10) / 2), 0) < 3;
+}
 const initiateNames = (s: CharacterSheet): string[] => { const mi = magicInitiateOf(s); return mi ? [...mi.cantrips, ...(mi.spell ? [mi.spell] : [])] : []; };
 
 /**
@@ -166,7 +176,7 @@ export function recommendedSpells(sheet: CharacterSheet, from?: CharacterSheet):
   const was = from && limitsOf(from);
   const always = classKit(sheet.classId, ownLevel(sheet), sheet.subclassId, sheet.featureChoices).alwaysPrepared;
   const listed = classSpellList(sheet.classId)
-    .filter((x) => !!x.spell && !always.includes(x.name) && !x.spell.mechanics.unsupported && x.level <= lim.maxLevel).map((x) => x.spell as Spell);
+    .filter((x) => !!x.spell && !always.includes(x.name) && !x.spell.mechanics.unsupported && x.level <= lim.maxLevel && spellFits(sheet, x.spell)).map((x) => x.spell as Spell);
   const base = { classId: sheet.classId, rank: spellRank(sheet.classId) };
   const slots = spellSlotsFor(sheet.classId, ownLevel(sheet));
   const elsewhere = new Set([...initiateNames(sheet), ...bookPicks(sheet)]);
@@ -310,9 +320,9 @@ function withMagicInitiate(c: SavedCharacter): SavedCharacter {
   const mi = magicInitiateOf(c.sheet);
   if (!mi || (mi.cantrips.length >= 2 && mi.spell)) return c;
   const opt = magicInitiateOptions(mi.list);
-  const own = spellsOf(c.sheet.spellNames);
+  const own = spellsOf([...(c.sheet.spellNames ?? []), ...classKit(c.sheet.classId, ownLevel(c.sheet), c.sheet.subclassId, c.sheet.featureChoices).alwaysPrepared]);
   const pickFrom = (names: string[], have: string[], count: number): string[] => {
-    const pool = spellsOf(names).filter((x) => !x.mechanics.unsupported);
+    const pool = spellsOf(names).filter((x) => !x.mechanics.unsupported && spellFits(c.sheet, x));
     const cantrip = pool[0]?.level === 0;
     const o = { classId: mi.list, rank: spellRank(mi.list) };
     const keep = [...own.filter((x) => (x.level === 0) === cantrip), ...spellsOf(have)];
@@ -327,6 +337,20 @@ function withMagicInitiate(c: SavedCharacter): SavedCharacter {
   const ability = ab === 'int' || ab === 'wis' || ab === 'cha' ? ab : undefined;
   return { ...c, sheet: { ...c.sheet, magicInitiate: { ...(c.sheet.magicInitiate ?? {}), [mi.list]: { cantrips, spell, ...(ability ? { ability } : {}) } } } };
 }
+
+/** Magic Initiate seçimi önerinin kendisi mi (dokunulmamış). */
+function isAutoInitiate(c: SavedCharacter): boolean {
+  const mi = magicInitiateOf(c.sheet);
+  if (!mi) return true;
+  const rec = magicInitiateOf(withMagicInitiate(withoutInitiate(c)).sheet);
+  return !!rec && rec.spell === mi.spell && sameSet(rec.cantrips, mi.cantrips);
+}
+const withoutInitiate = (c: SavedCharacter): SavedCharacter => {
+  const mi = magicInitiateOf(c.sheet);
+  if (!mi) return c;
+  const rest = Object.fromEntries(Object.entries(c.sheet.magicInitiate ?? {}).filter(([k]) => k !== mi.list));
+  return { ...c, sheet: { ...c.sheet, magicInitiate: rest } };
+};
 
 /** Geçmiş yeni sınıfa göre önerilene çevrilir (dokunulmamışsa); bonus, çakışan beceri ve Magic Initiate buna göre. */
 function withRecommendedBackground(before: SavedCharacter, c: SavedCharacter): SavedCharacter {
@@ -701,7 +725,9 @@ export function reSuggestAfterLevel(before: SavedCharacter, after: SavedCharacte
 export function reSuggestAfterSubclass(before: SavedCharacter, after: SavedCharacter): SavedCharacter {
   let c = withCountedChoices(settleAdvancements(after, true), before);
   c = withMasteries({ ...c, classSkills: fillSkills(before, c) }, before);
-  c = isAutoSpells(before) ? withSpells(c) : withNewSpells(before, c);
+  // Dokunulmamış Magic Initiate sınıfın önerisinden yer almasın: önce sınıfın büyüleri, sonra kalanlardan o.
+  c = !isAutoSpells(before) ? withNewSpells(before, c)
+    : isAutoInitiate(before) ? withMagicInitiate(withSpells(withoutInitiate(c))) : withSpells(c);
   return withExpertise(withSpeciesSkills({ ...c, sheet: withRecommendedAsi(c.sheet) }));
 }
 
@@ -720,6 +746,14 @@ function refitKit(before: SavedCharacter, after: SavedCharacter): SavedCharacter
   return own ? withMasteries({ ...next, sheet: { ...next.sheet, weaponMasteries: own } }) : next;
 }
 
+/** Zırh ya da puan değişince dokunulmamış büyü önerisi yenilenir (ör. zırh giyilince Mage Armor yerine başkası). */
+function refitSpells(before: SavedCharacter, after: SavedCharacter): SavedCharacter {
+  const [a, b] = [before.sheet, after.sheet];
+  if (a.spellNames !== b.spellNames || !b.spellNames?.length || a.classId !== b.classId || isMultiSheet(b)) return after;
+  const same = a.armorName === b.armorName && a.baseScores === b.baseScores && a.backgroundBonuses === b.backgroundBonuses && a.advancements === b.advancements;
+  return same || isAutoSpells(after) || !isAutoSpells(before) ? after : withSpells(after);
+}
+
 /** Yuva dağılımını belirleyen alanlar: sınıflar, seviyeleri, alt sınıfları; geçmişin ve türün feat'i. */
 const slotShape = (s: CharacterSheet): string =>
   JSON.stringify([classesOf(s).map((e) => [e.classId, e.level, e.subclassId ?? null]), originFeatOf(s) ?? null, s.raceId, s.speciesFeat ?? null]);
@@ -732,7 +766,7 @@ const slotShape = (s: CharacterSheet): string =>
 export function afterStep(before: SavedCharacter, after: SavedCharacter, suggest: boolean): SavedCharacter {
   if (after === before) return after;
   const changed = slotShape(before.sheet) !== slotShape(after.sheet);
-  const c = settleAdvancements(suggest ? refitKit(before, after) : after, changed);
+  const c = settleAdvancements(suggest ? refitSpells(before, refitKit(before, after)) : after, changed);
   if (!suggest || !changed) return c;
   const old = new Set(sheetAdvancementSlots(before.sheet).map((x) => advSlotKey(before.sheet, x)));
   const was = fitAdvancements(after.sheet, { strict: true });

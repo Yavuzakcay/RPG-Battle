@@ -7,10 +7,11 @@ import { characterIssues, classSkillRule, newCharacter, spellLimits, suggestedSc
 import { classKit, gainedFeatures } from '../rules/classFeatures';
 import { invocationProblems, invocationSlots, parseInvocation } from '../rules/invocations';
 import { masteryOptions, masteryRight, sheetWeaponProficient, weaponMasteryId } from '../rules/mastery';
+import { magicInitiateOf } from '../rules/backgrounds';
 import { SKILL_IDS } from '../rules/skills';
 import { finalScores, sheetArmorProficient, spellSlotsFor, type CharacterSheet } from '../rules/stats';
 import { afterStep, applyReco, isAutoKit, isAutoSpells, recommendedKit, reSuggestAfterClassSwitch, reSuggestAfterLevel, reSuggestAfterSubclass, withSuggestions } from './builderDefaults';
-import { cantripDamage, pickSpells, SPELL_ROLES, spellOffCombat, spellRole } from './spellReco';
+import { cantripDamage, coreSpells, pickSpells, SPELL_ROLES, spellOffCombat, spellRole, spellTier } from './spellReco';
 
 const LEVELS = [1, 5, 11, 17];
 /** Oluşturucudaki yol: yeni karakter → sınıf seçimi → seviye. */
@@ -20,6 +21,8 @@ const mk = (classId: string, level: number): SavedCharacter => {
   const c = withSuggestions(newCharacter('oneri'));
   return setLevel(classId === c.sheet.classId ? c : setClass(c, classId), level);
 };
+/** Mage Armor işe yaramıyor: zırh giyili ya da sınıfın zırhsız AC'si daha iyi. */
+const noMageArmor = (s: CharacterSheet, x: Spell) => x.id === 'mage-armor' && (s.armorName !== 'Zırhsız' || !!classKit(s.classId, s.level, s.subclassId).unarmoredDefense);
 /** Bir alan elle değişir (puan, alt sınıf): dokunulmamış öneriler uyar. */
 const change = (c: SavedCharacter, over: Partial<CharacterSheet>): SavedCharacter => {
   const n = { ...c, sheet: { ...c.sheet, ...over } as CharacterSheet };
@@ -37,6 +40,17 @@ const others = (s: CharacterSheet, max: number, chosen: readonly Spell[]) => {
 };
 
 describe('ONERI-ROL verisi', () => {
+  it('her savaş büyüsünün tek kademesi var; çekirdek büyüler kademe 2–3 ve sınıfın listesinde', () => {
+    const all = Object.values(roller.kademe).flat();
+    expect(new Set(all).size).toBe(all.length);
+    expect(spells.filter((x) => !x.mechanics.unsupported && all.includes(x.id) === spellOffCombat(x)).map((x) => x.name)).toEqual([]);
+    expect(all.filter((id) => !spells.some((x) => x.id === id))).toEqual([]);
+    for (const [cls, ids] of Object.entries(roller.cekirdek)) for (const id of ids) {
+      const x = spells.find((y) => y.id === id) as Spell;
+      expect(spellTier(x), id).toBeGreaterThanOrEqual(2);
+      expect(x.classes, `${cls} ${id}`).toContain(classes.find((k) => k.id === cls)?.spellCode);
+    }
+  });
   it('rol tablosu ve öncelik listeleri geçerli adlar taşır', () => {
     const roles = new Set<string>(SPELL_ROLES);
     for (const [cls, list] of Object.entries(roller.sira)) {
@@ -106,11 +120,20 @@ describe('ONERI-ROL: 12 sınıf × 1/5/11/17', () => {
       const count = (r: string) => leveled.filter((x) => spellRole(x) === r).length;
       for (const r of SPELL_ROLES) {
         if (count(r) > Math.ceil(leveled.length / 2)) expect(free.filter((x) => spellRole(x) !== r).map((x) => x.name), r).toEqual([]);
-        // Boş rol varken üçüncü kez aynı rol seçilmez (o rolün aday büyüsü varken).
-        if (count(r) >= 3) expect(free.filter((x) => count(spellRole(x)) === 0 && !x.concentration).map((x) => x.name), r).toEqual([]);
+        // Boş rol varken üçüncü kez aynı rol seçilmez (o rolde kademe 2–3 aday varken; yardımcı rolü zaten en sonda).
+        if (count(r) >= 3) expect(free.filter((x) => spellTier(x) >= 2 && spellRole(x) !== 'yardimci' && count(spellRole(x)) === 0 && !x.concentration).map((x) => x.name), r).toEqual([]);
       }
       expect(leveled.filter((x) => x.concentration).length).toBeLessThanOrEqual(Math.floor(leveled.length / 2));
+      // Kademe 2–3 aday varken kademe 1 (ve altı) yok; başka kaynaktan bilinen büyü aday sayılmaz.
+      const known = new Set([...(magicInitiateOf(s)?.cantrips ?? []), magicInitiateOf(s)?.spell, ...Object.values(s.featureChoices ?? {})]);
+      const weak = leveled.filter((x) => spellTier(x) < 2).map((x) => x.name);
+      if (weak.length) expect(free.filter((x) => spellTier(x) >= 2 && !known.has(x.name) && !noMageArmor(s, x)).map((x) => x.name), weak.join()).toEqual([]);
+      // Çekirdek: hak yettiği kadarı sırayla.
+      const ready = new Set([...known, ...classKit(k.id, level, s.subclassId, s.featureChoices).alwaysPrepared]);
+      const core = coreSpells(k.id).map((id) => spells.find((x) => x.id === id) as Spell).filter((x) => x.level > 0 && x.level <= lim.maxLevel && !ready.has(x.name) && !noMageArmor(s, x));
+      expect(core.slice(0, lim.prepared).filter((x) => !leveled.includes(x)).map((x) => x.name)).toEqual([]);
       if (cantrips.length) {
+        expect(cantrips.some((x) => coreSpells(k.id).includes(x.id)) || !coreSpells(k.id).some((id) => spells.find((x) => x.id === id)?.level === 0)).toBe(true);
         const types = cantrips.map(cantripDamage).filter((x) => x !== undefined);
         expect(types.length).toBeGreaterThan(0);
         expect(new Set(types).size).toBe(types.length);
@@ -129,6 +152,22 @@ describe('ONERI-ROL: büyü seçici', () => {
     const evo = (w.spellbook ?? []).filter((n) => byName.get(n)?.school === 'Evocation');
     expect(evo.length).toBeGreaterThanOrEqual(2);
     expect((w.spellNames ?? []).filter((n) => (byName.get(n)?.level ?? 0) > 0 && !(w.spellbook ?? []).includes(n))).toEqual([]);
+  });
+  it('Mage Armor yalnız zırhsızken; zırh giyilince dokunulmamış öneri yenilenir, dokunulan liste kalır', () => {
+    const w = mk('wizard', 5);
+    expect(w.sheet.spellNames).toContain('Mage Armor');
+    const worn = change(w, { armorName: 'Leather Armor' });
+    expect(worn.sheet.spellNames).not.toContain('Mage Armor');
+    expect(worn.sheet.spellNames?.length).toBe(w.sheet.spellNames?.length);
+    const own = { ...w, sheet: { ...w.sheet, spellNames: ['Fire Bolt', 'Mage Armor', 'Sleep'] } };
+    expect(change(own, { armorName: 'Leather Armor' }).sheet.spellNames).toEqual(own.sheet.spellNames);
+    expect(mk('sorcerer', 5).sheet.spellNames).not.toContain('Mage Armor'); // Draconic Resilience daha iyi
+  });
+  it('kademe rol sırasından önce: iyi aday varken boş roldeki durumsal büyü alınmaz', () => {
+    const pool = ['Fireball', 'Lightning Bolt', 'Continual Flame', 'Magic Weapon', 'Alarm'].map((n) => byName.get(n) as Spell);
+    const names = (count: number) => pickSpells(pool, { count, classId: 'paladin', rank: () => 0 }).map((x) => x.name);
+    expect(names(2).sort()).toEqual(['Fireball', 'Lightning Bolt']);
+    expect(names(5).slice(2)).toEqual(['Magic Weapon', 'Continual Flame', 'Alarm']);
   });
   it('savaş dışı büyü yalnız savaş büyüsü kalmayınca', () => {
     const off = spells.filter((x) => x.level === 1 && spellOffCombat(x)).slice(0, 3);
