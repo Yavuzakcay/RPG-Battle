@@ -31,7 +31,7 @@ sürümü 110, `data/katalog-gucler.json` `s110` katmanı) ⚠ düzeltmelerini v
 | Dragon of Hexonia | Judgment Breath: şehirlere sıfır zarar | Dost ateşi yok, 0 HP'ye inen düşman ölür | Yapı ayrımı (nesne hasarı) yok |
 | Dragon of Hexonia | Out-of-Time Storm: büyü iptali | 110: düşmanın doğrudan hedef aldığı büyü turda bir iptal (saldırı iptaliyle ortak hak; eylem harcanır, slot harcanmaz) | Alan büyüsünün (Fireball…) içindeki Hexonia için iptal yok: alan büyüsü hedef listesi yapımdan önce yok |
 | Dragon of Hexonia | Size Shift: büyükken erişim ve kapsama büyür | Boyut ve ayak izi (`multiHex` açıkken) değişir | Erişim ft'si ve Kıta Ölçeği yarıçapı (2 altıgen) boyutla değişmiyor |
-| Kozmik Anka | Cosmic Star Flame: ateş hasarı "Ateş + Işıltı" | Ateş/ışıltı direnci yok, bağışıklık dirence iner | Çift türlü hasar ayrı tür olarak yazılmıyor |
+| Kozmik Anka | Cosmic Star Flame: ateş hasarı "Ateş + Işıltı" | Ateş/ışıltı direnci yok, bağışıklık dirence iner (Star Flame Breath 171'den beri bağışıklığı da yok sayar) | Çift türlü hasar ayrı tür olarak yazılmıyor |
 | Kozmik Anka | Halo: illüzyonları dağıtma, Kâbus Sisi → Anka Alevi | Invisible ve dostlarda Frightened/Unconscious silinir | İllüzyon büyülerini ve sis yüzeyini hedefleyen ilkel yok |
 | Kozmik Anka | Star Mark: mesafe dezavantajı veremez | Görünmez olamaz, konsantrasyon bonusu yok | Saldıranın menzil dezavantajını kaldıran alan yok |
 | Kozmik Anka | Ember Wing Flap: 50 ft uçuş | Karanlık silme | Efsanevi save eyleminde ardından uçuş yok |

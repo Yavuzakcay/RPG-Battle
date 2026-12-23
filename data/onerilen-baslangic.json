@@ -99,7 +99,7 @@
     "human": "tenhausser"
   },
   "stil": {
-    "_aciklama": "ARAYUZ-SADE-2: Fighting Style yuvalarının önerilen feat'leri sırayla (sınıf → feat kimlikleri; Fighting Style kategorisinde olmalı). Champion gibi ikinci yuva alan alt sınıfta sıradaki alınmamış feat önerilir.",
+    "_aciklama": "ARAYUZ-SADE-2: Fighting Style yuvalarının önerilen feat'leri sırayla (sınıf → feat kimlikleri; Fighting Style kategorisinde olmalı). Gladyatör (kimlik `champion`) gibi ikinci yuva alan alt sınıfta sıradaki alınmamış feat önerilir.",
     "fighter": [
       "defense",
       "archery"

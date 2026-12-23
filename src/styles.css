@@ -727,6 +727,8 @@ li.soft-warn { color: #9a7a3a; border-left: 3px dashed #c9a24d; padding-left: 8p
 .area-bubble .area-count.foe { color: #ff8a8a; font-weight: 700; }
 .area-bubble .area-count.friend { color: #c9d1d9; }
 .area-bubble .area-count.friend.bad { color: #ffc400; font-weight: 700; }
+.area-bubble .area-heal { color: #7ee29a; }
+.area-bubble .area-trigger { color: #ffb0f0; }
 .area-bubble .warn-text { color: #ffb347; }
 .dir-pad { display: grid; grid-template-columns: repeat(3, 44px); grid-template-rows: repeat(2, 44px); gap: 4px; justify-content: center; margin: 4px 0; }
 .dir-pad .dir { width: 44px; height: 44px; min-height: 44px; padding: 0; font-size: 20px; line-height: 1; }
@@ -875,6 +877,8 @@ header.brand .brand-title, main.app h1, main.app section.panel > h2, .home-card-
 .wizard .danger { background: color-mix(in srgb, var(--wz-bad) 22%, var(--panel)); border-color: var(--wz-bad); color: var(--ink); text-align: left; min-height: 44px; }
 .wiz-missing { list-style: none; padding: 0; margin: 4px 0; display: grid; gap: 4px; }
 .wiz-missing button { width: 100%; font-size: 13px; }
+.wiz-fix { white-space: nowrap; }
+.char-card .card-fix { align-self: flex-start; font-size: 13px; }
 .wiz-mobile-sum { display: none; }
 .wizard .seg { display: inline-flex; flex-wrap: wrap; gap: 4px; margin: 4px 0 10px; }
 .wizard .seg button { min-height: 44px; }

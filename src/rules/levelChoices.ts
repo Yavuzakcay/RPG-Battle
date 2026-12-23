@@ -8,7 +8,7 @@
 import data from '../../data/secim-degisim.json';
 import { spells } from '../data';
 import type { CharacterSheet } from './stats';
-import { advancementSlots, isStyleChoice } from './advancement';
+import { fitAdvancements, isStyleChoice } from './advancement';
 import { classKit } from './classFeatures';
 
 export type Allow = number | 'hepsi';
@@ -128,7 +128,8 @@ export type PendingChoice = 'advancements' | 'weaponMasteries' | 'expertise';
 export function pendingChoices(s: CharacterSheet): PendingChoice[] {
   const out: PendingChoice[] = [];
   // ALT-SINIF-KAPI-3: boş alt sınıf bekleyen seçim değil (alt sınıf zorunlu değil; Serüven'de kapıyla).
-  if (advancementSlots(s.classId, s.level, s.subclassId).length > (s.advancements ?? []).length) out.push('advancements');
+  const fit = fitAdvancements(s);
+  if (fit.slots.length > fit.bySlot.size) out.push('advancements');
   const kit = classKit(s.classId, s.level, s.subclassId);
   if (kit.weaponMastery && (s.weaponMasteries ?? []).length < kit.weaponMastery.count) out.push('weaponMasteries');
   if ((s.expertise ?? []).length < kit.expertise) out.push('expertise');

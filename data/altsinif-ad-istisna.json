@@ -1,0 +1,28 @@
+{
+ "_not": "OLUSTURUCU ek işi (src/data/altsinifGorunenAd.test.ts): oyuncuya görünen metinde SRD alt sınıf adı yerine alt sınıf kaydının name.tr / name.en değeri yazılır. `kisa`: alt sınıfı anlatan kısa söyleyiş (yalnız ardından seviye sayısı, sınıf adı ya da 'alt sınıf'/'subclass' gelince sayılır). `istisna`: aynı sözcüğü taşıyan ama alt sınıf adı olmayan ifadeler (metinden önce çıkarılır). `haric`: oyuncuya gösterilmeyen geliştirme dosyaları.",
+ "kisa": {
+  "path-of-the-berserker": ["Berserker"],
+  "college-of-lore": ["Lore", "College of Lore"],
+  "life-domain": ["Life"],
+  "circle-of-the-land": ["Land", "Circle of the Land"],
+  "champion": ["Champion"],
+  "warrior-of-the-open-hand": ["Open Hand"],
+  "oath-of-devotion": ["Devotion"],
+  "hunter": ["Hunter"],
+  "thief": ["Thief"],
+  "draconic-sorcery": ["Draconic", "Draconic Sorcery"],
+  "fiend-patron": ["Fiend"],
+  "evoker": ["Evoker"]
+ },
+ "istisna": [
+  { "ifade": "Hunter's Mark", "neden": "büyü adı (SRD)" },
+  { "ifade": "Hunter Soul Bond", "neden": "canavar gücü adı (Cosmic Phoenix)" },
+  { "ifade": "Primal Champion", "neden": "sınıf özelliği adı (Barbarian 20)" },
+  { "ifade": "Life Domain Spells", "neden": "alt sınıf özelliği adı (Yaşam Manastırı, 3. seviye) ve onun tablosu" },
+  { "ifade": "Champion's Crescent Halberd", "neden": "eşya adı" },
+  { "ifade": "Champion's Crag Harness", "neden": "eşya adı" },
+  { "ifade": "Retired Arena Champion", "neden": "NPC unvanı" },
+  { "ifade": "Oil-Wrestling Grand Champion", "neden": "NPC unvanı" }
+ ],
+ "haric": ["kural-surumu.json", "altsinif-ad-istisna.json"]
+}

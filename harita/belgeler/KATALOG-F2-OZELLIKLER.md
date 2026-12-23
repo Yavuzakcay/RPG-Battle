@@ -38,7 +38,9 @@ Kaynak: "Kadim Yaratıklar ve Mücevher Ejderhası Kataloğu" PDF'i. İsimler bi
 5. **Multiattack:** Crushing Presence (DC 25 WIS, 1 dk Frightened) + 1 Bite + 2 Claw.
 6. **Bite:** +19, 3d10+10 delici + 3d8 kuvvet.
 7. **Claw:** +19, 3d8+10 kesici.
-8. **Continent Roar Breath (Recharge 5–6):** 120×20 ft hat. DC 26 CON; başarısızsa 15d8 kuvvet + 8d8 gök gürültüsü, 30 ft geri savrulma, Prone; başarıda yarı hasar. Altıgenler kalıcı **Çatlak Kaya** yüzeyine döner.
+8. **Continent Roar Breath (Recharge 5–6):** İki kip, ortak şarj (NEFES-IKI-KIP, kural sürümü 171). DC 26 CON; başarısızsa hasar, 30 ft geri savrulma, Prone; başarıda yarı hasar. Altıgenler kalıcı **Çatlak Kaya** yüzeyine döner. Alandaki herkes.
+   - **Işın:** 120×20 ft hat, 15d8 kuvvet + 8d8 gök gürültüsü.
+   - **Nefes:** 90 ft koni, 11d8 kuvvet + 6d8 gök gürültüsü.
 
 **Efsanevi Eylemler (3 puan/tur)**
 9. **Tail (1):** 25 ft erişim, 3d10+10 ezici + 20 ft itme.
@@ -77,7 +79,10 @@ Kaynak: "Kadim Yaratıklar ve Mücevher Ejderhası Kataloğu" PDF'i. İsimler bi
 8. **World-Breaker Bite:** +25, 6d12+13 delici + 6d10 kuvvet + 6d10 ışıltı.
 9. **Shaper Claw:** +25, 5d10+13 kesici + 4d10 kuvvet; hedefe 1 tur AC −3.
 10. **Landslide Tail:** +25, 5d12+13 ezici + 15 ft yarıçapta 40 ft savurma ve Prone.
-11. **Judgment Breath (Recharge 5–6):** 300×30 ft hat (ya da gökten 60 ft yarıçaplı dikey sütun). DC 32 CON; başarısızsa 30d10 kuvvet + 20d10 ışıltı, 0 HP'ye inen düşman atomlarına ayrılır; başarıda yarı. **Dost birimlere ve şehirlere sıfır zarar.**
+11. **Judgment Breath (Recharge 5–6):** İki kip, ortak şarj (NEFES-IKI-KIP, kural sürümü 171). DC 32 CON; başarısızsa hasar, 0 HP'ye inen düşman atomlarına ayrılır; başarıda yarı. **Dost birimlere ve şehirlere sıfır zarar.** Alandaki dostlar iyileşir (0 HP'deki de; ölü iyileşmez, kurtarma yok).
+   - **Işın:** 300×30 ft hat (ya da gökten 60 ft yarıçaplı dikey sütun), 30d10 kuvvet + 20d10 ışıltı; dosta 100 HP.
+   - **Nefes:** 225 ft koni, 22d10 kuvvet + 15d10 ışıltı; dosta 75 HP.
+   - **Ten Seals Breath (On Mühür Nefesi):** Kipleri, alanı, DC'si, kurtarması, hasarı ve 0 HP eki Judgment Breath ile aynı; dostları iyileştirmez. Şarjı Judgment Breath ile **ortak** (şarj başına ikisinden biri). Hedefin aleyhine her hasar türünden sayılır: herhangi bir türe zayıflığı varsa hasar iki kat (birden çok zayıflık olsa da bir kez), herhangi bir türe bağlı kurtarma dezavantajı bu kurtarmada da işler. Direnç ve bağışıklık nefesin gerçek türüne göre; önce direnç, sonra zayıflık.
 12. **Seal That Strips Darkness (1/Uzun Dinlenme):** 300 ft içindeki bir eserin ya da hedefin tüm lanetlerini siler. Hex zırhını parçalar, kılıcı Devrim Simgesi yapar, partiye Koruyucu Ejderha Mührü verir.
 
 **Efsanevi Eylemler (5 puan/tur)**
@@ -112,7 +117,8 @@ Kaynak: "Kadim Yaratıklar ve Mücevher Ejderhası Kataloğu" PDF'i. İsimler bi
 5. **Multiattack:** 1 Cosmic Beak + 2 Starfire Talons. İsabet alan hedef 1 tur **Star Mark** alır (görünmez olamaz, mesafe dezavantajı veremez, Konsantrasyon bonuslarını kaybeder).
 6. **Cosmic Beak:** +19, 3d10+10 delici + 4d8 Yıldız Alevi.
 7. **Starfire Talons:** +19, 3d8+10 kesici + 4d8 Yıldız Alevi.
-8. **Celestial Glide — Star Corridor (Recharge 5–6):** Fırsat saldırısız 120 ft düz hatta süzülür. 3 altıgen genişliğindeki koridorda düşmanlar DC 27 DEX atar; 14d10 Yıldız Alevi, başarıda yarı. Altıgenler 3 tur **Cosmic Phoenix Flame** yüzeyi olur: düşmanlara tur başı 4d8, dostları her tur başı 3d8+10 HP iyileştirir.
+8. **Celestial Glide — Star Corridor (Recharge 5–6):** Fırsat saldırısız 120 ft düz hatta süzülür. 3 altıgen genişliğindeki koridorda düşmanlar DC 27 DEX atar; 14d10 Yıldız Alevi, başarıda yarı. Altıgenler 3 tur **Cosmic Phoenix Flame** yüzeyi olur: düşmanlara tur başı 4d8, dostları her tur başı 3d8+10 HP iyileştirir. Şarjı **Star Flame Breath** ile ortak.
+   - **Star Flame Breath — Yıldız Alevi Nefesi (Recharge 5–6; NEFES-IKI-KIP, kural sürümü 171):** Anka yerinden oynamaz, yüzey bırakmaz; iki kip. **Işın:** 120 ft uzun, 15 ft geniş çizgi, 14d10 Yıldız Alevi. **Nefes:** 90 ft koni, 10d10 Yıldız Alevi. Yalnız düşmanlar DC 27 DEX atar, başarıda yarı; bu hasar **direnci ve bağışıklığı yok sayar**, zayıflık işler. Alandaki dostlar ışında 60, nefeste 45 HP iyileşir (kurtarma yok; iyileşme yasağı ve yaratık türü kısıtı tanımaz; 0 HP'deki kalkar) ve **bu savaşta ölmüş** dost aynı HP ile dirilir (kaybolmuş çağrı ve bedeni kalmayan dirilmez). Anka kendini iyileştirmez.
 
 **Efsanevi Eylemler (3 puan/tur)**
 9. **Ember Wing Flap (1):** 25 ft, 4d8 Yıldız Alevi + karanlık yüzey silme + 50 ft uçuş.

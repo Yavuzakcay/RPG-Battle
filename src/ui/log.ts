@@ -14,6 +14,7 @@ import { hexToFt } from '../rules/hexScale';
 import { skillLabel } from '../rules/skills';
 import { terrainOf } from '../map/terrain';
 import { getLang, t } from '../i18n';
+import { eventAttackName } from './attackLabel';
 import { spells } from '../data';
 import hazirla from '../../data/hazirla.json';
 import { SECENEK_ADI } from '../battle/girdapSurum';
@@ -30,7 +31,7 @@ function mindName(state: BattleState, jumperId: string): string {
 function saveLabel(state: BattleState, e: Extract<BattleEvent, { type: 'save_resolved' }>): string {
   if (e.label === MIND_SAVE_LABEL) return mindName(state, e.actorId);
   if (e.label.endsWith(DODGE_SAVE_SUFFIX)) return `${e.label.slice(0, -DODGE_SAVE_SUFFIX.length)}: ${t().battle.zihin.dodge}`;
-  return e.label;
+  return eventAttackName(state, e.actorId, e.label);
 }
 
 const TERRAIN_TEXT = terrainTable.satirlar as Array<{ id: string; tr: string; en: string }>;
@@ -283,7 +284,7 @@ export function describeEvent(event: BattleEvent, state: BattleState): string {
       if (hid(event.targetId)) return `${n(event.targetId)}: ${phrase(event.targetId, event.hpAfter)}.`;
       return L.hpAdjusted(n(event.targetId), event.hpAfter);
     case 'life_restored':
-      return L.lifeRestored(n(event.targetId), event.life === 'alive', event.label);
+      return L.lifeRestored(n(event.targetId), event.life === 'alive', event.label, event.hpAfter);
     case 'teleported':
       return L.teleported(n(event.actorId), event.label);
     case 'mounted':
@@ -435,7 +436,7 @@ export function describeEvent(event: BattleEvent, state: BattleState): string {
     case 'concentration_started':
       return L.concStart(n(event.actorId), event.spell);
     case 'area_used':
-      return L.area(n(event.actorId), event.label, event.sizeFt, L.shapeName[event.shape] ?? event.shape, event.targetIds.map(n).join(', '));
+      return L.area(n(event.actorId), eventAttackName(state, event.actorId, event.label), event.sizeFt, L.shapeName[event.shape] ?? event.shape, event.targetIds.map(n).join(', '));
     case 'summoned':
       return L.summoned(n(event.ownerId), event.spell, event.combatant.name, event.combatant.summon?.level ?? 0,
         event.combatant.summon?.turn === 'own', event.combatant.initiative);

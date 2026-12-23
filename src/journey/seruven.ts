@@ -30,6 +30,7 @@ import { moralDeltas, moralStatuses, reviveCaster, revivedStatus, type MoralReas
 import { MORAL } from '../rules/moral';
 import { addUse, changeCounts, choicesBound, fitChanges, pickChoiceFields, type ChoiceUse, type ChoiceWindow } from '../rules/levelChoices';
 import { blankCharacter, characterIssues, classScoped } from '../rules/builder';
+import { slottedSheet } from '../rules/advancement';
 import { kapiAnahtari, kapiDurumu, kapiOf, type KapiTuru } from './altSinifKapi';
 import { classesOf } from '../rules/mcHook';
 import { subclassLevel } from '../rules/classFeatures';
@@ -1046,7 +1047,8 @@ function setChoices(state: SeruvenState, cmd: Extract<SeruvenCommand, { type: 's
   // Başka sınıfa ait seçim (oluşturucu sessizce yok sayar; burada kayda girmesin).
   const scoped = classScoped(next);
   if (Object.keys(patch).some((k) => JSON.stringify(scoped[k as keyof CharacterSheet]) !== JSON.stringify(next[k as keyof CharacterSheet]))) return fail('Bu sınıfın seçimi değil.');
-  const fit = fitChanges(m.sheet.classId, changeCounts(m.sheet, next), choiceWindows(state), memberChoiceUse(state, m.id));
+  // Görev OLUSTURUCU-YUVA-HATASI: eski kayıttaki yuvasız seçimin düşmesi seçim değişikliği sayılmaz.
+  const fit = fitChanges(m.sheet.classId, changeCounts(slottedSheet(m.sheet), next), choiceWindows(state), memberChoiceUse(state, m.id));
   if (!fit.ok) return fail(`Bu seçim şimdi değiştirilemez: ${fit.key}.`);
   const before = new Set(choiceIssues(m.sheet));
   const fresh = choiceIssues(next).filter((x) => !before.has(x));

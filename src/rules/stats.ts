@@ -8,7 +8,7 @@ import type { Item } from '../data/types';
 import { ABILITIES, abilityModifier, proficiencyBonus, type Ability } from './abilities';
 import { isSkill, SKILLS, skillTable, type Skill } from './skills';
 import { classKit, gainedFeatures, optionTraining, packTraining, speedBonus, type ClassKit } from './classFeatures';
-import { applyIncreases, featEffects, sheetFeats, type Advancement } from './advancement';
+import { activeSheet, applyIncreases, featEffects, sheetFeats, type Advancement } from './advancement';
 import { lineageEtki, raceSpeed } from './lineage';
 import { findSubclass } from './subclasses';
 import { bonusesOf, type MagicInitiatePick } from './backgrounds';
@@ -74,6 +74,8 @@ export interface CharacterSheet {
   celestialAwakening?: string;
   /** Kuyruk AS1b: savaş sürümü < 71'de oluşan savaşçı için alt soy mekaniği kapalı (yalnız savaş kurulumu yazar; kayda girmez). */
   soyKapali?: true;
+  /** Görev OLUSTURUCU-YUVA-HATASI: seviye seçimleri yuvaya bakmadan sayılır (yalnız kural sürümü 104 ve altında MC öncesi görünüm); kayda yazılmaz. */
+  yuvaKapali?: true;
   /** Görev MAHSER-YOL-A: savaş kurulumunun yazdığı taban canavar puanları (yüksek olan kalır); kayda ve oluşturucuya girmez. */
   tabanPuanlari?: Scores;
   /** Kuyruk AS1a: Human ten tonu (`data/alt-soy-gorunum.json` `ten.tonlar`); kültürden bağımsız, yalnızca görünüm. */
@@ -301,7 +303,8 @@ function checkBackgroundBonuses(bonuses: Partial<Scores>): void {
  * artışları (ASI, feat) + sınıf özelliğinin kalıcı artışı (Primal Champion, Body and Mind). Eşyadan ("en az X"), büyüden ve süren
  * etkiden gelen artış yok. Eşyanın giyme şartı (`Item.requires`) buna bakar.
  */
-export function bareScores(sheet: CharacterSheet): Scores {
+export function bareScores(raw: CharacterSheet): Scores {
+  const sheet = activeSheet(raw);
   const bonuses = bonusesOf(sheet);
   checkBackgroundBonuses(bonuses);
   const base = {} as Scores;
@@ -465,7 +468,9 @@ function withSoySkills(skills: DerivedStats['skills'], modifiers: Scores, jack: 
   return out;
 }
 
-export function deriveStats(sheet: CharacterSheet): DerivedStats {
+export function deriveStats(raw: CharacterSheet): DerivedStats {
+  // Görev OLUSTURUCU-YUVA-HATASI: yuvaya oturmayan seçim yok sayılır (kayıtta kalsa da).
+  const sheet = activeSheet(raw);
   checkSkills(sheet);
   const race = getRace(sheet.raceId);
   const cls = getClass(sheet.classId);

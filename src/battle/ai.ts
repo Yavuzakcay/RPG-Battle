@@ -166,6 +166,8 @@ import aiRoles from '../../data/yz-roller.json';
 import { bonusPoolCands } from './ai/behaviors';
 import { aiStats, previewCommand } from './ai/preview';
 import { kalan100On } from './kalan100Surum';
+import { nefesSec } from './ai/nefesSec';
+import { sarjBekler } from './nefesKip';
 import { sheetFoe } from './create';
 import { yz121On } from './yz121Surum';
 import { kenarMi, yeniOzel } from './yeniImzaCore';
@@ -387,7 +389,7 @@ function gapYz(state: BattleState, a: Combatant, b: Combatant): number {
 function monsterCommands(actor: Combatant, targetId: string, mapped = false): Command[] {
   const ready = actor.attacks
     .map((a, i) => ({ a, i }))
-    .filter(({ a, i }) => a.damageDice !== undefined && !(a.recharge !== undefined && actor.rechargeUsed.includes(i)))
+    .filter(({ a, i }) => a.damageDice !== undefined && !sarjBekler(actor, i))
     // Haritalı savaşta alanlı saldırı (nefes, koni, çizgi) hedef altıgeniyle ayrıca seçilir (`areaAttack`; Görev R4).
     .filter(({ a }) => !(mapped && a.area));
   const breath = ready.filter(({ a }) => a.recharge !== undefined && a.save !== undefined);
@@ -1005,7 +1007,7 @@ function possessCommand(state: BattleState, actor: Combatant, foes: Combatant[])
   const spec = possessSpecOf(state, actor);
   if (!spec || actor.possessing) return null;
   const i = actor.attacks.findIndex((a) => a.name === spec.attack);
-  if (i < 0 || actor.rechargeUsed.includes(i)) return null;
+  if (i < 0 || sarjBekler(actor, i)) return null;
   const t = foes.filter((f) => !possessionProblem(state, actor, f, spec)).sort((a, b) => b.hp - a.hp || cmpCode(a.id, b.id))[0];
   return t ? { type: 'monster_attack', actorId: actor.id, targetId: t.id, attackIndex: i } : null;
 }
@@ -1307,7 +1309,7 @@ function multiPlanCommand(state: BattleState, actor: Combatant, foes: Combatant[
   const spec = multiSpecOf(state, actor);
   if (!spec || !actor.multiattack || !foes.length) return null;
   const idx = (n: string) => actor.attacks.findIndex((a) => a.name === n);
-  const ready = (n: string) => { const i = idx(n); const a = actor.attacks[i]; return a && !(a.recharge !== undefined && actor.rechargeUsed.includes(i)) ? a : undefined; };
+  const ready = (n: string) => { const i = idx(n); const a = actor.attacks[i]; return a && !sarjBekler(actor, i) ? a : undefined; };
   const inReach = (n: string, f: Combatant) => { const a = ready(n); return !!a && !a.area && reachOk(state, actor, f, atkReach(a)).ok; };
   const visible = new Set(foes.map((f) => f.id));
   const steps: MultiStep[] = [];
@@ -1408,8 +1410,17 @@ function areaAttack(state: BattleState, actor: Combatant): Command | null {
   const foes = foesOf(state, actor);
   if (foes.length === 0) return null;
   const visible = new Set(foes.map((f) => f.id));
+  const gruplar = new Set<string>();
   for (const [i, a] of actor.attacks.entries()) {
-    if (!a.area || !a.save || a.damageDice === undefined || (a.recharge !== undefined && actor.rechargeUsed.includes(i))) continue;
+    if (!a.area || !a.save || a.damageDice === undefined || sarjBekler(actor, i)) continue;
+    // Görev NEFES-IKI-KIP (171+): ortak şarjlı kipler ve eylemler birlikte değerlendirilir (hasar + iyileştirme en yüksek olan).
+    if (a.sarj) {
+      if (gruplar.has(a.sarj)) continue;
+      gruplar.add(a.sarj);
+      const cmd = nefesSec(state, actor, a.sarj, visible);
+      if (cmd && tryCmd(state, actor, cmd).ok) return cmd;
+      continue;
+    }
     // Multiattack'ın içindeki alanlı saldırı (Draconic Spirit) Multiattack'la yapılır.
     if (actor.multiattack && a.repeat > 0 && a.recharge === undefined) continue;
     // Görev KATALOG-F0: Faz 2'nin büyüttüğü alan (`areaScale`) aynı kaynaktan; faz bloğu yoksa veri alanı aynen.
