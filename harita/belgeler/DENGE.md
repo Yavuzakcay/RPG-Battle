@@ -2,6 +2,21 @@
 
 5. seviye 5 kişilik parti (Bor, Mira, Tavi, Sela, Kael), her senaryo 200 savaş, tohum 1–200, iki taraf da yapay zekâ ile. Komut: `npm run sim -- 200`. Hedef: parti galibiyeti %60–80. Canavar sayıları ve değerleri değiştirilmedi.
 
+## Not: YZ-DONUK-HAVA (2026-12-23, kural sürümü 173) — Ice Devil savaşları artık bitiyor
+
+Parti (15. seviye) + 2 Ice Devil, tohum 1–20, tur sınırı 40. Komut: `npx vite-node src/sim/donukHavaRun.ts -- 20 col,kale --parti standart` (`--kural-surumu 172` öncesi). Boş tur: yaratığın hiçbir hamle yapmadığı tur.
+
+| Parti, harita | Bitmeyen: önce (172) | yalnız motor düzeltmesi | sonra (173) | Boş tur: önce → sonra | Parti kazandı: önce → sonra |
+|---|---:|---:|---:|---|---|
+| standart, Çöl | 20/20 | 11/20 | 1/20 | %62,0 → %4,9 | 0 → 18 |
+| standart, Kale | 19/20 | 15/20 | 1/20 | %71,4 → %4,2 | 1 → 19 |
+| büyücü, Çöl | 3/20 | 1/20 | 0/20 | %36,5 → %2,7 | 17 → 20 |
+| büyücü, Kale | 8/20 | 0/20 | 0/20 | %34,1 → %2,2 | 12 → 20 |
+
+- Kalan iki savaş (Çöl 14, Kale 15) kilit değil: herkes her tur hamle yapıyor, Ice Devil duvarını yeniden kurdukça panel kırma uzuyor.
+- Karar süresi (Kale, büyücü partisi, 3 savaş): ortalama 34,7 → 35,9 ms, p95 124 → 128 ms, karar imzası aynı (`a863899b`); fark ölçüm gürültüsü. Kilitli yaratığın kararı ortalama 15–29 ms, en çok 250 ms.
+- Atalet kadrosu bu ölçümde yok; Mahşer oturumu birleşince yeniden ölçecek.
+
 ## Not: YZ-BAGISIKLIK (2026-12-22, kural sürümü 170) — boş saldırı bitti, Kara Malek kilidi AÇILMADI
 
 Kara Malek (`malek-kara`), `boss-hedef-buyulu`, Çöl gündüz (3 ft), Normal, tohum 1–20, tur sınırı 40. Aynı veri, yalnız kural sürümü farklı.

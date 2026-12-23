@@ -90,5 +90,12 @@
   "k161": {
     "_aciklama": "Görev BATIK-KILIT-161 (kural sürümü 161; yalnız yapay zekâ): menzilli tehditten kaçan yaralı yüzücü turunu art arda batikTur kez batık bitirdiyse o tur yüzeye çıkar, dövüşür ve yeniden dalmaz (batık düşman varken ve Dalgıç'ta sınır yok). k150.yerAltiTur'un su altı karşılığı.",
     "batikTur": 2
+  },
+  "k173": {
+    "_aciklama": "Görev YZ-DONUK-HAVA (kural sürümü 173; yalnız yapay zekâ, iki taraf; ai/kilit173.ts): yaratık art arda kilitTur tur hiçbir düşmana hasar verememiş ve yaklaşamamışsa hayatta kalacağı en ucuz yolu arar ve yolu kesen paneli (kendi tarafının duvarı dahil) kırar. panelFt: tam canlı bir duvar panelini kırmanın yol maliyeti (kalan can oranıyla). hasarFt: beklenen alan hasarı canının tamamı kadarsa yol maliyeti (oranla). aramaFt: en uzun yol.",
+    "kilitTur": 2,
+    "panelFt": 60,
+    "hasarFt": 240,
+    "aramaFt": 900
   }
 }
