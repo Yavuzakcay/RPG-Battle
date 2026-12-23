@@ -2,6 +2,13 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## Hafif doğrulama modu: check:harita ve check:ses yalnız gerektiğinde (2026-12-24, kullanıcı kararı)
+
+- **check:harita:** PR harita verisi/görseli, savaş ekranı ya da harita çizimi (`src/MapBattle.tsx`, `src/ui/`, `src/map/`, `harita/`, `public/maps/`) veya App/ekran yüklemesini değiştiriyorsa.
+- **check:ses:** PR ses kodu, `data/ses*.json` ya da `public/ses/` değiştiriyorsa.
+- **Diğer PR'larda atlanır,** raporda "atlandı (ilgisiz)" yazılır. Typecheck, dokunulan testler ve build aynen.
+- **Gece tam testinde** (GECE-TAM-TEST) ikisi de her zaman çalışır.
+
 ## ACILIS-YAZI: açılış ve ana menüde yeni "DICE & HEX" yazı görseli (2026-12-23; yalnız arayüz, sürümler aynı)
 
 - **Kaynak:** `assets-ham/logo/logo-yazi-draconic-tok.png` (yeşil zemin, depo dışı). `npm run logo` yazı katmanını artık bundan üretir: yeşil perde anahtarı (`keyGreen`, `src/ui/logoKey.ts`), kenardaki yeşil karışımı sökülür, `public/logo/acilis-yazi.webp` 1331×195, 81 kB (yeşil kalıntı 0).
@@ -12,8 +19,32 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Başka yer yok:** eski yazılı logo yalnız statik açılış karelerindeydi. Dungeondex vitrini zaten yazısız logoyu kullanır; ikon ve favicon kapsam dışı.
 - **Görüntüler:** `docs/sabah/acilis-yazi/`.
 
+## OZGUR-UYE: ayakta ve özgür üyesi kalmayan taraf yenilir (2026-12-23; kural sürümü 177, kayıt sürümü 44 aynı)
+
+- **Kullanıcı kararı değişti:** TARAF-KILIDI'nin (175) ek kurtarması kalktı, savaş biter. Gerekçe: büyülenen son üye kurtaramadığı her tur hasar alacaktı; karşı taraf ona saldırmıyor ve savaş yalnız uzuyor.
+- **Kural (ev kuralı, SRD'de yok):** karşı tarafın yönettiği üye asıl tarafını ayakta tutmaz. Ayakta ve özgür üyesi kalmayan taraf o anda yenilir. Hedefli savaşlarda hedeflerin önceliği aynı (`winnerOf`).
+- **Kapsam:** taraf değiştiren bütün yönetim etkileri: Dominate Beast/Person/Monster, Charm Person, Aboleth Dominate Mind, paket `kontrolEt`, zihin atlama. Ele geçirme kendi kuralında; Old Friend kılığı yönetim değil. Yöneten düşerse üye yeniden özgürdür.
+- **Mora:** partinin son özgür üyesine atlayınca savaşı yine o anda kazanır (174'teki gibi).
+- **Neden satırı:** günlükte ve sonuç ekranında "Ayakta özgür üye kalmadı" / "No free member left standing". Son durumdan hesaplanır (`ozgurUyesizBitti`); yeni olay alanı yok, kayıt sürümü bu yüzden aynı.
+- **Savaş sonu yazımı (sürümsüz hata düzeltmesi; Claude):** savaş, karakter karşı tarafın yönetimindeyken bitince canı ve kaynakları kâğıda yazılmıyordu; büyülenmiş düşmanın XP'si de sayılmıyordu. Artık asıl taraf ve asıl sahip okunur (`applyBattleResult`, `battleEnemyXp`, sonuç tablosu, Serüven kapı/çıkış ve keşif yürüyüşü).
+- **Sürüm:** 175–176 savaşları 175 kuralıyla, 174 ve altı eskisi gibi. SANCTUARY-HASARLI ile aynı sürüm, tek sabit `src/battle/s177Surum.ts`.
+- **Ölçüm** (`harita/belgeler/DENGE.md`): sıradan savaşta 177 ↔ 175, 60 savaşın 60'ı aynı. Mora, 30 savaş: parti galibiyeti 17, ortalama tur 10,3 (174 ile aynı).
+- **Doğrulama:** typecheck ve build temiz; `src` testleri (sim dışı) 698 dosya, 8033 geçti, 1 atlandı. `src/sim` testleri ve `check:harita` bu kayıt yazılırken sürüyordu.
+
+## SANCTUARY-HASARLI: SRD Sanctuary yalnız saldırıyı ve hasarlı büyüyü durdurur (2026-12-23; kural sürümü 177, kayıt sürümü 44 aynı)
+
+- **SRD 5.2.1 Sanctuary:** "with an attack roll or a damaging spell". Oyunda Hold Person, Command, Bane gibi hasarsız hedefli büyüler de korumaya takılıyordu; artık takılmıyor.
+- **Fark veride:** büyünün `effect.sanctuaryHasarli` bayrağı süren etkiye `sanctuary.yalnizHasarli` olarak yazılır. Bayrağı yalnız SRD büyüsü taşır; onu yapan canavar da aynı kaydı kullanır.
+- **Fettan'ın Taçlı Dokunulmazlık'ı aynen:** paket ilkeli `saldirmadanSave` bayraksızdır, zararlı her hedefli büyüyü sormaya devam eder. Testte 174 ile olayları birebir aynı.
+- **Hasarlı sayılanlar (Claude'un ölçütü, `hasarliBuyu`):** büyü hedefe kendisi hasar verebiliyorsa. Phantasmal Force (her tur 2d8) hasarlıdır. Bestow Curse ve Ray of Enfeeblement hasarlı değil: kendileri hasar vermez.
+- **Power Word Kill:** 12d12 hasar verdiği için SRD Sanctuary artık onu da sorar; 176'ya dek hiç sorulmuyordu. Taçlı Dokunulmazlık'ta sorulmamaya devam eder.
+- **Kurtarmayı bu tur kaçırmış saldıran** aynı korunana hasarsız büyü yapabilir.
+- **Sürüm numarası:** 176 Malek işine ayrılmış, bu yüzden 177. 176 ve altı aynen; Çöl, Kale, Mağara, Orman'da 160–175 imzaları (5 ft ve 3 ft, 128 imza) altınla aynı.
+- **Ölçüm:** sıradan 60 savaşın 60'ı 175 ile aynı; Fettan 30 savaşta fark yok (parti 10, bitmeyen 0).
+
 ## TARAF-KILIDI: özgür üyesi kalmayan taraf her tur yeniden kurtarma atar (2026-12-23; kural sürümü 175, kayıt sürümü 44 aynı)
 
+- **Yerini OZGUR-UYE aldı:** bu kural yalnız 175 ve 176 sürümlü savaşlarda geçerli.
 - **Belirti:** bir tarafın ayaktaki son üyesi Dominate ya da Charm Person ile karşı tarafa geçince savaş bitmiyordu. `winnerOf` onu asıl tarafında ayakta sayıyor, yapay zekâ dost görüyordu; iki taraf da turunu boş geçiyordu (Dominate'te 10 tur, Charm Person'da 1 saat).
 - **Kural (kullanıcı kararı; ev kuralı, SRD'de yok):** bir tarafın ayakta ve özgür üyesi kalmamışsa, karşı tarafın yönettiği her üyesi kendi turunun sonunda yönetim etkisinin kurtarmasını yeniden atar. Başarırsa etki biter, asıl tarafına döner, savaş sürer. Kurtulana dek yinelenir. Önceki "ayakta sayma" önerisi uygulanmadı.
 - **Aynı yetenek ve DC, olağan avantaj/dezavantaj:** etkinin öbür tekrar kurtarmalarıyla aynı hesap, büyülerde Magic Resistance dahil. Dominate ve Charm Person'ın "büyücü ya da dostları onunla dövüşüyorsa avantajlı" kuralı burada yok: kilitte kimse onunla dövüşmez (Claude'un yorumu; kullanıcı kabul etti, 2026-12-23).
