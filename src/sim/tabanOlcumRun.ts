@@ -1,15 +1,16 @@
 /**
  * Görev MAHSER-YOL-A PR2: canavar tabanlı kâğıt boss fikstürlerinin ölçümü (oyun verisi değil; 16 kayıt PR3'te).
  * `npx vite-node src/sim/tabanOlcumRun.ts -- [savaş] [--id cebin,hodbin,yavuz,duru] [--seviye 20] [--parti standart] [--tohum N] [--tabansiz] [--iz] [--satir mahser-hodbin,mahser-yavuz]`
+ * `--yavas N`: en yavaş N kararın süresi hangi adaydan geliyor (kararı yeniden kurup adayları tek tek önizler; yalnız ölçüm).
  * Çıktı: bossun karar süresi (telefon bütçesi `data/yapay-zeka.json` `butce`), kullandığı eylemler ve Elmas Kabuk "zırh" satırı.
  */
 import { smiteOlayi } from '../battle/elmasKabuk';
 import simBoss from '../../data/sim-boss.json';
 import { isKagitKey, kagitSheet } from '../app/sheetFoe';
-import { aiStats, resetAiStats } from '../battle/ai/preview';
+import { aiStats, previewCommand, resetAiStats } from '../battle/ai/preview';
 import aiData from '../../data/yapay-zeka.json';
 import { createMapBattle, planParticipants } from '../app/setup';
-import { currentActorId, execute, type Command } from '../battle';
+import { currentActorId, execute, type BattleState, type Command } from '../battle';
 import { chooseCommand, scoredCandidates } from '../battle/ai';
 import type { BossProfil } from '../battle/bossProfil';
 import { getMonster, loadClassData, loadMonsters } from '../data';
@@ -28,6 +29,7 @@ const level = Number(opt('--seviye', '20'));
 // PR3: `--satir mahser-hodbin,…` data/sim-boss.json satırının kadrosu (kâğıt boss + refakatçi) ve `--parti` (yoksa k18-fighter, 4 kişi).
 const satirlar = opt('--satir', ''); const parti = opt('--parti', satirlar ? 'k18-fighter' : 'standart');
 const ilk = Number(opt('--tohum', '1'));
+const yavasN = Number(opt('--yavas', '0'));
 const tabansiz = args.includes('--tabansiz'); const iz = args.includes('--iz'); args = args.filter((x) => !x.startsWith('--'));
 const runs = Number(args[0] ?? 5) || 5;
 
@@ -49,6 +51,8 @@ for (const satir of satirlar ? satirlar.split(',') : ids) {
   const f = kagitSh ? { parti, sinif: kagitSh.classId, profil: kagitSh.bossProfili! } as (typeof F)[string] : F[id];
   if (!f) throw new Error(`--id ${Object.keys(F).join(',')}`);
   const sheet = kagitSh ?? { ...partyAt(level, f.parti).find((s) => s.classId === f.sinif)!, name: id, ...(f.alt ? { subclassId: f.alt } : {}), ...(tabansiz ? {} : { bossProfili: f.profil }) };
+  const yavas: Array<{ ms: number; st: BattleState; cmd: Command; seed: number }> = [];
+  const etiket = (c: Command): string => { const x = c as { spellName?: string; feature?: string; abilityId?: string; slotLevel?: number }; return `${c.type}${x.spellName ? `:${x.spellName}` : x.feature ? `:${x.feature}` : x.abilityId ? `:${x.abilityId}` : ''}`; };
   const sure: number[] = []; const hepsi: number[] = []; const eylem: Record<string, number> = {};
   let saldiri = 0; let iska = 0; let isabet = 0; let sifir = 0; let ham = 0; let kesilen = 0; let islenen = 0; let muaf = 0; let kazanan = 0; let tur = 0; let sonSifir = false;
   for (let seed = ilk; seed < ilk + runs; seed++) {
@@ -67,6 +71,7 @@ for (const satir of satirlar ? satirlar.split(',') : ids) {
         if (puan) { const q = st.combatants[bid]!; console.log('   DURUM', q.hp, JSON.stringify(q.pos), q.altitudeFt ?? 0, q.conditions.join(), (q.effects ?? []).map((e) => e.name).join('|'), 'alan:', (st.map?.zones ?? []).map((z) => `${z.name}:${z.side}:${z.hexes.length}`).join('|')); }
         if (puan && cmd.type !== 'end_turn') for (const q of scoredCandidates(st, st.combatants[bid]!).scored.slice(0, 40)) console.log('     ', q.score.toFixed(1), JSON.stringify(q.cmd).slice(28, 130), JSON.stringify(Object.fromEntries(Object.entries(q.parts).map(([k, v]) => [k, Math.round(v as number * 10) / 10]))));
         sure.push(ms);
+        if (yavasN) { yavas.push({ ms, st, cmd, seed }); yavas.sort((q, w) => w.ms - q.ms); yavas.length = Math.min(yavas.length, yavasN); }
         const x = cmd as { type: string; option?: unknown; feature?: string; spellName?: string; abilityId?: string };
         const hd = cmd as { targetId?: string; targetIds?: string[] };
         const dost = [hd.targetId, ...(hd.targetIds ?? [])].some((q) => !!q && q !== bid && st.combatants[q]?.side === 'enemies') ? '→dost' : '';
@@ -106,6 +111,18 @@ for (const satir of satirlar ? satirlar.split(',') : ids) {
   console.log(`${satirlar ? satir : id}: ${runs} savaş, parti kazandı ${kazanan}, ort. tur ${(tur / runs).toFixed(1)} | boss kararı ${sure.length}, ort ${ort.toFixed(1)} ms (telefon ${(ort * B.telefonCarpan).toFixed(0)} / ${B.ortMs}), p95 ${p95.toFixed(0)} ms (telefon ${(p95 * B.telefonCarpan).toFixed(0)}), en uç ${max.toFixed(0)} ms (telefon ${(max * B.telefonCarpan).toFixed(0)} / ${B.tekMs})`);
   const genel = hepsi.reduce((n, x) => n + x, 0) / Math.max(1, hepsi.length);
   console.log(`  savaş geneli (bütün yaratıklar): karar ${hepsi.length}, ort ${genel.toFixed(1)} ms (telefon ${(genel * B.telefonCarpan).toFixed(0)} / ${B.ortMs})`);
+  for (const y of yavas) {
+    // Kopya durum: önizleme önbelleği duruma bağlı, her ölçüm sıfırdan.
+    const sicak = { ...y.st }; const tk = performance.now(); chooseCommand(sicak); const isinmis = performance.now() - tk;
+    const bosta = { ...y.st }; const t0 = performance.now(); const { scored } = scoredCandidates(bosta, bosta.combatants[currentActorId(bosta)]!); const toplam = performance.now() - t0;
+    const grup = new Map<string, { ms: number; n: number }>();
+    for (const q of scored) {
+      const kopya = { ...y.st }; const t1 = performance.now(); previewCommand(kopya, q.cmd); const ms = performance.now() - t1;
+      const g = grup.get(etiket(q.cmd)) ?? { ms: 0, n: 0 }; g.ms += ms; g.n++; grup.set(etiket(q.cmd), g);
+    }
+    const sirali = [...grup].sort((q, w) => w[1].ms - q[1].ms).slice(0, 5).map(([k, g]) => `${k} ${g.ms.toFixed(0)} ms (${g.n} aday)`).join(', ');
+    console.log(`  YAVAS tohum ${y.seed} tur ${y.st.round}: ${y.ms.toFixed(0)} ms (telefon ${(y.ms * B.telefonCarpan).toFixed(0)}), seçilen ${etiket(y.cmd)}; aynı karar ısınmış ${isinmis.toFixed(0)} ms (telefon ${(isinmis * B.telefonCarpan).toFixed(0)}), aday puanlama ${toplam.toFixed(0)} ms, ${scored.length} aday; önizleme: ${sirali}`);
+  }
   console.log(`  eylemler: ${Object.entries(eylem).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${k} ${n}`).join(', ')}`);
   if (f.profil.elmasKabuk) console.log(`  zırh: ıskalama ${yuzde(iska, saldiri)} (${iska}/${saldiri}), sıfırlanan isabet ${yuzde(sifir, isabet)} (${sifir}/${isabet}), kesilen hasar ${yuzde(ham - islenen, ham)} (eşik ${kesilen}, toplam ham ${ham}, işlenen ${islenen}); süregelen/aura/zemin ${muaf}`);
 }
