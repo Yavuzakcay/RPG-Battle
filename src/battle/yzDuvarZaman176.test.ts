@@ -177,3 +177,13 @@ describe('Time Stop', () => {
     expect(zamanda(s, s.combatants.B!)).toBe(false);
   });
 });
+
+describe('hız ekleri kararı değiştirmez', () => {
+  it('Careful Spell: boss kendi Fireball alanının içindeyken 175 ile aynı alan büyüsü (alan ön süzgeci dostu saymaz)', () => {
+    const buyucu = { ...ak, traits: ['mm-careful'], spellNames: ['Fireball'], spellSlots: [0, 0, 3, 0, 0, 0, 0, 0, 0], resources: {}, paket: undefined, bossProfil: { ...ak.bossProfil!, yz: undefined } } as unknown as Combatant;
+    const yakin: Array<[Combatant, Offset]> = [[okcu('P1'), H(8, 6)], [okcu('P2'), H(8, 8)]];
+    const karar = (v: number) => chooseCommand(alan(v, buyucu, yakin, H(7)));
+    expect(karar(175)).toMatchObject({ type: 'cast_spell', spellName: 'Fireball' });
+    expect(karar(V)).toEqual(karar(175));
+  });
+});

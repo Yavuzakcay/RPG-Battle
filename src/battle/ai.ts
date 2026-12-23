@@ -485,18 +485,16 @@ function partyOptions(actor: Combatant, target: Combatant, state?: BattleState):
 const azDusman = (state: BattleState, actor: Combatant, foes: Combatant[], yer: Pick<Combatant, 'size' | 'pos'>, boyFt: number): boolean =>
   boss176(state, actor) && foes.filter((f) => f.pos && gap(state, yer, f) <= Math.floor(ftToHex(boyFt, state)) + 1).length < 2;
 /**
- * Görev YZ-DUVAR-ZAMAN (hız; karar aynı, boss profilli kâğıt): noktadan çıkan alan büyüsü bu altıgende `areaSpell` koşulunu (en az iki
- * düşman, hiç dost yok) yalnız geometriyle karşılamıyor mu. Yer taraması aynı büyüyü her altıgenden baştan sona yapıyordu.
+ * Görev YZ-DUVAR-ZAMAN (hız; karar aynı, boss profilli kâğıt): noktadan çıkan alan büyüsü bu altıgende `areaSpell` koşulunu yalnız
+ * geometriyle karşılamıyor mu: alana giren karşı taraf ikiden az (kesin üst sınır; görülmeyen ve masum da sayılır). Alandaki dosta
+ * bakılmaz: Careful Spell, irtifa ya da görüş onu koruyabilir, kararı motor verir.
  */
 function bosAlan(state: BattleState, actor: Combatant, s: Spell, aim: Offset): boolean {
-  if (!state.map || !boss176(state, actor) || s.area?.origin !== 'point' || s.area.shape === 'wall' || actor.traits?.includes('sculpt-spells')) return false;
+  if (!state.map || !boss176(state, actor) || s.area?.origin !== 'point' || s.area.shape === 'wall') return false;
   const m = mechanicsAt(state, s);
   if (m.freeShape || m.cloud || m.multiPoint) return false;
   const p = pickArea(state, actor, areaOfMechanics(m, s.area) ?? s.area, s.rangeFt, aim, 'büyü');
-  if ('ok' in p) return true;
-  let n = 0;
-  for (const { c } of p.reached) { if (c.side === actor.side) return true; if (!c.civilian) n++; }
-  return n < 2;
+  return 'ok' in p || p.reached.filter(({ c }) => c.side !== actor.side).length < 2;
 }
 
 /**
@@ -505,6 +503,7 @@ function bosAlan(state: BattleState, actor: Combatant, s: Spell, aim: Offset): b
  */
 function areaSpell(state: BattleState, actor: Combatant, foes: Combatant[]): Command | null {
   const usable = castable(actor).filter((x) => x.area && x.mechanics.damage && (state.map || x.mechanics.lingering === 'aura'));
+  const karsi = Object.values(state.combatants).filter((c) => c.side !== actor.side);
   for (const s of usable.sort((a, b) => b.level - a.level)) {
     // Yaratıktan çıkan koni ve çizgi (Görev R4): en çok düşmanı kapsayan, dost vurmayan yön. Noktadan çıkan alan
     // (Fireball, Acid Splash) eskisi gibi aşağıda düşmanların altıgenine (akıllı nokta araması kapalı; DECISIONS.md).
@@ -535,7 +534,7 @@ function areaSpell(state: BattleState, actor: Combatant, foes: Combatant[]): Com
       const cmd: Command = state.map
         ? { type: 'cast_spell', actorId: actor.id, spellName: s.name, targetHex: f.pos as Offset }
         : { type: 'cast_spell', actorId: actor.id, spellName: s.name };
-      if (f.pos && s.area?.origin === 'point' && s.area.shape !== 'wall' && azDusman(state, actor, foes, f, s.area.sizeFt)) continue;
+      if (f.pos && s.area?.origin === 'point' && s.area.shape !== 'wall' && azDusman(state, actor, karsi, f, s.area.sizeFt)) continue;
       if (f.pos && bosAlan(state, actor, s, f.pos)) continue;
       const r = tryCmd(state, actor, cmd);
       if (!r.ok) continue;
