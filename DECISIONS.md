@@ -2,6 +2,13 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## ALTSINIF-GORUNEN-AD: oyuncu metninde SRD alt sınıf adı yok (2026-12-22; yalnız metin, sürümler aynı)
+
+- **Kural:** alt sınıfın oyuncuya görünen adı yalnız alt sınıf kaydının `name.tr` / `name.en`'inden gelir (`icerik/ek-*.json`). SRD adı farklıysa oyuncu metnine yazılmaz.
+- **Değişen:** Dungeondex'te 11 sınıfın Subclass açıklaması ("Örnek alt sınıf: <görünen ad>."; Fighter önceki işte), Game Master panelinde Mindless Rage, Wholeness of Body, Supreme Sneak ve Nature's Ward satırları (TR ve EN), savaşta Horde Breaker ipucu (TR).
+- **Aynı kalan:** kimlikler, büyü, eşya, canavar gücü ve özellik adları (Hunter's Mark, Primal Champion, Life Domain Spells…), NPC unvanları. EN adı SRD ile aynı olan dört alt sınıf (Path of the Berserker, Circle of the Land, Hunter, Thief) EN'de aynı görünür.
+- **Test:** `src/data/altsinifGorunenAd.test.ts` veri, paket ve arayüz metinlerini TR/EN tarar; istisnalar gerekçesiyle `data/altsinif-ad-istisna.json`.
+
 ## OLUSTURUCU-YUVA-HATASI: seviye yuvasına uymayan seçim (2026-12-22; kural sürümü 171 ve kayıt sürümü 44 aynı)
 
 - **Kapsam:** karakter oluşturucu, karakter denetimi ve kâğıdın türetilmesi. Savaş kuralları, canavar verisi ve alt sınıf mekanikleri aynı; kâğıttan savaşçı kurulurken (`create.ts`) yalnız geçersiz seçim süzülür.

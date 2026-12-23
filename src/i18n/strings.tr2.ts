@@ -1430,7 +1430,7 @@ export const TR_EXTRA = {
     fissureClimb: 'Tırman: yarıktan yukarı tırman (her 5 ft 2 altıgen hareket); dibe ulaşınca bitişik bir zemin altıgenine çık.',
     unpossess: 'Bedeni bırak: ele geçiren bedenden çıkar (bonus eylem) ve 5 ft içinde boş bir altıgende belirir; beden asıl tarafına döner, bu savaş boyunca o ele geçirene bağışık. Ghost Possession.',
     steady: 'Steady Aim: bonus eylem, bu tur hareket etmediysen. Bu tur sonraki saldırın avantajlı; hızın tur sonuna dek 0. Rogue.',
-    horde: 'Horde Breaker: turda bir kez, bu tur saldırdığın yaratığın 5 ft yakınındaki başka bir yaratığa aynı silahla ek saldırı. Hunter.',
+    horde: 'Horde Breaker: turda bir kez, bu tur saldırdığın yaratığın 5 ft yakınındaki başka bir yaratığa aynı silahla ek saldırı. Avcı.',
     'ranger:tireless': 'Tireless: Magic eylemi, 1d8 + WIS geçici HP. WIS kadar kullanım, uzun dinlenmede dolar.',
     'ranger:natures-veil': 'Nature\'s Veil: bonus eylem, sonraki turunun sonuna dek Invisible. WIS kadar kullanım, uzun dinlenmede dolar.',
     'paladin:lay-on-hands': 'Lay On Hands: bonus eylem, dokunuş. Havuzdan (5 × seviye) eksik HP kadar iyileştirir; durumu varsa aynı dokunuşta her durum için 5 puanla Poisoned (14. seviyede Restoring Touch durumları) da kaldırır. Uzun dinlenmede dolar.',
