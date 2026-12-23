@@ -1091,6 +1091,7 @@ export const TR_EXTRA = {
     mindOpening: (by: string, target: string, ok: boolean, power: string): string => (ok ? `Açılış · ${power} (bonus eylem): savaş başlar başlamaz ${by} ${target} zihnine atladı; ${target} onun yönetiminde başlıyor.` : `Açılış · ${power} (bonus eylem): ${by} savaş başında ${target} zihnine uzandı, ${target} direndi; ${by} bedeninde kaldı.`),
     mindJump: (by: string, target: string, ok: boolean, power: string): string => (ok ? `${power}: ${by} ${target} zihnine atladı; ${target} onun yönetiminde, kendi dostlarına saldırır.` : `${power}: ${target} ${by} karşısında direndi, zincir kesildi.`),
     mindWindow: (by: string, host: string, power: string): string => `${power}: ${by} ${host} zihninden devam ediyor (Attack eylemi ve hareket).`,
+    tarafKilidi: (ad: string, parti: boolean): string => `${ad} (yeniden kurtarma: ${parti ? 'partinin' : 'düşmanın'} ayakta ve özgür üyesi kalmadı)`,
     mindReturned: (by: string, host: string, reason: string, power: string): string => `${power}: ${by} zihni bedenine döndü (${({ hp0: `${host} düştü`, gone: `${host} ayrıldı`, down: 'beden düştü', leave: 'konağı bıraktı' } as Record<string, string>)[reason] ?? reason}).`,
     finishedRetreat: (party: boolean): string => (party ? 'Savaş bitti: düşmanlar haritadan ayrıldı.' : 'Savaş bitti: parti haritadan ayrıldı.'),
     finished: (party: boolean): string => (party ? 'Savaş bitti: parti kazandı.' : 'Savaş bitti: düşmanlar kazandı.'),

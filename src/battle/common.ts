@@ -10,6 +10,7 @@ import { globalRule } from './ruleControl';
 import { controlConditions, isPossessedBody, POSSESS_FLOOR, possessorDisabled } from './possessionCore';
 import { mountSkipsTurn } from './binekMb2';
 import { mindJumperOf, zihinHitTarget } from './zihinCore';
+import { tarafKilidiOn } from './tarafKilidiSurum';
 import type { BattleEvent, BattleState, Combatant, CommandContext } from './types';
 
 export interface Failure {
@@ -96,6 +97,15 @@ export function civiliansAlive(state: BattleState): number {
   return Object.values(state.combatants).filter((c) => c.civilian && c.hp > 0).length;
 }
 
+/** Asıl tarafını ayakta tutan üye mi (`winnerOf`; TARAF-KILIDI aynı üyeleri sayar)? */
+export const tarafiTutar = (state: BattleState, c: Combatant): boolean =>
+  !c.civilian && !c.summon && (!c.offFloor || c.offFloor === POSSESS_FLOOR) && !isPossessedBody(c)
+  // Görev ZIHIN-ATLAMA-1 (116): zihninde bir zihin atlayan olan konak tarafını ayakta tutmaz (ele geçirilmiş beden gibi).
+  // Görev TARAF-KILIDI (175+): tutar; savaş hemen bitmez, konak her tur sonunda yeniden kurtarma atar.
+  && (tarafKilidiOn(state) || !mindJumperOf(state, c)) && !(c.asleep && !c.group) && (c.hp > 0 || !!c.regenPending)
+  // KARAR101 (101+, SRD Knocking Out): bayıltılan (1 HP, Unconscious) yenilmiş sayılır (SRD savaş sonunu tanımlamıyor; karar).
+  && !c.knockedOut;
+
 /**
  * Bir taraf tamamen düştüyse kazananı döndürür. Masumlar partiyi ayakta tutmaz. Masumların
  * ölümü bilgi amaçlıdır (GM hikâyede işler); yalnızca GM'in açtığı sıkı kuralda hayatta kalan
@@ -105,11 +115,7 @@ export function winnerOf(state: BattleState): 'party' | 'enemies' | null {
   // Uyuyan ejderha: uyanık düşmanlar yenilince parti kazanır (ejderha uyurken sıvışılır). Çağrılmış yaratıklar
   // (Görev R3) tarafı ayakta tutmaz. Uyuyan grup üyesi (Görev S4) ayakta sayılır: uyanabilir.
   const alive = (side: 'party' | 'enemies') =>
-    Object.values(state.combatants).some((c) => (c.allegiance?.side ?? c.side) === side && !c.civilian && !c.summon && (!c.offFloor || c.offFloor === POSSESS_FLOOR) && !isPossessedBody(c)
-      // Görev ZIHIN-ATLAMA-1 (116): zihninde bir zihin atlayan olan konak tarafını ayakta tutmaz (ele geçirilmiş beden gibi).
-      && !mindJumperOf(state, c) && !(c.asleep && !c.group) && (c.hp > 0 || c.regenPending)
-      // KARAR101 (101+, SRD Knocking Out): bayıltılan (1 HP, Unconscious) yenilmiş sayılır (SRD savaş sonunu tanımlamıyor; karar).
-      && !c.knockedOut);
+    Object.values(state.combatants).some((c) => (c.allegiance?.side ?? c.side) === side && tarafiTutar(state, c));
   const objective = state.map?.objective;
   if (objective?.strict && civiliansAlive(state) < objective.needed) return 'enemies';
   // Görev S3: hedefler (varsa) önce; düşmanların hepsi düşünce yine parti kazanır, parti düşünce düşman.

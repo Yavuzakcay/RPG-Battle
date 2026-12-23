@@ -1481,6 +1481,7 @@ export const en: Strings = {
     mindOpening: (by: string, target: string, ok: boolean, power: string): string => (ok ? `Opening · ${power} (bonus action): as the battle begins, ${by} leapt into ${target}'s mind; ${target} starts under their control.` : `Opening · ${power} (bonus action): as the battle begins, ${by} reached for ${target}'s mind; ${target} resisted and ${by} stays in their own body.`),
     mindJump: (by: string, target: string, ok: boolean, power: string): string => (ok ? `${power}: ${by} leapt into ${target}'s mind; ${target} now serves them and attacks its own allies.` : `${power}: ${target} resisted ${by}, the chain breaks.`),
     mindWindow: (by: string, host: string, power: string): string => `${power}: ${by} continues from ${host}'s mind (Attack action and movement).`,
+    tarafKilidi: (ad: string, parti: boolean): string => `${ad} (repeated save: ${parti ? 'the party has' : 'the enemies have'} no free member left standing)`,
     mindReturned: (by: string, host: string, reason: string, power: string): string => `${power}: ${by}'s mind returned to their body (${({ hp0: `${host} fell`, gone: `${host} left`, down: 'body fell', leave: 'left the host' } as Record<string, string>)[reason] ?? reason}).`,
     finishedRetreat: (party: boolean): string => (party ? 'Battle over: the enemies left the battlefield.' : 'Battle over: the party left the battlefield.'),
     finished: (party: boolean) => (party ? 'Battle over: the party won.' : 'Battle over: the enemies won.'),
