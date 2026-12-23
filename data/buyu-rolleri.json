@@ -1,0 +1,72 @@
+{
+  "_aciklama": "Görev ONERI-ROL: oluşturucunun büyü önerisi (yalnız öneri; kural ve kayıt değişmez; src/screens/spellReco.ts). Her büyünün tek ana kullanım alanı mekanik veriden türetilir; `ezme` yalnız türetmenin yanıldığı büyüler (büyü kimliği → rol). Roller: tekHedefHasar, alanHasar, kontrol, iyilestirme, savunma, guclendirme, zayiflatma, hareket, cagirma, tepki, yardimci. `sira` seviyeli, `cantripSirasi` cantrip önerisinde sınıfın rol sırası (yoksa `genel`; yazılmayan rol sona). `konsantrasyonPayi`: seçilenlerin en çok bu oranı konsantrasyonlu; `rolPayi`: başka rolde aday varken bir rolün en çok payı; `seviyeEk`: birden çok seviyede slotu olan büyücüde bir seviyeden en çok (o seviyenin slot sayısı + bu) büyü (kitapta orantılı), böylece tek slotluk en üst seviyeye yığılmaz. `kademe`: büyünün savaştaki gücü ve oyundaki durumu (3 vazgeçilmez, 2 iyi, 1 durumsal, 0 salt yardımcı; savaş dışı büyü yazılmaz, hepsinden sonra gelir): rol turunda önce kademe, sonra seviye, sonra buyuOnceligi; kademe 2–3 aday varken kademe 1 seçilmez. `cekirdek`: hak ve seviye yetince sırayla önce seçilenler. `kosul`: büyü yalnız koşul tutunca önerilir (zirhsiz: zırh yok ve sınıfın zırhsız AC'si daha iyi değil).",
+  "konsantrasyonPayi": 0.5,
+  "rolPayi": 0.5,
+  "seviyeEk": 1,
+  "kademe": {
+    "3": [
+      "fire-bolt", "eldritch-blast", "sacred-flame", "vicious-mockery", "produce-flame", "shield", "mage-armor", "bless", "healing-word", "guiding-bolt",
+      "hex", "hunters-mark", "divine-smite", "faerie-fire", "dissonant-whispers", "misty-step", "web", "spiritual-weapon", "aid", "moonbeam", "spike-growth",
+      "fireball", "counterspell", "haste", "slow", "hypnotic-pattern", "spirit-guardians", "revivify", "call-lightning", "conjure-animals",
+      "greater-invisibility", "banishment", "polymorph", "wall-of-fire", "death-ward", "conjure-woodland-beings", "summon-dragon", "cone-of-cold",
+      "flame-strike", "hold-monster", "mass-cure-wounds", "wall-of-force", "animate-objects", "chain-lightning", "disintegrate", "heal", "mass-suggestion",
+      "fire-storm", "forcecage", "dominate-monster", "holy-aura", "maze", "power-word-stun", "sunburst", "mass-heal", "meteor-swarm", "prismatic-wall",
+      "shapechange", "true-polymorph"
+    ],
+    "2": [
+      "ray-of-frost", "shocking-grasp", "acid-splash", "poison-spray", "chill-touch", "shillelagh", "guidance", "resistance", "starry-wisp",
+      "sorcerous-burst", "spare-the-dying", "burning-hands", "magic-missile", "sleep", "thunderwave", "chromatic-orb", "find-familiar", "hideous-laughter",
+      "bane", "command", "cure-wounds", "inflict-wounds", "shield-of-faith", "divine-favor", "searing-smite", "entangle", "hellish-rebuke", "heroism",
+      "ensnaring-strike", "grease", "ice-knife", "sanctuary", "scorching-ray", "shatter", "mirror-image", "invisibility", "hold-person", "flaming-sphere",
+      "heat-metal", "blindness-deafness", "lesser-restoration", "shining-smite", "barkskin", "find-steed", "silence", "phantasmal-force", "suggestion",
+      "warding-bond", "lightning-bolt", "fly", "fear", "stinking-cloud", "blink", "dispel-magic", "mass-healing-word", "plant-growth", "sleet-storm",
+      "beacon-of-hope", "blight", "charm-monster", "dimension-door", "ice-storm", "stoneskin", "vitriolic-sphere", "aura-of-life", "black-tentacles",
+      "confusion", "conjure-minor-elementals", "fire-shield", "resilient-sphere", "giant-insect", "guardian-of-faith", "insect-plague", "cloudkill",
+      "greater-restoration", "dominate-person", "telekinesis", "wall-of-stone", "contagion", "arcane-hand", "conjure-elemental", "blade-barrier",
+      "circle-of-death", "conjure-fey", "eyebite", "flesh-to-stone", "freezing-sphere", "globe-of-invulnerability", "harm", "irresistible-dance", "sunbeam",
+      "wall-of-ice", "wall-of-thorns", "conjure-celestial", "delayed-blast-fireball", "divine-word", "finger-of-death", "prismatic-spray", "reverse-gravity",
+      "befuddlement", "incendiary-cloud", "mind-blank", "power-word-heal", "power-word-kill", "storm-of-vengeance", "time-stop", "weird", "wish"
+    ],
+    "1": [
+      "true-strike", "ray-of-sickness", "charm-person", "protection-from-evil-and-good", "false-life", "longstrider", "fog-cloud", "animal-friendship",
+      "color-spray", "expeditious-retreat", "jump", "feather-fall", "blur", "darkness", "acid-arrow", "magic-weapon", "levitate", "mind-spike",
+      "ray-of-enfeeblement", "enlarge-reduce", "gust-of-wind", "calm-emotions", "flame-blade", "see-invisibility", "alter-self", "dragons-breath",
+      "pass-without-trace", "protection-from-poison", "spider-climb", "vampiric-touch", "bestow-curse", "protection-from-energy", "remove-curse",
+      "animate-dead", "gaseous-form", "wind-wall", "water-walk", "daylight", "phantom-steed", "phantasmal-killer", "compulsion", "freedom-of-movement",
+      "dominate-beast", "faithful-hound", "control-water", "dispel-evil-and-good", "mislead", "antilife-shell", "tree-stride", "true-seeing", "arcane-sword",
+      "etherealness", "plane-shift", "antimagic-field", "earthquake"
+    ],
+    "0": [
+      "light", "dancing-lights", "continual-flame", "darkvision", "stone-shape", "modify-memory", "passwall", "glibness"
+    ]
+  },
+  "cekirdek": {
+    "wizard": ["fire-bolt", "shield", "mage-armor", "misty-step", "fireball", "counterspell"],
+    "sorcerer": ["fire-bolt", "shield", "misty-step", "fireball", "counterspell", "haste"],
+    "warlock": ["eldritch-blast", "hex", "hellish-rebuke", "misty-step", "counterspell", "hypnotic-pattern"],
+    "cleric": ["sacred-flame", "bless", "healing-word", "guiding-bolt", "spiritual-weapon", "spirit-guardians", "revivify"],
+    "druid": ["produce-flame", "healing-word", "faerie-fire", "aid", "call-lightning", "revivify"],
+    "bard": ["vicious-mockery", "healing-word", "dissonant-whispers", "faerie-fire", "hypnotic-pattern", "polymorph"],
+    "paladin": ["bless", "cure-wounds", "aid", "revivify", "death-ward"],
+    "ranger": ["cure-wounds", "aid", "spike-growth", "revivify", "conjure-animals"]
+  },
+  "kosul": { "mage-armor": "zirhsiz" },
+  "ezme": {
+    "phantom-steed": "hareket",
+    "storm-of-vengeance": "alanHasar"
+  },
+  "sira": {
+    "genel": ["alanHasar", "kontrol", "savunma", "tekHedefHasar", "tepki", "hareket", "guclendirme", "iyilestirme", "cagirma", "zayiflatma", "yardimci"],
+    "wizard": ["alanHasar", "kontrol", "savunma", "tepki", "hareket", "tekHedefHasar", "cagirma", "guclendirme", "zayiflatma", "yardimci"],
+    "sorcerer": ["alanHasar", "tepki", "tekHedefHasar", "kontrol", "hareket", "savunma", "guclendirme", "cagirma", "zayiflatma", "yardimci"],
+    "warlock": ["guclendirme", "kontrol", "alanHasar", "tepki", "hareket", "tekHedefHasar", "savunma", "zayiflatma", "cagirma", "yardimci"],
+    "cleric": ["iyilestirme", "savunma", "alanHasar", "kontrol", "guclendirme", "tekHedefHasar", "zayiflatma", "cagirma", "hareket", "yardimci"],
+    "druid": ["iyilestirme", "kontrol", "alanHasar", "cagirma", "savunma", "tekHedefHasar", "guclendirme", "zayiflatma", "hareket", "yardimci"],
+    "bard": ["iyilestirme", "kontrol", "alanHasar", "zayiflatma", "tekHedefHasar", "savunma", "guclendirme", "hareket", "cagirma", "tepki", "yardimci"],
+    "paladin": ["guclendirme", "iyilestirme", "tekHedefHasar", "savunma", "cagirma", "kontrol", "zayiflatma", "alanHasar", "hareket", "yardimci"],
+    "ranger": ["kontrol", "iyilestirme", "alanHasar", "savunma", "guclendirme", "cagirma", "hareket", "tekHedefHasar", "zayiflatma", "yardimci"]
+  },
+  "cantripSirasi": {
+    "genel": ["tekHedefHasar", "guclendirme", "yardimci", "savunma", "iyilestirme", "alanHasar", "kontrol"]
+  }
+}
