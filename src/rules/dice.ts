@@ -43,6 +43,9 @@ export interface DiceRequest extends RollInfo {
 export type DiceHook = (req: DiceRequest) => number[];
 type HookedRng = Rng & { dice?: DiceHook; react?: ReactHook };
 
+/** Sabit 0,5 (kancasız): yapay zekâ denemesi ve Counterspell öncesi geçerlilik denemesi aynı Rng'yi kullanır (sonuç paylaşılabilir). */
+export const YARIM: Rng = () => 0.5;
+
 const clean = <T extends object>(o: T): T => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined)) as T;
 
 export const diceHookOf = (rng: Rng): DiceHook | undefined => (rng as HookedRng).dice;

@@ -12,7 +12,7 @@ import { aiKip, slotCostFactor, Y114 } from '../yz114';
 import { yz119On } from '../yz119Surum';
 import { mechanicsAt } from '../spellVersion';
 import aiData from '../../../data/yapay-zeka.json';
-import { spells } from '../../data';
+import { spells, buyuAdiyla } from '../../data';
 import { type Offset } from '../../rules/hex';
 import { adjacentFt, adjacentHexes, ftToHex } from '../../rules/hexScale';
 import data from '../../../data/yz-roller.json';
@@ -68,7 +68,7 @@ interface Sure119 { n: number; repeat: boolean; breaks: boolean }
 /** Büyünün süren etkisinin tur sayısı, tekrar kurtulması ve hasarla bitmesi (119+; büyü değilse ya da etkisizse null). */
 export function spellSure(state: BattleState, cmd: Command): Sure119 | null {
   if (!yz119On(state) || cmd.type !== 'cast_spell') return null;
-  const sp = spells.find((x) => x.name === cmd.spellName);
+  const sp = buyuAdiyla(cmd.spellName);
   if (!sp) return null;
   const m = mechanicsAt(state, sp) as unknown as { kind?: string; conditions?: string[]; failEffect?: { rounds?: number; repeatSave?: boolean; breakOnDamage?: unknown; damageSave?: unknown }; effect?: { rounds?: number; repeatSave?: boolean; breakOnDamage?: unknown; damageSave?: unknown } };
   const e = m.failEffect ?? m.effect;
@@ -193,7 +193,7 @@ export function scoreCommand(state: BattleState, actor: Combatant, cmd: Command,
   for (const [k, v] of Object.entries(bossYzParts(state, actor, cmd, preview, w.kaynak))) add(k, v);
   // Görev YZ-DUVAR-ZAMAN (172+): duvarın değeri partiyi bölmesinden, Time Stop'unki ek turlardaki hazırlıktan (`helpers.zaman172`).
   if (boss172(state, actor) && cmd.type === 'cast_spell') {
-    const sp = spells.find((x) => x.name === cmd.spellName);
+    const sp = buyuAdiyla(cmd.spellName);
     add('duvar172', w.kontrol * (duvarKomutDegeri(state, actor, sp, cmd, helpers) ?? 0));
     if (cmd.spellName === 'Time Stop') add('zaman172', helpers.zaman172?.() ?? 0);
   }
@@ -243,7 +243,7 @@ function kipParts(state: BattleState, actor: Combatant, cmd: Command, kip: 'teki
     const mult = Y114.tekil.dusmanKatsayi * Math.max(0, foes.length - 1);
     const ctl = (parts.kontrol ?? 0) + (parts.etkisiz ?? 0) + (parts.zayiflatma ?? 0);
     if (ctl > 0 && mult > 0) out.tekilKontrol = ctl * mult;
-    if (cmd.type === 'cast_spell' && !actor.concentration && spells.find((s) => s.name === cmd.spellName)?.concentration) out.tekilKons = Y114.tekil.konsantrasyonBonus;
+    if (cmd.type === 'cast_spell' && !actor.concentration && buyuAdiyla(cmd.spellName)?.concentration) out.tekilKons = Y114.tekil.konsantrasyonBonus;
     if (cmd.type === 'attack' && cmd.option.ranged && !cmd.option.spell && roleOf(actor) === 'tank' && meleeMinded(actor) && actor.pos) {
       const reach = Math.floor(ftToHex(actor.speed, state)) + adjacentHexes(state);
       if (foes.some((f) => f.pos && uzak166(state, f, actor) <= reach)) out.kapan114 = -Y114.tekil.kapanCeza;

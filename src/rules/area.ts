@@ -86,6 +86,29 @@ function cone(origin: Offset, aim: Offset, lengthHexes: number, size: GridSize):
   });
 }
 
+/**
+ * Görev YZ-DUVAR-ZAMAN (hız): koniyi kurmadan sorma (yapay zekânın yön taraması): `has` altıgen konide mi, `count` konideki altıgen
+ * sayısı (`skip` hariç; `cone`'dan). Koşul `cone` ile aynı (test `src/rules/coneProbe.test.ts`).
+ */
+export function coneProbe(sizeFt: number, origin: Offset, aim: Offset, size: GridSize, s: HexScaleSrc): { has: (h: Offset) => boolean; count: (skip?: readonly Offset[]) => number } {
+  const len = Math.floor(ftToHex(sizeFt, s));
+  if (sameHex(aim, origin)) return { has: () => false, count: () => 0 };
+  const o = center(origin);
+  const t = center(aim);
+  const dir = Math.atan2(t.y - o.y, t.x - o.x);
+  const ux = Math.cos(dir);
+  const uy = Math.sin(dir);
+  const has = (h: Offset): boolean => {
+    if (sameHex(h, origin) || !isInside(h, size) || distance(origin, h) > len + 1) return false;
+    const c = center(h);
+    const dx = (c.x - o.x) / UNIT;
+    const dy = (c.y - o.y) / UNIT;
+    const p = dx * ux + dy * uy;
+    return p > 0 && p <= len + 1e-9 && Math.abs(dy * ux - dx * uy) <= p / 2 + CONE_EDGE + 1e-9;
+  };
+  return { has, count: (skip = []) => cone(origin, aim, len, size).length - skip.filter(has).length };
+}
+
 /** Yöne en dik komşu yönü (geniş çizginin kaydırılması için). */
 function sideStep(origin: Offset, aim: Offset, sign: 1 | -1): Offset {
   const o = center(origin);

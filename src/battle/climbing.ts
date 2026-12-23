@@ -26,7 +26,7 @@ import { terrainAt } from './movement';
 import { objectAt } from './objectData';
 import { speedHexes } from './reduce';
 import { checkBase, ruleVersion } from './ruleVersion';
-import { spells } from '../data';
+import { buyuKimlikle } from '../data';
 import { dikeyOf } from './vertical';
 import { heightDelta, heightMoveRule, isCliff, katmanOn, levelFeet } from './heights';
 import type { ActiveEffect, BattleEvent, BattleState, Combatant } from './types';
@@ -92,7 +92,7 @@ function surfaceClass(state: BattleState, h: Offset): string | null {
     if (z.surface || !z.hexes.some((x) => same(x, h))) continue;
     if (z.cage) return null;
     if (z.barrier?.blocksMove) return pick('engel', z.barrier.kind);
-    const zone = spells.find((s) => s.id === z.spellId)?.mechanics.zone;
+    const zone = buyuKimlikle(z.spellId)?.mechanics.zone;
     if (zone?.solid) return pick('buyu', z.spellId);
     if (zone?.occupy) return null;
   }

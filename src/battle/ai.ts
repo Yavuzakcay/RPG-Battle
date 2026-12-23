@@ -57,7 +57,7 @@ import { fissureAim, fissureBudget, fissureClimbCommand } from './fissure';
 import { quakeForecast } from './quake';
 import { aiLeaveWanted, controlConditions, possessSpecOf, possessionProblem } from './possession';
 import { nextMindTarget, zihinSpecOf } from './zihinAtlama';
-import { parseDice } from '../rules/dice';
+import { YARIM, parseDice } from '../rules/dice';
 import { homeSide } from './allegiance';
 import { possessorAt, possessorDisabled } from './possessionCore';
 import { hiddenFromTruesight, truesightRange } from './sight';
@@ -65,7 +65,7 @@ import { heldFollow, mechanicsAt } from './spellVersion';
 import { breathOf } from './breath';
 import { isIncapacitated } from '../rules/conditions';
 import { adjustDamage } from '../rules/damage';
-import { monsters, spells } from '../data';
+import { monsters, spells, buyuAdiyla, buyuKimlikle } from '../data';
 import { availableForms, wildShapeFeature } from './druid';
 import { costsFrom, distance, hexKey, neighbors, offsetToAxial, sameHex, withinRange, type Offset } from '../rules/hex';
 import { effectImmune } from './srdD3';
@@ -177,7 +177,7 @@ import { cmpCode } from '../rules/order';
 import { cevre166, uzak166 } from './mesafe166';
 import { ayak169, govde169On, nesneUzak169, uzak169, yakinCapalar169 } from './govde169';
 
-const noRoll = () => 0.5;
+const noRoll = YARIM;
 const ctxOf = (c: Combatant): CommandContext =>
   c.side === 'enemies' || c.civilian ? { playerId: 'gm', isGm: true } : { playerId: c.ownerId, isGm: false };
 /**
@@ -399,7 +399,7 @@ function castable(actor: Combatant) {
   // Görev K9d: eğitimsiz zırh büyüyü engeller.
   if (actor.effects?.some((e) => e.noCast)) return [];
   return actor.spellNames
-    .map((n) => spells.find((s) => s.name === n))
+    .map((n) => buyuAdiyla(n))
     .filter((s): s is NonNullable<typeof s> => s !== undefined)
     .filter((s) => !(s.concentration && actor.concentration))
     // Tepki büyüleri (Shield, Counterspell, Hellish Rebuke, Feather Fall) tetikle yapılır (Görev R1).
@@ -730,7 +730,7 @@ function lightCommand(state: BattleState, actor: Combatant, allies: Combatant[])
 function lightMoveCommand(state: BattleState, actor: Combatant, allies: Combatant[]): Command | null {
   if (!state.map || !actor.pos || ruleVersion(state) < 55 || !hasDarkness(state) || actor.economy.bonus) return null;
   const z = (state.map.zones ?? []).find((x) => x.casterId === actor.id && x.spellId === 'dancing-lights');
-  const s = z ? spellOf(z.name.replace(/ \(birleşik\)$/, '')) ?? spells.find((x) => x.id === 'dancing-lights') : undefined;
+  const s = z ? spellOf(z.name.replace(/ \(birleşik\)$/, '')) ?? buyuKimlikle('dancing-lights') : undefined;
   if (!z || !s) return null;
   const ids = allies.map((a) => a.id);
   const before = blindPairs(state, ids, actor.side);
@@ -1136,6 +1136,18 @@ function commandScore(state: BattleState, actor: Combatant, cmd: Command): numbe
     && (cmd.type === 'attack' ? o.cmd.type === 'attack' && o.cmd.option.label === cmd.option.label
       : o.cmd.type === 'cast_spell' && o.cmd.spellName === cmd.spellName));
   return (same?.score ?? 0) + sneakBonus(state, actor, cmd);
+}
+
+/**
+ * Görev YZ-DUVAR-ZAMAN (hız; karar aynı): `commandScore`'u eşiğe ulaşabilecek hedefli seçenekler (yer değişince puan değişmez; alan,
+ * iyileştirme ve itme komutlarının puanı 0). Bir yerden hiçbiri yapılamıyorsa oradaki en iyi eylem eşiği geçemez, aranmaz.
+ * Canavar tabanlı kâğıtta ölçü farklı (`tabanKaba`): null (süzme yok).
+ */
+function esikSecenekleri(state: BattleState, actor: Combatant, esik: number): Command[] | null {
+  if (actor.tabanId && !actor.summon) return null;
+  const sneak = actor.sneakAttackDice * 3.5;
+  return Object.values(state.combatants).filter((c) => c.id !== actor.id && c.hp > 0)
+    .flatMap((t) => partyOptions(actor, t, state).filter((o) => o.score + sneak >= esik).map((o) => o.cmd));
 }
 
 /**
@@ -1888,7 +1900,7 @@ function bonusFeature(state: BattleState, actor: Combatant, canAct: boolean): Co
  * üstü) aşıyorsa evet (bonus büyü atılmaz; eylem önce). 113 ve altı: hayır.
  */
 function concBlocks114(state: BattleState, actor: Combatant, bonusCmd: Command): boolean {
-  if (!yz114On(state) || (bonusCmd.type === 'cast_spell' && !spells.find((s) => s.name === bonusCmd.spellName)?.concentration)) return false;
+  if (!yz114On(state) || (bonusCmd.type === 'cast_spell' && !buyuAdiyla(bonusCmd.spellName)?.concentration)) return false;
   const best = scoredCandidates(state, actor).scored.find((c) => c.cmd.type === 'cast_spell' && !!spells.find((s) => s.name === (c.cmd as { spellName: string }).spellName)?.concentration);
   if (!best || best.score <= 0) return false;
   const r = tryCmd(state, actor, bonusCmd);
@@ -2628,9 +2640,11 @@ function decide(state: BattleState, actor: Combatant, end: Command): Command {
         .sort((a, b) => a.cost - b.cost)
         .slice(0, actor.tabanId ? TABAN_YER / 2 : 24);
       // Yerler sırayla denenir, ilk geçerli yerde durulur (YZ süresi; sonuç bütün listeyi süzmekle aynı).
+      const esik = esikSecenekleri(state, actor, here * factor);
       for (const sp of spots) {
         const there = at(state, actor, sp.to);
         const mover = { ...actor, pos: sp.to };
+        if (esik && !esik.some((c) => tryCmd(there, mover, c).ok)) continue;
         const cmd = bestNow(there, mover);
         if (!(cmd !== null && !poorOdds(there, mover, cmd) && commandScore(there, mover, cmd) >= here * factor
           && (!closer || (cmd.type === 'attack' && !cmd.option.ranged) || (!!actor.tabanId && cmd.type === 'multiattack')))) continue;

@@ -14,7 +14,7 @@ import { genel96On } from './genel96Surum';
 import { rollSkillCheck } from './checks';
 import { interposeCost } from './arcaneHand';
 import { globalRule } from './ruleControl';
-import { spells } from '../data';
+import { buyuKimlikle } from '../data';
 import { fearBlocksStep, ruleVersion, srdConditions } from './ruleVersion';
 import { phaseOf } from './phase';
 import { objectAt, onObject, withObject } from './objectData';
@@ -83,7 +83,7 @@ export function terrainAt(state: BattleState, o: Offset): TerrainType {
   const bar = state.map?.zones?.length ? solidBarrierAt(state, o) : null;
   if (bar) return { ...t, name: bar.name, movement: 'blocked', cover: 5, blocksSight: bar.blocksSight };
   // Kuyruk 19: alanın kapladığı merkez (Guardian of Faith): geçilmez, görüşü kesmez.
-  const held = state.map?.zones?.find((z) => z.center && z.center.col === o.col && z.center.row === o.row && spells.find((s) => s.id === z.spellId)?.mechanics.zone?.occupy);
+  const held = state.map?.zones?.find((z) => z.center && z.center.col === o.col && z.center.row === o.row && buyuKimlikle(z.spellId)?.mechanics.zone?.occupy);
   if (held) return { ...t, name: held.name, movement: 'blocked' };
   // Görev S2: altıgendeki nesne etkin zemini değiştirir (hareket, örtü, görüş).
   const obj = state.map?.objects?.length ? objectAt(state, o) : undefined;
@@ -92,7 +92,7 @@ export function terrainAt(state: BattleState, o: Offset): TerrainType {
 
 /** Kuyruk 19: görünmez duvar (Wall of Force) görüşü kesmez. */
 function transparentWallAt(state: BattleState, h: Offset): boolean {
-  return (state.map?.zones ?? []).some((z) => z.hexes.some((x) => x.col === h.col && x.row === h.row) && !!spells.find((s) => s.id === z.spellId)?.mechanics.zone?.transparent
+  return (state.map?.zones ?? []).some((z) => z.hexes.some((x) => x.col === h.col && x.row === h.row) && !!buyuKimlikle(z.spellId)?.mechanics.zone?.transparent
     && globalRule(state, 'spellsK19'));
 }
 
@@ -100,7 +100,7 @@ function transparentWallAt(state: BattleState, h: Offset): boolean {
 export function solidWallAt(state: BattleState, h: Offset): string | null {
   for (const z of state.map?.zones ?? []) {
     if (z.surface || !z.hexes.some((x) => x.col === h.col && x.row === h.row)) continue;
-    if (spells.find((s) => s.id === z.spellId)?.mechanics.zone?.solid) return z.name;
+    if (buyuKimlikle(z.spellId)?.mechanics.zone?.solid) return z.name;
   }
   return null;
 }
@@ -575,7 +575,7 @@ function hexCostFn(state: BattleState, actor: Combatant, dyn?: AltRef): (h: Offs
  * (ölümcül/uçurum zemini, düz çizgide art arda altıgen) aşamaz; daha dar çukurun üstünden atlar ('jump'). Küre değilse null.
  */
 function sphereLimit(state: BattleState, actor: Combatant): ((h: Offset, prev: Offset) => 'ok' | 'jump' | 'block') | null {
-  const sp = actor.summon ? spells.find((x) => x.id === actor.summon?.spellId) : undefined;
+  const sp = actor.summon ? buyuKimlikle(actor.summon?.spellId) : undefined;
   if (!sp || !mechanicsAt(state, sp).sphereTerrain) return null;
   const lim = s2rules.flamingSphere;
   const size = sizeOf(state);

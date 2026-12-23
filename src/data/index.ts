@@ -30,6 +30,19 @@ export const obtainable = (w: Pick<Weapon, 'gizli'> | undefined): boolean => !!w
  * büyü okumaz; karakter, Game Master ve savaş ekranları sınıf verisini bekler (`App.tsx` `useClassData`).
  */
 export const spells: Spell[] = [];
+/** Görev YZ-DUVAR-ZAMAN (hız): `spells.find` yerine dizin (ilk eşleşen kayıt; dizi dolunca ya da değişince yeniden kurulur). */
+let dizin: { n: number; son: Spell | undefined; ad: Map<string, Spell>; kimlik: Map<string, Spell> } | null = null;
+function buyuDizini() {
+  const son = spells[spells.length - 1];
+  if (dizin && dizin.n === spells.length && dizin.son === son) return dizin;
+  const ad = new Map<string, Spell>();
+  const kimlik = new Map<string, Spell>();
+  for (const s of spells) { if (!ad.has(s.name)) ad.set(s.name, s); if (!kimlik.has(s.id)) kimlik.set(s.id, s); }
+  dizin = { n: spells.length, son, ad, kimlik };
+  return dizin;
+}
+export const buyuAdiyla = (name: string | undefined): Spell | undefined => (name === undefined ? undefined : buyuDizini().ad.get(name));
+export const buyuKimlikle = (id: string | undefined): Spell | undefined => (id === undefined ? undefined : buyuDizini().kimlik.get(id));
 export const items = itemsJson as Item[];
 /**
  * Görev KATALOG-1: sihirli eşya mı (SRD büyülü eşya kaydı ya da özgün katalog eşyası). `Item.srd` artık isteğe bağlı;

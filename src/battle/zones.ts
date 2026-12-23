@@ -28,7 +28,7 @@ import { AXIAL_DIRECTIONS, axialToOffset, distance, isInside, neighbors, offsetT
 import { isLiquidTile } from './deepWater';
 import { terrainOf } from '../map/terrain';
 import { globalRule } from './ruleControl';
-import { spells, type Spell, type ZoneSpec } from '../data';
+import { spells, type Spell, type ZoneSpec, buyuKimlikle } from '../data';
 import surfaceData from '../../data/yuzeyler.json';
 import { resolveSave } from '../rules/attack';
 import { adjustDamage } from '../rules/damage';
@@ -68,7 +68,7 @@ import { ayak169 } from './govde169';
 
 type CastCommand = Extract<Command, { type: 'cast_spell' }>;
 
-const spellById = (id: string): Spell | undefined => spells.find((s) => s.id === id);
+const spellById = (id: string): Spell | undefined => buyuKimlikle(id);
 /** Alanın kuralı: büyü alanında büyü verisi, yüzeyde (Görev Y1) `data/yuzeyler.json`. */
 export const zoneSpecOf = (z: SpellZone): ZoneSpec | undefined => stagedSpec(z, baseZoneSpecOf(z));
 /**

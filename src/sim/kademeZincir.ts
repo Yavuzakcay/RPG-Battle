@@ -32,6 +32,8 @@ interface Satir {
   olen: number; dusen: number; bossHp: number; bossMax: number;
   boss: { buyu: Say; slot: Say; tepki: Say; efsanevi: Say; ozellik: Say; komut: Say; faz: number; lr: number; turTepki: number; tepkiTur: number };
   parti7: { hasar: Record<string, number>; s7: number; sonra: Say };
+  /** Komut ve olay karması (karar imzası). */
+  imza?: string;
   /** Yapay zekâ karar süreleri (ms). */
   sure: Record<'boss' | 'diger', { n: number; toplam: number; enUzun: number; neyi: string }>;
   durum: Array<{ id: string; status: CharacterStatus }>;
@@ -108,6 +110,9 @@ async function kos(): Promise<void> {
     // Karar süreleri (ms, bu makinede; telefon tahmini `data/yapay-zeka.json` `butce.telefonCarpan`).
     const sure = { boss: { n: 0, toplam: 0, enUzun: 0, neyi: '' }, diger: { n: 0, toplam: 0, enUzun: 0, neyi: '' } };
     const tepkiler: Say = {};
+    // Karar imzası: savaşın bütün komutları ve ürettiği olaylar (FNV-1a); hızlandırma kararları değiştirmediyse aynı kalır.
+    let imza = 2166136261;
+    const imzala = (x: unknown) => { const s = JSON.stringify(x); for (let i = 0; i < s.length; i++) imza = Math.imul(imza ^ s.charCodeAt(i), 16777619) >>> 0; };
     const caster = new Set(Object.values(state.combatants).filter((c) => c.side === 'party' && (c.spellSlots ?? []).slice(6).some((n) => n > 0)).map((c) => c.id));
     const canOf = (s: BattleState) => { const c = s.combatants[B]; return c ? Math.max(0, c.hp) + (c.tempHp ?? 0) : 0; };
     const isle = (evs: readonly BattleEvent[], once: BattleState, sonra: BattleState, actor: string) => {
@@ -124,7 +129,9 @@ async function kos(): Promise<void> {
       const a = currentActorId(state);
       const adim = (cmd: Parameters<typeof execute>[1]): boolean => {
         const r = execute(state, cmd, contextFor(state, 'actorId' in cmd ? cmd.actorId : ''), rng);
+        imzala(cmd);
         if (!r.ok) return false;
+        imzala(r.events);
         // `--dokum-tum N`: N. turdan sonra herkesin komutu, yeri ve günlüğü.
         if (dokumTum && state.round >= dokumTum) {
           const c = state.combatants[a]!;
@@ -171,7 +178,7 @@ async function kos(): Promise<void> {
     const pcs = Object.values(state.combatants).filter((c) => !c.summon && /^pc\d+$/.test(c.id));
     const satir: Satir = { tohum, kip, parti, hal, kademe: k, kazandi, sinir: state.status !== 'finished', tur: state.round, ms: Date.now() - t0, varis,
       olen: pcs.filter((c) => c.life === 'dead').length, dusen: pcs.filter((c) => c.life !== 'dead' && c.hp <= 0).length, bossHp: Math.max(0, son.hp), bossMax: son.maxHp,
-      boss: boy, parti7: p7, sure, durum: kazandi ? sonra.flatMap((c) => (c.status ? [{ id: c.id, status: c.status }] : [])) : [] };
+      boss: boy, parti7: p7, sure, imza: imza.toString(16), durum: kazandi ? sonra.flatMap((c) => (c.status ? [{ id: c.id, status: c.status }] : [])) : [] };
     if (cikti) fs.appendFileSync(cikti, `${JSON.stringify(satir)}\n`);
     return { satir, sonra };
   };

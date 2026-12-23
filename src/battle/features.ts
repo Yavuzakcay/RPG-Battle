@@ -39,7 +39,7 @@ import { matrisOn } from './matrisSurum';
 import { sightConditions } from './sight';
 import { attackDice, saveDice } from './effectDice';
 import { saveMode } from './durations';
-import { getEnvironment, spells, type Spell } from '../data';
+import { getEnvironment, type Spell, buyuAdiyla } from '../data';
 import { resolveAttack, resolveSave } from '../rules/attack';
 import { attackSources, isAutoCritical, isIncapacitated } from '../rules/conditions';
 import { adjustDamage, applyHealing, halfDamage } from '../rules/damage';
@@ -114,7 +114,7 @@ function avg(dice: string | undefined): number {
   return m ? Number(m[1]) * (Number(m[2]) + 1) / 2 + Number(m[3] ?? 0) : 0;
 }
 
-export const spellOf = (name: string | undefined): Spell | undefined => spells.find((s) => s.name === name);
+export const spellOf = (name: string | undefined): Spell | undefined => buyuAdiyla(name);
 
 /** Yaratığın en iyi yakın dövüş saldırısı (fırsat saldırısı için) ve erişimi (ft). */
 export function meleeOf(c: Combatant): { option?: AttackOption; attackIndex?: number; reachFt: number } | null {
