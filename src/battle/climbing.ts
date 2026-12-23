@@ -11,6 +11,7 @@
  *   (K5): yalnız üstünden öte yana geçilir (`movement.ts`), sonra inilir.
  * Saf; zar `rng` ile (zar defteri ve replay aynen).
  */
+import { duvarKurali } from './donukHavaSurum';
 import dikeyData from '../../data/dikey.json';
 import { isIncapacitated, speedZero } from '../rules/conditions';
 import { rollD20, rollTag, type Rng } from '../rules/dice';
@@ -92,7 +93,7 @@ function surfaceClass(state: BattleState, h: Offset): string | null {
     if (z.surface || !z.hexes.some((x) => same(x, h))) continue;
     if (z.cage) return null;
     if (z.barrier?.blocksMove) return pick('engel', z.barrier.kind);
-    const zone = spells.find((s) => s.id === z.spellId)?.mechanics.zone;
+    const zone = duvarKurali(state, z, spells.find((s) => s.id === z.spellId)?.mechanics.zone);
     if (zone?.solid) return pick('buyu', z.spellId);
     if (zone?.occupy) return null;
   }

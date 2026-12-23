@@ -2,6 +2,23 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## YZ-DONUK-HAVA: donuk hava duvar değildir, yapay zekânın kilit kırıcısı (2026-12-23; kural sürümü 173, kayıt sürümü 44 aynı)
+
+- **Belirti:** Wall of Ice kuran yaratıkla (Ice Devil) savaşlar 40 turda bitmiyordu; iki taraf da turunu boş geçiyordu.
+- **Kök neden motordaydı:** kırılan panelin yerinde kalan donuk hava, büyünün kitap kaydındaki `solid` yüzünden hâlâ katı duvar sayılıyordu: geçilmez, kırılamaz, görüşü keser. Yapay zekâ girmek istese de motor reddediyordu.
+- **Motor düzeltmesi (kullanıcı onayı):** 173+ savaşta alanın kendi kuralı kitap kaydının önündedir (`donukHavaSurum.ts` `duvarKurali`; `movement.ts` `solidWallAt`, `climbing.ts` `surfaceClass`). Donuk hava SRD'deki gibi geçilir. Hasar, CON kurtarması ve süre aynı.
+- **Kilit kırıcı eklendi, çünkü düzeltmeden sonra kilit kaldı** (standart parti 40 savaşın 26'sı bitmiyordu): Ice Devil kendi duvarının arkasında onlarca tur bekliyor, parti her tur en yakın paneli dövüyordu.
+  - Art arda 2 tur düşmana hasar veremeyen ve yaklaşamayan yaratık (`Combatant.kilitTur`) düşmana en ucuz yolu arar; yolu kesen paneli kırar. Kendi tarafının duvarı dahil.
+  - Paneller ve beklenen alan hasarı yolun maliyetidir. En kötü zarda öleceği yola, lava ve yapay zekânın yasak saydığı zemine girmez. Sayılar `data/yapay-zeka.json` `k173`.
+  - Düşmana hasar verince ya da yalnız saldırı zarı atınca veya kurtarma attırınca sayaç silinir (kullanıcı kararı: sıradan ıskalama kilit değildir); yalnız yaklaşmak sayacı artırmaz ama silmez.
+  - İyileştirmeyle ya da yakalamadan kurtulmaya çalışarak geçen tur sonuçsuz sayılır; bugünkü hâli kabul (kullanıcı kararı).
+- **Maliyet tartma (görevin 2. maddesi) eklenmedi:** motor düzeltmesi ve kilit kırıcıdan sonra ona bağlı kilit kalmadı. Kilitli olmayan yaratık donuk havayı eskisi gibi tartar (durduğu yerde risk 20). Tek ek: beklenen alan hasarı canını bitirecek yola girmez (`olumculYol`; Spike Growth gibi alanlarda da).
+- **Donuk hava bölüm başınadır, SRD ile uyumlu (kullanıcı kararı):** her kırık panel ayrı alan kalır; donuk hava kırılan 10 ft'lik bölüm başınadır, bölüm başına turda bir kurtarma.
+- **Sürüm:** 172 YZ-DUVAR-ZAMAN'a ayrıldı. 172 ve altı aynen; Çöl, Kale, Mağara, Orman'da 160–171 imzaları (5 ft ve 3 ft, 96 imza) altınla aynı.
+- **Ölçüm:** `harita/belgeler/DENGE.md` "Not: YZ-DONUK-HAVA": standart partide bitmeyen 39/40 → 2/40, büyücü partisinde 11/40 → 0/40. Duvarsız 40 savaşın 39'u 171 ile birebir aynı, birinde kazanan ve tur sayısı aynı.
+- **Karar süresi değişmedi:** ×4 telefon tahmini ortalama 140 ms (sınır 250); en uzun karar 171'de de 173'te de yaklaşık 6 sn (sınır 1,5 sn, tutmuyor): bilinen, bu işi engellemez; hızlandırma ayrı iş.
+- **Doğrulama:** typecheck; `src/battle/donukHava173.test.ts` ve duvar, yapay zekâ, oda, Serüven, kayıt sürümü, modül başlatma testleri yeşil; build (ana parça 466,47 kB / 500). Tam `npm test` çalıştırılmadı; `check:harita` 166/166 geçti (bir ekran görüntüsü zaman aşımına düşüp yeniden denemede geçti), `check:ses` 15 kontrol, 0 hata.
+
 ## KARA-MALEK-2: Kara'nın kilidi ve dinlenmesiz zincir kurulumu (2026-12-23; yalnız veri ve ölçüm aracı, kural ve kayıt sürümü aynı)
 
 - **Kara'nın bitmeyen savaşları:** neden efsanevi liste sırasıydı; listede ilk uygun eylem seçildiği için tek düşman kalınca Yakan Söz hiç gelmiyordu. Yakan Söz ilk sıraya alındı, can eki 300 → 100. 100 savaşta %22, 1 bitmeyen (kullanıcı kabulü).
