@@ -126,6 +126,7 @@ import aiData from '../../data/yapay-zeka.json';
 import { kapiKolOn } from './kapiKolSurum';
 import { yzBagisikOn } from './yzBagisikSurum';
 import { bosSaldiri, geriDonus, izde, silahaBagisik } from './ai/bagisik170';
+import { kilitli, kilitYolu, olumculYol, yolHasari } from './ai/kilit173';
 import { omegaYzOn } from './omegaYzSurum';
 import { menzilliSaldiri, ucusYz152On } from './ucusYz152Surum';
 import { govdeYzOn } from './govdeYzSurum';
@@ -771,6 +772,56 @@ function fissureCommand(state: BattleState, actor: Combatant, foes: Combatant[])
 }
 
 /**
+ * Kuyruk K62-ACIK: panele saldırı: silah seçenekleri ve canavar saldırıları; panelin bağışık olduğu türler elenir, beklenen hasar
+ * (zayıflıkta iki kat: Wall of Ice'a ateş) en yüksek ve erişimde olan seçilir.
+ */
+function panelSaldirisi(state: BattleState, actor: Combatant, z: Parameters<typeof panelId>[0], x: Offset): Command | null {
+  const id = panelId(z, x);
+  if (!panelOf(state, id)) return null;
+  const stats = panelStats(z);
+  const d = hexToFt(uzak169(state, actor, x), state);
+  const pick = [...actor.weaponOptions, ...actor.attacks.filter((a) => a.damageDice && !a.save && !a.area).map(monsterOption)]
+    .filter((o) => !stats.immune.includes(o.damageType ?? 'bludgeoning'))
+    .map((o) => ({ o, dmg: avg(o.damage) * (stats.vuln.includes(o.damageType ?? 'bludgeoning') ? 2 : 1) }))
+    .sort((a, b) => b.dmg - a.dmg)
+    .find(({ o }) => (o.ranged ? d <= (o.range?.[1] ?? 0) : d <= (o.reachFt ?? 5)));
+  return pick ? { type: 'attack_object', actorId: actor.id, objectId: id, option: pick.o } : null;
+}
+
+/** YZ-DONUK-HAVA (173+): kilitli yaratığın sağ kalacağı en ucuz yol; yapay zekânın yasak saydığı zemin (risk ≥ 50) kapalı. */
+const kilitYoluOf = (state: BattleState, actor: Combatant, foes: Combatant[]) =>
+  kilitYolu(state, actor, foes, (h) => risk(state, actor, h) >= 50);
+
+/** Kilitli yaratığın yolunu kesen, erişimindeki panele saldırı (kendi tarafının duvarı da). */
+function kilitPaneli(state: BattleState, actor: Combatant, foes: Combatant[]): Command | null {
+  for (const id of kilitYoluOf(state, actor, foes)?.paneller ?? []) {
+    const p = panelOf(state, id);
+    const cmd = p && panelSaldirisi(state, actor, p.zone, p.hex);
+    if (cmd && tryCmd(state, actor, cmd).ok) return cmd;
+  }
+  return null;
+}
+
+/** YZ-DONUK-HAVA (173+): kilit kırıcı: yolu kesen paneli kırar, yoksa yolun açık kısmında hareketi yettiğince ilerler. */
+function kilitAdimi(state: BattleState, actor: Combatant, foes: Combatant[], canAct: boolean): Command | null {
+  if (!kilitli(state, actor) || actor.civilian || actor.summon) return null;
+  const kir = canAct ? kilitPaneli(state, actor, foes) : null;
+  if (kir) return kir;
+  const yol = kilitYoluOf(state, actor, foes);
+  if (!yol?.acik.length) return null;
+  const yerler = new Map(reachable(state, actor).filter((s) => s.kind === 'move').map((s) => [hexKey(s.to), s]));
+  for (const h of [...yol.acik].reverse()) {
+    const yer = yerler.get(hexKey(h));
+    const cmd = yer ? firstMove(state, actor, [yer]) : null;
+    if (cmd?.type !== 'move') continue;
+    const r = tryCmd(state, actor, cmd);
+    const ev = r.ok ? r.events.find((e) => e.type === 'moved') : undefined;
+    if (ev?.type === 'moved' && yolHasari(state, actor, ev.path).enCok < actor.hp + (actor.tempHp ?? 0)) return guardMove(state, actor, cmd);
+  }
+  return null;
+}
+
+/**
  * Kuyruk Y1 (sürüm 55, kural `y1:duvar`): yolu kesen düşman duvarını açma. Karşı tarafın panelli duvarı (Wall of Ice,
  * Wall of Stone) ya da Wall of Force en yakın düşmana yürüme yolunu kesiyorsa (duvarsız yol en az `DUVAR_FARK` altıgen
  * kısa ya da duvarla yol yok) ve yaratık bu tur hiçbir düşmana saldıramıyorsa: Wall of Force'a Disintegrate (K70), ya da
@@ -783,13 +834,18 @@ const monsterOption = (a: Combatant['attacks'][number]): AttackOption => ({ labe
   ...(a.damageType ? { damageType: a.damageType } : {}), ranged: !!a.ranged, spell: false, tag: a.name, reachFt: a.reachFt ?? 5, ...(a.range ? { range: a.range } : {}) });
 function wallBreakCands(state: BattleState, actor: Combatant, h: { foes: Combatant[]; canAct: boolean; ok: (c: Command) => boolean }): Command[] {
   if (ruleVersion(state) < 55 || !state.map || !actor.pos || !h.canAct || actor.summon) return [];
-  const walls = (state.map.zones ?? []).filter((z) => z.side !== actor.side && (z.spellId === 'wall-of-force' || z.hexes.some((x) => panelOf(state, panelId(z, x)))));
+  const kilit = kilitli(state, actor);
+  const walls = (state.map.zones ?? []).filter((z) => (kilit || z.side !== actor.side) && (z.spellId === 'wall-of-force' || z.hexes.some((x) => panelOf(state, panelId(z, x)))));
   if (!walls.length) return [];
   const foes = h.foes.filter((c) => c.pos && c.hp > 0);
   if (!foes.length) return [];
   // Bu tur bir düşmana saldırabiliyorsa duvarla uğraşmaz.
   const strikes = foes.some((f) => actor.weaponOptions.some((o) => h.ok({ type: 'attack', actorId: actor.id, targetId: f.id, option: o } as Command)));
   if (strikes) return [];
+  // YZ-DONUK-HAVA (173+): kilitli yaratık en yakın paneli değil, en ucuz yolunu kesen paneli kırar (`kilitAdimi`).
+  const kir = kilit ? kilitPaneli(state, actor, foes) : null;
+  if (kir) return [kir];
+  const yolVar = kilit && kilitYoluOf(state, actor, foes) !== null;
   const size = { cols: state.map.tiles[0]?.length ?? 0, rows: state.map.tiles.length };
   const ids = new Set(walls.map((z) => z.id));
   const open: BattleState = { ...state, map: { ...state.map, zones: (state.map.zones ?? []).filter((z) => !ids.has(z.id)) } };
@@ -814,21 +870,10 @@ function wallBreakCands(state: BattleState, actor: Combatant, h: { foes: Combata
       }
       continue;
     }
-    // Kuyruk K62-ACIK: silah seçenekleri ve canavar saldırıları; panelin bağışık olduğu türler elenir, beklenen hasar
-    // (zayıflıkta iki kat: Wall of Ice'a ateş) en yüksek olan seçilir.
-    const stats = panelStats(z);
-    const opts = [...actor.weaponOptions, ...actor.attacks.filter((a) => a.damageDice && !a.save && !a.area).map(monsterOption)]
-      .filter((o) => !stats.immune.includes(o.damageType ?? 'bludgeoning'))
-      .map((o) => ({ o, dmg: avg(o.damage) * (stats.vuln.includes(o.damageType ?? 'bludgeoning') ? 2 : 1) }))
-      .sort((a, b) => b.dmg - a.dmg);
+    if (yolVar) continue;
     for (const x of hexes.slice(0, 6)) {
-      const id = panelId(z, x);
-      if (!panelOf(state, id)) continue;
-      const d = hexToFt(uzak169(state, actor, x), state);
-      const pick = opts.find(({ o }) => (o.ranged ? d <= (o.range?.[1] ?? 0) : d <= (o.reachFt ?? 5)));
-      if (!pick) continue;
-      const cmd: Command = { type: 'attack_object', actorId: actor.id, objectId: id, option: pick.o };
-      if (h.ok(cmd)) { out.push(cmd); break; }
+      const cmd = panelSaldirisi(state, actor, z, x);
+      if (cmd && h.ok(cmd)) { out.push(cmd); break; }
     }
   }
   return out;
@@ -1608,6 +1653,8 @@ function firstMove(state: BattleState, actor: Combatant, order: Spot[]): Command
     }
     const ev = r.ok ? r.events[0] : undefined;
     const last = ev?.type === 'moved' ? ev.path[ev.path.length - 1] : undefined;
+    // YZ-DONUK-HAVA (173+): beklenen alan hasarı canını bitirecek yola girmez.
+    if (last && ev?.type === 'moved' && olumculYol(state, actor, ev.path)) continue;
     if (last && hexKey(last) === hexKey(to)) return dikkatliYuru(state, actor, cmd);
   }
   return null;
@@ -2802,6 +2849,9 @@ function decide(state: BattleState, actor: Combatant, end: Command): Command {
   // Görev S1: yürüyerek hiçbir düşmana yetişemiyorsa ve uçarak yetişebilecekse kendine Fly.
   const fly = flyToReach(state, actor, attackSpots.length > 0);
   if (fly) return fly;
+  // YZ-DONUK-HAVA (173+): art arda sonuçsuz turlar geçiren yaratık en ucuz sağ kalınan yoldan ilerler.
+  const kilit = kilitAdimi(state, actor, foes, canAct);
+  if (kilit) return kilit;
 
   // Kuyruk K72 (sürüm 60+): bütün düşmanlar başka katta duruyorsa merdivene yürür, merdivende kat değiştirir (yol bulma; yeni
   // taktik değil).
