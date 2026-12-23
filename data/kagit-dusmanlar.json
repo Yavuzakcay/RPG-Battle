@@ -3846,6 +3846,825 @@
           "canEk": -200
         }
       }
+    },
+    "yalin": {
+      "olusturucu": {
+        "method": "standard",
+        "classSkills": [
+          "athletics",
+          "intimidation"
+        ],
+        "otherSkills": []
+      },
+      "sheet": {
+        "name": "Yalın",
+        "raceId": "celestial",
+        "celestialAwakening": "parlayan-ruh",
+        "gender": "erkek",
+        "classId": "paladin",
+        "subclassId": "kefaret-yemini",
+        "level": 20,
+        "backgroundId": "ciftci",
+        "backgroundBonuses": {
+          "str": 2,
+          "con": 1
+        },
+        "baseScores": {
+          "str": 15,
+          "cha": 14,
+          "con": 13,
+          "wis": 12,
+          "dex": 10,
+          "int": 8
+        },
+        "armorName": "Chain Mail",
+        "shield": true,
+        "itemNames": [],
+        "weapons": [
+          {
+            "name": "Longsword"
+          },
+          {
+            "name": "Javelin"
+          }
+        ],
+        "skills": [
+          "animalHandling",
+          "nature",
+          "athletics",
+          "intimidation"
+        ],
+        "advancements": [
+          {
+            "level": 2,
+            "featId": "defense"
+          },
+          {
+            "level": 4,
+            "featId": "ability-score-improvement",
+            "abilities": {
+              "str": 2
+            }
+          },
+          {
+            "level": 8,
+            "featId": "ability-score-improvement",
+            "abilities": {
+              "cha": 2
+            }
+          },
+          {
+            "level": 12,
+            "featId": "ability-score-improvement",
+            "abilities": {
+              "cha": 2
+            }
+          },
+          {
+            "level": 16,
+            "featId": "ability-score-improvement",
+            "abilities": {
+              "cha": 2
+            }
+          }
+        ],
+        "weaponMasteries": [
+          "javelin",
+          "longsword"
+        ],
+        "spellNames": [
+          "Bless",
+          "Command",
+          "Cure Wounds",
+          "Shield of Faith",
+          "Searing Smite",
+          "Aid",
+          "Shining Smite",
+          "Magic Weapon",
+          "Dispel Magic",
+          "Revivify",
+          "Banishment",
+          "Death Ward",
+          "Aura of Life",
+          "Dispel Evil and Good",
+          "Greater Restoration"
+        ],
+        "magicInitiate": {
+          "druid": {
+            "cantrips": [
+              "Produce Flame",
+              "Shillelagh"
+            ],
+            "spell": "Healing Word",
+            "ability": "cha"
+          }
+        },
+        "bossProfili": {
+          "gorsel": "melek-tevazu",
+          "canavarTabani": {
+            "kimlik": "solar",
+            "silah": "earthen-staff"
+          }
+        }
+      }
+    },
+    "armagan": {
+      "olusturucu": {
+        "method": "standard",
+        "classSkills": [
+          "deception",
+          "intimidation"
+        ],
+        "otherSkills": [],
+        "featSkills": [
+          "perception",
+          "arcana",
+          "history"
+        ]
+      },
+      "sheet": {
+        "name": "Armağan",
+        "raceId": "celestial",
+        "celestialAwakening": "parlayan-ruh",
+        "gender": "erkek",
+        "classId": "warlock",
+        "subclassId": "melek",
+        "level": 20,
+        "backgroundId": "tuccar",
+        "backgroundBonuses": {
+          "cha": 2,
+          "dex": 1
+        },
+        "baseScores": {
+          "cha": 15,
+          "con": 14,
+          "dex": 13,
+          "wis": 12,
+          "int": 10,
+          "str": 8
+        },
+        "armorName": "Leather Armor",
+        "shield": false,
+        "itemNames": [],
+        "weapons": [
+          {
+            "name": "Dagger"
+          }
+        ],
+        "skills": [
+          "persuasion",
+          "insight",
+          "deception",
+          "intimidation",
+          "perception",
+          "arcana",
+          "history"
+        ],
+        "advancements": [
+          {
+            "level": 4,
+            "featId": "ability-score-improvement",
+            "abilities": {
+              "cha": 2
+            }
+          },
+          {
+            "level": 8,
+            "featId": "ability-score-improvement",
+            "abilities": {
+              "con": 2
+            }
+          },
+          {
+            "level": 12,
+            "featId": "ability-score-improvement",
+            "abilities": {
+              "con": 2
+            }
+          },
+          {
+            "level": 16,
+            "featId": "ability-score-improvement",
+            "abilities": {
+              "con": 2
+            }
+          }
+        ],
+        "invocations": [
+          "armor-of-shadows",
+          "ascendant-step",
+          "devils-sight",
+          "eldritch-mind",
+          "fiendish-vigor",
+          "gaze-of-two-minds",
+          "gift-of-the-depths",
+          "mask-of-many-faces",
+          "master-of-myriad-forms",
+          "misty-visions"
+        ],
+        "spellNames": [
+          "Eldritch Blast",
+          "Chill Touch",
+          "Minor Illusion",
+          "Mage Hand",
+          "Hex",
+          "Hellish Rebuke",
+          "Misty Step",
+          "Hold Person",
+          "Mirror Image",
+          "Counterspell",
+          "Hypnotic Pattern",
+          "Fear",
+          "Fly",
+          "Dispel Magic",
+          "Banishment",
+          "Blight",
+          "Hold Monster",
+          "Charm Monster",
+          "Bane"
+        ],
+        "bossProfili": {
+          "gorsel": "melek-comertlik",
+          "canavarTabani": {
+            "kimlik": "solar",
+            "silah": "wellspring-bow"
+          }
+        }
+      }
+    },
+    "candan": {
+      "olusturucu": {
+        "method": "standard",
+        "classSkills": [
+          "medicine",
+          "persuasion"
+        ],
+        "otherSkills": []
+      },
+      "sheet": {
+        "name": "Candan",
+        "raceId": "celestial",
+        "celestialAwakening": "parlayan-ruh",
+        "gender": "erkek",
+        "classId": "cleric",
+        "subclassId": "yakamoz-alani",
+        "level": 20,
+        "backgroundId": "acolyte",
+        "backgroundBonuses": {
+          "wis": 2,
+          "cha": 1
+        },
+        "baseScores": {
+          "wis": 15,
+          "con": 14,
+          "str": 13,
+          "dex": 12,
+          "cha": 10,
+          "int": 8
+        },
+        "armorName": "Chain Shirt",
+        "shield": true,
+        "itemNames": [],
+        "weapons": [
+          {
+            "name": "Mace"
+          }
+        ],
+        "skills": [
+          "insight",
+          "religion",
+          "medicine",
+          "persuasion"
+        ],
+        "advancements": [
+          {
+            "level": 4,
+            "featId": "ability-score-improvement",
+            "abilities": {
+              "wis": 2
+            }
+          },
+          {
+            "level": 8,
+            "featId": "ability-score-improvement",
+            "abilities": {
+              "con": 2
+            }
+          },
+          {
+            "level": 12,
+            "featId": "ability-score-improvement",
+            "abilities": {
+              "con": 2
+            }
+          },
+          {
+            "level": 16,
+            "featId": "ability-score-improvement",
+            "abilities": {
+              "con": 2
+            }
+          }
+        ],
+        "magicInitiate": {
+          "cleric": {
+            "cantrips": [
+              "Sacred Flame",
+              "Guidance"
+            ],
+            "spell": "Cure Wounds",
+            "ability": "wis"
+          }
+        },
+        "spellNames": [
+          "Sacred Flame",
+          "Guidance",
+          "Light",
+          "Spare the Dying",
+          "Mending",
+          "Guiding Bolt",
+          "Healing Word",
+          "Cure Wounds",
+          "Command",
+          "Shield of Faith",
+          "Spiritual Weapon",
+          "Hold Person",
+          "Silence",
+          "Spirit Guardians",
+          "Mass Healing Word",
+          "Dispel Magic",
+          "Banishment",
+          "Guardian of Faith",
+          "Flame Strike",
+          "Mass Cure Wounds",
+          "Heal",
+          "Harm",
+          "Blade Barrier",
+          "Fire Storm",
+          "Holy Aura",
+          "Sunburst",
+          "Mass Heal"
+        ],
+        "bossProfili": {
+          "gorsel": "melek-sevgi",
+          "canavarTabani": {
+            "kimlik": "solar",
+            "silah": "moonglade-sickle"
+          }
+        }
+      }
+    },
+    "rafet": {
+      "olusturucu": {
+        "method": "standard",
+        "classSkills": [
+          "acrobatics",
+          "stealth"
+        ],
+        "otherSkills": []
+      },
+      "sheet": {
+        "name": "Rafet",
+        "raceId": "celestial",
+        "celestialAwakening": "parlayan-ruh",
+        "gender": "erkek",
+        "classId": "monk",
+        "subclassId": "azizlik-disiplini",
+        "level": 20,
+        "backgroundId": "sifaci-yardimcisi",
+        "backgroundBonuses": {
+          "wis": 2,
+          "con": 1
+        },
+        "baseScores": {
+          "dex": 15,
+          "wis": 14,
+          "con": 13,
+          "str": 12,
+          "int": 10,
+          "cha": 8
+        },
+        "armorName": "Zırhsız",
+        "shield": false,
+        "itemNames": [],
+        "weapons": [
+          {
+            "name": "Spear"
+          },
+          {
+            "name": "Dagger"
+          }
+        ],
+        "skills": [
+          "medicine",
+          "nature",
+          "acrobatics",
+          "stealth"
+        ],
+        "advancements": [
+          {
+            "level": 4,
+            "featId": "ability-score-improvement",
+            "abilities": {
+              "dex": 2
+            }
+          },
+          {
+            "level": 8,
+            "featId": "ability-score-improvement",
+            "abilities": {
+              "dex": 2
+            }
+          },
+          {
+            "level": 12,
+            "featId": "ability-score-improvement",
+            "abilities": {
+              "wis": 2
+            }
+          },
+          {
+            "level": 16,
+            "featId": "ability-score-improvement",
+            "abilities": {
+              "wis": 2
+            }
+          }
+        ],
+        "magicInitiate": {
+          "cleric": {
+            "cantrips": [
+              "Sacred Flame",
+              "Guidance"
+            ],
+            "spell": "Cure Wounds"
+          }
+        },
+        "bossProfili": {
+          "gorsel": "melek-merhamet",
+          "canavarTabani": {
+            "kimlik": "solar",
+            "silah": "hand-of-mercy"
+          }
+        }
+      }
+    },
+    "mahir": {
+      "olusturucu": {
+        "method": "standard",
+        "classSkills": [
+          "insight",
+          "medicine"
+        ],
+        "otherSkills": []
+      },
+      "sheet": {
+        "name": "Mahir",
+        "raceId": "celestial",
+        "celestialAwakening": "parlayan-ruh",
+        "gender": "erkek",
+        "classId": "cleric",
+        "subclassId": "demirci-alani",
+        "level": 20,
+        "backgroundId": "buz-madencisi",
+        "backgroundBonuses": {
+          "wis": 2,
+          "con": 1
+        },
+        "baseScores": {
+          "wis": 15,
+          "con": 14,
+          "str": 13,
+          "dex": 12,
+          "cha": 10,
+          "int": 8
+        },
+        "armorName": "Chain Shirt",
+        "shield": true,
+        "itemNames": [],
+        "weapons": [
+          {
+            "name": "Mace"
+          }
+        ],
+        "skills": [
+          "survival",
+          "investigation",
+          "insight",
+          "medicine"
+        ],
+        "advancements": [
+          {
+            "level": 4,
+            "featId": "ability-score-improvement",
+            "abilities": {
+              "wis": 2
+            }
+          },
+          {
+            "level": 8,
+            "featId": "ability-score-improvement",
+            "abilities": {
+              "con": 2
+            }
+          },
+          {
+            "level": 12,
+            "featId": "ability-score-improvement",
+            "abilities": {
+              "con": 2
+            }
+          },
+          {
+            "level": 16,
+            "featId": "ability-score-improvement",
+            "abilities": {
+              "str": 2
+            }
+          }
+        ],
+        "spellNames": [
+          "Sacred Flame",
+          "Guidance",
+          "Light",
+          "Spare the Dying",
+          "Mending",
+          "Guiding Bolt",
+          "Healing Word",
+          "Cure Wounds",
+          "Command",
+          "Shield of Faith",
+          "Spiritual Weapon",
+          "Hold Person",
+          "Silence",
+          "Spirit Guardians",
+          "Mass Healing Word",
+          "Dispel Magic",
+          "Banishment",
+          "Guardian of Faith",
+          "Flame Strike",
+          "Mass Cure Wounds",
+          "Heal",
+          "Harm",
+          "Blade Barrier",
+          "Fire Storm",
+          "Holy Aura",
+          "Sunburst",
+          "Mass Heal"
+        ],
+        "bossProfili": {
+          "gorsel": "melek-gayret",
+          "canavarTabani": {
+            "kimlik": "solar",
+            "silah": "dawnhammer"
+          }
+        }
+      }
+    },
+    "mutedil": {
+      "olusturucu": {
+        "method": "standard",
+        "classSkills": [
+          "animalHandling",
+          "medicine"
+        ],
+        "otherSkills": []
+      },
+      "sheet": {
+        "name": "Mutedil",
+        "raceId": "celestial",
+        "celestialAwakening": "parlayan-ruh",
+        "gender": "erkek",
+        "classId": "druid",
+        "subclassId": "circle-of-the-land",
+        "level": 20,
+        "backgroundId": "acolyte",
+        "backgroundBonuses": {
+          "wis": 2,
+          "int": 1
+        },
+        "baseScores": {
+          "wis": 15,
+          "con": 14,
+          "dex": 13,
+          "int": 12,
+          "cha": 10,
+          "str": 8
+        },
+        "armorName": "Leather Armor",
+        "shield": true,
+        "itemNames": [],
+        "weapons": [
+          {
+            "name": "Quarterstaff"
+          },
+          {
+            "name": "Sickle"
+          }
+        ],
+        "skills": [
+          "insight",
+          "religion",
+          "animalHandling",
+          "medicine"
+        ],
+        "advancements": [
+          {
+            "level": 4,
+            "featId": "ability-score-improvement",
+            "abilities": {
+              "wis": 2
+            }
+          },
+          {
+            "level": 8,
+            "featId": "ability-score-improvement",
+            "abilities": {
+              "con": 2
+            }
+          },
+          {
+            "level": 12,
+            "featId": "ability-score-improvement",
+            "abilities": {
+              "con": 2
+            }
+          },
+          {
+            "level": 16,
+            "featId": "ability-score-improvement",
+            "abilities": {
+              "con": 2
+            }
+          }
+        ],
+        "spellNames": [
+          "Starry Wisp",
+          "Produce Flame",
+          "Guidance",
+          "Druidcraft",
+          "Faerie Fire",
+          "Healing Word",
+          "Cure Wounds",
+          "Entangle",
+          "Thunderwave",
+          "Moonbeam",
+          "Hold Person",
+          "Barkskin",
+          "Call Lightning",
+          "Conjure Animals",
+          "Sleet Storm",
+          "Dispel Magic",
+          "Blight",
+          "Ice Storm",
+          "Wall of Fire",
+          "Cone of Cold",
+          "Mass Cure Wounds",
+          "Heal",
+          "Sunbeam",
+          "Fire Storm",
+          "Sunburst",
+          "Storm of Vengeance"
+        ],
+        "magicInitiate": {
+          "cleric": {
+            "cantrips": [
+              "Sacred Flame",
+              "Light"
+            ],
+            "spell": "Bless",
+            "ability": "wis"
+          }
+        },
+        "bossProfili": {
+          "gorsel": "melek-itidal",
+          "canavarTabani": {
+            "kimlik": "solar",
+            "silah": "tidal-spear"
+          }
+        }
+      }
+    },
+    "duru": {
+      "olusturucu": {
+        "method": "standard",
+        "classSkills": [
+          "athletics",
+          "intimidation"
+        ],
+        "otherSkills": []
+      },
+      "sheet": {
+        "name": "Duru",
+        "raceId": "celestial",
+        "celestialAwakening": "parlayan-ruh",
+        "gender": "erkek",
+        "classId": "paladin",
+        "subclassId": "oath-of-devotion",
+        "level": 20,
+        "backgroundId": "acolyte",
+        "backgroundBonuses": {
+          "cha": 2,
+          "wis": 1
+        },
+        "baseScores": {
+          "str": 15,
+          "cha": 14,
+          "con": 13,
+          "wis": 12,
+          "dex": 10,
+          "int": 8
+        },
+        "armorName": "Chain Mail",
+        "shield": true,
+        "itemNames": [],
+        "weapons": [
+          {
+            "name": "Longsword"
+          },
+          {
+            "name": "Javelin"
+          }
+        ],
+        "skills": [
+          "insight",
+          "religion",
+          "athletics",
+          "intimidation"
+        ],
+        "advancements": [
+          {
+            "level": 2,
+            "featId": "defense"
+          },
+          {
+            "level": 4,
+            "featId": "ability-score-improvement",
+            "abilities": {
+              "str": 2
+            }
+          },
+          {
+            "level": 8,
+            "featId": "ability-score-improvement",
+            "abilities": {
+              "str": 2
+            }
+          },
+          {
+            "level": 12,
+            "featId": "ability-score-improvement",
+            "abilities": {
+              "cha": 2
+            }
+          },
+          {
+            "level": 16,
+            "featId": "ability-score-improvement",
+            "abilities": {
+              "cha": 2
+            }
+          }
+        ],
+        "weaponMasteries": [
+          "javelin",
+          "longsword"
+        ],
+        "spellNames": [
+          "Bless",
+          "Command",
+          "Cure Wounds",
+          "Shield of Faith",
+          "Searing Smite",
+          "Aid",
+          "Shining Smite",
+          "Magic Weapon",
+          "Dispel Magic",
+          "Revivify",
+          "Banishment",
+          "Death Ward",
+          "Aura of Life",
+          "Dispel Evil and Good",
+          "Greater Restoration"
+        ],
+        "magicInitiate": {
+          "cleric": {
+            "cantrips": [
+              "Sacred Flame",
+              "Guidance"
+            ],
+            "spell": "Healing Word",
+            "ability": "cha"
+          }
+        },
+        "bossProfili": {
+          "gorsel": "melek-iffet",
+          "canavarTabani": {
+            "kimlik": "solar",
+            "silah": "oath-of-snow"
+          }
+        }
+      }
     }
   }
 }
