@@ -534,13 +534,13 @@ export interface GroundAura {
 /** Kuyruk E4c: altıgenin 12 çeşit görünümü (6 döndürme × aynalama), koordinattan türetilmiş (aynı altıgen her çizimde aynı). */
 export const hexVariant = (h: Offset): number => (((h.col * 73856093) ^ (h.row * 19349663)) >>> 0) % 12;
 /** Kuyruk E4c: altıgen başına döşenen zemin dokuları (data/efekt-baglama.json `zeminKaro`). */
-const KARO = ((B as unknown as { zeminKaro?: Record<string, { opaklik: number; tekKaro?: number }> }).zeminKaro ?? {});
+const KARO = ((B as unknown as { zeminKaro?: Record<string, NonNullable<GroundPatch['karo']>> }).zeminKaro ?? {});
 export interface GroundPatch {
   key: string; at: Offset; radius: number; sprite: FxSprite; ton?: string;
   /** Kuyruk E4b: alanın altıgenleri (zemin dokusu bu altıgenlerin birleşimine kırpılır). */
   hexes: Offset[];
   /** Kuyruk E4c: dokuyu altıgen başına (koordinattan türetilmiş döndürme/aynalama) döşe; opaklık. Tek seferlik (loop=false) doku son karede kalır. */
-  karo?: { opaklik: number; tekKaro?: number };
+  karo?: { opaklik: number; tekKaro?: number; /** ANKA-ZEMIN: altıgen başına bütün doku, bir kez (doku eni, altıgen eni katı). */ altigen?: number };
   loop: boolean;
   /** Control Water: dokunun üstüne alanın altıgen çizgileri (`zeminIzgara`). */
   grid?: boolean;
@@ -625,10 +625,12 @@ export function groundFx(state: BattleState): { auras: GroundAura[]; walls: Grou
   }
   const zones: SpellZone[] = state.map?.zones ?? [];
   const Z = { ...((B as unknown as { zemin?: Record<string, string> }).zemin ?? {}), ...ZEMIN_CANAVAR };
+  const placed = new Set<string>(); // ANKA-ZEMIN: altıgen başına tek çizim (hasar ve şifa kuralı aynı altıgenlerde iki alan)
   for (const z of zones) {
     const zid = CANAVAR.zemin[`ad:${z.name}`] ? `ad:${z.name}` : z.spellId;
-    const zs = (!z.surface || z.surface === OWN_SURFACE[z.spellId]) && z.hexes.length ? sp(zoneSprite(zid, z.hexes.length, Z, state)) : null;
-    if (zs) patches.push({ key: `zp:${z.id}`, at: centroid(z.hexes), radius: Math.min(radiusOf(z.hexes.length), linearHexesAt(RADIUS_CAP[zs.id] ?? Infinity, state)), sprite: zs, hexes: z.hexes, loop: zs.loop, ...(KARO[zs.id] ? { karo: KARO[zs.id]! } : {}), ...(GRID.has(zs.id) ? { grid: true } : {}), ...(CANAVAR.zemin[zid]?.ton ? { ton: CANAVAR.zemin[zid]!.ton! } : {}) });
+    const zs = (!z.surface || z.surface === OWN_SURFACE[z.spellId]) && z.hexes.length ? sp((z.side === 'party' && CANAVAR.zemin[zid]?.dost) || zoneSprite(zid, z.hexes.length, Z, state)) : null;
+    const once = zs && KARO[zs.id]?.altigen ? z.hexes.filter((h) => { const k = `${zs.id}:${h.col},${h.row}`; return !placed.has(k) && !!placed.add(k); }) : z.hexes;
+    if (zs && once.length) patches.push({ key: `zp:${z.id}`, at: centroid(z.hexes), radius: Math.min(radiusOf(z.hexes.length), linearHexesAt(RADIUS_CAP[zs.id] ?? Infinity, state)), sprite: zs, hexes: once, loop: zs.loop, ...(KARO[zs.id] ? { karo: KARO[zs.id]! } : {}), ...(GRID.has(zs.id) ? { grid: true } : {}), ...(CANAVAR.zemin[zid]?.ton ? { ton: CANAVAR.zemin[zid]!.ton! } : {}) });
     if (z.anchorId && z.radius !== undefined && state.combatants[z.anchorId]?.pos && !z.surface) {
       // EFEKT-BAGLA: yaratığa bağlı alanın (Flaming Sphere, ruh sürüsü, Conjure Elemental) altıgen listesi boş; `zemin` bağlaması
       // varsa doku bağlı yaratıkla yürüyen aura olarak çizilir (varsayılan renkli aura yerine). Bağlı yaratığın `auraBuyu` aurası bu
@@ -647,8 +649,8 @@ export function groundFx(state: BattleState): { auras: GroundAura[]; walls: Grou
   }
   // EFEKT-KESIM-2: aynı yaratığın aynı görünen büyük auraları (Ten Seals'ın üç kuralı) tek çizilir; üst üste binip sınırı aşmasın.
   const seen = new Set<string>();
-  const once = auras.filter((a) => { if (coversMap(state, a)) return false; if (a.alpha === undefined) return true; const k = `${a.ownerId}:${a.sprite.id}:${a.radius}`; if (seen.has(k)) return false; seen.add(k); return true; });
-  return { auras: once, walls, patches };
+  const single = auras.filter((a) => { if (coversMap(state, a)) return false; if (a.alpha === undefined) return true; const k = `${a.ownerId}:${a.sprite.id}:${a.radius}`; if (seen.has(k)) return false; seen.add(k); return true; });
+  return { auras: single, walls, patches };
 }
 
 /** Duvar parçasının açısı: duvarın komşu altıgenine doğru (üç eksenden biri: dikey eksene göre 0°/60°/120°). */

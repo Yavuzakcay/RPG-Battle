@@ -2,6 +2,13 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## ANKA-ZEMIN: Kozmik Anka Alevi'nin dost ve düşman görseli (2026-12-24; yalnız görünüm, kural ve kayıt sürümü değişmedi)
+
+- **Bağlama:** Celestial Glide'ın yerde bıraktığı kalıcı alan (`k109:Celestial Glide`, 3 tur; hasar ve şifa kuralı) motorda zaten vardı; yeni mekanik yok. Eski tek parça `zemin-lav` yerine altıgen başına bir döngü.
+- **Taraf:** görüntüleyen parti sayılır. Alanı partinin tarafı kurduysa `zemin-anka-dost`, yoksa `zemin-anka-dusman` (`canavar-efekt.json` `zemin` satırında `dost`; ölçüt alanın `side` alanı).
+- **Çizim:** `zeminKaro`'da yeni `altigen` (doku eni, altıgen eni katı): doku altıgene bütün oturur, kolları altıgenin köşelerine gelsin diye 90° döner. Üst üste gelen alanlarda (hasar + şifa, ikinci koridor) altıgen başına tek çizim. Hareketi azaltta tek kare.
+- **Kesim:** düşman sayfası yeşil anahtarla (içteki siyah opak, normal karışım), dost sayfası parlaklık alfasıyla. Kaynaklar `anka-alev-zemin-dusman-v2.jpg` ve `anka-alev-zemin-dost.jpg`; eski mor sürüm kullanılmadı. Görünüm: `harita/belgeler/ANKA-ZEMIN/anka-zemin.jpg`.
+
 ## EFEKT-KESIM-2: canavar efektleri ve ejder nefesleri (2026-12-22; yalnız görünüm, kural ve kayıt sürümü değişmedi)
 
 - İki ham sayfadan (`assets-ham/efekt/efekt-canavar-1.jpg`, `-2.jpg`) 11 şerit kesildi; taramanın A ve B kalanı 0. Bağlamalar ve Mahşer durumu: `harita/belgeler/CANAVAR-EFEKT-TARAMA.md` §9.

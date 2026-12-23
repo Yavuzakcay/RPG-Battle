@@ -36,7 +36,7 @@ export const M = {
   etkiAlani: table<Look>(data.etkiAlani),
   etkiKimligi: table<Look & { yerine?: boolean }>(data.etkiKimligi),
   gunluk: data.gunluk.satirlar as NoteRow[],
-  zemin: table<Look & { sprite: string }>(data.zemin),
+  zemin: table<Look & { sprite: string; /** ANKA-ZEMIN: alanı partinin tarafı yarattıysa çizilen doku. */ dost?: string }>(data.zemin),
   etkiHalka: table<{ sprite: string; olcek: number }>(data.etkiHalka),
 };
 

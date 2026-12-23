@@ -386,15 +386,17 @@ function TiledPatch({ patch, geo, animated }: { patch: GroundPatch; geo: Geo; an
       </g>
     );
   }
+  // ANKA-ZEMIN: `altigen`: doku altıgene bütün olarak oturur (altı kollu görselin kolları köşelere; ham çizimde kollar dikey: 90°).
+  const whole = patch.karo!.altigen;
   const S = geo.hexW / 2; const HH = geo.hexH;
   const byVar = new Map<number, Offset[]>();
-  for (const h of patch.hexes) { const v = hexVariant(h); (byVar.get(v) ?? byVar.set(v, []).get(v)!).push(h); }
+  for (const h of patch.hexes) { const v = whole ? 0 : hexVariant(h); (byVar.get(v) ?? byVar.set(v, []).get(v)!).push(h); }
   const hex = [0, 1, 2, 3, 4, 5].map((i) => `${(S * Math.cos((Math.PI / 3) * i)).toFixed(1)} ${(S * Math.sin((Math.PI / 3) * i)).toFixed(1)}`).join('L');
-  const key = patch.key.replace(/[^A-Za-z0-9]/g, '');
-  const d = S * 4.4; // doku altıgenden büyük: her altıgen çatlağın kendi parçasını gösterir (kırpma altıgene)
+  const key = `${patch.key}${s.id}`.replace(/[^A-Za-z0-9]/g, '');
+  const d = whole ? geo.hexW * whole : S * 4.4; // doku altıgenden büyük: her altıgen çatlağın kendi parçasını gösterir (kırpma altıgene)
   const tile = (v: number, cx: number, cy: number, k: string) => (
     <g key={k} transform={`translate(${cx.toFixed(1)} ${cy.toFixed(1)})`} clipPath={`url(#fx-hk-${key})`}>
-      <g transform={`rotate(${(v % 6) * 60}) scale(${v >= 6 ? -1 : 1} 1)`}>
+      <g transform={`rotate(${whole ? 90 : (v % 6) * 60}) scale(${v >= 6 ? -1 : 1} 1)`}>
         <Strip s={s} x={-d / 2} y={-d / 2} w={d} h={d} animated={animated} loop={patch.loop} hold={!patch.loop} />
       </g>
     </g>
