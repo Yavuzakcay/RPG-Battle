@@ -1,6 +1,6 @@
 // Kuyruk 14 SP1: Gemini sprite'larını içe aktarır. Çalıştırma:
 //   npm run sprite-ice [klasör] [--golge-sil] [--tolerans N] [--boyut N] [--cikti klasör]
-//   npm run sprite-ice -- --efekt [--kontrol <klasör>]   (Kuyruk E2: kontrol görseli; Görev E1: assets-ham/efekt/ siyah zeminli efekt sayfaları ve macenta durum ikonları;
+//   npm run sprite-ice -- --efekt [--kontrol <klasör>] [--yalniz <sayfa,…>]   (Kuyruk E2: kontrol görseli; Görev E1: assets-ham/efekt/ siyah zeminli efekt sayfaları ve macenta durum ikonları;
 //                                    kesim data/efekt-kesim.json, çıktı public/sprites/efekt-*.webp + data/sprite-esleme.json `efektler`)
 //   npm run sprite-ice -- --doku [--boyut N] [--kaynak klasör]   (Görev YUZEY-HEX-2: assets-ham/sprite/doku/*.jpg dikişsiz dokular →
 //                                    public/sprites/doku/<ad>.webp (kare dokular N px, varsayılan 512; gecis-* 512×1024); scripts/doku-kesim.mjs)
@@ -243,7 +243,7 @@ async function main() {
   }
   if (flag('--efekt')) {
     const { importEffects } = await import('./efekt-sayfa.mjs');
-    const r = await importEffects({ src: args.find((a, i) => !a.startsWith('--') && args[i - 1] !== '--kontrol') ?? 'assets-ham/efekt', out: OUT, processSprite, kontrol: opt('--kontrol', null) });
+    const r = await importEffects({ src: args.find((a, i) => !a.startsWith('--') && !['--kontrol', '--yalniz'].includes(args[i - 1])) ?? 'assets-ham/efekt', out: OUT, processSprite, kontrol: opt('--kontrol', null), yalniz: opt('--yalniz', null)?.split(',') ?? null });
     if (!r) return;
     for (const n of r.notes) console.log(`ℹ ${n}`);
     if (r.missing.length) console.warn(`⚠ tabloda olup klasörde olmayan sayfa: ${r.missing.join(', ')}`);

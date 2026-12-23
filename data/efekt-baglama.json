@@ -239,13 +239,15 @@
     "wish": { "yol": "kendi", "sprite": "wish", "olcek": 3 }
   },
   "buyukAlan": { "_not": "EFEKT-KESIM-1c: yarıçapı bu kadar 5 ft altıgenden büyük alan patlaması en çok bu opaklıkta çizilir (patlama anında jetonlar seçilsin).", "yaricap": 6, "opaklik": 0.65 },
+  "buyukAura": { "_not": "EFEKT-KESIM-2: kuralın yarıçapı `buyukAlan.yaricap`tan büyük aura en çok `buyukAlan.opaklik` ile çizilir; aynı yaratığın aynı görünen büyük auraları tek çizilir. Animasyonsuz (hareketi azalt, efekt ayarı kapalı, bütçe dolu) sabit kare yerine soluk dolgu + kenar halkası (renk: aura şeridi → renk).", "dolgu": 0.1, "halka": 0.6,
+    "renk": { "aura-kirmizi": "#e0483a", "aura-altin": "#e8c04a", "aura-buz": "#7cc8ee", "aura-dehset": "#a83a55", "aura-nota": "#b08cf0", "aura-uyku": "#a08cf0", "zemin-girdap": "#4aa8c8" } },
   "alanIcerik": {
     "_not": "EFEKT-KESIM-1b: alan sprite'ında içeriğin yarıçapı (kare yarısına oran; node scripts/efekt-icerik.mjs). Alan efekti, içeriği alanın en uzak altıgenine ulaşacak kadar büyütülür (küçültülmez). Tabloda olmayan sprite eski ölçekte.",
     "alan-ates": 0.6, "alan-yildirim": 0.63, "alan-isik": 0.63, "alan-nekrotik": 0.93, "alan-psisik": 0.82, "alan-kuvvet": 0.81, "alan-ses": 0.88, "alan-buz": 0.73, "alan-asit": 0.73, "alan-zehir": 0.8, "alan-toprak": 0.82, "alan-fireball": 0.87, "alan-gokgurultu": 0.92, "acid-splash": 0.83, "vitriolic-sphere": 0.8, "circle-of-death": 1.01, "fire-storm": 0.87, "freezing-sphere": 0.8, "shatter": 0.85, "sunburst": 0.75, "weird": 0.89, "moral-huzur": 0.77, "gokten-sutun": 0.93, "gokten-yildirim": 0.98
   },
   "auraGizle": { "_not": "EFEKT-KESIM-1b: çizilmeyen auralar (aura kimliği; mekanik ve tehlike katmanı aynı). attr20-cha: Sigma ejderhalarının 60 ft pasif Blinded/Charmed bağışıklığı; altın halka bütün haritayı kaplayıp nefesin üstüne biniyordu.", "kimlikler": ["attr20-cha"] },
   "nefes": {
-    "_not": "EFEKT-KESIM-1 (yalnız görünüm): canavar nefesi → özel efekt. Canavar kimliği (biçimdeyse biçimin) + eylem adı (`area_used.label`) → sprite; boy ve kalınlık eylemin alanından (yaş evresi ayrı satır istemez). Hasarsız nefesler (uyku, itme, yavaşlatma, zayıflatma, felç) de buradan çizilir. Eşleşmeyen nefes (Dragonborn, Dragon's Breath, çağrı ejderhası) hasar türünün `koni`/`isin` satırında kalır. Taş ejderhalarında ikinci ad eylemin eski adıdır. Alfa ve Delta: çizim ışın, alan koni; kesimde üç ışınlık yelpaze konisine çevrilir (`efekt-kesim.json` `yelpaze`).",
+    "_not": "EFEKT-KESIM-1 (yalnız görünüm): canavar nefesi → özel efekt. Canavar kimliği (biçimdeyse biçimin) + eylem adı (`area_used.label`) → sprite; boy ve kalınlık eylemin alanından (yaş evresi ayrı satır istemez). Hasarsız nefesler (uyku, itme, yavaşlatma, zayıflatma, felç) de buradan çizilir. Eşleşmeyen nefes (Dragonborn, Dragon's Breath, çağrı ejderhası) hasar türünün `koni`/`isin` satırında kalır. Taş ejderhalarında ikinci ad eylemin eski adıdır. Alfa ve Delta: çizim ışın, alan koni; kesimde üç ışınlık yelpaze konisine çevrilir (`efekt-kesim.json` `yelpaze`). EFEKT-KESIM-2: değer { cizgi, koni } ise alanın şekline göre seçilir (`area_used.shape`); iki kipli nefesler NEFES-IKI-KIP (#212) ile oyunda. `yaySondur`: koninin uzak ucu alanın yayına göre çizimde söner (görselin düz kenarı görünmez).", "yaySondur": ["ejder-nefes-hexonia", "ejder-nefes-tutsak", "ejder-nefes-muhur", "anka-nefes"],
     "satirlar": [
       { "kimlikler": ["black-dragon-wyrmling", "young-black-dragon", "adult-black-dragon", "ancient-black-dragon"], "eylemler": { "Acid Breath": "black-dragon-acid" } },
       { "kimlikler": ["blue-dragon-wyrmling", "young-blue-dragon", "adult-blue-dragon", "ancient-blue-dragon"], "eylemler": { "Lightning Breath": "blue-dragon-lightning" } },
@@ -261,7 +263,10 @@
       { "kimlikler": ["omeglet", "omegyr", "omegadrake", "omegawyrm"], "eylemler": { "Crimson Smoke": "omega-gem-dragon-smoke", "Necrotic Breath": "omega-gem-dragon-smoke" } },
       { "kimlikler": ["deltlet", "deltyr", "deltadrake", "deltawyrm"], "eylemler": { "Jade Beam": "delta-gem-dragon-beam", "Psychic Breath": "delta-gem-dragon-beam" } },
       { "kimlikler": ["sigmlet", "sigmyr", "sigmadrake", "sigmawyrm"], "eylemler": { "Rainbow Burst": "sigma-gem-dragon-rainbow", "Radiant Breath": "sigma-gem-dragon-rainbow" } },
-      { "kimlikler": ["gamlet", "gammyr", "gammadrake", "gammawyrm"], "eylemler": { "Violet Soundwave": "gamma-gem-dragon-sound", "Force Breath": "gamma-gem-dragon-sound" } }
+      { "kimlikler": ["gamlet", "gammyr", "gammadrake", "gammawyrm"], "eylemler": { "Violet Soundwave": "gamma-gem-dragon-sound", "Force Breath": "gamma-gem-dragon-sound" } },
+      { "kimlikler": ["dragon-of-hexonia-a", "dragon-of-hexonia-b"], "eylemler": { "Judgment Breath": { "cizgi": "ejder-isin-hexonia", "koni": "ejder-nefes-hexonia" }, "Ten Seals Breath": { "cizgi": "ejder-isin-muhur", "koni": "ejder-nefes-muhur" } } },
+      { "kimlikler": ["tutsak-dragon"], "eylemler": { "Continent Roar Breath": { "cizgi": "ejder-isin-tutsak", "koni": "ejder-nefes-tutsak" } } },
+      { "kimlikler": ["kozmik-anka", "kozmik-anka-savas"], "eylemler": { "Celestial Glide": { "cizgi": "isin-kozmik-alev" }, "Star Flame Breath": { "cizgi": "anka-isin", "koni": "anka-nefes" } } }
     ]
   },
   "zemin": {
