@@ -11,6 +11,7 @@
  * - `spellGlobe` / `antimagic` (Globe of Invulnerability, Antimagic Field: içerideki yaratıklar dışarıdan gelen büyüden
  *   etkilenmez; Antimagic içinde büyü yapılamaz).
  */
+import { korumaliVurus } from './korumaVurus';
 import { nefesKipOn } from './nefesKipSurum';
 import { sakatlikAdaylari, sakatlikBuyuHepsi } from './sakatlik';
 import { sakatlikSurumOn } from './sakatlikSurum';
@@ -94,7 +95,14 @@ export function after69(before: BattleState, state: BattleState, actor: Combatan
     const others = first ? Object.values(cur.combatants).filter((c) => c.id !== first.id && c.id !== actor.id && c.side !== actor.side && c.hp > 0 && ft(first, c, cur) <= (m.extraWithinFt ?? 30))
       .slice(0, bolts) : [];
     const fake: Combatant = { ...actor, attacks: [{ name: spell.name, bonus: 0, damageDice: m.damage, damageType: m.damageType, save: { ability: m.save as 'dex', dc: actor.spellSaveDc ?? 15, halfOnSave: true }, repeat: 0, ranged: true, range: [600, 600], text: spell.name } as unknown as Combatant['attacks'][number]], rechargeUsed: [] };
-    for (const o of others) { const r = monsterAttackEvents(cur, fake, o, 0, rng); if (r.ok) add(r.events); }
+    // 174+: her sıçrama yeni bir hedef seçimi (Sanctuary türü koruma; yeni hedef seçilmemiş başka bir düşman).
+    const done = new Set([target.id, ...others.map((c) => c.id)]);
+    for (const o of others) {
+      const evs = korumaliVurus(cur, actor.id, o.id, rng, (id, z) => { const r = monsterAttackEvents(cur, fake, cur.combatants[id] as Combatant, 0, z); return r.ok ? r.events : []; },
+        { buyu: spell.name, adaylar: Object.values(cur.combatants).filter((c) => !done.has(c.id) && c.side !== actor.side && c.hp > 0 && !!first && ft(first, c, cur) <= (m.extraWithinFt ?? 30)).map((c) => c.id) });
+      for (const e of evs) if ('targetId' in e && typeof e.targetId === 'string') done.add(e.targetId);
+      if (evs.length) add(evs);
+    }
   }
   // Disintegrate: 0 HP'ye düşen toz olur (ölü).
   if (m.dustAtZero) for (const e of [...out]) if (e.type === 'save_resolved' && e.targetHpAfter === 0) {
