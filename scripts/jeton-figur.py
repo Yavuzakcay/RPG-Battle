@@ -23,7 +23,8 @@ NOT = ('JETON-SIGDIRMA (yalnız görünüm; `python -X utf8 scripts/jeton-figur.
        'jetonlarının alfa sınırı. `kutu` = [sol, üst, sağ, alt] görselin eninin/boyunun oranı (saydam kenar dışarıda), `oran` = figürün en / boy oranı. '
        'Figür kırpılmadan, orantılı çizilir; alanı aynı boyut sınıfındaki kare jetonunkine eşit (en × boy = jeton kutusu²), `olcu.enCokEn` ve '
        '`olcu.enCokBoy` (jeton kutusunun katı) aşılmaz, ayak çizgisi `olcu.ayak`. `olcu.esitUzunluk` (TUTSAK-UYKU): uyuyan jeton → uyanık jeton; '
-       'uyuyan kayda `en` yazılır, kuyruk–burun uzunluğu uyanıkla eşit (en az jeton kutusu). Jeton ölçeği, tokenReadability alt sınırları, ayak izi ve tıklama '
+       'uyuyan kayda `en` yazılır, kuyruk–burun uzunluğu uyanıkla eşit (en az jeton kutusu). `olcu.ayakOzel`: görsele özel ayak çizgisi; yatan '
+       'alçak figür altıgenin alt kenarında değil üstünde durur (Lav Gölü: kraterin lavının içinde). Jeton ölçeği, tokenReadability alt sınırları, ayak izi ve tıklama '
        'alanı değişmez. `bossFigur` (data/token-sizes.json) listesindeki görseller burada yok.')
 
 

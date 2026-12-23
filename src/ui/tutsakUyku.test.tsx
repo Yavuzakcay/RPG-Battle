@@ -70,7 +70,10 @@ describe('TUTSAK-UYKU', () => {
       const u = bossFigure(uyku)!, a = bossFigure(uyanik)!;
       expect(u.sigdir!.en, uyku).toBeGreaterThanOrEqual(1);
       expect(Math.abs(u.sigdir!.en / a.sigdir!.en - 1), uyku).toBeLessThan(0.05);
-      expect(u.alt, uyku).toBe(a.alt); // aynı ayak çizgisi
+      // Yatan figür altıgen merkezini örter (Lav Gölü: kraterin içinde), ayak çizgisine inmez.
+      expect(u.ust, uyku).toBeLessThan(0.5);
+      expect(u.alt, uyku).toBeGreaterThan(0.5);
+      expect(u.alt, uyku).toBeLessThan(a.alt);
     }
     const el = draw({ avatar: monsterAvatar(getMonster(ID)), asleep: true });
     const boyut = (figurler.jeton as unknown as Record<string, { boyut: [number, number] }>)[SRC]!.boyut;
