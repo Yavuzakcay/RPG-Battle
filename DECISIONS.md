@@ -2,6 +2,22 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## EFEKT-KESIM-2: canavar efektleri ve ejder nefesleri (2026-12-22; yalnız görünüm, kural ve kayıt sürümü değişmedi)
+
+- İki ham sayfadan (`assets-ham/efekt/efekt-canavar-1.jpg`, `-2.jpg`) 11 şerit kesildi; taramanın A ve B kalanı 0. Bağlamalar ve Mahşer durumu: `harita/belgeler/CANAVAR-EFEKT-TARAMA.md` §9.
+- **Opak gövde:** parlaklık alfası kaya, diş, parşömen, tüy ve metalin koyu yüzünü saydamlaştırıyordu. Kesim tablosunda yeni `nesne` alanı gövdeyi maskeler (içi opak ve ham renkte), çevresindeki parıltı parlaklık alfasında
+  kalır; beş şerit normal karışım. `nabiz`: neredeyse aynı karelere hafif büyüme ve sönme (`aura-dehset`).
+- **Zincir:** altı kare tek uzun şeridin ardışık parçaları ve sonu başına oturuyor (ölçüldü), ayna gerekmedi. Kayıtta `ardisik`: ışında i. parça i. kareyi gösterir. Parça eni iki uca tam bölünür.
+- **Ek (üçüncü sayfa ve altı şerit):** `efekt-canavar-3.jpg`'den yalnız kozmik alev ve süpernova (1., 3., 4. satır iptal, kullanıcı kararı; Anka'nın alev alanları eski hâlinde); ejderin üç ışını ve üç nefesi, Anka'nın birer ışını ve nefesi.
+  Pembe zemin köşeden örneklenir (`anahtar`): siyah damar opak, renkten zeminin payı çıkarılır. Işınlar da ardışık; döngü `kapat` ile kapanır (son parçanın kuyruğu, sonu 1. parçaya uyan parçanınkine geçer).
+- **Işın akışı:** ardışık ışında kareler hat boyunca 1→6 sırayla dizilir ve şerit ağızdan uca kayar (bütün ardışık ışınlarda aynı). Geniş ışın nişan ekseninde gider; eskiden hattın uzak köşesine eğiliyordu.
+- **İki kipli nefes:** `efekt-baglama.json` `nefes` satırında { cizgi, koni }; seçim `area_used.label` + `shape`. NEFES-IKI-KIP (#212) sonrası bütün satırlar gerçek eylemle doğrulandı; oyunda karşılığı olmayan üç satır `hazir` tablosundan `bekleyen` yazılır.
+- **Koni ucu:** dört iki kipli koni (`nefes.yaySondur`) uzak uçta yay boyunca söner (`ArcCone`); şerit açısı korunarak 1,16 kat çizilir, kendi düz kenarı yayın dışında kalır. Ham görseller aynı.
+- **Büyük aura (`buyukAura`):** kuralının yarıçapı 30 ft'i aşan aura en çok %65 opak; aynı yaratığın aynı görünen büyük auraları (Ten Seals'ın üç kuralı) tek çizilir. Animasyonsuz hâli (hareketi azalt, efekt ayarı kapalı, bütçe dolu) soluk dolgu + kenar halkası.
+- **Haritayı kaplayan aura çizilmez** (kullanıcı kararı): aura savaş haritasının bütün altıgenlerini kapsıyorsa dolgu da halka da yok, hareketli ve "hareketi azalt" kipinde aynı (`fxPlan.ts` `coversMap`; ölçüt geometri, yaratık adı değil: Ten Seals 300 ft her yerde, Armor's Betrayal 60 ft yalnız ortadayken). Jetondaki rozet/durum halkası, yaratığa bağlı alanın dokusu ve tehlike katmanı aynen; kenarı haritaya düşen auralar (Anka 40 ft) çizilir.
+- **Aura:** canavarın zararlı aurası `aura-dehset`. Hasar türünün kendi rengi varsa o kalır; kimliğiyle ayrılanlar `aura.kimlik` tablosunda. Oyuncunun ve büyülerin auraları aynı.
+- **Tek sayfa kesimi:** `npm run sprite-ice -- --efekt --yalniz <sayfa,…>` yalnız o sayfaları keser, öteki kayıtlara ve görsellere dokunmaz.
+- Boyut: 21 dosya 2,60 MiB (APK'ya aynen eklenir). `check:ses`: dokunulmadı; tam `npm test` çalıştırılmadı (hafif doğrulama).
 ## ACILIS-YAZI-2: ana menü yazısının altına koyu hale (2026-12-23; yalnız arayüz, sürümler aynı)
 
 - **Sorun:** telefon koyu temada (lav geçidi) turuncu "&" geçidin önünde kayboluyordu; masaüstü açık temada (yüzen adalar) arka plan kalabalıktı.

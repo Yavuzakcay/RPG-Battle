@@ -153,3 +153,11 @@ export async function animate(cell, spec, S, margin = 1.45) {
   }
   return frames;
 }
+
+/** EFEKT-KESIM-2: hazır karelere döngüsel nabız: kare i'de ölçek 1 + `olcek`·sin, alfa 1 − `sonuk`·(1 − sin)/2. */
+export function pulse(frames, w, h, { olcek, sonuk }) {
+  return frames.map((f, i) => {
+    const t = Math.sin((2 * Math.PI * i) / frames.length);
+    return resample(toCanvas(f, w, h, { x0: 0, y0: 0, x1: w, y1: h }, w, 1 + olcek * t), w, (x, y) => [x, y], 1 - (sonuk * (1 - t)) / 2);
+  });
+}

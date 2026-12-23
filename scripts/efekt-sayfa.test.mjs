@@ -1,7 +1,8 @@
 // Görev E1: efekt sayfası kesim yardımcıları (parlaklık alfası, karanlık kesim, oluk koşuları).
 import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
-import { cuts, e2Text, effectRecord, fanFrame, gutterRuns, keepsFile, lumAlpha } from './efekt-sayfa.mjs';
+import { pulse } from './efekt-canlandir.mjs';
+import { cornerColor, cuts, e2Text, effectRecord, fanFrame, gutterRuns, keepsFile, keyPixel, lumAlpha, objectMask } from './efekt-sayfa.mjs';
 
 describe('efekt sayfası kesimi', () => {
   it('parlaklık alfası: (max − 12) / 243, 0..1', () => {
@@ -73,5 +74,38 @@ describe('EFEKT-KESIM-1b: ışın şeridinden yelpaze konisi', () => {
     const sum = (x) => runs(x).reduce((a, b) => a + b, 0);
     expect(sum(Math.round(S * 0.12))).toBeLessThan(S * 0.1);
     expect(sum(Math.round(S * 0.7))).toBeGreaterThan(sum(Math.round(S * 0.12)) * 3);
+  });
+});
+
+describe('EFEKT-KESIM-2: renkli zemin anahtarı', () => {
+  const bg = [255, 100, 172];
+  it('zemin köşelerden; zemin saydam, siyah damar ve parlak camgöbeği opak, yarı saydamda pembe kalmaz', () => {
+    const w = 20; const data = Buffer.alloc(w * w * 3); for (let i = 0; i < w * w; i++) data.set(i === 210 ? [0, 0, 0] : bg, i * 3);
+    expect(cornerColor({ data, w, h: w })).toEqual(bg);
+    expect(keyPixel(bg, bg)[3]).toBe(0);
+    expect(keyPixel([252, 103, 170], bg)[3]).toBe(0);
+    expect(keyPixel([0, 0, 0], bg)).toEqual([0, 0, 0, 1]);
+    expect(keyPixel([90, 230, 255], bg)[3]).toBe(1);
+    const [r, g, b, a] = keyPixel([128, 50, 86], bg, { alt: 0.08, kazanc: 1.35, kirmizi: false });
+    expect(a).toBeGreaterThan(0.5);
+    expect(Math.max(r, g, b)).toBeLessThan(80);
+    expect(r).toBeLessThanOrEqual(g);
+  });
+});
+
+describe('EFEKT-KESIM-2: opak nesne maskesi ve nabız', () => {
+  const W = 40;
+  // Ortada koyu gri kaya (15..24), sağında doygun turuncu parıltı, solda tek piksellik gri toz.
+  const px = (i) => { const x = i % W; const y = Math.floor(i / W); if (x >= 15 && x < 25 && y >= 15 && y < 25) return x === 20 && y === 20 ? [0, 0, 0] : [60, 58, 55]; if (x >= 28 && x < 34 && y >= 15 && y < 25) return [250, 120, 10]; return x === 5 && y === 5 ? [90, 90, 90] : [0, 0, 0]; };
+  it('koyu gövde opak, delik dolu; doygun parıltı ve toz maskede değil', () => {
+    const m = objectMask(px, W, W, { esik: 34, doy: 0.3, enAz: 20, doldur: true, yumusat: 0 });
+    expect([m[17 * W + 17], m[20 * W + 20], m[20 * W + 30], m[5 * W + 5]]).toEqual([1, 1, 0, 0]);
+  });
+  it('dışbükey zarf boş parçayı doldurmaz; nabız kare sayısını ve boyu korur', () => {
+    expect(Math.max(...objectMask(() => [0, 0, 0], W, W, { esik: 34, kabuk: true, yumusat: 1 }))).toBe(0);
+    const f = pulse([Buffer.alloc(W * W * 4, 200), Buffer.alloc(W * W * 4, 200), Buffer.alloc(W * W * 4, 200), Buffer.alloc(W * W * 4, 200)], W, W, { olcek: 0.03, sonuk: 0.3 });
+    const mid = (20 * W + 20) * 4 + 3;
+    expect(f.map((x) => x.length)).toEqual(Array(4).fill(W * W * 4));
+    expect(f[1][mid]).toBeGreaterThan(f[3][mid]);
   });
 });

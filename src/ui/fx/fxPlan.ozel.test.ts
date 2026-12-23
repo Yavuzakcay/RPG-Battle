@@ -61,9 +61,10 @@ describe('EFEKT-KESIM-1: büyüye özel efektler', () => {
 });
 
 describe('EFEKT-KESIM-1: ejderha nefesleri (gerçek motor)', () => {
-  const rows = NEFES.satirlar.flatMap((r) => Object.entries(r.eylemler).map(([ad, sprite]) => ({ r, ad, sprite })));
+  // Şekle göre iki görselli satırlar (EFEKT-KESIM-2: Hexonia, Captive, Anka) monsterFx.test'te.
+  const rows = NEFES.satirlar.flatMap((r) => Object.entries(r.eylemler).flatMap(([ad, sprite]) => (typeof sprite === 'string' ? [{ r, ad, sprite }] : [])));
   it('tablo: 15 ejderha türü, 20 nefes efekti; hepsi bağlı, fazlası yok', () => {
-    expect(NEFES.satirlar).toHaveLength(15);
+    expect(new Set(rows.map((x) => x.r)).size).toBe(15);
     expect([...new Set(rows.map((x) => x.sprite))].sort()).toEqual(names(/nefes/).sort());
     expect(new Set(rows.map((x) => x.sprite)).size).toBe(20);
   });
