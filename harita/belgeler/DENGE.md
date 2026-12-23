@@ -2,6 +2,25 @@
 
 5. seviye 5 kişilik parti (Bor, Mira, Tavi, Sela, Kael), her senaryo 200 savaş, tohum 1–200, iki taraf da yapay zekâ ile. Komut: `npm run sim -- 200`. Hedef: parti galibiyeti %60–80. Canavar sayıları ve değerleri değiştirilmedi.
 
+## Not: SANCTUARY-MENZIL (2026-12-23, kural sürümü 174) — sıradan savaş aynı, Fettan kadrosu kolaylaştı ⚠
+
+Geçersiz saldırı artık korumaya ulaşmadan reddediliyor. Yapay zekâ menzil dışı yakın dövüş saldırısını seçip turunu boşa harcamıyor.
+
+**Fettan kadrosu** (`mahser-fettan`, 20. seviye `k18-fighter`, Açık Buzul, tohum 1–30, tur sınırı 30; veri henüz birleşmemiş PR 221'den, iki sürümde de aynı ağaç):
+
+| | 173 | 174 |
+|---|---:|---:|
+| Bitmeyen savaş | 1/30 (tohum 7) | 0/30 |
+| Parti kazandı | 1/30 (%3) | **10/30 (%33)** ⚠ hedef %5–15 |
+| Motorun reddettiği hamle (boş tur) | 58 | 0 |
+| Korumaya takılıp boşa giden saldırı | 120 | 78 |
+| Ortalama tur | 15,9 | 14,3 |
+
+- 173'te kazanılan tek savaş (tohum 23) 174'te de kazanılıyor; dokuz savaş daha partiye döndü. Kadro, partinin olduğundan zayıf oynadığı hâle göre ayarlanmış; ayar yapılmadı.
+- Bulgudaki örnek (tohum 82): Sela'nın 75 ft'ten Rapier seçtiği beş boş tur kalktı; savaş 31. turda bitmemişken 23. turda bitiyor.
+
+**Sıradan savaş, 174 ↔ 173** (standart parti, 5. seviye, 10 tohum; olay imzası): Çöl, Orman (5 ft ve 3 ft), Kale, Mağara (iki ızgarada aynı): 60 savaşın 60'ı birebir aynı.
+
 ## Not: YZ-DONUK-HAVA (2026-12-23, kural sürümü 173) — Ice Devil savaşları artık bitiyor
 
 Parti (15. seviye) + 2 Ice Devil, tohum 1–20, tur sınırı 40. Komut: `npx vite-node src/sim/donukHavaRun.ts -- 20 col,kale --parti standart` (`--kural-surumu 172` öncesi). Boş tur: yaratığın hiçbir hamle yapmadığı tur.
