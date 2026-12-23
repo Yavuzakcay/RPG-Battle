@@ -3751,7 +3751,7 @@
             "kimlik": "pit-fiend",
             "silah": "scarlet-plume"
           },
-          "canEk": -200
+          "canEk": -125
         }
       }
     },
@@ -4269,11 +4269,12 @@
           "gorsel": "melek-merhamet",
           "canavarTabani": {
             "kimlik": "solar",
-            "silah": "hand-of-mercy"
+            "silah": "hand-of-mercy",
+            "hasarEk": -14
           },
-          "canEk": -200,
+          "canEk": -150,
           "efsanevi": {
-            "uses": 0,
+            "uses": 1,
             "actions": [
               {
                 "id": "blinding-gaze",

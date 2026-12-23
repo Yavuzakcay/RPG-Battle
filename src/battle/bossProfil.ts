@@ -110,7 +110,7 @@ function tabanHatalari(t: unknown, where: string): string[] {
   for (const k of Object.keys(x)) if (!['kimlik', 'acEk', 'dcEk', 'hasarEk', 'kapali', 'silah'].includes(k)) out.push(`${w}: bilinmeyen alan "${k}"`);
   // Canavar verisi tembel: yüklenmemişse kimlik burada denetlenmez (kurulumda `getMonster` hata verir).
   if (typeof x.kimlik !== 'string' || !x.kimlik || (monsters.length > 0 && !monsters.some((m) => m.id === x.kimlik))) out.push(`${w}.kimlik: oyunun canavar kimliği olmalı "${String(x.kimlik)}"`);
-  for (const k of ['acEk', 'dcEk', 'hasarEk']) if (x[k] !== undefined && !(Number.isInteger(x[k]) && Math.abs(x[k] as number) <= 10)) out.push(`${w}.${k}: −10…10 tam sayı olmalı`);
+  for (const [k, en] of [['acEk', 10], ['dcEk', 10], ['hasarEk', 15]] as const) if (x[k] !== undefined && !(Number.isInteger(x[k]) && Math.abs(x[k] as number) <= en)) out.push(`${w}.${k}: −${en}…${en} tam sayı olmalı`);
   if (x.silah !== undefined && !imzaSilahi(x.silah as string)) out.push(`${w}.silah: data/imza-silahlari.json'da olmayan silah "${String(x.silah)}"`);
   if (x.kapali !== undefined && (!Array.isArray(x.kapali) || x.kapali.some((k) => typeof k !== 'string' || !KAPALI_RE.test(k)))) out.push(`${w}.kapali: "saldiri:<ad>", "multiattack", "yetenek:<id>", "pasif", "efsanevi:<id>" listesi olmalı`);
   return out;
