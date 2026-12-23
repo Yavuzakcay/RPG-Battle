@@ -2,6 +2,16 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## GECMIS-YETIM: kıtadan bağımsız yeni geçmiş Yetim (2026-12-23; yalnız veri ve metin, kural ve kayıt sürümü değişmedi)
+
+- **Yeni geçmiş (kullanıcı):** Yetim / Orphan (`yetim`, özgün, 14. geçmiş): DEX/CON/CHA, Skilled, Insight + Stealth, Cook's Utensils. Metinler ve hizalanma satırı kullanıcının verdiği gibi.
+- **Kıta yok (kullanıcı kararı):** Yetim her yerden olabilir, `kita` yazılmadı. Alan tipte zaten isteğe bağlıydı (SRD geçmişlerinde de yok). Kodda `kita`yı okuyan, ona göre süzen ya da
+  sıralayan yer yok; Serüven başlangıcı ırktan gelir (`irkBaslangic`). İleride kıtaya göre süzen bir liste yazılırsa kıtasız geçmişi hep gösterir (`src/rules/backgrounds.ts` notu).
+- **Öneri aynı:** oluşturucunun önerdiği geçmişler dört SRD geçmişi (`data/onerilen-baslangic.json` `adaylar`); özgün geçmişler orada yok, Yetim de eklenmedi.
+- **Kayıtlı karakter:** başlangıcı aynen kalır (`sameSources`, 14 geçmişte sınanır).
+- **Dağılım (72.618 kombinasyon, ×0,7; yalnız rapor):** True Neutral %25,8 → %26,1; en az bir ekseni ±100 başlayan %5,6 → %5,4. Dokuz etiketin hepsi görülüyor (en az Lawful Evil, %1,0).
+- **Doğrulama:** typecheck, ilgili 30 test dosyası (362 test) ve build geçti; `check:harita` 166/166 (v1 92, v2 74), `check:ses` 15/15. Tam `npm test` çalıştırılmadı.
+
 ## KARA-MALEK-2: Kara'nın kilidi ve dinlenmesiz zincir kurulumu (2026-12-23; yalnız veri ve ölçüm aracı, kural ve kayıt sürümü aynı)
 
 - **Kara'nın bitmeyen savaşları:** neden efsanevi liste sırasıydı; listede ilk uygun eylem seçildiği için tek düşman kalınca Yakan Söz hiç gelmiyordu. Yakan Söz ilk sıraya alındı, can eki 300 → 100. 100 savaşta %22, 1 bitmeyen (kullanıcı kabulü).
