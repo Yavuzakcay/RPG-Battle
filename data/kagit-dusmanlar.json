@@ -3116,7 +3116,7 @@
             "silah": "vanguard-yatagan"
           },
           "gorsel": "melek-cesaret",
-          "canEk": -200
+          "canEk": -135
         }
       }
     },
@@ -3863,7 +3863,7 @@
         "gender": "erkek",
         "classId": "paladin",
         "subclassId": "kefaret-yemini",
-        "level": 20,
+        "level": 14,
         "backgroundId": "ciftci",
         "backgroundBonuses": {
           "str": 2,
@@ -3919,13 +3919,6 @@
             "abilities": {
               "cha": 2
             }
-          },
-          {
-            "level": 16,
-            "featId": "ability-score-improvement",
-            "abilities": {
-              "cha": 2
-            }
           }
         ],
         "weaponMasteries": [
@@ -3940,14 +3933,10 @@
           "Searing Smite",
           "Aid",
           "Shining Smite",
-          "Magic Weapon",
           "Dispel Magic",
           "Revivify",
           "Banishment",
-          "Death Ward",
-          "Aura of Life",
-          "Dispel Evil and Good",
-          "Greater Restoration"
+          "Death Ward"
         ],
         "magicInitiate": {
           "druid": {
@@ -3965,7 +3954,7 @@
             "kimlik": "solar",
             "silah": "earthen-staff"
           },
-          "canEk": -150
+          "canEk": -200
         }
       }
     },
@@ -3990,7 +3979,7 @@
         "gender": "erkek",
         "classId": "warlock",
         "subclassId": "melek",
-        "level": 14,
+        "level": 9,
         "backgroundId": "tuccar",
         "backgroundBonuses": {
           "cha": 2,
@@ -4035,13 +4024,6 @@
             "abilities": {
               "con": 2
             }
-          },
-          {
-            "level": 12,
-            "featId": "ability-score-improvement",
-            "abilities": {
-              "con": 2
-            }
           }
         ],
         "invocations": [
@@ -4051,22 +4033,18 @@
           "fiendish-vigor",
           "ascendant-step",
           "gift-of-the-depths",
-          "mask-of-many-faces",
-          "misty-visions"
+          "mask-of-many-faces"
         ],
         "spellNames": [
           "Eldritch Blast",
           "Chill Touch",
           "Minor Illusion",
-          "Mage Hand",
           "Hex",
           "Hellish Rebuke",
           "Hold Person",
           "Counterspell",
           "Hypnotic Pattern",
           "Fear",
-          "Fly",
-          "Dispel Magic",
           "Banishment",
           "Blight",
           "Hold Monster",
@@ -4098,7 +4076,7 @@
         "gender": "erkek",
         "classId": "cleric",
         "subclassId": "yakamoz-alani",
-        "level": 18,
+        "level": 20,
         "backgroundId": "acolyte",
         "backgroundBonuses": {
           "wis": 2,
@@ -4179,8 +4157,10 @@
           "Shield of Faith",
           "Spiritual Weapon",
           "Hold Person",
+          "Silence",
           "Spirit Guardians",
           "Mass Healing Word",
+          "Dispel Magic",
           "Banishment",
           "Guardian of Faith",
           "Flame Strike",
@@ -4199,7 +4179,7 @@
             "kimlik": "solar",
             "silah": "moonglade-sickle"
           },
-          "canEk": -200
+          "canEk": -110
         }
       }
     },
@@ -4219,7 +4199,7 @@
         "gender": "erkek",
         "classId": "monk",
         "subclassId": "azizlik-disiplini",
-        "level": 13,
+        "level": 9,
         "backgroundId": "sifaci-yardimcisi",
         "backgroundBonuses": {
           "wis": 2,
@@ -4264,13 +4244,6 @@
             "abilities": {
               "dex": 2
             }
-          },
-          {
-            "level": 12,
-            "featId": "ability-score-improvement",
-            "abilities": {
-              "wis": 2
-            }
           }
         ],
         "magicInitiate": {
@@ -4308,7 +4281,7 @@
         "gender": "erkek",
         "classId": "cleric",
         "subclassId": "demirci-alani",
-        "level": 13,
+        "level": 17,
         "backgroundId": "buz-madencisi",
         "backgroundBonuses": {
           "wis": 2,
@@ -4357,6 +4330,13 @@
             "abilities": {
               "con": 2
             }
+          },
+          {
+            "level": 16,
+            "featId": "ability-score-improvement",
+            "abilities": {
+              "str": 2
+            }
           }
         ],
         "spellNames": [
@@ -4368,7 +4348,6 @@
           "Guiding Bolt",
           "Healing Word",
           "Cure Wounds",
-          "Command",
           "Shield of Faith",
           "Spiritual Weapon",
           "Hold Person",
@@ -4381,7 +4360,10 @@
           "Heal",
           "Harm",
           "Blade Barrier",
-          "Fire Storm"
+          "Fire Storm",
+          "Holy Aura",
+          "Sunburst",
+          "Mass Heal"
         ],
         "bossProfili": {
           "gorsel": "melek-gayret",
@@ -4533,7 +4515,7 @@
         "gender": "erkek",
         "classId": "paladin",
         "subclassId": "oath-of-devotion",
-        "level": 13,
+        "level": 16,
         "backgroundId": "acolyte",
         "backgroundBonuses": {
           "cha": 2,
@@ -4589,6 +4571,13 @@
             "abilities": {
               "cha": 2
             }
+          },
+          {
+            "level": 16,
+            "featId": "ability-score-improvement",
+            "abilities": {
+              "cha": 2
+            }
           }
         ],
         "weaponMasteries": [
@@ -4606,7 +4595,8 @@
           "Dispel Magic",
           "Revivify",
           "Banishment",
-          "Death Ward"
+          "Death Ward",
+          "Aura of Life"
         ],
         "magicInitiate": {
           "cleric": {
