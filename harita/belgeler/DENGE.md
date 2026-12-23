@@ -2,6 +2,26 @@
 
 5. seviye 5 kişilik parti (Bor, Mira, Tavi, Sela, Kael), her senaryo 200 savaş, tohum 1–200, iki taraf da yapay zekâ ile. Komut: `npm run sim -- 200`. Hedef: parti galibiyeti %60–80. Canavar sayıları ve değerleri değiştirilmedi.
 
+## Not: SANCTUARY-MENZIL (2026-12-23, kural sürümü 174) — sıradan savaş aynı, Fettan kadrosu kolaylaştı ⚠
+
+Geçersiz saldırı artık korumaya ulaşmadan reddediliyor; yapay zekâ menzil dışı yakın dövüş saldırısını seçip turunu boşa harcamıyor. Koruma ayrıca saldırı zarı atan ya da hedefli hasarlı büyü yapan her yolda soruluyor (fırsat saldırısı, efsanevi eylem, tepki…).
+
+**Fettan kadrosu** (`mahser-fettan`, 20. seviye `k18-fighter`, Açık Buzul, tohum 1–30, tur sınırı 30; PR 221'in birleşen kadrosuyla):
+
+| | 173 | 174, yalnız geçerlilik | 174, son hâl |
+|---|---:|---:|---:|
+| Bitmeyen savaş | 1/30 (tohum 7) | 0/30 | 0/30 |
+| Parti kazandı | 1/30 (%3) | 10/30 (%33) | **10/30 (%33)** ⚠ hedef %5–15 |
+| Motorun reddettiği hamle (boş tur) | 58 | 0 | 0 |
+| Atılan koruma kurtarması | 597 | 543 | 588 |
+| Korumaya takılıp boşa giden saldırı | 120 | 78 | 97 |
+| Ortalama tur | 15,9 | 14,3 | 14,8 |
+
+- 173'te kazanılan tek savaş (tohum 23) 174'te de kazanılıyor; dokuz savaş daha partiye döndü. Kadro, partinin olduğundan zayıf oynadığı hâle göre ayarlanmış; ayar yapılmadı.
+- Yeni koruma yolları kazananı değiştirmedi: kazanılan tohumlar aynı (1, 5, 6, 7, 10, 14, 23, 25, 28, 30).
+
+**Sıradan savaş, 174 ↔ 173** (standart parti, 5. seviye, 10 tohum; olay imzası): Çöl, Orman (5 ft ve 3 ft), Kale, Mağara (iki ızgarada aynı): 60 savaşın 60'ı birebir aynı.
+
 ## MAHSER-YOL-A: yedi melek kadrosu ve Yavuz (2026-12-23; kural sürümü 173)
 
 100 savaş (tohum 1–100), Normal, 4 kişilik 20. seviye parti (`k18-fighter`), Açık Buzul. Hedef: melek %35–50, Yavuz ≈%5 (kabul %3–8, en zor melek). "Tek başına" 50 savaş. Bitmeyen savaş kayıp sayılır.
@@ -23,7 +43,7 @@
 - **Hafifletilen kadrolar (kullanıcı kararı):** Armağan'da Planetar → Deva, Yalın'da Planetar → Sphinx of Lore, Rafet'te Sphinx of Valor → Sphinx of Lore, Mahir'de Planetar → Deva (CR'si Sphinx of Valor'dan bir düşük ama hasarı üç kata yakın). ⚠: ortalama CR 10'un altında.
 - **Rafet:** ayarın ucunda (can eki ve seviye en altta, efsanevi eylemler kapalı; efsanevi eylemi açıkken 30 savaşta %3). Hasarının %93'i menzilli Şefkat Eli vuruşundan (1527 isabet, isabet başına 59): Solar'ın uçan kılıcının yerine geçen, 120 ft'ten iki vuruş.
 - **Duru:** −200 canla %73, −100 canla %30; ek tur hakkı kullanıldı.
-- **Mahir:** 17. seviyede fazla zor, 16'da %97 (9. seviye büyüsü Mass Heal gidiyor). Ek tur (17. sv, tek efsanevi eylem Radiant Teleport) %77 çıktı; önceki ayar bırakıldı (30 savaşta %27, 100 savaşta %36).
+- **Mahir:** hafif kadroyla 17. seviyede 30 savaşta %27, 16'da %97 (9. seviye büyüsü Mass Heal gidiyor). Ek tur (17. sv, tek efsanevi eylem Radiant Teleport) %77 çıktı; 17. seviyeye dönüldü, 100 savaşta %36.
 - **Yalın'ın bitmeyen savaşları Sanctuary değil:** 20. seviyede bütün hasara direnç + yarı canın altında her tur iyileşme, kör edilen parti ve bossun Produce Flame'e dönmesi birlikte kilitliyordu. 14. seviyede ikisi de yok.
 - **Armağan:** %53; iki yeni tur ve ek tur kullanıldı (son ayar 30 savaşta %47'ydi).
 - **Bilgi:** 9. seviyede (kayıt sınırı 11) Armağan %53, Rafet %7 (30 savaş, 171, eski kadro).
