@@ -5,11 +5,14 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { setLang } from '../i18n';
 import { describeEvent } from '../ui/log';
-import { winnerOf } from './common';
+import { chooseCommand } from './ai';
+import { currentActorId, winnerOf } from './common';
 import { execute } from './commands';
 import { GM, P1, mk } from './fixtures';
 import { caster, field, run } from './k19spells.test';
 import { applyEvents, replay } from './reduce';
+import { seededRng } from '../rules/dice';
+import { contextFor } from '../ui/session';
 import { yonetimKurtarmasi } from './tarafKilidi';
 import { TARAF_KILIDI_LABEL } from './tarafKilidiSurum';
 import type { ActiveEffect, BattleEvent, BattleState, Combatant } from './types';
@@ -126,6 +129,30 @@ describe('TARAF-KILIDI: zihin atlama (Zihin Bükücü)', () => {
   it('174: konak tarafını ayakta tutmaz (savaş biter); 175\'te özgür üye varken ek kurtarma yok', () => {
     expect(winnerOf(sahne(174))).toBe('enemies');
     expect(kilit(bitir(kur(sahne(175, [dost('B')]), 'A', good), 'A').events)).toHaveLength(0);
+  });
+});
+
+describe('TARAF-KILIDI: yapay zekâ ile oynanan savaş artık kilitlenmiyor', () => {
+  /** Charm Person altındaki son düşman; iki tarafı da yapay zekâ oynar, 20 tur sınırı. */
+  const oyna = (v: number, tohum: number) => {
+    const s0 = charm(v);
+    let s = kur(s0, 'F0', { ...bad, wis: 0 });
+    s = { ...s, combatants: { ...s.combatants, F0: { ...(s.combatants.F0 as Combatant), effects: s.combatants.F0?.effects?.map((e) => (e.yonetimSave ? { ...e, yonetimSave: { ability: 'wis' as const, dc: 13 } } : e)) } } };
+    const rng = seededRng(tohum);
+    let kurtuldu = false;
+    for (let g = 0; g < 400 && s.status === 'active' && s.round <= 20 && !kurtuldu; g++) {
+      const a = currentActorId(s) as string;
+      let r = execute(s, chooseCommand(s), contextFor(s, a), rng);
+      if (!r.ok) r = execute(s, { type: 'end_turn', actorId: a }, contextFor(s, a), rng);
+      if (!r.ok) throw new Error(r.error);
+      s = r.state;
+      kurtuldu = s.combatants.F0?.side === 'enemies';
+    }
+    return kurtuldu || s.status !== 'active';
+  };
+  it('175: 20 tur içinde kurtulur; 174: 20 turda hâlâ kilitli', () => {
+    expect([1, 2, 3].map((t) => oyna(175, t))).toEqual([true, true, true]);
+    expect(oyna(174, 1)).toBe(false);
   });
 });
 
