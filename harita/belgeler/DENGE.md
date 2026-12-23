@@ -6,7 +6,7 @@
 
 Geçersiz saldırı artık korumaya ulaşmadan reddediliyor. Yapay zekâ menzil dışı yakın dövüş saldırısını seçip turunu boşa harcamıyor.
 
-**Fettan kadrosu** (`mahser-fettan`, 20. seviye `k18-fighter`, Açık Buzul, tohum 1–30, tur sınırı 30; veri henüz birleşmemiş PR 221'den, iki sürümde de aynı ağaç):
+**Fettan kadrosu** (`mahser-fettan`, 20. seviye `k18-fighter`, Açık Buzul, tohum 1–30, tur sınırı 30; PR 221'in birleşen kadrosuyla):
 
 | | 173 | 174 |
 |---|---:|---:|
