@@ -3534,7 +3534,7 @@
             "kimlik": "pit-fiend",
             "silah": "lullaby-bell"
           },
-          "canEk": -200
+          "canEk": -165
         }
       }
     },
@@ -4276,20 +4276,6 @@
           "efsanevi": {
             "uses": 1,
             "actions": [
-              {
-                "id": "blinding-gaze",
-                "tr": "Kör Eden Bakış",
-                "en": "Blinding Gaze",
-                "kind": "save",
-                "oncePerTurn": true,
-                "save": "con",
-                "dc": 25,
-                "rangeFt": 120,
-                "conditions": [
-                  "Blinded"
-                ],
-                "minute": true
-              },
               {
                 "id": "radiant-teleport",
                 "tr": "Işıltılı Işınlanma",
