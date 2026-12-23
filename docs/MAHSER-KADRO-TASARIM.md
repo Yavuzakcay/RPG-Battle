@@ -1,6 +1,6 @@
 # Mahşer kadrosu: tasarım notu (MAHSER-KADRO-TASLAK)
 
-**Durum:** 16 alt sınıf seçildi, Yol A onaylandı (kullanıcı, 2026-12-22); PR1 (taban) birleşti, PR2 (imza silahı, Elmas Kabuk, büyü kaynağı, yapay zekâ) yalnız mekanizma; 16 kayıt PR3'te oyuna girer. Kadro: `harita/belgeler/MAHSER-KADRO-TASLAK.xlsx`. Yeni mekanik yalnız bu kadro için serbesttir.
+**Durum:** 16 alt sınıf seçildi, Yol A onaylandı (kullanıcı, 2026-12-22); PR1 (taban) birleşti, PR2 (imza silahı, Elmas Kabuk, büyü kaynağı, yapay zekâ) yalnız mekanizma; Hodbin ve Yavuz pilotta (#205), kalan yedi iblis PR3b'de kayıt oldu (ayar ve ölçüm `harita/belgeler/DENGE.md`), melekler sıradaki PR'da. Kadro: `harita/belgeler/MAHSER-KADRO-TASLAK.xlsx`. Yeni mekanik yalnız bu kadro için serbesttir.
 
 **Kalıp:** her varlık = Celestial (melek yükselmiş, iblis Fallen Angel) + canavar tabanı (iblis Pit Fiend, melek Solar) + geçmiş + sınıf ve alt sınıf + hayvandan bir imza
 özellik. Örnek: Hodbin = Celestial Fallen Angel + Pit Fiend + Soylu + Paladin (Zafer Töresi).
@@ -89,7 +89,7 @@ Hedefler kadronundur, boss tek başına ayrıca raporlanır. Pilot: Hodbin ve Ya
 
 **Refakatçi kuralı (kullanıcı, son liste):** üç SRD refakatçisi, yedi iblis kadrosunun hepsinde en güçlüsü Balor; ortalama CR 10–14 (toplam 30–42); en düşük CR iblislerde 5, göksellerde 4; Pit Fiend ve Solar refakatçi olmaz. Hodbin tek başına savaşır.
 
-**Elmas Kabuk (Cebin, onaylandı; PR2'de):** AC 14; tek vuruşun ham toplamı (saldırının ek zarları ve Smite dahil) 10'un altındaysa hasar yok; B/P/S (büyülü dahil) yarıya iner; force ve psychic geçer. Alan büyüsünde
+**Elmas Kabuk (Cebin, onaylandı; PR2'de):** AC 14; tek vuruşun ham toplamı (saldırının ek zarları ve Smite dahil) 8'in (PR3b'ye dek 10) altındaysa hasar yok; B/P/S (büyülü dahil) yarıya iner; force ve psychic geçer. Alan büyüsünde
 hedefe gelen hasar, çok ışınlı büyüde her ışın ayrı örnektir. Süregelen hasar, aura ve zemin eşiğe takılmaz, yalnız direnç uygulanır. Yapay zekâ beklenen hasarı kabuktan geçirir. Ayrıntı xlsx "Zırh" sayfasının altında.
 
 ## Yolda bulunan hata (ayrı görev)
