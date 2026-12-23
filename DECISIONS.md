@@ -18,6 +18,16 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Aura:** canavarın zararlı aurası `aura-dehset`. Hasar türünün kendi rengi varsa o kalır; kimliğiyle ayrılanlar `aura.kimlik` tablosunda. Oyuncunun ve büyülerin auraları aynı.
 - **Tek sayfa kesimi:** `npm run sprite-ice -- --efekt --yalniz <sayfa,…>` yalnız o sayfaları keser, öteki kayıtlara ve görsellere dokunmaz.
 - Boyut: 21 dosya 2,60 MiB (APK'ya aynen eklenir). `check:ses`: dokunulmadı; tam `npm test` çalıştırılmadı (hafif doğrulama).
+## KARA-MALEK-2: Kara'nın kilidi ve dinlenmesiz zincir kurulumu (2026-12-23; yalnız veri ve ölçüm aracı, kural ve kayıt sürümü aynı)
+
+- **Kara'nın bitmeyen savaşları:** neden efsanevi liste sırasıydı; listede ilk uygun eylem seçildiği için tek düşman kalınca Yakan Söz hiç gelmiyordu. Yakan Söz ilk sıraya alındı, can eki 300 → 100. 100 savaşta %22, 1 bitmeyen (kullanıcı kabulü).
+- **Zincirde dinlenme yok** (kullanıcı kararı). Seçilen kurulum `data/boss-kademe.json` `malek-dinlenmesiz`: can eki 50/25/10/1/1/1, en yüksek büyü seviyesi 7/7/6/5/4/3, Faz 2 1d4, efsanevi çarpan 0,1.
+- **100 zincir** (kural sürümü 169): birikimli %99/99/91/81/51/30, hedef 90/80/70/50/40/30. İlk dört kademenin hedefin üstünde kalması kullanıcı kabulü; başka ayar turu yok.
+- **Zincirin sonunda Kara:** dinlenmeden 0/30, bir uzun dinlenmeyle 5/30. Yalnız bilgi.
+- **Zincir oyuna bağlanırken yapılacak:** kademe can eki, `enYuksekBuyu`, Faz 2 canı ve efsanevi çarpan şimdilik yalnız ölçüm aracında (`src/sim/kademe.ts`).
+- **Etiket:** Kara ve zincir 169'da, altı renkli hâlin taze ölçümü 164'te. 170'te yeniden ölçülmedi.
+- **Sonra:** Ak'ın duvarı ve Kara'nın Time Stop'u veriyle açılmıyor; ayrı görev YZ-DUVAR-ZAMAN (kural sürümü 172).
+
 ## ALTSINIF-GORUNEN-AD: oyuncu metninde SRD alt sınıf adı yok (2026-12-22; yalnız metin, sürümler aynı)
 
 - **Kural:** alt sınıfın oyuncuya görünen adı yalnız alt sınıf kaydının `name.tr` / `name.en`'inden gelir (`icerik/ek-*.json`). SRD adı farklıysa oyuncu metnine yazılmaz.

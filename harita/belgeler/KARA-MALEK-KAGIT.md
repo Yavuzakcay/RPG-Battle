@@ -3,11 +3,11 @@
 2026-12-22. Kural sürümü ve kayıt sürümü değişmedi. Yapay zekâ koduna, `data/monsters.json`'a, mevcut sim partilerine ve Mora/Tarvok/Hex kâğıtlarına dokunulmadı.
 Hepsi taslaktır, son kararı kullanıcı verir.
 
-**Durum:** yedi kâğıt oyunda ve taze partiye göre ayarlı. Dinlenmesiz zincirin hedef eğrisi **tutmadı, karar bekliyor** (bölüm 4).
+**Durum:** yedi kâğıt oyunda ve taze partiye göre ayarlı. Kara'nın bitmeyen savaşları düzeldi (Görev KARA-MALEK-2, bölüm 3). Dinlenmesiz zincir için hedef eğriye yaklaşan bir kurulum bulundu, kullanıcı kabul etti; 100 zincirde altıncı kademe tam hedefte (bölüm 4). Zincir henüz oyuna bağlı değil.
 
 ## 1. Taze partiye karşı sonuç
 
-Parti: `boss-hedef-buyulu` (Mora ölçümünün 4 kişilik 20. seviye partisi, Longsword yerine Longsword +1). Harita Çöl, gündüz; Normal; eşliksiz. Altı hâl 40'ar savaş (tur sınırı 60), Kara 100 savaş (tur sınırı 40).
+Parti: `boss-hedef-buyulu` (Mora ölçümünün 4 kişilik 20. seviye partisi, Longsword yerine Longsword +1). Harita Çöl, gündüz; Normal; eşliksiz. Altı hâl 40'ar savaş (tur sınırı 30; **kural sürümü 164**), Kara 100 savaş (tur sınırı 40; **kural sürümü 169**).
 
 | Kademe | Hâl | Savaş | Kazanma % | Hedef % | Tur | Bitmeyen | Ölen + 0 HP | Boss canı (can eki) | Faz 2 |
 |---|---|---|---|---|---|---|---|---|---|
@@ -17,13 +17,12 @@ Parti: `boss-hedef-buyulu` (Mora ölçümünün 4 kişilik 20. seviye partisi, L
 | 4 | Altın | 40 | 90 | ≈ 90 | 10,0 | 0 | 0,65 | 353 (168) | 20d10 |
 | 5 | Ak | 40 | 85 | ≈ 90 | 9,8 | 0 | 0,85 | 353 (168) | 20d10 |
 | 6 | Mor | 40 | 85 | ≈ 90 | 16,9 | 1 | 0,70 | 353 (168) | 20d10 |
-| 7 | Kara | 100 | **21** | 20 (14–26) | 23,3 | **32** | 3,28 | 485 (300) | 20d10 |
+| 7 | Kara | 100 | **22** | 20 (14–26) | 14,7 | 1 | 3,45 | 285 (100) | 20d10 |
 
 - 40 savaşta %90'ın belirsizliği yaklaşık ±9 puan; altı hâl ayırt edilebilir düzeyde farklı değil.
-- **Kara'nın %21'i kesin değil:** 100 savaşın 21'ini parti, 47'sini Kara kazandı, 32'si 40 turda bitmedi ve partiye kayıp sayıldı. Yalnız biten savaşlarda oran %31. Bölüm 3'teki kilit düzelirse Kara yeniden ölçülmeli.
-- **Sürüm:** ölçümler kural sürümü 164'te. 166 ile denenen iki Ak savaşı aynı, bir Kara savaşı farklı çıktı (görev sırasında birlesik 166'ya geçti). Kara'nın oranı 166'da ayrıca kontrol edilecek.
-- Kara'nın can eki 500'den 300'e indi: 500 ile 29 savaşta 3 galibiyet vardı.
-- **Toplam can:** yedi hâl 2604 + Faz 2'nin geçici canı ortalama 770 = yaklaşık 3370 (hedef ≈ 3500, aralık 3000–4500).
+- **Kara** kural sürümü 169'da, KARA-MALEK-2'nin son hâliyle ölçüldü. Altı renkli hâl 164'te ölçüldü, yeniden ölçülmedi.
+- Kara'nın can eki sırasıyla: 500 ile 29 savaşta 3 galibiyet; 300 ile %21 (32 bitmeyen); Yakan Söz öne alınınca 300 ile %9 (1 bitmeyen); 100 ile %22.
+- **Toplam can:** yedi hâl 2404 + Faz 2'nin geçici canı ortalama 770 = yaklaşık 3170 (hedef ≈ 3500, aralık 3000–4500).
 - **Kademe tablosu** `data/boss-kademe.json`: değerler hâle değil sıraya bağlı.
 
 ## 2. Alt sınıf doğrulaması
@@ -42,63 +41,79 @@ Sayılar `check:icerik`: çalışır / kısmi / çalışmıyor (hikâye özelli�
 | Mor | Serap Öğretisi 17 · Islık Koleji 3 | 3/0/0 + 1 hikâye · 3/1/0 | Sahte Ben tepkisi savaşta 17 kez araya girer; 60 ft Fısıltı Seli neredeyse her tur korkutur. |
 | Kara | Diriltme Öğretisi 17 · Astrolog 3 | 4/0/0 · 6/0/0 | 6. seviye ve altı büyüye ve büyüsüz silaha bağışık; turda beş ayrı efsanevi güçten seçer, zar bozma hakkı her savaşta 6 kez. |
 
-## 3. Kara Malek'in bitmeyen savaşları
+## 3. Kara Malek'in bitmeyen savaşları (düzeldi)
 
-32 bitmeyen savaşın **32'sinde de** üç kişi düşmüş, tek kişi ayakta kalmış. Dökümü alınan beş savaşta (tohum 1, 2, 3, 7, 11) bu kişi hep Bor (Fighter).
+**Sorun:** ilk ölçümde 100 savaşın 32'si 40 turda bitmedi. Hepsinde partiden tek kişi ayaktaydı; dökümü alınan beş savaşta bu hep Fighter'dı (Bor). Bor ışınlanan Kara'ya kılıçla yetişemiyor, büyüsüz ciriti 0 hasar veriyordu. Kara'nın slotları bitmişti; elinde yalnız dokunma menzilli Chill Touch vardı ve Bor her tur 10 can yeniliyordu.
 
-**Bor neden hasar veremiyor?**
-- Tek büyülü silahı kılıcı. Kara her turda onun turundan sonra 30 ft ışınlanıyor, sonra yürüyerek uzaklaşıyor; Bor yetişemeyip büyüsüz cirit atıyor. Üç dökümde 224 saldırının tamamı cirit, isabet eden 198'i bağışıklıktan 0 hasar.
-- Yapay zekâ bu bağışıklığı görmüyor: 0 hasar verecek ciriti tekrar tekrar seçiyor.
-- Diğer iki dökümde Kara kılıç menzilinde duruyor ama Bor hızı bitene kadar iki altıgen arasında gidip geliyor. Çoğu tur hiç vurmuyor, vurduğunda bir kez vuruyor. Simülasyonun turda 12 komut sınırı asıl neden değil: sınır 40 iken aynı 40 savaşın yine 11'i bitmedi (12 iken de 11).
+**Neden:** Kara'nın slotsuz asıl silahı Yakan Söz (120 ft, 8d8+30) bu aşamada hiç kullanılmıyordu. Efsanevi eylem yalnız başka bir yaratığın turu bitince yapılır ve listedeki ilk uygun eylem seçilir. Tek düşman kalınca Kara'nın turda tek hakkı olur; onu listenin başındaki Kayma ya da ışın alıyordu.
 
-**Kara neden bitiremiyor?**
-- Slotları bitiyor. Kalan tek saldırısı Chill Touch, SRD 5.2.1'de dokunma büyüsü. Kendi ışınlanması onu uzaklaştırdığı için bir tur koşup bir tur vuruyor, üstelik çoğu zaman dezavantajla.
-- Bor (AC 19) Survivor ile her tur 10 can alıyor. Gelen ve giden hasar dengeleniyor: beş dökümde Bor'un canı 40–100 arasında, Kara'nınki sabit.
+**Düzeltme (yalnız veri):** Yakan Söz, Kara'nın efsanevi listesinde ilk sıraya alındı. Başka bir şey eklenmedi: Eldritch Blast yok, Kayma 30 ft, Bor'a +1 cirit yok.
 
-**Gerçek oyunda** cirit yerine kılıçla kovalayan bir oyuncu bu savaşı bitirebilir, ama slotsuz Kara karşısında uzun bir kovalamaca olur. İki tarafı da yapay zekâ oynarsa savaş sonsuza gider.
+**Sonuç:** 100 savaşta 1 bitmeyen (%1; hedef %5'in altı). Kara güçlendiği için can eki tek turda 300'den 100'e indi.
 
-**Öneriler (uygulanmadı):**
-1. Kâğıt (kod gerekmez): Kara'ya menzilli bir necrotic cantrip yerine geçecek güç. En basiti Kor Karası Işın'ı güçlendirmek (3d8 → 5d8) ya da Warlock 3'ten Eldritch Blast almak. Savaş kilitlenmek yerine Kara'nın galibiyetiyle biter.
-2. Kâğıt: Kayma'yı yalnız Kara yakın dövüşte tehdit altındayken anlamlı kılacak menzil kısıtı (30 ft → 15 ft) kovalamacayı kısaltır.
-3. Yapay zekâ kodu (**uygulandı**, YZ-BAGISIKLIK, kural sürümü 170; boş saldırı ve geri dönüş bitti ama bitmeyen savaş azalmadı, DENGE.md): 0 hasar verecek saldırı aday olmasın; aynı turda bırakılan altıgene geri dönülmesin. İkisi de Kara'ya özgü değil, büyüsüz silaha bağışık her düşmanda işler.
-4. Ölçüm partisi: Bor'a +1 cirit. Görev dosyası "kendi silahının +1 sürümü" dediği için eklenmedi; kullanıcı kararı.
+Parti yapay zekâsının 0 hasar verecek saldırıyı seçmesi ve iki altıgen arasında gidip gelmesi ayrı görevde düzeltildi (YZ-BAGISIKLIK, kural sürümü 170; DENGE.md). O görevin kendi ölçümünde boş saldırı ve geri dönüş bitti, bitmeyen savaş azalmadı (eski Kara kurulumuyla, 20 savaşta 4 → 6). Bu belgedeki sayılar 170 öncesidir; 170'in Kara'nın oranını nasıl değiştirdiği burada ölçülmedi.
 
-Önerim 1 ve 3; sonra Kara yeniden ölçülmeli.
+## 4. Dinlenmesiz zincir (kullanıcı kabul etti)
 
-## 4. Zincir: karar bekliyor
+Altı renkli hâl art arda, arada hiç dinlenme yok. Kurulum kademeye bağlı, `data/boss-kademe.json` `malek-dinlenmesiz`:
 
-Hedef (birikimli): 90/80/70/50/40/30. Üç ayar düğmesiyle (can eki, Faz 2 canı, efsanevi çarpan) bu eğriye ulaşılamıyor.
-- **1. kademe** taze değerlerle tutuyor: Azurit 46/48.
-- **2. kademe** tutmuyor: Kızıl, can eki 30 / Faz 2 6d10 / çarpan 0,7 ile koşullu %35; düğmeler en alttayken (1 / 1d4 / 0,1) %75. Hedef %89.
-- **Düğmeler bütün kademelerde en altta**, dinlenmesiz 24 zincir:
+| Kademe | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|---|
+| Can eki | 50 | 25 | 10 | 1 | 1 | 1 |
+| Hâlin en yüksek büyü seviyesi | 7 | 7 | 6 | 5 | 4 | 3 |
+| Faz 2 geçici canı | 1d4 | 1d4 | 1d4 | 1d4 | 1d4 | 1d4 |
+| Efsanevi eylem hasar çarpanı | 0,1 | 0,1 | 0,1 | 0,1 | 0,1 | 0,1 |
+
+**Son ölçüm: 100 zincir, kural sürümü 169** (tohum 101–200, tur sınırı 30; biten savaşlar yalnız kazanılınca geçer, sınırda kalan savaş kayıp sayılır):
 
 | Savaştan sonra | 1 | 2 | 3 | 4 | 5 | 6 |
 |---|---|---|---|---|---|---|
 | Hedef (birikimli %) | 90 | 80 | 70 | 50 | 40 | 30 |
-| Ölçülen (birikimli %) | 100 | 88 | 33 | 13 | 0 | 0 |
-| Varışta parti canı % | 100 | 83 | 61 | 37 | 11 | – |
-| Varışta 5+ slot | 18,0 | 14,4 | 8,7 | 0,9 | 0,0 | – |
-| Varışta 7+ slot | 8,0 | 4,7 | 2,3 | 0,0 | 0,0 | – |
+| Ölçülen (birikimli %) | 99 | 99 | 91 | 81 | 51 | **30** |
+| Fark (puan) | +9 | +19 | +21 | +31 | +11 | 0 |
+| Varan partinin kazanması % | 99 | 100 | 92 | 89 | 63 | 59 |
+| 30 turda bitmeyen (sayı) | 0 | 0 | 6 | 0 | 18 | 17 |
+| Varışta parti canı % | 100 | 81 | 63 | 44 | 27 | 27 |
+| Varışta 5+ slot | 18,0 | 13,7 | 8,3 | 1,3 | 0,8 | 0,3 |
 
-**Neden:** parti yapay zekâsı kaynaklarını erken harcıyor. İlk savaşta 7+ slotlarının 3,3'ünü kullanıyor, 4. savaşa hiç 7+ slotla varmıyor. Parti tarafında veriden açılabilen bir "sona sakla" ayarı yok (`bossProfili.yz.kaynak` yalnız düşmana işler). Gerçek oyuncu daha idareli oynar, bu yüzden eğri oyuncular için olduğundan karamsardır.
+- İlk dört kademenin hedefin üstünde kalması **kullanıcı kabulüdür**; başka ayar turu yok. 5. kademe de 11 puan üstte.
+- 5. ve 6. kademedeki kayıpların çoğu bitmeyen savaştır (30 kaybın 18'i, 21 kaybın 17'si): iki tarafın da slotu bitmiş olur.
 
-Seçeneklerin karşılaştırma tablosu (dinlenme, tutumlu parti, parça gücü) ayrı ölçülüyor. Şunlar da zincir kararından sonra ölçülecek, çünkü zincirin son hâline bağlı: 100 başlangıçlık zincir, ters sıra, 6 kişilik parti, Legendary eşyalı parti ve büyülü silahsız parti.
+**Kurulumlar yan yana** (birikimli %; ilk üçü 24 zincir):
 
-## 5. Çekirdek güçleri
+| Kurulum | Kural sürümü | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|---|---|
+| A: düğmeler en altta (1 / 1d4 / 0,1) | 164 | 100 | 88 | 33 | 13 | 0 | 0 |
+| E: en altta + 8. ve 9. seviye yuvasız | 164 | 100 | 100 | 88 | 58 | 13 | 0 |
+| E: dengeli can eki, 8. ve 9. seviye yuvasız | 164 | 96 | 63 | 4 | 0 | 0 | 0 |
+| **Seçilen kurulum (100 zincir)** | 169 | 99 | 99 | 91 | 81 | 51 | 30 |
 
-| Güç | Durum | Nasıl kuruldu, ne eksik |
-|---|---|---|
-| Üç Tepki | kısmi | Her yaratığın turunda en çok bir tepki. "Turda en çok üç" sınırı motorda yok; ölçümde en çok 5 görüldü. |
-| Yakan Söz | kısmi | Efsanevi eylem (turda bir). Kâğıtta eylem taşıyıcısı yok; ölenin Zombie olarak kalkması planlı. |
-| Sözü Kesen | planlı | Slotsuz Counterspell ve karşı hasar için taşıyıcı yok. Ak ve Kara kendi Counterspell'ini slotla yapar. |
-| Kayma | kısmi | Bonus eylem yerine efsanevi eylem. |
-| Geri Tepen Kabuk | kısmi | Yalnız yakın vuruşta 4d6, tepki harcamaz; menzilli isabet ve ışınlanma planlı. |
-| Fısıltı Seli | kısmi | Recharge 5–6 yerine efsanevi eylem (turda bir). |
-| Felç Eden Dokunuş | kısmi | Büyü saldırısı yerine CON kurtarması. |
+**Zincirin sonunda Kara Malek** (kural sürümü 169, tur sınırı 40, yalnız bilgi, ayar yapılmadı): altı hâli geçen 30 parti Kara'nın taze parti kurulumuyla (can eki 100) savaştı.
+
+| Kara'dan önce | Kazanan parti | Altıyı geçenlerin %'si | 100 zincirin %'si | Tur | Varışta can % | Varışta 5+ slot |
+|---|---|---|---|---|---|---|
+| Dinlenme yok | 0 / 30 | 0 | 0 | 6,5 | 30 | 0,0 |
+| Bir uzun dinlenme | 5 / 30 | 17 | 5 | 14,9 | 88 | 15,0 |
+
+- Uzun dinlenme ölüyü diriltmez: altıyı geçen partilerde toplam 7 ölü vardı, 30 partinin 7'si Kara'ya bir eksik çıktı. 0 candaki üye dinlenmeyle 1 canla kalkar.
+- Taze partide Kara %22; dinlenmiş zincir partisinde %17 (30 savaşta belirsizlik yaklaşık ±13 puan).
+
+**Kurulum henüz oyunda değil.** Kademe can eki, `enYuksekBuyu`, Faz 2 canı ve efsanevi çarpan yalnız ölçüm aracında uygulanır (`src/sim/kademeZincir.ts --zincir malek-dinlenmesiz`); oyunda her hâl kâğıdındaki taze parti değerleriyle gelir. **Dördü de zincir oyuna bağlanırken yapılacak.**
 
 Yaratık türü Humanoid kaldı: kâğıt düşmana Undead verecek alan yok.
 
 ## 6. Kullanım sayımı (savaş başına; altı hâl 40, Kara 100 savaş)
+
+**Kara'nın efsanevi eylemleri, son hâl** (kural sürümü 169, 100 savaş; Yakan Söz ilk sırada):
+
+| | Yakan Söz | Işın | Fısıltı Seli | Kayma | Felç Eden Dokunuş |
+|---|---|---|---|---|---|
+| Savaş başına | 12,6 | 8,8 | 5,0 | 3,3 | 0,3 |
+| En az bir kez kullanıldığı savaş | 100 | 100 | 100 | 69 | 14 |
+
+Yakan Söz öne alınınca Kayma ve ışın kullanılmaya devam ediyor; Kayma seyrekleşti (9,9 → 3,3).
+
+Aşağıdaki tabloda altı renkli hâl kural sürümü 164'te; Kara sütunu Yakan Söz düzeltmesinden önceki ilk ölçümdür. Son hâlde Kara'nın Faz 2'ye geçişi 57/100.
 
 | | Azurit | Kızıl | Yeşim | Altın | Ak | Mor | Kara |
 |---|---|---|---|---|---|---|---|
@@ -112,21 +127,23 @@ Yaratık türü Humanoid kaldı: kâğıt düşmana Undead verecek alan yok.
 | Faz 2'ye geçiş | 40/40 | 37/40 | 36/40 | 40/40 | 40/40 | 38/40 | 43/100 |
 | Efsanevi direnç | 3,0 | 2,9 | 3,0 | 2,7 | 2,7 | 3,0 | 2,5 |
 
-- **Çekirdek güçleri:** Yakan Söz Kızıl'da 9,7, Kara'da 8,6; Fısıltı Seli Mor'da 16,8, Kara'da 5,2; Felç Eden Dokunuş Azurit'te 5,4, Kara'da 0,4 (100 savaşın 18'inde; Kara yakına girmiyor).
+- **Çekirdek güçleri:** Yakan Söz Kızıl'da 9,7, Kara'da 12,6; Fısıltı Seli Mor'da 16,8, Kara'da 5,0; Felç Eden Dokunuş Azurit'te 5,4, Kara'da 0,3 (Kara yakına girmiyor).
 - **Açılış koruması** (Mirror Image) savaş başı etkisidir, slot harcamaz. 3–5. seviye slotların çoğu Counterspell'e gidiyor.
 - **Hiç kullanılmayan büyüler:** Kara Time Stop, Yeşim Storm of Vengeance, Azurit Haste, Ak Wall of Force. Dördü de öncelik listesinde. Time Stop, Haste ve Wall of Force'ta öncelik eki işlemiyor, çünkü ek yalnız düşmana doğrudan etki veren büyüye veriliyor. Storm of Vengeance'ta yapay zekâ 9. seviye slotu her savaşta Insect Plague'e harcıyor. Neden yapay zekâ kodu, dokunulmadı.
-- **Kara'ya karşı büyücüler:** Cleric ve Wizard 7+ slotla büyü yapabiliyor (ikisi birlikte savaşta 3,1 slot), ama bossa giden hasarın yalnız %16'sı onlardan (Cleric %10, Wizard %6). Hasarın %73'ü +1 silahlı Rogue'dan (Sela), %8'i Fighter'dan (Bor). Yani Kara savaşını büyücüler değil Rogue belirliyor; Sela düşünce savaş kazanılamıyor. Slot bitince çoğunlukla yürüyor, turu geçiyor ya da koşuyorlar; sonra dosta iyileştirme.
+- **Ak'ın duvarı veriyle açılmıyor.** Yapay zekânın hazır duvar kuralı 30 ft içinde en az iki düşman, 15 ft içinde hiç düşman olmamasını ister. Dökümü alınan savaşta parti 10 tur boyunca 33–57 ft uzaktaydı. Wall of Force ve Wall of Ice ayrı ayrı öncelik listesinin başına alındı: 12'şer savaşta 0 kullanım. Gereken: kuralın menzil koşulunun genişlemesi (kod).
+- **Kara'nın Time Stop'u veriyle açılmıyor.** Power Word Kill çıkarılıp Time Stop ilk sıraya alındı: 8 savaşta 0 kullanım. Gereken: Time Stop'a değer biçen ve kazanılan turları planlayan bir kural (kod). İki deneme de geri alındı.
+- **Kara'ya karşı büyücüler** (son hâl): Cleric ve Wizard savaşta 3,0 adet 7+ slot kullanıyor, bossa giden hasarın %24'ü onlardan (Cleric %15, Wizard %9). Hasarın %66'sı +1 silahlı Rogue'dan (Sela), %9'u Fighter'dan (Bor).
 
 ## 7. Öneri
 
 - **Hazır:** Azurit, Kızıl, Yeşim, Altın, Ak, Mor (taze partiye göre).
-- **Yeniden bakılmalı:** Kara. Gücü hedefte ama savaş üçte bir oranında kilitleniyor (bölüm 3). Time Stop da kullanılmadığı için "zamanı durdurur" tarifi oyunda görünmüyor.
-- **Ak** savunmacı tarifinden sapıyor: rolü `hasarci`, partiyi duvarla bölmüyor.
+- **Kara da hazır:** oran hedefte, savaşlar bitiyor. Tek eksiği "zamanı durdurur" tarifi: Time Stop kullanılmıyor.
+- **Ak** savunmacı tarifinden sapıyor: rolü `hasarci`, partiyi duvarla bölmüyor. İkisi de kod ister.
 
 ## 8. Not: "Malek Seferi" (bu görevde kurulmadı)
 
 Altı renkli hâl → uzun dinlenme durağı → teklif (anlatım; kabul = savaşsız "Lich Sonu", ret = devam) → Kara Malek. Yenilen son uzun dinlenmeye döner.
-Beklenen deneme sayısı: hedef oranlarla 3,3 zincir + 5 Kara. Ölçülen oranlarla Kara 4,8 deneme; zincir için sayı verilemiyor (24 zincirin hiçbiri bitmedi).
+Beklenen deneme sayısı: hedef oranlarla 3,3 zincir + 5 Kara. Ölçülen oranlarla (169) 3,3 zincir + 6 Kara (zincirden çıkan parti uzun dinlenmeyle %17; taze partiyle %22, 4,5 deneme).
 
 ## 9. Son kurulumlar
 
@@ -195,7 +212,7 @@ Beklenen deneme sayısı: hedef oranlarla 3,3 zincir + 5 Kara. Ölçülen oranla
 - **Yetenekler:** STR 8, DEX 18, CON 19, INT 20, WIS 14, CHA 15
 - **Büyüler (hazır):** Chill Touch, Light, Misty Step, Mirror Image, Counterspell, Vampiric Touch, Animate Dead, Slow, Bestow Curse, Blight, Greater Invisibility, Stoneskin, Banishment, Hold Monster, Wall of Force, Circle of Death, Eyebite, Globe of Invulnerability, Finger of Death, Forcecage, Power Word Stun, Time Stop, Power Word Kill, Blindness/Deafness, True Strike, Hellish Rebuke, Hold Person, Bane; Magic Initiate: Shield
 - **Seçimler:** Invocation eldritch-mind, fiendish-vigor, armor-of-shadows
-- **Efsanevi eylemler (3 hak):** Kayma (teleport, 30 ft, 2d6 necrotic, turda bir); Felç Eden Dokunuş (save, CON DC 19, 3d6 cold, Paralyzed, turda bir); Kor Karası Işın (rays, 3d8 necrotic, turda bir); Yakan Söz (save, CON DC 19, 8d8+30 necrotic, turda bir); Fısıltı Seli (save, WIS DC 19, 60 ft cone, 8d8 necrotic, Frightened, turda bir)
-- **Profil:** LR 4, can eki 300, Faz 2 eşik 0.5, geçici can 20d10, efsanevi ek 1, büyüsüz silaha bağışık, 6. seviye ve altı büyüye bağışık, CR 24, rol hasarci, öncelik Time Stop, Forcecage, Power Word Kill, Finger of Death
+- **Efsanevi eylemler (3 hak):** Yakan Söz (save, CON DC 19, 8d8+30 necrotic, turda bir); Kayma (teleport, 30 ft, 2d6 necrotic, turda bir); Felç Eden Dokunuş (save, CON DC 19, 3d6 cold, Paralyzed, turda bir); Kor Karası Işın (rays, 3d8 necrotic, turda bir); Fısıltı Seli (save, WIS DC 19, 60 ft cone, 8d8 necrotic, Frightened, turda bir)
+- **Profil:** LR 4, can eki 100, Faz 2 eşik 0.5, geçici can 20d10, efsanevi ek 1, büyüsüz silaha bağışık, 6. seviye ve altı büyüye bağışık, CR 24, rol hasarci, öncelik Time Stop, Forcecage, Power Word Kill, Finger of Death
 - **Çekirdek:** Üç Tepki (kismi): Her yaratığın turunda en çok bir tepki (pkReactive); turda en çok üç sınırı motorda yok. Yakan Söz (kismi): Kâğıtta eylem taşıyıcısı yok: efsanevi eylem (turda bir, 1 hak). Ölenin Zombie olarak kalkması planlı. Sözü Kesen (planli): Slotsuz Counterspell tepkisi ve 3d8 karşı hasar için taşıyıcı yok; hâl kendi Counterspell'ini slotla ve üç tepkiyle yapar. Kayma (kismi): Bonus eylem yerine efsanevi eylem (1 hak). Geri Tepen Kabuk (kismi): Yakın dövüşle vurana 4d6, tepki harcamadan (meleeRetaliate); menzilli isabet ve ardından 30 ft ışınlanma planlı. Fısıltı Seli (kismi): Recharge 5–6 yerine efsanevi eylem (turda bir, 1 hak). Felç Eden Dokunuş (kismi): Büyü saldırısı yerine CON kurtarması (efsanevi eylem, turda bir).
 
