@@ -8,22 +8,28 @@ type Birim = { hasar: number; tur: number; dusen: number };
 
 export function katkiSayaci() {
   const birim = new Map<string, Birim>();
-  let savas = 0, toplamTur = 0, ilkTur = Infinity;
-  let sahne: { ids: Map<string, { ad: string; son: number; dustu: boolean }>; tur: number } | null = null;
+  let savas = 0, toplamTur = 0, ilkTur = Infinity, kilit = 0;
+  const yarimlar: string[] = [];
+  let sahne: { ids: Map<string, { ad: string; son: number; dustu: boolean }>; tur: number; kilit: boolean; yarim: string | null } | null = null;
   const al = (ad: string): Birim => { let b = birim.get(ad); if (!b) { b = { hasar: 0, tur: 0, dusen: 0 }; birim.set(ad, b); } return b; };
   const kapat = () => {
     if (!sahne) return;
-    savas++; toplamTur += sahne.tur;
+    savas++; toplamTur += sahne.tur; if (sahne.kilit) kilit++; if (sahne.yarim) yarimlar.push(sahne.yarim);
     for (const x of sahne.ids.values()) { const b = al(x.ad); b.tur += x.son; if (x.dustu) b.dusen++; }
     sahne = null;
   };
   const gozle = (once: BattleState, olaylar: readonly BattleEvent[], sonra: BattleState): void => {
     if (once.round < ilkTur || (sahne && once.round < sahne.tur)) kapat();
     ilkTur = once.round;
-    sahne ??= { ids: new Map(), tur: 1 };
+    sahne ??= { ids: new Map(), tur: 1, kilit: false, yarim: null };
     sahne.tur = sonra.round;
+    // Bitmemiş savaşta ayaktaki herkes düşman tarafında (son parti üyesi büyülenip taraf değiştirmiş): saldıracak kimse yok.
+    sahne.kilit = sonra.status !== 'finished' && !Object.values(sonra.combatants).some((c) => c.hp > 0 && c.side === 'party' && !c.summon);
+    // Bitmeyen savaşın son hâli: ayaktaki parti üyesi sayısı ve ayaktaki düşmanlar.
+    const ayakta = Object.values(sonra.combatants).filter((c) => c.hp > 0 && !c.summon);
+    sahne.yarim = sonra.status === 'finished' ? null : `parti ${ayakta.filter((c) => c.side === 'party').length} / ${ayakta.filter((c) => c.side === 'enemies').map((c) => `${c.name} ${c.hp}`).join(', ')}`;
     for (const c of Object.values(sonra.combatants)) {
-      if (c.side !== 'enemies' || c.summon) continue;
+      if (c.side !== 'enemies' || c.summon || c.allegiance?.side === 'party') continue;
       const x = sahne.ids.get(c.id) ?? { ad: c.monsterId && !c.bossProfil ? c.monsterId : c.name, son: sonra.round, dustu: false };
       if (c.hp > 0) { x.son = sonra.round; x.dustu = false; } else x.dustu = true;
       sahne.ids.set(c.id, x);
@@ -40,7 +46,7 @@ export function katkiSayaci() {
     }
     if (sonra.status === 'finished') { kapat(); ilkTur = Infinity; }
   };
-  /** Birim başına satır: `  KATKI <ad>|<toplam hasar>|<ayakta kaldığı tur toplamı>|<düştüğü savaş>|<savaş>|<savaş turu toplamı>` (parçalar toplanabilir). */
-  const satirlar = (): string[] => { kapat(); return [...birim].sort((a, b) => b[1].hasar - a[1].hasar).map(([ad, b]) => `  KATKI ${ad}|${b.hasar}|${b.tur}|${b.dusen}|${savas}|${toplamTur}`); };
+  /** Birim başına satır: `  KATKI <ad>|<toplam hasar>|<ayakta kaldığı tur toplamı>|<düştüğü savaş>|<savaş>|<savaş turu toplamı>` (parçalar toplanabilir); `KILIT <n>`: n savaş son parti üyesi taraf değiştirdiği için bitmedi. */
+  const satirlar = (): string[] => { kapat(); return [...birim].sort((a, b) => b[1].hasar - a[1].hasar).map(([ad, b]) => `  KATKI ${ad}|${b.hasar}|${b.tur}|${b.dusen}|${savas}|${toplamTur}`).concat(kilit ? [`  KILIT ${kilit}`] : [], yarimlar.map((y) => `  YARIM ${y}`)); };
   return { gozle, satirlar };
 }

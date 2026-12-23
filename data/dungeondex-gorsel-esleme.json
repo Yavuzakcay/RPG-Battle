@@ -2247,12 +2247,6 @@
     "boss-tutsak-ejderha": {"kaynak":"ikon","ref":"zarlar/boss-tutsak-ejderha/d20.webp","durum":"var","ad":"Tutsak Ejderha"}
   },
   "bagsiz": {
-    "iblis-haris": {"kaynak":"jeton","ref":"boss/iblis-haris.webp","durum":"var","ad":"iblis-haris","not":"bağlanmamış (iblis)"},
-    "iblis-fettan": {"kaynak":"jeton","ref":"boss/iblis-fettan.webp","durum":"var","ad":"iblis-fettan","not":"bağlanmamış (iblis)"},
-    "iblis-hasid": {"kaynak":"jeton","ref":"boss/iblis-hasid.webp","durum":"var","ad":"iblis-hasid","not":"bağlanmamış (iblis)"},
-    "iblis-semiz": {"kaynak":"jeton","ref":"boss/iblis-semiz.webp","durum":"var","ad":"iblis-semiz","not":"bağlanmamış (iblis)"},
-    "iblis-gazab": {"kaynak":"jeton","ref":"boss/iblis-gazab.webp","durum":"var","ad":"iblis-gazab","not":"bağlanmamış (iblis)"},
-    "iblis-atalet": {"kaynak":"jeton","ref":"boss/iblis-atalet.webp","durum":"var","ad":"iblis-atalet","not":"bağlanmamış (iblis)"},
     "sunak-aslan": {"kaynak":"jeton","ref":"boss/sunak-aslan.webp","durum":"var","ad":"sunak-aslan","not":"bağlanmamış (sunak)"},
     "sunak-kuzgun": {"kaynak":"jeton","ref":"boss/sunak-kuzgun.webp","durum":"var","ad":"sunak-kuzgun","not":"bağlanmamış (sunak)"},
     "sunak-siren": {"kaynak":"jeton","ref":"boss/sunak-siren.webp","durum":"var","ad":"sunak-siren","not":"bağlanmamış (sunak)"},
@@ -2311,7 +2305,6 @@
     "cuggul-light-boss": {"kaynak":"jeton","ref":"boss/cuggul-light-boss.webp","durum":"var","ad":"cuggul-light-boss","not":"bağlanmamış (cuggul)"},
     "dragonborn-ara-form-erkek": {"kaynak":"jeton","ref":"boss/dragonborn-ara-form-erkek.webp","durum":"var","ad":"dragonborn-ara-form-erkek","not":"bağlanmamış (Dragonborn ara form)"},
     "dragonborn-ara-form-kadin": {"kaynak":"jeton","ref":"boss/dragonborn-ara-form-kadin.webp","durum":"var","ad":"dragonborn-ara-form-kadin","not":"bağlanmamış (Dragonborn ara form)"},
-    "iblis-cebin": {"kaynak":"jeton","ref":"boss/iblis-cebin.webp","durum":"var","ad":"iblis-cebin","not":"bağlanmamış (iblis)"},
     "sunak-armadillo": {"kaynak":"jeton","ref":"boss/sunak-armadillo.webp","durum":"var","ad":"sunak-armadillo","not":"bağlanmamış (sunak)"}
   }
  }
