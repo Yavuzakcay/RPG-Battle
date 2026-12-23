@@ -75,7 +75,7 @@ const PROTECTED = [/Thangorodrim/i, /Zettaflare/i, /Ancalagon/i, /Placidusax/i, 
 const MONSTER_KEYS = new Set(['id', 'faz2', 'creatureType', 'swim', 'kaynak', 'riders', 'name', 'initiative', 'srdPage', 'egitimli', 'size', 'ac', 'hp', 'speed', 'fly',
   'avatar', 'jetonOlcek', 'abilities', 'saves', 'skills', 'darkvision', 'bonusActions', 'cr', 'attacks', 'traits', 'packTactics', 'undeadFortitude', 'multiattack',
   'regeneration', 'resistances', 'immunities', 'vulnerabilities', 'unsupported', 'eskiAdlar']);
-const ATTACK_KEYS = new Set(['name', 'bonusAction', 'bonus', 'damage', 'recharge', 'repeat', 'damageDice', 'damageType', 'save', 'rider', 'ranged', 'reachFt', 'range', 'area']);
+const ATTACK_KEYS = new Set(['name', 'bonusAction', 'bonus', 'damage', 'recharge', 'repeat', 'damageDice', 'damageType', 'save', 'rider', 'ranged', 'reachFt', 'range', 'area', 'kip', 'kipler', 'sarj', 'dostIyilestir', 'herZayiflik', 'direncYokSay', 'surum', 'adTr']);
 const DAMAGE = ['acid', 'bludgeoning', 'cold', 'fire', 'force', 'lightning', 'necrotic', 'piercing', 'poison', 'psychic', 'radiant', 'slashing', 'thunder'];
 const ids = () => K.canavarlar.map((m) => m.id);
 const kadimKeys = () => Object.keys(TR).filter((k) => K.dex[k.split('/')[0]!]);
@@ -141,7 +141,7 @@ describe('KATALOG-F2: kadim yaratık kayıtları', () => {
       expect([...adlar].filter((a) => /Continent/.test(a)).length, m.id).toBeLessThanOrEqual(1);
     }
     expect(getMonster('dragon-of-hexonia-a').attacks.map((a) => a.name))
-      .toEqual(['World-Breaker Bite', 'Shaper Claw', 'Landslide Tail', 'Sovereign Presence', 'Judgment Breath']);
+      .toEqual(['World-Breaker Bite', 'Shaper Claw', 'Landslide Tail', 'Sovereign Presence', 'Judgment Breath', 'Ten Seals Breath']);
     // Kimlikler (açıklama anahtarları) eski adlarla aynı kaldı.
     expect(feats['dragon-of-hexonia-a']!.find((f) => f.ad === 'Landslide Tail')?.anahtar).toBe('dragon-of-hexonia-a/action:continent-tail');
   });

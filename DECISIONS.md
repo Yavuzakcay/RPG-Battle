@@ -12,6 +12,54 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Etiket:** Kara ve zincir 169'da, altı renkli hâlin taze ölçümü 164'te. 170'te yeniden ölçülmedi.
 - **Sonra:** Ak'ın duvarı ve Kara'nın Time Stop'u veriyle açılmıyor; ayrı görev YZ-DUVAR-ZAMAN (kural sürümü 172).
 
+## ALTSINIF-GORUNEN-AD: oyuncu metninde SRD alt sınıf adı yok (2026-12-22; yalnız metin, sürümler aynı)
+
+- **Kural:** alt sınıfın oyuncuya görünen adı yalnız alt sınıf kaydının `name.tr` / `name.en`'inden gelir (`icerik/ek-*.json`). SRD adı farklıysa oyuncu metnine yazılmaz.
+- **Değişen:** Dungeondex'te 11 sınıfın Subclass açıklaması ("Örnek alt sınıf: <görünen ad>."; Fighter önceki işte), Game Master panelinde Mindless Rage, Wholeness of Body, Supreme Sneak ve Nature's Ward satırları (TR ve EN), savaşta Horde Breaker ipucu (TR).
+- **Aynı kalan:** kimlikler, büyü, eşya, canavar gücü ve özellik adları (Hunter's Mark, Primal Champion, Life Domain Spells…), NPC unvanları. EN adı SRD ile aynı olan dört alt sınıf (Path of the Berserker, Circle of the Land, Hunter, Thief) EN'de aynı görünür.
+- **Test:** `src/data/altsinifGorunenAd.test.ts` veri, paket ve arayüz metinlerini TR/EN tarar; istisnalar gerekçesiyle `data/altsinif-ad-istisna.json`.
+
+## OLUSTURUCU-YUVA-HATASI: seviye yuvasına uymayan seçim (2026-12-22; kural sürümü 171 ve kayıt sürümü 44 aynı)
+
+- **Kapsam:** karakter oluşturucu, karakter denetimi ve kâğıdın türetilmesi. Savaş kuralları, canavar verisi ve alt sınıf mekanikleri aynı; kâğıttan savaşçı kurulurken (`create.ts`) yalnız geçersiz seçim süzülür.
+- **Kök neden (yayındaki yedi satır tarayıcıda birebir üretildi):**
+  1. ASI yuvasında alınan Fighting Style feat'i (TE99) arayüzde görünmüyordu: seçim kayda ekleniyor, liste "Seçilmedi" kalıyordu. Her deneme yeni kayıt ekliyor, "Yetenek artışı"na dönünce eskisi silinmiyordu. Etkilenen: Fighter, Paladin, Ranger'ın bütün alt sınıfları ve bunları içeren çoklu sınıflar.
+  2. Alt sınıf değişince eski önerinin yuvası gidiyor, seçimi kalıyordu: ek stil yuvası yalnız Gladyatör'de (Gladiator; iç kimlik `champion`; 7. seviye), varsayılan öneri de Gladyatör. Etkilenen: Gladyatör dışındaki bütün Fighter alt sınıfları.
+  3. Çoklu sınıfta öneri toplam seviye ve ilk sınıfla hesaplanıyor, ilk sınıf çıkarılınca seçimler öbür sınıfa kayıyordu. Etkilenen: bütün çoklu sınıflılar.
+- **Tek kaynak:** yuva eşlemesi `src/rules/advancement.ts` `fitAdvancements`; oluşturucu, öneri, sorun denetimi, Serüven seviye seçimi ve kayıt bunu kullanır.
+- **Yok sayılan seçim:** yuvası olmayan ya da tekrar alınamayan feat'in ikinci kaydı sorun değildir; hesapta yok sayılır (`activeSheet`: puanlar, feat'ler, savaşçı, dinlenmiş durum). "Yuva yok" ve "bir kez alınabilir" metinleri kaldırıldı.
+- **Silme (kullanıcı kararı):** uygulama açılırken kayda dokunulmaz. Yuvasız seçim yalnız sınıf içeriği yüklüyken ve oyuncu kaydedince silinir (`slottedSheet`). Alt sınıflarından biri yüklü olmayan ("içerik eksik") karakterde hiçbir seçim silinmez; içerik gelince yerlerine oturur ve yeniden işler.
+- **Görünen ad:** `champion` yalnız iç kimlik; oyuncu Gladyatör / Gladiator görür. Kalan iki metin düzeltildi: Dungeondex'te Fighter Subclass açıklaması ve Game Master panelinde Heroic Warrior. Ad benzerliği olan eşyalar (Champion's Crag Harness, Champion's Crescent Halberd), Barbarian'ın Primal Champion'ı ve arena şampiyonu NPC unvanları alt sınıf adı değil, aynı kaldı.
+- **Oluşturucu açıkken:** yuvası giden seçim taslakta bekler (`looseAdvancements`, kayda girmez), yuva geri gelince döner.
+- **Öneri:** boş yeni yuvayı seçili alt sınıfa göre doldurur, alınmış feat'i önermez. Alınmış feat listede "(zaten alındı)" ve seçilemez.
+- **Öneri açıkları da kapandı** (kapsamlı testte çıktı): Lore Bard becerileri, alt sınıf değişince uzmanlık, Metamagic ve Invocation sayısı, Evoker'ın büyü kitabı.
+- **"Düzelt":** sihirbazda her eksikte, karakter kartında sorun düğmesinde; ilgili adımı ve yuvayı açar.
+- **Güncellenen eski testler:** `advancement`, `mc2`, `te99` bu iki sorunu bekliyordu; artık yok sayıldığını sınıyorlar.
+- **Sonraki iş:** çoklu sınıflı karakterde "bütün önerileri uygula" beceri ve büyüyü hâlâ ilk sınıf + toplam seviyeyle önerir (yuva sorunu üretmez; bu PR'da dokunulmadı).
+- **Regresyon:** Çöl, Kale, Mağara, Orman'da 170 imzası altınla aynı, 171 = 170. `data/sim-partiler.json` ve `data/kagit-dusmanlar.json` kâğıtlarının (2667 kâğıt; partiler 1–20. seviye, 12 kâğıt düşman) türetilmiş değerleri ve 171, 104, 70 sürümlü savaşçıları öncesiyle birebir aynı.
+- **Doğrulama:** typecheck; `src/screens/yuvaHatasi.test.tsx` 24 test (12 sınıf × bütün alt sınıflar × 1–20, rastgele adım dizileri, belirti listesi); `src/rules`, `src/screens`, `src/journey`, `src/room`, i18n, modül başlatma ve karakter kuran savaş testleri yeşil; build (ana parça 466,47 kB / 500). Tarayıcıda aynı adımlar sonunda "Eksik yok"; karttaki "Düzelt" İlerleme adımını ve doğru yuvayı açtı. Tam `npm test` çalıştırılmadı; `check:harita` ve `check:ses`: dokunulmadı.
+
+## NEFES-IKI-KIP: iki kipli nefesler, Ten Seals Breath ve Star Flame Breath (2026-12-23; kural sürümü 171, kayıt sürümü 44)
+
+- **Kapsam (kullanıcı kararı):** Dragon of Hexonia (a ve b), Captive Dragon, Cosmic Phoenix (`kozmik-anka`, `kozmik-anka-savas`). Kayıtlar kaynak belge + `scripts/katalog-f2-kadim.mjs`'ten; `data/monsters.json` ve başka yaratık değişmedi.
+- **İki kip:** Işın bugünkü çizgi, Nefes koni (uzunluk 3/4, zar sayısı %75 aşağı yuvarlanmış; değerler veride açık yazılı). Judgment 300 ft / 225 ft, 30d10 + 20d10 / 22d10 + 15d10; Continent Roar 120 ft / 90 ft, 15d8 + 8d8 / 11d8 + 6d8. Kipler ayrı saldırı girdisi
+  (aynı `name`, `kip`), koniler listenin sonunda; şarj `sarj` grubunun ilk girdisinde tutulur, birini kullanmak hepsini kapatır.
+- **Judgment Breath** alandaki dostu 100 (nefeste 75) HP iyileştirir: 0 HP'deki dahil, ölü ve düşman hariç. Kendini iyileştirmez (Claude: kendi alanının dışında).
+- **Ten Seals Breath (On Mühür Nefesi):** alan, DC ve zarlar Judgment ile aynı, iyileştirme yok. Hedefin herhangi bir zayıflığı hasarı bir kez iki katına çıkarır, herhangi bir hasar türüne bağlı kurtarma dezavantajı işler; direnç ve bağışıklık gerçek türe göre, önce direnç sonra zayıflık.
+- **Star Flame Breath (Yıldız Alevi Nefesi):** 120 ft × 15 ft çizgi 14d10 ya da 90 ft koni 10d10, DC 27 DEX; şarj Celestial Glide ile ortak. Anka yerinden oynamaz, yüzey kalmaz. Dost 60 / 45 HP iyileşir (iyileşme yasağı, iyileşme çarpanı ve yaratık türü kısıtı tanınmaz);
+  bu savaşta ölen dost aynı HP ile dirilir. Direnç ve bağışıklık yok sayılır, zayıflık işler; Celestial Glide ve Cosmic Star Flame değişmedi.
+- **Yorumlar (Claude):** "bağışıklık" emmeyi de (Fire Absorption) kapsar. Resilient Sphere ve zihni başka bedende olan hedefin koruması yaratığın bağışıklığı sayılmaz, Glide'daki gibi kalır. Superior Hunter's Defense tepkisi bu hasara boşa harcanmaz.
+- **Bedeni kalmayan:** `bedensiz` işareti Judgment ve Ten Seals'ın 0 HP'ye indirdiğine ve Disintegrate'in toz ettiğine yazılır (171+). Savaş başlarken zaten ölü olan ve kaybolmuş çağrı dirilmez.
+- **Yapay zekâ:** değer = beklenen hasar + iyileştirme + kaldırma/diriltme payı (`data/yapay-zeka.json` `nefes171`: 60 / 120); eylem ve kip birlikte seçilir, eşitlikte düşük dizin (Glide). Yaralı dost ile tetiklenen hedef birlikteyse toplamı büyük olan kazanır.
+  Düşman kapsamayan nefes yalnız bir dost ayağa kalkacak ya da dirilecekse atılır.
+- **Genel veri alanları:** `kip`, `kipler`, `sarj`, `dostIyilestir` {hp, engelsiz, diriltir}, `direncYokSay`, `herZayiflik`, `saveEk`, `surum`, `adTr`; kodda yaratık adı yok. Olayda eylem hep İngilizce `label` ve `shape` (line/cone); efekt bağlaması ayrı görevde.
+- **Kayıt 44:** `healed.engelsiz`, `hp_adjusted.bedensiz`, `map_effect.bedensiz`, `save_resolved.herZayiflik`, `life_restored.to`.
+- **Dirilenin yeri (kullanıcı kararı):** altıgeni doluysa gövdesinin sığdığı en yakın boş altıgende dirilir (`src/battle/dirilis.ts` `dirilisYeri` ← `appearSpot`; `life_restored.to`). Aynı hata diriltme büyülerinde de vardı
+  (Revivify ve aynı yoldan geçenler); 171 kapısıyla onlarda da düzeldi, 170 ve altı aynı. Üst üste ölmüş iki dost ayrı altıgenlerde kalkar.
+- **Atomlarına ayrılma (kullanıcı kararı):** Judgment ve Ten Seals'ta hedefi 0 HP'ye kuvvet de ışıltı da indirse işler (171+; `a2ZeroHpEvents`). Kurtarması başarılı olan eskisi gibi: 0 HP'ye inerse ölmekte kalır, atomlarına ayrılmaz.
+- **Test çakışması kuralı (kullanıcı kararı, kalıcı):** iki tarafın da yalnız beklenen sürüm sayısını artırdığı test çakışmasında büyük olan sayı kalır, sorulmaz. İki işin aynı numarayı sahiplenmesinde yine durulur.
+- **Kalanlar (dokunulmadı):** ikinci hasar türü (radiant/thunder) Ten Seals Core delmesini ve süren etki direncini kullanmıyor; bedeni yutan başka canavar ekleri (Gibbering Mouther) `bedensiz` yazmıyor.
+- **Doğrulama:** typecheck, ilgili testler, build (ana parça 464,22 kB / 500), 160–170 imzaları dört senaryoda 5 ft ve 3 ft ızgarada aynı (1 tohum), `check:harita` geçti (166 satır). Tam `npm test` çalıştırılmadı; `check:ses`: dokunulmadı. Denge ayarı yapılmadı.
 ## MAHSER-YOL-A PR3 pilot: Hodbin ve Yavuz ayarı (2026-12-22; kural sürümü 165 aynı, SAVE_VERSION aynı)
 
 - **Yapay zekâ (yalnız `canavarTabani` olan kâğıt):** bu tur hazır yeteneği ya da erişebileceği bir düşman varken eylemini Bless'e harcamaz. Abjure Foes yalnız etkisi hiçbir düşmanda sürmüyorsa ve menzilde

@@ -11,7 +11,7 @@ import { mc2Hashes } from './fixtures/mc2EskiYeni';
 import { partyAt, PARTY_KINDS } from '../sim/balance';
 import { weapons } from '../data';
 import { armorProficient, deriveStats, sheetArmorProficient, sheetSpellcasting, spellSlotsFor, type CharacterSheet, type ClassEntry, type Scores } from './stats';
-import { advancementProblems, advancementSlots, casterCtx, sheetAdvancementSlots, sheetCasterCtx } from './advancement';
+import { advancementProblems, advancementSlots, casterCtx, fitAdvancements, sheetAdvancementSlots, sheetCasterCtx } from './advancement';
 import { sheetWeaponProficient, weaponProficient } from './mastery';
 import { fullStatus, hitDicePool, isRested, longRestStatus, shortRestStatus } from './characterRest';
 import { characterIssues, classScoped, newCharacter } from './builder';
@@ -126,7 +126,10 @@ describe('MC2 SRD 5.2.1 çoklu sınıf türetmesi', () => {
     expect(advancementProblems(two, ctx)).toEqual([]);
     const fp = mc([{ classId: 'fighter', level: 1 }, { classId: 'paladin', level: 2 }], { str: 13, cha: 13 });
     const dup = { ...fp, advancements: [{ level: 1, featId: 'defense', classId: 'fighter' }, { level: 2, featId: 'defense', classId: 'paladin' }] };
-    expect(advancementProblems(dup, { scores: scores10, ...sheetCasterCtx(fp) }).length).toBe(1);
+    // OLUSTURUCU-YUVA-HATASI: yinelenen seçim artık giderilemeyen bir sorun değil, yok sayılır (ikinci yuva boş kalır).
+    expect(advancementProblems(dup, { scores: scores10, ...sheetCasterCtx(fp) })).toEqual([]);
+    expect(fitAdvancements(dup).kept).toEqual([dup.advancements[0]]);
+    expect(fitAdvancements(dup).loose).toEqual([dup.advancements[1]]);
     const ok = { ...fp, advancements: [{ level: 1, featId: 'defense', classId: 'fighter' }, { level: 2, featId: 'archery', classId: 'paladin' }] };
     expect(advancementProblems(ok, { scores: scores10, ...sheetCasterCtx(fp) })).toEqual([]);
   });

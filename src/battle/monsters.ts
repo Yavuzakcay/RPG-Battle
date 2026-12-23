@@ -17,6 +17,7 @@ import { guardExtras, guardedType, magicalMonsterAttack, strikeGuard, withGuard 
 import { ruleVersion } from './ruleVersion';
 import { profileIn } from './zones';
 import { sightConditions } from './sight';
+import { sarjBekler, sarjIndex } from './nefesKip';
 import { attackDice, saveDice } from './effectDice';
 import { attackEffect, saveMode, timedCondition } from './durations';
 import { attackEffectEvents, riderConditionEvents } from './grapple';
@@ -72,7 +73,7 @@ export function monsterAttackEvents(
 ): { ok: true; events: BattleEvent[] } | Failure {
   const atk = actor.attacks[index];
   if (!atk) return fail('Böyle bir saldırı yok.');
-  if (atk.recharge && actor.rechargeUsed.includes(index) && !chain) return fail(`${atk.name} henüz şarj olmadı.`);
+  if (sarjBekler(actor, index) && !chain) return fail(`${atk.name} henüz şarj olmadı.`);
   const inReach = checkReach(state, actor, target, monsterAttackReach(atk));
   if (!inReach.ok) return { ok: false, error: `${atk.name}: ${inReach.error}` };
   // Görev KARAR104 (sürüm 104, A2): yapışıkken saldırı kısıtı (Stirge, Cloaker, Darkmantle).
@@ -286,7 +287,7 @@ export function monsterAttackEvents(
     // Görev KARAR104 (sürüm 104, A2): yapışma (Darkmantle örtmesi avantajlı saldırıda).
     if (hit) events.push(...attachEvents(applyEvents(state, events), actor, { ...target, hp: fx.hpAfter }, atk.name, mode === 'advantage'));
   }
-  if (atk.recharge && !chain) events.push({ type: 'recharge_used', actorId: actor.id, attackIndex: index });
+  if (atk.recharge && !chain) events.push({ type: 'recharge_used', actorId: actor.id, attackIndex: sarjIndex(actor, index) });
   // Geri yöneltme, karşılık saldırısı ve hasar alanın tepkisi (Görev R1).
   const after = applyEvents(state, events);
   const dealt = target.hp - (after.combatants[target.id]?.hp ?? target.hp);

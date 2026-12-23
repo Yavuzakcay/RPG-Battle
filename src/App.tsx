@@ -9,7 +9,7 @@ import { journeyEnabled } from './app/features';
 import { DEV_PAGES_AVAILABLE, SERUVEN_AVAILABLE } from './app/apk';
 import type { BattleState } from './battle/types';
 import { applyBattleResult } from './app/partyStatus';
-import { newCharacter, type SavedCharacter } from './rules/builder';
+import { newCharacter, type CharacterIssue, type SavedCharacter } from './rules/builder';
 import { migrateLineages } from './rules/lineage';
 import { migrateItemNames } from './rules/itemRename';
 import { newPendingLineages } from './app/lineageNotice';
@@ -70,7 +70,7 @@ const Galeri = lazy(() => (DEV_PAGES_AVAILABLE ? import('./ui/galeri/Galeri') : 
 type Screen =
   | { name: 'home' }
   | { name: 'player' }
-  | { name: 'builder'; character: SavedCharacter; /** Görev OD1B: odaya katıl ekranından açıldı (oda kuralları oluşturucuda geçerli). */ oda?: { id: string; overlay: RoomOverlay }; /** Görev ODA-6a: Game Master çevrimiçi kopyayı düzenliyor (oda kimliği; kayıt kopyaya ve oyuncuya). */ kopyaOda?: string }
+  | { name: 'builder'; character: SavedCharacter; /** Görev OLUSTURUCU-YUVA-HATASI: karttaki "Düzelt". */ fix?: CharacterIssue; /** Görev OD1B: odaya katıl ekranından açıldı (oda kuralları oluşturucuda geçerli). */ oda?: { id: string; overlay: RoomOverlay }; /** Görev ODA-6a: Game Master çevrimiçi kopyayı düzenliyor (oda kimliği; kayıt kopyaya ve oyuncuya). */ kopyaOda?: string }
   | { name: 'gm' }
   | { name: 'notes'; character: SavedCharacter }
   | { name: 'oda'; roomId?: string }
@@ -266,7 +266,7 @@ function Screens({ screen, setScreen }: { screen: Screen; setScreen: (s: Screen)
     case 'player':
       return <PlayerScreen characters={characters} onBack={home}
         onUpdate={(c) => store(characters.map((x) => (x.id === c.id ? c : x)))}
-        onEdit={(c) => setScreen({ name: 'builder', character: c })} onNotes={(c) => setScreen({ name: 'notes', character: c })}
+        onEdit={(c, fix) => setScreen({ name: 'builder', character: c, ...(fix ? { fix } : {}) })} onNotes={(c) => setScreen({ name: 'notes', character: c })}
         onSheet={(c) => setSheetFor(c)} onAdd={(list) => store(list)}
         onDelete={(id) => store(characters.filter((c) => c.id !== id))} />;
     case 'notes':
@@ -275,7 +275,7 @@ function Screens({ screen, setScreen }: { screen: Screen; setScreen: (s: Screen)
         onSave={(c) => { store(characters.map((x) => (x.id === c.id ? c : x))); setScreen({ name: 'player' }); }} />;
     case 'builder':
       // Görev SD3: yeni karakter (adsız, becerisiz) önerilen başlangıç değerleriyle açılır.
-      return <Builder initial={screen.character} suggest={screen.character.sheet.name === '' && screen.character.classSkills.length === 0}
+      return <Builder initial={screen.character} {...(screen.fix ? { step: screen.fix.step, slot: screen.fix.slot } : {})} suggest={screen.character.sheet.name === '' && screen.character.classSkills.length === 0}
         takenNames={screen.kopyaOda ? [] : characters.filter((x) => x.id !== screen.character.id).map((x) => x.sheet.name)}
         onCancel={() => setScreen(screen.kopyaOda ? { name: 'oda', roomId: screen.kopyaOda } : screen.oda ? { name: 'katil', roomId: screen.oda.id } : { name: 'player' })}
         onSave={(c) => {
