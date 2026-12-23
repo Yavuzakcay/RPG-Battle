@@ -18,6 +18,19 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Aura:** canavarın zararlı aurası `aura-dehset`. Hasar türünün kendi rengi varsa o kalır; kimliğiyle ayrılanlar `aura.kimlik` tablosunda. Oyuncunun ve büyülerin auraları aynı.
 - **Tek sayfa kesimi:** `npm run sprite-ice -- --efekt --yalniz <sayfa,…>` yalnız o sayfaları keser, öteki kayıtlara ve görsellere dokunmaz.
 - Boyut: 21 dosya 2,60 MiB (APK'ya aynen eklenir). `check:ses`: dokunulmadı; tam `npm test` çalıştırılmadı (hafif doğrulama).
+## TARAF-KILIDI: özgür üyesi kalmayan taraf her tur yeniden kurtarma atar (2026-12-23; kural sürümü 175, kayıt sürümü 44 aynı)
+
+- **Belirti:** bir tarafın ayaktaki son üyesi Dominate ya da Charm Person ile karşı tarafa geçince savaş bitmiyordu. `winnerOf` onu asıl tarafında ayakta sayıyor, yapay zekâ dost görüyordu; iki taraf da turunu boş geçiyordu (Dominate'te 10 tur, Charm Person'da 1 saat).
+- **Kural (kullanıcı kararı; ev kuralı, SRD'de yok):** bir tarafın ayakta ve özgür üyesi kalmamışsa, karşı tarafın yönettiği her üyesi kendi turunun sonunda yönetim etkisinin kurtarmasını yeniden atar. Başarırsa etki biter, asıl tarafına döner, savaş sürer. Kurtulana dek yinelenir. Önceki "ayakta sayma" önerisi uygulanmadı.
+- **Aynı yetenek ve DC, olağan avantaj/dezavantaj:** etkinin öbür tekrar kurtarmalarıyla aynı hesap, büyülerde Magic Resistance dahil. Dominate ve Charm Person'ın "büyücü ya da dostları onunla dövüşüyorsa avantajlı" kuralı burada yok: kilitte kimse onunla dövüşmez (Claude'un yorumu; kullanıcı kabul etti, 2026-12-23).
+- **Kapsam:** Dominate Beast/Person/Monster, Charm Person, Aboleth Dominate Mind, paket `kontrolEt` (Diriltme Öğretisi, Ring of Elemental Command) ve zihin atlama (Mora'nın Zihin Bükücü'sü). Taranan etkilerin hepsinde yetenek ve DC var; kurtarması olmayan etki çıkmadı.
+- **Zihin atlamada ek değişiklik:** 174'e dek konak asıl tarafını ayakta tutmuyordu, partinin son özgür üyesine atlayan Mora savaşı o anda kazanıyordu. 175'te konak ayakta sayılır ve her tur sonunda kurtarma atar. Kurtulunca zihin bedenine döner; Mora sonraki turunda yeniden atlayabilir. Yani Zihin Bükücü son özgür üyeye atlayınca savaşı artık o anda bitirmez; bu, kullanıcının TARAF-KILIDI kararının kapsamında (kullanıcı onayı, 2026-12-23). Ölçüm: 30 savaşta parti galibiyeti 17 ↔ 17.
+- **Kapsam dışı:** ele geçirme (kendi kuralı), Old Friend kılığı (karşı tarafın yönetimi değil). Çağrılan yaratık ve masum özgür üye sayılmaz (`winnerOf` gibi). Kendi tur sonu kurtarması olan etki aynı turda ikinci kez atmaz.
+- **Günlük:** kurtarma satırı nedenini de yazar: "Dominate Person (yeniden kurtarma: partinin ayakta ve özgür üyesi kalmadı)" / "(repeated save: the party has no free member left standing)".
+- **Kod:** `src/battle/tarafKilidi.ts`; üye ölçütü `common.ts` `tarafiTutar`, etki `allegiance.ts` `yonetenEtki`. Yetenek ve DC etkide yoksa 175+ `yonetimSave` olarak yazılır. Yeni olay türü yok.
+- **Ölçüm** (`harita/belgeler/DENGE.md`): sıradan savaşta 175 ↔ 174, 60 savaşın 60'ı aynı. Fettan kadrosu, 30 savaş: bitmeyen 0 → 0, sonuçların hepsi aynı (kilit hiç oluşmadı). Mora, 30 savaş: parti galibiyeti 17 → 17, ortalama tur 10,3 → 11,8.
+- **Sürüm:** 174 ve altı aynen; Çöl, Kale, Mağara, Orman'da 160–174 imzaları (5 ft ve 3 ft, 120 imza) altınla aynı.
+- **Doğrulama:** typecheck; savaş, arayüz, ekran, oda, uygulama, içerik ve kural testlerinin tamamı (613 dosya); build (ana parça 467,22 kB / 500); check:harita 166/166; check:ses 15 kontrol, 0 hata. Tam `npm test` (simülasyon ve veri testleri dahil) çalıştırılmadı.
 ## MAHSER-YOL-A: yedi melek kadrosu ve Yavuz (2026-12-23; kural sürümü 174 ve kayıt sürümü aynı; ölçümler 173'te)
 
 - **Kapsam:** Yalın, Armağan, Candan, Rafet, Mahir, Mutedil, Duru kâğıt boss oldu; Yavuz yeni kadrosuyla ayarlandı. On altı Mahşer varlığının hepsi artık kayıtlı.
