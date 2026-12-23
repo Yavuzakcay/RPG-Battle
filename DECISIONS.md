@@ -8,6 +8,7 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Bağlama veriden:** `data/boss-gorsel.json` `uyku` → `scripts/katalog-f2-kadim.mjs` → kayıtta `avatarUyku` → `Avatar.asleepSrc`. Lav Gölü'nün uyuyan ejderha seçeneği ve uyuyan gruplar aynı alanı kullanır; uyanınca uyanık jeton. Alanı olmayan canavar eski kuralda (`monsters/<id>-uyku.webp`). Kodda yaratık adıyla koşul yok.
 - **Ölçek:** kare olmayan uyku görseli kırpılmaz, gövde uzunluğu uyanıkla eşit (`data/jeton-figur.json` `olcu.esitUzunluk`; fark %5'in altında, testte). Zzz ve durum rozetleri yatan figürün tepesine iner.
 - **Lavın içinde (kullanıcı isteği):** yatan figürün ayak çizgisi görsele özel (`olcu.ayakOzel` 0,61). Ejderha kraterin lavının içinde yatar. Harita, zemin ve ejderhanın altıgeni değişmedi; uyanık jetonun ayak çizgisi eskisi gibi.
+- **Yön (kullanıcı kararı):** savaşta uyuyan hiçbir yaratık en yakın düşmana dönmez; uykuya geçtiği andaki, savaş başında uyuyorsa ilk hesaplanan yönünde kalır, uyanınca eski kural (`src/ui/tokenFacing.ts`). Kurulumda parti yerleşirken döner. Yön kayda girmez: kayıt yeniden açılınca ilk yön yeniden hesaplanır.
 - **Dungeondex:** uyku görseli eşlemede yok, yalnız savaşta görünür (test).
 - **Üretici notu:** `katalog-f2-kadim.mjs` canavar açıklama dosyalarında yalnız anahtar sırasını değiştirdi (içerik aynı), o iki dosya alınmadı.
 - **Boyut:** görsel 46,7 kB; APK sıkıştırma kuralıyla 38,8 kB (tek dosyada ölçüldü, tam APK yapılmadı).

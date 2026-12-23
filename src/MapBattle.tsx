@@ -1846,7 +1846,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
   // Kuyruk K75b: parti da düşmana döner; tek saf işlev (`ui/tokenFacing.ts`), eşitlikte önceki yön korunur.
   const facing = useRef(new Map<string, boolean>());
   const facesLeft = (c: Combatant) => {
-    const f = tokenFacesLeft(state.combatants, c, cam.world.w, facing.current.get(c.id));
+    const f = tokenFacesLeft(state.combatants, c, cam.world.w, facing.current.get(c.id), state.status !== 'setup');
     facing.current.set(c.id, f);
     return f;
   };

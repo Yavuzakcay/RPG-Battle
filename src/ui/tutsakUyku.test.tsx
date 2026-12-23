@@ -81,11 +81,12 @@ describe('TUTSAK-UYKU', () => {
     expect(Math.abs(Number(el.width) / Number(el.height) / (boyut[0] / boyut[1]) - 1)).toBeLessThan(0.01);
     expect(Number(el.width)).toBeGreaterThanOrEqual(100);
   });
-  it('yön kuralı uyurken de: en yakın karşı taraf soldaysa aynalanır', () => {
+  it('ilk yön eski kuraldan: en yakın karşı taraf soldaysa uyku görseli aynalanır, sonra dönmez', () => {
     const d = { ...mk('D', { side: 'enemies', avatar: monsterAvatar(getMonster(ID)) }), asleep: true, pos: { col: 8, row: 3 } } as Combatant;
     for (const [col, flip] of [[2, true], [13, false]] as const) {
       const p = { ...mk('P', {}), pos: { col, row: 3 } } as Combatant;
       expect(facesLeft({ D: d, P: p }, d, 1000)).toBe(flip);
+      expect(facesLeft({ D: d, P: { ...p, pos: { col: 15 - col, row: 3 } } }, d, 1000, flip)).toBe(flip);
       const el = draw(d, flip);
       expect(el.href).toBe(SRC);
       expect(el.transform).toBe(flip ? 'translate(1000 0) scale(-1 1)' : undefined);
