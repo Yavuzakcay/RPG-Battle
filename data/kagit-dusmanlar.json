@@ -3979,7 +3979,7 @@
         "gender": "erkek",
         "classId": "warlock",
         "subclassId": "melek",
-        "level": 9,
+        "level": 11,
         "backgroundId": "tuccar",
         "backgroundBonuses": {
           "cha": 2,
@@ -4039,12 +4039,14 @@
           "Eldritch Blast",
           "Chill Touch",
           "Minor Illusion",
+          "Mage Hand",
           "Hex",
           "Hellish Rebuke",
           "Hold Person",
           "Counterspell",
           "Hypnotic Pattern",
           "Fear",
+          "Dispel Magic",
           "Banishment",
           "Blight",
           "Hold Monster",
@@ -4199,7 +4201,7 @@
         "gender": "erkek",
         "classId": "monk",
         "subclassId": "azizlik-disiplini",
-        "level": 9,
+        "level": 11,
         "backgroundId": "sifaci-yardimcisi",
         "backgroundBonuses": {
           "wis": 2,
@@ -4261,7 +4263,52 @@
             "kimlik": "solar",
             "silah": "hand-of-mercy"
           },
-          "canEk": -200
+          "canEk": -200,
+          "efsanevi": {
+            "uses": 1,
+            "actions": [
+              {
+                "id": "blinding-gaze",
+                "tr": "Kör Eden Bakış",
+                "en": "Blinding Gaze",
+                "kind": "save",
+                "oncePerTurn": true,
+                "save": "con",
+                "dc": 25,
+                "rangeFt": 120,
+                "conditions": [
+                  "Blinded"
+                ],
+                "minute": true
+              },
+              {
+                "id": "radiant-teleport",
+                "tr": "Işıltılı Işınlanma",
+                "en": "Radiant Teleport",
+                "kind": "teleport",
+                "save": "dex",
+                "dc": 25,
+                "area": {
+                  "shape": "emanation",
+                  "sizeFt": 10,
+                  "origin": "self"
+                },
+                "damage": "2d10",
+                "damageType": "radiant",
+                "half": true,
+                "ft": 60,
+                "toward": true,
+                "burst": {
+                  "radiusFt": 10,
+                  "dice": "2d10",
+                  "type": "radiant",
+                  "at": "dest",
+                  "save": "dex",
+                  "half": true
+                }
+              }
+            ]
+          }
         }
       }
     },
