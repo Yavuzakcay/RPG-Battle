@@ -32,7 +32,8 @@ import { globalRule } from './ruleControl';
 import { canSee, damageEffect, hasDarkness, isUnderwater, saveEffect } from './maprules';
 import { applyEvents } from './reduce';
 import { fail, finish, isTargetable, type CommandResult } from './common';
-import { castWithoutAction } from './castHook';
+import { castWithoutAction } from './eylemsizBuyu';
+import { korumaliVurus } from './korumaVurus';
 import { k19Legendary, legendarySave, legendaryTeleport, pounceMove, type LegendaryAction } from './boss';
 import { executeHide } from './stealth';
 import { bodyFitProblem, executeMove, moveCostFn, occupantAt, terrainAt } from './movement';
@@ -532,10 +533,16 @@ export function abilityEvents(state: BattleState, actor: Combatant, a: MonsterAb
   }
 }
 
-/** Saldırı zarlı yetenek (Storm Bolt): menzilli saldırı, isabette hasar ve Large ya da küçükse Prone. */
+/** Saldırı zarlı yetenek (Storm Bolt): 174+ önce Sanctuary türü koruma; yeni hedef menzildeki başka düşman. */
 function attackLike(state: BattleState, actor: Combatant, a: MonsterAbility, foes: Combatant[], rng: Rng): BattleEvent[] {
-  const t = foes.find((f) => hexToFt(uzak166(state, f, actor), state) <= (a.rangeFt ?? 120));
+  const menzilde = (list: Combatant[]) => list.filter((f) => hexToFt(uzak166(state, f, actor), state) <= (a.rangeFt ?? 120));
+  const t = menzilde(foes)[0];
   if (!t) return [];
+  return korumaliVurus(state, actor.id, t.id, rng, (id, z) => boltEvents(actor, a, state.combatants[id] as Combatant, z), { adaylar: menzilde(foesOf(state, actor)).map((f) => f.id) });
+}
+
+/** Menzilli saldırı zarı: isabette hasar ve Large ya da küçükse Prone. */
+function boltEvents(actor: Combatant, a: MonsterAbility, t: Combatant, rng: Rng): BattleEvent[] {
   const d = rollDie(20, rollTag(rng, { by: actor.id, kind: 'attack' }));
   const hit = d === 20 || (d !== 1 && d + (a.attackBonus ?? 0) >= t.ac);
   if (!hit) return [{ type: 'map_note', text: `${actor.name} → ${t.name}: ${a.tr} d20 ${d} + ${a.attackBonus} → ıska.` }];
