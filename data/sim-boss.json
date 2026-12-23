@@ -2117,13 +2117,13 @@
         "kagit:yalin": 1,
         "unicorn": 1,
         "deva": 1,
-        "planetar": 1
+        "sphinx-of-lore": 1
       },
       "kolay": {
         "kagit:yalin": 1,
         "unicorn": 1,
         "deva": 1,
-        "planetar": 1
+        "sphinx-of-lore": 1
       },
       "mahser": true
     },
@@ -2149,13 +2149,13 @@
         "kagit:armagan": 1,
         "unicorn": 1,
         "sphinx-of-lore": 1,
-        "planetar": 1
+        "deva": 1
       },
       "kolay": {
         "kagit:armagan": 1,
         "unicorn": 1,
         "sphinx-of-lore": 1,
-        "planetar": 1
+        "deva": 1
       },
       "mahser": true
     },
@@ -2213,13 +2213,13 @@
         "kagit:rafet": 1,
         "unicorn": 1,
         "deva": 1,
-        "sphinx-of-valor": 1
+        "sphinx-of-lore": 1
       },
       "kolay": {
         "kagit:rafet": 1,
         "unicorn": 1,
         "deva": 1,
-        "sphinx-of-valor": 1
+        "sphinx-of-lore": 1
       },
       "mahser": true
     },
@@ -2244,13 +2244,13 @@
       "normal": {
         "kagit:mahir": 1,
         "couatl": 1,
-        "planetar": 1,
+        "deva": 1,
         "sphinx-of-valor": 1
       },
       "kolay": {
         "kagit:mahir": 1,
         "couatl": 1,
-        "planetar": 1,
+        "deva": 1,
         "sphinx-of-valor": 1
       },
       "mahser": true

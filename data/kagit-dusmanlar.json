@@ -3022,7 +3022,7 @@
         "gender": "erkek",
         "classId": "fighter",
         "subclassId": "samuray",
-        "level": 16,
+        "level": 20,
         "baseScores": {
           "str": 15,
           "dex": 14,
@@ -3100,6 +3100,13 @@
             "abilities": {
               "con": 2
             }
+          },
+          {
+            "level": 19,
+            "featId": "ability-score-improvement",
+            "abilities": {
+              "wis": 2
+            }
           }
         ],
         "weaponMasteries": [
@@ -3115,8 +3122,7 @@
             "kimlik": "solar",
             "silah": "vanguard-yatagan"
           },
-          "gorsel": "melek-cesaret",
-          "canEk": -135
+          "gorsel": "melek-cesaret"
         }
       }
     },
@@ -3954,7 +3960,7 @@
             "kimlik": "solar",
             "silah": "earthen-staff"
           },
-          "canEk": -200
+          "canEk": -100
         }
       }
     },
@@ -3979,7 +3985,7 @@
         "gender": "erkek",
         "classId": "warlock",
         "subclassId": "melek",
-        "level": 11,
+        "level": 14,
         "backgroundId": "tuccar",
         "backgroundBonuses": {
           "cha": 2,
@@ -4024,6 +4030,13 @@
             "abilities": {
               "con": 2
             }
+          },
+          {
+            "level": 12,
+            "featId": "ability-score-improvement",
+            "abilities": {
+              "con": 2
+            }
           }
         ],
         "invocations": [
@@ -4033,7 +4046,8 @@
           "fiendish-vigor",
           "ascendant-step",
           "gift-of-the-depths",
-          "mask-of-many-faces"
+          "mask-of-many-faces",
+          "misty-visions"
         ],
         "spellNames": [
           "Eldritch Blast",
@@ -4046,6 +4060,7 @@
           "Counterspell",
           "Hypnotic Pattern",
           "Fear",
+          "Fly",
           "Dispel Magic",
           "Banishment",
           "Blight",
