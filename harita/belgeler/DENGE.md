@@ -2,6 +2,22 @@
 
 5. seviye 5 kişilik parti (Bor, Mira, Tavi, Sela, Kael), her senaryo 200 savaş, tohum 1–200, iki taraf da yapay zekâ ile. Komut: `npm run sim -- 200`. Hedef: parti galibiyeti %60–80. Canavar sayıları ve değerleri değiştirilmedi.
 
+## Not: TARAF-KILIDI (2026-12-23, kural sürümü 175) — sonuçlar aynı, Mora savaşı biraz uzuyor
+
+Bir tarafın özgür üyesi kalmayınca yönetilen üyesi her tur sonunda yeniden kurtarma atar.
+
+| | 174 | 175 |
+|---|---:|---:|
+| Sıradan savaş, 4 senaryo (Çöl ve Orman 3 ft ile), 60 savaş | – | 60/60 birebir aynı |
+| Fettan kadrosu (30 savaş): bitmeyen | 0 | 0 |
+| Fettan kadrosu: parti kazandı | 10 (%33) | 10 (%33), 30 savaşın 30'u aynı |
+| Mora (`sim:boss -- --boss mora`, Normal, 20. seviye, tohum 1–30): parti kazandı | 17 (%57) | 17 (%57) |
+| Mora: ortalama tur | 10,3 | 11,8 |
+
+- Fettan'ın 30 savaşında kilit durumu hiç oluşmadı; kural orada sonucu değiştirmiyor.
+- Mora partinin son özgür üyesine atlayınca artık hemen kazanmıyor; kazanma sayısı 30 savaşta değişmedi.
+- Kilit sahnesi (son düşman Charm Person altında, iki tarafı yapay zekâ oynar): 174'te 20 turda çözülmüyor, 175'te çözülüyor (`src/battle/tarafKilidi.test.ts`).
+
 ## Not: SANCTUARY-MENZIL (2026-12-23, kural sürümü 174) — sıradan savaş aynı, Fettan kadrosu kolaylaştı ⚠
 
 Geçersiz saldırı artık korumaya ulaşmadan reddediliyor; yapay zekâ menzil dışı yakın dövüş saldırısını seçip turunu boşa harcamıyor. Koruma ayrıca saldırı zarı atan ya da hedefli hasarlı büyü yapan her yolda soruluyor (fırsat saldırısı, efsanevi eylem, tepki…).
