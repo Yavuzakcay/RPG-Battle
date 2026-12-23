@@ -1,10 +1,12 @@
 /**
  * Görev KARA-MALEK-KAGIT: kademe tablosunun (`data/boss-kademe.json`) kâğıda uygulanması. Saf; hâlin kendi kurulumu değişmez,
  * yalnız can eki, faz geçişlerinin geçici canı ve efsanevi eylemlerin hasar zarı kademeden gelir.
+ * Görev KARA-MALEK-2: `enYuksekBuyu` (dinlenmesiz zincir) hâlin o seviyenin üstündeki slotlarını harcanmış başlatır (`kademeSavasci`).
+ * Kâğıtta bunun alanı yok: şimdilik yalnız ölçüm aracı uygular.
  */
 import type { CharacterSheet } from '../rules/stats';
 
-export interface Kademe { canEk: number; faz2Can: string; efsaneviCarpan: number; hedef?: number; kosullu?: number; dinlenme?: boolean }
+export interface Kademe { canEk: number; faz2Can: string; efsaneviCarpan: number; hedef?: number; kosullu?: number; dinlenme?: boolean; enYuksekBuyu?: number }
 export interface KademeZinciri { sira: string[]; kademeler: Kademe[] }
 
 /** "8d8+30" × 0,5 → "4d8+15" (zar sayısı en az 1). */
@@ -25,4 +27,10 @@ export function kademeSheet(sheet: CharacterSheet, k: Kademe): CharacterSheet {
     })),
   } : p.efsanevi;
   return { ...sheet, bossProfili: { ...p, canEk: k.canEk, ...(efs ? { efsanevi: efs } : {}), ...(p.fazlar ? { fazlar: p.fazlar.map((f) => ({ ...f, geciciCan: k.faz2Can })) } : {}) } };
+}
+
+/** Kademenin en yüksek büyü seviyesinin üstündeki slotlar harcanmış başlar (alan yoksa savaşçı aynen). */
+export function kademeSavasci<T extends { spellSlots: number[] }>(c: T, k: Kademe): T {
+  const en = k.enYuksekBuyu;
+  return en === undefined ? c : { ...c, spellSlots: c.spellSlots.map((n, i) => (i + 1 > en ? 0 : n)) };
 }

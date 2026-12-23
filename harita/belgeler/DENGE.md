@@ -23,10 +23,27 @@ Parti (15. seviye) + 2 Ice Devil, tohum 1–20, tur sınırı 40. Komut: `npx vi
 | | Bu makine (ms) | Telefon tahmini, ×4 (ms) | Sınır |
 |---|---|---|---|
 | Ortalama | 36,0 → 35,1 | 144 → 140 | ≤ 250, tutuyor |
-| En uzun | 1503 → 1512 | 6010 → 6050 | ≤ 1500, **tutmuyor** (171'de de) |
+| En uzun | 1503 → 1512 | 6010 → 6050 | ≤ 1500, tutmuyor; **bilinen, 171'de de aynı** |
 
-  Sınırı 765 kararın 5'i aşıyor, iki sürümde de. En uzunu Vex'in 1. turdaki büyü kararı.
+  Sınırı 765 kararın 5'i aşıyor, iki sürümde de. En uzunu Vex'in 1. turdaki büyü kararı. Hızlandırma ayrı iş.
 - Atalet kadrosu bu ölçümde yok; Mahşer oturumu birleşince yeniden ölçecek.
+
+## Not: KARA-MALEK-2 (2026-12-23, ölçümler kural sürümü 169) — Kara %22, dinlenmesiz zincir 6. kademede hedefte
+
+`boss-hedef-buyulu`, Çöl gündüz, Normal; tur sınırı Kara'da 40, zincirde 30. Ayrıntı `KARA-MALEK-KAGIT.md` bölüm 3, 4, 6. 170 (YZ-BAGISIKLIK) partinin oyununu değiştirir; bu sayılar 170'te yeniden ölçülmedi.
+
+- **Kara Malek:** 100 savaşta %22 (hedef 14–26), 1 bitmeyen (önce 32). Yalnız veri: Yakan Söz efsanevi listede ilk sırada, can eki 300 → 100.
+- **Dinlenmesiz zincir, 100 zincir** (`data/boss-kademe.json` `malek-dinlenmesiz`):
+
+| Kademe | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|---|
+| Hedef (birikimli %) | 90 | 80 | 70 | 50 | 40 | 30 |
+| Ölçülen | 99 | 99 | 91 | 81 | 51 | 30 |
+| Fark (puan) | +9 | +19 | +21 | +31 | +11 | 0 |
+
+- **Sapma, kullanıcı kabulü:** ilk dört kademe hedefin 9–31 puan üstünde kalır, ayar yapılmaz.
+- **Zincirin sonunda Kara** (yalnız bilgi, altıyı geçen 30 parti): dinlenmeden 0/30; bir uzun dinlenmeyle 5/30 (geçenlerin %17'si, bütün zincirlerin %5'i).
+- Kurulum yalnız ölçüm aracında; zincir oyuna bağlanırken uygulanacak.
 
 ## Not: YZ-BAGISIKLIK (2026-12-22, kural sürümü 170) — boş saldırı bitti, Kara Malek kilidi AÇILMADI
 

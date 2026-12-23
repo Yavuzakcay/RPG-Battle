@@ -17,6 +17,15 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Ölçüm:** `harita/belgeler/DENGE.md` "Not: YZ-DONUK-HAVA": standart partide bitmeyen 39/40 → 2/40, büyücü partisinde 11/40 → 0/40. Duvarsız 40 savaşın 39'u 171 ile birebir aynı, birinde kazanan ve tur sayısı aynı.
 - **Karar süresi değişmedi:** ×4 telefon tahmini ortalama 140 ms (sınır 250); en uzun karar 171'de de 173'te de yaklaşık 6 sn (sınır 1,5 sn, tutmuyor).
 - **Doğrulama:** typecheck; `src/battle/donukHava173.test.ts` ve duvar, yapay zekâ, oda, Serüven, kayıt sürümü, modül başlatma testleri yeşil; build (ana parça 466,47 kB / 500). Tam `npm test` çalıştırılmadı; `check:harita` 166/166 geçti (bir ekran görüntüsü zaman aşımına düşüp yeniden denemede geçti), `check:ses` 15 kontrol, 0 hata.
+## KARA-MALEK-2: Kara'nın kilidi ve dinlenmesiz zincir kurulumu (2026-12-23; yalnız veri ve ölçüm aracı, kural ve kayıt sürümü aynı)
+
+- **Kara'nın bitmeyen savaşları:** neden efsanevi liste sırasıydı; listede ilk uygun eylem seçildiği için tek düşman kalınca Yakan Söz hiç gelmiyordu. Yakan Söz ilk sıraya alındı, can eki 300 → 100. 100 savaşta %22, 1 bitmeyen (kullanıcı kabulü).
+- **Zincirde dinlenme yok** (kullanıcı kararı). Seçilen kurulum `data/boss-kademe.json` `malek-dinlenmesiz`: can eki 50/25/10/1/1/1, en yüksek büyü seviyesi 7/7/6/5/4/3, Faz 2 1d4, efsanevi çarpan 0,1.
+- **100 zincir** (kural sürümü 169): birikimli %99/99/91/81/51/30, hedef 90/80/70/50/40/30. İlk dört kademenin hedefin üstünde kalması kullanıcı kabulü; başka ayar turu yok.
+- **Zincirin sonunda Kara:** dinlenmeden 0/30, bir uzun dinlenmeyle 5/30. Yalnız bilgi.
+- **Zincir oyuna bağlanırken yapılacak:** kademe can eki, `enYuksekBuyu`, Faz 2 canı ve efsanevi çarpan şimdilik yalnız ölçüm aracında (`src/sim/kademe.ts`).
+- **Etiket:** Kara ve zincir 169'da, altı renkli hâlin taze ölçümü 164'te. 170'te yeniden ölçülmedi.
+- **Sonra:** Ak'ın duvarı ve Kara'nın Time Stop'u veriyle açılmıyor; ayrı görev YZ-DUVAR-ZAMAN (kural sürümü 172).
 
 ## ALTSINIF-GORUNEN-AD: oyuncu metninde SRD alt sınıf adı yok (2026-12-22; yalnız metin, sürümler aynı)
 
