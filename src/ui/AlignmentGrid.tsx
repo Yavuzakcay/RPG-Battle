@@ -7,8 +7,8 @@ import { ALIGN, axesOf, bucketOf, DUZEN_EKSENLERI, eksenAdi, ERDEM_EKSENLERI, la
 import { getLang, t } from '../i18n';
 import './alignment.css';
 
-/** HIZALANMA-KAYDIR: oluşturucuda eksen kaydırıcıları (toplam sabit; hesap çağıranda). `target`: grubun sabit toplamı. */
-export interface AxisEdit { onShift: (k: Eksen, v: number) => void; onReset: () => void; shifted: boolean; target: { duzen: number; iyilik: number } }
+/** HIZALANMA-SERBEST: oluşturucuda eksen kaydırıcıları (her eksen bağımsız; hesap çağıranda). */
+export interface AxisEdit { onChange: (k: Eksen, v: number) => void }
 
 /** Başlangıcın gerekçeleri, kaynak başına Düzen ve erdem gerekçesi yan yana (katlı; metinler `data/hizalanma-8eksen.json`). */
 function AxisReasons(props: { list: readonly Contribution[] }) {
@@ -50,26 +50,25 @@ export interface GridPick { rec: { d: Bucket; g: Bucket }; sel: { d: Bucket; g: 
 const ORDER: Bucket[] = ['pos', 'neu', 'neg'];
 
 /** HIZALANMA-8EKSEN: dört Düzen ve sekiz erdem ekseni çubukları, katlı (eksi uç solda; Düzen ve İyilik bunların ortalaması). */
-export function AxisBars(props: { value: Axes; edit?: AxisEdit; reasons?: readonly Contribution[] }) {
+export function AxisBars(props: { value: Axes; edit?: AxisEdit; /** Canlı sonuç satırı (kaydırıcıların üstünde). */ result?: Alignment; reasons?: readonly Contribution[] }) {
   const H = t().view.hizalanma, edit = props.edit;
   return (
     <details className="align-axes">
       <summary>{H.axes}</summary>
       <p className="mute">{H.axesHelp}{edit ? ` ${H.shiftHelp}` : ''}</p>
-      {([[H.law, DUZEN_EKSENLERI, edit?.target.duzen], [H.good, ERDEM_EKSENLERI, edit?.target.iyilik]] as const).map(([title, list, target]) => <div key={title} className="align-bars">
+      {edit && props.result && <p className="align-result" role="status"><b>{labelOf(props.result, getLang())}</b><span>{H.means(props.result.duzen, props.result.iyilik)}</span></p>}
+      {([[H.law, DUZEN_EKSENLERI], [H.good, ERDEM_EKSENLERI]] as const).map(([title, list]) => <div key={title} className="align-bars">
         <b>{title}</b>
-        {target !== undefined && <small className="mute align-balance" role="status">{H.balance(list.reduce((n, k) => n + props.value[k], 0), target)}</small>}
         {list.map((k) => {
           const n = eksenAdi(k), v = props.value[k];
           return (
             <label key={k} data-eksen={k}><span className="align-axis"><span>{n.neg}</span><b>{v > 0 ? `+${v}` : v}</b><span>{n.pos}</span></span>
               {edit
-                ? <input type="range" className="align-range" min={-ALIGN.eksen} max={ALIGN.eksen} step={1} value={v} aria-label={`${n.neg} ↔ ${n.pos}`} onChange={(e: { target: { value: string } }) => edit.onShift(k, Number(e.target.value))} />
+                ? <input type="range" className="align-range" min={-ALIGN.eksen} max={ALIGN.eksen} step={1} value={v} aria-label={`${n.neg} ↔ ${n.pos}`} onChange={(e: { target: { value: string } }) => edit.onChange(k, Number(e.target.value))} />
                 : <span className="align-bar axis"><i style={{ left: pct(-v) }} /></span>}</label>
           );
         })}
       </div>)}
-      {edit && <div className="align-actions"><button type="button" className="ghost" disabled={!edit.shifted} onClick={edit.onReset}>{H.shiftReset}</button></div>}
       {props.reasons && <AxisReasons list={props.reasons} />}
     </details>
   );
@@ -114,7 +113,7 @@ export function AlignmentGrid(props: { value: Point; start?: { duzen: number; iy
           ))}
         </div>
       )}
-      {(props.bars || props.axes) && <AxisBars value={axesOf(props.value)} edit={props.edit} reasons={props.reasons} />}
+      {(props.bars || props.axes) && <AxisBars value={axesOf(props.value)} edit={props.edit} result={props.label} reasons={props.reasons} />}
     </div>
   );
 }
