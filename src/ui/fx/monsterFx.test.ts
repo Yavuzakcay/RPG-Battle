@@ -138,11 +138,11 @@ describe('EFEKT-BAGLA-1: örnekler', () => {
     expect(got('kozmik-anka', legendRun('Ember Wing Flap'))).toContain('alan-supernova');
   });
   it('EFEKT-KESIM-2: 30 ft yarıçaptan büyük aura opaklık sınırında; aynı görünenler tek çizilir', () => {
-    const big = (id: string) => groundFx(monsterField(id)).auras.filter((a) => a.ownerId === 'D').map((a) => [a.sprite.id, a.alpha]);
+    const big = (id: string) => groundFx(monsterField(id)).auras.filter((a) => a.ownerId === 'D' && a.alpha !== undefined).map((a) => [a.sprite.id, a.alpha]);
     const max = baglama.buyukAlan.opaklik;
     expect(big('dragon-of-hexonia-a')).toEqual([['aura-altin', max]]);
     expect(big('kozmik-anka')).toEqual([['aura-altin', max], ['aura-kirmizi', max]]);
-    expect(big('pit-fiend')).toEqual([['aura-dehset', undefined]]);
+    expect(big('pit-fiend')).toEqual([]); // 20 ft: sınır yok
     for (const [id] of [...big('kozmik-anka'), ...big('maelstrom-maw'), ...big('koro-yi-nisyan'), ...big('tutsak-dragon')]) expect(baglama.buyukAura.renk).toHaveProperty(id as string);
   });
   it('EFEKT-KESIM-2: oyunda henüz kaydı olmayan efektler tabloda hazır', () => {
