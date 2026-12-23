@@ -4066,7 +4066,7 @@
             "kimlik": "solar",
             "silah": "wellspring-bow"
           },
-          "canEk": -180
+          "canEk": -165
         }
       }
     },
@@ -4656,7 +4656,7 @@
             "kimlik": "solar",
             "silah": "oath-of-snow"
           },
-          "canEk": -100
+          "canEk": -115
         }
       }
     }
