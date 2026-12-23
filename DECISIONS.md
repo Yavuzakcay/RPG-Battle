@@ -2,6 +2,21 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## ONERI-ROL: oluşturucu önerileri role ve veriye göre (2026-12-23; yalnız öneri, kural ve kayıt sürümü değişmedi)
+
+- **Sorun:** öneriler sabit listeden sırayla seçiyordu: 11. seviye Wizard en çok 3. seviye büyü hazırlıyor, 9. seviye Fighter'ın 4 ustalık hakkından 2'si boş kalıyor, Invocation'lar alfabetik geliyordu.
+- **Büyü:** her büyünün tek ana rolü var (tek hedef hasar, alan hasarı, kontrol, iyileştirme, savunma, güçlendirme, zayıflatma, hareket, çağırma, tepki, yardımcı). Rol mekanik veriden türetilir (`src/screens/spellReco.ts` `spellRole`); yanıldığı iki büyü ve sınıfların rol sırası `data/buyu-rolleri.json`'da. `pickSpells` tur tur her rolden en yüksek seviyeliyi alır; eşitlikte tam çalışan, sonra `buyuOnceligi` (sınıfınki, sonra yeni ortak `genel` liste).
+- **Sınırlar:** slotu olan her seviyeden en az bir büyü; konsantrasyonlu en çok yarı; bir rol en çok yarı; savaş dışı büyü en sona; aynı hasar türünden iki cantrip yok. Hak başka türlü dolmuyorsa önce konsantrasyon, sonra rol/seviye payı, en son savaş dışı sınırı gevşer.
+- **Seviye payı (Claude'un eki):** bir seviyeden en çok (slot sayısı + 1) büyü, kitapta orantılı. Olmasa 11. seviye Wizard tek 6. seviye slotuna beş büyü hazırlıyordu. Pact Magic'te yok.
+- **Aynı yardımcıdan:** Wizard kitabı (okul kotası korunur), Warlock, Paladin, Ranger, Magic Initiate (artık sınıfın bildiği büyüyü yinelemez), Mystic Arcanum, Spell Mastery, Signature Spells (bu üçünün önceden önerisi yoktu).
+- **Invocation / Metamagic:** sıra veride. Ön koşulu tutmayan atlanır, gereken Invocation zincirle gelir; Metamagic motorun kendi denetimiyle süzülür (`metamagicProblem`), büyülerinde kullanılamayan seçilmez.
+- **Ustalık:** taşınan silahlardan sonra kalan hak, yeteneğe uyan ve ustalığı farklı silahlarla dolar.
+- **Donanım:** sınıf seti varsayılan; koşullu setler (`setler`: STR/DEX, alt sınıf) veride. Zırh eğitime ve STR şartına uymazsa yedek zırh. Sihirli eşya önerilmez. **Değişen varsayılanlar:** Cleric Chain Mail + Warhammer (Protector eğitimi, STR yeterliyse; eskiden Chain Shirt + Mace), Bard'da yetkin olmadığı Rapier kalktı.
+- **Beceri:** sınıf başına sıra `beceriOnceligi`.
+- **Kapsam:** yeni karakter ve "Önerilenleri seç". Kayıtlı karakter değişmez. Seviye atlayınca oyuncunun seçtikleri kalır, yalnız yeni hak dolar; dokunulmamış öneri yenilenir.
+- **Test:** `src/screens/oneriRol.test.ts` (12 sınıf × 1/5/11/17). `sd3.test.tsx`'te ustalık beklentisi 2/3 → 3/3.
+- **Doğrulama:** typecheck, `src/screens` testlerinin tamamı + ilgili 5 dosya (59 dosya, 428 test), build (ana parça 467,28 kB / 500). check:harita ve check:ses atlandı (ilgisiz). Tam `npm test` çalıştırılmadı.
+
 ## HIZALANMA-SERBEST: oluştururken on iki eksen serbest (2026-12-23; yalnız oluşturucu, kural ve kayıt sürümü değişmedi)
 
 - **Karar (kullanıcı):** rol yapmada kısıt olmasın. HIZALANMA-KAYDIR'ın yerini alır: sıfır toplam kuralı, "Toplam / Kalan" satırı ve öbür eksenleri
