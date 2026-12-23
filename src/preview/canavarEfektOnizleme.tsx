@@ -71,8 +71,8 @@ const KESIM2: typeof SAHNE = [
   ['kozmik-anka', 'anka-nefes · Cosmic Phoenix', 'Star Flame Breath (koni; auralar gizli)', attackRun('Star Flame Breath', 'koni'), { ...genis, prep: sade }, 24],
   ['kozmik-anka', 'hareketi azalt · Cosmic Phoenix', 'Halo auraları (40 ft): dolgu + halka', yok, yakin, 36],
   ['dragon-of-hexonia-a', 'hareketi azalt · Dragon of Hexonia', 'Ten Seals aurası (300 ft) bütün haritayı kapsar: çizilmez', yok, yakin, 36],
-  ['taban:solar:vanguard-yatagan', 'aura-uyku · Ağır Uyku Havası', 'temsilî: Atalet henüz oyunda yok', yok, yakin, 11, { sprite: 'aura-uyku', en: 9 }],
-  ['taban:solar:vanguard-yatagan', 'goz-tavus · Bin Göz', 'temsilî: Yalın henüz oyunda yok', yok, yakin, 7.5, { sprite: 'goz-tavus', en: 3 }],
+  ['taban:solar:vanguard-yatagan', 'aura-uyku · Ağır Uyku Havası', 'temsilî: Atalet bu gücü henüz kullanmıyor', yok, yakin, 11, { sprite: 'aura-uyku', en: 9 }],
+  ['taban:solar:vanguard-yatagan', 'goz-tavus · Bin Göz', 'temsilî: Yalın bu gücü henüz kullanmıyor', yok, yakin, 7.5, { sprite: 'goz-tavus', en: 3 }],
 ];
 const CX = 17.2; const W = 470; const H = 330;
 

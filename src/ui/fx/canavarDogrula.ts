@@ -232,7 +232,7 @@ export function verifyMonsterFx(filter?: (key: string) => boolean): Proof[] {
   for (const [key, id, what, w, run, fields] of SPECIAL) if (want(key)) add(prove(key, id, what, w, run, fields));
   for (const r of breathRows) if (want(r.key)) add(proveBreath(r));
   // Kesildi, eylemi oyunda henüz yok (`hazir` tablosu).
-  for (const [ad, r] of Object.entries(canavarEfekt.hazir)) if (typeof r !== 'string' && want(`hazir:${ad}`)) add({ key: `hazir:${ad}`, ok: !!FX[r.sprite], bekliyor: true, how: `${r.sahip} / ${ad}: ${r.sprite} hazır, yaratık bekleniyor` });
+  for (const [ad, r] of Object.entries(canavarEfekt.hazir)) if (typeof r !== 'string' && want(`hazir:${ad}`)) add({ key: `hazir:${ad}`, ok: !!FX[r.sprite], bekliyor: true, how: `${r.sahip} / ${ad}: ${r.sprite} hazır, imza gücü bekleniyor` });
   const ids = [...katalogMonsters.map((m) => m.id), ...Object.keys(kagit).map((k) => `kagit:${k}`), ...monsters.map((m) => m.id)];
   const katalog = new Set(katalogMonsters.map((m) => m.id));
   const spriteOf = (r: { yol: string; sprite?: string }) => (r.yol === 'bag' ? ['isin-zincir'] : r.yol === 'cekim' ? ['bag', 'emme-akis'] : [r.sprite!]);
