@@ -3,7 +3,7 @@
 2026-12-22. Kural sürümü ve kayıt sürümü değişmedi. Yapay zekâ koduna, `data/monsters.json`'a, mevcut sim partilerine ve Mora/Tarvok/Hex kâğıtlarına dokunulmadı.
 Hepsi taslaktır, son kararı kullanıcı verir.
 
-**Durum:** yedi kâğıt oyunda ve taze partiye göre ayarlı. Kara'nın bitmeyen savaşları düzeldi (Görev KARA-MALEK-2, bölüm 3). Dinlenmesiz zincir için hedef eğriye yaklaşan bir kurulum bulundu, kullanıcı kabul etti; 100 zincirde altıncı kademe tam hedefte (bölüm 4). Zincir henüz oyuna bağlı değil.
+**Durum:** yedi kâğıt oyunda ve taze partiye göre ayarlı. Kara'nın bitmeyen savaşları düzeldi (Görev KARA-MALEK-2, bölüm 3). Dinlenmesiz zincir için hedef eğriye yaklaşan bir kurulum bulundu, kullanıcı kabul etti; 176'da yeniden ölçüldü: Kara Malek hedefinde (dinlenmiş zincir partisine karşı %17), 4–6. kademe hedefin 23–39 puan üstünde (bölüm 4). Zincir henüz oyuna bağlı değil.
 
 ## 1. Taze partiye karşı sonuç
 
@@ -55,29 +55,34 @@ Parti yapay zekâsının 0 hasar verecek saldırıyı seçmesi ve iki altıgen a
 
 ## 4. Dinlenmesiz zincir (kullanıcı kabul etti)
 
-Altı renkli hâl art arda, arada hiç dinlenme yok. Kurulum kademeye bağlı, `data/boss-kademe.json` `malek-dinlenmesiz`:
+Altı renkli hâl art arda, arada hiç dinlenme yok; yalnız Kara'dan önce bir uzun dinlenme var. Kurulum kademeye bağlı, `data/boss-kademe.json` `malek-dinlenmesiz`:
 
 | Kademe | 1 | 2 | 3 | 4 | 5 | 6 |
 |---|---|---|---|---|---|---|
-| Can eki | 50 | 25 | 10 | 1 | 1 | 1 |
+| Can eki | 50 | 25 | 10 | 240 | 200 | 1 |
 | Hâlin en yüksek büyü seviyesi | 7 | 7 | 6 | 5 | 4 | 3 |
 | Faz 2 geçici canı | 1d4 | 1d4 | 1d4 | 1d4 | 1d4 | 1d4 |
 | Efsanevi eylem hasar çarpanı | 0,1 | 0,1 | 0,1 | 0,1 | 0,1 | 0,1 |
 
-**Son ölçüm: 100 zincir, kural sürümü 169** (tohum 101–200, tur sınırı 30; biten savaşlar yalnız kazanılınca geçer, sınırda kalan savaş kayıp sayılır):
+**Son ölçüm: 100 zincir, kural sürümü 176** (2026-12-24, tohum 1–100, tur sınırı 30; sınırda kalan savaş kayıp sayılır):
 
 | Savaştan sonra | 1 | 2 | 3 | 4 | 5 | 6 |
 |---|---|---|---|---|---|---|
 | Hedef (birikimli %) | 90 | 80 | 70 | 50 | 40 | 30 |
-| Ölçülen (birikimli %) | 99 | 99 | 91 | 81 | 51 | **30** |
-| Fark (puan) | +9 | +19 | +21 | +31 | +11 | 0 |
-| Varan partinin kazanması % | 99 | 100 | 92 | 89 | 63 | 59 |
-| 30 turda bitmeyen (sayı) | 0 | 0 | 6 | 0 | 18 | 17 |
-| Varışta parti canı % | 100 | 81 | 63 | 44 | 27 | 27 |
-| Varışta 5+ slot | 18,0 | 13,7 | 8,3 | 1,3 | 0,8 | 0,3 |
+| Ölçülen (birikimli %) | 100 | 100 | 98 | 89 | 71 | **53** |
+| Fark (puan) | +10 | +20 | +28 | +39 | +31 | **+23** |
+| Varan partinin kazanması % | 100 | 100 | 98 | 91 | 80 | 75 |
+| Yenilen parti (sayı) | 0 | 0 | 0 | 9 | 18 | 2 |
+| 30 turda bitmeyen (sayı) | 0 | 0 | 2 | 0 | 0 | 16 |
+| Varışta parti canı % | 100 | 85 | 64 | 54 | 36 | 29 |
+| Varışta 5+ slot | 18,0 | 15,4 | 12,3 | 3,5 | 1,7 | 0,3 |
 
-- İlk dört kademenin hedefin üstünde kalması **kullanıcı kabulüdür**; başka ayar turu yok. 5. kademe de 11 puan üstte.
-- 5. ve 6. kademedeki kayıpların çoğu bitmeyen savaştır (30 kaybın 18'i, 21 kaybın 17'si): iki tarafın da slotu bitmiş olur.
+- **Hedef eğri tutmadı.** 169'da 6. kademe tam %30'daydı. Bitmeyen savaş o ölçümden bu yana 41'den 18'e indi; zincirin kolaylaşması büyük olasılıkla aradaki yapay zekâ düzeltmelerinden (170, 173, 176; hangisinin ne kadar etkilediği ayrı ölçülmedi, tohumlar da farklı).
+- **Ayar turu (4–6. kademe can eki, tek tur; önceki savaşı geçen 35–48 partiyle):**
+  - 4. kademe (Altın): can eki 1, 60, 120, 180, 240, 360, 480 ile kazanma hep %92–95. Kazananlardaki ölü 0,14'ten 0,49'a çıkıyor, 5+ slot 2,9'dan 2,0'a iniyor. Can eki en çok 500 olabilir. **240** seçildi: oranı değil, sonraki savaşa varan partiyi etkiler.
+  - 5. kademe (Ak): 1 → %86, 60 → %81, 120 → %72, 200 → %69, 320 → %64–80, 500 → %63–74. 200'den sonra ayırt edilebilir etki yok; **200** seçildi.
+  - 6. kademe (Mor): **1** kaldı. Mor'un partiyi yendiği savaş neredeyse yok, kayıplar tur sınırı. Can eki 200 ile %49, 400 ile %29 çıkıyor ama bütün kayıplar bitmeyen savaş; can eki 1 ile tur sınırı 30 yerine 60 olunca oran %67'den %82'ye çıkıyor. Hedefi bu yolla tutturmak savaşı zorlaştırmaz, yalnız uzatır.
+- 4–6. kademenin hedefe inmesi için can eki dışında bir düğme gerekir (en yüksek büyü seviyesi, efsanevi çarpan, Faz 2 geçici canı). Kullanıcı kararı bekliyor.
 
 **Kurulumlar yan yana** (birikimli %; ilk üçü 24 zincir):
 
@@ -86,17 +91,15 @@ Altı renkli hâl art arda, arada hiç dinlenme yok. Kurulum kademeye bağlı, `
 | A: düğmeler en altta (1 / 1d4 / 0,1) | 164 | 100 | 88 | 33 | 13 | 0 | 0 |
 | E: en altta + 8. ve 9. seviye yuvasız | 164 | 100 | 100 | 88 | 58 | 13 | 0 |
 | E: dengeli can eki, 8. ve 9. seviye yuvasız | 164 | 96 | 63 | 4 | 0 | 0 | 0 |
-| **Seçilen kurulum (100 zincir)** | 169 | 99 | 99 | 91 | 81 | 51 | 30 |
+| KARA-MALEK-2 kurulumu, 4–6. kademe can eki 1 (100 zincir) | 169 | 99 | 99 | 91 | 81 | 51 | 30 |
+| **Yürürlükteki kurulum (100 zincir)** | 176 | 100 | 100 | 98 | 89 | 71 | 53 |
 
-**Zincirin sonunda Kara Malek** (kural sürümü 169, tur sınırı 40, yalnız bilgi, ayar yapılmadı): altı hâli geçen 30 parti Kara'nın taze parti kurulumuyla (can eki 100) savaştı.
+**Kara Malek'ten önce bir uzun dinlenme** (kullanıcı kararı 2026-12-23): kurallı; ölü üye ölü kalır, 0 candaki 1 canla kalkar. Hedef: altıyı geçip dinlenen partinin Kara'yı yenme oranı %20 (kabul %15–25).
 
-| Kara'dan önce | Kazanan parti | Altıyı geçenlerin %'si | 100 zincirin %'si | Tur | Varışta can % | Varışta 5+ slot |
-|---|---|---|---|---|---|---|
-| Dinlenme yok | 0 / 30 | 0 | 0 | 6,5 | 30 | 0,0 |
-| Bir uzun dinlenme | 5 / 30 | 17 | 5 | 14,9 | 88 | 15,0 |
-
-- Uzun dinlenme ölüyü diriltmez: altıyı geçen partilerde toplam 7 ölü vardı, 30 partinin 7'si Kara'ya bir eksik çıktı. 0 candaki üye dinlenmeyle 1 canla kalkar.
-- Taze partide Kara %22; dinlenmiş zincir partisinde %17 (30 savaşta belirsizlik yaklaşık ±13 puan).
+- **Sonuç (kural sürümü 176, can eki 300, 108 savaş; 100 zincirde altıyı geçen 53 partinin havuzu, tur sınırı 40): %17** (18 galibiyet, 2 bitmeyen, ortalama 14,9 tur). Kabul aralığında.
+- Ayar turu (24'er savaş): can eki 100 → %29, 150 → %25, 200 → %25, 300 → %17. Yürürlükteki 300 kaldı.
+- Bütün zincirlerin yaklaşık %9'u yedi hâli de yener (0,53 × 0,17).
+- Dinlenme ölüyü diriltmediği için sonuç ayakta kalan üye sayısına bağlı: dört kişiyle 14/64 (%22), üç kişiyle 4/26 (%15), iki ya da tek kişiyle 0/18.
 
 **Kurulum henüz oyunda değil.** Kademe can eki, `enYuksekBuyu`, Faz 2 canı ve efsanevi çarpan yalnız ölçüm aracında uygulanır (`src/sim/kademeZincir.ts --zincir malek-dinlenmesiz`); oyunda her hâl kâğıdındaki taze parti değerleriyle gelir. **Dördü de zincir oyuna bağlanırken yapılacak.**
 
@@ -213,6 +216,6 @@ Beklenen deneme sayısı: hedef oranlarla 3,3 zincir + 5 Kara. Ölçülen oranla
 - **Büyüler (hazır):** Chill Touch, Light, Misty Step, Mirror Image, Counterspell, Vampiric Touch, Animate Dead, Slow, Bestow Curse, Blight, Greater Invisibility, Stoneskin, Banishment, Hold Monster, Wall of Force, Circle of Death, Eyebite, Globe of Invulnerability, Finger of Death, Forcecage, Power Word Stun, Time Stop, Power Word Kill, Blindness/Deafness, True Strike, Hellish Rebuke, Hold Person, Bane; Magic Initiate: Shield
 - **Seçimler:** Invocation eldritch-mind, fiendish-vigor, armor-of-shadows
 - **Efsanevi eylemler (3 hak):** Yakan Söz (save, CON DC 19, 8d8+30 necrotic, turda bir); Kayma (teleport, 30 ft, 2d6 necrotic, turda bir); Felç Eden Dokunuş (save, CON DC 19, 3d6 cold, Paralyzed, turda bir); Kor Karası Işın (rays, 3d8 necrotic, turda bir); Fısıltı Seli (save, WIS DC 19, 60 ft cone, 8d8 necrotic, Frightened, turda bir)
-- **Profil:** LR 4, can eki 100, Faz 2 eşik 0.5, geçici can 20d10, efsanevi ek 1, büyüsüz silaha bağışık, 6. seviye ve altı büyüye bağışık, CR 24, rol hasarci, öncelik Time Stop, Forcecage, Power Word Kill, Finger of Death
+- **Profil:** LR 4, can eki 300, Faz 2 eşik 0.5, geçici can 20d10, efsanevi ek 1, büyüsüz silaha bağışık, 6. seviye ve altı büyüye bağışık, CR 24, rol hasarci, öncelik Time Stop, Forcecage, Power Word Kill, Finger of Death
 - **Çekirdek:** Üç Tepki (kismi): Her yaratığın turunda en çok bir tepki (pkReactive); turda en çok üç sınırı motorda yok. Yakan Söz (kismi): Kâğıtta eylem taşıyıcısı yok: efsanevi eylem (turda bir, 1 hak). Ölenin Zombie olarak kalkması planlı. Sözü Kesen (planli): Slotsuz Counterspell tepkisi ve 3d8 karşı hasar için taşıyıcı yok; hâl kendi Counterspell'ini slotla ve üç tepkiyle yapar. Kayma (kismi): Bonus eylem yerine efsanevi eylem (1 hak). Geri Tepen Kabuk (kismi): Yakın dövüşle vurana 4d6, tepki harcamadan (meleeRetaliate); menzilli isabet ve ardından 30 ft ışınlanma planlı. Fısıltı Seli (kismi): Recharge 5–6 yerine efsanevi eylem (turda bir, 1 hak). Felç Eden Dokunuş (kismi): Büyü saldırısı yerine CON kurtarması (efsanevi eylem, turda bir).
 
