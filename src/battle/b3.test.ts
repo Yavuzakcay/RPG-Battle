@@ -100,12 +100,17 @@ describe('büyüleme (Charmed)', () => {
     r.replays();
   });
   it('Görev K2c: Charm Person yalnızca büyücü ya da dostları hasar verince biter; düşmanın verdiği hasar bitirmez', () => {
-    // Düşman tarafında ikinci bir yaratık (D), büyülenen B'nin yanında; Game Master onunla B'ye saldırır.
-    const enemyHit = arena({ spellNames: ['Charm Person'] });
+    // Düşman tarafında ikinci bir yaratık (D), büyülenen B'nin yanında; Game Master onunla B'ye saldırır. Büyüden önce
+    // sahnede: 177'den beri özgür düşman kalmazsa savaş hemen biter (OZGUR-UYE).
+    const ikiDusman = () => {
+      const r = arena({ spellNames: ['Charm Person'] });
+      const d = { ...mk('D', { side: 'enemies', hp: 30, maxHp: 30, attacks: [{ ...claw, bonus: 30 }] }), pos: o(5, 3) };
+      r.state = { ...r.state, combatants: { ...r.state.combatants, D: d }, order: [...r.state.order, 'D'] };
+      r.events = [{ type: 'battle_started', state: r.state }];
+      return r;
+    };
+    const enemyHit = ikiDusman();
     enemyHit.cast({ spellName: 'Charm Person', targetId: 'B' });
-    const d = { ...mk('D', { side: 'enemies', hp: 30, maxHp: 30, attacks: [{ ...claw, bonus: 30 }] }), pos: o(5, 3) };
-    enemyHit.state = { ...enemyHit.state, combatants: { ...enemyHit.state.combatants, D: d }, order: [...enemyHit.state.order, 'D'] };
-    enemyHit.events = [{ type: 'battle_started', state: enemyHit.state }];
     enemyHit.to('D');
     const hp = enemyHit.c('B').hp;
     enemyHit.do({ type: 'monster_attack', actorId: 'D', targetId: 'B', attackIndex: 0 }, GM, high);
@@ -114,7 +119,7 @@ describe('büyüleme (Charmed)', () => {
     expect(enemyHit.c('B').conditions).toContain('Charmed');
     enemyHit.replays();
     // Büyücünün kendisi vurunca biter (dostu C'nin vuruşu yukarıdaki testte).
-    const own = arena({ spellNames: ['Charm Person'] });
+    const own = ikiDusman();
     own.cast({ spellName: 'Charm Person', targetId: 'B' });
     own.round();
     own.do({ type: 'attack', actorId: 'A', targetId: 'B', option: sword }, P1, high);
