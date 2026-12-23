@@ -97,6 +97,11 @@ describe('yapay zekâ: donuk hava kilidi', () => {
     expect(replay([{ type: 'battle_started', state: s }, ...bir.events] as BattleEvent[])).toEqual(bir.state);
     const vurur = sahne(173, [], { kilitTur: 5, kilitBas: { can: 200, yakin: 1 } }, 'P', { P: { col: 8, row: 3 }, E: { col: 9, row: 3 } });
     expect(tur(vurur, () => 0.8).state.combatants.P!.kilitTur).toBeUndefined();
+    // Sıradan ıskalama ve tutan kurtarma kilit değildir: saldırı zarı atılan tur sayacı artırmaz, siler.
+    const iska = tur(vurur, () => 0.01);
+    expect(iska.events.some((e) => e.type === 'attack_resolved' && !e.hit)).toBe(true);
+    expect(iska.state.combatants.E!.hp).toBe(200);
+    expect(iska.state.combatants.P!.kilitTur).toBeUndefined();
     const eski = tur(tur(tur(sahne(172, kapali, {}, 'E')).state).state).state.combatants.E!;
     expect(eski.kilitTur ?? eski.kilitBas).toBeUndefined();
   });

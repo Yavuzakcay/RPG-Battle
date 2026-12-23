@@ -6,7 +6,7 @@ import { kabukIzi } from './elmasKabuk';
 import { omegaYzOn } from './omegaYzSurum';
 import { s161On } from './s161Surum';
 import { yzBagisikOn } from './yzBagisikSurum';
-import { kilitSay } from './kilitSayaci';
+import { kilitDenedi, kilitSay } from './kilitSayaci';
 import { submerged } from './underwaterCore';
 import { dalisSpec } from './dalisCore';
 import { b94On, weaponBase } from './b94Surum';
@@ -459,7 +459,7 @@ function kapiBase(map: NonNullable<BattleState['map']>, stage: KapiKademe): Kapi
 }
 
 export function applyEvent(state: BattleState, event: BattleEvent): BattleState {
-  return syncKarar101(state, syncGroupCarry(syncUnconsciousProne(state, applyEventCore(state, event)), event), event);
+  return kilitDenedi(syncKarar101(state, syncGroupCarry(syncUnconsciousProne(state, applyEventCore(state, event)), event), event), event);
 }
 
 /**

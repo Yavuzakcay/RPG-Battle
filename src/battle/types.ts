@@ -1049,7 +1049,7 @@ export interface Combatant {
   /** YZ-DONUK-HAVA (173+, yalnız yapay zekâ): art arda düşmana hasar veremediği ve yaklaşamadığı tur sayısı (reducer `turn_ended`, `kilitSayaci.ts`; olay yok). */
   kilitTur?: number;
   /** YZ-DONUK-HAVA (173+): turunun başındaki ölçüm: karşı tarafın can toplamı ve en yakınına uzaklık (tur sonunda silinir). */
-  kilitBas?: { can: number; yakin: number };
+  kilitBas?: { can: number; yakin: number; /** Bu tur bir düşmana saldırı zarı atıldı ya da kurtarma attırıldı. */ denedi?: true };
   senses?: { blindsight?: number; truesight?: number; tremorsense?: number };
   /** Kuyruk 19: içinde bulunduğu auranın verdiği dirençler (Aura of Life; reducer `syncAuras`). */
   auraResist?: string[];

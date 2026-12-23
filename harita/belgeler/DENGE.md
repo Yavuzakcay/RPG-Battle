@@ -8,13 +8,24 @@ Parti (15. seviye) + 2 Ice Devil, tohum 1–20, tur sınırı 40. Komut: `npx vi
 
 | Parti, harita | Bitmeyen: önce (172) | yalnız motor düzeltmesi | sonra (173) | Boş tur: önce → sonra | Parti kazandı: önce → sonra |
 |---|---:|---:|---:|---|---|
-| standart, Çöl | 20/20 | 11/20 | 1/20 | %62,0 → %4,9 | 0 → 18 |
+| standart, Çöl | 20/20 | 11/20 | 1/20 | %62,0 → %5,5 | 0 → 18 |
 | standart, Kale | 19/20 | 15/20 | 1/20 | %71,4 → %4,2 | 1 → 19 |
-| büyücü, Çöl | 3/20 | 1/20 | 0/20 | %36,5 → %2,7 | 17 → 20 |
+| büyücü, Çöl | 3/20 | 1/20 | 0/20 | %36,5 → %2,6 | 17 → 20 |
 | büyücü, Kale | 8/20 | 0/20 | 0/20 | %34,1 → %2,2 | 12 → 20 |
 
-- Kalan iki savaş (Çöl 14, Kale 15) kilit değil: herkes her tur hamle yapıyor, Ice Devil duvarını yeniden kurdukça panel kırma uzuyor.
-- Karar süresi (Kale, büyücü partisi, 3 savaş): ortalama 34,7 → 35,9 ms, p95 124 → 128 ms, karar imzası aynı (`a863899b`); fark ölçüm gürültüsü. Kilitli yaratığın kararı ortalama 15–29 ms, en çok 250 ms.
+- Kalan iki savaş (Çöl 20, Kale 15): duvar kilidi değil. Kale 15'te Ice Devil duvarını yeniden kurdukça panel kırma uzuyor. Çöl 20'de son ayakta kalan Tavi ile bir Ice Devil birbirini karşılıklı itiyor (itme döngüsü, bu görevin konusu değil).
+- **Sıradan savaş, 173 ↔ 171** (duvarsız; Çöl, Kale, Mağara, Orman × standart parti, 5. seviye × 10 tohum): olay imzası 40 savaşın 39'unda aynı; parti kazanma 29/40 ↔ 29/40, bitmeyen 0 ↔ 0. Ayrılan Orman tohum 8'de kazanan ve tur sayısı aynı.
+  - Sayacın ilk hâli ıskalanan turu da sayıyordu; 2 savaş ayrılıyor, kilit kırıcı 6 savaşta devreye giriyordu. Daraltıldı: düşmana saldırı zarı atılan ya da kurtarma attırılan tur sayacı siler. Şimdi kilit kırıcı 2 savaşta (Çöl 8, Orman 8), `olumculYol` hiçbirinde devreye girmiyor.
+  - Bu iki savaşta neden ıskalama değil: yaratık iki turunu iyileştirmeyle ya da yakalamadan kurtulmaya çalışarak geçirmiş.
+  - 5 ft ızgarada (Çöl, Orman) 20 savaşın 20'si aynı; `olumculYol` 1 savaşta (Orman 7) devreye girdi, sonuç aynı.
+- **Karar süresi** (Kale, büyücü partisi, 3 savaş, 765 karar, 171 → 173, karar imzası aynı `a863899b`):
+
+| | Bu makine (ms) | Telefon tahmini, ×4 (ms) | Sınır |
+|---|---|---|---|
+| Ortalama | 36,0 → 35,1 | 144 → 140 | ≤ 250, tutuyor |
+| En uzun | 1503 → 1512 | 6010 → 6050 | ≤ 1500, **tutmuyor** (171'de de) |
+
+  Sınırı 765 kararın 5'i aşıyor, iki sürümde de. En uzunu Vex'in 1. turdaki büyü kararı.
 - Atalet kadrosu bu ölçümde yok; Mahşer oturumu birleşince yeniden ölçecek.
 
 ## Not: YZ-BAGISIKLIK (2026-12-22, kural sürümü 170) — boş saldırı bitti, Kara Malek kilidi AÇILMADI
