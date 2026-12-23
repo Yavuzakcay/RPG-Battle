@@ -10,7 +10,7 @@
         { "canEk": 168, "faz2Can": "20d10", "efsaneviCarpan": 1, "hedef": 50, "kosullu": 71 },
         { "canEk": 168, "faz2Can": "20d10", "efsaneviCarpan": 1, "hedef": 40, "kosullu": 80 },
         { "canEk": 168, "faz2Can": "20d10", "efsaneviCarpan": 1, "hedef": 30, "kosullu": 75 },
-        { "canEk": 100, "faz2Can": "20d10", "efsaneviCarpan": 1, "hedef": 20, "kosullu": 20, "dinlenme": true }
+        { "canEk": 300, "faz2Can": "20d10", "efsaneviCarpan": 1, "hedef": 20, "kosullu": 20, "dinlenme": true }
       ]
     },
     "malek-dinlenmesiz": {
@@ -22,7 +22,7 @@
         { "canEk": 1, "faz2Can": "1d4", "efsaneviCarpan": 0.1, "enYuksekBuyu": 5, "hedef": 50, "kosullu": 71 },
         { "canEk": 1, "faz2Can": "1d4", "efsaneviCarpan": 0.1, "enYuksekBuyu": 4, "hedef": 40, "kosullu": 80 },
         { "canEk": 1, "faz2Can": "1d4", "efsaneviCarpan": 0.1, "enYuksekBuyu": 3, "hedef": 30, "kosullu": 75 },
-        { "canEk": 100, "faz2Can": "20d10", "efsaneviCarpan": 1, "hedef": 20, "kosullu": 20, "dinlenme": true }
+        { "canEk": 300, "faz2Can": "20d10", "efsaneviCarpan": 1, "hedef": 20, "kosullu": 20, "dinlenme": true }
       ]
     }
   }
