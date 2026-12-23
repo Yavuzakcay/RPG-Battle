@@ -21,6 +21,8 @@ import { SECENEK_ADI } from '../battle/girdapSurum';
 import { hpModeFor, hpPhrase } from './hpVisibility';
 import terrainTable from '../../data/arazi-buyu-etkileri.json';
 import { saveWhyParts } from './reasons';
+import { homeSide } from '../battle/allegiance';
+import { TARAF_KILIDI_LABEL } from '../battle/tarafKilidiSurum';
 import { DODGE_SAVE_SUFFIX, MIND_SAVE_LABEL, mindPowerName } from '../battle/zihinCore';
 
 /** Görev MORA-GUC-ADI: zihin atlama gücünün görünen adı (profil `ad`, yoksa arayüz varsayılanı). */
@@ -30,6 +32,12 @@ function mindName(state: BattleState, jumperId: string): string {
 /** Save etiketinin gösterimi: zihin atlama save'i gücün adıyla, boş beden kaçınması dile göre (olay etiketi değişmez). */
 function saveLabel(state: BattleState, e: Extract<BattleEvent, { type: 'save_resolved' }>): string {
   if (e.label === MIND_SAVE_LABEL) return mindName(state, e.actorId);
+  // Görev TARAF-KILIDI (175+): neden yeniden kurtarma atıldığı aynı satırda.
+  if (e.label.startsWith(TARAF_KILIDI_LABEL)) {
+    const ad = e.label.slice(TARAF_KILIDI_LABEL.length);
+    const c = state.combatants[e.targetId];
+    return t().log.tarafKilidi(ad === MIND_SAVE_LABEL ? mindName(state, e.actorId) : eventAttackName(state, e.actorId, ad), !!c && homeSide(c) === 'party');
+  }
   if (e.label.endsWith(DODGE_SAVE_SUFFIX)) return `${e.label.slice(0, -DODGE_SAVE_SUFFIX.length)}: ${t().battle.zihin.dodge}`;
   return eventAttackName(state, e.actorId, e.label);
 }
