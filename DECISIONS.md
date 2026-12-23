@@ -2,6 +2,18 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## SANCTUARY-MENZIL: geçersiz saldırı korumaya ulaşmaz (2026-12-23; kural sürümü 174, kayıt sürümü 44 aynı)
+
+- **Belirti:** Sanctuary türü korumada (SRD Sanctuary, Fettan'ın Taçlı Dokunulmazlık'ı) WIS kurtarması menzil denetiminden önce atılıyordu. Yapay zekânın kuru denemesinde menzil dışı saldırı korumaya takılıp "geçerli" görünüyor, gerçek hamle reddediliyor, tur boşa gidiyordu.
+- **Düzeltme (174+):** korunan hedefe yönelen komut önce sabit zarla kuru çalıştırılır; menzil, erişim, görüş ya da başka bir nedenle geçersizse zar atılmadan aynı nedenle reddedilir (`wards.ts` `sanctuaryCheck` `ret`, tek çağıran `commands.ts` `executeBase`). Korumanın kendisi (WIS kurtarması, yeni hedef, boşa gitme) aynı.
+- **Yan sonuç:** menzil dışındaki korunana saldırıp kurtarmayı kaçırarak saldırıyı yakındaki başkasına kaydırmak ve menzil dışı büyüde slotu boşa harcamak da kalktı.
+- **Korumayı soran yollar:** `attack` (Haste'in ek saldırısı dahil), `offhand_attack`, `bonus_strike`, `monster_attack`, `multiattack`, hedefli zararlı `cast_spell`. Hepsi düzeldi.
+- **Korumayı hiç sormayan yollar (değiştirilmedi, kullanıcı kararı bekliyor):** `horde_breaker` (listede var ama eylem harcamadığı için denetim atlanıyor), canavar yeteneği (`monster_ability`), Hazırla salması, fırsat saldırısı, itme ve yakalama. Bunlarda menzil sorunu yok; eksik olan korumanın kendisi.
+- **Ölçüm** (`harita/belgeler/DENGE.md`): sıradan savaşta 174 ↔ 173, 60 savaşın 60'ı aynı. Fettan kadrosu, 30 savaş: bitmeyen 1 → 0, reddedilen hamle 58 → 0, parti galibiyeti 1 → 10 (%33; hedef %5–15). Kadro yeniden ayar ister; bu işte ayar yok.
+- **Son üye taraf değiştirince savaş bitmiyor (yalnız inceleme, uygulanmadı):** `winnerOf` Dominate/Charm Person altındaki yaratığı asıl tarafında ayakta sayar, ama yapay zekâ onu dost görür: saldıracak kimse yok, iki taraf da turunu boş geçer. İki yönde de oluyor. Dominate Person en çok 1 dakika (10 tur) sürdüğü için savaş sonra devam ediyor; Charm Person 1 saat sürdüğü için 30 turda bitmiyor. Ele geçirilmiş beden ve zihin atlamanın konağı aynı işlevde zaten tarafını ayakta tutmuyor. Öneri: Dominate/Charm Person için de aynı kural (yeni sürüm); kılık değiştirme (`sahteDost`) hariç kalır. Karar bekliyor.
+- **Sürüm:** 172 Malek işine ayrılmış. 173 ve altı aynen; Çöl, Kale, Mağara, Orman'da 160–173 imzaları (5 ft ve 3 ft, 112 imza) altınla aynı.
+- **Doğrulama:** typecheck; `src/battle/sanctuaryMenzil174.test.ts`, koruma, yapay zekâ, paket, oda, kayıt sürümü ve modül başlatma testleri; build (ana parça 467,22 kB / 500); check:harita 166/166; check:ses 15 kontrol, 0 hata. Tam `npm test` çalıştırılmadı.
+
 ## MAHSER-YOL-A PR3b: yedi iblis kadrosu (2026-12-23; kural sürümü 173 ve kayıt sürümü 44 aynı; ölçümler 170'te)
 
 - **Kapsam (kullanıcı kararı):** Haris, Hasid, Gazab, Atalet, Semiz, Fettan, Cebin kâğıt boss oldu (`data/kagit-dusmanlar.json`); her kadroda üç SRD refakatçisi, en güçlüsü Balor, ve bir hayvan. Hodbin tek savaşır (+150 can, turda 1 efsanevi vuruş). Melekler ve Yavuz'un yeni kadrosu sıradaki PR'da.
@@ -17,6 +29,7 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Süre sınırı:** Cebin ≈315 ms ortalamayla (tahmin, yavaş makine; sınır 250) işaretli. Atalet'inki de aşıyor, 173'ten sonra yeniden ölçülecek.
 - **Görsel:** yedi jeton `boss-gorsel.json` `mahser` bölümünden bağlandı, dosyalara dokunulmadı; galeri "bağlanmamış" sayısı 66 − 7 = 59.
 - **Doğrulama:** typecheck, 1114 ilgili test, build (ana parça 467,22 kB / 500). Tam `npm test` çalıştırılmadı; `check:harita` 166/166, `check:ses` 15/15.
+
 ## GECMIS-YETIM: kıtadan bağımsız yeni geçmiş Yetim (2026-12-23; yalnız veri ve metin, kural ve kayıt sürümü değişmedi)
 
 - **Yeni geçmiş (kullanıcı):** Yetim / Orphan (`yetim`, özgün, 14. geçmiş): DEX/CON/CHA, Skilled, Insight + Stealth, Cook's Utensils. Metinler ve hizalanma satırı kullanıcının verdiği gibi.
