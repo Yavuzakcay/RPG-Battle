@@ -10,6 +10,7 @@ export function katkiSayaci() {
   const birim = new Map<string, Birim>();
   let savas = 0, toplamTur = 0, ilkTur = Infinity, kilit = 0;
   const yarimlar: string[] = [];
+  const yenilgiler: number[] = [];
   let sahne: { ids: Map<string, { ad: string; son: number; dustu: boolean }>; tur: number; kilit: boolean; yarim: string | null } | null = null;
   const al = (ad: string): Birim => { let b = birim.get(ad); if (!b) { b = { hasar: 0, tur: 0, dusen: 0 }; birim.set(ad, b); } return b; };
   const kapat = () => {
@@ -44,9 +45,11 @@ export function katkiSayaci() {
       const src = kim ? sonra.combatants[kim] ?? once.combatants[kim] : undefined;
       al(src ? (src.side === 'party' ? '(parti kendi)' : src.monsterId && !src.bossProfil ? src.monsterId : src.name) : '(kaynaksız)').hasar += e.appliedDamage;
     }
+    // Partinin düştüğü tur (yenilgiyle biten savaşta son tur).
+    if (sonra.status === 'finished' && !Object.values(sonra.combatants).some((c) => c.hp > 0 && c.side === 'party' && !c.summon)) yenilgiler.push(sonra.round);
     if (sonra.status === 'finished') { kapat(); ilkTur = Infinity; }
   };
-  /** Birim başına satır: `  KATKI <ad>|<toplam hasar>|<ayakta kaldığı tur toplamı>|<düştüğü savaş>|<savaş>|<savaş turu toplamı>` (parçalar toplanabilir); `KILIT <n>`: n savaş son parti üyesi taraf değiştirdiği için bitmedi. */
-  const satirlar = (): string[] => { kapat(); return [...birim].sort((a, b) => b[1].hasar - a[1].hasar).map(([ad, b]) => `  KATKI ${ad}|${b.hasar}|${b.tur}|${b.dusen}|${savas}|${toplamTur}`).concat(kilit ? [`  KILIT ${kilit}`] : [], yarimlar.map((y) => `  YARIM ${y}`)); };
+  /** Birim başına satır: `  KATKI <ad>|<toplam hasar>|<ayakta kaldığı tur toplamı>|<düştüğü savaş>|<savaş>|<savaş turu toplamı>` (parçalar toplanabilir); `YENILGI <tur,…>`: partinin düştüğü turlar; `KILIT <n>`: n savaş son parti üyesi taraf değiştirdiği için bitmedi. */
+  const satirlar = (): string[] => { kapat(); return [...birim].sort((a, b) => b[1].hasar - a[1].hasar).map(([ad, b]) => `  KATKI ${ad}|${b.hasar}|${b.tur}|${b.dusen}|${savas}|${toplamTur}`).concat(yenilgiler.length ? [`  YENILGI ${yenilgiler.join(',')}`] : [], kilit ? [`  KILIT ${kilit}`] : [], yarimlar.map((y) => `  YARIM ${y}`)); };
   return { gozle, satirlar };
 }
