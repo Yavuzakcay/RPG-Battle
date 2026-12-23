@@ -250,7 +250,7 @@
   "iblis-cebin": {
    "dosya": "boss/iblis-cebin.webp",
    "kaynak": "iblis-cebin.jpg",
-   "bagli": false,
+   "bagli": true,
    "boyut": [
     512,
     512

@@ -370,8 +370,8 @@ const UCLAR: Array<[string, string]> = [['zafer-yemini', 'kefaret-yemini'], ['th
 describe('HIZALANMA-8EKSEN', () => {
   type Row = { eksenler: number[]; gerekce: { tr: string; en: string }; gerekceDuzen: { tr: string; en: string } };
   const D = tablo as unknown as Record<string, Record<string, Row>>;
-  it('veri: 12 sınıf, 13 geçmiş, 121 alt sınıf, 10 ırk, 41 alt soy; satırda 12 değer ±100, grup ortalamaları çift tam sayı, TR + EN gerekçe', () => {
-    expect(['sinif', 'gecmis', 'altSinif', 'irk', 'altSoy'].map((k) => Object.keys(D[k]!).length)).toEqual([12, 13, 121, 10, 41]);
+  it('veri: 12 sınıf, 14 geçmiş, 121 alt sınıf, 10 ırk, 41 alt soy; satırda 12 değer ±100, grup ortalamaları çift tam sayı, TR + EN gerekçe', () => {
+    expect(['sinif', 'gecmis', 'altSinif', 'irk', 'altSoy'].map((k) => Object.keys(D[k]!).length)).toEqual([12, 14, 121, 10, 41]);
     expect((tablo as { sira: string[] }).sira).toEqual([...EKSENLER]);
     expect(ALIGN.eksenler.map((x) => x.id)).toEqual([...EKSENLER]);
     for (const k of ['sinif', 'gecmis', 'altSinif', 'irk', 'altSoy']) for (const [id, r] of Object.entries(D[k]!)) {
@@ -392,7 +392,7 @@ describe('HIZALANMA-8EKSEN', () => {
       tuccar: [6, 6, -18, 15, -3, -25, -3, -3, 26, -3, -3, -3], denizci: [-54, -6, 18, 10, 2, 2, 2, 2, 2, -15, 2, 46],
       'gezgin-ozan': [-40, -30, -5, -5, 30, 5, 5, 5, 5, 5, -15, 5], 'sifaci-yardimcisi': [0, -1, 26, -1, 13, 35, 13, 50, 13, 13, 13, 13],
       'avci-izci': [11, 11, -20, -26, -4, -20, -4, -8, -5, -5, -5, -5], soylu: [52, 39, 7, 6, -15, 24, 2, 2, 1, 1, 1, 1],
-      'akhalat-korsani': [-30, 0, 25, 10, 0, -15, 0, 0, 0, 0, 0, 0],
+      'akhalat-korsani': [-30, 0, 25, 10, 0, -15, 0, 0, 0, 0, 0, 0], yetim: [-10, -5, 0, -20, 20, 5, -15, 20, 10, -10, 0, 10],
     });
     // Her geçmişin satırı var, satırı olmayan geçmiş yok.
     expect(Object.keys(D.gecmis!)).toEqual((backgrounds as unknown as { backgrounds: Array<{ id: string }> }).backgrounds.map((b) => b.id));
