@@ -1,5 +1,5 @@
 {
-  "note": "Görev G1: SRD 5.2.1 geçmişleri (Character Origins > Background Descriptions, s. 83; ayrıştırılmış kayıt data/srd/backgrounds.json). Yetenekler: bu üçünden birine +2 ve birine +1 ya da üçüne +1 (en çok 20). Köken feat'i geçmişten gelir; Magic Initiate büyü listesi featList. Alet yetkinliği yalnızca metin. Kuyruk 42: SRD'nin 4 geçmişine ek 9 özgün geçmiş (dokuzuncusu Korsan, GECMIS-GUNCELLE) (`ozgun: true`, SRD kaydı yok; kural yapısı SRD 5.2.1 geçmiş kuralıyla aynı: üç yetenek, bir köken feat'i SRD listesinden, iki beceri, bir SRD aleti). Serüven kıtalarına bağlı (`kita`).",
+  "note": "Görev G1: SRD 5.2.1 geçmişleri (Character Origins > Background Descriptions, s. 83; ayrıştırılmış kayıt data/srd/backgrounds.json). Yetenekler: bu üçünden birine +2 ve birine +1 ya da üçüne +1 (en çok 20). Köken feat'i geçmişten gelir; Magic Initiate büyü listesi featList. Alet yetkinliği yalnızca metin. Kuyruk 42: SRD'nin 4 geçmişine ek 10 özgün geçmiş (dokuzuncusu Korsan, GECMIS-GUNCELLE; onuncusu Yetim, GECMIS-YETIM) (`ozgun: true`, SRD kaydı yok; kural yapısı SRD 5.2.1 geçmiş kuralıyla aynı: üç yetenek, bir köken feat'i SRD listesinden, iki beceri, bir SRD aleti). Serüven kıtalarına bağlı (`kita`; Yetim'de yok: kıtadan bağımsız).",
   "backgrounds": [
     {
       "id": "acolyte",
@@ -352,6 +352,32 @@
       "summary": {
         "tr": "Akhalat'a kayıtlı bir gemide, kuralları, payları ve sözleşmesiyle örgütlü bir tayfada çalıştın. Kayıtsız gemiler senin gibilerin hedefi. Güç, Çeviklik ya da Karizma artar; Savage Attacker; Gözdağı ve Akrobasi.",
         "en": "You worked aboard a ship registered to Akhalat, in an organized crew with its own rules, shares and contract. Unregistered ships are the prey of your kind. Raises Strength, Dexterity or Charisma; Savage Attacker; Intimidation and Acrobatics."
+      }
+    },
+    {
+      "id": "yetim",
+      "ozgun": true,
+      "name": {
+        "tr": "Yetim",
+        "en": "Orphan"
+      },
+      "abilities": [
+        "dex",
+        "con",
+        "cha"
+      ],
+      "feat": "skilled",
+      "skills": [
+        "insight",
+        "stealth"
+      ],
+      "tool": {
+        "tr": "Aşçı takımı (Cook's Utensils)",
+        "en": "Cook's Utensils"
+      },
+      "summary": {
+        "tr": "Ana babanı küçükken yitirdin; bir şifahanenin avlusunda, sokakta ya da seni yanına alan bir evde büyüdün. Sofranın da sevginin de azıyla yetindin; insanı okumayı erken öğrendin. Çeviklik, Dayanıklılık ya da Karizma artar; Skilled; Sezgi ve Gizlilik.",
+        "en": "You lost your parents young and grew up in an infirmary yard, on the street, or in a household that took you in. You made do with little food and little affection, and learned early to read people. Raises Dexterity, Constitution or Charisma; Skilled; Insight and Stealth."
       }
     }
   ]

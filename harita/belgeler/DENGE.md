@@ -64,6 +64,32 @@ Parti (15. seviye) + 2 Ice Devil, tohum 1–20, tur sınırı 40. Komut: `npx vi
 - **Zincirin sonunda Kara** (yalnız bilgi, altıyı geçen 30 parti): dinlenmeden 0/30; bir uzun dinlenmeyle 5/30 (geçenlerin %17'si, bütün zincirlerin %5'i).
 - Kurulum yalnız ölçüm aracında; zincir oyuna bağlanırken uygulanacak.
 
+## MAHSER-YOL-A PR3b: yedi iblis kadrosu ve Hodbin (2026-12-23; kural sürümü 170)
+
+100 tohum (1–100), Normal, 4 kişilik 20. seviye parti (`k18-fighter`), Açık Buzul; hedef parti kazanması %5–15. "Tek başına" 50 tohum. Bitmeyen savaş kayıp sayılır. Süre: bossun kararları,
+telefon tahmini (ort. / en uzun ms; sınır 250 / 1500), boş makinede; bu makine ilk pilot ölçümündekinden ≈1,5 kat yavaş.
+
+| Boss | Ayar | Parti kazandı | Boss tek başına | Bitmeyen | Ort. tur | Bossun hasar payı | Balor'un payı | Öbür refakatçiler | Bossun düştüğü savaş | Karar süresi |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Hodbin | +150 can, 20. sv, turda 1 efsanevi vuruş | **%4** ⚠ hedefin altında | – | 0 | 10,6 | %100 | – | – | 4 | 235 / 1425 |
+| Haris | −130 can, 20. sv | **%12** | %88 | 1 | 9,9 | %49 | %30 | Horned Devil %15, Glabrezu %5, Griffon %2 | 12 | 230 / 992 |
+| Hasid | −150 can, 18. sv | **%12** | %84 | 0 | 7,7 | %41 | %38 | Spirit Naga %10, Rakshasa %9, Swarm of Venomous Snakes %1 | 12 | 210 / 1097 |
+| Gazab | −200 can, 12. sv | **%10** | %100 | 0 | 7,4 | %44 | %34 | Horned Devil %13, Vrock %7, Minotaur of Baphomet %2 | 10 | 111 / 750 |
+| Semiz | −200 can, 11. sv | **%5** | %100 | 0 | 6,4 | %45 | %31 | Nalfeshnee %17, Hezrou %6, Wereboar %1 | 5 | 112 / 1369 |
+| Fettan | −200 can, 16. sv | **%8** | %66 | 5 | 17,1 | %55 | %30 | Erinyes %12, Chain Devil %3, Harpy %0 | 10 | 189 / 1243 |
+| Cebin | −200 can, 11. sv, kabuk 8 | **%6** | %100 | 0 | 6,0 | %49 | %32 | Bone Devil %10, Bulette %6, Barbed Devil %2 | 6 | ≈315 / 1350 ⚠ |
+| Atalet | −200 can, 11. sv | ölçüm geçici: donuk hava, 173'ten sonra yeniden ölçülecek | %100 | 16/30 | – | – | – | – | – | 377 / 2014 ⚠ |
+
+- **Hodbin** %4 ile hedefin 1 puan altında kabul edildi (kullanıcı kararı).
+- **Atalet:** 2. ayar turunda (30 tohum) 30 savaşın 16'sı bitmedi. Kırılan Wall of Ice panelinin yerindeki donuk hava motorda hâlâ duvar sayılıyor (`movement.ts` `solidWallAt`); düzeltme 173'te, ayrı işte. O zamana dek oran geçerli değil.
+- **Cebin'in Elmas Kabuğu 10 → 8** (kullanıcı onayı): sıfırlanan isabet eşik 10'da %60 (225/378), 8'de %24 (93/383); 24'er savaş. Eşik 10'da kadro %9'du (100 tohum); can ve seviye değişmedi.
+- **Fettan'ın bitmeyen savaşları: "Sanctuary menzil körlüğü"** (genel yapay zekâ hatası, düzeltilmedi). Taçlı Dokunulmazlık'ın koruma kurtarması menzil denetiminden önce atılır (`commands.ts` `sanctuaryCheck`); yapay zekânın kuru
+  denemesinde korumaya takılan menzil dışı saldırı geçerli görünür, gerçek hamle reddedilir ve tur boşa gider (tohum 82: Sela 75 ft'ten Rapier seçiyor, Shortbow'u var). Parti olduğundan zayıf oynar.
+- **Cebin'in süresi tahmindir:** kabuk 10'ken 266 / 1156 ölçüldü; kabuk 8 aynı koşulda (sırayla, ikişer kez) ortalamayı %18, en uzunu %15 uzattı. Doğrudan ölçüm 466–660 / 1556–2307 verdi, ama o sırada makine Hodbin'de de
+  ≈1,4 kat daha yavaştı (235 → 326–344). 171'in etkisi yok (170'li ağaçta aynı). Atalet'in süresi de bu yavaş hâlde ve kilitli savaşlarda alındı.
+- **Harpy** (Fettan'ın hayvanı) 100 savaşın 100'ünde düşüyor, hasar payı %0; değiştirilmedi (kullanıcı kararı).
+- **Genel gözlem:** Charm Person partinin son ayaktaki üyesini taraf değiştirince savaş bitmiyor (Atalet'te 1/30): saldıracak kimse kalmıyor. Motor kuralı, dokunulmadı.
+
 ## Not: YZ-BAGISIKLIK (2026-12-22, kural sürümü 170) — boş saldırı bitti, Kara Malek kilidi AÇILMADI
 
 Kara Malek (`malek-kara`), `boss-hedef-buyulu`, Çöl gündüz (3 ft), Normal, tohum 1–20, tur sınırı 40. Aynı veri, yalnız kural sürümü farklı.
