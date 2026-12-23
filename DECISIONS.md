@@ -2,6 +2,16 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## GECMIS-YETIM: kıtadan bağımsız yeni geçmiş Yetim (2026-12-23; yalnız veri ve metin, kural ve kayıt sürümü değişmedi)
+
+- **Yeni geçmiş (kullanıcı):** Yetim / Orphan (`yetim`, özgün, 14. geçmiş): DEX/CON/CHA, Skilled, Insight + Stealth, Cook's Utensils. Metinler ve hizalanma satırı kullanıcının verdiği gibi.
+- **Kıta yok (kullanıcı kararı):** Yetim her yerden olabilir, `kita` yazılmadı. Alan tipte zaten isteğe bağlıydı (SRD geçmişlerinde de yok). Kodda `kita`yı okuyan, ona göre süzen ya da
+  sıralayan yer yok; Serüven başlangıcı ırktan gelir (`irkBaslangic`). İleride kıtaya göre süzen bir liste yazılırsa kıtasız geçmişi hep gösterir (`src/rules/backgrounds.ts` notu).
+- **Öneri aynı:** oluşturucunun önerdiği geçmişler dört SRD geçmişi (`data/onerilen-baslangic.json` `adaylar`); özgün geçmişler orada yok, Yetim de eklenmedi.
+- **Kayıtlı karakter:** başlangıcı aynen kalır (`sameSources`, 14 geçmişte sınanır).
+- **Dağılım (72.618 kombinasyon, ×0,7; yalnız rapor):** True Neutral %25,8 → %26,1; en az bir ekseni ±100 başlayan %5,6 → %5,4. Dokuz etiketin hepsi görülüyor (en az Lawful Evil, %1,0).
+- **Doğrulama:** typecheck, ilgili 30 test dosyası (362 test) ve build geçti; `check:harita` 166/166 (v1 92, v2 74), `check:ses` 15/15. Tam `npm test` çalıştırılmadı.
+
 ## YZ-DONUK-HAVA: donuk hava duvar değildir, yapay zekânın kilit kırıcısı (2026-12-23; kural sürümü 173, kayıt sürümü 44 aynı)
 
 - **Belirti:** Wall of Ice kuran yaratıkla (Ice Devil) savaşlar 40 turda bitmiyordu; iki taraf da turunu boş geçiyordu.
