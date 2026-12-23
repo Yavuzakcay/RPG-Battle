@@ -2109,20 +2109,244 @@
       "mahser": true
     },
     {
+      "id": "mahser-yalin",
+      "ad": "Mahşer: Yalın kadrosu (boss + 3 göksel)",
+      "senaryo": "k29-buzul-acik",
+      "seviye": 20,
+      "normal": {
+        "kagit:yalin": 1,
+        "unicorn": 1,
+        "deva": 1,
+        "sphinx-of-lore": 1
+      },
+      "kolay": {
+        "kagit:yalin": 1,
+        "unicorn": 1,
+        "deva": 1,
+        "sphinx-of-lore": 1
+      },
+      "mahser": true
+    },
+    {
+      "id": "mahser-yalin-tek",
+      "ad": "Mahşer: Yalın tek başına",
+      "senaryo": "k29-buzul-acik",
+      "seviye": 20,
+      "normal": {
+        "kagit:yalin": 1
+      },
+      "kolay": {
+        "kagit:yalin": 1
+      },
+      "mahser": true
+    },
+    {
+      "id": "mahser-armagan",
+      "ad": "Mahşer: Armağan kadrosu (boss + 3 göksel)",
+      "senaryo": "k29-buzul-acik",
+      "seviye": 20,
+      "normal": {
+        "kagit:armagan": 1,
+        "unicorn": 1,
+        "sphinx-of-lore": 1,
+        "deva": 1
+      },
+      "kolay": {
+        "kagit:armagan": 1,
+        "unicorn": 1,
+        "sphinx-of-lore": 1,
+        "deva": 1
+      },
+      "mahser": true
+    },
+    {
+      "id": "mahser-armagan-tek",
+      "ad": "Mahşer: Armağan tek başına",
+      "senaryo": "k29-buzul-acik",
+      "seviye": 20,
+      "normal": {
+        "kagit:armagan": 1
+      },
+      "kolay": {
+        "kagit:armagan": 1
+      },
+      "mahser": true
+    },
+    {
+      "id": "mahser-candan",
+      "ad": "Mahşer: Candan kadrosu (boss + 3 göksel)",
+      "senaryo": "k29-buzul-acik",
+      "seviye": 20,
+      "normal": {
+        "kagit:candan": 1,
+        "couatl": 1,
+        "deva": 1,
+        "planetar": 1
+      },
+      "kolay": {
+        "kagit:candan": 1,
+        "couatl": 1,
+        "deva": 1,
+        "planetar": 1
+      },
+      "mahser": true
+    },
+    {
+      "id": "mahser-candan-tek",
+      "ad": "Mahşer: Candan tek başına",
+      "senaryo": "k29-buzul-acik",
+      "seviye": 20,
+      "normal": {
+        "kagit:candan": 1
+      },
+      "kolay": {
+        "kagit:candan": 1
+      },
+      "mahser": true
+    },
+    {
+      "id": "mahser-rafet",
+      "ad": "Mahşer: Rafet kadrosu (boss + 3 göksel)",
+      "senaryo": "k29-buzul-acik",
+      "seviye": 20,
+      "normal": {
+        "kagit:rafet": 1,
+        "unicorn": 1,
+        "deva": 1,
+        "sphinx-of-lore": 1
+      },
+      "kolay": {
+        "kagit:rafet": 1,
+        "unicorn": 1,
+        "deva": 1,
+        "sphinx-of-lore": 1
+      },
+      "mahser": true
+    },
+    {
+      "id": "mahser-rafet-tek",
+      "ad": "Mahşer: Rafet tek başına",
+      "senaryo": "k29-buzul-acik",
+      "seviye": 20,
+      "normal": {
+        "kagit:rafet": 1
+      },
+      "kolay": {
+        "kagit:rafet": 1
+      },
+      "mahser": true
+    },
+    {
+      "id": "mahser-mahir",
+      "ad": "Mahşer: Mahir kadrosu (boss + 3 göksel)",
+      "senaryo": "k29-buzul-acik",
+      "seviye": 20,
+      "normal": {
+        "kagit:mahir": 1,
+        "couatl": 1,
+        "deva": 1,
+        "sphinx-of-valor": 1
+      },
+      "kolay": {
+        "kagit:mahir": 1,
+        "couatl": 1,
+        "deva": 1,
+        "sphinx-of-valor": 1
+      },
+      "mahser": true
+    },
+    {
+      "id": "mahser-mahir-tek",
+      "ad": "Mahşer: Mahir tek başına",
+      "senaryo": "k29-buzul-acik",
+      "seviye": 20,
+      "normal": {
+        "kagit:mahir": 1
+      },
+      "kolay": {
+        "kagit:mahir": 1
+      },
+      "mahser": true
+    },
+    {
+      "id": "mahser-mutedil",
+      "ad": "Mahşer: Mutedil kadrosu (boss + 3 göksel)",
+      "senaryo": "k29-buzul-acik",
+      "seviye": 20,
+      "normal": {
+        "kagit:mutedil": 1,
+        "couatl": 1,
+        "sphinx-of-lore": 1,
+        "planetar": 1
+      },
+      "kolay": {
+        "kagit:mutedil": 1,
+        "couatl": 1,
+        "sphinx-of-lore": 1,
+        "planetar": 1
+      },
+      "mahser": true
+    },
+    {
+      "id": "mahser-mutedil-tek",
+      "ad": "Mahşer: Mutedil tek başına",
+      "senaryo": "k29-buzul-acik",
+      "seviye": 20,
+      "normal": {
+        "kagit:mutedil": 1
+      },
+      "kolay": {
+        "kagit:mutedil": 1
+      },
+      "mahser": true
+    },
+    {
+      "id": "mahser-duru",
+      "ad": "Mahşer: Duru kadrosu (boss + 3 göksel)",
+      "senaryo": "k29-buzul-acik",
+      "seviye": 20,
+      "normal": {
+        "kagit:duru": 1,
+        "unicorn": 1,
+        "guardian-naga": 1,
+        "planetar": 1
+      },
+      "kolay": {
+        "kagit:duru": 1,
+        "unicorn": 1,
+        "guardian-naga": 1,
+        "planetar": 1
+      },
+      "mahser": true
+    },
+    {
+      "id": "mahser-duru-tek",
+      "ad": "Mahşer: Duru tek başına",
+      "senaryo": "k29-buzul-acik",
+      "seviye": 20,
+      "normal": {
+        "kagit:duru": 1
+      },
+      "kolay": {
+        "kagit:duru": 1
+      },
+      "mahser": true
+    },
+    {
       "id": "mahser-yavuz",
       "ad": "Mahşer: Yavuz kadrosu (boss + 3 göksel)",
       "senaryo": "k29-buzul-acik",
       "seviye": 20,
       "normal": {
         "kagit:yavuz": 1,
-        "sphinx-of-wonder": 1,
         "couatl": 1,
+        "sphinx-of-lore": 1,
         "sphinx-of-valor": 1
       },
       "kolay": {
         "kagit:yavuz": 1,
-        "sphinx-of-wonder": 1,
         "couatl": 1,
+        "sphinx-of-lore": 1,
         "sphinx-of-valor": 1
       },
       "mahser": true
