@@ -801,8 +801,10 @@ const BOSS_GORSEL = fs.existsSync(P('data/boss-gorsel.json')) ? JSON.parse(fs.re
 // MONSTER-BOSS-DENGE: Kadim evre görselleri `kadimEjderha` bölümünden (EJDERHA-ICE-AKTAR'da kesilmişti; artık bağlı).
 const MUCEVHER_GORSEL = { ...(BOSS_GORSEL.mucevher ?? {}), ...(BOSS_GORSEL.kadim ?? {}), ...(BOSS_GORSEL.kadimEjderha ?? {}) };
 for (const d of DEFS) { const dosya = MUCEVHER_GORSEL[d.id]?.dosya; if (dosya && fs.existsSync(P(`public/${dosya}`))) d.avatar = dosya; }
+// TUTSAK-UYKU: uyuyan jeton `boss-gorsel.json` `uyku` bölümünden (yalnız savaşta, uyurken; Dungeondex eşlemesine girmez).
+for (const d of DEFS) { const dosya = BOSS_GORSEL.uyku?.[d.id]?.dosya; if (dosya && fs.existsSync(P(`public/${dosya}`))) d.avatarUyku = dosya; }
 
-const MONSTER_KEYS = ['id', 'name', 'size', 'ac', 'hp', 'speed', 'fly', 'swim', 'avatar', 'abilities', 'saves', 'skills', 'darkvision', 'cr', 'multiattack', 'faz2', 'attacks',
+const MONSTER_KEYS = ['id', 'name', 'size', 'ac', 'hp', 'speed', 'fly', 'swim', 'avatar', 'avatarUyku', 'abilities', 'saves', 'skills', 'darkvision', 'cr', 'multiattack', 'faz2', 'attacks',
   'traits', 'resistances', 'immunities', 'vulnerabilities', 'unsupported', 'creatureType', 'kaynak', 'riders', 'eskiAdlar'];
 const pick = (o, keys) => Object.fromEntries(keys.filter((k) => o[k] !== undefined).map((k) => [k, o[k]]));
 // Görev BOSS-ADLARI-DEX: isteğe bağlı 5. öğe sabit anahtar (ad değişince kimlik değişmez).

@@ -11,7 +11,7 @@ import { SpellComps, componentsInfo } from '../ui/SpellComps';
 import { spellRitual } from '../rules/spellComponents';
 import { eligibleForms, shapeLimits } from '../battle/druid';
 import { eligibleCantrips, invocationKit, invocationSlots, LESSON_FEATS, parseInvocation } from '../rules/invocations';
-import { Suspense, lazy, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { Suspense, lazy, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { armor, classDataLoaded, classes, getClass, items, loadMonsters, monsters, monstersLoaded, races, spells, weapons } from '../data';
 import { classBlurb, featInfo, raceBlurb, raceTraitLines } from '../ui/descriptions';
 import { describeTr } from '../ui/trDesc';
@@ -34,12 +34,12 @@ import { LEVEL_CAP } from '../app/limits';
 import { roomOverlay } from '../oda/active';
 import { alignmentAutoOnly, alignmentEnabled, alignmentRace } from '../app/features';
 import { AlignmentGrid, type AxisEdit } from '../ui/AlignmentGrid';
-import { creationAlignment, groupTotal, shiftAxis, suggestedFor, withShift } from '../rules/alignmentShift';
+import { creationAlignment, pickSquare, suggestedStart, withAxis } from '../rules/alignmentShift';
 import { DiceStep } from '../ui/DiceStep';
 import { RecoBar, RecoProvider, RecoTag, useRecoSets } from './builder/Reco';
 import { applyReco, clearReco } from './builderDefaults';
 import '../app/alignDiceHook';
-import { axesOf, DUZEN_EKSENLERI, ERDEM_EKSENLERI, KATKI_CARPANI, labelOf, migrateAlignment, onSubclassChange, samePoint, squareCenter, squareOf, startContributions, startValue, type Alignment, type Axes, type Bucket, type Contribution, type Eksen } from '../rules/alignment';
+import { KATKI_CARPANI, labelOf, migrateAlignment, onSubclassChange, samePoint, squareCenter, squareOf, startContributions, startValue, type Alignment, type Bucket, type Contribution } from '../rules/alignment';
 import { AWAKENING_OPTIONS, CELESTIAL, type AwakeningOption } from '../rules/celestialData';
 import { classKit, EXPERIMENTAL_FROM, experimentalFrom, gainedFeatures, subclassLevel, subclassesOf } from '../rules/classFeatures';
 import { findSubclass, genderVisible, isOtherClassSubclass, subclassForGender, subclassMissing, subclassPlainName } from '../rules/subclasses';
@@ -385,7 +385,7 @@ export function withAlignment(ch: SavedCharacter, initial: SavedCharacter): Save
     if (sameSources(ch, initial)) return { ...ch, hizalanma: old };
     return { ...ch, hizalanma: onSubclassChange(old, computed, 'oluşturucu', new Date().toISOString()).alignment };
   }
-  // Yeni karakter: oyuncunun karesi ya da kaydırdığı eksenler, değilse güncel otomatik hesap.
+  // Yeni karakter: oyuncunun dokunduğu dağılım (kaydırıcı ya da kare), değilse güncel öneri.
   return { ...ch, hizalanma: creationAlignment(ch.hizalanma, startValue(startContributions(ch.sheet, alignmentRace())), alignmentAutoOnly()) };
 }
 
@@ -445,22 +445,9 @@ function AlignmentStep(props: { c: SavedCharacter; setC: (f: (x: SavedCharacter)
   const kind = old ? undefined : startKindOf(shown);
   const put = (a: Alignment) => props.setC((x) => ({ ...x, hizalanma: a }));
   const rec = squareOf(computed);
-  const sel = squareOf((old ?? shown).baslangic);
-  const differs = kind !== undefined && (sel.d !== rec.d || sel.g !== rec.g);
-  // HIZALANMA-KAYDIR: aynı eksen sürüklenirken hesap hep sürüklemenin başındaki dağılımdan (ileri geri kaydırma öbür eksenleri bozmaz).
-  const drag = useRef<{ k: Eksen; from: Axes; to: Alignment } | null>(null);
-  const x0 = axesOf(shown.baslangic);
-  const edit: AxisEdit | undefined = old || autoOnly ? undefined : {
-    target: { duzen: groupTotal(x0, DUZEN_EKSENLERI), iyilik: groupTotal(x0, ERDEM_EKSENLERI) },
-    shifted: !!shown.kaydirma,
-    onShift: (k, v) => {
-      const from = drag.current?.k === k && samePoint(drag.current.to, shown) ? drag.current.from : x0;
-      const to = withShift(shown, shiftAxis(from, k, v));
-      drag.current = { k, from, to };
-      put(to);
-    },
-    onReset: () => put(suggestedFor(sel.d, sel.g, computed)),
-  };
+  // HIZALANMA-SERBEST: seçili kare canlı etikettir; kaydırıcılar bağımsız, kare seçmek bütün dağılımı birlikte kaydırır.
+  const sel = squareOf(shown);
+  const edit: AxisEdit | undefined = old || autoOnly ? undefined : { onChange: (k, v) => put(withAxis(shown, k, v)) };
   return (
     <div className="align-step">
       <p className="mute">{H.intro}</p>
@@ -480,9 +467,8 @@ function AlignmentStep(props: { c: SavedCharacter; setC: (f: (x: SavedCharacter)
         <>
           <p className="mute">{autoOnly ? H.autoOnly : H.pickHelp}</p>
           <AlignmentPicker rec={rec} sel={sel} locked={autoOnly} value={shown} start={shown.baslangic} edit={edit} reasons={sorted}
-            onPick={(d, g) => put(suggestedFor(d, g, computed))} />
-          {kind && (differs || !shown.kaydirma) && <div className="align-actions"><button type="button" className="ghost" onClick={() => put(suggestedFor(rec.d, rec.g, computed))}>{H.backAuto}</button></div>}
-          {differs && <p className="mute">{H.differs}</p>}
+            onPick={(d, g) => put(pickSquare(shown, d, g))} />
+          {!autoOnly && <div className="align-actions"><button type="button" className="ghost" disabled={!kind} onClick={() => put(suggestedStart(computed))}>{H.backAuto}</button></div>}
           <p className="mute">{H.chosen(H.kinds[kind ?? 'otomatik'] ?? '')}</p>
         </>
       )}

@@ -29,7 +29,8 @@ describe('jeton sığdırma', () => {
       expect((sol + sag) / 2, src).toBeCloseTo(500, 5);
       expect(sag - sol, src).toBeCloseTo(100 * s.en, 5);
       expect(alt - ust, src).toBeCloseTo(100 * s.boy, 5);
-      expect(alt, src).toBeCloseTo(350 + 96.9, 5);
+      // TUTSAK-UYKU: yatan figürün ayak çizgisi görsele özel (`ayakOzel`), kalanı ortak.
+      expect(alt, src).toBeCloseTo(350 + 100 * ((figurler.olcu.ayakOzel as Record<string, number>)[src] ?? 0.969), 5);
       expect(Math.max(s.en, s.boy), src).toBeGreaterThanOrEqual(0.999);
       expect(s.en).toBeLessThanOrEqual(figurler.olcu.enCokEn + 1e-9);
       expect(s.boy).toBeLessThanOrEqual(figurler.olcu.enCokBoy + 1e-9);

@@ -2,6 +2,37 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## HIZALANMA-SERBEST: oluştururken on iki eksen serbest (2026-12-23; yalnız oluşturucu, kural ve kayıt sürümü değişmedi)
+
+- **Karar (kullanıcı):** rol yapmada kısıt olmasın. HIZALANMA-KAYDIR'ın yerini alır: sıfır toplam kuralı, "Toplam / Kalan" satırı ve öbür eksenleri
+  iten mantık kalktı. Her eksen birbirinden bağımsız −100…+100 (`src/rules/alignmentShift.ts` `withAxis`).
+- **Öneri aynı:** ırk, alt soy, sınıf, alt sınıf ve geçmişin ×0,7 toplamı. Dokunulmadıysa kaynak değişince yeniden hesaplanır; kaydırıcı ya da kare
+  dokunuşu korunur (eskiden kaydırılmamış kare yeniden önerilirdi). "Öneriye dön" artık tek düğme ve hep kaynakların önerisine döner.
+- **Canlı etiket:** eşik 12, oluştururken histerezis yok. Sonuç satırı (etiket + iki ortalama) kaydırıcıların üstünde, kaydırınca ekranda kalır.
+- **Kare = hızlı ayar:** şimdiki dağılım grup içinde eşit kayar, ortalamalar ±25 merkezine gelir; ±100'e dayanan eksenin payı öbürlerine kalır.
+  Önerilen kareye dokunmak da merkeze çeker. Vurgulu kare canlı etiketi izler.
+- **Değişmeyen:** kayıtlı karakterlerin değerleri, oluşturma sonrası düzenleme (yalnız Game Master), Moral kuralları. Oluştururken verilen değer eşik
+  aşımı değildir: kovalar değerle birlikte kurulur, ilk olay yeni yol ya da savrulma doğurmaz (test).
+- **⚠ Moral bağı:** oyuncu bir ekseni baştan ±34'ün üstüne koyabilir; vicdan çatışması ve iç huzur o eksende ilk olaydan açık olur. Eşiğin içine dönen
+  eksen, bugünkü kuralla bir kez yeni yol ödülü alabilir.
+- **Dar ekran:** kaydırıcı 44 px yüksek, topuz 28 px. Sihirbazın alt düğmeleri 390 px'te 17 px taşıyordu, artık alt satıra geçer.
+- **Doğrulama kuralı (kullanıcı kararı 2026-12-24):** PR başına `check:harita` yalnız harita verisi/görseli, savaş ekranı ya da harita çizimi
+  (`src/MapBattle.tsx`, `src/ui/`, `src/map/`, `harita/`, `public/maps/`) veya App/ekran yüklemesi değişince; `check:ses` yalnız ses kodu, `data/ses*.json` ya da
+  `public/ses/` değişince. Diğerinde "atlandı (ilgisiz)"; GECE-TAM-TEST'te ikisi de her zaman. CLAUDE.md "Hafif doğrulama modu".
+- **Doğrulama:** typecheck, ilgili testler, build (ana parça 467,19 kB / 500), telefon akışı tarayıcıda. `check:ses` 15 kontrol, 0 hata. `check:harita` kullanıcı isteğiyle
+  yarıda kesildi (140 satır, hepsi tamam; bu PR `src/ui/`'ye dokunduğu için kurala göre gerekirdi). Tam `npm test` çalıştırılmadı.
+
+## TUTSAK-UYKU: uyuyan Captive Dragon görseli (2026-12-23; yalnız görünüm, kural ve kayıt sürümü değişmedi)
+
+- **Kesim:** `tutsak-dragon-uyku.jpg` uyanık jetonla aynı üreticiden (`scripts/boss-gorsel.mjs`, yeni `uyku` grubu) → `public/boss/tutsak-dragon-uyku.webp` (512×226). Zincir halkaları arasındaki küçük macenta cepler `yalniz-cep` kipiyle saydam. Ham dosya değişmedi.
+- **Bağlama veriden:** `data/boss-gorsel.json` `uyku` → `scripts/katalog-f2-kadim.mjs` → kayıtta `avatarUyku` → `Avatar.asleepSrc`. Lav Gölü'nün uyuyan ejderha seçeneği ve uyuyan gruplar aynı alanı kullanır; uyanınca uyanık jeton. Alanı olmayan canavar eski kuralda (`monsters/<id>-uyku.webp`). Kodda yaratık adıyla koşul yok.
+- **Ölçek:** kare olmayan uyku görseli kırpılmaz, gövde uzunluğu uyanıkla eşit (`data/jeton-figur.json` `olcu.esitUzunluk`; fark %5'in altında, testte). Zzz ve durum rozetleri yatan figürün tepesine iner.
+- **Lavın içinde (kullanıcı isteği):** yatan figürün ayak çizgisi görsele özel (`olcu.ayakOzel` 0,61). Ejderha kraterin lavının içinde yatar. Harita, zemin ve ejderhanın altıgeni değişmedi; uyanık jetonun ayak çizgisi eskisi gibi.
+- **Yön (kullanıcı kararı):** savaşta uyuyan hiçbir yaratık en yakın düşmana dönmez; uykuya geçtiği andaki, savaş başında uyuyorsa ilk hesaplanan yönünde kalır, uyanınca eski kural (`src/ui/tokenFacing.ts`). Kurulumda parti yerleşirken döner. Yön kayda girmez: kayıt yeniden açılınca ilk yön yeniden hesaplanır.
+- **Dungeondex:** uyku görseli eşlemede yok, yalnız savaşta görünür (test).
+- **Üretici notu:** `katalog-f2-kadim.mjs` canavar açıklama dosyalarında yalnız anahtar sırasını değiştirdi (içerik aynı), o iki dosya alınmadı.
+- **Boyut:** görsel 46,7 kB; APK sıkıştırma kuralıyla 38,8 kB (tek dosyada ölçüldü, tam APK yapılmadı).
+- **Doğrulama (birlesik 175 ve #219 ile eşitlendikten sonra):** typecheck, ilgili 168 test, build (ana parça 467,26 kB / 500 kB), check:harita 166/166 (v1 92, v2 74), check:ses 15/15. check:ses aynı kodda önce iki kez ilk sayfa açılışında 30 sn zaman aşımına düştü (soğuk Vite, yüklü makine), yinelemede temiz. Bu görev galerinin "bağlanmamış" sayısını değiştirmedi. Tam `npm test` çalıştırılmadı. Ekran: `docs/sabah/tutsak-uyku/`.
 ## ACILIS-YAZI: açılış ve ana menüde yeni "DICE & HEX" yazı görseli (2026-12-23; yalnız arayüz, sürümler aynı)
 
 - **Kaynak:** `assets-ham/logo/logo-yazi-draconic-tok.png` (yeşil zemin, depo dışı). `npm run logo` yazı katmanını artık bundan üretir: yeşil perde anahtarı (`keyGreen`, `src/ui/logoKey.ts`), kenardaki yeşil karışımı sökülür, `public/logo/acilis-yazi.webp` 1331×195, 81 kB (yeşil kalıntı 0).
