@@ -94,7 +94,7 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Savaş sonu yazımı (sürümsüz hata düzeltmesi; Claude):** savaş, karakter karşı tarafın yönetimindeyken bitince canı ve kaynakları kâğıda yazılmıyordu; büyülenmiş düşmanın XP'si de sayılmıyordu. Artık asıl taraf ve asıl sahip okunur (`applyBattleResult`, `battleEnemyXp`, sonuç tablosu, Serüven kapı/çıkış ve keşif yürüyüşü).
 - **Sürüm:** 175–176 savaşları 175 kuralıyla, 174 ve altı eskisi gibi. SANCTUARY-HASARLI ile aynı sürüm, tek sabit `src/battle/s177Surum.ts`.
 - **Ölçüm** (`harita/belgeler/DENGE.md`): sıradan savaşta 177 ↔ 175, 60 savaşın 60'ı aynı. Mora, 30 savaş: parti galibiyeti 17, ortalama tur 10,3 (174 ile aynı).
-- **Doğrulama:** typecheck ve build temiz; `src` testleri (sim dışı) 698 dosya, 8033 geçti, 1 atlandı. `src/sim` testleri ve `check:harita` bu kayıt yazılırken sürüyordu.
+- **Doğrulama:** typecheck ve build temiz; `src` testleri (sim dışı) 698 dosya, 8033 geçti, 1 atlandı; `src/sim` 106 dosya geçti, 2 atlandı (ikisi de #220/#227 eşitlemesinden önce). Eşitleme sonrası ilgili 209 dosya, 1880 test; `check:harita` 166/166; `check:ses` atlandı (ilgisiz). Yönetilen son düşman ayaktayken savaşın sürdüğünü varsayan üç test yeni karara göre güncellendi (`b3`, `k18h1`, `p9`).
 
 ## SANCTUARY-HASARLI: SRD Sanctuary yalnız saldırıyı ve hasarlı büyüyü durdurur (2026-12-23; kural sürümü 177, kayıt sürümü 44 aynı)
 
