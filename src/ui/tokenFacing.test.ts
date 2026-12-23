@@ -40,6 +40,23 @@ describe('facesLeft (K75b)', () => {
     expect(facesLeft(world(p), p, W)).toBe(true);
     expect(facesLeft(world(q), q, W)).toBe(false);
   });
+  it('TUTSAK-UYKU: savaşta uyuyan dönmez (uykuya geçtiği ya da ilk hesaplanan yön), uyanınca döner; kurulumda döner', () => {
+    const awake = at('U', 8, { side: 'enemies' });
+    const asleep = { ...awake, asleep: true } as Combatant;
+    const left = at('P', 2), right = at('P', 12);
+    // Savaş başında uyuyor: ilk yön eski kuraldan, sonra hedef öbür yana geçse de sabit.
+    const first = facesLeft(world(asleep, left), asleep, W);
+    expect(first).toBe(true);
+    expect(facesLeft(world(asleep, right), asleep, W, first)).toBe(true);
+    // Savaşta uykuya geçen: uyanıkken baktığı yön kalır.
+    const before = facesLeft(world(awake, right), awake, W, true);
+    expect(before).toBe(false);
+    expect(facesLeft(world(asleep, left), asleep, W, before)).toBe(false);
+    // Uyanınca eski kural.
+    expect(facesLeft(world(awake, left), awake, W, before)).toBe(true);
+    // Kurulumda parti yerleşirken yön henüz sabitlenmez.
+    expect(facesLeft(world(asleep, left), asleep, W, false, false)).toBe(true);
+  });
   it('ölü ve sivil karşı taraf sayılmaz; çağrılan yaratık tarafıyla döner', () => {
     const p = at('P', 8);
     const dead = at('D', 2, { side: 'enemies', hp: 0 });
