@@ -2,6 +2,17 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## TUTSAK-UYKU: uyuyan Captive Dragon görseli (2026-12-23; yalnız görünüm, kural sürümü 171 ve kayıt sürümü 44 aynı)
+
+- **Kesim:** `tutsak-dragon-uyku.jpg` uyanık jetonla aynı üreticiden (`scripts/boss-gorsel.mjs`, yeni `uyku` grubu) → `public/boss/tutsak-dragon-uyku.webp` (512×226). Zincir halkaları arasındaki küçük macenta cepler `yalniz-cep` kipiyle saydam. Ham dosya değişmedi.
+- **Bağlama veriden:** `data/boss-gorsel.json` `uyku` → `scripts/katalog-f2-kadim.mjs` → kayıtta `avatarUyku` → `Avatar.asleepSrc`. Lav Gölü'nün uyuyan ejderha seçeneği ve uyuyan gruplar aynı alanı kullanır; uyanınca uyanık jeton. Alanı olmayan canavar eski kuralda (`monsters/<id>-uyku.webp`). Kodda yaratık adıyla koşul yok.
+- **Ölçek:** kare olmayan uyku görseli kırpılmaz, gövde uzunluğu uyanıkla eşit (`data/jeton-figur.json` `olcu.esitUzunluk`; fark %5'in altında, testte). Zzz ve durum rozetleri yatan figürün tepesine iner.
+- **Lavın içinde (kullanıcı isteği):** yatan figürün ayak çizgisi görsele özel (`olcu.ayakOzel` 0,61). Ejderha kraterin lavının içinde yatar. Harita, zemin ve ejderhanın altıgeni değişmedi; uyanık jetonun ayak çizgisi eskisi gibi.
+- **Dungeondex:** uyku görseli eşlemede yok, yalnız savaşta görünür (test).
+- **Üretici notu:** `katalog-f2-kadim.mjs` canavar açıklama dosyalarında yalnız anahtar sırasını değiştirdi (içerik aynı), o iki dosya alınmadı.
+- **Boyut:** görsel 46,7 kB; APK sıkıştırma kuralıyla 38,8 kB (tek dosyada ölçüldü, tam APK yapılmadı).
+- **Doğrulama:** ilgili testler (galeri "bağlanmamış" 66 aynı), typecheck, build (ana parça 466,54 kB / 500 kB), check:harita 166/166 (v1 92, v2 74). check:ses dokunulmadı; tam `npm test` çalıştırılmadı. Ekran: `docs/sabah/tutsak-uyku/`.
+
 ## KARA-MALEK-2: Kara'nın kilidi ve dinlenmesiz zincir kurulumu (2026-12-23; yalnız veri ve ölçüm aracı, kural ve kayıt sürümü aynı)
 
 - **Kara'nın bitmeyen savaşları:** neden efsanevi liste sırasıydı; listede ilk uygun eylem seçildiği için tek düşman kalınca Yakan Söz hiç gelmiyordu. Yakan Söz ilk sıraya alındı, can eki 300 → 100. 100 savaşta %22, 1 bitmeyen (kullanıcı kabulü).
