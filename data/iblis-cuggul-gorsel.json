@@ -199,7 +199,7 @@
    "kabile": "forest",
    "evre": "1",
    "kaynak": "cuggul-forest.jpg",
-   "bagli": false,
+   "bagli": true,
    "boyut": [
     512,
     512
@@ -216,7 +216,7 @@
    "kabile": "forest",
    "evre": "2",
    "kaynak": "cuggul-forest.jpg",
-   "bagli": false,
+   "bagli": true,
    "boyut": [
     512,
     512
@@ -233,7 +233,7 @@
    "kabile": "forest",
    "evre": "3",
    "kaynak": "cuggul-forest.jpg",
-   "bagli": false,
+   "bagli": true,
    "boyut": [
     512,
     512
@@ -250,7 +250,7 @@
    "kabile": "forest",
    "evre": "boss",
    "kaynak": "cuggul-forest.jpg",
-   "bagli": false,
+   "bagli": true,
    "boyut": [
     512,
     512
@@ -268,7 +268,7 @@
    "kabile": "ice",
    "evre": "1",
    "kaynak": "cuggul-ice.jpg",
-   "bagli": false,
+   "bagli": true,
    "boyut": [
     512,
     512
@@ -285,7 +285,7 @@
    "kabile": "ice",
    "evre": "2",
    "kaynak": "cuggul-ice.jpg",
-   "bagli": false,
+   "bagli": true,
    "boyut": [
     512,
     512
@@ -302,7 +302,7 @@
    "kabile": "ice",
    "evre": "3",
    "kaynak": "cuggul-ice.jpg",
-   "bagli": false,
+   "bagli": true,
    "boyut": [
     512,
     512
@@ -319,7 +319,7 @@
    "kabile": "ice",
    "evre": "boss",
    "kaynak": "cuggul-ice.jpg",
-   "bagli": false,
+   "bagli": true,
    "boyut": [
     512,
     512
@@ -337,7 +337,7 @@
    "kabile": "lava",
    "evre": "1",
    "kaynak": "cuggul-lava.jpg",
-   "bagli": false,
+   "bagli": true,
    "boyut": [
     512,
     512
@@ -354,7 +354,7 @@
    "kabile": "lava",
    "evre": "2",
    "kaynak": "cuggul-lava.jpg",
-   "bagli": false,
+   "bagli": true,
    "boyut": [
     512,
     512
@@ -371,7 +371,7 @@
    "kabile": "lava",
    "evre": "3",
    "kaynak": "cuggul-lava.jpg",
-   "bagli": false,
+   "bagli": true,
    "boyut": [
     512,
     512
@@ -388,7 +388,7 @@
    "kabile": "lava",
    "evre": "boss",
    "kaynak": "cuggul-lava.jpg",
-   "bagli": false,
+   "bagli": true,
    "boyut": [
     512,
     512
@@ -406,7 +406,7 @@
    "kabile": "meadow",
    "evre": "1",
    "kaynak": "cuggul-meadow.jpg",
-   "bagli": false,
+   "bagli": true,
    "boyut": [
     512,
     512
@@ -423,7 +423,7 @@
    "kabile": "meadow",
    "evre": "2",
    "kaynak": "cuggul-meadow.jpg",
-   "bagli": false,
+   "bagli": true,
    "boyut": [
     512,
     512
@@ -440,7 +440,7 @@
    "kabile": "meadow",
    "evre": "3",
    "kaynak": "cuggul-meadow.jpg",
-   "bagli": false,
+   "bagli": true,
    "boyut": [
     512,
     512
@@ -457,7 +457,7 @@
    "kabile": "meadow",
    "evre": "boss",
    "kaynak": "cuggul-meadow.jpg",
-   "bagli": false,
+   "bagli": true,
    "boyut": [
     512,
     512
@@ -475,7 +475,7 @@
    "kabile": "rock",
    "evre": "1",
    "kaynak": "cuggul-rock.jpg",
-   "bagli": false,
+   "bagli": true,
    "boyut": [
     512,
     512
@@ -492,7 +492,7 @@
    "kabile": "rock",
    "evre": "2",
    "kaynak": "cuggul-rock.jpg",
-   "bagli": false,
+   "bagli": true,
    "boyut": [
     512,
     512
@@ -509,7 +509,7 @@
    "kabile": "rock",
    "evre": "3",
    "kaynak": "cuggul-rock.jpg",
-   "bagli": false,
+   "bagli": true,
    "boyut": [
     512,
     512
@@ -526,7 +526,7 @@
    "kabile": "rock",
    "evre": "boss",
    "kaynak": "cuggul-rock.jpg",
-   "bagli": false,
+   "bagli": true,
    "boyut": [
     512,
     512
@@ -544,7 +544,7 @@
    "kabile": "root",
    "evre": "1",
    "kaynak": "cuggul-root.jpg",
-   "bagli": false,
+   "bagli": true,
    "boyut": [
     512,
     512
@@ -561,7 +561,7 @@
    "kabile": "root",
    "evre": "2",
    "kaynak": "cuggul-root.jpg",
-   "bagli": false,
+   "bagli": true,
    "boyut": [
     512,
     512
@@ -578,7 +578,7 @@
    "kabile": "root",
    "evre": "3",
    "kaynak": "cuggul-root.jpg",
-   "bagli": false,
+   "bagli": true,
    "boyut": [
     512,
     512
@@ -595,7 +595,7 @@
    "kabile": "root",
    "evre": "boss",
    "kaynak": "cuggul-root.jpg",
-   "bagli": false,
+   "bagli": true,
    "boyut": [
     512,
     512
@@ -613,7 +613,7 @@
    "kabile": "sand",
    "evre": "1",
    "kaynak": "cuggul-sand.jpg",
-   "bagli": false,
+   "bagli": true,
    "boyut": [
     512,
     512
@@ -630,7 +630,7 @@
    "kabile": "sand",
    "evre": "2",
    "kaynak": "cuggul-sand.jpg",
-   "bagli": false,
+   "bagli": true,
    "boyut": [
     512,
     512
@@ -647,7 +647,7 @@
    "kabile": "sand",
    "evre": "3",
    "kaynak": "cuggul-sand.jpg",
-   "bagli": false,
+   "bagli": true,
    "boyut": [
     512,
     512
@@ -664,7 +664,7 @@
    "kabile": "sand",
    "evre": "boss",
    "kaynak": "cuggul-sand.jpg",
-   "bagli": false,
+   "bagli": true,
    "boyut": [
     512,
     512
@@ -682,7 +682,7 @@
    "kabile": "swamp",
    "evre": "1",
    "kaynak": "cuggul-swamp.jpg",
-   "bagli": false,
+   "bagli": true,
    "boyut": [
     512,
     512
@@ -699,7 +699,7 @@
    "kabile": "swamp",
    "evre": "2",
    "kaynak": "cuggul-swamp.jpg",
-   "bagli": false,
+   "bagli": true,
    "boyut": [
     512,
     512
@@ -716,7 +716,7 @@
    "kabile": "swamp",
    "evre": "3",
    "kaynak": "cuggul-swamp.jpg",
-   "bagli": false,
+   "bagli": true,
    "boyut": [
     512,
     512
@@ -733,7 +733,7 @@
    "kabile": "swamp",
    "evre": "boss",
    "kaynak": "cuggul-swamp.jpg",
-   "bagli": false,
+   "bagli": true,
    "boyut": [
     512,
     512

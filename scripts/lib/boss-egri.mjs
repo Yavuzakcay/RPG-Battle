@@ -67,3 +67,17 @@ export function vurusOlcekle(fiz, el, hedef) {
 export const AYAR = JSON.parse(fs.readFileSync(new URL('../../data/boss-cr-ayar.json', import.meta.url), 'utf8')).kaydir;
 /** Ayarlı CR (dize): `cr` + kaydırma. */
 export const crAyar = (id, cr) => String(Number(cr) + (AYAR[id] ?? 0));
+
+// ------------------------------------------------------------------ katalog canavarı eğrisi (yeni yaratıklar, Cugguller)
+/** CR 1 çapası: SRD 5.2.1 CR 1 canavarlarının ortancası (AC 13, can 26, saldırı +5, DC 11, tur hasarı 9). */
+const CR1 = { ac: 13, hp: 26, atk: 5, dc: 11, tur: 9 };
+/** CR'nin eğri değerleri: CR ≥ 6 DENGE-DEVAM boss çizgisi (`boss-egri.mjs`), CR 1–5 CR 1 çapasından CR 6'ya doğrusal. */
+export function taban(cr, boss = false) {
+  if (cr >= 6) return egri(cr, { boss });
+  const e6 = egri(6), t = (cr - 1) / 5;
+  return Object.fromEntries(Object.keys(CR1).map((k) => [k, r(CR1[k] + (e6[k] - CR1[k]) * t)]));
+}
+/** Tur başına isabet sayısı (Multiattack): CR ≤ 2 → 1, 3–10 → 2, 11–16 → 3, 17+ → 4. */
+export const vurus = (cr) => (cr <= 2 ? 1 : cr <= 10 ? 2 : cr <= 16 ? 3 : 4);
+/** Legendary Resistance: CR 9–12 → 1, 13–16 → 2, 17–20 → 3, 27 → 4. */
+export const lrOf = (cr) => (cr >= 27 ? 4 : cr >= 17 ? 3 : cr >= 13 ? 2 : cr >= 9 ? 1 : 0);
