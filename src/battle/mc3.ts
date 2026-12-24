@@ -46,7 +46,7 @@ const pactArray = (p: NonNullable<Combatant['pactSlots']>): number[] => [0, 0, 0
  * `cast_spell` için gölge durum: büyücünün büyü değerleri büyünün sınıfından, `pact` ise yuva dizisi Pact havuzu. Gerekmiyorsa
  * null (tek sınıf, sürüm < 105, varsayılan sınıfın büyüsü ve Pact seçilmedi).
  */
-export function mcCastView(state: BattleState, cmd: Command): { state: BattleState; mapEvents: (events: BattleEvent[]) => BattleEvent[] } | { error: string } | null {
+export function mcCastView(state: BattleState, cmd: Command): { state: BattleState; mapEvents: (events: BattleEvent[]) => BattleEvent[]; geri?: (son: BattleState) => BattleState | null } | { error: string } | null {
   if (cmd.type !== 'cast_spell' || !mc3On(state)) return null;
   const c = state.combatants[cmd.actorId];
   if (!c) return null;
@@ -58,8 +58,7 @@ export function mcCastView(state: BattleState, cmd: Command): { state: BattleSta
     if (!hak && tb.yalniz) return { error: `${cmd.spellName}: tabanın büyüsü; kullanım hakkı kalmadı.` };
     const v = c.spellByClass?.taban;
     if (hak && v) {
-      const golge: Combatant = { ...c, spellSaveDc: v.dc, spellAttack: v.attack, spellMod: v.mod, ...(tb.level ? { castLevels: { ...(c.castLevels ?? {}), [cmd.spellName]: tb.level } } : {}) };
-      return { state: { ...state, combatants: { ...state.combatants, [c.id]: golge } }, mapEvents: (e) => e };
+      return { state: golgeDurum(state, c.id, `taban|${cmd.spellName}`, () => ({ ...c, spellSaveDc: v.dc, spellAttack: v.attack, spellMod: v.mod, ...(tb.level ? { castLevels: { ...(c.castLevels ?? {}), [cmd.spellName]: tb.level } } : {}) })), mapEvents: (e) => e };
     }
   }
   if (cmd.pact && !c.pactSlots) return { error: 'Ayrı Pact havuzu yok.' };
@@ -67,13 +66,30 @@ export function mcCastView(state: BattleState, cmd: Command): { state: BattleSta
   const by = cls ? c.spellByClass?.[cls] : undefined;
   if (!cmd.pact && !by) return null;
   if (cmd.pact && (c.pactSlots!.left <= 0)) return { error: 'Pact yuvası kalmadı.' };
-  const shadow: Combatant = {
+  const view = golgeDurum(state, c.id, `${by ? cls : ''}|${cmd.pact ? 'pact' : ''}`, () => ({
     ...c,
     ...(by ? { spellSaveDc: by.dc, spellAttack: by.attack, spellMod: by.mod } : {}),
     ...(cmd.pact ? { spellSlots: pactArray(c.pactSlots!) } : {}),
-  };
-  const view = { ...state, combatants: { ...state.combatants, [c.id]: shadow } };
+  }));
   const mapEvents = (events: BattleEvent[]): BattleEvent[] => (!cmd.pact ? events
     : events.map((e) => (e.type === 'slot_spent' && e.actorId === c.id ? { ...e, pact: true as const } : e)));
-  return { state: view, mapEvents };
+  // Hız: Pact seçilmediyse gölgenin sonucu, büyücünün üç büyü değeri geri konunca gerçek durumdur (reducer bu değerleri okumaz);
+  // olaylar ikinci kez uygulanmaz. Değerler olayla değiştiyse (biçim) null: eski yol.
+  const geri = (son: BattleState): BattleState | null => {
+    const g = son.combatants[c.id];
+    if (!by || !g || g.spellSaveDc !== by.dc || g.spellAttack !== by.attack || g.spellMod !== by.mod) return null;
+    return { ...son, combatants: { ...son.combatants, [c.id]: { ...g, spellSaveDc: c.spellSaveDc, spellAttack: c.spellAttack, spellMod: c.spellMod } } };
+  };
+  return { state: view, mapEvents, ...(cmd.pact ? {} : { geri }) };
+}
+
+/** Görev YZ-DUVAR-ZAMAN (hız): aynı durumda aynı sınıfın gölge durumu tek nesne (yapay zekânın durum başına bellekleri tutar). */
+const golgeBellek = new WeakMap<BattleState, Map<string, BattleState>>();
+function golgeDurum(state: BattleState, id: string, k: string, kur: () => Combatant): BattleState {
+  let m = golgeBellek.get(state);
+  if (!m) { m = new Map(); golgeBellek.set(state, m); }
+  const key = `${id}|${k}`;
+  let v = m.get(key);
+  if (!v) { v = { ...state, combatants: { ...state.combatants, [id]: kur() } }; m.set(key, v); }
+  return v;
 }

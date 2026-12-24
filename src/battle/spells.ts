@@ -32,7 +32,7 @@ import { ABILITIES, type Ability } from '../rules/abilities';
 import { attackDice, immuneToAll, saveDice, withoutLr } from './effectDice';
 import { yz119On } from './yz119Surum';
 import { saveMode, spellTimerEvents } from './durations';
-import { getEnvironment, spells, type Spell, type SpellMechanics } from '../data';
+import { getEnvironment, spells, type Spell, type SpellMechanics, buyuAdiyla, buyuKimlikle } from '../data';
 import { danceMax, danceMoveHexes } from './danceLights';
 import { ruleVersion } from './ruleVersion';
 import { attackCtx96 } from './genel96';
@@ -41,7 +41,7 @@ import type { AreaShape } from '../rules/area';
 import { autoFailsStrDexSave, attackSources, isAutoCritical } from '../rules/conditions';
 import { adjustDamage, applyHealing, halfDamage } from '../rules/damage';
 import { zihinHitBegin, zihinHitEnd } from './zihinCore';
-import { formatDice, parseDice, rollD20, rollDie, rollDice, rollTag, type Rng } from '../rules/dice';
+import { formatDice, parseDice, rollD20, rollDie, rollDice, rollTag, YARIM, durumsuz, type Rng } from '../rules/dice';
 import { resolveAttack, resolveSave } from '../rules/attack';
 import { combineModes, environmentSources, invertMode, type ModeSource } from '../rules/modes';
 import { checkReach, spellHarms, spellReach } from './range';
@@ -136,7 +136,7 @@ function spellDamageRoll(expr: string, actor: Combatant, rng: Rng): { rolls: num
 const schoolTwin = (actor: Combatant, spell: Spell): boolean => !!actor.pkTwinSchool && spell.school === actor.pkTwinSchool && !spell.area && spell.rangeFt > 0;
 
 /** KAPSAM103: büyü Wizard listesinde mi (Empowered Evocation "a Wizard spell"; adı bilinmeyende evet). */
-const wizardSpell = (name?: string): boolean => !name || !!spells.find((s) => s.name === name)?.classes.includes('Wiz');
+const wizardSpell = (name?: string): boolean => !name || !!buyuAdiyla(name)?.classes.includes('Wiz');
 
 /** Görev WIZARD: Potent Cantrip (Evoker): save'li cantrip'te başarıda da yarı hasar. */
 const potentCantrip = (actor: Combatant, spell: Spell) => spell.level === 0 && !!actor.traits?.includes('potent-cantrip');
@@ -152,7 +152,7 @@ function damageExpr(m: SpellMechanics, actor: Combatant, tier: number, upcast = 
     // zarına. Görev B93 (sürüm 93+): çok zarlı/ışınlı büyüde çağıran `skip` ile yalnız bir zara bırakır (`oneDieBonus.ts`).
     + oneDieBonus(actor, m, school, skip, wizardSpell(name))
     // Görev P0: ek paket buyuDegisimi (hasar eklentisi).
-    + (m.kind !== 'heal' && actor.paket ? paketSpellBonus(actor, m.damageType, school, name ? spells.find((s) => s.name === name)?.rangeFt : undefined, !!actor.paket.v42) : 0)
+    + (m.kind !== 'heal' && actor.paket ? paketSpellBonus(actor, m.damageType, school, name ? buyuAdiyla(name)?.rangeFt : undefined, !!actor.paket.v42) : 0)
     // Görev WARLOCK: Agonizing Blast: seçilen cantrip'in hasar zarına (her ışına) büyü yeteneği.
     + (name && actor.cantripMods?.[name]?.ability && m.kind !== 'heal' ? actor.spellMod : 0);
   return formatDice(count, spec.sides, bonus);
@@ -456,7 +456,7 @@ function executeMaplessAura(state: BattleState, actor: Combatant, cmd: CastComma
 /** FH1 (sürüm 81): hedefsiz altıgen komutunda altıgende yaratık varsa normal yaratık hedeflemesi (isabet/save aynen). */
 function withHexOccupant(state: BattleState, cmd: CastCommand): CastCommand {
   if (cmd.targetId || cmd.targetIds?.length || !cmd.targetHex || !state.map || !freeHexAnyOn(state)) return cmd;
-  const sp = spells.find((x) => x.name === cmd.spellName);
+  const sp = buyuAdiyla(cmd.spellName);
   if (!sp || !freeHexSpell(sp)) return cmd;
   const occ = occupantAt(state, cmd.targetHex);
   return occ && occ.hp > 0 ? { ...cmd, targetId: occ.id } : cmd;
@@ -465,7 +465,7 @@ function withHexOccupant(state: BattleState, cmd: CastCommand): CastCommand {
 export function executeCast(state: BattleState, actor0: Combatant, cmd0: CastCommand, rng: Rng): CommandResult {
   const cmd = withHexOccupant(state, cmd0);
   // Kuyruk 19 (görev 3): 6.–9. seviye büyüler (anahtar spells69; Antimagic Field içinde büyü yok) ve Wish.
-  const sp0 = spells.find((x) => x.name === cmd.spellName);
+  const sp0 = buyuAdiyla(cmd.spellName);
   const bad69 = sp0 ? spells69Problem(state, actor0, sp0) : null;
   if (bad69) return fail(bad69);
   if (sp0 && (sp0.mechanics as { wish?: boolean }).wish && globalRule(state, 'spells69')) {
@@ -524,7 +524,7 @@ export function executeCast(state: BattleState, actor0: Combatant, cmd0: CastCom
  */
 function potentTempHpEvents(state: BattleState, actorId: string, spellName: string): BattleEvent[] {
   const a = state.combatants[actorId];
-  const spell = spells.find((x) => x.name === spellName);
+  const spell = buyuAdiyla(spellName);
   if (!a || !spell || spell.level !== 0 || !spell.mechanics.damage || !globalRule(state, 'featuresK19')) return [];
   if (!a.traits?.includes('potent-spellcasting') || !a.traits.includes('improved-blessed-strikes')) return [];
   const amount = 2 * Math.max(0, a.modifiers.wis);
@@ -538,7 +538,7 @@ function potentTempHpEvents(state: BattleState, actorId: string, spellName: stri
 function executeCastOver(state: BattleState, actor00: Combatant, cmd: CastCommand, rng: Rng): CommandResult {
   // Kuyruk 19 (11–20): Overchannel (Evoker 14): hasar zarları en yüksek; ikinci kullanımdan sonra nekrotik bedel.
   if (!cmd.overchannel) return executeCastPlain(state, actor00, cmd, rng);
-  const spell = spells.find((x) => x.name === cmd.spellName);
+  const spell = buyuAdiyla(cmd.spellName);
   if (!spell) return fail('Büyü bulunamadı.');
   const slotLevel = cmd.slotLevel ?? spell.level;
   const why = overchannelProblem(state, actor00, spell, slotLevel, cmd.free);
@@ -569,7 +569,7 @@ function executeCastPlain(state: BattleState, actor00: Combatant, cmd: CastComma
 
 /** Kuyruk 19: başka bir büyünün hedefi olan yaratıkta "büyüyle biten" etki (Modify Memory) biter. */
 function breakOnSpellEvents(after: BattleState, cmd: CastCommand): BattleEvent[] {
-  const sp = spells.find((s) => s.name === cmd.spellName);
+  const sp = buyuAdiyla(cmd.spellName);
   const own = new Set([sp?.id, sp?.srd].filter(Boolean));
   const ids = [cmd.targetId, ...(cmd.targetIds ?? [])].filter((x): x is string => !!x);
   const out: BattleEvent[] = [];
@@ -589,7 +589,7 @@ function withLifeBond(state: BattleState, cmd: CastCommand, r: CommandResult): C
   if (!r.ok) return r;
   // Mekanik matris B03 (sürüm 83+): durdurulan büyü etkisiz: "büyüyle biten" etki (Modify Memory) de bitmez.
   if (wasCountered(r.events)) return r;
-  const extra = [...lifeBondEvents(r.state, r.events, spells.find((s) => s.name === cmd.spellName)?.level ?? 0), ...breakOnSpellEvents(r.state, cmd)];
+  const extra = [...lifeBondEvents(r.state, r.events, buyuAdiyla(cmd.spellName)?.level ?? 0), ...breakOnSpellEvents(r.state, cmd)];
   return extra.length ? finish(state, [...r.events, ...extra]) : r;
 }
 
@@ -605,7 +605,7 @@ export function anyListActor(state: BattleState, actor: Combatant): Combatant | 
 }
 
 function executeCastAt(state: BattleState, actor00: Combatant, cmd: CastCommand, rng: Rng): CommandResult {
-  let spell0 = spells.find((s) => s.name === cmd.spellName);
+  let spell0 = buyuAdiyla(cmd.spellName);
   if (!spell0) return fail(`Büyü bulunamadı: ${cmd.spellName}`);
   // F1: büyüye özgü zorluk sınıfı/saldırı (Magic Initiate'in seçilen yeteneği) bu yapım için.
   const own = actor00.spellStats?.[spell0.name];
@@ -681,16 +681,48 @@ function executeCastWith(state: BattleState, actor: Combatant, cmd: CastCommand,
   return executeCastWith2(state, actor, cmd, spell, rng);
 }
 
+/**
+ * Görev YZ-DUVAR-ZAMAN (hız): Counterspell öncesi geçerlilik denemesi (zar sabit 0,5) aynı durum, büyücü ve büyüde komut başına bir
+ * kez; yapay zekâ aynı komutu farklı zar senaryolarıyla yeniden çalıştırınca deneme yinelenmez (deneme saf, zardan bağımsız).
+ */
+/** Aynı nesne ya da bütün alanları aynı değerde kopyası (Metamagic adımı büyücüyü ve büyüyü değiştirmeden kopyalar). */
+function ayniYuz(a: object, b: object): boolean {
+  if (a === b) return true;
+  const x = a as Record<string, unknown>;
+  const y = b as Record<string, unknown>;
+  const kx = Object.keys(x);
+  return kx.length === Object.keys(y).length && kx.every((k) => k in y && Object.is(x[k], y[k]));
+}
+const denemeBellek = new WeakMap<BattleState, Array<{ actor: Combatant; spell: Spell; cmd: string; r: CommandResult }>>();
+function yarimDeneme(state: BattleState, actor: Combatant, cmd: CastCommand, spell: Spell): CommandResult {
+  let l = denemeBellek.get(state);
+  if (!l) { l = []; denemeBellek.set(state, l); }
+  const k = JSON.stringify(cmd);
+  const hit = l.find((x) => x.cmd === k && ayniYuz(x.actor, actor) && (x.spell === spell || (ayniYuz(x.spell.mechanics, spell.mechanics) && ayniYuz({ ...x.spell, mechanics: null }, { ...spell, mechanics: null }))));
+  if (hit) return hit.r;
+  const r = castSpell(state, actor, cmd, spell, YARIM);
+  if (!r.ok) return r;
+  l.push({ actor, spell, cmd: k, r });
+  if (l.length > 8) l.shift();
+  return r;
+}
+
 function executeCastWith2(state: BattleState, actor: Combatant, cmd: CastCommand, spell: Spell, rng: Rng): CommandResult {
   // Subtle Spell: bileşensiz büyü görülmez; Counterspell tetiklenmez.
   const watched = !cmd.metamagic?.includes('subtle') && Object.values(state.combatants).some((c) => c.side !== actor.side && c.reactions?.some((r) => r.kind === 'counterspell'))
     // Kuyruk P9: ek paket tepkisi `dusmanBuyuAtiyor` (büyü yapılırken kancası `registerCastHook`).
     || (!cmd.metamagic?.includes('subtle') && Object.values(state.combatants).some((c) => c.side !== actor.side && c.paket?.ozellikler.some((f) => f.ilkeller.some((p) => p.tur === 'tepki' && p.olay === 'dusmanBuyuAtiyor'))));
   if (!watched) return castSpell(state, actor, cmd, spell, rng);
-  const dry = castSpell(state, actor, cmd, spell, () => 0.5);
-  if (!dry.ok) return dry;
+  // Hız: önizlemede geçerlilik denemesi yalnız büyü durdurulduysa (durdurulmayan büyünün hatasını yapımın kendisi verir).
+  const sonra = durumsuz(rng);
+  const dry = sonra ? null : yarimDeneme(state, actor, cmd, spell);
+  if (dry && !dry.ok) return dry;
   const counter = counterspellCheck(state, actor, spell.name, spell.level, rng);
+  // Hız: Counterspell olayı yokken ve zar da sabit 0,5 iken (yapay zekâ denemesi) ikinci çalıştırma aynı sonucu verir.
+  if (dry && !counter.countered && !counter.events.length && rng === YARIM) return dry;
   if (counter.countered) {
+    const gecerli = dry ?? yarimDeneme(state, actor, cmd, spell);
+    if (!gecerli.ok) return gecerli;
     return finish(state, [...counter.events, { type: 'spell_cast', actorId: actor.id, targetId: cmd.targetId ?? null, label: spell.name, slotLevel: null,
       note: 'Counterspell ile durduruldu: büyü boşa gitti, slot harcanmadı.', ...(matrisOn(state) ? { countered: true as const } : {}) }]);
   }
@@ -743,6 +775,16 @@ function stormBonusOn(state: BattleState, actor: Combatant, spell: Spell, repeat
 /** Sonraki tamamlama blokları ve kural sürümleri (sırayla birleşir). */
 const LATER = [['a6', 35], ['a7', 36], ['a8', 37], ['s1', 40], ['s2', 41], ['g6', 43], ['k61', 44], ['k62', 46], ['k63', 47], ['k64', 48], ['k65', 49], ['k66', 50], ['k67', 51], ['k68', 52], ['k70', 54], ['y1', 55], ['k73c', 64], ['mb7', 70], ['m83', 83], ['b102', 102], ['k104', 104]] as const;
 
+/** Görev YZ-DUVAR-ZAMAN (hız): sürüm bloğu birleşmiş büyü, büyü nesnesi ve blok başına bir kez kurulur (yalnız okunur). */
+const blokBellek = new WeakMap<Spell, Map<string, Spell>>();
+function blokla(spell: Spell, blok: 'a4' | 'upgrade' | (typeof LATER)[number][0]): Spell {
+  let m = blokBellek.get(spell);
+  if (!m) { m = new Map(); blokBellek.set(spell, m); }
+  let out = m.get(blok);
+  if (!out) { out = { ...spell, mechanics: { ...spell.mechanics, ...spell.mechanics[blok], [blok]: undefined } }; m.set(blok, out); }
+  return out;
+}
+
 function castSpell(state: BattleState, actor: Combatant, cmd: CastCommand, spell0: Spell, rng: Rng, repeat = false): CommandResult {
   // Control Water girdabı (kural sürümü 84, anahtar `controlWaterWhirlpool`): hedef yaratığın altıgeninde girdap alanı
   // (`girdap.ts`); anahtar kapalıyken ve 83 ve altında eski yol (`spellsK19` su girdabı).
@@ -750,16 +792,16 @@ function castSpell(state: BattleState, actor: Combatant, cmd: CastCommand, spell
   if (!repeat && whirlpoolCast(state, spell0)) return cmd.choice && cmd.choice !== 'whirlpool' ? executeWaterOption(state, actor, cmd, spell0) : executeWhirlpool(state, actor, cmd, spell0);
   // Kuyruk 19: tam SRD hâli (`upgrade`; anahtar `spellsK19`): eski sürümde eski mekanik.
   const spell = spell0.mechanics.upgrade && globalRule(state, 'spellsK19')
-    ? { ...spell0, mechanics: { ...spell0.mechanics, ...spell0.mechanics.upgrade, upgrade: undefined } } : spell0;
+    ? blokla(spell0, 'upgrade') : spell0;
   // Kuyruk A4 (kural sürümü 32): kısmi büyülerin tamamlanmış hâli (`a4`); eski sürümde eski mekanik.
-  if (spell.mechanics.a4 && ruleVersion(state) >= 32) return castSpell(state, actor, cmd, { ...spell, mechanics: { ...spell.mechanics, ...spell.mechanics.a4, a4: undefined } }, rng, repeat);
+  if (spell.mechanics.a4 && ruleVersion(state) >= 32) return castSpell(state, actor, cmd, blokla(spell, 'a4'), rng, repeat);
   // Kuyruk A6 (kural sürümü 35): küçük kısmi büyülerin tamamlanmış hâli (`a6`).
   // SRD'nin oyuna sığmayan parçası yapınca günlüğe Game Master notu olarak (`sigmayan`; harita/belgeler/BUYU-SIGMAYAN.md).
   // Kuyruk A7/A8 (sürüm 36/37): aynı biçimde sonraki tamamlamalar (`a7`, `a8`), sırayla.
   // Kuyruk S1 (sürüm 40): sığmayan parçaların kapatılması (`s1`).
   const later = LATER.find(([k, v]) => spell.mechanics[k] && ruleVersion(state) >= v)?.[0];
   if (later) {
-    const merged = { ...spell, mechanics: { ...spell.mechanics, ...spell.mechanics[later], [later]: undefined } };
+    const merged = blokla(spell, later);
     const r = castSpell(state, actor, cmd, merged, rng, repeat);
     if (!r.ok) return r;
     // Son blokta bir kez: kalıcı alan ve sığmayan parça ya da savaş dışı parçanın Game Master notu (`gmNoted`).
@@ -1566,7 +1608,7 @@ function executeDispel(state: BattleState, actor: Combatant, cmd: CastCommand, s
   const curseAll = !!spell.mechanics.curseAll;
   const curseIds = curseAll ? new Set([...CURSES, ...spells.filter((x) => x.mechanics.curse).map((x) => x.srd), ...spells.filter((x) => x.mechanics.curse).map((x) => `${x.srd}:check`)]) : new Set(CURSES);
   const effects = (target.effects ?? []).filter((e) => (spell.mechanics.curseOnly ? curseIds.has(e.id) || (curseAll && !!e.curse) : e.id.startsWith('spells:')));
-  const hexers = curseAll ? Object.values(state.combatants).filter((c) => c.concentration?.targetId === target.id && spells.find((x) => x.name === c.concentration?.spell)?.mechanics.curse) : [];
+  const hexers = curseAll ? Object.values(state.combatants).filter((c) => c.concentration?.targetId === target.id && buyuAdiyla(c.concentration?.spell)?.mechanics.curse) : [];
   const events: BattleEvent[] = [...slot.events,
     { type: 'spell_cast', actorId: actor.id, targetId: target.id, label: spell.name, slotLevel: slot.slotLevel, note: effects.length ? effects.map((e) => e.name).join(', ') : 'kaldırılacak büyü yok' }];
   for (const h of hexers) events.push({ type: 'concentration_ended', actorId: h.id, label: `${h.concentration?.spell ?? ''} (${spell.name})` });
@@ -1595,7 +1637,7 @@ function executeDispel(state: BattleState, actor: Combatant, cmd: CastCommand, s
       events.push({ type: 'summon_vanished', actorId: target.id, ownerId: target.summon.by, reason: 'dispelled' });
     }
     for (const b of target.buffs ?? []) {
-      const lv = spells.find((x) => x.name === b.source)?.level;
+      const lv = buyuAdiyla(b.source)?.level;
       if (lv !== undefined && b.until >= state.round && ok(lv, b.source)) events.push({ type: 'buff_removed', targetId: target.id, source: b.source });
     }
   }
@@ -1607,7 +1649,7 @@ function executeDispelZone(state: BattleState, actor: Combatant, cmd: CastComman
   const at = cmd.targetHex as NonNullable<CastCommand['targetHex']>;
   if (actor.pos && hexToFt(uzak166(state, actor, at), state) > spell.rangeFt) return fail(`${spell.name} menzili ${spell.rangeFt} ft.`);
   // Kuyruk Y1 (sürüm 55): Dispel Magic ile kaldırılamayan alanlar (Wall of Force, Forcecage: SRD "can't be dispelled").
-  const immune = (z: SpellZone) => { const sp = spells.find((x) => x.id === z.spellId); return !!sp && !!mechanicsAt(state, sp).dispelImmune; };
+  const immune = (z: SpellZone) => { const sp = buyuKimlikle(z.spellId); return !!sp && !!mechanicsAt(state, sp).dispelImmune; };
   const zones = (state.map?.zones ?? []).filter((z) => !z.cage && !immune(z) && zoneHexes(state, z).some((h) => h.col === at.col && h.row === at.row));
   // Kuyruk A7 (sürüm 36): altıgendeki nesnede süren büyü (Light, Continual Flame ışığı) da kalkar.
   const lit = ruleVersion(state) >= 36 ? (state.map?.objects ?? []).filter((o) => !o.carriedBy && o.lightSpell && o.at.col === at.col && o.at.row === at.row) : [];
@@ -1617,7 +1659,7 @@ function executeDispelZone(state: BattleState, actor: Combatant, cmd: CastComman
   const events: BattleEvent[] = [...slot.events,
     { type: 'spell_cast', actorId: actor.id, targetId: null, label: spell.name, slotLevel: slot.slotLevel, note: zones.length ? zones.map((z) => z.name).join(', ') : 'kaldırılacak büyü alanı yok' }];
   for (const o of lit) {
-    const lv = spells.find((x) => x.id === o.lightSpell)?.level ?? 0;
+    const lv = buyuKimlikle(o.lightSpell)?.level ?? 0;
     if (lv > level) {
       const roll = rollD20('normal', rollTag(rng, { kind: 'check', by: actor.id, bonus: actor.spellMod }));
       const pass = roll.kept + actor.spellMod >= 10 + lv;
@@ -1713,7 +1755,7 @@ export function executeZoneShift(state: BattleState, actor: Combatant, to: { col
 export function executeRepeat(state: BattleState, actor: Combatant, targetId: string, rng: Rng, choice?: string, targetHex?: Offset): CommandResult {
   // Kuyruk A6: elde tutulan büyü (Produce Flame) de sürdürülür; tekrar alanları sürüme göre (`a4`/`a6`).
   const conc = heldFollow(state, actor) ?? actor.concentration;
-  const spell = spells.find((s) => s.name === conc?.spell);
+  const spell = buyuAdiyla(conc?.spell);
   const r = spell ? mechanicsAt(state, spell).repeat : undefined;
   if (!conc || !spell || !r) return fail('Tekrarlanacak bir konsantrasyon büyüsü yok.');
   if (r.moveZoneFt !== undefined) return fail(`${spell.name}: taşımak için bir altıgen seç.`);
@@ -2313,7 +2355,7 @@ export const EXTRAPLANAR = ['aberration', 'celestial', 'elemental', 'fey', 'fien
  * gelen Charmed/Frightened kalkar) ya da Dismissal (5 ft içindeki türden yaratık CHA save; başarısızsa kendi düzlemine).
  */
 export function dispelEvilSpellOf(state: BattleState, actor: Combatant): Spell | null {
-  const sp = spells.find((x) => x.name === actor.concentration?.spell);
+  const sp = buyuAdiyla(actor.concentration?.spell);
   return sp?.mechanics.endFunctions && globalRule(state, 'spellsK19') ? sp : null;
 }
 export function executeDispelEvil(state: BattleState, actor: Combatant, targetId: string, rng: Rng): CommandResult {
@@ -2356,7 +2398,7 @@ export function executeDispelEvil(state: BattleState, actor: Combatant, targetId
 
 /** Kuyruk 19: Tree Stride sürerken her tur bir kez ağaçtan ağaca (5 ft hareket). */
 export function strideSpellOf(state: BattleState, actor: Combatant): Spell | null {
-  const sp = spells.find((x) => x.name === actor.concentration?.spell);
+  const sp = buyuAdiyla(actor.concentration?.spell);
   return sp?.mechanics.teleport?.reuse && globalRule(state, 'spellsK19') ? sp : null;
 }
 export function executeStride(state: BattleState, actor: Combatant, to: Offset): CommandResult {

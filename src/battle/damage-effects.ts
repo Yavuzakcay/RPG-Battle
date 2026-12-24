@@ -5,7 +5,7 @@ import { extrasTotal, rollExtras } from '../rules/attack';
 import { saveDice } from './effectDice';
 import { applyDamage } from '../rules/damage';
 import type { Combatant, DamageEffect } from './types';
-import { spells } from '../data';
+import { buyuAdiyla } from '../data';
 import { stoneEnduranceFx } from './karar101';
 import { sakatlikFor } from './sakatlik';
 
@@ -115,7 +115,7 @@ export function damageEffects(
   // Konsantrasyon (SRD 5.2.1): hasar alan CON save yapar, DC 10 veya hasarın yarısı (en çok 30).
   // 0 HP'ye düşen yaratığın konsantrasyonu zaten biter (reducer).
   // Relentless Hunter (Ranger; Görev F): hasar Hunter's Mark konsantrasyonunu bozmaz.
-  const relentless = target.traits?.includes('relentless-hunter') && spells.find((s) => s.name === target.concentration?.spell)?.mechanics.kind === 'mark';
+  const relentless = target.traits?.includes('relentless-hunter') && buyuAdiyla(target.concentration?.spell)?.mechanics.kind === 'mark';
   if (target.concentration && taken > 0 && hpAfter > 0 && !relentless) {
     const dc = Math.min(30, Math.max(10, Math.floor(taken / 2)));
     // Kuyruk 19: Cloud of Insects (efsanevi eylem): konsantrasyon save'ine dezavantaj.

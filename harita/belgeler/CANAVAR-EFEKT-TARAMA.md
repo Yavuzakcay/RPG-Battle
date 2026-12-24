@@ -270,7 +270,7 @@ Refakatçi ve hayvan satırları (Harpy, Chain Devil, Erinyes) ile Pit Fiend tab
 | `aura-dehset` | canavarın zararlı aurası; hasar türünün kendi rengi varsa (ateş, soğuk, nekrotik) o kalır |
 | `aura-nota` | Çan Sarsıntısı, Song of Oblivion, Harpy'nin Luring Song'u |
 | `mermi-silah` | yedi melek silahının fırlatması, silah başına ton |
-| `isin-kozmik-alev` | Cosmic Phoenix Celestial Glide (yerdeki alev alanları eski hâlinde) |
+| `isin-kozmik-alev` | Cosmic Phoenix Celestial Glide (yerdeki alev: `zemin-anka-dusman` / `zemin-anka-dost`, ANKA-ZEMIN) |
 | `alan-supernova` | Ember Wing Flap ve Anka'nın 0 can patlaması |
 | `ejder-isin-hexonia`, `ejder-nefes-hexonia` | Dragon of Hexonia (a, b) Judgment Breath: çizgi / koni |
 | `ejder-isin-tutsak`, `ejder-nefes-tutsak` | Captive Dragon Continent Roar Breath: çizgi / koni |
