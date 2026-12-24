@@ -2,20 +2,21 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
-## HAZIRLA-HEDEF: tutulan büyünün hedef sırası ve önerisi (2026-12-24; kural sürümü 185, kayıt sürümü aynı)
+## HAZIRLA-HEDEF: tutulan büyünün hedef sırası ve önerisi (2026-12-24; kural sürümü 186, kayıt sürümü aynı)
 
 - **Hata:** Hazırla ile tutulan büyü salınırken hedefler savaşçı sırasıyla listeleniyor, öneri de ilk aday oluyordu. Alan büyülerinin çoğunda öneri büyücünün kendisiydi; menzilde yalnız dost varken hedefli saldırı büyüsünde de dost öneriliyordu. "Her zaman" ayarı bu öneriyi sormadan uyguluyordu.
-- **Sıra (185+), kullanıcı kararı:** zararlı büyüde tetikleyen düşman, öbür düşmanlar, en sonda dostlar ve büyücü; aynı kademede kendi tarafına en az değen önce. Yararlı büyüde önce dostlar ve büyücü. Seçenek listesi kısalmadı: oyuncu isterse yine dostunu ya da kendini seçer.
+- **Sıra (186+), kullanıcı kararı:** zararlı büyüde tetikleyen düşman, öbür düşmanlar, en sonda dostlar ve büyücü; aynı kademede kendi tarafına en az değen önce. Yararlı büyüde önce dostlar ve büyücü. Seçenek listesi kısalmadı: oyuncu isterse yine dostunu ya da kendini seçer.
 - **Öneri:** kendi tarafına (büyücü, dost, masum) değen seçim hiç önerilmez. Büyünün tutuşturduğu yağ ve patlattığı barut fıçısı da sayılır. Güvenli hedef yoksa öneri boş kalır; "Her zaman" ayarı da büyüyü salmaz, oyuncuya sorar (istekte `sor`, `decideBy`).
-- **Yorumlar (⚠):**
+- **Yorumlar (kullanıcı onayladı):**
   - Zararlı sayılanlar `spellHarms`'tan geniş: kurtarma attıran, düşmana durum veren ya da engel alanı kuran büyüler (Hold Person, Web, Fog Cloud) ve Dispel Magic de zararlı. `spellHarms` iyileştirmeyi de zararlı sayıyor (zarı aynı alanda); iyileştirme burada yararlı.
   - Tetikleyen düşman güvenle vurulamıyor ama başka bir düşman vurulabiliyorsa öneri o düşman; listede tetikleyen yine ilk.
   - İyileştirmede dostlar ve büyücü arasında canı en çok eksilen önce.
-- **Fire Shield (185+), kullanıcı kararı:** karşılık hasarı büyü seviyesine bağışık saldırana işlemez, günlüğe yazılır. Seviye, büyünün yapıldığı slotun seviyesi: 7. seviye slotla yapılan Fire Shield Kara Malek'e işler. Holy Aura'ya dokunulmadı.
+- **0 HP'deki dost (186+), kullanıcı kararı:** tutulan iyileştirme (Cure Wounds, Mass Cure Wounds, Heal, Power Word Heal) 0 HP'deki, ölmemiş dosta da seçilir ve önce o önerilir; büyüyle kalkar. Ölü olan ve 0 HP'deki düşman listede yok. Power Word Heal tutulunca hedef sormuyor, boşa gidiyordu; artık soruyor.
+- **Fire Shield (186+), kullanıcı kararı:** karşılık hasarı büyü seviyesine bağışık saldırana işlemez, günlüğe yazılır. Seviye, büyünün yapıldığı slotun seviyesi: 7. seviye slotla yapılan Fire Shield Kara Malek'e işler. Holy Aura'ya dokunulmadı.
 - **Nasıl:** `src/battle/hazirlaHedef.ts` (değme sayısı kuru çalıştırmanın olaylarından), `ready.ts`, `commands.ts` `zeminVeNesne` (komut sonunun yüzey ve nesne adımı ortak işleve çıktı, davranış aynı), `reactions.ts` `retortEvents`. Kayıt biçimi aynı: süren etkide isteğe bağlı `retort.seviye`.
-- **⚠ Dokunulmadı:** tutulan iyileştirme 0 HP'deki dosta seçilemiyor (aday listesi yalnız ayaktakiler; bu işten önce de böyleydi).
-- **Denge:** ölçülmedi. Yapay zekâ Hazırla kullanmıyor; büyü tutulmayan ve bağışık yaratık bulunmayan savaşta 185 = 184.
-- **Doğrulama:** typecheck; ilgili testler (468 dosya, 6226 test) yeşil; `src/battle/hazirlaHedef.test.ts` istenen durumları 184 ile yan yana dener ve bütün hazırlanabilir büyüleri öneriyle salıp kendi tarafına değmediğine bakar; `src/sim/hazirla185Regresyon.test.ts` 5 ft'te dört senaryo, 3 ft'te Orman; build, ana parça 492,33 kB / 500. check:harita ve check:ses atlandı (ilgisiz).
+- **⚠ Dokunulmadı:** tutulan Power Word Stun ve Kill hedef sormuyor, boşa gidiyor; Spare the Dying de 0 HP'deki dosta seçilemiyor (iyileştirme büyüsü değil). İkisi de bu işten önce böyleydi.
+- **Denge:** ölçülmedi. Yapay zekâ Hazırla kullanmıyor; büyü tutulmayan ve bağışık yaratık bulunmayan savaşta 186 = 185.
+- **Doğrulama:** typecheck; ilgili testler (471 dosya, 6289 test) yeşil; `src/battle/hazirlaHedef.test.ts` istenen durumları 185 ile yan yana dener ve bütün hazırlanabilir büyüleri öneriyle salıp kendi tarafına değmediğine bakar; `src/sim/hazirla186Regresyon.test.ts` 5 ft'te dört senaryo, 3 ft'te Orman; build, ana parça 495,98 kB / 500. MALEK-CAGIRMA ile birleşmiş hâlde Kara Malek karşılık hasarını almıyor, Ak Malek'in çağırdığı Kul alıyor (test). check:harita ve check:ses atlandı (ilgisiz).
 ## SAGLAMLIK PR-1: yayın sırasında boş ekran yok (2026-12-24; kural, kayıt ve oda protokolü sürümü aynı)
 
 - **Neden:** yayın sırasında açık sayfada "Kayıtlı savaşa devam et" tepkisiz kaldı, Dungeondex boş geldi, Akın sonunda video inmedi. Cloudflare Pages artık olmayan parçaya 200 ile index.html döndürüyor, sihirbaz dışında hata sınırı yoktu.
