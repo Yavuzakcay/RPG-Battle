@@ -7,6 +7,7 @@ import type { BattleState } from '../battle';
 import { items } from '../data';
 import { AKIN_HARITALAR } from '../journey/akin';
 import type { JourneyState } from '../journey/types';
+import { setVarsayilanIzgara } from '../map/maps';
 import { itemTone } from '../rules/itemWorks';
 import { isStone } from '../rules/sockets';
 import { seededRng } from '../rules/dice';
@@ -26,7 +27,7 @@ import { characterIssues } from '../rules/builder';
 
 let m = new Map<string, string>();
 beforeEach(() => { m = new Map(); vi.stubGlobal('localStorage', { getItem: (k: string) => m.get(k) ?? null, setItem: (k: string, v: string) => { m.set(k, v); }, removeItem: (k: string) => { m.delete(k); } }); });
-afterEach(() => { vi.unstubAllGlobals(); });
+afterEach(() => { vi.unstubAllGlobals(); setVarsayilanIzgara(1); });
 
 const KADRO: SavedCharacter[] = partyAt(5, 'a2-klasik').map((sheet, i) => ({ ...(demoCharacters()[0] as SavedCharacter), id: `kar${i + 1}`, sheet }));
 const rng = () => seededRng(5);
@@ -65,6 +66,8 @@ describe('durağın savaşı', () => {
     }
   });
   it('iri gövdeler haritaya yerleşemezse savaş kurulumda kalmaz: başka haritada kurulur, güzergâh o haritayı yazar', () => {
+    // Testler v1 ızgarada; oyunun haritaları v2 (3 ft, iri gövde 7–37 altıgen).
+    setVarsayilanIzgara(2);
     const j = basla().state;
     // Purple Worm Kanyon Nehri'nde, beş T-Rex Patika'da otomatik yerleşemiyordu (koşu orada tıkanıyordu); başlamış koşuda da kurtarılır.
     for (const [mapId, variantId, enemies] of [['col-kanyon-nehri', 'gunduz', { 'purple-worm': 1 }], ['orman', 'orman', { treant: 1, 'tyrannosaurus-rex': 5 }]] as const) {
