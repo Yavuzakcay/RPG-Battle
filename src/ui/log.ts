@@ -457,6 +457,7 @@ export function describeEvent(event: BattleEvent, state: BattleState): string {
     case 'area_used':
       return L.area(n(event.actorId), eventAttackName(state, event.actorId, event.label), event.sizeFt, L.shapeName[event.shape] ?? event.shape, event.targetIds.map(n).join(', '));
     case 'summoned':
+      if (event.combatant.summon?.bekle !== undefined) return L.bossSummoned(n(event.ownerId), event.combatant.name);
       return L.summoned(n(event.ownerId), event.spell, event.combatant.name, event.combatant.summon?.level ?? 0,
         event.combatant.summon?.turn === 'own', event.combatant.initiative);
     case 'zone_created':

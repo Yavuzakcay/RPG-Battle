@@ -4,6 +4,7 @@
  * Komutlar `executeJourney`'ye gider; olay günlüğü `rpg-battle-yolculuk` anahtarında (`journeySave.ts`).
  */
 import { useEffect, useState } from 'react';
+import { useGeri } from '../app/geriTusu';
 import { autoShortRestDice, currentStop, executeJourney, isFinalStop, longRestBlock, nextStopIds, shortRestsLeft } from '../journey/engine';
 import type { Difficulty, JourneyCommand, JourneyEvent, JourneyRoute, JourneyState, Progression } from '../journey/types';
 import { clearJourney, loadJourney, saveJourney } from '../app/journeySave';
@@ -42,6 +43,7 @@ export function JourneyScreen(props: {
   const [state, setState] = useState<JourneyState | null>(loaded.ok ? loaded.state : null);
   const [error, setError] = useState<string | null>(loaded.ok ? null : loaded.error);
   const [confirm, setConfirm] = useState(false);
+  useGeri(confirm, () => setConfirm(false));
   const run = (cmd: JourneyCommand): boolean => {
     const r = executeJourney(state, cmd, Math.random);
     if (!r.ok) { setError(r.error); return false; }

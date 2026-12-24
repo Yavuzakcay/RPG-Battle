@@ -9,7 +9,7 @@
  * sayı görselin üstüne temanın konumu ve rengiyle yazılır. Görseller tepsi ilk açılınca yüklenir (tembel);
  * yüklenemeyen zar türü yukarıdaki SVG şekle düşer.
  */
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import type { DiceRoll } from '../battle';
 import { diceCaption, keptIndex } from './diceAnim';
 import { diceThemeOf, type DiceTheme } from './diceTheme';
@@ -17,9 +17,10 @@ import { diceThemeOf, type DiceTheme } from './diceTheme';
 const classic = diceThemeOf('klasik');
 import { reportDice3dFps } from './dice3dSupport';
 import { emitDiceSound } from './diceSound';
+import { sus } from './sus';
 
 // 3D zarlar (Görev J3): three.js içeren parça yalnızca 3D'ye izin verilen ilk atışta yüklenir; yüklenene dek 2D.
-const Dice3D = lazy(() => import('./dice3d/Dice3D'));
+const Dice3D = sus(() => import('./dice3d/Dice3D'));
 import { t } from '../i18n';
 
 /** `themeId`: bu atışın zar teması (SD9: atıcıya göre); yoksa tepsinin varsayılan teması. */

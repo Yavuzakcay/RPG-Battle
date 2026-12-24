@@ -22,6 +22,66 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Kapsam dışı, düzeltilmedi:** `col-ejder-mezari`, `orman-aciklik`, `derinlikler-buyuk-magara` `data/ses.json`'da eşlenmemiş, sessiz.
 - **Doğrulama:** typecheck; ilgili testler (94 dosya, 1260 test) yeşil; build, ana parça 492,92 kB / 500; `check:harita` 173 / 173 görünüm (v1 92, v2 81), `check:ses` 15 / 15. Tam `npm test` koşulmadı (hafif doğrulama).
 
+## SAGLAMLIK PR-1: yayın sırasında boş ekran yok (2026-12-24; kural, kayıt ve oda protokolü sürümü aynı)
+
+- **Neden:** yayın sırasında açık sayfada "Kayıtlı savaşa devam et" tepkisiz kaldı, Dungeondex boş geldi, Akın sonunda video inmedi. Cloudflare Pages artık olmayan parçaya 200 ile index.html döndürüyor, sihirbaz dışında hata sınırı yoktu.
+- **İnmeyen parça:** bütün `import()` çağrıları derlemede tek yerden geçer (`src/app/parcaYukle.ts`; ekranlarda ayrıca kod yok). Yayındaki ana dosya değişmişse süren savaş kaydedilir, sayfa yenilenir, aynı ekrana ya da savaşa dönülür. Değişmemişse 2, 3 ve 5 sn arayla kendiliğinden denenir, olmazsa "Bu bölüm açılamadı, yeniden dene" (arkada 10 sn'de bir sürer). Süs katmanları (video, efekt, zar animasyonu) inmezse kimseye sorulmaz, savaş onlarsız sürer.
+- **Döngü koruması:** kendiliğinden yenileme aynı parça için bir kez, 10 dakikada en çok üç. Savaş kaydı yazılamıyorsa kendiliğinden yenilenmez.
+- **Çöken ekran:** kök hata sınırı "Kaldığın yerden devam et", "Ana ekran", "Hatayı kopyala" (sürüm, ekran, mesaj) gösterir. Yakalanmayan sayfa hataları da hata günlüğüne yazılır. Ana betik inmezse index.html'deki küçük koruma 2, 4, 8 sn arayla yeniler, sonra "Yeniden dene".
+- **⚠ Safari/iPhone:** WebKit düşen parçayı aynı sayfada yeniden istemiyor, yanlış yanıtı da bellekte tutuyor. Orada sunucu düzelince sayfa bir kez yenilenip aynı yere dönüyor. Chromium ve Firefox yenilemeden açıyor.
+- **Savaş sonu:** video, bitiş efekti ve çıkılacak ekranın parçaları savaş açılınca boşta iner.
+- **Oda:** derleme kimliği yerine motorun ve kural verisinin özeti karşılaştırılır (`scripts/lib/motor-ozeti.mjs`; motorun içe aktardığı her şey, haritalar, `icerik/`; yorum ve boşluk sayılmaz). Yalnız arayüzü değişen yayın odayı ayırmaz. Uyuşmazsa hangi sayfanın eski olduğu derlenen commit'in zamanından söylenir, Game Master'ın lobisinde de uyarı çıkar. `ozet` denetimi ve tam anlık yolu aynı. Alanlar isteğe bağlı olduğu için `ODA_PROTOKOL` 8'de kaldı; bu yayından önceki sayfayla karşılaşınca eski kural (derleme kimliği) işler.
+- **Yayın düzeni (kullanıcı kararı):** `birlesik`'e merge deneme adresine gider (`https://deneme.dice-hex.pages.dev`). Asıl site yalnız elle; GECE-TAM-TEST yeşil bitince sınadığı commit'i o yayınlar (komut CLAUDE.md ve README §8). `commit` alanı yalnız `birlesik`'te bulunan commit'i kabul eder.
+- **Aktarıcı:** tek olduğu için yalnız asıl yayında güncellenir. Deneme adresi, aktarıcı değişmişse asıl yayına dek eskisiyle çalışır (iş akışı uyarı yazar). `IZINLI_KOKENLER` doluysa deneme adresi kendiliğinden eklenir.
+- **Geri tuşuyla birlikte (DOKUNMA, #256):** adres temizlenirken `history.state` korunur, yenilemeden sonra ana ekranda geri tuşu yine tek basışta çıkarır. Sayfa yenilenince geri gelen sihirbaz taslağı hep kaydedilmemiş sayılır, çıkarken sorulur (dokunulmamış taslakta da).
+- **Eski parçalar:** her yayın, sitede duran son 24 saatin JS/CSS parçalarını da taşır (`scripts/eski-parcalar.mjs`, kayıt `parcalar.json`). Toplam 18 000 dosyayı geçmez, sığmayan en eskiler bırakılır; siteye ulaşılamazsa uyarıyla sürer. Yeni sır yok. Şu an 13 728 dosya, yayın başına ≈270 parça.
+- **Ana parça:** sınır büyütülmedi; Serüven ve yolculuk metinleri tembel parçaya taşındı.
+- **Doğrulama:** typecheck; ilgili testler (`src/ui`, `src/screens`, `src/app`, `src/room`, `src/oda`, `src/data`, `src/content`) yeşil; build, ana parça 494,12 kB / 500; check:harita 166/166; check:ses 15/15 (ses yükleyicisine dokunuldu); derlenmiş oyunla on sahne Chromium 159, Firefox 162 ve WebKitGTK 2.52.6'da (`node scripts/yayin-dayanikli-e2e.mjs`); oda ve Akın uçtan uca yeşil. İş akışı yalnız söz dizimi denetiminden geçti (actionlint), GitHub'da ilk kez birleştirmeden sonra çalışır. Gerçek iPhone'da denenmedi. Tam `npm test` çalıştırılmadı.
+## MALEK-CAGIRMA: boss çağırması, süzülme, Çekirdek Kulu (2026-12-24; kural sürümü 185, kayıt sürümü 45 aynı)
+
+- **İstek:** mekanik donmasına kullanıcı onaylı istisna. İki yeni alan boss profilinde ve geneldir; kodda boss adı yok. Şema `harita/belgeler/BOSS-PROFIL-SEMA.md`.
+- **Çağırma (`cagirma`):** altı renkli Malek 1, 5, 9… turda kendi turunun başında, eylem harcamadan dört Çekirdek Kulu çağırır; sahada en çok sekiz. Çağıran o sırada Incapacitated ya da harita dışındaysa dalga atlanır, sonraki öne alınmaz. Çağrılan belirdiği tur oynamaz, tarafını ayakta tutmaz.
+- **Çağıran savaştan çıkınca çağrılanlar kaybolur:** 0 HP, bayıltılma (Knocking Out) ve Game Master'ın "Teslim oldu"su (182). Sıra o an kaybolan Kul'daysa tur kendiliğinden geçer, geri sayım durur.
+- **Kara Malek:** Kul çağırmaz; Faz 2'ye geçince rastgele iki farklı renkte Çekirdek Yankısı belirir (yarı saydam jeton, 40 can, AC 15, turda tek ışın 3d8).
+- **Belirme yeri:** haritanın isteğe bağlı `belirme` alanı. Nokta `[sütun, satır]` ya da yalnız bir görünümün yuvasıdır: `[sütun, satır, "kizil"]`. Yankı, çekilen rengin yuvası haritada varsa orada, yoksa Malek'in yanında belirir. Alan henüz hiçbir haritada dolu değil.
+- **Yeni birimler:** `data/canavarlar-cekirdek.json`; `data/monsters.json` değişmedi. Kul tek stat bloğu, altı görünüm; hasar türü hâlden gelir, efendisinin hasar türlerine bağışık. Dungeondex'te tek kayıt, seçicide yok. Kul CR 1, Yankı CR 3, Yankı ışını +8 ve 120 ft (kullanıcı onayladı).
+- **Kullar tek tek oynar:** düşman turu akışı YZ-ARKA-PLAN'daki gibi kaldı. Kulları tek seferde birlikte oynatma denendi, kullanıcı kaldırttı: bütün kararlar bitene dek ekranda bir şey görünmüyordu ve tepki sorusunda harita eski canı gösteriyordu.
+- **Kul'un yapay zekâsı sade (`basitYz`):** en yakın düşmana yürür, vurur; yetişemezse Dash. Neden: telefon tahmininde (ölçüm × 4) Kul'un en uzun kararı iki haritada 300 ms'yi geçiyordu. Yankı olağan kararla oynar.
+
+| Harita | Önce, en uzun (ms) | Sade karar, en uzun (ms) |
+|---|---|---|
+| Çöl | 271 | 147 |
+| Lav Gölü (62×31) | 4983 | 236 |
+| Dağ köprüsü | 356 | 185 |
+| Lav Salonu | 235 | 76 |
+| Taht Salonu | 134 | 22 |
+
+- **⚠ Yankı Lav Gölü'nde yavaş:** ateş edebileceği yer yokken en uzun kararı 5458 ms (telefon tahmini); öteki dört haritada en çok 209 ms. Sade karar verilmedi, kullanıcı yalnız Kul için istedi.
+- **Boss karar süresi:** çağırmayla en uzun karar Azurit, Yeşim, Mor ve Altın'da %20–32 uzadı (Çöl, hâl başına 2 savaş); kullanıcı kabul etti. Altın, Ak ve Kızıl önceden de 1500 ms sınırının üstündeydi.
+- **Süzülme (`suzulme`):** yedi hâl savaş boyunca 5 ft'te süzülür, yürüme hızıyla gider; Incapacitated ya da hız 0'da düşmez. Altın kendi turunda 15 ft'e çıkar, tur sonunda iner. Yapay zekâ turunu lav, uçurum, asit üstünde ya da partinin ulaşamadığı yerde bitirmez.
+- **Finger of Death:** kâğıt düşman kullanınca ölen Humanoid karakter Zombie kalkmıyordu, çünkü kâğıtta yaratık türü yazılı değil. Düzeldi. SRD "killed by this spell" dediği için 0 HP'de ölüm kurtarması atan ya da sabitlenen karakter kalkmaz.
+- **Arayüz:** kartta "Kullar: N tur sonra", bir tur kala haritada belirme yerleri ve tur başında uyarı (TR/EN). Günlükte çağrının kaybolma nedeni "sahibi öldü" yerine "sahibi savaş dışı" (teslim ve bayılmayı da kapsar; bütün çağrılarda).
+- **Denge ölçülmedi:** kullanıcı kararıyla MALEK-OLCUM görevine kaldı. Düğmeler hazır: `data/boss-kademe.json` `kulCan` (10–40), `kulHasarCarpani`, efsanevi çarpan; Kara'da yalnız can eki.
+- **MALEK-OLCUM'a not (kullanıcı kararı):** Yankı'nın kararı olağan kalır. Karar süresi Çekirdek Taht haritasında ölçülecek; 300 ms'yi geçerse sade karar düşünülecek.
+- **Çökme ve kilitlenme:** hâl başına 5 savaş, 35 savaş; hata yok. İkisi simülasyonun 30 turluk sınırına geldi (Kara/Dağ köprüsü, Ak/Lav Gölü). Kilit değil: sınır kalkınca 35. ve 34. turda bittiler.
+- **Regresyon:** çağırma ve süzülme kullanmayan savaşta 185 = 184 (dört senaryo, iki ızgara).
+- **Doğrulama** (DOKUNMA ile birleşmiş hâlde): typecheck, ilgili testler (268 dosya, 2238 test), build (ana parça 494,18 kB / 500), `check:harita` 166/166, uçtan uca `node scripts/cagirma-e2e.mjs` ve `node scripts/dokunma-e2e.mjs`, Kullar oynarken teslim `npx vite-node scripts/yz-arka-plan-e2e.ts -- --kul` (Malek tek başına: zafer; yanında Ogre: savaş sürer). `check:ses` atlandı (ilgisiz).
+- **Doğrulama:** typecheck; ilgili testler (`src/ui`, `src/screens`, `src/app`, `src/room`, `src/oda`, `src/data`, `src/content`) yeşil; build, ana parça 495,98 kB / 500 (#256 ve #253 ile birleşmiş hâl); check:harita 166/166; check:ses 15/15 (ses yükleyicisine dokunuldu); derlenmiş oyunla on iki sahne Chromium 159, Firefox 162 ve WebKitGTK 2.52.6'da (`node scripts/yayin-dayanikli-e2e.mjs`); oda, Akın ve `dokunma-e2e` uçtan uca yeşil. İş akışı yalnız söz dizimi denetiminden geçti (actionlint), GitHub'da ilk kez birleştirmeden sonra çalışır. Gerçek iPhone'da denenmedi. Tam `npm test` çalıştırılmadı.
+## DOKUNMA: savaşta dokunma ve geri tuşu (2026-12-24; yalnız arayüz, kural, kayıt ve oda protokolü sürümü aynı)
+
+- **Yaratığa dokunma:** dokunulan altıgen görünen bir yaratığın gövdesindeyse jetona dokunulmuş sayılır. 3 ft ızgarada üç altıgenin birleştiği orta nokta artık boş değil. Hedefin bütün altıgenleri boyanır. Alan nişanı, ışınlanma, çağırma, yerleştirme ve öteki altıgen seçilen kipler aynen; sis, gizlenme, sürü ve havadaki yaratık çizimle aynı listeden okunur.
+- **Kendi gövdesine kayma:** boşta kendi altıgenlerine dokunmak yürütmez, menüyü açar. Kaymak için Hareket ▸ Yürü seçilir.
+- **Boş altıgene büyü:** Fire Bolt gibi büyülerde ilk dokunuş nişan alır, aynı altıgene ikinci dokunuş ya da "Büyüyü at" atar.
+- **Eylem yapamayan karakter:** yapılamayan düğmeler nedeniyle pasif ("Baygın: bu tur eylem yok"), rozetler söner, "Turu bitir" öne çıkar. Hızı 0 olmayan durumda (Stunned, Incapacitated) hareket açık kalır; motorun kuralı bu.
+- **Geri tuşu:** açık olan en üstteki şeyi kapatır; hiçbiri yoksa savaşta "Çıkılsın mı?" sorar (o anda kaydedip gerçek durumu yazar), alt ekranda önceki ekrana döner, ana ekranda çıkar. Bitmiş savaşta sormaz. Tepki sorusunu geri tuşu yanıtlamaz (yanlışlıkla "kullanma" olmasın), elle zar istemini iptal eder. Sihirbazda bir önceki adıma döner.
+- **Sihirbazdan çıkış (kullanıcı eki):** ‹, Vazgeç ve geri tuşu, kaydedilmemiş değişiklik varsa "Kaydetmeden çıkılsın mı?" sorar; yoksa sormadan çıkar. Hazır gelen öneriler ve geri alınan seçim değişiklik sayılmaz (`src/screens/builder/degisti.ts`).
+- **Tarayıcı kısmı:** tarayıcıda geri tuşu ancak geçmişte girdi varsa yakalanır, bu yüzden bir şey açıkken geçmişe aynı adresle en çok 8 girdi eklenir, ana ekrana dönünce geri sarılır. APK kabuğu aynı işlevi `window.diceHexGeri()` ile çağırır; `false` dönerse uygulamadan çıkmalı.
+- **Tepki sorusu:** düğmede sonuç yazar ("Shield: AC 16, yine isabet", "Uncanny Dodge: hasar 15 → 7"). Zara bağlı olan gereken zarı söyler; hesaplanamayan tepkide yalnız ad kalır. Bağışık hedefte (BAGISIK-TEPKI-2) kapalı seçenek yalnız "hedef bağışık" der, sonucu hesaplanmaz; odak ilk açık düğmede, hepsi kapalıysa "Kullanma"da.
+- **Savaş bitince:** çekmece ve zar tepsisi kalkar, sonuç tablosu telefonda bütün alanı kullanır.
+- **"Düşmanlar kendiliğinden oynasın":** ≡ menüsünde, varsayılan kapalı, cihazda hatırlanır; Akın'daki yol. Çevrimiçi odada, izleyende ve eğitimde görünmez.
+- **Küçükler:** "☁ Hava" yalnız görünen, uçabilen ya da havadaki biri varken. Bildirimler sıradaki yaratığın üstüne gelecekse haritanın üst tarafında çıkar. Ayarlar'da "İlk savaş" başlığı düzeldi. "Ana saldırı" satırı en çok hasar beklenen saldırıyı yazar: Wizard'da cantrip, Extra Attack'ı olan dövüşçüde silah.
+- **Doğrulama** (184 ve AKIN-AYAR ile birleşmiş hâlde): typecheck; `src/ui`, `src/screens`, `src/dungeondex`, `src/i18n`, `src/app`, `src/room`, `src/oda`, `src/journey` ve bağışık tepki testleri (2064 test yeşil, 31'i yeni); gerçek dokunuşla uçtan uca `node scripts/dokunma-e2e.mjs` (bağışık hedefli tepki sorusu ve sihirbazdan çıkış dahil) ve `akin-e2e`; build (ana parça 494,07 kB / 500); check:harita 166/166. check:ses atlandı (ilgisiz). Tam `npm test` çalıştırılmadı.
+
 ## AKIN-AYAR: Akın'ın ikinci ayar turu, ek seçim ve eşya şartı (2026-12-24; kural, kayıt ve oda protokolü sürümü değişmedi)
 
 - **Bütçe (kullanıcı):** Normal boss katı 1,35 → 1,2; 9. seviye çarpanı 0,68 → 0,75.

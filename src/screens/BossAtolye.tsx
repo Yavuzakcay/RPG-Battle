@@ -5,6 +5,7 @@
  * (cihazdan seçilir, ≤ 512 px'e küçültülür). Saf model `src/app/bossAtolye.ts`, depolama `src/app/bossAtolyeStore.ts`.
  */
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { GERI, useGeri } from '../app/geriTusu';
 import { t } from '../i18n';
 import { newId } from '../app/storage';
 import { CR_STEPS } from '../rules/crEstimate';
@@ -249,6 +250,7 @@ export default function BossAtolye(props: { onClose: () => void; onChanged: () =
   const L = U();
   const [list, setList] = useState<KayitliCanavar[] | null>(null);
   const [kip, setKip] = useState<Kip>({ tur: 'liste' });
+  useGeri(true, () => (kip.tur === 'liste' ? props.onClose() : setKip({ tur: 'liste' })), GERI.pencere);
   const [query, setQuery] = useState('');
   const [confirm, setConfirm] = useState<string | null>(null);
   const [msg, setMsg] = useState<{ text: string; bad?: boolean; lines?: string[] } | null>(null);

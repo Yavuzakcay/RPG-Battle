@@ -6,8 +6,10 @@
  *
  * `--gecersiz`: karar beklenirken Game Master sırası gelen düşmanı oyundan çıkarır ("Teslim oldu" düğmesi varsa onunla, yoksa Exhaustion 6):
  * tur hemen bırakılır, geç gelen eski karar uygulanmaz, sıradaki düşman yeni durumdan düşünür.
+ * `--kul` (Görev MALEK-CAGIRMA): birinci Kul oynadıktan sonra ikincisinin kararı beklenirken Malek teslim olur: Kullar kaybolur, eski karar
+ * uygulanmaz; Malek son düşmansa savaş zaferle biter, yanında Ogre varsa sıra kaybolan Kul'da kalmaz ve savaş sürer.
  *
- *   npm run build; npx vite-node scripts/yz-arka-plan-e2e.ts [-- --satir kizil,ak] [--tur 1,2,3] [--ekran <klasör>] [--gecersiz]
+ *   npm run build; npx vite-node scripts/yz-arka-plan-e2e.ts [-- --satir kizil,ak] [--tur 1,2,3] [--ekran <klasör>] [--gecersiz] [--kul]
  */
 import { chromium } from 'playwright';
 import { preview } from 'vite';
@@ -167,7 +169,76 @@ async function gecersiz() {
   console.log(`geçersiz (${yol}): ${istekler.length} soru, ilk yeni durum ${ilkYeni + 1}., yeni olay ${yeniOlay.length}: ${[...new Set(yeniOlay.map((e) => e.type))].join(', ')}`);
   await ctx.close();
 }
+/** Malek teslim olurken Kulların sırası; `ogre`: yanında başka düşman da var. */
+async function kulTeslim(ogre: boolean) {
+  const ad = ogre ? 'kul+ogre' : 'kul';
+  const cfg = { mapId: 'col', variantId: 'gunduz' };
+  const plan = planParticipants({ party: partyAt(20, 'boss-hedef-buyulu').map((x, i) => ({ id: `k${i + 1}`, sheet: x })),
+    enemies: ogre ? [{ monster: getMonster('ogre'), count: 1 }] : [], sheetEnemies: [{ id: 'b', sheet: kagitSheet('kagit:malek-ak')! }], ...cfg });
+  const rng = seededRng(7);
+  let s = dispatch(createMapBattle(plan, cfg, rng), { type: 'start_battle' }, rng, GM_CONTEXT);
+  const kulMu = (id: string) => s.state.combatants[id]?.summon?.bekle !== undefined;
+  for (let i = 0; i < 60 && !(s.state.round === 2 && kulMu(currentActorId(s.state))); i++) s = dispatch(s, { type: 'end_turn', actorId: currentActorId(s.state) }, rng, contextFor(s.state, currentActorId(s.state)));
+  const [k1, k2] = [0, 1].map((i) => s.state.order[s.state.turnIndex + i]!) as [string, string];
+  denet(kulMu(k1) && kulMu(k2), `${ad}: sahne kurulamadı`);
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 } });
+  const page = await ctx.newPage();
+  page.setDefaultTimeout(30_000);
+  const hatalar: string[] = [];
+  page.on('pageerror', (e) => hatalar.push(String(e)));
+  await page.addInitScript(({ m, tut }) => {
+    for (const [k, v] of [['effects', 'off'], ['dice-anim', 'off'], ['acilis', 'off'], ['oda-sunucu', 'kapali'], ['son-video', 'off'], ['reactions', '{"player":"always","enemy":"ai"}'], ['save', m]] as const) localStorage.setItem(`rpg-battle-${k}`, v);
+    // Yalnız `tut` savaşçısının kararı tutulur (cevap gelir ama verilmez).
+    const g = window as unknown as { __g: { sorular: string[]; no: Record<number, string>; tut: string | null; bekleyen: Array<() => void> }; Worker: typeof Worker };
+    g.__g = { sorular: [], no: {}, tut, bekleyen: [] };
+    const Asil = g.Worker;
+    g.Worker = class extends Asil {
+      set onmessage(f: ((e: MessageEvent) => void) | null) { super.onmessage = (e: MessageEvent) => { if (g.__g.tut !== null && g.__g.no[e.data.no] === g.__g.tut) g.__g.bekleyen.push(() => f?.(e)); else f?.(e); }; }
+      postMessage(x: { tur: string; no: number; istek: { state: BattleState } }) {
+        if (x.tur === 'karar') { const id = x.istek.state.order[x.istek.state.turnIndex]!; g.__g.sorular.push(id); g.__g.no[x.no] = id; }
+        super.postMessage(x);
+      }
+    } as typeof Worker;
+  }, { m: serializeSession(s), tut: k2 });
+  await page.goto(url);
+  await page.click('[data-testid="home-resume"]');
+  await page.waitForSelector('[data-testid="battle-stage"]');
+  const kulSayisi = () => page.locator('.turn-strip [data-side="enemies"] img[src*="cekirdek-kulu"], .token.enemies image[href*="cekirdek-kulu"]').count();
+  const once = await kulSayisi();
+  await page.locator('.hud-btn.enemy-play').first().click();
+  // Birinci Kul oynar, ikincisi düşünürken durur.
+  await page.waitForFunction((id) => (window as unknown as { __g: { sorular: string[]; bekleyen: unknown[] } }).__g.sorular.includes(id) && (window as unknown as { __g: { bekleyen: unknown[] } }).__g.bekleyen.length > 0
+    && document.querySelector('.hud-btn.enemy-play')?.getAttribute('aria-busy') === 'true', k2);
+  // Az önce oynayan Malek şeridin sonunda: önce şerit açılır.
+  await page.locator('.strip-more').click();
+  await page.locator('.strip-item[aria-label*="Ak Malek"]').click();
+  await page.getByTestId('teslim-satiri').locator('button').first().click();
+  await page.getByTestId('teslim-onay').locator('button').last().click();
+  const soruOnce = await page.evaluate(() => (window as unknown as { __g: { sorular: string[] } }).__g.sorular.length);
+  // Eski karar şimdi gelir.
+  await page.evaluate(() => { const g = (window as unknown as { __g: { tut: string | null; bekleyen: Array<() => void> } }).__g; g.tut = null; for (const f of g.bekleyen.splice(0)) f(); });
+  if (!ogre) await page.getByTestId('teslim-akibet').waitFor();
+  await page.waitForTimeout(600);
+  if (ekran) await page.screenshot({ path: `${ekran}/${ad}-teslim.png` });
+  const sonra = await kulSayisi();
+  denet(once > 0 && sonra === 0, `${ad}: Kul görseli ${once} → ${sonra}`);
+  if (ogre) {
+    denet(await page.getByTestId('teslim-akibet').count() === 0, `${ad}: savaş erken bitti`);
+    for (let i = 0, yok = 0; i < 60 && yok < 2; i++) {
+      const var_ = await page.evaluate(() => { const b = document.querySelector<HTMLButtonElement>('.hud-btn.enemy-play'); if (b && b.getAttribute('aria-busy') !== 'true') b.click(); return !!b; });
+      yok = var_ ? 0 : yok + 1;
+      await page.waitForTimeout(250);
+    }
+    denet(await page.locator('.strip-item.now[data-side="party"]').count() === 1, `${ad}: sıra partiye gelmedi`);
+  } else denet(await page.locator('.hud-banner.summary').count() === 1 && await page.locator('.hud-btn.enemy-play').count() === 0, `${ad}: savaş bitmedi`);
+  const sorular = await page.evaluate(() => (window as unknown as { __g: { sorular: string[] } }).__g.sorular);
+  denet(!sorular.slice(soruOnce).some((id) => id.startsWith(k2.split('-cagri')[0]!)), `${ad}: teslimden sonra Kul ya da Malek için karar istendi (${sorular.slice(soruOnce).join(', ')})`);
+  denet(!hatalar.length, `${ad}: sayfa hatası ${hatalar.join(' | ')}`);
+  console.log(`${ad}: Kul görseli ${once} → ${sonra}, teslimden önce ${soruOnce} karar, sonra ${sorular.length - soruOnce}${ogre ? '; sıra partide, savaş sürüyor' : '; zafer, akıbet soruluyor'}`);
+  await ctx.close();
+}
 if (process.argv.includes('--gecersiz')) await gecersiz();
+else if (process.argv.includes('--kul')) { await kulTeslim(false); await kulTeslim(true); }
 else for (const h of satirlar) for (const t of turlar) {
   const metin = serializeSession(kayit(h, t));
   const eski = await oyna(metin, false, `${h}-${t}-eski`);

@@ -3,6 +3,7 @@
  * buradan; mesajlar savaş günlüğüne, kayda ve tekrar oynatmaya girmez. Tembel (oda ekranları ve savaş ekranı yükler).
  */
 import { useEffect, useState } from 'react';
+import { GERI, useGeri } from '../app/geriTusu';
 import { t } from '../i18n';
 import type { OzelKayit } from '../room/host';
 import { OZEL_MESAJ_AZAMI } from '../room/protocol';
@@ -125,6 +126,7 @@ export function OdaMesajDugmesi(props: { odaId?: string; gm: boolean }) {
   const C = t().odaCevrimici;
   const yenile = useYenile();
   const [acik, setAcik] = useState(false);
+  useGeri(acik, () => setAcik(false), GERI.pencere);
   const [secili, setSecili] = useState<string | null>(null);
   useEffect(() => (props.gm ? hostAbone((e) => { if (e.tur === 'mesaj' || e.tur === 'uyeler') yenile(); }) : ozelAboneOl(yenile)), [props.gm]);
   const host = props.gm && props.odaId ? aktifHost(props.odaId) : null;

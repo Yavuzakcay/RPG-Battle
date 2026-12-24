@@ -4,6 +4,7 @@
  * `app/akinKosu.ts`; koşu karakterlerin kopyasıyla oynanır.
  */
 import { useEffect, useRef, useState } from 'react';
+import { useGeri } from '../app/geriTusu';
 import { autoShortRestDice, currentStop, isFinalStop, longRestBlock, shortRestsLeft } from '../journey/engine';
 import { AKIN_UZUNLUKLAR, AKIN_ZORLUKLAR, type AkinUzunluk, type AkinZorluk } from '../journey/akin';
 import { diriltenler, kosuUzunKalan } from '../journey/kosu';
@@ -183,6 +184,7 @@ function Ara(props: { kayit: AkinKayit; run: (c: JourneyCommand) => AkinKayit | 
   const A = t().akin;
   const j = props.kayit.state;
   const [birak, setBirak] = useState(false);
+  useGeri(birak, () => setBirak(false));
   const stop = currentStop(j);
   const all = j.route.stops.length;
   const oduller = j.kosu?.oduller ?? [];

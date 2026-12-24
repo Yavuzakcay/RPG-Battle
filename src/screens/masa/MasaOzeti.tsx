@@ -4,6 +4,7 @@
  * cihazında (host); mesaj yok, savaşa ve kayda dokunmaz. Tembel (oda lobisi ve savaş ekranı yükler).
  */
 import { useEffect, useState } from 'react';
+import { GERI, useGeri } from '../../app/geriTusu';
 import { t } from '../../i18n';
 import { items } from '../../data';
 import { resourceDef } from '../../rules/classFeatures';
@@ -90,6 +91,7 @@ export function MasaOzetiPanel(props: { odaId: string; state?: BattleState | nul
 
 /** Savaş ekranında açılır pencere (≡ menüsünden). */
 export function MasaOzetiPenceresi(props: { odaId: string; state: BattleState; onClose: () => void }) {
+  useGeri(true, props.onClose, GERI.pencere);
   return (
     <div className="masa-ozet-pop panel" role="dialog" aria-label={t().masaOzeti.title}>
       <MasaOzetiPanel odaId={props.odaId} state={props.state} onClose={props.onClose} />

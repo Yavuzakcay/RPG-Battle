@@ -40,6 +40,8 @@ import { ResourceChip, iconed, plain, sharedIcons } from '../ui/ResourceChip';
 import { HeroicBadge } from '../ui/HeroicGrant';
 import { hasHeroic } from '../rules/heroicInspiration';
 import { ilkSavasIsaretle } from '../app/ilkSavas';
+import { sessizce } from '../app/parcaYukle';
+import { YeniSurum } from '../ui/YeniSurum';
 /** Görev SAKATLIK-S2: sakatlık listesi tembel parçada (tablo ana parçaya girmez). */
 const SakatlikList = lazy(() => import('../ui/SakatlikList'));
 const YoldasPanel = lazy(() => import('../ui/YoldasPanel').then((m) => ({ default: m.YoldasPanel })));
@@ -59,7 +61,7 @@ function useMapName(mapId: string | undefined): string | undefined {
   useEffect(() => {
     if (!mapId) return;
     let live = true;
-    void Promise.all(Object.values(MAP_FILES).map((load) => load().catch(() => null)))
+    void sessizce(() => Promise.all(Object.values(MAP_FILES).map((load) => load().catch(() => null))))
       .then((list) => { const m = list.find((x) => x?.id === mapId); if (live && m) setName(m.name); });
     return () => { live = false; };
   }, [mapId]);
@@ -140,6 +142,7 @@ export function Home(props: { onPlayer: () => void; /** Hızlı savaş (Görev O
           <h1 className="brand-title"><img className="brand-yazi logo-yazi" src={`${import.meta.env.BASE_URL}logo/acilis-yazi.webp`} alt={APP_NAME} width={1331} height={195} /></h1>
         </header>
         <nav className="home2-panel" aria-label={H.actions}>
+          <YeniSurum />
           {props.saveProblem && (
             <div className="home-card resume save-problem" role="alert" data-testid="home-save-problem">
               <span className="home-icon"><IconWarning size={26} /></span>

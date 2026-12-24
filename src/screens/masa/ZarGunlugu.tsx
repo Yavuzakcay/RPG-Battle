@@ -3,17 +3,19 @@
  * ifade kutusu (`1d20+5`, `4d6kh3`, `1d20 adv`), etiket, herkese açık / yalnız Game Master, günlük. Zarı host atar;
  * yeni zar var olan zar tepsisinde (2D/3D) oynar (yalnız görünüm). Savaşa, kayda ve tekrar oynatmaya girmez. Tembel.
  */
-import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { Suspense, useEffect, useRef, useState } from 'react';
+import { GERI, useGeri } from '../../app/geriTusu';
 import { t } from '../../i18n';
 import type { DiceRoll } from '../../battle/types';
 import { diceTimings, useDiceAnimSetting } from '../../ui/diceAnim';
 import { dice3dAllowed } from '../../ui/dice3dSupport';
 import { diceThemeOf } from '../../ui/diceTheme';
 import type { TrayItem } from '../../ui/DiceTray';
+import { sus } from '../../ui/sus';
 import { ZAR_ETIKET_AZAMI, ZAR_IFADE_AZAMI, type ZarGorunurluk, type ZarKaydi, type ZarRedNedeni } from '../../room/masa/zar';
 import { aktifHost, aktifIstemci, hostAbone, zarAboneOl } from '../odaCanli';
 
-const DiceTray = lazy(() => import('../../ui/DiceTray'));
+const DiceTray = sus(() => import('../../ui/DiceTray'), (p) => p.onSkip());
 const HIZLI = [4, 6, 8, 10, 12, 20, 100];
 
 /** Bu cihazın zar günlüğü (GM'de host, oyuncuda istemci): kayıtlar, kendi kimliği, atma. Yeni kayıtta `onYeni`. */
@@ -143,6 +145,7 @@ export function ZarGunluguPanel(props: { odaId?: string; gm: boolean; tepsi?: bo
 export function ZarGunluguDugmesi(props: { odaId?: string; gm: boolean }) {
   const Z = t().masaZar;
   const [acik, setAcik] = useState(false);
+  useGeri(acik, () => setAcik(false), GERI.pencere);
   const [yeni, setYeni] = useState(0);
   const host = props.gm && props.odaId ? aktifHost(props.odaId) : null;
   if (props.gm ? !host : !aktifIstemci()) return null;

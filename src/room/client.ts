@@ -26,7 +26,7 @@ import { dinleyiciler, type BaglantiDurumu, type Rol, type RoomTransport, type Z
 
 export type IstemciOlayi =
   | { tur: 'kabul'; anahtar: string; rol: Rol }
-  | { tur: 'red'; neden: RedNedeni; ayrinti?: string; bitenler?: string[] }
+  | { tur: 'red'; neden: RedNedeni; ayrinti?: string; eski?: 'host' | 'istemci' | 'belirsiz'; bitenler?: string[] }
   /** Görev ODA-5: Game Master'ın katılım onayı bekleniyor. */
   | { tur: 'onay_bekle' }
   | { tur: 'oda' }
@@ -310,7 +310,7 @@ export class OdaIstemci {
         if (this.cizgiler.length) { this.cizgiler = []; this.ol.yay({ tur: 'cizim' }); }
         this.girisYaniti({ tur: 'kabul', anahtar: m.anahtar, rol: m.rol });
         return;
-      case 'red': this.girisYaniti({ tur: 'red', neden: m.neden, ...(m.ayrinti ? { ayrinti: m.ayrinti } : {}), ...(m.bitenler ? { bitenler: m.bitenler } : {}) }); return;
+      case 'red': this.girisYaniti({ tur: 'red', neden: m.neden, ...(m.ayrinti ? { ayrinti: m.ayrinti } : {}), ...(m.eski ? { eski: m.eski } : {}), ...(m.bitenler ? { bitenler: m.bitenler } : {}) }); return;
       case 'onay_bekle': this.girisYaniti({ tur: 'onay_bekle' }); return;
       case 'kampanya_sor': {
         // Görev ODA-8f: aynı `katil` bu kampanyanın kanıtıyla yeniden (sırrın kendisi değil: cihaz sırrından türetilen kampanya sırrı).

@@ -218,7 +218,9 @@ export async function monsterRows(): Promise<{ rows: GRow[]; info: MonsterInfo }
   const gizli = new Set(read<{ dexGizli: string[] }>('data/canavarlar-kadim.json').dexGizli);
   // Görev KESIM-VE-EKLEME: yeni yaratıklar ve füzyonlar da (hepsi Dungeondex'te).
   // CUGGUL-KAYIT: seçilebilir katalog listesi kadimlerle kesişir; kimlik tekil, gizli varyantlar hiç yok.
-  const liste = [...monsters, ...katalogMonsters.filter((m) => m.kaynak === MUHUR_KAYNAK), ...kadimMonsters(), ...selectableKatalogMonsters()].filter((m) => !gizli.has(m.id));
+  // MALEK-CAGIRMA: çekirdekten doğanlardan yalnız Dungeondex'teki (Çekirdek Kulu).
+  const cekirdek = read<{ dex: Record<string, unknown> }>('data/canavarlar-cekirdek.json').dex;
+  const liste = [...monsters, ...katalogMonsters.filter((m) => m.kaynak === MUHUR_KAYNAK || m.id in cekirdek), ...kadimMonsters(), ...selectableKatalogMonsters()].filter((m) => !gizli.has(m.id));
   const rows = [...new Map(liste.map((m) => [m.id, m])).values()].map((m): GRow => {
     const ref = (m.avatar ?? `monsters/${m.id}.webp`).replace(/^\//, '');
     const same = (sameAs.get(m.id) ?? []).filter((x) => !x.endsWith('-uyku'));
@@ -439,9 +441,9 @@ export function unboundRows(): GRow[] {
   ekle('Dragonborn ara form', mn.araForm, 'Dragonborn ara formu');
   ekle('iblis', mn.iblis, 'iblis');
   ekle('sunak', mn.sunak, 'sunak hayvanı');
-  // KUL-KESIM: Çekirdek Kulu'nun altı görünümü (stat bloğu ve çağırma MALEK-CAGIRMA'da bağlanacak).
+  // KUL-KESIM: Çekirdek Kulu'nun altı görünümü (MALEK-CAGIRMA: bağlı, burada görünmez).
   const kul = fs.existsSync(path.join(ROOT, 'data/malek-kul-gorsel.json')) ? read<Record<string, Record<string, K>>>('data/malek-kul-gorsel.json') : {};
-  ekle('Çekirdek Kulu', kul.kul, 'Çekirdek Kulu (MALEK-CAGIRMA bekliyor)');
+  ekle('Çekirdek Kulu', kul.kul, 'Çekirdek Kulu');
   return out;
 }
 

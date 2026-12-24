@@ -270,6 +270,8 @@ input[type='number'] { width: 90px; }
 .radial-btn { position: absolute; z-index: 4; border-radius: 50%; background: rgba(15, 20, 26, 0.9); color: #fff; border: 2px solid #ffd400;
   font-size: 11px; line-height: 1.1; padding: 2px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5); }
 .radial-btn.disabled { opacity: 1; background: rgba(40, 44, 50, 0.95); border-color: rgba(255, 255, 255, 0.25); color: rgba(255, 255, 255, 0.4); cursor: default; }
+/* Görev DOKUNMA: eylem yapamayan karakterde "Turu bitir" öne çıkar. */
+.radial-btn.onde { background: #c0392b; border-color: #fff; font-weight: 700; box-shadow: 0 0 0 4px rgba(255, 212, 0, 0.55); }
 .radial-btn { -webkit-touch-callout: none; user-select: none; }
 .radial-tip { position: absolute; z-index: 7; transform: translate(-50%, -100%); max-width: 230px; padding: 6px 9px; border-radius: 10px;
   background: rgba(15, 20, 26, 0.95); color: #fff; font-size: 12px; line-height: 1.35; pointer-events: none; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5); }
@@ -369,6 +371,7 @@ input[type='number'] { width: 90px; }
 .economy span.climb-note { position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%); width: min(340px, calc(100vw - 32px));
   white-space: normal; background: rgba(15, 20, 26, 0.92); padding: 6px 10px; border-radius: 10px; font-size: 12px; line-height: 1.35; }
 .toasts { display: flex; flex-direction: column; gap: 4px; pointer-events: none; }
+.toasts.ust { position: absolute; left: 0; width: max-content; max-width: min(300px, 80vw); }
 .toast { background: rgba(15, 20, 26, 0.85); padding: 4px 10px; border-radius: 10px; font-size: 12px; max-width: 300px;
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .toast.error { background: rgba(160, 30, 40, 0.92); color: #fff; }
@@ -1797,6 +1800,12 @@ input[type="range"]:disabled { accent-color: var(--off); }
 .spell-comps .comp-note { flex-basis: 100%; font-weight: 400; color: inherit; opacity: 0.85; }
 .spell-comps .comp-note.hot { font-weight: 700; }
 
+/* Görev MALEK-CAGIRMA: boss çağırmasının belirme yerleri (bir tur kala) ve boss kartındaki yaklaşan dalga. */
+.cagri-yer { pointer-events: none; }
+.cagri-yer polygon { fill: #ff7a1a; fill-opacity: 0.2; stroke: #ff9a3c; stroke-width: 4; stroke-dasharray: 12 8; }
+.cagri-yer circle { fill: none; stroke: #ffd08a; stroke-width: 4; }
+.goals-strip .goal.cagri-yakin { color: #ffb45c; font-weight: 700; }
+
 /* Görev OD1C: hedeflerde haritadan seçim. Turuncu = seçili/işaretli (SD10); eylem düğmeleri turkuaz. */
 .goal-pick-hex { fill: var(--sel); fill-opacity: 0.38; stroke: var(--sel); stroke-width: 5; pointer-events: none; }
 .goal-pick-mark { fill: #fff; font-size: 26px; font-weight: 700; paint-order: stroke; stroke: #000; stroke-width: 3px; pointer-events: none; }
@@ -1936,6 +1945,17 @@ input[type="range"]:disabled { accent-color: var(--off); }
 .pt-body .dice-prompt { max-width: none; box-shadow: none; }
 .mb-screen.portrait .hud-corner.tr.info-box { left: 6px; right: 56px; max-width: none; }
 .pt-body .economy-extra { justify-content: flex-start; }
+
+/* Görev DOKUNMA: savaş bitince çekmece kalkar, sonuç tablosu harita alanının tamamını kullanır. */
+.mb-screen.portrait .hud-banner.summary { max-height: calc(100% - 12px); }
+/* Görev DOKUNMA: geri tuşunun "Çıkılsın mı?" sorusu. */
+.cikis-soru { position: fixed; inset: 0; z-index: 65; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(0, 0, 0, 0.55); }
+.cikis-kutu { width: min(340px, 100%); box-sizing: border-box; padding: 16px; border-radius: 14px; background: rgba(15, 20, 26, 0.98); color: #fff; border: 1px solid rgba(255, 255, 255, 0.25); }
+.cikis-kutu > strong { font-size: 18px; }
+.cikis-kutu > p { margin: 8px 0 14px; font-size: 14px; color: #d5dee4; }
+.cikis-kutu .choice { display: flex; gap: 8px; justify-content: flex-end; }
+.cikis-kutu .choice button { min-height: 44px; }
+.cikis-kutu .choice button.ghost { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.35); }
 
 /* Görev WS92: Serüven'de Wild Shape biçim listesi (parti çubuğu). */
 .form-swap > div { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; margin-top: 4px; }
@@ -2084,3 +2104,15 @@ input[type="range"]:disabled { accent-color: var(--off); }
 .kampanya-ad input { margin-left: 0.4rem; max-width: 18rem; }
 .kampanya-engelli { opacity: 0.6; }
 .kampanya-cihaz code, .kampanya-panel code { word-break: break-all; }
+/* Görev SAGLAMLIK: inmeyen parça bildirimi (React dışı, her şeyin üstünde) ve çöken ekran. */
+.kurtarma { position: fixed; left: 50%; transform: translateX(-50%); z-index: 1100; background: rgba(15, 20, 26, 0.96); color: #fff; border: 1px solid rgb(255 255 255 / 0.18); border-radius: 12px; box-shadow: 0 8px 30px rgb(0 0 0 / 0.45); }
+.kurtarma.bekleniyor { bottom: calc(12px + env(safe-area-inset-bottom)); padding: 8px 14px; font-size: 14px; width: max-content; max-width: calc(100vw - 24px); pointer-events: none; }
+.kurtarma.acilamadi { top: 50%; transform: translate(-50%, -50%); padding: 18px; width: min(420px, calc(100vw - 24px)); display: grid; gap: 10px; }
+.kurtarma.acilamadi strong { font-size: 18px; }
+.kurtarma.acilamadi p { margin: 0; }
+.kurtarma button.ghost { background: transparent; color: #fff; border-color: rgb(255 255 255 / 0.35); }
+.kurtarma-dugmeler { display: flex; flex-wrap: wrap; gap: 8px; }
+.kok-hata { max-width: 560px; margin: 12vh auto 0; display: grid; gap: 12px; }
+.kok-metin { white-space: pre-wrap; overflow-wrap: anywhere; user-select: all; }
+.home2 .home2-yeni { margin: 0; text-align: center; font-size: 14px; }
+.home2 .home2-yeni button { min-height: 36px; padding: 4px 6px; background: none; border: none; color: inherit; text-decoration: underline; font: inherit; font-weight: 700; }
