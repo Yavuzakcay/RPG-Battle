@@ -3,7 +3,7 @@
  * arası (ödül, dinlenme, iksir, diriltme) ve sonuç. Kurallar yolculuk motorunda (`journey/engine.ts` koşu kipi), koşu akışı
  * `app/akinKosu.ts`; koşu karakterlerin kopyasıyla oynanır.
  */
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useGeri } from '../app/geriTusu';
 import { autoShortRestDice, currentStop, isFinalStop, longRestBlock, shortRestsLeft } from '../journey/engine';
 import { AKIN_UZUNLUKLAR, AKIN_ZORLUKLAR, type AkinUzunluk, type AkinZorluk } from '../journey/akin';
@@ -12,7 +12,7 @@ import type { JourneyCommand, JourneyMember, JourneyPrize, JourneyState } from '
 import { akinBaslat, akinOturumu } from '../app/akinBattle';
 import { HAZIR_SEVIYELER, HAZIR_VARSAYILAN, hazirParti } from '../app/akinHazir';
 import { akinDereceleri, dereceAnahtari } from '../app/akinKayit';
-import { akinKomut, esyaAdaylari, esyaVer, kazanilanEsyalar, kosuKarakterleri, savasSonu } from '../app/akinKosu';
+import { akinKomut, ekOdulEsyalari, esyaAdaylari, esyaHakki, esyaVer, kazanilanEsyalar, kosuKarakterleri, savasSonu } from '../app/akinKosu';
 import { alabilenler, iksirAlabilenler } from '../app/akinOdul';
 import { clearAkin, clearAkinSavas, kazanilan, loadAkin, loadAkinSavas, saveAkin, saveAkinSavas, type AkinKayit } from '../app/akinSave';
 import { themeLabel } from '../app/diceUnlock';
@@ -148,7 +148,7 @@ function Kurulum(props: { characters: SavedCharacter[]; onStart: (party: SavedCh
         <IconOnslaught size={24} /><span>{A.start}</span>
       </button>
       <p className="akin-derece">{party.length === 0 ? A.pickOne : derece ? A.best(derece, uzunluk) : A.noBest}</p>
-      <p className="mute">{A.rules(akin.dinlenme.kisa, akin.dinlenme.uzun)}</p>
+      <p className="mute">{A.rules(akin.dinlenme.kisa, akin.dinlenme.uzun)}{!hazir && ` ${A.itemRule(akin.kosuSonu.yenilgiEnAzZafer, akin.kosuSonu.ekOdulUzunluk)}`}</p>
     </section>
   );
 }
@@ -308,17 +308,18 @@ function Sonuc(props: { kayit: AkinKayit; characters: SavedCharacter[]; onGive: 
   const { state: j, ek } = props.kayit;
   const all = j.route.stops.length;
   const list = ek.hazir ? [] : kazanilanEsyalar(j);
+  const ekList = ek.hazir ? [] : ekOdulEsyalari(j);
   const kendi = kosuKarakterleri(j, props.characters);
-  const verilen = ek.verildi ? items.find((i) => i.id === ek.verildi?.esya) : undefined;
-  let secim: ReactNode = null;
-  if (ek.verildi && verilen) secim = <p className="akin-verildi"><Ikon id={verilen.id} />{A.kept(ek.verildi.karakter, verilen.name)}</p>;
-  else if (list.length > 0 && kendi.length > 0) {
-    secim = (
-      <>
-        <h2>{A.keep}</h2>
-        <p className="mute">{A.keepNote}{kendi.some((c) => uyelikleriOf(c).length > 0) ? ` ${A.keepRoom}` : ''}</p>
+  const secim = (id: string, baslik: string, not: string, esyalar: Item[], verildi: AkinKayit['ek']['verildi']) => {
+    const verilen = verildi ? items.find((i) => i.id === verildi.esya) : undefined;
+    if (verildi && verilen) return <section className="panel" data-testid={id}><p className="akin-verildi"><Ikon id={verilen.id} />{A.kept(verildi.karakter, verilen.name)}</p></section>;
+    if (!esyalar.length || !kendi.length) return null;
+    return (
+      <section className="panel" data-testid={id}>
+        <h2>{baslik}</h2>
+        <p className="mute">{not}{kendi.some((c) => uyelikleriOf(c).length > 0) ? ` ${A.keepRoom}` : ''}</p>
         <div className="akin-oduller">
-          {list.map((it) => {
+          {esyalar.map((it) => {
             const kime = esyaAdaylari(j, props.characters, it);
             return (
               <div key={it.id} className="akin-odul on">
@@ -328,9 +329,9 @@ function Sonuc(props: { kayit: AkinKayit; characters: SavedCharacter[]; onGive: 
             );
           })}
         </div>
-      </>
+      </section>
     );
-  }
+  };
   const dereceler = akinDereceleri();
   return (
     <>
@@ -341,7 +342,9 @@ function Sonuc(props: { kayit: AkinKayit; characters: SavedCharacter[]; onGive: 
         <p>{H.akinDiff[j.difficulty]} · {A.battles(all)}{ek.rekor ? <strong className="akin-rekor"> {A.record}</strong> : ''}</p>
         {ek.zar && <p className="akin-zar"><img src={`${BASE}zarlar/${ek.zar}/d20.webp`} alt="" width={56} height={56} />{A.die(themeLabel(ek.zar, getLang()))}</p>}
       </section>
-      {secim && <section className="panel">{secim}</section>}
+      {esyaHakki(j)
+        ? <>{secim('akin-ek-esya', A.extra(all), A.extraNote, ekList, ek.ekVerildi)}{secim('akin-esya', A.keep, A.keepNote, list, ek.verildi)}</>
+        : list.length > 0 && kendi.length > 0 && <section className="panel"><p className="mute">{A.needWins(akin.kosuSonu.yenilgiEnAzZafer)}</p></section>}
       <section className="panel">
         <h2>{A.bestTitle}</h2>
         <table className="akin-tablo">

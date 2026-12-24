@@ -15,6 +15,31 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **"Düşmanlar kendiliğinden oynasın":** ≡ menüsünde, varsayılan kapalı, cihazda hatırlanır; Akın'daki yol. Çevrimiçi odada, izleyende ve eğitimde görünmez.
 - **Küçükler:** "☁ Hava" yalnız görünen, uçabilen ya da havadaki biri varken. Bildirimler sıradaki yaratığın üstüne gelecekse haritanın üst tarafında çıkar. Ayarlar'da "İlk savaş" başlığı düzeldi. "Ana saldırı" satırı en çok hasar beklenen saldırıyı yazar: Wizard'da cantrip, Extra Attack'ı olan dövüşçüde silah.
 - **Doğrulama:** typecheck; `src/ui`, `src/screens`, `src/dungeondex` testlerinin tamamı ve `src/app`'in ilgili dosyaları (yeni 27 test dahil, 1528 test yeşil); gerçek dokunuşla uçtan uca `node scripts/dokunma-e2e.mjs`, ayrıca ilk savaş ve teslim betikleri; build (ana parça 494,07 kB / 500); check:harita 166/166 (bütün harita ve varyantlar). check:ses atlandı (ilgisiz). Tam `npm test` çalıştırılmadı.
+## AKIN-AYAR: Akın'ın ikinci ayar turu, ek seçim ve eşya şartı (2026-12-24; kural, kayıt ve oda protokolü sürümü değişmedi)
+
+- **Bütçe (kullanıcı):** Normal boss katı 1,35 → 1,2; 9. seviye çarpanı 0,68 → 0,75.
+- **Seviye eğrisi:** çarpan artık zorluk başına ayrı (`data/akin.json` `seviyeCarpani`), böylece bir satırı düzeltmek aynı seviyenin öbür satırlarını kaydırmaz. Ölçülen seviyelerin arası doğrusal, kişi başına bütçe her seviyede artar. 18–20 tahmin.
+- **Ölçüm:** 5 savaş, 3 / 5 / 9 / 13 / 17. seviye × üç zorluk × 50 koşu. 15 satırın 13'ü hedefte (±10). Tutmayan sekiz satıra birer düzeltme yapıldı. Hedef dışında kalan: 13. seviye Kolay %54, 17. seviye Normal %32.
+- **Son iki sayı (kullanıcı):** bu iki satırın çarpanı 0,85 → 0,80; yeniden ölçülmedi, model tahmini ≈%62 ve ≈%40.
+- **Ölçüm partisi:** `boss-hedef`. 9. seviyeye dek `a2-klasik` ile aynı dört kişi; `a2-klasik`'in 10+ seviye verisi yok, 13 ve 17'de 5. seviye büyüleriyle kalırdı.
+- **7 savaş (kullanıcı):** ayar yok. Bitiren, koşuda kazandıklarından birine ek olarak üç yeni eşyadan birini daha seçer. Yorum: "fazladan bir ödül seçimi", üç teklifli yeni bir seçim sayıldı; koşuda az eşya almış olan da yararlanır. Teklif koşunun tohumundan çıkar, ekran yeniden açılınca değişmez.
+- **Eşya kasmaya karşı (kullanıcı):** yenilgide eşya yalnız en az 3 savaş kazanıldıysa verilir. Zaferde şart yok. Kurulumda ve sonuç ekranında yazar. Eşikler veride (`kosuSonu`).
+- **Bulunan hata, düzeltildi:** iri düşman haritaya yerleşemeyince savaş kurulumda kalıyor, Game Master olmadığı için koşu tıkanıyordu (ölçümde 11 koşu). Koşu başlarken her durak bu partiyle kurulup denenir; sığmayan, oynanmamış ve düşmanların ortamına en çok uyan haritaya alınır. Başlamış koşular savaş açılırken aynı yoldan kurtulur. Bedeli koşu başında bir kez ≈0,16 sn (bu makine; telefonda ölçülmedi).
+- **Doğrulama:** typecheck; ilgili testler (29 dosya, 217 test) yeşil; build, ana parça 492,33 kB / 500; uçtan uca `node scripts/akin-e2e.mjs` telefon ve masaüstünde. `check:harita` ve `check:ses` atlandı (ilgisiz).
+
+## BAGISIK-TEPKI-2: büyü seviyesine bağışıklık tepkiyle yapılan büyüde de geçerli (2026-12-24; kural sürümü 184, kayıt sürümü aynı)
+
+- **Hata:** bağışıklık (`buyuSeviyeBagisik`) yalnız büyü komutunun sonunda işliyordu. Tepkiyle yapılan büyü bu yoldan geçmediği için Kara Malek 6. seviye ve altındaki Hellish Rebuke'tan hasar alıyordu.
+- **Kural (184+), kullanıcı kararı:** bağışık yaratığa tepkiyle yapılan büyü de işlemez. Kapsam:
+  - **Hellish Rebuke:** hasar yok.
+  - **Counterspell:** hedefi büyüyü yapan. Kara'nın büyüsünü yalnız 7. seviye ve üstü slot kesebilir. Canavarların Protective Magic'i de aynı kurala bağlı.
+  - **Hazırla ile tutulan büyü:** salınınca bağışığa işlemez. Alan büyüsünde yanındakiler etkilenir, bağışık olan da bu büyüye hasar tepkisi vermez (BAGISIK-TEPKI).
+  - Shield ve Feather Fall kendine ya da dosta yapılır, değişmedi. Burning Note gibi büyü olmayan karşılıklar bağışığa işlemeye devam eder.
+- **İstem:** yetmeyen slot ya da hedef düğmesi kapalı ve "hedef bağışık" yazar, altında not çıkar. Hepsi kapalıysa yalnız "Kullanma" kalır. Kapalı seçenek hiçbir yoldan (odadaki oyuncu, "Her zaman" ayarı) kullanılamaz: tepki hakkı ve slot harcanmaz.
+- **Öneri:** yeten en düşük slot. Counterspell'de bunun için gereken slot, durdurulacak büyünün seviyesini aşıyorsa öneri "Kullanma"; oyuncu isterse yine kullanır. Tiefling'in slotsuz hakkı yetmiyorsa ve yeten slot varsa büyü slotla yapılır, hak durur.
+- **⚠ Dokunulmadı:** tepki olmayan karşılık hasarı (Fire Shield) ve Holy Aura'nın körleştirmesi bağışık yaratığa hâlâ işliyor; istek yalnız tepki büyüleriydi.
+- **Denge:** Kara Malek yeniden ölçülmedi (kullanıcı kararı; MALEK-OLCUM'da ölçülecek). Bağışıklığı olmayan savaşta 184 = 183.
+- **Doğrulama:** typecheck; ilgili testler (`src/battle`, `src/rules`, `src/room`, `src/ui`, `src/screens`, `src/app`, `src/data`, `src/i18n`: 662 dosya, 7786 test) yeşil; `src/battle/bagisikTepki184.test.ts` 184 ile 183'ü yan yana dener; `src/sim/tepki184Regresyon.test.ts` 5 ft'te dört senaryo, 3 ft'te Orman; istem derlenmiş uygulamada gerçek düşman turunda denendi (hepsi kapalı ve 7. seviye slotlu); build, ana parça 492,33 kB / 500; check:harita 166/166. check:ses atlandı (ilgisiz).
 
 ## BAGISIK-TEPKI: bağışık yaratık hasar almadığı büyüye karşılık vermez (2026-12-24; kural sürümü 183, kayıt sürümü aynı)
 
