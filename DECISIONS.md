@@ -12,6 +12,12 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Şema:** `canavarTabani.hasarEk` sınırı ±10 → ±15 (Rafet için). `acEk` ve `dcEk` aynı.
 - **Süre:** ortalama sınırını Cebin, Atalet, Armağan ve az farkla Haris, Candan, Hodbin; tek karar sınırını Atalet, Armağan, Mahir aşıyor. Optimizasyon ayrı iş (kullanıcı kararı). `tabanOlcumRun.ts --yavas N` en yavaş kararların aday dökümünü verir.
 - **Doğrulama:** typecheck, ilgili testler (42 dosya), build (ana parça 467,28 kB / 500). check:harita ve check:ses atlandı (ilgisiz). Tam `npm test` çalıştırılmadı.
+## ANKA-ZEMIN: Kozmik Anka Alevi'nin dost ve düşman görseli (2026-12-24; yalnız görünüm, kural ve kayıt sürümü değişmedi)
+
+- **Bağlama:** Celestial Glide'ın yerde bıraktığı kalıcı alan (`k109:Celestial Glide`, 3 tur; hasar ve şifa kuralı) motorda zaten vardı; yeni mekanik yok. Eski tek parça `zemin-lav` yerine altıgen başına bir döngü.
+- **Taraf:** görüntüleyen parti sayılır. Alanı partinin tarafı kurduysa `zemin-anka-dost`, yoksa `zemin-anka-dusman` (`canavar-efekt.json` `zemin` satırında `dost`; ölçüt alanın `side` alanı).
+- **Çizim:** `zeminKaro`'da yeni `altigen` (doku eni, altıgen eni katı): doku altıgene bütün oturur, kolları altıgenin köşelerine gelsin diye 90° döner. Üst üste gelen alanlarda (hasar + şifa, ikinci koridor) altıgen başına tek çizim. Hareketi azaltta tek kare.
+- **Kesim:** düşman sayfası yeşil anahtarla (içteki siyah opak, normal karışım), dost sayfası parlaklık alfasıyla. Kaynaklar `anka-alev-zemin-dusman-v2.jpg` ve `anka-alev-zemin-dost.jpg`; eski mor sürüm kullanılmadı. Görünüm: `harita/belgeler/ANKA-ZEMIN/anka-zemin.jpg`.
 ## YZ-DUVAR-ZAMAN: boss duvarla partiyi böler, Time Stop'u hazırlığa harcar (2026-12-24; kural sürümü 176, kayıt sürümü 44 aynı)
 
 - **Kapsam:** yalnız yapay zekâ, yalnız boss profilli kâğıt düşman (tek kapı `boss176`). Parti, sıradan düşman, oyuncu komutları ve motor kuralları aynı.
