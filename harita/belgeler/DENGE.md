@@ -127,7 +127,9 @@ Eski ve yeni kod aynı makinede art arda koşuldu (boş makine; Mahşer 4, Malek
 - **İlk üç sütun** resmi araç (`vite-node`), aşağıdaki tabloyla aynı yöntem. Uygulama derlenmiş pakettir; aynı kararlar pakette ≈%25–40 kısa sürüyor.
 - **Makine hızı oynuyor:** eski kod da bugün aşağıdaki tablodakinden kısa çıktı (Cebin 390, tabloda 431; Atalet 284, tabloda 385). Atalet'te kazanç %21; en yavaş makinede ortalaması yine sınırı aşabilir.
 - **Refakatçi ve parti dahil bütün savaşın en uzun kararı** (önce → ısıtmalı, parantezde paket): Haris 17036 → 3282 (1927 ⚠), Cebin 12856 → 1938 (1438), Candan 10518 → 968 (816), Atalet 8746 → 2641 (1582 ⚠), Armağan 5153 → 2237 (1225), Mahir 3243 → 2404 (1668 ⚠), Hodbin 1410 → 980 (794). Kalanlar savaş başındaki Balor, Horned Devil ve Mira kararları; aynı karar ısınınca sınırın altında.
-- **Kararların aynılığı:** 11 bossun savaş imzaları (28 Mahşer, 12 Malek savaşı) ve `kale`, `col`, `orman` imzaları eski kodla aynı; kaydedilmiş 5907 karar eski ve yeni kodda aynı.
+- **Birleştirmeden önce, kural sürümü 180'de yeniden** (boş makine; derlenmiş paket, ısıtmalı; ortalama / en uzun): Kızıl 548 / 3409 ⚠, Ak 361 / 2164 ⚠, Altın 196 / 1687 ⚠, Kara 85 / 1213, Cebin 152 / 676, Atalet 240 / 879 (yeni can ayarıyla), Armağan 131 / 1141, Mahir 92 / 489, Haris 163 / 522, Candan 109 / 488, Hodbin 111 / 606. Bütün savaşın en uzunu: Atalet 3069 ⚠, Haris 2304 ⚠, Mahir 1533 ⚠, ötekiler sınırda.
+- **Haris, dört eşyasıyla (180), resmi araç:** önce 283 / 993, sonra 250 / 1193, ısıtmalı 219 / 719. Savaşın en uzun kararı 13671 → 3199.
+- **Kararların aynılığı (180'de):** 11 bossun savaş imzaları ana dalla aynı; 5563 kaydedilmiş karar aynı; 263 savaşta (12 sınıf partisi, 3–20. seviye) 38.218 karar kısayollu ve kısayolsuz aynı. İlk geniş denetim aday budamada üç açık buldu (ikisi kararı değiştiriyordu), düzeltildi: `DECISIONS.md` YZ-HIZ.
 - **Kızıl ve Ak neden inmiyor:** her aday büyü en az bir kez motorla denenmek zorunda ve bir deneme ≈3 ms (öteki bosslarda 1–2 ms). Kalan süre tek bir yere toplanmıyor. Seçenekler `DECISIONS.md` YZ-HIZ.
 
 ## MAHSER-YOL-A doğrulama turu: 16 kadro, tek tablo (2026-12-24; kural sürümü 174)

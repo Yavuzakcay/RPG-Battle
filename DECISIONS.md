@@ -2,9 +2,9 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
-## YZ-HIZ: yapay zekâ karar süresi (2026-12-24; kararlar birebir aynı, kural sürümü 176 ve kayıt sürümü 44 değişmedi)
+## YZ-HIZ: yapay zekâ karar süresi (2026-12-24; kararlar birebir aynı, kural sürümü (180) ve kayıt sürümü (44) değişmedi)
 
-- **Sonuç:** yedi Mahşer bossu (Cebin, Atalet, Armağan, Mahir, Haris, Candan, Hodbin) ve Kara Malek sınırda (telefon tahmini ortalama 250, en uzun 1500 ms). Altın'ın ortalaması sınırda, tek en uzun kararı üstünde (1849). **Kızıl (522 / 3210) ve Ak (331 / 1844) sınırın üstünde kaldı ⚠.** Derlenmiş paket, ısıtmalı; önce/sonra tablosu `harita/belgeler/DENGE.md` YZ-HIZ.
+- **Sonuç (180'de ölçüldü):** yedi Mahşer bossu (Cebin, Atalet, Armağan, Mahir, Haris, Candan, Hodbin) ve Kara Malek sınırda (telefon tahmini ortalama 250, en uzun 1500 ms). Altın'ın ortalaması sınırda (196), tek en uzun kararı üstünde (1687). **Kızıl (548 / 3409) ve Ak (361 / 2164) sınırın üstünde kaldı ⚠.** Derlenmiş paket, ısıtmalı; önce/sonra tablosu `harita/belgeler/DENGE.md` YZ-HIZ.
 - **Durulan yer (kullanıcı kuralı: karar değişecekse dur):** Kızıl ve Ak karar değiştirmeden inmiyor. Seçenekler:
   - (a) Kararı oyuncu beklerken değil önceden hesaplamak (önceki animasyon sürerken ya da Web Worker'da). Karar aynı kalır, süre kısalmaz ama ekran donmaz. **Öneri bu.**
   - (b) Malek'e de Mahşer bosslarındaki kısa önizlemeyi vermek. Karar değişir: yeni kural sürümü ve Malek dengesinin yeniden ölçümü gerekir. Kazancı ölçülmedi.
@@ -15,10 +15,16 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
   - İlk tur büyü seçimi: iyimser hâliyle bile en iyiyi geçemeyen aday tam önizlenmez (`ai/evaluate.ts` `enIyiler`).
   - Yer taraması: büyücünün yerinden bağımsız retler ve alanlar bir kez hesaplanır; eşiği geçen ilk yerde durulur; uçanın ulaşamayacağı yer için bütün harita aranmaz (Deva'nın tek kararı 2371 → ≈175 ms, bu makinede).
   - Soğuk başlangıç: savaş ekranı açılınca karar kodu boş anlarda bir kez çalıştırılır (`src/ui/yzIsitma.ts`; en uzun adımı bu makinede ≈30–45 ms).
-- **⚠ Varsayım:** aday budama bir üst sınır tahminine dayanır (pay 1,25 kat + 2 puan, `data/yapay-zeka.json` `yzHiz`). 5581 kaydedilmiş kararda hiç aşılmadı, ama matematiksel kanıtı yok. Yeni bir etki ya da tepki eklenince `src/battle/yzHiz.test.ts` kısayollu ve kısayolsuz kararı karşılaştırır.
-- **Kararların aynılığı:** 40 boss savaşının imzası, `kale`/`col`/`orman` imzaları ve 5907 kaydedilmiş karar eski kodla aynı.
+- **⚠ Varsayım:** aday budama bir üst sınır tahminine dayanır (pay 1,25 kat + 2 puan, `data/yapay-zeka.json` `yzHiz`). Matematiksel kanıtı yok; yeni bir etki ya da tepki eklenince `src/battle/yzHiz.test.ts` kısayollu ve kısayolsuz kararı karşılaştırır.
+- **Birleştirmeden önceki geniş denetim bu tahminde üç açık buldu.** İlk ölçümdeki 5581 kararda görünmemişlerdi; ikisi kararı gerçekten değiştiriyordu. Üçü de düzeltildi ve kalıcı testte:
+  - Hedefin kurtarması yalnız ek zarla (Bless, Bardic Inspiration) tutuyorsa: Berserker itmeyi eliyordu.
+  - Karşı taraf çalıştırmada saldırıyorsa (fırsat saldırısı): yaralı Troll hücumu eliyordu.
+  - Kritik hedefi öldürünce itme olmuyor, düşük zarda itilen hedef yanındakine çarpıyor: sınır aşıldı, karar değişmedi.
+- **Kararların aynılığı (düzeltmelerden sonra, 180'de):** 263 savaşta 38.218 karar kısayollu ve kısayolsuz aynı, sınır hiç aşılmadı. 11 bossun savaş imzaları ve 5563 kaydedilmiş karar ana dalla aynı.
+- **Haris'in dört eşyasıyla süresi** (180, resmi araç, ortalama / en uzun): ana dalda 283 / 993, bu işle 219 / 719.
 - **Kapsam dışı, düzeltilmedi:** büyü seviyesine bağışık boss (Kara Malek) hasar almadığı büyüye karşı Hellish Rebuke kullanıyor. `spellImmuneFilter` hasarı sonradan siliyor, tepki kalıyor. Ayrı iş.
-- **Doğrulama:** typecheck; ilgili testler (`src/battle`, `src/rules`, `src/map`, `src/sim`, `src/ui`, `src/screens`, `src/room`, `src/app`, `src/content`, `src/data`) yeşil; build (ana parça 467,83 kB / 500); check:harita 166/166. check:ses atlandı (ilgisiz).
+- **Doğrulama:** typecheck; ilgili testler (`src/battle`, `src/rules`, `src/map`, `src/sim`, `src/ui`, `src/screens`, `src/room`, `src/app`, `src/content`, `src/data`) yeşil (180'de 815 dosya, 8786 test); build (ana parça 486,82 kB / 500; ana dalda da aynı); check:harita 166/166. check:ses atlandı (ilgisiz).
+
 ## ATALET-AYAR: Atalet'in can eki −165 → −25 (2026-12-24; yalnız ayar, kural ve kayıt sürümü değişmedi)
 
 - **Neden:** 178'de üst üste biriken buz duvarı düzeldi, bitmeyen savaş 14'ten 1'e indi, ama parti hâlâ %24 kazanıyordu (hedef %5–15).
