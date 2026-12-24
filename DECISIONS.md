@@ -15,10 +15,9 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
   - Stun ve Kill büyücünün kendisine yapılamaz (öteki hedefli zararlı büyüler gibi; Hazırla'da da böyleydi).
   - Hedef olarak yaratık verilen nişanda (Hazırla, Wish, yapay zekâ) o yaratık alanda değilse komut reddedilir.
   - Gaze of Two Minds'ta koni bağlı dostun yerinden geçerliyse etkisi de oradan çıkar.
-- **Bulundu, dokunulmadı (kullanıcı kararı bekliyor):**
-  - **Regenerate, Tsunami, Foresight, Imprisonment:** savaş menüsünde görünüyor, dokununca yuva harcayıp yalnız "savaş dışı" notu yazıyor. SRD'de dördünün de dökümü 1 dakika. Kilit testinde adlarıyla duruyorlar.
-  - **Wish ile kopyalanan öteki 6–8. seviye büyüler:** ana etkisi işliyor ama ek etkisi eksik. Görülenler: Harm azami canı düşürmüyor, Heal durumu kaldırmıyor, Chain Lightning sıçramıyor. Öteki büyüler tek tek denenmedi.
-- **Kilit testi:** `src/ui/hedefSorKilit.test.ts` bütün büyüleri tarar. Menünün sormadan yaptığı (`hemenYapilir`, menü de aynı işlevi okur) bir büyü yuva harcayıp etkisiz kalırsa kırmızı yanar.
+- **Regenerate, Tsunami, Foresight, Imprisonment (kullanıcı kararı):** savaş menüsünden çıktı. SRD'de dökümleri 1 dakika; menüden yapılınca yuva harcayıp yalnız "savaş dışı" notu yazıyorlardı. Veride `battleHidden`, üretici `scripts/k19-buyu-69.py` aynı. Bu değişiklik kural sürümüne bağlı değil, yalnız menü listesi: motor komutu eskisi gibi kabul eder, Hazırla listesi ve yapay zekâ bu dördünü zaten kullanmıyordu.
+- **Sonraya kaldı (kullanıcı kararı):** Wish ile kopyalanan öteki 6–8. seviye büyülerin ana etkisi işliyor ama ek etkisi eksik. Görülenler: Harm azami canı düşürmüyor, Heal durumu kaldırmıyor, Chain Lightning sıçramıyor. Öteki büyüler tek tek denenmedi.
+- **Kilit testi:** `src/ui/hedefSorKilit.test.ts` bütün büyüleri tarar. Menünün sormadan yaptığı (`hemenYapilir`, menü de aynı işlevi okur) bir büyü yuva harcayıp etkisiz kalırsa kırmızı yanar; bilinen istisna yok.
 - **Denge:** ölçülmedi; Malek formlarının gücü değişebilir, MALEK-OLCUM'da ölçülecek (`harita/belgeler/DENGE.md`). İlk bakışta 9 Malek savaşında 186 ve 187'nin kararları aynı çıktı.
 
 ## SAGLAMLIK PR-2: kayıt güvenliği (2026-12-24; kural, kayıt ve oda protokolü sürümü aynı)
