@@ -3,6 +3,7 @@
  * JSON dışa aktar; Web Share varsa Paylaş (mobil/APK), yoksa indirme. Kâğıt dili arayüz diliyle aynı.
  */
 import { useRef, useState } from 'react';
+import { GERI, useGeri } from '../../app/geriTusu';
 import { createPortal } from 'react-dom';
 import type { SavedCharacter } from '../../rules/builder';
 import { getLang, t } from '../../i18n';
@@ -13,6 +14,7 @@ import { pageToPng } from './png';
 export default function SheetOverlay(props: { c: SavedCharacter; onClose: () => void }) {
   const S = t().sheet;
   const root = useRef<HTMLDivElement | null>(null);
+  useGeri(true, props.onClose, GERI.pencere);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   const base = (props.c.sheet.name || 'karakter').replace(/[^\p{L}\p{N}_-]+/gu, '_');

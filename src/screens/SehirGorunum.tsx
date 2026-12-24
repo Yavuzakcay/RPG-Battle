@@ -4,6 +4,7 @@
  * savaş haritası, "Yakında" ya da NPC yer tutucu. Görsel yüklenemezse `onFail` (çağıran eski hub'a döner).
  */
 import { useState } from 'react';
+import { useGeri } from '../app/geriTusu';
 import { toggleOn, type SeruvenCommand, type SeruvenState } from '../journey/seruven';
 import { gorunumFiltre, yerlesimById } from '../yerlesim/yerlesim';
 import { dugumHedefi, sehirGorunumu, type DugumHedefi, type SehirDugum } from '../yerlesim/sehirGorunum';
@@ -53,6 +54,7 @@ export function SehirGorunumEkrani(props: {
       </>
     );
   };
+  useGeri(sel !== null, () => setSel(null));
   return (
     <section className="sehir-gorunum" data-yerlesim={y.id}>
       <div className="sehir-bar">

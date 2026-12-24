@@ -9,6 +9,7 @@
  * bozuk dosya uygulamayı bozmaz. Kod çalıştırılmaz: yalnızca JSON veri.
  */
 import { useState } from 'react';
+import { useGeri } from '../app/geriTusu';
 import { LANGS, getLang, setLang, t, useLang } from '../i18n';
 import { textOf } from '../rules/subclasses';
 import { saveEndVideo, storedEndVideo } from '../ui/endVideoSetting';
@@ -71,6 +72,7 @@ export function SettingsScreen(props: { onBack: () => void; onChanged?: () => vo
     changed(applyStoredContent());
   };
   const found = counts(loadStore());
+  useGeri(view === 'book', () => setView('main'));
   if (view === 'book') {
     return (
       <div className="menu-screen">
@@ -97,7 +99,7 @@ export function SettingsScreen(props: { onBack: () => void; onChanged?: () => vo
           <div className="set-row set-sound"><div className="set-text"><strong>{U.sound}</strong></div><SoundPanel /></div>
           {props.onIlkSavas && (
             <div className="set-row">
-              <div className="set-text"><strong>{U.ilkSavas}</strong><small>{U.ilkSavasHelp}</small></div>
+              <div className="set-text"><strong>{U.ilkSavas}</strong><p className="mute">{U.ilkSavasHelp}</p></div>
               <div className="set-seg"><button type="button" className="ghost" data-testid="ayar-ilk-savas" onClick={props.onIlkSavas}>{U.ilkSavasAc}</button></div>
             </div>
           )}

@@ -33,6 +33,7 @@ import { kadroDuzenle, kadroIslemi, yolculukKadrosu } from './rules/kadro';
 import { canliYaziciAyarla, karakterlerKaydedildi, uyelikKoru } from './oda/canliKarakter';
 import { setBattleHpVis, setRoomOverlay, type HpVis, type RoomOverlay } from './oda/active';
 import { useResolvedTheme } from './ui/theme';
+import { geriBaslat, GERI, useGeri, type GeriPencere } from './app/geriTusu';
 import { menuScene, useSceneRequest, useSoundBoot } from './ui/audio/sound';
 import { SCREEN_SOUND } from './ui/audio/soundPlan';
 
@@ -147,6 +148,8 @@ export default function App() {
     if (!splashOn) { removeStaticSplash(); return; }
     return watchResume(() => setSplash((k) => k ?? 'resume'));
   }, [splashOn]);
+  // Görev DOKUNMA: geri tuşu (tarayıcı; APK kabuğu `window.diceHexGeri`). Alt ekranlar önceki ekrana döner, ana ekranda uygulamadan çıkılır.
+  useEffect(() => geriBaslat(window as unknown as GeriPencere), []);
   // Dil değişince bütün ağaç yeniden çizilir (metinler `t()` ile okunur).
   const lang = useLang();
   useEffect(() => { document.documentElement.lang = lang; }, [lang]);
@@ -164,9 +167,9 @@ export default function App() {
       <Suspense fallback={<Loading error={null} text={t().common.loading} />}>
         {worldOnly
           ? <WorldMapViewer exploreHubs fog={null} flags={[]} party={null} nodes={[]} prison={{ surfaced: true, days: 0 }} lang={lang === 'en' ? 'en' : 'tr'}
-              onClose={() => { history.replaceState(null, '', window.location.pathname + window.location.search); setWorldOnly(false); }} />
+              onClose={() => { history.replaceState(history.state, '', window.location.pathname + window.location.search); setWorldOnly(false); }} />
           : galeri
-            ? <Galeri onClose={() => { history.replaceState(null, '', window.location.pathname + window.location.search); setGaleri(false); }} />
+            ? <Galeri onClose={() => { history.replaceState(history.state, '', window.location.pathname + window.location.search); setGaleri(false); }} />
             : <Screens screen={screen} setScreen={setScreen} />}
       </Suspense>
       {splash && (
@@ -262,6 +265,15 @@ function Screens({ screen, setScreen }: { screen: Screen; setScreen: (s: Screen)
   // Kuyruk KQ4 CK1: karakter kâğıdı penceresi (listeden).
   const [sheetFor, setSheetFor] = useState<SavedCharacter | null>(null);
   const home = () => setScreen({ name: 'home' });
+  // Görev DOKUNMA: ekranın kendi iç görünümleri (oda, sihirbaz adımı, Dungeondex kaydı) önce kapanır; savaşta ekran kendisi sorar.
+  useGeri(screen.name !== 'home', () => {
+    switch (screen.name) {
+      case 'battle': case 'ilk-savas': return;
+      case 'builder': return setScreen(screen.kopyaOda ? { name: 'oda', roomId: screen.kopyaOda } : screen.oda ? { name: 'katil', roomId: screen.oda.id } : { name: 'player' });
+      case 'notes': return setScreen({ name: 'player' });
+      default: return home();
+    }
+  }, GERI.ekran);
   const apkKapali = !SERUVEN_AVAILABLE && (screen.name === 'seruven' || screen.name === 'journey' || (screen.name === 'battle' && (!!screen.seruven || !!screen.journey)));
   useEffect(() => { if (apkKapali) setScreen({ name: 'home' }); }, [apkKapali]);
   const [resumeError, setResumeError] = useState<string | null>(null);
