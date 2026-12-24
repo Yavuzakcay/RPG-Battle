@@ -1982,8 +1982,8 @@ export const en: Strings = {
       civilians: (saved: number, dead: number) => `Civilians: ${saved} saved, ${dead} died`,
       cols: ['Fighter', 'Dealt', 'Taken', 'Healed', 'Downed', 'Final HP'], civilian: ' (civilian)',
       status: { ayakta: '', 'düştü': 'down', 'öldü': 'dead', teslim: 'surrendered' } as Record<string, string> },
-    reactionImmune: { tag: 'target immune', note: (n: number) => `Target immune: ${n > 0 ? `spells of level ${n} or lower do` : 'cantrips do'} not affect it. Your reaction and slot are not spent.` },
-    enemyPlay: 'Play enemy turn', log: (open: boolean) => (open ? 'Close log' : 'Log'),
+    reactionImmune: { tag: 'target immune', note: (n: number, hepsi: boolean) => `Target immune: ${n > 0 ? `spells of level ${n} or lower do` : 'cantrips do'} not affect it.${hepsi ? ' You keep your reaction and slot.' : ''}` },
+    enemyPlay: 'Play enemy turn', enemyThinking: 'Enemy is thinking…', log: (open: boolean) => (open ? 'Close log' : 'Log'),
     savasSonu: {
       label: 'Highlights', title: { kurtaran: 'Last-moment rescue', vurus: 'Biggest hit', deviren: 'Most takedowns', iyilestiren: 'Top healer', goguslenen: 'Took the most punishment' },
       kurtaran: (who: string, fails: number) => (fails >= 3 ? `${who}, back from the dead` : fails > 0 ? `${who}, at ${fails} failed death save${fails > 1 ? 's' : ''}` : `${who} back on their feet`),

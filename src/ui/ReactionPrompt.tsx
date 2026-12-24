@@ -42,7 +42,7 @@ export function reactionAskText(req: ReactionRequest, state: BattleState): { tit
 /** Görev BAGISIK-TEPKI-2: hedefin bağışık olduğu seçenek varsa istemdeki not (yoksa null). */
 export function reactionImmuneNote(req: ReactionRequest): string | null {
   const n = req.options.flatMap((o) => [o.bagisik, ...(o.choices ?? []).map((c) => c.bagisik)]).find((x) => x !== undefined);
-  return n === undefined ? null : t().battle.reactionImmune.note(n);
+  return n === undefined ? null : t().battle.reactionImmune.note(n, reactionButtons(req).every((b) => b.kapali));
 }
 
 /**

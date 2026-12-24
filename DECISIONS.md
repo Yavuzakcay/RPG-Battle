@@ -12,6 +12,19 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **⚠ Dokunulmadı:** oyuncunun *tepkiyle* yaptığı büyü (Hellish Rebuke) bağışıklık süzgecinden geçmiyor, Kara'ya hasar veriyor (denendi). Ayrı karar ister.
 - **Denge:** Kara Malek aynı 180 tohumda, taze partiye karşı: parti 57 → 60 savaş kazandı (%32 → %33), fark gürültü içinde; ayar yapılmadı (`harita/belgeler/DENGE.md`). Yapay zekânın karar kodu değişmedi.
 - **Doğrulama:** typecheck; ilgili testler yeşil (`src/battle`, `src/rules`, `src/room`, `src/data`: 464 dosya, 6153 test; ayrıca `src/app` ve sürüm regresyonları); `src/battle/bagisikTepki183.test.ts` bütün büyüleri dener; bağışık yaratık bulunmayan savaş 182 ile aynı; build (ana parça 486,91 kB / 500). check:harita ve check:ses atlandı (ilgisiz).
+## YZ-ARKA-PLAN: yapay zekâ kararı arka planda (2026-12-24; kararlar birebir aynı, kural ve kayıt sürümü değişmedi)
+
+- **Neden:** Kızıl ve Ak'ın kararı karar değişmeden sınıra inmedi (YZ-HIZ). Kullanıcı kararı: süre kısalmasa da ekran donmasın.
+- **Ne yapıldı:** karar bir arka plan işçisinde (Web Worker, `src/ui/yzIsci.ts`) hesaplanır. Savaş ekranı durumun kopyasını yollar, işçi aynı motorla komutu seçer; zarlar ve sonuç yine savaş ekranında. "Düşmanı oynat", çağrı ve yoldaş turu, bağlantısı kopan oyuncunun turu bu yoldan.
+- **Önceden hesap:** sıra düşmana geçince ilk karar hemen istenir. Önceki turun zar animasyonu sürerken ya da Game Master düğmeye basmadan hazırlanır.
+- **Bu arada:** düğmede "Düşman düşünüyor…" yazar, harita ve menüler çalışır. Uzak oyuncunun komutu eskisi gibi tur bitince işlenir.
+- **Geçersiz kalan karar (kullanıcı isteği):** karar beklenirken durum değişirse (Game Master düşmanı oyundan çıkarırsa, "Teslim oldu" derse) yarım tur cevap beklenmeden bırakılır, geç gelen karar atılır, yeni durumla ve yeni sıradakiyle yeniden sorulur. Düşman daha oynamadıysa önceden hesap da yenilenir. Test `src/ui/yzArkaPlan.test.ts`, tarayıcıda `--gecersiz`; "Teslim oldu" komutu ve düğmesi ikisinde de deneniyor.
+- **Yedek yol:** işçi kurulamazsa, hata verirse ya da 30 saniyede cevap vermezse karar eskisi gibi sayfada hesaplanır. Kapatma anahtarı `data/yapay-zeka.json` `arkaPlan.acik`.
+- **Kararların aynılığı:** karar durumdan başka bir şeye bakmaz ve zar kullanmaz. Gerçek tarayıcıda Kızıl, Ak ve Altın'ın ilk üç turunda işçinin verdiği 38 karar Node'da yeniden hesaplananla birebir aynı; `src/ui/yzArkaPlan.test.ts` tur, zar ve olayların eski yolla aynı olduğunu denetler.
+- **Donma** (derlenmiş uygulama, bu makine; telefonda ölçülmedi): bir düşman turunda ekranın en uzun kesintisi Kızıl'da 391–522 → 74–109 ms, Ak'ta 268–400 → 29–136 ms, Altın'da 323–391 → 93–116 ms. Turun toplamı kısalmadı, 26–483 ms uzadı (durumun kopyalanması ve gidip gelmesi).
+- **⚠ Bedel:** savaş ekranı ilk açılınca işçi motoru ve veriyi bir kez daha indirir: sıkıştırılmış ≈1,2 MB, sonra tarayıcı önbelleğinde. Derlemenin toplam JS'i 11,4 → 17,2 MB.
+- **Kapsam dışı:** oyuncunun kendi cihazında yapay zekâya bıraktığı çağrı/yoldaş turu (`uzakTurAdimi`) hâlâ o cihazın sayfasında karar verir.
+- **Doğrulama** (birleştirmeden hemen önce, TESLIM'li güncel `birlesik` ile): typecheck; ilgili testler (`src/ui`, `src/screens`, `src/room`, `src/app`, `src/data`, `src/content` ve teslim: 259 dosya, 2025 test) yeşil; build, ana parça 492,33 kB / 500; check:harita 166/166; tarayıcı denetimi `scripts/yz-arka-plan-e2e.ts` ve `--gecersiz` (gerçek "Teslim oldu" düğmesiyle üç kez) temiz. check:ses atlandı (ilgisiz).
 
 ## ILK-SAVAS: ana menüde "İlk savaşını yap" eğitimi (2026-12-24; yalnız arayüz, kural ve kayıt sürümü değişmedi)
 
