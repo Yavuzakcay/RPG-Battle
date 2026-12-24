@@ -45,13 +45,14 @@ describe('kademe tablosu (Malek zinciri)', () => {
     });
   });
 
-  it('dinlenmesiz zincir (malek-dinlenmesiz): sıra ve hedef aynı; can eki ve büyü seviyesi kademe ilerledikçe büyümez, Kara Malek aynı', () => {
+  it('dinlenmesiz zincir (malek-dinlenmesiz): sıra ve hedef aynı; ilk üç kademede can eki, altısında büyü seviyesi büyümez; Kara Malek aynı', () => {
     const D = (kademeJson as unknown as { zincirler: Record<string, KademeZinciri> }).zincirler['malek-dinlenmesiz']!;
     expect(D.sira).toEqual(Z.sira);
     expect(D.kademeler.map((k) => k.hedef)).toEqual(Z.kademeler.map((k) => k.hedef));
     const alti = D.kademeler.slice(0, 6);
+    // YZ-DUVAR-ZAMAN ayar turu (176): 4. ve 5. kademenin can eki artırıldı (240, 200); 6. kademede can eki yalnız tur sınırını doldurur, 1 kaldı.
+    expect(alti.map((k) => k.canEk)).toEqual([50, 25, 10, 240, 200, 1]);
     alti.slice(1).forEach((k, i) => {
-      expect(k.canEk, `${i + 2}. kademe`).toBeLessThanOrEqual(alti[i]!.canEk);
       expect(k.enYuksekBuyu!, `${i + 2}. kademe`).toBeLessThanOrEqual(alti[i]!.enYuksekBuyu!);
     });
     expect(D.kademeler[6]).toEqual(Z.kademeler[6]);

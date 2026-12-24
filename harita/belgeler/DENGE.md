@@ -2,6 +2,33 @@
 
 5. seviye 5 kişilik parti (Bor, Mira, Tavi, Sela, Kael), her senaryo 200 savaş, tohum 1–200, iki taraf da yapay zekâ ile. Komut: `npm run sim -- 200`. Hedef: parti galibiyeti %60–80. Canavar sayıları ve değerleri değiştirilmedi.
 
+## Not: YZ-DUVAR-ZAMAN (2026-12-24, kural sürümü 176) — Kara %17 hedefte, 4–6. kademe hedefin üstünde ⚠, karar süresi sınırı aşıyor ⚠
+
+Yalnız boss profilli kâğıt düşmanın yapay zekâsı: panelli duvarı partiyi bölecek yere kurar, Time Stop'u hazırlığa harcar. Parti `boss-hedef-buyulu`, Çöl gündüz, Normal. Ayrıntı `KARA-MALEK-KAGIT.md`.
+
+| Dinlenmesiz zincir (100 zincir), birikimli % | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|---|
+| Hedef | 90 | 80 | 70 | 50 | 40 | 30 |
+| Ölçülen | 100 | 100 | 98 | 89 ⚠ | 71 ⚠ | 53 ⚠ |
+
+- **Can eki ayar turu:** 4. kademe 1 → 240, 5. kademe 1 → 200, 6. kademe 1 kaldı. Can eki bu hedeflere yetmiyor: Altın'ın oranı 480'e kadar değişmedi, Ak'ınki 200'den sonra doydu. Mor'un kayıpları tur sınırı (18 kaybın 16'sı), can eki yalnız savaşı uzatıyor.
+- **Kara Malek:** altıyı geçip bir uzun dinlenen partiye karşı 108 savaşta **%17** (hedef 20, kabul 15–25; can eki 300). Taze partiye karşı %29 (yalnız bilgi).
+- **Ak:** 100 savaşta %88, bitmeyen yok (172'de %87).
+- **Mahşer'e etkisi yok:** Mahşer kâğıtlarının hiçbirinde panelli duvar ya da Time Stop yok. 16 kadroda 32 savaşın 684 boss kararı 175 ile aynı. 30'ar savaş (`k18-fighter`): Mutedil 174 ve 176 %50, savaşlar birebir aynı. Atalet ikisinde de %17; bitmeyen 4 → 3 farkı 175'ten (TARAF-KILIDI), 1037 boss kararı 175 ile 176 arasında aynı.
+- **Karar süresi** (boş makine, 3–4 savaş; telefon tahmini = ×4, ortalama / en uzun ms; sınır 250 / 1500; kararlar aynı, savaş imzalarıyla):
+
+| Hâl | Önce | Sonra |
+|---|---:|---:|
+| Kızıl | 3242 / 30141 | 1040 / 14243 ⚠ |
+| Ak | 3993 / 33034 | 594 / 3727 ⚠ |
+| Altın | 1138 / 8639 | 385 / 3816 ⚠ |
+| Kara | – | 145 / 2112 ⚠ |
+| Mor | – | 134 / 1243 |
+| Yeşim | – | 98 / 1594 ⚠ |
+| Azurit | – | 89 / 1184 |
+
+  "Önce" bu görevin hızlandırma öncesi kodu. Kalan sürenin çoğu, büyücünün yürüyebileceği her altıgende bütün büyüleri motorla denemesi. Kararı değiştirmeden büyük kazanç kalmadı.
+
 ## MAHSER-YOL-A doğrulama turu: 16 kadro, tek tablo (2026-12-24; kural sürümü 174)
 
 100 savaş (tohum 1–100), Normal, 4 kişilik 20. seviye parti (`k18-fighter`), Açık Buzul. Önceki Mahşer tablolarının (170, 173) yerine geçer. Bitmeyen savaş kayıp sayılır.

@@ -6,6 +6,7 @@ import { kabukIzi } from './elmasKabuk';
 import { omegaYzOn } from './omegaYzSurum';
 import { s161On } from './s161Surum';
 import { yzBagisikOn } from './yzBagisikSurum';
+import { duvarIzi } from './duvarIzi176';
 import { kilitDenedi, kilitSay } from './kilitSayaci';
 import { submerged } from './underwaterCore';
 import { dalisSpec } from './dalisCore';
@@ -19,7 +20,7 @@ import { binekOn } from './binekSurum';
 import { binekMb2On } from './binekMb2Surum';
 import { controlledNow } from './binekMb2';
 import { syncAuthority } from './authority';
-import { spells } from '../data';
+import { buyuKimlikle } from '../data';
 import { homeSide, syncAllegiance } from './allegiance';
 import { POSSESS_FLOOR } from './possessionCore';
 import { syncAuras } from './auras';
@@ -458,8 +459,27 @@ function kapiBase(map: NonNullable<BattleState['map']>, stage: KapiKademe): Kapi
   return map.kapiGecidi ?? { stage, bridge: stage === 1 ? 'up' : 'down', lockFails: 0 };
 }
 
+/**
+ * Görev YZ-DUVAR-ZAMAN (hız; sonuç aynı): tek komut içinde aynı durum nesnesine aynı olay nesnesi ikinci kez uygulanırsa önceki
+ * sonuç döner (reducer saf; çok hedefli büyüler ara durumu her adımda baştan kurar). Bellek komutla birlikte biter (`execute`).
+ */
+let bellek: WeakMap<BattleState, Map<BattleEvent, BattleState>> | null = null;
+export function olayBellegiAc(): void { bellek = new WeakMap(); }
+export function olayBellegiKapat(): void { bellek = null; }
+
 export function applyEvent(state: BattleState, event: BattleEvent): BattleState {
-  return kilitDenedi(syncKarar101(state, syncGroupCarry(syncUnconsciousProne(state, applyEventCore(state, event)), event), event), event);
+  if (!bellek) return applyEventAsil(state, event);
+  let m = bellek.get(state);
+  const once = m?.get(event);
+  if (once) return once;
+  const next = applyEventAsil(state, event);
+  if (!m) { m = new Map(); bellek?.set(state, m); }
+  m.set(event, next);
+  return next;
+}
+
+function applyEventAsil(state: BattleState, event: BattleEvent): BattleState {
+  return kilitDenedi(syncKarar101(state, syncGroupCarry(syncUnconsciousProne(state, applyEventCore(duvarIzi(state, event), event)), event), event), event);
 }
 
 /**
@@ -482,8 +502,17 @@ function syncUnconsciousProne(prev: BattleState, next: BattleState): BattleState
   return out;
 }
 
+/**
+ * Görev YZ-DUVAR-ZAMAN (hız; sonuç aynı): yalnız yuva sayısını ya da turda bir işaretini (aura sayaçları hariç) yazan olaylar. Eşitlemeler bu alanları okumaz:
+ * girdi zaten eşitlenmiş bir durumsa (önceki olayın çıktısı) aynı sonucu verirler, yinelenmezler.
+ */
+const yalin = (e: BattleEvent): boolean => e.type === 'slot_spent' || (e.type === 'trait_turn' && !e.trait.startsWith('aura'));
+const esitlenmis = new WeakSet<BattleState>();
+
 function applyEventCore(state: BattleState, event: BattleEvent): BattleState {
-  return syncSwallowed(syncAuthority(syncRiders(syncDominatedReactions(syncAuras(syncAllegiance(trackPools(state, pruneZones(pruneEffects(pruneTimers(dropBrokenRage(dropBrokenConcentration(consumeSingles(breakOnAct(dropOnDamage(state, markDeaths(state, applyRaw(state, event)), event), event), event)))))), event)))), state)), state);
+  const next = yalin(event) && esitlenmis.has(state) ? applyRaw(state, event) : syncSwallowed(syncAuthority(syncRiders(syncDominatedReactions(syncAuras(syncAllegiance(trackPools(state, pruneZones(pruneEffects(pruneTimers(dropBrokenRage(dropBrokenConcentration(consumeSingles(breakOnAct(dropOnDamage(state, markDeaths(state, applyRaw(state, event)), event), event), event)))))), event)))), state)), state);
+  esitlenmis.add(next);
+  return next;
 }
 
 /**
@@ -497,7 +526,7 @@ function pruneZones(state: BattleState): BattleState {
   const kept = zones.filter((z) => {
     // Kuyruk 19: Wall of Stone: konsantrasyon tam süre sürdüyse duvar kalıcı (süre ve konsantrasyon bağı düşer).
     if (z.until !== undefined && z.until < state.round && z.concentration && state.combatants[z.casterId]?.concentration?.spell === z.concentration
-      && spells.find((s) => s.id === z.spellId)?.mechanics.zone?.permanent && globalRule(state, 'spellsK19')) { permanent.push(z.id); return true; }
+      && buyuKimlikle(z.spellId)?.mechanics.zone?.permanent && globalRule(state, 'spellsK19')) { permanent.push(z.id); return true; }
     if (z.until !== undefined && z.until < state.round) return false;
     const caster = state.combatants[z.casterId];
     if (z.concentration && caster?.concentration?.spell !== z.concentration) return false;

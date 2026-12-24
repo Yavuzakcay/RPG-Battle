@@ -26,7 +26,7 @@ import { leashEvents, leashProblem } from './leash';
 import { innateSorceryEvents } from './sorcerer';
 import { inspireEvents, inspireProblem } from './bard';
 import { executeLandsAid, landsAidProblem } from './druid';
-import { spells } from '../data';
+import { spells, buyuAdiyla } from '../data';
 import { abilityModifier } from '../rules/abilities';
 import { adjustDamage, applyHealing } from '../rules/damage';
 import { rollDice, rollTag, type Rng } from '../rules/dice';
@@ -55,7 +55,7 @@ import { sakatlikLohMaliyet, sakatlikSifaOk } from './sakatlik';
 
 type UseFeature = { feature: string; targetId?: string; amount?: number; cure?: boolean; injury?: string; to?: Offset; choice?: string; crossSide?: true };
 
-const spellOf = (name: string | undefined) => spells.find((s) => s.name === name);
+const spellOf = (name: string | undefined) => buyuAdiyla(name);
 
 /** Savaşçının bu özelliği (kimliği `sınıf:özellik`). */
 export const usableFeature = (actor: Combatant, key: string): UsableFeature | undefined =>

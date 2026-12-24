@@ -12,6 +12,20 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Şema:** `canavarTabani.hasarEk` sınırı ±10 → ±15 (Rafet için). `acEk` ve `dcEk` aynı.
 - **Süre:** ortalama sınırını Cebin, Atalet, Armağan ve az farkla Haris, Candan, Hodbin; tek karar sınırını Atalet, Armağan, Mahir aşıyor. Optimizasyon ayrı iş (kullanıcı kararı). `tabanOlcumRun.ts --yavas N` en yavaş kararların aday dökümünü verir.
 - **Doğrulama:** typecheck, ilgili testler (42 dosya), build (ana parça 467,28 kB / 500). check:harita ve check:ses atlandı (ilgisiz). Tam `npm test` çalıştırılmadı.
+## YZ-DUVAR-ZAMAN: boss duvarla partiyi böler, Time Stop'u hazırlığa harcar (2026-12-24; kural sürümü 176, kayıt sürümü 44 aynı)
+
+- **Kapsam:** yalnız yapay zekâ, yalnız boss profilli kâğıt düşman (tek kapı `boss176`). Parti, sıradan düşman, oyuncu komutları ve motor kuralları aynı.
+- **Davranış:** Wall of Force, Ice ve Stone partiyi bölen yola kurulur. Time Stop, ek turlarda yapılabilecek hazırlığın değeriyle seçilir; durmuş zamanda büyüyü bozacak komut verilmez. Duvarının ardında takılan boss duvarı bırakır. Önce hiç kullanılmıyordu; şimdi Ak savaşların %72'sinde Wall of Force, %61'inde Time Stop, Kara %59 ve %38.
+- **Sürüm 172 değil 176 (kullanıcı kararı):** 173 ve 174 yayındaydı; 172 kapısı onlarla ölçülmüş sonuçları geriye dönük değiştirirdi. 175 TARAF-KILIDI. 172 boş kaldı.
+- **Kara'dan önce bir uzun dinlenme (kullanıcı kararı 2026-12-23):** kurallı; ölü üye ölü kalır, 0 candaki 1 canla kalkar. Öteki savaşların arasında dinlenme yok. `data/boss-kademe.json` `dinlenme`.
+- **Kara'nın hedefi (kullanıcı kararı 2026-12-23):** altı hâli geçip dinlenen partinin Kara'yı yenme oranı %20 (kabul %15–25). Taze partiye karşı oran yalnız bilgi; eski %14–26 hedefi kalktı. Ölçülen: 108 savaşta %17, can eki 300. Taze partiye karşı %29.
+- **Kademe ayarı (tek tur):** `malek-dinlenmesiz` 4. kademe can eki 240, 5. kademe 200, 6. kademe 1. 100 zincirde birikimli 100/100/98/89/71/53; hedef 90/80/70/50/40/30.
+- **⚠ 4–6. kademe hedefin 23–39 puan üstünde:** can eki buna yetmiyor. Altın'ın oranı 480'e kadar değişmiyor, Ak'ınki 200'den sonra doyuyor. Mor'da can eki yalnız tur sınırını dolduruyor; %30 bu yolla kâğıt üzerinde tutardı ama savaşı zorlaştırmazdı, bu yüzden yapılmadı. Başka bir düğme (en yüksek büyü seviyesi, efsanevi çarpan, Faz 2 canı) kullanıcı kararı bekliyor.
+- **Karar süresi (kararlar aynı):** önizlemede geçerlilik denemesi yalnız durdurulan büyüde, ortak iz belleği, koni ve alan ön süzgeçleri, tembel atış araması. Telefon tahmini (ortalama / en uzun ms): Ak 3993 / 33034 → 594 / 3727, Kızıl 3242 / 30141 → 1040 / 14243, Altın 1138 / 8639 → 385 / 3816.
+- **⚠ 250 / 1500 ms sınırı tutmadı** (Kızıl, Ak, Altın, Kara; Yeşim'in en uzunu 1594). Kalan süre, yürünebilen her altıgende bütün büyülerin motorla denenmesinden. Daha fazlası aday azaltmayı, yani kararların değişmesini gerektirir.
+- **Yolda bulunan hata:** alan ön süzgeci "karar aynı" diye yazılmıştı ama Careful Spell'li bossun (Atalet) kararını değiştiriyordu. Süzgeç kesin üst sınıra indirildi, test eklendi.
+- **Mahşer'e etkisi yok:** kâğıtlarda panelli duvar ve Time Stop yok. 16 kadroda 684, Atalet'in 30 savaşında 1037 boss kararı 175 ile aynı.
+- **Doğrulama:** typecheck, ilgili testler ve boss regresyonları (520 test), 160–174 imzaları iki ızgarada, build (ana parça 467,83 kB / 500). `check:harita` ve `check:ses` atlandı (ilgisiz). Tam `npm test` çalıştırılmadı.
 
 ## EFEKT-KESIM-2: canavar efektleri ve ejder nefesleri (2026-12-22; yalnız görünüm, kural ve kayıt sürümü değişmedi)
 
