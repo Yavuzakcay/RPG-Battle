@@ -1,7 +1,7 @@
 <!-- npm run varlik-indeks üretir (Kuyruk 19 D3/19C); elle düzenlemeyin, harita/_ortak/harita-bolgeleri.json'u düzenleyin. -->
 # Kara Malek Krateri (`malek`)
 
-Görev MALEK-HARITA-V2: Kara Malek'in yedi hâlinin savaş haritaları (yalnız v2, 35×18, hexFeet 3, tek aydınlık varyant). Kimlik = Malek'in kâğıt kimliği (malek-<hâl>). Görseller depo dışı assets-ham/harita-v2/malek/.
+Görev MALEK-HARITA-V2: Kara Malek'in yedi hâlinin savaş haritaları (yalnız v2, 35×18, hexFeet 3, tek aydınlık varyant). Kimlik = Malek'in kâğıt kimliği (malek-<hâl>). Görseller depo dışı assets-ham/harita-v2/malek/. Boss'suz ara harita: Vaat Edilen Bahçe (malek-teklif).
 
 | Yol | İçerik |
 |---|---|

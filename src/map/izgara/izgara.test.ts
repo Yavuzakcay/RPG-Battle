@@ -126,7 +126,7 @@ describe('pilot ızgaralar', () => {
 
   it('v1 karşılığı olanın boyutu ince ızgara kuralına uyar', () => {
     for (const v of IZGARALAR) {
-      if (!v.v1 || ['ada', 'volkan', 'sehir-meydani', 'taverna'].includes(v.id)) continue; // Bilerek büyük: Ada 35×20 (Titan finali), Lav Gölü 62×31 (LAV-GOLU-153: Gargantuan krater ağzına sığsın); ESKI-HARITA: Şehir Meydanı 35×18, Han İçi 27×12 (yeni görsel, v1'den bağımsız)
+      if (!v.v1 || ['ada', 'volkan', 'sehir-meydani', 'taverna', 'kale-taht-salonu'].includes(v.id)) continue; // Bilerek büyük: Ada 35×20 (Titan finali), Lav Gölü 62×31 (LAV-GOLU-153: Gargantuan krater ağzına sığsın); ESKI-HARITA: Şehir Meydanı 35×18, Han İçi 27×12 (yeni görsel, v1'den bağımsız)
       const raw = RAW_MAPS.find((m) => m.id === v.v1)!;
       const size = (raw as { size?: { cols: number; rows: number } }).size ?? { cols: 15, rows: 7 };
       expect({ sutun: v.izgara.sutun, satir: v.izgara.satir }, v.id).toEqual(inceBoyut(size, ayar.inceCarpan as [number, number]));
@@ -135,14 +135,14 @@ describe('pilot ızgaralar', () => {
 
   // Sayılar veriye bağlı: köşe/maske/engel düzeltilince bilerek güncellenir.
   it.each([
-    ['kale-taht-salonu', { toplam: 300, icerde: 275, engel: 41, yariEngel: 6, rampa: 16, yuksek: 17, cikis: 5 }],
+    ['kale-taht-salonu', { toplam: 840, icerde: 400, engel: 52, yariEngel: 14, rampa: 22, yuksek: 38, cikis: 6 }],
     ['taverna', { toplam: 324, icerde: 259, engel: 63, yariEngel: 29, rampa: 7, yuksek: 3, cikis: 2 }],
     ['sehir-meydani', { toplam: 630, icerde: 630, engel: 287, yariEngel: 94, rampa: 0, yuksek: 0, cikis: 20 }],
     ['kale-onu', { toplam: 630, icerde: 630, engel: 40, yariEngel: 100, rampa: 0, yuksek: 0, cikis: 6 }],
     ['kale-onu-gece', { toplam: 630, icerde: 630, engel: 42, yariEngel: 88, rampa: 0, yuksek: 0, cikis: 6 }],
     ['kale-ic-avlu', { toplam: 630, icerde: 628, engel: 246, yariEngel: 51, rampa: 6, yuksek: 0, cikis: 4 }],
-    ['kale-esas-kare', { toplam: 744, icerde: 732, engel: 318, yariEngel: 40, rampa: 5, yuksek: 15, cikis: 4 }],
-    ['kale-esas-altigen', { toplam: 1560, icerde: 1288, engel: 412, yariEngel: 40, rampa: 6, yuksek: 11, cikis: 10 }],
+    ['kale-esas-kare', { toplam: 952, icerde: 745, engel: 318, yariEngel: 38, rampa: 9, yuksek: 21, cikis: 8 }],
+    ['kale-esas-altigen', { toplam: 1560, icerde: 987, engel: 315, yariEngel: 30, rampa: 9, yuksek: 6, cikis: 5 }],
     ['kasaba-han', { toplam: 630, icerde: 630, engel: 279, yariEngel: 52, rampa: 0, yuksek: 0, cikis: 3 }],
     ['kasaba-demirci-tapinak', { toplam: 630, icerde: 625, engel: 224, yariEngel: 40, rampa: 4, yuksek: 27, cikis: 11 }],
     ['beyaz-sehir-saray-avlusu', { toplam: 630, icerde: 628, engel: 61, yariEngel: 138, rampa: 26, yuksek: 11, cikis: 3 }],
@@ -154,7 +154,7 @@ describe('pilot ızgaralar', () => {
     ['orman-oduncu-kampi', { toplam: 1456, icerde: 1456, engel: 481, yariEngel: 142, cikis: 8 }],
     ['orman-ork-kampi', { toplam: 630, icerde: 630, engel: 299, yariEngel: 38, cikis: 5 }],
     ['orman-aciklik', { toplam: 861, icerde: 861, engel: 195, yariEngel: 19, cikis: 12 }],
-    ['dag-arena', { toplam: 880, icerde: 490, engel: 22, yariEngel: 0, cikis: 5 }],
+    ['dag-arena', { toplam: 1560, icerde: 416, engel: 16, yariEngel: 0, rampa: 0, yuksek: 0, cikis: 4 }],
     ['dag-karakol', { toplam: 630, icerde: 630, engel: 253, yariEngel: 51, yuksek: 10, cikis: 3 }],
     ['dag-kayalik', { toplam: 630, icerde: 630, engel: 102, yariEngel: 92, yuksek: 88, cikis: 4 }],
     ['dag-kopru', { toplam: 630, icerde: 630, engel: 232, yariEngel: 34, cikis: 6 }],
@@ -190,13 +190,14 @@ describe('pilot ızgaralar', () => {
     ['malek-yesim', { toplam: 630, icerde: 388, engel: 53, yariEngel: 2, rampa: 11, yuksek: 98, cikis: 3 }],
     ['malek-altin', { toplam: 630, icerde: 303, engel: 91, yariEngel: 29, rampa: 0, yuksek: 0, cikis: 9 }],
     ['malek-ak', { toplam: 630, icerde: 324, engel: 40, yariEngel: 51, rampa: 0, yuksek: 0, cikis: 13 }],
+    ['malek-teklif', { toplam: 630, icerde: 630, engel: 205, yariEngel: 67, rampa: 0, yuksek: 0, cikis: 6 }],
     ['malek-mor', { toplam: 630, icerde: 267, engel: 22, yariEngel: 26, rampa: 0, yuksek: 0, cikis: 4 }],
     ['malek-azurit', { toplam: 630, icerde: 415, engel: 51, yariEngel: 14, rampa: 0, yuksek: 0, cikis: 13 }],
     ['isinlanma-salonu', { toplam: 630, icerde: 380, engel: 166, yariEngel: 11, cikis: 8 }],
     ['kanyon-koprusu', { toplam: 630, icerde: 331, engel: 109, yariEngel: 34, cikis: 14 }],
     ['lav-tapinagi', { toplam: 630, icerde: 452, engel: 113, yariEngel: 57, yuksek: 39, cikis: 8 }],
     ['volkan', { toplam: 1922, icerde: 1922, engel: 1182, yariEngel: 104, yuksek: 267, cikis: 0 }],
-    ['volkan-hazine', { toplam: 700, icerde: 443, engel: 187, yariEngel: 28, yuksek: 65, cikis: 13 }],
+    ['volkan-hazine', { toplam: 700, icerde: 443, engel: 187, yariEngel: 28, rampa: 0, yuksek: 65, cikis: 13 }],
     ['volkanik-demirhane', { toplam: 1456, icerde: 982, engel: 305, yariEngel: 113, yuksek: 51, cikis: 7 }],
     ['ada', { toplam: 700, icerde: 700, engel: 130, yariEngel: 3, yuksek: 13, cikis: 0 }],
     ['gemi', { toplam: 300, icerde: 300, engel: 19, yariEngel: 83, yuksek: 38, cikis: 4 }],

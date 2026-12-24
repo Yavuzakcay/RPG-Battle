@@ -57,7 +57,14 @@ export async function gorselYaz(root: string, v: IzgaraVeri, harita: RawMap, raw
   // LAV-GOLU-153: ilk görselin `en` alanı varsayılan üst sınırı (2048) ezer (büyük ızgarada altıgen başına piksel düşmesin).
   const enUst = v.gorseller[0]?.en ?? EN;
   const en = duz ? Math.round(Math.min(enUst, Math.max(kutu.x1 - kutu.x0, 1400))) : enUst, boy = Math.round((en * y) / g);
-  for (const va of raw.variants) {
+  // Görev ESKI-HARITA: gece kapısının kademe görselleri (`kapiGecidi` kuralının `gorseller`'i); varyantla aynı yol bir kez yazılır.
+  const yazilan = new Set<string>();
+  const kapi = harita.variants.flatMap((va) => va.rules.filter((r) => r.id === 'kapiGecidi').map((r) => ({ va, gorseller: (r as unknown as { gorseller: Record<string, string> }).gorseller })));
+  const isler = [...raw.variants.filter((va) => !kapi.some((k) => k.va.id === va.id)).map((va) => ({ id: va.id, image: va.image })),
+    ...kapi.flatMap((k) => Object.entries(k.gorseller).map(([n, yol]) => ({ id: `gece-kademe${n}`, image: yol.replace(/-v2\.webp$/, '.webp') })))];
+  for (const va of isler) {
+    if (yazilan.has(va.image)) continue;
+    yazilan.add(va.image);
     const gr = v.gorseller.find((x) => x.varyant === va.id) ?? v.gorseller[0]!;
     const karart = gr.varyant !== va.id && va.id === 'gece';
     if (gr.varyant !== va.id) console.log(`  not: "${va.id}" varyantının kendi görseli yok, "${gr.varyant}" ${karart ? 'karartılarak ' : ''}kullanıldı`);

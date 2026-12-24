@@ -78,12 +78,17 @@ export interface YeniHarita {
   environmentId: string;
   gizli?: boolean;
   hide?: unknown;
-  variants: ReadonlyArray<{ id: string; name: string; nameEn?: string; image: string; rules?: readonly unknown[]; effects?: readonly unknown[] }>;
+  variants: ReadonlyArray<{ id: string; name: string; nameEn?: string; image: string; rules?: readonly unknown[]; effects?: readonly unknown[]; /** Tribün seyircileri (`MapVariant.seyirci`). */ seyirci?: string; kapi?: KapiKademesi }>;
   /** HARITA-HEDEF: önerilen hedef, doğrudan v2 altıgeniyle (1 tabanlı; RawMap `oneriHedef` biçimi). */
   oneriHedef?: unknown;
   /** MALEK-CAGIRMA: boss çağırmasının belirme noktaları, doğrudan v2 altıgeniyle (1 tabanlı, isteğe bağlı görünümle; RawMap `belirme`). */
   belirme?: Array<[number, number] | [number, number, string]>;
 }
+/**
+ * Görev ESKI-HARITA: varyant gece kapısıyla kapalı başlar. Kapı nesneleri `nesneler` poligonlarından, `kapiGecidi` kuralının
+ * altıgenleri asma köprü poligonundan ve `yerler`den (`kapi.kopruAlti`, `kapi.kapiOnu`), kademe görselleri `gece-kademe<N>`den.
+ */
+export interface KapiKademesi { baslangic: 1 | 2 | 3 }
 export interface KoordinatYeri { yol: string; poligon?: Poligon; noktalar?: readonly Nokta[] }
 
 export interface IzgaraVeri {
