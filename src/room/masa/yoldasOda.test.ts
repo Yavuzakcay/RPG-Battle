@@ -21,7 +21,7 @@ import { ODA_PROTOKOL, type SurumBilgisi } from '../protocol';
 import { karakterSavascisi } from './ozet';
 import { uyelikBirlestir, uyelikNormal, type UyelikKaydi } from './uyelik';
 
-const SURUM: SurumBilgisi = { protokol: ODA_PROTOKOL, uygulama: 'yoldas-test', kuralSurumu: 178 };
+const SURUM: SurumBilgisi = { protokol: ODA_PROTOKOL, uygulama: 'yoldas-test', kuralSurumu: 179 };
 const ODA = { ad: 'Masa', gmAdi: 'Usta', kurallarOzeti: [], hpGorunurluk: 'tam', zarModu: 'auto', yzKarakterler: [] };
 const T = '2026-12-24T10:00:00.000Z';
 const CH = demoCharacters()[1] as SavedCharacter;

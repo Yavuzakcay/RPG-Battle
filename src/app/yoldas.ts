@@ -1,6 +1,6 @@
 /**
  * Görev YOLDAS-SAVAS: yoldaşın canavar verisiyle birleştiği yer (saf): seçilebilir yoldaşlar, savaşa giriş ve güçlü yoldaş uyarısı.
- * Kayıt biçimi `rules/yoldas.ts`, dinlenme `rules/yoldasDinlenme.ts`, savaş sonu `app/yoldasSonuc.ts`, savaş güçleri `battle/yoldas178.ts`. Yoldaş yalnız Game Master savaşına ve odaya gider;
+ * Kayıt biçimi `rules/yoldas.ts`, dinlenme `rules/yoldasDinlenme.ts`, savaş sonu `app/yoldasSonuc.ts`, savaş güçleri `battle/yoldas179.ts`. Yoldaş yalnız Game Master savaşına ve odaya gider;
  * Serüven ve Yolculuk partinin kendi kopyasını oynar.
  */
 import yoldasData from '../../data/yoldas.json';

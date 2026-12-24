@@ -8,7 +8,7 @@ import { formMonsterId } from './shapeMonsterCore';
 import { plantChar, soyPlantWalker } from './altSoySurum';
 import { afterStepEvents } from './turnHooks';
 import { groundWardFn } from './groundWard';
-import { toprakYolu } from './yoldas178Core';
+import { toprakYolu } from './yoldas179Core';
 import { solidBarrierAt } from './barriers';
 import { sizeRank } from './forced';
 import { genel96On } from './genel96Surum';
@@ -445,7 +445,7 @@ function hexCostFn(state: BattleState, actor: Combatant, dyn?: AltRef): (h: Offs
   const earthBend = !flying && !aloft && gemToprakBukme(state, actor);
   // Kuyruk K54b: Mevzi İşareti / Yol aç / Kuşbakışı Plan: korunan altıgende zor zemin yok.
   const ward = groundWardFn(state, actor);
-  // Görev YOLDAS-SAVAS (178+): Omega yoldaşın çevresinde partiye zorlu arazi yok.
+  // Görev YOLDAS-SAVAS (179+): Omega yoldaşın çevresinde partiye zorlu arazi yok.
   const yol = toprakYolu(state, actor);
   // Kuyruk 19 (SRD Ice Walk): buz ve kar zemini zorlu arazi değil.
   const iceWalk = !!actor.effects?.some((e) => e.iceWalker);

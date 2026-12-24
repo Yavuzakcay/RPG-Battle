@@ -82,14 +82,21 @@ export function paketCast(state: BattleState, actor: Combatant, cmd: CastCommand
   return finish(state, events);
 }
 
+/** Bu büyüyü konsantrasyonsuz yaptıran paket özelliği: listeyle bedelsiz ya da bedeli ödenen (`paid`). Yoksa null. */
+export function konsantrasyonsuz(actor: Combatant, spell: Spell): { paid?: ReturnType<typeof prims>[number] } | null {
+  if (prims(actor, 'buyuVer').some((x) => x.p.konsantrasyonsuz === true && listed(x.p, spell.name))) return {};
+  const paid = prims(actor, 'buyuDegisimi').find((x) => x.p.konsantrasyonsuz === true && (!x.p.okul || x.p.okul === spell.school)
+    && (x.p.enCokSeviye === undefined || spell.level <= flatNum(x.p.enCokSeviye, actor)) && canPay(actor, x.p));
+  return paid ? { paid } : null;
+}
+
 /** Konsantrasyonsuz yapım (paket): konsantrasyon olayı düşer, etkiler/alanlar süreli olur. */
 function noConcentration(state: BattleState, actor: Combatant, spell: Spell, events: BattleEvent[]): BattleEvent[] {
   if (!spell.concentration || !events.some((e) => e.type === 'concentration_started' && e.actorId === actor.id)) return events;
   if (events.some((e) => e.type === 'summoned')) return events;
-  const byList = prims(actor, 'buyuVer').some((x) => x.p.konsantrasyonsuz === true && listed(x.p, spell.name));
-  const paid = byList ? null : prims(actor, 'buyuDegisimi').find((x) => x.p.konsantrasyonsuz === true && (!x.p.okul || x.p.okul === spell.school)
-    && (x.p.enCokSeviye === undefined || spell.level <= flatNum(x.p.enCokSeviye, actor)) && canPay(actor, x.p));
-  if (!byList && !paid) return events;
+  const free = konsantrasyonsuz(actor, spell);
+  if (!free) return events;
+  const { paid } = free;
   const rounds = spell.mechanics.effect?.rounds ?? spell.mechanics.zone?.rounds ?? 10;
   const until = state.round + rounds - 1;
   const out = events.filter((e) => !(e.type === 'concentration_started' && e.actorId === actor.id)).map((e): BattleEvent => {

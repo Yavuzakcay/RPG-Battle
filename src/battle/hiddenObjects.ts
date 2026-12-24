@@ -18,7 +18,7 @@ import { terrainOf } from '../map/terrain';
 import type { BattleEvent, BattleState, Combatant, MapObject } from './types';
 import { adjacentFt, dataHexes, hexesWithin } from '../rules/hexScale';
 import { nesneUzak166 } from './mesafe166';
-import { gizliGecitEki } from './yoldas178Core';
+import { gizliGecitEki } from './yoldas179Core';
 
 const num = (v: unknown, d: number): number => (typeof v === 'number' ? v : d);
 

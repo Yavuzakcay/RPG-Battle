@@ -138,7 +138,7 @@ import { applyEvents, olayBellegiAc, olayBellegiKapat, speedHexes } from './redu
 import { mcCastView } from './mc3';
 import { goalEvents } from './goals';
 import { executeRally, moraleAfterEvents, moraleStartEvents } from './morale';
-import { yoldasStartEvents, yoldasZaferEvents } from './yoldas178';
+import { yoldasStartEvents, yoldasZaferEvents } from './yoldas179';
 import { alarmEvents, executeAlarmGroup, formGroupsEvent, patrolEvents, patrolOf } from './alarm';
 import { resourceLeft, type BattleEvent, type BattleState, type Combatant, type Command, type CommandContext } from './types';
 import type { RolledExtra } from '../rules/attack';
@@ -439,7 +439,7 @@ function executeBase(state: BattleState, cmd: Command, ctx: CommandContext, rng:
     const won = moraleAfterEvents(state, next, events);
     if (won.length) { next = applyEvents(next, won); events = [...events, ...won]; }
   }
-  // Görev YOLDAS-SAVAS (178+): Sigma yoldaşın zafer iyileştirmesi (savaş biterken bir kez).
+  // Görev YOLDAS-SAVAS (179+): Sigma yoldaşın zafer iyileştirmesi (savaş biterken bir kez).
   if (state.status === 'active' && next.status === 'finished') {
     const onarim = yoldasZaferEvents(next, rng);
     if (onarim.length) { next = applyEvents(next, onarim); events = [...events, ...onarim]; }
@@ -529,7 +529,7 @@ function executeCommand(state: BattleState, cmd: Command, ctx: CommandContext, r
     meta.push(...moraleStartEvents(begun.state));
     // Görev MORA-CUBBE-VE-DENGE (117+): zihin atlayanın açılış hamlesi (ilk turdan önce; bonus eylem).
     meta.push(...mindOpeningEvents(begun.state, rng));
-    // Görev YOLDAS-SAVAS (178+): taş ejderha yoldaşın savaş başı gücü (geçici can, su geçişi).
+    // Görev YOLDAS-SAVAS (179+): taş ejderha yoldaşın savaş başı gücü (geçici can, su geçişi).
     meta.push(...yoldasStartEvents(begun.state));
     // Görev YAKINDA-SIFIR Tur 7 (136+): yeni yaratıkların savaş başı imzaları (yerleştirmeden sonra: kılık, kopya, eski dost, kıvrım,
     // saklı baş, kilitli kapılar; `imza_kurulum` + mevcut olaylar).

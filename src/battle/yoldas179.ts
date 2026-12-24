@@ -1,13 +1,13 @@
 /**
- * Görev YOLDAS-SAVAS (178; `rules/gemYoldas.ts`): taş ejderha yoldaşın savaş başı ve savaş sonu güçleri.
+ * Görev YOLDAS-SAVAS (179; `rules/gemYoldas.ts`): taş ejderha yoldaşın savaş başı ve savaş sonu güçleri.
  * - Gamma Force Bulwark: savaş başında partideki herkese geçici can.
  * - Alfa Tide Passage: savaş boyunca parti su solur, yüzer (çok derin su dahil) ve sudaki Athletics/Acrobatics kontrolünü avantajla atar.
  * - Sigma Radiant Mending: kazanılan savaşın sonunda partideki yaşayan herkese iyileştirme (0 HP'dekini kaldırır, ölüyü diriltmez).
- * Omega `yoldas178Core.ts`'te (hareket), Delta dinlenmede (`rules/yoldasDinlenme.ts`).
+ * Omega `yoldas179Core.ts`'te (hareket), Delta dinlenmede (`rules/yoldasDinlenme.ts`).
  */
 import { forceBulwarkTempHp, radiantMendingDice, tidePassage } from '../rules/gemYoldas';
 import { rollDice, rollTag, type Rng } from '../rules/dice';
-import { gucluYoldaslar, partiUyesi } from './yoldas178Core';
+import { gucluYoldaslar, partiUyesi } from './yoldas179Core';
 import type { ActiveEffect, BattleEvent, BattleState } from './types';
 
 const uyeler = (state: BattleState) => state.order.map((id) => state.combatants[id]!).filter((c) => partiUyesi(c) && c.life !== 'dead');

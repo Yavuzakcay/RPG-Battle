@@ -38,7 +38,7 @@ Ayrıntı ve olası nedenler DENGE.md "GEM-TAM Faz 1". Ayar Faz 3'te.
 - J. Sigma Prism Ward (büyü hasarı %25/33/40/50; eski yarı can yansıtması kalktı).
 - K. Alfa Tidal Surge (Recharge 5–6, STR, itme + Prone + ezici, 3 tur su; Blue Lightning suda yıldırım).
 - L. Omega Swallow (Bite yakalar, yakaladığını yutar; boyut sınırı; %10 kusma eşiği).
-- M. Yoldaş güçleri: veri + `src/rules/gemYoldas.ts` (kural sürümü 178, YOLDAS-SAVAS: karakterin yoldaşında bağlı; barış bağlanmadı).
+- M. Yoldaş güçleri: veri + `src/rules/gemYoldas.ts` (kural sürümü 179, YOLDAS-SAVAS: karakterin yoldaşında bağlı; barış bağlanmadı).
 - Testler `src/battle/gemTam133.test.ts`, `src/rules/gemYoldas.test.ts`; regresyon 131 ve 132 altını.
 
 Faz 2 açık sorular (⚠): 7. Frozen Dread süresi bir tur (Gamma'nın sonraki tur başına dek). 8. Delta tepki kaybı süreli tepki yasağı.

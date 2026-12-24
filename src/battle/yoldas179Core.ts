@@ -1,5 +1,5 @@
 /**
- * Görev YOLDAS-SAVAS (178): taş ejderha yoldaşın güçlerinin yaprak sorguları (`movement.ts` ve `hiddenObjects.ts` okur; döngü açmaz).
+ * Görev YOLDAS-SAVAS (179): taş ejderha yoldaşın güçlerinin yaprak sorguları (`movement.ts` ve `hiddenObjects.ts` okur; döngü açmaz).
  * Güç yalnız partideki, ayakta ve etkisiz olmayan yoldaştan gelir; düşman ejderhada, çağrıda ve yoldaş olmayan binekte yoktur.
  */
 import yoldasData from '../../data/yoldas.json';

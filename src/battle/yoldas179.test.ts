@@ -1,4 +1,4 @@
-/** Görev YOLDAS-SAVAS (kural sürümü 178): yoldaş savaşta (kurulum, yönetim, savaş sonu) ve taş ejderha yoldaşın güçleri. */
+/** Görev YOLDAS-SAVAS (kural sürümü 179): yoldaş savaşta (kurulum, yönetim, savaş sonu) ve taş ejderha yoldaşın güçleri. */
 import { afterEach, describe, expect, it } from 'vitest';
 import { applyBattleResult } from '../app/partyStatus';
 import { createMapBattle, planParticipants, planProblems, type BattlePlan } from '../app/setup';
@@ -16,7 +16,7 @@ import { applyEvents, canControl, currentActorId, execute, replay, type BattleEv
 import { discoverOnTurnStart } from './hiddenObjects';
 import { moveCostFn } from './movement';
 import { canEnterVeryDeep } from './deepWater';
-import { yoldasZaferEvents } from './yoldas178';
+import { yoldasZaferEvents } from './yoldas179';
 import { setDefaultRuleVersion } from './create';
 import { CURRENT_RULES } from './ruleVersion';
 
@@ -156,7 +156,7 @@ describe('YOLDAS-SAVAS: taş ejderha güçleri yalnız yoldaşken', () => {
     expect(party(ilk('gamlet').state).map((c) => c.tempHp)).toEqual([5, 5, 5]);
     expect(party(ilk('gammadrake').state).map((c) => c.tempHp)).toEqual([20, 20, 20]);
     expect(Object.values(ilk('gamlet').state.combatants).filter((c) => c.side === 'enemies').every((c) => !c.tempHp)).toBe(true);
-    expect(party(ilk('gamlet', 177).state).every((c) => !c.tempHp)).toBe(true);
+    expect(party(ilk('gamlet', 178).state).every((c) => !c.tempHp)).toBe(true);
     // Yoldaş olmayan parti ejderhası ve başka hat vermez.
     const s = kur([ver(CHARS[0]!, 'gamlet')]).state, y = yol(s);
     const { yoldas: _y, ...sade } = y;
