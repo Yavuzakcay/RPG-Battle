@@ -2,6 +2,30 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## AKIN: Game Master'sız savaş zinciri (EN Onslaught) (2026-12-24; kural, kayıt ve oda protokolü sürümü değişmedi)
+
+- **Kullanıcı kararı:** ana menüde "Akın": 1–6 kişilik parti, üç zorluk, 5 ya da 7 savaş, son savaş boss. APK'da da açık.
+- **Motor:** ikinci zincir motoru yok. Yolculuk motoruna (`src/journey/engine.ts`) koşu kipi eklendi (`JourneyRoute.kosu`): 2 kısa + 1 uzun dinlenme bütün koşu için, ödül seçimi, diriltme. Kipi kullanmayan yolculuk ve Serüven aynı.
+- **Üreteç:** harita, düşman ve boss tek tohumdan (`src/journey/akin.ts`, `data/akin.json`). Art arda aynı harita gelmez, bütçe durak durak artar, boss parti seviyesine uygun canavarlardan seçilir. Kâğıt bosslar yok; düşman ekleyen ya da Game Master isteyen harita mekanikleri Akın'da kapalı.
+- **Kopya:** üyeler Akın'a dinlenmiş kopyayla girer (`akin:<id>`), yalnız Aktif kadro. Aktif karakteri olmayana hazır parti (kayda yazılmaz, koşu sonunda eşya vermez). Yoldaşlar Akın'a gitmez.
+- **Ölüm ve diriltme (kullanıcı):** Revivify savaşta aynen çalışır. Savaştan ölü çıkan sonraki savaşa giremez; uzun dinlenme diriltmez. İki dönüş yolu var:
+  - Partide ölü varsa üç ödülden biri mutlaka Diriltme'dir (1 HP).
+  - Raise Dead, Resurrection ya da True Resurrection hazırlamış ve hakkı kalmış üye savaş arasında diriltir; hak harcanır, malzeme aranmaz.
+- **SRD'ye bağlı ayrıntı (Claude):** Raise Dead 1 HP, öbür ikisi tam HP ile döndürür. SRD'nin dirilene verdiği geçici D20 cezası uygulanmaz (yeni savaş kuralı istenmedi). Kazanılan savaştan baygın çıkan üye 1 HP ile ayılır.
+- **Ödül:** eşya, iksir ve ek kısa dinlenme; ölü varsa iksirin yerine Diriltme. Havuzda yalnız "Savaşta çalışır" etiketli eşyalar var (370); etiketin ölçütü tek yere alındı (`src/rules/itemWorks.ts`), Dungeondex de oradan okur. Eşya, partide onu kullanabilecek biri varsa sunulur.
+- **Koşu sonu:** koşu zaferle ya da yenilgiyle bitince kazanılan eşyalardan biri asıl karaktere yazılır. Odaya üye olana ve eşyayı kullanamayana yazılmaz. Koşuyu yarıda bırakmak eşya vermez. Boss yenilince henüz açılmamış bir zar teması açılır.
+- **Kayıt:** koşu ve savaşı kendi yuvalarında (`rpg-battle-akin`, `rpg-battle-akin-savas`), sıradan savaş kaydını ezmez. En iyi derece zorluk ve uzunluk başına cihazda, her zaferde yazılır.
+- **Savaş ekranı:** aynı ekran, `solo` kipi: Game Master araçları ve kayıt menüsü yok, düşman turu düğmesiz oynar.
+- **APK:** kart `SERUVEN_AVAILABLE`'a bağlı değil; Akın modülleri Serüven ve simülasyon verisini içe aktarmaz (test denetler). `apk-e2e` artık Akın savaşını da açar.
+- **Denge (`harita/belgeler/DENGE.md`):** 4 kişi, satır başına 50 koşu, kural sürümü 180. İzin verilen tek ayar turu kullanıldı, yalnız düşman bütçesi değişti. Bitirme oranı (5 savaş):
+  - 5. seviye: Kolay %70, Normal **%26** (hedef %45, zor), Zor %20.
+  - 9. seviye: Kolay **%90** (hedef %70, kolay), Normal %56, Zor %26. Ayardan önce %6, %0, %0'dı.
+  - 7 savaş, 5. seviye: %68, %36, %6.
+- **Ayar önerisi (uygulanmadı):** Normal'in boss katı 1,35 → 1,2; 9. seviye çarpanı 0,68 → 0,75.
+- **Bilinen sınırlar:** yalnız savaş öncesi kurulumda yapılan işler (Find Familiar ritüeli, binmiş başlama) Akın'da yok. EN arayüzde katalog eşyasının açıklaması kısa etki özeti (güç metinleri yalnız Türkçe yazılı).
+- **Doğrulama:** typecheck; ilgili testler (Akın'ın 35 testi, yolculuk, savaş ekranı, kayıt, menü, eşya, dil, APK ve modül başlatma testleri); build (ana parça 490,05 kB / 500); build:apk ve `apk-e2e`; `akin-e2e` telefon ve masaüstü; check:harita 166/166; check:ses 15/15. Tam `npm test` çalıştırılmadı.
+- **Ana dalla uyum:** CUGGUL-KAYIT (kural sürümü 181) ile geçici kopyada typecheck, 187 ilgili test ve build geçti; ölçülen 300 koşunun düşman listeleri aynı.
+
 ## ATALET-AYAR: Atalet'in can eki −165 → −25 (2026-12-24; yalnız ayar, kural ve kayıt sürümü değişmedi)
 
 - **Neden:** 178'de üst üste biriken buz duvarı düzeldi, bitmeyen savaş 14'ten 1'e indi, ama parti hâlâ %24 kazanıyordu (hedef %5–15).
