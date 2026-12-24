@@ -3,7 +3,9 @@
  * slotları kayıtlı karaktere yazılır; bir sonraki savaş bu durumla başlar (dinlenmezse yaralı). Dinlenme
  * `rules/characterRest.ts`.
  */
-import type { ActiveEffect, BattleState, Combatant } from '../battle';
+import type { ActiveEffect, BattleEvent, BattleState, Combatant } from '../battle';
+import { olumNedeni } from '../battle/olumNedeni';
+import { kadroYaz } from '../rules/kadro';
 import type { SavedCharacter } from '../rules/builder';
 import { currentStatus, type CharacterStatus } from '../rules/characterRest';
 import { resourceDef } from '../rules/classFeatures';
@@ -99,8 +101,11 @@ function curseResult(c: Combatant, prev: CharacterStatus): Pick<CharacterStatus,
   };
 }
 
-/** Biten savaştan karakterlerin yeni durumu (sahibi karakterin kimliği olan oyuncu savaşçıları). */
-export function applyBattleResult(characters: SavedCharacter[], state: BattleState): SavedCharacter[] {
+/**
+ * Biten savaştan karakterlerin yeni durumu (sahibi karakterin kimliği olan oyuncu savaşçıları). Görev KADRO-YEDEK: ölen karakter
+ * Ölü'ye geçer; ölüm kaydı (zaman, harita, tur, neden) `ek`ten: olay günlüğü verilmezse öldüren yazılmaz.
+ */
+export function applyBattleResult(characters: SavedCharacter[], state: BattleState, ek?: { olaylar?: readonly BattleEvent[]; zaman?: string }): SavedCharacter[] {
   if (state.status !== 'finished') return characters;
   return characters.map((ch) => {
     const c = Object.values(state.combatants).find((x) => x.side === 'party' && !x.civilian && x.ownerId === ch.id);
@@ -154,6 +159,9 @@ export function applyBattleResult(characters: SavedCharacter[], state: BattleSta
         return list?.length ? { sakatliklar: list.map((r) => ({ ...r })) } : {};
       })(),
     };
-    return { ...ch, status: next };
+    if (!next.dead) return { ...ch, status: next };
+    const harita = state.map?.id;
+    const olum = { zaman: ek?.zaman ?? new Date().toISOString(), neden: next.moralOlum ? 'moral' as const : 'savas' as const, ...(harita ? { harita } : {}), ...(next.moralOlum ? { tur: state.round } : olumNedeni(state, ek?.olaylar, c.id)) };
+    return { ...kadroYaz(ch, true), status: { ...next, olum } };
   });
 }

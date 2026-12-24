@@ -1,12 +1,12 @@
 /**
  * Kuyruk KQ4 CK1: karakter dosyası (JSON dışa/içe aktarma) ve indirme/paylaşma yardımcıları. Dosya sürümlü ve tek karakterlidir;
  * boş hikâye alanları yazılmaz. İçe aktarma doğrular: bozuk dosya açık hata kodu verir, çakışan kimlikte "kopya olarak ekle",
- * parti `MAX_PARTY`'yi aşamaz. Saf (DOM gerektiren indirme/paylaşma fonksiyonları ayrı, tarayıcıda).
+ * liste `MAX_ROSTER`'ı aşamaz (KADRO-YEDEK: Aktif doluysa eklenen Yedek'e geçer). Saf (DOM gerektiren indirme/paylaşma fonksiyonları ayrı, tarayıcıda).
  */
 import { CHARACTER_SAVE_VERSION } from '../../app/storage';
-import { MAX_PARTY } from '../../app/limits';
 import { savableCharacter, type SavedCharacter } from '../../rules/builder';
 import { migrateCharacterAlignment } from '../../rules/alignmentMigrate';
+import { aktifMi, aktifYerVar, kadroYaz, kayitYeriVar } from '../../rules/kadro';
 import { uyelikGoc, uyelikYaz } from '../../rules/odaUyeligi';
 import { cleanStory } from '../../rules/story';
 import { externalSubclasses } from '../../rules/subclasses';
@@ -51,13 +51,14 @@ export function parseCharacterFile(text: string): ParsedImport {
   return { ok: true, character, file: raw as unknown as CharacterFile };
 }
 
-/** Listeye ekler: kimlik çakışırsa `asCopy` ile yeni kimlikli kopya (yoksa 'dup'); parti doluysa 'full'. */
+/** Listeye ekler: kimlik çakışırsa `asCopy` ile yeni kimlikli kopya (yoksa 'dup'); liste doluysa 'full'. */
 export function addImported(list: SavedCharacter[], c: SavedCharacter, asCopy: boolean, newId: () => string): { ok: true; list: SavedCharacter[]; added: SavedCharacter } | { ok: false; error: 'full' | 'dup' } {
-  if (list.length >= MAX_PARTY) return { ok: false, error: 'full' };
+  if (!kayitYeriVar(list)) return { ok: false, error: 'full' };
   const clash = list.some((x) => x.id === c.id);
   if (clash && !asCopy) return { ok: false, error: 'dup' };
   // HIZALANMA-DUZENLE: yeni kimlikli kopya odanın üyesi değildir.
-  const added = clash ? { ...uyelikYaz(c, []), id: newId() } : c;
+  const yeni = clash ? { ...uyelikYaz(c, []), id: newId() } : c;
+  const added = aktifMi(yeni) && !aktifYerVar(list) ? kadroYaz(yeni, true) : yeni;
   return { ok: true, list: [...list, added], added };
 }
 

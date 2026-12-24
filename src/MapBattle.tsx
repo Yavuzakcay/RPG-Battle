@@ -642,7 +642,7 @@ const usableResources = (c: Combatant): Array<[string, number]> =>
   Object.entries(c.resources).filter(([id, n]) => n > 0 && resourceUsable(id));
 
 /** Haritalı savaş ekranı. `exitLabel` çıkış düğmesinin adı (kurulum ekranına dönüş). */
-export function Battle(props: { initial: Session; /** Görev OD1C: haritada tamamlanacak bekleyen hedefler içeren taslak. */ goalDraft?: GoalsDraft; mapFilter?: string; onExit: (final?: BattleState) => void; exitLabel?: string; restored?: boolean;
+export function Battle(props: { initial: Session; /** Görev OD1C: haritada tamamlanacak bekleyen hedefler içeren taslak. */ goalDraft?: GoalsDraft; mapFilter?: string; /** `olaylar`: savaşın olay günlüğü (KADRO-YEDEK: ölümün nedeni). */ onExit: (final?: BattleState, olaylar?: readonly BattleEvent[]) => void; exitLabel?: string; restored?: boolean;
   /** Görev ODA-1: salt izleme (çevrimiçi oda oyuncusu): oturum dışarıdan gelir; kayıt yok, dokunma kapalı. */ watch?: SessionWatch;
   /** Görev ODA-1: olay günlüğü her değiştiğinde (çevrimiçi oda host'u yayar). */ onEvents?: (events: BattleEvent[]) => void;
   /** Görev ODA-2: odadan kurulan savaş: çevrimiçi host varsa uzak oyuncu komutları ve zar/tepki istemleri bu ekrandan. */ odaId?: string }) {
@@ -1295,7 +1295,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
     if (!exploreOn || !state.explore) return;
     const exits = new Set(state.explore.exits.map(hexKey));
     const out = Object.values(state.combatants).some((c) => c.side === 'party' && c.hp > 0 && c.pos && exits.has(hexKey(c.pos)) && c.id === explorerId && moved.current);
-    if (out) onExit(state);
+    if (out) onExit(state, session.events);
   }, [state, exploreOn, explorerId, onExit]);
   // Kuyruk 26: yükseklik katmanında tırmanılabilir/atlanabilir uçurum komşuları (Atletizm ya da düşme).
   const climbKeys = useMemo(() => {
@@ -3048,7 +3048,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                   setOptionsOpen(false);
                 }}>{B.load}</button>
                 </>)}
-                <button onClick={() => props.onExit(session.state)}>{props.exitLabel ?? B.changeMap}</button>
+                <button onClick={() => props.onExit(session.state, session.events)}>{props.exitLabel ?? B.changeMap}</button>
               </div>
             )}
           </div>
@@ -3952,7 +3952,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
           {exploreOn && (
             <div className="hud-banner explore">
               <span>{B.explore.hint}</span>
-              <button onClick={() => props.onExit(session.state)}>{props.exitLabel ?? B.newBattle}</button>
+              <button onClick={() => props.onExit(session.state, session.events)}>{props.exitLabel ?? B.newBattle}</button>
             </div>
           )}
           {state.status === 'finished' && !endVideo && !exploreOn && (() => {
@@ -3968,7 +3968,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                     return `${st === 'done' ? '✓' : st === 'failed' ? '✗' : '–'} ${goalText(g, state)}`;
                   }).join(' · ')}</span> : null}
                   {state.explore && <button onClick={() => setExploring(true)}>{B.explore.go}</button>}
-                  <button onClick={() => props.onExit(session.state)}>{props.exitLabel ?? B.newBattle}</button>
+                  <button onClick={() => props.onExit(session.state, session.events)}>{props.exitLabel ?? B.newBattle}</button>
                 </div>
                 <NewDiceNotice />
                 <table>
@@ -4222,7 +4222,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
   const watchBar = props.watch ? (
     <div className={`oda-izle-bar${watchCtl ? ' playing' : ''}${baglantiDurumu !== 'bagli' ? ' kopuk' : ''}`} role="status" data-testid="oda-izle-bar">
       <span>{baglantiDurumu === 'yeniden' ? props.watch.connectionNote?.() ?? t().odaCevrimici.reconnecting : baglantiDurumu === 'koptu' ? t().odaCevrimici.reconnectFailed : watchCtl ? t().odaCevrimici.playing : t().odaCevrimici.watching}</span>
-      <button type="button" onClick={() => props.onExit(session.state)}>{props.exitLabel ?? t().odaCevrimici.leaveWatch}</button>
+      <button type="button" onClick={() => props.onExit(session.state, session.events)}>{props.exitLabel ?? t().odaCevrimici.leaveWatch}</button>
     </div>
   ) : kararBar;
   const mesajDugmesi = odaHost || props.watch

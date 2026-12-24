@@ -57,7 +57,11 @@ import { presetObjects } from '../battle/objects';
 import { draftFromGoals, hasMapGoals, resetForMap, resolveDraft, type GoalsDraft } from '../oda/hedef';
 import type { ReactNode } from 'react';
 import type { Oda } from '../oda/model';
-import { joinRoom, leaveRoom } from '../oda/store';
+import { joinRoom, leaveRoom, partiAktif } from '../oda/store';
+import { aktifMi, aktifYerVar, kadroIslemi, kadroOf, kadroSay, type KadroIslemi } from '../rules/kadro';
+import { uyelikleriOf } from '../rules/odaUyeligi';
+import { savedBattleActive } from '../app/saveKey';
+import { olumMetni } from '../ui/olumText';
 import { houseRuleDefaults, type HouseRuleId } from '../battle/houseRules';
 import { HeroicGrant } from '../ui/HeroicGrant';
 import { hasHeroic } from '../rules/heroicInspiration';
@@ -128,9 +132,10 @@ export function GmScreen(props: {
   const rm = (fn: (o: Oda) => Oda) => props.onRoomChange?.(fn);
   const valid = props.characters.filter((c) => characterProblems(c).length === 0);
   // Ölü ya da 0 HP'deki karakter savaşa giremez (önce dinlenmeli); listede nedeniyle görünür.
-  const ready = valid.filter((c) => statusBlock(c) === null);
-  const blocked = valid.filter((c) => statusBlock(c) !== null);
-  const tired = valid.filter((c) => !isRested(c.sheet, c.status) && !c.status?.dead);
+  // Görev KADRO-YEDEK: partiye yalnız Aktif karakterler; Yedek ve Ölü alttaki kadro katında.
+  const ready = valid.filter((c) => aktifMi(c) && statusBlock(c) === null);
+  const blocked = valid.filter((c) => aktifMi(c) && statusBlock(c) !== null);
+  const tired = valid.filter((c) => aktifMi(c) && !isRested(c.sheet, c.status));
   // Seçim yapılana kadar ilk dört hazır karakter (sonradan eklenenler de) partide.
   const [chosen, setParty] = useState<string[] | null>(null);
   const party = room ? ready.filter((c) => room.parti.includes(c.id)).map((c) => c.id) : chosen ?? ready.slice(0, Math.min(4, MAX_PARTY)).map((c) => c.id);
@@ -350,7 +355,7 @@ export function GmScreen(props: {
           <h2>{G.party(plan.party.length, MAX_PARTY)}</h2>
           {room && <p className="mute">{t().oda.partyHelp}</p>}
           {ready.length === 0 && (
-            <p className="empty-state">{G.partyEmpty}</p>
+            <p className="empty-state">{valid.length > 0 && !valid.some(aktifMi) ? L.player.kadro.empty.aktif : G.partyEmpty}</p>
           )}
           <p className={`mute party-limit${partyFull ? ' full' : ''}`}>{G.partyLimit(MAX_PARTY, partyFull)}</p>
           <div className="chips">
@@ -358,7 +363,7 @@ export function GmScreen(props: {
               <label key={c.id} data-testid="party-chip" className={`chip${party.includes(c.id) ? ' on' : ''}${partyFull && !party.includes(c.id) ? ' off' : ''}`}>
                 <input type="checkbox" checked={party.includes(c.id)} disabled={partyFull && !party.includes(c.id)}
                   onChange={(e: { target: { checked: boolean } }) => (room
-                    ? rm((o) => (e.target.checked ? joinRoom(o, c.id) : leaveRoom(o, c.id)))
+                    ? rm((o) => (e.target.checked ? joinRoom(partiAktif(o, props.characters), c.id) : leaveRoom(o, c.id)))
                     : setParty(e.target.checked ? (partyFull ? party : [...party, c.id]) : party.filter((x) => x !== c.id)))} />
                 {c.sheet.name} ({sheetClassLevel(c.sheet)}){c.status ? ` · ${hpText(c)}` : ''}{heroicOf(c) ? ' ✦' : ''}
               </label>
@@ -393,9 +398,14 @@ export function GmScreen(props: {
               {heroicNote && <small className="ok">{heroicNote}</small>}
             </details>
           )}
-          {/* Kuyruk K51: hizalanma paneli (ev kuralı açıkken). */}
-          {props.onUpdateCharacters && alignmentEnabled() && props.characters.length > 0 && (
-            <AlignmentPanel characters={props.characters} onUpdate={(list) => props.onUpdateCharacters?.(list)} moralBond={alignmentMoralOn(houseRules ?? houseRuleDefaults(mapSefer, characterHouseRules()))} />
+          {props.onUpdateCharacters && props.characters.length > 0 && (
+            <KadroPanel characters={props.characters} kopyalar={new Set(room?.cevrimici.map((g) => g.karakterId))} kilitli={roomLocked}
+              onIslem={(c, islem) => props.onUpdateCharacters?.(props.characters.map((x) => (x.id === c.id ? kadroIslemi(x, islem) : x)))} />
+          )}
+          {/* Kuyruk K51: hizalanma paneli (ev kuralı açıkken). Ölü kâğıt salt okunur. */}
+          {props.onUpdateCharacters && alignmentEnabled() && props.characters.some((c) => kadroOf(c) !== 'olu') && (
+            <AlignmentPanel characters={props.characters.filter((c) => kadroOf(c) !== 'olu')}
+              onUpdate={(list) => { const m = new Map(list.map((c) => [c.id, c])); props.onUpdateCharacters?.(props.characters.map((c) => m.get(c.id) ?? c)); }} moralBond={alignmentMoralOn(houseRules ?? houseRuleDefaults(mapSefer, characterHouseRules()))} />
           )}
           {tired.length > 0 && props.onUpdateCharacters && (
             <div className="gm-row">
@@ -735,6 +745,35 @@ export function GmScreen(props: {
         </div>
       </main>
     </div>
+  );
+}
+
+/**
+ * Görev KADRO-YEDEK: Game Master'ın kadro katı: her karakterin durumu ve "Kadroya al / Yedeğe al / Geri getir". Çevrimiçi kopyalar
+ * (odanın oyuncuları) yalnız buradan değişir; bu cihazın karakteri başka bir odanın üyesiyse o odanın Game Master'ına aittir. Aktif
+ * sınırı karakterin sahibine göre: kopyalarda kopyalar, ötekilerde bu cihazın listesi. Savaş sürerken kapalı.
+ */
+export function KadroPanel(props: { characters: SavedCharacter[]; kopyalar: ReadonlySet<string>; kilitli: boolean; onIslem: (c: SavedCharacter, islem: KadroIslemi) => void }) {
+  const K = t().player.kadro;
+  const [savas] = useState(() => savedBattleActive());
+  const kapali = props.kilitli || savas;
+  return (
+    <details className="gm-kadro" data-testid="gm-kadro">
+      <summary>{K.gm(kadroSay(props.characters, 'yedek'), kadroSay(props.characters, 'olu'))}</summary>
+      <small className="mute">{kapali ? K.savas : K.gmHelp}</small>
+      {props.characters.map((c) => {
+        const d = kadroOf(c), kopya = props.kopyalar.has(c.id), odalar = kopya ? [] : uyelikleriOf(c);
+        const islem: KadroIslemi = d === 'olu' ? 'getir' : d === 'yedek' ? 'al' : 'ver';
+        const dolu = islem === 'al' && !aktifYerVar(props.characters.filter((x) => props.kopyalar.has(x.id) === kopya));
+        const neden = kapali ? K.savas : odalar.length ? K.oda(odalar.map((x) => x.ad).join(', ')) : dolu ? K.dolu(MAX_PARTY) : null;
+        return (
+          <div key={c.id} className="gm-row" data-testid="gm-kadro-satir">
+            <span>{c.sheet.name} <small className="mute">({sheetClassLevel(c.sheet)}){kopya ? ` · ${K.kopya}` : ''} · {K.tabs[d]}{d === 'olu' ? ` · ${olumMetni(c.status?.olum)}` : ''}</small></span>
+            <button type="button" className="ghost" data-testid={`gm-kadro-${islem}`} disabled={!!neden} title={neden ?? undefined} onClick={() => props.onIslem(c, islem)}>{K[islem]}</button>
+          </div>
+        );
+      })}
+    </details>
   );
 }
 

@@ -10,7 +10,7 @@ import { DICE_MODES } from '../rules/manualDice';
 import type { CarryRule } from '../rules/carry';
 import { CARRY_RULES, DEFAULT_CARRY_RULE } from '../rules/carry';
 import { HP_VIS, type HpVis, type RoomOverlay } from './active';
-import { MAX_PARTY } from '../app/limits';
+import { MAX_PARTY, MAX_ROSTER } from '../app/limits';
 import type { GoalsDraft } from './hedef';
 import { normalizeDraft } from './hedef';
 import type { SavedCharacter } from '../rules/builder';
@@ -157,7 +157,7 @@ function cevrimiciOf(v: unknown): CevrimiciGirdi[] {
     if (out.some((o) => o.karakterId === g.karakterId)) continue;
     out.push({ karakterId: g.karakterId, istemciId: g.istemciId, kopya: uyelikGoc(g.kopya as SavedCharacter), kopyaZamani: typeof g.kopyaZamani === 'string' ? g.kopyaZamani : '', ...(Number.isInteger(g.rev) && (g.rev as number) > 0 ? { rev: g.rev as number } : {}) });
   }
-  return out.slice(0, MAX_PARTY);
+  return out.slice(0, MAX_ROSTER);
 }
 
 /** Oda kurallarının genel ayarların üstüne bineceği örtü (`oda/active`). */
