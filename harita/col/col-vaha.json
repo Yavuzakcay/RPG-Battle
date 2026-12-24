@@ -235,5 +235,11 @@
   ],
   "notes": {
     "tasarim": "Kuyruk 27: Kuzeyde kayalık duvar (oyun alanı dışı), batıdan gelen dere ve gölet: kıyı sığ (n), göletin ortası derin (w). Palmiyeler (a) geçilmez, çalılar (g) zorlu + gizlenme."
+  },
+  "oneriHedef": {
+    "ad": {"tr": "Suya ulaş", "en": "Reach the water"},
+    "list": [
+      {"id": "su", "kind": "reach", "who": "all", "hexes": [[11, 7], [11, 8], [10, 6], [10, 5], [11, 5], [12, 5], [13, 5], [9, 5], [14, 8]]}
+    ]
   }
 }

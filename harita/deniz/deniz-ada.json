@@ -165,5 +165,14 @@
       "effects": []
     }
   ],
-  "notes": "Oyuncular soldaki kayalıkta (cols 2-6), düşmanlar sağdaki kayalıkta (cols 10-14). Kıyı sığ su n, uzağı derin su w."
+  "notes": "Oyuncular soldaki kayalıkta (cols 2-6), düşmanlar sağdaki kayalıkta (cols 10-14). Kıyı sığ su n, uzağı derin su w.",
+  "oneriHedef": {
+    "ad": {"tr": "Gömülü hazine", "en": "Buried treasure"},
+    "list": [
+      {"id": "hazine", "kind": "retrieve", "objectId": "hazine", "hexes": [[4, 2], [3, 3]]}
+    ],
+    "nesneler": [
+      {"id": "hazine", "kind": "chest", "at": [13, 3]}
+    ]
+  }
 }

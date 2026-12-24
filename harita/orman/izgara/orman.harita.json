@@ -76,5 +76,14 @@
    "effects": []
   }
  ],
+ "oneriHedef": {
+  "ad": {"tr":"Haberciyi geçir","en":"Get the messenger through"},
+  "list": [
+   {"id":"dogu-patikasi","kind":"reach","who":"any","hexes":[[25,7],[25,8],[23,7],[24,7],[24,8],[23,8]]}
+  ],
+  "fail": [
+   {"kind":"rounds","rounds":8}
+  ]
+ },
  "izgara": 2
 }

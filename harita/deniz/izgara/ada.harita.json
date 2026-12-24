@@ -76,6 +76,15 @@
    "effects": []
   }
  ],
+ "oneriHedef": {
+  "ad": {"tr":"Gömülü hazine","en":"Buried treasure"},
+  "list": [
+   {"id":"hazine","kind":"retrieve","objectId":"hazine","hexes":[[9,6],[6,7],[8,5],[9,5],[10,5],[8,6],[6,6],[7,7],[6,8],[7,8],[7,6]]}
+  ],
+  "nesneler": [
+   {"id":"hazine","kind":"chest","at":[30,7]}
+  ]
+ },
  "izgara": 2,
  "heights": [
   [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],

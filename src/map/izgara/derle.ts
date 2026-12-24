@@ -130,6 +130,7 @@ export function derleYeni(model: IzgaraModeli): Derleme {
     environmentId: k.environmentId, ...(k.gizli ? { gizli: true } : {}), orientation: 'flat-top', offset: 'odd-q',
     size: { cols: sutun, rows: v.izgara.satir }, tiles: [], startZones: { players: alan('players'), enemies: alan('enemies') },
     ...(k.hide ? { hide: structuredClone(k.hide) } : {}),
+    ...(k.oneriHedef ? { oneriHedef: structuredClone(k.oneriHedef) } : {}),
     variants: k.variants.map((va) => ({ ...structuredClone(va), rules: structuredClone(va.rules ?? []) })),
   } as unknown as RawMap;
   return bitir(model, structuredClone(raw), raw, sorunlar, notlar);
