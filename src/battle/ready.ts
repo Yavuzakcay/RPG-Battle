@@ -265,7 +265,7 @@ function spellChoices(state: BattleState, c: Combatant, sourceId: string): { cho
     const r = moduleSlots.readyCast(sim, spellCmd(sim, sim.combatants[c.id] as Combatant, id), v185 ? OLCUM : DRY);
     if (!r.ok) continue;
     const bagisik = bosaSalma(c, r.events);
-    out.push({ id, label: id === '-' ? (c.readied?.response as { spellName: string }).spellName : (state.combatants[id] as Combatant).name, ...(bagisik !== undefined ? { bagisik } : {}), degen: v185 ? kendiTarafaDegen(sim, c, r.state, r.events) : 0 });
+    out.push({ id, label: id === '-' ? (c.readied?.response as { spellName: string }).spellName : (state.combatants[id] as Combatant).name, ...(bagisik !== undefined ? { bagisik } : {}), degen: v185 ? kendiTarafaDegen(sim, c, r.events, moduleSlots.readyChain?.(r.state, r.events, OLCUM) ?? r) : 0 });
   }
   // Hedefsiz yapılabiliyorsa yaratık seçimi gerekmez.
   const kalan = out.some((x) => x.id === '-') ? out.filter((x) => x.id === '-') : out;

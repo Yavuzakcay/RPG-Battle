@@ -9,7 +9,7 @@ import type { Rng } from '../rules/dice';
 import type { Offset } from '../rules/hex';
 import { newBook, runStep } from '../rules/manualDice';
 import { decideBy, type ReactionPolicy, type ReactionRequest } from '../rules/reactionChoice';
-import { arena, caster } from './b93fixtures';
+import { arena, caster, type Run } from './b93fixtures';
 import { execute } from './commands';
 import { GM, P1 } from './fixtures';
 import { HAZIRLA185_VERSION as YENI } from './hazirla185Surum';
@@ -21,11 +21,12 @@ const yuva = (...x: number[]) => [...x, ...Array.from({ length: 9 - x.length }, 
 type Yer = [string, Partial<Combatant>, Offset];
 
 /** A (listede ilk) büyüyü tutar, B yürür ve tetikler. `dost`: C. Dönen: hazır savaş, B'nin hamlesi. */
-function kur(rules: number, spellName: string, foes: Yer[], to: Offset, dost?: [Partial<Combatant>, Offset], a: Partial<Combatant> = {}) {
+function kur(rules: number, spellName: string, foes: Yer[], to: Offset, dost?: [Partial<Combatant>, Offset], a: Partial<Combatant> = {}, sahne?: (r: Run) => void) {
   const sp = spells.find((s) => s.name === spellName)!;
   const yakin = Math.abs(to.col - 3) <= 1;
   const r = arena(caster({ hp: 100, maxHp: 100, spellNames: [spellName], spellSlots: yuva(4, 3, 3, 3, 3, 1, 1, 1, 1), ...a }), foes, { rules, ...(dost ? { ally: dost } : {}) });
   r.events = [{ type: 'battle_started', state: r.state }];
+  sahne?.(r);
   r.do({ type: 'ready', actorId: 'A', trigger: yakin ? 'erisime-girer' : 'yakina-gelir', response: { kind: 'spell', spellName, ...(sp.level ? { slotLevel: sp.level } : {}) } } as Command, P1);
   r.do({ type: 'end_turn', actorId: 'A' }, P1);
   return { r, hamle: { type: 'move', actorId: 'B', to } as Command };
@@ -71,6 +72,20 @@ describe('HAZIRLA-HEDEF: tutulan Fireball', () => {
   it('düşmanın Counterspell\'i ölçümü yanıltmaz: dipteki düşmanda öneri yine boş', () => {
     const karsi = [{ id: 'mage:counterspell', name: 'Counterspell', kind: 'counterspell', save: 'con', dc: 30, rangeFt: 60 }] as unknown as Combatant['reactions'];
     expect(sal(YENI, 'Fireball', [['B', { reactions: karsi }, o(8, 3)]], o(4, 3)).istem).toMatchObject({ suggested: null, sor: true });
+  });
+  it('zincirleme etki de sayılır: büyücüye uzanan yağı tutuşturan ya da dostun yanındaki barutu patlatan Fireball önerilmez', () => {
+    const yag = Array.from({ length: 9 }, (_, i) => o(3 + i, 3));
+    const y = sal(YENI, 'Fireball', [['B', {}, o(11, 4)]], o(9, 4), undefined, {}, (r) => { r.do({ type: 'place_surface', kind: 'oil', hexes: yag }, GM); });
+    expect([y.sira, y.istem?.suggested, y.istem?.sor]).toEqual(['BA', null, true]);
+    const barut = sal(YENI, 'Fireball', [['B', {}, o(12, 3)]], o(9, 3), [{}, o(4, 5)], {}, (r) => {
+      r.state = { ...r.state, houseRules: { ...r.state.houseRules, barutPatlama: true } as typeof r.state.houseRules };
+      r.events = [{ type: 'battle_started', state: r.state }];
+      r.do({ type: 'place_object', kind: 'powderKeg', at: o(5, 4) }, GM);
+    });
+    expect([barut.istem?.suggested, barut.istem?.sor]).toEqual([null, true]);
+    // Aynı yerlerde yağ ve fıçı yokken önerilir.
+    expect(sal(YENI, 'Fireball', [['B', {}, o(11, 4)]], o(9, 4)).oneri).toBe('B');
+    expect(sal(YENI, 'Fireball', [['B', {}, o(12, 3)]], o(9, 3), [{}, o(4, 5)]).oneri).toBe('B');
   });
   it('Sculpt Spells dostu ve büyücüyü koruyorsa dipteki düşman önerilir', () => {
     const y = sal(YENI, 'Fireball', [['B', {}, o(8, 3)]], o(4, 3), [{}, o(3, 4)], { traits: ['sculpt-spells'] });

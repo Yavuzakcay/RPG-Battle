@@ -35,18 +35,24 @@ export function zararliBuyu(state: BattleState, sp: Spell): boolean {
     || (!!sp.area && !!m.save) || (!!m.zone && alanZorlar(m.zone));
 }
 
-/** Büyünün (kuru çalıştırmanın olayları) değdiği kendi tarafındakiler: hedefler, alandakiler, kurulan zararlı alanın içindekiler. */
-export function kendiTarafaDegen(state: BattleState, c: Combatant, sonra: BattleState, events: readonly BattleEvent[]): number {
+/**
+ * Büyünün (kuru çalıştırma) değdiği kendi tarafındakiler: hedefler, alandakiler, kurulan zararlı alanın içindekiler. `son`:
+ * zincirleme etkilerle birlikte (tutuşan yağ, patlayan fıçı); `buyu`: yalnız büyünün kendi olayları.
+ */
+export function kendiTarafaDegen(state: BattleState, c: Combatant, buyu: readonly BattleEvent[], son: { state: BattleState; events: readonly BattleEvent[] }): number {
   const ids = new Set<string>();
-  for (const e of events) {
+  for (const [i, e] of son.events.entries()) {
+    const zincir = i >= buyu.length;
     if (e.type === 'spell_cast' && e.actorId === c.id) { if (e.targetId) ids.add(e.targetId); for (const id of e.area?.targetIds ?? []) ids.add(id); }
-    else if ((e.type === 'save_resolved' || e.type === 'attack_resolved') && e.actorId === c.id) ids.add(e.targetId);
-    else if (e.type === 'zone_created' && e.zone.casterId === c.id && !e.zone.cloud) {
+    else if ((e.type === 'save_resolved' || e.type === 'attack_resolved') && (zincir || e.actorId === c.id)) ids.add(e.targetId);
+    else if (e.type === 'zone_created' && (zincir || e.zone.casterId === c.id) && !e.zone.cloud) {
       const spec = zoneSpecOf(e.zone);
       if (!spec || spec.healAllies || (spec.difficultFor === 'enemies' && !spec.save && !spec.damage && !spec.conditions)) continue;
-      for (const t of Object.values(state.combatants)) if (t.pos && affects(state, e.zone, spec, t) && bodyInZone(sonra, e.zone, t, t.pos)) ids.add(t.id);
+      for (const t of Object.values(state.combatants)) if (t.pos && affects(state, e.zone, spec, t) && bodyInZone(son.state, e.zone, t, t.pos)) ids.add(t.id);
     }
   }
+  // Canı azalan da sayılır (kurtarmasız patlama ve tepkime hasarı).
+  for (const t of Object.values(state.combatants)) if (kendi(t, c) && (son.state.combatants[t.id]?.hp ?? t.hp) < t.hp) ids.add(t.id);
   return [...ids].filter((id) => { const t = state.combatants[id]; return !!t && kendi(t, c); }).length;
 }
 
