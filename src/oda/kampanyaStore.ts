@@ -4,6 +4,7 @@
  * taşınır). Oda, karakter, savaş ve yolculuk kayıtlarına dokunmaz. Saf model `src/room/masa/kampanya.ts`, `cihaz.ts`.
  */
 import { KAMPANYA_KEY, KAMPANYA_SURUM, kampanyaNormal, type Kampanya } from '../room/masa/kampanya';
+import { uyelikBirlestir, type UyelikKaydi } from '../room/masa/uyelik';
 import { cihazSirriUret, sirMi } from '../room/masa/cihaz';
 import { guvenliRng } from '../room/code';
 
@@ -47,6 +48,10 @@ export function kampanyaKaydet(k: Kampanya, d: Depo | null = varsayilan()): void
 export function kampanyaSil(id: string, d: Depo | null = varsayilan()): void {
   kampanyalariYaz(kampanyalariOku(d).filter((k) => k.id !== id), d);
 }
+
+/** HIZALANMA-DUZENLE: odanın üyelik defteri (kampanyadaki ve oda kaydındaki birlikte). */
+export const odaDefteri = (o: { kampanyaId?: string; uyelikler?: UyelikKaydi[] }, d: Depo | null = varsayilan()): UyelikKaydi[] =>
+  uyelikBirlestir(o.uyelikler, kampanyaOku(o.kampanyaId, d)?.uyelikler);
 
 /** Bu cihazın sırrı; yoksa üretilir ve yazılır (depolama yoksa bu sayfalık). */
 let bellekte: string | null = null;

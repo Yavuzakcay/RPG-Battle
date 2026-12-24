@@ -164,7 +164,7 @@ Bütün mesajlar `{ t: <tür>, ... }` biçiminde düz JSON'dur. Doğrulayıcı `
 | `zar_cevap` | `istekId`, `degerler: number[]` \| `otomatik: true` | Yalnız `zar_iste` gönderilen istemciden kabul edilir. |
 | `tepki_cevap` | `istekId`, `cevap: ReactionAnswer` | Yalnız `tepki_sor` gönderilen istemciden kabul edilir. |
 | `yakala` | `sonSeq` (−1 = tam anlık) | Boşluk ya da özet tutmazlığında. |
-| `ayril` | — | Bilerek çıkış: karakter "ayrıldı" sayılır (kopma değil). |
+| `ayril` | — | Bilerek çıkış. HIZALANMA-DUZENLE'den beri karakteri odaya üye olan oyuncu yalnız kopuk sayılır (§10.7). |
 | `nabiz` | — | Yalnız aktarıcı varlık algısı yapamıyorsa (sekme). |
 
 **Host → istemci(ler)**
@@ -475,7 +475,7 @@ Kullanıcı seçimi **B (Cloudflare Workers + Durable Objects)**; Fly.io yedek o
   kodun biçiminden (8 karakter = internet). `wss` zorunlu; `ws://` yalnız `localhost`/`127.0.0.1` (wrangler dev).
 - **UGC (Play):** Sustur (GM: üyenin yanıtları alınmaz; oyuncu: GM mesajları saklanmaz, alındı yine gider), Bildir (rapor metni
   `VITE_ODA_BILDIR` mailto/https adresine açılır, yoksa panoya; bildirince susturur; sunucuya gitmez), kural notu + `VITE_ODA_KOSULLAR`
-  bağlantısı. Üyeyi odadan atma eklenmedi (ret yalnız bekleyen katılımda); Play için yeterli sayıldı, gerekirse ayrı iş.
+  bağlantısı. Üyeyi odadan atma sonradan eklendi (HIZALANMA-DUZENLE, §10.7).
 - **Sınama:** `src/room/oda7.test.ts` (çekirdek kancaları, ws aktarıcısında parçalı mesaj ve GM'in yeniden sahiplenmesi, susturma);
   `scripts/oda-cf-e2e.ts` yerel `wrangler dev` üstünde ham çerçeveler (A1–A9) + gerçek host/istemci (B1–B6); `scripts/oda7-e2e.mjs` iki
   tarayıcı bağlamı (internet odası, katılım onayı, mesaj, susturma, Bildir, GM sayfayı yeniler → oyuncu bekler → aynı kodla döner).
@@ -487,6 +487,29 @@ Kullanıcı seçimi **B (Cloudflare Workers + Durable Objects)**; Fly.io yedek o
   Aynı sınamada bulunan hata: istemci kapatınca nesne kapanış çerçevesini göndermiyordu (2025-09-01 uyumluluk tarihinde
   kendiliğinden değil), istemcinin `close` olayı gecikiyordu; `webSocketClose` artık el sıkışmasını tamamlar. Canlı
   sınama (`--canli`) bulut ortamından yapılamadı (vekil WebSocket yükseltmesini geçirmiyor); adımlar `oda-sunucu-cf/README.md` §5.
+
+### 10.7 Oda üyeliği ve "Odadan at" (Görev HIZALANMA-DUZENLE, 2026-12-24; protokol 7 → 8)
+
+- **Üyelik karaktere bağlı, bağlantıya değil.** Host gönderilen karaktere rastgele 128 bit üyelik numarası verir; kopyaya yazılır
+  (`uyelikler: [{oda, no, ad}]`) ve var olan `karakter_degisti` ile oyuncunun asıl kaydına gider. Oradan sonra oyuncu Alignment'ı değiştiremez.
+- **Birden çok oda** (`src/rules/odaUyeligi.ts`): asıl karakterde oda başına bir üyelik durur; herhangi biri varken kilitli, ekran hepsinin adını
+  yazar. "Odadan at" yalnız o odanınkini siler, liste boşalınca kilit açılır. Odadaki kopyada yalnız o odanınki bulunur; istemci üyelikleri
+  kâğıtla göndermez, öbür odaların adı ve numarası o Game Master'a kopyayla gitmez. Eski tek `uyelik` kaydı okunurken listeye döner (`uyelikGoc`).
+- **Odanın kendi değeri:** defter süren üyelikte karakterin o odadaki son Alignment'ını tutar (`UyelikKaydi.deger`). Karakter geri çekilip ya da
+  oda kapanıp açılınca yeniden gönderilen kâğıtta bu değer geçerli; oyuncunun başka (kendi) odasında yaptığı değişiklik buraya taşınmaz.
+- **Defter Game Master'da** (`src/room/masa/uyelik.ts`): süren üyelikler ve atılanlar. Kampanyalı odada `Kampanya.uyelikler`, kampanyasızda
+  `Oda.uyelikler`; kampanya başlatılınca/içe aktarılınca birleşir (atılmışlık kalıcı). En çok 300 kayıt; önce öğrenilmiş atılanlar düşer.
+- **Bitiren yalnız Game Master:** "Odadan at" (`OdaHost.at`), odada olmayan üyeler için aynı düğme (oda kapalıyken de; `uyelikleriAt`),
+  "Kampanyayı bitir" (eski "Kampanyayı sil"; `kampanyaBitir`: herkes atılır, atılanlar listesi oda kaydına geçer). Bağlantıyı kesme, "Geri al",
+  oda kapanışı ve oda silme bitirmez. Atılıp öğrenmemiş ya da hâlâ üye varken oda silinirse onayda uyarı çıkar (sonra kilidi açacak oda kalmaz).
+- **Kopuk oyuncu:** `katil` cihazdaki üyelik numaralarını gösterir; atılmış olan varsa host önce `red{atildi, bitenler}` yollar, cihaz o
+  üyelikleri siler. Oyuncu isterse yeniden katılır (yeni numara, yeniden kilit; Game Master güncel değerleri görür). Aktarıcıya durum eklenmedi.
+- **Kimlik:** süren üyelik numarası da kimliktir: uygulaması kapanıp açılan oyuncu kopuk üyeliğini devralır, onay beklemez.
+- **Host denetler:** üyeden gelen kâğıtta `uyelikler` ve hizalanma odadakinden alınır; alt sınıf değişince kuralın kendi güncellemesi ve dinlenme
+  sayaçları geçer (`roomLocked`).
+- **Bilinen sınır:** oyuncunun cihazında son bağlandığı odanın değeri görünür (kendi odasında Game Master olarak değiştirdiği de); ilk odaya bağlanınca o
+  odanın değeri geri gelir.
+- Testler `src/room/masa/uyelik.test.ts`, `src/screens/hizalanmaDuzenle.test.tsx`; uçtan uca `node scripts/hizalanma-duzenle-e2e.mjs`.
 
 ## 11. ODA-8: masa araçları (plan onaylandı 2026-12-19; §11.17)
 
