@@ -12,6 +12,17 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Telefonda taşma:** sonuç paneli dar ekranda önceden de iki yandan 31 px taşıyordu; ekrana sığdırıldı.
 - **Doğrulama:** typecheck, ilgili 9 test dosyası (55 test) ve `setup.test.ts` (14 test), `check:harita` 166/166, uçtan uca `node scripts/savas-sonu-e2e.mjs`, build ana parça 486,81 kB / 500. `check:ses` atlandı (ilgisiz).
 
+## CUGGUL-KAYIT: 36 savaşabilir Cuggul, saldırmayan davranış (2026-12-24; kural sürümü 181, kayıt sürümü 44 aynı)
+
+- **Kayıtlar (kullanıcı kararı):** 9 kabile × 4 hâl; Filiz CR 1, Yetişkin 4, Yaşlı 9, Ulu 15. Yaşlı 1, Ulu 2 Legendary Resistance; yalnız Ulu'nun efsanevi eylemi var. Hepsi Poison ve Poisoned bağışık, Tremorsense'li. Nur da kayıtlı; eski "Nur'un kaydı yok" kararı ve SRD tabanlı 32 kayıtlık öneri düştü.
+- **Davranış (kullanıcı kararı):** saldırmaz, 30 ft içindeki düşmandan uzaklaşır; hasar alınca ya da sıkışınca ağındaki kabiledaşlarıyla birlikte savunmaya geçer. Kural yapay zekânındır; elle oynatan Game Master'ı zorlamaz.
+- **Benim seçimlerim ⚠:** ağ 30 ft'lik halkalarla zincirlenir; uyanan ağ yeniden sakinleşmez; tek vuruşta düşen Cuggul da ağını uyandırır; sakinken fırsat saldırısı ve efsanevi eylem yok; kabilelerin spor etkileri. Tam liste `harita/belgeler/CUGGUL-KAYIT.md`.
+- **Kök Cuggulu (kullanıcı kararı):** uzaklaşmaz, yerini tutar. 15 ft'ine giren düşmana yerinden saldırır; düşman çıkınca kovalamaz, bırakır. Benim seçimlerim ⚠: çıkana fırsat saldırısı yok, ağa katılmaz, uzaktan vurulunca da yerinde kalır.
+- **Sürüm 181:** 177–180 bu iş sürerken başka işlere gitti. Cuggul bulunmayan savaş 180 ile aynı (dört senaryo, iki ızgara).
+- **Ölçüm (ayar yok, `harita/belgeler/DENGE.md`):** yetişkin üçlüsü %91–100, ulu %84–100 parti galibiyeti. Ulu Nur %12: neden Beyaz Şehir Kapısı haritası, aynı kayıt Çöl'de %97.
+- **⚠ Açık konu (`DENGE.md`; kullanıcı kararıyla şimdi düzeltilmedi):** Mezar Labirenti'nde partinin yapay zekâsı bekleyen düşmana yetişemiyor, iki yol arasında gidip geliyor. Cuggul kuralından değil.
+- **Üretici düzeltmesi:** `npm run dd-gorsel` canavarları iki kez sayıyor ve Dungeondex'te gizli iki varyantı ekliyordu; kimlik artık tekil.
+- **Doğrulama:** typecheck, dokunulan alanların testleri (583), build (ana parça 486,91 kB / 500). check:harita ve check:ses atlandı (ilgisiz). Tam `npm test` çalıştırılmadı.
 ## FUZYON-KOSULLU-HASAR: üç füzyon kartında koşullu hasar yazar (2026-12-24; yalnız metin, kural ve kayıt sürümü değişmedi)
 
 - **Eksik:** motor bu üç saldırıda koşul tutunca hasar zarını değiştiriyordu, kartın hasar satırı yazmıyordu: Sky Jackal Beak (hedef Bloodied ise 1d8 + 2), Reachhorse Ram (20+ ft hücumda 2d8 + 2), Hornfang Ram (20+ ft hücumda 1d4).

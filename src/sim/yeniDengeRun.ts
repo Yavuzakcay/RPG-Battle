@@ -4,6 +4,7 @@
  *   npx vite-node src/sim/yeniDengeRun.ts -- 100 [--id a,b] [--zorluk normal|kolay] [--kural-surumu N]
  * Satır başına bir markdown satırı (kazanma, zaman aşımı, ortalama tur, süre) ve `--json <dosya>` ile JSON satırları.
  * `--liste '{"id":n}' [--seviye N] --zorluk normal|kolay`: satırın listesini bu ölçüm için değiştirir (eşlikçili ara değer denemesi).
+ * `--tohum N`: ilk tohum (uzun satırı süreçlere bölmek için); `--senaryo <id>`: satırın haritası yerine bu senaryo.
  * `--ara` (yalnız öneri; veri yazmaz): satırın ana yaratık adedini (gerekirse parti seviyesini) hedef aralığa düşene dek adım adım
  * değiştirir (N tohum, öneri; kesin değer 100 tohumlu ölçümle). Normal hedef boss %45–65, diğer %60–80; Kolay (boss) %70–85.
  */
@@ -117,7 +118,7 @@ if (args.includes('--ara')) {
 // `--liste '{"id":n,…}' [--seviye N]` (yalnız deneme): satırın listesini/seviyesini bu ölçüm için değiştirir (eşlikçili ara değer).
 const listeOpt = opt('--liste') ? (JSON.parse(opt('--liste') as string) as Record<string, number>) : undefined;
 for (const r of rows) {
-  const base = SCENARIOS.find((s) => s.id === r.senaryo);
+  const base = SCENARIOS.find((s) => s.id === (opt('--senaryo') ?? r.senaryo));
   if (!base) throw new Error(`${r.id}: senaryo yok: ${r.senaryo}`);
   for (const d of diffs) {
     const list = listeOpt ?? (d === 'kolay' ? r.kolay : r.normal);
@@ -125,7 +126,7 @@ for (const r of rows) {
     const lvl = opt('--seviye') ? Number(opt('--seviye')) : d === 'kolay' ? r.kolaySeviye ?? r.seviye : r.seviye;
     setPartyKind(r.parti);
     const t = Date.now();
-    const m = measure({ ...base, byLevel: { ...base.byLevel, [lvl]: list } }, runs, 1, lvl);
+    const m = measure({ ...base, byLevel: { ...base.byLevel, [lvl]: list } }, runs, Number(opt('--tohum') ?? 1), lvl);
     const pct = Math.round((100 * m.partyWins) / m.runs);
     const line = `| ${r.id} | ${r.rol} | ${base.id} | ${r.parti} ${lvl} | ${d === 'kolay' ? 'Kolay' : 'Normal'} | ${Object.entries(list).map(([k, n]) => `${k} ×${n}`).join(', ')} | ${pct}% | ${m.timeouts} | ${m.avgRounds.toFixed(1)} | ${((Date.now() - t) / 1000).toFixed(0)} sn |`;
     console.log(line);

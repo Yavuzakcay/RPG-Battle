@@ -27,12 +27,13 @@ describe('görsel galerisi', () => {
     expect(tabRecords('metamagic')).toHaveLength(10);
     expect(tabRecords('buyu')).toHaveLength(339);
     expect(new Set(tabRecords('esya').map(([id]) => id))).toEqual(esyaKimlikleri()); // sayı veriden (KATALOG-1 ile 449 → 771)
-    expect(tabRecords('canavar')).toHaveLength(478); // KARA-MALEK-KAGIT: + Malek'in yedi hâli (kâğıt boss); FUZYON-50: + 20 füzyon (veri farkı; orada güncellenmemişti); KATALOG-F2(-DUZELT): 330 SRD + 22 Dungeondex kadim kaydı (MONSTER-BOSS-DENGE: + 5 Kadim evre = 27); KATALOG-DEX-DENGE-HAZIRLIK: + 30 Mühür Ruhu; BOSS-ADLARI-DEX: + 3 kâğıt boss (Hex, Tarvok, Mora); KESIM-VE-EKLEME: + 35 yeni yaratık, + 26 füzyon (veri farkı; A2/B'de güncellenmemişti)
+    expect(tabRecords('canavar')).toHaveLength(514); // CUGGUL-KAYIT: + 36 Cuggul; KARA-MALEK-KAGIT: + Malek'in yedi hâli (kâğıt boss); FUZYON-50: + 20 füzyon (veri farkı; orada güncellenmemişti); KATALOG-F2(-DUZELT): 330 SRD + 22 Dungeondex kadim kaydı (MONSTER-BOSS-DENGE: + 5 Kadim evre = 27); KATALOG-DEX-DENGE-HAZIRLIK: + 30 Mühür Ruhu; BOSS-ADLARI-DEX: + 3 kâğıt boss (Hex, Tarvok, Mora); KESIM-VE-EKLEME: + 35 yeni yaratık, + 26 füzyon (veri farkı; A2/B'de güncellenmemişti)
     // IBLIS-CUGGUL-KES: bağlanmamış kesimler 7 iblis + 7 sunak + 32 Cuggul + 7 kadim taş ejderhası (EJDERHA-ICE-AKTAR; MONSTER-BOSS-DENGE: 5 Kadim evre bağlandı, SIGMA-GAMMA-YENI-BICIM: + sigmadrake-b, gammadrake-b)
     // KESIM-VE-EKLEME: + 7 Kara Malek rengi + 2 Kaşgarlı Mamut görünümü (veri farkı, A1'de güncellenmemişti); KARA-MALEK-KAGIT: yedi renk bağlandı (75 → 68)
     // MAHSER-YOL-A: pilotta iblis-hodbin ve melek-cesaret (68 → 66, #205), PR3b'de kalan yedi iblis (66 → 59, #221), melek PR'ında yedi melek (59 → 52) kâğıt boss jetonu oldu
     // KESIM-MELEK-NUR: + 7 melek, 4 Cuggul light, 2 Dragonborn ara formu; KESIM-MELEK-NUR-2: + Cömertlik, Cebin, armadillo
-    expect(tabRecords('bagsiz')).toHaveLength(52);
+    // CUGGUL-KAYIT: 36 Cuggul görseli kayda bağlandı (52 → 16)
+    expect(tabRecords('bagsiz')).toHaveLength(16);
     expect(tabRecords('altsinif')).toHaveLength(121); // KANCA-122 B3: + Dalgıç (sınıfın taban jetonu)
     expect(tabRecords('nesne').length).toBeGreaterThan(30);
   });

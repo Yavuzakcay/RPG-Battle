@@ -67,7 +67,7 @@ for (const is of isler) {
   is.cikti.forEach(([id, ek], i) => {
     const f = r.out[i];
     if (!DRY) fs.writeFileSync(path.join(OUT, `${id}.webp`), f.b);
-    veri[is.grup][id] = { dosya: `boss/${id}.webp`, ...ek, kaynak: path.basename(is.dosya), bagli: BAGLI.has(id), boyut: [PX, PX], figur: f.figur, sayfaOlcek: r.olcek, zemin: r.zemin };
+    veri[is.grup][id] = { dosya: `boss/${id}.webp`, ...ek, kaynak: path.basename(is.dosya), bagli: BAGLI.has(id) || is.grup === 'cuggul', boyut: [PX, PX], figur: f.figur, sayfaOlcek: r.olcek, zemin: r.zemin };
     console.log(id, f.figur.join('x'), `${(f.b.length / 1024).toFixed(0)} kB`, `zemin ${r.zemin} boş tohum ${r.bosTohum} hale ${r.haleYari} kopuk ${r.kopuk} atılan ${r.atilanPx} px`);
   });
 }
