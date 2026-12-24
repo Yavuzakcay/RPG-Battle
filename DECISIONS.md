@@ -19,7 +19,8 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Dağılım (93.366 kombinasyon, ×0,7; yalnız rapor):** True Neutral %26,1 → %25,8; en az bir ekseni ±100 başlayan %5,4 aynı. Dokuz etiketin hepsi görülüyor (en az Lawful Evil, %0,9).
 - **Doğrulama:** typecheck, ilgili 77 test dosyası (917 test) ve build geçti; oluşturucu tarayıcıda açıldı (18 geçmiş, Sanatkâr'da Bard seçici, sayfa hatası yok). `check:harita` ve `check:ses` atlandı (ilgisiz).
   Tam `npm test` çalıştırılmadı.
-  KADRO-YEDEK ve 178 (KONS-YENIDEN, ITME-DUVAR) eşitlemesinden sonra typecheck, build (ana parça 480,95 kB) ve ilgili 63 test dosyası (691 test) yeniden geçti.
+  KADRO-YEDEK, 178 ve YOLDAS-SAVAS (179) eşitlemesinden sonra typecheck, build (ana parça 486,37 kB) ve ilgili 70 test dosyası (733 test) yeniden geçti.
+
 ## YOLDAS-SAVAS: karakterin yoldaşı savaşa girer (2026-12-24; kural sürümü 179, kayıt ve oda protokolü sürümü değişmedi)
 
 - **Kimler** (kullanıcı kararı): bütün hayvanlar (90 SRD Beast), bütün füzyonlar (50: 46 füzyon hayvan ve seçicide Füzyon sayılan 4 yeni yaratık), taş ejderhaların beş hattı dört evresiyle (20) ve yalnız dost iki
