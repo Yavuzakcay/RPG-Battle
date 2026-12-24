@@ -28,6 +28,7 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Doğrulama:** typecheck, ilgili 77 test dosyası (917 test) ve build geçti; oluşturucu tarayıcıda açıldı (18 geçmiş, Sanatkâr'da Bard seçici, sayfa hatası yok). `check:harita` ve `check:ses` atlandı (ilgisiz).
   Tam `npm test` çalıştırılmadı.
   KADRO-YEDEK, 178 ve YOLDAS-SAVAS (179) eşitlemesinden sonra typecheck, build (ana parça 486,37 kB) ve ilgili 70 test dosyası (733 test) yeniden geçti.
+
 ## YOLDAS-SAVAS: karakterin yoldaşı savaşa girer (2026-12-24; kural sürümü 179, kayıt ve oda protokolü sürümü değişmedi)
 
 - **Kimler** (kullanıcı kararı): bütün hayvanlar (90 SRD Beast), bütün füzyonlar (50: 46 füzyon hayvan ve seçicide Füzyon sayılan 4 yeni yaratık), taş ejderhaların beş hattı dört evresiyle (20) ve yalnız dost iki
