@@ -16,7 +16,9 @@ export interface ReactionOption {
   /** Görünen ad (SRD adı: Shield, Deflect Attacks, Parry). */
   name: string;
   /** Seçim (hedef, slot seviyesi); yoksa yalnızca Evet/Hayır. */
-  choices?: Array<{ id: string; label: string }>;
+  choices?: Array<{ id: string; label: string; bagisik?: number }>;
+  /** Görev BAGISIK-TEPKI-2 (184+): hedef bu seviyeye dek büyüye bağışık: seçenek (ya da seçim) gösterilir ama kullanılamaz. */
+  bagisik?: number;
 }
 
 /** Tetik türü: isabet, hedef alınma, erişimden çıkma, büyü yapılması, hasar, düşme, geri yöneltme, tur başı. */
@@ -71,18 +73,24 @@ export function askReaction(rng: Rng, req: ReactionRequest): ReactionAnswer {
 export function validAnswer(req: ReactionRequest, answer: ReactionAnswer): boolean {
   if (!answer) return true;
   const o = req.options.find((x) => x.id === answer.option);
-  if (!o) return false;
+  if (!o || o.bagisik !== undefined) return false;
   if (!o.choices?.length) return answer.choice === undefined;
-  return o.choices.some((c) => c.id === answer.choice);
+  return o.choices.some((c) => c.id === answer.choice && c.bagisik === undefined);
+}
+
+/** Seçeneğin ilk kullanılabilir yanıtı (en düşük slot, ilk hedef); hedef hepsine bağışıksa null. */
+export function firstAnswer(o: ReactionOption | undefined): ReactionAnswer {
+  if (!o || o.bagisik !== undefined) return null;
+  if (!o.choices?.length) return { option: o.id };
+  const c = o.choices.find((x) => x.bagisik === undefined);
+  return c ? { option: o.id, choice: c.id } : null;
 }
 
 /** "Her zaman kullan": öneri varsa o, yoksa ilk seçenek (ilk seçimiyle). */
 export function alwaysAnswer(req: ReactionRequest): ReactionAnswer {
   if (req.suggested) return req.suggested;
-  const o = req.options[0];
-  if (!o) return null;
-  const c = o.choices?.[0];
-  return c ? { option: o.id, choice: c.id } : { option: o.id };
+  for (const o of req.options) { const a = firstAnswer(o); if (a) return a; }
+  return null;
 }
 
 /** Tepki politikası: oyuncu karakterine sor / her zaman / asla; yapay zekâ ve Game Master'ın düşmanları için `ai`. */

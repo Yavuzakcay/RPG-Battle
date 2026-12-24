@@ -1446,6 +1446,7 @@ export const TR_EXTRA = {
       civilians: (saved: number, dead: number) => `Masumlar: ${saved} kurtarıldı, ${dead} öldü`,
       cols: ['Savaşçı', 'Verdiği', 'Aldığı', 'İyileştirdiği', 'Düşürdüğü', 'Son HP'], civilian: ' (masum)',
       status: { ayakta: '', 'düştü': 'düştü', 'öldü': 'öldü', teslim: 'teslim oldu' } as Record<string, string> },
+    reactionImmune: { tag: 'hedef bağışık', note: (n: number, hepsi: boolean): string => `Hedef bağışık: ${n > 0 ? `${n}. seviye ve altı büyü` : 'cantrip'} ona işlemez.${hepsi ? ' Tepkin ve slotun sende kalır.' : ''}` },
     enemyPlay: 'Düşmanı oynat', enemyThinking: 'Düşman düşünüyor…', log: (open: boolean): string => (open ? 'Günlüğü kapat' : 'Günlük'),
     savasSonu: {
       label: 'Öne çıkanlar', title: { kurtaran: 'Son anda kurtaran', vurus: 'En büyük vuruş', deviren: 'En çok deviren', iyilestiren: 'En çok iyileştiren', goguslenen: 'En çok hasarı göğüsleyen' },

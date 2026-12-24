@@ -156,6 +156,7 @@ import { te99On } from './te99Surum';
 import { heroic112On } from './heroic112Surum';
 import { executeSurrender, executeSurrenderFate } from './teslim';
 import { teslimOldu } from './teslimSurum';
+import { tepki184On } from './tepki184Surum';
 import { executeBridgeCatch, executeGateGmOpen, executeGateLift, executeGatePick, gateRoundEvents } from './kaleKapi';
 import { bumerangProblem, bumerangThrowEvents } from './bumerang';
 import type { AttackOption } from './types';
@@ -1368,5 +1369,12 @@ let readyInner = false;
 registerReadyCast((s, cmd, rng) => {
   const prev = readyInner;
   readyInner = true;
-  try { return executeCommand(s, cmd, { isGm: true, playerId: s.combatants[(cmd as { actorId: string }).actorId]?.ownerId ?? null }, rng); } finally { readyInner = prev; }
+  // Görev BAGISIK-TEPKI-2 (184+): salınan büyü de büyü komutu gibi: bağışık yaratığa işlemez, o da buna hasar tepkisi vermez.
+  const buyu = cmd.type === 'cast_spell' && tepki184On(s) ? cmd : null;
+  const once = buyu ? buyuKapsamiAc(buyu.actorId, buyu.slotLevel ?? spellBaseLevel(buyu.spellName)) : null;
+  try {
+    const r = executeCommand(s, cmd, { isGm: true, playerId: s.combatants[(cmd as { actorId: string }).actorId]?.ownerId ?? null }, rng);
+    const suzulen = buyu && r.ok ? spellImmuneFilter(s, buyu, r.events) : null;
+    return suzulen ? finish(s, suzulen) : r;
+  } finally { readyInner = prev; if (buyu) buyuKapsamiKapat(once); }
 });
