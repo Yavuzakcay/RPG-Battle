@@ -1512,6 +1512,7 @@
   "mechanics": {
    "kind": "utility",
    "offCombat": true,
+   "battleHidden": true,
    "gmNote": "1 minute döküm: savaştan önce yapılır",
    "combatIfCast": {
     "kind": "heal",
@@ -2197,6 +2198,7 @@
   "mechanics": {
    "kind": "utility",
    "offCombat": true,
+   "battleHidden": true,
    "gmNote": "1 minute döküm: savaştan önce yapılır",
    "combatIfCast": {
     "kind": "save",
@@ -2255,6 +2257,7 @@
   "mechanics": {
    "kind": "utility",
    "offCombat": true,
+   "battleHidden": true,
    "gmNote": "1 minute döküm: savaştan önce yapılır",
    "combatIfCast": {
     "kind": "effect",
@@ -2325,6 +2328,7 @@
   "mechanics": {
    "kind": "utility",
    "offCombat": true,
+   "battleHidden": true,
    "gmNote": "1 minute döküm: savaştan önce yapılır",
    "combatIfCast": {
     "kind": "effect",

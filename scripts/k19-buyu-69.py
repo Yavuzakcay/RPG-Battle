@@ -139,7 +139,8 @@ for name, (mech, area) in M.items():
     cast = 'bonus' if ct.startswith('bonus') else 'reaction' if ct.startswith('reaction') else 'action'
     if not ct.startswith(('action', 'bonus', 'reaction')) and not mech.get('offCombat'):
         # Uzun döküm (1 dakika ve üstü): savaşta yapılamaz; savaş öncesi hazırlık (SRD: döküm süresince konsantrasyon).
-        mech = {'kind': 'utility', 'offCombat': True, 'gmNote': f"{s['castingTime']} döküm: savaştan önce yapılır", 'combatIfCast': mech}
+        # HEDEF-SOR: savaş menüsünde görünmez (`battleHidden`; Regenerate, Tsunami, Foresight, Imprisonment).
+        mech = {'kind': 'utility', 'offCombat': True, 'battleHidden': True, 'gmNote': f"{s['castingTime']} döküm: savaştan önce yapılır", 'combatIfCast': mech}
     sid = s['id']
     rec = {'id': sid, 'name': name, 'srd': f'spells:{sid}', 'level': s['level'], 'castingTime': cast,
            'classes': [CLS[c] for c in s['classes'] if c in CLS], 'rangeFt': rng(s),

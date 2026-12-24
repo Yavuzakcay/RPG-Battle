@@ -9,12 +9,10 @@ import { CURRENT_RULES } from '../battle/ruleVersion';
 import { mechanicsAt } from '../battle/spellVersion';
 import type { BattleEvent, Combatant } from '../battle/types';
 import { hemenYapilir, offCombatOnly, spellMenu } from './hud';
+import { readySpells } from './ReadyPanel';
 
-/**
- * Bulunan ama bu görevde düzeltilmeyenler (kullanıcı kararı bekliyor, DECISIONS.md HEDEF-SOR): SRD'de 1 dakikada yapılan dört büyü.
- * Savaş menüsünde görünüyor, yuva harcıyor, yalnız "savaş dışı" notu yazıyor. Düzeltilince satır silinir (test ister).
- */
-const BILINEN = ['Foresight', 'Imprisonment', 'Regenerate', 'Tsunami'];
+/** Bilinen istisna yok. Regenerate, Tsunami, Foresight ve Imprisonment (SRD dökümü 1 dakika) `battleHidden` ile menüden çıktı. */
+const BILINEN: string[] = [];
 /** Büyünün etkisi sayılmayan olaylar: yapımın kendisi, bedeli ve not. */
 const ETKISIZ = new Set<BattleEvent['type']>(['spell_cast', 'slot_spent', 'concentration_started', 'action_used', 'feature_used', 'map_note', 'dice_rolled']);
 
@@ -34,5 +32,12 @@ describe('HEDEF-SOR kilidi', () => {
     }
     expect(sayi).toBeGreaterThan(8);
     expect(bos.sort()).toEqual(BILINEN);
+  });
+  it('dökümü 1 dakika ve üstü olan savaş dışı büyüler (`combatIfCast`) savaş menüsünde ve Hazırla listesinde yok', () => {
+    const uzun = spells.filter((s) => (s.mechanics as { combatIfCast?: object }).combatIfCast).map((s) => s.name);
+    expect([...uzun].sort()).toEqual(['Foresight', 'Imprisonment', 'Regenerate', 'Tsunami']);
+    const a = caster({ spellNames: [...uzun, 'Fireball'] } as Partial<Combatant>);
+    expect(spellMenu(a).map((x) => x.spell.name)).toEqual(['Fireball']);
+    expect(readySpells(a).map((x) => x.name)).toEqual(['Fireball']);
   });
 });
