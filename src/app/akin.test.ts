@@ -1,0 +1,230 @@
+/**
+ * Görev AKIN: koşunun uygulama tarafı. Savaş kopyalarla kurulur ve sonucu yalnız koşuya yazılır; ödül havuzu yalnız çalışan ve
+ * partinin kullanabildiği eşyalar; kayıt ve sürdürme; en iyi derece; boss zarı; koşu sonu eşyası (odaya üye karaktere yazılmaz).
+ */
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import type { BattleState } from '../battle';
+import { items } from '../data';
+import { AKIN_HARITALAR } from '../journey/akin';
+import type { JourneyState } from '../journey/types';
+import { itemTone } from '../rules/itemWorks';
+import { isStone } from '../rules/sockets';
+import { seededRng } from '../rules/dice';
+import type { SavedCharacter } from '../rules/builder';
+import { fullStatus } from '../rules/characterRest';
+import { demoCharacters } from '../screens/fixtures';
+import { partyAt } from '../sim/balance';
+import { SAVE_KEY } from './saveKey';
+import { akinBaslat, akinOturumu, akinSonucu } from './akinBattle';
+import { hazirParti, HAZIR_SEVIYELER } from './akinHazir';
+import { AKIN_KEY, AKIN_SAVAS_KEY, akinDereceleri, akinOzeti, dereceYaz } from './akinKayit';
+import { akinKomut, esyaAdaylari, esyaVer, kapaliZarlar, kazanilanEsyalar, savasSonu } from './akinKosu';
+import { akinOdulleri, alabilenler, esyaUygun, odulHavuzu, tekKullanimlik } from './akinOdul';
+import { clearAkin, loadAkin, loadAkinSavas, saveAkin, saveAkinSavas, type AkinKayit } from './akinSave';
+import { isUnlocked, loadDiceStore } from './diceUnlock';
+import { characterIssues } from '../rules/builder';
+
+let m = new Map<string, string>();
+beforeEach(() => { m = new Map(); vi.stubGlobal('localStorage', { getItem: (k: string) => m.get(k) ?? null, setItem: (k: string, v: string) => { m.set(k, v); }, removeItem: (k: string) => { m.delete(k); } }); });
+afterEach(() => { vi.unstubAllGlobals(); });
+
+const KADRO: SavedCharacter[] = partyAt(5, 'a2-klasik').map((sheet, i) => ({ ...(demoCharacters()[0] as SavedCharacter), id: `kar${i + 1}`, sheet }));
+const rng = () => seededRng(5);
+const basla = (chars = KADRO, uzunluk: 5 | 7 = 5): AkinKayit => { const r = akinKomut(null, akinBaslat(chars, 'normal', uzunluk, 42), rng()); if (!r.ok) throw new Error(r.error); return r.kayit; };
+/** Savaşın bitmiş hâli: kazanan taraf ve elle değiştirilen savaşçılar. */
+const bitir = (j: JourneyState, winner: 'party' | 'enemies' = 'party', degis: (s: BattleState) => void = () => {}): BattleState => {
+  const s = structuredClone(akinOturumu(j)!.state);
+  for (const c of Object.values(s.combatants)) if (c.side !== winner && !c.civilian) { c.hp = 0; c.life = 'dead'; }
+  degis(s);
+  return { ...s, status: 'finished', winner };
+};
+const pc = (s: BattleState, ad: string) => Object.values(s.combatants).find((c) => c.name === ad)!;
+
+describe('durağın savaşı', () => {
+  it('Game Master kurulumu olmadan başlar: kopya parti ve düşmanlar yerleşik, sıra kurulu, kapalı mekanik kapalı', () => {
+    const k = basla();
+    const s = akinOturumu(k.state)!.state;
+    expect(s.status).toBe('active');
+    expect(s.map!.id).toBe(k.state.route.stops[0]!.harita!.mapId);
+    const parti = Object.values(s.combatants).filter((c) => c.side === 'party' && !c.summon);
+    expect(parti.map((c) => c.ownerId).sort()).toEqual(KADRO.map((c) => `akin:${c.id}`));
+    expect(Object.values(s.combatants).every((c) => !!c.pos)).toBe(true);
+    expect(s.goals ?? null).toBeNull();
+  });
+  it('her havuz haritasında 6 kişilik parti ve 6 düşman yerleşip başlar', () => {
+    const alti = [...KADRO, ...KADRO.slice(0, 2).map((c, i) => ({ ...c, id: `ek${i}` }))];
+    const k = basla(alti);
+    for (const h of AKIN_HARITALAR) for (const variantId of h.varyantlar) {
+      const stops = k.state.route.stops.map((s, i) => (i ? s : { ...s, harita: { mapId: h.mapId, variantId }, enemies: { goblin: 0, wolf: 6 } }));
+      const o = akinOturumu({ ...k.state, route: { ...k.state.route, stops } });
+      expect(o?.error ?? null, h.mapId).toBeNull();
+      expect(o?.state.status, h.mapId).toBe('active');
+      const l = Object.values(o!.state.combatants);
+      expect(l.length, h.mapId).toBeGreaterThanOrEqual(12);
+      expect(l.every((c) => !!c.pos), h.mapId).toBe(true);
+    }
+  });
+  it('sonuç koşuya: can, büyü hakkı ve ölüm taşınır, biten iksir kopyadan düşer; asıl karakter değişmez', () => {
+    const chars = structuredClone(KADRO);
+    chars[0]!.sheet.itemNames = [...chars[0]!.sheet.itemNames, 'Potion of Greater Healing'];
+    const once = JSON.stringify(chars);
+    let k = basla(chars);
+    const [a, b, c] = k.state.party;
+    k = savasSonu({ ...k, ek: { savas: 0 } }, bitir(k.state, 'party', (s) => {
+      pc(s, a!.name).hp = 9;
+      const id = items.find((i) => i.name === 'Potion of Greater Healing')!.id;
+      expect(pc(s, a!.name).consumables?.[id]).toBe(1);
+      pc(s, a!.name).consumables = { ...pc(s, a!.name).consumables, [id]: 0 };
+      Object.assign(pc(s, b!.name), { hp: 0, life: 'dead' });
+    }), rng());
+    expect(k.state.party[0]!.status.hp).toBe(9);
+    expect(k.state.party[0]!.sheet.itemNames).not.toContain('Potion of Greater Healing');
+    expect(k.state.party[1]!.status.dead).toBe(true);
+    expect(k.state.party[2]!.status.hp).toBe(fullStatus(c!.sheet).hp);
+    expect(k.state.kosu!.oduller!.map((p) => p.tur)).toEqual(['esya', 'diriltme', 'kisa']);
+    expect(JSON.stringify(chars)).toBe(once);
+    // Ölü sonraki savaşa girmez.
+    const s1 = akinKomut(k, { type: 'pick_prize', index: 2 }, rng()); if (!s1.ok) throw new Error(s1.error);
+    const s2 = akinKomut(s1.kayit, { type: 'advance' }, rng()); if (!s2.ok) throw new Error(s2.error);
+    const l = Object.values(akinOturumu(s2.kayit.state)!.state.combatants).filter((x) => x.side === 'party' && !x.summon);
+    expect(l.map((x) => x.ownerId)).not.toContain(b!.id);
+    expect(l.find((x) => x.ownerId === a!.id)!.hp).toBe(9);
+  });
+  it('aynı savaş iki kez işlenmez; bitmemiş savaş işlenmez', () => {
+    const k = basla();
+    const son = bitir(k.state);
+    const bir = savasSonu(k, son, rng());
+    expect(savasSonu(bir, son, rng())).toBe(bir);
+    expect(savasSonu(k, akinOturumu(k.state)!.state, rng())).toBe(k);
+  });
+});
+
+describe('ödüller', () => {
+  it('havuzda "Kısmen çalışır" ve savaş dışı eşya, mühür taşı, sarf eşyası yok', () => {
+    const h = odulHavuzu();
+    expect(h.length).toBeGreaterThan(200);
+    for (const it of h) { expect(itemTone(it), it.name).toBe('ok'); expect(isStone(it.id), it.name).toBe(false); expect(tekKullanimlik(it), it.name).toBe(false); }
+    expect(items.some((it) => itemTone(it) === 'part')).toBe(true);
+  });
+  it('üç teklif: eşya, iksir, ek kısa dinlenme; partide ölü varsa biri Diriltme; tohumla aynı; eşyayı alabilen üye var', () => {
+    for (const lv of [1, 5, 9, 17]) {
+      const chars = (lv === 5 || lv === 9 ? partyAt(lv, 'a2-klasik') : hazirParti(lv).map((c) => c.sheet)).map((sheet, i) => ({ ...KADRO[0]!, id: `k${i}`, sheet }));
+      const j = basla(chars).state;
+      for (let seed = 1; seed <= 12; seed++) {
+        const s = { ...j, seed };
+        const l = akinOdulleri(s, s.party);
+        expect(l).toEqual(akinOdulleri(s, s.party));
+        expect(l.map((p) => p.tur)).toEqual(['esya', 'iksir', 'kisa']);
+        const p = l[0]!;
+        const it = p.tur === 'esya' ? items.find((x) => x.id === p.id)! : undefined;
+        expect(alabilenler(s.party, it!).length).toBeGreaterThan(0);
+        expect(odulHavuzu()).toContain(it);
+        const olu = s.party.map((m2, i) => (i ? m2 : { ...m2, status: { ...m2.status, dead: true } }));
+        expect(akinOdulleri(s, olu).map((x) => x.tur)).toEqual(['esya', 'diriltme', 'kisa']);
+      }
+    }
+  });
+  it('sahip olunan, sınıfı tutmayan ve uyum hakkı dolu olana eşya verilmez', () => {
+    const [bor] = KADRO;
+    const it = items.find((i) => i.name === 'Ring of Protection')!;
+    expect(esyaUygun({ ...bor!.sheet, itemNames: [] }, it)).toBe(true);
+    expect(esyaUygun({ ...bor!.sheet, itemNames: [it.name] }, it)).toBe(false);
+    expect(esyaUygun({ ...bor!.sheet, itemNames: ['Cloak of Protection', 'Ring of Evasion', 'Ring of Regeneration'] }, it)).toBe(false);
+    const asa = items.find((i) => i.aile && i.uyumSinif && !(Array.isArray(i.uyumSinif) ? i.uyumSinif : [i.uyumSinif]).includes('fighter'))!;
+    expect(esyaUygun({ ...bor!.sheet, itemNames: [] }, asa)).toBe(false);
+  });
+});
+
+describe('kayıt, derece ve koşu sonu', () => {
+  it('koşu ve savaşı kendi anahtarlarında; sıradan savaş kaydına dokunmaz; ana menü özeti', () => {
+    m.set(SAVE_KEY, 'sıradan savaş');
+    const k = { ...basla(), ek: { savas: 0 } };
+    expect(akinOzeti()).toBeNull();
+    saveAkin(k);
+    const s = akinOturumu(k.state)!;
+    saveAkinSavas(s);
+    expect(loadAkin()).toEqual(k);
+    expect(loadAkinSavas()!.state).toEqual(s.state);
+    expect(akinOzeti()).toEqual({ durak: 1, uzunluk: 5, zorluk: 'normal', bitti: false });
+    expect(m.get(SAVE_KEY)).toBe('sıradan savaş');
+    clearAkin();
+    expect([...m.keys()]).toEqual([SAVE_KEY]);
+    m.set(AKIN_KEY, '{bozuk');
+    expect(loadAkin()).toBe('bozuk');
+    m.set(AKIN_SAVAS_KEY, '{bozuk');
+    expect(loadAkinSavas()).toBeNull();
+  });
+  it('en iyi derece zorluk ve uzunluk başına; yalnız iyileşince yazılır', () => {
+    expect(dereceYaz('zor', 5, 2)).toBe(true);
+    expect(dereceYaz('zor', 5, 1)).toBe(false);
+    expect(dereceYaz('zor', 7, 1)).toBe(true);
+    expect(akinDereceleri()).toEqual({ 'zor:5': 2, 'zor:7': 1 });
+  });
+  /** Koşuyu sonuna dek oynar: her zaferde eşya ödülü. */
+  const tamamla = (chars = KADRO, ek = {}) => {
+    let k: AkinKayit = { ...basla(chars), ek };
+    while (!k.state.result) {
+      k = savasSonu({ ...k, ek: { ...k.ek, savas: k.state.stop } }, bitir(k.state), rng());
+      const p = k.state.kosu?.oduller?.[0];
+      if (!p) break;
+      const it = p.tur === 'esya' ? items.find((x) => x.id === p.id)! : undefined;
+      for (const c of [{ type: 'pick_prize', index: 0, memberId: it ? alabilenler(k.state.party, it)[0]!.id : k.state.party[0]!.id } as const, { type: 'advance' } as const]) { const r = akinKomut(k, c, rng()); if (!r.ok) throw new Error(r.error); k = r.kayit; }
+    }
+    return k;
+  };
+  it('boss yenilince kapalı bir zar teması açılır, derece yazılır', () => {
+    const kapali = kapaliZarlar();
+    const k = tamamla();
+    expect(k.state.result).toBe('won');
+    expect(kapali).toContain(k.ek.zar);
+    expect(isUnlocked(loadDiceStore(), k.ek.zar!)).toBe(true);
+    expect(k.ek.rekor).toBe(true);
+    expect(k.ek.savas).toBeUndefined();
+    expect(akinDereceleri()).toEqual({ 'normal:5': 5 });
+  });
+  it('koşu bitince bir eşya asıl karaktere; ikinci eşya, hazır parti ve süren koşu olmaz; başka hiçbir şey değişmez', () => {
+    const k = tamamla();
+    const it = kazanilanEsyalar(k.state)[0]!;
+    const aday = esyaAdaylari(k.state, KADRO, it)[0]!;
+    const r = esyaVer(k, KADRO, it.id, aday.id)!;
+    const yeni = r.characters.find((c) => c.id === aday.id)!;
+    expect(yeni).toEqual({ ...aday, sheet: { ...aday.sheet, itemNames: [...aday.sheet.itemNames, it.name] } });
+    expect(r.characters.filter((c) => c.id !== aday.id)).toEqual(KADRO.filter((c) => c.id !== aday.id));
+    expect(esyaVer(r.kayit, r.characters, kazanilanEsyalar(k.state)[1]?.id ?? it.id, aday.id)).toBeNull();
+    expect(esyaVer({ ...k, ek: { hazir: true } }, KADRO, it.id, aday.id)).toBeNull();
+    expect(esyaVer({ ...k, state: { ...k.state, result: null } }, KADRO, it.id, aday.id)).toBeNull();
+    expect(esyaVer(k, KADRO, 'vorpal-sword-yok', aday.id)).toBeNull();
+  });
+  it('odaya üye karaktere eşya yazılmaz', () => {
+    const k = tamamla();
+    const uyeler = KADRO.map((c) => ({ ...c, uyelikler: [{ oda: 'o1', no: 'a'.repeat(32), ad: 'Masa' }] }));
+    for (const it of kazanilanEsyalar(k.state)) {
+      expect(esyaAdaylari(k.state, uyeler, it)).toEqual([]);
+      for (const c of uyeler) expect(esyaVer(k, uyeler, it.id, c.id)).toBeNull();
+    }
+  });
+  it('yenilgi: kazanılan savaş sayısı ve eşyalar kalır, zar açılmaz', () => {
+    let k = basla();
+    k = savasSonu(k, bitir(k.state), rng());
+    const p = k.state.kosu!.oduller![0]!;
+    const it = items.find((x) => p.tur === 'esya' && x.id === p.id)!;
+    for (const c of [{ type: 'pick_prize', index: 0, memberId: alabilenler(k.state.party, it)[0]!.id } as const, { type: 'advance' } as const]) { const r = akinKomut(k, c, rng()); if (!r.ok) throw new Error(r.error); k = r.kayit; }
+    k = savasSonu(k, bitir(k.state, 'enemies'), rng());
+    expect(k.state.result).toBe('lost');
+    expect(k.ek.zar).toBeUndefined();
+    expect(akinDereceleri()).toEqual({ 'normal:5': 1 });
+    expect(kazanilanEsyalar(k.state).map((x) => x.id)).toEqual([it.id]);
+  });
+});
+
+describe('hazır parti', () => {
+  it('her seviyede dört ayrı sınıf, adları farklı, eksiksiz ve savaşa hazır', () => {
+    for (const lv of HAZIR_SEVIYELER) {
+      const p = hazirParti(lv);
+      expect(new Set(p.map((c) => c.sheet.classId)).size).toBe(4);
+      expect(new Set(p.map((c) => c.sheet.name)).size).toBe(4);
+      for (const c of p) { expect(c.sheet.level).toBe(lv); expect(characterIssues(c).map((x) => x.text), `${lv} ${c.sheet.classId}`).toEqual([]); }
+      expect(akinOturumu(basla(p).state)!.state.status).toBe('active');
+    }
+  });
+});

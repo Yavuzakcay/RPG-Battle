@@ -314,5 +314,11 @@
   "notes": {
     "yaz": "Sol ve sağ plato h, ortada kaya zirvesi z (3 hex), çevresinde h yamaç. Plato önü kayalık # geçilmez.",
     "kis": "Sol ve sağ plato h, ortada buzul zirve z (3 hex) yamaçları q. Dik yüz u geçilmez. Üst ve alt uçurum # oynanmaz."
+  },
+  "oneriHedef": {
+    "ad": {"tr": "Zirveyi ele geçir", "en": "Take the summit"},
+    "list": [
+      {"id": "zirve", "kind": "reach", "who": "any", "hexes": [[8, 3], [8, 4], [9, 4]]}
+    ]
   }
 }

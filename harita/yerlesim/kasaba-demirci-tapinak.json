@@ -160,5 +160,14 @@
  ],
  "notes": {
   "tasarim": "Kasaba sokağı: batıda demirci (bina geçilmez, ocak ve kuyu geçilmez, örs/sandık/varil siper), ortada kaldırım yol, doğuda tapınak (sunak geçilmez) ve bahçe; çit ve çalılar zorlu. Güney yolu meydana, kuzey yolu hub'a."
+ },
+ "oneriHedef": {
+  "ad": {"tr": "Tapınağın bağış sandığı", "en": "The temple’s offering chest"},
+  "list": [
+   {"id": "bagis", "kind": "retrieve", "objectId": "bagis-sandigi", "hexes": [[11, 11], [12, 11], [10, 11], [13, 11]]}
+  ],
+  "nesneler": [
+   {"id": "bagis-sandigi", "kind": "chest", "at": [18, 5]}
+  ]
  }
 }

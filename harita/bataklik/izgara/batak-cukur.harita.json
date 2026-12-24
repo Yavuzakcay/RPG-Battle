@@ -98,6 +98,15 @@
    "effects": []
   }
  ],
+ "oneriHedef": {
+  "ad": {"tr":"Kayıp kâşifin kitabı","en":"The lost explorer’s book"},
+  "list": [
+   {"id":"kitap","kind":"retrieve","objectId":"kasif-kitabi","hexes":[[1,8],[2,9],[1,11],[3,12],[1,7],[2,7],[2,8],[1,9],[1,10]]}
+  ],
+  "nesneler": [
+   {"id":"kasif-kitabi","kind":"spellbook","at":[33,15]}
+  ]
+ },
  "izgara": 2,
  "heights": [
   [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],

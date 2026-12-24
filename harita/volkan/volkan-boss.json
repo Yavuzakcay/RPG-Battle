@@ -348,5 +348,11 @@
         }
       ]
     }
-  ]
+  ],
+  "oneriHedef": {
+    "ad": {"tr": "Püskürmeye dayan", "en": "Outlast the eruption"},
+    "list": [
+      {"id": "dayan", "kind": "survive", "rounds": 6}
+    ]
+  }
 }

@@ -300,5 +300,14 @@
   ],
   "notes": {
     "tasarim": "Kuyruk 29 K27b: Ortada çok derin su dolu çukur (w), çevresinde taşlı yamaçlar (t); batıda orman, güneybatıda yıkık kuyu ve sandıklar."
+  },
+  "oneriHedef": {
+    "ad": {"tr": "Kayıp kâşifin kitabı", "en": "The lost explorer’s book"},
+    "list": [
+      {"id": "kitap", "kind": "retrieve", "objectId": "kasif-kitabi", "hexes": [[1, 5], [1, 6], [1, 7], [2, 7]]}
+    ],
+    "nesneler": [
+      {"id": "kasif-kitabi", "kind": "spellbook", "at": [20, 9]}
+    ]
   }
 }

@@ -12,6 +12,7 @@ import { useState } from 'react';
 import { LANGS, getLang, setLang, t, useLang } from '../i18n';
 import { textOf } from '../rules/subclasses';
 import { saveEndVideo, storedEndVideo } from '../ui/endVideoSetting';
+import { saveTitresim, storedTitresim } from '../ui/titresim';
 import { saveBossIntro, storedBossIntro } from '../ui/bossIntroSetting';
 import { saveMapTint, storedMapTint } from '../ui/mapTintSetting';
 import { saveCityView, storedCityView } from '../ui/cityViewSetting';
@@ -37,7 +38,7 @@ export function errorText(e: ContentError): string {
   return f ? f(e.path, e.detail ?? '') : `${e.code} (${e.path})`;
 }
 
-export function SettingsScreen(props: { onBack: () => void; onChanged?: () => void }) {
+export function SettingsScreen(props: { onBack: () => void; onChanged?: () => void; /** Görev ILK-SAVAS: eğitim savaşını yeniden açar. */ onIlkSavas?: () => void }) {
   const C = t().content;
   const U = t().settingsUi;
   const lang = useLang();
@@ -46,6 +47,7 @@ export function SettingsScreen(props: { onBack: () => void; onChanged?: () => vo
   const [rows, setRows] = useState<PackRow[]>(() => applyStoredContent());
   const [results, setResults] = useState<ImportResult[]>([]);
   const [video, setVideo] = useState<boolean>(storedEndVideo);
+  const [titresim, setTitresim] = useState<boolean>(storedTitresim);
   const [bossIntro, setBossIntro] = useState<boolean>(storedBossIntro);
   const [seruvenMenu, setSeruvenMenu] = useState<boolean>(seruvenMenuEnabled);
   // SADE-6: Yolculuk cihaz ayarı (eskiden oda kurallarında); oda örtüsünden değil cihazdan okunur.
@@ -93,12 +95,19 @@ export function SettingsScreen(props: { onBack: () => void; onChanged?: () => vo
           </div>
           <SegRow<ThemeChoice> label={U.theme} value={theme} options={[{ value: 'auto', label: U.themeAuto }, { value: 'light', label: U.themeLight }, { value: 'dark', label: U.themeDark }]} onChange={setTheme} />
           <div className="set-row set-sound"><div className="set-text"><strong>{U.sound}</strong></div><SoundPanel /></div>
+          {props.onIlkSavas && (
+            <div className="set-row">
+              <div className="set-text"><strong>{U.ilkSavas}</strong><small>{U.ilkSavasHelp}</small></div>
+              <div className="set-seg"><button type="button" className="ghost" data-testid="ayar-ilk-savas" onClick={props.onIlkSavas}>{U.ilkSavasAc}</button></div>
+            </div>
+          )}
         </section>
         <section className="panel set-panel set-group" aria-label={U.groupAnim}>
           <h2>{U.groupAnim}</h2>
           <SegRow<DiceAnimSpeed> label={U.diceAnim} help={U.diceAnimHelp} value={diceAnim} options={(['normal', 'fast', 'off'] as const).map((v) => ({ value: v, label: t().dice.anim[v] }))} onChange={setDiceAnim} />
           <OnOffRow label={U.effects} help={U.effectsHelp} value={spriteAnim} on={U.on} off={U.off} onChange={setSpriteAnim} />
           <OnOffRow label={U.mapFx} help={U.mapFxHelp} value={fxOn} on={U.on} off={U.off} onChange={setFxOn} />
+          <OnOffRow label={U.titresim} help={U.titresimHelp} value={titresim} on={U.on} off={U.off} onChange={(on) => { saveTitresim(on); setTitresim(on); }} />
         </section>
         <Fold title={U.groupBattle} help={U.groupBattleHelp} className="panel set-group">
           <SegRow<ReactionPolicy> label={P.playerLabel} help={P.playerHelp} value={policies.player} options={PLAYER_POLICIES.map((v) => ({ value: v, label: P[v as 'ask'] }))} onChange={(v) => setPolicy('player', v)} />

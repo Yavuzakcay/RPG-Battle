@@ -71,6 +71,12 @@
    "effects": []
   }
  ],
+ "oneriHedef": {
+  "ad": {"tr":"Karşı güverteyi ele geçir","en":"Take the far deck"},
+  "list": [
+   {"id":"guverte","kind":"reach","who":"any","hexes":[[24,6],[24,7],[24,4],[25,8],[25,7],[25,4],[24,8]]}
+  ]
+ },
  "izgara": 2,
  "heights": [
   [1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,0],

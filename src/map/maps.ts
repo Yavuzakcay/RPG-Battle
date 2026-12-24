@@ -150,7 +150,9 @@ export interface RawMap {
   /** Görev S4: uyuyan/habersiz grup alanları (1 tabanlı altıgenler; durum asleep|calm|alarmed; komşular). */
   groups?: Array<{ id: string; state?: 'asleep' | 'calm' | 'alarmed'; hexes: Array<[number, number]>; links?: string[]; route?: Array<[number, number]>; pause?: number }>;
   /** Görev S3: hazır hedefler (1 tabanlı altıgenler; `battle/types` `Goals` biçimi). */
-  goals?: { mode?: 'all' | 'any'; list: Array<Record<string, unknown> & { kind: string; hexes?: Array<[number, number]> }>; fail?: Array<Record<string, unknown> & { kind: string }> };
+  goals?: RawGoals;
+  /** HARITA-HEDEF: haritanın önerilen hedefi (Game Master kurulumunda tek dokunuş; savaşa kendiliğinden girmez). */
+  oneriHedef?: RawGoals & OneriBilgisi & { nesneler?: Array<{ id: string; kind: string; at: [number, number] }> };
   /**
    * Kuyruk 16 K16B: savaş başında hazır yüzeyler (1 tabanlı altıgenler): `kind` yüzey türü (`data/yuzeyler.json`) ya da
    * `spell` kalıcı alan büyüsü (fog-cloud, web, grease…; sahipsiz, süresiz, konsantrasyonsuz). Yalnızca bu alanı olan
@@ -189,6 +191,14 @@ export interface RawMap {
   dis?: Record<string, Array<[number, number]>>;
   notes?: unknown;
 }
+
+/** Harita JSON'undaki hedef listesi (1 tabanlı altıgenler). */
+export interface RawGoals { mode?: 'all' | 'any'; list: Array<Record<string, unknown> & { kind: string; hexes?: Array<[number, number]> }>; fail?: Array<Record<string, unknown> & { kind: string }> }
+/**
+ * HARITA-HEDEF: önerinin kurulumda görünen adı, kurduğu ek nesneler (yalnız öneri seçilince haritaya konur) ve birlikte açılan
+ * isteğe bağlı harita kuralları (masumlar: `objective`).
+ */
+export interface OneriBilgisi { ad: { tr: string; en: string }; secenekler?: string[] }
 
 export interface RawKenar { ft: number; pay: Record<string, number> }
 
@@ -242,6 +252,8 @@ export interface BattleMap {
   objects: Array<{ id?: string; kind: string; at: Offset; kaplar?: Offset[]; state?: string; lockDc?: number; gizli?: boolean; bulDc?: number; flag?: string; agirlikLb?: number; /** DERINLIKLER-BAGLA: yalnız savaş bayrağı varken kurulur. */ bayrak?: string }>;
   /** Görev S3: hazır hedefler (0 tabanlı; aynalı haritada aynalı). */
   goals?: MapGoals;
+  /** HARITA-HEDEF: önerilen hedef (0 tabanlı; seçilmedikçe savaşa girmez). */
+  oneriHedef?: MapOneri;
   /** Görev S4: grup alanları (0 tabanlı; aynalı haritada aynalı). */
   groups?: Array<{ id: string; state?: 'asleep' | 'calm' | 'alarmed'; hexes: Offset[]; links?: string[]; route?: Offset[]; pause?: number }>;
   /** Kuyruk 16 K16B: hazır yüzeyler (0 tabanlı; aynalı haritada aynalı). */
@@ -276,6 +288,8 @@ export interface MapGoals {
   list: Array<Record<string, unknown> & { id: string; kind: string; hexes?: Offset[] }>;
   fail?: Array<Record<string, unknown> & { kind: string }>;
 }
+
+export interface MapOneri extends OneriBilgisi { goals: MapGoals; nesneler: BattleMap['objects'] }
 
 const SIDES = ['players', 'enemies'] as const;
 
@@ -455,6 +469,13 @@ function zoneHexes(tiles: string[], [a, b]: [number, number]): Offset[] {
   return out;
 }
 
+/** Hedef listesi 0 tabanlı (VEYA'nın iç altıgenlerini `goalsFromData` çevirir). */
+const hedefler = (g: RawGoals): MapGoals => ({
+  mode: g.mode ?? 'all',
+  list: g.list.map((x, i) => { const { hexes, ...rest } = x; return { ...rest, id: typeof x.id === 'string' ? x.id : `g${i + 1}`, ...(hexes ? { hexes: hexes.map((h): Offset => ({ col: h[0] - 1, row: h[1] - 1 })) } : {}) }; }),
+  ...(g.fail ? { fail: g.fail.map((f) => ({ ...f })) } : {}),
+});
+
 function build(base: RawMap, variantId: string | undefined, mirrored: boolean): BattleMap {
   const v = base.variants.find((x) => x.id === variantId) ?? base.variants[0];
   const raw = v ? withVariant(base, v) : base;
@@ -493,10 +514,10 @@ function build(base: RawMap, variantId: string | undefined, mirrored: boolean): 
     ...(raw.kenar ? { kenar: raw.kenar } : {}),
     ...(raw.heights ? { heights: raw.heights.map((row) => [...row]) } : {}),
     ...(raw.ramps?.length ? { ramps: raw.ramps.map((h): Offset => ({ col: h[0] - 1, row: h[1] - 1 })) } : {}),
-    ...(raw.goals ? { goals: {
-      mode: raw.goals.mode ?? 'all',
-      list: raw.goals.list.map((g, i) => { const { hexes, ...rest } = g; return { ...rest, id: typeof g.id === 'string' ? g.id : `g${i + 1}`, ...(hexes ? { hexes: hexes.map((h): Offset => ({ col: h[0] - 1, row: h[1] - 1 })) } : {}) }; }),
-      ...(raw.goals.fail ? { fail: raw.goals.fail.map((f) => ({ ...f })) } : {}),
+    ...(raw.goals ? { goals: hedefler(raw.goals) } : {}),
+    ...(raw.oneriHedef ? { oneriHedef: {
+      ad: raw.oneriHedef.ad, goals: hedefler(raw.oneriHedef), ...(raw.oneriHedef.secenekler ? { secenekler: [...raw.oneriHedef.secenekler] } : {}),
+      nesneler: (raw.oneriHedef.nesneler ?? []).map((o) => ({ ...o, at: { col: o.at[0] - 1, row: o.at[1] - 1 } })),
     } } : {}),
   };
 }
