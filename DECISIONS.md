@@ -2,6 +2,24 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## NESNE-GORUNUM: harita nesneleri resme otursun (2026-12-24; kural, kayıt ve oda protokolü sürümü aynı)
+
+- **Sorun:** v2 haritaların resminde kapı, kazan, mangal ve çadır zaten çizili; üstlerine bir de karşıdan çizilmiş, altıgenden büyük nesne görseli geliyordu.
+- **Karar resme bakılarak, nesne başına:** 21 haritadaki 72 nesnenin hepsine gündüz ve gece resminde bakıldı. 43'ü resimde var, 29'u yok; gece ile gündüz hiçbirinde ayrışmadı. Karar ızgara dosyasında `resimde` alanında (`true`, `false` ya da çizili olduğu varyantlar). Köprü dışında kararı yazılmamış nesne varsa harita derlenmez. Köprü kuralı aynı (6 köprü, simge de yok).
+- **Resimde çizili nesne:** görsel yok, kendi altıgeninde koyu zeminli, altın halkalı SVG simge. Çap altıgenin %58'i. Durum biçimle anlatılır (alev, duman, asma kilit, aralık kanat, tik), yalnız renkle değil.
+- **Kapı, kale kapısı ve kol (kullanıcı kararı):** resimde olsa da olmasa da simgeyle. Kapı görseli v2'de hiç kullanılmaz, Game Master'ın sonradan koyduğu kapıda da.
+- **Kapalı ya da kilitli kapı:** altıgenlerinin ortasından geçen ince ahşap engel. Yönü çevredeki duvarlardan bulunur; Lav Salonu kapısı duvarına dik iki altıgende durduğu için yönü elle yazıldı (`data/nesne-gorunum.json` `engelElle`).
+- **Resimde olmayan nesne:** görsel gerçek boyunda (fıçı ve sandık 1 altıgen, balista 1,6, hiçbiri daha büyük değil), yumuşak ölçekle, altında hafif gölge.
+- **Yeri değişen nesne** resimdeki çizimden ayrıldığı için görselle çizilir; taşınan ve sonradan konan da öyle.
+- **Taşınan üç barut fıçısı** ([sütun, satır]): Portal Salonu [30,8] → [27,9], Kanyon Köprüsü [26,13] → [29,9], Volkanik Demirhane [31,11] → [31,10]. Daha yakındaki altıgenler lav kıyısı (1d6 ateş) ya da parti başlangıcı olduğu için atlandı. Yalnız yeni savaşta; kayıtlı savaşta fıçı eski yerinde.
+- **Test:** v2'de hiçbir nesne lavda, uçurumda ya da duvarda başlamaz. Altıgeni kendisi kapatan türler hariç: kapılar, çatlak duvar, donmuş şelale, heykel gözü, çadır, ağaç, köprü.
+- **Yorumlar ⚠ (resimde var sayıldı):** Buzul Kayalıkları'nın buz mührü (karlı kaya tümseği), Buz Tapınağı'nın donmuş şelalesi (buz duvarı), Kemik Açıklığı'nın küçük kemik yığını, Portal Salonu'nun ve Maden Ocağı'nın sandıkları (tahta kasalar).
+- **Düzeltilmedi, yalnız listelendi (zemin doğru, çizimle hizası kayık):** Lav Salonu'nun dört mangalı, Buz Tapınağı'nın bir mangalı ve Cadının Kampı'nın kazanı çiziminden yaklaşık bir altıgen uzakta; Maden Ocağı'nın mangalı resimdeki sütunun, Batık Kale'nin bir kemik yığını ağacın üstünde. v1 Mielikki Gölü'nün geçit sandığı duvar harfinde.
+- **Sandık:** açık hâlin simgesi hazır, ama motorda sandığı açan bir eylem yok; oyunda şimdilik hep kapalı görünür.
+- **Ekran okuyucu:** harita tek resim sayıldığından içindeki adlar okunmuyordu; görünen nesneler artık ayrı bir gizli listede adı ve durumuyla, iki dilde. Bulunmamış gizli nesne ve sisteki nesne listede de yok.
+- **v1 haritalar** aynen.
+- **Doğrulama:** typecheck; ilgili 71 test dosyasında 1071 test, ardından eklenen derleyici testiyle `derle.test.ts` 52 test; build, ana parça 494,79 kB / 500 (değişmedi); check:harita 173/173 (v1 92, v2 81; v1 Buz Tapınağı gündüz ilk turda zaman aşımına uğradı, tek başına yinelenince geçti); aktarıcının tür denetimi ve kuru paketi. 21 haritanın önce/sonra görüntülerine ve telefon ekranına bakıldı. check:ses atlandı (ilgisiz).
+
 ## HEDEF-SOR: hedefsiz boşa giden büyüler (2026-12-24; kural sürümü 187, kayıt sürümü aynı)
 
 - **Hata:** Power Word Stun, Kill ve Heal savaş menüsünde hedef, Prismatic Spray ve Reverse Gravity nişan sormuyordu. Büyü yapılmış sayılıyor, 7–9. seviye yuva gidiyor, etki olmuyordu. Motor da verilen hedefin menzilini, görüşünü ve ölü olup olmadığını denetlemiyordu.
