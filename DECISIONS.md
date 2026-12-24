@@ -2,6 +2,17 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## HARITA-HEDEF: haritalara önerilen hedef (2026-12-24; yalnız veri ve arayüz, kural ve kayıt sürümü değişmedi)
+
+- **İstek:** gizli olmayan ve hedefi olmayan haritalara hedef. Hedef öneri olarak gelir: kurulumda "Bu haritanın hedefi" tek dokunuşla açılır, varsayılan yine düşmanları yenmek.
+- **Ayrı alan:** öneri harita JSON'unda `oneriHedef` alanında durur, `goals` alanına yazılmadı. `goals` savaşta kendiliğinden işler; oraya yazılsaydı varsayılan, eski kayıtlar ve simülasyon değişirdi. Test, öneri seçilmeden kurulan savaşın durumunun aynı kaldığını denetler.
+- **40 harita:** 37 v1 haritası ve yalnız v2 ızgarası olan üç harita (Ejder Mezarı, Kadim Açıklık, Büyük Mağara). Dağılım: 11 eşya getir, 11 yere ulaş, 6 seçenekli (`veya`), 6 dayan, 5 yok et, 1 düşmanları yen. Harita → hedef tablosu PR'da.
+- **`protect` kullanılmadı:** korunan masum düşünce savaş hemen kaybediliyor. Taverna'da ilk denemede 10 savaşın 9'u ilk turda bitti. Yapay zekâ da korunan nesneye saldırmıyor, hedef boşa düşüyordu. Taverna "5 tur dayan, en az 2 masum kalmazsa kaybedilir" oldu.
+- **Değişen iki hedef:** Buz Tapınağı'nda donmuş şelale ve Ork Kampı'nda çadırlar 3 ft ızgarada yakın dövüşle vurulamıyordu. Yerlerine dört mangal ve çalınan ganimet sandığı kondu.
+- **Ulaşılabilirlik:** test her hedefi iki ızgarada ve bütün varyantlarda oyuncu komutlarıyla sınar: eşya alınıp çıkışa taşınır, nesne yok edilir, "herkes" için altı kişilik yer vardır. Test dört haritada dar yer, Demirci ve Tapınak'ta ulaşılamayan sandık, Mielikki Gölü'nde ağaçların içinde kalan çıkış buldu; üçü de düzeltildi.
+- **Savaşa giren nesneler:** öneri nesne gerektiriyorsa (sandık, kitap, anahtar) yalnız öneri seçilince haritaya eklenir.
+- **Zorluk (5. seviye standart parti, 2 Bandit Captain + 4 Bandit):** masumlar savaştan uzaktayken Taverna 12/12, Şehir Meydanı 12/12 parti; masumlar ortadayken 4/12 ve 7/10. Patika ve Kanyon Nehri 10/10. Diğer haritaların zorluğu ölçülmedi.
+- **Doğrulama:** typecheck ve build temiz (ana parça 486,8 kB / 500 kB), ilgili testler geçti. `check:harita` 166/166 (92 v1, 74 v2). Uçtan uca `node scripts/harita-hedef-e2e.mjs` geçti. `check:ses` atlandı (ilgisiz).
 ## MALEK-KADEME-AYAR: dinlenmesiz zincirin 4–6. kademesi (2026-12-24; yalnız veri, kural sürümü 181 aynı)
 
 - **İstek (kullanıcı):** 4–6. kademe %50 / 40 / 30; bir ayar turu, tutmayan yazılır; Kara ve 1–3. kademe bozulmaz.

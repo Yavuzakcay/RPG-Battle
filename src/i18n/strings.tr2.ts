@@ -283,6 +283,7 @@ export const TR_EXTRA = {
   /** Görev SD4: oluşturucu sorun metinleri (`characterIssues` ve yardımcıları; eskiden kural modüllerinde gömülü Türkçe). */
   // TEMIZLIK-DND F2: ana parçadan taşındı (ilk çizimden önce `loadTrExtra` ile yüklenir; davranış aynı).
   gm: {
+    oneriHedef: { label: 'Bu haritanın hedefi', off: 'Kapalıyken hedef bütün düşmanları yenmek.', on: 'Bütün düşmanlar yenilirse savaş yine kazanılır. Yeniden dokununca kalkar.' },
     /** Görev K13B: ev kuralları listesi (kurulum). */
     mapRules: {
       title: (on: number, n: number) => `Harita mekanikleri (${on}/${n} açık)`,

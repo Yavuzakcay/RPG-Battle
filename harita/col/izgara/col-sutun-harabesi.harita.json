@@ -68,5 +68,11 @@
    "effects": []
   }
  ],
+ "oneriHedef": {
+  "ad": {"tr":"Harabeyi tut","en":"Hold the ruins"},
+  "list": [
+   {"id":"dayan","kind":"survive","rounds":6}
+  ]
+ },
  "izgara": 2
 }

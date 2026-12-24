@@ -93,5 +93,14 @@
   {"id":"kaya1","kind":"boulderPile","at":[16,4]},
   {"id":"kaya2","kind":"boulderPile","at":[30,16]}
  ],
+ "oneriHedef": {
+  "ad": {"tr":"Devrilen arabanın yükü","en":"Cargo of the overturned cart"},
+  "list": [
+   {"id":"yuk","kind":"retrieve","objectId":"yuk","hexes":[[2,7],[4,10],[3,12],[5,8],[5,9],[3,11],[4,11],[4,7],[5,7],[5,10]]}
+  ],
+  "nesneler": [
+   {"id":"yuk","kind":"chest","at":[18,7]}
+  ]
+ },
  "izgara": 2
 }

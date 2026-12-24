@@ -14,7 +14,7 @@ import type { Yoldas } from '../rules/yoldas';
 import type { CharacterStatus } from '../rules/characterRest';
 import { combatantFromMonster, combatantFromSheet, defaultRuleVersion, startBattle, type BattleEvent, type BattleState, type Combatant } from '../battle';
 import type { Monster } from '../data';
-import { getMap, resolveMapChoice } from '../map/maps';
+import { getMap, resolveMapChoice, type BattleMap } from '../map/maps';
 import { gargantuanRoomAt, yeniIzgara as yeniIzgaraOf } from '../battle/gargantuanRoom';
 import { dataHexes, hexesWithin } from '../rules/hexScale';
 import { GARGANTUAN_MIN_5FT, gargantuanFits } from '../rules/footprint';
@@ -299,6 +299,8 @@ export function createMapBattle(
     houseRules?: Record<string, boolean>;
     /** Görev S3: Game Master'ın hedef listesi (null = hedefsiz; yoksa haritanınki). */
     goals?: Goals | null;
+    /** HARITA-HEDEF: önerilen hedefin nesneleri (yalnız öneri seçiliyken). */
+    ekNesneler?: BattleMap['objects'];
     /** Görev S4: grup durumları ve komşuları (Game Master kurulumu). */
     groupStates?: Record<string, { state?: GroupState; links?: string[] }>;
     /** Kuyruk 18 V2 (sefer): parti başlangıç altıgenleri (0 tabanlı); yoksa haritanın bölgesi. */
@@ -336,6 +338,7 @@ export function createMapBattle(
     // Kuyruk K20: Celestial ev kuralı Ayarlar'dan (Game Master kurulumunun seçimi önce gelir).
     ...(choice.houseRules || Object.values(characterHouseRules()).some(Boolean) ? { houseRules: { ...Object.fromEntries(Object.entries(characterHouseRules()).filter(([, v]) => v)), ...choice.houseRules } } : {}),
     ...(choice.goals !== undefined ? { goals: choice.goals } : {}),
+    ...(choice.ekNesneler?.length ? { ekNesneler: choice.ekNesneler } : {}),
     ...(choice.groupStates ? { groupStates: choice.groupStates } : {}),
     ...(choice.explore ? { explore: choice.explore } : {}),
     ...(choice.flags?.length ? { flags: choice.flags } : {}),
