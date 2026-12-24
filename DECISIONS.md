@@ -27,9 +27,10 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Finger of Death:** kâğıt düşman kullanınca ölen Humanoid karakter Zombie kalkmıyordu, çünkü kâğıtta yaratık türü yazılı değil. Düzeldi. SRD "killed by this spell" dediği için 0 HP'de ölüm kurtarması atan ya da sabitlenen karakter kalkmaz.
 - **Arayüz:** kartta "Kullar: N tur sonra", bir tur kala haritada belirme yerleri ve tur başında uyarı (TR/EN). Günlükte çağrının kaybolma nedeni "sahibi öldü" yerine "sahibi savaş dışı" (teslim ve bayılmayı da kapsar; bütün çağrılarda).
 - **Denge ölçülmedi:** kullanıcı kararıyla MALEK-OLCUM görevine kaldı. Düğmeler hazır: `data/boss-kademe.json` `kulCan` (10–40), `kulHasarCarpani`, efsanevi çarpan; Kara'da yalnız can eki.
+- **MALEK-OLCUM'a not (kullanıcı kararı):** Yankı'nın kararı olağan kalır. Karar süresi Çekirdek Taht haritasında ölçülecek; 300 ms'yi geçerse sade karar düşünülecek.
 - **Çökme ve kilitlenme:** hâl başına 5 savaş, 35 savaş; hata yok. İkisi simülasyonun 30 turluk sınırına geldi (Kara/Dağ köprüsü, Ak/Lav Gölü). Kilit değil: sınır kalkınca 35. ve 34. turda bittiler.
 - **Regresyon:** çağırma ve süzülme kullanmayan savaşta 185 = 184 (dört senaryo, iki ızgara).
-- **Doğrulama:** typecheck, ilgili testler, build (ana parça 492,44 kB / 500), `check:harita` 166/166, uçtan uca `node scripts/cagirma-e2e.mjs`, Kullar oynarken teslim `npx vite-node scripts/yz-arka-plan-e2e.ts -- --kul` (Malek tek başına: zafer; yanında Ogre: savaş sürer). `check:ses` atlandı (ilgisiz).
+- **Doğrulama:** typecheck, ilgili testler, build (ana parça 494,18 kB / 500), `check:harita` 166/166, uçtan uca `node scripts/cagirma-e2e.mjs`, Kullar oynarken teslim `npx vite-node scripts/yz-arka-plan-e2e.ts -- --kul` (Malek tek başına: zafer; yanında Ogre: savaş sürer). `check:ses` atlandı (ilgisiz).
 ## DOKUNMA: savaşta dokunma ve geri tuşu (2026-12-24; yalnız arayüz, kural, kayıt ve oda protokolü sürümü aynı)
 
 - **Yaratığa dokunma:** dokunulan altıgen görünen bir yaratığın gövdesindeyse jetona dokunulmuş sayılır. 3 ft ızgarada üç altıgenin birleştiği orta nokta artık boş değil. Hedefin bütün altıgenleri boyanır. Alan nişanı, ışınlanma, çağırma, yerleştirme ve öteki altıgen seçilen kipler aynen; sis, gizlenme, sürü ve havadaki yaratık çizimle aynı listeden okunur.
