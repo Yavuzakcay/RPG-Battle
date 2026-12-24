@@ -2,6 +2,17 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## MAHSER-YOL-A doğrulama turu: 16 kadro 174'te yeniden ölçüldü (2026-12-24; yalnız ayar ve ölçüm, kural ve kayıt sürümü aynı)
+
+- **Neden:** ayarlar 170 ve 173'te yapılmıştı; Sanctuary düzeltmesi (174) Fettan'ı %33'e çıkardı. 16 kadronun hepsi 100'er savaşla aynı sürümde ölçüldü (tek tablo `harita/belgeler/DENGE.md`).
+- **Ayarı değişenler:** Fettan −125 can; Atalet −165; Duru −115; Armağan −165; Rafet −200 can, taban hasarı −14, tek efsanevi hak ve yalnız Radiant Teleport (Kör Eden Bakış savaşı kilitliyordu).
+- **Sonuç:** 13 kadro hedefte, Hodbin %4 (kullanıcının kabulü). Yavuz %3, en zor melek. Duru %33, 2 puan altta; ayar hakkı bitti, bırakıldı.
+- **Atalet ayar bekliyor (%23, 17 bitmeyen):** neden kadro değil, motor. Ice Devil Wall of Ice'ı yeniden kurunca eski duvar kalıyor; konsantrasyon yalnız büyünün adıyla denetleniyor. Bu PR'da düzeltilmedi (kullanıcı kararı), yapay zekâ oturumuna verildi.
+- **175 kontrolü:** `birlesik`'teki taraf kilidi kuralı Atalet ve Fettan'ın oranını değiştirmedi; Atalet'te bitmeyen 17 → 14.
+- **Şema:** `canavarTabani.hasarEk` sınırı ±10 → ±15 (Rafet için). `acEk` ve `dcEk` aynı.
+- **Süre:** ortalama sınırını Cebin, Atalet, Armağan ve az farkla Haris, Candan, Hodbin; tek karar sınırını Atalet, Armağan, Mahir aşıyor. Optimizasyon ayrı iş (kullanıcı kararı). `tabanOlcumRun.ts --yavas N` en yavaş kararların aday dökümünü verir.
+- **176 ile eşitleme:** #232'nin önizleme önbelleği `tabanPr2.test.ts`'teki "hızlı önizleme daha az çalıştırır" testini `birlesik`'te kırmıştı (`runs` artık yalnız yeni çalıştırmaları sayıyor). Test her önizlemeye ayrı durum kopyası verir; iddia aynı, oyun kodu değişmedi.
+- **Doğrulama:** typecheck, ilgili testler (47 dosya), build (ana parça 467,83 kB / 500). check:harita ve check:ses atlandı (ilgisiz). Tam `npm test` çalıştırılmadı.
 ## ANKA-ZEMIN: Kozmik Anka Alevi'nin dost ve düşman görseli (2026-12-24; yalnız görünüm, kural ve kayıt sürümü değişmedi)
 
 - **Bağlama:** Celestial Glide'ın yerde bıraktığı kalıcı alan (`k109:Celestial Glide`, 3 tur; hasar ve şifa kuralı) motorda zaten vardı; yeni mekanik yok. Eski tek parça `zemin-lav` yerine altıgen başına bir döngü.
