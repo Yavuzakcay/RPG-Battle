@@ -15,9 +15,9 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Güçlü yoldaş uyarısı:** CR, sahibinin seviyesinin yarısını aşınca (Claude'un eşiği, `data/yoldas.json`). Yalnız Game Master ekranında, savaşı engellemez.
 - **Kapsam dışı:** Serüven ve Yolculuk savaşlarına yoldaş gitmez; oranın partisi kendi kaydından kurulur. 16 isimli Serüven hayvanı da bu işte yok.
 - **Ek düzeltme (önceden vardı):** yerel ağda oda onayı lobi ekranı hazır olmadan gelirse oyuncunun oturum anahtarı kaydedilmiyor, sayfa yenilenince oda onu geri almıyordu. Uçtan uca denemede çıktı.
-- **Regresyon:** yoldaşsız Çöl, Kale, Mağara, Orman savaşlarında 179 = 178 (5 ft ve 3 ft).
-- **Doğrulama:** typecheck ve build temiz (ana parça 482,95 kB / 500); ilgili 186 test dosyası, yeni oda testi, `scripts/yoldas-e2e.mjs`, `kadro-e2e.mjs`, `hizalanma-duzenle-e2e.mjs`, `check:harita` 166/166. `check:ses` atlandı (ilgisiz); tam `npm test`
-  çalıştırılmadı.
+- **Regresyon:** yoldaşsız Çöl, Kale, Mağara, Orman savaşlarında 179 = 178 (5 ft ve 3 ft). 178'i aynı gün birleşen KONS-YENIDEN + ITME-DUVAR aldı, bu iş 179 oldu.
+- **Doğrulama:** eşitleme sonrası typecheck ve build temiz (ana parça 482,95 kB / 500), ilgili 210 test dosyası ve regresyon. Eşitlemeden önce `scripts/yoldas-e2e.mjs`, `kadro-e2e.mjs`, `hizalanma-duzenle-e2e.mjs`,
+  `check:harita` 166/166. `check:ses` atlandı (ilgisiz); tam `npm test` çalıştırılmadı.
 
 ## KONS-YENIDEN: aynı konsantrasyon büyüsü yeniden yapılınca eskisi biter (2026-12-24; kural sürümü 178, kayıt sürümü 44 aynı)
 
