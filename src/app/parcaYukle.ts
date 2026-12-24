@@ -10,7 +10,9 @@
  *
  * `sessizce(...)`: olmasa da olan parça (ön yükleme, süs efekti): kullanıcıya bir şey sorulmaz, sayfa yenilenmez, hata çağırana döner.
  */
-import type { SurumDurumu } from './surumDenetimi';
+
+/** Türü burada: oda aktarıcısının (Worker) tür denetimi bu dosyaya ulaşır, `surumDenetimi.ts`'in tarayıcı türlerini tanımaz. */
+export type SurumDurumu = 'ayni' | 'yeni' | 'ulasilamadi';
 
 export interface ParcaOrtami {
   surum: () => Promise<SurumDurumu>;
