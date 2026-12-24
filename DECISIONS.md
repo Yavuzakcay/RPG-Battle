@@ -11,7 +11,8 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Denetlenen, hata çıkmayan:** bağışık yaratık bu büyüye Legendary Resistance harcamıyor.
 - **⚠ Dokunulmadı:** oyuncunun *tepkiyle* yaptığı büyü (Hellish Rebuke) bağışıklık süzgecinden geçmiyor, Kara'ya hasar veriyor (denendi). Ayrı karar ister.
 - **Denge:** Kara Malek aynı 180 tohumda, taze partiye karşı: parti 57 → 60 savaş kazandı (%32 → %33), fark gürültü içinde; ayar yapılmadı (`harita/belgeler/DENGE.md`). Yapay zekânın karar kodu değişmedi.
-- **Doğrulama:** typecheck; ilgili testler yeşil (`src/battle`, `src/rules`, `src/room`, `src/data`: 464 dosya, 6153 test; ayrıca `src/app` ve sürüm regresyonları); `src/battle/bagisikTepki183.test.ts` bütün büyüleri dener; bağışık yaratık bulunmayan savaş 182 ile aynı; build (ana parça 486,91 kB / 500). check:harita ve check:ses atlandı (ilgisiz).
+- **Doğrulama:** typecheck; ilgili testler yeşil (`src/battle`, `src/rules`, `src/room`, `src/data`: TESLIM ve YZ-ARKA-PLAN'lı güncel `birlesik` ile, sürüm ve döngü testleriyle birlikte 6250 test); `src/battle/bagisikTepki183.test.ts` bütün büyüleri dener; bağışık yaratık bulunmayan savaş 182 ile aynı; build (ana parça sınırın altında). check:harita ve check:ses atlandı (ilgisiz).
+
 ## YZ-ARKA-PLAN: yapay zekâ kararı arka planda (2026-12-24; kararlar birebir aynı, kural ve kayıt sürümü değişmedi)
 
 - **Neden:** Kızıl ve Ak'ın kararı karar değişmeden sınıra inmedi (YZ-HIZ). Kullanıcı kararı: süre kısalmasa da ekran donmasın.
