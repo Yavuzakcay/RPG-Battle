@@ -2,6 +2,17 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## BAGISIK-TEPKI: bağışık yaratık hasar almadığı büyüye karşılık vermez (2026-12-24; kural sürümü 182, kayıt sürümü 44 aynı)
+
+- **Hata:** Kara Malek 6. seviye ve altı büyüye bağışık (`buyuSeviyeBagisik`). Hasar komutun sonunda siliniyordu, ama Kara tepkisini daha önce, hasar almış gibi veriyordu: saldıran Hellish Rebuke yiyor, Kara tepki hakkını ve yuvasını harcıyordu.
+- **Kural (182+):** büyüye bağışık yaratık o büyüden sonra "hasar aldım" tepkisi vermez: Hellish Rebuke, Retaliation, Storm's Thunder, Ink Cloud. Tepki hakkı ve yuvası kalır. Bağışıklığın üstündeki büyüye ve silaha eskisi gibi karşılık verir.
+- **Kapsam:** bugün yalnız Kara Malek ve Boss atölyesinde bu bağışıklık verilen canavar. 181 ve altındaki savaş ve kayıtlar aynen.
+- **Nasıl:** `reactions.ts` `damagedReactions` büyünün seviyesini sorar (`buyuKapsam.ts`; komut süresince açık). Seviye, hasarı silen süzgeçle aynı yerden gelir (harcanan yuva, yoksa yapımın seviyesi).
+- **Denetlenen, hata çıkmayan:** bağışık yaratık bu büyüye Legendary Resistance harcamıyor.
+- **⚠ Dokunulmadı:** oyuncunun *tepkiyle* yaptığı büyü (Hellish Rebuke) bağışıklık süzgecinden geçmiyor, Kara'ya hasar veriyor (denendi). Ayrı karar ister.
+- **Denge:** Kara Malek aynı 180 tohumda, taze partiye karşı: parti 57 → 60 savaş kazandı (%32 → %33), fark gürültü içinde; ayar yapılmadı (`harita/belgeler/DENGE.md`). Yapay zekânın karar kodu değişmedi.
+- **Doğrulama:** typecheck; ilgili testler yeşil (`src/battle`, `src/rules`, `src/room`, `src/data`: 464 dosya, 6153 test; ayrıca `src/app` ve sürüm regresyonları); `src/battle/bagisikTepki182.test.ts` bütün büyüleri dener; bağışık yaratık bulunmayan savaş 181 ile aynı; build (ana parça 486,91 kB / 500). check:harita ve check:ses atlandı (ilgisiz).
+
 ## YZ-HIZ: yapay zekâ karar süresi (2026-12-24; kararlar birebir aynı, kural sürümü (181) ve kayıt sürümü (44) değişmedi)
 
 - **Sonuç (180'de ölçüldü):** yedi Mahşer bossu (Cebin, Atalet, Armağan, Mahir, Haris, Candan, Hodbin) ve Kara Malek sınırda (telefon tahmini ortalama 250, en uzun 1500 ms). Altın'ın ortalaması sınırda (196), tek en uzun kararı üstünde (1687). **Kızıl (548 / 3409) ve Ak (361 / 2164) sınırın üstünde kaldı ⚠.** Derlenmiş paket, ısıtmalı; önce/sonra tablosu `harita/belgeler/DENGE.md` YZ-HIZ.
