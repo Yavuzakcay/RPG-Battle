@@ -2,6 +2,25 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## HEDEF-SOR: hedefsiz boşa giden büyüler (2026-12-24; kural sürümü 187, kayıt sürümü aynı)
+
+- **Hata:** Power Word Stun, Kill ve Heal savaş menüsünde hedef, Prismatic Spray ve Reverse Gravity nişan sormuyordu. Büyü yapılmış sayılıyor, 7–9. seviye yuva gidiyor, etki olmuyordu. Motor da verilen hedefin menzilini, görüşünü ve ölü olup olmadığını denetlemiyordu.
+- **Menü (kullanıcı kararı):** Power Word'ler öteki hedefli büyüler gibi yaratık seçtirir, dosta Stun/Kill ve düşmana Heal onay ister. Prismatic Spray yön, Reverse Gravity nokta seçtirir (var olan alan nişanı). Ayrım verideki `needsTarget` ve `aimHex` alanlarından; nişanın alanı yeni `aimArea` alanında (60 ft koni, 50 ft yarıçap). Menü değişikliği eski sürümlü kayıtlı savaşta da geçerli, motoru değiştirmez.
+- **Motor (187+), kullanıcı kararı:** hedefsiz ya da nişansız komut reddedilir, yuva ve eylem harcanmaz, Counterspell sorulmaz. Tek ortak denetim `src/battle/hedefSor.ts`: Power Word'de 60 ft, görüş ve ölü olmama; Heal kendine ve 0 HP'deki, ölmemiş dosta da; Reverse Gravity'de 100 ft. Distant Spell menzili iki katına çıkarır. HAZIRLA-HEDEF'in `sozHedefi`si bu denetime taşındı. 186 ve altı aynen.
+- **Hazırla (187+):** tutulan Prismatic Spray ve Reverse Gravity artık hedef sorar; büyü seçilen yaratığa doğru (koni) ya da onun üstüne (nokta) salınır. Sıra ve öneri 186'nın zararlı büyü kuralıyla: kendi tarafına değen seçim önerilmez.
+- **Wish (187+):** kopyalanan Power Word Stun, Prismatic Spray ve Reverse Gravity aynı denetimden geçer ve etkisi işler. Önceden doğru hedefle bile boşa gidiyordu: Wish yolu bu büyülerin etkisini hiç çalıştırmıyordu. Wish seçicisi hedefleri artık seçilen büyüye göre gösterir.
+- **Yapay zekâ:** Power Word'ü yalnız menzilindeki, gördüğü hedefe yapar; yaklaşma davranışı eklenmedi (kullanıcı kararı). Prismatic Spray de konisine girmeyen hedefe yapılamaz (Ak ve Altın Malek bu büyüyü kullanıyor).
+- **Günlük:** bu beş büyüde "Etki elle uygulanır" notu yazılmaz (187+); etki kendiliğinden işliyor.
+- **Yorumlar ⚠:**
+  - Stun ve Kill büyücünün kendisine yapılamaz (öteki hedefli zararlı büyüler gibi; Hazırla'da da böyleydi).
+  - Hedef olarak yaratık verilen nişanda (Hazırla, Wish, yapay zekâ) o yaratık alanda değilse komut reddedilir.
+  - Gaze of Two Minds'ta koni bağlı dostun yerinden geçerliyse etkisi de oradan çıkar.
+- **Bulundu, dokunulmadı (kullanıcı kararı bekliyor):**
+  - **Regenerate, Tsunami, Foresight, Imprisonment:** savaş menüsünde görünüyor, dokununca yuva harcayıp yalnız "savaş dışı" notu yazıyor. SRD'de dördünün de dökümü 1 dakika. Kilit testinde adlarıyla duruyorlar.
+  - **Wish ile kopyalanan öteki 6–8. seviye büyüler:** ana etkisi işliyor ama ek etkisi eksik. Görülenler: Harm azami canı düşürmüyor, Heal durumu kaldırmıyor, Chain Lightning sıçramıyor. Öteki büyüler tek tek denenmedi.
+- **Kilit testi:** `src/ui/hedefSorKilit.test.ts` bütün büyüleri tarar. Menünün sormadan yaptığı (`hemenYapilir`, menü de aynı işlevi okur) bir büyü yuva harcayıp etkisiz kalırsa kırmızı yanar.
+- **Denge:** ölçülmedi; Malek formlarının gücü değişebilir, MALEK-OLCUM'da ölçülecek (`harita/belgeler/DENGE.md`). İlk bakışta 9 Malek savaşında 186 ve 187'nin kararları aynı çıktı.
+
 ## MALEK-HARITA-V2: Malek'in yedi hâline yedi harita ve bir sahne görseli (2026-12-24; yalnız harita ve arayüz, kural sürümü ve kayıt sürümü değişmedi)
 
 - **Yeni bölge "Kara Malek Krateri"** (`harita/malek/`): Neon Arena (Azurit), Savaş Dökümhanesi (Kızıl), Yaşayan Laboratuvar (Yeşim), Şimşek Santrali (Altın), Ayaz Ocağı (Ak), Saat Kulesi (Mor), Çekirdek Taht (Kara). 35×18, 3 ft. Harita kimliği kâğıt kimliğiyle aynı (`malek-<hâl>`); çakışma çıkmadı, `-harita` eki gerekmedi.
