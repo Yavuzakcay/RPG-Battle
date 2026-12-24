@@ -8,7 +8,8 @@ import { newRoom } from '../oda/model';
 import { getMap, isWideMap, maps, pickerVisible, setVarsayilanIzgara } from '../map/maps';
 import kademe from '../../data/boss-kademe.json';
 
-const SIRA = kademe.zincirler.malek.sira;
+/** Boss zinciri + ESKI-HARITA'nın boss'suz ara haritası: teklif sahnesi, son savaştan hemen önce. */
+const SIRA = [...kademe.zincirler.malek.sira.slice(0, -1), 'malek-teklif', kademe.zincirler.malek.sira.at(-1)!];
 const chars = demoCharacters();
 const ekran = (mapId: string) => renderToStaticMarkup(<GmScreen characters={chars} room={newRoom('a', 'Masa', 'now')} onStart={() => {}} onBack={() => {}}
   initial={{ mapId, variantId: getMap(mapId).variants[0]!.id } as never} />);
@@ -22,8 +23,10 @@ afterAll(() => setVarsayilanIzgara(1));
 afterEach(async () => { await setLang(lang); });
 
 describe('Kara Malek Krateri seçicide', () => {
-  it('kartlar boss sırasıyla, bölgenin bütün haritaları zincirde; bölge açılınca ilk harita ilk boss', () => {
+  it('kartlar boss sırasıyla, teklif sahnesi Saat Kulesi ile Çekirdek Taht arasında; bölge açılınca ilk harita ilk boss', () => {
     expect(kartlar(ekran('malek-ak')).map((k) => k.id)).toEqual(SIRA);
+    expect(SIRA.slice(-3)).toEqual(['malek-mor', 'malek-teklif', 'malek-kara']);
+    expect(kademe.zincirler.malek.sira).not.toContain('malek-teklif');
     expect(mapRegions(maps.filter((m) => pickerVisible(m))).find((g) => g.id === 'malek')!.list[0]!.id).toBe(SIRA[0]);
   });
   it('öteki bölgelerin sırası değişmedi (kayıt sırası; önce Klasik, sonra geniş, sonra alt bölge)', () => {
@@ -44,7 +47,7 @@ describe('Kara Malek Krateri seçicide', () => {
     }
     expect(kartlar(ekran('volkan')).some((x) => x.final !== null)).toBe(false);
   });
-  it('kilit yok: yedi harita sondan başa da seçilir, hiçbir kart kapalı değil', () => {
+  it('kilit yok: sekiz harita sondan başa da seçilir, hiçbir kart kapalı değil', () => {
     for (const id of [...SIRA].reverse()) {
       const k = kartlar(ekran(id));
       expect(k.some((x) => x.kapali), id).toBe(false);

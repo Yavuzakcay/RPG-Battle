@@ -25,7 +25,7 @@
     {
       "id": "dag",
       "ad": "Dağ",
-      "aciklama": "Klasik dağ geçidi (yaz, kış) ve Kuyruk 29 Dağ paketi: Geçit Karakolu, Yüksek Kayalıklar, Uçurum Köprüsü, Sessiz Nöbetçi (21×11; gündüz ve gece)."
+      "aciklama": "Klasik dağ geçidi (yaz, kış) ve Kuyruk 29 Dağ paketi: Geçit Karakolu, Yüksek Kayalıklar, Uçurum Köprüsü, Sessiz Nöbetçi (21×11; gündüz ve gece). Dağ Etekleri Arenası (yalnız v2, seyircili)."
     },
     {
       "id": "deniz",
@@ -55,7 +55,7 @@
     {
       "id": "volkan",
       "ad": "Volkan",
-      "aciklama": "Klasik Volkan (boss: uyuyan ejderha) ve Volkan Seferi haritaları; ödül sahnesi volkan-hazine."
+      "aciklama": "Klasik Volkan (boss: uyuyan ejderha) ve Volkan Seferi haritaları; ödül sahnesi volkan-hazine (aynı adlı savaş haritası Hazine Odası, yalnız v2)."
     },
     {
       "id": "derinlikler",
@@ -75,10 +75,10 @@
         "kasaba",
         "beyaz-sehir"
       ],
-      "aciklama": "Kuyruk 34a: yerleşim savaş haritaları (Kral Kalesi önü, avlusu ve taht salonu; kasaba hanı; Saf Kent dış kapısı ve saray avlusu). 21×11 (taht salonu 15×7, tek iç mekân), gündüz ve gece. Serüven yerleşim düğümleri K34b'de bağlanacak."
+      "aciklama": "Kuyruk 34a: yerleşim savaş haritaları (Kral Kalesi önü, avlusu ve taht salonu; kasaba hanı; Saf Kent dış kapısı ve saray avlusu). 21×11 (taht salonu 15×7, tek iç mekân), gündüz ve gece. Serüven yerleşim düğümleri K34b'de bağlanacak. Hisar ve Hendekli Kale (kale-esas-kare, kale-esas-altigen; yalnız v2, gece kapısı kapalı varyantla)."
     },
     { "id": "hapishane", "ad": "Hapishane Adası", "aciklama": "Kuyruk 36: Hapishane Adası (Serüven, Büyük suç zinciri): Hücre Platformu, Dış Halka, Müdür Kulesi, İskele. 21×11, tek loş varyant (mavi fenerli karanlık); seçicide gizli. Görseller harita/hapishane/gorsel/; zemin görsellerden okundu." },
-    { "id": "malek", "ad": "Kara Malek Krateri", "aciklama": "Görev MALEK-HARITA-V2: Kara Malek'in yedi hâlinin savaş haritaları (yalnız v2, 35×18, hexFeet 3, tek aydınlık varyant). Kimlik = Malek'in kâğıt kimliği (malek-<hâl>). Görseller depo dışı assets-ham/harita-v2/malek/." }
+    { "id": "malek", "ad": "Kara Malek Krateri", "aciklama": "Görev MALEK-HARITA-V2: Kara Malek'in yedi hâlinin savaş haritaları (yalnız v2, 35×18, hexFeet 3, tek aydınlık varyant). Kimlik = Malek'in kâğıt kimliği (malek-<hâl>). Görseller depo dışı assets-ham/harita-v2/malek/. Boss'suz ara harita: Vaat Edilen Bahçe (malek-teklif)." }
   ],
   "sahneler": [
     {

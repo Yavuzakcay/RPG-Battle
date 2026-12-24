@@ -1,87 +1,482 @@
 {
-  "id": "kale-esas-altigen",
-  "ad": "Kale (altıgen)",
-  "en": "Castle (hexagonal)",
-  "bolge": "yerlesim",
-  "v1": null,
-  "durum": "taslak",
-  "gorseller": [
-    { "varyant": "gunduz", "dosya": "yerlesim/kale-altigen-harita.jpg", "boyut": [2480, 1664], "kademe": 4 },
-    { "varyant": "gece-kademe1", "dosya": "yerlesim/kale-esas-gece-kademe1-kopru-kalkik.jpg", "boyut": [2480, 1664], "kademe": 1 },
-    { "varyant": "gece-kademe2", "dosya": "yerlesim/kale-esas-gece-kademe2-kepenk-inik.jpg", "boyut": [2480, 1664], "kademe": 2 },
-    { "varyant": "gece-kademe3", "dosya": "yerlesim/kale-esas-gece-kademe3-kapi-kapali.jpg", "boyut": [2480, 1664], "kademe": 3 },
-    { "varyant": "gece-kademe4", "dosya": "yerlesim/kale-esas-gece-kademe4-acik.jpg", "boyut": [2480, 1664], "kademe": 4 }
-  ],
-  "izgara": { "sutun": 52, "satir": 30, "kose": [[80, 400], [2400, 400], [2480, 1664], [0, 1664]], "duzlem": "zemin", "aci": 40, "seviyeKayma": [0, -72] },
-  "maske": [[[0, 1040], [380, 960], [375, 600], [530, 600], [600, 570], [800, 410], [800, 380], [1680, 380], [1700, 410], [1930, 585], [2000, 600], [2105, 600], [2105, 940], [2480, 1010], [2480, 1664], [0, 1664]]],
-  "engeller": [
-    { "ad": "bati-kule", "poligon": [[375, 580], [530, 580], [530, 740], [480, 940], [380, 930]] },
-    { "ad": "kuzeybati-sur", "poligon": [[520, 600], [800, 370], [930, 400], [930, 540], [850, 560], [830, 590], [640, 690], [600, 790], [540, 760]] },
-    { "ad": "kuzeybati-kule", "poligon": [[765, 200], [925, 200], [925, 410], [770, 400]] },
-    { "ad": "kuzey-sur-bati", "poligon": [[900, 320], [1080, 320], [1080, 520], [1000, 520], [920, 520]] },
-    { "ad": "kuzey-sur-dogu", "poligon": [[1430, 320], [1600, 320], [1640, 520], [1530, 535], [1440, 500]] },
-    { "ad": "kuzeydogu-kule", "poligon": [[1560, 200], [1720, 200], [1700, 410], [1560, 410]] },
-    { "ad": "kuzeydogu-sur", "poligon": [[1620, 390], [1700, 370], [1960, 600], [1960, 760], [1900, 760], [1840, 650], [1660, 560]] },
-    { "ad": "dogu-kule", "poligon": [[1950, 580], [2110, 580], [2100, 930], [2000, 940], [1950, 740]] },
-    { "ad": "guneydogu-sur", "poligon": [[1740, 960], [2010, 740], [2010, 940], [1740, 1210]] },
-    { "ad": "guneydogu-kule", "poligon": [[1590, 930], [1745, 930], [1745, 1270], [1670, 1295], [1600, 1270]] },
-    { "ad": "guney-sur-dogu", "poligon": [[1430, 1050], [1600, 1050], [1600, 1280], [1430, 1280]] },
-    { "ad": "kapi-ayagi-dogu", "poligon": [[1345, 980], [1435, 980], [1435, 1280], [1345, 1280]] },
-    { "ad": "kapi-ayagi-bati", "poligon": [[1045, 980], [1150, 980], [1150, 1280], [1045, 1280]] },
-    { "ad": "guney-sur-bati", "poligon": [[885, 1050], [1050, 1050], [1050, 1280], [885, 1280]] },
-    { "ad": "guneybati-kule", "poligon": [[735, 930], [890, 930], [885, 1270], [820, 1295], [740, 1270]] },
-    { "ad": "guneybati-sur", "poligon": [[470, 740], [560, 760], [750, 960], [750, 1220], [470, 940]] },
-    { "ad": "ic-kale", "poligon": [[1070, 180], [1445, 180], [1445, 520], [1290, 605], [1150, 530], [1080, 488]] },
-    { "ad": "ic-kale-tabani-dogu", "poligon": [[1300, 590], [1440, 520], [1520, 480], [1520, 640], [1300, 790], [1258, 765], [1166, 656], [1124, 588], [1293, 642], [1300, 590]] },
-    { "ad": "ic-kale-tabani-bati", "poligon": [[965, 540], [988, 556], [1062, 612], [1195, 795], [1180, 795], [965, 700]] },
-    { "ad": "sahanlik-korkulugu", "harf": "m", "poligon": [[1062, 610], [1122, 586], [1140, 586], [1140, 604], [1066, 622]] },
-    { "ad": "sahanlik-kosesi", "harf": "m", "poligon": [[1030, 588], [1048, 588], [1048, 606], [1030, 606]] },
-    { "ad": "kuyu", "harf": "m", "poligon": [[1525, 800], [1605, 800], [1615, 870], [1570, 890], [1520, 870]] },
-    { "ad": "bati-sundurma", "poligon": [[635, 630], [760, 540], [835, 580], [820, 660], [690, 760], [640, 740]] },
-    { "ad": "dogu-sundurma", "poligon": [[1665, 580], [1770, 550], [1850, 640], [1840, 720], [1800, 780], [1730, 740], [1700, 690]] }
-  ],
-  "yariEngel": [
-    { "ad": "hedef-1", "poligon": [[770, 800], [820, 800], [820, 832], [770, 832]] },
-    { "ad": "hedef-2", "poligon": [[830, 768], [875, 768], [875, 800], [830, 800]] },
-    { "ad": "hedef-3", "poligon": [[900, 800], [945, 800], [945, 832], [900, 832]] },
-    { "ad": "kukla", "poligon": [[885, 895], [925, 895], [925, 932], [885, 932]] },
-    { "ad": "kilic-rafi", "poligon": [[690, 870], [780, 900], [780, 930], [690, 890]] },
-    { "ad": "cit-kuzey", "harf": "g", "poligon": [[845, 720], [1060, 860], [1060, 895], [930, 810], [845, 760]] },
-    { "ad": "cit-guney", "harf": "g", "poligon": [[920, 960], [1060, 880], [1060, 910], [930, 990]] },
-    { "ad": "silah-rafi", "poligon": [[1010, 710], [1130, 740], [1130, 795], [1040, 760]] },
-    { "ad": "sandik-bati", "poligon": [[590, 770], [670, 740], [670, 790], [600, 810]] },
-    { "ad": "varil-kuzeybati", "poligon": [[855, 500], [935, 500], [935, 560], [860, 560]] },
-    { "ad": "mezar-tasi", "poligon": [[1328, 725], [1368, 725], [1368, 785], [1328, 785]] },
-    { "ad": "kutuk", "poligon": [[1590, 530], [1670, 570], [1650, 610], [1600, 580]] },
-    { "ad": "sandik-dogu", "poligon": [[1635, 650], [1695, 650], [1695, 715], [1640, 710]] },
-    { "ad": "varil-dogu", "poligon": [[1790, 740], [1855, 740], [1855, 790], [1790, 790]] },
-    { "ad": "sandik-dogu-2", "poligon": [[1835, 780], [1890, 780], [1890, 830], [1840, 820]] },
-    { "ad": "tezgah-dogu", "poligon": [[1720, 830], [1860, 820], [1830, 900], [1700, 960], [1670, 940], [1680, 890]] },
-    { "ad": "sandik-guney", "poligon": [[1520, 1000], [1590, 1000], [1590, 1050], [1510, 1050]] },
-    { "ad": "kaya-bati", "harf": "r", "poligon": [[215, 1420], [320, 1410], [340, 1480], [250, 1500], [210, 1470]] },
-    { "ad": "kaya-dogu", "harf": "r", "poligon": [[2140, 1440], [2200, 1400], [2270, 1420], [2270, 1465], [2150, 1465]] }
-  ],
-  "zemin": [
-    { "ad": "nehir-bati", "harf": "w", "poligon": [[0, 1070], [150, 1090], [330, 1150], [410, 1160], [560, 1200], [600, 1300], [720, 1340], [1000, 1360], [1108, 1340], [1108, 1470], [700, 1440], [470, 1370], [420, 1290], [340, 1230], [180, 1210], [0, 1190]] },
-    { "ad": "nehir-dogu", "harf": "w", "poligon": [[1385, 1350], [1560, 1350], [1750, 1330], [1880, 1230], [1960, 1190], [2130, 1170], [2250, 1110], [2480, 1060], [2480, 1190], [2140, 1260], [2010, 1290], [1960, 1370], [1720, 1430], [1385, 1470]] },
-    { "ad": "kopru", "harf": "p", "poligon": [[1108, 1275], [1385, 1275], [1390, 1465], [1105, 1465]] }
-  ],
-  "rampa": [
-    { "ad": "ic-kale-merdiveni", "alan": [27, 9, 28, 11], "kose": [[1062, 602], [1122, 590], [1255, 768], [1195, 795]], "alt": 0, "ust": 2, "eksen": "satir", "ters": true }
-  ],
-  "yukseklik": [
-    { "ad": "sahanlik", "seviye": 2, "poligon": [[988, 555], [1080, 490], [1150, 532], [1290, 607], [1293, 642], [1122, 588], [1060, 612]] }
-  ],
-  "nesneler": [
-    { "id": "zincir-sol", "tur": "gate_chain", "poligon": [[1105, 1275], [1150, 1275], [1150, 1320], [1105, 1320]] },
-    { "id": "zincir-sag", "tur": "gate_chain", "poligon": [[1345, 1275], [1388, 1275], [1388, 1320], [1345, 1320]] },
-    { "id": "asma-kopru", "tur": "gate_bridge", "poligon": [[1108, 1320], [1385, 1320], [1390, 1465], [1105, 1465]] },
-    { "id": "kepenk", "tur": "gate_portcullis", "poligon": [[1150, 1190], [1345, 1190], [1345, 1235], [1150, 1235]] },
-    { "id": "kale-kapisi", "tur": "gate_door", "poligon": [[1150, 1235], [1345, 1235], [1345, 1280], [1150, 1280]] }
-  ],
-  "cikis": [
-    { "ad": "ic-kale-kapisi", "hedef": "kale-taht-salonu", "poligon": [[1120, 520], [1215, 545], [1215, 600], [1120, 570]] },
-    { "ad": "guney", "hedef": null, "poligon": [[1110, 1615], [1380, 1615], [1380, 1664], [1110, 1664]] }
-  ],
-  "not": "Yeni harita (v1 yok). Görsellerin hepsi aynı kamera; gündüz kale-altigen-harita.jpg. Surların dışında kalan kuzey, doğu ve batı arazisi oyun alanı dışında."
+ "id": "kale-esas-altigen",
+ "ad": "Hendekli Kale",
+ "en": "Moated Castle",
+ "bolge": "yerlesim",
+ "v1": null,
+ "durum": "onayli",
+ "gorseller": [
+  {
+   "varyant": "gunduz",
+   "dosya": "yerlesim/kale-altigen-harita.jpg",
+   "boyut": [2480, 1664],
+   "kademe": 4
+  },
+  {
+   "varyant": "gece",
+   "dosya": "yerlesim/kale-esas-gece-kademe4-acik.jpg",
+   "boyut": [2480, 1664],
+   "kademe": 4
+  },
+  {
+   "varyant": "gece-kademe1",
+   "dosya": "yerlesim/kale-esas-gece-kademe1-kopru-kalkik.jpg",
+   "boyut": [2480, 1664],
+   "kademe": 1
+  },
+  {
+   "varyant": "gece-kademe2",
+   "dosya": "yerlesim/kale-esas-gece-kademe2-kepenk-inik.jpg",
+   "boyut": [2480, 1664],
+   "kademe": 2
+  },
+  {
+   "varyant": "gece-kademe3",
+   "dosya": "yerlesim/kale-esas-gece-kademe3-kapi-kapali.jpg",
+   "boyut": [2480, 1664],
+   "kademe": 3
+  },
+  {
+   "varyant": "gece-kademe4",
+   "dosya": "yerlesim/kale-esas-gece-kademe4-acik.jpg",
+   "boyut": [2480, 1664],
+   "kademe": 4
+  }
+ ],
+ "izgara": {
+  "sutun": 52,
+  "satir": 30,
+  "kose": [[0, 0], [2480, 0], [2480, 1664], [0, 1664]],
+  "duzlem": "zemin",
+  "aci": 40,
+  "seviyeKayma": [0, 0]
+ },
+ "maske": [[[0, 1040], [380, 960], [375, 600], [530, 600], [600, 570], [800, 410], [800, 380], [1680, 380], [1700, 410], [1930, 585], [2000, 600], [2105, 600], [2105, 940], [2480, 1010], [2480, 1664], [0, 1664]]],
+ "engeller": [
+  {
+   "ad": "bati-kule",
+   "poligon": [[375, 580], [530, 580], [530, 740], [480, 940], [380, 930]]
+  },
+  {
+   "ad": "kuzeybati-sur",
+   "poligon": [[520, 600], [800, 370], [930, 400], [930, 540], [850, 560], [830, 590], [640, 690], [600, 790], [540, 760]]
+  },
+  {
+   "ad": "kuzeybati-kule",
+   "poligon": [[765, 200], [925, 200], [925, 410], [770, 400]]
+  },
+  {
+   "ad": "kuzey-sur-bati",
+   "poligon": [[900, 320], [1080, 320], [1080, 520], [1000, 520], [920, 520]]
+  },
+  {
+   "ad": "kuzey-sur-dogu",
+   "poligon": [[1430, 320], [1600, 320], [1640, 520], [1530, 535], [1440, 500]]
+  },
+  {
+   "ad": "kuzeydogu-kule",
+   "poligon": [[1560, 200], [1720, 200], [1700, 410], [1560, 410]]
+  },
+  {
+   "ad": "kuzeydogu-sur",
+   "poligon": [[1620, 390], [1700, 370], [1960, 600], [1960, 760], [1900, 760], [1840, 650], [1660, 560]]
+  },
+  {
+   "ad": "dogu-kule",
+   "poligon": [[1950, 580], [2110, 580], [2100, 930], [2000, 940], [1950, 740]]
+  },
+  {
+   "ad": "guneydogu-sur",
+   "poligon": [[1740, 960], [2010, 740], [2010, 940], [1740, 1210]]
+  },
+  {
+   "ad": "guneydogu-kule",
+   "poligon": [[1590, 930], [1745, 930], [1745, 1270], [1670, 1295], [1600, 1270]]
+  },
+  {
+   "ad": "guney-sur-dogu",
+   "poligon": [[1430, 1050], [1600, 1050], [1600, 1280], [1430, 1280]]
+  },
+  {
+   "ad": "kapi-ayagi-dogu",
+   "poligon": [[1345, 980], [1435, 980], [1435, 1280], [1345, 1280]]
+  },
+  {
+   "ad": "kapi-ayagi-bati",
+   "poligon": [[1045, 980], [1150, 980], [1150, 1280], [1045, 1280]]
+  },
+  {
+   "ad": "guney-sur-bati",
+   "poligon": [[885, 1050], [1050, 1050], [1050, 1280], [885, 1280]]
+  },
+  {
+   "ad": "guneybati-kule",
+   "poligon": [[735, 930], [890, 930], [885, 1270], [820, 1295], [740, 1270]]
+  },
+  {
+   "ad": "guneybati-sur",
+   "poligon": [[470, 740], [560, 760], [750, 960], [750, 1220], [470, 940]]
+  },
+  {
+   "ad": "ic-kale",
+   "poligon": [[1070, 180], [1445, 180], [1445, 520], [1290, 605], [1150, 530], [1080, 488]]
+  },
+  {
+   "ad": "ic-kale-tabani-dogu",
+   "poligon": [[1300, 590], [1440, 520], [1520, 480], [1520, 640], [1300, 790], [1285, 775], [1285, 715], [1238, 690], [1238, 606], [1293, 642]]
+  },
+  {
+   "ad": "ic-kale-tabani-bati",
+   "poligon": [[965, 540], [988, 556], [1090, 612], [1195, 795], [1180, 795], [965, 700]]
+  },
+  {
+   "ad": "kuyu",
+   "harf": "m",
+   "poligon": [[1525, 800], [1605, 800], [1615, 870], [1570, 890], [1520, 870]]
+  },
+  {
+   "ad": "bati-sundurma",
+   "poligon": [[635, 630], [760, 540], [835, 580], [820, 660], [690, 760], [640, 740]]
+  },
+  {
+   "ad": "dogu-sundurma",
+   "poligon": [[1665, 580], [1770, 550], [1850, 640], [1840, 720], [1800, 780], [1730, 740], [1700, 690]]
+  }
+ ],
+ "yariEngel": [
+  {
+   "ad": "hedef-1",
+   "poligon": [[770, 800], [820, 800], [820, 832], [770, 832]]
+  },
+  {
+   "ad": "hedef-2",
+   "poligon": [[830, 768], [875, 768], [875, 800], [830, 800]]
+  },
+  {
+   "ad": "hedef-3",
+   "poligon": [[900, 800], [945, 800], [945, 832], [900, 832]]
+  },
+  {
+   "ad": "kukla",
+   "poligon": [[885, 895], [925, 895], [925, 932], [885, 932]]
+  },
+  {
+   "ad": "kilic-rafi",
+   "poligon": [[690, 870], [780, 900], [780, 930], [690, 890]]
+  },
+  {
+   "ad": "cit-kuzey",
+   "harf": "g",
+   "poligon": [[845, 720], [1060, 860], [1060, 895], [930, 810], [845, 760]]
+  },
+  {
+   "ad": "cit-guney",
+   "harf": "g",
+   "poligon": [[920, 960], [1060, 880], [1060, 910], [930, 990]]
+  },
+  {
+   "ad": "silah-rafi",
+   "poligon": [[1010, 710], [1130, 740], [1130, 795], [1040, 760]]
+  },
+  {
+   "ad": "sandik-bati",
+   "poligon": [[590, 770], [670, 740], [670, 790], [600, 810]]
+  },
+  {
+   "ad": "varil-kuzeybati",
+   "poligon": [[855, 500], [935, 500], [935, 560], [860, 560]]
+  },
+  {
+   "ad": "mezar-tasi",
+   "poligon": [[1328, 725], [1368, 725], [1368, 785], [1328, 785]]
+  },
+  {
+   "ad": "kutuk",
+   "poligon": [[1590, 530], [1670, 570], [1650, 610], [1600, 580]]
+  },
+  {
+   "ad": "sandik-dogu",
+   "poligon": [[1635, 650], [1695, 650], [1695, 715], [1640, 710]]
+  },
+  {
+   "ad": "varil-dogu",
+   "poligon": [[1790, 740], [1855, 740], [1855, 790], [1790, 790]]
+  },
+  {
+   "ad": "sandik-dogu-2",
+   "poligon": [[1835, 780], [1890, 780], [1890, 830], [1840, 820]]
+  },
+  {
+   "ad": "tezgah-dogu",
+   "poligon": [[1720, 830], [1860, 820], [1830, 900], [1700, 960], [1670, 940], [1680, 890]]
+  },
+  {
+   "ad": "sandik-guney",
+   "poligon": [[1520, 1000], [1590, 1000], [1590, 1050], [1510, 1050]]
+  },
+  {
+   "ad": "kaya-bati",
+   "harf": "r",
+   "poligon": [[215, 1420], [320, 1410], [340, 1480], [250, 1500], [210, 1470]]
+  },
+  {
+   "ad": "kaya-dogu",
+   "harf": "r",
+   "poligon": [[2140, 1440], [2200, 1400], [2270, 1420], [2270, 1465], [2150, 1465]]
+  }
+ ],
+ "zemin": [
+  {
+   "ad": "nehir-bati",
+   "harf": "w",
+   "poligon": [[0, 1070], [150, 1090], [330, 1150], [410, 1160], [560, 1200], [600, 1300], [720, 1340], [1000, 1360], [1108, 1340], [1108, 1470], [700, 1440], [470, 1370], [420, 1290], [340, 1230], [180, 1210], [0, 1190]]
+  },
+  {
+   "ad": "nehir-dogu",
+   "harf": "w",
+   "poligon": [[1385, 1350], [1560, 1350], [1750, 1330], [1880, 1230], [1960, 1190], [2130, 1170], [2250, 1110], [2480, 1060], [2480, 1190], [2140, 1260], [2010, 1290], [1960, 1370], [1720, 1430], [1385, 1470]]
+  },
+  {
+   "ad": "kopru",
+   "harf": "p",
+   "poligon": [[1108, 1275], [1385, 1275], [1390, 1465], [1105, 1465]]
+  }
+ ],
+ "rampa": [
+  {
+   "ad": "ic-kale-merdiveni-1",
+   "alan": [26, 13, 26, 14],
+   "alt": 0,
+   "ust": 1,
+   "eksen": "sutun"
+  },
+  {
+   "ad": "ic-kale-merdiveni-1b",
+   "alan": [27, 14, 27, 14],
+   "alt": 0,
+   "ust": 1,
+   "eksen": "sutun"
+  },
+  {
+   "ad": "ic-kale-merdiveni-1c",
+   "alan": [25, 13, 25, 14],
+   "alt": 0,
+   "ust": 1,
+   "eksen": "sutun"
+  },
+  {
+   "ad": "ic-kale-merdiveni-2",
+   "alan": [25, 12, 25, 12],
+   "alt": 1,
+   "ust": 2,
+   "eksen": "sutun"
+  },
+  {
+   "ad": "ic-kale-merdiveni-2b",
+   "alan": [26, 12, 26, 12],
+   "alt": 1,
+   "ust": 2,
+   "eksen": "sutun"
+  },
+  {
+   "ad": "ic-kale-merdiveni-2c",
+   "alan": [24, 11, 24, 12],
+   "alt": 1,
+   "ust": 2,
+   "eksen": "sutun"
+  }
+ ],
+ "yukseklik": [
+  {
+   "ad": "sahanlik",
+   "seviye": 2,
+   "poligon": [[990, 548], [1075, 495], [1150, 533], [1238, 578], [1238, 612], [1110, 585], [1080, 600], [1060, 590]]
+  }
+ ],
+ "nesneler": [
+  {
+   "id": "zincir-sol",
+   "tur": "gate_chain",
+   "poligon": [[1105, 1275], [1150, 1275], [1150, 1320], [1105, 1320]]
+  },
+  {
+   "id": "zincir-sag",
+   "tur": "gate_chain",
+   "poligon": [[1345, 1275], [1388, 1275], [1388, 1320], [1345, 1320]]
+  },
+  {
+   "id": "asma-kopru",
+   "tur": "gate_bridge",
+   "poligon": [[1108, 1320], [1385, 1320], [1390, 1465], [1105, 1465]]
+  },
+  {
+   "id": "kepenk",
+   "tur": "gate_portcullis",
+   "poligon": [[1150, 1190], [1345, 1190], [1345, 1235], [1150, 1235]]
+  },
+  {
+   "id": "kale-kapisi",
+   "tur": "gate_door",
+   "poligon": [[1150, 1235], [1345, 1235], [1345, 1292], [1150, 1292]]
+  }
+ ],
+ "cikis": [
+  {
+   "ad": "ic-kale-kapisi",
+   "hedef": "kale-taht-salonu",
+   "poligon": [[1120, 520], [1215, 545], [1215, 600], [1120, 570]]
+  },
+  {
+   "ad": "guney",
+   "hedef": null,
+   "poligon": [[1110, 1615], [1380, 1615], [1380, 1664], [1110, 1664]]
+  }
+ ],
+ "not": "Yeni harita (v1 yok). Görsellerin hepsi aynı kamera; gündüz kale-altigen-harita.jpg. Surların dışında kalan kuzey, doğu ve batı arazisi oyun alanı dışında.",
+ "yerler": [
+  {
+   "yol": "startZones.players.hexes",
+   "poligon": [[992, 1479], [1523, 1479], [1594, 1603], [921, 1603]]
+  },
+  {
+   "yol": "startZones.enemies.hexes",
+   "poligon": [[1063, 779], [1506, 744], [1506, 957], [1134, 957]]
+  },
+  {
+   "yol": "kapi.kopruAlti",
+   "poligon": [[1130, 1465], [1370, 1465], [1370, 1545], [1130, 1545]]
+  },
+  {
+   "yol": "kapi.kapiOnu",
+   "poligon": [[1130, 1290], [1370, 1290], [1370, 1380], [1130, 1380]]
+  },
+  {
+   "yol": "variants[1].effects[0].points",
+   "noktalar": [[1110, 455], [1223, 510], [1252, 690], [1097, 1145], [1381, 1145]]
+  },
+  {
+   "yol": "variants[2].effects[0].points",
+   "noktalar": [[1110, 455], [1223, 510], [1252, 690], [1097, 1145], [1381, 1145]]
+  }
+ ],
+ "harita": {
+  "name": "Hendekli Kale",
+  "nameEn": "Moated Castle",
+  "environmentId": "d-z-zemin",
+  "hide": {
+   "terrain": {
+    "g": 0
+   },
+   "adjacentTo": {
+    "s": 0,
+    "m": 0,
+    "x": 0,
+    "a": 0,
+    "r": 0
+   },
+   "note": "Yerleşim: sur, sütun, sandık, araba ve kaya dibinde; çit ve çalılıkta gizlenilir."
+  },
+  "oneriHedef": {
+   "ad": {
+    "tr": "Köprüyü geç, kuleyi al",
+    "en": "Cross the bridge, take the tower"
+   },
+   "list": [
+    {
+     "id": "kule",
+     "kind": "reach",
+     "who": "any",
+     "hexes": [[24, 10], [24, 11], [25, 11], [26, 11]]
+    }
+   ]
+  },
+  "variants": [
+   {
+    "id": "gunduz",
+    "dikey": {
+     "harfFt": {
+      "s": 30
+     },
+     "yuzey": {
+      "s": "kaba"
+     },
+     "surUstu": ["s"]
+    },
+    "name": "Gündüz",
+    "nameEn": "Day",
+    "image": "maps/yerlesim/kale-esas-altigen.webp",
+    "rules": [],
+    "effects": []
+   },
+   {
+    "id": "gece",
+    "dikey": {
+     "harfFt": {
+      "s": 30
+     },
+     "yuzey": {
+      "s": "kaba"
+     },
+     "surUstu": ["s"]
+    },
+    "name": "Gece",
+    "nameEn": "Night",
+    "image": "maps/yerlesim/kale-esas-altigen-gece.webp",
+    "rules": [
+     {
+      "id": "night",
+      "lights": [[24, 8], [26, 9], [27, 13], [24, 21], [30, 21]],
+      "brightRadiusFt": 10,
+      "dimRadiusFt": 5,
+      "lightRadiusFt": 10,
+      "passivePerceptionPenalty": 5,
+      "hideAdvantage": true,
+      "note": "Gece: meşalelerin 2 altıgeni aydınlık. Işıksız altıgende gizlenene karşı karanlık görüşü olmayan gözcünün pasif Algısı −5, Gizlen zarı avantajlı."
+     }
+    ],
+    "effects": [
+     {
+      "type": "flicker",
+      "intensity": 0.5
+     }
+    ]
+   },
+   {
+    "id": "gece-kapi",
+    "dikey": {
+     "harfFt": {
+      "s": 30
+     },
+     "yuzey": {
+      "s": "kaba"
+     },
+     "surUstu": ["s"]
+    },
+    "name": "Gece, köprü kalkık",
+    "nameEn": "Night, bridge raised",
+    "image": "maps/yerlesim/kale-esas-altigen-gece-kademe1.webp",
+    "kapi": {
+     "baslangic": 1
+    },
+    "rules": [
+     {
+      "id": "night",
+      "lights": [[24, 8], [26, 9], [27, 13], [24, 21], [30, 21]],
+      "brightRadiusFt": 10,
+      "dimRadiusFt": 5,
+      "lightRadiusFt": 10,
+      "passivePerceptionPenalty": 5,
+      "hideAdvantage": true,
+      "note": "Gece: meşalelerin 2 altıgeni aydınlık. Işıksız altıgende gizlenene karşı karanlık görüşü olmayan gözcünün pasif Algısı −5, Gizlen zarı avantajlı."
+     }
+    ],
+    "effects": [
+     {
+      "type": "flicker",
+      "intensity": 0.5
+     }
+    ]
+   }
+  ]
+ }
 }
