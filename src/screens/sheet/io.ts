@@ -11,6 +11,7 @@ import { uyelikGoc, uyelikYaz } from '../../rules/odaUyeligi';
 import { cleanStory } from '../../rules/story';
 import { yoldasGoc } from '../../rules/yoldas';
 import { externalSubclasses } from '../../rules/subclasses';
+import { downloadBlob } from '../../ui/indir';
 
 export const FILE_FORMAT = 'dice-and-hex-karakter';
 export const FILE_VERSION = 1;
@@ -65,13 +66,7 @@ export function addImported(list: SavedCharacter[], c: SavedCharacter, asCopy: b
 
 // ---- Tarayıcı: indirme ve paylaşma (testlenmez) ----
 
-export function downloadBlob(blob: Blob, name: string): void {
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url; a.download = name;
-  document.body.appendChild(a); a.click(); a.remove();
-  window.setTimeout(() => URL.revokeObjectURL(url), 2000);
-}
+export { downloadBlob };
 
 /** Web Share (dosya) destekleniyorsa paylaşır; yoksa indirir. Dönüş: 'shared' | 'downloaded'. */
 export async function shareOrDownload(blob: Blob, name: string, title: string): Promise<'shared' | 'downloaded'> {

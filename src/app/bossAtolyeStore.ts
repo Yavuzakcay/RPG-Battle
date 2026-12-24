@@ -6,6 +6,7 @@
  * (`kayittanCanavar` → savaşçı), burada silinen canavar süren savaşı bozmaz.
  */
 import { kayitSorunlari, type KayitliCanavar } from './bossAtolye';
+import { listeOku, listeYaz, nesneMi, type ListeTuru } from './depo';
 
 export const CANAVARLARIM_KEY = 'rpg-battle-canavarlarim';
 export const CANAVARLARIM_SURUM = 1;
@@ -22,28 +23,15 @@ export interface GorselDeposu {
 
 export type DepoHata = 'dolu' | 'gecersiz' | 'sinir' | 'yok';
 
-interface DepoKaydi { surum: number; kayitlar: KayitliCanavar[] }
+/** Görev SAGLAMLIK: okunamayan canavar silinmez, ayrılır (`depo.ts`). */
+const TUR: ListeTuru<KayitliCanavar> = {
+  anahtar: CANAVARLARIM_KEY, alan: 'kayitlar', ad: (k) => k.ad ?? k.id,
+  oku: (k) => (nesneMi(k) && typeof k.id === 'string' && Array.isArray(k.fazlar) ? k as unknown as KayitliCanavar : null),
+};
+const okuHam = (): KayitliCanavar[] => listeOku(TUR);
 
-function okuHam(): KayitliCanavar[] {
-  try {
-    const raw = localStorage.getItem(CANAVARLARIM_KEY);
-    if (!raw) return [];
-    const d = JSON.parse(raw) as Partial<DepoKaydi>;
-    return Array.isArray(d.kayitlar) ? d.kayitlar.filter((k) => k && typeof k.id === 'string') : [];
-  } catch {
-    return [];
-  }
-}
-
-function yazHam(list: KayitliCanavar[]): DepoHata | null {
-  try {
-    localStorage.setItem(CANAVARLARIM_KEY, JSON.stringify({ surum: CANAVARLARIM_SURUM, kayitlar: list } satisfies DepoKaydi));
-    return null;
-  } catch {
-    // QuotaExceededError (ya da depolama kapalı): kayıt yazılmadı.
-    return 'dolu';
-  }
-}
+/** Yazılamazsa (QuotaExceededError ya da depolama kapalı) `dolu`. */
+const yazHam = (list: KayitliCanavar[]): DepoHata | null => (listeYaz(CANAVARLARIM_KEY, list, (kayitlar) => ({ surum: CANAVARLARIM_SURUM, kayitlar })) ? null : 'dolu');
 
 /** Kaydın görsel alanları: anahtar → değer (ana görsel `ana`, faz görselleri `faz<i>`). */
 function gorselleri(k: KayitliCanavar): Record<string, string> {
@@ -93,6 +81,8 @@ export function idbGorselDeposu(): GorselDeposu | null {
 /** Görsel deposunu seçer (testler bellek deposu verir; `null`: gömülü). İlk kullanımda tarayıcınınki. */
 export function setGorselDeposu(d: GorselDeposu | null | undefined): void { deposu = d; }
 const depo = (): GorselDeposu | null => (deposu === undefined ? (deposu = idbGorselDeposu()) : deposu);
+/** Yedek için (`yedek.ts`). */
+export { depo as gorselDeposu };
 
 /** Kayıtlı canavarlar (görseller çözülmüş; IndexedDB'de bulunamayan görsel düşer). */
 export async function canavarlarimYukle(): Promise<KayitliCanavar[]> {
