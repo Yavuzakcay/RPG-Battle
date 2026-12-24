@@ -10,7 +10,7 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Göksel Uyanış:** seçilen uyanışa göre kısa ışık (0,9 sn). Jetonun uyanış görünümü 3. seviyeden beri sürekli olduğu için uyanış anında değişen bir görünüm yok.
 - **Likantrop:** karakter savaştan çekilip yerine yeni savaşçı geldiği için dönüşüm iki savaşçı arasında oynar; çağrı ışığı ve ölüm tozu ayrıca çizilmez.
 - **Ek paketin biçim güçleri:** açılınca dönüşüm, bitince kısa dönüş; görselleri olmadığı için figür aynı kalır. Silahı bileyen, ezgi çalan ve eşyadan gelen `bicim` güçleri beden değiştirmediği için hariç (`paketHaric`).
-- **Uyuyan ejderha:** yalnız `dragon_woke` olayıyla (0,9 sn). Alarmla uyanan grup üyelerinin ayrı görseli olmadığı için onlarda oynamaz.
+- **Uyuyan ejderha:** yalnız `dragon_woke` olayıyla (0,9 sn). Alarmla ya da hasarla uyanan grup üyeleri (goblin, kurt, trol…) kapsam dışı: uyku görselleri var, eskisi gibi anında değişir.
 - Kısa olanlar (boyut, uyanış, uyanma) süren bir dönüşümü kesmez.
 
 ## SIPER-GIZLEN PR-1: savaşta gizlenme SRD Hide'a yaklaştı (2026-12-24; kural sürümü 188, kayıt sürümü aynı)
