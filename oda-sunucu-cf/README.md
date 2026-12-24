@@ -226,8 +226,8 @@ npx wrangler pages deploy ..\dist --project-name dice-hex --branch birlesik
 "İnternet" yazmalı. Davet bağlantısı `https://dice-hex.pages.dev/?oda=ABCDEFGH` olarak çıkar; oyuncu açınca "Odaya
 katıl" ekranı kodla gelir.
 
-5. Oyun güncellenince 1. ve 3. adımı tekrarla. §8 kurulduktan sonra buna gerek yok: `birlesik`'e her merge kendiliğinden
-   yayınlar.
+5. Oyun güncellenince 1. ve 3. adımı tekrarla. §8 kurulduktan sonra buna gerek yok: `birlesik`'e her merge deneme adresine
+   çıkar, asıl site tek düğmeyle yayınlanır (§8).
 
 İsteğe bağlı: aktarıcıyı yalnız kendi uygulama adresine açmak (`IZINLI_KOKENLER`). Dikkat: bu ayar başka kökenleri
 reddeder: yerel `npm run dev`, yerel ağ sunucusu ve APK'nın kökeni de listede olmalı, yoksa onlarda internet odası
@@ -258,12 +258,38 @@ Durable Object sınıfı yeniden adlandırılırsa ya da silinirse `wrangler.tom
 
 ## 8. Otomatik yayın (GitHub Actions; Görev YAYIN-OTO)
 
-`.github/workflows/yayin.yml`: `birlesik`'e her merge'te (ve Actions'tan elle) sırayla
+`.github/workflows/yayin.yml` iki hedefe yayınlar (Görev SAGLAMLIK):
+
+| Hedef | Ne zaman | Adres (Pages dalı) |
+|---|---|---|
+| **deneme** | `birlesik`'e her merge, kendiliğinden | `https://deneme.dice-hex.pages.dev` (`deneme`) |
+| **asil** | yalnız elle; GECE-TAM-TEST yeşil bitince o tetikler | `https://dice-hex.pages.dev` (`birlesik`, üretim) |
+
+Asıl siteyi yayınlamak: **Actions** → **Yayın (birlesik → Cloudflare)** → **Run workflow** → Branch `birlesik`, hedef `asil`.
+`commit` alanına sınanan commit'in 40 haneli özeti yazılırsa tam o commit yayınlanır (sınama sürerken `birlesik`'e başka
+birleştirme girse de); boşsa dalın ucu. Aynısı komutla ([GitHub CLI](https://cli.github.com/)):
+
+```powershell
+gh workflow run yayin.yml --repo Yavuzakcay/RPG-Battle --ref birlesik -f hedef=asil -f commit=<40 haneli commit>
+```
+
+`gh workflow run` kullanılamayan ortamda (bulut oturumu):
+
+```bash
+gh api -X POST repos/Yavuzakcay/RPG-Battle/actions/workflows/yayin.yml/dispatches -f ref=birlesik -f 'inputs[hedef]=asil' -f 'inputs[commit]=<40 haneli commit>'
+```
+
+Adımlar:
 
 1. `npm run typecheck` + `npm run build` (başarısızsa hiçbir şey yayınlanmaz),
-2. aktarıcı yalnız etkilendiyse (`oda-sunucu-cf/` ya da Worker paketine giren `src/room/` dosyası son başarılı yayından bu
-   yana değiştiyse) veya `ODA_PROTOKOL` değiştiyse `wrangler deploy` + `/saglik` denetimi (önce sunucu),
-3. `dist` → Cloudflare Pages `dice-hex`, dal `birlesik` (üretim).
+2. sitede duran son 24 saatin eski JS/CSS parçaları yeni yayına katılır (`scripts/eski-parcalar.mjs`, kayıt sitenin
+   `parcalar.json`'ı): yayın sırasında açık olan sayfalar parçalarını bulmayı sürdürür. Toplam 18 000 dosyayı geçmez,
+   sığmayan en eskiler bırakılır,
+3. aktarıcı yalnız **asıl** yayında ve yalnız etkilendiyse (`oda-sunucu-cf/` ya da Worker paketine giren `src/room/` dosyası
+   son başarılı asıl yayından bu yana değiştiyse) veya `ODA_PROTOKOL` değiştiyse `wrangler deploy` + `/saglik` denetimi
+   (önce sunucu). Aktarıcı tek olduğu için deneme yayını ona dokunmaz; değişmişse uyarı yazar (deneme adresinde internet
+   odası o sırada eski aktarıcıyla çalışır). Yine de istenirse elle yayında `sunucu` kutusu,
+4. `dist` → Cloudflare Pages `dice-hex`.
 
 PR'lar yayınlamaz. Bir adım başarısızsa sonrakiler çalışmaz; Cloudflare'deki önceki sürüm yerinde kalır (Worker ve Pages
 yüklemeleri bütün ya da hiç). Günlük: GitHub → **Actions** → **Yayın (birlesik → Cloudflare)** → çalıştırma; özet sayfanın
@@ -334,13 +360,14 @@ gh secret set CLOUDFLARE_ACCOUNT_ID --env yayin --repo Yavuzakcay/RPG-Battle
 **Settings** → **Secrets and variables** → **Actions** → **Variables** sekmesi → **New repository variable**:
 
 - `PAGES_PROJE`: Pages proje adı `dice-hex` değilse.
-- `IZINLI_KOKENLER`: aktarıcıyı yalnız bu kökenlere açar (§6'daki uyarı geçerli); boşsa herkese açık.
+- `IZINLI_KOKENLER`: aktarıcıyı yalnız bu kökenlere açar (§6'daki uyarı geçerli); boşsa herkese açık. Doluysa deneme adresi
+  kendiliğinden eklenir.
 - `VITE_ODA_BILDIR`, `VITE_ODA_KOSULLAR`: §6'daki bildirim ve kullanım koşulları adresleri (`.env.local`'in Actions karşılığı).
   `VITE_ODA_URL` verilmez; aktarıcı adresi `data/oda-sunucu.json`'dan.
 
 ### 8.5 İlk çalıştırma ve denetim
 
-1. **Actions** sekmesi → soldan **Yayın (birlesik → Cloudflare)** → **Run workflow** → Branch `birlesik` → ilk seferde
+1. **Actions** sekmesi → soldan **Yayın (birlesik → Cloudflare)** → **Run workflow** → Branch `birlesik`, hedef `asil` → ilk seferde
    **Oda aktarıcısını (Worker) değişmemiş olsa da yayınla** kutusunu işaretle → **Run workflow**.
 2. Çalıştırma yeşil biterse özet sayfasında aktarıcı kararı ve oyun adresi yazar. Denetim:
 

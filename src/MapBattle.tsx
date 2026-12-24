@@ -209,9 +209,14 @@ import { bossIntroPlan } from './ui/bossIntroPlan';
 import { AKIN_SAVAS_KEY, asilKimlik } from './app/akinKayit';
 import { storedBossIntro } from './ui/bossIntroSetting';
 import { SoundPanel } from './ui/SoundPanel';
+import { sus } from './ui/sus';
+import { sessizce } from './app/parcaYukle';
+import { kurtarmaKaynagi } from './app/kurtarma';
+import { savasiYaz } from './app/savasKaydi';
+import { bosta } from './ui/bosta';
 
 // Zar tepsisi (animasyon) ayrı, tembel parça: ilk zar atılınca yüklenir.
-const DiceTray = lazy(() => import('./ui/DiceTray'));
+const DiceTray = sus(() => import('./ui/DiceTray'), (p) => p.onSkip());
 // Görev ODA-6b: çevrimiçi odada özel mesaj düğmesi (Game Master ve oyuncu; yalnız odada yüklenir).
 const OdaMesajDugmesi = lazy(() => import('./screens/OdaMesaj').then((m) => ({ default: m.OdaMesajDugmesi })));
 /** Görev ODA-8a: Game Master'ın masa özeti (çevrimiçi odada, ≡ menüsünden). */
@@ -230,25 +235,27 @@ const CizimPaneli = lazy(() => import('./screens/masa/CizimKatmani').then((m) =>
 // Kuyruk MB6: havada inme irtifa seçici (yalnız bu kipte yüklenir).
 const DismountPicker = lazy(() => import('./ui/DismountPicker'));
 // Hareketli harita katmanı (Adım 10c, Görev M): ayrı parça, savaş ekranı açılınca yüklenir.
-const EffectsLayer = lazy(() => import('./ui/EffectsLayer'));
+const EffectsLayer = sus(() => import('./ui/EffectsLayer'));
 // HAVA-H1: Game Master'ın seçtiği hava katmanı (yalnız görsel; tembel parça).
-const WeatherLayer = lazy(() => import('./ui/weather/WeatherLayer'));
+const WeatherLayer = sus(() => import('./ui/weather/WeatherLayer'));
 // Görev LAV-ANIM-1: görsele çizilmiş lavın animasyonu (yalnız görsel; tembel parça).
-const LavaLayer = lazy(() => import('./ui/lava/LavaLayer'));
+const LavaLayer = sus(() => import('./ui/lava/LavaLayer'));
 /** ARENA-SEYIRCI: tribün seyircileri (yalnız `seyirci` alanlı haritada yüklenir). */
-const SeyirciLayer = lazy(() => import('./ui/arena/SeyirciLayer'));
+const SeyirciLayer = sus(() => import('./ui/arena/SeyirciLayer'));
 // Savaş sonu efekti (Görev U): yalnızca savaş bu ekranda bitince yüklenir.
-const EndFx = lazy(() => import('./ui/EndFx'));
+const importEndFx = () => import('./ui/EndFx');
+const EndFx = sus(importEndFx);
 // Görev E1: efekt katmanları (tek seferlik vuruş/alan/ışın…, aura ve duvar) ayrı parça.
-const FxShots = lazy(() => import('./ui/fx/FxLayer').then((m) => ({ default: m.FxShots })));
-const FxGround = lazy(() => import('./ui/fx/FxLayer').then((m) => ({ default: m.FxGround })));
-const EndVideo = lazy(() => import('./ui/EndVideo'));
-const BossIntro = lazy(() => import('./ui/BossIntro'));
+const FxShots = sus(() => import('./ui/fx/FxLayer').then((m) => ({ default: m.FxShots })));
+const FxGround = sus(() => import('./ui/fx/FxLayer').then((m) => ({ default: m.FxGround })));
+const importEndVideo = () => import('./ui/EndVideo');
+const EndVideo = sus(importEndVideo, (p) => p.onDone('error'));
+const BossIntro = sus(() => import('./ui/BossIntro'), (p) => p.onDone());
 // Görev SWARM95: sürü parçacıkları (yalnız görünüm, tembel parça).
-const SwarmMotes = lazy(() => import('./ui/SwarmMotes'));
+const SwarmMotes = sus(() => import('./ui/SwarmMotes'));
 // Kuyruk K58: hamle önizleme kartı (tembel).
-const PreviewCard = lazy(() => import('./ui/preview/PreviewCard'));
-const SlotEffect = lazy(() => import('./ui/preview/SlotEffect'));
+const PreviewCard = sus(() => import('./ui/preview/PreviewCard'));
+const SlotEffect = sus(() => import('./ui/preview/SlotEffect'));
 import { movePreview, moveTap, type MovePreview } from './ui/preview/movePreview';
 import { CameraHud, WorldLayer, useMapCamera } from './ui/MapCamera';
 import { readableScale, tokenReadability } from './ui/tokenReadability';
@@ -716,6 +723,13 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
   const gmAraclari = !props.watch && !props.solo;
   const kaydet = () => saveBattle(session, undefined, props.solo ? AKIN_SAVAS_KEY : undefined);
   const cikis = () => { if (props.solo) kaydet(); props.onExit(session.state, session.events, session); };
+  // Görev SAGLAMLIK: sayfa yenilenmeden ya da ekran çökmeden önce savaş yazılır (yalnız çizilebilmiş son hâli).
+  const cizilen = useRef({ session, gd });
+  useEffect(() => { cizilen.current = { session, gd }; });
+  const saklanir = !props.watch && !egitim, akinSavasi = !!props.solo;
+  useEffect(() => (saklanir ? kurtarmaKaynagi('savas', () => ({ ...savasiYaz(cizilen.current.session, akinSavasi), ...(cizilen.current.gd ? { goalDraft: cizilen.current.gd } : {}) })) : undefined), [saklanir, akinSavasi]);
+  // Savaş sonunun parçaları boşta önceden iner: yayın savaş sürerken değişse de bitiş açılır.
+  useEffect(() => bosta(() => { void sessizce(importEndVideo).catch(() => { /* bitişte yeniden denenir */ }); void sessizce(importEndFx).catch(() => { /* bitişte yeniden denenir */ }); }), []);
   // Görev ODA-4 (madde 2): çevrimiçi savaşta ekran kilitlenmesin (GM cihazı uyuyunca oda durur).
   useWakeLock(odaHost || !!props.watch);
   useEffect(() => {

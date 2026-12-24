@@ -33,7 +33,7 @@ export const OZEL_MESAJ_AZAMI = 500;
 export const MESAJ_AZAMI = 4_000_000;
 
 /**
- * Katılımda karşılaştırılan sürüm bilgisi (Karar 3: build + kural sürümü eşit olmalı). Görev ODA-3 (madde 4, kullanıcı
+ * Katılımda karşılaştırılan sürüm bilgisi (Karar 3; Görev SAGLAMLIK: motor özeti + kural sürümü eşit olmalı, `surum.ts`). Görev ODA-3 (madde 4, kullanıcı
  * kararı 2026-11-28): dış içerik özeti kalktı; 108 paket oyuna gömülü, aynı build aynı içeriği taşır.
  */
 export interface SurumBilgisi {
@@ -42,6 +42,10 @@ export interface SurumBilgisi {
   uygulama: string;
   /** `defaultRuleVersion()`: yeni savaşın kural sürümü. */
   kuralSurumu: number;
+  /** Görev SAGLAMLIK: savaş motorunun ve kural verisinin özeti (eski sayfada yok: isteğe bağlı, protokol sürümü aynı). */
+  motor?: string;
+  /** Derlenen commit'in zamanı (epoch saniye): hangi sayfa eski. */
+  zaman?: number;
 }
 
 export type KarakterRedNedeni = 'gecersiz' | 'dolu' | 'kilitli' | 'eski' | 'yetki';
@@ -106,7 +110,7 @@ export type IstemciMesaji =
 /** Host → istemci(ler). */
 export type HostMesaji =
   | { t: 'kabul'; istemciId: string; anahtar: string; rol: Rol; karakterler: string[] }
-  | { t: 'red'; neden: RedNedeni; ayrinti?: string; /** HIZALANMA-DUZENLE (`atildi`): biten üyelik numaraları. */ bitenler?: string[] }
+  | { t: 'red'; neden: RedNedeni; ayrinti?: string; /** Görev SAGLAMLIK (`surum`): hangi sayfa eski (eski host göndermez). */ eski?: 'host' | 'istemci' | 'belirsiz'; /** HIZALANMA-DUZENLE (`atildi`): biten üyelik numaraları. */ bitenler?: string[] }
   /** Görev ODA-5 (madde 7): katılım onayı açık; Game Master'ın kararı bekleniyor. */
   | { t: 'onay_bekle' }
   /** Görev ODA-8f: oda bir kampanyaya bağlı; yeni üye `katil`'i bu kampanyanın kanıtıyla yeniden yollar (onaydan önce). */
@@ -191,7 +195,7 @@ const uyelikNolari = (v: unknown): boolean => v === undefined || (arr(v) && v.le
 /** Tür başına alan denetimi (boyut ayrı). */
 const DENETIM: Record<string, (m: Record<string, unknown>) => boolean> = {
   katil: (m) => str(m.istemciId) && !!m.istemciId && str(m.ad) && opt(m.anahtar, str) && opt(m.sonSeq, int) && opt(m.donem, int)
-    && int(m.protokol) && str(m.uygulama) && num(m.kuralSurumu)
+    && int(m.protokol) && str(m.uygulama) && num(m.kuralSurumu) && opt(m.motor, str) && opt(m.zaman, int)
     && opt(m.kampanyaId, kampanyaIdMi) && (m.kampanyaSir === undefined || m.kampanyaSir === null || sirMi(m.kampanyaSir)) && uyelikNolari(m.uyelikler),
   kampanya_sor: (m) => kampanyaIdMi(m.kampanyaId),
   karakter_gonder: (m) => obj(m.kopya) && str(m.kopya.id) && obj(m.kopya.sheet),
@@ -228,7 +232,7 @@ const DENETIM: Record<string, (m: Record<string, unknown>) => boolean> = {
   ayril: () => true,
   nabiz: () => true,
   kabul: (m) => str(m.istemciId) && str(m.anahtar) && ROLLER.includes(m.rol as string) && strArr(m.karakterler),
-  red: (m) => REDLER.includes(m.neden as string) && opt(m.ayrinti, str) && uyelikNolari(m.bitenler),
+  red: (m) => REDLER.includes(m.neden as string) && opt(m.ayrinti, str) && opt(m.eski, str) && uyelikNolari(m.bitenler),
   onay_bekle: () => true,
   oda_durumu: (m) => str(m.ad) && str(m.gmAdi) && ASAMALAR.includes(m.asama as string)
     && arr(m.uyeler) && m.uyeler.every((u) => obj(u) && str(u.istemciId) && str(u.ad) && ROLLER.includes(u.rol as string) && typeof u.bagli === 'boolean' && strArr(u.karakterler))

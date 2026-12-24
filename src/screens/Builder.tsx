@@ -11,7 +11,7 @@ import { SpellComps, componentsInfo } from '../ui/SpellComps';
 import { spellRitual } from '../rules/spellComponents';
 import { eligibleForms, shapeLimits } from '../battle/druid';
 import { eligibleCantrips, invocationKit, invocationSlots, LESSON_FEATS, parseInvocation } from '../rules/invocations';
-import { Suspense, lazy, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { Suspense, lazy, useEffect, useMemo, useState, type ReactNode, useRef } from 'react';
 import { armor, classDataLoaded, classes, getClass, items, loadMonsters, monsters, monstersLoaded, races, spells, weapons } from '../data';
 import { classBlurb, featInfo, raceBlurb, raceTraitLines } from '../ui/descriptions';
 import { describeTr } from '../ui/trDesc';
@@ -70,6 +70,7 @@ import { MulticlassPanel } from './builder/Multiclass';
 import { YadigarKarti } from '../ui/YadigarKarti';
 import { classesOf, isMultiSheet, mcImpl } from '../rules/mcHook';
 import { StepBoundary } from '../ui/StepBoundary';
+import { kurtarmaKaynagi } from '../app/kurtarma';
 import { useDiceFlow } from '../ui/diceFlow';
 import { DicePrompt } from '../ui/DicePrompt';
 import { ITEM_KINDS, ITEM_TIERS, itemKind, itemTier, type ItemKind, type ItemTier } from '../rules/itemCategory';
@@ -154,6 +155,9 @@ export function clearInvalidSubclass(c: SavedCharacter): { character: SavedChara
  * yalnızca "Kaydet"i. Masaüstünde sağda özet paneli ve üstte adım çubuğu; mobilde üst başlık, ilerleme çubuğu ve alt
  * özet çubuğu. `step` (testler) başlangıç adımı.
  */
+/** Görev SAGLAMLIK: yarım kalan düzenleme (sayfa yenilenince kaldığı adımdan sürer). */
+export interface BuilderTaslak { c: SavedCharacter; adim: BuilderStep; hizli: boolean }
+
 /** Görev SD13: yalnız adı bilinen büyü satırlarında küçük bileşen grubu. */
 function NameComps(props: { name: string }) {
   const sp = spells.find((x) => x.name === props.name);
@@ -168,7 +172,8 @@ export function Builder(props: { initial: SavedCharacter; onSave: (c: SavedChara
    * (izin denetimi Serüven motorunda: `set_choices`).
    */ choices?: boolean;
   /** AD-HAVUZU: partideki diğer karakterlerin adları (önerilen ad bunlardan biri olmaz). */ takenNames?: readonly string[];
-  /** HIZALANMA-DUZENLE: Game Master oda kopyasını düzenliyor (Alignment oda üyeliğine bakmadan açık). */ gmCopy?: boolean }) {
+  /** HIZALANMA-DUZENLE: Game Master oda kopyasını düzenliyor (Alignment oda üyeliğine bakmadan açık). */ gmCopy?: boolean;
+  /** Görev SAGLAMLIK: sayfa yenilenmeden önceki hâli. */ taslak?: BuilderTaslak }) {
   const L = t();
   const T = L.builder;
   const W = T.wiz;
@@ -180,7 +185,7 @@ export function Builder(props: { initial: SavedCharacter; onSave: (c: SavedChara
     const scoped = settleAdvancements(normalizeFeatSkills({ ...b.character, sheet: classScoped(b.character.sheet) }));
     return { ...b, character: props.suggest ? withSuggestions(scoped, props.takenNames) : scoped };
   });
-  const [c, setC0] = useState<SavedCharacter>(boot.character);
+  const [c, setC0] = useState<SavedCharacter>(props.taslak?.c ?? boot.character);
   // Görev OLUSTURUCU-YUVA-HATASI: her adımdan sonra seçimler yuvalara oturur (`afterStep`); yuvasız seçim sayfada kalmaz.
   const setC = (f: (x: SavedCharacter) => SavedCharacter) => setC0((x) => afterStep(x, f(x), !!props.suggest));
   const s = c.sheet;
@@ -209,9 +214,12 @@ export function Builder(props: { initial: SavedCharacter; onSave: (c: SavedChara
   const steps = props.choices
     ? wizardSteps(s).filter((x) => x === 'character' || x === 'progress' || x === 'spells' || x === 'summary' || (x === 'skills' && expertiseKit(s).expertise > 0))
     : wizardSteps(s);
-  const [stepId, setStepId] = useState<BuilderStep>(props.step ?? 'character');
+  const [stepId, setStepId] = useState<BuilderStep>(props.taslak?.adim ?? props.step ?? 'character');
   // ARAYUZ-SADE-2 (kullanıcı kararı 2026-11-29): yeni karakter Hızlı kur tek ekranıyla açılır; "Ayrıntılı düzenle" sihirbaza geçer.
-  const [quick, setQuick] = useState(() => !!props.suggest && !props.step && !props.choices);
+  const [quick, setQuick] = useState(() => props.taslak?.hizli ?? (!!props.suggest && !props.step && !props.choices));
+  const taslakRef = useRef<BuilderTaslak>({ c, adim: stepId, hizli: quick });
+  useEffect(() => { taslakRef.current = { c, adim: stepId, hizli: quick }; });
+  useEffect(() => kurtarmaKaynagi('taslak', () => ({ taslak: taslakRef.current })), []);
   const current = steps.includes(stepId) ? stepId : 'summary';
   const isLast = steps.indexOf(current) === steps.length - 1;
   const index = steps.indexOf(current);

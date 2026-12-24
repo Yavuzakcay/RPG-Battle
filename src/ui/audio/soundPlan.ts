@@ -86,9 +86,9 @@ export function battleScene(ctx: SoundContext, cfg: SoundConfig = SOUND): { ambi
  * Ekran → ses (Görev T): savaş ekranı (yeni ya da kayıttan yüklenen savaş) haritanın ortam sesi ve savaş müziği;
  * diğer bütün ekranlar, Game Master savaş kurulumu dahil, yalnızca menü müziği. Kurulumda ortam sesi yok.
  */
-export type ScreenName = 'home' | 'player' | 'builder' | 'gm' | 'status' | 'battle' | 'settings' | 'journey' | 'seruven' | 'oda' | 'katil' | 'notes' | 'dex' | 'akin';
+export type ScreenName = 'home' | 'player' | 'builder' | 'gm' | 'status' | 'battle' | 'settings' | 'journey' | 'seruven' | 'oda' | 'katil' | 'notes' | 'dex' | 'akin' | 'donus';
 export const SCREEN_SOUND: Record<ScreenName, 'menu' | 'battle'> = {
-  home: 'menu', player: 'menu', builder: 'menu', gm: 'menu', status: 'menu', battle: 'battle', settings: 'menu', journey: 'menu', seruven: 'menu', oda: 'menu', katil: 'menu', notes: 'menu', dex: 'menu', akin: 'menu',
+  home: 'menu', player: 'menu', builder: 'menu', gm: 'menu', status: 'menu', battle: 'battle', settings: 'menu', journey: 'menu', seruven: 'menu', oda: 'menu', katil: 'menu', notes: 'menu', dex: 'menu', akin: 'menu', donus: 'battle',
 };
 
 /** Menü müziği (temaya göre). */

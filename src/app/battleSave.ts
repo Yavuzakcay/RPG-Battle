@@ -9,9 +9,11 @@ import { createSession, type Session } from '../ui/session';
 import { externalSubclasses } from '../rules/subclasses';
 
 import { LOADABLE_VERSIONS, SAVE_KEY, SAVE_VERSION, hasSavedBattle } from './saveKey';
-import { HP_VIS, savedHpVis, type HpVis } from '../oda/active';
+import type { SaveFile } from './savasKaydi';
+import { HP_VIS, type HpVis } from '../oda/active';
 
 export { SAVE_KEY, hasSavedBattle };
+export { saveBattle, serializeSession } from './savasKaydi';
 /**
  * Kayıt biçimi sürümü. 23: nesne ağırlığı ve ortak taşıma (Kuyruk KQ3 NA1: `set_object_weight` komutu; `object_changed.carriers`/`agirlikLb`; savaşta `tasima`,
  * savaşçıda `carryCapLb`/`carryUsedLb`/`groupCarry`; nesnede `agirlikLb`/`carriers`; kural sürümü 80). 18: Fighter/Rogue/Ranger (Görev F): `mark_added`, `steady_aim_used`, `extra_damage` olayları; `attack.cunning`,
@@ -69,19 +71,11 @@ export { SAVE_VERSION } from './saveKey';
  */
 export { LOADABLE_VERSIONS } from './saveKey';
 
-/** `hp`: düşman HP görünürlüğü (Görev OD1B; yalnız görünüm, olay biçimi aynı: sürüm artmaz; yoksa Tam). */
-interface SaveFile { version: number; savedAt: string; events: BattleEvent[]; content?: string[]; hp?: HpVis }
-type Store = Pick<Storage, 'getItem' | 'setItem'>;
+type Store = Pick<Storage, 'getItem'>;
 
 const store = (): Store | null => {
   try { return typeof localStorage === 'undefined' ? null : localStorage; } catch { return null; }
 };
-
-export function serializeSession(session: Session, now = new Date()): string {
-  const content = [...new Set(externalSubclasses().map((s) => s.pack).filter((x): x is string => !!x))];
-  const file: SaveFile = { version: SAVE_VERSION, savedAt: now.toISOString(), events: session.events, hp: savedHpVis(), ...(content.length ? { content } : {}) };
-  return JSON.stringify(file);
-}
 
 /** `missingContent`: kayıttaki dış içerik paketlerinden şu an yüklü olmayanlar (bilgi; savaş yine oynar). */
 export type Restored = { ok: true; session: Session; savedAt: string; /** Kaydın düşman HP görünürlüğü (yoksa Tam). */ hp: HpVis; missingContent?: string[] } | { ok: false; error: string };
@@ -123,14 +117,9 @@ export function migrateFlippedMaps(events: BattleEvent[]): BattleEvent[] {
   });
 }
 
-/** Kaydeder; depolama yoksa ya da doluysa false. `key`: Görev AKIN koşusunun savaşı kendi yuvasında (sıradan kaydı ezmez). */
-export function saveBattle(session: Session, s: Store | null = store(), key: string = SAVE_KEY): boolean {
-  if (!s) return false;
-  try { s.setItem(key, serializeSession(session)); return true; } catch { return false; }
-}
-
-export function loadBattle(s: Store | null = store()): Restored {
+/** `key`: kayıt yuvası (Görev SAGLAMLIK: Akın savaşı ve kurulumdaki savaşın geçici yuvası da). */
+export function loadBattle(s: Store | null = store(), key: string = SAVE_KEY): Restored {
   if (!s) return { ok: false, error: 'Kayıt yüklenemedi: depolama kullanılamıyor.' };
-  try { return restoreSession(s.getItem(SAVE_KEY)); } catch { return { ok: false, error: 'Kayıt yüklenemedi.' }; }
+  try { return restoreSession(s.getItem(key)); } catch { return { ok: false, error: 'Kayıt yüklenemedi.' }; }
 }
 
