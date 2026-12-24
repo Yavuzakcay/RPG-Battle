@@ -8,6 +8,7 @@
 import gezinti from '../../../data/harita/gezinti-kurallari.json';
 import { avoidLabels, drawMarker, markerStyle, type Box, type MarkerKind } from './markers';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { GERI, useGeri } from '../../app/geriTusu';
 import { t } from '../../i18n';
 import { clampCamera, fitRect, fitWorld, panBy, scaleBar, toScreen, toWorld, viewRect, zoomAt, type Camera, type Viewport } from '../../world/camera';
 import { Lru, tileDeviceRect, tileRect, tilesInView, zoomFor, type TileManifest } from '../../world/tiles';
@@ -83,6 +84,7 @@ export default function WorldMapViewer(props: WorldMapProps) {
   camRef.current = cam;
   // Kuyruk H2: dokunulan merkezin kartı; çizilen işaretlerin ekran konumları (tıklama alanı = çizildiği yer).
   const [hubCard, setHubCard] = useState<WorldHub | null>(null);
+  useGeri(true, () => (hubCard ? setHubCard(null) : props.onClose()), GERI.pencere);
   const markRef = useRef<Array<{ x: number; y: number; r: number; hub?: WorldHub; node?: WorldNode }>>([]);
   const hubList = props.hubs ?? (props.exploreHubs ? ALL_HUBS : undefined);
   // K47: yürüyüş/seyahat animasyonu (yol boyunca; dokununca atlanır; hareketi azaltmada anlık).

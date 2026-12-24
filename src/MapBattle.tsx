@@ -158,6 +158,10 @@ import { addDraftGoal, bindObject, clearHexes, hasMapGoals, isPending, needsOf, 
 import { withGoals } from './ui/goalSetup';
 import { activeTool, hexOwner, openGoalTool, toolbarShown, type ActiveTool, type GoalPick } from './ui/mapTools';
 import { hasSavedBattle, loadBattle, saveBattle } from './app/battleSave';
+import { GERI, useGeri } from './app/geriTusu';
+import { savasGeriAdimi } from './ui/savasGeri';
+import { CikisSorusu, type CikisDurumu } from './ui/CikisSorusu';
+import { saveOtoDusman, storedOtoDusman } from './ui/otoDusmanSetting';
 import { ThemeButton } from './ui/theme';
 import { battleSummary } from './app/setup';
 import { cagriTuru, dusmanTurlari, partiTuru, uzakTurAdimi, type TurAkisi, type UzakTur } from './ui/autoplay';
@@ -289,6 +293,8 @@ import { SIMSEK_NOTU } from './battle/havaTur';
 import { withOldWeatherEffects } from './map/havaEski';
 import { canvasEffects, lavaEffectOf } from './map/effects';
 import { nesneUzak166, uzak166 } from './battle/mesafe166';
+import { dokunmaSirasi, govdeAltigenleri, govdedeki, jetonaMi, kendiGovdesi, kendiYigini } from './ui/dokunma';
+import { engelle, eylemEngeli } from './ui/eylemEngeli';
 
 /** Görev OD1B: düşman HP görünürlüğü tek çözücüden (`ui/hpVisibility`). */
 const enemyHpFraction = hpFraction;
@@ -301,6 +307,9 @@ const LONG_PRESS_MS = 450;
 const TOAST_MS = 4000;
 /** Görev MALEK-CAGIRMA: çağrılan birimin kısa çoğul adı (canavar kaydı `cogul`). */
 const cagriAdi = (birim: string): string => { const m = getMonster(birim); return m.cogul?.[getLang() === 'en' ? 'en' : 'tr'] ?? m.name; };
+/** Görev DOKUNMA: telefonda bildirimlerin (sol alt, günlük düğmesiyle) kapladığı yükseklik ve üstte gösterilince alt kenarları (ekran px). */
+const BILDIRIM_PAY_PX = 200;
+const BILDIRIM_UST_PX = 190;
 const BUTTON = 56;
 
 /** Görev ILK-SAVAS: eğitim katmanı ayrı parçada; düşman sırasından önceki bekleme. */
@@ -694,6 +703,8 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
   const stateRef = useRef(session.state);
   stateRef.current = session.state;
   const [odaHost, setOdaHost] = useState(false);
+  /** Görev DOKUNMA: odanın çevrimiçi olup olmadığı belli oldu mu (belli olana dek düşman kendiliğinden oynamaz). */
+  const [odaBelli, setOdaBelli] = useState(!props.odaId);
   const kopru = useRef<import('./screens/odaCanli').HostKoprusu | null>(null);
   const odaMod = useRef<typeof import('./screens/odaCanli') | null>(null);
   const [uzakKuyruk, setUzakKuyruk] = useState<UzakKomut[]>([]);
@@ -709,6 +720,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
         if (iptal) return;
         kopru.current = m.hostSavasBagla(odaId, (u) => setUzakKuyruk((q) => [...q, u]), () => stateRef.current);
         setOdaHost(!!kopru.current);
+        setOdaBelli(true);
       });
     });
     return () => { iptal = true; kopru.current?.kapat(); kopru.current = null; setOdaHost(false); };
@@ -959,6 +971,10 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
   const [originId, setOriginId] = useState<string | null>(null);
   // Kuyruk K58 G1: fırsat saldırısı riski olan yürüyüş önce önizlenir (dokun-önizle, dokun-onayla).
   const [moveAim, setMoveAim] = useState<{ to: Offset; pv: MovePreview } | null>(null);
+  // Görev DOKUNMA: Hareket ▸ Yürü seçildi: kendi gövdesinin altıgenine dokunmak da yürütür (yoksa menüyü açar).
+  const [walkAim, setWalkAim] = useState(false);
+  // Görev DOKUNMA: boş altıgene atılan büyünün (Fire Bolt) nişanı: ilk dokunuş nişan, aynı altıgene ikincisi onay.
+  const [fireAim, setFireAim] = useState<Offset | null>(null);
   const [puffs, setPuffs] = useState<Array<{ id: number; at: Offset; kind: 'leaves' | 'dust' }>>([]);
   const seenEvents = useRef(session.events.length);
   // Durum/zemin hasarı animasyonu: yalnızca canlı gelen yeni olaylar (kayıt yüklenince toplu oynamaz).
@@ -1006,7 +1022,9 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
   const [sheetCta, setSheetCta] = useState<{ label: string; disabled: boolean } | null>(null);
   const [sheetManual, setSheetManual] = useState<{ key: string; open: boolean } | null>(null);
   const sheetKey = `${mode}|${targetId ?? ''}|${sheetDecision}|${menuOpen}|${state.order[state.turnIndex] ?? ''}|${state.round}`;
-  const sheetOpen = portrait && sheetOpenFor({ idle: mode === 'idle', menuOpen, decision: sheetDecision, manual: sheetManual?.key === sheetKey ? sheetManual.open : null });
+  /** Görev DOKUNMA: savaş bitince alt çekmece ve zar tepsisi kalkar; sonuç tablosu bütün alanı alır. */
+  const bitti = state.status === 'finished';
+  const sheetOpen = portrait && !bitti && sheetOpenFor({ idle: mode === 'idle', menuOpen, decision: sheetDecision, manual: sheetManual?.key === sheetKey ? sheetManual.open : null });
   const sheetH = sheetOpenHeight(stage.vh);
   // Görev H1: kamera (yalnızca geniş haritada; kayda girmez). Görev D: dikeyde her haritada, ölçek çekmeceden bağımsız.
   const cam = useMapCamera(state, box, portrait ? portraitScaleScreen(box.h, sheetOpen, sheetH, RATIO) : undefined);
@@ -1213,9 +1231,13 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
   }, [egitim, enemyRun, active, actor?.side, actorId, session, dice.pending, dice.reaction]);
 
   // Görev AKIN: düşman turu düğmesiz başlar (giriş sahnesi bitince). Zincir hata ya da zar iptaliyle durursa düğme kalır.
+  // Görev DOKUNMA: tek cihazla oynanan savaşta Game Master'ın anahtarı aynı yolu kullanır (çevrimiçi odada ve eğitimde yok).
+  const [otoDusman, setOtoDusman] = useState(storedOtoDusman);
+  const otoSunulur = gmAraclari && !egitim && odaBelli && !odaHost;
+  const otoOyna = !!props.solo || (otoSunulur && otoDusman);
   useEffect(() => {
-    if (props.solo && active && actor?.side === 'enemies' && !bossIntro) setEnemyRun((n) => n + 1);
-  }, [props.solo, active, actorId, state.round, actor?.side, !!bossIntro]);
+    if (otoOyna && active && actor?.side === 'enemies' && !bossIntro) setEnemyRun((n) => n + 1);
+  }, [otoOyna, active, actorId, state.round, actor?.side, !!bossIntro]);
 
   // Yeni günlük satırları ve hatalar kısa süre toast olarak görünür.
   useEffect(() => {
@@ -1348,12 +1370,12 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
   // Sıra değişince menü yeniden açılır, kip sıfırlanır.
   // Görev B1 (kuyruk 14): Esc her seçim kipinden çıkar (hiçbir kipte kilitlenme yok).
   useEffect(() => {
-    if (mode === 'idle' && !jumpAim) return;
+    if (mode === 'idle' && !jumpAim && !walkAim) return;
     const key = (e: KeyboardEvent) => { if (e.key === 'Escape') { e.preventDefault(); reset(); } };
     window.addEventListener('keydown', key);
     return () => window.removeEventListener('keydown', key);
   });
-  useEffect(() => { setMenuOpen(!portraitRef.current); setMode('idle'); setSpell(null); setSlotPick(null); setTargetId(null); setAimHex(null); setAimPts([]); setTip(null); }, [actorId, state.round]);
+  useEffect(() => { setMenuOpen(!portraitRef.current); setMode('idle'); setSpell(null); setSlotPick(null); setTargetId(null); setAimHex(null); setAimPts([]); setTip(null); setWalkAim(false); setFireAim(null); }, [actorId, state.round]);
 
   // Kuyruk 31: Serüven savaşı bittikten sonra keşfe devam (seçili parti üyesi serbest yürür; çıkış altıgenine varınca dönüş).
   const [exploring, setExploring] = useState(false);
@@ -1362,7 +1384,10 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
   const exploreOn = (exploring && state.status === 'finished' && !!state.explore) || (state.status === 'active' && exploreReady(state));
   const explorerId = exploreOn ? (explorer && state.combatants[explorer]?.hp ? explorer : Object.values(state.combatants).find((c) => homeSide(c) === 'party' && !c.civilian && c.hp > 0 && c.pos)?.id ?? null) : null;
   useEffect(() => setMoveAim(null), [state.round, actorId]);
-  const airOn = airView && cellsOn(state);
+  /** Görev DOKUNMA: "☁ Hava" yalnız görünen, uçabilen ya da havada olan biri varken. */
+  const havaVar = cellsOn(state) && active && Object.values(state.combatants).some((c) => c.pos && c.hp > 0 && !c.summon?.gone && (isAirborne(c) || (c.altitudeFt ?? 0) > 0)
+    && !sisteGizli(c) && (iz ? jetonGorunumu(c, iz) : tokenView(state, c, showHidden)) !== 'invisible');
+  const airOn = airView && havaVar;
   /** Görev ILK-SAVAS: eğitimde düşman sırası yalnız izlenir (menü, yürüyüş ve dokunma kapalı). */
   const egitimIzle = !!egitim && active && actor?.side !== 'party';
   const movable = useMemo(() => (egitimIzle ? new Map<string, number>() : exploreOn && explorerId ? movableHexes(exploreView(state, explorerId), explorerId)
@@ -1370,6 +1395,8 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
     : active && mode === 'idle' && airOn ? new Map((state.combatants[actorId] ? airReach(state, state.combatants[actorId] as Combatant, airLevel) : []).map((x) => [hexKey(x.to), x.cost] as [string, number]))
     // Görev MB6b: kontrollü bineğin binicisinde hareket menzili bineğin hızıyla (yürüyüş komutu bineğe gider).
     : active && mode === 'idle' ? movableHexes(state, moverFor(state, actorId)) : new Map<string, number>()), [state, active, actorId, mode, exploreOn, explorerId, airOn, airLevel]);
+  // Görev DOKUNMA: boşta kendi gövdesinin altıgenleri yürüme hedefi değil (dokunmak menüyü açar); "Yürü" seçiliyken hedef.
+  const kendiGovde = useMemo(() => (active && mode === 'idle' && !exploreOn && !walkAim ? kendiGovdesi(state, actorId) : new Set<string>()), [state, active, actorId, mode, exploreOn, walkAim]);
   // Kuyruk K71c: havadaki jetonun yukarı kayması (px; düzey başına, en çok bir jeton yarıçapı) ve seçili düzeyde mi.
   // Kuyruk U1a: süzülen (yere değmez) irtifa 0'da da hafif yukarıda ve gölgeli (K71c havadaki jetonla aynı çizim).
   // GARGANTUAN-UCUS (yalnız görünüm): yükselme jeton boyuyla ve irtifayla ölçeklenir (üst sınır yok; `ui/airToken.ts`).
@@ -1609,7 +1636,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
   useEffect(() => {
     if (!portrait) return;
     const ps = [actor?.pos, targetId ? state.combatants[targetId]?.pos : null, aimHex].filter((x): x is Offset => !!x);
-    cam.keepVisible(ps);
+    cam.keepVisible(ps, BILDIRIM_PAY_PX);
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [portrait, Math.round(box.h)]);
   // Görev D: çekmecedeki karar balonu/sorusu ve nişan balonunun ana düğmesi (kapalı çubukta yinelenir) her çizimden sonra okunur.
@@ -1651,7 +1678,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
     if (!mounts.length || mounts.some((m) => !mountProblem(state, actor, m.id))) return null;
     return loc(mountProblem(state, actor, mounts[0]?.id ?? ''));
   }, [state, actor, mode]);
-  const reset = () => { setLohInjury(null); setDiMode(false); setDismountFt(null); setJumpAim(null); setMoveAim(null); setOriginId(null); setMode('idle'); setSpell(null); setAreaAct(null); setSlotPick(null); setMmPick([]); setTargetId(null); setAimHex(null); setAimPts([]); setGateAim(false); setMenuOpen(true); setMoveMenu(false); setSpellTab(null); setSpecialTab(null); };
+  const reset = () => { setLohInjury(null); setDiMode(false); setDismountFt(null); setJumpAim(null); setMoveAim(null); setWalkAim(false); setFireAim(null); setOriginId(null); setMode('idle'); setSpell(null); setAreaAct(null); setSlotPick(null); setMmPick([]); setTargetId(null); setAimHex(null); setAimPts([]); setGateAim(false); setMenuOpen(true); setMoveMenu(false); setSpellTab(null); setSpecialTab(null); };
   /**
    * Görev OYUNCU-HEDEF-DOST: komut olduğu gibi yapılabiliyorsa çalışır (hedef dost ve eylem zararlıysa onayla); yalnız `crossSide`
    * ile yapılabiliyorsa (düşman için tanımlı eylem dosta, dost için tanımlı eylem düşmana) onaydan sonra bayrakla çalışır.
@@ -1697,6 +1724,30 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
     return () => window.removeEventListener('pointerup', up);
   }, [setup, session.state]);
 
+  /** Görünen jetonlar, çizim sırasıyla (sonraki üstte); ölçek boyut sınıfından (data/token-sizes.json). Çizim ve dokunma aynı listeyi kullanır. */
+  const cizimJetonlari = () => {
+    const shown = Object.values(state.combatants)
+      .filter((c) => c.pos && c.life !== 'dead' && (c.hp > 0 || c.life !== 'alive' || c.regenPending))
+      .filter((c) => !sisteGizli(c))
+      .map((c) => ({ c, view: iz ? jetonGorunumu(c, iz) : tokenView(state, c, showHidden) }))
+      .filter((x) => x.view !== 'invisible')
+      .map((x) => ({ ...x, id: x.c.id, pos: x.c.pos as Offset, y: hexCenter(x.c.pos as Offset).y, scale: readableScale(tokenScaleAt(x.c, state), readable) }));
+    // Aşağıdaki jeton üstte; büyük jeton komşusundaki küçüğü örtmez (drawOrder).
+    // Kuyruk K71c: aynı yerde havadaki jeton yerdekinin üstünde çizilir (kararlı sıralama: yer sırası aynı).
+    // Görev MB6b: binici bineğinden sonra (üstte) çizilir.
+    return swallowedOnTop(ridersOnTop(state, cellsOn(state) ? [...drawOrder(shown)].sort((a, b) => (a.c.altitudeFt ?? 0) - (b.c.altitudeFt ?? 0)) : drawOrder(shown)));
+  };
+  /** Görev SWARM95: altıgenini başka yaratıkla paylaşan sürü (jetonu kaymış ve küçük çizilir). */
+  const swarmShared = (c: Combatant) => !!c.pos && swarmKind(c) !== null && occupantsAt(state, c.pos, c.id).length > 0;
+  /**
+   * Dokunulabilen jetonlar, dokunma sırasıyla (sonraki üstte). GARGANTUAN-UCUS: havadakinin alanları önce (altta), üstüne binen
+   * yerdeki yaratık kendi altıgeninden seçilir; Görev SWARM95: paylaşan sürü en üstte; Kuyruk K71c: Hava görünümünde yalnız o düzey.
+   */
+  const dokunmaJetonlari = (jetonlar = cizimJetonlari()) =>
+    dokunmaSirasi(jetonlar.filter(({ c }) => !(airOn && !inLevel(c))), { paylasan: swarmShared, havada: (c) => airLift(c) > 0 });
+  /** Görev DOKUNMA: boş altıgene (yanıcı hane, kuvvet duvarı, boş zemin) nişanlanmış büyüyü atar. */
+  const fireAt = (h: Offset) => { if (spell) run({ type: 'cast_spell', actorId, spellName: spell.name, targetHex: h, ...slotFields(slotPick) }); };
+
   const onHex = (h: Offset) => {
     if (longPressed.current) { longPressed.current = false; return; }
     if (egitimIzle) return;
@@ -1732,26 +1783,37 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
       return;
     }
     if (setup) {
-      if (selected) placeAt(selected, h);
+      // Görev DOKUNMA: seçili yaratık bu altıgene konamıyorsa ya da seçili yoksa, gövdesine dokunulan yaratık seçilir.
+      const govde = zoneKeys.has(hexKey(h)) ? null : govdedeki(state, dokunmaJetonlari().map((x) => x.c), h);
+      if (govde && govde.id !== selected) setSelected(govde.id);
+      else if (selected) placeAt(selected, h);
       else { const ob = state.map?.objects?.find((x) => onObject(x, h) && !x.carriedBy); if (ob) setCardId(ob.id); }
       return;
     }
     if (exploreOn && explorerId) {
-      if (!movable.has(hexKey(h))) return;
+      // Görev DOKUNMA: yürünemeyen altıgende başka bir parti üyesinin gövdesi: onu seç.
+      if (!movable.has(hexKey(h))) { const c = govdedeki(state, dokunmaJetonlari().map((x) => x.c), h); if (c) onToken(c); return; }
       const next = dispatch(session, { type: 'explore_move', actorId: explorerId, to: h }, Math.random, contextFor(state, explorerId));
       if (next.error) toast(next.error); else { moved.current = true; setSession(next); }
       return;
     }
-    // Kuyruk 24c: ateşli büyüyle yanıcı haneyi tutuştur (isabet zarı yok).
-    // Kuyruk K70: Disintegrate ile kuvvet duvarını yok et.
-    if (mode === 'spell' && spell && forceKeys.has(hexKey(h))) { run({ type: 'cast_spell', actorId, spellName: spell.name, targetHex: h, ...slotFields(slotPick) }); return; }
-    if (mode === 'spell' && spell && (fireKeys.has(hexKey(h)) || (freeFireKeys.has(hexKey(h)) && !Object.values(state.combatants).some((c) => c.pos && c.hp > 0 && sameHex(c.pos, h))))) { run({ type: 'cast_spell', actorId, spellName: spell.name, targetHex: h, ...slotFields(slotPick) }); return; }
+    // Görev DOKUNMA: altıgen görünen bir yaratığın gövdesindeyse jetona dokunulmuş sayılır (jeton hedefli kipler ve boşta).
+    const k = hexKey(h);
+    const uzerinde = active ? govdedeki(state, dokunmaJetonlari().map((x) => x.c), h) : null;
+    const duvar = mode === 'attack' && active && actor ? (state.map?.zones ?? []).find((z) => (z.spec ?? spellById(z.spellId)?.mechanics.zone)?.panels && z.hexes.some((x) => sameHex(x, h))) : undefined;
+    if (uzerinde && jetonaMi({ mode, c: uzerinde, actorId, parlayan: glowing, yurunur: movable.has(k) && !kendiGovde.has(k),
+      ozel: mode === 'attack' ? !!duvar || !!objectAt(state, h) : fireKeys.has(k) || forceKeys.has(k) })) { onToken(uzerinde, h); return; }
+    // Kuyruk 24c: ateşli büyüyle yanıcı haneyi tutuştur (isabet zarı yok). Kuyruk K70: Disintegrate ile kuvvet duvarını yok et.
+    // Görev DOKUNMA: ilk dokunuş nişan alır, aynı altıgene ikinci dokunuş (ya da balondaki düğme) büyüyü atar.
+    if (mode === 'spell' && spell && (forceKeys.has(k) || fireKeys.has(k) || (freeFireKeys.has(k) && !(uzerinde && uzerinde.hp > 0)))) {
+      if (fireAim && sameHex(fireAim, h)) fireAt(h); else { setTargetId(null); setFireAim(h); }
+      return;
+    }
     // Görev S2: nesneye saldırı (saldırı kipinde nesne altıgeni) ve nesne kullanımı.
     // Kuyruk 30 D1: bulunmamış gizli nesne yalnızca Game Master görünümünde (gizlileri göster) seçilir ve Game Master olarak çalışır.
     // Kuyruk 19: saldırı kipinde Wall of Stone paneline saldırı.
-    const panelZone = mode === 'attack' && active && actor ? (state.map?.zones ?? []).find((z) => (z.spec ?? spellById(z.spellId)?.mechanics.zone)?.panels && z.hexes.some((x) => sameHex(x, h))) : undefined;
-    if (panelZone && actor) {
-      const cmd = objectAttack(actor, { id: `wall:${panelZone.id}:${h.col},${h.row}`, kind: 'crackedWall', at: h, hp: 90 }, state);
+    if (duvar && actor) {
+      const cmd = objectAttack(actor, { id: `wall:${duvar.id}:${h.col},${h.row}`, kind: 'crackedWall', at: h, hp: 90 }, state);
       if (cmd) run(cmd);
       return;
     }
@@ -1784,13 +1846,17 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
     // Görev B1 (kuyruk 14): menü/seçim kiplerinde panel dışına (geçersiz altıgene) dokunmak kipten çıkarır.
     if (mode === 'spells' || mode === 'areas') { reset(); return; }
     if (mode === 'tk' && spell) {
-      const who = Object.values(state.combatants).find((c) => c.hp > 0 && c.pos && sameHex(c.pos, h) && c.id !== actorId);
+      const who = uzerinde && uzerinde.hp > 0 && uzerinde.id !== actorId ? uzerinde : undefined;
       const obj = (state.map?.objects ?? []).find((o) => o.at && onObject(o, h) && !o.carriedBy);
       if (!tkTarget) { if (who || obj) setTkTarget((who?.id ?? obj?.id) as string); return; }
       run(tkRepeat ? { type: 'spell_followup', actorId, targetId: tkTarget, targetHex: h } : { type: 'cast_spell', actorId, spellName: spell.name, targetId: tkTarget, targetHex: h, ...slotFields(slotPick) });
       return;
     }
-    if ((mode === 'summon' || mode === 'teleport' || mode === 'steer' || mode === 'followHex' || mode === 'sphere' || mode === 'shift' || mode === 'pickHex') && !summonKeys.has(hexKey(h))) { reset(); return; }
+    if ((mode === 'summon' || mode === 'teleport' || mode === 'steer' || mode === 'followHex' || mode === 'sphere' || mode === 'shift' || mode === 'pickHex') && !summonKeys.has(hexKey(h))) {
+      // Çağrının çarpacağı yaratık (Flaming Sphere) gövdesinin her yerinden seçilir.
+      if (mode === 'steer' && uzerinde && glowing.has(uzerinde.id)) onToken(uzerinde); else reset();
+      return;
+    }
     if (mode === 'sphere') { run({ type: 'sphere_roll', actorId, to: h }); return; }
     if (mode === 'followHex') { run({ type: 'spell_followup', actorId, targetId: actorId, targetHex: h }); return; }
     if (mode === 'shift') { run({ type: 'shift_move', actorId, to: h }); return; }
@@ -1850,12 +1916,12 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
     if (mode === 'readyHex') { setReadyDraft((d) => ({ ...d, [readyPick]: h })); setMode('ready'); return; }
     if (mode === 'attack' && gm.gate && gm.gate.state === 'closed' && sameHex(gm.gate.at, h)) { setGateAim(true); return; }
     if (mode !== 'idle' && mode !== 'jump') return;
-    const key = hexKey(h);
+    const key = k;
     if (movable.has(key)) {
       const cmd: Command = airOn ? { type: 'move', actorId, to: h, toFt: levelToFt(airLevel) } : { type: 'move', actorId, to: h };
       const tap = moveTap(moveAim, h, pvSet.on && !exploreOn, () => movePreview(state, cmd, contextFor(state, actorId), disc, pvSet));
       if (tap.kind === 'aim') { setMoveAim({ to: h, pv: tap.pv }); return; }
-      setMoveAim(null);
+      setMoveAim(null); setWalkAim(false);
       run(cmd);
     }
     else if (climbKeys.has(key)) run({ type: 'climb', actorId, to: h });
@@ -1864,7 +1930,8 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
       else run({ type: 'jump', actorId, to: h });
     }
   };
-  const onToken = (c: Combatant) => {
+  /** `h`: jetonun dokunulan altıgeni (çok altıgenli gövdede çapadan farklı olabilir). */
+  const onToken = (c: Combatant, h?: Offset) => {
     if (longPressed.current) { longPressed.current = false; return; }
     if (setup) { setSelected(c.id); return; }
     if (exploreOn) { if (homeSide(c) === 'party' && c.hp > 0) setExplorer(c.id); return; }
@@ -1883,11 +1950,17 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
       setPicked((p) => (p.includes(c.id) ? p.filter((x) => x !== c.id) : p.length < max ? [...p, c.id] : p));
       return;
     }
-    if (c.id === actorId) { if (mode === 'idle') setMenuOpen((o) => !o); else reset(); return; }
+    // Görev DOKUNMA: "Yürü" seçiliyken kendi gövdesinin altıgenine kayılır; yoksa dokunmak menüyü açar/kapatır (binek yığını dahil).
+    if (mode === 'idle' && walkAim && h && movable.has(hexKey(h))) { onHex(h); return; }
+    if (mode === 'idle' && kendiYigini(state, actorId).has(c.id)) { setWalkAim(false); setMenuOpen((o) => !o); return; }
+    if (c.id === actorId) { reset(); return; }
     // Görev SWARM95: yürünebilir (paylaşılabilir: SRD Swarm, Gaseous Form) altıgendeki jetona dokunmak oraya yürür.
+    if (mode === 'idle' && h && movable.has(hexKey(h))) { onHex(h); return; }
     if (mode === 'idle' && c.pos && movable.has(hexKey(c.pos))) { onHex(c.pos); return; }
+    // Telekinesis'in ilk adımı (yaratık seçimi).
+    if (mode === 'tk' && !tkTarget && c.hp > 0) { setTkTarget(c.id); return; }
     if (mode === 'feature' && glowing.has(c.id) && actor) featureGo(actor, c);
-    if ((mode === 'attack' || mode === 'spell' || mode === 'shove') && glowing.has(c.id)) setTargetId(c.id);
+    if ((mode === 'attack' || mode === 'spell' || mode === 'shove') && glowing.has(c.id)) { setFireAim(null); setTargetId(c.id); }
     if (mode === 'pull' && glowing.has(c.id)) run({ type: 'pull', actorId, targetId: c.id });
     if (mode === 'help' && glowing.has(c.id)) run({ type: 'help', actorId, targetId: c.id });
     if (mode === 'stabilize' && glowing.has(c.id)) run({ type: 'stabilize', actorId, targetId: c.id });
@@ -1946,7 +2019,8 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
   // Hedef seçimi (Görev F): seçilebilir hedefin altıgeni kırmızı dolgu ve yanıp sönen kalın çerçeve,
   // jetonunda nişangâh simgesi; seçilemeyenler soluk. Renk körü için kalınlık ve simge de ayırt eder.
   const targeting = active && ['attack', 'spell', 'shove', 'help', 'stabilize', 'followup', 'pull', 'offhand', 'feature', 'strike', 'effect', 'horde'].includes(mode);
-  const pickHexes = new Set(targeting ? [...[...glowing].flatMap((id) => { const p = state.combatants[id]?.pos; return p ? [hexKey(p)] : []; }), ...fireKeys, ...forceKeys] : []);
+  // Görev DOKUNMA: hedefin gövdesindeki bütün altıgenler boyanır.
+  const pickHexes = new Set(targeting ? [...govdeAltigenleri(state, glowing), ...fireKeys, ...forceKeys] : []);
   const hexClass = (h: Offset) => {
     const k = hexKey(h);
     // Kuyruk K67a (sürüm 51): karanlık ve loş ayrı, daha belirgin sınıflar; sürüm 50'de eski karartma.
@@ -1961,7 +2035,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
   const baseHexClass = (h: Offset, k: string) => {
     if (areaKeys.has(k) || (shoveTo && sameHex(shoveTo, h))) return 'hx area';
     if (oaNotch.has(k)) return 'hx oa-notch';
-    if (moveAim && sameHex(moveAim.to, h)) return 'hx move aimed';
+    if ((moveAim && sameHex(moveAim.to, h)) || (fireAim && sameHex(fireAim, h))) return 'hx move aimed';
     if (targeting && pickHexes.has(k)) return 'hx pick';
     if (freeFireKeys.has(k)) return 'hx aimable';
     if (aimKeys) return aimKeys.has(k) ? 'hx aimable' : 'hx dim';
@@ -1970,6 +2044,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
     if (mode === 'attack' && gm.gate?.state === 'closed' && sameHex(gm.gate.at, h)) return 'hx gate-target';
     if (marks.warn.has(k)) return 'hx warn';
     if (zoneKeys.has(k)) return 'hx zone';
+    if (kendiGovde.has(k)) return 'hx';
     if (movable.has(k)) return movable.get(k) === 1 ? 'hx move' : 'hx move far';
     if (climbKeys.has(k)) return 'hx jump climb';
     if (jumpKeys.has(k)) return jumpRisks.has(k) ? 'hx jump risky' : 'hx jump';
@@ -2015,11 +2090,13 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
   const firstStart = session.events[0]?.type === 'battle_started' ? session.events[0].state.combatants[actorId] : undefined;
   const hasFeature = (k: string) => (firstStart?.resources[k] ?? actor?.resources[k] ?? 0) > 0;
   type Item = MenuItem;
+  // Görev DOKUNMA: baygın ya da Incapacitated: yapılamayan her öğe nedeniyle pasif, rozetler sönük, "Turu bitir" önde.
+  const engel = active ? eylemEngeli(state, actor) : null;
   const speedZero = actor && hasSpeedZero(actor.conditions) ? Y.speedZero : null;
   const moveItems: Item[] = actor ? [
     { key: 'walk', label: N.walk,
       reason: speedZero ?? (actor.movementUsed >= speedHexes(actor, state) ? Y.moveDone : movable.size === 0 ? Y.noFreeHex : undefined),
-      act: () => { reset(); setMoveMenu(false); setMenuOpen(false); } },
+      act: () => { reset(); setWalkAim(true); setMoveMenu(false); setMenuOpen(false); } },
     { key: 'dash', label: N.dash, reason: why(bonusCmd('dash')) ?? undefined, act: () => { run(bonusCmd('dash')); setMoveMenu(false); } },
     { key: 'disengage', label: N.disengage, reason: why(bonusCmd('disengage')) ?? undefined, act: () => { run(bonusCmd('disengage')); setMoveMenu(false); } },
     { key: 'back', label: N.back, act: () => setMoveMenu(false) },
@@ -2339,12 +2416,12 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
   // SD2: halka menü en çok 6 büyük düğme (Saldır, Hareket, Büyü, Özel, Eşya, Turu bitir); gerisi alt menülerde (`src/ui/actionMenu.ts`).
   // Üst düzey düğme yapılamıyorsa soluk kalır ve dokununca nedenini söyler; alt menüde yapılamayan öğe gizlenir.
   // Ele geçirilmiş bedende yalnız izinli anahtarlar (`POSS_KEYS`), ele geçirende yalnız Bırak ve Turu bitir (eski düz halka).
-  const keep: Item[] = actor?.possessing ? mainItems.filter((i) => i.key === 'unpossess' || i.key === 'end')
-    : actor && activePossession(actor) ? mainItems.filter((i) => POSS_KEYS.includes(i.key)) : mainItems;
+  const keep: Item[] = engelle(actor?.possessing ? mainItems.filter((i) => i.key === 'unpossess' || i.key === 'end')
+    : actor && activePossession(actor) ? mainItems.filter((i) => POSS_KEYS.includes(i.key)) : mainItems, engel);
   const featType = new Map((actor?.features ?? []).map((f) => [f.key, f.type] as const));
   const menu = splitMenu(keep.map((i) => ({ ...i, cost: i.cost ?? costOfKey(i.key, featType.get(i.key)) })));
   // SADE-5: bağlama özel dikey öğeler (`vert-`, yalnız ilgili durumda var) her zaman var olan "Yere yat"ın önünde (ilk sayfaya sığsın).
-  const moveAll: Item[] = [...moveItems.filter((i) => i.key !== 'back'), ...menu.move.filter((i) => i.key !== 'drop_prone'), ...menu.move.filter((i) => i.key === 'drop_prone')];
+  const moveAll: Item[] = [...engelle(moveItems.filter((i) => i.key !== 'back'), engel), ...menu.move.filter((i) => i.key !== 'drop_prone'), ...menu.move.filter((i) => i.key === 'drop_prone')];
   const moveUsable = visible(moveAll);
   const specialGroups = activeSpecialGroups(menu);
   // Görev ARAYUZ-SADE-5: saklanma gözleri boşta kendiliğinden açılmaz (telefonda haritanın yarısını kaplıyordu). Görünür:
@@ -2354,7 +2431,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
   const zones = useMemo(() => (active && actor && !actor.civilian && (showZones || hazardOn || hideFocus)
     ? hideZones(state, actor, movable.keys(), showZones) : []), [state, active, actor, movable, showZones, hazardOn, hideFocus]);
   const hasKey = (k: string) => keep.some((i) => i.key === k);
-  const topItems: Item[] = !actor ? [] : [
+  const topItems: Item[] = !actor ? [] : engelle([
     ...(menu.top.attack ? [menu.top.attack] : []),
     { key: 'move', label: N.move, reason: moveUsable.length > 0 ? undefined : speedZero ?? Y.cantMove, act: () => { setMenuPage('move'); setMenuMore(0); } },
     { key: 'spell', label: N.spell, reason: hasKey('spell') ? spellReason : Y.noCaster,
@@ -2362,7 +2439,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
     { key: 'special', label: N.special, reason: specialGroups.length > 0 ? undefined : Y.noSpecial, act: () => { reset(); setMode('special'); setMenuOpen(false); } },
     { key: 'items', label: N.items, reason: visible(menu.items).length > 0 ? undefined : Y.noItems, act: () => { setMenuPage('items'); setMenuMore(0); } },
     ...(menu.top.end ? [menu.top.end] : []),
-  ];
+  ], engel);
   const withNav = (list: Item[]): Item[] => {
     const pg = pageOf(list, menuMore);
     return [...pg.shown, ...(pg.more ? [{ key: 'more', label: N.more, act: () => setMenuMore((n) => n + 1) }] : []),
@@ -2370,6 +2447,8 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
   };
   const items: Item[] = actor?.possessing ? keep : menuPage === 'move' ? withNav(moveUsable) : menuPage === 'items' ? withNav(visible(menu.items)) : topItems;
   const actorPx = actor?.pos ? px(actor.pos) : null;
+  /** Görev DOKUNMA: telefonda sıradaki yaratık sol alttaki bildirimlerin altında kalıyorsa bildirimler haritanın üstüne çıkar. */
+  const toastUstte = portrait && !!actorPx && actorPx.y > box.h - BILDIRIM_PAY_PX && actorPx.x < box.w * 0.6;
   const radial = actorPx ? radialLayout(actorPx, items.length, box, tokenR + BUTTON / 2 + 10, BUTTON) : [];
 
   const target = targetId ? state.combatants[targetId] : undefined;
@@ -2477,7 +2556,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
             const angle = (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI;
             return <g key={`ra${hexKey(e.from)}-${hexKey(e.to)}`} className="ramp-arrow" transform={`translate(${(a.x + b.x) / 2} ${(a.y + b.y) / 2}) rotate(${angle})`}><path d="M-8 -6 L4 0 L-8 6" /></g>;
           })}
-          {[...climbKeys].map((key) => {
+          {[...climbKeys].filter((key) => !kendiGovde.has(key)).map((key) => {
             const [col, row] = key.split(',').map(Number);
             const h = { col: col ?? 0, row: row ?? 0 };
             const c = hexCenter(h);
@@ -2490,7 +2569,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
             const c = hexCenter(p.to);
             return <text key={`dr${hexKey(p.to)}`} x={c.x} y={c.y + HEX_H * 0.38} className="cost">{B.k73b.dropLabel(p.ft, p.dice)}</text>;
           })}
-          {[...movable.entries()].map(([key, cost]) => {
+          {[...movable.entries()].filter(([key]) => !kendiGovde.has(key)).map(([key, cost]) => {
             const [col, row] = key.split(',').map(Number);
             const c = hexCenter({ col: col ?? 0, row: row ?? 0 });
             return <text key={`c${key}`} x={c.x} y={c.y + HEX_H * 0.38} className="cost">{cost}</text>;
@@ -2605,17 +2684,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
             );
           })}
           {(() => {
-            // Görünen jetonlar; ölçek boyut sınıfından (data/token-sizes.json), mekanik olarak tek altıgen.
-            const shown = Object.values(state.combatants)
-              .filter((c) => c.pos && c.life !== 'dead' && (c.hp > 0 || c.life !== 'alive' || c.regenPending))
-              .filter((c) => !sisteGizli(c))
-              .map((c) => ({ c, view: iz ? jetonGorunumu(c, iz) : tokenView(state, c, showHidden) }))
-              .filter((x) => x.view !== 'invisible')
-              .map((x) => ({ ...x, id: x.c.id, pos: x.c.pos as Offset, y: hexCenter(x.c.pos as Offset).y, scale: readableScale(tokenScaleAt(x.c, state), readable) }));
-            // Aşağıdaki jeton üstte; büyük jeton komşusundaki küçüğü örtmez (drawOrder).
-            // Kuyruk K71c: aynı yerde havadaki jeton yerdekinin üstünde çizilir (kararlı sıralama: yer sırası aynı).
-            // Görev MB6b: binici bineğinden sonra (üstte) çizilir.
-            const ordered = swallowedOnTop(ridersOnTop(state, cellsOn(state) ? [...drawOrder(shown)].sort((a, b) => (a.c.altitudeFt ?? 0) - (b.c.altitudeFt ?? 0)) : drawOrder(shown)));
+            const ordered = cizimJetonlari();
             const r = TOKEN_R;
             // GARGANTUAN-UCUS (yalnız görünüm): havadaki jetonun çizildiği yer; altında daha alçak bir yaratığın jetonu kalırsa
             // o yaratık havadakinin üstünde küçük halkalı jetonla gösterilir (`peeks`; denemede yarı saydamlıktan temiz).
@@ -2715,7 +2784,6 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
             );
             // Görev SWARM95 (yalnız görünüm): başka yaratıkla aynı altıgendeki sürü jetonu yana kayar ve küçülür (ikisi de
             // görünür ve dokunulur); sürü jetonlarının parçacık konumları çizim sırasında toplanır.
-            const swarmShared = (c: Combatant) => !!c.pos && swarmKind(c) !== null && occupantsAt(state, c.pos, c.id).length > 0;
             const moteItems: Array<Omit<SwarmMote, 'animated'>> = [];
             return [
               ground,
@@ -2897,18 +2965,17 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
               // Tıklama alanları en üstte, her jetonun yalnızca kendi altıgeninde: büyük jeton komşuyu kapatmaz.
               // Görev SWARM95: paylaşılan altıgende sürünün (kaymış, küçük) tıklama alanı en sonda (üstte).
               <g key="hits" className="token-hits">
-                {/* GARGANTUAN-UCUS: havadakinin alanları önce (altta): üstüne binen yerdeki yaratık kendi altıgeninden seçilir. */}
-                {[...ordered.filter(({ c }) => !(airOn && !inLevel(c)))].sort((a, b) => (Number(swarmShared(a.c)) * 2 + Number(airLift(a.c) <= 0)) - (Number(swarmShared(b.c)) * 2 + Number(airLift(b.c) <= 0))).flatMap(({ c, scale }) => {
+                {dokunmaJetonlari(ordered).flatMap(({ c, scale }) => {
                   // Görev A6: çok altıgenli gövdenin her altıgeni tıklanır (tek altıgenlide yalnızca kendi altıgeni).
                   // GARGANTUAN-UCUS: havadaki jetonun alanı gövde izi (gölge, asıl yer) + kaldırılmış resmin üstünde tek daire.
                   const sh = !riderStack(state, c) && !swallowedStack(c) && swarmShared(c);
                   const l = airLift(c);
-                  const spots = bodyOf(state, c).map((h) => ({ x: hexCenter(h).x + (sh ? r * SHARE_SHIFT.x : 0), y: hexCenter(h).y + (sh ? r * SHARE_SHIFT.y : 0), rr: sh ? r * SHARE_SHIFT.olcek : r }));
+                  const spots: Array<{ x: number; y: number; rr: number; hex?: Offset }> = bodyOf(state, c).map((h) => ({ x: hexCenter(h).x + (sh ? r * SHARE_SHIFT.x : 0), y: hexCenter(h).y + (sh ? r * SHARE_SHIFT.y : 0), rr: sh ? r * SHARE_SHIFT.olcek : r, hex: h }));
                   if (l > 0) { const q = drawnAt(c); spots.push({ x: q.x, y: q.y, rr: r * Math.max(1, scale) * 0.75 }); }
                   const pr = press(c.pos as Offset);
                   return spots.map((p, i) => (
                     <circle key={i ? `${c.id}:${i}` : c.id} cx={p.x} cy={p.y} r={p.rr} className={`hit${setup ? ' draggable' : ''}`} data-id={c.id} data-hex={hexKey(c.pos as Offset)}
-                      onClick={() => onToken(c)} {...pr}
+                      onClick={() => onToken(c, p.hex)} {...pr}
                       onPointerDown={(e) => { pr.onPointerDown(); if (setup) { dragId.current = c.id; setSelected(c.id); (e.target as Element).releasePointerCapture?.(e.pointerId); } }} />
                   ));
                 })}
@@ -3085,6 +3152,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                 {sisAcik && <button data-testid="masa-cizim-menu" onClick={() => { setCizimArac((a) => (a ? null : { mod: 'kalem', renk: 1, kalinlik: 1, omur: 'tur' })); setSisArac((a) => (a ? { ...a, duzenle: false } : a)); setOptionsOpen(false); }}>✎ {t().masaCizim.menu}</button>}
                 <button onClick={() => cyclePolicy('player')}>{t().reactions.policy.player(t().reactions.policy[policies.player])}</button>
                 <button onClick={() => cyclePolicy('enemy')}>{t().reactions.policy.enemy(t().reactions.policy[policies.enemy])}</button>
+                {otoSunulur && <button aria-pressed={otoDusman} data-testid="oto-dusman" onClick={() => { const v = !otoDusman; saveOtoDusman(v); setOtoDusman(v); if (!v) setEnemyRun(0); }}>{B.otoDusman(otoDusman)}</button>}
                 <small className="pop-head">{B.sade5.menuView}</small>
                 <ThemeButton className="" full />
                 <button onClick={cycleDiceAnim}>{t().dice.anim.label(t().dice.anim[diceAnim])}</button>
@@ -3249,7 +3317,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
             // Devre dışı düğme de açıklamasını gösterebilsin diye `disabled` değil `aria-disabled` (Chrome
             // devre dışı düğmede fare/dokunma olaylarını iletmez); tıklama yine işlemez.
             // Yapılamayan eylem tıklanmaz; dokununca yalnızca nedenini gösteren açıklama açılır.
-            <button key={it.key} data-eylem={it.key} className={`radial-btn${it.reason ? ' disabled' : ''}${it.key === 'back' ? ' back' : ''}`}
+            <button key={it.key} data-eylem={it.key} className={`radial-btn${it.reason ? ' disabled' : ''}${it.key === 'back' ? ' back' : ''}${engel && it.key === 'end' ? ' onde' : ''}`}
               aria-disabled={it.reason ? true : undefined} aria-label={`${it.label}: ${it.reason ?? it.tip ?? actionTip(it.key, it)}`}
               onClick={() => {
                 if (tipPress.current) { tipPress.current = false; return; }
@@ -3598,6 +3666,23 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
             );
           })()}
 
+          {/* Görev DOKUNMA: boş altıgene büyü: nişan alındı, onay bekliyor (dikeyde ana düğme kapalı çubukta da görünür). */}
+          {active && actor && mode === 'spell' && spell && fireAim && (() => {
+            const F = B.bosAtis, fk = hexKey(fireAim);
+            const size = { w: 250, h: 130 };
+            const at = bubbleAt(px(fireAim), size, box, tokenR + 8);
+            return (
+              <div className="bubble area-bubble" style={{ left: at.x, top: at.y, width: size.w }} role="dialog" aria-label={F.head(spell.name)} data-testid="bos-atis">
+                <strong>{F.head(spell.name)}</strong>
+                <small>{forceKeys.has(fk) ? F.force : fireKeys.has(fk) ? F.flammable : F.empty}</small>
+                <div className="choice">
+                  <button className="ghost" onClick={() => setFireAim(null)}>{t().common.cancel}</button>
+                  <button className="cta" onClick={() => fireAt(fireAim)}>{F.go}</button>
+                </div>
+              </div>
+            );
+          })()}
+
           {active && actor && jumpAim && (() => {
             const r = jumpRisks.get(hexKey(jumpAim));
             if (!r) return null;
@@ -3921,7 +4006,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
 {inPt(<>
           {/* Kuyruk K71c (sürüm 58+): Hava görünümü: düğme ve düzey seçici (0'dan üst sınıra; kaydırılır). Seçili düzeyde
               olmayan jetonlar soluk ve dokunulmaz; uçabilen sıradaki yaratık vurgulu altıgene o düzeyde birleşik uçuşla gider. */}
-          {cellsOn(state) && state.status === 'active' && (() => {
+          {havaVar && (() => {
             const flyer = !!actor && active && canAirMove(state, actor);
             const ceil = ceilingFt(state);
             const capFt = flyer && actor ? altitudeCapFt(state, actor) : ceil !== null ? Math.max(0, ceil - 5) : flyCapFt(state);
@@ -3968,14 +4053,14 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
           )}
           {active && actor && (
             <div className="economy" aria-label={B.economy.label}>
-              <span className={actor.economy.action && actor.economy.attacksLeft === 0 ? 'spent' : ''}>{B.economy.action(actor.economy.attacksLeft)}</span>
-              <span className={actor.economy.bonus ? 'spent' : ''}>{B.economy.bonus}</span>
-              <span className={actor.economy.reaction ? 'spent' : ''}>{B.economy.reaction}</span>
-              <span>{B.economy.move(Math.max(0, speedHexes(actor, state) - actor.movementUsed), speedHexes(actor, state))}</span>
+              <span className={engel || (actor.economy.action && actor.economy.attacksLeft === 0) ? 'spent' : ''}>{B.economy.action(actor.economy.attacksLeft)}</span>
+              <span className={engel || actor.economy.bonus ? 'spent' : ''}>{B.economy.bonus}</span>
+              <span className={engel || actor.economy.reaction ? 'spent' : ''}>{B.economy.reaction}</span>
+              <span className={engel?.hareketYok ? 'spent' : ''}>{B.economy.move(Math.max(0, speedHexes(actor, state) - actor.movementUsed), speedHexes(actor, state))}</span>
             </div>
           )}
           {/* SD2: alt şerit tek satır (Eylem · Hızlı eylem · Tepki · Hareket); irtifa, tırmanma, bırak/al düğmeleri ayrı bir satırda. */}
-          {active && actor && (
+          {active && actor && !engel?.hareketYok && (
             <div className="economy economy-extra" aria-label={B.economy.label}>
               {/* Kuyruk S2 (sürüm 41): irtifa, dikey hareket (uçan), elindekini bırak, yerden al. */}
               {ruleVersion(state) >= 41 && (actor.altitudeFt ?? 0) > 0 && <span>{climbingAloft(actor) ? B.k68.climbing(actor.altitudeFt ?? 0, atCeiling(state, actor)) : B.s2.altitude(actor.altitudeFt ?? 0)}</span>}
@@ -4096,16 +4181,20 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
             );
           })()}
 {inPt(<>
-          {active && actor?.side === 'enemies' && !egitim && !(props.solo && enemyRun > 0) && (
+          {active && actor?.side === 'enemies' && !egitim && !(otoOyna && enemyRun > 0) && (
             <button className="hud-btn enemy-play" aria-busy={dice.dusunuyor} onClick={() => setEnemyRun((n) => n + 1)}>{dice.dusunuyor ? B.enemyThinking : B.enemyPlay}</button>
           )}
-          {active && actor?.side === 'party' && (actor.summon || actor.yoldas) && (
+          {/* Görev DOKUNMA: baygın karakterde tek yapılacak iş kapalı çekmecede de elde. */}
+          {portrait && engel && actor?.side === 'party' && !egitimIzle && (!props.watch || watchCtl) && (
+            <button className="hud-cta" data-testid="engel-bitir" onClick={() => run({ type: 'end_turn', actorId })}>{N.end}</button>
+          )}
+          {active && !engel && actor?.side === 'party' && (actor.summon || actor.yoldas) && (
             <button className="hud-btn enemy-play" disabled={!!uzakYz} onClick={() => { if (watchCtl) setUzakYz({ id: actor.id, adim: 0, gonderilen: null }); else yzOyna((rng) => cagriTuru(session, rng)); reset(); }}>{t().summons.autoplay}</button>
           )}
           </>, ptBar)}
 
           <div className={`hud-corner bl${logOpen ? ' open' : ''}`}>
-            <div className="toasts" aria-live="polite">
+            <div className={`toasts${toastUstte ? ' ust' : ''}`} style={toastUstte ? { bottom: box.h - BILDIRIM_UST_PX } : undefined} aria-live="polite">
               {!logOpen && toasts.map((t) => <div key={t.id} className={`toast${t.error ? ' error' : ''}${t.discovery ? ' discovery' : ''}`}>{t.text}</div>)}
             </div>
             {logOpen && (
@@ -4291,7 +4380,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
           })()}
 
 {inPt(<>
-          {timings && diceQueue.length > 0 && (
+          {timings && !bitti && diceQueue.length > 0 && (
             <Suspense fallback={null}>
               <DiceTray items={diceQueue} timings={timings} theme={diceTheme} allow3d={dice3dAllowed(diceAnim, reduceMotion)}
                 onDone={(id) => setDiceQueue((q) => q.filter((x) => x.id !== id))} onSkip={() => setDiceQueue([])} />
@@ -4332,6 +4421,36 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
         </div>
       </div>
   );
+  // Görev DOKUNMA: geri tuşu: açık olan en üstteki şey kapanır, hiçbiri yoksa çıkış sorulur (`ui/savasGeri.ts`). Giriş sahnesi, başlık
+  // videosu, mesaj/zar/not pencereleri kendi kaydıyla önce kapanır.
+  const [soru, setSoru] = useState<CikisDurumu | null>(null);
+  useEffect(() => { if (bitti) { setSoru(null); setDiceQueue([]); } }, [bitti]);
+  useGeri(true, () => {
+    // Başlık videosu henüz açılmadı: atlanır, sonuç tablosu görünür.
+    if (endVideo) { setEndVideo(null); return; }
+    const adim = savasGeriAdimi({
+      onay: !!teslimIds || confirmWake, cekmece: !!drawerId || !!cardId, secenekler: optionsOpen, gunluk: logOpen,
+      bilgi: !!infoHex, masaAraci: !!sisArac || !!cizimArac, hedef: mode !== 'idle' && (!!targetId || !!fireAim || !!jumpAim || gateAim), kip: mode !== 'idle' || walkAim || !!moveAim || !!jumpAim,
+      altMenu: active && menuOpen && menuPage !== 'top', secim: setup && !!selected, altCekmece: sheetOpen, kesif: exploring && bitti,
+    }, bitti);
+    switch (adim) {
+      case 'onay': setTeslimIds(null); setConfirmWake(false); break;
+      case 'cekmece': setDrawerId(null); setCardId(null); break;
+      case 'secenekler': setOptionsOpen(false); break;
+      case 'gunluk': setLogOpen(false); break;
+      case 'bilgi': setInfoHex(null); break;
+      case 'masaAraci': setSisArac(null); setCizimArac(null); break;
+      case 'hedef': setTargetId(null); setFireAim(null); setJumpAim(null); setGateAim(false); break;
+      case 'kip': reset(); break;
+      case 'altMenu': setMenuPage('top'); setMenuMore(0); break;
+      case 'secim': setSelected(null); break;
+      case 'altCekmece': setSheet(false); break;
+      case 'kesif': setExploring(false); break;
+      case 'cik': cikis(); break;
+      case 'sor': setSoru(props.watch ? 'izleme' : egitim ? 'egitim' : setup ? 'kurulum' : kaydet() ? 'kayitli' : 'kayitsiz'); break;
+    }
+  });
+  const cikisSorusu = soru ? <CikisSorusu durum={soru} onCancel={() => setSoru(null)} onGo={() => { setSoru(null); cikis(); }} /> : null;
   // Görev ODA-1: salt izlemede üst şerit (dokunma kapalı; yalnız çıkış).
   const baglantiDurumu = props.watch?.connection?.() ?? 'bagli';
   const watchBar = props.watch ? (
@@ -4351,13 +4470,13 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
   const egitimKatmani = egitim ? (
     <Suspense fallback={null}>
       <EgitimKatmani state={state} events={session.events} {...egitim} mesgul={!!dice.pending || diceQueue.length > 0} {...(portrait ? {} : { yer: { [actorPx && actorPx.y > box.h * 0.6 ? 'top' : 'bottom']: Math.max(0, (stage.vh - box.h) / 2) + (actorPx && actorPx.y > box.h * 0.6 ? 100 : 48) } })} ekran={{ mode, menuOpen, menuPage, portrait, sheetOpen, targetId,
-        spellId: spell?.id ?? null, movable: new Set(movable.keys()), secilebilir: glowing, ...(attackReason ? { attackReason } : {}), ...(spellReason ? { spellReason } : {}) }} />
+        spellId: spell?.id ?? null, movable: new Set([...movable.keys()].filter((k) => !kendiGovde.has(k))), secilebilir: glowing, ...(attackReason ? { attackReason } : {}), ...(spellReason ? { spellReason } : {}) }} />
     </Suspense>
   ) : null;
   if (!portrait) {
     return (
       <div className={`mb-screen${props.watch && !watchCtl ? ' watching' : ''}`}>
-        {watchBar}{mesajDugmesi}{egitimKatmani}
+        {watchBar}{mesajDugmesi}{egitimKatmani}{cikisSorusu}
         {stageNode}
         <p className="portrait-hint">{B.portrait}</p>
       </div>
@@ -4365,14 +4484,14 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
   }
   // Görev D: telefon dikey: üstte sıra şeridi (+ seçenekler), ortada harita, altta iki konumlu çekmece.
   const S = B.sheet;
-  const barLabel = setup ? B.hint.setup : mode === 'idle' && !moveAim && !jumpAim ? S.actions : modeHint[mode] || S.actions;
-  const canCancel = mode !== 'idle' || !!moveAim || !!jumpAim;
+  const barLabel = setup ? B.hint.setup : mode === 'spell' && fireAim ? B.bosAtis.again : mode === 'idle' && walkAim && !moveAim ? B.hint.walk : mode === 'idle' && engel && !moveAim && !jumpAim ? engel.neden : mode === 'idle' && !moveAim && !jumpAim ? S.actions : modeHint[mode] || S.actions;
+  const canCancel = mode !== 'idle' || walkAim || !!moveAim || !!jumpAim;
   return (
     <div className={`mb-screen portrait${props.watch && !watchCtl ? ' watching' : ''}`}>
-      {watchBar}{mesajDugmesi}{egitimKatmani}
+      {watchBar}{mesajDugmesi}{egitimKatmani}{cikisSorusu}
       <div className="pt-top" ref={setPtTop} />
       <div className="pt-map" ref={setPtMap}>{stageNode}</div>
-      <div className={`pt-sheet${sheetOpen ? ' open' : ''}`} data-testid="sheet" role="region" aria-label={S.label}
+      {!bitti && <div className={`pt-sheet${sheetOpen ? ' open' : ''}`} data-testid="sheet" role="region" aria-label={S.label}
         style={{ height: `calc(${sheetOpen ? sheetH : SHEET_BAR_H}px + env(safe-area-inset-bottom, 0px))` }}>
         <div className="pt-peek" ref={setPtPeek} />
         <div className="pt-bar"
@@ -4397,7 +4516,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
           <div className="pt-bar-slot" ref={setPtBar} />
         </div>
         <div className="pt-body" ref={setPtBody} />
-      </div>
+      </div>}
     </div>
   );
 }

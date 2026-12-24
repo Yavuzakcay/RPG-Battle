@@ -182,6 +182,7 @@ Beklenen deneme sayısı: hedef oranlarla 3,3 zincir + 5 Kara. Ölçülen oranla
 - **Kara Malek:** Kul yok; Faz 2'ye geçince iki farklı renkte iki Yankı (40 can, AC 15, turda bir ışın: +8, 3d8, 120 ft).
 - **Yedi hâl süzülür;** Altın kendi turunda en çok 15 ft'e uçar.
 - **⚠ Yukarıdaki bütün ölçümler çağırmasız ve yürüyen Malek'ledir (184 ve öncesi).** 185'in dengesi ölçülmedi; ayrı görev: MALEK-OLCUM. Düğmeler hazır: `kulCan`, `kulHasarCarpani`, `efsaneviCarpan`.
+- **MALEK-OLCUM'da ayrıca:** Çekirdek Yankısı'nın karar süresi Çekirdek Taht haritasında ölçülecek (Yankı olağan kararla oynar; Lav Gölü'nde ateş edebileceği yer yokken en uzun kararı telefon tahminiyle 5458 ms). 300 ms'yi geçerse Kul'daki gibi sade karar (`basitYz`) düşünülecek.
 
 ## 9. Son kurulumlar
 

@@ -4,6 +4,7 @@
  * sütun (liste ya da kart), geniş ekranda iki sütun (liste + kart).
  */
 import { Fragment, Suspense, useEffect, useMemo, useState } from 'react';
+import { useGeri } from '../app/geriTusu';
 import { katalogMonsters, loadMonsters, monsters } from '../data';
 import { t, useLang, type Lang } from '../i18n';
 import { APP_NAME } from '../app/appName';
@@ -114,6 +115,7 @@ export function Dungeondex(props: { onBack: () => void; /** Testler: hazır ek v
     if (view.cat) { openCat(null); return; }
     props.onBack();
   };
+  useGeri(true, back);
 
   // Kitapta kayıt ya da kategori değişince sayfa başa döner (sayfa kendi içinde kayar).
   useEffect(() => { document.querySelector('.ddk-page')?.scrollTo?.(0, 0); }, [view.cat, view.id]);

@@ -5,6 +5,7 @@
  * çizilmez (`openSubclassGates` onları vermez).
  */
 import { useEffect, useState, type ReactNode } from 'react';
+import { GERI, useGeri } from '../app/geriTusu';
 import { createPortal } from 'react-dom';
 import { getLang, t } from '../i18n';
 import { kapiOf } from '../journey/altSinifKapi';
@@ -21,6 +22,8 @@ export function SubclassGate(props: { state: Pick<SeruvenState, 'items' | 'flags
   // Pencere parti çubuğunun yığın bağlamından çıkıp `document.body`'ye (haritanın üstüne) taşınır; sunucu çiziminde (test) yerinde.
   const [mounted, setMounted] = useState(false);
   useEffect(() => { setMounted(true); }, []);
+  const open = gates.length > 0 && closed !== gates.join(',');
+  useGeri(open, () => setClosed(gates.join(',')), GERI.pencere);
   const sub = gates[0];
   if (!sub) return null;
   const G = t().seruven.gate;
@@ -29,7 +32,6 @@ export function SubclassGate(props: { state: Pick<SeruvenState, 'items' | 'flags
   const def = findSubclass(k.sinif, sub);
   const subName = def ? subclassPlainName(def.name, lang, def.class) : sub;
   const gateName = lang === 'en' ? k.ad.en : k.ad.tr;
-  const open = closed !== gates.join(',');
   const broken = def ? notWorkingCount(def) : 0;
   return <>
     {' '}<button type="button" className="cta" onClick={() => setClosed(null)}>✦ {G.open}</button>

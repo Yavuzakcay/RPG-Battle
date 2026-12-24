@@ -64,7 +64,7 @@ export function centerOn(c: Camera, p: Point, world: Size): Camera {
 }
 
 /** Noktalar pencerede (kenar payıyla) kalsın diye en az kaydırma; sığmıyorsa ilki ortalanır. */
-export function ensureVisible(c: Camera, points: Point[], world: Size, margin = 90): Camera {
+export function ensureVisible(c: Camera, points: Point[], world: Size, margin = 90, alt = 0): Camera {
   if (points.length === 0) return c;
   const v = viewOf(c);
   const xs = points.map((p) => p.x), ys = points.map((p) => p.y);
@@ -74,7 +74,8 @@ export function ensureVisible(c: Camera, points: Point[], world: Size, margin = 
   if (x0 - margin < x) x = x0 - margin;
   if (x1 + margin > x + v.w) x = x1 + margin - v.w;
   if (y0 - margin < y) y = y0 - margin;
-  if (y1 + margin > y + v.h) y = y1 + margin - v.h;
+  const altPay = Math.max(margin, Math.min(alt, v.h - (y1 - y0) - margin));
+  if (y1 + altPay > y + v.h) y = y1 + altPay - v.h;
   return clampCamera({ ...c, x, y }, world);
 }
 

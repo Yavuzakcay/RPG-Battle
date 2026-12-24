@@ -4,6 +4,7 @@
  * Hareketi azalt: hareketsiz kare. Yalnız görünüm.
  */
 import { useEffect, useRef, useState } from 'react';
+import { GERI, useGeri } from '../app/geriTusu';
 import type { BossIntroPlan } from './bossIntroPlan';
 
 const BASE = import.meta.env.BASE_URL;
@@ -20,6 +21,7 @@ export default function BossIntro(props: { plan: BossIntroPlan; label: string; o
     setLeaving(true);
     timers.current.push(window.setTimeout(onDone, plan.fadeMs));
   };
+  useGeri(true, () => finish(true), GERI.ust);
   useEffect(() => {
     timers.current.push(window.setTimeout(() => finish(true), plan.holdMs));
     return () => { for (const x of timers.current) window.clearTimeout(x); };

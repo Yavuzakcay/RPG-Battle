@@ -4,6 +4,7 @@
  * kez biter (`EndVideoGate`); hata görünmez, doğrudan sonuç ekranı. Hareketi azalt: poster kare `holdMs`.
  */
 import { useEffect, useRef, useState } from 'react';
+import { GERI, useGeri } from '../app/geriTusu';
 import { EndVideoGate, START_TIMEOUT_MS, endVideoMode, type EndVideoExit, type EndVideoMode, type EndVideoPlan } from './endVideoPlan';
 import { useSpriteAnimSetting } from './effectsSetting';
 
@@ -41,6 +42,7 @@ export default function EndVideo(props: { plan: EndVideoPlan; label: string; onD
     return () => { window.clearTimeout(t); v?.removeEventListener('playing', onPlaying); };
   }, [plan]);
   const exit = (why: EndVideoExit) => gate.current?.exit(why);
+  useGeri(true, () => { exit('tap'); }, GERI.ust);
   // SV1: video bitince yumuşak çıkış (fadeMs), sonra sonuç ekranı; dokununca hemen geçilir (ezgi söner).
   const endSoft = () => { if (mode !== 'blend') { exit('ended'); return; } setLeaving(true); window.setTimeout(() => exit('ended'), plan.fadeMs); };
   const media = plan.kind === 'video' ? (
