@@ -2,7 +2,7 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
-## TESLIM: Game Master bir düşmanı teslim olmuş sayar (2026-12-24; kural sürümü 181, kayıt sürümü 45)
+## TESLIM: Game Master bir düşmanı teslim olmuş sayar (2026-12-24; kural sürümü 182, kayıt sürümü 45)
 
 - **İstek:** Game Master'a düşman üzerinde onaylı "Teslim oldu" düğmesi ve "Kalan düşmanların hepsi" seçeneği. Mekanik donmasına kullanıcı onaylı istisna; ev kuralı, SRD'de yok.
 - **Teslim olan:** haritadan ve sıradan çıkar, tarafını ayakta tutmaz, yenilmiş sayılır, XP'si sayılır. Büyüleri, konsantrasyonu ve çağrıları biter. Sırası ondaysa sıra kendiliğinden geçer. Başka düşman kalmadıysa savaş kazanılır; harita hedefi varsa onun kuralı geçerli ve "düşmanı yen" hedefi teslim olanı yenilmiş sayar.
@@ -10,8 +10,8 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Kim teslim olmaz:** çağrılan yaratık tek başına teslim edilemez (sahibi teslim olunca kaybolur). Yapay zekâ bu komutu üretmez. Komut yalnız Game Master'da, odada oyuncudan gelirse reddedilir.
 - **Bağışla / Esir al / Öldür:** savaş kazanılınca, hizalanma açıksa ve en az bir düşman teslim olduysa yalnız Game Master'a sorulur. Bütün teslim olanlar için tek karar. Var olan hizalanma olayları kullanılır: bağışla `merhamet`, esir al `adalet`, öldür `teslim-oldurdu`; yeni olay ya da sayı yok. Etki savaşa giren ve ölmemiş parti karakterlerine yazılır. Seçilmeden çıkılırsa hiçbir şey yazılmaz.
 - **Yazıldığı yer:** karakter kaydı; odada Game Master'ın kopyası ve oradan oyuncunun cihazı. Aynı karar iki kez yazılmaz (kayıttan açılan bitmiş savaş dahil).
-- **Sürümler:** yeni komutlar `surrender`, `surrender_fate`; yeni olaylar `surrendered`, `surrender_fate`. Olay biçimi değiştiği için kayıt 45; 3–44 kayıtlar aynen açılır. 180 ve altı kural sürümünde komut reddedilir.
-- **Doğrulama:** `src/battle` testlerinin tamamı (357 dosya, 5313 test), oda ve kayıt testleri, `check:harita` 166/166, uçtan uca `node scripts/teslim-e2e.mjs` (iki cihazlı odada Mercy iki tarafta 0 → 18), build ana parça 487,07 kB / 500. `check:ses` atlandı (ilgisiz).
+- **Sürümler:** yeni komutlar `surrender`, `surrender_fate`; yeni olaylar `surrendered`, `surrender_fate`. Olay biçimi değiştiği için kayıt 45; 3–44 kayıtlar aynen açılır. 181 ve altı kural sürümünde komut reddedilir. 181 numarası CUGGUL-KAYIT'a gitti (önce birleşti).
+- **Doğrulama:** `src/battle` testlerinin tamamı (357 dosya, 5313 test), oda ve kayıt testleri, `check:harita` 166/166, uçtan uca `node scripts/teslim-e2e.mjs` (iki cihazlı odada Mercy iki tarafta 0 → 18), build ana parça 487,17 kB / 500. `check:ses` atlandı (ilgisiz).
 
 ## CUGGUL-KAYIT: 36 savaşabilir Cuggul, saldırmayan davranış (2026-12-24; kural sürümü 181, kayıt sürümü 44 aynı)
 
