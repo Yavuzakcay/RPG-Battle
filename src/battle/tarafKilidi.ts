@@ -1,5 +1,5 @@
 /**
- * Görev TARAF-KILIDI (kural sürümü 175; ev kuralı, kullanıcı kararı): bir tarafın ayakta ve özgür (karşı tarafın yönetmediği) hiçbir
+ * Görev TARAF-KILIDI (yalnız kural sürümü 175–176; 177+ savaş biter, `s177Surum.ts` OZGUR-UYE; ev kuralı, kullanıcı kararı): bir tarafın ayakta ve özgür (karşı tarafın yönetmediği) hiçbir
  * üyesi kalmamışsa, o tarafın yönetilen her üyesi kendi turunun sonunda yönetim etkisinin kurtarmasını yeniden atar: aynı yetenek ve
  * DC, olağan avantaj/dezavantaj kuralları. Başarırsa etki biter, asıl tarafına döner. Kurtulana dek her tur yinelenir; özgür üye
  * varken etkilerin kendi kuralları aynen.

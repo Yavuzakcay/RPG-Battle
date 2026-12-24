@@ -6096,6 +6096,7 @@
         "side": "ally",
         "rounds": 10,
         "sanctuary": true,
+        "sanctuaryHasarli": true,
         "breakOnAct": true,
         "icon": "🕊"
       },

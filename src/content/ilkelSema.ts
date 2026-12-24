@@ -609,7 +609,7 @@ export const ILKELLER: Record<string, IlkelSpec> = {
   saldirmadanSave: {
     not: 'Sana saldırmak isteyen önce kurtulma atar; başarısızsa başka hedef seçer ya da saldırı boşa gider.', tetikler: ['pasif', 'bonus', 'eylem'],
     alanlar: { save: { ...SAVE, zorunlu: true }, sure: SURE },
-    sistem: 'Sanctuary yolu (süren etki `sanctuary`, olay `sanctuary_save`).',
+    sistem: 'Sanctuary yolu (süren etki `sanctuary`, olay `sanctuary_save`). Hasarsız hedefli büyü de sorulur (SRD Sanctuary büyüsünde 177+ yalnız hasarlı olan).',
     ornek: { tur: 'saldirmadanSave', save: { yetenek: 'wis', dc: 'buyu' } },
   },
   kaynakYenile: {

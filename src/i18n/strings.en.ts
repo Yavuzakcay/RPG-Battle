@@ -1490,6 +1490,7 @@ export const en: Strings = {
     tarafKilidi: (ad: string, parti: boolean): string => `${ad} (repeated save: ${parti ? 'the party has' : 'the enemies have'} no free member left standing)`,
     mindReturned: (by: string, host: string, reason: string, power: string): string => `${power}: ${by}'s mind returned to their body (${({ hp0: `${host} fell`, gone: `${host} left`, down: 'body fell', leave: 'left the host' } as Record<string, string>)[reason] ?? reason}).`,
     finishedRetreat: (party: boolean): string => (party ? 'Battle over: the enemies left the battlefield.' : 'Battle over: the party left the battlefield.'),
+    ozgurUyeYok: 'No free member left standing',
     finished: (party: boolean) => (party ? 'Battle over: the party won.' : 'Battle over: the enemies won.'),
     gmWoke: (a: string) => `The Game Master woke the dragon: ${a} is awake.`,
     woke: (a: string, reason: string, by: string) => `${a} woke up (${reason}${by ? `: ${by}` : ''}).`,
