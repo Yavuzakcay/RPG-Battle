@@ -6,6 +6,7 @@
  */
 import { getClass } from '../data';
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
+import { useGeri } from '../app/geriTusu';
 import {
   SERUVEN, TOGGLE_KEYS, bestSkill, choiceWindows, executeSeruven, formSwapReady, memberForms, gateOpen, prevPage, levelXp, linkCrossable, linkFound, linkOpen, linksHere, nodeKey, nodeOpen, nodeStop, nodeVisible, pageById, pageOrder, toggleOn,
   sakatlikSifaSecenekleri, type SeruvenCommand, type SeruvenEvent, type SeruvenNode, type SeruvenPage, type SeruvenState,
@@ -263,6 +264,7 @@ export function PageView(props: { state: SeruvenState; run: (c: SeruvenCommand) 
     setPicks((l) => [...l, p]);
   };
   const cardNode = card ? page.nodes.find((n) => n.id === card) : undefined;
+  useGeri(!!cardNode || rules || confirm, () => { if (confirm) setConfirm(false); else if (cardNode) setCard(null); else setRules(false); });
   const prev = prevPage(state, page);
   // Görev B93 (A2): seviye atlama / uzun dinlenme seçimleri (oluşturucunun seçim kipi; izin denetimi motorda).
   const editing = edit ? state.party.find((m) => m.id === edit) : undefined;

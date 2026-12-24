@@ -3,6 +3,7 @@
  * kritikte iki kat hasar zarı. Her alan 1..yüz sayısı arasında tam sayı olmalı; "Otomatik at" her istekte var.
  */
 import { useEffect, useRef, useState } from 'react';
+import { GERI, useGeri } from '../app/geriTusu';
 import type { DiceRequest } from '../rules/dice';
 import { parseDiceInput } from '../rules/manualDice';
 import { t } from '../i18n';
@@ -32,6 +33,7 @@ export function DicePrompt(props: {
   const first = useRef<HTMLInputElement>(null);
   // Her istek ayrı bir bileşen (çağıran `key` verir); açılınca ilk alana odaklanır.
   useEffect(() => { first.current?.focus(); }, []);
+  useGeri(true, props.onCancel, GERI.pencere);
   const text = diceAskText(req, props.whoName);
   const submit = () => {
     const r = parseDiceInput(texts, req);

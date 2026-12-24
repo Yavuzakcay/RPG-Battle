@@ -82,6 +82,7 @@ export const TR_EXTRA = {
     sumStealth: 'Gizlenmede (Stealth) dezavantaj (zırh).',
     sumStrength: (need: number) => `Güç ${need} değil: hız 10 ft azaldı (zırh).`,
     sumAttack: (name: string, bonus: string, dmg: string) => `Ana saldırı: ${name} ${bonus} isabet, ${dmg}.`,
+    sumAttackSave: (name: string, ability: string, dc: number, dmg: string) => `Ana saldırı: ${name}, ${ability} DC ${dc}, ${dmg}.`,
     twoHanded: '(iki elle)', sumOffHand: (name: string, dmg: string) => `Yan el: ${name}, ${dmg}.`,
     offHand: 'Yan el silahı', offHandEmpty: 'Boş (yan elde silah yok)',
     offHandHelp: 'Attack eylemiyle Light bir silahla saldırınca yan eldeki Light silahla bonus eylemle bir ek saldırı (Nick ustalığıyla eylemin içinde). Hasara yetenek değiştiricisi eklenmez; Two-Weapon Fighting ekler. Versatile silah iki elle tutulmaz.',
@@ -180,6 +181,7 @@ export const TR_EXTRA = {
     withAdvancement: (n: number) => `→ ${n} (seviye ilerlemesiyle)`,
     wiz: {
       title: 'Karakter oluştur',
+      exitTitle: 'Kaydetmeden çıkılsın mı?', exitText: 'Yaptığın değişiklikler kaybolur.', exitStay: 'Düzenlemeye dön', exitGo: 'Kaydetmeden çık',
       // Görev SD3: sadeleştirilmiş oluşturucu metinleri (düz Türkçe; İngilizce SRD adları yalnızca ⓘ'de).
       powers: 'Sınıf güçlerin', featureLevel: (n: number) => `${n}. seviye`, packOffTag: 'çalışmıyor (paket)',
       moreFeatures: (n: number) => `Diğer güçler (${n})`, enName: (n: string) => `İngilizce adı: ${n}`,
@@ -1285,6 +1287,7 @@ export const TR_EXTRA = {
       throwTarget: 'Nesne fırlat: vurgulu hedef altıgene ya da yaratığa dokunun (yaratık bir kez hasar alır, nesne yanına düşer).',
       attack: 'Saldır: parlayan bir hedefe dokunun.', spells: 'Bir büyü seçin.', spell: (s: string) => `${s}: parlayan bir hedefe dokunun.`,
       spellArea: (s: string) => `${s}: nişan alacağın altıgene dokun (menzil ve görüş içinde; alan oraya kurulur).`,
+      walk: 'Yeşil altıgene dokun: yürür.',
       spellHex: (s: string) => `${s}: parlayan bir hedefe ya da menzil ve görüş içindeki herhangi bir altıgene dokunun (boş altıgende büyü boşa gider ya da zemini etkiler).`,
       aim: (s: string) => `${s}: hedef altıgene dokunun.`, pull: 'Çek: batmış müttefike dokunun.', help: 'Yardım: bitişik bir düşmana dokunun.', item: 'İksir: kendine ya da 5 ft içindeki bir dosta dokunun (bonus eylem).', distract: 'Dikkat dağıt: 30 ft içinde ses çıkaracağın altıgene dokunun (15 ft içindeki uyanık düşmanlar bir tur pasif Algıda −5).',
       erupt: 'Patlama: merkez altıgene dokunun.', followup: (s: string) => `${s}: parlayan bir hedefe dokunun.`,
@@ -1391,6 +1394,18 @@ export const TR_EXTRA = {
       collapseHits: (foes: number, friends: number): string => `Çöküş: ${foes} düşman · ${friends} dost`, buried: 'Enkaz altında (Kurtul: DC 20 Athletics)', escapeRubble: 'Enkazdan kurtul' },
     /** Görev D: elde/yerdeki eşyanın okunur adı yoksa (ham kimlik gösterilmez). */
     held: { spider: 'Örümcek Biçimi', unknown: 'eşya', feature: 'özellik' },
+    /** Görev DOKUNMA: boş altıgene atılan büyünün onayı ve eylem yapamayan karakter. */
+    bosAtis: { head: (spell: string): string => `${spell}: boş altıgen`, empty: 'Burada hedef yok: büyü boşa gider ya da yalnız zemini etkiler.', flammable: 'Yanıcı zemin ya da nesne: tutuşur.', force: 'Kuvvet duvarı yok olur.',
+      again: 'Onay için aynı altıgene yeniden dokun', go: 'Büyüyü at' },
+    otoDusman: (on: boolean): string => `Düşmanlar kendiliğinden oynasın: ${on ? 'Açık' : 'Kapalı'}`,
+    cikis: { title: 'Çıkılsın mı?', stay: 'Savaşa dön', go: 'Çık',
+      durum: { kayitli: 'Savaş kayıtlı; kaldığın yerden devam edebilirsin.', kayitsiz: 'Savaş kaydedilemedi: bu cihazda yer yok. Çıkarsan kaybolur.', kurulum: 'Yerleşim kaydedilmez; savaş yeniden kurulur.',
+        egitim: 'Bu eğitim savaşı kaydedilmez.', izleme: 'Savaş Game Master\'ın cihazında sürer.' } },
+    tepkiSonuc: { iska: 'ıska olur', yineIsabet: (ac: number): string => `AC ${ac}, yine isabet`, yetmez: (z: string): string => `${z} yetmez, yine isabet`,
+      zar: (z: string, n: number): string => `${z}, ${n}+ gelirse ıska`, hasar: (a: number, b: number): string => `hasar ${a} → ${b}`, azalt: (a: number, z: string): string => `hasar ${a} − (${z})`, hasarYok: 'hasar yok',
+      karsiBuyu: (ab: string, dc: number): string => `${ab} DC ${dc}, tutturamazsa büyü boşa gider`, kurtarma: (ab: string, dc: number, z: string): string => `${ab} DC ${dc}, tutturamazsa ${z} hasar`,
+      verir: (z: string): string => `${z} hasar verir`, dusmeYok: 'düşme hasarı yok', dusmeAz: (n: number): string => `düşme hasarı ${n} azalır` },
+    engel: { baygin: 'Baygın: bu tur eylem yok', uyuyor: 'Uyuyor: bu tur eylem yok', durum: (d: string): string => `${d}: bu tur eylem yok` },
     /** Görev D: telefon dikey yerleşimi, alt çekmece. */
     sheet: { actions: 'Eylemler', open: 'Eylem çekmecesini aç', close: 'Eylem çekmecesini kapat', label: 'Eylem çekmecesi' },
     s2: { altitude: (ft: number): string => `İrtifa ${ft} ft`, up: '▲ 5 ft', down: '▼ 5 ft', drop: (item: string): string => `${item} bırak`, pick: (item: string): string => `${item} al` },

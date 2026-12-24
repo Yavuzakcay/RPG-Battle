@@ -6,6 +6,7 @@
  */
 import { sheetClassLevel } from '../ui/classLabel';
 import { useState } from 'react';
+import { useGeri } from '../app/geriTusu';
 import { t, getLang } from '../i18n';
 import { classes } from '../data';
 import { GmScreen } from './GmScreen';
@@ -151,6 +152,7 @@ export function OdaKur(props: {
   const room = sel ? rooms.find((r) => r.id === sel) ?? null : null;
   // Etkin oda kuralları (cihaz ayarının üstüne biner); liste görünümünde genel değerler.
   setRoomOverlay(room ? overlayOf(room) : null);
+  useGeri(!!room, () => setSel(null));
 
   if (room) {
     const locked = isLocked(room, hasSavedBattle());
@@ -251,6 +253,7 @@ export function OdaKatil(props: { characters: SavedCharacter[]; onBack: () => vo
   const [sel, setSel] = useState<string | null>(props.roomId ?? null);
   const room = sel ? rooms.find((r) => r.id === sel) ?? null : null;
   setRoomOverlay(null);
+  useGeri(!!room, () => setSel(null));
   const valid = props.characters.filter((c) => characterProblems(c).length === 0);
   // Görev KADRO-YEDEK: partiye yalnız Aktif karakterler; partide kalmış Yedek/Ölü kimlikler yer tutmaz.
   const aktif = valid.filter(aktifMi);

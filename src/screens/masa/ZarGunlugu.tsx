@@ -4,6 +4,7 @@
  * yeni zar var olan zar tepsisinde (2D/3D) oynar (yalnız görünüm). Savaşa, kayda ve tekrar oynatmaya girmez. Tembel.
  */
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { GERI, useGeri } from '../../app/geriTusu';
 import { t } from '../../i18n';
 import type { DiceRoll } from '../../battle/types';
 import { diceTimings, useDiceAnimSetting } from '../../ui/diceAnim';
@@ -143,6 +144,7 @@ export function ZarGunluguPanel(props: { odaId?: string; gm: boolean; tepsi?: bo
 export function ZarGunluguDugmesi(props: { odaId?: string; gm: boolean }) {
   const Z = t().masaZar;
   const [acik, setAcik] = useState(false);
+  useGeri(acik, () => setAcik(false), GERI.pencere);
   const [yeni, setYeni] = useState(0);
   const host = props.gm && props.odaId ? aktifHost(props.odaId) : null;
   if (props.gm ? !host : !aktifIstemci()) return null;
