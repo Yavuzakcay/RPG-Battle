@@ -8,10 +8,10 @@
  * Kapı iki koşullu: sürüm 165+ ve altıgen 5 ft'ten ince. 5 ft ızgarada (çok altıgen açıkken de) ve tek altıgenli gövdede
  * sonuç 164 ile aynı. Yaprak modül (`bodyLeaf.ts` gibi savaş modüllerine döngü açmaz). Sabit `mesafe165Surum.ts`'te.
  */
-import { footprintDistance } from '../rules/footprint';
+import { sizeGap, type FootprintSize } from '../rules/footprint';
 import { HEX_FEET_DEFAULT, hexFeetOf } from '../rules/hexScale';
 import { distance, withinRange, type Offset } from '../rules/hex';
-import { body64At } from './bodyLeaf';
+import { body64At, body64Size } from './bodyLeaf';
 import { MESAFE165_VERSION } from './mesafe165Surum';
 import type { BattleState, Combatant } from './types';
 
@@ -29,17 +29,18 @@ export function govde165(s: Mesafe165State, c: Govde, at: Offset): Offset[] {
   return body64At(s as BattleState, c.size, at) ?? [at];
 }
 
+/** Görev YZ-HIZ: `govde165`'in gövde boyutu (tek altıgenliyse null); mesafeler `sizeGap` ile altıgen dizisi kurmadan. */
+export const boy165 = (s: Mesafe165State, c: Govde): FootprintSize | null => (!mesafe165On(s) || c.riding ? null : body64Size(s as BattleState, c.size));
+
 /** `at` çapasındaki gövde ile bir altıgen arası (altıgen): gövdenin en yakın altıgeninden; kapı kapalıyken çapadan. */
 export function hexGap165(s: Mesafe165State, c: Govde, at: Offset, h: Offset): number {
-  const body = govde165(s, c, at);
-  return body.length === 1 ? distance(at, h) : footprintDistance(body, [h]);
+  return sizeGap(hexFeetOf(s), boy165(s, c), at, null, h);
 }
 
 /** İki yaratık arası (altıgen): gövdelerin en yakın iki altıgeni; kapı kapalıyken iki çapa arası (164 ve altı). */
 export function gap165(s: Mesafe165State, a: Govde & Pick<Combatant, 'pos'>, b: Govde & Pick<Combatant, 'pos'>): number {
   if (!a.pos || !b.pos) return Infinity;
-  const x = govde165(s, a, a.pos), y = govde165(s, b, b.pos);
-  return x.length === 1 && y.length === 1 ? distance(a.pos, b.pos) : footprintDistance(x, y);
+  return sizeGap(hexFeetOf(s), boy165(s, a), a.pos, boy165(s, b), b.pos);
 }
 
 /** Gövdenin çevresi: `radius` altıgen içindeki bütün altıgenler (gövde dahil); kapı kapalıyken çapanın çevresi. */
@@ -47,5 +48,5 @@ export function around165(s: Mesafe165State, c: Govde, at: Offset, radius: numbe
   const body = govde165(s, c, at);
   if (body.length === 1) return withinRange(at, radius, size);
   const reach = Math.max(...body.map((h) => distance(at, h)));
-  return withinRange(at, radius + reach, size).filter((h) => footprintDistance(body, [h]) <= radius);
+  return withinRange(at, radius + reach, size).filter((h) => hexGap165(s, c, at, h) <= radius);
 }

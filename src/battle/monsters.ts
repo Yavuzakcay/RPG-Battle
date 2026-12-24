@@ -37,6 +37,7 @@ import { fail, finish, isTargetable, withinFiveFt, type CommandResult, type Fail
 import { afterAttackMarks, elusiveFilter, saveDamage, traitSources } from './classTraits';
 import { applyEvents } from './reduce';
 import { damagePenalty } from './effects';
+import { saldiriSuzuldu, SUZULDU } from './yzSuzgec';
 import { checkReach, monsterAttackReach } from './range';
 import { attackHeights } from './cover';
 import { isUnderwater } from './maprules';
@@ -204,6 +205,8 @@ export function monsterAttackEvents(
     const dmgType = actor.chainDamage && ['bludgeoning', 'piercing', 'slashing'].includes(dmgType0 ?? '')
       ? (['radiant', 'necrotic'] as const).reduce((a, b) => (adjustDamage(10, b, profileIn(state, target)).amount > adjustDamage(10, a, profileIn(state, target)).amount ? b : a), 'radiant' as string)
       : dmgType0;
+    // Görev YZ-HIZ: yapay zekâ yalnız geçerliliği ve kipi soruyorsa zar atılmaz (`yzSuzgec.ts`; süzgeç yokken etkisiz).
+    if (saldiriSuzuldu({ targetId: target.id, mode, cover: inReach.cover, autoMiss: !!inReach.autoMiss, damageType: dmgType ?? '' }, !opportunity)) return fail(SUZULDU);
     let d20: number[];
     let natural: number;
     let total: number;
