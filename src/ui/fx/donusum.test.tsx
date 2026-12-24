@@ -152,7 +152,7 @@ describe('diriltme', () => {
 
 describe('süre ve tek flaş', () => {
   it('süreler veride: dönüşüm en çok 1,6 sn, dönüş 0,8, diriltme 1,2; Hızlı hızda yarısı', () => {
-    expect(VERI.sureMs).toEqual({ donusum: 1600, donus: 800, diriltme: 1200 });
+    expect(VERI.sureMs).toMatchObject({ donusum: 1600, donus: 800, diriltme: 1200 });
     for (const t of ['donusum', 'donus', 'diriltme'] as const) {
       expect(donusumSuresi(t, 'normal')).toBe(VERI.sureMs[t]);
       expect(donusumSuresi(t, 'off')).toBe(VERI.sureMs[t]);
@@ -204,7 +204,7 @@ describe('ne zaman oynar', () => {
   });
   it('art arda: son biçim güncel durumdan; bekleyen animasyon ekrandaki hâlden sürer, eski hâle dönmüşse kalkar', () => {
     const x = r(), b = x.once.combatants.A!;
-    const kayit = { once: b, an: 1000, gecikme: 900 };
+    const kayit = { tur: 'donusum' as const, once: b, an: 1000, gecikme: 900, sure: 1600 };
     const ayi = yap(tazele(x.sonra), wild('black-bear'));
     // Zarlar hâlâ dönüyor: ekranda insan var, ayıya insandan geçer.
     expect(adim(ayi, { an: 1500, suren: new Map([['A', kayit]]) }).yaz[0]![1]!.once.shape).toBeUndefined();

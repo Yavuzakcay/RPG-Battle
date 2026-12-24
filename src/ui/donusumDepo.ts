@@ -10,8 +10,17 @@ import type { AvatarCircle } from './Avatar';
 export type FigurProps = ComponentProps<typeof AvatarCircle>;
 /** `c` ve `figur`: jetonun güncel hâli; `boy`: bir yaratığın jeton ölçeği (eski biçiminki için). */
 export interface CizimProps { kayit: DonusumKaydi; c: Combatant; figur: FigurProps; boy: (c: Combatant) => number }
+/**
+ * `donusum`/`donus`: biçime geçiş ve asıl hâle dönüş; `diriltme`; `faz`: bossun faz geçişi; `boy`: boyut değişimi; `uyanis`:
+ * Celestial'ın Göksel Uyanış'ı; `uyanma`: uyuyan ejderha uyandı.
+ */
+export type DonusumTuru = 'donusum' | 'donus' | 'diriltme' | 'faz' | 'boy' | 'uyanis' | 'uyanma';
 export interface DonusumKaydi {
-  no: number; id: string; tur: 'donusum' | 'donus' | 'diriltme'; once: Combatant;
+  no: number; id: string; tur: DonusumTuru; once: Combatant;
+  /** Silüetin rengi (`faz`: bossun kendi rengi); yoksa sıcak beyaz. */
+  renk?: string;
+  /** `uyanis`: seçilen uyanış (data/celestial.json kimliği; ışığı data/efekt-baglama.json `donusumAnim.uyanis`). */
+  uyanis?: string;
   /** ms: süre, başlamadan önceki bekleme (zarlar dönerken eski hâl görünür), kaydın yazıldığı an. */
   sure: number; gecikme: number; an: number;
   /** Eski jeton merkezinin yenisine göre kayması (gövdesi büyüyen yaratıkta merkez kayar). */

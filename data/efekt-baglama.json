@@ -57,11 +57,18 @@
   "tempHp": "koruma-kutsama",
   "dirilme": "iyilestir-buyuk",
   "donusumAnim": {
-    "not": "Görev DONUSUM-ANIM (yalnız görünüm): biçim değişimi (Wild Shape, Polymorph ailesi, Karadul örümceği), asıl hâle dönüş ve diriltme animasyonu. sureMs: süreler; hizli: zar hızı Hızlı iken çarpan. flas: silüetten yeni biçime geçerken parlayan sprite; isik: diriltmede yerden yükselen sprite (hue: yeşilden altına). olcek: jeton çapının katı. Animasyonu oynayan jetonda büyünün kendi flaşı ve dirilmenin genel ışığı ayrıca çizilmez.",
-    "sureMs": { "donusum": 1600, "donus": 800, "diriltme": 1200 },
+    "not": "Görev DONUSUM-ANIM (yalnız görünüm): biçim değişimi (Wild Shape, Polymorph ailesi, Karadul örümceği), asıl hâle dönüş ve diriltme animasyonu. sureMs: süreler; hizli: zar hızı Hızlı iken çarpan. flas: silüetten yeni biçime geçerken parlayan sprite; isik: diriltmede yerden yükselen sprite (hue: yeşilden altına). olcek: jeton çapının katı. Animasyonu oynayan jetonda büyünün kendi flaşı ve dirilmenin genel ışığı ayrıca çizilmez. PR-2: faz (bossun faz geçişi; silüetin rengi data/canavar-efekt.json faz.renk satırından, yoksa hasar türünün darbeTon renginden, o da yoksa faz.renk), boy (boyut değişimi, silüetsiz), uyanis (Göksel Uyanış; ışık seçilen uyanışa göre, kimlik data/celestial.json; renk: jetonun parıltısı, taban: karenin bu oranı jetonun tabanına oturur, yoksa ortalı, filtre: sprite CSS filtresi), uyanma (uyuyan ejderha). paketHaric: ek paketin biçim ilkeli kullanan ama beden değiştirmeyen güçleri (silah bileme, ezgi).",
+    "sureMs": { "donusum": 1600, "donus": 800, "diriltme": 1200, "faz": 1600, "boy": 600, "uyanis": 900, "uyanma": 900 },
     "hizli": 0.5,
     "flas": { "sprite": "donusum-flas", "olcek": 2.2 },
-    "isik": { "sprite": "iyilestir-buyuk", "hue": -65, "olcek": 1.9 }
+    "isik": { "sprite": "iyilestir-buyuk", "hue": -65, "olcek": 1.9 },
+    "faz": { "renk": "#ff6a4a" },
+    "uyanis": {
+      "parlayan-ruh": { "sprite": "gokten-sutun", "renk": "#ffe08a", "olcek": 2.4, "taban": 0.82 },
+      "gece-gozyasi": { "sprite": "gokten-sutun", "renk": "#9b7bff", "olcek": 2.4, "taban": 0.82, "filtre": "sepia(1) saturate(5) hue-rotate(215deg)" },
+      "kirik-kanat": { "sprite": "koruma-kutsama", "renk": "#f0dcb4", "olcek": 1.7, "filtre": "saturate(0.35) brightness(1.15)" }
+    },
+    "paketHaric": ["keskin", "sarki"]
   },
   "buyu": {
     "fire-bolt": { "yol": "mermi", "sprite": "mermi-kure", "ton": "#ff8a3a" },

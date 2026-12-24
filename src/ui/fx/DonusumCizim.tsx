@@ -4,6 +4,9 @@
  * - Dönüşüm: eski figür ışıklı silüete döner, iki biçimin silüeti gittikçe hızlanarak yer değiştirir, bu sırada boy ve merkez eskiden
  *   yeniye kayar, flaş parlar, yeni biçim silüetten çıkar.
  * - Diriltme: yerde yatan karanlık figürün altından ışık yükselir, figür aydınlanır ve doğrulur (Prone kaldıysa yarı doğrulup yerde kalır).
+ * - Faz geçişi: dönüşümün uzun hâli, silüet bossun renginde; flaş yerine genel efektin kendi patlaması (`donusumSuz`).
+ * - Boyut: figür silüete dönmeden büyür/küçülür. Göksel Uyanış: ışık iner, figür o renkte parlar. Uyuyan ejderha: yatan figür titrer,
+ *   uyanık figür basıktan doğrulur.
  */
 import type { CSSProperties, ReactNode } from 'react';
 import { AvatarCircle } from '../Avatar';
@@ -11,12 +14,10 @@ import { isAirborne } from '../../battle/flight';
 import { filterStyle, tokenFilters } from '../statusFx';
 import { bossFigure } from '../tokenSize';
 import type { CizimProps, FigurProps } from '../donusumDepo';
-import { B, type FxSprite } from './fxPlan';
-import { FLAS, ISIK, VERI } from './donusum';
+import { B, FX, type FxSprite } from './fxPlan';
+import { FLAS, FLAS_AN, ISIK, VERI } from './donusum';
 import { Strip, gelinceGor } from './Strip';
 
-/** Flaşın anı: animasyonun bu oranında başlar, bu oranı kadar sürer (en parlak karesi yeni biçimin belirdiği an). */
-const FLAS_AN = { donusum: [0.6, 0.4], donus: [0.48, 0.46] } as const;
 /** Yükselen ışığın süresi (diriltmenin oranı). */
 const ISIK_SURE = 0.86;
 
@@ -26,24 +27,41 @@ const Merkez = ({ x, y, cls, children }: { x: number; y: number; cls: string; ch
   <g transform={`translate(${x} ${y})`}><g className={cls}><g transform={`translate(${-x} ${-y})`}>{children}</g></g></g>
 );
 
-/** Figür ve üstünde aynı figürün ışıklı silüeti (saydamlığı CSS'te). */
-function Siluetli({ figur, cls }: { figur: FigurProps; cls: string }) {
-  return (
+/** Figür ve üstünde aynı figürün ışıklı silüeti (saydamlığı CSS'te). `renk`: silüet bu renkte (yoksa sıcak beyaz). */
+function Siluetli({ figur, cls, renk }: { figur: FigurProps; cls: string; renk?: string }) {
+  if (!renk) return (
     <>
       <AvatarCircle {...figur} />
       <g className={`don-isik ${cls}`} aria-hidden="true"><AvatarCircle {...figur} /></g>
     </>
   );
+  const n = parseInt(renk.slice(1), 16), id = `don-renk-${renk.slice(1)}`;
+  const kat = [n >> 16, (n >> 8) & 255, n & 255].map((v) => `0 0 0 0 ${(v / 255).toFixed(3)}`).join('  ');
+  return (
+    <>
+      <AvatarCircle {...figur} />
+      <g className={`don-isik renkli ${cls}`} style={{ '--renk': renk } as CSSProperties} aria-hidden="true">
+        <defs><filter id={id} colorInterpolationFilters="sRGB"><feColorMatrix type="matrix" values={`${kat}  0 0 0 1 0`} /></filter></defs>
+        <g filter={`url(#${id})`}><AvatarCircle {...figur} /></g>
+      </g>
+    </>
+  );
 }
 
-const Parca = ({ s, d, cx, y, sure, bekle, hue, cls }: { s: FxSprite; d: number; cx: number; y: number; sure: number; bekle: number; hue?: number; cls?: string }) => (
-  <Strip s={{ ...s, ms: sure }} x={cx - d / 2} y={y} w={d} h={(d * s.h) / s.w} animated delay={bekle} hue={hue} className={cls} style={bekle > 0 ? gelinceGor(bekle) : undefined} />
+const Parca = ({ s, d, cx, y, sure, bekle, hue, cls, filtre }: { s: FxSprite; d: number; cx: number; y: number; sure: number; bekle: number; hue?: number; cls?: string; filtre?: string }) => (
+  <Strip s={{ ...s, ms: sure }} x={cx - d / 2} y={y} w={d} h={(d * s.h) / s.w} animated delay={bekle} hue={hue} className={cls} style={{ ...(bekle > 0 ? gelinceGor(bekle) : {}), ...(filtre ? { filter: filtre } : {}) }} />
 );
 
 export function DonusumCizim(p: CizimProps) {
   const { kayit: k, c, figur } = p;
   const zaman = { '--sure': `${k.sure}ms`, '--bekle': `${k.gecikme}ms` } as CSSProperties;
-  return k.tur === 'diriltme' ? <Dirilt {...p} zaman={zaman} /> : <Degisim {...p} zaman={zaman} key={c.id} figur={figur} />;
+  switch (k.tur) {
+    case 'diriltme': return <Dirilt {...p} zaman={zaman} />;
+    case 'boy': return <Boyut {...p} zaman={zaman} />;
+    case 'uyanis': return <Uyanis {...p} zaman={zaman} />;
+    case 'uyanma': return <Uyanma {...p} zaman={zaman} />;
+    default: return <Degisim {...p} zaman={zaman} key={c.id} figur={figur} />;
+  }
 }
 
 function Degisim({ kayit: k, c, figur, boy, zaman }: CizimProps & { zaman: CSSProperties }) {
@@ -55,13 +73,14 @@ function Degisim({ kayit: k, c, figur, boy, zaman }: CizimProps & { zaman: CSSPr
   const kay = filterStyle(tokenFilters(c)).tilt ? { x: 0, y: 0 } : k.kay;
   // Flaş anında silüet yeni boya yakındır: iki boyun ortası (küçülen yaratıkta komşu altıgenleri kaplamaz).
   const d = r * (eskiBoy + yeniBoy) * VERI.flas.olcek;
-  const [an, sure] = FLAS_AN[k.tur as 'donusum' | 'donus'];
+  const flas = k.tur === 'donusum' || k.tur === 'donus' ? FLAS : null;
+  const [an, sure] = FLAS_AN[k.tur as keyof typeof FLAS_AN];
   return (
-    <g className={`don don-${k.tur}`} data-donusum={k.tur} data-eski={eskiBoy.toFixed(3)} data-yeni={yeniBoy.toFixed(3)}
+    <g className={`don don-${k.tur === 'faz' ? 'donusum' : k.tur}`} data-donusum={k.tur} data-eski={eskiBoy.toFixed(3)} data-yeni={yeniBoy.toFixed(3)}
       style={{ ...zaman, '--kx': px(kay.x), '--ky': px(kay.y), '--buyu': yeniBoy / eskiBoy, '--kucul': eskiBoy / yeniBoy } as CSSProperties}>
-      <g className="don-eski"><Merkez x={cx} y={cy} cls="don-boy-eski"><Siluetli figur={eski} cls="ac" /></Merkez></g>
-      <g className="don-yeni"><Merkez x={cx} y={cy} cls="don-boy-yeni"><Siluetli figur={figur} cls="kapa" /></Merkez></g>
-      {FLAS && <Parca s={FLAS} d={d} cx={cx} y={cy - d / 2} sure={k.sure * sure} bekle={k.gecikme + k.sure * an} />}
+      <g className="don-eski"><Merkez x={cx} y={cy} cls="don-boy-eski"><Siluetli figur={eski} cls="ac" renk={k.renk} /></Merkez></g>
+      <g className="don-yeni"><Merkez x={cx} y={cy} cls="don-boy-yeni"><Siluetli figur={figur} cls="kapa" renk={k.renk} /></Merkez></g>
+      {flas && <Parca s={flas} d={d} cx={cx} y={cy - d / 2} sure={k.sure * sure} bekle={k.gecikme + k.sure * an} />}
     </g>
   );
 }
@@ -82,6 +101,45 @@ function Dirilt({ kayit: k, c, figur, zaman }: CizimProps & { zaman: CSSProperti
       {isik('don-arka')}
       <Merkez x={cx} y={cy} cls="don-kalk"><Siluetli figur={figur} cls="nabiz" /></Merkez>
       {isik('don-on')}
+    </g>
+  );
+}
+
+/** Boyut değişimi: figür eski boyundan (ve gövde kaydıysa eski merkezinden) yenisine yumuşakça. */
+function Boyut({ kayit: k, c, figur, boy, zaman }: CizimProps & { zaman: CSSProperties }) {
+  const oran = boy(k.once) / boy(c);
+  return (
+    <g className="don don-boy" data-donusum={k.tur} data-oran={oran.toFixed(3)} style={{ ...zaman, '--kx': px(k.kay.x), '--ky': px(k.kay.y), '--kucul': oran } as CSSProperties}>
+      <Merkez x={figur.cx} y={figur.cy} cls="don-buyu"><AvatarCircle {...figur} /></Merkez>
+    </g>
+  );
+}
+
+/** Göksel Uyanış: seçilen uyanışın ışığı figürün arkasında ve (soluk) önünde, figür aynı renkte bir kez parlar. */
+function Uyanis({ kayit: k, figur, zaman }: CizimProps & { zaman: CSSProperties }) {
+  const { cx, cy, r } = figur;
+  const v = VERI.uyanis[k.uyanis ?? ''], s = v && FX[v.sprite];
+  const boy = Math.max(1, figur.scale ?? 1), d = v ? 2 * r * boy * v.olcek : 0;
+  const y = v?.taban !== undefined ? cy + r * boy * 0.72 - d * v.taban : cy - d / 2;
+  const isik = (cls: string) => s && <Parca s={s} d={d} cx={cx} y={y} sure={k.sure} bekle={k.gecikme} filtre={v.filtre} cls={cls} />;
+  return (
+    <g className="don don-uyanis" data-donusum={k.tur} data-uyanis={k.uyanis} style={zaman}>
+      {isik('don-arka')}
+      <Siluetli figur={figur} cls="nabiz" renk={k.renk} />
+      {isik('don-on')}
+    </g>
+  );
+}
+
+/** Uyuyan ejderha uyandı: yatan figür titrer, uyanık figür ayak çizgisinden basık başlar ve doğrulur. */
+function Uyanma({ kayit: k, figur, zaman }: CizimProps & { zaman: CSSProperties }) {
+  const { cx, cy, r } = figur;
+  const uyku: FigurProps = { ...figur, avatar: k.once.avatar, asleep: true, asleepFigure: bossFigure(k.once.avatar.asleepSrc) };
+  const ayak = cy + r * (figur.scale ?? 1) * (2 * (figur.figure?.alt ?? 1) - 1);
+  return (
+    <g className="don don-uyanma" data-donusum={k.tur} style={zaman}>
+      <g className="don-uyku"><Merkez x={cx} y={ayak} cls="don-titre"><AvatarCircle {...uyku} /></Merkez></g>
+      <g className="don-uyanik"><Merkez x={cx} y={ayak} cls="don-dogrul"><AvatarCircle {...figur} /></Merkez></g>
     </g>
   );
 }
