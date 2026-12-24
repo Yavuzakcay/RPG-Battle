@@ -155,9 +155,9 @@ describe('ODA-8: masa araçları savaşa dokunmaz', () => {
     expect(JSON.stringify(planParticipants(plan(hazir.enemies)))).toBe(JSON.stringify(planParticipants(plan(elle))));
   });
 
-  // Kural sürümünü masa araçları değil GOVDE-158, SIGMA-GORUNMEZ (159), GUMUS-KILIT-160, BATIK-KILIT-161, AURA-YERLESIM-162, YAKLASMA-163, MAHSER-YOL-A (164), MESAFE-GOVDE-3FT (165), MESAFE-GOVDE-2 (166), MESAFE-GOVDE-3 (169), YZ-BAGISIKLIK (170), NEFES-IKI-KIP (171), YZ-DONUK-HAVA (173), SANCTUARY-MENZIL (174), TARAF-KILIDI (175), YZ-DUVAR-ZAMAN (176), SANCTUARY-HASARLI + OZGUR-UYE (177), KONS-YENIDEN + ITME-DUVAR (178), YOLDAS-SAVAS (179), HARIS-ESYA (180), CUGGUL-KAYIT (181), TESLIM (182; kayıt 45), BAGISIK-TEPKI (183) ve BAGISIK-TEPKI-2 (184), karakter kaydını HIZALANMA-8EKSEN (5) artırdı; masa dilimleri sürüm değiştirmez.
-  it('sürümler değişmedi (kural 184, kayıt 45, karakter kaydı 5)', () => {
-    expect(CURRENT_RULES).toBe(184);
+  // Kural sürümünü masa araçları değil GOVDE-158, SIGMA-GORUNMEZ (159), GUMUS-KILIT-160, BATIK-KILIT-161, AURA-YERLESIM-162, YAKLASMA-163, MAHSER-YOL-A (164), MESAFE-GOVDE-3FT (165), MESAFE-GOVDE-2 (166), MESAFE-GOVDE-3 (169), YZ-BAGISIKLIK (170), NEFES-IKI-KIP (171), YZ-DONUK-HAVA (173), SANCTUARY-MENZIL (174), TARAF-KILIDI (175), YZ-DUVAR-ZAMAN (176), SANCTUARY-HASARLI + OZGUR-UYE (177), KONS-YENIDEN + ITME-DUVAR (178), YOLDAS-SAVAS (179), HARIS-ESYA (180), CUGGUL-KAYIT (181), TESLIM (182; kayıt 45), BAGISIK-TEPKI (183), BAGISIK-TEPKI-2 (184) ve HAZIRLA-HEDEF (185), karakter kaydını HIZALANMA-8EKSEN (5) artırdı; masa dilimleri sürüm değiştirmez.
+  it('sürümler değişmedi (kural 185, kayıt 45, karakter kaydı 5)', () => {
+    expect(CURRENT_RULES).toBe(185);
     expect(SAVE_VERSION).toBe(45);
     expect(CHARACTER_SAVE_VERSION).toBe(5);
   });

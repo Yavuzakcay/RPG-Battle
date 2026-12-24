@@ -35,6 +35,8 @@ import { checkReach, monsterAttackReach, optionReach } from './range';
 import { canReact, feetBetween, reactionUsed } from './reactions';
 import { registerAfterAttack } from './reactionHooks';
 import { readyOn } from './readySurum';
+import { hazirla185On } from './hazirla185Surum';
+import { hedefSec, kendiTarafaDegen, OLCUM, type Secim } from './hazirlaHedef';
 import { applyEvents } from './reduce';
 import { spendSlot } from './slots';
 import { registerAfterStep, registerCommandEnd, registerTurnStart } from './turnHooks';
@@ -243,7 +245,6 @@ function helpChoices(state: BattleState, c: Combatant): Array<{ id: string; labe
     .map((t) => ({ id: t.id, label: t.name }));
 }
 
-type Secim = NonNullable<ReactionOption['choices']>[number];
 /** Görev BAGISIK-TEPKI-2 (184+): salınan büyü yalnız bağışık yaratığa değiyorsa onun bağışıklık seviyesi (süzülmüş kuru çalıştırmadan). */
 function bosaSalma(c: Combatant, events: BattleEvent[]): number | undefined {
   const bagisik = events.filter((e): e is Extract<BattleEvent, { type: 'spell_immune' }> => e.type === 'spell_immune');
@@ -252,19 +253,23 @@ function bosaSalma(c: Combatant, events: BattleEvent[]): number | undefined {
   return events.some((e) => { const t = (e as { targetId?: unknown }).targetId; return typeof t === 'string' && !disi.has(t); }) ? undefined : bagisik[0]!.immuneTo;
 }
 
-function spellChoices(state: BattleState, c: Combatant): Secim[] {
-  if (!moduleSlots.readyCast) return [];
+/** Tutulan büyünün geçerli hedefleri (kuru çalıştırma) ve öneri. 185+ sıra ve öneri `hazirlaHedef.ts`'te; 184 ve altı savaşçı sırası, ilk aday. */
+function spellChoices(state: BattleState, c: Combatant, sourceId: string): { choices: Secim[]; oneri?: string | null } {
+  if (!moduleSlots.readyCast) return { choices: [] };
+  const v185 = hazirla185On(state);
+  const sp = spells.find((s) => s.name === (c.readied?.response as { spellName: string }).spellName);
   const cands = ['-', ...Object.values(state.combatants).filter((t) => t.pos && t.hp > 0 && !t.summon?.gone && !t.offFloor).map((t) => t.id)];
-  const out: Secim[] = [];
+  const out: Array<Secim & { degen: number }> = [];
   const sim = withHeldSlot(state, c);
   for (const id of cands) {
-    const r = moduleSlots.readyCast(sim, spellCmd(sim, sim.combatants[c.id] as Combatant, id), DRY);
+    const r = moduleSlots.readyCast(sim, spellCmd(sim, sim.combatants[c.id] as Combatant, id), v185 ? OLCUM : DRY);
     if (!r.ok) continue;
     const bagisik = bosaSalma(c, r.events);
-    out.push({ id, label: id === '-' ? (c.readied?.response as { spellName: string }).spellName : (state.combatants[id] as Combatant).name, ...(bagisik !== undefined ? { bagisik } : {}) });
+    out.push({ id, label: id === '-' ? (c.readied?.response as { spellName: string }).spellName : (state.combatants[id] as Combatant).name, ...(bagisik !== undefined ? { bagisik } : {}), degen: v185 ? kendiTarafaDegen(sim, c, r.state, r.events) : 0 });
   }
   // Hedefsiz yapılabiliyorsa yaratık seçimi gerekmez.
-  return out.some((x) => x.id === '-') ? out.filter((x) => x.id === '-') : out;
+  const kalan = out.some((x) => x.id === '-') ? out.filter((x) => x.id === '-') : out;
+  return v185 && sp ? hedefSec(state, c, sourceId, sp, kalan) : { choices: kalan.map(({ degen: _d, ...x }) => x) };
 }
 
 /** Tetiklenen hazırlığın salınması: karar, tepki, yanıt olayları. Kullanılmazsa boş (hazırlık sürer). */
@@ -273,6 +278,7 @@ function release(state: BattleState, c: Combatant, ev: Trigger, rng: Rng): Battl
   const t = readyTrigger(r.trigger) as ReadyTriggerDef;
   const src = state.combatants[ev.sourceId] as Combatant;
   let choices: Secim[] | undefined;
+  let oneri: string | null | undefined;
   if (r.response.kind === 'attack') {
     choices = attackTargets(state, c, src.id).map((x) => ({ id: x.id, label: x.name }));
     if (!choices.length) return [];
@@ -287,13 +293,16 @@ function release(state: BattleState, c: Combatant, ev: Trigger, rng: Rng): Battl
     const cmd = actionCmd(c, r.response);
     if (!cmd || !moduleSlots.readyCast || !moduleSlots.readyCast(state, cmd, DRY).ok) return [];
   } else {
-    choices = spellChoices(state, c);
+    ({ choices, oneri } = spellChoices(state, c, src.id));
     if (!choices.length) return [];
   }
   const option: ReactionOption = { id: 'ready', name: `Hazırla: ${responseLabel(r.response)}`, ...(choices ? { choices } : {}) };
+  const ilk = firstAnswer(option);
   const answer = askReaction(rng, {
     reactorId: c.id, trigger: 'ready', sourceId: src.id, info: { label: t.ad.tr }, options: [option],
-    suggested: firstAnswer(option),
+    // Görev HAZIRLA-HEDEF (185+): öneri kendi tarafına zarar vermez; güvenli hedef yoksa boş ve "Her zaman" ayarında da sorulur.
+    suggested: oneri === undefined ? ilk : oneri === null ? null : { option: 'ready', choice: oneri },
+    ...(oneri === null && ilk ? { sor: true } : {}),
   });
   if (!answer) return [];
   const head: BattleEvent[] = [

@@ -364,7 +364,7 @@ export interface ActiveEffect {
   /** Kuyruk 19 (SRD Ice Walk): buz ve kar zorlu arazi sayılmaz. */
   iceWalker?: true;
   /** Kuyruk 19: Fire Shield: 5 ft içinden yakın dövüşle vurana karşılık hasarı. */
-  retort?: { dice: string; type: string };
+  retort?: { dice: string; type: string; /** Görev HAZIRLA-HEDEF (185+): büyünün yapım seviyesi (yoksa büyünün temel seviyesi). */ seviye?: number };
   /** Kuyruk 19: Aura of Life (taşıyanın çevresindeki dostlara direnç; 0 HP'deki dosta tur başında 1 HP). */
   auraLife?: { radiusFt: number; resist: string[]; revive: boolean };
   /** Kuyruk 19: süren etkinin bonus eylemle yaptırdıkları (Conjure Woodland Beings: Disengage). */
