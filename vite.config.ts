@@ -60,6 +60,8 @@ function odaAktariciEklentisi(): Plugin {
 export default defineConfig({
   plugins: [react(), appShell(), odaAktariciEklentisi()],
   define: { __APP_BUILD__: JSON.stringify(buildId()) },
+  // Görev YZ-ARKA-PLAN: yapay zekâ işçisi (`src/ui/yzIsci.ts`) veriyi tembel parçalarla yükler: ES modülü olarak derlenir.
+  worker: { format: 'es' },
   // Kuyruk 19C: harita/ altındaki kaynak görseller, önizlemeler ve prompt'lar derlemeye girmez (yalnızca public/ ve
   // içe aktarılan JSON); geliştirme sunucusu bunlar değişince yeniden yüklenmesin.
   server: { watch: { ignored: ['**/harita/*/gorsel/**', '**/harita/*/onizleme/**', '**/harita/*/prompt/**', '**/assets-ham/**'] } },
