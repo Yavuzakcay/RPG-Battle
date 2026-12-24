@@ -1,7 +1,9 @@
 /** Uygulama sınırları (tek yerde). */
 
-/** Partide ve kayıtlı karakter listesinde en fazla karakter sayısı. */
+/** Partide ve kadroda (Aktif) en fazla karakter sayısı. */
 export const MAX_PARTY = 6;
+/** Görev KADRO-YEDEK: kayıtlı karakter sayısı (Aktif + Yedek + Ölü). */
+export const MAX_ROSTER = 30;
 
 /** Özel canavarın saldırı alanında en fazla karakter. */
 export const CUSTOM_ATTACK_MAX = 300;

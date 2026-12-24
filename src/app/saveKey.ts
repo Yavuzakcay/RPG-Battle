@@ -62,3 +62,12 @@ export function savedBattleCheck(s: Store | null = store()): SaveCheck {
 export function clearSavedBattle(s: Pick<Storage, 'removeItem'> | null = typeof localStorage === 'undefined' ? null : localStorage): boolean {
   try { s?.removeItem(SAVE_KEY); return !!s; } catch { return false; }
 }
+
+/**
+ * Görev KADRO-YEDEK: kayıtlı savaş sürüyor mu (açılabilen ve bitmemiş kayıt). Kadro durumu savaş sürerken değişmez. Kayıt bir kez
+ * okunur: olay günlüğü büyük olabilir, çağıran sonucu saklar.
+ */
+export function savedBattleActive(s: Store | null = store()): boolean {
+  if (savedBattleCheck(s).durum !== 'tamam') return false;
+  try { return !(JSON.parse(s?.getItem(SAVE_KEY) ?? '') as { events: Array<{ type?: string }> }).events.some((e) => e.type === 'battle_finished'); } catch { return false; }
+}

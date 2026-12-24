@@ -6,6 +6,8 @@
  */
 import type { Alignment } from '../../rules/alignment';
 import type { SavedCharacter } from '../../rules/builder';
+import { currentStatus, type OlumKaydi } from '../../rules/characterRest';
+import { KADRO_DURUMLARI, kadroOf, kadroYaz, oldur, type KadroDurumu } from '../../rules/kadro';
 import { sirMi } from './cihaz';
 
 /** Alignment'ın başlangıç katkılarını belirleyen kâğıt alanları (alt sınıf değişince kural güncellemesi için). */
@@ -29,6 +31,9 @@ export interface UyelikKaydi {
   iletildi?: true;
   /** Süren üyelikte karakterin bu odadaki son Alignment'ı: kopya çekilip (ya da oda kapanıp) yeniden gönderilince başka yerde değişmiş değer geçmez. */
   deger?: UyelikDegeri;
+  /** Görev KADRO-YEDEK: karakterin bu odadaki son kadro durumu ve (ölüyse) ölüm kaydı; aynı amaçla. */
+  kadro?: KadroDurumu;
+  olum?: OlumKaydi;
 }
 
 export const UYELIK_AZAMI = 300;
@@ -51,6 +56,21 @@ export function degerKarakteri(c: SavedCharacter, d: UyelikDegeri): SavedCharact
   return { ...c, sheet: { ...sheet, ...d.kaynak } as unknown as SavedCharacter['sheet'], hizalanma: d.hizalanma };
 }
 
+/** Görev KADRO-YEDEK: kopyanın kadro durumu deftere. */
+export function kadroIsle(x: UyelikKaydi, c: SavedCharacter): UyelikKaydi {
+  const { olum: _o, ...r } = x;
+  return { ...r, kadro: kadroOf(c), ...(c.status?.dead && c.status.olum ? { olum: c.status.olum } : {}) };
+}
+/**
+ * Yeniden gönderilen kopyanın kadro durumu odadaki son değerden (başka odada ya da oda dışında değişmiş olabilir). Odada ölen
+ * karakter yalnız o odanın Game Master'ıyla döner; başka yerde ölen karakter ölü kalır.
+ */
+export function kadroKarakteri(c: SavedCharacter, x: UyelikKaydi | undefined, zaman: string): SavedCharacter {
+  if (!x?.kadro || c.status?.dead) return c;
+  return x.kadro === 'olu' ? oldur(c, currentStatus(c.sheet, c.status), x.olum ?? { zaman, neden: 'savas' }) : kadroYaz(c, x.kadro === 'yedek');
+}
+const olumMi = (v: unknown): v is OlumKaydi => nesne(v) && s(v.zaman) && s(v.neden);
+
 export function uyelikNormal(v: unknown): UyelikKaydi[] {
   if (!Array.isArray(v)) return [];
   const out: UyelikKaydi[] = [];
@@ -60,6 +80,7 @@ export function uyelikNormal(v: unknown): UyelikKaydi[] {
       no: x.no, karakterId: x.karakterId, karakterAd: s(x.karakterAd) ? x.karakterAd.slice(0, 60) : '?', uyeId: s(x.uyeId) ? x.uyeId : '', uyeAd: s(x.uyeAd) ? x.uyeAd.slice(0, 40) : '?',
       ...(s(x.oyuncuId) ? { oyuncuId: x.oyuncuId } : {}), zaman: s(x.zaman) ? x.zaman : '', ...(s(x.atildi) ? { atildi: x.atildi } : {}), ...(x.iletildi === true ? { iletildi: true as const } : {}),
       ...(!s(x.atildi) && degerMi(x.deger) ? { deger: x.deger } : {}),
+      ...(!s(x.atildi) && KADRO_DURUMLARI.includes(x.kadro as KadroDurumu) ? { kadro: x.kadro as KadroDurumu, ...(olumMi(x.olum) ? { olum: x.olum } : {}) } : {}),
     });
   }
   return uyelikKirp(out);
@@ -78,8 +99,9 @@ export function uyelikBirlestir(...defterler: Array<readonly UyelikKaydi[] | und
   const m = new Map<string, UyelikKaydi>();
   for (const x of defterler.flatMap((d) => d ?? [])) {
     const o = m.get(x.no), atildi = o?.atildi ?? x.atildi;
-    const { deger, ...r } = { ...o, ...x };
-    m.set(x.no, { ...r, ...(atildi ? { atildi } : deger ? { deger } : {}), ...(o?.iletildi || x.iletildi ? { iletildi: true as const } : {}) });
+    const { deger, kadro: _k, olum: _o, ...r } = { ...o, ...x }, kad = x.kadro ? x : o;
+    const surer = { ...(deger ? { deger } : {}), ...(kad?.kadro ? { kadro: kad.kadro, ...(kad.olum ? { olum: kad.olum } : {}) } : {}) };
+    m.set(x.no, { ...r, ...(atildi ? { atildi } : surer), ...(o?.iletildi || x.iletildi ? { iletildi: true as const } : {}) });
   }
   return uyelikKirp([...m.values()]);
 }
@@ -90,7 +112,7 @@ export const bekleyenAtilanlar = (d: readonly UyelikKaydi[]): UyelikKaydi[] => d
 
 /** Verilen numaraların üyeliği biter. */
 export const uyelikBitir = (d: readonly UyelikKaydi[], nolar: ReadonlySet<string>, zaman: string, iletildi = false): UyelikKaydi[] =>
-  d.map((x) => { if (!nolar.has(x.no)) return x; const { deger: _d, ...r } = x; return { ...r, atildi: x.atildi ?? zaman, ...(iletildi ? { iletildi: true as const } : {}) }; });
+  d.map((x) => { if (!nolar.has(x.no)) return x; const { deger: _d, kadro: _k, olum: _o, ...r } = x; return { ...r, atildi: x.atildi ?? zaman, ...(iletildi ? { iletildi: true as const } : {}) }; });
 
 /** Süren üyelikler oyuncu başına (kampanya kimliği, yoksa istemci kimliği). */
 export function uyelikGruplari(d: readonly UyelikKaydi[]): Array<{ anahtar: string; ad: string; kayitlar: UyelikKaydi[] }> {

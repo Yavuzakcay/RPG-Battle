@@ -23,6 +23,20 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - `check:harita` gibi önce sayılmayan bir ısınma sayfası açılır, ilk sayfa açılışlarının sınırı 90 sn'dir. Ses kontrollerinin kendi süreleri değişmedi. Önbellek silinmiş hâlde 15/15, 84 sn.
 
 **Doğrulama (üç iş):** typecheck ve build temiz (ana parça 468,71 kB / 500); ilgili 201 dosya, 3844 test; regresyon ve sürüm testleri 9 dosya, 99 test; `check:ses` 15/15; `check:harita` atlandı (ilgisiz).
+## KADRO-YEDEK: karakter kadrosu Aktif / Yedek / Ölü (2026-12-24; kural, kayıt ve oda protokolü sürümü değişmedi)
+
+- **Sınır** (kullanıcı kararı): Aktif en çok 6, toplam kayıt en çok 30. Yedek ve Ölü 6'ya sayılmaz. Kadro doluyken oluşturulan ya da içe aktarılan karakter Yedek'e yazılır.
+- **Tek ölüm kaynağı** kâğıttaki `dead`; Yedek ayrı bir işaret. İşareti olmayan eski kayıt Aktif, ölü olan eski kayıt Ölü sekmesinde ("nasıl öldüğü bilinmiyor").
+- **Ölüm kaydı:** savaş günlüğünden tarih, harita, tur, öldüren ve kullandığı eylem. Moral ölümü ve Serüven/Yolculuk ölümü ayrı yazılır. Ölü kâğıt salt okunur: düzenleme, not ve dinlenme yok; silme onaylı.
+- **Geri dönüş** her yoldan Yedek'e. "Geri getir" 1 HP verir (SRD'nin en küçük diriltmesi; Moral kuralı kapsamındaysa Moral 1). Eski "Diriltildi say" düğmesi karakteri tam dinlenmiş sayıyordu, kalktı.
+- **Savaş kilidi:** bitmemiş kayıtlı savaş varken durum değişmez. Kayıtlı savaşı artık oynamayacak oyuncu kilitli kalmasın diye listede onaylı "Kayıtlı savaşı bırak" var.
+- **Odada** yalnız Game Master (kurulumda "Kadro" katı); kilit Alignment ile aynı üyeliğe bağlı. Oda son durumu kendi defterinde tutar: başka odada diriltilen karakter ilk odada Ölü kalır.
+- **Aktif taşarsa** (Game Master odada yedinciyi kadroya aldı): yeni Aktif olan kalır, oyuncunun listesinin sonundaki odasız Aktif karakter Yedek'e geçer ve bildirilir. Odadaki karaktere dokunulmaz.
+- **Partiye yalnız Aktif girer** (Hızlı savaş, oda, Yolculuk, Serüven). Oyuncu Yedek ya da Ölü karakterini de odaya gönderebilir; Game Master oradan yönetir. Yedek düzenlenir ve dinlenir; "Herkes dinlensin" yalnız Aktif.
+- **Serüven ve Yolculuk'tan** kadroya yalnız ölüm ve diriliş geçer; HP, seviye ve eşya bugünkü gibi yolculuk kaydında kalır.
+- **Ek:** metin tablosunda adı olmayan dört haritaya (Çöl, Ejder Mezarı, Kadim Açıklık, Büyük Mağara) iki dilde ad ve kısa açıklama yazıldı; ölüm satırı ve seçici kullanıyor.
+- Test güncellemesi: `ck1.test.tsx` içe aktarmanın 6 kayıtta dolmasını bekliyordu; istenen sınır 30.
+- **Doğrulama:** typecheck ve build temiz (ana parça 477,53 kB); dokunulan ve ilgili 494 test, `scripts/kadro-e2e.mjs`, `check:harita` 166/166. `check:ses` atlandı (ilgisiz); tam `npm test` çalıştırılmadı.
 
 ## OZGUR-UYE: ayakta ve özgür üyesi kalmayan taraf yenilir (2026-12-23; kural sürümü 177, kayıt sürümü 44 aynı)
 
@@ -46,6 +60,7 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Kurtarmayı bu tur kaçırmış saldıran** aynı korunana hasarsız büyü yapabilir.
 - **Sürüm numarası:** 176 Malek işine ayrılmış, bu yüzden 177. 176 ve altı aynen; Çöl, Kale, Mağara, Orman'da 160–175 imzaları (5 ft ve 3 ft, 128 imza) altınla aynı.
 - **Ölçüm:** sıradan 60 savaşın 60'ı 175 ile aynı; Fettan 30 savaşta fark yok (parti 10, bitmeyen 0).
+
 ## HIZALANMA-DUZENLE: Alignment kilidi oda üyeliğine bağlı (2026-12-24; oda protokolü 7 → 8, kural ve kayıt sürümü değişmedi)
 
 - **Kilit bağlantıya değil üyeliğe bağlı** (kullanıcı kararı): karakter odaya gönderilince üye olur, oyuncu Alignment'ı değiştiremez. Bağlantıyı kesmek, uygulamayı kapatmak, "Geri al", odanın kapanması kilidi

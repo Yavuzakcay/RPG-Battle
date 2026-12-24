@@ -3,7 +3,7 @@ import { describe, expect, it, beforeEach } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { createElement } from 'react';
 import { CHARACTER_SAVE_VERSION, loadCharacters, saveCharacters } from '../app/storage';
-import { MAX_PARTY } from '../app/limits';
+import { MAX_PARTY, MAX_ROSTER } from '../app/limits';
 import { newCharacter, savableCharacter, type SavedCharacter } from '../rules/builder';
 import { STORY_MAX, cleanStory, filledStory, hasStory } from '../rules/story';
 import { deriveStats } from '../rules/stats';
@@ -163,7 +163,7 @@ describe('CK1 JSON dışa/içe aktarma', () => {
     expect(parseCharacterFile(JSON.stringify({ format: 'dice-and-hex-karakter', surum: 1, karakter: { id: 'x', sheet: { name: 3 } } }))).toEqual({ ok: false, error: 'fields' });
     for (const e of ['json', 'format', 'version', 'fields']) expect(t().sheet.importErrors[e]).toBeTruthy();
   });
-  it('çakışan kimlik: kopya olarak ekle (yeni kimlik); kopya istenmezse dup; parti dolu', () => {
+  it('çakışan kimlik: kopya olarak ekle (yeni kimlik); kopya istenmezse dup; liste dolu; kadro doluysa Yedek\'e', () => {
     const { fighter, wizard } = chars();
     let n = 0;
     const id = () => `yeni${++n}`;
@@ -172,7 +172,12 @@ describe('CK1 JSON dışa/içe aktarma', () => {
     expect(copy.ok && copy.list.map((x) => x.id)).toEqual([fighter.id, 'yeni1']);
     const fresh = addImported([fighter], wizard, false, id);
     expect(fresh.ok && fresh.list).toHaveLength(2);
-    const full = Array.from({ length: MAX_PARTY }, (_, i) => ({ ...fighter, id: `k${i}` }));
+    // Görev KADRO-YEDEK: sınır toplam kayıtta (30); Aktif doluysa (6) eklenen karakter Yedek'e geçer.
+    const kadro = Array.from({ length: MAX_PARTY }, (_, i) => ({ ...fighter, id: `k${i}` }));
+    const yedege = addImported(kadro, wizard, false, id);
+    expect(yedege.ok && yedege.added.kadro).toBe('yedek');
+    expect(fresh.ok && fresh.added.kadro).toBeUndefined();
+    const full = Array.from({ length: MAX_ROSTER }, (_, i) => ({ ...fighter, id: `k${i}` }));
     expect(addImported(full, wizard, false, id)).toEqual({ ok: false, error: 'full' });
     expect(addImported(full, fighter, true, id)).toEqual({ ok: false, error: 'full' });
   });
