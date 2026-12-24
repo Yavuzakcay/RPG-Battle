@@ -91,6 +91,8 @@ async function sahne(t, ad, fn) {
       await s.tikla(n.x, n.y);
     },
     ac: async (secici = '[data-testid="home-resume"]') => { await s.git(sv.url); if (secici) await gor(secici); },
+    /** Arkada inen parçalar bitsin: yayın değişince yalnız denenen ekranın parçası düşsün (öbür hâli `yaris` sahnesi). */
+    durul: async () => { const say = () => Object.values(sv.d.istek).reduce((a, b) => a + b, 0); for (let n = -1, i = 0; n !== say() && i < 20; i++) { n = say(); await bekle(1000); } },
     resim: async (x) => { if (EKRAN) { await bekle(400); await s.ekran(path.join(EKRAN, `yayin-${x}.png`)); } },
   };
   const z = Date.now();
@@ -128,6 +130,7 @@ const SAHNELER = {
   },
   async yeniEkran(y) {
     await y.ac();
+    await y.durul();
     y.d.yeni = true;
     await y.dokun('[data-testid="home-dex"]');
     await y.gor('.dex, .dexbook, .dex-screen, [class^="dex"]');
@@ -248,6 +251,7 @@ const SAHNELER = {
     await tekBasistaCikar('çökmeden sonra');
     // Yeni yayında yenilenip açılan ekran: geri ana ekrana, bir geri daha dışarı.
     await basla();
+    await y.durul();
     y.d.yeni = true;
     const once = y.d.sayfa;
     await y.tikla('[data-testid="home-dex"]');
@@ -265,6 +269,7 @@ const SAHNELER = {
     const tur = await secili();
     await y.tikla('button', 'Ayrıntılı düzenle');
     await y.dokun('.wiz-step:last-of-type');
+    await y.durul();
     y.d.yeni = true;
     await y.tikla('.wiz-nav button', 'Karakter kâğıdı');
     for (let i = 0; i < 100 && y.d.sayfa < 2; i++) await bekle(100);
