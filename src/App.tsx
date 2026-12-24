@@ -63,6 +63,8 @@ const JourneyScreen = lazy(() => (SERUVEN_AVAILABLE ? import('./screens/JourneyS
 // Kuyruk 31: Serüven (kıta sayfaları) ayrı parça.
 const SeruvenScreen = lazy(() => (SERUVEN_AVAILABLE ? import('./screens/SeruvenScreen').then((m) => ({ default: m.SeruvenScreen })) : kapali()));
 // K46: Harita Keşfi (`#dunya`): dünya haritası sissiz, Game Master ve geliştirme için (ayrı tembel parça).
+// Görev AKIN: savaş zinciri (Game Master'sız; APK'da da açık, Serüven bayrağına bağlı değil).
+const AkinScreen = lazy(() => import('./screens/AkinScreen').then((m) => ({ default: m.AkinScreen })));
 const Dungeondex = lazy(() => import('./screens/Dungeondex').then((m) => ({ default: m.Dungeondex })));
 const WorldMapViewer = lazy(() => (SERUVEN_AVAILABLE ? import('./ui/world/WorldMapViewer') : kapali()));
 // Görsel envanter galerisi (`#galeri`; geliştirici aracı, Ayarlar ▸ Gelişmiş ▸ Geliştirici): ayrı tembel parça.
@@ -76,9 +78,10 @@ type Screen =
   | { name: 'notes'; character: SavedCharacter }
   | { name: 'oda'; roomId?: string }
   | { name: 'katil'; roomId?: string }
-  | { name: 'battle'; session: Session; restored?: boolean; journey?: boolean; seruven?: string; mapFilter?: string; /** Görev OD1: odadan kurulan savaş (oda kimliği). */ oda?: string; /** Görev OD1B: kayıttan devam eden savaşın HP görünürlüğü. */ hp?: HpVis; /** Görev OD1C: haritada tamamlanacak bekleyen hedefler. */ goalDraft?: GoalsDraft; /** Görev ODA-1: çevrimiçi odada salt izleme. */ watch?: SessionWatch }
+  | { name: 'battle'; session: Session; restored?: boolean; journey?: boolean; seruven?: string; mapFilter?: string; /** Görev OD1: odadan kurulan savaş (oda kimliği). */ oda?: string; /** Görev OD1B: kayıttan devam eden savaşın HP görünürlüğü. */ hp?: HpVis; /** Görev OD1C: haritada tamamlanacak bekleyen hedefler. */ goalDraft?: GoalsDraft; /** Görev ODA-1: çevrimiçi odada salt izleme. */ watch?: SessionWatch; /** Görev AKIN: koşunun savaşı (kendi kaydı, Game Master araçları yok). */ akin?: true }
   | { name: 'seruven'; result?: { final: BattleState; node: string } | null }
   | { name: 'journey'; result?: BattleState | null; preset?: string }
+  | { name: 'akin'; /** Savaş ekranından dönen oturum. */ donen?: Session }
   | { name: 'status' }
   | { name: 'settings' }
   | { name: 'dex' };
@@ -175,7 +178,7 @@ function Loading(props: { error: string | null; text?: string }) {
 }
 
 function Screens({ screen, setScreen }: { screen: Screen; setScreen: (s: Screen) => void }) {
-  const data = useMonsters(screen.name === 'gm' || screen.name === 'oda' || screen.name === 'battle' || screen.name === 'journey' || screen.name === 'seruven');
+  const data = useMonsters(screen.name === 'gm' || screen.name === 'oda' || screen.name === 'battle' || screen.name === 'journey' || screen.name === 'seruven' || screen.name === 'akin');
   const classInfo = useClassData();
   // Görev OD1: oda kuralları yalnız oda ekranlarında ve odadan kurulan savaşta etkin; başka yerde genel (cihaz) ayarlar.
   setBattleHpVis(screen.name === 'battle' ? screen.hp ?? null : null);
@@ -262,6 +265,7 @@ function Screens({ screen, setScreen }: { screen: Screen; setScreen: (s: Screen)
   switch (screen.name) {
     case 'home':
       return <Home onPlayer={() => setScreen({ name: 'player' })} onGm={() => setScreen({ name: 'gm' })} onRoomCreate={() => setScreen({ name: 'oda' })} onRoomJoin={() => setScreen({ name: 'katil' })}
+        onAkin={() => setScreen({ name: 'akin' })}
         onStatus={() => setScreen({ name: 'status' })} onSettings={() => setScreen({ name: 'settings' })} resumeError={resumeError}
         saveProblem={saveProblem} onDeleteSave={() => { clearSavedBattle(); setResumeError(null); setSaveTick((n) => n + 1); }}
         {...(journeyEnabled() ? { onJourney: () => setScreen({ name: 'journey' }) } : {})}
@@ -335,6 +339,8 @@ function Screens({ screen, setScreen }: { screen: Screen; setScreen: (s: Screen)
         return <Battle initial={screen.session} restored={false} exitLabel={t().seruven.title} mapFilter={screen.mapFilter}
           onExit={(final) => setScreen({ name: 'seruven', result: final && (final.status === 'finished' || node.startsWith('link:') || node.startsWith('yer:') || node.startsWith('hapis:')) ? { final, node } : null })} />;
       }
+      // Görev AKIN: savaş koşuya döner; asıl karakterlere yazılmaz.
+      if (screen.akin) return <Battle initial={screen.session} restored={screen.restored === true} exitLabel={t().akin.title} solo onExit={(_son, _olaylar, oturum) => setScreen({ name: 'akin', ...(oturum ? { donen: oturum } : {}) })} />;
       if (screen.watch) return <Battle initial={screen.session} watch={screen.watch} restored onExit={() => setScreen({ name: 'katil' })} />;
       if (screen.journey) return <Battle initial={screen.session} restored={false} exitLabel={t().journey.title}
         onExit={(final) => setScreen({ name: 'journey', result: final?.status === 'finished' ? final : null })} />;
@@ -364,6 +370,10 @@ function Screens({ screen, setScreen }: { screen: Screen; setScreen: (s: Screen)
       if (!data.ready) return <Loading error={data.error} />;
       return <SeruvenScreen characters={characters} onBack={home} onParti={partiKadrosu} result={screen.result ?? null}
         onResultUsed={() => setScreen({ name: 'seruven' })} onBattle={(session, node, mapFilter) => setScreen({ name: 'battle', session, seruven: node, ...(mapFilter ? { mapFilter } : {}) })} />;
+    case 'akin':
+      if (!data.ready) return <Loading error={data.error} />;
+      return <AkinScreen characters={characters} onBack={home} donen={screen.donen ?? null} onUpdateCharacters={store}
+        onBattle={(session, restored) => setScreen({ name: 'battle', session, akin: true, restored })} />;
     case 'status':
       return <StatusScreen onBack={home} />;
     case 'settings':
