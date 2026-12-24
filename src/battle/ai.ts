@@ -178,6 +178,7 @@ import { sarjBekler } from './nefesKip';
 import { sheetFoe } from './create';
 import { yz121On } from './yz121Surum';
 import { kenarMi, yeniOzel } from './yeniImzaCore';
+import { SAVUNMA, sakinCuggul } from './cuggulCore';
 import { temizlikOn } from './temizlikSurum';
 import { cmpCode } from '../rules/order';
 import { areaNeedsSight } from './seenTargets';
@@ -2417,6 +2418,9 @@ function kararVer(state: BattleState): Command {
   if (birak) return birak;
   const fake = fakeFriendStep(state, actor);
   if (fake) return fake;
+  // Görev CUGGUL-KAYIT (181+): sakin Cuggul saldırmaz, uzaklaşır; sıkıştıysa (null) alttaki olağan kararla savunur.
+  const sakin = cuggulAdimi(state, actor);
+  if (sakin) return sakin;
   // Görev YAKINDA-SIFIR Tur 7 (136+): Kidnap: kaçırıcı masumu yakalar, harita kenarına taşır ve orada turunu bitirir.
   const kidnap = kidnapStep(state, actor);
   if (kidnap) return kidnap;
@@ -3496,6 +3500,42 @@ function fakeFriendStep(state: BattleState, actor: Combatant): Command | null {
   const size = { cols: state.map.tiles[0]?.length ?? 0, rows: state.map.tiles.length };
   return moveToward(state, actor, neighbors(src.pos, size), undefined, yaratiga169(state, actor, [src])) ?? end;
 }
+
+/**
+ * Görev CUGGUL-KAYIT (181+): sakin Cuggul'un turu. `kacFt` içinde gördüğü düşman yoksa bekler. Varsa (bitişikse önce Disengage) en
+ * uzağa yürür; bu tur yürüdü ve hâlâ yakınsa Dash ile sürdürür. Kaçacak daha uzak yeri olmayan ve yerinden vurabileceği düşman olan
+ * Cuggul sıkışmıştır: null (olağan karar; saldırısı ağını uyandırır, `cuggul.ts`). Vuramıyorsa Dodge. Kök yerini tutar (`bolgeSavun`). Sakin Cuggul değilse null.
+ */
+function cuggulAdimi(state: BattleState, actor: Combatant): Command | null {
+  const y = sakinCuggul(state, actor);
+  if (!y || !actor.pos || !state.map) return null;
+  const end: Command = { type: 'end_turn', actorId: actor.id };
+  const foes = foesOf(state, actor).filter((f) => f.pos);
+  const uzak = (h: Offset): number => Math.min(...foes.map((f) => hexToFt(uzak166(state, { ...actor, pos: h }, f), state)));
+  const simdi = foes.length ? uzak(actor.pos) : Infinity;
+  if (simdi > (y.bolgeFt ?? y.kacFt)) return end;
+  const olur = (cmd: Command): Command | null => (!actor.economy.action && tryCmd(state, actor, cmd).ok ? cmd : null);
+  if (y.bolgeFt !== undefined) return bolgeSavun(state, actor) ?? olur({ type: 'dodge', actorId: actor.id }) ?? end;
+  const yerler = reachable(state, actor).map((s) => ({ s, ft: uzak(s.to) })).filter(({ s, ft }) => s.kind === 'move' && ft > simdi && risk(state, actor, s.to) < 50)
+    .sort((a, b) => b.ft - a.ft || a.s.cost - b.s.cost).map(({ s }) => s);
+  const git = firstMove(state, actor, yerler);
+  if (git) return (foes.some((f) => gap(state, f, actor) <= adjacentHexes(state)) && !actor.economy.disengaged ? olur({ type: 'disengage', actorId: actor.id }) : null) ?? git;
+  if (actor.movementUsed > 0) return olur({ type: 'dash', actorId: actor.id }) ?? end;
+  const vurusFt = Math.max(...actor.attacks.map((a) => (a.area ? a.area.sizeFt : a.reachFt ?? 5)));
+  return simdi <= vurusFt && !actor.economy.action ? null : olur({ type: 'dodge', actorId: actor.id }) ?? end;
+}
+
+/**
+ * Kök Cuggulu (`bolgeFt`): bölgesine giren düşmana olağan kararın saldırısı, ama yerinden kıpırdamadan (karar, hareketi bitmiş ve
+ * savunmadaki kendisiyle verilir). Olağan karar saldırı değilse null.
+ */
+function bolgeSavun(state: BattleState, actor: Combatant): Command | null {
+  if (actor.conditions.includes('Prone') && standUpProblem(actor, state) === null) return { type: 'stand_up', actorId: actor.id };
+  const yerinde: Combatant = { ...actor, movementUsed: 999, effects: [...(actor.effects ?? []), { id: SAVUNMA, name: SAVUNMA, sourceId: actor.id }] };
+  const cmd = kararVer({ ...state, combatants: { ...state.combatants, [actor.id]: yerinde } });
+  return SALDIRI_KOMUTU.has(cmd.type) && tryCmd(state, actor, cmd).ok ? cmd : null;
+}
+const SALDIRI_KOMUTU = new Set<Command['type']>(['monster_attack', 'multiattack']);
 
 /** MESAFE-GOVDE-3 (169+ ince ızgara): `moveToward` ölçüsü gövdeden (yaratıklara / nesneye); kapı kapalıysa yok (çapa ölçüsü). */
 const yaratiga169 = (state: BattleState, actor: Combatant, hedef: Combatant[]): ((h: Offset) => number) | undefined =>
