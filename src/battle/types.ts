@@ -827,6 +827,13 @@ export interface SummonInfo {
   mount?: MountRule;
   /** Kuyruk MB7 (70+): hasar alınca kaybolur (Phantom Steed). */
   endsOnDamage?: true;
+  /**
+   * Görev MALEK-CAGIRMA (185+, `cagirma.ts`): boss profilinin çağırdığı yaratığın belirdiği savaş turu. O tur oynamaz (`common.ts`
+   * `nextActor`); çağıran 0 HP'ye düşünce ya da ölünce kaybolur (`summonCleanup`). Ruh değil, gövdeli: jeton rengi değişmez.
+   */
+  bekle?: number;
+  /** Görev MALEK-CAGIRMA (185+): yapay zekâsı sade (birim kaydı `basitYz`; `ai.ts` `basitAdim`): en yakın düşmana yürü, vur. */
+  basit?: true;
   gone?: boolean;
 }
 
@@ -922,6 +929,8 @@ export interface Avatar {
   ring?: string;
   /** MUHUR-OLCEK: jetonun görsel ölçeği (boyut sınıfı ölçeğinin yerine; `Monster.jetonOlcek`). Yalnız çizim; mekanik tek altıgen. */
   scale?: number;
+  /** Görev MALEK-CAGIRMA: yarı saydam jeton (0–1; Çekirdek Yankısı). Yalnız çizim. */
+  opacity?: number;
 }
 
 /** Savaştaki bir yaratık (karakter veya düşman). */

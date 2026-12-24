@@ -1800,6 +1800,12 @@ input[type="range"]:disabled { accent-color: var(--off); }
 .spell-comps .comp-note { flex-basis: 100%; font-weight: 400; color: inherit; opacity: 0.85; }
 .spell-comps .comp-note.hot { font-weight: 700; }
 
+/* Görev MALEK-CAGIRMA: boss çağırmasının belirme yerleri (bir tur kala) ve boss kartındaki yaklaşan dalga. */
+.cagri-yer { pointer-events: none; }
+.cagri-yer polygon { fill: #ff7a1a; fill-opacity: 0.2; stroke: #ff9a3c; stroke-width: 4; stroke-dasharray: 12 8; }
+.cagri-yer circle { fill: none; stroke: #ffd08a; stroke-width: 4; }
+.goals-strip .goal.cagri-yakin { color: #ffb45c; font-weight: 700; }
+
 /* Görev OD1C: hedeflerde haritadan seçim. Turuncu = seçili/işaretli (SD10); eylem düğmeleri turkuaz. */
 .goal-pick-hex { fill: var(--sel); fill-opacity: 0.38; stroke: var(--sel); stroke-width: 5; pointer-events: none; }
 .goal-pick-mark { fill: #fff; font-size: 26px; font-weight: 700; paint-order: stroke; stroke: #000; stroke-width: 3px; pointer-events: none; }

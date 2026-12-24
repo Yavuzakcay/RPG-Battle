@@ -148,6 +148,8 @@ const cutsRegen = (type: string | undefined): boolean => type === 'fire' || type
 const regenCuttable = (t: Combatant): boolean => t.regeneration > 0 && t.regenAtesAsit !== false;
 import { resourceLeft, type AttackOption, type BattleState, type Combatant, type Command, type CommandContext, type CunningOption } from './types';
 import { climbs, fliesOrHovers, flySpeed, groundBound, isAirborne } from './flight';
+import { suzulmeKotuYerde, suzulmeYasak } from './suzulme';
+import { bossSuzulur, KANAT_ID } from './suzulmeCore';
 import { altitudeCapFt, altitudeOf, climbCapFt, climbingAloft, wallHex } from './altitude';
 import { legendaryOf } from './boss';
 import { bodyAt, bodyOf, gap, gapAt, gapFromAt, isMultiHex, touchesHexes } from './body';
@@ -231,9 +233,14 @@ const tryCmd = (state: BattleState, actor: Combatant, cmd: Command, suz: { alan?
   }
   // Görev YZ-DUVAR-ZAMAN (176+, boss profilli kâğıt): durmuş zamanda (son ek tur hariç) Time Stop'u bozan komut geçersiz.
   if (r.ok && state.timeStop && zamaniBozar(state, actor, r.events)) r = { ok: false, error: 'yz176' };
+  // Görev MALEK-CAGIRMA (185+): süzülen boss kendi hareketiyle lav, uçurum, asit üstünde ya da partinin ulaşamadığı yerde durmaz.
+  if (r.ok && bossSuzulur(actor) && suzulmeDurak(state, actor, r.state.combatants[actor.id]?.pos ?? null)) r = { ok: false, error: 'yz185' };
   m.set(k, r);
   return r;
 };
+/** Hamle süzülen bossu yasak bir yere mi taşıyor (zaten kötü zemindeyse çıkışı kısıtlanmaz). */
+const suzulmeDurak = (state: BattleState, actor: Combatant, to: Offset | null): boolean =>
+  !!to && !!actor.pos && (to.col !== actor.pos.col || to.row !== actor.pos.row) && !suzulmeKotuYerde(state, actor) && suzulmeYasak(state, actor, to);
 const TABAN_DESTEK = 'Yapay zekâ: saldırabilecekken dostuna destek yok.';
 /** Komut dostunu (kendisi dışında) hedefleyen büyü, özellik, eşya ya da Yardım mı ve boss bu tur bir düşmana erişebiliyor mu. */
 function tabanDestek(state: BattleState, actor: Combatant, cmd: Command): boolean {
@@ -1855,6 +1862,8 @@ function reachableUncached(state: BattleState, actor: Combatant): Spot[] {
     // Kuyruk MB5 (73+): gövdesi sığmayan çapa (dar geçit, gövde altıgeninde dost) aday sayılmaz; motor zaten reddederdi.
     if (bodyUnfit(state, actor, to)) continue;
     if (izde(actor, to)) continue;
+    // Görev MALEK-CAGIRMA (185+): süzülen boss lavın, uçurumun, asidin üstünde ya da partinin ulaşamadığı yerde durmaz.
+    if (bossSuzulur(actor) && suzulmeYasak(state, actor, to)) continue;
     out.push({ to, cost, kind: 'move' });
   }
   kenarBedeli(state, actor, size, budget, out);
@@ -1862,6 +1871,8 @@ function reachableUncached(state: BattleState, actor: Combatant): Spot[] {
   // Kuyruk K73e (sürüm 65+): batıkken ve yer altındayken atlama adayı yok (motor batık atlamada varış hücresini denetlemiyor:
   // aynı −5 ft hücreye iniş; K73E-DENETIM.md).
   if (k73eOn(state) && (actor.burrowed || submerged(state, actor))) return out;
+  // MALEK-CAGIRMA (YZ süresi): sade birim yalnız yürür.
+  if (actor.summon?.basit) return out;
   // MAHSER-YOL-A PR2b (YZ süresi): uçan tabanlı boss atlamaz.
   if (actor.tabanId && flySpeed(actor) > 0) return out;
   return [...out, ...jumps(state, actor).filter((j) => !walk.has(hexKey(j.to)) && !izde(actor, j.to))];
@@ -1982,7 +1993,9 @@ function strikeAt(state: BattleState, actor: Combatant): ((h: Offset, ft: number
  * Hava yeri kararını kim kullanır: 61 ve altında yalnız düşman (çağrı hariç); Kuyruk K73a (sürüm 62+) parti ve çağrılan
  * uçan da (yakın dövüşçü uçan hedefe iner, yaklaşamayan seyir düzeyinde uçar).
  */
-const airSide = (state: BattleState, actor: Combatant): boolean => (actor.side === 'enemies' && !actor.summon) || k73aOn(state);
+const airSide = (state: BattleState, actor: Combatant): boolean => !yalnizSuzulur(actor) && ((actor.side === 'enemies' && !actor.summon) || k73aOn(state));
+/** Görev MALEK-CAGIRMA: yalnız süzülen boss (kendi turunda uçuşu yok): hava yeri aranmaz. */
+const yalnizSuzulur = (c: Combatant): boolean => bossSuzulur(c) && !c.effects?.some((e) => e.id === KANAT_ID);
 
 /** Yerdeki düşmanların boyunun hemen üstü (düşük düzey; en az 1). */
 const lowLevel = (state: BattleState, actor: Combatant): number =>
@@ -2040,7 +2053,7 @@ function cruiseMove(state: BattleState, actor: Combatant, near: (h: Offset) => n
     if (cost > budget) continue;
     const [col, row] = key.split(',').map(Number) as [number, number];
     const to = { col, row };
-    if (near(to) >= here || terrainAt(state, to).movement === 'blocked' || occupantAt(state, to, actor.id, band)) continue;
+    if (near(to) >= here || (bossSuzulur(actor) && suzulmeYasak(state, actor, to)) || terrainAt(state, to).movement === 'blocked' || occupantAt(state, to, actor.id, band)) continue;
     spots.push({ to, cost, kind: 'move', toFt: ft });
   }
   spots.sort((a, b) => near(a.to) - near(b.to) || a.cost - b.cost);
@@ -2454,7 +2467,8 @@ function kararVer(state: BattleState): Command {
   // Görev KARAR104-KALAN A7 (104+): bayılınca düşen kendi silahını yerden alır (turda serbest nesne etkileşimi).
   const dropped = ownDroppedNear(state, actor);
   if (dropped) { const pick: Command = { type: 'pick_up', actorId, objectId: dropped }; if (tryCmd(state, actor, pick).ok) return pick; }
-  const cmd0 = withMetamagic(state, actor, decide(state, actor, end), end);
+  // Görev MALEK-CAGIRMA (185+): Çekirdek Kulu gibi sade birim (`summon.basit`) kısa yoldan karar verir (telefonda karar süresi).
+  const cmd0 = withMetamagic(state, actor, basitAdim(state, actor, end) ?? decide(state, actor, end), end);
   // Kuyruk K73a (sürüm 62+): turu bitirmeden önce uçuşu bu tur bitenin (süre, zorunlu iniş) ya da konsantrasyonlu uçuşta canı
   // azalanın inişi (düşme riski yok).
   const cmd1 = cmd0.type === 'end_turn' && k73aOn(state) ? landCommand(state, actor) ?? cmd0 : cmd0;
@@ -2463,7 +2477,9 @@ function kararVer(state: BattleState): Command {
   // Görev KALAN100 (100+): yaklaşırken bütün hareketini harcamış, eylemi boş ve düşmana yetişemeyen yaratık Dash yapar.
   const cmd3 = cmd2.type === 'end_turn' && kalan100On(state) ? dashCommand(state, actor) ?? cmd2 : cmd2;
   // Görev ZIHIN-ATLAMA-2 (116): kendi saldırısından sonra (turu bitirecekken) zihin zincirini başlatır.
-  const cmd = cmd3.type === 'end_turn' ? mindJumpCommand(state, actor) ?? cmd3 : cmd3;
+  const cmd4 = cmd3.type === 'end_turn' ? mindJumpCommand(state, actor) ?? cmd3 : cmd3;
+  // Görev MALEK-CAGIRMA (185+): lav, uçurum ya da asit üstüne itilmiş süzülen boss turu bitirmeden çıkar.
+  const cmd = cmd4.type === 'end_turn' ? suzulmeCikis(state, actor) ?? cmd4 : cmd4;
   // Ejderhayı uyandırmaması gereken düşman: komut yine de uyandırıyorsa (gürültülü saldırı gibi) yapmaz.
   if (cmd.type !== 'end_turn' && mustNotWake(state, actor)) {
     const r = tryCmd(state, actor, cmd);
@@ -2606,6 +2622,23 @@ function withMetamagic0(state: BattleState, actor: Combatant, cmd: Command, end:
   return cmd;
 }
 
+/** Görev MALEK-CAGIRMA: süzülen boss kötü zeminin üstündeyse en yakın uygun yere; yetişemiyorsa ona en çok yaklaşan yere. */
+function suzulmeCikis(state: BattleState, actor: Combatant): Command | null {
+  if (!actor.pos || !state.map || !suzulmeKotuYerde(state, actor)) return null;
+  const size = { cols: state.map.tiles[0]?.length ?? 0, rows: state.map.tiles.length };
+  const budget = speedHexes(actor, state) - actor.movementUsed;
+  if (budget <= 0) return null;
+  const hepsi = [...costsFrom(actor.pos, size, moveCostFn(state, actor), budget * 4)]
+    .map(([key, cost]) => { const [col, row] = key.split(',').map(Number) as [number, number]; return { to: { col, row }, cost }; })
+    .filter((x) => x.cost > 0 && !occupantAt(state, x.to, actor.id) && terrainAt(state, x.to).movement !== 'deadly' && !bodyFitProblem(state, actor, x.to, [actor.id]));
+  const iyi = hepsi.filter((x) => !suzulmeYasak(state, actor, x.to)).sort((a, b) => a.cost - b.cost || a.to.row - b.to.row || a.to.col - b.to.col);
+  const hedef = iyi[0];
+  if (!hedef) return null;
+  const spots = hedef.cost <= budget ? iyi.filter((x) => x.cost <= budget)
+    : hepsi.filter((x) => x.cost <= budget && distance(x.to, hedef.to) < distance(actor.pos as Offset, hedef.to)).sort((a, b) => distance(a.to, hedef.to) - distance(b.to, hedef.to) || a.cost - b.cost);
+  return firstMove(state, actor, spots.slice(0, 6).map((x) => ({ ...x, kind: 'move' as const })));
+}
+
 /**
  * Kuyruk 33 (`bossFlight`, kural sürümü 11): efsanevi eylemli uçan boss eylemini harcadıktan sonra kalan hareketiyle
  * yerdeki düşmanların bitişiğinden kalkar: erişim dışı, tercihen lav üstü (uçan lava düşmez), en yakın düşmana 6 altıgen
@@ -2614,7 +2647,8 @@ function withMetamagic0(state: BattleState, actor: Combatant, cmd: Command, end:
 function bossFlightMove(state: BattleState, actor: Combatant): Command | null {
   if (!globalRule(state, 'bossFlight') || !actor.pos || !state.map || !isAirborne(actor) || !legendaryOf(state, actor)) return null;
   // Görev DUSMAN-KAGIT-2 (A): profilin YZ bayrağı (`yz.ucus: false` kapatır; canavar bosslarda profil yok).
-  if (actor.bossProfil?.yz?.ucus === false) return null;
+  // Görev MALEK-CAGIRMA (185+): süzülen boss turunu lav ya da uçurum üstünde bitirmez, vurup kaçmaz.
+  if (actor.bossProfil?.yz?.ucus === false || bossSuzulur(actor)) return null;
   if (!actor.economy.action || actor.economy.attacksLeft > 0) return null;
   const ground = foesOf(state, actor).filter((f) => f.pos && !isAirborne(f));
   if (!ground.length) return null;
@@ -3502,6 +3536,56 @@ function fakeFriendStep(state: BattleState, actor: Combatant): Command | null {
 }
 
 /**
+ * Görev MALEK-CAGIRMA (185+): sade birimin kararı (`summon.basit`; birim kaydı `basitYz`): menzilindeki en yakın düşmana vurur, menzilinde
+ * kimse yoksa en yakın düşmana yürür (yaklaşma yol mesafesiyle; Dash'i `dashCommand` ekler). Atlama, tırmanma, yer değiştirme, itme gibi
+ * adayları denemez. Hızı 0 (yakalanmış, ağa takılmış) ya da gördüğü düşman yoksa null: olağan karar.
+ */
+function basitAdim(state: BattleState, actor: Combatant, end: Command): Command | null {
+  if (!actor.summon?.basit || !actor.pos || !state.map) return null;
+  if (actor.conditions.includes('Prone') && standUpProblem(actor, state) === null) return { type: 'stand_up', actorId: actor.id };
+  const foes = foesOf(state, actor).filter((f) => f.pos).sort((a, b) => gapYz(state, actor, a) - gapYz(state, actor, b) || a.hp - b.hp);
+  if (!foes.length) return null;
+  const vurusFt = Math.max(...actor.attacks.map((a) => a.reachFt ?? 5));
+  const menzilde = (h: Offset, f: Combatant): boolean => hexToFt(gapFromSpot(state, actor, h, f), state) <= vurusFt || adjacentFt(gapFromSpot(state, actor, h, f), state);
+  const yakin = foes.filter((f) => menzilde(actor.pos as Offset, f));
+  if (yakin.length && actor.economy.action) return end;
+  for (const f of yakin) for (const cmd of monsterCommands(actor, f.id, true)) if (tryCmd(state, actor, cmd).ok) return cmd;
+  // Yanındaki ama vuramadığı (bağışık, tam siperde) düşman hedef sayılmaz.
+  const hedefler = foes.filter((f) => !yakin.includes(f));
+  if (!hedefler.length) return speedHexes(actor, state) <= 0 ? null : end;
+  if (speedHexes(actor, state) <= 0) return null;
+  const vurur = (h: Offset): boolean => hedefler.some((f) => menzilde(h, f));
+  const dene = (l: Spot[]): Command | null => {
+    const secilen: Spot[] = [];
+    for (const x of l) { if (risk(state, actor, x.to) < 50) secilen.push(x); if (secilen.length >= BASIT_YER) break; }
+    return firstMove(state, actor, secilen);
+  };
+  // Bu tur vurabileceği en yakın yer.
+  const yerler = reachable(state, actor);
+  const vurus = dene(yerler.filter((x) => vurur(x.to)).sort((a, b) => a.cost - b.cost));
+  if (vurus) return vurus;
+  // Yoksa vurabileceği en yakın yere giden yolun bu tur varılan en ileri altıgeni.
+  const size = { cols: state.map.tiles[0]?.length ?? 0, rows: state.map.tiles.length };
+  const cost = moveCostFn(state, actor), yol = costsFrom(actor.pos, size, cost);
+  const parse = (k: string): Offset => { const [c, r] = k.split(',').map(Number); return { col: c ?? 0, row: r ?? 0 }; };
+  const durulur = (h: Offset): boolean => !['deadly', 'blocked'].includes(terrainAt(state, h).movement) && !occupantAt(state, h, actor.id) && !bodyUnfit(state, actor, h);
+  let son: Offset | null = null, enAz = Infinity;
+  for (const [k, c] of yol) if (c > 0 && c < enAz && vurur(parse(k)) && durulur(parse(k))) { son = parse(k); enAz = c; }
+  const ileri: Spot[] = [];
+  for (let h = son; h && !sameHex(h, actor.pos);) {
+    const burada = h, c = yol.get(hexKey(h)) as number, s = yerler.find((x) => sameHex(x.to, burada));
+    if (s) ileri.push(s);
+    h = neighbors(burada, size).find((n) => { const p = yol.get(hexKey(n)), adim = p === undefined ? null : cost(burada, n); return adim !== null && Math.abs((p as number) + adim - c) < 1e-9; }) ?? null;
+  }
+  if (son) return dene(ileri) ?? end;
+  // Yürüme yolu yok (yarık, kapalı kapı): kuş uçuşu yaklaşır.
+  const duz = (h: Offset): number => Math.min(...hedefler.map((f) => gapFromSpot(state, actor, h, f))), simdi = duz(actor.pos);
+  return dene(yerler.filter((x) => duz(x.to) < simdi).sort((a, b) => duz(a.to) - duz(b.to) || a.cost - b.cost)) ?? end;
+}
+/** Sade birimin denediği en çok yer. */
+const BASIT_YER = 6;
+
+/**
  * Görev CUGGUL-KAYIT (181+): sakin Cuggul'un turu. `kacFt` içinde gördüğü düşman yoksa bekler. Varsa (bitişikse önce Disengage) en
  * uzağa yürür; bu tur yürüdü ve hâlâ yakınsa Dash ile sürdürür. Kaçacak daha uzak yeri olmayan ve yerinden vurabileceği düşman olan
  * Cuggul sıkışmıştır: null (olağan karar; saldırısı ağını uyandırır, `cuggul.ts`). Vuramıyorsa Dodge. Kök yerini tutar (`bolgeSavun`). Sakin Cuggul değilse null.
@@ -3783,7 +3867,7 @@ function rangedCommand(cmd: Command | null, state?: BattleState, actor?: Combata
  */
 function riseCommand(state: BattleState, actor: Combatant, now: Command | null, canAct: boolean): Command | null {
   // Kuyruk K73b (sürüm 63+, Görev 5): düşman tarafındaki uçan menzilli de (aynı parametreler).
-  if (!canAct || (actor.side !== 'party' && !k73bOn(state)) || actor.civilian || !actor.pos || !state.map || !canAirMove(state, actor) || !rangedCommand(now, state, actor)) return null;
+  if (!canAct || yalnizSuzulur(actor) || (actor.side !== 'party' && !k73bOn(state)) || actor.civilian || !actor.pos || !state.map || !canAirMove(state, actor) || !rangedCommand(now, state, actor)) return null;
   const foes = foesOf(state, actor);
   if (engaged(state, actor, foes)) return null;
   const ft = riseFt(state, actor, foes);
@@ -4170,6 +4254,8 @@ function perchContinue(state: BattleState, actor: Combatant): Command | null {
  * alçalır (düşme yüksekliği azalır).
  */
 function landCommand(state: BattleState, actor: Combatant): Command | null {
+  // Görev MALEK-CAGIRMA: süzülen boss tur sonunda kendiliğinden süzülme yüksekliğine iner (`suzulme.ts`).
+  if (bossSuzulur(actor)) return null;
   const to = landingWanted(state, actor);
   if (to === null) return null;
   const alt = altitudeOf(actor);

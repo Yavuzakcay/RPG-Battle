@@ -13,6 +13,7 @@
     { "yol": "groups[].hexes", "tur": "alan", "yurunur": true },
     { "yol": "groups[].route", "tur": "nokta", "yurunur": true },
     { "yol": "objects[].at", "tur": "nokta" },
+    { "yol": "belirme", "tur": "nokta", "yurunur": true },
     { "yol": "surfaces[].hexes", "tur": "alan" },
     { "yol": "dikey.odalar[].altigenler", "tur": "alan", "taban": 0 },
     { "yol": "dikey.tavanBolge[].dikdortgen", "tur": "kutu", "taban": 0 },

@@ -68,6 +68,8 @@ export const YENI_KAYNAK = 'yeni-1';
 export const FUZYON_KAYNAK = 'fuzyon';
 /** Görev CUGGUL-KAYIT: 9 kabile × 4 hâl (`data/canavarlar-cuggul.json`, `scripts/cuggul-canavarlar.mjs`). */
 export const CUGGUL_KAYNAK = 'cuggul';
+/** Görev MALEK-CAGIRMA: çekirdekten doğan yaratıklar (`data/canavarlar-cekirdek.json`); yalnız boss çağırmasıyla savaşa girer, seçicide yok. */
+export const CEKIRDEK_KAYNAK = 'cekirdek';
 /**
  * Görev FUZYON-EK-4: füzyon sayılan yeni yaratıklar (`data/canavarlar-yeni.json` `ebeveyn`; `loadMonsters` doldurur). Yalnız görünüm:
  * kaydın `kaynak`ı, türü ve statları aynı; motor ve biçim havuzu (`battle/fuzyonBicim.ts`) `FUZYON_KAYNAK`'a bakar, bunu okumaz.
@@ -105,7 +107,7 @@ export const monstersLoaded = () => monsters.length > 0;
 export function loadMonsters(): Promise<Monster[]> {
   monstersLoading ??= Promise.all([import('../../data/monsters.json'), import('../../data/attack-riders.json'), import('../../data/canavar-buyuleri.json'), import('../../data/bosslar-muhur.json'),
     import('../../data/canavarlar-kadim.json'), import('../../data/boss-denge-eski.json'), import('../../data/canavarlar-yeni.json'),
-    import('../../data/canavarlar-fuzyon.json'), import('../../data/gem-tam-eski.json'), import('../../data/canavarlar-cuggul.json')]).then(([m, r, sp, k, kd, be, yn, fz, ge, cg]) => {
+    import('../../data/canavarlar-fuzyon.json'), import('../../data/gem-tam-eski.json'), import('../../data/canavarlar-cuggul.json'), import('../../data/canavarlar-cekirdek.json')]).then(([m, r, sp, k, kd, be, yn, fz, ge, cg, ck]) => {
     Object.assign(gemTamEski, { canavarlar: (ge.default as unknown as typeof gemTamEski).canavarlar, efsanevi: (ge.default as unknown as typeof gemTamEski).efsanevi });
     Object.assign(bossDengeEski, { canavarlar: (be.default as unknown as typeof bossDengeEski).canavarlar, efsanevi: (be.default as unknown as typeof bossDengeEski).efsanevi });
     if (monsters.length === 0) monsters.push(...(m.default as Monster[]));
@@ -117,7 +119,7 @@ export function loadMonsters(): Promise<Monster[]> {
       // Görev KESIM-VE-EKLEME: yeni yaratıklar (`kaynak: yeni-1`) da aynı dizide; grup ve ortamları `katalogEnvs`'e.
       // Füzyon hayvanlar (`kaynak: fuzyon`, `data/canavarlar-fuzyon.json`) da; grupları "Füzyon".
       type Ek = { canavarlar: Monster[]; yer: Record<string, { tema: string; ortam: string[] }>; giris?: Record<string, string>; ebeveyn?: Record<string, unknown> };
-      const ekler = [yn.default as unknown as Ek, fz.default as unknown as Ek, cg.default as unknown as Ek];
+      const ekler = [yn.default as unknown as Ek, fz.default as unknown as Ek, cg.default as unknown as Ek, ck.default as unknown as Ek];
       for (const id of Object.keys(ekler[0]!.ebeveyn ?? {})) fuzyonEk.add(id);
       const list = [...(k.default as unknown as { canavarlar: Monster[] }).canavarlar, ...(kd.default as unknown as { canavarlar: Monster[] }).canavarlar,
         ...ekler.flatMap((e) => e.canavarlar)];

@@ -2,6 +2,35 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## MALEK-CAGIRMA: boss çağırması, süzülme, Çekirdek Kulu (2026-12-24; kural sürümü 185, kayıt sürümü 45 aynı)
+
+- **İstek:** mekanik donmasına kullanıcı onaylı istisna. İki yeni alan boss profilinde ve geneldir; kodda boss adı yok. Şema `harita/belgeler/BOSS-PROFIL-SEMA.md`.
+- **Çağırma (`cagirma`):** altı renkli Malek 1, 5, 9… turda kendi turunun başında, eylem harcamadan dört Çekirdek Kulu çağırır; sahada en çok sekiz. Çağıran o sırada Incapacitated ya da harita dışındaysa dalga atlanır, sonraki öne alınmaz. Çağrılan belirdiği tur oynamaz, tarafını ayakta tutmaz.
+- **Çağıran savaştan çıkınca çağrılanlar kaybolur:** 0 HP, bayıltılma (Knocking Out) ve Game Master'ın "Teslim oldu"su (182). Sıra o an kaybolan Kul'daysa tur kendiliğinden geçer, geri sayım durur.
+- **Kara Malek:** Kul çağırmaz; Faz 2'ye geçince rastgele iki farklı renkte Çekirdek Yankısı belirir (yarı saydam jeton, 40 can, AC 15, turda tek ışın 3d8).
+- **Belirme yeri:** haritanın isteğe bağlı `belirme` alanı. Nokta `[sütun, satır]` ya da yalnız bir görünümün yuvasıdır: `[sütun, satır, "kizil"]`. Yankı, çekilen rengin yuvası haritada varsa orada, yoksa Malek'in yanında belirir. Alan henüz hiçbir haritada dolu değil.
+- **Yeni birimler:** `data/canavarlar-cekirdek.json`; `data/monsters.json` değişmedi. Kul tek stat bloğu, altı görünüm; hasar türü hâlden gelir, efendisinin hasar türlerine bağışık. Dungeondex'te tek kayıt, seçicide yok. Kul CR 1, Yankı CR 3, Yankı ışını +8 ve 120 ft (kullanıcı onayladı).
+- **Kullar tek tek oynar:** düşman turu akışı YZ-ARKA-PLAN'daki gibi kaldı. Kulları tek seferde birlikte oynatma denendi, kullanıcı kaldırttı: bütün kararlar bitene dek ekranda bir şey görünmüyordu ve tepki sorusunda harita eski canı gösteriyordu.
+- **Kul'un yapay zekâsı sade (`basitYz`):** en yakın düşmana yürür, vurur; yetişemezse Dash. Neden: telefon tahmininde (ölçüm × 4) Kul'un en uzun kararı iki haritada 300 ms'yi geçiyordu. Yankı olağan kararla oynar.
+
+| Harita | Önce, en uzun (ms) | Sade karar, en uzun (ms) |
+|---|---|---|
+| Çöl | 271 | 147 |
+| Lav Gölü (62×31) | 4983 | 236 |
+| Dağ köprüsü | 356 | 185 |
+| Lav Salonu | 235 | 76 |
+| Taht Salonu | 134 | 22 |
+
+- **⚠ Yankı Lav Gölü'nde yavaş:** ateş edebileceği yer yokken en uzun kararı 5458 ms (telefon tahmini); öteki dört haritada en çok 209 ms. Sade karar verilmedi, kullanıcı yalnız Kul için istedi.
+- **Boss karar süresi:** çağırmayla en uzun karar Azurit, Yeşim, Mor ve Altın'da %20–32 uzadı (Çöl, hâl başına 2 savaş); kullanıcı kabul etti. Altın, Ak ve Kızıl önceden de 1500 ms sınırının üstündeydi.
+- **Süzülme (`suzulme`):** yedi hâl savaş boyunca 5 ft'te süzülür, yürüme hızıyla gider; Incapacitated ya da hız 0'da düşmez. Altın kendi turunda 15 ft'e çıkar, tur sonunda iner. Yapay zekâ turunu lav, uçurum, asit üstünde ya da partinin ulaşamadığı yerde bitirmez.
+- **Finger of Death:** kâğıt düşman kullanınca ölen Humanoid karakter Zombie kalkmıyordu, çünkü kâğıtta yaratık türü yazılı değil. Düzeldi. SRD "killed by this spell" dediği için 0 HP'de ölüm kurtarması atan ya da sabitlenen karakter kalkmaz.
+- **Arayüz:** kartta "Kullar: N tur sonra", bir tur kala haritada belirme yerleri ve tur başında uyarı (TR/EN). Günlükte çağrının kaybolma nedeni "sahibi öldü" yerine "sahibi savaş dışı" (teslim ve bayılmayı da kapsar; bütün çağrılarda).
+- **Denge ölçülmedi:** kullanıcı kararıyla MALEK-OLCUM görevine kaldı. Düğmeler hazır: `data/boss-kademe.json` `kulCan` (10–40), `kulHasarCarpani`, efsanevi çarpan; Kara'da yalnız can eki.
+- **MALEK-OLCUM'a not (kullanıcı kararı):** Yankı'nın kararı olağan kalır. Karar süresi Çekirdek Taht haritasında ölçülecek; 300 ms'yi geçerse sade karar düşünülecek.
+- **Çökme ve kilitlenme:** hâl başına 5 savaş, 35 savaş; hata yok. İkisi simülasyonun 30 turluk sınırına geldi (Kara/Dağ köprüsü, Ak/Lav Gölü). Kilit değil: sınır kalkınca 35. ve 34. turda bittiler.
+- **Regresyon:** çağırma ve süzülme kullanmayan savaşta 185 = 184 (dört senaryo, iki ızgara).
+- **Doğrulama** (DOKUNMA ile birleşmiş hâlde): typecheck, ilgili testler (268 dosya, 2238 test), build (ana parça 494,18 kB / 500), `check:harita` 166/166, uçtan uca `node scripts/cagirma-e2e.mjs` ve `node scripts/dokunma-e2e.mjs`, Kullar oynarken teslim `npx vite-node scripts/yz-arka-plan-e2e.ts -- --kul` (Malek tek başına: zafer; yanında Ogre: savaş sürer). `check:ses` atlandı (ilgisiz).
 ## DOKUNMA: savaşta dokunma ve geri tuşu (2026-12-24; yalnız arayüz, kural, kayıt ve oda protokolü sürümü aynı)
 
 - **Yaratığa dokunma:** dokunulan altıgen görünen bir yaratığın gövdesindeyse jetona dokunulmuş sayılır. 3 ft ızgarada üç altıgenin birleştiği orta nokta artık boş değil. Hedefin bütün altıgenleri boyanır. Alan nişanı, ışınlanma, çağırma, yerleştirme ve öteki altıgen seçilen kipler aynen; sis, gizlenme, sürü ve havadaki yaratık çizimle aynı listeden okunur.

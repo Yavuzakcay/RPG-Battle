@@ -489,6 +489,8 @@ export function summonCleanup(state: BattleState): BattleEvent[] {
     else if (s.endsOnOwnerDeath && (!owner || owner.life === 'dead')) reason = 'owner';
     // Görev TESLIM (182+): sahibi teslim oldu.
     else if (teslimOldu(owner)) reason = 'owner';
+    // Görev MALEK-CAGIRMA (185+): kâğıt düşman 0 HP'de `life` almaz; boss çağırması çağıran düşünce (bayıltılınca da) biter.
+    else if (s.bekle !== undefined && ((owner?.hp ?? 0) <= 0 || owner?.knockedOut)) reason = 'owner';
     else if (s.until !== undefined && state.round > s.until) reason = 'duration';
     // Kuyruk MB7 (70+): Phantom Steed herhangi bir hasar alınca biter (SRD "The spell ends early if the steed takes any damage").
     else if (s.endsOnDamage && c.hp < c.maxHp) reason = 'damaged';

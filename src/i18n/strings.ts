@@ -474,7 +474,7 @@ const tr = {
     } as Record<string, string>,
     noHex: 'Menzilde boş yer yok.',
     spellNote: (rangeFt: number): string => `çağırma · ${rangeFt} ft`,
-    ownedBy: (owner: string, spell: string): string => `Çağıran: ${owner} (${spell})`,
+    ownedBy: (owner: string, spell: string): string => (spell ? `Çağıran: ${owner} (${spell})` : `Çağıran: ${owner}`),
     autoplay: 'Yapay zekâ oynasın',
     familiar: {
       title: (who: string, spell: string): string => `${who}: ${spell} (savaş öncesi)`,

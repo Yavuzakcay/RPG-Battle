@@ -1,4 +1,4 @@
-// Görev KUL-KESIM: Çekirdek Kulu'nun (Core Thrall) altı görünümü. Yalnız kesim: stat bloğu ve çağırma kodu yok (`bagli: false`; geliştirici
+// Görev KUL-KESIM: Çekirdek Kulu'nun (Core Thrall) altı görünümü. Yalnız kesim: stat bloğu ve çağırma kodu yok (`bagli: true`; geliştirici
 // galerisinde "Bağlanmamış").
 //   node scripts/malek-kul-kesim.mjs [--kuru]
 // Kaynak (depo dışı): assets-ham/canavar/malek-kul/ (düz macenta zemin): sayfa-1 3×2 (sol üst azurit, orta üst kizil, sağ üst yesim, orta alt ak;
@@ -120,13 +120,13 @@ for (const c of cikti) {
     .composite([{ input: im, left: Math.round((PX - ow) / 2), top }]));
   const id = `cekirdek-kulu-${c.k.id}`;
   if (!DRY) { fs.mkdirSync(OUT, { recursive: true }); fs.writeFileSync(path.join(OUT, `${id}.webp`), b); }
-  kayit[id] = { dosya: `boss/${id}.webp`, hal: c.k.id, kaynak: `cekirdek-kulu-sayfa-${c.k.sayfa}.jpg`, bagli: false, boyut: [PX, PX], figur: [ow, oh], govdeBoyu: GOVDE, olcek: Number(s.toFixed(4)), zemin: hex(sayfalar[c.k.sayfa].z.zemin) };
+  kayit[id] = { dosya: `boss/${id}.webp`, hal: c.k.id, kaynak: `cekirdek-kulu-sayfa-${c.k.sayfa}.jpg`, bagli: true, boyut: [PX, PX], figur: [ow, oh], govdeBoyu: GOVDE, olcek: Number(s.toFixed(4)), zemin: hex(sayfalar[c.k.sayfa].z.zemin) };
   kontak.push([id, b]);
   console.log(id, `figür ${ow}x${oh}`, `ölçek ${s.toFixed(3)}`, `atılan ${c.atilan} px`, `silinen ${c.silinen} px`, `macenta kalıntı ${c.kalinti} px`);
 }
 if (!DRY) {
   fs.writeFileSync(JSON_YOL, JSON.stringify({
-    _not: 'KUL-KESIM: Çekirdek Kulu (Core Thrall) jetonları, Malek\'in altı renkli hâline göre (`hal`); node scripts/malek-kul-kesim.mjs üretir (kaynak depo dışı assets-ham/canavar/malek-kul/), elle düzenlenmez. Yalnız kesim: `bagli: false` (geliştirici galerisinde "Bağlanmamış"); stat bloğu ve çağırma MALEK-CAGIRMA görevinde bağlar. Altısı aynı gövde boyunda (`govdeBoyu` px: başın tepesi–ayak tabanı; anten, baca, tepelik hariç), ayak tabanı aynı çizgide, 512 kare, hepsi sağa bakar.',
+    _not: 'KUL-KESIM: Çekirdek Kulu (Core Thrall) jetonları, Malek\'in altı renkli hâline göre (`hal`); node scripts/malek-kul-kesim.mjs üretir (kaynak depo dışı assets-ham/canavar/malek-kul/), elle düzenlenmez. MALEK-CAGIRMA: `bagli: true`, stat bloğunun görünümleri (data/canavarlar-cekirdek.json `gorunumler`). Altısı aynı gövde boyunda (`govdeBoyu` px: başın tepesi–ayak tabanı; anten, baca, tepelik hariç), ayak tabanı aynı çizgide, 512 kare, hepsi sağa bakar.',
     kul: kayit,
   }, null, 1) + '\n');
   // Kontak: üst satır açık, alt satır koyu zemin (büyük), altında oyundaki jeton boyuna yakın küçük hâlleri.
