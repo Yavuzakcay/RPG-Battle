@@ -5,7 +5,8 @@
 import { bagliSilah } from './yeniImzaCore';
 import { diveProblem, executeDive } from './dalis';
 import { hexToFt } from '../rules/hexScale';
-import { spellImmuneFilter } from './bossSavunma';
+import { buyuKapsamiAc, buyuKapsamiKapat } from './buyuKapsam';
+import { spellBaseLevel, spellImmuneFilter } from './bossSavunma';
 import { resourceLevel } from './classLevel';
 import { executeJumpDown } from './drop';
 import { annotateSaveWhy } from './saveWhy';
@@ -270,7 +271,14 @@ function executeOuter(state: BattleState, cmd: Command, ctx: CommandContext, rng
   return { ok: true, events, state: mc.geri?.(r.state) ?? applyEvents(state, events) };
 }
 
+/** Görev BAGISIK-TEPKI: büyü komutunun kapsamı (yapan ve seviye) açıkken çalışır (`buyuKapsam.ts`). */
 function executeBase(state: BattleState, cmd: Command, ctx: CommandContext, rng: Rng): CommandResult {
+  if (cmd.type !== 'cast_spell' && cmd.type !== 'spell_followup') return executeInner(state, cmd, ctx, rng);
+  const once = buyuKapsamiAc(cmd.actorId, cmd.type === 'cast_spell' ? cmd.slotLevel ?? spellBaseLevel(cmd.spellName) : state.combatants[cmd.actorId]?.concentration?.slotLevel ?? null);
+  try { return executeInner(state, cmd, ctx, rng); } finally { buyuKapsamiKapat(once); }
+}
+
+function executeInner(state: BattleState, cmd: Command, ctx: CommandContext, rng: Rng): CommandResult {
   // Kuyruk S1: haritadan ayrılma, büyünün yapımıyla aynı yol (eylem, slot, hedef denetimi).
   // Hazırla (Ready): tutulan büyünün salınması yalnız motorun iç komutu (tepkiyle; `ready.ts`).
   if (cmd.type === 'cast_spell' && cmd.fromReady) return fail('Hazırlanan büyü yalnız tetikle salınır.');

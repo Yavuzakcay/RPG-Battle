@@ -2,6 +2,18 @@
 
 5. seviye 5 kişilik parti (Bor, Mira, Tavi, Sela, Kael), her senaryo 200 savaş, tohum 1–200, iki taraf da yapay zekâ ile. Komut: `npm run sim -- 200`. Hedef: parti galibiyeti %60–80. Canavar sayıları ve değerleri değiştirilmedi.
 
+## Not: BAGISIK-TEPKI (2026-12-24, kural sürümü 182) — Kara Malek'in gücü pratikte aynı
+
+Kara Malek, taze parti (`boss-hedef-buyulu`), aynı 180 tohum, 181 ↔ 182. Taze parti ölçümü yalnız karşılaştırma içindir; Kara'nın hedefi dinlenmiş partiye karşı ölçülür (YZ-DUVAR-ZAMAN). Komut: `npx vite-node src/sim/kademeZincir.ts -- 180 --kip tek --hal malek-kara`.
+
+| | 181 | 182 |
+|---|---:|---:|
+| Parti kazandı | 57 (%32) | 60 (%33) |
+| Ortalama tur | 16,3 | 16,1 |
+| Kara'nın kalan canı | 165 | 156 |
+
+54 savaş farklı oynandı; sonuç 11'inde değişti (7 parti lehine, 4 aleyhine).
+
 ## Not: CUGGUL-KAYIT (2026-12-24, kural sürümü 181) — yetişkin ve ulu Cugguller 100'er savaş, ayar yapılmadı
 
 Parti galibiyeti, tohum 1–100, 5 ft ızgara. Yetişkin: 3 Cuggul, `standart` 5. seviye. Ulu: tek Cuggul, `boss-hedef` 10. seviye. Komut: `npx vite-node src/sim/yeniDengeRun.ts -- 100 --zorluk normal --id cuggul-forest-2`.
