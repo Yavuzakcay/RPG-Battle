@@ -3,6 +3,7 @@
  * `npx vite-node src/sim/tabanOlcumRun.ts -- [savaş] [--id cebin,hodbin,yavuz,duru] [--seviye 20] [--parti standart] [--tohum N] [--tabansiz] [--iz] [--satir mahser-hodbin,mahser-yavuz]`
  * `--yavas N`: en yavaş N kararın süresi hangi adaydan geliyor (kararı yeniden kurup adayları tek tek önizler; yalnız ölçüm).
  * `--isit`: her savaş, savaş ekranının yaptığı gibi yapay zekâ ısıtmasıyla başlar (`ui/yzIsitma.ts`; kararlar aynı).
+ * `--harita <kimlik>`: savaş bu haritada, `gunduz` varyantında (yoksa Açık Buzul; Görev MALEK-HARITA-V2: boss kendi haritasında).
  * Çıktı: bossun karar süresi (telefon bütçesi `data/yapay-zeka.json` `butce`), kullandığı eylemler ve Elmas Kabuk "zırh" satırı.
  */
 import { smiteOlayi } from '../battle/elmasKabuk';
@@ -31,6 +32,7 @@ const level = Number(opt('--seviye', '20'));
 const satirlar = opt('--satir', ''); const parti = opt('--parti', satirlar ? 'k18-fighter' : 'standart');
 const ilk = Number(opt('--tohum', '1'));
 const yavasN = Number(opt('--yavas', '0'));
+const harita = opt('--harita', 'buzul-acik');
 const tabansiz = args.includes('--tabansiz'); const iz = args.includes('--iz'); args = args.filter((x) => !x.startsWith('--'));
 const runs = Number(args[0] ?? 5) || 5;
 
@@ -62,7 +64,7 @@ for (const satir of satirlar ? satirlar.split(',') : ids) {
   for (let seed = ilk; seed < ilk + runs; seed++) {
     const rng = seededRng(seed);
     let s = createMapBattle(planParticipants({ party: partyAt(level, parti).map((x, i) => ({ id: `k${i + 1}`, sheet: x })), enemies: kadro, sheetEnemies: [{ id: 'b', sheet }],
-      mapId: 'buzul-acik', variantId: 'gunduz' }), { mapId: 'buzul-acik', variantId: 'gunduz' }, rng);
+      mapId: harita, variantId: 'gunduz' }), { mapId: harita, variantId: 'gunduz' }, rng);
     s = dispatch(s, { type: 'start_battle' }, rng, GM_CONTEXT);
     let st = s.state;
     if (process.argv.includes('--isit')) for (const _ of yzIsitma(st));

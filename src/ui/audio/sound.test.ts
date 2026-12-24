@@ -1,7 +1,7 @@
 /** Ses sistemi (Görev S): eşleme verisinin tutarlılığı, Volkan + ejderha kuralı, döngü zamanlaması, ayarlar, zar sesleri. */
 import { describe, expect, it } from 'vitest';
 import klipler from '../../../data/ses-klipler.json';
-import { maps } from '../../map/maps';
+import { V2_FILES, maps } from '../../map/maps';
 import { SCENARIOS, seeded, setupBattle } from '../../sim/balance';
 import { emitDiceSound, onDiceSound } from '../diceSound';
 import { SoundEngine } from './engine';
@@ -40,7 +40,10 @@ describe('eşleme verisi (data/ses.json)', () => {
       for (const c of DICE_CLIPS[g] ?? []) expect(onDisk.has(c), c).toBe(true);
     }
     // Eşlemede yalnızca oyundaki haritalar var; eşlemesi olmayan (haritasız savaş) hata vermez, sessiz kalır.
-    expect(Object.keys(SOUND.maps).sort()).toEqual(maps.map((m) => m.id).sort());
+    // MALEK-HARITA-V2: yalnız v2 kaydı olan haritalar da eşlenebilir (test ortamının `maps` listesi v1).
+    const oyunda = new Set([...maps, ...Object.values(V2_FILES)].map((m) => m.id));
+    expect(Object.keys(SOUND.maps).filter((id) => !oyunda.has(id))).toEqual([]);
+    expect(maps.map((m) => m.id).filter((id) => !SOUND.maps[id])).toEqual([]);
     expect(mapSound('', '')).toMatchObject({ ambient: [], music: 'gunduz' });
     expect(mapSound('', '').silent).toBeTruthy();
   });

@@ -89,7 +89,7 @@
       "params": [ { "key": "dc", "type": "int", "min": 5, "max": 25, "tr": "Atletizm DC", "en": "Athletics DC" } ] },
     "leeches": { "surum": 8, "tr": "Sülük suyu (sığ suda tur sonu CON save)", "en": "Leech water (end turn in shallows: CON save)",
       "params": [ { "key": "dc", "type": "int", "min": 5, "max": 25, "tr": "CON DC", "en": "CON DC" }, { "key": "damage", "type": "dice", "tr": "Hasar", "en": "Damage" } ] },
-    "pitFall": { "surum": 11, "tr": "Kayalık çukur: giren 1d6 düşme hasarı alır ve bir turunu kaybeder", "en": "Rocky pit: a creature that enters takes 1d6 falling damage and loses its next turn",
+    "pitFall": { "surum": 11, "tr": "Çukur: giren 1d6 düşme hasarı alır ve bir turunu kaybeder (dibi yanan çukurda ayrıca ateş hasarı)", "en": "Pit: a creature that enters takes 1d6 falling damage and loses its next turn (plus fire damage if the pit is burning)",
       "params": [ { "key": "damage", "type": "dice", "tr": "Düşme hasarı", "en": "Falling damage" } ] },
     "pitGas": { "surum": 8, "tr": "Zehirli gaz (çukurdan aralıklı bulut)", "en": "Poison gas (periodic cloud from the pit)",
       "params": [ { "key": "interval", "type": "int", "min": 1, "max": 10, "tr": "Kaç turda bir", "en": "Every N rounds" }, { "key": "dc", "type": "int", "min": 5, "max": 25, "tr": "CON DC", "en": "CON DC" } ] },
