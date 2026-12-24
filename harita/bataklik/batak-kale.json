@@ -260,5 +260,13 @@
         2
       ]
     }
-  ]
+  ],
+  "oneriHedef": {
+    "ad": {"tr": "Ölüleri dağıt", "en": "Scatter the dead"},
+    "list": [
+      {"id": "yigin1", "kind": "destroy", "objectId": "kemik1"},
+      {"id": "yigin2", "kind": "destroy", "objectId": "kemik2"},
+      {"id": "yigin3", "kind": "destroy", "objectId": "kemik3"}
+    ]
+  }
 }

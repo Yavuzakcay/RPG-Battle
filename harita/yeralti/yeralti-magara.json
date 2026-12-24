@@ -144,5 +144,12 @@
       ]
     }
   ],
-  "notes": "Sol oda, orta salon, sağ oda; sol-orta geçit 3,4-4,4-5,4, orta-sağ geçit 11,4-12,4-13,4. Kristal e ışık verir ve engeldir."
+  "notes": "Sol oda, orta salon, sağ oda; sol-orta geçit 3,4-4,4-5,4, orta-sağ geçit 11,4-12,4-13,4. Kristal e ışık verir ve engeldir.",
+  "oneriHedef": {
+    "ad": {"tr": "Güney geçidi", "en": "The southern passage"},
+    "mode": "any",
+    "list": [
+      {"id": "gecit", "kind": "veya", "options": [[{"id": "guney", "kind": "reach", "who": "any", "hexes": [[8, 7], [7, 7], [9, 7]]}], [{"id": "dayan", "kind": "survive", "rounds": 6}]]}
+    ]
+  }
 }

@@ -57,7 +57,8 @@
   ],
   "yerler": [
     {"yol": "rules.#waterfall.hexes", "poligon": [[2320, 640], [2420, 610], [2490, 680], [2480, 800], [2320, 800]]},
-    {"yol": "rules.#night.lights", "noktalar": [[1560, 740], [480, 480]]}
+    {"yol": "rules.#night.lights", "noktalar": [[1560, 740], [480, 480]]},
+    {"yol": "oneriHedef.list[0].hexes", "noktalar": [[180, 797], [230, 768], [180, 854], [230, 825], [279, 854], [230, 882], [279, 911], [230, 939], [279, 968]]}
   ],
   "cikis": [
     {"ad": "magara", "hedef": "orman-heykel-magarasi", "poligon": [[2340, 720], [2440, 720], [2440, 790], [2340, 790]]},

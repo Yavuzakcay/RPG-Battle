@@ -70,6 +70,15 @@
    "effects": []
   }
  ],
+ "oneriHedef": {
+  "ad": {"tr":"Kaptanın sandığı","en":"The captain’s chest"},
+  "list": [
+   {"id":"sandik","kind":"retrieve","objectId":"kaptan-sandigi","hexes":[[1,6],[3,7],[2,8],[3,9],[2,9],[3,8],[4,8],[1,9],[1,10]]}
+  ],
+  "nesneler": [
+   {"id":"kaptan-sandigi","kind":"chest","at":[24,6]}
+  ]
+ },
  "izgara": 2,
  "heights": [
   [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],

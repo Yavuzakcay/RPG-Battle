@@ -472,5 +472,14 @@
         8
       ]
     }
-  ]
+  ],
+  "oneriHedef": {
+    "ad": {"tr": "Devrilen arabanın yükü", "en": "Cargo of the overturned cart"},
+    "list": [
+      {"id": "yuk", "kind": "retrieve", "objectId": "yuk", "hexes": [[2, 5], [2, 6], [2, 7], [3, 5], [3, 6]]}
+    ],
+    "nesneler": [
+      {"id": "yuk", "kind": "chest", "at": [11, 5]}
+    ]
+  }
 }

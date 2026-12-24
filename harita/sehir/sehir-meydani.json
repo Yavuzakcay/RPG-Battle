@@ -241,5 +241,15 @@
       ]
     }
   ],
-  "notes": "Tezgâhlar x yarım siper, çeşme ve ağaç 3/4. Çatılar h: sandık yığınlarından çıkılır (climb)."
+  "notes": "Tezgâhlar x yarım siper, çeşme ve ağaç 3/4. Çatılar h: sandık yığınlarından çıkılır (climb).",
+  "oneriHedef": {
+    "ad": {"tr": "Pazarı kurtar", "en": "Save the market"},
+    "list": [
+      {"id": "yen", "kind": "defeat"}
+    ],
+    "fail": [
+      {"kind": "civilians", "needed": 2}
+    ],
+    "secenekler": ["objective"]
+  }
 }
