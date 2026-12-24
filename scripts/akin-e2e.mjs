@@ -1,7 +1,7 @@
 /**
  * Görev AKIN uçtan uca (npm test dışında), gerçek tarayıcıda: ana menü kartı → hazır partiyle tek dokunuş → Game Master araçları
  * olmayan, düşman turları kendiliğinden oynanan savaş → çıkış, sayfa yenileme, ana menüden sürdürme → savaş sonu (ölü üyeyle) →
- * Diriltme ödülü, dinlenme, sonraki savaş → boss → sonuç, açılan zar. Sonra kendi karakterleriyle: 3 zaferden sonraki yenilgide bir
+ * Diriltme ödülü, dinlenme, sonraki savaş → boss → sonuç, açılan zar; biyom koşusu (kartlar, harita, kendi derecesi). Sonra kendi karakterleriyle: 3 zaferden sonraki yenilgide bir
  * eşya asıl karaktere yazılır, başka hiçbir alanı değişmez; 7 savaşı bitiren iki eşya seçer. Savaş sonları olay eklenerek kurulur (savaşın kendisi birim testlerinde).
  *
  * Çalıştırma: `node scripts/akin-e2e.mjs [--ekran <klasör>] [--yalniz telefon|masaustu]` (Vite sunucusu kendiliğinden açılır).
@@ -68,6 +68,12 @@ async function senaryo(ad, viewport) {
   await p.click('[data-testid="home-akin"]');
   await p.waitForSelector('[data-testid="akin-basla"]:not([disabled])');
   bekle(await p.locator('.akin-uye.on').count() === 4, 'hazır parti dört kişi değil');
+  // AKIN-BIYOM: dokuz kart, görselleri yüklü; Karışık seçili; telefonda iki sütun (Karışık bütün satır), masaüstünde üç.
+  const kartlar = await p.evaluate(() => [...document.querySelectorAll('.akin-biyom')].map((b) => { const r = b.getBoundingClientRect(); const i = b.querySelector('img'); return { id: b.dataset.testid.replace('akin-biyom-', ''), x: Math.round(r.x), w: Math.round(r.width), h: Math.round(r.height), img: i.complete && i.naturalWidth > 0, on: b.getAttribute('aria-checked') === 'true', tasan: b.querySelector('strong').scrollWidth > r.width }; }));
+  bekle(kartlar.length === 9 && kartlar.every((k) => k.img && !k.tasan && k.h >= 44), `biyom kartları eksik: ${JSON.stringify(kartlar)}`);
+  bekle(kartlar.filter((k) => k.on).map((k) => k.id).join() === 'karisik', 'Karışık seçili gelmedi');
+  bekle(new Set(kartlar.map((k) => k.x)).size === (ad === 'telefon' ? 2 : 3), `biyom kartlarının sütunu: ${JSON.stringify(kartlar.map((k) => k.x))}`);
+  bekle(await p.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), 'kurulum yana taşıyor');
   await resim('2-kurulum', true);
   await p.click('[data-testid="akin-basla"]');
   // Boss girişi yoksa doğrudan savaş: parti sırası gelene dek düşman turları düğmesiz geçer.
@@ -122,6 +128,28 @@ async function senaryo(ad, viewport) {
   await p.waitForSelector('[data-testid="akin-basla"]');
   bekle(/En iyi: 5\/5/.test(await p.locator('main').innerText()), 'en iyi derece yok');
   adim('boss yenildi: sonuç, zar teması, en iyi derece');
+
+  // Biyom koşusu: seçilen biyomun haritasında başlar, başlıkta adı; derecesi kendi kartında, Karışık'ınki değişmez.
+  await p.click('[data-testid="akin-biyom-orman"]');
+  bekle(/Kadim Açıklık/.test(await p.locator('.akin-nerede').innerText()), 'biyomun boss haritası yazmıyor');
+  await resim('8-biyom', true);
+  await p.click('[data-testid="akin-basla"]');
+  await p.waitForSelector('.strip-item.now');
+  const rota = await p.evaluate(() => { const l = JSON.parse(localStorage.getItem('rpg-battle-akin')).events.map((e) => e.route ?? e.state?.route).find(Boolean); return { biyom: l.kosu.biyom, haritalar: l.stops.map((x) => x.harita.mapId) }; });
+  bekle(rota.biyom === 'orman' && rota.haritalar.every((x) => x.startsWith('orman')) && rota.haritalar.at(-1) === 'orman-aciklik' && new Set(rota.haritalar).size === 5, `biyom güzergâhı: ${JSON.stringify(rota)}`);
+  await savasiBitir(p);
+  await akinAc(p);
+  bekle(/Orman/.test(await p.locator('[data-testid="akin-biyom-adi"]').innerText()), 'koşu başlığında biyom adı yok');
+  await p.click('[data-testid="akin-odul-kisa"]'); await p.click('[data-testid="akin-al"]');
+  await p.click('[data-testid="akin-sonraki"]');
+  await p.waitForSelector('.strip-item.now');
+  await savasiBitir(p, { kazanan: 'enemies' });
+  await akinAc(p);
+  await p.click('[data-testid="akin-yeni"]');
+  await p.waitForSelector('[data-testid="akin-basla"]');
+  const kartYazi = async (id) => (await p.locator(`[data-testid="akin-biyom-${id}"]`).innerText()).replace(/\s+/g, ' ').trim();
+  bekle(/1\/5/.test(await kartYazi('orman')) && /5\/5/.test(await kartYazi('karisik')) && !/\//.test(await kartYazi('dag')), `kart dereceleri: ${await kartYazi('orman')} | ${await kartYazi('karisik')} | ${await kartYazi('dag')}`);
+  adim('biyom koşusu: Orman haritaları, final Kadim Açıklık, başlıkta ad, kendi derecesi');
 
   // Kendi karakterleriyle: kopya oynar, sonda bir eşya asıl karaktere.
   await p.evaluate(async () => {

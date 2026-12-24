@@ -21,6 +21,8 @@ export const en: Strings = {
     party: 'Party', mine: 'My characters', ready: 'Ready-made party', readyNote: 'At the end of a run only your own characters receive an item, not the ready-made party.',
     noMine: 'You have no Active character: you play with the ready-made party.', level: 'Level', count: (n, max) => `${n}/${max}`,
     difficulty: 'Difficulty', length: 'Length', battles: (n) => `${n} battles`,
+    where: 'Where?', biome: { karisik: 'Mixed', orman: 'Forest', buzul: 'Glacier', dag: 'Mountain', bataklik: 'Swamp', col: 'Desert', yeralti: 'Underground', volkan: 'Volcano', yerlesim: 'Settlements' },
+    mixedNote: 'Maps and enemies from every region.', biomeNote: (final) => `All battles and enemies come from this region. The boss battle is at: ${final}.`,
     rules: (kisa, uzun) => `${kisa} Short Rests and ${uzun} Long Rest for the whole run. Rested copies of your characters fight: deaths and losses here are not written to the originals.`,
     itemRule: (enAz, uzun) => `When the run ends, one of the items you won stays with your character; after a defeat this takes at least ${enAz} battles won. Finishing ${uzun} battles lets you pick one more item.`,
     best: (n, all) => `Best: ${n}/${all}`, noBest: 'Not played yet', bestTitle: 'Best results (on this device)',

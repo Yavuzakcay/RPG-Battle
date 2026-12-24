@@ -142,6 +142,8 @@ export const TR_EXTRA = {
     party: 'Parti', mine: 'Karakterlerim', ready: 'Hazır parti', readyNote: 'Koşu sonunda eşya yalnız kendi karakterlerine verilir; hazır partiyle verilmez.',
     noMine: 'Aktif karakterin yok: hazır partiyle oynarsın.', level: 'Seviye', count: (n: number, max: number) => `${n}/${max}`,
     difficulty: 'Zorluk', length: 'Uzunluk', battles: (n: number) => `${n} savaş`,
+    where: 'Nerede?', biome: { karisik: 'Karışık', orman: 'Orman', buzul: 'Buzul', dag: 'Dağ', bataklik: 'Bataklık', col: 'Çöl', yeralti: 'Yeraltı', volkan: 'Volkan', yerlesim: 'Yerleşimler' } as Record<string, string>,
+    mixedNote: 'Haritalar ve düşmanlar her bölgeden.', biomeNote: (final: string) => `Bütün savaşlar ve düşmanlar bu bölgeden. Boss savaşının yeri: ${final}.`,
     rules: (kisa: number, uzun: number) => `Koşu boyunca ${kisa} kısa, ${uzun} uzun dinlenme. Karakterlerinin dinlenmiş kopyası oynar: buradaki ölüm ve kayıp asıl karaktere yazılmaz.`,
     itemRule: (enAz: number, uzun: number) => `Koşu bitince kazandığın eşyalardan biri karakterinde kalır; yenilirsen bunun için en az ${enAz} savaş kazanmış olmalısın. ${uzun} savaşı bitiren bir eşya daha seçer.`,
     best: (n: number, all: number) => `En iyi: ${n}/${all}`, noBest: 'Henüz oynanmadı', bestTitle: 'En iyi dereceler (bu cihazda)',

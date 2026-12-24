@@ -4,7 +4,7 @@ import { execute, replay, startBattle } from './index';
 import type { BattleEvent, BattleState, Combatant } from './index';
 import type { Offset } from '../rules/hex';
 import { seededRng } from '../rules/dice';
-import { jumpRisk, jumpTargets } from './jumprisk';
+import { islandOf, jumpRisk, jumpTargets } from './jumprisk';
 import { getMap } from '../map/maps';
 import { chooseCommand } from './ai';
 import { mk, P1, scripted, zero } from './fixtures';
@@ -34,6 +34,22 @@ const errorOf = (r: ReturnType<typeof execute>) => (r.ok ? '' : r.error);
 /** Sütunlar halinde lav duvarları: verilen sütunlar baştan sona lav (dikey adalar). */
 const walls = (cols: number[]) => Array.from({ length: 7 }, () => Array.from({ length: 15 }, (_, c) => (cols.includes(c) ? '~' : '.')).join(''));
 const check = (events: BattleEvent[]) => events.find((e): e is Extract<BattleEvent, { type: 'jump_check' }> => e.type === 'jump_check');
+
+describe('ada belleği', () => {
+  it('aynı adanın altıgenleri aynı kümeyi verir; zemin ya da nesne değişince yeniden taranır', () => {
+    const s = arena(board([3]));
+    const ust = islandOf(s, o(7, 2));
+    expect([ust.size, islandOf(s, o(0, 0)) === ust, islandOf(s, o(0, 5)).has('7,2'), islandOf(s, o(7, 3)).size]).toEqual([45, true, false, 0]);
+    // Çöken altıgen (`tile_changed`): yeni harita nesnesi; aynı nesnede yerinde değişen satır da görülür.
+    const kopru = { ...s, map: { ...s.map!, tiles: board([3], [[o(7, 3), '.']]) } };
+    expect(islandOf(kopru, o(7, 2)).size).toBe(91);
+    s.map!.tiles[3] = `${s.map!.tiles[3]!.slice(0, 7)}.${s.map!.tiles[3]!.slice(8)}`;
+    expect(islandOf(s, o(7, 2)).size).toBe(91);
+    // Köprüye konan kapı adayı böler.
+    const kapi: BattleState = { ...kopru, map: { ...kopru.map!, objects: [{ id: 'k', kind: 'door', at: o(7, 3), hp: 18 }] } };
+    expect(islandOf(kapi, o(7, 2)).size).toBe(45);
+  });
+});
 
 describe('lav üstünden atlama (lavJump)', () => {
   it('DC = 10 + 2 × (lav altıgeni − 1); bonus Athletics; olasılıklar', () => {

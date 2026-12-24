@@ -1,15 +1,11 @@
 {
-  "not": "Görev APK-SERUVEN-GIZLE: APK paketine (npm run build:apk → dist-apk/) girmeyen public/ yolları. Dosyalar depoda kalır; scripts/apk-haric.mjs derlemeden sonra dist-apk/'den siler, boyut raporu verir ve derlenmiş JS/CSS/HTML'de bu yollara başvuru kalmadığını denetler (`ara`: düzenli ifade). `haric` uygulanır; `oneri` yalnız raporda (karar kullanıcıda).",
+  "not": "Görev APK-SERUVEN-GIZLE: APK paketine (npm run build:apk → dist-apk/) girmeyen public/ yolları. Dosyalar depoda kalır; scripts/apk-haric.mjs derlemeden sonra dist-apk/'den siler, boyut raporu verir ve derlenmiş JS/CSS/HTML'de bu yollara başvuru kalmadığını denetler (`ara`: düzenli ifade). `haric` uygulanır; `oneri` yalnız raporda (karar kullanıcıda). Yeraltı Nehri ve Heykel Mağarası (seçicide gizli) Akın'ın Yeraltı biyomunda oynanır: pakette kalır.",
   "haric": [
     { "yol": "maps/dunya", "ara": "maps/dunya", "neden": "Dünya haritası karoları (K45/K46): yalnız Serüven ▸ Dünya haritası, #dunya ve bölge yükleme ekranı (src/ui/world/)" },
     { "yol": "kita", "ara": "kita/kita-", "neden": "Serüven kıta sayfaları (data/seruven.json `gorsel`; yalnız SeruvenScreen)" },
     { "yol": "yerlesim", "ara": "(?<![a-z/])yerlesim/[a-z0-9-]+\\.webp", "neden": "Serüven yerleşim şehir görünümleri (data/sehir-gorunum.json; yalnız SehirGorunum, Serüven içinden). Depoda yok (npm run sehir-gorunum yerelde üretir); varsa atılır" }
   ],
   "oneri": [
-    { "yol": "maps/hapishane", "neden": "Hapishane Adası'nın 4 gizli haritası (gizli: true; Game Master seçicisinde yok, Dungeondex listesinde yok; yalnız Serüven hapis oturumu). check:harita bunları kayıtlı savaş yoluyla açtığı için şimdilik pakette" },
-    { "yol": "maps/col/yeralti-nehri.webp", "neden": "Yeraltı Nehri (Su Altı Geçidi) gizli koridor haritası, yalnız Serüven sayfa bağlantısı" },
-    { "yol": "maps/col/yeralti-nehri-v2.webp", "neden": "Yeraltı Nehri v2 görseli" },
-    { "yol": "maps/orman/orman-heykel-magarasi.webp", "neden": "Heykel Mağarası gizli haritası, yalnız Serüven alt düğümü (Mağaraya gir)" },
-    { "yol": "maps/orman/orman-heykel-magarasi-v2.webp", "neden": "Heykel Mağarası v2 görseli" }
+    { "yol": "maps/hapishane", "neden": "Hapishane Adası'nın 4 gizli haritası (gizli: true; Game Master seçicisinde yok, Dungeondex listesinde yok; yalnız Serüven hapis oturumu). check:harita bunları kayıtlı savaş yoluyla açtığı için şimdilik pakette" }
   ]
 }
