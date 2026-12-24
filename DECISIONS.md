@@ -11,7 +11,8 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Takılmama:** adım sayaçla değil olay günlüğünden bulunur. Oyuncu sırayı bozarsa yapılmış adım geçilir; bu tur yapılamayan adımda "Turu bitir" parlar.
 - **Sadeleştirme:** düşman sırası kendiliğinden oynar ve yalnız izlenir. Tepki ve seçim soruları (Knocking Out, fırsat saldırısı) motorun önerisiyle geçer; oyuncunun ayarı değişmez.
 - **Kayıt yok:** savaş kaydı, karakterler, zar kilitleri, Keşif Defteri ve boss işaretleri yazılmaz; ≡ menüsünde Kaydet ve Yükle görünmez. Uçtan uca betik yerel depoyu önce ve sonra karşılaştırır.
-- **Doğrulama:** typecheck, ilgili 21 test dosyası (153 test), `check:harita` 166/166, uçtan uca `node scripts/ilk-savas-e2e.mjs` (masaüstü ve telefonda yalnız parlayan yere dokunarak biter), build ana parça 488,65 kB / 500. Süre: altı adım dokunma beklemesi olmadan 18 sn; "yaklaşık 3 dakika" tahmindir. `check:ses` atlandı (ilgisiz).
+- **AKIN ve TESLIM ile birlikte (birleştirmede):** `egitim` ve `solo` ayrı kipler, koşulları yan yana durur. "Teslim oldu" bir Game Master aracıdır: Akın'da ve eğitimde görünmez.
+- **Doğrulama:** typecheck, ilgili 21 test dosyası (153 test), `check:harita` 166/166, uçtan uca `node scripts/ilk-savas-e2e.mjs` (masaüstü ve telefonda yalnız parlayan yere dokunarak biter), build ana parça 488,65 kB / 500 (dört iş ve AKIN birleşmiş hâlde 492,21 kB). Süre: altı adım dokunma beklemesi olmadan 18 sn; "yaklaşık 3 dakika" tahmindir. `check:ses` atlandı (ilgisiz).
 
 ## SAVAS-SONU: öne çıkan kartlar ve telefonda titreşim (2026-12-24; yalnız arayüz, kural ve kayıt sürümü değişmedi)
 
