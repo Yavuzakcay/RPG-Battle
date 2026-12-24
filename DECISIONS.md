@@ -2,6 +2,21 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## DOKUNMA: savaşta dokunma ve geri tuşu (2026-12-24; yalnız arayüz, kural, kayıt ve oda protokolü sürümü aynı)
+
+- **Yaratığa dokunma:** dokunulan altıgen görünen bir yaratığın gövdesindeyse jetona dokunulmuş sayılır. 3 ft ızgarada üç altıgenin birleştiği orta nokta artık boş değil. Hedefin bütün altıgenleri boyanır. Alan nişanı, ışınlanma, çağırma, yerleştirme ve öteki altıgen seçilen kipler aynen; sis, gizlenme, sürü ve havadaki yaratık çizimle aynı listeden okunur.
+- **Kendi gövdesine kayma:** boşta kendi altıgenlerine dokunmak yürütmez, menüyü açar. Kaymak için Hareket ▸ Yürü seçilir.
+- **Boş altıgene büyü:** Fire Bolt gibi büyülerde ilk dokunuş nişan alır, aynı altıgene ikinci dokunuş ya da "Büyüyü at" atar.
+- **Eylem yapamayan karakter:** yapılamayan düğmeler nedeniyle pasif ("Baygın: bu tur eylem yok"), rozetler söner, "Turu bitir" öne çıkar. Hızı 0 olmayan durumda (Stunned, Incapacitated) hareket açık kalır; motorun kuralı bu.
+- **Geri tuşu:** açık olan en üstteki şeyi kapatır; hiçbiri yoksa savaşta "Çıkılsın mı?" sorar (o anda kaydedip gerçek durumu yazar), alt ekranda önceki ekrana döner, ana ekranda çıkar. Bitmiş savaşta sormaz. Tepki sorusunu geri tuşu yanıtlamaz (yanlışlıkla "kullanma" olmasın), elle zar istemini iptal eder. Sihirbazda bir önceki adıma döner.
+- **Sihirbazdan çıkış (kullanıcı eki):** ‹, Vazgeç ve geri tuşu, kaydedilmemiş değişiklik varsa "Kaydetmeden çıkılsın mı?" sorar; yoksa sormadan çıkar. Hazır gelen öneriler ve geri alınan seçim değişiklik sayılmaz (`src/screens/builder/degisti.ts`).
+- **Tarayıcı kısmı:** tarayıcıda geri tuşu ancak geçmişte girdi varsa yakalanır, bu yüzden bir şey açıkken geçmişe aynı adresle en çok 8 girdi eklenir, ana ekrana dönünce geri sarılır. APK kabuğu aynı işlevi `window.diceHexGeri()` ile çağırır; `false` dönerse uygulamadan çıkmalı.
+- **Tepki sorusu:** düğmede sonuç yazar ("Shield: AC 16, yine isabet", "Uncanny Dodge: hasar 15 → 7"). Zara bağlı olan gereken zarı söyler; hesaplanamayan tepkide yalnız ad kalır. Bağışık hedefte (BAGISIK-TEPKI-2) kapalı seçenek yalnız "hedef bağışık" der, sonucu hesaplanmaz; odak ilk açık düğmede, hepsi kapalıysa "Kullanma"da.
+- **Savaş bitince:** çekmece ve zar tepsisi kalkar, sonuç tablosu telefonda bütün alanı kullanır.
+- **"Düşmanlar kendiliğinden oynasın":** ≡ menüsünde, varsayılan kapalı, cihazda hatırlanır; Akın'daki yol. Çevrimiçi odada, izleyende ve eğitimde görünmez.
+- **Küçükler:** "☁ Hava" yalnız görünen, uçabilen ya da havadaki biri varken. Bildirimler sıradaki yaratığın üstüne gelecekse haritanın üst tarafında çıkar. Ayarlar'da "İlk savaş" başlığı düzeldi. "Ana saldırı" satırı en çok hasar beklenen saldırıyı yazar: Wizard'da cantrip, Extra Attack'ı olan dövüşçüde silah.
+- **Doğrulama** (184 ve AKIN-AYAR ile birleşmiş hâlde): typecheck; `src/ui`, `src/screens`, `src/dungeondex`, `src/i18n`, `src/app`, `src/room`, `src/oda`, `src/journey` ve bağışık tepki testleri (2064 test yeşil, 31'i yeni); gerçek dokunuşla uçtan uca `node scripts/dokunma-e2e.mjs` (bağışık hedefli tepki sorusu ve sihirbazdan çıkış dahil) ve `akin-e2e`; build (ana parça 494,07 kB / 500); check:harita 166/166. check:ses atlandı (ilgisiz). Tam `npm test` çalıştırılmadı.
+
 ## AKIN-AYAR: Akın'ın ikinci ayar turu, ek seçim ve eşya şartı (2026-12-24; kural, kayıt ve oda protokolü sürümü değişmedi)
 
 - **Bütçe (kullanıcı):** Normal boss katı 1,35 → 1,2; 9. seviye çarpanı 0,68 → 0,75.

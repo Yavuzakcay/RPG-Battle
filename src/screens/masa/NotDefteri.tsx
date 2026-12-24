@@ -5,6 +5,7 @@
  * istemci + `src/oda/notStore.ts`. Savaşa, kayda ve tekrar oynatmaya girmez. Tembel.
  */
 import { useEffect, useRef, useState } from 'react';
+import { GERI, useGeri } from '../../app/geriTusu';
 import { getLang, t } from '../../i18n';
 import { kampanyaOku } from '../../oda/kampanyaStore';
 import { kendiNotlarim, kendiNotSil, kendiNotYaz } from '../../oda/notStore';
@@ -164,6 +165,7 @@ export function NotDefteriPanel(props: { odaId?: string; kampanyaId?: string; gm
 export function NotDefteriDugmesi(props: { odaId?: string; gm: boolean }) {
   const N = t().masaNot;
   const [acik, setAcik] = useState(false);
+  useGeri(acik, () => setAcik(false), GERI.pencere);
   const [yeni, setYeni] = useState(0);
   const [, set] = useState(0);
   useEffect(() => (props.gm ? hostAbone((e) => { if (e.tur === 'not') set((n) => n + 1); }) : notAboneOl(() => set((n) => n + 1))), [props.gm]);

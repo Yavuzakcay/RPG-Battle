@@ -44,7 +44,8 @@ export interface MapCam {
   goTo: (p: Point) => void;
   /** Görev M2: mini haritada tutulan pencereyi sürükle (dünya noktası `p`, tutma payı `grab`); o tur takip durur. */
   dragView: (grab: Point, p: Point) => void;
-  keepVisible: (hexes: Offset[]) => void;
+  /** `altPx`: ekranın altında boş bırakılacak pay (Görev DOKUNMA: bildirimler). */
+  keepVisible: (hexes: Offset[], altPx?: number) => void;
 }
 
 const turnKey = (s: BattleState) => `${s.round}:${s.turnIndex}`;
@@ -201,7 +202,7 @@ export function useMapCamera(state: BattleState, screen: Size, scaleScreen?: Siz
     zoomBy: (f) => { manual(); update((c) => zoomAt(c, c.zoom * f, { x: screen.w / 2, y: screen.h / 2 }, sk, world, limits)); },
     goTo: (p) => { manual(); setOverviewState(false); setCam((c) => centerOn(clampCamera(withV(c), world), p, world)); },
     dragView: (grab, p) => { manual(); setOverviewState(false); setCam((c) => dragViewTo(clampCamera(withV(c), world), grab, p, world)); },
-    keepVisible: (hexes) => { if (big && !overview && hexes.length) setCam((c) => ensureVisible(clampCamera(withV(c), world), hexes.map(hexCenter), world)); },
+    keepVisible: (hexes, altPx = 0) => { if (big && !overview && hexes.length) setCam((c) => { const v = clampCamera(withV(c), world); return ensureVisible(v, hexes.map(hexCenter), world, undefined, altPx / scaleOf(sk, v.zoom)); }); },
   };
 }
 
