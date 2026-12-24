@@ -698,7 +698,12 @@ function oturumGuncelle(c: OdaIstemci, o: IstemciOlayi): void {
   const sec = { hp: (c.oda?.hpGorunurluk ?? 'tam') as HpVis };
   oturum = o.sifirlandi || !oturum
     ? createSession(c.durum, olaylariSuz(c.olaylar, null, c.durum, iz, sec))
-    : ((yeni) => ({ state: c.durum as BattleState, events: [...(oturum as Session).events, ...yeni], lines: [...(oturum as Session).lines, ...describeEvents(yeni, c.durum as BattleState)], error: null }))(olaylariSuz(o.yeni, oturum.state, c.durum, iz, sec));
+    : ((yeni, eski) => {
+      const events = [...eski.events, ...yeni];
+      // DONUSUM-ANIM: kopukken olmuş olaylar geçmiştir (efekti oynamaz); sınır sonraki olaylarda da taşınır.
+      const gecmisSonu = o.gecmis ? events.length : eski.gecmisSonu;
+      return { state: c.durum as BattleState, events, lines: [...eski.lines, ...describeEvents(yeni, c.durum as BattleState)], error: null, ...(gecmisSonu ? { gecmisSonu } : {}) };
+    })(olaylariSuz(o.yeni, oturum.state, c.durum, iz, sec), oturum);
   oturumAbone.yay(oturum);
 }
 

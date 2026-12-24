@@ -1,0 +1,41 @@
+/**
+ * Görev DONUSUM-ANIM: oynayan biçim değişimi ve diriltme animasyonları (yaratık başına en çok bir). Yaprak modül: savaş ekranının
+ * jetonu (`JetonFigur`) buradan okur, tembel efekt parçası (`donusumAkis.ts`) buraya yazar; çizen bileşen kaydın içinde gelir, böylece
+ * animasyon kodu savaş ekranının parçasına girmez. Durum, kayıt ve oda bunu bilmez.
+ */
+import { useSyncExternalStore, type ComponentProps, type ComponentType } from 'react';
+import type { Combatant } from '../battle/types';
+import type { AvatarCircle } from './Avatar';
+
+export type FigurProps = ComponentProps<typeof AvatarCircle>;
+/** `c` ve `figur`: jetonun güncel hâli; `boy`: bir yaratığın jeton ölçeği (eski biçiminki için). */
+export interface CizimProps { kayit: DonusumKaydi; c: Combatant; figur: FigurProps; boy: (c: Combatant) => number }
+export interface DonusumKaydi {
+  no: number; id: string; tur: 'donusum' | 'donus' | 'diriltme'; once: Combatant;
+  /** ms: süre, başlamadan önceki bekleme (zarlar dönerken eski hâl görünür), kaydın yazıldığı an. */
+  sure: number; gecikme: number; an: number;
+  /** Eski jeton merkezinin yenisine göre kayması (gövdesi büyüyen yaratıkta merkez kayar). */
+  kay: { x: number; y: number };
+  Ciz: ComponentType<CizimProps>;
+}
+
+let kayitlar: ReadonlyMap<string, DonusumKaydi> = new Map();
+const aboneler = new Set<() => void>();
+const degis = (m: Map<string, DonusumKaydi>) => { kayitlar = m; for (const f of [...aboneler]) f(); };
+const abone = (f: () => void) => { aboneler.add(f); return () => { aboneler.delete(f); }; };
+
+export const donusumKayitlari = (): ReadonlyMap<string, DonusumKaydi> => kayitlar;
+/** Yazar (`null`: kaydı kaldırır). */
+export function donusumYaz(liste: ReadonlyArray<readonly [string, DonusumKaydi | null]>): void {
+  if (!liste.length) return;
+  const m = new Map(kayitlar);
+  for (const [id, k] of liste) { if (k) m.set(id, k); else m.delete(id); }
+  degis(m);
+}
+/** Süresi dolan kayıt; arada aynı yaratık yeniden değiştiyse yenisine dokunmaz. */
+export function donusumBitti(id: string, no: number): void { if (kayitlar.get(id)?.no === no) donusumYaz([[id, null]]); }
+export function donusumTemizle(): void { if (kayitlar.size) degis(new Map()); }
+
+const yok = () => undefined;
+export const useDonusumKaydi = (id: string): DonusumKaydi | undefined => useSyncExternalStore(abone, () => kayitlar.get(id), yok);
+export const useDonusumKayitlari = (): ReadonlyMap<string, DonusumKaydi> => useSyncExternalStore(abone, donusumKayitlari, donusumKayitlari);

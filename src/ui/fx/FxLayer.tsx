@@ -12,7 +12,14 @@ import type { Offset } from '../../rules/hex';
 import type { BattleEvent, BattleState, Combatant } from '../../battle/types';
 import { ARC_FADE, BIG_AURA, FX, SCREEN_BUDGET, SU, allocate, deathShots, fxShots, groundFx, hexVariant, stillFrame, waterHexes, type FxShot, type FxSprite, type GroundPatch, type WaterHex } from './fxPlan';
 import { hash01 } from './flames';
+import { Strip, gelinceGor } from './Strip';
+import { donusumSuresi, donusumSuz } from './donusum';
+import { useDonusumKayitlari } from '../donusumDepo';
+import { useDonusum } from './donusumAkis';
+import { DonusumCizim } from './DonusumCizim';
+import { storedDiceAnim } from '../diceAnim';
 import './fx.css';
+export { Strip };
 
 const BASE = import.meta.env.BASE_URL;
 /** Kuyruk E2: mermi uçuş süresi (ms). */
@@ -20,36 +27,6 @@ const TRAVEL_MS = 320;
 
 type Pt = { x: number; y: number };
 interface Geo { hexCenter: (o: Offset) => Pt; tokenCenter: (c: Combatant) => Pt; hexW: number; hexH: number }
-
-/** Tek şerit karesi: animasyonlu (`fx-play`, steps) ya da statik tek kare. Görsel galerisi (`src/ui/galeri/`) de kullanır. */
-export function Strip({ s, x, y, w, h, animated, delay = 0, loop, hold, rotate, cx, cy, tint, outline, className, hue, style, inset = 0 }: {
-  s: FxSprite; x: number; y: number; w: number; h: number; animated: boolean; delay?: number; loop?: boolean;
-  /** Kuyruk E4c: tek seferlik ama kalıcı doku: kareler sırayla oynar, son karede kalır (normal tek seferlik animasyon sonunda boşa kayardı). */
-  hold?: boolean;
-  /** EFEKT-KESIM-2: kare iki yandan bu kadar kaynak piksel içeriden (uç uca parçada kenar saydamla karışıp çizgi bırakmaz). */
-  inset?: number; rotate?: number; cx?: number; cy?: number;
-  tint?: string; outline?: string; className?: string; hue?: number; style?: CSSProperties;
-}) {
-  const frame = stillFrame(s);
-  const img: CSSProperties = animated && hold && s.frames > 1
-    ? ({ '--shift': `${-s.w * (s.frames - 1)}px`, animation: `fx-play ${s.ms}ms steps(${s.frames - 1}) ${delay}ms both` } as CSSProperties)
-    : animated
-    ? ({ '--shift': `${-s.w * s.frames}px`, animation: `fx-play ${s.ms}ms steps(${s.frames}) ${delay}ms ${loop ? 'infinite' : 'both'}` } as CSSProperties)
-    : { transform: `translateX(${-s.w * frame}px)` };
-  // Statik tek seferlik efekt gecikmesine dek gizli, sonra tek kare (hareket yok).
-  const box0: CSSProperties | undefined = !animated && delay > 0 ? { animation: `fx-appear 1ms step-end ${delay}ms both` } : undefined;
-  // Kuyruk A2: konturlu şerit (Çizili Duvar): normal karışım + koyu gölge; açık ve koyu haritada okunur.
-  const box1: CSSProperties | undefined = outline ? { ...box0, mixBlendMode: 'normal', filter: `drop-shadow(0 0 1px ${outline}) drop-shadow(0 0 2px ${outline}) drop-shadow(1px 1px 0 ${outline})` } : box0;
-  // Kuyruk E2: simge sayfaları (macenta anahtarlı, saydam) normal karışımla; hue-rotate renk satırı türetir.
-  const box: CSSProperties | undefined = (s.blend === 'normal' || hue || style) ? { ...box1, ...(s.blend === 'normal' ? { mixBlendMode: 'normal' } : {}), ...(hue ? { filter: `hue-rotate(${hue}deg)` } : {}), ...style } : box1;
-  return (
-    <svg className={`fx-e1${className ? ` ${className}` : ''}`} x={x} y={y} width={w} height={h} viewBox={`${inset} 0 ${s.w - 2 * inset} ${s.h}`} overflow="hidden" preserveAspectRatio="none"
-      style={box} data-fx={s.id} data-animated={animated ? '1' : '0'}
-      {...(rotate ? { transform: `rotate(${rotate} ${cx ?? x + w / 2} ${cy ?? y + h / 2})` } : {})}>
-      <image href={`${BASE}${s.file}`} width={s.w * s.frames} height={s.h} preserveAspectRatio="none" style={img} filter={tint ? `url(#fx-tint-${tint.slice(1)})` : undefined} />
-    </svg>
-  );
-}
 
 /** Renk çarpanı filtresi (çizili duvar: Harita Öğretisi tonu). */
 function TintFilter({ color }: { color: string }) {
@@ -185,24 +162,24 @@ function FireArea({ id, s, fire, geo }: { id: string; s: Live; fire: NonNullable
 /** Kuyruk E2: koni dokusu kırpma yolu (çıkıştan nişana, SRD genişliği = uzaklık: yarı açı ≈ 26,6°). */
 const CONE_TAN = 0.5;
 
-export function FxShots({ state, events, enabled, reduceMotion, geo, lead, onActive }: {
+export function FxShots({ state, events, gecmisSonu, enabled, reduceMotion, geo, lead, onActive }: {
   state: BattleState; events: BattleEvent[]; enabled: boolean; reduceMotion: boolean; geo: Geo;
+  /** DONUSUM-ANIM: günlüğün bu sıraya kadarı geçmiş (odaya yeniden bağlanınca yakalanan olaylar): efekti oynamaz. */
+  gecmisSonu?: number;
   /** Zar tepsisi önce dönsün: yeni olaylar için gecikme (ms). */
   lead: (fresh: BattleEvent[]) => number;
   onActive: (info: { targets: Set<string>; count: number; loopBudget: number }) => void;
 }) {
-  const seen = useRef(events.length);
-  const prev = useRef(state);
   const [live, setLive] = useState<Live[]>([]);
-  const count = live.reduce((n, s) => n + (s.animated ? s.fire ? s.fire.flames.length + 1 : 1 : 0), 0);
+  // DONUSUM-ANIM: biçim değişimi ve diriltme jetonun kendi yerinde oynar (`JetonFigur`); yeni olaylar da buradan.
+  const ani = useDonusum({ state, events, gecmisSonu, acik: enabled && !reduceMotion, merkez: geo.tokenCenter, lead, Ciz: DonusumCizim });
+  const donusen = useDonusumKayitlari();
+  const count = live.reduce((n, s) => n + (s.animated ? s.fire ? s.fire.flames.length + 1 : 1 : 0), 0) + donusen.size;
   useEffect(() => {
-    const fresh = events.slice(seen.current);
-    const before = prev.current;
-    seen.current = events.length;
-    prev.current = state;
+    const { taze: fresh, before, plan } = ani.current;
     if (fresh.length === 0) return;
     const start = lead(fresh);
-    const shots = [...fxShots(fresh, before), ...deathShots(before, state)];
+    const shots = [...donusumSuz(fxShots(fresh, before), plan, (tur) => donusumSuresi(tur, storedDiceAnim())), ...deathShots(before, state)];
     if (!shots.length) return;
     // Bütçe: tek seferlikler önce; jeton başına ve ekranda sınır (aşan statik tek kare).
     const keyed = shots.map((s, i) => ({ ...s, id: Math.random() + i, delay: s.delay + start }));
@@ -222,7 +199,7 @@ export function FxShots({ state, events, enabled, reduceMotion, geo, lead, onAct
     return () => window.clearTimeout(timer);
   }, [events, state]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const targets = useMemo(() => new Set(live.flatMap((s) => (s.targetId ? [s.targetId] : []))), [live]);
+  const targets = useMemo(() => new Set([...live.flatMap((s) => (s.targetId ? [s.targetId] : [])), ...donusen.keys()]), [live, donusen]);
   useEffect(() => { onActive({ targets, count, loopBudget: Math.max(0, SCREEN_BUDGET - count) }); }, [targets, count]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const tints = [...new Set(live.flatMap((s) => (s.ton && !s.link ? [s.ton] : [])))];
@@ -341,7 +318,7 @@ export function FxShots({ state, events, enabled, reduceMotion, geo, lead, onAct
         // Kuyruk E4c: çapa (karenin üstten oranı) jetonun tabanına (merkez + 0,36 altıgen yüksekliği) oturur: yükselen toz jetonun altından çıkar.
         const y = s.anchor !== undefined ? p.y + geo.hexH * 0.36 - (s.anchor - 0.5) * h : p.y + (s.dy ?? 0) * geo.hexW;
         return <Strip key={s.id} s={s.sprite} x={p.x - w / 2} y={y - h / 2} w={w} h={h} animated={s.animated} delay={s.delay} rotate={s.rotate} tint={s.ton} hue={s.hue}
-          style={s.alpha !== undefined ? { opacity: s.alpha } : undefined}
+          style={s.gizli ? gelinceGor(s.delay) : s.alpha !== undefined ? { opacity: s.alpha } : undefined}
           className={s.sprite.kind === 'isaret' ? `fx-simge${s.animated ? '' : ' still'}` : undefined} />;
       })}
     </g>
