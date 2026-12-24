@@ -3,6 +3,7 @@
   "bolge": "bataklik",
   "gorsel": "bataklik/bataklik-klasik",
   "name": "Bataklık",
+  "gizli": true,
   "environmentId": "sualt-batakl-k",
   "orientation": "flat-top",
   "offset": "odd-q",

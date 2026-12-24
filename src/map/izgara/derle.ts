@@ -7,6 +7,7 @@
 import ayar from '../../../data/v2-izgara.json';
 import { footprint } from '../../rules/footprint';
 import { neighbors } from '../../rules/hex';
+import { IMAGE_H, IMAGE_W } from '../effects';
 import { disAnahtar, type RawMap } from '../maps';
 import { isSafeStart, terrainOf } from '../terrain';
 import { inisKaydi, donusturucu, koordinatlariTopla, type KoordinatKaydi } from './koordinat';
@@ -84,6 +85,7 @@ export function derleHarita(model: IzgaraModeli, raw: RawMap, hedefOf: (id: stri
     if (t.v2 === null || t.notlar.some((n) => n.includes('uygun yer yok') || n.includes('tutmuyor') || n.includes('oyun alanı dışında'))) sorunlar.push(`${k.yol}: ${t.notlar.join('; ')}`);
     yaz(h, k.yol, t.v2);
   }
+  efektNoktalari(model, h);
 
   // Serüven, sefer, yerleşim ve hapishane verisindeki v1 listelerinin karşılığı (oyun `disHexler` ile okur).
   const dis: Record<string, Array<[number, number]>> = {};
@@ -102,6 +104,18 @@ export function derleHarita(model: IzgaraModeli, raw: RawMap, hedefOf: (id: stri
   }
   if (Object.keys(dis).length) h.dis = dis;
   return bitir(model, h, raw, sorunlar, notlar, d.ornekle);
+}
+
+/**
+ * Görev ESKI-HARITA: görselde duran ışık efektinin noktaları (`yerler` yolu `variants[1].effects[0].points`): görsel pikselinden
+ * efekt çerçevesine (1280×715, kırpılmış ızgara dikdörtgeni). Yalnız görünüm; yazılmayan efekt v1'deki gibi kalır.
+ */
+function efektNoktalari(model: IzgaraModeli, h: RawMap): void {
+  const [a, , c] = model.veri.izgara.kose;
+  for (const y of model.veri.yerler ?? []) {
+    if (!/^variants\[\d+\]\.effects\[\d+\]\.points$/.test(y.yol) || !y.noktalar) continue;
+    yaz(h, y.yol, y.noktalar.map(([x, z]) => [Math.round(((x - a[0]) / (c[0] - a[0])) * IMAGE_W), Math.round(((z - a[1]) / (c[1] - a[1])) * IMAGE_H)]));
+  }
 }
 
 /** Görev EJDER-MEZARI: başlangıç alanının görseldeki poligonundaki yürünür altıgenler (1 tabanlı). */

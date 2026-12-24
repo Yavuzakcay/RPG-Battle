@@ -4,6 +4,7 @@
  "gorsel": "yerlesim/kasaba-lagim",
  "name": "Kasaba Lağımı",
  "nameEn": "Town Sewers",
+ "gizli": true,
  "environmentId": "yeralt-ma-ara",
  "orientation": "flat-top",
  "offset": "odd-q",

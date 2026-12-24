@@ -4,6 +4,7 @@
  "gorsel": "derinlikler/derinlikler-mezar-labirenti",
  "name": "Mezar Labirenti",
  "nameEn": "Tomb Labyrinth",
+ "gizli": true,
  "environmentId": "yeralt-ma-ara",
  "orientation": "flat-top",
  "offset": "odd-q",

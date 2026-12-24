@@ -78,7 +78,9 @@ setVarsayilanIzgara(2);
 const hepsi = [...maps];
 setVarsayilanIzgara(1);
 const acik = hepsi.filter((m) => !m.gizli);
-const onerili = acik.filter((m) => m.oneriHedef);
+/** ESKI-HARITA: seçiciden kalkan 5 ft haritaların önerisi veride kalır (kayıtlı oda taslağı açar); onlar da denetlenir. */
+const ESKI_ONERILI = ['bataklik', 'beyaz-sehir-dis-kapi', 'dag', 'dungeon', 'kasaba-lagim', 'magara'];
+const onerili = hepsi.filter((m) => m.oneriHedef);
 
 /** Hedefin denetimi: sorun metinleri (boş = tamamlanabilir). */
 function sorunlar(s: BattleState, g: Goal, yol: ReadonlyMap<string, number>): string[] {
@@ -124,9 +126,9 @@ function sorunlar(s: BattleState, g: Goal, yol: ReadonlyMap<string, number>): st
 }
 
 describe('HARITA-HEDEF: veri', () => {
-  it('görünen her haritanın hedefi ya da önerisi var, gizli haritada öneri yok', () => {
+  it('görünen her haritanın hedefi ya da önerisi var, gizli haritada öneri yalnız ESKI-HARITA\'da kalkanlarda', () => {
     expect(acik.filter((m) => !m.goals && !m.oneriHedef).map((m) => m.id)).toEqual([]);
-    expect(hepsi.filter((m) => m.gizli && m.oneriHedef).map((m) => m.id)).toEqual([]);
+    expect(hepsi.filter((m) => m.gizli && m.oneriHedef).map((m) => m.id).sort()).toEqual(ESKI_ONERILI);
     expect(acik.filter((m) => m.goals && m.oneriHedef).map((m) => m.id)).toEqual([]);
     expect(onerili).toHaveLength(47);
   });
