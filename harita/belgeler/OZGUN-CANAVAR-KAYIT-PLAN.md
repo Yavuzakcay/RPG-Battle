@@ -1,6 +1,6 @@
 # Özgün yaratıklar: kayıt envanteri ve tasarım planı
 
-**Görev:** OZGUN-CANAVAR-KAYIT-PLAN (2026-12-22). Kaynak: `origin/birlesik` `98ec4246`, kural sürümü 164. **Hiçbir kayıt, veri ya da kod değişmedi.** Cuggul kayıtları kullanıcı onayını bekliyor.
+**Görev:** OZGUN-CANAVAR-KAYIT-PLAN (2026-12-22). Kaynak: `origin/birlesik` `98ec4246`, kural sürümü 164. **Hiçbir kayıt, veri ya da kod değişmedi.** Cuggul kayıtları sonradan yapıldı: `CUGGUL-KAYIT.md`.
 Satır satır tablo: `OZGUN-CANAVAR-KAYIT-PLAN.csv` (194 satır; CR, AC, can ve saldırılar JSON'dan betikle okundu). ⚠ = kullanıcı kararı ya da yorum.
 Mahşer kadrosu (yedi iblis, sunak hayvanları, melekler) kapsam dışı.
 
@@ -98,6 +98,8 @@ Kurulumlar, güçler ve ölçüm hedefleri o görevin raporunda (`harita/belgele
 | Kara Malek (son hâl) | `malek-kara` | Necrotic |
 
 ## 6. Tasarım: Cugguller
+
+> Bu bölüm eski öneridir. Uygulanan karar `CUGGUL-KAYIT.md`.
 
 Tür hepsinde Plant. Evre 1 saldıramaz, yalnız çığlık atar (Shrieker Fungus). Üst evreler kabilenin elementine uyan SRD canavarıdır.
 Bölgeler: Orman → Orman, Buz → Buzul, Lav → Volkan Adası, Kaya → Dağ, Kök → Derinlikler, Kum → Çöl, Bataklık → Bataklık, Çayır → Yeşil Höyük çevresi.
@@ -207,10 +209,10 @@ Hepsi mevcut çizimlerle kapanabilir; zorunlu yeni efekt sayfası yok. İsteğe 
 | Malek canavar mı, kâğıt mı | karar verildi: kâğıt düşman |
 | Yedi hâlin gücü ve hasar türleri | karar verildi: KARA-MALEK-KAGIT |
 | Çayır Cuggulu nerede | karar verildi: Yeşil Höyük çevresi |
-| Nur Cuggulu | karar verildi: kaydı yok |
-| Kök Cuggulu | karar verildi: Derinlikler'de bölgesini savunur |
+| Nur Cuggulu | yeni karar (2026-12-24): kaydı var, `CUGGUL-KAYIT.md` |
+| Kök Cuggulu | **yapıldı (2026-12-24):** bölgesini savunur (15 ft, kovalamaz), `CUGGUL-KAYIT.md` |
 | 59 kayıt seçicide görünsün mü | karar verildi: evet, ayrı PR |
-| 32 Cuggul kaydı ve `savunur` kuralının eşikleri (§6) | **kullanıcı onayı bekliyor** |
+| Cuggul kayıtları ve davranışı (§6) | **yapıldı (2026-12-24, kural sürümü 181):** 36 kayıt, `CUGGUL-KAYIT.md`; §6'daki SRD tabanlı 32 kayıtlık öneri kullanılmadı |
 
 ## 11. Doğrulama
 

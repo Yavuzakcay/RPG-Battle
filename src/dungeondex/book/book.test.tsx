@@ -23,7 +23,8 @@ describe('Dungeondex Kitap', () => {
     // Görev KATALOG-F2: 330 SRD canavarı + 22 Dungeondex kadim kaydı (KATALOG-F2-DUZELT); KATALOG-DEX-DENGE-HAZIRLIK: + 30 Mühür Ruhu.
     // MONSTER-BOSS-DENGE: + 5 Kadim mücevher evresi (kapak sayacı 387). KESIM-VE-EKLEME: + 35 yeni yaratık, + 26 füzyon (448).
     // FUZYON-50: + 20 füzyon (448 → 468; o görevde güncellenmemişti).
-    expect(m).toContain('468 canavar');
+    // CUGGUL-KAYIT: + 36 Cuggul (468 → 504).
+    expect(m).toContain('504 canavar');
     expect(m).toContain('splash-kapali-kanat');
     expect(m).not.toContain('dex-cat-buyu');
   });

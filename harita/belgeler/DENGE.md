@@ -26,6 +26,42 @@ Bir savaş 40 turda bitmezse koşu kayıp sayılır (oyunda böyle bir sınır y
 - Tur sınırına takılan savaşların çoğunda yenilenen Troll ya da Oni vardı.
 - Komut: `npm run sim:akin -- 50` ve `npm run sim:akin -- 50 --seviye 5 --uzunluk 7`.
 
+## Not: MALEK-KADEME-AYAR (2026-12-24, kural sürümü 181) — dinlenmesiz zincirde 4. kademe hedefte, 5. ve 6. hedefin altında ⚠
+
+Yalnız `data/boss-kademe.json` `malek-dinlenmesiz`: efsanevi hasar çarpanı 4. kademede 0,1 → 1, 5. kademede 0,1 → 0,3. Parti `boss-hedef-buyulu`, Çöl gündüz, Normal, 100 zincir. Ayrıntı `KARA-MALEK-KAGIT.md` bölüm 4.
+
+| Birikimli % | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|---|
+| Hedef | 90 | 80 | 70 | 50 | 40 | 30 |
+| Önce (176) | 100 | 100 | 98 | 89 | 71 | 53 |
+| Şimdi (181) | 100 | 100 | 98 | **50** | **30** ⚠ | **22** ⚠ |
+
+- **Tutmayan:** 5. kademe hedefin 10, 6. kademe 8 puan altında. 5'e varan 50 partinin 30'u kazandı (%60; gereken %80, denemede %75 görünüyordu). 6. kademenin açığı 5'ten geliyor. Tek ayar turu istendiği için yeniden ayarlanmadı.
+- **Kara Malek:** 108 savaşta **%24** (önce %17; hedef 20, kabul 15–25). Ayarı aynı; Kara'ya daha çok dört kişilik parti varıyor. Altıyı geçen yalnız 22 parti olduğu için bu sayı daha belirsiz.
+- 1–3. kademe değişmedi.
+
+## Not: CUGGUL-KAYIT (2026-12-24, kural sürümü 181) — yetişkin ve ulu Cugguller 100'er savaş, ayar yapılmadı
+
+Parti galibiyeti, tohum 1–100, 5 ft ızgara. Yetişkin: 3 Cuggul, `standart` 5. seviye. Ulu: tek Cuggul, `boss-hedef` 10. seviye. Komut: `npx vite-node src/sim/yeniDengeRun.ts -- 100 --zorluk normal --id cuggul-forest-2`.
+
+| Kabile | Harita | Yetişkin (CR 4) ×3 | tur | Ulu (CR 15) ×1 | tur |
+|---|---|---:|---:|---:|---:|
+| Orman | `orman` | 100 | 3,0 | 92 | 3,3 |
+| Çayır | `orman-yolu-pusu` | 100 | 3,1 | 100 | 3,4 |
+| Buz | `k29-buzul-kamp` | 100 | 3,7 | 100 | 3,8 |
+| Lav | `derin-lav` | 91 | 4,5 | 84 | 4,2 |
+| Kaya | `k29-dag-karakol` | 98 | 6,8 | 93 | 5,7 |
+| Kök (bölgesini savunur) | `derin-mantar` | 100 | 4,0 | 100 | 4,1 |
+| Kum | `col` | 100 | 3,0 | 96 | 3,0 |
+| Bataklık | `k29-batak-kamp` | 100 | 3,4 | 100 | 3,3 |
+| Nur | `k34-beyaz-sehir-dis-kapi` | 96 | 4,2 | **12** ⚠ | 4,6 |
+
+- **Neden kolay:** Cuggul ilk vuruşu partiye bırakır. Sayılar CR eğrisinde; kolaylık davranıştan geliyor, ayar yapılmadı (kullanıcı kararı).
+- **Ulu Nur'un %12'si haritadan:** Beyaz Şehir Kapısı'nda öteki Ulular da düşük (30'ar savaş: Kum %17, Orman %30). Nur aynı partiye karşı Çöl'de %97.
+- **Kök:** 15 ft'lik bölgesini yerinden savunur, kovalamaz (kullanıcı kararı). Öteki kabileler gibi kaçarken yetişkin %88'di; yerinde beklerken %100. Ulu değişmedi.
+- **⚠ Açık konu, Mezar Labirenti'nde parti bekleyen düşmana yetişemiyor:** üç yetişkin Kök'e karşı 100 savaşın 100'ü tur sınırında bitti (`derin-mezar`). İzlenen savaşta (tek Ulu Kök, tohum 1) partinin yapay zekâsı turlarca aynı iki yer arasında gidip geldi: eşit görünen iki yol arasında her tur karar değiştiriyor. Cuggul kuralından değil; yerinden kıpırdamayan her düşmanda çıkabilir. Kök bu yüzden Mantar Mağarası'nda ölçüldü. Şimdi düzeltilmedi (kullanıcı kararı).
+- Ölçüm 177–180 kuralları birleşmeden yapıldı; üç Ulu (Orman, Lav, Nur) 177 birleşince 100'er savaşla yinelendi, sonuç aynı.
+
 ## Not: ATALET-AYAR (2026-12-24, yalnız can eki) — Atalet %10 hedefte
 
 Buz duvarı düzelince (178) kadro hâlâ kolaydı (%24). Yalnız bossun can eki değişti, seviye ve refakatçiler aynı. İki deneme hakkının ikisi de kullanıldı.
@@ -127,6 +163,34 @@ Yalnız boss profilli kâğıt düşmanın yapay zekâsı: panelli duvarı parti
 | Azurit | – | 89 / 1184 |
 
   "Önce" bu görevin hızlandırma öncesi kodu. Kalan sürenin çoğu, büyücünün yürüyebileceği her altıgende bütün büyüleri motorla denemesi. Kararı değiştirmeden büyük kazanç kalmadı.
+
+## Not: YZ-HIZ (2026-12-24, kural sürümü 176 aynı) — yedi Mahşer bossu sınırda, Kızıl ve Ak hâlâ üstünde ⚠
+
+Yalnız yapay zekânın karar süresi; kararlar birebir aynı, kazanma oranları değişmedi. Sınır: telefon tahmini (ölçüm × 4) ortalama 250, en uzun 1500 ms. Gerçek telefonda ölçülmedi.
+Eski ve yeni kod aynı makinede art arda koşuldu (boş makine; Mahşer 4, Malek 3 savaş). Her hücre ortalama / en uzun, bossun kendi kararları. Yeni kodda ortalama iki ya da üç tekrarın ortası, en uzun tekrarların en kötüsü.
+
+| Boss | Önce | Sonra | Sonra, ısıtmalı | Derlenmiş paket, ısıtmalı |
+|---|---:|---:|---:|---:|
+| Kızıl | 1861 / 25971 | 744 / 5477 | 741 / 4832 | 522 / 3210 ⚠ |
+| Ak | 737 / 3899 | 520 / 2825 | 517 / 2323 | 331 / 1844 ⚠ |
+| Altın | 463 / 3799 | 272 / 2454 | 251 / 1878 | 185 / 1849 ⚠ |
+| Kara | 158 / 1930 | 122 / 2054 | 120 / 1684 | 76 / 1056 |
+| Cebin | 390 / 1360 | 201 / 1144 | 209 / 793 | 153 / 708 |
+| Atalet | 284 / 1250 | 221 / 1485 | 224 / 1149 | 138 / 609 |
+| Armağan | 263 / 2074 | 191 / 1646 | 195 / 1466 | 142 / 1225 |
+| Mahir | 196 / 1479 | 138 / 841 | 144 / 863 | 98 / 618 |
+| Haris | 244 / 1535 | 173 / 1431 | 162 / 863 | 117 / 597 |
+| Candan | 194 / 1148 | 159 / 809 | 156 / 629 | 113 / 628 |
+| Hodbin | 218 / 1397 | 160 / 1003 | 167 / 957 | 119 / 755 |
+
+- **Isıtmalı:** savaş ekranı açılınca karar kodu boş anlarda çalıştırılır (`src/ui/yzIsitma.ts`; ölçümde `--isit`). Oyuncunun gördüğü budur; soğuk başlangıç bu sütunda.
+- **İlk üç sütun** resmi araç (`vite-node`), aşağıdaki tabloyla aynı yöntem. Uygulama derlenmiş pakettir; aynı kararlar pakette ≈%25–40 kısa sürüyor.
+- **Makine hızı oynuyor:** eski kod da bugün aşağıdaki tablodakinden kısa çıktı (Cebin 390, tabloda 431; Atalet 284, tabloda 385). Atalet'te kazanç %21; en yavaş makinede ortalaması yine sınırı aşabilir.
+- **Refakatçi ve parti dahil bütün savaşın en uzun kararı** (önce → ısıtmalı, parantezde paket): Haris 17036 → 3282 (1927 ⚠), Cebin 12856 → 1938 (1438), Candan 10518 → 968 (816), Atalet 8746 → 2641 (1582 ⚠), Armağan 5153 → 2237 (1225), Mahir 3243 → 2404 (1668 ⚠), Hodbin 1410 → 980 (794). Kalanlar savaş başındaki Balor, Horned Devil ve Mira kararları; aynı karar ısınınca sınırın altında.
+- **Birleştirmeden önce, kural sürümü 180'de yeniden** (boş makine; derlenmiş paket, ısıtmalı; ortalama / en uzun): Kızıl 548 / 3409 ⚠, Ak 361 / 2164 ⚠, Altın 196 / 1687 ⚠, Kara 85 / 1213, Cebin 152 / 676, Atalet 240 / 879 (yeni can ayarıyla), Armağan 131 / 1141, Mahir 92 / 489, Haris 163 / 522, Candan 109 / 488, Hodbin 111 / 606. Bütün savaşın en uzunu: Atalet 3069 ⚠, Haris 2304 ⚠, Mahir 1533 ⚠, ötekiler sınırda.
+- **Haris, dört eşyasıyla (180), resmi araç:** önce 283 / 993, sonra 250 / 1193, ısıtmalı 219 / 719. Savaşın en uzun kararı 13671 → 3199.
+- **Kararların aynılığı (181'de):** 11 boss ve 3 senaryonun savaş imzası ana dalla aynı; 353 savaşta (12 sınıf partisi, 3–20. seviye; 90'ı Cuggul'lu) 46.666 karar kısayollu ve kısayolsuz aynı; 5563 kaydedilmiş karar 180'de aynıydı. İlk geniş denetim aday budamada üç açık buldu (ikisi kararı değiştiriyordu), düzeltildi: `DECISIONS.md` YZ-HIZ.
+- **Kızıl ve Ak neden inmiyor:** her aday büyü en az bir kez motorla denenmek zorunda ve bir deneme ≈3 ms (öteki bosslarda 1–2 ms). Kalan süre tek bir yere toplanmıyor. Seçenekler `DECISIONS.md` YZ-HIZ.
 
 ## MAHSER-YOL-A doğrulama turu: 16 kadro, tek tablo (2026-12-24; kural sürümü 174)
 

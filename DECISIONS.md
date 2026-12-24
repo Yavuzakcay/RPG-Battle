@@ -25,6 +25,54 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Bilinen sınırlar:** yalnız savaş öncesi kurulumda yapılan işler (Find Familiar ritüeli, binmiş başlama) Akın'da yok. EN arayüzde katalog eşyasının açıklaması kısa etki özeti (güç metinleri yalnız Türkçe yazılı).
 - **Doğrulama:** typecheck; ilgili testler (Akın'ın 35 testi, yolculuk, savaş ekranı, kayıt, menü, eşya, dil, APK ve modül başlatma testleri); build (ana parça 490,05 kB / 500); build:apk ve `apk-e2e`; `akin-e2e` telefon ve masaüstü; check:harita 166/166; check:ses 15/15. Tam `npm test` çalıştırılmadı.
 - **Ana dalla uyum:** CUGGUL-KAYIT (kural sürümü 181) ile geçici kopyada typecheck, 187 ilgili test ve build geçti; ölçülen 300 koşunun düşman listeleri aynı.
+## MALEK-KADEME-AYAR: dinlenmesiz zincirin 4–6. kademesi (2026-12-24; yalnız veri, kural sürümü 181 aynı)
+
+- **İstek (kullanıcı):** 4–6. kademe %50 / 40 / 30; bir ayar turu, tutmayan yazılır; Kara ve 1–3. kademe bozulmaz.
+- **Seçilen düğme:** efsanevi eylemlerin hasar çarpanı, 4. kademe 1, 5. kademe 0,3; 6. kademe 0,1 kaldı. Can eki 176'da etkisiz çıkmıştı; en yüksek büyü seviyesini değiştirmek 4. kademede daha iyi sonuç vermedi.
+- **Sonuç (100 zincir):** 50 / 30 / 22 (önce 89 / 71 / 53). 4. kademe tuttu; 5. ve 6. kademe 10 ve 8 puan altta ⚠, ikinci tur yapılmadı.
+- **Kara %24** (108 savaş, önce %17; kabul 15–25): ayarı aynı, varan parti daha kalabalık. 1–3. kademe 100 / 100 / 98, aynı.
+- Kurulum oyunda değil; zincir oyuna bağlanırken uygulanacak.
+- **Doğrulama:** typecheck, `src/sim/kademe.test.ts` (6), build (486,91 kB / 500). check:harita ve check:ses atlandı (ilgisiz). Tam `npm test` çalıştırılmadı.
+
+## YZ-HIZ: yapay zekâ karar süresi (2026-12-24; kararlar birebir aynı, kural sürümü (181) ve kayıt sürümü (44) değişmedi)
+
+- **Sonuç (180'de ölçüldü):** yedi Mahşer bossu (Cebin, Atalet, Armağan, Mahir, Haris, Candan, Hodbin) ve Kara Malek sınırda (telefon tahmini ortalama 250, en uzun 1500 ms). Altın'ın ortalaması sınırda (196), tek en uzun kararı üstünde (1687). **Kızıl (548 / 3409) ve Ak (361 / 2164) sınırın üstünde kaldı ⚠.** Derlenmiş paket, ısıtmalı; önce/sonra tablosu `harita/belgeler/DENGE.md` YZ-HIZ.
+- **Durulan yer (kullanıcı kuralı: karar değişecekse dur):** Kızıl ve Ak karar değiştirmeden inmiyor. Seçenekler:
+  - (a) Kararı oyuncu beklerken değil önceden hesaplamak (önceki animasyon sürerken ya da Web Worker'da). Karar aynı kalır, süre kısalmaz ama ekran donmaz. **Öneri bu.**
+  - (b) Malek'e de Mahşer bosslarındaki kısa önizlemeyi vermek. Karar değişir: yeni kural sürümü ve Malek dengesinin yeniden ölçümü gerekir. Kazancı ölçülmedi.
+  - (c) Malek'in denediği yer ve yüksek yuva adayını azaltmak. Karar değişir, (b) ile aynı bedel. Kazancı ölçülmedi.
+  - (d) Malek için sınırı yükseltmek.
+- **Ne yapıldı:**
+  - Denemeler yanıt belli olunca biter: yapay zekâ "yapılabilir mi, dost vuruyor mu" diye sorarken motor artık hasarı, tepkileri ve komut sonunu hesaplamaz (`src/battle/yzSuzgec.ts`; yalnız yapay zekâ kurar, oyuncu komutunda yok).
+  - İlk tur büyü seçimi: iyimser hâliyle bile en iyiyi geçemeyen aday tam önizlenmez (`ai/evaluate.ts` `enIyiler`).
+  - Yer taraması: büyücünün yerinden bağımsız retler ve alanlar bir kez hesaplanır; eşiği geçen ilk yerde durulur; uçanın ulaşamayacağı yer için bütün harita aranmaz (Deva'nın tek kararı 2371 → ≈175 ms, bu makinede).
+  - Soğuk başlangıç: savaş ekranı açılınca karar kodu boş anlarda bir kez çalıştırılır (`src/ui/yzIsitma.ts`; en uzun adımı bu makinede ≈30–45 ms).
+- **⚠ Varsayım:** aday budama bir üst sınır tahminine dayanır (pay 1,25 kat + 2 puan, `data/yapay-zeka.json` `yzHiz`). Matematiksel kanıtı yok; yeni bir etki ya da tepki eklenince `src/battle/yzHiz.test.ts` kısayollu ve kısayolsuz kararı karşılaştırır.
+- **Birleştirmeden önceki geniş denetim bu tahminde üç açık buldu.** İlk ölçümdeki 5581 kararda görünmemişlerdi; ikisi kararı gerçekten değiştiriyordu. Üçü de düzeltildi ve kalıcı testte:
+  - Hedefin kurtarması yalnız ek zarla (Bless, Bardic Inspiration) tutuyorsa: Berserker itmeyi eliyordu.
+  - Karşı taraf çalıştırmada saldırıyorsa (fırsat saldırısı): yaralı Troll hücumu eliyordu.
+  - Kritik hedefi öldürünce itme olmuyor, düşük zarda itilen hedef yanındakine çarpıyor: sınır aşıldı, karar değişmedi.
+- **Kararların aynılığı (düzeltmelerden sonra, 181'de):** 353 savaşta 46.666 karar kısayollu ve kısayolsuz aynı, sınır hiç aşılmadı (90'ı Cuggul'lu). 11 boss ve 3 senaryonun savaş imzası ana dalla aynı; 5563 kaydedilmiş karar 180'de aynıydı.
+- **Haris'in dört eşyasıyla süresi** (180, resmi araç, ortalama / en uzun): ana dalda 283 / 993, bu işle 219 / 719.
+- **Kapsam dışı, düzeltilmedi:** büyü seviyesine bağışık boss (Kara Malek) hasar almadığı büyüye karşı Hellish Rebuke kullanıyor. `spellImmuneFilter` hasarı sonradan siliyor, tepki kalıyor. Ayrı iş.
+- **Doğrulama:** typecheck; ilgili testler (`src/battle`, `src/rules`, `src/map`, `src/sim`, `src/ui`, `src/screens`, `src/room`, `src/app`, `src/content`, `src/data`) yeşil (180'de 815 dosya, 8786 test; 181 gelince motor, oda, veri ve Dungeondex testleri yeniden); build (ana parça 486,82 kB / 500; ana dalda da aynı); check:harita 166/166. check:ses atlandı (ilgisiz).
+## CUGGUL-KAYIT: 36 savaşabilir Cuggul, saldırmayan davranış (2026-12-24; kural sürümü 181, kayıt sürümü 44 aynı)
+
+- **Kayıtlar (kullanıcı kararı):** 9 kabile × 4 hâl; Filiz CR 1, Yetişkin 4, Yaşlı 9, Ulu 15. Yaşlı 1, Ulu 2 Legendary Resistance; yalnız Ulu'nun efsanevi eylemi var. Hepsi Poison ve Poisoned bağışık, Tremorsense'li. Nur da kayıtlı; eski "Nur'un kaydı yok" kararı ve SRD tabanlı 32 kayıtlık öneri düştü.
+- **Davranış (kullanıcı kararı):** saldırmaz, 30 ft içindeki düşmandan uzaklaşır; hasar alınca ya da sıkışınca ağındaki kabiledaşlarıyla birlikte savunmaya geçer. Kural yapay zekânındır; elle oynatan Game Master'ı zorlamaz.
+- **Benim seçimlerim ⚠:** ağ 30 ft'lik halkalarla zincirlenir; uyanan ağ yeniden sakinleşmez; tek vuruşta düşen Cuggul da ağını uyandırır; sakinken fırsat saldırısı ve efsanevi eylem yok; kabilelerin spor etkileri. Tam liste `harita/belgeler/CUGGUL-KAYIT.md`.
+- **Kök Cuggulu (kullanıcı kararı):** uzaklaşmaz, yerini tutar. 15 ft'ine giren düşmana yerinden saldırır; düşman çıkınca kovalamaz, bırakır. Benim seçimlerim ⚠: çıkana fırsat saldırısı yok, ağa katılmaz, uzaktan vurulunca da yerinde kalır.
+- **Sürüm 181:** 177–180 bu iş sürerken başka işlere gitti. Cuggul bulunmayan savaş 180 ile aynı (dört senaryo, iki ızgara).
+- **Ölçüm (ayar yok, `harita/belgeler/DENGE.md`):** yetişkin üçlüsü %91–100, ulu %84–100 parti galibiyeti. Ulu Nur %12: neden Beyaz Şehir Kapısı haritası, aynı kayıt Çöl'de %97.
+- **⚠ Açık konu (`DENGE.md`; kullanıcı kararıyla şimdi düzeltilmedi):** Mezar Labirenti'nde partinin yapay zekâsı bekleyen düşmana yetişemiyor, iki yol arasında gidip geliyor. Cuggul kuralından değil.
+- **Üretici düzeltmesi:** `npm run dd-gorsel` canavarları iki kez sayıyor ve Dungeondex'te gizli iki varyantı ekliyordu; kimlik artık tekil.
+- **Doğrulama:** typecheck, dokunulan alanların testleri (583), build (ana parça 486,91 kB / 500). check:harita ve check:ses atlandı (ilgisiz). Tam `npm test` çalıştırılmadı.
+## FUZYON-KOSULLU-HASAR: üç füzyon kartında koşullu hasar yazar (2026-12-24; yalnız metin, kural ve kayıt sürümü değişmedi)
+
+- **Eksik:** motor bu üç saldırıda koşul tutunca hasar zarını değiştiriyordu, kartın hasar satırı yazmıyordu: Sky Jackal Beak (hedef Bloodied ise 1d8 + 2), Reachhorse Ram (20+ ft hücumda 2d8 + 2), Hornfang Ram (20+ ft hücumda 1d4).
+- **Düzeltme:** `scripts/fuzyon-canavarlar.ts` koşullu hasarı (`riders.replace`) TR ve EN açıklamaya ve kaydın `damage` metnine yazar. Zar motorun okuduğu kayıttan gelir, metinde elle sayı yok. Metni olmayan yeni koşulda üretici uyarır, test kırmızı yanar (`src/battle/fuzyonGostermelik.test.ts`).
+- **Veri:** yalnız 9 metin satırı değişti; diğer füzyonların hücum eki kartta zaten yazıyordu.
+- **Doğrulama:** typecheck, ilgili 12 test dosyası (125 test), build (ana parça 486,82 kB / 500); üç kart tarayıcıda TR ve EN açıldı. `check:harita` ve `check:ses` atlandı (ilgisiz).
 
 ## ATALET-AYAR: Atalet'in can eki −165 → −25 (2026-12-24; yalnız ayar, kural ve kayıt sürümü değişmedi)
 

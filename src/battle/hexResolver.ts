@@ -106,7 +106,7 @@ export interface HexResult { events: BattleEvent[]; reactions: string[]; chainLi
 const sizeOf = (s: BattleState) => ({ cols: s.map?.tiles[0]?.length ?? 0, rows: s.map?.tiles.length ?? 0 });
 const keys = (hs: Offset[]) => new Set(hs.map(hexKey));
 const idxOf = (s: BattleState) => { const c = sizeOf(s).cols; return (h: Offset) => h.row * c + h.col; };
-const sorted = (s: BattleState, hs: Offset[]) => { const ix = idxOf(s); const seen = new Set<string>(); return [...hs].filter((h) => !seen.has(hexKey(h)) && !!seen.add(hexKey(h))).sort((a, b) => ix(a) - ix(b)); };
+const sorted = (s: BattleState, hs: Offset[]) => { const ix = idxOf(s); const seen = new Set<string>(); return hs.filter((h) => { const k = hexKey(h); return !seen.has(k) && !!seen.add(k); }).sort((a, b) => ix(a) - ix(b)); };
 const zonesOf = (s: BattleState) => s.map?.zones ?? [];
 const matchesZone = (z: SpellZone, m: Match) => (z.surface ? !!m.yuzey?.includes(z.surface) : !!m.alan?.includes(z.spellId)) || (!!m.douses && !z.surface && !!zoneSpecOf(z)?.douses);
 const turnKey = (s: BattleState) => `${s.round}:${s.turnIndex}`;
@@ -205,8 +205,9 @@ function applyRow(s0: BattleState, row: InteractionRow, it: Extract<Incoming, { 
   let s = s0;
   const push = (evs: BattleEvent[]) => { if (evs.length) { out.push(...evs); s = applyEvents(s, evs); } };
   const side: Side = s.combatants[it.actorId]?.side ?? made?.side ?? 'enemies';
-  let touchKeys = keys(area);
-  if (row.kapsam === 'bitisik') touchKeys = keys(area.flatMap((h) => [h, ...neighbors(h, sizeOf(s))]));
+  // Yalnız eşleşen yüzey/alan varsa kurulur (Görev YZ-HIZ: haritada yüzey yokken her satır boşuna küme kuruyordu).
+  let dokunan: Set<string> | undefined;
+  const touchKeys = () => dokunan ??= keys(row.kapsam === 'bitisik' ? area.flatMap((h) => [h, ...neighbors(h, sizeOf(s0))]) : area);
   // Zincirde (derinlik ≥ 1) aynı ikili aynı altıgende turda bir kez.
   const fresh = (hs: Offset[]) => (ctx.depth === 0 ? hs : hs.filter((h) => !ctx.pairs.has(`${row.id}@${hexKey(h)}`)));
   const pairsOf = (hs: Offset[]) => { if (ctx.depth === 0) return undefined; const p = hs.map((h) => `${row.id}@${hexKey(h)}`); p.forEach((k) => ctx.pairs.add(k)); return p; };
@@ -269,12 +270,12 @@ function applyRow(s0: BattleState, row: InteractionRow, it: Extract<Incoming, { 
     return out;
   }
   // Yüzey/alan eşleşmesi: tablo sırasıyla, alan listesi sırasıyla.
-  const targets = zonesOf(s).filter((z) => z.id !== made?.id && matchesZone(z, row.b) && zoneHexes(s, z).some((h) => touchKeys.has(hexKey(h))));
+  const targets = zonesOf(s).filter((z) => z.id !== made?.id && matchesZone(z, row.b) && zoneHexes(s, z).some((h) => touchKeys().has(hexKey(h))));
   for (const z0 of targets) {
     const z = zonesOf(s).find((x) => x.id === z0.id);
     if (!z) continue;
     const all = sorted(s, zoneHexes(s, z));
-    const touched = all.filter((h) => touchKeys.has(hexKey(h)));
+    const touched = all.filter((h) => touchKeys().has(hexKey(h)));
     const hexes = fresh(row.kapsam === 'tum' || row.kapsam === 'bitisik' ? all : touched);
     if (!hexes.length) continue;
     if (row.isleyici === 'gres') {
