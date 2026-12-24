@@ -2,6 +2,18 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## CUGGUL-KAYIT: 36 savaşabilir Cuggul, saldırmayan davranış (2026-12-24; kural sürümü 178, kayıt sürümü 44 aynı)
+
+- **Kayıtlar (kullanıcı kararı):** 9 kabile × 4 hâl; Filiz CR 1, Yetişkin 4, Yaşlı 9, Ulu 15. Yaşlı 1, Ulu 2 Legendary Resistance; yalnız Ulu'nun efsanevi eylemi var. Hepsi Poison ve Poisoned bağışık, Tremorsense'li. Nur da kayıtlı; eski "Nur'un kaydı yok" kararı ve SRD tabanlı 32 kayıtlık öneri düştü.
+- **Davranış (kullanıcı kararı):** saldırmaz, 30 ft içindeki düşmandan uzaklaşır; hasar alınca ya da sıkışınca ağındaki kabiledaşlarıyla birlikte savunmaya geçer. Kural yapay zekânındır; elle oynatan Game Master'ı zorlamaz.
+- **Benim seçimlerim ⚠:** ağ 30 ft'lik halkalarla zincirlenir; uyanan ağ yeniden sakinleşmez; tek vuruşta düşen Cuggul da ağını uyandırır; sakinken fırsat saldırısı ve efsanevi eylem yok; kabilelerin spor etkileri. Tam liste `harita/belgeler/CUGGUL-KAYIT.md`.
+- **Kök Cuggulu ⚠:** eski "Derinlikler'de bölgesini savunur" kararı uygulanmadı, çünkü son karar bütün kabilelere tek davranış veriyor.
+- **Sürüm 178:** 177 bu iş sürerken SANCTUARY-HASARLI ve OZGUR-UYE'ye gitti. Cuggul bulunmayan savaş 177 ile aynı (dört senaryo, iki ızgara).
+- **Ölçüm (ayar yok, `harita/belgeler/DENGE.md`):** yetişkin üçlüsü %88–100, ulu %84–100 parti galibiyeti. Ulu Nur %12: neden Beyaz Şehir Kapısı haritası, aynı kayıt Çöl'de %97.
+- **⚠ Açık:** Mezar Labirenti'nde partinin yapay zekâsı bekleyen düşmana yetişemiyor, iki yol arasında gidip geliyor. Cuggul kuralından değil; bu PR'da düzeltilmedi.
+- **Üretici düzeltmesi:** `npm run dd-gorsel` canavarları iki kez sayıyor ve Dungeondex'te gizli iki varyantı ekliyordu; kimlik artık tekil.
+- **Doğrulama:** typecheck, dokunulan alanların testleri, build (ana parça 468,79 kB / 500). check:harita ve check:ses atlandı (ilgisiz). Tam `npm test` çalıştırılmadı.
+
 ## OZGUR-UYE: ayakta ve özgür üyesi kalmayan taraf yenilir (2026-12-23; kural sürümü 177, kayıt sürümü 44 aynı)
 
 - **Kullanıcı kararı değişti:** TARAF-KILIDI'nin (175) ek kurtarması kalktı, savaş biter. Gerekçe: büyülenen son üye kurtaramadığı her tur hasar alacaktı; karşı taraf ona saldırmıyor ve savaş yalnız uzuyor.
