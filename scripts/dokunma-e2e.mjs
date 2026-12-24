@@ -2,9 +2,10 @@
  * Görev DOKUNMA uçtan uca (npm test dışında), telefon dikey (390×844, dokunmatik). 3 ft haritada (Kemik Açıklığı) hazır savaş kayıttan açılır:
  * gövdenin tam ortasına (üç altıgenin birleştiği nokta) gerçek dokunuşla kendi menüsü, düşman hedefi ve dost; hedefin üç
  * altıgeni de boyalı; Fire Bolt boş yere iki dokunuş; geri tuşunun sırası ve ana ekrandan çıkış; kendiliğinden oynayan düşman; baygın
- * karakterin menüsü. Ekran görüntüsü `--ekran <klasör>`.
+ * karakterin menüsü; sihirbazdan kaydetmeden çıkma sorusu; büyüye bağışık hedefte tepki sorusu. Ekran görüntüsü `--ekran <klasör>`.
  *
- * Çalıştırma: `node scripts/dokunma-e2e.mjs [--ekran <klasör>]` (Vite geliştirme sunucusu kendiliğinden açılır).
+ * Çalıştırma: `node scripts/dokunma-e2e.mjs [--ekran <klasör>] [--bolum savas|sihirbaz|tepki]` (Vite geliştirme sunucusu kendiliğinden
+ * açılır; bölümler birbirinden bağımsızdır, verilmezse üçü de sırayla).
  */
 import { chromium } from 'playwright';
 import { createServer } from 'vite';
@@ -14,6 +15,8 @@ import { join } from 'node:path';
 const i = process.argv.indexOf('--ekran');
 const ekran = i > 0 ? process.argv[i + 1] : null;
 if (ekran) mkdirSync(ekran, { recursive: true });
+const b = process.argv.indexOf('--bolum');
+const bolum = (ad) => b < 0 || process.argv[b + 1] === ad;
 const server = await createServer({
   server: { port: 0, host: '127.0.0.1' }, logLevel: 'error',
   optimizeDeps: { entries: ['index.html', 'src/**/*.{ts,tsx}', '!src/**/*.test.{ts,tsx}', '!src/test-setup.ts'] },
@@ -31,23 +34,24 @@ const adim = (s) => console.log(`· ${s}`);
 const bekle = (k, m) => { if (!k) throw new Error(m); };
 const cek = async (n) => { if (ekran) { await p.waitForTimeout(350); await p.screenshot({ path: join(ekran, `${n}.png`) }); } };
 
-/** Hazır savaş: sırada Mira (Wizard), yanında Bor, iki kurt; kayda yazılır. `baygin`: Mira 0 HP'de başlar. */
-const kur = (baygin) => p.evaluate(async (yatan) => {
+/** Hazır savaş: sırada Mira (Wizard), yanında Bor, iki kurt; kayda yazılır. `baygin`: Mira 0 HP'de başlar. `bagisik` N: Mira'da Hellish
+ * Rebuke var, N. seviye ve altı büyüye bağışık kurt yanında, hep isabet eder ve sıra onda. */
+const kur = (secim) => p.evaluate(async ({ baygin: yatan, bagisik }) => {
   const [{ loadMonsters, loadClassData, getMonster }, kurulum, oturum, kayit, zar, ornek] = await Promise.all([import('/src/data/index.ts'), import('/src/app/setup.ts'),
     import('/src/ui/session.ts'), import('/src/app/battleSave.ts'), import('/src/rules/dice.ts'), import('/src/screens/fixtures.ts')]);
   await Promise.all([loadMonsters(), loadClassData()]);
   const party = ornek.demoCharacters();
-  const plan = { party: party.map((c) => ({ id: c.id, sheet: c.id === party[0].id ? { ...c.sheet, spellNames: [...new Set([...c.sheet.spellNames, 'Fire Bolt'])] } : c.sheet })), enemies: [{ monster: getMonster('wolf'), count: 2 }], mapId: 'orman-kemik-acikligi', variantId: 'gunduz' };
+  const plan = { party: party.map((c) => ({ id: c.id, sheet: c.id === party[0].id ? { ...c.sheet, spellNames: bagisik ? ['Fire Bolt', 'Hellish Rebuke'] : [...new Set([...c.sheet.spellNames, 'Fire Bolt'])] } : c.sheet })), enemies: [{ monster: getMonster('wolf'), count: 2 }], mapId: 'orman-kemik-acikligi', variantId: 'gunduz' };
   for (let tohum = 1; tohum < 200; tohum++) {
     const rng = zar.seededRng(tohum);
     let s = kurulum.createMapBattle(kurulum.planParticipants(plan), plan, rng);
-    for (const [id, col, row] of [['pc1', 14, 7], ['pc2', 11, 7], ['foe1', 17, 7], ['foe2', 27, 7]]) {
+    for (const [id, col, row] of [['pc1', 14, 7], ['pc2', 11, 7], ['foe1', bagisik ? 16 : 17, 7], ['foe2', 27, 7]]) {
       s = oturum.dispatch(s, { type: 'place', actorId: id, at: { col, row } }, rng, oturum.GM_CONTEXT);
       if (s.error) return s.error;
     }
     s = oturum.dispatch(s, { type: 'start_battle' }, rng);
     if (s.error) return s.error;
-    if (s.state.order[s.state.turnIndex] !== 'pc1') continue;
+    if (s.state.order[s.state.turnIndex] !== (bagisik ? 'foe1' : 'pc1')) continue;
     if (!kayit.saveBattle(s)) return 'kayıt yazılamadı';
     if (yatan) {
       const k = JSON.parse(localStorage.getItem('rpg-battle-save'));
@@ -55,13 +59,19 @@ const kur = (baygin) => p.evaluate(async (yatan) => {
       Object.assign(c, { hp: 0, life: 'dying', conditions: ['Unconscious', 'Prone'] });
       localStorage.setItem('rpg-battle-save', JSON.stringify(k));
     }
+    if (bagisik) {
+      const k = JSON.parse(localStorage.getItem('rpg-battle-save'));
+      const { foe1 } = k.events.find((e) => e.type === 'battle_started').state.combatants;
+      Object.assign(foe1, { buyuSeviyeBagisik: bagisik, attacks: foe1.attacks.map((a) => ({ ...a, bonus: 40 })) });
+      localStorage.setItem('rpg-battle-save', JSON.stringify(k));
+    }
     return null;
   }
-  return 'Mira ilk sırayı alamadı';
-}, baygin);
-const ac = async (baygin = false) => {
+  return 'beklenen yaratık ilk sırayı alamadı';
+}, { baygin: false, bagisik: 0, ...secim });
+const ac = async (secim = {}) => {
   await p.goto(url);
-  const h = await kur(baygin);
+  const h = await kur(secim);
   bekle(h === null, `kurulum: ${h}`);
   await p.reload();
   await p.tap('[data-testid="home-resume"]');
@@ -90,6 +100,7 @@ const geri = async () => { await p.goBack({ waitUntil: 'commit' }).catch(() => n
 const eylemHarcandi = () => p.locator('.economy span').first().evaluate((e) => e.className.includes('spent'));
 let sonuc = 1;
 try {
+  if (bolum('savas')) {
   await ac();
   // 1) Kendi ortası: menü açılır, yürümez.
   const ben = await govde('pc1');
@@ -165,7 +176,7 @@ try {
   adim('Dungeondex\'ten geri ana ekrana döndü');
 
   // 5) Baygın karakterin sırası.
-  await ac(true);
+  await ac({ baygin: true });
   if (!(await acikMi())) await p.tap('[data-testid="sheet-handle"]');
   const pasif = await p.locator('.radial-btn.disabled').count(), hepsi = await p.locator('.radial-btn').count();
   bekle(pasif === hepsi - 1, `baygın menüde ${pasif}/${hepsi} pasif`);
@@ -194,6 +205,56 @@ try {
   bekle(sonucKutusu.y >= 48 && sonucKutusu.y + sonucKutusu.height <= 844, 'sonuç tablosu ekrana sığmıyor');
   await cek('sonuc');
   adim(`sonuç tablosu ${Math.round(sonucKutusu.height)} px, çekmece yok`);
+  }
+
+  if (bolum('sihirbaz')) {
+  // 8) Sihirbazdan çıkış: değişiklik yoksa sormaz; varsa ‹ ve geri tuşu sorar, vazgeçince değişiklik durur.
+  const soru = () => p.locator('[data-testid="cikis-soru"]').count();
+  const yeniKarakter = async () => { await p.getByRole('button', { name: 'Yeni karakter' }).tap(); await p.waitForSelector('.wiz-back'); await p.waitForTimeout(300); };
+  await p.goto(url);
+  await p.locator('.home-card.player').tap();
+  await yeniKarakter();
+  await p.tap('.wiz-back');
+  await p.waitForSelector('.wiz-back', { state: 'detached' });
+  await yeniKarakter();
+  await geri();
+  bekle(await p.locator('.wiz-back').count() === 0, 'değişiklik yokken geri tuşu sihirbazdan çıkmadı');
+  await yeniKarakter();
+  await p.locator('.race-card-small[aria-pressed="false"]').first().tap();
+  const tur = await p.locator('.race-card-small[aria-pressed="true"]').textContent();
+  await p.tap('.wiz-back');
+  bekle(/Kaydetmeden çıkılsın mı/.test(await p.locator('[data-testid="cikis-soru"]').textContent()), '‹ kaydedilmemiş değişikliği sormadı');
+  await cek('kaydetmeden-cikis');
+  await geri();
+  bekle(await soru() === 0 && await p.locator('.race-card-small[aria-pressed="true"]').textContent() === tur, 'vazgeçince sihirbaz ya da seçim durmadı');
+  await geri();
+  bekle(await soru() === 1, 'geri tuşu kaydedilmemiş değişikliği sormadı');
+  await p.tap('[data-testid="cikis-onay"]');
+  await p.waitForSelector('.wiz-back', { state: 'detached' });
+  adim(`sihirbaz: değişiklik yokken sormadan çıktı; tür ${tur} olunca ‹ ve geri tuşu sordu`);
+
+  }
+
+  // 9) Büyüye bağışık hedefe tepki: kapalı seçenek nedenini söyler, sonucu yazılmaz; açık slot sonucunu gösterir. Odak ilk açık düğmede.
+  for (const bagisik of bolum('tepki') ? [1, 6] : []) {
+    await p.goto(url);
+    await p.evaluate(() => localStorage.removeItem('rpg-battle-oto-dusman'));
+    await ac({ bagisik });
+    await p.evaluate(() => { Math.random = () => 0.5; }); // Doğal 1 ıskalar, istem gelmezdi.
+    // Game Master elle ısırtır (yapay zekâ Hellish Rebuke'tan sakınıp itebiliyor).
+    if (!(await acikMi())) await p.tap('[data-testid="sheet-handle"]');
+    await p.locator('[data-eylem="attack"]').tap();
+    await dokun((await govde('pc1')).orta);
+    await p.locator('.pt-body .bubble').getByRole('button', { name: 'Vur' }).tap();
+    await p.waitForSelector('.reaction-prompt [data-testid="tepki-bagisik"]');
+    const dug = await p.locator('.reaction-prompt .dice-actions button').evaluateAll((bs) => bs.map((b) => ({ yazi: b.textContent, kapali: b.disabled, odak: b === document.activeElement })));
+    const kapali = dug.filter((d) => d.kapali), acik = dug.filter((d) => !d.kapali && /Hellish/.test(d.yazi));
+    bekle(kapali.length > 0 && kapali.every((d) => /hedef bağışık/.test(d.yazi) && !/DC/.test(d.yazi)), `kapalı seçenek: ${JSON.stringify(dug)}`);
+    bekle(acik.every((d) => /DEX DC \d+, tutturamazsa .* hasar/.test(d.yazi)) && (bagisik === 6 ? acik.length === 0 : acik.length > 0), `açık seçenek: ${JSON.stringify(dug)}`);
+    bekle(dug.findIndex((d) => d.odak) === dug.findIndex((d) => !d.kapali), `odak yanlış: ${JSON.stringify(dug)}`);
+    await cek(`tepki-bagisik-${bagisik}`);
+    adim(`bağışık hedef (≤ ${bagisik}): ${dug.map((d) => `${d.kapali ? '✕ ' : ''}${d.yazi}${d.odak ? ' ◂' : ''}`).join(' | ')}`);
+  }
   if (hatalar.length) throw new Error(hatalar[0]);
   console.log('tamam: DOKUNMA');
   sonuc = 0;

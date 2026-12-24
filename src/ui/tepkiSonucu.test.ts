@@ -47,4 +47,19 @@ describe('tepkinin sonucu', () => {
       request: istek({ label: 'Bite', total: 17, ac: 11, damage: 6 }, [{ id: 'spells:shield', name: 'Shield' }]) }));
     expect(html).toContain('Shield: AC 16, yine isabet');
   });
+  it('bağışık hedef (BAGISIK-TEPKI-2): kapalı seçenek nedenini söyler ve sonucu yazılmaz, açık slot sonucunu gösterir', () => {
+    const REBUKE = { id: 'spells:hellish-rebuke', name: 'Hellish Rebuke', kind: 'rebuke', slot: true, save: 'dex', spell: 'Hellish Rebuke' };
+    const s = durum([REBUKE], { spellSaveDc: 15 });
+    const ciz = (options: ReactionRequest['options']) => (renderToStaticMarkup(createElement(ReactionPrompt, { request: istek({ damage: 6 }, options, { trigger: 'damaged' }), state: s, onAnswer: () => undefined })).match(/<button.*?<\/button>/gs) ?? []);
+    const [bir, uc, yok] = ciz([{ id: REBUKE.id, name: REBUKE.name, choices: [{ id: '1', label: '1', bagisik: 1 }, { id: '3', label: '3' }] }]);
+    expect(bir).toMatch(/disabled.*hedef bağışık/);
+    expect(bir).not.toContain('DC');
+    expect(uc).not.toContain('disabled');
+    expect(uc).toMatch(/: DEX DC 15, tutturamazsa .*hasar/);
+    expect(yok).not.toContain('disabled');
+    const [hepsi, kullanma] = ciz([{ id: REBUKE.id, name: REBUKE.name, bagisik: 6 }]);
+    expect(hepsi).toMatch(/disabled.*hedef bağışık/);
+    expect(hepsi).not.toContain('DC');
+    expect(kullanma).not.toContain('disabled');
+  });
 });

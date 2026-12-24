@@ -64,6 +64,8 @@ import { spellGlyphs } from '../ui/glyph/glyphs';
 import { afterStep, recommendedAsi, reSuggestAfterBackground, reSuggestAfterLevel, reSuggestAfterSubclass, reSuggestAfterClassSwitch, reSuggestAfterRace, reSuggestName, withRecommendedAsi, withSuggestions } from './builderDefaults';
 import onerilen from '../../data/onerilen-baslangic.json';
 import { mainAttack } from './builder/anaSaldiri';
+import { degisti } from './builder/degisti';
+import { CikisKutusu } from '../ui/CikisSorusu';
 import { EquipmentStep } from './builder/Equipment';
 import { FeaturesPanel } from './builder/Features';
 import { MulticlassPanel } from './builder/Multiclass';
@@ -214,12 +216,17 @@ export function Builder(props: { initial: SavedCharacter; onSave: (c: SavedChara
   const go = (id: BuilderStep, slot?: string) => { setTarget((x) => (slot ? { slot, n: (x?.n ?? 0) + 1 } : null)); setStepId(id); setVisited((v) => new Set([...v, id])); setMissingOpen(false); setSaveHint(false); };
   // Hızlı kurdayken önce sihirbaz açılır.
   const fix = (x: CharacterIssue) => { setQuick(false); go(x.step, x.slot); };
+  // Görev DOKUNMA: sihirbazdan çıkış (‹, Vazgeç, geri tuşu): kaydedilmemiş değişiklik varsa sorar, yoksa doğrudan çıkar.
+  const [cikisSor, setCikisSor] = useState(false);
+  const cik = () => (degisti(boot.character, c) ? setCikisSor(true) : props.onCancel());
+  const cikisKutusu = cikisSor
+    ? <CikisKutusu title={W.exitTitle} text={W.exitText} stay={W.exitStay} go={W.exitGo} onCancel={() => setCikisSor(false)} onGo={props.onCancel} /> : null;
   // Görev DOKUNMA: geri tuşu bir önceki adıma döner; ilk adımdan Hızlı kura, oradan (ya da doğrudan sihirbazdan) çıkışa.
   useGeri(true, () => {
     if (missingOpen) setMissingOpen(false);
     else if (!quick && index > 0) go(steps[index - 1]!);
     else if (!quick && props.suggest && !props.step && !props.choices) setQuick(true);
-    else props.onCancel();
+    else cik();
   });
   const issuesOf = (id: BuilderStep) => issues.filter((x) => x.step === id);
   // SD3: eksik varken Kaydet nedenini söyler; ARAYUZ-SADE-2: eksik yokken her adımda (ve Hızlı kurda) aynı kayıt.
@@ -256,7 +263,8 @@ export function Builder(props: { initial: SavedCharacter; onSave: (c: SavedChara
 
   if (quick) {
     return (
-      <QuickBuild title={W.quickTitle} intro={W.quickIntro} onCancel={props.onCancel}
+      <>
+      <QuickBuild title={W.quickTitle} intro={W.quickIntro} onCancel={cik}
         preview={<TokenPreview sheet={s} size={160} className="quick-preview" />}
         identity={<QuickIdentity c={c} set={set} />}
         races={<div className="card-grid race-grid">{races.map((r) => (
@@ -279,17 +287,20 @@ export function Builder(props: { initial: SavedCharacter; onSave: (c: SavedChara
           <button type="button" className="ghost" onClick={() => { setQuick(false); go('character'); }}>{W.quickDetail}</button>
           <button type="button" className={`cta${problems.length > 0 ? ' soft' : ''}`} aria-disabled={problems.length > 0 || undefined} onClick={save}>{W.save}</button>
         </>} />
+      {cikisKutusu}
+      </>
     );
   }
 
   return (
     <div className="menu-screen">
+      {cikisKutusu}
       <main className="app wide builder wizard">
         <header className="wiz-head">
-          <button className="ghost wiz-back" aria-label={L.common.cancel} onClick={props.onCancel}>‹</button>
+          <button className="ghost wiz-back" aria-label={L.common.cancel} onClick={cik}>‹</button>
           <h1>{props.initial.sheet.name ? T.editing(props.initial.sheet.name) : W.title}</h1>
           <span className="wiz-count">{W.stepOf(index + 1, steps.length, stepLabel(current))}</span>
-          <button className="ghost wiz-cancel" onClick={props.onCancel}>{L.common.cancel}</button>
+          <button className="ghost wiz-cancel" onClick={cik}>{L.common.cancel}</button>
         </header>
         <div className="wiz-progress" aria-hidden="true">{steps.map((id, i) => <span key={id} className={i <= index ? 'on' : ''} />)}</div>
         {bar}

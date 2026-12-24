@@ -924,6 +924,7 @@ export const en: Strings = {
     withAdvancement: (n: number) => `→ ${n} (with advancement)`,
     wiz: {
       title: 'Create character',
+      exitTitle: 'Leave without saving?', exitText: 'Your changes will be lost.', exitStay: 'Keep editing', exitGo: 'Leave without saving',
       // Task SD3: simplified builder texts.
       powers: 'Your class powers', featureLevel: (n: number) => `level ${n}`, packOffTag: 'not working (pack)',
       moreFeatures: (n: number) => `More powers (${n})`, enName: (n: string) => `Rules name: ${n}`,

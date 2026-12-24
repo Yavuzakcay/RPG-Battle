@@ -181,6 +181,7 @@ export const TR_EXTRA = {
     withAdvancement: (n: number) => `→ ${n} (seviye ilerlemesiyle)`,
     wiz: {
       title: 'Karakter oluştur',
+      exitTitle: 'Kaydetmeden çıkılsın mı?', exitText: 'Yaptığın değişiklikler kaybolur.', exitStay: 'Düzenlemeye dön', exitGo: 'Kaydetmeden çık',
       // Görev SD3: sadeleştirilmiş oluşturucu metinleri (düz Türkçe; İngilizce SRD adları yalnızca ⓘ'de).
       powers: 'Sınıf güçlerin', featureLevel: (n: number) => `${n}. seviye`, packOffTag: 'çalışmıyor (paket)',
       moreFeatures: (n: number) => `Diğer güçler (${n})`, enName: (n: string) => `İngilizce adı: ${n}`,
