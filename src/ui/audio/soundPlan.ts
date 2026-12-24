@@ -88,7 +88,7 @@ export function battleScene(ctx: SoundContext, cfg: SoundConfig = SOUND): { ambi
  */
 export type ScreenName = 'home' | 'player' | 'builder' | 'gm' | 'status' | 'battle' | 'settings' | 'journey' | 'seruven' | 'oda' | 'katil' | 'notes' | 'dex' | 'akin' | 'donus';
 export const SCREEN_SOUND: Record<ScreenName, 'menu' | 'battle'> = {
-  home: 'menu', player: 'menu', builder: 'menu', gm: 'menu', status: 'menu', battle: 'battle', settings: 'menu', journey: 'menu', seruven: 'menu', oda: 'menu', katil: 'menu', notes: 'menu', dex: 'menu', akin: 'menu', donus: 'battle',
+  home: 'menu', player: 'menu', builder: 'menu', gm: 'menu', status: 'menu', battle: 'battle', settings: 'menu', journey: 'menu', seruven: 'menu', oda: 'menu', katil: 'menu', notes: 'menu', dex: 'menu', akin: 'menu', donus: 'menu',
 };
 
 /** Menü müziği (temaya göre). */

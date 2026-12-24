@@ -5,9 +5,13 @@
  */
 import { spawn } from 'node:child_process';
 import { writeFileSync } from 'node:fs';
+import net from 'node:net';
 
 const MINI = '/usr/lib/x86_64-linux-gnu/webkit2gtk-4.1/MiniBrowser';
 const bekle = (ms) => new Promise((r) => { setTimeout(r, ms); });
+
+/** Birlikte çalışan sürücüler çakışmasın. */
+const bosPort = () => new Promise((ok) => { const s = net.createServer().listen(0, '127.0.0.1', () => { const { port } = s.address(); s.close(() => ok(port)); }); });
 
 async function chromiumAc() {
   const { chromium } = await import('playwright');
@@ -25,7 +29,8 @@ async function chromiumAc() {
 }
 
 /** Firefox / WebKit: sayfa başına ayrı sürücü. `kur` ilk açılışta sayfada çalışır, sayfa yeniden açılır (init betiği yok). */
-async function webdriverSayfa(tur, port, { w, h, kur }) {
+async function webdriverSayfa(tur, { w, h, kur }) {
+  const port = await bosPort();
   const p = tur === 'firefox' ? spawn('geckodriver', ['--port', String(port)], { env: { ...process.env, MOZ_HEADLESS: '1' }, stdio: 'ignore', detached: true })
     : spawn('xvfb-run', ['-a', 'WebKitWebDriver', `--port=${port}`], { env: { ...process.env, WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS: '1', LIBGL_ALWAYS_SOFTWARE: '1', WEBKIT_DISABLE_COMPOSITING_MODE: '1' }, stdio: 'ignore', detached: true });
   const kok = `http://127.0.0.1:${port}`;
@@ -60,8 +65,8 @@ async function webdriverSayfa(tur, port, { w, h, kur }) {
   };
 }
 
-export async function tarayiciAc(tur, port = 4480) {
+export async function tarayiciAc(tur) {
   if (tur === 'chromium') return chromiumAc();
-  const t = { surum: '?', yeni: async (o) => { const s = await webdriverSayfa(tur, port++, o); t.surum = s.surum; return s; }, kapat: async () => {} };
+  const t = { surum: '?', yeni: async (o) => { const s = await webdriverSayfa(tur, o); t.surum = s.surum; return s; }, kapat: async () => {} };
   return t;
 }
