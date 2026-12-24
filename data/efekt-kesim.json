@@ -277,6 +277,12 @@
       "adlar": ["anka-isin"], "ardisik": ["anka-isin"], "kapat": { "anka-isin": [130, 3] }, "yonler": { "anka-isin": "sag" }, "sabit": { "anka-isin": 0 } },
     "efekt-anka-nefes": { "klasor": "efekt", "satir": 1, "sutun": 6, "kesim": "esit", "kenar": 0, "kare": "kare", "boyut": 256, "kareMs": 150, "tur": "koni", "siyah": 20, "dongu": false, "kama": [0.025, 0.09], "yumusatKenar": { "*": { "sol": 24, "sag": 95 } },
       "_not": "EFEKT-KESIM-2: Anka'nın Star Flame Breath nefesi (koni; ağız karenin sol kenar ortasında). Kareler püskürtmenin başından sönmesine: bir kez oynar.",
-      "adlar": ["anka-nefes"], "yonler": { "anka-nefes": "sag" }, "sabit": { "anka-nefes": 3 } }
+      "adlar": ["anka-nefes"], "yonler": { "anka-nefes": "sag" }, "sabit": { "anka-nefes": 3 } },
+    "anka-alev-zemin-dusman-v2": { "klasor": "efekt", "satir": 1, "sutun": 6, "kesim": "esit", "kenar": 0, "kare": "kare", "boyut": 256, "kareMs": 130, "tur": "zemin", "dongu": true,
+      "_not": "ANKA-ZEMIN: Kozmik Anka Alevi, düşmana görünen hâli. Yeşil zemin köşeden örneklenir (`anahtar`); içteki siyah opak, normal karışım.",
+      "adlar": ["zemin-anka-dusman"], "sabit": { "zemin-anka-dusman": 0 }, "normal": ["zemin-anka-dusman"], "anahtar": { "zemin-anka-dusman": { "alt": 0.1, "kazanc": 1.3 } } },
+    "anka-alev-zemin-dost": { "klasor": "efekt", "satir": 1, "sutun": 6, "kesim": "esit", "kenar": 0, "kare": "kare", "boyut": 256, "kareMs": 130, "tur": "zemin", "siyah": 16, "dongu": true,
+      "_not": "ANKA-ZEMIN: Kozmik Anka Alevi, dosta görünen hâli (siyah zemin, parlaklık alfası).",
+      "adlar": ["zemin-anka-dost"], "yumusat": { "*": 14 }, "sabit": { "zemin-anka-dost": 0 } }
   }
 }

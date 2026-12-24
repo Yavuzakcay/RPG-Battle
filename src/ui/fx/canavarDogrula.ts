@@ -84,7 +84,7 @@ export function prove(key: string, id: string, what: string, want: string[], run
   return { key, ok: false, how: `${id} / ${what}: beklenen ${want.join(' + ')}, çizilen ${last || 'yok'}` };
 }
 
-const cmd = (s: BattleState, c: Any, seed: number): BattleEvent[] | null => { const r = execute(s, c as Command, ['A', 'B', 'C'].includes(c.actorId) ? P1 : GM, seededRng(seed)); return r.ok ? r.events : null; };
+const cmd = (s: BattleState, c: Any, seed: number): BattleEvent[] | null => { const r = execute(s, c as Command, ['A', 'B', 'C'].includes(c.actorId) || s.combatants[c.actorId]?.ownerId === 'p1' ? P1 : GM, seededRng(seed)); return r.ok ? r.events : null; };
 const aims = (s: BattleState): Any[] => [{ targetId: 'A' }, { targetId: 'A', targetHex: s.combatants.A!.pos }, { targetId: 'C' }, { targetId: 'C', targetHex: s.combatants.C!.pos }, { targetId: 'D' }];
 /** `sekil`: aynı adlı iki kipten (ışın / koni) alanı bu şekilde olan. */
 export const attackRun = (name: string, sekil?: keyof typeof SEKIL): Run => (s, seed) => {
