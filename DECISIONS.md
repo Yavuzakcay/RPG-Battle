@@ -20,6 +20,22 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Doğrulama:** typecheck, ilgili 77 test dosyası (917 test) ve build geçti; oluşturucu tarayıcıda açıldı (18 geçmiş, Sanatkâr'da Bard seçici, sayfa hatası yok). `check:harita` ve `check:ses` atlandı (ilgisiz).
   Tam `npm test` çalıştırılmadı.
   KADRO-YEDEK ve 178 (KONS-YENIDEN, ITME-DUVAR) eşitlemesinden sonra typecheck, build (ana parça 480,95 kB) ve ilgili 63 test dosyası (691 test) yeniden geçti.
+## YOLDAS-SAVAS: karakterin yoldaşı savaşa girer (2026-12-24; kural sürümü 179, kayıt ve oda protokolü sürümü değişmedi)
+
+- **Kimler** (kullanıcı kararı): bütün hayvanlar (90 SRD Beast), bütün füzyonlar (50: 46 füzyon hayvan ve seçicide Füzyon sayılan 4 yeni yaratık), taş ejderhaların beş hattı dört evresiyle (20) ve yalnız dost iki
+  Dragon of Hexonia. Canavar verisi aynı, denge ayarı yok.
+- **Sahiplik karakterin kaydında**, sayı sınırı yok; savaşa karakter başına bir yoldaş gider. Odadayken yalnız Game Master verir, alır ve geri getirir; oyuncu adını ve hangisinin geleceğini seçebilir.
+- **Ayrı savaşçı, çağrı değil:** kendi inisiyatifi var, 6 kişilik sınıra sayılmaz, sahibinin oyuncusu yönetir. 0 HP'de karakter gibi ölüm kurtarması atar ve ayaktayken tarafını yenilmekten korur (Claude'un yorumu).
+- **Savaşlar arası:** can, Exhaustion ve azalan günlük haklar kalır. Uzun dinlenme doldurur; kısa dinlenme can vermez, canavar verisinde Hit Dice yok. 0 HP'li yoldaş dinlenmeden savaşa girmez.
+- **Ölüm:** yoldaş kendi listesinde Ölü olur, neyin öldürdüğü yazar. Savaşta Revivify gibi büyülerle, savaş dışında "Geri getir" ile (1 HP) döner.
+- **Yoldaş güçleri yalnız yoldaşken** (`gemYoldas.ts` verisi): Gamma savaş başında partiye geçici can; Alfa savaş boyunca su soluma, yüzme ve suda avantaj (ejderha düşse de sürer); Omega ayaktayken 30 ft içinde partiye zorlu
+  arazi yok ve gizli nesnelerde pasif Algı +5; Sigma kazanılan savaşın sonunda iyileştirme (0 HP'dekini kaldırır, ölüyü diriltmez); Delta dinlenmede Exhaustion'ı bir fazla azaltır. Barış etkileri bağlanmadı (Serüven işi).
+- **Güçlü yoldaş uyarısı:** CR, sahibinin seviyesinin yarısını aşınca (Claude'un eşiği, `data/yoldas.json`). Yalnız Game Master ekranında, savaşı engellemez.
+- **Kapsam dışı:** Serüven ve Yolculuk savaşlarına yoldaş gitmez; oranın partisi kendi kaydından kurulur. 16 isimli Serüven hayvanı da bu işte yok.
+- **Ek düzeltme (önceden vardı):** yerel ağda oda onayı lobi ekranı hazır olmadan gelirse oyuncunun oturum anahtarı kaydedilmiyor, sayfa yenilenince oda onu geri almıyordu. Uçtan uca denemede çıktı.
+- **Regresyon:** yoldaşsız Çöl, Kale, Mağara, Orman savaşlarında 179 = 178 (5 ft ve 3 ft). 178'i aynı gün birleşen KONS-YENIDEN + ITME-DUVAR aldı, bu iş 179 oldu.
+- **Doğrulama:** eşitleme sonrası typecheck ve build temiz (ana parça 482,95 kB / 500), ilgili 210 test dosyası ve regresyon. Eşitlemeden önce `scripts/yoldas-e2e.mjs`, `kadro-e2e.mjs`, `hizalanma-duzenle-e2e.mjs`,
+  `check:harita` 166/166. `check:ses` atlandı (ilgisiz); tam `npm test` çalıştırılmadı.
 
 ## KONS-YENIDEN: aynı konsantrasyon büyüsü yeniden yapılınca eskisi biter (2026-12-24; kural sürümü 178, kayıt sürümü 44 aynı)
 

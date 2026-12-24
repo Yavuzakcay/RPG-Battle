@@ -154,7 +154,7 @@ import { activeTool, hexOwner, openGoalTool, toolbarShown, type ActiveTool, type
 import { hasSavedBattle, loadBattle, saveBattle } from './app/battleSave';
 import { ThemeButton } from './ui/theme';
 import { battleSummary } from './app/setup';
-import { autoplayEnemyTurns, autoplayPartyTurn, autoplaySummonTurn } from './ui/autoplay';
+import { autoplayEnemyTurns, autoplayPartyTurn, autoplaySummonTurn, uzakTurAdimi, type UzakTur } from './ui/autoplay';
 import { shiftHexes } from './battle/shift';
 import { brutalOptions, brutalReady, type BrutalBlow } from './battle/brutal';
 import { steedActions } from './battle/steed';
@@ -371,6 +371,7 @@ function Drawer(props: { c: Combatant; state: BattleState; onClose: () => void; 
       </div>
       {c.asleep && <p><b>{D.asleep}</b> {D.asleepText}</p>}
       {c.summon && <p>{t().summons.ownedBy(props.state.combatants[c.summon.by]?.name ?? c.summon.by, c.summon.spell)}</p>}
+      {c.yoldas && <p>{t().yoldas.sahibi(Object.values(props.state.combatants).find((x) => !x.yoldas && !x.summon && !!x.ownerId && x.ownerId === c.ownerId)?.name ?? '?')}</p>}
       {/* Görev WS92: Wild Shape biçimi, kalan geçici HP; biçim savaş sonunda biter. */}
       {c.shape && !c.shape.polymorph && !c.shape.possession && !c.shape.spider && <p className="mount-line">{t().setupUi.wildFormLine(c.shape.name, c.tempHp ?? 0)}</p>}
       {/* Görev MB6b: binek/binici satırı ve kontrol kipi. */}
@@ -1116,6 +1117,14 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
     return () => window.clearTimeout(timer);
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [yzSirasi, session, dice.pending, dice.reaction]);
+  // Görev YOLDAS-SAVAS: oyuncu cihazında "Yapay zekâ oynasın" (çağrı, yoldaş): komutlar host'a tek tek gider.
+  const [uzakYz, setUzakYz] = useState<UzakTur | null>(null);
+  useEffect(() => {
+    if (!uzakYz) return;
+    const { tur, cmd } = uzakTurAdimi(uzakYz, session);
+    if (cmd) dispatch(session, cmd, Math.random);
+    if (tur !== uzakYz) setUzakYz(tur);
+  }, [uzakYz, session]);
   const KC = t().odaCevrimici;
   const kararBar = kopuk && !kopuk.bagli && kopuk.karar !== 'gm' && actor ? (
     <div className="oda-izle-bar oda-karar kopuk" role="status" data-testid="oda-karar">
@@ -3991,8 +4000,8 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
           {active && actor?.side === 'enemies' && (
             <button className="hud-btn enemy-play" onClick={() => setEnemyRun((n) => n + 1)}>{B.enemyPlay}</button>
           )}
-          {active && actor?.side === 'party' && actor.summon && (
-            <button className="hud-btn enemy-play" onClick={() => { dice.play((rng) => autoplaySummonTurn(session, rng)); reset(); }}>{t().summons.autoplay}</button>
+          {active && actor?.side === 'party' && (actor.summon || actor.yoldas) && (
+            <button className="hud-btn enemy-play" disabled={!!uzakYz} onClick={() => { if (watchCtl) setUzakYz({ id: actor.id, adim: 0, gonderilen: null }); else dice.play((rng) => autoplaySummonTurn(session, rng)); reset(); }}>{t().summons.autoplay}</button>
           )}
           </>, ptBar)}
 
