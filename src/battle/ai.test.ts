@@ -90,7 +90,11 @@ describe('haritada düşman yapay zekâsı', () => {
   });
   it('gizlenmiş veya karanlıkta görülmeyen hedefi kovalamaz', () => {
     const hidden = field('col', [wolf(), hero({ hidden: { dc: 30 } })], { W: o(10, 3), H: o(4, 3) }, board('.'));
-    expect(chooseEnemyCommand(hidden).type).toBe('end_turn');
+    expect(chooseEnemyCommand({ ...hidden, kuralSurumu: 188 }).type).toBe('end_turn');
+    // 189+ (YZ-GIZLI): yerini bilmediği hedefe vurmaz, onu arar; karar gerçek yerine bağlı değildir.
+    const baska = { ...hidden, combatants: { ...hidden.combatants, H: { ...(hidden.combatants.H as Combatant), pos: o(0, 0) } } };
+    expect(['move', 'dodge']).toContain(chooseEnemyCommand(hidden).type);
+    expect(chooseEnemyCommand(baska)).toEqual(chooseEnemyCommand(hidden));
     const dark = field('dungeon', [{ ...wolf(), darkvision: 0 }, hero()], { W: o(12, 3), H: o(2, 3) }, board('.'), ['darkness']);
     expect(chooseEnemyCommand(dark).type).toBe('end_turn');
   });

@@ -658,6 +658,8 @@ export interface Economy {
   dashFt?: number;
   /** Bu tur ayrılma (Disengage) yaptı: fırsat saldırısı tetiklemez. */
   disengaged: boolean;
+  /** YZ-GIZLI (189+, yalnız yapay zekâ okur): bu tur Ara eylemi yaptı. */
+  aradi?: true;
   /** Bu tur Action Surge kullandı (ek eylem; o eylemle büyü yapılamaz). */
   surged: boolean;
   /** Son kez slotlu büyü yaptığı tur ("tur:sıra"); turda yalnızca bir slot harcanır. */
@@ -1057,6 +1059,9 @@ export interface Combatant {
   batikTur?: number;
   /** YZ-BAGISIKLIK (170+): bu tur bırakılan yerler ve irtifaları (yapay zekâ geri dönmez; reducer yazar, tur sonunda silinir, olay yok). */
   turIzi?: Array<{ col: number; row: number; ft: number }>;
+  /** YZ-GIZLI (189+, yalnız yapay zekâ): bu tur basılan altıgenler ve gizliyken karşı tarafın bildiği (`gizliIz.ts`; reducer yazar, olay yok). */
+  turYolu?: import('../rules/hex').Offset[];
+  gizliIz?: import('./gizliIz').GizliIz;
   /** YZ-DUVAR-ZAMAN (176+, boss profilli kâğıt): kendi duvarı sürerken art arda hasar vermeden biten tur sayısı (yapay zekâ; `duvarIzi176.ts`, olay yok). */
   duvarBos?: { n: number; vurdu?: true };
   /** YZ-DONUK-HAVA (173+, yalnız yapay zekâ): art arda düşmana hasar veremediği ve yaklaşamadığı tur sayısı (reducer `turn_ended`, `kilitSayaci.ts`; olay yok). */

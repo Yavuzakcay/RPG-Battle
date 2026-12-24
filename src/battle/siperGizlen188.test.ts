@@ -14,7 +14,7 @@ import { setVarsayilanIzgara } from '../map/maps';
 import type { Offset } from '../rules/hex';
 
 registerFixtureMap();
-afterEach(() => setVarsayilanIzgara(1));
+afterEach(() => { setVarsayilanIzgara(1); registerFixtureMap(); });
 
 const o = (col: number, row: number): Offset => ({ col, row });
 const bas = (cols: number, rows: number, patch: Array<[number, number, string]> = [], fill = '.'): string[] => {
@@ -65,6 +65,7 @@ describe('yer şartı: seni gören her düşmana göre siper', () => {
     expect(yer({ ...s, kuralSurumu: 187 }, o(8, 10))).toBe('notSpot');
   });
   it('ev köşesi: hiçbir düşmanın görmediği yerde açık zeminde de gizlenilir; köşeyi dönünce olmaz', () => {
+    expect(sahne({ map: 'uc-ft-ornek', at: {} }).hexFeet).toBe(3);
     for (const s of [
       sahne({ tiles: bas(15, 7, sutun(7, 2, 6, 's')), at: { A: o(5, 5), B: o(10, 5) } }),
       sahne({ map: 'uc-ft-ornek', at: { A: o(9, 6), B: o(16, 6) } }),

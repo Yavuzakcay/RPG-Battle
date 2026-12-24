@@ -46,7 +46,7 @@ import type { BattleEvent, BattleState, Combatant, Command } from './types';
 import { te99On } from './te99Surum';
 import { karar104On } from './karar104Surum';
 import { yakindaOn } from './yakindaSurum';
-import { registerPassivePerception } from './moduleHooks';
+import { registerGorulenYer, registerPassivePerception } from './moduleHooks';
 import { menzil166, uzak166 } from './mesafe166';
 
 /** SRD 5.2.1 Hide eyleminin zorluğu (data/stealth.json). */
@@ -179,6 +179,20 @@ function gorusSiperi(state: BattleState, w: Combatant, me: Combatant, { lit, hat
     || 'ok' in mapAttackSources(state, w, me, false)) return null;
   return s.cover;
 }
+
+/**
+ * YZ-GIZLI (189+): bu turun yolunda (`turYolu`) ve durduğu yerde bir düşmanın onu en son görebildiği altıgen; hiçbiri görmediyse
+ * tura başladığı yer (gizlenmemiş yaratığın yeri bilinir).
+ */
+registerGorulenYer((state, me) => {
+  if (!me.pos) return null;
+  const b = gizlenBaglami(state, me), yol = [...(me.turYolu ?? []), me.pos];
+  for (let i = yol.length - 1; i >= 0; i--) {
+    const orada = { ...me, pos: yol[i] as Offset };
+    if (b.foes.some((w) => gorusSiperi(state, w, orada, b) !== null)) return orada.pos;
+  }
+  return yol[0] as Offset;
+});
 
 /** `actor` `at` altıgeninde gizlenebilir mi ve hangi zorlukla (arayüz önizlemesi ve Gizlen komutu aynı hesap). */
 export function hideCheck(state: BattleState, actor: Combatant, at: Offset | null = actor.pos, baglam?: GizlenBaglami): HideCheck {
