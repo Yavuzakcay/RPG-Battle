@@ -60,7 +60,8 @@ describe('boss kâğıtları: veri', () => {
     it(`${id}: eşyalar ve yuva taşları veride; tetik varyantı var`, () => {
       for (const n of k.sheet.itemNames) {
         expect(items.some((i) => i.name === n), `eşya: ${n}`).toBe(true);
-        expect(KATALOG.has(n), `katalog: ${n}`).toBe(true);
+        // HARIS-ESYA (kullanıcı kararı): boss SRD sihirli eşyası da takar (Helm of Teleportation, Luckstone).
+        expect(KATALOG.has(n) || !!items.find((i) => i.name === n)?.srd?.startsWith('magic-items:'), `katalog ya da SRD: ${n}`).toBe(true);
       }
       for (const [host, stones] of Object.entries(k.sheet.yuvalar ?? {})) {
         expect([...KATALOG.values()], `konak: ${host}`).toContain(host);

@@ -373,7 +373,7 @@ export const ILKELLER: Record<string, IlkelSpec> = {
   },
   isinlan: {
     not: 'Kendini görülen boş altıgene ışınlar. 156 `hasarAlinca` (`tepkiyle`): varış, menzilde görülen ve düşmanlardan en uzak boş altıgen.', tetikler: ['bonus', 'eylem', 'serbest', /** PAKET-DUZELT-156 */ 'hasarAlinca'],
-    alanlar: { mesafeFt: N('En çok uzaklık (ft).', { zorunlu: true }), gorus: B('Varış görülmeli.', true) },
+    alanlar: { mesafeFt: N('En çok uzaklık (ft).', { zorunlu: true }), gorus: B('Varış görülmeli.', true), varisLos: B('180: varış altıgeni loş ya da karanlık olmalı (Shadowstep Cloak).') },
     sistem: 'K53 tek ışınlanma girişi (`teleport.ts` `teleportEvent`, `motion.ts` `withArrival`).',
     ornek: { tur: 'isinlan', tetik: 'bonus', mesafeFt: 30, kaynak: { id: 'golge-adimi', maliyet: 1 } },
   },

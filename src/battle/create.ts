@@ -68,6 +68,7 @@ import { itemBag, itemSpells136, itemStat136, mergeBags, paketBag, weaponProps13
 import { YAKINDA_VERSION } from './yakindaSurum';
 import { BUMERANG_VERSION } from './bumerangSurum';
 import { SILAH_AILE_VERSION } from './silahAileSurum';
+import { ESYA180_VERSION } from './esya180Surum';
 import { paketInitAdv, withPaket } from './paket/core';
 import { paket155 } from './paket/paket155';
 import { withMonsterTraits } from './monsterTraits';
@@ -238,7 +239,8 @@ function combatantFromSheetSide(
   raw: CharacterSheet,
   opts: { id: string; ownerId: string; height?: Height; carryRule?: CarryRule },
 ): Combatant {
-  const sheet = activeSheet(raw);
+  // Görev HARIS-ESYA (180+): Use Magic Device'ın dördüncü uyum hakkı; 179 ve altında kurulan savaşçıda sınır 3.
+  const sheet = activeSheet(defaultRuleVersion() < ESYA180_VERSION ? { ...raw, uyumEski: true as const } : raw);
   return withSockets(sheet, ((): Combatant => {
     if (!isMultiSheet(sheet)) return combatantFromSheet0(sheet, opts);
     // Görev MC3: kural sürümü 104 ve altında çoklu sınıflı sayfa MC öncesi gibi (ilk sınıf + toplam seviye); 105+ büyü parçaları.

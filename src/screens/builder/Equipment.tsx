@@ -3,7 +3,7 @@
  * "Zaten sende (otomatik)" (silahsız vuruş, eğitimlerin). Kurallar değişmedi (koddan doğrulandı):
  * - zırh: tam bir gövde zırhı (varsayılan Zırhsız) + isteğe bağlı kalkan; eğitimsiz kuşanmak engellenmez, ceza uyarısı;
  * - silah: sayı sınırı yok (yalnız taşıma sınırı); Weapon Mastery hakkı sınıf tablosundan (`masteryRight`), yalnız uygun silahlarda;
- * - eşya: yalnız uyum (attunement) gerektirenler sayılır, en çok `MAX_ATTUNED` (3); diğerlerinin sayı sınırı yok;
+ * - eşya: yalnız uyum (attunement) gerektirenler sayılır, en çok `maxAttuned` (3; Thief 13 Use Magic Device'ta 4); diğerlerinin sayı sınırı yok;
  * - taşıma: Ayarlar'daki taşıma kuralı (SRD: Güç × 15 lb aşılamaz).
  * Seçilmişler hep görünür; ekleme listeleri ("Silah ekle", "Eşya ekle") katlanır.
  * ARAYUZ-SADE-9 (S13): taşıma çubuğu yalnız sınıra %75'ten yakınken (`carryNear`); zırhta yalnız seçili kart açıkta, türler ve
@@ -13,7 +13,7 @@ import { useState } from 'react';
 import { armor, obtainable, weapons, items } from '../../data';
 import { masteryDescription, propertyDescription, weaponPropertyKeys } from '../../ui/descriptions';
 import { carryLoad, type CarryLoad, type CarryRule } from '../../rules/carry';
-import { MAX_ATTUNED, armorProficient, attunementCount, type CharacterSheet } from '../../rules/stats';
+import { armorProficient, attunementCount, maxAttuned, type CharacterSheet } from '../../rules/stats';
 import { masteryOptions, masteryRight, masteryText, weaponMasteryId, weaponProficient } from '../../rules/mastery';
 import { offHandOptionProblem, offHandProblem } from '../../rules/hands';
 import { bindableItem, eligibleWeaponsOf } from '../../rules/itemBinding';
@@ -98,7 +98,8 @@ export function EquipmentStep({ sheet: s, set, carryRule }: { sheet: CharacterSh
   });
 
   const attuned = attunementCount(s.itemNames);
-  const attuneFull = attuned >= MAX_ATTUNED;
+  const attuneMax = maxAttuned(s);
+  const attuneFull = attuned >= attuneMax;
   const chosenItems = s.itemNames.map((n) => items.find((i) => i.name === n)).filter((i): i is (typeof items)[number] => !!i);
   const [itemQ, setItemQ] = useState('');
   const [kindF, setKindF] = useState<ItemKind | null>(null);
@@ -222,10 +223,10 @@ export function EquipmentStep({ sheet: s, set, carryRule }: { sheet: CharacterSh
           ) : null}
         </div>
 
-        {/* Eşyalar: yalnız uyum gerektirenler sayılır (en çok 3). */}
+        {/* Eşyalar: yalnız uyum gerektirenler sayılır (en çok 3; Thief 13'te 4). */}
         <div className="eq-group">
           <p className="counters"><b>{T.items}</b> <span>{W.itemsChosen(chosenItems.length)}</span>
-            <span className={attuneFull ? 'ok' : ''}>{W.attuneCount(attuned, MAX_ATTUNED)}<InfoPop text={W.attuneInfo(MAX_ATTUNED)} /></span></p>
+            <span className={attuneFull ? 'ok' : ''}>{W.attuneCount(attuned, attuneMax)}<InfoPop text={W.attuneInfo(attuneMax)} /></span></p>
           {chosenItems.length === 0 && <p className="mute">{W.noItems}</p>}
           <ul className="eq-list">
             {chosenItems.map((it) => (
@@ -273,7 +274,7 @@ export function EquipmentStep({ sheet: s, set, carryRule }: { sheet: CharacterSh
               </li>
             ))}
           </ul>
-          {attuneFull && <p className="mute limit-note">{W.attuneFull(MAX_ATTUNED)}</p>}
+          {attuneFull && <p className="mute limit-note">{W.attuneFull(attuneMax)}</p>}
           {/* Görev KATALOG-GUC-TAM D: mühür taşı yuvaları. */}
           <SocketPanel sheet={s} set={set} />
           <Fold title={W.addItem} summary={`(${items.length})`} className="eq-add">
@@ -301,7 +302,7 @@ export function EquipmentStep({ sheet: s, set, carryRule }: { sheet: CharacterSh
                       // Tur 5: aynı uyum grubundan biri zaten seçiliyse (ikizler) yeni yuva gerekmez.
                       const locked = !!it.attunement && attuneFull && !(it.uyumGrubu && s.itemNames.some((n) => items.find((x) => x.name === n)?.uyumGrubu === it.uyumGrubu));
                       return (
-                        <label key={it.name} className={`chip equip tier-${itemTier(it)}`} title={locked ? W.attuneFull(MAX_ATTUNED) : itemDetail(it)}>
+                        <label key={it.name} className={`chip equip tier-${itemTier(it)}`} title={locked ? W.attuneFull(attuneMax) : itemDetail(it)}>
                           {/* Görev K4: uyum (attunement) sınırı: dördüncü uyumlu eşya seçilemez; nedeni ipucunda ve listenin üstünde. */}
                           <input type="checkbox" checked={false} disabled={locked}
                             onChange={(e: { target: { checked: boolean } }) => set({ itemNames: toggle(s.itemNames, it.name, e.target.checked) })} />

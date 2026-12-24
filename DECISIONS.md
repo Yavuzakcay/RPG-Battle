@@ -52,7 +52,7 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Şema:** `canavarTabani.hasarEk` sınırı ±10 → ±15 (Rafet için). `acEk` ve `dcEk` aynı.
 - **Süre:** ortalama sınırını Cebin, Atalet, Armağan ve az farkla Haris, Candan, Hodbin; tek karar sınırını Atalet, Armağan, Mahir aşıyor. Optimizasyon ayrı iş (kullanıcı kararı). `tabanOlcumRun.ts --yavas N` en yavaş kararların aday dökümünü verir.
 - **176 ile eşitleme:** #232'nin önizleme önbelleği `tabanPr2.test.ts`'teki "hızlı önizleme daha az çalıştırır" testini `birlesik`'te kırmıştı (`runs` artık yalnız yeni çalıştırmaları sayıyor). Test her önizlemeye ayrı durum kopyası verir; iddia aynı, oyun kodu değişmedi.
-- **Doğrulama:** typecheck, ilgili testler (47 dosya), build (ana parça 467,83 kB / 500). check:harita ve check:ses atlandı (ilgisiz). Tam `npm test` çalıştırılmadı.
+- **Doğrulama:** typecheck, ilgili testler (44 dosya), build (ana parça 467,83 kB / 500). check:harita ve check:ses atlandı (ilgisiz). Tam `npm test` çalıştırılmadı.
 ## ANKA-ZEMIN: Kozmik Anka Alevi'nin dost ve düşman görseli (2026-12-24; yalnız görünüm, kural ve kayıt sürümü değişmedi)
 
 - **Bağlama:** Celestial Glide'ın yerde bıraktığı kalıcı alan (`k109:Celestial Glide`, 3 tur; hasar ve şifa kuralı) motorda zaten vardı; yeni mekanik yok. Eski tek parça `zemin-lav` yerine altıgen başına bir döngü.

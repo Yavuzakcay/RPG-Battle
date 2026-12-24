@@ -32,6 +32,11 @@ export function subclassesOf(classId: string) {
  * SRD'deki tek alt sınıf, kimlikler aynı, artık dış pakette). Motor bunu varsaymaz.
  */
 const FEATURE_ID_TRAITS = featureIdTraits.isaretler;
+const FEATURE_ATTUNE: Record<string, number | undefined> = featureIdTraits.uyumHakki;
+/** Görev HARIS-ESYA: bu sınıf seviyesinde kazanılmış özelliklerin verdiği en yüksek uyum hakkı (yoksa 0; Thief 13 Use Magic Device 4). */
+export function attuneSlots(classId: string, level: number, subclassId?: string): number {
+  return gainedFeatures(classId, level, subclassId).reduce((n, f) => Math.max(n, FEATURE_ATTUNE[f.id] ?? 0), 0);
+}
 export const defaultSubclass = (classId: string): string | undefined => defaultSubclassId(classId);
 /** Alt sınıfın seçildiği seviye (SRD: 3). */
 export const subclassLevel = (classId: string): number | null => getProgression(classId).subclassLevel;

@@ -92,7 +92,7 @@ Tarih: 2026-11-20. Yalnız denetim: kod, veri ve test değişmedi. Güncel kural
 | A33 | Second-Story Work, Climber (fikstür) | `climber` → `climbs()` tırmanma maliyeti yok | tam | P1; `flight.ts:78` | 6398 |
 | A34 | Second-Story Work, Jumper (fikstür notu "DEX skoruyla") | Motor `second-story-work` işaretini arıyor, gerçek Thief'te yok: DEX 17 / STR 8 → 8 ft | yok **[YENİ, hata]** | P1; `movement.ts:669-676`; fikstür 1110; `k19feat3.test.ts:34` (elle işaret) | 4639 |
 | A35 | Supreme Sneak (fikstür notu: Stealth Attack, ¾/tam siperde saldırı anında) | Seçenek `stealth` 1d6; gizli kalır | tam (fikstür notuna göre; SRD tur sonu ⚠) → **kapandı: SRD tur sonu (104, DECISIONS KARAR104-KALAN A6)** | `classTraits.ts:102`; `k18h3.test.ts:215` | 4745 |
-| A36 | Use Magic Device (fikstür notu: şarjda 1d6 = 6 harcanmaz; ayarlanma, parşömen savaş dışı) | `use-magic-device` + `feature_used item:` → 1d6 | doğrulanmadı | `spells.ts:449-454` (kod; test yok) | 4524 |
+| A36 | Use Magic Device (fikstür notu: şarjda 1d6 = 6 harcanmaz; ayarlanma, parşömen savaş dışı) | `use-magic-device` + `feature_used item:` → 1d6 | doğrulanmadı → **kapandı (180, DECISIONS HARIS-ESYA): dört uyum hakkı ve yük harcayan bütün eşya güçlerinde zar; yalnız Scrolls savaş dışı** | `yukKoruma.ts`, `stats.ts` `maxAttuned`; `esya180.test.ts` | 4524 |
 | A37 | Thief's Reflexes: ilk turda iki tur (inisiyatif − 10) | `nextActor` yansıma turu, sıra kaldığı yerden | tam | `common.ts:36-50`; `k19tier4b.test.ts:98-115` | 4603 |
 | A38 | Alt sınıf özellikleri 3/9/13/17 | İşaretler seviyede geliyor (3: fast-hands, climber; 9: supreme-sneak; 13: use-magic-device; 17: thiefs-reflexes) | tam | P1 | AS2 |
 

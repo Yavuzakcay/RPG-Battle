@@ -14,7 +14,7 @@ import { ABILITIES, type Ability } from './abilities';
 import { rollDice, rollTag, type Rng } from './dice';
 import { SKILL_IDS, SKILLS, type Skill } from './skills';
 import { backgroundById, backgroundOf, backgroundSkills, bonusesOf, magicInitiateProblems, otherSkillMax, speciesSkillChoice } from './backgrounds';
-import { MAX_ATTUNED, attunementCount, bareScores, classLockMet, classSkillProblem, deriveStats, finalScores, proficientSkills, requirementMet, spellSlotsFor, type CharacterSheet, type Scores } from './stats';
+import { MAX_ATTUNED, attunementCount, bareScores, classLockMet, classSkillProblem, deriveStats, finalScores, maxAttuned, proficientSkills, requirementMet, spellSlotsFor, type CharacterSheet, type Scores } from './stats';
 import { activeSheet, advancementIssues, featEffects, fitAdvancements, isStyleChoice, knownClasses, sheetFeatCtx, sheetFeats, slottedSheet, speciesFeatClash, type Advancement } from './advancement';
 import { classesOf, isMultiSheet as isMulticlass, mcImpl } from './mcHook';
 import { classKit, gainedFeatures, optionTraining, subclassLevel, subclassesOf, tableValue } from './classFeatures';
@@ -459,9 +459,10 @@ export function characterIssues(c0: SavedCharacter, opts: { carryRule?: CarryRul
   if (sc?.from && otherSkillsOf(c).some((x) => !sc.from?.includes(x))) push(I().speciesSkillList(sc.from.map((x) => SKILLS[x].name).join(', ')));
   step = 'equipment';
   if (!armor.some((a) => a.name === s.armorName)) push(I().armorMissing);
-  // Görev K4: SRD "Attunement": en çok 3 uyumlu eşya (fazlasının etkisi savaşta uygulanmaz).
+  // Görev K4: SRD "Attunement": en çok 3 uyumlu eşya (HARIS-ESYA: Thief 13'te 4; fazlasının etkisi savaşta uygulanmaz).
   const attuned = attunementCount(s.itemNames);
-  if (attuned > MAX_ATTUNED) push(I().attuneMax(MAX_ATTUNED, attuned));
+  const attuneMax = attuned > MAX_ATTUNED ? maxAttuned(s) : MAX_ATTUNED;
+  if (attuned > attuneMax) push(I().attuneMax(attuneMax, attuned));
   // Görev MORA-CUBBE-VE-DENGE: eşyanın giyme şartı (`Item.requires`) çıplak puana bakar (eşya/büyü/süren etki artışı hariç);
   // karşılanmazsa eşya savaşta etkisiz.
   const gated = s.itemNames.map((n) => items.find((i) => i.name === n)).filter((i) => i?.requires);
