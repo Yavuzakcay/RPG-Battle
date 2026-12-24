@@ -16,7 +16,7 @@
 | Kimlik | Ad (dosya tabanı) | Harita | Varyant |
 |---|---|---|---|
 | `sehir-meydani` | `sehir-meydani` | Şehir Meydanı | `gun`, `gece` |
-| `taverna` | `sehir-taverna` | Taverna | `ic-mekan` |
+| `taverna` | `sehir-taverna` | Han İçi | `ic-mekan` |
 
 **Görsel adları** (kaynak `gorsel/<ad>.jpg`, ham `assets-ham/harita/sehir/<ad>.png`, çıktı `public/maps/sehir/<ad>.webp`):
 

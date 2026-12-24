@@ -2242,7 +2242,8 @@
   "ortam": [
    "duz-zemin",
    "kale-avlu",
-   "kale-baskini"
+   "kale-baskini",
+   "kale-ic-avlu"
   ],
   "ad": "Warhorse",
   "crSayi": 0.5
@@ -2254,7 +2255,8 @@
   "ortam": [
    "dungeon",
    "kale-avlu",
-   "kale-baskini"
+   "kale-baskini",
+   "derinlikler-magara-karakol"
   ],
   "ad": "Warhorse Skeleton",
   "crSayi": 0.5
@@ -3995,7 +3997,8 @@
   "ortam": [
    "duz-zemin",
    "kale-avlu",
-   "kale-baskini"
+   "kale-baskini",
+   "kale-ic-avlu"
   ],
   "ad": "Hobgoblin Captain",
   "crSayi": 3
@@ -6786,7 +6789,8 @@
   "ortam": [
    "dungeon",
    "kale-avlu",
-   "kale-baskini"
+   "kale-baskini",
+   "derinlikler-magara-karakol"
   ],
   "ad": "Lich",
   "crSayi": 21

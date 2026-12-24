@@ -13,10 +13,10 @@ describe('Kuyruk 25: harita seçici', () => {
   it('Derinlikler ayrı üst bölge değil, Yeraltı altında; gizli haritalar listede yok', () => {
     expect(shown.map((g) => g.id)).not.toContain('derinlikler');
     const under = shown.find((g) => g.id === 'yeralti')?.list.map((m) => m.id) ?? [];
-    expect(under).toEqual(expect.arrayContaining(['dungeon', 'derinlikler-magara-karakol', 'derinlikler-lav-salonu']));
+    expect(under).toEqual(expect.arrayContaining(['derinlikler-mantar-magarasi', 'derinlikler-magara-karakol', 'derinlikler-lav-salonu']));
     expect(regionOf({ bolge: 'derinlikler' })).toBe('yeralti');
     const ids = shown.flatMap((g) => g.list.map((m) => m.id));
-    for (const id of ['orman-yolu', 'kale-avlu', 'magara-genis', 'kale-baskini', 'orman-heykel-magarasi']) expect(ids, id).not.toContain(id);
+    for (const id of ['orman-yolu', 'kale-avlu', 'magara-genis', 'kale-baskini', 'orman-heykel-magarasi', 'dungeon', 'magara', 'dag', 'bataklik', 'derinlikler-mezar-labirenti', 'kasaba-lagim', 'beyaz-sehir-dis-kapi']) expect(ids, id).not.toContain(id);
     expect(ids).toContain('orman');
   });
   it('gündüz/gece çifti tek kart (anahtar); gecesi olmayanda yok', () => {

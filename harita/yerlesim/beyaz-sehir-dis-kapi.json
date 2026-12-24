@@ -4,6 +4,7 @@
  "gorsel": "yerlesim/beyaz-sehir-dis-kapi",
  "name": "Saf Kent Kapısı",
  "nameEn": "Marble City Gate",
+ "gizli": true,
  "environmentId": "d-z-zemin",
  "orientation": "flat-top",
  "offset": "odd-q",

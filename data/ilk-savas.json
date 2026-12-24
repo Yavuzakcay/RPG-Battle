@@ -1,5 +1,5 @@
 {
-  "note": "Görev ILK-SAVAS: ana menüdeki 'İlk savaşını yap' eğitimi (src/app/ilkSavasKur.ts, src/app/ilkSavasAdim.ts). Hazır karakter, küçük harita, 3 zayıf düşman. `yerler`: savaşçı kimliği → altıgen (0'dan). `yara`: karakter bu kadar eksik canla başlar (bonus eylemdeki iyileştirme boşa gitmesin). `yuvalar`: kalan büyü yuvaları (yalnız 1. seviye; yuva seçimi sorulmasın). `buyu`/`bonus`: adımların önerdiği büyüler.",
+  "note": "Görev ILK-SAVAS: ana menüdeki 'İlk savaşını yap' eğitimi (src/app/ilkSavasKur.ts, src/app/ilkSavasAdim.ts). Hazır karakter, 3 zayıf düşman, Şehir Meydanı'nın 3 ft ızgarası (batı sokağı). `yerler`: savaşçı kimliği → çapa altıgeni (0'dan); foe1 kahramana en yakın düşman olmalı (parlayan yer onun yanına çıkar). `yara`: karakter bu kadar eksik canla başlar (bonus eylemdeki iyileştirme boşa gitmesin). `yuvalar`: kalan büyü yuvaları (yalnız 1. seviye; yuva seçimi sorulmasın). `buyu`/`bonus`: adımların önerdiği büyüler.",
   "harita": "sehir-meydani",
   "varyant": "gun",
   "karakter": {
@@ -15,7 +15,7 @@
   "yara": 8,
   "yuvalar": [3, 0, 0],
   "dusmanlar": [{ "id": "goblin-minion", "adet": 1 }, { "id": "jackal", "adet": 2 }],
-  "yerler": { "pc1": [1, 3], "foe1": [4, 3], "foe2": [6, 1], "foe3": [5, 5] },
+  "yerler": { "pc1": [3, 9], "foe1": [9, 9], "foe2": [14, 10], "foe3": [9, 13] },
   "buyu": "sacred-flame",
   "bonus": "healing-word"
 }

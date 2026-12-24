@@ -3,6 +3,7 @@
   "bolge": "yeralti",
   "gorsel": "yeralti/yeralti-zindan",
   "name": "Dungeon",
+  "gizli": true,
   "environmentId": "yeralt-ma-ara",
   "orientation": "flat-top",
   "offset": "odd-q",
