@@ -66,15 +66,16 @@ export interface Encounter {
 const pick = <T>(list: readonly T[], rng: Rng): T => list[Math.min(list.length - 1, Math.floor(rng() * list.length))] as T;
 
 /** Bölge ve parti seviyeleri için karşılaşma. `multiplier` bölgenin çarpanının üstüne (ölçüm için). */
-export function regionEncounter(region: Region, levels: number[], rng: Rng, opts: { difficulty?: EncounterDifficulty; multiplier?: number; rules?: Partial<Rules>; uygun?: (id: string) => boolean } = {}): Encounter {
+export function regionEncounter(region: Region, levels: number[], rng: Rng, opts: { difficulty?: EncounterDifficulty; multiplier?: number; rules?: Partial<Rules>; uygun?: (id: string) => boolean;
+  /** Görev AKIN: lider verilirse (boss durağı) seçilmez; yardımcılar kalan bütçeden. */ lider?: Pick<MonsterEnv, 'id' | 'cr'> } = {}): Encounter {
   const rules = { ...ENCOUNTER_RULES, ...opts.rules };
   const level = Math.max(1, Math.round(levels.reduce((a, b) => a + b, 0) / Math.max(1, levels.length)));
   const budget = Math.round(encounterBudget(levels, opts.difficulty ?? DEFAULT_DIFFICULTY) * region.carpan * levelMultiplier(level) * (opts.multiplier ?? 1));
   const pool = opts.uygun ? regionMonsters(region).filter((m) => opts.uygun?.(m.id)) : regionMonsters(region);
-  if (pool.length === 0) return { enemies: {}, budget, xp: 0 };
+  if (pool.length === 0 && !opts.lider) return { enemies: {}, budget, xp: 0 };
   const leaders = pool.filter((m) => m.crSayi <= level + rules.liderCrEk && crXp(m.cr) <= budget * rules.liderPay);
   const top = leaders.slice(-3);
-  const leader = top.length > 0 ? pick(top, rng) : (pool[0] as MonsterEnv);
+  const leader = opts.lider ?? (top.length > 0 ? pick(top, rng) : (pool[0] as MonsterEnv));
   const enemies: Record<string, number> = { [leader.id]: 1 };
   let left = budget - crXp(leader.cr);
   let count = 1;
@@ -83,7 +84,7 @@ export function regionEncounter(region: Region, levels: number[], rng: Rng, opts
   const floor = crXp(leader.cr) / rules.yardimciOran;
   // Yardımcılar: önce büyük türler (en çok iki tür), sonra kalan bütçe.
   for (let kinds = 0; kinds < 3 && count < rules.enCok; kinds++) {
-    const fits = pool.filter((m) => crXp(m.cr) >= floor && crXp(m.cr) <= left && m.crSayi <= level + rules.liderCrEk && (legendary < rules.efsaneviEnCok || !isLegendary(m.id)) && (gargantuan < rules.gargantuanEnCok || !isGargantuan(m.id)));
+    const fits = pool.filter((m) => m.id !== opts.lider?.id && crXp(m.cr) >= floor && crXp(m.cr) <= left && m.crSayi <= level + rules.liderCrEk && (legendary < rules.efsaneviEnCok || !isLegendary(m.id)) && (gargantuan < rules.gargantuanEnCok || !isGargantuan(m.id)));
     if (fits.length === 0) break;
     // Kalan yuvaları dolduracak kadar büyük olanlardan seç (çok sayıda ufak yaratık yerine).
     const slots = rules.enCok - count;

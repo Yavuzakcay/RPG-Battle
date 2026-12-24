@@ -1,0 +1,96 @@
+{
+ "_aciklama": "Görev AKIN: Game Master'sız savaş zinciri (src/journey/akin.ts, src/app/akinOdul.ts, src/screens/AkinScreen.tsx). `butce`: partinin SRD 5.2.1 Moderate bütçesinin katı (`ilk` ilk durak, `son` boss'tan önceki durak, aradakiler doğrusal; `boss` boss durağı); `uzunluk` uzunluğa göre çarpan. Denge yalnız buradan (ölçüm harita/belgeler/DENGE.md; `npm run sim:akin`). `haritalar`: `kapali` o haritada kapatılan mekanikler (düşman ekleyen ya da Game Master isteyen). `bosslar`: canavar kimlikleri; parti bütçesine uyan seçilir (`bossPay`: XP'sinin boss bütçesine oranı). `esya`: ödül eşyasının nadirliği için en az parti seviyesi.",
+ "uzunluklar": [5, 7],
+ "dinlenme": { "kisa": 2, "uzun": 1 },
+ "yolSaat": 4,
+ "butce": {
+  "kolay": { "ilk": 0.45, "son": 0.8, "boss": 1.1 },
+  "normal": { "ilk": 0.6, "son": 1.1, "boss": 1.5 },
+  "zor": { "ilk": 0.8, "son": 1.4, "boss": 1.9 }
+ },
+ "uzunluk": { "5": 1, "7": 1 },
+ "enCokDusman": { "taban": 2, "enCok": 6 },
+ "geceOrani": 0.25,
+ "bossPay": { "enAz": 0.4, "enCok": 0.9, "crEk": 3 },
+ "hazirParti": {
+  "uyeler": [
+   { "sinif": "fighter", "tur": "human", "cinsiyet": "erkek" },
+   { "sinif": "cleric", "tur": "dwarf", "cinsiyet": "kadin" },
+   { "sinif": "rogue", "tur": "halfling", "cinsiyet": "erkek" },
+   { "sinif": "wizard", "tur": "elf", "cinsiyet": "kadin" }
+  ],
+  "seviyeler": [1, 3, 5, 9], "varsayilan": 5 },
+ "esya": { "siradan": 1, "olagandisi": 1, "nadir": 5, "cokNadir": 11, "efsanevi": 17 },
+ "ustNadirlikOrani": 0.4,
+ "tukenenKalibi": "^(Potion|Oil|Elixir|Dust) ",
+ "haricEsya": {
+  "_not": "Sınıfa ya da türe bağlı uyumu veride olmayan, lanetli, dilek/kalıcı puan veren ve savaşta karşılığı zayıf SRD eşyaları.",
+  "zirhKalibi": "^(Armor, \\+|Armor of Resistance)",
+  "idler": [
+   "staff-of-the-woodlands", "staff-of-the-python", "staff-of-the-magi", "staff-of-power", "staff-of-fire", "staff-of-frost",
+   "staff-of-charming", "staff-of-healing", "staff-of-swarming-insects", "robe-of-the-archmagi", "holy-avenger", "necklace-of-prayer-beads",
+   "talisman-of-pure-good", "talisman-of-ultimate-evil", "talisman-of-the-sphere", "dwarven-thrower", "hat-of-many-spells", "rod-of-resurrection",
+   "berserker-axe", "demon-armor", "shield-of-missile-attraction", "armor-of-vulnerability-bludgeoning", "armor-of-vulnerability-piercing", "armor-of-vulnerability-slashing",
+   "ring-of-three-wishes", "sphere-of-annihilation", "dragon-orb", "iron-flask", "instant-fortress", "dimensional-shackles",
+   "cubic-gate", "manual-of-bodily-health", "manual-of-gainful-exercise", "manual-of-quickness-of-action", "tome-of-clear-thought", "tome-of-leadership-and-influence",
+   "tome-of-understanding", "ring-of-swimming", "ring-of-water-walking", "ring-of-warmth", "ring-of-animal-influence", "ring-of-mind-shielding",
+   "gloves-of-swimming-and-climbing", "cloak-of-the-manta-ray", "necklace-of-adaptation", "boots-of-the-winterlands", "decanter-of-endless-water", "dust-of-dryness",
+   "wind-fan", "horseshoes-of-a-zephyr", "horseshoes-of-speed", "helm-of-telepathy", "wand-of-enemy-detection", "eyes-of-the-eagle",
+   "pipes-of-the-sewers", "belt-of-dwarvenkind", "trident-of-fish-command"
+  ]
+ },
+ "iksirler": [
+  {"ad": "Potion of Healing", "id": "potion-of-healing", "enAz": 1, "enCok": 6, "agirlik": 4},
+  {"ad": "Potion of Greater Healing", "id": "potion-of-greater-healing", "enAz": 4, "enCok": 12, "agirlik": 4},
+  {"ad": "Potion of Superior Healing", "id": "potion-of-superior-healing", "enAz": 9, "enCok": 20, "agirlik": 4},
+  {"ad": "Potion of Supreme Healing", "id": "potion-of-supreme-healing", "enAz": 15, "enCok": 20, "agirlik": 4},
+  {"ad": "Potion of Heroism", "id": "potion-of-heroism", "enAz": 5, "enCok": 20, "agirlik": 1},
+  {"ad": "Potion of Growth", "id": "potion-of-growth", "enAz": 3, "enCok": 12, "agirlik": 1},
+  {"ad": "Potion of Hill Giant Strength", "id": "potion-of-hill-giant-strength", "enAz": 3, "enCok": 10, "agirlik": 1},
+  {"ad": "Potion of Frost Giant Strength", "id": "potion-of-frost-giant-strength", "enAz": 7, "enCok": 16, "agirlik": 1},
+  {"ad": "Potion of Fire Giant Strength", "id": "potion-of-fire-giant-strength", "enAz": 9, "enCok": 20, "agirlik": 1},
+  {"ad": "Potion of Invulnerability", "id": "potion-of-invulnerability", "enAz": 7, "enCok": 20, "agirlik": 1},
+  {"ad": "Potion of Speed", "id": "potion-of-speed", "enAz": 9, "enCok": 20, "agirlik": 1},
+  {"ad": "Potion of Flying", "id": "potion-of-flying", "enAz": 9, "enCok": 20, "agirlik": 1},
+  {"ad": "Potion of Invisibility", "id": "potion-of-invisibility", "enAz": 9, "enCok": 20, "agirlik": 1}
+ ],
+ "haritalar": [
+  {"mapId": "buzul-acik", "varyantlar": ["gunduz", "gece"]},
+  {"mapId": "buzul-kamp", "varyantlar": ["gunduz", "gece"]},
+  {"mapId": "buzul-kayalik", "varyantlar": ["gunduz", "gece"], "kapali": ["iceSeal"]},
+  {"mapId": "buzul-tapinak", "varyantlar": ["gunduz", "gece"]},
+  {"mapId": "col-gemi-enkazi", "varyantlar": ["gunduz", "gece"]},
+  {"mapId": "col-kanyon-nehri", "varyantlar": ["gunduz", "gece"]},
+  {"mapId": "col-sutun-harabesi", "varyantlar": ["gunduz", "gece"]},
+  {"mapId": "col-vaha", "varyantlar": ["gunduz", "gece"], "kapali": ["wormAmbush"]},
+  {"mapId": "dag-karakol", "varyantlar": ["gunduz", "gece"]},
+  {"mapId": "dag-kayalik", "varyantlar": ["gunduz", "gece"]},
+  {"mapId": "dag-kopru", "varyantlar": ["gunduz", "gece"]},
+  {"mapId": "dag-nobetci", "varyantlar": ["gunduz", "gece"]},
+  {"mapId": "orman-kemik-acikligi", "varyantlar": ["gunduz", "gece"], "kapali": ["boneRise"]},
+  {"mapId": "orman-ork-kampi", "varyantlar": ["gunduz", "gece"], "kapali": ["hornAlarm", "hornReinforce"]},
+  {"mapId": "orman", "varyantlar": ["orman", "gece"]},
+  {"mapId": "batak-adalar", "varyantlar": ["gunduz", "gece"]},
+  {"mapId": "batak-cukur", "varyantlar": ["gunduz", "gece"]},
+  {"mapId": "batak-kale", "varyantlar": ["gunduz", "gece"], "kapali": ["boneRise"]},
+  {"mapId": "batak-kamp", "varyantlar": ["gunduz", "gece"]},
+  {"mapId": "kale-ic-avlu", "varyantlar": ["gunduz", "gece"]},
+  {"mapId": "kale-onu", "varyantlar": ["gunduz", "gece"]},
+  {"mapId": "kasaba-demirci-tapinak", "varyantlar": ["gunduz", "gece"]},
+  {"mapId": "kasaba-han", "varyantlar": ["gunduz", "gece"]},
+  {"mapId": "beyaz-sehir-saray-avlusu", "varyantlar": ["gunduz", "gece"]}
+ ],
+ "bosslar": [
+  "goblin-boss", "bugbear-warrior", "scarecrow", "orc-hornblower", "dire-wolf", "hydrop", "sporlet", "sparkle", "doggie", "ogre", "bandit-captain", "minotaur-skeleton",
+  "cim", "kongcuk", "cerbit", "mirit", "twinkle", "lumbo", "knight", "warrior-veteran", "owlbear", "werewolf", "hobgoblin-captain", "yeti",
+  "ettin", "quill-pard", "lamia", "guard-captain", "weretiger", "troll", "hill-giant", "gladiator", "bone-serpent", "ice-lurker", "flesh-golem", "salamander",
+  "wyvern", "mage", "medusa", "chimera", "ash-reptile", "nazire", "young-white-dragon", "young-black-dragon", "oni", "stone-giant", "shield-guardian", "alphlet",
+  "young-green-dragon", "young-bronze-dragon", "assassin", "frost-giant", "tyrannosaurus-rex", "moss-giant", "young-blue-dragon", "fire-giant", "cloud-giant", "bone-devil", "clay-golem", "treant",
+  "yar-i-kadim", "sigmlet", "young-red-dragon", "young-gold-dragon", "guardian-naga", "stone-golem", "omeglet", "deltlet", "horned-devil", "efreeti", "behir", "remorhaz",
+  "cursed-gladiator", "gamlet", "archmage", "erinyes", "hydras", "mothcoon", "thunderse", "wolfie", "adult-white-dragon", "vampire", "storm-giant", "rakshasa",
+  "kongilla", "cerbedo", "mirath", "bone-keeper", "statue-golem", "adult-black-dragon", "ice-devil", "cimbom", "alphyr", "cursed-executioner", "horned-huntsman", "adult-green-dragon",
+  "adult-bronze-dragon", "mummy-lord", "sigmyr", "cursed-king", "cursed-judge", "walking-grove", "adult-blue-dragon", "iron-golem", "marilith", "omegyr", "adult-red-dragon", "adult-gold-dragon",
+  "deltyr", "koro-yi-nisyan", "balor", "lightaur", "gammyr", "cursed-jailer", "pit-fiend", "deltadrake", "gammadrake", "ancient-white-dragon", "lich", "kongark",
+  "alphadrake", "ancient-black-dragon", "omegadrake", "sigmadrake", "ancient-green-dragon", "cerbones", "hydraxe", "cimbombom", "mirage", "wolfgang", "ancient-red-dragon"
+ ]
+}

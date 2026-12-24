@@ -199,6 +199,7 @@ import { liveFinish } from './ui/audio/battleEnd';
 import { endVideoPlan, type EndVideoPlan } from './ui/endVideoPlan';
 import { storedEndVideo } from './ui/endVideoSetting';
 import { bossIntroPlan } from './ui/bossIntroPlan';
+import { AKIN_SAVAS_KEY, asilKimlik } from './app/akinKayit';
 import { storedBossIntro } from './ui/bossIntroSetting';
 import { SoundPanel } from './ui/SoundPanel';
 
@@ -644,10 +645,13 @@ const usableResources = (c: Combatant): Array<[string, number]> =>
   Object.entries(c.resources).filter(([id, n]) => n > 0 && resourceUsable(id));
 
 /** Haritalı savaş ekranı. `exitLabel` çıkış düğmesinin adı (kurulum ekranına dönüş). */
-export function Battle(props: { initial: Session; /** Görev OD1C: haritada tamamlanacak bekleyen hedefler içeren taslak. */ goalDraft?: GoalsDraft; mapFilter?: string; /** `olaylar`: savaşın olay günlüğü (KADRO-YEDEK: ölümün nedeni). */ onExit: (final?: BattleState, olaylar?: readonly BattleEvent[]) => void; exitLabel?: string; restored?: boolean;
+/** Görev AKIN: tek oyunculu savaşta her zaman oyuncu görünümü (gizlenen düşman ve tuzaklar düşman turunda da görünmez). */
+const IZLEYICI_SOLO: Izleyici = { tur: 'oyuncu', ownerIds: [] };
+export function Battle(props: { initial: Session; /** Görev OD1C: haritada tamamlanacak bekleyen hedefler içeren taslak. */ goalDraft?: GoalsDraft; mapFilter?: string; /** `olaylar`: savaşın olay günlüğü (KADRO-YEDEK: ölümün nedeni). */ onExit: (final?: BattleState, olaylar?: readonly BattleEvent[], oturum?: Session) => void; exitLabel?: string; restored?: boolean;
   /** Görev ODA-1: salt izleme (çevrimiçi oda oyuncusu): oturum dışarıdan gelir; kayıt yok, dokunma kapalı. */ watch?: SessionWatch;
   /** Görev ODA-1: olay günlüğü her değiştiğinde (çevrimiçi oda host'u yayar). */ onEvents?: (events: BattleEvent[]) => void;
-  /** Görev ODA-2: odadan kurulan savaş: çevrimiçi host varsa uzak oyuncu komutları ve zar/tepki istemleri bu ekrandan. */ odaId?: string }) {
+  /** Görev ODA-2: odadan kurulan savaş: çevrimiçi host varsa uzak oyuncu komutları ve zar/tepki istemleri bu ekrandan. */ odaId?: string;
+  /** Görev AKIN: Game Master'sız savaş. Düşman turları kendiliğinden oynanır, Game Master araçları ve kayıt menüsü yok, otomatik kayıt koşunun yuvasına. */ solo?: boolean }) {
   const stage = useStage();
   // Görev D: telefon dikey yerleşimi (üstte sıra şeridi, ortada harita, altta çekmece); yatay ve masaüstü aynı.
   const portrait = stage.portrait;
@@ -693,8 +697,10 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
   }, [odaId]);
   // Görev ODA-3: izleyici. Oyuncu cihazında izlemenin söylediği (kendi karakterleri), GM cihazında (çevrimiçi host) Game
   // Master: her şeyi görür, düşman HP'si tam. Tek cihazda null: sıradan türeyen perde (`viewerOf`) aynen.
-  const iz: Izleyici | null = props.watch?.viewer?.() ?? (odaHost ? IZLEYICI_GM : null);
-  const gmAraclari = !props.watch;
+  const iz: Izleyici | null = props.watch?.viewer?.() ?? (odaHost ? IZLEYICI_GM : props.solo ? IZLEYICI_SOLO : null);
+  const gmAraclari = !props.watch && !props.solo;
+  const kaydet = () => saveBattle(session, undefined, props.solo ? AKIN_SAVAS_KEY : undefined);
+  const cikis = () => { if (props.solo) kaydet(); props.onExit(session.state, session.events, session); };
   // Görev ODA-4 (madde 2): çevrimiçi savaşta ekran kilitlenmesin (GM cihazı uyuyunca oda durur).
   useWakeLock(odaHost || !!props.watch);
   useEffect(() => {
@@ -766,7 +772,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
   const seenDice = useRef(diceSeenAtStart(props.initial.events, props.restored === true));
   // Otomatik kayıt: her tur (round) sonunda ve savaş bitince (tek kayıt yuvası, olay günlüğü).
   useEffect(() => {
-    if (session.state.status !== 'setup' && !props.watch) saveBattle(session);
+    if (session.state.status !== 'setup' && !props.watch) kaydet();
   }, [session.state.round, session.state.status]);
   // Görev ODA-1: çevrimiçi oda. İzleyen sekme host'tan gelen oturumu çizer; host sekmesi her yeni olayı yayar.
   const watch = props.watch;
@@ -1152,6 +1158,11 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [enemyRun, session, dice.pending, dice.reaction]);
 
+  // Görev AKIN: düşman turu düğmesiz başlar (giriş sahnesi bitince). Zincir hata ya da zar iptaliyle durursa düğme kalır.
+  useEffect(() => {
+    if (props.solo && active && actor?.side === 'enemies' && !bossIntro) setEnemyRun((n) => n + 1);
+  }, [props.solo, active, actorId, state.round, actor?.side, !!bossIntro]);
+
   // Yeni günlük satırları ve hatalar kısa süre toast olarak görünür.
   useEffect(() => {
     const fresh = session.lines.slice(seenLines.current).slice(-2);
@@ -1257,7 +1268,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
     if (!timings || rolls.length === 0) return;
     // SD8 eki: oyuncunun zarı karakter kaydındaki seçimden (kayıt yoksa profil yedeği); yalnız görünüm.
     const chars = loadCharacters(), dstore = loadDiceStore();
-    const charChoice = (ownerId: string) => { const ch = chars.find((x) => x.id === ownerId); return ch ? resolveDice(ch, dstore) : undefined; };
+    const charChoice = (ownerId: string) => { const ch = chars.find((x) => x.id === asilKimlik(ownerId)); return ch ? resolveDice(ch, dstore) : undefined; };
     setDiceQueue((q) => [...q, ...rolls.map((roll) => ({ id: Math.random(), roll, title: diceTitle(roll, session.state), themeId: themeForRoll(roll.by, { state: session.state, store: dstore, regionOf: mapRegionOf, charChoice }) }))]);
   }, [session]);
 
@@ -3058,7 +3069,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                   setOptionsOpen(false);
                 }}>{B.load}</button>
                 </>)}
-                <button onClick={() => props.onExit(session.state, session.events)}>{props.exitLabel ?? B.changeMap}</button>
+                <button onClick={() => cikis()}>{props.exitLabel ?? B.changeMap}</button>
               </div>
             )}
           </div>
@@ -3962,7 +3973,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
           {exploreOn && (
             <div className="hud-banner explore">
               <span>{B.explore.hint}</span>
-              <button onClick={() => props.onExit(session.state, session.events)}>{props.exitLabel ?? B.newBattle}</button>
+              <button onClick={() => cikis()}>{props.exitLabel ?? B.newBattle}</button>
             </div>
           )}
           {state.status === 'finished' && !endVideo && !exploreOn && (() => {
@@ -3979,7 +3990,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                     return `${st === 'done' ? '✓' : st === 'failed' ? '✗' : '–'} ${goalText(g, state)}`;
                   }).join(' · ')}</span> : null}
                   {state.explore && <button onClick={() => setExploring(true)}>{B.explore.go}</button>}
-                  <button onClick={() => props.onExit(session.state, session.events)}>{props.exitLabel ?? B.newBattle}</button>
+                  <button onClick={() => cikis()}>{props.exitLabel ?? B.newBattle}</button>
                 </div>
                 <NewDiceNotice />
                 <table>
@@ -3997,7 +4008,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
             );
           })()}
 {inPt(<>
-          {active && actor?.side === 'enemies' && (
+          {active && actor?.side === 'enemies' && !(props.solo && enemyRun > 0) && (
             <button className="hud-btn enemy-play" onClick={() => setEnemyRun((n) => n + 1)}>{B.enemyPlay}</button>
           )}
           {active && actor?.side === 'party' && (actor.summon || actor.yoldas) && (
@@ -4220,10 +4231,10 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
           {drawerId && state.combatants[drawerId] && (
             <Drawer c={state.combatants[drawerId] as Combatant} state={state} onClose={() => setDrawerId(null)}
               notes={state.combatants[drawerId]?.asleep ? wakeNotes(state) : undefined}
-              onExhaustion={state.status === 'active' ? (level) => setSession((s) => dispatch(s, { type: 'set_exhaustion', targetId: drawerId, level }, Math.random, GM_CONTEXT)) : undefined}
-              onInspire={state.status === 'active' && heroic112On(state) ? (passToId) => setSession((s) => dispatch(s, { type: 'grant_inspiration', targetId: drawerId, ...(passToId ? { passToId } : {}) }, Math.random, GM_CONTEXT)) : undefined}
-              onAiRole={state.status === 'active' ? (role) => setSession((s) => dispatch(s, { type: 'set_ai_role', targetId: drawerId, role: role ?? null }, Math.random, GM_CONTEXT)) : undefined}
-              onEndPossession={state.status === 'active' && possessedEffect(state.combatants[drawerId]) ? () => setSession((s) => dispatch(s, { type: 'possession_leave', actorId: drawerId, gm: true }, Math.random, GM_CONTEXT)) : undefined} />
+              onExhaustion={!props.solo && state.status === 'active' ? (level) => setSession((s) => dispatch(s, { type: 'set_exhaustion', targetId: drawerId, level }, Math.random, GM_CONTEXT)) : undefined}
+              onInspire={!props.solo && state.status === 'active' && heroic112On(state) ? (passToId) => setSession((s) => dispatch(s, { type: 'grant_inspiration', targetId: drawerId, ...(passToId ? { passToId } : {}) }, Math.random, GM_CONTEXT)) : undefined}
+              onAiRole={!props.solo && state.status === 'active' ? (role) => setSession((s) => dispatch(s, { type: 'set_ai_role', targetId: drawerId, role: role ?? null }, Math.random, GM_CONTEXT)) : undefined}
+              onEndPossession={!props.solo && state.status === 'active' && possessedEffect(state.combatants[drawerId]) ? () => setSession((s) => dispatch(s, { type: 'possession_leave', actorId: drawerId, gm: true }, Math.random, GM_CONTEXT)) : undefined} />
           )}
         </div>
       </div>
@@ -4233,7 +4244,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
   const watchBar = props.watch ? (
     <div className={`oda-izle-bar${watchCtl ? ' playing' : ''}${baglantiDurumu !== 'bagli' ? ' kopuk' : ''}`} role="status" data-testid="oda-izle-bar">
       <span>{baglantiDurumu === 'yeniden' ? props.watch.connectionNote?.() ?? t().odaCevrimici.reconnecting : baglantiDurumu === 'koptu' ? t().odaCevrimici.reconnectFailed : watchCtl ? t().odaCevrimici.playing : t().odaCevrimici.watching}</span>
-      <button type="button" onClick={() => props.onExit(session.state, session.events)}>{props.exitLabel ?? t().odaCevrimici.leaveWatch}</button>
+      <button type="button" onClick={() => cikis()}>{props.exitLabel ?? t().odaCevrimici.leaveWatch}</button>
     </div>
   ) : kararBar;
   const mesajDugmesi = odaHost || props.watch
