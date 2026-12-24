@@ -149,7 +149,7 @@ import { alarmEvents, executeAlarmGroup, formGroupsEvent, patrolEvents, patrolOf
 import { resourceLeft, type BattleEvent, type BattleState, type Combatant, type Command, type CommandContext } from './types';
 import type { RolledExtra } from '../rules/attack';
 import { executeReady } from './ready';
-import { registerReadyCast } from './moduleHooks';
+import { registerReadyCast, registerReadyChain } from './moduleHooks';
 import { finishCheck } from './effectDice';
 import { checkMode, skillBonus } from '../rules/skills';
 import { beceriSrdOn } from './beceriSrdSurum';
@@ -293,6 +293,31 @@ function executeBase(state: BattleState, cmd: Command, ctx: CommandContext, rng:
   try { return executeInner(state, cmd, ctx, rng); } finally { buyuKapsamiKapat(once); }
 }
 
+/** Komutun ateş, soğuk ve yıldırımının zemine ve alandaki nesnelere yaptığı (tutuşan yağ, patlayan fıçı); hazırlanan büyünün ölçümü de kullanır (`ready.ts`). */
+function zeminVeNesne(state: BattleState, evs: BattleEvent[], rng: Rng): { state: BattleState; events: BattleEvent[] } {
+  let next = state;
+  let events = evs;
+  if (hexResolverOn(next)) {
+    // Kuyruk K55 (sürüm 26): bütün yüzey tepkimeleri tek çözücüden (data/yuzey-etkilesimleri.json).
+    const hex = resolveCommandEffects(next, events, rng).events;
+    if (hex.length) { next = applyEvents(next, hex); events = [...events, ...hex]; }
+  } else {
+    // Görev Y1: yüzey tepkimeleri (tutuşma, buhar, donma, erime, patlama, suda yıldırım, söndürme).
+    const surf = surfaceReactionEvents(next, events, rng);
+    if (surf.length) { next = applyEvents(next, surf); events = [...events, ...surf]; }
+    // Kuyruk 24c: ateşin değdiği gres tutuşur (Game Master mekaniği `greaseFlammable`, kural sürümü 5).
+    const grease = greaseAfterEvents(next, events, rng);
+    if (grease.length) { next = applyEvents(next, grease); events = [...events, ...grease]; }
+    // Kuyruk 18b: yüzey × yüzey etkileşimleri (kural sürümü 15; data/yuzey-etkilesim.json).
+    const mix = surfaceMixEvents(next, events, rng);
+    if (mix.length) { next = applyEvents(next, mix); events = [...events, ...mix]; }
+  }
+  // Görev S2: alanlı hasar alandaki nesnelere (fıçı, sandık, kapı…).
+  const objs = objectAreaEvents(next, events, rng);
+  if (objs.length) { next = applyEvents(next, objs); events = [...events, ...objs]; }
+  return { state: next, events };
+}
+
 function executeInner(state: BattleState, cmd: Command, ctx: CommandContext, rng: Rng): CommandResult {
   // Kuyruk S1: haritadan ayrılma, büyünün yapımıyla aynı yol (eylem, slot, hedef denetimi).
   // Hazırla (Ready): tutulan büyünün salınması yalnız motorun iç komutu (tepkiyle; `ready.ts`).
@@ -348,24 +373,7 @@ function executeInner(state: BattleState, cmd: Command, ctx: CommandContext, rng
   // Kuyruk K62 (sürüm 46): Delayed Blast Fireball boncuğu: büyü bitti / süre doldu → patlar (yüzey ve nesne işlemleri öncesi).
   const bead = beadAfterEvents(next, rng);
   if (bead.length) { next = applyEvents(next, bead); events = [...events, ...bead]; }
-  if (hexResolverOn(next)) {
-    // Kuyruk K55 (sürüm 26): bütün yüzey tepkimeleri tek çözücüden (data/yuzey-etkilesimleri.json).
-    const hex = resolveCommandEffects(next, events, rng).events;
-    if (hex.length) { next = applyEvents(next, hex); events = [...events, ...hex]; }
-  } else {
-    // Görev Y1: yüzey tepkimeleri (tutuşma, buhar, donma, erime, patlama, suda yıldırım, söndürme).
-    const surf = surfaceReactionEvents(next, events, rng);
-    if (surf.length) { next = applyEvents(next, surf); events = [...events, ...surf]; }
-    // Kuyruk 24c: ateşin değdiği gres tutuşur (Game Master mekaniği `greaseFlammable`, kural sürümü 5).
-    const grease = greaseAfterEvents(next, events, rng);
-    if (grease.length) { next = applyEvents(next, grease); events = [...events, ...grease]; }
-    // Kuyruk 18b: yüzey × yüzey etkileşimleri (kural sürümü 15; data/yuzey-etkilesim.json).
-    const mix = surfaceMixEvents(next, events, rng);
-    if (mix.length) { next = applyEvents(next, mix); events = [...events, ...mix]; }
-  }
-  // Görev S2: alanlı hasar alandaki nesnelere (fıçı, sandık, kapı…).
-  const objs = objectAreaEvents(next, events, rng);
-  if (objs.length) { next = applyEvents(next, objs); events = [...events, ...objs]; }
+  ({ state: next, events } = zeminVeNesne(next, events, rng));
   // Kuyruk 24: Orman mekanikleri: devrilen ağaç, çöken köprü, tutuşan çadır, dağılan kemik yığını.
   const forest = forestAfterEvents(state, next, events, rng);
   if (forest.length) { next = applyEvents(next, forest); events = [...events, ...forest]; }
@@ -1377,6 +1385,7 @@ function controlledGate(state: BattleState, cmd: Command, ctx: CommandContext, o
   return { ctx: m.side === 'enemies' || m.civilian ? { ...ctx, isGm: true } : { ...ctx, playerId: m.ownerId ?? ctx.playerId } };
 }
 
+registerReadyChain(zeminVeNesne);
 // Hazırla (Ready, sürüm 90): tutulan büyü salınırken iç komut (sıra ve eylem ekonomisi dışında; slot hazırlarken harcandı).
 /** Görev KARAR104-KALAN A9: Hazırla yanıtının iç komutu (eşzamanlı; yalnız salma sırasında doğru): sıra dışı çalışır. */
 let readyInner = false;

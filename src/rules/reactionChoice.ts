@@ -52,6 +52,8 @@ export interface ReactionRequest {
   options: ReactionOption[];
   /** Kural tabanlı öneri (yapay zekâ): kullanılmazsa null. */
   suggested: ReactionAnswer;
+  /** Görev HAZIRLA-HEDEF (186+): öneri yok, çünkü her seçim kendi tarafına zararlı: "Her zaman" ayarı kendiliğinden kullanmaz, sorar. */
+  sor?: true;
 }
 
 /** Karar: seçilen tepki (ve seçim) ya da null (kullanma). */
@@ -104,6 +106,6 @@ export function decideBy(policy: ReactionPolicy, req: ReactionRequest): Reaction
   // Kuyruk S1: seçim istemi tepki değildir: "Asla" / "Her zaman" ayarında öneri.
   if (req.trigger === 'choice') return req.suggested;
   if (policy === 'never') return null;
-  if (policy === 'always') return alwaysAnswer(req);
+  if (policy === 'always') return req.sor && !req.suggested ? 'ask' : alwaysAnswer(req);
   return req.suggested;
 }

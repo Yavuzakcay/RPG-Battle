@@ -2,7 +2,8 @@
  * Görev SAGLAMLIK: açık sayfa yayındaki sürüm mü? Ana dosyanın adı içeriğinden türediği için (tembel parçaların adları da
  * içine yazılı) yayındaki index.html'in ana dosyası açık sayfanınkiyle aynıysa sürüm aynıdır. Hafif: ana parçada, içe aktarması yok.
  */
-export type SurumDurumu = 'ayni' | 'yeni' | 'ulasilamadi';
+import type { SurumDurumu } from './parcaYukle';
+export type { SurumDurumu };
 
 /** index.html metnindeki ana modülün yolu (`/assets/index-….js`); bizim sayfamız değilse null (ör. kablosuz ağ giriş sayfası). */
 export function anaDosya(html: string): string | null {
