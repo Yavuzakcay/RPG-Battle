@@ -2,6 +2,14 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## KUL-KESIM: Çekirdek Kulu'nun altı jetonu (2026-12-24; yalnız görsel, kural ve kayıt sürümü değişmedi)
+
+- **Dosyalar:** `public/boss/cekirdek-kulu-<azurit|kizil|yesim|altin|ak|mor>.webp` ← `node scripts/malek-kul-kesim.mjs` (kaynak depo dışı `assets-ham/canavar/malek-kul/`; sayfa 1'in sol alt ve sağ alt figürleri kullanılmaz). Kayıt `data/malek-kul-gorsel.json`, kontak sayfaları `harita/belgeler/malek-kul-kontrol/`.
+- **Ortak ölçek:** 512 px kare (Cuggul düzeni). Gövde boyu (baş tepesi → ayak tabanı; anten, baca ve ibre tepeliği sayılmaz) iki sayfada eşitlendi, ayak tabanı altısında aynı çizgide (en çok 1 px fark). Altın yalnız daha geniş. Hepsi sağa bakar, aynalama yok.
+- **Renk:** Mor'un gözleri ve kum saati korunan bölge (özgün renk, opak). Diğer beşinde macentaya kaçan iç pikseller nötrlendi. Ak'ın sağ ayağının arkasındaki gri çizgi silindi.
+- **Küçük kopya yok:** depoda küçük kopya yalnız karakter jetonlarında var (`thumbOf`, `public/characters/kucuk/`); canavar ve boss jetonları her boyda asıl dosyayı kullanır. Var olan düzene uyuldu.
+- **Bağlı değil:** `bagli: false`, galerinin "Bağlanmamış" sekmesinde (16 → 22). Stat bloğu ve çağırma MALEK-CAGIRMA'da; bağlanınca kayıtta `bagli: true` yapılır, yeniden kesim bunu korur.
+
 ## YZ-HIZ: yapay zekâ karar süresi (2026-12-24; kararlar birebir aynı, kural sürümü (181) ve kayıt sürümü (44) değişmedi)
 
 - **Sonuç (180'de ölçüldü):** yedi Mahşer bossu (Cebin, Atalet, Armağan, Mahir, Haris, Candan, Hodbin) ve Kara Malek sınırda (telefon tahmini ortalama 250, en uzun 1500 ms). Altın'ın ortalaması sınırda (196), tek en uzun kararı üstünde (1687). **Kızıl (548 / 3409) ve Ak (361 / 2164) sınırın üstünde kaldı ⚠.** Derlenmiş paket, ısıtmalı; önce/sonra tablosu `harita/belgeler/DENGE.md` YZ-HIZ.
