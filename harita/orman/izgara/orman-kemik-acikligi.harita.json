@@ -96,5 +96,11 @@
    "effects": []
   }
  ],
+ "oneriHedef": {
+  "ad": {"tr":"Ölüler kalkarken dayan","en":"Hold as the dead rise"},
+  "list": [
+   {"id":"dayan","kind":"survive","rounds":6}
+  ]
+ },
  "izgara": 2
 }

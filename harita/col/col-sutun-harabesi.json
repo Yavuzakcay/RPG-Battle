@@ -199,5 +199,11 @@
   ],
   "notes": {
     "tasarim": "Kuyruk 27: Ayakta sütunlar (c) geçilmez ve tam siper, devrik sütunlar (k) ve kaya yığınları (r) örtü; doğuda kemer (iki ayak geçilmez, ortası açık)."
+  },
+  "oneriHedef": {
+    "ad": {"tr": "Harabeyi tut", "en": "Hold the ruins"},
+    "list": [
+      {"id": "dayan", "kind": "survive", "rounds": 6}
+    ]
   }
 }

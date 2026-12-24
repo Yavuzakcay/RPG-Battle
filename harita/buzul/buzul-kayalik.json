@@ -649,5 +649,11 @@
         4
       ]
     }
-  ]
+  ],
+  "oneriHedef": {
+    "ad": {"tr": "Buz mührünü kır", "en": "Break the ice seal"},
+    "list": [
+      {"id": "muhru-kir", "kind": "destroy", "objectId": "muhur"}
+    ]
+  }
 }

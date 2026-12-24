@@ -153,6 +153,8 @@ import { helpBase, helpFor, helpUsed } from './helpCheck';
 import { genel96On } from './genel96Surum';
 import { te99On } from './te99Surum';
 import { heroic112On } from './heroic112Surum';
+import { executeSurrender, executeSurrenderFate } from './teslim';
+import { teslimOldu } from './teslimSurum';
 import { executeBridgeCatch, executeGateGmOpen, executeGateLift, executeGatePick, gateRoundEvents } from './kaleKapi';
 import { bumerangProblem, bumerangThrowEvents } from './bumerang';
 import type { AttackOption } from './types';
@@ -262,7 +264,13 @@ function executeOuter(state: BattleState, cmd: Command, ctx: CommandContext, rng
   // Görev MC3 (kural sürümü 105): çoklu sınıflı büyücünün büyüsü kendi sınıfının DC/saldırısıyla ve (`pact`) ayrı Pact
   // havuzundan: komut gölge durumda çalışır, olaylar gerçek duruma uygulanır (`mc3.ts`). Tek sınıfta doğrudan.
   const mc = mcCastView(state, cmd);
-  if (!mc) return executeBase(state, cmd, ctx, rng);
+  if (!mc) {
+    const r = executeBase(state, cmd, ctx, rng);
+    // Görev TESLIM (182+): sırası gelen düşman teslim olduysa turu hemen biter.
+    if (cmd.type !== 'surrender' || !r.ok || r.state.status !== 'active' || !teslimOldu(r.state.combatants[currentActorId(r.state)])) return r;
+    const son = executeBase(r.state, { type: 'end_turn', actorId: currentActorId(r.state) }, ctx, rng);
+    return son.ok ? { ok: true, state: son.state, events: [...r.events, ...son.events] } : son;
+  }
   if ('error' in mc) return fail(mc.error);
   const r = executeBase(mc.state, cmd, ctx, rng);
   if (!r.ok) return r;
@@ -508,6 +516,8 @@ function sanctuaryRetarget(state: BattleState, cmd: Command, ctx: CommandContext
 
 function executeCommand(state: BattleState, cmd: Command, ctx: CommandContext, rng: Rng): CommandResult {
   if (cmd.type === 'explore_move') return executeExploreMove(state, cmd, ctx, rng);
+  // Görev TESLIM: teslim olanların akıbeti savaş bitince seçilir.
+  if (cmd.type === 'surrender_fate') return executeSurrenderFate(state, cmd, ctx);
   if (state.status === 'finished') return fail('Savaş bitti.');
   if (cmd.type === 'place') return executePlace(state, cmd.actorId, cmd.at, ctx);
   if (cmd.type === 'choose_civilian_art') {
@@ -603,6 +613,8 @@ function executeCommand(state: BattleState, cmd: Command, ctx: CommandContext, r
     if (cmd.role !== null && !['hasarci', 'kontrolcu', 'destek', 'tank'].includes(cmd.role)) return fail('Bilinmeyen rol.');
     return finish(state, [{ type: 'ai_role_set', targetId: target.id, role: cmd.role }]);
   }
+
+  if (cmd.type === 'surrender') return executeSurrender(state, cmd, ctx);
 
   if (cmd.type === 'grant_inspiration') {
     // Görev HEROIC-INSPIRATION-TAM (112+; SRD 5.2.1 s. 7 "Gaining Heroic Inspiration", "Only One at a Time").

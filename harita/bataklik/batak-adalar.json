@@ -345,5 +345,11 @@
         6
       ]
     }
-  ]
+  ],
+  "oneriHedef": {
+    "ad": {"tr": "Karşı kıyıya geç", "en": "Cross to the far bank"},
+    "list": [
+      {"id": "karsi", "kind": "reach", "who": "all", "hexes": [[20, 5], [21, 5], [20, 6], [21, 6], [19, 5], [20, 7], [21, 7], [19, 7], [20, 8], [21, 8]]}
+    ]
+  }
 }

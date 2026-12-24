@@ -61,7 +61,7 @@ export { SAVE_KEY, hasSavedBattle };
  */
 export { SAVE_VERSION } from './saveKey';
 /**
- * Yüklenebilen sürümler: her sürümün olayları bir sonrakinin alt kümesi. 3–42: `map.haritaSurum` yok (v2 savaşı dondurulmuş eski harita hâlini açar). 3–40: `map.izgara` yok (v1, 5 ft harita). 3–39: kopya alanı, kılık ve kalp gövdesi yok (reducer aynı okur). 3–38: imza kurulum olayı yok (reducer aynı okur). 3–37: `hexFeet` yok (5 ft ızgara; reducer aynı okur). 3–36: kuvvet kalkanı hasar etkisi yok (reducer aynı okur). 3–35: kale kapısı olayları yok (reducer aynı okur). 3–34: dalış yakalama olayı yok (reducer aynı okur). 33–34: aynı olay biçimi (34 yalnız kural sürümü ayrımı). 3–32: boss savunma ve çok faz alanları yok (reducer aynı okur). 3–31: açılış hamlesi alanı yok (reducer aynı okur). 3–30: zihin atlama olayları yok (reducer aynı okur). 3–29: Heroic Inspiration verme olayı yok (reducer aynı okur). 3–28: sakatlık alanı yok (reducer aynı okur). 3–27: yarı can fazı olayı yok (reducer aynı okur). 3–26: Pact havuzu olayı yok (reducer aynı okur). 3–25: KARAR104 olayları yok (reducer aynı okur). 3–24: KARAR101 olayları yok (reducer aynı okur). 3–23: Ready olayı yok (reducer aynı okur). 3–22: nesne ağırlığı/ortak taşıma yok (reducer aynı okur; kural sürümü 79 ve altı eski kurallar). 3: görünümü olmayan masumlar tohumlu
+ * Yüklenebilen sürümler: her sürümün olayları bir sonrakinin alt kümesi. 3–44: teslim olayları (`surrendered`, `surrender_fate`) yok. 3–42: `map.haritaSurum` yok (v2 savaşı dondurulmuş eski harita hâlini açar). 3–40: `map.izgara` yok (v1, 5 ft harita). 3–39: kopya alanı, kılık ve kalp gövdesi yok (reducer aynı okur). 3–38: imza kurulum olayı yok (reducer aynı okur). 3–37: `hexFeet` yok (5 ft ızgara; reducer aynı okur). 3–36: kuvvet kalkanı hasar etkisi yok (reducer aynı okur). 3–35: kale kapısı olayları yok (reducer aynı okur). 3–34: dalış yakalama olayı yok (reducer aynı okur). 33–34: aynı olay biçimi (34 yalnız kural sürümü ayrımı). 3–32: boss savunma ve çok faz alanları yok (reducer aynı okur). 3–31: açılış hamlesi alanı yok (reducer aynı okur). 3–30: zihin atlama olayları yok (reducer aynı okur). 3–29: Heroic Inspiration verme olayı yok (reducer aynı okur). 3–28: sakatlık alanı yok (reducer aynı okur). 3–27: yarı can fazı olayı yok (reducer aynı okur). 3–26: Pact havuzu olayı yok (reducer aynı okur). 3–25: KARAR104 olayları yok (reducer aynı okur). 3–24: KARAR101 olayları yok (reducer aynı okur). 3–23: Ready olayı yok (reducer aynı okur). 3–22: nesne ağırlığı/ortak taşıma yok (reducer aynı okur; kural sürümü 79 ve altı eski kurallar). 3: görünümü olmayan masumlar tohumlu
  * varsayılana düşer. 3–4: zar modu yok (otomatik), zar kaydı yok. 3–6: kaynaklar üç alanlı nesne (sıfırlar dahil);
  * yeni kayıt biçimiyle aynı okunur (olmayan kaynak 0). 3–7: ustalık olayı yok (savaşçılarda işaret yok). 3–8: Rage olayları yok
  * (Barbarian savaşçısında Rage alanları yok: Rage düğmesi görünmez). 3–9: yan el yok. 3–10: Paladin alanları yok (özellik düğmeleri görünmez). 3–11: Monk alanları yok.
@@ -123,10 +123,10 @@ export function migrateFlippedMaps(events: BattleEvent[]): BattleEvent[] {
   });
 }
 
-/** Kaydeder; depolama yoksa ya da doluysa false. */
-export function saveBattle(session: Session, s: Store | null = store()): boolean {
+/** Kaydeder; depolama yoksa ya da doluysa false. `key`: Görev AKIN koşusunun savaşı kendi yuvasında (sıradan kaydı ezmez). */
+export function saveBattle(session: Session, s: Store | null = store(), key: string = SAVE_KEY): boolean {
   if (!s) return false;
-  try { s.setItem(SAVE_KEY, serializeSession(session)); return true; } catch { return false; }
+  try { s.setItem(key, serializeSession(session)); return true; } catch { return false; }
 }
 
 export function loadBattle(s: Store | null = store()): Restored {

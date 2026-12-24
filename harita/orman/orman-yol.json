@@ -238,5 +238,14 @@
       "effects": []
     }
   ],
-  "notes": "Dere n tek altıgen geniş; geçmek için kütük p (2,2) veya yürüyerek (zorlu)."
+  "notes": "Dere n tek altıgen geniş; geçmek için kütük p (2,2) veya yürüyerek (zorlu).",
+  "oneriHedef": {
+    "ad": {"tr": "Haberciyi geçir", "en": "Get the messenger through"},
+    "list": [
+      {"id": "dogu-patikasi", "kind": "reach", "who": "any", "hexes": [[15, 4], [15, 5], [14, 4]]}
+    ],
+    "fail": [
+      {"kind": "rounds", "rounds": 8}
+    ]
+  }
 }

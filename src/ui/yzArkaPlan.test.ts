@@ -195,6 +195,35 @@ describe('karar beklenirken düşman sırası değişirse', () => {
     await cevapla();
     expect(e.session).toEqual(hemen((rng) => autoplayEnemyTurns(yeni, rng, 1), 'auto', seededRng(77)));
   });
+  it('"Teslim oldu" (#244): sırası gelen teslim olur, ardındaki düşman yeni durumdan düşünür', async () => {
+    const cfg = { mapId: 'col', variantId: 'gunduz' };
+    const plan = planParticipants({ party: partyAt(5, 'buyucu').map((x, i) => ({ id: `k${i + 1}`, sheet: x })), enemies: [{ monster: getMonster('ogre')!, count: 5 }], ...cfg });
+    let s!: Session;
+    const c = (i: number) => s.state.combatants[s.state.order[(s.state.turnIndex + i) % s.state.order.length]!]!;
+    const ardisik = () => c(0).side === 'enemies' && c(1).side === 'enemies';
+    for (let n = 1; n < 30 && !(s && ardisik()); n++) {
+      s = dispatch(createMapBattle(plan, cfg, seededRng(n)), { type: 'start_battle' }, seededRng(n), GM_CONTEXT);
+      for (let i = 0; i < 10 && !ardisik(); i++) s = dispatch(s, { type: 'end_turn', actorId: currentActorId(s.state) }, seededRng(1), GM_CONTEXT);
+    }
+    expect(ardisik()).toBe(true);
+    const [ilk, ikinci] = [c(0).id, c(1).id];
+    const w = new Sahte(), k = yzKararci(() => w), e = ekran(s, k, () => seededRng(77));
+    e.oyna();
+    const teslim = dispatch(s, { type: 'surrender', ids: [ilk] }, seededRng(1), GM_CONTEXT);
+    expect(teslim.error).toBeNull();
+    expect(currentActorId(teslim.state)).toBe(ikinci);
+    e.ciz(teslim);
+    expect(e.dusunuyor).toBe(false);
+    w.cevap({ no: w.kararlar[0]!.no, cmd: kararVer(w.kararlar[0]!.istek) });
+    await soluk();
+    expect(e.session).toBe(teslim);
+    e.oyna();
+    expect(w.kararlar[1]?.istek.state).toBe(teslim.state);
+    for (let n = 1; n < 20 && e.dusunuyor; n++) { const m = w.kararlar[n]!; w.cevap({ no: m.no, cmd: structuredClone(kararVer(m.istek)) }); await soluk(); }
+    const oynayan = new Set(e.session.events.slice(teslim.events.length).map((x) => (x as { actorId?: string }).actorId));
+    expect(oynayan.has(ikinci)).toBe(true);
+    expect(oynayan.has(ilk)).toBe(false);
+  });
   it('işçi çökünce yalnız turun beklediği karar burada hesaplanır; geçersiz kalan hesaplanmaz', async () => {
     const { s, w, k, ilk } = kur();
     const yeni = cikar(s, ilk);
