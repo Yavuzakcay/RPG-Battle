@@ -19,7 +19,7 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Dağılım (93.366 kombinasyon, ×0,7; yalnız rapor):** True Neutral %26,1 → %25,8; en az bir ekseni ±100 başlayan %5,4 aynı. Dokuz etiketin hepsi görülüyor (en az Lawful Evil, %0,9).
 - **Doğrulama:** typecheck, ilgili 77 test dosyası (917 test) ve build geçti; oluşturucu tarayıcıda açıldı (18 geçmiş, Sanatkâr'da Bard seçici, sayfa hatası yok). `check:harita` ve `check:ses` atlandı (ilgisiz).
   Tam `npm test` çalıştırılmadı.
-  KADRO-YEDEK eşitlemesinden sonra typecheck, build (ana parça 480,95 kB) ve ilgili 60 test dosyası (676 test) yeniden geçti.
+  KADRO-YEDEK ve 178 (KONS-YENIDEN, ITME-DUVAR) eşitlemesinden sonra typecheck, build (ana parça 480,95 kB) ve ilgili 63 test dosyası (691 test) yeniden geçti.
 
 ## KONS-YENIDEN: aynı konsantrasyon büyüsü yeniden yapılınca eskisi biter (2026-12-24; kural sürümü 178, kayıt sürümü 44 aynı)
 
@@ -42,6 +42,7 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - `check:harita` gibi önce sayılmayan bir ısınma sayfası açılır, ilk sayfa açılışlarının sınırı 90 sn'dir. Ses kontrollerinin kendi süreleri değişmedi. Önbellek silinmiş hâlde 15/15, 84 sn.
 
 **Doğrulama (üç iş):** typecheck ve build temiz (ana parça 477,53 kB / 500); ilgili 201 dosya, 3844 test; regresyon ve sürüm testleri 9 dosya, 99 test; yakalama eki ve #234 eşitlemesinden sonra 74 dosya, 1203 test; `check:ses` 15/15; `check:harita` atlandı (ilgisiz).
+
 ## KADRO-YEDEK: karakter kadrosu Aktif / Yedek / Ölü (2026-12-24; kural, kayıt ve oda protokolü sürümü değişmedi)
 
 - **Sınır** (kullanıcı kararı): Aktif en çok 6, toplam kayıt en çok 30. Yedek ve Ölü 6'ya sayılmaz. Kadro doluyken oluşturulan ya da içe aktarılan karakter Yedek'e yazılır.
