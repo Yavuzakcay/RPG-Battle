@@ -22,7 +22,7 @@ export type StartKind = 'otomatik' | 'orta' | 'satir-orta' | 'sutun-orta' | 'gm'
 export interface AlignmentEntry {
   id: string;
   /** olay: hazır düğme; serbest: Game Master serbest girişi; yeniden: Game Master başlangıcı yeniden belirledi; altSinif: alt sınıf değişince güncelleme. */
-  tur: 'olay' | 'serbest' | 'yeniden' | 'altSinif' | 'donum' | 'duzelt' | 'arinma';
+  tur: 'olay' | 'serbest' | 'yeniden' | 'altSinif' | 'donum' | 'duzelt' | 'arinma' | 'elle';
   kim: string;
   olay?: string;
   /** Düzen ve İyilik: eksen paylarının grup ortalaması (yuvarlanmış). */
@@ -256,7 +256,7 @@ const scaled = (x: number, k: number, r: (n: number) => number): number => (k ==
 const swing = (x: number, k: number): number => scaled(x, k, Math.round);
 
 let seq = 0;
-const entryId = (zaman: string) => `h${Date.parse(zaman) || 0}-${(seq++).toString(36)}`;
+export const entryId = (zaman: string) => `h${Date.parse(zaman) || 0}-${(seq++).toString(36)}`;
 
 const REPEAT: number[] = (cfg as { tekrar?: { carpanlar?: number[] } }).tekrar?.carpanlar ?? [1];
 

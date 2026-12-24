@@ -63,3 +63,7 @@
 .align-point { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 6px; width: 100%; }
 .align-point label { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; }
 .align-point input { width: 4.8em; min-height: 40px; }
+
+/* HIZALANMA-DUZENLE: odaya üye karakterde panel kilidi. */
+.align-lock { border: 0; margin: 0; padding: 0; min-width: 0; }
+.align-lock:disabled { opacity: .55; }

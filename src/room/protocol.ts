@@ -12,6 +12,7 @@ import { SIS_ANAHTAR_AZAMI, dizinListesiMi, sisGorunumuMu, type SisGorunumu } fr
 import { CIZGI_HOST_AZAMI, CIZIM_KOORD_AZAMI, CIZIM_RENK_SAYISI, cizgiGirdisiMi, cizgiMi, isaretMi, silHedefiMi, type Cizgi, type CizgiGirdisi, type CizimSilHedefi, type Isaret } from './masa/cizim';
 import { sirMi } from './masa/cihaz';
 import { kampanyaIdMi } from './masa/kampanya';
+import { UYELIK_KANIT_AZAMI, uyelikNoMu } from './masa/uyelik';
 import { NOT_AZAMI, NOT_REDLER, notGirdisiMi, notIdMi, notMu, type Not, type NotGirdisi, type NotRedNedeni } from './masa/notlar';
 import type { Rol } from './transport';
 
@@ -22,9 +23,10 @@ import type { Rol } from './transport';
  * oyuncu, yalnız açık altıgenler). 5: Görev ODA-8e (işaret `isaret`/`isaret_goster`, çizim `cizim_ekle`/`cizim_sil`/
  * `cizim_durum`/`cizim_eklendi`/`cizim_silindi`). 6: Görev ODA-8f (kampanya kimliği: host → oyuncu `kampanya_sor`, oyuncu
  * `katil`'i `kampanyaId` + `kampanyaSir` ile yeniden yollar; aktarıcı adaydan yalnız `katil` geçirir). 7: Görev ODA-8f-2
- * (kampanya notları `not_yaz`/`not_sil` → `notlar`/`not_degisti`/`not_silindi`/`not_red`; oyuncuya yalnız `herkes` notu).
+ * (kampanya notları `not_yaz`/`not_sil` → `notlar`/`not_degisti`/`not_silindi`/`not_red`; oyuncuya yalnız `herkes` notu). 8: HIZALANMA-DUZENLE
+ * (oda üyeliği: `katil.uyelikler`, `red{atildi, bitenler}`, kopyada `uyelik`).
  */
-export const ODA_PROTOKOL = 7;
+export const ODA_PROTOKOL = 8;
 /** Görev ODA-6b: özel mesajın azami uzunluğu (karakter). */
 export const OZEL_MESAJ_AZAMI = 500;
 /** Tek mesajın azami boyutu (JSON karakter sayısı); büyük `anlik` parçalanır. */
@@ -45,7 +47,7 @@ export interface SurumBilgisi {
 export type KarakterRedNedeni = 'gecersiz' | 'dolu' | 'kilitli' | 'eski' | 'yetki';
 
 /** Görev ODA-5: `onay` = Game Master katılımı reddetti (katılım onayı açıkken). */
-export type RedNedeni = 'surum' | 'anahtar' | 'dolu' | 'kilitli' | 'kapali' | 'onay';
+export type RedNedeni = 'surum' | 'anahtar' | 'dolu' | 'kilitli' | 'kapali' | 'onay' | 'atildi';
 export type Asama = 'lobi' | 'kurulum' | 'savas' | 'bitti';
 
 /** Görev ODA-4: kopan üye için Game Master kararı (bekle / yapay zekâ oynasın / GM oynasın). */
@@ -74,7 +76,7 @@ export type IstemciMesaji =
    * Görev ODA-8f: kampanyalı odada `kampanya_sor`'a yanıt olarak aynı `katil` kanıtla yeniden gelir: `kampanyaSir` bu
    * cihazın o kampanyadaki sırrı (32 onaltılık hane; cihaz kimliği yoksa null). Host yalnız özetini (oyuncu kimliği) saklar.
    */
-  | ({ t: 'katil'; istemciId: string; ad: string; anahtar?: string; sonSeq?: number; donem?: number; kampanyaId?: string; kampanyaSir?: string | null } & SurumBilgisi)
+  | ({ t: 'katil'; istemciId: string; ad: string; anahtar?: string; sonSeq?: number; donem?: number; kampanyaId?: string; kampanyaSir?: string | null; /** HIZALANMA-DUZENLE: bu cihazdaki karakterlerin üyelik numaraları. */ uyelikler?: string[] } & SurumBilgisi)
   | { t: 'karakter_gonder'; kopya: SavedCharacter }
   | { t: 'karakter_geri_al'; karakterId: string }
   /** Görev ODA-6a: oyuncu kendi kopyasını değiştirdi (`tabanRev` sürümünden yama; host birleştirir). */
@@ -104,7 +106,7 @@ export type IstemciMesaji =
 /** Host → istemci(ler). */
 export type HostMesaji =
   | { t: 'kabul'; istemciId: string; anahtar: string; rol: Rol; karakterler: string[] }
-  | { t: 'red'; neden: RedNedeni; ayrinti?: string }
+  | { t: 'red'; neden: RedNedeni; ayrinti?: string; /** HIZALANMA-DUZENLE (`atildi`): biten üyelik numaraları. */ bitenler?: string[] }
   /** Görev ODA-5 (madde 7): katılım onayı açık; Game Master'ın kararı bekleniyor. */
   | { t: 'onay_bekle' }
   /** Görev ODA-8f: oda bir kampanyaya bağlı; yeni üye `katil`'i bu kampanyanın kanıtıyla yeniden yollar (onaydan önce). */
@@ -177,18 +179,20 @@ const arr = (v: unknown): v is unknown[] => Array.isArray(v);
 const obj = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v);
 const opt = <T>(v: unknown, f: (x: unknown) => x is T): boolean => v === undefined || f(v);
 const ROLLER: readonly string[] = ['host', 'oyuncu', 'izleyici'];
-const REDLER: readonly string[] = ['surum', 'anahtar', 'dolu', 'kilitli', 'kapali', 'onay'];
+const REDLER: readonly string[] = ['surum', 'anahtar', 'dolu', 'kilitli', 'kapali', 'onay', 'atildi'];
 const ASAMALAR: readonly string[] = ['lobi', 'kurulum', 'savas', 'bitti'];
 const KARARLAR: readonly string[] = ['bekle', 'yz', 'gm'];
 const strArr = (v: unknown): v is string[] => arr(v) && v.every(str);
 const metin = (v: unknown): v is string => str(v) && v.trim().length > 0 && v.length <= OZEL_MESAJ_AZAMI;
 const KARAKTER_REDLER: readonly string[] = ['gecersiz', 'dolu', 'kilitli', 'eski', 'yetki'];
 
+const uyelikNolari = (v: unknown): boolean => v === undefined || (arr(v) && v.length <= UYELIK_KANIT_AZAMI && v.every(uyelikNoMu));
+
 /** Tür başına alan denetimi (boyut ayrı). */
 const DENETIM: Record<string, (m: Record<string, unknown>) => boolean> = {
   katil: (m) => str(m.istemciId) && !!m.istemciId && str(m.ad) && opt(m.anahtar, str) && opt(m.sonSeq, int) && opt(m.donem, int)
     && int(m.protokol) && str(m.uygulama) && num(m.kuralSurumu)
-    && opt(m.kampanyaId, kampanyaIdMi) && (m.kampanyaSir === undefined || m.kampanyaSir === null || sirMi(m.kampanyaSir)),
+    && opt(m.kampanyaId, kampanyaIdMi) && (m.kampanyaSir === undefined || m.kampanyaSir === null || sirMi(m.kampanyaSir)) && uyelikNolari(m.uyelikler),
   kampanya_sor: (m) => kampanyaIdMi(m.kampanyaId),
   karakter_gonder: (m) => obj(m.kopya) && str(m.kopya.id) && obj(m.kopya.sheet),
   karakter_geri_al: (m) => str(m.karakterId),
@@ -224,7 +228,7 @@ const DENETIM: Record<string, (m: Record<string, unknown>) => boolean> = {
   ayril: () => true,
   nabiz: () => true,
   kabul: (m) => str(m.istemciId) && str(m.anahtar) && ROLLER.includes(m.rol as string) && strArr(m.karakterler),
-  red: (m) => REDLER.includes(m.neden as string) && opt(m.ayrinti, str),
+  red: (m) => REDLER.includes(m.neden as string) && opt(m.ayrinti, str) && uyelikNolari(m.bitenler),
   onay_bekle: () => true,
   oda_durumu: (m) => str(m.ad) && str(m.gmAdi) && ASAMALAR.includes(m.asama as string)
     && arr(m.uyeler) && m.uyeler.every((u) => obj(u) && str(u.istemciId) && str(u.ad) && ROLLER.includes(u.rol as string) && typeof u.bagli === 'boolean' && strArr(u.karakterler))

@@ -5,6 +5,7 @@
  * Kuyruk K52: Moral bağı (`moralBond`: hizalanma + moralSistemi + hizalanmaMoral) açıkken olay uygulanmadan önce Moral
  * önizlemesi (düğmede ve serbest girişte), "bu olayda Moral etkisi yok" seçeneği, karakterin Moral'i ve savrulma.
  */
+import { loadRooms } from '../../oda/store';
 import '../../app/alignDiceHook';
 import { useState } from 'react';
 import { ALIGN, ALIGN_EVENTS, alignmentLabel, alignmentOf, axesOf, correctValue, eksenAdi, EKSENLER, eventWeights, labelPath, lastAnchorIndex, pointOf, repeatFactor, setPurified, spreadAxes, toggleUndo, type Alignment, type Axis, type Eksen, type Point } from '../../rules/alignment';
@@ -50,6 +51,8 @@ export function AlignmentPanel(props: { characters: SavedCharacter[]; onUpdate: 
   const c = props.characters.find((x) => x.id === id) ?? props.characters[0];
   if (!c) return null;
   const a = alignmentOf(c.hizalanma);
+  // HIZALANMA-DUZENLE: başka bir odanın üyesi olan karakter bu cihazda düzenlenmez; odanın Game Master'ı (oda kaydı bu cihazda) düzenler.
+  const kilit = c.uyelik && !loadRooms().some((r) => r.id === c.uyelik?.oda) ? c.uyelik.ad : null;
   const now = () => new Date().toISOString();
   const sign = (n: number) => (n > 0 ? `+${n}` : String(n));
   const cm = props.moralBond ? characterMoral(c.sheet, c.status) : null;
@@ -79,6 +82,8 @@ export function AlignmentPanel(props: { characters: SavedCharacter[]; onUpdate: 
         </select>
       </label>
       <AlignmentGrid value={a} start={a.baslangic} label={a} bars />
+      {kilit && <p className="mute" data-testid="align-locked">{H.lockedRoom(kilit)}</p>}
+      <fieldset className="align-lock" disabled={!!kilit}>
       {labelPath(a, lang).length > 0 && <p className="align-path" title={H.pathHelp}>{H.path}: {labelPath(a, lang).join(' → ')}</p>}
       {cm && (
         <p className="mute">{H.moralLine(cm.moral, cm.max)}{swingOf(cm) !== 1 ? ` · ${H.swing(swingOf(cm))}` : ''}</p>
@@ -114,6 +119,8 @@ export function AlignmentPanel(props: { characters: SavedCharacter[]; onUpdate: 
               {e.moral ? <small> · {moralText(e.moral)}</small> : null}{e.yeniYolTavan ? <small> · {H.pathCap}</small> : null}</li>
           ) : e.tur === 'duzelt' ? (
             <li key={e.id} className="mute">{e.zaman.slice(0, 10)} · {H.fixed(...(e.gerekce.split(' → ') as [string, string]))}</li>
+          ) : e.tur === 'elle' ? (
+            <li key={e.id} className="mute">{e.zaman.slice(0, 10)} · {H.manual(...(e.gerekce.split(' → ') as [string, string]))}</li>
           ) : e.tur === 'arinma' ? (
             <li key={e.id} className="mute">{e.zaman.slice(0, 10)} · {e.arinma ? H.purifiedOn : H.purifiedOff}</li>
           ) : (
@@ -150,6 +157,7 @@ export function AlignmentPanel(props: { characters: SavedCharacter[]; onUpdate: 
           <button type="button" className="ghost" onClick={() => setFix(null)}>{H.turnCancel}</button>
         </div>
       ) : <button type="button" className="ghost align-fix" title={H.fixHelp} onClick={() => setFix(here())}>{H.fix}</button>}
+      </fieldset>
     </details>
   );
 }

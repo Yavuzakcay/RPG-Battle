@@ -19,11 +19,12 @@ import { gunlugeEkle, ZAR_GUNLUK_AZAMI, zarIfadesiCoz, etiketDuz, type ZarGorunu
 import { farkiUygula, type SisGorunumu } from './masa/sis';
 import { cizgiGirdisiMi, type Cizgi, type CizgiGirdisi, type CizimSilHedefi, type Isaret } from './masa/cizim';
 import { notGirdisiMi, type Not, type NotGirdisi, type NotRedNedeni } from './masa/notlar';
+import { UYELIK_KANIT_AZAMI } from './masa/uyelik';
 import { dinleyiciler, type BaglantiDurumu, type Rol, type RoomTransport, type Zarf } from './transport';
 
 export type IstemciOlayi =
   | { tur: 'kabul'; anahtar: string; rol: Rol }
-  | { tur: 'red'; neden: RedNedeni; ayrinti?: string }
+  | { tur: 'red'; neden: RedNedeni; ayrinti?: string; bitenler?: string[] }
   /** Görev ODA-5: Game Master'ın katılım onayı bekleniyor. */
   | { tur: 'onay_bekle' }
   | { tur: 'oda' }
@@ -81,6 +82,8 @@ export interface IstemciSecenek {
    * kampanyalı odaya kimliksiz (yeni oyuncu olarak) katılır.
    */
   kampanyaKaniti?: (kampanyaId: string) => string | null;
+  /** HIZALANMA-DUZENLE: bu cihazdaki karakterlerin üyelik numaraları (katılımda gösterilir; atılmışsa host söyler). */
+  uyelikler?: () => string[];
 }
 
 export class OdaIstemci {
@@ -133,7 +136,8 @@ export class OdaIstemci {
    * dönemdeyse yalnız eksik olayları yollar.
    */
   katilGonder(kampanya?: { kampanyaId: string; kampanyaSir: string | null }): void {
-    this.gonder({ t: 'katil', istemciId: this.istemciId, ad: this.s.ad, ...(this.anahtar ? { anahtar: this.anahtar } : {}), ...(this.durum ? { sonSeq: this.sonrakiSeq, donem: this.donem } : {}), ...this.s.surum, ...(kampanya ?? {}) });
+    const uyelikler = this.s.uyelikler?.().slice(0, UYELIK_KANIT_AZAMI) ?? [];
+    this.gonder({ t: 'katil', istemciId: this.istemciId, ad: this.s.ad, ...(this.anahtar ? { anahtar: this.anahtar } : {}), ...(this.durum ? { sonSeq: this.sonrakiSeq, donem: this.donem } : {}), ...this.s.surum, ...(kampanya ?? {}), ...(uyelikler.length ? { uyelikler } : {}) });
   }
 
   /**
@@ -299,7 +303,7 @@ export class OdaIstemci {
         if (this.cizgiler.length) { this.cizgiler = []; this.ol.yay({ tur: 'cizim' }); }
         this.ol.yay({ tur: 'kabul', anahtar: m.anahtar, rol: m.rol });
         return;
-      case 'red': this.ol.yay({ tur: 'red', neden: m.neden, ...(m.ayrinti ? { ayrinti: m.ayrinti } : {}) }); return;
+      case 'red': this.ol.yay({ tur: 'red', neden: m.neden, ...(m.ayrinti ? { ayrinti: m.ayrinti } : {}), ...(m.bitenler ? { bitenler: m.bitenler } : {}) }); return;
       case 'onay_bekle': this.ol.yay({ tur: 'onay_bekle' }); return;
       case 'kampanya_sor': {
         // Görev ODA-8f: aynı `katil` bu kampanyanın kanıtıyla yeniden (sırrın kendisi değil: cihaz sırrından türetilen kampanya sırrı).

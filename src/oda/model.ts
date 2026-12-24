@@ -3,6 +3,7 @@
  * (Supabase, hesap, davet kodu) aynı modeli kullanacak: `id` yerel kimlik, `kod` davet kodu (bu görevde hep boş).
  * Parti yalnız karakter kimlikleri taşır; masaya özel karakter kopyası bu görevde yok (çevrimiçi aşamaya bırakıldı).
  */
+import { uyelikNormal, type UyelikKaydi } from '../room/masa/uyelik';
 import type { DiceMode } from '../rules/manualDice';
 import { DICE_MODES } from '../rules/manualDice';
 import type { CarryRule } from '../rules/carry';
@@ -81,6 +82,8 @@ export interface Oda {
   cevrimici: CevrimiciGirdi[];
   /** Görev ODA-8f: bağlı kampanya (`rpg-battle-kampanya`; isteğe bağlı alan, `ODA_SURUM` aynı). */
   kampanyaId?: string;
+  /** HIZALANMA-DUZENLE: kampanyasız odanın üyelik defteri (kampanyalıda `Kampanya.uyelikler`; isteğe bağlı alan, `ODA_SURUM` aynı). */
+  uyelikler?: UyelikKaydi[];
 }
 
 /** Oda kurallarının varsayılanı: cihazın o anki genel değerleri (çağıran verir; model saf kalır). */
@@ -137,6 +140,7 @@ export function normalizeRoom(raw: unknown): Oda | null {
     },
     parti, kilit, cevrimici: cevrimiciOf(r.cevrimici),
     ...(typeof r.kampanyaId === 'string' && /^[0-9a-f]{32}$/.test(r.kampanyaId) ? { kampanyaId: r.kampanyaId } : {}),
+    ...(Array.isArray(r.uyelikler) && r.uyelikler.length ? { uyelikler: uyelikNormal(r.uyelikler) } : {}),
     ...(son && typeof son.zaman === 'string' ? { sonSavas: { zaman: son.zaman, harita: typeof son.harita === 'string' ? son.harita : '', sonuc: pick(son.sonuc, ['zafer', 'yenilgi', 'bitmedi'] as const, 'bitmedi') } } : {}),
   };
 }

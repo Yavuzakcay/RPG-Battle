@@ -34,12 +34,12 @@ import { LEVEL_CAP } from '../app/limits';
 import { roomOverlay } from '../oda/active';
 import { alignmentAutoOnly, alignmentEnabled, alignmentRace } from '../app/features';
 import { AlignmentGrid, type AxisEdit } from '../ui/AlignmentGrid';
-import { creationAlignment, pickSquare, suggestedStart, withAxis } from '../rules/alignmentShift';
+import { creationAlignment, manualEdit, manuallyEdited, pickSquare, registeredAlignment, setAxis, squareAxes, suggestedStart, withAxis } from '../rules/alignmentShift';
 import { DiceStep } from '../ui/DiceStep';
 import { RecoBar, RecoProvider, RecoTag, useRecoSets } from './builder/Reco';
 import { applyReco, clearReco } from './builderDefaults';
 import '../app/alignDiceHook';
-import { KATKI_CARPANI, labelOf, migrateAlignment, onSubclassChange, samePoint, squareCenter, squareOf, startContributions, startValue, type Alignment, type Bucket, type Contribution } from '../rules/alignment';
+import { axesOf, KATKI_CARPANI, labelOf, migrateAlignment, samePoint, squareCenter, squareOf, startContributions, startValue, type Alignment, type Axes, type Bucket, type Contribution } from '../rules/alignment';
 import { AWAKENING_OPTIONS, CELESTIAL, type AwakeningOption } from '../rules/celestialData';
 import { classKit, EXPERIMENTAL_FROM, experimentalFrom, gainedFeatures, subclassLevel, subclassesOf } from '../rules/classFeatures';
 import { findSubclass, genderVisible, isOtherClassSubclass, subclassForGender, subclassMissing, subclassPlainName } from '../rules/subclasses';
@@ -166,7 +166,8 @@ export function Builder(props: { initial: SavedCharacter; onSave: (c: SavedChara
    * (ASI/feat) ve büyüler; sınıf, tür, skor, beceri ve donanım değişmez. Kaydet yalnız bu düzenlemenin yeni sorunlarına bakar
    * (izin denetimi Serüven motorunda: `set_choices`).
    */ choices?: boolean;
-  /** AD-HAVUZU: partideki diğer karakterlerin adları (önerilen ad bunlardan biri olmaz). */ takenNames?: readonly string[] }) {
+  /** AD-HAVUZU: partideki diğer karakterlerin adları (önerilen ad bunlardan biri olmaz). */ takenNames?: readonly string[];
+  /** HIZALANMA-DUZENLE: Game Master oda kopyasını düzenliyor (Alignment oda üyeliğine bakmadan açık). */ gmCopy?: boolean }) {
   const L = t();
   const T = L.builder;
   const W = T.wiz;
@@ -226,7 +227,7 @@ export function Builder(props: { initial: SavedCharacter; onSave: (c: SavedChara
   const fix = (x: CharacterIssue) => { setQuick(false); go(x.step, x.slot); };
   const issuesOf = (id: BuilderStep) => issues.filter((x) => x.step === id);
   // SD3: eksik varken Kaydet nedenini söyler; ARAYUZ-SADE-2: eksik yokken her adımda (ve Hızlı kurda) aynı kayıt.
-  const save = () => (problems.length > 0 ? setSaveHint(true) : props.onSave(withAlignment(savableCharacter(final), props.initial)));
+  const save = () => (problems.length > 0 ? setSaveHint(true) : props.onSave(withAlignment(savableCharacter(final), props.initial, props.gmCopy)));
   // Sınıf değişince avatar beklemeden açılsın: bu tür ve görünümün bütün sınıf jetonları (küçük kopya) boşta indirilir. Jeton çözücüden
   // (`sheetAvatar`, alt sınıfsız: sınıf değişince alt sınıf boşalır): sınıf-genel jetonu kaldırılmış ırkta (Dragonborn) Gariban jetonu.
   useEffect(() => {
@@ -318,9 +319,9 @@ export function Builder(props: { initial: SavedCharacter; onSave: (c: SavedChara
                 <h3>{W.missingTitle}</h3>
                 {issues.length > 0 ? <>{missingList}<p className="mute">{W.summaryHint}</p></> : <p className="ok">{T.ready}</p>}
                 {/* ARAYUZ-SADE-2: Alignment ve Hikâye son adımın katları (eski adım adıyla açılınca açık); zar seçimi burada. */}
-                {alignmentEnabled() && !props.choices && <AlignmentFold c={c} setC={setC} initial={props.initial} open={props.step === 'alignment'} />}
+                {alignmentEnabled() && !props.choices && <AlignmentFold gm={!!props.gmCopy} c={c} setC={setC} initial={props.initial} open={props.step === 'alignment'} />}
                 {!props.choices && <StoryFold c={c} setC={setC} open={props.step === 'story'} />}
-                {!props.choices && <DiceStep c={c} setC={setC} {...(alignmentEnabled() ? { alignment: alignmentShown(c, props.initial) } : {})} />}
+                {!props.choices && <DiceStep c={c} setC={setC} {...(alignmentEnabled() ? { alignment: alignmentShown(c, props.initial, !!props.gmCopy).shown } : {})} />}
               </div>
             )}
             {saveHint && issues.length > 0 && (
@@ -365,29 +366,28 @@ export function Builder(props: { initial: SavedCharacter; onSave: (c: SavedChara
 }
 
 
-/** HIZALANMA-UC: iki karakterin başlangıç kaynakları (sınıf, geçmiş, alt sınıf, ırk/soy) aynı mı; tablo değişse de kayıtlı başlangıç oynamaz. */
-const sameSources = (a: SavedCharacter, b: SavedCharacter): boolean => {
-  const key = (c: SavedCharacter) => startContributions(c.sheet, alignmentRace()).map((x) => `${x.kaynak}:${x.id}`).join('|');
-  return key(a) === key(b);
-};
-
 /**
  * Kuyruk K51: kayıtta hizalanma (ev kuralı açıkken). Yeni karakter: seçilen başlangıç (seçilmediyse otomatik). Kayıtlı
  * karakter: başlangıcı otomatik kabul etmişse ve kaynaklarından biri (ör. alt sınıf) değiştiyse yeni toplama güncellenir; orta nokta/çizgi
  * seçtiyse değişmez. Kural kapalıyken alan olduğu gibi kalır.
  */
-export function withAlignment(ch: SavedCharacter, initial: SavedCharacter): SavedCharacter {
+export function withAlignment(ch: SavedCharacter, initial: SavedCharacter, gm = false): SavedCharacter {
   if (!alignmentEnabled()) return ch;
+  const acik = alignmentEditable(initial, gm);
   // SD12: eski karakter kendi çarpanıyla (yoksa 1) hesaplanır: değerlerine dokunulmaz; yeni karakter güncel çarpanla.
   if (initial.hizalanma) {
-    const old = migrateAlignment(initial.hizalanma);
-    const computed = startValue(startContributions(ch.sheet, alignmentRace(), old.katkiCarpani ?? 1, old.esitBaslangic));
-    if (sameSources(ch, initial)) return { ...ch, hizalanma: old };
-    return { ...ch, hizalanma: onSubclassChange(old, computed, 'oluşturucu', new Date().toISOString()).alignment };
+    const now = new Date().toISOString();
+    const asil = registeredAlignment(ch, { ...initial, hizalanma: initial.hizalanma }, alignmentRace(), 'oluşturucu', now);
+    // HIZALANMA-DUZENLE: elle düzenlenen eksenler (Moral'e dokunmaz; `status` aynen).
+    const edited = acik && manuallyEdited(ch.hizalanma, migrateAlignment(initial.hizalanma)) ? ch.hizalanma : undefined;
+    return { ...ch, hizalanma: edited ? manualEdit(asil, axesOf(edited), gm ? 'gm' : 'oyuncu', now) : asil };
   }
   // Yeni karakter: oyuncunun dokunduğu dağılım (kaydırıcı ya da kare), değilse güncel öneri.
-  return { ...ch, hizalanma: creationAlignment(ch.hizalanma, startValue(startContributions(ch.sheet, alignmentRace())), alignmentAutoOnly()) };
+  return { ...ch, hizalanma: creationAlignment(ch.hizalanma, startValue(startContributions(ch.sheet, alignmentRace())), !acik) };
 }
+
+/** HIZALANMA-DUZENLE: eksenler düzenlenebilir mi: Game Master'ın oda kopyasında her zaman, oyuncuda karakter hiçbir odaya üye değilken. */
+export const alignmentEditable = (initial: SavedCharacter, gm: boolean): boolean => gm || (!initial.uyelik && !alignmentAutoOnly());
 
 /**
  * SD12: kare seçici (satırlar Good/Neutral/Evil, sütunlar Lawful/Neutral/Chaotic): önerilen kare "Önerilen" etiketli, seçili
@@ -407,69 +407,79 @@ export function AlignmentPicker(props: { rec: { d: Bucket; g: Bucket }; sel: { d
 /** Yeni karakterde oyuncunun seçimi: kare ya da kaydırılmış eksenler; otomatikte yok. */
 const startKindOf = (a: Alignment): 'kare' | 'kaydirma' | undefined => (a.kaydirma ? 'kaydirma' : a.baslangicTuru === 'kare' ? 'kare' : undefined);
 
-/** Oluşturucuda önizlenen Alignment (kayıtlı karakterde güncellenmiş hâli, yeni karakterde seçilen kare ya da otomatik). */
-function alignmentShown(c: SavedCharacter, initial: SavedCharacter): Alignment {
-  const old = initial.hizalanma && migrateAlignment(initial.hizalanma);
-  const carpan = old ? old.katkiCarpani ?? 1 : KATKI_CARPANI; // eski karakter kendi çarpanıyla (kayıttakiyle aynı hesap)
-  const computed = startValue(startContributions(c.sheet, alignmentRace(), carpan, old?.esitBaslangic));
-  return old ? (sameSources(c, initial) ? old : onSubclassChange(old, computed, '', '').alignment) : creationAlignment(c.hizalanma, computed, alignmentAutoOnly());
+/** Oluşturucuda önizlenen Alignment (kayıtlı karakterde güncellenmiş ya da elle düzenlenmiş hâli, yeni karakterde seçilen kare ya da otomatik). */
+function alignmentShown(c: SavedCharacter, initial: SavedCharacter, gm: boolean): { shown: Alignment; asil?: Alignment; edited: boolean } {
+  const acik = alignmentEditable(initial, gm);
+  if (initial.hizalanma) {
+    const asil = registeredAlignment(c, { ...initial, hizalanma: initial.hizalanma }, alignmentRace(), '', '');
+    const edited = acik && manuallyEdited(c.hizalanma, migrateAlignment(initial.hizalanma));
+    return { shown: edited ? manualEdit(asil, axesOf(c.hizalanma as Alignment), '', '') : asil, asil, edited };
+  }
+  return { shown: creationAlignment(c.hizalanma, startValue(startContributions(c.sheet, alignmentRace(), KATKI_CARPANI)), !acik), edited: false };
 }
 
 /**
  * ARAYUZ-SADE-2: Alignment son adımın katı; başlıkta seçili etiket ve "Önerilen"/seçim türü, içi eski adımın aynısı
  * (başlangıç değerleri, katkı dökümü ve kart etiketi değişmedi).
  */
-function AlignmentFold(props: { c: SavedCharacter; setC: (f: (x: SavedCharacter) => SavedCharacter) => void; initial: SavedCharacter; open?: boolean }) {
+function AlignmentFold(props: { c: SavedCharacter; setC: (f: (x: SavedCharacter) => SavedCharacter) => void; initial: SavedCharacter; open?: boolean; gm: boolean }) {
   const H = t().view.hizalanma;
-  const shown = alignmentShown(props.c, props.initial);
-  const kind = props.initial.hizalanma ? undefined : startKindOf(shown);
+  const { shown, edited } = alignmentShown(props.c, props.initial, props.gm);
+  const kind = props.initial.hizalanma ? (edited ? 'kaydirma' as const : undefined) : startKindOf(shown);
   return (
-    <Fold title={t().builder.wiz.steps.alignment} summary={`${labelOf(shown, getLang())} · ${kind ? H.kinds[kind] : t().reco.tag}`} open={props.open} className="align-fold">
-      <AlignmentStep c={props.c} setC={props.setC} initial={props.initial} />
+    <Fold title={t().builder.wiz.steps.alignment} summary={`${labelOf(shown, getLang())} · ${kind ? H.kinds[kind] : props.initial.hizalanma ? H.saved : t().reco.tag}`} open={props.open} className="align-fold">
+      <AlignmentStep c={props.c} setC={props.setC} initial={props.initial} gm={props.gm} />
     </Fold>
   );
 }
 
 /** Kuyruk K51: hizalanma son adımı (katkı dökümü, ızgara). SD12: 9 kare seçici (kapalıyken yalnız otomatik: Game Master ayarı). */
-function AlignmentStep(props: { c: SavedCharacter; setC: (f: (x: SavedCharacter) => SavedCharacter) => void; initial: SavedCharacter }) {
+function AlignmentStep(props: { c: SavedCharacter; setC: (f: (x: SavedCharacter) => SavedCharacter) => void; initial: SavedCharacter; gm: boolean }) {
   const H = t().view.hizalanma;
   const lang = getLang();
   const old = props.initial.hizalanma && migrateAlignment(props.initial.hizalanma);
   const carpan = old ? old.katkiCarpani ?? 1 : KATKI_CARPANI; // eski karakter kendi çarpanıyla (kayıttakiyle aynı hesap)
   const list = startContributions(props.c.sheet, alignmentRace(), carpan, old?.esitBaslangic);
   const computed = startValue(list);
-  const autoOnly = alignmentAutoOnly();
+  const uyelik = props.gm ? undefined : props.initial.uyelik;
+  const acik = alignmentEditable(props.initial, props.gm);
   const sorted = [...list.filter((x) => x.kaynak !== 'irk'), ...list.filter((x) => x.kaynak === 'irk')];
   const sign = (n: number) => (n > 0 ? `+${n}` : String(n));
-  const shown = alignmentShown(props.c, props.initial);
+  const { shown, asil, edited } = alignmentShown(props.c, props.initial, props.gm);
   const kind = old ? undefined : startKindOf(shown);
   const put = (a: Alignment) => props.setC((x) => ({ ...x, hizalanma: a }));
   const rec = squareOf(computed);
   // HIZALANMA-SERBEST: seçili kare canlı etikettir; kaydırıcılar bağımsız, kare seçmek bütün dağılımı birlikte kaydırır.
   const sel = squareOf(shown);
-  const edit: AxisEdit | undefined = old || autoOnly ? undefined : { onChange: (k, v) => put(withAxis(shown, k, v)) };
+  // HIZALANMA-DUZENLE: kayıtlı karakterde düzenleme hep asıl hâlden kurulur (günlüğe tek satır); asıl değerlere dönünce satır da kalkar.
+  const move = (x: Axes) => put(asil ? manualEdit(asil, x, '', '') : shown);
+  const edit: AxisEdit | undefined = !acik ? undefined : { onChange: (k, v) => (asil ? move(setAxis(axesOf(shown), k, v)) : put(withAxis(shown, k, v))) };
+  const kilit = uyelik ? H.lockedRoom(uyelik.ad) : H.autoOnly;
   return (
     <div className="align-step">
       <p className="mute">{H.intro}</p>
-      {/* ARAYUZ-SADE-8 (S15): yeni karakterde ızgara aynı zamanda seçici; kayıtlı karakterde yalnız gösterim. */}
-      {old ? <AlignmentGrid value={shown} start={old.baslangic} label={shown} bars reasons={sorted} /> : null}
+      {/* ARAYUZ-SADE-8 (S15): düzenlenebilirken ızgara aynı zamanda seçici; kilitli kayıtlı karakterde yalnız gösterim. */}
+      {old && !acik ? <AlignmentGrid value={shown} start={old.baslangic} label={shown} bars reasons={sorted} /> : null}
       <table className="align-contrib"><tbody>
         {sorted.map((x) => (
           <tr key={`${x.kaynak}:${x.id}`}><td>{H.sources[x.kaynak]}: {x.gerekce[lang]}</td><td className="num">{H.law} {sign(x.duzen)} · {H.good} {sign(x.iyilik)}</td></tr>
         ))}
         <tr><td><b>{H.total}</b></td><td className="num"><b>{H.law} {sign(computed.duzen)} · {H.good} {sign(computed.iyilik)}</b></td></tr>
       </tbody></table>
-      {old ? (
-        <p className="mute">{H.locked} {old.baslangicTuru === 'otomatik'
+      {old && !acik ? (
+        <p className="mute" data-testid="align-locked">{kilit} {old.baslangicTuru === 'otomatik'
           ? (!samePoint(old.baslangic, computed) ? H.updated(computed.duzen, computed.iyilik) : '')
           : H.suggested(computed.duzen, computed.iyilik)}</p>
       ) : (
         <>
-          <p className="mute">{autoOnly ? H.autoOnly : H.pickHelp}</p>
-          <AlignmentPicker rec={rec} sel={sel} locked={autoOnly} value={shown} start={shown.baslangic} edit={edit} reasons={sorted}
-            onPick={(d, g) => put(pickSquare(shown, d, g))} />
-          {!autoOnly && <div className="align-actions"><button type="button" className="ghost" disabled={!kind} onClick={() => put(suggestedStart(computed))}>{H.backAuto}</button></div>}
-          <p className="mute">{H.chosen(H.kinds[kind ?? 'otomatik'] ?? '')}</p>
+          <p className="mute">{acik ? (old ? H.editHelp : H.pickHelp) : kilit}</p>
+          <AlignmentPicker rec={rec} sel={sel} locked={!acik} value={shown} start={shown.baslangic} edit={edit} reasons={sorted}
+            onPick={(d, g) => (asil ? move(squareAxes(axesOf(shown), d, g)) : put(pickSquare(shown, d, g)))} />
+          {acik && <div className="align-actions">
+            <button type="button" className="ghost" disabled={asil ? samePoint(shown, computed) : !kind} onClick={() => (asil ? move(computed.eksenler) : put(suggestedStart(computed)))}>{H.backAuto}</button>
+            {asil && <button type="button" className="ghost" disabled={!edited} onClick={() => put(asil)}>{H.backSaved}</button>}
+          </div>}
+          <p className="mute">{old ? (edited ? H.editNote : H.saved) : H.chosen(H.kinds[kind ?? 'otomatik'] ?? '')}</p>
         </>
       )}
     </div>

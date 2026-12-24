@@ -55,7 +55,9 @@ export function addImported(list: SavedCharacter[], c: SavedCharacter, asCopy: b
   if (list.length >= MAX_PARTY) return { ok: false, error: 'full' };
   const clash = list.some((x) => x.id === c.id);
   if (clash && !asCopy) return { ok: false, error: 'dup' };
-  const added = clash ? { ...c, id: newId() } : c;
+  // HIZALANMA-DUZENLE: yeni kimlikli kopya odanın üyesi değildir.
+  const { uyelik: _u, ...serbest } = c;
+  const added = clash ? { ...serbest, id: newId() } : c;
   return { ok: true, list: [...list, added], added };
 }
 
