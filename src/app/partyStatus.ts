@@ -108,7 +108,8 @@ function curseResult(c: Combatant, prev: CharacterStatus): Pick<CharacterStatus,
 export function applyBattleResult(characters: SavedCharacter[], state: BattleState, ek?: { olaylar?: readonly BattleEvent[]; zaman?: string }): SavedCharacter[] {
   if (state.status !== 'finished') return characters;
   return characters.map((ch) => {
-    const c = Object.values(state.combatants).find((x) => x.side === 'party' && !x.civilian && x.ownerId === ch.id);
+    // Karşı tarafın yönetimindeyken biten savaşta (Dominate, zihin atlama) üye asıl tarafı ve sahibiyle bulunur; büyülenmiş düşman sayılmaz.
+    const c = Object.values(state.combatants).find((x) => (x.allegiance?.side ?? x.side) === 'party' && !x.civilian && (x.allegiance?.ownerId ?? x.ownerId) === ch.id);
     if (!c) return ch;
     const prev = currentStatus(ch.sheet, ch.status);
     const next: CharacterStatus = {

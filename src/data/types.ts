@@ -794,6 +794,8 @@ export interface EffectSpec {
   waterWalk?: boolean;
   /** Görev CLERIC: Sanctuary, Warding Bond (bağ + tüm türlere direnç + saves/AC), Bestow Curse seçenekleri. */
   sanctuary?: boolean;
+  /** Görev SANCTUARY-HASARLI (177+): koruma yalnız saldırı zarını ve hasarlı büyüyü sorar (SRD Sanctuary). */
+  sanctuaryHasarli?: boolean;
   bond?: boolean;
   saveBonusAll?: number;
   attackDisVs?: boolean;

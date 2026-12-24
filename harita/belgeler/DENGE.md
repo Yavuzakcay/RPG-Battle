@@ -2,6 +2,18 @@
 
 5. seviye 5 kişilik parti (Bor, Mira, Tavi, Sela, Kael), her senaryo 200 savaş, tohum 1–200, iki taraf da yapay zekâ ile. Komut: `npm run sim -- 200`. Hedef: parti galibiyeti %60–80. Canavar sayıları ve değerleri değiştirilmedi.
 
+## Not: SANCTUARY-HASARLI + OZGUR-UYE (2026-12-23, kural sürümü 177) — sonuçlar aynı
+
+SRD Sanctuary hasarsız büyüyü artık durdurmuyor; ayakta ve özgür üyesi kalmayan taraf hemen yeniliyor (175'in ek kurtarması kalktı).
+
+| | önce | 177 |
+|---|---:|---:|
+| Sıradan savaş, 4 senaryo (Çöl ve Orman 3 ft ile), 60 savaş | 175 | 60/60 birebir aynı |
+| Fettan kadrosu (30 savaş): bitmeyen | 0 (175) | 0 |
+| Fettan kadrosu: parti kazandı | 10 (%33, 175) | 10 (%33), 30 savaşın 30'unda özet aynı |
+| Mora (`sim:boss -- --boss mora`, Normal, 20. seviye, tohum 1–30): parti kazandı | 17 (%57, 174) | 17 (%57) |
+| Mora: ortalama tur | 10,3 (174), 11,8 (175) | 10,3 |
+
 ## Not: YZ-DUVAR-ZAMAN (2026-12-24, kural sürümü 176) — Kara %17 hedefte, 4–6. kademe hedefin üstünde ⚠, karar süresi sınırı aşıyor ⚠
 
 Yalnız boss profilli kâğıt düşmanın yapay zekâsı: panelli duvarı partiyi bölecek yere kurar, Time Stop'u hazırlığa harcar. Parti `boss-hedef-buyulu`, Çöl gündüz, Normal. Ayrıntı `KARA-MALEK-KAGIT.md`.

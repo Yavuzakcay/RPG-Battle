@@ -10,7 +10,7 @@
  *   (Extra Attack dahil) ve hareketi tazelenir. Zihin atlayanın turunda konak yalnız `move` ve saldırı komutlarıyla, yalnız kendi
  *   (asıl) tarafındaki yaratıklara oynar (`zihinGate`); komutları zihin atlayanı yöneten verir.
  * - Konak: zihin atlayanın tarafına geçer (`allegiance.ts`), kendi sırası zihin atlayanı yönetenle oynanır (yalnız saldırı ve
- *   hareket komutları: `BODY_COMMANDS`), tarafını ayakta tutmaz (`winnerOf`; 175+ tutar, son üyeyse her tur sonunda yeniden kurtarma
+ *   hareket komutları: `BODY_COMMANDS`), tarafını ayakta tutmaz (`winnerOf`; 175–176 tutar, son üyeyse her tur sonunda yeniden kurtarma
  *   atar: `tarafKilidi.ts`).
  * - Boş beden: yalnız `mind_jump` ve `end_turn`; tepki yok; her hasara bağışık, yalnız isabetli saldırının hasarı geçer
  *   (`zihinCore.ts` isabet kapsamı) ve `bos.kacinma` varsa bedenin save'i (tepki/kaynak harcamaz) başarıda hasarı önler.
