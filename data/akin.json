@@ -104,14 +104,14 @@
   {"mapId": "lav-tapinagi", "varyantlar": ["varsayilan"]}
  ],
  "biyomlar": [
-  {"id": "orman", "kapak": "orman-heykel-golu", "haritalar": ["orman-heykel-golu", "orman-kemik-acikligi", "orman-oduncu-kampi", "orman-ork-kampi", "orman"], "final": "orman-aciklik"},
-  {"id": "buzul", "kapak": "buzul-kamp", "haritalar": ["buzul-acik", "buzul-kamp", "buzul-kayalik"], "final": "buzul-tapinak"},
+  {"id": "orman", "kapak": "orman-heykel-golu", "haritalar": ["orman-heykel-golu", "orman-kemik-acikligi", "orman-oduncu-kampi", "orman-ork-kampi", "orman"], "final": "orman-aciklik", "carpan": {"5": 1, "13": 1.25}},
+  {"id": "buzul", "kapak": "buzul-kamp", "haritalar": ["buzul-acik", "buzul-kamp", "buzul-kayalik"], "final": "buzul-tapinak", "carpan": {"5": 1, "13": 1.25}},
   {"id": "dag", "kapak": "dag-kopru", "haritalar": ["dag-kayalik", "dag-kopru", "dag-nobetci"], "final": "dag-karakol"},
-  {"id": "bataklik", "kapak": "batak-adalar", "haritalar": ["batak-adalar", "batak-cukur", "batak-kamp"], "final": "batak-kale"},
-  {"id": "col", "kapak": "col-ejder-mezari", "haritalar": ["col-gemi-enkazi", "col-kanyon-nehri", "col-sutun-harabesi", "col-vaha"], "final": "col-ejder-mezari"},
+  {"id": "bataklik", "kapak": "batak-adalar", "haritalar": ["batak-adalar", "batak-cukur", "batak-kamp"], "final": "batak-kale", "carpan": {"5": 1, "13": 1.35}},
+  {"id": "col", "kapak": "col-ejder-mezari", "haritalar": ["col-gemi-enkazi", "col-kanyon-nehri", "col-sutun-harabesi", "col-vaha"], "final": "col-ejder-mezari", "carpan": {"5": 1.2, "13": 1}},
   {"id": "yeralti", "kapak": "derinlikler-mantar-magarasi", "haritalar": ["derinlikler-lav-salonu", "derinlikler-magara-karakol", "derinlikler-mantar-magarasi", "orman-heykel-magarasi", "yeralti-nehri"], "final": "derinlikler-buyuk-magara"},
-  {"id": "volkan", "kapak": "volkan", "haritalar": ["isinlanma-salonu", "kanyon-koprusu", "volkan", "volkanik-demirhane"], "final": "lav-tapinagi"},
-  {"id": "yerlesim", "kapak": "kasaba-han", "haritalar": ["kale-ic-avlu", "kale-onu", "kasaba-demirci-tapinak", "kasaba-han"], "final": "beyaz-sehir-saray-avlusu"}
+  {"id": "volkan", "kapak": "volkan", "haritalar": ["isinlanma-salonu", "kanyon-koprusu", "volkan", "volkanik-demirhane"], "final": "lav-tapinagi", "carpan": {"5": 0.78, "13": 0.8}},
+  {"id": "yerlesim", "kapak": "kasaba-han", "haritalar": ["kale-ic-avlu", "kale-onu", "kasaba-demirci-tapinak", "kasaba-han"], "final": "beyaz-sehir-saray-avlusu", "carpan": {"5": 1, "13": 1.18}}
  ],
  "bosslar": [
   "goblin-boss", "bugbear-warrior", "scarecrow", "orc-hornblower", "dire-wolf", "hydrop", "sporlet", "sparkle", "doggie", "ogre", "bandit-captain", "minotaur-skeleton",

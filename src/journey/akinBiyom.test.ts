@@ -9,7 +9,7 @@ import { MONSTER_ENVS, monsterEnv } from '../data/monsterEnv';
 import { RAW_MAPS, V2_FILES } from '../map/maps';
 import { encounterBudget } from '../rules/budget';
 import { seededRng, type Rng } from '../rules/dice';
-import { AKIN_BOSSLAR, AKIN_BUTUN_HARITALAR, AKIN_HARITALAR, AKIN_UZUNLUKLAR, AKIN_ZORLUKLAR, akinCarpani, akinKapali, akinRotasi, akinSeviyeCarpani, uygunBosslar, type AkinSecim } from './akin';
+import { AKIN_BOSSLAR, AKIN_BUTUN_HARITALAR, AKIN_HARITALAR, AKIN_UZUNLUKLAR, AKIN_ZORLUKLAR, akinCarpani, akinKapali, akinRotasi, akinSeviyeCarpani, seviyeDegeri, uygunBosslar, type AkinSecim } from './akin';
 import { AKIN_BIYOMLAR, LIDER_SINIRI, akinBiyomu, biyomBosslari, biyomHavuzu, biyomRotasi, haritadaYasar, lideri, seyrelt } from './akinBiyom';
 import { crXp, regionEncounter, regionMonsters } from './encounter';
 
@@ -141,6 +141,20 @@ describe('biyom koşusu', () => {
     const batak = biyomBosslari(akinBiyomu('bataklik')!, bossButce(2), 2);
     expect(batak.ek).toEqual(batak.liste);
     expect(batak.liste.map((id) => getMonster(id).cr)).toEqual(['2', '2', '2']);
+  });
+  it('biyom çarpanları ölçülen seviyelerde (5 ve 13) ve ölçülü; çarpanla bütçe yine doluyor', () => {
+    for (const b of AKIN_BIYOMLAR) {
+      for (const [lv, k] of Object.entries(b.carpan ?? {})) { expect(['5', '13'], b.id).toContain(lv); expect(k, b.id).toBeGreaterThanOrEqual(0.6); expect(k, b.id).toBeLessThanOrEqual(1.5); }
+      for (const lv of [3, 5, 13, 20]) {
+        let xp = 0; let butce = 0;
+        for (let seed = 1; seed <= 5; seed++) biyomRotasi(b, secim(lv), seed).stops.forEach((s, i) => {
+          butce += encounterBudget(dort(lv), 'moderate') * akinSeviyeCarpani(lv, 'normal') * akinCarpani('normal', 5, i) * seviyeDegeri(b.carpan ?? {}, lv);
+          xp += Object.entries(s.enemies!).reduce((n, [id, k]) => n + k * crXp(getMonster(id).cr), 0);
+        });
+        expect(xp / butce, `${b.id} sv${lv}`).toBeGreaterThan(0.9);
+        expect(xp / butce, `${b.id} sv${lv}`).toBeLessThanOrEqual(1);
+      }
+    }
   });
   it('haritaya sığmayan canavar süzülür; biyom çarpanı bütçeyi değiştirir', () => {
     const b = akinBiyomu('dag')!;
