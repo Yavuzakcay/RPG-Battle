@@ -26,7 +26,7 @@ export const hex = (c) => '#' + c.map((v) => Math.round(v).toString(16).padStart
  * 'saf' | 'saf+ton' (boss-gorsel ANA_IC); `koseler`: köşe ölçüm penceresi (oran; yoksa %2). Döner: { px (RGBA), w, h, meta, cs, noise,
  * T0, T1, dist, holes, edge, leak }.
  */
-export async function zeminAyir(kaynak, { work = 1024, icKip = 'varsayilan', safT = 48, safMin = 40, zeminModel = 'kose', holeMin } = {}) { // zeminModel: kose | satir | izgara; holeMin (KESIM-VE-EKLEME): iç boşluk alt sınırı (px; yoksa eski kural)
+export async function zeminAyir(kaynak, { work = 1024, icKip = 'varsayilan', safT = 48, safMin = 40, zeminModel = 'kose', holeMin, esik } = {}) { // zeminModel: kose | satir | izgara; holeMin (KESIM-VE-EKLEME): iç boşluk alt sınırı (px; yoksa eski kural); esik (KUL-KESIM): [tam zemin, tam opak] uzaklığı (yoksa eski kural)
   const meta = await sharp(kaynak).metadata();
   const scale = Math.min(1, work / Math.max(meta.width, meta.height));
   const w = Math.round(meta.width * scale), h = Math.round(meta.height * scale);
@@ -74,7 +74,7 @@ export async function zeminAyir(kaynak, { work = 1024, icKip = 'varsayilan', saf
   // Düz, gürültüsüz gri zeminde dar eşik (kontur bariyer kalır) ve iç boşlukta büyük bileşen şartı. Renkli zemin aynı.
   const cMean = [0, 1, 2].map((c) => (tl[c] + tr[c] + bl[c] + br[c]) / 4);
   const notr = Math.max(...cMean) - Math.min(...cMean) < 24;
-  const T0 = notr ? Math.max(10, noise * 4) : Math.max(28, noise * 2.5), T1 = T0 + (notr ? 35 : 55); // tam zemin < T0 ≤ geçiş < T1 ≤ tam opak
+  const T0 = esik?.[0] ?? (notr ? Math.max(10, noise * 4) : Math.max(28, noise * 2.5)), T1 = esik?.[1] ?? T0 + (notr ? 35 : 55); // tam zemin < T0 ≤ geçiş < T1 ≤ tam opak
   const HOLE_MIN = holeMin ?? (notr ? Math.max(150, Math.round(w * h * 0.0005)) : 12);
   const dist = new Float32Array(w * h);
   const B = [0, 0, 0];
