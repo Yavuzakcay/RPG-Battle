@@ -2232,6 +2232,8 @@
   "cuggul-light-boss/action:tendril": "Melee Attack Roll: +12, reach 15 ft. Hit: 18 (2d10 + 7) Bludgeoning damage plus 7 (2d6) Radiant damage.",
   "cuggul-light-boss/action:radiant-spores": "Defensive spores. Constitution Saving Throw: DC 19, each enemy in a 30-foot Emanation originating from it. Failure: 40 (9d8) Radiant damage and the Blinded condition until the end of its next turn. Success: Half damage.",
   "cuggul-light-boss/legendary:spore-puff": "Creatures within 15 feet make a Constitution saving throw (DC 19), taking 13 (3d8) Radiant damage and suffering the effect of its defensive spores on a failure, or half damage on a success. Once per turn.",
-  "cuggul-light-boss/legendary:tendril": "The Great Light Cuggul makes one Tendril attack."
+  "cuggul-light-boss/legendary:tendril": "The Great Light Cuggul makes one Tendril attack.",
+  "cekirdek-kulu/trait:core-bound": "It appears at its master's call and doesn't act on the turn it appears. It is immune to the damage types its master deals. It falls apart when its master drops.",
+  "cekirdek-kulu/action:core-slam": "Melee Attack Roll: +8, reach 5 ft. Hit: 8 (1d8 + 4) damage. Its look sets the type: azurite Force, crimson Fire, jade Acid, golden Lightning, white Cold, violet Psychic."
  }
 }

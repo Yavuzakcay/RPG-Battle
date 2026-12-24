@@ -120,6 +120,7 @@ import { pushOutcome, shoveDc, shoveHex } from './battle/forced';
 import { jumpTargets, lavaOver } from './battle/jumprisk';
 import { sleepingDragon, wakeRule } from './battle/dragon';
 import { bosses, legendaryLeft } from './battle/boss';
+import { cagriSayaclari } from './battle/cagirma';
 import { consumablesOf } from './battle/items';
 import {
   VIEW, allHexes, attackChoices, conveyorArrows, gmMapActions, hexCenter, hexPoints, jumpHexes, mapMarks, movableHexes, tokenCenter,
@@ -304,6 +305,8 @@ const RATIO = VIEW.w / VIEW.h;
 const HEX_H = VIEW.h / 7.5;
 const LONG_PRESS_MS = 450;
 const TOAST_MS = 4000;
+/** Görev MALEK-CAGIRMA: çağrılan birimin kısa çoğul adı (canavar kaydı `cogul`). */
+const cagriAdi = (birim: string): string => { const m = getMonster(birim); return m.cogul?.[getLang() === 'en' ? 'en' : 'tr'] ?? m.name; };
 /** Görev DOKUNMA: telefonda bildirimlerin (sol alt, günlük düğmesiyle) kapladığı yükseklik ve üstte gösterilince alt kenarları (ekran px). */
 const BILDIRIM_PAY_PX = 200;
 const BILDIRIM_UST_PX = 190;
@@ -391,7 +394,7 @@ function Drawer(props: { c: Combatant; state: BattleState; onClose: () => void; 
         <button className="hud-btn" aria-label={t().common.close} onClick={props.onClose}>✕</button>
       </div>
       {c.asleep && <p><b>{D.asleep}</b> {D.asleepText}</p>}
-      {c.summon && <p>{t().summons.ownedBy(props.state.combatants[c.summon.by]?.name ?? c.summon.by, c.summon.spell)}</p>}
+      {c.summon && <p>{t().summons.ownedBy(props.state.combatants[c.summon.by]?.name ?? c.summon.by, c.summon.bekle === undefined ? c.summon.spell : '')}</p>}
       {c.yoldas && <p>{t().yoldas.sahibi(Object.values(props.state.combatants).find((x) => !x.yoldas && !x.summon && !!x.ownerId && x.ownerId === c.ownerId)?.name ?? '?')}</p>}
       {/* Görev WS92: Wild Shape biçimi, kalan geçici HP; biçim savaş sonunda biter. */}
       {c.shape && !c.shape.polymorph && !c.shape.possession && !c.shape.spider && <p className="mount-line">{t().setupUi.wildFormLine(c.shape.name, c.tempHp ?? 0)}</p>}
@@ -1141,6 +1144,8 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
     : null);
   const setup = state.status === 'setup';
   const active = state.status === 'active';
+  // Görev MALEK-CAGIRMA: boss profillerinin yaklaşan çağırma dalgaları (geri sayım, belirme yerleri).
+  const sayaclar = useMemo(() => cagriSayaclari(state), [state]);
   // Y2 G2: "Düşmanı oynat" düşman turlarını tek tek oynatır, aralarında bir çerçeve bırakır (yapay zekâ kararları arayüzü
   // uzun süre bloklamasın). Zar ya da tepki beklerken durur; zar istemi iptal edilince zincir de biter.
   const [enemyRun, setEnemyRun] = useState(0);
@@ -1245,6 +1250,18 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
     const timer = window.setTimeout(() => setToasts((t) => t.filter((x) => !items.includes(x))), TOAST_MS);
     return () => window.clearTimeout(timer);
   }, [session]);
+
+  const sayacSatiri = (x: (typeof sayaclar)[number]) => (
+    <span key={`${x.ownerId}${x.birim}`} className={`goal${x.kalan <= 1 ? ' cagri-yakin' : ''}`} data-testid="cagri-sayac">⚙ {B.boss.calls(cagriAdi(x.birim), x.kalan)}</span>
+  );
+  // Görev MALEK-CAGIRMA: tur başında yaklaşan çağırma dalgasının kısa uyarısı (bu tur ya da bir tur kala; tur başına bir kez).
+  useEffect(() => {
+    const items = sayaclar.filter((x) => x.kalan <= 1).map((x) => ({ id: Math.random(), text: B.boss.callsSoon(cagriAdi(x.birim), x.kalan) }));
+    if (!items.length) return;
+    setToasts((x) => [...x.filter((y) => !items.some((i) => i.text === y.text)), ...items].slice(-3));
+    window.setTimeout(() => setToasts((x) => x.filter((y) => !items.includes(y as never))), TOAST_MS * 2);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [state.round, active]);
 
   // Kuyruk K58 G1b: keşif anı. Gerçekleşen yüzey tepkimesi deftere yazılır; ilk kez görülen belirgin bildirimle bir kez.
   const seenDisc = useRef(session.events.length);
@@ -2729,6 +2746,13 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                     <text x={hexCenter(h).x} y={hexCenter(h).y + 6} className="goal-pick-mark" textAnchor="middle">⚑</text>
                   </g>
                 ))}
+                {/* Görev MALEK-CAGIRMA: yaklaşan dalganın belirme yerleri (bir tur kala; bu tur gelecekse de). */}
+                {sayaclar.flatMap((x) => x.yerler).map((h) => (
+                  <g key={`cagri${hexKey(h)}`} className="cagri-yer" aria-hidden="true" data-testid="cagri-yer">
+                    <polygon points={hexPoints(h, 0.86)} />
+                    <circle cx={hexCenter(h).x} cy={hexCenter(h).y} r={TOKEN_R * 0.42} />
+                  </g>
+                ))}
                 {/* Görev S3: hedef altıgenleri (ulaş/çıkış, yok edilecek/alınacak/korunacak nesne). */}
                 {goalHexes(state).map((h) => {
                   const p = hexCenter(h);
@@ -2806,7 +2830,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                     {/* GARGANTUAN-UCUS: gölge yerde ayrı katmanda (bütün jetonların altında); ip gölgeden jetonun ayağına. */}
                     {lift > 0 && <line x1={p0.x} y1={p0.y} x2={p.x} y2={p.y + r * scale * 0.85} className="air-tether" aria-hidden="true" />}
                     {filters.includes('prone') && <ellipse cx={p.x} cy={p.y + r * 0.62} rx={r * 0.95} ry={r * 0.32} className="prone-shadow" aria-hidden="true" />}
-                    <g className="token-filter" style={look.filter || look.opacity < 1 ? { filter: look.filter || undefined, opacity: look.opacity } : undefined}
+                    <g className="token-filter" style={look.filter || look.opacity < 1 || c.avatar.opacity !== undefined ? { filter: look.filter || undefined, opacity: look.opacity * (c.avatar.opacity ?? 1) } : undefined}
                       transform={look.shrink < 1 || look.tilt ? `translate(${p.x} ${p.y}) rotate(${look.tilt ?? 0}) scale(${look.shrink}) translate(${-p.x} ${-p.y})` : undefined}>
                       <AvatarCircle avatar={c.avatar} cx={p.x} cy={p.y} r={r} asleep={c.asleep === true}
                         flip={!c.civilian && facesLeft(c)} scale={scale} flying={isAirborne(c)} figure={bossFigure(c.avatar.src)} asleepFigure={uykuFig} />
@@ -3905,8 +3929,15 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
               <span className="goal">☠ {B.boss.legendary(c.name, legendaryLeft(c, spec), spec.uses, spec.actions.map((x) => (getLang() === 'en' ? x.en : x.tr)).join(', '))}</span>
               {c.resources.legendaryResistance !== undefined && <span className="goal">🛡 {B.boss.resistance(c.resources.legendaryResistance)}</span>}
               {ruleOf(state, 'lairEruption') && <span className="goal">🌋 {B.boss.lair}</span>}
+              {sayaclar.filter((x) => x.ownerId === c.id).map(sayacSatiri)}
             </div>
           ))}
+          {/* Görev MALEK-CAGIRMA: efsanevi eylemi olmayan (kartı çizilmeyen) çağıranın geri sayımı. */}
+          {sayaclar.some((x) => !bosses(state).some(({ c }) => c.id === x.ownerId)) && (
+            <div className="goals-strip boss-card" aria-label={B.boss.title}>
+              {sayaclar.filter((x) => !bosses(state).some(({ c }) => c.id === x.ownerId)).map(sayacSatiri)}
+            </div>
+          )}
           {setup && gd && hasMapGoals(gd) && (() => {
             const Q = t().oda.goal;
             const G = t().goals;

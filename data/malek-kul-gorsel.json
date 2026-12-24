@@ -1,11 +1,11 @@
 {
- "_not": "KUL-KESIM: Çekirdek Kulu (Core Thrall) jetonları, Malek'in altı renkli hâline göre (`hal`); node scripts/malek-kul-kesim.mjs üretir (kaynak depo dışı assets-ham/canavar/malek-kul/), elle düzenlenmez. Yalnız kesim: `bagli: false` (geliştirici galerisinde \"Bağlanmamış\"); stat bloğu ve çağırma MALEK-CAGIRMA görevinde bağlar. Altısı aynı gövde boyunda (`govdeBoyu` px: başın tepesi–ayak tabanı; anten, baca, tepelik hariç), ayak tabanı aynı çizgide, 512 kare, hepsi sağa bakar.",
+ "_not": "KUL-KESIM: Çekirdek Kulu (Core Thrall) jetonları, Malek'in altı renkli hâline göre (`hal`); node scripts/malek-kul-kesim.mjs üretir (kaynak depo dışı assets-ham/canavar/malek-kul/), elle düzenlenmez. MALEK-CAGIRMA: `bagli: true`, stat bloğunun görünümleri (data/canavarlar-cekirdek.json `gorunumler`). Altısı aynı gövde boyunda (`govdeBoyu` px: başın tepesi–ayak tabanı; anten, baca, tepelik hariç), ayak tabanı aynı çizgide, 512 kare, hepsi sağa bakar.",
  "kul": {
   "cekirdek-kulu-azurit": {
    "dosya": "boss/cekirdek-kulu-azurit.webp",
    "hal": "azurit",
    "kaynak": "cekirdek-kulu-sayfa-1.jpg",
-   "bagli": false,
+   "bagli": true,
    "boyut": [
     512,
     512
@@ -22,7 +22,7 @@
    "dosya": "boss/cekirdek-kulu-kizil.webp",
    "hal": "kizil",
    "kaynak": "cekirdek-kulu-sayfa-1.jpg",
-   "bagli": false,
+   "bagli": true,
    "boyut": [
     512,
     512
@@ -39,7 +39,7 @@
    "dosya": "boss/cekirdek-kulu-yesim.webp",
    "hal": "yesim",
    "kaynak": "cekirdek-kulu-sayfa-1.jpg",
-   "bagli": false,
+   "bagli": true,
    "boyut": [
     512,
     512
@@ -56,7 +56,7 @@
    "dosya": "boss/cekirdek-kulu-altin.webp",
    "hal": "altin",
    "kaynak": "cekirdek-kulu-sayfa-2.jpg",
-   "bagli": false,
+   "bagli": true,
    "boyut": [
     512,
     512
@@ -73,7 +73,7 @@
    "dosya": "boss/cekirdek-kulu-ak.webp",
    "hal": "ak",
    "kaynak": "cekirdek-kulu-sayfa-1.jpg",
-   "bagli": false,
+   "bagli": true,
    "boyut": [
     512,
     512
@@ -90,7 +90,7 @@
    "dosya": "boss/cekirdek-kulu-mor.webp",
    "hal": "mor",
    "kaynak": "cekirdek-kulu-sayfa-2.jpg",
-   "bagli": false,
+   "bagli": true,
    "boyut": [
     512,
     512

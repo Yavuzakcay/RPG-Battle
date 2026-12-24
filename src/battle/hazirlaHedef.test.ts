@@ -10,9 +10,11 @@ import type { Offset } from '../rules/hex';
 import { newBook, runStep } from '../rules/manualDice';
 import { decideBy, type ReactionPolicy, type ReactionRequest } from '../rules/reactionChoice';
 import { arena, caster, type Run } from './b93fixtures';
+import { cagirmaTurBasi } from './cagirma';
 import { execute } from './commands';
 import { GM, P1 } from './fixtures';
 import { HAZIRLA186_VERSION as YENI } from './hazirla186Surum';
+import { applyEvents } from './reduce';
 import type { AttackOption, BattleEvent, Combatant, Command } from './types';
 
 const ESKI = YENI - 1;
@@ -221,5 +223,23 @@ describe('HAZIRLA-HEDEF: Fire Shield ve büyü seviyesine bağışıklık', () =
     expect(kara(YENI, 7).kayip).toBeGreaterThan(0);
     const acik = { buyuSeviyeBagisik: undefined };
     expect(kara(YENI, 4, acik).evs).toEqual(kara(ESKI, 4, acik).evs);
+  });
+  it('Ak Malek\'in çağırdığı Kul bağışık değil: Fire Shield\'lıya vurunca karşılık hasarını alır', () => {
+    const malek = sheetFoeCombatant(kagitSheet('kagit:malek-ak')!, { id: 'B' });
+    const r = arena(caster({ hp: 300, maxHp: 300, spellNames: ['Fire Shield'], spellSlots: yuva(4, 3, 3, 3) }), [['B', { ...malek, side: 'enemies' }, o(6, 3)]], { rules: YENI });
+    r.events = [{ type: 'battle_started', state: r.state }];
+    r.do({ type: 'cast_spell', actorId: 'A', spellName: 'Fire Shield', slotLevel: 4, choice: 'cold' } as Command, P1, Object.assign(() => 0.5, { react: () => null }) as Rng);
+    // Kul gerçek dalgayla gelir (1. tur), sonra A'nın yanında kendi sırası.
+    r.state = applyEvents(r.state, cagirmaTurBasi(r.state, 'B', () => 0.5));
+    const kul = Object.values(r.state.combatants).find((c) => c.summon?.by === 'B')!;
+    expect([kul.monsterId, kul.buyuSeviyeBagisik]).toEqual(['cekirdek-kulu', undefined]);
+    r.state = { ...r.state, round: 2, turnIndex: r.state.order.indexOf(kul.id), combatants: { ...r.state.combatants, [kul.id]: { ...kul, pos: o(4, 3) } } };
+    r.events = [{ type: 'battle_started', state: r.state }];
+    const evs = r.do({ type: 'monster_attack', actorId: kul.id, targetId: 'A', attackIndex: 0 } as Command, GM);
+    r.replays();
+    expect(evs.some((e) => e.type === 'attack_resolved' && e.hit)).toBe(true);
+    expect(evs.some((e) => e.type === 'spell_immune')).toBe(false);
+    expect(evs.find((e) => e.type === 'effect_tick')).toMatchObject({ targetId: kul.id, name: 'Fire Shield', damageType: 'fire' });
+    expect(r.c(kul.id).hp).toBeLessThan(kul.hp);
   });
 });

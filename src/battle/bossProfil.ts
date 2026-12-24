@@ -15,6 +15,8 @@
  * - `zihinAtlama` (Görev ZIHIN-ATLAMA-1, kural sürümü 116+): zincirli zihin atlama, boş beden, kaçınma (`zihinAtlama.ts`).
  * - `katalog`: `data/katalog-gucler.json` canavar kaydı bağlantısı (Görev DUSMAN-KAGIT-2B): savaşçıya `katalogId`; güçler
  *   `gucKimligi` ile (aura/pasif, Faz 2 eklemeleri, Rebirth, Soul Bond, LR temizliği, yakalama sınırı, efsanevi yamalar).
+ * - `cagirma` (Görev MALEK-CAGIRMA, kural sürümü 185+): yaratık çağırma: dalgayla (ilk tur, aralık) ya da faz geçişinde (`cagirma.ts`).
+ * - `suzulme` (Görev MALEK-CAGIRMA, 185+): savaş boyunca süzülme, isteğe bağlı kendi turunda uçuş (`suzulme.ts`).
  */
 import { KABUK_BPS, KABUK_GECEN } from './elmasKabuk';
 import { imzaSilahi } from './imzaSilah';
@@ -25,9 +27,12 @@ import { bossGorsel, bossGuardsOf, fazGorselOk } from './bossFazlar';
 import { BOSS_ATOLYE_VERSION } from './bossAtolyeSurum';
 import type { LegendaryAction, LegendarySpec } from './boss';
 import { FAZ2_VERSION } from './faz2Surum';
+import { CAGIR_VERSION } from './cagirSurum';
+import { withSuzulme } from './suzulmeCore';
+import cagirmaVeri from '../../data/cagirma.json';
 import { BOSS_ESYA113_VERSION } from './bossEsya113Surum';
 import { MORA_DENGE_VERSION } from './moraDengeSurum';
-import { items, monsters } from '../data';
+import { items, katalogMonsters, monsters } from '../data';
 import { allGuc, allyOnlyMonster } from './katalog109Data';
 import type { Ability } from '../rules/abilities';
 import type { Avatar, Combatant } from './types';
@@ -74,6 +79,77 @@ export interface BossProfil {
   buyusuzSilah?: BuyusuzSilah;
   /** Görev BOSS-ATOLYESI (A2, 124+): bu seviye ve altında yapılan, karşı taraftan gelen büyülere bağışık. */
   buyuSeviyeBagisik?: number;
+  /** Görev MALEK-CAGIRMA (kural sürümü 185+; 184 ve altında okunmaz): çağırma satırları (`cagirma.ts`). */
+  cagirma?: BossCagirma[];
+  /** Görev MALEK-CAGIRMA (185+; 184 ve altında okunmaz): süzülme (`suzulme.ts`). */
+  suzulme?: BossSuzulme;
+}
+
+/**
+ * Görev MALEK-CAGIRMA: çağırma satırı. Eylem harcamaz; çağıranın kendi turunun başında (`ilkTur`, sonra her `aralik` turda bir) ya da
+ * verilen faza geçtiği anda bir kez (`faz`). Çağrılan belirdiği tur oynamaz, tarafı ayakta tutmaz, çağıran düşünce kaybolur.
+ */
+export interface BossCagirma {
+  /** Çağrılan yaratık: oyunun canavar kimliği. */
+  birim: string;
+  /** Birimin görünümü (`Monster.gorunumler` anahtarı); liste verilirse her çağrılana listeden birbirinden farklı rastgele biri. */
+  gorunum?: string | string[];
+  /** Bir çağırmada gelen sayı. */
+  sayi: number;
+  /** Dalga: ilk savaş turu ve aralık (tur). */
+  ilkTur?: number;
+  aralik?: number;
+  /** Dalga yerine: bu faza (2–4) geçince bir kez. */
+  faz?: number;
+  /** Aynı anda sahada en çok (bu satırın birimi). Aşan kısım gelmez. */
+  ustSinir?: number;
+  /** `harita` (varsayılan): haritanın belirme noktaları (`belirme`) varsa oradan, yoksa çağırana en yakın boş yer; `yakin`: hep en yakın. */
+  yer?: 'harita' | 'yakin';
+  /** Ayar düğmeleri (kademe tablosu): birimin canı ve hasar zarının çarpanı. */
+  can?: number;
+  hasarCarpani?: number;
+}
+/** Süzülme: `ft` en çok yükseklik (yürüme hızında, zemin etkisi yok); `ucusFt`: yalnız kendi turunda uçarak bu yüksekliğe dek. */
+export interface BossSuzulme { ft: number; ucusFt?: number }
+
+const tamSayi = (v: unknown, en: number, cok: number) => Number.isInteger(v) && (v as number) >= en && (v as number) <= cok;
+function cagirmaHatalari(l: unknown, where: string): string[] {
+  const w0 = `${where}.cagirma`;
+  if (!Array.isArray(l) || !l.length) return [`${w0}: boş olmayan liste olmalı`];
+  return l.flatMap((x: Record<string, unknown> | null, i): string[] => {
+    const w = `${w0}[${i}]`;
+    if (!x || typeof x !== 'object' || Array.isArray(x)) return [`${w}: nesne olmalı`];
+    const out: string[] = [];
+    for (const k of Object.keys(x)) if (!['birim', 'gorunum', 'sayi', 'ilkTur', 'aralik', 'faz', 'ustSinir', 'yer', 'can', 'hasarCarpani'].includes(k)) out.push(`${w}: bilinmeyen alan "${k}"`);
+    // Canavar verisi tembel: yüklenmemişse kimlik ve görünüm burada denetlenmez.
+    const m = monsters.length > 0 ? [...monsters, ...katalogMonsters].find((y) => y.id === x.birim) : undefined;
+    if (typeof x.birim !== 'string' || !x.birim || (monsters.length > 0 && !m)) out.push(`${w}.birim: oyunun canavar kimliği olmalı "${String(x.birim)}"`);
+    const g = x.gorunum === undefined ? [] : Array.isArray(x.gorunum) ? x.gorunum : [x.gorunum];
+    if (g.some((y) => typeof y !== 'string' || (m && !m.gorunumler?.[y])) || (Array.isArray(x.gorunum) && (!g.length || new Set(g).size !== g.length))) out.push(`${w}.gorunum: birimin görünüm anahtarı ya da farklı anahtarların listesi olmalı`);
+    if (!tamSayi(x.sayi, 1, 8)) out.push(`${w}.sayi: 1–8 tam sayı olmalı`);
+    if (Array.isArray(x.gorunum) && typeof x.sayi === 'number' && g.length < x.sayi) out.push(`${w}.gorunum: en az ${x.sayi} farklı görünüm olmalı`);
+    const dalga = x.ilkTur !== undefined || x.aralik !== undefined;
+    if (dalga === (x.faz !== undefined)) out.push(`${w}: ya ilkTur + aralik ya da faz olmalı`);
+    if (dalga && (!tamSayi(x.ilkTur, 1, 20) || !tamSayi(x.aralik, 1, 20))) out.push(`${w}: ilkTur ve aralik 1–20 tam sayı olmalı`);
+    if (x.faz !== undefined && !tamSayi(x.faz, 2, 4)) out.push(`${w}.faz: 2–4 tam sayı olmalı`);
+    if (x.ustSinir !== undefined && !tamSayi(x.ustSinir, 1, 16)) out.push(`${w}.ustSinir: 1–16 tam sayı olmalı`);
+    if (x.yer !== undefined && x.yer !== 'harita' && x.yer !== 'yakin') out.push(`${w}.yer: harita ya da yakin olmalı`);
+    const [ca, cb] = cagirmaVeri.canAraligi as [number, number];
+    if (x.can !== undefined && !tamSayi(x.can, ca, cb)) out.push(`${w}.can: ${ca}–${cb} tam sayı olmalı`);
+    const [ha, hb] = cagirmaVeri.carpanAraligi as [number, number];
+    if (x.hasarCarpani !== undefined && !(typeof x.hasarCarpani === 'number' && x.hasarCarpani >= ha && x.hasarCarpani <= hb)) out.push(`${w}.hasarCarpani: ${ha}–${hb} sayı olmalı`);
+    return out;
+  });
+}
+function suzulmeHatalari(s: unknown, where: string): string[] {
+  const w = `${where}.suzulme`;
+  if (!s || typeof s !== 'object' || Array.isArray(s)) return [`${w}: nesne olmalı`];
+  const x = s as Record<string, unknown>;
+  const out: string[] = [];
+  for (const k of Object.keys(x)) if (k !== 'ft' && k !== 'ucusFt') out.push(`${w}: bilinmeyen alan "${k}"`);
+  if (x.ft !== 5) out.push(`${w}.ft: 5 olmalı`);
+  if (x.ucusFt !== undefined && !(tamSayi(x.ucusFt, 10, 60) && (x.ucusFt as number) % 5 === 0)) out.push(`${w}.ucusFt: 10–60, 5'in katı olmalı`);
+  return out;
 }
 
 /**
@@ -153,7 +229,7 @@ function zihinHatalari(z: unknown, where: string): string[] {
   return out;
 }
 
-const KNOWN = new Set(['efsanevi', 'lr', 'faz2', 'yz', 'tetikler', 'katalog', 'gorsel', 'cr', 'zihinAtlama', 'canEk', 'canavarTabani', 'elmasKabuk', 'fazlar', 'buyusuzSilah', 'buyuSeviyeBagisik']);
+const KNOWN = new Set(['efsanevi', 'lr', 'faz2', 'yz', 'tetikler', 'katalog', 'gorsel', 'cr', 'zihinAtlama', 'canEk', 'canavarTabani', 'elmasKabuk', 'fazlar', 'buyusuzSilah', 'buyuSeviyeBagisik', 'cagirma', 'suzulme']);
 /** Görev BOSS-ESYA-KANCA (113): YZ rolleri (`ai/evaluate.ts` `AI_ROLES` ile aynı) ve kaynak kuralı. */
 export type BossYzRol = 'hasarci' | 'kontrolcu' | 'destek' | 'tank';
 export const BOSS_YZ_ROLLERI: readonly BossYzRol[] = ['hasarci', 'kontrolcu', 'destek', 'tank'];
@@ -247,6 +323,8 @@ export function bossProfilHatalari(p: unknown, where = 'bossProfili'): string[] 
   if (b.cr !== undefined && !(typeof b.cr === 'string' && CR_RE.test(b.cr))) out.push(`${where}.cr: CR basamağı olmalı ("1/2", "17"…)`);
   if (b.zihinAtlama !== undefined) out.push(...zihinHatalari(b.zihinAtlama, where));
   if (b.canavarTabani !== undefined) out.push(...tabanHatalari(b.canavarTabani, where));
+  if (b.cagirma !== undefined) out.push(...cagirmaHatalari(b.cagirma, where));
+  if (b.suzulme !== undefined) out.push(...suzulmeHatalari(b.suzulme, where));
   if (b.elmasKabuk !== undefined) {
     const k = b.elmasKabuk as Record<string, unknown> | null;
     if (!k || typeof k !== 'object' || Object.keys(k).length !== 1 || !Number.isInteger(k.esik) || (k.esik as number) < 1 || (k.esik as number) > 30) out.push(`${where}.elmasKabuk: { esik: 1–30 } olmalı`);
@@ -262,11 +340,13 @@ export function bossProfilHatalari(p: unknown, where = 'bossProfili'): string[] 
 export function withBossProfil(c: Combatant, p: BossProfil | undefined, rules: number): Combatant {
   if (!p || bossProfilHatalari(p).length) return c;
   const copy = JSON.parse(JSON.stringify(p)) as BossProfil;
+  // Görev MALEK-CAGIRMA: 184 ve altında iki alan savaşçıya hiç yazılmaz (savaş eski kayıtla birebir aynı).
+  if (rules < CAGIR_VERSION) { delete copy.cagirma; delete copy.suzulme; }
   const g = copy.gorsel ? bossGorsel(copy.gorsel) : undefined;
   const words = c.name.split(' ');
   const label = words.length > 1 ? `${words[0]?.[0] ?? ''}${words[1]?.[0] ?? ''}` : c.name.slice(0, 2);
   const avatar: Avatar | undefined = g?.dosya ? { src: g.dosya, bg: '#6b2a2f', label, ...(g.olcek ? { scale: g.olcek } : {}) } : undefined;
-  return {
+  return withSuzulme({
     ...c,
     bossProfil: copy,
     ...(avatar ? { avatar } : {}),
@@ -282,5 +362,5 @@ export function withBossProfil(c: Combatant, p: BossProfil | undefined, rules: n
     ...(copy.yz?.rol && rules >= BOSS_ESYA113_VERSION && !c.aiRole ? { aiRole: copy.yz.rol } : {}),
     // Görev DUSMAN-KAGIT-2B: katalog bağlantısı (güçler kural sürümü 109+'da `gucOf` ile; kurulum `monsterAbilitySetup`).
     ...(copy.katalog ? { katalogId: copy.katalog } : {}),
-  };
+  }, copy.suzulme);
 }

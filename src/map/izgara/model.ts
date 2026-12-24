@@ -81,6 +81,8 @@ export interface YeniHarita {
   variants: ReadonlyArray<{ id: string; name: string; nameEn?: string; image: string; rules?: readonly unknown[]; effects?: readonly unknown[] }>;
   /** HARITA-HEDEF: önerilen hedef, doğrudan v2 altıgeniyle (1 tabanlı; RawMap `oneriHedef` biçimi). */
   oneriHedef?: unknown;
+  /** MALEK-CAGIRMA: boss çağırmasının belirme noktaları, doğrudan v2 altıgeniyle (1 tabanlı, isteğe bağlı görünümle; RawMap `belirme`). */
+  belirme?: Array<[number, number] | [number, number, string]>;
 }
 export interface KoordinatYeri { yol: string; poligon?: Poligon; noktalar?: readonly Nokta[] }
 
