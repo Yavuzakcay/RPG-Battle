@@ -2,6 +2,16 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## SAVAS-SONU: öne çıkan kartlar ve telefonda titreşim (2026-12-24; yalnız arayüz, kural ve kayıt sürümü değişmedi)
+
+- **Kartlar:** sonuç tablosunun üstünde en çok 3 kart, yalnız partiden. Öncelik sırası: son anda kurtaran (0 HP'deki dostu ayağa kaldıran), en büyük vuruş, en çok deviren (en az 2 düşman), en çok iyileştiren, göğüsleyen (azami canı kadar hasar alıp ayakta kalan). Gerçekleşmeyen kart çıkmaz; sıra ve eşikler `data/savas-sonu.json`.
+- **Kaynak:** savaşın olay günlüğü. Kartlardaki toplamlar sonuç tablosuyla aynı hesaptan gelir.
+- **Tablo düzeltmesi:** tablo ek hasarı (Eldritch Smite, Hellish Rebuke) saymıyordu, artık sayıyor.
+- **Titreşim:** kritik vuruş, bir kahramanın 0 HP'ye düşmesi ve zafer. Aynı anda birden çoksa zafer, sonra düşme, sonra kritik. Düşmanın düşmesinde ve yenilgide titreşim yok. Yüklenen eski savaş titretmez.
+- **Ayar:** Ayarlar ▸ Animasyon ▸ Titreşim, varsayılan açık, cihazda saklanır. Hareketi azalt açıkken ve desteklemeyen cihazda (iPhone Safari dahil) sessizce atlanır.
+- **Telefonda taşma:** sonuç paneli dar ekranda önceden de iki yandan 31 px taşıyordu; ekrana sığdırıldı.
+- **Doğrulama:** typecheck, ilgili 9 test dosyası (55 test) ve `setup.test.ts` (14 test), `check:harita` 166/166, uçtan uca `node scripts/savas-sonu-e2e.mjs`, build ana parça 486,81 kB / 500. `check:ses` atlandı (ilgisiz).
+
 ## FUZYON-KOSULLU-HASAR: üç füzyon kartında koşullu hasar yazar (2026-12-24; yalnız metin, kural ve kayıt sürümü değişmedi)
 
 - **Eksik:** motor bu üç saldırıda koşul tutunca hasar zarını değiştiriyordu, kartın hasar satırı yazmıyordu: Sky Jackal Beak (hedef Bloodied ise 1d8 + 2), Reachhorse Ram (20+ ft hücumda 2d8 + 2), Hornfang Ram (20+ ft hücumda 1d4).
