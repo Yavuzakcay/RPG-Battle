@@ -260,7 +260,7 @@
     "meld-into-stone": {"kaynak":"yedek","ref":"yedek:okul-transmutation","durum":"yedek","ad":"Meld into Stone","not":"döküm görsel üretmiyor"},
     "mending": {"kaynak":"yedek","ref":"yedek:okul-transmutation","durum":"yedek","ad":"Mending","not":"döküm görsel üretmiyor"},
     "message": {"kaynak":"yedek","ref":"yedek:okul-transmutation","durum":"yedek","ad":"Message","not":"döküm görsel üretmiyor"},
-    "meteor-swarm": {"kaynak":"efekt","ref":"efekt/efekt-gokten-meteor.webp","durum":"var","ad":"Meteor Swarm","not":"gokten-meteor","efekt":"gokten-meteor"},
+    "meteor-swarm": {"kaynak":"efekt","ref":"efekt/efekt-gokten-meteor.webp","durum":"var","ad":"Meteor Swarm","not":"alan-fireball, gokten-meteor","efekt":"gokten-meteor"},
     "mind-blank": {"kaynak":"efekt","ref":"efekt/efekt-mind-blank.webp","durum":"var","ad":"Mind Blank","not":"mind-blank","efekt":"mind-blank"},
     "mind-spike": {"kaynak":"efekt","ref":"sprites/efekt-alan-psisik.webp","durum":"var","ad":"Mind Spike","not":"alan-psisik","efekt":"alan-psisik"},
     "minor-illusion": {"kaynak":"yedek","ref":"yedek:okul-illusion","durum":"yedek","ad":"Minor Illusion","not":"döküm görsel üretmiyor"},
@@ -2302,7 +2302,13 @@
     "kasgarli-mamut-arena": {"kaynak":"jeton","ref":"boss/kasgarli-mamut-arena.webp","durum":"var","ad":"kasgarli-mamut-arena","not":"bağlanmamış (NPC)"},
     "dragonborn-ara-form-erkek": {"kaynak":"jeton","ref":"boss/dragonborn-ara-form-erkek.webp","durum":"var","ad":"dragonborn-ara-form-erkek","not":"bağlanmamış (Dragonborn ara form)"},
     "dragonborn-ara-form-kadin": {"kaynak":"jeton","ref":"boss/dragonborn-ara-form-kadin.webp","durum":"var","ad":"dragonborn-ara-form-kadin","not":"bağlanmamış (Dragonborn ara form)"},
-    "sunak-armadillo": {"kaynak":"jeton","ref":"boss/sunak-armadillo.webp","durum":"var","ad":"sunak-armadillo","not":"bağlanmamış (sunak)"}
+    "sunak-armadillo": {"kaynak":"jeton","ref":"boss/sunak-armadillo.webp","durum":"var","ad":"sunak-armadillo","not":"bağlanmamış (sunak)"},
+    "cekirdek-kulu-azurit": {"kaynak":"jeton","ref":"boss/cekirdek-kulu-azurit.webp","durum":"var","ad":"cekirdek-kulu-azurit","not":"bağlanmamış (Çekirdek Kulu)"},
+    "cekirdek-kulu-kizil": {"kaynak":"jeton","ref":"boss/cekirdek-kulu-kizil.webp","durum":"var","ad":"cekirdek-kulu-kizil","not":"bağlanmamış (Çekirdek Kulu)"},
+    "cekirdek-kulu-yesim": {"kaynak":"jeton","ref":"boss/cekirdek-kulu-yesim.webp","durum":"var","ad":"cekirdek-kulu-yesim","not":"bağlanmamış (Çekirdek Kulu)"},
+    "cekirdek-kulu-altin": {"kaynak":"jeton","ref":"boss/cekirdek-kulu-altin.webp","durum":"var","ad":"cekirdek-kulu-altin","not":"bağlanmamış (Çekirdek Kulu)"},
+    "cekirdek-kulu-ak": {"kaynak":"jeton","ref":"boss/cekirdek-kulu-ak.webp","durum":"var","ad":"cekirdek-kulu-ak","not":"bağlanmamış (Çekirdek Kulu)"},
+    "cekirdek-kulu-mor": {"kaynak":"jeton","ref":"boss/cekirdek-kulu-mor.webp","durum":"var","ad":"cekirdek-kulu-mor","not":"bağlanmamış (Çekirdek Kulu)"}
   }
  }
 }

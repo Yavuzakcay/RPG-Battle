@@ -439,6 +439,9 @@ export function unboundRows(): GRow[] {
   ekle('Dragonborn ara form', mn.araForm, 'Dragonborn ara formu');
   ekle('iblis', mn.iblis, 'iblis');
   ekle('sunak', mn.sunak, 'sunak hayvanı');
+  // KUL-KESIM: Çekirdek Kulu'nun altı jetonu (stat ve çağırma MALEK-CAGIRMA'da; bağlanınca kayıtta `bagli: true`).
+  const mk = fs.existsSync(path.join(ROOT, 'data/malek-kul-gorsel.json')) ? read<Record<string, Record<string, K>>>('data/malek-kul-gorsel.json') : {};
+  ekle('Çekirdek Kulu', mk.kul, 'Çekirdek Kulu');
   return out;
 }
 

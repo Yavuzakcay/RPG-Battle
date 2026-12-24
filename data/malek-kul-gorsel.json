@@ -1,0 +1,95 @@
+{
+ "_not": "KUL-KESIM: Çekirdek Kulu'nun altı jetonu (Malek'in rengi başına bir); node scripts/malek-kul-kesim.mjs üretir (kaynak depo dışı assets-ham/canavar/malek-kul/). Kare tuval, ortak ölçek ve ortak ayak çizgisi; `figur` karedeki figürün boyu. `bagli`: oyunda kullanılıyor mu (elle; yeniden kesim korur), false iken geliştirici galerisinin \"Bağlanmamış\" sekmesinde.",
+ "kul": {
+  "cekirdek-kulu-azurit": {
+   "dosya": "boss/cekirdek-kulu-azurit.webp",
+   "malek": "malek-azurit",
+   "kaynak": "cekirdek-kulu-sayfa-1.jpg",
+   "bagli": false,
+   "boyut": [
+    512,
+    512
+   ],
+   "figur": [
+    299,
+    490
+   ],
+   "zemin": "#fc03fa"
+  },
+  "cekirdek-kulu-kizil": {
+   "dosya": "boss/cekirdek-kulu-kizil.webp",
+   "malek": "malek-kizil",
+   "kaynak": "cekirdek-kulu-sayfa-1.jpg",
+   "bagli": false,
+   "boyut": [
+    512,
+    512
+   ],
+   "figur": [
+    323,
+    482
+   ],
+   "zemin": "#fc04fa"
+  },
+  "cekirdek-kulu-yesim": {
+   "dosya": "boss/cekirdek-kulu-yesim.webp",
+   "malek": "malek-yesim",
+   "kaynak": "cekirdek-kulu-sayfa-1.jpg",
+   "bagli": false,
+   "boyut": [
+    512,
+    512
+   ],
+   "figur": [
+    297,
+    491
+   ],
+   "zemin": "#fc04fa"
+  },
+  "cekirdek-kulu-altin": {
+   "dosya": "boss/cekirdek-kulu-altin.webp",
+   "malek": "malek-altin",
+   "kaynak": "cekirdek-kulu-sayfa-2.jpg",
+   "bagli": false,
+   "boyut": [
+    512,
+    512
+   ],
+   "figur": [
+    382,
+    495
+   ],
+   "zemin": "#fe01fe"
+  },
+  "cekirdek-kulu-ak": {
+   "dosya": "boss/cekirdek-kulu-ak.webp",
+   "malek": "malek-ak",
+   "kaynak": "cekirdek-kulu-sayfa-1.jpg",
+   "bagli": false,
+   "boyut": [
+    512,
+    512
+   ],
+   "figur": [
+    301,
+    503
+   ],
+   "zemin": "#fc03fa"
+  },
+  "cekirdek-kulu-mor": {
+   "dosya": "boss/cekirdek-kulu-mor.webp",
+   "malek": "malek-mor",
+   "kaynak": "cekirdek-kulu-sayfa-2.jpg",
+   "bagli": false,
+   "boyut": [
+    512,
+    512
+   ],
+   "figur": [
+    298,
+    498
+   ],
+   "zemin": "#ff01fd"
+  }
+ }
+}
