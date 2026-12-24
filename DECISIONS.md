@@ -12,7 +12,7 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Ölçüm (ayar yok, `harita/belgeler/DENGE.md`):** yetişkin üçlüsü %91–100, ulu %84–100 parti galibiyeti. Ulu Nur %12: neden Beyaz Şehir Kapısı haritası, aynı kayıt Çöl'de %97.
 - **⚠ Açık konu (`DENGE.md`; kullanıcı kararıyla şimdi düzeltilmedi):** Mezar Labirenti'nde partinin yapay zekâsı bekleyen düşmana yetişemiyor, iki yol arasında gidip geliyor. Cuggul kuralından değil.
 - **Üretici düzeltmesi:** `npm run dd-gorsel` canavarları iki kez sayıyor ve Dungeondex'te gizli iki varyantı ekliyordu; kimlik artık tekil.
-- **Doğrulama:** typecheck, dokunulan alanların testleri (567), build (ana parça 486,91 kB / 500). check:harita ve check:ses atlandı (ilgisiz). Tam `npm test` çalıştırılmadı.
+- **Doğrulama:** typecheck, dokunulan alanların testleri (583), build (ana parça 486,91 kB / 500). check:harita ve check:ses atlandı (ilgisiz). Tam `npm test` çalıştırılmadı.
 ## FUZYON-KOSULLU-HASAR: üç füzyon kartında koşullu hasar yazar (2026-12-24; yalnız metin, kural ve kayıt sürümü değişmedi)
 
 - **Eksik:** motor bu üç saldırıda koşul tutunca hasar zarını değiştiriyordu, kartın hasar satırı yazmıyordu: Sky Jackal Beak (hedef Bloodied ise 1d8 + 2), Reachhorse Ram (20+ ft hücumda 2d8 + 2), Hornfang Ram (20+ ft hücumda 1d4).
