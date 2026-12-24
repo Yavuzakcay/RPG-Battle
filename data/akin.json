@@ -5,10 +5,11 @@
  "yolSaat": 4,
  "butce": {
   "kolay": { "ilk": 0.45, "son": 0.8, "boss": 1.1 },
-  "normal": { "ilk": 0.6, "son": 1.1, "boss": 1.5 },
-  "zor": { "ilk": 0.8, "son": 1.4, "boss": 1.9 }
+  "normal": { "ilk": 0.55, "son": 1.0, "boss": 1.35 },
+  "zor": { "ilk": 0.75, "son": 1.3, "boss": 1.75 }
  },
- "uzunluk": { "5": 1, "7": 1 },
+ "seviyeCarpani": { "5": 1, "9": 0.68, "13": 0.5, "17": 0.4, "20": 0.35 },
+ "uzunluk": { "5": 1, "7": 0.9 },
  "enCokDusman": { "taban": 2, "enCok": 6 },
  "geceOrani": 0.25,
  "bossPay": { "enAz": 0.4, "enCok": 0.9, "crEk": 3 },

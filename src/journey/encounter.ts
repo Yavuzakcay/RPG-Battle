@@ -66,11 +66,11 @@ export interface Encounter {
 const pick = <T>(list: readonly T[], rng: Rng): T => list[Math.min(list.length - 1, Math.floor(rng() * list.length))] as T;
 
 /** Bölge ve parti seviyeleri için karşılaşma. `multiplier` bölgenin çarpanının üstüne (ölçüm için). */
-export function regionEncounter(region: Region, levels: number[], rng: Rng, opts: { difficulty?: EncounterDifficulty; multiplier?: number; rules?: Partial<Rules>; uygun?: (id: string) => boolean;
+export function regionEncounter(region: Region, levels: number[], rng: Rng, opts: { difficulty?: EncounterDifficulty; multiplier?: number; /** Görev AKIN: seviye çarpanı `levelMultiplier` yerine. */ seviyeCarpani?: number; rules?: Partial<Rules>; uygun?: (id: string) => boolean;
   /** Görev AKIN: lider verilirse (boss durağı) seçilmez; yardımcılar kalan bütçeden. */ lider?: Pick<MonsterEnv, 'id' | 'cr'> } = {}): Encounter {
   const rules = { ...ENCOUNTER_RULES, ...opts.rules };
   const level = Math.max(1, Math.round(levels.reduce((a, b) => a + b, 0) / Math.max(1, levels.length)));
-  const budget = Math.round(encounterBudget(levels, opts.difficulty ?? DEFAULT_DIFFICULTY) * region.carpan * levelMultiplier(level) * (opts.multiplier ?? 1));
+  const budget = Math.round(encounterBudget(levels, opts.difficulty ?? DEFAULT_DIFFICULTY) * region.carpan * (opts.seviyeCarpani ?? levelMultiplier(level)) * (opts.multiplier ?? 1));
   const pool = opts.uygun ? regionMonsters(region).filter((m) => opts.uygun?.(m.id)) : regionMonsters(region);
   if (pool.length === 0 && !opts.lider) return { enemies: {}, budget, xp: 0 };
   const leaders = pool.filter((m) => m.crSayi <= level + rules.liderCrEk && crXp(m.cr) <= budget * rules.liderPay);

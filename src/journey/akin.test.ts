@@ -9,7 +9,7 @@ import { RAW_MAPS } from '../map/maps';
 import { blankCharacter, suggestedScores } from '../rules/builder';
 import { fullStatus, type CharacterStatus } from '../rules/characterRest';
 import type { CharacterSheet } from '../rules/stats';
-import { AKIN_BOSSLAR, AKIN_HARITALAR, AKIN_UZUNLUKLAR, AKIN_ZORLUKLAR, akinCarpani, akinRotasi, uygunBosslar } from './akin';
+import { AKIN_BOSSLAR, AKIN_HARITALAR, AKIN_UZUNLUKLAR, AKIN_ZORLUKLAR, akinCarpani, akinSeviyeCarpani, akinRotasi, uygunBosslar } from './akin';
 import { crXp } from './encounter';
 import { executeJourney, longRestBlock, replayJourney, shortRestsLeft } from './engine';
 import { diriltenler, kosuOdulleri, kosuUzunKalan } from './kosu';
@@ -159,6 +159,12 @@ describe('güzergâh üreteci', () => {
     const f = (seed: number) => JSON.stringify(akinRotasi({ zorluk: 'normal', uzunluk: 7, levels: [5, 5, 5, 5] }, seed));
     expect(f(3)).toBe(f(3));
     expect(new Set([1, 2, 3, 4, 5].map(f)).size).toBe(5);
+  });
+  it('seviye çarpanı doğrusal ara değer; tablo dışında uç değer', () => {
+    const c = data.seviyeCarpani;
+    expect([1, 5, 9, 20].map(akinSeviyeCarpani)).toEqual([c['5'], c['5'], c['9'], c['20']]);
+    expect(akinSeviyeCarpani(7)).toBeCloseTo((c['5'] + c['9']) / 2);
+    for (let lv = 6; lv <= 20; lv++) expect(akinSeviyeCarpani(lv)).toBeLessThan(akinSeviyeCarpani(lv - 1));
   });
   it('zorluk sırası her durakta korunur; boss partinin seviyesine göre', () => {
     for (let i = 0; i < 5; i++) {

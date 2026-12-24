@@ -9,7 +9,7 @@ import { getMonster } from '../data';
 import { monsterEnv } from '../data/monsterEnv';
 import { encounterBudget } from '../rules/budget';
 import { seededRng, type Rng } from '../rules/dice';
-import { crXp, levelMultiplier, regionEncounter, regionMonsters, type Region } from './encounter';
+import { crXp, regionEncounter, regionMonsters, type Region } from './encounter';
 import type { Difficulty, JourneyRoute, JourneyStop } from './types';
 
 export type AkinZorluk = Difficulty;
@@ -33,6 +33,18 @@ export function akinCarpani(zorluk: AkinZorluk, uzunluk: AkinUzunluk, i: number)
   const son = uzunluk - 1;
   const k = (data.uzunluk as Record<string, number>)[String(uzunluk)] ?? 1;
   return k * (i >= son ? b.boss : b.ilk + ((b.son - b.ilk) * i) / Math.max(1, son - 1));
+}
+
+/**
+ * Seviyenin bütçe çarpanı (doğrusal ara değer): SRD bütçesi yüksek seviyede tek savaş için bile ağır, zincirde kaynak da taşınır.
+ * 5 ve 9 ölçüldü (`npm run sim:akin`), üstü ölçülmedi.
+ */
+export function akinSeviyeCarpani(level: number): number {
+  const l = Object.entries(data.seviyeCarpani).map(([k, v]) => [Number(k), v] as const).sort((a, b) => a[0] - b[0]);
+  const ust = l.findIndex(([k]) => level <= k);
+  if (ust <= 0) return (ust ? l[l.length - 1] : l[0])?.[1] ?? 1;
+  const [a, b] = [l[ust - 1] as readonly [number, number], l[ust] as readonly [number, number]];
+  return a[1] + ((b[1] - a[1]) * (level - a[0])) / (b[0] - a[0]);
 }
 
 export interface AkinSecim {
@@ -68,7 +80,7 @@ export function akinRotasi(s: AkinSecim, seed: number): JourneyRoute {
   const rng = seededRng(seed);
   const levels = [...s.levels];
   const level = Math.max(1, Math.round(levels.reduce((a, b) => a + b, 0) / Math.max(1, levels.length)));
-  const moderate = encounterBudget(levels, 'moderate') * levelMultiplier(level);
+  const moderate = encounterBudget(levels, 'moderate') * akinSeviyeCarpani(level);
   const enCok = Math.min(data.enCokDusman.enCok, data.enCokDusman.taban + levels.length);
   const stops: JourneyStop[] = [];
   const oynanan: string[] = [];
@@ -82,7 +94,7 @@ export function akinRotasi(s: AkinSecim, seed: number): JourneyRoute {
     const uyan = boss ? yeni.filter((h) => (!ortam || ortam.includes(h.mapId)) && (s.uygun?.(h.mapId, h.varyantlar[0] as string)(boss) ?? true)) : yeni.filter((h) => yeterli(h, butce, level));
     const h = sec(uyan.length ? uyan : yeni, rng);
     const variantId = (rng() < data.geceOrani ? h.varyantlar[1] : undefined) ?? (h.varyantlar[0] as string);
-    const { enemies } = regionEncounter(bolge(h.mapId, variantId), levels, rng, { difficulty: 'moderate', multiplier, rules: { enCok },
+    const { enemies } = regionEncounter(bolge(h.mapId, variantId), levels, rng, { difficulty: 'moderate', multiplier, seviyeCarpani: akinSeviyeCarpani(level), rules: { enCok },
       ...(s.uygun ? { uygun: s.uygun(h.mapId, variantId) } : {}), ...(boss ? { lider: { id: boss, cr: getMonster(boss).cr } } : {}) });
     oynanan.push(h.mapId);
     stops.push({ id: `akin-${i + 1}`, kind: 'battle', name: { tr: h.mapId, en: h.mapId }, travelHours: i === 0 ? 0 : data.yolSaat,
