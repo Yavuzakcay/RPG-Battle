@@ -92,6 +92,24 @@ describe('oda O4: kopma ve yeniden bağlanma', () => {
     expect(m.host.uyeler.get('A')?.karar).toBeUndefined();
     expect(m.host.yzKarakterler.has(C1.id)).toBe(false);
   });
+  it('DONUSUM-ANIM: kopukken olmuş olaylar "geçmiş" işaretiyle gelir (jeton animasyonu oynamaz); öncesi ve sonrası canlı', async () => {
+    const m = await masa();
+    let s = savas();
+    m.host.yayinla(s.events); m.hub.bosalt();
+    const isaret = () => m.olaylarA.flatMap((o) => (o.tur === 'savas' && !o.sifirlandi ? [!!o.gecmis] : []));
+    s = ilerle(m, s, 3);
+    m.hub.kopar('A'); m.hub.bosalt();
+    s = ilerle(m, s, 2);
+    const kopuk = isaret().length;
+    expect(isaret()).toEqual(Array(kopuk).fill(false));
+    m.hub.bagla('A'); m.a.katilGonder(); m.hub.bosalt();
+    s = ilerle(m, s, 1);
+    expect(isaret().slice(kopuk)).toEqual([true, false]);
+    // Eksik olay yokken dönüş (yalnız özet): sonraki olay canlıdır.
+    m.hub.kopar('A'); m.hub.bosalt(); m.hub.bagla('A'); m.a.katilGonder(); m.hub.bosalt();
+    ilerle(m, s, 1);
+    expect(isaret().slice(kopuk)).toEqual([true, false, false]);
+  });
   it('"bekle" ve "GM oynasın" kararı oyuncu dönünce kalkar; yanlış anahtar reddedilir', async () => {
     const m = await masa();
     const s = savas();

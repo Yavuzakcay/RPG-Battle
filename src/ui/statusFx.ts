@@ -107,7 +107,7 @@ export function outlineColor(c: Partial<Pick<Combatant, 'effects'>>): string | n
   return null;
 }
 
-export function tokenFilters(c: Pick<Combatant, 'conditions' | 'life' | 'summon' | 'exhaustion'> & Partial<Pick<Combatant, 'effects' | 'rage' | 'frenzy'>>): TokenFilter[] {
+export function tokenFilters(c: Pick<Combatant, 'conditions' | 'life' | 'summon' | 'exhaustion'> & Partial<Pick<Combatant, 'effects' | 'rage' | 'frenzy' | 'shape'>>): TokenFilter[] {
   const out: TokenFilter[] = [];
   const has = (n: string) => c.conditions.includes(n);
   if (has('Petrified')) out.push('petrified');
@@ -121,7 +121,8 @@ export function tokenFilters(c: Pick<Combatant, 'conditions' | 'life' | 'summon'
   if (c.summon && c.summon.bekle === undefined) out.push('spirit');
   if (outlineColor(c)) out.push('outlined');
   // Çılgın Yol (Berserker, Frenzy): yalnız bu alt sınıfta ve Rage etkinken öfke efekti (yalnız görünüm; `frenzy` alt sınıf özelliğinden gelir).
-  if (c.frenzy && c.rage) out.push('rage');
+  // DONUSUM-ANIM: dönüşmüş biçimde sınıf efekti görünmez (Polymorph'lu Berserker), dönünce geri gelir.
+  if (c.frenzy && c.rage && !(c.shape && !c.shape.possession)) out.push('rage');
   return out;
 }
 
