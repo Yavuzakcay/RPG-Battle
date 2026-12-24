@@ -7,6 +7,7 @@ import type { JourneyEvent, JourneyState } from '../journey/types';
 import { restoreSession, saveBattle } from './battleSave';
 import type { Session } from '../ui/session';
 import { AKIN_KEY, AKIN_SAVAS_KEY, type AkinOzet } from './akinKayit';
+import { tasi, yaz, yerelDepo, type Depo } from './depo';
 
 export const AKIN_VERSION = 1;
 
@@ -32,9 +33,9 @@ export const kazanilan = (j: JourneyState): number => (j.result === 'won' ? j.ro
 
 const ozetle = (j: JourneyState): AkinOzet => ({ durak: j.stop + 1, uzunluk: j.route.stops.length, zorluk: j.difficulty, bitti: !!j.result });
 
-export function saveAkin(k: AkinKayit, s: Pick<Storage, 'setItem'> = localStorage): boolean {
+export function saveAkin(k: AkinKayit, s: Depo | null = yerelDepo()): boolean {
   const f: Dosya = { version: AKIN_VERSION, savedAt: new Date().toISOString(), events: k.events, ek: k.ek, ozet: ozetle(k.state) };
-  try { s.setItem(AKIN_KEY, JSON.stringify(f)); return true; } catch { return false; }
+  return yaz(AKIN_KEY, JSON.stringify(f), s);
 }
 
 /** Kayıtlı koşu; yoksa null, okunamıyorsa `bozuk`. */
@@ -52,9 +53,19 @@ export function clearAkin(s: Pick<Storage, 'removeItem'> = localStorage): void {
   try { s.removeItem(AKIN_KEY); s.removeItem(AKIN_SAVAS_KEY); } catch { /* yok */ }
 }
 
-/** Durağın süren (ya da bitmiş, henüz işlenmemiş) savaşı. */
-export function loadAkinSavas(s: Pick<Storage, 'getItem'> = localStorage): Session | null {
-  try { const r = restoreSession(s.getItem(AKIN_SAVAS_KEY)); return r.ok ? r.session : null; } catch { return null; }
+/** Okunamayan koşu ve savaşı silinmez, ayrılır (Görev SAGLAMLIK); yerine yeni koşu başlayabilir. */
+export function ayirAkin(s: Depo | null = yerelDepo()): void {
+  for (const k of [AKIN_KEY, AKIN_SAVAS_KEY]) try { const ham = s?.getItem(k); if (ham) tasi(k, ham, s); } catch { /* depo kapalı */ }
+}
+
+/** Durağın süren (ya da bitmiş, henüz işlenmemiş) savaşı; okunamıyorsa ayrılır, durak yeni savaşla başlar. */
+export function loadAkinSavas(s: Depo | null = yerelDepo()): Session | null {
+  let ham: string | null = null;
+  try { ham = s?.getItem(AKIN_SAVAS_KEY) ?? null; } catch { /* depo kapalı */ }
+  if (!ham) return null;
+  try { const r = restoreSession(ham); if (r.ok) return r.session; } catch { /* aşağıda ayrılır */ }
+  tasi(AKIN_SAVAS_KEY, ham, s);
+  return null;
 }
 export function clearAkinSavas(s: Pick<Storage, 'removeItem'> = localStorage): void { try { s.removeItem(AKIN_SAVAS_KEY); } catch { /* yok */ } }
 export const saveAkinSavas = (session: Session): boolean => saveBattle(session, undefined, AKIN_SAVAS_KEY);

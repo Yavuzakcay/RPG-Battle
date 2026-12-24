@@ -24,6 +24,7 @@ import { counts, loadSettings as loadPv, loadStore, saveSettings as savePv, type
 import { SoundPanel } from '../ui/SoundPanel';
 import { useEffectsSetting, useSpriteAnimSetting } from '../ui/effectsSetting';
 import { Fold, OnOffRow, SegRow } from '../ui/settings/SegRow';
+import { YedekPaneli } from '../ui/settings/YedekPaneli';
 import { useTheme, type ThemeChoice } from '../ui/theme';
 import { useDiceAnimSetting, type DiceAnimSpeed } from '../ui/diceAnim';
 import { useReactionPolicies } from '../ui/reactionSetting';
@@ -103,6 +104,7 @@ export function SettingsScreen(props: { onBack: () => void; onChanged?: () => vo
               <div className="set-seg"><button type="button" className="ghost" data-testid="ayar-ilk-savas" onClick={props.onIlkSavas}>{U.ilkSavasAc}</button></div>
             </div>
           )}
+          <YedekPaneli />
         </section>
         <section className="panel set-panel set-group" aria-label={U.groupAnim}>
           <h2>{U.groupAnim}</h2>

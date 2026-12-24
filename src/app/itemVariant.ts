@@ -6,6 +6,7 @@
  */
 import data from '../../data/esya-gorsel-varyant.json';
 import type { BattleState } from '../battle/types';
+import { jsonOku, yaz } from './depo';
 
 interface VariantDef { varsayilan: string; varyantlar: Record<string, string>; bossYenilince?: { boss: string; varyant: string } }
 const DEFS = (data as unknown as { esyalar: Record<string, VariantDef> }).esyalar;
@@ -49,10 +50,7 @@ export function bossDefeatsIn(state: Pick<BattleState, 'status' | 'combatants'>)
 
 /** Depo: yenilen bosslar (bozuk/eksik veride boş liste). */
 export function defeatedBosses(): string[] {
-  try {
-    const raw = JSON.parse(localStorage.getItem(KEY) ?? '[]') as unknown;
-    return Array.isArray(raw) ? raw.filter((x): x is string => typeof x === 'string') : [];
-  } catch { return []; }
+  return (jsonOku<unknown[]>(KEY, undefined, Array.isArray) ?? []).filter((x): x is string => typeof x === 'string');
 }
 /** Depoya ekler (tekrar yazmaz); eklenen var mı. */
 export function markBossesDefeated(ids: readonly string[]): boolean {
@@ -60,6 +58,6 @@ export function markBossesDefeated(ids: readonly string[]): boolean {
   const cur = defeatedBosses();
   const next = [...new Set([...cur, ...ids])];
   if (next.length === cur.length) return false;
-  try { localStorage.setItem(KEY, JSON.stringify(next)); } catch { /* depo yok: görünüm varsayılanda kalır */ }
+  yaz(KEY, JSON.stringify(next));
   return true;
 }

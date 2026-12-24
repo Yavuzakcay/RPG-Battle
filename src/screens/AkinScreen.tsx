@@ -14,7 +14,7 @@ import { HAZIR_SEVIYELER, HAZIR_VARSAYILAN, hazirParti } from '../app/akinHazir'
 import { akinDereceleri, dereceAnahtari } from '../app/akinKayit';
 import { akinKomut, ekOdulEsyalari, esyaAdaylari, esyaHakki, esyaVer, kazanilanEsyalar, kosuKarakterleri, savasSonu } from '../app/akinKosu';
 import { alabilenler, iksirAlabilenler } from '../app/akinOdul';
-import { clearAkin, clearAkinSavas, kazanilan, loadAkin, loadAkinSavas, saveAkin, saveAkinSavas, type AkinKayit } from '../app/akinSave';
+import { ayirAkin, clearAkin, clearAkinSavas, kazanilan, loadAkin, loadAkinSavas, saveAkin, saveAkinSavas, type AkinKayit } from '../app/akinSave';
 import { themeLabel } from '../app/diceUnlock';
 import { MAX_PARTY } from '../app/limits';
 import { sheetAvatar } from '../battle/avatar';
@@ -84,7 +84,7 @@ export function AkinScreen(props: {
       <main className="app akin">
         <header><h1>{A.title}</h1><button type="button" className="ghost" onClick={props.onBack}>{t().common.home}</button></header>
         {bozuk ? (
-          <section className="panel akin-son"><p role="alert">{A.broken}</p><button type="button" onClick={sifirla}>{A.clear}</button></section>
+          <section className="panel akin-son"><p role="alert">{A.broken}</p><button type="button" onClick={() => { ayirAkin(); sifirla(); }}>{A.clear}</button></section>
         ) : !kayit ? (
           <Kurulum characters={props.characters.filter(aktifMi)} onStart={(party, zorluk, uzunluk, hazir) => {
             const r = akinKomut(null, akinBaslat(party, zorluk, uzunluk, yeniTohum()), Math.random, hazir ? { hazir: true } : {});

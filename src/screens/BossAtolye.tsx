@@ -17,6 +17,7 @@ import {
   type AtolyeSaldiri, type AtolyeSorun, type KayitliCanavar,
 } from '../app/bossAtolye';
 import { CANAVARLARIM_MAX, canavarKaydet, canavarlarimKimlikleri, canavarlarimYukle, canavarSil, type DepoHata } from '../app/bossAtolyeStore';
+import { downloadBlob } from '../ui/indir';
 import './bossAtolye.css';
 
 /** Görseli en çok 512 px'e küçültüp data URL yapar (sığmazsa kaliteyi, sonra boyutu düşürür). */
@@ -38,11 +39,7 @@ async function kucult(file: File): Promise<string> {
 }
 
 function indir(ad: string, text: string): void {
-  const url = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
-  const a = document.createElement('a');
-  a.href = url; a.download = `${ad}.json`;
-  document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 2000);
+  downloadBlob(new Blob([text], { type: 'application/json' }), `${ad}.json`);
 }
 
 const U = () => t().atolyeUi;

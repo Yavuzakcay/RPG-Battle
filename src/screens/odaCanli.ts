@@ -21,6 +21,7 @@ import { MAX_PARTY, MAX_ROSTER } from '../app/limits';
 import { aktifMi, kadroYaz } from '../rules/kadro';
 import { applyBattleResult } from '../app/partyStatus';
 import { yoldasSonucu } from '../app/yoldasSonuc';
+import { sayfaGizlenince, yaz } from '../app/depo';
 import { loadRooms, saveRooms, updateOnlineCopy, updateRoom } from '../oda/store';
 import { asilKarakterYaz, canliGondericiAyarla } from '../oda/canliKarakter';
 import { ucYonluBirlestir } from '../room/karakter';
@@ -157,9 +158,11 @@ function canliYaz(h: AktifHost | null): void {
     if (zarlar.length) k.zarlar = zarlar;
     const sisler = h.host.sisKayitlari();
     if (sisler.length) k.sisler = sisler;
-    localStorage.setItem(CANLI_KEY, JSON.stringify(k));
+    yaz(CANLI_KEY, JSON.stringify(k));
   } catch { /* depolama yok: diriltme olmaz */ }
 }
+// Görev SAGLAMLIK: sis ve üye bilgisinin son hâli sayfa gizlenirken de yazılır.
+sayfaGizlenince(() => { if (aktif) canliYaz(aktif); });
 /** Kopyalar oda kaydında (`Oda.cevrimici`); saklanan üye kimlikleri ve anahtarlarıyla birleştirilir. */
 function oncekiUyeler(o: Oda, k: CanliKayit): KayitliUye[] {
   const kopya = new Map(o.cevrimici.map((g) => [g.karakterId, g.kopya]));
