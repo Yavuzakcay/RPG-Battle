@@ -8,7 +8,7 @@ import senaryolar from '../../data/sim-senaryolar.json';
 import { katalogEnvs } from '../data';
 import { MONSTER_ENVS, fitsMap } from '../data/monsterEnv';
 import { setLang, t } from '../i18n';
-import { MAP_ALIASES, getMap, maps, pickerVisible, resolveMapChoice, setVarsayilanIzgara } from './maps';
+import { getMap, maps, pickerVisible, resolveMapChoice, setVarsayilanIzgara } from './maps';
 
 /** Geçici istisna: Taht Salonu'nun v2'si ESKI-HARITA PR-2'de gelir; o PR bu listeyi boşaltır. Yeni kimlik eklenmez. */
 const V2_BEKLEYEN = ['kale-taht-salonu'];
@@ -29,10 +29,10 @@ describe('ESKI-HARITA', () => {
       expect(getMap(id).id).toBe(id);
       for (const v of m.variants) expect(resolveMapChoice(id, v.id)).toEqual({ id, variantId: v.id });
     }
-    // Sim senaryoları ve Serüven düğümleri hâlâ gerçek bir kayda bağlı (bulunamayan kimlik ilk haritaya düşerdi).
+    // Sim senaryoları ve Serüven düğümleri hâlâ gerçek bir kayda bağlı (bulunamayan kimlik ilk haritaya, `ada`ya düşerdi).
     const bagli = [...JSON.stringify([senaryolar, seruven]).matchAll(/"(?:mapId|harita)":"([^"]+)"/g)].map((x) => x[1]!);
     expect(KALKAN.some((id) => bagli.includes(id))).toBe(true);
-    expect([...new Set(bagli)].filter((id) => getMap(id).id !== (MAP_ALIASES[id] ?? id))).toEqual([]);
+    expect([...new Set(bagli)].filter((id) => id !== 'ada' && getMap(id).id === 'ada')).toEqual([]);
   });
 
   it('yalnız gizli haritada yaşayan seçilebilir canavar yok', () => {

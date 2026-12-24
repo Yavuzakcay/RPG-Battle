@@ -15,7 +15,7 @@
   "yara": 8,
   "yuvalar": [3, 0, 0],
   "dusmanlar": [{ "id": "goblin-minion", "adet": 1 }, { "id": "jackal", "adet": 2 }],
-  "yerler": { "pc1": [3, 8], "foe1": [8, 8], "foe2": [14, 10], "foe3": [9, 13] },
+  "yerler": { "pc1": [3, 9], "foe1": [9, 9], "foe2": [14, 10], "foe3": [9, 13] },
   "buyu": "sacred-flame",
   "bonus": "healing-word"
 }
