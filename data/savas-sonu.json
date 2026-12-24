@@ -1,0 +1,9 @@
+{
+  "note": "Görev SAVAS-SONU: sonuç ekranındaki öne çıkan kartlar ve telefon titreşimi (yalnız görünüm). kartlar.sira: önce gelen kart önce seçilir, en çok kartlar.enCok; enAz: kartın çıkması için gereken en küçük değer (göğüsleyen: aldığı hasarın azami canına oranı). titresim: ms olarak titre, dur, titre…",
+  "kartlar": {
+    "enCok": 3,
+    "sira": ["kurtaran", "vurus", "deviren", "iyilestiren", "goguslenen"],
+    "enAz": { "vurus": 1, "deviren": 2, "iyilestiren": 1, "goguslenen": 1 }
+  },
+  "titresim": { "kritik": [40], "dusme": [70, 50, 70], "zafer": [40, 40, 40, 40, 120] }
+}

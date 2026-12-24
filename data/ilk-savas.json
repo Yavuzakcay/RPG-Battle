@@ -1,0 +1,21 @@
+{
+  "note": "Görev ILK-SAVAS: ana menüdeki 'İlk savaşını yap' eğitimi (src/app/ilkSavasKur.ts, src/app/ilkSavasAdim.ts). Hazır karakter, küçük harita, 3 zayıf düşman. `yerler`: savaşçı kimliği → altıgen (0'dan). `yara`: karakter bu kadar eksik canla başlar (bonus eylemdeki iyileştirme boşa gitmesin). `yuvalar`: kalan büyü yuvaları (yalnız 1. seviye; yuva seçimi sorulmasın). `buyu`/`bonus`: adımların önerdiği büyüler.",
+  "harita": "sehir-meydani",
+  "varyant": "gun",
+  "karakter": {
+    "name": "Asya", "raceId": "human", "classId": "cleric", "subclassId": "life-domain", "level": 5, "gender": "kadin",
+    "baseScores": { "str": 14, "dex": 10, "con": 13, "int": 8, "wis": 15, "cha": 12 },
+    "backgroundId": "acolyte", "backgroundBonuses": { "wis": 2, "cha": 1 },
+    "armorName": "Chain Mail", "shield": true, "itemNames": [], "weapons": [{ "name": "Mace" }],
+    "spellNames": ["Sacred Flame", "Guiding Bolt", "Healing Word"],
+    "skills": ["insight", "religion", "medicine", "persuasion"],
+    "featureChoices": { "cleric:divine-order": "protector" },
+    "advancements": [{ "level": 4, "featId": "ability-score-improvement", "abilities": { "wis": 2 } }]
+  },
+  "yara": 8,
+  "yuvalar": [3, 0, 0],
+  "dusmanlar": [{ "id": "goblin-minion", "adet": 1 }, { "id": "jackal", "adet": 2 }],
+  "yerler": { "pc1": [1, 3], "foe1": [4, 3], "foe2": [6, 1], "foe3": [5, 5] },
+  "buyu": "sacred-flame",
+  "bonus": "healing-word"
+}

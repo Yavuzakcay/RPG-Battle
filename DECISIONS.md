@@ -2,6 +2,53 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## YZ-ARKA-PLAN: yapay zekâ kararı arka planda (2026-12-24; kararlar birebir aynı, kural ve kayıt sürümü değişmedi)
+
+- **Neden:** Kızıl ve Ak'ın kararı karar değişmeden sınıra inmedi (YZ-HIZ). Kullanıcı kararı: süre kısalmasa da ekran donmasın.
+- **Ne yapıldı:** karar bir arka plan işçisinde (Web Worker, `src/ui/yzIsci.ts`) hesaplanır. Savaş ekranı durumun kopyasını yollar, işçi aynı motorla komutu seçer; zarlar ve sonuç yine savaş ekranında. "Düşmanı oynat", çağrı ve yoldaş turu, bağlantısı kopan oyuncunun turu bu yoldan.
+- **Önceden hesap:** sıra düşmana geçince ilk karar hemen istenir. Önceki turun zar animasyonu sürerken ya da Game Master düğmeye basmadan hazırlanır.
+- **Bu arada:** düğmede "Düşman düşünüyor…" yazar, harita ve menüler çalışır. Uzak oyuncunun komutu eskisi gibi tur bitince işlenir.
+- **Geçersiz kalan karar (kullanıcı isteği):** karar beklenirken durum değişirse (Game Master düşmanı oyundan çıkarırsa, "Teslim oldu" derse) yarım tur cevap beklenmeden bırakılır, geç gelen karar atılır, yeni durumla ve yeni sıradakiyle yeniden sorulur. Düşman daha oynamadıysa önceden hesap da yenilenir. Test `src/ui/yzArkaPlan.test.ts`, tarayıcıda `--gecersiz`; "Teslim oldu" komutu ve düğmesi ikisinde de deneniyor.
+- **Yedek yol:** işçi kurulamazsa, hata verirse ya da 30 saniyede cevap vermezse karar eskisi gibi sayfada hesaplanır. Kapatma anahtarı `data/yapay-zeka.json` `arkaPlan.acik`.
+- **Kararların aynılığı:** karar durumdan başka bir şeye bakmaz ve zar kullanmaz. Gerçek tarayıcıda Kızıl, Ak ve Altın'ın ilk üç turunda işçinin verdiği 38 karar Node'da yeniden hesaplananla birebir aynı; `src/ui/yzArkaPlan.test.ts` tur, zar ve olayların eski yolla aynı olduğunu denetler.
+- **Donma** (derlenmiş uygulama, bu makine; telefonda ölçülmedi): bir düşman turunda ekranın en uzun kesintisi Kızıl'da 391–522 → 74–109 ms, Ak'ta 268–400 → 29–136 ms, Altın'da 323–391 → 93–116 ms. Turun toplamı kısalmadı, 26–483 ms uzadı (durumun kopyalanması ve gidip gelmesi).
+- **⚠ Bedel:** savaş ekranı ilk açılınca işçi motoru ve veriyi bir kez daha indirir: sıkıştırılmış ≈1,2 MB, sonra tarayıcı önbelleğinde. Derlemenin toplam JS'i 11,4 → 17,2 MB.
+- **Kapsam dışı:** oyuncunun kendi cihazında yapay zekâya bıraktığı çağrı/yoldaş turu (`uzakTurAdimi`) hâlâ o cihazın sayfasında karar verir.
+- **Doğrulama** (birleştirmeden hemen önce, TESLIM'li güncel `birlesik` ile): typecheck; ilgili testler (`src/ui`, `src/screens`, `src/room`, `src/app`, `src/data`, `src/content` ve teslim: 259 dosya, 2025 test) yeşil; build, ana parça 492,33 kB / 500; check:harita 166/166; tarayıcı denetimi `scripts/yz-arka-plan-e2e.ts` ve `--gecersiz` (gerçek "Teslim oldu" düğmesiyle üç kez) temiz. check:ses atlandı (ilgisiz).
+
+## ILK-SAVAS: ana menüde "İlk savaşını yap" eğitimi (2026-12-24; yalnız arayüz, kural ve kayıt sürümü değişmedi)
+
+- **Kart kime çıkar:** karakteri, kayıtlı savaşı ve "görüldü" işareti olmayan oyuncuya. Eğitim bitince, atlanınca ya da ✕ ile kalkar; Ayarlar ▸ Genel ▸ "İlk savaş" her zaman açar.
+- **Savaş:** Şehir Meydanı (15×7), 5. seviye hazır Cleric, karşısında Goblin Minion ve 2 Jackal. İnisiyatifte kahraman ilk olana dek tohum denenir; savaşın kendi zarları serbest.
+- **Kadro neden bu:** 3. seviye kahraman üç Giant Rat'a karşı yapay zekâyla 20 savaşın hiçbirini kazanamadı; seçilen kadroda 20'de 20 kazandı, ortalama 5 tur. Kahraman 8 can eksik başlar, bonus eylemdeki Healing Word boşa gitmesin.
+- **Adımlar:** yürü, saldır, turu bitir, büyü yap, bonus eylem, turu bitir; sonra serbest dövüş. Saldırı ile büyü aynı eylemi harcadığı için adımlar iki tura bölündü.
+- **Takılmama:** adım sayaçla değil olay günlüğünden bulunur. Oyuncu sırayı bozarsa yapılmış adım geçilir; bu tur yapılamayan adımda "Turu bitir" parlar.
+- **Sadeleştirme:** düşman sırası kendiliğinden oynar ve yalnız izlenir. Tepki ve seçim soruları (Knocking Out, fırsat saldırısı) motorun önerisiyle geçer; oyuncunun ayarı değişmez.
+- **Kayıt yok:** savaş kaydı, karakterler, zar kilitleri, Keşif Defteri ve boss işaretleri yazılmaz; ≡ menüsünde Kaydet ve Yükle görünmez. Uçtan uca betik yerel depoyu önce ve sonra karşılaştırır.
+- **AKIN ve TESLIM ile birlikte (birleştirmede):** `egitim` ve `solo` ayrı kipler, koşulları yan yana durur. "Teslim oldu" bir Game Master aracıdır: Akın'da ve eğitimde görünmez.
+- **Doğrulama:** typecheck, ilgili 21 test dosyası (153 test), `check:harita` 166/166, uçtan uca `node scripts/ilk-savas-e2e.mjs` (masaüstü ve telefonda yalnız parlayan yere dokunarak biter), build ana parça 488,65 kB / 500 (dört iş ve AKIN birleşmiş hâlde 492,21 kB). Süre: altı adım dokunma beklemesi olmadan 18 sn; "yaklaşık 3 dakika" tahmindir. `check:ses` atlandı (ilgisiz).
+
+## SAVAS-SONU: öne çıkan kartlar ve telefonda titreşim (2026-12-24; yalnız arayüz, kural ve kayıt sürümü değişmedi)
+
+- **Kartlar:** sonuç tablosunun üstünde en çok 3 kart, yalnız partiden. Öncelik sırası: son anda kurtaran (0 HP'deki dostu ayağa kaldıran), en büyük vuruş, en çok deviren (en az 2 düşman), en çok iyileştiren, göğüsleyen (azami canı kadar hasar alıp ayakta kalan). Gerçekleşmeyen kart çıkmaz; sıra ve eşikler `data/savas-sonu.json`.
+- **Kaynak:** savaşın olay günlüğü. Kartlardaki toplamlar sonuç tablosuyla aynı hesaptan gelir.
+- **Tablo düzeltmesi:** tablo ek hasarı (Eldritch Smite, Hellish Rebuke) saymıyordu, artık sayıyor.
+- **Titreşim:** kritik vuruş, bir kahramanın 0 HP'ye düşmesi ve zafer. Aynı anda birden çoksa zafer, sonra düşme, sonra kritik. Düşmanın düşmesinde ve yenilgide titreşim yok. Yüklenen eski savaş titretmez.
+- **Ayar:** Ayarlar ▸ Animasyon ▸ Titreşim, varsayılan açık, cihazda saklanır. Hareketi azalt açıkken ve desteklemeyen cihazda (iPhone Safari dahil) sessizce atlanır.
+- **Telefonda taşma:** sonuç paneli dar ekranda önceden de iki yandan 31 px taşıyordu; ekrana sığdırıldı.
+- **Doğrulama:** typecheck, ilgili 9 test dosyası (55 test) ve `setup.test.ts` (14 test), `check:harita` 166/166, uçtan uca `node scripts/savas-sonu-e2e.mjs`, build ana parça 486,81 kB / 500. `check:ses` atlandı (ilgisiz).
+
+## TESLIM: Game Master bir düşmanı teslim olmuş sayar (2026-12-24; kural sürümü 182, kayıt sürümü 45)
+
+- **İstek:** Game Master'a düşman üzerinde onaylı "Teslim oldu" düğmesi ve "Kalan düşmanların hepsi" seçeneği. Mekanik donmasına kullanıcı onaylı istisna; ev kuralı, SRD'de yok.
+- **Teslim olan:** haritadan ve sıradan çıkar, tarafını ayakta tutmaz, yenilmiş sayılır, XP'si sayılır. Büyüleri, konsantrasyonu ve çağrıları biter. Sırası ondaysa sıra kendiliğinden geçer. Başka düşman kalmadıysa savaş kazanılır; harita hedefi varsa onun kuralı geçerli ve "düşmanı yen" hedefi teslim olanı yenilmiş sayar.
+- **Kalanlar:** zemindeki yüzeyler (yağ, alev, su) ve atılmış patlama boncuğu durur; lanet ve hastalık da kurbanda kalır.
+- **Kim teslim olmaz:** çağrılan yaratık tek başına teslim edilemez (sahibi teslim olunca kaybolur). Yapay zekâ bu komutu üretmez. Komut yalnız Game Master'da, odada oyuncudan gelirse reddedilir.
+- **Bağışla / Esir al / Öldür:** savaş kazanılınca, hizalanma açıksa ve en az bir düşman teslim olduysa yalnız Game Master'a sorulur. Bütün teslim olanlar için tek karar. Var olan hizalanma olayları kullanılır: bağışla `merhamet`, esir al `adalet`, öldür `teslim-oldurdu`; yeni olay ya da sayı yok. Etki savaşa giren ve ölmemiş parti karakterlerine yazılır. Seçilmeden çıkılırsa hiçbir şey yazılmaz.
+- **Yazıldığı yer:** karakter kaydı; odada Game Master'ın kopyası ve oradan oyuncunun cihazı. Aynı karar iki kez yazılmaz (kayıttan açılan bitmiş savaş dahil).
+- **Sürümler:** yeni komutlar `surrender`, `surrender_fate`; yeni olaylar `surrendered`, `surrender_fate`. Olay biçimi değiştiği için kayıt 45; 3–44 kayıtlar aynen açılır. 181 ve altı kural sürümünde komut reddedilir. 181 numarası CUGGUL-KAYIT'a gitti (önce birleşti).
+- **Doğrulama:** `src/battle` testlerinin tamamı (357 dosya, 5313 test), oda ve kayıt testleri, `check:harita` 166/166, uçtan uca `node scripts/teslim-e2e.mjs` (iki cihazlı odada Mercy iki tarafta 0 → 18), build ana parça 487,17 kB / 500. `check:ses` atlandı (ilgisiz).
+
 ## AKIN: Game Master'sız savaş zinciri (EN Onslaught) (2026-12-24; kural, kayıt ve oda protokolü sürümü değişmedi)
 
 - **Kullanıcı kararı:** ana menüde "Akın": 1–6 kişilik parti, üç zorluk, 5 ya da 7 savaş, son savaş boss. APK'da da açık.

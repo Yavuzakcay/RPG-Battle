@@ -197,13 +197,14 @@ export function loadEnMonsterDescriptions(): Promise<void> {
 }
 let classLoading: Promise<void> | null = null;
 export const classDataLoaded = () => classData.progression.length > 0;
-export function loadClassData(): Promise<void> {
+/** `aciklamalar: false` (Görev YZ-ARKA-PLAN, yapay zekâ işçisi): yalnız ekranda gösterilen açıklama metinleri indirilmez. */
+export function loadClassData({ aciklamalar = true }: { aciklamalar?: boolean } = {}): Promise<void> {
   classLoading ??= Promise.all([
     import('../../data/srd/progression.json'), import('../../data/class-features.json'), import('../../data/srd/feats.json'),
     import('../../data/srd/weapons.json'), import('../../data/subclasses.json'), import('../../data/spells-45.json'),
     import('../../data/items-srd.json'), import('../../data/spells-69.json'), import('../../data/karadul.json'), import('../../data/imza.json'),
-    import('../../data/spells.json'), import('../../data/buyu-betimleme.json'), import('../../data/aciklamalar-tr.json'),
-    import('../../data/aciklamalar-en.json'), import('../../data/items-katalog.json'),
+    import('../../data/spells.json'), aciklamalar ? import('../../data/buyu-betimleme.json') : null, aciklamalar ? import('../../data/aciklamalar-tr.json') : null,
+    aciklamalar ? import('../../data/aciklamalar-en.json') : null, import('../../data/items-katalog.json'),
     // Görev MC3: çoklu sınıf hesapları ve `data/cok-sinif.json` tembel parçada (ana parça sınırı); tek sınıflı yol çağırmaz.
     import('../rules/mcImpl'),
     // Görev KATALOG-GUC-TAM D: mühür taşı yuva kuralı (tembel parça).
@@ -213,13 +214,13 @@ export function loadClassData(): Promise<void> {
     setSocketImpl({ isStone: sock.isStone, socketItemNames: sock.socketItemNames });
     if (classDataLoaded()) return;
     // Kuyruk B2: büyü betimlemeleri (yalnız görünüm; ana parçaya girmez, sınıf verisiyle tembel gelir).
-    const { _aciklama: _a, ...descriptions } = bet.default as unknown as SpellDescriptions & { _aciklama?: unknown };
+    const { _aciklama: _a, ...descriptions } = (bet?.default ?? {}) as unknown as SpellDescriptions & { _aciklama?: unknown };
     Object.assign(spellDescriptions, descriptions);
     // Görev SD4: Türkçe açıklamalar (büyü, eşya, tür özelliği, sınıf/alt sınıf özelliği, Invocation).
-    const { _aciklama: _b, ...turler } = atr.default as unknown as Record<string, unknown>;
+    const { _aciklama: _b, ...turler } = (atr?.default ?? {}) as unknown as Record<string, unknown>;
     for (const k of Object.keys(trDescriptions) as AciklamaTuru[]) Object.assign(trDescriptions[k], (turler[k] ?? {}) as Record<string, string>);
     // Görev EN-ACIKLAMA: İngilizce açıklamalar (canavar hariç; o yalnız Dungeondex'te).
-    const enTurler = aen.default as unknown as Record<string, unknown>;
+    const enTurler = (aen?.default ?? {}) as unknown as Record<string, unknown>;
     for (const k of Object.keys(enDescriptions) as AciklamaTuru[]) if (k !== 'canavar') Object.assign(enDescriptions[k], (enTurler[k] ?? {}) as Record<string, string>);
     // Kuyruk 19 (görev 7): SRD'nin geri kalan eşyaları (ana parça sınırı; oluşturucu ve savaştan önce yüklenir).
     const moreItems = (isrd.default as unknown as Item[]).filter((x) => !items.some((y) => y.id === x.id));
