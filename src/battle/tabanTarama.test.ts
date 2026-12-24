@@ -28,6 +28,7 @@ const KARAR: Record<string, [number, string]> = {
   // Belirli canavara bağlı, tabanda anlamı yok
   'battle/gemImzaCore.ts': [3, 'taş ejderha imzası'],
   'battle/gemTam2Core.ts': [2, 'taş ejderha hattı'],
+  'battle/yoldas179Core.ts': [1, 'taş ejderha yoldaşı (canavar kaydı); kâğıtta anlamı yok'],
   'battle/possession.ts': [4, 'Ghost ele geçirmesi'],
   'battle/srdD3.ts': [1, 'efendi istisnası (Vampire)'],
   'battle/alarm.ts': [1, 'belirli canavar listesi'],

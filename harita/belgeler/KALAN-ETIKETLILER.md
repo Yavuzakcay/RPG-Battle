@@ -9,26 +9,26 @@ Sınıflandırma kuralları betikte (anahtar sözcük; elle not yok): **eksik** 
 
 ## Özet
 
-Toplam **364** kayıt: kısmi 222, hikâye 41, savaş dışı 101, çalışmıyor-paket 0.
+Toplam **363** kayıt: kısmi 221, hikâye 41, savaş dışı 101, çalışmıyor-paket 0.
 
 | Tür | kısmi | hikâye | savaş dışı | toplam |
 |---|---:|---:|---:|---:|
 | alt sınıf | 9 | 38 | 0 | 47 |
 | canavar eki | 18 | 0 | 0 | 18 |
-| katalog eşyası | 192 | 2 | 0 | 194 |
+| katalog eşyası | 191 | 2 | 0 | 193 |
 | sınıf | 2 | 1 | 0 | 3 |
 | SRD eşyası | 0 | 0 | 100 | 100 |
 | tür soyu | 0 | 0 | 1 | 1 |
 | yeni yaratık | 1 | 0 | 0 | 1 |
-| **toplam** | 222 | 41 | 101 | 364 |
+| **toplam** | 221 | 41 | 101 | 363 |
 
 | Taktik etki \ zorluk | kolay | orta | zor |
 |---|---:|---:|---:|
 | yüksek | 58 | 44 | 20 |
-| orta | 25 | 31 | 7 |
+| orta | 24 | 31 | 7 |
 | düşük | 9 | 25 | 145 |
 
-Neden: motor kısıtı 161, tasarım sadeleştirmesi 52, savaş dışı 151.
+Neden: motor kısıtı 160, tasarım sadeleştirmesi 52, savaş dışı 151.
 
 ## Liste (önce taktik yüksek + kolay)
 
@@ -178,7 +178,6 @@ Neden: motor kısıtı 161, tasarım sadeleştirmesi 52, savaş dışı 151.
 | orta | kolay | katalog eşyası | kısmi | Scaldstream Battleaxe: Buhar Gözü (özellik adı yalnız TR) | Buharlı Savaş Baltası: Buhar Gözü (`scaldstream-battleaxe#2`) | Buhar Gözü · kısmen çalışır (+ not) / Buhar Gözü · partly works (+ not) | Asıl metinden farkı: buhar örtüsünü 10 ft içinde gerçek görüşle deler (her türlü görüş engeli). | tasarım sadeleştirmesi |
 | orta | kolay | katalog eşyası | kısmi | Scarlet Scout Leather: Zırh ek etkisi (özellik adı yalnız TR) | Kızıl İzci Derisi: Zırh ek etkisi (`scarlet-scout-leather#1`) | Zırh ek etkisi · kısmen çalışır (+ not) / Zırh ek etkisi · partly works (+ not) | Stealth +1 ve bitki örtüsünde zorlu arazi muafiyeti yok. | motor kısıtı |
 | orta | kolay | katalog eşyası | kısmi | Sepulcher Orb: Boss Savaş Sanatı — Kara Alev Kesiği (1/UD, Eylem) (özellik adı yalnız TR) | Mezar Küresi (Nekrotik): Boss Savaş Sanatı — Kara Alev Kesiği (1/UD, Eylem) (`sepulcher-orb#1`) | Boss Savaş Sanatı — Kara Alev Kesiği (1/UD, Eylem) · kısmen çalışır (+ not) / Boss Savaş Sanatı — Kara Alev Kesiği (1/UD, Eylem) · partly works (+ not) | En yüksek can tavanı düşmez (yalnız 2 tur iyileşme kilidi). | motor kısıtı |
-| orta | kolay | katalog eşyası | kısmi | Shadowstep Cloak: Gölge Adımı (1 yük, KD) (özellik adı yalnız TR) | Gölge Yürüyüşü Pelerini: Gölge Adımı (1 yük, KD) (`shadowstep-cloak#1`) | Gölge Adımı (1 yük, KD) · kısmen çalışır (+ not) / Gölge Adımı (1 yük, KD) · partly works (+ not) | Varış altıgeninin loş olması denetlenmez. | motor kısıtı |
 | orta | kolay | katalog eşyası | kısmi | Spellblade Coat: Silah Sanatı Odağı (özellik adı yalnız TR) | Savaş Büyücüsü Cübbe Zırhı: Silah Sanatı Odağı (`spellblade-coat#1`) | Silah Sanatı Odağı · kısmen çalışır (+ not) / Silah Sanatı Odağı · partly works (+ not) | Yük harcayan silah yeteneğinin DC +1'i yok. | motor kısıtı |
 | orta | kolay | katalog eşyası | kısmi | Stoneskin Draught: Nasıl kullanılır (özellik adı yalnız TR) | Taş Deri İksiri: Nasıl kullanılır (`stoneskin-draught#0`) | Nasıl kullanılır · kısmen çalışır (+ not) / Nasıl kullanılır · partly works (+ not) | Burning motorda durum değil (yanma süren etkisi), bağışıklığı yok; geçici canın süre sonunda bitmesi motorda yok (use.effect geçici canı kalıcı verir). | motor kısıtı |
 | orta | orta | alt sınıf | kısmi | Path of Chaos: Search for Balance | Kaos Yolu: Denge Arayışı (`barbarian/kaos-yolu:denge-arayisi`) | kısmi / partial | Paket kısmi işaretli; hangi parçanın eksik olduğu pakette yazmıyor (ilkellerde kısmi alan yok, metnin bir parçası ilkellere çevrilmemiş). | motor kısıtı |

@@ -19093,8 +19093,8 @@
      {
       "ad": "Gölge Adımı (1 yük, KD)",
       "metin": "Loş veya karanlık ışık düzeyindeki bir altıgendeyken bonus eylemle 30 ft içinde görebildiğin başka bir loş/karanlık boş altıgene ışınlanırsın; varışta o tur yapacağın ilk saldırı avantajlı olur.",
-      "durum": "kismi",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): varış altıgeninin loş olması denetlenmez."
+      "durum": "calisir",
+      "not": "YAKINDA-SIFIR (kural sürümü 136) ile bağlandı; HARIS-ESYA (180+): varış altıgeni de loş ya da karanlık olmalı, parlak ışıkta güç açılmaz (yük harcanmaz)."
      }
     ],
     "riskler": "Gündüz parlak ışık altındaki haritalarda Gölge Adımı tetiklenemez; Truesight ve Blindsight görünmezliği deler.",
@@ -19149,6 +19149,46 @@
          "avantaj": true,
          "saldiri": "hepsi",
          "sure": "tur"
+        }
+       ]
+      }
+     ]
+    },
+    "s180": {
+     "ozellikler": [
+      {
+       "id": "o1",
+       "ad": "Gölge Adımı (1 yük, KD)",
+       "ilkeller": [
+        {
+         "tur": "kaynak",
+         "id": "y",
+         "sayi": 1,
+         "yenilenme": "kisa"
+        },
+        {
+         "tur": "isinlan",
+         "tetik": "bonus",
+         "mesafeFt": 30,
+         "gorus": true,
+         "kosul": [
+          "kendiLos"
+         ],
+         "kaynak": {
+          "id": "y",
+          "maliyet": 1
+         },
+         "varisLos": true
+        },
+        {
+         "tur": "sonrakiIsabet",
+         "tetik": "bonus",
+         "avantaj": true,
+         "saldiri": "hepsi",
+         "sure": "tur",
+         "kosul": [
+          "kendiLos"
+         ]
         }
        ]
       }

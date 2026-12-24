@@ -3,6 +3,7 @@
  * savaşçıda `traits` işaretiyle (veriden: `data/class-features.json` ve `data/subclasses.json` `trait`); kodda sınıf adı
  * yok. Saf; saldırı, save ve hareket kodu buradan sorar. SRD 5.2.1.
  */
+import { esya180On } from './esya180Surum';
 import { tekParca } from './elmasKabuk';
 import { karar104On } from './karar104Surum';
 import { askChoice } from '../rules/choice';
@@ -47,7 +48,8 @@ export function traitSources(state: BattleState, actor: Combatant, target: Comba
   const fx = actor.effects ?? [];
   if (fx.some((e) => e.bloodiedAdv?.attack) && actor.hp <= actor.maxHp / 2) out.push({ effect: 'advantage', reason: 'Bloodied Fury' });
   else if (fx.some((e) => (Array.isArray(e.bloodFrenzy) ? e.bloodFrenzy.some((a) => opts.attack?.startsWith(a)) : e.bloodFrenzy)) && target.hp < target.maxHp) out.push({ effect: 'advantage', reason: 'Blood Frenzy' });
-  else if (fx.some((e) => e.attackAdv)) out.push({ effect: 'advantage', reason: 'War Cry' });
+  // Görev HARIS-ESYA (180+): paket/eşya etkisinde neden etkinin kendi adı (Gambler's Edge Ring); canavarınki aynen.
+  else if (fx.some((e) => e.attackAdv)) out.push({ effect: 'advantage', reason: (esya180On(state) && fx.find((e) => e.attackAdv && e.id.startsWith('pk:'))?.name) || 'War Cry' });
   else if (actor.authorityAdv) out.push({ effect: 'advantage', reason: 'Aura of Authority' });
   return out;
 }
