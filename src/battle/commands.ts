@@ -117,6 +117,7 @@ import { evergreenEvents, executeWildResurgence, executeWildShape, shapeCleanup 
 import { executePossessionLeave, executeSetupWard, hallowSyncEvents, possessionCleanup, possessionCommandProblem, setupWardOf, wardTeleportEvents } from './possession';
 import { executeMindJump, executeMindReturn, mindOpeningEvents, zihinCleanup, zihinCommandProblem, zihinGate } from './zihinAtlama';
 import { yeniImzaStartEvents } from './yeniImza';
+import './cuggul';
 import { yakindaOn } from './yakindaSurum';
 import { zihinHitReset } from './zihinCore';
 import { yukKorumaEvents } from './yukKoruma';

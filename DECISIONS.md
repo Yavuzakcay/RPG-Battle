@@ -13,6 +13,23 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Savaşa giren nesneler:** öneri nesne gerektiriyorsa (sandık, kitap, anahtar) yalnız öneri seçilince haritaya eklenir.
 - **Zorluk (5. seviye standart parti, 2 Bandit Captain + 4 Bandit):** masumlar savaştan uzaktayken Taverna 12/12, Şehir Meydanı 12/12 parti; masumlar ortadayken 4/12 ve 7/10. Patika ve Kanyon Nehri 10/10. Diğer haritaların zorluğu ölçülmedi.
 - **Doğrulama:** typecheck ve build temiz (ana parça 486,8 kB / 500 kB), ilgili testler geçti. `check:harita` 166/166 (92 v1, 74 v2). Uçtan uca `node scripts/harita-hedef-e2e.mjs` geçti. `check:ses` atlandı (ilgisiz).
+## CUGGUL-KAYIT: 36 savaşabilir Cuggul, saldırmayan davranış (2026-12-24; kural sürümü 181, kayıt sürümü 44 aynı)
+
+- **Kayıtlar (kullanıcı kararı):** 9 kabile × 4 hâl; Filiz CR 1, Yetişkin 4, Yaşlı 9, Ulu 15. Yaşlı 1, Ulu 2 Legendary Resistance; yalnız Ulu'nun efsanevi eylemi var. Hepsi Poison ve Poisoned bağışık, Tremorsense'li. Nur da kayıtlı; eski "Nur'un kaydı yok" kararı ve SRD tabanlı 32 kayıtlık öneri düştü.
+- **Davranış (kullanıcı kararı):** saldırmaz, 30 ft içindeki düşmandan uzaklaşır; hasar alınca ya da sıkışınca ağındaki kabiledaşlarıyla birlikte savunmaya geçer. Kural yapay zekânındır; elle oynatan Game Master'ı zorlamaz.
+- **Benim seçimlerim ⚠:** ağ 30 ft'lik halkalarla zincirlenir; uyanan ağ yeniden sakinleşmez; tek vuruşta düşen Cuggul da ağını uyandırır; sakinken fırsat saldırısı ve efsanevi eylem yok; kabilelerin spor etkileri. Tam liste `harita/belgeler/CUGGUL-KAYIT.md`.
+- **Kök Cuggulu (kullanıcı kararı):** uzaklaşmaz, yerini tutar. 15 ft'ine giren düşmana yerinden saldırır; düşman çıkınca kovalamaz, bırakır. Benim seçimlerim ⚠: çıkana fırsat saldırısı yok, ağa katılmaz, uzaktan vurulunca da yerinde kalır.
+- **Sürüm 181:** 177–180 bu iş sürerken başka işlere gitti. Cuggul bulunmayan savaş 180 ile aynı (dört senaryo, iki ızgara).
+- **Ölçüm (ayar yok, `harita/belgeler/DENGE.md`):** yetişkin üçlüsü %91–100, ulu %84–100 parti galibiyeti. Ulu Nur %12: neden Beyaz Şehir Kapısı haritası, aynı kayıt Çöl'de %97.
+- **⚠ Açık konu (`DENGE.md`; kullanıcı kararıyla şimdi düzeltilmedi):** Mezar Labirenti'nde partinin yapay zekâsı bekleyen düşmana yetişemiyor, iki yol arasında gidip geliyor. Cuggul kuralından değil.
+- **Üretici düzeltmesi:** `npm run dd-gorsel` canavarları iki kez sayıyor ve Dungeondex'te gizli iki varyantı ekliyordu; kimlik artık tekil.
+- **Doğrulama:** typecheck, dokunulan alanların testleri (583), build (ana parça 486,91 kB / 500). check:harita ve check:ses atlandı (ilgisiz). Tam `npm test` çalıştırılmadı.
+## FUZYON-KOSULLU-HASAR: üç füzyon kartında koşullu hasar yazar (2026-12-24; yalnız metin, kural ve kayıt sürümü değişmedi)
+
+- **Eksik:** motor bu üç saldırıda koşul tutunca hasar zarını değiştiriyordu, kartın hasar satırı yazmıyordu: Sky Jackal Beak (hedef Bloodied ise 1d8 + 2), Reachhorse Ram (20+ ft hücumda 2d8 + 2), Hornfang Ram (20+ ft hücumda 1d4).
+- **Düzeltme:** `scripts/fuzyon-canavarlar.ts` koşullu hasarı (`riders.replace`) TR ve EN açıklamaya ve kaydın `damage` metnine yazar. Zar motorun okuduğu kayıttan gelir, metinde elle sayı yok. Metni olmayan yeni koşulda üretici uyarır, test kırmızı yanar (`src/battle/fuzyonGostermelik.test.ts`).
+- **Veri:** yalnız 9 metin satırı değişti; diğer füzyonların hücum eki kartta zaten yazıyordu.
+- **Doğrulama:** typecheck, ilgili 12 test dosyası (125 test), build (ana parça 486,82 kB / 500); üç kart tarayıcıda TR ve EN açıldı. `check:harita` ve `check:ses` atlandı (ilgisiz).
 
 ## ATALET-AYAR: Atalet'in can eki −165 → −25 (2026-12-24; yalnız ayar, kural ve kayıt sürümü değişmedi)
 
