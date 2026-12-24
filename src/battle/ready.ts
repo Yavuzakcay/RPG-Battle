@@ -19,7 +19,7 @@ import { cunningProblem } from './classTraits';
 import { spells } from '../data';
 import hazirla from '../../data/hazirla.json';
 import { distance, isInside, sameHex, type Offset } from '../rules/hex';
-import { askReaction, type ReactionOption } from '../rules/reactionChoice';
+import { askReaction, firstAnswer, type ReactionOption } from '../rules/reactionChoice';
 import { isIncapacitated } from '../rules/conditions';
 import { genel96On } from './genel96Surum';
 import type { Rng } from '../rules/dice';
@@ -243,14 +243,25 @@ function helpChoices(state: BattleState, c: Combatant): Array<{ id: string; labe
     .map((t) => ({ id: t.id, label: t.name }));
 }
 
-function spellChoices(state: BattleState, c: Combatant): Array<{ id: string; label: string }> {
+type Secim = NonNullable<ReactionOption['choices']>[number];
+/** Görev BAGISIK-TEPKI-2 (184+): salınan büyü yalnız bağışık yaratığa değiyorsa onun bağışıklık seviyesi (süzülmüş kuru çalıştırmadan). */
+function bosaSalma(c: Combatant, events: BattleEvent[]): number | undefined {
+  const bagisik = events.filter((e): e is Extract<BattleEvent, { type: 'spell_immune' }> => e.type === 'spell_immune');
+  if (!bagisik.length || events.some((e) => e.type === 'zone_created')) return undefined;
+  const disi = new Set([c.id, ...bagisik.map((e) => e.targetId)]);
+  return events.some((e) => { const t = (e as { targetId?: unknown }).targetId; return typeof t === 'string' && !disi.has(t); }) ? undefined : bagisik[0]!.immuneTo;
+}
+
+function spellChoices(state: BattleState, c: Combatant): Secim[] {
   if (!moduleSlots.readyCast) return [];
   const cands = ['-', ...Object.values(state.combatants).filter((t) => t.pos && t.hp > 0 && !t.summon?.gone && !t.offFloor).map((t) => t.id)];
-  const out: Array<{ id: string; label: string }> = [];
+  const out: Secim[] = [];
   const sim = withHeldSlot(state, c);
   for (const id of cands) {
     const r = moduleSlots.readyCast(sim, spellCmd(sim, sim.combatants[c.id] as Combatant, id), DRY);
-    if (r.ok) out.push({ id, label: id === '-' ? (c.readied?.response as { spellName: string }).spellName : (state.combatants[id] as Combatant).name });
+    if (!r.ok) continue;
+    const bagisik = bosaSalma(c, r.events);
+    out.push({ id, label: id === '-' ? (c.readied?.response as { spellName: string }).spellName : (state.combatants[id] as Combatant).name, ...(bagisik !== undefined ? { bagisik } : {}) });
   }
   // Hedefsiz yapılabiliyorsa yaratık seçimi gerekmez.
   return out.some((x) => x.id === '-') ? out.filter((x) => x.id === '-') : out;
@@ -261,7 +272,7 @@ function release(state: BattleState, c: Combatant, ev: Trigger, rng: Rng): Battl
   const r = c.readied as ReadiedAction;
   const t = readyTrigger(r.trigger) as ReadyTriggerDef;
   const src = state.combatants[ev.sourceId] as Combatant;
-  let choices: Array<{ id: string; label: string }> | undefined;
+  let choices: Secim[] | undefined;
   if (r.response.kind === 'attack') {
     choices = attackTargets(state, c, src.id).map((x) => ({ id: x.id, label: x.name }));
     if (!choices.length) return [];
@@ -282,7 +293,7 @@ function release(state: BattleState, c: Combatant, ev: Trigger, rng: Rng): Battl
   const option: ReactionOption = { id: 'ready', name: `Hazırla: ${responseLabel(r.response)}`, ...(choices ? { choices } : {}) };
   const answer = askReaction(rng, {
     reactorId: c.id, trigger: 'ready', sourceId: src.id, info: { label: t.ad.tr }, options: [option],
-    suggested: { option: 'ready', ...(choices ? { choice: (choices[0] as { id: string }).id } : {}) },
+    suggested: firstAnswer(option),
   });
   if (!answer) return [];
   const head: BattleEvent[] = [

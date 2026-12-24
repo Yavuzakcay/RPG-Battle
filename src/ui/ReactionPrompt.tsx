@@ -39,8 +39,17 @@ export function reactionAskText(req: ReactionRequest, state: BattleState): { tit
   return { title: req.trigger === 'choice' ? R.choiceTitle(n(req.reactorId)) : req.trigger === 'ready' ? R.readyTitle(n(req.reactorId)) : R.title(n(req.reactorId)), line: line ?? '' };
 }
 
-/** Düğmeler: seçimsiz seçenek bir düğme, seçimli seçenekte her seçim bir düğme (slot seviyesi ya da hedef adı). */
-export function reactionButtons(req: ReactionRequest): Array<{ key: string; label: string; answer: ReactionAnswer; suggested: boolean }> {
+/** Görev BAGISIK-TEPKI-2: hedefin bağışık olduğu seçenek varsa istemdeki not (yoksa null). */
+export function reactionImmuneNote(req: ReactionRequest): string | null {
+  const n = req.options.flatMap((o) => [o.bagisik, ...(o.choices ?? []).map((c) => c.bagisik)]).find((x) => x !== undefined);
+  return n === undefined ? null : t().battle.reactionImmune.note(n);
+}
+
+/**
+ * Düğmeler: seçimsiz seçenek bir düğme, seçimli seçenekte her seçim bir düğme (slot seviyesi ya da hedef adı). `kapali`: hedef bu
+ * büyüye bağışık, basılamaz (tepki ve slot boşa gitmesin).
+ */
+export function reactionButtons(req: ReactionRequest): Array<{ key: string; label: string; answer: ReactionAnswer; suggested: boolean; kapali?: boolean }> {
   const R = t().reactions;
   const same = (a: ReactionAnswer) => !!req.suggested && !!a && a.option === req.suggested.option && a.choice === req.suggested.choice;
   return req.options.flatMap((o) => (o.choices?.length
@@ -48,9 +57,9 @@ export function reactionButtons(req: ReactionRequest): Array<{ key: string; labe
       const answer = { option: o.id, choice: c.id };
       const label = /^\d+$/.test(c.id) && c.label === c.id ? `${o.name} — ${R.slot(Number(c.id))}`
         : `${o.name} — ${c.label === c.id && R.choice[c.id] ? R.choice[c.id] : c.label}`;
-      return { key: `${o.id}:${c.id}`, label, answer, suggested: same(answer) };
+      return { key: `${o.id}:${c.id}`, label, answer, suggested: same(answer), ...(o.bagisik !== undefined || c.bagisik !== undefined ? { kapali: true } : {}) };
     })
-    : [{ key: o.id, label: o.name, answer: { option: o.id }, suggested: same({ option: o.id }) }]));
+    : [{ key: o.id, label: o.name, answer: { option: o.id }, suggested: same({ option: o.id }), ...(o.bagisik !== undefined ? { kapali: true } : {}) }]));
 }
 
 export function ReactionPrompt(props: { request: ReactionRequest; state: BattleState; onAnswer: (a: ReactionAnswer) => void; /** Görev ODA-2: ek not. */ note?: string }) {
@@ -60,20 +69,23 @@ export function ReactionPrompt(props: { request: ReactionRequest; state: BattleS
   // Her istek ayrı bir bileşen (çağıran `key` verir); açılınca ilk düğmeye odaklanır.
   useEffect(() => { first.current?.focus(); }, []);
   const buttons = reactionButtons(props.request);
+  const ilk = buttons.findIndex((b) => !b.kapali);
+  const bagisik = reactionImmuneNote(props.request);
   return (
     <div className="dice-prompt-backdrop">
       <div className="dice-prompt reaction-prompt" role="dialog" aria-modal="true" aria-label={text.title}>
         <strong>{text.title}</strong>
         <small>{text.line}</small>
         {props.note && <small className="dice-remote-note" role="status">{props.note}</small>}
+        {bagisik && <small className="dice-remote-note" role="note" data-testid="tepki-bagisik">{bagisik}</small>}
         <div className="dice-actions reaction-actions">
           {buttons.map((b, i) => (
-            <button key={b.key} ref={i === 0 ? first : undefined} type="button" className={b.suggested ? 'cta' : undefined}
+            <button key={b.key} ref={i === ilk ? first : undefined} type="button" className={b.suggested ? 'cta' : undefined} disabled={b.kapali}
               onClick={() => props.onAnswer(b.answer)}>
-              {b.label}{b.suggested ? ` (${R.suggested})` : ''}
+              {b.label}{b.suggested ? ` (${R.suggested})` : b.kapali ? ` — ${t().battle.reactionImmune.tag}` : ''}
             </button>
           ))}
-          <button type="button" className="ghost" onClick={() => props.onAnswer(null)}>{props.request.trigger === 'choice' ? R.noChoice : R.no}</button>
+          <button type="button" ref={ilk < 0 ? first : undefined} className="ghost" onClick={() => props.onAnswer(null)}>{props.request.trigger === 'choice' ? R.noChoice : R.no}</button>
         </div>
       </div>
     </div>
