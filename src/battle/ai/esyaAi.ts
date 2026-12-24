@@ -102,6 +102,8 @@ export function esyaYerKarari(state: BattleState, actor: Combatant, now: Command
   const hedefler = foes.slice(0, E.hedefAday);
   const menzilFt = Math.max(5, ...actor.weaponOptions.filter((o) => !o.spell).map((o) => (o.ranged ? o.range?.[0] ?? 0 : o.reachFt ?? 5)));
   const esik = vurus(state, actor, hedefler, x) * E.oran;
+  // Üst sınır: avantajlı (en çok %99,75 isabet) ve Sneak Attack'lı en güçlü silah da eşiği geçemiyorsa hiçbir yer geçemez; aranmaz.
+  if (esik > 0.9975 * (Math.max(0, ...actor.weaponOptions.filter((o) => !o.spell).map(x.ort)) + actor.sneakAttackDice * 3.5)) return null;
   /** Yürünebilen yerlerden vuruşun iyi olduğu en ucuz yer. */
   const yuruyus = (s: BattleState, a: Combatant, kime: Combatant[]): { v: number; yer: Yer } | null => {
     let en: { v: number; yer: Yer } | null = null;
