@@ -325,18 +325,36 @@ function lineOfFireOf(state: BattleState, attacker: Combatant, target: Combatant
 function lineOfFireRaw(state: BattleState, attacker: Combatant, target: Combatant): LineOfFire {
   if (!state.map || !attacker.pos) return { blocked: false, cover: 0 };
   if (!isMultiHex(state, attacker) && !isMultiHex(state, target)) return coverFrom(state, attacker.pos, target, [attacker.id], attacker);
+  return govdeHatti(state, attacker, target, [attacker.id]);
+}
+
+/** Kuyruk 43: çok altıgenli gövdelerde saldıran için en iyi altıgen çifti (her gövdeden karşı tarafa en yakın 7 altıgen). */
+function govdeHatti(state: BattleState, attacker: Combatant, target: Combatant, ignore: string[], bellek?: Map<string, LineOfFire>): LineOfFire {
   const ends = endsOf(state, attacker, target);
-  // Kuyruk 43: çok altıgenli gövdelerde saldıran için en iyi altıgen çifti (her gövdeden karşı tarafa en yakın 7 altıgen).
   const near = (body: Offset[], other: Offset) => [...body].sort((x, y) => distance(x, other) - distance(y, other)).slice(0, 7);
   let best: LineOfFire | null = null;
   for (const a of near(bodyOf(state, attacker), target.pos as Offset)) {
-    for (const t of near(bodyOf(state, target), attacker.pos)) {
-      const r = coverBetween(state, a, t, target, [attacker.id], ends);
+    for (const t of near(bodyOf(state, target), attacker.pos as Offset)) {
+      const k = bellek ? `${attacker.id}|${a.col},${a.row}|${t.col},${t.row}` : '';
+      let r = bellek?.get(k);
+      if (!r) { r = coverBetween(state, a, t, target, ignore, ends); bellek?.set(k, r); }
       best = best ? better(best, r) : r;
       if (!best.blocked && best.cover === 0) return best;
     }
   }
   return best ?? { blocked: false, cover: 0 };
+}
+
+/**
+ * Görev SIPER-GIZLEN: gözcü ile hedef arasında yalnız arazinin (zemin, nesne, kaya basamağı) verdiği siper ve görüş kesilmesi.
+ * Araya giren yaratık ve büyünün/auranın verdiği yarım siper sayılmaz: arkasında gizlenilmez (SRD: yalnız Naturally Stealthy).
+ * `bellek`: aynı hedef birçok altıgende sorulurken (arayüzde bütün harita) altıgen çiftleri bir kez hesaplanır; yalnız yerdeki
+ * hedefte (irtifalı hat duruş yüzeyine de bakar).
+ */
+export function araziSiperi(state: BattleState, gozcu: Combatant, hedef: Combatant, bellek?: Map<string, LineOfFire>): LineOfFire {
+  if (insideBlocks(gozcu, hedef)) return { blocked: true, blockedBy: 'mide', cover: 0 };
+  if (!state.map || !gozcu.pos || !hedef.pos) return { blocked: false, cover: 0 };
+  return govdeHatti(state, gozcu, hedef, Object.keys(state.combatants), hedef.altitudeFt ? undefined : bellek);
 }
 
 /** Bir altıgenden hedefin bir altıgenine görüş ve siper (iki yan denenir). */

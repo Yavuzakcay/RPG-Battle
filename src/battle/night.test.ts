@@ -68,7 +68,9 @@ describe('pasif Algı ve bitişikteki düşman', () => {
     expect(z.find((x) => x.hex.col === 3 && x.hex.row === 3)?.ok).toBe(false);
     expect(hideInfo(s, s.combatants.A, o(3, 3))).toBe('Saklanılabilir: hayır (W hemen yanında, seni görüyor)');
     const volcano = field({ id: 'volkan' }, [A(), W()], { A: o(3, 3), W: o(12, 3) }, board('.'));
-    expect(hideInfo(volcano, volcano.combatants.A, o(3, 3))).toBe('Saklanılabilir: hayır (Açık zemin: örtü yok)');
+    // SIPER-GIZLEN (188+): neden zemin değil, seni siper olmadan gören düşman.
+    expect(hideInfo({ ...volcano, kuralSurumu: 187 }, volcano.combatants.A, o(3, 3))).toBe('Saklanılabilir: hayır (Açık zemin: örtü yok)');
+    expect(hideInfo(volcano, volcano.combatants.A, o(3, 3))).toBe('Saklanılabilir: hayır (W seni görüyor, arada siper yok)');
     const bush = field({ id: 'orman' }, [A(), W()], { A: o(3, 3), W: o(12, 3) }, board('.', [[o(6, 3), 'g']]));
     expect(hideInfo(bush, bush.combatants.A, o(6, 3))).toMatch(/^Saklanılabilir: evet \(çalılık, sazlık \+2\)/);
   });
@@ -77,8 +79,10 @@ describe('pasif Algı ve bitişikteki düşman', () => {
 describe('gece', () => {
   // KARAR101 (101+): `nightVision` yeni savaşta varsayılan açık (görmeyen gözcü hiç görmez); bu testler gece gizlenme kuralını
   // SRD görüş kuralı kapalıyken sınar (Game Master anahtarı).
+  // SIPER-GIZLEN (188+): gözcü yönünde yarım siper (yıkık sütun); 50. sürümün yeri bitişik ağaç. Gece kuralı ikisinde de aynı.
+  const siperli = board('.', [[o(3, 3), 'a'], [o(5, 2), 'k'], [o(5, 3), 'k'], [o(5, 4), 'k']]);
   const night = (p: Partial<Combatant> = {}) =>
-    field({ id: 'orman', variantId: 'gece', ruleToggles: { nightVision: false } }, [A(), W(p)], { A: o(4, 3), W: o(9, 3) }, board('.', [[o(3, 3), 'a']]));
+    field({ id: 'orman', variantId: 'gece', ruleToggles: { nightVision: false } }, [A(), W(p)], { A: o(4, 3), W: o(9, 3) }, siperli);
   it('Orman gece varyantı: aynı zemin, gece kuralı, ay ışıklı iki açıklık', () => {
     const m = getMap('orman');
     expect(m.variants.map((v) => v.id)).toEqual(['orman', 'gece']);
@@ -101,9 +105,9 @@ describe('gece', () => {
     expect(r.events[0]).toMatchObject({ mode: 'advantage', natural: 12, total: 15, dc: 15, success: true });
   });
   it('ışıklı altıgen gündüz gibi; gündüz varyantında gece etkisi yok', () => {
-    const lit = field({ id: 'orman', variantId: 'gece' }, [A(), W()], { A: o(0, 3), W: o(9, 3) }, board('.', [[o(0, 2), 'a']]));
+    const lit = field({ id: 'orman', variantId: 'gece' }, [A(), W()], { A: o(0, 3), W: o(9, 3) }, board('.', [[o(1, 1), 'k'], [o(1, 2), 'k'], [o(1, 3), 'k']]));
     expect(hideCheck(lit, lit.combatants.A as Combatant)).toMatchObject({ dc: 18, advantage: false });
-    const day = field({ id: 'orman' }, [A(), W()], { A: o(4, 3), W: o(9, 3) }, board('.', [[o(3, 3), 'a']]));
+    const day = field({ id: 'orman' }, [A(), W()], { A: o(4, 3), W: o(9, 3) }, siperli);
     expect(hideCheck(day, day.combatants.A as Combatant)).toMatchObject({ dc: 18, advantage: false, unlit: false });
   });
   it('Şehir meydanı gece: ışıklar gece kuralında; isteğe bağlı karanlık aynı ışıkları kullanır (tekrar yok)', () => {
