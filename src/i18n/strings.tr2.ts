@@ -308,7 +308,7 @@ export const TR_EXTRA = {
     map: 'Harita', variant: 'Varyant', darkness: 'Karanlık', objective: 'Masumları koru',
     mapGroups: { classic: 'Klasik haritalar', wide: 'Geniş haritalar', sefer: 'Volkan Serüveni' },
     // Kuyruk 21 D4: harita seçicinin bölge grupları (harita/_ortak/harita-bolgeleri.json kimlikleri).
-    regions: { bataklik: 'Bataklık', buzul: 'Buzul', col: 'Çöl', dag: 'Dağ', deniz: 'Deniz', kale: 'Kale', orman: 'Orman', sehir: 'Şehir', yeralti: 'Yeraltı', volkan: 'Volkan', derinlikler: 'Derinlikler', yerlesim: 'Yerleşimler', vitrin: 'Test ve vitrin' } as Record<string, string>,
+    regions: { bataklik: 'Bataklık', buzul: 'Buzul', col: 'Çöl', dag: 'Dağ', deniz: 'Deniz', kale: 'Kale', orman: 'Orman', sehir: 'Şehir', yeralti: 'Yeraltı', volkan: 'Volkan', derinlikler: 'Derinlikler', yerlesim: 'Yerleşimler', malek: 'Kara Malek Krateri', vitrin: 'Test ve vitrin' } as Record<string, string>,
     region: 'Bölge', day: 'Gündüz', night: 'Gece', dayNight: 'Gündüz / Gece',
     mapSize: (c: number, r: number) => `${c}×${r} altıgen; ekran bir bölümünü gösterir, kalanı kaydırılır.`,
     /** Görev H2: geniş haritaların adı ve açıklaması (veri adı yerine bu kullanılır). */
@@ -318,6 +318,8 @@ export const TR_EXTRA = {
       'col': { name: 'Çöl', desc: 'Kum tepeleri ve kayalar arasında açık arazi.' },
       'col-ejder-mezari': { name: 'Ejder Mezarı', desc: 'Dev ejderha kemiklerinin yattığı açık çöl; Gargantuan yaratıklara yer var.' },
       'orman-aciklik': { name: 'Kadim Açıklık', desc: 'Yaşlı ağaçların çevrelediği geniş orman açıklığı; Gargantuan yaratıklara yer var.' },
+      'malek-kizil': { name: 'Savaş Dökümhanesi', desc: 'Erimiş metal kanalını üç köprü aşar; motorlar ve ocak tam engel, varil ve sandıklar siper.' },
+      'malek-kara': { name: 'Çekirdek Taht', desc: 'Yanan çekirdeğin önünde yükselen taht, çevresinde yuvarlak platform; korkuluğun dışı uçurum, konsollar siper.' },
       'derinlikler-buyuk-magara': { name: 'Büyük Mağara', desc: 'Karanlık, 60 ft tavanlı geniş mağara; Gargantuan yaratıklara yer var.' },
       'dag': { name: 'Dağ', desc: 'İki plato arasında kayalık bir zirve ve yamaçları; plato önündeki kayalık geçilmez.' },
       'ada': { name: 'Ada', desc: 'İki kayalık kıyı arasında sığ su ve uzakta derin deniz.' },

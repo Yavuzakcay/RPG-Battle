@@ -1144,7 +1144,7 @@ export const en: Strings = {
     blocked: { dead: 'dead', down: '0 HP, must rest' } as Record<string, string>,
     map: 'Map', variant: 'Variant', darkness: 'Darkness', objective: 'Protect the civilians',
     mapGroups: { classic: 'Classic maps', wide: 'Wide maps', sefer: 'Volcano Adventure' },
-    regions: { bataklik: 'Swamp', buzul: 'Glacier', col: 'Desert', dag: 'Mountain', deniz: 'Sea', kale: 'Castle', orman: 'Forest', sehir: 'City', yeralti: 'Underground', volkan: 'Volcano', derinlikler: 'The Depths', yerlesim: 'Settlements', vitrin: 'Test and showcase' } as Record<string, string>,
+    regions: { bataklik: 'Swamp', buzul: 'Glacier', col: 'Desert', dag: 'Mountain', deniz: 'Sea', kale: 'Castle', orman: 'Forest', sehir: 'City', yeralti: 'Underground', volkan: 'Volcano', derinlikler: 'The Depths', yerlesim: 'Settlements', malek: 'Kara Malek Crater', vitrin: 'Test and showcase' } as Record<string, string>,
     region: 'Region', day: 'Day', night: 'Night', dayNight: 'Day / Night',
     mapSize: (c: number, r: number) => `${c}×${r} hexes; the screen shows part of it, scroll for the rest.`,
     mapInfo: {
@@ -1153,6 +1153,8 @@ export const en: Strings = {
       'col': { name: 'Desert', desc: 'Open ground among dunes and rocks.' },
       'col-ejder-mezari': { name: 'Dragon Graveyard', desc: 'Open desert strewn with giant dragon bones; there is room for Gargantuan creatures.' },
       'orman-aciklik': { name: 'Ancient Clearing', desc: 'A wide forest clearing ringed by old trees; there is room for Gargantuan creatures.' },
+      'malek-kizil': { name: 'War Foundry', desc: 'Three bridges cross the channel of molten metal; engines and the furnace block completely, barrels and crates give cover.' },
+      'malek-kara': { name: 'Core Throne', desc: 'A raised throne before the burning core, on a round platform; beyond the railing is a chasm, consoles give cover.' },
       'derinlikler-buyuk-magara': { name: 'Great Cave', desc: 'A vast dark cave with a 60 ft ceiling; there is room for Gargantuan creatures.' },
       'dag': { name: 'Mountain', desc: 'A rocky peak and its slopes between two plateaus; the rock band in front of the plateaus is impassable.' },
       'ada': { name: 'Island', desc: 'Shallow water between two rocky shores, with deep sea farther out.' },

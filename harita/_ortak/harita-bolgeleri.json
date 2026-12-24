@@ -77,7 +77,8 @@
       ],
       "aciklama": "Kuyruk 34a: yerleşim savaş haritaları (Kral Kalesi önü, avlusu ve taht salonu; kasaba hanı; Saf Kent dış kapısı ve saray avlusu). 21×11 (taht salonu 15×7, tek iç mekân), gündüz ve gece. Serüven yerleşim düğümleri K34b'de bağlanacak."
     },
-    { "id": "hapishane", "ad": "Hapishane Adası", "aciklama": "Kuyruk 36: Hapishane Adası (Serüven, Büyük suç zinciri): Hücre Platformu, Dış Halka, Müdür Kulesi, İskele. 21×11, tek loş varyant (mavi fenerli karanlık); seçicide gizli. Görseller harita/hapishane/gorsel/; zemin görsellerden okundu." }
+    { "id": "hapishane", "ad": "Hapishane Adası", "aciklama": "Kuyruk 36: Hapishane Adası (Serüven, Büyük suç zinciri): Hücre Platformu, Dış Halka, Müdür Kulesi, İskele. 21×11, tek loş varyant (mavi fenerli karanlık); seçicide gizli. Görseller harita/hapishane/gorsel/; zemin görsellerden okundu." },
+    { "id": "malek", "ad": "Kara Malek Krateri", "aciklama": "Görev MALEK-HARITA-V2: Kara Malek'in yedi hâlinin savaş haritaları (yalnız v2, 35×18, hexFeet 3, tek aydınlık varyant). Kimlik = Malek'in kâğıt kimliği (malek-<hâl>). Görseller depo dışı assets-ham/harita-v2/malek/." }
   ],
   "sahneler": [
     {

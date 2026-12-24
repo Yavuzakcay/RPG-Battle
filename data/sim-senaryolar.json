@@ -2118,6 +2118,57 @@
      "ancient-bronze-dragon": 1
     }
    }
+  },
+  {
+   "id": "krater-kizil",
+   "name": "Kara Malek Krateri — Savaş Dökümhanesi",
+   "map": {
+    "mapId": "malek-kizil",
+    "variantId": "gunduz"
+   },
+   "enemies": {
+    "1": {
+     "scout": 2,
+     "cultist": 3,
+     "magma-mephit": 2
+    },
+    "3": {
+     "scout": 3,
+     "cultist": 1,
+     "magma-mephit": 1
+    },
+    "5": {
+     "scout": 4,
+     "cultist-fanatic": 2,
+     "magmin": 1,
+     "priest": 1
+    }
+   }
+  },
+  {
+   "id": "krater-kara",
+   "name": "Kara Malek Krateri — Çekirdek Taht",
+   "map": {
+    "mapId": "malek-kara",
+    "variantId": "gunduz"
+   },
+   "enemies": {
+    "1": {
+     "cultist": 4,
+     "skeleton": 2,
+     "magma-mephit": 1
+    },
+    "3": {
+     "cultist": 4,
+     "skeleton": 2,
+     "cultist-fanatic": 2
+    },
+    "5": {
+     "cultist": 4,
+     "skeleton": 3,
+     "cultist-fanatic": 2
+    }
+   }
   }
  ]
 }

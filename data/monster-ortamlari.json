@@ -183,7 +183,9 @@
    "derinlikler-mezar-labirenti",
    "derinlikler-mantar-magarasi",
    "orman-heykel-magarasi",
-   "yeralti-nehri"
+   "yeralti-nehri",
+   "malek-kizil",
+   "malek-kara"
   ],
   "ad": "Giant Fire Beetle",
   "crSayi": 0
@@ -249,7 +251,8 @@
    "hapishane-hucre-platformu",
    "hapishane-mudur-kulesi",
    "hapishane-iskele",
-   "taverna"
+   "taverna",
+   "malek-kara"
   ],
   "ad": "Homunculus",
   "crSayi": 0
@@ -303,7 +306,9 @@
    "derinlikler-mezar-labirenti",
    "derinlikler-mantar-magarasi",
    "orman-heykel-magarasi",
-   "yeralti-nehri"
+   "yeralti-nehri",
+   "malek-kizil",
+   "malek-kara"
   ],
   "ad": "Lemure",
   "crSayi": 0
@@ -607,7 +612,9 @@
    "derinlikler-mezar-labirenti",
    "derinlikler-mantar-magarasi",
    "orman-heykel-magarasi",
-   "yeralti-nehri"
+   "yeralti-nehri",
+   "malek-kizil",
+   "malek-kara"
   ],
   "ad": "Cultist",
   "crSayi": 0.125
@@ -759,7 +766,9 @@
    "derinlikler-mezar-labirenti",
    "derinlikler-mantar-magarasi",
    "orman-heykel-magarasi",
-   "yeralti-nehri"
+   "yeralti-nehri",
+   "malek-kizil",
+   "malek-kara"
   ],
   "ad": "Kobold Warrior",
   "crSayi": 0.125
@@ -991,7 +1000,9 @@
    "hapishane-dis-halka",
    "hapishane-hucre-platformu",
    "hapishane-mudur-kulesi",
-   "hapishane-iskele"
+   "hapishane-iskele",
+   "malek-kizil",
+   "malek-kara"
   ],
   "ad": "Animated Flying Sword",
   "crSayi": 0.25
@@ -1093,7 +1104,9 @@
    "isinlanma-salonu",
    "lav-tapinagi",
    "kanyon-koprusu",
-   "volkanik-demirhane"
+   "volkanik-demirhane",
+   "malek-kizil",
+   "malek-kara"
   ],
   "ad": "Dretch",
   "crSayi": 0.25
@@ -1458,7 +1471,9 @@
    "orman-oduncu-kampi",
    "orman-ork-kampi",
    "orman-heykel-magarasi",
-   "yeralti-nehri"
+   "yeralti-nehri",
+   "malek-kizil",
+   "malek-kara"
   ],
   "ad": "Skeleton",
   "crSayi": 0.25
@@ -1516,7 +1531,9 @@
    "batak-kale",
    "batak-adalar",
    "batak-cukur",
-   "orman-heykel-golu"
+   "orman-heykel-golu",
+   "malek-kizil",
+   "malek-kara"
   ],
   "ad": "Steam Mephit",
   "crSayi": 0.25
@@ -1927,7 +1944,9 @@
    "derinlikler-lav-salonu",
    "derinlikler-magara-karakol",
    "derinlikler-mezar-labirenti",
-   "derinlikler-mantar-magarasi"
+   "derinlikler-mantar-magarasi",
+   "malek-kizil",
+   "malek-kara"
   ],
   "ad": "Magma Mephit",
   "crSayi": 0.5
@@ -1946,7 +1965,9 @@
    "derinlikler-lav-salonu",
    "derinlikler-magara-karakol",
    "derinlikler-mezar-labirenti",
-   "derinlikler-mantar-magarasi"
+   "derinlikler-mantar-magarasi",
+   "malek-kizil",
+   "malek-kara"
   ],
   "ad": "Magmin",
   "crSayi": 0.5
@@ -2056,7 +2077,9 @@
    "orman-heykel-golu",
    "orman-ork-kampi",
    "orman-kemik-acikligi",
-   "taverna"
+   "taverna",
+   "malek-kizil",
+   "malek-kara"
   ],
   "ad": "Scout",
   "crSayi": 0.5
@@ -2228,7 +2251,9 @@
    "hapishane-dis-halka",
    "hapishane-hucre-platformu",
    "hapishane-mudur-kulesi",
-   "hapishane-iskele"
+   "hapishane-iskele",
+   "malek-kizil",
+   "malek-kara"
   ],
   "ad": "Animated Armor",
   "crSayi": 1
@@ -2598,7 +2623,9 @@
    "isinlanma-salonu",
    "lav-tapinagi",
    "kanyon-koprusu",
-   "volkanik-demirhane"
+   "volkanik-demirhane",
+   "malek-kizil",
+   "malek-kara"
   ],
   "ad": "Imp",
   "crSayi": 1
@@ -2636,7 +2663,9 @@
    "derinlikler-mezar-labirenti",
    "derinlikler-mantar-magarasi",
    "orman-heykel-magarasi",
-   "yeralti-nehri"
+   "yeralti-nehri",
+   "malek-kizil",
+   "malek-kara"
   ],
   "ad": "Quasit",
   "crSayi": 1
@@ -2808,7 +2837,9 @@
    "hapishane-hucre-platformu",
    "hapishane-mudur-kulesi",
    "hapishane-iskele",
-   "taverna"
+   "taverna",
+   "malek-kizil",
+   "malek-kara"
   ],
   "ad": "Animated Rug of Smothering",
   "crSayi": 2
@@ -2854,7 +2885,9 @@
    "derinlikler-lav-salonu",
    "derinlikler-magara-karakol",
    "derinlikler-mezar-labirenti",
-   "derinlikler-mantar-magarasi"
+   "derinlikler-mantar-magarasi",
+   "malek-kizil",
+   "malek-kara"
   ],
   "ad": "Azer Sentinel",
   "crSayi": 2
@@ -2997,7 +3030,9 @@
    "derinlikler-mantar-magarasi",
    "orman-heykel-magarasi",
    "yeralti-nehri",
-   "taverna"
+   "taverna",
+   "malek-kizil",
+   "malek-kara"
   ],
   "ad": "Cultist Fanatic",
   "crSayi": 2
@@ -3072,7 +3107,9 @@
    "hapishane-hucre-platformu",
    "hapishane-mudur-kulesi",
    "hapishane-iskele",
-   "taverna"
+   "taverna",
+   "malek-kizil",
+   "malek-kara"
   ],
   "ad": "Gargoyle",
   "crSayi": 2
@@ -3325,7 +3362,9 @@
    "derinlikler-mantar-magarasi",
    "orman-heykel-magarasi",
    "yeralti-nehri",
-   "col-ejder-mezari"
+   "col-ejder-mezari",
+   "malek-kizil",
+   "malek-kara"
   ],
   "ad": "Minotaur Skeleton",
   "crSayi": 2
@@ -3485,7 +3524,9 @@
    "hapishane-dis-halka",
    "hapishane-hucre-platformu",
    "hapishane-mudur-kulesi",
-   "hapishane-iskele"
+   "hapishane-iskele",
+   "malek-kizil",
+   "malek-kara"
   ],
   "ad": "Priest",
   "crSayi": 2
@@ -3695,7 +3736,9 @@
    "isinlanma-salonu",
    "lav-tapinagi",
    "kanyon-koprusu",
-   "volkanik-demirhane"
+   "volkanik-demirhane",
+   "malek-kizil",
+   "malek-kara"
   ],
   "ad": "Bearded Devil",
   "crSayi": 3
@@ -3759,7 +3802,8 @@
    "hapishane-dis-halka",
    "hapishane-hucre-platformu",
    "hapishane-mudur-kulesi",
-   "hapishane-iskele"
+   "hapishane-iskele",
+   "malek-kara"
   ],
   "ad": "Doppelganger",
   "crSayi": 3
@@ -3832,7 +3876,9 @@
    "derinlikler-lav-salonu",
    "derinlikler-magara-karakol",
    "derinlikler-mezar-labirenti",
-   "derinlikler-mantar-magarasi"
+   "derinlikler-mantar-magarasi",
+   "malek-kizil",
+   "malek-kara"
   ],
   "ad": "Hell Hound",
   "crSayi": 3
@@ -3926,7 +3972,9 @@
    "derinlikler-mezar-labirenti",
    "derinlikler-mantar-magarasi",
    "orman-heykel-magarasi",
-   "yeralti-nehri"
+   "yeralti-nehri",
+   "malek-kizil",
+   "malek-kara"
   ],
   "ad": "Minotaur of Baphomet",
   "crSayi": 3
@@ -3960,7 +4008,9 @@
    "isinlanma-salonu",
    "lav-tapinagi",
    "kanyon-koprusu",
-   "volkanik-demirhane"
+   "volkanik-demirhane",
+   "malek-kizil",
+   "malek-kara"
   ],
   "ad": "Nightmare",
   "crSayi": 3
@@ -4039,7 +4089,8 @@
    "hapishane-hucre-platformu",
    "hapishane-mudur-kulesi",
    "hapishane-iskele",
-   "taverna"
+   "taverna",
+   "malek-kara"
   ],
   "ad": "Vampire Familiar",
   "crSayi": 3
@@ -4260,7 +4311,8 @@
    "hapishane-hucre-platformu",
    "hapishane-mudur-kulesi",
    "hapishane-iskele",
-   "taverna"
+   "taverna",
+   "malek-kara"
   ],
   "ad": "Ghost",
   "crSayi": 4
@@ -4325,7 +4377,8 @@
    "hapishane-dis-halka",
    "hapishane-hucre-platformu",
    "hapishane-mudur-kulesi",
-   "hapishane-iskele"
+   "hapishane-iskele",
+   "malek-kara"
   ],
   "ad": "Incubus",
   "crSayi": 4
@@ -4363,7 +4416,8 @@
    "dag-karakol",
    "dag-kayalik",
    "dag-kopru",
-   "dag-nobetci"
+   "dag-nobetci",
+   "malek-kizil"
   ],
   "ad": "Red Dragon Wyrmling",
   "crSayi": 4
@@ -4387,7 +4441,8 @@
    "hapishane-dis-halka",
    "hapishane-hucre-platformu",
    "hapishane-mudur-kulesi",
-   "hapishane-iskele"
+   "hapishane-iskele",
+   "malek-kara"
   ],
   "ad": "Succubus",
   "crSayi": 4
@@ -4481,7 +4536,9 @@
    "isinlanma-salonu",
    "lav-tapinagi",
    "kanyon-koprusu",
-   "volkanik-demirhane"
+   "volkanik-demirhane",
+   "malek-kizil",
+   "malek-kara"
   ],
   "ad": "Barbed Devil",
   "crSayi": 5
@@ -4560,7 +4617,9 @@
    "col-kanyon-nehri",
    "derinlikler-magara-karakol",
    "derinlikler-mezar-labirenti",
-   "derinlikler-mantar-magarasi"
+   "derinlikler-mantar-magarasi",
+   "malek-kizil",
+   "malek-kara"
   ],
   "ad": "Fire Elemental",
   "crSayi": 5
@@ -4678,7 +4737,9 @@
    "dag-karakol",
    "dag-kayalik",
    "dag-kopru",
-   "dag-nobetci"
+   "dag-nobetci",
+   "malek-kizil",
+   "malek-kara"
   ],
   "ad": "Half Dragon",
   "crSayi": 5
@@ -4782,7 +4843,9 @@
    "derinlikler-lav-salonu",
    "derinlikler-magara-karakol",
    "derinlikler-mezar-labirenti",
-   "derinlikler-mantar-magarasi"
+   "derinlikler-mantar-magarasi",
+   "malek-kizil",
+   "malek-kara"
   ],
   "ad": "Salamander",
   "crSayi": 5
@@ -4881,7 +4944,8 @@
    "hapishane-hucre-platformu",
    "hapishane-mudur-kulesi",
    "hapishane-iskele",
-   "taverna"
+   "taverna",
+   "malek-kara"
   ],
   "ad": "Vampire Spawn",
   "crSayi": 5
@@ -4986,7 +5050,9 @@
    "dag-karakol",
    "dag-kayalik",
    "dag-kopru",
-   "dag-nobetci"
+   "dag-nobetci",
+   "malek-kizil",
+   "malek-kara"
   ],
   "ad": "Chimera",
   "crSayi": 6
@@ -5030,7 +5096,8 @@
    "hapishane-hucre-platformu",
    "hapishane-mudur-kulesi",
    "hapishane-iskele",
-   "taverna"
+   "taverna",
+   "malek-kara"
   ],
   "ad": "Invisible Stalker",
   "crSayi": 6
@@ -5117,7 +5184,9 @@
    "isinlanma-salonu",
    "lav-tapinagi",
    "kanyon-koprusu",
-   "volkanik-demirhane"
+   "volkanik-demirhane",
+   "malek-kizil",
+   "malek-kara"
   ],
   "ad": "Vrock",
   "crSayi": 6
@@ -5145,7 +5214,9 @@
    "dag-karakol",
    "dag-kayalik",
    "dag-kopru",
-   "dag-nobetci"
+   "dag-nobetci",
+   "malek-kizil",
+   "malek-kara"
   ],
   "ad": "Wyvern",
   "crSayi": 6
@@ -5235,7 +5306,9 @@
    "hapishane-hucre-platformu",
    "hapishane-mudur-kulesi",
    "hapishane-iskele",
-   "taverna"
+   "taverna",
+   "malek-kizil",
+   "malek-kara"
   ],
   "ad": "Shield Guardian",
   "crSayi": 7
@@ -5333,7 +5406,9 @@
    "isinlanma-salonu",
    "lav-tapinagi",
    "kanyon-koprusu",
-   "volkanik-demirhane"
+   "volkanik-demirhane",
+   "malek-kizil",
+   "malek-kara"
   ],
   "ad": "Chain Devil",
   "crSayi": 8
@@ -5385,7 +5460,9 @@
    "isinlanma-salonu",
    "lav-tapinagi",
    "kanyon-koprusu",
-   "volkanik-demirhane"
+   "volkanik-demirhane",
+   "malek-kizil",
+   "malek-kara"
   ],
   "ad": "Hezrou",
   "crSayi": 8
@@ -5481,7 +5558,9 @@
    "isinlanma-salonu",
    "lav-tapinagi",
    "kanyon-koprusu",
-   "volkanik-demirhane"
+   "volkanik-demirhane",
+   "malek-kizil",
+   "malek-kara"
   ],
   "ad": "Bone Devil",
   "crSayi": 9
@@ -5506,7 +5585,9 @@
    "hapishane-dis-halka",
    "hapishane-hucre-platformu",
    "hapishane-mudur-kulesi",
-   "hapishane-iskele"
+   "hapishane-iskele",
+   "malek-kizil",
+   "malek-kara"
   ],
   "ad": "Clay Golem",
   "crSayi": 9
@@ -5547,7 +5628,9 @@
    "dag-karakol",
    "dag-kayalik",
    "dag-kopru",
-   "dag-nobetci"
+   "dag-nobetci",
+   "malek-kizil",
+   "malek-kara"
   ],
   "ad": "Fire Giant",
   "crSayi": 9
@@ -5562,7 +5645,9 @@
    "isinlanma-salonu",
    "lav-tapinagi",
    "kanyon-koprusu",
-   "volkanik-demirhane"
+   "volkanik-demirhane",
+   "malek-kizil",
+   "malek-kara"
   ],
   "ad": "Glabrezu",
   "crSayi": 9
@@ -5744,7 +5829,8 @@
    "dag-karakol",
    "dag-kayalik",
    "dag-kopru",
-   "dag-nobetci"
+   "dag-nobetci",
+   "malek-kizil"
   ],
   "ad": "Young Red Dragon",
   "crSayi": 10
@@ -5815,7 +5901,9 @@
    "col-gemi-enkazi",
    "col-sutun-harabesi",
    "col-vaha",
-   "col-kanyon-nehri"
+   "col-kanyon-nehri",
+   "malek-kizil",
+   "malek-kara"
   ],
   "ad": "Efreeti",
   "crSayi": 11
@@ -5830,7 +5918,9 @@
    "isinlanma-salonu",
    "lav-tapinagi",
    "kanyon-koprusu",
-   "volkanik-demirhane"
+   "volkanik-demirhane",
+   "malek-kizil",
+   "malek-kara"
   ],
   "ad": "Horned Devil",
   "crSayi": 11
@@ -5926,7 +6016,9 @@
    "isinlanma-salonu",
    "lav-tapinagi",
    "kanyon-koprusu",
-   "volkanik-demirhane"
+   "volkanik-demirhane",
+   "malek-kizil",
+   "malek-kara"
   ],
   "ad": "Erinyes",
   "crSayi": 12
@@ -5974,7 +6066,9 @@
    "isinlanma-salonu",
    "lav-tapinagi",
    "kanyon-koprusu",
-   "volkanik-demirhane"
+   "volkanik-demirhane",
+   "malek-kizil",
+   "malek-kara"
   ],
   "ad": "Nalfeshnee",
   "crSayi": 13
@@ -6049,7 +6143,8 @@
    "hapishane-dis-halka",
    "hapishane-hucre-platformu",
    "hapishane-mudur-kulesi",
-   "hapishane-iskele"
+   "hapishane-iskele",
+   "malek-kara"
   ],
   "ad": "Vampire",
   "crSayi": 13
@@ -6105,7 +6200,9 @@
    "dag-karakol",
    "dag-kayalik",
    "dag-kopru",
-   "dag-nobetci"
+   "dag-nobetci",
+   "malek-kizil",
+   "malek-kara"
   ],
   "ad": "Ice Devil",
   "crSayi": 14,
@@ -6221,7 +6318,9 @@
    "isinlanma-salonu",
    "lav-tapinagi",
    "kanyon-koprusu",
-   "volkanik-demirhane"
+   "volkanik-demirhane",
+   "malek-kizil",
+   "malek-kara"
   ],
   "ad": "Iron Golem",
   "crSayi": 16
@@ -6236,7 +6335,9 @@
    "isinlanma-salonu",
    "lav-tapinagi",
    "kanyon-koprusu",
-   "volkanik-demirhane"
+   "volkanik-demirhane",
+   "malek-kizil",
+   "malek-kara"
   ],
   "ad": "Marilith",
   "crSayi": 16
@@ -6312,7 +6413,8 @@
    "dag-karakol",
    "dag-kayalik",
    "dag-kopru",
-   "dag-nobetci"
+   "dag-nobetci",
+   "malek-kizil"
   ],
   "ad": "Adult Red Dragon",
   "crSayi": 17
@@ -6356,7 +6458,9 @@
    "isinlanma-salonu",
    "lav-tapinagi",
    "kanyon-koprusu",
-   "volkanik-demirhane"
+   "volkanik-demirhane",
+   "malek-kizil",
+   "malek-kara"
   ],
   "ad": "Balor",
   "crSayi": 19
@@ -6404,7 +6508,9 @@
    "isinlanma-salonu",
    "lav-tapinagi",
    "kanyon-koprusu",
-   "volkanik-demirhane"
+   "volkanik-demirhane",
+   "malek-kizil",
+   "malek-kara"
   ],
   "ad": "Pit Fiend",
   "crSayi": 20
@@ -6593,7 +6699,8 @@
    "dag-karakol",
    "dag-kayalik",
    "dag-kopru",
-   "dag-nobetci"
+   "dag-nobetci",
+   "malek-kizil"
   ],
   "ad": "Ancient Red Dragon",
   "crSayi": 24
@@ -6617,7 +6724,9 @@
    "dag-karakol",
    "dag-kayalik",
    "dag-kopru",
-   "dag-nobetci"
+   "dag-nobetci",
+   "malek-kizil",
+   "malek-kara"
   ],
   "ad": "Tarrasque",
   "crSayi": 30

@@ -184,6 +184,8 @@ describe('pilot ızgaralar', () => {
     ['derinlikler-magara-karakol', { toplam: 1456, icerde: 1029, engel: 240, yariEngel: 67, cikis: 21 }],
     ['derinlikler-mantar-magarasi', { toplam: 1456, icerde: 791, engel: 163, yariEngel: 24, cikis: 3 }],
     ['derinlikler-buyuk-magara', { toplam: 861, icerde: 493, engel: 15, yariEngel: 8, cikis: 8 }],
+    ['malek-kizil', { toplam: 630, icerde: 630, engel: 328, yariEngel: 61, rampa: 0, yuksek: 0, cikis: 9 }],
+    ['malek-kara', { toplam: 630, icerde: 512, engel: 127, yariEngel: 26, rampa: 7, yuksek: 18, cikis: 3 }],
     ['isinlanma-salonu', { toplam: 630, icerde: 380, engel: 166, yariEngel: 11, cikis: 8 }],
     ['kanyon-koprusu', { toplam: 630, icerde: 331, engel: 109, yariEngel: 34, cikis: 14 }],
     ['lav-tapinagi', { toplam: 630, icerde: 452, engel: 113, yariEngel: 57, yuksek: 39, cikis: 8 }],

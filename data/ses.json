@@ -44,6 +44,12 @@
       "gunduz": { "ambient": ["ortam-sehir-meydani-gunduz-a", "ortam-sehir-meydani-gunduz-b"], "music": "gunduz" },
       "gece": { "ambient": ["ortam-sehir-meydani-gece-a", "ortam-sehir-meydani-gece-b"], "music": "gece" }
     },
+    "malek-kizil": {
+      "gunduz": { "ambient": ["ortam-volkan-a", "ortam-volkan-b"], "music": "gece" }
+    },
+    "malek-kara": {
+      "gunduz": { "ambient": ["ortam-dungeon-a", "ortam-dungeon-b"], "music": "gece" }
+    },
     "kale-taht-salonu": {
       "ic-mekan": { "ambient": ["ortam-dungeon-a", "ortam-dungeon-b"], "music": "gece" }
     },
