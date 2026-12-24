@@ -187,6 +187,20 @@ const SAVAS_DISI: Record<string, { tr: string; en: string }> = {
   'Beast of Burden': { tr: 'Savaş dışı: savaşta etkisi yok.', en: 'Out of combat: it has no effect in battle.' },
 };
 
+/** Koşul tutunca saldırının hasar ifadesinin yerine geçen hasar (`data/attack-riders.json` `replace`). */
+interface Kosullu { when: string; dice: string; type: string; feet?: number }
+const bosluklu = (d: string) => d.replace(/([+-])/, ' $1 ');
+/** Zar ifadesinin SRD yazımındaki ortalaması (aşağı yuvarlanır): "2d8+2" → 11. */
+const ortSabit = (d: string) => {
+  const m = /^(\d+)d(\d+)([+-]\d+)?$/.exec(d);
+  return m ? Math.floor((Number(m[1]) * (Number(m[2]) + 1)) / 2) + Number(m[3] ?? 0) : Number(d);
+};
+/** Koşulun kart metni; karşılığı olmayan koşulda `undefined` (üretici uyarır, test kırmızı yanar). */
+const kosulluHasar = (k: Kosullu, ad: string): { tr: string; en: string } | undefined => ({
+  targetBloodied: { tr: 'hedef Bloodied ise', en: 'if the target is Bloodied' },
+  charge: { tr: `yaratık hemen önce hedefe doğru düz ${k.feet}+ ft ilerlediyse`, en: `if the ${ad.toLowerCase()} moved ${k.feet}+ feet straight toward the target immediately before the hit` },
+} as Record<string, { tr: string; en: string }>)[k.when];
+
 interface Def { t: Tanim; A: ReturnType<typeof ebeveyn>; B: ReturnType<typeof ebeveyn>; s: FuzyonSonuc; features: Array<[string, string, string, string, string?]>; ortam: string[] }
 
 /** Ebeveynin İngilizce açıklamasındaki "the wolf" gibi gönderimler füzyonun adıyla (vekil adı geçmez). */
@@ -245,9 +259,15 @@ const DEFS: Def[] = TANIMLAR.map((t) => {
     const trZar = ekZar.map((x) => ` ve ${x.dice} ${turTr(x.type)} hasarı`).join('');
     const ortZar = (d: string) => { const [n, y] = d.split('d').map(Number) as [number, number]; return Math.floor((n * (y + 1)) / 2); };
     if (ekZar.length) a.damage = `${a.damage.replace(/\.$/, '')}${ekZar.map((x) => ` plus ${ortZar(x.dice)} (${x.dice}) ${x.type[0]!.toUpperCase()}${x.type.slice(1)} damage`).join('')}.`;
+    // Koşullu hasar (motorda `riders.replace`: koşul tutarsa hasar ifadesi değişir) kartta da yazar (bütün füzyonlar; yalnız metin).
+    const kosul = (s.rec.riders as Record<string, { replace?: Kosullu }> | undefined)?.[a.name]?.replace;
+    const kosulMetni = kosul ? kosulluHasar(kosul, t.en) : undefined;
+    if (kosul && !kosulMetni) console.warn(`koşullu hasar metni yok: ${t.id} ${a.name} (${kosul.when})`);
+    const trKosul = kosul && kosulMetni ? `, ${kosulMetni.tr} ${bosluklu(kosul.dice)} ${turTr(kosul.type)} hasar` : '';
+    if (kosul && kosulMetni) a.damage = `${a.damage.replace(/\.$/, '')}, or ${ortSabit(kosul.dice)} (${bosluklu(kosul.dice)}) ${kosul.type[0]!.toUpperCase()}${kosul.type.slice(1)} damage ${kosulMetni.en}.`;
     const trMetin = a.ranged
-      ? `Menzilli saldırı ${isaretli(a.bonus)}${trP ? ` ${trP}` : ''}, menzil ${a.range?.[0]}/${a.range?.[1]} ft; isabette ${zar} ${tur} hasar${trZar}.`
-      : `Yakın dövüş saldırısı ${isaretli(a.bonus)}${trP ? ` ${trP}` : ''}, erişim ${a.reachFt} ft; isabette ${zar} ${tur} hasar${trZar}.`;
+      ? `Menzilli saldırı ${isaretli(a.bonus)}${trP ? ` ${trP}` : ''}, menzil ${a.range?.[0]}/${a.range?.[1]} ft; isabette ${zar} ${tur} hasar${trZar}${trKosul}.`
+      : `Yakın dövüş saldırısı ${isaretli(a.bonus)}${trP ? ` ${trP}` : ''}, erişim ${a.reachFt} ft; isabette ${zar} ${tur} hasar${trZar}${trKosul}.`;
     if (enEk) a.damage = `${a.damage} ${enEk}`;
     const enMetin = a.ranged
       ? `Ranged Attack Roll: ${isaretli(a.bonus)}${enP ? ` ${enP}` : ''}, range ${a.range?.[0]}/${a.range?.[1]} ft. Hit: ${a.damage}`
