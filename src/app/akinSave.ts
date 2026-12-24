@@ -21,6 +21,8 @@ export interface AkinEk {
   zar?: string;
   /** Koşu sonunda verilen eşya. */
   verildi?: { karakter: string; esya: string };
+  /** Uzun koşuyu bitirince seçilen ek eşya. */
+  ekVerildi?: { karakter: string; esya: string };
 }
 export interface AkinKayit { events: JourneyEvent[]; state: JourneyState; ek: AkinEk }
 interface Dosya { version: number; savedAt: string; events: JourneyEvent[]; ek?: AkinEk; ozet: AkinOzet }

@@ -81,6 +81,22 @@ function iksirSec(party: readonly JourneyMember[], level: number, rng: Rng, hari
   return x ? { tur: 'iksir', id: x.id, ad: x.ad } : null;
 }
 
+/**
+ * Uzun koşuyu bitirene sunulan yeni eşyalar (biri seçilir; koşuda kazanılanlardan ayrı). Tohumdan: ekran yeniden açılınca aynı. Eşya
+ * asıl karaktere gideceği için kopyanın koşuda aldığı eşyalar ve ölümü sayılmaz.
+ */
+export function akinEkOdulleri(j: JourneyState): string[] {
+  const rng = seededRng((j.seed ^ ((j.route.stops.length + 1) * 0x9e3779b1)) >>> 0);
+  const alinan = new Set(items.filter((it) => j.items?.includes(it.id)).map((it) => it.name));
+  const party = j.party.map((m) => ({ ...m, status: { ...m.status, dead: false }, sheet: { ...m.sheet, itemNames: m.sheet.itemNames.filter((n) => !alinan.has(n)) } }));
+  const out: string[] = [];
+  for (let i = 0; i < data.kosuSonu.ekOdulTeklif; i++) {
+    const p = esyaSec(party, j.level, [...(j.items ?? []), ...out], rng);
+    if (p?.tur === 'esya') out.push(p.id);
+  }
+  return out;
+}
+
 /** Zaferden sonra sunulan üç ödül: eşya, iksir (partide ölü varsa onun yerine Diriltme) ve ek kısa dinlenme. */
 export function akinOdulleri(j: JourneyState, party: readonly JourneyMember[]): JourneyPrize[] {
   const rng = seededRng((j.seed ^ ((j.stop + 1) * 0x9e3779b1)) >>> 0);

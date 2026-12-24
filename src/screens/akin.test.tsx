@@ -20,13 +20,17 @@ afterEach(() => { setLang('tr'); vi.unstubAllGlobals(); });
 
 const menu = () => renderToStaticMarkup(<Home onPlayer={() => {}} onGm={() => {}} onAkin={() => {}} />);
 const ekran = (list = KADRO) => renderToStaticMarkup(<AkinScreen characters={list} onBack={() => {}} onBattle={() => {}} onUpdateCharacters={() => {}} />).replaceAll('&#x27;', "'");
-const kosu = (cmds: ((k: AkinKayit) => JourneyCommand)[] = [], chars = KADRO): AkinKayit => {
+const kosu = (cmds: ((k: AkinKayit) => JourneyCommand)[] = [], chars = KADRO, uzunluk: 5 | 7 = 5): AkinKayit => {
   let k: AkinKayit | null = null;
-  for (const c of [() => akinBaslat(chars, 'normal', 5, 7), ...cmds]) { const r = akinKomut(k, c(k as unknown as AkinKayit), seededRng(3)); if (!r.ok) throw new Error(r.error); k = r.kayit; }
+  for (const c of [() => akinBaslat(chars, 'normal', uzunluk, 7), ...cmds]) { const r = akinKomut(k, c(k as unknown as AkinKayit), seededRng(3)); if (!r.ok) throw new Error(r.error); k = r.kayit; }
   return k as unknown as AkinKayit;
 };
 const kazan = (olu = false) => (k: AkinKayit): JourneyCommand => ({ type: 'battle_result', outcome: 'won', xp: 0, statuses: Object.fromEntries(k.state.party.map((m, i) => [m.id, i === 0 && olu ? { ...m.status, hp: 0, dead: true } : { ...m.status, hp: 5 }])),
   oduller: [{ tur: 'esya', id: 'ring-of-protection', ad: 'Ring of Protection' }, { tur: 'iksir', id: 'potion-of-healing', ad: 'Potion of Healing' }, { tur: 'kisa' }] });
+
+const kaybet = (k: AkinKayit): JourneyCommand => ({ type: 'battle_result', outcome: 'lost', xp: 0, statuses: Object.fromEntries(k.state.party.map((m) => [m.id, m.status])) });
+/** Savaşı kazanır, ödülü seçer (0: eşya, 2: kısa dinlenme), ilerler. */
+const ilerle = (odul: 0 | 2) => [kazan(), (k: AkinKayit): JourneyCommand => ({ type: 'pick_prize', index: odul, ...(odul ? {} : { memberId: k.state.party[1]!.id }) }), (): JourneyCommand => ({ type: 'advance' })];
 
 describe('ana menü', () => {
   it('Akın kartı; koşu sürerken kaçıncı savaş; bitince sonuç; EN Onslaught', () => {
@@ -76,12 +80,13 @@ describe('Akın ekranı', () => {
     expect(h).not.toMatch(/data-testid="akin-sonraki" disabled/);
   });
   it('sonuç: savaş sayısı, dereceler, eşya seçimi; odaya üye karaktere verilmez; EN', () => {
-    const son = kosu([kazan(), (k) => ({ type: 'pick_prize', index: 0, memberId: k.state.party[1]!.id }), () => ({ type: 'advance' }), (k) => ({ type: 'battle_result', outcome: 'lost', xp: 0, statuses: Object.fromEntries(k.state.party.map((m) => [m.id, m.status])) })]);
+    const son = kosu([...ilerle(0), ...ilerle(2), ...ilerle(2), kaybet]);
     dereceYaz('normal', 5, 1);
     saveAkin({ ...son, ek: { rekor: true } });
     let h = ekran();
-    for (const x of [t().akin.fallen, t().akin.result(1, 5), t().akin.record, 'Ring of Protection', t().akin.keep, '>1/5<']) expect(h).toContain(x);
+    for (const x of [t().akin.fallen, t().akin.result(3, 5), t().akin.record, 'Ring of Protection', t().akin.keep, '>1/5<']) expect(h).toContain(x);
     expect(h).toContain('data-testid="akin-ver"');
+    expect(h).not.toContain('data-testid="akin-ek-esya"');
     h = ekran(KADRO.map((c) => ({ ...c, uyelikler: [{ oda: 'o1', no: 'a'.repeat(32), ad: 'Masa' }] })));
     expect(h).not.toContain('data-testid="akin-ver"');
     expect(h).toContain(t().akin.keepRoom);
@@ -89,6 +94,29 @@ describe('Akın ekranı', () => {
     expect(ekran()).not.toContain(t().akin.keep);
     setLang('en');
     expect(ekran()).toContain('The party has fallen');
+  });
+  it('üçten az zaferle yenilgi: eşya seçimi yok, nedeni yazar', () => {
+    saveAkin(kosu([...ilerle(0), ...ilerle(2), kaybet]));
+    const h = ekran();
+    expect(h).toContain(t().akin.needWins(3));
+    expect(h).not.toContain('data-testid="akin-ver"');
+    expect(h).not.toContain(t().akin.keep);
+  });
+  it('7 savaşı bitiren: koşudaki eşya seçiminin yanında üç yeni eşyalı ek seçim; verilen ek seçim kapanır', () => {
+    const son = kosu([...ilerle(0), ...Array.from({ length: 5 }, () => ilerle(2)).flat(), (k) => ({ ...kazan()(k), oduller: undefined }) as JourneyCommand], KADRO, 7);
+    expect(son.state.result).toBe('won');
+    saveAkin(son);
+    let h = ekran();
+    for (const x of [t().akin.extra(7), t().akin.extraNote, t().akin.keep]) expect(h).toContain(x);
+    const ekBolum = (x: string) => x.slice(x.indexOf('data-testid="akin-ek-esya"'), x.indexOf('data-testid="akin-esya"'));
+    expect(ekBolum(h).match(/class="akin-odul on"/g)?.length).toBe(3);
+    saveAkin({ ...son, ek: { ekVerildi: { karakter: 'Bor', esya: 'cloak-of-protection' } } });
+    h = ekran();
+    expect(ekBolum(h)).toContain(t().akin.kept('Bor', 'Cloak of Protection'));
+    expect(ekBolum(h)).not.toContain('data-testid="akin-ver"');
+    expect(h).toContain(t().akin.keep);
+    saveAkin({ ...son, ek: { hazir: true } });
+    expect(ekran()).not.toContain('data-testid="akin-ver"');
   });
   it('bozuk kayıt ekranı açılır ve silinebilir', () => {
     localStorage.setItem('rpg-battle-akin', '{bozuk');
