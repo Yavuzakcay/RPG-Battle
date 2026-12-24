@@ -1982,7 +1982,7 @@ export const en: Strings = {
       civilians: (saved: number, dead: number) => `Civilians: ${saved} saved, ${dead} died`,
       cols: ['Fighter', 'Dealt', 'Taken', 'Healed', 'Downed', 'Final HP'], civilian: ' (civilian)',
       status: { ayakta: '', 'düştü': 'down', 'öldü': 'dead', teslim: 'surrendered' } as Record<string, string> },
-    enemyPlay: 'Play enemy turn', log: (open: boolean) => (open ? 'Close log' : 'Log'),
+    enemyPlay: 'Play enemy turn', enemyThinking: 'Enemy is thinking…', log: (open: boolean) => (open ? 'Close log' : 'Log'),
     savasSonu: {
       label: 'Highlights', title: { kurtaran: 'Last-moment rescue', vurus: 'Biggest hit', deviren: 'Most takedowns', iyilestiren: 'Top healer', goguslenen: 'Took the most punishment' },
       kurtaran: (who: string, fails: number) => (fails >= 3 ? `${who}, back from the dead` : fails > 0 ? `${who}, at ${fails} failed death save${fails > 1 ? 's' : ''}` : `${who} back on their feet`),
