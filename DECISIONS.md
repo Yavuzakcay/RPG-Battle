@@ -2,6 +2,22 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## MALEK-CAGIRMA: boss çağırması, süzülme, Çekirdek Kulu (2026-12-24; kural sürümü 182, birleştirmede güncel + 1; kayıt sürümü aynı)
+
+- **İstek:** mekanik donmasına kullanıcı onaylı istisna. İki yeni alan boss profilinde ve geneldir; kodda boss adı yok. Şema `harita/belgeler/BOSS-PROFIL-SEMA.md`.
+- **Çağırma (`cagirma`):** altı renkli Malek 1, 5, 9… turda kendi turunun başında, eylem harcamadan dört Çekirdek Kulu çağırır; sahada en çok sekiz. Çağıran o sırada Incapacitated ya da harita dışındaysa dalga atlanır, sonraki öne alınmaz. Çağrılan belirdiği tur oynamaz, tarafını ayakta tutmaz, çağıran düşünce kaybolur. Belirme noktası haritanın isteğe bağlı `belirme` alanından; yoksa çağıranın en yakınındaki boş yer. MALEK-HARITA-V2 henüz depoda olmadığı için hiçbir haritada bu alan dolu değil.
+- **Kara Malek:** Kul çağırmaz; Faz 2'ye geçince rastgele iki farklı renkte Çekirdek Yankısı belirir (yarı saydam jeton, 40 can, AC 15, turda tek ışın 3d8).
+- **Yeni birimler:** `data/canavarlar-cekirdek.json`; `data/monsters.json` değişmedi. Kul tek stat bloğu, altı görünüm; hasar türü hâlden gelir, efendisinin hasar türlerine bağışık. Dungeondex'te tek kayıt, seçicide yok. **Benim önerilerim:** Kul CR 1, Yankı CR 3, Yankı ışınının isabeti +8 ve menzili 120 ft.
+- **Süzülme (`suzulme`):** yedi hâl savaş boyunca 5 ft'te süzülür, yürüme hızıyla gider; Incapacitated ya da hız 0'da düşmez. Altın kendi turunda 15 ft'e çıkar, tur sonunda iner. Yapay zekâ turunu lav, uçurum, asit üstünde ya da partinin ulaşamadığı yerde bitirmez.
+- **Finger of Death:** kâğıt düşman kullanınca ölen Humanoid karakter Zombie kalkmıyordu, çünkü kâğıtta yaratık türü yazılı değil. Düzeldi. SRD "killed by this spell" dediği için 0 HP'de ölüm kurtarması atan ya da sabitlenen karakter kalkmaz.
+- **Kulların tek sırada oynaması motorda yapılmadı:** motorda sıra tek yaratığındır; tur başı ve sonu etkileri, efsanevi eylemler ve yapay zekâ yaratık başına çalışır. Kullar sırada art arda durur, arayüz bu turları tek seferde birlikte oynatır; zarlar ve kararlar tek tek oynamayla aynı. Zarların elle girildiği kipte tek tek oynanır.
+- **Arayüz:** kartta "Kullar: N tur sonra", bir tur kala haritada belirme yerleri ve tur başında uyarı (TR/EN).
+- **Denge ölçülmedi:** kullanıcı kararıyla MALEK-OLCUM görevine kaldı. Düğmeler hazır: `data/boss-kademe.json` `kulCan` (10–40), `kulHasarCarpani`, efsanevi çarpan; Kara'da yalnız can eki.
+- **Çökme ve kilitlenme:** hâl başına 5 savaş, 35 savaş; hata yok. Biri simülasyonun 30 turluk sınırında kesildi: Kara Malek, Dağ köprüsü, tohum 3. Kilit değil: iki taraf her tur hasar veriyor, Kara ışınlanarak kaçıyor, parti kendini iyileştiriyor. Sınır 80 tura çıkarılınca aynı savaş 33. turda bitti; 181 ile 20 turda bitiyordu.
+- **Telefon karar süresi (ölçüm × 4, hâl başına 2 savaş; boss kararının en uzunu, 181 → 182 ms):** Azurit 732 → 916, Yeşim 1041 → 1374, Mor 1026 → 1331, Kara 1261 → 1267; Altın 2045 → 2458, Ak 2478 → 2214, Kızıl 4254 → 4133. **Altın, Ak ve Kızıl 1500 ms sınırının üstünde; üçü 181'de de üstündeydi.** Öteki yaratıkların en uzunu 1347 ms. Bu savaşlar Çöl senaryosunda; Lav Gölü (62×31) iki sürümde de belirgin daha yavaş.
+- **Regresyon:** çağırma ve süzülme kullanmayan savaşta 182 = 181 (dört senaryo, iki ızgara).
+- **Doğrulama:** typecheck, ilgili testler, build (ana parça 487,02 kB / 500), `check:harita` 166/166, uçtan uca `node scripts/cagirma-e2e.mjs`. `check:ses` atlandı (ilgisiz).
+
 ## HARITA-HEDEF: haritalara önerilen hedef (2026-12-24; yalnız veri ve arayüz, kural ve kayıt sürümü değişmedi)
 
 - **İstek:** gizli olmayan ve hedefi olmayan haritalara hedef. Hedef öneri olarak gelir: kurulumda "Bu haritanın hedefi" tek dokunuşla açılır, varsayılan yine düşmanları yenmek.
