@@ -411,7 +411,7 @@ function harcanan(actor: Combatant | undefined, after: Combatant | undefined): C
  * belleğinden yeniden kullanılır): sonucu kesinmiş gibi yazılır. Tam önizlemenin olumlu terimleri bunu aşmaz (`evaluateCandidates`
  * kazanamayacak adayı bununla bırakır); kol beklendiği gibi çıkmazsa null (tam önizlenir). "Tutmayan kurtarma" en iyi kol olmayabilirse
  * (komutu verenin tarafı da kurtarma atıyor: Counterspell; ikinci şansla tutan kurtarma) tutan kurtarma kolu, vurulan tepkiyle hasarı
- * azalttıysa kritik olmayan isabet kolu da çalıştırılır; yaratık başına en iyisi yazılır.
+ * azalttıysa kritik olmayan isabet kolu, kritik bir düşmanı öldürdüyse düşük zarlı isabet kolu da çalıştırılır; yaratık başına en iyisi yazılır.
  */
 export function iyimserOnizleme(state: BattleState, cmd: Command, opts: PreviewOptions = {}): CommandPreview | null {
   const actorId = (cmd as { actorId?: string }).actorId ?? '';
@@ -434,6 +434,11 @@ export function iyimserOnizleme(state: BattleState, cmd: Command, opts: PreviewO
   if (Object.keys(firstSave).some((id) => state.combatants[id]?.side === actor.side)
     || ilk.some((e) => (e.type === 'save_resolved' || e.type === 'condition_save') && e.success)) kollar.push(kol(attack, 'success'));
   const son = kollar[kollar.length - 1] as RunOut;
+  // Kritik hedefi öldürünce sağ kalana olanlar (itme ve çarpmada yanındakine hasar, durumlar) görünmez: düşük zarlı isabet kolu da katılır
+  // (tam önizlemenin kendi kolu, izi yeniden kullanılır).
+  if (attack === 'crit' && Object.values(state.combatants).some((c) => c.side !== actor.side && c.hp > 0 && (kollar[0]?.state?.combatants[c.id]?.hp ?? 1) <= 0)) {
+    kollar.push(run(state, cmd, context, { attack: 'hit', save: 'fail', dice: 'low' }, hitFace, undefined, izler));
+  }
   if (kollar.some((r) => !r.ok || beklenmedik(state, actor, r)) || son.events.some((e) => e.type === 'spell_cast' && e.countered)) return null;
   const sonuclar = kollar.map((r) => outcomeOf(state, r));
   const bir = (l: Array<string[] | undefined>) => Object.fromEntries(l.flatMap((x) => x ?? []).map((k) => [k, 1]));
