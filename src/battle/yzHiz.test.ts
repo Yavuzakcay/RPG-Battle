@@ -13,6 +13,7 @@ import { hexToFt } from '../rules/hexScale';
 import { partyAt } from '../sim/balance';
 import { contextFor, dispatch, GM_CONTEXT, type Session } from '../ui/session';
 import { chooseCommand, yzIsitma } from './ai';
+import { iyimserOnizleme, previewCommand } from './ai/preview';
 import { airPath, airReach } from './airMove';
 import { legendaryOf, legendaryTeleport, type LegendaryAction } from './boss';
 import { currentActorId, execute } from './index';
@@ -65,6 +66,58 @@ describe('kısayollu karar = kısayolsuz karar', () => {
     const g = karsilastir(basla({ canavar: ['young-red-dragon', 'mage'] }, 'buyucu', 9, 3, 'orman'), 5, 45, () => true);
     expect(new Set(g).size).toBeGreaterThan(3);
   }, 120_000);
+});
+
+/**
+ * İyimser önizlemenin "tutmayan kurtarma" kolu zarları yüksek atar: hedefin kurtarma eki (Bless, Bardic Inspiration) de yüksek gelir ve
+ * doğal 1'i tutturur. O zaman bu kol en iyi sonuç değildir (düşük zarlı kolda kurtarma tutmaz): aday bırakılmaz, tam önizlenir.
+ */
+describe('ek zarla tutan kurtarma', () => {
+  const kur = (ekler: Combatant['effects']) => {
+    const s0 = basla({ canavar: ['berserker'] }, 'k18-cleric', 9, 3).state;
+    const d = Object.values(s0.combatants).find((c) => c.monsterId === 'berserker')!;
+    const [hedef, arkada, ...uzakta] = Object.values(s0.combatants).filter((c) => c.side === 'party') as [Combatant, Combatant, ...Combatant[]];
+    const yer = (c: Combatant, col: number, row: number, p: Partial<Combatant> = {}): [string, Combatant] => [c.id, { ...c, pos: { col, row }, effects: [], ...p }];
+    const combatants = { ...s0.combatants, ...Object.fromEntries([
+      yer(d, 2, 4), yer(hedef, 1, 3, { ac: 25, saves: { ...hedef.saves, str: 5, dex: 0 }, effects: ekler, concentration: { spell: 'Bless', slotLevel: 1, turn: '1:0' } }),
+      yer(arkada, 0, 3, { ac: 25 }), ...uzakta.map((c, i) => yer(c, 14, i, { ac: 25 }))]) };
+    return { s: { ...s0, turnIndex: s0.order.indexOf(d.id), combatants } as BattleState, cmd: { type: 'shove' as const, actorId: d.id, targetId: hedef.id, effect: 'push' as const } };
+  };
+  const bless = (die: string) => ({ id: 'spells:bless', name: 'Bless', sourceId: 'k1', until: 99, dice: { die, sign: 1 as const, on: ['save' as const] } });
+  it('hedefin ek zarı doğal 1\'i tutturuyorsa iyimser sınır yok, kararlar aynı', () => {
+    const { s, cmd } = kur([bless('2d6')]);
+    expect(iyimserOnizleme(s, cmd)).toBeNull();
+    expect(karar(s, true)).toEqual(karar(s, false));
+  });
+  it('ek yokken ve ek en yüksekte de tutturamazken sınır hesaplanır', () => {
+    for (const ek of [[], [bless('1d4')]]) {
+      const { s, cmd } = kur(ek);
+      expect(iyimserOnizleme(s, cmd)?.ok).toBe(true);
+      expect(karar(s, true)).toEqual(karar(s, false));
+    }
+  });
+});
+
+/** "Kritik" kolu karşı tarafın saldırısını da kritik yapar: yaralı yaratık fırsat saldırısında yolda düşer, vardığı yerin değeri sayılmaz. */
+describe('karşı tarafın saldırısı', () => {
+  it('fırsat saldırısı doğuran hücumda iyimser sınır yok, kararlar aynı; kimse vurmuyorken var', () => {
+    const s0 = basla({ canavar: ['troll'] }, 'k18-barbarian', 5, 5).state;
+    const t = Object.values(s0.combatants).find((c) => c.monsterId === 'troll')!;
+    const parti = Object.values(s0.combatants).filter((c) => c.side === 'party');
+    for (const yakin of [true, false]) {
+      // Yakında: troll iki düşmanın arasında; birinin yanından ayrılıp ötekinin öbür yanına hücum eder.
+      const yer = yakin ? [{ col: 5, row: 4 }, { col: 7, row: 5 }] : [];
+      const combatants = { ...s0.combatants, [t.id]: { ...t, hp: 15, pos: { col: 6, row: 5 } },
+        ...Object.fromEntries(parti.map((c, i) => [c.id, { ...c, pos: yer[i] ?? { col: 0, row: 1 + i } }])) };
+      const s: BattleState = { ...s0, turnIndex: s0.order.indexOf(t.id), combatants };
+      const cmd = { type: 'monster_ability' as const, actorId: t.id, abilityId: 'charge' };
+      const tam = previewCommand(s, cmd);
+      expect(tam.ok).toBe(true);
+      expect(tam.opportunity.length > 0).toBe(yakin);
+      expect(iyimserOnizleme(s, cmd) === null).toBe(yakin);
+      expect(karar(s, true)).toEqual(karar(s, false));
+    }
+  });
 });
 
 describe('ısıtma', () => {

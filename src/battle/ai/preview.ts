@@ -17,6 +17,7 @@
  * (Lucky, Indomitable) olasılığa girmez. Saf: durum değişmez, Rng kullanılmaz.
  */
 import type { DiceRequest, RollMode } from '../../rules/dice';
+import type { RolledExtra } from '../../rules/attack';
 import { buyuAdiyla } from '../../data';
 import type { Offset } from '../../rules/hex';
 import { execute } from '../commands';
@@ -361,15 +362,31 @@ function yokla(state: BattleState, events: BattleEvent[]): { attP: Array<Record<
   return { attP, firstAtt, hitFace, firstSave };
 }
 
+interface TutanKurtarma { success?: boolean; total?: number | null; dc?: number; bonusDice?: RolledExtra[]; extra?: RolledExtra[] }
 /**
- * İyimser kol en iyi sonuç sayılamaz mı: komutu verenin saldırısı tutmadı (Mirror Image kopyası, isabeti bozan tepki) ya da karşı taraftan
- * biri faz değiştirdi, dirildi, vurulduğu kadar can kaybetmedi (yarı can fazının geçici canı, iyileşen tepki).
+ * Kurtarma yalnız ek zarın (Bless, Bardic Inspiration) yüksek gelmesiyle mi tuttu: düşük zarlı kolda tutmayabilir, o kol daha iyi olabilir.
+ * Ekler en düşükken de tutuyorsa (ya da ek zar yoksa) sonuç zara bakmaz.
+ */
+function ekZarlaTuttu(x: TutanKurtarma | undefined): boolean {
+  if (!x?.success) return false;
+  const ekler = (x.bonusDice ?? x.extra ?? []).filter((d) => d.die.includes('d') && d.value > 0);
+  if (!ekler.length) return false;
+  return typeof x.total !== 'number' || typeof x.dc !== 'number' || x.total - ekler.reduce((t, d) => t + d.value - 1, 0) < x.dc;
+}
+/**
+ * İyimser kol en iyi sonuç sayılamaz mı: komutu verenin saldırısı tutmadı (Mirror Image kopyası, isabeti bozan tepki), karşı taraf ona ya da
+ * dostuna saldırdı (fırsat saldırısı, misilleme: bu kolda o da kritik), kendisi düştü (yürüyüş ve kalan saldırılar yarım kalır) ya da karşı
+ * taraftan biri faz değiştirdi, dirildi, kurtarmasını ek zarla tutturdu, vurulduğu kadar can kaybetmedi (yarı can fazının geçici canı, iyileşen tepki).
  */
 function beklenmedik(state: BattleState, actor: Combatant, r: RunOut): boolean {
   const alinan: Record<string, number> = {};
+  if (actor.hp > 0 && (r.state?.combatants[actor.id]?.hp ?? 0) <= 0) return true;
   for (const e of r.events) {
+    if (e.type === 'attack_resolved' && state.combatants[e.actorId]?.side !== actor.side) return true;
     if (e.type === 'phase_changed' || e.type === 'life_restored') return true;
     if (e.type === 'attack_resolved' && e.actorId === actor.id && !e.hit && !e.autoMiss) return true;
+    const x = e as BattleEvent & TutanKurtarma & { targetId?: string; save?: TutanKurtarma; effects?: TutanKurtarma[] };
+    if (state.combatants[x.targetId ?? '']?.side !== actor.side && [x, x.save, ...(x.effects ?? [])].some(ekZarlaTuttu)) return true;
     if (e.type === 'attack_resolved' || e.type === 'save_resolved') alinan[e.targetId] = (alinan[e.targetId] ?? 0) + e.appliedDamage;
   }
   return Object.values(state.combatants).some((c) => c.side !== actor.side
