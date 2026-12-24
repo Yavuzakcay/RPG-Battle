@@ -8,7 +8,7 @@
  *   … -- 40 --kip havuz --hal malek-ak --kademe 5 --havuz <önceki jsonl[,…]>                              önceki savaşı kazananlardan
  *   … -- 100 --kip zincir [--son 6] [--ters]                                                              zincir (`--son N`: ilk N savaş)
  * Ayar (veri yazılmaz): `--can-ek N`, `--faz2 XdY`, `--carpan C`. `--parti <sim partisi>`, `--ilk-tohum N` (parçalı ölçüm),
- * `--tur N` tur sınırı (yoksa `roundLimit`). Her savaş bir JSON satırı (`--cikti`, eklenir); `--ozet <jsonl,…>` satırları özetler.
+ * `--isit` savaş ekranının yapay zekâ ısıtması (`ui/yzIsitma.ts`; kararlar aynı), `--tur N` tur sınırı (yoksa `roundLimit`). Her savaş bir JSON satırı (`--cikti`, eklenir); `--ozet <jsonl,…>` satırları özetler.
  */
 import { loadTrExtra } from '../i18n';
 import { loadClassData, loadMonsters } from '../data';
@@ -53,7 +53,7 @@ async function kos(): Promise<void> {
   const { SCENARIOS, partyAt, roundLimit, seeded } = await import('./balance');
   const { combatantFromSheet, execute } = await import('../battle');
   const { currentActorId } = await import('../battle/common');
-  const { chooseCommand } = await import('../battle/ai');
+  const { chooseCommand, yzIsitma } = await import('../battle/ai');
   const { contextFor } = await import('../ui/session');
   const { createMapBattle } = await import('../app/setup');
   const { applyBattleResult, statusBlock, withStatus } = await import('../app/partyStatus');
@@ -104,6 +104,7 @@ async function kos(): Promise<void> {
     const begun = execute(session.state, { type: 'start_battle' }, { playerId: 'gm', isGm: true }, rng);
     if (!begun.ok) throw new Error(begun.error);
     let state: BattleState = begun.state;
+    if (args.includes('--isit')) for (const _ of yzIsitma(state));
     const B = `${hal}-1`;
     const boy: Satir['boss'] = { buyu: {}, slot: {}, tepki: {}, efsanevi: {}, ozellik: {}, komut: {}, faz: 0, lr: 0, turTepki: 0, tepkiTur: 0 };
     const p7: Satir['parti7'] = { hasar: {}, s7: 0, sonra: {} };

@@ -3,7 +3,7 @@
  * `body.ts`'i içe aktarmaz (o `ruleVersion` → `cover` → savaş modülleri döngüsünü açar; `app/modulBaslatma.test.ts`). 64+'da
  * K69 koşulu (sürüm ≥ 53) her zaman sağlanır; sonuç `body.ts` `bodyAt`/`isMultiHex53` ile birebir aynıdır.
  */
-import { footprint, isMultiSize } from '../rules/footprint';
+import { footprint, isMultiSize, type FootprintSize } from '../rules/footprint';
 import { hexFeetOf } from '../rules/hexScale';
 import type { Offset } from '../rules/hex';
 import { k73cOn } from './k73cSurum';
@@ -24,7 +24,13 @@ export function footSize(state: St, c: { size?: Combatant['size']; riding?: stri
 }
 
 export function body64At(state: St, size: Combatant['size'] | undefined, at: Offset): Offset[] | null {
+  const s = body64Size(state, size);
+  return s ? footprint(at, s, hexFeetOf(state)) : null;
+}
+
+/** Görev YZ-HIZ: `body64At`'in çok altıgenli gövde boyutu (tek altıgenli, bayrak kapalı ya da 63 ve altında null). */
+export function body64Size(state: St, size: Combatant['size'] | undefined): FootprintSize | null {
   if (!size || !state.multiHex || !k73cOn(state)) return null;
   if (!isMultiSize(size, hexFeetOf(state))) return null;
-  return footprint(at, size === 'G' && state.multiHexMax === 'H' ? 'H' : size, hexFeetOf(state));
+  return size === 'G' && state.multiHexMax === 'H' ? 'H' : size;
 }

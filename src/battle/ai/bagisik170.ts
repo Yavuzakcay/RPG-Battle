@@ -12,10 +12,12 @@ import { guardedType, guardFactor } from '../bossSavunma';
 import { freeCast } from '../economy';
 import { resourceLeft, type AttackOption, type BattleEvent, type BattleState, type Combatant, type Command } from '../types';
 import { profileIn } from '../zones';
+import { canavarKimligi } from '../shapeMonsterCore';
+import { sightSenseFt } from '../sight';
 import { isabetIseYarar } from './preview';
 
 /** Hedef bu hasar türüne bağışık mı (hasarı veren `actor`; büyüsüz silah savunması hariç). */
-const tureBagisik = (state: BattleState, actor: Combatant, target: Combatant, type: string | undefined): boolean => {
+export const tureBagisik = (state: BattleState, actor: Combatant, target: Combatant, type: string | undefined): boolean => {
   const p = profileIn(state, target, false, actor);
   return !!p.immuneAll || (!!type && p.immunities.includes(type.toLowerCase()));
 };
@@ -39,6 +41,41 @@ export function bosSaldiri(state: BattleState, actor: Combatant, cmd: Command, e
   }
   if (!n || isabetSonrasi(actor, events)) return false;
   return !isabetIseYarar(state, cmd, actor);
+}
+
+/**
+ * Görev YZ-HIZ: boş çıkan silah saldırısının boşluğu saldıranın yerinden bağımsız mı (yer taraması onu başka yerden yeniden denemez).
+ * Yalnız saldıranın yerine bakabilecek hiçbir kural yoksa evet: saldıranda ek paket, imza, biçim, canavar kökü, güçlendirme ve aura
+ * yok; ustalık itme, düşürme ve yanındakine vurma değil; hiçbir karşı taraf yaratığı hasarsız saldırıya yere bağlı tepki veremez
+ * (`hasarsizaTepkisiz`); özel duyulu saldırana karşı hedefte kopya (Mirror Image) yok; saldırı otomatik ıska değil. Bilinmeyen durumda hayır (tam denenir).
+ */
+export function yerdenBagimsizBos(state: BattleState, actor: Combatant, cmd: Command, events: readonly BattleEvent[]): boolean {
+  if (cmd.type !== 'attack' || cmd.cunning?.length || cmd.brutal || cmd.mastery || cmd.grab) return false;
+  const o = cmd.option;
+  if (o.spell || o.beast || o.pact || o.bumerang || (o.mastery && !YERSIZ_USTALIK.has(o.mastery))) return false;
+  if (actor.paket || actor.imza || actor.shape || canavarKimligi(actor) || actor.buffs?.length || actor.riding) return false;
+  if (actor.effects?.some((e) => e.aura || e.auras?.length || e.inspireUses?.length)) return false;
+  // Kopyaları yalnız özel duyulu saldıran yakından ayırt eder (`mirrorImageHit`).
+  if ((sightSenseFt(state, actor) > 0 || actor.effects?.some((e) => e.tremorsense)) && state.combatants[cmd.targetId]?.effects?.some((e) => e.images)) return false;
+  if (events.some((e) => e.type === 'attack_resolved' && e.autoMiss)) return false;
+  return Object.values(state.combatants).every((c) => c.side === actor.side || hasarsizaTepkisiz(c, c.id === cmd.targetId && o.ranged));
+}
+const YERSIZ_USTALIK = new Set<string>(['sap', 'slow', 'vex', 'graze', 'nick']);
+/** Hasar almayan yaratığın saldırandan uzaklığa bakmayan ya da hasar isteyen tepkileri. */
+const HASAR_TEPKISI = new Set<string>(['counterspell', 'rebuke', 'retaliate', 'shield', 'parry']);
+/** Kendi eylemiyle, turuyla ya da verdiği hasarla işleyen ilkel tetikleri (saldırıya uğrayınca işlemez). */
+const KENDI_TETIGI = new Set<string>(['pasif', 'eylem', 'bonus', 'serbest', 'isabet', 'oldurunce', 'hasarVerince', 'hasarAlinca', 'buyuYuvasi', 'turBasi', 'turSonu', 'savasBasi']);
+/**
+ * Yaratık, hasarsız silah saldırısına saldıranın yerine göre değişen bir yanıt veremez mi. İmza alt sınıfı yalnız uzaktan vurulan
+ * hedefin kendisindeyse güvenli (tepkileri yakın dövüşe, hasara ya da dostunun vurulmasına bağlı); ek paket ilkelinde koşul yok.
+ */
+function hasarsizaTepkisiz(c: Combatant, uzaktanHedef: boolean): boolean {
+  if (c.readied || (c.imza && !uzaktanHedef) || c.reactions?.some((r) => !HASAR_TEPKISI.has(r.kind))) return false;
+  return !c.paket?.ozellikler.some((z) => z.ilkeller.some((i) => {
+    if (i.kosul || i.tur === 'aura' || i.tur === 'isinlan') return true;
+    if (i.tur === 'tepki') return !((i.olay === 'banaIsabet' && i.etki === 'iskalat') || (i.olay === 'dostaIsabet' && i.etki === 'hasarAzalt') || (i.olay === 'hasarAldim' && i.etki === 'karsiVurus'));
+    return i.tetik !== undefined && !KENDI_TETIGI.has(String(i.tetik));
+  }));
 }
 
 /**

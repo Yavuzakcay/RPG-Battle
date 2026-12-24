@@ -43,6 +43,15 @@
   "cover": {".":"sand","d":"sand","g":"leaves"},
   "note": "Çöl: açık kumda kuma gömülerek, kum tepesinde (d) ve çalılıkta (g) daha kolay; kaya, sütun, sandık ve ağaç dibinde gizlenilir."
  },
+ "oneriHedef": {
+  "ad": {"tr":"Ejder avcısının kılıcı","en":"The dragon slayer’s sword"},
+  "list": [
+   {"id":"kilic","kind":"retrieve","objectId":"ejder-kilici","hexes":[[1,12],[1,13],[1,14],[2,11],[2,12],[2,13],[2,14]]}
+  ],
+  "nesneler": [
+   {"id":"ejder-kilici","kind":"sword","at":[24,16]}
+  ]
+ },
  "variants": [
   {
    "id": "gunduz",

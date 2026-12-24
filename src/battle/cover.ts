@@ -255,7 +255,8 @@ function evaluate(state: BattleState, path: Offset[], ignore: string[], target: 
     const t = terrainAt(state, h);
     if (t.blocksSight || t.outOfBounds) return { blocked: true, blockedBy: t.name, cover: 0 };
     take(t.cover, t.name);
-    const between = coveringAt(state, h).find((c) => !ignore.includes(c.id) && c.id !== target.id && isTargetable(c));
+    const ustunde = coveringAt(state, h);
+    const between = ustunde.length ? ustunde.find((c) => !ignore.includes(c.id) && c.id !== target.id && isTargetable(c)) : undefined;
     if (between) take(2, between.name);
   }
   if (end) {
@@ -300,7 +301,21 @@ export function barrierBetween(state: BattleState, a: Combatant, b: Combatant): 
   return lof.blocked ? lof.blockedBy ?? 'engel' : solidWallBetween(state, a, b);
 }
 
+/**
+ * Görev YZ-HIZ: yapay zekânın denediği durumlarda (`hatBellegiAc`: karar durumu ve varsayımsal yerler) iki yaratık arasındaki görüş ve
+ * siper bir kez hesaplanır (durum değişmez nesne). Bellek açılmamış durumda (oyun, testler) her soru baştan hesaplanır.
+ */
+const hatBellek = new WeakMap<BattleState, Map<string, LineOfFire>>();
+export const hatBellegiAc = (state: BattleState): void => { if (!hatBellek.has(state)) hatBellek.set(state, new Map()); };
 export function lineOfFire(state: BattleState, attacker: Combatant, target: Combatant): LineOfFire {
+  const b = hatBellek.get(state);
+  if (!b || state.combatants[attacker.id] !== attacker || state.combatants[target.id] !== target) return lineOfFireOf(state, attacker, target);
+  const k = `${attacker.id}|${target.id}`;
+  let r = b.get(k);
+  if (!r) { r = lineOfFireOf(state, attacker, target); b.set(k, r); }
+  return r;
+}
+function lineOfFireOf(state: BattleState, attacker: Combatant, target: Combatant): LineOfFire {
   // Görev WS92 (92+ işareti): mide Total Cover; içerideki yalnız yutanını görür.
   if (insideBlocks(attacker, target)) return { blocked: true, blockedBy: 'mide', cover: 0 };
   return withGranted(state, target, lineOfFireRaw(state, attacker, target));

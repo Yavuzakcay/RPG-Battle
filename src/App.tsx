@@ -208,6 +208,10 @@ function Screens({ screen, setScreen }: { screen: Screen; setScreen: (s: Screen)
     const l = yolculukKadrosu(charsRef.current, once, sonra, new Date().toISOString());
     if (l !== charsRef.current) store(l);
   };
+  /** Görev TESLIM: teslim olanlar için verilen karar partinin hizalanmasına (tembel; hizalanma kuralları ana parçada değil). */
+  const teslimYaz = (final: BattleState | null | undefined) => {
+    if (final?.teslimKarari) void import('./app/teslimSonuc').then((m) => store(m.teslimHizalanma(charsRef.current, final)));
+  };
   // Kuyruk KQ4 CK1: karakter kâğıdı penceresi (listeden).
   const [sheetFor, setSheetFor] = useState<SavedCharacter | null>(null);
   const home = () => setScreen({ name: 'home' });
@@ -338,18 +342,18 @@ function Screens({ screen, setScreen }: { screen: Screen; setScreen: (s: Screen)
       if (screen.seruven) {
         const node = screen.seruven;
         return <Battle initial={screen.session} restored={false} exitLabel={t().seruven.title} mapFilter={screen.mapFilter}
-          onExit={(final) => setScreen({ name: 'seruven', result: final && (final.status === 'finished' || node.startsWith('link:') || node.startsWith('yer:') || node.startsWith('hapis:')) ? { final, node } : null })} />;
+          onExit={(final) => { teslimYaz(final); setScreen({ name: 'seruven', result: final && (final.status === 'finished' || node.startsWith('link:') || node.startsWith('yer:') || node.startsWith('hapis:')) ? { final, node } : null }); }} />;
       }
       if (screen.watch) return <Battle initial={screen.session} watch={screen.watch} restored onExit={() => setScreen({ name: 'katil' })} />;
       if (screen.journey) return <Battle initial={screen.session} restored={false} exitLabel={t().journey.title}
-        onExit={(final) => setScreen({ name: 'journey', result: final?.status === 'finished' ? final : null })} />;
+        onExit={(final) => { teslimYaz(final); setScreen({ name: 'journey', result: final?.status === 'finished' ? final : null }); }} />;
       if (screen.oda) {
         const oda = screen.oda;
         return <Battle initial={screen.session} goalDraft={screen.goalDraft} restored={screen.restored === true} exitLabel={t().oda.back}
           onEvents={(ev) => { if (odaCanli) odaCanli.hostYayinla(oda, ev); else void import('./screens/odaCanli').then((m) => { odaCanli = m; m.hostYayinla(oda, ev); }); }}
           odaId={oda}
           onExit={(final, olaylar) => {
-            if (final?.status === 'finished') store(applyBattleResult(characters, final, { olaylar }));
+            if (final?.status === 'finished') { store(applyBattleResult(characters, final, { olaylar })); teslimYaz(final); }
             // Bitince oda ayarları açılır ve son savaş özeti yazılır; bitmediyse kayıtlı savaş için kilitli kalır.
             void import('./oda/exit').then((m) => m.roomBattleExit(oda, final));
             setScreen({ name: 'oda', roomId: oda });
@@ -358,7 +362,7 @@ function Screens({ screen, setScreen }: { screen: Screen; setScreen: (s: Screen)
       return <Battle initial={screen.session} goalDraft={screen.goalDraft} restored={screen.restored === true} exitLabel={t().battle.toSetup}
         onExit={(final, olaylar) => {
           // Biten savaşta karakterlerin kalan HP'si, kaynakları ve slotları kaydedilir (dinlenmezse yaralı başlarlar).
-          if (final?.status === 'finished') store(applyBattleResult(characters, final, { olaylar }));
+          if (final?.status === 'finished') { store(applyBattleResult(characters, final, { olaylar })); teslimYaz(final); }
           setScreen({ name: 'gm' });
         }} />;
     case 'journey':

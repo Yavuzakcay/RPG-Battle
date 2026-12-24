@@ -79,6 +79,8 @@ export interface YeniHarita {
   gizli?: boolean;
   hide?: unknown;
   variants: ReadonlyArray<{ id: string; name: string; nameEn?: string; image: string; rules?: readonly unknown[]; effects?: readonly unknown[] }>;
+  /** HARITA-HEDEF: önerilen hedef, doğrudan v2 altıgeniyle (1 tabanlı; RawMap `oneriHedef` biçimi). */
+  oneriHedef?: unknown;
 }
 export interface KoordinatYeri { yol: string; poligon?: Poligon; noktalar?: readonly Nokta[] }
 

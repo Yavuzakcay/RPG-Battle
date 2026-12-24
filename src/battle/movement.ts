@@ -43,7 +43,7 @@ import { gemToprakBukme } from './gemImzaCore';
 import { yuzmeOn } from './yuzmeSurum';
 import { waterHexAt, swimTile } from './yuzme';
 import type { Rng } from '../rules/dice';
-import type { BattleEvent, BattleState, Combatant, CommandContext } from './types';
+import type { BattleEvent, BattleState, MapState, Combatant, CommandContext } from './types';
 import { climbs, flySpeed, hovers, isAirborne, spellJumpFt } from './flight';
 import { riderStackFt, seatedRider } from './riderCore';
 import { binekMb3On, binekMb4On } from './binekSurum';
@@ -71,12 +71,33 @@ import { karar104On } from './karar104Surum';
 import { ftToHex, hexToFt, adjacentFt, adjacentHexes, costHexes } from '../rules/hexScale';
 import { ayak169, govde169On } from './govde169';
 import { duvarKurali } from './donukHavaSurum';
+import { nedenGerekmez } from './yzSuzgec';
 
 /** Kullanıcıya gösterilen 1 tabanlı konum metni. */
 export const hexLabel = (o: Offset): string => `sütun ${o.col + 1}, satır ${o.row + 1}`;
 
 /** Savaştaki haritanın o anki altıgeni (ızgara dışı oyun alanı dışı sayılır). */
 export function terrainAt(state: BattleState, o: Offset): TerrainType {
+  const map = state.map;
+  const ch = map?.tiles[o.row]?.[o.col];
+  if (!map || ch === undefined || (!map.zones?.length && !map.objects?.length)) return terrainOf(ch ?? '#');
+  // Görev YZ-HIZ: etkin zemin yalnız haritanın zemini, alanları, nesneleri, kural anahtarları ve sürümüne bağlı: harita başına bellek.
+  let b = zeminBellek.get(map);
+  if (!b || b.zones !== map.zones || b.nz !== map.zones?.length || b.objects !== map.objects || b.no !== map.objects?.length || b.surum !== state.kuralSurumu
+    || b.toggles !== map.ruleToggles || b.params !== map.ruleParams) {
+    b = { zones: map.zones, nz: map.zones?.length, objects: map.objects, no: map.objects?.length, surum: state.kuralSurumu, toggles: map.ruleToggles, params: map.ruleParams, hex: [] };
+    zeminBellek.set(map, b);
+  }
+  const i = o.row * (map.tiles[0]?.length ?? 0) + o.col;
+  const hit = b.hex[i];
+  if (hit && hit.ch === ch) return hit.t;
+  const t = terrainAtUncached(state, o);
+  b.hex[i] = { ch, t };
+  return t;
+}
+const zeminBellek = new WeakMap<MapState, Pick<MapState, 'zones' | 'objects'> & { nz?: number; no?: number; surum?: number; toggles: MapState['ruleToggles']; params: MapState['ruleParams'];
+  hex: Array<{ ch: string; t: TerrainType } | undefined> }>();
+function terrainAtUncached(state: BattleState, o: Offset): TerrainType {
   const t = terrainOf(state.map?.tiles[o.row]?.[o.col] ?? '#');
   // K17 G1: geçilmez büyü duvarı (Wall of Force, Wall of Stone) altıgeni engel yapar (hareket, siper, görüş/hat).
   const wall = state.map?.zones?.length ? solidWallAt(state, o) : null;
@@ -675,6 +696,7 @@ export function executeMove(state: BattleState, actor: Combatant, to: Offset, rn
       const moved: BattleEvent = { type: 'moved', actorId: actor.id, path: [to], cost: step };
       return finish(state, [moved, ...conveyorSlideEvents(applyEvents(state, [moved]), actor.id, to, from)]);
     }
+    if (nedenGerekmez()) return fail('Hareket yetmiyor.');
     const any = findPath(from, to, size, cost);
     // Kuyruk MB4 (72+, çok altıgen): binicili bineğin gövdesi geçide sığmıyorsa (tek altıgenlik yol varken) açık neden.
     if (!any && actor.rider && binekMb4On(state) && isMultiHex53(state, actor) && findPath(from, to, size, moveCostFn(state, { ...actor, size: 'M' }))) {

@@ -200,5 +200,14 @@
    "state": "closed",
    "note": "K34b: taht salonuna geçiş."
   }
- ]
+ ],
+ "oneriHedef": {
+  "ad": {"tr": "Donjonun anahtarı", "en": "Key to the keep"},
+  "list": [
+   {"id": "anahtar", "kind": "retrieve", "objectId": "donjon-anahtari", "hexes": [[11, 5], [10, 5], [12, 5]]}
+  ],
+  "nesneler": [
+   {"id": "donjon-anahtari", "kind": "key", "at": [5, 5]}
+  ]
+ }
 }
