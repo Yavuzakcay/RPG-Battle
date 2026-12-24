@@ -35,8 +35,8 @@ import { checkReach, monsterAttackReach, optionReach } from './range';
 import { canReact, feetBetween, reactionUsed } from './reactions';
 import { registerAfterAttack } from './reactionHooks';
 import { readyOn } from './readySurum';
-import { hazirla185On } from './hazirla185Surum';
-import { hedefSec, kendiTarafaDegen, OLCUM, type Secim } from './hazirlaHedef';
+import { hazirla186On } from './hazirla186Surum';
+import { dusenDost, hedefSec, iyilestiren, kendiTarafaDegen, OLCUM, type Secim } from './hazirlaHedef';
 import { applyEvents } from './reduce';
 import { spendSlot } from './slots';
 import { registerAfterStep, registerCommandEnd, registerTurnStart } from './turnHooks';
@@ -253,23 +253,26 @@ function bosaSalma(c: Combatant, events: BattleEvent[]): number | undefined {
   return events.some((e) => { const t = (e as { targetId?: unknown }).targetId; return typeof t === 'string' && !disi.has(t); }) ? undefined : bagisik[0]!.immuneTo;
 }
 
-/** Tutulan büyünün geçerli hedefleri (kuru çalıştırma) ve öneri. 185+ sıra ve öneri `hazirlaHedef.ts`'te; 184 ve altı savaşçı sırası, ilk aday. */
+/** Tutulan büyünün geçerli hedefleri (kuru çalıştırma) ve öneri. 186+ sıra ve öneri `hazirlaHedef.ts`'te; 185 ve altı savaşçı sırası, ilk aday. */
 function spellChoices(state: BattleState, c: Combatant, sourceId: string): { choices: Secim[]; oneri?: string | null } {
   if (!moduleSlots.readyCast) return { choices: [] };
-  const v185 = hazirla185On(state);
+  const v186 = hazirla186On(state);
   const sp = spells.find((s) => s.name === (c.readied?.response as { spellName: string }).spellName);
-  const cands = ['-', ...Object.values(state.combatants).filter((t) => t.pos && t.hp > 0 && !t.summon?.gone && !t.offFloor).map((t) => t.id)];
+  // 186+: iyileştirme 0 HP'deki, ölmemiş dosta da (geçerliliği büyünün kendi yapımı denetler) ve hep hedefli (Power Word Heal hedefsiz boşa gidiyordu).
+  const dusen = v186 && !!sp && iyilestiren(state, sp);
+  const cands = [...(dusen ? [] : ['-']), ...Object.values(state.combatants)
+    .filter((t) => t.pos && (t.hp > 0 || (dusen && dusenDost(t, c))) && !t.summon?.gone && !t.offFloor).map((t) => t.id)];
   const out: Array<Secim & { degen: number }> = [];
   const sim = withHeldSlot(state, c);
   for (const id of cands) {
-    const r = moduleSlots.readyCast(sim, spellCmd(sim, sim.combatants[c.id] as Combatant, id), v185 ? OLCUM : DRY);
+    const r = moduleSlots.readyCast(sim, spellCmd(sim, sim.combatants[c.id] as Combatant, id), v186 ? OLCUM : DRY);
     if (!r.ok) continue;
     const bagisik = bosaSalma(c, r.events);
-    out.push({ id, label: id === '-' ? (c.readied?.response as { spellName: string }).spellName : (state.combatants[id] as Combatant).name, ...(bagisik !== undefined ? { bagisik } : {}), degen: v185 ? kendiTarafaDegen(sim, c, r.events, moduleSlots.readyChain?.(r.state, r.events, OLCUM) ?? r) : 0 });
+    out.push({ id, label: id === '-' ? (c.readied?.response as { spellName: string }).spellName : (state.combatants[id] as Combatant).name, ...(bagisik !== undefined ? { bagisik } : {}), degen: v186 ? kendiTarafaDegen(sim, c, r.events, moduleSlots.readyChain?.(r.state, r.events, OLCUM) ?? r) : 0 });
   }
   // Hedefsiz yapılabiliyorsa yaratık seçimi gerekmez.
   const kalan = out.some((x) => x.id === '-') ? out.filter((x) => x.id === '-') : out;
-  return v185 && sp ? hedefSec(state, c, sourceId, sp, kalan) : { choices: kalan.map(({ degen: _d, ...x }) => x) };
+  return v186 && sp ? hedefSec(state, c, sourceId, sp, kalan) : { choices: kalan.map(({ degen: _d, ...x }) => x) };
 }
 
 /** Tetiklenen hazırlığın salınması: karar, tepki, yanıt olayları. Kullanılmazsa boş (hazırlık sürer). */
@@ -300,7 +303,7 @@ function release(state: BattleState, c: Combatant, ev: Trigger, rng: Rng): Battl
   const ilk = firstAnswer(option);
   const answer = askReaction(rng, {
     reactorId: c.id, trigger: 'ready', sourceId: src.id, info: { label: t.ad.tr }, options: [option],
-    // Görev HAZIRLA-HEDEF (185+): öneri kendi tarafına zarar vermez; güvenli hedef yoksa boş ve "Her zaman" ayarında da sorulur.
+    // Görev HAZIRLA-HEDEF (186+): öneri kendi tarafına zarar vermez; güvenli hedef yoksa boş ve "Her zaman" ayarında da sorulur.
     suggested: oneri === undefined ? ilk : oneri === null ? null : { option: 'ready', choice: oneri },
     ...(oneri === null && ilk ? { sor: true } : {}),
   });

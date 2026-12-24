@@ -52,7 +52,7 @@ export interface ReactionRequest {
   options: ReactionOption[];
   /** Kural tabanlı öneri (yapay zekâ): kullanılmazsa null. */
   suggested: ReactionAnswer;
-  /** Görev HAZIRLA-HEDEF (185+): öneri yok, çünkü her seçim kendi tarafına zararlı: "Her zaman" ayarı kendiliğinden kullanmaz, sorar. */
+  /** Görev HAZIRLA-HEDEF (186+): öneri yok, çünkü her seçim kendi tarafına zararlı: "Her zaman" ayarı kendiliğinden kullanmaz, sorar. */
   sor?: true;
 }
 

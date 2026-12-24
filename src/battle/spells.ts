@@ -2,7 +2,7 @@
 import { dirilisYeri } from './dirilis';
 import { tekParca, vurusParcalari } from './elmasKabuk';
 import { yakindaOn } from './yakindaSurum';
-import { hazirla185On } from './hazirla185Surum';
+import { hazirla186On } from './hazirla186Surum';
 import { spellTargetHookEvents } from './spellTargetHook';
 import { dominantType, sakatlikAdaylari, sakatlikPay } from './sakatlik';
 import { sakatlikSurumOn } from './sakatlikSurum';
@@ -2145,7 +2145,7 @@ function executeEffect(state: BattleState, actor: Combatant, cmd: CastCommand, s
     // Görev K9c: tırmanma ve büyülü zıplama.
     ...(spec.climb ? { climb: true } : {}), ...(spec.jumpFt ? { jumpFt: spec.jumpFt } : {}), ...(spec.waterWalk ? { waterWalk: true } : {}),
     ...(spec.auraLife ? { auraLife: spec.auraLife } : {}), ...(spec.freeMove ? { freeMove: true } : {}),
-    ...(spec.retortDice && choice ? { retort: { dice: spec.retortDice, type: choice === 'cold' ? 'fire' : 'cold', ...(hazirla185On(state) ? { seviye: slot.slotLevel ?? spell.level } : {}) } } : {}),
+    ...(spec.retortDice && choice ? { retort: { dice: spec.retortDice, type: choice === 'cold' ? 'fire' : 'cold', ...(hazirla186On(state) ? { seviye: slot.slotLevel ?? spell.level } : {}) } } : {}),
     // Görev CLERIC: Sanctuary (büyücünün DC'si), Warding Bond (bağ: büyücü), Bestow Curse seçenekleri (koyan: büyücü).
     ...(spec.sanctuary ? { sanctuary: { dc: actor.spellSaveDc ?? 10, ...(spec.sanctuaryHasarli && sanctuaryHasarliOn(state) ? { yalnizHasarli: true as const } : {}) } } : {}), ...(spec.bond ? { bondTo: actor.id } : {}),
     ...(spec.saveBonusAll ? { saveMod: { str: spec.saveBonusAll, dex: spec.saveBonusAll, con: spec.saveBonusAll, int: spec.saveBonusAll, wis: spec.saveBonusAll, cha: spec.saveBonusAll } } : {}),

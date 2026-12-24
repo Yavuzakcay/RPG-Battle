@@ -1,13 +1,14 @@
 /**
- * Görev HAZIRLA-HEDEF (kural sürümü 185): tutulan büyü (Hazırla) salınırken hedef seçeneklerinin sırası ve motorun önerisi. Saf.
+ * Görev HAZIRLA-HEDEF (kural sürümü 186): tutulan büyü (Hazırla) salınırken hedef seçeneklerinin sırası ve motorun önerisi. Saf.
  *
  * - Zararlı büyü: tetikleyen düşman, öbür düşmanlar, en sonda dostlar ve büyücü; aynı kademede kendi tarafına en az değen önce.
  *   Öneri yalnız bir düşman ve yalnız büyü kendi tarafından kimseye (masumlar dahil) değmiyorsa; yoksa boş.
- * - Yararlı büyü: önce dostlar ve büyücü (iyileştirmede canı en çok eksilen), sonra düşmanlar.
+ * - Yararlı büyü: önce dostlar ve büyücü (iyileştirmede 0 HP'deki, sonra canı en çok eksilen), sonra düşmanlar.
  */
 import type { Spell, SpellMechanics, ZoneSpec } from '../data/types';
 import type { Rng } from '../rules/dice';
 import type { ReactionOption, ReactionRequest } from '../rules/reactionChoice';
+import { isTargetable } from './common';
 import { spellHarms } from './range';
 import { mechanicsAt } from './spellVersion';
 import type { BattleEvent, BattleState, Combatant } from './types';
@@ -19,6 +20,14 @@ export type Secim = NonNullable<ReactionOption['choices']>[number];
 export const OLCUM: Rng = Object.assign(() => 0.5, { react: (q: ReactionRequest) => (q.trigger === 'choice' ? q.suggested : null) });
 
 const kendi = (t: Combatant, c: Combatant): boolean => t.side === c.side || !!t.civilian;
+
+/** Hedefine can veren büyü mü (Cure Wounds, Mass Cure Wounds, Heal, Power Word Heal). */
+export function iyilestiren(state: BattleState, sp: Spell): boolean {
+  const m = mechanicsAt(state, sp) as SpellMechanics & { powerWord?: string };
+  return m.kind === 'heal' || m.powerWord === 'heal';
+}
+/** 0 HP'deki, ölmemiş dost: tutulan iyileştirmenin adayı (ölü ya da haritada hedef alınamayan değil). */
+export const dusenDost = (t: Combatant, c: Combatant): boolean => t.hp <= 0 && t.life !== 'dead' && kendi(t, c) && isTargetable(t);
 
 /** Alan içindekini zorluyor mu (hasar, kurtarma, durum, zorlu arazi, sessizlik, örtü, duvar); yalnız ışık ya da koruma değil. */
 const alanZorlar = (z: ZoneSpec): boolean => !!(z.save || z.damage || z.conditions || z.difficult || z.silence || z.obscured || z.solid || z.cage);
@@ -59,11 +68,11 @@ export function kendiTarafaDegen(state: BattleState, c: Combatant, buyu: readonl
 /** Sıralı seçenekler ve öneri (`null`: güvenli hedef yok; oyuncuya sorulur). `-`: hedefsiz büyü. */
 export function hedefSec(state: BattleState, c: Combatant, kaynakId: string, sp: Spell, adaylar: Array<Secim & { degen: number }>): { choices: Secim[]; oneri: string | null } {
   const zararli = zararliBuyu(state, sp);
-  const iyilestirme = mechanicsAt(state, sp).kind === 'heal';
+  const iyilestirme = iyilestiren(state, sp);
   const puan = (x: Secim & { degen: number }): number[] => {
     const t = state.combatants[x.id];
     if (!t) return [0, x.degen];
-    if (!zararli) return kendi(t, c) ? [0, iyilestirme ? t.hp - t.maxHp : 0] : [1, 0];
+    if (!zararli) return !kendi(t, c) ? [1, 0, 0] : iyilestirme ? [0, t.hp <= 0 ? 0 : 1, t.hp - t.maxHp] : [0, 0, 0];
     return [x.id === kaynakId ? 0 : kendi(t, c) ? 2 : 1, x.degen, x.id === c.id ? 1 : 0];
   };
   const sirali = adaylar.map((x) => ({ x, p: puan(x) }))

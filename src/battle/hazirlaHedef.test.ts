@@ -1,6 +1,6 @@
 /**
- * Görev HAZIRLA-HEDEF (kural sürümü 185; DECISIONS.md HAZIRLA-HEDEF): tutulan büyünün hedef sırası ve önerisi, güvenli hedef yokken
- * "Her zaman" ayarının sorması, Fire Shield karşılığının büyü seviyesine bağışıklığı. 184 ve altı aynen.
+ * Görev HAZIRLA-HEDEF (kural sürümü 186; DECISIONS.md HAZIRLA-HEDEF): tutulan büyünün hedef sırası ve önerisi, güvenli hedef yokken
+ * "Her zaman" ayarının sorması, Fire Shield karşılığının büyü seviyesine bağışıklığı. 185 ve altı aynen.
  */
 import { describe, expect, it } from 'vitest';
 import { kagitSheet, sheetFoeCombatant } from '../app/sheetFoe';
@@ -12,7 +12,7 @@ import { decideBy, type ReactionPolicy, type ReactionRequest } from '../rules/re
 import { arena, caster, type Run } from './b93fixtures';
 import { execute } from './commands';
 import { GM, P1 } from './fixtures';
-import { HAZIRLA185_VERSION as YENI } from './hazirla185Surum';
+import { HAZIRLA186_VERSION as YENI } from './hazirla186Surum';
 import type { AttackOption, BattleEvent, Combatant, Command } from './types';
 
 const ESKI = YENI - 1;
@@ -43,7 +43,7 @@ function sal(...x: Parameters<typeof kur>) {
 }
 
 describe('HAZIRLA-HEDEF: tutulan Fireball', () => {
-  it('büyücü listede ilk sıradayken öneri tetikleyen düşman; sonra öbür düşmanlar, en sonda dost ve büyücü (184: büyücünün kendisi)', () => {
+  it('büyücü listede ilk sıradayken öneri tetikleyen düşman; sonra öbür düşmanlar, en sonda dost ve büyücü (185: büyücünün kendisi)', () => {
     const y = sal(YENI, 'Fireball', [['B', {}, o(11, 3)], ['E', {}, o(13, 5)]], o(8, 3), [{}, o(2, 3)]);
     expect([y.sira, y.oneri, y.salindi]).toEqual(['BECA', 'B', true]);
     expect(y.r.c('B').hp).toBeLessThan(60);
@@ -95,7 +95,7 @@ describe('HAZIRLA-HEDEF: tutulan Fireball', () => {
 });
 
 describe('HAZIRLA-HEDEF: uygun düşman yokken', () => {
-  it('menzilde yalnız dost varsa ona saldırı önerilmez (184: önerilir)', () => {
+  it('menzilde yalnız dost varsa ona saldırı önerilmez (185: önerilir)', () => {
     const y = sal(YENI, 'Shocking Grasp', [['B', {}, o(11, 3)]], o(8, 3), [{}, o(3, 4)]);
     expect([y.sira, y.istem?.suggested, y.istem?.sor, y.r.c('C').hp]).toEqual(['C', null, true, 30]);
     expect(sal(ESKI, 'Shocking Grasp', [['B', {}, o(11, 3)]], o(8, 3), [{}, o(3, 4)]).oneri).toBe('C');
@@ -116,13 +116,48 @@ describe('HAZIRLA-HEDEF: tutulan iyileştirme', () => {
   });
 });
 
+describe('HAZIRLA-HEDEF: tutulan iyileştirme 0 HP\'deki dosta', () => {
+  const yerde = (life: 'dying' | 'stable' | 'dead'): Partial<Combatant> => ({ hp: 0, life, conditions: ['Unconscious', 'Prone'], deathSaves: { successes: 0, failures: life === 'dead' ? 3 : 1 } } as Partial<Combatant>);
+  const dene = (rules: number, life: 'dying' | 'stable' | 'dead', spell = 'Cure Wounds', b: Partial<Combatant> = {}) =>
+    sal(rules, spell, [['B', b, o(8, 3)]], o(4, 3), [yerde(life), o(3, 4)], { hp: 40 });
+  it('ölmeyen dost listede ve önerilen o (büyücünün canı daha çok eksik olsa da); büyüyle kalkar', () => {
+    for (const life of ['dying', 'stable'] as const) {
+      const y = dene(YENI, life);
+      expect([y.sira, y.oneri, y.salindi]).toEqual(['CAB', 'C', true]);
+      expect(y.r.c('C').hp).toBeGreaterThan(0);
+      expect(y.r.c('C').life).not.toBe(life);
+      expect(y.r.c('C').conditions).not.toContain('Unconscious');
+      expect(y.r.c('A').hp).toBe(40);
+    }
+  });
+  it('Mass Cure Wounds, Heal ve Power Word Heal de onu önerir', () => {
+    for (const ad of ['Mass Cure Wounds', 'Heal', 'Power Word Heal']) { const y = dene(YENI, 'dying', ad); expect([ad, y.oneri, y.r.c('C').hp > 0]).toEqual([ad, 'C', true]); }
+    expect(dene(ESKI, 'dying', 'Power Word Heal').sira).toBe('-');
+  });
+  it('ölü dost listede yok; 0 HP\'deki düşman da yok', () => {
+    const y = dene(YENI, 'dead');
+    expect([y.sira, y.oneri, y.r.c('C').hp]).toEqual(['AB', 'A', 0]);
+    const { r, hamle } = kur(YENI, 'Cure Wounds', [['B', {}, o(8, 3)], ['E', { ...yerde('dying') }, o(3, 2)]], o(4, 3));
+    let sira: string | undefined;
+    r.do(hamle, GM, Object.assign(() => 0.5, { react: (q: ReactionRequest) => { if (q.trigger === 'ready') sira = q.options[0]?.choices?.map((c) => c.id).join(''); return null; } }) as Rng);
+    expect(sira).toBe('AB');
+  });
+  it('185\'te eski davranış: 0 HP\'deki dost seçilemez', () => {
+    const e = dene(ESKI, 'dying');
+    expect([e.sira, e.oneri, e.r.c('C').hp]).toEqual(['AB', 'A', 0]);
+  });
+  it('zararlı büyünün listesi değişmez: 0 HP\'deki dost yok', () => {
+    expect(dene(YENI, 'dying', 'Fireball').sira).toBe('BA');
+  });
+});
+
 describe('HAZIRLA-HEDEF: "Her zaman" ayarı', () => {
   const oyna = (ayar: ReactionPolicy, foes: Yer[], to: Offset, rules = YENI) => {
     const { r, hamle } = kur(rules, 'Fireball', foes, to);
     return runStep((rng) => execute(r.state, hamle, GM, rng), newBook(), { ask: () => false, auto: () => 0.5, reaction: (q) => decideBy(ayar, q) });
   };
   const cani = (x: ReturnType<typeof oyna>, id: string) => (x.ok && x.value.ok ? x.value.state.combatants[id]!.hp : null);
-  it('güvenli hedef varsa kendiliğinden salınır, yoksa oyuncuya sorulur (184: büyücü kendini yakar)', () => {
+  it('güvenli hedef varsa kendiliğinden salınır, yoksa oyuncuya sorulur (185: büyücü kendini yakar)', () => {
     const temiz = oyna('always', [['B', {}, o(11, 3)]], o(8, 3));
     expect(cani(temiz, 'A')).toBe(100);
     expect(cani(temiz, 'B')).toBeLessThan(60);
@@ -176,13 +211,13 @@ describe('HAZIRLA-HEDEF: Fire Shield ve büyü seviyesine bağışıklık', () =
     expect(evs.some((e) => e.type === 'attack_resolved' && e.hit)).toBe(true);
     return { evs, kayip: once - r.c('B').hp, bagisik: evs.find((e) => e.type === 'spell_immune') };
   };
-  it('Kara Malek Fire Shield\'lıya vurunca karşılık hasarı almaz, günlükte bağışıklık yazar (184: alır)', () => {
+  it('Kara Malek Fire Shield\'lıya vurunca karşılık hasarı almaz, günlükte bağışıklık yazar (185: alır)', () => {
     const y = kara(YENI, 4);
     expect([y.kayip, y.evs.some((e) => e.type === 'effect_tick')]).toEqual([0, false]);
     expect(y.bagisik).toMatchObject({ actorId: 'A', targetId: 'B', label: 'Fire Shield', level: 4, immuneTo: 6 });
     expect(kara(ESKI, 4).kayip).toBeGreaterThan(0);
   });
-  it('7. seviye yuvayla yapılmış Fire Shield işler; bağışık olmayan saldıranda sonuç 184 ile aynı', () => {
+  it('7. seviye yuvayla yapılmış Fire Shield işler; bağışık olmayan saldıranda sonuç 185 ile aynı', () => {
     expect(kara(YENI, 7).kayip).toBeGreaterThan(0);
     const acik = { buyuSeviyeBagisik: undefined };
     expect(kara(YENI, 4, acik).evs).toEqual(kara(ESKI, 4, acik).evs);
