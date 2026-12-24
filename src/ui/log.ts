@@ -1,6 +1,6 @@
 /** Olayları insanın okuyacağı satırlara çevirir (geçerli dilde; metinler src/i18n/strings.ts `log`). */
 import { canavarKimligi } from '../battle/shapeMonsterCore';
-import { defenseReason } from './reasons';
+import { defenseReason, reasonText } from './reasons';
 import { sakatlikAd, sakatlikBilgi } from '../battle/sakatlik';
 import { featureName, groupName, heldItemName } from './heldItemName';
 import { leafGoals } from '../battle/goals';
@@ -281,7 +281,7 @@ export function describeEvent(event: BattleEvent, state: BattleState): string {
     case 'hide_attempted':
       return L.hide(n(event.actorId), event.d20.join(' / '), mode(event.mode), event.bonus ?? 0, event.total, event.dc, event.success);
     case 'revealed':
-      return L.revealed(n(event.actorId), event.reason);
+      return L.revealed(n(event.actorId), reasonText(event.reason, getLang() === 'en' ? 'en' : 'tr'));
     case 'skill_checked':
       return L.skill(n(event.actorId), skillLabel(event.skill), event.reason ?? '', event.d20.join(' / '), mode(event.mode), event.total, event.dc, event.success)
         + (event.bonusDice?.length ? ` (${bonusText(event.bonusDice)})` : '');

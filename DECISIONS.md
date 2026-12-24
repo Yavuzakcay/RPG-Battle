@@ -2,6 +2,25 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## SIPER-GIZLEN PR-1: savaşta gizlenme SRD Hide'a yaklaştı (2026-12-24; kural sürümü 188, kayıt sürümü aynı)
+
+- **Yer şartı (188+):** seni görebilen her uyanık düşmana göre arada siper, ya da hiçbirinin seni görmediği herhangi bir yer (ev köşesi, duvar, kapalı kapı arkası). Haritanın `hide.adjacentTo` listesi yalnız 187 ve altı için duruyor; harita dosyalarına dokunulmadı.
+- **Bilinçli sapma (kullanıcı kararı):** SRD 5.2.1 s. 183 Hide ¾ siper ya da tam siper ister; tezgâh ve alçak duvarda yarım siper de kabul ediliyor.
+- **Aynen kalanlar:** çalılık, kum tepesi, kum ve kar zeminleri ile bonusları, Naturally Stealthy, bitişik düşmanın fark etmesi, saldırının ve sözlü büyünün ele vermesi.
+- **Hareket gizlenmeyi bozmaz:** bittiği yerde denetlenir. Gören bir düşmana göre siper yoksa ortaya çıkarsın; siperdeysen yalnız pasif Algısı gizlenme DC'ne yetiyorsa bulur. Yolda bir düşmanın 5 ft yakınından, onun görüşünde geçen de ortaya çıkar. Uyuyan gruplu haritaların hareket kuralı değişmedi.
+- **Kuma ve kara gömülen** durduğu sürece gizli; yürüyüp açıkta bitirince ortaya çıkar (bu zeminler hareketten sonra siper sayılmaz).
+- **Siperin kaynağı:** yalnız zemin, nesne ve kaya basamağı. Araya giren yaratık ve büyünün verdiği siper sayılmaz (SRD bunu yalnız Naturally Stealthy'ye verir). Ölçü saldırıdaki siperle aynı: 3 ft haritada Medium gövde üç altıgendir, bir ucu görünüyorsa açıktadır.
+- **Yorumlar ⚠:**
+  - Karanlıkta, yoğun örtünün (Fog Cloud) ardında ya da Blinded olduğu için göremeyen düşman gözcü sayılmaz.
+  - Serbest kayma, tırmanma, irtifa değişimi ve aşağı atlama da yürüyüş gibi denetlenir. Eskiden hiçbiri denetlenmiyordu.
+  - Supreme Sneak kullanılan turda bitiş yeri yürüyüşte değil, yalnız tur sonunda kendi ¾ kuralıyla denetlenir: çift ceza yok.
+  - Denetim kendi hareketinde ve düşmanın tur başında (bitişikse) yapılır; siperin öbür yanına geçen düşman yanına gelmedikçe seni bulmaz.
+  - Dik duran masa nesnesi siper vermez, yalnız devrilince verir (nesne verisi böyle; AC'de de aynı). Haritaya çizili masa ve tezgâhlar (`x`) verir.
+- **Yapay zekâ:** kodu değişmedi. Uyuyan gruplu haritada gizlenen parti yapay zekâsı yer şartını aynı işlevden okuduğu için yeni kurala uyar; denge ölçülmedi.
+- **Arayüz:** saklanma bölgeleri yeni şarta göre boyanır. Gizliyken ele verecek yürüyüş önce "Burada ortaya çıkarsın" ve nedenini gösterir, ikinci dokunuş ya da "Yine de yürü" ile yapılır. Bilgi kutusunda hangi düşmana karşı siper alındığı tek satırda. Yerini bilmediğin gizli düşmanın adı hiçbir metinde geçmez. Haritaların `hide.note` ve kural `note` metinleri oyuncuya gösterilmiyor, değiştirilmedi.
+- **Günlük (EN):** ortaya çıkma nedenleri artık İngilizcede de çevrili.
+- **PR-2 önerisi:** Goblin gibi bonus eylemle gizlenebilen düşmanlar saldırdıktan sonra sipere çekilip Gizlen kullansın; menzilli düşmanlar atış yerini siperli altıgenlerden seçsin. Yeni kural sürümü ve denge ölçümü ister.
+- **Doğrulama:** typecheck; ilgili 99 test dosyasında 1597 test (ilk turda yalnız `determinizm.test.ts`'in kural sürümü sabiti kırıldı, 188 yapıldı, yeniden yeşil); seçicideki her 3 ft haritanın her varyantında siperli yer testi; hızlı regresyon Çöl, Kale, Mağara, Orman, 5 ft ve 3 ft: 188 = 187; build, ana parça 494,79 kB / 500; `check:harita` 176/176; aktarıcının tür denetimi ve kuru paketi; masaüstünde (TR) ve telefon dikeyde (EN) tarayıcıda bakıldı. Bölge boyamasının süresi en büyük haritada (Lav Gölü, 6 düşman, bütün bölgeler açık) bu makinede 0,33 sn. `check:ses` atlandı (ilgisiz), tam `npm test` çalıştırılmadı.
 ## DONUSUM-ANIM: dönüşüm ve diriltme animasyonu (2026-12-25; yalnız görünüm, kural, kayıt ve oda protokolü sürümü aynı)
 
 - **Dönüşüm (1,6 sn):** jeton ışıklı silüete döner, eski ve yeni biçimin silüeti gittikçe hızlanarak yer değiştirir, `donusum-flas` bir kez parlar, yeni biçim silüetten çıkar. Boy ve gövde merkezi silüet sürerken eskiden yeniye kayar. Eski hâle dönüş aynı düzenin kısası (0,8 sn). Bütün çizim jetonun kendi görsellerinden; dışarıdan görsel, ses ya da ad alınmadı.

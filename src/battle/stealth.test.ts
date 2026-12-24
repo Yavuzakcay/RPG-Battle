@@ -49,7 +49,8 @@ describe('gizlenme yeri', () => {
     const desert = field('col', [A(), B()], { A: o(3, 3), B: o(12, 3) }, board('.'));
     expect(hideEvent(hide(desert, 12)).success).toBe(true); // 12 + DEX 3 = 15
     const volcano = field('volkan', [A(), B()], { A: o(3, 3), B: o(12, 3) }, board('.'));
-    expect(errorOf(hide(volcano, 12))).toBe('Burada gizlenilemez (Açık zemin).');
+    expect(errorOf(hide({ ...volcano, kuralSurumu: 187 }, 12))).toBe('Burada gizlenilemez (Açık zemin).');
+    expect(errorOf(hide(volcano, 12))).toBe('Gizlenilemez: B seni görüyor, arada siper yok.'); // SIPER-GIZLEN (188+)
   });
   it('çalılık (g) her haritada gizlenme yeri ve +2 verir; kum tepesi (d) katalogdan', () => {
     const bush = field('volkan', [A(), B()], { A: o(3, 3), B: o(12, 3) }, board('.', [[o(3, 3), 'g']]));
