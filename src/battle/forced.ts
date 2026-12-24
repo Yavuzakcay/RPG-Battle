@@ -41,6 +41,8 @@ import { katlarOf, landingFt, slabBetween, standHeights, standingOn } from './st
 import { collisionDice, collisionOn, forcedMove, MOTION } from './motion';
 import { sinif97On } from './sinif97Surum';
 import { kalan100On } from './kalan100Surum';
+import { barrierBetween } from './cover';
+import { s178On } from './s178Surum';
 import { v2HaritaOn } from './v2HaritaSurum';
 import { adjacentFt, adjacentHexes } from '../rules/hexScale';
 import { degenYonler, mesafe166On } from './mesafe166';
@@ -340,6 +342,9 @@ export function executeShove(state: BattleState, actor: Combatant, targetId: str
       if (!actor.pos || !target.pos || gap(state, actor, target) !== adjacentHexes(state)) return fail('İtmek için hedef bitişik olmalı (5 ft).');
       if (acrossSlab(state, actor, target)) return fail('Arada kat döşemesi var.');
     }
+    // Görev ITME-DUVAR (178+): yakın dövüş saldırısı gibi, arada engel ya da büyü duvarı varken itilmez ve yere düşürülmez.
+    const wall = s178On(state) ? barrierBetween(state, actor, target) : null;
+    if (wall) return fail(`${target.name} itilemez: arada ${wall} var.`);
     if (effect === 'push') {
       const to = shoveHex(actor, target, state);
       out = to ? pushOutcome(state, target, target.pos, to) : { ok: false, reason: 'yön yok' };
