@@ -16,7 +16,7 @@ for (let ilk = 1; ilk <= n; ilk += PARCA) for (const sv of list('seviye', '5,9')
 const satirlar = [];
 const t0 = Date.now();
 const kos = (x) => new Promise((ok, hata) => {
-  const p = spawn(process.execPath, ['node_modules/vite-node/vite-node.mjs', '-c', 'vite.sim.config.ts', 'src/sim/akinRun.ts', '--', String(x.adet), '--satir', '--ilk', String(x.ilk), '--seviye', x.sv, '--uzunluk', x.uz, '--zorluk', x.z, '--parti', opt('parti', 'a2-klasik')], { stdio: ['ignore', 'pipe', 'inherit'] });
+  const p = spawn(process.execPath, ['node_modules/vite-node/vite-node.mjs', '-c', 'vite.sim.config.ts', 'src/sim/akinRun.ts', '--', String(x.adet), '--satir', '--ilk', String(x.ilk), '--seviye', x.sv, '--uzunluk', x.uz, '--zorluk', x.z, '--parti', opt('parti', 'boss-hedef')], { stdio: ['ignore', 'pipe', 'inherit'] });
   let out = '';
   p.stdout.on('data', (d) => { out += d; });
   p.on('close', (c) => { for (const l of out.split('\n')) if (l.startsWith('{')) satirlar.push(JSON.parse(l)); if (c) hata(new Error(`süreç ${c}: ${JSON.stringify(x)}`)); else ok(); });

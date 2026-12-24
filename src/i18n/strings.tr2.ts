@@ -15,6 +15,7 @@ export const TR_EXTRA = {
     noMine: 'Aktif karakterin yok: hazır partiyle oynarsın.', level: 'Seviye', count: (n: number, max: number) => `${n}/${max}`,
     difficulty: 'Zorluk', length: 'Uzunluk', battles: (n: number) => `${n} savaş`,
     rules: (kisa: number, uzun: number) => `Koşu boyunca ${kisa} kısa, ${uzun} uzun dinlenme. Karakterlerinin dinlenmiş kopyası oynar: buradaki ölüm ve kayıp asıl karaktere yazılmaz.`,
+    itemRule: (enAz: number, uzun: number) => `Koşu bitince kazandığın eşyalardan biri karakterinde kalır; yenilirsen bunun için en az ${enAz} savaş kazanmış olmalısın. ${uzun} savaşı bitiren bir eşya daha seçer.`,
     best: (n: number, all: number) => `En iyi: ${n}/${all}`, noBest: 'Henüz oynanmadı', bestTitle: 'En iyi dereceler (bu cihazda)',
     start: 'Başla', pickOne: 'En az bir karakter seç.', broken: 'Koşu kaydı açılamadı.', clear: 'Kaydı sil',
     track: 'Koşunun savaşları', stop: (n: number, all: number) => `${n}/${all}. savaş`, boss: 'Boss',
@@ -30,6 +31,8 @@ export const TR_EXTRA = {
     die: (ad: string) => `Yeni zar açıldı: ${ad}`,
     keep: 'Bir eşyayı karakterine ver', keepNote: 'Yalnız biri kalır; seçmeden yeni koşu başlatırsan hepsi gider.', keepNone: 'Bu eşyayı alabilecek karakterin yok.',
     keepRoom: 'Bir odanın üyesi olan karaktere eşya yazılmaz.', kept: (kim: string, ad: string) => `${kim}, ${ad} eşyasını aldı.`,
+    needWins: (n: number) => `Yenilgide eşya yalnız en az ${n} savaş kazanıldıysa verilir.`,
+    extra: (n: number) => `${n} savaşı bitirdin: bir eşya daha seç`, extraNote: 'Üç yeni eşyadan biri karakterine gider; koşuda kazandıklarından ayrı.',
     again: 'Yeni koşu',
   },
   // Görev SAGLAMLIK: Serüven ve Yolculuk metinleri ana parçadan taşındı (ana parça sınırı).

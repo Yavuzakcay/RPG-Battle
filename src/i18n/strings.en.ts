@@ -22,6 +22,7 @@ export const en: Strings = {
     noMine: 'You have no Active character: you play with the ready-made party.', level: 'Level', count: (n, max) => `${n}/${max}`,
     difficulty: 'Difficulty', length: 'Length', battles: (n) => `${n} battles`,
     rules: (kisa, uzun) => `${kisa} Short Rests and ${uzun} Long Rest for the whole run. Rested copies of your characters fight: deaths and losses here are not written to the originals.`,
+    itemRule: (enAz, uzun) => `When the run ends, one of the items you won stays with your character; after a defeat this takes at least ${enAz} battles won. Finishing ${uzun} battles lets you pick one more item.`,
     best: (n, all) => `Best: ${n}/${all}`, noBest: 'Not played yet', bestTitle: 'Best results (on this device)',
     start: 'Start', pickOne: 'Pick at least one character.', broken: 'The saved run could not be opened.', clear: 'Delete the save',
     track: 'Battles of the run', stop: (n, all) => `Battle ${n}/${all}`, boss: 'Boss',
@@ -37,6 +38,8 @@ export const en: Strings = {
     die: (ad) => `New dice unlocked: ${ad}`,
     keep: 'Give one item to your character', keepNote: 'Only one stays; if you start a new run without choosing, all of them are lost.', keepNone: 'None of your characters can take this item.',
     keepRoom: 'Items are not written to a character who is a member of a room.', kept: (kim, ad) => `${kim} received ${ad}.`,
+    needWins: (n) => `After a defeat you keep an item only if you won at least ${n} battles.`,
+    extra: (n) => `You finished ${n} battles: pick one more item`, extraNote: 'One of three new items goes to your character, on top of the ones you won in the run.',
     again: 'New run',
   },
   mcIssues: {

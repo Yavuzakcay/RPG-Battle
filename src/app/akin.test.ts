@@ -7,6 +7,7 @@ import type { BattleState } from '../battle';
 import { items } from '../data';
 import { AKIN_HARITALAR } from '../journey/akin';
 import type { JourneyState } from '../journey/types';
+import { setVarsayilanIzgara } from '../map/maps';
 import { itemTone } from '../rules/itemWorks';
 import { isStone } from '../rules/sockets';
 import { seededRng } from '../rules/dice';
@@ -18,7 +19,7 @@ import { SAVE_KEY } from './saveKey';
 import { akinBaslat, akinOturumu, akinSonucu } from './akinBattle';
 import { hazirParti, HAZIR_SEVIYELER } from './akinHazir';
 import { AKIN_KEY, AKIN_SAVAS_KEY, akinDereceleri, akinOzeti, dereceYaz } from './akinKayit';
-import { akinKomut, esyaAdaylari, esyaVer, kapaliZarlar, kazanilanEsyalar, savasSonu } from './akinKosu';
+import { akinKomut, ekOdulEsyalari, esyaAdaylari, esyaHakki, esyaVer, kapaliZarlar, kazanilanEsyalar, savasSonu } from './akinKosu';
 import { akinOdulleri, alabilenler, esyaUygun, odulHavuzu, tekKullanimlik } from './akinOdul';
 import { clearAkin, loadAkin, loadAkinSavas, saveAkin, saveAkinSavas, type AkinKayit } from './akinSave';
 import { isUnlocked, loadDiceStore } from './diceUnlock';
@@ -26,7 +27,7 @@ import { characterIssues } from '../rules/builder';
 
 let m = new Map<string, string>();
 beforeEach(() => { m = new Map(); vi.stubGlobal('localStorage', { getItem: (k: string) => m.get(k) ?? null, setItem: (k: string, v: string) => { m.set(k, v); }, removeItem: (k: string) => { m.delete(k); } }); });
-afterEach(() => { vi.unstubAllGlobals(); });
+afterEach(() => { vi.unstubAllGlobals(); setVarsayilanIzgara(1); });
 
 const KADRO: SavedCharacter[] = partyAt(5, 'a2-klasik').map((sheet, i) => ({ ...(demoCharacters()[0] as SavedCharacter), id: `kar${i + 1}`, sheet }));
 const rng = () => seededRng(5);
@@ -62,6 +63,27 @@ describe('durağın savaşı', () => {
       const l = Object.values(o!.state.combatants);
       expect(l.length, h.mapId).toBeGreaterThanOrEqual(12);
       expect(l.every((c) => !!c.pos), h.mapId).toBe(true);
+    }
+  });
+  it('iri gövdeler haritaya yerleşemezse savaş kurulumda kalmaz: başka haritada kurulur, güzergâh o haritayı yazar', () => {
+    // Testler v1 ızgarada; oyunun haritaları v2 (3 ft, iri gövde 7–37 altıgen).
+    setVarsayilanIzgara(2);
+    const j = basla().state;
+    // Purple Worm Kanyon Nehri'nde, beş T-Rex Patika'da otomatik yerleşemiyordu (koşu orada tıkanıyordu); başlamış koşuda da kurtarılır.
+    for (const [mapId, variantId, enemies] of [['col-kanyon-nehri', 'gunduz', { 'purple-worm': 1 }], ['orman', 'orman', { treant: 1, 'tyrannosaurus-rex': 5 }]] as const) {
+      const stops = j.route.stops.map((s, i) => (i ? s : { ...s, harita: { mapId, variantId }, enemies }));
+      const s = akinOturumu({ ...j, route: { ...j.route, stops } })!.state;
+      expect(s.status, mapId).toBe('active');
+      expect(s.map!.id).not.toBe(mapId);
+      expect(Object.values(s.combatants).every((c) => !!c.pos)).toBe(true);
+      expect(Object.values(s.combatants).filter((c) => c.side === 'enemies').length).toBe(Object.values(enemies).reduce((a, b) => a + b, 0));
+    }
+    const ust = partyAt(17, 'boss-hedef').map((sheet, i) => ({ ...KADRO[0]!, id: `u${i}`, sheet }));
+    for (const seed of [9, 27, 35]) {
+      const r = akinKomut(null, akinBaslat(ust, 'zor', 5, seed), rng()); if (!r.ok) throw new Error(r.error);
+      const k = r.kayit.state;
+      expect(new Set(k.route.stops.map((x) => x.harita!.mapId)).size).toBe(5);
+      k.route.stops.forEach((x, stop) => { const o = akinOturumu({ ...k, stop })!.state; expect([o.status, o.map!.id], `#${seed}/${stop + 1}`).toEqual(['active', x.harita!.mapId]); });
     }
   });
   it('sonuç koşuya: can, büyü hakkı ve ölüm taşınır, biten iksir kopyadan düşer; asıl karakter değişmez', () => {
@@ -160,11 +182,11 @@ describe('kayıt, derece ve koşu sonu', () => {
     expect(dereceYaz('zor', 7, 1)).toBe(true);
     expect(akinDereceleri()).toEqual({ 'zor:5': 2, 'zor:7': 1 });
   });
-  /** Koşuyu sonuna dek oynar: her zaferde eşya ödülü. */
-  const tamamla = (chars = KADRO, ek = {}) => {
-    let k: AkinKayit = { ...basla(chars), ek };
+  /** Koşuyu sonuna dek oynar: her zaferde eşya ödülü; `zafer`: bu kadar savaştan sonra yenilir. */
+  const tamamla = (chars = KADRO, ek = {}, uzunluk: 5 | 7 = 5, zafer = 99) => {
+    let k: AkinKayit = { ...basla(chars, uzunluk), ek };
     while (!k.state.result) {
-      k = savasSonu({ ...k, ek: { ...k.ek, savas: k.state.stop } }, bitir(k.state), rng());
+      k = savasSonu({ ...k, ek: { ...k.ek, savas: k.state.stop } }, bitir(k.state, k.state.stop < zafer ? 'party' : 'enemies'), rng());
       const p = k.state.kosu?.oduller?.[0];
       if (!p) break;
       const it = p.tur === 'esya' ? items.find((x) => x.id === p.id)! : undefined;
@@ -202,6 +224,39 @@ describe('kayıt, derece ve koşu sonu', () => {
       expect(esyaAdaylari(k.state, uyeler, it)).toEqual([]);
       for (const c of uyeler) expect(esyaVer(k, uyeler, it.id, c.id)).toBeNull();
     }
+  });
+  it('yenilgide eşya yalnız en az 3 savaş kazanıldıysa', () => {
+    for (const [zafer, hak] of [[1, false], [2, false], [3, true], [4, true]] as const) {
+      const k = tamamla(KADRO, {}, 5, zafer);
+      expect([k.state.result, k.state.stop]).toEqual(['lost', zafer]);
+      expect(esyaHakki(k.state)).toBe(hak);
+      const it = kazanilanEsyalar(k.state)[0]!;
+      const r = esyaVer(k, KADRO, it.id, esyaAdaylari(k.state, KADRO, it)[0]!.id);
+      expect(r !== null, `${zafer} zafer`).toBe(hak);
+      expect(ekOdulEsyalari(k.state)).toEqual([]);
+    }
+    expect(esyaHakki(basla().state)).toBe(false);
+  });
+  it('7 savaşı bitiren üç yeni eşyadan birini daha seçer: teklif sabit, kazanılanlardan ayrı, her seçim bir kez; 5 savaşta yok', () => {
+    expect(ekOdulEsyalari(tamamla().state)).toEqual([]);
+    expect(ekOdulEsyalari(tamamla(KADRO, {}, 7, 6).state)).toEqual([]);
+    const k = tamamla(KADRO, {}, 7);
+    expect(k.state.result).toBe('won');
+    const ek = ekOdulEsyalari(k.state);
+    const kazanilanlar = kazanilanEsyalar(k.state);
+    expect(ek.map((x) => x.id)).toEqual(ekOdulEsyalari(structuredClone(k.state)).map((x) => x.id));
+    expect(new Set(ek.map((x) => x.id)).size).toBe(3);
+    for (const it of ek) { expect(odulHavuzu()).toContain(it); expect(kazanilanlar).not.toContain(it); expect(esyaAdaylari(k.state, KADRO, it).length, it.name).toBeGreaterThan(0); }
+    const a = esyaVer(k, KADRO, ek[0]!.id, esyaAdaylari(k.state, KADRO, ek[0]!)[0]!.id)!;
+    // Eşya yazılınca teklif değişmez; ikinci ek seçim yok, koşuda kazanılanlardan biri hâlâ seçilir.
+    expect(ekOdulEsyalari(a.kayit.state)).toEqual(ek);
+    const alir = (l: SavedCharacter[], it: (typeof ek)[number]) => esyaAdaylari(k.state, l, it)[0]?.id ?? '';
+    expect(esyaVer(a.kayit, a.characters, ek[1]!.id, alir(a.characters, ek[1]!))).toBeNull();
+    const it = kazanilanlar.find((x) => alir(a.characters, x))!;
+    const b = esyaVer(a.kayit, a.characters, it.id, alir(a.characters, it))!;
+    expect([b.kayit.ek.ekVerildi?.esya, b.kayit.ek.verildi?.esya]).toEqual([ek[0]!.id, it.id]);
+    expect(b.characters.flatMap((c) => c.sheet.itemNames).length).toBe(KADRO.flatMap((c) => c.sheet.itemNames).length + 2);
+    expect(esyaVer({ ...k, ek: { hazir: true } }, KADRO, ek[0]!.id, alir(KADRO, ek[0]!))).toBeNull();
   });
   it('yenilgi: kazanılan savaş sayısı ve eşyalar kalır, zar açılmaz', () => {
     let k = basla();
