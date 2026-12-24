@@ -443,6 +443,7 @@ Kendini görülen boş altıgene ışınlar. 156 `hasarAlinca` (`tepkiyle`): var
 |---|---|---|---|---|
 | `mesafeFt` | tamsayı | evet | — | En çok uzaklık (ft). |
 | `gorus` | true/false | hayır | `true` | Varış görülmeli. |
+| `varisLos` | true/false | hayır | `false` | 180: varış altıgeni loş ya da karanlık olmalı (Shadowstep Cloak). |
 
 Örnek:
 

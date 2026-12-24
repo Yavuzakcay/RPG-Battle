@@ -73,6 +73,7 @@ import { cagriYerleri165, yanindaYer169 } from '../cagriYeri165';
 import { govde169On } from '../govde169';
 import { olayTaramasi, olayTuruOf, olayUygun, type Olay136 } from './p136';
 import { yakindaOn } from '../yakindaSurum';
+import { esya180On } from '../esya180Surum';
 import { paket155On } from '../paket155Surum';
 import { paket156On } from '../paket156Surum';
 import { escapeHex } from './kacis';
@@ -491,7 +492,7 @@ function runPrim(state: BattleState, c: Ctx): BattleEvent[] | string {
       // PAKET-DUZELT-156 (156+): kendiliğinden tetikte (`hasarAlinca` tepkisi) varış, menzilde görülen ve düşmanlardan en uzak boş altıgen.
       const to = c.to ?? (!c.manual && paket156On(state) ? escapeHex(state, a, ft(p, 'mesafeFt', a)) ?? undefined : undefined);
       if (!to) return 'Varış altıgenini seç.';
-      const why = teleportProblem(state, a, to, { rangeFt: ft(p, 'mesafeFt', a), sight: val<boolean>(p, 'gorus') });
+      const why = teleportProblem(state, a, to, { rangeFt: ft(p, 'mesafeFt', a), sight: val<boolean>(p, 'gorus'), dim: p.varisLos === true });
       if (why) return why;
       return withArrival(state, [], [teleportEvent(a, to, name)], rng);
     }
@@ -920,7 +921,7 @@ export function paketProblem(state: BattleState, actor: Combatant, f: UsableFeat
   // Hedef ve altıgen denetimi: ilk hedefli ilkelin hedefleri.
   for (const { p, i } of d.prims) {
     if (p.tur === 'isinlan' && to && state.map && actor.pos) {
-      const why = teleportProblem(state, actor, to, { rangeFt: ft(p, 'mesafeFt', actor), sight: val<boolean>(p, 'gorus') });
+      const why = teleportProblem(state, actor, to, { rangeFt: ft(p, 'mesafeFt', actor), sight: val<boolean>(p, 'gorus'), dim: p.varisLos === true });
       if (why) return why;
     }
     if (['dost', 'dostVeyaKendi', 'dusman', 'vurulan', 'alan'].includes(val<string>(p, 'hedef'))) {
@@ -1366,6 +1367,8 @@ registerAction({
     for (const f of (actor.features ?? []).filter((x) => x.effect.kind === 'paket')) {
       const d = dugmeOf(actor, f.key);
       if (!d) continue;
+      // Görev HARIS-ESYA (180+): tabanlı bossun eşyayla ışınlanması yerini `ai/esyaAi.ts` seçer.
+      if (actor.tabanId && esya180On(state) && d.feat.key.startsWith('esya:') && d.prims.some((x) => x.p.tur === 'isinlan')) continue;
       const need = dugmeNeeds(d);
       const base = { type: 'use_feature' as const, actorId: actor.id, feature: f.key };
       const targets = need.target === 'enemy' ? h.foes.slice(0, 3) : need.target === 'ally' ? h.allies.filter((x) => x.hp < x.maxHp || d.prims.some((y) => y.p.tur !== 'iyilestirme')).slice(0, 3)

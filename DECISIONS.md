@@ -2,6 +2,27 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## HARIS-ESYA: Haris'in dört eşyası ve Use Magic Device (2026-12-24; kural sürümü 180, kayıt sürümü 44 aynı)
+
+- **Kullanıcı kararı:** Haris dört eşya takar ve dördüne de uyumludur: Gambler's Edge Ring, Shadowstep Cloak, Helm of Teleportation, Stone of Good Luck. Yapay zekâ dördünü de savaşta kullanır.
+- **Dört uyum hakkı (SRD 5.2.1 "Use Magic Device", Thief 13):** yalnız Hırsız 13+; çoklu sınıfta Rogue seviyesi sayılır. Oyuncular dahil: oluşturucu ve savaş aynı sayıyı okur (`maxAttuned`). 179 ve altında kurulan savaşçıda sınır 3.
+- **Yük koruma zarı:** yük harcayan her eşya gücünde 1d6, 6 gelirse yük harcanmaz. Eskiden yalnız eşyadan yapılan büyüde atılıyordu; eşya güçleri, isabet ve tepkiyle harcanan yükler dışarıda kalıyordu.
+  - "Yük" sayılan: SRD metninde "charge", katalog metninde "yük" harcayan güçler. Günde bir güç, tüketilebilir ve depo yük sayılmaz. Liste betikle üretilir (`data/yuk-koruma.json`: 49 eşya büyüsü, 130 eşya gücü), test denetler.
+  - Özelliğin üçüncü maddesi (Scrolls) savaş dışı kalır.
+- **Shadowstep Cloak, Gölge Adımı (hata düzeltmesi):** varış altıgeninin loş olması denetlenmiyordu; gündüz de ışınlamadan yükü harcayıp sonraki saldırıya avantaj veriyordu. Artık yalnız loştan loşa açılır, parlak ışıkta reddedilir ve yük gitmez. Bütün taşıyanlarda geçerli.
+- **Yapay zekâ (yalnız canavar tabanlı, eşyayla ışınlanan boss; bugün yalnız Haris):**
+  - Vuruş yeri: uzun menzilin ya da bitişik düşmanın dezavantajı yüzüğün avantajını söndürüyorsa vuruşun iyi olduğu yere yürür; yürüyüş yetmiyorsa ışınlanır.
+  - Kaçış: eylemi bitince kıstırılmışsa ya da ağır yaralıysa ışınlanıp uzaklaşır. Önce pelerin (kısa dinlenmede dolar), sonra miğfer. Ölüm Perdesi'yle görünmezken büyü yapmaz; Misty Step görünmezliği bitirirdi.
+  - Steady Aim vuruşu avantajlı yapmayacaksa atlanır; boşa bonus eylem ve hareket harcıyordu.
+- **Yüzüğün bedeli:** bütün kurtarmalara dezavantaj, Pit Fiend'in Magic Resistance avantajını götürür. Taşın +1'i her kurtarmada işler.
+- **Yaklaşıklama (değişmedi):** SRD'de miğfer Teleport büyüsünü yapar; oyunda karşılığı Misty Step.
+- **Can eki −130 → −200 (kullanıcının verdiği sınır):** dört eşyayla parti 100 savaşta %3 kazandı, −200 ile %8 (hedef %5–15). Haris 137 canla başlar.
+- **Kullanım, 100 savaş (−200):** yüzük 100 savaşta 535 saldırı, pelerinin Ölüm Perdesi 98 savaşta 367, taş 48 savaşta 118 kurtarma (49'unu başarıya çevirdi), miğfer 12 savaşta 12 Misty Step. Gölge Adımı 0: ölçüm haritası gündüz, her yer parlak. Gece haritasında 15 savaşta 3 kez ışınladı.
+- **Karar süresi:** telefon tahmini ortalama 214 → 331 ms (sınır 250, aşıyor), en uzun 957 → 1244 (sınır 1500). Yer kararı, kazanç eşiği hiçbir yerde geçilemeyecekse aramayı atlar; kararlar aynı (20 savaş birebir). Daha fazla hızlandırma ayrı iş.
+- **Sürüm:** 178 ve 179'u ITME-DUVAR/KONS-YENIDEN ve YOLDAS-SAVAS aldı, bu iş 180. 179 imzaları (4 senaryo, 5 ft ve 3 ft) aynı; Gazab, Fettan ve Rafet kadroları birer savaşta değişmedi.
+- **Yan düzeltmeler:** `tabanTarama.test.ts` ana dalda kırmızıydı (YOLDAS-SAVAS'ın yeni `monsterId` okuması listede yoktu), kaydı eklendi. MAHSER-YOL-A doğrulama turunun ilgili test sayısı 47 değil 44 dosyaydı, düzeltildi. Boss kâğıdı artık SRD sihirli eşyası da takabilir (`bossKarakter.test.ts`).
+- **Doğrulama:** typecheck, ilgili 317 test dosyası (3395 test, 1 atlandı; atlanan bu işten önce de atlanıyordu), son düzenlemeden sonra 8 dosya (159 test), build (ana parça 486,82 kB / 500). check:harita ve check:ses atlandı (ilgisiz). Tam `npm test` çalıştırılmadı.
+
 ## GECMIS-SON: Zanaatkâr, Esnaf, Sanatkâr, Münzevi ve Bilge → Âlim (2026-12-24; yalnız veri ve metin, kural ve kayıt sürümü değişmedi)
 
 - **Âlim (kullanıcı):** Sage geçmişinin yalnız TR görünen adı değişti; kimlik `sage` ve EN ad aynı. Bu dosyadaki eski kayıtlar ("Bilge", "Atalet Bilge") yazıldığı günkü adla kalır.
@@ -126,7 +147,7 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Şema:** `canavarTabani.hasarEk` sınırı ±10 → ±15 (Rafet için). `acEk` ve `dcEk` aynı.
 - **Süre:** ortalama sınırını Cebin, Atalet, Armağan ve az farkla Haris, Candan, Hodbin; tek karar sınırını Atalet, Armağan, Mahir aşıyor. Optimizasyon ayrı iş (kullanıcı kararı). `tabanOlcumRun.ts --yavas N` en yavaş kararların aday dökümünü verir.
 - **176 ile eşitleme:** #232'nin önizleme önbelleği `tabanPr2.test.ts`'teki "hızlı önizleme daha az çalıştırır" testini `birlesik`'te kırmıştı (`runs` artık yalnız yeni çalıştırmaları sayıyor). Test her önizlemeye ayrı durum kopyası verir; iddia aynı, oyun kodu değişmedi.
-- **Doğrulama:** typecheck, ilgili testler (47 dosya), build (ana parça 467,83 kB / 500). check:harita ve check:ses atlandı (ilgisiz). Tam `npm test` çalıştırılmadı.
+- **Doğrulama:** typecheck, ilgili testler (44 dosya), build (ana parça 467,83 kB / 500). check:harita ve check:ses atlandı (ilgisiz). Tam `npm test` çalıştırılmadı.
 ## ANKA-ZEMIN: Kozmik Anka Alevi'nin dost ve düşman görseli (2026-12-24; yalnız görünüm, kural ve kayıt sürümü değişmedi)
 
 - **Bağlama:** Celestial Glide'ın yerde bıraktığı kalıcı alan (`k109:Celestial Glide`, 3 tur; hasar ve şifa kuralı) motorda zaten vardı; yeni mekanik yok. Eski tek parça `zemin-lav` yerine altıgen başına bir döngü.

@@ -228,8 +228,7 @@ def yukle(m):
     # ---------------------------------------------------------------- pelerinler
     g('shadowstep-cloak#0', [P('gorunmezlik', tetik='oldurunce', hedef='kendi', sure=2, saldirincaBiter=True, kosul=['kendiTurunda'], turdaBir=True)])
     g('shadowstep-cloak#1', [K(1, kisa=True), P('isinlan', tetik='bonus', mesafeFt=30, gorus=True, kosul=['kendiLos'], kaynak=R()),
-        P('sonrakiIsabet', tetik='bonus', avantaj=True, saldiri='hepsi', sure='tur')],
-      'kismi', 'varış altıgeninin loş olması denetlenmez.')
+        P('sonrakiIsabet', tetik='bonus', avantaj=True, saldiri='hepsi', sure='tur')])  # varışın loş olması: `paket.s180` (HARIS-ESYA, elle)
     g('weavefold-cloak#1', [K(2, '1d2'), P('tepki', olay='hasarAlinca', etki='yariya', turler=ELEM, kaynak=R())],
       'kismi', 'tepkiyle element hasarını yarıya indirir; sonraki isabete +1d6 element yok.')
     g('stormwing-cloak#1', [K(1, kisa=True), P('ucus', tetik='bonus', hizFt='yurume', sure=3, azamiIrtifaFt=5, yeredegmez=True, kaynak=R())])
