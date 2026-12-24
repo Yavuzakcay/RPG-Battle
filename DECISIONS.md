@@ -2,6 +2,19 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## ESKI-HARITA PR-1: seçicide yalnız 3 ft haritalar (2026-12-25; yalnız harita, veri ve metin; kural sürümü ve kayıt sürümü aynı)
+
+- **Kural (kullanıcı kararı):** Game Master seçicisinde v2'si olmayan harita görünmez; test `src/map/eskiHarita.test.ts`. Geçici tek istisna Taht Salonu (`kale-taht-salonu`), v2'si PR-2'de gelir.
+- **Şehir Meydanı v2:** yeni gündüz ve gece görseli, 35×18, 3 ft (`harita/sehir/izgara/sehir-meydani.json`). Çeşme, evler ve damlarıyla iki taş bina engel, tezgâhlar yarım siper, ağaçta yalnız gövde engel. Parti sol sokaktan, düşman sağ sokaktan başlar. Çatılara artık çıkılmaz.
+- **Bahçe duvarı "Yıkık sütun" zemini (`k`):** zorlu zemin ve yarım siper. Alçak duvar için ayrı zemin harfi yok, motor değişmediği için eklenmedi; altıgen bilgisinde "Yıkık sütun" yazar.
+- **Han İçi:** hazır `kasaba-han-ici` taslağı `taverna` kimliğinin v2'si oldu (27×12); görünen ad Han İçi (EN Inn Interior). Kimlik aynı olduğu için ortam listeleri, yerleşim, sim ve ses eşlemesi değişmedi. Taslağın merdiveni üç rampaya bölündü: eski hâlinde Medium yaratık üst sahanlığa çıkamıyordu.
+- **Eski savaşlar:** bu iki haritada başlamış kayıt 5 ft hâliyle sürer.
+- **Titreyen ışık noktaları:** ızgara derleyicisi `yerler`'deki `variants[i].effects[j].points` noktalarını yeni görsele çevirir (`efektNoktalari`, `src/map/izgara/derle.ts`); gece fenerleri bununla yerinde.
+- **Gizlenen yedi harita:** Dağ, Bataklık, Mağara, Dungeon, Kasaba Lağımı, Mezar Labirenti, Saf Kent Kapısı. Kayıtları duruyor; sim, Serüven ve eski kayıt açar. Önerilen hedefleri de duruyor (kayıtlı oda taslağı kullanır), testleri sürüyor.
+- **Açıkta kalan canavarlar:** Lich ve Warhorse Skeleton → Maden Ocağı; Warhorse ve Hobgoblin Captain → Kale Avlusu; Koro-yı Nisyan → Mantar Mağarası. Lich, Warhorse Skeleton ve Koro-yı Nisyan bu gizlemeyle açıkta kaldı; Warhorse ve Hobgoblin Captain önceden de görünen hiçbir haritada yoktu (yalnız gizli geniş kaleler ve haritasız savaş). Kartal-at füzyonu ebeveyni Warhorse'tan Kale Avlusu'nu aldı.
+- **İlk savaş eğitimi:** yeni meydanın batı sokağında; kadro ve adımlar aynı. Parlayan ilk altıgen Goblin'in yanına çıkar. Yapay zekâyla 40 savaşın 40'ı kazanıldı, ortalama 5 tur (eski meydanda 20'de 20, 5 tur).
+- **Doğrulama:** typecheck; #264 birleştikten sonra ilgili 141 test dosyasında 1359 test (öncesinde 208 dosya, 2070 test: üçü eski beklentiden kırıldı, düzeltildi); build, ana parça 494,79 kB / 500; `check:harita` 176/176 (5 ft 92, 3 ft 84); `check:ses` 15/15; `ilk-savas-e2e` masaüstü ve telefonda; üçer deneme savaşı (`npm run sim:v2 -- 3`): Şehir Meydanı 3/3 ve 3/3, Han İçi 3/3 ve 2/3, takılan ya da reddedilen komut yok. Denge ölçülmedi. Tam `npm test` çalıştırılmadı.
+
 ## NESNE-GORUNUM: harita nesneleri resme otursun (2026-12-24; kural, kayıt ve oda protokolü sürümü aynı)
 
 - **Sorun:** v2 haritaların resminde kapı, kazan, mangal ve çadır zaten çizili; üstlerine bir de karşıdan çizilmiş, altıgenden büyük nesne görseli geliyordu.

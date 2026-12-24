@@ -3,6 +3,7 @@
   "bolge": "yeralti",
   "gorsel": "yeralti/yeralti-magara",
   "name": "Mağara",
+  "gizli": true,
   "environmentId": "yeralt-ma-ara",
   "orientation": "flat-top",
   "offset": "odd-q",

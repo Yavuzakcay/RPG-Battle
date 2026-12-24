@@ -126,7 +126,7 @@ describe('pilot ızgaralar', () => {
 
   it('v1 karşılığı olanın boyutu ince ızgara kuralına uyar', () => {
     for (const v of IZGARALAR) {
-      if (!v.v1 || v.id === 'ada' || v.id === 'volkan') continue; // Bilerek büyük: Ada 35×20 (Titan finali), Lav Gölü 62×31 (LAV-GOLU-153: Gargantuan krater ağzına sığsın)
+      if (!v.v1 || ['ada', 'volkan', 'sehir-meydani', 'taverna'].includes(v.id)) continue; // Bilerek büyük: Ada 35×20 (Titan finali), Lav Gölü 62×31 (LAV-GOLU-153: Gargantuan krater ağzına sığsın); ESKI-HARITA: Şehir Meydanı 35×18, Han İçi 27×12 (yeni görsel, v1'den bağımsız)
       const raw = RAW_MAPS.find((m) => m.id === v.v1)!;
       const size = (raw as { size?: { cols: number; rows: number } }).size ?? { cols: 15, rows: 7 };
       expect({ sutun: v.izgara.sutun, satir: v.izgara.satir }, v.id).toEqual(inceBoyut(size, ayar.inceCarpan as [number, number]));
@@ -136,7 +136,8 @@ describe('pilot ızgaralar', () => {
   // Sayılar veriye bağlı: köşe/maske/engel düzeltilince bilerek güncellenir.
   it.each([
     ['kale-taht-salonu', { toplam: 300, icerde: 275, engel: 41, yariEngel: 6, rampa: 16, yuksek: 17, cikis: 5 }],
-    ['kasaba-han-ici', { toplam: 324, icerde: 261, engel: 63, yariEngel: 29, rampa: 6, yuksek: 3, cikis: 2 }],
+    ['taverna', { toplam: 324, icerde: 259, engel: 63, yariEngel: 29, rampa: 7, yuksek: 3, cikis: 2 }],
+    ['sehir-meydani', { toplam: 630, icerde: 630, engel: 287, yariEngel: 94, rampa: 0, yuksek: 0, cikis: 20 }],
     ['kale-onu', { toplam: 630, icerde: 630, engel: 40, yariEngel: 100, rampa: 0, yuksek: 0, cikis: 6 }],
     ['kale-onu-gece', { toplam: 630, icerde: 630, engel: 42, yariEngel: 88, rampa: 0, yuksek: 0, cikis: 6 }],
     ['kale-ic-avlu', { toplam: 630, icerde: 628, engel: 246, yariEngel: 51, rampa: 6, yuksek: 0, cikis: 4 }],

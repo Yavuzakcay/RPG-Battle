@@ -1,5 +1,5 @@
 /** Görev ILK-SAVAS: eğitim savaşı kurulumu, saf adım mantığı, kart kuralı; hiçbir kayda dokunmadığı uçtan uca `scripts/ilk-savas-e2e.mjs`. */
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
 import veri from '../../data/ilk-savas.json';
 import { movableHexes } from '../ui/mapView';
@@ -7,15 +7,18 @@ import type { BattleEvent, Command } from '../battle';
 import { spells } from '../data';
 import { chooseCommand } from '../battle/ai';
 import { seededRng } from '../rules/dice';
-import { getMap } from '../map/maps';
+import { getMap, setVarsayilanIzgara } from '../map/maps';
 import { Home } from '../screens/Screens';
 import { EgitimKatmani } from '../ui/egitim/EgitimKatmani';
 import { dispatch, type Session } from '../ui/session';
 import { t } from '../i18n';
 import { ILK_SAVAS_KEY, ilkSavasIsaretle, ilkSavasKarti } from './ilkSavas';
-import { ADIMLAR, ipucuOf, onerilenHex, siradakiAdim, type EgitimEkrani } from './ilkSavasAdim';
+import { ADIMLAR, enYakinDusman, ipucuOf, onerilenHex, siradakiAdim, type EgitimEkrani } from './ilkSavasAdim';
 import { KAHRAMAN, ilkSavasOturumu } from './ilkSavasKur';
 
+// ESKI-HARITA: eğitim oyundaki gibi 3 ft ızgarada (Şehir Meydanı v2) oynanır.
+beforeAll(() => setVarsayilanIzgara(2));
+afterAll(() => setVarsayilanIzgara(1));
 const depo = new Map<string, string>();
 beforeEach(() => {
   depo.clear();
@@ -30,7 +33,7 @@ const dusmanlar = (s: Session): Session => { let n = s; const rng = seededRng(9)
 const at = (k: string) => { const [col, row] = k.split(',').map(Number); return { col: col as number, row: row as number }; };
 
 describe('ILK-SAVAS kurulum', () => {
-  it('küçük haritada, kahraman ilk sırada, 2–3 zayıf düşman; kahraman yaralı, yalnız 1. seviye yuva; aynı kurulum her açılışta', () => {
+  it('3 ft Şehir Meydanı\'nda, kahraman ilk sırada, 2–3 zayıf düşman; kahraman yaralı, yalnız 1. seviye yuva; aynı kurulum her açılışta', () => {
     const s = ilkSavasOturumu();
     const pc = s.state.combatants[KAHRAMAN]!;
     const foes = Object.values(s.state.combatants).filter((c) => c.side === 'enemies');
@@ -38,7 +41,9 @@ describe('ILK-SAVAS kurulum', () => {
     expect(s.state.order[s.state.turnIndex]).toBe(KAHRAMAN);
     expect([foes.length >= 2 && foes.length <= 3, foes.every((c) => c.maxHp <= 7)]).toEqual([true, true]);
     const m = getMap(veri.harita);
-    expect(m.size.cols * m.size.rows).toBeLessThanOrEqual(105);
+    expect([m.id, m.izgara]).toEqual(['sehir-meydani', 2]);
+    // Yakın başlangıç: ilk yürüyüşle Goblin'e yetişilir, en yakın düşman odur.
+    expect(enYakinDusman(s.state, pc)?.id).toBe('foe1');
     expect(pc.hp).toBe(pc.maxHp - veri.yara);
     expect(pc.spellSlots.slice(1).every((n) => n === 0)).toBe(true);
     expect(ilkSavasOturumu().state.order).toEqual(s.state.order);
