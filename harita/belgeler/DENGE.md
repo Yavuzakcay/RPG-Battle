@@ -2,6 +2,22 @@
 
 5. seviye 5 kişilik parti (Bor, Mira, Tavi, Sela, Kael), her senaryo 200 savaş, tohum 1–200, iki taraf da yapay zekâ ile. Komut: `npm run sim -- 200`. Hedef: parti galibiyeti %60–80. Canavar sayıları ve değerleri değiştirilmedi.
 
+## Not: ATALET-AYAR (2026-12-24, yalnız can eki) — Atalet %10 hedefte
+
+Buz duvarı düzelince (178) kadro hâlâ kolaydı (%24). Yalnız bossun can eki değişti, seviye ve refakatçiler aynı. İki deneme hakkının ikisi de kullanıldı.
+100 savaş (tohum 1–100), Normal, 4 kişilik 20. seviye parti (`k18-fighter`), Açık Buzul, kural sürümü 178. Bitmeyen savaş kayıp sayılır.
+
+| Can eki / sv | Hedef % | Parti kazandı | Bitmeyen | Ort. tur | Partinin düştüğü tur | Bossun düştüğü savaş | Boss payı | Refakatçi payları |
+|---|---|---|---:|---:|---|---:|---|---|
+| −165 / 11 (önceki) | 5–15 | %24 ⚠ | 1 | 15,1 | 14. (4–30) | 26 | %37 | Balor %33, Ice Devil %20, Oni %6, Werebear %3 |
+| −100 / 11 (1. deneme) | 5–15 | %18 ⚠ | 2 | 15,0 | 14. (4–30) | 19 | %42 | Balor %31, Ice Devil %18, Oni %6, Werebear %3 |
+| **−25 / 11 (2. deneme, veride)** | 5–15 | **%10** hedefte | 3 | 15,4 | 14. (4–30) | 11 | %44 | Balor %30, Ice Devil %17, Oni %6, Werebear %3 |
+
+- 179'da (yoldaş kuralları) 30 savaş tekrarlandı (tohum 1–10, 41–50, 81–90): 178 ile birebir aynı.
+- Üç bitmeyen savaşta da 1–2 parti üyesi, Atalet, Ice Devil ve ikisinde Oni ayakta kaldı; nedeni izlenmedi.
+- Kolay satırı ve karar süresi yeniden ölçülmedi. Süre sınırı aşımı (174: ortalama 385 ms) ayrı iş.
+- Komut: `npm run sim:boss -- 100 --boss mahser-atalet --zorluk normal --parti k18-fighter --katki` (10'ar savaşlık parçalarla, `--ilk-tohum`).
+
 ## Not: HARIS-ESYA (2026-12-24, kural sürümü 180) — Haris dört eşyayla, can eki −200: %8 hedefte; karar süresi ortalamada sınırı aşıyor ⚠
 
 Haris'e Gambler's Edge Ring, Shadowstep Cloak, Helm of Teleportation ve Stone of Good Luck takıldı (dördü de etkin: Use Magic Device). −130 canla hedefin altına düştü, can eki kullanıcının verdiği sınıra (−200) indi.

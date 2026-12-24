@@ -2,6 +2,14 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## ATALET-AYAR: Atalet'in can eki −165 → −25 (2026-12-24; yalnız ayar, kural ve kayıt sürümü değişmedi)
+
+- **Neden:** 178'de üst üste biriken buz duvarı düzeldi, bitmeyen savaş 14'ten 1'e indi, ama parti hâlâ %24 kazanıyordu (hedef %5–15).
+- **Ayar:** kullanıcı kararıyla yalnız can eki, en çok iki deneme. −100 ile %18, −25 ile **%10**; veride −25 kaldı (`data/kagit-dusmanlar.json`). Seviye (11) ve refakatçiler aynı.
+- **Ölçüm** (`harita/belgeler/DENGE.md`): 100 savaş, Normal, kural sürümü 178. 179'da tekrarlanan 30 savaş birebir aynı.
+- **Doğrulama:** typecheck ve build temiz; Mahşer, kâğıt boss ve sürüm testleri geçti. `check:harita` ve `check:ses` atlandı (ilgisiz).
+- **Ölçülmeyen:** Kolay satırı ve karar süresi.
+
 ## HARIS-ESYA: Haris'in dört eşyası ve Use Magic Device (2026-12-24; kural sürümü 180, kayıt sürümü 44 aynı)
 
 - **Kullanıcı kararı:** Haris dört eşya takar ve dördüne de uyumludur: Gambler's Edge Ring, Shadowstep Cloak, Helm of Teleportation, Stone of Good Luck. Yapay zekâ dördünü de savaşta kullanır.
