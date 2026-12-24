@@ -79,19 +79,20 @@ const kur = (p) => p.evaluate(async () => {
   window.__s = s;
 }, null);
 /** Komut (kim'in sırasında); `hazir` olayları önceden eklenir. Sonuç izleyen ekrana gider. */
-const yap = (p, kim, cmd, { zar = 0.01, hazir = null, sessiz = false } = {}) => p.evaluate(([kim, cmd, zar, hazir, sessiz]) => {
+const yap = (p, kim, cmd, { zar = 0.01, hazir = null, zarOlayi = false } = {}) => p.evaluate(([kim, cmd, zar, hazir, zarOlayi]) => {
   const { K, sira, olay, oturum } = window.__k;
   const kimlik = (x) => (typeof x === 'string' && x in K ? K[x] : x);
   const c = Object.fromEntries(Object.entries(cmd).map(([a, b]) => [a, kimlik(b)]));
   let s = sira(window.__s, K[kim]);
   if (hazir) s = olay(s, hazir.map((e) => Object.fromEntries(Object.entries(e).map(([a, b]) => [a, kimlik(b)]))));
   window.__s = s; window.__yay?.(s);
-  const y = oturum.dispatch(s, { actorId: K[kim], ...c }, () => zar);
+  let y = oturum.dispatch(s, { actorId: K[kim], ...c }, () => zar);
   if (y.error) throw new Error(`${cmd.type}: ${y.error}`);
+  // Arayüzden gelen adımın zar kaydı (tepsi döner, animasyon ardından başlar).
+  if (zarOlayi) y = olay(y, [{ type: 'dice_rolled', rolls: [{ sides: 20, values: [5], kind: 'save', by: K[kim] }] }]);
   window.__s = y;
-  if (!sessiz) window.__yay?.(y);
-  return true;
-}, [kim, cmd, zar, hazir, sessiz]);
+  window.__yay?.(y);
+}, [kim, cmd, zar, hazir, zarOlayi]);
 /** Odadaki izleyicinin savaş ekranı: gerçek `Battle`, oturum `watch` aboneliğinden. */
 async function izle(p) {
   await p.evaluate(async () => {
@@ -208,6 +209,17 @@ async function izleyici() {
   const son2 = await p.evaluate(() => [...document.querySelectorAll('.token image')].map((x) => x.getAttribute('href') ?? '').filter((x) => /monsters\/(wolf|brown-bear)/.test(x)));
   bekle(son2.length === 1 && /brown-bear/.test(son2[0]), `art arda ${JSON.stringify(son2)}`);
   adim('art arda üç değişim: ekrandaki son jeton ayı');
+  // Zarlar dönerken ekranda eski hâl durur, flaş görünmez; animasyon ardından.
+  await tazele(); await yap(p, 'druid', { type: 'wild_shape' }, { zarOlayi: true });
+  const bek = await p.waitForSelector('[data-donusum="donus"]').then((e) => e.evaluate((g) => {
+    const op = (q) => Number(getComputedStyle(g.querySelector(q)).opacity);
+    return { eski: op('.don-eski'), yeni: op('.don-yeni'), isik: op('.don-eski .don-isik'), flas: op('[data-fx="donusum-flas"]') };
+  }));
+  bekle(bek.eski === 1 && bek.yeni === 0 && bek.isik === 0 && bek.flas === 0, `zar beklerken ${JSON.stringify(bek)}`);
+  await p.waitForFunction(() => window.__don.every((x) => x.t1 !== null));
+  const z = (await goruldu(p)).slice(-1)[0];
+  bekle(z.sure >= 1100 && z.sure < 1900, `zarlı dönüş ${JSON.stringify(z)}`);
+  adim(`zar kaydıyla dönüş ${z.sure} ms (bekleme + animasyon); beklerken eski hâl, flaş gizli`);
   await p.context().close();
 }
 

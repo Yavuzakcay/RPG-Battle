@@ -461,10 +461,10 @@ export class OdaIstemci {
   }
 
   private ozetAl(m: HostMesaji & { t: 'ozet' }): void {
-    this.donus = false;
     if (m.donem !== this.donem || !this.durum) { this.yakalaBir(-1); return; }
     const n = this.sonrakiSeq;
     if (m.seq > n) { this.yakala(n); return; }
+    this.donus = false; // eksik olay yok: sonrakiler canlı
     if (m.seq < n) return;
     if (ozet(this.durum) === m.hash) return;
     this.sayac.ozetTutmadi++;
