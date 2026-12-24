@@ -158,7 +158,8 @@ Saldırı olmayan hasar (düşme, çarpma, yüzey, alan) etkilenmez.
 N (0–9): karşı taraftan, yapılış seviyesi N ve altı olan büyünün (kullanılan slot; slotsuzda o yapımdaki seviye; cantrip 0) o yaratığa
 hiçbir etkisi yok; büyü saldırısı ıska sayılır, kalıcı alanın tetiği alanın slot seviyesiyle. Aynı taraftan gelen büyü takılmaz.
 Günlükte `spell_immune`. 184+ (BAGISIK-TEPKI-2): tepkiyle yapılan büyü de (Hellish Rebuke, Counterspell, Hazırla ile salınan) işlemez; istemde yetmeyen
-slot kapalı, tepki ve slot harcanmaz.
+slot kapalı, tepki ve slot harcanmaz. 186+ (HAZIRLA-HEDEF): Fire Shield'ın karşılık hasarı da (yapıldığı slotun seviyesiyle; en az 4) işlemez.
+Holy Aura'nın karşılığı 8. seviye büyünündür, eskisi gibi seviyesine bakılmaz.
 
 ### `fazlar` (A3)
 
