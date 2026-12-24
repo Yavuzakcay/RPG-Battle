@@ -7,7 +7,7 @@
 import { moverBand } from './cells';
 import { distance, neighbors, type Offset } from '../rules/hex';
 import { sightBlockedBetween } from './cover';
-import { canSee } from './maprules';
+import { canSee, lightLevelAt } from './maprules';
 import { arrivalOccupant, bodyFitProblem, hexLabel, placeProblem, stackFitProblem } from './movement';
 import { reachToHex } from './body';
 import { govde165 } from './mesafe165';
@@ -16,7 +16,8 @@ import { hexToFt } from '../rules/hexScale';
 
 /** Kuyruk 18 H2: `trees` (Tree Stride): başlangıç ve varış altıgeninin yanında ağaç (zemin `a` ya da ağaç nesnesi). */
 /** Kuyruk 19: `companion` 5 ft içindeki istekli bir dostu da götürür (Dimension Door); `reuse` büyü sürdükçe her tur bir kez, 5 ft hareketle (Tree Stride). */
-export interface TeleportSpec { rangeFt: number; sight: boolean; trees?: boolean; companion?: boolean; reuse?: boolean }
+export interface TeleportSpec { rangeFt: number; sight: boolean; trees?: boolean; companion?: boolean; reuse?: boolean;
+  /** Görev HARIS-ESYA (180+; Shadowstep Cloak "başka bir loş/karanlık boş altıgene"): varış parlak ışıkta olamaz. */ dim?: boolean }
 
 /** Hedef altıgen sorunu (yoksa null). */
 export function teleportProblem(state: BattleState, actor: Combatant, to: Offset, spec: TeleportSpec): string | null {
@@ -39,6 +40,7 @@ export function teleportProblem(state: BattleState, actor: Combatant, to: Offset
   const stack = stackFitProblem(state, actor, to);
   if (stack) return stack;
   if (spec.trees && (!bodyByTree(state, actor, actor.pos) || !bodyByTree(state, actor, to))) return 'Tree Stride: başlangıç ve varış yerinin yanında ağaç olmalı.';
+  if (spec.dim && lightLevelAt(state, to) === 'bright') return `${hexLabel(to)} loş ya da karanlık değil.`;
   if (spec.sight) {
     const wall = sightBlockedBetween(state, actor.pos, to, { from: actor });
     if (wall) return `${hexLabel(to)} görülmüyor (${wall}).`;

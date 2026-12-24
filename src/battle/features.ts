@@ -571,7 +571,7 @@ export function opportunityAttacks(
     if (!o || o.side === mover.side || o.civilian || !able(o) || o.economy.reaction || o.conditions.includes('Addled') || o.effects?.some((e) => e.noOpportunity)) continue;
     // Görev KARAR104 (A2): yapışan, yapıştığı hedefle birlikte hareket eder (fırsat saldırısı yok).
     if (mover.effects?.some((e) => e.attachedBy === o.id) && karar104On(current)) continue;
-    // CUGGUL-KAYIT (180+): sakin Cuggul fırsat saldırısı yapmaz.
+    // CUGGUL-KAYIT (181+): sakin Cuggul fırsat saldırısı yapmaz.
     if (sakinCuggul(current, o)) continue;
     const melee = meleeOf(o);
     if (!melee) continue;

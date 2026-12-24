@@ -120,6 +120,7 @@ import { yeniImzaStartEvents } from './yeniImza';
 import './cuggul';
 import { yakindaOn } from './yakindaSurum';
 import { zihinHitReset } from './zihinCore';
+import { yukKorumaEvents } from './yukKoruma';
 import { poolCreateEvents, poolSyncEvents } from './hpPool';
 import { executeSetupSummon, executeSummonMove, summonCleanup } from './summons';
 import { carryCleanupEvents, executeSetObjectWeight } from './nesneAgirlik';
@@ -249,7 +250,12 @@ export function execute(state: BattleState, cmd: Command, ctx: CommandContext, r
   // Görev ZIHIN-ATLAMA-1: isabet kapsamı (`zihinCore.ts`) dış komutun başında sıfırlanır (istisnayla açık kalmışsa).
   if (execDepth === 0) { zihinHitReset(); olayBellegiAc(); }
   execDepth++;
-  try { return executeOuter(state, cmd, ctx, rng); } finally { execDepth--; if (execDepth === 0) olayBellegiKapat(); }
+  try {
+    const r = executeOuter(state, cmd, ctx, rng);
+    // Görev HARIS-ESYA (180+): Use Magic Device: yük harcayan her eşya gücünde 1d6 = 6 ise yük harcanmaz.
+    const korunan = r.ok && execDepth === 1 ? yukKorumaEvents(state, r.events, rng) : null;
+    return korunan ? { ok: true, events: korunan, state: applyEvents(state, korunan) } : r;
+  } finally { execDepth--; if (execDepth === 0) olayBellegiKapat(); }
 }
 
 function executeOuter(state: BattleState, cmd: Command, ctx: CommandContext, rng: Rng): CommandResult {

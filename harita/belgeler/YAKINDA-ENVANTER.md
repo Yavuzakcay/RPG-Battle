@@ -10,21 +10,21 @@ savaş günlüğünde "ek etki uygulanmadı". **Kısmi** serbesttir (bir parças
 
 ## Özet
 
-Toplam kayıt: 364 · göstermelik **0** · kısmi 222 · hikâye 41 · savaş dışı 101
+Toplam kayıt: 363 · göstermelik **0** · kısmi 221 · hikâye 41 · savaş dışı 101
 
 | Kategori | göstermelik | kısmi | hikâye | savaş dışı |
 |---|---|---|---|---|
 | Alt sınıf özelliği | 0 | 9 | 38 | 0 |
 | Sınıf özelliği (SRD) | 0 | 2 | 1 | 0 |
 | Eşya (SRD / donanım) | 0 | 0 | 0 | 100 |
-| Katalog eşyası özelliği | 0 | 192 | 2 | 0 |
+| Katalog eşyası özelliği | 0 | 191 | 2 | 0 |
 | Canavar saldırı eki | 0 | 18 | 0 | 0 |
 | Yeni yaratık imza özelliği | 0 | 1 | 0 | 0 |
 | Tür soyu eki | 0 | 0 | 0 | 1 |
 
 Tam çalışan kayıtlar listelenmez (büyü: 339 büyüden `unsupported` 0; feat, Invocation, silah ustalığı: göstermelik 0).
 
-## Kısmi (222)
+## Kısmi (221)
 
 Bir parçası çalışır; neden sütunu verideki nottur.
 
@@ -160,7 +160,6 @@ Bir parçası çalışır; neden sütunu verideki nottur.
 | Katalog eşyası özelliği | crimson-fury-circlet | Crimson Fury Circlet: Sönmeyen Hırs (`crimson-fury-circlet#1`) | YAKINDA-SIFIR (kural sürümü 136): turu hiçbir düşmana saldırmadan bitirince 1d4 nekrotik (ıskalanan saldırı da sayılır). |
 | Katalog eşyası özelliği | stormsong-hat | Stormsong Hat: Fırtına Yükselişi (`stormsong-hat#1`) | YAKINDA-SIFIR (kural sürümü 136): DC +1 yerine vurduğun düşmanın kurtarma zarları −1; +1d4 gürültü sonraki büyü saldırısı isabetine. |
 | Katalog eşyası özelliği | diadem-of-spellstrike | Diadem of Spellstrike: Büyüsel Ahenk (`diadem-of-spellstrike#0`) | YAKINDA-SIFIR (kural sürümü 136): ek hasar silahın türünde değil güç türünde; en çok +5 sınırı yok. |
-| Katalog eşyası özelliği | shadowstep-cloak | Shadowstep Cloak: Gölge Adımı (1 yük, KD) (`shadowstep-cloak#1`) | YAKINDA-SIFIR (kural sürümü 136): varış altıgeninin loş olması denetlenmez. |
 | Katalog eşyası özelliği | weavefold-cloak | Weavefold Cloak: Element Emme (2 yük, UD 1d2) (`weavefold-cloak#1`) | YAKINDA-SIFIR (kural sürümü 136): tepkiyle element hasarını yarıya indirir; sonraki isabete +1d6 element yok. |
 | Katalog eşyası özelliği | stormwing-cloak | Stormwing Cloak: Temel etki (`stormwing-cloak#0`) | +1 AC çalışır; düşme hasarına direnç yok |
 | Katalog eşyası özelliği | frostmist-cloak | Frostmist Cloak: Ayaz Tepkisi (`frostmist-cloak#1`) | 1d4 soğuk karşılığı çalışır (retort); turda bir DC 13 CON hız −10 ft ve su altıgenini buza çevirme yok |
@@ -255,7 +254,7 @@ Bir parçası çalışır; neden sütunu verideki nottur.
 
 ## Katalog alan/şekil ve hedefleme sadeleştirmeleri (Görev TEMIZLIK-DND D, kural sürümü 137)
 
-137'de tamamlanan: **19** (`paket.s137`, `scripts/temizlik_esya.py`); 137'de iyileşip kısmi kalan: 3; notu alan/şekil/hedefleme farkı söyleyen kalan kısmi: **37** (taktik kararı az etkiler ya da yeni motor yolu ister; fark kartta yazılı).
+137'de tamamlanan: **19** (`paket.s137`, `scripts/temizlik_esya.py`); 137'de iyileşip kısmi kalan: 3; notu alan/şekil/hedefleme farkı söyleyen kalan kısmi: **36** (taktik kararı az etkiler ya da yeni motor yolu ister; fark kartta yazılı).
 
 | Durum | Güç | Not |
 |---|---|---|
@@ -303,7 +302,6 @@ Bir parçası çalışır; neden sütunu verideki nottur.
 | kalan | Yıkılmaz Duruş (`champions-crag-harness#4`) | GECE-KATALOG-KALAN (kural sürümü 110) ile bağlandı: zorla itme/çekmeye direnç çalışır; irade dışı Prone bağışıklığı yok. |
 | kalan | Yaralı Öfke (`crimson-fury-circlet#0`) | GECE-KATALOG-KALAN (kural sürümü 110) ile bağlandı: +2 nekrotik çalışır; +1 isabet yok. |
 | kalan | Sönmeyen Hırs (`crimson-fury-circlet#1`) | YAKINDA-SIFIR (kural sürümü 136): turu hiçbir düşmana saldırmadan bitirince 1d4 nekrotik (ıskalanan saldırı da sayılır). |
-| kalan | Gölge Adımı (1 yük, KD) (`shadowstep-cloak#1`) | YAKINDA-SIFIR (kural sürümü 136): varış altıgeninin loş olması denetlenmez. |
 | kalan | Ayaz Tepkisi (`frostmist-cloak#1`) | 1d4 soğuk karşılığı çalışır (retort); turda bir DC 13 CON hız −10 ft ve su altıgenini buza çevirme yok |
 | kalan | İletken Darbe (`sparkhand-gloves#0`) | YAKINDA-SIFIR (kural sürümü 136): metal ve su koşulları ayrı işler (ikisi birden +2d4); su altıgeninde yıldırım zinciri yüzey çözücüsünden. |
 | kalan | Temel etki (`waterskipper-sandals#0`) | YAKINDA-SIFIR (kural sürümü 136): sığ ve derin su altıgenleri zorlu arazi değil; çok derin su sınırı sürer. |

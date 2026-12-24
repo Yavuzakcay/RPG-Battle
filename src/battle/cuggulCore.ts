@@ -1,4 +1,4 @@
-/** Görev CUGGUL-KAYIT (180+; yaprak modül): Cuggul'un sakin olup olmadığı. Kanca `cuggul.ts`'te, karar `ai.ts`'te. */
+/** Görev CUGGUL-KAYIT (181+; yaprak modül): Cuggul'un sakin olup olmadığı. Kanca `cuggul.ts`'te, karar `ai.ts`'te. */
 import { cuggulOn } from './cuggulSurum';
 import { yeniOzel, type YeniOzel } from './yeniImzaCore';
 import type { BattleState, Combatant } from './types';

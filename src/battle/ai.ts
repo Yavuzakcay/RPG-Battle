@@ -107,6 +107,8 @@ import { govde158On } from './govde158Surum';
 import { gumusKilitOn } from './gumusKilitSurum';
 import { multiSpecOf, multiTotal } from './monsters';
 import { imzaEkOrt, imzaSilahOfKey } from './imzaSilah';
+import { esyaIsinlanmalari, esyaYerKarari } from './ai/esyaAi';
+import { esya180On } from './esya180Surum';
 import { kabukPayi } from './elmasKabuk';
 import { abilitiesOf, abilityReady } from './monsterAbilities';
 import { checkReach as reachOk, monsterAttackReach as atkReach } from './range';
@@ -2028,7 +2030,14 @@ function steadyAimFirst(state: BattleState, actor: Combatant, now: Command | nul
   const ev = r.ok ? r.events.find((e) => e.type === 'attack_resolved') : undefined;
   if (ev?.type === 'attack_resolved' && ev.mode === 'advantage') return null;
   const cmd: Command = { type: 'steady_aim', actorId: actor.id };
-  return tryCmd(state, actor, cmd).ok ? cmd : null;
+  const nisan = tryCmd(state, actor, cmd);
+  // Görev HARIS-ESYA (180+, tabanlı kâğıt): nişan vuruşu avantajlı yapmıyorsa (zaten avantajlı, uzun menzil söndürüyor; Elusive hedef)
+  // bonus eylem ve hareket harcanmaz.
+  if (nisan.ok && ev?.type === 'attack_resolved' && actor.tabanId && esya180On(state)) {
+    const sonra = tryCmd(nisan.state, nisan.state.combatants[actor.id] as Combatant, now);
+    if (!sonra.ok || !sonra.events.some((e) => e.type === 'attack_resolved' && e.mode !== ev.mode)) return null;
+  }
+  return nisan.ok ? cmd : null;
 }
 
 /**
@@ -2152,6 +2161,13 @@ function guardMove(state: BattleState, actor: Combatant, cmd: Command | null): C
   return provokes ? { type: 'disengage', actorId: actor.id, bonus: true } : cmd;
 }
 
+/** Görev HARIS-ESYA: `esyaYerKarari`'nın yardımcıları. */
+const ESYA_ARAC: Parameters<typeof esyaYerKarari>[4] = {
+  dene: (s, a, c) => tryCmd(s, a, c), konumda: (s, a, to) => at(s, a, to), yerler: (s, a) => reachable(s, a), yuru: (s, a, sira) => guardMove(s, a, firstMove(s, a, sira)),
+  aralik: (s, a, h, f) => gapFromSpot(s, a, h, f), risk: (s, a, h) => risk(s, a, h), ort: (o) => avg(o.damage) + imzaEkOrt(o.weaponId),
+  dusmanlar: (s, a) => byPriority(a, foesOf(s, a), s),
+};
+
 /** Sırası gelen savaşçı için bir sonraki komut. */
 export function chooseCommand(state: BattleState): Command {
   const cmd = kararVer(state);
@@ -2182,7 +2198,7 @@ function kararVer(state: BattleState): Command {
   if (birak) return birak;
   const fake = fakeFriendStep(state, actor);
   if (fake) return fake;
-  // Görev CUGGUL-KAYIT (180+): sakin Cuggul saldırmaz, uzaklaşır; sıkıştıysa (null) alttaki olağan kararla savunur.
+  // Görev CUGGUL-KAYIT (181+): sakin Cuggul saldırmaz, uzaklaşır; sıkıştıysa (null) alttaki olağan kararla savunur.
   const sakin = cuggulAdimi(state, actor);
   if (sakin) return sakin;
   // Görev YAKINDA-SIFIR Tur 7 (136+): Kidnap: kaçırıcı masumu yakalar, harita kenarına taşır ve orada turunu bitirir.
@@ -2714,6 +2730,9 @@ function decide(state: BattleState, actor: Combatant, end: Command, yalnizBuyu =
   const gem = gemImzaAiCommand(state, actor, (c) => tryCmd(state, actor, c).ok);
   if (gem && !(gem.type === 'monster_ability' && forcedUp150(state, actor))) return gem;
   const now = devamSaldiri(state, actor) ?? evaluatedNow(state, actor);
+  // Görev HARIS-ESYA (180+): eşyayla ışınlanan tabanlı boss (Misty Step, Gölge Adımı): vuruş yeri ve kaçış.
+  const esya = esyaYerKarari(state, actor, now, canAct, ESYA_ARAC);
+  if (esya) return esya;
   // Kuyruk K73a (sürüm 62+): menzilli uçan parti üyesi yerdeki yakın dövüşçülerin erişiminin üstüne yükselir; menzilli
   // yürüyen sur tepesine tırmanır (uçan konar): saldırmadan önce, bitişikte düşman yokken, oradan da saldırabiliyorsa.
   const lifted = k73aOn(state) ? riseCommand(state, actor, now, canAct) ?? perchCommand(state, actor, now, canAct) : null;
@@ -3251,7 +3270,7 @@ function fakeFriendStep(state: BattleState, actor: Combatant): Command | null {
 }
 
 /**
- * Görev CUGGUL-KAYIT (180+): sakin Cuggul'un turu. `kacFt` içinde gördüğü düşman yoksa bekler. Varsa (bitişikse önce Disengage) en
+ * Görev CUGGUL-KAYIT (181+): sakin Cuggul'un turu. `kacFt` içinde gördüğü düşman yoksa bekler. Varsa (bitişikse önce Disengage) en
  * uzağa yürür; bu tur yürüdü ve hâlâ yakınsa Dash ile sürdürür. Kaçacak daha uzak yeri olmayan ve yerinden vurabileceği düşman olan
  * Cuggul sıkışmıştır: null (olağan karar; saldırısı ağını uyandırır, `cuggul.ts`). Vuramıyorsa Dodge. Sakin Cuggul değilse null.
  */
@@ -3429,6 +3448,8 @@ function goalCommand(state: BattleState, actor: Combatant, canAct: boolean): Com
  */
 function teleportEscape(state: BattleState, actor: Combatant): Command | null {
   if (!state.map || !actor.pos || actor.hp >= actor.maxHp / 2 || actor.economy.bonus) return null;
+  // Görev HARIS-ESYA (180+): eşyayla ışınlanan tabanlı boss yerini `esyaYerKarari` ile seçer.
+  if (actor.tabanId && esya180On(state) && esyaIsinlanmalari(actor).length) return null;
   const foes = foesOf(state, actor).filter((f) => f.pos);
   if (!foes.some((f) => gap(state, f, actor) === adjacentHexes(state))) return null;
   const rangedSpell = castable(actor).some((s) => s.rangeFt > 5 && (s.mechanics.kind === 'attack' || s.mechanics.kind === 'save') && !!s.mechanics.damage);

@@ -28,7 +28,7 @@ import { SKILLS, SKILL_IDS, type Skill } from '../rules/skills';
 import { classSpellList, type ClassSpell } from '../rules/spellList';
 import { carryLoad, type CarryLoad, type CarryRule } from '../rules/carry';
 import { storedCarryRule } from '../ui/carrySetting';
-import { MAX_ATTUNED, armorProficient, deriveStats, finalScores, proficientSkills, type CharacterSheet, type DerivedStats } from '../rules/stats';
+import { armorProficient, deriveStats, finalScores, proficientSkills, type CharacterSheet, type DerivedStats } from '../rules/stats';
 import karadulData from '../../data/karadul.json';
 import { LEVEL_CAP } from '../app/limits';
 import { roomOverlay } from '../oda/active';

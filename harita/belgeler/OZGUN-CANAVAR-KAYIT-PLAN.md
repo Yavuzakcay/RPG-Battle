@@ -212,7 +212,7 @@ Hepsi mevcut çizimlerle kapanabilir; zorunlu yeni efekt sayfası yok. İsteğe 
 | Nur Cuggulu | yeni karar (2026-12-24): kaydı var, `CUGGUL-KAYIT.md` |
 | Kök Cuggulu | yeni karar (2026-12-24): bütün kabileler aynı davranır, `CUGGUL-KAYIT.md` |
 | 59 kayıt seçicide görünsün mü | karar verildi: evet, ayrı PR |
-| Cuggul kayıtları ve davranışı (§6) | **yapıldı (2026-12-24, kural sürümü 180):** 36 kayıt, `CUGGUL-KAYIT.md`; §6'daki SRD tabanlı 32 kayıtlık öneri kullanılmadı |
+| Cuggul kayıtları ve davranışı (§6) | **yapıldı (2026-12-24, kural sürümü 181):** 36 kayıt, `CUGGUL-KAYIT.md`; §6'daki SRD tabanlı 32 kayıtlık öneri kullanılmadı |
 
 ## 11. Doğrulama
 
