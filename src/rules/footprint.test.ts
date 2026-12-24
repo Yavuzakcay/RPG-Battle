@@ -1,6 +1,6 @@
 /** Görev A6: ayak izi geometrisi (sabit şekiller, en yakın altıgen mesafesi, sığma). */
 import { describe, expect, it } from 'vitest';
-import { SHAPES, distanceToHex, fits, footprint, footprintDistance, hexCount, hexCountAt, isMultiSize, shapesFor } from './footprint';
+import { SHAPES, distanceToHex, fits, footprint, footprintDistance, hexCount, hexCountAt, isMultiSize, shapesFor, sizeGap } from './footprint';
 import { distance, hexKey, neighbors, type Offset } from './hex';
 
 const o = (col: number, row: number): Offset => ({ col, row });
@@ -58,5 +58,19 @@ describe('ayak izi ölçeği (Görev V2-HARITA B2, data/ayak-izi.json)', () => {
     expect(isMultiSize('M', 5)).toBe(false);
     expect(isMultiSize('T', 3)).toBe(false);
     expect(isMultiSize('L')).toBe(true);
+  });
+});
+
+// Görev YZ-HIZ: dizi kurmayan boyut aralığı, ayak izlerinin karşılaştırmasıyla aynı.
+describe('sizeGap', () => {
+  it('bütün boy çiftlerinde ve iki ölçekte `footprintDistance` ile aynı; uzak çapalarda da', () => {
+    const boylar = [null, 'M', 'L', 'H', 'G'] as const;
+    const iz = (hexFeet: number, size: (typeof boylar)[number], h: Offset) => (size ? footprint(h, size, hexFeet) : [h]);
+    for (const hexFeet of [5, 3]) for (const sa of boylar) for (const sb of boylar) for (const a of [o(20, 11), o(21, 12)]) {
+      for (let col = 12; col <= 30; col += 1) for (let row = 4; row <= 19; row += 3) {
+        expect(sizeGap(hexFeet, sa, a, sb, o(col, row))).toBe(footprintDistance(iz(hexFeet, sa, a), iz(hexFeet, sb, o(col, row))));
+      }
+      expect(sizeGap(hexFeet, sa, o(0, 0), sb, o(300, 7))).toBe(footprintDistance(iz(hexFeet, sa, o(0, 0)), iz(hexFeet, sb, o(300, 7))));
+    }
   });
 });

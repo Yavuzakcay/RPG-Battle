@@ -3,7 +3,7 @@
  * Gargantuan yaratıklar birden çok altıgen kaplar (`src/rules/footprint.ts`, harita/belgeler/COKLU-ALTIGEN.md); kapalıyken
  * (varsayılan) ve Medium ve altında gövde tek altıgendir: bu modülün bütün yardımcıları eski hesapla birebir aynıdır.
  */
-import { footprint, footprintDistance, isMultiSize, shapesFor, type FootprintSize } from '../rules/footprint';
+import { footprint, footprintDistance, isMultiSize, shapesFor, sizeGap, type FootprintSize } from '../rules/footprint';
 import { HEX_FEET_DEFAULT, hexFeetOf } from '../rules/hexScale';
 import { distance, offsetToAxial, sameHex, type Offset } from '../rules/hex';
 import { ruleVersion } from './ruleVersion';
@@ -74,12 +74,11 @@ export function covers(state: MH, c: Pick<Combatant, 'size' | 'pos'>, h: Offset)
  * verir). Dizin durumun savaşçı nesnesi başına bir kez kurulur (durum değişmez: yeni durum yeni nesne); çok altıgen bayrakları,
  * ölçek ve kural sürümü anahtarda.
  */
-const OCC = new WeakMap<object, { key: string; map: Map<number, Combatant[]> }>();
+const OCC = new WeakMap<object, { multi?: boolean; max?: BattleState['multiHexMax']; ft?: number; surum?: number; map: Map<number, Combatant[]> }>();
 const NONE: readonly Combatant[] = [];
 export function coveringAt(state: MH & Pick<BattleState, 'combatants'> & Partial<Pick<BattleState, 'kuralSurumu'>>, h: Offset): readonly Combatant[] {
-  const key = `${state.multiHex ? 1 : 0}|${state.multiHexMax ?? ''}|${state.hexFeet ?? ''}|${state.kuralSurumu ?? ''}`;
   let o = OCC.get(state.combatants);
-  if (!o || o.key !== key) {
+  if (!o || o.multi !== state.multiHex || o.max !== state.multiHexMax || o.ft !== state.hexFeet || o.surum !== state.kuralSurumu) {
     const map = new Map<number, Combatant[]>();
     for (const c of Object.values(state.combatants)) {
       if (c.pos === null) continue;
@@ -89,7 +88,7 @@ export function coveringAt(state: MH & Pick<BattleState, 'combatants'> & Partial
         if (list) list.push(c); else map.set(k, [c]);
       }
     }
-    o = { key, map };
+    o = { multi: state.multiHex, max: state.multiHexMax, ft: state.hexFeet, surum: state.kuralSurumu, map };
     OCC.set(state.combatants, o);
   }
   return o.map.get((h.col + 1024) * 4096 + (h.row + 1024)) ?? NONE;
@@ -98,13 +97,21 @@ export function coveringAt(state: MH & Pick<BattleState, 'combatants'> & Partial
 /** İki yaratık arasındaki mesafe (altıgen): gövdelerin en yakın iki altıgeni arası; tek altıgenlide `distance`. */
 export function gap(state: MH, a: Pick<Combatant, 'size' | 'pos'>, b: Pick<Combatant, 'size' | 'pos'>): number {
   if (!a.pos || !b.pos) return Infinity;
-  if (!isMultiHex(state, a) && !isMultiHex(state, b)) return distance(a.pos, b.pos);
-  return footprintDistance(bodyOf(state, a), bodyOf(state, b));
+  const ma = isMultiHex(state, a);
+  const mb = isMultiHex(state, b);
+  if (!ma && !mb) return distance(a.pos, b.pos);
+  return sizeGap(hexFeetOf(state), ma ? bodySize(state, a) : null, a.pos, mb ? bodySize(state, b) : null, b.pos);
+}
+
+/** Görev YZ-HIZ: `a` `at` çapasında dursaydı `b` ile gövdeler arası mesafe (`gap`'in varsayımsal konumlu hâli). */
+export function gapFromAt(state: MH, a: Pick<Combatant, 'size'>, at: Offset, b: Pick<Combatant, 'size' | 'pos'>): number {
+  if (!b.pos) return Infinity;
+  return sizeGap(hexFeetOf(state), isMultiHex(state, a) ? bodySize(state, a) : null, at, isMultiHex(state, b) ? bodySize(state, b) : null, b.pos);
 }
 
 /** Yaratığın `at` çapasındaki gövdesi ile bir altıgen arası (`from`/`to` adımları için). */
 export function gapAt(state: MH, c: Pick<Combatant, 'size'>, at: Offset, h: Offset): number {
-  return isMultiHex(state, c) ? footprintDistance(bodyAt(state, c, at), [h]) : distance(at, h);
+  return isMultiHex(state, c) ? sizeGap(hexFeetOf(state), bodySize(state, c), at, null, h) : distance(at, h);
 }
 
 // --- Kuyruk K69 (kural sürümü 53): ortak ayak izi çözücüsü ------------------------------------------------------------
@@ -131,7 +138,7 @@ export function touches(state: MHV, c: Pick<Combatant, 'size' | 'pos'>, keys: Re
 /** Yaratığın bir altıgene uzaklığı (altıgen): K69'da gövdenin en yakın altıgeninden, değilse çapadan. */
 export function reachToHex(state: MHV, c: Pick<Combatant, 'size' | 'pos'>, h: Offset): number {
   if (!c.pos) return Infinity;
-  return isMultiHex53(state, c) ? footprintDistance(bodyAt(state, c, c.pos), [h]) : distance(c.pos, h);
+  return isMultiHex53(state, c) ? sizeGap(hexFeetOf(state), bodySize(state, c), c.pos, null, h) : distance(c.pos, h);
 }
 
 /** Yaratık bu altıgenlerden birine değiyor mu (`touches`'ın altıgen listesi biçimi). */

@@ -500,33 +500,53 @@ export function legendarySave(s: BattleState, b: Combatant, a: LegendaryAction, 
   return out;
 }
 
+/**
+ * Görev YZ-HIZ: varışta en az iki düşmanı patlamaya alan ve dostunu almayan yerler, düşman sayısına göre azalan (eşitlikte satır,
+ * sütun). Işınlananın kendi yerinden bağımsızdır: yer taramasında art arda sorulduğundan son liste saklanır (aynı harita, aynı
+ * yaratık nesneleri; saf).
+ */
+let sonYerler: { anahtar: unknown[]; liste: Array<{ h: Offset; n: number }> } | null = null;
+function patlamaYerleri(s: BattleState, b: Combatant, foes: Combatant[], burstR: number): Array<{ h: Offset; n: number }> {
+  const dostlar = Object.values(s.combatants).filter((c) => c.side === b.side && c.id !== b.id && c.pos);
+  const anahtar = [s.map?.tiles, s.kuralSurumu, s.multiHex, s.multiHexMax, s.hexFeet, b.size, b.riding, burstR, foes.length, ...foes, ...dostlar];
+  if (sonYerler && sonYerler.anahtar.length === anahtar.length && sonYerler.anahtar.every((x, i) => x === anahtar[i])) return sonYerler.liste;
+  const size = sizeOfMap(s);
+  const liste: Array<{ h: Offset; n: number }> = [];
+  for (let row = 0; row < size.rows; row++) for (let col = 0; col < size.cols; col++) {
+    const burada = { ...b, pos: { col, row } };
+    let n = 0;
+    for (const f of foes) if (hexToFt(uzak166(s, f, burada), s) <= burstR) n++;
+    if (n >= 2 && !dostlar.some((c) => hexToFt(uzak166(s, c, burada), s) <= burstR)) liste.push({ h: burada.pos, n });
+  }
+  liste.sort((x, y) => y.n - x.n);
+  sonYerler = { anahtar, liste };
+  return liste;
+}
+
 /** Işınlanma (Deathly Teleport: düşmanlardan uzağa, kalkıştaki 10 ft'e hasar; Radiant Teleport: en çok düşmanın yanına, varışta DEX save). */
 export function legendaryTeleport(s: BattleState, b: Combatant, a: LegendaryAction, foes: Combatant[], rng: Rng): BattleEvent[] {
   if (!s.map || !b.pos) return [];
   const r = Math.floor(ftToHex(a.ft ?? 60, s));
   const near = (h: Offset, rad: number) => foes.filter((f) => hexToFt(uzak166(s, f, { ...b, pos: h }), s) <= rad);
   const burstR = a.burst?.radiusFt ?? 10;
-  const cand: Offset[] = [];
-  const size = sizeOfMap(s);
-  for (let row = 0; row < size.rows; row++) for (let col = 0; col < size.cols; col++) {
-    const h = { col, row };
-    if (distance(h, hexOf(b)) > r || sameHex(h, hexOf(b)) || !freeHex(s, h, b.id)) continue;
+  // Görev YZ-HIZ: önce ucuz ölçü (menzil, düşman/dost uzaklığı), yerin boşluğu ve gövdenin sığması yalnız en iyiden başlayarak
+  // sorulur; sıra kararlı olduğundan seçilen yer bütün yerleri önceden süzmekle aynı.
+  const yer = (h: Offset) => freeHex(s, h, b.id)
     // MESAFE-GOVDE-3 (169+ ince ızgara): varışta bütün gövde sığar.
-    if (govde169On(s) && !govdeSigar169(s, b, h, (x) => terrainAt(s, x).movement === 'normal')) continue;
-    cand.push(h);
-  }
-  if (!cand.length) return [];
-  let to: Offset;
+    && (!govde169On(s) || govdeSigar169(s, b, h, (x) => terrainAt(s, x).movement === 'normal'));
+  if (a.away ? !near(hexOf(b), burstR).length : foes.length < 2) return [];
+  const menzilde = (h: Offset) => distance(h, hexOf(b)) <= r && !sameHex(h, hexOf(b));
+  const size = sizeOfMap(s);
+  let cand: Array<{ h: Offset; n: number }> = [];
   if (a.away) {
-    if (!near(hexOf(b), burstR).length) return [];
-    const enYakin = new Map(cand.map((h) => [h, Math.min(...foes.map((f) => uzak169(s, f, { ...b, pos: h })))]));
-    to = cand.sort((x, y) => (enYakin.get(y) as number) - (enYakin.get(x) as number))[0] as Offset;
-  } else {
-    const scored = cand.map((h) => ({ h, n: near(h, burstR).length, al: Object.values(s.combatants).filter((c) => c.side === b.side && c.id !== b.id && c.pos && hexToFt(uzak166(s, c, { ...b, pos: h }), s) <= burstR).length }))
-      .filter((x) => x.n >= 2 && x.al === 0).sort((x, y) => y.n - x.n);
-    if (!scored[0]) return [];
-    to = scored[0].h;
-  }
+    for (let row = 0; row < size.rows; row++) for (let col = 0; col < size.cols; col++) {
+      const h = { col, row };
+      if (menzilde(h)) cand.push({ h, n: Math.min(...foes.map((f) => uzak169(s, f, { ...b, pos: h }))) });
+    }
+    cand.sort((x, y) => y.n - x.n);
+  } else cand = patlamaYerleri(s, b, foes, burstR);
+  const to = cand.find((x) => menzilde(x.h) && yer(x.h))?.h;
+  if (!to) return [];
   const from = hexOf(b);
   const out: BattleEvent[] = [{ type: 'teleported', actorId: b.id, from, to, label: a.tr }];
   const center = a.burst?.at === 'dest' ? to : from;

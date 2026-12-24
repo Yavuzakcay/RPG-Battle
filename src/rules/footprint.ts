@@ -71,6 +71,42 @@ export function footprintDistance(a: readonly Offset[], b: readonly Offset[]): n
   return best;
 }
 
+/** Görev YZ-HIZ: şekil sırası (1, 3, 7, 19, 37 altıgen); şekil altıgen sayısından tek (`shapeOfCount`). */
+const shapeIndex = (hexFeet: number, size: FootprintSize | null): number => {
+  if (!size) return 0;
+  const n = shapesFor(hexFeet)[size].length;
+  return n === 1 ? 0 : n === 3 ? 1 : n === 7 ? 2 : n === 19 ? 3 : 4;
+};
+const SHAPE_COUNTS = [1, 3, 7, 19, 37] as const;
+/** Şekil çifti başına çapalar arası eksenel farkın (±128) sonucu; −1 = daha hesaplanmadı. */
+const GAPS: Array<Int16Array | undefined> = [];
+/**
+ * Görev YZ-HIZ: `footprintDistance(footprint(a, sa), footprint(b, sb))` ile aynı sonuç (`null` boyut: tek altıgen), dizi kurmadan:
+ * şekiller sabit olduğundan sonuç yalnız iki çapanın eksenel farkına bağlı ve fark başına bir kez hesaplanır (test `footprint.test.ts`).
+ */
+export function sizeGap(hexFeet: number, sa: FootprintSize | null, a: Offset, sb: FootprintSize | null, b: Offset): number {
+  const i = shapeIndex(hexFeet, sa);
+  const j = shapeIndex(hexFeet, sb);
+  if (i === 0 && j === 0) return distance(a, b);
+  const dq = b.col - a.col;
+  const dr = b.row - (b.col - (b.col & 1)) / 2 - (a.row - (a.col - (a.col & 1)) / 2);
+  const compute = (): number => {
+    let best = Infinity;
+    for (const x of shapeOfCount(SHAPE_COUNTS[i] as number)) for (const y of shapeOfCount(SHAPE_COUNTS[j] as number)) {
+      const q = dq + y.q - x.q;
+      const r = dr + y.r - x.r;
+      best = Math.min(best, (Math.abs(q) + Math.abs(q + r) + Math.abs(r)) / 2);
+    }
+    return best;
+  };
+  if (dq < -128 || dq > 127 || dr < -128 || dr > 127) return compute();
+  const t = (GAPS[i * 5 + j] ??= new Int16Array(65536).fill(-1));
+  const k = (dq + 128) * 256 + dr + 128;
+  let v = t[k] as number;
+  if (v < 0) { v = compute(); t[k] = v; }
+  return v;
+}
+
 /** Ayak izi bir noktaya ne kadar uzak (en yakın altıgeni). */
 export const distanceToHex = (fp: readonly Offset[], h: Offset): number => footprintDistance(fp, [h]);
 

@@ -79,6 +79,23 @@ export function controllableRules(mapId: string, variantId: string, surum?: numb
  * ya da Game Master kapattıysa undefined. Haritasız savaşta da varsayılanla çalışır.
  */
 export function globalRule(state: Pick<BattleState, 'map' | 'kuralSurumu'>, id: string): MapRuleData | undefined {
+  // Görev YZ-HIZ: savaş boyunca değişmeyen girdilere (anahtarlar, parametreler, sürüm, yükseklik katmanı) bağlı son bellek; dönen nesne
+  // paylaşılır, değiştirilmez.
+  const m = state.map;
+  const k = sonKurallar;
+  const surum = state.kuralSurumu ?? 1;
+  if (k.surum !== surum || k.toggles !== m?.ruleToggles || k.params !== m?.ruleParams || k.heights !== !!m?.heights) {
+    sonKurallar = { surum, toggles: m?.ruleToggles, params: m?.ruleParams, heights: !!m?.heights, kural: new Map() };
+  }
+  const hit = sonKurallar.kural.get(id);
+  if (hit !== undefined) return hit ?? undefined;
+  const r = globalRuleOf(state, id);
+  sonKurallar.kural.set(id, r ?? null);
+  return r;
+}
+let sonKurallar: { surum: number; toggles: MapState['ruleToggles']; params: MapState['ruleParams']; heights: boolean; kural: Map<string, MapRuleData | null> } =
+  { surum: -1, toggles: undefined, params: undefined, heights: false, kural: new Map() };
+function globalRuleOf(state: Pick<BattleState, 'map' | 'kuralSurumu'>, id: string): MapRuleData | undefined {
   const spec = RULE_CONTROL[id];
   if (!spec?.global || (state.kuralSurumu ?? 1) < (spec.surum ?? 1) || !ruleEnabled(state.map, id, state.kuralSurumu ?? 1)) return undefined;
   if (spec.heights && !state.map?.heights) return undefined;
