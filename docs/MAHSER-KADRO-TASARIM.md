@@ -1,6 +1,6 @@
 # Mahşer kadrosu: tasarım notu (MAHSER-KADRO-TASLAK)
 
-**Durum:** 16 alt sınıf seçildi, Yol A onaylandı (kullanıcı, 2026-12-22); PR1 (taban) birleşti, PR2 (imza silahı, Elmas Kabuk, büyü kaynağı, yapay zekâ) yalnız mekanizma; Hodbin ve Yavuz pilotta (#205), kalan yedi iblis PR3b'de kayıt oldu (ayar ve ölçüm `harita/belgeler/DENGE.md`), melekler sıradaki PR'da. Kadro: `harita/belgeler/MAHSER-KADRO-TASLAK.xlsx`. Yeni mekanik yalnız bu kadro için serbesttir. Yedi melek ve Yavuz'un yeni kadrosu da kayıt oldu; tutmayanlar "ayar bekliyor" (`DENGE.md`).
+**Durum:** 16 alt sınıf seçildi, Yol A onaylandı (kullanıcı, 2026-12-22); PR1 (taban) birleşti, PR2 (imza silahı, Elmas Kabuk, büyü kaynağı, yapay zekâ) yalnız mekanizma; Hodbin ve Yavuz pilotta (#205), kalan yedi iblis PR3b'de kayıt oldu (ayar ve ölçüm `harita/belgeler/DENGE.md`), melekler sıradaki PR'da. Kadro: `harita/belgeler/MAHSER-KADRO-TASLAK.xlsx`. Yeni mekanik yalnız bu kadro için serbesttir. Yedi melek ve Yavuz'un yeni kadrosu da kayıt oldu; tutmayanlar "ayar bekliyor" (`DENGE.md`). 174 doğrulama turu: 16 kadronun 14'ü hedefte ya da kabul edildi; Duru 2 puan altta, Atalet ayar bekliyor.
 
 **Kalıp:** her varlık = Celestial (melek yükselmiş, iblis Fallen Angel) + canavar tabanı (iblis Pit Fiend, melek Solar) + geçmiş + sınıf ve alt sınıf + hayvandan bir imza
 özellik. Örnek: Hodbin = Celestial Fallen Angel + Pit Fiend + Soylu + Paladin (Zafer Töresi).

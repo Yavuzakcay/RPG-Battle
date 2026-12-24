@@ -74,6 +74,11 @@ const KESIM2: typeof SAHNE = [
   ['taban:solar:vanguard-yatagan', 'aura-uyku · Ağır Uyku Havası', 'temsilî: Atalet bu gücü henüz kullanmıyor', yok, yakin, 11, { sprite: 'aura-uyku', en: 9 }],
   ['taban:solar:vanguard-yatagan', 'goz-tavus · Bin Göz', 'temsilî: Yalın bu gücü henüz kullanmıyor', yok, yakin, 7.5, { sprite: 'goz-tavus', en: 3 }],
 ];
+/** `?kume=anka`: ANKA-ZEMIN, Celestial Glide'ın yerde bıraktığı alev (yalnız kalıcı zemin; ışın çizilmez). */
+const ANKA: typeof SAHNE = [
+  ['kozmik-anka', 'zemin-anka-dusman · düşman Cosmic Phoenix', 'Celestial Glide sonrası Kozmik Anka Alevi', attackRun('Celestial Glide'), { ...genis, prep: sade }, 15],
+  ['kozmik-anka', 'zemin-anka-dost · partinin Cosmic Phoenix\'i', 'Celestial Glide sonrası Kozmik Anka Alevi', attackRun('Celestial Glide'), { ...genis, prep: sade, boss: { side: 'party', ownerId: 'p1' }, hero: { side: 'enemies', ownerId: undefined } }, 15],
+];
 const CX = 17.2; const W = 470; const H = 330;
 
 /** `?canli`: hareketli (varsayılan sabit kare). */
@@ -109,7 +114,7 @@ function Kare({ s: [id, baslik, not, run, f, genislik = 6.9, temsili] }: { s: (t
             : <circle key={c.id} cx={p.x} cy={p.y} r={r} fill={c.side === 'party' ? '#4f7fb8' : '#8a4a4a'} stroke="#dfe6ee" strokeWidth={2} />;
         })}
         {temsili && state.combatants.D?.pos && (() => { const p = jetonYeri(state.combatants.D!); const w1 = HEX_W * temsili.en; return <Strip s={FX[temsili.sprite]!} x={p.x - w1 / 2} y={p.y - w1 / 2} w={w1} h={w1} animated={false} />; })()}
-        <FxShots state={state} events={events} enabled reduceMotion={!CANLI} geo={geo} lead={() => 0} onActive={() => undefined} />
+        <FxShots state={state} events={baslik.startsWith('zemin-') ? [] : events} enabled reduceMotion={!CANLI} geo={geo} lead={() => 0} onActive={() => undefined} />
       </svg>
       <figcaption style={{ padding: '6px 10px', fontSize: 15 }}><b>{baslik}</b><br /><span style={{ opacity: 0.75 }}>{hata ?? not}</span></figcaption>
     </figure>
@@ -120,6 +125,6 @@ await Promise.all([loadMonsters(), loadClassData(), ensureLang()]);
 removeStaticSplash();
 createRoot(document.getElementById('root')!).render(
   <div data-testid="kontak" style={{ display: 'grid', gridTemplateColumns: `repeat(4, ${W}px)`, gap: 10, padding: 12, background: '#1c1f26', color: '#ddd', fontFamily: 'sans-serif', width: 'max-content' }}>
-    {(istenen ?? (new URLSearchParams(location.search).get('kume') === 'kesim2' ? KESIM2 : SAHNE)).map((s) => <Kare key={s[1]} s={s} />)}
+    {(istenen ?? ({ kesim2: KESIM2, anka: ANKA }[new URLSearchParams(location.search).get('kume') ?? ''] ?? SAHNE)).map((s) => <Kare key={s[1]} s={s} />)}
   </div>,
 );

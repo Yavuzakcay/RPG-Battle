@@ -83,7 +83,10 @@ describe('efsanevi hak 0', () => {
     expect(p(0).some((h) => h.includes('uses'))).toBe(true);
   });
   it('hakkı 0 olan boss hiç efsanevi eylem yapmaz', () => {
-    const s = savas('rafet').state; const b = bossOf(s);
+    // Kayda bağlı değil (Rafet'in hakkı ayarla değişir): aynı kâğıt, hak 0.
+    const s = savas('rafet').state; const b0 = bossOf(s);
+    const b: Combatant = { ...b0, bossProfil: { ...b0.bossProfil!, efsanevi: { ...b0.bossProfil!.efsanevi!, uses: 0 } } };
+    expect(legendaryOf(s, b0)!.uses).toBe(1);
     expect(legendaryOf(s, b)!.uses).toBe(0);
     expect(legendaryLeft(b, legendaryOf(s, b)!)).toBe(0);
   });

@@ -70,6 +70,11 @@ describe('kurulum', () => {
     const { bossProfil: _a, ...x } = p({ kimlik: 'pit-fiend' }); const { bossProfil: _b, ...y } = p();
     expect(x).toEqual(y);
   });
+  it('ek sınırları: hasarEk ±15, acEk ve dcEk ±10', () => {
+    const h = (x: object) => bossProfilHatalari({ canavarTabani: { kimlik: 'solar', ...x } });
+    expect(h({ hasarEk: -15 })).toEqual([]); expect(h({ hasarEk: -16 })).toHaveLength(1);
+    expect(h({ acEk: 11, dcEk: -11 })).toHaveLength(2);
+  });
   it('ayar ekleri ve kapatılanlar', () => {
     const c0 = sheetFoeCombatant(pit(uye('fighter')), { id: 'b' });
     const c = sheetFoeCombatant(pit(uye('fighter'), { acEk: -2, hasarEk: 3, kapali: ['saldiri:Bite', 'yetenek:hellfire'] }, { canEk: 50 }), { id: 'b' });

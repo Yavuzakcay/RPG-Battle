@@ -41,6 +41,44 @@ Yalnız boss profilli kâğıt düşmanın yapay zekâsı: panelli duvarı parti
 
   "Önce" bu görevin hızlandırma öncesi kodu. Kalan sürenin çoğu, büyücünün yürüyebileceği her altıgende bütün büyüleri motorla denemesi. Kararı değiştirmeden büyük kazanç kalmadı.
 
+## MAHSER-YOL-A doğrulama turu: 16 kadro, tek tablo (2026-12-24; kural sürümü 174)
+
+100 savaş (tohum 1–100), Normal, 4 kişilik 20. seviye parti (`k18-fighter`), Açık Buzul. Önceki Mahşer tablolarının (170, 173) yerine geçer. Bitmeyen savaş kayıp sayılır.
+"sv" bossun kendi sınıf seviyesidir. "Tek başına": 50 savaş, iblisler 170'te, melekler 173'te; bu turda ayarı değişen Fettan, Atalet, Duru, Rafet ve Armağan'da eski ayarla. Partinin düştüğü tur: ortanca (en erken–en geç).
+Süre: bossun kararları, telefon tahmini (ms), 4 savaş, başka ölçüm koşmazken; sınır ortalama 250, en uzun 1500. **Soğuk** savaş sırasındaki ilk hesap, **ısınmış** en yavaş üç kararın hemen ardından yinelenmesi (önbellek ve derleme hazır).
+
+| Boss | Can eki / sv | Hedef % | Parti kazandı | Tek başına | Bitmeyen | Partinin düştüğü tur | Boss payı | Refakatçi payları | Süre ort. | En uzun, soğuk | En uzun, ısınmış |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Hodbin | +150 / 20 | 5–15 | **%4** kabul (%4) | = | 0 | 9. (6–24) | %100 | – | 252 ⚠ | 1254 | 1018 |
+| Haris | −130 / 20 | 5–15 | **%12** hedefte | %88 | 1 | 8. (4–26) | %49 | Balor %30, Horned Devil %15, Glabrezu %5, Griffon %2 | 257 ⚠ | 1177 | 856 |
+| Hasid | −150 / 18 | 5–15 | **%12** hedefte | %84 | 0 | 7. (5–16) | %41 | Balor %38, Spirit Naga %10, Rakshasa %9, Swarm of Venomous Snakes %1 | 233 | 1293 | 964 |
+| Gazab | −200 / 12 | 5–15 | **%10** hedefte | %100 | 0 | 7. (4–15) | %44 | Balor %34, Horned Devil %13, Vrock %7, Minotaur of Baphomet %2 | 129 | 825 | 607 |
+| Semiz | −200 / 11 | 5–15 | **%5** hedefte | %100 | 0 | 6. (3–13) | %45 | Balor %31, Nalfeshnee %17, Hezrou %6, Wereboar %1 | 117 | 992 | 468 |
+| Fettan | −125 / 16 | 5–15 | **%12** hedefte | %66 | 2 | 15. (7–28) | %54 | Balor %31, Erinyes %12, Chain Devil %3 | 188 | 1372 | 1210 |
+| Cebin | −200 / 11 | 5–15 | **%6** hedefte | %100 | 0 | 5. (3–14) | %49 | Balor %32, Bone Devil %10, Bulette %6, Barbed Devil %2 | 431 ⚠ | 1487 | 849 |
+| Atalet | −165 / 11 | 5–15 | **%23** ⚠ ayar bekliyor, neden: üst üste biriken buz duvarları | %100 | 17 | 14. (4–26) | %37 | Balor %33, Ice Devil %22, Oni %6, Werebear %2 | 385 ⚠ | 1991 ⚠ | 1621 ⚠ |
+| Yavuz | +20 / 16 | 3–8 | **%3** hedefte | %26 | 0 | 4. (3–9) | %82 | Sphinx of Valor %9, Sphinx of Lore %7, Couatl %1 | 221 | 1049 | 878 |
+| Duru | −115 / 16 | 35–50 | **%33** ⚠ 2 puan altta, ayar hakkı bitti | %100 | 0 | 5. (4–19) | %56 | Planetar %36, Guardian Naga %6, Unicorn %1 | 130 | 517 | 464 |
+| Rafet | −200 / 11 | 35–50 | **%43** hedefte | %94 | 0 | 9. (5–21) | %66 | Deva %16, Sphinx of Lore %13, Unicorn %1 | 106 | 749 | 705 |
+| Mahir | −200 / 17 | 35–50 | **%36** hedefte | %98 | 0 | 7. (5–17) | %65 | Deva %16, Sphinx of Valor %16, Couatl %2 | 237 | 1902 ⚠ | 1566 ⚠ |
+| Candan | −110 / 20 | 35–50 | **%42** hedefte | %100 | 0 | 6. (3–15) | %42 | Planetar %42, Deva %14, Couatl %2 | 253 ⚠ | 1089 | 1067 |
+| Mutedil | taban / 20 | 35–50 | **%48** hedefte | %100 | 3 | 8. (5–27) | %24 | Planetar %53, Sphinx of Lore %17, Couatl %2 | 84 | 872 | 837 |
+| Yalın | −50 / 14 | 35–50 | **%49** hedefte | %100 | 1 | 8. (4–26) | %43 | Deva %27, Sphinx of Lore %22, Unicorn %3 | 64 | 839 | 838 |
+| Armağan | −165 / 12 | 35–50 | **%41** hedefte | %100 | 0 | 6. (5–22) | %49 | Deva %24, Sphinx of Lore %21, Unicorn %4 | 272 ⚠ | 2137 ⚠ | 1559 ⚠ |
+
+- **Sıralama:** en zor melek Yavuz (%3), hedeflendiği gibi. Hodbin'in %4'ü kullanıcının kabulü.
+- **Fettan:** Sanctuary düzeltmesinden sonra −200 canla %33'tü; −125 ile %12.
+- **Rafet:** taban saldırılarının sabit hasarı −14 (isabet ortalaması 58 → 44, menzil aynı), tek efsanevi hak ve yalnız Radiant Teleport. −150 canla %26, son dokunuşla (−200) %43.
+- **Duru ve Armağan:** tek dokunuş. Duru −100 → −115 (150 savaşta %31 → 100 savaşta %33), Armağan −180 → −165 (%52 → %41).
+- **Atalet, ayar bekliyor:** −165 can işe yaramadı. Bitmeyen beş savaş (tohum 59, 65, 81, 83, 87) turu turuna izlendi; beşinde de en az iki Wall of Ice birden ayaktaydı.
+  - Ana neden: Ice Devil duvarı yeniden kurunca eskisi kalkmıyor. Konsantrasyon yalnız büyünün adıyla denetleniyor (`reduce.ts` `pruneZones`), aynı büyü yeniden yapılınca ad değişmiyor. Tohum 59'da 12. turda dört duvar vardı.
+  - İkincil: itme aradaki duvarı denetlemiyor (`forced.ts` `executeShove`); saldırı bulamayan yaratık hasarsız itmeyi yineliyor ya da turu boş geçiriyor. İtişen çiftlerin arasında panel olduğu tek tek denetlenmedi.
+  - Bu turda düzeltilmedi; duvar düzelince Atalet yeniden ölçülecek.
+- **175 (TARAF-KILIDI) kontrolü, aynı 100 tohum:** Atalet %23, bitmeyen 17 → 14 (taraf değiştirmeden kilitlenen üç savaş artık bitiyor); Fettan %12, bitmeyen 2, aynı.
+
+**En yavaş üç kararda süreyi alan adaylar** (yalnız sınırı aşanlar; önizleme süresine göre): Cebin: Hellfire, silah saldırısı. Atalet: Multiattack, silah saldırısı, Disintegrate. Armağan: Circle of Death, silah saldırısı (seçilen üçünde de Hypnotic Pattern). Mahir: Guiding Bolt, silah saldırısı, Harm. Haris ve Hodbin: Hellfire, silah saldırısı. Candan: Sunburst, silah saldırısı, Fire Storm.
+Armağan'da ısınmış sürenin yalnız dörtte biri aday puanlaması; kalanının hangi adımda geçtiği ölçülmedi. Haris, Candan ve Hodbin ortalamayı 2–7 ms aşıyor, 4 savaşta ölçüm oynaması olabilir. Optimizasyon ayrı iş. Araç: `npx vite-node src/sim/tabanOlcumRun.ts -- 4 --satir mahser-<ad> --yavas 3`.
+
 ## Not: TARAF-KILIDI (2026-12-23, kural sürümü 175) — sonuçlar aynı, Mora savaşı biraz uzuyor
 
 Bir tarafın özgür üyesi kalmayınca yönetilen üyesi her tur sonunda yeniden kurtarma atar.

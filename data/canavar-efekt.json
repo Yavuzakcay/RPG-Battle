@@ -195,7 +195,7 @@
     "k109:faz:Kör Güneş Işığı": { "sprite": "zemin-gunisigi" },
     "k109:Sülfür Tufanı": { "sprite": "zemin-yag", "ton": "#c8ff3a" },
     "k109:faz:Erime Gölü": { "sprite": "zemin-yag", "ton": "#c8ff3a" },
-    "k109:Celestial Glide": { "sprite": "zemin-lav" },
+    "k109:Celestial Glide": { "sprite": "zemin-anka-dusman", "dost": "zemin-anka-dost" },
     "k109:Continent Roar Breath": { "sprite": "zemin-deprem-yarigi" },
     "k109:Ink Cloud": { "sprite": "stinking-cloud", "ton": "#4a3f6e" },
     "yeni:curut": { "sprite": "zemin-deprem-yarigi" },

@@ -167,6 +167,8 @@
     "efekt-zaman-kumsaati": { "kare": 8, "sure": 720, "tur": "zaman", "karisim": "screen", "yon": null, "en": 160, "boy": 160, "dongu": false, "kaynak": "zaman", "yol": "efekt/efekt-zaman-kumsaati" },
     "efekt-zaman-kure": { "kare": 8, "sure": 720, "tur": "zaman", "karisim": "screen", "yon": null, "en": 160, "boy": 160, "dongu": false, "kaynak": "zaman", "yol": "efekt/efekt-zaman-kure" },
     "efekt-zemin-alev-halka": { "kare": 4, "sure": 720, "tur": "zemin", "karisim": "screen", "yon": null, "en": 192, "boy": 192, "dongu": true, "kaynak": "efekt-eksik-2", "yol": "efekt/efekt-zemin-alev-halka" },
+    "efekt-zemin-anka-dost": { "kare": 6, "sure": 780, "tur": "zemin", "karisim": "screen", "yon": null, "en": 256, "boy": 256, "dongu": true, "kaynak": "anka-alev-zemin-dost", "sabit": 0, "yol": "efekt/efekt-zemin-anka-dost" },
+    "efekt-zemin-anka-dusman": { "kare": 6, "sure": 780, "tur": "zemin", "karisim": "normal", "yon": null, "en": 256, "boy": 256, "dongu": true, "kaynak": "anka-alev-zemin-dusman-v2", "sabit": 0, "yol": "efekt/efekt-zemin-anka-dusman" },
     "efekt-zemin-bitki": { "kare": 4, "sure": 720, "tur": "zemin", "karisim": "screen", "yon": null, "en": 192, "boy": 192, "dongu": true, "kaynak": "zemin-kutulari", "yol": "efekt/efekt-zemin-bitki" },
     "efekt-zemin-bocek": { "kare": 4, "sure": 720, "tur": "zemin", "karisim": "screen", "yon": null, "en": 192, "boy": 192, "dongu": true, "kaynak": "zemin-ek", "yol": "efekt/efekt-zemin-bocek" },
     "efekt-zemin-boncuk": { "kare": 6, "sure": 840, "tur": "zemin", "karisim": "screen", "yon": null, "en": 128, "boy": 128, "dongu": true, "kaynak": "efekt-eksik-2", "yol": "efekt/efekt-zemin-boncuk" },

@@ -3534,7 +3534,7 @@
             "kimlik": "pit-fiend",
             "silah": "lullaby-bell"
           },
-          "canEk": -200
+          "canEk": -165
         }
       }
     },
@@ -3751,7 +3751,7 @@
             "kimlik": "pit-fiend",
             "silah": "scarlet-plume"
           },
-          "canEk": -200
+          "canEk": -125
         }
       }
     },
@@ -4066,7 +4066,7 @@
             "kimlik": "solar",
             "silah": "wellspring-bow"
           },
-          "canEk": -180
+          "canEk": -165
         }
       }
     },
@@ -4269,26 +4269,12 @@
           "gorsel": "melek-merhamet",
           "canavarTabani": {
             "kimlik": "solar",
-            "silah": "hand-of-mercy"
+            "silah": "hand-of-mercy",
+            "hasarEk": -14
           },
-          "canEk": -200,
           "efsanevi": {
-            "uses": 0,
+            "uses": 1,
             "actions": [
-              {
-                "id": "blinding-gaze",
-                "tr": "Kör Eden Bakış",
-                "en": "Blinding Gaze",
-                "kind": "save",
-                "oncePerTurn": true,
-                "save": "con",
-                "dc": 25,
-                "rangeFt": 120,
-                "conditions": [
-                  "Blinded"
-                ],
-                "minute": true
-              },
               {
                 "id": "radiant-teleport",
                 "tr": "Işıltılı Işınlanma",
@@ -4316,7 +4302,8 @@
                 }
               }
             ]
-          }
+          },
+          "canEk": -200
         }
       }
     },
@@ -4669,7 +4656,7 @@
             "kimlik": "solar",
             "silah": "oath-of-snow"
           },
-          "canEk": -100
+          "canEk": -115
         }
       }
     }

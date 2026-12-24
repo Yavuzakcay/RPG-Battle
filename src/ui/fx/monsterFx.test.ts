@@ -7,7 +7,7 @@ import baglama from '../../../data/efekt-baglama.json';
 import ham from '../../../data/canavar-efekt.json';
 import kayit from '../../../data/canavar-efekt-dogrulama.json';
 import { planParticipants, createMapBattle } from '../../app/setup';
-import { execute, startBattle } from '../../battle';
+import { applyEvents, execute, startBattle } from '../../battle';
 import { setVarsayilanIzgara } from '../../map/maps';
 import { mk, P1, sword } from '../../battle/fixtures';
 import { seededRng } from '../../rules/dice';
@@ -16,7 +16,7 @@ import type { CharacterSheet } from '../../rules/stats';
 import { partyAt } from '../../sim/balance';
 import { dispatch, GM_CONTEXT } from '../session';
 import { abilityRun, attackRun, breathEvent, breathRows, drawn, legendRun, monsterField, phaseRun, verifyMonsterFx } from './canavarDogrula';
-import { FX, fxShots, groundFx } from './fxPlan';
+import { FX, fxShots, groundFx, stillFrame } from './fxPlan';
 import { auraNature, isMonster, M, zoneNature } from './monsterFx';
 
 /** Düşmana zarar veren auranın halkaları (canavarda `aura-dehset`; hasar türünün kendi rengi varsa o). */
@@ -156,6 +156,27 @@ describe('EFEKT-BAGLA-1: örnekler', () => {
     const s = monsterField('dragon-of-hexonia-a');
     const tas = { ...s, combatants: { ...s.combatants, D: { ...s.combatants.D!, conditions: ['Petrified'] } } } as typeof s;
     expect(groundFx(tas).auras.some((a) => a.ownerId === 'D' && a.ring !== undefined)).toBe(true);
+  });
+  it('ANKA-ZEMIN: Kozmik Anka Alevi altıgen başına bir kez; düşman Anka\'nınki düşman, partinin Anka\'sınınki dost görseli', () => {
+    const glide = (id: string, dost: boolean) => {
+      const s = monsterField(id, dost ? { boss: { side: 'party', ownerId: 'p1' }, hero: { side: 'enemies', ownerId: undefined } } : {});
+      for (const seed of [11, 12, 13, 14]) { const ev = attackRun('Celestial Glide')(s, seed); if (ev?.some((e) => e.type === 'zone_created')) return applyEvents(s, ev); }
+      throw new Error('alan kurulmadı');
+    };
+    for (const id of ['kozmik-anka', 'kozmik-anka-savas']) for (const dost of [false, true]) {
+      const after = glide(id, dost);
+      const zones = after.map!.zones!.filter((z) => z.spellId === 'k109:Celestial Glide');
+      expect(zones).toHaveLength(2); // hasar ve şifa kuralı, aynı altıgenler
+      const p = groundFx(after).patches;
+      expect(p.map((x) => x.sprite.id)).toEqual([dost ? 'zemin-anka-dost' : 'zemin-anka-dusman']);
+      expect(p[0]!.hexes).toEqual(zones[0]!.hexes);
+      expect(p[0]!.karo?.altigen).toBeGreaterThan(1);
+      expect([p[0]!.loop, stillFrame(p[0]!.sprite)]).toEqual([true, 0]); // hareketi azaltta tek kare
+    }
+    // Üst üste gelen ikinci koridor: ortak altıgenler ikinci kez çizilmez.
+    const s = glide('kozmik-anka', false); const z = s.map!.zones!.find((x) => x.spellId === 'k109:Celestial Glide')!;
+    const more = { ...s, map: { ...s.map!, zones: [...s.map!.zones!, { ...z, id: 'ikinci', hexes: [z.hexes[0]!, { col: 0, row: 0 }] }] } } as typeof s;
+    expect(groundFx(more).patches.map((x) => x.hexes.length)).toEqual([z.hexes.length, 1]);
   });
   it('EFEKT-KESIM-2: oyunda henüz kaydı olmayan efektler tabloda hazır', () => {
     const rows = Object.values(ham.hazir).filter((r): r is Exclude<typeof r, string> => typeof r !== 'string');
