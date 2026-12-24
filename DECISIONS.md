@@ -21,6 +21,27 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
   Tam `npm test` çalıştırılmadı.
   KADRO-YEDEK eşitlemesinden sonra typecheck, build (ana parça 480,95 kB) ve ilgili 60 test dosyası (676 test) yeniden geçti.
 
+## KONS-YENIDEN: aynı konsantrasyon büyüsü yeniden yapılınca eskisi biter (2026-12-24; kural sürümü 178, kayıt sürümü 44 aynı)
+
+- **Hata:** konsantrasyon bağı yalnız büyünün adına bakıyordu. Aynı büyü yeniden yapılınca ad değişmediği için eski alan kalıyordu; Ice Devil'ın buz duvarları üst üste birikiyordu.
+- **Kural (SRD 5.2.1 s. 179):** konsantrasyon isteyen yeni bir büyüye başlandığı anda önceki biter. 178'den itibaren aynı büyüde de eski alan, süren etkiler ve çağrılar yeni büyü başlarken kalkar.
+- **Kapsam (Claude):** yalnız alan istenmişti; etkiler ve çağrılar aynı nedenden kaldığı için onlar da bitiyor. Örneğin Flaming Sphere yeniden yapılınca eski küre yeri dolu saydırmıyor.
+- **Öncekini bitirmeyenler:** konsantrasyonsuz paket yapımı ve büyüyü saklama. Saklı büyü salınınca eski alan yine kalkar.
+- **Test:** alan kuran bütün konsantrasyon büyüleri veriden gelir ve iki kez yapılır; sonuç, arada konsantrasyonu bitirip yapmakla aynı olmalı. Yeni eklenen büyü kendiliğinden denenir. Ice Devil'ın Ice Wall yeteneği ayrıca denenir (`src/battle/konsYeniden178.test.ts`).
+- **Ölçüm** (`harita/belgeler/DENGE.md`, 100 savaş, ayar yok): Atalet'te bitmeyen savaş 14 → 1, parti galibiyeti %23 → %24; hedef %5–15, ayar bekliyor. Fettan %12, 177 ile aynı.
+
+## ITME-DUVAR: Shove ve Grapple aradaki duvarı denetler (2026-12-24; kural sürümü 178, kayıt sürümü 44 aynı)
+
+- **Hata:** 3 ft ızgarada gövdeler birkaç altıgen kapladığı için aralarından büyü duvarı geçebiliyor. Yakın dövüş saldırısı reddedilirken itme, yere düşürme ve yakalama geçiyordu.
+- **Karar:** itme ve yakalama, yakın dövüş saldırısıyla aynı ölçüyü kullanır: arada tam siper ya da büyü duvarı varsa reddedilir ("… itilemez / yakalanamaz: arada … var."). Ortak yardımcı `cover.ts` `barrierBetween`, tek kapı `forced.ts` `duvarArada`. Yakalama kullanıcı isteğiyle aynı sürüme eklendi (2026-12-24).
+- **Test** (`src/battle/itmeDuvar178.test.ts`): değen bütün konumlarda, büyü duvarı ve zemin duvarıyla, vuruş, itme ve yakalama aynı kararı verir. Yapay zekâ Grapple komutunu kullanmadığı için denge ölçümü değişmez.
+- **Sürüm:** KONS-YENIDEN ile tek sabit, `src/battle/s178Surum.ts`. 177 ve altı aynen; Çöl, Kale, Mağara, Orman'da 178 = 177 (5 ft ve 3 ft).
+
+## SES-ISINMA: check:ses'te ısınma sayfası (2026-12-24; yalnız kontrol betiği)
+
+- `check:harita` gibi önce sayılmayan bir ısınma sayfası açılır, ilk sayfa açılışlarının sınırı 90 sn'dir. Ses kontrollerinin kendi süreleri değişmedi. Önbellek silinmiş hâlde 15/15, 84 sn.
+
+**Doğrulama (üç iş):** typecheck ve build temiz (ana parça 477,53 kB / 500); ilgili 201 dosya, 3844 test; regresyon ve sürüm testleri 9 dosya, 99 test; yakalama eki ve #234 eşitlemesinden sonra 74 dosya, 1203 test; `check:ses` 15/15; `check:harita` atlandı (ilgisiz).
 ## KADRO-YEDEK: karakter kadrosu Aktif / Yedek / Ölü (2026-12-24; kural, kayıt ve oda protokolü sürümü değişmedi)
 
 - **Sınır** (kullanıcı kararı): Aktif en çok 6, toplam kayıt en çok 30. Yedek ve Ölü 6'ya sayılmaz. Kadro doluyken oluşturulan ya da içe aktarılan karakter Yedek'e yazılır.

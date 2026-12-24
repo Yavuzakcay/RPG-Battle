@@ -3,18 +3,41 @@
  * menüde menü müziği, Game Master kurulumunda da yalnızca menü müziği (harita/varyant değişse de ortam yok), savaş
  * ekranında ortam + savaş müziği, savaştan çıkınca menü müziği, kayıtlı savaşı yüklemek, sekme gizlenince askıya alma.
  * Kulakla dinleme yerine motorun durumunu (`window.__rpgSes.debug()`) okur. Çalıştırma: `node scripts/ses-kontrol.mjs`
- * (Chromium yolu gerekiyorsa PW_CHROMIUM).
+ * (Chromium yolu gerekiyorsa PW_CHROMIUM). SES-ISINMA: önce tek ısınma sayfası (sayılmaz), ilk açılış sınırı 90 sn.
  */
 import { chromium } from 'playwright';
 import { createServer } from 'vite';
 
-const server = await createServer({ server: { port: 0, host: '127.0.0.1' }, logLevel: 'error' });
+// SES-ISINMA: bağımlılıklar baştan taranır (check:harita gibi); yoksa Vite tembel parçada yeni bağımlılık bulunca sayfayı yeniden yükler.
+const server = await createServer({
+  server: { port: 0, host: '127.0.0.1' }, logLevel: 'error',
+  optimizeDeps: { entries: ['index.html', 'src/**/*.{ts,tsx}', '!src/**/*.test.{ts,tsx}', '!src/test-setup.ts'] },
+});
 await server.listen();
 const url = server.resolvedUrls.local[0];
 const browser = await chromium.launch({
   ...(process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM } : {}),
   args: ['--autoplay-policy=user-gesture-required'],
 });
+/** İlk açılışların sınırı (ms): soğuk Vite, yüklü makinede Playwright'ın 30 sn varsayılanını aşıyordu. Sonraki adımlar varsayılanla. */
+const ILK_ACILIS_MS = 90_000;
+// SES-ISINMA: tek ısınma sayfası (ayrı bağlam, kontrole karışmaz): Vite modülleri dönüştürür. Isınmanın kendisi sayılmaz.
+{
+  const t0 = Date.now();
+  const warm = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+  try {
+    await warm.goto(url, { timeout: ILK_ACILIS_MS });
+    await warm.evaluate(async () => {
+      await Promise.all(['/src/screens/GmScreen.tsx', '/src/screens/OdaLobi.tsx', '/src/MapBattle.tsx', '/src/screens/fixtures.ts', '/src/app/setup.ts', '/src/app/battleSave.ts', '/src/ui/session.ts', '/src/data/index.ts']
+        .map((m) => import(/* @vite-ignore */ m)));
+    });
+    console.log(`ısınma  ${((Date.now() - t0) / 1000).toFixed(1)} sn`);
+  } catch (e) {
+    console.log(`ısınma  tamamlanmadı (${String(e?.message ?? e).split('\n')[0]}); kontrol yine sürer`);
+  } finally {
+    await warm.close().catch(() => {});
+  }
+}
 const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
 const errors = [];
 page.on('pageerror', (e) => errors.push(String(e)));
@@ -30,12 +53,12 @@ await page.addInitScript(() => {
   AC.prototype.resume = function () { return gesture ? resume.call(this) : new Promise(() => {}); };
   window.AudioContext = class extends AC { constructor(...a) { super(...a); if (!gesture) void this.suspend(); } };
 });
-await page.goto(url);
+await page.goto(url, { timeout: ILK_ACILIS_MS });
 await page.evaluate(async () => {
   const f = await import('/src/screens/fixtures.ts');
   localStorage.setItem('rpg-battle-characters', JSON.stringify(f.demoCharacters()));
 });
-await page.reload();
+await page.reload({ timeout: ILK_ACILIS_MS });
 const debug = () => page.evaluate(() => window.__rpgSes.debug());
 const wait = (ms) => page.waitForTimeout(ms);
 const checks = [];
@@ -152,7 +175,7 @@ const free = await chromium.launch({
 });
 const p2 = await free.newPage({ viewport: { width: 1280, height: 800 } });
 await p2.addInitScript(() => { try { localStorage.setItem('rpg-battle-theme', 'light'); } catch { /* yok */ } });
-await p2.goto(url);
+await p2.goto(url, { timeout: ILK_ACILIS_MS });
 await p2.waitForTimeout(3000);
 d = await p2.evaluate(() => window.__rpgSes.debug());
 check('otomatik oynatma serbestse menü müziği dokunuşsuz başlar', d.unlocked && d.state === 'running' && d.playing.join() === 'menu:menu-light', d);
