@@ -134,7 +134,7 @@ import { executeAttackObject, executeObjectUse, executePlaceObject, objectAreaEv
 import { caveDiscoveryEvents, executeForestUse, forestAfterEvents, forestRoundEvents } from './forest';
 import { greaseAfterEvents } from './ignite';
 import { fireSpreadRoundEvents, hexResolverOn, resolveCommandEffects } from './hexResolver';
-import { applyEvents, speedHexes } from './reduce';
+import { applyEvents, olayBellegiAc, olayBellegiKapat, speedHexes } from './reduce';
 import { mcCastView } from './mc3';
 import { goalEvents } from './goals';
 import { executeRally, moraleAfterEvents, moraleStartEvents } from './morale';
@@ -245,9 +245,9 @@ let execDepth = 0;
 /** Komutu çözer; komutu veren gizlenmişse ve komut onu ortaya çıkarıyorsa bunu da ekler. */
 export function execute(state: BattleState, cmd: Command, ctx: CommandContext, rng: Rng): CommandResult {
   // Görev ZIHIN-ATLAMA-1: isabet kapsamı (`zihinCore.ts`) dış komutun başında sıfırlanır (istisnayla açık kalmışsa).
-  if (execDepth === 0) zihinHitReset();
+  if (execDepth === 0) { zihinHitReset(); olayBellegiAc(); }
   execDepth++;
-  try { return executeOuter(state, cmd, ctx, rng); } finally { execDepth--; }
+  try { return executeOuter(state, cmd, ctx, rng); } finally { execDepth--; if (execDepth === 0) olayBellegiKapat(); }
 }
 
 function executeOuter(state: BattleState, cmd: Command, ctx: CommandContext, rng: Rng): CommandResult {
@@ -259,7 +259,7 @@ function executeOuter(state: BattleState, cmd: Command, ctx: CommandContext, rng
   const r = executeBase(mc.state, cmd, ctx, rng);
   if (!r.ok) return r;
   const events = mc.mapEvents(r.events);
-  return { ok: true, events, state: applyEvents(state, events) };
+  return { ok: true, events, state: mc.geri?.(r.state) ?? applyEvents(state, events) };
 }
 
 function executeBase(state: BattleState, cmd: Command, ctx: CommandContext, rng: Rng): CommandResult {

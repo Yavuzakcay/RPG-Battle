@@ -2,6 +2,44 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## OZGUR-UYE: ayakta ve özgür üyesi kalmayan taraf yenilir (2026-12-23; kural sürümü 177, kayıt sürümü 44 aynı)
+
+- **Kullanıcı kararı değişti:** TARAF-KILIDI'nin (175) ek kurtarması kalktı, savaş biter. Gerekçe: büyülenen son üye kurtaramadığı her tur hasar alacaktı; karşı taraf ona saldırmıyor ve savaş yalnız uzuyor.
+- **Kural (ev kuralı, SRD'de yok):** karşı tarafın yönettiği üye asıl tarafını ayakta tutmaz. Ayakta ve özgür üyesi kalmayan taraf o anda yenilir. Hedefli savaşlarda hedeflerin önceliği aynı (`winnerOf`).
+- **Kapsam:** taraf değiştiren bütün yönetim etkileri: Dominate Beast/Person/Monster, Charm Person, Aboleth Dominate Mind, paket `kontrolEt`, zihin atlama. Ele geçirme kendi kuralında; Old Friend kılığı yönetim değil. Yöneten düşerse üye yeniden özgürdür.
+- **Mora:** partinin son özgür üyesine atlayınca savaşı yine o anda kazanır (174'teki gibi).
+- **Neden satırı:** günlükte ve sonuç ekranında "Ayakta özgür üye kalmadı" / "No free member left standing". Son durumdan hesaplanır (`ozgurUyesizBitti`); yeni olay alanı yok, kayıt sürümü bu yüzden aynı.
+- **Savaş sonu yazımı (sürümsüz hata düzeltmesi; Claude):** savaş, karakter karşı tarafın yönetimindeyken bitince canı ve kaynakları kâğıda yazılmıyordu; büyülenmiş düşmanın XP'si de sayılmıyordu. Artık asıl taraf ve asıl sahip okunur (`applyBattleResult`, `battleEnemyXp`, sonuç tablosu, Serüven kapı/çıkış ve keşif yürüyüşü).
+- **Sürüm:** 175–176 savaşları 175 kuralıyla, 174 ve altı eskisi gibi. SANCTUARY-HASARLI ile aynı sürüm, tek sabit `src/battle/s177Surum.ts`.
+- **Ölçüm** (`harita/belgeler/DENGE.md`): sıradan savaşta 177 ↔ 175, 60 savaşın 60'ı aynı. Mora, 30 savaş: parti galibiyeti 17, ortalama tur 10,3 (174 ile aynı).
+- **Doğrulama:** typecheck ve build temiz; `src` testleri (sim dışı) 698 dosya, 8033 geçti, 1 atlandı; `src/sim` 106 dosya geçti, 2 atlandı (ikisi de #220/#227 eşitlemesinden önce). Eşitleme sonrası ilgili 209 dosya, 1880 test; `check:harita` 166/166; `check:ses` atlandı (ilgisiz). Yönetilen son düşman ayaktayken savaşın sürdüğünü varsayan üç test yeni karara göre güncellendi (`b3`, `k18h1`, `p9`).
+
+## SANCTUARY-HASARLI: SRD Sanctuary yalnız saldırıyı ve hasarlı büyüyü durdurur (2026-12-23; kural sürümü 177, kayıt sürümü 44 aynı)
+
+- **SRD 5.2.1 Sanctuary:** "with an attack roll or a damaging spell". Oyunda Hold Person, Command, Bane gibi hasarsız hedefli büyüler de korumaya takılıyordu; artık takılmıyor.
+- **Fark veride:** büyünün `effect.sanctuaryHasarli` bayrağı süren etkiye `sanctuary.yalnizHasarli` olarak yazılır. Bayrağı yalnız SRD büyüsü taşır; onu yapan canavar da aynı kaydı kullanır.
+- **Fettan'ın Taçlı Dokunulmazlık'ı aynen:** paket ilkeli `saldirmadanSave` bayraksızdır, zararlı her hedefli büyüyü sormaya devam eder. Testte 174 ile olayları birebir aynı.
+- **Hasarlı sayılanlar (Claude'un ölçütü, `hasarliBuyu`):** büyü hedefe kendisi hasar verebiliyorsa. Phantasmal Force (her tur 2d8) hasarlıdır. Bestow Curse ve Ray of Enfeeblement hasarlı değil: kendileri hasar vermez.
+- **Power Word Kill:** 12d12 hasar verdiği için SRD Sanctuary artık onu da sorar; 176'ya dek hiç sorulmuyordu. Taçlı Dokunulmazlık'ta sorulmamaya devam eder.
+- **Kurtarmayı bu tur kaçırmış saldıran** aynı korunana hasarsız büyü yapabilir.
+- **Sürüm numarası:** 176 Malek işine ayrılmış, bu yüzden 177. 176 ve altı aynen; Çöl, Kale, Mağara, Orman'da 160–175 imzaları (5 ft ve 3 ft, 128 imza) altınla aynı.
+- **Ölçüm:** sıradan 60 savaşın 60'ı 175 ile aynı; Fettan 30 savaşta fark yok (parti 10, bitmeyen 0).
+
+## YZ-DUVAR-ZAMAN: boss duvarla partiyi böler, Time Stop'u hazırlığa harcar (2026-12-24; kural sürümü 176, kayıt sürümü 44 aynı)
+
+- **Kapsam:** yalnız yapay zekâ, yalnız boss profilli kâğıt düşman (tek kapı `boss176`). Parti, sıradan düşman, oyuncu komutları ve motor kuralları aynı.
+- **Davranış:** Wall of Force, Ice ve Stone partiyi bölen yola kurulur. Time Stop, ek turlarda yapılabilecek hazırlığın değeriyle seçilir; durmuş zamanda büyüyü bozacak komut verilmez. Duvarının ardında takılan boss duvarı bırakır. Önce hiç kullanılmıyordu; şimdi Ak savaşların %72'sinde Wall of Force, %61'inde Time Stop, Kara %59 ve %38.
+- **Sürüm 172 değil 176 (kullanıcı kararı):** 173 ve 174 yayındaydı; 172 kapısı onlarla ölçülmüş sonuçları geriye dönük değiştirirdi. 175 TARAF-KILIDI. 172 boş kaldı.
+- **Kara'dan önce bir uzun dinlenme (kullanıcı kararı 2026-12-23):** kurallı; ölü üye ölü kalır, 0 candaki 1 canla kalkar. Öteki savaşların arasında dinlenme yok. `data/boss-kademe.json` `dinlenme`.
+- **Kara'nın hedefi (kullanıcı kararı 2026-12-23):** altı hâli geçip dinlenen partinin Kara'yı yenme oranı %20 (kabul %15–25). Taze partiye karşı oran yalnız bilgi; eski %14–26 hedefi kalktı. Ölçülen: 108 savaşta %17, can eki 300. Taze partiye karşı %29.
+- **Kademe ayarı (tek tur):** `malek-dinlenmesiz` 4. kademe can eki 240, 5. kademe 200, 6. kademe 1. 100 zincirde birikimli 100/100/98/89/71/53; hedef 90/80/70/50/40/30.
+- **⚠ 4–6. kademe hedefin 23–39 puan üstünde:** can eki buna yetmiyor. Altın'ın oranı 480'e kadar değişmiyor, Ak'ınki 200'den sonra doyuyor. Mor'da can eki yalnız tur sınırını dolduruyor; %30 bu yolla kâğıt üzerinde tutardı ama savaşı zorlaştırmazdı, bu yüzden yapılmadı. Başka bir düğme (en yüksek büyü seviyesi, efsanevi çarpan, Faz 2 canı) kullanıcı kararı bekliyor.
+- **Karar süresi (kararlar aynı):** önizlemede geçerlilik denemesi yalnız durdurulan büyüde, ortak iz belleği, koni ve alan ön süzgeçleri, tembel atış araması. Telefon tahmini (ortalama / en uzun ms): Ak 3993 / 33034 → 594 / 3727, Kızıl 3242 / 30141 → 1040 / 14243, Altın 1138 / 8639 → 385 / 3816.
+- **⚠ 250 / 1500 ms sınırı tutmadı** (Kızıl, Ak, Altın, Kara; Yeşim'in en uzunu 1594). Kalan süre, yürünebilen her altıgende bütün büyülerin motorla denenmesinden. Daha fazlası aday azaltmayı, yani kararların değişmesini gerektirir.
+- **Yolda bulunan hata:** alan ön süzgeci "karar aynı" diye yazılmıştı ama Careful Spell'li bossun (Atalet) kararını değiştiriyordu. Süzgeç kesin üst sınıra indirildi, test eklendi.
+- **Mahşer'e etkisi yok:** kâğıtlarda panelli duvar ve Time Stop yok. 16 kadroda 684, Atalet'in 30 savaşında 1037 boss kararı 175 ile aynı.
+- **Doğrulama:** typecheck, ilgili testler ve boss regresyonları (520 test), 160–174 imzaları iki ızgarada, build (ana parça 467,83 kB / 500). `check:harita` ve `check:ses` atlandı (ilgisiz). Tam `npm test` çalıştırılmadı.
+
 ## EFEKT-KESIM-2: canavar efektleri ve ejder nefesleri (2026-12-22; yalnız görünüm, kural ve kayıt sürümü değişmedi)
 
 - İki ham sayfadan (`assets-ham/efekt/efekt-canavar-1.jpg`, `-2.jpg`) 11 şerit kesildi; taramanın A ve B kalanı 0. Bağlamalar ve Mahşer durumu: `harita/belgeler/CANAVAR-EFEKT-TARAMA.md` §9.
@@ -83,29 +121,6 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Işıma:** `.logo-yazi` (`src/ui/splash.css`, index.html'de gömülü olduğundan menüde de geçerli): yazı enine oranlı iki turuncu `drop-shadow`, canlanmaz. Altına dar koyu gölge eklendi; menünün aydınlık arka planında harf kenarları kayboluyordu.
 - **Başka yer yok:** eski yazılı logo yalnız statik açılış karelerindeydi. Dungeondex vitrini zaten yazısız logoyu kullanır; ikon ve favicon kapsam dışı.
 - **Görüntüler:** `docs/sabah/acilis-yazi/`.
-
-## OZGUR-UYE: ayakta ve özgür üyesi kalmayan taraf yenilir (2026-12-23; kural sürümü 177, kayıt sürümü 44 aynı)
-
-- **Kullanıcı kararı değişti:** TARAF-KILIDI'nin (175) ek kurtarması kalktı, savaş biter. Gerekçe: büyülenen son üye kurtaramadığı her tur hasar alacaktı; karşı taraf ona saldırmıyor ve savaş yalnız uzuyor.
-- **Kural (ev kuralı, SRD'de yok):** karşı tarafın yönettiği üye asıl tarafını ayakta tutmaz. Ayakta ve özgür üyesi kalmayan taraf o anda yenilir. Hedefli savaşlarda hedeflerin önceliği aynı (`winnerOf`).
-- **Kapsam:** taraf değiştiren bütün yönetim etkileri: Dominate Beast/Person/Monster, Charm Person, Aboleth Dominate Mind, paket `kontrolEt`, zihin atlama. Ele geçirme kendi kuralında; Old Friend kılığı yönetim değil. Yöneten düşerse üye yeniden özgürdür.
-- **Mora:** partinin son özgür üyesine atlayınca savaşı yine o anda kazanır (174'teki gibi).
-- **Neden satırı:** günlükte ve sonuç ekranında "Ayakta özgür üye kalmadı" / "No free member left standing". Son durumdan hesaplanır (`ozgurUyesizBitti`); yeni olay alanı yok, kayıt sürümü bu yüzden aynı.
-- **Savaş sonu yazımı (sürümsüz hata düzeltmesi; Claude):** savaş, karakter karşı tarafın yönetimindeyken bitince canı ve kaynakları kâğıda yazılmıyordu; büyülenmiş düşmanın XP'si de sayılmıyordu. Artık asıl taraf ve asıl sahip okunur (`applyBattleResult`, `battleEnemyXp`, sonuç tablosu, Serüven kapı/çıkış ve keşif yürüyüşü).
-- **Sürüm:** 175–176 savaşları 175 kuralıyla, 174 ve altı eskisi gibi. SANCTUARY-HASARLI ile aynı sürüm, tek sabit `src/battle/s177Surum.ts`.
-- **Ölçüm** (`harita/belgeler/DENGE.md`): sıradan savaşta 177 ↔ 175, 60 savaşın 60'ı aynı. Mora, 30 savaş: parti galibiyeti 17, ortalama tur 10,3 (174 ile aynı).
-- **Doğrulama:** typecheck ve build temiz; `src` testleri (sim dışı) 698 dosya, 8033 geçti, 1 atlandı; `src/sim` 106 dosya geçti, 2 atlandı (ikisi de #220/#227 eşitlemesinden önce). Eşitleme sonrası ilgili 209 dosya, 1880 test; `check:harita` 166/166; `check:ses` atlandı (ilgisiz). Yönetilen son düşman ayaktayken savaşın sürdüğünü varsayan üç test yeni karara göre güncellendi (`b3`, `k18h1`, `p9`).
-
-## SANCTUARY-HASARLI: SRD Sanctuary yalnız saldırıyı ve hasarlı büyüyü durdurur (2026-12-23; kural sürümü 177, kayıt sürümü 44 aynı)
-
-- **SRD 5.2.1 Sanctuary:** "with an attack roll or a damaging spell". Oyunda Hold Person, Command, Bane gibi hasarsız hedefli büyüler de korumaya takılıyordu; artık takılmıyor.
-- **Fark veride:** büyünün `effect.sanctuaryHasarli` bayrağı süren etkiye `sanctuary.yalnizHasarli` olarak yazılır. Bayrağı yalnız SRD büyüsü taşır; onu yapan canavar da aynı kaydı kullanır.
-- **Fettan'ın Taçlı Dokunulmazlık'ı aynen:** paket ilkeli `saldirmadanSave` bayraksızdır, zararlı her hedefli büyüyü sormaya devam eder. Testte 174 ile olayları birebir aynı.
-- **Hasarlı sayılanlar (Claude'un ölçütü, `hasarliBuyu`):** büyü hedefe kendisi hasar verebiliyorsa. Phantasmal Force (her tur 2d8) hasarlıdır. Bestow Curse ve Ray of Enfeeblement hasarlı değil: kendileri hasar vermez.
-- **Power Word Kill:** 12d12 hasar verdiği için SRD Sanctuary artık onu da sorar; 176'ya dek hiç sorulmuyordu. Taçlı Dokunulmazlık'ta sorulmamaya devam eder.
-- **Kurtarmayı bu tur kaçırmış saldıran** aynı korunana hasarsız büyü yapabilir.
-- **Sürüm numarası:** 176 Malek işine ayrılmış, bu yüzden 177. 176 ve altı aynen; Çöl, Kale, Mağara, Orman'da 160–175 imzaları (5 ft ve 3 ft, 128 imza) altınla aynı.
-- **Ölçüm:** sıradan 60 savaşın 60'ı 175 ile aynı; Fettan 30 savaşta fark yok (parti 10, bitmeyen 0).
 
 ## TARAF-KILIDI: özgür üyesi kalmayan taraf her tur yeniden kurtarma atar (2026-12-23; kural sürümü 175, kayıt sürümü 44 aynı)
 

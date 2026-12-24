@@ -7,7 +7,7 @@
  * Vex) etki sayılmaz.
  */
 import type { Offset } from '../../rules/hex';
-import { spells } from '../../data';
+import { buyuAdiyla } from '../../data';
 import { guardedType, guardFactor } from '../bossSavunma';
 import { freeCast } from '../economy';
 import { resourceLeft, type AttackOption, type BattleEvent, type BattleState, type Combatant, type Command } from '../types';
@@ -50,7 +50,7 @@ function isabetSonrasi(actor: Combatant, events: readonly BattleEvent[]): boolea
   const slot = actor.spellSlots.some((x) => x > 0) || (actor.pactSlots?.left ?? 0) > 0;
   if (slot && actor.traits?.includes('eldritch-smite')) return true;
   if (actor.stunning && resourceLeft(actor, actor.stunning.resource) > 0) return true;
-  return !actor.economy.bonus && actor.spellNames.some((n) => spells.find((s) => s.name === n)?.mechanics.kind === 'smite' && (slot || freeCast(actor, n)));
+  return !actor.economy.bonus && actor.spellNames.some((n) => buyuAdiyla(n)?.mechanics.kind === 'smite' && (slot || freeCast(actor, n)));
 }
 
 /** Komut, bu tur bıraktığı bir yere (aynı irtifa) geri mi döndürüyor. */

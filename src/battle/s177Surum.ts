@@ -1,5 +1,5 @@
 /**
- * Kural sürümü 177 (DECISIONS.md SANCTUARY-HASARLI, OZGUR-UYE; 176 Malek işine ayrılmış). İki iş, tek sabit:
+ * Kural sürümü 177 (DECISIONS.md SANCTUARY-HASARLI, OZGUR-UYE; 176 YZ-DUVAR-ZAMAN). İki iş, tek sabit:
  * - SANCTUARY-HASARLI: SRD 5.2.1 Sanctuary yalnız saldırı zarını ve hasarlı büyüyü sorar ("with an attack roll or a damaging spell").
  *   Fark veride: büyünün `sanctuaryHasarli` bayrağı süren etkiye `sanctuary.yalnizHasarli` olarak yazılır. Bayraksız koruma (paket
  *   ilkeli `saldirmadanSave`: Taçlı Dokunulmazlık) 174'ün kapsamıyla aynen.

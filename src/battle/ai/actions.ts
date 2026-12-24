@@ -24,6 +24,8 @@ export interface AiHelpers {
   risk: (c: Combatant, h: Offset) => number;
   /** Hedef öncelik anahtarları (`data/yz-roller.json` `hedefOnceligi`): yakalanan, koşucu, hükümlü, Vex, sahip koruma. */
   priorityKeys: (c: Combatant) => string[];
+  /** Görev YZ-DUVAR-ZAMAN (176+): Time Stop'un değeri (ek turlardaki hazırlık; aday değilse 0). */
+  zaman176?: () => number;
   /** Eylemi var mı (Attack eyleminin kalan saldırıları dahil). */
   canAct: boolean;
 }

@@ -413,8 +413,18 @@ export function freeSpellResource(spellName: string, have?: Record<string, numbe
   const mine = own?.[spellName];
   if (mine && (!have || (have[mine] ?? 0) > 0)) return mine;
   // Görev K3: aynı büyüyü birden çok kaynak verebilir (Darkness: Drow ve Infernal); `have` verilirse kullanımı kalanı.
-  return Object.entries(classData.mechanics.resources)
-    .find(([id, d]) => (d.freeSpell === spellName || d.freeSpells?.includes(spellName)) && (!have || (have[id] ?? 0) > 0))?.[0];
+  return bedavaKaynaklar(spellName).find((id) => !have || (have[id] ?? 0) > 0);
+}
+
+/** Görev YZ-DUVAR-ZAMAN (hız): büyüyü slotsuz veren kaynakların kimlikleri (veri sırasıyla; kaynak tablosu değişince yeniden). */
+const bedavaBellek = new WeakMap<object, Map<string, string[]>>();
+function bedavaKaynaklar(spellName: string): string[] {
+  const tablo = classData.mechanics.resources;
+  let m = bedavaBellek.get(tablo);
+  if (!m) { m = new Map(); bedavaBellek.set(tablo, m); }
+  let ids = m.get(spellName);
+  if (!ids) { ids = Object.entries(tablo).filter(([, d]) => d.freeSpell === spellName || d.freeSpells?.includes(spellName)).map(([id]) => id); m.set(spellName, ids); }
+  return ids;
 }
 
 // ------------------------------------------------------------------ tamlık (oluşturucu uyarısı)
