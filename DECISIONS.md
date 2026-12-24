@@ -2,6 +2,28 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## KONS-YENIDEN: aynı konsantrasyon büyüsü yeniden yapılınca eskisi biter (2026-12-24; kural sürümü 178, kayıt sürümü 44 aynı)
+
+- **Hata:** konsantrasyon bağı yalnız büyünün adına bakıyordu. Aynı büyü yeniden yapılınca ad değişmediği için eski alan kalıyordu; Ice Devil'ın buz duvarları üst üste birikiyordu.
+- **Kural (SRD 5.2.1 s. 179):** konsantrasyon isteyen yeni bir büyüye başlandığı anda önceki biter. 178'den itibaren aynı büyüde de eski alan, süren etkiler ve çağrılar yeni büyü başlarken kalkar.
+- **Kapsam (Claude):** yalnız alan istenmişti; etkiler ve çağrılar aynı nedenden kaldığı için onlar da bitiyor. Örneğin Flaming Sphere yeniden yapılınca eski küre yeri dolu saydırmıyor.
+- **Öncekini bitirmeyenler:** konsantrasyonsuz paket yapımı ve büyüyü saklama. Saklı büyü salınınca eski alan yine kalkar.
+- **Test:** alan kuran bütün konsantrasyon büyüleri veriden gelir ve iki kez yapılır; sonuç, arada konsantrasyonu bitirip yapmakla aynı olmalı. Yeni eklenen büyü kendiliğinden denenir. Ice Devil'ın Ice Wall yeteneği ayrıca denenir (`src/battle/konsYeniden178.test.ts`).
+- **Ölçüm** (`harita/belgeler/DENGE.md`, 100 savaş, ayar yok): Atalet'te bitmeyen savaş 14 → 1, parti galibiyeti %23 → %24; hedef %5–15, ayar bekliyor. Fettan %12, 177 ile aynı.
+
+## ITME-DUVAR: Shove aradaki duvarı denetler (2026-12-24; kural sürümü 178, kayıt sürümü 44 aynı)
+
+- **Hata:** 3 ft ızgarada gövdeler birkaç altıgen kapladığı için aralarından büyü duvarı geçebiliyor. Yakın dövüş saldırısı reddedilirken itme ve yere düşürme geçiyordu.
+- **Karar:** itme, yakın dövüş saldırısıyla aynı ölçüyü kullanır: arada tam siper ya da büyü duvarı varsa reddedilir ("… itilemez: arada … var."). Ortak yardımcı `cover.ts` `barrierBetween`.
+- **Açık kalan:** yakalama (`executeGrapple`) aynı duvarı denetlemiyor; istenmediği için değiştirilmedi.
+- **Sürüm:** KONS-YENIDEN ile tek sabit, `src/battle/s178Surum.ts`. 177 ve altı aynen; Çöl, Kale, Mağara, Orman'da 178 = 177 (5 ft ve 3 ft).
+
+## SES-ISINMA: check:ses'te ısınma sayfası (2026-12-24; yalnız kontrol betiği)
+
+- `check:harita` gibi önce sayılmayan bir ısınma sayfası açılır, ilk sayfa açılışlarının sınırı 90 sn'dir. Ses kontrollerinin kendi süreleri değişmedi. Önbellek silinmiş hâlde 15/15, 84 sn.
+
+**Doğrulama (üç iş):** typecheck ve build temiz (ana parça 468,71 kB / 500); ilgili 201 dosya, 3844 test; regresyon ve sürüm testleri 9 dosya, 99 test; `check:ses` 15/15; `check:harita` atlandı (ilgisiz).
+
 ## OZGUR-UYE: ayakta ve özgür üyesi kalmayan taraf yenilir (2026-12-23; kural sürümü 177, kayıt sürümü 44 aynı)
 
 - **Kullanıcı kararı değişti:** TARAF-KILIDI'nin (175) ek kurtarması kalktı, savaş biter. Gerekçe: büyülenen son üye kurtaramadığı her tur hasar alacaktı; karşı taraf ona saldırmıyor ve savaş yalnız uzuyor.
