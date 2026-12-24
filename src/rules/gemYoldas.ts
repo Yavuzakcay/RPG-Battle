@@ -1,11 +1,11 @@
 /**
  * Görev GEM-TAM Faz 2 (kural sürümü 134; DECISIONS.md GEM-TAM-2): taş ejderhanın yoldaş güçleri. Yalnız müttefik, yoldaş ya da
- * binek iken (düşman sürümünde ve simülasyonda yok). Yalnız veri (`data/gem-tam2.json` `yoldas`) + saf fonksiyon; savaşa,
- * Serüven'e ve dinlenmeye bağlanma noktası DECISIONS.md GEM-TAM-2'de (henüz çağıran yok).
+ * binek iken (düşman sürümünde ve simülasyonda yok). Yalnız veri (`data/gem-tam2.json` `yoldas`) + saf fonksiyon. Görev
+ * YOLDAS-SAVAS (178+): karakterin yoldaşında bağlı (savaş `battle/yoldas178.ts`, dinlenme `app/yoldas.ts`).
  */
 import data from '../../data/gem-tam2.json';
 
-type Hat = 'alpha' | 'omega' | 'delta' | 'sigma' | 'gamma';
+export type Hat = 'alpha' | 'omega' | 'delta' | 'sigma' | 'gamma';
 const D = data as unknown as { kimlikler: Record<Hat, string[]>; yoldas: Record<Hat, Record<string, unknown> & { ad: string }> };
 
 /** Yoldaş ejderhanın hattı, evresi (0 Yavru … 3 Kadim) ve yoldaş gücünün adı; taş ejderha değilse undefined. */

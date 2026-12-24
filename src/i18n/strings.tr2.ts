@@ -757,7 +757,7 @@ export const TR_EXTRA = {
     fieldNames: {
       'sheet.name': 'ad', status: 'HP ve kaynaklar', 'status.hp': 'HP', 'status.hitDiceSpent': 'HP zarları', 'status.resources': 'kaynaklar', 'status.slots': 'büyü yuvaları', hizalanma: 'Alignment', levelLog: 'seviye geçmişi',
       'sheet.classes': 'sınıflar', 'sheet.subclassId': 'alt sınıf', 'sheet.baseScores': 'yetenek puanları', 'sheet.itemNames': 'eşya', 'sheet.armorName': 'zırh', 'sheet.shield': 'kalkan', 'sheet.spellNames': 'büyüler', 'sheet.spellbook': 'büyü kitabı',
-      'sheet.avatar': 'jeton', hikaye: 'hikâye', zar: 'zar', classSkills: 'beceriler', otherSkills: 'beceriler',
+      'sheet.avatar': 'jeton', yoldaslar: 'yoldaşlar', yoldasSecili: 'savaşa giden yoldaş', hikaye: 'hikâye', zar: 'zar', classSkills: 'beceriler', otherSkills: 'beceriler',
     } as Record<string, string>,
     editCopy: 'Düzenle', edited: (name: string): string => `${name}: değişiklik oyuncuya gitti.`,
     editLocked: 'Savaş sürerken karakter kâğıdı kilitli.',

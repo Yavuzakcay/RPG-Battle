@@ -5,6 +5,7 @@
  */
 import type { ActiveEffect, BattleEvent, BattleState, Combatant } from '../battle';
 import { olumNedeni } from '../battle/olumNedeni';
+import { yoldasSonucu } from './yoldas';
 import { kadroYaz } from '../rules/kadro';
 import type { SavedCharacter } from '../rules/builder';
 import { currentStatus, type CharacterStatus } from '../rules/characterRest';
@@ -107,9 +108,11 @@ function curseResult(c: Combatant, prev: CharacterStatus): Pick<CharacterStatus,
  */
 export function applyBattleResult(characters: SavedCharacter[], state: BattleState, ek?: { olaylar?: readonly BattleEvent[]; zaman?: string }): SavedCharacter[] {
   if (state.status !== 'finished') return characters;
-  return characters.map((ch) => {
+  return characters.map((ch0) => {
+    // Görev YOLDAS-SAVAS: sahibinin götürdüğü yoldaşın canı, durumu ve ölümü sahibinin kaydına.
+    const ch = yoldasSonucu(ch0, state, ek);
     // Karşı tarafın yönetimindeyken biten savaşta (Dominate, zihin atlama) üye asıl tarafı ve sahibiyle bulunur; büyülenmiş düşman sayılmaz.
-    const c = Object.values(state.combatants).find((x) => (x.allegiance?.side ?? x.side) === 'party' && !x.civilian && (x.allegiance?.ownerId ?? x.ownerId) === ch.id);
+    const c = Object.values(state.combatants).find((x) => (x.allegiance?.side ?? x.side) === 'party' && !x.civilian && !x.yoldas && (x.allegiance?.ownerId ?? x.ownerId) === ch.id);
     if (!c) return ch;
     const prev = currentStatus(ch.sheet, ch.status);
     const next: CharacterStatus = {

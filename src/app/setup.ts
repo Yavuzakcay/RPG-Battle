@@ -9,6 +9,8 @@ import { CUSTOM_ATTACK_MAX, CUSTOM_HP_MAX, CUSTOM_IMAGE_MAX, CUSTOM_NAME_MAX, MA
 import { CR_STEPS, estimateCr, type CrEstimate } from '../rules/crEstimate';
 import { withStatus } from './partyStatus';
 import { sheetFoeCombatant } from './sheetFoe';
+import { yoldasSavascisi } from './yoldas';
+import type { Yoldas } from '../rules/yoldas';
 import type { CharacterStatus } from '../rules/characterRest';
 import { combatantFromMonster, combatantFromSheet, defaultRuleVersion, startBattle, type BattleEvent, type BattleState, type Combatant } from '../battle';
 import type { Monster } from '../data';
@@ -96,7 +98,7 @@ export function customMonster(m: CustomMonsterInput, id: string): Monster {
 
 export interface BattlePlan {
   /** Oyuncu karakterleri; `status` savaşlar arası durum (yaralı başlama, Görev N). */
-  party: Array<{ id: string; sheet: CharacterSheet; status?: CharacterStatus }>;
+  party: Array<{ id: string; sheet: CharacterSheet; status?: CharacterStatus; /** Görev YOLDAS-SAVAS: yoldaşları (götürdüğü ayrı savaşçı). */ yoldaslar?: Yoldas[]; yoldasSecili?: string }>;
   /** Düşmanlar: canavar ve adedi. */
   enemies: Array<{ monster: Monster; count: number }>;
   /**
@@ -235,6 +237,8 @@ export function planProblems(plan: BattlePlan): string[] {
 /** Plandaki savaşçılar: her karakterin sahibi kendisi (tek cihaz), düşmanlar numaralı. */
 export function planParticipants(plan: BattlePlan): Combatant[] {
   const party = plan.party.map((p, i) => withStatus(combatantFromSheet(p.sheet, { id: `pc${i + 1}`, ownerId: p.id, ...(plan.carryRule ? { carryRule: plan.carryRule } : {}) }), p));
+  // Görev YOLDAS-SAVAS: karakter başına götürülen yoldaş parti tarafında ayrı savaşçı (parti sınırına sayılmaz).
+  const yoldaslar = plan.party.flatMap((p, i) => yoldasSavascisi(p, `yol${i + 1}`) ?? []);
   const enemies: Combatant[] = [];
   for (const e of plan.enemies) {
     for (let i = 1; i <= e.count; i++) {
@@ -250,7 +254,7 @@ export function planParticipants(plan: BattlePlan): Combatant[] {
       enemies.push(sheetFoeCombatant(e.sheet, { id: `foe${n}`, name: count > 1 ? `${e.sheet.name} ${i}` : e.sheet.name, ...(plan.carryRule ? { carryRule: plan.carryRule } : {}) }));
     }
   }
-  return [...party, ...enemies];
+  return [...party, ...yoldaslar, ...enemies];
 }
 
 /** Kuyruk 43: bölgenin dışındaki, bölgeye en çok `enCok` altıgen uzak altıgenler (en yakından); `yasak` (karşı bölge) hariç. */

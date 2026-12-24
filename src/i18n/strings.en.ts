@@ -291,7 +291,7 @@ export const en: Strings = {
     fieldNames: {
       'sheet.name': 'name', status: 'HP and resources', 'status.hp': 'HP', 'status.hitDiceSpent': 'hit dice', 'status.resources': 'resources', 'status.slots': 'spell slots', hizalanma: 'Alignment', levelLog: 'level history',
       'sheet.classes': 'classes', 'sheet.subclassId': 'subclass', 'sheet.baseScores': 'ability scores', 'sheet.itemNames': 'items', 'sheet.armorName': 'armor', 'sheet.shield': 'shield', 'sheet.spellNames': 'spells', 'sheet.spellbook': 'spellbook',
-      'sheet.avatar': 'token', hikaye: 'story', zar: 'dice', classSkills: 'skills', otherSkills: 'skills',
+      'sheet.avatar': 'token', yoldaslar: 'companions', yoldasSecili: 'companion in battle', hikaye: 'story', zar: 'dice', classSkills: 'skills', otherSkills: 'skills',
     } as Record<string, string>,
     editCopy: 'Edit', edited: (name: string): string => `${name}: the change went to the player.`,
     editLocked: 'The character sheet is locked during a battle.',
