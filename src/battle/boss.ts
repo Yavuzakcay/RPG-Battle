@@ -42,6 +42,7 @@ import { ftToHex, hexToFt, adjacentFt } from '../rules/hexScale';
 import { cmpCode } from '../rules/order';
 import { uzak166 } from './mesafe166';
 import { govde169On, uzak169 } from './govde169';
+import { sakinCuggul } from './cuggulCore';
 import { govdeSigar169, yanindaYer169 } from './cagriYeri165';
 export { registerLegendaryCaster } from './castHook';
 
@@ -167,6 +168,8 @@ export function legendaryEvents(state: BattleState, endedId: string, rng: Rng): 
     const b = cur.combatants[b0.id];
     // Görev ZIHIN-ATLAMA-1 (116): boş beden (zihni konakta) efsanevi eylem yapmaz.
     if (!b || b.id === endedId || !awake(b) || legendaryLeft(b, spec) <= 0 || b.zihin?.konak) continue;
+    // CUGGUL-KAYIT (177+): sakin Ulu Cuggul efsanevi eylemle de saldırmaz.
+    if (sakinCuggul(cur, b)) continue;
     const foes = foesOf(cur, b).sort((x, y) => distance(x.pos as Offset, b.pos as Offset) - distance(y.pos as Offset, b.pos as Offset) || x.hp - y.hp);
     let done: BattleEvent[] = [];
     let used: LegendaryAction | null = null;

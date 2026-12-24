@@ -7,7 +7,7 @@
 // Bu görevde imza özellik, özel kural ve yeni mekanik YOK; 2. görev (ANLATI-VE-MEKANIK) bu tabloyu ve belgeyi genişletir.
 // Görseller: data/yeni-canavar-gorsel.json (scripts/yeni-canavar-gorsel.mjs keser).
 import fs from 'node:fs';
-import { AYAR, egri } from './lib/boss-egri.mjs';
+import { AYAR, lrOf, taban, vurus } from './lib/boss-egri.mjs';
 import { ANLATI, FUZYON_EK, FUZYON_EK_NOT } from './lib/yeni-anlati.mjs';
 import { EN_TUR, P, aciklamaYaz, avg, belgeBolumu, damageText, efsaneviYaz, featKey, mod, profOf, slug, spaced, TR_TUR, zarYaz } from './lib/katalog-cikti.mjs';
 import { IMZA } from './lib/yeni-imza.mjs';
@@ -119,19 +119,8 @@ export const YARATIKLAR = [
 ];
 
 // ------------------------------------------------------------------ kurallar (belge §2)
-/** CR 1 çapası: SRD 5.2.1 CR 1 canavarlarının ortancası (AC 13, can 26, saldırı +5, DC 11, tur hasarı 9). */
-const CR1 = { ac: 13, hp: 26, atk: 5, dc: 11, tur: 9 };
-const r = (x) => Math.floor(x + 0.5);
-/** CR'nin eğri değerleri: CR ≥ 6 DENGE-DEVAM boss çizgisi (`boss-egri.mjs`), CR 1–5 CR 1 çapasından CR 6'ya doğrusal. */
-export function taban(cr, boss = false) {
-  if (cr >= 6) return egri(cr, { boss });
-  const e6 = egri(6), t = (cr - 1) / 5;
-  return Object.fromEntries(Object.keys(CR1).map((k) => [k, r(CR1[k] + (e6[k] - CR1[k]) * t)]));
-}
-/** Tur başına isabet sayısı (Multiattack): CR ≤ 2 → 1, 3–10 → 2, 11–16 → 3, 17+ → 4. */
-export const vurus = (cr) => (cr <= 2 ? 1 : cr <= 10 ? 2 : cr <= 16 ? 3 : 4);
-/** Legendary Resistance: CR 9–12 → 1, 13–16 → 2, 17–20 → 3, 27 → 4. */
-export const lrOf = (cr) => (cr >= 27 ? 4 : cr >= 17 ? 3 : cr >= 13 ? 2 : cr >= 9 ? 1 : 0);
+// Eğri, vuruş sayısı ve Legendary Resistance kuralı ortak: `scripts/lib/boss-egri.mjs` (Cuggul üreticisi de okur).
+export { lrOf, taban, vurus };
 const BOSS = new Set(['boss', 'buyukBoss']);
 /** Boyut şablonu (STR, DEX, CON, INT, WIS, CHA) ve yürüme hızı, varsayılan erişim. */
 const BOYUT = {
