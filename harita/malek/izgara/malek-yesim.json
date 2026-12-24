@@ -207,6 +207,8 @@
   "name": "Yaşayan Laboratuvar",
   "nameEn": "Living Laboratory",
   "environmentId": "d-z-zemin",
+  "oneriHedef": {"ad": {"tr": "Yaşayan Laboratuvar’ı temizle", "en": "Clear the Living Laboratory"}, "list": [{"id": "yen", "kind": "defeat"}]},
+  "belirme": [[7, 5], [5, 7], [23, 5], [27, 5], [29, 5]],
   "variants": [
    {
     "id": "gunduz",
@@ -236,5 +238,5 @@
    "poligon": [[1162, 1462], [1418, 1462], [1418, 1568], [1162, 1568]]
   }
  ],
- "not": "Üç asit havuzu `f` zemini (girince ya da turu orada bitirince 1d6); `zeminTuru` kuralı adını Asit, hasar türünü acid yapar, sıcak etiketini kaldırır. Koza seti, doğu ve batı sahanlıkları bir seviye yukarıda, basamaklar rampa; güneydoğudaki basamak aynı kotta. Belirme (`belirme` alanı MALEK-CAGIRMA ile gelince oraya taşınacak; sağlam kozaların önü): [[7,5],[9,5],[23,5],[27,5],[29,5]]."
+ "not": "Üç asit havuzu `f` zemini (girince ya da turu orada bitirince 1d6); `zeminTuru` kuralı adını Asit, hasar türünü acid yapar, sıcak etiketini kaldırır. Koza seti, doğu ve batı sahanlıkları bir seviye yukarıda, basamaklar rampa; güneydoğudaki basamak aynı kotta. `belirme`: sağlam kozaların önü ve batı sahanlığının kenarı (iki batı kozasının arası kapalı köşe: oradan yalnız asitten geçilerek çıkılır)."
 }

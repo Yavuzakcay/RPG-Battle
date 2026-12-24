@@ -2,7 +2,7 @@
  * Görev MALEK-HARITA-V2: Kara Malek Krateri haritaları (yalnız v2, 35×18, 3 ft, tek aydınlık varyant). Seçicide kendi bölgesi;
  * her girişten her çıkışa Medium gövde (3 altıgen) geçer; köprüler ve merdiven ana yolun parçası; Malek kendi haritasında
  * yerleşir ve iki taraf yürüyerek birbirine ulaşır. Yalnız var olan mekanikler: `pitFall` (Neon Arena bacaları), `f` zemini (Yaşayan Laboratuvar'da `zeminTuru` ile asit) ve `ice`
- * (Ayaz Ocağı); karanlık yok. Kulların belirme noktaları ızgara dosyasının notunda (MALEK-CAGIRMA `belirme` alanı gelene kadar).
+ * (Ayaz Ocağı); karanlık yok. Kulların ve Yankı'nın çıkış yerleri haritanın `belirme` alanında; gerçek savaşta oradan belirirler (MALEK-CAGIRMA).
  */
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { V2_FILES, loadMap, pickerVisible, type RawMap } from './maps';
@@ -13,13 +13,15 @@ import { mapRegions } from '../screens/GmScreen';
 import { STRINGS_TR } from '../i18n/strings';
 import { en } from '../i18n/strings.en';
 import { footprint, footprintDistance } from '../rules/footprint';
-import { isSafeStart, terrainOf } from './terrain';
+import { isSafeStart, isStandable, terrainOf } from './terrain';
 import { neighbors, type Offset } from '../rules/hex';
 import { SCENARIOS, seeded, setPartyKind, setupBattle } from '../sim/balance';
 import { maps, setVarsayilanIzgara } from './maps';
 import { bossMapsOf, kagitSheet, mapBosses } from '../app/sheetFoe';
-import { execute } from '../battle';
+import { execute, type BattleState } from '../battle';
+import { winnerOf } from '../battle/common';
 import { advanceTo } from '../battle/fixtures';
+import { goalOutcome, goalsFromData } from '../battle/goals';
 import { terrainAt } from '../battle/movement';
 import { terrainRowFor, terrainTags } from '../battle/terrainSpell';
 import { setLang } from '../i18n';
@@ -33,6 +35,7 @@ const HARITALAR: Record<string, string> = Object.fromEntries(['azurit', 'kizil',
 /** Haritanın var olan mekaniklerden kullandıkları (kimlikler); yazılmayan harita kuralsız. */
 const KURALLAR: Record<string, string[]> = { 'malek-azurit': ['pitFall'], 'malek-yesim': ['zeminTuru'], 'malek-ak': ['ice'] };
 const IDS = Object.keys(HARITALAR);
+const RENKLER = ['azurit', 'kizil', 'yesim', 'altin', 'ak', 'mor'];
 const ham = (id: string): RawMap => Object.values(V2_FILES).find((m) => m.id === id)!;
 const izgara = (id: string) => IZGARALAR.find((v) => v.id === id)!;
 const key = (o: Offset): string => `${o.col},${o.row}`;
@@ -174,22 +177,78 @@ describe('Kara Malek Krateri', () => {
     expect(ulasilan({ ...m, tiles: kristalsiz.tiles.map((x) => x.replace(/p/g, 'u')) }, 'M', g).has(dogu)).toBe(false);
   });
 
-  it.each(IDS)('%s: belirme noktaları (notta) temiz zeminde, 3 altıgenlik gövde sığar, partiden yürüyerek ulaşılır, gövdeler binmez', (id) => {
-    const m = ham(id), kara = id === 'malek-kara';
-    const nokta = JSON.parse(/Belirme .*?: (\[\[.*\]\])\.$/.exec(izgara(id).not ?? '')![1]!) as Array<[number, number, string?]>;
+  it.each(IDS)('%s: belirme noktaları güvenli zeminde, Medium gövde (3 altıgen) sığar, partiden güvenli zeminde yürüyerek ulaşılır, gövdeler binmez', (id) => {
+    const m = ham(id), kara = id === 'malek-kara', nokta = m.belirme!;
+    expect(izgara(id).harita!.belirme).toEqual(nokta);
+    expect(izgara(id).not).not.toContain('[[');
     expect(nokta.length).toBeGreaterThanOrEqual(kara ? 6 : 4);
     expect(nokta.length).toBeLessThanOrEqual(6);
-    if (kara) expect(nokta.map((n) => `malek-${n[2]}`).sort()).toEqual(IDS.filter((x) => x !== id).sort());
-    const parti = m.startZones.players.hexes!.map(([c, r]) => ({ col: c! - 1, row: r! - 1 })), s = ulasilan(m, 'M', parti);
+    // Altı renkli haritada nokta herkesin; Çekirdek Taht'ta her hâlin bir yuvası.
+    expect(nokta.map((n) => n[2]).sort()).toEqual(kara ? [...RENKLER].sort() : nokta.map(() => undefined));
+    expect(loadMap(m).belirme).toEqual(nokta.map(([c, r, g]) => ({ col: c - 1, row: r - 1, ...(g ? { gorunum: g } : {}) })));
+    // Hasarlı ya da tehlikeli zemin (lav, asit, baca, uçurum) yürüyüşte de kapalı sayılır.
+    const guvenli: RawMap = { ...m, tiles: m.tiles.map((x) => [...x].map((h) => { const z = terrainOf(h); return isStandable(z) && (z.hazard || z.rule === 'pitFall') ? '#' : h; }).join('')) };
+    const parti = m.startZones.players.hexes!.map(([c, r]) => ({ col: c! - 1, row: r! - 1 })), s = ulasilan(guvenli, 'M', parti);
     const govdeler = nokta.map(([c, r]) => footprint({ col: c - 1, row: r - 1 }, 'M', 3));
     for (const g of govdeler) {
       const ad = `${id} ${g[0]!.col + 1},${g[0]!.row + 1}`;
+      expect(g, ad).toHaveLength(3);
       for (const h of g) { const z = terrainOf(m.tiles[h.row]?.[h.col] ?? '#'); expect(isSafeStart(z) && !z.rule && !z.cover, `${ad}: ${z.name}`).toBe(true); }
       expect(s.has(key(g[0]!)), ad).toBe(true);
+      // Gövde tam bu noktadan yürümeye başlayınca partinin başlangıcına varır (çevresine sıkışmış nokta geçmez).
+      const geri = ulasilan(guvenli, 'M', [g[0]!]);
+      expect(parti.some((p) => geri.has(key(p))), `${ad} → parti`).toBe(true);
       // Yuvalar çizimde sabit: Çekirdek Taht'ın Mor ve Ak yuvası girişe 24 ft.
       expect(3 * Math.min(...parti.map((p) => footprintDistance(g, [p]))), ad).toBeGreaterThanOrEqual(kara ? 24 : 30);
     }
     expect(new Set(govdeler.flat().map(key)).size).toBe(govdeler.length * 3);
+  });
+
+  /** Malek kendi haritasında, 20. seviye parti karşısında; savaş başlamış. */
+  const savas = (id: string, tohum = 1): { s: BattleState; malek: string } => {
+    const base = SCENARIOS.find((x) => x.id === HARITALAR[id])!;
+    const s = setupBattle({ ...base, byLevel: { ...base.byLevel, 20: { [`kagit:${id}`]: 1 } } }, seeded(tohum), 20);
+    return { s, malek: Object.values(s.combatants).find((c) => c.side !== 'party' && !c.summon)!.id };
+  };
+  const cagrilan = (s: BattleState, by: string) => Object.values(s.combatants).filter((c) => c.summon?.by === by && !c.summon.gone && c.hp > 0);
+
+  it.each(RENKLER)('malek-%s: ilk dalganın dört Kulu haritanın belirme noktalarında çıkar', (renk) => {
+    const id = `malek-${renk}`, { s: s0, malek } = savas(id), s = advanceTo(s0, malek);
+    expect([s.round, s.order[s.turnIndex]]).toEqual([1, malek]);
+    const kul = cagrilan(s, malek), nokta = ham(id).belirme!.map(([c, r]) => `${c - 1},${r - 1}`);
+    expect(kul.map((c) => c.avatar?.src)).toEqual(Array.from({ length: 4 }, () => `boss/cekirdek-kulu-${renk}.webp`));
+    expect(new Set(kul.map((c) => key(c.pos!))).size).toBe(4);
+    for (const c of kul) expect(nokta, `${id} ${c.name}`).toContain(key(c.pos!));
+  });
+
+  it('önerilen hedef (bütün düşmanları yen): Malek düşünce sahadaki Kullar savaşı uzatmaz, Malek ayaktayken hedef bitmez', () => {
+    for (const id of IDS) expect(loadMap(ham(id)).oneriHedef!.goals.list.map((g) => g.kind), id).toEqual(['defeat']);
+    const { s: s0, malek } = savas('malek-ak'), s: BattleState = { ...advanceTo(s0, malek), goals: goalsFromData(loadMap(ham('malek-ak')).oneriHedef!.goals)! };
+    expect(cagrilan(s, malek)).toHaveLength(4);
+    expect([goalOutcome(s), winnerOf(s)]).toEqual([null, null]);
+    const dusmus: BattleState = { ...s, combatants: { ...s.combatants, [malek]: { ...s.combatants[malek]!, hp: 0 } } };
+    expect([goalOutcome(dusmus), winnerOf(dusmus)]).toEqual(['party', 'party']);
+  });
+
+  it('Çekirdek Taht: Faz 2\'nin iki Yankısı kendi renginin yuvasında çıkar (altı renk de)', () => {
+    const { s: s0, malek } = savas('malek-kara'), b = s0.combatants[malek]!;
+    expect(cagrilan(advanceTo(s0, malek), malek)).toEqual([]);
+    const yuva = new Map(ham('malek-kara').belirme!.map(([c, r, g]) => [g!, `${c - 1},${r - 1}`]));
+    const s = { ...s0, combatants: { ...s0.combatants, [malek]: { ...b, hp: Math.floor(b.maxHp / 2) } } };
+    const gelen = new Set<string>();
+    for (const zar of [0.05, 0.2, 0.4, 0.55, 0.7, 0.9]) {
+      const sirada = s.combatants[s.order[s.turnIndex]!]!;
+      const r = execute(s, { type: 'end_turn', actorId: sirada.id }, { playerId: sirada.ownerId ?? 'gm', isGm: sirada.side !== 'party' }, () => zar);
+      if (!r.ok) throw new Error(r.error);
+      const yanki = cagrilan(r.state, malek);
+      expect(yanki).toHaveLength(2);
+      for (const c of yanki) {
+        const renk = /malek-(\w+)\./.exec(c.avatar!.src!)![1]!;
+        gelen.add(renk);
+        expect(key(c.pos!), renk).toBe(yuva.get(renk));
+      }
+    }
+    expect([...gelen].sort()).toEqual([...RENKLER].sort());
   });
 
   it.each(IDS)('%s: Malek kendi haritasında yerleşir; iki taraf aynı yürünür alanda', (id) => {

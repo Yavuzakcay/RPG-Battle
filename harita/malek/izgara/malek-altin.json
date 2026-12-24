@@ -193,6 +193,8 @@
   "name": "Şimşek Santrali",
   "nameEn": "Lightning Works",
   "environmentId": "d-z-zemin",
+  "oneriHedef": {"ad": {"tr": "Şimşek Santrali’ni temizle", "en": "Clear the Lightning Works"}, "list": [{"id": "yen", "kind": "defeat"}]},
+  "belirme": [[24, 9], [26, 9], [27, 12], [31, 14], [27, 16]],
   "variants": [
    {
     "id": "gunduz",
@@ -211,5 +213,5 @@
    "poligon": [[593, 1083], [990, 1083], [990, 1185], [593, 1185]]
   }
  ],
- "not": "Kapı çerçevesi görselde içeriden görünür: giriş kapının önündeki altıgenler. Izgaralı kanal açık zemin; kapağı açık, buhar çıkan iki kanal parçası zorlu arazi (`t`). Belirme (`belirme` alanı MALEK-CAGIRMA ile gelince oraya taşınacak; doğu kazanlarının, volanın ve bobinin önü): [[24,9],[26,9],[27,12],[31,14],[27,16]]."
+ "not": "Kapı çerçevesi görselde içeriden görünür: giriş kapının önündeki altıgenler. Izgaralı kanal açık zemin; kapağı açık, buhar çıkan iki kanal parçası zorlu arazi (`t`). `belirme`: doğu kazanlarının, volanın ve bobinin önü."
 }

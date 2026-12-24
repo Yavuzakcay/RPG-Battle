@@ -173,6 +173,8 @@
   "name": "Neon Arena",
   "nameEn": "Neon Arena",
   "environmentId": "d-z-zemin",
+  "oneriHedef": {"ad": {"tr": "Neon Arena’yı temizle", "en": "Clear the Neon Arena"}, "list": [{"id": "yen", "kind": "defeat"}]},
+  "belirme": [[24, 4], [29, 5], [26, 14], [30, 11], [27, 9]],
   "variants": [
    {
     "id": "gunduz",
@@ -203,5 +205,5 @@
    "poligon": [[142, 900], [180, 848], [393, 708], [453, 699], [558, 742], [558, 873], [453, 900], [405, 918], [225, 1035], [142, 1035]]
   }
  ],
- "not": "Çatı: maske korkuluğun iç dibi, dışı oyun dışı. İki kare baca `C` (`pitFall` kuralı, dibi yanıyor: `burn`). Su birikintileri ve ızgaralar yalnız görsel. Belirme (`belirme` alanı MALEK-CAGIRMA ile gelince oraya taşınacak; güneydoğu bacasının üç yanı, jeneratörün ve kuzey rafın önü): [[24,4],[29,5],[26,14],[30,11],[32,14]]."
+ "not": "Çatı: maske korkuluğun iç dibi, dışı oyun dışı. İki kare baca `C` (`pitFall` kuralı, dibi yanıyor: `burn`). Su birikintileri ve ızgaralar yalnız görsel. `belirme`: güneydoğu bacasının iki yanı, doğu tezgâhının, jeneratörün ve kuzey rafın önü (bacanın doğusu kapalı köşe: oradan yalnız bacaya düşülerek çıkılır)."
 }

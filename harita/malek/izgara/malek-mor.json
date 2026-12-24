@@ -148,6 +148,8 @@
   "name": "Saat Kulesi",
   "nameEn": "Clock Tower",
   "environmentId": "d-z-zemin",
+  "oneriHedef": {"ad": {"tr": "Saat Kulesi’ni temizle", "en": "Clear the Clock Tower"}, "list": [{"id": "yen", "kind": "defeat"}]},
+  "belirme": [[23, 9], [26, 11], [27, 13], [27, 15], [25, 16]],
   "variants": [
    {
     "id": "gunduz",
@@ -166,5 +168,5 @@
    "poligon": [[495, 1118], [638, 1102], [645, 1298], [503, 1298]]
   }
  ],
- "not": "Saat kadranı bütünüyle açık zemin (akrep, yelkovan ve göbek yalnız görsel). Yan duvarlardaki çark yığınları korkuluğun arkasında: oyun dışı. Belirme (`belirme` alanı MALEK-CAGIRMA ile gelince oraya taşınacak; kırık aynaların, gök küresinin ve çarkların önü): [[23,9],[26,11],[27,13],[27,15],[25,16]]."
+ "not": "Saat kadranı bütünüyle açık zemin (akrep, yelkovan ve göbek yalnız görsel). Yan duvarlardaki çark yığınları korkuluğun arkasında: oyun dışı. `belirme`: kırık aynaların, gök küresinin ve çarkların önü."
 }

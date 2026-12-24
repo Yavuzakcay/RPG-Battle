@@ -128,7 +128,7 @@ describe('HARITA-HEDEF: veri', () => {
     expect(acik.filter((m) => !m.goals && !m.oneriHedef).map((m) => m.id)).toEqual([]);
     expect(hepsi.filter((m) => m.gizli && m.oneriHedef).map((m) => m.id)).toEqual([]);
     expect(acik.filter((m) => m.goals && m.oneriHedef).map((m) => m.id)).toEqual([]);
-    expect(onerili).toHaveLength(40);
+    expect(onerili).toHaveLength(47);
   });
   it('hepsi aynı tür değil: yedi türün altısı kullanılıyor, hiçbiri yarıyı geçmiyor', () => {
     const say: Record<string, number> = {};

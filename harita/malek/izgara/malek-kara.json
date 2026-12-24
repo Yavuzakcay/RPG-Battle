@@ -142,6 +142,8 @@
   "name": "Çekirdek Taht",
   "nameEn": "Core Throne",
   "environmentId": "d-z-zemin",
+  "oneriHedef": {"ad": {"tr": "Çekirdek Taht’ı ele geçir", "en": "Take the Core Throne"}, "list": [{"id": "yen", "kind": "defeat"}]},
+  "belirme": [[7, 5, "azurit"], [3, 9, "kizil"], [29, 5, "yesim"], [33, 9, "altin"], [29, 14, "ak"], [6, 13, "mor"]],
   "variants": [
    {
     "id": "gunduz",
@@ -160,5 +162,5 @@
    "poligon": [[1036, 1480], [1535, 1480], [1535, 1568], [1036, 1568]]
   }
  ],
- "not": "Korkuluğun dışı uçurum (`u`); korkuluk itmeyi durdurmaz (var olan mekanikte korkuluk yok), Dar kenar zarı da yok (`dusme` yazılmadı). Belirme (`belirme` alanı MALEK-CAGIRMA ile gelince oraya taşınacak; altı renkli yuva, her biri kendi rengiyle): [[7,5,\"azurit\"],[3,9,\"kizil\"],[29,5,\"yesim\"],[33,9,\"altin\"],[29,14,\"ak\"],[6,13,\"mor\"]]."
+ "not": "Korkuluğun dışı uçurum (`u`); korkuluk itmeyi durdurmaz (var olan mekanikte korkuluk yok), Dar kenar zarı da yok (`dusme` yazılmadı). `belirme`: altı renkli yuva, her biri kendi rengiyle."
 }
