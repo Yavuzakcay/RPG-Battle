@@ -1,5 +1,5 @@
 /** Düşman turlarını otomatik oynatma (GM yardımcısı); kararları `battle/ai.ts` verir. */
-import { currentActorId } from '../battle';
+import { currentActorId, type Command } from '../battle';
 import { chooseCommand, chooseEnemyCommand } from '../battle/ai';
 import type { Rng } from '../rules/dice';
 import { dispatch, type Session } from './session';
@@ -39,12 +39,12 @@ export function autoplayEnemyTurns(session: Session, rng: Rng, maxTurns = 40): S
 }
 
 /**
- * Oyuncunun çağrılmış yaratığının turunu yapay zekâ oynar (Görev R3; "Yapay zekâ oynasın" düğmesi): en yakın düşmana
+ * Oyuncunun çağrılmış yaratığının ya da yoldaşının (Görev YOLDAS-SAVAS) turunu yapay zekâ oynar (Görev R3; "Yapay zekâ oynasın" düğmesi): en yakın düşmana
  * saldırır, sahibine bitişik düşmanı öne alır (familiar Yardım ya da Kaçın yapar), sonra turu bitirir.
  */
 export function autoplaySummonTurn(session: Session, rng: Rng): Session {
   const actor = session.state.combatants[currentActorId(session.state)];
-  if (!actor?.summon) return session;
+  if (!actor?.summon && !actor?.yoldas) return session;
   return autoplayPartyTurn(session, rng);
 }
 
@@ -67,4 +67,21 @@ export function autoplayPartyTurn(session: Session, rng: Rng): Session {
   if (s.state.status !== 'active' || currentActorId(s.state) !== actor.id) return s;
   const ended = dispatch(s, { type: 'end_turn', actorId: actor.id }, rng);
   return ended.error !== null ? s : ended;
+}
+
+/** Oyuncu cihazında yapay zekâya bırakılan tur: `gonderilen` son komutun gittiği oturum, `bitti` tur bitirme komutu gitti. */
+export interface UzakTur { id: string; adim: number; gonderilen: Session | null; bitti?: true }
+/**
+ * Görev YOLDAS-SAVAS: çevrimiçi odada oyuncu cihazı komutu kendisi çalıştırmaz (host'a gider), bu yüzden tur tek tek oynanır: her adım
+ * host'un yeni durumundan seçilir. Dönen `cmd` gönderilir; `tur` null ise bitti. Reddedilen komuttan sonra tur bitirilir.
+ */
+export function uzakTurAdimi(tur: UzakTur, session: Session): { tur: UzakTur | null; cmd?: Command } {
+  const st = session.state;
+  if (st.status !== 'active' || currentActorId(st) !== tur.id) return { tur: null };
+  const red = tur.gonderilen?.state === st;
+  if (session === tur.gonderilen || (red && !session.error)) return { tur };
+  if (tur.bitti) return { tur: null };
+  const sec = red || tur.adim >= MAX_STEPS ? null : chooseCommand(st);
+  const bitti = !sec || sec.type === 'end_turn';
+  return { tur: { id: tur.id, adim: tur.adim + 1, gonderilen: session, ...(bitti ? { bitti: true as const } : {}) }, cmd: bitti ? { type: 'end_turn', actorId: tur.id } : sec };
 }

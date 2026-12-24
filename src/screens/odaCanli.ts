@@ -20,6 +20,7 @@ import { t } from '../i18n';
 import { MAX_PARTY, MAX_ROSTER } from '../app/limits';
 import { aktifMi, kadroYaz } from '../rules/kadro';
 import { applyBattleResult } from '../app/partyStatus';
+import { yoldasSonucu } from '../app/yoldasSonuc';
 import { loadRooms, saveRooms, updateOnlineCopy, updateRoom } from '../oda/store';
 import { asilKarakterYaz, canliGondericiAyarla } from '../oda/canliKarakter';
 import { ucYonluBirlestir } from '../room/karakter';
@@ -206,6 +207,7 @@ export async function cevrimiciAc(o: Oda, onceki?: readonly KayitliUye[]): Promi
         // Görev ODA-8d: diriltilen odanın harita sisleri.
         ...(onceki && kod === o.kod && onceki7?.odaId === o.id && Array.isArray(onceki7.sisler) ? { oncekiSisler: onceki7.sisler.filter(sisKaydiMi) } : {}),
         sonuc: (kopya: SavedCharacter, st: BattleState, olaylar) => applyBattleResult([kopya], st, { olaylar })[0]?.status ?? null,
+        yoldasSonucu: (kopya, st, olaylar) => yoldasSonucu(kopya, st, { olaylar }),
         katilimOnayi: onayAcik ?? internet,
         ...(kampanya ? { kampanya: hostKampanyasi(kampanya) } : {}),
         // HIZALANMA-DUZENLE: üyelik defteri (atılanlar oda yeniden açılınca da geçerli); üyenin hizalanması odada kilitli.

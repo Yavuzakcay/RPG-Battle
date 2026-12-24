@@ -130,6 +130,20 @@ describe('oda O4: kopma ve yeniden bağlanma', () => {
     expect(m.a.durum).toEqual(host2.durum);
     expect(host2.uyeler.get('A')?.bagli).toBe(true);
   });
+  it('katılım yanıtı abone yokken gelse de istemcide durur (hızlı yerel ağ): anahtar kaydedilir, yanlış anahtarın reddi okunur', async () => {
+    const m = await masa();
+    // Sayfa yenilendi: aynı kimlik, anahtarsız istemci reddedilir; doğru anahtarla girer. İkisinde de abone yok.
+    const anahtar = m.a.anahtar;
+    expect(m.a.sonGiris).toMatchObject({ tur: 'kabul', anahtar });
+    m.hub.kopar('A'); m.hub.bosalt();
+    const gir = async (k?: string) => {
+      const c = new OdaIstemci({ transport: m.hub.baglanti(), kod: '333333', istemciId: 'A', ad: 'A', surum: SURUM, ...(k ? { anahtar: k } : {}) });
+      await c.baglan(); m.hub.bosalt();
+      return c.sonGiris;
+    };
+    expect(await gir()).toMatchObject({ tur: 'red', neden: 'anahtar' });
+    expect(await gir(anahtar)).toMatchObject({ tur: 'kabul', anahtar });
+  });
   it('madde 8: savaş bitince sonuç sahibine gider; kopuk üyeye döndüğünde', async () => {
     const m = await masa();
     const s = savas();
