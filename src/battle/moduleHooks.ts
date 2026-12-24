@@ -18,6 +18,8 @@ export const registerKnowsWhere = (h: KnowsHook): void => { if (!KNOWS.includes(
 export type ResolverHook = { on: (s: BattleState) => boolean; run: (s: BattleState, element: string, hexes: Offset[], actorId: string, label: string, rng: Rng, damage: number | null, dc: number, serbest?: boolean) => BattleEvent[] };
 /** Büyü salma (iç komut) için komut yürütücüsü: `commands.ts` yüklenirken kaydeder (`ready.ts` okur). */
 export type CastExec = (state: BattleState, cmd: Command, rng: Rng) => CommandResult;
+/** Görev HAZIRLA-HEDEF: büyünün komut sonundaki zincirleme etkisi (yüzey tepkimesi, nesne): iç komut bunları içermez. */
+export type CastChain = (state: BattleState, events: BattleEvent[], rng: Rng) => { state: BattleState; events: BattleEvent[] };
 
 /**
  * Görev KALE-DONGU-DUZELT: kale gece kapısının nesne koruması (`kaleKapi.ts` yüklenince kaydeder; `objects.ts` okur).
@@ -34,8 +36,9 @@ export type GateGuard = {
  *  `hiddenObjects.ts` gizli nesne okur: ±5 kip, loş ışık, hafif örtü). */
 export type PassiveHook = (state: BattleState, watcher: Combatant, at: Offset) => number;
 
-export const moduleSlots: { resolver: ResolverHook | null; readyCast: CastExec | null; gate: GateGuard | null; passive: PassiveHook | null } = { resolver: null, readyCast: null, gate: null, passive: null };
+export const moduleSlots: { resolver: ResolverHook | null; readyCast: CastExec | null; readyChain: CastChain | null; gate: GateGuard | null; passive: PassiveHook | null } = { resolver: null, readyCast: null, readyChain: null, gate: null, passive: null };
 export const registerPassivePerception = (f: PassiveHook): void => { moduleSlots.passive = f; };
 export const registerGateGuard = (g: GateGuard): void => { moduleSlots.gate = g; };
 export const registerResolver = (h: ResolverHook): void => { moduleSlots.resolver = h; };
 export const registerReadyCast = (f: CastExec): void => { moduleSlots.readyCast = f; };
+export const registerReadyChain = (f: CastChain): void => { moduleSlots.readyChain = f; };

@@ -20,7 +20,7 @@ import { heldMetal, wearsMetal } from './heldItems';
 import { spells } from '../data';
 import { chainResist } from './chainPact';
 import { gap } from './body';
-import { spellImmuneTo } from './bossSavunma';
+import { spellBaseLevel, spellImmuneTo } from './bossSavunma';
 import { buyuSeviyesi } from './buyuKapsam';
 import { damageProfile } from './common';
 import { saveDice } from './effectDice';
@@ -47,6 +47,7 @@ import { hiddenTo } from './k74Surum';
 import { saveVs } from './te99Surum';
 import { tepki183On } from './tepki183Surum';
 import { tepki184On } from './tepki184Surum';
+import { hazirla186On } from './hazirla186Surum';
 // Görev KALE-DONGU-DUZELT: kanca kayıtları yaprak modülde (`reactionHooks.ts`); eski içe aktarmalar için yeniden dışa aktarılır.
 import { korumaliVurus } from './korumaVurus';
 import { afterHooks, allyHitHooks, castHooks, hookSlots, targetHooks } from './reactionHooks';
@@ -497,6 +498,9 @@ function retortEvents(state: BattleState, holderId: string, attackerId: string, 
   const a = state.combatants[attackerId];
   const e = h?.effects?.find((x) => x.retort);
   if (!h || !a || !e?.retort || a.hp <= 0 || !globalRule(state, 'spellsK19') || feetBetween(state, h, a) > 5) return [];
+  // Görev HAZIRLA-HEDEF (186+): karşılık da büyünün etkisi (Fire Shield 4. seviye): büyü seviyesine bağışık saldırana işlemez.
+  const seviye = e.retort.seviye ?? spellBaseLevel(e.name);
+  if (hazirla186On(state) && spellImmuneTo(state, a, h.side, seviye)) return [{ type: 'spell_immune', actorId: holderId, targetId: attackerId, label: e.name, level: seviye, immuneTo: a.buyuSeviyeBagisik as number }];
   const d = rollDice(e.retort.dice, rollTag(rng, { kind: 'damage', by: holderId }));
   const adj = adjustDamage(d.total, e.retort.type, damageProfile(a));
   const fx = damageEffects(a, adj.amount, e.retort.type, false, rng, undefined, tekParca(d.total, adj.amount, e.retort.type));
