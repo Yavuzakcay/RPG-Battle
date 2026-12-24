@@ -22,7 +22,7 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Denge ölçülmedi** (kullanıcı kararı): hepsi birleşince MALEK-OLCUM.
 - **Düzeltildi:** `scripts/v2-derle.ts` v1'i olmayan haritada görsel adına ikinci `-v2` ekliyordu.
 - **Kapsam dışı, düzeltilmedi:** `col-ejder-mezari`, `orman-aciklik`, `derinlikler-buyuk-magara` `data/ses.json`'da eşlenmemiş, sessiz.
-- **Doğrulama:** typecheck; ilgili testler (363 dosya, 3611 test) yeşil, #257 ile birleşince 12 dosya, 427 test daha; build, ana parça 496,57 kB / 500; `check:harita` 173 / 173 görünüm (v1 92, v2 81). `check:ses` 15 / 15 (belirme taşımasından önce; sonrası ses dosyasına dokunmadı). Tam `npm test` koşulmadı (hafif doğrulama).
+- **Doğrulama:** typecheck; ilgili testler (363 dosya, 3611 test) yeşil, #257 ile birleşince 12 dosya, 427 test daha; build, ana parça 496,57 kB / 500; `check:harita` 173 / 173 görünüm (v1 92, v2 81). `check:ses` 15 / 15. Tam `npm test` koşulmadı (hafif doğrulama).
 
 ## HAZIRLA-HEDEF: tutulan büyünün hedef sırası ve önerisi (2026-12-24; kural sürümü 186, kayıt sürümü aynı)
 
