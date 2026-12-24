@@ -61,7 +61,7 @@
   {"kind":"powderKeg","at":[13,27]},
   {"id":"karakol-sandik","kind":"chest","at":[49,17],"resimde":true},
   {"kind":"table","at":[36,21]},
-  {"kind":"brazier","at":[38,6]},
+  {"kind":"brazier","at":[40,6]},
   {"id":"lav-kapisi","kind":"door","at":[21,3],"state":"open","bayrak":"mora-oldu","kaplar":[[22,2]]}
  ],
  "goals": {

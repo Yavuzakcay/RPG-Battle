@@ -41,6 +41,12 @@
     {"id": "lav-kapisi", "tur": "door", "poligon": [[2420, 720], [2520, 720], [2520, 820], [2420, 820]]}
   ],
   "resimde": {"objects[0]": true, "objects[1]": true, "objects[2]": true, "objects[3]": true, "lav-kapisi": true},
+  "yerler": [
+    {"yol": "objects[0].at", "noktalar": [[2129, 649]]},
+    {"yol": "objects[1].at", "noktalar": [[2352, 605]]},
+    {"yol": "objects[2].at", "noktalar": [[2129, 908]]},
+    {"yol": "objects[3].at", "noktalar": [[2426, 908]]}
+  ],
   "cikis": [
     {"ad": "bati", "hedef": null, "poligon": [[250, 660], [345, 660], [330, 980], [250, 980]]},
     {"ad": "mora", "hedef": "derinlikler-magara-karakol", "poligon": [[2420, 680], [2520, 680], [2520, 860], [2420, 860]]}

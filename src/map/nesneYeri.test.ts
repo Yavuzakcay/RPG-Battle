@@ -7,9 +7,11 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { createMapBattle } from '../app/setup';
 import { mk } from '../battle/fixtures';
 import { objectHexes } from '../battle/objectData';
+import { brazierLights } from '../battle/wilds';
 import type { ObjectKind } from '../battle/types';
 import { hexKey } from '../rules/hex';
-import { getMap, setVarsayilanIzgara, V2_FILES } from './maps';
+import { ulasilan } from './izgara/gecit';
+import { getMap, setVarsayilanIzgara, V2_FILES, type RawMap } from './maps';
 import { isStandable, terrainOf } from './terrain';
 
 /** Kapı duvarın içinde, çatlak duvar ve donmuş şelale duvarın kendisi; heykel gözü heykelin, ağaç gövdenin, çadır çadırın üstünde. */
@@ -50,5 +52,25 @@ describe('v2 nesnelerin yeri', () => {
       const t = terrainOf(m.tiles[at.row]![at.col]!);
       expect(t.hazard, mapId).toBeFalsy();
     }
+  });
+  // Kullanıcı kararı (2026-12-24): çiziminden kayan altı nesne kendi çiziminin altıgeninde, ikisi sütundan ve ağaçtan açık zeminde.
+  const TASINAN: [string, string, number, number][] = [
+    ['derinlikler-lav-salonu', 'brazier', 29, 8], ['derinlikler-lav-salonu', 'brazier', 32, 7], ['derinlikler-lav-salonu', 'brazier', 29, 11], ['derinlikler-lav-salonu', 'brazier', 33, 11],
+    ['buzul-tapinak', 'brazier', 22, 11], ['batak-kamp', 'cauldron', 32, 6], ['derinlikler-magara-karakol', 'brazier', 40, 6], ['batak-kale', 'bonePile', 24, 5]];
+  it('taşınan sekiz nesne yeni yerinde ve geçişi kapatmıyor', () => {
+    for (const [mapId, kind, col, row] of TASINAN) {
+      const ham = Object.values(V2_FILES).find((m) => m.id === mapId) as RawMap;
+      expect(ham.objects!.filter((o) => o.kind === kind).map((o) => o.at), mapId).toContainEqual([col, row]);
+      // Nesnenin altıgeni duvar sayılınca ulaşılan alandan yalnız o altıgen eksilir; Medium gövdede en çok iki köşe daha.
+      const dolu = { ...ham, tiles: ham.tiles.map((s, r) => (r === row - 1 ? `${s.slice(0, col - 1)}#${s.slice(col)}` : s)) };
+      expect(ulasilan(ham, 'T').size - ulasilan(dolu, 'T').size, `${mapId} ${col},${row} tek altıgen`).toBe(1);
+      expect(ulasilan(ham, 'M').size - ulasilan(dolu, 'M').size, `${mapId} ${col},${row} Medium`).toBeLessThanOrEqual(3);
+    }
+  });
+  it('Buz Tapınağı mangalının ışığı nesneyle birlikte taşındı', () => {
+    const s = createMapBattle([mk('A', { ownerId: 'p1' })], { mapId: 'buzul-tapinak', variantId: 'gece', mirrored: false }, () => 0.5).state;
+    const isik = brazierLights(s).map((b) => b.at);
+    expect(isik).toContainEqual({ col: 21, row: 10 });
+    expect(isik).not.toContainEqual({ col: 20, row: 10 });
   });
 });

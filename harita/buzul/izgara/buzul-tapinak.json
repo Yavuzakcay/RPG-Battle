@@ -73,6 +73,7 @@
   ],
   "resimde": {"mangal1": true, "mangal2": true, "mangal3": true, "mangal4": true, "mangal5": false, "mangal6": false, "duvar1": true, "duvar2": true, "duvar3": true, "selale": true},
   "yerler": [
+    {"yol": "objects[3].at", "noktalar": [[1580, 934]]},
     {"yol": "rules.#frozenFall.hexes", "poligon": [[2420, 560], [2576, 560], [2576, 700], [2420, 700]]}
   ],
   "cikis": [
