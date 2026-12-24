@@ -7,7 +7,7 @@ import { resourceLabel } from '../ui/classLabel';
 import { sheetClassName } from '../ui/classLabel';
 import { alignmentLongRest } from '../rules/alignmentRest';
 import { lazy, Suspense, useEffect, useState } from 'react';
-import { classes, obtainable, races, weapons } from '../data';
+import { classes, katalogMonsters, monsters, obtainable, races, weapons } from '../data';
 import { lineageLine } from '../ui/lineageText';
 import { carriedWeight, carryLoad, type LoadLevel } from '../rules/carry';
 import { storedCarryRule } from '../ui/carrySetting';
@@ -22,12 +22,16 @@ import { newId } from '../app/storage';
 import { alignmentEnabled, seruvenMenuEnabled } from '../app/features';
 // Kuyruk K51: hizalanma etiketi tembel (ana parça sınırı).
 const AlignmentBadge = lazy(() => import('../ui/AlignmentBadge'));
-import { MAX_PARTY } from '../app/limits';
+import { MAX_PARTY, MAX_ROSTER } from '../app/limits';
+import { KADRO_DURUMLARI, aktifYerVar, kadroOf, kadroSay, kayitYeriVar, type KadroDurumu, type KadroIslemi } from '../rules/kadro';
+import { uyelikleriOf } from '../rules/odaUyeligi';
+import { savasYoldasi, yoldaslarOf, yoldasYorgun } from '../rules/yoldas';
+import { olumMetni } from '../ui/olumText';
 import { CharacterFigure } from '../ui/Avatar';
 import { useTheme } from '../ui/theme';
 import { SoundPanel } from '../ui/SoundPanel';
 import { IconAuto, IconBook, IconDoorEnter, IconGear, IconHexDie, IconMoon, IconPlay, IconWarning, IconSound, IconSun, IconUser } from '../ui/icons';
-import { SAVE_VERSION, savedBattleSummary, type SaveSummary } from '../app/saveKey';
+import { SAVE_VERSION, clearSavedBattle, savedBattleActive, savedBattleSummary, type SaveSummary } from '../app/saveKey';
 import { version as appVersion } from '../../package.json';
 import { LANGS, setLang, t, useLang } from '../i18n';
 import { APP_NAME } from '../app/appName';
@@ -36,6 +40,7 @@ import { HeroicBadge } from '../ui/HeroicGrant';
 import { hasHeroic } from '../rules/heroicInspiration';
 /** Görev SAKATLIK-S2: sakatlık listesi tembel parçada (tablo ana parçaya girmez). */
 const SakatlikList = lazy(() => import('../ui/SakatlikList'));
+const YoldasPanel = lazy(() => import('../ui/YoldasPanel').then((m) => ({ default: m.YoldasPanel })));
 
 /** Görev K5: kayıtlı karakterin yük durumu (Ayarlar'daki kurala göre; hesaplanamazsa sorun yok sayılır). */
 const carryLevel = (sheet: Parameters<typeof carryLoad>[0]): LoadLevel => { try { return carryLoad(sheet, storedCarryRule()).level; } catch { return 'ok'; } };
@@ -263,7 +268,8 @@ export function RestPanel(props: { c: SavedCharacter; onUpdate: (c: SavedCharact
   let full;
   try { s = currentStatus(sheet, props.c.status); full = fullStatus(sheet); } catch { return null; }
   const drillPanel = drills && <MasteryDrills c={props.c} before={drills} onUpdate={props.onUpdate} onDone={() => setDrills(null)} />;
-  if (isRested(sheet, props.c.status)) return note || drillPanel ? <>{note && <small className="ok">{note}</small>}{drillPanel}</> : null;
+  // Görev YOLDAS-SAVAS: karakter dinlenmişken de yaralı ya da bitkin yoldaşı için dinlenilir.
+  if (isRested(sheet, props.c.status) && !yoldaslarOf(props.c).some(yoldasYorgun)) return note || drillPanel ? <>{note && <small className="ok">{note}</small>}{drillPanel}</> : null;
   // Görev KARAR104 (A4): likantrop laneti işareti; KARAR104-KALAN: savaşta dönüştüyse ayrı metin.
   const curse = s.lanet?.likantrop;
   const cursed = curse ? <small className="error">{(s.lanet?.donustu ? R.cursedTurned : R.cursed)(curse.charAt(0).toUpperCase() + curse.slice(1))}</small> : null;
@@ -286,10 +292,7 @@ export function RestPanel(props: { c: SavedCharacter; onUpdate: (c: SavedCharact
       {/* Görev SAKATLIK-S2: kalıcı sakatlıklar (tembel parça). ARAYUZ-SADE-4: başlıkta sayı ve adlar, ayrıntı katta. */}
       {s.sakatliklar?.length ? <Suspense fallback={null}><SakatlikList list={s.sakatliklar} compact /></Suspense> : null}
       {s.dead ? (
-        <>
-          <small className="error">{R.dead}</small>
-          <div className="card-actions"><button className="ghost" onClick={() => { const { status: _s, ...rest } = props.c; props.onUpdate(rest); }}>{R.revive}</button></div>
-        </>
+        <small className="error">{R.dead}</small>
       ) : (
         // ARAYUZ-SADE-4: kaynaklar, slotlar ve dinlenme seçenekleri tek katta (hiçbiri kalkmadı).
         <details className="rest-fold">
@@ -336,7 +339,7 @@ export function RestPanel(props: { c: SavedCharacter; onUpdate: (c: SavedCharact
               const r = shortRestStatus(sheet, props.c.status, plan ? planTotal : Math.min(dice, left), Math.random, recover, plan ?? undefined);
               setDiePick(null);
               setNote(R.shortDone(r.rolls.join(' + '), r.healed));
-              props.onUpdate({ ...props.c, status: r.status });
+              dinlendir({ ...props.c, status: r.status }, 'kisa', props.onUpdate);
             }} disabled={s.hp < 1} title={s.hp < 1 ? R.shortNeedsHp : undefined}>{R.short}</button>
             {((): JSX.Element | null => {
               // Görev B93: Font of Magic savaş dışında (slot ↔ Sorcery Point; SRD 5.2.1 s. 66).
@@ -360,7 +363,7 @@ export function RestPanel(props: { c: SavedCharacter; onUpdate: (c: SavedCharact
               // Görev KARAR104 (A11): 0 HP'de uzun dinlenme başlamaz (SRD); karakter 1 HP ile kalkar.
               setNote(s.hp <= 0 ? R.longFromZero : R.longDone);
               if (masteryRight(sheet)) setDrills(sheet.weaponMasteries ?? []);
-              props.onUpdate(alignmentLongRest({ ...props.c, status: longRestStatus(sheet, props.c.status) }));
+              dinlendir(alignmentLongRest({ ...props.c, status: longRestStatus(sheet, props.c.status) }), 'uzun', props.onUpdate);
             }}>{R.long}</button>
           </div>
         </details>
@@ -407,16 +410,57 @@ function MasteryDrills(props: { c: SavedCharacter; before: string[]; onUpdate: (
   );
 }
 
+/** Görev YOLDAS-SAVAS: yoldaşı olan karakter yoldaşıyla dinlenir (taş ejderha verisi ana parçaya girmesin diye tembel). */
+const dinlendir = (c: SavedCharacter, tur: 'kisa' | 'uzun', kaydet: (c: SavedCharacter) => void): void => {
+  if (!yoldaslarOf(c).length) kaydet(c);
+  else void import('../rules/yoldasDinlenme').then((m) => kaydet(m.yoldasDinlenmesi(c, tur)));
+};
+/** Görev YOLDAS-SAVAS: karttaki "Yoldaşlarım" katı; içerik (canavar listesi) ilk açılışta yüklenir. Oda üyesinde yoldaşı Game Master verir. */
+function YoldasKati(props: { c: SavedCharacter; onUpdate: (c: SavedCharacter) => void; savas: boolean }) {
+  const Y = t().yoldas, [acik, setAcik] = useState(false);
+  const odalar = uyelikleriOf(props.c), giden = savasYoldasi(props.c);
+  const ad = giden ? giden.ad ?? [...katalogMonsters, ...monsters].find((m) => m.id === giden.canavar)?.name ?? null : null;
+  return (
+    <details className="card-more yoldas-kati" data-testid="yoldas-kati" onToggle={(e: { currentTarget: { open: boolean } }) => { if (e.currentTarget.open) setAcik(true); }}>
+      <summary>{Y.fold(yoldaslarOf(props.c).length, ad)}</summary>
+      {acik && <Suspense fallback={null}><YoldasPanel c={props.c} onUpdate={props.onUpdate} kapali={props.savas ? Y.savas : null} kilit={odalar.length ? Y.oda(odalar.map((x) => x.ad).join(', ')) : null} /></Suspense>}
+    </details>
+  );
+}
+
+/** Görev KADRO-YEDEK: kadro işlemi düğmesi ve kapalıysa nedeni (savaş sürüyor, odada, kadro dolu). */
+function KadroButton(props: { islem: KadroIslemi; ana?: boolean; neden: string | null; onClick: () => void }) {
+  const K = t().player.kadro;
+  return <button type="button" className={props.ana && !props.neden ? 'cta' : 'ghost'} data-testid={`kadro-${props.islem}`} disabled={!!props.neden}
+    title={props.neden ?? (props.islem === 'getir' ? K.getirTip : undefined)} onClick={props.onClick}>{K[props.islem]}</button>;
+}
+
 export function PlayerScreen(props: {
   characters: SavedCharacter[]; onEdit: (c: SavedCharacter, fix?: CharacterIssue) => void; onDelete: (id: string) => void;
   onBack: () => void; onUpdate?: (c: SavedCharacter) => void;
   /** Kuyruk KQ4 CK1: notlar, karakter kâğıdı ve JSON içe aktarma (listeyi günceller). */
   onNotes?: (c: SavedCharacter) => void; onSheet?: (c: SavedCharacter) => void; onAdd?: (list: SavedCharacter[]) => void;
+  /** Görev KADRO-YEDEK: Aktif / Yedek / Ölü değişikliği (odadayken ve savaş sürerken kapalı). */
+  onKadro?: (c: SavedCharacter, islem: KadroIslemi) => void;
+  /** Açılışta seçili sekme (testler). */
+  sekme?: KadroDurumu;
 }) {
-  const full = props.characters.length >= MAX_PARTY;
+  const full = !kayitYeriVar(props.characters);
+  const yer = aktifYerVar(props.characters);
   const [imp, setImp] = useState<{ pending?: SavedCharacter; msg: string | null }>({ msg: null });
-  const L = t();
+  const L = t(), K = L.player.kadro;
   const [confirm, setConfirm] = useState<string | null>(null);
+  const [tab, setTab] = useState<KadroDurumu>(props.sekme ?? 'aktif');
+  // Kadro durumu savaş sürerken değişmez: bitmemiş kayıtlı savaş (kayıt ekran açılırken bir kez okunur).
+  const [savas, setSavas] = useState(() => !!props.onKadro && savedBattleActive());
+  const [birak, setBirak] = useState(false);
+  const shown = props.characters.filter((c) => kadroOf(c) === tab);
+  const kadroBtn = (c: SavedCharacter, islem: KadroIslemi, ana = false) => {
+    if (!props.onKadro) return null;
+    const odalar = uyelikleriOf(c);
+    const neden = savas ? K.savas : odalar.length ? K.oda(odalar.map((x) => x.ad).join(', ')) : islem === 'al' && !yer ? K.dolu(MAX_PARTY) : null;
+    return <KadroButton islem={islem} ana={ana} neden={neden} onClick={() => props.onKadro?.(c, islem)} />;
+  };
   return (
     <div className="menu-screen">
       <main className="app">
@@ -427,7 +471,7 @@ export function PlayerScreen(props: {
         <section className="panel">
           <div className="gm-row">
             <button disabled={full} onClick={() => props.onEdit(newCharacter(newId()))}>{L.player.newCharacter}</button>
-            <span className={`mute party-limit${full ? ' full' : ''}`}>{L.player.limit(props.characters.length, MAX_PARTY)}</span>
+            <span className={`mute party-limit${full ? ' full' : ''}`}>{L.player.limit(kadroSay(props.characters, 'aktif'), MAX_PARTY, props.characters.length, MAX_ROSTER)}</span>
             {/* ARAYUZ-SADE-8 (K4): JSON içe aktarma ikincil: "Diğer" katında küçük düğme ("Yeni karakter" ile aynı ağırlıkta değil). */}
             {props.onAdd && (
               <details className="card-more list-more"><summary>{L.player.cardMore}</summary>
@@ -439,8 +483,8 @@ export function PlayerScreen(props: {
                     const r = io.parseCharacterFile(text);
                     if (!r.ok) { setImp({ msg: L.sheet.importErrors[r.error] ?? r.error }); return; }
                     const a = io.addImported(props.characters, r.character, false, newId);
-                    if (a.ok) { props.onAdd?.(a.list); setImp({ msg: L.sheet.importOk(a.added.sheet.name) }); }
-                    else if (a.error === 'full') setImp({ msg: L.sheet.importFull(MAX_PARTY) });
+                    if (a.ok) { props.onAdd?.(a.list); setTab(kadroOf(a.added)); setImp({ msg: L.sheet.importOk(a.added.sheet.name) }); }
+                    else if (a.error === 'full') setImp({ msg: L.sheet.importFull(MAX_ROSTER) });
                     else setImp({ pending: r.character, msg: L.sheet.importTitle });
                   });
                 }} />
@@ -448,31 +492,54 @@ export function PlayerScreen(props: {
               </details>
             )}
           </div>
+          {(full || !yer) && <p className="mute">{full ? K.kayitDolu(MAX_ROSTER) : tab === 'yedek' ? K.dolu(MAX_PARTY) : K.yeniYedek}</p>}
           {imp.pending && (
             <p className="warn" role="alert">{imp.pending.sheet.name}: ID
               {' '}<button type="button" onClick={() => {
                 const p = imp.pending as SavedCharacter;
-                void import('./sheet/io').then((io) => { const a = io.addImported(props.characters, p, true, newId); if (a.ok) { props.onAdd?.(a.list); setImp({ msg: L.sheet.importOk(a.added.sheet.name) }); } else setImp({ msg: L.sheet.importFull(MAX_PARTY) }); });
+                void import('./sheet/io').then((io) => { const a = io.addImported(props.characters, p, true, newId); if (a.ok) { props.onAdd?.(a.list); setTab(kadroOf(a.added)); setImp({ msg: L.sheet.importOk(a.added.sheet.name) }); } else setImp({ msg: L.sheet.importFull(MAX_ROSTER) }); });
               }}>{L.sheet.importCopy}</button></p>
           )}
           {imp.msg && !imp.pending && <p className="mute" role="status">{imp.msg}</p>}
-          {props.characters.length === 0 && <p className="empty-state">{L.player.empty}</p>}
-          {props.characters.map((c) => (
-            <CharacterCard key={c.id} c={c} onFix={(x) => props.onEdit(c, x)} rest={props.onUpdate ? <RestPanel c={c} onUpdate={props.onUpdate} /> : null}>
-              <button onClick={() => props.onEdit(c)}>{L.common.edit}</button>
-              {props.onSheet && <button className="ghost" onClick={() => props.onSheet?.(c)}>{L.sheet.button}</button>}
-              {/* ARAYUZ-SADE-4: seyrek eylemler (notlar, sil) "Diğer" katında; silme onayı aynen. */}
-              <details className="card-more" open={confirm === c.id}>
-                <summary>{L.player.cardMore}</summary>
-                <span className="card-actions">
-                  {props.onNotes && <button className="ghost" onClick={() => props.onNotes?.(c)}>{L.story.notes}</button>}
-                  {confirm === c.id
-                    ? <button className="danger" onClick={() => { props.onDelete(c.id); setConfirm(null); }}>{L.common.confirmDelete}</button>
-                    : <button className="ghost" onClick={() => setConfirm(c.id)}>{L.common.delete}</button>}
-                </span>
-              </details>
-            </CharacterCard>
-          ))}
+          {/* Görev KADRO-YEDEK: üç sekme; sayılar sekmede. */}
+          <div className="set-seg kadro-tabs" role="tablist" aria-label={K.label}>
+            {KADRO_DURUMLARI.map((d) => (
+              <button key={d} type="button" role="tab" aria-selected={tab === d} data-testid={`kadro-sekme-${d}`} className={tab === d ? 'on' : 'ghost'} onClick={() => { setTab(d); setConfirm(null); }}>
+                {K.tabs[d]} {kadroSay(props.characters, d)}</button>
+            ))}
+          </div>
+          {savas && (
+            <p className="mute kadro-savas" role="status">{K.savas}{' '}
+              {birak
+                ? <span className="confirm"><button type="button" className="danger" onClick={() => { clearSavedBattle(); setSavas(false); setBirak(false); }}>{K.birakOnay}</button> <button type="button" className="ghost" onClick={() => setBirak(false)}>{L.common.cancel}</button></span>
+                : <button type="button" className="ghost" data-testid="kadro-savas-birak" onClick={() => setBirak(true)}>{K.birak}</button>}
+            </p>
+          )}
+          {shown.length === 0 && <p className="empty-state">{props.characters.length === 0 ? L.player.empty : K.empty[tab]}</p>}
+          {shown.map((c) => {
+            const olu = tab === 'olu';
+            const sil = confirm === c.id
+              ? <button className="danger" onClick={() => { props.onDelete(c.id); setConfirm(null); }}>{L.common.confirmDelete}</button>
+              : <button className="ghost" onClick={() => setConfirm(c.id)}>{L.common.delete}</button>;
+            const oda = props.onKadro && uyelikleriOf(c).length ? <small className="mute">🔒 {K.oda(uyelikleriOf(c).map((x) => x.ad).join(', '))}</small> : null;
+            // Ölü: kâğıt salt okunur (düzenleme, not ve dinlenme yok).
+            const rest = olu ? <small className="kadro-olum">{olumMetni(c.status?.olum)}</small> : props.onUpdate ? <><RestPanel c={c} onUpdate={props.onUpdate} /><YoldasKati c={c} onUpdate={props.onUpdate} savas={savas} /></> : null;
+            return (
+              <CharacterCard key={c.id} c={c} {...(olu ? {} : { onFix: (x: CharacterIssue) => props.onEdit(c, x) })} rest={oda ? <>{rest}{oda}</> : rest}>
+                {!olu && <button onClick={() => props.onEdit(c)}>{L.common.edit}</button>}
+                {props.onSheet && <button className="ghost" onClick={() => props.onSheet?.(c)}>{L.sheet.button}</button>}
+                {kadroBtn(c, olu ? 'getir' : tab === 'yedek' ? 'al' : 'ver', tab !== 'aktif')}
+                {/* ARAYUZ-SADE-4: seyrek eylemler (notlar, sil) "Diğer" katında; silme onayı aynen. */}
+                <details className="card-more" open={confirm === c.id}>
+                  <summary>{L.player.cardMore}</summary>
+                  <span className="card-actions">
+                    {props.onNotes && !olu && <button className="ghost" onClick={() => props.onNotes?.(c)}>{L.story.notes}</button>}
+                    {sil}
+                  </span>
+                </details>
+              </CharacterCard>
+            );
+          })}
         </section>
       </main>
     </div>

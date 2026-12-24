@@ -10,6 +10,7 @@ import type { CharacterSheet } from '../../rules/stats';
 import { getLang, t } from '../../i18n';
 import { sheetModel, signed, type SheetModel } from './sheetModel';
 import { GlyphText } from '../../ui/glyph/Glyph';
+import { olumMetni } from '../../ui/olumText';
 import { alignmentEnabled } from '../../app/features';
 import { storedCarryRule } from '../../ui/carrySetting';
 import './sheet.css';
@@ -43,6 +44,8 @@ export function SheetView(props: { c: SavedCharacter; model?: SheetModel }) {
             {m.alignment && <p className="sheet-sub">{S.alignment}: {m.alignment}</p>}
             {/* Görev HEROIC-INSPIRATION-TAM: kâğıttaki hak (bir seferde en çok bir). */}
             {m.heroic && <p className="sheet-sub" title={t().player.heroicTip}>{t().player.heroic}</p>}
+            {/* Görev KADRO-YEDEK: ölü karakterin kâğıdı. */}
+            {props.c.status?.dead && <p className="sheet-warn">{olumMetni(props.c.status.olum)}</p>}
             {m.missing.length > 0 && <p className="sheet-warn">{S.missing}: {m.missing.join(', ')}</p>}
           </div>
         </header>

@@ -4,6 +4,7 @@
  */
 import { kabukIzi } from './elmasKabuk';
 import { omegaYzOn } from './omegaYzSurum';
+import { s178On } from './s178Surum';
 import { s161On } from './s161Surum';
 import { yzBagisikOn } from './yzBagisikSurum';
 import { duvarIzi } from './duvarIzi176';
@@ -1630,7 +1631,10 @@ function applyRaw(state: BattleState, event: BattleEvent): BattleState {
       });
     }
     case 'concentration_started': {
-      const next = endConcentration(state, event.actorId);
+      // Görev KONS-YENIDEN (178+): `executeCast` aynı büyünün öncekini baştan bitirir; o yoldan geçmeyen yeniden kurmada (saklı büyü, paket
+      // özelliği) eski alan burada budanır. Bağ yalnız ada baktığı için yeni konsantrasyon yazılmadan önce (177 ve altı: eski alan kalır).
+      const ended = endConcentration(state, event.actorId);
+      const next = s178On(state) && state.combatants[event.actorId]?.concentration?.spell === event.spell ? pruneZones(ended) : ended;
       return withCombatant(next, event.actorId, {
         concentration: {
           spell: event.spell, slotLevel: event.slotLevel, turn: event.turn,

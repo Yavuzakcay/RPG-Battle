@@ -315,6 +315,10 @@ export const TR_EXTRA = {
     mapInfo: {
       // Klasik ve sefer haritaları: görünen ad ve kısa açıklama (Dungeondex canavar ortamı ve seçici aynı tablodan).
       'bataklik': { name: 'Bataklık', desc: 'Dört sağlam ada, aralarında kütük köprüler; sazlık ve kökler zorlu zemin, siper ve saklanma yeri.' },
+      'col': { name: 'Çöl', desc: 'Kum tepeleri ve kayalar arasında açık arazi.' },
+      'col-ejder-mezari': { name: 'Ejder Mezarı', desc: 'Dev ejderha kemiklerinin yattığı açık çöl; Gargantuan yaratıklara yer var.' },
+      'orman-aciklik': { name: 'Kadim Açıklık', desc: 'Yaşlı ağaçların çevrelediği geniş orman açıklığı; Gargantuan yaratıklara yer var.' },
+      'derinlikler-buyuk-magara': { name: 'Büyük Mağara', desc: 'Karanlık, 60 ft tavanlı geniş mağara; Gargantuan yaratıklara yer var.' },
       'dag': { name: 'Dağ', desc: 'İki plato arasında kayalık bir zirve ve yamaçları; plato önündeki kayalık geçilmez.' },
       'ada': { name: 'Ada', desc: 'İki kayalık kıyı arasında sığ su ve uzakta derin deniz.' },
       'gemi': { name: 'Güverte', desc: 'Kıçtan başa uzanan güverte; güverteden itilen ya da düşen denize girer.' },
@@ -427,6 +431,26 @@ export const TR_EXTRA = {
     tierNames: { ufak: 'Giriş Seviye', orta: 'Orta', guclu: 'Güçlü', boss: 'Boss', efsanevi: 'Efsanevi' } as Record<string, string>,
   },
   /** Görev MC2/MC3: çoklu sınıf oluşturucu sorunları (SRD 5.2.1 s. 24–26; yalnız tembel `rules/mcImpl.ts` okur, `IMc()`). */
+  /** Görev YOLDAS-SAVAS: karakterin yoldaşları (kart, Game Master kurulumu, savaş). */
+  yoldas: {
+    fold: (n: number, giden: string | null): string => `Yoldaşlarım${n ? ` (${n})` : ''}${giden ? ` · savaşa: ${giden}` : ''}`,
+    gmTitle: 'Yoldaşlar', gmHelp: 'Yoldaş partide ayrı savaşçıdır, parti sınırına sayılmaz ve sahibinin oyuncusu yönetir. Odadaki oyunculara yoldaşı yalnız Game Master verir ya da alır.',
+    help: 'Savaşa bir yoldaş götürebilirsin. Canı ve durumu savaşlar arasında kalır; uzun dinlenme doldurur.',
+    bos: 'Henüz yoldaş yok.', gider: 'Savaşa gelir', gitmez: 'Savaşa yoldaş götürme',
+    turler: { hepsi: 'Hepsi', hayvan: 'Hayvan', fuzyon: 'Füzyon', tas: 'Taş ejderha', dost: 'Yalnız dost' } as Record<string, string>,
+    cr: (cr: string): string => `CR ${cr}`, can: (hp: number, max: number): string => `HP ${hp}/${max}`, bitkinlik: (n: number): string => `Bitkinlik ${n}`, hak: 'günlük hakları eksik',
+    ekle: 'Ekle', ekleBaslik: 'Yoldaş ekle', ara: 'Yoldaş ara', sonucYok: 'Uyan yoldaş yok.', daha: (n: number): string => `${n} yoldaş daha var: ara ya da tür seç.`,
+    ad: (kim: string): string => `${kim}: ad`, cikar: 'Çıkar', cikarOnay: 'Evet, çıkar', getir: 'Geri getir', getirTip: '1 HP ile döner.',
+    oda: (rooms: string): string => `Odadayken yoldaşı yalnız Game Master verir ya da alır (${rooms}).`,
+    sifir: '0 HP: savaşa girmeden önce uzun dinlenmeli.', kayitYok: 'Bu yoldaşın canavar kaydı yok; savaşa girmez.', savas: 'Savaş sürerken yoldaş değişmez.',
+    guclu: (ad: string, cr: string, sahip: string, seviye: number): string => `Güçlü yoldaş: ${ad} (CR ${cr}), ${sahip} ${seviye}. seviye. Savaş çok kolaylaşabilir.`,
+    guc: {
+      gamma: (n: string): string => `savaş başında partide herkese ${n} geçici can`, sigma: (n: string): string => `kazanılan savaşın sonunda partide herkese ${n} iyileştirme`,
+      alpha: 'savaş boyunca parti su solur, yüzer ve sudaki kontrolleri avantajla atar', omega: '30 ft yakınında partiye zorlu arazi yok; gizli nesneleri bulmak kolaylaşır',
+      delta: 'dinlenmede Exhaustion 1 fazla azalır',
+    },
+    sahibi: (kim: string): string => `${kim} adlı karakterin yoldaşı`,
+  },
   mcIssues: {
     mcTooMany: (max: number, n: number) => `En çok ${max} sınıf olabilir (${n} seçili).`,
     mcDuplicate: (cls: string) => `${cls} iki kez seçilmiş.`,
@@ -635,7 +659,7 @@ export const TR_EXTRA = {
     attacks: 'Silahlar', atk: 'Saldırı', dmg: 'Hasar', features: 'Özellikler', spells: 'Büyüler', cantrips: 'Cantrip', slots: 'Slotlar', spellDc: 'Büyü DC', spellAtk: 'Büyü saldırısı',
     gear: 'Donanım', carry: (w: number, cap: number): string => `Yük ${w} / ${cap} lb`, alignment: 'Alignment', story: 'Hikâye', missing: 'İçerik eksik', ft: 'ft', expertise: 'uzmanlık', prof: 'yeterli',
     trOnly: 'Açıklama yalnızca Türkçe.', fileName: (n: string): string => `${n || 'karakter'}.json`,
-    importTitle: 'Karakter içe aktar', importCopy: 'Kopya olarak ekle', importFull: (max: number): string => `Parti dolu (en çok ${max} karakter).`,
+    importTitle: 'Karakter içe aktar', importCopy: 'Kopya olarak ekle', importFull: (max: number): string => `Karakter listesi dolu (en çok ${max}).`,
     importErrors: { json: 'Dosya okunamadı: geçerli bir JSON değil.', format: 'Bu bir karakter dosyası değil.', version: 'Dosya sürümü desteklenmiyor.', fields: 'Karakter verisi eksik ya da bozuk.' } as Record<string, string>,
     importOk: (name: string): string => `${name} eklendi.`, depends: 'Not: alt sınıf ya da dış içerik yüklü değilse karakterde "içerik eksik" görünür.',
   },
@@ -753,7 +777,7 @@ export const TR_EXTRA = {
     fieldNames: {
       'sheet.name': 'ad', status: 'HP ve kaynaklar', 'status.hp': 'HP', 'status.hitDiceSpent': 'HP zarları', 'status.resources': 'kaynaklar', 'status.slots': 'büyü yuvaları', hizalanma: 'Alignment', levelLog: 'seviye geçmişi',
       'sheet.classes': 'sınıflar', 'sheet.subclassId': 'alt sınıf', 'sheet.baseScores': 'yetenek puanları', 'sheet.itemNames': 'eşya', 'sheet.armorName': 'zırh', 'sheet.shield': 'kalkan', 'sheet.spellNames': 'büyüler', 'sheet.spellbook': 'büyü kitabı',
-      'sheet.avatar': 'jeton', hikaye: 'hikâye', zar: 'zar', classSkills: 'beceriler', otherSkills: 'beceriler',
+      'sheet.avatar': 'jeton', yoldaslar: 'yoldaşlar', yoldasSecili: 'savaşa giden yoldaş', hikaye: 'hikâye', zar: 'zar', classSkills: 'beceriler', otherSkills: 'beceriler',
     } as Record<string, string>,
     editCopy: 'Düzenle', edited: (name: string): string => `${name}: değişiklik oyuncuya gitti.`,
     editLocked: 'Savaş sürerken karakter kâğıdı kilitli.',

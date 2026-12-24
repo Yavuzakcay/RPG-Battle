@@ -2,6 +2,59 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## YOLDAS-SAVAS: karakterin yoldaşı savaşa girer (2026-12-24; kural sürümü 179, kayıt ve oda protokolü sürümü değişmedi)
+
+- **Kimler** (kullanıcı kararı): bütün hayvanlar (90 SRD Beast), bütün füzyonlar (50: 46 füzyon hayvan ve seçicide Füzyon sayılan 4 yeni yaratık), taş ejderhaların beş hattı dört evresiyle (20) ve yalnız dost iki
+  Dragon of Hexonia. Canavar verisi aynı, denge ayarı yok.
+- **Sahiplik karakterin kaydında**, sayı sınırı yok; savaşa karakter başına bir yoldaş gider. Odadayken yalnız Game Master verir, alır ve geri getirir; oyuncu adını ve hangisinin geleceğini seçebilir.
+- **Ayrı savaşçı, çağrı değil:** kendi inisiyatifi var, 6 kişilik sınıra sayılmaz, sahibinin oyuncusu yönetir. 0 HP'de karakter gibi ölüm kurtarması atar ve ayaktayken tarafını yenilmekten korur (Claude'un yorumu).
+- **Savaşlar arası:** can, Exhaustion ve azalan günlük haklar kalır. Uzun dinlenme doldurur; kısa dinlenme can vermez, canavar verisinde Hit Dice yok. 0 HP'li yoldaş dinlenmeden savaşa girmez.
+- **Ölüm:** yoldaş kendi listesinde Ölü olur, neyin öldürdüğü yazar. Savaşta Revivify gibi büyülerle, savaş dışında "Geri getir" ile (1 HP) döner.
+- **Yoldaş güçleri yalnız yoldaşken** (`gemYoldas.ts` verisi): Gamma savaş başında partiye geçici can; Alfa savaş boyunca su soluma, yüzme ve suda avantaj (ejderha düşse de sürer); Omega ayaktayken 30 ft içinde partiye zorlu
+  arazi yok ve gizli nesnelerde pasif Algı +5; Sigma kazanılan savaşın sonunda iyileştirme (0 HP'dekini kaldırır, ölüyü diriltmez); Delta dinlenmede Exhaustion'ı bir fazla azaltır. Barış etkileri bağlanmadı (Serüven işi).
+- **Güçlü yoldaş uyarısı:** CR, sahibinin seviyesinin yarısını aşınca (Claude'un eşiği, `data/yoldas.json`). Yalnız Game Master ekranında, savaşı engellemez.
+- **Kapsam dışı:** Serüven ve Yolculuk savaşlarına yoldaş gitmez; oranın partisi kendi kaydından kurulur. 16 isimli Serüven hayvanı da bu işte yok.
+- **Ek düzeltme (önceden vardı):** yerel ağda oda onayı lobi ekranı hazır olmadan gelirse oyuncunun oturum anahtarı kaydedilmiyor, sayfa yenilenince oda onu geri almıyordu. Uçtan uca denemede çıktı.
+- **Regresyon:** yoldaşsız Çöl, Kale, Mağara, Orman savaşlarında 179 = 178 (5 ft ve 3 ft). 178'i aynı gün birleşen KONS-YENIDEN + ITME-DUVAR aldı, bu iş 179 oldu.
+- **Doğrulama:** eşitleme sonrası typecheck ve build temiz (ana parça 482,95 kB / 500), ilgili 210 test dosyası ve regresyon. Eşitlemeden önce `scripts/yoldas-e2e.mjs`, `kadro-e2e.mjs`, `hizalanma-duzenle-e2e.mjs`,
+  `check:harita` 166/166. `check:ses` atlandı (ilgisiz); tam `npm test` çalıştırılmadı.
+
+## KONS-YENIDEN: aynı konsantrasyon büyüsü yeniden yapılınca eskisi biter (2026-12-24; kural sürümü 178, kayıt sürümü 44 aynı)
+
+- **Hata:** konsantrasyon bağı yalnız büyünün adına bakıyordu. Aynı büyü yeniden yapılınca ad değişmediği için eski alan kalıyordu; Ice Devil'ın buz duvarları üst üste birikiyordu.
+- **Kural (SRD 5.2.1 s. 179):** konsantrasyon isteyen yeni bir büyüye başlandığı anda önceki biter. 178'den itibaren aynı büyüde de eski alan, süren etkiler ve çağrılar yeni büyü başlarken kalkar.
+- **Kapsam (Claude):** yalnız alan istenmişti; etkiler ve çağrılar aynı nedenden kaldığı için onlar da bitiyor. Örneğin Flaming Sphere yeniden yapılınca eski küre yeri dolu saydırmıyor.
+- **Öncekini bitirmeyenler:** konsantrasyonsuz paket yapımı ve büyüyü saklama. Saklı büyü salınınca eski alan yine kalkar.
+- **Test:** alan kuran bütün konsantrasyon büyüleri veriden gelir ve iki kez yapılır; sonuç, arada konsantrasyonu bitirip yapmakla aynı olmalı. Yeni eklenen büyü kendiliğinden denenir. Ice Devil'ın Ice Wall yeteneği ayrıca denenir (`src/battle/konsYeniden178.test.ts`).
+- **Ölçüm** (`harita/belgeler/DENGE.md`, 100 savaş, ayar yok): Atalet'te bitmeyen savaş 14 → 1, parti galibiyeti %23 → %24; hedef %5–15, ayar bekliyor. Fettan %12, 177 ile aynı.
+
+## ITME-DUVAR: Shove ve Grapple aradaki duvarı denetler (2026-12-24; kural sürümü 178, kayıt sürümü 44 aynı)
+
+- **Hata:** 3 ft ızgarada gövdeler birkaç altıgen kapladığı için aralarından büyü duvarı geçebiliyor. Yakın dövüş saldırısı reddedilirken itme, yere düşürme ve yakalama geçiyordu.
+- **Karar:** itme ve yakalama, yakın dövüş saldırısıyla aynı ölçüyü kullanır: arada tam siper ya da büyü duvarı varsa reddedilir ("… itilemez / yakalanamaz: arada … var."). Ortak yardımcı `cover.ts` `barrierBetween`, tek kapı `forced.ts` `duvarArada`. Yakalama kullanıcı isteğiyle aynı sürüme eklendi (2026-12-24).
+- **Test** (`src/battle/itmeDuvar178.test.ts`): değen bütün konumlarda, büyü duvarı ve zemin duvarıyla, vuruş, itme ve yakalama aynı kararı verir. Yapay zekâ Grapple komutunu kullanmadığı için denge ölçümü değişmez.
+- **Sürüm:** KONS-YENIDEN ile tek sabit, `src/battle/s178Surum.ts`. 177 ve altı aynen; Çöl, Kale, Mağara, Orman'da 178 = 177 (5 ft ve 3 ft).
+
+## SES-ISINMA: check:ses'te ısınma sayfası (2026-12-24; yalnız kontrol betiği)
+
+- `check:harita` gibi önce sayılmayan bir ısınma sayfası açılır, ilk sayfa açılışlarının sınırı 90 sn'dir. Ses kontrollerinin kendi süreleri değişmedi. Önbellek silinmiş hâlde 15/15, 84 sn.
+
+**Doğrulama (üç iş):** typecheck ve build temiz (ana parça 477,53 kB / 500); ilgili 201 dosya, 3844 test; regresyon ve sürüm testleri 9 dosya, 99 test; yakalama eki ve #234 eşitlemesinden sonra 74 dosya, 1203 test; `check:ses` 15/15; `check:harita` atlandı (ilgisiz).
+## KADRO-YEDEK: karakter kadrosu Aktif / Yedek / Ölü (2026-12-24; kural, kayıt ve oda protokolü sürümü değişmedi)
+
+- **Sınır** (kullanıcı kararı): Aktif en çok 6, toplam kayıt en çok 30. Yedek ve Ölü 6'ya sayılmaz. Kadro doluyken oluşturulan ya da içe aktarılan karakter Yedek'e yazılır.
+- **Tek ölüm kaynağı** kâğıttaki `dead`; Yedek ayrı bir işaret. İşareti olmayan eski kayıt Aktif, ölü olan eski kayıt Ölü sekmesinde ("nasıl öldüğü bilinmiyor").
+- **Ölüm kaydı:** savaş günlüğünden tarih, harita, tur, öldüren ve kullandığı eylem. Moral ölümü ve Serüven/Yolculuk ölümü ayrı yazılır. Ölü kâğıt salt okunur: düzenleme, not ve dinlenme yok; silme onaylı.
+- **Geri dönüş** her yoldan Yedek'e. "Geri getir" 1 HP verir (SRD'nin en küçük diriltmesi; Moral kuralı kapsamındaysa Moral 1). Eski "Diriltildi say" düğmesi karakteri tam dinlenmiş sayıyordu, kalktı.
+- **Savaş kilidi:** bitmemiş kayıtlı savaş varken durum değişmez. Kayıtlı savaşı artık oynamayacak oyuncu kilitli kalmasın diye listede onaylı "Kayıtlı savaşı bırak" var.
+- **Odada** yalnız Game Master (kurulumda "Kadro" katı); kilit Alignment ile aynı üyeliğe bağlı. Oda son durumu kendi defterinde tutar: başka odada diriltilen karakter ilk odada Ölü kalır.
+- **Aktif taşarsa** (Game Master odada yedinciyi kadroya aldı): yeni Aktif olan kalır, oyuncunun listesinin sonundaki odasız Aktif karakter Yedek'e geçer ve bildirilir. Odadaki karaktere dokunulmaz.
+- **Partiye yalnız Aktif girer** (Hızlı savaş, oda, Yolculuk, Serüven). Oyuncu Yedek ya da Ölü karakterini de odaya gönderebilir; Game Master oradan yönetir. Yedek düzenlenir ve dinlenir; "Herkes dinlensin" yalnız Aktif.
+- **Serüven ve Yolculuk'tan** kadroya yalnız ölüm ve diriliş geçer; HP, seviye ve eşya bugünkü gibi yolculuk kaydında kalır.
+- **Ek:** metin tablosunda adı olmayan dört haritaya (Çöl, Ejder Mezarı, Kadim Açıklık, Büyük Mağara) iki dilde ad ve kısa açıklama yazıldı; ölüm satırı ve seçici kullanıyor.
+- Test güncellemesi: `ck1.test.tsx` içe aktarmanın 6 kayıtta dolmasını bekliyordu; istenen sınır 30.
+- **Doğrulama:** typecheck ve build temiz (ana parça 477,53 kB); dokunulan ve ilgili 494 test, `scripts/kadro-e2e.mjs`, `check:harita` 166/166. `check:ses` atlandı (ilgisiz); tam `npm test` çalıştırılmadı.
+
 ## OZGUR-UYE: ayakta ve özgür üyesi kalmayan taraf yenilir (2026-12-23; kural sürümü 177, kayıt sürümü 44 aynı)
 
 - **Kullanıcı kararı değişti:** TARAF-KILIDI'nin (175) ek kurtarması kalktı, savaş biter. Gerekçe: büyülenen son üye kurtaramadığı her tur hasar alacaktı; karşı taraf ona saldırmıyor ve savaş yalnız uzuyor.
@@ -24,6 +77,7 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Kurtarmayı bu tur kaçırmış saldıran** aynı korunana hasarsız büyü yapabilir.
 - **Sürüm numarası:** 176 Malek işine ayrılmış, bu yüzden 177. 176 ve altı aynen; Çöl, Kale, Mağara, Orman'da 160–175 imzaları (5 ft ve 3 ft, 128 imza) altınla aynı.
 - **Ölçüm:** sıradan 60 savaşın 60'ı 175 ile aynı; Fettan 30 savaşta fark yok (parti 10, bitmeyen 0).
+
 ## HIZALANMA-DUZENLE: Alignment kilidi oda üyeliğine bağlı (2026-12-24; oda protokolü 7 → 8, kural ve kayıt sürümü değişmedi)
 
 - **Kilit bağlantıya değil üyeliğe bağlı** (kullanıcı kararı): karakter odaya gönderilince üye olur, oyuncu Alignment'ı değiştiremez. Bağlantıyı kesmek, uygulamayı kapatmak, "Geri al", odanın kapanması kilidi

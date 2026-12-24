@@ -51,7 +51,7 @@ export interface OzetUye { istemciId: string; ad: string; bagli: boolean; kopyal
 /** Süren savaştaki savaşçısı (yoksa null; kurulumda ve bitmiş savaşta kopya geçerli): parti tarafında, sivil değil, sahibi bu karakter. */
 export function karakterSavascisi(state: BattleState | null | undefined, karakterId: string): Combatant | null {
   if (!state || state.status !== 'active') return null;
-  return Object.values(state.combatants).find((c) => c.side === 'party' && !c.civilian && c.ownerId === karakterId) ?? null;
+  return Object.values(state.combatants).find((c) => c.side === 'party' && !c.civilian && !c.yoldas && c.ownerId === karakterId) ?? null;
 }
 
 const yuvaListesi = (kalan: readonly number[], enCok: readonly number[]): OzetYuva[] =>

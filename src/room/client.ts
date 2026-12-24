@@ -11,6 +11,7 @@ import type { BattleEvent, BattleState, Command } from '../battle/types';
 import type { DiceRequest } from '../rules/dice';
 import type { ReactionAnswer, ReactionRequest } from '../rules/reactionChoice';
 import type { SavedCharacter } from '../rules/builder';
+import { kadroYaz } from '../rules/kadro';
 import { uyelikYaz } from '../rules/odaUyeligi';
 import { kanonikJson, ozet } from './hash';
 import type { OzelKayit } from './host';
@@ -92,6 +93,8 @@ export class OdaIstemci {
   readonly istemciId: string;
   anahtar: string | undefined;
   rol: Rol | null = null;
+  /** Katılımın son yanıtı: aktarıcı çok hızlıysa ekran abone olmadan gelir, ekran abone olunca buradan okur. */
+  sonGiris: Extract<IstemciOlayi, { tur: 'kabul' | 'red' | 'onay_bekle' }> | null = null;
   oda: OdaOzeti | null = null;
   /** Görev ODA-8f: oda bir kampanyaya bağlıysa kimliği (host `kampanya_sor` yolladı). */
   kampanyaId: string | null = null;
@@ -173,8 +176,9 @@ export class OdaIstemci {
   karakterDegistir(ch: SavedCharacter): boolean {
     const k = this.kopyalar.get(ch.id);
     if (!k) return false;
-    // Üyelikleri yalnız host verir; öbür odaların üyelikleri de bu odaya gitmez.
-    const yama = karakterFarki(uyelikYaz(k.kopya, []), uyelikYaz(ch, []));
+    // Üyelikleri ve kadro durumunu yalnız host verir; öbür odaların üyelikleri de bu odaya gitmez.
+    const duz = (c: SavedCharacter) => uyelikYaz(kadroYaz(c, false), []);
+    const yama = karakterFarki(duz(k.kopya), duz(ch));
     if (!yama.length) return false;
     this.gonderilen.set(ch.id, kanonikJson(ch));
     this.gonder({ t: 'karakter_degistir', karakterId: ch.id, tabanRev: k.rev, yama });
@@ -287,6 +291,7 @@ export class OdaIstemci {
   // ---- iç ----
 
   private gonder(m: IstemciMesaji): void { this.s.transport.gonder(m); }
+  private girisYaniti(o: NonNullable<OdaIstemci['sonGiris']>): void { this.sonGiris = o; this.ol.yay(o); }
 
   private yakalaBir(sonSeq: number): void {
     if (this.bekleyen === sonSeq) return;
@@ -303,10 +308,10 @@ export class OdaIstemci {
         if (this.sis) { this.sis = null; this.ol.yay({ tur: 'sis' }); }
         // Görev ODA-8e: çizgiler de (kopukken silinmiş olabilir).
         if (this.cizgiler.length) { this.cizgiler = []; this.ol.yay({ tur: 'cizim' }); }
-        this.ol.yay({ tur: 'kabul', anahtar: m.anahtar, rol: m.rol });
+        this.girisYaniti({ tur: 'kabul', anahtar: m.anahtar, rol: m.rol });
         return;
-      case 'red': this.ol.yay({ tur: 'red', neden: m.neden, ...(m.ayrinti ? { ayrinti: m.ayrinti } : {}), ...(m.bitenler ? { bitenler: m.bitenler } : {}) }); return;
-      case 'onay_bekle': this.ol.yay({ tur: 'onay_bekle' }); return;
+      case 'red': this.girisYaniti({ tur: 'red', neden: m.neden, ...(m.ayrinti ? { ayrinti: m.ayrinti } : {}), ...(m.bitenler ? { bitenler: m.bitenler } : {}) }); return;
+      case 'onay_bekle': this.girisYaniti({ tur: 'onay_bekle' }); return;
       case 'kampanya_sor': {
         // Görev ODA-8f: aynı `katil` bu kampanyanın kanıtıyla yeniden (sırrın kendisi değil: cihaz sırrından türetilen kampanya sırrı).
         this.kampanyaId = m.kampanyaId;

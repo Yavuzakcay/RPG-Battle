@@ -12,6 +12,7 @@ import { statusBlock } from '../app/partyStatus';
 import { fullStatus } from '../rules/characterRest';
 import { MAX_PARTY } from '../app/limits';
 import type { SavedCharacter } from '../rules/builder';
+import { aktifMi } from '../rules/kadro';
 import type { BattleState } from '../battle';
 import type { Session } from '../ui/session';
 import { getLang, t } from '../i18n';
@@ -31,6 +32,8 @@ export function JourneyScreen(props: {
   result?: BattleState | null; onResultUsed?: () => void;
   /** Kuyruk 18 V4: Game Master'ın "Sefer" listesinden gelince başlangıç formunda seçili sefer (kimlik). */
   preset?: string;
+  /** Görev KADRO-YEDEK: her komuttan sonra parti (önce, sonra): ölen ve dirilen üye kadroya. */
+  onParti?: (once: JourneyState['party'], sonra: JourneyState['party']) => void;
 }) {
   const J = t().journey;
   const en = getLang() === 'en';
@@ -44,6 +47,7 @@ export function JourneyScreen(props: {
     if (!r.ok) { setError(r.error); return false; }
     const next = cmd.type === 'start' ? r.events : [...events, ...r.events];
     setEvents(next); setState(r.state); setError(null); saveJourney(next);
+    if (state && cmd.type !== 'start') props.onParti?.(state.party, r.state.party);
     return true;
   };
   // Biten savaştan dönüş: sonuç yolculuğa bir kez yazılır.
@@ -57,7 +61,7 @@ export function JourneyScreen(props: {
   const head = (
     <header><h1>{J.title}</h1><button className="ghost" onClick={props.onBack}>{t().common.home}</button></header>
   );
-  if (!state) return <div className="menu-screen"><main className="app journey">{head}<StartForm characters={props.characters} onStart={run} error={error} {...(props.preset ? { preset: props.preset } : {})} /></main></div>;
+  if (!state) return <div className="menu-screen"><main className="app journey">{head}<StartForm characters={props.characters.filter(aktifMi)} onStart={run} error={error} {...(props.preset ? { preset: props.preset } : {})} /></main></div>;
   const stop = currentStop(state);
   const seferId = seferOfRoute(state.route);
   const sefer = seferId ? seferById(seferId) : undefined;

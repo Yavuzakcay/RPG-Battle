@@ -13,6 +13,7 @@ import { gemTamMonster } from './gemTamEski';
 import { gemTam2Monster } from './gemTam2Core';
 import { gemTam3Monster } from './gemTam3Core';
 import { withSakatlikMarks } from './sakatlik';
+import { yoldaslariBaslat } from './yoldasHak';
 import { familySpellWeapon, socketParts, weaponSocketHits } from '../rules/sockets';
 import { BOSS_ESYA113_VERSION } from './bossEsya113Surum';
 import { MORA_DENGE_VERSION } from './moraDengeSurum';
@@ -1195,7 +1196,8 @@ export function startBattle(
   const final = m83 || g96 ? { ...built, combatants: Object.fromEntries(Object.entries(built.combatants).map(([k, c]) => [k, { ...c, ...(m83 ? { srd83: true as const } : {}), ...(g96 ? { srd96: true as const } : {}), ...(t99 ? { te99: true as const } : {}),
     ...(h112 && c.raceId && !c.monsterId && !c.summon && !c.civilian ? { hi112: true as const } : {}) }])) } : built;
   // Görev SAKATLIK-S1 (111+, ev kuralı `sakatlik`): parti kâğıtlarına sakatlanabilir işareti (kapalıyken durum aynen).
-  const marked = withSakatlikMarks(final);
+  // Görev YOLDAS-SAVAS: yoldaşın kayıtlı kalan hakları (kurulum hakları doldurduktan sonra).
+  const marked = yoldaslariBaslat(withSakatlikMarks(final));
   return { state: marked, events: [{ type: 'battle_started', state: marked }] };
 }
 
