@@ -5,6 +5,7 @@
  */
 import { useEffect, useState } from 'react';
 import type { WingSlotData } from './lineageLook';
+import { sessizce } from '../app/parcaYukle';
 
 export interface WingTable { klasor: string; slotlar: Record<string, WingSlotData>; /** CELESTIAL-KANAT-IYILESME: uyanış → uçuşun iyileştiği seviye (`data/celestial.json` `ucus.seviyeEsigi`). */ iyilesmeEsigi: Record<string, number> }
 export interface WingRootTable { sinif: Record<string, number[]>; jeton: Record<string, number[]> }
@@ -21,7 +22,7 @@ const listeners = new Set<() => void>();
 export const wingDataLoaded = (): boolean => loaded;
 
 export function loadWingData(): Promise<void> {
-  loading ??= Promise.all([import('../../data/kanat-esleme.json'), import('../../data/dragonborn-kanat-kok.json'), import('../../data/celestial.json')]).then(([k, r, c]) => {
+  loading ??= sessizce(() => Promise.all([import('../../data/kanat-esleme.json'), import('../../data/dragonborn-kanat-kok.json'), import('../../data/celestial.json')])).then(([k, r, c]) => {
     if (loaded) return;
     const w = k.default as unknown as WingTable, kr = r.default as unknown as WingRootTable;
     // Aynı nesneler (kopya değil): testler veri modülünü geçici olarak değiştirebilir.
@@ -34,6 +35,8 @@ export function loadWingData(): Promise<void> {
     loaded = true;
     for (const f of listeners) f();
   });
+  // Görev SAGLAMLIK: inmediyse sonraki ekran yeniden dener.
+  loading.catch(() => { loading = null; });
   return loading;
 }
 

@@ -5,7 +5,7 @@
  * ekranlara bağlanacak.
  */
 import { sheetClassLevel } from '../ui/classLabel';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useGeri } from '../app/geriTusu';
 import { t, getLang } from '../i18n';
 import { classes } from '../data';
@@ -31,6 +31,7 @@ import type { Session } from '../ui/session';
 import type { GoalsDraft } from '../oda/hedef';
 import type { SessionWatch } from '../ui/session';
 import { OdaCevrimiciPanel, OdaKodlaKatil } from './OdaLobi';
+import { kurtarmaKaynagi } from '../app/kurtarma';
 
 /** Yeni odanın kuralları: cihazın o anki genel değerlerinin kopyası (oda kaydı kendi kopyasını taşır); Alignment açık başlar (ALIGNMENT-HER-ZAMAN-ACIK). */
 export function globalRules(): OdaKurallar {
@@ -143,6 +144,8 @@ export function OdaKur(props: {
   const O = t().oda, C = t().common;
   const [rooms, commit] = useRooms();
   const [sel, setSel] = useState<string | null>(props.roomId ?? null);
+  // Görev SAGLAMLIK: sayfa yenilenirse açık odaya dönülür.
+  useEffect(() => kurtarmaKaynagi('oda', () => ({ roomId: sel ?? undefined })), [sel]);
   const [name, setName] = useState('');
   const [gm, setGm] = useState('');
   const [rename, setRename] = useState<string | null>(null);
@@ -247,7 +250,8 @@ function RulesReadOnly(props: { rules: OdaKurallar }) {
 /** Odaya katıl: oda seç, kendi karakterini seç ("Hazır"); oda kuralları yalnız okunur. */
 export function OdaKatil(props: { characters: SavedCharacter[]; onBack: () => void; roomId?: string; /** Odanın kurallarıyla karakter oluşturucuyu aç. */ onBuild?: (roomId: string, overlay: RoomOverlay) => void;
   /** Görev ODA-1: çevrimiçi odada savaşı izle (salt izleme oturumu). */ onWatch?: (w: SessionWatch) => void;
-  /** Görev ODA-4: çevrimiçi savaşın sonucunu karakter deposuna yaz. */ onCharacters?: (list: SavedCharacter[]) => void }) {
+  /** Görev ODA-4: çevrimiçi savaşın sonucunu karakter deposuna yaz. */ onCharacters?: (list: SavedCharacter[]) => void;
+  /** Görev SAGLAMLIK: sayfa yenilenmeden önce bağlı olunan çevrimiçi oda. */ katil?: { kod: string; ad: string } }) {
   const O = t().oda, C = t().common;
   const [rooms, commit] = useRooms();
   const [sel, setSel] = useState<string | null>(props.roomId ?? null);
@@ -264,7 +268,7 @@ export function OdaKatil(props: { characters: SavedCharacter[]; onBack: () => vo
       <main className="app">
         <header><h1>{O.joinTitle}</h1>
           <button className="ghost" onClick={room ? () => setSel(null) : props.onBack}>{room ? O.back : C.home}</button></header>
-        {!room && props.onWatch && <OdaKodlaKatil characters={valid} allCharacters={props.characters} onWatch={props.onWatch} {...(props.onCharacters ? { onCharacters: props.onCharacters } : {})} />}
+        {!room && props.onWatch && <OdaKodlaKatil characters={valid} allCharacters={props.characters} onWatch={props.onWatch} {...(props.katil ? { otomatik: props.katil } : {})} {...(props.onCharacters ? { onCharacters: props.onCharacters } : {})} />}
         {!room && (
           <section className="panel">
             <h2>{O.joinPick}</h2>

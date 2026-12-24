@@ -1,18 +1,31 @@
 /**
- * Görev ODA-1 (O1): katılımda sürüm el sıkışması (Karar 3). Host aynı protokolü, aynı build'i ve aynı kural sürümünü
- * ister; biri farklıysa `red{neden:'surum'}` (istemci "sayfayı yenile" der). Görev ODA-3 (madde 4): dış içerik özeti
- * kalktı: paketler oyuna gömülü, aynı build aynı içerik demek (GM cihazında eksik paket yolu yok).
+ * Görev ODA-1 (O1): katılımda sürüm el sıkışması (Karar 3). Host aynı protokolü, aynı kural sürümünü ve aynı savaş motorunu ister;
+ * biri farklıysa `red{neden:'surum'}`. Görev SAGLAMLIK: derleme kimliği yerine motorun ve kural verisinin derlemede hesaplanan
+ * özeti (`__MOTOR_OZETI__`, scripts/lib/motor-ozeti.mjs) karşılaştırılır: yalnız arayüzü değişen yayın odayı ayırmaz. Ret, iki
+ * sayfadan hangisinin eski olduğunu da söyler. Savaş sürerken durum özeti (`ozet`) denetimi ve tam anlık yolu aynen durur.
  */
 import { defaultRuleVersion } from '../battle/create';
+import { MOTOR_OZETI, YAPI, YAPI_ZAMANI } from '../app/yapi';
 import { ODA_PROTOKOL, type SurumBilgisi } from './protocol';
 
-export const buildKimligi = (): string => (typeof __APP_BUILD__ === 'string' ? __APP_BUILD__ : 'bilinmiyor');
+export const yerelSurum = (): SurumBilgisi => ({ protokol: ODA_PROTOKOL, uygulama: YAPI, kuralSurumu: defaultRuleVersion(), motor: MOTOR_OZETI, zaman: YAPI_ZAMANI });
 
-export const yerelSurum = (): SurumBilgisi => ({ protokol: ODA_PROTOKOL, uygulama: buildKimligi(), kuralSurumu: defaultRuleVersion() });
-
-export type SurumAlani = 'protokol' | 'uygulama' | 'kuralSurumu';
-/** İlk farklı alan; eşitse null. */
+export type SurumAlani = 'protokol' | 'uygulama' | 'kuralSurumu' | 'motor';
+/** İlk farklı alan; eşitse null. Motor özeti göndermeyen (daha eski) sayfayla derleme kimliği karşılaştırılır. */
 export function surumUyusmazligi(host: SurumBilgisi, istemci: SurumBilgisi): SurumAlani | null {
-  for (const k of ['protokol', 'uygulama', 'kuralSurumu'] as const) if (host[k] !== istemci[k]) return k;
+  const motor = host.motor && istemci.motor ? 'motor' : 'uygulama';
+  for (const k of ['protokol', motor, 'kuralSurumu'] as const) if (host[k] !== istemci[k]) return k;
   return null;
+}
+
+/** Hangi sayfa eski: `host` (Game Master'ınki) ya da `istemci` (oyuncununki); anlaşılamıyorsa `belirsiz`. */
+export type EskiSayfa = 'host' | 'istemci' | 'belirsiz';
+export function eskiSayfa(host: SurumBilgisi, istemci: SurumBilgisi): EskiSayfa {
+  // Motor özeti göndermeyen sayfa bu denetimden önceki yayındandır.
+  if (!host.motor !== !istemci.motor) return host.motor ? 'istemci' : 'host';
+  for (const k of ['zaman', 'protokol', 'kuralSurumu'] as const) {
+    const h = host[k] ?? 0, i = istemci[k] ?? 0;
+    if (h && i && h !== i) return h < i ? 'host' : 'istemci';
+  }
+  return 'belirsiz';
 }

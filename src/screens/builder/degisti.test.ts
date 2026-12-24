@@ -18,6 +18,9 @@ describe('kaydedilmemiş değişiklik', () => {
     expect(degisti(c, { ...c, sheet: { ...c.sheet, spellNames: (c.sheet.spellNames ?? []).slice(1) } })).toBe(true);
     expect(degisti(c, { ...c, hikaye: { gecmisHikayesi: 'Köyünden kaçtı.' } })).toBe(true);
   });
+  it('sayfa yenilenince geri gelen taslak kaydedilmemiş sayılır (açılıştaki hâliyle aynı olsa da)', () => {
+    expect(degisti(c, structuredClone(c), true)).toBe(true);
+  });
   it('geri alınan değişiklik sayılmaz: alan sırası, boş alan ve boş hikâye', () => {
     const { name, ...kalan } = c.sheet;
     expect(degisti(c, { ...c, sheet: { ...kalan, name, lineageId: c.sheet.lineageId, feat: undefined } as never })).toBe(false);

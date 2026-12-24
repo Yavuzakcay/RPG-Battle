@@ -25,7 +25,7 @@ import { anahtarUret } from './code';
 import { kanonikJson, ozet } from './hash';
 import { karakterFarki, ucYonluBirlestir, yamaAlanlari, yamaUygula, type Yama } from './karakter';
 import { istemciMesajiMi, mesajMi, OZEL_MESAJ_AZAMI, type Asama, type HostMesaji, type IstemciMesaji, type OdaOzeti, type SurumBilgisi, type UyeKarari, type UyeOzeti } from './protocol';
-import { surumUyusmazligi } from './surum';
+import { eskiSayfa, surumUyusmazligi, type EskiSayfa } from './surum';
 import { gunlugeEkle, ZAR_CANLI_AZAMI, zarGorur, zarHizi, zarKaydiOlustur, type ZarGorunurluk, type ZarKaydi, type ZarRedNedeni } from './masa/zar';
 import { haritaAnahtari, haritaBoyutu, sisDegistir, sisGorunumu, sisKaydiMi, yeniSis, type SisKaydi } from './masa/sis';
 import { CIZGI_DAKIKADA, ISARET_SANIYEDE, cizgiEkle, cizgiGirdisiMi, cizgiSil, kovaGec, siraAnahtari, type Cizgi, type CizgiGirdisi, type CizimSilHedefi, type Isaret } from './masa/cizim';
@@ -81,7 +81,7 @@ export type HostOlayi =
   | { tur: 'uyeler' }
   | { tur: 'karakter_geldi'; istemciId: string; kopya: SavedCharacter }
   | { tur: 'karakter_gitti'; istemciId: string; karakterId: string }
-  | { tur: 'reddedildi'; istemciId: string; neden: string }
+  | { tur: 'reddedildi'; istemciId: string; neden: string; /** Görev SAGLAMLIK (`surum`): hangi sayfa eski. */ eski?: EskiSayfa }
   | { tur: 'istemler' }
   | { tur: 'yetkisiz'; istemciId: string; sayi: number }
   /** Görev ODA-4: üyenin bağlantısı ya da kararı değişti. */
@@ -1016,7 +1016,7 @@ export class OdaHost {
 
   private reddet(kime: string, m: HostMesaji & { t: 'red' }, bag?: string): void {
     this.gonder(m, kime, bag);
-    this.s.olay?.({ tur: 'reddedildi', istemciId: kime, neden: m.neden });
+    this.s.olay?.({ tur: 'reddedildi', istemciId: kime, neden: m.neden, ...(m.eski ? { eski: m.eski } : {}) });
   }
 
   private al(z: Zarf): void {
@@ -1120,7 +1120,7 @@ export class OdaHost {
   private katilim(kimden: string, m: IstemciMesaji & { t: 'katil' }, bag?: string, onaylandi = false, kanitli?: string | null): void {
     if (m.istemciId !== kimden) { this.bozuk++; return; }
     const fark = surumUyusmazligi(this.s.surum, m);
-    if (fark) { this.reddet(kimden, { t: 'red', neden: 'surum', ayrinti: fark }, bag); return; }
+    if (fark) { this.reddet(kimden, { t: 'red', neden: 'surum', ayrinti: fark, eski: eskiSayfa(this.s.surum, m) }, bag); return; }
     // HIZALANMA-DUZENLE: kopukken atılmış oyuncu önce bunu öğrenir (kilit açılır); isterse yeniden katılır.
     const nolar = new Set(m.uyelikler ?? []);
     const bitenler = this.defter.filter((x) => x.atildi && nolar.has(x.no)).map((x) => x.no);

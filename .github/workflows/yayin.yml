@@ -1,25 +1,39 @@
-# Görev YAYIN-OTO: birlesik'e her merge'te otomatik yayın.
+# Görev YAYIN-OTO + SAGLAMLIK: birlesik'e her merge deneme adresine, asıl siteye yalnız elle.
+#   birlesik'e merge              → https://deneme.<proje>.pages.dev (Pages dalı "deneme"; aktarıcıya dokunmaz)
+#   Actions'tan elle, hedef: asil → https://<proje>.pages.dev (GECE-TAM-TEST yeşil bitince; sınanan commit `commit` alanına)
 #   1) tür denetimi + derleme (başarısızsa hiçbir şey yayınlanmaz)
-#   2) oda aktarıcısı (oda-sunucu-cf, Cloudflare Worker) yalnız etkilendiyse ya da ODA_PROTOKOL değiştiyse: önce sunucu
-#   3) oyun: dist → Cloudflare Pages (dice-hex projesi, birlesik dalı = üretim)
+#   2) sitede duran son 24 saatin eski parçaları yeni yayına katılır (scripts/eski-parcalar.mjs)
+#   3) oda aktarıcısı (oda-sunucu-cf, Cloudflare Worker) yalnız asıl yayında ve yalnız etkilendiyse: önce sunucu
+#   4) oyun: dist → Cloudflare Pages
 # PR'lar yayınlamaz (pull_request tetiği yok). Sırlar yalnız GitHub'da ("yayin" ortamı): CLOUDFLARE_API_TOKEN,
-# CLOUDFLARE_ACCOUNT_ID. Kurulum adımları: oda-sunucu-cf/README.md §8. Kararlar: DECISIONS.md YAYIN-OTO.
+# CLOUDFLARE_ACCOUNT_ID. Kurulum ve elle yayın: oda-sunucu-cf/README.md §8. Kararlar: DECISIONS.md YAYIN-OTO, SAGLAMLIK.
 name: Yayın (birlesik → Cloudflare)
+# Asıl yayınların adı "Asıl yayın · <commit>": aktarıcı kararı son başarılı asıl yayını bu addan bulur.
+run-name: "${{ inputs.hedef == 'asil' && 'Asıl yayın' || 'Deneme yayını' }} · ${{ inputs.commit || github.sha }}"
 
 on:
   push:
     branches: [birlesik]
   workflow_dispatch:
     inputs:
+      hedef:
+        description: "Nereye: asil = oyuncuların sitesi, deneme = deneme adresi"
+        type: choice
+        options: [asil, deneme]
+        default: asil
+      commit:
+        description: "Yayınlanacak commit (40 hane, birlesik'te olmalı; boş = birlesik'in ucu)"
+        type: string
+        default: ""
       sunucu:
         description: "Oda aktarıcısını (Worker) değişmemiş olsa da yayınla"
         type: boolean
         default: false
 
-# Aynı anda tek yayın; çalışanı yarıda kesme (yarım yayın olmasın). Bekleyen eski çalıştırmanın yerini yenisi alır;
-# aktarıcı kararı "son başarılı yayından bu yana" baktığı için atlanan çalıştırmanın değişikliği kaybolmaz.
+# Hedef başına aynı anda tek yayın; çalışanı yarıda kesme (yarım yayın olmasın). Bekleyen eski çalıştırmanın yerini yenisi alır;
+# aktarıcı kararı "son başarılı asıl yayından bu yana" baktığı için atlanan çalıştırmanın değişikliği kaybolmaz.
 concurrency:
-  group: yayin-birlesik
+  group: yayin-${{ inputs.hedef == 'asil' && 'asil' || 'deneme' }}
   cancel-in-progress: false
 
 permissions:
@@ -35,15 +49,29 @@ jobs:
     timeout-minutes: 60
     environment:
       name: yayin
-      url: https://${{ vars.PAGES_PROJE || 'dice-hex' }}.pages.dev
+      url: https://${{ inputs.hedef != 'asil' && 'deneme.' || '' }}${{ vars.PAGES_PROJE || 'dice-hex' }}.pages.dev
     env:
+      HEDEF: ${{ inputs.hedef == 'asil' && 'asil' || 'deneme' }}
+      SITE: https://${{ inputs.hedef != 'asil' && 'deneme.' || '' }}${{ vars.PAGES_PROJE || 'dice-hex' }}.pages.dev
+      SURUM: ${{ inputs.commit || github.sha }}
       PAGES_PROJE: ${{ vars.PAGES_PROJE || 'dice-hex' }}
       WRANGLER_SEND_METRICS: "false"
       WRANGLER_HIDE_BANNER: "true"
     steps:
+      # Sırlar bu işte: yalnız birlesik'te bulunan bir commit derlenir.
+      - name: Commit birlesik'te mi?
+        if: inputs.commit != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! [[ "$SURUM" =~ ^[0-9a-f]{40}$ ]]; then echo "::error::commit 40 haneli tam özet olmalı"; exit 1; fi
+          durum=$(gh api "repos/${GITHUB_REPOSITORY}/compare/birlesik...${SURUM}?per_page=1" --jq .status)
+          if [ "$durum" != "identical" ] && [ "$durum" != "behind" ]; then echo "::error::$SURUM birlesik dalında değil ($durum)"; exit 1; fi
+
       - name: Depoyu al
         uses: actions/checkout@v4
         with:
+          ref: ${{ env.SURUM }}
           fetch-depth: 1
           persist-credentials: false
 
@@ -74,6 +102,10 @@ jobs:
           VITE_ODA_KOSULLAR: ${{ vars.VITE_ODA_KOSULLAR }}
         run: npm run build
 
+      # Açık sayfalar yayından sonra da kendi parçalarını indirebilsin; toplam 18 000 dosyayı geçmez.
+      - name: Son 24 saatin eski parçaları
+        run: node scripts/eski-parcalar.mjs --site "$SITE" --dist dist --saat 24 --en-cok 18000
+
       - name: Pages sınırları (en çok 20 000 dosya, dosya başına 25 MiB)
         run: |
           adet=$(find dist -type f | wc -l)
@@ -95,17 +127,23 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           ZORLA: ${{ github.event_name == 'workflow_dispatch' && inputs.sunucu }}
         run: |
-          # En son başarılı yayının commit'i (bu iş akışının birlesik'teki son başarılı çalıştırması).
-          once=$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/yayin.yml/runs?branch=birlesik&status=success&per_page=1" \
-            --jq '.workflow_runs[0].head_sha // empty' || true)
-          echo "son başarılı yayın: ${once:-yok}"
+          # En son başarılı ASIL yayının commit'i, çalıştırmanın adından (deneme yayınları aktarıcıya dokunmaz).
+          once=$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/yayin.yml/runs?branch=birlesik&event=workflow_dispatch&status=success&per_page=100" \
+            --jq '[.workflow_runs[].display_title | select(startswith("Asıl yayın")) | capture("(?<c>[0-9a-f]{40})").c][0] // empty' || true)
+          echo "son başarılı asıl yayın: ${once:-yok}"
           ek=()
           if [ "$ZORLA" = "true" ]; then ek+=(--zorla); fi
-          node scripts/yayin-degisim.mjs --once "$once" --sonra "$GITHUB_SHA" --girdiler "$RUNNER_TEMP/worker-meta.json" "${ek[@]}"
+          node scripts/yayin-degisim.mjs --once "$once" --sonra "$SURUM" --girdiler "$RUNNER_TEMP/worker-meta.json" "${ek[@]}"
+
+      # Aktarıcı tek: deneme yayını oyuncuların odalarına dokunmaz (kutu işaretlenmedikçe).
+      - name: Aktarıcı deneme yayınında atlandı
+        if: steps.karar.outputs.sunucu == 'true' && env.HEDEF == 'deneme' && !inputs.sunucu
+        run: echo "::warning::Aktarıcı değişti ama deneme yayınında yayınlanmaz; deneme adresinin internet odası eski aktarıcıyla çalışır"
 
       # Önce sunucu: başarısız olursa sonraki adımlar çalışmaz, oyun da yayınlanmaz (eski oyun + eski sunucu kalır).
       - name: Oda aktarıcısını yayınla (Worker)
-        if: steps.karar.outputs.sunucu == 'true'
+        id: worker
+        if: steps.karar.outputs.sunucu == 'true' && (env.HEDEF == 'asil' || inputs.sunucu)
         working-directory: oda-sunucu-cf
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -117,11 +155,12 @@ jobs:
           fi
           ek=()
           # IZINLI_KOKENLER her yayında yeniden verilmeli (verilmezse wrangler.toml'daki boş değer = herkese açık).
-          if [ -n "$IZINLI_KOKENLER" ]; then ek+=(--var "IZINLI_KOKENLER:$IZINLI_KOKENLER"); fi
-          npx wrangler deploy --message "birlesik ${GITHUB_SHA::8}" "${ek[@]}"
+          # Liste doluysa deneme adresi de girer; yoksa oradan internet odası açılamaz.
+          if [ -n "$IZINLI_KOKENLER" ]; then ek+=(--var "IZINLI_KOKENLER:$IZINLI_KOKENLER,https://deneme.${PAGES_PROJE}.pages.dev"); fi
+          npx wrangler deploy --message "birlesik ${SURUM::8}" "${ek[@]}"
 
       - name: Aktarıcı sağlık denetimi
-        if: steps.karar.outputs.sunucu == 'true'
+        if: steps.worker.outcome == 'success'
         run: |
           url=$(node -e "const u=require('./data/oda-sunucu.json').internet; console.log(u.replace(/^wss:/,'https:').replace(/\/oda$/,'/saglik'))")
           for i in 1 2 3 4 5; do
@@ -139,23 +178,27 @@ jobs:
           if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
             echo "::error::CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID sırrı yok ('yayin' ortamı ya da depo sırları; oda-sunucu-cf/README.md §8)"; exit 1
           fi
-          oda-sunucu-cf/node_modules/.bin/wrangler pages deploy dist --project-name "$PAGES_PROJE" --branch birlesik \
-            --commit-hash "$GITHUB_SHA" --commit-message "birlesik ${GITHUB_SHA::8}" --commit-dirty=true
+          # Pages'te üretim dalı "birlesik"; "deneme" dalı https://deneme.<proje>.pages.dev adresine çıkar.
+          dal=deneme
+          if [ "$HEDEF" = "asil" ]; then dal=birlesik; fi
+          oda-sunucu-cf/node_modules/.bin/wrangler pages deploy dist --project-name "$PAGES_PROJE" --branch "$dal" \
+            --commit-hash "$SURUM" --commit-message "birlesik ${SURUM::8}" --commit-dirty=true
 
       - name: Özet
         if: always()
         env:
-          SUNUCU: ${{ steps.karar.outputs.sunucu }}
+          SUNUCU: ${{ steps.worker.outcome }}
           PROTOKOL: ${{ steps.karar.outputs.protokol }}
           NEDEN: ${{ steps.karar.outputs.neden }}
           DURUM: ${{ job.status }}
         run: |
           {
-            echo "## Yayın: ${GITHUB_SHA::8} ($DURUM)"
+            echo "## Yayın ($HEDEF): ${SURUM::8} ($DURUM)"
             echo
-            echo "- Aktarıcı (Worker): ${SUNUCU:-karar verilmedi} · ${NEDEN:-}"
-            if [ "$PROTOKOL" = "true" ]; then echo "- ODA_PROTOKOL değişti: önce sunucu, sonra oyun yayınlandı"; fi
-            echo "- Oyun: https://${PAGES_PROJE}.pages.dev"
+            echo "- Aktarıcı (Worker): ${SUNUCU:-karar verilmedi} (skipped = yayınlanmadı) · ${NEDEN:-}"
+            if [ "$PROTOKOL" = "true" ] && [ "$HEDEF" = "asil" ]; then echo "- ODA_PROTOKOL değişti: önce sunucu, sonra oyun yayınlandı"; fi
+            echo "- Oyun: $SITE"
+            if [ "$HEDEF" = "deneme" ]; then echo "- Asıl site değişmedi; elle yayın: Actions → Run workflow → hedef: asil"; fi
             if [ "$DURUM" != "success" ]; then
               echo
               echo "**Yayın tamamlanmadı.** Hatalı adımın günlüğüne bak. Cloudflare'deki önceki sürüm yerinde kalır"
