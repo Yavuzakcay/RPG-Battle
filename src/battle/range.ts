@@ -29,13 +29,13 @@ import { gap } from './body';
 import { reachFt } from './altitude';
 import { k9Ft } from './vertical';
 import { isIncapacitated } from '../rules/conditions';
-import { distance, line } from '../rules/hex';
-import { highJumpReachFt, solidWallAt } from './movement';
+import { distance } from '../rules/hex';
+import { highJumpReachFt } from './movement';
 import type { ModeSource } from '../rules/modes';
 import type { Cover } from '../map/terrain';
 import { fail, isIntangible, isTargetable, type Failure } from './common';
 import { zoneAttackSources } from './zones';
-import { lineOfFire } from './cover';
+import { lineOfFire, solidWallBetween } from './cover';
 import { lightLevelAt, mapAttackSources } from './maprules';
 import { zulmetGizli } from './yeniImzaCore';
 import type { BattleState, Combatant } from './types';
@@ -164,12 +164,8 @@ export function checkReach(
   }
   const lof = lineOfFire(state, attacker, target);
   if (lof.blocked) return fail(`Hedef görülemiyor: arada ${lof.blockedBy ?? 'engel'} var.`);
-  // Kuyruk 19: görünmez duvar (Wall of Force) görüşü kesmez ama hiçbir şey geçemez.
-  if (state.map.zones?.length) {
-    const path = line(attacker.pos, target.pos).slice(1, -1);
-    const wall = path.map((h) => solidWallAt(state, h)).find((w) => !!w);
-    if (wall) return fail(`Hedefe ulaşılamıyor: arada ${wall} var.`);
-  }
+  const wall = solidWallBetween(state, attacker, target);
+  if (wall) return fail(`Hedefe ulaşılamıyor: arada ${wall} var.`);
   // Kuyruk K62 (sürüm 46): Forcecage kutusu görüşü ve içeri/dışarı hedeflemeyi keser (kafeste geçer).
   const boxed = cageBoxBlock(state, attacker.pos, target.pos);
   if (boxed) return fail(`Hedefe ulaşılamıyor: arada ${boxed} var.`);
