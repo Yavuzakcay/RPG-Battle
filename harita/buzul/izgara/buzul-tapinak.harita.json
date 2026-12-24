@@ -83,16 +83,16 @@
   }
  ],
  "objects": [
-  {"id":"mangal1","kind":"brazier","at":[16,7]},
-  {"id":"mangal2","kind":"brazier","at":[22,7]},
-  {"id":"mangal3","kind":"brazier","at":[18,11]},
-  {"id":"mangal4","kind":"brazier","at":[21,11]},
+  {"id":"mangal1","kind":"brazier","at":[16,7],"resimde":true},
+  {"id":"mangal2","kind":"brazier","at":[22,7],"resimde":true},
+  {"id":"mangal3","kind":"brazier","at":[18,11],"resimde":true},
+  {"id":"mangal4","kind":"brazier","at":[21,11],"resimde":true},
   {"id":"mangal5","kind":"brazier","at":[26,8]},
   {"id":"mangal6","kind":"brazier","at":[6,11]},
-  {"id":"duvar1","kind":"crackedWall","at":[13,13]},
-  {"id":"duvar2","kind":"crackedWall","at":[23,8]},
-  {"id":"duvar3","kind":"crackedWall","at":[16,12]},
-  {"id":"selale","kind":"frozenFall","at":[35,8]}
+  {"id":"duvar1","kind":"crackedWall","at":[13,13],"resimde":true},
+  {"id":"duvar2","kind":"crackedWall","at":[23,8],"resimde":true},
+  {"id":"duvar3","kind":"crackedWall","at":[16,12],"resimde":true},
+  {"id":"selale","kind":"frozenFall","at":[35,8],"resimde":true}
  ],
  "heights": [
   [0,0,0,0,0,-3,-3,-3,-3,-3,-3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],

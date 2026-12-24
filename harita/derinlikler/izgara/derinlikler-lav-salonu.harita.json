@@ -45,11 +45,11 @@
   "note": "Sütun, kaya, dikit, sandık ve fıçı arkasında gizlenilir."
  },
  "objects": [
-  {"kind":"brazier","at":[28,7]},
-  {"kind":"brazier","at":[33,7]},
-  {"kind":"brazier","at":[30,11]},
-  {"kind":"brazier","at":[33,12]},
-  {"id":"lav-kapisi","kind":"door","at":[34,9],"state":"open","bayrak":"mora-oldu","kaplar":[[33,9]]}
+  {"kind":"brazier","at":[28,7],"resimde":true},
+  {"kind":"brazier","at":[33,7],"resimde":true},
+  {"kind":"brazier","at":[30,11],"resimde":true},
+  {"kind":"brazier","at":[33,12],"resimde":true},
+  {"id":"lav-kapisi","kind":"door","at":[34,9],"state":"open","bayrak":"mora-oldu","resimde":true,"kaplar":[[33,9]]}
  ],
  "goals": {
   "mode": "any",

@@ -55,7 +55,7 @@
   "note": "Çalılıkta (g, +2), ağaç (a), kaya (r), kütük (k) ve fıçı/sandık (x) dibinde gizlenilir."
  },
  "objects": [
-  {"id":"heykelGozu","kind":"statueEye","at":[35,8],"gizli":true,"flag":"heykel-gozu-bulundu"},
+  {"id":"heykelGozu","kind":"statueEye","at":[35,8],"gizli":true,"flag":"heykel-gozu-bulundu","resimde":true},
   {"id":"gecitSandik","kind":"chest","at":[49,12],"gizli":true}
  ],
  "variants": [

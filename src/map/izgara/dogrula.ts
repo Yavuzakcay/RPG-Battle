@@ -120,6 +120,7 @@ export function izgaraHatalari(v: IzgaraVeri, opts: { haritalar?: ReadonlySet<st
     const s = poligonSorunu(n?.poligon);
     if (s) ekle(`nesne "${n?.id ?? i + 1}": ${s}`);
   });
+  for (const [ad, k] of Object.entries(v.resimde ?? {})) if (typeof k !== 'boolean' && !(Array.isArray(k) && k.length && k.every((x) => typeof x === 'string'))) ekle(`resimde "${ad}": true, false ya da varyant listesi olmalı`);
   (v.yerler ?? []).forEach((y, i) => {
     if (typeof y?.yol !== 'string' || !y.yol) ekle(`yer ${i + 1}: yol eksik`);
     if (!!y?.poligon === !!y?.noktalar) ekle(`yer "${y?.yol}": poligon ya da noktalar (yalnız biri) olmalı`);

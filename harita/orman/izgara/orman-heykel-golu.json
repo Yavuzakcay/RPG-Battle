@@ -55,6 +55,7 @@
     {"id": "heykelGozu", "tur": "statueEye", "poligon": [[1690, 380], [1740, 380], [1740, 420], [1690, 420]]},
     {"id": "gecitSandik", "tur": "chest", "poligon": [[2380, 650], [2440, 650], [2440, 700], [2380, 700]]}
   ],
+  "resimde": {"heykelGozu": true, "gecitSandik": false},
   "yerler": [
     {"yol": "rules.#waterfall.hexes", "poligon": [[2320, 640], [2420, 610], [2490, 680], [2480, 800], [2320, 800]]},
     {"yol": "rules.#night.lights", "noktalar": [[1560, 740], [480, 480]]},

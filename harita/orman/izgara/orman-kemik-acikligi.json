@@ -57,6 +57,7 @@
     {"id": "kemik2", "tur": "bonePile", "poligon": [[1640, 570], [1740, 570], [1740, 660], [1640, 660]]},
     {"id": "kemik3", "tur": "bonePile", "poligon": [[1580, 1140], [1640, 1140], [1640, 1190], [1580, 1190]]}
   ],
+  "resimde": {"kemik1": true, "kemik2": true, "kemik3": true},
   "yerler": [
     {"yol": "rules.#night.lights", "noktalar": [[2080, 560]]}
   ],

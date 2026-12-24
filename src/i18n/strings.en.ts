@@ -2212,6 +2212,8 @@ export const en: Strings = {
     trap: 'Trap', lavaRising: 'lava rising!', dark: 'dark',
     object: (name: string, hp: number, max: number, ac: number, st: string) => `object: ${name} (HP ${hp}/${max}, AC ${ac}${st ? `, ${st}` : ''})`,
     objectState: { open: 'open', closed: 'closed', locked: 'locked', tipped: 'tipped' } as Record<string, string>,
+    nesneDurum: { open: 'open', closed: 'closed', locked: 'locked', tipped: 'tipped over', burning: 'burning', lit: 'lit', out: 'extinguished', read: 'read', loaded: 'loaded', spent: 'empty', solved: 'solved', pulled: 'pulled', notPulled: 'not pulled' },
+    nesneListesi: 'Objects on the map',
     surface: (list: string) => `surface: ${list}`, surfaceRounds: (n: number) => `${n} rd`, houseRule: 'house rule',
     terrainTags: { kuru: 'dry', yanici: 'flammable', islak: 'wet', soguk: 'cold', sicak: 'hot', kayalik: 'rocky', kumlu: 'sandy', volkanik: 'volcanic', 'derin-su': 'deep water' } as Record<string, string>,
     noHideMapless: 'You cannot hide in a battle without a map.', alreadyHidden: (dc: number) => `Already hidden (DC ${dc}).`, stuck: 'Stuck in the bog.',

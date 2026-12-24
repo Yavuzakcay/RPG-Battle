@@ -64,6 +64,21 @@ export const v2Gorsel = (image: string): string => image.replace(/\.webp$/, '-v2
 
 const boyutOf = (h: RawMap): { cols: number; rows: number } => ({ cols: h.tiles[0]!.length, rows: h.tiles.length });
 
+/** Görev NESNE-GORUNUM: resimde çizili nesneler (`resimde`); köprü dışında her nesnenin kararı ızgara dosyasında olmalı. */
+function resimdeYaz(kararlar: NonNullable<IzgaraModeli['veri']['resimde']>, h: RawMap): string[] {
+  const sorunlar: string[] = [], kalan = new Set(Object.keys(kararlar)), varyantlar = new Set(h.variants.map((v) => v.id));
+  for (const [i, o] of (h.objects ?? []).entries()) {
+    const ad = o.id ?? `objects[${i}]`, karar = kararlar[ad];
+    kalan.delete(ad);
+    if (karar === undefined) { if (o.kind !== 'bridge') sorunlar.push(`resimde: "${ad}" (${o.kind}) için karar yok`); continue; }
+    if (typeof karar === 'object') for (const v of karar) if (!varyantlar.has(v)) sorunlar.push(`resimde: "${ad}" için "${v}" varyantı yok`);
+    if (karar === true) o.resimde = true;
+    else if (karar && karar.length) o.resimde = [...karar];
+  }
+  for (const ad of kalan) sorunlar.push(`resimde: "${ad}" nesnesi yok`);
+  return sorunlar;
+}
+
 /**
  * `hedefOf`: kat geçişinin gittiği haritanın v1 kaydı ve (oynanırsa) v2 modeli; model yoksa iniş koordinatı v1 kalır.
  */
@@ -139,6 +154,7 @@ export function derleYeni(model: IzgaraModeli): Derleme {
 
 /** Derlemenin ortak sonu (v1'den derlenen ve v1'i olmayan yeni harita): zemin, varyant görseli, kapı, başlangıç, yükseklik, dar kenar. */
 function bitir(model: IzgaraModeli, h: RawMap, raw: RawMap, sorunlar: string[], notlar: string[], ornekle?: <T>(tablo: readonly ArrayLike<T>[]) => T[][]): Derleme {
+  sorunlar.push(...resimdeYaz(model.veri.resimde ?? {}, h));
   const { sutun, satir } = model.veri.izgara;
   h.size = { cols: sutun, rows: satir };
   h.hexFeet = ayar.inceHexFt;

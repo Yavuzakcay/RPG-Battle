@@ -54,6 +54,7 @@
     {"id": "kaya1", "tur": "boulderPile", "poligon": [[1100, 270], [1230, 270], [1230, 350], [1110, 350]]},
     {"id": "kaya2", "tur": "boulderPile", "poligon": [[2090, 1290], [2240, 1290], [2240, 1410], [2090, 1410]]}
   ],
+  "resimde": {"kaya1": true, "kaya2": true},
   "cikis": [
     {"ad": "kuzeydogu", "hedef": null, "poligon": [[2000, 0], [2260, 0], [2260, 70], [2000, 70]]},
     {"ad": "guney", "hedef": null, "poligon": [[1030, 1490], [1320, 1490], [1320, 1571], [1030, 1571]]}

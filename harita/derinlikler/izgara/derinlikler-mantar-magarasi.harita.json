@@ -55,7 +55,7 @@
   "note": "Sütun, kaya, dikit, sandık ve fıçı arkasında gizlenilir."
  },
  "objects": [
-  {"id":"tuzakli-sandik","kind":"chest","at":[48,12]}
+  {"id":"tuzakli-sandik","kind":"chest","at":[48,12],"resimde":true}
  ],
  "goals": {
   "mode": "any",

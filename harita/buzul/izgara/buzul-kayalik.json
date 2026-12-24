@@ -34,6 +34,7 @@
   "nesneler": [
     {"id": "muhur", "tur": "iceSeal", "poligon": [[1450, 400], [1620, 400], [1620, 545], [1450, 545]]}
   ],
+  "resimde": {"muhur": true},
   "yerler": [
     {"yol": "startZones.players.hexes", "poligon": [[1030, 1060], [1330, 1000], [1300, 1370], [1030, 1370]]}
   ],

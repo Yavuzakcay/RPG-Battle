@@ -1299,6 +1299,24 @@ body:has(.home-screen) .menu-bg-shade { display: none; }
 .map-object .sprite.hint-open { opacity: 0.45; }
 .map-object .sprite.hint-tipped { transform-box: fill-box; transform-origin: center; transform: rotate(80deg); }
 .map-object .object-lock { font-size: 18px; text-anchor: middle; dominant-baseline: middle; }
+/* Görev NESNE-GORUNUM (v2 haritalar): resimde çizili nesnenin simgesi, kapalı kapının ahşap engeli, sprite gölgesi. */
+.map-object.v2 .sprite { image-rendering: auto; }
+.object-shadow { fill: rgba(0, 0, 0, 0.24); }
+.object-badge .zemin { fill: rgba(20, 15, 10, 0.88); stroke: #d9b254; }
+.object-badge .cizim { fill: none; stroke: #f6e7bf; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.object-badge .dolu { fill: rgba(246, 231, 191, 0.24); }
+.object-badge .alev { fill: #ff9a2e; stroke: #ffd27a; stroke-width: 1; }
+.object-badge .kor { stroke: #ffb04a; }
+.object-badge circle.kor { fill: #ffb04a; }
+.object-badge .soluk { stroke: #a9a596; }
+.object-badge .kilit rect { fill: #ffb04a; stroke: #2a1c0c; stroke-width: 0.8; }
+.object-badge .kilit path { stroke: #ffb04a; stroke-width: 1.7; }
+.door-bar .golge { fill: rgba(0, 0, 0, 0.38); }
+.door-bar .tahta { fill: #80512a; stroke: #2a1a0d; }
+.door-bar.gate .tahta { fill: #6d4a2c; }
+.door-bar .ek { fill: none; stroke: #4a2d15; }
+.door-bar .demir { fill: none; stroke: #3b3d42; }
+.map-objects-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; list-style: none; pointer-events: none; }
 /* Görev S3: hedef şeridi ve hedef hüzmesi. */
 .goals-strip { position: absolute; top: 60px; left: 8px; display: flex; flex-direction: column; gap: 2px;
   max-width: min(46vw, 340px); padding: 5px 10px; border-radius: 12px; background: rgba(16, 40, 64, 0.88); color: #e8eef6; font-size: 13px; pointer-events: none; z-index: 4; }

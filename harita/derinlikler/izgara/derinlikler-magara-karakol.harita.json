@@ -55,11 +55,11 @@
   "note": "Sütun, kaya, dikit, sandık ve fıçı arkasında gizlenilir."
  },
  "objects": [
-  {"id":"karakol-kapi","kind":"door","at":[35,16],"state":"closed","kaplar":[[34,15]]},
-  {"id":"maden-kapi","kind":"door","at":[29,23],"state":"closed","kaplar":[[28,22],[29,22],[28,23],[29,24]]},
+  {"id":"karakol-kapi","kind":"door","at":[35,16],"state":"closed","resimde":true,"kaplar":[[34,15]]},
+  {"id":"maden-kapi","kind":"door","at":[29,23],"state":"closed","resimde":true,"kaplar":[[28,22],[29,22],[28,23],[29,24]]},
   {"kind":"oilBarrel","at":[28,15]},
   {"kind":"powderKeg","at":[13,27]},
-  {"id":"karakol-sandik","kind":"chest","at":[49,17]},
+  {"id":"karakol-sandik","kind":"chest","at":[49,17],"resimde":true},
   {"kind":"table","at":[36,21]},
   {"kind":"brazier","at":[38,6]},
   {"id":"lav-kapisi","kind":"door","at":[21,3],"state":"open","bayrak":"mora-oldu","kaplar":[[22,2]]}

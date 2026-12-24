@@ -69,6 +69,7 @@
     {"id": "kol", "tur": "lever", "poligon": [[1330, 620], [1400, 620], [1380, 690], [1320, 690]]},
     {"id": "balista", "tur": "ballista", "poligon": [[1330, 480], [1430, 480], [1400, 560], [1310, 560]]}
   ],
+  "resimde": {"kapi": true, "kol": false, "balista": false},
   "yerler": [
     {"yol": "rules.#night.lights", "noktalar": [[1434, 790], [650, 740]]}
   ],

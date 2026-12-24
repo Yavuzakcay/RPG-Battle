@@ -47,7 +47,7 @@
  "seferKurallari": ["barutPatlama"],
  "objects": [
   {"kind":"powderKeg","at":[32,8]},
-  {"kind":"powderKeg","at":[26,13]},
+  {"kind":"powderKeg","at":[29,9]},
   {"kind":"oilBarrel","at":[28,6]}
  ],
  "goals": {

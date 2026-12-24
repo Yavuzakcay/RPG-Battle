@@ -84,6 +84,7 @@
     {"id": "lav-kapisi", "tur": "door", "poligon": [[1000, 90], [1090, 90], [1090, 170], [1000, 170]]},
     {"id": "karakol-sandik", "tur": "chest", "poligon": [[2330, 900], [2430, 900], [2430, 990], [2330, 990]]}
   ],
+  "resimde": {"karakol-kapi": true, "maden-kapi": true, "objects[2]": false, "objects[3]": false, "karakol-sandik": true, "objects[5]": false, "objects[6]": false, "lav-kapisi": false},
   "yerler": [
     {"yol": "startZones.players.hexes", "poligon": [[1990, 330], [2390, 330], [2390, 560], [2060, 560]]},
     {"yol": "startZones.enemies.hexes", "noktalar": [[1120, 1180], [1290, 1220], [1560, 1380], [1700, 1080], [1850, 1330], [1800, 960], [2150, 1000], [2250, 1400], [2150, 1380], [1120, 1500], [250, 600], [520, 740], [250, 1010], [600, 1100], [720, 1260], [850, 400], [1080, 250]]},

@@ -40,4 +40,13 @@ describe('oynanır v2 haritalar', () => {
       expect(Object.keys(dosya.dis ?? {}).length > 0).toBe(hariciOf(dosya.id).length > 0);
     });
   }
+  it('NESNE-GORUNUM: köprü dışındaki nesnenin `resimde` kararı yoksa, nesne ya da varyant tanınmıyorsa derleme sorun yazar', () => {
+    const m = modeller.get('dag-karakol')!, dene = (resimde: Record<string, boolean | string[]>) =>
+      derleHarita({ ...m, veri: { ...m.veri, resimde } }, rawOf('dag-karakol'), () => null, hariciOf('dag-karakol'));
+    expect(dene({ kapi: true, kol: false }).sorunlar).toEqual(['resimde: "balista" (ballista) için karar yok']);
+    expect(dene({ kapi: ['aksam'], kol: false, balista: false, fici: true }).sorunlar).toEqual(['resimde: "kapi" için "aksam" varyantı yok', 'resimde: "fici" nesnesi yok']);
+    expect(dene({ kapi: ['gece'], kol: false, balista: false }).harita.objects!.map((o) => o.resimde)).toEqual([['gece'], undefined, undefined]);
+    const kopru = modeller.get('dag-kopru')!;
+    expect(derleHarita({ ...kopru, veri: { ...kopru.veri, resimde: {} } }, rawOf('dag-kopru'), () => null, hariciOf('dag-kopru')).sorunlar).toEqual([]);
+  });
 });

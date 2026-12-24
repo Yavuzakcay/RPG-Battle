@@ -90,8 +90,8 @@
   [1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
  ],
  "objects": [
-  {"id":"kaya1","kind":"boulderPile","at":[16,4]},
-  {"id":"kaya2","kind":"boulderPile","at":[30,16]}
+  {"id":"kaya1","kind":"boulderPile","at":[16,4],"resimde":true},
+  {"id":"kaya2","kind":"boulderPile","at":[30,16],"resimde":true}
  ],
  "oneriHedef": {
   "ad": {"tr":"Devrilen arabanın yükü","en":"Cargo of the overturned cart"},

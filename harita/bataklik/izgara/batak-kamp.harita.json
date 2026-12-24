@@ -88,7 +88,7 @@
   }
  ],
  "objects": [
-  {"id":"kazan","kind":"cauldron","at":[33,7]}
+  {"id":"kazan","kind":"cauldron","at":[33,7],"resimde":true}
  ],
  "oneriHedef": {
   "ad": {"tr":"Cadının kazanını devir","en":"Topple the witch’s cauldron"},

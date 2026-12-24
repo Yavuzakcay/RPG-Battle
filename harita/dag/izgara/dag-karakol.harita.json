@@ -92,7 +92,7 @@
   [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
  ],
  "objects": [
-  {"id":"kapi","kind":"gate","at":[20,9],"state":"closed","kaplar":[[20,8],[20,10]]},
+  {"id":"kapi","kind":"gate","at":[20,9],"state":"closed","resimde":true,"kaplar":[[20,8],[20,10]]},
   {"id":"kol","kind":"lever","at":[19,8]},
   {"id":"balista","kind":"ballista","at":[19,7]}
  ],

@@ -14,6 +14,7 @@ import { climbOn, surfaceAt } from '../battle/climbing';
 import { heightAt, isRamp, levelFeet } from '../battle/heights';
 import { OBJECTS, objectAt } from '../battle/objectData';
 import { concealed, shownTerrainName } from '../battle/hiddenObjects';
+import { nesneDurumMetni } from './mapObjectLook';
 import { bodyOf, isMultiHex } from '../battle/body';
 import { spells, type Spell } from '../data';
 import { execute, type BattleState, type Combatant, type Command } from '../battle';
@@ -292,7 +293,8 @@ export function terrainInfo(state: BattleState, o: Offset, actor?: Combatant, op
   // Kuyruk 30 D1: bulunmamış gizli nesne bilgi kutusunda da yazmaz.
   if (ob && !concealed(state, ob)) {
     const def = OBJECTS[ob.kind];
-    const st = ob.kind === 'lever' ? V.leverState(ob.state === 'tipped') : ob.state ? (V.objectState[ob.state] ?? '') : '';
+    // Görev NESNE-GORUNUM: v2 haritada simgenin gösterdiği durum (yanıyor, sönük, okundu…); v1'de eski metin.
+    const st = state.map?.izgara === 2 ? nesneDurumMetni(ob) : ob.kind === 'lever' ? V.leverState(ob.state === 'tipped') : ob.state ? (V.objectState[ob.state] ?? '') : '';
     parts.push(V.object(getLang() === 'en' ? def.en : def.tr, ob.hp, def.hp, def.ac, st));
     // Kuyruk KQ3 NA1: ağırlık oyuncuya da görünür (sürüm 80+).
     const lb = objectWeightLb(ob);

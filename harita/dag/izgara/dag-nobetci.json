@@ -55,6 +55,7 @@
     {"id": "plaka", "tur": "plaque", "poligon": [[620, 680], [710, 590], [770, 640], [760, 700], [680, 750]]},
     {"id": "nis-sandik", "tur": "chest", "poligon": [[520, 1060], [600, 1060], [600, 1150], [520, 1150]]}
   ],
+  "resimde": {"plaka": true, "nis-sandik": false},
   "yerler": [
     {"yol": "rules.#sentinelPuzzle.hidden", "noktalar": [[560, 1104]]},
     {"yol": "rules.#sentinelNiche.hidden", "noktalar": [[560, 1104]]},
