@@ -1083,6 +1083,19 @@
               ],
               "turEnCok": 3
             }
+          },
+          "cagirma": [
+            {
+              "birim": "cekirdek-kulu",
+              "gorunum": "kizil",
+              "sayi": 4,
+              "ilkTur": 1,
+              "aralik": 4,
+              "ustSinir": 8
+            }
+          ],
+          "suzulme": {
+            "ft": 5
           }
         }
       }
@@ -1383,6 +1396,19 @@
               ],
               "turEnCok": 3
             }
+          },
+          "cagirma": [
+            {
+              "birim": "cekirdek-kulu",
+              "gorunum": "ak",
+              "sayi": 4,
+              "ilkTur": 1,
+              "aralik": 4,
+              "ustSinir": 8
+            }
+          ],
+          "suzulme": {
+            "ft": 5
           }
         }
       }
@@ -1649,6 +1675,20 @@
               ],
               "turEnCok": 3
             }
+          },
+          "cagirma": [
+            {
+              "birim": "cekirdek-kulu",
+              "gorunum": "altin",
+              "sayi": 4,
+              "ilkTur": 1,
+              "aralik": 4,
+              "ustSinir": 8
+            }
+          ],
+          "suzulme": {
+            "ft": 5,
+            "ucusFt": 15
           }
         }
       }
@@ -1900,6 +1940,19 @@
               ],
               "turEnCok": 3
             }
+          },
+          "cagirma": [
+            {
+              "birim": "cekirdek-kulu",
+              "gorunum": "yesim",
+              "sayi": 4,
+              "ilkTur": 1,
+              "aralik": 4,
+              "ustSinir": 8
+            }
+          ],
+          "suzulme": {
+            "ft": 5
           }
         }
       }
@@ -2196,6 +2249,19 @@
               ],
               "turEnCok": 3
             }
+          },
+          "cagirma": [
+            {
+              "birim": "cekirdek-kulu",
+              "gorunum": "mor",
+              "sayi": 4,
+              "ilkTur": 1,
+              "aralik": 4,
+              "ustSinir": 8
+            }
+          ],
+          "suzulme": {
+            "ft": 5
           }
         }
       }
@@ -2508,6 +2574,19 @@
               ],
               "turEnCok": 2
             }
+          },
+          "cagirma": [
+            {
+              "birim": "cekirdek-kulu",
+              "gorunum": "azurit",
+              "sayi": 4,
+              "ilkTur": 1,
+              "aralik": 4,
+              "ustSinir": 8
+            }
+          ],
+          "suzulme": {
+            "ft": 5
           }
         }
       }
@@ -2862,6 +2941,25 @@
               ],
               "turEnCok": 3
             }
+          },
+          "cagirma": [
+            {
+              "birim": "cekirdek-yankisi",
+              "gorunum": [
+                "azurit",
+                "kizil",
+                "yesim",
+                "altin",
+                "ak",
+                "mor"
+              ],
+              "sayi": 2,
+              "faz": 2,
+              "yer": "yakin"
+            }
+          ],
+          "suzulme": {
+            "ft": 5
           }
         }
       }

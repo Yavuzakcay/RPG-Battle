@@ -117,7 +117,8 @@ export function tokenFilters(c: Pick<Combatant, 'conditions' | 'life' | 'summon'
   if (has('Unconscious') || c.life === 'dying' || c.life === 'stable') out.push('unconscious');
   if (has('Prone')) out.push('prone');
   if ((c.exhaustion ?? 0) > 0 || c.conditions.some((n) => n.startsWith('Exhaustion'))) out.push('exhaustion');
-  if (c.summon) out.push('spirit');
+  // Görev MALEK-CAGIRMA: boss çağırması (`bekle`) ruh değil, gövdeli yaratık: rengi değişmez.
+  if (c.summon && c.summon.bekle === undefined) out.push('spirit');
   if (outlineColor(c)) out.push('outlined');
   // Çılgın Yol (Berserker, Frenzy): yalnız bu alt sınıfta ve Rage etkinken öfke efekti (yalnız görünüm; `frenzy` alt sınıf özelliğinden gelir).
   if (c.frenzy && c.rage) out.push('rage');

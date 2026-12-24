@@ -2,6 +2,7 @@
  * Olayları duruma uygular. Saf fonksiyondur: aynı olaylar aynı sırayla uygulanınca
  * her cihazda ve sunucuda tamamen aynı durum çıkar.
  */
+import { SUZULME_ID } from './suzulmeCore';
 import { kabukIzi } from './elmasKabuk';
 import { omegaYzOn } from './omegaYzSurum';
 import { s178On } from './s178Surum';
@@ -1020,6 +1021,9 @@ function applyRaw(state: BattleState, event: BattleEvent): BattleState {
       // Görev BOSS-ATOLYESI (A3, 124+): çok fazlı geçiş: görsel savaşçının kopyasından, hız farkı, savunmalar (`null` kapatır).
       const img = event.image ? c.fazlar?.[event.phase - 2]?.gorsel : undefined;
       const g = event.guard;
+      // Görev MALEK-CAGIRMA (185+): süzülme yürüme hızında; hız değişince süzülme etkisininki de.
+      const fx = event.speedDelta && c.bossProfil?.suzulme
+        ? (c.effects ?? []).map((e) => (e.id === SUZULME_ID ? { ...e, fly: Math.max(0, c.speed + (event.speedDelta ?? 0)) } : e)) : undefined;
       return withCombatant(state, c.id, {
         faz: event.phase,
         ...(img ? { avatar: { ...c.avatar, src: img, fallbacks: undefined, asleepSrc: undefined } } : {}),
@@ -1027,7 +1031,8 @@ function applyRaw(state: BattleState, event: BattleEvent): BattleState {
         ...(g && 'buyusuzSilah' in g ? { buyusuzSilah: g.buyusuzSilah ?? undefined } : {}),
         ...(g && 'buyuSeviyeBagisik' in g ? { buyuSeviyeBagisik: g.buyuSeviyeBagisik ?? undefined } : {}),
         ...(event.tempHp ? { tempHp: Math.max(c.tempHp ?? 0, event.tempHp) } : {}),
-        ...(event.effect ? { effects: [...(c.effects ?? []).filter((e) => e.id !== event.effect!.id), event.effect] } : {}),
+        ...(fx ? { effects: fx } : {}),
+        ...(event.effect ? { effects: [...(fx ?? c.effects ?? []).filter((e) => e.id !== event.effect!.id), event.effect] } : {}),
         ...(event.remove ? {
           resistances: drop(c.resistances, event.remove.resistances),
           vulnerabilities: drop(c.vulnerabilities, event.remove.vulnerabilities),

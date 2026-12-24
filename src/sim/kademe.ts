@@ -5,17 +5,12 @@
  * Kâğıtta bunun alanı yok: şimdilik yalnız ölçüm aracı uygular.
  */
 import type { CharacterSheet } from '../rules/stats';
+import { zarCarp } from '../rules/zarCarp';
 
-export interface Kademe { canEk: number; faz2Can: string; efsaneviCarpan: number; hedef?: number; kosullu?: number; dinlenme?: boolean; enYuksekBuyu?: number }
+export { zarCarp };
+
+export interface Kademe { canEk: number; faz2Can: string; efsaneviCarpan: number; hedef?: number; kosullu?: number; dinlenme?: boolean; enYuksekBuyu?: number; /** MALEK-CAGIRMA: çağrılan birimin canı (10–40) ve hasar çarpanı; yoksa birimin kendi değeri. Dalga sayısı ve sıklığı sabit. */ kulCan?: number; kulHasarCarpani?: number }
 export interface KademeZinciri { sira: string[]; kademeler: Kademe[] }
-
-/** "8d8+30" × 0,5 → "4d8+15" (zar sayısı en az 1). */
-export function zarCarp(dice: string, carpan: number): string {
-  const m = /^(\d+)d(\d+)(?:\+(\d+))?$/.exec(dice);
-  if (!m || carpan === 1) return dice;
-  const ek = Math.round(Number(m[3] ?? 0) * carpan);
-  return `${Math.max(1, Math.round(Number(m[1]) * carpan))}d${m[2]}${ek ? `+${ek}` : ''}`;
-}
 
 export function kademeSheet(sheet: CharacterSheet, k: Kademe): CharacterSheet {
   const p = sheet.bossProfili;
@@ -26,7 +21,11 @@ export function kademeSheet(sheet: CharacterSheet, k: Kademe): CharacterSheet {
       ...(a.burst ? { burst: { ...a.burst, dice: zarCarp(a.burst.dice, k.efsaneviCarpan) } } : {}),
     })),
   } : p.efsanevi;
-  return { ...sheet, bossProfili: { ...p, canEk: k.canEk, ...(efs ? { efsanevi: efs } : {}), ...(p.fazlar ? { fazlar: p.fazlar.map((f) => ({ ...f, geciciCan: k.faz2Can })) } : {}) } };
+  // MALEK-CAGIRMA: ayar düğmeleri yalnız dalgayla çağrılan birimde (faz geçişinde çağrılan Yankı'ya işlemez).
+  const cagirma = p.cagirma && (k.kulCan !== undefined || k.kulHasarCarpani !== undefined) ? p.cagirma.map((c) => (c.faz !== undefined ? c : {
+    ...c, ...(k.kulCan !== undefined ? { can: k.kulCan } : {}), ...(k.kulHasarCarpani !== undefined ? { hasarCarpani: k.kulHasarCarpani } : {}),
+  })) : p.cagirma;
+  return { ...sheet, bossProfili: { ...p, ...(cagirma ? { cagirma } : {}), canEk: k.canEk, ...(efs ? { efsanevi: efs } : {}), ...(p.fazlar ? { fazlar: p.fazlar.map((f) => ({ ...f, geciciCan: k.faz2Can })) } : {}) } };
 }
 
 /** Kademenin en yüksek büyü seviyesinin üstündeki slotlar harcanmış başlar (alan yoksa savaşçı aynen). */

@@ -9,7 +9,7 @@ import ayakIzi from '../../data/ayak-izi.json';
 import v2Ayar from '../../data/v2-harita.json';
 import { environments } from '../data';
 import { neighbors, type GridSize, type Offset } from '../rules/hex';
-import { TERRAIN, isSafeStart, terrainOf, type TerrainType } from './terrain';
+import { TERRAIN, isSafeStart, isStandable, terrainOf, type TerrainType } from './terrain';
 import { effectErrors, type MapEffectEntry } from './effects';
 import type { SeyirciAlani } from '../ui/arena/seyirciPlan';
 import { cmpCode } from '../rules/order';
@@ -127,6 +127,9 @@ export interface RawZone {
   hexes?: number[][];
 }
 
+/** Belirme noktası: 1 tabanlı [sütun, satır], isteğe bağlı görünümle. */
+export type BelirmeKaydi = [number, number] | [number, number, string];
+
 /** JSON'daki ham biçim. Sütun aralıkları 1 tabanlı ve iki uç dahil. */
 export interface RawMap {
   id: string;
@@ -172,6 +175,9 @@ export interface RawMap {
   heights?: number[][];
   /** Kuyruk 26: rampa/merdiven altıgenleri (1 tabanlı [sütun, satır]); 2+ seviye farkı normal maliyetle geçilir. */
   ramps?: Array<[number, number]>;
+  /** Görev MALEK-CAGIRMA: boss çağırmasının belirme noktaları (1 tabanlı [sütun, satır]; baca, ocak, koza, kazan…). Yoksa çağıranın yanı.
+   *  İsteğe bağlı üçüncü öğe görünüm (`[12, 5, "kizil"]`): nokta yalnız o görünümün yuvası. */
+  belirme?: BelirmeKaydi[];
   /** Kuyruk 19 D1: görsel bölgesi (klasör: harita/<bolge>/, public/maps/<bolge>/, assets-ham/harita/<bolge>/). */
   bolge?: string;
   /** Kuyruk 19 D1: görselin "<bolge>/<bolge>-<ad>" adı (uzantısız; ilk varyant `maps/<gorsel>.webp`). Kimlikten bağımsız. */
@@ -272,6 +278,8 @@ export interface BattleMap {
   heights?: number[][];
   /** Kuyruk 26: rampa altıgenleri (0 tabanlı). */
   ramps?: Offset[];
+  /** Görev MALEK-CAGIRMA: boss çağırmasının belirme noktaları (0 tabanlı; aynalı haritada aynalı; `battle/cagirma.ts`); `gorunum`: yalnız o görünümün. */
+  belirme?: Array<Offset & { gorunum?: string }>;
   /** v2 ızgarasından derlenen harita (3 ft altıgen); v1 kaydında yok. */
   izgara?: 2;
   /**
@@ -324,6 +332,14 @@ function validateHeights(raw: RawMap): string[] {
     if (!Number.isInteger(c) || !Number.isInteger(r) || c < 1 || r < 1 || c > raw.size.cols || r > raw.size.rows) errors.push(`${where}: rampa [${String(c)}, ${String(r)}] ızgara dışında`);
   }
   if (raw.ramps?.length && !raw.heights) errors.push(`${where}: rampa listesi yükseklik katmanı ister`);
+  // Görev MALEK-CAGIRMA: belirme noktası ızgara içinde ve üstünde durulabilir zeminde.
+  for (const h of raw.belirme ?? []) {
+    const [c, r, g] = h;
+    if (h.length > 3 || (g !== undefined && (typeof g !== 'string' || !g))) errors.push(`${where}: belirme noktası [${h.join(', ')}] [sütun, satır] ya da [sütun, satır, "görünüm"] olmalı`);
+    const ch = Number.isInteger(c) && Number.isInteger(r) ? raw.tiles?.[r - 1]?.[c - 1] : undefined;
+    if (ch === undefined) errors.push(`${where}: belirme noktası [${String(c)}, ${String(r)}] ızgara dışında`);
+    else if (TERRAIN[ch] && !isStandable(TERRAIN[ch])) errors.push(`${where}: belirme noktası [${c}, ${r}] durulamaz zeminde (${TERRAIN[ch].name})`);
+  }
   return errors;
 }
 
@@ -514,6 +530,7 @@ function build(base: RawMap, variantId: string | undefined, mirrored: boolean): 
     ...(raw.kenar ? { kenar: raw.kenar } : {}),
     ...(raw.heights ? { heights: raw.heights.map((row) => [...row]) } : {}),
     ...(raw.ramps?.length ? { ramps: raw.ramps.map((h): Offset => ({ col: h[0] - 1, row: h[1] - 1 })) } : {}),
+    ...(raw.belirme?.length ? { belirme: raw.belirme.map(([c, r, gorunum]) => ({ col: c - 1, row: r - 1, ...(gorunum ? { gorunum } : {}) })) } : {}),
     ...(raw.goals ? { goals: hedefler(raw.goals) } : {}),
     ...(raw.oneriHedef ? { oneriHedef: {
       ad: raw.oneriHedef.ad, goals: hedefler(raw.oneriHedef), ...(raw.oneriHedef.secenekler ? { secenekler: [...raw.oneriHedef.secenekler] } : {}),
@@ -549,6 +566,7 @@ export function mirrorMap(map: BattleMap): BattleMap {
     ...(map.surfaces ? { surfaces: map.surfaces.map((x) => ({ ...x, hexes: x.hexes.map((h) => mirrorHex(h, map.size)) })) } : {}),
     ...(map.heights ? { heights: map.heights.map((row) => [...row].reverse()) } : {}),
     ...(map.ramps ? { ramps: map.ramps.map((h) => mirrorHex(h, map.size)) } : {}),
+    ...(map.belirme ? { belirme: map.belirme.map((h) => ({ ...h, ...mirrorHex(h, map.size) })) } : {}),
     ...(map.goals ? { goals: { ...map.goals, list: map.goals.list.map((g) => (g.hexes ? { ...g, hexes: g.hexes.map((h) => mirrorHex(h, map.size)) } : g)) } } : {}) };
 }
 
