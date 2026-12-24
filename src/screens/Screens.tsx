@@ -26,7 +26,6 @@ import { MAX_PARTY, MAX_ROSTER } from '../app/limits';
 import { KADRO_DURUMLARI, aktifYerVar, kadroOf, kadroSay, kayitYeriVar, type KadroDurumu, type KadroIslemi } from '../rules/kadro';
 import { uyelikleriOf } from '../rules/odaUyeligi';
 import { savasYoldasi, yoldaslarOf, yoldasYorgun } from '../rules/yoldas';
-import { yoldasDinlenmesi } from '../rules/yoldasDinlenme';
 import { olumMetni } from '../ui/olumText';
 import { CharacterFigure } from '../ui/Avatar';
 import { useTheme } from '../ui/theme';
@@ -340,7 +339,7 @@ export function RestPanel(props: { c: SavedCharacter; onUpdate: (c: SavedCharact
               const r = shortRestStatus(sheet, props.c.status, plan ? planTotal : Math.min(dice, left), Math.random, recover, plan ?? undefined);
               setDiePick(null);
               setNote(R.shortDone(r.rolls.join(' + '), r.healed));
-              props.onUpdate(yoldasDinlenmesi({ ...props.c, status: r.status }, 'kisa'));
+              dinlendir({ ...props.c, status: r.status }, 'kisa', props.onUpdate);
             }} disabled={s.hp < 1} title={s.hp < 1 ? R.shortNeedsHp : undefined}>{R.short}</button>
             {((): JSX.Element | null => {
               // Görev B93: Font of Magic savaş dışında (slot ↔ Sorcery Point; SRD 5.2.1 s. 66).
@@ -364,7 +363,7 @@ export function RestPanel(props: { c: SavedCharacter; onUpdate: (c: SavedCharact
               // Görev KARAR104 (A11): 0 HP'de uzun dinlenme başlamaz (SRD); karakter 1 HP ile kalkar.
               setNote(s.hp <= 0 ? R.longFromZero : R.longDone);
               if (masteryRight(sheet)) setDrills(sheet.weaponMasteries ?? []);
-              props.onUpdate(yoldasDinlenmesi(alignmentLongRest({ ...props.c, status: longRestStatus(sheet, props.c.status) }), 'uzun'));
+              dinlendir(alignmentLongRest({ ...props.c, status: longRestStatus(sheet, props.c.status) }), 'uzun', props.onUpdate);
             }}>{R.long}</button>
           </div>
         </details>
@@ -411,6 +410,11 @@ function MasteryDrills(props: { c: SavedCharacter; before: string[]; onUpdate: (
   );
 }
 
+/** Görev YOLDAS-SAVAS: yoldaşı olan karakter yoldaşıyla dinlenir (taş ejderha verisi ana parçaya girmesin diye tembel). */
+const dinlendir = (c: SavedCharacter, tur: 'kisa' | 'uzun', kaydet: (c: SavedCharacter) => void): void => {
+  if (!yoldaslarOf(c).length) kaydet(c);
+  else void import('../rules/yoldasDinlenme').then((m) => kaydet(m.yoldasDinlenmesi(c, tur)));
+};
 /** Görev YOLDAS-SAVAS: karttaki "Yoldaşlarım" katı; içerik (canavar listesi) ilk açılışta yüklenir. Oda üyesinde yoldaşı Game Master verir. */
 function YoldasKati(props: { c: SavedCharacter; onUpdate: (c: SavedCharacter) => void; savas: boolean }) {
   const Y = t().yoldas, [acik, setAcik] = useState(false);
