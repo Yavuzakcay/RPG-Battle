@@ -2,6 +2,17 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## ILK-SAVAS: ana menüde "İlk savaşını yap" eğitimi (2026-12-24; yalnız arayüz, kural ve kayıt sürümü değişmedi)
+
+- **Kart kime çıkar:** karakteri, kayıtlı savaşı ve "görüldü" işareti olmayan oyuncuya. Eğitim bitince, atlanınca ya da ✕ ile kalkar; Ayarlar ▸ Genel ▸ "İlk savaş" her zaman açar.
+- **Savaş:** Şehir Meydanı (15×7), 5. seviye hazır Cleric, karşısında Goblin Minion ve 2 Jackal. İnisiyatifte kahraman ilk olana dek tohum denenir; savaşın kendi zarları serbest.
+- **Kadro neden bu:** 3. seviye kahraman üç Giant Rat'a karşı yapay zekâyla 20 savaşın hiçbirini kazanamadı; seçilen kadroda 20'de 20 kazandı, ortalama 5 tur. Kahraman 8 can eksik başlar, bonus eylemdeki Healing Word boşa gitmesin.
+- **Adımlar:** yürü, saldır, turu bitir, büyü yap, bonus eylem, turu bitir; sonra serbest dövüş. Saldırı ile büyü aynı eylemi harcadığı için adımlar iki tura bölündü.
+- **Takılmama:** adım sayaçla değil olay günlüğünden bulunur. Oyuncu sırayı bozarsa yapılmış adım geçilir; bu tur yapılamayan adımda "Turu bitir" parlar.
+- **Sadeleştirme:** düşman sırası kendiliğinden oynar ve yalnız izlenir. Tepki ve seçim soruları (Knocking Out, fırsat saldırısı) motorun önerisiyle geçer; oyuncunun ayarı değişmez.
+- **Kayıt yok:** savaş kaydı, karakterler, zar kilitleri, Keşif Defteri ve boss işaretleri yazılmaz; ≡ menüsünde Kaydet ve Yükle görünmez. Uçtan uca betik yerel depoyu önce ve sonra karşılaştırır.
+- **Doğrulama:** typecheck, ilgili 21 test dosyası (153 test), `check:harita` 166/166, uçtan uca `node scripts/ilk-savas-e2e.mjs` (masaüstü ve telefonda yalnız parlayan yere dokunarak biter), build ana parça 488,65 kB / 500. Süre: altı adım dokunma beklemesi olmadan 18 sn; "yaklaşık 3 dakika" tahmindir. `check:ses` atlandı (ilgisiz).
+
 ## FUZYON-KOSULLU-HASAR: üç füzyon kartında koşullu hasar yazar (2026-12-24; yalnız metin, kural ve kayıt sürümü değişmedi)
 
 - **Eksik:** motor bu üç saldırıda koşul tutunca hasar zarını değiştiriyordu, kartın hasar satırı yazmıyordu: Sky Jackal Beak (hedef Bloodied ise 1d8 + 2), Reachhorse Ram (20+ ft hücumda 2d8 + 2), Hornfang Ram (20+ ft hücumda 1d4).
