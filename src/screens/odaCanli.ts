@@ -17,7 +17,8 @@ import { createSession, type RemotePrompt, type Session, type SessionWatch } fro
 import type { RemoteAsker } from '../ui/diceFlow';
 import { describeEvents } from '../ui/log';
 import { t } from '../i18n';
-import { MAX_PARTY } from '../app/limits';
+import { MAX_PARTY, MAX_ROSTER } from '../app/limits';
+import { aktifMi, kadroYaz } from '../rules/kadro';
 import { applyBattleResult } from '../app/partyStatus';
 import { loadRooms, saveRooms, updateOnlineCopy, updateRoom } from '../oda/store';
 import { asilKarakterYaz, canliGondericiAyarla } from '../oda/canliKarakter';
@@ -204,7 +205,7 @@ export async function cevrimiciAc(o: Oda, onceki?: readonly KayitliUye[]): Promi
         zarRng: rng,
         // Görev ODA-8d: diriltilen odanın harita sisleri.
         ...(onceki && kod === o.kod && onceki7?.odaId === o.id && Array.isArray(onceki7.sisler) ? { oncekiSisler: onceki7.sisler.filter(sisKaydiMi) } : {}),
-        sonuc: (kopya: SavedCharacter, st: BattleState) => applyBattleResult([kopya], st)[0]?.status ?? null,
+        sonuc: (kopya: SavedCharacter, st: BattleState, olaylar) => applyBattleResult([kopya], st, { olaylar })[0]?.status ?? null,
         katilimOnayi: onayAcik ?? internet,
         ...(kampanya ? { kampanya: hostKampanyasi(kampanya) } : {}),
         // HIZALANMA-DUZENLE: üyelik defteri (atılanlar oda yeniden açılınca da geçerli); üyenin hizalanması odada kilitli.
@@ -214,7 +215,9 @@ export async function cevrimiciAc(o: Oda, onceki?: readonly KayitliUye[]): Promi
           const oda = odaAnlik;
           if (!lobiAcik || !oda) return { neden: 'kilitli' };
           if (characterProblems(kopya).length) return { neden: 'gecersiz' };
-          if (!oda.parti.includes(kopya.id) && oda.parti.length >= MAX_PARTY) return { neden: 'dolu' };
+          // Görev KADRO-YEDEK: parti sınırı yalnız Aktif karaktere; Yedek ve Ölü kopya partiye girmeden odada durur.
+          if (oda.cevrimici.some((g) => g.karakterId === kopya.id)) return null;
+          if (oda.cevrimici.length >= MAX_ROSTER || (aktifMi(kopya) && !oda.parti.includes(kopya.id) && oda.parti.length >= MAX_PARTY)) return { neden: 'dolu' };
           return null;
         },
         karakterSorunlari: (k) => characterProblems(k),
@@ -554,7 +557,7 @@ export function sonucSorusuz(ch: SavedCharacter): boolean {
   return !!g && g === kanonikJson(ch);
 }
 /** Sonucu karaktere uygular (yalnız savaşlar arası durum). */
-export const sonucUygula = (ch: SavedCharacter, r: BekleyenSonuc): SavedCharacter => ({ ...ch, ...(r.durum ? { status: r.durum } : {}) });
+export const sonucUygula = (ch: SavedCharacter, r: BekleyenSonuc): SavedCharacter => (r.durum ? { ...(r.durum.dead ? kadroYaz(ch, true) : ch), status: r.durum } : ch);
 const oturumAbone = dinleyiciler<Session>();
 const istemAbone = dinleyiciler<RemotePrompt>();
 /** Cevaplanmamış istemler: ekran değişince (lobi ↔ savaş) yeni abone bunları yeniden alır. */
