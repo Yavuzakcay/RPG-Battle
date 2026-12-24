@@ -352,7 +352,7 @@ function wakeNotes(state: Parameters<typeof wakeRule>[0]): string[] {
 }
 
 function Drawer(props: { c: Combatant; state: BattleState; onClose: () => void; notes?: string[]; onExhaustion?: (level: number) => void;
-  /** Görev TESLIM (181+): Game Master düşmanı teslim olmuş sayar (onay savaş ekranında). */ onSurrender?: (ids: string[]) => void;
+  /** Görev TESLIM (182+): Game Master düşmanı teslim olmuş sayar (onay savaş ekranında). */ onSurrender?: (ids: string[]) => void;
   /** Görev HEROIC-INSPIRATION-TAM (112+): Game Master Heroic Inspiration verir (`passToId`: hakkı varken alacak dost). */ onInspire?: (passToId?: string) => void; onAiRole?: (role: Combatant['aiRole'] | null) => void; onEndPossession?: () => void }) {
   const { c } = props;
   // Süren etkiler (Görev R2): tıklayınca açıklama açılır.

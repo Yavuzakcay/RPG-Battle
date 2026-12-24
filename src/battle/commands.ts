@@ -117,6 +117,7 @@ import { evergreenEvents, executeWildResurgence, executeWildShape, shapeCleanup 
 import { executePossessionLeave, executeSetupWard, hallowSyncEvents, possessionCleanup, possessionCommandProblem, setupWardOf, wardTeleportEvents } from './possession';
 import { executeMindJump, executeMindReturn, mindOpeningEvents, zihinCleanup, zihinCommandProblem, zihinGate } from './zihinAtlama';
 import { yeniImzaStartEvents } from './yeniImza';
+import './cuggul';
 import { yakindaOn } from './yakindaSurum';
 import { zihinHitReset } from './zihinCore';
 import { yukKorumaEvents } from './yukKoruma';
@@ -265,7 +266,7 @@ function executeOuter(state: BattleState, cmd: Command, ctx: CommandContext, rng
   const mc = mcCastView(state, cmd);
   if (!mc) {
     const r = executeBase(state, cmd, ctx, rng);
-    // Görev TESLIM (181+): sırası gelen düşman teslim olduysa turu hemen biter.
+    // Görev TESLIM (182+): sırası gelen düşman teslim olduysa turu hemen biter.
     if (cmd.type !== 'surrender' || !r.ok || r.state.status !== 'active' || !teslimOldu(r.state.combatants[currentActorId(r.state)])) return r;
     const son = executeBase(r.state, { type: 'end_turn', actorId: currentActorId(r.state) }, ctx, rng);
     return son.ok ? { ok: true, state: son.state, events: [...r.events, ...son.events] } : son;

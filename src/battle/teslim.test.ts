@@ -1,4 +1,4 @@
-/** Görev TESLIM (kural sürümü 181; ev kuralı, kullanıcı kararı): Game Master düşmanı teslim olmuş sayar; savaş sonunda akıbet. */
+/** Görev TESLIM (kural sürümü 182; ev kuralı, kullanıcı kararı): Game Master düşmanı teslim olmuş sayar; savaş sonunda akıbet. */
 import { afterEach, describe, expect, it } from 'vitest';
 import { setLang } from '../i18n';
 import { demoCharacters } from '../screens/fixtures';
@@ -36,11 +36,11 @@ const T = '2026-12-24T10:00:00.000Z';
 afterEach(() => { setLang('tr'); });
 
 describe('TESLIM: teslim olan savaştan çıkar', () => {
-  it('yalnız Game Master, yalnız 181+, yalnız ayaktaki düşman', () => {
+  it('yalnız Game Master, yalnız 182+, yalnız ayaktaki düşman', () => {
     const s = sahne([caster(), foe('F0'), foe('F1', { hp: 0, life: 'dead' }), foe('M', { civilian: true })]);
     const cmd: Command = { type: 'surrender', ids: ['F0'] };
     expect(komut(s, cmd, P1)).toMatchObject({ ok: false });
-    expect(komut(sahne([caster(), foe('F0')], 180), cmd)).toMatchObject({ ok: false });
+    expect(komut(sahne([caster(), foe('F0')], 181), cmd)).toMatchObject({ ok: false });
     for (const ids of [[], ['A'], ['F1'], ['M'], ['yok'], ['F0', 'A']]) expect(komut(s, { type: 'surrender', ids }).ok, ids.join()).toBe(false);
   });
 

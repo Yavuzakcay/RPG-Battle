@@ -1815,7 +1815,7 @@ function applyRaw(state: BattleState, event: BattleEvent): BattleState {
       return next;
     }
     case 'surrendered': {
-      // Görev TESLIM (181+): teslim olanın etkileri (yaratıklardaki), alanları biter; kendisi haritadan çıkar. Lanet ve hastalık izi kalır.
+      // Görev TESLIM (182+): teslim olanın etkileri (yaratıklardaki), alanları biter; kendisi haritadan çıkar. Lanet ve hastalık izi kalır.
       const ids = new Set(event.ids);
       let next = state;
       for (const c of Object.values(state.combatants)) {

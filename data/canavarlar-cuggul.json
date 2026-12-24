@@ -1,0 +1,6144 @@
+{
+ "_not": "Görev CUGGUL-KAYIT: 9 kabile × 4 hâl = 36 kayıt (kaynak belge harita/belgeler/CUGGUL-KAYIT.md). `node scripts/cuggul-canavarlar.mjs` üretir, elle düzenlenmez. Biçim `data/canavarlar-yeni.json` ile aynı.",
+ "canavarlar": [
+  {
+   "id": "cuggul-forest-1",
+   "name": "Forest Cuggul Sprout",
+   "size": "S",
+   "ac": 13,
+   "hp": 26,
+   "speed": 20,
+   "avatar": "boss/cuggul-forest-1.webp",
+   "abilities": {
+    "str": 16,
+    "dex": 12,
+    "con": 12,
+    "int": 3,
+    "wis": 12,
+    "cha": 8
+   },
+   "skills": {
+    "perception": 3
+   },
+   "darkvision": 60,
+   "cr": "1",
+   "multiattack": false,
+   "attacks": [
+    {
+     "name": "Tendril",
+     "bonus": 5,
+     "damage": "6 (1d6 + 3) Bludgeoning damage plus 3 (1d6) Poison damage.",
+     "damageDice": "1d6+3",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 1
+    },
+    {
+     "name": "Choking Spores",
+     "bonus": 0,
+     "damage": "Constitution Saving Throw: DC 11, each enemy in a 10-foot Emanation originating from it. Failure: 4 (1d8) Poison damage and the Poisoned condition until the end of its next turn. Success: Half damage.",
+     "save": {
+      "ability": "con",
+      "dc": 11,
+      "halfOnSave": true
+     },
+     "ranged": true,
+     "range": [
+      10,
+      10
+     ],
+     "damageDice": "1d8",
+     "damageType": "poison",
+     "recharge": 5,
+     "repeat": 0,
+     "area": {
+      "shape": "emanation",
+      "sizeFt": 10,
+      "origin": "self",
+      "targets": "enemies"
+     }
+    }
+   ],
+   "traits": "Peaceful, Mycelial Network",
+   "immunities": [
+    "poison"
+   ],
+   "unsupported": [
+    "Durum bağışıklığı: Poisoned",
+    "Duyu: Tremorsense 30 ft"
+   ],
+   "creatureType": "plant",
+   "kaynak": "cuggul",
+   "riders": {
+    "Tendril": {
+     "extra": [
+      {
+       "dice": "1d6",
+       "type": "poison"
+      }
+     ],
+     "status": "uygulandı"
+    },
+    "Choking Spores": {
+     "conditions": [
+      {
+       "condition": "Poisoned",
+       "owner": "target",
+       "end": "turnEnd",
+       "rounds": 1
+      }
+     ],
+     "status": "uygulandı"
+    }
+   },
+   "imza": "var"
+  },
+  {
+   "id": "cuggul-forest-2",
+   "name": "Adult Forest Cuggul",
+   "size": "M",
+   "ac": 15,
+   "hp": 82,
+   "speed": 30,
+   "avatar": "boss/cuggul-forest-2.webp",
+   "abilities": {
+    "str": 18,
+    "dex": 12,
+    "con": 14,
+    "int": 6,
+    "wis": 14,
+    "cha": 10
+   },
+   "skills": {
+    "perception": 4
+   },
+   "darkvision": 60,
+   "cr": "4",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Tendril",
+     "bonus": 6,
+     "damage": "10 (1d12 + 4) Bludgeoning damage plus 3 (1d6) Poison damage.",
+     "damageDice": "1d12+4",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 10,
+     "repeat": 2
+    },
+    {
+     "name": "Choking Spores",
+     "bonus": 0,
+     "damage": "Constitution Saving Throw: DC 13, each enemy in a 15-foot Emanation originating from it. Failure: 18 (4d8) Poison damage and the Poisoned condition until the end of its next turn. Success: Half damage.",
+     "save": {
+      "ability": "con",
+      "dc": 13,
+      "halfOnSave": true
+     },
+     "ranged": true,
+     "range": [
+      15,
+      15
+     ],
+     "damageDice": "4d8",
+     "damageType": "poison",
+     "recharge": 5,
+     "repeat": 0,
+     "area": {
+      "shape": "emanation",
+      "sizeFt": 15,
+      "origin": "self",
+      "targets": "enemies"
+     }
+    }
+   ],
+   "traits": "Peaceful, Mycelial Network. Multiattack: The Adult Forest Cuggul makes two Tendril attacks.",
+   "immunities": [
+    "poison"
+   ],
+   "unsupported": [
+    "Durum bağışıklığı: Poisoned",
+    "Duyu: Tremorsense 60 ft"
+   ],
+   "creatureType": "plant",
+   "kaynak": "cuggul",
+   "riders": {
+    "Tendril": {
+     "extra": [
+      {
+       "dice": "1d6",
+       "type": "poison"
+      }
+     ],
+     "status": "uygulandı"
+    },
+    "Choking Spores": {
+     "conditions": [
+      {
+       "condition": "Poisoned",
+       "owner": "target",
+       "end": "turnEnd",
+       "rounds": 1
+      }
+     ],
+     "status": "uygulandı"
+    }
+   },
+   "imza": "var"
+  },
+  {
+   "id": "cuggul-forest-3",
+   "name": "Elder Forest Cuggul",
+   "size": "M",
+   "ac": 18,
+   "hp": 159,
+   "speed": 30,
+   "avatar": "boss/cuggul-forest-3.webp",
+   "abilities": {
+    "str": 20,
+    "dex": 12,
+    "con": 17,
+    "int": 10,
+    "wis": 16,
+    "cha": 12
+   },
+   "saves": {
+    "str": 9,
+    "con": 7,
+    "wis": 7
+   },
+   "skills": {
+    "perception": 7
+   },
+   "darkvision": 60,
+   "cr": "9",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Tendril",
+     "bonus": 9,
+     "damage": "14 (2d8 + 5) Bludgeoning damage plus 10 (3d6) Poison damage.",
+     "damageDice": "2d8+5",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 10,
+     "repeat": 2
+    },
+    {
+     "name": "Choking Spores",
+     "bonus": 0,
+     "damage": "Constitution Saving Throw: DC 16, each enemy in a 20-foot Emanation originating from it. Failure: 31 (7d8) Poison damage and the Poisoned condition until the end of its next turn. Success: Half damage.",
+     "save": {
+      "ability": "con",
+      "dc": 16,
+      "halfOnSave": true
+     },
+     "ranged": true,
+     "range": [
+      20,
+      20
+     ],
+     "damageDice": "7d8",
+     "damageType": "poison",
+     "recharge": 5,
+     "repeat": 0,
+     "area": {
+      "shape": "emanation",
+      "sizeFt": 20,
+      "origin": "self",
+      "targets": "enemies"
+     }
+    }
+   ],
+   "traits": "Peaceful, Mycelial Network, Legendary Resistance (1/Day). Multiattack: The Elder Forest Cuggul makes two Tendril attacks.",
+   "immunities": [
+    "poison"
+   ],
+   "unsupported": [
+    "Durum bağışıklığı: Poisoned",
+    "Duyu: Tremorsense 60 ft"
+   ],
+   "creatureType": "plant",
+   "kaynak": "cuggul",
+   "riders": {
+    "Tendril": {
+     "extra": [
+      {
+       "dice": "3d6",
+       "type": "poison"
+      }
+     ],
+     "status": "uygulandı"
+    },
+    "Choking Spores": {
+     "conditions": [
+      {
+       "condition": "Poisoned",
+       "owner": "target",
+       "end": "turnEnd",
+       "rounds": 1
+      }
+     ],
+     "status": "uygulandı"
+    }
+   },
+   "imza": "var"
+  },
+  {
+   "id": "cuggul-forest-boss",
+   "name": "Great Forest Cuggul",
+   "size": "L",
+   "ac": 19,
+   "hp": 210,
+   "speed": 30,
+   "avatar": "boss/cuggul-forest-boss.webp",
+   "abilities": {
+    "str": 24,
+    "dex": 12,
+    "con": 20,
+    "int": 14,
+    "wis": 18,
+    "cha": 16
+   },
+   "saves": {
+    "str": 12,
+    "con": 10,
+    "wis": 9
+   },
+   "skills": {
+    "perception": 9
+   },
+   "darkvision": 60,
+   "cr": "15",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Tendril",
+     "bonus": 12,
+     "damage": "18 (2d10 + 7) Bludgeoning damage plus 7 (2d6) Poison damage.",
+     "damageDice": "2d10+7",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 15,
+     "repeat": 3
+    },
+    {
+     "name": "Choking Spores",
+     "bonus": 0,
+     "damage": "Constitution Saving Throw: DC 19, each enemy in a 30-foot Emanation originating from it. Failure: 40 (9d8) Poison damage and the Poisoned condition until the end of its next turn. Success: Half damage.",
+     "save": {
+      "ability": "con",
+      "dc": 19,
+      "halfOnSave": true
+     },
+     "ranged": true,
+     "range": [
+      30,
+      30
+     ],
+     "damageDice": "9d8",
+     "damageType": "poison",
+     "recharge": 5,
+     "repeat": 0,
+     "area": {
+      "shape": "emanation",
+      "sizeFt": 30,
+      "origin": "self",
+      "targets": "enemies"
+     }
+    }
+   ],
+   "traits": "Peaceful, Mycelial Network, Legendary Resistance (2/Day). Multiattack: The Great Forest Cuggul makes three Tendril attacks.",
+   "immunities": [
+    "poison"
+   ],
+   "unsupported": [
+    "Durum bağışıklığı: Poisoned",
+    "Duyu: Tremorsense 120 ft"
+   ],
+   "creatureType": "plant",
+   "kaynak": "cuggul",
+   "riders": {
+    "Tendril": {
+     "extra": [
+      {
+       "dice": "2d6",
+       "type": "poison"
+      }
+     ],
+     "status": "uygulandı"
+    },
+    "Choking Spores": {
+     "conditions": [
+      {
+       "condition": "Poisoned",
+       "owner": "target",
+       "end": "turnEnd",
+       "rounds": 1
+      }
+     ],
+     "status": "uygulandı"
+    }
+   },
+   "imza": "var"
+  },
+  {
+   "id": "cuggul-meadow-1",
+   "name": "Meadow Cuggul Sprout",
+   "size": "S",
+   "ac": 13,
+   "hp": 26,
+   "speed": 20,
+   "avatar": "boss/cuggul-meadow-1.webp",
+   "abilities": {
+    "str": 16,
+    "dex": 12,
+    "con": 12,
+    "int": 3,
+    "wis": 12,
+    "cha": 8
+   },
+   "skills": {
+    "perception": 3
+   },
+   "darkvision": 60,
+   "cr": "1",
+   "multiattack": false,
+   "attacks": [
+    {
+     "name": "Tendril",
+     "bonus": 5,
+     "damage": "6 (1d6 + 3) Bludgeoning damage plus 3 (1d6) Psychic damage.",
+     "damageDice": "1d6+3",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 1
+    },
+    {
+     "name": "Soothing Pollen",
+     "bonus": 0,
+     "damage": "Wisdom Saving Throw: DC 11, each enemy in a 10-foot Emanation originating from it. Failure: 4 (1d8) Psychic damage and the Charmed condition until the end of its next turn. Success: Half damage.",
+     "save": {
+      "ability": "wis",
+      "dc": 11,
+      "halfOnSave": true
+     },
+     "ranged": true,
+     "range": [
+      10,
+      10
+     ],
+     "damageDice": "1d8",
+     "damageType": "psychic",
+     "recharge": 5,
+     "repeat": 0,
+     "area": {
+      "shape": "emanation",
+      "sizeFt": 10,
+      "origin": "self",
+      "targets": "enemies"
+     }
+    }
+   ],
+   "traits": "Peaceful, Mycelial Network",
+   "immunities": [
+    "poison"
+   ],
+   "unsupported": [
+    "Durum bağışıklığı: Poisoned",
+    "Duyu: Tremorsense 30 ft"
+   ],
+   "creatureType": "plant",
+   "kaynak": "cuggul",
+   "riders": {
+    "Tendril": {
+     "extra": [
+      {
+       "dice": "1d6",
+       "type": "psychic"
+      }
+     ],
+     "status": "uygulandı"
+    },
+    "Soothing Pollen": {
+     "conditions": [
+      {
+       "condition": "Charmed",
+       "owner": "target",
+       "end": "turnEnd",
+       "rounds": 1
+      }
+     ],
+     "status": "uygulandı"
+    }
+   },
+   "imza": "var"
+  },
+  {
+   "id": "cuggul-meadow-2",
+   "name": "Adult Meadow Cuggul",
+   "size": "M",
+   "ac": 15,
+   "hp": 82,
+   "speed": 30,
+   "avatar": "boss/cuggul-meadow-2.webp",
+   "abilities": {
+    "str": 18,
+    "dex": 12,
+    "con": 14,
+    "int": 6,
+    "wis": 14,
+    "cha": 10
+   },
+   "skills": {
+    "perception": 4
+   },
+   "darkvision": 60,
+   "cr": "4",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Tendril",
+     "bonus": 6,
+     "damage": "10 (1d12 + 4) Bludgeoning damage plus 3 (1d6) Psychic damage.",
+     "damageDice": "1d12+4",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 10,
+     "repeat": 2
+    },
+    {
+     "name": "Soothing Pollen",
+     "bonus": 0,
+     "damage": "Wisdom Saving Throw: DC 13, each enemy in a 15-foot Emanation originating from it. Failure: 18 (4d8) Psychic damage and the Charmed condition until the end of its next turn. Success: Half damage.",
+     "save": {
+      "ability": "wis",
+      "dc": 13,
+      "halfOnSave": true
+     },
+     "ranged": true,
+     "range": [
+      15,
+      15
+     ],
+     "damageDice": "4d8",
+     "damageType": "psychic",
+     "recharge": 5,
+     "repeat": 0,
+     "area": {
+      "shape": "emanation",
+      "sizeFt": 15,
+      "origin": "self",
+      "targets": "enemies"
+     }
+    }
+   ],
+   "traits": "Peaceful, Mycelial Network. Multiattack: The Adult Meadow Cuggul makes two Tendril attacks.",
+   "immunities": [
+    "poison"
+   ],
+   "unsupported": [
+    "Durum bağışıklığı: Poisoned",
+    "Duyu: Tremorsense 60 ft"
+   ],
+   "creatureType": "plant",
+   "kaynak": "cuggul",
+   "riders": {
+    "Tendril": {
+     "extra": [
+      {
+       "dice": "1d6",
+       "type": "psychic"
+      }
+     ],
+     "status": "uygulandı"
+    },
+    "Soothing Pollen": {
+     "conditions": [
+      {
+       "condition": "Charmed",
+       "owner": "target",
+       "end": "turnEnd",
+       "rounds": 1
+      }
+     ],
+     "status": "uygulandı"
+    }
+   },
+   "imza": "var"
+  },
+  {
+   "id": "cuggul-meadow-3",
+   "name": "Elder Meadow Cuggul",
+   "size": "M",
+   "ac": 18,
+   "hp": 159,
+   "speed": 30,
+   "avatar": "boss/cuggul-meadow-3.webp",
+   "abilities": {
+    "str": 20,
+    "dex": 12,
+    "con": 17,
+    "int": 10,
+    "wis": 16,
+    "cha": 12
+   },
+   "saves": {
+    "str": 9,
+    "con": 7,
+    "wis": 7
+   },
+   "skills": {
+    "perception": 7
+   },
+   "darkvision": 60,
+   "cr": "9",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Tendril",
+     "bonus": 9,
+     "damage": "14 (2d8 + 5) Bludgeoning damage plus 10 (3d6) Psychic damage.",
+     "damageDice": "2d8+5",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 10,
+     "repeat": 2
+    },
+    {
+     "name": "Soothing Pollen",
+     "bonus": 0,
+     "damage": "Wisdom Saving Throw: DC 16, each enemy in a 20-foot Emanation originating from it. Failure: 31 (7d8) Psychic damage and the Charmed condition until the end of its next turn. Success: Half damage.",
+     "save": {
+      "ability": "wis",
+      "dc": 16,
+      "halfOnSave": true
+     },
+     "ranged": true,
+     "range": [
+      20,
+      20
+     ],
+     "damageDice": "7d8",
+     "damageType": "psychic",
+     "recharge": 5,
+     "repeat": 0,
+     "area": {
+      "shape": "emanation",
+      "sizeFt": 20,
+      "origin": "self",
+      "targets": "enemies"
+     }
+    }
+   ],
+   "traits": "Peaceful, Mycelial Network, Legendary Resistance (1/Day). Multiattack: The Elder Meadow Cuggul makes two Tendril attacks.",
+   "immunities": [
+    "poison"
+   ],
+   "unsupported": [
+    "Durum bağışıklığı: Poisoned",
+    "Duyu: Tremorsense 60 ft"
+   ],
+   "creatureType": "plant",
+   "kaynak": "cuggul",
+   "riders": {
+    "Tendril": {
+     "extra": [
+      {
+       "dice": "3d6",
+       "type": "psychic"
+      }
+     ],
+     "status": "uygulandı"
+    },
+    "Soothing Pollen": {
+     "conditions": [
+      {
+       "condition": "Charmed",
+       "owner": "target",
+       "end": "turnEnd",
+       "rounds": 1
+      }
+     ],
+     "status": "uygulandı"
+    }
+   },
+   "imza": "var"
+  },
+  {
+   "id": "cuggul-meadow-boss",
+   "name": "Great Meadow Cuggul",
+   "size": "L",
+   "ac": 19,
+   "hp": 210,
+   "speed": 30,
+   "avatar": "boss/cuggul-meadow-boss.webp",
+   "abilities": {
+    "str": 24,
+    "dex": 12,
+    "con": 20,
+    "int": 14,
+    "wis": 18,
+    "cha": 16
+   },
+   "saves": {
+    "str": 12,
+    "con": 10,
+    "wis": 9
+   },
+   "skills": {
+    "perception": 9
+   },
+   "darkvision": 60,
+   "cr": "15",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Tendril",
+     "bonus": 12,
+     "damage": "18 (2d10 + 7) Bludgeoning damage plus 7 (2d6) Psychic damage.",
+     "damageDice": "2d10+7",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 15,
+     "repeat": 3
+    },
+    {
+     "name": "Soothing Pollen",
+     "bonus": 0,
+     "damage": "Wisdom Saving Throw: DC 19, each enemy in a 30-foot Emanation originating from it. Failure: 40 (9d8) Psychic damage and the Charmed condition until the end of its next turn. Success: Half damage.",
+     "save": {
+      "ability": "wis",
+      "dc": 19,
+      "halfOnSave": true
+     },
+     "ranged": true,
+     "range": [
+      30,
+      30
+     ],
+     "damageDice": "9d8",
+     "damageType": "psychic",
+     "recharge": 5,
+     "repeat": 0,
+     "area": {
+      "shape": "emanation",
+      "sizeFt": 30,
+      "origin": "self",
+      "targets": "enemies"
+     }
+    }
+   ],
+   "traits": "Peaceful, Mycelial Network, Legendary Resistance (2/Day). Multiattack: The Great Meadow Cuggul makes three Tendril attacks.",
+   "immunities": [
+    "poison"
+   ],
+   "unsupported": [
+    "Durum bağışıklığı: Poisoned",
+    "Duyu: Tremorsense 120 ft"
+   ],
+   "creatureType": "plant",
+   "kaynak": "cuggul",
+   "riders": {
+    "Tendril": {
+     "extra": [
+      {
+       "dice": "2d6",
+       "type": "psychic"
+      }
+     ],
+     "status": "uygulandı"
+    },
+    "Soothing Pollen": {
+     "conditions": [
+      {
+       "condition": "Charmed",
+       "owner": "target",
+       "end": "turnEnd",
+       "rounds": 1
+      }
+     ],
+     "status": "uygulandı"
+    }
+   },
+   "imza": "var"
+  },
+  {
+   "id": "cuggul-ice-1",
+   "name": "Ice Cuggul Sprout",
+   "size": "S",
+   "ac": 13,
+   "hp": 26,
+   "speed": 20,
+   "avatar": "boss/cuggul-ice-1.webp",
+   "abilities": {
+    "str": 16,
+    "dex": 12,
+    "con": 12,
+    "int": 3,
+    "wis": 12,
+    "cha": 8
+   },
+   "skills": {
+    "perception": 3
+   },
+   "darkvision": 60,
+   "cr": "1",
+   "multiattack": false,
+   "attacks": [
+    {
+     "name": "Tendril",
+     "bonus": 5,
+     "damage": "6 (1d6 + 3) Bludgeoning damage plus 3 (1d6) Cold damage.",
+     "damageDice": "1d6+3",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 1
+    },
+    {
+     "name": "Rime Spores",
+     "bonus": 0,
+     "damage": "Constitution Saving Throw: DC 11, each enemy in a 10-foot Emanation originating from it. Failure: 4 (1d8) Cold damage and its Speed is reduced by 10 feet until the start of the Ice Cuggul Sprout's next turn. Success: Half damage.",
+     "save": {
+      "ability": "con",
+      "dc": 11,
+      "halfOnSave": true
+     },
+     "ranged": true,
+     "range": [
+      10,
+      10
+     ],
+     "damageDice": "1d8",
+     "damageType": "cold",
+     "recharge": 5,
+     "repeat": 0,
+     "area": {
+      "shape": "emanation",
+      "sizeFt": 10,
+      "origin": "self",
+      "targets": "enemies"
+     }
+    }
+   ],
+   "traits": "Peaceful, Mycelial Network",
+   "immunities": [
+    "poison",
+    "cold"
+   ],
+   "unsupported": [
+    "Durum bağışıklığı: Poisoned",
+    "Duyu: Tremorsense 30 ft"
+   ],
+   "creatureType": "plant",
+   "kaynak": "cuggul",
+   "riders": {
+    "Tendril": {
+     "extra": [
+      {
+       "dice": "1d6",
+       "type": "cold"
+      }
+     ],
+     "status": "uygulandı"
+    }
+   },
+   "imza": "var"
+  },
+  {
+   "id": "cuggul-ice-2",
+   "name": "Adult Ice Cuggul",
+   "size": "M",
+   "ac": 15,
+   "hp": 82,
+   "speed": 30,
+   "avatar": "boss/cuggul-ice-2.webp",
+   "abilities": {
+    "str": 18,
+    "dex": 12,
+    "con": 14,
+    "int": 6,
+    "wis": 14,
+    "cha": 10
+   },
+   "skills": {
+    "perception": 4
+   },
+   "darkvision": 60,
+   "cr": "4",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Tendril",
+     "bonus": 6,
+     "damage": "10 (1d12 + 4) Bludgeoning damage plus 3 (1d6) Cold damage.",
+     "damageDice": "1d12+4",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 10,
+     "repeat": 2
+    },
+    {
+     "name": "Rime Spores",
+     "bonus": 0,
+     "damage": "Constitution Saving Throw: DC 13, each enemy in a 15-foot Emanation originating from it. Failure: 18 (4d8) Cold damage and its Speed is reduced by 10 feet until the start of the Adult Ice Cuggul's next turn. Success: Half damage.",
+     "save": {
+      "ability": "con",
+      "dc": 13,
+      "halfOnSave": true
+     },
+     "ranged": true,
+     "range": [
+      15,
+      15
+     ],
+     "damageDice": "4d8",
+     "damageType": "cold",
+     "recharge": 5,
+     "repeat": 0,
+     "area": {
+      "shape": "emanation",
+      "sizeFt": 15,
+      "origin": "self",
+      "targets": "enemies"
+     }
+    }
+   ],
+   "traits": "Peaceful, Mycelial Network. Multiattack: The Adult Ice Cuggul makes two Tendril attacks.",
+   "immunities": [
+    "poison",
+    "cold"
+   ],
+   "unsupported": [
+    "Durum bağışıklığı: Poisoned",
+    "Duyu: Tremorsense 60 ft"
+   ],
+   "creatureType": "plant",
+   "kaynak": "cuggul",
+   "riders": {
+    "Tendril": {
+     "extra": [
+      {
+       "dice": "1d6",
+       "type": "cold"
+      }
+     ],
+     "status": "uygulandı"
+    }
+   },
+   "imza": "var"
+  },
+  {
+   "id": "cuggul-ice-3",
+   "name": "Elder Ice Cuggul",
+   "size": "M",
+   "ac": 18,
+   "hp": 159,
+   "speed": 30,
+   "avatar": "boss/cuggul-ice-3.webp",
+   "abilities": {
+    "str": 20,
+    "dex": 12,
+    "con": 17,
+    "int": 10,
+    "wis": 16,
+    "cha": 12
+   },
+   "saves": {
+    "str": 9,
+    "con": 7,
+    "wis": 7
+   },
+   "skills": {
+    "perception": 7
+   },
+   "darkvision": 60,
+   "cr": "9",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Tendril",
+     "bonus": 9,
+     "damage": "14 (2d8 + 5) Bludgeoning damage plus 10 (3d6) Cold damage.",
+     "damageDice": "2d8+5",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 10,
+     "repeat": 2
+    },
+    {
+     "name": "Rime Spores",
+     "bonus": 0,
+     "damage": "Constitution Saving Throw: DC 16, each enemy in a 20-foot Emanation originating from it. Failure: 31 (7d8) Cold damage and its Speed is reduced by 10 feet until the start of the Elder Ice Cuggul's next turn. Success: Half damage.",
+     "save": {
+      "ability": "con",
+      "dc": 16,
+      "halfOnSave": true
+     },
+     "ranged": true,
+     "range": [
+      20,
+      20
+     ],
+     "damageDice": "7d8",
+     "damageType": "cold",
+     "recharge": 5,
+     "repeat": 0,
+     "area": {
+      "shape": "emanation",
+      "sizeFt": 20,
+      "origin": "self",
+      "targets": "enemies"
+     }
+    }
+   ],
+   "traits": "Peaceful, Mycelial Network, Legendary Resistance (1/Day). Multiattack: The Elder Ice Cuggul makes two Tendril attacks.",
+   "immunities": [
+    "poison",
+    "cold"
+   ],
+   "unsupported": [
+    "Durum bağışıklığı: Poisoned",
+    "Duyu: Tremorsense 60 ft"
+   ],
+   "creatureType": "plant",
+   "kaynak": "cuggul",
+   "riders": {
+    "Tendril": {
+     "extra": [
+      {
+       "dice": "3d6",
+       "type": "cold"
+      }
+     ],
+     "status": "uygulandı"
+    }
+   },
+   "imza": "var"
+  },
+  {
+   "id": "cuggul-ice-boss",
+   "name": "Great Ice Cuggul",
+   "size": "L",
+   "ac": 19,
+   "hp": 210,
+   "speed": 30,
+   "avatar": "boss/cuggul-ice-boss.webp",
+   "abilities": {
+    "str": 24,
+    "dex": 12,
+    "con": 20,
+    "int": 14,
+    "wis": 18,
+    "cha": 16
+   },
+   "saves": {
+    "str": 12,
+    "con": 10,
+    "wis": 9
+   },
+   "skills": {
+    "perception": 9
+   },
+   "darkvision": 60,
+   "cr": "15",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Tendril",
+     "bonus": 12,
+     "damage": "18 (2d10 + 7) Bludgeoning damage plus 7 (2d6) Cold damage.",
+     "damageDice": "2d10+7",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 15,
+     "repeat": 3
+    },
+    {
+     "name": "Rime Spores",
+     "bonus": 0,
+     "damage": "Constitution Saving Throw: DC 19, each enemy in a 30-foot Emanation originating from it. Failure: 40 (9d8) Cold damage and its Speed is reduced by 10 feet until the start of the Great Ice Cuggul's next turn. Success: Half damage.",
+     "save": {
+      "ability": "con",
+      "dc": 19,
+      "halfOnSave": true
+     },
+     "ranged": true,
+     "range": [
+      30,
+      30
+     ],
+     "damageDice": "9d8",
+     "damageType": "cold",
+     "recharge": 5,
+     "repeat": 0,
+     "area": {
+      "shape": "emanation",
+      "sizeFt": 30,
+      "origin": "self",
+      "targets": "enemies"
+     }
+    }
+   ],
+   "traits": "Peaceful, Mycelial Network, Legendary Resistance (2/Day). Multiattack: The Great Ice Cuggul makes three Tendril attacks.",
+   "immunities": [
+    "poison",
+    "cold"
+   ],
+   "unsupported": [
+    "Durum bağışıklığı: Poisoned",
+    "Duyu: Tremorsense 120 ft"
+   ],
+   "creatureType": "plant",
+   "kaynak": "cuggul",
+   "riders": {
+    "Tendril": {
+     "extra": [
+      {
+       "dice": "2d6",
+       "type": "cold"
+      }
+     ],
+     "status": "uygulandı"
+    }
+   },
+   "imza": "var"
+  },
+  {
+   "id": "cuggul-lava-1",
+   "name": "Lava Cuggul Sprout",
+   "size": "S",
+   "ac": 13,
+   "hp": 26,
+   "speed": 20,
+   "avatar": "boss/cuggul-lava-1.webp",
+   "abilities": {
+    "str": 16,
+    "dex": 12,
+    "con": 12,
+    "int": 3,
+    "wis": 12,
+    "cha": 8
+   },
+   "skills": {
+    "perception": 3
+   },
+   "darkvision": 60,
+   "cr": "1",
+   "multiattack": false,
+   "attacks": [
+    {
+     "name": "Tendril",
+     "bonus": 5,
+     "damage": "6 (1d6 + 3) Bludgeoning damage plus 3 (1d6) Fire damage.",
+     "damageDice": "1d6+3",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 1
+    },
+    {
+     "name": "Cinder Spores",
+     "bonus": 0,
+     "damage": "Dexterity Saving Throw: DC 11, each enemy in a 10-foot Emanation originating from it. Failure: 4 (1d8) Fire damage and the Frightened condition until the end of its next turn. Success: Half damage.",
+     "save": {
+      "ability": "dex",
+      "dc": 11,
+      "halfOnSave": true
+     },
+     "ranged": true,
+     "range": [
+      10,
+      10
+     ],
+     "damageDice": "1d8",
+     "damageType": "fire",
+     "recharge": 5,
+     "repeat": 0,
+     "area": {
+      "shape": "emanation",
+      "sizeFt": 10,
+      "origin": "self",
+      "targets": "enemies"
+     }
+    }
+   ],
+   "traits": "Peaceful, Mycelial Network",
+   "immunities": [
+    "poison",
+    "fire"
+   ],
+   "unsupported": [
+    "Durum bağışıklığı: Poisoned",
+    "Duyu: Tremorsense 30 ft"
+   ],
+   "creatureType": "plant",
+   "kaynak": "cuggul",
+   "riders": {
+    "Tendril": {
+     "extra": [
+      {
+       "dice": "1d6",
+       "type": "fire"
+      }
+     ],
+     "status": "uygulandı"
+    },
+    "Cinder Spores": {
+     "conditions": [
+      {
+       "condition": "Frightened",
+       "owner": "target",
+       "end": "turnEnd",
+       "rounds": 1
+      }
+     ],
+     "status": "uygulandı"
+    }
+   },
+   "imza": "var"
+  },
+  {
+   "id": "cuggul-lava-2",
+   "name": "Adult Lava Cuggul",
+   "size": "M",
+   "ac": 15,
+   "hp": 82,
+   "speed": 30,
+   "avatar": "boss/cuggul-lava-2.webp",
+   "abilities": {
+    "str": 18,
+    "dex": 12,
+    "con": 14,
+    "int": 6,
+    "wis": 14,
+    "cha": 10
+   },
+   "skills": {
+    "perception": 4
+   },
+   "darkvision": 60,
+   "cr": "4",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Tendril",
+     "bonus": 6,
+     "damage": "10 (1d12 + 4) Bludgeoning damage plus 3 (1d6) Fire damage.",
+     "damageDice": "1d12+4",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 10,
+     "repeat": 2
+    },
+    {
+     "name": "Cinder Spores",
+     "bonus": 0,
+     "damage": "Dexterity Saving Throw: DC 13, each enemy in a 15-foot Emanation originating from it. Failure: 18 (4d8) Fire damage and the Frightened condition until the end of its next turn. Success: Half damage.",
+     "save": {
+      "ability": "dex",
+      "dc": 13,
+      "halfOnSave": true
+     },
+     "ranged": true,
+     "range": [
+      15,
+      15
+     ],
+     "damageDice": "4d8",
+     "damageType": "fire",
+     "recharge": 5,
+     "repeat": 0,
+     "area": {
+      "shape": "emanation",
+      "sizeFt": 15,
+      "origin": "self",
+      "targets": "enemies"
+     }
+    }
+   ],
+   "traits": "Peaceful, Mycelial Network. Multiattack: The Adult Lava Cuggul makes two Tendril attacks.",
+   "immunities": [
+    "poison",
+    "fire"
+   ],
+   "unsupported": [
+    "Durum bağışıklığı: Poisoned",
+    "Duyu: Tremorsense 60 ft"
+   ],
+   "creatureType": "plant",
+   "kaynak": "cuggul",
+   "riders": {
+    "Tendril": {
+     "extra": [
+      {
+       "dice": "1d6",
+       "type": "fire"
+      }
+     ],
+     "status": "uygulandı"
+    },
+    "Cinder Spores": {
+     "conditions": [
+      {
+       "condition": "Frightened",
+       "owner": "target",
+       "end": "turnEnd",
+       "rounds": 1
+      }
+     ],
+     "status": "uygulandı"
+    }
+   },
+   "imza": "var"
+  },
+  {
+   "id": "cuggul-lava-3",
+   "name": "Elder Lava Cuggul",
+   "size": "M",
+   "ac": 18,
+   "hp": 159,
+   "speed": 30,
+   "avatar": "boss/cuggul-lava-3.webp",
+   "abilities": {
+    "str": 20,
+    "dex": 12,
+    "con": 17,
+    "int": 10,
+    "wis": 16,
+    "cha": 12
+   },
+   "saves": {
+    "str": 9,
+    "con": 7,
+    "wis": 7
+   },
+   "skills": {
+    "perception": 7
+   },
+   "darkvision": 60,
+   "cr": "9",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Tendril",
+     "bonus": 9,
+     "damage": "14 (2d8 + 5) Bludgeoning damage plus 10 (3d6) Fire damage.",
+     "damageDice": "2d8+5",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 10,
+     "repeat": 2
+    },
+    {
+     "name": "Cinder Spores",
+     "bonus": 0,
+     "damage": "Dexterity Saving Throw: DC 16, each enemy in a 20-foot Emanation originating from it. Failure: 31 (7d8) Fire damage and the Frightened condition until the end of its next turn. Success: Half damage.",
+     "save": {
+      "ability": "dex",
+      "dc": 16,
+      "halfOnSave": true
+     },
+     "ranged": true,
+     "range": [
+      20,
+      20
+     ],
+     "damageDice": "7d8",
+     "damageType": "fire",
+     "recharge": 5,
+     "repeat": 0,
+     "area": {
+      "shape": "emanation",
+      "sizeFt": 20,
+      "origin": "self",
+      "targets": "enemies"
+     }
+    }
+   ],
+   "traits": "Peaceful, Mycelial Network, Legendary Resistance (1/Day). Multiattack: The Elder Lava Cuggul makes two Tendril attacks.",
+   "immunities": [
+    "poison",
+    "fire"
+   ],
+   "unsupported": [
+    "Durum bağışıklığı: Poisoned",
+    "Duyu: Tremorsense 60 ft"
+   ],
+   "creatureType": "plant",
+   "kaynak": "cuggul",
+   "riders": {
+    "Tendril": {
+     "extra": [
+      {
+       "dice": "3d6",
+       "type": "fire"
+      }
+     ],
+     "status": "uygulandı"
+    },
+    "Cinder Spores": {
+     "conditions": [
+      {
+       "condition": "Frightened",
+       "owner": "target",
+       "end": "turnEnd",
+       "rounds": 1
+      }
+     ],
+     "status": "uygulandı"
+    }
+   },
+   "imza": "var"
+  },
+  {
+   "id": "cuggul-lava-boss",
+   "name": "Great Lava Cuggul",
+   "size": "L",
+   "ac": 19,
+   "hp": 210,
+   "speed": 30,
+   "avatar": "boss/cuggul-lava-boss.webp",
+   "abilities": {
+    "str": 24,
+    "dex": 12,
+    "con": 20,
+    "int": 14,
+    "wis": 18,
+    "cha": 16
+   },
+   "saves": {
+    "str": 12,
+    "con": 10,
+    "wis": 9
+   },
+   "skills": {
+    "perception": 9
+   },
+   "darkvision": 60,
+   "cr": "15",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Tendril",
+     "bonus": 12,
+     "damage": "18 (2d10 + 7) Bludgeoning damage plus 7 (2d6) Fire damage.",
+     "damageDice": "2d10+7",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 15,
+     "repeat": 3
+    },
+    {
+     "name": "Cinder Spores",
+     "bonus": 0,
+     "damage": "Dexterity Saving Throw: DC 19, each enemy in a 30-foot Emanation originating from it. Failure: 40 (9d8) Fire damage and the Frightened condition until the end of its next turn. Success: Half damage.",
+     "save": {
+      "ability": "dex",
+      "dc": 19,
+      "halfOnSave": true
+     },
+     "ranged": true,
+     "range": [
+      30,
+      30
+     ],
+     "damageDice": "9d8",
+     "damageType": "fire",
+     "recharge": 5,
+     "repeat": 0,
+     "area": {
+      "shape": "emanation",
+      "sizeFt": 30,
+      "origin": "self",
+      "targets": "enemies"
+     }
+    }
+   ],
+   "traits": "Peaceful, Mycelial Network, Legendary Resistance (2/Day). Multiattack: The Great Lava Cuggul makes three Tendril attacks.",
+   "immunities": [
+    "poison",
+    "fire"
+   ],
+   "unsupported": [
+    "Durum bağışıklığı: Poisoned",
+    "Duyu: Tremorsense 120 ft"
+   ],
+   "creatureType": "plant",
+   "kaynak": "cuggul",
+   "riders": {
+    "Tendril": {
+     "extra": [
+      {
+       "dice": "2d6",
+       "type": "fire"
+      }
+     ],
+     "status": "uygulandı"
+    },
+    "Cinder Spores": {
+     "conditions": [
+      {
+       "condition": "Frightened",
+       "owner": "target",
+       "end": "turnEnd",
+       "rounds": 1
+      }
+     ],
+     "status": "uygulandı"
+    }
+   },
+   "imza": "var"
+  },
+  {
+   "id": "cuggul-rock-1",
+   "name": "Rock Cuggul Sprout",
+   "size": "S",
+   "ac": 13,
+   "hp": 26,
+   "speed": 20,
+   "avatar": "boss/cuggul-rock-1.webp",
+   "abilities": {
+    "str": 16,
+    "dex": 12,
+    "con": 12,
+    "int": 3,
+    "wis": 12,
+    "cha": 8
+   },
+   "skills": {
+    "perception": 3
+   },
+   "darkvision": 60,
+   "cr": "1",
+   "multiattack": false,
+   "attacks": [
+    {
+     "name": "Tendril",
+     "bonus": 5,
+     "damage": "6 (1d6 + 3) Bludgeoning damage plus 3 (1d6) Bludgeoning damage.",
+     "damageDice": "1d6+3",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 1
+    },
+    {
+     "name": "Grit Burst",
+     "bonus": 0,
+     "damage": "Strength Saving Throw: DC 11, each enemy in a 10-foot Emanation originating from it. Failure: 4 (1d8) Bludgeoning damage and the Prone condition. Success: Half damage.",
+     "save": {
+      "ability": "str",
+      "dc": 11,
+      "halfOnSave": true
+     },
+     "ranged": true,
+     "range": [
+      10,
+      10
+     ],
+     "damageDice": "1d8",
+     "damageType": "bludgeoning",
+     "recharge": 5,
+     "repeat": 0,
+     "area": {
+      "shape": "emanation",
+      "sizeFt": 10,
+      "origin": "self",
+      "targets": "enemies"
+     }
+    }
+   ],
+   "traits": "Peaceful, Mycelial Network",
+   "immunities": [
+    "poison"
+   ],
+   "unsupported": [
+    "Durum bağışıklığı: Poisoned",
+    "Duyu: Tremorsense 30 ft"
+   ],
+   "creatureType": "plant",
+   "kaynak": "cuggul",
+   "riders": {
+    "Tendril": {
+     "extra": [
+      {
+       "dice": "1d6",
+       "type": "bludgeoning"
+      }
+     ],
+     "status": "uygulandı"
+    },
+    "Grit Burst": {
+     "conditions": [
+      {
+       "condition": "Prone",
+       "owner": "target"
+      }
+     ],
+     "status": "uygulandı"
+    }
+   },
+   "imza": "var"
+  },
+  {
+   "id": "cuggul-rock-2",
+   "name": "Adult Rock Cuggul",
+   "size": "M",
+   "ac": 15,
+   "hp": 82,
+   "speed": 30,
+   "avatar": "boss/cuggul-rock-2.webp",
+   "abilities": {
+    "str": 18,
+    "dex": 12,
+    "con": 14,
+    "int": 6,
+    "wis": 14,
+    "cha": 10
+   },
+   "skills": {
+    "perception": 4
+   },
+   "darkvision": 60,
+   "cr": "4",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Tendril",
+     "bonus": 6,
+     "damage": "10 (1d12 + 4) Bludgeoning damage plus 3 (1d6) Bludgeoning damage.",
+     "damageDice": "1d12+4",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 10,
+     "repeat": 2
+    },
+    {
+     "name": "Grit Burst",
+     "bonus": 0,
+     "damage": "Strength Saving Throw: DC 13, each enemy in a 15-foot Emanation originating from it. Failure: 18 (4d8) Bludgeoning damage and the Prone condition. Success: Half damage.",
+     "save": {
+      "ability": "str",
+      "dc": 13,
+      "halfOnSave": true
+     },
+     "ranged": true,
+     "range": [
+      15,
+      15
+     ],
+     "damageDice": "4d8",
+     "damageType": "bludgeoning",
+     "recharge": 5,
+     "repeat": 0,
+     "area": {
+      "shape": "emanation",
+      "sizeFt": 15,
+      "origin": "self",
+      "targets": "enemies"
+     }
+    }
+   ],
+   "traits": "Peaceful, Mycelial Network. Multiattack: The Adult Rock Cuggul makes two Tendril attacks.",
+   "immunities": [
+    "poison"
+   ],
+   "unsupported": [
+    "Durum bağışıklığı: Poisoned",
+    "Duyu: Tremorsense 60 ft"
+   ],
+   "creatureType": "plant",
+   "kaynak": "cuggul",
+   "riders": {
+    "Tendril": {
+     "extra": [
+      {
+       "dice": "1d6",
+       "type": "bludgeoning"
+      }
+     ],
+     "status": "uygulandı"
+    },
+    "Grit Burst": {
+     "conditions": [
+      {
+       "condition": "Prone",
+       "owner": "target"
+      }
+     ],
+     "status": "uygulandı"
+    }
+   },
+   "imza": "var"
+  },
+  {
+   "id": "cuggul-rock-3",
+   "name": "Elder Rock Cuggul",
+   "size": "M",
+   "ac": 18,
+   "hp": 159,
+   "speed": 30,
+   "avatar": "boss/cuggul-rock-3.webp",
+   "abilities": {
+    "str": 20,
+    "dex": 12,
+    "con": 17,
+    "int": 10,
+    "wis": 16,
+    "cha": 12
+   },
+   "saves": {
+    "str": 9,
+    "con": 7,
+    "wis": 7
+   },
+   "skills": {
+    "perception": 7
+   },
+   "darkvision": 60,
+   "cr": "9",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Tendril",
+     "bonus": 9,
+     "damage": "14 (2d8 + 5) Bludgeoning damage plus 10 (3d6) Bludgeoning damage.",
+     "damageDice": "2d8+5",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 10,
+     "repeat": 2
+    },
+    {
+     "name": "Grit Burst",
+     "bonus": 0,
+     "damage": "Strength Saving Throw: DC 16, each enemy in a 20-foot Emanation originating from it. Failure: 31 (7d8) Bludgeoning damage and the Prone condition. Success: Half damage.",
+     "save": {
+      "ability": "str",
+      "dc": 16,
+      "halfOnSave": true
+     },
+     "ranged": true,
+     "range": [
+      20,
+      20
+     ],
+     "damageDice": "7d8",
+     "damageType": "bludgeoning",
+     "recharge": 5,
+     "repeat": 0,
+     "area": {
+      "shape": "emanation",
+      "sizeFt": 20,
+      "origin": "self",
+      "targets": "enemies"
+     }
+    }
+   ],
+   "traits": "Peaceful, Mycelial Network, Legendary Resistance (1/Day). Multiattack: The Elder Rock Cuggul makes two Tendril attacks.",
+   "immunities": [
+    "poison"
+   ],
+   "unsupported": [
+    "Durum bağışıklığı: Poisoned",
+    "Duyu: Tremorsense 60 ft"
+   ],
+   "creatureType": "plant",
+   "kaynak": "cuggul",
+   "riders": {
+    "Tendril": {
+     "extra": [
+      {
+       "dice": "3d6",
+       "type": "bludgeoning"
+      }
+     ],
+     "status": "uygulandı"
+    },
+    "Grit Burst": {
+     "conditions": [
+      {
+       "condition": "Prone",
+       "owner": "target"
+      }
+     ],
+     "status": "uygulandı"
+    }
+   },
+   "imza": "var"
+  },
+  {
+   "id": "cuggul-rock-boss",
+   "name": "Great Rock Cuggul",
+   "size": "L",
+   "ac": 19,
+   "hp": 210,
+   "speed": 30,
+   "avatar": "boss/cuggul-rock-boss.webp",
+   "abilities": {
+    "str": 24,
+    "dex": 12,
+    "con": 20,
+    "int": 14,
+    "wis": 18,
+    "cha": 16
+   },
+   "saves": {
+    "str": 12,
+    "con": 10,
+    "wis": 9
+   },
+   "skills": {
+    "perception": 9
+   },
+   "darkvision": 60,
+   "cr": "15",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Tendril",
+     "bonus": 12,
+     "damage": "18 (2d10 + 7) Bludgeoning damage plus 7 (2d6) Bludgeoning damage.",
+     "damageDice": "2d10+7",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 15,
+     "repeat": 3
+    },
+    {
+     "name": "Grit Burst",
+     "bonus": 0,
+     "damage": "Strength Saving Throw: DC 19, each enemy in a 30-foot Emanation originating from it. Failure: 40 (9d8) Bludgeoning damage and the Prone condition. Success: Half damage.",
+     "save": {
+      "ability": "str",
+      "dc": 19,
+      "halfOnSave": true
+     },
+     "ranged": true,
+     "range": [
+      30,
+      30
+     ],
+     "damageDice": "9d8",
+     "damageType": "bludgeoning",
+     "recharge": 5,
+     "repeat": 0,
+     "area": {
+      "shape": "emanation",
+      "sizeFt": 30,
+      "origin": "self",
+      "targets": "enemies"
+     }
+    }
+   ],
+   "traits": "Peaceful, Mycelial Network, Legendary Resistance (2/Day). Multiattack: The Great Rock Cuggul makes three Tendril attacks.",
+   "immunities": [
+    "poison"
+   ],
+   "unsupported": [
+    "Durum bağışıklığı: Poisoned",
+    "Duyu: Tremorsense 120 ft"
+   ],
+   "creatureType": "plant",
+   "kaynak": "cuggul",
+   "riders": {
+    "Tendril": {
+     "extra": [
+      {
+       "dice": "2d6",
+       "type": "bludgeoning"
+      }
+     ],
+     "status": "uygulandı"
+    },
+    "Grit Burst": {
+     "conditions": [
+      {
+       "condition": "Prone",
+       "owner": "target"
+      }
+     ],
+     "status": "uygulandı"
+    }
+   },
+   "imza": "var"
+  },
+  {
+   "id": "cuggul-root-1",
+   "name": "Root Cuggul Sprout",
+   "size": "S",
+   "ac": 13,
+   "hp": 26,
+   "speed": 20,
+   "avatar": "boss/cuggul-root-1.webp",
+   "abilities": {
+    "str": 16,
+    "dex": 12,
+    "con": 12,
+    "int": 3,
+    "wis": 12,
+    "cha": 8
+   },
+   "skills": {
+    "perception": 3
+   },
+   "darkvision": 60,
+   "cr": "1",
+   "multiattack": false,
+   "attacks": [
+    {
+     "name": "Tendril",
+     "bonus": 5,
+     "damage": "6 (1d6 + 3) Bludgeoning damage plus 3 (1d6) Necrotic damage.",
+     "damageDice": "1d6+3",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 1
+    },
+    {
+     "name": "Binding Mycelium",
+     "bonus": 0,
+     "damage": "Strength Saving Throw: DC 11, each enemy in a 10-foot Emanation originating from it. Failure: 4 (1d8) Necrotic damage and the Restrained condition until the end of its next turn. Success: Half damage.",
+     "save": {
+      "ability": "str",
+      "dc": 11,
+      "halfOnSave": true
+     },
+     "ranged": true,
+     "range": [
+      10,
+      10
+     ],
+     "damageDice": "1d8",
+     "damageType": "necrotic",
+     "recharge": 5,
+     "repeat": 0,
+     "area": {
+      "shape": "emanation",
+      "sizeFt": 10,
+      "origin": "self",
+      "targets": "enemies"
+     }
+    }
+   ],
+   "traits": "Territorial",
+   "immunities": [
+    "poison"
+   ],
+   "unsupported": [
+    "Durum bağışıklığı: Poisoned",
+    "Duyu: Tremorsense 30 ft"
+   ],
+   "creatureType": "plant",
+   "kaynak": "cuggul",
+   "riders": {
+    "Tendril": {
+     "extra": [
+      {
+       "dice": "1d6",
+       "type": "necrotic"
+      }
+     ],
+     "status": "uygulandı"
+    },
+    "Binding Mycelium": {
+     "conditions": [
+      {
+       "condition": "Restrained",
+       "owner": "target",
+       "end": "turnEnd",
+       "rounds": 1
+      }
+     ],
+     "status": "uygulandı"
+    }
+   },
+   "imza": "var"
+  },
+  {
+   "id": "cuggul-root-2",
+   "name": "Adult Root Cuggul",
+   "size": "M",
+   "ac": 15,
+   "hp": 82,
+   "speed": 30,
+   "avatar": "boss/cuggul-root-2.webp",
+   "abilities": {
+    "str": 18,
+    "dex": 12,
+    "con": 14,
+    "int": 6,
+    "wis": 14,
+    "cha": 10
+   },
+   "skills": {
+    "perception": 4
+   },
+   "darkvision": 60,
+   "cr": "4",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Tendril",
+     "bonus": 6,
+     "damage": "10 (1d12 + 4) Bludgeoning damage plus 3 (1d6) Necrotic damage.",
+     "damageDice": "1d12+4",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 10,
+     "repeat": 2
+    },
+    {
+     "name": "Binding Mycelium",
+     "bonus": 0,
+     "damage": "Strength Saving Throw: DC 13, each enemy in a 15-foot Emanation originating from it. Failure: 18 (4d8) Necrotic damage and the Restrained condition until the end of its next turn. Success: Half damage.",
+     "save": {
+      "ability": "str",
+      "dc": 13,
+      "halfOnSave": true
+     },
+     "ranged": true,
+     "range": [
+      15,
+      15
+     ],
+     "damageDice": "4d8",
+     "damageType": "necrotic",
+     "recharge": 5,
+     "repeat": 0,
+     "area": {
+      "shape": "emanation",
+      "sizeFt": 15,
+      "origin": "self",
+      "targets": "enemies"
+     }
+    }
+   ],
+   "traits": "Territorial. Multiattack: The Adult Root Cuggul makes two Tendril attacks.",
+   "immunities": [
+    "poison"
+   ],
+   "unsupported": [
+    "Durum bağışıklığı: Poisoned",
+    "Duyu: Tremorsense 60 ft"
+   ],
+   "creatureType": "plant",
+   "kaynak": "cuggul",
+   "riders": {
+    "Tendril": {
+     "extra": [
+      {
+       "dice": "1d6",
+       "type": "necrotic"
+      }
+     ],
+     "status": "uygulandı"
+    },
+    "Binding Mycelium": {
+     "conditions": [
+      {
+       "condition": "Restrained",
+       "owner": "target",
+       "end": "turnEnd",
+       "rounds": 1
+      }
+     ],
+     "status": "uygulandı"
+    }
+   },
+   "imza": "var"
+  },
+  {
+   "id": "cuggul-root-3",
+   "name": "Elder Root Cuggul",
+   "size": "M",
+   "ac": 18,
+   "hp": 159,
+   "speed": 30,
+   "avatar": "boss/cuggul-root-3.webp",
+   "abilities": {
+    "str": 20,
+    "dex": 12,
+    "con": 17,
+    "int": 10,
+    "wis": 16,
+    "cha": 12
+   },
+   "saves": {
+    "str": 9,
+    "con": 7,
+    "wis": 7
+   },
+   "skills": {
+    "perception": 7
+   },
+   "darkvision": 60,
+   "cr": "9",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Tendril",
+     "bonus": 9,
+     "damage": "14 (2d8 + 5) Bludgeoning damage plus 10 (3d6) Necrotic damage.",
+     "damageDice": "2d8+5",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 10,
+     "repeat": 2
+    },
+    {
+     "name": "Binding Mycelium",
+     "bonus": 0,
+     "damage": "Strength Saving Throw: DC 16, each enemy in a 20-foot Emanation originating from it. Failure: 31 (7d8) Necrotic damage and the Restrained condition until the end of its next turn. Success: Half damage.",
+     "save": {
+      "ability": "str",
+      "dc": 16,
+      "halfOnSave": true
+     },
+     "ranged": true,
+     "range": [
+      20,
+      20
+     ],
+     "damageDice": "7d8",
+     "damageType": "necrotic",
+     "recharge": 5,
+     "repeat": 0,
+     "area": {
+      "shape": "emanation",
+      "sizeFt": 20,
+      "origin": "self",
+      "targets": "enemies"
+     }
+    }
+   ],
+   "traits": "Territorial, Legendary Resistance (1/Day). Multiattack: The Elder Root Cuggul makes two Tendril attacks.",
+   "immunities": [
+    "poison"
+   ],
+   "unsupported": [
+    "Durum bağışıklığı: Poisoned",
+    "Duyu: Tremorsense 60 ft"
+   ],
+   "creatureType": "plant",
+   "kaynak": "cuggul",
+   "riders": {
+    "Tendril": {
+     "extra": [
+      {
+       "dice": "3d6",
+       "type": "necrotic"
+      }
+     ],
+     "status": "uygulandı"
+    },
+    "Binding Mycelium": {
+     "conditions": [
+      {
+       "condition": "Restrained",
+       "owner": "target",
+       "end": "turnEnd",
+       "rounds": 1
+      }
+     ],
+     "status": "uygulandı"
+    }
+   },
+   "imza": "var"
+  },
+  {
+   "id": "cuggul-root-boss",
+   "name": "Great Root Cuggul",
+   "size": "L",
+   "ac": 19,
+   "hp": 210,
+   "speed": 30,
+   "avatar": "boss/cuggul-root-boss.webp",
+   "abilities": {
+    "str": 24,
+    "dex": 12,
+    "con": 20,
+    "int": 14,
+    "wis": 18,
+    "cha": 16
+   },
+   "saves": {
+    "str": 12,
+    "con": 10,
+    "wis": 9
+   },
+   "skills": {
+    "perception": 9
+   },
+   "darkvision": 60,
+   "cr": "15",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Tendril",
+     "bonus": 12,
+     "damage": "18 (2d10 + 7) Bludgeoning damage plus 7 (2d6) Necrotic damage.",
+     "damageDice": "2d10+7",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 15,
+     "repeat": 3
+    },
+    {
+     "name": "Binding Mycelium",
+     "bonus": 0,
+     "damage": "Strength Saving Throw: DC 19, each enemy in a 30-foot Emanation originating from it. Failure: 40 (9d8) Necrotic damage and the Restrained condition until the end of its next turn. Success: Half damage.",
+     "save": {
+      "ability": "str",
+      "dc": 19,
+      "halfOnSave": true
+     },
+     "ranged": true,
+     "range": [
+      30,
+      30
+     ],
+     "damageDice": "9d8",
+     "damageType": "necrotic",
+     "recharge": 5,
+     "repeat": 0,
+     "area": {
+      "shape": "emanation",
+      "sizeFt": 30,
+      "origin": "self",
+      "targets": "enemies"
+     }
+    }
+   ],
+   "traits": "Territorial, Legendary Resistance (2/Day). Multiattack: The Great Root Cuggul makes three Tendril attacks.",
+   "immunities": [
+    "poison"
+   ],
+   "unsupported": [
+    "Durum bağışıklığı: Poisoned",
+    "Duyu: Tremorsense 120 ft"
+   ],
+   "creatureType": "plant",
+   "kaynak": "cuggul",
+   "riders": {
+    "Tendril": {
+     "extra": [
+      {
+       "dice": "2d6",
+       "type": "necrotic"
+      }
+     ],
+     "status": "uygulandı"
+    },
+    "Binding Mycelium": {
+     "conditions": [
+      {
+       "condition": "Restrained",
+       "owner": "target",
+       "end": "turnEnd",
+       "rounds": 1
+      }
+     ],
+     "status": "uygulandı"
+    }
+   },
+   "imza": "var"
+  },
+  {
+   "id": "cuggul-sand-1",
+   "name": "Sand Cuggul Sprout",
+   "size": "S",
+   "ac": 13,
+   "hp": 26,
+   "speed": 20,
+   "avatar": "boss/cuggul-sand-1.webp",
+   "abilities": {
+    "str": 16,
+    "dex": 12,
+    "con": 12,
+    "int": 3,
+    "wis": 12,
+    "cha": 8
+   },
+   "skills": {
+    "perception": 3
+   },
+   "darkvision": 60,
+   "cr": "1",
+   "multiattack": false,
+   "attacks": [
+    {
+     "name": "Tendril",
+     "bonus": 5,
+     "damage": "6 (1d6 + 3) Bludgeoning damage plus 3 (1d6) Slashing damage.",
+     "damageDice": "1d6+3",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 1
+    },
+    {
+     "name": "Blinding Dust",
+     "bonus": 0,
+     "damage": "Constitution Saving Throw: DC 11, each enemy in a 10-foot Emanation originating from it. Failure: 4 (1d8) Slashing damage and the Blinded condition until the end of its next turn. Success: Half damage.",
+     "save": {
+      "ability": "con",
+      "dc": 11,
+      "halfOnSave": true
+     },
+     "ranged": true,
+     "range": [
+      10,
+      10
+     ],
+     "damageDice": "1d8",
+     "damageType": "slashing",
+     "recharge": 5,
+     "repeat": 0,
+     "area": {
+      "shape": "emanation",
+      "sizeFt": 10,
+      "origin": "self",
+      "targets": "enemies"
+     }
+    }
+   ],
+   "traits": "Peaceful, Mycelial Network",
+   "immunities": [
+    "poison"
+   ],
+   "unsupported": [
+    "Durum bağışıklığı: Poisoned",
+    "Duyu: Tremorsense 30 ft"
+   ],
+   "creatureType": "plant",
+   "kaynak": "cuggul",
+   "riders": {
+    "Tendril": {
+     "extra": [
+      {
+       "dice": "1d6",
+       "type": "slashing"
+      }
+     ],
+     "status": "uygulandı"
+    },
+    "Blinding Dust": {
+     "conditions": [
+      {
+       "condition": "Blinded",
+       "owner": "target",
+       "end": "turnEnd",
+       "rounds": 1
+      }
+     ],
+     "status": "uygulandı"
+    }
+   },
+   "imza": "var"
+  },
+  {
+   "id": "cuggul-sand-2",
+   "name": "Adult Sand Cuggul",
+   "size": "M",
+   "ac": 15,
+   "hp": 82,
+   "speed": 30,
+   "avatar": "boss/cuggul-sand-2.webp",
+   "abilities": {
+    "str": 18,
+    "dex": 12,
+    "con": 14,
+    "int": 6,
+    "wis": 14,
+    "cha": 10
+   },
+   "skills": {
+    "perception": 4
+   },
+   "darkvision": 60,
+   "cr": "4",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Tendril",
+     "bonus": 6,
+     "damage": "10 (1d12 + 4) Bludgeoning damage plus 3 (1d6) Slashing damage.",
+     "damageDice": "1d12+4",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 10,
+     "repeat": 2
+    },
+    {
+     "name": "Blinding Dust",
+     "bonus": 0,
+     "damage": "Constitution Saving Throw: DC 13, each enemy in a 15-foot Emanation originating from it. Failure: 18 (4d8) Slashing damage and the Blinded condition until the end of its next turn. Success: Half damage.",
+     "save": {
+      "ability": "con",
+      "dc": 13,
+      "halfOnSave": true
+     },
+     "ranged": true,
+     "range": [
+      15,
+      15
+     ],
+     "damageDice": "4d8",
+     "damageType": "slashing",
+     "recharge": 5,
+     "repeat": 0,
+     "area": {
+      "shape": "emanation",
+      "sizeFt": 15,
+      "origin": "self",
+      "targets": "enemies"
+     }
+    }
+   ],
+   "traits": "Peaceful, Mycelial Network. Multiattack: The Adult Sand Cuggul makes two Tendril attacks.",
+   "immunities": [
+    "poison"
+   ],
+   "unsupported": [
+    "Durum bağışıklığı: Poisoned",
+    "Duyu: Tremorsense 60 ft"
+   ],
+   "creatureType": "plant",
+   "kaynak": "cuggul",
+   "riders": {
+    "Tendril": {
+     "extra": [
+      {
+       "dice": "1d6",
+       "type": "slashing"
+      }
+     ],
+     "status": "uygulandı"
+    },
+    "Blinding Dust": {
+     "conditions": [
+      {
+       "condition": "Blinded",
+       "owner": "target",
+       "end": "turnEnd",
+       "rounds": 1
+      }
+     ],
+     "status": "uygulandı"
+    }
+   },
+   "imza": "var"
+  },
+  {
+   "id": "cuggul-sand-3",
+   "name": "Elder Sand Cuggul",
+   "size": "M",
+   "ac": 18,
+   "hp": 159,
+   "speed": 30,
+   "avatar": "boss/cuggul-sand-3.webp",
+   "abilities": {
+    "str": 20,
+    "dex": 12,
+    "con": 17,
+    "int": 10,
+    "wis": 16,
+    "cha": 12
+   },
+   "saves": {
+    "str": 9,
+    "con": 7,
+    "wis": 7
+   },
+   "skills": {
+    "perception": 7
+   },
+   "darkvision": 60,
+   "cr": "9",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Tendril",
+     "bonus": 9,
+     "damage": "14 (2d8 + 5) Bludgeoning damage plus 10 (3d6) Slashing damage.",
+     "damageDice": "2d8+5",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 10,
+     "repeat": 2
+    },
+    {
+     "name": "Blinding Dust",
+     "bonus": 0,
+     "damage": "Constitution Saving Throw: DC 16, each enemy in a 20-foot Emanation originating from it. Failure: 31 (7d8) Slashing damage and the Blinded condition until the end of its next turn. Success: Half damage.",
+     "save": {
+      "ability": "con",
+      "dc": 16,
+      "halfOnSave": true
+     },
+     "ranged": true,
+     "range": [
+      20,
+      20
+     ],
+     "damageDice": "7d8",
+     "damageType": "slashing",
+     "recharge": 5,
+     "repeat": 0,
+     "area": {
+      "shape": "emanation",
+      "sizeFt": 20,
+      "origin": "self",
+      "targets": "enemies"
+     }
+    }
+   ],
+   "traits": "Peaceful, Mycelial Network, Legendary Resistance (1/Day). Multiattack: The Elder Sand Cuggul makes two Tendril attacks.",
+   "immunities": [
+    "poison"
+   ],
+   "unsupported": [
+    "Durum bağışıklığı: Poisoned",
+    "Duyu: Tremorsense 60 ft"
+   ],
+   "creatureType": "plant",
+   "kaynak": "cuggul",
+   "riders": {
+    "Tendril": {
+     "extra": [
+      {
+       "dice": "3d6",
+       "type": "slashing"
+      }
+     ],
+     "status": "uygulandı"
+    },
+    "Blinding Dust": {
+     "conditions": [
+      {
+       "condition": "Blinded",
+       "owner": "target",
+       "end": "turnEnd",
+       "rounds": 1
+      }
+     ],
+     "status": "uygulandı"
+    }
+   },
+   "imza": "var"
+  },
+  {
+   "id": "cuggul-sand-boss",
+   "name": "Great Sand Cuggul",
+   "size": "L",
+   "ac": 19,
+   "hp": 210,
+   "speed": 30,
+   "avatar": "boss/cuggul-sand-boss.webp",
+   "abilities": {
+    "str": 24,
+    "dex": 12,
+    "con": 20,
+    "int": 14,
+    "wis": 18,
+    "cha": 16
+   },
+   "saves": {
+    "str": 12,
+    "con": 10,
+    "wis": 9
+   },
+   "skills": {
+    "perception": 9
+   },
+   "darkvision": 60,
+   "cr": "15",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Tendril",
+     "bonus": 12,
+     "damage": "18 (2d10 + 7) Bludgeoning damage plus 7 (2d6) Slashing damage.",
+     "damageDice": "2d10+7",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 15,
+     "repeat": 3
+    },
+    {
+     "name": "Blinding Dust",
+     "bonus": 0,
+     "damage": "Constitution Saving Throw: DC 19, each enemy in a 30-foot Emanation originating from it. Failure: 40 (9d8) Slashing damage and the Blinded condition until the end of its next turn. Success: Half damage.",
+     "save": {
+      "ability": "con",
+      "dc": 19,
+      "halfOnSave": true
+     },
+     "ranged": true,
+     "range": [
+      30,
+      30
+     ],
+     "damageDice": "9d8",
+     "damageType": "slashing",
+     "recharge": 5,
+     "repeat": 0,
+     "area": {
+      "shape": "emanation",
+      "sizeFt": 30,
+      "origin": "self",
+      "targets": "enemies"
+     }
+    }
+   ],
+   "traits": "Peaceful, Mycelial Network, Legendary Resistance (2/Day). Multiattack: The Great Sand Cuggul makes three Tendril attacks.",
+   "immunities": [
+    "poison"
+   ],
+   "unsupported": [
+    "Durum bağışıklığı: Poisoned",
+    "Duyu: Tremorsense 120 ft"
+   ],
+   "creatureType": "plant",
+   "kaynak": "cuggul",
+   "riders": {
+    "Tendril": {
+     "extra": [
+      {
+       "dice": "2d6",
+       "type": "slashing"
+      }
+     ],
+     "status": "uygulandı"
+    },
+    "Blinding Dust": {
+     "conditions": [
+      {
+       "condition": "Blinded",
+       "owner": "target",
+       "end": "turnEnd",
+       "rounds": 1
+      }
+     ],
+     "status": "uygulandı"
+    }
+   },
+   "imza": "var"
+  },
+  {
+   "id": "cuggul-swamp-1",
+   "name": "Swamp Cuggul Sprout",
+   "size": "S",
+   "ac": 13,
+   "hp": 26,
+   "speed": 20,
+   "avatar": "boss/cuggul-swamp-1.webp",
+   "abilities": {
+    "str": 16,
+    "dex": 12,
+    "con": 12,
+    "int": 3,
+    "wis": 12,
+    "cha": 8
+   },
+   "skills": {
+    "perception": 3
+   },
+   "darkvision": 60,
+   "cr": "1",
+   "multiattack": false,
+   "attacks": [
+    {
+     "name": "Tendril",
+     "bonus": 5,
+     "damage": "6 (1d6 + 3) Bludgeoning damage plus 3 (1d6) Acid damage.",
+     "damageDice": "1d6+3",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 1
+    },
+    {
+     "name": "Corrosive Spores",
+     "bonus": 0,
+     "damage": "Constitution Saving Throw: DC 11, each enemy in a 10-foot Emanation originating from it. Failure: 4 (1d8) Acid damage and the Poisoned condition until the end of its next turn. Success: Half damage.",
+     "save": {
+      "ability": "con",
+      "dc": 11,
+      "halfOnSave": true
+     },
+     "ranged": true,
+     "range": [
+      10,
+      10
+     ],
+     "damageDice": "1d8",
+     "damageType": "acid",
+     "recharge": 5,
+     "repeat": 0,
+     "area": {
+      "shape": "emanation",
+      "sizeFt": 10,
+      "origin": "self",
+      "targets": "enemies"
+     }
+    }
+   ],
+   "traits": "Peaceful, Mycelial Network",
+   "immunities": [
+    "poison"
+   ],
+   "unsupported": [
+    "Durum bağışıklığı: Poisoned",
+    "Duyu: Tremorsense 30 ft"
+   ],
+   "creatureType": "plant",
+   "kaynak": "cuggul",
+   "riders": {
+    "Tendril": {
+     "extra": [
+      {
+       "dice": "1d6",
+       "type": "acid"
+      }
+     ],
+     "status": "uygulandı"
+    },
+    "Corrosive Spores": {
+     "conditions": [
+      {
+       "condition": "Poisoned",
+       "owner": "target",
+       "end": "turnEnd",
+       "rounds": 1
+      }
+     ],
+     "status": "uygulandı"
+    }
+   },
+   "imza": "var"
+  },
+  {
+   "id": "cuggul-swamp-2",
+   "name": "Adult Swamp Cuggul",
+   "size": "M",
+   "ac": 15,
+   "hp": 82,
+   "speed": 30,
+   "avatar": "boss/cuggul-swamp-2.webp",
+   "abilities": {
+    "str": 18,
+    "dex": 12,
+    "con": 14,
+    "int": 6,
+    "wis": 14,
+    "cha": 10
+   },
+   "skills": {
+    "perception": 4
+   },
+   "darkvision": 60,
+   "cr": "4",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Tendril",
+     "bonus": 6,
+     "damage": "10 (1d12 + 4) Bludgeoning damage plus 3 (1d6) Acid damage.",
+     "damageDice": "1d12+4",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 10,
+     "repeat": 2
+    },
+    {
+     "name": "Corrosive Spores",
+     "bonus": 0,
+     "damage": "Constitution Saving Throw: DC 13, each enemy in a 15-foot Emanation originating from it. Failure: 18 (4d8) Acid damage and the Poisoned condition until the end of its next turn. Success: Half damage.",
+     "save": {
+      "ability": "con",
+      "dc": 13,
+      "halfOnSave": true
+     },
+     "ranged": true,
+     "range": [
+      15,
+      15
+     ],
+     "damageDice": "4d8",
+     "damageType": "acid",
+     "recharge": 5,
+     "repeat": 0,
+     "area": {
+      "shape": "emanation",
+      "sizeFt": 15,
+      "origin": "self",
+      "targets": "enemies"
+     }
+    }
+   ],
+   "traits": "Peaceful, Mycelial Network. Multiattack: The Adult Swamp Cuggul makes two Tendril attacks.",
+   "immunities": [
+    "poison"
+   ],
+   "unsupported": [
+    "Durum bağışıklığı: Poisoned",
+    "Duyu: Tremorsense 60 ft"
+   ],
+   "creatureType": "plant",
+   "kaynak": "cuggul",
+   "riders": {
+    "Tendril": {
+     "extra": [
+      {
+       "dice": "1d6",
+       "type": "acid"
+      }
+     ],
+     "status": "uygulandı"
+    },
+    "Corrosive Spores": {
+     "conditions": [
+      {
+       "condition": "Poisoned",
+       "owner": "target",
+       "end": "turnEnd",
+       "rounds": 1
+      }
+     ],
+     "status": "uygulandı"
+    }
+   },
+   "imza": "var"
+  },
+  {
+   "id": "cuggul-swamp-3",
+   "name": "Elder Swamp Cuggul",
+   "size": "M",
+   "ac": 18,
+   "hp": 159,
+   "speed": 30,
+   "avatar": "boss/cuggul-swamp-3.webp",
+   "abilities": {
+    "str": 20,
+    "dex": 12,
+    "con": 17,
+    "int": 10,
+    "wis": 16,
+    "cha": 12
+   },
+   "saves": {
+    "str": 9,
+    "con": 7,
+    "wis": 7
+   },
+   "skills": {
+    "perception": 7
+   },
+   "darkvision": 60,
+   "cr": "9",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Tendril",
+     "bonus": 9,
+     "damage": "14 (2d8 + 5) Bludgeoning damage plus 10 (3d6) Acid damage.",
+     "damageDice": "2d8+5",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 10,
+     "repeat": 2
+    },
+    {
+     "name": "Corrosive Spores",
+     "bonus": 0,
+     "damage": "Constitution Saving Throw: DC 16, each enemy in a 20-foot Emanation originating from it. Failure: 31 (7d8) Acid damage and the Poisoned condition until the end of its next turn. Success: Half damage.",
+     "save": {
+      "ability": "con",
+      "dc": 16,
+      "halfOnSave": true
+     },
+     "ranged": true,
+     "range": [
+      20,
+      20
+     ],
+     "damageDice": "7d8",
+     "damageType": "acid",
+     "recharge": 5,
+     "repeat": 0,
+     "area": {
+      "shape": "emanation",
+      "sizeFt": 20,
+      "origin": "self",
+      "targets": "enemies"
+     }
+    }
+   ],
+   "traits": "Peaceful, Mycelial Network, Legendary Resistance (1/Day). Multiattack: The Elder Swamp Cuggul makes two Tendril attacks.",
+   "immunities": [
+    "poison"
+   ],
+   "unsupported": [
+    "Durum bağışıklığı: Poisoned",
+    "Duyu: Tremorsense 60 ft"
+   ],
+   "creatureType": "plant",
+   "kaynak": "cuggul",
+   "riders": {
+    "Tendril": {
+     "extra": [
+      {
+       "dice": "3d6",
+       "type": "acid"
+      }
+     ],
+     "status": "uygulandı"
+    },
+    "Corrosive Spores": {
+     "conditions": [
+      {
+       "condition": "Poisoned",
+       "owner": "target",
+       "end": "turnEnd",
+       "rounds": 1
+      }
+     ],
+     "status": "uygulandı"
+    }
+   },
+   "imza": "var"
+  },
+  {
+   "id": "cuggul-swamp-boss",
+   "name": "Great Swamp Cuggul",
+   "size": "L",
+   "ac": 19,
+   "hp": 210,
+   "speed": 30,
+   "avatar": "boss/cuggul-swamp-boss.webp",
+   "abilities": {
+    "str": 24,
+    "dex": 12,
+    "con": 20,
+    "int": 14,
+    "wis": 18,
+    "cha": 16
+   },
+   "saves": {
+    "str": 12,
+    "con": 10,
+    "wis": 9
+   },
+   "skills": {
+    "perception": 9
+   },
+   "darkvision": 60,
+   "cr": "15",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Tendril",
+     "bonus": 12,
+     "damage": "18 (2d10 + 7) Bludgeoning damage plus 7 (2d6) Acid damage.",
+     "damageDice": "2d10+7",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 15,
+     "repeat": 3
+    },
+    {
+     "name": "Corrosive Spores",
+     "bonus": 0,
+     "damage": "Constitution Saving Throw: DC 19, each enemy in a 30-foot Emanation originating from it. Failure: 40 (9d8) Acid damage and the Poisoned condition until the end of its next turn. Success: Half damage.",
+     "save": {
+      "ability": "con",
+      "dc": 19,
+      "halfOnSave": true
+     },
+     "ranged": true,
+     "range": [
+      30,
+      30
+     ],
+     "damageDice": "9d8",
+     "damageType": "acid",
+     "recharge": 5,
+     "repeat": 0,
+     "area": {
+      "shape": "emanation",
+      "sizeFt": 30,
+      "origin": "self",
+      "targets": "enemies"
+     }
+    }
+   ],
+   "traits": "Peaceful, Mycelial Network, Legendary Resistance (2/Day). Multiattack: The Great Swamp Cuggul makes three Tendril attacks.",
+   "immunities": [
+    "poison"
+   ],
+   "unsupported": [
+    "Durum bağışıklığı: Poisoned",
+    "Duyu: Tremorsense 120 ft"
+   ],
+   "creatureType": "plant",
+   "kaynak": "cuggul",
+   "riders": {
+    "Tendril": {
+     "extra": [
+      {
+       "dice": "2d6",
+       "type": "acid"
+      }
+     ],
+     "status": "uygulandı"
+    },
+    "Corrosive Spores": {
+     "conditions": [
+      {
+       "condition": "Poisoned",
+       "owner": "target",
+       "end": "turnEnd",
+       "rounds": 1
+      }
+     ],
+     "status": "uygulandı"
+    }
+   },
+   "imza": "var"
+  },
+  {
+   "id": "cuggul-light-1",
+   "name": "Light Cuggul Sprout",
+   "size": "S",
+   "ac": 13,
+   "hp": 26,
+   "speed": 20,
+   "avatar": "boss/cuggul-light-1.webp",
+   "abilities": {
+    "str": 16,
+    "dex": 12,
+    "con": 12,
+    "int": 3,
+    "wis": 12,
+    "cha": 8
+   },
+   "skills": {
+    "perception": 3
+   },
+   "darkvision": 60,
+   "cr": "1",
+   "multiattack": false,
+   "attacks": [
+    {
+     "name": "Tendril",
+     "bonus": 5,
+     "damage": "6 (1d6 + 3) Bludgeoning damage plus 3 (1d6) Radiant damage.",
+     "damageDice": "1d6+3",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 1
+    },
+    {
+     "name": "Radiant Spores",
+     "bonus": 0,
+     "damage": "Constitution Saving Throw: DC 11, each enemy in a 10-foot Emanation originating from it. Failure: 4 (1d8) Radiant damage and the Blinded condition until the end of its next turn. Success: Half damage.",
+     "save": {
+      "ability": "con",
+      "dc": 11,
+      "halfOnSave": true
+     },
+     "ranged": true,
+     "range": [
+      10,
+      10
+     ],
+     "damageDice": "1d8",
+     "damageType": "radiant",
+     "recharge": 5,
+     "repeat": 0,
+     "area": {
+      "shape": "emanation",
+      "sizeFt": 10,
+      "origin": "self",
+      "targets": "enemies"
+     }
+    }
+   ],
+   "traits": "Peaceful, Mycelial Network",
+   "immunities": [
+    "poison"
+   ],
+   "unsupported": [
+    "Durum bağışıklığı: Poisoned",
+    "Duyu: Tremorsense 30 ft"
+   ],
+   "creatureType": "plant",
+   "kaynak": "cuggul",
+   "riders": {
+    "Tendril": {
+     "extra": [
+      {
+       "dice": "1d6",
+       "type": "radiant"
+      }
+     ],
+     "status": "uygulandı"
+    },
+    "Radiant Spores": {
+     "conditions": [
+      {
+       "condition": "Blinded",
+       "owner": "target",
+       "end": "turnEnd",
+       "rounds": 1
+      }
+     ],
+     "status": "uygulandı"
+    }
+   },
+   "imza": "var"
+  },
+  {
+   "id": "cuggul-light-2",
+   "name": "Adult Light Cuggul",
+   "size": "M",
+   "ac": 15,
+   "hp": 82,
+   "speed": 30,
+   "avatar": "boss/cuggul-light-2.webp",
+   "abilities": {
+    "str": 18,
+    "dex": 12,
+    "con": 14,
+    "int": 6,
+    "wis": 14,
+    "cha": 10
+   },
+   "skills": {
+    "perception": 4
+   },
+   "darkvision": 60,
+   "cr": "4",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Tendril",
+     "bonus": 6,
+     "damage": "10 (1d12 + 4) Bludgeoning damage plus 3 (1d6) Radiant damage.",
+     "damageDice": "1d12+4",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 10,
+     "repeat": 2
+    },
+    {
+     "name": "Radiant Spores",
+     "bonus": 0,
+     "damage": "Constitution Saving Throw: DC 13, each enemy in a 15-foot Emanation originating from it. Failure: 18 (4d8) Radiant damage and the Blinded condition until the end of its next turn. Success: Half damage.",
+     "save": {
+      "ability": "con",
+      "dc": 13,
+      "halfOnSave": true
+     },
+     "ranged": true,
+     "range": [
+      15,
+      15
+     ],
+     "damageDice": "4d8",
+     "damageType": "radiant",
+     "recharge": 5,
+     "repeat": 0,
+     "area": {
+      "shape": "emanation",
+      "sizeFt": 15,
+      "origin": "self",
+      "targets": "enemies"
+     }
+    }
+   ],
+   "traits": "Peaceful, Mycelial Network. Multiattack: The Adult Light Cuggul makes two Tendril attacks.",
+   "immunities": [
+    "poison"
+   ],
+   "unsupported": [
+    "Durum bağışıklığı: Poisoned",
+    "Duyu: Tremorsense 60 ft"
+   ],
+   "creatureType": "plant",
+   "kaynak": "cuggul",
+   "riders": {
+    "Tendril": {
+     "extra": [
+      {
+       "dice": "1d6",
+       "type": "radiant"
+      }
+     ],
+     "status": "uygulandı"
+    },
+    "Radiant Spores": {
+     "conditions": [
+      {
+       "condition": "Blinded",
+       "owner": "target",
+       "end": "turnEnd",
+       "rounds": 1
+      }
+     ],
+     "status": "uygulandı"
+    }
+   },
+   "imza": "var"
+  },
+  {
+   "id": "cuggul-light-3",
+   "name": "Elder Light Cuggul",
+   "size": "M",
+   "ac": 18,
+   "hp": 159,
+   "speed": 30,
+   "avatar": "boss/cuggul-light-3.webp",
+   "abilities": {
+    "str": 20,
+    "dex": 12,
+    "con": 17,
+    "int": 10,
+    "wis": 16,
+    "cha": 12
+   },
+   "saves": {
+    "str": 9,
+    "con": 7,
+    "wis": 7
+   },
+   "skills": {
+    "perception": 7
+   },
+   "darkvision": 60,
+   "cr": "9",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Tendril",
+     "bonus": 9,
+     "damage": "14 (2d8 + 5) Bludgeoning damage plus 10 (3d6) Radiant damage.",
+     "damageDice": "2d8+5",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 10,
+     "repeat": 2
+    },
+    {
+     "name": "Radiant Spores",
+     "bonus": 0,
+     "damage": "Constitution Saving Throw: DC 16, each enemy in a 20-foot Emanation originating from it. Failure: 31 (7d8) Radiant damage and the Blinded condition until the end of its next turn. Success: Half damage.",
+     "save": {
+      "ability": "con",
+      "dc": 16,
+      "halfOnSave": true
+     },
+     "ranged": true,
+     "range": [
+      20,
+      20
+     ],
+     "damageDice": "7d8",
+     "damageType": "radiant",
+     "recharge": 5,
+     "repeat": 0,
+     "area": {
+      "shape": "emanation",
+      "sizeFt": 20,
+      "origin": "self",
+      "targets": "enemies"
+     }
+    }
+   ],
+   "traits": "Peaceful, Mycelial Network, Legendary Resistance (1/Day). Multiattack: The Elder Light Cuggul makes two Tendril attacks.",
+   "immunities": [
+    "poison"
+   ],
+   "unsupported": [
+    "Durum bağışıklığı: Poisoned",
+    "Duyu: Tremorsense 60 ft"
+   ],
+   "creatureType": "plant",
+   "kaynak": "cuggul",
+   "riders": {
+    "Tendril": {
+     "extra": [
+      {
+       "dice": "3d6",
+       "type": "radiant"
+      }
+     ],
+     "status": "uygulandı"
+    },
+    "Radiant Spores": {
+     "conditions": [
+      {
+       "condition": "Blinded",
+       "owner": "target",
+       "end": "turnEnd",
+       "rounds": 1
+      }
+     ],
+     "status": "uygulandı"
+    }
+   },
+   "imza": "var"
+  },
+  {
+   "id": "cuggul-light-boss",
+   "name": "Great Light Cuggul",
+   "size": "L",
+   "ac": 19,
+   "hp": 210,
+   "speed": 30,
+   "avatar": "boss/cuggul-light-boss.webp",
+   "abilities": {
+    "str": 24,
+    "dex": 12,
+    "con": 20,
+    "int": 14,
+    "wis": 18,
+    "cha": 16
+   },
+   "saves": {
+    "str": 12,
+    "con": 10,
+    "wis": 9
+   },
+   "skills": {
+    "perception": 9
+   },
+   "darkvision": 60,
+   "cr": "15",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Tendril",
+     "bonus": 12,
+     "damage": "18 (2d10 + 7) Bludgeoning damage plus 7 (2d6) Radiant damage.",
+     "damageDice": "2d10+7",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 15,
+     "repeat": 3
+    },
+    {
+     "name": "Radiant Spores",
+     "bonus": 0,
+     "damage": "Constitution Saving Throw: DC 19, each enemy in a 30-foot Emanation originating from it. Failure: 40 (9d8) Radiant damage and the Blinded condition until the end of its next turn. Success: Half damage.",
+     "save": {
+      "ability": "con",
+      "dc": 19,
+      "halfOnSave": true
+     },
+     "ranged": true,
+     "range": [
+      30,
+      30
+     ],
+     "damageDice": "9d8",
+     "damageType": "radiant",
+     "recharge": 5,
+     "repeat": 0,
+     "area": {
+      "shape": "emanation",
+      "sizeFt": 30,
+      "origin": "self",
+      "targets": "enemies"
+     }
+    }
+   ],
+   "traits": "Peaceful, Mycelial Network, Legendary Resistance (2/Day). Multiattack: The Great Light Cuggul makes three Tendril attacks.",
+   "immunities": [
+    "poison"
+   ],
+   "unsupported": [
+    "Durum bağışıklığı: Poisoned",
+    "Duyu: Tremorsense 120 ft"
+   ],
+   "creatureType": "plant",
+   "kaynak": "cuggul",
+   "riders": {
+    "Tendril": {
+     "extra": [
+      {
+       "dice": "2d6",
+       "type": "radiant"
+      }
+     ],
+     "status": "uygulandı"
+    },
+    "Radiant Spores": {
+     "conditions": [
+      {
+       "condition": "Blinded",
+       "owner": "target",
+       "end": "turnEnd",
+       "rounds": 1
+      }
+     ],
+     "status": "uygulandı"
+    }
+   },
+   "imza": "var"
+  }
+ ],
+ "yer": {
+  "cuggul-forest-1": {
+   "tema": "Cuggul",
+   "ortam": [
+    "orman",
+    "orman-yolu",
+    "orman-oduncu-kampi",
+    "orman-ork-kampi",
+    "orman-kemik-acikligi",
+    "orman-heykel-golu"
+   ]
+  },
+  "cuggul-forest-2": {
+   "tema": "Cuggul",
+   "ortam": [
+    "orman",
+    "orman-yolu",
+    "orman-oduncu-kampi",
+    "orman-ork-kampi",
+    "orman-kemik-acikligi",
+    "orman-heykel-golu"
+   ]
+  },
+  "cuggul-forest-3": {
+   "tema": "Cuggul",
+   "ortam": [
+    "orman",
+    "orman-yolu",
+    "orman-oduncu-kampi",
+    "orman-ork-kampi",
+    "orman-kemik-acikligi",
+    "orman-heykel-golu"
+   ]
+  },
+  "cuggul-forest-boss": {
+   "tema": "Cuggul",
+   "ortam": [
+    "orman",
+    "orman-yolu",
+    "orman-oduncu-kampi",
+    "orman-ork-kampi",
+    "orman-kemik-acikligi",
+    "orman-heykel-golu"
+   ]
+  },
+  "cuggul-meadow-1": {
+   "tema": "Cuggul",
+   "ortam": [
+    "orman-yolu",
+    "orman"
+   ]
+  },
+  "cuggul-meadow-2": {
+   "tema": "Cuggul",
+   "ortam": [
+    "orman-yolu",
+    "orman"
+   ]
+  },
+  "cuggul-meadow-3": {
+   "tema": "Cuggul",
+   "ortam": [
+    "orman-yolu",
+    "orman"
+   ]
+  },
+  "cuggul-meadow-boss": {
+   "tema": "Cuggul",
+   "ortam": [
+    "orman-yolu",
+    "orman"
+   ]
+  },
+  "cuggul-ice-1": {
+   "tema": "Cuggul",
+   "ortam": [
+    "buzul-kamp",
+    "buzul-kayalik",
+    "buzul-acik",
+    "buzul-tapinak"
+   ]
+  },
+  "cuggul-ice-2": {
+   "tema": "Cuggul",
+   "ortam": [
+    "buzul-kamp",
+    "buzul-kayalik",
+    "buzul-acik",
+    "buzul-tapinak"
+   ]
+  },
+  "cuggul-ice-3": {
+   "tema": "Cuggul",
+   "ortam": [
+    "buzul-kamp",
+    "buzul-kayalik",
+    "buzul-acik",
+    "buzul-tapinak"
+   ]
+  },
+  "cuggul-ice-boss": {
+   "tema": "Cuggul",
+   "ortam": [
+    "buzul-kamp",
+    "buzul-kayalik",
+    "buzul-acik",
+    "buzul-tapinak"
+   ]
+  },
+  "cuggul-lava-1": {
+   "tema": "Cuggul",
+   "ortam": [
+    "volkan",
+    "isinlanma-salonu",
+    "lav-tapinagi",
+    "kanyon-koprusu",
+    "volkanik-demirhane",
+    "derinlikler-lav-salonu"
+   ]
+  },
+  "cuggul-lava-2": {
+   "tema": "Cuggul",
+   "ortam": [
+    "volkan",
+    "isinlanma-salonu",
+    "lav-tapinagi",
+    "kanyon-koprusu",
+    "volkanik-demirhane",
+    "derinlikler-lav-salonu"
+   ]
+  },
+  "cuggul-lava-3": {
+   "tema": "Cuggul",
+   "ortam": [
+    "volkan",
+    "isinlanma-salonu",
+    "lav-tapinagi",
+    "kanyon-koprusu",
+    "volkanik-demirhane",
+    "derinlikler-lav-salonu"
+   ]
+  },
+  "cuggul-lava-boss": {
+   "tema": "Cuggul",
+   "ortam": [
+    "volkan",
+    "isinlanma-salonu",
+    "lav-tapinagi",
+    "kanyon-koprusu",
+    "volkanik-demirhane",
+    "derinlikler-lav-salonu"
+   ]
+  },
+  "cuggul-rock-1": {
+   "tema": "Cuggul",
+   "ortam": [
+    "dag",
+    "dag-karakol",
+    "dag-kayalik",
+    "dag-kopru",
+    "dag-nobetci"
+   ]
+  },
+  "cuggul-rock-2": {
+   "tema": "Cuggul",
+   "ortam": [
+    "dag",
+    "dag-karakol",
+    "dag-kayalik",
+    "dag-kopru",
+    "dag-nobetci"
+   ]
+  },
+  "cuggul-rock-3": {
+   "tema": "Cuggul",
+   "ortam": [
+    "dag",
+    "dag-karakol",
+    "dag-kayalik",
+    "dag-kopru",
+    "dag-nobetci"
+   ]
+  },
+  "cuggul-rock-boss": {
+   "tema": "Cuggul",
+   "ortam": [
+    "dag",
+    "dag-karakol",
+    "dag-kayalik",
+    "dag-kopru",
+    "dag-nobetci"
+   ]
+  },
+  "cuggul-root-1": {
+   "tema": "Cuggul",
+   "ortam": [
+    "derinlikler-mezar-labirenti",
+    "derinlikler-magara-karakol",
+    "derinlikler-mantar-magarasi",
+    "dungeon"
+   ]
+  },
+  "cuggul-root-2": {
+   "tema": "Cuggul",
+   "ortam": [
+    "derinlikler-mezar-labirenti",
+    "derinlikler-magara-karakol",
+    "derinlikler-mantar-magarasi",
+    "dungeon"
+   ]
+  },
+  "cuggul-root-3": {
+   "tema": "Cuggul",
+   "ortam": [
+    "derinlikler-mezar-labirenti",
+    "derinlikler-magara-karakol",
+    "derinlikler-mantar-magarasi",
+    "dungeon"
+   ]
+  },
+  "cuggul-root-boss": {
+   "tema": "Cuggul",
+   "ortam": [
+    "derinlikler-mezar-labirenti",
+    "derinlikler-magara-karakol",
+    "derinlikler-mantar-magarasi",
+    "dungeon"
+   ]
+  },
+  "cuggul-sand-1": {
+   "tema": "Cuggul",
+   "ortam": [
+    "col",
+    "col-gemi-enkazi",
+    "col-sutun-harabesi",
+    "col-vaha",
+    "col-kanyon-nehri"
+   ]
+  },
+  "cuggul-sand-2": {
+   "tema": "Cuggul",
+   "ortam": [
+    "col",
+    "col-gemi-enkazi",
+    "col-sutun-harabesi",
+    "col-vaha",
+    "col-kanyon-nehri"
+   ]
+  },
+  "cuggul-sand-3": {
+   "tema": "Cuggul",
+   "ortam": [
+    "col",
+    "col-gemi-enkazi",
+    "col-sutun-harabesi",
+    "col-vaha",
+    "col-kanyon-nehri"
+   ]
+  },
+  "cuggul-sand-boss": {
+   "tema": "Cuggul",
+   "ortam": [
+    "col",
+    "col-gemi-enkazi",
+    "col-sutun-harabesi",
+    "col-vaha",
+    "col-kanyon-nehri"
+   ]
+  },
+  "cuggul-swamp-1": {
+   "tema": "Cuggul",
+   "ortam": [
+    "bataklik",
+    "batak-kamp",
+    "batak-kale",
+    "batak-adalar",
+    "batak-cukur"
+   ]
+  },
+  "cuggul-swamp-2": {
+   "tema": "Cuggul",
+   "ortam": [
+    "bataklik",
+    "batak-kamp",
+    "batak-kale",
+    "batak-adalar",
+    "batak-cukur"
+   ]
+  },
+  "cuggul-swamp-3": {
+   "tema": "Cuggul",
+   "ortam": [
+    "bataklik",
+    "batak-kamp",
+    "batak-kale",
+    "batak-adalar",
+    "batak-cukur"
+   ]
+  },
+  "cuggul-swamp-boss": {
+   "tema": "Cuggul",
+   "ortam": [
+    "bataklik",
+    "batak-kamp",
+    "batak-kale",
+    "batak-adalar",
+    "batak-cukur"
+   ]
+  },
+  "cuggul-light-1": {
+   "tema": "Cuggul",
+   "ortam": [
+    "beyaz-sehir-dis-kapi",
+    "beyaz-sehir-saray-avlusu",
+    "sehir-meydani"
+   ]
+  },
+  "cuggul-light-2": {
+   "tema": "Cuggul",
+   "ortam": [
+    "beyaz-sehir-dis-kapi",
+    "beyaz-sehir-saray-avlusu",
+    "sehir-meydani"
+   ]
+  },
+  "cuggul-light-3": {
+   "tema": "Cuggul",
+   "ortam": [
+    "beyaz-sehir-dis-kapi",
+    "beyaz-sehir-saray-avlusu",
+    "sehir-meydani"
+   ]
+  },
+  "cuggul-light-boss": {
+   "tema": "Cuggul",
+   "ortam": [
+    "beyaz-sehir-dis-kapi",
+    "beyaz-sehir-saray-avlusu",
+    "sehir-meydani"
+   ]
+  }
+ },
+ "dex": {
+  "cuggul-forest-1": {
+   "type": "plant",
+   "conditionImmunities": [
+    "Poisoned"
+   ]
+  },
+  "cuggul-forest-2": {
+   "type": "plant",
+   "conditionImmunities": [
+    "Poisoned"
+   ]
+  },
+  "cuggul-forest-3": {
+   "type": "plant",
+   "conditionImmunities": [
+    "Poisoned"
+   ]
+  },
+  "cuggul-forest-boss": {
+   "type": "plant",
+   "conditionImmunities": [
+    "Poisoned"
+   ]
+  },
+  "cuggul-meadow-1": {
+   "type": "plant",
+   "conditionImmunities": [
+    "Poisoned"
+   ]
+  },
+  "cuggul-meadow-2": {
+   "type": "plant",
+   "conditionImmunities": [
+    "Poisoned"
+   ]
+  },
+  "cuggul-meadow-3": {
+   "type": "plant",
+   "conditionImmunities": [
+    "Poisoned"
+   ]
+  },
+  "cuggul-meadow-boss": {
+   "type": "plant",
+   "conditionImmunities": [
+    "Poisoned"
+   ]
+  },
+  "cuggul-ice-1": {
+   "type": "plant",
+   "conditionImmunities": [
+    "Poisoned"
+   ]
+  },
+  "cuggul-ice-2": {
+   "type": "plant",
+   "conditionImmunities": [
+    "Poisoned"
+   ]
+  },
+  "cuggul-ice-3": {
+   "type": "plant",
+   "conditionImmunities": [
+    "Poisoned"
+   ]
+  },
+  "cuggul-ice-boss": {
+   "type": "plant",
+   "conditionImmunities": [
+    "Poisoned"
+   ]
+  },
+  "cuggul-lava-1": {
+   "type": "plant",
+   "conditionImmunities": [
+    "Poisoned"
+   ]
+  },
+  "cuggul-lava-2": {
+   "type": "plant",
+   "conditionImmunities": [
+    "Poisoned"
+   ]
+  },
+  "cuggul-lava-3": {
+   "type": "plant",
+   "conditionImmunities": [
+    "Poisoned"
+   ]
+  },
+  "cuggul-lava-boss": {
+   "type": "plant",
+   "conditionImmunities": [
+    "Poisoned"
+   ]
+  },
+  "cuggul-rock-1": {
+   "type": "plant",
+   "conditionImmunities": [
+    "Poisoned"
+   ]
+  },
+  "cuggul-rock-2": {
+   "type": "plant",
+   "conditionImmunities": [
+    "Poisoned"
+   ]
+  },
+  "cuggul-rock-3": {
+   "type": "plant",
+   "conditionImmunities": [
+    "Poisoned"
+   ]
+  },
+  "cuggul-rock-boss": {
+   "type": "plant",
+   "conditionImmunities": [
+    "Poisoned"
+   ]
+  },
+  "cuggul-root-1": {
+   "type": "plant",
+   "conditionImmunities": [
+    "Poisoned"
+   ]
+  },
+  "cuggul-root-2": {
+   "type": "plant",
+   "conditionImmunities": [
+    "Poisoned"
+   ]
+  },
+  "cuggul-root-3": {
+   "type": "plant",
+   "conditionImmunities": [
+    "Poisoned"
+   ]
+  },
+  "cuggul-root-boss": {
+   "type": "plant",
+   "conditionImmunities": [
+    "Poisoned"
+   ]
+  },
+  "cuggul-sand-1": {
+   "type": "plant",
+   "conditionImmunities": [
+    "Poisoned"
+   ]
+  },
+  "cuggul-sand-2": {
+   "type": "plant",
+   "conditionImmunities": [
+    "Poisoned"
+   ]
+  },
+  "cuggul-sand-3": {
+   "type": "plant",
+   "conditionImmunities": [
+    "Poisoned"
+   ]
+  },
+  "cuggul-sand-boss": {
+   "type": "plant",
+   "conditionImmunities": [
+    "Poisoned"
+   ]
+  },
+  "cuggul-swamp-1": {
+   "type": "plant",
+   "conditionImmunities": [
+    "Poisoned"
+   ]
+  },
+  "cuggul-swamp-2": {
+   "type": "plant",
+   "conditionImmunities": [
+    "Poisoned"
+   ]
+  },
+  "cuggul-swamp-3": {
+   "type": "plant",
+   "conditionImmunities": [
+    "Poisoned"
+   ]
+  },
+  "cuggul-swamp-boss": {
+   "type": "plant",
+   "conditionImmunities": [
+    "Poisoned"
+   ]
+  },
+  "cuggul-light-1": {
+   "type": "plant",
+   "conditionImmunities": [
+    "Poisoned"
+   ]
+  },
+  "cuggul-light-2": {
+   "type": "plant",
+   "conditionImmunities": [
+    "Poisoned"
+   ]
+  },
+  "cuggul-light-3": {
+   "type": "plant",
+   "conditionImmunities": [
+    "Poisoned"
+   ]
+  },
+  "cuggul-light-boss": {
+   "type": "plant",
+   "conditionImmunities": [
+    "Poisoned"
+   ]
+  }
+ },
+ "adlar": {
+  "cuggul-forest-1": {
+   "tr": "Orman Cuggulu, Filiz",
+   "en": "Forest Cuggul Sprout"
+  },
+  "cuggul-forest-2": {
+   "tr": "Orman Cuggulu, Yetişkin",
+   "en": "Adult Forest Cuggul"
+  },
+  "cuggul-forest-3": {
+   "tr": "Orman Cuggulu, Yaşlı",
+   "en": "Elder Forest Cuggul"
+  },
+  "cuggul-forest-boss": {
+   "tr": "Orman Cuggulu, Ulu",
+   "en": "Great Forest Cuggul"
+  },
+  "cuggul-meadow-1": {
+   "tr": "Çayır Cuggulu, Filiz",
+   "en": "Meadow Cuggul Sprout"
+  },
+  "cuggul-meadow-2": {
+   "tr": "Çayır Cuggulu, Yetişkin",
+   "en": "Adult Meadow Cuggul"
+  },
+  "cuggul-meadow-3": {
+   "tr": "Çayır Cuggulu, Yaşlı",
+   "en": "Elder Meadow Cuggul"
+  },
+  "cuggul-meadow-boss": {
+   "tr": "Çayır Cuggulu, Ulu",
+   "en": "Great Meadow Cuggul"
+  },
+  "cuggul-ice-1": {
+   "tr": "Buz Cuggulu, Filiz",
+   "en": "Ice Cuggul Sprout"
+  },
+  "cuggul-ice-2": {
+   "tr": "Buz Cuggulu, Yetişkin",
+   "en": "Adult Ice Cuggul"
+  },
+  "cuggul-ice-3": {
+   "tr": "Buz Cuggulu, Yaşlı",
+   "en": "Elder Ice Cuggul"
+  },
+  "cuggul-ice-boss": {
+   "tr": "Buz Cuggulu, Ulu",
+   "en": "Great Ice Cuggul"
+  },
+  "cuggul-lava-1": {
+   "tr": "Lav Cuggulu, Filiz",
+   "en": "Lava Cuggul Sprout"
+  },
+  "cuggul-lava-2": {
+   "tr": "Lav Cuggulu, Yetişkin",
+   "en": "Adult Lava Cuggul"
+  },
+  "cuggul-lava-3": {
+   "tr": "Lav Cuggulu, Yaşlı",
+   "en": "Elder Lava Cuggul"
+  },
+  "cuggul-lava-boss": {
+   "tr": "Lav Cuggulu, Ulu",
+   "en": "Great Lava Cuggul"
+  },
+  "cuggul-rock-1": {
+   "tr": "Kaya Cuggulu, Filiz",
+   "en": "Rock Cuggul Sprout"
+  },
+  "cuggul-rock-2": {
+   "tr": "Kaya Cuggulu, Yetişkin",
+   "en": "Adult Rock Cuggul"
+  },
+  "cuggul-rock-3": {
+   "tr": "Kaya Cuggulu, Yaşlı",
+   "en": "Elder Rock Cuggul"
+  },
+  "cuggul-rock-boss": {
+   "tr": "Kaya Cuggulu, Ulu",
+   "en": "Great Rock Cuggul"
+  },
+  "cuggul-root-1": {
+   "tr": "Kök Cuggulu, Filiz",
+   "en": "Root Cuggul Sprout"
+  },
+  "cuggul-root-2": {
+   "tr": "Kök Cuggulu, Yetişkin",
+   "en": "Adult Root Cuggul"
+  },
+  "cuggul-root-3": {
+   "tr": "Kök Cuggulu, Yaşlı",
+   "en": "Elder Root Cuggul"
+  },
+  "cuggul-root-boss": {
+   "tr": "Kök Cuggulu, Ulu",
+   "en": "Great Root Cuggul"
+  },
+  "cuggul-sand-1": {
+   "tr": "Kum Cuggulu, Filiz",
+   "en": "Sand Cuggul Sprout"
+  },
+  "cuggul-sand-2": {
+   "tr": "Kum Cuggulu, Yetişkin",
+   "en": "Adult Sand Cuggul"
+  },
+  "cuggul-sand-3": {
+   "tr": "Kum Cuggulu, Yaşlı",
+   "en": "Elder Sand Cuggul"
+  },
+  "cuggul-sand-boss": {
+   "tr": "Kum Cuggulu, Ulu",
+   "en": "Great Sand Cuggul"
+  },
+  "cuggul-swamp-1": {
+   "tr": "Bataklık Cuggulu, Filiz",
+   "en": "Swamp Cuggul Sprout"
+  },
+  "cuggul-swamp-2": {
+   "tr": "Bataklık Cuggulu, Yetişkin",
+   "en": "Adult Swamp Cuggul"
+  },
+  "cuggul-swamp-3": {
+   "tr": "Bataklık Cuggulu, Yaşlı",
+   "en": "Elder Swamp Cuggul"
+  },
+  "cuggul-swamp-boss": {
+   "tr": "Bataklık Cuggulu, Ulu",
+   "en": "Great Swamp Cuggul"
+  },
+  "cuggul-light-1": {
+   "tr": "Nur Cuggulu, Filiz",
+   "en": "Light Cuggul Sprout"
+  },
+  "cuggul-light-2": {
+   "tr": "Nur Cuggulu, Yetişkin",
+   "en": "Adult Light Cuggul"
+  },
+  "cuggul-light-3": {
+   "tr": "Nur Cuggulu, Yaşlı",
+   "en": "Elder Light Cuggul"
+  },
+  "cuggul-light-boss": {
+   "tr": "Nur Cuggulu, Ulu",
+   "en": "Great Light Cuggul"
+  }
+ },
+ "ozellikler": {
+  "cuggul-forest-1": [
+   {
+    "anahtar": "cuggul-forest-1/trait:peaceful",
+    "ad": "Peaceful",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "cuggul-forest-1/trait:mycelial-network",
+    "ad": "Mycelial Network",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "cuggul-forest-1/action:tendril",
+    "ad": "Tendril",
+    "tur": "action"
+   },
+   {
+    "anahtar": "cuggul-forest-1/action:choking-spores",
+    "ad": "Choking Spores (Recharge 5–6)",
+    "tur": "action"
+   }
+  ],
+  "cuggul-forest-2": [
+   {
+    "anahtar": "cuggul-forest-2/trait:peaceful",
+    "ad": "Peaceful",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "cuggul-forest-2/trait:mycelial-network",
+    "ad": "Mycelial Network",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "cuggul-forest-2/action:multiattack",
+    "ad": "Multiattack",
+    "tur": "action"
+   },
+   {
+    "anahtar": "cuggul-forest-2/action:tendril",
+    "ad": "Tendril",
+    "tur": "action"
+   },
+   {
+    "anahtar": "cuggul-forest-2/action:choking-spores",
+    "ad": "Choking Spores (Recharge 5–6)",
+    "tur": "action"
+   }
+  ],
+  "cuggul-forest-3": [
+   {
+    "anahtar": "cuggul-forest-3/trait:peaceful",
+    "ad": "Peaceful",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "cuggul-forest-3/trait:mycelial-network",
+    "ad": "Mycelial Network",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "cuggul-forest-3/trait:legendary-resistance",
+    "ad": "Legendary Resistance (1/Day)",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "cuggul-forest-3/action:multiattack",
+    "ad": "Multiattack",
+    "tur": "action"
+   },
+   {
+    "anahtar": "cuggul-forest-3/action:tendril",
+    "ad": "Tendril",
+    "tur": "action"
+   },
+   {
+    "anahtar": "cuggul-forest-3/action:choking-spores",
+    "ad": "Choking Spores (Recharge 5–6)",
+    "tur": "action"
+   }
+  ],
+  "cuggul-forest-boss": [
+   {
+    "anahtar": "cuggul-forest-boss/trait:peaceful",
+    "ad": "Peaceful",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "cuggul-forest-boss/trait:mycelial-network",
+    "ad": "Mycelial Network",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "cuggul-forest-boss/trait:legendary-resistance",
+    "ad": "Legendary Resistance (2/Day)",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "cuggul-forest-boss/action:multiattack",
+    "ad": "Multiattack",
+    "tur": "action"
+   },
+   {
+    "anahtar": "cuggul-forest-boss/action:tendril",
+    "ad": "Tendril",
+    "tur": "action"
+   },
+   {
+    "anahtar": "cuggul-forest-boss/action:choking-spores",
+    "ad": "Choking Spores (Recharge 5–6)",
+    "tur": "action"
+   },
+   {
+    "anahtar": "cuggul-forest-boss/legendary:spore-puff",
+    "ad": "Spore Puff",
+    "tur": "legendary"
+   },
+   {
+    "anahtar": "cuggul-forest-boss/legendary:tendril",
+    "ad": "Tendril",
+    "tur": "legendary"
+   }
+  ],
+  "cuggul-meadow-1": [
+   {
+    "anahtar": "cuggul-meadow-1/trait:peaceful",
+    "ad": "Peaceful",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "cuggul-meadow-1/trait:mycelial-network",
+    "ad": "Mycelial Network",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "cuggul-meadow-1/action:tendril",
+    "ad": "Tendril",
+    "tur": "action"
+   },
+   {
+    "anahtar": "cuggul-meadow-1/action:soothing-pollen",
+    "ad": "Soothing Pollen (Recharge 5–6)",
+    "tur": "action"
+   }
+  ],
+  "cuggul-meadow-2": [
+   {
+    "anahtar": "cuggul-meadow-2/trait:peaceful",
+    "ad": "Peaceful",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "cuggul-meadow-2/trait:mycelial-network",
+    "ad": "Mycelial Network",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "cuggul-meadow-2/action:multiattack",
+    "ad": "Multiattack",
+    "tur": "action"
+   },
+   {
+    "anahtar": "cuggul-meadow-2/action:tendril",
+    "ad": "Tendril",
+    "tur": "action"
+   },
+   {
+    "anahtar": "cuggul-meadow-2/action:soothing-pollen",
+    "ad": "Soothing Pollen (Recharge 5–6)",
+    "tur": "action"
+   }
+  ],
+  "cuggul-meadow-3": [
+   {
+    "anahtar": "cuggul-meadow-3/trait:peaceful",
+    "ad": "Peaceful",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "cuggul-meadow-3/trait:mycelial-network",
+    "ad": "Mycelial Network",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "cuggul-meadow-3/trait:legendary-resistance",
+    "ad": "Legendary Resistance (1/Day)",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "cuggul-meadow-3/action:multiattack",
+    "ad": "Multiattack",
+    "tur": "action"
+   },
+   {
+    "anahtar": "cuggul-meadow-3/action:tendril",
+    "ad": "Tendril",
+    "tur": "action"
+   },
+   {
+    "anahtar": "cuggul-meadow-3/action:soothing-pollen",
+    "ad": "Soothing Pollen (Recharge 5–6)",
+    "tur": "action"
+   }
+  ],
+  "cuggul-meadow-boss": [
+   {
+    "anahtar": "cuggul-meadow-boss/trait:peaceful",
+    "ad": "Peaceful",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "cuggul-meadow-boss/trait:mycelial-network",
+    "ad": "Mycelial Network",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "cuggul-meadow-boss/trait:legendary-resistance",
+    "ad": "Legendary Resistance (2/Day)",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "cuggul-meadow-boss/action:multiattack",
+    "ad": "Multiattack",
+    "tur": "action"
+   },
+   {
+    "anahtar": "cuggul-meadow-boss/action:tendril",
+    "ad": "Tendril",
+    "tur": "action"
+   },
+   {
+    "anahtar": "cuggul-meadow-boss/action:soothing-pollen",
+    "ad": "Soothing Pollen (Recharge 5–6)",
+    "tur": "action"
+   },
+   {
+    "anahtar": "cuggul-meadow-boss/legendary:spore-puff",
+    "ad": "Spore Puff",
+    "tur": "legendary"
+   },
+   {
+    "anahtar": "cuggul-meadow-boss/legendary:tendril",
+    "ad": "Tendril",
+    "tur": "legendary"
+   }
+  ],
+  "cuggul-ice-1": [
+   {
+    "anahtar": "cuggul-ice-1/trait:peaceful",
+    "ad": "Peaceful",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "cuggul-ice-1/trait:mycelial-network",
+    "ad": "Mycelial Network",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "cuggul-ice-1/action:tendril",
+    "ad": "Tendril",
+    "tur": "action"
+   },
+   {
+    "anahtar": "cuggul-ice-1/action:rime-spores",
+    "ad": "Rime Spores (Recharge 5–6)",
+    "tur": "action"
+   }
+  ],
+  "cuggul-ice-2": [
+   {
+    "anahtar": "cuggul-ice-2/trait:peaceful",
+    "ad": "Peaceful",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "cuggul-ice-2/trait:mycelial-network",
+    "ad": "Mycelial Network",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "cuggul-ice-2/action:multiattack",
+    "ad": "Multiattack",
+    "tur": "action"
+   },
+   {
+    "anahtar": "cuggul-ice-2/action:tendril",
+    "ad": "Tendril",
+    "tur": "action"
+   },
+   {
+    "anahtar": "cuggul-ice-2/action:rime-spores",
+    "ad": "Rime Spores (Recharge 5–6)",
+    "tur": "action"
+   }
+  ],
+  "cuggul-ice-3": [
+   {
+    "anahtar": "cuggul-ice-3/trait:peaceful",
+    "ad": "Peaceful",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "cuggul-ice-3/trait:mycelial-network",
+    "ad": "Mycelial Network",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "cuggul-ice-3/trait:legendary-resistance",
+    "ad": "Legendary Resistance (1/Day)",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "cuggul-ice-3/action:multiattack",
+    "ad": "Multiattack",
+    "tur": "action"
+   },
+   {
+    "anahtar": "cuggul-ice-3/action:tendril",
+    "ad": "Tendril",
+    "tur": "action"
+   },
+   {
+    "anahtar": "cuggul-ice-3/action:rime-spores",
+    "ad": "Rime Spores (Recharge 5–6)",
+    "tur": "action"
+   }
+  ],
+  "cuggul-ice-boss": [
+   {
+    "anahtar": "cuggul-ice-boss/trait:peaceful",
+    "ad": "Peaceful",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "cuggul-ice-boss/trait:mycelial-network",
+    "ad": "Mycelial Network",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "cuggul-ice-boss/trait:legendary-resistance",
+    "ad": "Legendary Resistance (2/Day)",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "cuggul-ice-boss/action:multiattack",
+    "ad": "Multiattack",
+    "tur": "action"
+   },
+   {
+    "anahtar": "cuggul-ice-boss/action:tendril",
+    "ad": "Tendril",
+    "tur": "action"
+   },
+   {
+    "anahtar": "cuggul-ice-boss/action:rime-spores",
+    "ad": "Rime Spores (Recharge 5–6)",
+    "tur": "action"
+   },
+   {
+    "anahtar": "cuggul-ice-boss/legendary:spore-puff",
+    "ad": "Spore Puff",
+    "tur": "legendary"
+   },
+   {
+    "anahtar": "cuggul-ice-boss/legendary:tendril",
+    "ad": "Tendril",
+    "tur": "legendary"
+   }
+  ],
+  "cuggul-lava-1": [
+   {
+    "anahtar": "cuggul-lava-1/trait:peaceful",
+    "ad": "Peaceful",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "cuggul-lava-1/trait:mycelial-network",
+    "ad": "Mycelial Network",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "cuggul-lava-1/action:tendril",
+    "ad": "Tendril",
+    "tur": "action"
+   },
+   {
+    "anahtar": "cuggul-lava-1/action:cinder-spores",
+    "ad": "Cinder Spores (Recharge 5–6)",
+    "tur": "action"
+   }
+  ],
+  "cuggul-lava-2": [
+   {
+    "anahtar": "cuggul-lava-2/trait:peaceful",
+    "ad": "Peaceful",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "cuggul-lava-2/trait:mycelial-network",
+    "ad": "Mycelial Network",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "cuggul-lava-2/action:multiattack",
+    "ad": "Multiattack",
+    "tur": "action"
+   },
+   {
+    "anahtar": "cuggul-lava-2/action:tendril",
+    "ad": "Tendril",
+    "tur": "action"
+   },
+   {
+    "anahtar": "cuggul-lava-2/action:cinder-spores",
+    "ad": "Cinder Spores (Recharge 5–6)",
+    "tur": "action"
+   }
+  ],
+  "cuggul-lava-3": [
+   {
+    "anahtar": "cuggul-lava-3/trait:peaceful",
+    "ad": "Peaceful",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "cuggul-lava-3/trait:mycelial-network",
+    "ad": "Mycelial Network",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "cuggul-lava-3/trait:legendary-resistance",
+    "ad": "Legendary Resistance (1/Day)",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "cuggul-lava-3/action:multiattack",
+    "ad": "Multiattack",
+    "tur": "action"
+   },
+   {
+    "anahtar": "cuggul-lava-3/action:tendril",
+    "ad": "Tendril",
+    "tur": "action"
+   },
+   {
+    "anahtar": "cuggul-lava-3/action:cinder-spores",
+    "ad": "Cinder Spores (Recharge 5–6)",
+    "tur": "action"
+   }
+  ],
+  "cuggul-lava-boss": [
+   {
+    "anahtar": "cuggul-lava-boss/trait:peaceful",
+    "ad": "Peaceful",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "cuggul-lava-boss/trait:mycelial-network",
+    "ad": "Mycelial Network",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "cuggul-lava-boss/trait:legendary-resistance",
+    "ad": "Legendary Resistance (2/Day)",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "cuggul-lava-boss/action:multiattack",
+    "ad": "Multiattack",
+    "tur": "action"
+   },
+   {
+    "anahtar": "cuggul-lava-boss/action:tendril",
+    "ad": "Tendril",
+    "tur": "action"
+   },
+   {
+    "anahtar": "cuggul-lava-boss/action:cinder-spores",
+    "ad": "Cinder Spores (Recharge 5–6)",
+    "tur": "action"
+   },
+   {
+    "anahtar": "cuggul-lava-boss/legendary:spore-puff",
+    "ad": "Spore Puff",
+    "tur": "legendary"
+   },
+   {
+    "anahtar": "cuggul-lava-boss/legendary:tendril",
+    "ad": "Tendril",
+    "tur": "legendary"
+   }
+  ],
+  "cuggul-rock-1": [
+   {
+    "anahtar": "cuggul-rock-1/trait:peaceful",
+    "ad": "Peaceful",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "cuggul-rock-1/trait:mycelial-network",
+    "ad": "Mycelial Network",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "cuggul-rock-1/action:tendril",
+    "ad": "Tendril",
+    "tur": "action"
+   },
+   {
+    "anahtar": "cuggul-rock-1/action:grit-burst",
+    "ad": "Grit Burst (Recharge 5–6)",
+    "tur": "action"
+   }
+  ],
+  "cuggul-rock-2": [
+   {
+    "anahtar": "cuggul-rock-2/trait:peaceful",
+    "ad": "Peaceful",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "cuggul-rock-2/trait:mycelial-network",
+    "ad": "Mycelial Network",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "cuggul-rock-2/action:multiattack",
+    "ad": "Multiattack",
+    "tur": "action"
+   },
+   {
+    "anahtar": "cuggul-rock-2/action:tendril",
+    "ad": "Tendril",
+    "tur": "action"
+   },
+   {
+    "anahtar": "cuggul-rock-2/action:grit-burst",
+    "ad": "Grit Burst (Recharge 5–6)",
+    "tur": "action"
+   }
+  ],
+  "cuggul-rock-3": [
+   {
+    "anahtar": "cuggul-rock-3/trait:peaceful",
+    "ad": "Peaceful",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "cuggul-rock-3/trait:mycelial-network",
+    "ad": "Mycelial Network",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "cuggul-rock-3/trait:legendary-resistance",
+    "ad": "Legendary Resistance (1/Day)",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "cuggul-rock-3/action:multiattack",
+    "ad": "Multiattack",
+    "tur": "action"
+   },
+   {
+    "anahtar": "cuggul-rock-3/action:tendril",
+    "ad": "Tendril",
+    "tur": "action"
+   },
+   {
+    "anahtar": "cuggul-rock-3/action:grit-burst",
+    "ad": "Grit Burst (Recharge 5–6)",
+    "tur": "action"
+   }
+  ],
+  "cuggul-rock-boss": [
+   {
+    "anahtar": "cuggul-rock-boss/trait:peaceful",
+    "ad": "Peaceful",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "cuggul-rock-boss/trait:mycelial-network",
+    "ad": "Mycelial Network",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "cuggul-rock-boss/trait:legendary-resistance",
+    "ad": "Legendary Resistance (2/Day)",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "cuggul-rock-boss/action:multiattack",
+    "ad": "Multiattack",
+    "tur": "action"
+   },
+   {
+    "anahtar": "cuggul-rock-boss/action:tendril",
+    "ad": "Tendril",
+    "tur": "action"
+   },
+   {
+    "anahtar": "cuggul-rock-boss/action:grit-burst",
+    "ad": "Grit Burst (Recharge 5–6)",
+    "tur": "action"
+   },
+   {
+    "anahtar": "cuggul-rock-boss/legendary:spore-puff",
+    "ad": "Spore Puff",
+    "tur": "legendary"
+   },
+   {
+    "anahtar": "cuggul-rock-boss/legendary:tendril",
+    "ad": "Tendril",
+    "tur": "legendary"
+   }
+  ],
+  "cuggul-root-1": [
+   {
+    "anahtar": "cuggul-root-1/trait:territorial",
+    "ad": "Territorial",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "cuggul-root-1/action:tendril",
+    "ad": "Tendril",
+    "tur": "action"
+   },
+   {
+    "anahtar": "cuggul-root-1/action:binding-mycelium",
+    "ad": "Binding Mycelium (Recharge 5–6)",
+    "tur": "action"
+   }
+  ],
+  "cuggul-root-2": [
+   {
+    "anahtar": "cuggul-root-2/trait:territorial",
+    "ad": "Territorial",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "cuggul-root-2/action:multiattack",
+    "ad": "Multiattack",
+    "tur": "action"
+   },
+   {
+    "anahtar": "cuggul-root-2/action:tendril",
+    "ad": "Tendril",
+    "tur": "action"
+   },
+   {
+    "anahtar": "cuggul-root-2/action:binding-mycelium",
+    "ad": "Binding Mycelium (Recharge 5–6)",
+    "tur": "action"
+   }
+  ],
+  "cuggul-root-3": [
+   {
+    "anahtar": "cuggul-root-3/trait:territorial",
+    "ad": "Territorial",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "cuggul-root-3/trait:legendary-resistance",
+    "ad": "Legendary Resistance (1/Day)",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "cuggul-root-3/action:multiattack",
+    "ad": "Multiattack",
+    "tur": "action"
+   },
+   {
+    "anahtar": "cuggul-root-3/action:tendril",
+    "ad": "Tendril",
+    "tur": "action"
+   },
+   {
+    "anahtar": "cuggul-root-3/action:binding-mycelium",
+    "ad": "Binding Mycelium (Recharge 5–6)",
+    "tur": "action"
+   }
+  ],
+  "cuggul-root-boss": [
+   {
+    "anahtar": "cuggul-root-boss/trait:territorial",
+    "ad": "Territorial",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "cuggul-root-boss/trait:legendary-resistance",
+    "ad": "Legendary Resistance (2/Day)",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "cuggul-root-boss/action:multiattack",
+    "ad": "Multiattack",
+    "tur": "action"
+   },
+   {
+    "anahtar": "cuggul-root-boss/action:tendril",
+    "ad": "Tendril",
+    "tur": "action"
+   },
+   {
+    "anahtar": "cuggul-root-boss/action:binding-mycelium",
+    "ad": "Binding Mycelium (Recharge 5–6)",
+    "tur": "action"
+   },
+   {
+    "anahtar": "cuggul-root-boss/legendary:spore-puff",
+    "ad": "Spore Puff",
+    "tur": "legendary"
+   },
+   {
+    "anahtar": "cuggul-root-boss/legendary:tendril",
+    "ad": "Tendril",
+    "tur": "legendary"
+   }
+  ],
+  "cuggul-sand-1": [
+   {
+    "anahtar": "cuggul-sand-1/trait:peaceful",
+    "ad": "Peaceful",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "cuggul-sand-1/trait:mycelial-network",
+    "ad": "Mycelial Network",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "cuggul-sand-1/action:tendril",
+    "ad": "Tendril",
+    "tur": "action"
+   },
+   {
+    "anahtar": "cuggul-sand-1/action:blinding-dust",
+    "ad": "Blinding Dust (Recharge 5–6)",
+    "tur": "action"
+   }
+  ],
+  "cuggul-sand-2": [
+   {
+    "anahtar": "cuggul-sand-2/trait:peaceful",
+    "ad": "Peaceful",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "cuggul-sand-2/trait:mycelial-network",
+    "ad": "Mycelial Network",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "cuggul-sand-2/action:multiattack",
+    "ad": "Multiattack",
+    "tur": "action"
+   },
+   {
+    "anahtar": "cuggul-sand-2/action:tendril",
+    "ad": "Tendril",
+    "tur": "action"
+   },
+   {
+    "anahtar": "cuggul-sand-2/action:blinding-dust",
+    "ad": "Blinding Dust (Recharge 5–6)",
+    "tur": "action"
+   }
+  ],
+  "cuggul-sand-3": [
+   {
+    "anahtar": "cuggul-sand-3/trait:peaceful",
+    "ad": "Peaceful",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "cuggul-sand-3/trait:mycelial-network",
+    "ad": "Mycelial Network",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "cuggul-sand-3/trait:legendary-resistance",
+    "ad": "Legendary Resistance (1/Day)",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "cuggul-sand-3/action:multiattack",
+    "ad": "Multiattack",
+    "tur": "action"
+   },
+   {
+    "anahtar": "cuggul-sand-3/action:tendril",
+    "ad": "Tendril",
+    "tur": "action"
+   },
+   {
+    "anahtar": "cuggul-sand-3/action:blinding-dust",
+    "ad": "Blinding Dust (Recharge 5–6)",
+    "tur": "action"
+   }
+  ],
+  "cuggul-sand-boss": [
+   {
+    "anahtar": "cuggul-sand-boss/trait:peaceful",
+    "ad": "Peaceful",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "cuggul-sand-boss/trait:mycelial-network",
+    "ad": "Mycelial Network",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "cuggul-sand-boss/trait:legendary-resistance",
+    "ad": "Legendary Resistance (2/Day)",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "cuggul-sand-boss/action:multiattack",
+    "ad": "Multiattack",
+    "tur": "action"
+   },
+   {
+    "anahtar": "cuggul-sand-boss/action:tendril",
+    "ad": "Tendril",
+    "tur": "action"
+   },
+   {
+    "anahtar": "cuggul-sand-boss/action:blinding-dust",
+    "ad": "Blinding Dust (Recharge 5–6)",
+    "tur": "action"
+   },
+   {
+    "anahtar": "cuggul-sand-boss/legendary:spore-puff",
+    "ad": "Spore Puff",
+    "tur": "legendary"
+   },
+   {
+    "anahtar": "cuggul-sand-boss/legendary:tendril",
+    "ad": "Tendril",
+    "tur": "legendary"
+   }
+  ],
+  "cuggul-swamp-1": [
+   {
+    "anahtar": "cuggul-swamp-1/trait:peaceful",
+    "ad": "Peaceful",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "cuggul-swamp-1/trait:mycelial-network",
+    "ad": "Mycelial Network",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "cuggul-swamp-1/action:tendril",
+    "ad": "Tendril",
+    "tur": "action"
+   },
+   {
+    "anahtar": "cuggul-swamp-1/action:corrosive-spores",
+    "ad": "Corrosive Spores (Recharge 5–6)",
+    "tur": "action"
+   }
+  ],
+  "cuggul-swamp-2": [
+   {
+    "anahtar": "cuggul-swamp-2/trait:peaceful",
+    "ad": "Peaceful",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "cuggul-swamp-2/trait:mycelial-network",
+    "ad": "Mycelial Network",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "cuggul-swamp-2/action:multiattack",
+    "ad": "Multiattack",
+    "tur": "action"
+   },
+   {
+    "anahtar": "cuggul-swamp-2/action:tendril",
+    "ad": "Tendril",
+    "tur": "action"
+   },
+   {
+    "anahtar": "cuggul-swamp-2/action:corrosive-spores",
+    "ad": "Corrosive Spores (Recharge 5–6)",
+    "tur": "action"
+   }
+  ],
+  "cuggul-swamp-3": [
+   {
+    "anahtar": "cuggul-swamp-3/trait:peaceful",
+    "ad": "Peaceful",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "cuggul-swamp-3/trait:mycelial-network",
+    "ad": "Mycelial Network",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "cuggul-swamp-3/trait:legendary-resistance",
+    "ad": "Legendary Resistance (1/Day)",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "cuggul-swamp-3/action:multiattack",
+    "ad": "Multiattack",
+    "tur": "action"
+   },
+   {
+    "anahtar": "cuggul-swamp-3/action:tendril",
+    "ad": "Tendril",
+    "tur": "action"
+   },
+   {
+    "anahtar": "cuggul-swamp-3/action:corrosive-spores",
+    "ad": "Corrosive Spores (Recharge 5–6)",
+    "tur": "action"
+   }
+  ],
+  "cuggul-swamp-boss": [
+   {
+    "anahtar": "cuggul-swamp-boss/trait:peaceful",
+    "ad": "Peaceful",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "cuggul-swamp-boss/trait:mycelial-network",
+    "ad": "Mycelial Network",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "cuggul-swamp-boss/trait:legendary-resistance",
+    "ad": "Legendary Resistance (2/Day)",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "cuggul-swamp-boss/action:multiattack",
+    "ad": "Multiattack",
+    "tur": "action"
+   },
+   {
+    "anahtar": "cuggul-swamp-boss/action:tendril",
+    "ad": "Tendril",
+    "tur": "action"
+   },
+   {
+    "anahtar": "cuggul-swamp-boss/action:corrosive-spores",
+    "ad": "Corrosive Spores (Recharge 5–6)",
+    "tur": "action"
+   },
+   {
+    "anahtar": "cuggul-swamp-boss/legendary:spore-puff",
+    "ad": "Spore Puff",
+    "tur": "legendary"
+   },
+   {
+    "anahtar": "cuggul-swamp-boss/legendary:tendril",
+    "ad": "Tendril",
+    "tur": "legendary"
+   }
+  ],
+  "cuggul-light-1": [
+   {
+    "anahtar": "cuggul-light-1/trait:peaceful",
+    "ad": "Peaceful",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "cuggul-light-1/trait:mycelial-network",
+    "ad": "Mycelial Network",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "cuggul-light-1/action:tendril",
+    "ad": "Tendril",
+    "tur": "action"
+   },
+   {
+    "anahtar": "cuggul-light-1/action:radiant-spores",
+    "ad": "Radiant Spores (Recharge 5–6)",
+    "tur": "action"
+   }
+  ],
+  "cuggul-light-2": [
+   {
+    "anahtar": "cuggul-light-2/trait:peaceful",
+    "ad": "Peaceful",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "cuggul-light-2/trait:mycelial-network",
+    "ad": "Mycelial Network",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "cuggul-light-2/action:multiattack",
+    "ad": "Multiattack",
+    "tur": "action"
+   },
+   {
+    "anahtar": "cuggul-light-2/action:tendril",
+    "ad": "Tendril",
+    "tur": "action"
+   },
+   {
+    "anahtar": "cuggul-light-2/action:radiant-spores",
+    "ad": "Radiant Spores (Recharge 5–6)",
+    "tur": "action"
+   }
+  ],
+  "cuggul-light-3": [
+   {
+    "anahtar": "cuggul-light-3/trait:peaceful",
+    "ad": "Peaceful",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "cuggul-light-3/trait:mycelial-network",
+    "ad": "Mycelial Network",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "cuggul-light-3/trait:legendary-resistance",
+    "ad": "Legendary Resistance (1/Day)",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "cuggul-light-3/action:multiattack",
+    "ad": "Multiattack",
+    "tur": "action"
+   },
+   {
+    "anahtar": "cuggul-light-3/action:tendril",
+    "ad": "Tendril",
+    "tur": "action"
+   },
+   {
+    "anahtar": "cuggul-light-3/action:radiant-spores",
+    "ad": "Radiant Spores (Recharge 5–6)",
+    "tur": "action"
+   }
+  ],
+  "cuggul-light-boss": [
+   {
+    "anahtar": "cuggul-light-boss/trait:peaceful",
+    "ad": "Peaceful",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "cuggul-light-boss/trait:mycelial-network",
+    "ad": "Mycelial Network",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "cuggul-light-boss/trait:legendary-resistance",
+    "ad": "Legendary Resistance (2/Day)",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "cuggul-light-boss/action:multiattack",
+    "ad": "Multiattack",
+    "tur": "action"
+   },
+   {
+    "anahtar": "cuggul-light-boss/action:tendril",
+    "ad": "Tendril",
+    "tur": "action"
+   },
+   {
+    "anahtar": "cuggul-light-boss/action:radiant-spores",
+    "ad": "Radiant Spores (Recharge 5–6)",
+    "tur": "action"
+   },
+   {
+    "anahtar": "cuggul-light-boss/legendary:spore-puff",
+    "ad": "Spore Puff",
+    "tur": "legendary"
+   },
+   {
+    "anahtar": "cuggul-light-boss/legendary:tendril",
+    "ad": "Tendril",
+    "tur": "legendary"
+   }
+  ]
+ },
+ "anlati": {
+  "cuggul-forest-1": {
+   "tr": "Orman kabilesinin filiz Cuggulu. Barışçıldır; kendi hâline bırakılırsa kimseye dokunmaz, ama toprağın altındaki ağ birinin canı yanınca hepsini uyandırır.",
+   "en": "A Cuggul of the Forest tribe. It is peaceful and harms no one if left alone, but the web beneath the soil wakes them all when one is hurt."
+  },
+  "cuggul-forest-2": {
+   "tr": "Orman kabilesinin yetişkin Cuggulu. Barışçıldır; kendi hâline bırakılırsa kimseye dokunmaz, ama toprağın altındaki ağ birinin canı yanınca hepsini uyandırır.",
+   "en": "A Cuggul of the Forest tribe. It is peaceful and harms no one if left alone, but the web beneath the soil wakes them all when one is hurt."
+  },
+  "cuggul-forest-3": {
+   "tr": "Orman kabilesinin yaşlı Cuggulu. Barışçıldır; kendi hâline bırakılırsa kimseye dokunmaz, ama toprağın altındaki ağ birinin canı yanınca hepsini uyandırır.",
+   "en": "A Cuggul of the Forest tribe. It is peaceful and harms no one if left alone, but the web beneath the soil wakes them all when one is hurt."
+  },
+  "cuggul-forest-boss": {
+   "tr": "Orman kabilesinin ulu Cuggulu. Barışçıldır; kendi hâline bırakılırsa kimseye dokunmaz, ama toprağın altındaki ağ birinin canı yanınca hepsini uyandırır.",
+   "en": "A Cuggul of the Forest tribe. It is peaceful and harms no one if left alone, but the web beneath the soil wakes them all when one is hurt."
+  },
+  "cuggul-meadow-1": {
+   "tr": "Çayır kabilesinin filiz Cuggulu. Barışçıldır; kendi hâline bırakılırsa kimseye dokunmaz, ama toprağın altındaki ağ birinin canı yanınca hepsini uyandırır.",
+   "en": "A Cuggul of the Meadow tribe. It is peaceful and harms no one if left alone, but the web beneath the soil wakes them all when one is hurt."
+  },
+  "cuggul-meadow-2": {
+   "tr": "Çayır kabilesinin yetişkin Cuggulu. Barışçıldır; kendi hâline bırakılırsa kimseye dokunmaz, ama toprağın altındaki ağ birinin canı yanınca hepsini uyandırır.",
+   "en": "A Cuggul of the Meadow tribe. It is peaceful and harms no one if left alone, but the web beneath the soil wakes them all when one is hurt."
+  },
+  "cuggul-meadow-3": {
+   "tr": "Çayır kabilesinin yaşlı Cuggulu. Barışçıldır; kendi hâline bırakılırsa kimseye dokunmaz, ama toprağın altındaki ağ birinin canı yanınca hepsini uyandırır.",
+   "en": "A Cuggul of the Meadow tribe. It is peaceful and harms no one if left alone, but the web beneath the soil wakes them all when one is hurt."
+  },
+  "cuggul-meadow-boss": {
+   "tr": "Çayır kabilesinin ulu Cuggulu. Barışçıldır; kendi hâline bırakılırsa kimseye dokunmaz, ama toprağın altındaki ağ birinin canı yanınca hepsini uyandırır.",
+   "en": "A Cuggul of the Meadow tribe. It is peaceful and harms no one if left alone, but the web beneath the soil wakes them all when one is hurt."
+  },
+  "cuggul-ice-1": {
+   "tr": "Buz kabilesinin filiz Cuggulu. Barışçıldır; kendi hâline bırakılırsa kimseye dokunmaz, ama toprağın altındaki ağ birinin canı yanınca hepsini uyandırır.",
+   "en": "A Cuggul of the Ice tribe. It is peaceful and harms no one if left alone, but the web beneath the soil wakes them all when one is hurt."
+  },
+  "cuggul-ice-2": {
+   "tr": "Buz kabilesinin yetişkin Cuggulu. Barışçıldır; kendi hâline bırakılırsa kimseye dokunmaz, ama toprağın altındaki ağ birinin canı yanınca hepsini uyandırır.",
+   "en": "A Cuggul of the Ice tribe. It is peaceful and harms no one if left alone, but the web beneath the soil wakes them all when one is hurt."
+  },
+  "cuggul-ice-3": {
+   "tr": "Buz kabilesinin yaşlı Cuggulu. Barışçıldır; kendi hâline bırakılırsa kimseye dokunmaz, ama toprağın altındaki ağ birinin canı yanınca hepsini uyandırır.",
+   "en": "A Cuggul of the Ice tribe. It is peaceful and harms no one if left alone, but the web beneath the soil wakes them all when one is hurt."
+  },
+  "cuggul-ice-boss": {
+   "tr": "Buz kabilesinin ulu Cuggulu. Barışçıldır; kendi hâline bırakılırsa kimseye dokunmaz, ama toprağın altındaki ağ birinin canı yanınca hepsini uyandırır.",
+   "en": "A Cuggul of the Ice tribe. It is peaceful and harms no one if left alone, but the web beneath the soil wakes them all when one is hurt."
+  },
+  "cuggul-lava-1": {
+   "tr": "Lav kabilesinin filiz Cuggulu. Barışçıldır; kendi hâline bırakılırsa kimseye dokunmaz, ama toprağın altındaki ağ birinin canı yanınca hepsini uyandırır.",
+   "en": "A Cuggul of the Lava tribe. It is peaceful and harms no one if left alone, but the web beneath the soil wakes them all when one is hurt."
+  },
+  "cuggul-lava-2": {
+   "tr": "Lav kabilesinin yetişkin Cuggulu. Barışçıldır; kendi hâline bırakılırsa kimseye dokunmaz, ama toprağın altındaki ağ birinin canı yanınca hepsini uyandırır.",
+   "en": "A Cuggul of the Lava tribe. It is peaceful and harms no one if left alone, but the web beneath the soil wakes them all when one is hurt."
+  },
+  "cuggul-lava-3": {
+   "tr": "Lav kabilesinin yaşlı Cuggulu. Barışçıldır; kendi hâline bırakılırsa kimseye dokunmaz, ama toprağın altındaki ağ birinin canı yanınca hepsini uyandırır.",
+   "en": "A Cuggul of the Lava tribe. It is peaceful and harms no one if left alone, but the web beneath the soil wakes them all when one is hurt."
+  },
+  "cuggul-lava-boss": {
+   "tr": "Lav kabilesinin ulu Cuggulu. Barışçıldır; kendi hâline bırakılırsa kimseye dokunmaz, ama toprağın altındaki ağ birinin canı yanınca hepsini uyandırır.",
+   "en": "A Cuggul of the Lava tribe. It is peaceful and harms no one if left alone, but the web beneath the soil wakes them all when one is hurt."
+  },
+  "cuggul-rock-1": {
+   "tr": "Kaya kabilesinin filiz Cuggulu. Barışçıldır; kendi hâline bırakılırsa kimseye dokunmaz, ama toprağın altındaki ağ birinin canı yanınca hepsini uyandırır.",
+   "en": "A Cuggul of the Rock tribe. It is peaceful and harms no one if left alone, but the web beneath the soil wakes them all when one is hurt."
+  },
+  "cuggul-rock-2": {
+   "tr": "Kaya kabilesinin yetişkin Cuggulu. Barışçıldır; kendi hâline bırakılırsa kimseye dokunmaz, ama toprağın altındaki ağ birinin canı yanınca hepsini uyandırır.",
+   "en": "A Cuggul of the Rock tribe. It is peaceful and harms no one if left alone, but the web beneath the soil wakes them all when one is hurt."
+  },
+  "cuggul-rock-3": {
+   "tr": "Kaya kabilesinin yaşlı Cuggulu. Barışçıldır; kendi hâline bırakılırsa kimseye dokunmaz, ama toprağın altındaki ağ birinin canı yanınca hepsini uyandırır.",
+   "en": "A Cuggul of the Rock tribe. It is peaceful and harms no one if left alone, but the web beneath the soil wakes them all when one is hurt."
+  },
+  "cuggul-rock-boss": {
+   "tr": "Kaya kabilesinin ulu Cuggulu. Barışçıldır; kendi hâline bırakılırsa kimseye dokunmaz, ama toprağın altındaki ağ birinin canı yanınca hepsini uyandırır.",
+   "en": "A Cuggul of the Rock tribe. It is peaceful and harms no one if left alone, but the web beneath the soil wakes them all when one is hurt."
+  },
+  "cuggul-root-1": {
+   "tr": "Kök kabilesinin filiz Cuggulu. Öteki kabileler gibi kaçmaz: kök saldığı yeri tutar, sınırına giren herkese karşı koyar, gideni bırakır.",
+   "en": "A Cuggul of the Root tribe. Unlike the other tribes it doesn't flee: it holds the ground it has rooted in, resists anyone who crosses its border and lets go of those who leave."
+  },
+  "cuggul-root-2": {
+   "tr": "Kök kabilesinin yetişkin Cuggulu. Öteki kabileler gibi kaçmaz: kök saldığı yeri tutar, sınırına giren herkese karşı koyar, gideni bırakır.",
+   "en": "A Cuggul of the Root tribe. Unlike the other tribes it doesn't flee: it holds the ground it has rooted in, resists anyone who crosses its border and lets go of those who leave."
+  },
+  "cuggul-root-3": {
+   "tr": "Kök kabilesinin yaşlı Cuggulu. Öteki kabileler gibi kaçmaz: kök saldığı yeri tutar, sınırına giren herkese karşı koyar, gideni bırakır.",
+   "en": "A Cuggul of the Root tribe. Unlike the other tribes it doesn't flee: it holds the ground it has rooted in, resists anyone who crosses its border and lets go of those who leave."
+  },
+  "cuggul-root-boss": {
+   "tr": "Kök kabilesinin ulu Cuggulu. Öteki kabileler gibi kaçmaz: kök saldığı yeri tutar, sınırına giren herkese karşı koyar, gideni bırakır.",
+   "en": "A Cuggul of the Root tribe. Unlike the other tribes it doesn't flee: it holds the ground it has rooted in, resists anyone who crosses its border and lets go of those who leave."
+  },
+  "cuggul-sand-1": {
+   "tr": "Kum kabilesinin filiz Cuggulu. Barışçıldır; kendi hâline bırakılırsa kimseye dokunmaz, ama toprağın altındaki ağ birinin canı yanınca hepsini uyandırır.",
+   "en": "A Cuggul of the Sand tribe. It is peaceful and harms no one if left alone, but the web beneath the soil wakes them all when one is hurt."
+  },
+  "cuggul-sand-2": {
+   "tr": "Kum kabilesinin yetişkin Cuggulu. Barışçıldır; kendi hâline bırakılırsa kimseye dokunmaz, ama toprağın altındaki ağ birinin canı yanınca hepsini uyandırır.",
+   "en": "A Cuggul of the Sand tribe. It is peaceful and harms no one if left alone, but the web beneath the soil wakes them all when one is hurt."
+  },
+  "cuggul-sand-3": {
+   "tr": "Kum kabilesinin yaşlı Cuggulu. Barışçıldır; kendi hâline bırakılırsa kimseye dokunmaz, ama toprağın altındaki ağ birinin canı yanınca hepsini uyandırır.",
+   "en": "A Cuggul of the Sand tribe. It is peaceful and harms no one if left alone, but the web beneath the soil wakes them all when one is hurt."
+  },
+  "cuggul-sand-boss": {
+   "tr": "Kum kabilesinin ulu Cuggulu. Barışçıldır; kendi hâline bırakılırsa kimseye dokunmaz, ama toprağın altındaki ağ birinin canı yanınca hepsini uyandırır.",
+   "en": "A Cuggul of the Sand tribe. It is peaceful and harms no one if left alone, but the web beneath the soil wakes them all when one is hurt."
+  },
+  "cuggul-swamp-1": {
+   "tr": "Bataklık kabilesinin filiz Cuggulu. Barışçıldır; kendi hâline bırakılırsa kimseye dokunmaz, ama toprağın altındaki ağ birinin canı yanınca hepsini uyandırır.",
+   "en": "A Cuggul of the Swamp tribe. It is peaceful and harms no one if left alone, but the web beneath the soil wakes them all when one is hurt."
+  },
+  "cuggul-swamp-2": {
+   "tr": "Bataklık kabilesinin yetişkin Cuggulu. Barışçıldır; kendi hâline bırakılırsa kimseye dokunmaz, ama toprağın altındaki ağ birinin canı yanınca hepsini uyandırır.",
+   "en": "A Cuggul of the Swamp tribe. It is peaceful and harms no one if left alone, but the web beneath the soil wakes them all when one is hurt."
+  },
+  "cuggul-swamp-3": {
+   "tr": "Bataklık kabilesinin yaşlı Cuggulu. Barışçıldır; kendi hâline bırakılırsa kimseye dokunmaz, ama toprağın altındaki ağ birinin canı yanınca hepsini uyandırır.",
+   "en": "A Cuggul of the Swamp tribe. It is peaceful and harms no one if left alone, but the web beneath the soil wakes them all when one is hurt."
+  },
+  "cuggul-swamp-boss": {
+   "tr": "Bataklık kabilesinin ulu Cuggulu. Barışçıldır; kendi hâline bırakılırsa kimseye dokunmaz, ama toprağın altındaki ağ birinin canı yanınca hepsini uyandırır.",
+   "en": "A Cuggul of the Swamp tribe. It is peaceful and harms no one if left alone, but the web beneath the soil wakes them all when one is hurt."
+  },
+  "cuggul-light-1": {
+   "tr": "Nur kabilesinin filiz Cuggulu. Barışçıldır; kendi hâline bırakılırsa kimseye dokunmaz, ama toprağın altındaki ağ birinin canı yanınca hepsini uyandırır.",
+   "en": "A Cuggul of the Light tribe. It is peaceful and harms no one if left alone, but the web beneath the soil wakes them all when one is hurt."
+  },
+  "cuggul-light-2": {
+   "tr": "Nur kabilesinin yetişkin Cuggulu. Barışçıldır; kendi hâline bırakılırsa kimseye dokunmaz, ama toprağın altındaki ağ birinin canı yanınca hepsini uyandırır.",
+   "en": "A Cuggul of the Light tribe. It is peaceful and harms no one if left alone, but the web beneath the soil wakes them all when one is hurt."
+  },
+  "cuggul-light-3": {
+   "tr": "Nur kabilesinin yaşlı Cuggulu. Barışçıldır; kendi hâline bırakılırsa kimseye dokunmaz, ama toprağın altındaki ağ birinin canı yanınca hepsini uyandırır.",
+   "en": "A Cuggul of the Light tribe. It is peaceful and harms no one if left alone, but the web beneath the soil wakes them all when one is hurt."
+  },
+  "cuggul-light-boss": {
+   "tr": "Nur kabilesinin ulu Cuggulu. Barışçıldır; kendi hâline bırakılırsa kimseye dokunmaz, ama toprağın altındaki ağ birinin canı yanınca hepsini uyandırır.",
+   "en": "A Cuggul of the Light tribe. It is peaceful and harms no one if left alone, but the web beneath the soil wakes them all when one is hurt."
+  }
+ },
+ "taban": {
+  "cuggul-forest-1": {
+   "cr": 1,
+   "ac": 13,
+   "hp": 26,
+   "atk": 5,
+   "dc": 11,
+   "tur": 9,
+   "turGercek": 9
+  },
+  "cuggul-forest-2": {
+   "cr": 4,
+   "ac": 15,
+   "hp": 82,
+   "atk": 6,
+   "dc": 13,
+   "tur": 28,
+   "turGercek": 26
+  },
+  "cuggul-forest-3": {
+   "cr": 9,
+   "ac": 18,
+   "hp": 159,
+   "atk": 9,
+   "dc": 16,
+   "tur": 50,
+   "nefes": 49,
+   "turGercek": 48,
+   "lr": 1
+  },
+  "cuggul-forest-boss": {
+   "cr": 15,
+   "ac": 19,
+   "hp": 210,
+   "atk": 12,
+   "dc": 19,
+   "tur": 71,
+   "nefes": 57,
+   "turGercek": 75,
+   "lr": 2
+  },
+  "cuggul-meadow-1": {
+   "cr": 1,
+   "ac": 13,
+   "hp": 26,
+   "atk": 5,
+   "dc": 11,
+   "tur": 9,
+   "turGercek": 9
+  },
+  "cuggul-meadow-2": {
+   "cr": 4,
+   "ac": 15,
+   "hp": 82,
+   "atk": 6,
+   "dc": 13,
+   "tur": 28,
+   "turGercek": 26
+  },
+  "cuggul-meadow-3": {
+   "cr": 9,
+   "ac": 18,
+   "hp": 159,
+   "atk": 9,
+   "dc": 16,
+   "tur": 50,
+   "nefes": 49,
+   "turGercek": 48,
+   "lr": 1
+  },
+  "cuggul-meadow-boss": {
+   "cr": 15,
+   "ac": 19,
+   "hp": 210,
+   "atk": 12,
+   "dc": 19,
+   "tur": 71,
+   "nefes": 57,
+   "turGercek": 75,
+   "lr": 2
+  },
+  "cuggul-ice-1": {
+   "cr": 1,
+   "ac": 13,
+   "hp": 26,
+   "atk": 5,
+   "dc": 11,
+   "tur": 9,
+   "turGercek": 9
+  },
+  "cuggul-ice-2": {
+   "cr": 4,
+   "ac": 15,
+   "hp": 82,
+   "atk": 6,
+   "dc": 13,
+   "tur": 28,
+   "turGercek": 26
+  },
+  "cuggul-ice-3": {
+   "cr": 9,
+   "ac": 18,
+   "hp": 159,
+   "atk": 9,
+   "dc": 16,
+   "tur": 50,
+   "nefes": 49,
+   "turGercek": 48,
+   "lr": 1
+  },
+  "cuggul-ice-boss": {
+   "cr": 15,
+   "ac": 19,
+   "hp": 210,
+   "atk": 12,
+   "dc": 19,
+   "tur": 71,
+   "nefes": 57,
+   "turGercek": 75,
+   "lr": 2
+  },
+  "cuggul-lava-1": {
+   "cr": 1,
+   "ac": 13,
+   "hp": 26,
+   "atk": 5,
+   "dc": 11,
+   "tur": 9,
+   "turGercek": 9
+  },
+  "cuggul-lava-2": {
+   "cr": 4,
+   "ac": 15,
+   "hp": 82,
+   "atk": 6,
+   "dc": 13,
+   "tur": 28,
+   "turGercek": 26
+  },
+  "cuggul-lava-3": {
+   "cr": 9,
+   "ac": 18,
+   "hp": 159,
+   "atk": 9,
+   "dc": 16,
+   "tur": 50,
+   "nefes": 49,
+   "turGercek": 48,
+   "lr": 1
+  },
+  "cuggul-lava-boss": {
+   "cr": 15,
+   "ac": 19,
+   "hp": 210,
+   "atk": 12,
+   "dc": 19,
+   "tur": 71,
+   "nefes": 57,
+   "turGercek": 75,
+   "lr": 2
+  },
+  "cuggul-rock-1": {
+   "cr": 1,
+   "ac": 13,
+   "hp": 26,
+   "atk": 5,
+   "dc": 11,
+   "tur": 9,
+   "turGercek": 9
+  },
+  "cuggul-rock-2": {
+   "cr": 4,
+   "ac": 15,
+   "hp": 82,
+   "atk": 6,
+   "dc": 13,
+   "tur": 28,
+   "turGercek": 26
+  },
+  "cuggul-rock-3": {
+   "cr": 9,
+   "ac": 18,
+   "hp": 159,
+   "atk": 9,
+   "dc": 16,
+   "tur": 50,
+   "nefes": 49,
+   "turGercek": 48,
+   "lr": 1
+  },
+  "cuggul-rock-boss": {
+   "cr": 15,
+   "ac": 19,
+   "hp": 210,
+   "atk": 12,
+   "dc": 19,
+   "tur": 71,
+   "nefes": 57,
+   "turGercek": 75,
+   "lr": 2
+  },
+  "cuggul-root-1": {
+   "cr": 1,
+   "ac": 13,
+   "hp": 26,
+   "atk": 5,
+   "dc": 11,
+   "tur": 9,
+   "turGercek": 9
+  },
+  "cuggul-root-2": {
+   "cr": 4,
+   "ac": 15,
+   "hp": 82,
+   "atk": 6,
+   "dc": 13,
+   "tur": 28,
+   "turGercek": 26
+  },
+  "cuggul-root-3": {
+   "cr": 9,
+   "ac": 18,
+   "hp": 159,
+   "atk": 9,
+   "dc": 16,
+   "tur": 50,
+   "nefes": 49,
+   "turGercek": 48,
+   "lr": 1
+  },
+  "cuggul-root-boss": {
+   "cr": 15,
+   "ac": 19,
+   "hp": 210,
+   "atk": 12,
+   "dc": 19,
+   "tur": 71,
+   "nefes": 57,
+   "turGercek": 75,
+   "lr": 2
+  },
+  "cuggul-sand-1": {
+   "cr": 1,
+   "ac": 13,
+   "hp": 26,
+   "atk": 5,
+   "dc": 11,
+   "tur": 9,
+   "turGercek": 9
+  },
+  "cuggul-sand-2": {
+   "cr": 4,
+   "ac": 15,
+   "hp": 82,
+   "atk": 6,
+   "dc": 13,
+   "tur": 28,
+   "turGercek": 26
+  },
+  "cuggul-sand-3": {
+   "cr": 9,
+   "ac": 18,
+   "hp": 159,
+   "atk": 9,
+   "dc": 16,
+   "tur": 50,
+   "nefes": 49,
+   "turGercek": 48,
+   "lr": 1
+  },
+  "cuggul-sand-boss": {
+   "cr": 15,
+   "ac": 19,
+   "hp": 210,
+   "atk": 12,
+   "dc": 19,
+   "tur": 71,
+   "nefes": 57,
+   "turGercek": 75,
+   "lr": 2
+  },
+  "cuggul-swamp-1": {
+   "cr": 1,
+   "ac": 13,
+   "hp": 26,
+   "atk": 5,
+   "dc": 11,
+   "tur": 9,
+   "turGercek": 9
+  },
+  "cuggul-swamp-2": {
+   "cr": 4,
+   "ac": 15,
+   "hp": 82,
+   "atk": 6,
+   "dc": 13,
+   "tur": 28,
+   "turGercek": 26
+  },
+  "cuggul-swamp-3": {
+   "cr": 9,
+   "ac": 18,
+   "hp": 159,
+   "atk": 9,
+   "dc": 16,
+   "tur": 50,
+   "nefes": 49,
+   "turGercek": 48,
+   "lr": 1
+  },
+  "cuggul-swamp-boss": {
+   "cr": 15,
+   "ac": 19,
+   "hp": 210,
+   "atk": 12,
+   "dc": 19,
+   "tur": 71,
+   "nefes": 57,
+   "turGercek": 75,
+   "lr": 2
+  },
+  "cuggul-light-1": {
+   "cr": 1,
+   "ac": 13,
+   "hp": 26,
+   "atk": 5,
+   "dc": 11,
+   "tur": 9,
+   "turGercek": 9
+  },
+  "cuggul-light-2": {
+   "cr": 4,
+   "ac": 15,
+   "hp": 82,
+   "atk": 6,
+   "dc": 13,
+   "tur": 28,
+   "turGercek": 26
+  },
+  "cuggul-light-3": {
+   "cr": 9,
+   "ac": 18,
+   "hp": 159,
+   "atk": 9,
+   "dc": 16,
+   "tur": 50,
+   "nefes": 49,
+   "turGercek": 48,
+   "lr": 1
+  },
+  "cuggul-light-boss": {
+   "cr": 15,
+   "ac": 19,
+   "hp": 210,
+   "atk": 12,
+   "dc": 19,
+   "tur": 71,
+   "nefes": 57,
+   "turGercek": 75,
+   "lr": 2
+  }
+ },
+ "gucler": {
+  "cuggul-forest-1": {
+   "ozel": {
+    "yeni": {
+     "savunur": {
+      "kabile": "forest",
+      "kacFt": 30,
+      "agFt": 30
+     }
+    }
+   }
+  },
+  "cuggul-forest-2": {
+   "ozel": {
+    "yeni": {
+     "savunur": {
+      "kabile": "forest",
+      "kacFt": 30,
+      "agFt": 30
+     }
+    }
+   }
+  },
+  "cuggul-forest-3": {
+   "ozel": {
+    "yeni": {
+     "savunur": {
+      "kabile": "forest",
+      "kacFt": 30,
+      "agFt": 30
+     }
+    }
+   }
+  },
+  "cuggul-forest-boss": {
+   "ozel": {
+    "yeni": {
+     "savunur": {
+      "kabile": "forest",
+      "kacFt": 30,
+      "agFt": 30
+     }
+    }
+   }
+  },
+  "cuggul-meadow-1": {
+   "ozel": {
+    "yeni": {
+     "savunur": {
+      "kabile": "meadow",
+      "kacFt": 30,
+      "agFt": 30
+     }
+    }
+   }
+  },
+  "cuggul-meadow-2": {
+   "ozel": {
+    "yeni": {
+     "savunur": {
+      "kabile": "meadow",
+      "kacFt": 30,
+      "agFt": 30
+     }
+    }
+   }
+  },
+  "cuggul-meadow-3": {
+   "ozel": {
+    "yeni": {
+     "savunur": {
+      "kabile": "meadow",
+      "kacFt": 30,
+      "agFt": 30
+     }
+    }
+   }
+  },
+  "cuggul-meadow-boss": {
+   "ozel": {
+    "yeni": {
+     "savunur": {
+      "kabile": "meadow",
+      "kacFt": 30,
+      "agFt": 30
+     }
+    }
+   }
+  },
+  "cuggul-ice-1": {
+   "ozel": {
+    "yeni": {
+     "savunur": {
+      "kabile": "ice",
+      "kacFt": 30,
+      "agFt": 30
+     }
+    }
+   },
+   "ekler": {
+    "Rime Spores": {
+     "effect": {
+      "name": "Kırağı",
+      "speedFt": -10,
+      "sure": "sourceTurnStart"
+     },
+     "tur": "etki"
+    }
+   }
+  },
+  "cuggul-ice-2": {
+   "ozel": {
+    "yeni": {
+     "savunur": {
+      "kabile": "ice",
+      "kacFt": 30,
+      "agFt": 30
+     }
+    }
+   },
+   "ekler": {
+    "Rime Spores": {
+     "effect": {
+      "name": "Kırağı",
+      "speedFt": -10,
+      "sure": "sourceTurnStart"
+     },
+     "tur": "etki"
+    }
+   }
+  },
+  "cuggul-ice-3": {
+   "ozel": {
+    "yeni": {
+     "savunur": {
+      "kabile": "ice",
+      "kacFt": 30,
+      "agFt": 30
+     }
+    }
+   },
+   "ekler": {
+    "Rime Spores": {
+     "effect": {
+      "name": "Kırağı",
+      "speedFt": -10,
+      "sure": "sourceTurnStart"
+     },
+     "tur": "etki"
+    }
+   }
+  },
+  "cuggul-ice-boss": {
+   "ozel": {
+    "yeni": {
+     "savunur": {
+      "kabile": "ice",
+      "kacFt": 30,
+      "agFt": 30
+     }
+    }
+   },
+   "ekler": {
+    "Rime Spores": {
+     "effect": {
+      "name": "Kırağı",
+      "speedFt": -10,
+      "sure": "sourceTurnStart"
+     },
+     "tur": "etki"
+    }
+   }
+  },
+  "cuggul-lava-1": {
+   "ozel": {
+    "yeni": {
+     "savunur": {
+      "kabile": "lava",
+      "kacFt": 30,
+      "agFt": 30
+     }
+    }
+   }
+  },
+  "cuggul-lava-2": {
+   "ozel": {
+    "yeni": {
+     "savunur": {
+      "kabile": "lava",
+      "kacFt": 30,
+      "agFt": 30
+     }
+    }
+   }
+  },
+  "cuggul-lava-3": {
+   "ozel": {
+    "yeni": {
+     "savunur": {
+      "kabile": "lava",
+      "kacFt": 30,
+      "agFt": 30
+     }
+    }
+   }
+  },
+  "cuggul-lava-boss": {
+   "ozel": {
+    "yeni": {
+     "savunur": {
+      "kabile": "lava",
+      "kacFt": 30,
+      "agFt": 30
+     }
+    }
+   }
+  },
+  "cuggul-rock-1": {
+   "ozel": {
+    "yeni": {
+     "savunur": {
+      "kabile": "rock",
+      "kacFt": 30,
+      "agFt": 30
+     }
+    }
+   }
+  },
+  "cuggul-rock-2": {
+   "ozel": {
+    "yeni": {
+     "savunur": {
+      "kabile": "rock",
+      "kacFt": 30,
+      "agFt": 30
+     }
+    }
+   }
+  },
+  "cuggul-rock-3": {
+   "ozel": {
+    "yeni": {
+     "savunur": {
+      "kabile": "rock",
+      "kacFt": 30,
+      "agFt": 30
+     }
+    }
+   }
+  },
+  "cuggul-rock-boss": {
+   "ozel": {
+    "yeni": {
+     "savunur": {
+      "kabile": "rock",
+      "kacFt": 30,
+      "agFt": 30
+     }
+    }
+   }
+  },
+  "cuggul-root-1": {
+   "ozel": {
+    "yeni": {
+     "savunur": {
+      "kabile": "root",
+      "kacFt": 0,
+      "agFt": 0,
+      "bolgeFt": 15
+     }
+    }
+   }
+  },
+  "cuggul-root-2": {
+   "ozel": {
+    "yeni": {
+     "savunur": {
+      "kabile": "root",
+      "kacFt": 0,
+      "agFt": 0,
+      "bolgeFt": 15
+     }
+    }
+   }
+  },
+  "cuggul-root-3": {
+   "ozel": {
+    "yeni": {
+     "savunur": {
+      "kabile": "root",
+      "kacFt": 0,
+      "agFt": 0,
+      "bolgeFt": 15
+     }
+    }
+   }
+  },
+  "cuggul-root-boss": {
+   "ozel": {
+    "yeni": {
+     "savunur": {
+      "kabile": "root",
+      "kacFt": 0,
+      "agFt": 0,
+      "bolgeFt": 15
+     }
+    }
+   }
+  },
+  "cuggul-sand-1": {
+   "ozel": {
+    "yeni": {
+     "savunur": {
+      "kabile": "sand",
+      "kacFt": 30,
+      "agFt": 30
+     }
+    }
+   }
+  },
+  "cuggul-sand-2": {
+   "ozel": {
+    "yeni": {
+     "savunur": {
+      "kabile": "sand",
+      "kacFt": 30,
+      "agFt": 30
+     }
+    }
+   }
+  },
+  "cuggul-sand-3": {
+   "ozel": {
+    "yeni": {
+     "savunur": {
+      "kabile": "sand",
+      "kacFt": 30,
+      "agFt": 30
+     }
+    }
+   }
+  },
+  "cuggul-sand-boss": {
+   "ozel": {
+    "yeni": {
+     "savunur": {
+      "kabile": "sand",
+      "kacFt": 30,
+      "agFt": 30
+     }
+    }
+   }
+  },
+  "cuggul-swamp-1": {
+   "ozel": {
+    "yeni": {
+     "savunur": {
+      "kabile": "swamp",
+      "kacFt": 30,
+      "agFt": 30
+     }
+    }
+   }
+  },
+  "cuggul-swamp-2": {
+   "ozel": {
+    "yeni": {
+     "savunur": {
+      "kabile": "swamp",
+      "kacFt": 30,
+      "agFt": 30
+     }
+    }
+   }
+  },
+  "cuggul-swamp-3": {
+   "ozel": {
+    "yeni": {
+     "savunur": {
+      "kabile": "swamp",
+      "kacFt": 30,
+      "agFt": 30
+     }
+    }
+   }
+  },
+  "cuggul-swamp-boss": {
+   "ozel": {
+    "yeni": {
+     "savunur": {
+      "kabile": "swamp",
+      "kacFt": 30,
+      "agFt": 30
+     }
+    }
+   }
+  },
+  "cuggul-light-1": {
+   "ozel": {
+    "yeni": {
+     "savunur": {
+      "kabile": "light",
+      "kacFt": 30,
+      "agFt": 30
+     }
+    }
+   }
+  },
+  "cuggul-light-2": {
+   "ozel": {
+    "yeni": {
+     "savunur": {
+      "kabile": "light",
+      "kacFt": 30,
+      "agFt": 30
+     }
+    }
+   }
+  },
+  "cuggul-light-3": {
+   "ozel": {
+    "yeni": {
+     "savunur": {
+      "kabile": "light",
+      "kacFt": 30,
+      "agFt": 30
+     }
+    }
+   }
+  },
+  "cuggul-light-boss": {
+   "ozel": {
+    "yeni": {
+     "savunur": {
+      "kabile": "light",
+      "kacFt": 30,
+      "agFt": 30
+     }
+    }
+   }
+  }
+ }
+}

@@ -224,8 +224,10 @@ faz2_110('lightaur', alan={"name": "Kör Güneş Işığı", "radiusFt": 1000, "
 
 # ANLATI-VE-MEKANIK: yeni yaratıkların güç verisi (tek kaynak scripts/lib/yeni-imza.mjs; `node scripts/yeni-canavarlar.mjs` hem bu tabloyu
 # hem katalog-gucler.json'daki kendi satırlarını yazar). Burada yalnız birleştirilir; yeniden çalışınca kaybolmasın.
-for mid, g in json.load(open('data/canavarlar-yeni.json', encoding='utf-8')).get('gucler', {}).items():
-    C[mid] = g
+# CUGGUL-KAYIT: Cugguller de (`node scripts/cuggul-canavarlar.mjs`).
+for dosya in ('data/canavarlar-yeni.json', 'data/canavarlar-cuggul.json'):
+    for mid, g in json.load(open(dosya, encoding='utf-8')).get('gucler', {}).items():
+        C[mid] = g
 
 # ---------------------------------------------------------------- GEM-TAM Faz 1 (kural sürümü 132): `s132` katmanı
 # 132+ savaşta `s132` anahtarları 110 birleşik kaydın aynı üst anahtarlarının yerine geçer (131 ve altı aynen; katalog109Data.ts gucOf).

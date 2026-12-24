@@ -145,7 +145,7 @@
    "evre": "1",
    "evreAd": "filiz",
    "kaynak": "cuggul-light.jpg",
-   "bagli": false,
+   "bagli": true,
    "boyut": [
     512,
     512
@@ -163,7 +163,7 @@
    "evre": "2",
    "evreAd": "yetişkin",
    "kaynak": "cuggul-light.jpg",
-   "bagli": false,
+   "bagli": true,
    "boyut": [
     512,
     512
@@ -181,7 +181,7 @@
    "evre": "3",
    "evreAd": "yaşlı",
    "kaynak": "cuggul-light.jpg",
-   "bagli": false,
+   "bagli": true,
    "boyut": [
     512,
     512
@@ -199,7 +199,7 @@
    "evre": "boss",
    "evreAd": "ulu",
    "kaynak": "cuggul-light.jpg",
-   "bagli": false,
+   "bagli": true,
    "boyut": [
     512,
     512
