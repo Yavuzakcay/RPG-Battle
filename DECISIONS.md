@@ -2,6 +2,23 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## YZ-HIZ: yapay zekâ karar süresi (2026-12-24; kararlar birebir aynı, kural sürümü 176 ve kayıt sürümü 44 değişmedi)
+
+- **Sonuç:** yedi Mahşer bossu (Cebin, Atalet, Armağan, Mahir, Haris, Candan, Hodbin) ve Kara Malek sınırda (telefon tahmini ortalama 250, en uzun 1500 ms). Altın'ın ortalaması sınırda, tek en uzun kararı üstünde (1849). **Kızıl (522 / 3210) ve Ak (331 / 1844) sınırın üstünde kaldı ⚠.** Derlenmiş paket, ısıtmalı; önce/sonra tablosu `harita/belgeler/DENGE.md` YZ-HIZ.
+- **Durulan yer (kullanıcı kuralı: karar değişecekse dur):** Kızıl ve Ak karar değiştirmeden inmiyor. Seçenekler:
+  - (a) Kararı oyuncu beklerken değil önceden hesaplamak (önceki animasyon sürerken ya da Web Worker'da). Karar aynı kalır, süre kısalmaz ama ekran donmaz. **Öneri bu.**
+  - (b) Malek'e de Mahşer bosslarındaki kısa önizlemeyi vermek. Karar değişir: yeni kural sürümü ve Malek dengesinin yeniden ölçümü gerekir. Kazancı ölçülmedi.
+  - (c) Malek'in denediği yer ve yüksek yuva adayını azaltmak. Karar değişir, (b) ile aynı bedel. Kazancı ölçülmedi.
+  - (d) Malek için sınırı yükseltmek.
+- **Ne yapıldı:**
+  - Denemeler yanıt belli olunca biter: yapay zekâ "yapılabilir mi, dost vuruyor mu" diye sorarken motor artık hasarı, tepkileri ve komut sonunu hesaplamaz (`src/battle/yzSuzgec.ts`; yalnız yapay zekâ kurar, oyuncu komutunda yok).
+  - İlk tur büyü seçimi: iyimser hâliyle bile en iyiyi geçemeyen aday tam önizlenmez (`ai/evaluate.ts` `enIyiler`).
+  - Yer taraması: büyücünün yerinden bağımsız retler ve alanlar bir kez hesaplanır; eşiği geçen ilk yerde durulur; uçanın ulaşamayacağı yer için bütün harita aranmaz (Deva'nın tek kararı 2371 → ≈175 ms, bu makinede).
+  - Soğuk başlangıç: savaş ekranı açılınca karar kodu boş anlarda bir kez çalıştırılır (`src/ui/yzIsitma.ts`; en uzun adımı bu makinede ≈30–45 ms).
+- **⚠ Varsayım:** aday budama bir üst sınır tahminine dayanır (pay 1,25 kat + 2 puan, `data/yapay-zeka.json` `yzHiz`). 5581 kaydedilmiş kararda hiç aşılmadı, ama matematiksel kanıtı yok. Yeni bir etki ya da tepki eklenince `src/battle/yzHiz.test.ts` kısayollu ve kısayolsuz kararı karşılaştırır.
+- **Kararların aynılığı:** 40 boss savaşının imzası, `kale`/`col`/`orman` imzaları ve 5907 kaydedilmiş karar eski kodla aynı.
+- **Kapsam dışı, düzeltilmedi:** büyü seviyesine bağışık boss (Kara Malek) hasar almadığı büyüye karşı Hellish Rebuke kullanıyor. `spellImmuneFilter` hasarı sonradan siliyor, tepki kalıyor. Ayrı iş.
+- **Doğrulama:** typecheck; ilgili testler (`src/battle`, `src/rules`, `src/map`, `src/sim`, `src/ui`, `src/screens`, `src/room`, `src/app`, `src/content`, `src/data`) yeşil; build (ana parça 467,83 kB / 500); check:harita 166/166. check:ses atlandı (ilgisiz).
 ## MAHSER-YOL-A doğrulama turu: 16 kadro 174'te yeniden ölçüldü (2026-12-24; yalnız ayar ve ölçüm, kural ve kayıt sürümü aynı)
 
 - **Neden:** ayarlar 170 ve 173'te yapılmıştı; Sanctuary düzeltmesi (174) Fettan'ı %33'e çıkardı. 16 kadronun hepsi 100'er savaşla aynı sürümde ölçüldü (tek tablo `harita/belgeler/DENGE.md`).
