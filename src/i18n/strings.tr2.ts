@@ -554,7 +554,7 @@ export const TR_EXTRA = {
     mapGroups: { classic: 'Klasik haritalar', wide: 'Geniş haritalar', sefer: 'Volkan Serüveni' },
     // Kuyruk 21 D4: harita seçicinin bölge grupları (harita/_ortak/harita-bolgeleri.json kimlikleri).
     regions: { bataklik: 'Bataklık', buzul: 'Buzul', col: 'Çöl', dag: 'Dağ', deniz: 'Deniz', kale: 'Kale', orman: 'Orman', sehir: 'Şehir', yeralti: 'Yeraltı', volkan: 'Volkan', derinlikler: 'Derinlikler', yerlesim: 'Yerleşimler', malek: 'Kara Malek Krateri', vitrin: 'Test ve vitrin' } as Record<string, string>,
-    region: 'Bölge', day: 'Gündüz', night: 'Gece', dayNight: 'Gündüz / Gece',
+    region: 'Bölge', day: 'Gündüz', night: 'Gece', dayNight: 'Gündüz / Gece', finalMap: 'Final',
     mapSize: (c: number, r: number) => `${c}×${r} altıgen; ekran bir bölümünü gösterir, kalanı kaydırılır.`,
     /** Görev H2: geniş haritaların adı ve açıklaması (veri adı yerine bu kullanılır). */
     mapInfo: {

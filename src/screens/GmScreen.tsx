@@ -24,6 +24,7 @@ import { currentStatus, fullStatus, isRested, longRestStatus } from '../rules/ch
 import { MAX_LEVEL, changeLevel } from '../app/levelChange';
 import { statusBlock } from '../app/partyStatus';
 import { bossMapsOf, mapBosses, sheetFoeCr } from '../app/sheetFoe';
+import { bossSirasi, finalHaritasi } from '../app/bossSirasi';
 import { regenWarning } from '../battle/encounterWarn';
 import { planDifficulty } from '../app/karsilasmaZorluk';
 import { gargantuanMinGrid, hexCountAt } from '../rules/footprint';
@@ -460,6 +461,7 @@ export function GmScreen(props: {
                 <button key={m.id} type="button" data-map={m.id} data-testid="map-card" role="radio" aria-checked={m.id === map.id} className={`map-card${m.id === map.id ? ' on' : ''}`}
                   onClick={() => { setMapId(m.id); setVariantId(m.variants[0]?.id ?? ''); setOptions([]); }}>
                   <img loading="lazy" src={`${BASE}${m.variants[0]?.image ?? ''}`} alt="" />
+                  {finalHaritasi(m.id) && <span className="map-final" data-testid="map-final">{G.finalMap}</span>}
                   <b>{G.mapInfo[m.id]?.name ?? m.name}</b>
                   <small className="mute">{m.size.cols}×{m.size.rows}{dayNight(m) ? ` · ${G.dayNight}` : ''}</small>
                 </button>
@@ -849,11 +851,11 @@ export function dayNight(m: { variants: Array<{ id: string; rules: Array<{ id: s
   return night && day && !day.rules.some((r) => r.id === 'night') ? { day: day.id, night: night.id } : null;
 }
 
-/** Kuyruk 21 D4 + 25: haritalar üst bölgeye göre gruplu (bölge sırası veriden; alt bölge üstünün sonunda; bölgede önce Klasik, sonra geniş). */
+/** Kuyruk 21 D4 + 25: haritalar üst bölgeye göre gruplu (bölge sırası veriden; alt bölge üstünün sonunda; bölgede önce Klasik, sonra geniş; Kara Malek Krateri boss sırasıyla, `bossSirasi`). */
 export function mapRegions<M extends { id: string; bolge?: string; size: { cols: number; rows: number } }>(list: readonly M[]): Array<{ id: string; list: M[] }> {
   const order = REGIONS.bolgeler.map((b) => b.id);
   const ids = [...order, ...new Set(list.map((m) => m.bolge ?? '').filter((b) => !order.includes(b)))].filter((id) => !PARENT[id]);
   const rank = (m: M) => (PARENT[m.bolge ?? ''] ? 2 : 0) + Number(isWideMap(m));
-  return ids.map((id) => ({ id, list: list.filter((m) => regionOf(m) === id).sort((a, b) => rank(a) - rank(b)) }))
+  return ids.map((id) => ({ id, list: list.filter((m) => regionOf(m) === id).sort((a, b) => rank(a) - rank(b) || bossSirasi(a.id) - bossSirasi(b.id)) }))
     .filter((g) => g.list.length > 0);
 }

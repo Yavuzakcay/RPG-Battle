@@ -29,6 +29,7 @@ import { damageHits, spriteFor } from '../ui/damageFloats';
 import { describeEvent } from '../ui/log';
 import { terrainInfo } from '../ui/mapView';
 import ses from '../../data/ses.json';
+import { zincirler } from '../../data/boss-kademe.json';
 
 /** Harita kimliği (Malek'in kâğıt kimliğiyle aynı) → senaryo. */
 const HARITALAR: Record<string, string> = Object.fromEntries(['azurit', 'kizil', 'yesim', 'altin', 'ak', 'mor', 'kara'].map((h) => [`malek-${h}`, `krater-${h}`]));
@@ -46,7 +47,7 @@ afterAll(() => { setVarsayilanIzgara(1); setPartyKind('standart'); });
 describe('Kara Malek Krateri', () => {
   it('kendi bölgesinde, seçicide görünür; ad ve açıklama TR + EN; ses eşlemesi var', () => {
     const list = IDS.map((id) => loadMap(ham(id)));
-    expect(mapRegions(list).map((g) => [g.id, g.list.map((m) => m.id).sort()])).toEqual([['malek', [...IDS].sort()]]);
+    expect(mapRegions([...list].reverse()).map((g) => [g.id, g.list.map((m) => m.id)])).toEqual([['malek', zincirler.malek.sira]]);
     expect(STRINGS_TR.gm.regions.malek).toBe('Kara Malek Krateri');
     expect(en.gm.regions.malek).toBeTruthy();
     for (const m of list) {
