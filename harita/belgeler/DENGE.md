@@ -2,6 +2,18 @@
 
 5. seviye 5 kişilik parti (Bor, Mira, Tavi, Sela, Kael), her senaryo 200 savaş, tohum 1–200, iki taraf da yapay zekâ ile. Komut: `npm run sim -- 200`. Hedef: parti galibiyeti %60–80. Canavar sayıları ve değerleri değiştirilmedi.
 
+## Not: BAGISIK-TEPKI (2026-12-24, kural sürümü 183; ölçüm 182 numarasıyla, #244 girmeden) — Kara Malek'in gücü pratikte aynı
+
+Kara Malek, taze parti (`boss-hedef-buyulu`), aynı 180 tohum, kuralsız (181) ↔ kurallı. Taze parti ölçümü yalnız karşılaştırma içindir; Kara'nın hedefi dinlenmiş partiye karşı ölçülür (YZ-DUVAR-ZAMAN). Komut: `npx vite-node src/sim/kademeZincir.ts -- 180 --kip tek --hal malek-kara`.
+
+| | önce | sonra |
+|---|---:|---:|
+| Parti kazandı | 57 (%32) | 60 (%33) |
+| Ortalama tur | 16,3 | 16,1 |
+| Kara'nın kalan canı | 165 | 156 |
+
+54 savaş farklı oynandı; sonuç 11'inde değişti (7 parti lehine, 4 aleyhine).
+
 ## Not: AKIN (2026-12-24, kural sürümü 180) — tek ayar turu; dört satır hedefe yakın, 5. seviye Normal zor ⚠, 9. seviye Kolay kolay ⚠
 
 Akın koşusunu bitirme oranı: 4 kişilik `a2-klasik` partisi, satır başına 50 koşu (tohum 1–50), iki taraf da yapay zekâ. Hedef Kolay ≈%70, Normal ≈%45, Zor ≈%20.
