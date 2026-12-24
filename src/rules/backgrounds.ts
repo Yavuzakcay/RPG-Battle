@@ -1,6 +1,6 @@
 /**
  * Geçmişler (Görev G1; SRD 5.2.1 "Character Origins > Background Descriptions"): Acolyte, Criminal, Sage, Soldier;
- * Kuyruk 42, GECMIS-GUNCELLE ve GECMIS-YETIM: 10 özgün geçmiş (`ozgun`, SRD kaydı yok; aynı kural yapısı, köken feat'i SRD listesinden).
+ * Kuyruk 42, GECMIS-GUNCELLE, GECMIS-YETIM ve GECMIS-SON: 14 özgün geçmiş (`ozgun`, SRD kaydı yok; aynı kural yapısı, köken feat'i SRD listesinden).
  * Veri `data/backgrounds.json` (SRD kaydı `data/srd/backgrounds.json`). Geçmiş üç yetenek (bonus yalnızca bunlara),
  * köken feat'i, iki beceri ve alet (yalnızca metin) verir. Geçmişi olmayan eski kayıtta serbest köken feat'i ve
  * bonus olduğu gibi kalır. Geçmiş değişince geçersiz kalan seçimler silinmez, sessizce yok sayılır (geri dönünce
@@ -18,7 +18,7 @@ export interface Background {
   srd?: string;
   /** Kuyruk 42: oyuna özgü geçmiş (SRD'de yok; kural yapısı SRD 5.2.1 geçmiş kuralıyla aynı). */
   ozgun?: boolean;
-  /** Kuyruk 42: hikâyesel bağlı Serüven kıtası (sayfa kimliği). Yoksa kıtadan bağımsız (SRD geçmişleri, Yetim): kıtaya göre süzen her liste onu hep gösterir. */
+  /** Kuyruk 42: hikâyesel bağlı Serüven kıtası (sayfa kimliği). Yoksa kıtadan bağımsız (SRD geçmişleri, Yetim, GECMIS-SON'un dördü): kıtaya göre süzen her liste onu hep gösterir. */
   kita?: string;
   name: { tr: string; en: string };
   abilities: Ability[];
@@ -42,9 +42,12 @@ export const backgroundById = (id: string | undefined): Background | undefined =
  */
 export interface MagicInitiatePick { cantrips: string[]; spell?: string; ability?: 'int' | 'wis' | 'cha' }
 
-/** Magic Initiate listeleri (SRD 5.2.1: Cleric, Druid, Wizard) ve listeye uygun varsayılan yetenek. */
+/**
+ * Magic Initiate'in serbest seçilebilen listeleri (SRD 5.2.1: Cleric, Druid, Wizard) ve listeye uygun varsayılan yetenek.
+ * GECMIS-SON (kullanıcı kararı): Bard listesi oyuna özgü, yalnız Sanatkâr geçmişinden gelir; bu yüzden `MI_LISTS`'te yok.
+ */
 export const MI_LISTS = ['cleric', 'druid', 'wizard'] as const;
-export const MI_DEFAULT_ABILITY: Record<string, 'int' | 'wis' | 'cha'> = { cleric: 'wis', druid: 'wis', wizard: 'int' };
+export const MI_DEFAULT_ABILITY: Record<string, 'int' | 'wis' | 'cha'> = { cleric: 'wis', druid: 'wis', wizard: 'int', bard: 'cha' };
 /** Liste başına "uzun dinlenmede bir kez slotsuz" kaynağı (veride `data/class-features.json` resources). */
 export const miResource = (list: string): string => `magic-initiate-${list}`;
 

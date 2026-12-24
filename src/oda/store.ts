@@ -4,7 +4,8 @@
  */
 import { ODA_KEY, ODA_SURUM, cleanName, newRoom, normalizeRoom, type CevrimiciGirdi, type Oda, type OdaKurallar, type SonSavas } from './model';
 import type { SavedCharacter } from '../rules/builder';
-import { MAX_PARTY } from '../app/limits';
+import { MAX_PARTY, MAX_ROSTER } from '../app/limits';
+import { aktifMi } from '../rules/kadro';
 import { newId } from '../app/storage';
 
 type Store = Pick<Storage, 'getItem' | 'setItem'>;
@@ -45,18 +46,31 @@ export const unlockRoom = (o: Oda, son?: SonSavas): Oda => ({ ...o, kilit: null,
 /** Kilit yalnız bitmemiş kayıtlı savaş varken geçerli; yoksa kendiliğinden açılır. */
 export const isLocked = (o: Oda, savedBattle: boolean): boolean => o.kilit !== null && savedBattle;
 
-/** Görev ODA-1: çevrimiçi karakter kopyası partiye girer (aynı kimlik yenilenir; parti doluysa değişmez). */
+/** Görev KADRO-YEDEK: partide yalnız Aktif karakterler yer tutar (ölen ya da Yedek'e geçen karakterin yerine yenisi girebilsin). */
+export const partiAktif = (o: Oda, characters: readonly SavedCharacter[]): Oda => {
+  const parti = o.parti.filter((id) => characters.some((c) => c.id === id && aktifMi(c)));
+  return parti.length === o.parti.length ? o : { ...o, parti };
+};
+
+/** Görev ODA-1: çevrimiçi karakter kopyası partiye girer (aynı kimlik yenilenir; parti doluysa değişmez). Yedek ya da Ölü kopya partiye girmeden odada durur. */
 export function addOnlineCopy(o: Oda, g: CevrimiciGirdi): Oda {
-  const joined = joinRoom(o, g.karakterId);
-  if (!joined.parti.includes(g.karakterId)) return o;
+  const aktif = aktifMi(g.kopya);
+  if (!o.cevrimici.some((x) => x.karakterId === g.karakterId) && o.cevrimici.length >= MAX_ROSTER) return o;
+  const joined = aktif ? joinRoom(o, g.karakterId) : leaveRoom(o, g.karakterId);
+  if (aktif && !joined.parti.includes(g.karakterId)) return o;
   return { ...joined, cevrimici: [...joined.cevrimici.filter((x) => x.karakterId !== g.karakterId), g] };
 }
 export const removeOnlineCopy = (o: Oda, karakterId: string): Oda =>
   o.cevrimici.some((x) => x.karakterId === karakterId) ? { ...leaveRoom(o, karakterId), cevrimici: o.cevrimici.filter((x) => x.karakterId !== karakterId) } : o;
-/** Görev ODA-6a: kopyanın yeni hâli (GM ya da oyuncu değiştirdi); kopya odada değilse oda aynen. */
-export const updateOnlineCopy = (o: Oda, kopya: SavedCharacter, rev: number): Oda =>
-  o.cevrimici.some((x) => x.karakterId === kopya.id)
-    ? { ...o, cevrimici: o.cevrimici.map((x) => (x.karakterId === kopya.id ? { ...x, kopya, rev } : x)) }
-    : o;
+/**
+ * Görev ODA-6a: kopyanın yeni hâli (GM ya da oyuncu değiştirdi); kopya odada değilse oda aynen. Görev KADRO-YEDEK: Yedek'e geçen ya
+ * da ölen kopya partiden çıkar, kadroya alınan (yer varsa) partiye girer.
+ */
+export function updateOnlineCopy(o: Oda, kopya: SavedCharacter, rev: number): Oda {
+  const eski = o.cevrimici.find((x) => x.karakterId === kopya.id);
+  if (!eski) return o;
+  const r = { ...o, cevrimici: o.cevrimici.map((x) => (x === eski ? { ...x, kopya, rev } : x)) };
+  return !aktifMi(kopya) ? leaveRoom(r, kopya.id) : aktifMi(eski.kopya) ? r : joinRoom(r, kopya.id);
+}
 /** Çevrimiçi oda kapanınca kopyalar partiden çıkar. */
 export const clearOnlineCopies = (o: Oda): Oda => o.cevrimici.reduce((r, g) => removeOnlineCopy(r, g.karakterId), o);

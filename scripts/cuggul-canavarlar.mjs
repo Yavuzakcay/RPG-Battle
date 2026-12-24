@@ -5,7 +5,7 @@
 //         data/aciklamalar-tr-canavar.json, data/aciklamalar-en-canavar.json, data/efsanevi.json, data/katalog-gucler.json
 //         (dördünde de yalnız bu kimliklerin satırları) ve belgenin `<!-- uret:cuggul-stat -->` bölümü.
 // Sayılar `scripts/lib/boss-egri.mjs` eğrisinden (yeni yaratıklarla aynı). Davranış (saldırmaz, uzaklaşır, ağıyla savunur)
-// `ozel.yeni.savunur` verisinden: `src/battle/cuggul.ts` ve `ai.ts` (kural sürümü 178).
+// `ozel.yeni.savunur` verisinden: `src/battle/cuggul.ts` ve `ai.ts` (kural sürümü 180).
 import fs from 'node:fs';
 import { lrOf, taban, vurus } from './lib/boss-egri.mjs';
 import { EN_TUR, P, aciklamaYaz, avg, belgeBolumu, damageText, efsaneviYaz, featKey, mod, profOf, spaced, TR_TUR, zarYaz } from './lib/katalog-cikti.mjs';

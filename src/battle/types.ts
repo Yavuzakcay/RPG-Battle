@@ -1078,6 +1078,11 @@ export interface Combatant {
   te99?: true;
   /** Görev HEROIC-INSPIRATION-TAM (sürüm 112+, savaş başında oyuncu karakterine): Heroic Inspiration işaretsiz kullanılır. */
   hi112?: true;
+  /**
+   * Görev YOLDAS-SAVAS: karakterin yoldaşı (`rules/yoldas.ts`; `no` kayıttaki numara, sahibi `ownerId`). `kaynak`: kayıtlı kalan haklar
+   * (savaş başında uygulanır); `dolu`, `tam`: savaş başındaki dolu haklar ve can sınırı (savaş sonunda azalanı bulmak için).
+   */
+  yoldas?: { no: string; kaynak?: Record<string, number>; dolu?: Record<string, number>; tam?: number };
   /** Görev TE99: alet yetkinlikleri (`data/srd/tools.json` kimliği; yalnız Thieves' Tools kilit açmada kullanılır). */
   toolProfs?: string[];
   /** Görev BECERI-SRD (144+): `skills` tablosunda olup yetkin olunmayan beceriler (alt soy beceri eki); Reliable Talent ve kontrole

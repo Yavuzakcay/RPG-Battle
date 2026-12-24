@@ -1,8 +1,10 @@
 /**
- * Kuyruk 42: 14 geçmiş (SRD'nin 4'ü + 10 özgün; dokuzuncusu Korsan, GECMIS-GUNCELLE; onuncusu Yetim, GECMIS-YETIM). Kural yapısı, beceri kapsamı ve çökme duman testi.
+ * Kuyruk 42: 18 geçmiş (SRD'nin 4'ü + 14 özgün; dokuzuncusu Korsan, GECMIS-GUNCELLE; onuncusu Yetim, GECMIS-YETIM; son dördü GECMIS-SON). Kural yapısı, beceri kapsamı ve çökme duman testi.
  */
 import { describe, expect, it } from 'vitest';
-import { backgrounds, backgroundById, backgroundSkills, bonusesOf, originFeatOf } from './backgrounds';
+import { MI_LISTS, backgrounds, backgroundById, backgroundSkills, bonusesOf, magicInitiateOf, originFeatOf } from './backgrounds';
+import { resourceDef } from './classFeatures';
+import { fullStatus, longRestStatus } from './characterRest';
 import { blankCharacter, characterIssues, newCharacter, suggestedScores } from './builder';
 import { combatantFromSheet } from '../battle/create';
 import { classes, races } from '../data';
@@ -11,13 +13,14 @@ import { SKILLS, type Skill } from './skills';
 const ORIGIN = ['alert', 'magic-initiate', 'savage-attacker', 'skilled'];
 
 describe('Kuyruk 42: geçmişler', () => {
-  it('14 geçmiş; SRD\'nin 4\'ü aynı, 10 özgün; her birinde 3 yetenek, SRD köken feat\'i, 2 beceri, alet, TR/EN tanım', () => {
-    expect(backgrounds.length).toBe(14);
+  it('18 geçmiş; SRD\'nin 4\'ü aynı, 14 özgün; her birinde 3 yetenek, SRD köken feat\'i, 2 beceri, alet, TR/EN tanım', () => {
+    expect(backgrounds.length).toBe(18);
     expect(backgrounds.filter((b) => !b.ozgun).map((b) => b.id)).toEqual(['acolyte', 'criminal', 'sage', 'soldier']);
     for (const b of backgrounds) {
       expect(new Set(b.abilities).size, b.id).toBe(3);
       expect(ORIGIN, b.id).toContain(b.feat);
-      if (b.feat === 'magic-initiate') expect(['cleric', 'druid', 'wizard'], b.id).toContain(b.featList);
+      // GECMIS-SON: Bard listesi oyuna özgü, yalnız Sanatkâr'da.
+      if (b.feat === 'magic-initiate') expect(b.id === 'sanatkar' ? ['bard'] : [...MI_LISTS], b.id).toContain(b.featList);
       expect(b.skills.length, b.id).toBe(2);
       for (const s of b.skills) expect(SKILLS[s as Skill], `${b.id}:${s}`).toBeTruthy();
       expect(b.tool.tr && b.tool.en && b.summary.tr && b.summary.en && b.name.tr && b.name.en, b.id).toBeTruthy();
@@ -41,7 +44,31 @@ describe('Kuyruk 42: geçmişler', () => {
     expect(backgroundById('yetim')).toMatchObject({ ozgun: true, name: { tr: 'Yetim', en: 'Orphan' }, abilities: ['dex', 'con', 'cha'], feat: 'skilled',
       skills: ['insight', 'stealth'], tool: { tr: "Aşçı takımı (Cook's Utensils)", en: "Cook's Utensils" } });
     expect(backgroundById('yetim')!.srd).toBeUndefined();
-    expect(backgrounds.filter((b) => b.ozgun && !b.kita).map((b) => b.id)).toEqual(['yetim']);
+    expect(backgrounds.filter((b) => b.ozgun && !b.kita).map((b) => b.id)).toEqual(['yetim', 'zanaatkar', 'esnaf', 'sanatkar', 'munzevi']);
+  });
+  it('GECMIS-SON: Zanaatkâr, Esnaf, Sanatkâr, Münzevi kayıtları; Tüccar, Esnaf ve Zanaatkâr metinde ayrışır', () => {
+    const rec = (id: string) => { const b = backgroundById(id)!; return [b.name.tr, b.name.en, b.abilities.join('/'), b.feat + (b.featList ? `:${b.featList}` : ''), b.skills.join('+'), b.tool.en, b.ozgun, b.srd]; };
+    expect(['zanaatkar', 'esnaf', 'sanatkar', 'munzevi'].map(rec)).toEqual([
+      ['Zanaatkâr', 'Artisan', 'str/dex/int', 'skilled', 'investigation+sleightOfHand', "Smith's Tools", true, undefined],
+      ['Esnaf', 'Shopkeeper', 'con/int/cha', 'skilled', 'persuasion+perception', "Brewer's Supplies", true, undefined],
+      ['Sanatkâr', 'Artist', 'dex/wis/cha', 'magic-initiate:bard', 'performance+perception', "Painter's Supplies", true, undefined],
+      ['Münzevi', 'Hermit', 'str/int/wis', 'magic-initiate:druid', 'medicine+religion', 'Herbalism Kit', true, undefined],
+    ]);
+    const tr = (id: string) => backgroundById(id)!.summary.tr;
+    expect(tr('zanaatkar')).toContain('Malı yapan sendin'); expect(tr('esnaf')).toContain('Dükkânı işleten sendin'); expect(tr('tuccar')).toContain('kervanlarıyla');
+  });
+  it('GECMIS-SON: Sanatkâr\'ın Bard listesi: iki cantrip + bir büyü, CHA ile, uzun dinlenmede bir kez slotsuz; serbest seçimde Bard yok', () => {
+    expect([...MI_LISTS]).toEqual(['cleric', 'druid', 'wizard']);
+    const base = blankCharacter('sanatkar').sheet;
+    const sheet = { ...base, name: 'Ressam', classId: 'fighter', level: 1, backgroundId: 'sanatkar', magicInitiate: { bard: { cantrips: ['Vicious Mockery', 'Starry Wisp'], spell: 'Healing Word' } } };
+    expect(magicInitiateOf(sheet)).toEqual({ list: 'bard', cantrips: ['Vicious Mockery', 'Starry Wisp'], spell: 'Healing Word', ability: 'cha' });
+    const c = combatantFromSheet(sheet, { id: 'A', ownerId: 'p1' });
+    expect(c.spellNames).toEqual(expect.arrayContaining(['Vicious Mockery', 'Starry Wisp', 'Healing Word']));
+    expect(c.freeSpells).toEqual({ 'Healing Word': 'magic-initiate-bard' });
+    expect(c.resources['magic-initiate-bard']).toBe(1);
+    expect(resourceDef('magic-initiate-bard')).toMatchObject({ name: 'Magic Initiate (Bard)', featList: 'bard', recharge: { long: 'all' } });
+    const used = { ...fullStatus(sheet), resources: { ...fullStatus(sheet).resources, 'magic-initiate-bard': 0 } };
+    expect(longRestStatus(sheet, used).resources['magic-initiate-bard']).toBe(1);
   });
   it('18 becerinin her biri en az bir geçmişte', () => {
     const covered = new Set(backgrounds.flatMap((b) => b.skills));
@@ -59,7 +86,7 @@ describe('Kuyruk 42: geçmişler', () => {
     expect(newCharacter('x').sheet.backgroundId).toBe('soldier');
     expect(backgroundById(undefined)).toBeUndefined();
   });
-  it('duman testi: 14 geçmiş × 12 sınıf × 2 seviye (336 ≥ 180 kombinasyon; ırklar dönerek) çökmez, köken feat\'i kilitli', () => {
+  it('duman testi: 18 geçmiş × 12 sınıf × 2 seviye (432 ≥ 180 kombinasyon; ırklar dönerek) çökmez, köken feat\'i kilitli', () => {
     let n = 0;
     for (const b of backgrounds) {
       for (const [ci, cls] of classes.entries()) {

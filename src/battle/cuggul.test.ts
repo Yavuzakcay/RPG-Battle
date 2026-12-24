@@ -1,4 +1,4 @@
-/** Görev CUGGUL-KAYIT (kural sürümü 178): 36 kayıt ve davranış (saldırmaz, uzaklaşır, ağıyla savunur). */
+/** Görev CUGGUL-KAYIT (kural sürümü 180): 36 kayıt ve davranış (saldırmaz, uzaklaşır, ağıyla savunur). */
 import { beforeAll, describe, expect, it } from 'vitest';
 import veri from '../../data/canavarlar-cuggul.json';
 import efsanevi from '../../data/efsanevi.json';
@@ -80,7 +80,7 @@ describe('CUGGUL-KAYIT: 36 kayıt', () => {
   });
 });
 
-describe('CUGGUL-KAYIT: davranış (178)', () => {
+describe('CUGGUL-KAYIT: davranış (180)', () => {
   it('30 ft dışında düşman: bekler; 30 ft içinde: saldırmadan uzaklaşır', () => {
     const uzak = sahne([cuggul('D', 'cuggul-forest-2'), kahraman('A')], { D: h(12, 3), A: h(2, 3) });
     expect(tur(uzak, 'D').cmds.map((c) => c.type)).toEqual(['end_turn']);
@@ -131,8 +131,8 @@ describe('CUGGUL-KAYIT: davranış (178)', () => {
     expect(sakinCuggul(s, C(s, 'D'))).toBeDefined();
     expect(sakinCuggul(s, { ...C(s, 'D'), allegiance: { side: 'enemies' } } as Combatant)).toBeUndefined();
   });
-  it('177: kural yok; Cuggul sıradan düşman gibi saldırır', () => {
-    const s = sahne([cuggul('D', 'cuggul-forest-2', 177), kahraman('A')], { D: h(6, 3), A: h(5, 3) }, 177);
+  it('179: kural yok; Cuggul sıradan düşman gibi saldırır', () => {
+    const s = sahne([cuggul('D', 'cuggul-forest-2', 179), kahraman('A')], { D: h(6, 3), A: h(5, 3) }, 179);
     const r = tur(s, 'D');
     expect(r.cmds.some((c) => SALDIRI.includes(c.type))).toBe(true);
     expect(savunur(r.state, 'D')).toBe(false);

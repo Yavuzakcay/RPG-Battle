@@ -2,7 +2,7 @@
 
 5. seviye 5 kişilik parti (Bor, Mira, Tavi, Sela, Kael), her senaryo 200 savaş, tohum 1–200, iki taraf da yapay zekâ ile. Komut: `npm run sim -- 200`. Hedef: parti galibiyeti %60–80. Canavar sayıları ve değerleri değiştirilmedi.
 
-## Not: CUGGUL-KAYIT (2026-12-24, kural sürümü 178) — yetişkin ve ulu Cugguller 100'er savaş, ayar yapılmadı
+## Not: CUGGUL-KAYIT (2026-12-24, kural sürümü 180) — yetişkin ve ulu Cugguller 100'er savaş, ayar yapılmadı
 
 Parti galibiyeti, tohum 1–100, 5 ft ızgara. Yetişkin: 3 Cuggul, `standart` 5. seviye. Ulu: tek Cuggul, `boss-hedef` 10. seviye. Komut: `npx vite-node src/sim/yeniDengeRun.ts -- 100 --zorluk normal --id cuggul-forest-2`.
 
@@ -21,7 +21,26 @@ Parti galibiyeti, tohum 1–100, 5 ft ızgara. Yetişkin: 3 Cuggul, `standart` 5
 - **Neden kolay:** Cuggul ilk vuruşu partiye bırakır. Sayılar CR eğrisinde; kolaylık davranıştan geliyor, ayar yapılmadı (kullanıcı kararı).
 - **Ulu Nur'un %12'si haritadan:** Beyaz Şehir Kapısı'nda öteki Ulular da düşük (30'ar savaş: Kum %17, Orman %30). Nur aynı partiye karşı Çöl'de %97.
 - **Mezar Labirenti'nde savaş bitmiyor ⚠:** üç yetişkin Kök 100 savaşın 100'ünde tur sınırına takıldı, parti hiç yetişemedi. İzlenen savaşta partinin yapay zekâsı iki yol arasında gidip geliyordu; bekleyen her düşmanda çıkabilir. Kök bu yüzden Mantar Mağarası'nda ölçüldü.
-- Ölçüm 178'e geçmeden önce, 177 kuralları birleşmeden yapıldı; üç Ulu (Orman, Lav, Nur) birleşik ağaçta 100'er savaşla yinelendi, sonuç aynı.
+- Ölçüm 177–179 kuralları birleşmeden yapıldı; üç Ulu (Orman, Lav, Nur) 177 birleşince 100'er savaşla yinelendi, sonuç aynı.
+
+## Not: KONS-YENIDEN + ITME-DUVAR (2026-12-24, kural sürümü 178) — Atalet'te kilitlenme bitti, galibiyet hâlâ hedefin üstünde ⚠
+
+Aynı konsantrasyon büyüsü yeniden yapılınca eskisinin alanı kalkıyor; Shove aradaki duvarı denetliyor. Ayar yapılmadı.
+
+100 savaş (tohum 1–100), Normal, 4 kişilik 20. seviye parti (`k18-fighter`), Açık Buzul. 177 aynı tohumlarla, aynı kodda `--kural-surumu 177`. Bitmeyen savaş kayıp sayılır.
+Komut: `npm run sim:boss -- 100 --boss mahser-atalet --zorluk normal --parti k18-fighter --katki` (20'şer savaşlık parçalarla, `--ilk-tohum`).
+
+| Boss | Sürüm | Hedef % | Parti kazandı | Bitmeyen | Ort. tur | Partinin düştüğü tur | Boss payı | Refakatçi payları |
+|---|---|---|---|---:|---:|---|---|---|
+| Atalet (−165 / 11) | 177 | 5–15 | %23 ⚠ | 14 | 17,1 | 13. (4–26) | %37 | Balor %33, Ice Devil %22, Oni %6, Werebear %2 |
+| Atalet (−165 / 11) | **178** | 5–15 | **%24** ⚠ | **1** | 15,1 | 14. (4–30) | %37 | Balor %33, Ice Devil %20, Oni %6, Werebear %3 |
+| Fettan (−125 / 16) | 177 | 5–15 | %12 hedefte | 2 | 15,8 | 15. (7–28) | %54 | Balor %31, Erinyes %12, Chain Devil %3 |
+| Fettan (−125 / 16) | **178** | 5–15 | **%12** hedefte | 2 | 15,8 | 15. (7–28) | %54 | Balor %31, Erinyes %12, Chain Devil %3 |
+
+- **Atalet:** üst üste biriken buz duvarları bitmeyen savaşların nedeniymiş: 14'ten 1'e indi. Kazanma oranını açıklamıyor (%23 → %24, 100 savaşta oynama payı içinde); hedefe inmesi için ayar gerekir. Ayar yapılmadı.
+- **Fettan:** 100 savaşın çıktısı 177 ile aynı (galibiyet, hasar dökümü, düşülen turlar); ayarı geçerli.
+- Kalan bitmeyen savaşlar: Atalet'te 1 parti üyesi, Atalet, Ice Devil ve Oni ayakta; Fettan'ın ikisinde yalnız Fettan ve 1–2 parti üyesi ayakta.
+- Sıradan savaş (Çöl, Kale, Mağara, Orman; 5 ft ve 3 ft, birer tohum): 178 = 177 (`src/sim/s178Regresyon.test.ts`).
 
 ## Not: SANCTUARY-HASARLI + OZGUR-UYE (2026-12-23, kural sürümü 177) — sonuçlar aynı
 

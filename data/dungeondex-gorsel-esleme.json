@@ -2081,20 +2081,24 @@
     "boon-of-truesight": {"kaynak":"yedek","ref":"yedek:feat-epic-boon","durum":"yedek","ad":"Boon of Truesight","not":"kategori glifi"}
   },
   "gecmis": {
+    "sage": {"kaynak":"yedek","ref":"yedek:gecmis","durum":"yedek","ad":"Âlim","not":"kategori glifi"},
     "soldier": {"kaynak":"yedek","ref":"yedek:gecmis","durum":"yedek","ad":"Asker","not":"kategori glifi"},
-    "sage": {"kaynak":"yedek","ref":"yedek:gecmis","durum":"yedek","ad":"Bilge","not":"kategori glifi"},
+    "esnaf": {"kaynak":"yedek","ref":"yedek:gecmis","durum":"yedek","ad":"Esnaf","not":"kategori glifi"},
     "akhalat-korsani": {"kaynak":"yedek","ref":"yedek:gecmis","durum":"yedek","ad":"Korsan","not":"kategori glifi"},
     "ciftci": {"kaynak":"yedek","ref":"yedek:gecmis","durum":"yedek","ad":"Köylü","not":"kategori glifi"},
     "buz-madencisi": {"kaynak":"yedek","ref":"yedek:gecmis","durum":"yedek","ad":"Madenci","not":"kategori glifi"},
+    "munzevi": {"kaynak":"yedek","ref":"yedek:gecmis","durum":"yedek","ad":"Münzevi","not":"kategori glifi"},
     "denizci": {"kaynak":"yedek","ref":"yedek:gecmis","durum":"yedek","ad":"Mürettebat","not":"kategori glifi"},
     "acolyte": {"kaynak":"yedek","ref":"yedek:gecmis","durum":"yedek","ad":"Mürit","not":"kategori glifi"},
     "avci-izci": {"kaynak":"yedek","ref":"yedek:gecmis","durum":"yedek","ad":"Ödül Avcısı","not":"kategori glifi"},
+    "sanatkar": {"kaynak":"yedek","ref":"yedek:gecmis","durum":"yedek","ad":"Sanatkâr","not":"kategori glifi"},
     "sifaci-yardimcisi": {"kaynak":"yedek","ref":"yedek:gecmis","durum":"yedek","ad":"Şifacı","not":"kategori glifi"},
     "soylu": {"kaynak":"yedek","ref":"yedek:gecmis","durum":"yedek","ad":"Soylu","not":"kategori glifi"},
     "gezgin-ozan": {"kaynak":"yedek","ref":"yedek:gecmis","durum":"yedek","ad":"Soytarı","not":"kategori glifi"},
     "criminal": {"kaynak":"yedek","ref":"yedek:gecmis","durum":"yedek","ad":"Suçlu","not":"kategori glifi"},
     "tuccar": {"kaynak":"yedek","ref":"yedek:gecmis","durum":"yedek","ad":"Tüccar","not":"kategori glifi"},
-    "yetim": {"kaynak":"yedek","ref":"yedek:gecmis","durum":"yedek","ad":"Yetim","not":"kategori glifi"}
+    "yetim": {"kaynak":"yedek","ref":"yedek:gecmis","durum":"yedek","ad":"Yetim","not":"kategori glifi"},
+    "zanaatkar": {"kaynak":"yedek","ref":"yedek:gecmis","durum":"yedek","ad":"Zanaatkâr","not":"kategori glifi"}
   },
   "durum": {
     "blinded": {"kaynak":"ikon","ref":"sprites/efekt-ikon-blinded.webp","durum":"var","ad":"Blinded","not":"ikon, CSS jeton filtresi"},
