@@ -14,6 +14,8 @@ import { visibleReactions, type DiscoveryStore, type PreviewSettings } from '../
 import { flySpeed } from '../../battle/flight';
 import { kenarOnizleme } from '../../battle/movement';
 import type { DefenseKey } from '../reasons';
+import type { HareketIfsasi } from '../../battle/stealth';
+import { yuruyusIfsasi } from '../stealthView';
 import { walkBudgetHexes } from '../../battle/karar101Surum';
 import { HELP_CHECK_PREFIX, helpKeyName } from '../../battle/helpCheck';
 
@@ -58,6 +60,8 @@ export interface MovePreview {
   help?: Array<{ kind: 'adv' } | { kind: 'give'; skill: string; targetId: string }>;
   /** Dar kenar (145+): yürüyüşün isteyeceği Acrobatics kontrolü (DC, düşme olasılığı; dikkatli yürünebiliyorsa onunki de). */
   kenar?: NonNullable<ReturnType<typeof kenarOnizleme>>;
+  /** Görev SIPER-GIZLEN: gizliyken bu yürüyüş ortaya çıkarır (kim, neden). */
+  ifsa?: HareketIfsasi;
   /** Ham önizleme (testler). */
   raw: CommandPreview;
 }
@@ -154,8 +158,9 @@ export function movePreview(state: BattleState, cmd: Command, ctx: CommandContex
   const p = vis.hidden.length ? previewCommand(noReactions(state), cmd, ctx) : full;
   const oa = oaHexes(state, cmd, p.events);
   const kenar = cmd.type === 'move' && cmd.toFt === undefined ? kenarOnizleme(state, cmd.actorId, cmd.to) : null;
+  const ifsa = p.ok ? yuruyusIfsasi(state, cmd, p.events) : null;
   return {
-    ...(kenar ? { kenar } : {}),
+    ...(kenar ? { kenar } : {}), ...(ifsa ? { ifsa } : {}),
     ok: p.ok, ...(p.error ? { error: p.error } : {}),
     lines: p.targets.map((t): TargetLine => {
       const sv = p.events.find((e): e is Extract<BattleEvent, { type: 'save_resolved' }> => e.type === 'save_resolved' && e.targetId === t.id);
@@ -182,13 +187,13 @@ export function movePreview(state: BattleState, cmd: Command, ctx: CommandContex
 
 /**
  * K59: yürüyüş dokunuşunun kararı (dokun-önizle / dokun-onayla; arayüz `MapBattle` bunu çağırır). Önizleme açık ve
- * fırsat saldırısı varsa ilk dokunuş önizleme (çentik), aynı altıgene ikinci dokunuş yürür; başka altıgene dokunmak
+ * fırsat saldırısı (ya da gizliyken ortaya çıkma) varsa ilk dokunuş önizleme (çentik), aynı altıgene ikinci dokunuş yürür; başka altıgene dokunmak
  * yeni önizleme; fırsat saldırısı yoksa ya da önizleme kapalı/keşif modunda doğrudan yürür.
  */
 export function moveTap(aim: { to: Offset } | null, to: Offset, on: boolean, preview: () => MovePreview): { kind: 'aim'; pv: MovePreview } | { kind: 'run' } {
   if (!on || (aim && aim.to.col === to.col && aim.to.row === to.row)) return { kind: 'run' };
   const pv = preview();
-  return pv.ok && (pv.opportunity.length || pv.kenar) ? { kind: 'aim', pv } : { kind: 'run' };
+  return pv.ok && (pv.opportunity.length || pv.kenar || pv.ifsa) ? { kind: 'aim', pv } : { kind: 'run' };
 }
 
 export const pct = (p: number | undefined): string => (p === undefined ? '–' : `%${Math.round(p * 100)}`);

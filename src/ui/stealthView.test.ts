@@ -64,14 +64,17 @@ describe('gizlenme yerleri ve örtü', () => {
   });
   it('sırası gelenin kendi altıgeni ve yürüyebildiği gizlenme yerleri işaretlenir', () => {
     const s = field('orman', [A(), B()], { A: o(3, 3), B: o(12, 3) }, board('.', [[o(5, 3), 'g'], [o(13, 0), 'g']]));
-    const spots = hideSpots(s, s.combatants.A, ['4,3', '5,3', '6,3']).map((h) => `${h.col},${h.row}`);
-    expect(spots).toEqual(['5,3']);
+    const spots = (b: BattleState) => hideSpots(b, b.combatants.A, ['4,1', '5,3', '6,3']).map((h) => `${h.col},${h.row}`);
+    expect(spots({ ...s, kuralSurumu: 187 })).toEqual(['5,3']);
+    expect(spots(s)).toEqual(['3,3', '5,3']); // SIPER-GIZLEN (188+): çalılığın arkası da yer (B'ye göre yarım siper)
     const hidden = { ...(s.combatants.A as Combatant), hidden: { dc: 15 } };
     expect(hideSpots(s, hidden, ['5,3'])).toEqual([]);
   });
   it('Gizlen kapalıysa nedeni yazar', () => {
     const s = field('orman', [A(), B()], { A: o(3, 3), B: o(12, 3) }, board('.', [[o(5, 3), 'g']]));
-    expect(hideBlockReason(s, s.combatants.A as Combatant)).toContain('Burada gizlenilemez');
+    expect(hideBlockReason({ ...s, kuralSurumu: 187 }, s.combatants.A as Combatant)).toContain('Burada gizlenilemez');
+    const open = { ...(s.combatants.A as Combatant), pos: o(3, 0) };
+    expect(hideBlockReason(s, open)).toBe('Saklanılabilir: hayır (B seni görüyor, arada siper yok)'); // SIPER-GIZLEN (188+)
     const there = { ...(s.combatants.A as Combatant), pos: o(5, 3) };
     expect(hideBlockReason(s, there)).toBe(null);
     expect(hideBlockReason(s, { ...there, hidden: { dc: 18 } })).toBe('Zaten gizli (DC 18).');

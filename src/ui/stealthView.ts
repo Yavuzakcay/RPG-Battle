@@ -7,16 +7,19 @@
  */
 import { shownTerrainName } from '../battle/hiddenObjects';
 import { t } from '../i18n';
-import type { Offset } from '../rules/hex';
+import { sameHex, type Offset } from '../rules/hex';
 import { economyBlock, preferBonus } from '../battle/economy';
 import { stuckInBog } from '../battle/maprules';
-import { HIDE_DC, hideCheck, hideRulesOf, hideSpot, hideSpotBonus } from '../battle/stealth';
+import { gizlenBaglami, HIDE_DC, hareketIfsasi, hareketYolu, hideCheck, hideRulesOf, hideSpot, hideSpotBonus, type HareketIfsasi } from '../battle/stealth';
+import { siperGizlenOn } from '../battle/siperGizlenSurum';
+import { lineOfFire } from '../battle/cover';
+import { knowsWhere } from '../battle/sight';
 import { dimLightOn, hasDarkness, isUnlit, lightLevelAt, nightStealth } from '../battle/maprules';
 import { ceilingFt } from '../battle/altitude';
 import { TERRAIN } from '../map/terrain';
 import type { HideCover } from '../map/maps';
 import { terrainAt } from '../battle/movement';
-import type { BattleState, Combatant } from '../battle';
+import type { BattleEvent, BattleState, Combatant, Command } from '../battle';
 
 export type Viewer = 'party' | 'gm';
 export type TokenView = 'normal' | 'hidden-own' | 'hidden-shown' | 'invisible';
@@ -53,20 +56,48 @@ export function hideSpots(state: BattleState, actor: Combatant | undefined, reac
 /**
  * Saklanma bölgeleri (Görev K): haritanın gizlenme yerleri, bu savaşçı için sınıflı. `ok`: bu tur ulaşılabilir ve
  * yanında onu gören düşman yok (vurgulu); öteki yerler (uzak ya da düşmanın gözü önünde) `all` ise soluk.
+ * Görev SIPER-GIZLEN (188+): yer, onu gören her düşmana göre siperde ya da hiçbirinin görmediği altıgen (`hideCheck`).
  */
 export function hideZones(state: BattleState, actor: Combatant | undefined, reachable: Iterable<string>, all: boolean): Array<{ hex: Offset; ok: boolean }> {
   if (!actor?.pos || actor.hidden || !state.map) return [];
   const near = new Set([`${actor.pos.col},${actor.pos.row}`, ...reachable]);
   const out: Array<{ hex: Offset; ok: boolean }> = [];
+  const v188 = siperGizlenOn(state);
+  const b = gizlenBaglami(state, actor, v188);
   state.map.tiles.forEach((line, row) => [...line].forEach((_, col) => {
     const hex = { col, row };
     const key = `${col},${row}`;
     if (!all && !near.has(key)) return;
-    if (hideSpot(state, hex) === null) return;
-    const ok = near.has(key) && hideCheck(state, actor, hex).ok;
+    if (!v188 && hideSpot(state, hex) === null) return;
+    const check = v188 || near.has(key) ? hideCheck(state, actor, hex, b) : null;
+    if (v188 && !check?.spot) return;
+    const ok = near.has(key) && !!check?.ok;
     if (ok || all) out.push({ hex, ok });
   }));
   return out;
+}
+
+/** 188+ gizlenme satırı (yoksa null): gizli değilken yer şartı ve nedeni, gizliyken bu altıgende dursa ne olacağı. */
+function siperGizlenSatiri(state: BattleState, actor: Combatant | undefined, at: Offset): string | null {
+  const V = t().view;
+  const zemin = (ch: string) => (TERRAIN[ch]?.name ?? ch).toLocaleLowerCase();
+  if (!actor?.pos) {
+    // Savaşçısı bilinmeyen soru (kurulum): siper kime göre olduğuna bağlı, yalnız üstünde durulan gizlenme zemini söylenir.
+    const yer = hideSpot(state, at);
+    return yer && !yer.adjacent ? V.hideYes(zemin(yer.char), yer.bonus) : null;
+  }
+  const b = gizlenBaglami(state, actor, true);
+  const adi = (id: string | null) => state.combatants[id ?? '']?.name ?? '';
+  if (actor.hidden) {
+    const f = sameHex(actor.pos, at) ? null : hareketIfsasi(state, { ...actor, pos: at }, [at], b);
+    return f ? V.revealHere(V.revealWhy[f.neden](adi(f.id))) : V.stayHidden;
+  }
+  const c = hideCheck(state, actor, at, b);
+  if (c.reason === 'adjacentEnemy') return V.hideNo(V.hideAdjacent(adi(c.adjacentId)));
+  if (c.reason === 'exposed') return V.hideNo(V.hideExposed(adi(c.exposedTo)));
+  if (!c.spot) return V.hideNo(V.hideNoStand(shownTerrainName(state, at)));
+  const what = c.spot.tur === 'zemin' ? zemin(c.spot.char) : V.hideWhat[c.spot.tur ?? 'siper'];
+  return [V.hideYes(what, c.spot.bonus), c.advantage ? V.hideDark : '', c.watcher && c.dc > HIDE_DC ? V.hideWatch(c.dc, adi(c.watcher.id)) : ''].filter(Boolean).join(' · ');
 }
 
 /** Bilgi kutusundaki gizlenme satırı: "Saklanılabilir: evet (çalılık +2)" ya da "hayır (neden)"; gece ve gözcü notu. */
@@ -74,7 +105,10 @@ export function hideInfo(state: BattleState, actor: Combatant | undefined, at: O
   const V = t().view;
   const spot = hideSpot(state, at);
   const parts: string[] = [];
-  if (!spot) {
+  if (siperGizlenOn(state)) {
+    const satir = siperGizlenSatiri(state, actor, at);
+    if (satir) parts.push(satir);
+  } else if (!spot) {
     parts.push(V.hideNo(V.hideNoCover(shownTerrainName(state, at))));
   } else {
     const what = spot.adjacent ? V.hideBehind(TERRAIN[spot.char]?.name ?? spot.char) : (TERRAIN[spot.char]?.name ?? spot.char);
@@ -96,12 +130,53 @@ export function hideInfo(state: BattleState, actor: Combatant | undefined, at: O
   return parts.join(' · ');
 }
 
+/**
+ * Görev SIPER-GIZLEN: `actor` bu altıgende dursaydı hangi düşmana karşı siper alırdı (AC'ye giren siper, `lineOfFire`; araya giren
+ * yaratık dahil): "siper: Goblin (yarım), Ork (3/4) · görmez: Kurt · açıkta: Dev". Yerini bilmediği gizli düşman yazılmaz.
+ */
+export function siperInfo(state: BattleState, actor: Combatant | undefined, at: Offset): string | null {
+  if (!state.map || state.status !== 'active' || !actor?.pos || terrainAt(state, at).movement === 'blocked') return null;
+  const V = t().view;
+  const me = { ...actor, pos: at };
+  const siper: string[] = [], gormez: string[] = [], acik: string[] = [];
+  for (const w of Object.values(state.combatants)) {
+    if (w.side === actor.side || w.civilian || w.hp <= 0 || !w.pos || w.offFloor || w.summon?.gone || (w.hidden && !knowsWhere(state, actor, w))) continue;
+    const l = lineOfFire(state, w, me);
+    if (l.blocked) gormez.push(w.name); else if (l.cover) siper.push(V.siperAdi(w.name, l.cover)); else acik.push(w.name);
+  }
+  const kisa = (xs: string[]) => xs.slice(0, 3).join(', ') + (xs.length > 3 ? ` +${xs.length - 3}` : '');
+  if (!siper.length && !gormez.length) return acik.length ? V.siperYok : null;
+  return [siper.length ? V.siperVar(kisa(siper)) : '', gormez.length ? V.siperGormez(kisa(gormez)) : '', acik.length ? V.siperAcik(kisa(acik)) : ''].filter(Boolean).join(' · ');
+}
+
+/**
+ * Gizliyken yürüyüşün önizlemesi: bu yol bitince ortaya çıkar mı, kime (motorun denetimi `hareketIfsasi`). Yerini bilmediği gizli
+ * düşman söylenmez. 187 ve altında (grupsuz haritada yürüyen hep ortaya çıkar) uyarı yok.
+ */
+export function yuruyusIfsasi(state: BattleState, cmd: Command, events: readonly BattleEvent[]): HareketIfsasi | null {
+  const actor = cmd.type === 'move' ? state.combatants[cmd.actorId] : undefined;
+  if (!actor?.hidden || !(siperGizlenOn(state) || state.groups?.length)) return null;
+  const path = hareketYolu(actor, events);
+  const son = path[path.length - 1];
+  if (!son) return null;
+  return hareketIfsasi(state, { ...actor, pos: son, ...(cmd.type === 'move' && cmd.toFt !== undefined ? { altitudeFt: cmd.toFt } : {}) }, path, gizlenBaglami(state, actor, true));
+}
+
 /** Gizlen düğmesi neden kapalı; açıksa null. */
 export function hideBlockReason(state: BattleState, actor: Combatant): string | null {
   const V = t().view;
   if (!state.map || !actor.pos) return V.noHideMapless;
   if (actor.hidden) return V.alreadyHidden(actor.hidden.dc);
   if (stuckInBog(state, actor)) return V.stuck;
+  if (siperGizlenOn(state)) {
+    const c = hideCheck(state, actor, actor.pos, gizlenBaglami(state, actor, true));
+    const adi = (id: string | null) => state.combatants[id ?? '']?.name ?? '';
+    if (c.reason === 'adjacentEnemy') return V.hideNo(V.hideAdjacent(adi(c.adjacentId)));
+    if (c.reason === 'exposed') return V.hideNo(V.hideExposed(adi(c.exposedTo)));
+    // Yalnız yerini bilmediği gizli bir düşman engelliyorsa adı verilmez.
+    if (!c.ok || !hideCheck(state, actor).ok) return V.hideNo(V.hideUnknown);
+    return economyBlock(state, actor, { type: 'hide', actorId: actor.id, bonus: preferBonus(actor, 'hide') });
+  }
   if (hideSpotBonus(state, actor.pos) === null) {
     return V.noHideHere(shownTerrainName(state, actor.pos));
   }
