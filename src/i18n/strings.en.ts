@@ -16,6 +16,29 @@ const GM_OPTION_EN: Record<string, string> = {
 };
 
 export const en: Strings = {
+  akin: {
+    title: 'Onslaught', intro: 'Battle after battle, with a boss at the end. Hit Points, spell slots and deaths carry over.',
+    party: 'Party', mine: 'My characters', ready: 'Ready-made party', readyNote: 'At the end of a run only your own characters receive an item, not the ready-made party.',
+    noMine: 'You have no Active character: you play with the ready-made party.', level: 'Level', count: (n, max) => `${n}/${max}`,
+    difficulty: 'Difficulty', length: 'Length', battles: (n) => `${n} battles`,
+    rules: (kisa, uzun) => `${kisa} Short Rests and ${uzun} Long Rest for the whole run. Rested copies of your characters fight: deaths and losses here are not written to the originals.`,
+    best: (n, all) => `Best: ${n}/${all}`, noBest: 'Not played yet', bestTitle: 'Best results (on this device)',
+    start: 'Start', pickOne: 'Pick at least one character.', broken: 'The saved run could not be opened.', clear: 'Delete the save',
+    track: 'Battles of the run', stop: (n, all) => `Battle ${n}/${all}`, boss: 'Boss',
+    fight: 'Start the battle', back: 'Back to the battle', next: 'Next battle', nextBoss: 'Boss battle', prizeFirst: 'Pick your reward first.',
+    won: (n) => `Battle ${n} won`, prizes: 'Pick one reward', prizeKind: { esya: 'Item', iksir: 'Potion', kisa: 'Rest', diriltme: 'Revival' },
+    prizeRest: 'Extra Short Rest', prizeRestDesc: 'One more Short Rest for this run.', prizeRevive: 'Revival', prizeReviveDesc: 'The dead member you pick returns with 1 HP.',
+    toWhom: 'For whom?', reviveWho: 'Who returns?', take: 'Take it',
+    partyTitle: 'Party', dead: 'dead', down: 'down', hp: (n, max) => `${n}/${max} HP`, slots: (s) => `Spell slots ${s}`, pact: (n) => `Pact ${n}`,
+    drink: (ad) => `Drink ${ad}`, revive: (caster, spell, slot) => `${caster}: revive with ${spell} (level ${slot} slot)`,
+    shortRest: (n) => `Short Rest (${n} left)`, longRest: (n) => `Long Rest (${n} left)`,
+    abandon: 'Abandon the run', abandonAsk: 'End the run? You keep no item.', abandonYes: 'Yes, abandon it',
+    complete: 'Onslaught complete!', fallen: 'The party has fallen', result: (n, all) => `${n} of ${all} battles won`, record: 'New best result',
+    die: (ad) => `New dice unlocked: ${ad}`,
+    keep: 'Give one item to your character', keepNote: 'Only one stays; if you start a new run without choosing, all of them are lost.', keepNone: 'None of your characters can take this item.',
+    keepRoom: 'Items are not written to a character who is a member of a room.', kept: (kim, ad) => `${kim} received ${ad}.`,
+    again: 'New run',
+  },
   mcIssues: {
     mcTooMany: (max: number, n: number) => `At most ${max} classes (${n} chosen).`,
     mcDuplicate: (cls: string) => `${cls} is chosen twice.`,
@@ -634,6 +657,10 @@ export const en: Strings = {
     version: (v: string) => `Version ${v} · based on the SRD 5.2.1 rules`,
     tools: 'Display and sound', actions: 'Main menu',
     dex: 'Dungeondex', dexDesc: 'Spells, items, monsters and rules entries (offline)',
+    akin: 'Onslaught', akinDesc: 'No Game Master needed: 5 or 7 battles in a row, with a boss at the end',
+    akinResume: 'Onslaught in progress', akinResumeLine: (n: number, all: number, zorluk: string) => `battle ${n}/${all} · ${zorluk}`,
+    akinDone: (zorluk: string) => `Run over, see the result · ${zorluk}`,
+    akinDiff: { kolay: 'Easy', normal: 'Normal', zor: 'Hard' },
   },
   content: {
     settingsTitle: 'Settings', title: 'External content',
