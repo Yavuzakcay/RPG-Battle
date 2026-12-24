@@ -15,6 +15,7 @@ import { areaHealTargets, monsterAreaOf, pickArea, type AreaPick, type AreaTarge
 import { herZayiflikTetikler, sarjBekler } from '../battle/nefesKip';
 import { attackLabel } from './attackLabel';
 import { mechanicsAt } from '../battle/spellVersion';
+import { hedefIster, nisanAlani, nisanIster } from '../battle/hedefSor';
 import { ruleVersion } from '../battle/ruleVersion';
 import { whirlpoolCast } from '../battle/girdap';
 import { GIRDAP_SECENEK } from '../battle/girdapSurum';
@@ -22,6 +23,7 @@ import { contextFor } from './session';
 import { attackChoices, isAreaSpell, type AttackChoice } from './mapView';
 import { teleportHexes } from '../battle/teleport';
 import { freeCast } from '../battle/economy';
+import { globalRule } from '../battle/ruleControl';
 import { airCenterProblem, airSpanFt, cylinderHeightFt, inAirSpan } from '../battle/airArea';
 import { cloudOf, cloudPointProblem, stormSourceOf } from '../battle/cloud';
 import { uzak166 } from '../battle/mesafe166';
@@ -155,8 +157,20 @@ export function spellMenu(actor: Combatant): Array<{ spell: Spell; kind: 'target
         // Etki büyüsü (Bless, Bane, Guidance…; Görev R2): çoklu hedef ve seçim kipinde.
         // Görev B1: çok hedefli iyileştirme (Mass Healing Word) de çoklu hedef kipinde.
         : spell.mechanics.kind === 'effect' || spell.mechanics.healTargets ? 'effect' as const
+        // Görev HEDEF-SOR: Power Word Stun, Kill ve Heal hedef sorar.
+        : hedefIster(spell) ? 'target' as const
         : spell.mechanics.kind === 'utility' || spell.mechanics.revive === 'revive' || (spell.mechanics.kind === 'buff' && !spell.mechanics.ward) ? 'self' as const : 'target' as const,
     }));
+}
+
+/**
+ * Görev HEDEF-SOR: büyü menüsünde dokununca hedef, altıgen ya da seçim sorulmadan hemen yapılan büyü mü (menünün öteki dalları sorar).
+ * Kilit testi (`src/ui/hedefSorKilit.test.ts`): böyle yapılan hiçbir büyü yuva harcayıp etkisiz kalmaz.
+ */
+export function hemenYapilir(state: BattleState, spell: Spell, kind: ReturnType<typeof spellMenu>[number]['kind']): boolean {
+  const m = spell.mechanics as SpellMechanics & { wish?: boolean };
+  return kind === 'self' && !danceMax(state, spell) && !mechanicsAt(state, spell).zone?.cage && !whirlpoolCast(state, spell)
+    && !(m.upgrade?.terraform && globalRule(state, 'spellsK19')) && !(m.wish && globalRule(state, 'spells69'));
 }
 
 /** Büyünün atılabileceği slot seviyeleri (büyü seviyesi ve üstü, dolu olanlar), küçükten büyüğe. */
@@ -198,8 +212,9 @@ export function onceFree(actor: Combatant, spell: Spell): boolean {
 /**
  * Etki büyüsünün tek tek seçilebilecek hedefleri (Görev R2): motorda zarsız denenerek (dost ya da düşman, menzil).
  */
-export function effectTargets(state: BattleState, actorId: string, spell: Spell): string[] {
-  const choice = spell.mechanics.effect?.choices?.[0];
+/** `secim`: Wish'te kopyalanacak büyü (hedefler ona göre). */
+export function effectTargets(state: BattleState, actorId: string, spell: Spell, secim?: string | null): string[] {
+  const choice = secim ?? spell.mechanics.effect?.choices?.[0];
   // Görev OYUNCU-HEDEF-DOST: karşı taraf da (onaylı `crossSide`; "willing" büyüler motorda reddedilir).
   return Object.values(state.combatants)
     .filter((c) => crossProbe(state, actorId, { type: 'cast_spell', actorId, spellName: spell.name, targetIds: [c.id], ...(choice ? { choice } : {}) }) !== null)
@@ -405,6 +420,13 @@ export function areaActPreview(state: BattleState, actor: Combatant, act: AreaAc
     const on = Object.values(state.combatants).filter((c) => c.hp > 0 && c.pos && keys.has(`${c.pos.col},${c.pos.row}`));
     const friend = (c: Combatant) => c.side === actor.side || c.civilian;
     return { hexes, friends: on.filter(friend), foes: on.filter((c) => !friend(c)), error: why };
+  }
+  // Görev HEDEF-SOR (Prismatic Spray, Reverse Gravity): alan ve değdikleri motorla aynı (`hedefSor.ts`).
+  if (act.kind === 'spell' && nisanIster(act.spell)) {
+    const n = nisanAlani(state, actor, act.spell, aim);
+    if ('ok' in n) return { hexes: [], friends: [], foes: [], error: n.error };
+    const friend = (c: Combatant) => c.side === actor.side || !!c.civilian;
+    return { hexes: n.hexes, friends: n.reached.filter(friend), foes: n.reached.filter((c) => !friend(c)), error: null };
   }
   // Kuyruk K65a (serbest şekil): önizleme motorun `freeShapeArea`'sıyla aynı (sınır, menzil, görüş, tek parça).
   const fs = areaFreeShape(state, act, choice);

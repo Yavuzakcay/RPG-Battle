@@ -28,7 +28,7 @@ import { damageEffect, saveEffect } from './maprules';
 import { applyEvents } from './reduce';
 import { fail, type CommandResult } from './common';
 import { monsterAttackEvents } from './monsters';
-import { pickArea } from './areaAttack';
+import { nisandakiler } from './hedefSor';
 import { timedCondition } from './durations';
 import { combatantFromMonster } from './create';
 import type { ActiveEffect, BattleEvent, BattleState, Combatant } from './types';
@@ -39,7 +39,7 @@ import { uzak166 } from './mesafe166';
 
 type M = Spell['mechanics'] & {
   extraTargets?: number; extraWithinFt?: number; dustAtZero?: boolean; notBelowOne?: boolean; maxHpDrain?: boolean; cures?: string[];
-  riseZombie?: boolean; powerWord?: 'stun' | 'kill' | 'heal'; massHeal?: number; hpTiers?: Array<[number, string]>; prismatic?: boolean;
+  riseZombie?: boolean; massHeal?: number; hpTiers?: Array<[number, string]>; prismatic?: boolean;
   reverseGravity?: boolean; fallFt?: number; timeStop?: string; wish?: boolean;
 };
 const on = (s: BattleState) => !!globalRule(s, 'spells69');
@@ -223,13 +223,10 @@ function divineWordEvents(state: BattleState, actor: Combatant, spell: Spell, rn
 
 /** Prismatic Spray: 60 ft koni; her hedef için d8 renk (1–5 hasar, 6 Restrained → Petrified, 7 Blinded → sürgün, 8 iki ışın). */
 function prismaticEvents(state: BattleState, actor: Combatant, spell: Spell, aim: Offset | null, rng: Rng): BattleEvent[] {
-  const pick = pickArea(state, actor, { shape: 'cone', sizeFt: 60, origin: 'self', targets: 'all' } as never, 0, aim);
-  if ('ok' in pick) return [];
   const out: BattleEvent[] = [];
   const dc = actor.spellSaveDc ?? 15;
   const colors: Array<[string, string]> = [['fire', 'Kırmızı'], ['acid', 'Turuncu'], ['lightning', 'Sarı'], ['poison', 'Yeşil'], ['cold', 'Mavi']];
-  for (const { c } of pick.reached) {
-    if (c.id === actor.id || c.hp <= 0) continue;
+  for (const c of nisandakiler(state, actor, spell, aim)) {
     const rays = ((): number[] => { const d = rollDie(8, rollTag(rng, { by: actor.id })); return d === 8 ? [rollDie(7, rollTag(rng, { by: actor.id })), rollDie(7, rollTag(rng, { by: actor.id }))] : [d]; })();
     for (const d of rays) {
       if (d <= 5) {
@@ -251,10 +248,8 @@ function prismaticEvents(state: BattleState, actor: Combatant, spell: Spell, aim
 
 /** Reverse Gravity: alandaki yaratıklar DEX save; başarısızsa 100 ft yukarı düşer (10d6) ve büyü sürdükçe asılı kalır (hız 0). */
 function reverseGravityEvents(state: BattleState, actor: Combatant, spell: Spell, aim: Offset | null, rng: Rng): BattleEvent[] {
-  if (!aim) return [];
   const out: BattleEvent[] = [];
-  for (const c of Object.values(state.combatants)) {
-    if (c.hp <= 0 || !c.pos || hexToFt(uzak166(state, c, aim), state) > 50) continue;
+  for (const c of nisandakiler(state, actor, spell, aim)) {
     const ev = saveEffect(c, 'spells69', spell.name, 'dex', actor.spellSaveDc ?? 15, rng);
     out.push(ev);
     if (ev.type === 'map_effect' && ev.roll && !ev.roll.success) {

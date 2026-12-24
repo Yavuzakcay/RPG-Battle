@@ -2,6 +2,13 @@
 
 5. seviye 5 kişilik parti (Bor, Mira, Tavi, Sela, Kael), her senaryo 200 savaş, tohum 1–200, iki taraf da yapay zekâ ile. Komut: `npm run sim -- 200`. Hedef: parti galibiyeti %60–80. Canavar sayıları ve değerleri değiştirilmedi.
 
+## Not: HEDEF-SOR (2026-12-24, kural sürümü 187) — denge ölçülmedi, Malek formlarının gücü değişebilir
+
+Yapay zekâ (iki taraf) Power Word Kill ve Stun'ı yalnız 60 ft içindeki, gördüğü hedefe, Prismatic Spray'i yalnız konisine giren hedefe yapabiliyor. Önceden menzil dışındaki hedefe Power Word işliyor, Prismatic Spray boşa gidiyordu. Yaklaşma davranışı eklenmedi.
+- **Bu büyüleri kullanan Malek formları:** Ak ve Altın (Prismatic Spray, Altın'da Stun da), Kara (Kill, Stun), Kızıl (Kill), Mor (Stun). `boss-hedef-buyulu` partisinde Mira da Stun yapıyor.
+- **İlk bakış, denge ölçümü değil:** bu beş form, Çöl gündüz (3 ft), 9 savaş, 12. tura kadar. 186 ve 187'nin bütün kararları aynı çıktı; hedefler zaten menzildeydi. Fark uzak mesafeden başlayan savaşta çıkabilir.
+- **MALEK-OLCUM'da 187 ile ölçülecek.** Bu görevde ayar yapılmadı.
+
 ## Not: AKIN-AYAR (2026-12-24, kural sürümü 181) — 15 satırın 13'ü hedefte; 13. seviye Kolay ve 17. seviye Normal sonradan 0,80'e çekildi, ölçülmedi
 
 Akın koşusunu bitirme oranı: 5 savaş, 4 kişi, satır başına 50 koşu (tohum 1–50), iki taraf da yapay zekâ. Hedef Kolay %70, Normal %45, Zor %20, her biri ±10. Standart hata yaklaşık ±7 puan.

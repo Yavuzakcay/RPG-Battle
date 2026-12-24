@@ -3,6 +3,8 @@ import { dirilisYeri } from './dirilis';
 import { tekParca, vurusParcalari } from './elmasKabuk';
 import { yakindaOn } from './yakindaSurum';
 import { hazirla186On } from './hazirla186Surum';
+import { hedefIster, hedefSorProblem, nisanIster } from './hedefSor';
+import { hedefSorOn } from './hedefSorSurum';
 import { spellTargetHookEvents } from './spellTargetHook';
 import { dominantType, sakatlikAdaylari, sakatlikPay } from './sakatlik';
 import { sakatlikSurumOn } from './sakatlikSurum';
@@ -60,7 +62,7 @@ import { overchannelAfter, overchannelProblem, overchannelRng } from './apex';
 import { paketSpellBonus, paketSpellTransform } from './paket/core';
 import { paketHealRoll } from './paket/p11';
 import { beaconMax } from './healMax';
-import { fireStored, konsantrasyonsuz, paketCast } from './paket/p11cast';
+import { castOrigins, fireStored, konsantrasyonsuz, paketCast } from './paket/p11cast';
 import { hexLabel, occupantAt, speedHexes } from './movement';
 import type { Cover } from '../map/terrain';
 import { damageEffects } from './damage-effects';
@@ -494,6 +496,16 @@ export function executeCast(state: BattleState, actor0: Combatant, cmd0: CastCom
   return r.ok ? finish(state, [...once, ...r.events]) : r;
 }
 
+/**
+ * Görev HEDEF-SOR (187+): büyücüden çıkan nişan (Prismatic Spray) hangi yerden geçerliyse etkisi de oradan: kendi yeri, seçilen çağrı ya da
+ * Gaze of Two Minds'ın bağlı dostu (`executeCastPlain`). Başka büyüde büyücünün kendisi.
+ */
+function yapimYeri(state: BattleState, actor: Combatant, sp: Spell, cmd: CastCommand): Combatant {
+  if (!hedefSorOn(state) || sp.mechanics.aimArea?.origin !== 'self') return actor;
+  const yerler = cmd.originId ? castOrigins(state, actor).filter((x) => x.id === cmd.originId).map((x) => x.pos) : [actor.pos, gazePos(state, actor)];
+  return yerler.flatMap((pos) => (pos ? [{ ...actor, pos }] : [])).find((a) => !hedefSorProblem(state, a, sp, cmd)) ?? actor;
+}
+
 function executeCastOnce(state: BattleState, actor0: Combatant, cmd0: CastCommand, rng: Rng): CommandResult {
   const cmd = withHexOccupant(state, cmd0);
   // Kuyruk 19 (görev 3): 6.–9. seviye büyüler (anahtar spells69; Antimagic Field içinde büyü yok) ve Wish.
@@ -508,9 +520,14 @@ function executeCastOnce(state: BattleState, actor0: Combatant, cmd0: CastComman
     if (!slot.ok) return slot;
     const caster = { ...actor0, spellNames: [...new Set([...actor0.spellNames, w.name])], atWill: { ...(actor0.atWill ?? {}), [w.name]: 'any' as const }, castLevels: { ...(actor0.castLevels ?? {}), [w.name]: w.level } };
     const st = { ...state, combatants: { ...state.combatants, [actor0.id]: caster } };
-    const r = executeCastOver(st, caster, { ...cmd, spellName: w.name, choice: undefined, slotLevel: undefined }, rng);
+    // Görev HEDEF-SOR (187+): kopyalanan Power Word Stun, Prismatic Spray ve Reverse Gravity hedefini aynı denetimden geçirir (`castSpell`;
+    // arayüzün Wish seçicisi `targetIds` verir) ve etkisi işler. Kancası (`after69`) olan öteki 6–8. seviye büyülere dokunulmadı.
+    const hedefli = hedefSorOn(state) && (hedefIster(w) || nisanIster(w));
+    const wc: CastCommand = { ...cmd, spellName: w.name, choice: undefined, slotLevel: undefined, ...(hedefli && !cmd.targetId && cmd.targetIds?.[0] ? { targetId: cmd.targetIds[0] } : {}) };
+    const r = executeCastOver(st, caster, wc, rng);
     if (!r.ok) return r;
-    return finish(state, [...slot.events, { type: 'spell_cast', actorId: actor0.id, targetId: null, label: 'Wish', slotLevel: 9, note: `Wish → ${w.name}` }, ...r.events]);
+    const etki = hedefli && !wasCountered(r.events) ? after69(st, r.state, yapimYeri(st, caster, w, wc), w, r.events, { ...(wc.targetId ? { id: wc.targetId } : {}), ...(wc.targetHex ? { hex: wc.targetHex } : {}) }, rng) : null;
+    return finish(state, [...slot.events, { type: 'spell_cast', actorId: actor0.id, targetId: null, label: 'Wish', slotLevel: 9, note: `Wish → ${w.name}` }, ...(etki ?? r.events)]);
   }
   // Kuyruk 19 (SRD sihirli eşyalar): yüklü eşyadan (değnek, asa) yapılan büyü eşyanın DC'si ve saldırı bonusuyla.
   const res = actor0.freeSpells?.[cmd.spellName];
@@ -522,7 +539,7 @@ function executeCastOnce(state: BattleState, actor0: Combatant, cmd0: CastComman
   // sonrası kancalar (6.–9. seviye etkileri, şarj, Potent Spellcasting, Free Casting) çalışmaz. 82 ve altı aynen.
   if (wasCountered(r0.events)) return r0;
   // Kuyruk 19 (görev 3): 6.–9. seviye büyü kancaları (Power Word, Mass Heal, Chain Lightning, Globe…).
-  const ev69 = sp0 ? after69(state, r0.state, actor00, sp0, r0.events, { ...(cmd.targetId ? { id: cmd.targetId } : {}), ...(cmd.targetHex ? { hex: cmd.targetHex } : {}), ...(cmd.choice ? { choice: cmd.choice } : {}), ...(cmd.targetIds?.length ? { ids: cmd.targetIds } : {}) }, rng) : null;
+  const ev69 = sp0 ? after69(state, r0.state, yapimYeri(state, actor00, sp0, cmd), sp0, r0.events, { ...(cmd.targetId ? { id: cmd.targetId } : {}), ...(cmd.targetHex ? { hex: cmd.targetHex } : {}), ...(cmd.choice ? { choice: cmd.choice } : {}), ...(cmd.targetIds?.length ? { ids: cmd.targetIds } : {}) }, rng) : null;
   const r1 = ev69 ? finish(state, ev69) : r0;
   if (!r1.ok) return r1;
   // Kuyruk 19 (Thief 13 Use Magic Device; featuresK19): şarjlı eşyadan büyüde 1d6 = 6 ise şarj harcanmaz.
@@ -877,6 +894,10 @@ function castSpell(state: BattleState, actor: Combatant, cmd: CastCommand, spell
     const want = spell.mechanics.castRangeFt;
     if (want !== undefined && want !== spell.rangeFt) return castSpell(state, actor, cmd, { ...spell, rangeFt: want }, rng, repeat);
   }
+  // Görev HEDEF-SOR (187+): Power Word Stun/Kill/Heal, Prismatic Spray ve Reverse Gravity hedefsiz, nişansız ya da menzil dışına yapılamaz
+  // (yuva harcanmadan, Slow zarından önce). Hazırla ve Wish de buradan geçer.
+  const hedefsiz = hedefSorProblem(state, actor, spell, cmd);
+  if (hedefsiz) return fail(hedefsiz);
   // Kuyruk A8 (sürüm 37, Slow): yavaşlatılmış büyücünün somatik (S) bileşenli büyüsü %25 (d4 = 1) başarısız; slot harcanır.
   if (!repeat && ruleVersion(state) >= 37 && actor.effects?.some((e) => e.slowed) && somaticOf(spell)) {
     const d = rollDie(4, rollTag(rng, { by: actor.id, kind: 'check' }));
@@ -1003,7 +1024,9 @@ function castSpell(state: BattleState, actor: Combatant, cmd: CastCommand, spell
   if (m.kind === 'utility' || !target) {
     events.push({
       type: 'spell_cast', actorId: actor.id, targetId: null, label: spell.name, slotLevel,
-      note: m.offCombat ? `Savaş dışı, Game Master'a not: ${m.gmNote ?? spell.text}` : `Etki elle uygulanır: ${spell.text}`,
+      // HEDEF-SOR (187+): hedefi ya da nişanı zorunlu büyünün etkisi kendiliğinden işler (`after69`), not yazılmaz.
+      note: hedefSorOn(state) && (hedefIster(spell) || nisanIster(spell)) ? ''
+        : m.offCombat ? `Savaş dışı, Game Master'a not: ${m.gmNote ?? spell.text}` : `Etki elle uygulanır: ${spell.text}`,
     });
     return finish(state, events);
   }

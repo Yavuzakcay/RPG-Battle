@@ -70,11 +70,13 @@ M = {
   'Mirage Arcane': (off('Arazi yanılsaması (10 gün)'), None),
   'Plane Shift': ({'kind': 'effect', 'spellAttack': True, 'save': 'cha', 'effect': {'targets': 1, 'side': 'enemy', 'rounds': 1e9, 'banished': True, 'grants': ['Incapacitated'], 'icon': '🌀'},
                    'approx': 'İstemsiz hedef: melee büyü saldırısı + CHA save; başka düzleme gider (savaş boyunca sürgün)'}, None),
-  'Prismatic Spray': ({'kind': 'utility', 'save': 'dex', 'prismatic': True, 'aimHex': True}, None),
+  'Prismatic Spray': ({'kind': 'utility', 'save': 'dex', 'prismatic': True, 'aimHex': True,
+                       'aimArea': {'shape': 'cone', 'sizeFt': 60, 'origin': 'self', 'targets': 'all'}}, None),
   'Project Image': (off('Uzak yerde suret (1 gün)'), None),
   'Regenerate': ({'kind': 'heal', 'damage': '4d8+15', 'regen': 1}, None),
   'Resurrection': ({'kind': 'revive', 'revive': 'raise', 'offCombat': True, 'gmNote': 'Bir yüzyıla kadar ölü yaratığı diriltir (1 saat)'}, None),
-  'Reverse Gravity': ({'kind': 'utility', 'save': 'dex', 'reverseGravity': True, 'fallFt': 100, 'aimHex': True}, None),
+  'Reverse Gravity': ({'kind': 'utility', 'save': 'dex', 'reverseGravity': True, 'fallFt': 100, 'aimHex': True,
+                       'aimArea': {'shape': 'sphere', 'sizeFt': 50, 'origin': 'point', 'targets': 'all'}}, None),
   'Sequester': (off('Nesne/istekli yaratık saklanır'), None),
   'Simulacrum': (off('Kopya yaratık (12 saat döküm)'), None),
   'Symbol': (off('Tetiklenen glif (1 dakika döküm; tuzak olarak Game Master yerleştirir)'), None),
@@ -137,7 +139,8 @@ for name, (mech, area) in M.items():
     cast = 'bonus' if ct.startswith('bonus') else 'reaction' if ct.startswith('reaction') else 'action'
     if not ct.startswith(('action', 'bonus', 'reaction')) and not mech.get('offCombat'):
         # Uzun döküm (1 dakika ve üstü): savaşta yapılamaz; savaş öncesi hazırlık (SRD: döküm süresince konsantrasyon).
-        mech = {'kind': 'utility', 'offCombat': True, 'gmNote': f"{s['castingTime']} döküm: savaştan önce yapılır", 'combatIfCast': mech}
+        # HEDEF-SOR: savaş menüsünde görünmez (`battleHidden`; Regenerate, Tsunami, Foresight, Imprisonment).
+        mech = {'kind': 'utility', 'offCombat': True, 'battleHidden': True, 'gmNote': f"{s['castingTime']} döküm: savaştan önce yapılır", 'combatIfCast': mech}
     sid = s['id']
     rec = {'id': sid, 'name': name, 'srd': f'spells:{sid}', 'level': s['level'], 'castingTime': cast,
            'classes': [CLS[c] for c in s['classes'] if c in CLS], 'rangeFt': rng(s),

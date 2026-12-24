@@ -2,6 +2,24 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## HEDEF-SOR: hedefsiz boşa giden büyüler (2026-12-24; kural sürümü 187, kayıt sürümü aynı)
+
+- **Hata:** Power Word Stun, Kill ve Heal savaş menüsünde hedef, Prismatic Spray ve Reverse Gravity nişan sormuyordu. Büyü yapılmış sayılıyor, 7–9. seviye yuva gidiyor, etki olmuyordu. Motor da verilen hedefin menzilini, görüşünü ve ölü olup olmadığını denetlemiyordu.
+- **Menü (kullanıcı kararı):** Power Word'ler öteki hedefli büyüler gibi yaratık seçtirir, dosta Stun/Kill ve düşmana Heal onay ister. Prismatic Spray yön, Reverse Gravity nokta seçtirir (var olan alan nişanı). Ayrım verideki `needsTarget` ve `aimHex` alanlarından; nişanın alanı yeni `aimArea` alanında (60 ft koni, 50 ft yarıçap). Menü değişikliği eski sürümlü kayıtlı savaşta da geçerli, motoru değiştirmez.
+- **Motor (187+), kullanıcı kararı:** hedefsiz ya da nişansız komut reddedilir, yuva ve eylem harcanmaz, Counterspell sorulmaz. Tek ortak denetim `src/battle/hedefSor.ts`: Power Word'de 60 ft, görüş ve ölü olmama; Heal kendine ve 0 HP'deki, ölmemiş dosta da; Reverse Gravity'de 100 ft. Distant Spell menzili iki katına çıkarır. HAZIRLA-HEDEF'in `sozHedefi`si bu denetime taşındı. 186 ve altı aynen.
+- **Hazırla (187+):** tutulan Prismatic Spray ve Reverse Gravity artık hedef sorar; büyü seçilen yaratığa doğru (koni) ya da onun üstüne (nokta) salınır. Sıra ve öneri 186'nın zararlı büyü kuralıyla: kendi tarafına değen seçim önerilmez.
+- **Wish (187+):** kopyalanan Power Word Stun, Prismatic Spray ve Reverse Gravity aynı denetimden geçer ve etkisi işler. Önceden doğru hedefle bile boşa gidiyordu: Wish yolu bu büyülerin etkisini hiç çalıştırmıyordu. Wish seçicisi hedefleri artık seçilen büyüye göre gösterir.
+- **Yapay zekâ:** Power Word'ü yalnız menzilindeki, gördüğü hedefe yapar; yaklaşma davranışı eklenmedi (kullanıcı kararı). Prismatic Spray de konisine girmeyen hedefe yapılamaz (Ak ve Altın Malek bu büyüyü kullanıyor).
+- **Günlük:** bu beş büyüde "Etki elle uygulanır" notu yazılmaz (187+); etki kendiliğinden işliyor.
+- **Yorumlar ⚠:**
+  - Stun ve Kill büyücünün kendisine yapılamaz (öteki hedefli zararlı büyüler gibi; Hazırla'da da böyleydi).
+  - Hedef olarak yaratık verilen nişanda (Hazırla, Wish, yapay zekâ) o yaratık alanda değilse komut reddedilir.
+  - Gaze of Two Minds'ta koni bağlı dostun yerinden geçerliyse etkisi de oradan çıkar.
+- **Regenerate, Tsunami, Foresight, Imprisonment (kullanıcı kararı):** savaş menüsünden çıktı. SRD'de dökümleri 1 dakika; menüden yapılınca yuva harcayıp yalnız "savaş dışı" notu yazıyorlardı. Veride `battleHidden`, üretici `scripts/k19-buyu-69.py` aynı. Bu değişiklik kural sürümüne bağlı değil, yalnız menü listesi: motor komutu eskisi gibi kabul eder, Hazırla listesi ve yapay zekâ bu dördünü zaten kullanmıyordu.
+- **Sonraya kaldı (kullanıcı kararı):** Wish ile kopyalanan öteki 6–8. seviye büyülerin ana etkisi işliyor ama ek etkisi eksik. Görülenler: Harm azami canı düşürmüyor, Heal durumu kaldırmıyor, Chain Lightning sıçramıyor. Öteki büyüler tek tek denenmedi.
+- **Kilit testi:** `src/ui/hedefSorKilit.test.ts` bütün büyüleri tarar. Menünün sormadan yaptığı (`hemenYapilir`, menü de aynı işlevi okur) bir büyü yuva harcayıp etkisiz kalırsa kırmızı yanar; bilinen istisna yok.
+- **Denge:** ölçülmedi; Malek formlarının gücü değişebilir, MALEK-OLCUM'da ölçülecek (`harita/belgeler/DENGE.md`). İlk bakışta 9 Malek savaşında 186 ve 187'nin kararları aynı çıktı.
+
 ## SAGLAMLIK PR-2: kayıt güvenliği (2026-12-24; kural, kayıt ve oda protokolü sürümü aynı)
 
 - **Neden:** tek bozuk karakter bütün ekranı çökertiyordu (eski derlemede denendi: "Bir şeyler ters gitti"), okunamayan listenin üstüne boş liste yazılıyordu, depo dolunca kayıt sessizce kayboluyordu, savaş yalnız tur bitince yazıldığı için telefonda arkaya alınan sayfa turun ortasını kaybediyordu.

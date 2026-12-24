@@ -128,7 +128,7 @@ import {
 } from './ui/mapView';
 import {
   areaActCommand, areaActExtras, areaActPreview, areaActSpec, areaExcludable, areaFreeShape, areaPathRules, areaPointCount, areaWallPath, areaAttacksOf, attackTargets, bubbleAt, directionAims, effectTargets, hasSlotFor, onceFree, isSpellChoice, radialLayout,
-  featureTeleportHexes, offCombatOnly, slotChoices, spellLightFt, spellMenu, spellTargets, summonHexes, teleportTargets, waterChoices, type AreaAct, type Box, type Point,
+  featureTeleportHexes, hemenYapilir, offCombatOnly, slotChoices, spellLightFt, spellMenu, spellTargets, summonHexes, teleportTargets, waterChoices, type AreaAct, type Box, type Point,
 } from './ui/hud';
 import { attackLabel } from './ui/attackLabel';
 import { SECENEK_ADI } from './battle/girdapSurum';
@@ -1478,7 +1478,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
     if (!active) return new Set<string>();
     if (mode === 'attack') return new Set(attackTargets(state, actorId));
     if (mode === 'spell' && spell) return new Set(spellTargets(viewState, actorId, spell.name, mmPick));
-    if (mode === 'effect' && spell) return new Set(effectTargets(state, actorId, spell));
+    if (mode === 'effect' && spell) return new Set(effectTargets(state, actorId, spell, (spell.mechanics as { wish?: boolean }).wish ? choicePick : null));
     if (mode === 'shove') {
       // İtilebilecek bitişik hedefler (motorda zarsız denenerek: yere düşürme her zaman denenebilir).
       return new Set(Object.values(state.combatants)
@@ -1545,7 +1545,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
     }
     return new Set<string>();
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [state, active, actorId, mode, spell, featureKey, mmPick, viewState]);
+  }, [state, active, actorId, mode, spell, featureKey, mmPick, viewState, choicePick]);
   // Kuyruk 19 (madde 27): ölü ya da kaybolmuş düşman hiçbir kipte hedef işareti (kırmızı hüzme) almaz; motor bir komutu
   // kabul etse de (itme, yan el…). Dostlar dokunulmaz (Revivify ölü dosta).
   const glowing = useMemo(() => new Set([...glowingRaw].filter((id) => {
@@ -1968,7 +1968,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
     if (mode === 'erupt' && c.pos) { run({ type: 'map_trigger', rule: 'eruption', at: c.pos }); return; }
     // Kendine: iyileştirme havuzu ve koruma büyüsü (Shield of Faith) kendine de yapılır.
     if (c.id === actorId && mode === 'feature' && glowing.has(c.id) && actor) { featureGo(actor, c); return; }
-    if (c.id === actorId && mode === 'spell' && spell && actor && (spell.mechanics.ward || spell.mechanics.kind === 'heal')) {
+    if (c.id === actorId && mode === 'spell' && spell && actor && (spell.mechanics.ward || spell.mechanics.kind === 'heal' || spell.mechanics.powerWord === 'heal')) {
       run({ type: 'cast_spell', actorId, spellName: spell.name, targetId: actorId, ...slotFields(slotPick) }); return;
     }
     // Etki büyüsü: hedef seçimi açılıp kapanır (kendisi de seçilebilir), en çok hedef sayısı kadar.
@@ -3426,9 +3426,10 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                   return (
                     <button key={sp.name} data-buyu={sp.id} className={barred ? 'barred' : undefined} disabled={!slot || why !== null || barred !== null} onClick={() => {
                       if (barred) return;
+                      if (hemenYapilir(state, sp, kind)) run({ type: 'cast_spell', actorId, spellName: sp.name });
                       // Kuyruk 19: Telekinesis iki adımda (hedef, sonra varış altıgeni ya da havaya kaldır).
-                      if (kind === 'area' && sp.mechanics.telekinesis && state.kuralSurumu !== undefined && state.kuralSurumu >= 16) { setSpell(sp); setTkTarget(null); setTkRepeat(false); setMode('tk'); }
-                      else if (kind === 'area') { setSpell(sp); setAreaAct({ kind: 'spell', spell: { ...sp, area: spellAreaAt(state, sp) } }); setAimHex(null); setAimPts([]); setMode('aim'); }
+                      else if (kind === 'area' && sp.mechanics.telekinesis && state.kuralSurumu !== undefined && state.kuralSurumu >= 16) { setSpell(sp); setTkTarget(null); setTkRepeat(false); setMode('tk'); }
+                      else if (kind === 'area') { setSpell(sp); setAreaAct({ kind: 'spell', spell: { ...sp, area: sp.mechanics.aimArea ?? spellAreaAt(state, sp) } }); setAimHex(null); setAimPts([]); setMode('aim'); }
                       // Kuyruk K65c (sürüm 49): panelli duvarlar ortak alan seçicisinde (düz, yay, halka, serbest panel yolu).
                       else if (kind === 'target' && sp.area && mechanicsAt(state, sp).pathRules) { setSpell(sp); setAreaAct({ kind: 'spell', spell: sp }); setAimHex(null); setAimPts([]); setWallShape('path'); setMode('aim'); }
                       // Kuyruk K67b (sürüm 51): Dancing Lights ortak alan seçicisinde (dört ışık / birleşik biçim).
@@ -3465,7 +3466,6 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                         setSpell({ ...sp, mechanics: { ...sp.mechanics, effect: { targets: 1, side: 'any', choices: list } } } as typeof sp);
                         setPicked([]); setChoicePick(list[0] ?? null); setMode('effect');
                       }
-                      else run({ type: 'cast_spell', actorId, spellName: sp.name });
                     }}>
                       <span>{sp.name}{sp.castingTime === 'bonus' && <i className="cost-badge" title={N.fast}>{N.fastMark}</i>}<SpellComps spell={sp} compact silenced={barred === 'silence'} /></span>
                       <small title={why ?? sigmayanNote(state, sp) ?? undefined}>{sigmayanNote(state, sp) && !barred ? <>{B.spellNote.gmNote} · </> : null}{barred ? B.spellNote.barred[barred] : <>{onceFree(actor, sp) && slot && !why ? `${B.spellNote.onceFree} · ` : ''}{!slot ? B.spellNote.noSlot : why ? loc(why) : sp.castingTime === 'reaction' ? B.spellNote.reaction : kind === 'area' ? (freeShapeOf(state, sp) ? B.k65.note(freeShapeOf(state, sp)?.maxHexes ?? 0) : B.spellNote.area(sp.area?.sizeFt ?? 0)) : mechanicsAt(state, sp).offCombat ? B.spellNote.offCombat : kind === 'self' ? B.spellNote.self : kind === 'summon' ? t().summons.spellNote(sp.rangeFt) : B.spellNote.range(sp.rangeFt)}{((lf) => (lf ? ` · ${B.k67.light(lf.bright, lf.dim)}` : ''))(spellLightFt(state, sp))}</>}</small>

@@ -6,6 +6,8 @@
  */
 import { sarjBekler } from '../battle/nefesKip';
 import { needsWilling } from '../battle/crossSide';
+import { hedefIster, nisanIster, sozHedefProblem } from '../battle/hedefSor';
+import { unseenTargetProblem } from '../battle/seenTargets';
 import { nesneOn } from '../battle/nesneSurum';
 import { objectWeightLb, weightClassOf } from '../battle/nesneAgirlik';
 import { climbOn, surfaceAt } from '../battle/climbing';
@@ -144,7 +146,8 @@ export interface AttackChoice {
 
 /** Tek hedefli büyü mü (alan büyüleri haritada hedef altıgen ister). */
 export function isAreaSpell(spell: Spell): boolean {
-  return spell.area !== undefined && (spell.mechanics.kind === 'save' || spell.mechanics.kind === 'sleep');
+  // Görev HEDEF-SOR: Prismatic Spray ve Reverse Gravity (`aimHex`; alanı `aimArea`).
+  return nisanIster(spell) || spell.area !== undefined && (spell.mechanics.kind === 'save' || spell.mechanics.kind === 'sleep');
 }
 
 function previewText(state: BattleState, actor: Combatant, target: Combatant, reach: Reach): { ok: boolean; text: string } {
@@ -210,14 +213,17 @@ export function attackChoices(state: BattleState, actorId: string, targetId: str
   }
   for (const name of actor.spellNames) {
     const spell = spells.find((s) => s.name === name);
-    if (!spell || spell.mechanics.kind === 'utility' || isAreaSpell(spell)) continue;
+    // Görev HEDEF-SOR: Power Word Stun, Kill ve Heal (`needsTarget`) `utility` olsa da hedefli.
+    if (!spell || (spell.mechanics.kind === 'utility' && !hedefIster(spell)) || isAreaSpell(spell)) continue;
     if (spell.mechanics.kind === 'buff' && !spell.mechanics.ward) continue;
     // İyileştirme ve koruma (Shield of Faith) dostlara, diğerleri düşmanlara.
-    const friendly = spell.mechanics.kind === 'heal' || spell.mechanics.kind === 'buff';
+    const friendly = spell.mechanics.kind === 'heal' || spell.mechanics.kind === 'buff' || spell.mechanics.powerWord === 'heal';
     // Görev B5: büyü kaldırma (Dispel Magic, Remove Curse) iki tarafa da. Görev OYUNCU-HEDEF-DOST: karşı taraf da (onaylı,
     // `crossSide`); "willing creature" isteyen büyüler hariç (`data/dost-hedef.json`).
     const crossing = spell.mechanics.kind !== 'dispel' && (friendly ? !sameSide : sameSide);
     if (crossing && needsWilling(spell.name)) continue;
+    const engel = hedefIster(spell) ? sozHedefProblem(state, actor, target, spell) ?? unseenTargetProblem(state, actor, spell, { targetId }) : null;
+    if (engel) { out.push({ id: `s-${name}`, label: spell.name, command: null, detail: engel }); continue; }
     add(`s-${name}`, spell.name, spellReach(spell, actor), { type: 'cast_spell', actorId, spellName: name, targetId, ...(crossing ? { crossSide: true as const } : {}) },
       crossing ? (friendly ? 'foe' : 'ally') : undefined);
   }

@@ -36,7 +36,8 @@ import { canReact, feetBetween, reactionUsed } from './reactions';
 import { registerAfterAttack } from './reactionHooks';
 import { readyOn } from './readySurum';
 import { hazirla186On } from './hazirla186Surum';
-import { dusendeIsler, dusenDost, hedefIster, hedefSec, kendiTarafaDegen, OLCUM, sozHedefi, type Secim } from './hazirlaHedef';
+import { dusendeIsler, dusenDost, hedefSec, kendiTarafaDegen, OLCUM, type Secim } from './hazirlaHedef';
+import { hedefIster, sozHedefProblem } from './hedefSor';
 import { applyEvents } from './reduce';
 import { spendSlot } from './slots';
 import { registerAfterStep, registerCommandEnd, registerTurnStart } from './turnHooks';
@@ -262,7 +263,7 @@ function spellChoices(state: BattleState, c: Combatant, sourceId: string): { cho
   const dusen = v186 && !!sp && dusendeIsler(state, sp);
   const soz = v186 && !!sp && hedefIster(sp);
   const cands = [...(soz ? [] : ['-']), ...Object.values(state.combatants)
-    .filter((t) => t.pos && (t.hp > 0 || (dusen && dusenDost(t, c))) && !t.summon?.gone && !t.offFloor && (!soz || sozHedefi(state, c, t, sp))).map((t) => t.id)];
+    .filter((t) => t.pos && (t.hp > 0 || (dusen && dusenDost(t, c))) && !t.summon?.gone && !t.offFloor && (!soz || !sozHedefProblem(state, c, t, sp))).map((t) => t.id)];
   const out: Array<Secim & { degen: number }> = [];
   const sim = withHeldSlot(state, c);
   for (const id of cands) {
