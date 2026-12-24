@@ -23,6 +23,7 @@ import { beadDice, beadsOf, touchableBeads } from './battle/bead';
 import { isBuried, quakeForecast } from './battle/quake';
 import { imzaHex as imzaHex0, imzaTargeted as imzaTargeted0 } from './battle/imza';
 import type { UsableFeature } from './battle/types';
+import type { Rng } from './rules/dice';
 
 /** Görev P0: hedef/altıgen isteyen özellik (imza ya da ek paket düğmesi). */
 const featTargeted = (f: UsableFeature): boolean => imzaTargeted0(f.key) || (f.effect.kind === 'paket' && !!f.effect.target);
@@ -154,8 +155,9 @@ import { activeTool, hexOwner, openGoalTool, toolbarShown, type ActiveTool, type
 import { hasSavedBattle, loadBattle, saveBattle } from './app/battleSave';
 import { ThemeButton } from './ui/theme';
 import { battleSummary } from './app/setup';
-import { autoplayEnemyTurns, autoplayPartyTurn, autoplaySummonTurn, uzakTurAdimi, type UzakTur } from './ui/autoplay';
-import { isit } from './ui/yzIsitma';
+import { cagriTuru, dusmanTurlari, partiTuru, uzakTurAdimi, type TurAkisi, type UzakTur } from './ui/autoplay';
+import { kararVer } from './ui/kararVer';
+import { yzKararci, type YzKararci } from './ui/yzKarar';
 import { shiftHexes } from './battle/shift';
 import { brutalOptions, brutalReady, type BrutalBlow } from './battle/brutal';
 import { steedActions } from './battle/steed';
@@ -713,13 +715,13 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
   const uzakBitti = (hata: string | null) => { const k = aktifUzak.current; if (!k) return; aktifUzak.current = null; kopru.current?.sonuc(k, hata); };
   const dice = useDiceFlow<Session>(session.state.diceMode ?? 'auto', isPlayer, (s) => { uzakBitti(s.error); setSession(s); }, Math.random, decider, odaId ? remoteAsker : null);
   useEffect(() => {
-    if (!uzakKuyruk.length || dice.pending || dice.reaction || aktifUzak.current) return;
+    if (!uzakKuyruk.length || dice.pending || dice.reaction || dice.dusunuyor || aktifUzak.current) return;
     const [k, ...kalan] = uzakKuyruk as [UzakKomut, ...UzakKomut[]];
     setUzakKuyruk(kalan);
     aktifUzak.current = k;
     dice.play((rng) => dispatch(session, k.cmd, rng, k.ctx));
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [uzakKuyruk, dice.pending, dice.reaction, session]);
+  }, [uzakKuyruk, dice.pending, dice.reaction, dice.dusunuyor, session]);
   // Görev ODA-2: oyuncu cihazı. Kendi karakteri savaştaysa dokunma açık; komutlar host'a gider (`setDispatchSink`), durum
   // host'un olaylarıyla değişir. Host'un zar/tepki istemleri bu cihazda sorulur (oyuncunun kendi tepki ayarıyla).
   const watchCtl = !!props.watch?.control?.();
@@ -1107,8 +1109,24 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
   const oynadi = useRef(false);
   const oynuyor = enemyRun > 0;
   if (oynuyor) oynadi.current = true;
+  // Görev YZ-ARKA-PLAN: kararlar arka plan işçisinde hesaplanır, ekran donmaz (işçi yoksa eskisi gibi burada). İzleyen cihazda kurulmaz.
+  const yz = useRef<YzKararci | null>(null);
+  useEffect(() => {
+    if (!active || watch) return undefined;
+    const k = yz.current = yzKararci();
+    return () => { k.kapat(); yz.current = null; };
+  }, [active, !watch]);
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  useEffect(() => (active && !oynuyor && !watch && !oynadi.current ? isit(state) : undefined), [active, oynuyor, !watch]);
+  useEffect(() => (active && !oynuyor && !watch && !oynadi.current ? yz.current?.isit(state) : undefined), [active, oynuyor, !watch]);
+  // Sıra düşmana geçince ilk kararı önceden hesaplanır (önceki turun zar animasyonu sürerken, "Düşmanı oynat"a basılmadan).
+  const dusmanSirasi = active && !watch && actor?.side === 'enemies' ? `${state.round}:${state.turnIndex}:${actor.id}` : null;
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  useEffect(() => { if (dusmanSirasi) yz.current?.onKarar({ state, dusman: true }); }, [dusmanSirasi]);
+  /** Yapay zekâ turu: kararlar arka planda, zarlar her zamanki defterden; bu arada oturum değişirse tur bırakılır. */
+  const oturumRef = useRef(session);
+  oturumRef.current = session;
+  const yzOyna = (tur: (rng: Rng) => TurAkisi, birak?: () => void) =>
+    dice.playTur(tur, { karar: (i) => yz.current?.karar(i) ?? kararVer(i), gecerli: () => oturumRef.current === session, ...(birak ? { birak } : {}) });
   // Görev ODA-4: çevrimiçi odada bağlantısı kopan oyuncunun sırası. Game Master karar verir (bekle / yapay zekâ oynasın /
   // GM oynasın / turu atla); "yapay zekâ" kararında tur `autoplayPartyTurn` ile oynanır (oyuncu dönünce sıradaki turdan
   // itibaren kontrol ona geçer: host kararı sıra geçince kaldırır).
@@ -1118,12 +1136,12 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
   const yzSirasi = !!kopuk && kopru.current?.yz(actor?.ownerId) === true;
   const yzDenenen = useRef<BattleState | null>(null);
   useEffect(() => {
-    if (!yzSirasi || dice.pending || dice.reaction || aktifUzak.current || yzDenenen.current === session.state) return;
+    if (!yzSirasi || dice.pending || dice.reaction || dice.dusunuyor || aktifUzak.current || yzDenenen.current === session.state) return;
     yzDenenen.current = session.state;
-    const timer = window.setTimeout(() => dice.play((rng) => autoplayPartyTurn(session, rng)), 0);
+    const timer = window.setTimeout(() => yzOyna((rng) => partiTuru(session, rng), () => { yzDenenen.current = null; }), 0);
     return () => window.clearTimeout(timer);
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [yzSirasi, session, dice.pending, dice.reaction]);
+  }, [yzSirasi, session, dice.pending, dice.reaction, dice.dusunuyor]);
   // Görev YOLDAS-SAVAS: oyuncu cihazında "Yapay zekâ oynasın" (çağrı, yoldaş): komutlar host'a tek tek gider.
   const [uzakYz, setUzakYz] = useState<UzakTur | null>(null);
   useEffect(() => {
@@ -1147,17 +1165,17 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
     </div>
   ) : null;
   useEffect(() => {
-    if (!enemyRun || dice.pending || dice.reaction) return;
+    if (!enemyRun || dice.pending || dice.reaction || dice.dusunuyor) return;
     if (!active || actor?.side !== 'enemies') { setEnemyRun(0); return; }
-    const timer = window.setTimeout(() => dice.play((rng) => {
-      const next = autoplayEnemyTurns(session, rng, 1);
+    const timer = window.setTimeout(() => yzOyna(function* (rng) {
+      const next = yield* dusmanTurlari(session, rng, 1);
       // Tur ilerlemediyse (hata) zincir durur.
       if (next.state === session.state) setEnemyRun(0);
       return next;
     }), 0);
     return () => window.clearTimeout(timer);
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [enemyRun, session, dice.pending, dice.reaction]);
+  }, [enemyRun, session, dice.pending, dice.reaction, dice.dusunuyor]);
 
   // Yeni günlük satırları ve hatalar kısa süre toast olarak görünür.
   useEffect(() => {
@@ -4005,10 +4023,10 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
           })()}
 {inPt(<>
           {active && actor?.side === 'enemies' && (
-            <button className="hud-btn enemy-play" onClick={() => setEnemyRun((n) => n + 1)}>{B.enemyPlay}</button>
+            <button className="hud-btn enemy-play" aria-busy={dice.dusunuyor} onClick={() => setEnemyRun((n) => n + 1)}>{dice.dusunuyor ? B.enemyThinking : B.enemyPlay}</button>
           )}
           {active && actor?.side === 'party' && (actor.summon || actor.yoldas) && (
-            <button className="hud-btn enemy-play" disabled={!!uzakYz} onClick={() => { if (watchCtl) setUzakYz({ id: actor.id, adim: 0, gonderilen: null }); else dice.play((rng) => autoplaySummonTurn(session, rng)); reset(); }}>{t().summons.autoplay}</button>
+            <button className="hud-btn enemy-play" disabled={!!uzakYz} onClick={() => { if (watchCtl) setUzakYz({ id: actor.id, adim: 0, gonderilen: null }); else yzOyna((rng) => cagriTuru(session, rng)); reset(); }}>{t().summons.autoplay}</button>
           )}
           </>, ptBar)}
 
