@@ -13,6 +13,21 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **⚠ Açık konu (`DENGE.md`; kullanıcı kararıyla şimdi düzeltilmedi):** Mezar Labirenti'nde partinin yapay zekâsı bekleyen düşmana yetişemiyor, iki yol arasında gidip geliyor. Cuggul kuralından değil.
 - **Üretici düzeltmesi:** `npm run dd-gorsel` canavarları iki kez sayıyor ve Dungeondex'te gizli iki varyantı ekliyordu; kimlik artık tekil.
 - **Doğrulama:** typecheck, dokunulan alanların testleri (567), build (ana parça 486,91 kB / 500). check:harita ve check:ses atlandı (ilgisiz). Tam `npm test` çalıştırılmadı.
+## FUZYON-KOSULLU-HASAR: üç füzyon kartında koşullu hasar yazar (2026-12-24; yalnız metin, kural ve kayıt sürümü değişmedi)
+
+- **Eksik:** motor bu üç saldırıda koşul tutunca hasar zarını değiştiriyordu, kartın hasar satırı yazmıyordu: Sky Jackal Beak (hedef Bloodied ise 1d8 + 2), Reachhorse Ram (20+ ft hücumda 2d8 + 2), Hornfang Ram (20+ ft hücumda 1d4).
+- **Düzeltme:** `scripts/fuzyon-canavarlar.ts` koşullu hasarı (`riders.replace`) TR ve EN açıklamaya ve kaydın `damage` metnine yazar. Zar motorun okuduğu kayıttan gelir, metinde elle sayı yok. Metni olmayan yeni koşulda üretici uyarır, test kırmızı yanar (`src/battle/fuzyonGostermelik.test.ts`).
+- **Veri:** yalnız 9 metin satırı değişti; diğer füzyonların hücum eki kartta zaten yazıyordu.
+- **Doğrulama:** typecheck, ilgili 12 test dosyası (125 test), build (ana parça 486,82 kB / 500); üç kart tarayıcıda TR ve EN açıldı. `check:harita` ve `check:ses` atlandı (ilgisiz).
+
+## ATALET-AYAR: Atalet'in can eki −165 → −25 (2026-12-24; yalnız ayar, kural ve kayıt sürümü değişmedi)
+
+- **Neden:** 178'de üst üste biriken buz duvarı düzeldi, bitmeyen savaş 14'ten 1'e indi, ama parti hâlâ %24 kazanıyordu (hedef %5–15).
+- **Ayar:** kullanıcı kararıyla yalnız can eki, en çok iki deneme. −100 ile %18, −25 ile **%10**; veride −25 kaldı (`data/kagit-dusmanlar.json`). Seviye (11) ve refakatçiler aynı.
+- **Ölçüm** (`harita/belgeler/DENGE.md`): 100 savaş, Normal, kural sürümü 178. 179'da tekrarlanan 30 savaş birebir aynı.
+- **Doğrulama:** typecheck ve build temiz; Mahşer, kâğıt boss ve sürüm testleri geçti. `check:harita` ve `check:ses` atlandı (ilgisiz).
+- **Ölçülmeyen:** Kolay satırı ve karar süresi.
+
 ## HARIS-ESYA: Haris'in dört eşyası ve Use Magic Device (2026-12-24; kural sürümü 180, kayıt sürümü 44 aynı)
 
 - **Kullanıcı kararı:** Haris dört eşya takar ve dördüne de uyumludur: Gambler's Edge Ring, Shadowstep Cloak, Helm of Teleportation, Stone of Good Luck. Yapay zekâ dördünü de savaşta kullanır.
