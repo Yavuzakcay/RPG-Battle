@@ -3286,7 +3286,10 @@
     "derinlikler-mezar-labirenti",
     "derinlikler-mantar-magarasi",
     "orman-heykel-magarasi",
-    "yeralti-nehri"
+    "yeralti-nehri",
+    "malek-kizil",
+    "malek-kara",
+    "malek-yesim"
    ]
   },
   "silkbat": {
@@ -3302,7 +3305,8 @@
     "derinlikler-mezar-labirenti",
     "derinlikler-mantar-magarasi",
     "orman-heykel-magarasi",
-    "yeralti-nehri"
+    "yeralti-nehri",
+    "malek-yesim"
    ]
   },
   "horned-tyrant": {
@@ -3465,6 +3469,7 @@
     "yeralti-nehri",
     "orman-aciklik",
     "derinlikler-buyuk-magara",
+    "malek-yesim",
     "col",
     "duz-zemin",
     "col-gemi-enkazi",
@@ -3600,6 +3605,7 @@
     "derinlikler-mezar-labirenti",
     "derinlikler-mantar-magarasi",
     "yeralti-nehri",
+    "malek-yesim",
     "duz-zemin",
     "dag",
     "buzul-kamp",
@@ -3834,6 +3840,7 @@
     "orman-heykel-golu",
     "orman-heykel-magarasi",
     "yeralti-nehri",
+    "malek-yesim",
     "orman",
     "orman-yolu"
    ]

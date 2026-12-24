@@ -425,7 +425,7 @@ export const TR_EXTRA = {
     map: 'Harita', variant: 'Varyant', darkness: 'Karanlık', objective: 'Masumları koru',
     mapGroups: { classic: 'Klasik haritalar', wide: 'Geniş haritalar', sefer: 'Volkan Serüveni' },
     // Kuyruk 21 D4: harita seçicinin bölge grupları (harita/_ortak/harita-bolgeleri.json kimlikleri).
-    regions: { bataklik: 'Bataklık', buzul: 'Buzul', col: 'Çöl', dag: 'Dağ', deniz: 'Deniz', kale: 'Kale', orman: 'Orman', sehir: 'Şehir', yeralti: 'Yeraltı', volkan: 'Volkan', derinlikler: 'Derinlikler', yerlesim: 'Yerleşimler', vitrin: 'Test ve vitrin' } as Record<string, string>,
+    regions: { bataklik: 'Bataklık', buzul: 'Buzul', col: 'Çöl', dag: 'Dağ', deniz: 'Deniz', kale: 'Kale', orman: 'Orman', sehir: 'Şehir', yeralti: 'Yeraltı', volkan: 'Volkan', derinlikler: 'Derinlikler', yerlesim: 'Yerleşimler', malek: 'Kara Malek Krateri', vitrin: 'Test ve vitrin' } as Record<string, string>,
     region: 'Bölge', day: 'Gündüz', night: 'Gece', dayNight: 'Gündüz / Gece',
     mapSize: (c: number, r: number) => `${c}×${r} altıgen; ekran bir bölümünü gösterir, kalanı kaydırılır.`,
     /** Görev H2: geniş haritaların adı ve açıklaması (veri adı yerine bu kullanılır). */
@@ -435,6 +435,13 @@ export const TR_EXTRA = {
       'col': { name: 'Çöl', desc: 'Kum tepeleri ve kayalar arasında açık arazi.' },
       'col-ejder-mezari': { name: 'Ejder Mezarı', desc: 'Dev ejderha kemiklerinin yattığı açık çöl; Gargantuan yaratıklara yer var.' },
       'orman-aciklik': { name: 'Kadim Açıklık', desc: 'Yaşlı ağaçların çevrelediği geniş orman açıklığı; Gargantuan yaratıklara yer var.' },
+      'malek-kizil': { name: 'Savaş Dökümhanesi', desc: 'Erimiş metal kanalını üç köprü aşar; motorlar ve ocak tam engel, varil ve sandıklar siper.' },
+      'malek-kara': { name: 'Çekirdek Taht', desc: 'Yanan çekirdeğin önünde yükselen taht, çevresinde yuvarlak platform; korkuluğun dışı uçurum, konsollar siper.' },
+      'malek-azurit': { name: 'Neon Arena', desc: 'Yağmur altında neonla çevrili çatı; iki yanan bacaya düşen hem düşme hem ateş hasarı alır, raflar ve jeneratörler engel, giriş soldaki yangın merdiveni.' },
+      'malek-yesim': { name: 'Yaşayan Laboratuvar', desc: 'Kökler ve kemik duvarlarla bölünmüş laboratuvar; üç asit havuzu yakar, basamaklar kozaların setine çıkar.' },
+      'malek-altin': { name: 'Şimşek Santrali', desc: 'Dev volanlar, bobinler ve kazanlar arasında geniş bir makine salonu; açık buhar kanalları yavaşlatır, tezgâh ve vagonlar siper.' },
+      'malek-ak': { name: 'Ayaz Ocağı', desc: 'Donmuş dökümhaneyi buz yarığı böler, demir köprü aşar; derin kar yavaşlatır, cam gibi buz kaydırır.' },
+      'malek-mor': { name: 'Saat Kulesi', desc: 'Dev saat kadranı baştan başa açık zemin; kenarda çarklar, masa ve gök küresi engel, kırık aynalar siper.' },
       'derinlikler-buyuk-magara': { name: 'Büyük Mağara', desc: 'Karanlık, 60 ft tavanlı geniş mağara; Gargantuan yaratıklara yer var.' },
       'dag': { name: 'Dağ', desc: 'İki plato arasında kayalık bir zirve ve yamaçları; plato önündeki kayalık geçilmez.' },
       'ada': { name: 'Ada', desc: 'İki kayalık kıyı arasında sığ su ve uzakta derin deniz.' },
@@ -520,6 +527,7 @@ export const TR_EXTRA = {
     sheetFoes: {
       title: (n: number) => `Karakter düşmanlar (${n})`,
       hint: 'Kayıtlı karakterler düşman olarak: yapay zekâ ya da Game Master oynatır, tam can ve kaynakla başlar; savaş sonu karakterin kaydına yazılmaz.',
+      ownMap: (n: string) => `Bu bossun kendi haritası var: ${n}.`, ownMapGo: 'Bu haritaya geç',
       inParty: 'partide',
       line: (label: string, cr: string) => `${label} · tahmini CR ${cr}`,
       dec: (n: string) => `${n} düşman sayısını azalt`, inc: (n: string) => `${n} düşman sayısını artır`,
@@ -1159,6 +1167,8 @@ export const TR_EXTRA = {
     initiativeSwapped: (a: string, b: string) => `${a} ile ${b} inisiyatif değiştirdi (Alert).`,
     mounted: (a: string, m: string) => `${a} ${m} üstüne bindi.`, dismounted: (a: string) => `${a} binekten indi.`, fellFromMount: (a: string) => `${a} binekten düştü.`, relentlessEndurance: 'Relentless Endurance: 1 HP ile ayakta kaldı', relentlessRage: (n: number, t: number, dc: number, ok: boolean, hp: number) => `Relentless Rage: CON ${n} → ${t} / DC ${dc}${ok ? `, ayakta (${hp} HP)` : ', başarısız'}.`,
     shiftGranted: (a: string, ft: number) => `${a} ${ft} ft fırsat saldırısı almadan kayabilir.`,
+    zeminGirdi: (ad: string) => `${ad} altıgenine girdi`,
+    zeminBitirdi: (ad: string) => `${ad} içinde turu bitirdi`,
     mapRoll: (label: string, d20: string, mode: string, total: number, dc: number, ok: boolean) => `${label} zar ${d20}${mode}, toplam ${total} / DC ${dc}: ${ok ? 'başarılı' : 'başarısız'}`,
     became: (c: string) => `${c} oldu`, wore: (c: string) => `${c} geçti`, sink: (n: number) => `batma sayacı ${n}`, stop: 'hareketi bitti', burn: (n: number) => `${n} altıgen hareket yandı`,
     toLava: (at: string) => `${at} lava döndü.`, tile: (at: string, name: string) => `${at}: ${name}.`,
@@ -1734,6 +1744,7 @@ export const TR_EXTRA = {
     hazardKind: { surface: 'Yüzey/alan', aura: 'Aura', barrier: 'Engel', fireSpread: 'Alev yayılabilir', mud: 'Çamur/batak zemini', edge: 'Dar kenar (Acrobatics kontrolü)', move: 'Hareket menzili', oa: 'Fırsat saldırısı bölgesi', threat: 'Seçili düşmanın tehdidi (yaklaşık)' } as Record<string, string>,
     concentrating: (spell: string): string => `Konsantrasyon: ${spell}`, more: (n: number): string => `+${n}`,
     bog: 'derin batak: saplanırsın', deepWater: 'ağır zırhla batılır',
+    pit: (fall: string, burn?: string): string => `düşersin: ${fall} düşme hasarı${burn ? ` + ${burn} ateş hasarı` : ''}, sonraki turun kaybolur`,
     ice: 'kaygan: DEX kurtarma zarı', stairs: 'basamak (tırmanma yok)', conveyor: (on: boolean): string => (on ? 'yürüyen merdiven: aşağı akar; yukarı adım atan bir altıgen geri kayar (uçan ve ışınlanan muaf; kol durdurur)' : 'yürüyen merdiven durdu (kol çekili): sıradan basamak'), leverState: (pulled: boolean): string => (pulled ? 'çekili' : 'çekilmemiş'), loot: (note: string) => `hazine: ${note}`, lootDefault: 'Game Master hikâyede işler',
     trap: 'Tuzak', lavaRising: 'lav yükseliyor!', dark: 'karanlık',
     /** Görev S2: altıgendeki nesne. */

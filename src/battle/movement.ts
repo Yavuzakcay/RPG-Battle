@@ -35,7 +35,7 @@ import { monsterStepEvents } from './monsterSteps';
 import { applyEvents, speedHexes } from './reduce';
 import { havaOn } from './havaSurum';
 import { havaKapali } from './hava';
-import { burnEffect, enterHexEvents, isRiskyHex, mapEnterCost, ruleOf, stuckInBog, stormNow } from './maprules';
+import { burnEffect, enterHexEvents, isRiskyHex, mapEnterCost, ruleOf, stuckInBog, stormNow, zeminOf } from './maprules';
 import { islandOf, jumpPath, jumpRisk, lavaLine, lavaOver, rollJump } from './jumprisk';
 import { auraSlows, auraStepEvents, opportunityAttacks, withPos } from './features';
 import { deepWaterBlocks, isLiquidTile, waterWalks } from './deepWater';
@@ -80,7 +80,7 @@ export const hexLabel = (o: Offset): string => `sütun ${o.col + 1}, satır ${o.
 export function terrainAt(state: BattleState, o: Offset): TerrainType {
   const map = state.map;
   const ch = map?.tiles[o.row]?.[o.col];
-  if (!map || ch === undefined || (!map.zones?.length && !map.objects?.length)) return terrainOf(ch ?? '#');
+  if (!map || ch === undefined || (!map.zones?.length && !map.objects?.length)) return zeminOf(state, ch ?? '#');
   // Görev YZ-HIZ: etkin zemin yalnız haritanın zemini, alanları, nesneleri, kural anahtarları ve sürümüne bağlı: harita başına bellek.
   let b = zeminBellek.get(map);
   if (!b || b.zones !== map.zones || b.nz !== map.zones?.length || b.objects !== map.objects || b.no !== map.objects?.length || b.surum !== state.kuralSurumu
@@ -98,7 +98,7 @@ export function terrainAt(state: BattleState, o: Offset): TerrainType {
 const zeminBellek = new WeakMap<MapState, Pick<MapState, 'zones' | 'objects'> & { nz?: number; no?: number; surum?: number; toggles: MapState['ruleToggles']; params: MapState['ruleParams'];
   hex: Array<{ ch: string; t: TerrainType } | undefined> }>();
 function terrainAtUncached(state: BattleState, o: Offset): TerrainType {
-  const t = terrainOf(state.map?.tiles[o.row]?.[o.col] ?? '#');
+  const t = zeminOf(state, state.map?.tiles[o.row]?.[o.col] ?? '#');
   // K17 G1: geçilmez büyü duvarı (Wall of Force, Wall of Stone) altıgeni engel yapar (hareket, siper, görüş/hat).
   const wall = state.map?.zones?.length ? solidWallAt(state, o) : null;
   if (wall) return { ...t, name: wall, movement: 'blocked', cover: 5, blocksSight: !transparentWallAt(state, o) };

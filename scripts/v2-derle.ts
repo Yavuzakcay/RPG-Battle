@@ -40,8 +40,9 @@ for (const v of secili) {
     const r = RAW_MAPS.find((m) => m.id === id), iz = IZGARALAR.find((x) => x.id === id);
     return r ? { raw: r, model: iz?.durum === 'onayli' ? modelOf(id) : null } : null;
   }, hariciOf(v.id));
-  // Yeni haritada "v1" boyutu yok: kaynak boyutu ızgaranınki, varyant listesi derlenmişinki (görsel yazımı için).
-  const raw = yeni(v) ? harita : RAW_MAPS.find((m) => m.id === v.v1) as RawMap;
+  // Yeni haritada "v1" boyutu yok: kaynak boyutu ızgaranınki, varyant listesi `harita` bloğununki (görsel yazımı
+  // `-v2` ekini kendi koyar; derlenmiş ad verilince `-v2-v2.webp` çıkıyordu).
+  const raw = yeni(v) ? { ...harita, variants: v.harita!.variants } as unknown as RawMap : RAW_MAPS.find((m) => m.id === v.v1) as RawMap;
   sorunlar.push(...validateMap(harita));
   const g = gecitRaporu(harita);
   sorunlar.push(...g.sorunlar);

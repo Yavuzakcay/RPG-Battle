@@ -21,7 +21,7 @@ import { GARGANTUAN_MIN_5FT, gargantuanFits } from '../rules/footprint';
 import type { Rng } from '../rules/dice';
 import { parseDice, seededRng } from '../rules/dice';
 import { costsFrom, distance, hexKey, type Offset } from '../rules/hex';
-import { enterCost, terrainOf } from '../map/terrain';
+import { enterCost, haritaZemini, terrainOf } from '../map/terrain';
 import { isRiskyHex, ruleHex, ruleOf, trapHexes } from '../battle/maprules';
 import { bodyAt, isMultiHex } from '../battle/body';
 import { swimSpeedAt } from '../battle/srdD1';
@@ -166,7 +166,7 @@ export function civilianHexProblem(mapId: string, variantId: string, mirrored: b
   const map = getMap(mapId, { variantId, mirrored, izgara: yeniIzgara() });
   const ch = map.tiles[h.row]?.[h.col];
   if (ch === undefined) return 'harita dışı';
-  const t = terrainOf(ch);
+  const t = haritaZemini(ch, () => (map.variants.find((v) => v.id === variantId) ?? map.variants[0])?.rules ?? []);
   if (t.movement === 'blocked') return `engel (${t.name})`;
   if (t.movement === 'deadly') return 'lav';
   if (t.hazard) return `tehlikeli (${t.name})`;

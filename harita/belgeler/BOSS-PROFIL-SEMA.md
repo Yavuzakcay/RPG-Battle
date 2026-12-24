@@ -143,7 +143,7 @@ Saldırı olmayan hasar (düşme, çarpma, yüzey, alan) etkilenmez.
 - Çağrılan sıradaki ayrı savaşçıdır, çağıranın hemen ardından oynar, belirdiği tur oynamaz (`summon.bekle`), tarafı ayakta tutmaz, çağıran düşünce kaybolur.
 - Birim kaydında `basitYz: true` (Kul): yapay zekâsı sade, en yakın düşmana yürür, vurur (yetişemezse Dash); karar süresi için. Yankı olağan kararla oynar.
 - Çağıran o anda Incapacitated ya da haritada değilse dalga atlanır, ertelenmez. Yer yetmezse sığan kadarı gelir.
-- Harita JSON'unda isteğe bağlı `belirme`: `[[sütun, satır], …]` (1 tabanlı, durulabilir zemin); isteğe bağlı üçüncü öğe görünüm: `[12, 5, "kizil"]` yalnız o görünümün yuvası (Kızıl Kul ve Kızıl Yankı), görünümsüz nokta `yer: harita` satırlarının hepsinin. Yankı (`yer: yakin`) çekilen rengin noktası varsa orada, yoksa ya da yuva doluysa çağıranın yanında belirir. Nokta doluysa en çok 10 ft yakını kullanılır. Şu an hiçbir haritada yok; MALEK-HARITA-V2 haritaları yazacak.
+- Harita JSON'unda isteğe bağlı `belirme`: `[[sütun, satır], …]` (1 tabanlı, durulabilir zemin); isteğe bağlı üçüncü öğe görünüm: `[12, 5, "kizil"]` yalnız o görünümün yuvası (Kızıl Kul ve Kızıl Yankı), görünümsüz nokta `yer: harita` satırlarının hepsinin. Yankı (`yer: yakin`) çekilen rengin noktası varsa orada, yoksa ya da yuva doluysa çağıranın yanında belirir. Nokta doluysa en çok 10 ft yakını kullanılır. Yazan haritalar: Kara Malek Krateri'nin yedisi (`harita/malek/izgara/malek-<hâl>.json` `harita.belirme`; `npm run v2-derle` taşır).
 - Arayüz: boss kartında geri sayım, bir tur kala uyarı ve belirme yerleri (`cagriSayaclari`).
 
 ### `suzulme` (Görev MALEK-CAGIRMA, kural sürümü 185+)

@@ -31,7 +31,7 @@ import { saveMode } from './durations';
 import { getMap, haritaSecimi, type MapRuleData } from '../map/maps';
 import { mechanicsAt } from './spellVersion';
 import { buyuAdiyla, buyuKimlikle } from '../data';
-import { terrainOf, type TerrainType } from '../map/terrain';
+import { haritaZemini, terrainOf, zeminTuru, type TerrainType } from '../map/terrain';
 import type { Ability } from '../rules/abilities';
 import { autoFailsStrDexSave } from '../rules/conditions';
 import { adjustDamage, halfDamage } from '../rules/damage';
@@ -143,7 +143,10 @@ export function ruleHex(state: BattleState, xy: unknown): Offset {
   return { col: state.map?.mirrored ? cols - c : c - 1, row: r - 1 };
 }
 
-const tileAt = (state: BattleState, o: Offset): TerrainType => terrainOf(state.map?.tiles[o.row]?.[o.col] ?? '#');
+/** Görev MALEK-HARITA-V2: harfin savaştaki zemini ve (varsa) `zeminTuru` kaydı; ad, hasar türü ve etiketler yalnız buradan. */
+export const zeminOf = (state: BattleState, ch: string): TerrainType => haritaZemini(ch, () => activeRules(state));
+export const zeminTuruOf = (state: BattleState, ch: string) => zeminTuru(ch, () => activeRules(state));
+const tileAt = (state: BattleState, o: Offset): TerrainType => zeminOf(state, state.map?.tiles[o.row]?.[o.col] ?? '#');
 const sizeOf = (state: BattleState) => ({ cols: state.map?.tiles[0]?.length ?? 0, rows: state.map?.tiles.length ?? 0 });
 const flying = (c: Combatant) => isAirborne(c);
 /** Kuyruk U1a: lav, alev zemini ve derin su süzülene de işler (uçan değil). */
@@ -450,7 +453,7 @@ export function turnEndMapEvents(state: BattleState, c: Combatant, rng: Rng): Ba
   const hazards = bodyOf(state, c).map((h) => tileAt(state, h)).filter((t) => t.hazard);
   const here = (isMultiHex53(state, c) ? worstHazard(hazards) : hazards[0]) ?? tileAt(state, c.pos);
   if (here.hazard && !lavaSafe(c)) {
-    events.push(damageEffect(c, 'fire', `${here.name} içinde turu bitirdi`, { dice: here.hazard.damage, type: here.hazard.damageType }, rng));
+    events.push(damageEffect(c, here.hazard.damageType, `${here.name} içinde turu bitirdi`, { dice: here.hazard.damage, type: here.hazard.damageType }, rng));
   }
   const heat = ruleOf(state, 'heat');
   if (heat && c.heavyArmor && !inShade(state, c.pos)) {
@@ -485,7 +488,7 @@ const sudanCikti = (state: BattleState, c: Combatant, at: Offset): boolean =>
 function hoverEnterEvents(state: BattleState, c: Combatant, at: Offset, rng: Rng): { events: BattleEvent[]; stop: boolean } {
   const events: BattleEvent[] = [];
   const t = tileAt(state, at);
-  if (t.hazard) events.push(damageEffect({ ...c, pos: at }, 'fire', `${t.name} altıgenine girdi`, { dice: t.hazard.damage, type: t.hazard.damageType }, rng));
+  if (t.hazard) events.push(damageEffect({ ...c, pos: at }, t.hazard.damageType, `${t.name} altıgenine girdi`, { dice: t.hazard.damage, type: t.hazard.damageType }, rng));
   if (sudanCikti(state, c, at)) events.push({ type: 'map_effect', rule: 'deepWater', targetId: c.id, text: 'sudan çıktı', mapStatus: { sink: 0 } });
   return { events, stop: events.some((e) => e.type === 'map_effect' && (e.hpAfter ?? 1) <= 0) };
 }
@@ -504,7 +507,7 @@ export function enterHexEvents(state: BattleState, c: Combatant, at: Offset, rng
   const t = tileAt(state, at);
   const mover = { ...c, pos: at };
   if (t.hazard) {
-    events.push(damageEffect(mover, 'fire', `${t.name} altıgenine girdi`, { dice: t.hazard.damage, type: t.hazard.damageType }, rng));
+    events.push(damageEffect(mover, t.hazard.damageType, `${t.name} altıgenine girdi`, { dice: t.hazard.damage, type: t.hazard.damageType }, rng));
   }
   // Sudan çıkınca batma sayacı sıfırlanır.
   if (sudanCikti(state, c, at)) {
@@ -536,7 +539,13 @@ export function enterHexEvents(state: BattleState, c: Combatant, at: Offset, rng
   // (süren etkide `command: halt`: tur başında `turn_lost`). Uçan etkilenmez.
   const pit = ruleOf(state, 'pitFall');
   if (pit && !isAirborne(mover) && terrainOf(state.map.tiles[at.row]?.[at.col] ?? '#').rule === 'pitFall') {
-    events.push({ type: 'map_effect', rule: 'pitFall', targetId: mover.id, text: 'çukura düştü', ...hurt(mover, { dice: text(pit, 'damage'), type: text(pit, 'damageType') }, false, rng), stopMovement: true });
+    const fell: BattleEvent = { type: 'map_effect', rule: 'pitFall', targetId: mover.id, text: 'çukura düştü', ...hurt(mover, { dice: text(pit, 'damage'), type: text(pit, 'damageType') }, false, rng), stopMovement: true };
+    events.push(fell);
+    // Görev MALEK-HARITA-V2: dibi yanan çukur (kuralda isteğe bağlı `burn`; Neon Arena bacaları): düşen hâlâ ayaktaysa ateş hasarı da alır.
+    if (pit.burn) {
+      const after = applyEvents(state, [fell]).combatants[c.id] as Combatant, burn = obj(pit, 'burn');
+      if (after.hp > 0) events.push(damageEffect({ ...after, pos: at }, 'pitFall', 'çukurun dibindeki ateşte yandı', { dice: text(burn, 'damage'), type: text(burn, 'damageType') }, rng));
+    }
     events.push({ type: 'effect_added', targetId: mover.id, effect: { id: `pit:${mover.id}:${state.round}`, name: 'Çukura düştü', sourceId: mover.id, command: 'halt' } });
   }
   // Kuyruk 24: sarmaşık kapanı: STR save; başarısızsa Restrained (ağ yüzeyinin kuralı: eylemle STR (Athletics) kurtulma,

@@ -31,6 +31,12 @@ export function kagitSheet(key: string): CharacterSheet | undefined {
   const k = kagitKaydi(key);
   return k ? kayitSheet(k) : undefined;
 }
+/** Kendi haritası olan kâğıt bosslar, harita sırasıyla (kayıt kimliği = harita kimliği); kimlik `kagit:<kimlik>`. */
+export const mapBosses = (all: readonly { id: string }[]): Array<{ id: string; sheet: CharacterSheet }> =>
+  all.flatMap((m) => { const id = `${KAGIT_PREFIX}${m.id}`; const sheet = kagitSheet(id); return sheet ? [{ id, sheet }] : []; });
+/** Seçilen kâğıt bossların kendi haritaları (harita kimliği = profildeki `katalog`; Görev MALEK-HARITA-V2). Şu anki harita çıkmaz. */
+export const bossMapsOf = <M extends { id: string }>(sheets: CharacterSheet[], all: readonly M[], current: string): M[] =>
+  all.filter((m) => m.id !== current && sheets.some((s) => s.bossProfili?.katalog === m.id));
 /** Kaydın kâğıdı (saf): kayıttaki `cr` profildekini ezer. */
 export function kayitSheet(k: { sheet: CharacterSheet; cr?: string }): CharacterSheet {
   return k.cr ? { ...k.sheet, bossProfili: { ...(k.sheet.bossProfili ?? {}), cr: k.cr } } : k.sheet;

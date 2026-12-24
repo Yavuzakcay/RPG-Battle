@@ -13,6 +13,7 @@ import type { Offset } from '../rules/hex';
 import { hexToFt } from '../rules/hexScale';
 import { skillLabel } from '../rules/skills';
 import { terrainOf } from '../map/terrain';
+import { activeRules } from '../battle/maprules';
 import { getLang, t } from '../i18n';
 import { eventAttackName } from './attackLabel';
 import { spells } from '../data';
@@ -25,6 +26,15 @@ import { homeSide } from '../battle/allegiance';
 import { ozgurUyesizBitti } from '../battle/common';
 import { TARAF_KILIDI_LABEL } from '../battle/tarafKilidiSurum';
 import { DODGE_SAVE_SUFFIX, MIND_SAVE_LABEL, mindPowerName } from '../battle/zihinCore';
+
+/** Görev MALEK-HARITA-V2: haritanın kendi zemininin (`zeminTuru`: asit) giriş ve tur sonu satırı İngilizce günlükte çevrilir; diğer metinler aynen. */
+function zeminMetni(state: BattleState, text: string): string {
+  if (getLang() !== 'en') return text;
+  const z = activeRules(state).find((r) => r.id === 'zeminTuru') as { name: string; nameEn: string } | undefined;
+  if (z && text === `${z.name} altıgenine girdi`) return t().log.zeminGirdi(z.nameEn);
+  if (z && text === `${z.name} içinde turu bitirdi`) return t().log.zeminBitirdi(z.nameEn);
+  return text;
+}
 
 /** Görev MORA-GUC-ADI: zihin atlama gücünün görünen adı (profil `ad`, yoksa arayüz varsayılanı). */
 function mindName(state: BattleState, jumperId: string): string {
@@ -340,7 +350,7 @@ export function describeEvent(event: BattleEvent, state: BattleState): string {
         const f = L.swallow?.[event.swallowLog];
         if (f) return f(n(event.targetId), by ? n(by) : '');
       }
-      const parts = [`${n(event.targetId)}: ${event.text}`];
+      const parts = [`${n(event.targetId)}: ${zeminMetni(state, event.text)}`];
       if (event.roll) {
         const r = event.roll;
         parts.push(L.mapRoll(r.label, r.d20.join(' / '), mode(r.mode), r.total, r.dc, r.success));
