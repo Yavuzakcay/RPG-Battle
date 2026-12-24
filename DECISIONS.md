@@ -2,6 +2,13 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## MALEK-SECICI: Kara Malek Krateri boss sırasıyla (2026-12-24; yalnız arayüz, kural sürümü ve kayıt sürümü aynı)
+
+- **Sıra (kullanıcı kararı):** harita seçicide bölgenin kartları `data/boss-kademe.json` `zincirler.malek.sira` sırasıyla dizilir (`src/app/bossSirasi.ts`); ikinci liste yok, zincirin sırası değişirse kartlar da değişir. Bölgeye dokununca ilk boss'un haritası (Neon Arena) seçili gelir. Öteki bölgelerin sırası aynı.
+- **"Final" etiketi:** zincirin son haritasında (Çekirdek Taht), görselin köşesinde kendi koyu zeminiyle; turuncu seçili kartta da okunur. TR ve EN'de aynı sözcük.
+- **Kilit yok (kullanıcı kararı):** yedi harita istenen sırada seçilir.
+- **Doğrulama:** typecheck; ilgili testler yeşil (`src/screens/bossSirasi.test.tsx`, `src/screens`, harita paketleri); build, ana parça 494,79 kB / 500. Telefon boyunda (390×844) gerçek tarayıcıda kartlar sondan başa seçildi, görüntü `docs/sabah/malek-secici-sira.jpg`. `check:harita` ve `check:ses` atlandı (ilgisiz).
+
 ## HEDEF-SOR: hedefsiz boşa giden büyüler (2026-12-24; kural sürümü 187, kayıt sürümü aynı)
 
 - **Hata:** Power Word Stun, Kill ve Heal savaş menüsünde hedef, Prismatic Spray ve Reverse Gravity nişan sormuyordu. Büyü yapılmış sayılıyor, 7–9. seviye yuva gidiyor, etki olmuyordu. Motor da verilen hedefin menzilini, görüşünü ve ölü olup olmadığını denetlemiyordu.
