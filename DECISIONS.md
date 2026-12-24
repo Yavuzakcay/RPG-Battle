@@ -2,6 +2,20 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## ESKI-HARITA PR-2: Taht Salonu düz serildi, beş yeni harita (2026-12-25; yalnız harita, veri ve metin; motor, kural sürümü ve kayıt sürümü aynı)
+
+- **Seçicide istisna kalmadı:** görünen 54 haritanın hepsi 3 ft; `src/map/eskiHarita.test.ts` artık boş liste bekler.
+- **Taht Salonu (kullanıcı kararı):** izometrik görsel düzleştirilmez, ızgara resmin üstüne düz serilir (42×20). Basamaklar 1, taht kürsüsü 2, soldaki merdivenin sahanlığı 3. seviye. Kale Avlusu'na açılan kapı, başlangıç yerleri ve meşale ışıkları yeni ızgaraya taşındı. Başlamış savaş 5 ft hâliyle sürer.
+- **Yeni haritalar düz serili** (önceki taslaklar perspektife göre eğikti): Dağ Etekleri Arenası 52×30, Hazine Odası 35×20, Hisar 34×28, Hendekli Kale 52×30, Vaat Edilen Bahçe 35×18.
+- **Önerilen hedefler:** arenada 8 tur ayakta kal; hazine sandığını dışarı taşı; Hisar'da iç kaleye gir; Hendekli Kale'de köprüyü geçip kuleyi al; bahçede bütün düşmanları yen.
+- **Dağ Etekleri Arenası:** tribünler oyun dışı, seyirci katmanı açık (`seyirci: "dag-arena"`). Kumdaki ızgara kapaklar düz zemin.
+- **Hazine Odası:** Volkan Seferi'nin ödül sahnesiyle aynı kimlik; sahnenin görseli (`volkan-hazine.webp`) ve davranışı değişmedi.
+- **Kalelerin gece kapısı (KALE-GECE-KAPISI bağlandı):** üçüncü varyant `gece-kapi`. Hisar'da kepenk inik, Hendekli Kale'de köprü kalkık başlar; kapı açıldıkça görsel değişir. Gündüz ve gece varyantlarında kapı açık, kural yok. Yapay zekâ kapıyı açmaz, o yüzden varsayılan değil.
+- **Vaat Edilen Bahçe:** teklif sahnesi artık savaş haritası (MALEK-HARITA-V2'nin "bağlı değil" notu kalktı); kendi boss'u yok, Serüven sahnesi olarak hâlâ bağlı değil. Seçicide Saat Kulesi ile Çekirdek Taht arasında; boss zinciri (`data/boss-kademe.json`) ve "Final" etiketi aynı. Kanallar sığ su, ağaçlarda yalnız gövde engel, banklar ve alçak duvarlar yarım siper. Basamaklar geçit, seviye farkı yok.
+- **Canavarlar ⚠:** listeler benzer haritadan alındı: arena Geçit Karakolu + gladyatör, asker ve arena hayvanları; Hazine Odası Lav Tapınağı + Mimic; Hisar Kale Avlusu; Hendekli Kale iki kale avlusu; bahçe Saat Kulesi + bitkiler.
+- **Ses ⚠:** yeni ses yok. Arena Şehir Meydanı'nın kalabalık ortamıyla, bahçe gündüz ormanıyla çalar.
+- **Derleyici:** `src/map/izgara/derle.ts` v2'den doğan haritada kapı kademesini (`kapi.baslangic`) ve titreyen ışık noktalarını yazar; `v2-gorsel` kademe görsellerini de dönüştürür. Var olan sanat dosyaları değişmedi.
+- **Doğrulama:** typecheck; ilgili 136 test dosyası (ilk turda eski sayı bekleyen ve yeni yazılan 10 test kırıldı, düzeltilip yeniden koşuldu; `birlesik` ile iki kez eşitlendi: #266'dan sonra 39 dosyada 814, #267'den (kural sürümü 188) sonra 37 dosyada 711 test yeşil); build, ana parça 495,57 kB / 500; `check:harita` 186/186 (5 ft 92, 3 ft 94), her eşitlemeden sonra altı haritada 10/10; `check:ses` 15/15; altı haritada üçer deneme savaşı (`npm run sim:v2 -- 3`): 18/18, takılan ve reddedilen komut yok. Denge ölçülmedi.
 ## SIPER-GIZLEN PR-1: savaşta gizlenme SRD Hide'a yaklaştı (2026-12-24; kural sürümü 188, kayıt sürümü aynı)
 
 - **Yer şartı (188+):** seni görebilen her uyanık düşmana göre arada siper, ya da hiçbirinin seni görmediği herhangi bir yer (ev köşesi, duvar, kapalı kapı arkası). Haritanın `hide.adjacentTo` listesi yalnız 187 ve altı için duruyor; harita dosyalarına dokunulmadı.

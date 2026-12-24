@@ -47,7 +47,7 @@ afterAll(() => { setVarsayilanIzgara(1); setPartyKind('standart'); });
 describe('Kara Malek Krateri', () => {
   it('kendi bölgesinde, seçicide görünür; ad ve açıklama TR + EN; ses eşlemesi var', () => {
     const list = IDS.map((id) => loadMap(ham(id)));
-    expect(mapRegions([...list].reverse()).map((g) => [g.id, g.list.map((m) => m.id)])).toEqual([['malek', zincirler.malek.sira]]);
+    expect(mapRegions([...list].reverse()).map((g) => [g.id, g.list.map((m) => m.id)])).toEqual([['malek', zincirler.malek.sira]]); // boss haritaları; ara harita malek-teklif: bossSirasi.test.tsx
     expect(STRINGS_TR.gm.regions.malek).toBe('Kara Malek Krateri');
     expect(en.gm.regions.malek).toBeTruthy();
     for (const m of list) {

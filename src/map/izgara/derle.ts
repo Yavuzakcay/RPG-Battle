@@ -11,7 +11,7 @@ import { IMAGE_H, IMAGE_W } from '../effects';
 import { disAnahtar, type RawMap } from '../maps';
 import { isSafeStart, terrainOf } from '../terrain';
 import { inisKaydi, donusturucu, koordinatlariTopla, type KoordinatKaydi } from './koordinat';
-import type { IzgaraModeli } from './model';
+import type { IzgaraModeli, KapiKademesi } from './model';
 
 const KAPILAR = new Set(['door', 'gate']);
 
@@ -161,9 +161,46 @@ export function derleYeni(model: IzgaraModeli): Derleme {
     ...(k.hide ? { hide: structuredClone(k.hide) } : {}),
     ...(k.oneriHedef ? { oneriHedef: structuredClone(k.oneriHedef) } : {}),
     ...(k.belirme ? { belirme: structuredClone(k.belirme) } : {}),
-    variants: k.variants.map((va) => ({ ...structuredClone(va), rules: structuredClone(va.rules ?? []) })),
+    variants: k.variants.map(({ kapi: _kapi, ...va }) => ({ ...structuredClone(va), rules: structuredClone(va.rules ?? []) })),
   } as unknown as RawMap;
-  return bitir(model, structuredClone(raw), raw, sorunlar, notlar);
+  const d = bitir(model, structuredClone(raw), raw, sorunlar, notlar);
+  efektNoktalari(model, d.harita);
+  for (const [i, va] of k.variants.entries()) if (va.kapi) kapiYaz(model, d.harita, i, va.kapi, sorunlar);
+  return d;
+}
+
+/** Kademe görselinin yolu: aynı dosyayı kullanan varyant varsa onunki (açık kapı = gece), yoksa `<id>-gece-kademe<N>`. */
+function kademeGorseli(v: IzgaraModeli['veri'], kademe: number): string | null {
+  const g = v.gorseller.find((x) => x.varyant === `gece-kademe${kademe}`);
+  if (!g) return null;
+  const es = v.harita!.variants.find((va) => !va.kapi && v.gorseller.some((x) => x.varyant === va.id && x.dosya === g.dosya));
+  return v2Gorsel(es?.image ?? `maps/${v.bolge}/${v.id}-gece-kademe${kademe}.webp`);
+}
+
+/** Görev ESKI-HARITA: kapalı başlayan gece kapısı: kapı nesneleri, köprü yerinde su ve `kapiGecidi` kuralı (128+). */
+function kapiYaz(model: IzgaraModeli, h: RawMap, i: number, kapi: KapiKademesi, sorunlar: string[]): void {
+  const v = model.veri, hv = h.variants[i]!;
+  const bir = (o: { col: number; row: number }): [number, number] => [o.col + 1, o.row + 1];
+  hv.objects = (v.nesneler ?? []).map((n) => {
+    const hx = model.nesneHexleri(n.id).filter((o) => { const b = model.bilgi(o); return b?.icerde && !b.engel; });
+    if (!hx.length) { sorunlar.push(`kapı nesnesi "${n.id}": altıgeni yok`); return { id: n.id, kind: n.tur, at: [1, 1], resimde: true }; }
+    const ort = [hx.reduce((t, o) => t + o.col, 0) / hx.length, hx.reduce((t, o) => t + o.row, 0) / hx.length];
+    const sirali = [...hx].sort((a, b) => Math.hypot(a.col - ort[0]!, a.row - ort[1]!) - Math.hypot(b.col - ort[0]!, b.row - ort[1]!) || a.col - b.col || a.row - b.row);
+    const genis = n.tur === 'gate_portcullis' || n.tur === 'gate_door';
+    return { id: n.id, kind: n.tur, at: bir(sirali[0]!), ...(genis && sirali.length > 1 ? { kaplar: sirali.slice(1).map(bir) } : {}), resimde: true };
+  });
+  const kopru = (v.nesneler ?? []).filter((n) => n.tur === 'gate_bridge').flatMap((n) => model.nesneHexleri(n.id));
+  if (kapi.baslangic === 1) {
+    if (!kopru.length) sorunlar.push('kapı 1. kademede başlıyor ama asma köprü yok');
+    const su = new Set(kopru.map((o) => `${o.col},${o.row}`));
+    hv.tiles = h.tiles.map((s, r) => [...s].map((ch, c) => (su.has(`${c},${r}`) ? 'w' : ch)).join(''));
+  }
+  const gorseller = Object.fromEntries([1, 2, 3, 4].flatMap((n) => { const g = kademeGorseli(v, n); return g ? [[n, g]] : []; }));
+  if (!gorseller[kapi.baslangic]) sorunlar.push(`kapı ${kapi.baslangic}. kademe görseli yok`);
+  else hv.image = gorseller[kapi.baslangic]!;
+  const yer = (ad: string): number[][] => poligonAlani(model, `kapi.${ad}`) ?? [];
+  if (!yer('kapiOnu').length) sorunlar.push('kapi.kapiOnu: görselde yer yok (yerler poligonu)');
+  (hv.rules as unknown[]).push({ id: 'kapiGecidi', surum: 128, baslangic: kapi.baslangic, ...(kapi.baslangic === 1 ? { kopru: kopru.map(bir), kopruAlti: yer('kopruAlti') } : {}), kapiOnu: yer('kapiOnu'), gorseller });
 }
 
 /** Derlemenin ortak sonu (v1'den derlenen ve v1'i olmayan yeni harita): zemin, varyant görseli, kapı, başlangıç, yükseklik, dar kenar. */
