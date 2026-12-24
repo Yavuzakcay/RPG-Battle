@@ -110,7 +110,7 @@ export const YARATIKLAR = [
   { id: 'cursed-jailer', en: 'Cursed Jailer', tr: 'Lanetli Zindancı', rol: 'boss', size: 'H', tur: 'aberration', cr: 16, tema: LANETLI,
     ortam: [...BEYAZ_SEHIR, 'hapishane-dis-halka', 'hapishane-hucre-platformu', 'hapishane-mudur-kulesi', 'hapishane-iskele'],
     saldiri: [['Cage Slam', 'Kafes Darbesi', 'bludgeoning', 10], ['Chain', 'Zincir', 'bludgeoning', 8, { erisim: 15 }]] },
-  { id: 'koro-yi-nisyan', en: 'Choir of Oblivion', tr: 'Koro-yı Nisyan', rol: 'boss', size: 'H', tur: 'aberration', cr: 17, tema: 'Yerleşimler', ortam: ['kasaba-lagim'],
+  { id: 'koro-yi-nisyan', en: 'Choir of Oblivion', tr: 'Koro-yı Nisyan', rol: 'boss', size: 'H', tur: 'aberration', cr: 17, tema: 'Yerleşimler', ortam: ['kasaba-lagim', 'derinlikler-mantar-magarasi'],
     saldiri: [['Bite', 'Isırık', 'piercing', 10], ['Slam', 'Darbe', 'bludgeoning', 8]] },
   // Kullanıcı onaylı sayılar: AC 24, can ≈ 610, saldırı +18, DC 25, tur hasarı ≈ 120. Savaş jetonu kumdan fırlamış baş.
   { id: 'gonca-i-bukrek', en: 'Gonca-i Bükrek', tr: 'Gonca-i Bükrek', rol: 'buyukBoss', size: 'G', tur: 'monstrosity', cr: 27, tema: 'Çöl', ortam: COL, hiz: { kazma: 40 },

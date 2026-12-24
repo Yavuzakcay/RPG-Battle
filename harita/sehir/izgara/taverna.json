@@ -1,10 +1,10 @@
 {
-  "id": "kasaba-han-ici",
+  "id": "taverna",
   "ad": "Han İçi",
   "en": "Inn Interior",
-  "bolge": "yerlesim",
-  "v1": null,
-  "durum": "taslak",
+  "bolge": "sehir",
+  "v1": "taverna",
+  "durum": "onayli",
   "gorseller": [
     {
       "varyant": "ic-mekan",
@@ -24,7 +24,8 @@
     [
       [255, 85],
       [415, 85],
-      [415, 290],
+      [500, 185],
+      [670, 295],
       [885, 290],
       [885, 230],
       [1650, 230],
@@ -50,7 +51,7 @@
     },
     {
       "ad": "merdiven-alti",
-      "poligon": [[260, 215], [415, 215], [415, 330], [500, 330], [500, 495], [260, 495]]
+      "poligon": [[260, 240], [420, 240], [420, 370], [500, 370], [500, 495], [260, 495]]
     },
     {
       "ad": "direk-sol-ust",
@@ -128,15 +129,9 @@
     }
   ],
   "rampa": [
-    {
-      "ad": "merdiven",
-      "alan": [5, 1, 7, 2],
-      "kose": [[415, 100], [670, 280], [670, 450], [415, 290]],
-      "alt": 0,
-      "ust": 1,
-      "eksen": "sutun",
-      "ters": true
-    }
+    { "ad": "merdiven-ust", "alan": [5, 1, 5, 3], "alt": 0, "ust": 1, "eksen": "sutun" },
+    { "ad": "merdiven-orta", "alan": [6, 2, 6, 3], "alt": 0, "ust": 1, "eksen": "sutun" },
+    { "ad": "merdiven-alt", "alan": [7, 3, 7, 4], "alt": 0, "ust": 1, "eksen": "sutun" }
   ],
   "yukseklik": [
     {
@@ -148,9 +143,15 @@
   "cikis": [
     {
       "ad": "cift-kapi",
-      "hedef": null,
+      "hedef": "meydan",
       "poligon": [[1975, 300], [2210, 430], [2170, 530], [1950, 410]]
     }
   ],
-  "not": "Taslak (V2-HARITA A). Gorsel neredeyse tepeden (55-65°); izgara dikdortgen. Sol ust merdiven rampa (0→1), sahanlik seviye 1; direklerin yalniz tabani engel (govdesi arkadaki altigeni ortuyor, gorsel). Sandalye ve tabureler yurunur."
+  "yerler": [
+    { "yol": "startZones.players.hexes", "poligon": [[1790, 330], [2000, 330], [2190, 470], [2190, 890], [1790, 890]] },
+    { "yol": "startZones.enemies.hexes", "poligon": [[400, 500], [950, 500], [950, 1100], [260, 1000], [260, 850], [400, 640]] },
+    { "yol": "variants[0].effects[0].points", "noktalar": [[288, 688]] },
+    { "yol": "variants[0].effects[1].points", "noktalar": [[573, 688], [555, 800], [1058, 568], [1502, 557], [1088, 936], [1507, 960], [2000, 968], [1563, 208], [2208, 352]] }
+  ],
+  "not": "Görev ESKI-HARITA: taverna kimliğinin v2'si (Han İçi taslağı, eski kimlik kasaba-han-ici). Gorsel neredeyse tepeden (55-65°); izgara dikdortgen. Sol ust merdiven iki altigen genis egik serit (Medium govde cikar; oyunda gorsel duz kirpildigi icin rampa kendi yerinde cizilir), sahanlik seviye 1; direklerin yalniz tabani engel (govdesi arkadaki altigeni ortuyor, gorsel). Sandalye ve tabureler yurunur. Giris sag ustteki cift kapi: parti kapinin onunde, dusman somine tarafinda."
 }

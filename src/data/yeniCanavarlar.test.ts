@@ -98,7 +98,7 @@ describe('KESIM-VE-EKLEME: yeni yaratık kayıtları', () => {
     expect(Y.canavarlar.filter((m) => Y.yer[m.id]!.tema === 'Lanetliler').map((m) => m.id).sort()).toEqual([...LANETLI].sort());
     expect(Y.yer['han-i-yagma']!.ortam).toContain('kasaba-han');
     expect(Y.yer['taht-i-yagma']!.ortam).toEqual(['kale-taht-salonu']);
-    expect(Y.yer['koro-yi-nisyan']!.ortam).toEqual(['kasaba-lagim']);
+    expect(Y.yer['koro-yi-nisyan']!.ortam).toEqual(['kasaba-lagim', 'derinlikler-mantar-magarasi']); // ESKI-HARITA: lağım seçicide gizli, benzer v2 harita eklendi
     for (const id of ['drowned-crew', 'hullworm', 'maelstrom-maw']) expect(Y.yer[id]!.ortam, id).toEqual(expect.arrayContaining(['gemi', 'ada']));
     const sec = new Set(selectableKatalogMonsters().map((m) => m.id));
     for (const m of Y.canavarlar) {

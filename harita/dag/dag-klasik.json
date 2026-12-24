@@ -3,6 +3,7 @@
   "bolge": "dag",
   "gorsel": "dag/dag-klasik",
   "name": "Dağ",
+  "gizli": true,
   "environmentId": "da-u-urum",
   "orientation": "flat-top",
   "offset": "odd-q",
