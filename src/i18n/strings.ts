@@ -43,6 +43,11 @@ const tr = {
     version: (v: string) => `Sürüm ${v} · SRD 5.2.1 kurallarına dayanır`,
     tools: 'Görünüm ve ses', actions: 'Ana menü',
     dex: 'Dungeondex', dexDesc: 'Büyü, eşya, canavar ve kural kayıtları (çevrimdışı)',
+    // Görev AKIN: savaş zinciri (ekranın metinleri tembel bölümde, `akin`).
+    akin: 'Akın', akinDesc: 'Game Master gerekmez: art arda 5 ya da 7 savaş, sonunda boss',
+    akinResume: 'Akın sürüyor', akinResumeLine: (n: number, all: number, zorluk: string) => `${n}/${all}. savaş · ${zorluk}`,
+    akinDone: (zorluk: string) => `Koşu bitti, sonucu gör · ${zorluk}`,
+    akinDiff: { kolay: 'Kolay', normal: 'Normal', zor: 'Zor' } as Record<string, string>,
   },
   /** Görev SAKATLIK-S2: kalıcı sakatlıklar (karakter kâğıdı, tapınak). */
   sakatlik: {

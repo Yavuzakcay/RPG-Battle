@@ -30,7 +30,8 @@ import { olumMetni } from '../ui/olumText';
 import { CharacterFigure } from '../ui/Avatar';
 import { useTheme } from '../ui/theme';
 import { SoundPanel } from '../ui/SoundPanel';
-import { IconAuto, IconBook, IconDoorEnter, IconGear, IconHexDie, IconMoon, IconPlay, IconWarning, IconSound, IconSun, IconUser } from '../ui/icons';
+import { IconAuto, IconBook, IconDoorEnter, IconGear, IconHexDie, IconOnslaught, IconMoon, IconPlay, IconWarning, IconSound, IconSun, IconUser } from '../ui/icons';
+import { akinOzeti } from '../app/akinKayit';
 import { SAVE_VERSION, clearSavedBattle, savedBattleActive, savedBattleSummary, type SaveSummary } from '../app/saveKey';
 import { version as appVersion } from '../../package.json';
 import { LANGS, setLang, t, useLang } from '../i18n';
@@ -115,13 +116,14 @@ function HomeSound() {
  * cam panel (kayıtlı savaş, Oyuncu, Game Master, Ayarlar; Kuyruk 18 H10: Durum düğmesi kaldırıldı); dar ekranda üst çubuk ve alta yapışık panel. Arka
  * plan görseline karartma ya da filtre konmaz; okunabilirlik cam panel ve metin gölgesiyle.
  */
-export function Home(props: { onPlayer: () => void; /** Hızlı savaş (Görev OD1: eski Game Master kurulumu, sade; ANA-MENU-SADELESTIR: menüde kart yok, yalnız `onRoomCreate` verilmezse Oda kur kartı buna gider). */ onGm: () => void; /** Oda kur (Game Master); yoksa onGm. */ onRoomCreate?: () => void; onRoomJoin?: () => void; /** Kuyruk 18 H10: giriş ekranında Durum düğmesi yok (kullanılmaz). */ onStatus?: () => void; onSettings?: () => void; onResume?: () => void; onJourney?: () => void; onSeruven?: () => void; /** Dungeondex (tembel ekran). */ onDex?: () => void; /** Görev ILK-SAVAS: ilk açılışta eğitim kartı. */ ilkSavas?: boolean; onIlkSavas?: () => void; resumeError?: string | null; /** KAYIT-41: açılamayan kayıt: devam kartı yerine uyarı + sil. */ saveProblem?: SaveProblem | null; onDeleteSave?: () => void }) {
+export function Home(props: { onPlayer: () => void; /** Hızlı savaş (Görev OD1: eski Game Master kurulumu, sade; ANA-MENU-SADELESTIR: menüde kart yok, yalnız `onRoomCreate` verilmezse Oda kur kartı buna gider). */ onGm: () => void; /** Oda kur (Game Master); yoksa onGm. */ onRoomCreate?: () => void; onRoomJoin?: () => void; /** Kuyruk 18 H10: giriş ekranında Durum düğmesi yok (kullanılmaz). */ onStatus?: () => void; onSettings?: () => void; onResume?: () => void; onJourney?: () => void; onSeruven?: () => void; /** Dungeondex (tembel ekran). */ onDex?: () => void; /** Görev AKIN: savaş zinciri (APK'da da açık). */ onAkin?: () => void; /** Görev ILK-SAVAS: ilk açılışta eğitim kartı. */ ilkSavas?: boolean; onIlkSavas?: () => void; resumeError?: string | null; /** KAYIT-41: açılamayan kayıt: devam kartı yerine uyarı + sil. */ saveProblem?: SaveProblem | null; onDeleteSave?: () => void }) {
   const lang = useLang();
   const L = t();
   const H = L.home;
   const [summary] = useState(() => (props.onResume ? savedBattleSummary() : null));
   const mapName = useMapName(summary?.mapId);
   const [ilkSavas, setIlkSavas] = useState(props.ilkSavas === true);
+  const [akin] = useState(() => (props.onAkin ? akinOzeti() : null));
   return (
     <div className="menu-screen home-screen">
       <main className="app home home2">
@@ -193,6 +195,14 @@ export function Home(props: { onPlayer: () => void; /** Hızlı savaş (Görev O
             <button type="button" className="home-card journey" onClick={props.onJourney}>
               <span className="home-icon"><IconPlay size={22} /></span>
               <span className="home-card-text"><strong>{L.journey.menu}</strong><span>{L.journey.menuDesc}</span></span>
+            </button>
+          )}
+          {/* Görev AKIN: Game Master'sız savaş zinciri; yarım kalan koşu aynı karttan sürer. */}
+          {props.onAkin && (
+            <button type="button" className={`home-card akin${akin ? ' suruyor' : ''}`} data-testid="home-akin" onClick={props.onAkin}>
+              <span className="home-icon orange"><IconOnslaught size={22} /></span>
+              <span className="home-card-text"><strong>{akin && !akin.bitti ? H.akinResume : H.akin}</strong>
+                <span>{!akin ? H.akinDesc : akin.bitti ? H.akinDone(H.akinDiff[akin.zorluk] ?? '') : H.akinResumeLine(akin.durak, akin.uzunluk, H.akinDiff[akin.zorluk] ?? '')}</span></span>
             </button>
           )}
           <div className="home2-secondary">

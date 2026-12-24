@@ -1,0 +1,166 @@
+/**
+ * Görev AKIN uçtan uca (npm test dışında), gerçek tarayıcıda: ana menü kartı → hazır partiyle tek dokunuş → Game Master araçları
+ * olmayan, düşman turları kendiliğinden oynanan savaş → çıkış, sayfa yenileme, ana menüden sürdürme → savaş sonu (ölü üyeyle) →
+ * Diriltme ödülü, dinlenme, sonraki savaş → boss → sonuç, açılan zar. Sonra kendi karakterleriyle: koşu sonunda bir eşya asıl
+ * karaktere yazılır, başka hiçbir alanı değişmez. Savaş sonları olay eklenerek kurulur (savaşın kendisi birim testlerinde).
+ *
+ * Çalıştırma: `node scripts/akin-e2e.mjs [--ekran <klasör>] [--yalniz telefon|masaustu]` (Vite sunucusu kendiliğinden açılır).
+ */
+import { chromium } from 'playwright';
+import { createServer } from 'vite';
+import { join } from 'node:path';
+
+const arg = (k) => { const i = process.argv.indexOf(`--${k}`); return i > 0 ? process.argv[i + 1] : null; };
+const ekran = arg('ekran');
+const server = await createServer({
+  server: { port: 0, host: '127.0.0.1' }, logLevel: 'error',
+  optimizeDeps: { entries: ['index.html', 'src/**/*.{ts,tsx}', '!src/**/*.test.{ts,tsx}', '!src/test-setup.ts'] },
+});
+await server.listen();
+const url = server.resolvedUrls.local[0];
+const browser = await chromium.launch(process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM } : {});
+const hatalar = [];
+const bekle = (kosul, m) => { if (!kosul) throw new Error(m); };
+
+/** Süren Akın savaşını olay ekleyerek bitirir; `olen`: ölecek üyenin sırası. */
+const savasiBitir = (p, { kazanan = 'party', olen = -1 } = {}) => p.evaluate(async ([win, o]) => {
+  const [veri, i18n, kayit, indir] = await Promise.all(['/src/data/index.ts', '/src/i18n/index.ts', '/src/app/akinSave.ts', '/src/battle/reduce.ts'].map((x) => import(/* @vite-ignore */ x)));
+  await Promise.all([veri.loadMonsters(), veri.loadClassData(), i18n.ensureLang?.()]);
+  const s = kayit.loadAkinSavas();
+  if (!s) throw new Error('Akın savaş kaydı yok');
+  const pc = Object.values(s.state.combatants).filter((c) => c.side === 'party' && !c.summon)[o];
+  const foe = Object.values(s.state.combatants).find((c) => c.side === 'enemies');
+  const olay = [...(pc ? [{ type: 'extra_damage', actorId: foe.id, targetId: pc.id, label: 'Claw', rolls: [99], raw: 99, applied: 99, damageType: 'slashing', damageNote: 'normal', targetHpAfter: 0, effects: [{ kind: 'instant_death' }] }] : []), { type: 'battle_finished', winner: win }];
+  kayit.saveAkinSavas({ ...s, events: [...s.events, ...olay], state: indir.applyEvents(s.state, olay) });
+  return pc?.name ?? null;
+}, [kazanan, olen]);
+/** İki kaydın farklı alanları (yol: önce → sonra). */
+const alanFarki = (a, b, yol = '') => {
+  if (JSON.stringify(a) === JSON.stringify(b)) return [];
+  if (!a || !b || typeof a !== 'object' || typeof b !== 'object') return [`${yol}: ${JSON.stringify(a)} → ${JSON.stringify(b)}`];
+  return [...new Set([...Object.keys(a), ...Object.keys(b)])].flatMap((k) => alanFarki(a[k], b[k], `${yol}/${k}`));
+};
+const akinAc = async (p) => { await p.goto(url); await p.click('[data-testid="home-akin"]'); };
+
+async function senaryo(ad, viewport) {
+  const ctx = await browser.newContext({ viewport, deviceScaleFactor: 2, ...(ad === 'telefon' ? { hasTouch: true, isMobile: true } : {}) });
+  const p = await ctx.newPage();
+  p.setDefaultTimeout(45_000);
+  p.on('pageerror', (e) => hatalar.push(`${ad}: ${e}`));
+  p.on('dialog', (d) => { void d.accept(); });
+  await p.addInitScript(() => { for (const [x, v] of [['effects', 'off'], ['dice-anim', 'off'], ['acilis', 'off'], ['oda-sunucu', 'kapali'], ['reactions', '{"player":"never","enemy":"ai"}']]) localStorage.setItem(`rpg-battle-${x}`, v); });
+  const adim = (s) => console.log(`· ${ad}: ${s}`);
+  const resim = async (x, tam = false) => { if (ekran) { await p.waitForTimeout(500); await p.screenshot({ path: join(ekran, `akin-${ad}-${x}.png`), fullPage: tam }); } };
+
+  await p.goto(url);
+  await p.waitForSelector('[data-testid="home-akin"]');
+  await resim('1-menu');
+  await p.click('[data-testid="home-akin"]');
+  await p.waitForSelector('[data-testid="akin-basla"]:not([disabled])');
+  bekle(await p.locator('.akin-uye.on').count() === 4, 'hazır parti dört kişi değil');
+  await resim('2-kurulum', true);
+  await p.click('[data-testid="akin-basla"]');
+  // Boss girişi yoksa doğrudan savaş: parti sırası gelene dek düşman turları düğmesiz geçer.
+  await p.waitForSelector('.strip-item.now');
+  await p.waitForFunction(() => !!document.querySelector('.strip-item.now') && !document.querySelector('.enemy-play') && !document.querySelector('[data-testid="battle-start"]'));
+  await p.waitForTimeout(1500);
+  bekle(await p.locator('.enemy-play').count() === 0, 'düşman turu düğme bekliyor');
+  await resim('3-savas');
+  adim('tek dokunuşla savaş; düşman turları kendiliğinden');
+  const menuAc = async () => { await p.locator('.hud-corner button', { hasText: '≡' }).first().click(); };
+  await menuAc();
+  const menu = await p.locator('.options-pop, .hud-pop').first().innerText().catch(() => p.locator('body').innerText());
+  bekle(!/Game Master|Kaydet|Yükle/.test(menu), `savaş menüsünde Game Master / kayıt araçları var: ${menu}`);
+  await p.getByRole('button', { name: 'Akın', exact: true }).last().click();
+  await p.waitForSelector('[data-testid="akin-savas"]');
+  bekle(/Savaşa dön/.test(await p.locator('[data-testid="akin-savas"]').innerText()), 'yarım savaşa dönüş yok');
+  await p.goto(url);
+  bekle(/Akın sürüyor/.test(await p.locator('[data-testid="home-akin"]').innerText()), 'ana menüde yarım koşu yok');
+  await p.click('[data-testid="home-akin"]');
+  await p.click('[data-testid="akin-savas"]');
+  await p.waitForSelector('.strip-item.now');
+  adim('sayfa yenilenince savaş ana menüden sürüyor');
+
+  const olen = await savasiBitir(p, { olen: 1 });
+  await akinAc(p);
+  await p.waitForSelector('[data-testid="akin-odul-diriltme"]');
+  bekle(await p.locator('[data-testid="akin-sonraki"][disabled]').count() === 1, 'ödül seçilmeden ilerleniyor');
+  await p.click('[data-testid="akin-odul-diriltme"]');
+  await resim('4-odul', true);
+  await p.locator('[data-testid="akin-al"]', { hasText: olen }).click();
+  bekle(/\b1\/\d+ HP/.test(await p.locator('.akin-kart', { hasText: olen }).innerText()), 'dirilen 1 HP değil');
+  await p.getByRole('button', { name: /^Kısa dinlen \(2 hak\)/ }).click();
+  await p.waitForSelector('text=Kısa dinlen (1 hak)');
+  await p.click('[data-testid="akin-sonraki"]');
+  await p.waitForSelector('.strip-item.now');
+  adim(`ölen ${olen} Diriltme ödülüyle 1 HP döndü, dinlenme hakkı düştü, 2. savaş açıldı`);
+  for (let i = 2; i <= 5; i++) {
+    await savasiBitir(p);
+    await akinAc(p);
+    if (i === 5) break;
+    await p.click('[data-testid="akin-odul-kisa"]'); await p.click('[data-testid="akin-al"]');
+    if (i === 4) bekle(/Boss/.test(await p.locator('[data-testid="akin-sonraki"]').innerText()), 'son savaş boss değil');
+    await p.click('[data-testid="akin-sonraki"]');
+    await p.waitForFunction(() => !!document.querySelector('.strip-item') || !!document.querySelector('.boss-intro'));
+    if (i === 4) await resim('5-boss');
+  }
+  await p.waitForSelector('[data-testid="akin-sonuc"]');
+  const son = await p.locator('main').innerText();
+  bekle(/Akın tamamlandı/.test(son) && /5\/5 savaş/.test(son) && /Yeni zar açıldı/.test(son), `sonuç ekranı eksik: ${son}`);
+  bekle(await p.evaluate(() => localStorage.getItem('rpg-battle-characters')) === null || await p.evaluate(() => JSON.parse(localStorage.getItem('rpg-battle-characters')).length) === 0, 'hazır parti kayda yazıldı');
+  await p.click('[data-testid="akin-yeni"]');
+  await p.waitForSelector('[data-testid="akin-basla"]');
+  bekle(/En iyi: 5\/5/.test(await p.locator('main').innerText()), 'en iyi derece yok');
+  adim('boss yenildi: sonuç, zar teması, en iyi derece');
+
+  // Kendi karakterleriyle: kopya oynar, sonda bir eşya asıl karaktere.
+  await p.evaluate(async () => {
+    const [veri, i18n, hazir] = await Promise.all(['/src/data/index.ts', '/src/i18n/index.ts', '/src/app/akinHazir.ts'].map((x) => import(/* @vite-ignore */ x)));
+    await Promise.all([veri.loadMonsters(), veri.loadClassData(), i18n.ensureLang?.()]);
+    localStorage.setItem('rpg-battle-characters', JSON.stringify(hazir.hazirParti(5)));
+  });
+  await akinAc(p);
+  // Uygulama yeni yazılmış kaydı açılışta sürümüyle bir kez yazar; karşılaştırma ondan sonra.
+  await p.waitForFunction(() => !!JSON.parse(localStorage.getItem('rpg-battle-characters'))[0].surum);
+  const once = await p.evaluate(() => localStorage.getItem('rpg-battle-characters'));
+  await p.waitForSelector('[data-testid="akin-basla"]');
+  bekle(await p.locator('.akin-uye.on:not([disabled])').count() === 4, 'kendi kadrosu seçili gelmedi');
+  await p.click('[data-testid="akin-basla"]');
+  await p.waitForSelector('.strip-item.now');
+  await savasiBitir(p, { olen: 0 });
+  await akinAc(p);
+  await p.click('[data-testid="akin-odul-esya"]');
+  await p.locator('[data-testid="akin-al"]').first().click();
+  await p.click('[data-testid="akin-sonraki"]');
+  await p.waitForSelector('.strip-item.now');
+  const simdi = await p.evaluate(() => localStorage.getItem('rpg-battle-characters'));
+  bekle(simdi === once, `koşu sürerken asıl karakter değişti: ${alanFarki(JSON.parse(once), JSON.parse(simdi)).join(', ')}`);
+  await savasiBitir(p, { kazanan: 'enemies' });
+  await akinAc(p);
+  await p.waitForSelector('[data-testid="akin-ver"]');
+  await resim('6-sonuc', true);
+  const kim = await p.locator('[data-testid="akin-ver"]').first().innerText();
+  await p.locator('[data-testid="akin-ver"]').first().click();
+  await p.waitForSelector('.akin-verildi');
+  const fark = await p.evaluate(([o, ad2]) => {
+    const a = JSON.parse(o), b = JSON.parse(localStorage.getItem('rpg-battle-characters'));
+    const i = b.findIndex((c) => c.sheet.name === ad2);
+    const yeni = b[i].sheet.itemNames.filter((n) => !a[i].sheet.itemNames.includes(n));
+    b[i].sheet.itemNames = a[i].sheet.itemNames;
+    return { yeni, ayni: JSON.stringify(a) === JSON.stringify(b) };
+  }, [once, kim]);
+  bekle(fark.yeni.length === 1 && fark.ayni, `asıl karaktere yalnız bir eşya yazılmalıydı: ${JSON.stringify(fark)}`);
+  bekle(await p.locator('[data-testid="akin-ver"]').count() === 0, 'ikinci eşya verilebiliyor');
+  adim(`yenilgide ${fark.yeni[0]} ${kim} karakterine yazıldı; ölüm ve başka alan yazılmadı`);
+  await ctx.close();
+}
+
+let sonuc = 0;
+try {
+  const yalniz = arg('yalniz');
+  const l = [['telefon', { width: 390, height: 844 }], ['masaustu', { width: 1280, height: 800 }]].filter(([ad]) => !yalniz || ad === yalniz);
+  for (const [ad, v] of l) await senaryo(ad, v);
+  if (hatalar.length) throw new Error(`sayfa hataları:\n${hatalar.join('\n')}`);
+  console.log('Akın uçtan uca: tamam');
+} catch (e) { sonuc = 1; console.error(e); } finally { await browser.close(); await server.close(); }
+process.exit(sonuc);

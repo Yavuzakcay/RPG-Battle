@@ -1,0 +1,125 @@
+/** Görev AKIN: ana menü kartı (yarım kalan koşu), kurulum, savaş arası ve sonuç ekranı; TR/EN; Serüven modüllerini çekmeyen içe aktarma. */
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { akinBaslat } from '../app/akinBattle';
+import { akinKomut } from '../app/akinKosu';
+import { dereceYaz } from '../app/akinKayit';
+import { saveAkin, type AkinKayit } from '../app/akinSave';
+import { setLang, t } from '../i18n';
+import { seededRng } from '../rules/dice';
+import type { SavedCharacter } from '../rules/builder';
+import type { JourneyCommand } from '../journey/types';
+import { partyAt } from '../sim/balance';
+import { AkinScreen } from './AkinScreen';
+import { demoCharacters } from './fixtures';
+import { Home } from './Screens';
+
+const KADRO: SavedCharacter[] = partyAt(9, 'a2-klasik').map((sheet, i) => ({ ...(demoCharacters()[0] as SavedCharacter), id: `kar${i + 1}`, sheet }));
+beforeEach(() => { const m = new Map<string, string>(); vi.stubGlobal('localStorage', { getItem: (k: string) => m.get(k) ?? null, setItem: (k: string, v: string) => { m.set(k, v); }, removeItem: (k: string) => { m.delete(k); } }); setLang('tr'); });
+afterEach(() => { setLang('tr'); vi.unstubAllGlobals(); });
+
+const menu = () => renderToStaticMarkup(<Home onPlayer={() => {}} onGm={() => {}} onAkin={() => {}} />);
+const ekran = (list = KADRO) => renderToStaticMarkup(<AkinScreen characters={list} onBack={() => {}} onBattle={() => {}} onUpdateCharacters={() => {}} />).replaceAll('&#x27;', "'");
+const kosu = (cmds: ((k: AkinKayit) => JourneyCommand)[] = [], chars = KADRO): AkinKayit => {
+  let k: AkinKayit | null = null;
+  for (const c of [() => akinBaslat(chars, 'normal', 5, 7), ...cmds]) { const r = akinKomut(k, c(k as unknown as AkinKayit), seededRng(3)); if (!r.ok) throw new Error(r.error); k = r.kayit; }
+  return k as unknown as AkinKayit;
+};
+const kazan = (olu = false) => (k: AkinKayit): JourneyCommand => ({ type: 'battle_result', outcome: 'won', xp: 0, statuses: Object.fromEntries(k.state.party.map((m, i) => [m.id, i === 0 && olu ? { ...m.status, hp: 0, dead: true } : { ...m.status, hp: 5 }])),
+  oduller: [{ tur: 'esya', id: 'ring-of-protection', ad: 'Ring of Protection' }, { tur: 'iksir', id: 'potion-of-healing', ad: 'Potion of Healing' }, { tur: 'kisa' }] });
+
+describe('ana menü', () => {
+  it('Akın kartı; koşu sürerken kaçıncı savaş; bitince sonuç; EN Onslaught', () => {
+    expect(menu()).toContain('data-testid="home-akin"');
+    expect(menu()).toContain('Akın');
+    saveAkin(kosu());
+    expect(menu()).toContain(t().home.akinResume);
+    expect(menu()).toContain('1/5. savaş · Normal');
+    saveAkin(kosu([(k) => ({ type: 'battle_result', outcome: 'lost', xp: 0, statuses: Object.fromEntries(k.state.party.map((m) => [m.id, m.status])) })]));
+    expect(menu()).toContain('Koşu bitti');
+    setLang('en');
+    expect(menu()).toContain('Onslaught');
+  });
+});
+
+describe('Akın ekranı', () => {
+  it('kurulum: aktif kadro seçili gelir, tek dokunuşla başlar; yedek görünmez; en iyi derece', () => {
+    dereceYaz('normal', 5, 3);
+    const h = ekran([...KADRO, { ...KADRO[0]!, id: 'y', kadro: 'yedek', sheet: { ...KADRO[0]!.sheet, name: 'Yedekteki' } }]);
+    expect(h.match(/class="akin-uye on"/g)?.length).toBe(4);
+    expect(h).not.toContain('Yedekteki');
+    expect(h).not.toMatch(/data-testid="akin-basla" disabled/);
+    expect(h).toContain(t().akin.best(3, 5));
+    expect(h).toContain(t().akin.rules(2, 1));
+  });
+  it('karakteri olmayana hazır parti: dört kişi, seviye seçimi', () => {
+    const h = ekran([]);
+    expect(h).toContain(t().akin.noMine);
+    expect(h.match(/class="akin-uye on"/g)?.length).toBe(4);
+    for (const n of [1, 3, 5, 9]) expect(h).toContain(`>${n}</button>`);
+    expect(h).not.toMatch(/data-testid="akin-basla" disabled/);
+  });
+  it('savaş arası: üç ödül, dinlenme hakları, ödül seçilmeden sonraki savaş kapalı; ölü varsa Diriltme ve Raise Dead', () => {
+    saveAkin(kosu([kazan()]));
+    let h = ekran();
+    for (const x of ['Ring of Protection', 'Potion of Healing', t().akin.prizeRest, t().akin.shortRest(2), t().akin.longRest(1), t().akin.prizeFirst]) expect(h).toContain(x);
+    expect(h).toMatch(/data-testid="akin-sonraki" disabled/);
+    expect(h).not.toContain('akin-odul-diriltme');
+    saveAkin(kosu([kazan(true)]));
+    h = ekran();
+    expect(h).toContain('data-testid="akin-odul-diriltme"');
+    const sela = KADRO.findIndex((c) => c.sheet.spellNames?.includes('Raise Dead'));
+    expect(h.includes('data-testid="akin-dirilt"')).toBe(sela >= 0);
+    saveAkin(kosu([kazan(), () => ({ type: 'pick_prize', index: 2 })]));
+    h = ekran();
+    expect(h).toContain(t().akin.shortRest(3));
+    expect(h).not.toMatch(/data-testid="akin-sonraki" disabled/);
+  });
+  it('sonuç: savaş sayısı, dereceler, eşya seçimi; odaya üye karaktere verilmez; EN', () => {
+    const son = kosu([kazan(), (k) => ({ type: 'pick_prize', index: 0, memberId: k.state.party[1]!.id }), () => ({ type: 'advance' }), (k) => ({ type: 'battle_result', outcome: 'lost', xp: 0, statuses: Object.fromEntries(k.state.party.map((m) => [m.id, m.status])) })]);
+    dereceYaz('normal', 5, 1);
+    saveAkin({ ...son, ek: { rekor: true } });
+    let h = ekran();
+    for (const x of [t().akin.fallen, t().akin.result(1, 5), t().akin.record, 'Ring of Protection', t().akin.keep, '>1/5<']) expect(h).toContain(x);
+    expect(h).toContain('data-testid="akin-ver"');
+    h = ekran(KADRO.map((c) => ({ ...c, uyelikler: [{ oda: 'o1', no: 'a'.repeat(32), ad: 'Masa' }] })));
+    expect(h).not.toContain('data-testid="akin-ver"');
+    expect(h).toContain(t().akin.keepRoom);
+    saveAkin({ ...son, ek: { hazir: true } });
+    expect(ekran()).not.toContain(t().akin.keep);
+    setLang('en');
+    expect(ekran()).toContain('The party has fallen');
+  });
+  it('bozuk kayıt ekranı açılır ve silinebilir', () => {
+    localStorage.setItem('rpg-battle-akin', '{bozuk');
+    expect(ekran()).toContain(t().akin.broken);
+  });
+});
+
+describe('APK: Serüven sızmaz', () => {
+  const kaynak = import.meta.glob(['/src/**/*.ts', '/src/**/*.tsx', '!/src/**/*.test.*'], { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+  /** Değer içe aktarmaları (`import type` hariç), geçişli. */
+  const erisim = (kok: string): Set<string> => {
+    const gorulen = new Set<string>();
+    const yol = [kok];
+    for (let f = yol.pop(); f; f = yol.pop()) {
+      if (gorulen.has(f)) continue;
+      gorulen.add(f);
+      for (const [, tip, hedef] of (kaynak[f] ?? '').matchAll(/^\s*(?:import|export)\s+(type\s)?[^'"]*?from\s+['"](\.[^'"]+)['"]/gm)) {
+        if (tip) continue;
+        const mutlak = new URL(hedef!, `file://${f}`).pathname;
+        const dosya = [mutlak, `${mutlak}.ts`, `${mutlak}.tsx`, `${mutlak}/index.ts`].find((x) => x in kaynak);
+        if (dosya) yol.push(dosya); else if (mutlak.endsWith('.json')) gorulen.add(mutlak);
+      }
+    }
+    return gorulen;
+  };
+  it('Akın ekranı Serüven, Yolculuk ekranı, dünya, yerleşim ve simülasyon modüllerini içe aktarmaz; bayrağa bağlı değil', () => {
+    const l = [...erisim('/src/screens/AkinScreen.tsx')];
+    expect(l).toContain('/src/journey/engine.ts');
+    expect(l.length).toBeGreaterThan(50);
+    expect(l.filter((f) => /\/(sim|world|yerlesim)\/|journey\/(seruven|hapishane|sefer)|screens\/(Seruven|Journey|Sefer)|app\/(seruven|journey)|data\/(seruven|seferler|yerlesim|hapishane)/.test(f))).toEqual([]);
+    expect(kaynak['/src/App.tsx']).toContain("onAkin={() => setScreen({ name: 'akin' })}");
+    expect(kaynak['/src/App.tsx']).not.toMatch(/SERUVEN_AVAILABLE[^\n]*(onAkin|AkinScreen)/);
+  });
+});
