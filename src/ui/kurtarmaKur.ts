@@ -1,7 +1,9 @@
 /** Görev SAGLAMLIK: sayfa genelinde hata günlüğü ve inmeyen parça ortamının bağlanması (`main.tsx`). */
-import { parcaOrtamiAyarla } from '../app/parcaYukle';
 import { parcaYokla, yenileVeDon } from '../app/kurtarma';
 import { surumDurumu } from '../app/surumDenetimi';
+import { depoDinle } from '../app/depo';
+import { parcaOrtamiAyarla, sessizce } from '../app/parcaYukle';
+import { bosta } from './bosta';
 import { logError } from './errorLog';
 import { kutuGoster } from './kurtarmaKutusu';
 
@@ -31,4 +33,8 @@ export function kurtarmaKur(): void {
   parcaOrtamiAyarla({
     surum: surumDurumu, yokla: parcaYokla, bekle: (ms) => new Promise((r) => { setTimeout(r, ms); }), yenile: yenileVeDon, goster: kutuGoster,
   });
+  // Yazılamayan ve okunamayan kayıtların bildirimi (tembel; ağ kesilse de çıksın diye boşta önceden iner).
+  const uyar = () => { void sessizce(() => import('./kayitUyarisi')).then((m) => m.uyar(), () => { /* sonraki sorunda yeniden denenir */ }); };
+  depoDinle(uyar);
+  bosta(uyar);
 }

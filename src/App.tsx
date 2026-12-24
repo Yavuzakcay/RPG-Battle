@@ -2,7 +2,7 @@ import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { classDataLoaded, loadClassData, loadMonsters, monstersLoaded } from './data';
 import { loadWingData } from './ui/wingData';
 import { Home, PlayerScreen } from './screens/Screens';
-import { loadCharacters, newId, saveCharacters } from './app/storage';
+import { KARAKTER_KEY, alanBirlestir, karakterleriAc, newId, saveCharacters, sekmeleriBirlestir } from './app/storage';
 import { SAVE_KEY, clearSavedBattle, savedBattleCheck } from './app/saveKey';
 import { savasiYaz } from './app/savasKaydi';
 import { sessizce } from './app/parcaYukle';
@@ -228,7 +228,7 @@ function Screens({ screen, setScreen }: { screen: Screen; setScreen: (s: Screen)
   setBattleHpVis(screen.name === 'battle' ? screen.hp ?? null : null);
   if (screen.name === 'builder' && screen.oda) setRoomOverlay(screen.oda.overlay);
   else if (!(screen.name === 'oda' || screen.name === 'katil' || (screen.name === 'battle' && screen.oda) || screen.name === 'donus')) setRoomOverlay(null);
-  const [characters, setCharacters] = useState<SavedCharacter[]>(loadCharacters);
+  const [characters, setCharacters] = useState<SavedCharacter[]>(karakterleriAc);
   // İlk ekranda (giriş) kayıtlı karakterlerin küçük jetonları boşta indirilir; Oyuncu listesi anında açılır.
   useEffect(() => {
     preloadImages(characters.flatMap((c) => badgeChain(sheetAvatar(c.sheet), 44).slice(0, 1)));
@@ -249,11 +249,22 @@ function Screens({ screen, setScreen }: { screen: Screen; setScreen: (s: Screen)
   const charsRef = useRef(characters);
   charsRef.current = characters;
   const store = (yeni: SavedCharacter[]) => {
-    // Görev KADRO-YEDEK: ölen Ölü'ye, sınırı aşan Yedek'e (tek yer; yazan ekran bilmese de).
-    const { list, yedege } = kadroDuzenle(charsRef.current, yeni, new Date().toISOString());
+    // Görev KADRO-YEDEK: ölen Ölü'ye, sınırı aşan Yedek'e (tek yer; yazan ekran bilmese de). SAGLAMLIK: başka sekmenin yazdığı ezilmez.
+    const { list, yedege } = kadroDuzenle(charsRef.current, sekmeleriBirlestir(yeni), new Date().toISOString());
     charsRef.current = list; setCharacters(list); saveCharacters(list); karakterlerKaydedildi(list);
     if (yedege.length) setSubclassNotice(t().player.kadro.yedege(yedege.map((c) => c.sheet.name || t().common.unnamed).join(', ')));
   };
+  // Görev SAGLAMLIK: başka sekme karakter listesini değiştirdi (sekme uyurken olay gelmeyebilir: görünürlük değişince de bakılır).
+  useEffect(() => {
+    const bak = () => {
+      const l = sekmeleriBirlestir(charsRef.current);
+      if (l !== charsRef.current) { charsRef.current = l; setCharacters(l); karakterlerKaydedildi(l); }
+    };
+    const olay = (e: StorageEvent) => { if (e.key === KARAKTER_KEY) bak(); };
+    window.addEventListener('storage', olay);
+    document.addEventListener('visibilitychange', bak);
+    return () => { window.removeEventListener('storage', olay); document.removeEventListener('visibilitychange', bak); };
+  }, []);
   const partiKadrosu = (once: Parameters<typeof yolculukKadrosu>[1], sonra: Parameters<typeof yolculukKadrosu>[1]) => {
     const l = yolculukKadrosu(charsRef.current, once, sonra, new Date().toISOString());
     if (l !== charsRef.current) store(l);
@@ -365,7 +376,7 @@ function Screens({ screen, setScreen }: { screen: Screen; setScreen: (s: Screen)
     case 'notes':
       // Kuyruk KQ4 CK1: kısa notlar ekranı.
       return <NotesScreen character={screen.character} onCancel={() => setScreen({ name: 'player' })}
-        onSave={(c) => { store(characters.map((x) => (x.id === c.id ? uyelikKoru(c, x) : x))); setScreen({ name: 'player' }); }} />;
+        onSave={(c) => { store(characters.map((x) => (x.id === c.id ? uyelikKoru(alanBirlestir(screen.character, c, x), x) : x))); setScreen({ name: 'player' }); }} />;
     case 'builder':
       // Görev SD3: yeni karakter (adsız, becerisiz) önerilen başlangıç değerleriyle açılır.
       return <Builder initial={screen.character} {...(screen.taslak ? { taslak: screen.taslak } : {})} {...(screen.fix ? { step: screen.fix.step, slot: screen.fix.slot } : {})} suggest={screen.character.sheet.name === '' && screen.character.classSkills.length === 0}
@@ -379,7 +390,8 @@ function Screens({ screen, setScreen }: { screen: Screen; setScreen: (s: Screen)
             void import('./screens/odaCanli').then((m) => { m.kopyaSihirbazdan(kopyaOda, c); setScreen({ name: 'oda', roomId: kopyaOda }); });
             return;
           }
-          store(characters.some((x) => x.id === c.id) ? characters.map((x) => (x.id === c.id ? uyelikKoru(c, x) : x)) : [...characters, c]);
+          // Sihirbaz açıkken karakter başka sekmede değiştiyse (savaş sonu canı) yalnız burada değişen alanlar yazılır.
+          store(characters.some((x) => x.id === c.id) ? characters.map((x) => (x.id === c.id ? uyelikKoru(alanBirlestir(screen.character, c, x), x) : x)) : [...characters, c]);
           setScreen(screen.oda ? { name: 'katil', roomId: screen.oda.id } : { name: 'player' });
         }} />;
     case 'gm':

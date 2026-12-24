@@ -7,21 +7,18 @@ import type { SavedCharacter } from '../rules/builder';
 import { MAX_PARTY, MAX_ROSTER } from '../app/limits';
 import { aktifMi } from '../rules/kadro';
 import { newId } from '../app/storage';
+import { listeOku, listeYaz, yerelDepo, type Depo, type ListeTuru } from '../app/depo';
 
-type Store = Pick<Storage, 'getItem' | 'setItem'>;
-const defaultStore = (): Store | null => { try { return typeof localStorage === 'undefined' ? null : localStorage; } catch { return null; } };
+/** Görev SAGLAMLIK: okunamayan oda (ya da odanın düşen karakter kopyası) silinmez, ayrılır (`app/depo.ts`). */
+const TUR: ListeTuru<Oda> = {
+  anahtar: ODA_KEY, alan: 'odalar', oku: normalizeRoom, ad: (o) => o.ad,
+  eksik: (h, o) => Array.isArray(h.cevrimici) && h.cevrimici.length > o.cevrimici.length,
+};
 
-export function loadRooms(s: Store | null = defaultStore()): Oda[] {
-  try {
-    const raw = s?.getItem(ODA_KEY);
-    if (!raw) return [];
-    const file = JSON.parse(raw) as { odalar?: unknown };
-    return (Array.isArray(file.odalar) ? file.odalar : []).map(normalizeRoom).filter((o): o is Oda => o !== null);
-  } catch { return []; }
-}
+export const loadRooms = (s: Depo | null = yerelDepo()): Oda[] => listeOku(TUR, s);
 
-export function saveRooms(list: Oda[], s: Store | null = defaultStore()): void {
-  try { s?.setItem(ODA_KEY, JSON.stringify({ surum: ODA_SURUM, odalar: list })); } catch { /* yalnızca bu oturumda */ }
+export function saveRooms(list: Oda[], s: Depo | null = yerelDepo()): void {
+  listeYaz(ODA_KEY, list, (odalar) => ({ surum: ODA_SURUM, odalar }), s);
 }
 
 const touch = (o: Oda, now: string): Oda => ({ ...o, guncelleme: now });

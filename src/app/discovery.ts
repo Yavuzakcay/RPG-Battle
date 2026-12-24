@@ -6,6 +6,7 @@
  */
 import table from '../../data/yuzey-etkilesimleri.json';
 import { roomOverlay } from '../oda/active';
+import { jsonOku, kopyaAyir, nesneMi, yaz } from './depo';
 
 export interface DiscoveryStore {
   profil: string;
@@ -70,12 +71,18 @@ export const switchProfile = (s: DiscoveryStore, profil: string): DiscoveryStore
 
 // ------------------------------------------------------------------ depo
 
-export function loadStore(): DiscoveryStore {
-  try { return normalize(JSON.parse(localStorage.getItem(KEY) ?? 'null')); } catch { return emptyStore(); }
+/** Profilli kayıt (keşif, zarlar): bozuk profil düşer, ötekiler okunur; düşen varsa ham hâli ayrılır (Görev SAGLAMLIK). */
+export function profilliOku<T>(anahtar: string, duzelt: (v: unknown) => T, bos: () => T): T {
+  const v = jsonOku<{ profiller?: unknown }>(anahtar);
+  if (!v) return bos();
+  try {
+    const s = duzelt(v);
+    if (v.profiller !== undefined && !(nesneMi(v.profiller) && Object.values(v.profiller).every(nesneMi))) kopyaAyir(anahtar);
+    return s;
+  } catch { kopyaAyir(anahtar); return bos(); }
 }
-export function saveStore(s: DiscoveryStore): void {
-  try { localStorage.setItem(KEY, JSON.stringify(s)); } catch { /* bu oturumda */ }
-}
+export const loadStore = (): DiscoveryStore => profilliOku(KEY, normalize, emptyStore);
+export function saveStore(s: DiscoveryStore): void { yaz(KEY, JSON.stringify(s)); }
 export const exportStore = (s: DiscoveryStore): string => JSON.stringify(s, null, 1);
 export const importStore = (text: string): DiscoveryStore => normalize(JSON.parse(text));
 

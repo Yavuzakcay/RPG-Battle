@@ -11,7 +11,7 @@ import type { SavedCharacter } from '../../rules/builder';
 import { kimlikMi } from './cihaz';
 import { uyelikNormal, type UyelikKaydi } from './uyelik';
 import { uyelikGoc, uyelikleriOf } from '../../rules/odaUyeligi';
-import { notlarNormal, type Not, type SeviyeAtlama } from './notlar';
+import { NOT_AZAMI, notlarNormal, type Not, type SeviyeAtlama } from './notlar';
 
 export const KAMPANYA_SURUM = 1;
 export const KAMPANYA_KEY = 'rpg-battle-kampanya';
@@ -235,6 +235,14 @@ export function kampanyaNormal(raw: unknown): Kampanya | null {
     gm: { cihazId: kimlikMi(gm.cihazId) ? gm.cihazId : '', ad: str(gm.ad) ? temizAd(gm.ad) : '' },
     oyuncular: oyuncular.slice(0, KAMPANYA_OYUNCU_AZAMI), oturumlar: tekAcik, notlar: notlarNormal(raw.notlar), uyelikler: uyelikNormal(raw.uyelikler),
   };
+}
+
+/** Okurken kampanyadan kayıt düştü mü (bozuk oyuncu, karakter kopyası, oturum, not, üyelik); sınırdan taşanlar sayılmaz. */
+export function kampanyaEksik(ham: Record<string, unknown>, k: Kampanya): boolean {
+  const dustu = (v: unknown, n: number, azami = Infinity) => Array.isArray(v) && v.length <= azami && v.length > n;
+  return dustu(ham.oyuncular, k.oyuncular.length, KAMPANYA_OYUNCU_AZAMI) || dustu(ham.oturumlar, k.oturumlar.length, OTURUM_AZAMI)
+    || dustu(ham.notlar, k.notlar.length, NOT_AZAMI) || dustu(ham.uyelikler, k.uyelikler.length)
+    || k.oyuncular.some((o) => dustu((ham.oyuncular as Array<Record<string, unknown> | null>).find((x) => x?.oyuncuId === o.oyuncuId)?.kopyalar, o.kopyalar.length));
 }
 
 /** Dışa aktarma dosyası (JSON metni). */

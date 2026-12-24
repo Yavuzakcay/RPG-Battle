@@ -217,6 +217,7 @@ import { SoundPanel } from './ui/SoundPanel';
 import { sus } from './ui/sus';
 import { sessizce } from './app/parcaYukle';
 import { kurtarmaKaynagi } from './app/kurtarma';
+import { sayfaGizlenince } from './app/depo';
 import { savasiYaz } from './app/savasKaydi';
 import { bosta } from './ui/bosta';
 
@@ -736,12 +737,21 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
   // Master: her şeyi görür, düşman HP'si tam. Tek cihazda null: sıradan türeyen perde (`viewerOf`) aynen.
   const iz: Izleyici | null = props.watch?.viewer?.() ?? (odaHost ? IZLEYICI_GM : props.solo ? IZLEYICI_SOLO : null);
   const gmAraclari = !props.watch && !props.solo;
-  const kaydet = () => saveBattle(session, undefined, props.solo ? AKIN_SAVAS_KEY : undefined);
-  const cikis = () => { if (props.solo) kaydet(); props.onExit(session.state, session.events, session); };
+  /** Son yazılan olay günlüğü: aynı hâl yeniden yazılmaz, boşta duran sekme başka sekmenin yeni kaydını ezmez. */
+  const yazilan = useRef(props.restored ? props.initial.events : null);
+  const kaydet = (s = session) => {
+    const oldu = saveBattle(s, undefined, props.solo ? AKIN_SAVAS_KEY : undefined);
+    if (oldu) yazilan.current = s.events;
+    return oldu;
+  };
+  /** Çizilmiş son hâl yazılmadıysa yazar (izleme, eğitim ve kurulum hariç). */
+  const sonHaliYaz = useRef(() => { /* aşağıda */ });
+  const cikis = () => { sonHaliYaz.current(); props.onExit(session.state, session.events, session); };
   // Görev SAGLAMLIK: sayfa yenilenmeden ya da ekran çökmeden önce savaş yazılır (yalnız çizilebilmiş son hâli).
   const cizilen = useRef({ session, gd });
   useEffect(() => { cizilen.current = { session, gd }; });
   const saklanir = !props.watch && !egitim, akinSavasi = !!props.solo;
+  sonHaliYaz.current = () => { const s = cizilen.current.session; if (saklanir && s.state.status !== 'setup' && s.events !== yazilan.current) kaydet(s); };
   useEffect(() => (saklanir ? kurtarmaKaynagi('savas', () => ({ ...savasiYaz(cizilen.current.session, akinSavasi), ...(cizilen.current.gd ? { goalDraft: cizilen.current.gd } : {}) })) : undefined), [saklanir, akinSavasi]);
   // Savaş sonunun parçaları boşta önceden iner: yayın savaş sürerken değişse de bitiş açılır.
   useEffect(() => bosta(() => { void sessizce(importEndVideo).catch(() => { /* bitişte yeniden denenir */ }); void sessizce(importEndFx).catch(() => { /* bitişte yeniden denenir */ }); }), []);
@@ -815,10 +825,13 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
   // Kuyruk K72: kat görünümü (null kapalı; 0 zemin; döşeme ft).
   const [katFt, setKatFt] = useState<number | null>(null);
   const seenDice = useRef(diceSeenAtStart(props.initial.events, props.restored === true));
-  // Otomatik kayıt: her tur (round) sonunda ve savaş bitince (tek kayıt yuvası, olay günlüğü).
-  useEffect(() => {
-    if (session.state.status !== 'setup' && !props.watch && !egitim) kaydet();
-  }, [session.state.round, session.state.status]);
+  // Otomatik kayıt: savaş başlayınca ve bitince hemen, her sıra değişiminde az sonra (tek kayıt yuvası, olay günlüğü).
+  // Görev SAGLAMLIK: sayfa gizlenince ya da kapanınca da; telefonda arkaya alınan sayfa haber vermeden kapatılabilir.
+  useEffect(() => { sonHaliYaz.current(); }, [session.state.status]);
+  const siraKaydi = useRef<number | null>(null);
+  useEffect(() => { siraKaydi.current ??= window.setTimeout(() => { siraKaydi.current = null; sonHaliYaz.current(); }, 400); }, [session.state.round, session.state.turnIndex]);
+  useEffect(() => () => { if (siraKaydi.current !== null) window.clearTimeout(siraKaydi.current); siraKaydi.current = null; }, []);
+  useEffect(() => sayfaGizlenince(() => sonHaliYaz.current()), []);
   // Görev ODA-1: çevrimiçi oda. İzleyen sekme host'tan gelen oturumu çizer; host sekmesi her yeni olayı yayar.
   const watch = props.watch;
   useEffect(() => (watch ? watch.subscribe((s) => setSession(s)) : undefined), [watch]);

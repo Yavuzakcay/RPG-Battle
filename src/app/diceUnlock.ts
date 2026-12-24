@@ -10,7 +10,8 @@ import gorseller from '../../data/zar-gorselleri.json';
 import types from '../../data/canavar-turleri.json';
 import type { BattleEvent, BattleState, Combatant } from '../battle/types';
 import type { SeruvenEvent } from '../journey/seruven';
-import { DEFAULT_PROFILE, loadStore as loadDiscovery } from './discovery';
+import { yaz } from './depo';
+import { DEFAULT_PROFILE, loadStore as loadDiscovery, profilliOku } from './discovery';
 
 export interface DiceProfile { acilan: Record<string, number>; secim: Record<string, string>; yeni: string[] }
 export interface DiceStore { profiller: Record<string, DiceProfile>; hepsiAcik: boolean }
@@ -69,8 +70,8 @@ export function normalize(raw: unknown): DiceStore {
   }
   return out;
 }
-export function loadDiceStore(): DiceStore { try { return normalize(JSON.parse(localStorage.getItem(KEY) ?? 'null')); } catch { return emptyStore(); } }
-export function saveDiceStore(s: DiceStore): void { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch { /* bu oturumda */ } }
+export const loadDiceStore = (): DiceStore => profilliOku(KEY, normalize, emptyStore);
+export function saveDiceStore(s: DiceStore): void { yaz(KEY, JSON.stringify(s)); }
 
 /** Tema oyuncu için açık mı (GM/test anahtarı hepsini açar). */
 export const isUnlocked = (s: DiceStore, id: string, profil = activeProfile()): boolean =>
