@@ -12,9 +12,9 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Yedek yol:** işçi kurulamazsa, hata verirse ya da 30 saniyede cevap vermezse karar eskisi gibi sayfada hesaplanır. Kapatma anahtarı `data/yapay-zeka.json` `arkaPlan.acik`.
 - **Kararların aynılığı:** karar durumdan başka bir şeye bakmaz ve zar kullanmaz. Gerçek tarayıcıda Kızıl, Ak ve Altın'ın ilk üç turunda işçinin verdiği 38 karar Node'da yeniden hesaplananla birebir aynı; `src/ui/yzArkaPlan.test.ts` tur, zar ve olayların eski yolla aynı olduğunu denetler.
 - **Donma** (derlenmiş uygulama, bu makine; telefonda ölçülmedi): bir düşman turunda ekranın en uzun kesintisi Kızıl'da 391–522 → 74–109 ms, Ak'ta 268–400 → 29–136 ms, Altın'da 323–391 → 93–116 ms. Turun toplamı kısalmadı, 26–483 ms uzadı (durumun kopyalanması ve gidip gelmesi).
-- **⚠ Bedel:** savaş ekranı ilk açılınca işçi motoru ve veriyi bir kez daha indirir: sıkıştırılmış ≈1,2 MB, sonra tarayıcı önbelleğinde. Derlemenin toplam JS'i 11,4 → 17,2 MB. Ana parça 487,03 kB / 500.
+- **⚠ Bedel:** savaş ekranı ilk açılınca işçi motoru ve veriyi bir kez daha indirir: sıkıştırılmış ≈1,2 MB, sonra tarayıcı önbelleğinde. Derlemenin toplam JS'i 11,4 → 17,2 MB.
 - **Kapsam dışı:** oyuncunun kendi cihazında yapay zekâya bıraktığı çağrı/yoldaş turu (`uzakTurAdimi`) hâlâ o cihazın sayfasında karar verir.
-- **Doğrulama:** typecheck; ilgili testler (`src/ui`, `src/screens`, `src/room`, `src/app`, `src/data`, `src/content`: 252 dosya, 1918 test) yeşil; build; check:harita 166/166; tarayıcı denetimi `scripts/yz-arka-plan-e2e.ts` temiz; APK derlemesinde işçi parçası yerinde. check:ses atlandı (ilgisiz).
+- **Doğrulama** (birleştirmeden hemen önce, TESLIM'li güncel `birlesik` ile): typecheck; ilgili testler (`src/ui`, `src/screens`, `src/room`, `src/app`, `src/data`, `src/content` ve teslim: 259 dosya, 2025 test) yeşil; build, ana parça 492,33 kB / 500; check:harita 166/166; tarayıcı denetimi `scripts/yz-arka-plan-e2e.ts` ve `--gecersiz` (gerçek "Teslim oldu" düğmesiyle üç kez) temiz. check:ses atlandı (ilgisiz).
 
 ## ILK-SAVAS: ana menüde "İlk savaşını yap" eğitimi (2026-12-24; yalnız arayüz, kural ve kayıt sürümü değişmedi)
 

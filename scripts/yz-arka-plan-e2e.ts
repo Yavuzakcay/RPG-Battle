@@ -143,7 +143,12 @@ async function gecersiz() {
   await page.evaluate(() => { const g = (window as unknown as { __g: { tut: boolean; bekleyen: Array<() => void> } }).__g; g.tut = false; for (const f of g.bekleyen.splice(0)) f(); });
   const son = async () => JSON.parse(await page.evaluate(() => localStorage.getItem('rpg-battle-save') ?? '{}')) as { events?: Array<{ type: string; actorId?: string; attackerId?: string; targetId?: string; id?: string }> };
   // Zincir: sıra partiye gelene dek düşmanlar oynar (teslimde düğmeye yeniden basılır).
-  for (let i = 0; i < 40 && await dugme.count(); i++) { if (await dugme.getAttribute('aria-busy') !== 'true') await dugme.click().catch(() => undefined); await page.waitForTimeout(250); }
+  // Düğme sırası biter bitmez kaybolur: varlığı ve durumu tek adımda okunur ve basılır.
+  for (let i = 0, yok = 0; i < 80 && yok < 2; i++) {
+    const var_ = await page.evaluate(() => { const b = document.querySelector<HTMLButtonElement>('.hud-btn.enemy-play'); if (b && b.getAttribute('aria-busy') !== 'true') b.click(); return !!b; });
+    yok = var_ ? 0 : yok + 1;
+    await page.waitForTimeout(250);
+  }
   denet(await dugme.count() === 0, 'geçersiz: düşman sırası bitmedi');
   // Otomatik kayıt yalnız tur (round) sonunda: elle kaydedilir.
   await page.getByRole('button', { name: '✕' }).first().click().catch(() => undefined);
