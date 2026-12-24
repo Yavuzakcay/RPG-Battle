@@ -4,6 +4,7 @@
  * Parti yalnız karakter kimlikleri taşır; masaya özel karakter kopyası bu görevde yok (çevrimiçi aşamaya bırakıldı).
  */
 import { uyelikNormal, type UyelikKaydi } from '../room/masa/uyelik';
+import { uyelikGoc } from '../rules/odaUyeligi';
 import type { DiceMode } from '../rules/manualDice';
 import { DICE_MODES } from '../rules/manualDice';
 import type { CarryRule } from '../rules/carry';
@@ -154,7 +155,7 @@ function cevrimiciOf(v: unknown): CevrimiciGirdi[] {
     const k = g.kopya as { id?: unknown; sheet?: unknown } | null;
     if (typeof g.karakterId !== 'string' || typeof g.istemciId !== 'string' || !k || typeof k !== 'object' || k.id !== g.karakterId || !k.sheet) continue;
     if (out.some((o) => o.karakterId === g.karakterId)) continue;
-    out.push({ karakterId: g.karakterId, istemciId: g.istemciId, kopya: g.kopya as SavedCharacter, kopyaZamani: typeof g.kopyaZamani === 'string' ? g.kopyaZamani : '', ...(Number.isInteger(g.rev) && (g.rev as number) > 0 ? { rev: g.rev as number } : {}) });
+    out.push({ karakterId: g.karakterId, istemciId: g.istemciId, kopya: uyelikGoc(g.kopya as SavedCharacter), kopyaZamani: typeof g.kopyaZamani === 'string' ? g.kopyaZamani : '', ...(Number.isInteger(g.rev) && (g.rev as number) > 0 ? { rev: g.rev as number } : {}) });
   }
   return out.slice(0, MAX_PARTY);
 }

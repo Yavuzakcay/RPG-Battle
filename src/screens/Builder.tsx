@@ -34,6 +34,7 @@ import { LEVEL_CAP } from '../app/limits';
 import { roomOverlay } from '../oda/active';
 import { alignmentAutoOnly, alignmentEnabled, alignmentRace } from '../app/features';
 import { AlignmentGrid, type AxisEdit } from '../ui/AlignmentGrid';
+import { uyelikleriOf } from '../rules/odaUyeligi';
 import { creationAlignment, manualEdit, manuallyEdited, pickSquare, registeredAlignment, setAxis, squareAxes, suggestedStart, withAxis } from '../rules/alignmentShift';
 import { DiceStep } from '../ui/DiceStep';
 import { RecoBar, RecoProvider, RecoTag, useRecoSets } from './builder/Reco';
@@ -387,7 +388,7 @@ export function withAlignment(ch: SavedCharacter, initial: SavedCharacter, gm = 
 }
 
 /** HIZALANMA-DUZENLE: eksenler düzenlenebilir mi: Game Master'ın oda kopyasında her zaman, oyuncuda karakter hiçbir odaya üye değilken. */
-export const alignmentEditable = (initial: SavedCharacter, gm: boolean): boolean => gm || (!initial.uyelik && !alignmentAutoOnly());
+export const alignmentEditable = (initial: SavedCharacter, gm: boolean): boolean => gm || (!uyelikleriOf(initial).length && !alignmentAutoOnly());
 
 /**
  * SD12: kare seçici (satırlar Good/Neutral/Evil, sütunlar Lawful/Neutral/Chaotic): önerilen kare "Önerilen" etiketli, seçili
@@ -441,7 +442,7 @@ function AlignmentStep(props: { c: SavedCharacter; setC: (f: (x: SavedCharacter)
   const carpan = old ? old.katkiCarpani ?? 1 : KATKI_CARPANI; // eski karakter kendi çarpanıyla (kayıttakiyle aynı hesap)
   const list = startContributions(props.c.sheet, alignmentRace(), carpan, old?.esitBaslangic);
   const computed = startValue(list);
-  const uyelik = props.gm ? undefined : props.initial.uyelik;
+  const uyelikler = props.gm ? [] : uyelikleriOf(props.initial);
   const acik = alignmentEditable(props.initial, props.gm);
   const sorted = [...list.filter((x) => x.kaynak !== 'irk'), ...list.filter((x) => x.kaynak === 'irk')];
   const sign = (n: number) => (n > 0 ? `+${n}` : String(n));
@@ -454,7 +455,7 @@ function AlignmentStep(props: { c: SavedCharacter; setC: (f: (x: SavedCharacter)
   // HIZALANMA-DUZENLE: kayıtlı karakterde düzenleme hep asıl hâlden kurulur (günlüğe tek satır); asıl değerlere dönünce satır da kalkar.
   const move = (x: Axes) => put(asil ? manualEdit(asil, x, '', '') : shown);
   const edit: AxisEdit | undefined = !acik ? undefined : { onChange: (k, v) => (asil ? move(setAxis(axesOf(shown), k, v)) : put(withAxis(shown, k, v))) };
-  const kilit = uyelik ? H.lockedRoom(uyelik.ad) : H.autoOnly;
+  const kilit = uyelikler.length ? H.lockedRooms(uyelikler.map((u) => u.ad)) : H.autoOnly;
   return (
     <div className="align-step">
       <p className="mute">{H.intro}</p>

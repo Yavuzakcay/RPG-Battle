@@ -18,6 +18,7 @@ import type { DiceRequest, Rng } from '../rules/dice';
 import type { ReactionAnswer, ReactionRequest } from '../rules/reactionChoice';
 import { komutYetkisi } from './auth';
 import type { SavedCharacter } from '../rules/builder';
+import { uyelikleriOf, uyelikYaz } from '../rules/odaUyeligi';
 import { anahtarUret } from './code';
 import { kanonikJson, ozet } from './hash';
 import { karakterFarki, ucYonluBirlestir, yamaAlanlari, yamaUygula, type Yama } from './karakter';
@@ -28,7 +29,7 @@ import { haritaAnahtari, haritaBoyutu, sisDegistir, sisGorunumu, sisKaydiMi, yen
 import { CIZGI_DAKIKADA, ISARET_SANIYEDE, cizgiEkle, cizgiGirdisiMi, cizgiSil, kovaGec, siraAnahtari, type Cizgi, type CizgiGirdisi, type CizimSilHedefi, type Isaret } from './masa/cizim';
 import { oyuncuKimligi } from './masa/cihaz';
 import type { HostKampanya } from './masa/kampanya';
-import { surenUyelikler, uyelikBirlestir, uyelikBitir, UYELIK_KANIT_AZAMI, uyelikKirp, type UyelikKaydi } from './masa/uyelik';
+import { degerKarakteri, surenUyelikler, uyelikBirlestir, uyelikBitir, uyelikDegeri, UYELIK_KANIT_AZAMI, uyelikKirp, type UyelikKaydi } from './masa/uyelik';
 import { notHizi, notSil, notYaz, oyuncuNotlari, type Not, type NotGirdisi, type NotRedNedeni } from './masa/notlar';
 import type { BaglantiDurumu, Rol, RoomTransport, Zarf } from './transport';
 
@@ -473,7 +474,7 @@ export class OdaHost {
     const k = u?.kopyalar.get(karakterId);
     if (!u || !k || yeni.id !== karakterId) return 'yok';
     if (this.kilitli()) return 'kilitli';
-    const yama = karakterFarki(k, { ...yeni, uyelik: k.uyelik });
+    const yama = karakterFarki(k, uyelikYaz(yeni, uyelikleriOf(k)));
     if (!yama.length) return 'ayni';
     this.surumYaz(u, yamaUygula(k, yama), 'gm', yamaAlanlari(yama));
     return 'tamam';
@@ -822,23 +823,28 @@ export class OdaHost {
     this.s.olay?.({ tur: 'uyelik', uyelikler: this.defter });
   }
 
-  /** Karakterin süren üyeliği (yoksa yenisi); numara kopyaya yazılır, `karakter_degisti` ile oyuncunun kaydına gider. */
-  private uyelikVer(u: HostUye, kopya: SavedCharacter): SavedCharacter {
+  /** Karakterin bu odadaki süren üyeliği (yoksa yenisi); kopyaya yalnız bu odanınki yazılır, `karakter_degisti` ile oyuncunun kaydına gider. */
+  private uyelikVer(u: HostUye, gelen: SavedCharacter): SavedCharacter {
     const oda = this.s.odaId;
-    if (!oda) return kopya;
-    const eski = this.defter.find((x) => !x.atildi && x.karakterId === kopya.id && (x.no === kopya.uyelik?.no || x.uyeId === u.istemciId || (!!u.oyuncuId && x.oyuncuId === u.oyuncuId)));
+    if (!oda) return gelen;
+    const eski = this.defter.find((x) => !x.atildi && x.karakterId === gelen.id && (uyelikleriOf(gelen).some((y) => y.no === x.no) || x.uyeId === u.istemciId || (!!u.oyuncuId && x.oyuncuId === u.oyuncuId)));
+    // Çekilmiş ya da oda kapanınca silinmiş kopya yeniden geliyor: Alignment odadaki son değerden (başka odada değiştirilmiş olabilir).
+    const hizalanma = eski?.deger && this.s.hizalanmaKilidi?.(degerKarakteri(gelen, eski.deger), gelen);
+    const kopya = hizalanma ? { ...gelen, hizalanma } : gelen, deger = uyelikDegeri(kopya);
     const kayit: UyelikKaydi = {
       ...(eski ?? { no: anahtarUret(this.s.rng), karakterId: kopya.id, zaman: this.saat() }), karakterAd: kopya.sheet.name, uyeId: u.istemciId, uyeAd: u.ad, ...(u.oyuncuId ? { oyuncuId: u.oyuncuId } : {}),
+      ...(deger ? { deger } : {}),
     };
     this.defterYaz([...this.defter.filter((x) => x.no !== kayit.no), kayit]);
-    return { ...kopya, uyelik: { oda, no: kayit.no, ad: this.oda.ad } };
+    return uyelikYaz(kopya, [{ oda, no: kayit.no, ad: this.oda.ad }]);
   }
 
   /** Üyenin gönderdiği kâğıtta üyelik ve kilitli hizalanma odadakinden (yalnız Game Master değiştirir). */
   private uyeKilidi(simdiki: SavedCharacter, gelen: SavedCharacter): SavedCharacter {
-    const { uyelik: _u, hizalanma: _h, ...r } = gelen;
-    const hizalanma = simdiki.uyelik && this.s.hizalanmaKilidi ? this.s.hizalanmaKilidi(simdiki, gelen) : gelen.hizalanma;
-    return { ...r, ...(simdiki.uyelik ? { uyelik: simdiki.uyelik } : {}), ...(hizalanma ? { hizalanma } : {}) };
+    const { uyelikler: _u, hizalanma: _h, ...r } = gelen;
+    const uyelikler = uyelikleriOf(simdiki);
+    const hizalanma = uyelikler.length && this.s.hizalanmaKilidi ? this.s.hizalanmaKilidi(simdiki, gelen) : gelen.hizalanma;
+    return uyelikYaz<SavedCharacter>({ ...r, ...(hizalanma ? { hizalanma } : {}) }, uyelikler);
   }
 
   // ---- Görev ODA-8f-2: kampanya notları ----
@@ -909,6 +915,9 @@ export class OdaHost {
     const g = [...(this.gecmis.get(kopya.id) ?? []), { rev, kopya }];
     this.gecmis.set(kopya.id, g.slice(-KARAKTER_GECMIS));
     u.kopyalar.set(kopya.id, kopya);
+    // HIZALANMA-DUZENLE: odadaki son Alignment deftere (`defterYaz` aynıysa yazmaz).
+    const deger = uyelikDegeri(kopya);
+    if (deger) this.defterYaz(this.defter.map((x) => (!x.atildi && uyelikleriOf(kopya).some((y) => y.no === x.no) ? { ...x, deger } : x)));
     if (kimden !== 'sonuc') this.kopyaYolla(u, kopya.id, kimden, alanlar, cakisan);
     this.s.olay?.({ tur: 'karakter_degisti', istemciId: u.istemciId, kopya, rev, kimden });
     if (alanlar.some((x) => x === 'sheet.name' || x === 'sheet.level' || x === 'sheet.classId' || x === 'sheet.classes' || x === 'sheet')) this.durumYay();
@@ -1165,7 +1174,7 @@ export class OdaHost {
     // Görev ODA-8f: kampanyadan süren kopyalar da (oyuncunun cihazında asıl karaktere yazılır).
     if (eski) for (const [id, k] of [...u.kopyalar]) {
       // HIZALANMA-DUZENLE: üyelik numarası olmayan (eski) kopya numarasını alır.
-      if (this.s.odaId && !k.uyelik) this.surumYaz(u, this.uyelikVer(u, k), 'oda', []);
+      if (this.s.odaId && !uyelikleriOf(k).length) this.surumYaz(u, this.uyelikVer(u, k), 'oda', []);
       else this.kopyaYolla(u, id, 'oda', []);
     }
     for (const id of sureler) this.kopyaYolla(u, id, 'oda', []);
@@ -1206,7 +1215,7 @@ export class OdaHost {
     const kayit = this.kampanya?.oyuncular.find((o) => o.oyuncuId === oyuncuId);
     const out: string[] = [];
     for (const kopya0 of kayit?.kopyalar ?? []) {
-      if (kopya0.uyelik && this.defter.some((x) => x.no === kopya0.uyelik?.no && x.atildi)) continue;
+      if (uyelikleriOf(kopya0).some((u) => this.defter.some((x) => x.no === u.no && x.atildi))) continue;
       if ([...this.uyeler.values()].some((x) => x.kopyalar.has(kopya0.id))) continue;
       if (this.s.karakterKabul?.(u.istemciId, kopya0, this.asama)) continue;
       const kopya = this.uyelikVer(u, kopya0);

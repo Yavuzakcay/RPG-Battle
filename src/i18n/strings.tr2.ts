@@ -712,7 +712,7 @@ export const TR_EXTRA = {
     myChars: 'Karakterlerin', send: 'Kopya gönder', sent: 'Gönderildi', withdraw: 'Geri al',
     memberNote: 'Gönderdiğin karakter odanın üyesi olur ve Alignment\'ı kilitlenir. Bağlantıyı kesmek ya da geri almak kilidi açmaz; yalnız Game Master odadan atınca açılır.',
     kick: 'Odadan at', kickConfirm: (ad: string): string => `${ad} odadan atılsın mı? Karakterlerinin kilidi açılır; isterse yeniden katılabilir. Savaştaysa karakteri sana kalır ve bu savaşın sonucu ona gitmez.`,
-    kickedNote: (adlar: string): string => `Game Master odadan attı: ${adlar}. Alignment kilidi açıldı.`,
+    kickedNote: (acilan: string, kilitli: string): string => `Game Master odadan attı.${acilan ? ` Alignment kilidi açıldı: ${acilan}.` : ''}${kilitli ? ` Başka oda yüzünden hâlâ kilitli: ${kilitli}.` : ''}`,
     absent: 'Şu an odada olmayan üyeler', absentHelp: 'Bu karakterler hâlâ odanın üyesi ve kilitli. Atarsan oyuncu bunu sonraki bağlantısında öğrenir.',
     pendingKick: (adlar: string): string => `Atıldı, henüz bağlanmadı: ${adlar}. Kilitleri bu odaya bir kez bağlanınca açılır.`,
     charRejected: { gecersiz: 'Karakter kabul edilmedi (geçersiz).', dolu: 'Parti dolu.', kilitli: 'Savaş sürerken karakter gönderilemez.', yetki: 'Bu karakter senin değil.', eski: '' } as Record<string, string>,
@@ -1474,7 +1474,9 @@ export const TR_EXTRA = {
       kinds: { kare: 'seçtiğin kare', kaydirma: 'eksenleri sen ayarladın', otomatik: 'otomatik', orta: 'orta nokta', 'satir-orta': 'satır orta çizgisi', 'sutun-orta': 'sütun orta çizgisi', gm: 'Game Master' } as Record<string, string>,
       autoOnly: 'Game Master ayarı: başlangıç yalnız otomatik.',
       pickTitle: 'Başlangıç karesi', pickHelp: 'Önerilen dağılım hazır geldi. Kare seçmek hızlı ayardır: bütün eksenler birlikte kayar, ortalamalar o karenin ortasına gelir. Eksenleri aşağıda tek tek de ayarlayabilirsin.', backAuto: 'Öneriye dön',
-      lockedRoom: (oda: string) => `Karakter "${oda}" odasının üyesi: Alignment'ı yalnız Game Master değiştirebilir. Game Master seni odadan atarsa kilit açılır.`,
+      lockedRooms: (odalar: readonly string[]) => (odalar.length === 1
+        ? `Karakter "${odalar[0]}" odasının üyesi: Alignment'ı yalnız Game Master değiştirebilir. Game Master seni odadan atarsa kilit açılır.`
+        : `Karakter ${odalar.length} odanın üyesi: ${odalar.map((o) => `"${o}"`).join(', ')}. Alignment'ı yalnız bu odaların Game Master'ları değiştirebilir. Kilit, hepsinden atılınca açılır.`),
       editHelp: 'Bu karakter hiçbir odada değil: eksenleri serbestçe değiştirebilirsin. Kare seçmek hızlı ayardır. Moral değişmez, günlük korunur.',
       saved: 'kayıtlı değer', editNote: 'Elle düzenlendi; kaydedince günlüğe yazılır.', backSaved: 'Kayıtlı değere dön',
       manual: (a: string, b: string): string => `elle düzenlendi (${a} → ${b})`,

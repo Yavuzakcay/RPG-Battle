@@ -491,7 +491,12 @@ Kullanıcı seçimi **B (Cloudflare Workers + Durable Objects)**; Fly.io yedek o
 ### 10.7 Oda üyeliği ve "Odadan at" (Görev HIZALANMA-DUZENLE, 2026-12-24; protokol 7 → 8)
 
 - **Üyelik karaktere bağlı, bağlantıya değil.** Host gönderilen karaktere rastgele 128 bit üyelik numarası verir; kopyaya yazılır
-  (`uyelik {oda, no, ad}`) ve var olan `karakter_degisti` ile oyuncunun asıl kaydına gider. Oradan sonra oyuncu Alignment'ı değiştiremez.
+  (`uyelikler: [{oda, no, ad}]`) ve var olan `karakter_degisti` ile oyuncunun asıl kaydına gider. Oradan sonra oyuncu Alignment'ı değiştiremez.
+- **Birden çok oda** (`src/rules/odaUyeligi.ts`): asıl karakterde oda başına bir üyelik durur; herhangi biri varken kilitli, ekran hepsinin adını
+  yazar. "Odadan at" yalnız o odanınkini siler, liste boşalınca kilit açılır. Odadaki kopyada yalnız o odanınki bulunur; istemci üyelikleri
+  kâğıtla göndermez, öbür odaların adı ve numarası o Game Master'a kopyayla gitmez. Eski tek `uyelik` kaydı okunurken listeye döner (`uyelikGoc`).
+- **Odanın kendi değeri:** defter süren üyelikte karakterin o odadaki son Alignment'ını tutar (`UyelikKaydi.deger`). Karakter geri çekilip ya da
+  oda kapanıp açılınca yeniden gönderilen kâğıtta bu değer geçerli; oyuncunun başka (kendi) odasında yaptığı değişiklik buraya taşınmaz.
 - **Defter Game Master'da** (`src/room/masa/uyelik.ts`): süren üyelikler ve atılanlar. Kampanyalı odada `Kampanya.uyelikler`, kampanyasızda
   `Oda.uyelikler`; kampanya başlatılınca/içe aktarılınca birleşir (atılmışlık kalıcı). En çok 300 kayıt; önce öğrenilmiş atılanlar düşer.
 - **Bitiren yalnız Game Master:** "Odadan at" (`OdaHost.at`), odada olmayan üyeler için aynı düğme (oda kapalıyken de; `uyelikleriAt`),
@@ -500,9 +505,10 @@ Kullanıcı seçimi **B (Cloudflare Workers + Durable Objects)**; Fly.io yedek o
 - **Kopuk oyuncu:** `katil` cihazdaki üyelik numaralarını gösterir; atılmış olan varsa host önce `red{atildi, bitenler}` yollar, cihaz o
   üyelikleri siler. Oyuncu isterse yeniden katılır (yeni numara, yeniden kilit; Game Master güncel değerleri görür). Aktarıcıya durum eklenmedi.
 - **Kimlik:** süren üyelik numarası da kimliktir: uygulaması kapanıp açılan oyuncu kopuk üyeliğini devralır, onay beklemez.
-- **Host denetler:** üyeden gelen kâğıtta `uyelik` ve hizalanma odadakinden alınır; alt sınıf değişince kuralın kendi güncellemesi ve dinlenme
+- **Host denetler:** üyeden gelen kâğıtta `uyelikler` ve hizalanma odadakinden alınır; alt sınıf değişince kuralın kendi güncellemesi ve dinlenme
   sayaçları geçer (`roomLocked`).
-- **Bilinen sınır:** karakterde tek üyelik durur; ikinci bir odaya gönderilirse kilit o odanındır.
+- **Bilinen sınır:** oyuncunun cihazında son bağlandığı odanın değeri görünür (kendi odasında Game Master olarak değiştirdiği de); ilk odaya bağlanınca o
+  odanın değeri geri gelir.
 - Testler `src/room/masa/uyelik.test.ts`, `src/screens/hizalanmaDuzenle.test.tsx`; uçtan uca `node scripts/hizalanma-duzenle-e2e.mjs`.
 
 ## 11. ODA-8: masa araçları (plan onaylandı 2026-12-19; §11.17)

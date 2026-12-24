@@ -5,6 +5,7 @@
 import { cleanStory } from '../rules/story';
 import { migrateCharacterAlignment } from '../rules/alignmentMigrate';
 import type { SavedCharacter } from '../rules/builder';
+import { uyelikGoc } from '../rules/odaUyeligi';
 
 const KEY = 'rpg-battle-characters';
 /**
@@ -22,7 +23,7 @@ export function loadCharacters(): SavedCharacter[] {
     const raw = localStorage.getItem(KEY);
     if (raw) {
       const list = JSON.parse(raw) as unknown;
-      if (Array.isArray(list)) return (list as SavedCharacter[]).map(migrateCharacterAlignment);
+      if (Array.isArray(list)) return (list as SavedCharacter[]).map((c) => uyelikGoc(migrateCharacterAlignment(c)));
     }
   } catch {
     // Bellek yok ya da bozuk.

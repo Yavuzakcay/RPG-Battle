@@ -1,10 +1,16 @@
 /**
  * HIZALANMA-DUZENLE: oda üyeliği defteri (saf). Karakter odaya girince host ona bir üyelik numarası verir; numara karakterin kaydında
- * (`SavedCharacter.uyelik`, oyuncunun cihazı) ve Game Master'ın defterinde (kampanyada `Kampanya.uyelikler`, kampanyasız odada
+ * (`SavedCharacter.uyelikler`, oyuncunun cihazı; oda başına bir) ve Game Master'ın defterinde (kampanyada `Kampanya.uyelikler`, kampanyasız odada
  * `Oda.uyelikler`) durur. Oyuncu bağlantıyı kesse, uygulamayı kapatsa ya da oda kapansa da üyelik sürer; yalnız Game Master'ın
  * "Odadan at"ı bitirir (`atildi`). Kopuk oyuncu bunu sonraki bağlantısında öğrenir (`red{atildi, bitenler}`).
  */
+import type { Alignment } from '../../rules/alignment';
+import type { SavedCharacter } from '../../rules/builder';
 import { sirMi } from './cihaz';
+
+/** Alignment'ın başlangıç katkılarını belirleyen kâğıt alanları (alt sınıf değişince kural güncellemesi için). */
+const KAYNAK = ['classId', 'subclassId', 'backgroundId', 'raceId', 'lineageId', 'celestialAwakening', 'level'] as const;
+export type UyelikDegeri = { hizalanma: Alignment; kaynak: Partial<Pick<SavedCharacter['sheet'], (typeof KAYNAK)[number]>> };
 
 export interface UyelikKaydi {
   /** Rastgele 128 bit (32 onaltılık hane). */
@@ -21,14 +27,30 @@ export interface UyelikKaydi {
   atildi?: string;
   /** Oyuncunun cihazına bildirildi. */
   iletildi?: true;
+  /** Süren üyelikte karakterin bu odadaki son Alignment'ı: kopya çekilip (ya da oda kapanıp) yeniden gönderilince başka yerde değişmiş değer geçmez. */
+  deger?: UyelikDegeri;
 }
 
 export const UYELIK_AZAMI = 300;
-/** Bir cihazın katılırken gösterebileceği üyelik numarası sayısı. */
-export const UYELIK_KANIT_AZAMI = 60;
+/** Bir cihazın katılırken gösterebileceği üyelik numarası sayısı (karakter başına birden çok oda). */
+export const UYELIK_KANIT_AZAMI = 300;
 export const uyelikNoMu = sirMi;
 
 const s = (v: unknown): v is string => typeof v === 'string';
+const nesne = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v);
+const degerMi = (v: unknown): v is UyelikDegeri => nesne(v) && nesne(v.kaynak) && nesne(v.hizalanma) && nesne(v.hizalanma.eksenler) && nesne(v.hizalanma.baslangic) && Array.isArray(v.hizalanma.gunluk);
+
+/** Kopyanın saklanacak değeri (hizalanması yoksa yok). */
+export const uyelikDegeri = (c: SavedCharacter): UyelikDegeri | undefined => c.hizalanma && {
+  hizalanma: c.hizalanma, kaynak: Object.fromEntries(KAYNAK.flatMap((k) => (c.sheet[k] === undefined ? [] : [[k, c.sheet[k]]]))),
+};
+/** Saklı değerin karakteri: yeniden gönderilen kâğıdın, odadaki son Alignment ve onun kaynaklarıyla hâli. */
+export function degerKarakteri(c: SavedCharacter, d: UyelikDegeri): SavedCharacter {
+  const sheet = { ...c.sheet } as Record<string, unknown>;
+  for (const k of KAYNAK) delete sheet[k];
+  return { ...c, sheet: { ...sheet, ...d.kaynak } as unknown as SavedCharacter['sheet'], hizalanma: d.hizalanma };
+}
+
 export function uyelikNormal(v: unknown): UyelikKaydi[] {
   if (!Array.isArray(v)) return [];
   const out: UyelikKaydi[] = [];
@@ -37,6 +59,7 @@ export function uyelikNormal(v: unknown): UyelikKaydi[] {
     out.push({
       no: x.no, karakterId: x.karakterId, karakterAd: s(x.karakterAd) ? x.karakterAd.slice(0, 60) : '?', uyeId: s(x.uyeId) ? x.uyeId : '', uyeAd: s(x.uyeAd) ? x.uyeAd.slice(0, 40) : '?',
       ...(s(x.oyuncuId) ? { oyuncuId: x.oyuncuId } : {}), zaman: s(x.zaman) ? x.zaman : '', ...(s(x.atildi) ? { atildi: x.atildi } : {}), ...(x.iletildi === true ? { iletildi: true as const } : {}),
+      ...(!s(x.atildi) && degerMi(x.deger) ? { deger: x.deger } : {}),
     });
   }
   return uyelikKirp(out);
@@ -55,7 +78,8 @@ export function uyelikBirlestir(...defterler: Array<readonly UyelikKaydi[] | und
   const m = new Map<string, UyelikKaydi>();
   for (const x of defterler.flatMap((d) => d ?? [])) {
     const o = m.get(x.no), atildi = o?.atildi ?? x.atildi;
-    m.set(x.no, { ...o, ...x, ...(atildi ? { atildi } : {}), ...(o?.iletildi || x.iletildi ? { iletildi: true as const } : {}) });
+    const { deger, ...r } = { ...o, ...x };
+    m.set(x.no, { ...r, ...(atildi ? { atildi } : deger ? { deger } : {}), ...(o?.iletildi || x.iletildi ? { iletildi: true as const } : {}) });
   }
   return uyelikKirp([...m.values()]);
 }
@@ -66,7 +90,7 @@ export const bekleyenAtilanlar = (d: readonly UyelikKaydi[]): UyelikKaydi[] => d
 
 /** Verilen numaraların üyeliği biter. */
 export const uyelikBitir = (d: readonly UyelikKaydi[], nolar: ReadonlySet<string>, zaman: string, iletildi = false): UyelikKaydi[] =>
-  d.map((x) => (nolar.has(x.no) ? { ...x, atildi: x.atildi ?? zaman, ...(iletildi ? { iletildi: true as const } : {}) } : x));
+  d.map((x) => { if (!nolar.has(x.no)) return x; const { deger: _d, ...r } = x; return { ...r, atildi: x.atildi ?? zaman, ...(iletildi ? { iletildi: true as const } : {}) }; });
 
 /** Süren üyelikler oyuncu başına (kampanya kimliği, yoksa istemci kimliği). */
 export function uyelikGruplari(d: readonly UyelikKaydi[]): Array<{ anahtar: string; ad: string; kayitlar: UyelikKaydi[] }> {

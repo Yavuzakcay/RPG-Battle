@@ -33,7 +33,7 @@ const POINT_COST: Record<number, number> = { 8: 0, 9: 1, 10: 2, 11: 3, 12: 4, 13
 /** Görev K2a: `roll` zarla 4d6 (en düşük atılır, 6 kez); değerler `rolled`'da kalır, yeniden atılmaz. */
 export type ScoreMethod = 'standard' | 'pointBuy' | 'roll';
 
-/** HIZALANMA-DUZENLE: `oda` oda kaydının kimliği, `no` üyelik numarası (`room/masa/uyelik.ts`), `ad` odanın adı. */
+/** HIZALANMA-DUZENLE: `oda` oda kaydının kimliği, `no` üyelik numarası (`room/masa/uyelik.ts`), `ad` odanın adı. Liste işlemleri `rules/odaUyeligi.ts`. */
 export interface OdaUyeligi { oda: string; no: string; ad: string }
 
 /** Kayıtlı karakter: form ve oluşturucunun ek bilgileri. */
@@ -59,8 +59,8 @@ export interface SavedCharacter {
   zar?: string;
   /** SD8 eki: açılmış Alignment zarları (`hizalanma-<kare>`, tekrarsız); açılan zar kalıcıdır. */
   hizalanmaZarlar?: string[];
-  /** HIZALANMA-DUZENLE: süren oda üyeliği (yalnız Game Master'ın "Odadan at"ı kaldırır); varken oyuncu Alignment'ı düzenleyemez. Yoksa odasız. */
-  uyelik?: OdaUyeligi;
+  /** HIZALANMA-DUZENLE: süren oda üyelikleri (oda başına bir; yalnız o odanın Game Master'ının "Odadan at"ı kaldırır); en az biri varken oyuncu Alignment'ı düzenleyemez. Yoksa odasız. */
+  uyelikler?: OdaUyeligi[];
   /** Kuyruk KQ4 CK1: isteğe bağlı hikâye metinleri (boş alanlar yazılmaz); yoksa eski kayıt. */
   hikaye?: Hikaye;
   /** Kuyruk K51: karakter kayıt sürümü (yoksa 1; 2 = hizalanma alanı, 3 = hikâye alanı tanınır, 4 = çoklu sınıf `sheet.classes`, Görev MC1, 5 = on iki eksenli hizalanma, HIZALANMA-8EKSEN). */

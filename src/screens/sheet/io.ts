@@ -7,6 +7,7 @@ import { CHARACTER_SAVE_VERSION } from '../../app/storage';
 import { MAX_PARTY } from '../../app/limits';
 import { savableCharacter, type SavedCharacter } from '../../rules/builder';
 import { migrateCharacterAlignment } from '../../rules/alignmentMigrate';
+import { uyelikGoc, uyelikYaz } from '../../rules/odaUyeligi';
 import { cleanStory } from '../../rules/story';
 import { externalSubclasses } from '../../rules/subclasses';
 
@@ -46,7 +47,7 @@ export function parseCharacterFile(text: string): ParsedImport {
   if (typeof c.id !== 'string' || !c.id || !okSheet || !Array.isArray(c.classSkills) || !Array.isArray(c.otherSkills)) return { ok: false, error: 'fields' };
   const { hikaye, ...rest } = c as unknown as SavedCharacter & { hikaye?: unknown };
   const h = cleanStory(hikaye);
-  const character = migrateCharacterAlignment({ ...rest, ...(h ? { hikaye: h } : {}) } as SavedCharacter);
+  const character = uyelikGoc(migrateCharacterAlignment({ ...rest, ...(h ? { hikaye: h } : {}) } as SavedCharacter));
   return { ok: true, character, file: raw as unknown as CharacterFile };
 }
 
@@ -56,8 +57,7 @@ export function addImported(list: SavedCharacter[], c: SavedCharacter, asCopy: b
   const clash = list.some((x) => x.id === c.id);
   if (clash && !asCopy) return { ok: false, error: 'dup' };
   // HIZALANMA-DUZENLE: yeni kimlikli kopya odanın üyesi değildir.
-  const { uyelik: _u, ...serbest } = c;
-  const added = clash ? { ...serbest, id: newId() } : c;
+  const added = clash ? { ...uyelikYaz(c, []), id: newId() } : c;
   return { ok: true, list: [...list, added], added };
 }
 

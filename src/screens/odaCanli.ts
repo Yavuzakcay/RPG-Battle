@@ -43,6 +43,7 @@ import { cihazSirri, kampanyaGuncelle, kampanyaOku, kampanyaSil, odaDefteri } fr
 import { surenUyelikler, uyelikBitir, type UyelikKaydi } from '../room/masa/uyelik';
 import { alignmentRace } from '../app/features';
 import { roomLocked, withCounters } from '../rules/alignmentShift';
+import { uyelikCikar, uyelikKat, uyelikleriOf, uyelikYaz } from '../rules/odaUyeligi';
 import { kampanyaSirri, oyuncuKimligi } from '../room/masa/cihaz';
 import { acikOturum, hostKampanyasi, kampanyaNotlari, kampanyaUyelikleri, oturumBaslat, oturumBitir, oturumOzetiBagla, oyuncuGordu, oyuncuKopyalari, type Kampanya } from '../room/masa/kampanya';
 import { notYaz, type NotGirdisi, type NotRedNedeni } from '../room/masa/notlar';
@@ -589,9 +590,10 @@ function kopyaGeldi(c: OdaIstemci, o: Extract<IstemciOlayi, { tur: 'karakter_deg
     if (!ch) return list;
     // Önceki oda hâli bilinmiyorsa (sayfa yenilendi) odadaki hâl geçerli.
     const birlesik = o.onceki ? ucYonluBirlestir(o.onceki, o.kopya, ch).sonuc : o.kopya;
-    // HIZALANMA-DUZENLE: üyelik ve hizalanma hep odadakinden (yalnız dinlenme sayaçları bu cihazdan).
-    const { uyelik: _u, hizalanma: _h, ...r } = birlesik;
-    const yeni: SavedCharacter = { ...r, ...(o.kopya.uyelik ? { uyelik: o.kopya.uyelik } : {}), ...(o.kopya.hizalanma ? { hizalanma: withCounters(o.kopya.hizalanma, birlesik.hizalanma) } : {}) };
+    // HIZALANMA-DUZENLE: hizalanma hep odadakinden (yalnız dinlenme sayaçları bu cihazdan); odanın üyeliği listeye eklenir, öbür odalarınki kalır.
+    const { hizalanma: _h, ...r } = birlesik;
+    const uye = uyelikleriOf(o.kopya)[0], uyelikler = uyelikleriOf(ch);
+    const yeni = uyelikYaz<SavedCharacter>({ ...r, ...(o.kopya.hizalanma ? { hizalanma: withCounters(o.kopya.hizalanma, birlesik.hizalanma) } : {}) }, uye ? uyelikKat(uyelikler, uye) : uyelikler);
     if (kanonikJson(yeni) === kanonikJson(ch)) return list;
     c.gonderilen.set(ch.id, kanonikJson(yeni));
     return list.map((x) => (x.id === ch.id ? yeni : x));
@@ -629,20 +631,26 @@ export const cizimAboneOl = (fn: (o: Extract<IstemciOlayi, { tur: 'cizim' | 'isa
 /** Bu cihazdaki karakterlerin üyelik numaraları (katılırken gösterilir). */
 function uyelikNumaralari(): string[] {
   let out: string[] = [];
-  asilKarakterYaz((list) => { out = list.flatMap((c) => (c.uyelik ? [c.uyelik.no] : [])); return list; });
+  asilKarakterYaz((list) => { out = list.flatMap((c) => uyelikleriOf(c).map((u) => u.no)); return list; });
   return out;
 }
 
-/** HIZALANMA-DUZENLE: odadan atıldı: biten üyelikler karakterlerden kalkar (kilit açılır). */
+/** HIZALANMA-DUZENLE: odadan atıldı: yalnız biten üyelikler karakterlerden kalkar; başka odaya üye olmayanın kilidi açılır. */
 function odadanAtildi(c: OdaIstemci, bitenler: readonly string[]): void {
   atildi = true;
   c.kopyalar.clear();
-  let adlar: string[] = [];
+  const acilan: string[] = [], kilitli: string[] = [];
   asilKarakterYaz((list) => {
-    adlar = list.filter((x) => x.uyelik && bitenler.includes(x.uyelik.no)).map((x) => x.sheet.name);
-    return adlar.length ? list.map((x) => { if (!x.uyelik || !bitenler.includes(x.uyelik.no)) return x; const { uyelik: _u, ...r } = x; return r; }) : list;
+    acilan.length = kilitli.length = 0;
+    const bitti = (x: SavedCharacter) => uyelikleriOf(x).some((u) => bitenler.includes(u.no));
+    return list.some(bitti) ? list.map((x) => {
+      if (!bitti(x)) return x;
+      const kalan = uyelikCikar(uyelikleriOf(x), bitenler);
+      if (kalan.length) kilitli.push(`${x.sheet.name} (${kalan.map((u) => u.ad).join(', ')})`); else acilan.push(x.sheet.name);
+      return uyelikYaz(x, kalan);
+    }) : list;
   });
-  if (adlar.length) asilKarakterYaz((list) => list, t().odaCevrimici.kickedNote(adlar.join(', ')));
+  if (acilan.length || kilitli.length) asilKarakterYaz((list) => list, t().odaCevrimici.kickedNote(acilan.join(', '), kilitli.join(', ')));
 }
 
 function oturumGuncelle(c: OdaIstemci, o: IstemciOlayi): void {

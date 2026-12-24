@@ -10,6 +10,7 @@
 import type { SavedCharacter } from '../../rules/builder';
 import { kimlikMi } from './cihaz';
 import { uyelikNormal, type UyelikKaydi } from './uyelik';
+import { uyelikGoc, uyelikleriOf } from '../../rules/odaUyeligi';
 import { notlarNormal, type Not, type SeviyeAtlama } from './notlar';
 
 export const KAMPANYA_SURUM = 1;
@@ -174,8 +175,8 @@ export function oturumOzetiBagla(k: Kampanya, notId: string, simdi: string): Kam
 export function kampanyaUyelikleri(k: Kampanya, uyelikler: readonly UyelikKaydi[], simdi: string): Kampanya {
   if (JSON.stringify(k.uyelikler) === JSON.stringify(uyelikler)) return k;
   const biten = new Set(uyelikler.filter((x) => x.atildi).map((x) => x.no));
-  return degisti(k, simdi, { uyelikler: [...uyelikler], oyuncular: k.oyuncular.map((o) => (o.kopyalar.some((c) => c.uyelik && biten.has(c.uyelik.no))
-    ? { ...o, kopyalar: o.kopyalar.filter((c) => !c.uyelik || !biten.has(c.uyelik.no)) } : o)) });
+  const bitti = (c: SavedCharacter) => uyelikleriOf(c).some((u) => biten.has(u.no));
+  return degisti(k, simdi, { uyelikler: [...uyelikler], oyuncular: k.oyuncular.map((o) => (o.kopyalar.some(bitti) ? { ...o, kopyalar: o.kopyalar.filter((c) => !bitti(c)) } : o)) });
 }
 
 export const kampanyaAdlandir = (k: Kampanya, ad: string, simdi: string): Kampanya =>
@@ -188,7 +189,7 @@ const obj = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'o
 
 function oyuncuNormal(v: unknown): KampanyaOyuncusu | null {
   if (!obj(v) || !kimlikMi(v.oyuncuId)) return null;
-  const kopyalar = Array.isArray(v.kopyalar) ? v.kopyalar.filter((c): c is SavedCharacter => obj(c) && str(c.id) && obj(c.sheet)) : [];
+  const kopyalar = Array.isArray(v.kopyalar) ? v.kopyalar.filter((c): c is SavedCharacter => obj(c) && str(c.id) && obj(c.sheet)).map(uyelikGoc) : [];
   const idler = Array.isArray(v.karakterIdler) ? [...new Set(v.karakterIdler.filter(str))].slice(-OYUNCU_KARAKTER_AZAMI) : [];
   const ilk = str(v.ilkGorulme) ? v.ilkGorulme : '';
   return {

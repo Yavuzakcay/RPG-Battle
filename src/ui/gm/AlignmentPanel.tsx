@@ -12,6 +12,7 @@ import { ALIGN, ALIGN_EVENTS, alignmentLabel, alignmentOf, axesOf, correctValue,
 import { applyAlignAct, applyTurningPoint, characterMoral, swingOf, type AlignAct, type MoralCtx, type MoralResult } from '../../rules/alignmentMoral';
 import { currentStatus } from '../../rules/characterRest';
 import type { SavedCharacter } from '../../rules/builder';
+import { uyelikleriOf } from '../../rules/odaUyeligi';
 import { AlignmentGrid } from '../AlignmentGrid';
 import { getLang, t } from '../../i18n';
 
@@ -51,8 +52,9 @@ export function AlignmentPanel(props: { characters: SavedCharacter[]; onUpdate: 
   const c = props.characters.find((x) => x.id === id) ?? props.characters[0];
   if (!c) return null;
   const a = alignmentOf(c.hizalanma);
-  // HIZALANMA-DUZENLE: başka bir odanın üyesi olan karakter bu cihazda düzenlenmez; odanın Game Master'ı (oda kaydı bu cihazda) düzenler.
-  const kilit = c.uyelik && !loadRooms().some((r) => r.id === c.uyelik?.oda) ? c.uyelik.ad : null;
+  // HIZALANMA-DUZENLE: başka bir odanın da üyesi olan karakter bu cihazda düzenlenmez (kendi açtığı oda kilidi açmaz); odanın Game Master'ı (oda kaydı bu cihazda) düzenler.
+  const uyelikler = uyelikleriOf(c), odalar = uyelikler.length ? loadRooms() : [];
+  const kilit = uyelikler.filter((u) => !odalar.some((r) => r.id === u.oda)).map((u) => u.ad);
   const now = () => new Date().toISOString();
   const sign = (n: number) => (n > 0 ? `+${n}` : String(n));
   const cm = props.moralBond ? characterMoral(c.sheet, c.status) : null;
@@ -82,8 +84,8 @@ export function AlignmentPanel(props: { characters: SavedCharacter[]; onUpdate: 
         </select>
       </label>
       <AlignmentGrid value={a} start={a.baslangic} label={a} bars />
-      {kilit && <p className="mute" data-testid="align-locked">{H.lockedRoom(kilit)}</p>}
-      <fieldset className="align-lock" disabled={!!kilit}>
+      {kilit.length > 0 && <p className="mute" data-testid="align-locked">{H.lockedRooms(kilit)}</p>}
+      <fieldset className="align-lock" disabled={kilit.length > 0}>
       {labelPath(a, lang).length > 0 && <p className="align-path" title={H.pathHelp}>{H.path}: {labelPath(a, lang).join(' → ')}</p>}
       {cm && (
         <p className="mute">{H.moralLine(cm.moral, cm.max)}{swingOf(cm) !== 1 ? ` · ${H.swing(swingOf(cm))}` : ''}</p>

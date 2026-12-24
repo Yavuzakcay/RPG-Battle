@@ -11,6 +11,7 @@ import type { BattleEvent, BattleState, Command } from '../battle/types';
 import type { DiceRequest } from '../rules/dice';
 import type { ReactionAnswer, ReactionRequest } from '../rules/reactionChoice';
 import type { SavedCharacter } from '../rules/builder';
+import { uyelikYaz } from '../rules/odaUyeligi';
 import { kanonikJson, ozet } from './hash';
 import type { OzelKayit } from './host';
 import { karakterFarki } from './karakter';
@@ -161,7 +162,7 @@ export class OdaIstemci {
 
   /** Görev ODA-4 (madde 8): gönderilen kopyanın kanonik JSON'u (savaş sonucu dönünce asıl karakter değişmiş mi). */
   readonly gonderilen = new Map<string, string>();
-  karakterGonder(kopya: SavedCharacter): void { this.gonderilen.set(kopya.id, kanonikJson(kopya)); this.gonder({ t: 'karakter_gonder', kopya }); }
+  karakterGonder(kopya: SavedCharacter): void { this.gonderilen.set(kopya.id, kanonikJson(kopya)); this.gonder({ t: 'karakter_gonder', kopya: uyelikYaz(kopya, []) }); }
 
   /** Görev ODA-6a: kopyaların odadaki hâli ve sürümü (host'un son bildirdiği). */
   readonly kopyalar = new Map<string, { rev: number; kopya: SavedCharacter }>();
@@ -172,7 +173,8 @@ export class OdaIstemci {
   karakterDegistir(ch: SavedCharacter): boolean {
     const k = this.kopyalar.get(ch.id);
     if (!k) return false;
-    const yama = karakterFarki(k.kopya, ch);
+    // Üyelikleri yalnız host verir; öbür odaların üyelikleri de bu odaya gitmez.
+    const yama = karakterFarki(uyelikYaz(k.kopya, []), uyelikYaz(ch, []));
     if (!yama.length) return false;
     this.gonderilen.set(ch.id, kanonikJson(ch));
     this.gonder({ t: 'karakter_degistir', karakterId: ch.id, tabanRev: k.rev, yama });

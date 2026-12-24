@@ -24,7 +24,7 @@ import type { Rol } from './transport';
  * `cizim_durum`/`cizim_eklendi`/`cizim_silindi`). 6: Görev ODA-8f (kampanya kimliği: host → oyuncu `kampanya_sor`, oyuncu
  * `katil`'i `kampanyaId` + `kampanyaSir` ile yeniden yollar; aktarıcı adaydan yalnız `katil` geçirir). 7: Görev ODA-8f-2
  * (kampanya notları `not_yaz`/`not_sil` → `notlar`/`not_degisti`/`not_silindi`/`not_red`; oyuncuya yalnız `herkes` notu). 8: HIZALANMA-DUZENLE
- * (oda üyeliği: `katil.uyelikler`, `red{atildi, bitenler}`, kopyada `uyelik`).
+ * (oda üyeliği: `katil.uyelikler`, `red{atildi, bitenler}`, odadaki kopyada `uyelikler`: yalnız o odanınki).
  */
 export const ODA_PROTOKOL = 8;
 /** Görev ODA-6b: özel mesajın azami uzunluğu (karakter). */

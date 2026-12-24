@@ -5,6 +5,7 @@
  * odadaki kopyadan farkı gönderir. Oda yoksa ikisi de etkisiz.
  */
 import type { SavedCharacter } from '../rules/builder';
+import { uyelikleriOf, uyelikYaz } from '../rules/odaUyeligi';
 
 type Yazici = (fn: (list: SavedCharacter[]) => SavedCharacter[], bildirim?: string) => void;
 let yazici: Yazici | null = null;
@@ -19,9 +20,7 @@ export function asilKarakterYaz(fn: (list: SavedCharacter[]) => SavedCharacter[]
  * kaybolmasın, eski üyelik geri yazılmasın).
  */
 export function uyelikKoru(yeni: SavedCharacter, depoda: SavedCharacter | undefined): SavedCharacter {
-  if (!depoda || yeni.uyelik?.no === depoda.uyelik?.no) return yeni;
-  const { uyelik: _u, ...r } = yeni;
-  return depoda.uyelik ? { ...r, uyelik: depoda.uyelik } : r;
+  return !depoda || JSON.stringify(uyelikleriOf(yeni)) === JSON.stringify(uyelikleriOf(depoda)) ? yeni : uyelikYaz(yeni, uyelikleriOf(depoda));
 }
 /** Oda istemcisi: kayıtları dinler (null: bırak). */
 export function canliGondericiAyarla(f: ((list: SavedCharacter[]) => void) | null): void { gonderici = f; }

@@ -80,7 +80,7 @@ try {
   await oy.waitForSelector('[data-testid="oda-lobi"]');
   await oy.locator('[data-testid="oda-kopya-gonder"]').first().click();
   await oy.waitForSelector('.oda-ready');
-  await oy.waitForFunction(() => !!JSON.parse(localStorage.getItem('rpg-battle-characters'))[0].uyelik);
+  await oy.waitForFunction(() => !!JSON.parse(localStorage.getItem('rpg-battle-characters'))[0].uyelikler);
   await gm.waitForSelector('[data-testid="oda-at"]');
   if (ekran) { await gm.bringToFront(); await gm.locator('[data-testid="oda-cevrimici"]').screenshot({ path: join(ekran, 'odadan-at.png') }); }
   // Sayfa kapanır (kopma): kilit sürer.
@@ -104,11 +104,11 @@ try {
   await oy.waitForSelector('[data-testid="oda-lobi"]');
   bekle(await oy.locator('.oda-ready').count() === 0, 'atılan karakter kendiliğinden geri geldi');
   await oy.locator('[data-testid="oda-kopya-gonder"]').first().click();
-  await oy.waitForFunction(() => !!JSON.parse(localStorage.getItem('rpg-battle-characters'))[0].uyelik);
+  await oy.waitForFunction(() => !!JSON.parse(localStorage.getItem('rpg-battle-characters'))[0].uyelikler);
   if (!(await gm.locator('[data-testid="kampanya-bitir"]').isVisible())) await gm.click('[data-testid="kampanya-kat"] > summary');
   await gm.click('[data-testid="kampanya-bitir"]');
   await oy.locator('.oda-error', { hasText: 'odadan attı' }).waitFor();
-  bekle(await oy.evaluate(() => !JSON.parse(localStorage.getItem('rpg-battle-characters'))[0].uyelik), 'kampanya bitince kilit açılmadı');
+  bekle(await oy.evaluate(() => !JSON.parse(localStorage.getItem('rpg-battle-characters'))[0].uyelikler), 'kampanya bitince kilit açılmadı');
   bekle(await gm.evaluate(() => { const o = JSON.parse(localStorage.getItem('rpg-battle-oda')); return !(o.odalar ?? o.list ?? o)[0].kampanyaId; }), 'oda kampanyaya bağlı kaldı');
   adim('yeniden katıldı ve kilitlendi; "Kampanyayı bitir" kilidi açtı');
   bekle(!hatalar.length, hatalar[0]);

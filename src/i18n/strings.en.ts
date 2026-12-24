@@ -251,7 +251,7 @@ export const en: Strings = {
     myChars: 'Your characters', send: 'Send copy', sent: 'Sent', withdraw: 'Withdraw',
     memberNote: 'A character you send becomes a member of the room and its Alignment is locked. Disconnecting or withdrawing does not unlock it; only the Game Master removing you does.',
     kick: 'Remove from room', kickConfirm: (ad: string): string => `Remove ${ad} from the room? Their characters unlock and they may join again. In a battle, their character stays with you and they do not get this battle's result.`,
-    kickedNote: (adlar: string): string => `The Game Master removed you from the room: ${adlar}. Alignment unlocked.`,
+    kickedNote: (acilan: string, kilitli: string): string => `The Game Master removed you from the room.${acilan ? ` Alignment unlocked: ${acilan}.` : ''}${kilitli ? ` Still locked by another room: ${kilitli}.` : ''}`,
     absent: 'Members not in the room right now', absentHelp: 'These characters are still members of the room and locked. If you remove them, the player finds out on their next connection.',
     pendingKick: (adlar: string): string => `Removed, not connected yet: ${adlar}. They unlock once they connect to this room.`,
     charRejected: { gecersiz: 'Character not accepted (invalid).', dolu: 'Party full.', kilitli: 'Characters cannot be sent during a battle.', yetki: 'This character is not yours.', eski: '' } as Record<string, string>,
@@ -1991,7 +1991,9 @@ export const en: Strings = {
       kinds: { kare: 'your chosen square', kaydirma: 'you adjusted the axes', otomatik: 'automatic', orta: 'centre', 'satir-orta': 'row centre line', 'sutun-orta': 'column centre line', gm: 'Game Master' } as Record<string, string>,
       pickTitle: 'Starting square', pickHelp: 'The suggested spread is ready. Picking a square is a quick preset: all axes shift together until the averages reach its centre. You can also set each axis below.', backAuto: 'Back to suggestion',
       autoOnly: 'Game Master setting: start is automatic only.',
-      lockedRoom: (oda: string) => `This character is a member of the room "${oda}": only the Game Master can change its Alignment. It unlocks if the Game Master removes you from the room.`,
+      lockedRooms: (odalar: readonly string[]) => (odalar.length === 1
+        ? `This character is a member of the room "${odalar[0]}": only the Game Master can change its Alignment. It unlocks if the Game Master removes you from the room.`
+        : `This character is a member of ${odalar.length} rooms: ${odalar.map((o) => `"${o}"`).join(', ')}. Only their Game Masters can change its Alignment. It unlocks once you are removed from all of them.`),
       editHelp: 'This character is in no room: you can change the axes freely. Picking a square is a quick preset. Morale does not change and the log is kept.',
       saved: 'saved value', editNote: 'Edited by hand; saving adds a line to the log.', backSaved: 'Back to saved value',
       manual: (a: string, b: string): string => `edited by hand (${a} → ${b})`,
