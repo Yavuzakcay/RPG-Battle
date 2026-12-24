@@ -274,6 +274,10 @@ export function pushAwayEvents(state: BattleState, origin: Offset, targetId: str
   return forcedMove(state, targetId, 'push', feet, by, rng, { origin });
 }
 
+/** Görev ITME-DUVAR (178+): yakalama ve itme, yakın dövüş saldırısı gibi, arada engel ya da büyü duvarı varken yapılamaz (duvarın adı). */
+const duvarArada = (state: BattleState, actor: Combatant, target: Combatant): string | null =>
+  state.map && s178On(state) ? barrierBetween(state, actor, target) : null;
+
 /**
  * Kuyruk 19 (anahtar `featuresK19`): oyuncunun Grapple'ı (SRD 5.2.1 Unarmed Strike seçeneği): Attack eyleminde bir saldırının
  * yerine; hedef en çok bir boyut büyük ve erişimde (bitişik); hedef STR ya da DEX save (yüksek olanı) DC 8 + STR (Martial
@@ -299,6 +303,8 @@ export function executeGrapple(state: BattleState, actor: Combatant, targetId: s
     if (state.map && (!actor.pos || !target.pos || gap(state, actor, target) !== adjacentHexes(state))) return fail('Yakalamak için hedef bitişik olmalı (5 ft).');
     if (acrossSlab(state, actor, target)) return fail('Arada kat döşemesi var.');
   }
+  const wall = duvarArada(state, actor, target);
+  if (wall) return fail(`${target.name} yakalanamaz: arada ${wall} var.`);
   const ability: 'str' | 'dex' = target.saves.str >= target.saves.dex ? 'str' : 'dex';
   const dc = shoveDc(actor, state);
   const save = resolveSave({ extra: saveDice(target, ability), modifier: target.saves[ability], dc, mode: saveMode('normal', target, ability), autoFail: autoFailsStrDexSave(target.conditions) }, rollTag(rng, { by: target.id }));
@@ -342,8 +348,7 @@ export function executeShove(state: BattleState, actor: Combatant, targetId: str
       if (!actor.pos || !target.pos || gap(state, actor, target) !== adjacentHexes(state)) return fail('İtmek için hedef bitişik olmalı (5 ft).');
       if (acrossSlab(state, actor, target)) return fail('Arada kat döşemesi var.');
     }
-    // Görev ITME-DUVAR (178+): yakın dövüş saldırısı gibi, arada engel ya da büyü duvarı varken itilmez ve yere düşürülmez.
-    const wall = s178On(state) ? barrierBetween(state, actor, target) : null;
+    const wall = duvarArada(state, actor, target);
     if (wall) return fail(`${target.name} itilemez: arada ${wall} var.`);
     if (effect === 'push') {
       const to = shoveHex(actor, target, state);
