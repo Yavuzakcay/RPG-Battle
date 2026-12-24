@@ -260,6 +260,18 @@
         "long": "all"
       }
     },
+    "magic-initiate-bard": {
+      "name": "Magic Initiate (Bard)",
+      "feature": "feat:magic-initiate",
+      "feat": "magic-initiate",
+      "featList": "bard",
+      "uses": {
+        "fixed": 1
+      },
+      "recharge": {
+        "long": "all"
+      }
+    },
     "magic-initiate-druid": {
       "name": "Magic Initiate (Druid)",
       "feature": "feat:magic-initiate",
@@ -2505,7 +2517,7 @@
     },
     "magic-initiate": {
       "status": "ok",
-      "note": "Görev G1, F1: geçmişten ya da seviye yuvasından (her seferinde farklı liste); iki cantrip + bir 1. seviye büyü her zaman hazır; uzun dinlenmede bir kez slotsuz (kaynak magic-initiate-<liste>), slotla da; yetenek INT/WIS/CHA seçilir, zorluk sınıfı ve saldırı ona göre. Spell Change (seviye atlarken değiştirme): oluşturucuda seçimler her zaman değiştirilebilir"
+      "note": "Görev G1, F1: geçmişten ya da seviye yuvasından (her seferinde farklı liste); iki cantrip + bir 1. seviye büyü her zaman hazır; uzun dinlenmede bir kez slotsuz (kaynak magic-initiate-<liste>), slotla da; yetenek INT/WIS/CHA seçilir, zorluk sınıfı ve saldırı ona göre. GECMIS-SON: Bard listesi yalnız Sanatkâr geçmişinden (oyuna özgü; serbest seçimde SRD'nin üç listesi). Spell Change (seviye atlarken değiştirme): oluşturucuda seçimler her zaman değiştirilebilir"
     },
     "savage-attacker": {
       "status": "ok",
