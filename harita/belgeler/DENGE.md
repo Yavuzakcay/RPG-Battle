@@ -2,6 +2,37 @@
 
 5. seviye 5 kişilik parti (Bor, Mira, Tavi, Sela, Kael), her senaryo 200 savaş, tohum 1–200, iki taraf da yapay zekâ ile. Komut: `npm run sim -- 200`. Hedef: parti galibiyeti %60–80. Canavar sayıları ve değerleri değiştirilmedi.
 
+## Not: AKIN-BIYOM (2026-12-24, kural sürümü 187) — 16 biyom satırının 14'ü Karışık'a ±15 puan içinde; 13. seviye Buzul ve Yerleşimler sert kaldı ⚠
+
+Akın koşusunu bitirme oranı: Normal, 5 savaş, 4 kişi (`boss-hedef`), satır başına 30 koşu (tohum 1–30), iki taraf da yapay zekâ. 30 koşuda standart hata yaklaşık ±9 puan.
+Kıyas, Karışık'ın kendi oranı: iki seviyede de **%44** (50 koşu, tohum 1–50). İlk 30 tohumda %50 ve %37 çıkmıştı; sekiz biyom bu sayıyla kıyaslandığı için yalnız Karışık'a 20 koşu eklendi.
+
+| Biyom | Seviye | İlk ölçüm | Fark | Çarpan (`carpan`) | **Son (veride)** | Boss'ta kayıp | Tur sınırı |
+|---|---:|---:|---:|---:|---|---:|---:|
+| Orman | 5 | %53 | +9 | – | **%53** | 8 | 4 |
+| Orman | 13 | %70 | +26 | 1,25 | **%37** (−7) | 11 | 3 |
+| Buzul | 5 | %37 | −7 | – | **%37** | 6 | 1 |
+| Buzul | 13 | %70 | +26 | 1,25 | **%20** (−24) ⚠ zor | 1 | 0 |
+| Dağ | 5 | %47 | +3 | – | **%47** | 7 | 6 |
+| Dağ | 13 | %53 | +9 | – | **%53** | 7 | 1 |
+| Bataklık | 5 | %47 | +3 | – | **%47** | 12 | 4 |
+| Bataklık | 13 | %77 | +33 | 1,35 | **%47** (+3) | 11 | 1 |
+| Çöl | 5 | %67 | +23 | 1,2 | **%50** (+6) | 10 | 2 |
+| Çöl | 13 | %37 | −7 | – | **%37** | 3 | 0 |
+| Yeraltı | 5 | %47 | +3 | – | **%47** | 16 | 1 |
+| Yeraltı | 13 | %53 | +9 | – | **%53** | 10 | 2 |
+| Volkan | 5 | %20 | −24 | 0,78 | **%57** (+13) | 2 | 0 |
+| Volkan | 13 | %23 | −21 | 0,8 | **%53** (+9) | 2 | 0 |
+| Yerleşimler | 5 | %33 | −11 | – | **%33** | 6 | 0 |
+| Yerleşimler | 13 | %63 | +19 | 1,18 | **%27** (−17) ⚠ zor | 9 | 1 |
+
+- **Kalan sapma:** 13. seviye Buzul (%20) ve Yerleşimler (%27). Tek ayar turu istendiği için ikinci düzeltme yapılmadı. Öneri, ölçülmedi: Buzul 1,25 → 1,12, Yerleşimler 1,18 → 1,08.
+- **Çarpan** 15 puandan fazla sapan yedi satıra kondu. Arası doğrusal: 1–4. seviye 5'in, 14–20. seviye 13'ün çarpanını alır; bu seviyeler biyom başına ölçülmedi. Kolay, Zor ve 7 savaş da ölçülmedi.
+- **Ortam verisi ölçüm sürerken değişti (#265, ESKI-HARITA PR-1):** ilk ölçüm eski veriyle. Yeni veride Yerleşimler 5'in 30, Yerleşimler 13'ün 13, Yeraltı 5'in 28, Karışık'ın yaklaşık %7 koşusu başka düşmanla kuruluyor; diğer satırlar aynı. Ölçüm baştan alınmadı; ayarlanan yedi satırın son ölçümü yeni veriyle. Kural sürümü 188 (SIPER-GIZLEN) ile ölçülmedi.
+- **Tur sınırı (40 tur) kayıp sayılır, oyuncunun takılması değildir:** bu savaşlarda yapay zekânın yönettiği parti, uzakta bekleyen ya da gizlenmiş son düşmana yürümüyor (çoğu Heykel Gölü, Adalar ve Troll'lü savaşlar; Karışık'ta da var). Biyom haritalarının hepsinde yol açık ya da oyuncunun açabildiği kapıyla kesik.
+- **Lav Gölü'nde yapay zekâ kararı** ortalama yaklaşık 4 kat hızlandı (ada taraması harita başına bellekte); kararlar aynı.
+- Komut: `npm run sim:akin -- 30 --seviye 5,13 --zorluk normal --biyom hepsi --ayrinti`.
+
 ## Not: HEDEF-SOR (2026-12-24, kural sürümü 187) — denge ölçülmedi, Malek formlarının gücü değişebilir
 
 Yapay zekâ (iki taraf) Power Word Kill ve Stun'ı yalnız 60 ft içindeki, gördüğü hedefe, Prismatic Spray'i yalnız konisine giren hedefe yapabiliyor. Önceden menzil dışındaki hedefe Power Word işliyor, Prismatic Spray boşa gidiyordu. Yaklaşma davranışı eklenmedi.
