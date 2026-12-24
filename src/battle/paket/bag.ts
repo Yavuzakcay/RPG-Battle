@@ -15,6 +15,7 @@ import { TEMIZLIK_VERSION } from '../temizlikSurum';
 import { YAKINDA_VERSION } from '../yakindaSurum';
 import { BUMERANG_VERSION } from '../bumerangSurum';
 import { SILAH_AILE_VERSION } from '../silahAileSurum';
+import { ESYA180_VERSION } from '../esya180Surum';
 import type { CharacterSheet } from '../../rules/stats';
 
 export type Ilkel = Record<string, unknown> & { tur: string };
@@ -109,6 +110,8 @@ export function itemBag(names: string[], /** GECE-KATALOG-KALAN: savaşın kural
       s136?: { ozellikler?: Array<{ id: string; ad: string; ilkeller: Ilkel[]; bag?: 'yok' | 'silahsiz'; /** Tur 5 */ yuva?: 'silah' | 'zirh' | 'tilsim' }> };
       /** Görev TEMIZLIK-DND D (137): aynı kimlikli s136 özelliğinin yerine geçer. */
       s137?: { ozellikler?: Array<{ id: string; ad: string; ilkeller: Ilkel[]; bag?: 'yok' | 'silahsiz'; yuva?: 'silah' | 'zirh' | 'tilsim' }> };
+      /** Görev HARIS-ESYA (180): aynı kimlikli gücün yerine geçer (Shadowstep Cloak: varış loş, parlakta yük harcanmaz). */
+      s180?: { ozellikler?: Array<{ id: string; ad: string; ilkeller: Ilkel[]; bag?: 'yok' | 'silahsiz'; yuva?: 'silah' | 'zirh' | 'tilsim' }> };
       /** Görev BUMERANG PR 1 (147): bumerang eşyalarının gücü (s136 biçimi; 146 ve altında yüklenmez, eşya taban silah gibi). */
       s147?: { ozellikler?: Array<{ id: string; ad: string; ilkeller: Ilkel[]; bag?: 'yok' | 'silahsiz'; yuva?: 'silah' | 'zirh' | 'tilsim' }> };
       /** Görev SILAH-AILELERI (154): sınıf silahı ailesinin gücü (s136 biçimi; 153 ve altında yüklenmez, eşya taban silah + bonus gibi). */
@@ -130,7 +133,8 @@ export function itemBag(names: string[], /** GECE-KATALOG-KALAN: savaşın kural
     // öneklenir, yük `pk-esya-<eşya>-<id>` dinlenmede `itemCharges.ts` kuralıyla). 135 ve altında yüklenmez.
     // Görev TEMIZLIK-DND D (137): `paket.s137` aynı kimlikli s136 gücünün yerine geçer (alan/hedefleme düzeltmeleri; 136 ve altı aynen).
     const s137 = ruleVersion >= TEMIZLIK_VERSION ? it?.paket?.s137?.ozellikler ?? [] : [];
-    const s136 = (ruleVersion >= YAKINDA_VERSION ? it?.paket?.s136?.ozellikler ?? [] : []).map((o) => s137.find((x) => x.id === o.id) ?? o)
+    const s180 = ruleVersion >= ESYA180_VERSION ? it?.paket?.s180?.ozellikler ?? [] : [];
+    const s136 = (ruleVersion >= YAKINDA_VERSION ? it?.paket?.s136?.ozellikler ?? [] : []).map((o) => s180.find((x) => x.id === o.id) ?? s137.find((x) => x.id === o.id) ?? o)
       .concat(ruleVersion >= BUMERANG_VERSION ? it?.paket?.s147?.ozellikler ?? [] : [])
       .concat(ruleVersion >= SILAH_AILE_VERSION ? it?.paket?.s154?.ozellikler ?? [] : [])
       .filter((o) => !o.yuva || o.yuva === (slot ?? 'tilsim'));

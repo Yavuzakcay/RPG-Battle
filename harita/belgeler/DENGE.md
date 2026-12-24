@@ -2,6 +2,50 @@
 
 5. seviye 5 kişilik parti (Bor, Mira, Tavi, Sela, Kael), her senaryo 200 savaş, tohum 1–200, iki taraf da yapay zekâ ile. Komut: `npm run sim -- 200`. Hedef: parti galibiyeti %60–80. Canavar sayıları ve değerleri değiştirilmedi.
 
+## Not: ATALET-AYAR (2026-12-24, yalnız can eki) — Atalet %10 hedefte
+
+Buz duvarı düzelince (178) kadro hâlâ kolaydı (%24). Yalnız bossun can eki değişti, seviye ve refakatçiler aynı. İki deneme hakkının ikisi de kullanıldı.
+100 savaş (tohum 1–100), Normal, 4 kişilik 20. seviye parti (`k18-fighter`), Açık Buzul, kural sürümü 178. Bitmeyen savaş kayıp sayılır.
+
+| Can eki / sv | Hedef % | Parti kazandı | Bitmeyen | Ort. tur | Partinin düştüğü tur | Bossun düştüğü savaş | Boss payı | Refakatçi payları |
+|---|---|---|---:|---:|---|---:|---|---|
+| −165 / 11 (önceki) | 5–15 | %24 ⚠ | 1 | 15,1 | 14. (4–30) | 26 | %37 | Balor %33, Ice Devil %20, Oni %6, Werebear %3 |
+| −100 / 11 (1. deneme) | 5–15 | %18 ⚠ | 2 | 15,0 | 14. (4–30) | 19 | %42 | Balor %31, Ice Devil %18, Oni %6, Werebear %3 |
+| **−25 / 11 (2. deneme, veride)** | 5–15 | **%10** hedefte | 3 | 15,4 | 14. (4–30) | 11 | %44 | Balor %30, Ice Devil %17, Oni %6, Werebear %3 |
+
+- 179'da (yoldaş kuralları) 30 savaş tekrarlandı (tohum 1–10, 41–50, 81–90): 178 ile birebir aynı.
+- Üç bitmeyen savaşta da 1–2 parti üyesi, Atalet, Ice Devil ve ikisinde Oni ayakta kaldı; nedeni izlenmedi.
+- Kolay satırı ve karar süresi yeniden ölçülmedi. Süre sınırı aşımı (174: ortalama 385 ms) ayrı iş.
+- Komut: `npm run sim:boss -- 100 --boss mahser-atalet --zorluk normal --parti k18-fighter --katki` (10'ar savaşlık parçalarla, `--ilk-tohum`).
+
+## Not: HARIS-ESYA (2026-12-24, kural sürümü 180) — Haris dört eşyayla, can eki −200: %8 hedefte; karar süresi ortalamada sınırı aşıyor ⚠
+
+Haris'e Gambler's Edge Ring, Shadowstep Cloak, Helm of Teleportation ve Stone of Good Luck takıldı (dördü de etkin: Use Magic Device). −130 canla hedefin altına düştü, can eki kullanıcının verdiği sınıra (−200) indi.
+
+100 savaş (tohum 1–100), Normal, 4 kişilik 20. seviye parti (`k18-fighter`), Açık Buzul gündüz. Komut: `npm run sim:boss -- 5 --boss mahser-haris --zorluk normal --parti k18-fighter --katki --ilk-tohum N`.
+
+| Haris | Can (eki) | Hedef % | Parti kazandı | Bitmeyen | Ort. tur | Partinin düştüğü tur | Boss payı | Refakatçi payları |
+|---|---|---|---|---:|---:|---|---|---|
+| eşyasız (174) | 207 (−130) | 5–15 | %12 | 1 | 9,9 | 8. (4–26) | %49 | Balor %30, Horned Devil %15, Glabrezu %5, Griffon %2 |
+| dört eşya (180) | 207 (−130) | 5–15 | %3 ⚠ | 0 | 8,7 | 7. (4–22) | %55 | Balor %27, Horned Devil %12, Glabrezu %4, Griffon %2 |
+| dört eşya (**180**) | 137 (**−200**) | 5–15 | **%8** hedefte | 0 | 8,4 | 7. (4–21) | %53 | Balor %28, Horned Devil %12, Glabrezu %4, Griffon %2 |
+
+Eşya kullanımı (−200, 100 savaş):
+
+| Eşya | İş | Savaş | Kez |
+|---|---|---:|---:|
+| Gambler's Edge Ring | saldırı zarında avantaj | 100 | 535 |
+| Shadowstep Cloak | Ölüm Perdesi (öldürünce görünmez) | 98 | 367 |
+| Shadowstep Cloak | Gölge Adımı (loştan loşa ışınlanma) | 0 | 0 |
+| Helm of Teleportation | Misty Step | 12 | 12 |
+| Stone of Good Luck | kurtarmaya +1 | 48 | 118 (49'unda sonucu başarıya çevirdi) |
+| Use Magic Device | 1d6 = 6, yük harcanmadı | 3 | 3 |
+
+- **Gölge Adımı gündüz haritasında çalışmaz:** Açık Buzul gündüz baştan sona parlak ışık. Aynı kadro gece varyantında 15 savaş: 3 savaşta 3 kez, üçünde de ışınladı ve sonraki saldırıya avantaj verdi (parti 0/15; yalnız kullanım denemesi).
+- **Miğfer seyrek:** yapay zekâ yürüyerek ya da uçarak iyi vuruş yerine varabiliyorsa yük harcamaz; yalnız kıstırılınca, ağır yaralıyken ya da yürüyüş yetmeyince ışınlanır.
+- **Karar süresi** (bossun kararları, telefon tahmini, 4 savaş, boş makine; sınır 250 / 1500): ortalama 214 → **331** ⚠, en uzun soğuk 957 → 1244, ısınmış 642 → 1109. Artışın bir kısmı yeni yer kararı; bir kısmı Steady Aim'le yerinde durmayı bırakması (yerinde durulan turda aranacak yer yoktu).
+- "Tek başına" ölçümü yinelenmedi.
+
 ## Not: KONS-YENIDEN + ITME-DUVAR (2026-12-24, kural sürümü 178) — Atalet'te kilitlenme bitti, galibiyet hâlâ hedefin üstünde ⚠
 
 Aynı konsantrasyon büyüsü yeniden yapılınca eskisinin alanı kalkıyor; Shove aradaki duvarı denetliyor. Ayar yapılmadı.
@@ -95,7 +139,7 @@ Süre: bossun kararları, telefon tahmini (ms), 4 savaş, başka ölçüm koşma
 | Boss | Can eki / sv | Hedef % | Parti kazandı | Tek başına | Bitmeyen | Partinin düştüğü tur | Boss payı | Refakatçi payları | Süre ort. | En uzun, soğuk | En uzun, ısınmış |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Hodbin | +150 / 20 | 5–15 | **%4** kabul (%4) | = | 0 | 9. (6–24) | %100 | – | 252 ⚠ | 1254 | 1018 |
-| Haris | −130 / 20 | 5–15 | **%12** hedefte | %88 | 1 | 8. (4–26) | %49 | Balor %30, Horned Devil %15, Glabrezu %5, Griffon %2 | 257 ⚠ | 1177 | 856 |
+| Haris (eşyasız; 180'de dört eşya, −200, %8: HARIS-ESYA notu) | −130 / 20 | 5–15 | **%12** hedefte | %88 | 1 | 8. (4–26) | %49 | Balor %30, Horned Devil %15, Glabrezu %5, Griffon %2 | 257 ⚠ | 1177 | 856 |
 | Hasid | −150 / 18 | 5–15 | **%12** hedefte | %84 | 0 | 7. (5–16) | %41 | Balor %38, Spirit Naga %10, Rakshasa %9, Swarm of Venomous Snakes %1 | 233 | 1293 | 964 |
 | Gazab | −200 / 12 | 5–15 | **%10** hedefte | %100 | 0 | 7. (4–15) | %44 | Balor %34, Horned Devil %13, Vrock %7, Minotaur of Baphomet %2 | 129 | 825 | 607 |
 | Semiz | −200 / 11 | 5–15 | **%5** hedefte | %100 | 0 | 6. (3–13) | %45 | Balor %31, Nalfeshnee %17, Hezrou %6, Wereboar %1 | 117 | 992 | 468 |

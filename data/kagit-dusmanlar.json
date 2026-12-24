@@ -3159,7 +3159,12 @@
         },
         "armorName": "Studded Leather Armor",
         "shield": false,
-        "itemNames": [],
+        "itemNames": [
+          "Gambler's Edge Ring",
+          "Shadowstep Cloak",
+          "Helm of Teleportation",
+          "Stone of Good Luck (Luckstone)"
+        ],
         "weapons": [
           {
             "name": "Rapier"
@@ -3232,7 +3237,7 @@
             "kimlik": "pit-fiend",
             "silah": "cutpurse"
           },
-          "canEk": -130
+          "canEk": -200
         }
       }
     },
@@ -3534,7 +3539,7 @@
             "kimlik": "pit-fiend",
             "silah": "lullaby-bell"
           },
-          "canEk": -165
+          "canEk": -25
         }
       }
     },

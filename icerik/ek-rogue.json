@@ -93,7 +93,7 @@
             "type": "passive",
             "status": "ok",
             "trait": "use-magic-device",
-            "note": "Kuyruk 19 (featuresK19): şarjlı eşya (değnek, asa) özelliği kullanılınca 1d6; 6 gelirse şarj harcanmaz. Ayarlanma sınırı (4) ve büyü parşömeni savaş dışı (eşya ayarlanması ve parşömen okuma kurulumda)."
+            "note": "Dört büyülü eşyaya uyum (oluşturucu ve savaş); yük harcayan her eşya gücünde 1d6, 6 gelirse yük harcanmaz (kural sürümü 180; önce yalnız eşyadan yapılan büyüde). Scrolls savaş dışı (parşömeni Zekâ ile okuma)."
           }
         },
         {

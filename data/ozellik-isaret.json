@@ -1,6 +1,9 @@
 {
-  "_not": "Görev B95-B: sınıf/alt sınıf özelliği kimliğinden (SRD kimliği, anahtarın ':' sonrası) motorun tanıdığı ek işaret. Paket verisi (icerik/) değişmeden çalışır; işaretin etkisi kural sürümüyle kapılıdır. second-story-work → jumper-dex: Thief Second-Story Work'ün Jumper'ı (atlama mesafesi DEX skoruyla; 97+, src/battle/movement.ts jumpRangeFeet).",
+  "_not": "Görev B95-B: sınıf/alt sınıf özelliği kimliğinden (SRD kimliği, anahtarın ':' sonrası) motorun tanıdığı ek işaret. Paket verisi (icerik/) değişmeden çalışır; işaretin etkisi kural sürümüyle kapılıdır. second-story-work → jumper-dex: Thief Second-Story Work'ün Jumper'ı (atlama mesafesi DEX skoruyla; 97+, src/battle/movement.ts jumpRangeFeet). uyumHakki: özelliğin verdiği uyum (attunement) hakkı: use-magic-device (Thief 13, SRD 5.2.1 \"You can attune to up to four magic items at once\") 4 (HARIS-ESYA, src/rules/stats.ts maxAttuned; 178 ve altında kurulan savaşçıda 3).",
   "isaretler": {
     "second-story-work": "jumper-dex"
+  },
+  "uyumHakki": {
+    "use-magic-device": 4
   }
 }

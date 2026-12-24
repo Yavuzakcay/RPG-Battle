@@ -97,6 +97,7 @@ import { cantripBonus, healBonus, healDice, healSelfAfter } from './cleric';
 import { castWithMetamagic, empowerCount, empowerRolls, innateFor, POINTS } from './sorcerer';
 import { oneDieBonus, SKIP_ALL, usedOnce, type OnceSkip } from './oneDieBonus';
 import { buyucu93On } from './buyucu93Surum';
+import { esya180On } from './esya180Surum';
 import { outOfTimeSpellEvents } from './katalog110';
 import { counterspellCheck, cuttingWordsDamage, damagedReactions, hitReactions, hunterDefenseEvents, targetedReactions } from './reactions';
 import { resourceLeft } from './types';
@@ -523,7 +524,8 @@ function executeCastOnce(state: BattleState, actor0: Combatant, cmd0: CastComman
   const r1 = ev69 ? finish(state, ev69) : r0;
   if (!r1.ok) return r1;
   // Kuyruk 19 (Thief 13 Use Magic Device; featuresK19): şarjlı eşyadan büyüde 1d6 = 6 ise şarj harcanmaz.
-  const charge = actor00.traits?.includes('use-magic-device') && globalRule(state, 'featuresK19')
+  // Görev HARIS-ESYA (180+): ortak kanca (`yukKoruma.ts`; bütün yük harcayan eşya güçleri), burada yalnız 179 ve altı.
+  const charge = !esya180On(state) && actor00.traits?.includes('use-magic-device') && globalRule(state, 'featuresK19')
     ? r1.events.findIndex((e) => e.type === 'feature_used' && e.feature.startsWith('item:')) : -1;
   const r = charge >= 0 && rollDie(6, rollTag(rng, { by: actor00.id })) === 6
     ? finish(state, [...r1.events.map((e, i) => (i === charge && e.type === 'feature_used' ? { ...e, remaining: Math.max(e.remaining, actor00.resources[e.feature] ?? e.remaining + 1) } : e)), { type: 'map_note', text: `${actor00.name}: Use Magic Device — şarj harcanmadı.` }])

@@ -82,6 +82,15 @@
     "_yerineOran": "Görev GUMUS-KILIT-160 (kural sürümü 160): Multiattack'ı yalnız yerine geçen büyü olmayan kullanıma (alan saldırısı, ek kullanım) inmiş canavarın eşiği; o kullanım yakın yerde de planda kaldığından şimdikinden iyi olması yeter (eşitlikte +1).",
     "yerineOran": 1
   },
+  "esya180": {
+    "_aciklama": "Görev HARIS-ESYA (kural sürümü 180; ai/esyaAi.ts): eşyasıyla ışınlanabilen, canavar tabanlı boss (Helm of Teleportation Misty Step, Shadowstep Cloak Gölge Adımı). oran: yeni yerdeki silah vuruşunun beklenen hasarı şimdikinin en az bu katı ise yer değiştirir (uzun menzil ve bitişik düşman dezavantajı biter, Sneak Attack açılır). hedefAday: bakılan düşman; yerAday: hedef başına denenen yer. kacisCan: eylemi bitince bitişikte düşman varken canı bu oranın altındaysa (ya da kusatma kadar bitişik düşman varsa) ışınlanıp uzaklaşır. siperCan: canı bu oranın altındaysa eylemi bitince onu daha az düşmanın gördüğü yere ışınlanır.",
+    "oran": 1.1,
+    "hedefAday": 3,
+    "yerAday": 2,
+    "kacisCan": 0.75,
+    "kusatma": 2,
+    "siperCan": 0.5
+  },
   "k148": {"_aciklama": "Görev V2-KILIT A (kural sürümü 148; ai.ts blockingGateCommand): kapalı kapı yolu kesiyor sayılır: kapı açıkken en yakın düşmana yürüme maliyeti en az farkFt kısalıyor ya da kapalıyken hiç yol yok (arama sınırı aramaFt). Bu tur yürüyerek düşmana ulaşabilen ya da saldırabilen karışmaz. Saldırı yeri adayı en çok saldiriYeri (en ucuz).", "farkFt": 15, "aramaFt": 600, "saldiriYeri": 30},
   "k150": {
     "_aciklama": "Görev OMEGA-YZ-150 (kural sürümü 150; yalnız yapay zekâ): kazan yaratık kendi turunu art arda yerAltiTur kez yer altında bitirdiyse o tur yüzeye çıkar ve yeniden kazmaz; yüzeye çıkış engelliyse yer altında en yakın çıkılabilir yere yürür (en çok adayEnCok yer denenir, en ucuzdan).",

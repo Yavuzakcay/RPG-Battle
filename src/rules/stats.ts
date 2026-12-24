@@ -3,11 +3,11 @@
  * Saf fonksiyonlar: ekran veya depolama bilmez, aynı girdiye hep aynı sonucu verir.
  */
 import { socketImpl } from './socketHook';
-import { SHIELD, armor as armorList, getClass, getRace, items as itemList, spellSlots } from '../data';
+import { SHIELD, armor as armorList, classDataLoaded, getClass, getRace, items as itemList, spellSlots } from '../data';
 import type { Item } from '../data/types';
 import { ABILITIES, abilityModifier, proficiencyBonus, type Ability } from './abilities';
 import { isSkill, SKILLS, skillTable, type Skill } from './skills';
-import { classKit, gainedFeatures, optionTraining, packTraining, speedBonus, type ClassKit } from './classFeatures';
+import { attuneSlots, classKit, gainedFeatures, optionTraining, packTraining, speedBonus, type ClassKit } from './classFeatures';
 import { activeSheet, applyIncreases, featEffects, sheetFeats, type Advancement } from './advancement';
 import { lineageEtki, raceSpeed } from './lineage';
 import { findSubclass } from './subclasses';
@@ -74,6 +74,8 @@ export interface CharacterSheet {
   celestialAwakening?: string;
   /** Kuyruk AS1b: savaş sürümü < 71'de oluşan savaşçı için alt soy mekaniği kapalı (yalnız savaş kurulumu yazar; kayda girmez). */
   soyKapali?: true;
+  /** Görev HARIS-ESYA: savaş sürümü < 180'de kurulan savaşçıda uyum sınırı 3 (yalnız motor yazar; kayda girmez). */
+  uyumEski?: true;
   /** Görev OLUSTURUCU-YUVA-HATASI: seviye seçimleri yuvaya bakmadan sayılır (yalnız kural sürümü 104 ve altında MC öncesi görünüm); kayda yazılmaz. */
   yuvaKapali?: true;
   /** Görev MAHSER-YOL-A: savaş kurulumunun yazdığı taban canavar puanları (yüksek olan kalır); kayda ve oluşturucuya girmez. */
@@ -205,6 +207,16 @@ export function sheetArmorProficient(sheet: Pick<CharacterSheet, 'classId' | 'le
 /** SRD 5.2.1 "Attunement": bir yaratık aynı anda en çok 3 eşyaya uyumlu olabilir. */
 export const MAX_ATTUNED = 3;
 
+/**
+ * Görev HARIS-ESYA (SRD 5.2.1, Thief 13 Use Magic Device "Attunement"): karakterin uyum hakkı. Özelliğin verdiği hak
+ * `data/ozellik-isaret.json` `uyumHakki` (özellik kimliği → hak); çoklu sınıfta o sınıfın kendi seviyesiyle. Yoksa 3.
+ */
+export function maxAttuned(sheet: Partial<Pick<CharacterSheet, 'classId' | 'level' | 'subclassId' | 'classes' | 'uyumEski'>>): number {
+  if (sheet.uyumEski || !sheet.classId || !classDataLoaded()) return MAX_ATTUNED;
+  const cls = classesOf({ classId: sheet.classId, level: sheet.level ?? 1, subclassId: sheet.subclassId, classes: sheet.classes });
+  return Math.max(MAX_ATTUNED, ...cls.map((c) => attuneSlots(c.classId, c.level, c.subclassId)));
+}
+
 /** Uyum yuvası sayısı (uyum gerektiren eşyalar; aynı `uyumGrubu` bir kez; Görev YAKINDA-SIFIR Tur 5). */
 export function attunementCount(names: readonly string[]): number {
   const seen = new Set<string>();
@@ -219,10 +231,10 @@ export function attunementCount(names: readonly string[]): number {
 }
 
 /**
- * Görev K4: etkisi uygulanan eşyalar. Uyum gerektirmeyenlerin hepsi; uyum gerektirenlerden listedeki ilk 3'ü (fazlası
+ * Görev K4: etkisi uygulanan eşyalar. Uyum gerektirmeyenlerin hepsi; uyum gerektirenlerden listedeki ilk 3'ü (`maxAttuned`: Thief 13'te 4; fazlası
  * oluşturucuda sorun sayılır, eski kayıtta etkisiz kalır).
  */
-export function activeItemNames(sheet: Pick<CharacterSheet, 'itemNames'> & Partial<Pick<CharacterSheet, 'yuvalar' | 'armorName' | 'shield' | 'classId' | 'level' | 'subclassId' | 'classes' | 'invocations'>>): string[] {
+export function activeItemNames(sheet: Pick<CharacterSheet, 'itemNames'> & Partial<Pick<CharacterSheet, 'yuvalar' | 'armorName' | 'shield' | 'classId' | 'level' | 'subclassId' | 'classes' | 'invocations' | 'uyumEski'>>): string[] {
   // Görev SILAH-AILELERI: sınıfa kilitli uyum (`Item.uyumSinif`; sürümsüz): kilidi karşılanmayan eşya etkisiz ve uyum yuvası tutmaz.
   const names = attunedItemNames(sheet);
   // Görev MORA-CUBBE-VE-DENGE: giyme şartı (`Item.requires`) çıplak puana bakar (`bareScores`); karşılanmayan eşya etkisiz
@@ -262,8 +274,11 @@ export function requirementMet(it: Pick<Item, 'requires'> | undefined, scores: S
 }
 
 /** Uyum sınırı ve yuva kuralıyla taşınan eşyalar (giyme şartı denetlenmeden; `activeItemNames` şartı ekler). */
-function attunedItemNames(sheet: Pick<CharacterSheet, 'itemNames'> & Partial<Pick<CharacterSheet, 'yuvalar' | 'armorName' | 'shield' | 'classId' | 'level' | 'subclassId' | 'classes' | 'invocations'>>): string[] {
+function attunedItemNames(sheet: Pick<CharacterSheet, 'itemNames'> & Partial<Pick<CharacterSheet, 'yuvalar' | 'armorName' | 'shield' | 'classId' | 'level' | 'subclassId' | 'classes' | 'invocations' | 'uyumEski'>>): string[] {
   let attuned = 0;
+  // Görev HARIS-ESYA: hak yalnız dördüncü uyumlu eşyada sorulur (çoğu karakterde hiç).
+  let hak = 0;
+  const hakVar = (n: number): boolean => n <= MAX_ATTUNED || n <= (hak ||= maxAttuned(sheet));
   // Görev YAKINDA-SIFIR Tur 5: aynı uyum grubu (`uyumGrubu`) tek uyum yuvası (ilk üyenin sonucu ötekilere de).
   const groups = new Map<string, boolean>();
   const base = sheet.itemNames.filter((n) => {
@@ -276,8 +291,9 @@ function attunedItemNames(sheet: Pick<CharacterSheet, 'itemNames'> & Partial<Pic
     const g = it.uyumGrubu;
     if (g && groups.has(g)) return groups.get(g) as boolean;
     attuned += 1;
-    if (g) groups.set(g, attuned <= MAX_ATTUNED);
-    return attuned <= MAX_ATTUNED;
+    const uyumlu = hakVar(attuned);
+    if (g) groups.set(g, uyumlu);
+    return uyumlu;
   });
   const sock = sheet.yuvalar ? socketImpl()?.socketItemNames(sheet) ?? [] : [];
   return sock.length ? [...base, ...sock.filter((n) => !base.includes(n))] : base;
