@@ -12,6 +12,8 @@ export interface Session {
   lines: string[];
   /** Son komutun reddedilme nedeni (başarılıysa null). */
   error: string | null;
+  /** DONUSUM-ANIM: `events`'in bu sıraya kadarı geçmiş (odaya yeniden bağlanınca yakalanan olaylar): jeton efektleri oynamaz. */
+  gecmisSonu?: number;
 }
 
 /**

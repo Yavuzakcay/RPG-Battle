@@ -6,8 +6,12 @@
  * SRD 5.2.1 Hide: DC 15 Dexterity (Stealth); düşmanın görüş hattı dışında olmalı. Başarıda Invisible; toplam, bulmak
  * için gereken Wisdom (Perception) DC'sidir. Ses, bulunma, saldırı ya da sözlü büyü bitirir. Buradaki sapmalar
  * (DECISIONS.md, Görev K): toplam ayrıca seni görebilen düşmanların en yüksek pasif Algısını geçmeli; bitişikteki
- * düşman seni her zaman fark eder (gizlenemezsin, gizliysen turunun başında bulur); yürüyünce de ortaya çıkarsın.
+ * düşman seni her zaman fark eder (gizlenemezsin, gizliysen turunun başında bulur); 187 ve altında yürüyünce de ortaya çıkarsın.
  * Gece (`night` kuralı): ışıksız altıgende karanlık görüşü olmayan gözcünün pasif Algısı düşer, Stealth avantajlı.
+ *
+ * Görev SIPER-GIZLEN (188+, `siperGizlenSurum.ts`): yer şartı harita listesinden değil hattan: seni gören her düşmana göre arada
+ * arazi siperi (yarım dahil; SRD ¾ ister, bilinçli sapma) ya da hiçbirinin görmediği herhangi bir yer. Üstünde durulan gizlenme
+ * zeminleri (`terrain`: çalılık, kum, kar) ve Naturally Stealthy aynen. Kendi hareketi bittiği yerde denetlenir (`hareketIfsasi`).
  */
 import { GEM2, gemStormVeilOn } from './gemTam2Core';
 import { sizeRank } from './forced';
@@ -19,20 +23,21 @@ import { extrasTotal, rollExtras } from '../rules/attack';
 import { finishCheck } from './effectDice';
 import stealthJson from '../../data/stealth.json';
 import s2rules from '../../data/s2-kurallar.json';
-import { lightlyObscured } from './zones';
+import { lightlyObscured, zoneAttackSources } from './zones';
 import { getMap, haritaSecimi, type HideCover } from '../map/maps';
 import { rollD20, rollTag, type Rng } from '../rules/dice';
-import type { Offset } from '../rules/hex';
 import { isIncapacitated } from '../rules/conditions';
 import { checkMode, skillBonus, strCheckAdvantage } from '../rules/skills';
 import { genel96On } from './genel96Surum';
 import { fail, type CommandResult } from './common';
-import { lineOfFire } from './cover';
+import { araziSiperi, lineOfFire, type LineOfFire } from './cover';
+import { near5v64 } from './adjacency';
+import { siperGizlenOn } from './siperGizlenSurum';
 import { globalRule } from './ruleControl';
 import { havaArada, havaYagmur } from './hava';
-import { sightSenseFt } from './sight';
-import { canSee, darkvisionOf, dimLightOn, isUnlit, litHexes, mapHideSources, nightStealth, perceivedLevel, ruleNumber, ruleOf, trapHexes } from './maprules';
-import { neighbors } from '../rules/hex';
+import { canSeeTarget, knowsWhere, sightSenseFt } from './sight';
+import { canSee, darkvisionOf, dimLightOn, isUnlit, litHexes, mapAttackSources, mapHideSources, nightStealth, perceivedLevel, ruleNumber, ruleOf, trapHexes } from './maprules';
+import { line, neighbors, sameHex, type Offset } from '../rules/hex';
 import { hexGap165 } from './mesafe165';
 import { combineModes } from '../rules/modes';
 import { terrainAt } from './movement';
@@ -126,12 +131,17 @@ export function passivePerception(state: BattleState, watcher: Combatant, at: Of
 // Görev BECERI-SRD (144+, D6): tuzak ve gizli nesne pasif Algısı aynı hesaptan (`moduleHooks.ts`; döngüsüz).
 registerPassivePerception((state, watcher, at) => passivePerception(state, watcher, at));
 
+export interface HideSpot {
+  bonus: number; char: string; adjacent: boolean;
+  /** 188+: dayanağı: üstünde durulan gizlenme zemini, büyük yaratığın arkası (Naturally Stealthy), siper ya da hiçbir düşmanın görmemesi. */
+  tur?: 'zemin' | 'yaratik' | 'siper' | 'gorunmez';
+}
 export interface HideCheck {
-  /** Burada gizlenilebilir mi; değilse neden (`reason`). */
+  /** Burada gizlenilebilir mi; değilse neden (`reason`; `exposed` 188+: `exposedTo` seni siper olmadan görüyor). */
   ok: boolean;
-  reason: 'noMap' | 'notSpot' | 'adjacentEnemy' | null;
+  reason: 'noMap' | 'notSpot' | 'adjacentEnemy' | 'exposed' | null;
   /** Gizlenme yeri bonusu (yer değilse null) ve dayanağı. */
-  spot: { bonus: number; char: string; adjacent: boolean } | null;
+  spot: HideSpot | null;
   /** Geçilmesi gereken toplam: DC 15 ya da seni görebilen düşmanların en yüksek pasif Algısı. */
   dc: number;
   /** En keskin gözcü (varsa). */
@@ -141,32 +151,73 @@ export interface HideCheck {
   unlit: boolean;
   /** Bitişikteki (fark eden) düşman. */
   adjacentId: string | null;
+  exposedTo: string | null;
+}
+
+/** Bir savaşçının gözcüleri ve haritanın ışığı: çok altıgen sorulurken (arayüz) bir kez hesaplanır. */
+export interface GizlenBaglami { lit: Set<string>; foes: Combatant[]; hat: Map<string, LineOfFire> }
+/** `gorunen`: yerini `actor`'ın bilmediği gizlenmiş düşman listede yok (arayüz onu ele vermesin). */
+export function gizlenBaglami(state: BattleState, actor: Combatant, gorunen = false): GizlenBaglami {
+  const v188 = siperGizlenOn(state);
+  return { lit: litHexes(state), hat: new Map(), foes: Object.values(state.combatants).filter((w) => w.id !== actor.id && watching(w, actor)
+    && !(v188 && (w.offFloor || w.summon?.gone)) && !(gorunen && w.hidden && !knowsWhere(state, actor, w))) };
+}
+
+/** Kuyruk 19 (Halfling Naturally Stealthy): en az bir boy büyük bir yaratığın yanında da gizlenebilir. */
+const buyukYaninda = (state: BattleState, actor: Combatant, at: Offset): boolean =>
+  !!actor.traits?.includes('naturally-stealthy') && Object.values(state.combatants).some((o) => o.id !== actor.id && o.hp > 0 && !!o.pos
+    && adjacentFt(uzak166(state, o, { ...actor, pos: at }), state) && sizeRank(o.size) > sizeRank(actor.size));
+
+/**
+ * 188+: gözcü `me`'yi görüyorsa arazi siperi (0, 2, 5), görmüyorsa null: karanlık, görünmezlik, Blinded gözcü, engel, yoğun örtü
+ * (Fog Cloud) ya da görüşü kısaltan hava (saldırının görüş ölçüleriyle aynı işlevler).
+ */
+function gorusSiperi(state: BattleState, w: Combatant, me: Combatant, { lit, hat }: Pick<GizlenBaglami, 'lit' | 'hat'>): 0 | 2 | 5 | null {
+  if ((me.burrowed && !w.burrowed) || !canSee(state, w, me, lit) || !canSeeTarget(state, w, me)) return null;
+  const s = araziSiperi(state, w, me, hat);
+  if (s.blocked || zoneAttackSources(state, w, me, false, false).sources.some((x) => x.effect === 'disadvantage')
+    || 'ok' in mapAttackSources(state, w, me, false)) return null;
+  return s.cover;
 }
 
 /** `actor` `at` altıgeninde gizlenebilir mi ve hangi zorlukla (arayüz önizlemesi ve Gizlen komutu aynı hesap). */
-export function hideCheck(state: BattleState, actor: Combatant, at: Offset | null = actor.pos): HideCheck {
-  const base: HideCheck = { ok: false, reason: 'noMap', spot: null, dc: HIDE_DC, watcher: null, advantage: false, unlit: false, adjacentId: null };
+export function hideCheck(state: BattleState, actor: Combatant, at: Offset | null = actor.pos, baglam?: GizlenBaglami): HideCheck {
+  const base: HideCheck = { ok: false, reason: 'noMap', spot: null, dc: HIDE_DC, watcher: null, advantage: false, unlit: false, adjacentId: null, exposedTo: null };
   if (!state.map || !at) return base;
-  // Kuyruk 19 (Halfling Naturally Stealthy): en az bir boy büyük bir yaratığın yanında da gizlenebilir.
-  const shield = actor.traits?.includes('naturally-stealthy') && Object.values(state.combatants).some((o) => o.id !== actor.id && o.hp > 0 && !!o.pos
-    && adjacentFt(uzak166(state, o, { ...actor, pos: at }), state) && sizeRank(o.size) > sizeRank(actor.size));
-  const spot = hideSpot(state, at) ?? (shield ? { bonus: 0, char: 'creature', adjacent: true } : null);
-  const lit = litHexes(state);
+  const v188 = siperGizlenOn(state);
+  const b = baglam ?? gizlenBaglami(state, actor);
+  const { lit, foes } = b;
+  const buyuk = (): HideSpot | null => (buyukYaninda(state, actor, at) ? { bonus: 0, char: 'creature', adjacent: true, ...(v188 ? { tur: 'yaratik' as const } : {}) } : null);
   const unlit = isUnlit(state, at, lit);
   const night = nightStealth(state);
   const me = { ...actor, pos: at };
-  const foes = Object.values(state.combatants).filter((w) => w.id !== actor.id && watching(w, actor));
   const adjacent = stealthJson.adjacentEnemyNotices
     ? foes.find((w) => adjacentFt(uzak166(state, w, me), state) && canSee(state, w, me, lit)) : undefined;
+  let spot: HideSpot | null;
+  let exposedTo: string | null = null;
+  if (v188) {
+    const t = terrainAt(state, at);
+    const own = hideRulesOf(state).terrain[t.char];
+    // Durulamayan altıgen yer değildir (sur tepesinde ya da havada zaten orada duran hariç).
+    if ((t.movement === 'blocked' || t.movement === 'deadly') && !(actor.pos && sameHex(actor.pos, at))) return { ...base, reason: 'notSpot', unlit };
+    spot = own !== undefined ? { bonus: own, char: t.char, adjacent: false, tur: 'zemin' } : buyuk();
+  } else spot = hideSpot(state, at) ?? buyuk();
   let watcher: HideCheck['watcher'] = null;
+  let goren = false;
   for (const w of foes) {
-    if (!canSee(state, w, me, lit) || lineOfFire(state, w, me).blocked) continue;
+    if (v188) {
+      const siper = gorusSiperi(state, w, me, b);
+      if (siper === null) continue;
+      goren = true;
+      if (!spot && siper < 2) { exposedTo = w.id; break; }
+    } else if (!canSee(state, w, me, lit) || lineOfFire(state, w, me).blocked) continue;
     const passive = passivePerception(state, w, at, lit);
     if (!watcher || passive > watcher.passive) watcher = { id: w.id, passive };
   }
+  if (v188 && !spot && !exposedTo) spot = { bonus: 0, char: terrainAt(state, at).char, adjacent: false, tur: goren ? 'siper' : 'gorunmez' };
   const dc = Math.max(HIDE_DC, watcher?.passive ?? 0);
-  const reason = !spot ? 'notSpot' : adjacent ? 'adjacentEnemy' : null;
-  return { ok: reason === null, reason, spot, dc, watcher, advantage: !!night?.advantage && unlit, unlit, adjacentId: adjacent?.id ?? null };
+  const reason = v188 ? (adjacent ? 'adjacentEnemy' : exposedTo ? 'exposed' : null) : !spot ? 'notSpot' : adjacent ? 'adjacentEnemy' : null;
+  return { ok: reason === null, reason, spot, dc, watcher, advantage: !!night?.advantage && unlit, unlit, adjacentId: adjacent?.id ?? null, exposedTo };
 }
 
 /** Görev B5: bu yaratık bir dostun Stealth aurasında mı (Pass without Trace: taşıyanın `stealthAura` altıgen içi). */
@@ -182,6 +233,10 @@ export function executeHide(state: BattleState, actor: Combatant, rng: Rng): Com
   const check = hideCheck(state, actor);
   if (check.reason === 'notSpot') return fail(`Burada gizlenilemez (${terrainAt(state, actor.pos).name}).`);
   if (check.reason === 'adjacentEnemy') return fail(`Gizlenilemez: ${state.combatants[check.adjacentId ?? '']?.name ?? 'bir düşman'} hemen yanında, seni görüyor.`);
+  if (check.reason === 'exposed') {
+    const w = state.combatants[check.exposedTo ?? ''];
+    return fail(`Gizlenilemez: ${!w || (w.hidden && !knowsWhere(state, actor, w)) ? 'görmediğin bir düşman' : w.name} seni görüyor, arada siper yok.`);
+  }
   // Görev B5: Pass without Trace (30 ft içindeki dostun aurası) Stealth'e +10.
   const bonus = (check.spot?.bonus ?? 0) + (stealthAuraFor(state, actor) ? 10 : 0);
   const mode = combineModes([
@@ -318,11 +373,60 @@ export function supremeSneakEndEvents(state: BattleState, id: string): BattleEve
   return open ? [{ type: 'revealed', actorId: id, reason: `${open.name}: siper yok (Supreme Sneak)` }] : [];
 }
 
+/** Hareketin ele vermesi: kim (`id`) ve neden: yanından geçti, bittiği yer siperi olmadan görülüyor, pasif Algısı DC'ye yetti. */
+export interface HareketIfsasi { id: string; neden: 'yaninda' | 'acikta' | 'algi' }
+
+/**
+ * Gizli `me` (varış yerinde) kendi hareketiyle ortaya çıkıyor mu; `path` girilen altıgenler. Motor ve arayüz önizlemesi aynı hesap.
+ *
+ * - Uyuyan/habersiz gruplu harita (Kuyruk 14 K14A, SRD 5.2.1 Hide): yalnız uyanık bir düşmanın görüş hattından pasif Algısı (≥ DC);
+ *   habersiz ve uyuyan gözcüler alarm yolundan (`alarm.ts`).
+ * - Görev SIPER-GIZLEN (188+, öteki haritalar): yol boyunca 5 ft yakınından, onun görüşünde geçilen düşman fark eder; bittiği yerde
+ *   gören bir düşmana göre siper yoksa (kum ve kar gibi gömülme zemini siper değildir) ortaya çıkar; siperdeyse pasif Algı.
+ *   Supreme Sneak kullanılan turda bitiş yeri yalnız tur sonunda, kendi kuralıyla denetlenir (`supremeSneakEndEvents`).
+ */
+export function hareketIfsasi(state: BattleState, me: Combatant, path: Offset[], b: GizlenBaglami): HareketIfsasi | null {
+  const { lit, foes } = b;
+  const at = me.pos;
+  if (!me.hidden || !at) return null;
+  const dc = me.hidden.dc;
+  if (state.groups?.length) {
+    const found = foes.find((w) => !w.unaware && canSee(state, w, me, lit) && !lineOfFire(state, w, me).blocked && passivePerception(state, w, at, lit) >= dc);
+    return found ? { id: found.id, neden: 'algi' } : null;
+  }
+  for (const h of path) {
+    const orada = { ...me, pos: h };
+    const w = foes.find((x) => near5v64(state, x, orada) && gorusSiperi(state, x, orada, b) !== null);
+    if (w) return { id: w.id, neden: 'yaninda' };
+  }
+  if (me.traitTurns?.[SNEAK] === stealthTurnKey(state)) return null;
+  const buyuk = buyukYaninda(state, me, at);
+  let algi: HareketIfsasi | null = null;
+  for (const w of foes) {
+    const siper = gorusSiperi(state, w, me, b);
+    if (siper === null) continue;
+    if (siper < 2 && !buyuk) return { id: w.id, neden: 'acikta' };
+    if (!algi && passivePerception(state, w, at, lit) >= dc) algi = { id: w.id, neden: 'algi' };
+  }
+  return algi;
+}
+
+/** Kendi hareketi sayılan komutlar (188+): bittikleri yerde denetlenir. */
+const HAREKET: ReadonlySet<Command['type']> = new Set(['move', 'jump', 'shift_move', 'climb', 'vertical_move', 'jump_down']);
+
+/** Komutta kendi hareketiyle (ya da bineğiyle) girilen altıgenler; atlamada üstünden geçilenler de. */
+export function hareketYolu(me: Combatant, events: readonly BattleEvent[]): Offset[] {
+  const mine = (id: string) => id === me.id || id === me.riding;
+  return events.flatMap((e) => (e.type === 'moved' && mine(e.actorId) ? e.path : e.type === 'jumped' && mine(e.actorId) ? line(e.from, e.to).slice(1) : []));
+}
+
 /** Başarılı bir komuttan sonra, komutu veren gizlenmişse ortaya çıkma olayı. */
-export function revealEvent(before: BattleState, after: BattleState, cmd: Command): BattleEvent | null {
+export function revealEvent(before: BattleState, after: BattleState, cmd: Command, events: readonly BattleEvent[] = []): BattleEvent | null {
   if (!('actorId' in cmd)) return null;
+  const v188 = siperGizlenOn(before) && HAREKET.has(cmd.type);
   const reason = REVEALING[cmd.type];
-  if (!reason || !before.combatants[cmd.actorId]?.hidden) return null;
+  const was = before.combatants[cmd.actorId];
+  if ((!reason && !v188) || !was?.hidden) return null;
   const me = after.combatants[cmd.actorId];
   if (after.status !== 'active' || !me?.hidden) return null;
   // Kuyruk 18 H3: Supreme Sneak (Stealth Attack): hedefe göre ¾ ya da tam siperde saldıran gizli kalır (SRD: turun
@@ -336,15 +440,14 @@ export function revealEvent(before: BattleState, after: BattleState, cmd: Comman
     const lof = t ? lineOfFire(after, t, me) : null;
     if (lof && (lof.blocked || lof.cover >= 5)) return null;
   }
-  // Kuyruk 14 K14A: uyuyan/habersiz grupların olduğu (sefer, sızma) haritalarda SRD 5.2.1 Hide: yürümek gizlenmeyi
-  // bozmaz; uyanık bir düşman görüş hattından pasif Algısıyla (≥ gizlenme DC'si) bulursa ortaya çıkar. Habersiz ve
-  // uyuyan gözcülerin fark etmesi alarm yolundan (`alarm.ts`). Grupsuz haritalarda eski kural (yürüyen ortaya çıkar).
-  if ((cmd.type === 'move' || cmd.type === 'jump') && before.groups?.length) {
-    const dc = me.hidden.dc;
-    const lit = litHexes(after);
-    const found = Object.values(after.combatants).find((w) => watching(w, me) && !w.unaware && canSee(after, w, me, lit)
-      && !lineOfFire(after, w, me).blocked && passivePerception(after, w, me.pos as Offset, lit) >= dc);
-    return found ? { type: 'revealed', actorId: cmd.actorId, reason: `${found.name} fark etti` } : null;
+  const gruplu = !!before.groups?.length;
+  if (gruplu ? cmd.type === 'move' || cmd.type === 'jump' : v188) {
+    const path = hareketYolu(me, events);
+    if (!gruplu && !path.length && (was.altitudeFt ?? 0) === (me.altitudeFt ?? 0)) return null;
+    const f = hareketIfsasi(after, me, path, gizlenBaglami(after, me));
+    if (!f) return null;
+    const ad = after.combatants[f.id]?.name ?? '';
+    return { type: 'revealed', actorId: cmd.actorId, reason: f.neden === 'yaninda' ? `${ad} yanı başında fark etti` : f.neden === 'acikta' ? `${ad} görüyor, siper yok` : `${ad} fark etti` };
   }
-  return { type: 'revealed', actorId: cmd.actorId, reason };
+  return reason ? { type: 'revealed', actorId: cmd.actorId, reason } : null;
 }

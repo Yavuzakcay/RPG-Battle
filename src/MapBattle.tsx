@@ -139,6 +139,7 @@ import { wishCandidates } from './battle/spells69';
 import { movableZoneOf } from './battle/zones';
 import { DANCE_COMBINED, danceAddProblem, danceMax } from './battle/danceLights';
 import { AvatarBadge, AvatarCircle } from './ui/Avatar';
+import { JetonFigur } from './ui/JetonFigur';
 import { HAVADA, airLiftOf, airShadowBox, airShadowOpacity, altPillPos, coveredBy } from './ui/airToken';
 import { naturalLeft } from './ui/tokenMirror';
 import { facesLeft as tokenFacesLeft } from './ui/tokenFacing';
@@ -2861,7 +2862,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                     {filters.includes('prone') && <ellipse cx={p.x} cy={p.y + r * 0.62} rx={r * 0.95} ry={r * 0.32} className="prone-shadow" aria-hidden="true" />}
                     <g className="token-filter" style={look.filter || look.opacity < 1 || c.avatar.opacity !== undefined ? { filter: look.filter || undefined, opacity: look.opacity * (c.avatar.opacity ?? 1) } : undefined}
                       transform={look.shrink < 1 || look.tilt ? `translate(${p.x} ${p.y}) rotate(${look.tilt ?? 0}) scale(${look.shrink}) translate(${-p.x} ${-p.y})` : undefined}>
-                      <AvatarCircle avatar={c.avatar} cx={p.x} cy={p.y} r={r} asleep={c.asleep === true}
+                      <JetonFigur c={c} boy={(x) => readableScale(tokenScaleAt(x, state), readable)} avatar={c.avatar} cx={p.x} cy={p.y} r={r} asleep={c.asleep === true}
                         flip={!c.civilian && facesLeft(c)} scale={scale} flying={isAirborne(c)} figure={bossFigure(c.avatar.src)} asleepFigure={uykuFig} />
                       {/* Takım halkası yalnızca resimsiz (baş harfli) jetonda: resimli jetonda `.fig ~ .ring` gizler (Görev V2). */}
                       <circle cx={p.x} cy={p.y} r={r} className="ring" />
@@ -3041,7 +3042,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
             );
           })}
           <Suspense fallback={null}>
-            <FxShots state={state} events={session.events} enabled={fxOn} reduceMotion={reduceMotion} geo={fxGeo} onActive={setFxShotInfo}
+            <FxShots state={state} events={session.events} gecmisSonu={session.gecmisSonu} enabled={fxOn} reduceMotion={reduceMotion} geo={fxGeo} onActive={setFxShotInfo}
               lead={(fresh) => diceLead(liveDiceRolls(fresh, 0).length, timings)} />
           </Suspense>
           {outcomes.map((m) => {
@@ -3681,12 +3682,14 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
             const oa = moveAim.pv.opportunity;
             const ky = moveAim.pv.kenar;
             const yuru = (dikkatli: boolean) => { const to = moveAim.to; setMoveAim(null); run({ type: 'move', actorId, to, ...(dikkatli ? { dikkatli: true } : {}) }); };
-            const size = { w: 260, h: 60 + oa.length * 18 + (ky ? 72 : 0) };
+            const ifsa = moveAim.pv.ifsa;
+            const size = { w: 260, h: 60 + oa.length * 18 + (ky ? 72 : 0) + (ifsa ? 36 : 0) };
             const at = bubbleAt(px(moveAim.to), size, box, tokenR + 8);
             return (
               <div className="bubble warn" style={{ left: at.x, top: at.y, width: size.w }}>
                 {ky && <><strong data-testid="kenar-dc">{P.edge(ky.dc)}</strong><small>{P.edgeOdds(ky.pay, Math.round(ky.p * 100), ky.ft)}</small></>}
-                {(oa.length > 0 || !ky) && <strong>{P.moveRisk(oa.length, Math.round(oa.reduce((s, o) => s + o.damage, 0)))}</strong>}
+                {ifsa && <><strong data-testid="gizli-ifsa">{P.reveal}</strong><small>{t().view.revealWhy[ifsa.neden](state.combatants[ifsa.id]?.name ?? '')}</small></>}
+                {(oa.length > 0 || (!ky && !ifsa)) && <strong>{P.moveRisk(oa.length, Math.round(oa.reduce((s, o) => s + o.damage, 0)))}</strong>}
                 {oa.map((o, i) => <small key={i}>{P.oa(state.combatants[o.attackerId]?.name ?? o.attackerId, o.at ? hexText(o.at) : '', Math.round(o.damage))}</small>)}
                 <div className="choice">
                   <button className="ghost" onClick={() => setMoveAim(null)}>{t().common.cancel}</button>

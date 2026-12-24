@@ -56,6 +56,13 @@
   "darbeTon": { "necrotic": "#9b6bff", "lightning": "#8fd0ff", "cold": "#a8e6ff", "fire": "#ff9a4a", "acid": "#b6ff3a", "poison": "#7dff5a", "radiant": "#fff0a0", "psychic": "#ff8ad8", "thunder": "#9ab8ff", "force": "#c9a6ff" },
   "tempHp": "koruma-kutsama",
   "dirilme": "iyilestir-buyuk",
+  "donusumAnim": {
+    "not": "Görev DONUSUM-ANIM (yalnız görünüm): biçim değişimi (Wild Shape, Polymorph ailesi, Karadul örümceği), asıl hâle dönüş ve diriltme animasyonu. sureMs: süreler; hizli: zar hızı Hızlı iken çarpan. flas: silüetten yeni biçime geçerken parlayan sprite; isik: diriltmede yerden yükselen sprite (hue: yeşilden altına). olcek: jeton çapının katı. Animasyonu oynayan jetonda büyünün kendi flaşı ve dirilmenin genel ışığı ayrıca çizilmez.",
+    "sureMs": { "donusum": 1600, "donus": 800, "diriltme": 1200 },
+    "hizli": 0.5,
+    "flas": { "sprite": "donusum-flas", "olcek": 2.2 },
+    "isik": { "sprite": "iyilestir-buyuk", "hue": -65, "olcek": 1.9 }
+  },
   "buyu": {
     "fire-bolt": { "yol": "mermi", "sprite": "mermi-kure", "ton": "#ff8a3a" },
     "poison-spray": { "yol": "isin", "sprite": "isin-zehir-puskurtme" },
