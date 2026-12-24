@@ -58,7 +58,10 @@ export function axialDistance(a: Axial, b: Axial): number {
 
 /** İki altıgen arası adım sayısı (1 altıgen = 5 ft). */
 export function distance(a: Offset, b: Offset): number {
-  return axialDistance(offsetToAxial(a), offsetToAxial(b));
+  // Görev YZ-HIZ: `axialDistance(offsetToAxial(a), offsetToAxial(b))` ile aynı, ara nesne kurmadan (kuru çalıştırma başına yüzlerce çağrı).
+  const dq = b.col - a.col;
+  const dr = b.row - (b.col - (b.col & 1)) / 2 - (a.row - (a.col - (a.col & 1)) / 2);
+  return (Math.abs(dq) + Math.abs(dq + dr) + Math.abs(dr)) / 2;
 }
 
 export const addAxial = (a: Axial, b: Axial, k = 1): Axial => ({ q: a.q + b.q * k, r: a.r + b.r * k });
@@ -87,7 +90,9 @@ export function ring(center: Offset, radius: number, size?: GridSize): Offset[] 
 /** Merkezden en fazla `radius` uzaklıktaki tüm altıgenler (merkez dahil). */
 export function withinRange(center: Offset, radius: number, size?: GridSize): Offset[] {
   const out: Offset[] = [];
-  for (let k = 0; k <= radius; k++) out.push(...ring(center, k, size));
+  // Izgaradan taşan halkalar gezilmez: ızgaranın en uzak altıgeni bir köşededir (ofset kayması için + 1).
+  const son = size ? Math.min(radius, 1 + Math.max(...[0, size.cols - 1].flatMap((col) => [0, size.rows - 1].map((row) => distance(center, { col, row }))))) : radius;
+  for (let k = 0; k <= son; k++) out.push(...ring(center, k, size));
   return out;
 }
 

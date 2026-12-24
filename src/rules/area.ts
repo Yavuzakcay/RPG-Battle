@@ -121,6 +121,55 @@ export function coneProbe(sizeFt: number, origin: Offset, aim: Offset, size: Gri
   return { has, count: (skip = [], cevre) => (cevre ? cevre.filter(has).length : cone(origin, aim, len, size).length) - skip.filter(has).length };
 }
 
+/** Görev YZ-HIZ: koninin yön birimi (`coneProbe` ile aynı hesap). */
+export function coneYon(origin: Offset, aim: Offset): { ux: number; uy: number } {
+  const o = center(origin);
+  const t = center(aim);
+  const dir = Math.atan2(t.y - o.y, t.x - o.x);
+  return { ux: Math.cos(dir), uy: Math.sin(dir) };
+}
+/**
+ * Görev YZ-HIZ: `hexes`'ten koniye girebilecek olanların çıkışa göre konumu (düz dizi: dx, dy, dx, dy…); bir çıkıştan yüzlerce yön
+ * sınanırken yalnız bir kez hesaplanır. `coneDeger` + `coneYon` = `coneProbe(…).has` (test `src/rules/coneProbe.test.ts`).
+ */
+export function coneNoktalari(sizeFt: number, origin: Offset, hexes: readonly Offset[], size: GridSize, s: HexScaleSrc): number[] {
+  const len = Math.floor(ftToHex(sizeFt, s));
+  const o = center(origin);
+  const out: number[] = [];
+  for (const h of hexes) {
+    if (sameHex(h, origin) || !isInside(h, size) || distance(origin, h) > len + 1) continue;
+    const c = center(h);
+    out.push((c.x - o.x) / UNIT, (c.y - o.y) / UNIT);
+  }
+  return out;
+}
+/** Noktalardan biri bu yöndeki `len` altıgenlik konide mi. */
+export function coneDeger(noktalar: readonly number[], len: number, yon: { ux: number; uy: number }): boolean {
+  for (let i = 0; i < noktalar.length; i += 2) {
+    const dx = noktalar[i] as number;
+    const dy = noktalar[i + 1] as number;
+    const p = dx * yon.ux + dy * yon.uy;
+    if (p > 0 && p <= len + 1e-9 && Math.abs(dy * yon.ux - dx * yon.uy) <= p / 2 + CONE_EDGE + 1e-9) return true;
+  }
+  return false;
+}
+
+/**
+ * Görev YZ-HIZ: yaratıktan çıkan çizgi, küp ve kürede yönün kimliği: aynı kimlik aynı `areaHexes`'i verir (çizgi yalnız son
+ * altıgenine, küp/küre yalnız merkezine bağlı). Kimliği yönden kısa olmayan biçimde (koni, üçten geniş çizgi) nişanın kendisi.
+ */
+export function yonKimligi(spec: AreaSpec, caster: Offset, aim: Offset, s: HexScaleSrc): string {
+  const ad = (h: Offset) => `${h.col},${h.row}`;
+  if (spec.shape === 'line') {
+    const width = Math.max(1, Math.round(ftToHex(spec.widthFt ?? 5, s)));
+    if (width > 3) return ad(aim);
+    const end = ad(stepToward(caster, aim, Math.floor(ftToHex(spec.sizeFt, s))));
+    return width === 1 ? end : `${end}|${ad(sideStep(caster, aim, 1))}|${ad(sideStep(caster, aim, -1))}`;
+  }
+  if (spec.shape === 'cone' || spec.shape === 'wall' || spec.shape === 'emanation') return ad(aim);
+  return ad(stepToward(caster, aim, Math.ceil(ftToHex(spec.sizeFt / 2, s))));
+}
+
 /** Yöne en dik komşu yönü (geniş çizginin kaydırılması için). */
 function sideStep(origin: Offset, aim: Offset, sign: 1 | -1): Offset {
   const o = center(origin);

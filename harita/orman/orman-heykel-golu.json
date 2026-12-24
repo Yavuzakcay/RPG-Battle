@@ -339,5 +339,14 @@
  ],
  "notes": {
   "tasarim": "Kuyruk 23: göl (kıyı n sığ, orta w derin: yüzme, mevcut derin su kuralı), kuzeyde heykelli kayalık ve doğuda şelale kayalığı duvar (s), dere ve patika, kıyıdaki yosunlu kayalar örtü (r). Parti batıdaki patikada; pusu doğu kıyısında, heykelin dibinde ve güney kıyıda. Gece: ay ışığı göl ortasında ve kuzey kıyıda."
+ },
+ "oneriHedef": {
+  "ad": {"tr": "Mielikki’nin muskası", "en": "Mielikki’s amulet"},
+  "list": [
+   {"id": "muska", "kind": "retrieve", "objectId": "adak-muskasi", "hexes": [[2, 10], [2, 11], [2, 12], [3, 11]]}
+  ],
+  "nesneler": [
+   {"id": "adak-muskasi", "kind": "amulet", "at": [18, 4]}
+  ]
  }
 }

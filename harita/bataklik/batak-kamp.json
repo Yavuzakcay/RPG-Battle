@@ -267,5 +267,11 @@
         5
       ]
     }
-  ]
+  ],
+  "oneriHedef": {
+    "ad": {"tr": "Cadının kazanını devir", "en": "Topple the witch’s cauldron"},
+    "list": [
+      {"id": "kazani-kir", "kind": "destroy", "objectId": "kazan"}
+    ]
+  }
 }

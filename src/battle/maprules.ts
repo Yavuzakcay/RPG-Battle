@@ -58,8 +58,22 @@ import { ayak169, govde169On } from './govde169';
 /** GM'in komutla tetiklediği kurallar. */
 export const TRIGGERED = ['eruption', 'lavaRise', 'swell', 'avalanche', 'flashFlood'] as const;
 
-/** Varyantın kuralları; isteğe bağlı edilgen kurallar yalnızca açıldıysa. */
+/** Varyantın kuralları; isteğe bağlı edilgen kurallar yalnızca açıldıysa. Dönen liste ve kurallar paylaşılır, değiştirilmez. */
 export function activeRules(state: BattleState): MapRuleData[] {
+  const m = state.map;
+  if (!m) return [];
+  // Görev YZ-HIZ: savaş boyunca değişmeyen girdilere bağlı son bellek (yürüyüş araması adım başına birkaç kural sorar).
+  const k = son;
+  if (k && k.surum === state.kuralSurumu && k.id === m.id && k.variantId === m.variantId && k.izgara === m.izgara && k.haritaSurum === m.haritaSurum
+    && k.options === m.options && k.ruleToggles === m.ruleToggles && k.ruleParams === m.ruleParams && k.weather === m.weather && k.katman === !!m.heights) return k.liste;
+  const { id, variantId, izgara, haritaSurum, options, ruleToggles, ruleParams, weather } = m;
+  const liste = activeRulesOf(state);
+  son = { id, variantId, izgara, haritaSurum, options, ruleToggles, ruleParams, weather, katman: !!m.heights, surum: state.kuralSurumu, liste };
+  return liste;
+}
+type Harita = NonNullable<BattleState['map']>;
+let son: Pick<Harita, 'id' | 'variantId' | 'izgara' | 'haritaSurum' | 'options' | 'ruleToggles' | 'ruleParams' | 'weather'> & { katman: boolean; surum: BattleState['kuralSurumu']; liste: MapRuleData[] } | null = null;
+function activeRulesOf(state: BattleState): MapRuleData[] {
   if (!state.map) return [];
   const map = getMap(state.map.id, haritaSecimi(state.map));
   const variant = map.variants.find((v) => v.id === state.map?.variantId) ?? map.variants[0];

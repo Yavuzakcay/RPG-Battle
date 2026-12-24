@@ -17,6 +17,8 @@
  * (Lucky, Indomitable) olasılığa girmez. Saf: durum değişmez, Rng kullanılmaz.
  */
 import type { DiceRequest, RollMode } from '../../rules/dice';
+import type { RolledExtra } from '../../rules/attack';
+import { buyuAdiyla } from '../../data';
 import type { Offset } from '../../rules/hex';
 import { execute } from '../commands';
 import { dengeSifirOn } from '../dengeSifirSurum';
@@ -330,21 +332,12 @@ function izlerOf(state: BattleState, ctx: CommandContext, cmd: Command): Iz[] {
   return l;
 }
 
-function previewUncached(state: BattleState, cmd: Command, ctx: CommandContext | undefined, opts: PreviewOptions): CommandPreview {
-  const actorId = (cmd as { actorId?: string }).actorId ?? '';
-  const actor = state.combatants[actorId];
-  const context = ctx ?? (actor ? ctxOf(actor) : { playerId: 'gm', isGm: true });
-  const empty: CommandPreview = { ok: false, targets: [], friendlyFire: 0, selfDamage: 0, opportunity: [], triggers: [], events: [], spent: { slots: [], resources: {} }, runs: 1 };
-  const izler = izlerOf(state, context, cmd);
-  const izOnce = izler.length;
-  const probe = run(state, cmd, context, 'probe', 10, undefined, izler);
-  if (!probe.ok) return { ...empty, error: probe.error };
-
-  // Olay başına olasılıklar (yoklamadan).
+/** Yoklama çalıştırmasından olay başına saldırı olasılıkları, hedef başına ilk saldırı ve ilk kurtarma, isabet yüzü. */
+function yokla(state: BattleState, events: BattleEvent[]): { attP: Array<Record<AttackClass, number>>; firstAtt: Record<string, Record<AttackClass, number>>; hitFace: number; firstSave: Record<string, number> } {
   const attP: Array<Record<AttackClass, number>> = [];
   const firstAtt: Record<string, Record<AttackClass, number>> = {};
   let hitFace = 2;
-  for (const e of probe.events) {
+  for (const e of events) {
     if (e.type !== 'attack_resolved') continue;
     const a = e as Att;
     const bonus = a.total - a.natural;
@@ -355,7 +348,7 @@ function previewUncached(state: BattleState, cmd: Command, ctx: CommandContext |
     hitFace = Math.max(hitFace, Math.min(19, Math.max(2, a.targetAc - bonus)));
   }
   const firstSave: Record<string, number> = {};
-  for (const e of probe.events) {
+  for (const e of events) {
     if (e.type === 'save_resolved') {
       const s = e as Sav;
       if (s.natural == null || s.total == null) { firstSave[s.targetId] ??= s.success ? 1 : 0; continue; }
@@ -366,6 +359,120 @@ function previewUncached(state: BattleState, cmd: Command, ctx: CommandContext |
       firstSave[s.targetId] ??= saveSuccessP(s.total - nat, s.dc, 'normal');
     }
   }
+  return { attP, firstAtt, hitFace, firstSave };
+}
+
+interface TutanKurtarma { success?: boolean; total?: number | null; dc?: number; bonusDice?: RolledExtra[]; extra?: RolledExtra[] }
+/**
+ * Kurtarma yalnız ek zarın (Bless, Bardic Inspiration) yüksek gelmesiyle mi tuttu: düşük zarlı kolda tutmayabilir, o kol daha iyi olabilir.
+ * Ekler en düşükken de tutuyorsa (ya da ek zar yoksa) sonuç zara bakmaz.
+ */
+function ekZarlaTuttu(x: TutanKurtarma | undefined): boolean {
+  if (!x?.success) return false;
+  const ekler = (x.bonusDice ?? x.extra ?? []).filter((d) => d.die.includes('d') && d.value > 0);
+  if (!ekler.length) return false;
+  return typeof x.total !== 'number' || typeof x.dc !== 'number' || x.total - ekler.reduce((t, d) => t + d.value - 1, 0) < x.dc;
+}
+/**
+ * İyimser kol en iyi sonuç sayılamaz mı: komutu verenin saldırısı tutmadı (Mirror Image kopyası, isabeti bozan tepki), karşı taraf ona ya da
+ * dostuna saldırdı (fırsat saldırısı, misilleme: bu kolda o da kritik), kendisi düştü (yürüyüş ve kalan saldırılar yarım kalır) ya da karşı
+ * taraftan biri faz değiştirdi, dirildi, kurtarmasını ek zarla tutturdu, vurulduğu kadar can kaybetmedi (yarı can fazının geçici canı, iyileşen tepki).
+ */
+function beklenmedik(state: BattleState, actor: Combatant, r: RunOut): boolean {
+  const alinan: Record<string, number> = {};
+  if (actor.hp > 0 && (r.state?.combatants[actor.id]?.hp ?? 0) <= 0) return true;
+  for (const e of r.events) {
+    if (e.type === 'attack_resolved' && state.combatants[e.actorId]?.side !== actor.side) return true;
+    if (e.type === 'phase_changed' || e.type === 'life_restored') return true;
+    if (e.type === 'attack_resolved' && e.actorId === actor.id && !e.hit && !e.autoMiss) return true;
+    const x = e as BattleEvent & TutanKurtarma & { targetId?: string; save?: TutanKurtarma; effects?: TutanKurtarma[] };
+    if (state.combatants[x.targetId ?? '']?.side !== actor.side && [x, x.save, ...(x.effects ?? [])].some(ekZarlaTuttu)) return true;
+    if (e.type === 'attack_resolved' || e.type === 'save_resolved') alinan[e.targetId] = (alinan[e.targetId] ?? 0) + e.appliedDamage;
+  }
+  return Object.values(state.combatants).some((c) => c.side !== actor.side
+    && pool(c) - pool(r.state?.combatants[c.id]) < Math.min(pool(c), alinan[c.id] ?? 0));
+}
+
+/** Komutu verenin çalıştırmada harcadıkları: slot seviyeleri ve kaynak adı → adet. */
+function harcanan(actor: Combatant | undefined, after: Combatant | undefined): CommandPreview['spent'] {
+  const spent: CommandPreview['spent'] = { slots: [], resources: {} };
+  if (actor && after) {
+    actor.spellSlots.forEach((n, i) => { for (let k = 0; k < n - (after.spellSlots[i] ?? 0); k++) spent.slots.push(i + 1); });
+    for (const [k, v] of Object.entries(actor.resources ?? {})) {
+      const d = (v ?? 0) - (after.resources?.[k] ?? 0);
+      if (d > 0) spent.resources[k] = d;
+    }
+  }
+  return spent;
+}
+
+/**
+ * Görev YZ-HIZ: komutun iyimser önizlemesi (yoklama + kritik, tutmayan kurtarma, yüksek zar; hepsi tam önizlemenin kollarıdır, iz
+ * belleğinden yeniden kullanılır): sonucu kesinmiş gibi yazılır. Tam önizlemenin olumlu terimleri bunu aşmaz (`evaluateCandidates`
+ * kazanamayacak adayı bununla bırakır); kol beklendiği gibi çıkmazsa null (tam önizlenir). "Tutmayan kurtarma" en iyi kol olmayabilirse
+ * (komutu verenin tarafı da kurtarma atıyor: Counterspell; ikinci şansla tutan kurtarma) tutan kurtarma kolu, vurulan tepkiyle hasarı
+ * azalttıysa kritik olmayan isabet kolu, kritik bir düşmanı öldürdüyse düşük zarlı isabet kolu da çalıştırılır; yaratık başına en iyisi yazılır.
+ */
+export function iyimserOnizleme(state: BattleState, cmd: Command, opts: PreviewOptions = {}): CommandPreview | null {
+  const actorId = (cmd as { actorId?: string }).actorId ?? '';
+  const actor = state.combatants[actorId];
+  if (!actor) return null;
+  const context = ctxOf(actor);
+  const izler = izlerOf(state, context, cmd);
+  const out: CommandPreview = { ok: false, targets: [], friendlyFire: 0, selfDamage: 0, opportunity: [], triggers: [], events: [], spent: { slots: [], resources: {} }, runs: 0 };
+  // Saldırı zarı olmayan büyüde yoklama gerekmez: isabet yüzü kullanılmaz, kurtaranlar tutmayan kurtarma kolundan okunur.
+  const saldirisiz = cmd.type === 'cast_spell' && buyuAdiyla(cmd.spellName)?.mechanics.kind !== 'attack'
+    ? run(state, cmd, context, { attack: 'hit', save: 'fail', dice: 'high' }, 2, undefined, izler) : undefined;
+  const probe = saldirisiz?.ok && !saldirisiz.events.some((e) => e.type === 'attack_resolved') ? saldirisiz : run(state, cmd, context, 'probe', 10, undefined, izler);
+  if (!probe.ok) return { ...out, error: probe.error };
+  const { attP, firstAtt, hitFace, firstSave } = yokla(state, probe.events);
+  const attack = attP.length > 0 ? 'crit' : 'hit';
+  const kol = (a: AttackClass, save: SaveClass) => run(state, cmd, context, { attack: a, save, dice: opts.hizli && (a === 'crit' || save === 'success') ? 'mid' : 'high' }, hitFace, undefined, izler);
+  const kollar = [kol(attack, 'fail')];
+  const ilk = (kollar[0] as RunOut).events;
+  if (attack === 'crit' && ilk.some((e) => e.type === 'attack_resolved' && e.actorId === actorId && e.reacted)) kollar.push(kol('hit', 'fail'));
+  if (Object.keys(firstSave).some((id) => state.combatants[id]?.side === actor.side)
+    || ilk.some((e) => (e.type === 'save_resolved' || e.type === 'condition_save') && e.success)) kollar.push(kol(attack, 'success'));
+  const son = kollar[kollar.length - 1] as RunOut;
+  // Kritik hedefi öldürünce sağ kalana olanlar (itme ve çarpmada yanındakine hasar, durumlar) görünmez: düşük zarlı isabet kolu da katılır
+  // (tam önizlemenin kendi kolu, izi yeniden kullanılır).
+  if (attack === 'crit' && Object.values(state.combatants).some((c) => c.side !== actor.side && c.hp > 0 && (kollar[0]?.state?.combatants[c.id]?.hp ?? 1) <= 0)) {
+    kollar.push(run(state, cmd, context, { attack: 'hit', save: 'fail', dice: 'low' }, hitFace, undefined, izler));
+  }
+  if (kollar.some((r) => !r.ok || beklenmedik(state, actor, r)) || son.events.some((e) => e.type === 'spell_cast' && e.countered)) return null;
+  const sonuclar = kollar.map((r) => outcomeOf(state, r));
+  const bir = (l: Array<string[] | undefined>) => Object.fromEntries(l.flatMap((x) => x ?? []).map((k) => [k, 1]));
+  for (const id of Object.keys(state.combatants)) {
+    const hasar = Math.max(0, ...sonuclar.map((o) => Math.max(o.delta[id] ?? 0, o.attacks.reduce((s, x) => s + (x.targetId === id ? x.dmg : 0), 0))));
+    const iyi = Math.max(0, ...sonuclar.map((o) => -(o.delta[id] ?? 0)));
+    const itilen = sonuclar.find((o) => o.pushed[id])?.pushed[id];
+    const giden = sonuclar.find((o) => o.tele[id])?.tele[id];
+    const conditions = bir(sonuclar.map((o) => o.conds[id]));
+    const effects = bir(sonuclar.map((o) => o.effs[id]));
+    if (!hasar && !iyi && !itilen && !giden && !firstAtt[id] && firstSave[id] === undefined && !Object.keys(conditions).length && !Object.keys(effects).length) continue;
+    out.targets.push({
+      id, ally: state.combatants[id]?.side === actor.side && id !== actorId, self: id === actorId,
+      damage: { min: hasar, avg: hasar, max: hasar }, healing: { min: iyi, avg: iyi, max: iyi }, killP: sonuclar.some((o) => o.dead[id]) ? 1 : 0,
+      conditions, effects, effectValue: Math.max(...sonuclar.map((o) => o.effv[id] ?? 0)), flags: bir(sonuclar.map((o) => o.flags[id])),
+      ...(firstAtt[id] ? { hitP: 1, critP: 1 } : {}), ...(firstSave[id] !== undefined ? { saveP: 0 } : {}),
+      ...(itilen ? { movedTo: itilen.to, moveBy: itilen.by } : {}), ...(giden ? { teleportedTo: giden } : {}),
+    });
+  }
+  const after = son.state?.combatants[actorId];
+  return { ...out, ok: true, events: son.events, spent: harcanan(actor, after), ...(after?.pos ? { actorPos: after.pos } : {}) };
+}
+
+function previewUncached(state: BattleState, cmd: Command, ctx: CommandContext | undefined, opts: PreviewOptions): CommandPreview {
+  const actorId = (cmd as { actorId?: string }).actorId ?? '';
+  const actor = state.combatants[actorId];
+  const context = ctx ?? (actor ? ctxOf(actor) : { playerId: 'gm', isGm: true });
+  const empty: CommandPreview = { ok: false, targets: [], friendlyFire: 0, selfDamage: 0, opportunity: [], triggers: [], events: [], spent: { slots: [], resources: {} }, runs: 1 };
+  const izler = izlerOf(state, context, cmd);
+  const izOnce = izler.length;
+  const probe = run(state, cmd, context, 'probe', 10, undefined, izler);
+  if (!probe.ok) return { ...empty, error: probe.error };
+
+  const { attP, firstAtt, hitFace, firstSave } = yokla(state, probe.events);
   const hasAtt = attP.length > 0;
   const hasSave = Object.keys(firstSave).length > 0;
   const aClasses: AttackClass[] = hasAtt ? ['miss', 'hit', 'crit'] : ['hit'];
@@ -528,15 +635,8 @@ function previewUncached(state: BattleState, cmd: Command, ctx: CommandContext |
   }
   const friendlyFire = targets.filter((t) => t.ally).reduce((s, t) => s + t.damage.avg, 0);
   const selfDamage = targets.find((t) => t.self)?.damage.avg ?? 0;
-  const spent: CommandPreview['spent'] = { slots: [], resources: {} };
   const after = midState?.combatants[actorId];
-  if (actor && after) {
-    actor.spellSlots.forEach((n, i) => { for (let k = 0; k < n - (after.spellSlots[i] ?? 0); k++) spent.slots.push(i + 1); });
-    for (const [k, v] of Object.entries(actor.resources ?? {})) {
-      const d = (v ?? 0) - (after.resources?.[k] ?? 0);
-      if (d > 0) spent.resources[k] = d;
-    }
-  }
+  const spent = harcanan(actor, after);
   return { ok: true, targets, friendlyFire, selfDamage, opportunity, triggers: [...triggers], events: midEvents, spent, ...(after?.pos ? { actorPos: after.pos } : {}), runs: Math.max(1, izler.length - izOnce) };
 }
 

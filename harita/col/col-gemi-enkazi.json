@@ -315,5 +315,14 @@
   ],
   "notes": {
     "tasarim": "Kuyruk 27: Kuma gömülmüş büyük gemi enkazı ve dev iskelet: güverte (p) normal, kaburgalar ve kemikler örtü (k), sandık ve fıçılar (x) zorlu + yarım siper. Parti batı kumlarında, düşman doğuda."
+  },
+  "oneriHedef": {
+    "ad": {"tr": "Kaptanın sandığı", "en": "The captain’s chest"},
+    "list": [
+      {"id": "sandik", "kind": "retrieve", "objectId": "kaptan-sandigi", "hexes": [[1, 4], [2, 4], [1, 5], [2, 5], [1, 6]]}
+    ],
+    "nesneler": [
+      {"id": "kaptan-sandigi", "kind": "chest", "at": [14, 3]}
+    ]
   }
 }

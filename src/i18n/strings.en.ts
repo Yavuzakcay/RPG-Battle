@@ -1122,6 +1122,7 @@ export const en: Strings = {
     sahibi: (kim: string): string => `Companion of ${kim}`,
   },
   gm: {
+    oneriHedef: { label: "This map's objective", off: 'While off, the goal is to defeat every enemy.', on: 'Defeating every enemy still wins the battle. Tap again to remove it.' },
     mapRules: {
       title: (on: number, n: number) => `Map mechanics (${on}/${n} on)`,
       note: 'Each mechanic can be toggled and its parameters edited; when off, visuals, terrain and objects stay, only the rule effect stops. Choices are written to the battle record.',

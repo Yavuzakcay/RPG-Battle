@@ -260,5 +260,11 @@
    0,
    0
   ]
- ]
+ ],
+ "oneriHedef": {
+  "ad": {"tr": "Tahta ulaş", "en": "Reach the throne"},
+  "list": [
+   {"id": "taht", "kind": "reach", "who": "any", "hexes": [[8, 2], [7, 2], [9, 2]]}
+  ]
+ }
 }

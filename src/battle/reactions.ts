@@ -730,7 +730,7 @@ export function damagedReactions(state: BattleState, victimId: string, sourceId:
  * Counterspell (SRD 5.2.1): 60 ft içinde büyü yapan gördüğü yaratığı durdurmaya çalışır; büyücü CON save yapar,
  * başarısızsa büyü boşa gider (eylemi harcanır, slotu harcanmaz). Canavarlarda Protective Magic havuzuyla.
  */
-export function counterspellCheck(state: BattleState, caster: Combatant, spellName: string, spellLevel: number, rng: Rng):
+export function counterspellCheck(state: BattleState, caster: Combatant, spellName: string, spellLevel: number, rng: Rng, ilk = false):
   { countered: boolean; events: BattleEvent[] } {
   const events: BattleEvent[] = [];
   let current = state;
@@ -759,6 +759,8 @@ export function counterspellCheck(state: BattleState, caster: Combatant, spellNa
       ...(save.extra ? { bonusDice: save.extra } : {}),
     });
     if (!save.success) return { countered: true, events };
+    // Görev YZ-HIZ: `ilk`: yalnız ilk tepki sorulur (yapay zekânın alan denemesi; olaylar uygulanmaz).
+    if (ilk) return { countered: false, events };
     current = applyEvents(current, events.slice(-3));
   }
   // Kuyruk P9: büyü yapılırken kayıtlı kancalar (ek paket tepkisi `dusmanBuyuAtiyor`); kancasız savaşta etkisiz.
