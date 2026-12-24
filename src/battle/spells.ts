@@ -47,6 +47,8 @@ import { resolveAttack, resolveSave } from '../rules/attack';
 import { combineModes, environmentSources, invertMode, type ModeSource } from '../rules/modes';
 import { checkReach, spellHarms, spellReach } from './range';
 import { korumaKurtarma, korumaOf } from './korumaVurus';
+import { sanctuaryHasarliOn } from './s177Surum';
+import { s178On } from './s178Surum';
 import { attackHeights, sightBlockedBetween } from './cover';
 import { AXIAL_DIRECTIONS, distance, hexKey, neighbors, offsetToAxial, type Offset } from '../rules/hex';
 import { hasDarkness, inShadowAt, litHexes, ruleOf } from './maprules';
@@ -57,7 +59,7 @@ import { overchannelAfter, overchannelProblem, overchannelRng } from './apex';
 import { paketSpellBonus, paketSpellTransform } from './paket/core';
 import { paketHealRoll } from './paket/p11';
 import { beaconMax } from './healMax';
-import { fireStored, paketCast } from './paket/p11cast';
+import { fireStored, konsantrasyonsuz, paketCast } from './paket/p11cast';
 import { hexLabel, occupantAt, speedHexes } from './movement';
 import type { Cover } from '../map/terrain';
 import { damageEffects } from './damage-effects';
@@ -65,7 +67,7 @@ import { atSlot, fail, finish, isTargetable, upcastDiceCount, withinFiveFt, type
 import { elusiveFilter, saveDamage, traitSources } from './classTraits';
 import { turnKey } from './economy';
 import { concentrationEvent, spendSlot } from './slots';
-import { executeSummon } from './summons';
+import { executeSummon, summonCleanup } from './summons';
 import { castBarrier } from './castBarrier';
 import { teleportEvent, teleportProblem } from './teleport';
 import { askChoice, askPicks } from '../rules/choice';
@@ -465,7 +467,31 @@ function withHexOccupant(state: BattleState, cmd: CastCommand): CastCommand {
   return occ && occ.hp > 0 ? { ...cmd, targetId: occ.id } : cmd;
 }
 
+/**
+ * Görev KONS-YENIDEN (178+; SRD 5.2.1 s. 179 "You lose Concentration on an effect the moment you start casting a spell that requires
+ * Concentration"): büyücü sürdürdüğü büyüyü yeniden yapıyorsa öncekinin bitiş olayları (alan, süren etki, çağrı). Başka büyüde bunu
+ * reducer yapar (bağ ada bakar). Konsantrasyonsuz yapım (paket) ve saklama öncekini bitirmez.
+ */
+function yenidenKonsantre(state: BattleState, actor: Combatant, cmd: CastCommand): BattleEvent[] {
+  const ad = actor.concentration?.spell;
+  if (!ad || !s178On(state) || cmd.store) return [];
+  const sp = buyuAdiyla(cmd.spellName);
+  const yapilan = (sp?.mechanics as { wish?: boolean } | undefined)?.wish ? wishSpell(cmd.choice) : sp;
+  if (!yapilan?.concentration || yapilan.name !== ad || (yapilan.mechanics.kind !== 'summon' && konsantrasyonsuz(actor, yapilan))) return [];
+  const bitti: BattleEvent[] = [{ type: 'concentration_ended', actorId: actor.id, label: ad }];
+  return [...bitti, ...summonCleanup(applyEvents(state, bitti))];
+}
+
 export function executeCast(state: BattleState, actor0: Combatant, cmd0: CastCommand, rng: Rng): CommandResult {
+  const once = yenidenKonsantre(state, actor0, cmd0);
+  if (!once.length) return executeCastOnce(state, actor0, cmd0, rng);
+  const s = applyEvents(state, once);
+  const me = s.combatants[actor0.id] as Combatant;
+  const r = executeCastOnce(s, actor0 === state.combatants[actor0.id] ? me : { ...actor0, concentration: null, effects: me.effects, conditions: me.conditions }, cmd0, rng);
+  return r.ok ? finish(state, [...once, ...r.events]) : r;
+}
+
+function executeCastOnce(state: BattleState, actor0: Combatant, cmd0: CastCommand, rng: Rng): CommandResult {
   const cmd = withHexOccupant(state, cmd0);
   // Kuyruk 19 (görev 3): 6.–9. seviye büyüler (anahtar spells69; Antimagic Field içinde büyü yok) ve Wish.
   const sp0 = buyuAdiyla(cmd.spellName);
@@ -2114,7 +2140,7 @@ function executeEffect(state: BattleState, actor: Combatant, cmd: CastCommand, s
     ...(spec.auraLife ? { auraLife: spec.auraLife } : {}), ...(spec.freeMove ? { freeMove: true } : {}),
     ...(spec.retortDice && choice ? { retort: { dice: spec.retortDice, type: choice === 'cold' ? 'fire' : 'cold' } } : {}),
     // Görev CLERIC: Sanctuary (büyücünün DC'si), Warding Bond (bağ: büyücü), Bestow Curse seçenekleri (koyan: büyücü).
-    ...(spec.sanctuary ? { sanctuary: { dc: actor.spellSaveDc ?? 10 } } : {}), ...(spec.bond ? { bondTo: actor.id } : {}),
+    ...(spec.sanctuary ? { sanctuary: { dc: actor.spellSaveDc ?? 10, ...(spec.sanctuaryHasarli && sanctuaryHasarliOn(state) ? { yalnizHasarli: true as const } : {}) } } : {}), ...(spec.bond ? { bondTo: actor.id } : {}),
     ...(spec.saveBonusAll ? { saveMod: { str: spec.saveBonusAll, dex: spec.saveBonusAll, con: spec.saveBonusAll, int: spec.saveBonusAll, wis: spec.saveBonusAll, cha: spec.saveBonusAll } } : {}),
     ...(spec.attackDisVs ? { attackDisVs: actor.id } : {}), ...(spec.turnSave ? { turnSave: { ability: spec.turnSave, dc: actor.spellSaveDc ?? 10 } } : {}),
     ...(spec.curseDamage ? { curseDamage: spec.curseDamage } : {}), ...(spec.blink ? { blink: true } : {}),

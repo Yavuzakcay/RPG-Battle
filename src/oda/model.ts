@@ -3,12 +3,14 @@
  * (Supabase, hesap, davet kodu) aynı modeli kullanacak: `id` yerel kimlik, `kod` davet kodu (bu görevde hep boş).
  * Parti yalnız karakter kimlikleri taşır; masaya özel karakter kopyası bu görevde yok (çevrimiçi aşamaya bırakıldı).
  */
+import { uyelikNormal, type UyelikKaydi } from '../room/masa/uyelik';
+import { uyelikGoc } from '../rules/odaUyeligi';
 import type { DiceMode } from '../rules/manualDice';
 import { DICE_MODES } from '../rules/manualDice';
 import type { CarryRule } from '../rules/carry';
 import { CARRY_RULES, DEFAULT_CARRY_RULE } from '../rules/carry';
 import { HP_VIS, type HpVis, type RoomOverlay } from './active';
-import { MAX_PARTY } from '../app/limits';
+import { MAX_PARTY, MAX_ROSTER } from '../app/limits';
 import type { GoalsDraft } from './hedef';
 import { normalizeDraft } from './hedef';
 import type { SavedCharacter } from '../rules/builder';
@@ -81,6 +83,8 @@ export interface Oda {
   cevrimici: CevrimiciGirdi[];
   /** Görev ODA-8f: bağlı kampanya (`rpg-battle-kampanya`; isteğe bağlı alan, `ODA_SURUM` aynı). */
   kampanyaId?: string;
+  /** HIZALANMA-DUZENLE: kampanyasız odanın üyelik defteri (kampanyalıda `Kampanya.uyelikler`; isteğe bağlı alan, `ODA_SURUM` aynı). */
+  uyelikler?: UyelikKaydi[];
 }
 
 /** Oda kurallarının varsayılanı: cihazın o anki genel değerleri (çağıran verir; model saf kalır). */
@@ -137,6 +141,7 @@ export function normalizeRoom(raw: unknown): Oda | null {
     },
     parti, kilit, cevrimici: cevrimiciOf(r.cevrimici),
     ...(typeof r.kampanyaId === 'string' && /^[0-9a-f]{32}$/.test(r.kampanyaId) ? { kampanyaId: r.kampanyaId } : {}),
+    ...(Array.isArray(r.uyelikler) && r.uyelikler.length ? { uyelikler: uyelikNormal(r.uyelikler) } : {}),
     ...(son && typeof son.zaman === 'string' ? { sonSavas: { zaman: son.zaman, harita: typeof son.harita === 'string' ? son.harita : '', sonuc: pick(son.sonuc, ['zafer', 'yenilgi', 'bitmedi'] as const, 'bitmedi') } } : {}),
   };
 }
@@ -150,9 +155,9 @@ function cevrimiciOf(v: unknown): CevrimiciGirdi[] {
     const k = g.kopya as { id?: unknown; sheet?: unknown } | null;
     if (typeof g.karakterId !== 'string' || typeof g.istemciId !== 'string' || !k || typeof k !== 'object' || k.id !== g.karakterId || !k.sheet) continue;
     if (out.some((o) => o.karakterId === g.karakterId)) continue;
-    out.push({ karakterId: g.karakterId, istemciId: g.istemciId, kopya: g.kopya as SavedCharacter, kopyaZamani: typeof g.kopyaZamani === 'string' ? g.kopyaZamani : '', ...(Number.isInteger(g.rev) && (g.rev as number) > 0 ? { rev: g.rev as number } : {}) });
+    out.push({ karakterId: g.karakterId, istemciId: g.istemciId, kopya: uyelikGoc(g.kopya as SavedCharacter), kopyaZamani: typeof g.kopyaZamani === 'string' ? g.kopyaZamani : '', ...(Number.isInteger(g.rev) && (g.rev as number) > 0 ? { rev: g.rev as number } : {}) });
   }
-  return out.slice(0, MAX_PARTY);
+  return out.slice(0, MAX_ROSTER);
 }
 
 /** Oda kurallarının genel ayarların üstüne bineceği örtü (`oda/active`). */

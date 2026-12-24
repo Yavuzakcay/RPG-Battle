@@ -289,6 +289,18 @@ function grantedHalfCover(state: BattleState, target: Combatant): boolean {
 const withGranted = (state: BattleState, target: Combatant, r: LineOfFire): LineOfFire =>
   !r.blocked && r.cover < 2 && grantedHalfCover(state, target) ? { ...r, cover: 2 } : r;
 
+/** Kuyruk 19: görünmez duvar (Wall of Force) görüşü kesmez ama hiçbir şey geçemez: iki çapa arasındaki büyü duvarının adı. */
+export function solidWallBetween(state: BattleState, a: Combatant, b: Combatant): string | null {
+  if (!state.map?.zones?.length || !a.pos || !b.pos) return null;
+  return line(a.pos, b.pos).slice(1, -1).map((h) => solidWallAt(state, h)).find((w) => !!w) ?? null;
+}
+
+/** Görev ITME-DUVAR: iki yaratık arasında tam siper (engel, `lineOfFire`) ya da büyü duvarı varsa adı (yakın dövüş saldırısının ölçüsü). */
+export function barrierBetween(state: BattleState, a: Combatant, b: Combatant): string | null {
+  const lof = lineOfFire(state, a, b);
+  return lof.blocked ? lof.blockedBy ?? 'engel' : solidWallBetween(state, a, b);
+}
+
 /**
  * Görev YZ-HIZ: yapay zekânın denediği durumlarda (`hatBellegiAc`: karar durumu ve varsayımsal yerler) iki yaratık arasındaki görüş ve
  * siper bir kez hesaplanır (durum değişmez nesne). Bellek açılmamış durumda (oyun, testler) her soru baştan hesaplanır.

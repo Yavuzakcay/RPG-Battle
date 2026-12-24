@@ -8,6 +8,7 @@ import { formMonsterId } from './shapeMonsterCore';
 import { plantChar, soyPlantWalker } from './altSoySurum';
 import { afterStepEvents } from './turnHooks';
 import { groundWardFn } from './groundWard';
+import { toprakYolu } from './yoldas179Core';
 import { solidBarrierAt } from './barriers';
 import { sizeRank } from './forced';
 import { genel96On } from './genel96Surum';
@@ -465,6 +466,8 @@ function hexCostFn(state: BattleState, actor: Combatant, dyn?: AltRef): (h: Offs
   const earthBend = !flying && !aloft && gemToprakBukme(state, actor);
   // Kuyruk K54b: Mevzi İşareti / Yol aç / Kuşbakışı Plan: korunan altıgende zor zemin yok.
   const ward = groundWardFn(state, actor);
+  // Görev YOLDAS-SAVAS (179+): Omega yoldaşın çevresinde partiye zorlu arazi yok.
+  const yol = toprakYolu(state, actor);
   // Kuyruk 19 (SRD Ice Walk): buz ve kar zemini zorlu arazi değil.
   const iceWalk = !!actor.effects?.some((e) => e.iceWalker);
   // Kuyruk AS1b (alt soy etkisi `plantWalker`, Orc Orman): bitkisel zeminin (çalılık, sazlık) zorlu arazisi yok sayılır.
@@ -560,7 +563,7 @@ function hexCostFn(state: BattleState, actor: Combatant, dyn?: AltRef): (h: Offs
     // Kuyruk 19: Freedom of Movement: zorlu arazi etkilemez.
     // GEM-TAM Faz 1 (132+): Toprak Bükme suya (sığ, derin, nehir) ve boşluğa (çukur; uçurum zaten kapalı) geçemez; batak çamur topraktır.
     if (earthBend && ((isLiquidTile(t0) && t0.rule !== 'bog') || t0.rule === 'pitFall')) return null;
-    const free = freeMove || earthBend || (!!ward && ward(h));
+    const free = freeMove || earthBend || (!!ward && ward(h)) || (!!yol && yol(h));
     const t = (walker && isLiquidTile(t0)) || ((free || (iceWalk && (t0.char === 'i' || t0.char === 'q')) || (plantWalk && plantChar(t0.char)) || (swimmer && swimTile(t0.char)) || (!!easyTiles && easyTiles.has(t0.char))) && t0.movement === 'difficult') ? { ...t0, movement: 'normal' as const, ...(walker && isLiquidTile(t0) ? { rule: undefined } : {}) } : t0;
     const wall = (!!phase && t.movement === 'blocked' && !t.outOfBounds && !t.flyersPass && enterCost(t, flying) === null) || (squeeze && doorAt(h));
     const terrain = wall ? through : overTop || climbOver ? 1 : hov && t.movement === 'deadly' ? null : enterCost(t, flying);

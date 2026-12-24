@@ -6,6 +6,7 @@
  */
 import type { BattleState } from '../battle';
 import { goalsFromData } from '../battle/goals';
+import { homeSide } from '../battle/allegiance';
 import { disHedef, disHexler, getMap, izgaraOf, type Izgara } from '../map/maps';
 import type { Rng } from '../rules/dice';
 import type { JourneyState } from '../journey/types';
@@ -49,10 +50,10 @@ export function seruvenEnemies(s: SeruvenState, scenarioId: string, ozel: boolea
  * eski bir savaş eski listesiyle sürer, XP de o listeden gelir (düğümün yeni planından değil).
  */
 export function battleEnemyXp(final: BattleState): number {
-  const monsters = Object.values(final.combatants).filter((c) => c.side === 'enemies' && c.monsterId && !c.summon && !c.civilian)
+  const monsters = Object.values(final.combatants).filter((c) => homeSide(c) === 'enemies' && c.monsterId && !c.summon && !c.civilian)
     .reduce((n, c) => { try { return n + crXp(getMonster(c.monsterId as string).cr); } catch { return n; } }, 0);
   // Görev DUSMAN-KAGIT-1: karakter kâğıdından düşmanlar (CR tahmini, `combatantCr`).
-  return monsters + Object.values(final.combatants).filter(sheetFoe).reduce((n, c) => n + crXp(combatantCr(c).cr), 0);
+  return monsters + Object.values(final.combatants).filter((c) => sheetFoe(c.allegiance ? { ...c, side: c.allegiance.side, allegiance: undefined } : c)).reduce((n, c) => n + crXp(combatantCr(c).cr), 0);
 }
 
 /** Kuyruk K48: Moral tam modu (Serüven anahtarları `moralSistemi` + `moralTam`) savaşta ev kuralı `moralSistemi`. */
@@ -172,7 +173,7 @@ export function linkSession(s: SeruvenState, linkId: string, rng: Rng): Session 
 /** Biten koridordan Serüven komutu: bir parti üyesi çıkış altıgenine vardıysa geçiş, yoksa null (Serüven'de kalınır). */
 export function linkCrossCommand(s: SeruvenState, linkId: string, final: BattleState) {
   const exits = new Set((final.explore?.exits ?? []).map((h) => `${h.col},${h.row}`));
-  const out = Object.values(final.combatants).some((c) => c.side === 'party' && c.hp > 0 && c.pos && exits.has(`${c.pos.col},${c.pos.row}`));
+  const out = Object.values(final.combatants).some((c) => homeSide(c) === 'party' && c.hp > 0 && c.pos && exits.has(`${c.pos.col},${c.pos.row}`));
   if (!out) return null;
   const j = nodeJourney({ ...s, night: [] }, s.at);
   const r = j ? battleResultCommand(j, final) : null;
@@ -216,7 +217,7 @@ export function yerlesimCrossCommand(s: SeruvenState, final: BattleState) {
   // Keşif oturumu düşmansız olduğundan savaş bitmiş sayılmayabilir: parti durumu her durumda okunur.
   const r = battleResultCommand(partyJourney(s), { ...final, status: 'finished' });
   const statuses = r.type === 'battle_result' ? r.statuses : undefined;
-  const at = toggleOn(s, 'yerlesimKapi') ? Object.values(final.combatants).find((c) => c.side === 'party' && c.hp > 0 && c.pos && kapiAt(h, c.pos)) : undefined;
+  const at = toggleOn(s, 'yerlesimKapi') ? Object.values(final.combatants).find((c) => homeSide(c) === 'party' && c.hp > 0 && c.pos && kapiAt(h, c.pos)) : undefined;
   const door = at?.pos ? kapiAt(h, at.pos) : undefined;
   return door?.to
     ? { type: 'yerlesim_map' as const, map: door.to, via: 'kapi' as const, ...(statuses ? { statuses } : {}) }
@@ -351,7 +352,7 @@ export function hapisBulgu(final: BattleState): HapisBulgu {
   const carried = (id: string) => {
     const o = final.map?.objects?.find((x) => x.id === id);
     const c = o?.carriedBy ? final.combatants[o.carriedBy] : undefined;
-    return !!c && c.side === 'party';
+    return !!c && homeSide(c) === 'party';
   };
   return { alarm: (final.groups ?? []).some((g) => g.state === 'alarmed'), iade: carried('emanet'), tasmaAnahtari: carried('tasmaAnahtari') };
 }
@@ -376,7 +377,7 @@ export function hapisResultCommands(s: SeruvenState, nodeId: string, final: Batt
   if (!cleared) out.push({ type: 'battle_result', node: nodeId, outcome: r.outcome, statuses: r.statuses, xp: r.xp, hapisBulgu: bulgu, ...(r.flags ? { flags: r.flags } : {}) });
   if (r.outcome !== 'won') return out;
   // Birden çok kapıda parti varsa mahkûmun durduğu kapı (kurtarılan onunla gider), yoksa ilk bulunan.
-  const onDoor = Object.values(final.combatants).filter((c) => c.side === 'party' && c.hp > 0 && c.pos && nodeKapiAt(node, c.pos));
+  const onDoor = Object.values(final.combatants).filter((c) => homeSide(c) === 'party' && c.hp > 0 && c.pos && nodeKapiAt(node, c.pos));
   const at = onDoor.find((c) => c.id === HAPIS.mahkum.id) ?? onDoor[0];
   const door = at?.pos ? nodeKapiAt(node, at.pos) : undefined;
   if (door) out.push({ type: 'hapis_kapi', to: door.to, ...(cleared ? { statuses: r.statuses, hapisBulgu: bulgu } : {}) });

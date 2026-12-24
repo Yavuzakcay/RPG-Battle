@@ -18,6 +18,7 @@ import { terrainOf } from '../map/terrain';
 import type { BattleEvent, BattleState, Combatant, MapObject } from './types';
 import { adjacentFt, dataHexes, hexesWithin } from '../rules/hexScale';
 import { nesneUzak166 } from './mesafe166';
+import { gizliGecitEki } from './yoldas179Core';
 
 const num = (v: unknown, d: number): number => (typeof v === 'number' ? v : d);
 
@@ -53,7 +54,7 @@ export function discoverOnTurnStart(state: BattleState, c: Combatant): BattleEve
     if (!concealed(state, o)) continue;
     const d = nesneUzak166(state, c, o);
     // Görev BECERI-SRD (144+, D6): pasif Algı Gizlen'deki gibi ±5 (loş ışık, hafif örtü, Poisoned, alt soy).
-    const passive = beceriSrdOn(state) ? passiveAt(state, c, o.at) : passive0;
+    const passive = (beceriSrdOn(state) ? passiveAt(state, c, o.at) : passive0) + gizliGecitEki(state, c);
     if (adjacentFt(d, state)) out.push(...foundEvents(state, c, o, 'gizli nesneyi fark etti (yanında).'));
     else if (d <= (dataHexes(r, 'radiusFt', state, 'radius') ?? hexesWithin(15, state)) && passive >= (o.findDc ?? num(r.dc, 12))) out.push(...foundEvents(state, c, o, `gizli nesneyi fark etti (pasif Algı ${passive}).`));
   }

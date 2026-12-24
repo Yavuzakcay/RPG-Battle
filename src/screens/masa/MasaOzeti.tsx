@@ -80,7 +80,7 @@ export function MasaOzetiPanel(props: { odaId: string; state?: BattleState | nul
       {satirlar.length === 0 && <p className="empty-state">{M.empty}</p>}
       <ul className="oda-list">
         {satirlar.map((r) => (
-          <OzetKarti key={r.karakterId} r={r} {...(props.onEditCopy && !r.savasta && kopya.get(r.karakterId) ? { onEdit: () => props.onEditCopy?.(kopya.get(r.karakterId)!) } : {})} />
+          <OzetKarti key={r.karakterId} r={r} {...(props.onEditCopy && !r.savasta && kopya.get(r.karakterId) && !kopya.get(r.karakterId)?.status?.dead ? { onEdit: () => props.onEditCopy?.(kopya.get(r.karakterId)!) } : {})} />
         ))}
       </ul>
       {props.onClose && <div className="set-btns"><button type="button" className="ghost" onClick={props.onClose}>{M.close}</button></div>}

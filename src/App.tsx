@@ -22,7 +22,8 @@ import { badgeChain, preloadImages } from './ui/Avatar';
 import { sheetAvatar } from './battle/avatar';
 import { t, useLang } from './i18n';
 import type { GoalsDraft } from './oda/hedef';
-import { canliYaziciAyarla, karakterlerKaydedildi } from './oda/canliKarakter';
+import { kadroDuzenle, kadroIslemi, yolculukKadrosu } from './rules/kadro';
+import { canliYaziciAyarla, karakterlerKaydedildi, uyelikKoru } from './oda/canliKarakter';
 import { setBattleHpVis, setRoomOverlay, type HpVis, type RoomOverlay } from './oda/active';
 import { useResolvedTheme } from './ui/theme';
 import { menuScene, useSceneRequest, useSoundBoot } from './ui/audio/sound';
@@ -193,7 +194,16 @@ function Screens({ screen, setScreen }: { screen: Screen; setScreen: (s: Screen)
   // Görev ODA-6a: oda istemcisi Game Master'ın değişikliğini ekran açık olmasa da yazar (güncel listeyle).
   const charsRef = useRef(characters);
   charsRef.current = characters;
-  const store = (list: SavedCharacter[]) => { charsRef.current = list; setCharacters(list); saveCharacters(list); karakterlerKaydedildi(list); };
+  const store = (yeni: SavedCharacter[]) => {
+    // Görev KADRO-YEDEK: ölen Ölü'ye, sınırı aşan Yedek'e (tek yer; yazan ekran bilmese de).
+    const { list, yedege } = kadroDuzenle(charsRef.current, yeni, new Date().toISOString());
+    charsRef.current = list; setCharacters(list); saveCharacters(list); karakterlerKaydedildi(list);
+    if (yedege.length) setSubclassNotice(t().player.kadro.yedege(yedege.map((c) => c.sheet.name || t().common.unnamed).join(', ')));
+  };
+  const partiKadrosu = (once: Parameters<typeof yolculukKadrosu>[1], sonra: Parameters<typeof yolculukKadrosu>[1]) => {
+    const l = yolculukKadrosu(charsRef.current, once, sonra, new Date().toISOString());
+    if (l !== charsRef.current) store(l);
+  };
   // Kuyruk KQ4 CK1: karakter kâğıdı penceresi (listeden).
   const [sheetFor, setSheetFor] = useState<SavedCharacter | null>(null);
   const home = () => setScreen({ name: 'home' });
@@ -265,17 +275,19 @@ function Screens({ screen, setScreen }: { screen: Screen; setScreen: (s: Screen)
         } : undefined} />;
     case 'player':
       return <PlayerScreen characters={characters} onBack={home}
-        onUpdate={(c) => store(characters.map((x) => (x.id === c.id ? c : x)))}
+        onUpdate={(c) => store(characters.map((x) => (x.id === c.id ? uyelikKoru(c, x) : x)))}
         onEdit={(c, fix) => setScreen({ name: 'builder', character: c, ...(fix ? { fix } : {}) })} onNotes={(c) => setScreen({ name: 'notes', character: c })}
         onSheet={(c) => setSheetFor(c)} onAdd={(list) => store(list)}
+        onKadro={(c, islem) => store(characters.map((x) => (x.id === c.id ? kadroIslemi(x, islem) : x)))}
         onDelete={(id) => store(characters.filter((c) => c.id !== id))} />;
     case 'notes':
       // Kuyruk KQ4 CK1: kısa notlar ekranı.
       return <NotesScreen character={screen.character} onCancel={() => setScreen({ name: 'player' })}
-        onSave={(c) => { store(characters.map((x) => (x.id === c.id ? c : x))); setScreen({ name: 'player' }); }} />;
+        onSave={(c) => { store(characters.map((x) => (x.id === c.id ? uyelikKoru(c, x) : x))); setScreen({ name: 'player' }); }} />;
     case 'builder':
       // Görev SD3: yeni karakter (adsız, becerisiz) önerilen başlangıç değerleriyle açılır.
       return <Builder initial={screen.character} {...(screen.fix ? { step: screen.fix.step, slot: screen.fix.slot } : {})} suggest={screen.character.sheet.name === '' && screen.character.classSkills.length === 0}
+        gmCopy={!!screen.kopyaOda}
         takenNames={screen.kopyaOda ? [] : characters.filter((x) => x.id !== screen.character.id).map((x) => x.sheet.name)}
         onCancel={() => setScreen(screen.kopyaOda ? { name: 'oda', roomId: screen.kopyaOda } : screen.oda ? { name: 'katil', roomId: screen.oda.id } : { name: 'player' })}
         onSave={(c) => {
@@ -285,7 +297,7 @@ function Screens({ screen, setScreen }: { screen: Screen; setScreen: (s: Screen)
             void import('./screens/odaCanli').then((m) => { m.kopyaSihirbazdan(kopyaOda, c); setScreen({ name: 'oda', roomId: kopyaOda }); });
             return;
           }
-          store(characters.some((x) => x.id === c.id) ? characters.map((x) => (x.id === c.id ? c : x)) : [...characters, c]);
+          store(characters.some((x) => x.id === c.id) ? characters.map((x) => (x.id === c.id ? uyelikKoru(c, x) : x)) : [...characters, c]);
           setScreen(screen.oda ? { name: 'katil', roomId: screen.oda.id } : { name: 'player' });
         }} />;
     case 'gm':
@@ -331,26 +343,26 @@ function Screens({ screen, setScreen }: { screen: Screen; setScreen: (s: Screen)
         return <Battle initial={screen.session} goalDraft={screen.goalDraft} restored={screen.restored === true} exitLabel={t().oda.back}
           onEvents={(ev) => { if (odaCanli) odaCanli.hostYayinla(oda, ev); else void import('./screens/odaCanli').then((m) => { odaCanli = m; m.hostYayinla(oda, ev); }); }}
           odaId={oda}
-          onExit={(final) => {
-            if (final?.status === 'finished') store(applyBattleResult(characters, final));
+          onExit={(final, olaylar) => {
+            if (final?.status === 'finished') store(applyBattleResult(characters, final, { olaylar }));
             // Bitince oda ayarları açılır ve son savaş özeti yazılır; bitmediyse kayıtlı savaş için kilitli kalır.
             void import('./oda/exit').then((m) => m.roomBattleExit(oda, final));
             setScreen({ name: 'oda', roomId: oda });
           }} />;
       }
       return <Battle initial={screen.session} goalDraft={screen.goalDraft} restored={screen.restored === true} exitLabel={t().battle.toSetup}
-        onExit={(final) => {
+        onExit={(final, olaylar) => {
           // Biten savaşta karakterlerin kalan HP'si, kaynakları ve slotları kaydedilir (dinlenmezse yaralı başlarlar).
-          if (final?.status === 'finished') store(applyBattleResult(characters, final));
+          if (final?.status === 'finished') store(applyBattleResult(characters, final, { olaylar }));
           setScreen({ name: 'gm' });
         }} />;
     case 'journey':
       if (!data.ready) return <Loading error={data.error} />;
-      return <JourneyScreen characters={characters} onBack={home} result={screen.result ?? null} {...(screen.preset ? { preset: screen.preset } : {})}
+      return <JourneyScreen characters={characters} onBack={home} onParti={partiKadrosu} result={screen.result ?? null} {...(screen.preset ? { preset: screen.preset } : {})}
         onResultUsed={() => setScreen({ name: 'journey' })} onBattle={(session) => setScreen({ name: 'battle', session, journey: true })} />;
     case 'seruven':
       if (!data.ready) return <Loading error={data.error} />;
-      return <SeruvenScreen characters={characters} onBack={home} result={screen.result ?? null}
+      return <SeruvenScreen characters={characters} onBack={home} onParti={partiKadrosu} result={screen.result ?? null}
         onResultUsed={() => setScreen({ name: 'seruven' })} onBattle={(session, node, mapFilter) => setScreen({ name: 'battle', session, seruven: node, ...(mapFilter ? { mapFilter } : {}) })} />;
     case 'status':
       return <StatusScreen onBack={home} />;

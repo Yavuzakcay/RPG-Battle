@@ -21,6 +21,14 @@ import { classesOf, isMultiSheet, keyClassOf, mcImpl, sheetClassLevel } from './
 import type { Rng } from './dice';
 import { HEROIC_RESOURCE } from './heroicInspiration';
 
+/** Görev KADRO-YEDEK: ne zaman ve nasıl öldü (bilinmeyen alan yazılmaz). */
+export interface OlumKaydi {
+  zaman: string;
+  neden: 'savas' | 'moral' | 'yolculuk';
+  /** Savaşta: harita kimliği, tur, öldüren (adı) ve öldüren eylem. */
+  harita?: string; tur?: number; kim?: string; neyle?: string;
+}
+
 export interface CharacterStatus {
   hp: number;
   /** Harcanan HP zarı sayısı (en çok seviye kadar). */
@@ -55,6 +63,8 @@ export interface CharacterStatus {
   waits?: Record<string, number>;
   /** Savaşta öldü: dinlenme diriltmez. */
   dead?: boolean;
+  /** Görev KADRO-YEDEK: ölüm kaydı (yalnız `dead` iken). */
+  olum?: OlumKaydi;
   /** Görev S1: bitkinlik seviyesi (yoksa 0); uzun dinlenme 1 azaltır. */
   exhaustion?: number;
   /** Kuyruk K48: Moral (ev kuralı; yoksa dolu). Dinlenmeler değiştirmez (kazanç Serüven katmanında). */
@@ -217,7 +227,7 @@ export function currentStatus(sheet: CharacterSheet, status?: CharacterStatus): 
     hpMax: full.hp,
     // Görev MC3: ayrı Pact havuzu (çoklu sınıf); yoksa dolu.
     ...(full.pactSlots !== undefined ? { pactSlots: Math.min(full.pactSlots, Math.max(0, status.pactSlots ?? full.pactSlots)) } : {}),
-    ...(status.dead ? { dead: true } : {}),
+    ...(status.dead ? { dead: true, ...(status.olum ? { olum: { ...status.olum } } : {}) } : {}),
     ...((status.exhaustion ?? 0) > 0 ? { exhaustion: Math.min(MAX_EXHAUSTION, status.exhaustion ?? 0) } : {}),
     ...(status.waits && Object.keys(status.waits).length ? { waits: { ...status.waits } } : {}),
     ...moralPart(status),

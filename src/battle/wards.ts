@@ -1,7 +1,7 @@
 /**
  * Görev CLERIC: hedef seçiminden önce ve hasardan sonra çalışan koruma büyüleri (SRD 5.2.1).
- * - Sanctuary: korunan yaratığı saldırı ya da hasar/durum veren büyüyle hedef alan düşman önce WIS save yapar (DC
- *   büyücününki); başarısızsa saldırı ya da büyü boşa gider (eylem/saldırı harcanır, büyü yuvası harcanmaz). Alan
+ * - Sanctuary: korunan yaratığı saldırı ya da hasar veren büyüyle (176 ve altında ve Taçlı Dokunulmazlık'ta durum verenle de) hedef
+ *   alan düşman önce WIS save yapar (DC büyücününki); başarısızsa saldırı ya da büyü boşa gider (eylem/saldırı harcanır, büyü yuvası harcanmaz). Alan
  *   etkileri etkilenmez. Korunan saldırınca, büyü yapınca ya da hasar verince biter (`breakOnAct`).
  * - Warding Bond: bağlı hedef her hasar aldığında büyücü aynı miktarda hasar alır (`bond_damage`; her komuttan sonra,
  *   her hasar yolunda); büyücü 0 HP'ye düşünce ya da aralarında 60 ft'ten fazla olunca biter.
@@ -13,7 +13,7 @@ import { adjustDamage } from '../rules/damage';
 import { rollDice, rollTag, type Rng } from '../rules/dice';
 import { damageEffects } from './damage-effects';
 import { isTargetable } from './common';
-import { hedefliHasarBuyusu, korumaKurtarma } from './korumaVurus';
+import { hasarliBuyu, hedefliHasarBuyusu, korumaBuyuyuSorar, korumaKurtarma } from './korumaVurus';
 import { sanctuaryMenzilOn } from './sanctuaryMenzilSurum';
 import { heldFollow } from './spellVersion';
 import { turnKey } from './economy';
@@ -35,7 +35,7 @@ function targets174(state: BattleState, cmd: Command): string[] | undefined {
   if (cmd.type === 'monster_attack') return zarli(cmd.attackIndex) ? undefined : [];
   if (cmd.type === 'multiattack') {
     // Planda hedef adım adım (`monsters.ts` başka korunanı adımında sorar); burada yalnız komutun hedefine giden saldırı ya da büyü.
-    if (cmd.plan?.length) return cmd.plan.some((st) => (st.targetId ?? cmd.targetId) === cmd.targetId && (st.spell ? !st.targetHex && hedefliHasarBuyusu(st.spell)
+    if (cmd.plan?.length) return cmd.plan.some((st) => (st.targetId ?? cmd.targetId) === cmd.targetId && (st.spell ? !st.targetHex && korumaBuyuyuSorar(state, state.combatants[cmd.targetId]?.effects?.find((e) => e.sanctuary), st.spell)
       : zarli(me?.attacks.findIndex((a) => a.name === st.attack) ?? -1))) ? undefined : [];
     return me?.attacks.some((a, i) => !a.recharge && zarli(i)) ? undefined : [];
   }
@@ -54,17 +54,20 @@ function targets174(state: BattleState, cmd: Command): string[] | undefined {
   return undefined;
 }
 
-/** Komutun hedef aldığı yaratık(lar) (saldırı ya da zararlı tek/çok hedefli büyü); alan ve dost büyüleri hariç. */
+/** Hedefe zararlı büyü mü (saldırı, kurtarma, kendiliğinden, düşmana süren etki; hasarlı olsun olmasın). */
+const zararliBuyu = (name: string): boolean => {
+  const m = spells.find((s) => s.name === name)?.mechanics;
+  return !!m && (m.kind === 'attack' || m.kind === 'save' || m.kind === 'auto' || (m.kind === 'effect' && m.effect?.side === 'enemy'));
+};
+
+/** Komutun hedef aldığı yaratık(lar) (saldırı ya da tek/çok hedefli büyü; büyüyü soran koruma `sanctuaryCheck`'te süzülür); alan büyüleri hariç. */
 function targetsOf(state: BattleState, cmd: Command): string[] {
   const yeni = sanctuaryMenzilOn(state) ? targets174(state, cmd) : undefined;
   if (yeni) return yeni;
   if (ATTACKS.has(cmd.type) && 'targetId' in cmd && typeof cmd.targetId === 'string') return [cmd.targetId];
   if (cmd.type !== 'cast_spell') return [];
   const spell = spells.find((s) => s.name === cmd.spellName);
-  const m = spell?.mechanics;
-  if (!m || !spell || cmd.targetHex || spell.area) return [];
-  const harmful = m.kind === 'attack' || m.kind === 'save' || m.kind === 'auto' || (m.kind === 'effect' && m.effect?.side === 'enemy');
-  if (!harmful) return [];
+  if (!spell || cmd.targetHex || spell.area) return [];
   return [...(cmd.targetId ? [cmd.targetId] : []), ...(cmd.targetIds ?? [])];
 }
 
@@ -83,6 +86,8 @@ export function sanctuaryCheck(state: BattleState, cmd: Command, rng: Rng, ret?:
     const t = state.combatants[id];
     const ward = t?.effects?.find((e) => e.sanctuary);
     if (!t || !ward?.sanctuary || t.side === attacker.side) continue;
+    // SRD Sanctuary (177+, `yalnizHasarli`): hasarsız hedefli büyü (Hold Person) sorulmaz. Bayraksız koruma: zararlı her hedefli büyü.
+    if (cmd.type === 'cast_spell' && !(ward.sanctuary.yalnizHasarli ? hasarliBuyu(state, cmd.spellName) : zararliBuyu(cmd.spellName))) continue;
     const gecersiz = ret?.();
     if (gecersiz) return { events: [], blocked: true, refused: gecersiz };
     if (v35 && attacker.sanctuaryLost?.turn === turnKey(state) && attacker.sanctuaryLost.ids.includes(t.id)) {

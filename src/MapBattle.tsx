@@ -15,6 +15,7 @@ import { heldBy } from './battle/karar101';
 import { gateActionsFor, gateImage, gateRule, gateState } from './battle/kaleKapi';
 import { activePossession, possessedEffect } from './battle/possessionCore';
 import { mindJumperOf, mindPowerName } from './battle/zihinCore';
+import { homeSide } from './battle/allegiance';
 import { setupWardOf } from './battle/possession';
 import { freeAddProblem, freeRemoveProblem, freeShapeOf, pathAddProblem } from './battle/freeShape';
 import { fissureBudget, fissureProblem, inFissure } from './battle/fissure';
@@ -64,7 +65,7 @@ import { ilhamOf, inspirePayable } from './battle/bard';
 import { bossDefeatsIn, markBossesDefeated } from './app/itemVariant';
 import { loadSettings as loadPreviewSettings, loadStore as loadDiscovery, record as recordDiscovery, saveStore as saveDiscovery } from './app/discovery';
 import { focusActionProblem, stunningProblem } from './battle/martial';
-import { civiliansAlive, isTargetable } from './battle/common';
+import { civiliansAlive, isTargetable, ozgurUyesizBitti } from './battle/common';
 import { hexLabel, highJumpReachFt, occupantAt, occupantsAt, speedHexes } from './battle/movement';
 import { SHARE_SHIFT, planMotes, swarmKind, type SwarmMote } from './ui/swarmView';
 import { altitudeCapFt, atCeiling, ceilingFt, climbingAloft } from './battle/altitude';
@@ -153,7 +154,7 @@ import { activeTool, hexOwner, openGoalTool, toolbarShown, type ActiveTool, type
 import { hasSavedBattle, loadBattle, saveBattle } from './app/battleSave';
 import { ThemeButton } from './ui/theme';
 import { battleSummary } from './app/setup';
-import { autoplayEnemyTurns, autoplayPartyTurn, autoplaySummonTurn } from './ui/autoplay';
+import { autoplayEnemyTurns, autoplayPartyTurn, autoplaySummonTurn, uzakTurAdimi, type UzakTur } from './ui/autoplay';
 import { isit } from './ui/yzIsitma';
 import { shiftHexes } from './battle/shift';
 import { brutalOptions, brutalReady, type BrutalBlow } from './battle/brutal';
@@ -371,6 +372,7 @@ function Drawer(props: { c: Combatant; state: BattleState; onClose: () => void; 
       </div>
       {c.asleep && <p><b>{D.asleep}</b> {D.asleepText}</p>}
       {c.summon && <p>{t().summons.ownedBy(props.state.combatants[c.summon.by]?.name ?? c.summon.by, c.summon.spell)}</p>}
+      {c.yoldas && <p>{t().yoldas.sahibi(Object.values(props.state.combatants).find((x) => !x.yoldas && !x.summon && !!x.ownerId && x.ownerId === c.ownerId)?.name ?? '?')}</p>}
       {/* Görev WS92: Wild Shape biçimi, kalan geçici HP; biçim savaş sonunda biter. */}
       {c.shape && !c.shape.polymorph && !c.shape.possession && !c.shape.spider && <p className="mount-line">{t().setupUi.wildFormLine(c.shape.name, c.tempHp ?? 0)}</p>}
       {/* Görev MB6b: binek/binici satırı ve kontrol kipi. */}
@@ -643,7 +645,7 @@ const usableResources = (c: Combatant): Array<[string, number]> =>
   Object.entries(c.resources).filter(([id, n]) => n > 0 && resourceUsable(id));
 
 /** Haritalı savaş ekranı. `exitLabel` çıkış düğmesinin adı (kurulum ekranına dönüş). */
-export function Battle(props: { initial: Session; /** Görev OD1C: haritada tamamlanacak bekleyen hedefler içeren taslak. */ goalDraft?: GoalsDraft; mapFilter?: string; onExit: (final?: BattleState) => void; exitLabel?: string; restored?: boolean;
+export function Battle(props: { initial: Session; /** Görev OD1C: haritada tamamlanacak bekleyen hedefler içeren taslak. */ goalDraft?: GoalsDraft; mapFilter?: string; /** `olaylar`: savaşın olay günlüğü (KADRO-YEDEK: ölümün nedeni). */ onExit: (final?: BattleState, olaylar?: readonly BattleEvent[]) => void; exitLabel?: string; restored?: boolean;
   /** Görev ODA-1: salt izleme (çevrimiçi oda oyuncusu): oturum dışarıdan gelir; kayıt yok, dokunma kapalı. */ watch?: SessionWatch;
   /** Görev ODA-1: olay günlüğü her değiştiğinde (çevrimiçi oda host'u yayar). */ onEvents?: (events: BattleEvent[]) => void;
   /** Görev ODA-2: odadan kurulan savaş: çevrimiçi host varsa uzak oyuncu komutları ve zar/tepki istemleri bu ekrandan. */ odaId?: string }) {
@@ -1122,6 +1124,14 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
     return () => window.clearTimeout(timer);
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [yzSirasi, session, dice.pending, dice.reaction]);
+  // Görev YOLDAS-SAVAS: oyuncu cihazında "Yapay zekâ oynasın" (çağrı, yoldaş): komutlar host'a tek tek gider.
+  const [uzakYz, setUzakYz] = useState<UzakTur | null>(null);
+  useEffect(() => {
+    if (!uzakYz) return;
+    const { tur, cmd } = uzakTurAdimi(uzakYz, session);
+    if (cmd) dispatch(session, cmd, Math.random);
+    if (tur !== uzakYz) setUzakYz(tur);
+  }, [uzakYz, session]);
   const KC = t().odaCevrimici;
   const kararBar = kopuk && !kopuk.bagli && kopuk.karar !== 'gm' && actor ? (
     <div className="oda-izle-bar oda-karar kopuk" role="status" data-testid="oda-karar">
@@ -1277,7 +1287,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
   const [explorer, setExplorer] = useState<string | null>(null);
   // Düşmansız Serüven koridorunda (yeraltı nehri) keşif kendiliğinden açık.
   const exploreOn = (exploring && state.status === 'finished' && !!state.explore) || (state.status === 'active' && exploreReady(state));
-  const explorerId = exploreOn ? (explorer && state.combatants[explorer]?.hp ? explorer : Object.values(state.combatants).find((c) => c.side === 'party' && !c.civilian && c.hp > 0 && c.pos)?.id ?? null) : null;
+  const explorerId = exploreOn ? (explorer && state.combatants[explorer]?.hp ? explorer : Object.values(state.combatants).find((c) => homeSide(c) === 'party' && !c.civilian && c.hp > 0 && c.pos)?.id ?? null) : null;
   useEffect(() => setMoveAim(null), [state.round, actorId]);
   const airOn = airView && cellsOn(state);
   const movable = useMemo(() => (exploreOn && explorerId ? movableHexes(exploreView(state, explorerId), explorerId)
@@ -1302,7 +1312,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
     if (!exploreOn || !state.explore) return;
     const exits = new Set(state.explore.exits.map(hexKey));
     const out = Object.values(state.combatants).some((c) => c.side === 'party' && c.hp > 0 && c.pos && exits.has(hexKey(c.pos)) && c.id === explorerId && moved.current);
-    if (out) onExit(state);
+    if (out) onExit(state, session.events);
   }, [state, exploreOn, explorerId, onExit]);
   // Kuyruk 26: yükseklik katmanında tırmanılabilir/atlanabilir uçurum komşuları (Atletizm ya da düşme).
   const climbKeys = useMemo(() => {
@@ -1781,7 +1791,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
   const onToken = (c: Combatant) => {
     if (longPressed.current) { longPressed.current = false; return; }
     if (setup) { setSelected(c.id); return; }
-    if (exploreOn) { if (c.side === 'party' && c.hp > 0) setExplorer(c.id); return; }
+    if (exploreOn) { if (homeSide(c) === 'party' && c.hp > 0) setExplorer(c.id); return; }
     if (!active) return;
     // Alan büyüsü ve patlama merkezi kendi altıgeni de olabilir.
     if (mode === 'aim' && areaAct && c.pos) { aimPoint(c.pos); return; }
@@ -3055,7 +3065,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                   setOptionsOpen(false);
                 }}>{B.load}</button>
                 </>)}
-                <button onClick={() => props.onExit(session.state)}>{props.exitLabel ?? B.changeMap}</button>
+                <button onClick={() => props.onExit(session.state, session.events)}>{props.exitLabel ?? B.changeMap}</button>
               </div>
             )}
           </div>
@@ -3959,7 +3969,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
           {exploreOn && (
             <div className="hud-banner explore">
               <span>{B.explore.hint}</span>
-              <button onClick={() => props.onExit(session.state)}>{props.exitLabel ?? B.newBattle}</button>
+              <button onClick={() => props.onExit(session.state, session.events)}>{props.exitLabel ?? B.newBattle}</button>
             </div>
           )}
           {state.status === 'finished' && !endVideo && !exploreOn && (() => {
@@ -3969,13 +3979,14 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                 <div className="summary-head">
                   <strong>{state.winner === 'party' ? B.summary.party : B.summary.enemies}</strong>
                   <span>{B.summary.rounds(sum.rounds)}</span>
+                  {ozgurUyesizBitti(state) && <span>{t().log.ozgurUyeYok}</span>}
                   {sum.civilians && <span>{B.summary.civilians(sum.civilians.saved, sum.civilians.dead)}</span>}
                   {state.goals?.list.length ? <span className="goal-results">{t().goals.result}: {state.goals.list.map((g) => {
                     const st = goalStatus(state, g);
                     return `${st === 'done' ? '✓' : st === 'failed' ? '✗' : '–'} ${goalText(g, state)}`;
                   }).join(' · ')}</span> : null}
                   {state.explore && <button onClick={() => setExploring(true)}>{B.explore.go}</button>}
-                  <button onClick={() => props.onExit(session.state)}>{props.exitLabel ?? B.newBattle}</button>
+                  <button onClick={() => props.onExit(session.state, session.events)}>{props.exitLabel ?? B.newBattle}</button>
                 </div>
                 <NewDiceNotice />
                 <table>
@@ -3996,8 +4007,8 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
           {active && actor?.side === 'enemies' && (
             <button className="hud-btn enemy-play" onClick={() => setEnemyRun((n) => n + 1)}>{B.enemyPlay}</button>
           )}
-          {active && actor?.side === 'party' && actor.summon && (
-            <button className="hud-btn enemy-play" onClick={() => { dice.play((rng) => autoplaySummonTurn(session, rng)); reset(); }}>{t().summons.autoplay}</button>
+          {active && actor?.side === 'party' && (actor.summon || actor.yoldas) && (
+            <button className="hud-btn enemy-play" disabled={!!uzakYz} onClick={() => { if (watchCtl) setUzakYz({ id: actor.id, adim: 0, gonderilen: null }); else dice.play((rng) => autoplaySummonTurn(session, rng)); reset(); }}>{t().summons.autoplay}</button>
           )}
           </>, ptBar)}
 
@@ -4229,7 +4240,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
   const watchBar = props.watch ? (
     <div className={`oda-izle-bar${watchCtl ? ' playing' : ''}${baglantiDurumu !== 'bagli' ? ' kopuk' : ''}`} role="status" data-testid="oda-izle-bar">
       <span>{baglantiDurumu === 'yeniden' ? props.watch.connectionNote?.() ?? t().odaCevrimici.reconnecting : baglantiDurumu === 'koptu' ? t().odaCevrimici.reconnectFailed : watchCtl ? t().odaCevrimici.playing : t().odaCevrimici.watching}</span>
-      <button type="button" onClick={() => props.onExit(session.state)}>{props.exitLabel ?? t().odaCevrimici.leaveWatch}</button>
+      <button type="button" onClick={() => props.onExit(session.state, session.events)}>{props.exitLabel ?? t().odaCevrimici.leaveWatch}</button>
     </div>
   ) : kararBar;
   const mesajDugmesi = odaHost || props.watch
