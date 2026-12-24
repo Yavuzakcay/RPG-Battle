@@ -1446,7 +1446,7 @@ export const TR_EXTRA = {
       civilians: (saved: number, dead: number) => `Masumlar: ${saved} kurtarıldı, ${dead} öldü`,
       cols: ['Savaşçı', 'Verdiği', 'Aldığı', 'İyileştirdiği', 'Düşürdüğü', 'Son HP'], civilian: ' (masum)',
       status: { ayakta: '', 'düştü': 'düştü', 'öldü': 'öldü', teslim: 'teslim oldu' } as Record<string, string> },
-    enemyPlay: 'Düşmanı oynat', log: (open: boolean): string => (open ? 'Günlüğü kapat' : 'Günlük'),
+    enemyPlay: 'Düşmanı oynat', enemyThinking: 'Düşman düşünüyor…', log: (open: boolean): string => (open ? 'Günlüğü kapat' : 'Günlük'),
     savasSonu: {
       label: 'Öne çıkanlar', title: { kurtaran: 'Son anda kurtaran', vurus: 'En büyük vuruş', deviren: 'En çok deviren', iyilestiren: 'En çok iyileştiren', goguslenen: 'En çok hasarı göğüsleyen' },
       kurtaran: (who: string, fails: number) => (fails >= 3 ? `${who} ölümden döndü` : fails > 0 ? `${who}, ${fails} başarısız ölüm kurtarmasıyla` : `${who} yeniden ayakta`),
