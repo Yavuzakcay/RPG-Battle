@@ -159,6 +159,7 @@ import { te99On } from './te99Surum';
 import { heroic112On } from './heroic112Surum';
 import { executeSurrender, executeSurrenderFate } from './teslim';
 import { teslimOldu } from './teslimSurum';
+import { tepki184On } from './tepki184Surum';
 import { executeBridgeCatch, executeGateGmOpen, executeGateLift, executeGatePick, gateRoundEvents } from './kaleKapi';
 import { bumerangProblem, bumerangThrowEvents } from './bumerang';
 import type { AttackOption } from './types';
@@ -270,7 +271,7 @@ function executeOuter(state: BattleState, cmd: Command, ctx: CommandContext, rng
   const mc = mcCastView(state, cmd);
   if (!mc) {
     const r = executeBase(state, cmd, ctx, rng);
-    // Görev TESLIM (182+): sırası gelen düşman teslim olduysa turu hemen biter. MALEK-CAGIRMA (184+): sıra onun çağrısındaysa (sahibiyle
+    // Görev TESLIM (182+): sırası gelen düşman teslim olduysa turu hemen biter. MALEK-CAGIRMA (185+): sıra onun çağrısındaysa (sahibiyle
     // kayboldu) onunki de.
     if (cmd.type !== 'surrender' || !r.ok || r.state.status !== 'active') return r;
     const sira = r.state.combatants[currentActorId(r.state)];
@@ -566,7 +567,7 @@ function executeCommand(state: BattleState, cmd: Command, ctx: CommandContext, r
     // saklı baş, kilitli kapılar; `imza_kurulum` + mevcut olaylar).
     if (yakindaOn(begun.state)) meta.push(...yeniImzaStartEvents(meta.length ? applyEvents(begun.state, meta) : begun.state));
     let started = meta.length > 0 ? { ok: true as const, state: applyEvents(begun.state, meta), events: [...begun.events, ...meta] } : begun;
-    // Görev MALEK-CAGIRMA (184+): savaşın ilk oyuncusunun tur başı zinciri çalışmaz; boss ilk sıradaysa 1. tur dalgası ve uçuşu burada.
+    // Görev MALEK-CAGIRMA (185+): savaşın ilk oyuncusunun tur başı zinciri çalışmaz; boss ilk sıradaysa 1. tur dalgası ve uçuşu burada.
     if (cagirOn(started.state)) {
       const id = currentActorId(started.state);
       const ilk = [...cagirmaTurBasi(started.state, id, rng), ...suzulmeTurBasi(started.state, id)];
@@ -1228,7 +1229,7 @@ function turnEndChain(state: BattleState, id: string, rng: Rng, global: boolean)
   const events: BattleEvent[] = [];
   let cur = state;
   const push = (evs: readonly BattleEvent[]) => { events.push(...evs); cur = applyEvents(cur, evs as BattleEvent[]); };
-  // Görev MALEK-CAGIRMA (184+): süzülen bossun kendi turundaki uçuşu biter, süzülme yüksekliğine iner (harita etkilerinden önce).
+  // Görev MALEK-CAGIRMA (185+): süzülen bossun kendi turundaki uçuşu biter, süzülme yüksekliğine iner (harita etkilerinden önce).
   push(suzulmeTurSonu(cur, id));
   // Tur sonu harita etkileri (sıcak, soğuk, alevde bitirme) sırası biten için.
   const ending = turnEndMapEvents(cur, cur.combatants[id] as Combatant, rng);
@@ -1382,5 +1383,12 @@ let readyInner = false;
 registerReadyCast((s, cmd, rng) => {
   const prev = readyInner;
   readyInner = true;
-  try { return executeCommand(s, cmd, { isGm: true, playerId: s.combatants[(cmd as { actorId: string }).actorId]?.ownerId ?? null }, rng); } finally { readyInner = prev; }
+  // Görev BAGISIK-TEPKI-2 (184+): salınan büyü de büyü komutu gibi: bağışık yaratığa işlemez, o da buna hasar tepkisi vermez.
+  const buyu = cmd.type === 'cast_spell' && tepki184On(s) ? cmd : null;
+  const once = buyu ? buyuKapsamiAc(buyu.actorId, buyu.slotLevel ?? spellBaseLevel(buyu.spellName)) : null;
+  try {
+    const r = executeCommand(s, cmd, { isGm: true, playerId: s.combatants[(cmd as { actorId: string }).actorId]?.ownerId ?? null }, rng);
+    const suzulen = buyu && r.ok ? spellImmuneFilter(s, buyu, r.events) : null;
+    return suzulen ? finish(s, suzulen) : r;
+  } finally { readyInner = prev; if (buyu) buyuKapsamiKapat(once); }
 });

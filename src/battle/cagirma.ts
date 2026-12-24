@@ -1,5 +1,5 @@
 /**
- * Görev MALEK-CAGIRMA (kural sürümü 184+): boss profilinin çağırması (`bossProfili.cagirma`; şema `bossProfil.ts` `BossCagirma`,
+ * Görev MALEK-CAGIRMA (kural sürümü 185+): boss profilinin çağırması (`bossProfili.cagirma`; şema `bossProfil.ts` `BossCagirma`,
  * belge harita/belgeler/BOSS-PROFIL-SEMA.md). Kodda boss ya da birim adı yok.
  * - Dalga: çağıranın kendi turunun başında, eylemsiz: `ilkTur`, sonra her `aralik` turda bir (1, 5, 9…). Çağıran sıra dışıysa
  *   (Incapacitated, haritada yok, düşmüş) o dalga atlanır; sonrakini öne almaz. Faz satırı: o faza geçtiği anda bir kez.

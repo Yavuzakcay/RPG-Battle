@@ -239,7 +239,7 @@ export function pounceMove(state: BattleState, b: Combatant, foes: Combatant[], 
     if (cost === 0) continue;
     const [col, row] = key.split(',').map(Number) as [number, number];
     const to = { col, row };
-    // Görev MALEK-CAGIRMA (184+): süzülen boss efsanevi hamlesini de lav, uçurum, asit üstünde bitirmez.
+    // Görev MALEK-CAGIRMA (185+): süzülen boss efsanevi hamlesini de lav, uçurum, asit üstünde bitirmez.
     if (suzulmeYasak(state, b, to)) continue;
     if (occupantAt(state, to, b.id) || terrainAt(state, to).movement !== 'normal' && terrainAt(state, to).movement !== 'difficult') continue;
     const d = Math.min(...foes.map((f) => uzak169(state, f, { ...b, pos: to })));

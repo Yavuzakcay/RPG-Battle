@@ -15,8 +15,8 @@
  * - `zihinAtlama` (Görev ZIHIN-ATLAMA-1, kural sürümü 116+): zincirli zihin atlama, boş beden, kaçınma (`zihinAtlama.ts`).
  * - `katalog`: `data/katalog-gucler.json` canavar kaydı bağlantısı (Görev DUSMAN-KAGIT-2B): savaşçıya `katalogId`; güçler
  *   `gucKimligi` ile (aura/pasif, Faz 2 eklemeleri, Rebirth, Soul Bond, LR temizliği, yakalama sınırı, efsanevi yamalar).
- * - `cagirma` (Görev MALEK-CAGIRMA, kural sürümü 184+): yaratık çağırma: dalgayla (ilk tur, aralık) ya da faz geçişinde (`cagirma.ts`).
- * - `suzulme` (Görev MALEK-CAGIRMA, 184+): savaş boyunca süzülme, isteğe bağlı kendi turunda uçuş (`suzulme.ts`).
+ * - `cagirma` (Görev MALEK-CAGIRMA, kural sürümü 185+): yaratık çağırma: dalgayla (ilk tur, aralık) ya da faz geçişinde (`cagirma.ts`).
+ * - `suzulme` (Görev MALEK-CAGIRMA, 185+): savaş boyunca süzülme, isteğe bağlı kendi turunda uçuş (`suzulme.ts`).
  */
 import { KABUK_BPS, KABUK_GECEN } from './elmasKabuk';
 import { imzaSilahi } from './imzaSilah';
@@ -79,9 +79,9 @@ export interface BossProfil {
   buyusuzSilah?: BuyusuzSilah;
   /** Görev BOSS-ATOLYESI (A2, 124+): bu seviye ve altında yapılan, karşı taraftan gelen büyülere bağışık. */
   buyuSeviyeBagisik?: number;
-  /** Görev MALEK-CAGIRMA (kural sürümü 184+; 183 ve altında okunmaz): çağırma satırları (`cagirma.ts`). */
+  /** Görev MALEK-CAGIRMA (kural sürümü 185+; 184 ve altında okunmaz): çağırma satırları (`cagirma.ts`). */
   cagirma?: BossCagirma[];
-  /** Görev MALEK-CAGIRMA (184+; 183 ve altında okunmaz): süzülme (`suzulme.ts`). */
+  /** Görev MALEK-CAGIRMA (185+; 184 ve altında okunmaz): süzülme (`suzulme.ts`). */
   suzulme?: BossSuzulme;
 }
 
@@ -340,7 +340,7 @@ export function bossProfilHatalari(p: unknown, where = 'bossProfili'): string[] 
 export function withBossProfil(c: Combatant, p: BossProfil | undefined, rules: number): Combatant {
   if (!p || bossProfilHatalari(p).length) return c;
   const copy = JSON.parse(JSON.stringify(p)) as BossProfil;
-  // Görev MALEK-CAGIRMA: 183 ve altında iki alan savaşçıya hiç yazılmaz (savaş eski kayıtla birebir aynı).
+  // Görev MALEK-CAGIRMA: 184 ve altında iki alan savaşçıya hiç yazılmaz (savaş eski kayıtla birebir aynı).
   if (rules < CAGIR_VERSION) { delete copy.cagirma; delete copy.suzulme; }
   const g = copy.gorsel ? bossGorsel(copy.gorsel) : undefined;
   const words = c.name.split(' ');

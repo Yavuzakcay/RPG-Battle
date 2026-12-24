@@ -1,5 +1,5 @@
 /**
- * Görev MALEK-CAGIRMA (kural sürümü 184+): boss profilinin süzülme alanı (`bossProfili.suzulme`), yaprak kısım: savaşçıya yazılan
+ * Görev MALEK-CAGIRMA (kural sürümü 185+): boss profilinin süzülme alanı (`bossProfili.suzulme`), yaprak kısım: savaşçıya yazılan
  * süren etki ve işaret. Var olan süzülme sistemi (Kuyruk U1a, `flight.ts` `hovers`): `hover` + `flyCapFt` etkisi; zorlu arazi, buz,
  * çamur, tuzak, çukur, uçurum işlemez, lav ve zemin alanları yerdekine işlediği gibi işler. `hover` işareti (SRD Hover,
  * `altitude.ts` `staysUp`): Incapacitated, Prone ya da hız 0 iken düşmez. Kodda boss adı yok. Saf.

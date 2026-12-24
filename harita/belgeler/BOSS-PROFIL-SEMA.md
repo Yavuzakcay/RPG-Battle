@@ -33,8 +33,8 @@ savaşçının kopyasını taşır, replay veri dosyasından bağımsızdır.
 | `fazlar` | `FazBlock[]` (1–3) | Görev BOSS-ATOLYESI (kural sürümü 124+): sıralı faz geçişleri (toplam en çok 4 faz); verilirse `faz2`'nin yerine. Ayrıntı aşağıda "BOSS-ATOLYESI" | `bossFazlar.ts` `bossGuardsOf` → `Combatant.fazlar` → `faz2.ts` |
 | `buyusuzSilah` | `bagisik` \| `direnc` | Görev BOSS-ATOLYESI (124+): büyüsüz silah/doğal saldırının B/P/S hasarına bağışıklık ya da direnç | `Combatant.buyusuzSilah` → `bossSavunma.ts` |
 | `buyuSeviyeBagisik` | 0–9 | Görev BOSS-ATOLYESI (124+): karşı taraftan N. seviye ve altında yapılan büyülere bağışıklık (0 = yalnız cantrip) | `Combatant.buyuSeviyeBagisik` → `bossSavunma.ts` |
-| `cagirma` | `[{ birim, gorunum?, sayi, ilkTur + aralik \| faz, ustSinir?, yer?, can?, hasarCarpani? }]` | Görev MALEK-CAGIRMA (184+): eylemsiz yaratık çağırma; aşağıda | `Combatant.bossProfil.cagirma` → `cagirma.ts` |
-| `suzulme` | `{ ft: 5, ucusFt?: 10–60 }` | Görev MALEK-CAGIRMA (184+): savaş boyunca süzülme; `ucusFt`: yalnız kendi turunda uçuş; aşağıda | süren etki `boss:suzulme`, işaret `hover` → `suzulmeCore.ts`, `suzulme.ts` |
+| `cagirma` | `[{ birim, gorunum?, sayi, ilkTur + aralik \| faz, ustSinir?, yer?, can?, hasarCarpani? }]` | Görev MALEK-CAGIRMA (185+): eylemsiz yaratık çağırma; aşağıda | `Combatant.bossProfil.cagirma` → `cagirma.ts` |
+| `suzulme` | `{ ft: 5, ucusFt?: 10–60 }` | Görev MALEK-CAGIRMA (185+): savaş boyunca süzülme; `ucusFt`: yalnız kendi turunda uçuş; aşağıda | süren etki `boss:suzulme`, işaret `hover` → `suzulmeCore.ts`, `suzulme.ts` |
 
 `efsanevi` içindeki `strike` eylemi kâğıtta saldırı adı **vermeden** yazılır: en iyi yakın dövüş silahıyla vurur
 (`attack` adı canavar saldırısı arar; kâğıtta bulunmaz).
@@ -125,9 +125,9 @@ yarı. Aynı türdeki ek zarlar da (Sneak Attack, Rage, saldırı eki). Büyül�
 bonusu ya da Radiant veren güçlendirme (Magic Weapon, Sacred Weapon…); paket büyülü vuruşu; canavar saldırısında `buyulu: true`.
 Saldırı olmayan hasar (düşme, çarpma, yüzey, alan) etkilenmez.
 
-### `cagirma` (Görev MALEK-CAGIRMA, kural sürümü 184+)
+### `cagirma` (Görev MALEK-CAGIRMA, kural sürümü 185+)
 
-183 ve altında alan savaşçıya hiç yazılmaz. Boss ya da birim adına özel kod yok.
+184 ve altında alan savaşçıya hiç yazılmaz. Boss ya da birim adına özel kod yok.
 
 | Alan | Değer | Anlamı |
 |---|---|---|
@@ -146,7 +146,7 @@ Saldırı olmayan hasar (düşme, çarpma, yüzey, alan) etkilenmez.
 - Harita JSON'unda isteğe bağlı `belirme`: `[[sütun, satır], …]` (1 tabanlı, durulabilir zemin); isteğe bağlı üçüncü öğe görünüm: `[12, 5, "kizil"]` yalnız o görünümün yuvası (Kızıl Kul ve Kızıl Yankı), görünümsüz nokta `yer: harita` satırlarının hepsinin. Yankı (`yer: yakin`) çekilen rengin noktası varsa orada, yoksa ya da yuva doluysa çağıranın yanında belirir. Nokta doluysa en çok 10 ft yakını kullanılır. Şu an hiçbir haritada yok; MALEK-HARITA-V2 haritaları yazacak.
 - Arayüz: boss kartında geri sayım, bir tur kala uyarı ve belirme yerleri (`cagriSayaclari`).
 
-### `suzulme` (Görev MALEK-CAGIRMA, kural sürümü 184+)
+### `suzulme` (Görev MALEK-CAGIRMA, kural sürümü 185+)
 
 - Var olan süzülme (Kuyruk U1a, `flight.ts` `hovers`): yürüme hızında, en çok 5 ft. Uçurum, yarık, çukur üstünden geçer; zorlu arazi, buz, tuzak işlemez. Lav, asit ve alanlar eskisi gibi işler. Yakın dövüşle vurulur, yüksek zemin almaz ve vermez.
 - `hover` işareti: Incapacitated, Prone ya da hız 0 iken düşmez.
@@ -157,7 +157,8 @@ Saldırı olmayan hasar (düşme, çarpma, yüzey, alan) etkilenmez.
 
 N (0–9): karşı taraftan, yapılış seviyesi N ve altı olan büyünün (kullanılan slot; slotsuzda o yapımdaki seviye; cantrip 0) o yaratığa
 hiçbir etkisi yok; büyü saldırısı ıska sayılır, kalıcı alanın tetiği alanın slot seviyesiyle. Aynı taraftan gelen büyü takılmaz.
-Günlükte `spell_immune`.
+Günlükte `spell_immune`. 184+ (BAGISIK-TEPKI-2): tepkiyle yapılan büyü de (Hellish Rebuke, Counterspell, Hazırla ile salınan) işlemez; istemde yetmeyen
+slot kapalı, tepki ve slot harcanmaz.
 
 ### `fazlar` (A3)
 
