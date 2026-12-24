@@ -6,8 +6,10 @@
  */
 import ayar from '../../data/yolculuk/ayarlar.json';
 import { rollDice, rollTag, type Rng } from '../rules/dice';
-import { getClass } from '../data';
+import { getClass, items } from '../data';
 import { currentStatus, fullStatus, longRestStatus, shortRestStatus, type CharacterStatus, type ZeroHpRest, zeroHpWakeHours } from '../rules/characterRest';
+import { dirilenDurum } from '../rules/kadro';
+import { dirilisHp, diriltenler, kosuKisaKalan, kosuOdulleri, kosuUzunKalan, yuvaHarca } from './kosu';
 import type { JourneyCommand, JourneyEvent, JourneyMember, JourneyResult, JourneyState } from './types';
 
 export const JOURNEY_RULES = ayar as {
@@ -42,8 +44,12 @@ export function nextStopIds(s: JourneyState): string[] {
 /** Varınca işi bitmiş sayılan durak (dinlenme yeri, anlatım durağı). */
 const settledOnArrival = (k: string | undefined) => k === 'rest' || k === 'event';
 
-/** Uzun dinlenme yapılabilir mi (dinlenme yeri + son uzun dinlenmeden en az 16 saat); değilse nedeni. */
-export function longRestBlock(s: JourneyState): 'notRestStop' | 'tooSoon' | null {
+/**
+ * Uzun dinlenme yapılabilir mi (dinlenme yeri + son uzun dinlenmeden en az 16 saat); değilse nedeni. Görev AKIN: koşuda yer ve
+ * saat aranmaz, yalnız koşunun hakkı (`spent`: bitti).
+ */
+export function longRestBlock(s: JourneyState): 'notRestStop' | 'tooSoon' | 'spent' | null {
+  if (s.route.kosu) return !s.stopDone ? 'notRestStop' : kosuUzunKalan(s) > 0 ? null : 'spent';
   if (currentStop(s)?.kind !== 'rest') return 'notRestStop';
   return s.hour - s.lastLongRest < JOURNEY_RULES.longRestGapHours ? 'tooSoon' : null;
 }
@@ -59,6 +65,7 @@ export function freeShortRest(s: JourneyState): boolean {
 }
 
 export function shortRestsLeft(s: JourneyState): number | null {
+  if (s.route.kosu) return kosuKisaKalan(s);
   if (freeShortRest(s)) return null;
   const lim = JOURNEY_RULES.shortRestLimit[s.difficulty];
   return lim === null || lim === undefined ? null : Math.max(0, lim - s.shortRests);
@@ -93,6 +100,7 @@ export function executeJourney(state: JourneyState | null, cmd: JourneyCommand, 
       party: cmd.party.map((p) => ({ id: p.id, name: p.name, sheet: p.sheet, status: currentStatus(p.sheet, p.status) })),
       result: null,
       ...(cmd.route.branching && first ? { path: [first.id] } : {}),
+      ...(cmd.route.kosu ? { kosu: { kisaEk: 0, uzun: 0 } } : {}),
     };
     const ev: JourneyEvent = { type: 'journey_started', state: s };
     return { ok: true, state: s, events: [ev] };
@@ -105,10 +113,16 @@ export function executeJourney(state: JourneyState | null, cmd: JourneyCommand, 
     case 'battle_result': {
       if (stop.kind !== 'battle' || state.stopDone) return fail('Bu durakta sonuçlanacak savaş yok.');
       const won = cmd.outcome === 'won';
+      const kosu = !!state.route.kosu;
+      // Görev AKIN: kazanılan savaştan sonra baygın üye 1 HP ile ayılır (SRD 5.2.1: Stable yaratık 1d4 saatte 1 HP kazanır).
+      const statuses = kosu && won ? Object.fromEntries(Object.entries(cmd.statuses).map(([id, st]) => [id, !st.dead && st.hp <= 0 ? { ...st, hp: 1 } : st])) : cmd.statuses;
+      const oduller = kosu && won && !isFinalStop(state) ? kosuOdulleri(cmd.oduller ?? [], state.party.map((m) => ({ ...m, status: statuses[m.id] ?? m.status }))) : [];
       const events: JourneyEvent[] = [{
-        type: 'battle_recorded', stopId: stop.id, outcome: cmd.outcome, statuses: cmd.statuses, xp: won ? cmd.xp : 0,
+        type: 'battle_recorded', stopId: stop.id, outcome: cmd.outcome, statuses, xp: won ? cmd.xp : 0,
         gold: won ? Math.round(cmd.xp * JOURNEY_RULES.altinKatsayi) : 0, potions: won ? stop.potions ?? 0 : 0,
         ...(cmd.flags?.length ? { flags: [...cmd.flags] } : {}),
+        ...(kosu && cmd.harcanan && Object.keys(cmd.harcanan).length ? { harcanan: cmd.harcanan } : {}),
+        ...(oduller.length ? { oduller } : {}),
       }];
       // Kuyruk 21 D3: ödüllü savaş durağı (hazine): kazanınca ganimet.
       if (won && stop.reward) events.push({ type: 'reward_claimed', stopId: stop.id, gold: stop.reward.gold, potions: stop.reward.potions, items: [...stop.reward.items] });
@@ -121,7 +135,7 @@ export function executeJourney(state: JourneyState | null, cmd: JourneyCommand, 
     }
     case 'short_rest': {
       if (!state.stopDone) return fail('Savaş sürerken dinlenilmez.');
-      if (shortRestsLeft(state) === 0) return fail('Kısa dinlenme hakkı bitti (iki uzun dinlenme arası en çok 2; ev kuralı).');
+      if (shortRestsLeft(state) === 0) return fail(state.route.kosu ? 'Kısa dinlenme hakkı bitti.' : 'Kısa dinlenme hakkı bitti (iki uzun dinlenme arası en çok 2; ev kuralı).');
       const statuses: Record<string, CharacterStatus> = {};
       const rolls: Record<string, number[]> = {};
       for (const m of state.party.filter(alive)) {
@@ -134,6 +148,7 @@ export function executeJourney(state: JourneyState | null, cmd: JourneyCommand, 
     }
     case 'long_rest': {
       const why = longRestBlock(state);
+      if (why === 'spent') return fail('Uzun dinlenme hakkı bitti.');
       if (why === 'notRestStop') return fail('Uzun dinlenme yalnızca dinlenme yerinde.');
       if (why === 'tooSoon') return fail(`Uzun dinlenme için erken (son uzun dinlenmeden ${state.hour - state.lastLongRest} saat geçti; en az ${JOURNEY_RULES.longRestGapHours}).`);
       const mode = JOURNEY_RULES.zeroHpLongRest[state.difficulty] ?? 'srd';
@@ -148,6 +163,7 @@ export function executeJourney(state: JourneyState | null, cmd: JourneyCommand, 
     }
     case 'advance': {
       if (!state.stopDone) return fail('Önce bu duraktaki savaş bitmeli.');
+      if (state.kosu?.oduller?.length) return fail('Önce ödül seçilmeli.');
       // Kuyruk 21 D3: dallanan durakta yön seçilir (tek seçenekte kendiliğinden).
       const options = nextStopIds(state);
       if (!options.length) return fail('Son duraktasınız.');
@@ -157,7 +173,8 @@ export function executeJourney(state: JourneyState | null, cmd: JourneyCommand, 
       const next = state.route.stops[index];
       if (!next) return fail('Son duraktasınız.');
       // Ev kuralı (Kolay): düşen ya da ölen karakter durak sonunda 1 HP ile kalkar.
-      const revived = JOURNEY_RULES.reviveOneHp[state.difficulty] ? state.party.filter((m) => m.status.dead || m.status.hp <= 0).map((m) => m.id) : [];
+      // Görev AKIN: koşuda ölü böyle dönmez (baygınlar savaş sonunda ayıldı).
+      const revived = !state.route.kosu && JOURNEY_RULES.reviveOneHp[state.difficulty] ? state.party.filter((m) => m.status.dead || m.status.hp <= 0).map((m) => m.id) : [];
       const events: JourneyEvent[] = [{ type: 'advanced', stop: index, hour: state.hour + next.travelHours, revived }];
       if (next.kind === 'rest' && next.levelUp && state.progression === 'milestone') events.push({ type: 'leveled', level: state.level + 1 });
       return done(state, events);
@@ -169,18 +186,52 @@ export function executeJourney(state: JourneyState | null, cmd: JourneyCommand, 
       return done(state, events);
     }
     case 'drink_potion': {
-      if (state.potions <= 0) return fail('İksir yok.');
       const m = state.party.find((x) => x.id === cmd.memberId);
+      if (cmd.item) {
+        // Görev AKIN: üyenin taşıdığı iyileştirme iksiri (savaştaki zarıyla); içince çantadan düşer.
+        const owner = state.party.find((x) => x.id === (cmd.ownerId ?? cmd.memberId));
+        const use = items.find((i) => i.name === cmd.item)?.use;
+        if (!state.stopDone) return fail('Savaş sürerken içilmez.');
+        if (!owner?.sheet.itemNames.includes(cmd.item) || use?.kind !== 'heal') return fail('İksir yok.');
+        if (!m || !alive(m)) return fail('Bu karakter iksir içemez.');
+        const r = rollDice(use.dice, rollTag(rng, { by: m.id, kind: 'heal' }));
+        return done(state, [{ type: 'potion_drunk', memberId: m.id, rolls: r.rolls, hp: Math.min(fullStatus(m.sheet).hp, m.status.hp + r.total), item: cmd.item, ownerId: owner.id }]);
+      }
+      if (state.potions <= 0) return fail('İksir yok.');
       if (!m || !alive(m)) return fail('Bu karakter iksir içemez.');
       const r = rollDice(JOURNEY_RULES.iksir.dice, rollTag(rng, { by: m.id, kind: 'heal' }));
       const max = fullStatus(m.sheet).hp;
       return done(state, [{ type: 'potion_drunk', memberId: m.id, rolls: r.rolls, hp: Math.min(max, m.status.hp + r.total + JOURNEY_RULES.iksir.bonus) }]);
+    }
+    case 'pick_prize': {
+      const prize = state.kosu?.oduller?.[cmd.index];
+      if (!prize) return fail('Seçilecek ödül yok.');
+      if (prize.tur === 'kisa') return done(state, [{ type: 'prize_picked', prize }]);
+      const m = state.party.find((x) => x.id === cmd.memberId);
+      if (!m) return fail('Üye seçilmeli.');
+      if (prize.tur === 'diriltme') return alive(m) ? fail('Bu üye ölü değil.') : done(state, [{ type: 'prize_picked', prize, memberId: m.id }]);
+      if (!alive(m)) return fail('Ölü üye eşya alamaz.');
+      if (m.sheet.itemNames.includes(prize.ad)) return fail('Bu üyede bu eşya zaten var.');
+      return done(state, [{ type: 'prize_picked', prize, memberId: m.id }]);
+    }
+    case 'revive_spell': {
+      if (!state.route.kosu) return fail('Bu yolculukta savaş arası diriltme yok.');
+      if (!state.stopDone) return fail('Savaş sürerken diriltilmez.');
+      const m = state.party.find((x) => x.id === cmd.memberId);
+      if (!m || alive(m)) return fail('Bu üye ölü değil.');
+      const c = diriltenler(state.party).find((x) => x.casterId === cmd.casterId && x.spell === cmd.spell);
+      if (!c) return fail('Bu büyüyü hazırlamış ve hakkı kalmış üye yok.');
+      return done(state, [{ type: 'member_revived', casterId: c.casterId, memberId: m.id, spell: c.spell, slot: c.slot, ...(c.pact ? { pact: true as const } : {}), hp: dirilisHp(c.spell, m.sheet) }]);
     }
   }
 }
 
 const setStatuses = (s: JourneyState, statuses: Record<string, CharacterStatus>): JourneyState =>
   ({ ...s, party: s.party.map((m) => (statuses[m.id] ? { ...m, status: statuses[m.id] as CharacterStatus } : m)) });
+
+/** Görev AKIN: harcanan eşyalar üyenin (kopya) çantasından düşer. */
+const withoutItems = (s: JourneyState, harcanan: Record<string, string[]>): JourneyState => (Object.keys(harcanan).length === 0 ? s
+  : { ...s, party: s.party.map((m) => (harcanan[m.id]?.length ? { ...m, sheet: { ...m.sheet, itemNames: m.sheet.itemNames.filter((n) => !harcanan[m.id]?.includes(n)) } } : m)) });
 
 export function reduceJourney(s: JourneyState | null, e: JourneyEvent): JourneyState | null {
   if (e.type === 'journey_started') return e.state;
@@ -189,7 +240,8 @@ export function reduceJourney(s: JourneyState | null, e: JourneyEvent): JourneyS
     case 'reward_claimed':
       return { ...s, stopDone: true, gold: s.gold + e.gold, potions: s.potions + e.potions, items: [...(s.items ?? []), ...e.items] };
     case 'battle_recorded':
-      return { ...setStatuses(s, e.statuses), stopDone: true, xp: s.xp + e.xp, gold: s.gold + e.gold, potions: s.potions + e.potions,
+      return { ...withoutItems(setStatuses(s, e.statuses), e.harcanan ?? {}), stopDone: true, xp: s.xp + e.xp, gold: s.gold + e.gold, potions: s.potions + e.potions,
+        ...(e.oduller?.length && s.kosu ? { kosu: { ...s.kosu, oduller: e.oduller } } : {}),
         ...(e.flags?.length ? { flags: [...new Set([...(s.flags ?? []), ...e.flags])] } : {}) };
     case 'leveled':
       return { ...s, level: e.level, party: s.party.map((m) => (m.sheet.level < e.level ? { ...m, sheet: { ...m.sheet, level: e.level } } : m)) };
@@ -197,7 +249,9 @@ export function reduceJourney(s: JourneyState | null, e: JourneyEvent): JourneyS
       // V6: durağın serbest kısa dinlenmesi sınıra sayılmaz.
       return e.free ? { ...setStatuses(s, e.statuses), hour: e.hour, freeRestAt: e.free } : { ...setStatuses(s, e.statuses), hour: e.hour, shortRests: s.shortRests + 1 };
     case 'long_rested':
-      return { ...setStatuses(s, e.statuses), hour: e.hour, lastLongRest: e.hour, shortRests: 0 };
+      return { ...setStatuses(s, e.statuses), hour: e.hour, lastLongRest: e.hour,
+        // Görev AKIN: koşunun hakları bütün güzergâh için; uzun dinlenme kısaları yenilemez.
+        ...(s.kosu ? { kosu: { ...s.kosu, uzun: s.kosu.uzun + 1 } } : { shortRests: 0 }) };
     case 'advanced': {
       const next = s.route.stops[e.stop];
       const up = (st: CharacterStatus): CharacterStatus => { const { dead: _d, ...rest } = st; return { ...rest, hp: 1 }; };
@@ -205,7 +259,21 @@ export function reduceJourney(s: JourneyState | null, e: JourneyEvent): JourneyS
       return { ...s, party, stop: e.stop, hour: e.hour, stopDone: settledOnArrival(next?.kind), ...(s.path && next ? { path: [...s.path, next.id] } : {}) };
     }
     case 'potion_drunk':
+      if (e.item) return withoutItems({ ...s, party: s.party.map((m) => (m.id === e.memberId ? { ...m, status: { ...m.status, hp: e.hp } } : m)) }, { [e.ownerId ?? e.memberId]: [e.item] });
       return { ...s, potions: s.potions - 1, party: s.party.map((m) => (m.id === e.memberId ? { ...m, status: { ...m.status, hp: e.hp } } : m)) };
+    case 'prize_picked': {
+      const { oduller: _o, ...kosu } = s.kosu ?? { kisaEk: 0, uzun: 0 };
+      const p = e.prize;
+      if (p.tur === 'kisa') return { ...s, kosu: { ...kosu, kisaEk: kosu.kisaEk + 1 } };
+      if (p.tur === 'diriltme') return { ...s, kosu, party: s.party.map((m) => (m.id === e.memberId ? { ...m, status: dirilenDurum(m.status) } : m)) };
+      return { ...s, kosu, ...(p.tur === 'esya' ? { items: [...(s.items ?? []), p.id] } : {}),
+        party: s.party.map((m) => (m.id === e.memberId ? { ...m, sheet: { ...m.sheet, itemNames: [...m.sheet.itemNames, p.ad] } } : m)) };
+    }
+    case 'member_revived':
+      return { ...s, party: s.party.map((m) => {
+        const st = m.id === e.casterId ? yuvaHarca(m.status, e.slot, e.pact) : m.status;
+        return m.id === e.memberId ? { ...m, status: { ...dirilenDurum(st), hp: e.hp } } : st === m.status ? m : { ...m, status: st };
+      }) };
     case 'journey_finished':
       return { ...s, result: e.result };
   }

@@ -123,10 +123,10 @@ export function migrateFlippedMaps(events: BattleEvent[]): BattleEvent[] {
   });
 }
 
-/** Kaydeder; depolama yoksa ya da doluysa false. */
-export function saveBattle(session: Session, s: Store | null = store()): boolean {
+/** Kaydeder; depolama yoksa ya da doluysa false. `key`: Görev AKIN koşusunun savaşı kendi yuvasında (sıradan kaydı ezmez). */
+export function saveBattle(session: Session, s: Store | null = store(), key: string = SAVE_KEY): boolean {
   if (!s) return false;
-  try { s.setItem(SAVE_KEY, serializeSession(session)); return true; } catch { return false; }
+  try { s.setItem(key, serializeSession(session)); return true; } catch { return false; }
 }
 
 export function loadBattle(s: Store | null = store()): Restored {
