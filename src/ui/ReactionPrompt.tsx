@@ -7,6 +7,7 @@ import { useEffect, useRef } from 'react';
 import type { BattleState } from '../battle';
 import type { ReactionAnswer, ReactionRequest } from '../rules/reactionChoice';
 import { getLang, t } from '../i18n';
+import { tepkiSonucu } from './tepkiSonucu';
 import hazirla from '../../data/hazirla.json';
 
 /** Motor tetik adını Türkçe verir (`ready.ts`); arayüz dilinde göster. */
@@ -67,12 +68,16 @@ export function ReactionPrompt(props: { request: ReactionRequest; state: BattleS
         <small>{text.line}</small>
         {props.note && <small className="dice-remote-note" role="status">{props.note}</small>}
         <div className="dice-actions reaction-actions">
-          {buttons.map((b, i) => (
-            <button key={b.key} ref={i === 0 ? first : undefined} type="button" className={b.suggested ? 'cta' : undefined}
-              onClick={() => props.onAnswer(b.answer)}>
-              {b.label}{b.suggested ? ` (${R.suggested})` : ''}
-            </button>
-          ))}
+          {buttons.map((b, i) => {
+            // Görev DOKUNMA: seçeneğin sonucu ("Shield: AC 16, yine isabet").
+            const sonuc = b.answer ? tepkiSonucu(props.request, props.state, b.answer.option, b.answer.choice) : null;
+            return (
+              <button key={b.key} ref={i === 0 ? first : undefined} type="button" className={b.suggested ? 'cta' : undefined}
+                onClick={() => props.onAnswer(b.answer)}>
+                {b.label}{sonuc ? `: ${sonuc}` : ''}{b.suggested ? ` (${R.suggested})` : ''}
+              </button>
+            );
+          })}
           <button type="button" className="ghost" onClick={() => props.onAnswer(null)}>{props.request.trigger === 'choice' ? R.noChoice : R.no}</button>
         </div>
       </div>

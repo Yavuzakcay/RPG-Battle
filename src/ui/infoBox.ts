@@ -7,6 +7,7 @@
  * - Escape kapatır. İçerideki bağlantı ve kaydırma etkilenmez. Ayarlar `data/bilgi-kutusu.json`.
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { GERI, geriKaydet } from '../app/geriTusu';
 import ayar from '../../data/bilgi-kutusu.json';
 
 type Box = { contains: (n: never) => boolean };
@@ -17,6 +18,7 @@ let nextId = 1;
 let down: { x: number; y: number; outside: boolean } | null = null;
 let listening = false;
 let swallowUntil = 0;
+let geriSil: (() => void) | null = null;
 
 function isOutside(target: unknown): boolean {
   const el = active?.el();
@@ -68,15 +70,25 @@ export function boxKey(key: string): boolean {
 export function boxOpen(id: number, el: () => Box | null, close: () => void) {
   if (active && active.id !== id) closeActive();
   active = { id, el, close };
+  // Görev DOKUNMA: geri tuşu da açık kutuyu kapatır.
+  geriSil?.();
+  geriSil = geriKaydet(closeActive, GERI.ust);
   listen();
 }
 
 export function boxIsActive(id: number): boolean { return active?.id === id; }
 
-export function closeActive() {
-  const a = active;
+/** Açık kutu kaydını (ve geri tuşu kaydını) düşürür. */
+function birak() {
   active = null;
   down = null;
+  geriSil?.();
+  geriSil = null;
+}
+
+export function closeActive() {
+  const a = active;
+  birak();
   a?.close();
 }
 
@@ -108,7 +120,7 @@ export function useInfoBox() {
     else { boxOpen(id.current, () => ref.current, () => setOpen(false)); setOpen(true); }
   }, []);
 
-  useEffect(() => () => { if (boxIsActive(id.current)) { active = null; down = null; } }, []);
+  useEffect(() => () => { if (boxIsActive(id.current)) birak(); }, []);
 
   return { open, toggle, ref };
 }

@@ -1,0 +1,205 @@
+/**
+ * Görev DOKUNMA uçtan uca (npm test dışında), telefon dikey (390×844, dokunmatik). 3 ft haritada (Kemik Açıklığı) hazır savaş kayıttan açılır:
+ * gövdenin tam ortasına (üç altıgenin birleştiği nokta) gerçek dokunuşla kendi menüsü, düşman hedefi ve dost; hedefin üç
+ * altıgeni de boyalı; Fire Bolt boş yere iki dokunuş; geri tuşunun sırası ve ana ekrandan çıkış; kendiliğinden oynayan düşman; baygın
+ * karakterin menüsü. Ekran görüntüsü `--ekran <klasör>`.
+ *
+ * Çalıştırma: `node scripts/dokunma-e2e.mjs [--ekran <klasör>]` (Vite geliştirme sunucusu kendiliğinden açılır).
+ */
+import { chromium } from 'playwright';
+import { createServer } from 'vite';
+import { mkdirSync } from 'node:fs';
+import { join } from 'node:path';
+
+const i = process.argv.indexOf('--ekran');
+const ekran = i > 0 ? process.argv[i + 1] : null;
+if (ekran) mkdirSync(ekran, { recursive: true });
+const server = await createServer({
+  server: { port: 0, host: '127.0.0.1' }, logLevel: 'error',
+  optimizeDeps: { entries: ['index.html', 'src/**/*.{ts,tsx}', '!src/**/*.test.{ts,tsx}', '!src/test-setup.ts'] },
+});
+await server.listen();
+const url = server.resolvedUrls.local[0];
+const browser = await chromium.launch(process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM } : {});
+const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, deviceScaleFactor: ekran ? 2 : 1 });
+await ctx.addInitScript(() => { for (const [k, v] of [['effects', 'off'], ['dice-anim', 'off'], ['acilis', 'off'], ['son-video', 'off'], ['oda-sunucu', 'kapali'], ['ilk-savas', 'atlandi']]) localStorage.setItem(`rpg-battle-${k}`, v); });
+const p = await ctx.newPage();
+p.setDefaultTimeout(30_000);
+const hatalar = [];
+p.on('pageerror', (e) => hatalar.push(String(e)));
+const adim = (s) => console.log(`· ${s}`);
+const bekle = (k, m) => { if (!k) throw new Error(m); };
+const cek = async (n) => { if (ekran) { await p.waitForTimeout(350); await p.screenshot({ path: join(ekran, `${n}.png`) }); } };
+
+/** Hazır savaş: sırada Mira (Wizard), yanında Bor, iki kurt; kayda yazılır. `baygin`: Mira 0 HP'de başlar. */
+const kur = (baygin) => p.evaluate(async (yatan) => {
+  const [{ loadMonsters, loadClassData, getMonster }, kurulum, oturum, kayit, zar, ornek] = await Promise.all([import('/src/data/index.ts'), import('/src/app/setup.ts'),
+    import('/src/ui/session.ts'), import('/src/app/battleSave.ts'), import('/src/rules/dice.ts'), import('/src/screens/fixtures.ts')]);
+  await Promise.all([loadMonsters(), loadClassData()]);
+  const party = ornek.demoCharacters();
+  const plan = { party: party.map((c) => ({ id: c.id, sheet: c.id === party[0].id ? { ...c.sheet, spellNames: [...new Set([...c.sheet.spellNames, 'Fire Bolt'])] } : c.sheet })), enemies: [{ monster: getMonster('wolf'), count: 2 }], mapId: 'orman-kemik-acikligi', variantId: 'gunduz' };
+  for (let tohum = 1; tohum < 200; tohum++) {
+    const rng = zar.seededRng(tohum);
+    let s = kurulum.createMapBattle(kurulum.planParticipants(plan), plan, rng);
+    for (const [id, col, row] of [['pc1', 14, 7], ['pc2', 11, 7], ['foe1', 17, 7], ['foe2', 27, 7]]) {
+      s = oturum.dispatch(s, { type: 'place', actorId: id, at: { col, row } }, rng, oturum.GM_CONTEXT);
+      if (s.error) return s.error;
+    }
+    s = oturum.dispatch(s, { type: 'start_battle' }, rng);
+    if (s.error) return s.error;
+    if (s.state.order[s.state.turnIndex] !== 'pc1') continue;
+    if (!kayit.saveBattle(s)) return 'kayıt yazılamadı';
+    if (yatan) {
+      const k = JSON.parse(localStorage.getItem('rpg-battle-save'));
+      const c = k.events.find((e) => e.type === 'battle_started').state.combatants.pc1;
+      Object.assign(c, { hp: 0, life: 'dying', conditions: ['Unconscious', 'Prone'] });
+      localStorage.setItem('rpg-battle-save', JSON.stringify(k));
+    }
+    return null;
+  }
+  return 'Mira ilk sırayı alamadı';
+}, baygin);
+const ac = async (baygin = false) => {
+  await p.goto(url);
+  const h = await kur(baygin);
+  bekle(h === null, `kurulum: ${h}`);
+  await p.reload();
+  await p.tap('[data-testid="home-resume"]');
+  await p.waitForSelector('[data-testid="sheet"]');
+  await p.waitForTimeout(300);
+};
+/** Yaratığın gövde altıgenlerinin ekrandaki ortası (px) ve altıgen merkezleri. `yer`: çapa. */
+const govde = (id, yer) => p.evaluate(async ([kim, at]) => {
+  const [{ bodyOf }, { hexCenter }, { loadBattle }, { loadMonsters, loadClassData }] = await Promise.all([import('/src/battle/body.ts'), import('/src/ui/mapView.ts'), import('/src/app/battleSave.ts'), import('/src/data/index.ts')]);
+  await Promise.all([loadMonsters(), loadClassData()]);
+  const st = loadBattle().session.state;
+  const c = { ...st.combatants[kim], ...(at ? { pos: at } : {}) };
+  const m = document.querySelector('.body-base polygon').getScreenCTM();
+  const px = (o) => ({ x: o.x * m.a + m.e, y: o.y * m.d + m.f });
+  const hex = bodyOf(st, c).map((h) => ({ ...h, ...px(hexCenter(h)) }));
+  const orta = { x: hex.reduce((n, h) => n + h.x, 0) / hex.length, y: hex.reduce((n, h) => n + h.y, 0) / hex.length };
+  return { orta, hex, uzerinde: document.elementFromPoint(orta.x, orta.y)?.tagName ?? null };
+}, [id, yer ?? null]);
+const dokun = async (n) => {
+  bekle(n.x > 0 && n.x < 390 && n.y > 48 && n.y < 844, `ekran dışına dokunuş: ${Math.round(n.x)},${Math.round(n.y)}`); await p.touchscreen.tap(n.x, n.y); await p.waitForTimeout(200); };
+/** Hedef balonunun ilk satırı (yoksa boş). */
+const balon = () => p.locator('.pt-body .bubble').first().textContent({ timeout: 1000 }).catch(() => '');
+const acikMi = () => p.locator('[data-testid="sheet"].open').count().then((n) => n > 0);
+const cubuk = () => p.locator('.pt-label').textContent();
+const geri = async () => { await p.goBack({ waitUntil: 'commit' }).catch(() => null); await p.waitForTimeout(250); };
+const eylemHarcandi = () => p.locator('.economy span').first().evaluate((e) => e.className.includes('spent'));
+let sonuc = 1;
+try {
+  await ac();
+  // 1) Kendi ortası: menü açılır, yürümez.
+  const ben = await govde('pc1');
+  bekle(ben.hex.length === 3, `Medium 3 altıgen değil: ${ben.hex.length}`);
+  if (await acikMi()) await dokun(ben.orta);
+  bekle(!(await acikMi()), 'menü kapalı başlamadı');
+  const m0 = await govde('pc1');
+  adim(`gövde ortasında ${m0.uzerinde} (${ben.hex.map((h) => `${h.col},${h.row}`).join(' ')})`);
+  await dokun(m0.orta);
+  bekle(await acikMi(), 'kendi ortasına dokununca menü açılmadı');
+  await cek('kendi-menusu');
+  adim('kendi ortasına dokunuş menüyü açtı');
+
+  // 2) Saldırı kipinde kurdun ortası: hedef seçilir; üç altıgeni de boyalı. Dostun ortası hiçbir şey yapmaz.
+  await p.locator('[data-eylem="spell"]').tap();
+  await p.locator('[data-buyu="fire-bolt"]').first().tap();
+  const kurt = await govde('foe1');
+  const boyali = await p.evaluate((hs) => { const pol = [...document.querySelectorAll('polygon.hx')]; return hs.map((h) => pol.filter((q) => { const r = q.getBoundingClientRect(); return Math.hypot(r.x + r.width / 2 - h.x, r.y + r.height / 2 - h.y) < 3; }).map((q) => q.getAttribute('class')).join('|')); }, kurt.hex);
+  bekle(boyali.length === 3 && boyali.every((x) => /pick/.test(x)), `hedefin altıgenleri boyalı değil: ${JSON.stringify(boyali)}`);
+  adim(`hedefin üç altıgeni boyalı (${boyali[0]})`);
+  const dost = await govde('pc2');
+  await dokun(dost.orta);
+  bekle(/^Bor/.test(await balon()), `dostun ortası Bor'u seçmedi: ${await balon()}`);
+  await dokun((await govde('foe1')).orta);
+  bekle(/Wolf/.test(await balon()), `kurdun ortasına dokununca hedef seçilmedi: ${await balon()}`);
+  await cek('kurt-hedef');
+  adim('dostun (onaylı dost hedefi) ve kurdun ortasına dokunuş onları seçti');
+
+  // 3) Boş yere Fire Bolt: ilk dokunuş nişan, ikincisi atış. Geri: önce balon, sonra kip.
+  await geri();
+  bekle(await p.locator('.pt-body .bubble').count() === 0, 'geri tuşu hedef balonunu kapatmadı');
+  const bos = await govde('pc1', { col: 14, row: 4 });
+  await dokun(bos.hex[0]);
+  bekle(await p.locator('[data-testid="bos-atis"]').count() === 1, 'ilk dokunuş nişan almadı');
+  bekle(!(await eylemHarcandi()), 'ilk dokunuş eylemi harcadı');
+  await cek('bos-atis');
+  await geri();
+  bekle(await p.locator('[data-testid="bos-atis"]').count() === 0, 'geri tuşu nişanı bırakmadı');
+  await dokun((await govde('pc1', { col: 14, row: 4 })).hex[0]);
+  await dokun((await govde('pc1', { col: 14, row: 4 })).hex[0]);
+  bekle(await eylemHarcandi(), 'ikinci dokunuş büyüyü atmadı');
+  adim('boş altıgene Fire Bolt: ilk dokunuş nişan, ikincisi atış');
+
+  // 4) Geri tuşu sırası: çekmece → alt çekmece → soru → (vazgeç) → soru → çık → ana ekran → çıkış.
+  await p.locator('.turn-strip .strip-item').first().tap();
+  bekle(await p.locator('.drawer').count() > 0, 'yaratık çekmecesi açılmadı');
+  await geri();
+  bekle(await p.locator('.drawer').count() === 0, 'geri tuşu yaratık çekmecesini kapatmadı');
+  if (!(await acikMi())) await p.tap('[data-testid="sheet-handle"]');
+  bekle(await acikMi(), 'alt çekmece açılmadı');
+  await geri();
+  bekle(!(await acikMi()) && await p.locator('[data-testid="cikis-soru"]').count() === 0, 'geri tuşu alt çekmeceyi kapatmadı');
+  await geri();
+  bekle(/kayıtlı/.test(await p.locator('[data-testid="cikis-soru"]').textContent()), 'çıkış sorusu gelmedi');
+  await cek('cikis-sorusu');
+  await geri();
+  bekle(await p.locator('[data-testid="cikis-soru"]').count() === 0, 'geri tuşu soruyu kapatmadı');
+  bekle(await p.locator('[data-testid="sheet"]').count() === 1, 'savaştan çıkıldı');
+  await geri();
+  await p.tap('[data-testid="cikis-onay"]');
+  await p.waitForSelector('[data-testid="map-region"]');
+  await geri();
+  await p.waitForSelector('[data-testid="home-room-create"]');
+  await p.waitForTimeout(300);
+  const derin = await p.evaluate(() => history.state?.geri);
+  bekle(derin === 0, `ana ekranda nöbetçi kaldı: ${derin}`);
+  adim('geri tuşu: çekmece → alt çekmece → soru → kurulum → ana ekran; ana ekranda bir geri çıkarır');
+  await p.tap('[data-testid="home-dex"]');
+  await p.waitForSelector('.menu-screen, .ddk');
+  await p.waitForTimeout(300);
+  await geri();
+  await p.waitForSelector('[data-testid="home-room-create"]');
+  adim('Dungeondex\'ten geri ana ekrana döndü');
+
+  // 5) Baygın karakterin sırası.
+  await ac(true);
+  if (!(await acikMi())) await p.tap('[data-testid="sheet-handle"]');
+  const pasif = await p.locator('.radial-btn.disabled').count(), hepsi = await p.locator('.radial-btn').count();
+  bekle(pasif === hepsi - 1, `baygın menüde ${pasif}/${hepsi} pasif`);
+  bekle(/Baygın/.test(await cubuk()) || await p.locator('.radial-btn.onde').count() === 1, 'neden ya da öne çıkan Turu bitir yok');
+  await cek('baygin');
+  adim(`baygın: ${pasif}/${hepsi} düğme pasif, "Turu bitir" önde`);
+
+  // 6) Düşmanlar kendiliğinden: anahtar açılınca kurtlar düğmesiz oynar.
+  await p.locator('.hud-corner.tl > .hud-btn').tap();
+  await p.tap('[data-testid="oto-dusman"]');
+  await geri();
+  bekle(await p.locator('.hud-pop').count() === 0, 'geri tuşu ≡ menüsünü kapatmadı');
+  await p.tap('[data-testid="engel-bitir"]').catch(() => p.locator('.radial-btn.onde').tap());
+  for (let k = 0; k < 60 && await p.locator('.turn-strip .strip-item').first().getAttribute('data-side') === 'enemies'; k++) await p.waitForTimeout(250);
+  const taraf = await p.locator('.turn-strip .strip-item').first().getAttribute('data-side');
+  bekle(taraf === 'party' || await p.locator('.hud-banner.summary').count() > 0, `düşmanlar kendiliğinden oynamadı (${taraf})`);
+  adim('düşmanlar kendiliğinden oynadı');
+
+  // 7) Savaş bitince (düşmanlar teslim): çekmece ve zar tepsisi yok, sonuç tablosu bütün alanda.
+  await p.locator('.turn-strip [data-side="enemies"]').first().tap();
+  await p.locator('[data-testid="teslim-satiri"] button').last().tap();
+  await p.locator('[data-testid="teslim-onay"] button').last().tap();
+  await p.waitForSelector('.hud-banner.summary');
+  bekle(await p.locator('[data-testid="sheet"]').count() === 0 && await p.locator('.dice-tray').count() === 0, 'biten savaşta çekmece ya da zar tepsisi kaldı');
+  const sonucKutusu = await p.locator('.hud-banner.summary').boundingBox();
+  bekle(sonucKutusu.y >= 48 && sonucKutusu.y + sonucKutusu.height <= 844, 'sonuç tablosu ekrana sığmıyor');
+  await cek('sonuc');
+  adim(`sonuç tablosu ${Math.round(sonucKutusu.height)} px, çekmece yok`);
+  if (hatalar.length) throw new Error(hatalar[0]);
+  console.log('tamam: DOKUNMA');
+  sonuc = 0;
+} catch (e) {
+  console.error(`HATA: ${String(e?.message ?? e).split('\n').slice(0, 4).join('\n')}`);
+  for (const h of hatalar) console.error(`  sayfa hatası ${h}`);
+  if (ekran) await p.screenshot({ path: join(ekran, 'hata.png') }).catch(() => undefined);
+} finally { await browser.close(); await server.close(); }
+process.exit(sonuc);
