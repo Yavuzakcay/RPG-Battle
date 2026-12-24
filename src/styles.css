@@ -417,6 +417,22 @@ button.cta { background: var(--party); color: var(--on); border-color: var(--par
 .set-seg.kadro-tabs { justify-content: flex-start; margin: 8px 0 4px; }
 .char-card small.kadro-olum { color: var(--danger, #b3261e); font-weight: 600; }
 .gm-kadro .gm-row { justify-content: space-between; }
+/* Görev YOLDAS-SAVAS: "Yoldaşlarım" katı ve Game Master'ın yoldaş katı. */
+.card-more.yoldas-kati { display: block; margin-top: 4px; }
+.yoldas-kati > summary { display: inline-block; }
+.yoldas-panel { display: grid; gap: 8px; margin: 8px 0; }
+.yoldas-liste { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.yoldas-ekle .yoldas-liste { max-height: 46vh; overflow-y: auto; }
+.yoldas-ekle > input { width: 100%; margin: 8px 0; }
+.yoldas-ekle > .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.yoldas-satir { display: flex; align-items: flex-start; gap: 10px; padding: 8px; border: 1px solid var(--line); border-radius: 10px; }
+.yoldas-satir.olu > :first-child { filter: grayscale(1); opacity: 0.7; }
+.yoldas-bilgi { flex: 1; min-width: 0; display: grid; gap: 2px; overflow-wrap: anywhere; }
+.yoldas-bilgi .card-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 4px; }
+.yoldas-sec { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; }
+.yoldas-ad { flex: 1 1 120px; min-width: 0; max-width: 220px; }
+.gm-yoldas details { margin: 6px 0 6px 8px; }
+.yoldas-uyari { display: block; font-weight: 600; }
 .char-card { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 6px 10px; padding: 10px 0; border-top: 1px solid var(--line); }
 .char-card > div:nth-child(2) { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 /* ARAYUZ-SADE-4: eylemler kartın altında tam genişlikte; bilgi sütunu sıkışmaz. */

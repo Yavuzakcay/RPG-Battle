@@ -412,14 +412,14 @@ function MasteryDrills(props: { c: SavedCharacter; before: string[]; onUpdate: (
 }
 
 /** Görev YOLDAS-SAVAS: karttaki "Yoldaşlarım" katı; içerik (canavar listesi) ilk açılışta yüklenir. Oda üyesinde yoldaşı Game Master verir. */
-function YoldasKati(props: { c: SavedCharacter; onUpdate: (c: SavedCharacter) => void }) {
+function YoldasKati(props: { c: SavedCharacter; onUpdate: (c: SavedCharacter) => void; savas: boolean }) {
   const Y = t().yoldas, [acik, setAcik] = useState(false);
   const odalar = uyelikleriOf(props.c), giden = savasYoldasi(props.c);
   const ad = giden ? giden.ad ?? [...katalogMonsters, ...monsters].find((m) => m.id === giden.canavar)?.name ?? null : null;
   return (
     <details className="card-more yoldas-kati" data-testid="yoldas-kati" onToggle={(e: { currentTarget: { open: boolean } }) => { if (e.currentTarget.open) setAcik(true); }}>
       <summary>{Y.fold(yoldaslarOf(props.c).length, ad)}</summary>
-      {acik && <Suspense fallback={null}><YoldasPanel c={props.c} onUpdate={props.onUpdate} kilit={odalar.length ? Y.oda(odalar.map((x) => x.ad).join(', ')) : null} /></Suspense>}
+      {acik && <Suspense fallback={null}><YoldasPanel c={props.c} onUpdate={props.onUpdate} kapali={props.savas ? Y.savas : null} kilit={odalar.length ? Y.oda(odalar.map((x) => x.ad).join(', ')) : null} /></Suspense>}
     </details>
   );
 }
@@ -519,7 +519,7 @@ export function PlayerScreen(props: {
               : <button className="ghost" onClick={() => setConfirm(c.id)}>{L.common.delete}</button>;
             const oda = props.onKadro && uyelikleriOf(c).length ? <small className="mute">🔒 {K.oda(uyelikleriOf(c).map((x) => x.ad).join(', '))}</small> : null;
             // Ölü: kâğıt salt okunur (düzenleme, not ve dinlenme yok).
-            const rest = olu ? <small className="kadro-olum">{olumMetni(c.status?.olum)}</small> : props.onUpdate ? <><RestPanel c={c} onUpdate={props.onUpdate} /><YoldasKati c={c} onUpdate={props.onUpdate} /></> : null;
+            const rest = olu ? <small className="kadro-olum">{olumMetni(c.status?.olum)}</small> : props.onUpdate ? <><RestPanel c={c} onUpdate={props.onUpdate} /><YoldasKati c={c} onUpdate={props.onUpdate} savas={savas} /></> : null;
             return (
               <CharacterCard key={c.id} c={c} {...(olu ? {} : { onFix: (x: CharacterIssue) => props.onEdit(c, x) })} rest={oda ? <>{rest}{oda}</> : rest}>
                 {!olu && <button onClick={() => props.onEdit(c)}>{L.common.edit}</button>}
