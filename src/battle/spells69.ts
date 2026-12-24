@@ -119,7 +119,7 @@ export function after69(before: BattleState, state: BattleState, actor: Combatan
     if (!t || !t.pos) continue;
     // Görev MALEK-CAGIRMA (182+): karakter kâğıdında yaratık türü yazılmaz (Humanoid); ölen karakter de kalkar. SRD "killed by this
     // spell": 0 HP'de ölüm kurtarması atan (ölmemiş) karakter kalkmaz. 181 ve altı: yalnız türü yazılı canavar.
-    if (cagirOn(cur) ? (t.creatureType ?? 'humanoid') !== 'humanoid' || t.hp > 0 || !!t.summon || (!t.monsterId && t.life !== 'dead' && t.side === 'party') : t.creatureType !== 'humanoid') continue;
+    if (cagirOn(cur) ? (t.creatureType ?? 'humanoid') !== 'humanoid' || t.hp > 0 || !!t.summon || t.life === 'dying' || t.life === 'stable' : t.creatureType !== 'humanoid') continue;
     const z = combatantFromMonster(getMonster('zombie'), { id: `${t.id}-zombie`, name: `Zombi (${t.name})`, kuralSurumu: cur.kuralSurumu ?? 1 });
     // Görev D2 (88+): zombi savaş başındaki gibi canavar özellikleri ve yetenekleriyle (Zombie: Exhaustion/Poisoned bağışıklığı).
     add(lateSummonEvents(cur, { type: 'summoned', ownerId: actor.id, spell: spell.name, combatant: { ...z, side: actor.side, pos: t.pos, initiative: actor.initiative, summon: { by: actor.id, spellId: spell.id, spell: spell.name, level: spell.level, turn: 'after-owner' } }, index: cur.order.indexOf(actor.id) + 1 }));
