@@ -4,7 +4,7 @@
 .fx-aura { opacity: 0.85; }
 /* EFEKT-KESIM-2: ardışık parçalı ışın çıkıştan uca kayar (bir tam döngü = altı parça). */
 @keyframes fx-flow { from { transform: translateX(calc(-1 * var(--flow))); } to { transform: none; } }
-@keyframes fx-appear { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fx-appear { from { opacity: 0; } to { opacity: var(--op, 1); } }
 /* Hareketi azalt: animasyon yok (bileşen zaten statik tek kare çizer; bu ikinci güvence). */
 @media (prefers-reduced-motion: reduce) { .fx-e1 image, .fx-flow { animation: none !important; } }
 /* Durum ikon görselleri ve bitkinlik seviyesi (jeton rozetleri). */
@@ -36,3 +36,38 @@
 .fx-kor.still { opacity: var(--kor); animation: none; }
 @keyframes fx-kor { 0% { opacity: 0; } 18% { opacity: var(--kor); } 70% { opacity: var(--kor); } 100% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .fx-kor { opacity: var(--kor); animation: none !important; } }
+/* Görev DONUSUM-ANIM: biçim değişimi ve diriltme (`DonusumCizim.tsx`; süre `--sure`, bekleme `--bekle`). Silüet açık renkte sabit
+   kalır, yalnız biçimi değişir (yanıp sönme yok); parlayan tek an flaştır. */
+.token .don ~ .ring { display: none; }
+.don .breathe { animation: none !important; }
+/* Gövdesi büyüyen/küçülen yaratıkta sıra ışığı yeni merkezde yanar, eski figür daha eski yerindedir: ışık animasyon bitince döner. */
+svg:has(.token.turn .don) .beam-turn rect { visibility: hidden; }
+.don-isik { filter: brightness(0) invert(1) drop-shadow(0 0 3px #fff3cf) drop-shadow(0 0 7px #ffd98a); }
+.token .don-isik .fig { filter: none; }
+.don-eski, .don-yeni, .don-isik, .don-boy-eski, .don-boy-yeni, .don-kalk { animation: var(--sure) linear var(--bekle) both; }
+.don-eski, .don-yeni { animation-timing-function: step-end; }
+.don-donusum .don-eski { animation-name: don-eski; } .don-donusum .don-yeni { animation-name: don-yeni; }
+.don-donus .don-eski { animation-name: don-eski-kisa; } .don-donus .don-yeni { animation-name: don-yeni-kisa; }
+@keyframes don-eski { 0%, 43%, 59%, 69% { opacity: 1; } 32%, 52%, 65%, 73%, 100% { opacity: 0; } }
+@keyframes don-yeni { 0%, 43%, 59%, 69% { opacity: 0; } 32%, 52%, 65%, 73%, 100% { opacity: 1; } }
+@keyframes don-eski-kisa { 0%, 52% { opacity: 1; } 36%, 63%, 100% { opacity: 0; } }
+@keyframes don-yeni-kisa { 0%, 52% { opacity: 0; } 36%, 63%, 100% { opacity: 1; } }
+.don-isik.ac { animation-name: don-isik-ac; } .don-isik.kapa { animation-name: don-isik-kapa; }
+@keyframes don-isik-ac { 0% { opacity: 0; } 18%, 100% { opacity: 1; } }
+@keyframes don-isik-kapa { 0%, 78% { opacity: 1; } 100% { opacity: 0; } }
+/* Boy ve merkez: silüet sürerken eskiden yeniye (iki biçim aynı anda aynı boyda). */
+.don-boy-eski, .don-boy-yeni { animation-timing-function: ease-in-out; }
+.don-boy-eski { animation-name: don-boy-eski; } .don-boy-yeni { animation-name: don-boy-yeni; }
+@keyframes don-boy-eski { 0%, 18% { transform: translate(var(--kx), var(--ky)) scale(1); } 74%, 100% { transform: translate(0, 0) scale(var(--buyu)); } }
+@keyframes don-boy-yeni { 0%, 18% { transform: translate(var(--kx), var(--ky)) scale(var(--kucul)); } 74%, 100% { transform: translate(0, 0) scale(1); } }
+/* Diriltme: yerde karanlık → ışıkla aydınlanır → doğrulur. */
+.don-kalk { animation-name: don-kalk; }
+@keyframes don-kalk {
+  0%, 30% { transform: rotate(var(--yat)) scale(0.82); filter: brightness(0.35) saturate(0.3); }
+  52% { transform: rotate(var(--yat)) scale(0.82); filter: brightness(1.1) saturate(1); }
+  82% { transform: rotate(var(--ara)) scale(var(--ara-boy)); filter: brightness(1.05); }
+  100% { transform: rotate(var(--son)) scale(var(--son-boy)); filter: brightness(1); }
+}
+.don-isik.nabiz { animation-name: don-nabiz; }
+@keyframes don-nabiz { 0%, 30% { opacity: 0; } 52% { opacity: 0.85; } 90%, 100% { opacity: 0; } }
+.don-on { --op: 0.4; opacity: var(--op); }

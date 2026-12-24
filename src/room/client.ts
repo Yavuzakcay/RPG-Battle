@@ -30,8 +30,8 @@ export type IstemciOlayi =
   /** Görev ODA-5: Game Master'ın katılım onayı bekleniyor. */
   | { tur: 'onay_bekle' }
   | { tur: 'oda' }
-  /** Savaş durumu değişti. `sifirlandi`: anlık kuruldu (yeni oturum); değilse `yeni` olaylar eklendi. */
-  | { tur: 'savas'; sifirlandi: boolean; yeni: BattleEvent[] }
+  /** Savaş durumu değişti. `sifirlandi`: anlık kuruldu (yeni oturum); değilse `yeni` olaylar eklendi. `gecmis`: yeniden bağlanınca yakalanan, kopukken olmuş olaylar. */
+  | { tur: 'savas'; sifirlandi: boolean; yeni: BattleEvent[]; gecmis?: true }
   | { tur: 'karakter_red'; karakterId: string; neden: string; ayrinti?: string }
   | { tur: 'kapandi'; neden: string }
   /** Görev ODA-2: komut host'ta reddedildi. */
@@ -107,6 +107,8 @@ export class OdaIstemci {
   /** Sayaçlar (test ve tanı). */
   readonly sayac = { bozuk: 0, yinelenen: 0, bosluk: 0, ozetTutmadi: 0, anlik: 0 };
   private bekleyen: number | null = null;
+  /** `kabul`den sonraki ilk eşitleme yanıtı (`anlik`/`olaylar`/`ozet`) bekleniyor: `olaylar` ise kopukken olmuş geçmiştir. */
+  private donus = false;
   private istekSayaci = 0;
   private s: IstemciSecenek;
   private readonly ol = dinleyiciler<IstemciOlayi>();
@@ -303,7 +305,7 @@ export class OdaIstemci {
     const m = z.m as HostMesaji;
     switch (m.t) {
       case 'kabul':
-        this.anahtar = m.anahtar; this.rol = m.rol;
+        this.anahtar = m.anahtar; this.rol = m.rol; this.donus = true;
         // Görev ODA-8d: sis host'tan yeniden gelir (kopukken kaldırılmış olabilir).
         if (this.sis) { this.sis = null; this.ol.yay({ tur: 'sis' }); }
         // Görev ODA-8e: çizgiler de (kopukken silinmiş olabilir).
@@ -433,6 +435,7 @@ export class OdaIstemci {
       this.durum = durum;
       this.olaylar = [...m.olaylar];
       this.taban = m.durum ? m.tabanSeq : 0;
+      this.donus = false;
       this.donem = m.donem;
       this.bekleyen = null;
       this.sayac.anlik++;
@@ -452,10 +455,13 @@ export class OdaIstemci {
     this.durum = applyEvents(this.durum, yeni);
     this.olaylar = [...this.olaylar, ...yeni];
     this.bekleyen = null;
-    this.ol.yay({ tur: 'savas', sifirlandi: false, yeni });
+    const gecmis = this.donus;
+    this.donus = false;
+    this.ol.yay({ tur: 'savas', sifirlandi: false, yeni, ...(gecmis ? { gecmis } : {}) });
   }
 
   private ozetAl(m: HostMesaji & { t: 'ozet' }): void {
+    this.donus = false;
     if (m.donem !== this.donem || !this.durum) { this.yakalaBir(-1); return; }
     const n = this.sonrakiSeq;
     if (m.seq > n) { this.yakala(n); return; }
