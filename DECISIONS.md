@@ -12,7 +12,7 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Ölçüm (ayar yok, `harita/belgeler/DENGE.md`):** yetişkin üçlüsü %88–100, ulu %84–100 parti galibiyeti. Ulu Nur %12: neden Beyaz Şehir Kapısı haritası, aynı kayıt Çöl'de %97.
 - **⚠ Açık:** Mezar Labirenti'nde partinin yapay zekâsı bekleyen düşmana yetişemiyor, iki yol arasında gidip geliyor. Cuggul kuralından değil; bu PR'da düzeltilmedi.
 - **Üretici düzeltmesi:** `npm run dd-gorsel` canavarları iki kez sayıyor ve Dungeondex'te gizli iki varyantı ekliyordu; kimlik artık tekil.
-- **Doğrulama:** typecheck, dokunulan alanların testleri, build (ana parça 468,79 kB / 500). check:harita ve check:ses atlandı (ilgisiz). Tam `npm test` çalıştırılmadı.
+- **Doğrulama:** typecheck, dokunulan alanların testleri (567), build (ana parça 486,91 kB / 500). check:harita ve check:ses atlandı (ilgisiz). Tam `npm test` çalıştırılmadı.
 ## HARIS-ESYA: Haris'in dört eşyası ve Use Magic Device (2026-12-24; kural sürümü 180, kayıt sürümü 44 aynı)
 
 - **Kullanıcı kararı:** Haris dört eşya takar ve dördüne de uyumludur: Gambler's Edge Ring, Shadowstep Cloak, Helm of Teleportation, Stone of Good Luck. Yapay zekâ dördünü de savaşta kullanır.
