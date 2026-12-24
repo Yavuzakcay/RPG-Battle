@@ -2,6 +2,24 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## GECMIS-SON: Zanaatkâr, Esnaf, Sanatkâr, Münzevi ve Bilge → Âlim (2026-12-24; yalnız veri ve metin, kural ve kayıt sürümü değişmedi)
+
+- **Âlim (kullanıcı):** Sage geçmişinin yalnız TR görünen adı değişti; kimlik `sage` ve EN ad aynı. Bu dosyadaki eski kayıtlar ("Bilge", "Atalet Bilge") yazıldığı günkü adla kalır.
+- **Dört yeni geçmiş (kullanıcı; 15–18. geçmiş, özgün, kıtasız):** Zanaatkâr / Artisan (`zanaatkar`), Esnaf / Shopkeeper (`esnaf`), Sanatkâr / Artist (`sanatkar`), Münzevi / Hermit (`munzevi`).
+  Yetenek, feat, beceri ve aletler kullanıcının verdiği gibi; açıklama metinleri Claude'un.
+- **Tüccar, Esnaf, Zanaatkâr ayrımı:** Zanaatkâr malı yapar, Esnaf dükkânında alıp satar, Tüccar kervanla taşır. Yeni iki metin bunu ilk cümlede söyler; Tüccar'ın metni aynı.
+- **Bard listesi (SRD'den sapma; kullanıcı):** SRD 5.2.1 Magic Initiate yalnız Cleric, Druid ve Wizard listesini tanır. Sanatkâr Bard listesini verir: kaynak `magic-initiate-bard`, varsayılan yetenek CHA.
+  Seviye yuvası, Human Versatile ve Lessons of the First Ones seçiminde Bard yok (`MI_LISTS` aynı). Feat kartına bir cümle not eklendi (TR + EN).
+- **Hizalanma satırları (Claude'un önerisi; kullanıcı onayı bekliyor):** sıra yönetim, toplumsal, aidiyet, hukuk | tevazu, cömertlik, sevgi, merhamet, gayret, itidal, iffet, cesaret.
+  - Zanaatkâr 5, 25, 10, 20 | −10, 0, 0, 0, 32, 5, 0, 0
+  - Esnaf 10, 15, 25, 10 | 0, −15, 10, 0, 20, 0, 0, −10
+  - Sanatkâr −25, −30, −15, −5 | −20, 5, 20, 5, 15, −5, −10, 5
+  - Münzevi −15, 10, −40, 5 | 20, 0, 0, 5, 10, 30, 20, 0
+- **Öneri aynı:** oluşturucunun önerdiği geçmişler dört SRD geçmişi; yeniler eklenmedi (Yetim'deki gibi).
+- **Dağılım (93.366 kombinasyon, ×0,7; yalnız rapor):** True Neutral %26,1 → %25,8; en az bir ekseni ±100 başlayan %5,4 aynı. Dokuz etiketin hepsi görülüyor (en az Lawful Evil, %0,9).
+- **Doğrulama:** typecheck, ilgili 77 test dosyası (917 test) ve build geçti; oluşturucu tarayıcıda açıldı (18 geçmiş, Sanatkâr'da Bard seçici, sayfa hatası yok). `check:harita` ve `check:ses` atlandı (ilgisiz).
+  Tam `npm test` çalıştırılmadı.
+
 ## OZGUR-UYE: ayakta ve özgür üyesi kalmayan taraf yenilir (2026-12-23; kural sürümü 177, kayıt sürümü 44 aynı)
 
 - **Kullanıcı kararı değişti:** TARAF-KILIDI'nin (175) ek kurtarması kalktı, savaş biter. Gerekçe: büyülenen son üye kurtaramadığı her tur hasar alacaktı; karşı taraf ona saldırmıyor ve savaş yalnız uzuyor.
