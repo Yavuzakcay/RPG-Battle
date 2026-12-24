@@ -521,6 +521,7 @@ export const TR_EXTRA = {
     language: 'Dil', sound: 'Ses', effects: 'Büyü ve yüzey animasyonu', effectsHelp: 'Haritadaki yüzey ve alan efektleri hareket eder.', mapFx: 'Hava ve ortam efektleri',
     mapFxHelp: 'Yağmur, kar, sis gibi harita efektleri ve jetondaki durum efektleri.',
     // Görev ARAYUZ-SADE-6: gruplar ve Ayarlar'a eklenen tema/zar satırları (saklama anahtarları aynı).
+    ilkSavas: 'İlk savaş', ilkSavasHelp: 'Yaklaşık 3 dakikalık eğitim savaşı; kayıtlı savaşına ve karakterlerine dokunmaz.', ilkSavasAc: 'Başlat',
     groupGeneral: 'Genel', groupAnim: 'Animasyon', groupBattle: 'Savaş ekranı', groupBattleHelp: 'Tepkiler, önizleme, simgeler, savaş sonu videosu ve Keşif Defteri.',
     groupOther: 'Diğer ekranlar', groupOtherHelp: 'Dungeondex, Serüven ve şehir ekranları.',
     theme: 'Tema', themeAuto: 'Otomatik', themeLight: 'Açık', themeDark: 'Koyu', diceAnim: 'Zar animasyonu', diceAnimHelp: 'Atılan zarların gösterimi; Hızlı her zaman 2D.',
@@ -1153,6 +1154,19 @@ export const TR_EXTRA = {
     grappleEscape: (a: string, skill: string, d20: string, total: number, dc: number, ok: boolean) => `${a} kaçmaya çalıştı: ${skill} zar ${d20}, toplam ${total} / DC ${dc}: ${ok ? 'kurtuldu' : 'kurtulamadı'}.`,
   },
   battle: {
+    /** Görev ILK-SAVAS: eğitim şeridi (adım başına tek cümle). */
+    egitim: {
+      atla: 'Atla', bitir: 'Bitir', tekrar: 'Yeniden dene', ilerleme: (n: number, top: number) => `Adım ${n}/${top}`,
+      ipucu: {
+        yuru: 'Yürü: parlayan altıgene dokun.', yaklas: 'Düşman uzakta: parlayan altıgene dokunup yanına git.', menu: 'Eylemlerini aç: parlayan yere dokun.',
+        saldirDugme: 'Saldır düğmesine dokun.', hedef: 'Hedefini seç: parlayan düşmana dokun.', vur: 'Vur düğmesine bas; zarı oyun atar.',
+        bitir: 'Hazırsın: Turu bitir düğmesine dokun.', hakBitti: 'Bu tur yapacak bir şey kalmadı: turu bitir.',
+        buyuDugme: 'Sıra büyüde: Büyü düğmesine dokun.', buyuSec: 'Parlayan büyüyü seç: Sacred Flame düşmanı ışıkla yakar.', buyuHedef: 'Büyünün hedefini seç: parlayan düşmana dokun.', buyuYap: 'Büyüyü yap.',
+        bonusDugme: 'Hızlı eylem (Bonus Action) ayrı bir haktır: Büyü menüsünü yeniden aç.', bonusSec: 'Healing Word hızlı eylemdir: parlayan yere dokun.', bonusHedef: 'Yaralısın: kendi jetonuna dokun ve iyileş.',
+        vazgec: 'Bunu şimdilik kapat: parlayan düğmeye dokun.', dusman: 'Düşmanların sırası: ne yaptıklarını izle.', serbest: 'Gerisi sende: kalan düşmanları yen.',
+        kazandin: 'İlk savaşını kazandın! Sırada kendi karakterin var.', kaybettin: 'Bu kez olmadı; yeniden deneyebilirsin.',
+      },
+    },
     /** Görev OYUNCU-HEDEF-DOST: karşı taraf hedefi onayı (ikinci dokunuş). */
     crossConfirm: { ally: 'Dost hedef: devam? Onaylamak için yeniden dokun.', foe: 'Düşman hedef: devam? Onaylamak için yeniden dokun.' },
     wake: {

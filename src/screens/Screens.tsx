@@ -38,6 +38,7 @@ import { APP_NAME } from '../app/appName';
 import { ResourceChip, iconed, plain, sharedIcons } from '../ui/ResourceChip';
 import { HeroicBadge } from '../ui/HeroicGrant';
 import { hasHeroic } from '../rules/heroicInspiration';
+import { ilkSavasIsaretle } from '../app/ilkSavas';
 /** Görev SAKATLIK-S2: sakatlık listesi tembel parçada (tablo ana parçaya girmez). */
 const SakatlikList = lazy(() => import('../ui/SakatlikList'));
 const YoldasPanel = lazy(() => import('../ui/YoldasPanel').then((m) => ({ default: m.YoldasPanel })));
@@ -114,12 +115,13 @@ function HomeSound() {
  * cam panel (kayıtlı savaş, Oyuncu, Game Master, Ayarlar; Kuyruk 18 H10: Durum düğmesi kaldırıldı); dar ekranda üst çubuk ve alta yapışık panel. Arka
  * plan görseline karartma ya da filtre konmaz; okunabilirlik cam panel ve metin gölgesiyle.
  */
-export function Home(props: { onPlayer: () => void; /** Hızlı savaş (Görev OD1: eski Game Master kurulumu, sade; ANA-MENU-SADELESTIR: menüde kart yok, yalnız `onRoomCreate` verilmezse Oda kur kartı buna gider). */ onGm: () => void; /** Oda kur (Game Master); yoksa onGm. */ onRoomCreate?: () => void; onRoomJoin?: () => void; /** Kuyruk 18 H10: giriş ekranında Durum düğmesi yok (kullanılmaz). */ onStatus?: () => void; onSettings?: () => void; onResume?: () => void; onJourney?: () => void; onSeruven?: () => void; /** Dungeondex (tembel ekran). */ onDex?: () => void; resumeError?: string | null; /** KAYIT-41: açılamayan kayıt: devam kartı yerine uyarı + sil. */ saveProblem?: SaveProblem | null; onDeleteSave?: () => void }) {
+export function Home(props: { onPlayer: () => void; /** Hızlı savaş (Görev OD1: eski Game Master kurulumu, sade; ANA-MENU-SADELESTIR: menüde kart yok, yalnız `onRoomCreate` verilmezse Oda kur kartı buna gider). */ onGm: () => void; /** Oda kur (Game Master); yoksa onGm. */ onRoomCreate?: () => void; onRoomJoin?: () => void; /** Kuyruk 18 H10: giriş ekranında Durum düğmesi yok (kullanılmaz). */ onStatus?: () => void; onSettings?: () => void; onResume?: () => void; onJourney?: () => void; onSeruven?: () => void; /** Dungeondex (tembel ekran). */ onDex?: () => void; /** Görev ILK-SAVAS: ilk açılışta eğitim kartı. */ ilkSavas?: boolean; onIlkSavas?: () => void; resumeError?: string | null; /** KAYIT-41: açılamayan kayıt: devam kartı yerine uyarı + sil. */ saveProblem?: SaveProblem | null; onDeleteSave?: () => void }) {
   const lang = useLang();
   const L = t();
   const H = L.home;
   const [summary] = useState(() => (props.onResume ? savedBattleSummary() : null));
   const mapName = useMapName(summary?.mapId);
+  const [ilkSavas, setIlkSavas] = useState(props.ilkSavas === true);
   return (
     <div className="menu-screen home-screen">
       <main className="app home home2">
@@ -151,6 +153,16 @@ export function Home(props: { onPlayer: () => void; /** Hızlı savaş (Görev O
               <span className="home-icon"><IconPlay size={26} /></span>
               <span className="home-card-text"><strong>{H.resume}</strong>{summary && <span>{resumeLine(summary, mapName, lang)}</span>}</span>
             </button>
+          )}
+          {ilkSavas && props.onIlkSavas && (
+            <div className="home-ilk">
+              <button type="button" className="home-card ilk" data-testid="home-ilk-savas" onClick={props.onIlkSavas}>
+                <span className="home-icon orange"><IconPlay size={26} /></span>
+                <span className="home-card-text"><strong>{H.ilkSavas}</strong><span>{H.ilkSavasDesc}</span></span>
+              </button>
+              <button type="button" className="ghost home-ilk-kapat" data-testid="home-ilk-kapat" aria-label={H.ilkSavasKapat} title={H.ilkSavasKapat}
+                onClick={() => { ilkSavasIsaretle('kapatildi'); setIlkSavas(false); }}>✕</button>
+            </div>
           )}
           <div className="home2-roles">
             <button type="button" className="role home-card player" onClick={props.onPlayer}>

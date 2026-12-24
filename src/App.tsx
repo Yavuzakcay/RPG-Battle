@@ -4,6 +4,7 @@ import { loadWingData } from './ui/wingData';
 import { Home, PlayerScreen } from './screens/Screens';
 import { loadCharacters, newId, saveCharacters } from './app/storage';
 import { clearSavedBattle, savedBattleCheck } from './app/saveKey';
+import { ilkSavasKarti } from './app/ilkSavas';
 import type { SaveProblem } from './screens/Screens';
 import { journeyEnabled } from './app/features';
 import { DEV_PAGES_AVAILABLE, SERUVEN_AVAILABLE } from './app/apk';
@@ -54,6 +55,7 @@ const OdaKur = lazy(() => import('./screens/OdaScreens').then((m) => ({ default:
 const OdaKatil = lazy(() => import('./screens/OdaScreens').then((m) => ({ default: m.OdaKatil })));
 const NotesScreen = lazy(() => import('./screens/NotesScreen').then((m) => ({ default: m.NotesScreen })));
 const SheetOverlay = lazy(() => import('./screens/sheet/SheetOverlay'));
+const IlkSavas = lazy(() => import('./screens/IlkSavas').then((m) => ({ default: m.IlkSavas })));
 const SettingsScreen = lazy(() => import('./screens/SettingsScreen').then((m) => ({ default: m.SettingsScreen })));
 // Kuyruk 14 Y1: yolculuk (deneme; bayrak arkasında) ayrı parça.
 // APK-SERUVEN-GIZLE: Serüven, Yolculuk, Dünya haritası ve galeri parçaları APK yapısında hiç içe aktarılmaz (bayrak derlemede
@@ -81,6 +83,8 @@ type Screen =
   | { name: 'journey'; result?: BattleState | null; preset?: string }
   | { name: 'status' }
   | { name: 'settings' }
+  /** Görev ILK-SAVAS: eğitim savaşı (kayda ve karakterlere dokunmaz); `ayardan`: Ayarlar'dan açıldı, oraya döner. */
+  | { name: 'ilk-savas'; ayardan?: boolean }
   | { name: 'dex' };
 
 /** Üst seviye: giriş ekranı, oyuncu ve GM rolleri, haritalı savaş ve durum. */
@@ -110,13 +114,13 @@ export default function App() {
   // menü müziği. Savaş ekranı kendi sahnesini (ortam + savaş müziği) ister.
   useSoundBoot();
   const theme = useResolvedTheme();
-  useSceneRequest('menu', SCREEN_SOUND[screen.name] === 'menu' ? menuScene(theme) : null);
+  useSceneRequest('menu', SCREEN_SOUND[screen.name === 'ilk-savas' ? 'battle' : screen.name] === 'menu' ? menuScene(theme) : null);
   // Hareketli menü arka planı haritalı savaşta yok (performans).
   return (
     <>
       {/* Kanat palet filtreleri bir kez, DOM'da en önce ve görünür bir SVG'de (Firefox display:none altındaki ilk kopyayı uygulamaz; WingFilter.tsx). */}
       <WingFilterHost />
-      {screen.name !== 'battle' && <MenuBackground />}
+      {screen.name !== 'battle' && screen.name !== 'ilk-savas' && <MenuBackground />}
       <Suspense fallback={<Loading error={null} text={t().common.loading} />}>
         {worldOnly
           ? <WorldMapViewer exploreHubs fog={null} flags={[]} party={null} nodes={[]} prison={{ surfaced: true, days: 0 }} lang={lang === 'en' ? 'en' : 'tr'}
@@ -175,7 +179,7 @@ function Loading(props: { error: string | null; text?: string }) {
 }
 
 function Screens({ screen, setScreen }: { screen: Screen; setScreen: (s: Screen) => void }) {
-  const data = useMonsters(screen.name === 'gm' || screen.name === 'oda' || screen.name === 'battle' || screen.name === 'journey' || screen.name === 'seruven');
+  const data = useMonsters(screen.name === 'gm' || screen.name === 'oda' || screen.name === 'battle' || screen.name === 'ilk-savas' || screen.name === 'journey' || screen.name === 'seruven');
   const classInfo = useClassData();
   // Görev OD1: oda kuralları yalnız oda ekranlarında ve odadan kurulan savaşta etkin; başka yerde genel (cihaz) ayarlar.
   setBattleHpVis(screen.name === 'battle' ? screen.hp ?? null : null);
@@ -262,6 +266,7 @@ function Screens({ screen, setScreen }: { screen: Screen; setScreen: (s: Screen)
   switch (screen.name) {
     case 'home':
       return <Home onPlayer={() => setScreen({ name: 'player' })} onGm={() => setScreen({ name: 'gm' })} onRoomCreate={() => setScreen({ name: 'oda' })} onRoomJoin={() => setScreen({ name: 'katil' })}
+        ilkSavas={ilkSavasKarti(characters.length, saveCheck !== null && saveCheck.durum !== 'yok')} onIlkSavas={() => setScreen({ name: 'ilk-savas' })}
         onStatus={() => setScreen({ name: 'status' })} onSettings={() => setScreen({ name: 'settings' })} resumeError={resumeError}
         saveProblem={saveProblem} onDeleteSave={() => { clearSavedBattle(); setResumeError(null); setSaveTick((n) => n + 1); }}
         {...(journeyEnabled() ? { onJourney: () => setScreen({ name: 'journey' }) } : {})}
@@ -364,11 +369,14 @@ function Screens({ screen, setScreen }: { screen: Screen; setScreen: (s: Screen)
       if (!data.ready) return <Loading error={data.error} />;
       return <SeruvenScreen characters={characters} onBack={home} onParti={partiKadrosu} result={screen.result ?? null}
         onResultUsed={() => setScreen({ name: 'seruven' })} onBattle={(session, node, mapFilter) => setScreen({ name: 'battle', session, seruven: node, ...(mapFilter ? { mapFilter } : {}) })} />;
+    case 'ilk-savas':
+      if (!data.ready) return <Loading error={data.error} />;
+      return <IlkSavas onExit={() => setScreen({ name: screen.ayardan ? 'settings' : 'home' })} />;
     case 'status':
       return <StatusScreen onBack={home} />;
     case 'settings':
       // İçerik değişince karakter listesi yeniden çizilir ("içerik eksik" rozetleri).
-      return <SettingsScreen onBack={home} onChanged={() => setCharacters((c) => [...c])} />;
+      return <SettingsScreen onBack={home} onIlkSavas={() => setScreen({ name: 'ilk-savas', ayardan: true })} onChanged={() => setCharacters((c) => [...c])} />;
     case 'dex':
       return <Dungeondex onBack={home} />;
   }

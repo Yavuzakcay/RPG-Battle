@@ -37,7 +37,7 @@ export function errorText(e: ContentError): string {
   return f ? f(e.path, e.detail ?? '') : `${e.code} (${e.path})`;
 }
 
-export function SettingsScreen(props: { onBack: () => void; onChanged?: () => void }) {
+export function SettingsScreen(props: { onBack: () => void; onChanged?: () => void; /** Görev ILK-SAVAS: eğitim savaşını yeniden açar. */ onIlkSavas?: () => void }) {
   const C = t().content;
   const U = t().settingsUi;
   const lang = useLang();
@@ -93,6 +93,12 @@ export function SettingsScreen(props: { onBack: () => void; onChanged?: () => vo
           </div>
           <SegRow<ThemeChoice> label={U.theme} value={theme} options={[{ value: 'auto', label: U.themeAuto }, { value: 'light', label: U.themeLight }, { value: 'dark', label: U.themeDark }]} onChange={setTheme} />
           <div className="set-row set-sound"><div className="set-text"><strong>{U.sound}</strong></div><SoundPanel /></div>
+          {props.onIlkSavas && (
+            <div className="set-row">
+              <div className="set-text"><strong>{U.ilkSavas}</strong><small>{U.ilkSavasHelp}</small></div>
+              <div className="set-seg"><button type="button" className="ghost" data-testid="ayar-ilk-savas" onClick={props.onIlkSavas}>{U.ilkSavasAc}</button></div>
+            </div>
+          )}
         </section>
         <section className="panel set-panel set-group" aria-label={U.groupAnim}>
           <h2>{U.groupAnim}</h2>

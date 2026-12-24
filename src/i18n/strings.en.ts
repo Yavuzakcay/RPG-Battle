@@ -85,6 +85,7 @@ export const en: Strings = {
     language: 'Language', sound: 'Sound', effects: 'Spell & surface animation', effectsHelp: 'Surface and area effects on the map move.', mapFx: 'Weather & ambient effects',
     mapFxHelp: 'Map effects such as rain, snow and fog, and status effects on tokens.',
     // Task ARAYUZ-SADE-6: groups and the theme/dice rows added to Settings (storage keys unchanged).
+    ilkSavas: 'First battle', ilkSavasHelp: 'A training battle of about 3 minutes; it never touches your saved battle or characters.', ilkSavasAc: 'Start',
     groupGeneral: 'General', groupAnim: 'Animation', groupBattle: 'Battle screen', groupBattleHelp: 'Reactions, preview, icons, end-of-battle video and the Discovery Book.',
     groupOther: 'Other screens', groupOtherHelp: 'Dungeondex, Adventure and city screens.',
     theme: 'Theme', themeAuto: 'Auto', themeLight: 'Light', themeDark: 'Dark', diceAnim: 'Dice animation', diceAnimHelp: 'How rolled dice are shown; Fast is always 2D.',
@@ -624,6 +625,7 @@ export const en: Strings = {
     gmDesc: 'Pick the map and the enemies, set up and run the battle',
     roomCreate: 'Create room', roomCreateDesc: 'No sign-in: as Game Master, set up a battle on this device right away or keep a lasting table', roomJoin: 'Join room', roomJoinDesc: 'Open a saved room and pick your character',
     resume: 'Continue saved battle', status: 'Status', settings: 'Settings',
+    ilkSavas: 'Fight your first battle', ilkSavasDesc: 'About 3 minutes: move, attack and cast with a ready-made hero', ilkSavasKapat: 'Hide this card (still available in Settings)',
     saveProblem: 'The saved battle cannot be opened',
     saveNewer: (v: number, max: number) => `The save was written by a newer version of the game (save version ${v}, this page opens up to ${max}). Reload the page or update the app; if it still does not open, delete the save.`,
     saveOld: (v: number) => `The save is from an old version that can no longer be opened (save version ${v}).`,
@@ -1702,6 +1704,18 @@ export const en: Strings = {
     },
   },
   battle: {
+    egitim: {
+      atla: 'Skip', bitir: 'Finish', tekrar: 'Try again', ilerleme: (n: number, top: number) => `Step ${n}/${top}`,
+      ipucu: {
+        yuru: 'Move: tap the glowing hex.', yaklas: 'The enemy is too far: tap the glowing hex to get next to it.', menu: 'Open your actions: tap the glowing spot.',
+        saldirDugme: 'Tap the Attack button.', hedef: 'Pick your target: tap a glowing enemy.', vur: 'Press the hit button; the game rolls the dice.',
+        bitir: 'You are done: tap the End turn button.', hakBitti: 'Nothing left to do this turn: end your turn.',
+        buyuDugme: 'Time for magic: tap the Spell button.', buyuSec: 'Pick the glowing spell: Sacred Flame burns an enemy with light.', buyuHedef: 'Pick the spell\'s target: tap a glowing enemy.', buyuYap: 'Cast the spell.',
+        bonusDugme: 'A quick action (Bonus Action) comes on top of your action: open the Spell menu again.', bonusSec: 'Healing Word is a quick action: tap the glowing spot.', bonusHedef: 'You are hurt: tap your own token to heal.',
+        vazgec: 'Close this for now: tap the glowing button.', dusman: 'Enemies are acting: watch what they do.', serbest: 'The rest is yours: defeat the remaining enemies.',
+        kazandin: 'You won your first battle! Next up: your own character.', kaybettin: 'Not this time; you can try again.',
+      },
+    },
     crossConfirm: { ally: 'Ally target: continue? Tap again to confirm.', foe: 'Enemy target: continue? Tap again to confirm.' },
     wake: {
       damage: 'Wakes if it takes any damage.',
