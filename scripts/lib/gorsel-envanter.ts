@@ -217,7 +217,9 @@ export async function monsterRows(): Promise<{ rows: GRow[]; info: MonsterInfo }
   // KATALOG-F2: Dungeondex'teki kadim yaratıklar da (gizli varyantlar hariç); KATALOG-DEX-DENGE-HAZIRLIK: Mühür Ruhu da (30).
   const gizli = new Set(read<{ dexGizli: string[] }>('data/canavarlar-kadim.json').dexGizli);
   // Görev KESIM-VE-EKLEME: yeni yaratıklar ve füzyonlar da (hepsi Dungeondex'te).
-  const rows = [...monsters, ...katalogMonsters.filter((m) => m.kaynak === MUHUR_KAYNAK), ...kadimMonsters().filter((m) => !gizli.has(m.id)), ...selectableKatalogMonsters()].map((m): GRow => {
+  // CUGGUL-KAYIT: seçilebilir katalog listesi kadimlerle kesişir; kimlik tekil, gizli varyantlar hiç yok.
+  const liste = [...monsters, ...katalogMonsters.filter((m) => m.kaynak === MUHUR_KAYNAK), ...kadimMonsters(), ...selectableKatalogMonsters()].filter((m) => !gizli.has(m.id));
+  const rows = [...new Map(liste.map((m) => [m.id, m])).values()].map((m): GRow => {
     const ref = (m.avatar ?? `monsters/${m.id}.webp`).replace(/^\//, '');
     const same = (sameAs.get(m.id) ?? []).filter((x) => !x.endsWith('-uyku'));
     const size = m.size ?? 'M';

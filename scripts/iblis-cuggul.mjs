@@ -126,7 +126,7 @@ if (!GRUP || GRUP === 'cuggul') for (const kab of KABILE) {
   EVRE.forEach((ev, i) => {
     const id = `cuggul-${kab}-${ev}`, f = r.figs[i];
     yaz(id, f.b);
-    veri.cuggul[id] = { dosya: `boss/${id}.webp`, kabile: kab, evre: ev, kaynak: `cuggul-${kab}.jpg`, bagli: false, boyut: f.boyut, figur: f.figur, sayfaOlcek: r.olcek, zemin: r.zemin, ...(f.haleYumusak ? { haleYumusak: f.haleYumusak } : {}) };
+    veri.cuggul[id] = { dosya: `boss/${id}.webp`, kabile: kab, evre: ev, kaynak: `cuggul-${kab}.jpg`, bagli: true, boyut: f.boyut, figur: f.figur, sayfaOlcek: r.olcek, zemin: r.zemin, ...(f.haleYumusak ? { haleYumusak: f.haleYumusak } : {}) };
     kontrol.cuggul.push([id, f.b]);
     console.log(id, f.figur.join('x'), `atılan ${f.atilanPx} px`, f.haleYumusak ? `hale ${f.haleYumusak}` : '');
   });

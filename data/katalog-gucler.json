@@ -3378,6 +3378,446 @@
      }
     }
    ]
+  },
+  "cuggul-forest-1": {
+   "ozel": {
+    "yeni": {
+     "savunur": {
+      "kabile": "forest",
+      "kacFt": 30,
+      "agFt": 30
+     }
+    }
+   }
+  },
+  "cuggul-forest-2": {
+   "ozel": {
+    "yeni": {
+     "savunur": {
+      "kabile": "forest",
+      "kacFt": 30,
+      "agFt": 30
+     }
+    }
+   }
+  },
+  "cuggul-forest-3": {
+   "ozel": {
+    "yeni": {
+     "savunur": {
+      "kabile": "forest",
+      "kacFt": 30,
+      "agFt": 30
+     }
+    }
+   }
+  },
+  "cuggul-forest-boss": {
+   "ozel": {
+    "yeni": {
+     "savunur": {
+      "kabile": "forest",
+      "kacFt": 30,
+      "agFt": 30
+     }
+    }
+   }
+  },
+  "cuggul-meadow-1": {
+   "ozel": {
+    "yeni": {
+     "savunur": {
+      "kabile": "meadow",
+      "kacFt": 30,
+      "agFt": 30
+     }
+    }
+   }
+  },
+  "cuggul-meadow-2": {
+   "ozel": {
+    "yeni": {
+     "savunur": {
+      "kabile": "meadow",
+      "kacFt": 30,
+      "agFt": 30
+     }
+    }
+   }
+  },
+  "cuggul-meadow-3": {
+   "ozel": {
+    "yeni": {
+     "savunur": {
+      "kabile": "meadow",
+      "kacFt": 30,
+      "agFt": 30
+     }
+    }
+   }
+  },
+  "cuggul-meadow-boss": {
+   "ozel": {
+    "yeni": {
+     "savunur": {
+      "kabile": "meadow",
+      "kacFt": 30,
+      "agFt": 30
+     }
+    }
+   }
+  },
+  "cuggul-ice-1": {
+   "ozel": {
+    "yeni": {
+     "savunur": {
+      "kabile": "ice",
+      "kacFt": 30,
+      "agFt": 30
+     }
+    }
+   },
+   "ekler": {
+    "Rime Spores": {
+     "effect": {
+      "name": "Kırağı",
+      "speedFt": -10,
+      "sure": "sourceTurnStart"
+     },
+     "tur": "etki"
+    }
+   }
+  },
+  "cuggul-ice-2": {
+   "ozel": {
+    "yeni": {
+     "savunur": {
+      "kabile": "ice",
+      "kacFt": 30,
+      "agFt": 30
+     }
+    }
+   },
+   "ekler": {
+    "Rime Spores": {
+     "effect": {
+      "name": "Kırağı",
+      "speedFt": -10,
+      "sure": "sourceTurnStart"
+     },
+     "tur": "etki"
+    }
+   }
+  },
+  "cuggul-ice-3": {
+   "ozel": {
+    "yeni": {
+     "savunur": {
+      "kabile": "ice",
+      "kacFt": 30,
+      "agFt": 30
+     }
+    }
+   },
+   "ekler": {
+    "Rime Spores": {
+     "effect": {
+      "name": "Kırağı",
+      "speedFt": -10,
+      "sure": "sourceTurnStart"
+     },
+     "tur": "etki"
+    }
+   }
+  },
+  "cuggul-ice-boss": {
+   "ozel": {
+    "yeni": {
+     "savunur": {
+      "kabile": "ice",
+      "kacFt": 30,
+      "agFt": 30
+     }
+    }
+   },
+   "ekler": {
+    "Rime Spores": {
+     "effect": {
+      "name": "Kırağı",
+      "speedFt": -10,
+      "sure": "sourceTurnStart"
+     },
+     "tur": "etki"
+    }
+   }
+  },
+  "cuggul-lava-1": {
+   "ozel": {
+    "yeni": {
+     "savunur": {
+      "kabile": "lava",
+      "kacFt": 30,
+      "agFt": 30
+     }
+    }
+   }
+  },
+  "cuggul-lava-2": {
+   "ozel": {
+    "yeni": {
+     "savunur": {
+      "kabile": "lava",
+      "kacFt": 30,
+      "agFt": 30
+     }
+    }
+   }
+  },
+  "cuggul-lava-3": {
+   "ozel": {
+    "yeni": {
+     "savunur": {
+      "kabile": "lava",
+      "kacFt": 30,
+      "agFt": 30
+     }
+    }
+   }
+  },
+  "cuggul-lava-boss": {
+   "ozel": {
+    "yeni": {
+     "savunur": {
+      "kabile": "lava",
+      "kacFt": 30,
+      "agFt": 30
+     }
+    }
+   }
+  },
+  "cuggul-rock-1": {
+   "ozel": {
+    "yeni": {
+     "savunur": {
+      "kabile": "rock",
+      "kacFt": 30,
+      "agFt": 30
+     }
+    }
+   }
+  },
+  "cuggul-rock-2": {
+   "ozel": {
+    "yeni": {
+     "savunur": {
+      "kabile": "rock",
+      "kacFt": 30,
+      "agFt": 30
+     }
+    }
+   }
+  },
+  "cuggul-rock-3": {
+   "ozel": {
+    "yeni": {
+     "savunur": {
+      "kabile": "rock",
+      "kacFt": 30,
+      "agFt": 30
+     }
+    }
+   }
+  },
+  "cuggul-rock-boss": {
+   "ozel": {
+    "yeni": {
+     "savunur": {
+      "kabile": "rock",
+      "kacFt": 30,
+      "agFt": 30
+     }
+    }
+   }
+  },
+  "cuggul-root-1": {
+   "ozel": {
+    "yeni": {
+     "savunur": {
+      "kabile": "root",
+      "kacFt": 0,
+      "agFt": 0,
+      "bolgeFt": 15
+     }
+    }
+   }
+  },
+  "cuggul-root-2": {
+   "ozel": {
+    "yeni": {
+     "savunur": {
+      "kabile": "root",
+      "kacFt": 0,
+      "agFt": 0,
+      "bolgeFt": 15
+     }
+    }
+   }
+  },
+  "cuggul-root-3": {
+   "ozel": {
+    "yeni": {
+     "savunur": {
+      "kabile": "root",
+      "kacFt": 0,
+      "agFt": 0,
+      "bolgeFt": 15
+     }
+    }
+   }
+  },
+  "cuggul-root-boss": {
+   "ozel": {
+    "yeni": {
+     "savunur": {
+      "kabile": "root",
+      "kacFt": 0,
+      "agFt": 0,
+      "bolgeFt": 15
+     }
+    }
+   }
+  },
+  "cuggul-sand-1": {
+   "ozel": {
+    "yeni": {
+     "savunur": {
+      "kabile": "sand",
+      "kacFt": 30,
+      "agFt": 30
+     }
+    }
+   }
+  },
+  "cuggul-sand-2": {
+   "ozel": {
+    "yeni": {
+     "savunur": {
+      "kabile": "sand",
+      "kacFt": 30,
+      "agFt": 30
+     }
+    }
+   }
+  },
+  "cuggul-sand-3": {
+   "ozel": {
+    "yeni": {
+     "savunur": {
+      "kabile": "sand",
+      "kacFt": 30,
+      "agFt": 30
+     }
+    }
+   }
+  },
+  "cuggul-sand-boss": {
+   "ozel": {
+    "yeni": {
+     "savunur": {
+      "kabile": "sand",
+      "kacFt": 30,
+      "agFt": 30
+     }
+    }
+   }
+  },
+  "cuggul-swamp-1": {
+   "ozel": {
+    "yeni": {
+     "savunur": {
+      "kabile": "swamp",
+      "kacFt": 30,
+      "agFt": 30
+     }
+    }
+   }
+  },
+  "cuggul-swamp-2": {
+   "ozel": {
+    "yeni": {
+     "savunur": {
+      "kabile": "swamp",
+      "kacFt": 30,
+      "agFt": 30
+     }
+    }
+   }
+  },
+  "cuggul-swamp-3": {
+   "ozel": {
+    "yeni": {
+     "savunur": {
+      "kabile": "swamp",
+      "kacFt": 30,
+      "agFt": 30
+     }
+    }
+   }
+  },
+  "cuggul-swamp-boss": {
+   "ozel": {
+    "yeni": {
+     "savunur": {
+      "kabile": "swamp",
+      "kacFt": 30,
+      "agFt": 30
+     }
+    }
+   }
+  },
+  "cuggul-light-1": {
+   "ozel": {
+    "yeni": {
+     "savunur": {
+      "kabile": "light",
+      "kacFt": 30,
+      "agFt": 30
+     }
+    }
+   }
+  },
+  "cuggul-light-2": {
+   "ozel": {
+    "yeni": {
+     "savunur": {
+      "kabile": "light",
+      "kacFt": 30,
+      "agFt": 30
+     }
+    }
+   }
+  },
+  "cuggul-light-3": {
+   "ozel": {
+    "yeni": {
+     "savunur": {
+      "kabile": "light",
+      "kacFt": 30,
+      "agFt": 30
+     }
+    }
+   }
+  },
+  "cuggul-light-boss": {
+   "ozel": {
+    "yeni": {
+     "savunur": {
+      "kabile": "light",
+      "kacFt": 30,
+      "agFt": 30
+     }
+    }
+   }
   }
  }
 }
