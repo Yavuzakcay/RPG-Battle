@@ -2,6 +2,15 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## KUL-KESIM: Çekirdek Kulu'nun altı jetonu (2026-12-24; yalnız görsel, kural ve kayıt sürümü aynı)
+
+- **Çıktı:** `public/boss/cekirdek-kulu-<azurit|kizil|yesim|altin|ak|mor>.webp` (512 kare), kayıt `data/malek-kul-gorsel.json`, betik `node scripts/malek-kul-kesim.mjs` (kaynak depo dışı `assets-ham/canavar/malek-kul/`), kontak sayfaları `harita/belgeler/malek-kul-kontrol/`.
+- **Ölçek:** iki sayfadaki figürler farklı boydaydı; altısı gövde boyuna (başın tepesi–ayak tabanı; anten, baca, ibre tepeliği hariç) göre eşitlendi, ayak tabanı aynı satırda. Altın daha geniş kaldı.
+- **Temizlik:** figürlerin çevresindeki JPEG halkası için bu sayfalarda daha geniş zemin eşiği (`zeminAyir` isteğe bağlı `esik`; vermeyen betiklerde davranış aynı), pelerin deliği ve hortum arkasındaki macenta yarıklar açıldı, Mor'un gözleri ve kum saati macenta bastırmasından korundu, Ak'ın sağ ayağındaki gri çizgi silindi.
+- **Küçük kopya yok:** canavar jetonlarının küçük kopyası bugün hiç yok (96 px kopya yalnız `characters/kucuk`); savaş ve Dungeondex 512'lik dosyayı kullanıyor, bu altısı da aynı.
+- **Bağlı değil:** galeri testinin "bağlanmamış" beklentisi 16 → 22; MALEK-CAGIRMA bağlayınca düşecek.
+- **Doğrulama:** typecheck, ilgili testler (galeri, boss görselleri, Dungeondex, APK sıkıştırma, `scripts/`), build (486,91 kB / 500). check:harita ve check:ses atlandı (ilgisiz). Tam `npm test` çalıştırılmadı.
+
 ## MALEK-KADEME-AYAR: dinlenmesiz zincirin 4–6. kademesi (2026-12-24; yalnız veri, kural sürümü 181 aynı)
 
 - **İstek (kullanıcı):** 4–6. kademe %50 / 40 / 30; bir ayar turu, tutmayan yazılır; Kara ve 1–3. kademe bozulmaz.
