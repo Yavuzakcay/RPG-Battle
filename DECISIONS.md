@@ -13,6 +13,15 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Savaşa giren nesneler:** öneri nesne gerektiriyorsa (sandık, kitap, anahtar) yalnız öneri seçilince haritaya eklenir.
 - **Zorluk (5. seviye standart parti, 2 Bandit Captain + 4 Bandit):** masumlar savaştan uzaktayken Taverna 12/12, Şehir Meydanı 12/12 parti; masumlar ortadayken 4/12 ve 7/10. Patika ve Kanyon Nehri 10/10. Diğer haritaların zorluğu ölçülmedi.
 - **Doğrulama:** typecheck ve build temiz (ana parça 486,8 kB / 500 kB), ilgili testler geçti. `check:harita` 166/166 (92 v1, 74 v2). Uçtan uca `node scripts/harita-hedef-e2e.mjs` geçti. `check:ses` atlandı (ilgisiz).
+## KUL-KESIM: Çekirdek Kulu'nun altı jetonu (2026-12-24; yalnız görsel, kural ve kayıt sürümü aynı)
+
+- **Çıktı:** `public/boss/cekirdek-kulu-<azurit|kizil|yesim|altin|ak|mor>.webp` (512 kare), kayıt `data/malek-kul-gorsel.json`, betik `node scripts/malek-kul-kesim.mjs` (kaynak depo dışı `assets-ham/canavar/malek-kul/`), kontak sayfaları `harita/belgeler/malek-kul-kontrol/`.
+- **Ölçek:** iki sayfadaki figürler farklı boydaydı; altısı gövde boyuna (başın tepesi–ayak tabanı; anten, baca, ibre tepeliği hariç) göre eşitlendi, ayak tabanı aynı satırda. Altın daha geniş kaldı.
+- **Temizlik:** figürlerin çevresindeki JPEG halkası için bu sayfalarda daha geniş zemin eşiği (`zeminAyir` isteğe bağlı `esik`; vermeyen betiklerde davranış aynı), pelerin deliği ve hortum arkasındaki macenta yarıklar açıldı, Mor'un gözleri ve kum saati macenta bastırmasından korundu, Ak'ın sağ ayağındaki gri çizgi silindi.
+- **Küçük kopya yok:** canavar jetonlarının küçük kopyası bugün hiç yok (96 px kopya yalnız `characters/kucuk`); savaş ve Dungeondex 512'lik dosyayı kullanıyor, bu altısı da aynı.
+- **Bağlı değil:** galeri testinin "bağlanmamış" beklentisi 16 → 22; MALEK-CAGIRMA bağlayınca düşecek.
+- **Doğrulama:** typecheck, ilgili testler (galeri, boss görselleri, Dungeondex, APK sıkıştırma, `scripts/`), build (486,91 kB / 500). check:harita ve check:ses atlandı (ilgisiz). Tam `npm test` çalıştırılmadı.
+
 ## MALEK-KADEME-AYAR: dinlenmesiz zincirin 4–6. kademesi (2026-12-24; yalnız veri, kural sürümü 181 aynı)
 
 - **İstek (kullanıcı):** 4–6. kademe %50 / 40 / 30; bir ayar turu, tutmayan yazılır; Kara ve 1–3. kademe bozulmaz.
