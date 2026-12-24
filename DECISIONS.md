@@ -25,6 +25,7 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Ekran okuyucu:** harita tek resim sayıldığından içindeki adlar okunmuyordu; görünen nesneler artık ayrı bir gizli listede adı ve durumuyla, iki dilde. Bulunmamış gizli nesne ve sisteki nesne listede de yok.
 - **v1 haritalar** aynen.
 - **Doğrulama:** typecheck; ilgili 85 test dosyasında 1282 test, `birlesik` ile eşitlendikten sonra 10 dosyada 179 test yeniden; build, ana parça 494,79 kB / 500 (değişmedi); check:harita ilk turda 173/173 (v1 92, v2 81; v1 Buz Tapınağı gündüz zaman aşımına uğradı, tek başına yinelenince geçti), taşınan beş haritada 8/8; aktarıcının tür denetimi ve kuru paketi. 21 haritanın önce/sonra görüntülerine ve telefon ekranına bakıldı. check:ses atlandı (ilgisiz).
+
 ## MALEK-SECICI: Kara Malek Krateri boss sırasıyla (2026-12-24; yalnız arayüz, kural sürümü ve kayıt sürümü aynı)
 
 - **Sıra (kullanıcı kararı):** harita seçicide bölgenin kartları `data/boss-kademe.json` `zincirler.malek.sira` sırasıyla dizilir (`src/app/bossSirasi.ts`); ikinci liste yok, zincirin sırası değişirse kartlar da değişir. Bölgeye dokununca ilk boss'un haritası (Neon Arena) seçili gelir. Öteki bölgelerin sırası aynı.
