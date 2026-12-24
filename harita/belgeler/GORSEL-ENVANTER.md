@@ -18,15 +18,15 @@
 | Eldritch Invocation | 28 | 0 | 0 | 28 | yedek 28 |
 | Metamagic | 10 | 0 | 0 | 10 | yedek 10 |
 | Feat | 17 | 0 | 0 | 17 | yedek 17 |
-| Geçmiş | 14 | 0 | 0 | 14 | yedek 14 |
+| Geçmiş | 18 | 0 | 0 | 18 | yedek 18 |
 | Durum | 15 | 15 | 0 | 0 | efekt 8, ikon 7 |
 | Yüzey | 9 | 9 | 0 | 0 | efekt 9 |
 | Harita nesnesi | 34 | 34 | 0 | 0 | efekt 34 |
 | Büyü alanı (savaşta) | 36 | 36 | 0 | 0 | efekt 36 |
 | Zar teması | 80 | 80 | 0 | 0 | ikon 80 |
-| **Toplam** | **2157** | **1965** | **15** | **177** | |
+| **Toplam** | **2161** | **1965** | **15** | **181** | |
 
-Dungeondex denetimi: Dungeondex'in 1990 kaydının hepsi eşlemede, her `ref` çözülüyor (public/ dosyası ya da `yedekler` anahtarı): sorun 0. CSV 116 satır.
+Dungeondex denetimi: Dungeondex'in 1994 kaydının hepsi eşlemede, her `ref` çözülüyor (public/ dosyası ya da `yedekler` anahtarı): sorun 0. CSV 116 satır.
 
 ## Eksik ve düzeltilecek
 
@@ -44,7 +44,7 @@ Büyükten küçüğe (kayıt sayısı × oyuncunun gördüğü yer). Görsel ek
 | 8 | Mobil okunabilirlik | — | 390×844 dikeyde jeton ≈ 21 px, rozet ≈ 7 px (bkz. f) | Kod/tasarım: dar ekranda yakınlaştırma ya da rozet ölçeği (bu görevde değiştirilmedi) |
 | 9 | Yüzey `warning` | 1 | Çığ uyarı yüzeyi renkli altıgen | Gemini: `yuzey-warning-1` |
 
-**Kayda özel resim GEREKMEYENLER** (ortak çerçeve + kategori glifi yeterli; CSV'ye girmez): feat 17, geçmiş 14, Eldritch Invocation 28, Metamagic 10, sınıf özelliği satırı 185 (bkz. g). Bilinçli "orijinal" alt soy görünümleri de eksik sayılmaz.
+**Kayda özel resim GEREKMEYENLER** (ortak çerçeve + kategori glifi yeterli; CSV'ye girmez): feat 17, geçmiş 18, Eldritch Invocation 28, Metamagic 10, sınıf özelliği satırı 185 (bkz. g). Bilinçli "orijinal" alt soy görünümleri de eksik sayılmaz.
 
 **Bu görevde kodla çözülen:** `data/dungeondex-gorsel-esleme.json` `yedekler` tablosu (eşya türü, büyü okulu, feat kategorisi, geçmiş, Invocation, Metamagic, eylem türü, hasar türü, nesne, alan, zar: tek kaynak, galeri ve vitrin aynı glifi çizer) ve `nadirlikRenkleri` (oluşturucunun kenar şeridiyle aynı). Oyun ekranlarında eşleme/efekt/boyut kodu değişmedi: aşağıda yanlış eşleşmiş efekt bulunmadı (ödünç renkler bilinçli), boyut oranı ve rozet ölçeği tasarım kararı (öneri f).
 
@@ -1143,7 +1143,7 @@ Efekt kalabalığı: ekranda en çok 12 animasyonlu efekt + 8 durum döngüsü, 
 | Feat | 17 (Origin 4, General 2, Fighting Style 4, Epic Boon 7) | yok | oluşturucu (köken/ASI adımı), kâğıt, Dungeondex | çerçeve + kategori glifi (`feat-origin/general/fighting-style/epic-boon`) | 0 |
 | Eldritch Invocation | 28 | yok | oluşturucu (Warlock), kâğıt, Dungeondex | çerçeve + `invocation` glifi | 0 |
 | Metamagic | 10 | yok | oluşturucu (Sorcerer), savaş büyü seçicisi, Dungeondex | çerçeve + `metamagic` glifi | 0 |
-| Geçmiş | 14 | yok | oluşturucu "Karakter"/hikâye adımı, Dungeondex | çerçeve + `gecmis` glifi (vitrin için isteğe bağlı sahne resmi: 14) | 0 (isteğe bağlı 14) |
+| Geçmiş | 18 | yok | oluşturucu "Karakter"/hikâye adımı, Dungeondex | çerçeve + `gecmis` glifi (vitrin için isteğe bağlı sahne resmi: 18) | 0 (isteğe bağlı 18) |
 | Büyü okulu | 8 (Abjuration, Conjuration, Divination, Enchantment, Evocation, Illusion, Necromancy, Transmutation) | yok | Dungeondex büyü kartı başlığı ve süzgeci | çerçeve + okul glifi (`okul-*`); büyü kartının yedeği de bu | 0 |
 | Hasar türü | 13 | 4 emoji yalnız hasar sayısında (ateş 🔥, zehir ☠, soğuk ❄, asit 💧: `damageFloats.ts` `FLOAT_ICON`) | savaş hasar sayıları, günlük, Dungeondex olgu satırı | çerçeve + hasar glifi (`hasar-*`, 13) | 0 |
 

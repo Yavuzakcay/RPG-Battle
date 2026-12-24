@@ -36,7 +36,7 @@ describe('geçmiş verisi', () => {
   it('yeni karakter bir geçmişle başlar; Karakter adımında dört kart ve ne verdiği', () => {
     expect(newCharacter('x').sheet.backgroundId).toBe('soldier');
     const m = html({ ...newCharacter('x'), sheet: { ...newCharacter('x').sheet, name: 'Bor' } }, 'character');
-    for (const n of ['Mürit', 'Suçlu', 'Bilge', 'Asker']) expect(m).toContain(n);
+    for (const n of ['Mürit', 'Suçlu', 'Âlim', 'Asker']) expect(m).toContain(n);
     expect(m).toMatch(/aria-checked="true" class="pick-card background-card on"><b>Asker/);
     expect(m).toContain('Savage Attacker ile turda bir kez');
     // SD3: kartlarda alet satırı yok (yalnızca bilgi); geçmiş "Geçmiş" katlı bölümünde.
@@ -145,7 +145,7 @@ describe('kayıt sürümü', () => {
 });
 
 describe('duman testi', () => {
-  it('12 sınıf × 14 geçmiş: Karakter, Puanlar, Beceriler, İlerleme adımları çizilir, savaşçı oluşur', () => {
+  it('12 sınıf × 18 geçmiş: Karakter, Puanlar, Beceriler, İlerleme adımları çizilir, savaşçı oluşur', () => {
     const failed: string[] = [];
     let n = 0;
     for (const k of classes) for (const bg of backgrounds) {
@@ -168,8 +168,8 @@ describe('duman testi', () => {
       }
       n++;
     }
-    // 12 sınıf × 14 geçmiş (Kuyruk 42: 12; GECMIS-GUNCELLE: + Korsan; GECMIS-YETIM: + Yetim).
-    expect(n).toBe(168);
+    // 12 sınıf × 18 geçmiş (Kuyruk 42: 12; GECMIS-GUNCELLE: + Korsan; GECMIS-YETIM: + Yetim; GECMIS-SON: + 4).
+    expect(n).toBe(216);
     expect(failed).toEqual([]);
   });
 });
