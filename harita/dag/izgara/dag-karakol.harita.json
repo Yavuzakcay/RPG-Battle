@@ -96,5 +96,23 @@
   {"id":"kol","kind":"lever","at":[19,8]},
   {"id":"balista","kind":"ballista","at":[19,7]}
  ],
+ "oneriHedef": {
+  "ad": {"tr":"Karakolu düşür","en":"Bring down the outpost"},
+  "mode": "any",
+  "list": [
+   {
+    "id": "karakol",
+    "kind": "veya",
+    "options": [
+     [
+      {"id":"balistayi-kir","kind":"destroy","objectId":"balista"}
+     ],
+     [
+      {"id":"avlu","kind":"reach","who":"any","hexes":[[8,7],[8,9],[10,8],[10,10],[6,10],[8,8],[9,8],[9,10],[6,9],[7,10]]}
+     ]
+    ]
+   }
+  ]
+ },
  "izgara": 2
 }

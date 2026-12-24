@@ -513,5 +513,12 @@
         3
       ]
     }
-  ]
+  ],
+  "oneriHedef": {
+    "ad": {"tr": "Karakolu düşür", "en": "Bring down the outpost"},
+    "mode": "any",
+    "list": [
+      {"id": "karakol", "kind": "veya", "options": [[{"id": "balistayi-kir", "kind": "destroy", "objectId": "balista"}], [{"id": "avlu", "kind": "reach", "who": "any", "hexes": [[5, 5], [5, 6], [6, 5], [6, 6], [4, 6]]}]]}
+    ]
+  }
 }

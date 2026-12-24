@@ -78,5 +78,8 @@
     { "ad": "kuzey-kapisi", "hedef": null, "poligon": [[1135, 150], [1480, 150], [1480, 235], [1135, 235]] },
     { "ad": "guney-yolu-bati", "hedef": "meydan", "poligon": [[760, 1600], [1120, 1600], [1120, 1664], [700, 1664]] },
     { "ad": "guney-yolu-dogu", "hedef": "meydan", "poligon": [[1420, 1600], [1900, 1600], [1900, 1664], [1400, 1664]] }
+  ],
+  "yerler": [
+    {"yol": "oneriHedef.nesneler[0].at", "noktalar": [[2075, 1043]]}
   ]
 }

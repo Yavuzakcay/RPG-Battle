@@ -8,6 +8,30 @@ import { trAciklama } from '../data';
 const OBJ_TR: Record<string, string> = { oilBarrel: 'yağ fıçısı', powderKeg: 'barut fıçısı', chest: 'sandık', table: 'masa', door: 'kapı', brazier: 'mangal' };
 
 export const TR_EXTRA = {
+  /** Görev AKIN: savaş zinciri ekranı. Ana menü satırları `home`'da. */
+  akin: {
+    title: 'Akın', intro: 'Art arda savaşlar, sonunda boss. Can, büyü hakkı ve ölüm savaştan savaşa taşınır.',
+    party: 'Parti', mine: 'Karakterlerim', ready: 'Hazır parti', readyNote: 'Koşu sonunda eşya yalnız kendi karakterlerine verilir; hazır partiyle verilmez.',
+    noMine: 'Aktif karakterin yok: hazır partiyle oynarsın.', level: 'Seviye', count: (n: number, max: number) => `${n}/${max}`,
+    difficulty: 'Zorluk', length: 'Uzunluk', battles: (n: number) => `${n} savaş`,
+    rules: (kisa: number, uzun: number) => `Koşu boyunca ${kisa} kısa, ${uzun} uzun dinlenme. Karakterlerinin dinlenmiş kopyası oynar: buradaki ölüm ve kayıp asıl karaktere yazılmaz.`,
+    best: (n: number, all: number) => `En iyi: ${n}/${all}`, noBest: 'Henüz oynanmadı', bestTitle: 'En iyi dereceler (bu cihazda)',
+    start: 'Başla', pickOne: 'En az bir karakter seç.', broken: 'Koşu kaydı açılamadı.', clear: 'Kaydı sil',
+    track: 'Koşunun savaşları', stop: (n: number, all: number) => `${n}/${all}. savaş`, boss: 'Boss',
+    fight: 'Savaşa başla', back: 'Savaşa dön', next: 'Sonraki savaş', nextBoss: 'Boss savaşı', prizeFirst: 'Önce ödülünü seç.',
+    won: (n: number) => `${n}. savaş kazanıldı`, prizes: 'Bir ödül seç', prizeKind: { esya: 'Eşya', iksir: 'İksir', kisa: 'Dinlenme', diriltme: 'Diriltme' },
+    prizeRest: 'Ek kısa dinlenme', prizeRestDesc: 'Koşuda bir kısa dinlenme hakkı daha.', prizeRevive: 'Diriltme', prizeReviveDesc: 'Seçtiğin ölü 1 HP ile döner.',
+    toWhom: 'Kime?', reviveWho: 'Kim dönsün?', take: 'Al',
+    partyTitle: 'Parti', dead: 'ölü', down: 'baygın', hp: (n: number, max: number) => `${n}/${max} HP`, slots: (s: string) => `Büyü hakkı ${s}`, pact: (n: number) => `Pact ${n}`,
+    drink: (ad: string) => `${ad} iç`, revive: (caster: string, spell: string, slot: number) => `${caster}: ${spell} ile dirilt (${slot}. seviye hak)`,
+    shortRest: (n: number) => `Kısa dinlen (${n} hak)`, longRest: (n: number) => `Uzun dinlen (${n} hak)`,
+    abandon: 'Koşuyu bırak', abandonAsk: 'Koşu bitsin mi? Eşya kazanılmaz.', abandonYes: 'Evet, bırak',
+    complete: 'Akın tamamlandı!', fallen: 'Parti düştü', result: (n: number, all: number) => `${n}/${all} savaş kazanıldı`, record: 'Yeni en iyi derece',
+    die: (ad: string) => `Yeni zar açıldı: ${ad}`,
+    keep: 'Bir eşyayı karakterine ver', keepNote: 'Yalnız biri kalır; seçmeden yeni koşu başlatırsan hepsi gider.', keepNone: 'Bu eşyayı alabilecek karakterin yok.',
+    keepRoom: 'Bir odanın üyesi olan karaktere eşya yazılmaz.', kept: (kim: string, ad: string) => `${kim}, ${ad} eşyasını aldı.`,
+    again: 'Yeni koşu',
+  },
   // TEMIZLIK-DND F2: ana parçadan taşındı (ilk çizimden önce `loadTrExtra` ile yüklenir; davranış aynı).
   builder: {
     editing: (name: string) => `${name} düzenleniyor`, newTitle: 'Yeni karakter',
@@ -283,6 +307,7 @@ export const TR_EXTRA = {
   /** Görev SD4: oluşturucu sorun metinleri (`characterIssues` ve yardımcıları; eskiden kural modüllerinde gömülü Türkçe). */
   // TEMIZLIK-DND F2: ana parçadan taşındı (ilk çizimden önce `loadTrExtra` ile yüklenir; davranış aynı).
   gm: {
+    oneriHedef: { label: 'Bu haritanın hedefi', off: 'Kapalıyken hedef bütün düşmanları yenmek.', on: 'Bütün düşmanlar yenilirse savaş yine kazanılır. Yeniden dokununca kalkar.' },
     /** Görev K13B: ev kuralları listesi (kurulum). */
     mapRules: {
       title: (on: number, n: number) => `Harita mekanikleri (${on}/${n} açık)`,

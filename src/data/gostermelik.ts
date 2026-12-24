@@ -21,6 +21,7 @@ import { allRiders } from '../battle/riders';
 import { a2Of, riderHandled } from '../battle/ridersA2';
 import { mechanicsAt } from '../battle/spellVersion';
 import { CURRENT_RULES } from '../battle/ruleVersion';
+import { itemHasMechanic } from '../rules/itemWorks';
 import type { MasteryId } from './types';
 
 export type GDurum = 'yok' | 'kismi' | 'hikaye' | 'savas-disi';
@@ -41,12 +42,6 @@ export interface GKayit {
 const GM = (siniflandirma as unknown as { gm: Record<string, string> }).gm;
 /** Kodla çalışan eşyalar (ör. Poisoner's Kit: Cunning Strike Poison seçeneği; `esya-siniflandirma.json` `kod`). */
 const KOD = (siniflandirma as unknown as { kod?: Record<string, string> }).kod ?? {};
-
-/** Eşyanın veride mekaniği var mı (Dungeondex prospektüsünün ölçütü, `prospektus/esya.ts`). */
-export function itemHasMechanic(it: Item): boolean {
-  const e = it.effects ?? {};
-  return Object.keys(e).length > 0 || !!(it.use || it.spells?.length || it.bonus || it.onHit || it.attack || it.paket || (it.passive && Object.keys(it.passive).length));
-}
 
 /** Bütün kayıtlar (yalnız göstermelik + kısmi + hikâye/savaş dışı; tam çalışanlar listelenmez). */
 export function gostermelikEnvanter(): GKayit[] {

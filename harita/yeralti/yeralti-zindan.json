@@ -540,5 +540,14 @@
       "effects": []
     }
   ],
-  "notes": "Dar salon 3-4 altıgen genişliğinde. Nişler (4,1 12,1) ve hücre kapısı (8,6): pusu noktaları. Duvar # dışı oynanmaz."
+  "notes": "Dar salon 3-4 altıgen genişliğinde. Nişler (4,1 12,1) ve hücre kapısı (8,6): pusu noktaları. Duvar # dışı oynanmaz.",
+  "oneriHedef": {
+    "ad": {"tr": "Zindandaki büyü kitabı", "en": "The spellbook in the dungeon"},
+    "list": [
+      {"id": "kitap", "kind": "retrieve", "objectId": "zindan-kitabi", "hexes": [[1, 4], [2, 4], [2, 3]]}
+    ],
+    "nesneler": [
+      {"id": "zindan-kitabi", "kind": "spellbook", "at": [13, 6]}
+    ]
+  }
 }
