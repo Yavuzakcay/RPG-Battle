@@ -2,6 +2,19 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## YZ-ARKA-PLAN: yapay zekâ kararı arka planda (2026-12-24; kararlar birebir aynı, kural sürümü ve kayıt sürümü 44 değişmedi)
+
+- **Neden:** Kızıl ve Ak'ın kararı karar değişmeden sınıra inmedi (YZ-HIZ). Kullanıcı kararı: süre kısalmasa da ekran donmasın.
+- **Ne yapıldı:** karar bir arka plan işçisinde (Web Worker, `src/ui/yzIsci.ts`) hesaplanır. Savaş ekranı durumun kopyasını yollar, işçi aynı motorla komutu seçer; zarlar ve sonuç yine savaş ekranında. "Düşmanı oynat", çağrı ve yoldaş turu, bağlantısı kopan oyuncunun turu bu yoldan.
+- **Önceden hesap:** sıra düşmana geçince ilk karar hemen istenir. Önceki turun zar animasyonu sürerken ya da Game Master düğmeye basmadan hazırlanır.
+- **Bu arada:** düğmede "Düşman düşünüyor…" yazar, harita ve menüler çalışır. Game Master o sırada durumu değiştirirse yarım tur bırakılır, yeni durumdan yeniden düşünülür. Uzak oyuncunun komutu eskisi gibi tur bitince işlenir.
+- **Yedek yol:** işçi kurulamazsa, hata verirse ya da 30 saniyede cevap vermezse karar eskisi gibi sayfada hesaplanır. Kapatma anahtarı `data/yapay-zeka.json` `arkaPlan.acik`.
+- **Kararların aynılığı:** karar durumdan başka bir şeye bakmaz ve zar kullanmaz. Gerçek tarayıcıda Kızıl, Ak ve Altın'ın ilk üç turunda işçinin verdiği 38 karar Node'da yeniden hesaplananla birebir aynı; `src/ui/yzArkaPlan.test.ts` tur, zar ve olayların eski yolla aynı olduğunu denetler.
+- **Donma** (derlenmiş uygulama, bu makine; telefonda ölçülmedi): bir düşman turunda ekranın en uzun kesintisi Kızıl'da 391–522 → 74–109 ms, Ak'ta 268–400 → 29–136 ms, Altın'da 323–391 → 93–116 ms. Turun toplamı kısalmadı, 26–483 ms uzadı (durumun kopyalanması ve gidip gelmesi).
+- **⚠ Bedel:** savaş ekranı ilk açılınca işçi motoru ve veriyi bir kez daha indirir: sıkıştırılmış ≈1,2 MB, sonra tarayıcı önbelleğinde. Derlemenin toplam JS'i 11,4 → 17,2 MB. Ana parça 487,03 kB / 500.
+- **Kapsam dışı:** oyuncunun kendi cihazında yapay zekâya bıraktığı çağrı/yoldaş turu (`uzakTurAdimi`) hâlâ o cihazın sayfasında karar verir.
+- **Doğrulama:** typecheck; ilgili testler (`src/ui`, `src/screens`, `src/room`, `src/app`, `src/data`, `src/content`: 252 dosya, 1918 test) yeşil; build; check:harita 166/166; tarayıcı denetimi `scripts/yz-arka-plan-e2e.ts` temiz; APK derlemesinde işçi parçası yerinde. check:ses atlandı (ilgisiz).
+
 ## YZ-HIZ: yapay zekâ karar süresi (2026-12-24; kararlar birebir aynı, kural sürümü (181) ve kayıt sürümü (44) değişmedi)
 
 - **Sonuç (180'de ölçüldü):** yedi Mahşer bossu (Cebin, Atalet, Armağan, Mahir, Haris, Candan, Hodbin) ve Kara Malek sınırda (telefon tahmini ortalama 250, en uzun 1500 ms). Altın'ın ortalaması sınırda (196), tek en uzun kararı üstünde (1687). **Kızıl (548 / 3409) ve Ak (361 / 2164) sınırın üstünde kaldı ⚠.** Derlenmiş paket, ısıtmalı; önce/sonra tablosu `harita/belgeler/DENGE.md` YZ-HIZ.
