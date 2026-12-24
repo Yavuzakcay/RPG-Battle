@@ -45,7 +45,7 @@ import { b94On } from './b94Surum';
 import { gap64 } from './adjacency';
 import { hiddenTo } from './k74Surum';
 import { saveVs } from './te99Surum';
-import { tepki182On } from './tepki182Surum';
+import { tepki183On } from './tepki183Surum';
 // Görev KALE-DONGU-DUZELT: kanca kayıtları yaprak modülde (`reactionHooks.ts`); eski içe aktarmalar için yeniden dışa aktarılır.
 import { korumaliVurus } from './korumaVurus';
 import { afterHooks, allyHitHooks, castHooks, hookSlots, targetHooks } from './reactionHooks';
@@ -682,8 +682,8 @@ export function targetedReactions(state: BattleState, attacker: Combatant, targe
 export function damagedReactions(state: BattleState, victimId: string, sourceId: string, rng: Rng): BattleEvent[] {
   const v = state.combatants[victimId];
   const src = state.combatants[sourceId];
-  // Görev BAGISIK-TEPKI (182+): büyü seviyesine bağışık yaratık bu büyüden hasar almadı (hasarı komut sonunda düşer): tepki yok.
-  const seviye = src && tepki182On(state) ? buyuSeviyesi(src.id) : null;
+  // Görev BAGISIK-TEPKI (183+): büyü seviyesine bağışık yaratık bu büyüden hasar almadı (hasarı komut sonunda düşer): tepki yok.
+  const seviye = src && tepki183On(state) ? buyuSeviyesi(src.id) : null;
   if (seviye !== null && spellImmuneTo(state, v, src?.side, seviye)) return [];
   // Kuyruk 19 (srdK19): Giant Octopus Ink Cloud (hasar alınca; `monsterAbilities.ts` kaydeder).
   if (hookSlots.ink && v && v.hp > 0 && globalRule(state, 'srdK19')) {

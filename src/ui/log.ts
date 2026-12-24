@@ -520,6 +520,10 @@ export function describeEvent(event: BattleEvent, state: BattleState): string {
       return L.zoneSpotted(event.by.map(n).join(', '));
     case 'retreated':
       return L.retreated(event.ids.map(n).join(', '), event.label);
+    case 'surrendered':
+      return L.surrendered(event.ids.map(n).join(', '));
+    case 'surrender_fate':
+      return L.surrenderFate[event.choice];
     case 'possessed':
       return L.possessed(n(event.hostId), n(event.possessorId));
     case 'possession_ended':

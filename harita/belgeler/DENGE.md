@@ -2,17 +2,55 @@
 
 5. seviye 5 kişilik parti (Bor, Mira, Tavi, Sela, Kael), her senaryo 200 savaş, tohum 1–200, iki taraf da yapay zekâ ile. Komut: `npm run sim -- 200`. Hedef: parti galibiyeti %60–80. Canavar sayıları ve değerleri değiştirilmedi.
 
-## Not: BAGISIK-TEPKI (2026-12-24, kural sürümü 182) — Kara Malek'in gücü pratikte aynı
+## Not: BAGISIK-TEPKI (2026-12-24, kural sürümü 183; ölçüm 182 numarasıyla, #244 girmeden) — Kara Malek'in gücü pratikte aynı
 
-Kara Malek, taze parti (`boss-hedef-buyulu`), aynı 180 tohum, 181 ↔ 182. Taze parti ölçümü yalnız karşılaştırma içindir; Kara'nın hedefi dinlenmiş partiye karşı ölçülür (YZ-DUVAR-ZAMAN). Komut: `npx vite-node src/sim/kademeZincir.ts -- 180 --kip tek --hal malek-kara`.
+Kara Malek, taze parti (`boss-hedef-buyulu`), aynı 180 tohum, kuralsız (181) ↔ kurallı. Taze parti ölçümü yalnız karşılaştırma içindir; Kara'nın hedefi dinlenmiş partiye karşı ölçülür (YZ-DUVAR-ZAMAN). Komut: `npx vite-node src/sim/kademeZincir.ts -- 180 --kip tek --hal malek-kara`.
 
-| | 181 | 182 |
+| | önce | sonra |
 |---|---:|---:|
 | Parti kazandı | 57 (%32) | 60 (%33) |
 | Ortalama tur | 16,3 | 16,1 |
 | Kara'nın kalan canı | 165 | 156 |
 
 54 savaş farklı oynandı; sonuç 11'inde değişti (7 parti lehine, 4 aleyhine).
+
+## Not: AKIN (2026-12-24, kural sürümü 180) — tek ayar turu; dört satır hedefe yakın, 5. seviye Normal zor ⚠, 9. seviye Kolay kolay ⚠
+
+Akın koşusunu bitirme oranı: 4 kişilik `a2-klasik` partisi, satır başına 50 koşu (tohum 1–50), iki taraf da yapay zekâ. Hedef Kolay ≈%70, Normal ≈%45, Zor ≈%20.
+Bir savaş 40 turda bitmezse koşu kayıp sayılır (oyunda böyle bir sınır yok). 50 koşuda standart hata yaklaşık ±7 puan.
+
+| Seviye | Savaş | Zorluk | Hedef % | Önce | **Sonra (veride)** | Ort. kazanılan savaş | Ölüm / koşu | Boss'ta kayıp | Tur sınırı |
+|---:|---:|---|---:|---:|---|---:|---:|---:|---:|
+| 5 | 5 | Kolay | 70 | %70 | **%70** hedefte | 4,6 | 0,16 | 12 | 1 |
+| 5 | 5 | Normal | 45 | %26 | **%26** ⚠ zor | 3,8 | 0,32 | 24 | 3 |
+| 5 | 5 | Zor | 20 | %16 | **%20** hedefte | 3,2 | 0,36 | 16 | 3 |
+| 9 | 5 | Kolay | 70 | %6 | **%90** ⚠ kolay | 4,8 | 0,18 | 1 | 1 |
+| 9 | 5 | Normal | 45 | %0 | **%56** biraz kolay | 4,1 | 0,32 | 9 | 3 |
+| 9 | 5 | Zor | 20 | %0 | **%26** yakın | 3,2 | 0,28 | 11 | 3 |
+| 5 | 7 | Kolay | 70 | – | **%68** hedefte | 6,5 | 0,40 | 9 | 0 |
+| 5 | 7 | Normal | 45 | – | **%36** biraz zor | 5,1 | 0,68 | 6 | 3 |
+| 5 | 7 | Zor | 20 | – | **%6** ⚠ zor | 4,3 | 0,40 | 14 | 5 |
+
+- **Ayar (yalnız düşman bütçesi, `data/akin.json`):** Normal 0,6 / 1,1 / 1,5 → 0,55 / 1,0 / 1,35; Zor 0,8 / 1,4 / 1,9 → 0,75 / 1,3 / 1,75 (ilk durak / boss'tan önceki durak / boss; Moderate bütçesinin katı). Kolay aynı.
+  9. seviyede bütçe çarpanı 1,3 → 0,68: bölge üretecinin seviye çarpanı tek savaş içindi, zincirde fazla ağırdı. 7 savaşlık koşuda çarpan 0,9.
+- **Öneri (uygulanmadı, ayar hakkı bitti):** 5. seviye Normal'de boss'a gelenlerin çoğu orada düştü (24 kayıp, 13 bitiren): boss katı 1,35 → 1,2. 9. seviye çarpanı 0,68 → 0,75.
+- **Ölçülmeyen:** 5 ve 9 dışındaki seviyeler (arası doğrusal, 13 ve üstü tahmin), 9. seviyede 7 savaş, 4'ten az ya da çok üye. Simülasyonda binici, yoldaş ve oyuncu kararı yok.
+- Tur sınırına takılan savaşların çoğunda yenilenen Troll ya da Oni vardı.
+- Komut: `npm run sim:akin -- 50` ve `npm run sim:akin -- 50 --seviye 5 --uzunluk 7`.
+
+## Not: MALEK-KADEME-AYAR (2026-12-24, kural sürümü 181) — dinlenmesiz zincirde 4. kademe hedefte, 5. ve 6. hedefin altında ⚠
+
+Yalnız `data/boss-kademe.json` `malek-dinlenmesiz`: efsanevi hasar çarpanı 4. kademede 0,1 → 1, 5. kademede 0,1 → 0,3. Parti `boss-hedef-buyulu`, Çöl gündüz, Normal, 100 zincir. Ayrıntı `KARA-MALEK-KAGIT.md` bölüm 4.
+
+| Birikimli % | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|---|
+| Hedef | 90 | 80 | 70 | 50 | 40 | 30 |
+| Önce (176) | 100 | 100 | 98 | 89 | 71 | 53 |
+| Şimdi (181) | 100 | 100 | 98 | **50** | **30** ⚠ | **22** ⚠ |
+
+- **Tutmayan:** 5. kademe hedefin 10, 6. kademe 8 puan altında. 5'e varan 50 partinin 30'u kazandı (%60; gereken %80, denemede %75 görünüyordu). 6. kademenin açığı 5'ten geliyor. Tek ayar turu istendiği için yeniden ayarlanmadı.
+- **Kara Malek:** 108 savaşta **%24** (önce %17; hedef 20, kabul 15–25). Ayarı aynı; Kara'ya daha çok dört kişilik parti varıyor. Altıyı geçen yalnız 22 parti olduğu için bu sayı daha belirsiz.
+- 1–3. kademe değişmedi.
 
 ## Not: CUGGUL-KAYIT (2026-12-24, kural sürümü 181) — yetişkin ve ulu Cugguller 100'er savaş, ayar yapılmadı
 

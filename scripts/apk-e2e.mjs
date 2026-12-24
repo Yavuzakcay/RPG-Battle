@@ -5,6 +5,7 @@
  *  2. Ayarlar ▸ Geliştirici'de Serüven/Yolculuk anahtarları ve görsel galeri düğmesi yok.
  *  3. `#dunya` ve `#galeri` adresleri giriş ekranını açar (Dünya haritası, galeri yok).
  *  4. Dungeondex açılır; karakter sihirbazı (Yeni karakter) açılır.
+ *     Görev AKIN: Akın kartı var, tek dokunuşla savaş açılır.
  *  5. Oda kur → Game Master kurulumu → savaş başlar (sahne çizilir); oda çevrimiçi açılır, ikinci sekme katılır (lobi).
  *  6. Görev APK-BOYUT: menü ve savaş sonu videolarının mp4'ü sunulur, webm yedeği pakette yok; görsellere 404 yok.
  * Bütün akışta sayfa hatası, 404 ya da hariç tutulan yola (data/apk-haric.json) istek olursa başarısız.
@@ -94,6 +95,14 @@ try {
   await p.click('[data-testid="dex-cat-canavar"], [data-testid^="dex-cat-"] >> nth=0');
   await p.waitForSelector('.dex-row', { state: 'attached' });
   adim('Dungeondex açıldı');
+
+  // Görev AKIN: savaş zinciri APK'da açık (SERUVEN_AVAILABLE'a bağlı değil); savaş görselleri de pakette (404 sayılır).
+  await p.goto(url);
+  await p.click('[data-testid="home-akin"]');
+  await p.click('[data-testid="akin-basla"]:not([disabled])');
+  await p.waitForSelector('[data-testid="battle-stage"]');
+  await p.waitForSelector('.strip-item.now');
+  adim('Akın: tek dokunuşla savaş açıldı');
 
   // Videolar: APK'da yalnız mp4 (apk-sikistir `sil` webm yedeğini çıkarır; <source> sırasında mp4 önce, Android WebView H.264
   // oynatır). Playwright'ın Chromium'u H.264 oynatamaz: oynatma değil, mp4'ün sunulduğu ve webm'in pakette olmadığı denetlenir.

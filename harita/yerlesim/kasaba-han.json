@@ -196,5 +196,11 @@
  ],
  "notes": {
   "tasarim": "Han binası, ev, ahır ve sağdaki ambar geçilmez; çit (g, zorlu) güneyi kapatır, kapı (9,9) çıkış. Kuyu geçilmez; araba, yalak, varil ve sandıklar siper."
+ },
+ "oneriHedef": {
+  "ad": {"tr": "Hanı savun", "en": "Defend the inn"},
+  "list": [
+   {"id": "dayan", "kind": "survive", "rounds": 6}
+  ]
  }
 }

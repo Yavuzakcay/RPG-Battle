@@ -1,0 +1,14 @@
+/* Görev ILK-SAVAS: eğitim şeridi. Kart tıklamayı geçirir (altındaki altıgen çalışır), yalnız düğmeleri dokunulur. */
+.egitim { position: fixed; left: 50%; bottom: 48px; transform: translateX(-50%); z-index: 30; display: flex; align-items: center; gap: 12px;
+  width: max-content; max-width: min(94vw, 620px); box-sizing: border-box; padding: 8px 10px 8px 14px; border-radius: 16px; color: #fff; background: rgba(15, 20, 26, 0.94);
+  border: 1px solid rgba(255, 212, 0, 0.55); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45); pointer-events: none; }
+.egitim p { margin: 0; font-size: 15px; line-height: 1.35; min-width: 0; }
+.egitim button { pointer-events: auto; flex: none; min-height: 44px; min-width: 60px; padding: 0 12px; }
+.egitim button.ghost { color: #e6eef3; background: transparent; border: 1px solid rgba(255, 255, 255, 0.35); }
+.egitim-noktalar { display: grid; grid-template-columns: repeat(3, 8px); gap: 4px; margin: 0; padding: 0; list-style: none; flex: none; }
+.egitim-noktalar li { width: 8px; height: 8px; border-radius: 50%; background: rgba(255, 255, 255, 0.28); }
+.egitim-noktalar li.tamam { background: #7fd38a; }
+.egitim-noktalar li.simdi { background: #ffd400; }
+.mb-screen.portrait .egitim { bottom: auto; top: calc(54px + env(safe-area-inset-top, 0px)); width: calc(100vw - 12px); max-width: none; }
+.mb-screen.portrait .egitim p { flex: 1 1 auto; font-size: 14px; }
+@keyframes egitim-parla { from { filter: brightness(1); } to { filter: brightness(1.55) drop-shadow(0 0 6px #ffd400); } }

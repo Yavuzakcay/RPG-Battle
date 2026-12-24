@@ -48,13 +48,13 @@ import { RoomRules } from '../ui/settings/RoomRules';
 import { Fold } from '../ui/settings/SegRow';
 import { MapRulesPanel } from '../ui/gm/MapRulesPanel';
 import type { RuleParams } from '../battle/ruleControl';
-import { GoalsPanel } from '../ui/gm/GoalsPanel';
+import { GoalsPanel, OneriHedef } from '../ui/gm/GoalsPanel';
 import { HazirKarsilasma } from '../ui/gm/HazirKarsilasma';
 import { GroupsPanel, type GroupChoice } from '../ui/gm/GroupsPanel';
 import { goalsFromData } from '../battle/goals';
 import { SEFERLER } from '../journey/sefer';
 import { presetObjects } from '../battle/objects';
-import { draftFromGoals, hasMapGoals, resetForMap, resolveDraft, type GoalsDraft } from '../oda/hedef';
+import { draftFromGoals, hasMapGoals, oneriSecili, oneriTaslagi, resetForMap, resolveDraft, type GoalsDraft } from '../oda/hedef';
 import type { ReactNode } from 'react';
 import type { Oda } from '../oda/model';
 import { joinRoom, leaveRoom, partiAktif } from '../oda/store';
@@ -173,7 +173,7 @@ export function GmScreen(props: {
   const mapSefer = map?.seferKurallari ?? [];
   const [variantId, setVariantId] = useState(props.initial?.variantId ?? map?.variants[0]?.id ?? '');
   const variant = map?.variants.find((v) => v.id === variantId) ?? map?.variants[0];
-  const [options, setOptions] = useState<string[]>([]);
+  const [optionsLocal, setOptions] = useState<string[]>([]);
   const [civilians, setCivilians] = useState(4);
   const [heroicNote, setHeroicNote] = useState<string | null>(null);
   const [civilianPlacement, setCivilianPlacement] = useState<CivilianPlacement>('far');
@@ -230,7 +230,7 @@ export function GmScreen(props: {
   const ruleToggles = room ? room.ayarlar.gelismis.ruleToggles : ruleTogglesLocal;
   const ruleParams: RuleParams = room ? room.ayarlar.gelismis.ruleParams : ruleParamsLocal;
   // Harita değişince liste haritanın varsayılanına döner (sefer kuralları haritaya bağlı).
-  useEffect(() => { setHouseRules(null); setGoalDraft((d) => resetForMap(d)); setGroupStates({}); if (!room) { setRuleToggles({}); setRuleParams({}); } }, [mapId]);
+  useEffect(() => { setHouseRules(null); setGoalDraft((d) => resetForMap(d, mapId)); setGroupStates({}); if (!room) { setRuleToggles({}); setRuleParams({}); } }, [mapId]);
   // Görev S4: grup durumları ve komşuları (boş = haritanın varsayılanı).
   const [groupStates, setGroupStates] = useState<GroupChoice>({});
   // Görev S3: hedefler (undefined = haritanın hazır hedefleri; null = hedefsiz, eski kural).
@@ -238,11 +238,20 @@ export function GmScreen(props: {
   const [goalLocal, setGoalLocal] = useState<GoalsDraft | null | undefined>(undefined);
   const goalDraft = room ? room.ayarlar.hedefler : goalLocal;
   const setGoalDraft = (f: (d: GoalsDraft | null | undefined) => GoalsDraft | null | undefined) => {
-    if (room) rm((o) => ({ ...o, ayarlar: { ...o.ayarlar, ...(((n) => (n === undefined ? {} : { hedefler: n }))(f(o.ayarlar.hedefler))) } }));
+    if (room) rm((o) => {
+      const { hedefler, ...ayarlar } = o.ayarlar;
+      const n = f(hedefler);
+      return { ...o, ayarlar: { ...ayarlar, ...(n === undefined ? {} : { hedefler: n }) } };
+    });
     else setGoalLocal(f);
   };
+  // HARITA-HEDEF: haritanın önerdiği hedef (varsayılan kapalı). Seçiliyken istediği seçenek (masumlar) ve ek nesneler savaşa girer.
+  const oneri = map?.oneriHedef ?? null;
+  const oneriAcik = !!oneri && oneriSecili(goalDraft, mapId);
+  const oneriSecenek = oneriAcik ? oneri?.secenekler ?? [] : [];
+  const options = [...optionsLocal, ...oneriSecenek.filter((x) => !optionsLocal.includes(x))];
   const mapGoals = useMemo(() => (map?.goals ? goalsFromData(map.goals) ?? null : null), [map]);
-  const mapObjects = useMemo(() => presetObjects(map?.objects ?? []).map((o) => ({ id: o.id, kind: o.kind })), [map]);
+  const mapObjects = useMemo(() => presetObjects([...(map?.objects ?? []), ...(oneriAcik ? oneri?.nesneler ?? [] : [])]).map((o) => ({ id: o.id, kind: o.kind })), [map, oneriAcik]);
   // Kurulan savaşın katılımcıları (zarı atan oyuncu mu); tıklamada hemen gerektiği için ref.
   const starting = useRef<Combatant[]>([]);
   const isPlayer = (id: string) => starting.current.some((c) => c.id === id && c.side === 'party' && !c.civilian);
@@ -465,7 +474,7 @@ export function GmScreen(props: {
             {isWideMap(map) && <p className="mute map-desc">{G.mapInfo[map.id]?.desc ?? ''} {G.mapSize(map.size.cols, map.size.rows)}</p>}
             {optional.map((r) => (
               <label className="toggle" key={r.id}>
-                <input type="checkbox" checked={options.includes(r.id)}
+                <input type="checkbox" checked={options.includes(r.id)} disabled={oneriSecenek.includes(r.id)}
                   onChange={(e: { target: { checked: boolean } }) => setOptions((o) => (e.target.checked ? [...o, r.id] : o.filter((x) => x !== r.id)))} />
                 {r.id === 'darkness' ? G.darkness : r.id === 'objective' ? G.objective : r.id}
               </label>
@@ -706,6 +715,7 @@ export function GmScreen(props: {
               </label>
             ))}
           </fieldset>}
+          {oneri && <OneriHedef oneri={oneri} mapId={map.id} objects={mapObjects} acik={oneriAcik} onChange={(d) => setGoalDraft(() => d)} />}
           <GoalsPanel value={goalDraft === undefined ? draftFromGoals(mapGoals) : goalDraft} mapGoals={mapGoals} objects={mapObjects} size={map?.size ?? { cols: 15, rows: 7 }} onChange={(d) => setGoalDraft(() => d)} />
           {room && <Fold title={t().setupUi.advanced} help={t().setupUi.advancedHelp} className="gm-advanced"><fieldset className="oda-lock" disabled={roomLocked}>
           <label className="multihex-toggle" title={G.multiHex.note}>
@@ -753,7 +763,7 @@ export function GmScreen(props: {
               const participants = planParticipants(plan);
               starting.current = participants;
               pendingRef.current = hasMapGoals(goalDraft) ? goalDraft ?? undefined : undefined;
-              dice.play((rng) => createMapBattle(participants, { ...plan, civilianArtSeed: seed, diceMode, ruleToggles, ruleParams, houseRules: houseRules ?? houseRuleDefaults(mapSefer, characterHouseRules()), ...(multiHex ? { multiHex: true } : {}), ...(weather !== NO_WEATHER && (!indoorMap || weatherIndoor) ? { weather, ...(indoorMap ? { weatherIndoor: true } : {}) } : {}), ...(aiDiff.party !== 'normal' || aiDiff.enemies !== 'normal' ? { yz: { zorluk: { ...(aiDiff.party !== 'normal' ? { party: aiDiff.party } : {}), ...(aiDiff.enemies !== 'normal' ? { enemies: aiDiff.enemies } : {}) } } } : {}), ...(resolved.goals !== undefined ? { goals: resolved.goals } : {}), ...(Object.keys(groupStates).length ? { groupStates } : {}) }, rng));
+              dice.play((rng) => createMapBattle(participants, { ...plan, civilianArtSeed: seed, diceMode, ruleToggles, ruleParams, houseRules: houseRules ?? houseRuleDefaults(mapSefer, characterHouseRules()), ...(multiHex ? { multiHex: true } : {}), ...(weather !== NO_WEATHER && (!indoorMap || weatherIndoor) ? { weather, ...(indoorMap ? { weatherIndoor: true } : {}) } : {}), ...(aiDiff.party !== 'normal' || aiDiff.enemies !== 'normal' ? { yz: { zorluk: { ...(aiDiff.party !== 'normal' ? { party: aiDiff.party } : {}), ...(aiDiff.enemies !== 'normal' ? { enemies: aiDiff.enemies } : {}) } } } : {}), ...(resolved.goals !== undefined ? { goals: resolved.goals } : {}), ...(oneriAcik && oneri?.nesneler.length ? { ekNesneler: oneri.nesneler } : {}), ...(Object.keys(groupStates).length ? { groupStates } : {}) }, rng));
             }}>{G.setup}</button>
         </div>
       </main>

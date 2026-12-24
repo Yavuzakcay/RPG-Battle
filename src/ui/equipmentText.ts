@@ -5,6 +5,9 @@
 import type { Armor, Item, Weapon } from '../data/types';
 import { t } from '../i18n';
 import { describeTr } from './trDesc';
+import { itemHasMechanic } from '../rules/itemWorks';
+
+export { itemHasMechanic };
 
 const abilityShort = (a: string) => a.toUpperCase();
 
@@ -81,11 +84,6 @@ export function itemSummary(it: Item): string {
   // "açıklama yalnız Türkçe" notu. Türkçe açıklaması olmayan (elle yazılmış kısa) metin olduğu gibi.
   const fallback = describeTr('esya', it.id) ?? it.text;
   return [...(fx.length ? fx : [fallback]), it.attunement ? e.attunement : ''].filter(Boolean).join(' · ');
-}
-
-/** Kuyruk A5: eşyanın savaşta veriyle tanımlı bir etkisi var mı (yoksa "Game Master işler"). */
-export function itemHasMechanic(it: Item): boolean {
-  return Object.keys(it.effects).length > 0 || !!(it.use || it.spells?.length || it.bonus || it.onHit || it.attack || it.paket || (it.passive && Object.keys(it.passive).length));
 }
 
 export function itemDetail(it: Item): string {

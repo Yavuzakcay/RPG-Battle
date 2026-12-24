@@ -6,6 +6,7 @@
  * (`Item.text`) ve sayfa numarası hiç kullanılmaz.
  */
 import { isStone, stoneHostKinds } from '../../rules/sockets';
+import { itemTone } from '../../rules/itemWorks';
 import { aciklamaOf, armor, isMagicItem, items, katalogMonsters, trAciklama, weapons } from '../../data';
 import type { Armor, Item, Monster, Weapon } from '../../data';
 import type { Lang, Strings } from '../../i18n';
@@ -179,8 +180,7 @@ export function esyaProspektus(id: string, L: ProStrings, lang: Lang): ProSectio
     weight = it.weight;
     // Görev YAKINDA-SIFIR: hikâye / savaş dışı güçler rozetini düşürmez (kendi satırlarında etiketli); planlı/çalışmıyor güç
     // kalmadı (kilit testi `src/data/gostermelikYok.test.ts`). Yalnız anlatı gücü olan eşya "Savaş dışı".
-    const act = k.ozellikler.filter((o) => o.durum !== 'hikaye' && o.durum !== 'savas-disi');
-    tone = !act.length ? (k.ozellikler.length ? 'off' : 'ok') : act.every((o) => o.durum === 'calisir') ? 'ok' : 'part';
+    tone = itemTone(it);
     S.durum.push({ label: L.l.source, text: L.katKaynak(k.ref) });
   } else if (hit.item) {
     const it = hit.item;
@@ -243,7 +243,7 @@ export function esyaProspektus(id: string, L: ProStrings, lang: Lang): ProSectio
     approx = !!it.weightApprox;
     // Görev YAKINDA-SIFIR: her eşyanın veride mekaniği, kod bağı (`kod`) ya da savaş dışı gerekçesi var (kilit testi); "Game
     // Master işler" / "Yalnız açıklama" rozeti kalmadı. Kodla çalışan eşyanın notu durum satırında.
-    tone = it.offCombat ? 'off' : 'ok';
+    tone = itemTone(it);
     const note = it.offCombat ?? KOD[id];
     if (note) S.durum.push({ label: L.l.reason, text: note, trOnly: tr || undefined });
     if (k.oyunFarki) S.durum.push({ label: L.l.diff, text: k.oyunFarki, trOnly: tr || undefined });
