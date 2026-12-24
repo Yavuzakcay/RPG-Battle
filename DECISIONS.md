@@ -14,6 +14,14 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **⚠ Bedel:** savaş ekranı ilk açılınca işçi motoru ve veriyi bir kez daha indirir: sıkıştırılmış ≈1,2 MB, sonra tarayıcı önbelleğinde. Derlemenin toplam JS'i 11,4 → 17,2 MB. Ana parça 487,03 kB / 500.
 - **Kapsam dışı:** oyuncunun kendi cihazında yapay zekâya bıraktığı çağrı/yoldaş turu (`uzakTurAdimi`) hâlâ o cihazın sayfasında karar verir.
 - **Doğrulama:** typecheck; ilgili testler (`src/ui`, `src/screens`, `src/room`, `src/app`, `src/data`, `src/content`: 252 dosya, 1918 test) yeşil; build; check:harita 166/166; tarayıcı denetimi `scripts/yz-arka-plan-e2e.ts` temiz; APK derlemesinde işçi parçası yerinde. check:ses atlandı (ilgisiz).
+## MALEK-KADEME-AYAR: dinlenmesiz zincirin 4–6. kademesi (2026-12-24; yalnız veri, kural sürümü 181 aynı)
+
+- **İstek (kullanıcı):** 4–6. kademe %50 / 40 / 30; bir ayar turu, tutmayan yazılır; Kara ve 1–3. kademe bozulmaz.
+- **Seçilen düğme:** efsanevi eylemlerin hasar çarpanı, 4. kademe 1, 5. kademe 0,3; 6. kademe 0,1 kaldı. Can eki 176'da etkisiz çıkmıştı; en yüksek büyü seviyesini değiştirmek 4. kademede daha iyi sonuç vermedi.
+- **Sonuç (100 zincir):** 50 / 30 / 22 (önce 89 / 71 / 53). 4. kademe tuttu; 5. ve 6. kademe 10 ve 8 puan altta ⚠, ikinci tur yapılmadı.
+- **Kara %24** (108 savaş, önce %17; kabul 15–25): ayarı aynı, varan parti daha kalabalık. 1–3. kademe 100 / 100 / 98, aynı.
+- Kurulum oyunda değil; zincir oyuna bağlanırken uygulanacak.
+- **Doğrulama:** typecheck, `src/sim/kademe.test.ts` (6), build (486,91 kB / 500). check:harita ve check:ses atlandı (ilgisiz). Tam `npm test` çalıştırılmadı.
 
 ## YZ-HIZ: yapay zekâ karar süresi (2026-12-24; kararlar birebir aynı, kural sürümü (181) ve kayıt sürümü (44) değişmedi)
 
