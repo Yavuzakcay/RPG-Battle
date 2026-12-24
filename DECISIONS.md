@@ -2,6 +2,21 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## SAGLAMLIK PR-1: yayın sırasında boş ekran yok (2026-12-24; kural, kayıt ve oda protokolü sürümü aynı)
+
+- **Neden:** yayın sırasında açık sayfada "Kayıtlı savaşa devam et" tepkisiz kaldı, Dungeondex boş geldi, Akın sonunda video inmedi. Cloudflare Pages artık olmayan parçaya 200 ile index.html döndürüyor, sihirbaz dışında hata sınırı yoktu.
+- **İnmeyen parça:** bütün `import()` çağrıları derlemede tek yerden geçer (`src/app/parcaYukle.ts`; ekranlarda ayrıca kod yok). Yayındaki ana dosya değişmişse süren savaş kaydedilir, sayfa yenilenir, aynı ekrana ya da savaşa dönülür. Değişmemişse 2, 3 ve 5 sn arayla kendiliğinden denenir, olmazsa "Bu bölüm açılamadı, yeniden dene" (arkada 10 sn'de bir sürer). Süs katmanları (video, efekt, zar animasyonu) inmezse kimseye sorulmaz, savaş onlarsız sürer.
+- **Döngü koruması:** kendiliğinden yenileme aynı parça için bir kez, 10 dakikada en çok üç. Savaş kaydı yazılamıyorsa kendiliğinden yenilenmez.
+- **Çöken ekran:** kök hata sınırı "Kaldığın yerden devam et", "Ana ekran", "Hatayı kopyala" (sürüm, ekran, mesaj) gösterir. Yakalanmayan sayfa hataları da hata günlüğüne yazılır. Ana betik inmezse index.html'deki küçük koruma 2, 4, 8 sn arayla yeniler, sonra "Yeniden dene".
+- **⚠ Safari/iPhone:** WebKit düşen parçayı aynı sayfada yeniden istemiyor, yanlış yanıtı da bellekte tutuyor. Orada sunucu düzelince sayfa bir kez yenilenip aynı yere dönüyor. Chromium ve Firefox yenilemeden açıyor.
+- **Savaş sonu:** video, bitiş efekti ve çıkılacak ekranın parçaları savaş açılınca boşta iner.
+- **Oda:** derleme kimliği yerine motorun ve kural verisinin özeti karşılaştırılır (`scripts/lib/motor-ozeti.mjs`; motorun içe aktardığı her şey, haritalar, `icerik/`; yorum ve boşluk sayılmaz). Yalnız arayüzü değişen yayın odayı ayırmaz. Uyuşmazsa hangi sayfanın eski olduğu derlenen commit'in zamanından söylenir, Game Master'ın lobisinde de uyarı çıkar. `ozet` denetimi ve tam anlık yolu aynı. Alanlar isteğe bağlı olduğu için `ODA_PROTOKOL` 8'de kaldı; bu yayından önceki sayfayla karşılaşınca eski kural (derleme kimliği) işler.
+- **Yayın düzeni (kullanıcı kararı):** `birlesik`'e merge deneme adresine gider (`https://deneme.dice-hex.pages.dev`). Asıl site yalnız elle; GECE-TAM-TEST yeşil bitince sınadığı commit'i o yayınlar (komut CLAUDE.md ve README §8). `commit` alanı yalnız `birlesik`'te bulunan commit'i kabul eder.
+- **Aktarıcı:** tek olduğu için yalnız asıl yayında güncellenir. Deneme adresi, aktarıcı değişmişse asıl yayına dek eskisiyle çalışır (iş akışı uyarı yazar). `IZINLI_KOKENLER` doluysa deneme adresi kendiliğinden eklenir.
+- **Eski parçalar:** her yayın, sitede duran son 24 saatin JS/CSS parçalarını da taşır (`scripts/eski-parcalar.mjs`, kayıt `parcalar.json`). Toplam 18 000 dosyayı geçmez, sığmayan en eskiler bırakılır; siteye ulaşılamazsa uyarıyla sürer. Yeni sır yok. Şu an 13 728 dosya, yayın başına ≈270 parça.
+- **Ana parça:** sınır büyütülmedi; Serüven ve yolculuk metinleri tembel parçaya taşındı.
+- **Doğrulama:** typecheck; ilgili testler (`src/ui`, `src/screens`, `src/app`, `src/room`, `src/oda`, `src/data`, `src/content`) yeşil; build, ana parça 494,12 kB / 500; check:harita 166/166; check:ses 15/15 (ses yükleyicisine dokunuldu); derlenmiş oyunla on sahne Chromium 159, Firefox 162 ve WebKitGTK 2.52.6'da (`node scripts/yayin-dayanikli-e2e.mjs`); oda ve Akın uçtan uca yeşil. İş akışı yalnız söz dizimi denetiminden geçti (actionlint), GitHub'da ilk kez birleştirmeden sonra çalışır. Gerçek iPhone'da denenmedi. Tam `npm test` çalıştırılmadı.
+
 ## AKIN-AYAR: Akın'ın ikinci ayar turu, ek seçim ve eşya şartı (2026-12-24; kural, kayıt ve oda protokolü sürümü değişmedi)
 
 - **Bütçe (kullanıcı):** Normal boss katı 1,35 → 1,2; 9. seviye çarpanı 0,68 → 0,75.
