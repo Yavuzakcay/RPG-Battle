@@ -55,6 +55,7 @@
   "yukseklik": [
     {"ad": "kapi-terasi", "seviye": 1, "poligon": [[1480, 400], [1560, 310], [1700, 270], [1860, 360], [2120, 450], [2240, 500], [2390, 500], [2380, 550], [2210, 640], [1980, 590], [1720, 490], [1500, 430]]}
   ],
+  "resimde": {"objects[0]": false, "objects[1]": false, "objects[2]": false, "objects[3]": false, "objects[4]": false, "objects[5]": false, "objects[6]": false, "objects[7]": false},
   "yerler": [
     {"yol": "startZones.players.hexes", "poligon": [[1500, 330], [1700, 280], [2370, 520], [2210, 630], [1960, 570], [1770, 850], [1570, 770], [1710, 490]]},
     {"yol": "startZones.enemies.hexes", "noktalar": [[700, 1150], [850, 1100], [1000, 1050], [1200, 950], [1150, 870], [1350, 900], [1000, 1200], [850, 1250], [1100, 1200], [1400, 1050], [600, 1250], [500, 1120], [1250, 1150], [750, 1350]]},
@@ -63,6 +64,7 @@
     {"yol": "objects[2].at", "noktalar": [[1410, 700]]},
     {"yol": "objects[3].at", "noktalar": [[1180, 880]]},
     {"yol": "objects[4].at", "noktalar": [[1420, 860]]},
+    {"yol": "objects[7].at", "noktalar": [[1481, 639]]},
     {"yol": "goals.list[].options[][].hexes", "poligon": [[2400, 1570], [2528, 1570], [2528, 1660], [2400, 1660]]}
   ],
   "cikis": [

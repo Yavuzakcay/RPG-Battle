@@ -70,7 +70,7 @@
   }
  ],
  "objects": [
-  {"id":"plaka","kind":"plaque","at":[10,8]},
+  {"id":"plaka","kind":"plaque","at":[10,8],"resimde":true},
   {"id":"nis-sandik","kind":"chest","at":[8,13],"gizli":true,"bulDc":15}
  ],
  "oneriHedef": {

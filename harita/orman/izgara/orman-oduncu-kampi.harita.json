@@ -58,8 +58,8 @@
   "note": "Çalılıkta (g, +2), ağaç (a), kaya (r), kütük (k) ve fıçı/sandık (x) dibinde gizlenilir."
  },
  "objects": [
-  {"id":"agac1","kind":"tree","at":[14,2]},
-  {"id":"agac2","kind":"tree","at":[3,6]},
+  {"id":"agac1","kind":"tree","at":[14,2],"resimde":true},
+  {"id":"agac2","kind":"tree","at":[3,6],"resimde":true},
   {"id":"kopru1","kind":"bridge","at":[19,5]},
   {"id":"kopru2","kind":"bridge","at":[12,12]},
   {"id":"kopru3","kind":"bridge","at":[33,25]}

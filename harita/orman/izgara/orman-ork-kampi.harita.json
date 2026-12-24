@@ -45,11 +45,11 @@
   "note": "Çalılıkta (g, +2), ağaç (a), kaya (r), kütük (k) ve fıçı/sandık (x) dibinde gizlenilir."
  },
  "objects": [
-  {"id":"cadir1","kind":"tent","at":[13,7]},
-  {"id":"cadir2","kind":"tent","at":[25,7]},
-  {"id":"cadir3","kind":"tent","at":[8,10]},
-  {"id":"cadir4","kind":"tent","at":[27,12]},
-  {"id":"cadir5","kind":"tent","at":[19,17]}
+  {"id":"cadir1","kind":"tent","at":[13,7],"resimde":true},
+  {"id":"cadir2","kind":"tent","at":[25,7],"resimde":true},
+  {"id":"cadir3","kind":"tent","at":[8,10],"resimde":true},
+  {"id":"cadir4","kind":"tent","at":[27,12],"resimde":true},
+  {"id":"cadir5","kind":"tent","at":[19,17],"resimde":true}
  ],
  "variants": [
   {

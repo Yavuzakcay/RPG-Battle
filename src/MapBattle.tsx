@@ -26,7 +26,7 @@ import { fissureBudget, fissureProblem, inFissure } from './battle/fissure';
 import { beadDice, beadsOf, touchableBeads } from './battle/bead';
 import { isBuried, quakeForecast } from './battle/quake';
 import { imzaHex as imzaHex0, imzaTargeted as imzaTargeted0 } from './battle/imza';
-import type { UsableFeature } from './battle/types';
+import type { MapObject, UsableFeature } from './battle/types';
 import type { Rng } from './rules/dice';
 
 /** Görev P0: hedef/altıgen isteyen özellik (imza ya da ek paket düğmesi). */
@@ -273,7 +273,8 @@ import { ObjectPanel, type ObjectPick } from './ui/gm/ObjectPanel';
 import { ObjectCard } from './ui/gm/ObjectCard';
 import { nesneOn } from './battle/nesneSurum';
 import { castBarrierKind } from './battle/castBarrier';
-import { burstSprite, gorseldeCizili, objectSprite, objectStateHint, zoneLook } from './ui/sprites';
+import { burstSprite, objectSprite, objectStateHint, zoneLook } from './ui/sprites';
+import { MapObjectV2, NesneListesi } from './ui/MapObjectV2';
 import { zoneShownTo } from './battle/hiddenZones';
 import { ruleVersion } from './battle/ruleVersion';
 import { climbs, fliesOrHovers, flySpeed, hovers, ownFlyCapFt } from './battle/flight';
@@ -283,7 +284,7 @@ import { failText, goalText } from './ui/goalText';
 import { objectAttack, objectCommand } from './ui/gm/objectActions';
 import { throwProblem } from './battle/objectMotion';
 import { concealed, objectShown } from './battle/hiddenObjects';
-import { OBJECTS, objectAt, objectHexes, onObject } from './battle/objectData';
+import { OBJECTS, objectAt, onObject } from './battle/objectData';
 import { hideBlockReason, hideCover, hideZones, revealPuff, tokenView, viewerOf } from './ui/stealthView';
 import { setViewerHpVis } from './oda/active';
 import { useWakeLock } from './ui/wakeLock';
@@ -984,6 +985,8 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
   const [gateAim, setGateAim] = useState(false);
   const [artError, setArtError] = useState<string | null>(null);
   const [showHidden, setShowHidden] = useState(false);
+  /** Kuyruk 30 D1: nesne bu izleyicide nasıl görünür (çizim ve ekran okuyucu listesi aynı yerden). */
+  const nesneGorunur = (ob: MapObject) => (iz ? nesneGorunumu(state, ob, iz) : objectShown(state, ob, showHidden));
   const [showZones, setShowZones] = useState(false);
   const [stripAll, setStripAll] = useState(false);
   // Kuyruk K58 G4: tehlike katmanı (yerel ayar).
@@ -2674,22 +2677,21 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
           })}
           {/* Görev S2: nesneler (geçici yer tutucu: renkli altıgen + simge + HP çubuğu; sprite yok). */}
           {(state.map?.objects ?? []).map((ob) => {
-            // v2 (3 ft): geniş kapı kapladığı altıgenlerin ortasında; sprite fiziksel boyda.
-            const ms = objectHexes(ob).map(hexCenter);
-            const c = { x: ms.reduce((s, m) => s + m.x, 0) / ms.length, y: ms.reduce((s, m) => s + m.y, 0) / ms.length };
-            const NW = HEX_W * (5 / (state.hexFeet ?? 5));
-            const def = OBJECTS[ob.kind];
             // Kuyruk 30 D1: bulunmamış gizli nesne oyuncuya çizilmez; Game Master görünümünde (gizlileri göster) soluk.
-            const shown = iz ? nesneGorunumu(state, ob, iz) : objectShown(state, ob, showHidden);
+            const shown = nesneGorunur(ob);
             if (shown === 'none') return null;
             const secret = shown === 'faded';
+            // Görev NESNE-GORUNUM: v2 haritada resimde çizili nesne simgeyle, kalanı gerçek boyunda sprite'la.
+            if (state.map?.izgara === 2) return <MapObjectV2 key={`o${ob.id}`} ob={ob} map={state.map} soluk={secret} base={BASE} birim={HEX_H} hexCenter={hexCenter} />;
+            const c = hexCenter(ob.at);
+            const def = OBJECTS[ob.kind];
             return (
               <g key={`o${ob.id}`} className={`map-object ${ob.kind}${ob.state ? ` ${ob.state}` : ''}${secret ? ' secret' : ''}`} aria-hidden="true">
                 {/* Görev NESNE-SPRITE: durum sprite'ı (nesne-<ad>-<durum>) > taban sprite + durum ipucu > emoji. */}
-                {!gorseldeCizili(ob.kind, state.map?.izgara) && ((sp, hint) => (sp
+                {((sp, hint) => (sp
                   ? <>
                     {hint === 'open' && <polygon points={hexPoints(ob.at, 0.78)} className="state-hint" />}
-                    <image href={`${BASE}sprites/${sp.name}.webp`} x={c.x - NW * sp.scale / 2} y={c.y - NW * sp.scale / 2} width={NW * sp.scale} height={NW * sp.scale} opacity={sp.opacity} className={`sprite${hint ? ` hint-${hint}` : ''}`} />
+                    <image href={`${BASE}sprites/${sp.name}.webp`} x={c.x - HEX_W * sp.scale / 2} y={c.y - HEX_W * sp.scale / 2} width={HEX_W * sp.scale} height={HEX_W * sp.scale} opacity={sp.opacity} className={`sprite${hint ? ` hint-${hint}` : ''}`} />
                     {hint === 'locked' && <text x={c.x + HEX_W * 0.24} y={c.y - HEX_H * 0.22} className="object-lock">🔒</text>}
                   </>
                   : <>
@@ -3081,6 +3083,8 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
             </Suspense>
           )}
         </svg>
+        {state.map?.izgara === 2 && <NesneListesi baslik={t().view.nesneListesi}
+          nesneler={(state.map.objects ?? []).filter((ob) => nesneGorunur(ob) !== 'none' && !(sisGizler && sisli!.has(hexKey(ob.at))))} />}
         </WorldLayer>
         {artError && <div className="art-error" role="alert">{B.artError(artError)}</div>}
 

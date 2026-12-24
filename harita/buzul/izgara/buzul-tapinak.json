@@ -71,7 +71,9 @@
     {"id": "duvar3", "tur": "crackedWall", "poligon": [[1110, 980], [1170, 980], [1170, 1060], [1110, 1060]]},
     {"id": "selale", "tur": "frozenFall", "poligon": [[2420, 560], [2576, 560], [2576, 700], [2420, 700]]}
   ],
+  "resimde": {"mangal1": true, "mangal2": true, "mangal3": true, "mangal4": true, "mangal5": false, "mangal6": false, "duvar1": true, "duvar2": true, "duvar3": true, "selale": true},
   "yerler": [
+    {"yol": "objects[3].at", "noktalar": [[1580, 934]]},
     {"yol": "rules.#frozenFall.hexes", "poligon": [[2420, 560], [2576, 560], [2576, 700], [2420, 700]]}
   ],
   "cikis": [
