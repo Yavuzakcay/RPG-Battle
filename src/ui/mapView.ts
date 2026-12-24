@@ -26,7 +26,7 @@ import { checkReach, monsterAttackReach, optionReach, spellReach, type Reach } f
 import { hideInfo } from './stealthView';
 import { getMap, haritaSecimi } from '../map/maps';
 import { kenarsiz } from '../battle/darKenar';
-import { TRIGGERED, activeRules, darkRule, dimLightOn, isBog, lightLevels, litHexes, ruleHex, ruleOf } from '../battle/maprules';
+import { TRIGGERED, activeRules, darkRule, dimLightOn, isBog, lightLevels, litHexes, ruleHex, ruleOf, zeminTuruOf } from '../battle/maprules';
 import { gateAt } from '../battle/mapcommands';
 import { areaHexes } from '../rules/area';
 import { costsFrom, distance, hexKey, type GridSize, type Offset } from '../rules/hex';
@@ -249,6 +249,9 @@ export function terrainInfo(state: BattleState, o: Offset, actor?: Combatant, op
   const V = t().view;
   // Kuyruk 30 D1: bulunmamış gizli nesne zeminin adını değiştirmez (ad sızmasın).
   const tt = { ...terrainAt(state, o), name: shownTerrainName(state, o) };
+  // Görev MALEK-HARITA-V2: haritanın kendi zemin adı (asit) iki dilde.
+  const zt = getLang() === 'en' ? zeminTuruOf(state, tt.char) : undefined;
+  if (zt && zt.name === tt.name) tt.name = zt.nameEn;
   // Kuyruk 26: yükseklik katmanlı haritada seviye ve ft; rampa.
   const lvl = state.map?.heights ? V.heightLevel(heightAt(state, o), heightAt(state, o) * levelFeet(state)) : V.height(tt.height);
   // Kuyruk K56: arazi × büyü açıkken zemin türü (etiketler) adın yanında.
@@ -266,6 +269,9 @@ export function terrainInfo(state: BattleState, o: Offset, actor?: Combatant, op
   if (isBog(state, o)) parts.push(V.bog);
   else if (tt.rule === 'deepWater' || (ruleOf(state, 'moat')?.terrain === tt.char)) parts.push(V.deepWater);
   if (tt.rule === 'ice' && ruleOf(state, 'ice')) parts.push(V.ice);
+  // Görev MALEK-HARITA-V2: çukurun zararı (düşme; dibi yanıyorsa ateş de).
+  const pit = tt.rule === 'pitFall' ? ruleOf(state, 'pitFall') : undefined;
+  if (pit) parts.push(V.pit(String(pit.damage), (pit.burn as { damage?: string } | undefined)?.damage));
   if (tt.char === CONVEYOR_CHAR && ruleOf(state, 'conveyor')) parts.push(V.conveyor(conveyorFlow(state) !== null));
   else if (tt.stairs) parts.push(V.stairs);
   const loot = ruleOf(state, 'loot');

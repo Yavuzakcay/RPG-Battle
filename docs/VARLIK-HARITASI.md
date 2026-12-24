@@ -21,6 +21,7 @@
 | Derinlikler (`derinlikler`) | 4 | 4 | 2 |
 | Yerleşimler (`yerlesim`) | 8 | 14 | 0 |
 | Hapishane Adası (`hapishane`) | 4 | 4 | 0 |
+| Kara Malek Krateri (`malek`) | 0 | 0 | 0 |
 
 ## Bataklık (`bataklik`)
 
@@ -90,7 +91,7 @@ Klasik kale, kale ve avlu, Kale Baskını seferi.
 
 ## Orman (`orman`)
 
-Dere Kenarı (klasik orman: gündüz, gece), geniş Orman yolu, Kuyruk 23 Orman paketi: Heykel Gölü, Oduncu Kampı (31×17), Ork Kampı, Kemik Açıklığı (21×11; gündüz ve gece) ve Kuyruk 24 Heykel Mağarası (21×11, yeraltı, karanlık).
+Dere Kenarı (klasik orman: gündüz, gece), geniş Orman yolu, Kuyruk 23 Orman paketi: Heykel Gölü, Oduncu Kampı (31×17), Ork Kampı, Kemik Açıklığı (21×11; gündüz ve gece) ve Kuyruk 24 Heykel Mağarası (21×11, yeraltı, karanlık). KADIM-ACIKLIK: Kadim Açıklık (orman-aciklik, yalnız v2 41×21; gündüz ve gece; Kadim Yeşil ejderhanın haritası).
 
 | Kimlik | Ad | Bölge | JSON | Görsel (jpg) | Webp | Önizleme | Prompt | Durum |
 |---|---|---|---|---|---|---|---|---|
@@ -141,7 +142,7 @@ Klasik Volkan (boss: uyuyan ejderha) ve Volkan Seferi haritaları; ödül sahnes
 
 ## Derinlikler (`derinlikler`)
 
-Kuyruk 21: Derinlikler yeraltı seferi (dallanan): Mağara Karakolu, Mezar Labirenti, Mantar Mağarası, Lav Salonu; zemin `npm run harita-zemin` + duzeltme/. Planlananlar henüz kaydı olmayan adlar.
+Kuyruk 21: Derinlikler yeraltı seferi (dallanan): Mağara Karakolu, Mezar Labirenti, Mantar Mağarası, Lav Salonu; zemin `npm run harita-zemin` + duzeltme/. Planlananlar henüz kaydı olmayan adlar. BUYUK-MAGARA: Büyük Mağara (`derinlikler-buyuk-magara`, yalnız v2, 41×21, karanlık, tavan 60 ft; Purple Worm'lü 15. seviye listesi).
 
 | Kimlik | Ad | Bölge | JSON | Görsel (jpg) | Webp | Önizleme | Prompt | Durum |
 |---|---|---|---|---|---|---|---|---|
@@ -182,3 +183,7 @@ Kuyruk 36: Hapishane Adası (Serüven, Büyük suç zinciri): Hücre Platformu, 
 | `hapishane-hucre-platformu` | `hapishane-hucre-platformu` | `hapishane` | `harita/hapishane/hapishane-hucre-platformu.json` | var | var | var | var | tamam; kaynak: referans |
 | `hapishane-iskele` | `hapishane-iskele` | `hapishane` | `harita/hapishane/hapishane-iskele.json` | var | var | var | var | tamam; kaynak: referans |
 | `hapishane-mudur-kulesi` | `hapishane-mudur-kulesi` | `hapishane` | `harita/hapishane/hapishane-mudur-kulesi.json` | var | var | var | var | tamam; kaynak: referans |
+
+## Kara Malek Krateri (`malek`)
+
+Görev MALEK-HARITA-V2: Kara Malek'in yedi hâlinin savaş haritaları (yalnız v2, 35×18, hexFeet 3, tek aydınlık varyant). Kimlik = Malek'in kâğıt kimliği (malek-<hâl>). Görseller depo dışı assets-ham/harita-v2/malek/.

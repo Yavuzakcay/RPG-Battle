@@ -2,6 +2,28 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## MALEK-HARITA-V2: Malek'in yedi hâline yedi harita ve bir sahne görseli (2026-12-24; yalnız harita ve arayüz, kural sürümü ve kayıt sürümü değişmedi)
+
+- **Yeni bölge "Kara Malek Krateri"** (`harita/malek/`): Neon Arena (Azurit), Savaş Dökümhanesi (Kızıl), Yaşayan Laboratuvar (Yeşim), Şimşek Santrali (Altın), Ayaz Ocağı (Ak), Saat Kulesi (Mor), Çekirdek Taht (Kara). 35×18, 3 ft. Harita kimliği kâğıt kimliğiyle aynı (`malek-<hâl>`); çakışma çıkmadı, `-harita` eki gerekmedi.
+- **Yalnız v2 kaydı:** v1 kaydı gerekmedi (`v1: null` + `harita` bloğu).
+- **Teklif sahnesi:** `public/maps/malek/malek-teklif.webp`; ızgarası yok, hiçbir yere bağlı değil ("Malek Koşusu" işi bağlayacak).
+- **Dökümhane düzleştirilmedi:** görsel izometrik, altıgenin ±30° ekseni köprülere oturuyor.
+- **Mekanikler var olanlardan:** Neon Arena bacaları `pitFall`, Ayaz Ocağı buzu `ice` (DEX 10), Dökümhane lavı, Çekirdek Taht korkuluğunun dışı uçurum (korkuluk itmeyi durdurmaz; itilen 30 ft düşer).
+- **Yanan bacalar (kullanıcı isteği):** `pitFall` kuralında isteğe bağlı `burn: { damage, damageType }`. Neon Arena'nın iki bacasına düşen 1d6 düşme ve 1d6 ateş hasarı alır, sonraki turu kaybolur. Düşme canını bitirirse ateş ayrıca vurmaz; uçan etkilenmez. `burn` yazmayan harita (Hapishane Dış Halka) aynı.
+- **Asit havuzları gerçek asit (kullanıcı isteği):** varyantta isteğe bağlı `zeminTuru` kuralı (`{ terrain, name, nameEn, damageType, tags, color }`) hasarlı bir zemin harfini haritaya göre değiştirir. Yaşayan Laboratuvar'da `f` = Asit / Acid, 1d6 acid. Tek kapı `haritaZemini` (`src/map/terrain.ts`), savaşta `zeminOf`/`zeminTuruOf` (`maprules.ts`): giriş, tur sonu, itme notu, bilgi kutusu, günlük, mini harita ve arazi × büyü etiketleri oradan okur. Havuz "sıcak" sayılmaz (soğuk büyü buhar çıkarmaz), hasar efekti asit. Kuralı olmayan haritada `f` hâlâ Alev. Yeşim Malek'e bağışıklık eklenmedi.
+- **Kural sürümü neden aynı:** iki alan da yalnız bu PR'ın yeni haritalarında yazılı; var olan harita ve kayıtlı savaş bu alanları taşımaz.
+- **Kurulum:** Malek'in hâlleri kurulumda hiç seçilemiyordu. "Karakter düşmanlar" katına kendi haritası olan kâğıt bosslar eklendi (`mapBosses`); hâl seçilince haritası önerilir (`bossMapsOf`, "Bu haritaya geç"), zorunlu değil.
+- **Kulların belirme noktaları:** haritanın `belirme` alanında (MALEK-CAGIRMA ile geldi). Altı renkli haritada beşer nokta, Çekirdek Taht'ta altı renkli yuva (`[sütun, satır, "renk"]`): Faz 2'nin Yankıları kendi renginin yuvasından çıkar. ⚠ Mor ve Ak yuvası girişe 24 ft (yuvaların yeri çizimde sabit); öteki bütün noktalar en az 30 ft.
+- **İki nokta yer değiştirdi:** Neon Arena `[32,14]` → `[27,9]`, Yaşayan Laboratuvar `[9,5]` → `[5,7]`. Eskileri kapalı köşedeydi: Medium gövde oradan yalnız yanan bacaya düşerek ya da asitten geçerek çıkabiliyordu. Test artık hasarlı zemini yürüyüşte kapalı sayar.
+- **Önerilen hedef:** yedi haritada da "bütün düşmanları yen", haritanın adıyla (HARITA-HEDEF kuralı: görünen her haritanın hedefi ya da önerisi olur). Sahada kalan Kullar savaşı uzatmaz. Öneri sayısı testi 40 → 47.
+- **Füzyon ortamları:** yeni haritalar ebeveyn canavarlara eklenince `scripts/fuzyon-canavarlar.ts` ile füzyonlara da geçti (kural: iki ebeveynin birleşimi).
+- **Çökme ve kilitlenme denetimi (hâl başına 5 savaş, Normal, 20. seviye):** 35 savaşta çökme ya da kilitlenme yok; 33'ü bitti. Tur sınırına (30) takılan iki savaş: Azurit (bitmek üzereydi) ve Kara (Malek geniş alanda sürekli yer değiştirip partiyi peşinden koşturuyor). Kara'nın uzayan savaşına MALEK-OLCUM'da bakılacak (kullanıcı). Çağırmayla yeniden: altı renkli hâlde ikişer savaş (10 tur), Kara'da yarı canda başlayan üç savaş, çökme yok. ⚠ Kara tam canla başlayınca üç savaşta da (en çok 30 tur) Faz 2'ye geçmedi, Yankı gelmedi. Yaşayan Laboratuvar asit değişikliğinden sonra yinelendi.
+- **Karar süresi (telefon tahmini, ortalama / en uzun ms; sınır 250 / 1500; kullanıcı kabul etti):** Azurit 69 / 680, Kızıl 333 / 1468, Yeşim 100 / 1113, Altın 302 / 2532, Ak 252 / 1725, Mor 71 / 630, Kara 94 / 593. Kızıl, Altın ve Ak sınırın üstünde (YZ-HIZ'de de öyleydi). Kendi haritasında ölçüm: `tabanOlcumRun --harita <kimlik>`.
+- **Denge ölçülmedi** (kullanıcı kararı): hepsi birleşince MALEK-OLCUM.
+- **Düzeltildi:** `scripts/v2-derle.ts` v1'i olmayan haritada görsel adına ikinci `-v2` ekliyordu.
+- **Kapsam dışı, düzeltilmedi:** `col-ejder-mezari`, `orman-aciklik`, `derinlikler-buyuk-magara` `data/ses.json`'da eşlenmemiş, sessiz.
+- **Doğrulama:** typecheck; ilgili testler (363 dosya, 3611 test) yeşil, #257 ile birleşince 12 dosya, 427 test daha; build, ana parça 496,57 kB / 500; `check:harita` 173 / 173 görünüm (v1 92, v2 81). `check:ses` 15 / 15. Tam `npm test` koşulmadı (hafif doğrulama).
+
 ## HAZIRLA-HEDEF: tutulan büyünün hedef sırası ve önerisi (2026-12-24; kural sürümü 186, kayıt sürümü aynı)
 
 - **Hata:** Hazırla ile tutulan büyü salınırken hedefler savaşçı sırasıyla listeleniyor, öneri de ilk aday oluyordu. Alan büyülerinin çoğunda öneri büyücünün kendisiydi; menzilde yalnız dost varken hedefli saldırı büyüsünde de dost öneriliyordu. "Her zaman" ayarı bu öneriyi sormadan uyguluyordu.
@@ -18,6 +40,7 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **⚠ Dokunulmadı:** Power Word büyülerinin *normal* yapımı. Savaş menüsü hedef sormadan yapıyor (büyü boşa gider), motor da verilen hedefin menzilini, görüşünü ve ölü olup olmadığını denetlemiyor. Bu işten önce de böyleydi, ayrı iş.
 - **Denge:** ölçülmedi. Yapay zekâ Hazırla kullanmıyor; büyü tutulmayan ve bağışık yaratık bulunmayan savaşta 186 = 185.
 - **Doğrulama:** typecheck; ilgili testler (471 dosya, 6289 test) yeşil; `src/battle/hazirlaHedef.test.ts` istenen durumları 185 ile yan yana dener ve bütün hazırlanabilir büyüleri öneriyle salıp kendi tarafına değmediğine bakar; `src/sim/hazirla186Regresyon.test.ts` 5 ft'te dört senaryo, 3 ft'te Orman; build, ana parça 495,98 kB / 500. MALEK-CAGIRMA ile birleşmiş hâlde Kara Malek karşılık hasarını almıyor, Ak Malek'in çağırdığı Kul alıyor (test). check:harita ve check:ses atlandı (ilgisiz).
+
 ## SAGLAMLIK PR-1: yayın sırasında boş ekran yok (2026-12-24; kural, kayıt ve oda protokolü sürümü aynı)
 
 - **Neden:** yayın sırasında açık sayfada "Kayıtlı savaşa devam et" tepkisiz kaldı, Dungeondex boş geldi, Akın sonunda video inmedi. Cloudflare Pages artık olmayan parçaya 200 ile index.html döndürüyor, sihirbaz dışında hata sınırı yoktu.
@@ -34,6 +57,7 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Eski parçalar:** her yayın, sitede duran son 24 saatin JS/CSS parçalarını da taşır (`scripts/eski-parcalar.mjs`, kayıt `parcalar.json`). Toplam 18 000 dosyayı geçmez, sığmayan en eskiler bırakılır; siteye ulaşılamazsa uyarıyla sürer. Yeni sır yok. Şu an 13 728 dosya, yayın başına ≈270 parça.
 - **Ana parça:** sınır büyütülmedi; Serüven ve yolculuk metinleri tembel parçaya taşındı.
 - **Doğrulama:** typecheck; ilgili testler (`src/ui`, `src/screens`, `src/app`, `src/room`, `src/oda`, `src/data`, `src/content`) yeşil; build, ana parça 494,12 kB / 500; check:harita 166/166; check:ses 15/15 (ses yükleyicisine dokunuldu); derlenmiş oyunla on sahne Chromium 159, Firefox 162 ve WebKitGTK 2.52.6'da (`node scripts/yayin-dayanikli-e2e.mjs`); oda ve Akın uçtan uca yeşil. İş akışı yalnız söz dizimi denetiminden geçti (actionlint), GitHub'da ilk kez birleştirmeden sonra çalışır. Gerçek iPhone'da denenmedi. Tam `npm test` çalıştırılmadı.
+
 ## MALEK-CAGIRMA: boss çağırması, süzülme, Çekirdek Kulu (2026-12-24; kural sürümü 185, kayıt sürümü 45 aynı)
 
 - **İstek:** mekanik donmasına kullanıcı onaylı istisna. İki yeni alan boss profilinde ve geneldir; kodda boss adı yok. Şema `harita/belgeler/BOSS-PROFIL-SEMA.md`.

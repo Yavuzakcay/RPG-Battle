@@ -23,7 +23,7 @@ import type { CharacterSheet } from '../rules/stats';
 import { currentStatus, fullStatus, isRested, longRestStatus } from '../rules/characterRest';
 import { MAX_LEVEL, changeLevel } from '../app/levelChange';
 import { statusBlock } from '../app/partyStatus';
-import { sheetFoeCr } from '../app/sheetFoe';
+import { bossMapsOf, mapBosses, sheetFoeCr } from '../app/sheetFoe';
 import { regenWarning } from '../battle/encounterWarn';
 import { planDifficulty } from '../app/karsilasmaZorluk';
 import { gargantuanMinGrid, hexCountAt } from '../rules/footprint';
@@ -155,7 +155,9 @@ export function GmScreen(props: {
   const [counts, setCounts] = useState<Record<string, number>>({ wolf: 2 });
   // Görev DUSMAN-KAGIT-1: düşman olarak seçilen kayıtlı karakterler (karakter kimliği → adet).
   const [foeChars, setFoeChars] = useState<Record<string, number>>({});
-  const foeCrs = useMemo(() => Object.fromEntries(valid.map((c) => [c.id, foeCr(c.sheet)])), [props.characters]);
+  /** Görev MALEK-HARITA-V2: kendi haritası olan hazır kâğıt bosslar (Malek'in yedi hâli); var olan karakter düşman yoluyla seçilir. */
+  const bossFoes = useMemo(() => mapBosses(maps), []);
+  const foeCrs = useMemo(() => Object.fromEntries([...valid, ...bossFoes].map((c) => [c.id, foeCr(c.sheet)])), [props.characters]);
   // Görev BOSS-ATOLYESI (B3): Game Master'ın kayıtlı canavarları (kalıcı; eski "sıfırdan" formu da buraya yazar).
   const [customs, setCustoms] = useState<Monster[]>([]);
   const [showAtolye, setShowAtolye] = useState(false);
@@ -285,7 +287,7 @@ export function GmScreen(props: {
       ...(c.yoldaslar ? { yoldaslar: c.yoldaslar } : {}), ...(c.yoldasSecili ? { yoldasSecili: c.yoldasSecili } : {}) })),
     carryRule: storedCarryRule(),
     enemies: all.filter((m) => (counts[m.id] ?? 0) > 0).map((m) => ({ monster: m, count: counts[m.id] ?? 0 })),
-    sheetEnemies: valid.filter((c) => (foeChars[c.id] ?? 0) > 0).map((c) => ({ id: c.id, sheet: c.sheet, count: foeChars[c.id] ?? 0 })),
+    sheetEnemies: [...valid, ...bossFoes].filter((c) => (foeChars[c.id] ?? 0) > 0).map((c) => ({ id: c.id, sheet: c.sheet, count: foeChars[c.id] ?? 0 })),
     // Aynalama kaldırıldı (Görev G arayüz, Kuyruk 19 motor: kural sürümü 16); eski aynalı kayıtlar açılır.
     mapId: map.id, variantId: variant.id,
     options: options.filter((o) => optional.some((r) => r.id === o)),
@@ -295,6 +297,8 @@ export function GmScreen(props: {
       dragon: dragon ?? dragonConf.dragon, dragonWake: dragonWake ?? dragonConf.mode, dragonWakeChance: dragonChance ?? dragonConf.chancePct,
     } : {}),
   };
+  // Görev MALEK-HARITA-V2: seçilen kâğıt bossun kendi haritası; yalnız öneri, zorunlu değil.
+  const bossMaps = bossMapsOf(plan.sheetEnemies.map((e) => e.sheet), maps, map.id);
   const civilianMax = maxCivilians(map.id, variant.id, false);
   const manual = options.includes('objective') && civilianPlacement === 'manual';
   /** Elle yerleşim: boş geçerli altıgene dokununca masum konur, masum olan altıgende kaldırılır. */
@@ -602,12 +606,16 @@ export function GmScreen(props: {
               </details>
             ))(bosses.filter((m) => !picked.includes(m)))}
           </div>
-          {valid.length > 0 && (
+          {valid.length + bossFoes.length > 0 && (
             <details className="sheet-foes" open={plan.sheetEnemies.length > 0}>
               <summary>{G.sheetFoes.title(plan.sheetEnemies.reduce((n, e) => n + e.count, 0))}</summary>
               <p className="mute">{G.sheetFoes.hint}</p>
+              {bossMaps.map((m) => (
+                <p className="boss-map-hint" role="note" key={m.id}>{G.sheetFoes.ownMap(G.mapInfo[m.id]?.name ?? m.name)}{' '}
+                  <button className="ghost" onClick={() => { setMapId(m.id); setVariantId(m.variants[0]?.id ?? ''); setOptions([]); }}>{G.sheetFoes.ownMapGo}</button></p>
+              ))}
               <div className="monster-list">
-                {valid.map((c) => (
+                {[...valid, ...bossFoes].map((c) => (
                   <div className="monster-row" key={c.id}>
                     <span><b>{c.sheet.name}</b> <small>{G.sheetFoes.line(sheetClassLevel(c.sheet), foeCrs[c.id] ?? '?')}</small>
                       {party.includes(c.id) && <span className="warn" title={G.sheetFoes.inParty}> ⚠ {G.sheetFoes.inParty}</span>}</span>

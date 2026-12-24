@@ -11,6 +11,7 @@
  */
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import type { BattleState } from '../battle';
+import { zeminTuruOf } from '../battle/maprules';
 import { TERRAIN_COLOR } from '../map/terrain';
 import type { Offset } from '../rules/hex';
 import { HEX_W, VIEW, gridOf, hexCenter, hexPoints, hexesIn, worldOf } from './mapView';
@@ -219,7 +220,7 @@ export function WorldLayer(props: { cam: MapCam; children: ReactNode }) {
 }
 
 /** Zemin harfinin mini harita rengi. */
-const tileColor = (state: BattleState, h: Offset): string => TERRAIN_COLOR[state.map?.tiles[h.row]?.[h.col] ?? '#'] ?? '#555';
+const tileColor = (state: BattleState, h: Offset): string => { const ch = state.map?.tiles[h.row]?.[h.col] ?? '#'; return zeminTuruOf(state, ch)?.color ?? TERRAIN_COLOR[ch] ?? '#555'; };
 
 /** Kamera denetimleri, mini harita ve ekran dışı olay okları (HUD içinde, ekran koordinatlarında). */
 export function CameraHud(props: {
