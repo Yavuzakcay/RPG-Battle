@@ -8,7 +8,7 @@ import { createMapBattle, planParticipants } from '../app/setup';
 import { kagitSheet } from '../app/sheetFoe';
 import { getMonster } from '../data';
 import { seededRng } from '../rules/dice';
-import { distance, type Offset } from '../rules/hex';
+import { distance, neighbors, type Offset } from '../rules/hex';
 import { hexToFt } from '../rules/hexScale';
 import { partyAt } from '../sim/balance';
 import { contextFor, dispatch, GM_CONTEXT, type Session } from '../ui/session';
@@ -117,6 +117,28 @@ describe('karşı tarafın saldırısı', () => {
       expect(iyimserOnizleme(s, cmd) === null).toBe(yakin);
       expect(karar(s, true)).toEqual(karar(s, false));
     }
+  });
+});
+
+/** Kritik hedefi öldürünce itme olmaz; düşük zarlı isabette sağ kalan hedef itilir ve arkasındakine çarpar: o hasar da sınıra girer. */
+describe('sağ kalan hedefin itilmesi', () => {
+  it('itilenin çarptığı düşmanın hasarı iyimser önizlemede de var', () => {
+    const s0 = basla({ canavar: ['bandit', 'cultist'] }, 'k18-warlock', 5, 19).state;
+    const w = Object.values(s0.combatants).find((c) => c.cantripMods?.['Eldritch Blast']?.pushFt) as Combatant;
+    const [on, arka] = Object.values(s0.combatants).filter((c) => c.side === 'enemies') as [Combatant, Combatant];
+    const diger = Object.values(s0.combatants).filter((c) => c.side === 'party' && c.id !== w.id);
+    const cmd = { type: 'cast_spell' as const, actorId: w.id, spellName: 'Eldritch Blast', targetId: on.id };
+    let carpan = 0;
+    for (const at of neighbors({ col: 5, row: 3 })) {
+      const yer = (c: Combatant, pos: Offset, p: Partial<Combatant> = {}): [string, Combatant] => [c.id, { ...c, pos, ...p }];
+      const combatants = { ...s0.combatants, ...Object.fromEntries([yer(w, { col: 2, row: 3 }), yer(on, { col: 5, row: 3 }, { hp: 9 }), yer(arka, at, { hp: 9 }), ...diger.map((c, i) => yer(c, { col: 14, row: i })) ]) };
+      const s: BattleState = { ...s0, turnIndex: s0.order.indexOf(w.id), combatants, houseRules: { ...s0.houseRules, carpmaHasari: true } };
+      const tam = previewCommand(s, cmd).targets.find((t) => t.id === arka.id)?.damage.avg ?? 0;
+      if (tam > 0) carpan++;
+      expect(iyimserOnizleme(s, cmd)?.targets.find((t) => t.id === arka.id)?.damage.avg ?? 0).toBeGreaterThanOrEqual(tam);
+      expect(karar(s, true)).toEqual(karar(s, false));
+    }
+    expect(carpan).toBeGreaterThan(0);
   });
 });
 
