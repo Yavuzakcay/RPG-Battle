@@ -18,12 +18,12 @@ import type { DostIyilestir } from '../data/types';
 import { isBurrowed } from './burrow';
 import { breathOf } from './breath';
 import { a2AreaDamage, a2Of, a2ZeroHpEvents } from './ridersA2';
-import { bodyOf, isMultiHex, reachToHex } from './body';
+import { bodyOf, gap, isMultiHex, reachToHex } from './body';
 import { govde158On } from './govde158Surum';
 import { profileIn } from './zones';
 import { saveDamage } from './classTraits';
 import type { AreaSpec } from '../rules/area';
-import { areaHexes, center, coneProbe, stepToward } from '../rules/area';
+import { areaHexes, center, coneDeger, coneNoktalari, coneProbe, coneYon, stepToward, yonKimligi } from '../rules/area';
 import type { AttackArea } from '../rules/areaParse';
 import { resolveSave } from '../rules/attack';
 import { autoFailsStrDexSave } from '../rules/conditions';
@@ -138,11 +138,15 @@ function selfAreaFromBody(state: BattleState, actor: Combatant, spec: AreaTarget
     const r = Math.floor(ftToHex(spec.sizeFt, state));
     const seen = new Set<number>();
     const out: Offset[] = [];
-    for (const b of body) for (const h of withinRange(b, r, size)) {
-      const k = keyOf(h);
-      if (inBody.has(k) || seen.has(k)) continue;
-      seen.add(k);
-      out.push(h);
+    const hepsi = size.cols * size.rows - body.filter((b) => isInside(b, size)).length;
+    for (const b of body) {
+      if (out.length >= hepsi) break; // bütün harita alanda
+      for (const h of withinRange(b, r, size)) {
+        const k = keyOf(h);
+        if (inBody.has(k) || seen.has(k)) continue;
+        seen.add(k);
+        out.push(h);
+      }
     }
     return { origin: anchor, hexes: out };
   }
@@ -152,24 +156,33 @@ function selfAreaFromBody(state: BattleState, actor: Combatant, spec: AreaTarget
   return { origin: exit.origin, hexes };
 }
 
-/** GOVDE-158: nişan yönündeki kenar altıgeni (çıkış) ve yönü taşıyan uzak nokta. */
-function bodyExit(state: BattleState, actor: Combatant, body: readonly Offset[], aim: Offset | null): { origin: Offset; far: Offset } | null {
-  const anchor = actor.pos;
-  if (!anchor || !aim || sameHex(aim, anchor)) return null;
+/**
+ * GOVDE-158: nişan yönündeki kenar altıgeni (çıkış) ve yönü taşıyan uzak nokta. YZ-HIZ: gövdenin yarıçapı ve merkezleri bir kez
+ * hesaplanır, dönen işlev nişan başına sorulur (nişan çapanın kendisi olamaz).
+ */
+function kenarCikisi(state: BattleState, actor: Combatant, body: readonly Offset[]): (aim: Offset) => { origin: Offset; far: Offset } {
+  const anchor = actor.pos as Offset;
   const radius = Math.max(...body.map((b) => distance(anchor, b)));
-  const far = stepToward(anchor, aim, radius + Math.max(64, distance(anchor, aim)));
   const a = center(anchor);
-  const f = center(far);
-  const len = Math.hypot(f.x - a.x, f.y - a.y) || 1;
-  const off = (h: Offset) => { const p = center(h); return Math.abs((f.x - a.x) * (a.y - p.y) - (a.x - p.x) * (f.y - a.y)) / len; };
-  let origin = anchor;
-  let best: [number, number] = [Infinity, Infinity];
-  for (const b of body) {
-    const score: [number, number] = [distance(b, far), off(b)];
-    if (score[0] < best[0] || (score[0] === best[0] && score[1] < best[1] - 1e-9)) { best = score; origin = b; }
-  }
-  return { origin, far };
+  const merkez = body.map((b) => ({ b, p: center(b) }));
+  return (aim) => {
+    const far = stepToward(anchor, aim, radius + Math.max(64, distance(anchor, aim)));
+    const f = center(far);
+    const len = Math.hypot(f.x - a.x, f.y - a.y) || 1;
+    let origin = anchor;
+    let uzak = Infinity;
+    let sapma = Infinity;
+    for (const { b, p } of merkez) {
+      const d = distance(b, far);
+      if (d > uzak) continue;
+      const off = Math.abs((f.x - a.x) * (a.y - p.y) - (a.x - p.x) * (f.y - a.y)) / len;
+      if (d < uzak || off < sapma - 1e-9) { uzak = d; sapma = off; origin = b; }
+    }
+    return { origin, far };
+  };
 }
+const bodyExit = (state: BattleState, actor: Combatant, body: readonly Offset[], aim: Offset | null): { origin: Offset; far: Offset } | null =>
+  (!actor.pos || !aim || sameHex(aim, actor.pos) ? null : kenarCikisi(state, actor, body)(aim));
 
 /**
  * Görev GOVDE-158 (yapay zekâ): canavarın alan saldırısı bu dosta zarar vermez mi: alanın her hasar türüne bağışık ve
@@ -396,7 +409,9 @@ export function bestAim(state: BattleState, actor: Combatant, spec: AreaTargetSp
     deger?: (pick: AreaPick) => number;
     /** NEFES-IKI-KIP: düşman kapsamayan nişan da sorulur (dostu ayağa kaldıran ya da dirilten nefes). */
     dusmansiz?: boolean;
-    /** Yalnız test: hızlı koni yolu kapalı. */
+    /** YZ-HIZ: çağıran yalnız en az bu kadar düşmanı kapsayan ve dost vurmayan yönü kullanacak: öyle yön yoksa null (tarama erken eler). */
+    enAz?: number;
+    /** Yalnız test: hızlı yön taraması kapalı. */
     eski?: boolean } = {}): { aim: Offset | null; foes: number; allies: number } | null {
   if (!state.map || !actor.pos) return null;
   const size = sizeOf(state);
@@ -413,8 +428,11 @@ export function bestAim(state: BattleState, actor: Combatant, spec: AreaTargetSp
     const pick = pickArea(state, actor, spec, rangeFt, null);
     return 'ok' in pick ? null : { aim: null, ...count(pick) };
   }
-  // YZ-DUVAR-ZAMAN: hızlı koni yolu; nefes kipi (`deger`/`dusmansiz`) kendi puanıyla aşağıdaki taramada.
-  if (spec.shape === 'cone' && spec.origin === 'self' && !opts.anyPoint && !opts.eski && !opts.deger && !opts.dusmansiz) return bestCone(state, actor, spec, count, size);
+  // YZ-DUVAR-ZAMAN, YZ-HIZ: hızlı yön taraması; nefes kipi (`deger`/`dusmansiz`) kendi puanıyla aşağıdaki taramada.
+  if (spec.shape !== 'wall' && spec.origin === 'self' && !opts.anyPoint && !opts.eski && !opts.deger && !opts.dusmansiz) {
+    return bestYon(state, actor, spec, (c) => (c.side === actor.side || c.civilian ? (c.id === actor.id || (opts.harmless && c.side === actor.side && opts.harmless(c)) ? 0 : -1)
+      : c.hp > 0 && sees(c) ? 1 : 0), size, opts.enAz);
+  }
   let best: { aim: Offset; foes: number; allies: number; n: number; puan: number } | null = null;
   const lofMemo = new Map<string, LineOfFire>();
   const foeHexes = spec.origin === 'point' && !opts.anyPoint
@@ -441,56 +459,112 @@ export function bestAim(state: BattleState, actor: Combatant, spec: AreaTargetSp
 }
 
 /**
- * Görev YZ-DUVAR-ZAMAN (hız; `bestAim` ile aynı sonuç, test `src/battle/bestCone.test.ts`): yaratıktan çıkan koninin en iyi yönü.
- * Her yönde koninin bütün altıgenleri kurulmaz: yalnız etkilenebilecek yaratıkların gövdesi sınanır; altıgen sayısı (eşitlik
- * bozucu) yalnız puan eşitse sayılır.
+ * Görev YZ-DUVAR-ZAMAN + YZ-HIZ (hız; `bestAim`'in tam taramasıyla aynı sonuç, test `src/battle/bestCone.test.ts`): yaratıktan çıkan
+ * koni, çizgi, küp ve kürenin en iyi yönü. Her yönde alanın bütün altıgenleri kurulmaz: yalnız sayılan yaratıkların (`tur`: 1 düşman,
+ * −1 dost, 0 sayılmaz) gövdesi sınanır; aynı alanı veren yönler bir kez denenir; düşman sayısı en iyiye (ya da `enAz`'a) yetmeyen
+ * yönde dost ve siper sorulmaz; altıgen sayısı (eşitlik bozucu) yalnız puan eşitse sayılır.
  */
-function bestCone(state: BattleState, actor: Combatant, spec: AreaTargetSpec, count: (pick: AreaPick) => { foes: number; allies: number },
-  size: { cols: number; rows: number }): { aim: Offset; foes: number; allies: number } | null {
+function bestYon(state: BattleState, actor: Combatant, spec: AreaTargetSpec, tur: (c: Combatant) => 1 | -1 | 0,
+  size: { cols: number; rows: number }, enAz = 0): { aim: Offset; foes: number; allies: number } | null {
   const pos = actor.pos;
   if (!pos || isBurrowed(state, actor)) return null;
   const edge = govde158On(state) && isMultiHex(state, actor) ? bodyOf(state, actor) : null;
-  const cands = Object.values(state.combatants)
-    .filter((c) => c.pos !== null && isTargetable(c) && !isIntangible(c) && (spec.targets === 'all' || c.side !== actor.side) && !isBurrowed(state, c) && !(edge && c.id === actor.id))
-    .map((c) => ({ c, body: bodyOf(state, c) }));
-  const lofMemo = new Map<string, LineOfFire>();
+  const koni = spec.shape === 'cone';
+  const boy = ftToHex(spec.sizeFt, state);
+  const len = Math.floor(boy);
+  const en = spec.widthFt ? Math.ceil(ftToHex(spec.widthFt, state)) : 1;
+  // Alanın çıkıştan en uzak altıgeni (kesin üst sınır): gövdeler arası bundan uzak yaratık hiçbir yönde alanda değil.
+  const enUzak = (koni || spec.shape === 'line' ? 1 : 2) * Math.ceil(boy) + 2 + en;
   const inBody = edge ? new Set(edge.map((h) => `${h.col},${h.row}`)) : null;
-  const reach = Math.max(1, Math.floor(ftToHex(spec.sizeFt, state)));
-  const tried = new Set<string>();
-  const cevreler = new Map<string, Offset[]>();
-  const cevre = (o: Offset) => {
-    const k = `${o.col},${o.row}`;
-    let l = cevreler.get(k);
-    if (!l) { l = withinRange(o, Math.floor(ftToHex(spec.sizeFt, state)) + 1, size); cevreler.set(k, l); }
-    return l;
+  const cands = Object.values(state.combatants)
+    .filter((c) => c.pos !== null && isTargetable(c) && !isIntangible(c) && (spec.targets === 'all' || c.side !== actor.side) && !isBurrowed(state, c) && !(edge && c.id === actor.id)
+      && gap(state, actor, c) <= enUzak)
+    .map((c) => ({ c, tur: tur(c), body: bodyOf(state, c).filter((b) => !inBody?.has(`${b.col},${b.row}`)) }));
+  const dusman = cands.filter((x) => x.tur > 0);
+  const dost = cands.filter((x) => x.tur < 0);
+  if (dusman.length < enAz) return null;
+  const lofMemo = new Map<string, boolean>();
+  const acik = (origin: Offset, c: Combatant): boolean => {
+    const key = `${origin.col},${origin.row}|${c.id}`;
+    let r = lofMemo.get(key);
+    if (r === undefined) { r = !coverFrom(state, origin, c, [actor.id], actor).blocked; lofMemo.set(key, r); }
+    return r;
   };
+  const cikis = edge ? kenarCikisi(state, actor, edge) : null;
+  const reach = Math.max(1, len);
+  const tried = new Set<string>();
+  // Çıkış başına: koni noktaları (yaratık başına) ve koninin sayılacağı çevre.
+  const noktalar = new Map<string, number[]>();
+  const cevreler = new Map<string, Offset[]>();
+  const yer = new Uint8Array(size.cols * size.rows);
   let best: { aim: Offset; foes: number; allies: number; score: number; n: () => number } | null = null;
+  /** Bu kadar düşman kapsayan yön seçilebilir mi (dost yoksa en iyi puan 1000 + 10 × düşman). */
+  const yeter = (n: number) => n >= enAz && !(best && 1000 + n * 10 < best.score);
+  // Çizgi, küp ve kürede alanı kurmadan üst sınır: yön ekseninin (ya da merkezin) yakınındaki düşman sayısı; pay altıgene yuvarlamaları örter.
+  const yer0 = dusman.map((x) => x.body.map(center));
+  const merkezAdim = Math.ceil(boy / 2);
+  const merkezPay = (spec.shape === 'cube' ? Math.floor(boy / 2) : len) + 1.5;
+  const yakinSay = (origin: Offset, far: Offset): number => {
+    const o = center(origin);
+    const f = center(far);
+    const L = Math.hypot(f.x - o.x, f.y - o.y) || 1;
+    const ux = (f.x - o.x) / L;
+    const uy = (f.y - o.y) / L;
+    const m = spec.shape === 'line' ? 0 : (L * merkezAdim) / Math.max(1, distance(origin, far));
+    const pay = Math.sqrt(3) * (spec.shape === 'line' ? 1.5 + en : merkezPay);
+    return yer0.reduce((n, body) => n + (body.some((b) => {
+      const dx = b.x - o.x - ux * m;
+      const dy = b.y - o.y - uy * m;
+      return spec.shape === 'line' ? Math.abs(dy * ux - dx * uy) <= pay && dx * ux + dy * uy > -pay : dx * dx + dy * dy <= pay * pay;
+    }) ? 1 : 0), 0);
+  };
   for (let row = 0; row < size.rows; row++) {
     for (let col = 0; col < size.cols; col++) {
       const aim = { col, row };
       if (sameHex(aim, pos) || distance(pos, aim) > reach) continue;
-      const exit = edge ? bodyExit(state, actor, edge, aim) : { origin: pos, far: aim };
-      if (!exit) continue;
-      const { origin, far } = exit;
+      const { origin, far } = cikis ? cikis(aim) : { origin: pos, far: aim };
+      if (!koni && !yeter(yakinSay(origin, far))) continue;
+      const cik = `${origin.col},${origin.row}`;
       // Aynı çıkış ve yön aynı alanı verir; ilk denenen eşitlikte zaten önde.
-      const id = `${origin.col},${origin.row}|${far.col},${far.row}`;
+      const id = `${cik}|${yonKimligi(spec, origin, far, state)}`;
       if (tried.has(id)) continue;
       tried.add(id);
-      const probe = coneProbe(spec.sizeFt, origin, far, size, state);
-      const reached: AreaPick['reached'] = [];
-      for (const { c, body } of cands) {
-        if (!body.some((b) => !inBody?.has(`${b.col},${b.row}`) && probe.has(b))) continue;
-        const key = `${origin.col},${origin.row}|${c.id}`;
-        let lof = lofMemo.get(key);
-        if (!lof) { lof = coverFrom(state, origin, c, [actor.id], actor); lofMemo.set(key, lof); }
-        if (!lof.blocked) reached.push({ c, cover: lof.cover });
+      let icinde: (x: (typeof cands)[number]) => boolean;
+      let say: () => number;
+      let hexes: Offset[] = [];
+      if (koni) {
+        const yon = coneYon(origin, far);
+        icinde = (x) => {
+          const k = `${cik}|${x.c.id}`;
+          let n = noktalar.get(k);
+          if (!n) { n = coneNoktalari(spec.sizeFt, origin, x.body, size, state); noktalar.set(k, n); }
+          return coneDeger(n, len, yon);
+        };
+        say = () => {
+          let l = cevreler.get(cik);
+          if (!l) { l = withinRange(origin, len + 1, size); cevreler.set(cik, l); }
+          return coneProbe(spec.sizeFt, origin, far, size, state).count(edge ?? [], l);
+        };
+      } else {
+        hexes = areaHexes(spec, origin, far, size, state);
+        for (const h of hexes) yer[h.row * size.cols + h.col] = 1;
+        icinde = (x) => x.body.some((b) => isInside(b, size) && yer[b.row * size.cols + b.col] === 1);
+        const kendi = edge ? edge.filter((b) => isInside(b, size) && yer[b.row * size.cols + b.col] === 1).length : 0;
+        const n = hexes.length - kendi;
+        say = () => n;
       }
-      const c = count({ hexes: [], origin, reached });
-      const score = (c.allies === 0 ? 1000 : 0) + c.foes * 10 - c.allies * 20;
-      if (best && score < best.score) continue;
-      let memo = -1;
-      const n = () => (memo < 0 ? (memo = probe.count(edge ?? [], cevre(origin))) : memo);
-      if (!best || score > best.score || n() < best.n()) best = { aim, ...c, score, n };
+      const degen = dusman.filter(icinde);
+      if (yeter(degen.length)) {
+        const foes = degen.filter((x) => acik(origin, x.c)).length;
+        const allies = yeter(foes) ? dost.filter((x) => icinde(x) && acik(origin, x.c)).length : 0;
+        const score = (allies === 0 ? 1000 : 0) + foes * 10 - allies * 20;
+        if (yeter(foes) && !(enAz && allies) && !(best && score < best.score)) {
+          let memo = -1;
+          const n = () => (memo < 0 ? (memo = say()) : memo);
+          if (!best || score > best.score || n() < best.n()) best = { aim, foes, allies, score, n };
+        }
+      }
+      for (const h of hexes) yer[h.row * size.cols + h.col] = 0;
     }
   }
   return best ? { aim: best.aim, foes: best.foes, allies: best.allies } : null;
