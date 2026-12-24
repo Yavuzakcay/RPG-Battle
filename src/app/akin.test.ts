@@ -18,7 +18,7 @@ import { SAVE_KEY } from './saveKey';
 import { akinBaslat, akinOturumu, akinSonucu } from './akinBattle';
 import { hazirParti, HAZIR_SEVIYELER } from './akinHazir';
 import { AKIN_KEY, AKIN_SAVAS_KEY, akinDereceleri, akinOzeti, dereceYaz } from './akinKayit';
-import { akinKomut, esyaAdaylari, esyaVer, kapaliZarlar, kazanilanEsyalar, savasSonu } from './akinKosu';
+import { akinKomut, ekOdulEsyalari, esyaAdaylari, esyaHakki, esyaVer, kapaliZarlar, kazanilanEsyalar, savasSonu } from './akinKosu';
 import { akinOdulleri, alabilenler, esyaUygun, odulHavuzu, tekKullanimlik } from './akinOdul';
 import { clearAkin, loadAkin, loadAkinSavas, saveAkin, saveAkinSavas, type AkinKayit } from './akinSave';
 import { isUnlocked, loadDiceStore } from './diceUnlock';
@@ -160,11 +160,11 @@ describe('kayıt, derece ve koşu sonu', () => {
     expect(dereceYaz('zor', 7, 1)).toBe(true);
     expect(akinDereceleri()).toEqual({ 'zor:5': 2, 'zor:7': 1 });
   });
-  /** Koşuyu sonuna dek oynar: her zaferde eşya ödülü. */
-  const tamamla = (chars = KADRO, ek = {}) => {
-    let k: AkinKayit = { ...basla(chars), ek };
+  /** Koşuyu sonuna dek oynar: her zaferde eşya ödülü; `zafer`: bu kadar savaştan sonra yenilir. */
+  const tamamla = (chars = KADRO, ek = {}, uzunluk: 5 | 7 = 5, zafer = 99) => {
+    let k: AkinKayit = { ...basla(chars, uzunluk), ek };
     while (!k.state.result) {
-      k = savasSonu({ ...k, ek: { ...k.ek, savas: k.state.stop } }, bitir(k.state), rng());
+      k = savasSonu({ ...k, ek: { ...k.ek, savas: k.state.stop } }, bitir(k.state, k.state.stop < zafer ? 'party' : 'enemies'), rng());
       const p = k.state.kosu?.oduller?.[0];
       if (!p) break;
       const it = p.tur === 'esya' ? items.find((x) => x.id === p.id)! : undefined;
@@ -202,6 +202,39 @@ describe('kayıt, derece ve koşu sonu', () => {
       expect(esyaAdaylari(k.state, uyeler, it)).toEqual([]);
       for (const c of uyeler) expect(esyaVer(k, uyeler, it.id, c.id)).toBeNull();
     }
+  });
+  it('yenilgide eşya yalnız en az 3 savaş kazanıldıysa', () => {
+    for (const [zafer, hak] of [[1, false], [2, false], [3, true], [4, true]] as const) {
+      const k = tamamla(KADRO, {}, 5, zafer);
+      expect([k.state.result, k.state.stop]).toEqual(['lost', zafer]);
+      expect(esyaHakki(k.state)).toBe(hak);
+      const it = kazanilanEsyalar(k.state)[0]!;
+      const r = esyaVer(k, KADRO, it.id, esyaAdaylari(k.state, KADRO, it)[0]!.id);
+      expect(r !== null, `${zafer} zafer`).toBe(hak);
+      expect(ekOdulEsyalari(k.state)).toEqual([]);
+    }
+    expect(esyaHakki(basla().state)).toBe(false);
+  });
+  it('7 savaşı bitiren üç yeni eşyadan birini daha seçer: teklif sabit, kazanılanlardan ayrı, her seçim bir kez; 5 savaşta yok', () => {
+    expect(ekOdulEsyalari(tamamla().state)).toEqual([]);
+    expect(ekOdulEsyalari(tamamla(KADRO, {}, 7, 6).state)).toEqual([]);
+    const k = tamamla(KADRO, {}, 7);
+    expect(k.state.result).toBe('won');
+    const ek = ekOdulEsyalari(k.state);
+    const kazanilanlar = kazanilanEsyalar(k.state);
+    expect(ek.map((x) => x.id)).toEqual(ekOdulEsyalari(structuredClone(k.state)).map((x) => x.id));
+    expect(new Set(ek.map((x) => x.id)).size).toBe(3);
+    for (const it of ek) { expect(odulHavuzu()).toContain(it); expect(kazanilanlar).not.toContain(it); expect(esyaAdaylari(k.state, KADRO, it).length, it.name).toBeGreaterThan(0); }
+    const a = esyaVer(k, KADRO, ek[0]!.id, esyaAdaylari(k.state, KADRO, ek[0]!)[0]!.id)!;
+    // Eşya yazılınca teklif değişmez; ikinci ek seçim yok, koşuda kazanılanlardan biri hâlâ seçilir.
+    expect(ekOdulEsyalari(a.kayit.state)).toEqual(ek);
+    const alir = (l: SavedCharacter[], it: (typeof ek)[number]) => esyaAdaylari(k.state, l, it)[0]?.id ?? '';
+    expect(esyaVer(a.kayit, a.characters, ek[1]!.id, alir(a.characters, ek[1]!))).toBeNull();
+    const it = kazanilanlar.find((x) => alir(a.characters, x))!;
+    const b = esyaVer(a.kayit, a.characters, it.id, alir(a.characters, it))!;
+    expect([b.kayit.ek.ekVerildi?.esya, b.kayit.ek.verildi?.esya]).toEqual([ek[0]!.id, it.id]);
+    expect(b.characters.flatMap((c) => c.sheet.itemNames).length).toBe(KADRO.flatMap((c) => c.sheet.itemNames).length + 2);
+    expect(esyaVer({ ...k, ek: { hazir: true } }, KADRO, ek[0]!.id, alir(KADRO, ek[0]!))).toBeNull();
   });
   it('yenilgi: kazanılan savaş sayısı ve eşyalar kalır, zar açılmaz', () => {
     let k = basla();

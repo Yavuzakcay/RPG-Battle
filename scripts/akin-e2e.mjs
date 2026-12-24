@@ -1,8 +1,8 @@
 /**
  * Görev AKIN uçtan uca (npm test dışında), gerçek tarayıcıda: ana menü kartı → hazır partiyle tek dokunuş → Game Master araçları
  * olmayan, düşman turları kendiliğinden oynanan savaş → çıkış, sayfa yenileme, ana menüden sürdürme → savaş sonu (ölü üyeyle) →
- * Diriltme ödülü, dinlenme, sonraki savaş → boss → sonuç, açılan zar. Sonra kendi karakterleriyle: koşu sonunda bir eşya asıl
- * karaktere yazılır, başka hiçbir alanı değişmez. Savaş sonları olay eklenerek kurulur (savaşın kendisi birim testlerinde).
+ * Diriltme ödülü, dinlenme, sonraki savaş → boss → sonuç, açılan zar. Sonra kendi karakterleriyle: 3 zaferden sonraki yenilgide bir
+ * eşya asıl karaktere yazılır, başka hiçbir alanı değişmez; 7 savaşı bitiren iki eşya seçer. Savaş sonları olay eklenerek kurulur (savaşın kendisi birim testlerinde).
  *
  * Çalıştırma: `node scripts/akin-e2e.mjs [--ekran <klasör>] [--yalniz telefon|masaustu]` (Vite sunucusu kendiliğinden açılır).
  */
@@ -51,6 +51,16 @@ async function senaryo(ad, viewport) {
   await p.addInitScript(() => { for (const [x, v] of [['effects', 'off'], ['dice-anim', 'off'], ['acilis', 'off'], ['oda-sunucu', 'kapali'], ['reactions', '{"player":"never","enemy":"ai"}']]) localStorage.setItem(`rpg-battle-${x}`, v); });
   const adim = (s) => console.log(`· ${ad}: ${s}`);
   const resim = async (x, tam = false) => { if (ekran) { await p.waitForTimeout(500); await p.screenshot({ path: join(ekran, `akin-${ad}-${x}.png`), fullPage: tam }); } };
+
+  /** Süren savaşı kazanır, ödülü alır, sonraki savaşı açar. */
+  const gec = async (odul = 'kisa') => {
+    await savasiBitir(p);
+    await akinAc(p);
+    await p.click(`[data-testid="akin-odul-${odul}"]`);
+    await p.locator('[data-testid="akin-al"]').first().click();
+    await p.click('[data-testid="akin-sonraki"]');
+    await p.waitForFunction(() => !!document.querySelector('.strip-item') || !!document.querySelector('.boss-intro'));
+  };
 
   await p.goto(url);
   await p.waitForSelector('[data-testid="home-akin"]');
@@ -133,6 +143,7 @@ async function senaryo(ad, viewport) {
   await p.locator('[data-testid="akin-al"]').first().click();
   await p.click('[data-testid="akin-sonraki"]');
   await p.waitForSelector('.strip-item.now');
+  for (let i = 2; i <= 3; i++) await gec();
   const simdi = await p.evaluate(() => localStorage.getItem('rpg-battle-characters'));
   bekle(simdi === once, `koşu sürerken asıl karakter değişti: ${alanFarki(JSON.parse(once), JSON.parse(simdi)).join(', ')}`);
   await savasiBitir(p, { kazanan: 'enemies' });
@@ -151,7 +162,25 @@ async function senaryo(ad, viewport) {
   }, [once, kim]);
   bekle(fark.yeni.length === 1 && fark.ayni, `asıl karaktere yalnız bir eşya yazılmalıydı: ${JSON.stringify(fark)}`);
   bekle(await p.locator('[data-testid="akin-ver"]').count() === 0, 'ikinci eşya verilebiliyor');
-  adim(`yenilgide ${fark.yeni[0]} ${kim} karakterine yazıldı; ölüm ve başka alan yazılmadı`);
+  adim(`3 zaferden sonra yenilgide ${fark.yeni[0]} ${kim} karakterine yazıldı; ölüm ve başka alan yazılmadı`);
+
+  // 7 savaş: bitiren, kazandıklarından birine ek olarak üç yeni eşyadan birini seçer.
+  await p.click('[data-testid="akin-yeni"]');
+  await p.getByRole('radio', { name: '7 savaş' }).click();
+  await p.click('[data-testid="akin-basla"]');
+  await p.waitForSelector('.strip-item.now');
+  await gec('esya');
+  for (let i = 2; i <= 6; i++) await gec();
+  await savasiBitir(p);
+  await akinAc(p);
+  await p.waitForSelector('[data-testid="akin-ek-esya"]');
+  bekle(await p.locator('[data-testid="akin-ek-esya"] .akin-odul').count() === 3, 'ek seçimde üç eşya yok');
+  await resim('7-yedi', true);
+  const say = () => p.evaluate(() => JSON.parse(localStorage.getItem('rpg-battle-characters')).flatMap((c) => c.sheet.itemNames).length);
+  const ilk = await say();
+  for (const x of ['akin-ek-esya', 'akin-esya']) { await p.locator(`[data-testid="${x}"] [data-testid="akin-ver"]`).first().click(); await p.waitForSelector(`[data-testid="${x}"] .akin-verildi`); }
+  bekle(await say() === ilk + 2 && await p.locator('[data-testid="akin-ver"]').count() === 0, '7 savaşta iki eşya seçilmeliydi');
+  adim('7 savaş bitti: ek seçimle birlikte iki eşya yazıldı');
   await ctx.close();
 }
 
