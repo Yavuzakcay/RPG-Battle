@@ -24,6 +24,12 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Haris'in dört eşyasıyla süresi** (180, resmi araç, ortalama / en uzun): ana dalda 283 / 993, bu işle 219 / 719.
 - **Kapsam dışı, düzeltilmedi:** büyü seviyesine bağışık boss (Kara Malek) hasar almadığı büyüye karşı Hellish Rebuke kullanıyor. `spellImmuneFilter` hasarı sonradan siliyor, tepki kalıyor. Ayrı iş.
 - **Doğrulama:** typecheck; ilgili testler (`src/battle`, `src/rules`, `src/map`, `src/sim`, `src/ui`, `src/screens`, `src/room`, `src/app`, `src/content`, `src/data`) yeşil (180'de 815 dosya, 8786 test); build (ana parça 486,82 kB / 500; ana dalda da aynı); check:harita 166/166. check:ses atlandı (ilgisiz).
+## FUZYON-KOSULLU-HASAR: üç füzyon kartında koşullu hasar yazar (2026-12-24; yalnız metin, kural ve kayıt sürümü değişmedi)
+
+- **Eksik:** motor bu üç saldırıda koşul tutunca hasar zarını değiştiriyordu, kartın hasar satırı yazmıyordu: Sky Jackal Beak (hedef Bloodied ise 1d8 + 2), Reachhorse Ram (20+ ft hücumda 2d8 + 2), Hornfang Ram (20+ ft hücumda 1d4).
+- **Düzeltme:** `scripts/fuzyon-canavarlar.ts` koşullu hasarı (`riders.replace`) TR ve EN açıklamaya ve kaydın `damage` metnine yazar. Zar motorun okuduğu kayıttan gelir, metinde elle sayı yok. Metni olmayan yeni koşulda üretici uyarır, test kırmızı yanar (`src/battle/fuzyonGostermelik.test.ts`).
+- **Veri:** yalnız 9 metin satırı değişti; diğer füzyonların hücum eki kartta zaten yazıyordu.
+- **Doğrulama:** typecheck, ilgili 12 test dosyası (125 test), build (ana parça 486,82 kB / 500); üç kart tarayıcıda TR ve EN açıldı. `check:harita` ve `check:ses` atlandı (ilgisiz).
 
 ## ATALET-AYAR: Atalet'in can eki −165 → −25 (2026-12-24; yalnız ayar, kural ve kayıt sürümü değişmedi)
 
