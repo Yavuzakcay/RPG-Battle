@@ -42,6 +42,7 @@ import { srdKayit } from './srdD1';
 import { lateSummonEvents } from './monsterSetup';
 import { ftToHex, hexToFt, hexesWithin, adjacentFt, adjacentHexes } from '../rules/hexScale';
 import { mesafe166On, uzak166 } from './mesafe166';
+import { teslimOldu } from './teslimSurum';
 
 type CastCommand = Extract<Command, { type: 'cast_spell' }>;
 
@@ -486,6 +487,8 @@ export function summonCleanup(state: BattleState): BattleEvent[] {
     if (c.hp <= 0) reason = 'hp';
     else if (s.concentration && owner?.concentration?.spell !== s.spell) reason = 'concentration';
     else if (s.endsOnOwnerDeath && (!owner || owner.life === 'dead')) reason = 'owner';
+    // Görev TESLIM (181+): sahibi teslim oldu.
+    else if (teslimOldu(owner)) reason = 'owner';
     else if (s.until !== undefined && state.round > s.until) reason = 'duration';
     // Kuyruk MB7 (70+): Phantom Steed herhangi bir hasar alınca biter (SRD "The spell ends early if the steed takes any damage").
     else if (s.endsOnDamage && c.hp < c.maxHp) reason = 'damaged';

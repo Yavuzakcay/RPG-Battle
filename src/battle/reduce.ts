@@ -25,6 +25,7 @@ import { buyuKimlikle } from '../data';
 import { homeSide, syncAllegiance } from './allegiance';
 import { POSSESS_FLOOR } from './possessionCore';
 import { syncAuras } from './auras';
+import { TESLIM_FLOOR } from './teslimSurum';
 import { applyFloorChange } from './floorState';
 import { globalRule } from './ruleControl';
 import { applyPoolEvent, trackPools } from './hpPool';
@@ -1813,6 +1814,29 @@ function applyRaw(state: BattleState, event: BattleEvent): BattleState {
       }
       return next;
     }
+    case 'surrendered': {
+      // Görev TESLIM (181+): teslim olanın etkileri (yaratıklardaki), alanları biter; kendisi haritadan çıkar. Lanet ve hastalık izi kalır.
+      const ids = new Set(event.ids);
+      let next = state;
+      for (const c of Object.values(state.combatants)) {
+        if (ids.has(c.id)) continue;
+        next = dropEffects(next, c.id, (e) => ids.has(e.sourceId) && !e.lycanthropy && !e.vampir && !e.hastalik);
+        const cur = next.combatants[c.id] as Combatant;
+        const biten = (cur.conditionTimers ?? []).filter((t) => t.sourceId && ids.has(t.sourceId));
+        if (biten.length) next = withCombatant(next, c.id, { conditionTimers: (cur.conditionTimers ?? []).filter((t) => !biten.includes(t)), conditions: cur.conditions.filter((x) => !biten.some((t) => t.condition === x)) });
+      }
+      for (const id of ids) {
+        const c = next.combatants[id];
+        if (!c) continue;
+        const { grapple: _g, readied: _r, conditionTimers: _t, ...rest } = c;
+        next = { ...next, combatants: { ...next.combatants, [id]: { ...rest, pos: null, offFloor: TESLIM_FLOOR, ...(c.pos ? { floorPos: c.pos } : {}), regenPending: false, concentration: null, conditions: [], effects: [], tempHp: 0 } } };
+      }
+      const zones = next.map?.zones;
+      const kalan = zones?.filter((z) => !ids.has(z.casterId) || !!z.surface || !!z.bead);
+      return kalan && kalan.length !== zones!.length ? { ...next, map: { ...(next.map as NonNullable<BattleState['map']>), zones: kalan } } : next;
+    }
+    case 'surrender_fate':
+      return { ...state, teslimKarari: { choice: event.choice, zaman: event.zaman } };
     case 'possessed': {
       // Kuyruk K64a (sürüm 48): bedene etki (Incapacitated: ev sahibi kontrolü kaybeder), ele geçiren haritadan çekilir.
       const h = state.combatants[event.hostId];

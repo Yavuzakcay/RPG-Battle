@@ -1838,6 +1838,8 @@ export interface BattleState {
   turnIndex: number;
   combatants: Record<string, Combatant>;
   winner?: Side;
+  /** Görev TESLIM (181+): savaş sonunda teslim olanlar için verilen karar ve verildiği an (hizalanmaya bir kez yazılır: `src/app/teslimSonuc.ts`). */
+  teslimKarari?: { choice: import('./teslimSurum').TeslimKarari; zaman: string };
   /** Zar modu (Görev J): otomatik ya da fiziksel zar (yalnızca oyuncular / herkes). Eski kayıtta yok = otomatik. */
   diceMode?: DiceMode;
   /** Kuyruk 31: Serüven savaşı: bittikten sonra parti serbestçe yürür (`explore_move`); çıkış altıgenleri. */
@@ -2232,6 +2234,9 @@ export type Command =
   | { type: 'set_ai_role'; targetId: string; role: 'hasarci' | 'kontrolcu' | 'destek' | 'tank' | null }
   /** Görev HEROIC-INSPIRATION-TAM (112+): Game Master Heroic Inspiration verir; hedefte varsa `passToId` (hakkı olmayan dost) alır, yoksa kaybolur. */
   | { type: 'grant_inspiration'; targetId: string; passToId?: string }
+  /** Görev TESLIM (181+, yalnız Game Master): düşmanlar teslim oldu; savaş bitince akıbetleri (`teslim.ts`). */
+  | { type: 'surrender'; ids: string[] }
+  | { type: 'surrender_fate'; choice: import('./teslimSurum').TeslimKarari; zaman: string }
   /** Görev A1: Game Master birden çok yaratığı tek can havuzunda birleştirir (`hp`/`max` verilmezse üyelerin toplamı). */
   | { type: 'create_hp_pool'; memberIds: string[]; poolId?: string; hp?: number; max?: number; label?: string }
   /** Görev Y1: Game Master yüzey yerleştirir (yağ, su, buz, zehir bulutu…) ya da altıgenlerdeki yüzeyleri kaldırır (`kind` yok). */
@@ -2851,6 +2856,9 @@ export type BattleEvent =
   | { type: 'zone_spotted'; zoneId: string; by: string[] }
   /** Kuyruk S1: haritadan ayrılanlar (Plane Shift; `offFloor: 'duzlem'`, konum yok, sırada atlanır, tarafı ayakta tutmaz). */
   | { type: 'retreated'; actorId: string; ids: string[]; label: string; /** KARAR104-KALAN: çekilme yeri (yoksa `duzlem`; likantropi `likantrop`). */ floor?: string }
+  /** Görev TESLIM (181+): haritadan çıkarlar (`offFloor: 'teslim'`), etkileri, alanları ve çağrıları biter; savaş sonunda seçilen akıbet. */
+  | { type: 'surrendered'; ids: string[] }
+  | { type: 'surrender_fate'; choice: import('./teslimSurum').TeslimKarari; zaman: string }
   /** Kuyruk K64a (sürüm 48): ele geçirme başladı (bedene etki, ele geçiren `offFloor: 'beden'`). */
   | { type: 'possessed'; possessorId: string; hostId: string; label: string; incap: boolean; until: number }
   /** Kuyruk K64a: ele geçirme bitti; ele geçiren `to` altıgeninde belirir, ev sahibi ona savaş sonuna dek bağışık. */

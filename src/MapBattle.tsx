@@ -11,6 +11,8 @@ import { resourceLabel } from './ui/classLabel';
 import { sinif97On } from './battle/sinif97Surum';
 import { karar101On } from './battle/karar101Surum';
 import { heroic112On } from './battle/heroic112Surum';
+import { teslimOldu } from './battle/teslimSurum';
+import { TeslimAkibeti, TeslimOnayi, TeslimSatiri } from './ui/gm/Teslim';
 import { heldBy } from './battle/karar101';
 import { gateActionsFor, gateImage, gateRule, gateState } from './battle/kaleKapi';
 import { activePossession, possessedEffect } from './battle/possessionCore';
@@ -350,6 +352,7 @@ function wakeNotes(state: Parameters<typeof wakeRule>[0]): string[] {
 }
 
 function Drawer(props: { c: Combatant; state: BattleState; onClose: () => void; notes?: string[]; onExhaustion?: (level: number) => void;
+  /** Görev TESLIM (181+): Game Master düşmanı teslim olmuş sayar (onay savaş ekranında). */ onSurrender?: (ids: string[]) => void;
   /** Görev HEROIC-INSPIRATION-TAM (112+): Game Master Heroic Inspiration verir (`passToId`: hakkı varken alacak dost). */ onInspire?: (passToId?: string) => void; onAiRole?: (role: Combatant['aiRole'] | null) => void; onEndPossession?: () => void }) {
   const { c } = props;
   // Süren etkiler (Görev R2): tıklayınca açıklama açılır.
@@ -440,6 +443,7 @@ function Drawer(props: { c: Combatant; state: BattleState; onClose: () => void; 
           )}
         </p>
       )}
+      {props.onSurrender && <TeslimSatiri c={c} state={props.state} onAsk={props.onSurrender} />}
       {/* Görev HEROIC-INSPIRATION-TAM (112+): oyuncu karakterinin hakkı; Game Master verir (varsa aktarır ya da kaybolur). */}
       {c.hi112 && c.life !== 'dead' && <HeroicRow c={c} state={props.state} onInspire={props.onInspire} />}
       <p>{D.moved(c.movementUsed)}</p>
@@ -927,6 +931,8 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
   // Kuyruk S2: Game Master anahtarı "Gizli alanlar" (oyuncu ekranı yalnız partinin bildiği alanları çizer; kayıt dışı).
   const [showHiddenZones, setShowHiddenZones] = useState(false);
   const [confirmWake, setConfirmWake] = useState(false);
+  // Görev TESLIM: onay bekleyen teslim (düşman kimlikleri).
+  const [teslimIds, setTeslimIds] = useState<string[] | null>(null);
   const [jumpAim, setJumpAim] = useState<Offset | null>(null);
   // Kuyruk K58 G8: paket `buyuDegisimi.cikisCagri`: büyünün çıkış noktası (null = kendisi).
   const [originId, setOriginId] = useState<string | null>(null);
@@ -2945,7 +2951,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
               const n = state.order.length;
               const rot = [...state.order.slice(state.turnIndex), ...state.order.slice(0, state.turnIndex)]
                 // Görev MB6b: kontrollü binek kendi kutusunda değil, binicinin kutusunda (rozet).
-                .filter((id) => { const c = state.combatants[id]; return !!c && !c.summon?.gone && !stripMountOf(state, id).hide; });
+                .filter((id) => { const c = state.combatants[id]; return !!c && !c.summon?.gone && !teslimOldu(c) && !stripMountOf(state, id).hide; });
               return { shown: stripAll ? rot : rot.slice(0, 6), hidden: stripAll ? 0 : Math.max(0, rot.length - 6), n };
             })().shown.map((id) => {
               const c = state.combatants[id];
@@ -2958,7 +2964,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                 return <span key={id} role="listitem" className="strip-item unknown" aria-label="Bilinmeyen">?</span>;
               }
               return (
-                <button key={id} role="listitem" className={`strip-item${id === actorId && active ? ' now' : ''}${out ? ' out' : ''}${c.concentration ? ' conc' : ''}${odaHost && c.side === 'party' && kopru.current?.sahip(c.ownerId)?.bagli === false ? ' kopuk' : ''}`}
+                <button key={id} role="listitem" data-side={c.side} className={`strip-item${id === actorId && active ? ' now' : ''}${out ? ' out' : ''}${c.concentration ? ' conc' : ''}${odaHost && c.side === 'party' && kopru.current?.sahip(c.ownerId)?.bagli === false ? ' kopuk' : ''}`}
                   onClick={() => setDrawerId(id)} aria-label={B.drawer.details(c.name)} title={c.concentration ? t().view.concentrating(c.concentration.spell) : c.name}>
                   {framedBadge(c, 30, <AvatarBadge avatar={c.avatar} size={30} ring={c.side === 'party' ? 'var(--party)' : 'var(--enemy)'} title={c.name} />)}
                   {c.concentration && <span className="strip-conc" aria-label={t().view.concentrating(c.concentration.spell)}>◎</span>}
@@ -3982,6 +3988,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                   <button onClick={() => props.onExit(session.state, session.events)}>{props.exitLabel ?? B.newBattle}</button>
                 </div>
                 <NewDiceNotice />
+                <TeslimAkibeti state={state} {...(props.watch ? {} : { onChoose: (choice) => setSession((s) => dispatch(s, { type: 'surrender_fate', choice, zaman: new Date().toISOString() }, Math.random, GM_CONTEXT)) })} />
                 <table>
                   <thead><tr>{B.summary.cols.map((h) => <th key={h}>{h}</th>)}</tr></thead>
                   <tbody>
@@ -4029,6 +4036,10 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
             <button className="hud-btn" onClick={() => setLogOpen((o) => !o)}>{B.log(logOpen)}</button>
           </div>
 
+          {teslimIds && state.status === 'active' && (
+            <TeslimOnayi ids={teslimIds} state={state} left={Math.max(8, box.w / 2 - 140)} onCancel={() => setTeslimIds(null)}
+              onGo={() => { const ids = teslimIds; setTeslimIds(null); setEnemyRun(0); dice.play((rng) => dispatch(session, { type: 'surrender', ids }, rng, GM_CONTEXT)); reset(); }} />
+          )}
           {confirmWake && sleepingDragon(state) && (
             <div className="bubble warn" style={{ left: Math.max(8, box.w / 2 - 140), top: 60, width: 280 }} role="dialog" aria-label={B.wakeDialog.label}>
               <strong>{B.wakeDialog.title}</strong>
@@ -4220,6 +4231,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
           {drawerId && state.combatants[drawerId] && (
             <Drawer c={state.combatants[drawerId] as Combatant} state={state} onClose={() => setDrawerId(null)}
               notes={state.combatants[drawerId]?.asleep ? wakeNotes(state) : undefined}
+              {...(props.watch ? {} : { onSurrender: (ids: string[]) => { setDrawerId(null); setTeslimIds(ids); } })}
               onExhaustion={state.status === 'active' ? (level) => setSession((s) => dispatch(s, { type: 'set_exhaustion', targetId: drawerId, level }, Math.random, GM_CONTEXT)) : undefined}
               onInspire={state.status === 'active' && heroic112On(state) ? (passToId) => setSession((s) => dispatch(s, { type: 'grant_inspiration', targetId: drawerId, ...(passToId ? { passToId } : {}) }, Math.random, GM_CONTEXT)) : undefined}
               onAiRole={state.status === 'active' ? (role) => setSession((s) => dispatch(s, { type: 'set_ai_role', targetId: drawerId, role: role ?? null }, Math.random, GM_CONTEXT)) : undefined}
