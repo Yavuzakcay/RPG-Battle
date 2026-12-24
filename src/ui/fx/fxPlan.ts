@@ -92,6 +92,8 @@ export interface FxShot {
   /** Kuyruk E4c: çapa oranı (karenin üstten) jetonun tabanına, saydamlık. */
   anchor?: number;
   alpha?: number;
+  /** DONUSUM-ANIM: sırası (`delay`) gelene dek hiç görünmez (ilk karesi de). */
+  gizli?: true;
 }
 
 /** Kuyruk E2: büyü bağlaması (data/efekt-baglama.json `buyu`). */

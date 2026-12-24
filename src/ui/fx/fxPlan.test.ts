@@ -4,7 +4,7 @@ import esleme from '../../../data/sprite-esleme.json';
 import kesim from '../../../data/efekt-kesim.json';
 import mevcut from '../../../data/sprite-mevcut.json';
 import mapBattleSrc from '../../MapBattle.tsx?raw';
-import layerSrc from './FxLayer.tsx?raw';
+import stripSrc from './Strip.tsx?raw';
 import { FX, SCREEN_BUDGET, STATUS_ICON_FILES, TOKEN_BUDGET, allocate, angleDeg, deathShots, fxShots, groundFx, protectionSprite, stillFrame, wallAngle } from './fxPlan';
 import { statusIcons } from '../damageFloats';
 import { mk, setup } from '../../battle/fixtures';
@@ -153,7 +153,7 @@ describe('animasyon bütçesi ve ayarlar', () => {
     expect(allocate(reqs(3), { enabled: true, reduceMotion: true }).size).toBe(0);
     expect(stillFrame(FX['alan-ates']!)).toBe(3);
     // Statik kare animasyonsuz çizilir; savaş ekranı ayarı ve hareketi azaltı efekt katmanına ve durum döngülerine geçirir.
-    expect(layerSrc).toContain("transform: `translateX(${-s.w * frame}px)`");
+    expect(stripSrc).toContain("transform: `translateX(${-s.w * frame}px)`");
     expect(mapBattleSrc).toContain('reduceMotion: reduceMotion || !fxOn');
     expect(mapBattleSrc).toMatch(/<FxShots[^>]*enabled=\{fxOn\} reduceMotion=\{reduceMotion\}/);
     expect(mapBattleSrc).toMatch(/<FxGround[^>]*enabled=\{fxOn\} reduceMotion=\{reduceMotion\}/);

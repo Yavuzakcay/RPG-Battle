@@ -2,6 +2,21 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## DONUSUM-ANIM: dönüşüm ve diriltme animasyonu (2026-12-25; yalnız görünüm, kural, kayıt ve oda protokolü sürümü aynı)
+
+- **Dönüşüm (1,6 sn):** jeton ışıklı silüete döner, eski ve yeni biçimin silüeti gittikçe hızlanarak yer değiştirir, `donusum-flas` bir kez parlar, yeni biçim silüetten çıkar. Boy ve gövde merkezi silüet sürerken eskiden yeniye kayar. Eski hâle dönüş aynı düzenin kısası (0,8 sn). Bütün çizim jetonun kendi görsellerinden; dışarıdan görsel, ses ya da ad alınmadı.
+- **Kapsam olaydan gelir:** `shape_changed` (Wild Shape, Polymorph, True Polymorph, Shapechange, Karadul örümceği) ve dönüşü (bırakma, biçim canı bitince, konsantrasyon, Incapacitated, 0 HP). Ele geçirme hariç. Animal Shapes kullanıcı kararıyla savaş dışı olduğu için bugün savaşta hiç oynamaz; olay gelirse kendiliğinden oynar.
+- **Tek flaş:** animasyonu oynayan jetonda büyünün kendi flaşı ve dirilmenin genel iyileşme ışığı ayrıca çizilmez; biçimle gelen geçici can parıltısı dönüşümden sonra oynar. Hedef kurtarmayı geçerse büyünün flaşı eskisi gibi.
+- **Diriltme (1,2 sn):** yerde karanlık yatan jetonun altından ışık yükselir (`iyilestir-buyuk`, yeşilden altına), jeton aydınlanıp doğrulur. Revivify, dirilten nefes, küllerinden doğma ve Hidden Head. Prone kalan yaratık (savaşta ölen karakter kurala göre yerde kalır) yarı doğrulup yerdeki duruşunda biter; tam ayakta gösterilseydi hareketini harcayıp kalkması gerektiği yanlış anlaşılırdı.
+- **Son biçim her zaman güncel durumdan:** animasyon kaydı yalnız önceki hâli taşır. Yeni olay gelirse eskisinin yerini alır, girip aynı adımda çıkan biçim hiç oynamaz. Hiçbir komut ve yapay zekâ kararı animasyonu beklemez.
+- **Geçmiş oynamaz:** kayıt yükleme, geç katılma ve tam anlıkta günlük canlı devam sayılmaz. Odaya yeniden bağlanınca yakalanan olaylar istemcide `gecmis` işareti alır (oda mesajları aynı) ve oturumda `gecmisSonu` ile sınırlanır. Aynı kural bu olayların bütün tek seferlik efektlerine de işler: dönen oyuncunun ekranında kaçırdığı patlamalar bir anda oynamıyor.
+- **Biçimdeyken** alt soy, boya ve kanat zaten görünmüyordu; Berserker öfke efekti de artık gizli, dönünce geri gelir.
+- **Yer:** çizim ve karar tembel efekt parçasında; savaş ekranına `JetonFigur` sarmalayıcısı girdi. Süreler `data/efekt-baglama.json` `donusumAnim`.
+- **Bilerek değiştirilmedi:** parti jetonunun boyu türünden gelir, biçimin boyutuna göre büyümez (Wild Shape'le ayı olan Medium karakter aynı boyda). Boy geçişi bu yüzden en çok düşman ve canavar hedeflerde görünür.
+- **Animasyonu olmayan başka değişimler (listelendi, yapılmadı):** boss faz görseli (patlaması var, görsel birden değişir), Size Shift, Enlarge/Reduce ve Large Form boyu, Celestial uyanışı, ek paketlerin `bicim` gücü, likantrop dönüşümü, uyuyan ejderhanın uyanması, Gaseous Form ve Alter Self (kendi efektleri var).
+- **Test değişikliği:** iki kaynak testi yeni yere bakar (`Strip` ayrı dosyaya taşındı, figürü `JetonFigur` çiziyor); beklentiler aynı.
+- **Doğrulama:** typecheck; 51 ilgili test dosyasında 466 test (28'i yeni); build, ana parça 494,78 kB / 500 (büyümedi); check:harita 176/176 (v1 92, v2 84); aktarıcının tür denetimi ve kuru paketi; gerçek tarayıcıda `node scripts/donusum-e2e.mjs`; check:ses atlandı (ilgisiz). Görüntü `docs/sabah/donusum-anim.jpg`.
+
 ## ESKI-HARITA PR-1: seçicide yalnız 3 ft haritalar (2026-12-25; yalnız harita, veri ve metin; kural sürümü ve kayıt sürümü aynı)
 
 - **Kural (kullanıcı kararı):** Game Master seçicisinde v2'si olmayan harita görünmez; test `src/map/eskiHarita.test.ts`. Geçici tek istisna Taht Salonu (`kale-taht-salonu`), v2'si PR-2'de gelir.

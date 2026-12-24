@@ -89,7 +89,8 @@ describe('ışık hüzmesi (Görev V2)', () => {
   it('halka yalnızca resimsiz jetonda: halka figürle aynı grupta (`.fig ~ .ring` gizler); eski işaret halkaları yok', () => {
     // Vitest CSS'i işlemediği için CSS kuralı ekran görüntüsüyle doğrulandı; burada çizim yapısı denetlenir.
     const tsx = mapBattleSrc;
-    expect(tsx).toMatch(/<AvatarCircle[^>]*\/>\s*\{\/\*[^*]*\*\/\}\s*<circle cx=\{p\.x\} cy=\{p\.y\} r=\{r\} className="ring" \/>\s*<\/g>/);
+    // DONUSUM-ANIM: figürü `JetonFigur` çizer (animasyon yokken `AvatarCircle`'ın aynısı; `fx/donusum.test.tsx` denetler).
+    expect(tsx).toMatch(/<JetonFigur c=[^\n]*\n[^\n]*\/>\s*\{\/\*[^*]*\*\/\}\s*<circle cx=\{p\.x\} cy=\{p\.y\} r=\{r\} className="ring" \/>\s*<\/g>/);
     for (const old of ['className="pick-ring"', 'area-mark']) expect(tsx).not.toContain(old);
     expect(tsx).toContain('className="beams"');
   });
