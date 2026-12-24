@@ -1878,6 +1878,9 @@ export const TR_EXTRA = {
     /** Görev S2: altıgendeki nesne. */
     object: (name: string, hp: number, max: number, ac: number, st: string) => `nesne: ${name} (HP ${hp}/${max}, AC ${ac}${st ? `, ${st}` : ''})`,
     objectState: { open: 'açık', closed: 'kapalı', locked: 'kilitli', tipped: 'devrik' } as Record<string, string>,
+    /** Görev NESNE-GORUNUM: v2 haritada nesne simgesinin ve bilgi kutusunun durumu; ekran okuyucu listesinin adı. */
+    nesneDurum: { open: 'açık', closed: 'kapalı', locked: 'kilitli', tipped: 'devrik', burning: 'yanıyor', lit: 'yanıyor', out: 'sönük', read: 'okundu', loaded: 'yüklü', spent: 'boş', solved: 'çözüldü', pulled: 'çekildi', notPulled: 'çekilmedi' },
+    nesneListesi: 'Haritadaki nesneler',
     /** Görev Y1: altıgendeki yüzeyler (ad, kalan tur; ev kuralı işaretli). */
     surface: (list: string) => `yüzey: ${list}`, surfaceRounds: (n: number) => `${n} tur`, houseRule: 'ev kuralı',
     /** Kuyruk K56: arazi etiketleri (bilgi kartı). */

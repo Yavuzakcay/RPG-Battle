@@ -66,7 +66,7 @@
   {"kind":"powderKeg","at":[30,13]},
   {"kind":"powderKeg","at":[10,18]},
   {"kind":"powderKeg","at":[28,15]},
-  {"kind":"powderKeg","at":[31,11]}
+  {"kind":"powderKeg","at":[31,10]}
  ],
  "goals": {
   "mode": "any",

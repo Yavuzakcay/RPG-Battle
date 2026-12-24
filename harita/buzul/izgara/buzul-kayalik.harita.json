@@ -98,7 +98,7 @@
   [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-3,-3,-3,-3]
  ],
  "objects": [
-  {"id":"muhur","kind":"iceSeal","at":[21,6]}
+  {"id":"muhur","kind":"iceSeal","at":[21,6],"resimde":true}
  ],
  "oneriHedef": {
   "ad": {"tr":"Buz mührünü kır","en":"Break the ice seal"},

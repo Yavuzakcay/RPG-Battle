@@ -65,6 +65,7 @@
   "nesneler": [
     { "id": "donjon-kapi", "tur": "door", "poligon": [[1170, 320], [1320, 320], [1320, 400], [1170, 400]] }
   ],
+  "resimde": {"donjon-kapi": false},
   "cikis": [
     { "ad": "guney-kopru", "hedef": "kale-onu", "poligon": [[1140, 1600], [1345, 1600], [1350, 1664], [1135, 1664]] },
     { "ad": "ic-kale-kapisi", "hedef": "kale-taht-salonu", "poligon": [[1165, 320], [1325, 320], [1325, 400], [1165, 400]] },

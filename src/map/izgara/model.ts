@@ -108,6 +108,12 @@ export interface IzgaraVeri {
   yariEngel?: readonly EngelPoligonu[];
   zemin?: readonly ZeminBolgesi[];
   nesneler?: readonly NesneYeri[];
+  /**
+   * Görev NESNE-GORUNUM: harita nesnesi varyantın resminde çizili mi (resme bakılarak, nesne başına; türden tahmin edilmez).
+   * Anahtar nesnenin kimliği, kimliksizse v1 kaydındaki yeri (`objects[2]`); değer true (bütün varyantlarda), false ya da çizili
+   * olduğu varyantların listesi. Derleyici kaydın nesnesine `resimde` yazar (false yazılmaz); köprü türden bilinir, yazılmaz.
+   */
+  resimde?: Readonly<Record<string, boolean | readonly string[]>>;
   yerler?: readonly KoordinatYeri[];
   rampa?: readonly Rampa[];
   yukseklik?: readonly YukseklikBolgesi[];

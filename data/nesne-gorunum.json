@@ -1,0 +1,20 @@
+{
+  "not": "Görev NESNE-GORUNUM (yalnız çizim, yalnız v2 haritalar). Resimde çizili nesnede sprite yok, kendi altıgeninde simge var (`resimde`, harita/<bolge>/izgara/<kimlik>.json); kapı, kale kapısı ve kol her zaman simgeyle. Ölçüler altıgen boyunun (düz kenardan düz kenara, 3 ft) katı.",
+  "simge": { "cap": 0.58, "halka": 0.055, "cizim": 0.4 },
+  "hepSimge": ["door", "gate", "lever", "gate_door", "gate_portcullis", "gate_bridge", "gate_chain"],
+  "engel": { "kalinlik": 0.2, "kaleKalinlik": 0.26, "uc": 0.46, "tahta": 0.3 },
+  "engelElle": {
+    "not": "Engelin yönü çevredeki duvarlardan bulunur (`kapiEngeli`); duvar yön vermeyen kapıda elle: \"<harita>/<nesne>\": [açı (derece), boy (altıgen boyu)]. Lav Salonu kapısı doğu duvarının önünde, iki altıgeni duvara dik.",
+    "derinlikler-lav-salonu/lav-kapisi": [-82, 2]
+  },
+  "golge": { "en": 0.42, "boy": 0.13, "alt": 0.05 },
+  "taban": 0.45,
+  "boyVarsayilan": 1,
+  "boy": {
+    "oilBarrel": 1, "powderKeg": 1, "chest": 1, "table": 1.4, "brazier": 1, "cauldron": 1.1, "ballista": 1.6,
+    "bonePile": 1.1, "plaque": 0.9, "statueEye": 0.9, "iceSeal": 1.2, "rock": 0.9, "statue": 1.5, "sword": 0.9,
+    "tent": 1.6, "tree": 1.6, "boulderPile": 1.6, "crackedWall": 1.4, "frozenFall": 1.6,
+    "key": 0.6, "chain": 0.6, "bucket": 0.6, "benchLeg": 0.6, "cudgel": 0.6, "droppedItem": 0.6, "spellbook": 0.6,
+    "potion": 0.6, "wand": 0.6, "amulet": 0.6, "ring": 0.6
+  }
+}

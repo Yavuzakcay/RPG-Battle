@@ -45,9 +45,9 @@
   "note": "Çalılıkta (g, +2), ağaç (a), kaya (r), kütük (k) ve fıçı/sandık (x) dibinde gizlenilir."
  },
  "objects": [
-  {"id":"kemik1","kind":"bonePile","at":[6,9]},
-  {"id":"kemik2","kind":"bonePile","at":[24,7]},
-  {"id":"kemik3","kind":"bonePile","at":[22,14]}
+  {"id":"kemik1","kind":"bonePile","at":[6,9],"resimde":true},
+  {"id":"kemik2","kind":"bonePile","at":[24,7],"resimde":true},
+  {"id":"kemik3","kind":"bonePile","at":[22,14],"resimde":true}
  ],
  "variants": [
   {

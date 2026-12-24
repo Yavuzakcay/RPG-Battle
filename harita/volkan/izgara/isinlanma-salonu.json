@@ -37,8 +37,10 @@
     {"id": "malzeme2", "tur": "chest", "poligon": [[780, 1050], [870, 1050], [870, 1140], [780, 1140]]},
     {"id": "malzeme3", "tur": "chest", "poligon": [[1720, 1060], [1810, 1060], [1810, 1150], [1720, 1150]]}
   ],
+  "resimde": {"malzeme1": true, "malzeme2": true, "malzeme3": true, "objects[3]": false},
   "yerler": [
     {"yol": "startZones.players.hexes", "poligon": [[1110, 1220], [1430, 1220], [1430, 1690], [1110, 1690]]},
+    {"yol": "objects[3].at", "noktalar": [[1908, 869]]},
     {"yol": "goals.list[].options[][].hexes", "poligon": [[1200, 690], [1340, 690], [1340, 790], [1200, 790]]}
   ],
   "cikis": [

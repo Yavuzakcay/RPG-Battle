@@ -2,6 +2,30 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## NESNE-GORUNUM: harita nesneleri resme otursun (2026-12-24; kural, kayıt ve oda protokolü sürümü aynı)
+
+- **Sorun:** v2 haritaların resminde kapı, kazan, mangal ve çadır zaten çizili; üstlerine bir de karşıdan çizilmiş, altıgenden büyük nesne görseli geliyordu.
+- **Karar resme bakılarak, nesne başına:** 21 haritadaki 72 nesnenin hepsine gündüz ve gece resminde bakıldı. 43'ü resimde var, 29'u yok; gece ile gündüz hiçbirinde ayrışmadı. Karar ızgara dosyasında `resimde` alanında (`true`, `false` ya da çizili olduğu varyantlar). Köprü dışında kararı yazılmamış nesne varsa harita derlenmez. Köprü kuralı aynı (6 köprü, simge de yok).
+- **Resimde çizili nesne:** görsel yok, kendi altıgeninde koyu zeminli, altın halkalı SVG simge. Çap altıgenin %58'i. Durum biçimle anlatılır (alev, duman, asma kilit, aralık kanat, tik), yalnız renkle değil.
+- **Kapı, kale kapısı ve kol (kullanıcı kararı):** resimde olsa da olmasa da simgeyle. Kapı görseli v2'de hiç kullanılmaz, Game Master'ın sonradan koyduğu kapıda da.
+- **Kapalı ya da kilitli kapı:** altıgenlerinin ortasından geçen ince ahşap engel. Yönü çevredeki duvarlardan bulunur; Lav Salonu kapısı duvarına dik iki altıgende durduğu için yönü elle yazıldı (`data/nesne-gorunum.json` `engelElle`).
+- **Resimde olmayan nesne:** görsel gerçek boyunda (fıçı ve sandık 1 altıgen, balista 1,6, hiçbiri daha büyük değil), yumuşak ölçekle, altında hafif gölge.
+- **Yeri değişen nesne** resimdeki çizimden ayrıldığı için görselle çizilir; taşınan ve sonradan konan da öyle.
+- **Taşınan üç barut fıçısı** ([sütun, satır]): Portal Salonu [30,8] → [27,9], Kanyon Köprüsü [26,13] → [29,9], Volkanik Demirhane [31,11] → [31,10]. Daha yakındaki altıgenler lav kıyısı (1d6 ateş) ya da parti başlangıcı olduğu için atlandı. Yalnız yeni savaşta; kayıtlı savaşta fıçı eski yerinde.
+- **Test:** v2'de hiçbir nesne lavda, uçurumda ya da duvarda başlamaz. Altıgeni kendisi kapatan türler hariç: kapılar, çatlak duvar, donmuş şelale, heykel gözü, çadır, ağaç, köprü.
+- **Resimde var sayılanlar (kullanıcı onayladı):** Buzul Kayalıkları'nın buz mührü (karlı kaya tümseği), Buz Tapınağı'nın donmuş şelalesi (buz duvarı), Kemik Açıklığı'nın küçük kemik yığını, Portal Salonu'nun ve Maden Ocağı'nın sandıkları (tahta kasalar).
+- **Kayan sekiz nesne taşındı (kullanıcı kararı; yalnız v2, [sütun, satır]):**
+  - Kendi çiziminin altıgenine: Lav Salonu'nun mangalları [28,7] → [29,8], [33,7] → [32,7], [30,11] → [29,11], [33,12] → [33,11]; Buz Tapınağı'nın mangalı [21,11] → [22,11]; Cadının Kampı'nın kazanı [33,7] → [32,6]. Ölçüt: gövdesinin ortasına en yakın, üstünde durulabilen altıgen. Lav Salonu'nun ilk mangalı, Buz Tapınağı'nın mangalı ve kazan iki altıgenin sınırına çizili olduğundan simge çizimin tam ortasına düşmez.
+  - Açık zemine: Maden Ocağı'nın mangalı sütundan [38,6] → [40,6] (daha yakın [37,7] Large gövdeye sütun arkasını kapatıyordu, [39,7] hâlâ sütunun üstüne biniyordu); Batık Kale'nin kemik yığını ağaçtan [23,5] → [24,5].
+  - Mangalın ışığı, kazanın buharı ve kemik yığınının kuralı nesnenin yerini okuduğu için birlikte taşındı. Cadının Kampı'nın gece ışığı kazanda değil, resimdeki kamp ateşinde; o yerinde kaldı. Lav Salonu, Buz Tapınağı ve Cadının Kampı'nın başlangıç bölgeleri yeniden derlenince birkaç altıgen değişti.
+  - Geçiş kapanmadı: tek altıgenli yaratık haritanın aynı yerlerine ulaşıyor; Medium gövde yalnız Lav Salonu kapısının güney köşesindeki [34,10]'a artık sığmıyor.
+  - Kayıtlı savaşta nesne eski yerinde kalır ve resimdeki çizimden ayrı görselle çizilir.
+- **Düzeltilmedi:** v1 Mielikki Gölü'nün geçit sandığı duvar harfinde (v1 haritalara dokunulmadı).
+- **Sandık:** açık hâlin simgesi hazır, ama motorda sandığı açan bir eylem yok; oyunda şimdilik hep kapalı görünür.
+- **Ekran okuyucu:** harita tek resim sayıldığından içindeki adlar okunmuyordu; görünen nesneler artık ayrı bir gizli listede adı ve durumuyla, iki dilde. Bulunmamış gizli nesne ve sisteki nesne listede de yok.
+- **v1 haritalar** aynen.
+- **Doğrulama:** typecheck; ilgili 85 test dosyasında 1282 test, `birlesik` ile eşitlendikten sonra 10 dosyada 179 test yeniden; build, ana parça 494,79 kB / 500 (değişmedi); check:harita ilk turda 173/173 (v1 92, v2 81; v1 Buz Tapınağı gündüz zaman aşımına uğradı, tek başına yinelenince geçti), taşınan beş haritada 8/8; aktarıcının tür denetimi ve kuru paketi. 21 haritanın önce/sonra görüntülerine ve telefon ekranına bakıldı. check:ses atlandı (ilgisiz).
+
 ## MALEK-SECICI: Kara Malek Krateri boss sırasıyla (2026-12-24; yalnız arayüz, kural sürümü ve kayıt sürümü aynı)
 
 - **Sıra (kullanıcı kararı):** harita seçicide bölgenin kartları `data/boss-kademe.json` `zincirler.malek.sira` sırasıyla dizilir (`src/app/bossSirasi.ts`); ikinci liste yok, zincirin sırası değişirse kartlar da değişir. Bölgeye dokununca ilk boss'un haritası (Neon Arena) seçili gelir. Öteki bölgelerin sırası aynı.

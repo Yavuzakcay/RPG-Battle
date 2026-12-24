@@ -46,10 +46,10 @@
  },
  "seferKurallari": ["barutPatlama"],
  "objects": [
-  {"id":"malzeme1","kind":"chest","at":[10,11]},
-  {"id":"malzeme2","kind":"chest","at":[12,11]},
-  {"id":"malzeme3","kind":"chest","at":[25,12]},
-  {"kind":"powderKeg","at":[30,8]}
+  {"id":"malzeme1","kind":"chest","at":[10,11],"resimde":true},
+  {"id":"malzeme2","kind":"chest","at":[12,11],"resimde":true},
+  {"id":"malzeme3","kind":"chest","at":[25,12],"resimde":true},
+  {"kind":"powderKeg","at":[27,9]}
  ],
  "goals": {
   "mode": "any",

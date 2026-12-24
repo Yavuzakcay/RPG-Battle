@@ -83,6 +83,7 @@
     {"id": "agac1", "tur": "tree", "poligon": [[620, 60], [700, 60], [700, 130], [620, 130]]},
     {"id": "agac2", "tur": "tree", "poligon": [[90, 260], [160, 260], [160, 340], [90, 340]]}
   ],
+  "resimde": {"agac1": true, "agac2": true},
   "yerler": [
     {"yol": "rules.#bridgeBreak.bridges.kopru1", "poligon": [[742, 282], [808, 178], [938, 228], [1068, 278], [1002, 392], [892, 342]]},
     {"yol": "rules.#bridgeBreak.bridges.kopru2", "poligon": [[390, 632], [470, 533], [610, 608], [760, 678], [680, 782], [530, 712]]},
