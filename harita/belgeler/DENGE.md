@@ -2,6 +2,52 @@
 
 5. seviye 5 kişilik parti (Bor, Mira, Tavi, Sela, Kael), her senaryo 200 savaş, tohum 1–200, iki taraf da yapay zekâ ile. Komut: `npm run sim -- 200`. Hedef: parti galibiyeti %60–80. Canavar sayıları ve değerleri değiştirilmedi.
 
+## Not: AKIN-AYAR (2026-12-24, kural sürümü 181) — 15 satırın 13'ü hedefte; 13. seviye Kolay ve 17. seviye Normal sonradan 0,80'e çekildi, ölçülmedi
+
+Akın koşusunu bitirme oranı: 5 savaş, 4 kişi, satır başına 50 koşu (tohum 1–50), iki taraf da yapay zekâ. Hedef Kolay %70, Normal %45, Zor %20, her biri ±10. Standart hata yaklaşık ±7 puan.
+Parti `boss-hedef`: 9. seviyeye dek `a2-klasik` ile aynı dört kişi. `a2-klasik`'in 10 ve üstü seviye verisi yok. Büyülü eşya yok, ödül eşyaları koşuda kazanılır.
+
+| Seviye | Zorluk | Hedef % | İlk ölçüm | Çarpan (önce → sonra) | **Son (veride)** | Boss'ta kayıp | Tur sınırı |
+|---:|---|---:|---:|---:|---|---:|---:|
+| 3 | Kolay | 70 | %80 | 1 | **%80** hedefte (sınırda) | 8 | 1 |
+| 3 | Normal | 45 | %52 | 1 | **%52** hedefte | 12 | 1 |
+| 3 | Zor | 20 | %38 | 1 → 1,1 | **%18** hedefte | 16 | 1 |
+| 5 | Kolay | 70 | %70 | 1 | **%70** hedefte | 13 | 1 |
+| 5 | Normal | 45 | %46 | 1 | **%46** hedefte | 16 | 3 |
+| 5 | Zor | 20 | %14 | 1 | **%14** hedefte | 15 | 0 |
+| 9 | Kolay | 70 | %80 | 0,75 | **%80** hedefte (sınırda) | 1 | 1 |
+| 9 | Normal | 45 | %66 | 0,75 → 0,85 | **%36** hedefte | 6 | 4 |
+| 9 | Zor | 20 | %12 | 0,75 | **%12** hedefte | 14 | 3 |
+| 13 | Kolay | 70 | %92 | 0,56 → 0,85 → 0,80 | 0,85 ile %54 ⚠ zor; 0,80'e çekildi, ölçülmedi; model tahmini ≈%62 | 8 | 1 |
+| 13 | Normal | 45 | %86 | 0,56 → 0,92 | **%50** hedefte | 13 | 1 |
+| 13 | Zor | 20 | %66 | 0,56 → 0,85 | **%22** hedefte | 13 | 2 |
+| 17 | Kolay | 70 | %90 | 0,42 → 0,78 | **%78** hedefte | 5 | 2 |
+| 17 | Normal | 45 | %92 | 0,42 → 0,85 → 0,80 | 0,85 ile %32 ⚠ zor; 0,80'e çekildi, ölçülmedi; model tahmini ≈%40 | 10 | 3 |
+| 17 | Zor | 20 | %80 | 0,42 → 0,77 | **%10** hedefte (sınırda) | 15 | 1 |
+
+- **Ayar (yalnız düşman bütçesi, `data/akin.json`):** Normal boss katı 1,35 → 1,2 (5. seviye Normal %26 → %46). 9. seviye çarpanı 0,68 → 0,75. İlk ölçümde tutmayan sekiz satıra birer düzeltme yapıldı.
+- **Eğri artık zorluk başına:** bir satırı düzeltmek aynı seviyenin öbür satırlarını değiştirmez. Ölçülen seviyelerin arası doğrusal. Kişi başına bütçe 1'den 20'ye her seviyede artar (test denetler).
+- **Düzeltmeler nasıl seçildi:** ölçülen 1.350 koşunun gerçek düşman XP'sinden savaş kazanma olasılığı uyduruldu. Eğim bütün seviyelerde aynı çıktı.
+- **Son iki sayı (kullanıcı kararı):** 13. seviye Kolay ve 17. seviye Normal 0,80'e çekildi, ölçülmedi; model tahmini ≈%62 ve ≈%40. Bu iki satırın boss ve tur sınırı sütunları 0,85 ile ölçülen koşulardandır.
+- **Bulunan hata:** 12 koşu, iri düşman haritaya yerleşemediği ve savaş hiç başlamadığı için kayıp sayılmıştı (Purple Worm Kanyon Nehri'nde, 4–5 Tyrannosaurus Rex dar haritada). Oyunda da koşu orada tıkanırdı.
+  Hata düzeltildi, son ölçümdeki 11 koşu aynı bütçeyle yeniden oynandı; tablo düzeltilmiş hâlidir. Düzeltmeden önce: 13 Zor %20, 17 Kolay %76, 17 Normal %28, 17 Zor %6.
+- **7 savaş:** kullanıcı kararıyla ayarlanmadı ve yeniden ölçülmedi; daha uzun olduğu için daha zor kalır.
+- **Kural sürümü 183:** güncel kodla altı satırdan 24 koşu yinelendi, 24'ü de aynı sonucu verdi.
+- **Ölçülmeyen:** 1, 2, 4, 6–8, 10–12, 14–16 ve 18–20. seviyeler (18–20 tahmin), 4'ten az ya da çok üye, büyülü eşyayla gelen parti.
+- Komut: `npm run sim:akin -- 50 --seviye 3,5,9,13,17`.
+
+## Not: BAGISIK-TEPKI (2026-12-24, kural sürümü 183; ölçüm 182 numarasıyla, #244 girmeden) — Kara Malek'in gücü pratikte aynı
+
+Kara Malek, taze parti (`boss-hedef-buyulu`), aynı 180 tohum, kuralsız (181) ↔ kurallı. Taze parti ölçümü yalnız karşılaştırma içindir; Kara'nın hedefi dinlenmiş partiye karşı ölçülür (YZ-DUVAR-ZAMAN). Komut: `npx vite-node src/sim/kademeZincir.ts -- 180 --kip tek --hal malek-kara`.
+
+| | önce | sonra |
+|---|---:|---:|
+| Parti kazandı | 57 (%32) | 60 (%33) |
+| Ortalama tur | 16,3 | 16,1 |
+| Kara'nın kalan canı | 165 | 156 |
+
+54 savaş farklı oynandı; sonuç 11'inde değişti (7 parti lehine, 4 aleyhine).
+
 ## Not: AKIN (2026-12-24, kural sürümü 180) — tek ayar turu; dört satır hedefe yakın, 5. seviye Normal zor ⚠, 9. seviye Kolay kolay ⚠
 
 Akın koşusunu bitirme oranı: 4 kişilik `a2-klasik` partisi, satır başına 50 koşu (tohum 1–50), iki taraf da yapay zekâ. Hedef Kolay ≈%70, Normal ≈%45, Zor ≈%20.

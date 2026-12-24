@@ -1,6 +1,7 @@
 /**
- * Görev AKIN ölçümü: `npm run sim:akin -- [koşu] [--seviye 5,9] [--zorluk kolay,normal,zor] [--uzunluk 5] [--parti a2-klasik]
+ * Görev AKIN ölçümü: `npm run sim:akin -- [koşu] [--seviye 5,9] [--zorluk kolay,normal,zor] [--uzunluk 5] [--parti boss-hedef]
  * [--ilk 1] [--satir] [--ayrinti]`. Bitirme oranı; `--satir`: her koşu bir JSON satırı (paralel düzenleyici).
+ * Parti `boss-hedef`: 9. seviyeye dek `a2-klasik` ile aynı dört kişi, 10–20. seviye verisi de tam.
  */
 import { loadTrExtra } from '../i18n';
 import { loadClassData, loadMonsters } from '../data';
@@ -22,7 +23,7 @@ for (const seviye of opt('seviye', '5,9').split(',').map(Number)) for (const uz 
   const t0 = Date.now();
   const r: AkinOlcum[] = [];
   for (let i = 0; i < n; i++) {
-    const x = akinKosusu(partyAt(seviye, opt('parti', 'a2-klasik') as PartyKind), zorluk, uz, ilk + i);
+    const x = akinKosusu(partyAt(seviye, opt('parti', 'boss-hedef') as PartyKind), zorluk, uz, ilk + i);
     r.push(x);
     if (satir) console.log(JSON.stringify({ seviye, uz, zorluk, tohum: ilk + i, ...x }));
   }

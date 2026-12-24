@@ -7,6 +7,7 @@ import data from '../../data/akin.json';
 import { getMonster } from '../data';
 import { RAW_MAPS } from '../map/maps';
 import { blankCharacter, suggestedScores } from '../rules/builder';
+import { encounterBudget } from '../rules/budget';
 import { fullStatus, type CharacterStatus } from '../rules/characterRest';
 import type { CharacterSheet } from '../rules/stats';
 import { AKIN_BOSSLAR, AKIN_HARITALAR, AKIN_UZUNLUKLAR, AKIN_ZORLUKLAR, akinCarpani, akinSeviyeCarpani, akinRotasi, uygunBosslar } from './akin';
@@ -160,16 +161,23 @@ describe('güzergâh üreteci', () => {
     expect(f(3)).toBe(f(3));
     expect(new Set([1, 2, 3, 4, 5].map(f)).size).toBe(5);
   });
-  it('seviye çarpanı doğrusal ara değer; tablo dışında uç değer', () => {
-    const c = data.seviyeCarpani;
-    expect([1, 5, 9, 20].map(akinSeviyeCarpani)).toEqual([c['5'], c['5'], c['9'], c['20']]);
-    expect(akinSeviyeCarpani(7)).toBeCloseTo((c['5'] + c['9']) / 2);
-    for (let lv = 6; lv <= 20; lv++) expect(akinSeviyeCarpani(lv)).toBeLessThan(akinSeviyeCarpani(lv - 1));
+  it('seviye çarpanı zorluk başına, doğrusal ara değer, tablo dışında uç değer; bütçe her seviyede artar, sıçramaz', () => {
+    for (const z of AKIN_ZORLUKLAR) {
+      const c = data.seviyeCarpani[z];
+      expect([1, 3, 5, 9, 13, 17, 20].map((lv) => akinSeviyeCarpani(lv, z))).toEqual([c['3'], c['3'], c['5'], c['9'], c['13'], c['17'], c['20']]);
+      expect(akinSeviyeCarpani(7, z)).toBeCloseTo((c['5'] + c['9']) / 2);
+      for (let lv = 2; lv <= 20; lv++) {
+        const butce = (x: number) => encounterBudget([x], 'moderate') * akinSeviyeCarpani(x, z);
+        expect(butce(lv), `${z} ${lv}`).toBeGreaterThan(butce(lv - 1));
+        expect(Math.abs(akinSeviyeCarpani(lv, z) - akinSeviyeCarpani(lv - 1, z)), `${z} ${lv}`).toBeLessThan(0.1);
+      }
+    }
   });
   it('zorluk sırası her durakta korunur; boss partinin seviyesine göre', () => {
-    for (let i = 0; i < 5; i++) {
-      expect(akinCarpani('kolay', 5, i)).toBeLessThan(akinCarpani('normal', 5, i));
-      expect(akinCarpani('normal', 5, i)).toBeLessThan(akinCarpani('zor', 5, i));
+    for (let lv = 1; lv <= 20; lv++) for (let i = 0; i < 5; i++) {
+      const [kolay, normal, zor] = AKIN_ZORLUKLAR.map((z) => akinCarpani(z, 5, i) * akinSeviyeCarpani(lv, z)) as [number, number, number];
+      expect(kolay, `${lv}. seviye, ${i + 1}. savaş`).toBeLessThan(normal);
+      expect(normal, `${lv}. seviye, ${i + 1}. savaş`).toBeLessThan(zor);
     }
     const cr = (lv: number) => uygunBosslar(akinCarpani('normal', 5, 4) * lv * 1000, lv).map((id) => crXp(getMonster(id).cr));
     expect(Math.max(...cr(3))).toBeLessThan(Math.max(...cr(15)));

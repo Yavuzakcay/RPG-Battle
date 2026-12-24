@@ -20,6 +20,8 @@ import { heldMetal, wearsMetal } from './heldItems';
 import { spells } from '../data';
 import { chainResist } from './chainPact';
 import { gap } from './body';
+import { spellImmuneTo } from './bossSavunma';
+import { buyuSeviyesi } from './buyuKapsam';
 import { damageProfile } from './common';
 import { saveDice } from './effectDice';
 import { resolveSave } from '../rules/attack';
@@ -27,7 +29,7 @@ import { autoFailsStrDexSave, isIncapacitated } from '../rules/conditions';
 import { adjustDamage, halfDamage } from '../rules/damage';
 import { rollDice, rollDie, rollTag, type Rng } from '../rules/dice';
 import { distance } from '../rules/hex';
-import { askReaction, type ReactionAnswer, type ReactionOption, type ReactionRequest, type ReactionTrigger } from '../rules/reactionChoice';
+import { askReaction, firstAnswer, type ReactionAnswer, type ReactionOption, type ReactionRequest, type ReactionTrigger } from '../rules/reactionChoice';
 import { heightOf } from './cover';
 import { damageEffects } from './damage-effects';
 import { saveMode, timedCondition } from './durations';
@@ -43,6 +45,8 @@ import { b94On } from './b94Surum';
 import { gap64 } from './adjacency';
 import { hiddenTo } from './k74Surum';
 import { saveVs } from './te99Surum';
+import { tepki183On } from './tepki183Surum';
+import { tepki184On } from './tepki184Surum';
 // Görev KALE-DONGU-DUZELT: kanca kayıtları yaprak modülde (`reactionHooks.ts`); eski içe aktarmalar için yeniden dışa aktarılır.
 import { korumaliVurus } from './korumaVurus';
 import { afterHooks, allyHitHooks, castHooks, hookSlots, targetHooks } from './reactionHooks';
@@ -212,9 +216,27 @@ function option(c: Combatant, spec: ReactionSpec, min = 1): ReactionOption {
   return { id: spec.id, name: spec.name, ...(levels.length > 1 ? { choices: slotChoice(levels) } : {}) };
 }
 
-/** Yanıt: seçenekte seçim varsa (slot) en düşüğü. */
-function answerFor(o: ReactionOption): ReactionAnswer {
-  return o.choices?.length ? { option: o.id, choice: o.choices[0]?.id } : { option: o.id };
+// Görev BAGISIK-TEPKI-2 (184+): büyü seviyesine bağışık hedefe tepki büyüsü.
+/** Tepki büyü mü: tepki büyüsü ya da canavarın yaptığı Counterspell (Burning Note gibi özellik değil). */
+const buyuTepkisi = (spec: ReactionSpec): boolean => !!spec.spell || spec.kind === 'counterspell' || spec.id.startsWith('spells:');
+
+/** Slotsuz kullanım bağışıklığa takılıyor ama yeterli slot varsa büyü slotla yapılır (slotsuz hak durur); yoksa yaratık aynen. */
+function bagisigaKarsi(state: BattleState, c: Combatant, spec: ReactionSpec, min: number, target: Combatant): Combatant {
+  if (!tepki184On(state) || !spec.spell || spec.resource || !spellImmuneTo(state, target, c.side, min)) return c;
+  const res = resourceOf(c, spec);
+  if (!res) return c;
+  const slotlu = { ...c, resources: { ...c.resources, [res]: 0 } };
+  return slotLevels(slotlu, spec, min).some((l) => !spellImmuneTo(state, target, c.side, l)) ? slotlu : c;
+}
+
+/** `option`, hedefe göre: bağışıklığın altındaki slotlar kapalı; hepsi kapalıysa seçenek kapalı (tepki ve slot harcanamaz). */
+function optionFor(state: BattleState, c: Combatant, spec: ReactionSpec, min: number, target: Combatant): ReactionOption {
+  const o = option(c, spec, min), n = target.buyuSeviyeBagisik ?? 0;
+  if (!tepki184On(state) || !buyuTepkisi(spec)) return o;
+  const kapali = (l: number) => spellImmuneTo(state, target, c.side, l);
+  const levels = slotLevels(c, spec, min);
+  if ((levels.length ? levels : [min]).every(kapali)) return { id: o.id, name: o.name, bagisik: n };
+  return o.choices ? { ...o, choices: o.choices.map((x) => (kapali(Number(x.id)) ? { ...x, bagisik: n } : x)) } : o;
 }
 
 /** Uzaklık (ft): haritada altıgen × 5; haritasızda aynı yükseklik 5 ft, değilse 30 ft sayılır. */
@@ -286,7 +308,7 @@ function hitOptions(state: BattleState, ctx: HitContext): { specs: ReactionSpec[
   const heavy = ctx.damage >= Math.max(5, Math.ceil(t.hp / 3)) || ctx.damage >= t.hp;
   const halves = specs.filter((r) => (r.kind === 'halve' || r.kind === 'resist') && heavy);
   const pick = turns[0] ?? free[0] ?? halves[0];
-  return { specs, suggested: pick ? answerFor(option(t, pick)) : null };
+  return { specs, suggested: pick ? firstAnswer(option(t, pick)) : null };
 }
 
 /**
@@ -649,7 +671,7 @@ export function targetedReactions(state: BattleState, attacker: Combatant, targe
     if (!shield) return none;
     const o = option(target, shield);
     const answer = askReaction(rng, { reactorId: target.id, trigger: 'targeted', sourceId: attacker.id, info: { label: spell.name },
-      options: [o], suggested: answerFor(o) });
+      options: [o], suggested: firstAnswer(o) });
     if (!answer) return none;
     const slot = spendSlot(target, shield, answer, 1);
     const mark = { kind: 'shield' as const, by: target.id, ac: shield.acBonus ?? 5, end: 'turnStart' as const, count: 1 };
@@ -679,6 +701,9 @@ export function targetedReactions(state: BattleState, attacker: Combatant, targe
 export function damagedReactions(state: BattleState, victimId: string, sourceId: string, rng: Rng): BattleEvent[] {
   const v = state.combatants[victimId];
   const src = state.combatants[sourceId];
+  // Görev BAGISIK-TEPKI (183+): büyü seviyesine bağışık yaratık bu büyüden hasar almadı (hasarı komut sonunda düşer): tepki yok.
+  const seviye = src && tepki183On(state) ? buyuSeviyesi(src.id) : null;
+  if (seviye !== null && spellImmuneTo(state, v, src?.side, seviye)) return [];
   // Kuyruk 19 (srdK19): Giant Octopus Ink Cloud (hasar alınca; `monsterAbilities.ts` kaydeder).
   if (hookSlots.ink && v && v.hp > 0 && globalRule(state, 'srdK19')) {
     const ink = hookSlots.ink(state, victimId, 'damaged', rng);
@@ -693,14 +718,15 @@ export function damagedReactions(state: BattleState, victimId: string, sourceId:
     if (r.kind === 'retaliate' && d <= 5 && hookSlots.strikes?.can(state, v.id, src.id)) specs.push(r);
   }
   if (specs.length === 0) return [];
-  const options = specs.map((s) => option(v, s));
-  const answer = askReaction(rng, { reactorId: v.id, trigger: 'damaged', sourceId: src.id, options, suggested: answerFor(options[0] as ReactionOption) });
+  const yapan = (s: ReactionSpec) => bagisigaKarsi(state, v, s, 1, src);
+  const options = specs.map((s) => optionFor(state, yapan(s), s, 1, src));
+  const answer = askReaction(rng, { reactorId: v.id, trigger: 'damaged', sourceId: src.id, options, suggested: options.map(firstAnswer).find((a) => a) ?? null });
   const spec = answer ? specs.find((s) => s.id === answer.option) : undefined;
   if (!spec) return [];
   const events: BattleEvent[] = [];
   if (spec.kind === 'rebuke') {
-    const slot = spendSlot(v, spec, answer, 1);
-    events.push(...slot.events, reactionUsed(v, spec, 'damaged', src.id));
+    const slot = spendSlot(yapan(spec), spec, answer, 1);
+    events.push(...slot.events, reactionUsed(yapan(spec), spec, 'damaged', src.id));
     const extra = Math.max(0, slot.level - 1);
     const dc = spec.dc ?? v.spellSaveDc ?? 10;
     // 174+: hedefli hasarlı büyü: Sanctuary türü koruma (tepki ve slot harcanmış kalır).
@@ -742,13 +768,16 @@ export function counterspellCheck(state: BattleState, caster: Combatant, spellNa
     // Mekanik matris B03 (sürüm 83+): SRD 5.2.1 Counterspell "when you see a creature … casting a spell": görünmez büyücü
     // (See Invisibility, açığa çıkma, Blindsight/Truesight yoksa) görülmez, tepki yok. 82 ve altı aynen.
     if (matrisOn(current) && !canSeeTarget(current, r, caster)) continue;
-    const o = option(r, spec, 3);
-    // Öneri: slotlu büyüleri durdur (cantrip'e değmez).
+    const yapan = bagisigaKarsi(current, r, spec, 3, caster);
+    const o = optionFor(current, yapan, spec, 3, caster);
+    // Öneri: slotlu büyüleri durdur (cantrip'e değmez). 184+: bağışıklık daha yüksek slot istiyorsa yalnız o slota değen büyüyü.
+    const oneri = firstAnswer(o);
+    const deger = !tepki184On(current) || !spellImmuneTo(current, caster, r.side, 3) || Number(oneri?.choice ?? slotLevels(yapan, spec, 3)[0] ?? 3) <= (buyuSeviyesi(caster.id) ?? spellLevel);
     const answer = askReaction(rng, { reactorId: r.id, trigger: 'cast', sourceId: caster.id, info: { spell: spellName, level: spellLevel },
-      options: [o], suggested: spellLevel >= 1 ? answerFor(o) : null });
+      options: [o], suggested: spellLevel >= 1 && deger ? oneri : null });
     if (!answer) continue;
-    const slot = spendSlot(r, spec, answer, 3);
-    events.push(...slot.events, reactionUsed(r, spec, 'cast', caster.id));
+    const slot = spendSlot(yapan, spec, answer, 3);
+    events.push(...slot.events, reactionUsed(yapan, spec, 'cast', caster.id));
     const ability = spec.save ?? 'con';
     const dc = spec.dc ?? r.spellSaveDc ?? 10;
     const save = resolveSave({ extra: saveDice(caster, ability), modifier: caster.saves[ability], dc, mode: saveMode('normal', caster, ability) }, rollTag(rng, { by: caster.id }));
@@ -797,7 +826,7 @@ export function fallReactions(state: BattleState, fallerId: string, feet: number
     const half = Math.floor((Math.min(20, Math.floor(feet / 10)) * 3.5) / 2);
     const slow = own.find((s) => s.kind === 'slowFall' && (f.fallReduction ?? 0) >= half);
     const answer = askReaction(rng, { reactorId: f.id, trigger: 'fall', sourceId: f.id, info: { feet }, options,
-      suggested: slow ? answerFor(option(f, slow)) : { option: WATER_LANDING.id } });
+      suggested: slow ? firstAnswer(option(f, slow)) : { option: WATER_LANDING.id } });
     if (answer?.option === WATER_LANDING.id) return { events: [reactionUsed(f, WATER_LANDING, 'fall', f.id)], reduce: 0, negate: false, name: WATER_LANDING.name, waterCheck: true };
     const spec = answer ? own.find((s) => s.id === answer.option) : undefined;
     if (spec) {
@@ -817,7 +846,7 @@ export function fallReactions(state: BattleState, fallerId: string, feet: number
     // Öneri: bedava Slow Fall, yoksa Feather Fall (yalnızca 20 ft ve üstü düşmede slot harcanır).
     const pick = specs.find((s) => s.kind === 'slowFall') ?? (feet >= 20 ? specs[0] : undefined);
     const answer = askReaction(rng, { reactorId: r.id, trigger: 'fall', sourceId: f.id, info: { feet },
-      options, suggested: pick ? answerFor(option(r, pick)) : null });
+      options, suggested: pick ? firstAnswer(option(r, pick)) : null });
     const spec = answer ? specs.find((s) => s.id === answer.option) : undefined;
     if (!spec) continue;
     const slot = spendSlot(r, spec, answer, 1);

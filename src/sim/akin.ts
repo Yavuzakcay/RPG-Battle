@@ -64,6 +64,7 @@ export function akinKosusu(sheets: readonly CharacterSheet[], zorluk: AkinZorluk
   for (let guard = 0; guard < 20 && j && !j.result; guard++) {
     const s = akinOturumu(j, rng);
     if (!s) break;
+    if (s.state.status === 'setup') throw new Error(`Akın savaşı kurulamadı: ${JSON.stringify(j.route.stops[j.stop])} ${s.error ?? ''}`);
     const once = canli(j).length;
     const son = playBattle(s.state, rng, TUR_SINIRI);
     out.turlar.push(son.round);

@@ -1,8 +1,9 @@
 /**
  * Görev AKIN: koşunun uygulama tarafı (React'siz): savaş sonunun koşuya bir kez işlenmesi, en iyi derece, boss yenilince açılan zar
- * teması ve koşu sonunda bir eşyanın asıl karaktere verilmesi. Koşu kopyalarla oynandığı için burada asıl karaktere yazılan tek şey
- * o eşyadır.
+ * teması ve koşu sonunda eşyanın asıl karaktere verilmesi (kazanılanlardan biri; uzun koşuyu bitirene bir yeni eşya daha). Koşu
+ * kopyalarla oynandığı için burada asıl karaktere yazılan tek şey bu eşyalardır.
  */
+import akin from '../../data/akin.json';
 import data from '../../data/zar-gorselleri.json';
 import type { BattleState } from '../battle';
 import { items, type Item } from '../data';
@@ -13,7 +14,7 @@ import { currentStop, executeJourney } from '../journey/engine';
 import type { JourneyCommand, JourneyState } from '../journey/types';
 import { akinSonucu } from './akinBattle';
 import { asilKimlik, dereceYaz } from './akinKayit';
-import { esyaUygun } from './akinOdul';
+import { akinEkOdulleri, esyaUygun } from './akinOdul';
 import { kazanilan, type AkinEk, type AkinKayit } from './akinSave';
 import { isUnlocked, loadDiceStore, recordUnlocks, type DiceStore } from './diceUnlock';
 
@@ -50,8 +51,15 @@ export function savasSonu(k: AkinKayit, final: BattleState, rng: Rng): AkinKayit
   return { ...r.kayit, ek: { ...ek, ...(rekor ? { rekor: true as const } : {}), ...(zar ? { zar } : {}) } };
 }
 
+const esyalar = (ids: readonly string[]): Item[] => [...new Set(ids)].flatMap((id) => { const it = items.find((x) => x.id === id); return it ? [it] : []; });
 /** Koşuda kazanılan eşyalar (iksirler hariç; yinelenmez). */
-export const kazanilanEsyalar = (j: JourneyState): Item[] => [...new Set(j.items ?? [])].flatMap((id) => { const it = items.find((x) => x.id === id); return it ? [it] : []; });
+export const kazanilanEsyalar = (j: JourneyState): Item[] => esyalar(j.items ?? []);
+
+/** Biten koşu eşya verir mi: zaferde hep, yenilgide yalnız yeterince savaş kazanıldıysa (ilk savaşta düşüp eşya toplanmasın). */
+export const esyaHakki = (j: JourneyState): boolean => j.result === 'won' || (j.result === 'lost' && kazanilan(j) >= akin.kosuSonu.yenilgiEnAzZafer);
+
+/** Uzun koşuyu (7 savaş) bitirenin ek seçimi: yeni eşya teklifleri; başka koşuda boş. */
+export const ekOdulEsyalari = (j: JourneyState): Item[] => (j.result === 'won' && j.route.stops.length >= akin.kosuSonu.ekOdulUzunluk ? esyalar(akinEkOdulleri(j)) : []);
 
 /** Koşuya giren asıl karakterler (hâlâ kayıtlı olanlar). */
 export const kosuKarakterleri = (j: JourneyState, characters: readonly SavedCharacter[]): SavedCharacter[] =>
@@ -61,14 +69,17 @@ export const kosuKarakterleri = (j: JourneyState, characters: readonly SavedChar
 export const esyaAdaylari = (j: JourneyState, characters: readonly SavedCharacter[], it: Item): SavedCharacter[] =>
   kosuKarakterleri(j, characters).filter((c) => uyelikleriOf(c).length === 0 && !c.status?.dead && esyaUygun(c.sheet, it));
 
-/** Koşu sonu eşyası (en çok bir kez): asıl karaktere yalnız bu eşya eklenir. */
+/** Koşu sonu eşyası (kazanılanlardan bir, ek tekliften bir kez): asıl karaktere yalnız bu eşya eklenir. */
 export function esyaVer(k: AkinKayit, characters: readonly SavedCharacter[], itemId: string, karakterId: string): { kayit: AkinKayit; characters: SavedCharacter[] } | null {
-  const it = kazanilanEsyalar(k.state).find((x) => x.id === itemId);
-  if (!it || !k.state.result || k.ek.verildi || k.ek.hazir) return null;
+  if (!esyaHakki(k.state) || k.ek.hazir) return null;
+  const kazanilanda = kazanilanEsyalar(k.state).find((x) => x.id === itemId);
+  const it = kazanilanda ?? ekOdulEsyalari(k.state).find((x) => x.id === itemId);
+  const alan = kazanilanda ? 'verildi' : 'ekVerildi';
+  if (!it || k.ek[alan]) return null;
   const c = esyaAdaylari(k.state, characters, it).find((x) => x.id === karakterId);
   if (!c) return null;
   return {
-    kayit: { ...k, ek: { ...k.ek, verildi: { karakter: c.sheet.name, esya: it.id } } },
+    kayit: { ...k, ek: { ...k.ek, [alan]: { karakter: c.sheet.name, esya: it.id } } },
     characters: characters.map((x) => (x.id === c.id ? { ...x, sheet: { ...x.sheet, itemNames: [...x.sheet.itemNames, it.name] } } : x)),
   };
 }

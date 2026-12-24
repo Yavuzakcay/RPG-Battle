@@ -2,6 +2,43 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## AKIN-AYAR: Akın'ın ikinci ayar turu, ek seçim ve eşya şartı (2026-12-24; kural, kayıt ve oda protokolü sürümü değişmedi)
+
+- **Bütçe (kullanıcı):** Normal boss katı 1,35 → 1,2; 9. seviye çarpanı 0,68 → 0,75.
+- **Seviye eğrisi:** çarpan artık zorluk başına ayrı (`data/akin.json` `seviyeCarpani`), böylece bir satırı düzeltmek aynı seviyenin öbür satırlarını kaydırmaz. Ölçülen seviyelerin arası doğrusal, kişi başına bütçe her seviyede artar. 18–20 tahmin.
+- **Ölçüm:** 5 savaş, 3 / 5 / 9 / 13 / 17. seviye × üç zorluk × 50 koşu. 15 satırın 13'ü hedefte (±10). Tutmayan sekiz satıra birer düzeltme yapıldı. Hedef dışında kalan: 13. seviye Kolay %54, 17. seviye Normal %32.
+- **Son iki sayı (kullanıcı):** bu iki satırın çarpanı 0,85 → 0,80; yeniden ölçülmedi, model tahmini ≈%62 ve ≈%40.
+- **Ölçüm partisi:** `boss-hedef`. 9. seviyeye dek `a2-klasik` ile aynı dört kişi; `a2-klasik`'in 10+ seviye verisi yok, 13 ve 17'de 5. seviye büyüleriyle kalırdı.
+- **7 savaş (kullanıcı):** ayar yok. Bitiren, koşuda kazandıklarından birine ek olarak üç yeni eşyadan birini daha seçer. Yorum: "fazladan bir ödül seçimi", üç teklifli yeni bir seçim sayıldı; koşuda az eşya almış olan da yararlanır. Teklif koşunun tohumundan çıkar, ekran yeniden açılınca değişmez.
+- **Eşya kasmaya karşı (kullanıcı):** yenilgide eşya yalnız en az 3 savaş kazanıldıysa verilir. Zaferde şart yok. Kurulumda ve sonuç ekranında yazar. Eşikler veride (`kosuSonu`).
+- **Bulunan hata, düzeltildi:** iri düşman haritaya yerleşemeyince savaş kurulumda kalıyor, Game Master olmadığı için koşu tıkanıyordu (ölçümde 11 koşu). Koşu başlarken her durak bu partiyle kurulup denenir; sığmayan, oynanmamış ve düşmanların ortamına en çok uyan haritaya alınır. Başlamış koşular savaş açılırken aynı yoldan kurtulur. Bedeli koşu başında bir kez ≈0,16 sn (bu makine; telefonda ölçülmedi).
+- **Doğrulama:** typecheck; ilgili testler (29 dosya, 217 test) yeşil; build, ana parça 492,33 kB / 500; uçtan uca `node scripts/akin-e2e.mjs` telefon ve masaüstünde. `check:harita` ve `check:ses` atlandı (ilgisiz).
+
+## BAGISIK-TEPKI-2: büyü seviyesine bağışıklık tepkiyle yapılan büyüde de geçerli (2026-12-24; kural sürümü 184, kayıt sürümü aynı)
+
+- **Hata:** bağışıklık (`buyuSeviyeBagisik`) yalnız büyü komutunun sonunda işliyordu. Tepkiyle yapılan büyü bu yoldan geçmediği için Kara Malek 6. seviye ve altındaki Hellish Rebuke'tan hasar alıyordu.
+- **Kural (184+), kullanıcı kararı:** bağışık yaratığa tepkiyle yapılan büyü de işlemez. Kapsam:
+  - **Hellish Rebuke:** hasar yok.
+  - **Counterspell:** hedefi büyüyü yapan. Kara'nın büyüsünü yalnız 7. seviye ve üstü slot kesebilir. Canavarların Protective Magic'i de aynı kurala bağlı.
+  - **Hazırla ile tutulan büyü:** salınınca bağışığa işlemez. Alan büyüsünde yanındakiler etkilenir, bağışık olan da bu büyüye hasar tepkisi vermez (BAGISIK-TEPKI).
+  - Shield ve Feather Fall kendine ya da dosta yapılır, değişmedi. Burning Note gibi büyü olmayan karşılıklar bağışığa işlemeye devam eder.
+- **İstem:** yetmeyen slot ya da hedef düğmesi kapalı ve "hedef bağışık" yazar, altında not çıkar. Hepsi kapalıysa yalnız "Kullanma" kalır. Kapalı seçenek hiçbir yoldan (odadaki oyuncu, "Her zaman" ayarı) kullanılamaz: tepki hakkı ve slot harcanmaz.
+- **Öneri:** yeten en düşük slot. Counterspell'de bunun için gereken slot, durdurulacak büyünün seviyesini aşıyorsa öneri "Kullanma"; oyuncu isterse yine kullanır. Tiefling'in slotsuz hakkı yetmiyorsa ve yeten slot varsa büyü slotla yapılır, hak durur.
+- **⚠ Dokunulmadı:** tepki olmayan karşılık hasarı (Fire Shield) ve Holy Aura'nın körleştirmesi bağışık yaratığa hâlâ işliyor; istek yalnız tepki büyüleriydi.
+- **Denge:** Kara Malek yeniden ölçülmedi (kullanıcı kararı; MALEK-OLCUM'da ölçülecek). Bağışıklığı olmayan savaşta 184 = 183.
+- **Doğrulama:** typecheck; ilgili testler (`src/battle`, `src/rules`, `src/room`, `src/ui`, `src/screens`, `src/app`, `src/data`, `src/i18n`: 662 dosya, 7786 test) yeşil; `src/battle/bagisikTepki184.test.ts` 184 ile 183'ü yan yana dener; `src/sim/tepki184Regresyon.test.ts` 5 ft'te dört senaryo, 3 ft'te Orman; istem derlenmiş uygulamada gerçek düşman turunda denendi (hepsi kapalı ve 7. seviye slotlu); build, ana parça 492,33 kB / 500; check:harita 166/166. check:ses atlandı (ilgisiz).
+
+## BAGISIK-TEPKI: bağışık yaratık hasar almadığı büyüye karşılık vermez (2026-12-24; kural sürümü 183, kayıt sürümü aynı)
+
+- **Hata:** Kara Malek 6. seviye ve altı büyüye bağışık (`buyuSeviyeBagisik`). Hasar komutun sonunda siliniyordu, ama Kara tepkisini daha önce, hasar almış gibi veriyordu: saldıran Hellish Rebuke yiyor, Kara tepki hakkını ve yuvasını harcıyordu.
+- **Kural (183+):** büyüye bağışık yaratık o büyüden sonra "hasar aldım" tepkisi vermez: Hellish Rebuke, Retaliation, Storm's Thunder, Ink Cloud. Tepki hakkı ve yuvası kalır. Bağışıklığın üstündeki büyüye ve silaha eskisi gibi karşılık verir.
+- **Kapsam:** bugün yalnız Kara Malek ve Boss atölyesinde bu bağışıklık verilen canavar. 182 ve altındaki savaş ve kayıtlar aynen. Numara önce 182'ydi; TESLIM (182) önce girdiği için 183 oldu.
+- **Nasıl:** `reactions.ts` `damagedReactions` büyünün seviyesini sorar (`buyuKapsam.ts`; komut süresince açık). Seviye, hasarı silen süzgeçle aynı yerden gelir (harcanan yuva, yoksa yapımın seviyesi).
+- **Denetlenen, hata çıkmayan:** bağışık yaratık bu büyüye Legendary Resistance harcamıyor.
+- **⚠ Dokunulmadı:** oyuncunun *tepkiyle* yaptığı büyü (Hellish Rebuke) bağışıklık süzgecinden geçmiyor, Kara'ya hasar veriyor (denendi). Ayrı karar ister.
+- **Denge:** Kara Malek aynı 180 tohumda, taze partiye karşı: parti 57 → 60 savaş kazandı (%32 → %33), fark gürültü içinde; ayar yapılmadı (`harita/belgeler/DENGE.md`). Yapay zekânın karar kodu değişmedi.
+- **Doğrulama:** typecheck; ilgili testler yeşil (`src/battle`, `src/rules`, `src/room`, `src/data`: TESLIM ve YZ-ARKA-PLAN'lı güncel `birlesik` ile, sürüm ve döngü testleriyle birlikte 6250 test); `src/battle/bagisikTepki183.test.ts` bütün büyüleri dener; bağışık yaratık bulunmayan savaş 182 ile aynı; build (ana parça sınırın altında). check:harita ve check:ses atlandı (ilgisiz).
+
 ## KUL-KESIM: Çekirdek Kulu'nun altı jetonu (2026-12-24; yalnız görsel, kural ve kayıt sürümü aynı)
 
 - **Çıktı:** `public/boss/cekirdek-kulu-<azurit|kizil|yesim|altin|ak|mor>.webp` (512 kare), kayıt `data/malek-kul-gorsel.json`, betik `node scripts/malek-kul-kesim.mjs` (kaynak depo dışı `assets-ham/canavar/malek-kul/`), kontak sayfaları `harita/belgeler/malek-kul-kontrol/`.
