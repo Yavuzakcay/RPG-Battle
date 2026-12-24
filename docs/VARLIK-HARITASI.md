@@ -61,7 +61,7 @@ Klasik çöl haritası (gündüz, akşam; seçicide gizli) ve K27 Çöl paketi: 
 
 ## Dağ (`dag`)
 
-Klasik dağ geçidi (yaz, kış) ve Kuyruk 29 Dağ paketi: Geçit Karakolu, Yüksek Kayalıklar, Uçurum Köprüsü, Sessiz Nöbetçi (21×11; gündüz ve gece).
+Klasik dağ geçidi (yaz, kış) ve Kuyruk 29 Dağ paketi: Geçit Karakolu, Yüksek Kayalıklar, Uçurum Köprüsü, Sessiz Nöbetçi (21×11; gündüz ve gece). Dağ Etekleri Arenası (yalnız v2, seyircili).
 
 | Kimlik | Ad | Bölge | JSON | Görsel (jpg) | Webp | Önizleme | Prompt | Durum |
 |---|---|---|---|---|---|---|---|---|
@@ -124,7 +124,7 @@ Zindan, mağara ve geniş mağara.
 
 ## Volkan (`volkan`)
 
-Klasik Volkan (boss: uyuyan ejderha) ve Volkan Seferi haritaları; ödül sahnesi volkan-hazine.
+Klasik Volkan (boss: uyuyan ejderha) ve Volkan Seferi haritaları; ödül sahnesi volkan-hazine (aynı adlı savaş haritası Hazine Odası, yalnız v2).
 
 | Kimlik | Ad | Bölge | JSON | Görsel (jpg) | Webp | Önizleme | Prompt | Durum |
 |---|---|---|---|---|---|---|---|---|
@@ -160,7 +160,7 @@ Kuyruk 21: Derinlikler yeraltı seferi (dallanan): Mağara Karakolu, Mezar Labir
 
 ## Yerleşimler (`yerlesim`)
 
-Kuyruk 34a: yerleşim savaş haritaları (Kral Kalesi önü, avlusu ve taht salonu; kasaba hanı; Saf Kent dış kapısı ve saray avlusu). 21×11 (taht salonu 15×7, tek iç mekân), gündüz ve gece. Serüven yerleşim düğümleri K34b'de bağlanacak.
+Kuyruk 34a: yerleşim savaş haritaları (Kral Kalesi önü, avlusu ve taht salonu; kasaba hanı; Saf Kent dış kapısı ve saray avlusu). 21×11 (taht salonu 15×7, tek iç mekân), gündüz ve gece. Serüven yerleşim düğümleri K34b'de bağlanacak. Hisar ve Hendekli Kale (kale-esas-kare, kale-esas-altigen; yalnız v2, gece kapısı kapalı varyantla).
 
 | Kimlik | Ad | Bölge | JSON | Görsel (jpg) | Webp | Önizleme | Prompt | Durum |
 |---|---|---|---|---|---|---|---|---|
@@ -186,4 +186,4 @@ Kuyruk 36: Hapishane Adası (Serüven, Büyük suç zinciri): Hücre Platformu, 
 
 ## Kara Malek Krateri (`malek`)
 
-Görev MALEK-HARITA-V2: Kara Malek'in yedi hâlinin savaş haritaları (yalnız v2, 35×18, hexFeet 3, tek aydınlık varyant). Kimlik = Malek'in kâğıt kimliği (malek-<hâl>). Görseller depo dışı assets-ham/harita-v2/malek/.
+Görev MALEK-HARITA-V2: Kara Malek'in yedi hâlinin savaş haritaları (yalnız v2, 35×18, hexFeet 3, tek aydınlık varyant). Kimlik = Malek'in kâğıt kimliği (malek-<hâl>). Görseller depo dışı assets-ham/harita-v2/malek/. Boss'suz ara harita: Vaat Edilen Bahçe (malek-teklif).

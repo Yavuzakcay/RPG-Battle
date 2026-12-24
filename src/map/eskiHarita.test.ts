@@ -10,8 +10,6 @@ import { MONSTER_ENVS, fitsMap } from '../data/monsterEnv';
 import { setLang, t } from '../i18n';
 import { getMap, haritaOf, maps, pickerVisible, resolveMapChoice, setVarsayilanIzgara } from './maps';
 
-/** Geçici istisna: Taht Salonu'nun v2'si ESKI-HARITA PR-2'de gelir; o PR bu listeyi boşaltır. Yeni kimlik eklenmez. */
-const V2_BEKLEYEN = ['kale-taht-salonu'];
 const KALKAN = ['bataklik', 'beyaz-sehir-dis-kapi', 'dag', 'derinlikler-mezar-labirenti', 'dungeon', 'kasaba-lagim', 'magara'];
 
 beforeAll(() => setVarsayilanIzgara(2));
@@ -19,7 +17,7 @@ afterAll(() => setVarsayilanIzgara(1));
 
 describe('ESKI-HARITA', () => {
   it('seçicide v2\'si olmayan harita yok', () => {
-    expect(maps.filter((m) => pickerVisible(m) && (m.izgara !== 2 || m.hexFeet !== 3)).map((m) => m.id)).toEqual(V2_BEKLEYEN);
+    expect(maps.filter((m) => pickerVisible(m) && (m.izgara !== 2 || m.hexFeet !== 3)).map((m) => m.id)).toEqual([]);
   });
 
   it('kalkan haritalar seçicide yok, kimlikle ve her varyantıyla açılır', () => {

@@ -6,6 +6,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { createMapBattle } from '../app/setup';
 import { applyEvents, combatantFromMonster, combatantFromSheet, execute, type BattleState, type Combatant } from '../battle';
 import { bodyAt } from '../battle/body';
+import { executeGateGmOpen, gateRule } from '../battle/kaleKapi';
 import { goalOutcome, goalsFromData, leafGoals } from '../battle/goals';
 import { bodyFitProblem, moveCostFn } from '../battle/movement';
 import { objectAttackCommand } from '../battle/objects';
@@ -30,6 +31,13 @@ const kur = (m: BattleMap, variantId: string, secili: boolean): BattleState => c
   ...(secili ? { goals: goalsFromData(m.oneriHedef!.goals)!, options: m.oneriHedef!.secenekler ?? [], ekNesneler: m.oneriHedef!.nesneler } : {}),
 } as Parameters<typeof createMapBattle>[1], seeded(7)).state;
 
+/** Kapısı kapalı başlayan kale varyantı (`kapiGecidi`): hedefin yolu kapı ve köprü açıldıktan sonra aranır. */
+const kaleAcik = (s: BattleState): BattleState => {
+  if (!gateRule(s)) return s;
+  const r = executeGateGmOpen(s, 4, true, seeded(1));
+  if (!r.ok) throw new Error(r.error);
+  return applyEvents(s, r.events);
+};
 const kapiAcik = (s: BattleState): BattleState => ({ ...s, map: { ...s.map!, objects: (s.map!.objects ?? []).map((o) => (OBJECTS[o.kind].door ? { ...o, state: 'open' as const } : o)) } });
 /** Partinin bütün başlangıç yerlerinden yürünen altıgenler → başlangıçtan en kısa yol (altıgen maliyeti). */
 function yurunen(s: BattleState): Map<string, number> {
@@ -130,7 +138,7 @@ describe('HARITA-HEDEF: veri', () => {
     expect(acik.filter((m) => !m.goals && !m.oneriHedef).map((m) => m.id)).toEqual([]);
     expect(hepsi.filter((m) => m.gizli && m.oneriHedef).map((m) => m.id).sort()).toEqual(ESKI_ONERILI);
     expect(acik.filter((m) => m.goals && m.oneriHedef).map((m) => m.id)).toEqual([]);
-    expect(onerili).toHaveLength(47);
+    expect(onerili).toHaveLength(52);
   });
   it('hepsi aynı tür değil: yedi türün altısı kullanılıyor, hiçbiri yarıyı geçmiyor', () => {
     const say: Record<string, number> = {};
@@ -158,7 +166,7 @@ describe('HARITA-HEDEF: önerilen hedefe ulaşılır', () => {
       const kayit = getMap(id);
       for (const v of kayit.variants) {
         const m = getMap(id, { variantId: v.id });
-        const s = kur(m, v.id, true);
+        const s = kaleAcik(kur(m, v.id, true));
         const yol = yurunen(s);
         const g = goalsFromData(m.oneriHedef!.goals)!;
         // VEYA: her seçenek tek başına tamamlanabilir.

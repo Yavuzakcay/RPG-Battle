@@ -1,0 +1,61 @@
+{
+ "note": "npm run v2-derle üretir (elle düzenlenmez): kaynak aynı klasördeki ızgara ve v1 haritası.",
+ "id": "malek-teklif",
+ "bolge": "malek",
+ "gorsel": "malek/malek-teklif",
+ "name": "Vaat Edilen Bahçe",
+ "nameEn": "The Promised Garden",
+ "environmentId": "d-z-zemin",
+ "orientation": "flat-top",
+ "offset": "odd-q",
+ "size": {"cols":35,"rows":18},
+ "tiles": [
+  "aassssssss..........nnaaa.ssssssssa",
+  "aaassssss......x.x.n..a..sssssssssa",
+  "assss.s..x.sxsxsxs.n..llssssssssssa",
+  "aas....m.xsss.s.snn.a.llsssssssssx.",
+  "aa.x.xmmmm...n.nnn.xxx..sssssssss..",
+  "aa...sxmmmmnnxgxgxxx.m..sssssssl.ss",
+  "a..xss..mmnnxxx.x.x.x.....s.s.lllss",
+  "a...s..nnxnxx.........ll.m.g.glggss",
+  "all....nxx..............l.gggggggss",
+  "ssllxxnngx...............xggn......",
+  "sss.x.nggx...............xggn..a.ss",
+  "ssss..nng.................gnn..a.ss",
+  "ssss...xxl...............xxxn.x...s",
+  "sllsmx....l.................xx.x...",
+  "sll.x.........xx...xxxxx.....xx...m",
+  ".a......m..a.nxnxxxxxn.gm.........m",
+  "aaaam.xs.ssansnnnnnnnsn.x......aaaa",
+  "aaaa.sssssssssssnsssssssxa.am..aaaa"
+ ],
+ "startZones": {
+  "players": {"colRange":[4,11],"hexes":[[5,12],[6,12],[5,13],[6,13],[7,13],[7,14],[8,14],[9,14],[10,14],[6,15],[7,15],[8,15],[9,15],[10,15],[7,16],[8,16],[6,14],[8,13],[6,11],[7,12],[8,12],[9,13],[10,13],[5,11],[4,11],[11,15],[11,14],[5,15],[5,16],[6,16],[7,17],[11,16],[10,16]]},
+  "enemies": {"colRange":[18,23],"hexes":[[19,8],[20,8],[21,8],[22,8],[19,9],[20,9],[21,9],[22,9],[19,10],[20,10],[21,10],[22,10],[23,10],[19,11],[20,11],[21,11],[22,11],[23,11],[19,12],[20,12],[21,12],[22,12],[23,12],[19,13],[21,13],[20,7],[23,9],[20,13],[19,7],[18,7],[18,8],[18,9],[18,10],[18,11],[18,12],[22,7],[21,7],[23,8],[20,6]]}
+ },
+ "hide": {
+  "terrain": {"g":0},
+  "adjacentTo": {"s":0,"m":0,"a":0,"x":0},
+  "note": "Bahçe: bina, sera, heykel, ağaç gövdesi, bank ve alçak duvar dibinde; çalılıkta gizlenilir."
+ },
+ "oneriHedef": {
+  "ad": {"tr":"Bahçeyi temizle","en":"Clear the garden"},
+  "list": [
+   {"id":"yen","kind":"defeat"}
+  ]
+ },
+ "variants": [
+  {
+   "id": "gunduz",
+   "name": "Gündüz",
+   "nameEn": "Day",
+   "image": "maps/malek/malek-teklif-v2.webp",
+   "rules": [],
+   "effects": [
+    {"type":"leaves","intensity":0.4}
+   ]
+  }
+ ],
+ "hexFeet": 3,
+ "izgara": 2
+}
