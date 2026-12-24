@@ -317,7 +317,8 @@ describe('yapay zekâ', () => {
       const cmds = scoredCandidates(s.state, boss(s)).scored.map((x) => x.cmd).filter((c) => ['attack', 'multiattack', 'monster_ability'].includes(c.type));
       expect(cmds.length).toBeGreaterThan(1);
       for (const c of cmds) {
-        const tam = previewCommand(s.state, c, undefined, { range: false }); const hizli = previewCommand(s.state, c, undefined, { range: false, hizli: true });
+        // Durum kopyası: 176'dan beri aynı durumun çalıştırmaları önbellekten gelir, `runs` yalnız yenileri sayar.
+        const tam = previewCommand({ ...s.state }, c, undefined, { range: false }); const hizli = previewCommand({ ...s.state }, c, undefined, { range: false, hizli: true });
         const top = (p: typeof tam) => p.targets.reduce((n, t) => n + (t.ally || t.self ? 0 : t.damage.avg), 0);
         expect(hizli.runs, JSON.stringify(c)).toBeLessThan(tam.runs);
         expect(hizli.targets.map((t) => t.hitP)).toEqual(tam.targets.map((t) => t.hitP));
