@@ -1302,6 +1302,16 @@ body:has(.home-screen) .menu-bg-shade { display: none; }
 .goals-strip .goal-mode { opacity: 0.7; }
 .beam-goal .beam-foot { stroke: rgba(127, 212, 255, 0.85); stroke-dasharray: 4 3; }
 .summary .goal-results { font-size: 13px; }
+/* Görev TESLIM: çekmece satırı ve savaş sonu sorusu. */
+.teslim-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.teslim-row .hud-btn.small { padding: 0 14px; font-size: 14px; }
+.teslim-akibet { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 8px 0; font-size: 14px; }
+.teslim-akibet .choice { display: flex; gap: 8px; }
+.teslim-akibet .choice button { min-height: 44px; }
+.teslim-akibet small { color: #b8c6cf; }
+.oneri-hedef { display: grid; gap: 4px; margin: 8px 0; justify-items: start; }
+.oneri-hedef button { min-height: 44px; text-align: left; }
+.oneri-hedef.acik button { border-color: #7dd87d; background: rgba(125, 216, 125, 0.14); }
 .goals-panel { margin: 6px 0; }
 .goals-panel .row.wrap { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 4px 0; }
 .goals-panel .goal-list { margin: 4px 0; padding-left: 18px; }

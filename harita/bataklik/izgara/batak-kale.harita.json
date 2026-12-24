@@ -100,5 +100,13 @@
   {"id":"kemik2","kind":"bonePile","at":[21,13]},
   {"id":"kemik3","kind":"bonePile","at":[25,3]}
  ],
+ "oneriHedef": {
+  "ad": {"tr":"Ölüleri dağıt","en":"Scatter the dead"},
+  "list": [
+   {"id":"yigin1","kind":"destroy","objectId":"kemik1"},
+   {"id":"yigin2","kind":"destroy","objectId":"kemik2"},
+   {"id":"yigin3","kind":"destroy","objectId":"kemik3"}
+  ]
+ },
  "izgara": 2
 }

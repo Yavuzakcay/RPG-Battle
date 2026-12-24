@@ -17,7 +17,8 @@ import { type Offset } from '../../rules/hex';
 import { adjacentFt, adjacentHexes, ftToHex } from '../../rules/hexScale';
 import data from '../../../data/yz-roller.json';
 import type { BattleState, Combatant, Command } from '../types';
-import { aiStats, previewCommand, type CommandPreview } from './preview';
+import { aiStats, iyimserOnizleme, previewCommand, type CommandPreview } from './preview';
+import { yzHiz } from '../yzSuzgec';
 import type { AiHelpers, Candidate } from './actions';
 import { uzak166 } from '../mesafe166';
 import { uzak169 } from '../govde169';
@@ -108,9 +109,11 @@ function exposure(state: BattleState, actor: Combatant, h: Offset, helpers: AiHe
   return t;
 }
 
+const onizlemeKipi = (actor: Combatant) => ({ range: false, ...(actor.tabanId ? { hizli: true } : {}) });
+
 /** Tek komutun puanı ve bileşenleri. */
 export function scoreCommand(state: BattleState, actor: Combatant, cmd: Command, helpers: AiHelpers, role: AiRole, p?: CommandPreview, diff: AiDifficulty = 'normal'): { score: number; parts: Record<string, number>; preview: CommandPreview } {
-  const preview = p ?? previewCommand(state, cmd, undefined, { range: false, ...(actor.tabanId ? { hizli: true } : {}) });
+  const preview = p ?? previewCommand(state, cmd, undefined, onizlemeKipi(actor));
   const parts: Record<string, number> = {};
   const add = (k: string, v: number) => { if (v) parts[k] = (parts[k] ?? 0) + v; };
   if (!preview.ok) return { score: -Infinity, parts, preview };
@@ -308,14 +311,22 @@ function bossYzParts(state: BattleState, actor: Combatant, cmd: Command, preview
   return out;
 }
 
-/** Bütün adayları puanlar (yüksekten düşüğe; geçersizler düşer). */
-export function evaluateCandidates(state: BattleState, actor: Combatant, cands: Candidate[], helpers: AiHelpers, role: AiRole, legacy?: Command | null, diff: AiDifficulty = 'normal'): Scored[] {
+/**
+ * Görev YZ-HIZ: listenin yalnız en iyisi okunacaksa kazanamayacak aday tam önizlenmez. Adayın üst sınırı iyimser önizlemenin
+ * (`iyimserOnizleme`) olumlu puan terimlerinin toplamıdır; `sinirPay` katı + `sinirEk` bile en iyinin `nativeOverUpcast` sonrası düşebileceği en alt
+ * değerin altındaysa aday bırakılır. Sınırı yüksek olan önce puanlanır. `koru`: listede ayrıca ilk `adet` adayı okunacak küme.
+ * `yeter`: çağıran yalnız en iyinin bu puana ulaşıp ulaşmadığına bakar: kesin ulaşan bulununca durulur.
+ */
+export interface EnIyi { taban?: number; yeter?: number; koru?: { mi: (c: Candidate) => boolean; adet: number } }
+const YZ_HIZ = (aiData as unknown as { yzHiz: { sinirPay: number; sinirEk: number; enAzAday: number } }).yzHiz;
+
+/** Bütün adayları puanlar (yüksekten düşüğe; geçersizler düşer). `enIyi`: yalnız en iyisi okunacak. */
+export function evaluateCandidates(state: BattleState, actor: Combatant, cands: Candidate[], helpers: AiHelpers, role: AiRole, legacy?: Command | null, diff: AiDifficulty = 'normal', enIyi?: EnIyi): Scored[] {
   const legacyKey = legacy ? JSON.stringify(legacy) : '';
-  const out: Scored[] = [];
   aiStats.candidates += cands.length;
-  for (const c of cands) {
-    const r = scoreCommand(state, actor, c.cmd, helpers, role, undefined, diff);
-    if (!Number.isFinite(r.score)) continue;
+  const puanla = (c: Candidate, p?: CommandPreview): Scored | null => {
+    const r = scoreCommand(state, actor, c.cmd, helpers, role, p, diff);
+    if (!Number.isFinite(r.score)) return null;
     let score = r.score;
     // Görev MAHSER-YOL-A PR2: canavar tabanlı kâğıtta Attack ile Multiattack aynı eylemin iki seçeneği: Attack kalan bütün saldırılarıyla tartılır.
     const ek = actor.tabanId && c.cmd.type === 'attack' ? ((actor.economy.attacksLeft || actor.attacksPerAction) - 1) * (r.parts.hasar ?? 0) : 0;
@@ -327,10 +338,41 @@ export function evaluateCandidates(state: BattleState, actor: Combatant, cands: 
       const back = -(r.parts.kaynak ?? 0) / 2;
       score += v + back; r.parts.kural = v + back;
     }
-    out.push({ ...c, score, parts: r.parts, preview: r.preview });
-  }
+    return { ...c, score, parts: r.parts, preview: r.preview };
+  };
+  const budar = !!enIyi && yzHiz.acik && diff === 'normal' && cands.length >= YZ_HIZ.enAzAday;
+  const out = (budar ? enIyiler(state, actor, cands, puanla, enIyi) : cands.map((c) => puanla(c))).filter((x): x is Scored => !!x);
   if (yz119On(state)) nativeOverUpcast(out);
   return out.sort((a, b) => b.score - a.score);
+}
+
+function enIyiler(state: BattleState, actor: Combatant, cands: Candidate[], puanla: (c: Candidate, p?: CommandPreview) => Scored | null, enIyi: EnIyi): Array<Scored | null> {
+  const sonuc: Array<Scored | null> = cands.map(() => null);
+  const ust = cands.map((c) => {
+    const p = iyimserOnizleme(state, c.cmd, onizlemeKipi(actor));
+    if (!p) return Infinity;
+    const s = p.ok ? puanla(c, p) : null;
+    return s ? Object.values(s.parts).reduce((t, v) => t + Math.max(0, v), 0) : -Infinity;
+  });
+  // En iyi aday yukarı yuvalıysa kendi yuvasının büyüsünün altına inebilir (en çok `benzerlik` kadar); o büyünün kendisi de bırakılmamalı.
+  const alt = (1 - Y119.yukariSlot.benzerlik) ** 2;
+  const yeter = enIyi.yeter ?? 0;
+  let tepe = Math.max(enIyi.taban ?? 0, 0);
+  const korunan: number[] = [];
+  for (const i of ust.map((_, k) => k).sort((a, b) => (ust[b] as number) - (ust[a] as number) || a - b)) {
+    const c = cands[i] as Candidate;
+    const u = ust[i] as number;
+    if (u === -Infinity) continue;
+    if (yeter > 0 && tepe * alt >= yeter) break;
+    const kume = enIyi.koru?.mi(c) ? korunan[enIyi.koru.adet - 1] ?? 0 : Infinity;
+    if (u * YZ_HIZ.sinirPay + YZ_HIZ.sinirEk < Math.min(Math.max(tepe, yeter), kume) * alt) continue;
+    const s = puanla(c);
+    sonuc[i] = s;
+    if (!s) continue;
+    tepe = Math.max(tepe, s.score);
+    if (enIyi.koru?.mi(c)) { korunan.push(s.score); korunan.sort((a, b) => b - a); }
+  }
+  return sonuc;
 }
 
 /**

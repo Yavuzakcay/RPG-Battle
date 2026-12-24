@@ -12,6 +12,7 @@ import { mountSkipsTurn } from './binekMb2';
 import { mindJumperOf, zihinHitTarget } from './zihinCore';
 import { tarafKilidiOn } from './tarafKilidiSurum';
 import { ozgurUyeOn } from './s177Surum';
+import { teslimOldu } from './teslimSurum';
 import { homeSide, yonetenEtki } from './allegiance';
 import type { BattleEvent, BattleState, Combatant, CommandContext } from './types';
 
@@ -51,7 +52,7 @@ export function nextActor(state: BattleState): { id: string; round: number; refl
   const at = state.reflexResume ?? state.turnIndex;
   for (let i = 0; i <= at && i < state.order.length; i++) {
     const t = state.combatants[state.order[i] as string];
-    if (!t || !globalRule(state, 'featuresK19') || !t.traits?.includes('thiefs-reflexes') || t.hp <= 0 || state.reflexDone?.includes(t.id)) continue;
+    if (!t || !globalRule(state, 'featuresK19') || !t.traits?.includes('thiefs-reflexes') || t.hp <= 0 || teslimOldu(t) || state.reflexDone?.includes(t.id)) continue;
     if (t.initiative - 10 >= nextInit) {
       const resume = plain.round > 1 ? state.order.length - 1 : state.order.indexOf(plain.id) - 1;
       return { id: t.id, round: 1, reflex: resume };

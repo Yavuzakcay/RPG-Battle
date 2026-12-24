@@ -14,7 +14,7 @@ import type { Yoldas } from '../rules/yoldas';
 import type { CharacterStatus } from '../rules/characterRest';
 import { combatantFromMonster, combatantFromSheet, defaultRuleVersion, startBattle, type BattleEvent, type BattleState, type Combatant } from '../battle';
 import type { Monster } from '../data';
-import { getMap, resolveMapChoice } from '../map/maps';
+import { getMap, resolveMapChoice, type BattleMap } from '../map/maps';
 import { gargantuanRoomAt, yeniIzgara as yeniIzgaraOf } from '../battle/gargantuanRoom';
 import { dataHexes, hexesWithin } from '../rules/hexScale';
 import { GARGANTUAN_MIN_5FT, gargantuanFits } from '../rules/footprint';
@@ -29,6 +29,7 @@ import { isMultiSize } from '../rules/footprint';
 import type { DiceRoll, DragonWakeMode, Goals, GroupState } from '../battle/types';
 import { isRecording, type DiceMode } from '../rules/manualDice';
 import type { CharacterSheet } from '../rules/stats';
+import { teslimOldu } from '../battle/teslimSurum';
 import { GM_CONTEXT, createSession, diceRoll, dispatch, type Session } from '../ui/session';
 
 /** GM'in elle tanımladığı canavar (tek saldırılı). */
@@ -299,6 +300,8 @@ export function createMapBattle(
     houseRules?: Record<string, boolean>;
     /** Görev S3: Game Master'ın hedef listesi (null = hedefsiz; yoksa haritanınki). */
     goals?: Goals | null;
+    /** HARITA-HEDEF: önerilen hedefin nesneleri (yalnız öneri seçiliyken). */
+    ekNesneler?: BattleMap['objects'];
     /** Görev S4: grup durumları ve komşuları (Game Master kurulumu). */
     groupStates?: Record<string, { state?: GroupState; links?: string[] }>;
     /** Kuyruk 18 V2 (sefer): parti başlangıç altıgenleri (0 tabanlı); yoksa haritanın bölgesi. */
@@ -336,6 +339,7 @@ export function createMapBattle(
     // Kuyruk K20: Celestial ev kuralı Ayarlar'dan (Game Master kurulumunun seçimi önce gelir).
     ...(choice.houseRules || Object.values(characterHouseRules()).some(Boolean) ? { houseRules: { ...Object.fromEntries(Object.entries(characterHouseRules()).filter(([, v]) => v)), ...choice.houseRules } } : {}),
     ...(choice.goals !== undefined ? { goals: choice.goals } : {}),
+    ...(choice.ekNesneler?.length ? { ekNesneler: choice.ekNesneler } : {}),
     ...(choice.groupStates ? { groupStates: choice.groupStates } : {}),
     ...(choice.explore ? { explore: choice.explore } : {}),
     ...(choice.flags?.length ? { flags: choice.flags } : {}),
@@ -435,7 +439,7 @@ export interface SummaryRow {
   downed: number;
   hpEnd: number;
   maxHp: number;
-  status: 'ayakta' | 'düştü' | 'öldü';
+  status: 'ayakta' | 'düştü' | 'öldü' | 'teslim';
 }
 
 /** Savaş sonu özeti: tur sayısı, kazanan ve savaşçı başına verilen/alınan hasar, iyileştirme, düşürme. */
@@ -448,7 +452,7 @@ export function battleSummary(events: BattleEvent[], state: BattleState): {
   for (const c of Object.values(state.combatants)) {
     rows.set(c.id, {
       id: c.id, name: c.name, side: c.allegiance?.side ?? c.side, civilian: c.civilian, dealt: 0, taken: 0, healed: 0, downed: 0,
-      hpEnd: c.hp, maxHp: c.maxHp, status: c.life === 'dead' ? 'öldü' : c.hp > 0 ? 'ayakta' : 'düştü',
+      hpEnd: c.hp, maxHp: c.maxHp, status: teslimOldu(c) ? 'teslim' : c.life === 'dead' ? 'öldü' : c.hp > 0 ? 'ayakta' : 'düştü',
     });
   }
   const hit = (actorId: string | null, targetId: string, amount: number, hpAfter: number) => {

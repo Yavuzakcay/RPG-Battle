@@ -27,13 +27,14 @@ import { turnKey } from './economy';
 import multiData from '../../data/multiattack.json';
 import { getMonster, spells, type Monster } from '../data';
 import { costsFrom, distance, ring, type Offset } from '../rules/hex';
-import { rollDice, rollDie, rollTag, type Rng } from '../rules/dice';
+import { rollDice, rollDie, rollTag, type Rng, YARIM } from '../rules/dice';
 import { globalRule } from './ruleControl';
 import { canSee, damageEffect, hasDarkness, isUnderwater, saveEffect } from './maprules';
 import { applyEvents } from './reduce';
 import { fail, finish, isTargetable, type CommandResult } from './common';
 import { castWithoutAction } from './eylemsizBuyu';
 import { korumaliVurus } from './korumaVurus';
+import { alanSuzgeci } from './yzSuzgec';
 import { k19Legendary, legendarySave, legendaryTeleport, pounceMove, type LegendaryAction } from './boss';
 import { executeHide } from './stealth';
 import { bodyFitProblem, executeMove, moveCostFn, occupantAt, terrainAt } from './movement';
@@ -496,7 +497,9 @@ export function abilityEvents(state: BattleState, actor: Combatant, a: MonsterAb
       for (const sp of pick) {
         for (const t of targets) {
           for (const how of [targetHex ? { targetHex } : { targetId: t.id }, { targetHex: hexOf(t) }]) {
-            const evs = castWithoutAction(state, actor, sp, how, rng, { ...(a.level ? { level: a.level } : {}), ...(a.dc ? { dc: a.dc } : {}) });
+            const yap = () => castWithoutAction(state, actor, sp, how, rng, { ...(a.level ? { level: a.level } : {}), ...(a.dc ? { dc: a.dc } : {}) });
+            // Görev YZ-HIZ: yapay zekâ denemesinde (sabit zar) dostuna save attıran yer aşağıda zaten atlanır: yapım yarıda kesilir.
+            const evs = rng === YARIM && !cross && !a.ally && !a.self ? alanSuzgeci((e) => e.some((c) => c.side === actor.side), yap) : yap();
             if (!evs) continue;
             if (!cross && !a.ally && !a.self && evs.some((e) => e.type === 'save_resolved' && state.combatants[e.targetId]?.side === actor.side)) continue;
             if (!a.twice) return evs;

@@ -2,6 +2,7 @@
  * Görev MAHSER-YOL-A PR2: canavar tabanlı kâğıt boss fikstürlerinin ölçümü (oyun verisi değil; 16 kayıt PR3'te).
  * `npx vite-node src/sim/tabanOlcumRun.ts -- [savaş] [--id cebin,hodbin,yavuz,duru] [--seviye 20] [--parti standart] [--tohum N] [--tabansiz] [--iz] [--satir mahser-hodbin,mahser-yavuz]`
  * `--yavas N`: en yavaş N kararın süresi hangi adaydan geliyor (kararı yeniden kurup adayları tek tek önizler; yalnız ölçüm).
+ * `--isit`: her savaş, savaş ekranının yaptığı gibi yapay zekâ ısıtmasıyla başlar (`ui/yzIsitma.ts`; kararlar aynı).
  * Çıktı: bossun karar süresi (telefon bütçesi `data/yapay-zeka.json` `butce`), kullandığı eylemler ve Elmas Kabuk "zırh" satırı.
  */
 import { smiteOlayi } from '../battle/elmasKabuk';
@@ -11,7 +12,7 @@ import { aiStats, previewCommand, resetAiStats } from '../battle/ai/preview';
 import aiData from '../../data/yapay-zeka.json';
 import { createMapBattle, planParticipants } from '../app/setup';
 import { currentActorId, execute, type BattleState, type Command } from '../battle';
-import { chooseCommand, scoredCandidates } from '../battle/ai';
+import { chooseCommand, scoredCandidates, yzIsitma } from '../battle/ai';
 import type { BossProfil } from '../battle/bossProfil';
 import { getMonster, loadClassData, loadMonsters } from '../data';
 import { loadTrExtra } from '../i18n';
@@ -54,6 +55,9 @@ for (const satir of satirlar ? satirlar.split(',') : ids) {
   const yavas: Array<{ ms: number; st: BattleState; cmd: Command; seed: number }> = [];
   const etiket = (c: Command): string => { const x = c as { spellName?: string; feature?: string; abilityId?: string; slotLevel?: number }; return `${c.type}${x.spellName ? `:${x.spellName}` : x.feature ? `:${x.feature}` : x.abilityId ? `:${x.abilityId}` : ''}`; };
   const sure: number[] = []; const hepsi: number[] = []; const eylem: Record<string, number> = {};
+  // Karar imzası (YZ-HIZ): bütün kararlar ve ürettikleri olaylar, FNV-1a (kademeZincir.ts ile aynı); hızlandırma kararı değiştirmediyse aynı.
+  let imza = 2166136261;
+  const imzala = (x: unknown) => { const q = JSON.stringify(x); for (let i = 0; i < q.length; i++) imza = Math.imul(imza ^ q.charCodeAt(i), 16777619) >>> 0; };
   let saldiri = 0; let iska = 0; let isabet = 0; let sifir = 0; let ham = 0; let kesilen = 0; let islenen = 0; let muaf = 0; let kazanan = 0; let tur = 0; let sonSifir = false;
   for (let seed = ilk; seed < ilk + runs; seed++) {
     const rng = seededRng(seed);
@@ -61,6 +65,7 @@ for (const satir of satirlar ? satirlar.split(',') : ids) {
       mapId: 'buzul-acik', variantId: 'gunduz' }), { mapId: 'buzul-acik', variantId: 'gunduz' }, rng);
     s = dispatch(s, { type: 'start_battle' }, rng, GM_CONTEXT);
     let st = s.state;
+    if (process.argv.includes('--isit')) for (const _ of yzIsitma(st));
     const bid = Object.values(st.combatants).find((c) => c.name === id)!.id;
     const sonlar: string[] = [];
     for (let g = 0; g < 4000 && st.status === 'active' && st.round <= 30; g++) {
@@ -80,6 +85,7 @@ for (const satir of satirlar ? satirlar.split(',') : ids) {
       }
       if (process.argv.includes('--son') && st.round >= 27) sonlar.push(`${st.round} ${st.combatants[a]!.name} hp${st.combatants[a]!.hp} ${JSON.stringify(st.combatants[a]!.pos)} ft${st.combatants[a]!.altitudeFt ?? 0} ${st.combatants[a]!.conditions.join()} ${JSON.stringify(cmd).slice(0, 150)}`);
       let r = execute(st, cmd, contextFor(st, a), rng);
+      imzala(cmd); if (r.ok) imzala(r.events);
       if (!r.ok) { cmd = { type: 'end_turn', actorId: a }; r = execute(st, cmd, contextFor(st, a), rng); }
       if (!r.ok) break;
       for (const e of r.events) {
@@ -110,7 +116,7 @@ for (const satir of satirlar ? satirlar.split(',') : ids) {
   const ort = sure.reduce((n, x) => n + x, 0) / Math.max(1, sure.length); const max = Math.max(0, ...sure); const p95 = [...sure].sort((x, y) => x - y)[Math.max(0, Math.ceil(sure.length * 0.95) - 1)] ?? 0;
   console.log(`${satirlar ? satir : id}: ${runs} savaş, parti kazandı ${kazanan}, ort. tur ${(tur / runs).toFixed(1)} | boss kararı ${sure.length}, ort ${ort.toFixed(1)} ms (telefon ${(ort * B.telefonCarpan).toFixed(0)} / ${B.ortMs}), p95 ${p95.toFixed(0)} ms (telefon ${(p95 * B.telefonCarpan).toFixed(0)}), en uç ${max.toFixed(0)} ms (telefon ${(max * B.telefonCarpan).toFixed(0)} / ${B.tekMs})`);
   const genel = hepsi.reduce((n, x) => n + x, 0) / Math.max(1, hepsi.length);
-  console.log(`  savaş geneli (bütün yaratıklar): karar ${hepsi.length}, ort ${genel.toFixed(1)} ms (telefon ${(genel * B.telefonCarpan).toFixed(0)} / ${B.ortMs})`);
+  console.log(`  savaş geneli (bütün yaratıklar): karar ${hepsi.length}, ort ${genel.toFixed(1)} ms (telefon ${(genel * B.telefonCarpan).toFixed(0)} / ${B.ortMs}), en uç ${Math.max(...hepsi).toFixed(0)} ms (telefon ${(Math.max(...hepsi) * B.telefonCarpan).toFixed(0)} / ${B.tekMs}); karar imzası ${imza.toString(16)}`);
   for (const y of yavas) {
     // Kopya durum: önizleme önbelleği duruma bağlı, her ölçüm sıfırdan.
     const sicak = { ...y.st }; const tk = performance.now(); chooseCommand(sicak); const isinmis = performance.now() - tk;

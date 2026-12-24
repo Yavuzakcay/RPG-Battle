@@ -283,6 +283,7 @@ export const TR_EXTRA = {
   /** Görev SD4: oluşturucu sorun metinleri (`characterIssues` ve yardımcıları; eskiden kural modüllerinde gömülü Türkçe). */
   // TEMIZLIK-DND F2: ana parçadan taşındı (ilk çizimden önce `loadTrExtra` ile yüklenir; davranış aynı).
   gm: {
+    oneriHedef: { label: 'Bu haritanın hedefi', off: 'Kapalıyken hedef bütün düşmanları yenmek.', on: 'Bütün düşmanlar yenilirse savaş yine kazanılır. Yeniden dokununca kalkar.' },
     /** Görev K13B: ev kuralları listesi (kurulum). */
     mapRules: {
       title: (on: number, n: number) => `Harita mekanikleri (${on}/${n} açık)`,
@@ -1116,6 +1117,8 @@ export const TR_EXTRA = {
     itemPicked: (who: string): string => `${who} yerdeki eşyayı aldı.`,
     zoneSpotted: (who: string): string => `${who} gizli alanı fark etti.`,
     retreated: (who: string, what: string): string => `${who} haritadan ayrıldı (${what}).`,
+    surrendered: (who: string): string => `${who} teslim oldu ve savaştan çıktı.`,
+    surrenderFate: { bagisla: 'Teslim olanlar bağışlandı.', esir: 'Teslim olanlar esir alındı.', oldur: 'Teslim olanlar öldürüldü.' },
     possessed: (host: string, by: string): string => `${by}, ${host} bedenini ele geçirdi: ${host} Incapacitated, beden ${by} yönetiminde.`,
     possessionEnded: (host: string, by: string, reason: string): string => `${by} ${host} bedeninden çıktı (${({ hp0: 'beden 0 HP', leave: 'bıraktı', dispel: 'Break Enchantment', gone: 'bağ koptu', gm: 'Game Master' } as Record<string, string>)[reason] ?? reason}); ${host} ona bu savaş boyunca bağışık.`,
     possessionResisted: (host: string, by: string): string => `${host} ${by} ele geçirmesine direndi; bu savaş boyunca bağışık.`,
@@ -1404,12 +1407,18 @@ export const TR_EXTRA = {
     summary: { party: 'Parti kazandı!', enemies: 'Düşmanlar kazandı.', rounds: (n: number) => `${n}. turda bitti`,
       civilians: (saved: number, dead: number) => `Masumlar: ${saved} kurtarıldı, ${dead} öldü`,
       cols: ['Savaşçı', 'Verdiği', 'Aldığı', 'İyileştirdiği', 'Düşürdüğü', 'Son HP'], civilian: ' (masum)',
-      status: { ayakta: '', 'düştü': 'düştü', 'öldü': 'öldü' } as Record<string, string> },
+      status: { ayakta: '', 'düştü': 'düştü', 'öldü': 'öldü', teslim: 'teslim oldu' } as Record<string, string> },
     enemyPlay: 'Düşmanı oynat', log: (open: boolean): string => (open ? 'Günlüğü kapat' : 'Günlük'),
     savasSonu: {
       label: 'Öne çıkanlar', title: { kurtaran: 'Son anda kurtaran', vurus: 'En büyük vuruş', deviren: 'En çok deviren', iyilestiren: 'En çok iyileştiren', goguslenen: 'En çok hasarı göğüsleyen' },
       kurtaran: (who: string, fails: number) => (fails >= 3 ? `${who} ölümden döndü` : fails > 0 ? `${who}, ${fails} başarısız ölüm kurtarmasıyla` : `${who} yeniden ayakta`),
       vurus: (n: number, who: string, crit: boolean) => `${who}: ${n} hasar${crit ? ' (kritik)' : ''}`, deviren: (n: number) => `${n} düşman`, iyilestiren: (n: number) => `${n} HP`, goguslenen: (n: number) => `${n} hasar aldı, ayakta kaldı`,
+    },
+    teslim: {
+      button: 'Teslim oldu', all: (n: number) => `Kalan düşmanların hepsi (${n})`, title: (who: string) => `${who} teslim olsun mu?`, titleAll: (n: number) => `Kalan ${n} düşman teslim olsun mu?`,
+      text: 'Savaştan çıkar ve yenilmiş sayılır (XP verir). Büyüleri ve konsantrasyonu biter. Geri alınamaz.', go: 'Teslim oldu',
+      ask: (n: number) => `Teslim olan ${n} düşmana ne olacak?`, askNote: 'Seçim partinin Alignment’ına (Mercy) işlenir.', chosen: 'Teslim olanlar:',
+      choices: { bagisla: 'Bağışla', esir: 'Esir al', oldur: 'Öldür' }, done: { bagisla: 'bağışlandı', esir: 'esir alındı', oldur: 'öldürüldü' },
     },
     wakeDialog: { label: 'Ejderhayı uyandır', title: 'Ejderha uyandırılsın mı?', text: (name: string) => `${name} hemen uyanır; günlüğe "Game Master ejderhayı uyandırdı" yazılır.`, go: 'Uyandır' },
     boss: { title: 'Boss', legendary: (name: string, left: number, max: number, acts: string) => `${name}: efsanevi eylem ${left}/${max} (${acts}); başkasının turundan sonra, kendi turunda yenilenir`, lair: 'İn olayı: her tur başında lav püskürmesi (DEX save, bir tur alev)', resistance: (n: number) => `Legendary Resistance ${n} kaldı (başarısız save'i başarıya çevirir; turları arasında bir kez)` },

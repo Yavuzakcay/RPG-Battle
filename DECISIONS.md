@@ -12,6 +12,59 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Telefonda taşma:** sonuç paneli dar ekranda önceden de iki yandan 31 px taşıyordu; ekrana sığdırıldı.
 - **Doğrulama:** typecheck, ilgili 9 test dosyası (55 test) ve `setup.test.ts` (14 test), `check:harita` 166/166, uçtan uca `node scripts/savas-sonu-e2e.mjs`, build ana parça 486,81 kB / 500. `check:ses` atlandı (ilgisiz).
 
+## TESLIM: Game Master bir düşmanı teslim olmuş sayar (2026-12-24; kural sürümü 182, kayıt sürümü 45)
+
+- **İstek:** Game Master'a düşman üzerinde onaylı "Teslim oldu" düğmesi ve "Kalan düşmanların hepsi" seçeneği. Mekanik donmasına kullanıcı onaylı istisna; ev kuralı, SRD'de yok.
+- **Teslim olan:** haritadan ve sıradan çıkar, tarafını ayakta tutmaz, yenilmiş sayılır, XP'si sayılır. Büyüleri, konsantrasyonu ve çağrıları biter. Sırası ondaysa sıra kendiliğinden geçer. Başka düşman kalmadıysa savaş kazanılır; harita hedefi varsa onun kuralı geçerli ve "düşmanı yen" hedefi teslim olanı yenilmiş sayar.
+- **Kalanlar:** zemindeki yüzeyler (yağ, alev, su) ve atılmış patlama boncuğu durur; lanet ve hastalık da kurbanda kalır.
+- **Kim teslim olmaz:** çağrılan yaratık tek başına teslim edilemez (sahibi teslim olunca kaybolur). Yapay zekâ bu komutu üretmez. Komut yalnız Game Master'da, odada oyuncudan gelirse reddedilir.
+- **Bağışla / Esir al / Öldür:** savaş kazanılınca, hizalanma açıksa ve en az bir düşman teslim olduysa yalnız Game Master'a sorulur. Bütün teslim olanlar için tek karar. Var olan hizalanma olayları kullanılır: bağışla `merhamet`, esir al `adalet`, öldür `teslim-oldurdu`; yeni olay ya da sayı yok. Etki savaşa giren ve ölmemiş parti karakterlerine yazılır. Seçilmeden çıkılırsa hiçbir şey yazılmaz.
+- **Yazıldığı yer:** karakter kaydı; odada Game Master'ın kopyası ve oradan oyuncunun cihazı. Aynı karar iki kez yazılmaz (kayıttan açılan bitmiş savaş dahil).
+- **Sürümler:** yeni komutlar `surrender`, `surrender_fate`; yeni olaylar `surrendered`, `surrender_fate`. Olay biçimi değiştiği için kayıt 45; 3–44 kayıtlar aynen açılır. 181 ve altı kural sürümünde komut reddedilir. 181 numarası CUGGUL-KAYIT'a gitti (önce birleşti).
+- **Doğrulama:** `src/battle` testlerinin tamamı (357 dosya, 5313 test), oda ve kayıt testleri, `check:harita` 166/166, uçtan uca `node scripts/teslim-e2e.mjs` (iki cihazlı odada Mercy iki tarafta 0 → 18), build ana parça 487,17 kB / 500. `check:ses` atlandı (ilgisiz).
+
+## HARITA-HEDEF: haritalara önerilen hedef (2026-12-24; yalnız veri ve arayüz, kural ve kayıt sürümü değişmedi)
+
+- **İstek:** gizli olmayan ve hedefi olmayan haritalara hedef. Hedef öneri olarak gelir: kurulumda "Bu haritanın hedefi" tek dokunuşla açılır, varsayılan yine düşmanları yenmek.
+- **Ayrı alan:** öneri harita JSON'unda `oneriHedef` alanında durur, `goals` alanına yazılmadı. `goals` savaşta kendiliğinden işler; oraya yazılsaydı varsayılan, eski kayıtlar ve simülasyon değişirdi. Test, öneri seçilmeden kurulan savaşın durumunun aynı kaldığını denetler.
+- **40 harita:** 37 v1 haritası ve yalnız v2 ızgarası olan üç harita (Ejder Mezarı, Kadim Açıklık, Büyük Mağara). Dağılım: 11 eşya getir, 11 yere ulaş, 6 seçenekli (`veya`), 6 dayan, 5 yok et, 1 düşmanları yen. Harita → hedef tablosu PR'da.
+- **`protect` kullanılmadı:** korunan masum düşünce savaş hemen kaybediliyor. Taverna'da ilk denemede 10 savaşın 9'u ilk turda bitti. Yapay zekâ da korunan nesneye saldırmıyor, hedef boşa düşüyordu. Taverna "5 tur dayan, en az 2 masum kalmazsa kaybedilir" oldu.
+- **Değişen iki hedef:** Buz Tapınağı'nda donmuş şelale ve Ork Kampı'nda çadırlar 3 ft ızgarada yakın dövüşle vurulamıyordu. Yerlerine dört mangal ve çalınan ganimet sandığı kondu.
+- **Ulaşılabilirlik:** test her hedefi iki ızgarada ve bütün varyantlarda oyuncu komutlarıyla sınar: eşya alınıp çıkışa taşınır, nesne yok edilir, "herkes" için altı kişilik yer vardır. Test dört haritada dar yer, Demirci ve Tapınak'ta ulaşılamayan sandık, Mielikki Gölü'nde ağaçların içinde kalan çıkış buldu; üçü de düzeltildi.
+- **Savaşa giren nesneler:** öneri nesne gerektiriyorsa (sandık, kitap, anahtar) yalnız öneri seçilince haritaya eklenir.
+- **Zorluk (5. seviye standart parti, 2 Bandit Captain + 4 Bandit):** masumlar savaştan uzaktayken Taverna 12/12, Şehir Meydanı 12/12 parti; masumlar ortadayken 4/12 ve 7/10. Patika ve Kanyon Nehri 10/10. Diğer haritaların zorluğu ölçülmedi.
+- **Doğrulama:** typecheck ve build temiz (ana parça 486,8 kB / 500 kB), ilgili testler geçti. `check:harita` 166/166 (92 v1, 74 v2). Uçtan uca `node scripts/harita-hedef-e2e.mjs` geçti. `check:ses` atlandı (ilgisiz).
+## MALEK-KADEME-AYAR: dinlenmesiz zincirin 4–6. kademesi (2026-12-24; yalnız veri, kural sürümü 181 aynı)
+
+- **İstek (kullanıcı):** 4–6. kademe %50 / 40 / 30; bir ayar turu, tutmayan yazılır; Kara ve 1–3. kademe bozulmaz.
+- **Seçilen düğme:** efsanevi eylemlerin hasar çarpanı, 4. kademe 1, 5. kademe 0,3; 6. kademe 0,1 kaldı. Can eki 176'da etkisiz çıkmıştı; en yüksek büyü seviyesini değiştirmek 4. kademede daha iyi sonuç vermedi.
+- **Sonuç (100 zincir):** 50 / 30 / 22 (önce 89 / 71 / 53). 4. kademe tuttu; 5. ve 6. kademe 10 ve 8 puan altta ⚠, ikinci tur yapılmadı.
+- **Kara %24** (108 savaş, önce %17; kabul 15–25): ayarı aynı, varan parti daha kalabalık. 1–3. kademe 100 / 100 / 98, aynı.
+- Kurulum oyunda değil; zincir oyuna bağlanırken uygulanacak.
+- **Doğrulama:** typecheck, `src/sim/kademe.test.ts` (6), build (486,91 kB / 500). check:harita ve check:ses atlandı (ilgisiz). Tam `npm test` çalıştırılmadı.
+
+## YZ-HIZ: yapay zekâ karar süresi (2026-12-24; kararlar birebir aynı, kural sürümü (181) ve kayıt sürümü (44) değişmedi)
+
+- **Sonuç (180'de ölçüldü):** yedi Mahşer bossu (Cebin, Atalet, Armağan, Mahir, Haris, Candan, Hodbin) ve Kara Malek sınırda (telefon tahmini ortalama 250, en uzun 1500 ms). Altın'ın ortalaması sınırda (196), tek en uzun kararı üstünde (1687). **Kızıl (548 / 3409) ve Ak (361 / 2164) sınırın üstünde kaldı ⚠.** Derlenmiş paket, ısıtmalı; önce/sonra tablosu `harita/belgeler/DENGE.md` YZ-HIZ.
+- **Durulan yer (kullanıcı kuralı: karar değişecekse dur):** Kızıl ve Ak karar değiştirmeden inmiyor. Seçenekler:
+  - (a) Kararı oyuncu beklerken değil önceden hesaplamak (önceki animasyon sürerken ya da Web Worker'da). Karar aynı kalır, süre kısalmaz ama ekran donmaz. **Öneri bu.**
+  - (b) Malek'e de Mahşer bosslarındaki kısa önizlemeyi vermek. Karar değişir: yeni kural sürümü ve Malek dengesinin yeniden ölçümü gerekir. Kazancı ölçülmedi.
+  - (c) Malek'in denediği yer ve yüksek yuva adayını azaltmak. Karar değişir, (b) ile aynı bedel. Kazancı ölçülmedi.
+  - (d) Malek için sınırı yükseltmek.
+- **Ne yapıldı:**
+  - Denemeler yanıt belli olunca biter: yapay zekâ "yapılabilir mi, dost vuruyor mu" diye sorarken motor artık hasarı, tepkileri ve komut sonunu hesaplamaz (`src/battle/yzSuzgec.ts`; yalnız yapay zekâ kurar, oyuncu komutunda yok).
+  - İlk tur büyü seçimi: iyimser hâliyle bile en iyiyi geçemeyen aday tam önizlenmez (`ai/evaluate.ts` `enIyiler`).
+  - Yer taraması: büyücünün yerinden bağımsız retler ve alanlar bir kez hesaplanır; eşiği geçen ilk yerde durulur; uçanın ulaşamayacağı yer için bütün harita aranmaz (Deva'nın tek kararı 2371 → ≈175 ms, bu makinede).
+  - Soğuk başlangıç: savaş ekranı açılınca karar kodu boş anlarda bir kez çalıştırılır (`src/ui/yzIsitma.ts`; en uzun adımı bu makinede ≈30–45 ms).
+- **⚠ Varsayım:** aday budama bir üst sınır tahminine dayanır (pay 1,25 kat + 2 puan, `data/yapay-zeka.json` `yzHiz`). Matematiksel kanıtı yok; yeni bir etki ya da tepki eklenince `src/battle/yzHiz.test.ts` kısayollu ve kısayolsuz kararı karşılaştırır.
+- **Birleştirmeden önceki geniş denetim bu tahminde üç açık buldu.** İlk ölçümdeki 5581 kararda görünmemişlerdi; ikisi kararı gerçekten değiştiriyordu. Üçü de düzeltildi ve kalıcı testte:
+  - Hedefin kurtarması yalnız ek zarla (Bless, Bardic Inspiration) tutuyorsa: Berserker itmeyi eliyordu.
+  - Karşı taraf çalıştırmada saldırıyorsa (fırsat saldırısı): yaralı Troll hücumu eliyordu.
+  - Kritik hedefi öldürünce itme olmuyor, düşük zarda itilen hedef yanındakine çarpıyor: sınır aşıldı, karar değişmedi.
+- **Kararların aynılığı (düzeltmelerden sonra, 181'de):** 353 savaşta 46.666 karar kısayollu ve kısayolsuz aynı, sınır hiç aşılmadı (90'ı Cuggul'lu). 11 boss ve 3 senaryonun savaş imzası ana dalla aynı; 5563 kaydedilmiş karar 180'de aynıydı.
+- **Haris'in dört eşyasıyla süresi** (180, resmi araç, ortalama / en uzun): ana dalda 283 / 993, bu işle 219 / 719.
+- **Kapsam dışı, düzeltilmedi:** büyü seviyesine bağışık boss (Kara Malek) hasar almadığı büyüye karşı Hellish Rebuke kullanıyor. `spellImmuneFilter` hasarı sonradan siliyor, tepki kalıyor. Ayrı iş.
+- **Doğrulama:** typecheck; ilgili testler (`src/battle`, `src/rules`, `src/map`, `src/sim`, `src/ui`, `src/screens`, `src/room`, `src/app`, `src/content`, `src/data`) yeşil (180'de 815 dosya, 8786 test; 181 gelince motor, oda, veri ve Dungeondex testleri yeniden); build (ana parça 486,82 kB / 500; ana dalda da aynı); check:harita 166/166. check:ses atlandı (ilgisiz).
 ## CUGGUL-KAYIT: 36 savaşabilir Cuggul, saldırmayan davranış (2026-12-24; kural sürümü 181, kayıt sürümü 44 aynı)
 
 - **Kayıtlar (kullanıcı kararı):** 9 kabile × 4 hâl; Filiz CR 1, Yetişkin 4, Yaşlı 9, Ulu 15. Yaşlı 1, Ulu 2 Legendary Resistance; yalnız Ulu'nun efsanevi eylemi var. Hepsi Poison ve Poisoned bağışık, Tremorsense'li. Nur da kayıtlı; eski "Nur'un kaydı yok" kararı ve SRD tabanlı 32 kayıtlık öneri düştü.

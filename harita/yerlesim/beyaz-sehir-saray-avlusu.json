@@ -228,5 +228,12 @@
  ],
  "notes": {
   "tasarim": "Saray cephesi geçilmez, merdivenler geçilir; havuz sığ su (n, zorlu), çeşme geçilmez; heykeller ve sütunlar tam siper, ağaçlar geçilmez, çit ve çiçeklikler (g) zorlu yarım siper; güney kemerli kapı (10,10) çıkış."
+ },
+ "oneriHedef": {
+  "ad": {"tr": "Saraya ulaş", "en": "Reach the palace"},
+  "mode": "any",
+  "list": [
+   {"id": "saray", "kind": "veya", "options": [[{"id": "merdiven", "kind": "reach", "who": "any", "hexes": [[11, 2], [10, 2], [12, 2], [9, 2], [13, 2]]}], [{"id": "muhafiz", "kind": "survive", "rounds": 8}]]}
+  ]
  }
 }

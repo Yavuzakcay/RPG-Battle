@@ -200,5 +200,11 @@
  ],
  "notes": {
   "tasarim": "Beyaz sur ve kuleler geçilmez; kuru hendek (t) zorlu zemin; taş köprü (10. sütun) ve kapı ana yol. Batıda pazar çadırları, iki yanda kazıklar ve araba siper."
+ },
+ "oneriHedef": {
+  "ad": {"tr": "Kapı açılana dek dayan", "en": "Hold until the gate opens"},
+  "list": [
+   {"id": "dayan", "kind": "survive", "rounds": 6}
+  ]
  }
 }

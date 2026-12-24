@@ -41,6 +41,7 @@ import type { AreaShape } from '../rules/area';
 import { autoFailsStrDexSave, attackSources, isAutoCritical } from '../rules/conditions';
 import { adjustDamage, applyHealing, halfDamage } from '../rules/damage';
 import { zihinHitBegin, zihinHitEnd } from './zihinCore';
+import { alanSuzgeciVar, alanSuzuldu, karsiSaveRed, saldiriSuzgeci, saldiriSuzgeciAl, saldiriSuzuldu, SUZULDU, zeminSuzgeciVar } from './yzSuzgec';
 import { formatDice, parseDice, rollD20, rollDie, rollDice, rollTag, YARIM, durumsuz, type Rng } from '../rules/dice';
 import { resolveAttack, resolveSave } from '../rules/attack';
 import { combineModes, environmentSources, invertMode, type ModeSource } from '../rules/modes';
@@ -288,6 +289,8 @@ function executeAreaCast(state: BattleState, actor: Combatant, cmd: CastCommand,
   // `auraTurnEndEvents`; turda bir kez).
   const auraQuiet = m.lingering === 'aura' && !repeat && matrisOn(state);
   const hit = auraQuiet ? [] : reached;
+  // Görev YZ-HIZ: yapay zekâ denemesi: alanda dost varsa gerisi hesaplanmaz (`yzSuzgec.ts`; süzgeç yokken etkisiz).
+  if (alanSuzuldu(hit, pick.reached)) return fail(SUZULDU);
   const splitParts = matrisOn(state) && m.split && m.split.length === 2 && globalRule(state, 'spellsK19')
     ? m.split.map((p, i) => ({ damageType: p.type, dice: damageExpr({ ...m, damage: p.dice, damageType: p.type, upcast: p.upcast ? { dice: p.upcast, applied: true } : undefined }, actor, tierOf(actor), (slot.slotLevel ?? spell.level) - spell.level, spell.school, spell.name,
       i > 0 && buyucu93On(state) ? usedOnce(actor, { kind: m.kind, damageType: m.split![0]!.type }, spell.school, undefined, wizardSpell(spell.name)) : undefined) }))
@@ -741,13 +744,33 @@ function executeCastWith2(state: BattleState, actor: Combatant, cmd: CastCommand
     // Kuyruk P9: ek paket tepkisi `dusmanBuyuAtiyor` (büyü yapılırken kancası `registerCastHook`).
     || (!cmd.metamagic?.includes('subtle') && Object.values(state.combatants).some((c) => c.side !== actor.side && c.paket?.ozellikler.some((f) => f.ilkeller.some((p) => p.tur === 'tepki' && p.olay === 'dusmanBuyuAtiyor'))));
   if (!watched) return castSpell(state, actor, cmd, spell, rng);
-  // Hız: önizlemede geçerlilik denemesi yalnız büyü durdurulduysa (durdurulmayan büyünün hatasını yapımın kendisi verir).
-  const sonra = durumsuz(rng);
-  const dry = sonra ? null : yarimDeneme(state, actor, cmd, spell);
+  const saldiri = saldiriSuzgeciAl();
+  // Görev YZ-HIZ: yapay zekânın alan denemesinde Counterspell'e uğrayan büyü (durdurulsun ya da büyücü save'i geçsin) zaten seçilmez:
+  // büyücünün save'i kendi tarafına save'dir, durdurulan büyü kimseyi etkilemez. Büyünün kendisi çalıştırılmadan reddedilir.
+  if (alanSuzgeciVar() || zeminSuzgeciVar()) {
+    const c = counterspellCheck(state, actor, spell.name, spell.level, rng, true);
+    if (c.countered || (karsiSaveRed() && c.events.some((e) => e.type === 'save_resolved' && state.combatants[e.targetId]?.side === actor.side))) return fail(SUZULDU);
+    if (c.events.length && counterspellCheck(state, actor, spell.name, spell.level, rng).countered) return fail(SUZULDU);
+  }
+  // Saldırı süzgeci: durdurulmayan büyünün saldırısı da zara varmadan sorulur (önce geçerlilik, sonra tepkilerden sonraki durumda).
+  if (saldiri) {
+    const c = counterspellCheck(state, actor, spell.name, spell.level, rng);
+    const dene = c.countered ? null : saldiriSuzgeci(() => true, () => castSpell(state, actor, cmd, spell, rng));
+    if (dene && !dene.ok) {
+      if (dene.error !== SUZULDU) return dene;
+      const s1 = applyEvents(state, c.events);
+      const r = saldiriSuzgeci(saldiri, () => castSpell(s1, s1.combatants[actor.id] as Combatant, cmd, spell, rng));
+      if (!r.ok && r.error === SUZULDU) return r;
+    }
+  }
+  // Hız: önizlemede ve sabit 0,5 zarlı denemede (yapay zekâ) geçerlilik denemesi yalnız büyü durdurulduysa (durdurulmayan büyünün
+  // hatasını yapımın kendisi verir; bu Rng'lerde denemenin yanıtlara etkisi yok).
+  const sabit = rng === YARIM;
+  const dry = sabit || durumsuz(rng) ? null : yarimDeneme(state, actor, cmd, spell);
   if (dry && !dry.ok) return dry;
   const counter = counterspellCheck(state, actor, spell.name, spell.level, rng);
-  // Hız: Counterspell olayı yokken ve zar da sabit 0,5 iken (yapay zekâ denemesi) ikinci çalıştırma aynı sonucu verir.
-  if (dry && !counter.countered && !counter.events.length && rng === YARIM) return dry;
+  // Hız: sabit zarda Counterspell olayı yoksa sonuç geçerlilik denemesininkidir (bellekte olabilir).
+  if (sabit && !counter.countered && !counter.events.length) return yarimDeneme(state, actor, cmd, spell);
   if (counter.countered) {
     const gecerli = dry ?? yarimDeneme(state, actor, cmd, spell);
     if (!gecerli.ok) return gecerli;
@@ -1160,6 +1183,8 @@ function castSpell(state: BattleState, actor: Combatant, cmd: CastCommand, spell
       // Görev YAKINDA-SIFIR Tur 5 (136+): eliksir kritik eşiği büyü saldırısında da (`pkCritOn`, eliksir etkisi).
       const crit136 = yakindaOn(current) ? Math.min(20, ...(actor.effects ?? []).filter((e) => e.eliksir136).map((e) => e.pkCritOn ?? 20)) : 20;
       const attackInput = { attackBonus: actor.spellAttack ?? 0, targetAc: effectiveAc(current, t) + cover, mode, damage: expr, autoCritical: isAutoCritical(t.conditions, near5(t)), extra: attackDice(actor), ...(crit136 < 20 ? { critOn: crit136 } : {}) };
+      // Görev YZ-HIZ: yapay zekâ yalnız geçerliliği ve kipi soruyorsa zar atılmaz (`yzSuzgec.ts`).
+      if (saldiriSuzuldu({ targetId: t.id, mode, cover: cover === 2 || cover === 5 ? cover : 0, autoMiss: false, damageType: m.damageType ?? '' }, r === 0 && !redirected?.events.length)) return fail(SUZULDU);
       let res = resolveAttack(attackInput, rollTag(rng, { by: actor.id }));
       // Kuyruk 19 (srdK19): Greater Magic Resistance (büyü saldırıları kendiliğinden ıskalar), Reflective Carapace (menzilli büyü saldırısı etkilemez).
       if (t.traits?.includes('greater-magic-resistance') || (rangedSpell && t.traits?.includes('reflective-carapace'))) res = { ...res, hit: false, critical: false, damage: null };

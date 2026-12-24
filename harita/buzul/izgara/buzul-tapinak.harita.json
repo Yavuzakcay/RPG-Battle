@@ -114,6 +114,15 @@
   [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
   [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
  ],
+ "oneriHedef": {
+  "ad": {"tr":"Tapınağın dört mangalını devir","en":"Topple the temple’s four braziers"},
+  "list": [
+   {"id":"mangal-1","kind":"destroy","objectId":"mangal1"},
+   {"id":"mangal-2","kind":"destroy","objectId":"mangal2"},
+   {"id":"mangal-3","kind":"destroy","objectId":"mangal3"},
+   {"id":"mangal-4","kind":"destroy","objectId":"mangal4"}
+  ]
+ },
  "izgara": 2,
  "kenar": {
   "ft": 30,

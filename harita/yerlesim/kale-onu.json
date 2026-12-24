@@ -192,5 +192,16 @@
  ],
  "notes": {
   "tasarim": "Kral Kalesi önü: sur ve kapı kulesi geçilmez; hendek suyu zorlu zemin (w); taş köprü (10. sütun) ve kapı ana yol; batıda kuşatma kampı, doğuda balista."
+ },
+ "oneriHedef": {
+  "ad": {"tr": "Kuşatma barutunu patlat", "en": "Blow up the siege powder"},
+  "list": [
+   {"id": "barut-1", "kind": "destroy", "objectId": "kusatma-barutu-1"},
+   {"id": "barut-2", "kind": "destroy", "objectId": "kusatma-barutu-2"}
+  ],
+  "nesneler": [
+   {"id": "kusatma-barutu-1", "kind": "powderKeg", "at": [18, 7]},
+   {"id": "kusatma-barutu-2", "kind": "powderKeg", "at": [18, 9]}
+  ]
  }
 }
