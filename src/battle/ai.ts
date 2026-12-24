@@ -2182,7 +2182,7 @@ function kararVer(state: BattleState): Command {
   if (birak) return birak;
   const fake = fakeFriendStep(state, actor);
   if (fake) return fake;
-  // Görev CUGGUL-KAYIT (177+): sakin Cuggul saldırmaz, uzaklaşır; sıkıştıysa (null) alttaki olağan kararla savunur.
+  // Görev CUGGUL-KAYIT (178+): sakin Cuggul saldırmaz, uzaklaşır; sıkıştıysa (null) alttaki olağan kararla savunur.
   const sakin = cuggulAdimi(state, actor);
   if (sakin) return sakin;
   // Görev YAKINDA-SIFIR Tur 7 (136+): Kidnap: kaçırıcı masumu yakalar, harita kenarına taşır ve orada turunu bitirir.
@@ -3251,7 +3251,7 @@ function fakeFriendStep(state: BattleState, actor: Combatant): Command | null {
 }
 
 /**
- * Görev CUGGUL-KAYIT (177+): sakin Cuggul'un turu. `kacFt` içinde gördüğü düşman yoksa bekler. Varsa (bitişikse önce Disengage) en
+ * Görev CUGGUL-KAYIT (178+): sakin Cuggul'un turu. `kacFt` içinde gördüğü düşman yoksa bekler. Varsa (bitişikse önce Disengage) en
  * uzağa yürür; bu tur yürüdü ve hâlâ yakınsa Dash ile sürdürür. Kaçacak daha uzak yeri olmayan ve yerinden vurabileceği düşman olan
  * Cuggul sıkışmıştır: null (olağan karar; saldırısı ağını uyandırır, `cuggul.ts`). Vuramıyorsa Dodge. Sakin Cuggul değilse null.
  */

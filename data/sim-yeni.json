@@ -41,7 +41,7 @@
     {"id": "cuggul-ice-2", "rol": "barisci", "cr": 4, "senaryo": "k29-buzul-kamp", "parti": "standart", "seviye": 5, "normal": {"cuggul-ice-2": 3}},
     {"id": "cuggul-lava-2", "rol": "barisci", "cr": 4, "senaryo": "derin-lav", "parti": "standart", "seviye": 5, "normal": {"cuggul-lava-2": 3}},
     {"id": "cuggul-rock-2", "rol": "barisci", "cr": 4, "senaryo": "k29-dag-karakol", "parti": "standart", "seviye": 5, "normal": {"cuggul-rock-2": 3}},
-    {"id": "cuggul-root-2", "rol": "barisci", "cr": 4, "senaryo": "derin-mezar", "parti": "standart", "seviye": 5, "normal": {"cuggul-root-2": 3}},
+    {"id": "cuggul-root-2", "rol": "barisci", "cr": 4, "senaryo": "derin-mantar", "parti": "standart", "seviye": 5, "normal": {"cuggul-root-2": 3}},
     {"id": "cuggul-sand-2", "rol": "barisci", "cr": 4, "senaryo": "col", "parti": "standart", "seviye": 5, "normal": {"cuggul-sand-2": 3}},
     {"id": "cuggul-swamp-2", "rol": "barisci", "cr": 4, "senaryo": "k29-batak-kamp", "parti": "standart", "seviye": 5, "normal": {"cuggul-swamp-2": 3}},
     {"id": "cuggul-light-2", "rol": "barisci", "cr": 4, "senaryo": "k34-beyaz-sehir-dis-kapi", "parti": "standart", "seviye": 5, "normal": {"cuggul-light-2": 3}},
@@ -50,7 +50,7 @@
     {"id": "cuggul-ice-boss", "rol": "boss", "cr": 15, "senaryo": "k29-buzul-kamp", "parti": "boss-hedef", "seviye": 10, "normal": {"cuggul-ice-boss": 1}},
     {"id": "cuggul-lava-boss", "rol": "boss", "cr": 15, "senaryo": "derin-lav", "parti": "boss-hedef", "seviye": 10, "normal": {"cuggul-lava-boss": 1}},
     {"id": "cuggul-rock-boss", "rol": "boss", "cr": 15, "senaryo": "k29-dag-karakol", "parti": "boss-hedef", "seviye": 10, "normal": {"cuggul-rock-boss": 1}},
-    {"id": "cuggul-root-boss", "rol": "boss", "cr": 15, "senaryo": "derin-mezar", "parti": "boss-hedef", "seviye": 10, "normal": {"cuggul-root-boss": 1}},
+    {"id": "cuggul-root-boss", "rol": "boss", "cr": 15, "senaryo": "derin-mantar", "parti": "boss-hedef", "seviye": 10, "normal": {"cuggul-root-boss": 1}},
     {"id": "cuggul-sand-boss", "rol": "boss", "cr": 15, "senaryo": "col", "parti": "boss-hedef", "seviye": 10, "normal": {"cuggul-sand-boss": 1}},
     {"id": "cuggul-swamp-boss", "rol": "boss", "cr": 15, "senaryo": "k29-batak-kamp", "parti": "boss-hedef", "seviye": 10, "normal": {"cuggul-swamp-boss": 1}},
     {"id": "cuggul-light-boss", "rol": "boss", "cr": 15, "senaryo": "k34-beyaz-sehir-dis-kapi", "parti": "boss-hedef", "seviye": 10, "normal": {"cuggul-light-boss": 1}}

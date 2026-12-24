@@ -63,7 +63,7 @@ export interface YeniOzel {
   /** Under the Ice: gizliyken bir düşman bitişiğine (buzun üstüne) basınca buzu kırıp çıkar: DEX kurtarma zarı, kaybeden yakalanır ve Prone. */
   buzPatlama?: { dc: number };
   /**
-   * Görev CUGGUL-KAYIT (kural sürümü 177; `cuggul.ts`): saldırmaz; `kacFt` içindeki düşmandan uzaklaşır; hasar alınca ya da sıkışınca aynı
+   * Görev CUGGUL-KAYIT (kural sürümü 178; `cuggul.ts`): saldırmaz; `kacFt` içindeki düşmandan uzaklaşır; hasar alınca ya da sıkışınca aynı
    * `kabile`nin aralarında en çok `agFt` olan halkalarla bağlı üyeleriyle birlikte savunmaya geçer.
    */
   savunur?: { kabile: string; kacFt: number; agFt: number };

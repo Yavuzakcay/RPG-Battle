@@ -1,5 +1,5 @@
 /**
- * Görev CUGGUL-KAYIT (kural sürümü 177): Cuggul ağının uyanması. Komut sonunda, bu komutta canı (ya da geçici canı) azalan ya da
+ * Görev CUGGUL-KAYIT (kural sürümü 178): Cuggul ağının uyanması. Komut sonunda, bu komutta canı (ya da geçici canı) azalan ya da
  * kendisi saldıran (sıkışınca) sakin Cuggul'dan başlayarak aynı kabilenin, aralarında en çok `agFt` olan halkalarla bağlı bütün sakin
  * üyeleri süresiz `SAVUNMA` işareti alır. Tek vuruşta düşen Cuggul da ağını uyandırır. Olay var olan `effect_added` (kayıt sürümü aynı).
  */

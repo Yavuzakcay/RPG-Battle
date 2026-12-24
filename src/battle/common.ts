@@ -11,6 +11,8 @@ import { controlConditions, isPossessedBody, POSSESS_FLOOR, possessorDisabled } 
 import { mountSkipsTurn } from './binekMb2';
 import { mindJumperOf, zihinHitTarget } from './zihinCore';
 import { tarafKilidiOn } from './tarafKilidiSurum';
+import { ozgurUyeOn } from './s177Surum';
+import { homeSide, yonetenEtki } from './allegiance';
 import type { BattleEvent, BattleState, Combatant, CommandContext } from './types';
 
 export interface Failure {
@@ -101,10 +103,19 @@ export function civiliansAlive(state: BattleState): number {
 export const tarafiTutar = (state: BattleState, c: Combatant): boolean =>
   !c.civilian && !c.summon && (!c.offFloor || c.offFloor === POSSESS_FLOOR) && !isPossessedBody(c)
   // Görev ZIHIN-ATLAMA-1 (116): zihninde bir zihin atlayan olan konak tarafını ayakta tutmaz (ele geçirilmiş beden gibi).
-  // Görev TARAF-KILIDI (175+): tutar; savaş hemen bitmez, konak her tur sonunda yeniden kurtarma atar.
+  // Görev TARAF-KILIDI (175–176): tutar; savaş hemen bitmez, konak her tur sonunda yeniden kurtarma atar.
   && (tarafKilidiOn(state) || !mindJumperOf(state, c)) && !(c.asleep && !c.group) && (c.hp > 0 || !!c.regenPending)
   // KARAR101 (101+, SRD Knocking Out): bayıltılan (1 HP, Unconscious) yenilmiş sayılır (SRD savaş sonunu tanımlamıyor; karar).
-  && !c.knockedOut;
+  && !c.knockedOut
+  // OZGUR-UYE (177+, kullanıcı kararı): karşı tarafın yönettiği üye (Dominate, Charm Person, canavar ve paket yönetimi) tarafını ayakta tutmaz.
+  && !(ozgurUyeOn(state) && c.effects?.some((e) => e.dominate) && yonetenEtki(state, c));
+
+/** Savaş, kaybedenin ayaktaki bütün üyeleri karşı tarafın yönetiminde olduğu için mi bitti (177+; günlük ve sonuç ekranı "Ayakta özgür üye kalmadı"). */
+export function ozgurUyesizBitti(state: BattleState): boolean {
+  if (!ozgurUyeOn(state) || state.status !== 'finished' || !state.winner) return false;
+  const kaybeden = Object.values(state.combatants).filter((c) => homeSide(c) !== state.winner);
+  return !kaybeden.some((c) => tarafiTutar(state, c)) && kaybeden.some((c) => !c.civilian && !c.summon && c.hp > 0 && (!!mindJumperOf(state, c) || !!yonetenEtki(state, c)));
+}
 
 /**
  * Bir taraf tamamen düştüyse kazananı döndürür. Masumlar partiyi ayakta tutmaz. Masumların

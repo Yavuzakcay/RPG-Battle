@@ -9,6 +9,8 @@
  */
 import type { SavedCharacter } from '../../rules/builder';
 import { kimlikMi } from './cihaz';
+import { uyelikNormal, type UyelikKaydi } from './uyelik';
+import { uyelikGoc, uyelikleriOf } from '../../rules/odaUyeligi';
 import { notlarNormal, type Not, type SeviyeAtlama } from './notlar';
 
 export const KAMPANYA_SURUM = 1;
@@ -68,6 +70,8 @@ export interface Kampanya {
   oturumlar: Oturum[];
   /** Görev 8f-2: kampanya notları (`herkes`, `gm`, Game Master'ın `kendime` notları; oyuncunun `kendime`'si kendi cihazında). */
   notlar: Not[];
+  /** HIZALANMA-DUZENLE: üyelik defteri (süren üyelikler ve odadan atılanlar); eski kayıtta boş. */
+  uyelikler: UyelikKaydi[];
 }
 
 const KAMPANYA_ID = /^[0-9a-f]{32}$/;
@@ -77,7 +81,7 @@ const temizAd = (s: string): string => s.trim().slice(0, KAMPANYA_AD_AZAMI);
 const degisti = (k: Kampanya, simdi: string, p: Partial<Kampanya>): Kampanya => ({ ...k, ...p, guncelleme: simdi, rev: k.rev + 1 });
 
 export function yeniKampanya(id: string, ad: string, odaId: string, gm: { cihazId: string; ad: string }, simdi: string): Kampanya {
-  return { surum: KAMPANYA_SURUM, id, ad: temizAd(ad) || '?', odaId, olusturma: simdi, guncelleme: simdi, rev: 0, gm: { cihazId: gm.cihazId, ad: temizAd(gm.ad) }, oyuncular: [], oturumlar: [], notlar: [] };
+  return { surum: KAMPANYA_SURUM, id, ad: temizAd(ad) || '?', odaId, olusturma: simdi, guncelleme: simdi, rev: 0, gm: { cihazId: gm.cihazId, ad: temizAd(gm.ad) }, oyuncular: [], oturumlar: [], notlar: [], uyelikler: [] };
 }
 
 export const oyuncuBul = (k: Kampanya, oyuncuId: string): KampanyaOyuncusu | undefined => k.oyuncular.find((o) => o.oyuncuId === oyuncuId);
@@ -167,6 +171,14 @@ export function oturumOzetiBagla(k: Kampanya, notId: string, simdi: string): Kam
   return acik ? degisti(k, simdi, { oturumlar: k.oturumlar.map((o) => (o === acik ? { ...o, ozetNotId: notId } : o)) }) : k;
 }
 
+/** HIZALANMA-DUZENLE: üyelik defteri değişti; atılan üyeliğin saklı kopyası da düşer (sonraki katılımda kendiliğinden geri gelmesin). */
+export function kampanyaUyelikleri(k: Kampanya, uyelikler: readonly UyelikKaydi[], simdi: string): Kampanya {
+  if (JSON.stringify(k.uyelikler) === JSON.stringify(uyelikler)) return k;
+  const biten = new Set(uyelikler.filter((x) => x.atildi).map((x) => x.no));
+  const bitti = (c: SavedCharacter) => uyelikleriOf(c).some((u) => biten.has(u.no));
+  return degisti(k, simdi, { uyelikler: [...uyelikler], oyuncular: k.oyuncular.map((o) => (o.kopyalar.some(bitti) ? { ...o, kopyalar: o.kopyalar.filter((c) => !bitti(c)) } : o)) });
+}
+
 export const kampanyaAdlandir = (k: Kampanya, ad: string, simdi: string): Kampanya =>
   temizAd(ad) && temizAd(ad) !== k.ad ? degisti(k, simdi, { ad: temizAd(ad) }) : k;
 
@@ -177,7 +189,7 @@ const obj = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'o
 
 function oyuncuNormal(v: unknown): KampanyaOyuncusu | null {
   if (!obj(v) || !kimlikMi(v.oyuncuId)) return null;
-  const kopyalar = Array.isArray(v.kopyalar) ? v.kopyalar.filter((c): c is SavedCharacter => obj(c) && str(c.id) && obj(c.sheet)) : [];
+  const kopyalar = Array.isArray(v.kopyalar) ? v.kopyalar.filter((c): c is SavedCharacter => obj(c) && str(c.id) && obj(c.sheet)).map(uyelikGoc) : [];
   const idler = Array.isArray(v.karakterIdler) ? [...new Set(v.karakterIdler.filter(str))].slice(-OYUNCU_KARAKTER_AZAMI) : [];
   const ilk = str(v.ilkGorulme) ? v.ilkGorulme : '';
   return {
@@ -221,7 +233,7 @@ export function kampanyaNormal(raw: unknown): Kampanya | null {
     surum: KAMPANYA_SURUM, id: raw.id, ad: str(raw.ad) ? temizAd(raw.ad) || '?' : '?', odaId: raw.odaId,
     olusturma: str(raw.olusturma) ? raw.olusturma : simdi, guncelleme: simdi, rev: Number.isInteger(raw.rev) && (raw.rev as number) >= 0 ? raw.rev as number : 0,
     gm: { cihazId: kimlikMi(gm.cihazId) ? gm.cihazId : '', ad: str(gm.ad) ? temizAd(gm.ad) : '' },
-    oyuncular: oyuncular.slice(0, KAMPANYA_OYUNCU_AZAMI), oturumlar: tekAcik, notlar: notlarNormal(raw.notlar),
+    oyuncular: oyuncular.slice(0, KAMPANYA_OYUNCU_AZAMI), oturumlar: tekAcik, notlar: notlarNormal(raw.notlar), uyelikler: uyelikNormal(raw.uyelikler),
   };
 }
 

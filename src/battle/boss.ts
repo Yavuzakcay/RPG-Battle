@@ -168,7 +168,7 @@ export function legendaryEvents(state: BattleState, endedId: string, rng: Rng): 
     const b = cur.combatants[b0.id];
     // Görev ZIHIN-ATLAMA-1 (116): boş beden (zihni konakta) efsanevi eylem yapmaz.
     if (!b || b.id === endedId || !awake(b) || legendaryLeft(b, spec) <= 0 || b.zihin?.konak) continue;
-    // CUGGUL-KAYIT (177+): sakin Ulu Cuggul efsanevi eylemle de saldırmaz.
+    // CUGGUL-KAYIT (178+): sakin Ulu Cuggul efsanevi eylemle de saldırmaz.
     if (sakinCuggul(cur, b)) continue;
     const foes = foesOf(cur, b).sort((x, y) => distance(x.pos as Offset, b.pos as Offset) - distance(y.pos as Offset, b.pos as Offset) || x.hp - y.hp);
     let done: BattleEvent[] = [];

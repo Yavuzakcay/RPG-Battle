@@ -14,6 +14,7 @@ import { SegRow } from '../ui/settings/SegRow';
 import { DICE_MODES, type DiceMode } from '../rules/manualDice';
 import { HP_VIS, setRoomOverlay, type HpVis, type RoomOverlay } from '../oda/active';
 import { overlayOf, rulesSummary, cleanName, ODA_AD_MAX, type AiDiff, type Oda, type OdaKurallar } from '../oda/model';
+import { odaDefteri } from '../oda/kampanyaStore';
 import { createRoom, deleteRoom, isLocked, joinRoom, leaveRoom, loadRooms, renameRoom, saveRooms, unlockRoom, updateOnlineCopy, updateRoom } from '../oda/store';
 import { kanonikJson } from '../room/hash';
 import { hostKopyaDuzenle } from './odaCanli';
@@ -55,6 +56,9 @@ function useRooms(): [Oda[], (fn: (l: Oda[]) => Oda[]) => void] {
   const commit = (fn: (l: Oda[]) => Oda[]) => setRooms((cur) => { const next = fn(cur); saveRooms(next); return next; });
   return [rooms, commit];
 }
+
+/** HIZALANMA-DUZENLE: oda silinirse kilidi açılamayacak karakterlerin adları (süren üyelikler + atıldığını öğrenmeyenler). */
+const kilitli = (r: Oda): string => odaDefteri(r).filter((x) => !x.iletildi).map((x) => x.karakterAd).join(', ');
 
 function RoomLine(props: { room: Oda }) {
   const O = t().oda;
@@ -205,6 +209,7 @@ export function OdaKur(props: {
                 {rename === r.id
                   ? <NameForm room={r} onSave={(ad, g) => { commit((l) => updateRoom(renameRoom(l, r.id, ad), r.id, (o) => ({ ...o, gmAdi: g.trim().slice(0, ODA_AD_MAX) }))); setRename(null); }} />
                   : <div className="oda-card-text"><strong>{r.ad}</strong><RoomLine room={r} /></div>}
+                {del === r.id && kilitli(r) && <p className="oda-error" role="alert">{O.deleteLocked(kilitli(r))}</p>}
                 <div className="set-btns">
                   <button type="button" className="cta" onClick={() => setSel(r.id)}>{O.open}</button>
                   <button type="button" className="ghost" onClick={() => setRename(rename === r.id ? null : r.id)}>{O.rename}</button>

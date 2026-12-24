@@ -345,9 +345,14 @@ describe('büyücü: buyuPaylas, zamanDurdur, kontrolEt, cagirGuclendir.turBasiC
     r.do(use(pk('zaman-katibi', 'olu-efendisi', 'eylem'), 'B'), fixed(0.01));
     expect(r.c('B').side).toBe('party');
     expect(r.c('B').allegiance?.side).toBe('enemies');
-    // TARAF-KILIDI (175+): yeniden kurtarmanın yeteneği ve DC'si etkide.
-    expect(r.c('B').effects?.find((e) => e.dominate)?.yonetimSave).toEqual({ ability: 'wis', dc: 15 });
     same(r);
+    // TARAF-KILIDI (yalnız 175–176): yeniden kurtarmanın yeteneği ve DC'si etkide; 177'de yok (OZGUR-UYE).
+    expect(r.c('B').effects?.find((e) => e.dominate)?.yonetimSave).toBeUndefined();
+    const eski = wiz(['olu-efendisi'], 175);
+    patch(eski, 'B', { creatureType: 'humanoid' });
+    rebase(eski);
+    eski.do(use(pk('zaman-katibi', 'olu-efendisi', 'eylem'), 'B'), fixed(0.01));
+    expect(eski.c('B').effects?.find((e) => e.dominate)?.yonetimSave).toEqual({ ability: 'wis', dc: 15 });
     const r2 = wiz(['olu-efendisi']);
     patch(r2, 'B', { creatureType: 'construct' });
     expect(r2.try(use(pk('zaman-katibi', 'olu-efendisi', 'eylem'), 'B')).ok).toBe(false);

@@ -9,6 +9,8 @@ import { t } from '../i18n';
 import type { Oda } from '../oda/model';
 import { addOnlineCopy, clearOnlineCopies, removeOnlineCopy, updateOnlineCopy } from '../oda/store';
 import { GmHerkeseMesaj, GmUyeMesaji, OyuncuMesajKutusu } from './OdaMesaj';
+import { odaDefteri } from '../oda/kampanyaStore';
+import { bekleyenAtilanlar, uyelikGruplari } from '../room/masa/uyelik';
 import type { SavedCharacter } from '../rules/builder';
 import type { RemotePrompt, SessionWatch } from '../ui/session';
 import { DicePrompt } from '../ui/DicePrompt';
@@ -19,7 +21,7 @@ import type { OdaIstemci } from '../room/client';
 import {
   aktifHost, aktifHostTuru, aktifIstemci, cevrimiciAc, cevrimiciKapat, diriltilebilir, hostAbone, hostDirilt, hostOdaGuncelle, istemciAyril, izleme, kodlaKatil,
   savasSonuclari, sonucKapat, sonucSorusuz, sonucUygula, istemciBaglantisi, katilimAdresleri, katilimOnayi, katilimOnayiAyarla,
-  gmBekleniyor, hostBaglantisi, internetSunucusu,
+  gmBekleniyor, hostBaglantisi, internetSunucusu, atildiMi, uyelikleriAt,
 } from './odaCanli';
 
 /** Görev ODA-7: internet odası davet bağlantısı (uygulama http(s)'ten açıldıysa: bu sayfa + `?oda=<kod>`). */
@@ -44,6 +46,38 @@ function KuralNotu() {
 
 const useYenile = (): (() => void) => { const [, set] = useState(0); return () => set((n) => n + 1); };
 
+/** HIZALANMA-DUZENLE: şu an odada olmayan üyeler (kilitli karakterleriyle) ve atıldığını henüz öğrenmeyenler; oda kapalıyken de. */
+function OdadaOlmayanlar(props: { room: Oda; onChange: (fn: (o: Oda) => Oda) => void }) {
+  const C = t().odaCevrimici, yenile = useYenile();
+  const host = aktifHost(props.room.id);
+  const d = host?.uyelikler() ?? odaDefteri(props.room);
+  const gruplar = uyelikGruplari(d).filter((g) => !g.kayitlar.some((k) => host?.uyeler.has(k.uyeId)));
+  const bekleyen = bekleyenAtilanlar(d);
+  if (!gruplar.length && !bekleyen.length) return null;
+  return (
+    <div data-testid="oda-olmayanlar">
+      {gruplar.length > 0 && <>
+        <h3>{C.absent}</h3>
+        <p className="mute">{C.absentHelp}</p>
+        <ul className="oda-list">
+          {gruplar.map((g) => (
+            <li key={g.anahtar} className="oda-card">
+              <div className="oda-card-text"><strong>{g.ad}</strong> <small className="mute">🔒 {g.kayitlar.map((k) => k.karakterAd).join(', ')}</small></div>
+              <button type="button" className="ghost" data-testid="oda-at-kopuk" onClick={() => {
+                if (!window.confirm(C.kickConfirm(g.ad))) return;
+                const yeni = uyelikleriAt(props.room, g.kayitlar.map((k) => k.no));
+                if (yeni) props.onChange((o) => ({ ...o, uyelikler: yeni }));
+                yenile();
+              }}>{C.kick}</button>
+            </li>
+          ))}
+        </ul>
+      </>}
+      {bekleyen.length > 0 && <p className="mute" data-testid="oda-atilan-bekleyen">{C.pendingKick(bekleyen.map((k) => k.karakterAd).join(', '))}</p>}
+    </div>
+  );
+}
+
 /** Game Master: odayı çevrimiçi aç/kapat, kod ve katılanlar. Karakter kopyaları oda kaydına yazılır. */
 export function OdaCevrimiciPanel(props: { room: Oda; onChange: (fn: (o: Oda) => Oda) => void; /** Görev ODA-6a: kopyayı sihirbazda düzenle. */ onEditCopy?: (c: SavedCharacter) => void }) {
   const C = t().odaCevrimici;
@@ -60,6 +94,8 @@ export function OdaCevrimiciPanel(props: { room: Oda; onChange: (fn: (o: Oda) =>
     if (e.tur === 'karakter_gitti') change.current((o) => removeOnlineCopy(o, e.karakterId));
     // Görev ODA-6a: kopyanın yeni hâli (GM, oyuncu ya da savaş sonucu) oda kaydına.
     if (e.tur === 'karakter_degisti') change.current((o) => updateOnlineCopy(o, e.kopya, e.rev));
+    // HIZALANMA-DUZENLE: kampanyasız odanın üyelik defteri oda kaydında (kampanyalıda odaCanli yazar).
+    if (e.tur === 'uyelik') change.current((o) => (o.kampanyaId ? o : { ...o, uyelikler: [...e.uyelikler] }));
     yenile();
   }), []);
   // Görev ODA-6a: lobi kapalıyken gelen sürümler (oda kaydı odaCanli'den yazıldı ama bu ekranın durumu eski olabilir).
@@ -148,6 +184,7 @@ export function OdaCevrimiciPanel(props: { room: Oda; onChange: (fn: (o: Oda) =>
                   ))}
                   <button type="button" className={mesajUye === u.istemciId ? 'cta' : 'ghost'} data-testid="oda-mesaj-uye" aria-label={okunmamis ? C.msgNew(okunmamis) : C.msg}
                     onClick={() => setMesajUye(mesajUye === u.istemciId ? null : u.istemciId)}>✉{okunmamis ? ` ${okunmamis}` : ''}</button>
+                  <button type="button" className="ghost" data-testid="oda-at" onClick={() => { if (window.confirm(C.kickConfirm(u.ad))) { host?.at(u.istemciId); yenile(); } }}>{C.kick}</button>
                   {mesajUye === u.istemciId && <GmUyeMesaji odaId={room.id} istemciId={u.istemciId} ad={u.ad} />}
                 </li>
               );
@@ -168,6 +205,7 @@ export function OdaCevrimiciPanel(props: { room: Oda; onChange: (fn: (o: Oda) =>
           <div className="set-btns"><button type="button" className="ghost" data-testid="oda-cevrimici-kapat" onClick={() => { void kapat(); }}>{C.close}</button></div>
         </>
       )}
+      <OdadaOlmayanlar room={room} onChange={props.onChange} />
     </section>
   );
 }
@@ -187,10 +225,12 @@ export function OdaKodlaKatil(props: { characters: SavedCharacter[]; onWatch: (w
   // Görev ODA-5 (madde 6): katılım adresindeki kod (`?oda=123456`) hazır gelir.
   const [kod, setKod] = useState(() => { try { return kodTemizle(new URLSearchParams(location.search).get('oda') ?? ''); } catch { return ''; } });
   const [ad, setAd] = useState(() => props.characters[0]?.sheet.name ?? '');
-  const [hata, setHata] = useState<string | null>(null);
+  const [hata, setHata] = useState<string | null>(() => (atildiMi() ? C.rejected.atildi ?? null : null));
   const [bilgi, setBilgi] = useState<string | null>(null);
   const [bekliyor, setBekliyor] = useState(false);
-  const [c, setC] = useState<OdaIstemci | null>(() => aktifIstemci());
+  const [c, setC] = useState<OdaIstemci | null>(() => (atildiMi() ? null : aktifIstemci()));
+  // HIZALANMA-DUZENLE: savaş ekranındayken atıldıysa biten oturum burada bırakılır.
+  useEffect(() => { if (atildiMi()) void istemciAyril(); }, []);
   const onWatch = useRef(props.onWatch);
   onWatch.current = props.onWatch;
   // Görev ODA-2: savaş ekranı açılmadan gelen zar istemi (kurulumdaki inisiyatif) lobide sorulur.
@@ -200,6 +240,7 @@ export function OdaKodlaKatil(props: { characters: SavedCharacter[]; onWatch: (w
     if (o.tur === 'kabul') { const k = kimlikOku(); kimlikYaz({ ...k, istemciId: c.istemciId, anahtarlar: { ...k.anahtarlar, [c.kod]: o.anahtar } }); }
     if (o.tur === 'red') setHata(o.neden === 'surum' ? `${C.rejected.surum} (${C.versionField[o.ayrinti ?? ''] ?? o.ayrinti ?? ''})` : C.rejected[o.neden] ?? o.neden);
     // Görev ODA-6a: `eski` (taban eskidi) kendiliğinden düzelir; geçersiz canlı değişiklikte ilk sorun da yazılır.
+    if (o.tur === 'red' && o.neden === 'atildi') { void istemciAyril(); setC(null); return; }
     if (o.tur === 'karakter_red' && o.neden !== 'eski') setHata(`${C.charRejected[o.neden] ?? o.neden}${o.neden === 'gecersiz' && o.ayrinti && o.ayrinti !== 'kimlik' ? ` ${o.ayrinti}` : ''}`);
     if (o.tur === 'kapandi') setHata(C.closed);
     // Görev ODA-7: kopma satırı (yeniden bağlanılıyor / Game Master bekleniyor) bağlantı durumundan çizilir; hata değil.
@@ -289,6 +330,7 @@ export function OdaKodlaKatil(props: { characters: SavedCharacter[]; onWatch: (w
         </>
       )}
       <h3>{C.myChars}</h3>
+      <p className="mute">{C.memberNote}</p>
       {props.characters.length === 0 && <p className="empty-state">{O.joinNoChars}</p>}
       <ul className="oda-list">
         {props.characters.map((ch) => {

@@ -58,10 +58,16 @@ describe('K18 H1: taraf değiştirme', () => {
     expect(B(back).side).toBe('enemies');
     expect(B(back).conditions).not.toContain('Charmed');
   });
-  it('zafer asıl tarafla: tek gerçek düşman düşse de yönetilen düşman ayaktayken parti kazanmaz', () => {
-    const r = cast(arena());
-    const s = { ...r.state, combatants: { ...r.state.combatants, E: { ...(r.state.combatants.E as Combatant), hp: 0, life: 'dead' as const } } };
-    expect(winnerOf(s)).toBeNull();
+  it('zafer: tek özgür düşman düşünce yönetilen düşman tarafını ayakta tutmaz (177, OZGUR-UYE); 176 ve altında tutar', () => {
+    const son = (v?: number) => {
+      const r = cast(arena(v ? { v } : {}));
+      return winnerOf({ ...r.state, combatants: { ...r.state.combatants, E: { ...(r.state.combatants.E as Combatant), hp: 0, life: 'dead' as const } } });
+    };
+    expect(winnerOf(cast(arena()).state)).toBeNull();
+    expect(son()).toBe('party');
+    expect(son(177)).toBe('party');
+    expect(son(176)).toBeNull();
+    expect(son(174)).toBeNull();
   });
   it('Dominate Beast yalnızca Beast; humanoid hedef reddedilir', () => {
     expect(() => cast(arena(), 'Dominate Beast')).toThrow(/beast/);

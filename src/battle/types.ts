@@ -412,7 +412,7 @@ export interface ActiveEffect {
   /** Görev YAKINDA-SIFIR (136): susturuldu: sözlü (V) bileşenli büyü yapılamaz (eşya gücü `zarEtkisi.susturur`). */
   muted?: boolean;
   /** Görev CLERIC: Sanctuary (hedef alan düşman WIS save; başarısızsa saldırı/büyü boşa), Warding Bond (alınan hasar `bondTo`'ya da). */
-  sanctuary?: { dc: number };
+  sanctuary?: { dc: number; /** Görev SANCTUARY-HASARLI (177+; SRD Sanctuary): büyüde yalnız hasarlı olan sorulur; yoksa zararlı her hedefli büyü. */ yalnizHasarli?: true };
   /** Görev P7: ek paket büyülü vuruş (`kendi`: sahibinin saldırıları, `cagrilanlar`: çağırdıkları); büyüsüz direnç aşılır. */
   pkMagic?: string[];
   /** Görev P7: konsantrasyon kurtulması avantajlı. */

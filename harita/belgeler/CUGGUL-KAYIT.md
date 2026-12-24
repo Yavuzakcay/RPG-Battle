@@ -1,6 +1,6 @@
 # CUGGUL-KAYIT: Cuggul kabileleri
 
-9 kabile × 4 hâl = 36 savaşabilir kayıt (kullanıcı kararı 2026-12-24). Kural sürümü 177, kayıt sürümü aynı.
+9 kabile × 4 hâl = 36 savaşabilir kayıt (kullanıcı kararı 2026-12-24). Kural sürümü 178, kayıt sürümü aynı.
 Üretici `node scripts/cuggul-canavarlar.mjs` → `data/canavarlar-cuggul.json` ve yan tablolar (elle düzenlenmez).
 
 ## Ortak kurallar

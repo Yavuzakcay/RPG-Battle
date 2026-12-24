@@ -2,6 +2,39 @@
 
 5. seviye 5 kişilik parti (Bor, Mira, Tavi, Sela, Kael), her senaryo 200 savaş, tohum 1–200, iki taraf da yapay zekâ ile. Komut: `npm run sim -- 200`. Hedef: parti galibiyeti %60–80. Canavar sayıları ve değerleri değiştirilmedi.
 
+## Not: CUGGUL-KAYIT (2026-12-24, kural sürümü 178) — yetişkin ve ulu Cugguller 100'er savaş, ayar yapılmadı
+
+Parti galibiyeti, tohum 1–100, 5 ft ızgara. Yetişkin: 3 Cuggul, `standart` 5. seviye. Ulu: tek Cuggul, `boss-hedef` 10. seviye. Komut: `npx vite-node src/sim/yeniDengeRun.ts -- 100 --zorluk normal --id cuggul-forest-2`.
+
+| Kabile | Harita | Yetişkin (CR 4) ×3 | tur | Ulu (CR 15) ×1 | tur |
+|---|---|---:|---:|---:|---:|
+| Orman | `orman` | 100 | 3,0 | 92 | 3,3 |
+| Çayır | `orman-yolu-pusu` | 100 | 3,1 | 100 | 3,4 |
+| Buz | `k29-buzul-kamp` | 100 | 3,7 | 100 | 3,8 |
+| Lav | `derin-lav` | 91 | 4,5 | 84 | 4,2 |
+| Kaya | `k29-dag-karakol` | 98 | 6,8 | 93 | 5,7 |
+| Kök | `derin-mantar` | 88 | 5,0 | 100 | 4,1 |
+| Kum | `col` | 100 | 3,0 | 96 | 3,0 |
+| Bataklık | `k29-batak-kamp` | 100 | 3,4 | 100 | 3,3 |
+| Nur | `k34-beyaz-sehir-dis-kapi` | 96 | 4,2 | **12** ⚠ | 4,6 |
+
+- **Neden kolay:** Cuggul ilk vuruşu partiye bırakır. Sayılar CR eğrisinde; kolaylık davranıştan geliyor, ayar yapılmadı (kullanıcı kararı).
+- **Ulu Nur'un %12'si haritadan:** Beyaz Şehir Kapısı'nda öteki Ulular da düşük (30'ar savaş: Kum %17, Orman %30). Nur aynı partiye karşı Çöl'de %97.
+- **Mezar Labirenti'nde savaş bitmiyor ⚠:** üç yetişkin Kök 100 savaşın 100'ünde tur sınırına takıldı, parti hiç yetişemedi. İzlenen savaşta partinin yapay zekâsı iki yol arasında gidip geliyordu; bekleyen her düşmanda çıkabilir. Kök bu yüzden Mantar Mağarası'nda ölçüldü.
+- Ölçüm 178'e geçmeden önce, 177 kuralları birleşmeden yapıldı; üç Ulu (Orman, Lav, Nur) birleşik ağaçta 100'er savaşla yinelendi, sonuç aynı.
+
+## Not: SANCTUARY-HASARLI + OZGUR-UYE (2026-12-23, kural sürümü 177) — sonuçlar aynı
+
+SRD Sanctuary hasarsız büyüyü artık durdurmuyor; ayakta ve özgür üyesi kalmayan taraf hemen yeniliyor (175'in ek kurtarması kalktı).
+
+| | önce | 177 |
+|---|---:|---:|
+| Sıradan savaş, 4 senaryo (Çöl ve Orman 3 ft ile), 60 savaş | 175 | 60/60 birebir aynı |
+| Fettan kadrosu (30 savaş): bitmeyen | 0 (175) | 0 |
+| Fettan kadrosu: parti kazandı | 10 (%33, 175) | 10 (%33), 30 savaşın 30'unda özet aynı |
+| Mora (`sim:boss -- --boss mora`, Normal, 20. seviye, tohum 1–30): parti kazandı | 17 (%57, 174) | 17 (%57) |
+| Mora: ortalama tur | 10,3 (174), 11,8 (175) | 10,3 |
+
 ## Not: YZ-DUVAR-ZAMAN (2026-12-24, kural sürümü 176) — Kara %17 hedefte, 4–6. kademe hedefin üstünde ⚠, karar süresi sınırı aşıyor ⚠
 
 Yalnız boss profilli kâğıt düşmanın yapay zekâsı: panelli duvarı partiyi bölecek yere kurar, Time Stop'u hazırlığa harcar. Parti `boss-hedef-buyulu`, Çöl gündüz, Normal. Ayrıntı `KARA-MALEK-KAGIT.md`.

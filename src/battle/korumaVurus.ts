@@ -7,12 +7,14 @@
  * Sorulmaz: itme, yakalama, yalnız kurtarma attıran yetenek ve saldırı, alan etkisi. Saf; saldırı modüllerini içe aktarmaz.
  */
 import { spells } from '../data';
+import type { SpellMechanics } from '../data/types';
 import { resolveSave } from '../rules/attack';
 import { askChoice } from '../rules/choice';
 import { rollTag, type Rng } from '../rules/dice';
 import { saveMode } from './durations';
 import { saveDice } from './effectDice';
 import { sanctuaryMenzilOn } from './sanctuaryMenzilSurum';
+import { mechanicsAt } from './spellVersion';
 import type { ActiveEffect, BattleEvent, BattleState, Combatant } from './types';
 
 const asilTaraf = (c: Combatant) => c.allegiance?.side ?? c.side;
@@ -40,6 +42,24 @@ export function hedefliHasarBuyusu(name: string | undefined): boolean {
   const s = spells.find((x) => x.name === name);
   const m = s?.mechanics;
   return !!s && !!m && !s.area && (m.kind === 'attack' || ((m.kind === 'save' || m.kind === 'auto') && !!m.damage));
+}
+
+/**
+ * Görev SANCTUARY-HASARLI (177+): büyü yaratığa kendisi hasar verebiliyor mu (SRD "a damaging spell"): yukarıdakiler, süren etkisiyle
+ * hasar veren (Phantasmal Force) ve Power Word Kill. Yalnız durum, ceza ya da zorlama veren büyü (Hold Person, Command, Bane, Bestow
+ * Curse) hasarlı değil. Alan büyüsü sorulmaz.
+ */
+export function hasarliBuyu(state: BattleState, name: string | undefined): boolean {
+  if (hedefliHasarBuyusu(name)) return true;
+  const s = spells.find((x) => x.name === name);
+  if (!s || s.area) return false;
+  const m = mechanicsAt(state, s) as SpellMechanics & { powerWord?: string };
+  return m.powerWord === 'kill' || (m.kind === 'effect' && m.effect?.side === 'enemy' && !!m.effect.sourceTurnDamage);
+}
+
+/** Komut dışı yolda (Hazırla, canavar yeteneği, efsanevi eylem, Multiattack planı) bu korumanın sorduğu büyü mü. */
+export function korumaBuyuyuSorar(state: BattleState, ward: ActiveEffect | undefined, name: string | undefined): boolean {
+  return ward?.sanctuary?.yalnizHasarli ? hasarliBuyu(state, name) : hedefliHasarBuyusu(name);
 }
 
 /**
