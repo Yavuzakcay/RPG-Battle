@@ -87,6 +87,8 @@ export async function yenileVeDon(dosya: string, elle = false): Promise<boolean>
   // Kaydı yazılamayan savaşı kendiliğinden kapatma: kullanıcı karar versin.
   if (!elle && (d?.kayitsiz || !yenilemeIzni(dosya))) return false;
   donusYaz(d);
+  // Sayfa kapanana dek dokunulabilir (başka ekrana geçti, savaş ilerledi): dönüş yeri kapanırken tazelenir.
+  addEventListener('pagehide', () => { donusYaz(donusHazirla()); }, { once: true });
   git();
   return true;
 }

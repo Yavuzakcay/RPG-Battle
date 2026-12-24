@@ -5,6 +5,7 @@
  *  1 gecici    : parça iki kez HTML gelir, kendiliğinden yeniden denenir, kayıtlı savaş açılır
  *  2 kalici    : parça hiç gelmez: "Bu bölüm açılamadı", sunucu düzelince "Yeniden dene" açar; sayfa kendiliğinden yenilenmez
  *  3 yeniEkran : yeni yayın varken Dungeondex: sayfa yenilenir, Dungeondex açılır
+ *    yaris     : yenilemeyi arkada inen bir parça başlatmış, yeni sayfa gelmeden Dungeondex'e dokunulmuş: yine Dungeondex açılır
  *  4 yeniSavas : yeni yayın varken başlatılan Akın savaşı: kaydedilir, sayfa yenilenir, aynı savaş açılır
  *  5 bitis     : savaş eski yayında açılmışken yeni yayın çıkar, savaş biter: video ve sonuç ekranı önceden inmiş parçalarla;
  *                çıkışta kurulum ekranı gelir (orada eksik parça varsa sayfa yenilenip aynı ekrana döner)
@@ -32,13 +33,13 @@ const bekle = (ms) => new Promise((r) => { setTimeout(r, ms); });
 
 /** `d.yeni`: ikinci yayın; `d.html(ad, kaçıncı istek)`: parçaya HTML dön; `d.sayfaEski`: sayfa hep eski, denetim isteği yeni. */
 async function sunucu() {
-  const d = { yeni: false, html: () => false, cokert: () => false, sayfaEski: false, sayfa: 0, istek: {} };
+  const d = { yeni: false, html: () => false, cokert: () => false, sayfaEski: false, gecikme: 0, sayfa: 0, istek: {} };
   const metin = (f, yeni) => { const s = fs.readFileSync(f, 'utf8'); return yeni ? s.replace(PARCA, '$1zz.$2') : s; };
-  const s = http.createServer((q, r) => {
+  const s = http.createServer(async (q, r) => {
     const yol = decodeURIComponent(new URL(q.url, 'http://x').pathname);
     const ver = (tip, govde) => { r.setHeader('content-type', tip); r.setHeader('cache-control', 'public, max-age=0, must-revalidate'); r.end(q.method === 'HEAD' ? undefined : govde); };
     const sayfaMi = yol === '/' && q.headers['sec-fetch-dest'] !== 'empty' && !/\*\/\*/.test(q.headers.accept?.split(',')[0] ?? '');
-    if (sayfaMi) d.sayfa++;
+    if (sayfaMi) { d.sayfa++; await bekle(d.gecikme); }
     const kok = () => ver(TIPLER['.html'], metin(`${DIST}/index.html`, d.sayfaEski ? !sayfaMi : d.yeni));
     if (yol === '/') { kok(); return; }
     const ad = path.basename(yol), parca = yol.startsWith('/assets/') && /\.(js|css)$/.test(ad);
@@ -115,8 +116,18 @@ const SAHNELER = {
     await y.ac();
     y.d.yeni = true;
     await y.dokun('[data-testid="home-dex"]');
-    await y.gor('[class*="dex"]');
+    await y.gor('.dex, .dexbook, .dex-screen, [class^="dex"]');
     if (y.d.sayfa !== 2 || !Object.keys(y.d.istek).some((a) => /^Dungeondex-.*zz\.js/.test(a))) HATA(`yeni yayına geçilmedi (${y.d.sayfa} sayfa)`);
+  },
+  async yaris(y) {
+    y.d.html = (ad) => /^mcImpl-/.test(ad) && !/zz\./.test(ad);
+    await y.ac();
+    y.d.gecikme = 2500;
+    // Gezinti başlayınca sürücü sayfaya ulaşamaz: dokunuş sayfanın içinden, dönüş yeri yazılır yazılmaz.
+    await y.sayfa.kos(() => { const z = setInterval(() => { if (sessionStorage.getItem('rpg-battle-donus')) { clearInterval(z); document.querySelector('[data-testid="home-dex"]').click(); } }, 20); });
+    y.d.yeni = true;
+    await y.gor('.dex, .dexbook, .dex-screen, [class^="dex"]');
+    if (y.d.sayfa !== 2) HATA(`${y.d.sayfa} sayfa`);
   },
   async yeniSavas(y) {
     y.d.html = (ad) => /^MapBattle-/.test(ad) && !/zz\./.test(ad);

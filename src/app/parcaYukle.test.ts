@@ -128,8 +128,9 @@ const depo = () => { const m = new Map<string, string>(); return { getItem: (k: 
 
 describe('SAGLAMLIK: yenileme ve dönüş', () => {
   const reload = vi.fn();
+  let kapan: () => void = () => {};
   const taze = async () => { vi.resetModules(); return import('./kurtarma'); };
-  beforeEach(() => { reload.mockClear(); vi.stubGlobal('sessionStorage', depo()); vi.stubGlobal('location', { reload, pathname: '/' }); });
+  beforeEach(() => { reload.mockClear(); vi.stubGlobal('sessionStorage', depo()); vi.stubGlobal('location', { reload, pathname: '/' }); vi.stubGlobal('addEventListener', (t: string, f: () => void) => { if (t === 'pagehide') kapan = f; }); });
   afterEach(() => { vi.unstubAllGlobals(); });
 
   it('kendiliğinden yenileme: aynı neden bir kez, 10 dakikada en çok üç; sekme deposu yoksa hiç', async () => {
@@ -150,6 +151,16 @@ describe('SAGLAMLIK: yenileme ve dönüş', () => {
     expect(yeni.bekleyenDonus()).toMatchObject({ ekran: { name: 'battle' }, savas: 'rpg-battle-save' });
     yeni.donusTuket();
     expect((await taze()).bekleyenDonus()).toBeNull();
+  });
+
+  it('yenileme başlamışken başka ekrana geçen oyuncu o ekrana döner', async () => {
+    const k = await taze();
+    let ekran = 'home';
+    k.kurtarmaKaynagi('ekran', () => ({ ekran: { name: ekran } }));
+    await k.yenileVeDon('/assets/K.js');
+    ekran = 'dex';
+    kapan();
+    expect((await taze()).bekleyenDonus()).toMatchObject({ ekran: { name: 'dex' } });
   });
 
   it('kaydı yazılamayan savaş kendiliğinden kapatılmaz', async () => {
