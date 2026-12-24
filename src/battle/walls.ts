@@ -20,14 +20,14 @@ import { canReact } from './reactions';
 import { saveEffect } from './maprules';
 import { globalRule } from './ruleControl';
 import type { AttackOption, BattleEvent, BattleState, Combatant, SpellZone } from './types';
-import { spells, type ZoneSpec } from '../data';
+import { type ZoneSpec, buyuKimlikle } from '../data';
 import { ftToHex, hexesWithin, hexToFt } from '../rules/hexScale';
 import { uzak166 } from './mesafe166';
 
 export const PANEL_AC = 15;
 export const PANEL_HP = 90;
 const sizeOf = (s: BattleState) => ({ cols: s.map?.tiles[0]?.length ?? 0, rows: s.map?.tiles.length ?? 0 });
-const specOf = (z: SpellZone) => z.spec ?? spells.find((s) => s.id === z.spellId)?.mechanics.zone;
+const specOf = (z: SpellZone) => z.spec ?? buyuKimlikle(z.spellId)?.mechanics.zone;
 /** Panel değerleri: engel > büyü kuralı (Wall of Ice) > Wall of Stone varsayılanı. */
 export function panelStats(z: SpellZone): { hp: number; ac: number; immune: string[]; vuln: string[] } {
   const s = specOf(z);
@@ -56,7 +56,7 @@ export function wallOpenEvents(state: BattleState, actor: Combatant, zone: Spell
     // Kuyruk K62 (sürüm 46, Wall of Ice): duvarın içinden geçtiği yaratık itilir ve DEX save (başarısızlıkta tam, başarıda yarı Cold).
     const cut = specOf(zone)?.cutDamage;
     if (cut) {
-      const spell = spells.find((x) => x.id === zone.spellId);
+      const spell = buyuKimlikle(zone.spellId);
       const up = Math.max(0, zone.slotLevel - (spell?.level ?? zone.slotLevel));
       const base = parseDice(cut.dice);
       const per = parseDice(cut.upDice);
@@ -132,7 +132,7 @@ export function panelDamageEvents(state: BattleState, zone: SpellZone, hex: Offs
 
 /** Kuyruk K62 (sürüm 46): yıkılan Wall of Ice panelinin yerinde donuk hava perdesi; büyünün kalan süresi boyunca (konsantrasyon kopunca kalkar). */
 function frigidAirEvent(zone: SpellZone, hex: Offset, fa: NonNullable<ZoneSpec['frigidAir']>): BattleEvent {
-  const spell = spells.find((s) => s.id === zone.spellId);
+  const spell = buyuKimlikle(zone.spellId);
   const up = Math.max(0, zone.slotLevel - (spell?.level ?? zone.slotLevel));
   const base = parseDice(fa.dice);
   const per = parseDice(fa.upDice);

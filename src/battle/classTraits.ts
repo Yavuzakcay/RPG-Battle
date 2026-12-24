@@ -14,7 +14,7 @@ import { autoFailsStrDexSave, isIncapacitated } from '../rules/conditions';
 import { rollDice, rollTag, type Rng } from '../rules/dice';
 import type { ModeSource } from '../rules/modes';
 import { adjustDamage, halfDamage } from '../rules/damage';
-import { spells } from '../data';
+import { buyuAdiyla } from '../data';
 import { saveDice } from './effectDice';
 import { saveMode, timedCondition } from './durations';
 import { turnKey } from './economy';
@@ -39,7 +39,7 @@ export function traitSources(state: BattleState, actor: Combatant, target: Comba
   const out: ModeSource[] = [];
   if (actor.steadyAim && actor.steadyAim === turnKey(state)) out.push({ effect: 'advantage', reason: 'Steady Aim' });
   const c = actor.concentration;
-  if (hasTrait(actor, 'precise-hunter') && c && c.targetId === target.id && spells.find((s) => s.name === c.spell)?.mechanics.kind === 'mark') {
+  if (hasTrait(actor, 'precise-hunter') && c && c.targetId === target.id && buyuAdiyla(c.spell)?.mechanics.kind === 'mark') {
     out.push({ effect: 'advantage', reason: 'Precise Hunter' });
   }
   if (opts.opportunity && hasTrait(target, 'escape-the-horde')) out.push({ effect: 'disadvantage', reason: 'Escape the Horde' });

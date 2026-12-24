@@ -12,7 +12,7 @@ import { aiKip, slotCostFactor, Y114 } from '../yz114';
 import { yz119On } from '../yz119Surum';
 import { mechanicsAt } from '../spellVersion';
 import aiData from '../../../data/yapay-zeka.json';
-import { spells } from '../../data';
+import { spells, buyuAdiyla } from '../../data';
 import { type Offset } from '../../rules/hex';
 import { adjacentFt, adjacentHexes, ftToHex } from '../../rules/hexScale';
 import data from '../../../data/yz-roller.json';
@@ -21,6 +21,8 @@ import { aiStats, previewCommand, type CommandPreview } from './preview';
 import type { AiHelpers, Candidate } from './actions';
 import { uzak166 } from '../mesafe166';
 import { uzak169 } from '../govde169';
+import { boss176 } from '../duvarIzi176';
+import { duvarKomutDegeri } from './duvar176';
 
 export type AiRole = 'hasarci' | 'kontrolcu' | 'destek' | 'tank';
 export type AiDifficulty = 'kolay' | 'normal' | 'usta';
@@ -66,7 +68,7 @@ interface Sure119 { n: number; repeat: boolean; breaks: boolean }
 /** Büyünün süren etkisinin tur sayısı, tekrar kurtulması ve hasarla bitmesi (119+; büyü değilse ya da etkisizse null). */
 export function spellSure(state: BattleState, cmd: Command): Sure119 | null {
   if (!yz119On(state) || cmd.type !== 'cast_spell') return null;
-  const sp = spells.find((x) => x.name === cmd.spellName);
+  const sp = buyuAdiyla(cmd.spellName);
   if (!sp) return null;
   const m = mechanicsAt(state, sp) as unknown as { kind?: string; conditions?: string[]; failEffect?: { rounds?: number; repeatSave?: boolean; breakOnDamage?: unknown; damageSave?: unknown }; effect?: { rounds?: number; repeatSave?: boolean; breakOnDamage?: unknown; damageSave?: unknown } };
   const e = m.failEffect ?? m.effect;
@@ -189,6 +191,12 @@ export function scoreCommand(state: BattleState, actor: Combatant, cmd: Command,
   if (kip) for (const [k, v] of Object.entries(kipParts(state, actor, cmd, kip, parts))) add(k, v);
   // Görev BOSS-ESYA-KANCA (113+): boss profilinin YZ alanları (kaynak kuralı, imza eşya önceliği).
   for (const [k, v] of Object.entries(bossYzParts(state, actor, cmd, preview, w.kaynak))) add(k, v);
+  // Görev YZ-DUVAR-ZAMAN (176+): duvarın değeri partiyi bölmesinden, Time Stop'unki ek turlardaki hazırlıktan (`helpers.zaman176`).
+  if (boss176(state, actor) && cmd.type === 'cast_spell') {
+    const sp = buyuAdiyla(cmd.spellName);
+    add('duvar176', w.kontrol * (duvarKomutDegeri(state, actor, sp, cmd, helpers) ?? 0));
+    if (cmd.spellName === 'Time Stop') add('zaman176', helpers.zaman176?.() ?? 0);
+  }
   // Usta: slot/kaynak düşük tehditli hedefe harcanmaz (güçlü hedefi bekle).
   if (U && slotCost + resCost > 0 && mainThreat > 0) add('zamanlama', -w.kaynak * (slotCost + resCost) * U.zamanlama * Math.max(0, 1 - mainThreat / maxThreat));
   // Konum: kendi altıgeninin riski ve maruziyet (yalnız konum değişince).
@@ -235,7 +243,7 @@ function kipParts(state: BattleState, actor: Combatant, cmd: Command, kip: 'teki
     const mult = Y114.tekil.dusmanKatsayi * Math.max(0, foes.length - 1);
     const ctl = (parts.kontrol ?? 0) + (parts.etkisiz ?? 0) + (parts.zayiflatma ?? 0);
     if (ctl > 0 && mult > 0) out.tekilKontrol = ctl * mult;
-    if (cmd.type === 'cast_spell' && !actor.concentration && spells.find((s) => s.name === cmd.spellName)?.concentration) out.tekilKons = Y114.tekil.konsantrasyonBonus;
+    if (cmd.type === 'cast_spell' && !actor.concentration && buyuAdiyla(cmd.spellName)?.concentration) out.tekilKons = Y114.tekil.konsantrasyonBonus;
     if (cmd.type === 'attack' && cmd.option.ranged && !cmd.option.spell && roleOf(actor) === 'tank' && meleeMinded(actor) && actor.pos) {
       const reach = Math.floor(ftToHex(actor.speed, state)) + adjacentHexes(state);
       if (foes.some((f) => f.pos && uzak166(state, f, actor) <= reach)) out.kapan114 = -Y114.tekil.kapanCeza;
@@ -294,7 +302,7 @@ function bossYzParts(state: BattleState, actor: Combatant, cmd: Command, preview
   if (sr >= 0 && sn) {
     const foes = preview.targets.filter((t) => !t.ally && !t.self);
     const hit = foes.reduce((s, t) => s + Math.max(0, ...Object.values(t.conditions), ...Object.values(t.flags), ...Object.values(t.effects)), 0);
-    const v = foes.length ? Math.min(1, hit) : preview.events.some((e) => e.type === 'zone_created') ? 1 : 0;
+    const v = foes.length ? Math.min(1, hit) : preview.events.some((e) => e.type === 'zone_created' || (e.type === 'time_stop' && boss176(state, actor))) ? 1 : 0;
     if (v > 0) out.bossBuyu = B.buyuOncelik * v * (1 - sr / (2 * sn));
   }
   return out;

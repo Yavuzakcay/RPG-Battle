@@ -1048,6 +1048,8 @@ export interface Combatant {
   batikTur?: number;
   /** YZ-BAGISIKLIK (170+): bu tur bırakılan yerler ve irtifaları (yapay zekâ geri dönmez; reducer yazar, tur sonunda silinir, olay yok). */
   turIzi?: Array<{ col: number; row: number; ft: number }>;
+  /** YZ-DUVAR-ZAMAN (176+, boss profilli kâğıt): kendi duvarı sürerken art arda hasar vermeden biten tur sayısı (yapay zekâ; `duvarIzi176.ts`, olay yok). */
+  duvarBos?: { n: number; vurdu?: true };
   /** YZ-DONUK-HAVA (173+, yalnız yapay zekâ): art arda düşmana hasar veremediği ve yaklaşamadığı tur sayısı (reducer `turn_ended`, `kilitSayaci.ts`; olay yok). */
   kilitTur?: number;
   /** YZ-DONUK-HAVA (173+): turunun başındaki ölçüm: karşı tarafın can toplamı ve en yakınına uzaklık (tur sonunda silinir). */
