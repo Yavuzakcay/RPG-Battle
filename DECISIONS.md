@@ -19,6 +19,12 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Ekran okuyucu:** harita tek resim sayıldığından içindeki adlar okunmuyordu; görünen nesneler artık ayrı bir gizli listede adı ve durumuyla, iki dilde. Bulunmamış gizli nesne ve sisteki nesne listede de yok.
 - **v1 haritalar** aynen.
 - **Doğrulama:** typecheck; ilgili 71 test dosyasında 1071 test, ardından eklenen derleyici testiyle `derle.test.ts` 52 test; build, ana parça 494,79 kB / 500 (değişmedi); check:harita 173/173 (v1 92, v2 81; v1 Buz Tapınağı gündüz ilk turda zaman aşımına uğradı, tek başına yinelenince geçti); aktarıcının tür denetimi ve kuru paketi. 21 haritanın önce/sonra görüntülerine ve telefon ekranına bakıldı. check:ses atlandı (ilgisiz).
+## MALEK-SECICI: Kara Malek Krateri boss sırasıyla (2026-12-24; yalnız arayüz, kural sürümü ve kayıt sürümü aynı)
+
+- **Sıra (kullanıcı kararı):** harita seçicide bölgenin kartları `data/boss-kademe.json` `zincirler.malek.sira` sırasıyla dizilir (`src/app/bossSirasi.ts`); ikinci liste yok, zincirin sırası değişirse kartlar da değişir. Bölgeye dokununca ilk boss'un haritası (Neon Arena) seçili gelir. Öteki bölgelerin sırası aynı.
+- **"Final" etiketi:** zincirin son haritasında (Çekirdek Taht), görselin köşesinde kendi koyu zeminiyle; turuncu seçili kartta da okunur. TR ve EN'de aynı sözcük.
+- **Kilit yok (kullanıcı kararı):** yedi harita istenen sırada seçilir.
+- **Doğrulama:** typecheck; ilgili testler yeşil (`src/screens/bossSirasi.test.tsx`, `src/screens`, harita paketleri); build, ana parça 494,79 kB / 500. Telefon boyunda (390×844) gerçek tarayıcıda kartlar sondan başa seçildi, görüntü `docs/sabah/malek-secici-sira.jpg`. `check:harita` ve `check:ses` atlandı (ilgisiz).
 
 ## HEDEF-SOR: hedefsiz boşa giden büyüler (2026-12-24; kural sürümü 187, kayıt sürümü aynı)
 

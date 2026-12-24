@@ -1205,7 +1205,7 @@ export const en: Strings = {
     map: 'Map', variant: 'Variant', darkness: 'Darkness', objective: 'Protect the civilians',
     mapGroups: { classic: 'Classic maps', wide: 'Wide maps', sefer: 'Volcano Adventure' },
     regions: { bataklik: 'Swamp', buzul: 'Glacier', col: 'Desert', dag: 'Mountain', deniz: 'Sea', kale: 'Castle', orman: 'Forest', sehir: 'City', yeralti: 'Underground', volkan: 'Volcano', derinlikler: 'The Depths', yerlesim: 'Settlements', malek: 'Kara Malek Crater', vitrin: 'Test and showcase' } as Record<string, string>,
-    region: 'Region', day: 'Day', night: 'Night', dayNight: 'Day / Night',
+    region: 'Region', day: 'Day', night: 'Night', dayNight: 'Day / Night', finalMap: 'Final',
     mapSize: (c: number, r: number) => `${c}×${r} hexes; the screen shows part of it, scroll for the rest.`,
     mapInfo: {
       // Classic and adventure maps: display name and short description (Dungeondex monster habitat and the picker share this table).
