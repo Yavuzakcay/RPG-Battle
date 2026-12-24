@@ -210,7 +210,7 @@ Hepsi mevcut çizimlerle kapanabilir; zorunlu yeni efekt sayfası yok. İsteğe 
 | Yedi hâlin gücü ve hasar türleri | karar verildi: KARA-MALEK-KAGIT |
 | Çayır Cuggulu nerede | karar verildi: Yeşil Höyük çevresi |
 | Nur Cuggulu | yeni karar (2026-12-24): kaydı var, `CUGGUL-KAYIT.md` |
-| Kök Cuggulu | yeni karar (2026-12-24): bütün kabileler aynı davranır, `CUGGUL-KAYIT.md` |
+| Kök Cuggulu | **yapıldı (2026-12-24):** bölgesini savunur (15 ft, kovalamaz), `CUGGUL-KAYIT.md` |
 | 59 kayıt seçicide görünsün mü | karar verildi: evet, ayrı PR |
 | Cuggul kayıtları ve davranışı (§6) | **yapıldı (2026-12-24, kural sürümü 181):** 36 kayıt, `CUGGUL-KAYIT.md`; §6'daki SRD tabanlı 32 kayıtlık öneri kullanılmadı |
 

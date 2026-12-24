@@ -168,9 +168,10 @@ export function legendaryEvents(state: BattleState, endedId: string, rng: Rng): 
     const b = cur.combatants[b0.id];
     // Görev ZIHIN-ATLAMA-1 (116): boş beden (zihni konakta) efsanevi eylem yapmaz.
     if (!b || b.id === endedId || !awake(b) || legendaryLeft(b, spec) <= 0 || b.zihin?.konak) continue;
-    // CUGGUL-KAYIT (181+): sakin Ulu Cuggul efsanevi eylemle de saldırmaz.
-    if (sakinCuggul(cur, b)) continue;
     const foes = foesOf(cur, b).sort((x, y) => distance(x.pos as Offset, b.pos as Offset) - distance(y.pos as Offset, b.pos as Offset) || x.hp - y.hp);
+    // CUGGUL-KAYIT (181+): sakin Ulu Cuggul efsanevi eylemle de saldırmaz; Kök'ünki yalnız bölgesinde düşman varken.
+    const sakin = sakinCuggul(cur, b);
+    if (sakin && !foes.some((f) => hexToFt(uzak166(cur, f, b), cur) <= (sakin.bolgeFt ?? 0))) continue;
     let done: BattleEvent[] = [];
     let used: LegendaryAction | null = null;
     // Kuyruk 19: koruyucu eylem (Shimmering Shield) yalnızca yarı HP'nin altındaki dost varken ve önce denenir.

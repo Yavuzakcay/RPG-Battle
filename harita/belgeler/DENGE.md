@@ -13,14 +13,15 @@ Parti galibiyeti, tohum 1–100, 5 ft ızgara. Yetişkin: 3 Cuggul, `standart` 5
 | Buz | `k29-buzul-kamp` | 100 | 3,7 | 100 | 3,8 |
 | Lav | `derin-lav` | 91 | 4,5 | 84 | 4,2 |
 | Kaya | `k29-dag-karakol` | 98 | 6,8 | 93 | 5,7 |
-| Kök | `derin-mantar` | 88 | 5,0 | 100 | 4,1 |
+| Kök (bölgesini savunur) | `derin-mantar` | 100 | 4,0 | 100 | 4,1 |
 | Kum | `col` | 100 | 3,0 | 96 | 3,0 |
 | Bataklık | `k29-batak-kamp` | 100 | 3,4 | 100 | 3,3 |
 | Nur | `k34-beyaz-sehir-dis-kapi` | 96 | 4,2 | **12** ⚠ | 4,6 |
 
 - **Neden kolay:** Cuggul ilk vuruşu partiye bırakır. Sayılar CR eğrisinde; kolaylık davranıştan geliyor, ayar yapılmadı (kullanıcı kararı).
 - **Ulu Nur'un %12'si haritadan:** Beyaz Şehir Kapısı'nda öteki Ulular da düşük (30'ar savaş: Kum %17, Orman %30). Nur aynı partiye karşı Çöl'de %97.
-- **Mezar Labirenti'nde savaş bitmiyor ⚠:** üç yetişkin Kök 100 savaşın 100'ünde tur sınırına takıldı, parti hiç yetişemedi. İzlenen savaşta partinin yapay zekâsı iki yol arasında gidip geliyordu; bekleyen her düşmanda çıkabilir. Kök bu yüzden Mantar Mağarası'nda ölçüldü.
+- **Kök:** 15 ft'lik bölgesini yerinden savunur, kovalamaz (kullanıcı kararı). Öteki kabileler gibi kaçarken yetişkin %88'di; yerinde beklerken %100. Ulu değişmedi.
+- **⚠ Açık konu, Mezar Labirenti'nde parti bekleyen düşmana yetişemiyor:** üç yetişkin Kök'e karşı 100 savaşın 100'ü tur sınırında bitti (`derin-mezar`). İzlenen savaşta (tek Ulu Kök, tohum 1) partinin yapay zekâsı turlarca aynı iki yer arasında gidip geldi: eşit görünen iki yol arasında her tur karar değiştiriyor. Cuggul kuralından değil; yerinden kıpırdamayan her düşmanda çıkabilir. Kök bu yüzden Mantar Mağarası'nda ölçüldü. Şimdi düzeltilmedi (kullanıcı kararı).
 - Ölçüm 177–180 kuralları birleşmeden yapıldı; üç Ulu (Orman, Lav, Nur) 177 birleşince 100'er savaşla yinelendi, sonuç aynı.
 
 ## Not: HARIS-ESYA (2026-12-24, kural sürümü 180) — Haris dört eşyayla, can eki −200: %8 hedefte; karar süresi ortalamada sınırı aşıyor ⚠

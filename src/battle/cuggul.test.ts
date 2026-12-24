@@ -69,7 +69,7 @@ describe('CUGGUL-KAYIT: 36 kayıt', () => {
       expect(c.resources.legendaryResistance ?? 0, m.id).toBe({ 1: 0, 4: 0, 9: 1, 15: 2 }[cr]);
       expect(!!(efsanevi.monsters as Record<string, unknown>)[m.id], m.id).toBe(evre === 'boss');
       expect(m.attacks.some((a) => a.area?.targets === 'enemies' && a.save && a.recharge === 5), m.id).toBe(true);
-      expect(yeniOzel(sahne([cuggul('X', m.id)], { X: h(3, 3) }), c)?.savunur, m.id).toEqual({ kabile, kacFt: 30, agFt: 30 });
+      expect(yeniOzel(sahne([cuggul('X', m.id)], { X: h(3, 3) }), c)?.savunur, m.id).toEqual(kabile === 'root' ? { kabile, kacFt: 0, agFt: 0, bolgeFt: 15 } : { kabile, kacFt: 30, agFt: 30 });
       for (const o of YER[m.id]!.ortam) expect(maps.some((x) => x.id === o), `${m.id}: ${o}`).toBe(true);
     }
   });
@@ -136,5 +136,49 @@ describe('CUGGUL-KAYIT: davranış (181)', () => {
     const r = tur(s, 'D');
     expect(r.cmds.some((c) => SALDIRI.includes(c.type))).toBe(true);
     expect(savunur(r.state, 'D')).toBe(false);
+  });
+});
+
+describe('CUGGUL-KAYIT: Kök bölgesini savunur (181)', () => {
+  const kok = (a: Offset, canavar = 'cuggul-root-2', d = h(7, 3)) => sahne([cuggul('D', canavar), kahraman('A')], { D: d, A: a });
+  const yer = (s: BattleState) => C(s, 'D').pos;
+  it('15 ft dışındaki düşmana karşı bekler, uzaklaşmaz', () => {
+    const r = tur(kok(h(3, 3)), 'D'); // 20 ft
+    expect(r.cmds.map((c) => c.type)).toEqual(['end_turn']);
+    expect(yer(r.state)).toEqual(h(7, 3));
+  });
+  it('15 ft içindeki düşmana yerinden saldırır, kıpırdamaz', () => {
+    for (const a of [h(6, 3), h(5, 3)]) {
+      const r = tur(kok(a), 'D');
+      expect(r.cmds.some((c) => SALDIRI.includes(c.type)), JSON.stringify(a)).toBe(true);
+      expect(r.cmds.some((c) => c.type === 'move' || c.type === 'dash'), JSON.stringify(a)).toBe(false);
+      expect(yer(r.state)).toEqual(h(7, 3));
+    }
+  });
+  it('düşman çıkınca bırakır: kovalamaz, fırsat saldırısı yapmaz', () => {
+    const once = tur(kok(h(6, 3)), 'D').state;
+    expect(opportunityAttacks(once, 'A', { from: h(6, 3), to: h(2, 3) }, seeded(1))).toEqual([]);
+    const cikti: BattleState = { ...once, combatants: { ...once.combatants, A: { ...C(once, 'A'), pos: h(2, 3) }, D: { ...C(once, 'D'), economy: C(kok(h(2, 3)), 'D').economy } } };
+    expect(tur(cikti, 'D').cmds.map((c) => c.type)).toEqual(['end_turn']);
+  });
+  it('hasar alınca da yerinde kalır; ağı uyanmaz', () => {
+    const s = sahne([cuggul('D', 'cuggul-root-2'), cuggul('E', 'cuggul-root-1'), kahraman('A')], { D: h(7, 3), E: h(9, 3), A: h(6, 3) });
+    const r = uygula(sirasi(s, 'A'), { type: 'attack', actorId: 'A', targetId: 'D', option: kilic } as Command).state;
+    expect(C(r, 'D').hp).toBeLessThan(C(s, 'D').hp);
+    expect([savunur(r, 'D'), savunur(r, 'E')]).toEqual([false, false]);
+    const geri: BattleState = { ...r, combatants: { ...r.combatants, A: { ...C(r, 'A'), pos: h(1, 3) } } };
+    const t = tur(geri, 'D');
+    expect([t.cmds.map((c) => c.type), yer(t.state)]).toEqual([['end_turn'], h(7, 3)]);
+  });
+  it('Ulu Kök: efsanevi eylem yalnız bölgesinde düşman varken', () => {
+    expect(legendaryEvents(kok(h(3, 3), 'cuggul-root-boss'), 'A', seeded(1))).toEqual([]);
+    expect(legendaryEvents(kok(h(5, 3), 'cuggul-root-boss'), 'A', seeded(1)).length).toBeGreaterThan(0);
+  });
+  it('yere düşmüşse kalkar, sonra saldırır; öteki kabile aynı yerde uzaklaşır', () => {
+    const s = sahne([cuggul('D', 'cuggul-root-2', V, { conditions: ['Prone'] }), kahraman('A')], { D: h(7, 3), A: h(6, 3) });
+    const r = tur(s, 'D').cmds.map((c) => c.type);
+    expect(r[0]).toBe('stand_up');
+    expect(r.some((x) => SALDIRI.includes(x))).toBe(true);
+    expect(tur(kok(h(6, 3), 'cuggul-rock-2'), 'D').cmds.some((c) => c.type === 'move')).toBe(true);
   });
 });

@@ -26,7 +26,8 @@ const KABILE = {
     spor: { ad: 'Cinder Spores', tr: 'Kor Sporu', tur: 'fire', save: 'dex', kosul: 'Frightened' } },
   rock: { tr: 'Kaya', en: 'Rock', ek: 'bludgeoning', ortam: ['dag', 'dag-karakol', 'dag-kayalik', 'dag-kopru', 'dag-nobetci'],
     spor: { ad: 'Grit Burst', tr: 'Taş Tozu', tur: 'bludgeoning', save: 'str', kosul: 'Prone' } },
-  root: { tr: 'Kök', en: 'Root', ek: 'necrotic', ortam: ['derinlikler-mezar-labirenti', 'derinlikler-magara-karakol', 'derinlikler-mantar-magarasi', 'dungeon'],
+  // Kök bölgesini savunur (kullanıcı kararı 2026-12-24): uzaklaşmaz, ağa katılmaz; `bolgeFt` içine girene yerinden saldırır, çıkanı kovalamaz.
+  root: { tr: 'Kök', en: 'Root', ek: 'necrotic', bolgeFt: 15, ortam: ['derinlikler-mezar-labirenti', 'derinlikler-magara-karakol', 'derinlikler-mantar-magarasi', 'dungeon'],
     spor: { ad: 'Binding Mycelium', tr: 'Bağlayan Kök Ağı', tur: 'necrotic', save: 'str', kosul: 'Restrained' } },
   sand: { tr: 'Kum', en: 'Sand', ek: 'slashing', ortam: ['col', 'col-gemi-enkazi', 'col-sutun-harabesi', 'col-vaha', 'col-kanyon-nehri'],
     spor: { ad: 'Blinding Dust', tr: 'Kör Eden Toz', tur: 'slashing', save: 'con', kosul: 'Blinded' } },
@@ -86,10 +87,12 @@ function kayit(kab, ev) {
     { id: 'tendril', tr: 'Dokunaç', en: 'Tendril', kind: 'strike', attack: 'Tendril' }] } : undefined;
   const puf = efs?.actions[0];
   const features = [
+    ...(K.bolgeFt ? [['trait', 'Territorial', `Bölgesini savunur: yerinden ayrılmaz ve kendiliğinden kimseye gitmez. Yalnız ${K.bolgeFt} ft içine giren düşmana saldırır; düşman uzaklaşınca kovalamaz, bırakır ve fırsat saldırısı yapmaz.`,
+      `It defends its territory: it never leaves its place and attacks only enemies that come within ${K.bolgeFt} feet. It doesn't chase enemies that leave and makes no Opportunity Attacks.`]] : [
     ['trait', 'Peaceful', `Saldırmaz: ${KAC_FT} ft içindeki düşmandan uzaklaşır, kendiliğinden saldırmaz ve fırsat saldırısı yapmaz. Hasar alınca ya da kaçacak yeri kalmayınca savunmaya geçer.`,
       `It doesn't attack: it moves away from enemies within ${KAC_FT} feet and makes no Opportunity Attacks. It defends itself once it takes damage or has nowhere left to go.`],
     ['trait', 'Mycelial Network', `Bir Cuggul savunmaya geçince, birbirine ${AG_FT} ft'ten yakın halkalarla ona bağlı bütün kabiledaşları da savunmaya geçer.`,
-      `When a Cuggul starts defending itself, so does every Cuggul of its tribe linked to it by gaps of ${AG_FT} feet or less.`],
+      `When a Cuggul starts defending itself, so does every Cuggul of its tribe linked to it by gaps of ${AG_FT} feet or less.`]]),
     ...(lr ? [['trait', `Legendary Resistance (${lr}/Day)`, `Başarısız olduğu kurtarma zarını başarılı sayar (günde ${lr} kez).`, `If the ${en} fails a saving throw, it can choose to succeed instead (${lr}/Day).`, 'legendary-resistance']] : []),
     ...(n > 1 ? [['action', 'Multiattack', `${SAYI_TR[n][0].toLocaleUpperCase('tr')}${SAYI_TR[n].slice(1)} Tendril saldırısı yapar.`, multiEn]] : []),
     ['action', 'Tendril', `Yakın dövüş saldırısı +${T.atk}, erişim ${E.erisim} ft; isabette ${spaced(dice)} ezici, ayrıca ${ekZar} ${TR_TUR[K.ek]} hasar.`, `Melee Attack Roll: +${T.atk}, reach ${E.erisim} ft. Hit: ${dokunac.damage}`],
@@ -109,10 +112,10 @@ function kayit(kab, ev) {
       traits: [traits.join(', '), n > 1 ? `Multiattack: ${multiEn}` : ''].filter(Boolean).join('. '),
       immunities: bagisik, unsupported: ['Durum bağışıklığı: Poisoned', `Duyu: Tremorsense ${E.titresim} ft`], creatureType: 'plant', kaynak: KAYNAK, riders, imza: 'var',
     },
-    guc: { ozel: { yeni: { savunur: { kabile: kab, kacFt: KAC_FT, agFt: AG_FT } } }, ...(S.etki ? { ekler: { [S.ad]: { effect: S.etki, tur: 'etki' } } } : {}) },
+    guc: { ozel: { yeni: { savunur: { kabile: kab, ...(K.bolgeFt ? { kacFt: 0, agFt: 0, bolgeFt: K.bolgeFt } : { kacFt: KAC_FT, agFt: AG_FT }) } } }, ...(S.etki ? { ekler: { [S.ad]: { effect: S.etki, tur: 'etki' } } } : {}) },
     anlati: {
-      tr: `${K.tr} kabilesinin ${E.tr.toLocaleLowerCase('tr')} Cuggulu. Barışçıldır; kendi hâline bırakılırsa kimseye dokunmaz, ama toprağın altındaki ağ birinin canı yanınca hepsini uyandırır.`,
-      en: `A Cuggul of the ${K.en} tribe. It is peaceful and harms no one if left alone, but the web beneath the soil wakes them all when one is hurt.`,
+      tr: K.bolgeFt ? `${K.tr} kabilesinin ${E.tr.toLocaleLowerCase('tr')} Cuggulu. Öteki kabileler gibi kaçmaz: kök saldığı yeri tutar, sınırına giren herkese karşı koyar, gideni bırakır.` : `${K.tr} kabilesinin ${E.tr.toLocaleLowerCase('tr')} Cuggulu. Barışçıldır; kendi hâline bırakılırsa kimseye dokunmaz, ama toprağın altındaki ağ birinin canı yanınca hepsini uyandırır.`,
+      en: K.bolgeFt ? `A Cuggul of the ${K.en} tribe. Unlike the other tribes it doesn't flee: it holds the ground it has rooted in, resists anyone who crosses its border and lets go of those who leave.` : `A Cuggul of the ${K.en} tribe. It is peaceful and harms no one if left alone, but the web beneath the soil wakes them all when one is hurt.`,
     },
   };
 }

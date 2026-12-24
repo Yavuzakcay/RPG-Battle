@@ -1926,7 +1926,7 @@
      }
     }
    ],
-   "traits": "Peaceful, Mycelial Network",
+   "traits": "Territorial",
    "immunities": [
     "poison"
    ],
@@ -2019,7 +2019,7 @@
      }
     }
    ],
-   "traits": "Peaceful, Mycelial Network. Multiattack: The Adult Root Cuggul makes two Tendril attacks.",
+   "traits": "Territorial. Multiattack: The Adult Root Cuggul makes two Tendril attacks.",
    "immunities": [
     "poison"
    ],
@@ -2117,7 +2117,7 @@
      }
     }
    ],
-   "traits": "Peaceful, Mycelial Network, Legendary Resistance (1/Day). Multiattack: The Elder Root Cuggul makes two Tendril attacks.",
+   "traits": "Territorial, Legendary Resistance (1/Day). Multiattack: The Elder Root Cuggul makes two Tendril attacks.",
    "immunities": [
     "poison"
    ],
@@ -2215,7 +2215,7 @@
      }
     }
    ],
-   "traits": "Peaceful, Mycelial Network, Legendary Resistance (2/Day). Multiattack: The Great Root Cuggul makes three Tendril attacks.",
+   "traits": "Territorial, Legendary Resistance (2/Day). Multiattack: The Great Root Cuggul makes three Tendril attacks.",
    "immunities": [
     "poison"
    ],
@@ -4720,13 +4720,8 @@
   ],
   "cuggul-root-1": [
    {
-    "anahtar": "cuggul-root-1/trait:peaceful",
-    "ad": "Peaceful",
-    "tur": "trait"
-   },
-   {
-    "anahtar": "cuggul-root-1/trait:mycelial-network",
-    "ad": "Mycelial Network",
+    "anahtar": "cuggul-root-1/trait:territorial",
+    "ad": "Territorial",
     "tur": "trait"
    },
    {
@@ -4742,13 +4737,8 @@
   ],
   "cuggul-root-2": [
    {
-    "anahtar": "cuggul-root-2/trait:peaceful",
-    "ad": "Peaceful",
-    "tur": "trait"
-   },
-   {
-    "anahtar": "cuggul-root-2/trait:mycelial-network",
-    "ad": "Mycelial Network",
+    "anahtar": "cuggul-root-2/trait:territorial",
+    "ad": "Territorial",
     "tur": "trait"
    },
    {
@@ -4769,13 +4759,8 @@
   ],
   "cuggul-root-3": [
    {
-    "anahtar": "cuggul-root-3/trait:peaceful",
-    "ad": "Peaceful",
-    "tur": "trait"
-   },
-   {
-    "anahtar": "cuggul-root-3/trait:mycelial-network",
-    "ad": "Mycelial Network",
+    "anahtar": "cuggul-root-3/trait:territorial",
+    "ad": "Territorial",
     "tur": "trait"
    },
    {
@@ -4801,13 +4786,8 @@
   ],
   "cuggul-root-boss": [
    {
-    "anahtar": "cuggul-root-boss/trait:peaceful",
-    "ad": "Peaceful",
-    "tur": "trait"
-   },
-   {
-    "anahtar": "cuggul-root-boss/trait:mycelial-network",
-    "ad": "Mycelial Network",
+    "anahtar": "cuggul-root-boss/trait:territorial",
+    "ad": "Territorial",
     "tur": "trait"
    },
    {
@@ -5293,20 +5273,20 @@
    "en": "A Cuggul of the Rock tribe. It is peaceful and harms no one if left alone, but the web beneath the soil wakes them all when one is hurt."
   },
   "cuggul-root-1": {
-   "tr": "Kök kabilesinin filiz Cuggulu. Barışçıldır; kendi hâline bırakılırsa kimseye dokunmaz, ama toprağın altındaki ağ birinin canı yanınca hepsini uyandırır.",
-   "en": "A Cuggul of the Root tribe. It is peaceful and harms no one if left alone, but the web beneath the soil wakes them all when one is hurt."
+   "tr": "Kök kabilesinin filiz Cuggulu. Öteki kabileler gibi kaçmaz: kök saldığı yeri tutar, sınırına giren herkese karşı koyar, gideni bırakır.",
+   "en": "A Cuggul of the Root tribe. Unlike the other tribes it doesn't flee: it holds the ground it has rooted in, resists anyone who crosses its border and lets go of those who leave."
   },
   "cuggul-root-2": {
-   "tr": "Kök kabilesinin yetişkin Cuggulu. Barışçıldır; kendi hâline bırakılırsa kimseye dokunmaz, ama toprağın altındaki ağ birinin canı yanınca hepsini uyandırır.",
-   "en": "A Cuggul of the Root tribe. It is peaceful and harms no one if left alone, but the web beneath the soil wakes them all when one is hurt."
+   "tr": "Kök kabilesinin yetişkin Cuggulu. Öteki kabileler gibi kaçmaz: kök saldığı yeri tutar, sınırına giren herkese karşı koyar, gideni bırakır.",
+   "en": "A Cuggul of the Root tribe. Unlike the other tribes it doesn't flee: it holds the ground it has rooted in, resists anyone who crosses its border and lets go of those who leave."
   },
   "cuggul-root-3": {
-   "tr": "Kök kabilesinin yaşlı Cuggulu. Barışçıldır; kendi hâline bırakılırsa kimseye dokunmaz, ama toprağın altındaki ağ birinin canı yanınca hepsini uyandırır.",
-   "en": "A Cuggul of the Root tribe. It is peaceful and harms no one if left alone, but the web beneath the soil wakes them all when one is hurt."
+   "tr": "Kök kabilesinin yaşlı Cuggulu. Öteki kabileler gibi kaçmaz: kök saldığı yeri tutar, sınırına giren herkese karşı koyar, gideni bırakır.",
+   "en": "A Cuggul of the Root tribe. Unlike the other tribes it doesn't flee: it holds the ground it has rooted in, resists anyone who crosses its border and lets go of those who leave."
   },
   "cuggul-root-boss": {
-   "tr": "Kök kabilesinin ulu Cuggulu. Barışçıldır; kendi hâline bırakılırsa kimseye dokunmaz, ama toprağın altındaki ağ birinin canı yanınca hepsini uyandırır.",
-   "en": "A Cuggul of the Root tribe. It is peaceful and harms no one if left alone, but the web beneath the soil wakes them all when one is hurt."
+   "tr": "Kök kabilesinin ulu Cuggulu. Öteki kabileler gibi kaçmaz: kök saldığı yeri tutar, sınırına giren herkese karşı koyar, gideni bırakır.",
+   "en": "A Cuggul of the Root tribe. Unlike the other tribes it doesn't flee: it holds the ground it has rooted in, resists anyone who crosses its border and lets go of those who leave."
   },
   "cuggul-sand-1": {
    "tr": "Kum kabilesinin filiz Cuggulu. Barışçıldır; kendi hâline bırakılırsa kimseye dokunmaz, ama toprağın altındaki ağ birinin canı yanınca hepsini uyandırır.",
@@ -5985,8 +5965,9 @@
     "yeni": {
      "savunur": {
       "kabile": "root",
-      "kacFt": 30,
-      "agFt": 30
+      "kacFt": 0,
+      "agFt": 0,
+      "bolgeFt": 15
      }
     }
    }
@@ -5996,8 +5977,9 @@
     "yeni": {
      "savunur": {
       "kabile": "root",
-      "kacFt": 30,
-      "agFt": 30
+      "kacFt": 0,
+      "agFt": 0,
+      "bolgeFt": 15
      }
     }
    }
@@ -6007,8 +5989,9 @@
     "yeni": {
      "savunur": {
       "kabile": "root",
-      "kacFt": 30,
-      "agFt": 30
+      "kacFt": 0,
+      "agFt": 0,
+      "bolgeFt": 15
      }
     }
    }
@@ -6018,8 +6001,9 @@
     "yeni": {
      "savunur": {
       "kabile": "root",
-      "kacFt": 30,
-      "agFt": 30
+      "kacFt": 0,
+      "agFt": 0,
+      "bolgeFt": 15
      }
     }
    }

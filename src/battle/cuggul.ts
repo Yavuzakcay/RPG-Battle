@@ -32,7 +32,8 @@ function agi(s: BattleState, ilk: Combatant, sakinler: Combatant[]): Combatant[]
 
 export function cuggulEvents(before: BattleState, next: BattleState, events: BattleEvent[]): BattleEvent[] {
   if (!cuggulOn(next)) return [];
-  const hepsi = Object.values(next.combatants).filter((c) => sakinCuggul(next, c));
+  // Kök (`bolgeFt`) ağa katılmaz: yerini tutar, uyanıp kovalamaz.
+  const hepsi = Object.values(next.combatants).filter((c) => { const y = sakinCuggul(next, c); return y && y.bolgeFt === undefined; });
   if (!hepsi.length) return [];
   const saldiran = new Set(events.flatMap((e) => (e.type === 'attack_resolved' || e.type === 'area_used' ? [e.actorId] : [])));
   const out: BattleEvent[] = [];

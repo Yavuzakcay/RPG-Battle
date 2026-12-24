@@ -3644,8 +3644,9 @@
     "yeni": {
      "savunur": {
       "kabile": "root",
-      "kacFt": 30,
-      "agFt": 30
+      "kacFt": 0,
+      "agFt": 0,
+      "bolgeFt": 15
      }
     }
    }
@@ -3655,8 +3656,9 @@
     "yeni": {
      "savunur": {
       "kabile": "root",
-      "kacFt": 30,
-      "agFt": 30
+      "kacFt": 0,
+      "agFt": 0,
+      "bolgeFt": 15
      }
     }
    }
@@ -3666,8 +3668,9 @@
     "yeni": {
      "savunur": {
       "kabile": "root",
-      "kacFt": 30,
-      "agFt": 30
+      "kacFt": 0,
+      "agFt": 0,
+      "bolgeFt": 15
      }
     }
    }
@@ -3677,8 +3680,9 @@
     "yeni": {
      "savunur": {
       "kabile": "root",
-      "kacFt": 30,
-      "agFt": 30
+      "kacFt": 0,
+      "agFt": 0,
+      "bolgeFt": 15
      }
     }
    }

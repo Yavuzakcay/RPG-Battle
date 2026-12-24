@@ -17,6 +17,12 @@
 3. **Sıkışma:** gidecek daha uzak yeri yoksa ve düşmana yetişiyorsa saldırır; yetişemiyorsa Dodge yapar.
 4. **Ağ savunması:** biri hasar alınca (tek vuruşta düşse de) ya da sıkışıp saldırınca, aynı kabilenin 30 ft'lik halkalarla ona bağlı bütün üyeleri savaşın sonuna dek sıradan düşman gibi savaşır.
 
+### Kök kabilesi bölgesini savunur (`savunur.bolgeFt`; kullanıcı kararı)
+
+- Uzaklaşmaz, yerinden kıpırdamaz. 15 ft içine giren düşmana olduğu yerden saldırır; saldıramıyorsa Dodge yapar.
+- Düşman 15 ft'ten çıkınca bırakır: kovalamaz, fırsat saldırısı yapmaz. Ulu Kök'ün efsanevi eylemi de yalnız bölgesinde düşman varken çalışır.
+- Ağa katılmaz. Uzaktan vurulursa da yerinde kalır ⚠ (uzaktan vuran partiye karşılık veremez).
+
 Kural yapay zekânın kararıdır: Game Master bir Cuggul'u elle oynatırken istediğini yapabilir. Taraf değiştirmiş (yönetilen) Cuggul sakin sayılmaz.
 
 ## Benim seçimlerim ⚠
@@ -24,7 +30,7 @@ Kural yapay zekânın kararıdır: Game Master bir Cuggul'u elle oynatırken ist
 - Spor etkileri: Orman ve Bataklık Poisoned, Çayır Charmed, Lav Frightened, Kaya Prone, Kök Restrained, Kum ve Nur Blinded, Buz hız −10 ft.
 - 30 ft'lik ağ bağı ve zincirleme; uyanan ağ yeniden sakinleşmez.
 - Çayır'ın yeri Yeşil Höyük çevresi; oranın savaş haritası olmadığı için Dere Kenarı ve Orman yolu haritalarına bağlandı. Nur'un yeri Beyaz Şehir haritaları.
-- Kök de ortak davranışa uyar. Eski plandaki "Derinlikler'de bölgesini savunur" kararı uygulanmadı, çünkü son karar bütün kabilelere tek davranış veriyor.
+- Kök'ün bölgesi haritaya bağlı değil: her yerde bulunduğu noktadan 15 ft. İtilirse yeni yerini savunur, eski yerine dönmez.
 
 ## Stat tablosu (üretilir)
 
