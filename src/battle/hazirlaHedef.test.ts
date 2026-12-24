@@ -96,6 +96,27 @@ describe('HAZIRLA-HEDEF: tutulan Fireball', () => {
   });
 });
 
+describe('HAZIRLA-HEDEF: tutulan Power Word Stun ve Kill', () => {
+  it('hedef sorar: tetikleyen, öbür düşmanlar, en sonda dost; büyücü yok; öneri uygulanır (185: hedefsiz, boşa gider)', () => {
+    for (const ad of ['Power Word Stun', 'Power Word Kill']) {
+      const kisi: Parameters<typeof kur>[2] = [['B', {}, o(11, 3)], ['E', {}, o(12, 5)]];
+      const y = sal(YENI, ad, kisi, o(8, 3), [{}, o(3, 4)]);
+      expect([ad, y.sira, y.oneri]).toEqual([ad, 'BEC', 'B']);
+      expect(ad === 'Power Word Kill' ? y.r.c('B').hp : y.r.c('B').conditions).toEqual(ad === 'Power Word Kill' ? 0 : ['Stunned']);
+      expect([y.r.c('A').hp, y.r.c('C').hp, y.r.c('E').hp]).toEqual([100, 30, 60]);
+      const e = sal(ESKI, ad, kisi, o(8, 3), [{}, o(3, 4)]);
+      expect([ad, e.sira, e.r.c('B').hp, e.r.c('B').conditions]).toEqual([ad, '-', 60, []]);
+    }
+  });
+  it('yalnız 60 ft içindekiler listede (Power Word Heal de)', () => {
+    const kose = (r: Run) => { r.state = { ...r.state, combatants: { ...r.state.combatants, A: { ...r.c('A'), pos: o(0, 0) } } }; r.events = [{ type: 'battle_started', state: r.state }]; };
+    const dene = (ad: string) => sal(YENI, ad, [['B', {}, o(9, 1)], ['E', {}, o(14, 6)]], o(5, 1), [{ hp: 0, life: 'dying', conditions: ['Unconscious'], deathSaves: { successes: 0, failures: 0 } }, o(14, 4)], {}, kose);
+    expect([dene('Power Word Kill').sira, dene('Power Word Stun').sira]).toEqual(['B', 'B']);
+    const h = dene('Power Word Heal');
+    expect([h.sira, h.oneri]).toEqual(['AB', 'A']);
+  });
+});
+
 describe('HAZIRLA-HEDEF: uygun düşman yokken', () => {
   it('menzilde yalnız dost varsa ona saldırı önerilmez (185: önerilir)', () => {
     const y = sal(YENI, 'Shocking Grasp', [['B', {}, o(11, 3)]], o(8, 3), [{}, o(3, 4)]);
@@ -135,6 +156,12 @@ describe('HAZIRLA-HEDEF: tutulan iyileştirme 0 HP\'deki dosta', () => {
   it('Mass Cure Wounds, Heal ve Power Word Heal de onu önerir', () => {
     for (const ad of ['Mass Cure Wounds', 'Heal', 'Power Word Heal']) { const y = dene(YENI, 'dying', ad); expect([ad, y.oneri, y.r.c('C').hp > 0]).toEqual([ad, 'C', true]); }
     expect(dene(ESKI, 'dying', 'Power Word Heal').sira).toBe('-');
+  });
+  it('Spare the Dying: ölmekte olan dost listede ve önerilen o, stabil olur; ölü ya da zaten stabil olan yok (185: hiç sorulmaz)', () => {
+    const y = dene(YENI, 'dying', 'Spare the Dying');
+    expect([y.sira, y.oneri, y.salindi, y.r.c('C').life, y.r.c('C').hp]).toEqual(['C', 'C', true, 'stable', 0]);
+    for (const life of ['dead', 'stable'] as const) expect(dene(YENI, life, 'Spare the Dying').istem).toBeUndefined();
+    expect(dene(ESKI, 'dying', 'Spare the Dying').istem).toBeUndefined();
   });
   it('ölü dost listede yok; 0 HP\'deki düşman da yok', () => {
     const y = dene(YENI, 'dead');
