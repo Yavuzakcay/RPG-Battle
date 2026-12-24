@@ -4,7 +4,10 @@
  * Ölçülen: turun süresi, ana iş parçacığının en uzun kesintisi (iki çizim karesi arası). Denetlenen: işçinin verdiği her karar,
  * yolladığımız durumdan Node'da yeniden hesaplanan kararla birebir aynı; sayfa hatası yok; savaş ekranından çıkınca işçi kapanır.
  *
- *   npm run build; npx vite-node scripts/yz-arka-plan-e2e.ts [-- --satir kizil,ak] [--tur 1,2,3] [--ekran <klasör>]
+ * `--gecersiz`: karar beklenirken Game Master sırası gelen düşmanı oyundan çıkarır ("Teslim oldu" düğmesi varsa onunla, yoksa Exhaustion 6):
+ * tur hemen bırakılır, geç gelen eski karar uygulanmaz, sıradaki düşman yeni durumdan düşünür.
+ *
+ *   npm run build; npx vite-node scripts/yz-arka-plan-e2e.ts [-- --satir kizil,ak] [--tur 1,2,3] [--ekran <klasör>] [--gecersiz]
  */
 import { chromium } from 'playwright';
 import { preview } from 'vite';
@@ -28,17 +31,18 @@ const satirlar = (opt('--satir') ?? 'kizil,ak').split(',');
 const turlar = (opt('--tur') ?? '1,2,3').split(',').map(Number);
 const ekran = opt('--ekran');
 
-/** Bossun `tur`. turundaki sırası (önceki turlar yapay zekâyla oynanır). */
-function kayit(hal: string, tur: number): Session {
+/** Bossun `tur`. turundaki sırası (önceki turlar yapay zekâyla oynanır); `ardisik`: ardından yine bir düşmanın sırası gelir. */
+function kayit(hal: string, tur: number, parti = partyAt(20, 'boss-hedef-buyulu'), adet = 2, ardisik = false): Session {
   const cfg = { mapId: 'col', variantId: 'gunduz' };
   const kagit = kagitSheet(`kagit:malek-${hal}`) ?? kagitSheet(`kagit:${hal}`);
-  const plan = planParticipants({ party: partyAt(20, 'boss-hedef-buyulu').map((x, i) => ({ id: `k${i + 1}`, sheet: x })),
-    enemies: kagit ? [] : [{ monster: getMonster(hal), count: 2 }], sheetEnemies: kagit ? [{ id: 'b', sheet: kagit }] : [], ...cfg });
+  const plan = planParticipants({ party: parti.map((x, i) => ({ id: `k${i + 1}`, sheet: x })),
+    enemies: kagit ? [] : [{ monster: getMonster(hal), count: adet }], sheetEnemies: kagit ? [{ id: 'b', sheet: kagit }] : [], ...cfg });
   const rng = seededRng(7);
   let s = dispatch(createMapBattle(plan, cfg, rng), { type: 'start_battle' }, rng, GM_CONTEXT);
   for (let i = 0; i < 400 && s.state.status === 'active'; i++) {
     const id = currentActorId(s.state);
-    if (s.state.combatants[id]!.side === 'enemies' && s.state.round >= tur) return s;
+    const sonraki = s.state.combatants[s.state.order[(s.state.turnIndex + 1) % s.state.order.length]!]!;
+    if (s.state.combatants[id]!.side === 'enemies' && s.state.round >= tur && (!ardisik || (sonraki.side === 'enemies' && sonraki.hp > 0))) return s;
     let r = dispatch(s, chooseCommand(s.state), rng, contextFor(s.state, id));
     if (r.error !== null) r = dispatch(s, { type: 'end_turn', actorId: id }, rng);
     s = r;
@@ -101,7 +105,65 @@ async function oyna(metin: string, isci: boolean, ad: string) {
   return { sure, kare: Math.round(kare), karar: kararlar.length };
 }
 
-for (const h of satirlar) for (const t of turlar) {
+/** Karar beklenirken düşman sırası değişir (işçinin cevapları tutulur, sonra bırakılır). */
+async function gecersiz() {
+  const s = kayit('ogre', 1, partyAt(5, 'buyucu'), 5, true);
+  const ilk = s.state.combatants[currentActorId(s.state)]!;
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 } });
+  const page = await ctx.newPage();
+  page.setDefaultTimeout(30_000);
+  const hatalar: string[] = [];
+  page.on('pageerror', (e) => hatalar.push(String(e)));
+  await page.addInitScript((m) => {
+    for (const [k, v] of [['effects', 'off'], ['dice-anim', 'off'], ['acilis', 'off'], ['oda-sunucu', 'kapali'], ['son-video', 'off'], ['reactions', '{"player":"always","enemy":"ai"}'], ['save', m]] as const) localStorage.setItem(`rpg-battle-${k}`, v);
+    const g = window as unknown as { __g: { soru: Array<{ no: number; istek: unknown }>; tut: boolean; bekleyen: Array<() => void> }; Worker: typeof Worker };
+    g.__g = { soru: [], tut: true, bekleyen: [] };
+    const Asil = g.Worker;
+    g.Worker = class extends Asil {
+      set onmessage(f: ((e: MessageEvent) => void) | null) { super.onmessage = (e: MessageEvent) => { if (g.__g.tut) g.__g.bekleyen.push(() => f?.(e)); else f?.(e); }; }
+      postMessage(x: { tur: string; no: number; istek: unknown }) { if (x.tur === 'karar') g.__g.soru.push(structuredClone(x)); super.postMessage(x); }
+    } as typeof Worker;
+  }, serializeSession(s));
+  await page.goto(url);
+  await page.click('[data-testid="home-resume"]');
+  await page.waitForSelector('[data-testid="battle-stage"]');
+  const dugme = page.locator('.hud-btn.enemy-play').first();
+  await dugme.click();
+  const sorular = () => page.evaluate(() => (window as unknown as { __g: { soru: Array<{ istek: KararIstegi }> } }).__g.soru.map((x) => x.istek));
+  await page.waitForFunction(() => document.querySelector('.hud-btn.enemy-play')?.getAttribute('aria-busy') === 'true');
+  denet((await sorular()).length === 1, `geçersiz: ilk soru sayısı ${(await sorular()).length}`);
+  // Sırası gelen düşman oyundan çıkar.
+  await page.locator('.strip-item.now').first().click();
+  const teslim = page.getByTestId('teslim-satiri').locator('button').first();
+  const yol = await teslim.count() ? 'teslim' : 'exhaustion';
+  if (yol === 'teslim') { await teslim.click(); await page.getByTestId('teslim-onay').locator('button').last().click(); }
+  else for (let i = 0; i < 6; i++) { const arti = page.locator('.exhaustion-row button').last(); if (await arti.count()) await arti.click(); }
+  if (ekran) await page.screenshot({ path: `${ekran}/gecersiz-${yol}.png` });
+  // Eski cevaplar şimdi gelir.
+  await page.evaluate(() => { const g = (window as unknown as { __g: { tut: boolean; bekleyen: Array<() => void> } }).__g; g.tut = false; for (const f of g.bekleyen.splice(0)) f(); });
+  const son = async () => JSON.parse(await page.evaluate(() => localStorage.getItem('rpg-battle-save') ?? '{}')) as { events?: Array<{ type: string; actorId?: string; attackerId?: string; targetId?: string; id?: string }> };
+  // Zincir: sıra partiye gelene dek düşmanlar oynar (teslimde düğmeye yeniden basılır).
+  for (let i = 0; i < 40 && await dugme.count(); i++) { if (await dugme.getAttribute('aria-busy') !== 'true') await dugme.click().catch(() => undefined); await page.waitForTimeout(250); }
+  denet(await dugme.count() === 0, 'geçersiz: düşman sırası bitmedi');
+  // Otomatik kayıt yalnız tur (round) sonunda: elle kaydedilir.
+  await page.getByRole('button', { name: '✕' }).first().click().catch(() => undefined);
+  await page.getByText('≡', { exact: true }).click();
+  await page.getByRole('button', { name: 'Kaydet', exact: true }).click();
+  const kayitli = (await son()).events ?? [];
+  const yeniOlay = kayitli.slice(s.events.length);
+  denet(yeniOlay.length > 0, 'geçersiz: savaş kaydı ilerlemedi');
+  denet(!yeniOlay.some((e) => (e.type === 'moved' || e.type === 'action_used' || e.type === 'attack_resolved') && (e.actorId ?? e.attackerId) === ilk.id), `geçersiz: oyundan çıkan ${ilk.name} yine de oynadı`);
+  const istekler = await sorular();
+  // Çıkarmadan sonraki her karar yeni durumdan istenmiş olmalı: durumda o düşman artık savaşmıyor.
+  const cikti = (st: BattleState) => { const c = st.combatants[ilk.id]!; return c.life === 'dead' || c.pos === null; };
+  const ilkYeni = istekler.findIndex((x) => cikti(x.state));
+  denet(ilkYeni > 0 && istekler.slice(ilkYeni).every((x) => cikti(x.state)), 'geçersiz: yeni durumdan karar istenmedi');
+  denet(!hatalar.length, `geçersiz: sayfa hatası ${hatalar.join(' | ')}`);
+  console.log(`geçersiz (${yol}): ${istekler.length} soru, ilk yeni durum ${ilkYeni + 1}., yeni olay ${yeniOlay.length}: ${[...new Set(yeniOlay.map((e) => e.type))].join(', ')}`);
+  await ctx.close();
+}
+if (process.argv.includes('--gecersiz')) await gecersiz();
+else for (const h of satirlar) for (const t of turlar) {
   const metin = serializeSession(kayit(h, t));
   const eski = await oyna(metin, false, `${h}-${t}-eski`);
   const yeni = await oyna(metin, true, `${h}-${t}`);

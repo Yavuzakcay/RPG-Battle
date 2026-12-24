@@ -35,3 +35,37 @@ export function turYurut<I, T, K>(is: TurIsi<I, T, K>, book: DiceBook, opts: Dic
   };
   yuru(null);
 }
+
+/**
+ * Kararı beklenen tek tur. Tur beklerken durum değişirse (ör. Game Master sırası gelen düşmanı oyundan çıkardı) karar geçersizdir:
+ * `denetle` turu hemen bırakır, geç gelen karar atılır; ekran yeni durumla yeniden sorar.
+ */
+export interface TurBekci {
+  bekle<K>(o: { gecerli: () => boolean; birak?: () => void }, soz: Promise<K>, devam: (k: K) => void): void;
+  /** Beklenen tur artık geçerli değilse bırakır (her çizimden sonra çağrılır). */
+  denetle(): void;
+  /** Beklenen turu bırakır (başka adım başladı, vazgeçildi). */
+  birak(): void;
+  /** Ekran kapandı: beklenen tur sessizce unutulur. */
+  unut(): void;
+}
+export function turBekci(goster: (dusunuyor: boolean) => void): TurBekci {
+  let aktif: { gecerli: () => boolean; birak?: () => void } | null = null;
+  const birak = () => { const a = aktif; if (!a) return; aktif = null; goster(false); a.birak?.(); };
+  return {
+    bekle: (o, soz, devam) => {
+      const benim = aktif = { ...o };
+      goster(true);
+      void soz.then((k) => {
+        if (aktif !== benim) return;
+        if (!o.gecerli()) { birak(); return; }
+        aktif = null;
+        goster(false);
+        devam(k);
+      });
+    },
+    denetle: () => { if (aktif && !aktif.gecerli()) birak(); },
+    birak,
+    unut: () => { aktif = null; },
+  };
+}

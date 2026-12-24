@@ -1120,8 +1120,10 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
   useEffect(() => (active && !oynuyor && !watch && !oynadi.current ? yz.current?.isit(state) : undefined), [active, oynuyor, !watch]);
   // Sıra düşmana geçince ilk kararı önceden hesaplanır (önceki turun zar animasyonu sürerken, "Düşmanı oynat"a basılmadan).
   const dusmanSirasi = active && !watch && actor?.side === 'enemies' ? `${state.round}:${state.turnIndex}:${actor.id}` : null;
+  // Düşman daha bir şey yapmadan durum değişirse (ör. Game Master başka bir düşmanı oyundan çıkardı) önceki karar geçersizdir: yeniden.
+  const basladi = !!actor && (actor.movementUsed > 0 || actor.economy.action || actor.economy.bonus);
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  useEffect(() => { if (dusmanSirasi) yz.current?.onKarar({ state, dusman: true }); }, [dusmanSirasi]);
+  useEffect(() => { if (dusmanSirasi) yz.current?.onKarar({ state, dusman: true }); }, [dusmanSirasi, basladi ? null : state]);
   /** Yapay zekâ turu: kararlar arka planda, zarlar her zamanki defterden; bu arada oturum değişirse tur bırakılır. */
   const oturumRef = useRef(session);
   oturumRef.current = session;

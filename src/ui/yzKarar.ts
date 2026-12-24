@@ -2,6 +2,7 @@
  * Görev YZ-ARKA-PLAN: yapay zekâ kararını arka plan işçisine sorar (`yzIsci.ts`): hesap sürerken ekran donmaz. İşçi yoksa (eski tarayıcı,
  * test), kurulamazsa, hata verirse ya da çok gecikirse karar eskisi gibi burada hesaplanır; komut iki yolda da aynıdır.
  * Aynı durumun kararı bir kez hesaplanır: `onKarar` sıra düşmana geçince ilk kararı önceden ister (önceki turun zar animasyonu sürerken).
+ * Karar durumun kendisine bağlıdır: durum değişirse (ör. sırası gelen düşman oyundan çıktı) eski karar kullanılmaz, yenisi sorulur.
  */
 import type { BattleState, Command } from '../battle';
 import { trDescriptions } from '../data';
@@ -35,14 +36,19 @@ export function yzKararci(isciKur: () => IsciUcu | null = kur, enCokMs: number =
   let no = 0;
   let isci = isciKur();
   let kapandi = false;
-  /** İşçiyi bırakır; bekleyen kararlar burada hesaplanır. */
+  /** Turun beklediği son durum (`karar`); yalnız önceden istenen ya da geçersiz kalan karar burada hesaplanmaz. */
+  let istenen: BattleState | null = null;
+  /** İşçiyi bırakır; turun beklediği karar burada hesaplanır. */
   const birak = () => {
     isci?.terminate();
     isci = null;
     if (kapandi) return;
     const kalan = [...bekleyen.values()];
     bekleyen.clear();
-    for (const b of kalan) { clearTimeout(b.zaman); b.ver(kararVer(b.istek)); }
+    for (const b of kalan) {
+      clearTimeout(b.zaman);
+      if (b.istek.state === istenen) b.ver(kararVer(b.istek)); else verilen.delete(b.istek.state);
+    }
   };
   if (isci) {
     isci.onmessage = ({ data: m }) => {
@@ -69,7 +75,7 @@ export function yzKararci(isciKur: () => IsciUcu | null = kur, enCokMs: number =
     return soz;
   };
   return {
-    karar: (istek) => (isci || verilen.has(istek.state) ? sor(istek) : kararVer(istek)),
+    karar: (istek) => { istenen = istek.state; return isci || verilen.has(istek.state) ? sor(istek) : kararVer(istek); },
     onKarar: (istek) => { if (isci) void sor(istek); },
     isit: (state) => {
       if (!isci) return isit(state);

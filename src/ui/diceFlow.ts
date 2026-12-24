@@ -8,7 +8,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { DiceRequest, Rng } from '../rules/dice';
 import { askFor, autoDice, enterDice, enterReaction, newBook, runStep, type DiceBook, type DiceMode, type StepRun } from '../rules/manualDice';
 import type { ReactionAnswer, ReactionRequest } from '../rules/reactionChoice';
-import { turYurut } from './turYurut';
+import { turBekci, turYurut, type TurBekci } from './turYurut';
 
 export interface PendingDice {
   request: DiceRequest;
@@ -43,7 +43,8 @@ export interface DiceFlow<T> {
   /**
    * Görev YZ-ARKA-PLAN: yapay zekâ turu. Tur karar istedikçe `karar` sorulur (hemen komut ya da arka plandan söz); zarlar `play` ile
    * aynı defterden. Elle zar/tepki gerekirse tur aynı zarlar ve verilmiş kararlarla baştan yürür (karar yeniden hesaplanmaz).
-   * `gecerli` yanlış dönerse (bu arada oturum değişti) ya da başka bir adım başlarsa tur bırakılır, durum değişmez, `birak` çağrılır.
+   * `gecerli` yanlış dönerse (bu arada oturum değişti; her çizimden sonra bakılır) ya da başka bir adım başlarsa tur hemen bırakılır,
+   * geç gelen karar atılır, durum değişmez, `birak` çağrılır.
    */
   playTur: <I, K>(tur: (rng: Rng) => Generator<I, T, K>, o: TurSecenek<I, K>) => void;
   /** Arka planda karar bekleniyor (yeni yapay zekâ turu ve uzak komut bitmesini bekler). */
@@ -66,8 +67,9 @@ export function useDiceFlow<T>(mode: DiceMode, isPlayer: (id: string) => boolean
   reaction?: (req: ReactionRequest) => ReactionAnswer | 'ask', remote?: RemoteAsker | null): DiceFlow<T> {
   const [waiting, setWaiting] = useState<Waiting | null>(null);
   const [dusunuyor, setDusunuyor] = useState(false);
-  /** Kararı beklenen turun bırakma işi (başka adım başlayınca, vazgeçince, ekran kapanınca). */
-  const bekleyenTur = useRef<(() => void) | null>(null);
+  /** Kararı beklenen tur (başka adım başlayınca, vazgeçince ya da durum değişince bırakılır). */
+  const bekciRef = useRef<TurBekci | null>(null);
+  const bekci = (bekciRef.current ??= turBekci(setDusunuyor));
   // Görev ODA-2: uzak cevabın hâlâ geçerli olduğunu anlamak için istem sayacı (Game Master önce karar verirse eskir).
   const token = useRef(0);
   const opts = { ask: askFor(mode, isPlayer), auto, ...(reaction ? { reaction } : {}) };
@@ -90,31 +92,22 @@ export function useDiceFlow<T>(mode: DiceMode, isPlayer: (id: string) => boolean
     sonuc(runStep(fn, book, opts), book, count, (b, c) => step(fn, b, c));
   };
   function turStep<I, K>(tur: (rng: Rng) => Generator<I, T, K>, o: TurSecenek<I, K>, book: DiceBook, count: number, kararlar: K[]): void {
-    const my = ++token.current;
+    token.current++;
     turYurut<I, T, K>({
       tur, kararlar, karar: o.karar,
       bitti: (r) => sonuc(r, book, count, (b, c) => turStep(tur, o, b, c, kararlar)),
-      bekle: (soz, devam) => {
-        bekleyenTur.current = o.birak ?? (() => undefined);
-        setDusunuyor(true);
-        void soz.then((k) => {
-          if (token.current !== my) return;
-          bekleyenTur.current = null;
-          setDusunuyor(false);
-          if (o.gecerli()) devam(k); else { token.current++; o.birak?.(); }
-        });
-      },
+      bekle: (soz, devam) => bekci.bekle(o, soz, devam),
     }, book, opts);
   }
   /** Yerel karar uzak istemi geçersiz kılar (önce sayaç, sonra kapat: kapatılan istemin cevabı uygulanmaz); kararı beklenen turu bırakır. */
   const local = () => {
     const id = waiting?.remote;
     token.current++;
-    const birak = bekleyenTur.current;
-    if (birak) { bekleyenTur.current = null; setDusunuyor(false); birak(); }
+    bekci.birak();
     if (id) remote?.close(id);
   };
-  useEffect(() => () => { token.current++; bekleyenTur.current = null; }, []);
+  useEffect(() => { bekci.denetle(); });
+  useEffect(() => () => { token.current++; bekci.unut(); }, [bekci]);
   return {
     pending: waiting?.request ? { request: waiting.request, step: waiting.step, ...(waiting.remote ? { remote: true } : {}) } : null,
     reaction: waiting?.reaction ?? null,

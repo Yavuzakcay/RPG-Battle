@@ -1,6 +1,7 @@
 /**
  * Görev YZ-ARKA-PLAN: karar arka planda hesaplanınca tur, zarlar ve sonuç eskisiyle birebir aynı; elle zar gerekirse verilmiş karar
- * yeniden sorulmaz; işçi bozulursa ya da gecikirse karar sayfada hesaplanır; aynı durum işçiye bir kez sorulur.
+ * yeniden sorulmaz; işçi bozulursa ya da gecikirse karar sayfada hesaplanır; aynı durum işçiye bir kez sorulur; karar beklenirken
+ * düşman sırası değişirse eski karar atılır, yeni durumla yeniden sorulur.
  */
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createMapBattle, planParticipants } from '../app/setup';
@@ -12,7 +13,7 @@ import { partyAt } from '../sim/balance';
 import { autoplayEnemyTurns, autoplayPartyTurn, dusmanTurlari, partiTuru, type TurAkisi } from './autoplay';
 import { kararVer, type KararIstegi } from './kararVer';
 import { dispatch, GM_CONTEXT, type Session } from './session';
-import { turYurut } from './turYurut';
+import { turBekci, turYurut } from './turYurut';
 import type { IsciCevabi, IsciIstegi } from './yzIsci';
 import { yzKararci, type IsciUcu } from './yzKarar';
 
@@ -122,5 +123,87 @@ describe('karar istemcisi', () => {
     k.kapat();
     await new Promise((r) => { setTimeout(r, 5); });
     expect(geldi).toBe(false);
+  });
+});
+
+/** Savaş ekranının akışı (`useDiceFlow.playTur` + `MapBattle`): oturum değişince beklenen tur bırakılır, "Düşmanı oynat" yeniden sorar. */
+function ekran(ilk: Session, k: ReturnType<typeof yzKararci>, auto: () => Rng) {
+  const e = { session: ilk, dusunuyor: false, birakildi: 0 };
+  const bekci = turBekci((b) => { e.dusunuyor = b; });
+  const ciz = (s: Session) => { e.session = s; bekci.denetle(); };
+  return Object.assign(e, {
+    ciz,
+    oyna: () => {
+      const session = e.session, gecerli = () => e.session === session;
+      turYurut<KararIstegi, Session, Command>({
+        tur: (rng) => dusmanTurlari(session, rng, 1), kararlar: [], karar: (i) => k.karar(i),
+        bekle: (soz, devam) => bekci.bekle({ gecerli, birak: () => { e.birakildi++; } }, soz, devam),
+        bitti: (r) => { if (r.ok) ciz(r.value); },
+      }, newBook(), { ask: askFor('auto', () => true), auto: auto() });
+    },
+  });
+}
+const soluk = () => new Promise((r) => { setTimeout(r, 0); });
+/** Game Master düşmanı oyundan çıkarır (Exhaustion 6: ölür). */
+const cikar = (s: Session, id: string): Session => { const r = dispatch(s, { type: 'set_exhaustion', targetId: id, level: 6 }, seededRng(1), GM_CONTEXT); expect(r.error).toBeNull(); return r; };
+
+describe('karar beklenirken düşman sırası değişirse', () => {
+  const kur = () => {
+    let s = basla(4);
+    while (s.state.combatants[currentActorId(s.state)]!.side !== 'enemies') s = dispatch(s, { type: 'end_turn', actorId: currentActorId(s.state) }, seededRng(1));
+    const w = new Sahte(), k = yzKararci(() => w), e = ekran(s, k, () => seededRng(77));
+    /** İşçinin bekleyen isteklerini gerçek kararla cevaplar. */
+    const cevapla = async () => { for (let i = 0, n = 0; i < 40 && e.dusunuyor; i++) { for (; n < w.kararlar.length; n++) { const m = w.kararlar[n]!; w.cevap({ no: m.no, cmd: structuredClone(kararVer(m.istek)) }); } await soluk(); } };
+    return { s, w, k, e, cevapla, ilk: currentActorId(s.state) };
+  };
+  it.each(['sırası gelen', 'başka'] as const)('%s düşman oyundan çıkar: eski karar atılır, yenisi yeni durumdan', async (kim) => {
+    const { s, w, k, e, cevapla, ilk } = kur();
+    const diger = Object.values(s.state.combatants).find((c) => c.side === 'enemies' && c.id !== ilk)!.id;
+    k.onKarar({ state: s.state, dusman: true });
+    e.oyna();
+    expect(e.dusunuyor).toBe(true);
+    expect(w.kararlar).toHaveLength(1);
+    const yeni = cikar(e.session, kim === 'başka' ? diger : ilk);
+    e.ciz(yeni);
+    // Cevap beklenmeden bırakıldı; geç gelen eski karar hiçbir şeyi değiştirmez.
+    expect(e.dusunuyor).toBe(false);
+    expect(e.birakildi).toBe(1);
+    w.cevap({ no: w.kararlar[0]!.no, cmd: kararVer({ state: s.state, dusman: true }) });
+    await soluk();
+    expect(e.session).toBe(yeni);
+    // Zincir sürer: karar yeni durumdan istenir, tur baştan yeni durumla oynanmış gibi biter.
+    e.oyna();
+    expect(w.kararlar[1]?.istek.state).toBe(yeni.state);
+    await cevapla();
+    expect(e.session).toEqual(hemen((rng) => autoplayEnemyTurns(yeni, rng, 1), 'auto', seededRng(77)));
+    expect(e.session.state).not.toBe(yeni.state);
+  });
+  it('tur ortasında (ikinci karar beklenirken) değişirse yarım tur uygulanmaz', async () => {
+    const { s, w, e, cevapla, ilk } = kur();
+    e.oyna();
+    w.cevap({ no: w.kararlar[0]!.no, cmd: kararVer(w.kararlar[0]!.istek) });
+    await soluk();
+    expect(w.kararlar).toHaveLength(2);
+    expect(e.session).toBe(s);
+    const yeni = cikar(s, ilk);
+    e.ciz(yeni);
+    w.cevap({ no: w.kararlar[1]!.no, cmd: kararVer(w.kararlar[1]!.istek) });
+    await soluk();
+    expect(e.session).toBe(yeni);
+    expect(e.dusunuyor).toBe(false);
+    e.oyna();
+    await cevapla();
+    expect(e.session).toEqual(hemen((rng) => autoplayEnemyTurns(yeni, rng, 1), 'auto', seededRng(77)));
+  });
+  it('işçi çökünce yalnız turun beklediği karar burada hesaplanır; geçersiz kalan hesaplanmaz', async () => {
+    const { s, w, k, ilk } = kur();
+    const yeni = cikar(s, ilk);
+    let eski = false;
+    void (k.karar({ state: s.state, dusman: true }) as Promise<Command>).then(() => { eski = true; });
+    const soz = k.karar({ state: yeni.state, dusman: true });
+    w.onerror?.({});
+    expect(await soz).toEqual(kararVer({ state: yeni.state, dusman: true }));
+    await soluk();
+    expect(eski).toBe(false);
   });
 });
