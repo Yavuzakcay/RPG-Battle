@@ -828,11 +828,11 @@ export interface SummonInfo {
   /** Kuyruk MB7 (70+): hasar alınca kaybolur (Phantom Steed). */
   endsOnDamage?: true;
   /**
-   * Görev MALEK-CAGIRMA (183+, `cagirma.ts`): boss profilinin çağırdığı yaratığın belirdiği savaş turu. O tur oynamaz (`common.ts`
+   * Görev MALEK-CAGIRMA (184+, `cagirma.ts`): boss profilinin çağırdığı yaratığın belirdiği savaş turu. O tur oynamaz (`common.ts`
    * `nextActor`); çağıran 0 HP'ye düşünce ya da ölünce kaybolur (`summonCleanup`). Ruh değil, gövdeli: jeton rengi değişmez.
    */
   bekle?: number;
-  /** Görev MALEK-CAGIRMA (183+): yapay zekâsı sade (birim kaydı `basitYz`; `ai.ts` `basitAdim`): en yakın düşmana yürü, vur. */
+  /** Görev MALEK-CAGIRMA (184+): yapay zekâsı sade (birim kaydı `basitYz`; `ai.ts` `basitAdim`): en yakın düşmana yürü, vur. */
   basit?: true;
   gone?: boolean;
 }

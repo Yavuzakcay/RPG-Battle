@@ -1,5 +1,5 @@
 /**
- * Kural sürümü 183 (Görev MALEK-CAGIRMA, `cagirSurum.ts`): boss profilinin çağırması (`cagirma.ts`), süzülmesi (`suzulme.ts`) ve
+ * Kural sürümü 184 (Görev MALEK-CAGIRMA, `cagirSurum.ts`): boss profilinin çağırması (`cagirma.ts`), süzülmesi (`suzulme.ts`) ve
  * Finger of Death zombisi. Sahne: açık alan; yedi Malek kâğıdı ve saf profil.
  */
 import { afterEach, beforeAll, describe, expect, it } from 'vitest';
@@ -193,12 +193,12 @@ describe('dalga', () => {
     expect(r.ok && kullar(r.state)).toEqual([]);
   });
 
-  it('182: ne çağırma ne süzülme; profil kopyasında alanlar yok', () => {
-    expect([cagirOn({ kuralSurumu: 183 }), cagirOn({ kuralSurumu: 182 }), cagirOn(undefined)]).toEqual([true, false, false]);
-    setDefaultRuleVersion(182);
+  it('183: ne çağırma ne süzülme; profil kopyasında alanlar yok', () => {
+    expect([cagirOn({ kuralSurumu: 184 }), cagirOn({ kuralSurumu: 183 }), cagirOn(undefined)]).toEqual([true, false, false]);
+    setDefaultRuleVersion(183);
     const b = malek('altin');
     expect([b.bossProfil!.cagirma, b.bossProfil!.suzulme, b.effects, b.traits?.includes('hover') ?? false]).toEqual([undefined, undefined, undefined, false]);
-    expect(kullar(bossaDek(sahne(b, { v: 182, sira: ['P1', 'B', 'P2'] }), 5))).toHaveLength(0);
+    expect(kullar(bossaDek(sahne(b, { v: 183, sira: ['P1', 'B', 'P2'] }), 5))).toHaveLength(0);
   });
 });
 
@@ -420,20 +420,20 @@ describe('Finger of Death', () => {
     return yap(s, { type: 'cast_spell', actorId: 'B', spellName: 'Finger of Death', targetId: 'P1', slotLevel: 7 } as Command, () => 0.3).state;
   };
   const zombi = (s: BattleState) => Object.values(s.combatants).find((c) => c.id === 'P1-zombie');
-  it('kâğıt düşmanın öldürdüğü karakter Zombie olarak onun yanında kalkar; 182\'de kalkmaz', () => {
-    const s = oldur(183, {});
+  it('kâğıt düşmanın öldürdüğü karakter Zombie olarak onun yanında kalkar; 183\'de kalkmaz', () => {
+    const s = oldur(184, {});
     expect(s.combatants.P1!.life).toBe('dead');
     expect(zombi(s)).toMatchObject({ side: 'enemies', monsterId: 'zombie', summon: { by: 'B' } });
-    expect(zombi(oldur(182, {}))).toBeUndefined();
+    expect(zombi(oldur(183, {}))).toBeUndefined();
   });
   it('0 HP\'de ölüm kurtarması atan (ölmemiş) karakter kalkmaz', () => {
-    const s = oldur(183, { maxHp: 9000 });
+    const s = oldur(184, { maxHp: 9000 });
     expect(s.combatants.P1!.hp).toBe(0);
     expect(s.combatants.P1!.life).toBe('dying');
     expect(zombi(s)).toBeUndefined();
   });
   it('tür yazılı canavar eskisi gibi: Humanoid kalkar, Beast kalkmaz (iki sürümde)', () => {
-    for (const v of [182, 183]) {
+    for (const v of [183, 184]) {
       expect(!!zombi(oldur(v, { creatureType: 'humanoid', monsterId: 'bandit' })), `humanoid ${v}`).toBe(true);
       expect(!!zombi(oldur(v, { creatureType: 'beast', monsterId: 'wolf' })), `beast ${v}`).toBe(false);
     }

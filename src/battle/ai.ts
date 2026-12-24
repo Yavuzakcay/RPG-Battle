@@ -233,8 +233,8 @@ const tryCmd = (state: BattleState, actor: Combatant, cmd: Command, suz: { alan?
   }
   // Görev YZ-DUVAR-ZAMAN (176+, boss profilli kâğıt): durmuş zamanda (son ek tur hariç) Time Stop'u bozan komut geçersiz.
   if (r.ok && state.timeStop && zamaniBozar(state, actor, r.events)) r = { ok: false, error: 'yz176' };
-  // Görev MALEK-CAGIRMA (183+): süzülen boss kendi hareketiyle lav, uçurum, asit üstünde ya da partinin ulaşamadığı yerde durmaz.
-  if (r.ok && bossSuzulur(actor) && suzulmeDurak(state, actor, r.state.combatants[actor.id]?.pos ?? null)) r = { ok: false, error: 'yz183' };
+  // Görev MALEK-CAGIRMA (184+): süzülen boss kendi hareketiyle lav, uçurum, asit üstünde ya da partinin ulaşamadığı yerde durmaz.
+  if (r.ok && bossSuzulur(actor) && suzulmeDurak(state, actor, r.state.combatants[actor.id]?.pos ?? null)) r = { ok: false, error: 'yz184' };
   m.set(k, r);
   return r;
 };
@@ -1862,7 +1862,7 @@ function reachableUncached(state: BattleState, actor: Combatant): Spot[] {
     // Kuyruk MB5 (73+): gövdesi sığmayan çapa (dar geçit, gövde altıgeninde dost) aday sayılmaz; motor zaten reddederdi.
     if (bodyUnfit(state, actor, to)) continue;
     if (izde(actor, to)) continue;
-    // Görev MALEK-CAGIRMA (183+): süzülen boss lavın, uçurumun, asidin üstünde ya da partinin ulaşamadığı yerde durmaz.
+    // Görev MALEK-CAGIRMA (184+): süzülen boss lavın, uçurumun, asidin üstünde ya da partinin ulaşamadığı yerde durmaz.
     if (bossSuzulur(actor) && suzulmeYasak(state, actor, to)) continue;
     out.push({ to, cost, kind: 'move' });
   }
@@ -2467,7 +2467,7 @@ function kararVer(state: BattleState): Command {
   // Görev KARAR104-KALAN A7 (104+): bayılınca düşen kendi silahını yerden alır (turda serbest nesne etkileşimi).
   const dropped = ownDroppedNear(state, actor);
   if (dropped) { const pick: Command = { type: 'pick_up', actorId, objectId: dropped }; if (tryCmd(state, actor, pick).ok) return pick; }
-  // Görev MALEK-CAGIRMA (183+): Çekirdek Kulu gibi sade birim (`summon.basit`) kısa yoldan karar verir (telefonda karar süresi).
+  // Görev MALEK-CAGIRMA (184+): Çekirdek Kulu gibi sade birim (`summon.basit`) kısa yoldan karar verir (telefonda karar süresi).
   const cmd0 = withMetamagic(state, actor, basitAdim(state, actor, end) ?? decide(state, actor, end), end);
   // Kuyruk K73a (sürüm 62+): turu bitirmeden önce uçuşu bu tur bitenin (süre, zorunlu iniş) ya da konsantrasyonlu uçuşta canı
   // azalanın inişi (düşme riski yok).
@@ -2478,7 +2478,7 @@ function kararVer(state: BattleState): Command {
   const cmd3 = cmd2.type === 'end_turn' && kalan100On(state) ? dashCommand(state, actor) ?? cmd2 : cmd2;
   // Görev ZIHIN-ATLAMA-2 (116): kendi saldırısından sonra (turu bitirecekken) zihin zincirini başlatır.
   const cmd4 = cmd3.type === 'end_turn' ? mindJumpCommand(state, actor) ?? cmd3 : cmd3;
-  // Görev MALEK-CAGIRMA (183+): lav, uçurum ya da asit üstüne itilmiş süzülen boss turu bitirmeden çıkar.
+  // Görev MALEK-CAGIRMA (184+): lav, uçurum ya da asit üstüne itilmiş süzülen boss turu bitirmeden çıkar.
   const cmd = cmd4.type === 'end_turn' ? suzulmeCikis(state, actor) ?? cmd4 : cmd4;
   // Ejderhayı uyandırmaması gereken düşman: komut yine de uyandırıyorsa (gürültülü saldırı gibi) yapmaz.
   if (cmd.type !== 'end_turn' && mustNotWake(state, actor)) {
@@ -2647,7 +2647,7 @@ function suzulmeCikis(state: BattleState, actor: Combatant): Command | null {
 function bossFlightMove(state: BattleState, actor: Combatant): Command | null {
   if (!globalRule(state, 'bossFlight') || !actor.pos || !state.map || !isAirborne(actor) || !legendaryOf(state, actor)) return null;
   // Görev DUSMAN-KAGIT-2 (A): profilin YZ bayrağı (`yz.ucus: false` kapatır; canavar bosslarda profil yok).
-  // Görev MALEK-CAGIRMA (183+): süzülen boss turunu lav ya da uçurum üstünde bitirmez, vurup kaçmaz.
+  // Görev MALEK-CAGIRMA (184+): süzülen boss turunu lav ya da uçurum üstünde bitirmez, vurup kaçmaz.
   if (actor.bossProfil?.yz?.ucus === false || bossSuzulur(actor)) return null;
   if (!actor.economy.action || actor.economy.attacksLeft > 0) return null;
   const ground = foesOf(state, actor).filter((f) => f.pos && !isAirborne(f));
@@ -3536,7 +3536,7 @@ function fakeFriendStep(state: BattleState, actor: Combatant): Command | null {
 }
 
 /**
- * Görev MALEK-CAGIRMA (183+): sade birimin kararı (`summon.basit`; birim kaydı `basitYz`): menzilindeki en yakın düşmana vurur, menzilinde
+ * Görev MALEK-CAGIRMA (184+): sade birimin kararı (`summon.basit`; birim kaydı `basitYz`): menzilindeki en yakın düşmana vurur, menzilinde
  * kimse yoksa en yakın düşmana yürür (yaklaşma yol mesafesiyle; Dash'i `dashCommand` ekler). Atlama, tırmanma, yer değiştirme, itme gibi
  * adayları denemez. Hızı 0 (yakalanmış, ağa takılmış) ya da gördüğü düşman yoksa null: olağan karar.
  */

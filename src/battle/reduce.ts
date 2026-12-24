@@ -1021,7 +1021,7 @@ function applyRaw(state: BattleState, event: BattleEvent): BattleState {
       // Görev BOSS-ATOLYESI (A3, 124+): çok fazlı geçiş: görsel savaşçının kopyasından, hız farkı, savunmalar (`null` kapatır).
       const img = event.image ? c.fazlar?.[event.phase - 2]?.gorsel : undefined;
       const g = event.guard;
-      // Görev MALEK-CAGIRMA (183+): süzülme yürüme hızında; hız değişince süzülme etkisininki de.
+      // Görev MALEK-CAGIRMA (184+): süzülme yürüme hızında; hız değişince süzülme etkisininki de.
       const fx = event.speedDelta && c.bossProfil?.suzulme
         ? (c.effects ?? []).map((e) => (e.id === SUZULME_ID ? { ...e, fly: Math.max(0, c.speed + (event.speedDelta ?? 0)) } : e)) : undefined;
       return withCombatant(state, c.id, {

@@ -93,6 +93,7 @@ import { tarafKilidiOn } from './tarafKilidiSurum';
 import srdSpells from '../../data/srd/spells.json';
 import { executeZoneCast, movableZoneOf, shiftZoneEvents, silencedAt, zoneHexes } from './zones';
 import { executeFireHex, freeHexAnyOn, freeHexSpell, hexCastable } from './ignite';
+import { buyuSeviyesiYaz } from './buyuKapsam';
 import { cantripBonus, healBonus, healDice, healSelfAfter } from './cleric';
 import { castWithMetamagic, empowerCount, empowerRolls, innateFor, POINTS } from './sorcerer';
 import { oneDieBonus, SKIP_ALL, usedOnce, type OnceSkip } from './oneDieBonus';
@@ -783,8 +784,11 @@ function executeCastWith2(state: BattleState, actor: Combatant, cmd: CastCommand
 }
 
 /** Görev B1: süreli tekrarda slot harcanmaz; konsantrasyonun slot seviyesi geçerli. */
-const repeatSlot = (actor: Combatant, spell: Spell) =>
-  ({ ok: true as const, slotLevel: spell.level === 0 ? null : actor.concentration?.slotLevel ?? spell.level, events: [] as BattleEvent[] });
+const repeatSlot = (actor: Combatant, spell: Spell) => {
+  const slotLevel = spell.level === 0 ? null : actor.concentration?.slotLevel ?? spell.level;
+  buyuSeviyesiYaz(actor.id, slotLevel ?? 0);
+  return { ok: true as const, slotLevel, events: [] as BattleEvent[] };
+};
 
 /** İyileştirme zarı: hedefte Beacon of Hope varsa zar atılmaz, en yüksek değer (Görev B1). */
 function healAmount(expr: string, actor: Combatant, target: Combatant, rng: Rng, state?: BattleState, info?: { events: BattleEvent[]; rolls?: number[]; changed?: string }): number {

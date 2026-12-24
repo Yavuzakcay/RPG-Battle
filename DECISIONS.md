@@ -2,21 +2,19 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
-## MALEK-CAGIRMA: boss çağırması, süzülme, Çekirdek Kulu (2026-12-24; kural sürümü 182, birleştirmede güncel + 1; kayıt sürümü aynı)
+## BAGISIK-TEPKI: bağışık yaratık hasar almadığı büyüye karşılık vermez (2026-12-24; kural sürümü 183, kayıt sürümü aynı)
 
-- **İstek:** mekanik donmasına kullanıcı onaylı istisna. İki yeni alan boss profilinde ve geneldir; kodda boss adı yok. Şema `harita/belgeler/BOSS-PROFIL-SEMA.md`.
-- **Çağırma (`cagirma`):** altı renkli Malek 1, 5, 9… turda kendi turunun başında, eylem harcamadan dört Çekirdek Kulu çağırır; sahada en çok sekiz. Çağıran o sırada Incapacitated ya da harita dışındaysa dalga atlanır, sonraki öne alınmaz. Çağrılan belirdiği tur oynamaz, tarafını ayakta tutmaz, çağıran düşünce kaybolur. Belirme noktası haritanın isteğe bağlı `belirme` alanından; yoksa çağıranın en yakınındaki boş yer. MALEK-HARITA-V2 henüz depoda olmadığı için hiçbir haritada bu alan dolu değil.
-- **Kara Malek:** Kul çağırmaz; Faz 2'ye geçince rastgele iki farklı renkte Çekirdek Yankısı belirir (yarı saydam jeton, 40 can, AC 15, turda tek ışın 3d8).
-- **Yeni birimler:** `data/canavarlar-cekirdek.json`; `data/monsters.json` değişmedi. Kul tek stat bloğu, altı görünüm; hasar türü hâlden gelir, efendisinin hasar türlerine bağışık. Dungeondex'te tek kayıt, seçicide yok. **Benim önerilerim:** Kul CR 1, Yankı CR 3, Yankı ışınının isabeti +8 ve menzili 120 ft.
-- **Süzülme (`suzulme`):** yedi hâl savaş boyunca 5 ft'te süzülür, yürüme hızıyla gider; Incapacitated ya da hız 0'da düşmez. Altın kendi turunda 15 ft'e çıkar, tur sonunda iner. Yapay zekâ turunu lav, uçurum, asit üstünde ya da partinin ulaşamadığı yerde bitirmez.
-- **Finger of Death:** kâğıt düşman kullanınca ölen Humanoid karakter Zombie kalkmıyordu, çünkü kâğıtta yaratık türü yazılı değil. Düzeldi. SRD "killed by this spell" dediği için 0 HP'de ölüm kurtarması atan ya da sabitlenen karakter kalkmaz.
-- **Kulların tek sırada oynaması motorda yapılmadı:** motorda sıra tek yaratığındır; tur başı ve sonu etkileri, efsanevi eylemler ve yapay zekâ yaratık başına çalışır. Kullar sırada art arda durur, arayüz bu turları tek seferde birlikte oynatır; zarlar ve kararlar tek tek oynamayla aynı. Zarların elle girildiği kipte tek tek oynanır.
-- **Arayüz:** kartta "Kullar: N tur sonra", bir tur kala haritada belirme yerleri ve tur başında uyarı (TR/EN).
-- **Denge ölçülmedi:** kullanıcı kararıyla MALEK-OLCUM görevine kaldı. Düğmeler hazır: `data/boss-kademe.json` `kulCan` (10–40), `kulHasarCarpani`, efsanevi çarpan; Kara'da yalnız can eki.
-- **Çökme ve kilitlenme:** hâl başına 5 savaş, 35 savaş; hata yok. Biri simülasyonun 30 turluk sınırında kesildi: Kara Malek, Dağ köprüsü, tohum 3. Kilit değil: iki taraf her tur hasar veriyor, Kara ışınlanarak kaçıyor, parti kendini iyileştiriyor. Sınır 80 tura çıkarılınca aynı savaş 33. turda bitti; 181 ile 20 turda bitiyordu.
-- **Telefon karar süresi (ölçüm × 4, hâl başına 2 savaş; boss kararının en uzunu, 181 → 182 ms):** Azurit 732 → 916, Yeşim 1041 → 1374, Mor 1026 → 1331, Kara 1261 → 1267; Altın 2045 → 2458, Ak 2478 → 2214, Kızıl 4254 → 4133. **Altın, Ak ve Kızıl 1500 ms sınırının üstünde; üçü 181'de de üstündeydi.** Öteki yaratıkların en uzunu 1347 ms. Bu savaşlar Çöl senaryosunda; Lav Gölü (62×31) iki sürümde de belirgin daha yavaş.
-- **Regresyon:** çağırma ve süzülme kullanmayan savaşta 182 = 181 (dört senaryo, iki ızgara).
-- **Doğrulama:** typecheck, ilgili testler, build (ana parça 487,02 kB / 500), `check:harita` 166/166, uçtan uca `node scripts/cagirma-e2e.mjs`. `check:ses` atlandı (ilgisiz).
+- **Hata:** Kara Malek 6. seviye ve altı büyüye bağışık (`buyuSeviyeBagisik`). Hasar komutun sonunda siliniyordu, ama Kara tepkisini daha önce, hasar almış gibi veriyordu: saldıran Hellish Rebuke yiyor, Kara tepki hakkını ve yuvasını harcıyordu.
+- **Kural (183+):** büyüye bağışık yaratık o büyüden sonra "hasar aldım" tepkisi vermez: Hellish Rebuke, Retaliation, Storm's Thunder, Ink Cloud. Tepki hakkı ve yuvası kalır. Bağışıklığın üstündeki büyüye ve silaha eskisi gibi karşılık verir.
+- **Kapsam:** bugün yalnız Kara Malek ve Boss atölyesinde bu bağışıklık verilen canavar. 182 ve altındaki savaş ve kayıtlar aynen. Numara önce 182'ydi; TESLIM (182) önce girdiği için 183 oldu.
+- **Nasıl:** `reactions.ts` `damagedReactions` büyünün seviyesini sorar (`buyuKapsam.ts`; komut süresince açık). Seviye, hasarı silen süzgeçle aynı yerden gelir (harcanan yuva, yoksa yapımın seviyesi).
+- **Denetlenen, hata çıkmayan:** bağışık yaratık bu büyüye Legendary Resistance harcamıyor.
+- **⚠ Dokunulmadı:** oyuncunun *tepkiyle* yaptığı büyü (Hellish Rebuke) bağışıklık süzgecinden geçmiyor, Kara'ya hasar veriyor (denendi). Ayrı karar ister.
+- **Denge:** Kara Malek aynı 180 tohumda, taze partiye karşı: parti 57 → 60 savaş kazandı (%32 → %33), fark gürültü içinde; ayar yapılmadı (`harita/belgeler/DENGE.md`). Yapay zekânın karar kodu değişmedi.
+- **Doğrulama:** typecheck; ilgili testler yeşil (`src/battle`, `src/rules`, `src/room`, `src/data`: TESLIM ve YZ-ARKA-PLAN'lı güncel `birlesik` ile, sürüm ve döngü testleriyle birlikte 6250 test); `src/battle/bagisikTepki183.test.ts` bütün büyüleri dener; bağışık yaratık bulunmayan savaş 182 ile aynı; build (ana parça sınırın altında). check:harita ve check:ses atlandı (ilgisiz).
+
+## KUL-KESIM: Çekirdek Kulu'nun altı jetonu (2026-12-24; yalnız görsel, kural ve kayıt sürümü aynı)
+
 - **Çıktı:** `public/boss/cekirdek-kulu-<azurit|kizil|yesim|altin|ak|mor>.webp` (512 kare), kayıt `data/malek-kul-gorsel.json`, betik `node scripts/malek-kul-kesim.mjs` (kaynak depo dışı `assets-ham/canavar/malek-kul/`), kontak sayfaları `harita/belgeler/malek-kul-kontrol/`.
 - **Ölçek:** iki sayfadaki figürler farklı boydaydı; altısı gövde boyuna (başın tepesi–ayak tabanı; anten, baca, ibre tepeliği hariç) göre eşitlendi, ayak tabanı aynı satırda. Altın daha geniş kaldı.
 - **Temizlik:** figürlerin çevresindeki JPEG halkası için bu sayfalarda daha geniş zemin eşiği (`zeminAyir` isteğe bağlı `esik`; vermeyen betiklerde davranış aynı), pelerin deliği ve hortum arkasındaki macenta yarıklar açıldı, Mor'un gözleri ve kum saati macenta bastırmasından korundu, Ak'ın sağ ayağındaki gri çizgi silindi.
@@ -104,15 +102,6 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Savaşa giren nesneler:** öneri nesne gerektiriyorsa (sandık, kitap, anahtar) yalnız öneri seçilince haritaya eklenir.
 - **Zorluk (5. seviye standart parti, 2 Bandit Captain + 4 Bandit):** masumlar savaştan uzaktayken Taverna 12/12, Şehir Meydanı 12/12 parti; masumlar ortadayken 4/12 ve 7/10. Patika ve Kanyon Nehri 10/10. Diğer haritaların zorluğu ölçülmedi.
 - **Doğrulama:** typecheck ve build temiz (ana parça 486,8 kB / 500 kB), ilgili testler geçti. `check:harita` 166/166 (92 v1, 74 v2). Uçtan uca `node scripts/harita-hedef-e2e.mjs` geçti. `check:ses` atlandı (ilgisiz).
-## KUL-KESIM: Çekirdek Kulu'nun altı jetonu (2026-12-24; yalnız görsel, kural ve kayıt sürümü aynı)
-
-- **Çıktı:** `public/boss/cekirdek-kulu-<azurit|kizil|yesim|altin|ak|mor>.webp` (512 kare), kayıt `data/malek-kul-gorsel.json`, betik `node scripts/malek-kul-kesim.mjs` (kaynak depo dışı `assets-ham/canavar/malek-kul/`), kontak sayfaları `harita/belgeler/malek-kul-kontrol/`.
-- **Ölçek:** iki sayfadaki figürler farklı boydaydı; altısı gövde boyuna (başın tepesi–ayak tabanı; anten, baca, ibre tepeliği hariç) göre eşitlendi, ayak tabanı aynı satırda. Altın daha geniş kaldı.
-- **Temizlik:** figürlerin çevresindeki JPEG halkası için bu sayfalarda daha geniş zemin eşiği (`zeminAyir` isteğe bağlı `esik`; vermeyen betiklerde davranış aynı), pelerin deliği ve hortum arkasındaki macenta yarıklar açıldı, Mor'un gözleri ve kum saati macenta bastırmasından korundu, Ak'ın sağ ayağındaki gri çizgi silindi.
-- **Küçük kopya yok:** canavar jetonlarının küçük kopyası bugün hiç yok (96 px kopya yalnız `characters/kucuk`); savaş ve Dungeondex 512'lik dosyayı kullanıyor, bu altısı da aynı.
-- **Bağlı değil:** galeri testinin "bağlanmamış" beklentisi 16 → 22; MALEK-CAGIRMA bağlayınca düşecek.
-- **Doğrulama:** typecheck, ilgili testler (galeri, boss görselleri, Dungeondex, APK sıkıştırma, `scripts/`), build (486,91 kB / 500). check:harita ve check:ses atlandı (ilgisiz). Tam `npm test` çalıştırılmadı.
-
 ## MALEK-KADEME-AYAR: dinlenmesiz zincirin 4–6. kademesi (2026-12-24; yalnız veri, kural sürümü 181 aynı)
 
 - **İstek (kullanıcı):** 4–6. kademe %50 / 40 / 30; bir ayar turu, tutmayan yazılır; Kara ve 1–3. kademe bozulmaz.

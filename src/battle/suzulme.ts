@@ -1,5 +1,5 @@
 /**
- * Görev MALEK-CAGIRMA (kural sürümü 183+): süzülen bossun turu.
+ * Görev MALEK-CAGIRMA (kural sürümü 184+): süzülen bossun turu.
  * - `suzulme.ucusFt`: kendi turunun başında uçuş etkisi (yürüme hızında, en çok `ucusFt` yükseklik) eklenir; turun sonunda, harita
  *   etkilerinden önce kalkar ve boss süzülme yüksekliğine (`ft`) hasarsız iner. İneceği hücre doluysa yanındaki boş altıgene.
  * - `suzulmeYasak`: yapay zekânın turunu bitirmeyeceği yer (lav, uçurum, yarık, asit; partinin yürüyerek ulaşamadığı ada).
