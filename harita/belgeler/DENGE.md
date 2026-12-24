@@ -2,6 +2,20 @@
 
 5. seviye 5 kişilik parti (Bor, Mira, Tavi, Sela, Kael), her senaryo 200 savaş, tohum 1–200, iki taraf da yapay zekâ ile. Komut: `npm run sim -- 200`. Hedef: parti galibiyeti %60–80. Canavar sayıları ve değerleri değiştirilmedi.
 
+## Not: MALEK-KADEME-AYAR (2026-12-24, kural sürümü 181) — dinlenmesiz zincirde 4. kademe hedefte, 5. ve 6. hedefin altında ⚠
+
+Yalnız `data/boss-kademe.json` `malek-dinlenmesiz`: efsanevi hasar çarpanı 4. kademede 0,1 → 1, 5. kademede 0,1 → 0,3. Parti `boss-hedef-buyulu`, Çöl gündüz, Normal, 100 zincir. Ayrıntı `KARA-MALEK-KAGIT.md` bölüm 4.
+
+| Birikimli % | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|---|
+| Hedef | 90 | 80 | 70 | 50 | 40 | 30 |
+| Önce (176) | 100 | 100 | 98 | 89 | 71 | 53 |
+| Şimdi (181) | 100 | 100 | 98 | **50** | **30** ⚠ | **22** ⚠ |
+
+- **Tutmayan:** 5. kademe hedefin 10, 6. kademe 8 puan altında. 5'e varan 50 partinin 30'u kazandı (%60; gereken %80, denemede %75 görünüyordu). 6. kademenin açığı 5'ten geliyor. Tek ayar turu istendiği için yeniden ayarlanmadı.
+- **Kara Malek:** 108 savaşta **%24** (önce %17; hedef 20, kabul 15–25). Ayarı aynı; Kara'ya daha çok dört kişilik parti varıyor. Altıyı geçen yalnız 22 parti olduğu için bu sayı daha belirsiz.
+- 1–3. kademe değişmedi.
+
 ## Not: CUGGUL-KAYIT (2026-12-24, kural sürümü 181) — yetişkin ve ulu Cugguller 100'er savaş, ayar yapılmadı
 
 Parti galibiyeti, tohum 1–100, 5 ft ızgara. Yetişkin: 3 Cuggul, `standart` 5. seviye. Ulu: tek Cuggul, `boss-hedef` 10. seviye. Komut: `npx vite-node src/sim/yeniDengeRun.ts -- 100 --zorluk normal --id cuggul-forest-2`.
