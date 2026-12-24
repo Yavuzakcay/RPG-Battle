@@ -2,6 +2,14 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## ATALET-AYAR: Atalet'in can eki −165 → −25 (2026-12-24; yalnız ayar, kural ve kayıt sürümü değişmedi)
+
+- **Neden:** 178'de üst üste biriken buz duvarı düzeldi, bitmeyen savaş 14'ten 1'e indi, ama parti hâlâ %24 kazanıyordu (hedef %5–15).
+- **Ayar:** kullanıcı kararıyla yalnız can eki, en çok iki deneme. −100 ile %18, −25 ile **%10**; veride −25 kaldı (`data/kagit-dusmanlar.json`). Seviye (11) ve refakatçiler aynı.
+- **Ölçüm** (`harita/belgeler/DENGE.md`): 100 savaş, Normal, kural sürümü 178. 179'da tekrarlanan 30 savaş birebir aynı.
+- **Doğrulama:** typecheck ve build temiz; Mahşer, kâğıt boss ve sürüm testleri geçti. `check:harita` ve `check:ses` atlandı (ilgisiz).
+- **Ölçülmeyen:** Kolay satırı ve karar süresi.
+
 ## GECMIS-SON: Zanaatkâr, Esnaf, Sanatkâr, Münzevi ve Bilge → Âlim (2026-12-24; yalnız veri ve metin, kural ve kayıt sürümü değişmedi)
 
 - **Âlim (kullanıcı):** Sage geçmişinin yalnız TR görünen adı değişti; kimlik `sage` ve EN ad aynı. Bu dosyadaki eski kayıtlar ("Bilge", "Atalet Bilge") yazıldığı günkü adla kalır.
@@ -20,7 +28,6 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Doğrulama:** typecheck, ilgili 77 test dosyası (917 test) ve build geçti; oluşturucu tarayıcıda açıldı (18 geçmiş, Sanatkâr'da Bard seçici, sayfa hatası yok). `check:harita` ve `check:ses` atlandı (ilgisiz).
   Tam `npm test` çalıştırılmadı.
   KADRO-YEDEK, 178 ve YOLDAS-SAVAS (179) eşitlemesinden sonra typecheck, build (ana parça 486,37 kB) ve ilgili 70 test dosyası (733 test) yeniden geçti.
-
 ## YOLDAS-SAVAS: karakterin yoldaşı savaşa girer (2026-12-24; kural sürümü 179, kayıt ve oda protokolü sürümü değişmedi)
 
 - **Kimler** (kullanıcı kararı): bütün hayvanlar (90 SRD Beast), bütün füzyonlar (50: 46 füzyon hayvan ve seçicide Füzyon sayılan 4 yeni yaratık), taş ejderhaların beş hattı dört evresiyle (20) ve yalnız dost iki
