@@ -44,7 +44,7 @@ const dene = async (ad, viewport) => {
   const gorulen = [];
   let son = '';
   let takili = 0;
-  while (Date.now() - basla < 40_000 && takili < 25) {
+  while (Date.now() - basla < (ANIM ? 90_000 : 40_000) && takili < (ANIM ? 100 : 25)) {
     const { adim, ipucu, xy } = await p.evaluate(() => {
       const e = document.querySelector('[data-testid="egitim"]');
       const css = [...document.querySelectorAll('.mb-screen > style, .mb-screen style')].map((x) => x.textContent).join('');
