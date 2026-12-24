@@ -15,7 +15,7 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Canavarlar ⚠:** listeler benzer haritadan alındı: arena Geçit Karakolu + gladyatör, asker ve arena hayvanları; Hazine Odası Lav Tapınağı + Mimic; Hisar Kale Avlusu; Hendekli Kale iki kale avlusu; bahçe Saat Kulesi + bitkiler.
 - **Ses ⚠:** yeni ses yok. Arena Şehir Meydanı'nın kalabalık ortamıyla, bahçe gündüz ormanıyla çalar.
 - **Derleyici:** `src/map/izgara/derle.ts` v2'den doğan haritada kapı kademesini (`kapi.baslangic`) ve titreyen ışık noktalarını yazar; `v2-gorsel` kademe görsellerini de dönüştürür. Var olan sanat dosyaları değişmedi.
-- **Doğrulama:** @@DOGRULAMA@@
+- **Doğrulama:** typecheck; ilgili 136 test dosyası (ilk turda eski sayı bekleyen ve yeni yazılan 10 test kırıldı, düzeltilip yeniden koşuldu; `birlesik` ile eşitlendikten sonra 39 dosyada 814 test); build, ana parça 495,57 kB / 500; `check:harita` 186/186 (5 ft 92, 3 ft 94), eşitlemeden sonra altı haritada 10/10; `check:ses` 15/15; altı haritada üçer deneme savaşı (`npm run sim:v2 -- 3`): 18/18, takılan ve reddedilen komut yok. Denge ölçülmedi.
 ## DONUSUM-ANIM: dönüşüm ve diriltme animasyonu (2026-12-25; yalnız görünüm, kural, kayıt ve oda protokolü sürümü aynı)
 
 - **Dönüşüm (1,6 sn):** jeton ışıklı silüete döner, eski ve yeni biçimin silüeti gittikçe hızlanarak yer değiştirir, `donusum-flas` bir kez parlar, yeni biçim silüetten çıkar. Boy ve gövde merkezi silüet sürerken eskiden yeniye kayar. Eski hâle dönüş aynı düzenin kısası (0,8 sn). Bütün çizim jetonun kendi görsellerinden; dışarıdan görsel, ses ya da ad alınmadı.
