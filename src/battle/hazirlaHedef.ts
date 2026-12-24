@@ -9,7 +9,9 @@ import type { Spell, SpellMechanics, ZoneSpec } from '../data/types';
 import type { Rng } from '../rules/dice';
 import type { ReactionOption, ReactionRequest } from '../rules/reactionChoice';
 import { isTargetable } from './common';
-import { checkReach, spellHarms, spellReach } from './range';
+import { hedefIster, nisanIster } from './hedefSor';
+import { hedefSorOn } from './hedefSorSurum';
+import { spellHarms } from './range';
 import { mechanicsAt } from './spellVersion';
 import type { BattleEvent, BattleState, Combatant } from './types';
 import { affects, bodyInZone, zoneSpecOf } from './zones';
@@ -21,25 +23,10 @@ export const OLCUM: Rng = Object.assign(() => 0.5, { react: (q: ReactionRequest)
 
 const kendi = (t: Combatant, c: Combatant): boolean => t.side === c.side || !!t.civilian;
 
-const sozu = (sp: Spell): 'stun' | 'kill' | 'heal' | undefined => (sp.mechanics as { powerWord?: 'stun' | 'kill' | 'heal' }).powerWord;
-
 /** Hedefine can veren büyü mü (Cure Wounds, Mass Cure Wounds, Heal, Power Word Heal). */
-export const iyilestiren = (state: BattleState, sp: Spell): boolean => mechanicsAt(state, sp).kind === 'heal' || sozu(sp) === 'heal';
+export const iyilestiren = (state: BattleState, sp: Spell): boolean => mechanicsAt(state, sp).kind === 'heal' || sp.mechanics.powerWord === 'heal';
 /** 0 HP'deki dosta yapılabilen büyü mü: iyileştirme ve Spare the Dying. */
 export const dusendeIsler = (state: BattleState, sp: Spell): boolean => iyilestiren(state, sp) || mechanicsAt(state, sp).revive === 'stabilize';
-/** Hedefsiz yapımı da geçerli sayılan ama hedefsiz boşa giden büyü mü (Power Word Stun, Kill, Heal): hep hedef sorulur. */
-export const hedefIster = (sp: Spell): boolean => !!sozu(sp);
-/**
- * Power Word hedefi geçerli mi: büyünün yapımı menzil, görüş ve can denetlemiyor, burada denetlenir (SRD "one creature you can see
- * within range"). Stun ve Kill büyücünün kendisine sorulmaz (öteki hedefli zararlı büyüler gibi). Başka büyüde hep doğru.
- */
-export function sozHedefi(state: BattleState, c: Combatant, t: Combatant, sp: Spell): boolean {
-  const soz = sozu(sp);
-  if (!soz) return true;
-  if (!isTargetable(t) || t.life === 'dead') return false;
-  if (t.id === c.id) return soz === 'heal';
-  return checkReach(state, c, t.hp > 0 ? t : { ...t, hp: 1 }, { ...spellReach(sp, c), harmless: soz !== 'kill' } as ReturnType<typeof spellReach>).ok;
-}
 /** 0 HP'deki, ölmemiş dost: `dusendeIsler` büyülerin adayı (ölü ya da haritada hedef alınamayan değil). */
 export const dusenDost = (t: Combatant, c: Combatant): boolean => t.hp <= 0 && t.life !== 'dead' && kendi(t, c) && isTargetable(t);
 
@@ -54,7 +41,8 @@ export function zararliBuyu(state: BattleState, sp: Spell): boolean {
   const m: SpellMechanics = mechanicsAt(state, sp);
   // İyileştirme zarı da `damage` alanında: `spellHarms` onu zararlı sayar.
   if (iyilestiren(state, sp)) return false;
-  if (hedefIster(sp)) return true;
+  // 187+: Prismatic Spray ve Reverse Gravity de (186'da hedef sorulmuyordu).
+  if (hedefIster(sp) || (hedefSorOn(state) && nisanIster(sp))) return true;
   return spellHarms(m) || m.kind === 'save' || m.effect?.side === 'enemy' || (m.kind === 'dispel' && !m.curseOnly)
     || (!!sp.area && !!m.save) || (!!m.zone && alanZorlar(m.zone));
 }
@@ -69,6 +57,8 @@ export function kendiTarafaDegen(state: BattleState, c: Combatant, buyu: readonl
     const zincir = i >= buyu.length;
     if (e.type === 'spell_cast' && e.actorId === c.id) { if (e.targetId) ids.add(e.targetId); for (const id of e.area?.targetIds ?? []) ids.add(id); }
     else if ((e.type === 'save_resolved' || e.type === 'attack_resolved') && (zincir || e.actorId === c.id)) ids.add(e.targetId);
+    // 187+: Prismatic Spray ve Reverse Gravity kurtarmayı `map_effect` ile yazar (kurtulan dost da değilen).
+    else if (e.type === 'map_effect' && e.rule === 'spells69' && e.targetId && hedefSorOn(state)) ids.add(e.targetId);
     else if (e.type === 'zone_created' && (zincir || e.zone.casterId === c.id) && !e.zone.cloud) {
       const spec = zoneSpecOf(e.zone);
       if (!spec || spec.healAllies || (spec.difficultFor === 'enemies' && !spec.save && !spec.damage && !spec.conditions)) continue;

@@ -2,10 +2,11 @@
  * Görev DOKUNMA uçtan uca (npm test dışında), telefon dikey (390×844, dokunmatik). 3 ft haritada (Kemik Açıklığı) hazır savaş kayıttan açılır:
  * gövdenin tam ortasına (üç altıgenin birleştiği nokta) gerçek dokunuşla kendi menüsü, düşman hedefi ve dost; hedefin üç
  * altıgeni de boyalı; Fire Bolt boş yere iki dokunuş; geri tuşunun sırası ve ana ekrandan çıkış; kendiliğinden oynayan düşman; baygın
- * karakterin menüsü; sihirbazdan kaydetmeden çıkma sorusu; büyüye bağışık hedefte tepki sorusu. Ekran görüntüsü `--ekran <klasör>`.
+ * karakterin menüsü; sihirbazdan kaydetmeden çıkma sorusu; büyüye bağışık hedefte tepki sorusu; Power Word Stun, Prismatic Spray ve
+ * Reverse Gravity'nin hedef ya da nişan sorması (HEDEF-SOR). Ekran görüntüsü `--ekran <klasör>`.
  *
- * Çalıştırma: `node scripts/dokunma-e2e.mjs [--ekran <klasör>] [--bolum savas|sihirbaz|tepki]` (Vite geliştirme sunucusu kendiliğinden
- * açılır; bölümler birbirinden bağımsızdır, verilmezse üçü de sırayla).
+ * Çalıştırma: `node scripts/dokunma-e2e.mjs [--ekran <klasör>] [--bolum savas|sihirbaz|tepki|soz]` (Vite geliştirme sunucusu kendiliğinden
+ * açılır; bölümler birbirinden bağımsızdır, verilmezse dördü de sırayla).
  */
 import { chromium } from 'playwright';
 import { createServer } from 'vite';
@@ -36,7 +37,7 @@ const cek = async (n) => { if (ekran) { await p.waitForTimeout(350); await p.scr
 
 /** Hazır savaş: sırada Mira (Wizard), yanında Bor, iki kurt; kayda yazılır. `baygin`: Mira 0 HP'de başlar. `bagisik` N: Mira'da Hellish
  * Rebuke var, N. seviye ve altı büyüye bağışık kurt yanında, hep isabet eder ve sıra onda. */
-const kur = (secim) => p.evaluate(async ({ baygin: yatan, bagisik }) => {
+const kur = (secim) => p.evaluate(async ({ baygin: yatan, bagisik, soz }) => {
   const [{ loadMonsters, loadClassData, getMonster }, kurulum, oturum, kayit, zar, ornek] = await Promise.all([import('/src/data/index.ts'), import('/src/app/setup.ts'),
     import('/src/ui/session.ts'), import('/src/app/battleSave.ts'), import('/src/rules/dice.ts'), import('/src/screens/fixtures.ts')]);
   await Promise.all([loadMonsters(), loadClassData()]);
@@ -59,6 +60,13 @@ const kur = (secim) => p.evaluate(async ({ baygin: yatan, bagisik }) => {
       Object.assign(c, { hp: 0, life: 'dying', conditions: ['Unconscious', 'Prone'] });
       localStorage.setItem('rpg-battle-save', JSON.stringify(k));
     }
+    if (soz) {
+      const k = JSON.parse(localStorage.getItem('rpg-battle-save'));
+      const { pc1, foe1 } = k.events.find((e) => e.type === 'battle_started').state.combatants;
+      Object.assign(pc1, { spellNames: soz, spellSlots: [4, 3, 3, 3, 3, 1, 1, 1, 1] });
+      Object.assign(foe1, { hp: 120, maxHp: 120 });
+      localStorage.setItem('rpg-battle-save', JSON.stringify(k));
+    }
     if (bagisik) {
       const k = JSON.parse(localStorage.getItem('rpg-battle-save'));
       const { foe1 } = k.events.find((e) => e.type === 'battle_started').state.combatants;
@@ -68,7 +76,7 @@ const kur = (secim) => p.evaluate(async ({ baygin: yatan, bagisik }) => {
     return null;
   }
   return 'beklenen yaratık ilk sırayı alamadı';
-}, { baygin: false, bagisik: 0, ...secim });
+}, { baygin: false, bagisik: 0, soz: null, ...secim });
 const ac = async (secim = {}) => {
   await p.goto(url);
   const h = await kur(secim);
@@ -254,6 +262,44 @@ try {
     bekle(dug.findIndex((d) => d.odak) === dug.findIndex((d) => !d.kapali), `odak yanlış: ${JSON.stringify(dug)}`);
     await cek(`tepki-bagisik-${bagisik}`);
     adim(`bağışık hedef (≤ ${bagisik}): ${dug.map((d) => `${d.kapali ? '✕ ' : ''}${d.yazi}${d.odak ? ' ◂' : ''}`).join(' | ')}`);
+  }
+
+  // 10) HEDEF-SOR: büyüye dokunmak hiçbir şey harcamaz; hedef (Power Word), yön (Prismatic Spray) ya da nokta (Reverse Gravity) sorulur.
+  const durum = () => p.evaluate(async () => { const { loadBattle } = await import('/src/app/battleSave.ts'); const { combatants: c } = loadBattle().session.state;
+    return { yuva: c.pc1.spellSlots.join(''), kurt: { hp: c.foe1.hp, durum: c.foe1.conditions } }; });
+  for (const [ad, seviye] of bolum('soz') ? [['power-word-stun', 8], ['prismatic-spray', 7], ['reverse-gravity', 7]] : []) {
+    await p.goto(url);
+    await ac({ soz: ['Power Word Stun', 'Prismatic Spray', 'Reverse Gravity'] });
+    await p.evaluate(() => { Math.random = () => 0.3; });
+    if (!(await acikMi())) await p.tap('[data-testid="sheet-handle"]');
+    await p.locator('[data-eylem="spell"]').tap();
+    await p.locator(`[data-seviye="${seviye}"]`).tap();
+    await p.locator(`[data-buyu="${ad}"]`).tap();
+    await p.waitForTimeout(300);
+    bekle(!(await eylemHarcandi()), `${ad}: menüden dokununca hemen yapıldı`);
+    const yap = p.locator('.pt-body .bubble button.cta');
+    if (ad === 'power-word-stun') {
+      await dokun((await govde('foe1')).orta);
+      bekle(/Wolf/.test(await balon()), `${ad}: kurt seçilmedi: ${await balon()}`);
+      await cek(ad);
+      await p.locator('.pt-body .bubble .choice button').first().tap();
+    } else {
+      bekle(await yap.isDisabled(), `${ad}: nişansız yapılabiliyor`);
+      if (ad === 'prismatic-spray') { if (!(await acikMi())) await p.tap('[data-testid="sheet-handle"]'); await p.locator('.pt-body .dir-pad .d1').tap(); }
+      await dokun((await govde('foe1')).orta);
+      if (!(await acikMi())) await p.tap('[data-testid="sheet-handle"]');
+      await cek(ad);
+      bekle(/Wolf/.test(await balon()), `${ad}: önizlemede kurt yok: ${await balon()}`);
+      await yap.tap();
+    }
+    await p.waitForTimeout(600);
+    bekle(await eylemHarcandi(), `${ad}: hedef seçildi ama yapılmadı`);
+    // Kayıt tur sonunda yazılır: ≡ ▸ Kaydet ile şimdi yazılsın.
+    await p.locator('.hud-corner.tl > .hud-btn').tap();
+    await p.getByRole('button', { name: 'Kaydet', exact: true }).tap();
+    const d = await durum();
+    bekle(d.yuva[seviye - 1] === '0' && (ad === 'power-word-stun' ? d.kurt.durum.includes('Stunned') : d.kurt.hp < 120 || d.kurt.durum.length > 0), `${ad}: etki yok ${JSON.stringify(d)}`);
+    adim(`${ad}: menüde harcamadı, hedef sordu; sonuç ${JSON.stringify(d.kurt)}`);
   }
   if (hatalar.length) throw new Error(hatalar[0]);
   console.log('tamam: DOKUNMA');

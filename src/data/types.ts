@@ -486,6 +486,12 @@ export interface SpellMechanics {
   illusionAt?: boolean;
   /** Kuyruk S2: alandan altıgen çıkarılabilir (Plant Growth `cast_spell.excludeHexes`). */
   excludable?: boolean;
+  /** Görev HEDEF-SOR (`src/battle/hedefSor.ts`): `needsTarget` yaratık seçilmeden, `aimHex` yön ya da nokta seçilmeden yapılamaz; `aimArea` nişanın alanı. */
+  needsTarget?: boolean;
+  aimHex?: boolean;
+  aimArea?: NonNullable<Spell['area']>;
+  /** Power Word (Stun, Kill, Heal). */
+  powerWord?: 'stun' | 'kill' | 'heal';
   /** Kuyruk S2: serbest duvar yolu (Wind Wall `cast_spell.targetHexes`). PR-B3: uzunluk ft (`wallPathFt`, okuyan `freeShape.ts` `wallPathOf`); `wallPath` eski 5 ft altıgen. */
   wallPathFt?: number;
   wallPath?: number;

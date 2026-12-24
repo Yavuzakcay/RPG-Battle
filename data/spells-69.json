@@ -1464,7 +1464,13 @@
    "kind": "utility",
    "save": "dex",
    "prismatic": true,
-   "aimHex": true
+   "aimHex": true,
+   "aimArea": {
+    "shape": "cone",
+    "sizeFt": 60,
+    "origin": "self",
+    "targets": "all"
+   }
   },
   "school": "Evocation",
   "srdPage": 154
@@ -1556,7 +1562,13 @@
    "save": "dex",
    "reverseGravity": true,
    "fallFt": 100,
-   "aimHex": true
+   "aimHex": true,
+   "aimArea": {
+    "shape": "sphere",
+    "sizeFt": 50,
+    "origin": "point",
+    "targets": "all"
+   }
   },
   "school": "Transmutation",
   "srdPage": 159
