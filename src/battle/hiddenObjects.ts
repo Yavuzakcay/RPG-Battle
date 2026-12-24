@@ -11,10 +11,9 @@ import { type Offset } from '../rules/hex';
 import { globalRule } from './ruleControl';
 import { skillBonus } from '../rules/skills';
 import { beceriSrdOn } from './beceriSrdSurum';
-import { passiveAt } from './maprules';
+import { passiveAt, zeminOf } from './maprules';
 import { objectAt } from './objectData';
 import { terrainAt } from './movement';
-import { terrainOf } from '../map/terrain';
 import type { BattleEvent, BattleState, Combatant, MapObject } from './types';
 import { adjacentFt, dataHexes, hexesWithin } from '../rules/hexScale';
 import { nesneUzak166 } from './mesafe166';
@@ -70,6 +69,6 @@ export function objectShown(state: Pick<BattleState, 'map' | 'kuralSurumu'>, o: 
 /** Arayüzde gösterilecek zemin adı: bulunmamış gizli nesnenin altıgeninde nesne adı yerine zeminin kendi adı. */
 export function shownTerrainName(state: BattleState, at: Offset): string {
   const ob = objectAt(state, at);
-  if (ob && concealed(state, ob)) return terrainOf(state.map?.tiles[at.row]?.[at.col] ?? '#').name;
+  if (ob && concealed(state, ob)) return zeminOf(state, state.map?.tiles[at.row]?.[at.col] ?? '#').name;
   return terrainAt(state, at).name;
 }

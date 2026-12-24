@@ -297,5 +297,5 @@
    "poligon": [[2410, 905], [2571, 880], [2571, 1100], [2410, 1100]]
   }
  ],
- "not": "Görsel izometrik (köprüler ±33°); düz tepeli altıgenin komşu eksenleri (±30°) bu yöne oturduğu için ızgara görselin tam çerçevesine serilir, düzleştirme gerekmez."
+ "not": "Görsel izometrik (köprüler ±33°); düz tepeli altıgenin komşu eksenleri (±30°) bu yöne oturduğu için ızgara görselin tam çerçevesine serilir, düzleştirme gerekmez. Belirme (`belirme` alanı MALEK-CAGIRMA ile gelince oraya taşınacak; ocak ağızlarının ve erimiş metal oluğunun önü): [[22,6],[25,9],[28,10],[30,9],[32,11]]."
 }

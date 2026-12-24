@@ -109,6 +109,27 @@ export function terrainOf(char: string): TerrainType {
   return t;
 }
 
+/**
+ * Görev MALEK-HARITA-V2: haritanın isteğe bağlı `zeminTuru` kuralı: hasarlı zemin harfinin bu haritadaki adı ve hasar türü
+ * (Yaşayan Laboratuvar: `f` = Asit, acid). Zar ve hareket harfin kendisinden; `tags` arazi × büyü etiketlerini, `color` mini
+ * harita rengini değiştirir. Kuralı olmayan haritada zemin kataloğun aynısıdır.
+ */
+export interface ZeminTuru { terrain: string; name: string; nameEn: string; damageType: string; tags: string[]; color: string }
+const yamalar = new WeakMap<object, TerrainType>();
+/** Kural listesinde bu harfin `zeminTuru` kaydı (yalnız hasarlı zeminde aranır). */
+export function zeminTuru(ch: string, rules: () => readonly { id: string }[]): ZeminTuru | undefined {
+  if (!TERRAIN[ch]?.hazard) return undefined;
+  return rules().find((r) => r.id === 'zeminTuru' && (r as unknown as ZeminTuru).terrain === ch) as unknown as ZeminTuru | undefined;
+}
+/** Harfin bu haritadaki zemini (`zeminTuru` uygulanmış). */
+export function haritaZemini(ch: string, rules: () => readonly { id: string }[]): TerrainType {
+  const t = terrainOf(ch), r = zeminTuru(ch, rules);
+  if (!r) return t;
+  let y = yamalar.get(r);
+  if (!y) yamalar.set(r, y = { ...t, name: r.name, hazard: { ...t.hazard!, damageType: r.damageType } });
+  return y;
+}
+
 /** Yürüyerek durulabilir mi (engel ve lav değil). */
 export const isStandable = (t: TerrainType): boolean => t.movement !== 'blocked' && t.movement !== 'deadly';
 

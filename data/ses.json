@@ -50,6 +50,21 @@
     "malek-kara": {
       "gunduz": { "ambient": ["ortam-dungeon-a", "ortam-dungeon-b"], "music": "gece" }
     },
+    "malek-azurit": {
+      "gunduz": { "ambient": ["ortam-ada-firtinali-a", "ortam-ada-firtinali-b"], "music": "gece" }
+    },
+    "malek-yesim": {
+      "gunduz": { "ambient": ["ortam-bataklik-a", "ortam-bataklik-b"], "music": "gece" }
+    },
+    "malek-altin": {
+      "gunduz": { "ambient": ["ortam-dungeon-a", "ortam-dungeon-b"], "music": "gece" }
+    },
+    "malek-ak": {
+      "gunduz": { "ambient": ["ortam-dag-kis-a", "ortam-dag-kis-b"], "music": "gece" }
+    },
+    "malek-mor": {
+      "gunduz": { "ambient": ["ortam-dungeon-a", "ortam-dungeon-b"], "music": "gece" }
+    },
     "kale-taht-salonu": {
       "ic-mekan": { "ambient": ["ortam-dungeon-a", "ortam-dungeon-b"], "music": "gece" }
     },

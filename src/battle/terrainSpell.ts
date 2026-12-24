@@ -10,6 +10,7 @@ import tagData from '../../data/zemin-etiketleri.json';
 import table from '../../data/arazi-buyu-etkileri.json';
 import { hexKey, neighbors, type Offset } from '../rules/hex';
 import { globalRule } from './ruleControl';
+import { zeminTuruOf } from './maprules';
 import { surfaceEvent } from './surfaces';
 import type { BattleEvent, BattleState, SpellZone, SurfaceKind } from './types';
 import { ayak169 } from './govde169';
@@ -21,8 +22,8 @@ export const TERRAIN_VERSION = 33;
 
 /** Altıgenin zemin harfi (haritada yoksa boş). */
 const charAt = (s: BattleState, h: Offset): string => s.map?.tiles[h.row]?.[h.col] ?? '';
-/** Altıgenin arazi etiketleri (zemin türünden). */
-export const terrainTags = (s: BattleState, h: Offset): string[] => TAGS[charAt(s, h)] ?? [];
+/** Altıgenin arazi etiketleri (zemin türünden; haritanın `zeminTuru` kuralı varsa onunkiler: asit sıcak değil). */
+export const terrainTags = (s: BattleState, h: Offset): string[] => zeminTuruOf(s, charAt(s, h))?.tags ?? TAGS[charAt(s, h)] ?? [];
 /** Zemin harfinin etiketleri (bilgi kartı). */
 export const tagsOfChar = (ch: string): string[] => TAGS[ch] ?? [];
 
