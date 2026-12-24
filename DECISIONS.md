@@ -14,7 +14,10 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
   satırı düşer. Moral ödülü, vicdan ve savrulma işlemez; eşik kovaları yeniden kurulur, sonraki olay bu geçişten ödül doğurmaz. Arınmış karakterde erdem eksenleri 0'ın altına inmez.
 - **Game Master** oda kopyasını sihirbazda ve panelde her zaman düzenler. Başka odanın üyesi olan karakter, o odanın kaydı olmayan cihazın Game Master panelinde kilitli.
 - **Kopya olarak içe aktarılan** (yeni kimlikli) karakter üye değildir.
-- **Bilinen sınır:** karakterde tek üyelik durur; oyuncu karakteri ikinci bir odaya gönderirse kilit o odaya geçer, ilk odaya dönünce yeniden kilitlenir.
+- **Birden çok oda** (kullanıcı kararı, 2026-12-24): karakterde oda üyelikleri listesi durur. Herhangi birine üyeyken Alignment kilitli, kilitli ekran bütün odaları yazar. "Odadan at" yalnız o odanın üyeliğini siler;
+  liste boşalınca kilit açılır, oyuncunun kendi açtığı odadan atılması ilk odanın kilidini açmaz. Eski tek üyelik kaydı listeye döner. Oda kopyasında yalnız o odanın üyeliği bulunur.
+- **Odanın kendi değeri:** Game Master'ın üyelik listesi karakterin o odadaki son Alignment'ını tutar. Oyuncu kendi odasında Game Master olarak değeri değiştirse de ilk odaya dönünce (oda kapanıp açılmış, karakter geri
+  çekilmiş olsa da) o odanın değeri geçerli. Oyuncunun cihazında son bağlandığı odanın değeri görünür.
 - Test güncellemesi: `hizalanmaSerbest.test.tsx` "kayıtlı karakterde kaydırıcı yok" bekliyordu; istenen davranış tersi.
 
 ## MAHSER-YOL-A doğrulama turu: 16 kadro 174'te yeniden ölçüldü (2026-12-24; yalnız ayar ve ölçüm, kural ve kayıt sürümü aynı)
