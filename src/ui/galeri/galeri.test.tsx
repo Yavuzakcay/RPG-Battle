@@ -33,7 +33,8 @@ describe('görsel galerisi', () => {
     // MAHSER-YOL-A: pilotta iblis-hodbin ve melek-cesaret (68 → 66, #205), PR3b'de kalan yedi iblis (66 → 59, #221), melek PR'ında yedi melek (59 → 52) kâğıt boss jetonu oldu
     // KESIM-MELEK-NUR: + 7 melek, 4 Cuggul light, 2 Dragonborn ara formu; KESIM-MELEK-NUR-2: + Cömertlik, Cebin, armadillo
     // CUGGUL-KAYIT: 36 Cuggul görseli kayda bağlandı (52 → 16)
-    expect(tabRecords('bagsiz')).toHaveLength(16);
+    // KUL-KESIM: + 6 Çekirdek Kulu jetonu (MALEK-CAGIRMA bağlayınca düşecek)
+    expect(tabRecords('bagsiz')).toHaveLength(22);
     expect(tabRecords('altsinif')).toHaveLength(121); // KANCA-122 B3: + Dalgıç (sınıfın taban jetonu)
     expect(tabRecords('nesne').length).toBeGreaterThan(30);
   });

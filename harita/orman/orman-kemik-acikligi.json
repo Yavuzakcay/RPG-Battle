@@ -262,5 +262,11 @@
  ],
  "notes": {
   "tasarim": "Kuyruk 23: ortada iki büyük koyu ağaç geçilmez (a; gövde ve tepe çekirdeği), çalılar zorlu (g), kemikler ve kafatasları dekor, devrik kütük örtü (k), çadır geçilmez (taban). Parti batıdaki kemik yığınının yanında; ölümsüzler ve orman canavarı doğuda. Gece: yalnızca çadırın feneri."
+ },
+ "oneriHedef": {
+  "ad": {"tr": "Ölüler kalkarken dayan", "en": "Hold as the dead rise"},
+  "list": [
+   {"id": "dayan", "kind": "survive", "rounds": 6}
+  ]
  }
 }

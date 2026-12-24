@@ -8,6 +8,30 @@ import { trAciklama } from '../data';
 const OBJ_TR: Record<string, string> = { oilBarrel: 'yağ fıçısı', powderKeg: 'barut fıçısı', chest: 'sandık', table: 'masa', door: 'kapı', brazier: 'mangal' };
 
 export const TR_EXTRA = {
+  /** Görev AKIN: savaş zinciri ekranı. Ana menü satırları `home`'da. */
+  akin: {
+    title: 'Akın', intro: 'Art arda savaşlar, sonunda boss. Can, büyü hakkı ve ölüm savaştan savaşa taşınır.',
+    party: 'Parti', mine: 'Karakterlerim', ready: 'Hazır parti', readyNote: 'Koşu sonunda eşya yalnız kendi karakterlerine verilir; hazır partiyle verilmez.',
+    noMine: 'Aktif karakterin yok: hazır partiyle oynarsın.', level: 'Seviye', count: (n: number, max: number) => `${n}/${max}`,
+    difficulty: 'Zorluk', length: 'Uzunluk', battles: (n: number) => `${n} savaş`,
+    rules: (kisa: number, uzun: number) => `Koşu boyunca ${kisa} kısa, ${uzun} uzun dinlenme. Karakterlerinin dinlenmiş kopyası oynar: buradaki ölüm ve kayıp asıl karaktere yazılmaz.`,
+    best: (n: number, all: number) => `En iyi: ${n}/${all}`, noBest: 'Henüz oynanmadı', bestTitle: 'En iyi dereceler (bu cihazda)',
+    start: 'Başla', pickOne: 'En az bir karakter seç.', broken: 'Koşu kaydı açılamadı.', clear: 'Kaydı sil',
+    track: 'Koşunun savaşları', stop: (n: number, all: number) => `${n}/${all}. savaş`, boss: 'Boss',
+    fight: 'Savaşa başla', back: 'Savaşa dön', next: 'Sonraki savaş', nextBoss: 'Boss savaşı', prizeFirst: 'Önce ödülünü seç.',
+    won: (n: number) => `${n}. savaş kazanıldı`, prizes: 'Bir ödül seç', prizeKind: { esya: 'Eşya', iksir: 'İksir', kisa: 'Dinlenme', diriltme: 'Diriltme' },
+    prizeRest: 'Ek kısa dinlenme', prizeRestDesc: 'Koşuda bir kısa dinlenme hakkı daha.', prizeRevive: 'Diriltme', prizeReviveDesc: 'Seçtiğin ölü 1 HP ile döner.',
+    toWhom: 'Kime?', reviveWho: 'Kim dönsün?', take: 'Al',
+    partyTitle: 'Parti', dead: 'ölü', down: 'baygın', hp: (n: number, max: number) => `${n}/${max} HP`, slots: (s: string) => `Büyü hakkı ${s}`, pact: (n: number) => `Pact ${n}`,
+    drink: (ad: string) => `${ad} iç`, revive: (caster: string, spell: string, slot: number) => `${caster}: ${spell} ile dirilt (${slot}. seviye hak)`,
+    shortRest: (n: number) => `Kısa dinlen (${n} hak)`, longRest: (n: number) => `Uzun dinlen (${n} hak)`,
+    abandon: 'Koşuyu bırak', abandonAsk: 'Koşu bitsin mi? Eşya kazanılmaz.', abandonYes: 'Evet, bırak',
+    complete: 'Akın tamamlandı!', fallen: 'Parti düştü', result: (n: number, all: number) => `${n}/${all} savaş kazanıldı`, record: 'Yeni en iyi derece',
+    die: (ad: string) => `Yeni zar açıldı: ${ad}`,
+    keep: 'Bir eşyayı karakterine ver', keepNote: 'Yalnız biri kalır; seçmeden yeni koşu başlatırsan hepsi gider.', keepNone: 'Bu eşyayı alabilecek karakterin yok.',
+    keepRoom: 'Bir odanın üyesi olan karaktere eşya yazılmaz.', kept: (kim: string, ad: string) => `${kim}, ${ad} eşyasını aldı.`,
+    again: 'Yeni koşu',
+  },
   // TEMIZLIK-DND F2: ana parçadan taşındı (ilk çizimden önce `loadTrExtra` ile yüklenir; davranış aynı).
   builder: {
     editing: (name: string) => `${name} düzenleniyor`, newTitle: 'Yeni karakter',
@@ -283,6 +307,7 @@ export const TR_EXTRA = {
   /** Görev SD4: oluşturucu sorun metinleri (`characterIssues` ve yardımcıları; eskiden kural modüllerinde gömülü Türkçe). */
   // TEMIZLIK-DND F2: ana parçadan taşındı (ilk çizimden önce `loadTrExtra` ile yüklenir; davranış aynı).
   gm: {
+    oneriHedef: { label: 'Bu haritanın hedefi', off: 'Kapalıyken hedef bütün düşmanları yenmek.', on: 'Bütün düşmanlar yenilirse savaş yine kazanılır. Yeniden dokununca kalkar.' },
     /** Görev K13B: ev kuralları listesi (kurulum). */
     mapRules: {
       title: (on: number, n: number) => `Harita mekanikleri (${on}/${n} açık)`,
@@ -523,11 +548,13 @@ export const TR_EXTRA = {
     language: 'Dil', sound: 'Ses', effects: 'Büyü ve yüzey animasyonu', effectsHelp: 'Haritadaki yüzey ve alan efektleri hareket eder.', mapFx: 'Hava ve ortam efektleri',
     mapFxHelp: 'Yağmur, kar, sis gibi harita efektleri ve jetondaki durum efektleri.',
     // Görev ARAYUZ-SADE-6: gruplar ve Ayarlar'a eklenen tema/zar satırları (saklama anahtarları aynı).
+    ilkSavas: 'İlk savaş', ilkSavasHelp: 'Yaklaşık 3 dakikalık eğitim savaşı; kayıtlı savaşına ve karakterlerine dokunmaz.', ilkSavasAc: 'Başlat',
     groupGeneral: 'Genel', groupAnim: 'Animasyon', groupBattle: 'Savaş ekranı', groupBattleHelp: 'Tepkiler, önizleme, simgeler, savaş sonu videosu ve Keşif Defteri.',
     groupOther: 'Diğer ekranlar', groupOtherHelp: 'Dungeondex, Serüven ve şehir ekranları.',
     theme: 'Tema', themeAuto: 'Otomatik', themeLight: 'Açık', themeDark: 'Koyu', diceAnim: 'Zar animasyonu', diceAnimHelp: 'Atılan zarların gösterimi; Hızlı her zaman 2D.',
     devHelp: 'Test ve geliştirme araçları, deneysel özellikler.', journey: 'Yolculuk (deneme)', journeyHelp: 'Ana menüye deneme girişi ekler.',
     on: 'Açık', off: 'Kapalı',
+    titresim: 'Titreşim', titresimHelp: 'Kritik vuruşta, kahraman düşünce ve zaferde telefon kısa titrer.',
     video: 'Savaş sonu videosu', videoHelp: 'Savaş bitince kısa bir video oynar.',
     bossIntro: 'Boss giriş kartı', bossIntroHelp: 'Boss savaşı açılırken haritadan önce bossun görseli ve adı gösterilir (dokununca geçer).',
     preview: 'Hamle önizlemesi', previewHelp: 'Hedef seçince sonucu önceden gösterir.', detail: 'Ayrıntı', short: 'Kısa', full: 'Tam',
@@ -1117,6 +1144,8 @@ export const TR_EXTRA = {
     itemPicked: (who: string): string => `${who} yerdeki eşyayı aldı.`,
     zoneSpotted: (who: string): string => `${who} gizli alanı fark etti.`,
     retreated: (who: string, what: string): string => `${who} haritadan ayrıldı (${what}).`,
+    surrendered: (who: string): string => `${who} teslim oldu ve savaştan çıktı.`,
+    surrenderFate: { bagisla: 'Teslim olanlar bağışlandı.', esir: 'Teslim olanlar esir alındı.', oldur: 'Teslim olanlar öldürüldü.' },
     possessed: (host: string, by: string): string => `${by}, ${host} bedenini ele geçirdi: ${host} Incapacitated, beden ${by} yönetiminde.`,
     possessionEnded: (host: string, by: string, reason: string): string => `${by} ${host} bedeninden çıktı (${({ hp0: 'beden 0 HP', leave: 'bıraktı', dispel: 'Break Enchantment', gone: 'bağ koptu', gm: 'Game Master' } as Record<string, string>)[reason] ?? reason}); ${host} ona bu savaş boyunca bağışık.`,
     possessionResisted: (host: string, by: string): string => `${host} ${by} ele geçirmesine direndi; bu savaş boyunca bağışık.`,
@@ -1155,6 +1184,19 @@ export const TR_EXTRA = {
     grappleEscape: (a: string, skill: string, d20: string, total: number, dc: number, ok: boolean) => `${a} kaçmaya çalıştı: ${skill} zar ${d20}, toplam ${total} / DC ${dc}: ${ok ? 'kurtuldu' : 'kurtulamadı'}.`,
   },
   battle: {
+    /** Görev ILK-SAVAS: eğitim şeridi (adım başına tek cümle). */
+    egitim: {
+      atla: 'Atla', bitir: 'Bitir', tekrar: 'Yeniden dene', ilerleme: (n: number, top: number) => `Adım ${n}/${top}`,
+      ipucu: {
+        yuru: 'Yürü: parlayan altıgene dokun.', yaklas: 'Düşman uzakta: parlayan altıgene dokunup yanına git.', menu: 'Eylemlerini aç: parlayan yere dokun.',
+        saldirDugme: 'Saldır düğmesine dokun.', hedef: 'Hedefini seç: parlayan düşmana dokun.', vur: 'Vur düğmesine bas; zarı oyun atar.',
+        bitir: 'Hazırsın: Turu bitir düğmesine dokun.', hakBitti: 'Bu tur yapacak bir şey kalmadı: turu bitir.',
+        buyuDugme: 'Sıra büyüde: Büyü düğmesine dokun.', buyuSec: 'Parlayan büyüyü seç: Sacred Flame düşmanı ışıkla yakar.', buyuHedef: 'Büyünün hedefini seç: parlayan düşmana dokun.', buyuYap: 'Büyüyü yap.',
+        bonusDugme: 'Hızlı eylem (Bonus Action) ayrı bir haktır: Büyü menüsünü yeniden aç.', bonusSec: 'Healing Word hızlı eylemdir: parlayan yere dokun.', bonusHedef: 'Yaralısın: kendi jetonuna dokun ve iyileş.',
+        vazgec: 'Bunu şimdilik kapat: parlayan düğmeye dokun.', dusman: 'Düşmanların sırası: ne yaptıklarını izle.', serbest: 'Gerisi sende: kalan düşmanları yen.',
+        kazandin: 'İlk savaşını kazandın! Sırada kendi karakterin var.', kaybettin: 'Bu kez olmadı; yeniden deneyebilirsin.',
+      },
+    },
     /** Görev OYUNCU-HEDEF-DOST: karşı taraf hedefi onayı (ikinci dokunuş). */
     crossConfirm: { ally: 'Dost hedef: devam? Onaylamak için yeniden dokun.', foe: 'Düşman hedef: devam? Onaylamak için yeniden dokun.' },
     wake: {
@@ -1405,8 +1447,19 @@ export const TR_EXTRA = {
     summary: { party: 'Parti kazandı!', enemies: 'Düşmanlar kazandı.', rounds: (n: number) => `${n}. turda bitti`,
       civilians: (saved: number, dead: number) => `Masumlar: ${saved} kurtarıldı, ${dead} öldü`,
       cols: ['Savaşçı', 'Verdiği', 'Aldığı', 'İyileştirdiği', 'Düşürdüğü', 'Son HP'], civilian: ' (masum)',
-      status: { ayakta: '', 'düştü': 'düştü', 'öldü': 'öldü' } as Record<string, string> },
-    enemyPlay: 'Düşmanı oynat', log: (open: boolean): string => (open ? 'Günlüğü kapat' : 'Günlük'),
+      status: { ayakta: '', 'düştü': 'düştü', 'öldü': 'öldü', teslim: 'teslim oldu' } as Record<string, string> },
+    enemyPlay: 'Düşmanı oynat', enemyThinking: 'Düşman düşünüyor…', log: (open: boolean): string => (open ? 'Günlüğü kapat' : 'Günlük'),
+    savasSonu: {
+      label: 'Öne çıkanlar', title: { kurtaran: 'Son anda kurtaran', vurus: 'En büyük vuruş', deviren: 'En çok deviren', iyilestiren: 'En çok iyileştiren', goguslenen: 'En çok hasarı göğüsleyen' },
+      kurtaran: (who: string, fails: number) => (fails >= 3 ? `${who} ölümden döndü` : fails > 0 ? `${who}, ${fails} başarısız ölüm kurtarmasıyla` : `${who} yeniden ayakta`),
+      vurus: (n: number, who: string, crit: boolean) => `${who}: ${n} hasar${crit ? ' (kritik)' : ''}`, deviren: (n: number) => `${n} düşman`, iyilestiren: (n: number) => `${n} HP`, goguslenen: (n: number) => `${n} hasar aldı, ayakta kaldı`,
+    },
+    teslim: {
+      button: 'Teslim oldu', all: (n: number) => `Kalan düşmanların hepsi (${n})`, title: (who: string) => `${who} teslim olsun mu?`, titleAll: (n: number) => `Kalan ${n} düşman teslim olsun mu?`,
+      text: 'Savaştan çıkar ve yenilmiş sayılır (XP verir). Büyüleri ve konsantrasyonu biter. Geri alınamaz.', go: 'Teslim oldu',
+      ask: (n: number) => `Teslim olan ${n} düşmana ne olacak?`, askNote: 'Seçim partinin Alignment’ına (Mercy) işlenir.', chosen: 'Teslim olanlar:',
+      choices: { bagisla: 'Bağışla', esir: 'Esir al', oldur: 'Öldür' }, done: { bagisla: 'bağışlandı', esir: 'esir alındı', oldur: 'öldürüldü' },
+    },
     wakeDialog: { label: 'Ejderhayı uyandır', title: 'Ejderha uyandırılsın mı?', text: (name: string) => `${name} hemen uyanır; günlüğe "Game Master ejderhayı uyandırdı" yazılır.`, go: 'Uyandır' },
     boss: { title: 'Boss', legendary: (name: string, left: number, max: number, acts: string) => `${name}: efsanevi eylem ${left}/${max} (${acts}); başkasının turundan sonra, kendi turunda yenilenir`, lair: 'İn olayı: her tur başında lav püskürmesi (DEX save, bir tur alev)', resistance: (n: number) => `Legendary Resistance ${n} kaldı (başarısız save'i başarıya çevirir; turları arasında bir kez)` },
     civPicker: (name: string) => `${name} görünümü`, portrait: 'Telefonu yatay çevirin.', unavailable: 'Şu an kullanılamaz',

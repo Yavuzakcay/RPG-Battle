@@ -6,13 +6,15 @@
  */
 import alarmData from '../../data/alarm.json';
 import { hexKey, type Offset } from '../rules/hex';
+import { teslimOldu } from './teslimSurum';
 import type { BattleEvent, BattleState, Combatant, Goal, GoalFail, GoalStatus, Goals } from './types';
 
 // Görev TEMIZLIK-DND B (137): kılık değiştirmiş düşman (Eski Dost, `sahteDost`) hedeflerde asıl tarafında sayılır.
 const sideOf = (c: Combatant) => (c.allegiance && c.effects?.some((e) => e.sahteDost) ? c.allegiance.side : c.side);
 const fighters = (s: BattleState, side: 'party' | 'enemies') =>
   Object.values(s.combatants).filter((c) => sideOf(c) === side && !c.civilian && !c.summon);
-const up = (c: Combatant) => c.hp > 0 || !!c.regenPending;
+// Görev TESLIM: teslim olan yenilmiş sayılır.
+const up = (c: Combatant) => (c.hp > 0 || !!c.regenPending) && !teslimOldu(c);
 const objOf = (s: BattleState, id: string | undefined) => (id ? s.map?.objects?.find((o) => o.id === id) : undefined);
 const onAny = (c: Combatant, hexes: Offset[] | undefined) => !!c.pos && !!hexes?.some((h) => hexKey(h) === hexKey(c.pos as Offset));
 

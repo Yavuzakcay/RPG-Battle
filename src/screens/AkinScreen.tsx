@@ -1,0 +1,356 @@
+/**
+ * Görev AKIN: Game Master'sız savaş zinciri (tembel parça). Kurulum tek dokunuş (parti, zorluk ve uzunluk seçili gelir), savaş
+ * arası (ödül, dinlenme, iksir, diriltme) ve sonuç. Kurallar yolculuk motorunda (`journey/engine.ts` koşu kipi), koşu akışı
+ * `app/akinKosu.ts`; koşu karakterlerin kopyasıyla oynanır.
+ */
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { autoShortRestDice, currentStop, isFinalStop, longRestBlock, shortRestsLeft } from '../journey/engine';
+import { AKIN_UZUNLUKLAR, AKIN_ZORLUKLAR, type AkinUzunluk, type AkinZorluk } from '../journey/akin';
+import { diriltenler, kosuUzunKalan } from '../journey/kosu';
+import type { JourneyCommand, JourneyMember, JourneyPrize, JourneyState } from '../journey/types';
+import { akinBaslat, akinOturumu } from '../app/akinBattle';
+import { HAZIR_SEVIYELER, HAZIR_VARSAYILAN, hazirParti } from '../app/akinHazir';
+import { akinDereceleri, dereceAnahtari } from '../app/akinKayit';
+import { akinKomut, esyaAdaylari, esyaVer, kazanilanEsyalar, kosuKarakterleri, savasSonu } from '../app/akinKosu';
+import { alabilenler, iksirAlabilenler } from '../app/akinOdul';
+import { clearAkin, clearAkinSavas, kazanilan, loadAkin, loadAkinSavas, saveAkin, saveAkinSavas, type AkinKayit } from '../app/akinSave';
+import { themeLabel } from '../app/diceUnlock';
+import { MAX_PARTY } from '../app/limits';
+import { sheetAvatar } from '../battle/avatar';
+import { items, type Item } from '../data';
+import akin from '../../data/akin.json';
+import { getLang, t } from '../i18n';
+import { getMap } from '../map/maps';
+import type { SavedCharacter } from '../rules/builder';
+import { fullStatus } from '../rules/characterRest';
+import { aktifMi } from '../rules/kadro';
+import { uyelikleriOf } from '../rules/odaUyeligi';
+import { AvatarBadge } from '../ui/Avatar';
+import { sheetClassLevel } from '../ui/classLabel';
+import { itemSummary } from '../ui/equipmentText';
+import { describeTr } from '../ui/trDesc';
+import { IconCrown, IconOnslaught } from '../ui/icons';
+import type { Session } from '../ui/session';
+import './akin.css';
+
+const BASE = import.meta.env.BASE_URL;
+const yeniTohum = () => Math.floor(Math.random() * 0x7fffffff);
+
+export function AkinScreen(props: {
+  characters: SavedCharacter[]; onBack: () => void; onBattle: (s: Session, restored: boolean) => void; onUpdateCharacters: (list: SavedCharacter[]) => void;
+  /** Savaş ekranından dönen oturum (kayıt yazılamadıysa da kaybolmasın). */
+  donen?: Session | null;
+}) {
+  const A = t().akin;
+  const [ilk] = useState(loadAkin);
+  const [bozuk, setBozuk] = useState(ilk === 'bozuk');
+  const [kayit, setKayit] = useState<AkinKayit | null>(ilk === 'bozuk' ? null : ilk);
+  const [error, setError] = useState<string | null>(null);
+  const savas = useRef<Session | null>(props.donen ?? null);
+  const yaz = (k: AkinKayit) => { saveAkin(k); setKayit(k); setError(null); };
+
+  // Durağın savaşı: ekrandan dönen ya da kayıttaki. Bitmişse koşuya bir kez işlenir (durak bitince yeniden işlenmez).
+  useEffect(() => {
+    if (!kayit || kayit.ek.savas !== kayit.state.stop) return;
+    const s = savas.current ?? loadAkinSavas();
+    savas.current = s;
+    if (s?.state.status !== 'finished') return;
+    const k = savasSonu(kayit, s.state, Math.random);
+    savas.current = null;
+    clearAkinSavas();
+    yaz(k);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const run = (cmd: JourneyCommand): AkinKayit | null => {
+    const r = akinKomut(kayit, cmd, Math.random);
+    if (!r.ok) { setError(r.error); return null; }
+    yaz(r.kayit);
+    return r.kayit;
+  };
+  /** Durağın savaşını açar; süren savaş varsa ona döner. */
+  const savasa = (k: AkinKayit) => {
+    const suren = k.ek.savas === k.state.stop ? savas.current ?? loadAkinSavas() : null;
+    const s = suren ?? akinOturumu(k.state);
+    if (!s) return;
+    if (!suren) { saveAkinSavas(s); yaz({ ...k, ek: { ...k.ek, savas: k.state.stop } }); }
+    props.onBattle(s, !!suren);
+  };
+  const sifirla = () => { clearAkin(); savas.current = null; setKayit(null); setBozuk(false); setError(null); };
+
+  return (
+    <div className="menu-screen">
+      <main className="app akin">
+        <header><h1>{A.title}</h1><button type="button" className="ghost" onClick={props.onBack}>{t().common.home}</button></header>
+        {bozuk ? (
+          <section className="panel akin-son"><p role="alert">{A.broken}</p><button type="button" onClick={sifirla}>{A.clear}</button></section>
+        ) : !kayit ? (
+          <Kurulum characters={props.characters.filter(aktifMi)} onStart={(party, zorluk, uzunluk, hazir) => {
+            const r = akinKomut(null, akinBaslat(party, zorluk, uzunluk, yeniTohum()), Math.random, hazir ? { hazir: true } : {});
+            if (r.ok) savasa(r.kayit); else setError(r.error);
+          }} />
+        ) : kayit.state.result ? (
+          <Sonuc kayit={kayit} characters={props.characters} onAgain={sifirla} onBack={props.onBack} onGive={(itemId, karakterId) => {
+            const r = esyaVer(kayit, props.characters, itemId, karakterId);
+            if (r) { yaz(r.kayit); props.onUpdateCharacters(r.characters); }
+          }} />
+        ) : (
+          <Ara kayit={kayit} run={run} onFight={savasa} onAbandon={sifirla} />
+        )}
+        {error && <p className="error" role="alert">{error}</p>}
+      </main>
+    </div>
+  );
+}
+
+// ------------------------------------------------------------------ kurulum
+function Kurulum(props: { characters: SavedCharacter[]; onStart: (party: SavedCharacter[], zorluk: AkinZorluk, uzunluk: AkinUzunluk, hazir: boolean) => void }) {
+  const A = t().akin;
+  const H = t().home;
+  const [hazir, setHazir] = useState(props.characters.length === 0);
+  const [secili, setSecili] = useState<string[]>(() => props.characters.slice(0, MAX_PARTY).map((c) => c.id));
+  const [seviye, setSeviye] = useState(HAZIR_VARSAYILAN);
+  const [zorluk, setZorluk] = useState<AkinZorluk>('normal');
+  const [uzunluk, setUzunluk] = useState<AkinUzunluk>(5);
+  const [hazirlar] = useState(() => new Map<number, SavedCharacter[]>());
+  const hazirlik = (lv: number) => { const l = hazirlar.get(lv) ?? hazirParti(lv); hazirlar.set(lv, l); return l; };
+  const party = hazir ? hazirlik(seviye) : props.characters.filter((c) => secili.includes(c.id));
+  const dereceler = akinDereceleri();
+  const derece = dereceler[dereceAnahtari(zorluk, uzunluk)] ?? 0;
+  return (
+    <section className="panel akin-kurulum">
+      <p className="akin-giris">{A.intro}</p>
+      <div className="akin-satir">
+        <h2>{A.party}{!hazir && <small> {A.count(party.length, MAX_PARTY)}</small>}</h2>
+        {props.characters.length > 0 && (
+          <Secim label={A.party} value={hazir} options={[[false, A.mine], [true, A.ready]]} onPick={setHazir} />
+        )}
+      </div>
+      {props.characters.length === 0 && <p className="mute">{A.noMine}</p>}
+      {hazir && <Secim label={A.level} value={seviye} options={HAZIR_SEVIYELER.map((n) => [n, String(n)])} onPick={setSeviye} show />}
+      <div className="akin-kadro">
+        {(hazir ? party : props.characters).map((c) => {
+          const on = hazir || secili.includes(c.id);
+          return (
+            <button key={c.id} type="button" className={`akin-uye${on ? ' on' : ''}`} aria-pressed={on} disabled={hazir}
+              onClick={() => setSecili((l) => (l.includes(c.id) ? l.filter((x) => x !== c.id) : l.length < MAX_PARTY ? [...l, c.id] : l))}>
+              <AvatarBadge avatar={sheetAvatar(c.sheet)} size={44} />
+              <span><strong>{c.sheet.name || t().common.unnamed}</strong><small>{sheetClassLevel(c.sheet)}</small></span>
+            </button>
+          );
+        })}
+      </div>
+      {hazir && props.characters.length > 0 && <p className="mute">{A.readyNote}</p>}
+      <Secim label={A.difficulty} value={zorluk} options={AKIN_ZORLUKLAR.map((z) => [z, H.akinDiff[z] ?? z])} onPick={setZorluk} show />
+      <Secim label={A.length} value={uzunluk} options={AKIN_UZUNLUKLAR.map((n) => [n, A.battles(n)])} onPick={setUzunluk} show />
+      <button type="button" className="akin-ana" data-testid="akin-basla" disabled={party.length === 0} onClick={() => props.onStart(party, zorluk, uzunluk, hazir)}>
+        <IconOnslaught size={24} /><span>{A.start}</span>
+      </button>
+      <p className="akin-derece">{party.length === 0 ? A.pickOne : derece ? A.best(derece, uzunluk) : A.noBest}</p>
+      <p className="mute">{A.rules(akin.dinlenme.kisa, akin.dinlenme.uzun)}</p>
+    </section>
+  );
+}
+
+function Secim<T extends string | number | boolean>(props: { label: string; value: T; options: (readonly [T, string])[]; onPick: (v: T) => void; show?: boolean }) {
+  return (
+    <div className="akin-secim">
+      {props.show && <span className="akin-etiket">{props.label}</span>}
+      <div className="akin-seg" role="radiogroup" aria-label={props.label}>
+        {props.options.map(([v, ad]) => <button key={String(v)} type="button" role="radio" aria-checked={props.value === v} className={props.value === v ? 'on' : ''} onClick={() => props.onPick(v)}>{ad}</button>)}
+      </div>
+    </div>
+  );
+}
+
+// ------------------------------------------------------------------ savaş arası
+function Yol({ j }: { j: JourneyState }) {
+  const A = t().akin;
+  const n = kazanilan(j);
+  return (
+    <ol className="akin-yol" aria-label={A.track}>
+      {j.route.stops.map((s, i) => {
+        const durum = i < n ? 'gecti' : i === j.stop && j.result === 'lost' ? 'dustu' : i === n && !j.result ? 'simdi' : '';
+        return <li key={s.id} className={`${durum}${s.boss ? ' boss' : ''}`} aria-current={durum === 'simdi' ? 'step' : undefined} aria-label={`${A.stop(i + 1, j.route.stops.length)}${s.boss ? `, ${A.boss}` : ''}`}>{s.boss ? <IconCrown size={18} /> : i + 1}</li>;
+      })}
+    </ol>
+  );
+}
+
+const haritaAdi = (mapId?: string): string => { try { return mapId ? getMap(mapId).name : ''; } catch { return ''; } };
+
+function Ara(props: { kayit: AkinKayit; run: (c: JourneyCommand) => AkinKayit | null; onFight: (k: AkinKayit) => void; onAbandon: () => void }) {
+  const A = t().akin;
+  const j = props.kayit.state;
+  const [birak, setBirak] = useState(false);
+  const stop = currentStop(j);
+  const all = j.route.stops.length;
+  const oduller = j.kosu?.oduller ?? [];
+  const sonraki = j.route.stops[j.stop + 1];
+  return (
+    <>
+      <section className="panel akin-durum">
+        <Yol j={j} />
+        {j.stopDone ? <h2>{A.won(j.stop + 1)}</h2> : <h2>{A.stop(j.stop + 1, all)}{stop?.boss ? ` · ${A.boss}` : ''}<small> {haritaAdi(stop?.harita?.mapId)}</small></h2>}
+        {!j.stopDone && (
+          <button type="button" className="akin-ana" data-testid="akin-savas" onClick={() => props.onFight(props.kayit)}>
+            <IconOnslaught size={24} /><span>{props.kayit.ek.savas === j.stop ? A.back : A.fight}</span>
+          </button>
+        )}
+      </section>
+      {j.stopDone && oduller.length > 0 && <Oduller key={j.stop} j={j} oduller={oduller} onPick={(index, memberId) => props.run({ type: 'pick_prize', index, ...(memberId ? { memberId } : {}) })} />}
+      <section className="panel">
+        <h2>{A.partyTitle}</h2>
+        <div className="akin-parti">{j.party.map((m) => <Uye key={m.id} j={j} m={m} run={props.run} />)}</div>
+        {j.stopDone && (
+          <div className="akin-dinlen">
+            <button type="button" disabled={!shortRestsLeft(j)} onClick={() => props.run({ type: 'short_rest', dice: autoShortRestDice(j) })}>{A.shortRest(shortRestsLeft(j) ?? 0)}</button>
+            <button type="button" disabled={longRestBlock(j) !== null} onClick={() => props.run({ type: 'long_rest' })}>{A.longRest(kosuUzunKalan(j))}</button>
+          </div>
+        )}
+      </section>
+      {j.stopDone && !isFinalStop(j) && (
+        <div className="akin-devam">
+          <button type="button" className="akin-ana" data-testid="akin-sonraki" disabled={oduller.length > 0} onClick={() => { const k = props.run({ type: 'advance' }); if (k) props.onFight(k); }}>
+            {sonraki?.boss ? <IconCrown size={24} /> : <IconOnslaught size={24} />}<span>{sonraki?.boss ? A.nextBoss : A.next}<small>{haritaAdi(sonraki?.harita?.mapId)}</small></span>
+          </button>
+          {oduller.length > 0 && <p className="mute">{A.prizeFirst}</p>}
+        </div>
+      )}
+      <p className="akin-birak">
+        {birak
+          ? <><span>{A.abandonAsk}</span> <button type="button" className="danger" onClick={props.onAbandon}>{A.abandonYes}</button> <button type="button" className="ghost" onClick={() => setBirak(false)}>{t().common.cancel}</button></>
+          : <button type="button" className="ghost" onClick={() => setBirak(true)}>{A.abandon}</button>}
+      </p>
+    </>
+  );
+}
+
+/** Eşyanın ne yaptığı: katalog eşyasında güçlerinin metni (yalnız Türkçe yazılı), yoksa etki özeti ve açıklaması. */
+function esyaAciklama(it: Item): string {
+  const guc = getLang() === 'tr' ? it.katalog?.ozellikler.filter((o) => o.durum === 'calisir').map((o) => o.metin).join(' ') : '';
+  const uyum = it.attunement ? ` ${t().equip.attunement}.` : '';
+  if (guc) return `${guc}${uyum}`;
+  const ozet = itemSummary(it);
+  const metin = describeTr('esya', it.id);
+  return !metin || ozet.includes(metin) ? ozet : `${ozet}. ${metin}`;
+}
+
+const Ikon = ({ id }: { id: string }) => <img className="akin-ikon" src={`${BASE}esya/kucuk/${id}.webp`} alt="" draggable={false} onError={(e) => { e.currentTarget.style.visibility = 'hidden'; }} />;
+
+function Oduller(props: { j: JourneyState; oduller: JourneyPrize[]; onPick: (index: number, memberId?: string) => void }) {
+  const A = t().akin;
+  const [acik, setAcik] = useState<number | null>(null);
+  const party = props.j.party;
+  const esya = (p: JourneyPrize): Item | undefined => (p.tur === 'esya' || p.tur === 'iksir' ? items.find((i) => i.id === p.id) : undefined);
+  const kime = (p: JourneyPrize): JourneyMember[] => {
+    const it = esya(p);
+    return p.tur === 'diriltme' ? party.filter((m) => m.status.dead) : p.tur === 'iksir' ? iksirAlabilenler(party, p.ad) : it ? alabilenler(party, it) : [];
+  };
+  return (
+    <section className="panel">
+      <h2>{A.prizes}</h2>
+      <div className="akin-oduller">
+        {props.oduller.map((p, i) => {
+          const it = esya(p);
+          const on = acik === i;
+          return (
+            <div key={i} className={`akin-odul ${p.tur}${on ? ' on' : ''}`}>
+              <button type="button" aria-expanded={on} data-testid={`akin-odul-${p.tur}`} onClick={() => setAcik(on ? null : i)}>
+                {it ? <Ikon id={it.id} /> : <span className="akin-ikon sembol" aria-hidden="true">{p.tur === 'kisa' ? '⛺' : '✚'}</span>}
+                <span><small>{A.prizeKind[p.tur]}</small><strong>{it?.name ?? (p.tur === 'kisa' ? A.prizeRest : A.prizeRevive)}</strong>
+                  <span className="akin-aciklama">{it ? esyaAciklama(it) : p.tur === 'kisa' ? A.prizeRestDesc : A.prizeReviveDesc}</span></span>
+              </button>
+              {on && (
+                <div className="akin-kime">
+                  {p.tur === 'kisa'
+                    ? <button type="button" className="akin-al" data-testid="akin-al" onClick={() => props.onPick(i)}>{A.take}</button>
+                    : <><span>{p.tur === 'diriltme' ? A.reviveWho : A.toWhom}</span>{kime(p).map((m) => <button key={m.id} type="button" className="akin-al" data-testid="akin-al" onClick={() => props.onPick(i, m.id)}>{m.name}</button>)}</>}
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
+function Uye(props: { j: JourneyState; m: JourneyMember; run: (c: JourneyCommand) => AkinKayit | null }) {
+  const A = t().akin;
+  const { j, m } = props;
+  const max = fullStatus(m.sheet);
+  const olu = !!m.status.dead;
+  const slots = max.slots.map((n, i) => (n > 0 ? `${m.status.slots[i] ?? 0}/${n}` : '')).filter(Boolean).join(' · ');
+  const iksirler = j.stopDone && !olu && m.status.hp < max.hp ? [...new Set(m.sheet.itemNames)].filter((n) => items.find((i) => i.name === n)?.use?.kind === 'heal') : [];
+  return (
+    <div className={`akin-kart${olu ? ' olu' : m.status.hp <= 0 ? ' baygin' : ''}`}>
+      <AvatarBadge avatar={sheetAvatar(m.sheet)} size={44} />
+      <div>
+        <strong>{m.name}</strong> <small>{sheetClassLevel(m.sheet)}</small>
+        <div className="akin-can" role="img" aria-label={olu ? A.dead : A.hp(m.status.hp, max.hp)}><span style={{ width: `${olu ? 0 : Math.round((100 * m.status.hp) / Math.max(1, max.hp))}%` }} /></div>
+        <small>{olu ? A.dead : `${A.hp(m.status.hp, max.hp)}${m.status.hp <= 0 ? ` (${A.down})` : ''}`}{!olu && slots ? ` · ${A.slots(slots)}` : ''}{!olu && m.status.pactSlots !== undefined ? ` · ${A.pact(m.status.pactSlots)}` : ''}</small>
+        {iksirler.map((n) => <button key={n} type="button" className="akin-kucuk" onClick={() => props.run({ type: 'drink_potion', memberId: m.id, item: n })}>{A.drink(n)}</button>)}
+        {olu && j.stopDone && diriltenler(j.party).map((d) => (
+          <button key={`${d.casterId}${d.spell}`} type="button" className="akin-kucuk" data-testid="akin-dirilt" onClick={() => props.run({ type: 'revive_spell', casterId: d.casterId, memberId: m.id, spell: d.spell })}>{A.revive(d.name, d.spell, d.slot)}</button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+// ------------------------------------------------------------------ sonuç
+function Sonuc(props: { kayit: AkinKayit; characters: SavedCharacter[]; onGive: (itemId: string, karakterId: string) => void; onAgain: () => void; onBack: () => void }) {
+  const A = t().akin;
+  const H = t().home;
+  const { state: j, ek } = props.kayit;
+  const all = j.route.stops.length;
+  const list = ek.hazir ? [] : kazanilanEsyalar(j);
+  const kendi = kosuKarakterleri(j, props.characters);
+  const verilen = ek.verildi ? items.find((i) => i.id === ek.verildi?.esya) : undefined;
+  let secim: ReactNode = null;
+  if (ek.verildi && verilen) secim = <p className="akin-verildi"><Ikon id={verilen.id} />{A.kept(ek.verildi.karakter, verilen.name)}</p>;
+  else if (list.length > 0 && kendi.length > 0) {
+    secim = (
+      <>
+        <h2>{A.keep}</h2>
+        <p className="mute">{A.keepNote}{kendi.some((c) => uyelikleriOf(c).length > 0) ? ` ${A.keepRoom}` : ''}</p>
+        <div className="akin-oduller">
+          {list.map((it) => {
+            const kime = esyaAdaylari(j, props.characters, it);
+            return (
+              <div key={it.id} className="akin-odul on">
+                <div className="akin-odul-bas"><Ikon id={it.id} /><span><strong>{it.name}</strong><span className="akin-aciklama">{esyaAciklama(it)}</span></span></div>
+                <div className="akin-kime">{kime.length ? kime.map((c) => <button key={c.id} type="button" className="akin-al" data-testid="akin-ver" onClick={() => props.onGive(it.id, c.id)}>{c.sheet.name || t().common.unnamed}</button>) : <span>{A.keepNone}</span>}</div>
+              </div>
+            );
+          })}
+        </div>
+      </>
+    );
+  }
+  const dereceler = akinDereceleri();
+  return (
+    <>
+      <section className={`panel akin-son ${j.result ?? ''}`} data-testid="akin-sonuc">
+        <h2>{j.result === 'won' ? A.complete : A.fallen}</h2>
+        <p className="akin-skor">{A.result(kazanilan(j), all)}</p>
+        <Yol j={j} />
+        <p>{H.akinDiff[j.difficulty]} · {A.battles(all)}{ek.rekor ? <strong className="akin-rekor"> {A.record}</strong> : ''}</p>
+        {ek.zar && <p className="akin-zar"><img src={`${BASE}zarlar/${ek.zar}/d20.webp`} alt="" width={56} height={56} />{A.die(themeLabel(ek.zar, getLang()))}</p>}
+      </section>
+      {secim && <section className="panel">{secim}</section>}
+      <section className="panel">
+        <h2>{A.bestTitle}</h2>
+        <table className="akin-tablo">
+          <thead><tr><th aria-hidden="true" />{AKIN_UZUNLUKLAR.map((n) => <th key={n}>{A.battles(n)}</th>)}</tr></thead>
+          <tbody>{AKIN_ZORLUKLAR.map((z) => <tr key={z}><th>{H.akinDiff[z]}</th>{AKIN_UZUNLUKLAR.map((n) => { const d = dereceler[dereceAnahtari(z, n)]; return <td key={n} className={z === j.difficulty && n === all ? 'bu' : ''}>{d ? `${d}/${n}` : '–'}</td>; })}</tr>)}</tbody>
+        </table>
+      </section>
+      <div className="akin-devam iki">
+        <button type="button" className="akin-ana" data-testid="akin-yeni" onClick={props.onAgain}><IconOnslaught size={24} /><span>{A.again}</span></button>
+        <button type="button" onClick={props.onBack}>{t().common.home}</button>
+      </div>
+    </>
+  );
+}

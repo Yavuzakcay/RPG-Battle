@@ -11,6 +11,10 @@ import { resourceLabel } from './ui/classLabel';
 import { sinif97On } from './battle/sinif97Surum';
 import { karar101On } from './battle/karar101Surum';
 import { heroic112On } from './battle/heroic112Surum';
+import { SavasKartlari } from './ui/SavasKartlari';
+import { titresimOf, titret } from './ui/titresim';
+import { teslimOldu } from './battle/teslimSurum';
+import { TeslimAkibeti, TeslimOnayi, TeslimSatiri } from './ui/gm/Teslim';
 import { heldBy } from './battle/karar101';
 import { gateActionsFor, gateImage, gateRule, gateState } from './battle/kaleKapi';
 import { activePossession, possessedEffect } from './battle/possessionCore';
@@ -23,6 +27,7 @@ import { beadDice, beadsOf, touchableBeads } from './battle/bead';
 import { isBuried, quakeForecast } from './battle/quake';
 import { imzaHex as imzaHex0, imzaTargeted as imzaTargeted0 } from './battle/imza';
 import type { UsableFeature } from './battle/types';
+import type { Rng } from './rules/dice';
 
 /** Görev P0: hedef/altıgen isteyen özellik (imza ya da ek paket düğmesi). */
 const featTargeted = (f: UsableFeature): boolean => imzaTargeted0(f.key) || (f.effect.kind === 'paket' && !!f.effect.target);
@@ -154,8 +159,9 @@ import { activeTool, hexOwner, openGoalTool, toolbarShown, type ActiveTool, type
 import { hasSavedBattle, loadBattle, saveBattle } from './app/battleSave';
 import { ThemeButton } from './ui/theme';
 import { battleSummary } from './app/setup';
-import { autoplayEnemyTurns, autoplayPartyTurn, autoplaySummonTurn, uzakTurAdimi, type UzakTur } from './ui/autoplay';
-import { isit } from './ui/yzIsitma';
+import { cagriTuru, dusmanTurlari, partiTuru, uzakTurAdimi, type TurAkisi, type UzakTur } from './ui/autoplay';
+import { kararVer } from './ui/kararVer';
+import { yzKararci, type YzKararci } from './ui/yzKarar';
 import { shiftHexes } from './battle/shift';
 import { brutalOptions, brutalReady, type BrutalBlow } from './battle/brutal';
 import { steedActions } from './battle/steed';
@@ -200,6 +206,7 @@ import { liveFinish } from './ui/audio/battleEnd';
 import { endVideoPlan, type EndVideoPlan } from './ui/endVideoPlan';
 import { storedEndVideo } from './ui/endVideoSetting';
 import { bossIntroPlan } from './ui/bossIntroPlan';
+import { AKIN_SAVAS_KEY, asilKimlik } from './app/akinKayit';
 import { storedBossIntro } from './ui/bossIntroSetting';
 import { SoundPanel } from './ui/SoundPanel';
 
@@ -293,6 +300,9 @@ const LONG_PRESS_MS = 450;
 const TOAST_MS = 4000;
 const BUTTON = 56;
 
+/** Görev ILK-SAVAS: eğitim katmanı ayrı parçada; düşman sırasından önceki bekleme. */
+const EgitimKatmani = lazy(() => import('./ui/egitim/EgitimKatmani').then((m) => ({ default: m.EgitimKatmani })));
+const EGITIM_BEKLEME_MS = 900;
 type Mode = 'idle' | 'gmSurface' | 'gmObject' | 'object' | 'attack' | 'spells' | 'areas' | 'spell' | 'aim' | 'pull' | 'erupt' | 'followup' | 'shove' | 'jump' | 'help' | 'stabilize' | 'offhand' | 'feature' | 'strike' | 'effect' | 'summon' | 'horde' | 'teleport' | 'steer' | 'distract' | 'item' | 'followHex' | 'tk' | 'sphere' | 'pick' | 'shift' | 'pickHex' | 'throwObj' | 'special' | 'ready' | 'readyHex';
 
 /**
@@ -351,6 +361,7 @@ function wakeNotes(state: Parameters<typeof wakeRule>[0]): string[] {
 }
 
 function Drawer(props: { c: Combatant; state: BattleState; onClose: () => void; notes?: string[]; onExhaustion?: (level: number) => void;
+  /** Görev TESLIM (182+): Game Master düşmanı teslim olmuş sayar (onay savaş ekranında). */ onSurrender?: (ids: string[]) => void;
   /** Görev HEROIC-INSPIRATION-TAM (112+): Game Master Heroic Inspiration verir (`passToId`: hakkı varken alacak dost). */ onInspire?: (passToId?: string) => void; onAiRole?: (role: Combatant['aiRole'] | null) => void; onEndPossession?: () => void }) {
   const { c } = props;
   // Süren etkiler (Görev R2): tıklayınca açıklama açılır.
@@ -441,6 +452,7 @@ function Drawer(props: { c: Combatant; state: BattleState; onClose: () => void; 
           )}
         </p>
       )}
+      {props.onSurrender && <TeslimSatiri c={c} state={props.state} onAsk={props.onSurrender} />}
       {/* Görev HEROIC-INSPIRATION-TAM (112+): oyuncu karakterinin hakkı; Game Master verir (varsa aktarır ya da kaybolur). */}
       {c.hi112 && c.life !== 'dead' && <HeroicRow c={c} state={props.state} onInspire={props.onInspire} />}
       <p>{D.moved(c.movementUsed)}</p>
@@ -645,10 +657,15 @@ const usableResources = (c: Combatant): Array<[string, number]> =>
   Object.entries(c.resources).filter(([id, n]) => n > 0 && resourceUsable(id));
 
 /** Haritalı savaş ekranı. `exitLabel` çıkış düğmesinin adı (kurulum ekranına dönüş). */
-export function Battle(props: { initial: Session; /** Görev OD1C: haritada tamamlanacak bekleyen hedefler içeren taslak. */ goalDraft?: GoalsDraft; mapFilter?: string; /** `olaylar`: savaşın olay günlüğü (KADRO-YEDEK: ölümün nedeni). */ onExit: (final?: BattleState, olaylar?: readonly BattleEvent[]) => void; exitLabel?: string; restored?: boolean;
+/** Görev AKIN: tek oyunculu savaşta her zaman oyuncu görünümü (gizlenen düşman ve tuzaklar düşman turunda da görünmez). */
+const IZLEYICI_SOLO: Izleyici = { tur: 'oyuncu', ownerIds: [] };
+export function Battle(props: { initial: Session; /** Görev OD1C: haritada tamamlanacak bekleyen hedefler içeren taslak. */ goalDraft?: GoalsDraft; mapFilter?: string; /** `olaylar`: savaşın olay günlüğü (KADRO-YEDEK: ölümün nedeni). */ onExit: (final?: BattleState, olaylar?: readonly BattleEvent[], oturum?: Session) => void; exitLabel?: string; restored?: boolean;
   /** Görev ODA-1: salt izleme (çevrimiçi oda oyuncusu): oturum dışarıdan gelir; kayıt yok, dokunma kapalı. */ watch?: SessionWatch;
+  /** Görev ILK-SAVAS: eğitim savaşı: hiçbir şey kaydedilmez (savaş kaydı, zar kilidi, keşif, boss işareti), düşman sırası kendiliğinden oynar, adım katmanı açık. */
+  egitim?: { id: string; onAtla: () => void; onTekrar: () => void; onBitir: () => void };
   /** Görev ODA-1: olay günlüğü her değiştiğinde (çevrimiçi oda host'u yayar). */ onEvents?: (events: BattleEvent[]) => void;
-  /** Görev ODA-2: odadan kurulan savaş: çevrimiçi host varsa uzak oyuncu komutları ve zar/tepki istemleri bu ekrandan. */ odaId?: string }) {
+  /** Görev ODA-2: odadan kurulan savaş: çevrimiçi host varsa uzak oyuncu komutları ve zar/tepki istemleri bu ekrandan. */ odaId?: string;
+  /** Görev AKIN: Game Master'sız savaş. Düşman turları kendiliğinden oynanır, Game Master araçları ve kayıt menüsü yok, otomatik kayıt koşunun yuvasına. */ solo?: boolean }) {
   const stage = useStage();
   // Görev D: telefon dikey yerleşimi (üstte sıra şeridi, ortada harita, altta çekmece); yatay ve masaüstü aynı.
   const portrait = stage.portrait;
@@ -658,6 +675,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
   const ptSize = useElementSize(portrait ? ptMap : null);
   const box: Box = portrait ? ptSize ?? { w: stage.vw, h: Math.max(1, stage.vh - TOP_STRIP_H - SHEET_BAR_H) } : stage.box;
   const [session, setSession] = useState<Session>(props.initial);
+  const egitim = props.egitim;
   // Görev OD1C: bekleyen hedefler (altıgen/nesne haritada seçilir). `goalPick`: şu an hangi hedef için hangi seçim açık.
   const [gd, setGd] = useState<GoalsDraft | null>(props.goalDraft ?? null);
   const [goalPick, setGoalPick] = useState<GoalPick | null>(null);
@@ -694,8 +712,10 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
   }, [odaId]);
   // Görev ODA-3: izleyici. Oyuncu cihazında izlemenin söylediği (kendi karakterleri), GM cihazında (çevrimiçi host) Game
   // Master: her şeyi görür, düşman HP'si tam. Tek cihazda null: sıradan türeyen perde (`viewerOf`) aynen.
-  const iz: Izleyici | null = props.watch?.viewer?.() ?? (odaHost ? IZLEYICI_GM : null);
-  const gmAraclari = !props.watch;
+  const iz: Izleyici | null = props.watch?.viewer?.() ?? (odaHost ? IZLEYICI_GM : props.solo ? IZLEYICI_SOLO : null);
+  const gmAraclari = !props.watch && !props.solo;
+  const kaydet = () => saveBattle(session, undefined, props.solo ? AKIN_SAVAS_KEY : undefined);
+  const cikis = () => { if (props.solo) kaydet(); props.onExit(session.state, session.events, session); };
   // Görev ODA-4 (madde 2): çevrimiçi savaşta ekran kilitlenmesin (GM cihazı uyuyunca oda durur).
   useWakeLock(odaHost || !!props.watch);
   useEffect(() => {
@@ -709,17 +729,18 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
     close: (id) => kopru.current?.remote.close(id),
   };
   const localDecider = reactionDecider(policies, isPlayer);
-  const decider = (req: ReactionRequest) => (odaId && odaMod.current?.uzakSahipMi(odaId, stateRef.current, req.reactorId) ? 'ask' as const : localDecider(req));
+  // Görev ILK-SAVAS: eğitimde tepki ve seçim (bayılt, fırsat saldırısı) sorulmaz; motorun önerisi uygulanır (ayara dokunulmaz).
+  const decider = (req: ReactionRequest) => egitim ? req.suggested : (odaId && odaMod.current?.uzakSahipMi(odaId, stateRef.current, req.reactorId) ? 'ask' as const : localDecider(req));
   const uzakBitti = (hata: string | null) => { const k = aktifUzak.current; if (!k) return; aktifUzak.current = null; kopru.current?.sonuc(k, hata); };
   const dice = useDiceFlow<Session>(session.state.diceMode ?? 'auto', isPlayer, (s) => { uzakBitti(s.error); setSession(s); }, Math.random, decider, odaId ? remoteAsker : null);
   useEffect(() => {
-    if (!uzakKuyruk.length || dice.pending || dice.reaction || aktifUzak.current) return;
+    if (!uzakKuyruk.length || dice.pending || dice.reaction || dice.dusunuyor || aktifUzak.current) return;
     const [k, ...kalan] = uzakKuyruk as [UzakKomut, ...UzakKomut[]];
     setUzakKuyruk(kalan);
     aktifUzak.current = k;
     dice.play((rng) => dispatch(session, k.cmd, rng, k.ctx));
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [uzakKuyruk, dice.pending, dice.reaction, session]);
+  }, [uzakKuyruk, dice.pending, dice.reaction, dice.dusunuyor, session]);
   // Görev ODA-2: oyuncu cihazı. Kendi karakteri savaştaysa dokunma açık; komutlar host'a gider (`setDispatchSink`), durum
   // host'un olaylarıyla değişir. Host'un zar/tepki istemleri bu cihazda sorulur (oyuncunun kendi tepki ayarıyla).
   const watchCtl = !!props.watch?.control?.();
@@ -767,7 +788,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
   const seenDice = useRef(diceSeenAtStart(props.initial.events, props.restored === true));
   // Otomatik kayıt: her tur (round) sonunda ve savaş bitince (tek kayıt yuvası, olay günlüğü).
   useEffect(() => {
-    if (session.state.status !== 'setup' && !props.watch) saveBattle(session);
+    if (session.state.status !== 'setup' && !props.watch && !egitim) kaydet();
   }, [session.state.round, session.state.status]);
   // Görev ODA-1: çevrimiçi oda. İzleyen sekme host'tan gelen oturumu çizer; host sekmesi her yeni olayı yayar.
   const watch = props.watch;
@@ -928,6 +949,8 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
   // Kuyruk S2: Game Master anahtarı "Gizli alanlar" (oyuncu ekranı yalnız partinin bildiği alanları çizer; kayıt dışı).
   const [showHiddenZones, setShowHiddenZones] = useState(false);
   const [confirmWake, setConfirmWake] = useState(false);
+  // Görev TESLIM: onay bekleyen teslim (düşman kimlikleri).
+  const [teslimIds, setTeslimIds] = useState<string[] | null>(null);
   const [jumpAim, setJumpAim] = useState<Offset | null>(null);
   // Kuyruk K58 G8: paket `buyuDegisimi.cikisCagri`: büyünün çıkış noktası (null = kendisi).
   const [originId, setOriginId] = useState<string | null>(null);
@@ -998,7 +1021,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
     const outcome = liveFinish(lastStatus.current, state);
     if (outcome) {
       // GECE-KATALOG-KALAN (yalnız görünüm): görsel varyant kuralındaki boss yenildiyse (Hex → Hex'in Paladin Zırhı hasarlı).
-      markBossesDefeated(bossDefeatsIn(state));
+      if (!egitim) markBossesDefeated(bossDefeatsIn(state));
       setEndFx(outcome);
       const plan = endVideoPlan(outcome, getLang(), { enabled: storedEndVideo(), reducedMotion: reduceMotion });
       playEndJingle(endKey.current, outcome, plan?.jingleMs);
@@ -1107,8 +1130,26 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
   const oynadi = useRef(false);
   const oynuyor = enemyRun > 0;
   if (oynuyor) oynadi.current = true;
+  // Görev YZ-ARKA-PLAN: kararlar arka plan işçisinde hesaplanır, ekran donmaz (işçi yoksa eskisi gibi burada). İzleyen cihazda kurulmaz.
+  const yz = useRef<YzKararci | null>(null);
+  useEffect(() => {
+    if (!active || watch) return undefined;
+    const k = yz.current = yzKararci();
+    return () => { k.kapat(); yz.current = null; };
+  }, [active, !watch]);
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  useEffect(() => (active && !oynuyor && !watch && !oynadi.current ? isit(state) : undefined), [active, oynuyor, !watch]);
+  useEffect(() => (active && !oynuyor && !watch && !oynadi.current ? yz.current?.isit(state) : undefined), [active, oynuyor, !watch]);
+  // Sıra düşmana geçince ilk kararı önceden hesaplanır (önceki turun zar animasyonu sürerken, "Düşmanı oynat"a basılmadan).
+  const dusmanSirasi = active && !watch && actor?.side === 'enemies' ? `${state.round}:${state.turnIndex}:${actor.id}` : null;
+  // Düşman daha bir şey yapmadan durum değişirse (ör. Game Master başka bir düşmanı oyundan çıkardı) önceki karar geçersizdir: yeniden.
+  const basladi = !!actor && (actor.movementUsed > 0 || actor.economy.action || actor.economy.bonus);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  useEffect(() => { if (dusmanSirasi) yz.current?.onKarar({ state, dusman: true }); }, [dusmanSirasi, basladi ? null : state]);
+  /** Yapay zekâ turu: kararlar arka planda, zarlar her zamanki defterden; bu arada oturum değişirse tur bırakılır. */
+  const oturumRef = useRef(session);
+  oturumRef.current = session;
+  const yzOyna = (tur: (rng: Rng) => TurAkisi, birak?: () => void) =>
+    dice.playTur(tur, { karar: (i) => yz.current?.karar(i) ?? kararVer(i), gecerli: () => oturumRef.current === session, ...(birak ? { birak } : {}) });
   // Görev ODA-4: çevrimiçi odada bağlantısı kopan oyuncunun sırası. Game Master karar verir (bekle / yapay zekâ oynasın /
   // GM oynasın / turu atla); "yapay zekâ" kararında tur `autoplayPartyTurn` ile oynanır (oyuncu dönünce sıradaki turdan
   // itibaren kontrol ona geçer: host kararı sıra geçince kaldırır).
@@ -1118,12 +1159,12 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
   const yzSirasi = !!kopuk && kopru.current?.yz(actor?.ownerId) === true;
   const yzDenenen = useRef<BattleState | null>(null);
   useEffect(() => {
-    if (!yzSirasi || dice.pending || dice.reaction || aktifUzak.current || yzDenenen.current === session.state) return;
+    if (!yzSirasi || dice.pending || dice.reaction || dice.dusunuyor || aktifUzak.current || yzDenenen.current === session.state) return;
     yzDenenen.current = session.state;
-    const timer = window.setTimeout(() => dice.play((rng) => autoplayPartyTurn(session, rng)), 0);
+    const timer = window.setTimeout(() => yzOyna((rng) => partiTuru(session, rng), () => { yzDenenen.current = null; }), 0);
     return () => window.clearTimeout(timer);
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [yzSirasi, session, dice.pending, dice.reaction]);
+  }, [yzSirasi, session, dice.pending, dice.reaction, dice.dusunuyor]);
   // Görev YOLDAS-SAVAS: oyuncu cihazında "Yapay zekâ oynasın" (çağrı, yoldaş): komutlar host'a tek tek gider.
   const [uzakYz, setUzakYz] = useState<UzakTur | null>(null);
   useEffect(() => {
@@ -1147,17 +1188,29 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
     </div>
   ) : null;
   useEffect(() => {
-    if (!enemyRun || dice.pending || dice.reaction) return;
+    if (!enemyRun || dice.pending || dice.reaction || dice.dusunuyor) return;
     if (!active || actor?.side !== 'enemies') { setEnemyRun(0); return; }
-    const timer = window.setTimeout(() => dice.play((rng) => {
-      const next = autoplayEnemyTurns(session, rng, 1);
+    const timer = window.setTimeout(() => yzOyna(function* (rng) {
+      const next = yield* dusmanTurlari(session, rng, 1);
       // Tur ilerlemediyse (hata) zincir durur.
       if (next.state === session.state) setEnemyRun(0);
       return next;
     }), 0);
     return () => window.clearTimeout(timer);
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [enemyRun, session, dice.pending, dice.reaction]);
+  }, [enemyRun, session, dice.pending, dice.reaction, dice.dusunuyor]);
+
+  // Görev ILK-SAVAS: eğitimde düşman sırası düğmesiz, kısa bir beklemeyle oynar (iki düşman arasında da).
+  useEffect(() => {
+    if (!egitim || enemyRun || !active || actor?.side !== 'enemies' || dice.pending || dice.reaction) return;
+    const timer = window.setTimeout(() => setEnemyRun((n) => n + 1), EGITIM_BEKLEME_MS);
+    return () => window.clearTimeout(timer);
+  }, [egitim, enemyRun, active, actor?.side, actorId, session, dice.pending, dice.reaction]);
+
+  // Görev AKIN: düşman turu düğmesiz başlar (giriş sahnesi bitince). Zincir hata ya da zar iptaliyle durursa düğme kalır.
+  useEffect(() => {
+    if (props.solo && active && actor?.side === 'enemies' && !bossIntro) setEnemyRun((n) => n + 1);
+  }, [props.solo, active, actorId, state.round, actor?.side, !!bossIntro]);
 
   // Yeni günlük satırları ve hatalar kısa süre toast olarak görünür.
   useEffect(() => {
@@ -1177,7 +1230,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
     const fresh = session.events.slice(seenDisc.current);
     seenDisc.current = session.events.length;
     const rows = fresh.flatMap((e) => (e.type === 'surface_reacted' && e.row ? [e.row] : []));
-    if (!rows.length) return;
+    if (!rows.length || egitim) return;
     const r = recordDiscovery(disc, rows);
     setDisc(r.store); saveDiscovery(r.store);
     if (!r.fresh.length) return;
@@ -1228,6 +1281,9 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
     seenDamage.current = session.events.length;
     // Zar tepsisiyle çakışmasın: önce zarlar döner, sonuç ve hasar işaretleri ardından gelir.
     const lead = diceLead(liveDiceRolls(fresh, 0).length, timings);
+    // Görev SAVAS-SONU: telefonda kısa titreşim, zarın sonucuyla birlikte.
+    const vib = titresimOf(fresh, session.state);
+    if (vib) window.setTimeout(() => titret(vib), lead);
     const items = damageHits(fresh).map((h, i) => ({ ...h, id: Math.random(), delay: lead + i * FLOAT_STAGGER_MS }));
     const marks = outcomeMarks(fresh).map((m, i) => ({ ...m, id: Math.random(), delay: lead + i * FLOAT_STAGGER_MS }));
     if (items.length === 0 && marks.length === 0) return;
@@ -1264,13 +1320,13 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
     if (!timings || rolls.length === 0) return;
     // SD8 eki: oyuncunun zarı karakter kaydındaki seçimden (kayıt yoksa profil yedeği); yalnız görünüm.
     const chars = loadCharacters(), dstore = loadDiceStore();
-    const charChoice = (ownerId: string) => { const ch = chars.find((x) => x.id === ownerId); return ch ? resolveDice(ch, dstore) : undefined; };
+    const charChoice = (ownerId: string) => { const ch = chars.find((x) => x.id === asilKimlik(ownerId)); return ch ? resolveDice(ch, dstore) : undefined; };
     setDiceQueue((q) => [...q, ...rolls.map((roll) => ({ id: Math.random(), roll, title: diceTitle(roll, session.state), themeId: themeForRoll(roll.by, { state: session.state, store: dstore, regionOf: mapRegionOf, charChoice }) }))]);
   }, [session]);
 
   // SD9: açılma kancası: savaş olaylarını DİNLER (yenilen düşman, bölge haritası, kullanılan eşya/büyü) ve oyuncu profiline yazar
   // (idempotent; komut/reducer/olay biçimi değişmez, kayda ve replay'e girmez).
-  useEffect(() => { recordUnlocks(unlocksFromBattle(session.state, session.events, mapRegionOf)); }, [session.events.length, session.state.status]);
+  useEffect(() => { if (!egitim) recordUnlocks(unlocksFromBattle(session.state, session.events, mapRegionOf)); }, [session.events.length, session.state.status]);
 
   // Sıra değişince menü yeniden açılır, kip sıfırlanır.
   // Görev B1 (kuyruk 14): Esc her seçim kipinden çıkar (hiçbir kipte kilitlenme yok).
@@ -1290,7 +1346,9 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
   const explorerId = exploreOn ? (explorer && state.combatants[explorer]?.hp ? explorer : Object.values(state.combatants).find((c) => homeSide(c) === 'party' && !c.civilian && c.hp > 0 && c.pos)?.id ?? null) : null;
   useEffect(() => setMoveAim(null), [state.round, actorId]);
   const airOn = airView && cellsOn(state);
-  const movable = useMemo(() => (exploreOn && explorerId ? movableHexes(exploreView(state, explorerId), explorerId)
+  /** Görev ILK-SAVAS: eğitimde düşman sırası yalnız izlenir (menü, yürüyüş ve dokunma kapalı). */
+  const egitimIzle = !!egitim && active && actor?.side !== 'party';
+  const movable = useMemo(() => (egitimIzle ? new Map<string, number>() : exploreOn && explorerId ? movableHexes(exploreView(state, explorerId), explorerId)
     // Kuyruk K71c: Hava görünümünde uçabilen yaratık seçili düzeye birleşik uçuşla (yoksa vurgu yok).
     : active && mode === 'idle' && airOn ? new Map((state.combatants[actorId] ? airReach(state, state.combatants[actorId] as Combatant, airLevel) : []).map((x) => [hexKey(x.to), x.cost] as [string, number]))
     // Görev MB6b: kontrollü bineğin binicisinde hareket menzili bineğin hızıyla (yürüyüş komutu bineğe gider).
@@ -1624,6 +1682,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
 
   const onHex = (h: Offset) => {
     if (longPressed.current) { longPressed.current = false; return; }
+    if (egitimIzle) return;
     // Görev ODA-8d: sisin sakladığı yaratığın altıgeni dokunulmaz (kart/hedef açılmaz; kural değil, motor reddetmez).
     if (sisGizler && Object.values(state.combatants).some((c) => sisteGizli(c) && bodyOf(state, c).some((b) => sameHex(b, h)))) return;
     // Görev S2: Game Master nesne yerleştirir/kaldırır (kurulumda da; zar yok).
@@ -2952,7 +3011,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
               const n = state.order.length;
               const rot = [...state.order.slice(state.turnIndex), ...state.order.slice(0, state.turnIndex)]
                 // Görev MB6b: kontrollü binek kendi kutusunda değil, binicinin kutusunda (rozet).
-                .filter((id) => { const c = state.combatants[id]; return !!c && !c.summon?.gone && !stripMountOf(state, id).hide; });
+                .filter((id) => { const c = state.combatants[id]; return !!c && !c.summon?.gone && !teslimOldu(c) && !stripMountOf(state, id).hide; });
               return { shown: stripAll ? rot : rot.slice(0, 6), hidden: stripAll ? 0 : Math.max(0, rot.length - 6), n };
             })().shown.map((id) => {
               const c = state.combatants[id];
@@ -2965,7 +3024,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                 return <span key={id} role="listitem" className="strip-item unknown" aria-label="Bilinmeyen">?</span>;
               }
               return (
-                <button key={id} role="listitem" className={`strip-item${id === actorId && active ? ' now' : ''}${out ? ' out' : ''}${c.concentration ? ' conc' : ''}${odaHost && c.side === 'party' && kopru.current?.sahip(c.ownerId)?.bagli === false ? ' kopuk' : ''}`}
+                <button key={id} role="listitem" data-side={c.side} className={`strip-item${id === actorId && active ? ' now' : ''}${out ? ' out' : ''}${c.concentration ? ' conc' : ''}${odaHost && c.side === 'party' && kopru.current?.sahip(c.ownerId)?.bagli === false ? ' kopuk' : ''}`}
                   onClick={() => setDrawerId(id)} aria-label={B.drawer.details(c.name)} title={c.concentration ? t().view.concentrating(c.concentration.spell) : c.name}>
                   {framedBadge(c, 30, <AvatarBadge avatar={c.avatar} size={30} ring={c.side === 'party' ? 'var(--party)' : 'var(--enemy)'} title={c.name} />)}
                   {c.concentration && <span className="strip-conc" aria-label={t().view.concentrating(c.concentration.spell)}>◎</span>}
@@ -3050,7 +3109,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                 {!iz && ruleVersion(state) >= 41 && <button onClick={() => { setShowHiddenZones((v) => !v); setOptionsOpen(false); }}>{t().view.hiddenZones(showHiddenZones)}</button>}
                   </div>
                 </details>
-                <small className="pop-head">{B.sade5.menuSave}</small>
+                {!egitim && <><small className="pop-head">{B.sade5.menuSave}</small>
                 <button onClick={() => { toast(saveBattle(session) ? B.saved : B.saveFailed); setOptionsOpen(false); }}>{B.save}</button>
                 <button disabled={!hasSavedBattle()} onClick={() => {
                   const r = loadBattle();
@@ -3063,9 +3122,9 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                     setSession(r.session); toast(B.loaded);
                   } else toast(r.error);
                   setOptionsOpen(false);
-                }}>{B.load}</button>
+                }}>{B.load}</button></>}
                 </>)}
-                <button onClick={() => props.onExit(session.state, session.events)}>{props.exitLabel ?? B.changeMap}</button>
+                <button onClick={() => cikis()}>{props.exitLabel ?? B.changeMap}</button>
               </div>
             )}
           </div>
@@ -3162,11 +3221,11 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
           </>, ptBody)}
 
 {inPt(<>
-          {active && actor && actorPx && menuOpen && mode === 'idle' && !optionsOpen && items.map((it, i) => (
+          {active && actor && actorPx && menuOpen && mode === 'idle' && !optionsOpen && !egitimIzle && items.map((it, i) => (
             // Devre dışı düğme de açıklamasını gösterebilsin diye `disabled` değil `aria-disabled` (Chrome
             // devre dışı düğmede fare/dokunma olaylarını iletmez); tıklama yine işlemez.
             // Yapılamayan eylem tıklanmaz; dokununca yalnızca nedenini gösteren açıklama açılır.
-            <button key={it.key} className={`radial-btn${it.reason ? ' disabled' : ''}${it.key === 'back' ? ' back' : ''}`}
+            <button key={it.key} data-eylem={it.key} className={`radial-btn${it.reason ? ' disabled' : ''}${it.key === 'back' ? ' back' : ''}`}
               aria-disabled={it.reason ? true : undefined} aria-label={`${it.label}: ${it.reason ?? it.tip ?? actionTip(it.key, it)}`}
               onClick={() => {
                 if (tipPress.current) { tipPress.current = false; return; }
@@ -3231,7 +3290,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                 {tabs.length > 1 && (
                   <div className="menu-tabs" role="tablist" aria-label={N.spell}>
                     {tabs.map((g) => (
-                      <button key={g.level} role="tab" aria-selected={g.level === tabLevel} className={g.level === tabLevel ? 'on' : 'ghost'}
+                      <button key={g.level} data-seviye={g.level} role="tab" aria-selected={g.level === tabLevel} className={g.level === tabLevel ? 'on' : 'ghost'}
                         onClick={() => setSpellTab(g.level)}>{g.level === 0 ? N.cantrip : N.spellLevel(g.level)} <small>{g.items.length}</small></button>
                     ))}
                   </div>
@@ -3246,7 +3305,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                   // Görev B1 (kuyruk 14): eğitimsiz zırh / sessizlik: gri, nedeni tek satır; hedef seçimine hiç girilmez.
                   const barred = castBarrierKind(state, actor, sp);
                   return (
-                    <button key={sp.name} className={barred ? 'barred' : undefined} disabled={!slot || why !== null || barred !== null} onClick={() => {
+                    <button key={sp.name} data-buyu={sp.id} className={barred ? 'barred' : undefined} disabled={!slot || why !== null || barred !== null} onClick={() => {
                       if (barred) return;
                       // Kuyruk 19: Telekinesis iki adımda (hedef, sonra varış altıgeni ya da havaya kaldır).
                       if (kind === 'area' && sp.mechanics.telekinesis && state.kuralSurumu !== undefined && state.kuralSurumu >= 16) { setSpell(sp); setTkTarget(null); setTkRepeat(false); setMode('tk'); }
@@ -3969,7 +4028,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
           {exploreOn && (
             <div className="hud-banner explore">
               <span>{B.explore.hint}</span>
-              <button onClick={() => props.onExit(session.state, session.events)}>{props.exitLabel ?? B.newBattle}</button>
+              <button onClick={() => cikis()}>{props.exitLabel ?? B.newBattle}</button>
             </div>
           )}
           {state.status === 'finished' && !endVideo && !exploreOn && (() => {
@@ -3986,9 +4045,11 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                     return `${st === 'done' ? '✓' : st === 'failed' ? '✗' : '–'} ${goalText(g, state)}`;
                   }).join(' · ')}</span> : null}
                   {state.explore && <button onClick={() => setExploring(true)}>{B.explore.go}</button>}
-                  <button onClick={() => props.onExit(session.state, session.events)}>{props.exitLabel ?? B.newBattle}</button>
+                  <button onClick={() => cikis()}>{props.exitLabel ?? B.newBattle}</button>
                 </div>
-                <NewDiceNotice />
+                {!egitim && <NewDiceNotice />}
+                <TeslimAkibeti state={state} {...(props.watch ? {} : { onChoose: (choice) => setSession((s) => dispatch(s, { type: 'surrender_fate', choice, zaman: new Date().toISOString() }, Math.random, GM_CONTEXT)) })} />
+                <SavasKartlari events={session.events} state={state} />
                 <table>
                   <thead><tr>{B.summary.cols.map((h) => <th key={h}>{h}</th>)}</tr></thead>
                   <tbody>
@@ -4004,11 +4065,11 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
             );
           })()}
 {inPt(<>
-          {active && actor?.side === 'enemies' && (
-            <button className="hud-btn enemy-play" onClick={() => setEnemyRun((n) => n + 1)}>{B.enemyPlay}</button>
+          {active && actor?.side === 'enemies' && !egitim && !(props.solo && enemyRun > 0) && (
+            <button className="hud-btn enemy-play" aria-busy={dice.dusunuyor} onClick={() => setEnemyRun((n) => n + 1)}>{dice.dusunuyor ? B.enemyThinking : B.enemyPlay}</button>
           )}
           {active && actor?.side === 'party' && (actor.summon || actor.yoldas) && (
-            <button className="hud-btn enemy-play" disabled={!!uzakYz} onClick={() => { if (watchCtl) setUzakYz({ id: actor.id, adim: 0, gonderilen: null }); else dice.play((rng) => autoplaySummonTurn(session, rng)); reset(); }}>{t().summons.autoplay}</button>
+            <button className="hud-btn enemy-play" disabled={!!uzakYz} onClick={() => { if (watchCtl) setUzakYz({ id: actor.id, adim: 0, gonderilen: null }); else yzOyna((rng) => cagriTuru(session, rng)); reset(); }}>{t().summons.autoplay}</button>
           )}
           </>, ptBar)}
 
@@ -4036,6 +4097,10 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
             <button className="hud-btn" onClick={() => setLogOpen((o) => !o)}>{B.log(logOpen)}</button>
           </div>
 
+          {teslimIds && state.status === 'active' && (
+            <TeslimOnayi ids={teslimIds} state={state} left={Math.max(8, box.w / 2 - 140)} onCancel={() => setTeslimIds(null)}
+              onGo={() => { const ids = teslimIds; setTeslimIds(null); setEnemyRun(0); dice.play((rng) => dispatch(session, { type: 'surrender', ids }, rng, GM_CONTEXT)); reset(); }} />
+          )}
           {confirmWake && sleepingDragon(state) && (
             <div className="bubble warn" style={{ left: Math.max(8, box.w / 2 - 140), top: 60, width: 280 }} role="dialog" aria-label={B.wakeDialog.label}>
               <strong>{B.wakeDialog.title}</strong>
@@ -4227,10 +4292,11 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
           {drawerId && state.combatants[drawerId] && (
             <Drawer c={state.combatants[drawerId] as Combatant} state={state} onClose={() => setDrawerId(null)}
               notes={state.combatants[drawerId]?.asleep ? wakeNotes(state) : undefined}
-              onExhaustion={state.status === 'active' ? (level) => setSession((s) => dispatch(s, { type: 'set_exhaustion', targetId: drawerId, level }, Math.random, GM_CONTEXT)) : undefined}
-              onInspire={state.status === 'active' && heroic112On(state) ? (passToId) => setSession((s) => dispatch(s, { type: 'grant_inspiration', targetId: drawerId, ...(passToId ? { passToId } : {}) }, Math.random, GM_CONTEXT)) : undefined}
-              onAiRole={state.status === 'active' ? (role) => setSession((s) => dispatch(s, { type: 'set_ai_role', targetId: drawerId, role: role ?? null }, Math.random, GM_CONTEXT)) : undefined}
-              onEndPossession={state.status === 'active' && possessedEffect(state.combatants[drawerId]) ? () => setSession((s) => dispatch(s, { type: 'possession_leave', actorId: drawerId, gm: true }, Math.random, GM_CONTEXT)) : undefined} />
+              {...(gmAraclari && !egitim ? { onSurrender: (ids: string[]) => { setDrawerId(null); setTeslimIds(ids); } } : {})}
+              onExhaustion={!props.solo && state.status === 'active' ? (level) => setSession((s) => dispatch(s, { type: 'set_exhaustion', targetId: drawerId, level }, Math.random, GM_CONTEXT)) : undefined}
+              onInspire={!props.solo && state.status === 'active' && heroic112On(state) ? (passToId) => setSession((s) => dispatch(s, { type: 'grant_inspiration', targetId: drawerId, ...(passToId ? { passToId } : {}) }, Math.random, GM_CONTEXT)) : undefined}
+              onAiRole={!props.solo && state.status === 'active' ? (role) => setSession((s) => dispatch(s, { type: 'set_ai_role', targetId: drawerId, role: role ?? null }, Math.random, GM_CONTEXT)) : undefined}
+              onEndPossession={!props.solo && state.status === 'active' && possessedEffect(state.combatants[drawerId]) ? () => setSession((s) => dispatch(s, { type: 'possession_leave', actorId: drawerId, gm: true }, Math.random, GM_CONTEXT)) : undefined} />
           )}
         </div>
       </div>
@@ -4240,7 +4306,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
   const watchBar = props.watch ? (
     <div className={`oda-izle-bar${watchCtl ? ' playing' : ''}${baglantiDurumu !== 'bagli' ? ' kopuk' : ''}`} role="status" data-testid="oda-izle-bar">
       <span>{baglantiDurumu === 'yeniden' ? props.watch.connectionNote?.() ?? t().odaCevrimici.reconnecting : baglantiDurumu === 'koptu' ? t().odaCevrimici.reconnectFailed : watchCtl ? t().odaCevrimici.playing : t().odaCevrimici.watching}</span>
-      <button type="button" onClick={() => props.onExit(session.state, session.events)}>{props.exitLabel ?? t().odaCevrimici.leaveWatch}</button>
+      <button type="button" onClick={() => cikis()}>{props.exitLabel ?? t().odaCevrimici.leaveWatch}</button>
     </div>
   ) : kararBar;
   const mesajDugmesi = odaHost || props.watch
@@ -4251,10 +4317,16 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
       {odaHost && odaId && sisArac && <SisPaneli odaId={odaId} arac={sisArac} onArac={setSisArac} onClose={() => setSisArac(null)} />}
       {cizimArac && <CizimPaneli {...(odaId ? { odaId } : {})} gm={!props.watch} arac={cizimArac} onArac={setCizimArac} onClose={() => setCizimArac(null)} />}</Suspense>
     : null;
+  const egitimKatmani = egitim ? (
+    <Suspense fallback={null}>
+      <EgitimKatmani state={state} events={session.events} {...egitim} mesgul={!!dice.pending || diceQueue.length > 0} {...(portrait ? {} : { yer: { [actorPx && actorPx.y > box.h * 0.6 ? 'top' : 'bottom']: Math.max(0, (stage.vh - box.h) / 2) + (actorPx && actorPx.y > box.h * 0.6 ? 100 : 48) } })} ekran={{ mode, menuOpen, menuPage, portrait, sheetOpen, targetId,
+        spellId: spell?.id ?? null, movable: new Set(movable.keys()), secilebilir: glowing, ...(attackReason ? { attackReason } : {}), ...(spellReason ? { spellReason } : {}) }} />
+    </Suspense>
+  ) : null;
   if (!portrait) {
     return (
       <div className={`mb-screen${props.watch && !watchCtl ? ' watching' : ''}`}>
-        {watchBar}{mesajDugmesi}
+        {watchBar}{mesajDugmesi}{egitimKatmani}
         {stageNode}
         <p className="portrait-hint">{B.portrait}</p>
       </div>
@@ -4266,7 +4338,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
   const canCancel = mode !== 'idle' || !!moveAim || !!jumpAim;
   return (
     <div className={`mb-screen portrait${props.watch && !watchCtl ? ' watching' : ''}`}>
-      {watchBar}{mesajDugmesi}
+      {watchBar}{mesajDugmesi}{egitimKatmani}
       <div className="pt-top" ref={setPtTop} />
       <div className="pt-map" ref={setPtMap}>{stageNode}</div>
       <div className={`pt-sheet${sheetOpen ? ' open' : ''}`} data-testid="sheet" role="region" aria-label={S.label}

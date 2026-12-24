@@ -100,6 +100,12 @@
  "objects": [
   {"id":"muhur","kind":"iceSeal","at":[21,6]}
  ],
+ "oneriHedef": {
+  "ad": {"tr":"Buz mührünü kır","en":"Break the ice seal"},
+  "list": [
+   {"id":"muhru-kir","kind":"destroy","objectId":"muhur"}
+  ]
+ },
  "izgara": 2,
  "kenar": {
   "ft": 30,
