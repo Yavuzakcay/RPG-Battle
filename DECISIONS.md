@@ -2,6 +2,17 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## AKIN-AYAR: Akın'ın ikinci ayar turu, ek seçim ve eşya şartı (2026-12-24; kural, kayıt ve oda protokolü sürümü değişmedi)
+
+- **Bütçe (kullanıcı):** Normal boss katı 1,35 → 1,2; 9. seviye çarpanı 0,68 → 0,75.
+- **Seviye eğrisi:** çarpan artık zorluk başına ayrı (`data/akin.json` `seviyeCarpani`), böylece bir satırı düzeltmek aynı seviyenin öbür satırlarını kaydırmaz. Ölçülen seviyelerin arası doğrusal, kişi başına bütçe her seviyede artar. 18–20 tahmin.
+- **Ölçüm:** 5 savaş, 3 / 5 / 9 / 13 / 17. seviye × üç zorluk × 50 koşu. 15 satırın 13'ü hedefte (±10). Tutmayan sekiz satıra birer düzeltme yapıldı. Hedef dışında kalan: 13. seviye Kolay %54, 17. seviye Normal %32; öneri `harita/belgeler/DENGE.md`'de, uygulanmadı.
+- **Ölçüm partisi:** `boss-hedef`. 9. seviyeye dek `a2-klasik` ile aynı dört kişi; `a2-klasik`'in 10+ seviye verisi yok, 13 ve 17'de 5. seviye büyüleriyle kalırdı.
+- **7 savaş (kullanıcı):** ayar yok. Bitiren, koşuda kazandıklarından birine ek olarak üç yeni eşyadan birini daha seçer. Yorum: "fazladan bir ödül seçimi", üç teklifli yeni bir seçim sayıldı; koşuda az eşya almış olan da yararlanır. Teklif koşunun tohumundan çıkar, ekran yeniden açılınca değişmez.
+- **Eşya kasmaya karşı (kullanıcı):** yenilgide eşya yalnız en az 3 savaş kazanıldıysa verilir. Zaferde şart yok. Kurulumda ve sonuç ekranında yazar. Eşikler veride (`kosuSonu`).
+- **Bulunan hata, düzeltildi:** iri düşman haritaya yerleşemeyince savaş kurulumda kalıyor, Game Master olmadığı için koşu tıkanıyordu (ölçümde 11 koşu). Koşu başlarken her durak bu partiyle kurulup denenir; sığmayan, oynanmamış ve düşmanların ortamına en çok uyan haritaya alınır. Başlamış koşular savaş açılırken aynı yoldan kurtulur. Bedeli koşu başında bir kez ≈0,16 sn (bu makine; telefonda ölçülmedi).
+- **Doğrulama:** typecheck; ilgili testler (29 dosya, 217 test) yeşil; build, ana parça 492,33 kB / 500; uçtan uca `node scripts/akin-e2e.mjs` telefon ve masaüstünde. `check:harita` ve `check:ses` atlandı (ilgisiz).
+
 ## BAGISIK-TEPKI-2: büyü seviyesine bağışıklık tepkiyle yapılan büyüde de geçerli (2026-12-24; kural sürümü 184, kayıt sürümü aynı)
 
 - **Hata:** bağışıklık (`buyuSeviyeBagisik`) yalnız büyü komutunun sonunda işliyordu. Tepkiyle yapılan büyü bu yoldan geçmediği için Kara Malek 6. seviye ve altındaki Hellish Rebuke'tan hasar alıyordu.
