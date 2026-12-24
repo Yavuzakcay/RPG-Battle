@@ -24,7 +24,7 @@ import { ruleVersion } from '../battle/ruleVersion';
 import { moveCostFn, speedHexes, terrainAt } from '../battle/movement';
 import { terrainSpellOn, terrainTags } from '../battle/terrainSpell';
 import { checkReach, monsterAttackReach, optionReach, spellReach, type Reach } from '../battle/range';
-import { hideInfo } from './stealthView';
+import { hideInfo, siperInfo } from './stealthView';
 import { getMap, haritaSecimi } from '../map/maps';
 import { kenarsiz } from '../battle/darKenar';
 import { TRIGGERED, activeRules, darkRule, dimLightOn, isBog, lightLevels, litHexes, ruleHex, ruleOf, zeminTuruOf } from '../battle/maprules';
@@ -265,7 +265,11 @@ export function terrainInfo(state: BattleState, o: Offset, actor?: Combatant, op
   // Kuyruk K71b (sürüm 57+): geçilmez engelde tırmanma bilgisi (yüzey DC'si ve çarpanı ya da tırmanılmaz).
   if (climbOn(state) && tt.movement === 'blocked' && !tt.outOfBounds && !tt.flyersPass) parts.push(((s) => (s ? V.climbable(s.topFt, s.dc, s.carpan) : V.unclimbable))(surfaceAt(state, o)));
   // Gizlenme (Görev K): saklanılabilir mi, neden; sırası gelen savaşçıya göre (bitişik düşman, gece, gözcü).
-  if (state.map) parts.push(hideInfo(state, actor, o));
+  const gizlen = state.map ? hideInfo(state, actor, o) : '';
+  if (gizlen) parts.push(gizlen);
+  // Görev SIPER-GIZLEN: burada hangi düşmana karşı siper alır.
+  const siper = siperInfo(state, actor, o);
+  if (siper) parts.push(siper);
   if (tt.hazard) parts.push(`${tt.hazard.damage} ${tt.hazard.damageType}`);
   if (isBog(state, o)) parts.push(V.bog);
   else if (tt.rule === 'deepWater' || (ruleOf(state, 'moat')?.terrain === tt.char)) parts.push(V.deepWater);

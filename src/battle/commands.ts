@@ -443,7 +443,7 @@ function executeInner(state: BattleState, cmd: Command, ctx: CommandContext, rng
   // Görev KARAR104-KALAN A7 (104+): bu komutta Unconscious olan elindekini düşürür.
   const knocked = unconsciousDropEvents(state, next);
   if (knocked.length) { next = applyEvents(next, knocked); events = [...events, ...knocked]; }
-  const reveal = revealEvent(state, next, cmd);
+  const reveal = revealEvent(state, next, cmd, events);
   if (reveal) { next = applyEvents(next, [reveal]); events = [...events, reveal]; }
   // GENEL96 C12 (sürüm 96+): saldırı zarı atan başka gizlenmişler (bonus vuruş, tepki, Ready, takip saldırısı).
   const attackRevealed = attackRevealEvents(state, next, events, reveal ? (reveal as { actorId: string }).actorId : undefined);

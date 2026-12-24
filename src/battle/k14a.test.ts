@@ -36,9 +36,12 @@ describe('sızma haritasında gizlenme', () => {
     const awake = hidden(arena([{ id: 'g', state: 'alarmed', hexes: [o(9, 8)] }], { A: o(2, 8), B: o(9, 8) }), 5);
     const seen = execute(awake, { type: 'move', actorId: 'A', to: o(3, 8) }, P1, high);
     expect(seen.ok && seen.events.find((e) => e.type === 'revealed')).toBeTruthy();
-    const old = hidden(arena(undefined, { A: o(2, 8), B: o(25, 15) }));
-    const r2 = execute(old, { type: 'move', actorId: 'A', to: o(3, 8) }, P1, high);
+    // SIPER-GIZLEN (188+): grupsuz haritada yürümek kendiliğinden bitirmez, bittiği yer denetlenir; 187 ve altı eski kural.
+    const open = hidden(arena(undefined, { A: o(2, 8), B: o(25, 15) }));
+    const r2 = execute({ ...open, kuralSurumu: 187 }, { type: 'move', actorId: 'A', to: o(3, 8) }, P1, high);
     expect(r2.ok && r2.events.find((e) => e.type === 'revealed')).toMatchObject({ reason: 'yürüdü' });
+    const r3 = execute(open, { type: 'move', actorId: 'A', to: o(3, 8) }, P1, high);
+    expect(r3.ok && r3.state.combatants.A?.hidden).toEqual({ dc: 30 }); // arada surlar: B görmüyor
   });
   it('parti yapay zekâsı: habersiz gözcü yakın ve açık sızma hedefi varken gizlenme yerinde gizlenir', () => {
     // 1 tabanlı (1,4) çalılık (g): gizlenme yeri; gözcü 8 altıgen doğuda, habersiz.

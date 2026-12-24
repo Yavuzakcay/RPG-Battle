@@ -3681,12 +3681,14 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
             const oa = moveAim.pv.opportunity;
             const ky = moveAim.pv.kenar;
             const yuru = (dikkatli: boolean) => { const to = moveAim.to; setMoveAim(null); run({ type: 'move', actorId, to, ...(dikkatli ? { dikkatli: true } : {}) }); };
-            const size = { w: 260, h: 60 + oa.length * 18 + (ky ? 72 : 0) };
+            const ifsa = moveAim.pv.ifsa;
+            const size = { w: 260, h: 60 + oa.length * 18 + (ky ? 72 : 0) + (ifsa ? 36 : 0) };
             const at = bubbleAt(px(moveAim.to), size, box, tokenR + 8);
             return (
               <div className="bubble warn" style={{ left: at.x, top: at.y, width: size.w }}>
                 {ky && <><strong data-testid="kenar-dc">{P.edge(ky.dc)}</strong><small>{P.edgeOdds(ky.pay, Math.round(ky.p * 100), ky.ft)}</small></>}
-                {(oa.length > 0 || !ky) && <strong>{P.moveRisk(oa.length, Math.round(oa.reduce((s, o) => s + o.damage, 0)))}</strong>}
+                {ifsa && <><strong data-testid="gizli-ifsa">{P.reveal}</strong><small>{t().view.revealWhy[ifsa.neden](state.combatants[ifsa.id]?.name ?? '')}</small></>}
+                {(oa.length > 0 || (!ky && !ifsa)) && <strong>{P.moveRisk(oa.length, Math.round(oa.reduce((s, o) => s + o.damage, 0)))}</strong>}
                 {oa.map((o, i) => <small key={i}>{P.oa(state.combatants[o.attackerId]?.name ?? o.attackerId, o.at ? hexText(o.at) : '', Math.round(o.damage))}</small>)}
                 <div className="choice">
                   <button className="ghost" onClick={() => setMoveAim(null)}>{t().common.cancel}</button>
