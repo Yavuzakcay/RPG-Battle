@@ -517,6 +517,12 @@ odadakini tutar, ölü karakterin kâğıdı salt okunurdur. Savaş sonunda öle
 son kadro durumunu ve ölüm kaydını saklar: oyuncu karakteri başka yerde diriltse de bu odaya dönünce odanın durumu geçerli. Oyuncu Yedek ya da Ölü
 karakterini de odaya gönderebilir; partiye yalnız Aktif girer.
 
+**Yoldaşlar (Görev YOLDAS-SAVAS, 2026-12-24; protokol 8 aynı).** `yoldaslar` ve `yoldasSecili` karakter JSON'unun içindedir. Odadayken yoldaşı yalnız
+Game Master verir, alır ve geri getirir (kurulumda "Yoldaşlar" katı); oyuncunun yamasından yalnız ad, savaşa gidecek yoldaş seçimi ve yaşayan yoldaşın
+durumu (dinlenme) geçer (`yoldasKilidi`). Son liste üyelik defterindedir (`UyelikKaydi.yoldaslar`). Savaş bitince yoldaşın canı ve ölümü önce kopyaya
+yazılıp `karakter_degisti` ile sahibine gider, `karakter_sonuc` eskisi gibi yalnız karakterin durumunu taşır. Katılımın son yanıtı istemcide durur
+(`OdaIstemci.sonGiris`): yanıt lobi abone olmadan gelirse de oturum anahtarı kaydedilir, ret yazılır. Uçtan uca `node scripts/yoldas-e2e.mjs`.
+
 ## 11. ODA-8: masa araçları (plan onaylandı 2026-12-19; §11.17)
 
 Durum: **plan, kod yok.** D&D Beyond kıyasında eksik kalan on masa aracı. Hepsi oda/masa katmanı, oyun kuralı değil:

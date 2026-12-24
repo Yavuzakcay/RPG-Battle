@@ -291,7 +291,7 @@ export const en: Strings = {
     fieldNames: {
       'sheet.name': 'name', status: 'HP and resources', 'status.hp': 'HP', 'status.hitDiceSpent': 'hit dice', 'status.resources': 'resources', 'status.slots': 'spell slots', hizalanma: 'Alignment', levelLog: 'level history',
       'sheet.classes': 'classes', 'sheet.subclassId': 'subclass', 'sheet.baseScores': 'ability scores', 'sheet.itemNames': 'items', 'sheet.armorName': 'armor', 'sheet.shield': 'shield', 'sheet.spellNames': 'spells', 'sheet.spellbook': 'spellbook',
-      'sheet.avatar': 'token', hikaye: 'story', zar: 'dice', classSkills: 'skills', otherSkills: 'skills',
+      'sheet.avatar': 'token', yoldaslar: 'companions', yoldasSecili: 'companion in battle', hikaye: 'story', zar: 'dice', classSkills: 'skills', otherSkills: 'skills',
     } as Record<string, string>,
     editCopy: 'Edit', edited: (name: string): string => `${name}: the change went to the player.`,
     editLocked: 'The character sheet is locked during a battle.',
@@ -1101,6 +1101,25 @@ export const en: Strings = {
       use: { heal: 'drink: healing', effect: 'drink/apply: timed effect', throw: 'throw: area/target', coat: 'coat weapon: extra damage' } as Record<string, string>,
       passive: 'lasting effect while carried' },
     noMechanic: 'not applied automatically (the Game Master handles it)',
+  },
+  yoldas: {
+    fold: (n: number, giden: string | null): string => `My companions${n ? ` (${n})` : ''}${giden ? ` · in battle: ${giden}` : ''}`,
+    gmTitle: 'Companions', gmHelp: 'A companion is a separate combatant on the party side, does not count toward the party limit and is played by its owner. In a room only the Game Master gives or takes companions.',
+    help: 'You can take one companion into battle. Its HP and condition carry over between battles; a long rest restores it.',
+    bos: 'No companions yet.', gider: 'Comes to battle', gitmez: 'Take no companion',
+    turler: { hepsi: 'All', hayvan: 'Beast', fuzyon: 'Fusion', tas: 'Gem dragon', dost: 'Ally only' } as Record<string, string>,
+    cr: (cr: string): string => `CR ${cr}`, can: (hp: number, max: number): string => `HP ${hp}/${max}`, bitkinlik: (n: number): string => `Exhaustion ${n}`, hak: 'daily uses spent',
+    ekle: 'Add', ekleBaslik: 'Add a companion', ara: 'Search companions', sonucYok: 'No matching companion.', daha: (n: number): string => `${n} more: search or pick a type.`,
+    ad: (kim: string): string => `${kim}: name`, cikar: 'Remove', cikarOnay: 'Yes, remove', getir: 'Bring back', getirTip: 'Returns with 1 HP.',
+    oda: (rooms: string): string => `While in a room only the Game Master gives or takes companions (${rooms}).`,
+    sifir: '0 HP: needs a long rest before battle.', kayitYok: 'This companion has no monster record; it does not enter battle.', savas: 'Companions cannot change during a battle.',
+    guclu: (ad: string, cr: string, sahip: string, seviye: number): string => `Strong companion: ${ad} (CR ${cr}), ${sahip} is level ${seviye}. The battle may become very easy.`,
+    guc: {
+      gamma: (n: string): string => `everyone in the party gains ${n} temporary HP at the start of battle`, sigma: (n: string): string => `everyone in the party heals ${n} after a won battle`,
+      alpha: 'the party breathes water, swims and has advantage on checks in water during battle', omega: 'no difficult terrain for the party within 30 ft; hidden objects are easier to find',
+      delta: 'rests remove 1 extra Exhaustion',
+    },
+    sahibi: (kim: string): string => `Companion of ${kim}`,
   },
   gm: {
     mapRules: {
