@@ -3,7 +3,7 @@
 2026-12-22. Kural sürümü ve kayıt sürümü değişmedi. Yapay zekâ koduna, `data/monsters.json`'a, mevcut sim partilerine ve Mora/Tarvok/Hex kâğıtlarına dokunulmadı.
 Hepsi taslaktır, son kararı kullanıcı verir.
 
-**Durum:** yedi kâğıt oyunda ve taze partiye göre ayarlı. Kara'nın bitmeyen savaşları düzeldi (Görev KARA-MALEK-2, bölüm 3). Dinlenmesiz zincir için hedef eğriye yaklaşan bir kurulum bulundu, kullanıcı kabul etti; 176'da yeniden ölçüldü: Kara Malek hedefinde (dinlenmiş zincir partisine karşı %17), 4–6. kademe hedefin 23–39 puan üstünde (bölüm 4). Zincir henüz oyuna bağlı değil.
+**Durum:** yedi kâğıt oyunda ve taze partiye göre ayarlı. Kara'nın bitmeyen savaşları düzeldi (Görev KARA-MALEK-2, bölüm 3). Dinlenmesiz zincir için hedef eğriye yaklaşan bir kurulum bulundu, kullanıcı kabul etti; 181'de yeniden ayarlandı: 4. kademe hedefte (%50), 5. ve 6. kademe hedefin 10 ve 8 puan altında, Kara Malek kabul aralığında (dinlenmiş zincir partisine karşı %24; bölüm 4). Zincir henüz oyuna bağlı değil.
 
 ## 1. Taze partiye karşı sonuç
 
@@ -62,9 +62,30 @@ Altı renkli hâl art arda, arada hiç dinlenme yok; yalnız Kara'dan önce bir 
 | Can eki | 50 | 25 | 10 | 240 | 200 | 1 |
 | Hâlin en yüksek büyü seviyesi | 7 | 7 | 6 | 5 | 4 | 3 |
 | Faz 2 geçici canı | 1d4 | 1d4 | 1d4 | 1d4 | 1d4 | 1d4 |
-| Efsanevi eylem hasar çarpanı | 0,1 | 0,1 | 0,1 | 0,1 | 0,1 | 0,1 |
+| Efsanevi eylem hasar çarpanı | 0,1 | 0,1 | 0,1 | **1** | **0,3** | 0,1 |
 
-**Son ölçüm: 100 zincir, kural sürümü 176** (2026-12-24, tohum 1–100, tur sınırı 30; sınırda kalan savaş kayıp sayılır):
+**Son ölçüm: 100 zincir, kural sürümü 181** (2026-12-24, Görev MALEK-KADEME-AYAR; tohum 1–100, tur sınırı 30; sınırda kalan savaş kayıp sayılır):
+
+| Savaştan sonra | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|---|
+| Hedef (birikimli %) | 90 | 80 | 70 | 50 | 40 | 30 |
+| Ölçülen (birikimli %) | 100 | 100 | 98 | **50** | **30** | **22** |
+| Fark (puan) | +10 | +20 | +28 | 0 | −10 ⚠ | −8 ⚠ |
+| Önceki kurulum (176) | 100 | 100 | 98 | 89 | 71 | 53 |
+| Varan partinin kazanması % | 100 | 100 | 98 | 51 | 60 | 73 |
+| Yenilen parti (sayı) | 0 | 0 | 0 | 48 | 20 | 4 |
+| 30 turda bitmeyen (sayı) | 0 | 0 | 2 | 0 | 0 | 4 |
+| Varışta parti canı % | 100 | 85 | 64 | 54 | 32 | 28 |
+| Varışta 5+ slot | 18,0 | 15,4 | 12,2 | 3,5 | 1,9 | 0,3 |
+
+- **1–3. kademe bozulmadı:** ayarlarına dokunulmadı, sonuç aynı (100 / 100 / 98).
+- **Ayar turu (tek tur; her değer önceki savaşı geçen partilerle 60 savaş):** can eki etkisiz kaldığı için efsanevi hasar çarpanı ve hâlin en yüksek büyü seviyesi denendi.
+  - 4. kademe (Altın), çarpan × en yüksek büyü: 0,5 × 5 → %82, 0,5 × 6 → %70, 1 × 5 → **%53**, 1 × 6 → %55. Büyü seviyesi 5 kaldı, çarpan **1** oldu.
+  - 5. kademe (Ak), çarpan: 0,1 → %83, 0,3 → %75. **0,3** seçildi (gereken koşullu oran %80).
+  - 6. kademe (Mor), çarpan: 0,1 → %85, 0,3 → %68. Kayıpların çoğu 0,3'te tur sınırı (19 kaybın 13'ü); **0,1** kaldı.
+- **5. ve 6. kademe tutmadı ⚠:** 5. kademe denemede %75, zincirde %60 çıktı (50 parti). Fark iki standart hata kadar; denemede havuz küçüktü, sayı büyük olasılıkla iyimserdi. 6. kademenin açığı 5'ten geliyor. İkinci ayar turu yapılmadı (kullanıcı kararı: bir tur). Sıradaki deneme 5. kademe çarpanını 0,1'e geri almak olur; ölçülmedi.
+
+**Önceki ölçüm: 100 zincir, kural sürümü 176** (2026-12-24, tohum 1–100, tur sınırı 30; sınırda kalan savaş kayıp sayılır):
 
 | Savaştan sonra | 1 | 2 | 3 | 4 | 5 | 6 |
 |---|---|---|---|---|---|---|
@@ -82,7 +103,7 @@ Altı renkli hâl art arda, arada hiç dinlenme yok; yalnız Kara'dan önce bir 
   - 4. kademe (Altın): can eki 1, 60, 120, 180, 240, 360, 480 ile kazanma hep %92–95. Kazananlardaki ölü 0,14'ten 0,49'a çıkıyor, 5+ slot 2,9'dan 2,0'a iniyor. Can eki en çok 500 olabilir. **240** seçildi: oranı değil, sonraki savaşa varan partiyi etkiler.
   - 5. kademe (Ak): 1 → %86, 60 → %81, 120 → %72, 200 → %69, 320 → %64–80, 500 → %63–74. 200'den sonra ayırt edilebilir etki yok; **200** seçildi.
   - 6. kademe (Mor): **1** kaldı. Mor'un partiyi yendiği savaş neredeyse yok, kayıplar tur sınırı. Can eki 200 ile %49, 400 ile %29 çıkıyor ama bütün kayıplar bitmeyen savaş; can eki 1 ile tur sınırı 30 yerine 60 olunca oran %67'den %82'ye çıkıyor. Hedefi bu yolla tutturmak savaşı zorlaştırmaz, yalnız uzatır.
-- 4–6. kademenin hedefe inmesi için can eki dışında bir düğme gerekir (en yüksek büyü seviyesi, efsanevi çarpan, Faz 2 geçici canı). Kullanıcı kararı bekliyor.
+- 4–6. kademenin hedefe inmesi için can eki dışında bir düğme gerekiyordu; 181'de efsanevi çarpanla yapıldı (yukarıda).
 
 **Kurulumlar yan yana** (birikimli %; ilk üçü 24 zincir):
 
@@ -92,14 +113,16 @@ Altı renkli hâl art arda, arada hiç dinlenme yok; yalnız Kara'dan önce bir 
 | E: en altta + 8. ve 9. seviye yuvasız | 164 | 100 | 100 | 88 | 58 | 13 | 0 |
 | E: dengeli can eki, 8. ve 9. seviye yuvasız | 164 | 96 | 63 | 4 | 0 | 0 | 0 |
 | KARA-MALEK-2 kurulumu, 4–6. kademe can eki 1 (100 zincir) | 169 | 99 | 99 | 91 | 81 | 51 | 30 |
-| **Yürürlükteki kurulum (100 zincir)** | 176 | 100 | 100 | 98 | 89 | 71 | 53 |
+| 4–6. kademe can eki 240 / 200 / 1 (100 zincir) | 176 | 100 | 100 | 98 | 89 | 71 | 53 |
+| **Yürürlükteki kurulum: çarpan 1 / 0,3 / 0,1 (100 zincir)** | 181 | 100 | 100 | 98 | 50 | 30 | 22 |
 
 **Kara Malek'ten önce bir uzun dinlenme** (kullanıcı kararı 2026-12-23): kurallı; ölü üye ölü kalır, 0 candaki 1 canla kalkar. Hedef: altıyı geçip dinlenen partinin Kara'yı yenme oranı %20 (kabul %15–25).
 
-- **Sonuç (kural sürümü 176, can eki 300, 108 savaş; 100 zincirde altıyı geçen 53 partinin havuzu, tur sınırı 40): %17** (18 galibiyet, 2 bitmeyen, ortalama 14,9 tur). Kabul aralığında.
+- **Sonuç (kural sürümü 181, can eki 300, 108 savaş; 100 zincirde altıyı geçen 22 partinin havuzu, tur sınırı 40): %24** (26 galibiyet, 4 bitmeyen, ortalama 16,8 tur). Kabul aralığında (15–25), üst sınıra yakın. Kara'nın ayarı değişmedi; artış varan partiden geliyor: dört kişiyle gelen 64/108'den 89/108'e çıktı, dört kişilik partinin oranı neredeyse aynı (%22 → %24). Havuz 22 parti olduğu için sayı 176'dakinden belirsiz ⚠.
+- **Önceki sonuç (kural sürümü 176, can eki 300, 108 savaş; 100 zincirde altıyı geçen 53 partinin havuzu, tur sınırı 40): %17** (18 galibiyet, 2 bitmeyen, ortalama 14,9 tur). Kabul aralığında.
 - Ayar turu (24'er savaş): can eki 100 → %29, 150 → %25, 200 → %25, 300 → %17. Yürürlükteki 300 kaldı.
-- Bütün zincirlerin yaklaşık %9'u yedi hâli de yener (0,53 × 0,17).
-- Dinlenme ölüyü diriltmediği için sonuç ayakta kalan üye sayısına bağlı: dört kişiyle 14/64 (%22), üç kişiyle 4/26 (%15), iki ya da tek kişiyle 0/18.
+- Bütün zincirlerin yaklaşık %5'i yedi hâli de yener (0,22 × 0,24; 176'da %9).
+- Dinlenme ölüyü diriltmediği için sonuç ayakta kalan üye sayısına bağlı (176): dört kişiyle 14/64 (%22), üç kişiyle 4/26 (%15), iki ya da tek kişiyle 0/18.
 
 **Kurulum henüz oyunda değil.** Kademe can eki, `enYuksekBuyu`, Faz 2 canı ve efsanevi çarpan yalnız ölçüm aracında uygulanır (`src/sim/kademeZincir.ts --zincir malek-dinlenmesiz`); oyunda her hâl kâğıdındaki taze parti değerleriyle gelir. **Dördü de zincir oyuna bağlanırken yapılacak.**
 

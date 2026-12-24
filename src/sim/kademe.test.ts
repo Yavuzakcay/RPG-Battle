@@ -52,6 +52,8 @@ describe('kademe tablosu (Malek zinciri)', () => {
     const alti = D.kademeler.slice(0, 6);
     // YZ-DUVAR-ZAMAN ayar turu (176): 4. ve 5. kademenin can eki artırıldı (240, 200); 6. kademede can eki yalnız tur sınırını doldurur, 1 kaldı.
     expect(alti.map((k) => k.canEk)).toEqual([50, 25, 10, 240, 200, 1]);
+    // MALEK-KADEME-AYAR (181): can eki yetmeyince 4. ve 5. kademede efsanevi eylemlerin hasarı artırıldı; ilk üç ve 6. kademe aynı.
+    expect(alti.map((k) => k.efsaneviCarpan)).toEqual([0.1, 0.1, 0.1, 1, 0.3, 0.1]);
     alti.slice(1).forEach((k, i) => {
       expect(k.enYuksekBuyu!, `${i + 2}. kademe`).toBeLessThanOrEqual(alti[i]!.enYuksekBuyu!);
     });
