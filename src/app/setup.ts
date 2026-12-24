@@ -467,6 +467,8 @@ export function battleSummary(events: BattleEvent[], state: BattleState): {
   for (const e of events) {
     if (e.type === 'attack_resolved') hit(e.actorId, e.targetId, e.appliedDamage, e.targetHpAfter);
     if (e.type === 'save_resolved') hit(e.actorId, e.targetId, e.appliedDamage, e.targetHpAfter);
+    // Görev SAVAS-SONU: isabete eklenen ayrı hasar (Eldritch Smite, Hellish Rebuke) da sayılır.
+    if (e.type === 'extra_damage') hit(e.actorId, e.targetId, e.applied, e.targetHpAfter);
     if (e.type === 'map_effect' && e.damage) hit(null, e.targetId, e.damage.applied, e.hpAfter ?? 1);
     if (e.type === 'mastery_applied' && e.damage) hit(e.actorId, e.targetId, e.damage.applied, e.hpAfter ?? 1);
     if (e.type === 'healed') { const a = rows.get(e.actorId); if (a) a.healed += e.amount; }

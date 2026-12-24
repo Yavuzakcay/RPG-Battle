@@ -11,6 +11,8 @@ import { resourceLabel } from './ui/classLabel';
 import { sinif97On } from './battle/sinif97Surum';
 import { karar101On } from './battle/karar101Surum';
 import { heroic112On } from './battle/heroic112Surum';
+import { SavasKartlari } from './ui/SavasKartlari';
+import { titresimOf, titret } from './ui/titresim';
 import { teslimOldu } from './battle/teslimSurum';
 import { TeslimAkibeti, TeslimOnayi, TeslimSatiri } from './ui/gm/Teslim';
 import { heldBy } from './battle/karar101';
@@ -1245,6 +1247,9 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
     seenDamage.current = session.events.length;
     // Zar tepsisiyle çakışmasın: önce zarlar döner, sonuç ve hasar işaretleri ardından gelir.
     const lead = diceLead(liveDiceRolls(fresh, 0).length, timings);
+    // Görev SAVAS-SONU: telefonda kısa titreşim, zarın sonucuyla birlikte.
+    const vib = titresimOf(fresh, session.state);
+    if (vib) window.setTimeout(() => titret(vib), lead);
     const items = damageHits(fresh).map((h, i) => ({ ...h, id: Math.random(), delay: lead + i * FLOAT_STAGGER_MS }));
     const marks = outcomeMarks(fresh).map((m, i) => ({ ...m, id: Math.random(), delay: lead + i * FLOAT_STAGGER_MS }));
     if (items.length === 0 && marks.length === 0) return;
@@ -4007,6 +4012,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                 </div>
                 <NewDiceNotice />
                 <TeslimAkibeti state={state} {...(props.watch ? {} : { onChoose: (choice) => setSession((s) => dispatch(s, { type: 'surrender_fate', choice, zaman: new Date().toISOString() }, Math.random, GM_CONTEXT)) })} />
+                <SavasKartlari events={session.events} state={state} />
                 <table>
                   <thead><tr>{B.summary.cols.map((h) => <th key={h}>{h}</th>)}</tr></thead>
                   <tbody>

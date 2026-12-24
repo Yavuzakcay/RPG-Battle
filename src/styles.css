@@ -512,6 +512,21 @@ li.soft-warn { color: #9a7a3a; border-left: 3px dashed #c9a24d; padding-left: 8p
 .summary-head { display: flex; align-items: center; gap: 12px; font-size: 18px; }
 .summary-head span { flex: 1; font-size: 13px; color: #b8c6cf; }
 .hud-banner table { border-collapse: collapse; }
+/* Görev SAVAS-SONU: öne çıkan kartlar (tablonun üstünde, en çok 3; dar ekranda alt alta). */
+.savas-kartlari { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; padding: 0; }
+.savas-kartlari li { flex: 1 1 170px; display: flex; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid rgba(255, 214, 102, 0.45); border-radius: 12px; background: rgba(255, 214, 102, 0.1); animation: savas-kart 0.4s ease-out backwards; }
+.savas-kartlari span { display: flex; flex-direction: column; min-width: 0; }
+.savas-kartlari small { color: #ffd666; font-size: 12px; }
+.savas-kartlari strong { font-size: 15px; }
+.savas-kartlari em { font-style: normal; font-size: 13px; color: #d5dee4; }
+@keyframes savas-kart { from { opacity: 0; transform: translateY(8px); } }
+@media (prefers-reduced-motion: reduce) { .savas-kartlari li { animation: none; } }
+/* Sonuç paneli telefonda ekrana sığar (eskiden tablo iki yandan taşıyordu). */
+@media (max-width: 520px) {
+  .hud-banner.summary { box-sizing: border-box; width: calc(100% - 12px); max-width: none; padding: 12px 10px; font-size: 12px; }
+  .hud-banner.summary th, .hud-banner.summary td { padding: 3px; }
+  .savas-kartlari li { flex-basis: 100%; }
+}
 .hud-banner th, .hud-banner td { padding: 3px 8px; text-align: right; border-bottom: 1px solid rgba(255, 255, 255, 0.15); }
 .hud-banner th:first-child, .hud-banner td:first-child { text-align: left; }
 .hud-banner tr.enemies td:first-child { color: #ff9b9b; }

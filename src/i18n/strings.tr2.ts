@@ -551,6 +551,7 @@ export const TR_EXTRA = {
     theme: 'Tema', themeAuto: 'Otomatik', themeLight: 'Açık', themeDark: 'Koyu', diceAnim: 'Zar animasyonu', diceAnimHelp: 'Atılan zarların gösterimi; Hızlı her zaman 2D.',
     devHelp: 'Test ve geliştirme araçları, deneysel özellikler.', journey: 'Yolculuk (deneme)', journeyHelp: 'Ana menüye deneme girişi ekler.',
     on: 'Açık', off: 'Kapalı',
+    titresim: 'Titreşim', titresimHelp: 'Kritik vuruşta, kahraman düşünce ve zaferde telefon kısa titrer.',
     video: 'Savaş sonu videosu', videoHelp: 'Savaş bitince kısa bir video oynar.',
     bossIntro: 'Boss giriş kartı', bossIntroHelp: 'Boss savaşı açılırken haritadan önce bossun görseli ve adı gösterilir (dokununca geçer).',
     preview: 'Hamle önizlemesi', previewHelp: 'Hedef seçince sonucu önceden gösterir.', detail: 'Ayrıntı', short: 'Kısa', full: 'Tam',
@@ -1432,6 +1433,11 @@ export const TR_EXTRA = {
       cols: ['Savaşçı', 'Verdiği', 'Aldığı', 'İyileştirdiği', 'Düşürdüğü', 'Son HP'], civilian: ' (masum)',
       status: { ayakta: '', 'düştü': 'düştü', 'öldü': 'öldü', teslim: 'teslim oldu' } as Record<string, string> },
     enemyPlay: 'Düşmanı oynat', log: (open: boolean): string => (open ? 'Günlüğü kapat' : 'Günlük'),
+    savasSonu: {
+      label: 'Öne çıkanlar', title: { kurtaran: 'Son anda kurtaran', vurus: 'En büyük vuruş', deviren: 'En çok deviren', iyilestiren: 'En çok iyileştiren', goguslenen: 'En çok hasarı göğüsleyen' },
+      kurtaran: (who: string, fails: number) => (fails >= 3 ? `${who} ölümden döndü` : fails > 0 ? `${who}, ${fails} başarısız ölüm kurtarmasıyla` : `${who} yeniden ayakta`),
+      vurus: (n: number, who: string, crit: boolean) => `${who}: ${n} hasar${crit ? ' (kritik)' : ''}`, deviren: (n: number) => `${n} düşman`, iyilestiren: (n: number) => `${n} HP`, goguslenen: (n: number) => `${n} hasar aldı, ayakta kaldı`,
+    },
     teslim: {
       button: 'Teslim oldu', all: (n: number) => `Kalan düşmanların hepsi (${n})`, title: (who: string) => `${who} teslim olsun mu?`, titleAll: (n: number) => `Kalan ${n} düşman teslim olsun mu?`,
       text: 'Savaştan çıkar ve yenilmiş sayılır (XP verir). Büyüleri ve konsantrasyonu biter. Geri alınamaz.', go: 'Teslim oldu',

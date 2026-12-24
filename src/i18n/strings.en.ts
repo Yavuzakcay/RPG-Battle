@@ -113,6 +113,7 @@ export const en: Strings = {
     theme: 'Theme', themeAuto: 'Auto', themeLight: 'Light', themeDark: 'Dark', diceAnim: 'Dice animation', diceAnimHelp: 'How rolled dice are shown; Fast is always 2D.',
     devHelp: 'Testing and development tools, experimental features.', journey: 'Journey (trial)', journeyHelp: 'Adds a trial entry to the main menu.',
     on: 'On', off: 'Off',
+    titresim: 'Vibration', titresimHelp: 'The phone buzzes briefly on critical hits, when a hero drops, and on victory.',
     video: 'End-of-battle video', videoHelp: 'A short video plays when a battle ends.',
     bossIntro: 'Boss intro card', bossIntroHelp: 'When a boss battle opens, the picture and name of the boss are shown before the map (tap to skip).',
     preview: 'Move preview', previewHelp: 'Shows the result before you confirm.', detail: 'Detail', short: 'Short', full: 'Full',
@@ -1968,6 +1969,11 @@ export const en: Strings = {
       cols: ['Fighter', 'Dealt', 'Taken', 'Healed', 'Downed', 'Final HP'], civilian: ' (civilian)',
       status: { ayakta: '', 'düştü': 'down', 'öldü': 'dead', teslim: 'surrendered' } as Record<string, string> },
     enemyPlay: 'Play enemy turn', log: (open: boolean) => (open ? 'Close log' : 'Log'),
+    savasSonu: {
+      label: 'Highlights', title: { kurtaran: 'Last-moment rescue', vurus: 'Biggest hit', deviren: 'Most takedowns', iyilestiren: 'Top healer', goguslenen: 'Took the most punishment' },
+      kurtaran: (who: string, fails: number) => (fails >= 3 ? `${who}, back from the dead` : fails > 0 ? `${who}, at ${fails} failed death save${fails > 1 ? 's' : ''}` : `${who} back on their feet`),
+      vurus: (n: number, who: string, crit: boolean) => `${who}: ${n} damage${crit ? ' (critical)' : ''}`, deviren: (n: number) => `${n} enemies`, iyilestiren: (n: number) => `${n} HP`, goguslenen: (n: number) => `Took ${n} damage and stayed up`,
+    },
     teslim: {
       button: 'Surrendered', all: (n: number) => `All remaining enemies (${n})`, title: (who: string) => `Does ${who} surrender?`, titleAll: (n: number) => `Do the remaining ${n} enemies surrender?`,
       text: 'They leave the battle and count as defeated (XP is awarded). Their spells and concentration end. This cannot be undone.', go: 'Surrendered',
