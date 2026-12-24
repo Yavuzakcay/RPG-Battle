@@ -65,9 +65,14 @@ export function kopyaAyir(anahtar: string, d: Depo | null = yerelDepo()): void {
   try { const ham = d?.getItem(anahtar); if (d && ham) ayir(anahtar, '', ham, d); } catch { /* depo kapalı */ }
 }
 
-/** Anahtardaki JSON; yoksa null. Okunamıyorsa ya da `uygun` değilse ham metin ayrılır, null döner. */
-export function jsonOku<T>(anahtar: string, d: Depo | null = yerelDepo(), uygun: (v: unknown) => boolean = nesneMi): T | null {
+/**
+ * Anahtardaki JSON; yoksa null. Okunamıyorsa ya da `uygun` değilse ham metin ayrılır, null döner. Yazılamamış son hâl varsa o okunur
+ * (oku-değiştir-yaz zinciri depo doluyken önceki değişikliği düşürmesin); `depodan`: yalnız depodaki.
+ */
+export function jsonOku<T>(anahtar: string, d: Depo | null = yerelDepo(), uygun: (v: unknown) => boolean = nesneMi, depodan = false): T | null {
   let ham: string | null = null;
+  const bekleyen = !depodan && d === yerelDepo() ? yazilamayan.get(anahtar) : undefined;
+  if (bekleyen) try { const v: unknown = JSON.parse(bekleyen); if (uygun(v)) return v as T; } catch { /* depodaki okunur */ }
   try { ham = d?.getItem(anahtar) ?? null; } catch { /* depo kapalı */ }
   if (!ham) return null;
   try { const v: unknown = JSON.parse(ham); if (uygun(v)) return v as T; } catch { /* aşağıda ayrılır */ }
@@ -83,6 +88,8 @@ export interface ListeTuru<T> {
   ad: (ham: Record<string, unknown>) => unknown;
   /** Liste dosyada bir nesnenin alanıysa o alan (`{ surum, odalar }`). */
   alan?: string;
+  /** Yazılamamış hâl değil hep depodaki okunur (listeyi uygulama bellekte tutuyor ya da kullanıcıya "kaydedilmedi" dendi). */
+  depodan?: true;
   /** Okundu ama içinden kayıt düştü: ham hâli de ayrılır. */
   eksik?: (ham: Record<string, unknown>, yeni: T) => boolean;
 }
@@ -90,7 +97,7 @@ export interface ListeTuru<T> {
 /** Liste kaydını öğe öğe okur; okunamayanlar ayrılır, ötekiler etkilenmez. */
 export function listeOku<T>(t: ListeTuru<T>, d: Depo | null = yerelDepo()): T[] {
   const { anahtar, alan } = t;
-  const dosya = jsonOku<unknown>(anahtar, d, (v) => Array.isArray(alan ? nesneMi(v) && (v[alan] ?? []) : v));
+  const dosya = jsonOku<unknown>(anahtar, d, (v) => Array.isArray(alan ? nesneMi(v) && (v[alan] ?? []) : v), t.depodan);
   tutulan.delete(anahtar);
   if (!dosya || !d) return [];
   const ham = (alan ? (dosya as Record<string, unknown>)[alan] ?? [] : dosya) as unknown[];

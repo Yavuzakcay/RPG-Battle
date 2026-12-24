@@ -25,7 +25,7 @@ export type DepoHata = 'dolu' | 'gecersiz' | 'sinir' | 'yok';
 
 /** Görev SAGLAMLIK: okunamayan canavar silinmez, ayrılır (`depo.ts`). */
 const TUR: ListeTuru<KayitliCanavar> = {
-  anahtar: CANAVARLARIM_KEY, alan: 'kayitlar', ad: (k) => k.ad ?? k.id,
+  anahtar: CANAVARLARIM_KEY, alan: 'kayitlar', depodan: true, ad: (k) => k.ad ?? k.id,
   oku: (k) => (nesneMi(k) && typeof k.id === 'string' && Array.isArray(k.fazlar) ? k as unknown as KayitliCanavar : null),
 };
 const okuHam = (): KayitliCanavar[] => listeOku(TUR);

@@ -203,6 +203,17 @@ describe('öteki kayıtlar', () => {
     expect(loadRooms()).toHaveLength(1);
     expect(ayrilan()).toHaveLength(2);
   });
+  it('oda: depo doluyken art arda iki değişiklik de kalır, yer açılınca ikisi birden yazılır', () => {
+    const { list, room } = createRoom([], 'Perşembe', DEFAULT_KURALLAR);
+    saveRooms(list);
+    d.sinir = 10;
+    saveRooms(createRoom(loadRooms(), 'Cuma', DEFAULT_KURALLAR).list);
+    saveRooms(loadRooms().map((o) => (o.id === room.id ? { ...o, ad: 'Salı' } : o)));
+    expect(loadRooms().map((o) => o.ad).sort()).toEqual(['Cuma', 'Salı']);
+    d.sinir = Infinity;
+    expect(yenidenYaz()).toBe(true);
+    expect(loadRooms().map((o) => o.ad).sort()).toEqual(['Cuma', 'Salı']);
+  });
   it('kampanya: okunamayan kampanya ve düşen not ayrılır', () => {
     const id = 'a'.repeat(32), id2 = 'b'.repeat(32);
     d.m.set('rpg-battle-kampanya', JSON.stringify({ surum: 1, kampanyalar: [{ id, odaId: 'o', ad: 'Kuzey', notlar: [{ bozuk: 1 }] }, { id: id2, ad: 'Odasız' }] }));

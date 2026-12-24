@@ -28,7 +28,7 @@ const okunur = (c: unknown): c is SavedCharacter => {
     && Array.isArray(s.itemNames) && [c.classSkills, c.otherSkills, s.spellNames, s.weapons, s.expertise].every(dizi);
 };
 const TUR: ListeTuru<SavedCharacter> = {
-  anahtar: KARAKTER_KEY, oku: (c) => (okunur(c) ? uyelikGoc(migrateCharacterAlignment(c.classSkills && c.otherSkills ? c : { ...c, classSkills: c.classSkills ?? [], otherSkills: c.otherSkills ?? [] })) : null),
+  anahtar: KARAKTER_KEY, depodan: true, oku: (c) => (okunur(c) ? uyelikGoc(migrateCharacterAlignment(c.classSkills && c.otherSkills ? c : { ...c, classSkills: c.classSkills ?? [], otherSkills: c.otherSkills ?? [] })) : null),
   ad: (c) => (nesneMi(c.sheet) ? c.sheet.name : c.id),
 };
 
