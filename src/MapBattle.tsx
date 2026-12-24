@@ -1101,10 +1101,12 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
   // Y2 G2: "Düşmanı oynat" düşman turlarını tek tek oynatır, aralarında bir çerçeve bırakır (yapay zekâ kararları arayüzü
   // uzun süre bloklamasın). Zar ya da tepki beklerken durur; zar istemi iptal edilince zincir de biter.
   const [enemyRun, setEnemyRun] = useState(0);
-  // Görev YZ-HIZ: ilk düşman turuna kadar boş anlarda ısıtma (kararları değiştirmez); izleyen cihaz karar vermez.
+  // Görev YZ-HIZ: savaş başına bir kez, ilk düşman turuna kadar boş anlarda ısıtma (kararları değiştirmez); izleyen cihaz karar vermez.
+  const oynadi = useRef(false);
   const oynuyor = enemyRun > 0;
+  if (oynuyor) oynadi.current = true;
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  useEffect(() => (active && !oynuyor && !watch ? isit(state) : undefined), [active, oynuyor, !watch]);
+  useEffect(() => (active && !oynuyor && !watch && !oynadi.current ? isit(state) : undefined), [active, oynuyor, !watch]);
   // Görev ODA-4: çevrimiçi odada bağlantısı kopan oyuncunun sırası. Game Master karar verir (bekle / yapay zekâ oynasın /
   // GM oynasın / turu atla); "yapay zekâ" kararında tur `autoplayPartyTurn` ile oynanır (oyuncu dönünce sıradaki turdan
   // itibaren kontrol ona geçer: host kararı sıra geçince kaldırır).

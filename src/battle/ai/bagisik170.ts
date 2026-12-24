@@ -12,6 +12,7 @@ import { guardedType, guardFactor } from '../bossSavunma';
 import { freeCast } from '../economy';
 import { resourceLeft, type AttackOption, type BattleEvent, type BattleState, type Combatant, type Command } from '../types';
 import { profileIn } from '../zones';
+import { canavarKimligi } from '../shapeMonsterCore';
 import { sightSenseFt } from '../sight';
 import { isabetIseYarar } from './preview';
 
@@ -52,7 +53,7 @@ export function yerdenBagimsizBos(state: BattleState, actor: Combatant, cmd: Com
   if (cmd.type !== 'attack' || cmd.cunning?.length || cmd.brutal || cmd.mastery || cmd.grab) return false;
   const o = cmd.option;
   if (o.spell || o.beast || o.pact || o.bumerang || (o.mastery && !YERSIZ_USTALIK.has(o.mastery))) return false;
-  if (actor.paket || actor.imza || actor.shape || actor.monsterId || actor.tabanId || actor.buffs?.length || actor.riding) return false;
+  if (actor.paket || actor.imza || actor.shape || canavarKimligi(actor) || actor.buffs?.length || actor.riding) return false;
   if (actor.effects?.some((e) => e.aura || e.auras?.length || e.inspireUses?.length)) return false;
   // Kopyaları yalnız özel duyulu saldıran yakından ayırt eder (`mirrorImageHit`).
   if ((sightSenseFt(state, actor) > 0 || actor.effects?.some((e) => e.tremorsense)) && state.combatants[cmd.targetId]?.effects?.some((e) => e.images)) return false;

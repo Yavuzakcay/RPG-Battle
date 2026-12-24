@@ -84,6 +84,7 @@ import { canSee, hasDarkness, isRiskyHex, perceivedLevel, ruleOf, stuckInBog } f
 import { danceLinked, isCombined } from './danceLights';
 import { masteryMechanic } from '../rules/mastery';
 import { hatBellegiAc, heightOf } from './cover';
+import { canavarKimligi } from './shapeMonsterCore';
 import { heightAt, heightCombatRule, katmanOn } from './heights';
 import { climbOdds, surfaceAt, surfacesNear } from './climbing';
 import { hasStandData, katlarOf, stairsAt, standAlt, standingOn, surTop } from './stand';
@@ -159,7 +160,7 @@ import { IMZA_SPECS } from './imza';
 import { imzaHintCmds } from './imzaAi';
 import { hasImza } from './imzaCore';
 import { GAZE_KEY, SPIDER_KEY } from './karadul';
-import { candidatesFor, registerAction, type AiHelpers, type Candidate } from './ai/actions';
+import { actionDescriptors, candidatesFor, registerAction, type AiHelpers, type Candidate } from './ai/actions';
 import { bossItemRank, bossSpellRank, difficultyOf, evaluateCandidates, meleeMinded, pickByDifficulty, roleOf, type EnIyi } from './ai/evaluate';
 import { bossEsya113On } from './bossEsya113Surum';
 import { moraDengeOn } from './moraDengeSurum';
@@ -742,10 +743,6 @@ export function quakeCollapseValue(state: BattleState, actor: Combatant, spell: 
 }
 
 /**
- * Görev YZ-HIZ: noktaya kurulan kalıcı alanın (duvar, kafes, seçmeli alan, çöken yapı dışında) altıgenleri, içindeki düşmanlar ve
- * büyücü dışındaki dostlar büyücünün yerinden bağımsız: taban durum ve yaratık başına bir kez.
- */
-/**
  * Görev YZ-HIZ: alan büyüsü yapılabiliyorsa kuracağı alanın altıgenleri (yoksa null): alan kurulup save'leri, tepkileri ve komut sonu
  * hesaplanmadan. Sonucu tam denemenin olayları belirleyebiliyorsa (alandaki hasara bağışık düşman, büyü seviyesi bağışıklığı, durmuş zaman)
  * tam denenir.
@@ -767,6 +764,10 @@ function kurulacakZemin(state: BattleState, actor: Combatant, cmd: Command): Off
   return made?.type === 'zone_created' ? made.zone.hexes : null;
 }
 
+/**
+ * Görev YZ-HIZ: noktaya kurulan kalıcı alanın (duvar, kafes, seçmeli alan, çöken yapı dışında) altıgenleri, içindeki düşmanlar ve
+ * büyücü dışındaki dostlar büyücünün yerinden bağımsız: taban durum ve yaratık başına bir kez.
+ */
 interface SabitZemin { hexes: Offset[]; deger: boolean; dusman: number; dost: boolean; kendi: boolean }
 const sabitZeminler = new WeakMap<BattleState, Map<string, Map<string, SabitZemin>>>();
 function sabitZemin(state: BattleState, actor: Combatant, s: Spell): Map<string, SabitZemin> | null {
@@ -2350,19 +2351,25 @@ export function chooseCommand(state: BattleState): Command {
 }
 /**
  * Görev YZ-HIZ: soğuk başlangıç. Sayfadaki ilk kararlar, motor kodu daha hiç çalışmadığı için aynı kararın ısınmışından 1,5–2 kat uzun
- * sürer. Her adım yapay zekânın oynayacağı bir düşmanın (türü başına bir) tek komut denemesidir; arayüz adımları savaş açılınca boş
+ * sürer. Her adım yapay zekânın oynayacağı bir düşmanın (türü başına bir) tek aday kuralı ya da tek komut denemesidir; arayüz adımları savaş açılınca boş
  * anlarda yürütür (`ui/yzIsitma.ts`). Saf: durum, zar ve sonraki kararlar değişmez, sonuçlar atılır.
  */
 export function* yzIsitma(state: BattleState): Generator<void, void, void> {
   const gorulen = new Set<string>();
   for (const [turnIndex, id] of state.order.entries()) {
     const c = state.combatants[id];
-    if (state.status !== 'active' || !c || c.side !== 'enemies' || c.hp <= 0 || gorulen.has(c.monsterId ?? id)) continue;
-    gorulen.add(c.monsterId ?? id);
+    const tur = (c && canavarKimligi(c)) ?? id;
+    if (state.status !== 'active' || !c || c.side !== 'enemies' || c.hp <= 0 || gorulen.has(tur)) continue;
+    gorulen.add(tur);
     const st: BattleState = { ...state, turnIndex };
-    const adaylar = candidatesFor(st, c, aiHelpers(st, c));
-    yield;
-    for (const a of adaylar) { tryCmd(st, c, a.cmd); yield; }
+    const h = aiHelpers(st, c);
+    for (const d of actionDescriptors()) {
+      if (d.side && d.side !== c.side) continue;
+      let cmds: ReturnType<typeof d.gen> = [];
+      try { cmds = d.gen(st, c, h); } catch { /* aday üretilemedi (`candidatesFor` ile aynı) */ }
+      yield;
+      for (const cmd of cmds) if (cmd) { tryCmd(st, c, cmd); yield; }
+    }
   }
 }
 function kararSec(state: BattleState): Command {
