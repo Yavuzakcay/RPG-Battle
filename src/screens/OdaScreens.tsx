@@ -15,13 +15,14 @@ import { DICE_MODES, type DiceMode } from '../rules/manualDice';
 import { HP_VIS, setRoomOverlay, type HpVis, type RoomOverlay } from '../oda/active';
 import { overlayOf, rulesSummary, cleanName, ODA_AD_MAX, type AiDiff, type Oda, type OdaKurallar } from '../oda/model';
 import { odaDefteri } from '../oda/kampanyaStore';
-import { createRoom, deleteRoom, isLocked, joinRoom, leaveRoom, loadRooms, renameRoom, saveRooms, unlockRoom, updateOnlineCopy, updateRoom } from '../oda/store';
+import { createRoom, deleteRoom, isLocked, joinRoom, leaveRoom, loadRooms, partiAktif, renameRoom, saveRooms, unlockRoom, updateOnlineCopy, updateRoom } from '../oda/store';
 import { kanonikJson } from '../room/hash';
 import { hostKopyaDuzenle } from './odaCanli';
 import { journeyEnabled } from '../app/features';
 import { storedCarryRule } from '../ui/carrySetting';
 import { loadSettings } from '../app/discovery';
 import { hasSavedBattle } from '../app/saveKey';
+import { aktifMi } from '../rules/kadro';
 import { MAX_PARTY } from '../app/limits';
 import { characterProblems, type SavedCharacter } from '../rules/builder';
 import { alignmentAutoOnly, alignmentMoralEnabled, alignmentRace } from '../app/features';
@@ -251,7 +252,10 @@ export function OdaKatil(props: { characters: SavedCharacter[]; onBack: () => vo
   const room = sel ? rooms.find((r) => r.id === sel) ?? null : null;
   setRoomOverlay(null);
   const valid = props.characters.filter((c) => characterProblems(c).length === 0);
-  const full = !!room && room.parti.length >= MAX_PARTY;
+  // Görev KADRO-YEDEK: partiye yalnız Aktif karakterler; partide kalmış Yedek/Ölü kimlikler yer tutmaz.
+  const aktif = valid.filter(aktifMi);
+  const partide = room ? partiAktif(room, [...props.characters, ...room.cevrimici.map((g) => g.kopya)]) : null;
+  const full = !!partide && partide.parti.length >= MAX_PARTY;
   return (
     <div className="menu-screen">
       <main className="app">
@@ -282,12 +286,12 @@ export function OdaKatil(props: { characters: SavedCharacter[]; onBack: () => vo
               <p className="mute">{O.joinWait}</p>
             </section>
             <section className="panel">
-              <h2>{O.joinChars} <small className="mute">{O.joinCount(room.parti.filter((id) => valid.some((c) => c.id === id)).length, MAX_PARTY)}</small></h2>
+              <h2>{O.joinChars} <small className="mute">{O.joinCount(room.parti.filter((id) => aktif.some((c) => c.id === id)).length, MAX_PARTY)}</small></h2>
               {props.onBuild && <div className="set-btns"><button type="button" className="cta" onClick={() => props.onBuild?.(room.id, overlayOf(room))}>{O.joinBuild}</button><small className="mute">{O.joinBuildHelp}</small></div>}
-              {valid.length === 0 && <p className="empty-state">{O.joinNoChars}</p>}
+              {aktif.length === 0 && <p className="empty-state">{O.joinNoChars}</p>}
               {full && <p className="mute">{O.joinFull(MAX_PARTY)}</p>}
               <ul className="oda-list">
-                {valid.map((c) => {
+                {aktif.map((c) => {
                   const ready = room.parti.includes(c.id);
                   return (
                     <li key={c.id} className="oda-card">
@@ -295,7 +299,7 @@ export function OdaKatil(props: { characters: SavedCharacter[]; onBack: () => vo
                       {ready && <span className="chip on oda-ready">{O.joinReady}</span>}
                       {ready
                         ? <button type="button" className="ghost" onClick={() => commit((l) => updateRoom(l, room.id, (o) => leaveRoom(o, c.id)))}>{O.joinLeave}</button>
-                        : <button type="button" className="cta" disabled={full} onClick={() => commit((l) => updateRoom(l, room.id, (o) => joinRoom(o, c.id)))}>{O.joinAdd}</button>}
+                        : <button type="button" className="cta" disabled={full} onClick={() => commit((l) => updateRoom(l, room.id, (o) => joinRoom(partiAktif(o, [...props.characters, ...o.cevrimici.map((g) => g.kopya)]), c.id)))}>{O.joinAdd}</button>}
                     </li>
                   );
                 })}

@@ -511,6 +511,12 @@ Kullanıcı seçimi **B (Cloudflare Workers + Durable Objects)**; Fly.io yedek o
   odanın değeri geri gelir.
 - Testler `src/room/masa/uyelik.test.ts`, `src/screens/hizalanmaDuzenle.test.tsx`; uçtan uca `node scripts/hizalanma-duzenle-e2e.mjs`.
 
+**Kadro durumu (Görev KADRO-YEDEK, 2026-12-24; protokol 8 aynı).** Karakterin Aktif / Yedek / Ölü durumu aynı üyeliğe bağlı: odadayken yalnız
+Game Master değiştirir (kurulumda "Kadro" katı). `kadro` karakter JSON'unun içinde gider, oyuncunun yamasına girmez; host üyeden gelen kâğıtta
+odadakini tutar, ölü karakterin kâğıdı salt okunurdur. Savaş sonunda ölen karakter host'ta ve oyuncunun cihazında Ölü'ye geçer. Üyelik defteri odanın
+son kadro durumunu ve ölüm kaydını saklar: oyuncu karakteri başka yerde diriltse de bu odaya dönünce odanın durumu geçerli. Oyuncu Yedek ya da Ölü
+karakterini de odaya gönderebilir; partiye yalnız Aktif girer.
+
 ## 11. ODA-8: masa araçları (plan onaylandı 2026-12-19; §11.17)
 
 Durum: **plan, kod yok.** D&D Beyond kıyasında eksik kalan on masa aracı. Hepsi oda/masa katmanı, oyun kuralı değil:

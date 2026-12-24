@@ -38,6 +38,7 @@ import { memberMoral, memberMoralMax, reviveCaster } from '../journey/moral';
 import { MoralBar } from '../ui/MoralBar';
 import { MAX_PARTY } from '../app/limits';
 import type { SavedCharacter } from '../rules/builder';
+import { aktifMi } from '../rules/kadro';
 import type { BattleState } from '../battle';
 import type { Session } from '../ui/session';
 import { getLang, t } from '../i18n';
@@ -79,6 +80,8 @@ export function nodeName(s: SeruvenState, node: SeruvenNode, en: boolean): strin
 export function SeruvenScreen(props: {
   characters: SavedCharacter[]; onBack: () => void; onBattle: (s: Session, node: string, mapFilter?: string) => void;
   result?: { final: BattleState; node: string } | null; onResultUsed?: () => void;
+  /** Görev KADRO-YEDEK: her komuttan sonra parti (önce, sonra): ölen ve dirilen üye kadroya. */
+  onParti?: (once: SeruvenState['party'], sonra: SeruvenState['party']) => void;
 }) {
   const S = t().seruven;
   const [loaded] = useState(() => loadSeruven());
@@ -90,6 +93,7 @@ export function SeruvenScreen(props: {
     if (!r.ok) { setError(r.error); return false; }
     const next = cmd.type === 'start' ? r.events : [...events, ...r.events];
     setEvents(next); setState(r.state); setError(null); saveSeruven(next);
+    if (state && cmd.type !== 'start') props.onParti?.(state.party, r.state.party);
     // SD9: açılma kancası: Serüven olaylarını DİNLER (düğüm tamamlama, yerleşim, ödül/hazine) → oyuncu profili (idempotent).
     recordUnlocks(unlocksFromSeruven(r.events, (id) => isUnlocked(loadDiceStore(), id)));
     return true;
@@ -141,7 +145,7 @@ export function SeruvenScreen(props: {
     return (
       <div className="menu-screen"><main className="app journey">
         <header><h1>{S.title}</h1><button className="ghost" onClick={props.onBack}>{S.back}</button></header>
-        <StartForm characters={props.characters} onStart={run} error={error} />
+        <StartForm characters={props.characters.filter(aktifMi)} onStart={run} error={error} />
       </main></div>
     );
   }

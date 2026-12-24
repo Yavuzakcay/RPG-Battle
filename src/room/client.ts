@@ -11,6 +11,7 @@ import type { BattleEvent, BattleState, Command } from '../battle/types';
 import type { DiceRequest } from '../rules/dice';
 import type { ReactionAnswer, ReactionRequest } from '../rules/reactionChoice';
 import type { SavedCharacter } from '../rules/builder';
+import { kadroYaz } from '../rules/kadro';
 import { uyelikYaz } from '../rules/odaUyeligi';
 import { kanonikJson, ozet } from './hash';
 import type { OzelKayit } from './host';
@@ -173,8 +174,9 @@ export class OdaIstemci {
   karakterDegistir(ch: SavedCharacter): boolean {
     const k = this.kopyalar.get(ch.id);
     if (!k) return false;
-    // Üyelikleri yalnız host verir; öbür odaların üyelikleri de bu odaya gitmez.
-    const yama = karakterFarki(uyelikYaz(k.kopya, []), uyelikYaz(ch, []));
+    // Üyelikleri ve kadro durumunu yalnız host verir; öbür odaların üyelikleri de bu odaya gitmez.
+    const duz = (c: SavedCharacter) => uyelikYaz(kadroYaz(c, false), []);
+    const yama = karakterFarki(duz(k.kopya), duz(ch));
     if (!yama.length) return false;
     this.gonderilen.set(ch.id, kanonikJson(ch));
     this.gonder({ t: 'karakter_degistir', karakterId: ch.id, tabanRev: k.rev, yama });

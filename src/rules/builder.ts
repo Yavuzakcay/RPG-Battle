@@ -51,6 +51,8 @@ export interface SavedCharacter {
   sheet: CharacterSheet;
   /** Savaşlar arası durum (kalan HP, HP zarı, kaynak, slot); yoksa dinlenmiş (Görev N). */
   status?: CharacterStatus;
+  /** Görev KADRO-YEDEK: kadro durumu; yoksa (eski kayıt) Aktif. Ölü buradan değil `status.dead`'den okunur (`rules/kadro.ts` `kadroOf`). */
+  kadro?: 'yedek';
   /** Kuyruk K49: Game Master seviye değişiklikleri (olay günlüğü; yalnızca eklenir). Yoksa değişiklik yapılmamış. */
   levelLog?: Array<{ from: number; to: number; at: string; by: 'gm' }>;
   /** Kuyruk K51: hizalanma (ev kuralı `hizalanma`); yoksa 0/0 (eski kayıt). */
