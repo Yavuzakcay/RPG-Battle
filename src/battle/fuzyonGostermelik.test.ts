@@ -21,7 +21,7 @@ import fuzyonJson from '../../data/canavarlar-fuzyon.json';
 import tr from '../../data/aciklamalar-tr-canavar.json';
 import en from '../../data/aciklamalar-en-canavar.json';
 
-const F = fuzyonJson as unknown as { kaynak: Record<string, [string, string]>; canavarlar: Array<{ id: string }> };
+const F = fuzyonJson as unknown as { kaynak: Record<string, [string, string]>; canavarlar: Array<{ id: string; name: string }> };
 const TR = (tr as unknown as { canavar: Record<string, string> }).canavar;
 const EN = (en as unknown as { canavar: Record<string, string> }).canavar;
 const YENI = F.canavarlar.slice(26).map((m) => m.id);
@@ -97,6 +97,31 @@ describe('20 füzyonun taraması', () => {
       expect(TR[k], k).toMatch(/Savaş dışı/);
       expect(EN[k], k).toMatch(/Out of combat/);
     }
+  });
+
+  it('koşullu hasar (hedef Bloodied, hücum) kartın hasar satırında da yazar (TR ve EN), kartta yazan zar motordakiyle aynı', () => {
+    const bosluklu = (d: string) => d.replace(/([+-])/, ' $1 ');
+    const TUR: Record<string, string> = { bludgeoning: 'ezici', piercing: 'delici', slashing: 'kesici' };
+    const KOSUL: Record<string, [RegExp, RegExp]> = {
+      targetBloodied: [/, hedef Bloodied ise /, / if the target is Bloodied\.$/],
+      charge: [/, yaratık hemen önce hedefe doğru düz 20\+ ft ilerlediyse /, / moved 20\+ feet straight toward the target immediately before the hit\.$/],
+    };
+    const bulunan: string[] = [];
+    for (const { id, name } of F.canavarlar) for (const a of getMonster(id).attacks) {
+      const x = allRiders()[`${id}:${a.name}`]?.replace;
+      if (!x) continue;
+      const k = `${id}/action:${a.name.toLowerCase().replace(/[()]/g, '').replace(/ /g, '-')}`;
+      bulunan.push(k);
+      const [tr, en] = KOSUL[x.when]!;
+      expect(TR[k], k).toMatch(tr);
+      expect(TR[k], k).toContain(` ${bosluklu(x.dice)} ${TUR[x.type!]} hasar.`);
+      for (const metin of [EN[k]!, a.damage]) {
+        expect(metin, k).toMatch(en);
+        expect(metin.toLowerCase(), k).toContain(`(${bosluklu(x.dice)}) ${x.type} damage if the`);
+      }
+      if (x.when === 'charge') expect(EN[k], k).toContain(`if the ${name.toLowerCase()} moved`);
+    }
+    expect(bulunan.sort()).toEqual(['hornfang/action:ram', 'reachhorse/action:ram', 'sky-jackal/action:beak']);
   });
 
   it('açıklamada ebeveynin adı kalmaz', () => {

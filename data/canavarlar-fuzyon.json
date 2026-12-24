@@ -161,7 +161,7 @@
     {
      "name": "Beak",
      "bonus": 4,
-     "damage": "4 (1d4 + 2) Piercing damage.",
+     "damage": "4 (1d4 + 2) Piercing damage, or 6 (1d8 + 2) Piercing damage if the target is Bloodied.",
      "damageDice": "1d4+2",
      "damageType": "piercing",
      "rider": ", or 6 (1d8 + 2) Piercing damage if the target is Bloodied.",
@@ -498,7 +498,7 @@
     {
      "name": "Ram",
      "bonus": 2,
-     "damage": "7 (2d6) Bludgeoning damage.",
+     "damage": "7 (2d6) Bludgeoning damage, or 11 (2d8 + 2) Bludgeoning damage if the reachhorse moved 20+ feet straight toward the target immediately before the hit.",
      "damageDice": "2d6",
      "damageType": "bludgeoning",
      "rider": ", or 11 (2d8 + 2) Bludgeoning damage if the seahorse moved 20+ feet straight toward the target immediately before the hit.",
@@ -742,7 +742,7 @@
     {
      "name": "Ram",
      "bonus": 4,
-     "damage": "1 Bludgeoning damage.",
+     "damage": "1 Bludgeoning damage, or 2 (1d4) Bludgeoning damage if the hornfang moved 20+ feet straight toward the target immediately before the hit.",
      "damageDice": "1",
      "damageType": "bludgeoning",
      "rider": ", or 2 (1d4) Bludgeoning damage if the goat moved 20+ feet straight toward the target immediately before the hit.",
