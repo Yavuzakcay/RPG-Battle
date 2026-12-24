@@ -99,6 +99,7 @@ import { hiddenTo } from './k74Surum';
 import { attackCtx96 } from './genel96';
 import { te99On } from './te99Surum';
 import { bumerangProblem, bumerangThrowEvents } from './bumerang';
+import { saldiriSuzuldu, SUZULDU } from './yzSuzgec';
 import { cevre166, uzak166 } from './mesafe166';
 import { govde169On } from './govde169';
 
@@ -319,6 +320,8 @@ export function weaponAttackEvents(
   const k19i = !!globalRule(state, 'srdK19');
   // Görev YAKINDA-SIFIR (136+): eşya gücü siperi yok sayar (`saldiriEtkisi` siperYok).
   const cover136 = m136.coverIgnore && reach.cover <= m136.coverIgnore ? 0 : reach.cover;
+  // Görev YZ-HIZ: yapay zekâ yalnız geçerliliği ve kipi soruyorsa zar atılmaz (`yzSuzgec.ts`; süzgeç yokken etkisiz).
+  if (saldiriSuzuldu({ targetId: target.id, mode, cover: cover136, autoMiss: !!reach.autoMiss, damageType: dmgType ?? '' }, !redirected && !opportunity)) return fail(SUZULDU);
   const targetAc = effectiveAc(state, target, actor) + cover136 + (option.ranged && k19i ? Math.max(0, ...(target.effects ?? []).map((e) => e.acRanged ?? 0)) : 0);
   const sealed = sealAutoHit(state, actor, target, turnKey(state));
   const rolled = resolveAttack(

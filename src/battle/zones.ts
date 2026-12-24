@@ -20,6 +20,7 @@ import { freeShapeFor, freeShapeProblem, pathProblem, scaleFreeShape, wallPathOf
 import { cageOpenEvents, cageStepBlocked, castCageHexes } from './forcecage';
 import { healRoll } from './healMax';
 import { coverFrom } from './cover';
+import { alanSuzgeciVar, alanSuzuldu, SUZULDU, zeminSuzuldu } from './yzSuzgec';
 import { matrisOn } from './matrisSurum';
 import { groundWarded, groundZone } from './groundWard';
 import { barriersOn, passesBarrier } from './barriers';
@@ -744,6 +745,8 @@ export function executeZoneCast(state: BattleState, actor: Combatant, cmd: CastC
   if (spec.occupy && !existing && aim && globalRule(state, 'spellsK19') && Object.values(state.combatants).some((c) => c.hp > 0 && c.pos && bodyAt(state, c, c.pos).some((b) => sameHex(b, aim)))) {
     return fail(`${spell.name} boş bir altıgende belirmeli.`);
   }
+  // Görev YZ-HIZ: yapay zekâ yalnız kurulacak yeri soruyorsa alan kurulmaz (`yzSuzgec.ts`; süzgeç yokken etkisiz; bundan sonra ret yok).
+  if (!repeat && zeminSuzuldu(hexes)) return fail(SUZULDU);
   // Kuyruk K66a (sürüm 50): Earthquake yarık sayısı (1d6) dökümde atılır; büyücü aynı turda yerleştirir (`fissure.ts`).
   const fissureCount = spec.fissures && !existing && ruleVersion(state) >= 50 ? rollDice(spec.fissures.count, rollTag(rng, { by: actor.id })).total : 0;
   const events: BattleEvent[] = [...slot.events, ...(repeat ? [] : concentrationEvent(state, actor, spell, slot.slotLevel))];
@@ -813,6 +816,9 @@ export function executeZoneCast(state: BattleState, actor: Combatant, cmd: CastC
     const lofs = new Map(inside.map((c) => [c.id, origin ? coverFrom(current, origin, c, [actor.id]) : null]));
     const victims = inside.filter((c) => !lofs.get(c.id)?.blocked);
     const s1 = castSpec ?? spec;
+    // Görev YZ-HIZ: yapay zekâ denemesi: kurulurken dostuna save attıran alan zaten seçilmez (`yzSuzgec.ts`; süzgeç yokken etkisiz).
+    if (alanSuzgeciVar() && m83 && s1.save && !s1.heal && !s1.healAllies && !s1.captive
+      && alanSuzuldu(victims.filter((c) => affects(current, zone, s1, c)).map((c) => ({ c, lof: s1.save === 'dex' ? lofs.get(c.id) : null })), inside.map((c) => ({ c })), zone.damageType ?? s1.damageType ?? '')) return fail(SUZULDU);
     const expr1 = m83 && s1.damage ? zoneDamage(zone, s1) : null;
     const rolled = expr1 ? rollDice(expr1, rollTag(rng, { kind: 'damage', by: actor.id })) : undefined;
     events.push(...chain(current, victims.map((c) => (s: BattleState) => {

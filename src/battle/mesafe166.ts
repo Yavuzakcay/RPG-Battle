@@ -10,9 +10,9 @@
  * Yeni "N ft içinde" denetimi bunu kullanır; yaratığın kendi yolu, itme/yön hesabı ve yakınlık sıralaması çapadan kalır.
  */
 import { AXIAL_DIRECTIONS, axialToOffset, directionTo, distance, offsetToAxial, type Offset } from '../rules/hex';
-import { footprintDistance } from '../rules/footprint';
+import { sizeGap } from '../rules/footprint';
 import { HEX_FEET_DEFAULT, hexesWithin, hexFeetOf } from '../rules/hexScale';
-import { around165, govde165, type Mesafe165State } from './mesafe165';
+import { around165, boy165, govde165, type Mesafe165State } from './mesafe165';
 import { objectHexes } from './objectData';
 import { MESAFE166_VERSION } from './mesafe166Surum';
 import type { Combatant, MapObject } from './types';
@@ -32,7 +32,7 @@ export function uzak166(s: Mesafe165State, a: Uc, b: Uc): number {
   const q = noktaMi(b) ? b : b.pos;
   if (!p || !q) return Infinity;
   if (!mesafe166On(s)) return distance(p, q);
-  return footprintDistance(noktaMi(a) ? [p] : govde165(s, a, p), noktaMi(b) ? [q] : govde165(s, b, q));
+  return sizeGap(hexFeetOf(s), noktaMi(a) ? null : boy165(s, a), p, noktaMi(b) ? null : boy165(s, b), q);
 }
 
 /** Yaratık (ya da nokta) ile harita nesnesi arası (altıgen): 166+ ince ızgarada nesnenin en yakın altıgeni. */

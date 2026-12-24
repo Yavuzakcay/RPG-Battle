@@ -31,6 +31,7 @@ import { blockingOccupant, bodyEnterEvents, checkMover, hexLabel, moveCostFn, oc
 import { swarm95On } from './swarm95Surum';
 import { isSwarm } from './swarmShare';
 import { applyEvents, speedHexes } from './reduce';
+import { nedenGerekmez } from './yzSuzgec';
 import { zoneStepEvents } from './zones';
 import type { BattleEvent, BattleState, Combatant } from './types';
 import { binekMb3On } from './binekSurum';
@@ -161,12 +162,14 @@ export function airPath(state: BattleState, actor: Combatant, from: Offset, l0: 
     const tryStep = (h: Offset, l: number, c: number | null) => {
       if (c === null || !slabOk(cur.hex, cur.level, h, l)) return;
       const ng = cur.g + c;
-      if (tam(ng, k1) > budget) return;
+      // Görev YZ-HIZ: buradan hedefe en az kalan da eklenince bütçeyi aşan düğüm hiçbir geçerli yolda yok (sezgisel alt sınır, tutarlı).
+      const f = ng + h0(h, l);
+      if (tam(f, k1) > budget) return;
       const key = nk(h, l);
       if (ng >= (g.get(key) ?? Infinity)) return;
       g.set(key, ng);
       prev.set(key, { hex: h, level: l, cost: c, from: ck });
-      open.push({ hex: h, level: l, g: ng, f: ng + h0(h, l), seq: seq++ });
+      open.push({ hex: h, level: l, g: ng, f, seq: seq++ });
     };
     // Düzey adımı (aynı altıgen): engel altıgeninin içinde (tepesinin altında) olunmaz; düşman hücresinden geçilmez.
     for (const dl of [-1, 1]) {
@@ -254,6 +257,7 @@ export function executeAirMove(state: BattleState, actor: Combatant, to: Offset,
   const budget = speedHexes(actor, state) - actor.movementUsed;
   const plan = airPath(state, actor, from, l0, to, lt, budget);
   if (!plan) {
+    if (nedenGerekmez()) return fail('Hareket yetmiyor.');
     const any = airPath(state, actor, from, l0, to, lt, Infinity);
     if (!any) return fail(`${hexLabel(to)} (${toFt} ft) için hava yolu yok.`);
     return fail(`Hareket yetmiyor: ${any.cost} altıgen gerekli, ${Math.max(0, budget)} kaldı.`);

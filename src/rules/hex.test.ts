@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import {
-  axialToOffset, directionTo, distance, findPath, hexKey, line, neighbors, offsetToAxial, ring, withinRange,
+  axialDistance, axialToOffset, directionTo, distance, findPath, hexKey, line, neighbors, offsetToAxial, ring, withinRange,
   type EnterCost, type Offset,
 } from './hex';
 
@@ -133,5 +133,19 @@ describe('yol bulma', () => {
   it('ızgara dışı başlangıç veya hedef reddedilir', () => {
     expect(findPath(o(0, 0), o(15, 0), GRID, open)).toBe(null);
     expect(findPath(o(-1, 0), o(1, 0), GRID, open)).toBe(null);
+  });
+});
+
+// Görev YZ-HIZ: ara nesnesiz uzaklık ve ızgaradan taşan halkaları gezmeyen `withinRange` eski tanımlarıyla aynı.
+describe('hızlı yollar', () => {
+  it('distance = eksenel uzaklık (ızgara dışı ve eksi koordinat dahil)', () => {
+    for (let c = -3; c < 9; c++) for (let r = -3; r < 9; r++) for (const a of [o(0, 0), o(3, 2), o(-1, 4)]) {
+      expect(distance(a, o(c, r))).toBe(axialDistance(offsetToAxial(a), offsetToAxial(o(c, r))));
+    }
+  });
+  it('withinRange: ızgarayla kırpılmış liste, sınırsız listenin süzülmüşü (aynı sıra)', () => {
+    for (const size of [GRID, { cols: 4, rows: 9 }, { cols: 1, rows: 1 }]) for (const m of [o(0, 0), o(3, 5), o(-2, 1), o(16, 8)]) for (const r of [0, 1, 4, 30]) {
+      expect(withinRange(m, r, size)).toEqual(withinRange(m, r).filter((h) => h.col >= 0 && h.row >= 0 && h.col < size.cols && h.row < size.rows));
+    }
   });
 });

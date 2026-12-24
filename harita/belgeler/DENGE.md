@@ -126,6 +126,34 @@ Yalnız boss profilli kâğıt düşmanın yapay zekâsı: panelli duvarı parti
 
   "Önce" bu görevin hızlandırma öncesi kodu. Kalan sürenin çoğu, büyücünün yürüyebileceği her altıgende bütün büyüleri motorla denemesi. Kararı değiştirmeden büyük kazanç kalmadı.
 
+## Not: YZ-HIZ (2026-12-24, kural sürümü 176 aynı) — yedi Mahşer bossu sınırda, Kızıl ve Ak hâlâ üstünde ⚠
+
+Yalnız yapay zekânın karar süresi; kararlar birebir aynı, kazanma oranları değişmedi. Sınır: telefon tahmini (ölçüm × 4) ortalama 250, en uzun 1500 ms. Gerçek telefonda ölçülmedi.
+Eski ve yeni kod aynı makinede art arda koşuldu (boş makine; Mahşer 4, Malek 3 savaş). Her hücre ortalama / en uzun, bossun kendi kararları. Yeni kodda ortalama iki ya da üç tekrarın ortası, en uzun tekrarların en kötüsü.
+
+| Boss | Önce | Sonra | Sonra, ısıtmalı | Derlenmiş paket, ısıtmalı |
+|---|---:|---:|---:|---:|
+| Kızıl | 1861 / 25971 | 744 / 5477 | 741 / 4832 | 522 / 3210 ⚠ |
+| Ak | 737 / 3899 | 520 / 2825 | 517 / 2323 | 331 / 1844 ⚠ |
+| Altın | 463 / 3799 | 272 / 2454 | 251 / 1878 | 185 / 1849 ⚠ |
+| Kara | 158 / 1930 | 122 / 2054 | 120 / 1684 | 76 / 1056 |
+| Cebin | 390 / 1360 | 201 / 1144 | 209 / 793 | 153 / 708 |
+| Atalet | 284 / 1250 | 221 / 1485 | 224 / 1149 | 138 / 609 |
+| Armağan | 263 / 2074 | 191 / 1646 | 195 / 1466 | 142 / 1225 |
+| Mahir | 196 / 1479 | 138 / 841 | 144 / 863 | 98 / 618 |
+| Haris | 244 / 1535 | 173 / 1431 | 162 / 863 | 117 / 597 |
+| Candan | 194 / 1148 | 159 / 809 | 156 / 629 | 113 / 628 |
+| Hodbin | 218 / 1397 | 160 / 1003 | 167 / 957 | 119 / 755 |
+
+- **Isıtmalı:** savaş ekranı açılınca karar kodu boş anlarda çalıştırılır (`src/ui/yzIsitma.ts`; ölçümde `--isit`). Oyuncunun gördüğü budur; soğuk başlangıç bu sütunda.
+- **İlk üç sütun** resmi araç (`vite-node`), aşağıdaki tabloyla aynı yöntem. Uygulama derlenmiş pakettir; aynı kararlar pakette ≈%25–40 kısa sürüyor.
+- **Makine hızı oynuyor:** eski kod da bugün aşağıdaki tablodakinden kısa çıktı (Cebin 390, tabloda 431; Atalet 284, tabloda 385). Atalet'te kazanç %21; en yavaş makinede ortalaması yine sınırı aşabilir.
+- **Refakatçi ve parti dahil bütün savaşın en uzun kararı** (önce → ısıtmalı, parantezde paket): Haris 17036 → 3282 (1927 ⚠), Cebin 12856 → 1938 (1438), Candan 10518 → 968 (816), Atalet 8746 → 2641 (1582 ⚠), Armağan 5153 → 2237 (1225), Mahir 3243 → 2404 (1668 ⚠), Hodbin 1410 → 980 (794). Kalanlar savaş başındaki Balor, Horned Devil ve Mira kararları; aynı karar ısınınca sınırın altında.
+- **Birleştirmeden önce, kural sürümü 180'de yeniden** (boş makine; derlenmiş paket, ısıtmalı; ortalama / en uzun): Kızıl 548 / 3409 ⚠, Ak 361 / 2164 ⚠, Altın 196 / 1687 ⚠, Kara 85 / 1213, Cebin 152 / 676, Atalet 240 / 879 (yeni can ayarıyla), Armağan 131 / 1141, Mahir 92 / 489, Haris 163 / 522, Candan 109 / 488, Hodbin 111 / 606. Bütün savaşın en uzunu: Atalet 3069 ⚠, Haris 2304 ⚠, Mahir 1533 ⚠, ötekiler sınırda.
+- **Haris, dört eşyasıyla (180), resmi araç:** önce 283 / 993, sonra 250 / 1193, ısıtmalı 219 / 719. Savaşın en uzun kararı 13671 → 3199.
+- **Kararların aynılığı (181'de):** 11 boss ve 3 senaryonun savaş imzası ana dalla aynı; 353 savaşta (12 sınıf partisi, 3–20. seviye; 90'ı Cuggul'lu) 46.666 karar kısayollu ve kısayolsuz aynı; 5563 kaydedilmiş karar 180'de aynıydı. İlk geniş denetim aday budamada üç açık buldu (ikisi kararı değiştiriyordu), düzeltildi: `DECISIONS.md` YZ-HIZ.
+- **Kızıl ve Ak neden inmiyor:** her aday büyü en az bir kez motorla denenmek zorunda ve bir deneme ≈3 ms (öteki bosslarda 1–2 ms). Kalan süre tek bir yere toplanmıyor. Seçenekler `DECISIONS.md` YZ-HIZ.
+
 ## MAHSER-YOL-A doğrulama turu: 16 kadro, tek tablo (2026-12-24; kural sürümü 174)
 
 100 savaş (tohum 1–100), Normal, 4 kişilik 20. seviye parti (`k18-fighter`), Açık Buzul. Önceki Mahşer tablolarının (170, 173) yerine geçer. Bitmeyen savaş kayıp sayılır.
