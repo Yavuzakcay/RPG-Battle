@@ -17,6 +17,8 @@ import type { RemotePrompt, SessionWatch } from '../ui/session';
 import { DicePrompt } from '../ui/DicePrompt';
 import { sheetClassLevel } from '../ui/classLabel';
 import { BaglantiHatasi } from '../room/transport';
+import { APK_BUILD } from '../app/apk';
+import { yenileVeDon } from '../app/kurtarma';
 import { internetKodMu, kodGecerli, kodGoster, kodTemizle } from '../room/code';
 import type { IstemciOlayi, OdaIstemci } from '../room/client';
 import {
@@ -84,6 +86,8 @@ export function OdaCevrimiciPanel(props: { room: Oda; onChange: (fn: (o: Oda) =>
   const C = t().odaCevrimici;
   const yenile = useYenile();
   const [hata, setHata] = useState<string | null>(null);
+  /** Görev SAGLAMLIK: bu (Game Master) sayfa eski olduğu için bir oyuncu giremedi. */
+  const [eski, setEski] = useState(false);
   const [aciliyor, setAciliyor] = useState(false);
   const change = useRef(props.onChange);
   change.current = props.onChange;
@@ -91,6 +95,7 @@ export function OdaCevrimiciPanel(props: { room: Oda; onChange: (fn: (o: Oda) =>
   useEffect(() => { hostOdaGuncelle(room, true); });
   useEffect(() => () => hostOdaGuncelle(room, false), [room.id]);
   useEffect(() => hostAbone((e) => {
+    if (e.tur === 'reddedildi' && e.eski === 'host') setEski(true);
     if (e.tur === 'karakter_geldi') change.current((o) => addOnlineCopy(o, { karakterId: e.kopya.id, istemciId: e.istemciId, kopya: e.kopya, kopyaZamani: new Date().toISOString() }));
     if (e.tur === 'karakter_gitti') change.current((o) => removeOnlineCopy(o, e.karakterId));
     // Görev ODA-6a: kopyanın yeni hâli (GM, oyuncu ya da savaş sonucu) oda kaydına.
@@ -150,6 +155,7 @@ export function OdaCevrimiciPanel(props: { room: Oda; onChange: (fn: (o: Oda) =>
         <>
           <p className="oda-kod">{C.code}: <strong data-testid="oda-kod" data-kod={host.kod}>{kodGoster(host.kod)}</strong> <small className="mute">{C.stage[host.asama] ?? host.asama}{tur ? ` · ${C.transport[tur] ?? tur}` : ''}</small></p>
           {bag !== 'bagli' && <p className="oda-error" role="status" data-testid="oda-host-bag">{bag === 'yeniden' ? C.hostReconnecting : bag === 'devredildi' ? C.hostTakenOver : C.hostLost}</p>}
+          {eski && <p className="oda-error" role="status" data-testid="oda-host-eski">{C.oldHost} <button type="button" className="ghost" onClick={() => { void yenileVeDon('oda', true); }}>{C.reload}</button></p>}
           {tur === 'internet' && <p className="mute">{C.internetNote}</p>}
           {davet && <p className="mute oda-adres" data-testid="oda-davet">{C.inviteLink} <code>{davet}</code></p>}
           {tur === 'internet' && <KuralNotu />}
@@ -220,13 +226,15 @@ function kimlikOku(): SekmeKimligi {
 function kimlikYaz(k: SekmeKimligi): void { try { sessionStorage.setItem(KIMLIK, JSON.stringify(k)); } catch { /* yalnız bu sayfada */ } }
 
 /** Oyuncu: kodla katıl, lobi, karakter kopyası, savaşı izle. */
-export function OdaKodlaKatil(props: { characters: SavedCharacter[]; onWatch: (w: SessionWatch) => void; /** Görev ODA-4: savaş sonucunu karakter deposuna yazar. */ onCharacters?: (list: SavedCharacter[]) => void; /** Bütün karakterler (sonuç yazılırken liste bozulmasın). */ allCharacters?: SavedCharacter[] }) {
+export function OdaKodlaKatil(props: { characters: SavedCharacter[]; onWatch: (w: SessionWatch) => void; /** Görev ODA-4: savaş sonucunu karakter deposuna yazar. */ onCharacters?: (list: SavedCharacter[]) => void; /** Bütün karakterler (sonuç yazılırken liste bozulmasın). */ allCharacters?: SavedCharacter[];
+  /** Görev SAGLAMLIK: sayfa yenilendi: aynı odaya kendiliğinden girer. */ otomatik?: { kod: string; ad: string } }) {
   const C = t().odaCevrimici, O = t().oda;
   const yenile = useYenile();
   // Görev ODA-5 (madde 6): katılım adresindeki kod (`?oda=123456`) hazır gelir.
-  const [kod, setKod] = useState(() => { try { return kodTemizle(new URLSearchParams(location.search).get('oda') ?? ''); } catch { return ''; } });
-  const [ad, setAd] = useState(() => (props.characters.find(aktifMi) ?? props.characters[0])?.sheet.name ?? '');
+  const [kod, setKod] = useState(() => { if (props.otomatik) return props.otomatik.kod; try { return kodTemizle(new URLSearchParams(location.search).get('oda') ?? ''); } catch { return ''; } });
+  const [ad, setAd] = useState(() => props.otomatik?.ad ?? (props.characters.find(aktifMi) ?? props.characters[0])?.sheet.name ?? '');
   const [hata, setHata] = useState<string | null>(() => (atildiMi() ? C.rejected.atildi ?? null : null));
+  const [yenilenir, setYenilenir] = useState(false);
   const [bilgi, setBilgi] = useState<string | null>(null);
   const [bekliyor, setBekliyor] = useState(false);
   const [c, setC] = useState<OdaIstemci | null>(() => (atildiMi() ? null : aktifIstemci()));
@@ -241,7 +249,12 @@ export function OdaKodlaKatil(props: { characters: SavedCharacter[]; onWatch: (w
     if (!c) return undefined;
     const isle = (o: IstemciOlayi): void => {
       if (o.tur === 'kabul') { const k = kimlikOku(); kimlikYaz({ ...k, istemciId: c.istemciId, anahtarlar: { ...k.anahtarlar, [c.kod]: o.anahtar } }); }
-      if (o.tur === 'red') setHata(o.neden === 'surum' ? `${C.rejected.surum} (${C.versionField[o.ayrinti ?? ''] ?? o.ayrinti ?? ''})` : C.rejected[o.neden] ?? o.neden);
+      // Görev SAGLAMLIK: hangi sayfanın eski olduğu söylenir (`eski` göndermeyen host bu denetimden önceki yayındandır).
+      if (o.tur === 'red') {
+        const eski = o.neden === 'surum' ? o.eski ?? 'host' : null;
+        setYenilenir(eski === 'istemci' && !APK_BUILD || eski === 'belirsiz');
+        setHata(eski === 'belirsiz' ? `${C.rejected.surum} (${C.versionField[o.ayrinti ?? ''] ?? o.ayrinti ?? ''})` : eski ? C.oldPage[eski === 'istemci' && APK_BUILD ? 'uygulama' : eski] : C.rejected[o.neden] ?? o.neden);
+      }
       // Görev ODA-6a: `eski` (taban eskidi) kendiliğinden düzelir; geçersiz canlı değişiklikte ilk sorun da yazılır.
       if (o.tur === 'red' && o.neden === 'atildi') { void istemciAyril(); setC(null); return; }
       if (o.tur === 'karakter_red' && o.neden !== 'eski') setHata(`${C.charRejected[o.neden] ?? o.neden}${o.neden === 'gecersiz' && o.ayrinti && o.ayrinti !== 'kimlik' ? ` ${o.ayrinti}` : ''}`);
@@ -274,6 +287,8 @@ export function OdaKodlaKatil(props: { characters: SavedCharacter[]; onWatch: (w
     }
     setBekliyor(false);
   };
+  const kendiliginden = useRef(!!props.otomatik && !c && !atildiMi());
+  useEffect(() => { if (kendiliginden.current) { kendiliginden.current = false; void katil(); } });
   // Görev ODA-4 (madde 8): savaş sonucu. Kopya gönderildiğinden beri değişmeyen karaktere sorusuz yazılır; değiştiyse sorulur.
   const hepsi = props.allCharacters ?? props.characters;
   const sonuclar = savasSonuclari().flatMap((r) => { const ch = hepsi.find((x) => x.id === r.karakterId); return ch ? [{ r, ch }] : []; });
@@ -319,7 +334,7 @@ export function OdaKodlaKatil(props: { characters: SavedCharacter[]; onWatch: (w
         onEnter={(v) => cevapla(v)} onAuto={() => cevapla(null)} onCancel={() => cevapla(null)} />}
       <h2>{oda?.ad ?? C.connecting} <small className="mute">{C.connected(kodGoster(c.kod))}{oda ? ` · ${C.stage[oda.asama] ?? oda.asama}` : ''}</small></h2>
       {oda && <p className="mute">{O.lineGm(oda.gmAdi)}</p>}
-      {hata && <p className="oda-error" role="alert">{hata}{hata.startsWith(C.rejected.surum ?? '\u0000') && <> <button type="button" className="ghost" onClick={() => location.reload()}>{C.reload}</button></>}</p>}
+      {hata && <p className="oda-error" role="alert">{hata}{yenilenir && <> <button type="button" className="ghost" data-testid="oda-yenile" onClick={() => { void yenileVeDon('oda', true); }}>{C.reload}</button></>}</p>}
       {!hata && baglanti !== 'bagli' && <p className="oda-error" role="status" data-testid="oda-baglanti">{baglanti === 'yeniden' ? (gmBekleniyor() ? C.gmWaiting : C.reconnecting) : C.reconnectFailed}</p>}
       {bilgi && <p className="mute" role="status" data-testid="oda-sonuc-bilgi">{bilgi}</p>}
       {sorulacak.map(({ r, ch }) => (

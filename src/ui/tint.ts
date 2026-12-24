@@ -18,6 +18,7 @@ import soyRenkleri from '../../data/soy-renkleri.json';
 import { applyHeadOverlay, type Box } from './headOverlay';
 import { tintFallbackFilter, type LookSheet } from './lineageLook';
 import type { SkinFixCfg } from './maskClose';
+import { sessizce } from '../app/parcaYukle';
 
 type RaceCfg = { otoMaske?: false };
 /** Irk kaydı (`data/soy-renkleri.json` `races.<ırk>`): jeton adının ilk parçası. */
@@ -285,13 +286,13 @@ export function tintedUrl(url: string, tint: TintSpec): Promise<string | null> {
         const fix = skinFixFor(spr);
         if (scaleTinted(tint)) {
           // Dragonborn pul deseni v2: maske önceden temizlendi (onarım yok); boyama tembel parça.
-          if (mask) (await import('./scaleTint')).scalePixels(px.data, tint.to.pul.soy, mask, W, H);
+          if (mask) (await sessizce(() => import('./scaleTint'))).scalePixels(px.data, tint.to.pul.soy, mask, W, H);
           ctx.putImageData(px, 0, 0);
           return await new Promise<string | null>((resolve) => canvas.toBlob((blob) => resolve(blob ? URL.createObjectURL(blob) : null), 'image/png'));
         }
         if ((mask || weights) && !bodyPaintOff(spr, !!overlay) && (fix || skinCleanup(spr, tint))) {
           // Ana parça küçük kalsın: maske temizliği tembel parça.
-          const mc = await import('./maskClose');
+          const mc = await sessizce(() => import('./maskClose'));
           const closed = fix ? mc.fixSkinMask(px.data, mask, weights, W, H, fix) : mc.closeSkinHoles(px.data, mask, weights, W, H);
           if (closed.mask) mask = closed.mask;
           if (closed.weights) weights = closed.weights;

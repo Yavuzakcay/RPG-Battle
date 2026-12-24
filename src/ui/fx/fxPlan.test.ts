@@ -159,7 +159,7 @@ describe('animasyon bütçesi ve ayarlar', () => {
     expect(mapBattleSrc).toMatch(/<FxGround[^>]*enabled=\{fxOn\} reduceMotion=\{reduceMotion\}/);
   });
   it('efekt katmanı tembel parça (savaş ekranı statik içe aktarmaz)', () => {
-    expect(mapBattleSrc).toContain("lazy(() => import('./ui/fx/FxLayer')");
+    expect(mapBattleSrc).toContain("sus(() => import('./ui/fx/FxLayer')"); // Görev SAGLAMLIK: tembel, inmezse savaş sürer
     expect(mapBattleSrc).not.toMatch(/^import .*ui\/fx\//m);
   });
 });

@@ -2,7 +2,8 @@
  * Bütün ekran metinleri: `tr` bu dosyada (kaynak), `en` `strings.en.ts`'te (F1: tembel yüklenir) ve aynı biçimde olmak zorunda
  * (`Strings` tipi). Değişken içeren metinler fonksiyon. Oyun terimleri SRD 5.2.1'deki İngilizce
  * adlarıyla parantez içinde verilir (Finesse, Disadvantage…), Türkçe metinde de tutarlı.
- * TEMIZLIK-DND F2: oluşturucu (`builder`) ve Game Master (`gm`) metinleri tembel `strings.tr2.ts`'te (ilk çizimden önce yüklenir).
+ * TEMIZLIK-DND F2: oluşturucu (`builder`) ve Game Master (`gm`), Görev SAGLAMLIK: Serüven ve Yolculuk (`seruven`, `journey`)
+ * metinleri tembel `strings.tr2.ts`'te (ilk çizimden önce yüklenir).
  */
 
 /** Küçük sayılar yazıyla ("iki d6"). */
@@ -27,6 +28,13 @@ const tr = {
     slotsRepaired: (list: string) => `Büyü yuvaları ve sınıf kaynakları sınıf ve seviyeye göre tamamlandı (${list}).`,
     gm: 'Game Master', unnamed: '(adsız)', incomplete: 'eksik', problems: (n: number) => `${n} sorun`, fix: 'Düzelt', ft: 'ft',
     theme: { auto: 'Tema: otomatik', light: 'Tema: açık', dark: 'Tema: koyu' },
+  },
+  /** Görev SAGLAMLIK: inmeyen parça, çöken ekran, yeni sürüm (ana parçada: tembel metinler inmeden de gerekir). */
+  kurtarma: {
+    waiting: 'Bu bölüm geç iniyor, yeniden deneniyor…', failed: 'Bu bölüm açılamadı',
+    failedNote: 'Denemeler sürüyor; bölüm inince kendiliğinden açılır.', retry: 'Yeniden dene', home: 'Ana ekran',
+    crash: 'Bir şeyler ters gitti', crashNote: 'Bu ekran açılamadı. Süren savaş varsa son hâliyle kaydedildi.', crashUnsaved: 'Bu ekran açılamadı. Süren savaş kaydedilemedi; önceki kaydından devam eder.',
+    resume: 'Kaldığın yerden devam et', copy: 'Hatayı kopyala', copied: 'Kopyalandı', newVersion: 'Yeni sürüm hazır,', refresh: 'yenile',
   },
   home: {
     player: 'Karakterlerim', playerDesc: 'Karakterini oluştur ve kayıtlı karakterlerini düzenle',
@@ -311,92 +319,6 @@ const tr = {
         `${who} kilidi açmayı denedi: ${total} / DC ${dc}, kilit ${outcome}${outcome === 'açılamadı' ? ` (${fails}. başarısızlık)` : ''}${broken ? '; kilit bozuldu, kapı yalnız kırılır' : ''}.`,
       noise: () => 'Kapıda gürültü! Alarm verildi, gizlenenler göründü, surdakiler ok ve kızgın yağla savunuyor.',
       catchers: (names: string) => (names ? `Köprüyü tutmaya hazır: ${names}.` : 'Köprüyü tutmaya hazır kimse yok.'),
-    },
-  },
-  seruven: {
-    world: {
-      open: 'Dünya haritası', title: 'Dünya haritası', close: 'Kapat', zoomIn: 'Yakınlaştır', zoomOut: 'Uzaklaştır', fit: 'Bütün harita',
-      layers: 'Katmanlar', layer: { roads: 'Yollar', sea: 'Deniz yolları', passes: 'Köprü ve geçitler', hidden: 'Gizli geçit', nodes: 'Düğümler', grid: 'Izgara', fog: 'Keşif sisi', labels: 'Adlar' },
-      presets: { buzul: 'Buzul', dag: 'Dağ', orman: 'Orman', col: 'Çöl', bataklik: 'Bataklık', bati_kiyi: 'Batı Kıyısı', kral_kalesi_yarimadasi: 'Kral Kalesi', volkan_adasi: 'Volkan Adası', goksel: 'Göksel Ada', hapishane: 'Hapishane Adası', 'saklı_cennet': 'Saklı Cennet', kraken: 'Kraken', akrep_adasi: 'Kemik Adası', kita: 'Kıta' },
-      scale: (mi: number) => `${mi} mil`, travel: '1 hücre = 50 mil · yaya 24 mil/gün · gemi 72 mil/gün',
-      noTiles: 'Harita karoları yok (npm run harita-karo, docs/harita/DUNYA-KARO.md); bölgeler yer tutucuyla gösteriliyor.',
-      prisonUnder: (d: number) => `Hapishane Adası su altında (${d} gün sonra yüzeye çıkar); gemi gidemez.`, prisonUp: 'Hapishane Adası bugün yüzeyde: gemi gidebilir.',
-      hubGo: 'Buraya git', hubKind: { yerlesim: 'Yerleşim', iskele: 'İskele' },
-      regionEnter: 'Bölgeye giriliyor', animPreview: 'Animasyon önizleme', animFly: 'Uçuş', animShip: 'Gemi', animSwim: 'Yüzme',
-      swimLog: (by: string, total: number, dc: number, ok: boolean, h: number) => `Yüzme (Atletizm, ${by}): ${total} / DC ${dc}: ${ok ? 'geçtiniz' : `akıntı yordu, ${h} saat kayıp`}.`,
-      travelTitle: 'Hızlı seyahat', ship: 'Gemi', fly: 'Uç', noTravel: 'Buradan hızlı seyahat yok (iskelede değilsin; uçmak için binek ya da anahtar gerekir).', walkHint: 'Haritaya dokun: parti oraya yürür (dokununca animasyon atlanır).',
-      clock: (d: number, h: number) => `Gün ${d}, saat ${String(h).padStart(2, '0')}:00`, encounter: (r: string) => `Yolda karşılaşma (${r})! Yürüyüş durdu.`, hint: 'Gizli bir şey var: dokun ve ara',
-      checked: (ok: boolean, t: number, dc: number) => (ok ? `Bulundu (${t} / DC ${dc}).` : `Bulunamadı (${t} / DC ${dc}).`),
-      party: 'Parti', compass: 'Kuzey', minimap: 'Mini harita', fogOff: 'Keşif sisi kapalı (Serüven kuralı).',
-    },
-    city: {
-      title: (n: string) => `${n}: şehir görünümü`, hint: 'Bir binaya dokun.', close: 'Kapat', goMap: (m: string) => `Haritaya git: ${m}`,
-      soon: 'Kepenkler kapalı', soonInfo: 'Kepenkler indirilmiş; bugün kimse kapıyı açmıyor. Başka bir binaya uğra.',
-      npc: (ad: string) => `${ad}: «Hoş geldin, yolcu. Burada şimdilik konuşacak pek bir şey yok.»`,
-      heal: 'Tapınak: dinlen ve iyileş (uzun dinlenme)', mapLocked: 'Bu haritaya önce kapıdan yürüyerek ulaşılmalı.',
-    },
-    hubType: { kale: 'kale', kasaba: 'kasaba', sehir: 'şehir' } as Record<string, string>, hubMaps: 'Haritalar', hubDoorHint: 'Kapı geçişi açık: sonraki haritaya kapı altıgenine yürüyerek geçilir.', hubShop: 'Dükkân', hubInn: 'Han', hubQuests: 'Görevler', hubLeave: 'Yerleşimden çık', hubEnter: 'Yerleşime gir',
-    price: (n: number) => `${n} altın`, buy: 'Al', sell: (n: number) => `Sat (${n})`, innRest: (n: number) => (n ? `Uzun dinlenme (${n} altın)` : 'Uzun dinlenme'), questTake: 'Görevi al', questClaim: 'Ödülü al', questOpen: 'Sürüyor', questDone: 'Tamamlandı',
-    prevPage: 'Önceki sayfaya dön', raceStart: 'Irka göre başlangıç (ilk karakterin yurdu)',
-    // Görev WS92: Wild Shape biçim listesi (SRD: uzun dinlenmede bir biçim değişir).
-    forms: (n: number, max: number) => `Biçimler ${n}/${max}`, formsTitle: (name: string) => `${name}: Wild Shape biçimleri`,
-    choices: 'Seçimler', choicesOpen: 'Seçimler (değişim açık)', choicesPending: 'Seçimler (seçim bekliyor)', choicesHelp: 'Seviye atlama ve uzun dinlenme seçimleri: yeni seçim her zaman; var olan seçimi değiştirmek sınıfın izin verdiği yerde (seviye atlayınca / uzun dinlenmeden sonra).',
-    // ALT-SINIF-KAPI-4: alt sınıf kapısı onay penceresi.
-    gate: { open: 'Alt sınıf kapısı', title: (name: string) => `${name}: alt sınıf kapısı`,
-      item: (item: string) => `Envanterdeki ${item} sana bir yol açıyor.`, mentor: (who: string) => `${who} seni çırağı olarak kabul etmeye hazır.`,
-      offer: (sub: string) => `Kabul edersen alt sınıfın ${sub} olur. Bu seçim kalıcıdır.`, itemSpent: 'Eşya bu geçişte harcanır.', offerSlot: (sub: string) => `Kabul edersen ${sub} sende kalıcı açılır; yuvandaki alt sınıf değişmez, istediğinde yuva panelinden değiştirirsin.`,
-      notWorking: (n: number) => `${n} özelliği oyunda henüz çalışmıyor.`, experimental: 'Deneysel',
-      accept: 'Kabul et', later: 'Şimdi değil', event: (what: string) => `${what}: bu olay sana bir yol açtı.` },
-    slots: { title: 'Alt sınıf yuvaları', main: 'ana', open: 'açık', closed: 'kapalı', empty: '(boş)',
-      openAt: (where: string) => `Yuvayı aç: ${where}`, none: 'Açılmış alt sınıf yok.', battle: 'Savaşta yuva değişmez.',
-      note: 'Açılan alt sınıf ve yuva kalıcıdır; atama savaş dışında serbest.' },
-    formsFrom: 'Çıkacak biçim', formsTo: 'Yeni biçim', formsAdd: 'Boş yere ekle', formsGo: 'Değiştir', formsAddGo: 'Ekle',
-    formsNote: 'Boş yere her zaman eklenir; dolu listede uzun dinlenmeden sonra bir biçim değişir. Biçim savaş sonunda biter.',
-    formsWait: 'Bu dinlenmede biçim değiştirildi: sonraki uzun dinlenmeyi bekle.',
-    levelUp: (n: number) => `Seviye atla (${n})`, levelClass: (name: string) => `${name}: seviye sınıfı`, levelGm: 'Seviye atlama Game Master işi: Serüven kurallarını açın.', rest: 'Dinlen', enterCave: 'Mağaraya gir', testSection: 'Test', skipBattle: 'Savaşı kazanılmış say', skipped: '(atlandı)',
-    jailNow: 'Hapse at (Hapishane Adası)', prisonTitle: 'Hapishane Adası', prisonNoRules: 'Hapishane kuralları kapalı: ekipman ve büyüler yerinde.',
-    prisonConfiscated: (g: number, p: number, i: number) => `Emanette: ${g} altın, ${p} iksir, ${i} eşya ve ekipman (iskeledeki sandıkta).`,
-    prisonReturned: 'Emanet geri alındı.', prisonAlarm: (n: number) => (n > 0 ? `Alarm düzeyi ${n}: nöbetçiler takviyeli.` : 'Alarm yok: sessiz ilerleme.'),
-    collarOn: 'Büyü bastırıcı tasma', collarHelp: 'Büyü yapılamaz; sınıf özellikleri çalışır. Anahtarı müdür kulesinde ya da Saf Kent tapınağında çıkar.',
-    hubTemple: 'Tapınak', collarPay: (n: number) => `Tasmayı çıkar (${n} altın)`, collarServe: 'Tapınağa hizmet et (tasma çıkar, zaman geçer)',
-    crimeJob: 'iş', crimeRaid: 'muhafız baskını', crimeStart: 'İşe başla', crimeResist: 'Baskına karşı koy', crimeSurrender: 'Teslim ol', soon: 'Kapıları kapalı', soonNote: 'Kapılar sürgülü, surların ardından ses gelmiyor. Yolcular sur dışında soluklanıp yollarına devam ediyor; yol buradan geçer.', soonGm: 'Game Master notu: bu yerleşimin içi yok; parti yalnız yoldan geçer (kapı açılmaz).',
-    riverFind: (dc: number) => `Yeraltı nehri girişini ara (Hayatta Kalma ya da Doğa, DC ${dc})`, riverGo: 'Yeraltı nehrine in', riverRest: 'Yeniden denemek için uzun dinlenme gerekir.', riverDays: (n: number) => `(${n} gün)`, secretPass: 'Gizli geçit',
-    riverBack: 'Nehir yolu bu yönde kapalı (önce Bataklık).',
-    menu: 'Serüven', menuDesc: 'Kıtayı doğudan batıya sayfa sayfa gez; düğümlerde savaş, parti durumu kalıcı. Game Master gerekmez.',
-    title: 'Serüven', start: 'Serüvene başla', party: 'Parti', none: 'Önce Oyuncu ekranında karakter oluşturun.', unavailable: 'savaşamaz',
-    page: (i: number, n: number) => `Sayfa ${i}/${n}`, gold: (n: number) => `${n} altın`, potions: (n: number) => `${n} iksir`, level: (n: number) => `Seviye ${n}`,
-    enter: 'Gir', take: 'Al', look: 'İncele', close: 'Kapat', locked: 'Kilitli: önceki düğümü tamamla.', done: 'Tamamlandı', boss: 'Güçlü düşman',
-    optional: 'İsteğe bağlı', difficulty: (n: number) => `Zorluk ${'★'.repeat(Math.max(1, n))}`, reward: (g: number, p: number) => `Ödül: ${g} altın, ${p} iksir`,
-    potionHint: (p: number) => `Zaferde ${p} iksir`, day: 'Gündüz', night: 'Gece', exit: 'Çıkış', portal: 'Portal', entry: 'Giriş',
-    nextPage: (name: string) => `${name} sayfasına geç`, toPortal: 'Portaldan geç', exitClosed: 'Çıkış kapalı: bu sayfanın son düğümünü tamamla.',
-    rules: 'Serüven kuralları', erase: 'Serüveni sil', eraseConfirm: 'Silinsin mi? Evet', back: 'Ana menü',
-    won: 'Kıtanın sonuna ulaştınız!', wonNote: 'Batı kıyısı ve ırk yurtları ileride eklenecek.', lost: 'Parti yenildi.', again: 'Yeni Serüven',
-    dead: 'ölü', down: 'baygın', missingImage: 'Kıta resmi henüz yok', here: 'Parti burada',
-    tool: 'Düğüm aracı', toolHint: 'Sayfaya dokun: 0–1 koordinat. Satırı kopyalayıp data/seruven.json\'a yaz ya da komutu çalıştır.', copy: 'Kopyala', clear: 'Temizle',
-  },
-  journey: {
-    menu: 'Yolculuk (deneme)', menuDesc: 'Game Master gerektirmeyen ana mod: tek başına ya da partiyle, savaşları kalıcı parti durumuyla bir rotada oynayın.',
-    celestialFlag: 'Game Master: Celestial ırkı (ev kuralı)', celestialNote: 'SRD 5.2.1 dışı özgün ırk (Düşmüş). Açıkken oluşturucuda seçilir ve yeni savaşlarda Şifa Eli, Light ve Göksel Uyanış çalışır; kapalıyken Celestial karakterler yalnızca karanlık görüş ve dirençle oynar.',
-    title: 'Yolculuk (deneme)', flag: 'Deneysel: Yolculuk', flagNote: 'Ana menüde "Yolculuk (deneme)" girişini açar. Kayıt ayrı tutulur.',
-    newTitle: 'Yeni yolculuk', route: 'Güzergâh', party: 'Parti', difficulty: 'Zorluk', progression: 'İlerleme',
-    diff: { kolay: 'Kolay', normal: 'Normal', zor: 'Zor' }, prog: { milestone: 'Kilometre taşı', xp: 'XP' },
-    start: 'Yola çık', none: 'Önce Oyuncu ekranında karakter oluşturun.', unavailable: 'savaşamaz',
-    clock: (day: number, hh: string) => `Gün ${day} · ${hh}`, gold: (n: number) => `${n} altın`, potions: (n: number) => `${n} iksir`,
-    level: (n: number) => `Seviye ${n}`, xp: (n: number) => `${n} XP`,
-    stopKind: { battle: 'Savaş', rest: 'Dinlenme yeri', reward: 'Ödül', event: 'Olay' },
-    battle: 'Savaşa başla', shortRest: (left: string) => `Kısa dinlen (1 sa${left})`, left: (n: number) => `, ${n} hak`,
-    longRest: 'Uzun dinlen (8 sa)', advance: 'Devam →', potion: 'İksir iç',
-    longBlock: { notRestStop: 'Uzun dinlenme yalnızca dinlenme yerinde.', tooSoon: (h: number) => `Uzun dinlenme için en az 16 saat gerekir (${h} sa geçti).` },
-    done: 'Bitti', current: 'Buradasınız', dead: 'ölü', down: 'baygın',
-    won: 'Yolculuk tamamlandı!', lost: 'Yolculuk başarısız.', again: 'Yeni yolculuk', erase: 'Yolculuğu sil', eraseConfirm: 'Silinsin mi? Evet',
-    note: 'Deneme: karakter deposu değişmez; yolculuk kendi kopyasıyla ilerler. Zarlar otomatik.',
-    sefer: {
-      gmTitle: 'Serüven', gmNote: 'Birbirine bağlı savaşlar: HP, kaynak, altın ve iksir taşınır; ilerleme yolculuk kaydında (tek kayıt: başka bir yolculuk sürüyorsa önce o görünür).',
-      mapLabel: 'Serüven haritası', partyMark: 'P',
-      rewardIntro: 'Ejderhanın hazinesi sizin. Ganimeti toplayıp ışınlanma çemberinden salona dönün.',
-      beam: 'Geri ışınla', complete: 'Serüven tamamlandı!',
-      // Kuyruk 21 D3: dallanan sefer.
-      choose: 'Yol ayrımı: nereye?', goTo: (name: string) => `${name} yönüne`, leave: 'Ayrıl', exitTitle: 'Çıkış',
     },
   },
   goals: {

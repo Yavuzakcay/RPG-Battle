@@ -9,6 +9,7 @@ import { useEffect, useState } from 'react';
 import type { BattleState } from '../../battle';
 import type { Scene, SoundEngine } from './engine';
 import { onDiceSound } from '../diceSound';
+import { sessizce } from '../../app/parcaYukle';
 import { BattleEndSound, endSilenceScene } from './battleEnd';
 import { SOUND, battleScene, loadSoundSettings, menuTrack, saveSoundSettings, type SoundContext, type SoundSettings } from './soundPlan';
 
@@ -17,12 +18,12 @@ let loading: Promise<SoundEngine | null> | null = null;
 
 /** Motoru yükler (ilk dokunuşta); tarayıcıda doğrulama için `window.__rpgSes`. */
 function loadEngine(): Promise<SoundEngine | null> {
-  loading ??= import('./engine').then((m) => {
+  loading ??= sessizce(() => import('./engine')).then((m) => {
     engine = new m.SoundEngine(import.meta.env.BASE_URL);
     engine.applySettings(loadSoundSettings());
     (globalThis as { __rpgSes?: SoundEngine }).__rpgSes = engine;
     return engine;
-  }, () => null);
+  }, () => { loading = null; return null; });
   return loading;
 }
 

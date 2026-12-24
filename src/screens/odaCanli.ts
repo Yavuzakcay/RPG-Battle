@@ -35,6 +35,7 @@ import { OdaHost, type DuzenlemeSonucu, type HostOlayi, type KayitliUye, type Od
 import { OdaIstemci, type IstemciOlayi } from '../room/client';
 import { gmAnahtariUret, guvenliRng, internetKodMu, internetKodUret, istemciIdUret, kodGecerli, kodUret } from '../room/code';
 import { yerelSurum } from '../room/surum';
+import { kurtarmaKaynagi } from '../app/kurtarma';
 import { olaylariSuz, type Izleyici } from '../room/view';
 import { zarKaydiMi, type ZarKaydi } from '../room/masa/zar';
 import { sisKaydiMi, type SisKaydi } from '../room/masa/sis';
@@ -724,6 +725,8 @@ export async function kodlaKatil(p: { kod: string; ad: string; istemciId?: strin
     }
     secilen = tur;
     istemci = c;
+    donusBirak?.();
+    donusBirak = kurtarmaKaynagi('katil', () => ({ katil: { kod: p.kod, ad: p.ad } }));
     oturum = null;
     baglanti = 'bagli';
     // Görev ODA-6a: oyuncunun kendi kaydı (sihirbaz, dinlenme…) odadaki kopyaya yama olarak gider; savaşta kâğıt kilitli.
@@ -736,9 +739,14 @@ export async function kodlaKatil(p: { kod: string; ad: string; istemciId?: strin
   throw new BaglantiHatasi('oda_yok');
 }
 
+/** Görev SAGLAMLIK: sayfa yenilenirse aynı odaya dönülsün. */
+let donusBirak: (() => void) | null = null;
+
 export async function istemciAyril(): Promise<void> {
   const c = istemci;
   istemci = null;
+  donusBirak?.();
+  donusBirak = null;
   oturum = null;
   canliGondericiAyarla(null);
   setViewerHpVis(null);
