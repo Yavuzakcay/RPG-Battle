@@ -2,6 +2,25 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## BAGISIK-TEPKI: bağışık yaratık hasar almadığı büyüye karşılık vermez (2026-12-24; kural sürümü 183, kayıt sürümü aynı)
+
+- **Hata:** Kara Malek 6. seviye ve altı büyüye bağışık (`buyuSeviyeBagisik`). Hasar komutun sonunda siliniyordu, ama Kara tepkisini daha önce, hasar almış gibi veriyordu: saldıran Hellish Rebuke yiyor, Kara tepki hakkını ve yuvasını harcıyordu.
+- **Kural (183+):** büyüye bağışık yaratık o büyüden sonra "hasar aldım" tepkisi vermez: Hellish Rebuke, Retaliation, Storm's Thunder, Ink Cloud. Tepki hakkı ve yuvası kalır. Bağışıklığın üstündeki büyüye ve silaha eskisi gibi karşılık verir.
+- **Kapsam:** bugün yalnız Kara Malek ve Boss atölyesinde bu bağışıklık verilen canavar. 182 ve altındaki savaş ve kayıtlar aynen. Numara önce 182'ydi; TESLIM (182) önce girdiği için 183 oldu.
+- **Nasıl:** `reactions.ts` `damagedReactions` büyünün seviyesini sorar (`buyuKapsam.ts`; komut süresince açık). Seviye, hasarı silen süzgeçle aynı yerden gelir (harcanan yuva, yoksa yapımın seviyesi).
+- **Denetlenen, hata çıkmayan:** bağışık yaratık bu büyüye Legendary Resistance harcamıyor.
+- **⚠ Dokunulmadı:** oyuncunun *tepkiyle* yaptığı büyü (Hellish Rebuke) bağışıklık süzgecinden geçmiyor, Kara'ya hasar veriyor (denendi). Ayrı karar ister.
+- **Denge:** Kara Malek aynı 180 tohumda, taze partiye karşı: parti 57 → 60 savaş kazandı (%32 → %33), fark gürültü içinde; ayar yapılmadı (`harita/belgeler/DENGE.md`). Yapay zekânın karar kodu değişmedi.
+- **Doğrulama:** typecheck; ilgili testler yeşil (`src/battle`, `src/rules`, `src/room`, `src/data`: TESLIM ve YZ-ARKA-PLAN'lı güncel `birlesik` ile, sürüm ve döngü testleriyle birlikte 6250 test); `src/battle/bagisikTepki183.test.ts` bütün büyüleri dener; bağışık yaratık bulunmayan savaş 182 ile aynı; build (ana parça sınırın altında). check:harita ve check:ses atlandı (ilgisiz).
+
+## KUL-KESIM: Çekirdek Kulu'nun altı jetonu (2026-12-24; yalnız görsel, kural ve kayıt sürümü aynı)
+
+- **Çıktı:** `public/boss/cekirdek-kulu-<azurit|kizil|yesim|altin|ak|mor>.webp` (512 kare), kayıt `data/malek-kul-gorsel.json`, betik `node scripts/malek-kul-kesim.mjs` (kaynak depo dışı `assets-ham/canavar/malek-kul/`), kontak sayfaları `harita/belgeler/malek-kul-kontrol/`.
+- **Ölçek:** iki sayfadaki figürler farklı boydaydı; altısı gövde boyuna (başın tepesi–ayak tabanı; anten, baca, ibre tepeliği hariç) göre eşitlendi, ayak tabanı aynı satırda. Altın daha geniş kaldı.
+- **Temizlik:** figürlerin çevresindeki JPEG halkası için bu sayfalarda daha geniş zemin eşiği (`zeminAyir` isteğe bağlı `esik`; vermeyen betiklerde davranış aynı), pelerin deliği ve hortum arkasındaki macenta yarıklar açıldı, Mor'un gözleri ve kum saati macenta bastırmasından korundu, Ak'ın sağ ayağındaki gri çizgi silindi.
+- **Küçük kopya yok:** canavar jetonlarının küçük kopyası bugün hiç yok (96 px kopya yalnız `characters/kucuk`); savaş ve Dungeondex 512'lik dosyayı kullanıyor, bu altısı da aynı.
+- **Bağlı değil:** galeri testinin "bağlanmamış" beklentisi 16 → 22; MALEK-CAGIRMA bağlayınca düşecek.
+- **Doğrulama:** typecheck, ilgili testler (galeri, boss görselleri, Dungeondex, APK sıkıştırma, `scripts/`), build (486,91 kB / 500). check:harita ve check:ses atlandı (ilgisiz). Tam `npm test` çalıştırılmadı.
 ## YZ-ARKA-PLAN: yapay zekâ kararı arka planda (2026-12-24; kararlar birebir aynı, kural ve kayıt sürümü değişmedi)
 
 - **Neden:** Kızıl ve Ak'ın kararı karar değişmeden sınıra inmedi (YZ-HIZ). Kullanıcı kararı: süre kısalmasa da ekran donmasın.
