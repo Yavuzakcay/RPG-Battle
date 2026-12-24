@@ -12,7 +12,7 @@
 import { gemOmegaTekTur } from './gemImzaCore';
 import { fall } from './fall';
 import rules from '../../data/s2-kurallar.json';
-import { spells } from '../data';
+import { buyuKimlikle } from '../data';
 import type { ZoneSpec } from '../data/types';
 import { isIncapacitated, speedZero } from '../rules/conditions';
 import type { Rng } from '../rules/dice';
@@ -519,7 +519,7 @@ registerCommandEnd((before, next, _events, _cmd, rng: Rng) => {
     out.push(...evs); s = applyEvents(s, evs);
   }
   // Levitate'li nesne: yapanın Levitate konsantrasyonu bittiyse iner.
-  const lev = spells.find((x) => x.id === 'levitate')?.name ?? 'Levitate';
+  const lev = buyuKimlikle('levitate')?.name ?? 'Levitate';
   for (const o of s.map?.objects ?? []) {
     if (!o.levitatedBy) continue;
     if (s.combatants[o.levitatedBy]?.concentration?.spell === lev) continue;

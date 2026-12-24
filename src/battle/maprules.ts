@@ -30,7 +30,7 @@ import { finishCheck, saveDice } from './effectDice';
 import { saveMode } from './durations';
 import { getMap, haritaSecimi, type MapRuleData } from '../map/maps';
 import { mechanicsAt } from './spellVersion';
-import { spells } from '../data';
+import { buyuAdiyla, buyuKimlikle } from '../data';
 import { terrainOf, type TerrainType } from '../map/terrain';
 import type { Ability } from '../rules/abilities';
 import { autoFailsStrDexSave } from '../rules/conditions';
@@ -653,7 +653,7 @@ function lightSources(state: BattleState, rule: MapRuleData): Array<{ at: Offset
   if (dimLightOn(state)) for (const c of Object.values(state.combatants)) {
     const conc = c.concentration;
     if (!conc?.targetId) continue;
-    const sp = spells.find((x) => x.name === conc.spell);
+    const sp = buyuAdiyla(conc.spell);
     const wl = sp ? mechanicsAt(state, sp).wardLight : undefined;
     const t = state.combatants[conc.targetId];
     if (wl !== undefined && t?.pos && t.hp > 0) for (const at of isik(t)) sources.push({ at, r: wl, dim: 0 });
@@ -663,7 +663,7 @@ function lightSources(state: BattleState, rule: MapRuleData): Array<{ at: Offset
   for (const o of state.map?.objects ?? []) {
     if (o.light === undefined) continue;
     const by = o.carriedBy ? state.combatants[o.carriedBy] : undefined;
-    const sp = o.lightSpell ? spells.find((x) => x.id === o.lightSpell) : undefined;
+    const sp = o.lightSpell ? buyuKimlikle(o.lightSpell) : undefined;
     const dim = sp && dimLightOn(state) ? mechanicsAt(state, sp).objectLightDim ?? 0 : 0;
     for (const at of o.carriedBy ? isik(by) : [o.at]) sources.push({ at, r: o.light, dim });
   }
@@ -750,7 +750,7 @@ export function inShadowAt(state: BattleState, at: Offset): boolean {
   return dimLightOn(state) ? lightLevelAt(state, at) !== 'bright' : !litHexes(state).has(`${at.col},${at.row}`);
 }
 
-const zoneSpecOf = (spellId: string) => { const m = spells.find((s) => s.id === spellId)?.mechanics; return m?.zone ?? m?.aftermath; };
+const zoneSpecOf = (spellId: string) => { const m = buyuKimlikle(spellId)?.mechanics; return m?.zone ?? m?.aftermath; };
 
 /** Işık veren alanlar: altıgenleri, parlak yarıçap ve (K67a, sürüm 51) ek loş; yürüyen alan bağlı yaratığın yerinde. */
 function zoneLight(state: BattleState): Array<{ hexes: Offset[]; r: number; dim: number }> {

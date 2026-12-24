@@ -19,7 +19,7 @@ import { apexCost, isApex } from './apex';
 import { globalRule } from './ruleControl';
 import { movableZoneOf } from './zones';
 import { dispelEvilSpellOf, strideSpellOf } from './spells';
-import { items, spells } from '../data';
+import { items, spells, buyuAdiyla } from '../data';
 import { classKit, classResources as resourcesOfClass, freeSpellResource, resourceDef } from '../rules/classFeatures';
 import type { Ability } from '../rules/abilities';
 import { fail, type Failure } from './common';
@@ -102,7 +102,7 @@ export function freeCastResource(actor: Combatant, spellName: string, slotLevel?
   if (forced) return resourceDef(id)?.freeSpellList ? id : null;
   // Kuyruk 41b: son çare kaynağı (Divine Intervention) yalnızca büyünün seviyesinde ya da üstünde slot kalmadıysa.
   if (resourceDef(id)?.freeSpellList?.lastResort) {
-    const level = spells.find((s) => s.name === spellName)?.level ?? 0;
+    const level = buyuAdiyla(spellName)?.level ?? 0;
     if (actor.spellSlots.some((n, i) => i + 1 >= level && n > 0)) return null;
   }
   return id;
@@ -116,7 +116,7 @@ export function freeCast(actor: Combatant, spellName: string, slotLevel?: number
 
 /** Tepki büyüsü mü (başkasının turunda da yapılabilir). */
 export function isReactionSpell(name: string): boolean {
-  return spells.find((s) => s.name === name)?.castingTime === 'reaction';
+  return buyuAdiyla(name)?.castingTime === 'reaction';
 }
 
 type Cost = { ok: true; event: BattleEvent | null } | Failure;
@@ -433,14 +433,14 @@ function baseCost(state: BattleState, actor: Combatant, cmd: Command): Cost {
       if (mz) return spend(actor, ruleVersion(state) >= 36 ? mz.spell.mechanics.repeat?.cost ?? 'action' : 'action', mz.spell.name);
       // Kuyruk A6: elde tutulan büyü (Produce Flame: Magic eylemi); tekrar alanları sürüme göre.
       const followed = heldFollow(state, actor)?.spell ?? actor.concentration?.spell;
-      const fsp = spells.find((x) => x.name === followed);
+      const fsp = buyuAdiyla(followed);
       // Kuyruk S2 (Flame Blade): bırakılan bıçağı çağırmak bonus eylem.
       const recall = !!fsp && !!mechanicsAt(state, fsp).bladeRecall && !!actor.effects?.some((e) => e.id === fsp.srd && e.bladeGone);
       const cost = recall ? 'bonus' : (fsp ? mechanicsAt(state, fsp).repeat?.cost : undefined) ?? 'bonus';
       return spend(actor, cost, followed ?? 'büyü');
     }
     case 'cast_spell': {
-      const spell = spells.find((s) => s.name === cmd.spellName);
+      const spell = buyuAdiyla(cmd.spellName);
       if (!spell) return { ok: true, event: null }; // hatayı büyü komutu verir
       // Ritüel (1 saat; Find Familiar): savaşta yapılamaz, kurulumda yapılır (Görev R3).
       // Kuyruk 19 (featuresK19): Wild Companion: Find Familiar savaşta Magic eylemiyle (slot ya da Wild Shape).

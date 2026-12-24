@@ -23,7 +23,7 @@ import { govde158On } from './govde158Surum';
 import { profileIn } from './zones';
 import { saveDamage } from './classTraits';
 import type { AreaSpec } from '../rules/area';
-import { areaHexes, center, stepToward } from '../rules/area';
+import { areaHexes, center, coneProbe, stepToward } from '../rules/area';
 import type { AttackArea } from '../rules/areaParse';
 import { resolveSave } from '../rules/attack';
 import { autoFailsStrDexSave } from '../rules/conditions';
@@ -146,7 +146,16 @@ function selfAreaFromBody(state: BattleState, actor: Combatant, spec: AreaTarget
     }
     return { origin: anchor, hexes: out };
   }
-  if (!aim || sameHex(aim, anchor)) return null;
+  const exit = bodyExit(state, actor, body, aim);
+  if (!exit) return null;
+  const hexes = areaHexes(spec, exit.origin, exit.far, size, state).filter((h) => !inBody.has(keyOf(h)));
+  return { origin: exit.origin, hexes };
+}
+
+/** GOVDE-158: nişan yönündeki kenar altıgeni (çıkış) ve yönü taşıyan uzak nokta. */
+function bodyExit(state: BattleState, actor: Combatant, body: readonly Offset[], aim: Offset | null): { origin: Offset; far: Offset } | null {
+  const anchor = actor.pos;
+  if (!anchor || !aim || sameHex(aim, anchor)) return null;
   const radius = Math.max(...body.map((b) => distance(anchor, b)));
   const far = stepToward(anchor, aim, radius + Math.max(64, distance(anchor, aim)));
   const a = center(anchor);
@@ -159,8 +168,7 @@ function selfAreaFromBody(state: BattleState, actor: Combatant, spec: AreaTarget
     const score: [number, number] = [distance(b, far), off(b)];
     if (score[0] < best[0] || (score[0] === best[0] && score[1] < best[1] - 1e-9)) { best = score; origin = b; }
   }
-  const hexes = areaHexes(spec, origin, far, size, state).filter((h) => !inBody.has(keyOf(h)));
-  return { origin, hexes };
+  return { origin, far };
 }
 
 /**
@@ -387,7 +395,9 @@ export function bestAim(state: BattleState, actor: Combatant, spec: AreaTargetSp
     /** NEFES-IKI-KIP: nişanın değeri (yalnız dost vurmayan ve düşman kapsayan nişanda sorulur); verilmezse düşman/dost sayısı. */
     deger?: (pick: AreaPick) => number;
     /** NEFES-IKI-KIP: düşman kapsamayan nişan da sorulur (dostu ayağa kaldıran ya da dirilten nefes). */
-    dusmansiz?: boolean } = {}): { aim: Offset | null; foes: number; allies: number } | null {
+    dusmansiz?: boolean;
+    /** Yalnız test: hızlı koni yolu kapalı. */
+    eski?: boolean } = {}): { aim: Offset | null; foes: number; allies: number } | null {
   if (!state.map || !actor.pos) return null;
   const size = sizeOf(state);
   const count = (pick: AreaPick) => {
@@ -403,6 +413,8 @@ export function bestAim(state: BattleState, actor: Combatant, spec: AreaTargetSp
     const pick = pickArea(state, actor, spec, rangeFt, null);
     return 'ok' in pick ? null : { aim: null, ...count(pick) };
   }
+  // YZ-DUVAR-ZAMAN: hızlı koni yolu; nefes kipi (`deger`/`dusmansiz`) kendi puanıyla aşağıdaki taramada.
+  if (spec.shape === 'cone' && spec.origin === 'self' && !opts.anyPoint && !opts.eski && !opts.deger && !opts.dusmansiz) return bestCone(state, actor, spec, count, size);
   let best: { aim: Offset; foes: number; allies: number; n: number; puan: number } | null = null;
   const lofMemo = new Map<string, LineOfFire>();
   const foeHexes = spec.origin === 'point' && !opts.anyPoint
@@ -423,6 +435,62 @@ export function bestAim(state: BattleState, actor: Combatant, spec: AreaTargetSp
       const score = (x: { foes: number; allies: number }) => (x.allies === 0 ? 1000 : 0) + x.foes * 10 - x.allies * 20;
       const puan = opts.deger ? (c.allies === 0 && (c.foes > 0 || opts.dusmansiz) ? opts.deger(pick) : -1) : score(c);
       if (!best || puan > best.puan || (puan === best.puan && pick.hexes.length < best.n)) best = { aim, ...c, n: pick.hexes.length, puan };
+    }
+  }
+  return best ? { aim: best.aim, foes: best.foes, allies: best.allies } : null;
+}
+
+/**
+ * Görev YZ-DUVAR-ZAMAN (hız; `bestAim` ile aynı sonuç, test `src/battle/bestCone.test.ts`): yaratıktan çıkan koninin en iyi yönü.
+ * Her yönde koninin bütün altıgenleri kurulmaz: yalnız etkilenebilecek yaratıkların gövdesi sınanır; altıgen sayısı (eşitlik
+ * bozucu) yalnız puan eşitse sayılır.
+ */
+function bestCone(state: BattleState, actor: Combatant, spec: AreaTargetSpec, count: (pick: AreaPick) => { foes: number; allies: number },
+  size: { cols: number; rows: number }): { aim: Offset; foes: number; allies: number } | null {
+  const pos = actor.pos;
+  if (!pos || isBurrowed(state, actor)) return null;
+  const edge = govde158On(state) && isMultiHex(state, actor) ? bodyOf(state, actor) : null;
+  const cands = Object.values(state.combatants)
+    .filter((c) => c.pos !== null && isTargetable(c) && !isIntangible(c) && (spec.targets === 'all' || c.side !== actor.side) && !isBurrowed(state, c) && !(edge && c.id === actor.id))
+    .map((c) => ({ c, body: bodyOf(state, c) }));
+  const lofMemo = new Map<string, LineOfFire>();
+  const inBody = edge ? new Set(edge.map((h) => `${h.col},${h.row}`)) : null;
+  const reach = Math.max(1, Math.floor(ftToHex(spec.sizeFt, state)));
+  const tried = new Set<string>();
+  const cevreler = new Map<string, Offset[]>();
+  const cevre = (o: Offset) => {
+    const k = `${o.col},${o.row}`;
+    let l = cevreler.get(k);
+    if (!l) { l = withinRange(o, Math.floor(ftToHex(spec.sizeFt, state)) + 1, size); cevreler.set(k, l); }
+    return l;
+  };
+  let best: { aim: Offset; foes: number; allies: number; score: number; n: () => number } | null = null;
+  for (let row = 0; row < size.rows; row++) {
+    for (let col = 0; col < size.cols; col++) {
+      const aim = { col, row };
+      if (sameHex(aim, pos) || distance(pos, aim) > reach) continue;
+      const exit = edge ? bodyExit(state, actor, edge, aim) : { origin: pos, far: aim };
+      if (!exit) continue;
+      const { origin, far } = exit;
+      // Aynı çıkış ve yön aynı alanı verir; ilk denenen eşitlikte zaten önde.
+      const id = `${origin.col},${origin.row}|${far.col},${far.row}`;
+      if (tried.has(id)) continue;
+      tried.add(id);
+      const probe = coneProbe(spec.sizeFt, origin, far, size, state);
+      const reached: AreaPick['reached'] = [];
+      for (const { c, body } of cands) {
+        if (!body.some((b) => !inBody?.has(`${b.col},${b.row}`) && probe.has(b))) continue;
+        const key = `${origin.col},${origin.row}|${c.id}`;
+        let lof = lofMemo.get(key);
+        if (!lof) { lof = coverFrom(state, origin, c, [actor.id], actor); lofMemo.set(key, lof); }
+        if (!lof.blocked) reached.push({ c, cover: lof.cover });
+      }
+      const c = count({ hexes: [], origin, reached });
+      const score = (c.allies === 0 ? 1000 : 0) + c.foes * 10 - c.allies * 20;
+      if (best && score < best.score) continue;
+      let memo = -1;
+      const n = () => (memo < 0 ? (memo = probe.count(edge ?? [], cevre(origin))) : memo);
+      if (!best || score > best.score || n() < best.n()) best = { aim, ...c, score, n };
     }
   }
   return best ? { aim: best.aim, foes: best.foes, allies: best.allies } : null;
