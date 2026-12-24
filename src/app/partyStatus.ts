@@ -5,7 +5,7 @@
  */
 import type { ActiveEffect, BattleEvent, BattleState, Combatant } from '../battle';
 import { olumNedeni } from '../battle/olumNedeni';
-import { yoldasSonucu } from './yoldas';
+import { yoldasSonucu } from './yoldasSonuc';
 import { kadroYaz } from '../rules/kadro';
 import type { SavedCharacter } from '../rules/builder';
 import { currentStatus, type CharacterStatus } from '../rules/characterRest';

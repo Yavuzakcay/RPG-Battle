@@ -431,6 +431,26 @@ export const TR_EXTRA = {
     tierNames: { ufak: 'Giriş Seviye', orta: 'Orta', guclu: 'Güçlü', boss: 'Boss', efsanevi: 'Efsanevi' } as Record<string, string>,
   },
   /** Görev MC2/MC3: çoklu sınıf oluşturucu sorunları (SRD 5.2.1 s. 24–26; yalnız tembel `rules/mcImpl.ts` okur, `IMc()`). */
+  /** Görev YOLDAS-SAVAS: karakterin yoldaşları (kart, Game Master kurulumu, savaş). */
+  yoldas: {
+    fold: (n: number, giden: string | null): string => `Yoldaşlarım${n ? ` (${n})` : ''}${giden ? ` · savaşa: ${giden}` : ''}`,
+    gmTitle: 'Yoldaşlar', gmHelp: 'Yoldaş partide ayrı savaşçıdır, parti sınırına sayılmaz ve sahibinin oyuncusu yönetir. Odadaki oyunculara yoldaşı yalnız Game Master verir ya da alır.',
+    help: 'Savaşa bir yoldaş götürebilirsin. Canı ve durumu savaşlar arasında kalır; uzun dinlenme doldurur.',
+    bos: 'Henüz yoldaş yok.', gider: 'Savaşa gelir', gitmez: 'Savaşa yoldaş götürme',
+    turler: { hepsi: 'Hepsi', hayvan: 'Hayvan', fuzyon: 'Füzyon', tas: 'Taş ejderha', dost: 'Yalnız dost' } as Record<string, string>,
+    cr: (cr: string): string => `CR ${cr}`, can: (hp: number, max: number): string => `HP ${hp}/${max}`, bitkinlik: (n: number): string => `Bitkinlik ${n}`, hak: 'günlük hakları eksik',
+    ekle: 'Ekle', ekleBaslik: 'Yoldaş ekle', ara: 'Yoldaş ara', sonucYok: 'Uyan yoldaş yok.', daha: (n: number): string => `${n} yoldaş daha var: ara ya da tür seç.`,
+    ad: (kim: string): string => `${kim}: ad`, cikar: 'Çıkar', cikarOnay: 'Evet, çıkar', getir: 'Geri getir', getirTip: '1 HP ile döner.',
+    oda: (rooms: string): string => `Odadayken yoldaşı yalnız Game Master verir ya da alır (${rooms}).`,
+    sifir: '0 HP: savaşa girmeden önce uzun dinlenmeli.', kayitYok: 'Bu yoldaşın canavar kaydı yok; savaşa girmez.', savas: 'Savaş sürerken yoldaş değişmez.',
+    guclu: (ad: string, cr: string, sahip: string, seviye: number): string => `Güçlü yoldaş: ${ad} (CR ${cr}), ${sahip} ${seviye}. seviye. Savaş çok kolaylaşabilir.`,
+    guc: {
+      gamma: (n: string): string => `savaş başında partide herkese ${n} geçici can`, sigma: (n: string): string => `kazanılan savaşın sonunda partide herkese ${n} iyileştirme`,
+      alpha: 'savaş boyunca parti su solur, yüzer ve sudaki kontrolleri avantajla atar', omega: '30 ft yakınında partiye zorlu arazi yok; gizli nesneleri bulmak kolaylaşır',
+      delta: 'dinlenmede Exhaustion 1 fazla azalır',
+    },
+    sahibi: (kim: string): string => `${kim} adlı karakterin yoldaşı`,
+  },
   mcIssues: {
     mcTooMany: (max: number, n: number) => `En çok ${max} sınıf olabilir (${n} seçili).`,
     mcDuplicate: (cls: string) => `${cls} iki kez seçilmiş.`,

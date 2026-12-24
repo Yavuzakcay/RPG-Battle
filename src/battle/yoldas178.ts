@@ -3,7 +3,7 @@
  * - Gamma Force Bulwark: savaş başında partideki herkese geçici can.
  * - Alfa Tide Passage: savaş boyunca parti su solur, yüzer (çok derin su dahil) ve sudaki Athletics/Acrobatics kontrolünü avantajla atar.
  * - Sigma Radiant Mending: kazanılan savaşın sonunda partideki yaşayan herkese iyileştirme (0 HP'dekini kaldırır, ölüyü diriltmez).
- * Omega `yoldas178Core.ts`'te (hareket), Delta dinlenmede (`app/yoldas.ts`).
+ * Omega `yoldas178Core.ts`'te (hareket), Delta dinlenmede (`rules/yoldasDinlenme.ts`).
  */
 import { forceBulwarkTempHp, radiantMendingDice, tidePassage } from '../rules/gemYoldas';
 import { rollDice, rollTag, type Rng } from '../rules/dice';

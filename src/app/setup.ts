@@ -371,13 +371,17 @@ export function createMapBattle(
   // 3 altıgen yakınındaki boş yerlere (en yakından).
   const multi = !!session.state.multiHex;
   const all = Object.values(session.state.combatants);
-  const order = multi ? [...all].sort((a, b) => bodyAt(session.state, b, { col: 0, row: 0 }).length - bodyAt(session.state, a, { col: 0, row: 0 }).length) : all;
+  const sirali = multi ? [...all].sort((a, b) => bodyAt(session.state, b, { col: 0, row: 0 }).length - bodyAt(session.state, a, { col: 0, row: 0 }).length) : all;
+  // Görev YOLDAS-SAVAS: yoldaş en son: büyük gövdesi karakterlerin yerini almaz; bölgede yer yoksa en yakın boş yere (Game Master bağlamıyla).
+  const order = [...sirali.filter((c) => !c.yoldas), ...sirali.filter((c) => c.yoldas)];
   for (const c of order) {
     const zone = zones[c.side];
     // v2 (3 ft): kalabalık düşman bölgeden daha uzağa (30 ft) taşabilir; karşı tarafın bölgesine konmaz.
     const yakin = map.izgara === 2 ? nearZone(session.state, zone, 10, zones[c.side === 'party' ? 'enemies' : 'party']) : null;
     const list = yakin ? [...zone, ...yakin] : multi && isMultiHex(session.state, c) ? [...zone, ...nearZone(session.state, zone)] : zone;
+    const yoldasYeri = c.yoldas ? nearZone(session.state, zone, 99, zones.enemies) : [];
     if (c.asleep && sleeping) placeAt(c.id, [ruleHex(session.state, sleeping.at)]);
+    else if (c.yoldas) placeAt(c.id, [...zone, ...yoldasYeri], [...(choice.partyStart ?? []), ...yoldasYeri]);
     else if (!c.civilian) placeAt(c.id, list, c.side === 'party' ? choice.partyStart : undefined);
   }
   // Kalan masumlar (elle eksik bırakılanlar dahil) seçilen moda göre.

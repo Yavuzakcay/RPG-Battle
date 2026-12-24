@@ -13,7 +13,7 @@ import { gemTamMonster } from './gemTamEski';
 import { gemTam2Monster } from './gemTam2Core';
 import { gemTam3Monster } from './gemTam3Core';
 import { withSakatlikMarks } from './sakatlik';
-import { yoldaslariBaslat } from './yoldas178Core';
+import { yoldaslariBaslat } from './yoldasHak';
 import { familySpellWeapon, socketParts, weaponSocketHits } from '../rules/sockets';
 import { BOSS_ESYA113_VERSION } from './bossEsya113Surum';
 import { MORA_DENGE_VERSION } from './moraDengeSurum';

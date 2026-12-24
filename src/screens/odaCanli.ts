@@ -20,7 +20,7 @@ import { t } from '../i18n';
 import { MAX_PARTY, MAX_ROSTER } from '../app/limits';
 import { aktifMi, kadroYaz } from '../rules/kadro';
 import { applyBattleResult } from '../app/partyStatus';
-import { yoldasSonucu } from '../app/yoldas';
+import { yoldasSonucu } from '../app/yoldasSonuc';
 import { loadRooms, saveRooms, updateOnlineCopy, updateRoom } from '../oda/store';
 import { asilKarakterYaz, canliGondericiAyarla } from '../oda/canliKarakter';
 import { ucYonluBirlestir } from '../room/karakter';
