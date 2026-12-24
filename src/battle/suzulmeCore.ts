@@ -1,0 +1,24 @@
+/**
+ * Görev MALEK-CAGIRMA (kural sürümü 182+): boss profilinin süzülme alanı (`bossProfili.suzulme`), yaprak kısım: savaşçıya yazılan
+ * süren etki ve işaret. Var olan süzülme sistemi (Kuyruk U1a, `flight.ts` `hovers`): `hover` + `flyCapFt` etkisi; zorlu arazi, buz,
+ * çamur, tuzak, çukur, uçurum işlemez, lav ve zemin alanları yerdekine işlediği gibi işler. `hover` işareti (SRD Hover,
+ * `altitude.ts` `staysUp`): Incapacitated, Prone ya da hız 0 iken düşmez. Kodda boss adı yok. Saf.
+ */
+import type { BossSuzulme } from './bossProfil';
+import type { Combatant } from './types';
+
+export const SUZULME_ID = 'boss:suzulme';
+/** Yalnız kendi turunda süren uçuş etkisi (`suzulme.ucusFt`; `suzulme.ts` ekler ve kaldırır). */
+export const KANAT_ID = 'boss:suzulme:kanat';
+
+export const bossSuzulur = (c: Pick<Combatant, 'bossProfil'>): boolean => !!c.bossProfil?.suzulme;
+
+/** Savaş başı: süzülme etkisi (yürüme hızında) ve `hover` işareti; alan yoksa savaşçı aynen. */
+export function withSuzulme(c: Combatant, s: BossSuzulme | undefined): Combatant {
+  if (!s) return c;
+  return {
+    ...c,
+    effects: [...(c.effects ?? []), { id: SUZULME_ID, name: 'Süzülme', sourceId: c.id, fly: c.speed, hover: true, flyCapFt: s.ft, icon: '🪶' }],
+    traits: [...(c.traits ?? []), 'hover'],
+  };
+}

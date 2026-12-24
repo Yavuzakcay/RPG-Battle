@@ -1,0 +1,8 @@
+{
+  "_not": "Görev MALEK-CAGIRMA (kural sürümü 182+): boss profilinin `cagirma` ve `suzulme` alanlarının ortak ölçüleri (src/battle/cagirma.ts, suzulme.ts). enUzakFt: haritada belirme noktası yokken çağrılanın çağırandan yürüyüş uzaklığı (ft); noktaUzakFt: haritadaki belirme noktası doluysa yakınında aranan uzaklık; uyariTur: dalgaya bu kadar tur kala belirme yerleri haritada işaretlenir; canAraligi ve carpanAraligi: ayar düğmelerinin sınırları.",
+  "enUzakFt": 30,
+  "noktaUzakFt": 10,
+  "uyariTur": 1,
+  "canAraligi": [10, 40],
+  "carpanAraligi": [0.25, 2]
+}

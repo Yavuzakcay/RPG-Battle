@@ -1672,6 +1672,7 @@
     "wolfgang": {"kaynak":"jeton","ref":"boss/wolfgang.webp","durum":"var","ad":"Wolfgang, Blizzard Wolf"},
     "doggie": {"kaynak":"jeton","ref":"boss/doggie.webp","durum":"var","ad":"Doggie"},
     "wolfie": {"kaynak":"jeton","ref":"boss/wolfie.webp","durum":"var","ad":"Wolfie"},
+    "cekirdek-kulu": {"kaynak":"jeton","ref":"boss/cekirdek-kulu-azurit.webp","durum":"var","ad":"Core Thrall"},
     "tutsak-dragon": {"kaynak":"jeton","ref":"boss/tutsak-dragon.webp","durum":"var","ad":"Captive Dragon"},
     "dragon-of-hexonia-a": {"kaynak":"jeton","ref":"boss/dragon-of-hexonia-a.webp","durum":"var","ad":"Dragon of Hexonia"},
     "kozmik-anka": {"kaynak":"jeton","ref":"boss/kozmik-anka.webp","durum":"var","ad":"Cosmic Phoenix"},
@@ -2302,13 +2303,7 @@
     "kasgarli-mamut-arena": {"kaynak":"jeton","ref":"boss/kasgarli-mamut-arena.webp","durum":"var","ad":"kasgarli-mamut-arena","not":"bağlanmamış (NPC)"},
     "dragonborn-ara-form-erkek": {"kaynak":"jeton","ref":"boss/dragonborn-ara-form-erkek.webp","durum":"var","ad":"dragonborn-ara-form-erkek","not":"bağlanmamış (Dragonborn ara form)"},
     "dragonborn-ara-form-kadin": {"kaynak":"jeton","ref":"boss/dragonborn-ara-form-kadin.webp","durum":"var","ad":"dragonborn-ara-form-kadin","not":"bağlanmamış (Dragonborn ara form)"},
-    "sunak-armadillo": {"kaynak":"jeton","ref":"boss/sunak-armadillo.webp","durum":"var","ad":"sunak-armadillo","not":"bağlanmamış (sunak)"},
-    "cekirdek-kulu-azurit": {"kaynak":"jeton","ref":"boss/cekirdek-kulu-azurit.webp","durum":"var","ad":"cekirdek-kulu-azurit","not":"bağlanmamış (Çekirdek Kulu)"},
-    "cekirdek-kulu-kizil": {"kaynak":"jeton","ref":"boss/cekirdek-kulu-kizil.webp","durum":"var","ad":"cekirdek-kulu-kizil","not":"bağlanmamış (Çekirdek Kulu)"},
-    "cekirdek-kulu-yesim": {"kaynak":"jeton","ref":"boss/cekirdek-kulu-yesim.webp","durum":"var","ad":"cekirdek-kulu-yesim","not":"bağlanmamış (Çekirdek Kulu)"},
-    "cekirdek-kulu-altin": {"kaynak":"jeton","ref":"boss/cekirdek-kulu-altin.webp","durum":"var","ad":"cekirdek-kulu-altin","not":"bağlanmamış (Çekirdek Kulu)"},
-    "cekirdek-kulu-ak": {"kaynak":"jeton","ref":"boss/cekirdek-kulu-ak.webp","durum":"var","ad":"cekirdek-kulu-ak","not":"bağlanmamış (Çekirdek Kulu)"},
-    "cekirdek-kulu-mor": {"kaynak":"jeton","ref":"boss/cekirdek-kulu-mor.webp","durum":"var","ad":"cekirdek-kulu-mor","not":"bağlanmamış (Çekirdek Kulu)"}
+    "sunak-armadillo": {"kaynak":"jeton","ref":"boss/sunak-armadillo.webp","durum":"var","ad":"sunak-armadillo","not":"bağlanmamış (sunak)"}
   }
  }
 }

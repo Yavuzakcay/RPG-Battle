@@ -89,7 +89,8 @@ function nextActorPlain(state: BattleState): { id: string; round: number } {
     const c = id ? state.combatants[id] : undefined;
     // CILA: sahibinin bonus eylemiyle taşınan çağrının (Flaming Sphere, ruh sürüsü) kendi turu yok.
     // Kuyruk MB2 (74+): kontrollü binek (ya da bu turdaki sırası binicinin turunda kullanılmış binek) kendi turunu almaz.
-    if (id && c && !c.summon?.ownerBonus && !c.offFloor && (c.hp > 0 || c.regenPending || c.life === 'dying') && !mountSkipsTurn(state, c, round)) return { id, round };
+    // Görev MALEK-CAGIRMA (182+): boss profilinin çağırdığı yaratık belirdiği tur oynamaz.
+    if (id && c && !c.summon?.ownerBonus && c.summon?.bekle !== round && !c.offFloor && (c.hp > 0 || c.regenPending || c.life === 'dying') && !mountSkipsTurn(state, c, round)) return { id, round };
   }
   return { id: currentActorId(state), round };
 }

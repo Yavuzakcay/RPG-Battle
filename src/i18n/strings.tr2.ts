@@ -1086,6 +1086,7 @@ export const TR_EXTRA = {
     reckless: (a: string) => `${a} pervasızca saldırıyor (Reckless Attack): STR saldırıları avantajlı, ona yapılan saldırılar da avantajlı.`,
     featureUsed: (a: string, name: string, left: number) => `${a}: ${name} (kalan ${left}).`,
     concStart: (a: string, spell: string) => `${a} ${spell} için konsantre oluyor.`,
+    bossSummoned: (owner: string, who: string): string => `${owner} çağırdı: ${who} (sonraki turdan itibaren oynar).`,
     summoned: (owner: string, spell: string, who: string, level: number, own: boolean, initiative: number) =>
       `${owner} ${spell} ile ${who} çağırdı (büyü seviyesi ${level}; ${own ? `kendi inisiyatifi ${initiative}` : 'sahibinin hemen ardından oynar'}).`,
     autoMiss: (why: string): string => `${why}: menzilli silah saldırısı otomatik ıskalar`,
@@ -1407,7 +1408,7 @@ export const TR_EXTRA = {
       status: { ayakta: '', 'düştü': 'düştü', 'öldü': 'öldü' } as Record<string, string> },
     enemyPlay: 'Düşmanı oynat', log: (open: boolean): string => (open ? 'Günlüğü kapat' : 'Günlük'),
     wakeDialog: { label: 'Ejderhayı uyandır', title: 'Ejderha uyandırılsın mı?', text: (name: string) => `${name} hemen uyanır; günlüğe "Game Master ejderhayı uyandırdı" yazılır.`, go: 'Uyandır' },
-    boss: { title: 'Boss', legendary: (name: string, left: number, max: number, acts: string) => `${name}: efsanevi eylem ${left}/${max} (${acts}); başkasının turundan sonra, kendi turunda yenilenir`, lair: 'İn olayı: her tur başında lav püskürmesi (DEX save, bir tur alev)', resistance: (n: number) => `Legendary Resistance ${n} kaldı (başarısız save'i başarıya çevirir; turları arasında bir kez)` },
+    boss: { title: 'Boss', calls: (who: string, n: number) => (n === 0 ? `${who}: bu tur` : `${who}: ${n} tur sonra`), callsSoon: (who: string, n: number) => (n === 0 ? `${who} bu tur geliyor: belirme yerleri işaretli.` : `${who} ${n} tur sonra geliyor: belirme yerleri işaretli.`), legendary: (name: string, left: number, max: number, acts: string) => `${name}: efsanevi eylem ${left}/${max} (${acts}); başkasının turundan sonra, kendi turunda yenilenir`, lair: 'İn olayı: her tur başında lav püskürmesi (DEX save, bir tur alev)', resistance: (n: number) => `Legendary Resistance ${n} kaldı (başarısız save'i başarıya çevirir; turları arasında bir kez)` },
     civPicker: (name: string) => `${name} görünümü`, portrait: 'Telefonu yatay çevirin.', unavailable: 'Şu an kullanılamaz',
   },
   hints: {

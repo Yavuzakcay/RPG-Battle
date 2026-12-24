@@ -1,0 +1,260 @@
+{
+ "_not": "Görev MALEK-CAGIRMA: çekirdekten doğan yaratıklar (elle yazılır; özgün, SRD kaydı değil; `kaynak: cekirdek`). Yalnız boss profilinin `cagirma` alanıyla savaşa girer (src/battle/cagirma.ts), Game Master seçicisinde yok. `gorunumler`: tek stat bloğunun görünümleri: jeton (`avatar`), saldırının hasar türü (`hasar`), ona eklenen bağışıklık (`bagisik`; kayıttaki `immunities` ilk görünümünkidir), yarı saydamlık (`opaklik`), görünümün adı savaşta yaratığın adı olur (`adla`). Dungeondex'te yalnız `dex` tablosundakiler. Biçim data/canavarlar-yeni.json ile aynı.",
+ "canavarlar": [
+  {
+   "id": "cekirdek-kulu",
+   "name": "Core Thrall",
+   "size": "M",
+   "ac": 14,
+   "hp": 25,
+   "speed": 30,
+   "avatar": "boss/cekirdek-kulu-azurit.webp",
+   "abilities": {
+    "str": 18,
+    "dex": 10,
+    "con": 14,
+    "int": 3,
+    "wis": 10,
+    "cha": 1
+   },
+   "darkvision": 60,
+   "cr": "1",
+   "multiattack": false,
+   "attacks": [
+    {
+     "name": "Core Slam",
+     "bonus": 8,
+     "damage": "8 (1d8 + 4) Force damage.",
+     "damageDice": "1d8+4",
+     "damageType": "force",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 1
+    }
+   ],
+   "traits": "Core-Bound",
+   "immunities": [
+    "force"
+   ],
+   "unsupported": [],
+   "creatureType": "construct",
+   "kaynak": "cekirdek",
+   "gorunumler": {
+    "azurit": {
+     "ad": {
+      "tr": "Azurit çekirdek",
+      "en": "Azurite core"
+     },
+     "avatar": "boss/cekirdek-kulu-azurit.webp",
+     "hasar": "force",
+     "bagisik": [
+      "force"
+     ]
+    },
+    "kizil": {
+     "ad": {
+      "tr": "Kızıl çekirdek",
+      "en": "Crimson core"
+     },
+     "avatar": "boss/cekirdek-kulu-kizil.webp",
+     "hasar": "fire",
+     "bagisik": [
+      "fire"
+     ]
+    },
+    "yesim": {
+     "ad": {
+      "tr": "Yeşim çekirdek",
+      "en": "Jade core"
+     },
+     "avatar": "boss/cekirdek-kulu-yesim.webp",
+     "hasar": "acid",
+     "bagisik": [
+      "acid",
+      "poison"
+     ]
+    },
+    "altin": {
+     "ad": {
+      "tr": "Altın çekirdek",
+      "en": "Golden core"
+     },
+     "avatar": "boss/cekirdek-kulu-altin.webp",
+     "hasar": "lightning",
+     "bagisik": [
+      "lightning",
+      "thunder"
+     ]
+    },
+    "ak": {
+     "ad": {
+      "tr": "Ak çekirdek",
+      "en": "White core"
+     },
+     "avatar": "boss/cekirdek-kulu-ak.webp",
+     "hasar": "cold",
+     "bagisik": [
+      "cold"
+     ]
+    },
+    "mor": {
+     "ad": {
+      "tr": "Mor çekirdek",
+      "en": "Violet core"
+     },
+     "avatar": "boss/cekirdek-kulu-mor.webp",
+     "hasar": "psychic",
+     "bagisik": [
+      "psychic"
+     ]
+    }
+   },
+   "cogul": {
+    "tr": "Kullar",
+    "en": "Thralls"
+   }
+  },
+  {
+   "id": "cekirdek-yankisi",
+   "name": "Core Echo",
+   "size": "M",
+   "ac": 15,
+   "hp": 40,
+   "speed": 30,
+   "avatar": "boss/malek-azurit.webp",
+   "abilities": {
+    "str": 10,
+    "dex": 16,
+    "con": 14,
+    "int": 10,
+    "wis": 12,
+    "cha": 10
+   },
+   "darkvision": 60,
+   "cr": "3",
+   "multiattack": false,
+   "attacks": [
+    {
+     "name": "Core Ray",
+     "bonus": 8,
+     "damage": "13 (3d8) Force damage.",
+     "damageDice": "3d8",
+     "damageType": "force",
+     "ranged": true,
+     "range": [
+      120,
+      120
+     ],
+     "repeat": 1
+    }
+   ],
+   "traits": "Core-Bound",
+   "unsupported": [],
+   "creatureType": "construct",
+   "kaynak": "cekirdek",
+   "gorunumler": {
+    "azurit": {
+     "ad": {
+      "tr": "Azurit Yankı",
+      "en": "Azurite Echo"
+     },
+     "avatar": "boss/malek-azurit.webp",
+     "hasar": "force",
+     "opaklik": 0.5,
+     "adla": true
+    },
+    "kizil": {
+     "ad": {
+      "tr": "Kızıl Yankı",
+      "en": "Crimson Echo"
+     },
+     "avatar": "boss/malek-kizil.webp",
+     "hasar": "fire",
+     "opaklik": 0.5,
+     "adla": true
+    },
+    "yesim": {
+     "ad": {
+      "tr": "Yeşim Yankı",
+      "en": "Jade Echo"
+     },
+     "avatar": "boss/malek-yesim.webp",
+     "hasar": "acid",
+     "opaklik": 0.5,
+     "adla": true
+    },
+    "altin": {
+     "ad": {
+      "tr": "Altın Yankı",
+      "en": "Golden Echo"
+     },
+     "avatar": "boss/malek-altin.webp",
+     "hasar": "lightning",
+     "opaklik": 0.5,
+     "adla": true
+    },
+    "ak": {
+     "ad": {
+      "tr": "Ak Yankı",
+      "en": "White Echo"
+     },
+     "avatar": "boss/malek-ak.webp",
+     "hasar": "cold",
+     "opaklik": 0.5,
+     "adla": true
+    },
+    "mor": {
+     "ad": {
+      "tr": "Mor Yankı",
+      "en": "Violet Echo"
+     },
+     "avatar": "boss/malek-mor.webp",
+     "hasar": "psychic",
+     "opaklik": 0.5,
+     "adla": true
+    }
+   },
+   "cogul": {
+    "tr": "Yankılar",
+    "en": "Echoes"
+   }
+  }
+ ],
+ "yer": {},
+ "dex": {
+  "cekirdek-kulu": {
+   "type": "construct",
+   "conditionImmunities": []
+  }
+ },
+ "adlar": {
+  "cekirdek-kulu": {
+   "tr": "Çekirdek Kulu",
+   "en": "Core Thrall"
+  },
+  "cekirdek-yankisi": {
+   "tr": "Çekirdek Yankısı",
+   "en": "Core Echo"
+  }
+ },
+ "ozellikler": {
+  "cekirdek-kulu": [
+   {
+    "anahtar": "cekirdek-kulu/trait:core-bound",
+    "ad": "Core-Bound",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "cekirdek-kulu/action:core-slam",
+    "ad": "Core Slam",
+    "tur": "action"
+   }
+  ]
+ },
+ "anlati": {
+  "cekirdek-kulu": {
+   "tr": "Malek'in göğsündeki çekirdekten kopan her kıvılcım bir gövde arar. Bulduğu hurdayı, buzu ya da camı üstüne giyer ve ayağa kalkar: Çekirdek Kulu budur. Konuşmaz, korkmaz, efendisinin rengini taşır. Efendisi düştüğü an içindeki ışık söner ve geriye yalnız bir yığın döküntü kalır.",
+   "en": "Every spark that breaks from the core in Malek's chest goes looking for a body. It puts on whatever scrap, ice or glass it finds and stands up: that is a Core Thrall. It does not speak, it does not fear, and it wears its master's color. The moment its master falls, the light inside goes out and only a heap of debris is left."
+  }
+ }
+}

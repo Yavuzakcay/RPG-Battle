@@ -118,6 +118,9 @@ import { executePossessionLeave, executeSetupWard, hallowSyncEvents, possessionC
 import { executeMindJump, executeMindReturn, mindOpeningEvents, zihinCleanup, zihinCommandProblem, zihinGate } from './zihinAtlama';
 import { yeniImzaStartEvents } from './yeniImza';
 import './cuggul';
+import { cagirmaTurBasi } from './cagirma';
+import { suzulmeTurBasi, suzulmeTurSonu } from './suzulme';
+import { cagirOn } from './cagirSurum';
 import { yakindaOn } from './yakindaSurum';
 import { zihinHitReset } from './zihinCore';
 import { yukKorumaEvents } from './yukKoruma';
@@ -541,7 +544,13 @@ function executeCommand(state: BattleState, cmd: Command, ctx: CommandContext, r
     // Görev YAKINDA-SIFIR Tur 7 (136+): yeni yaratıkların savaş başı imzaları (yerleştirmeden sonra: kılık, kopya, eski dost, kıvrım,
     // saklı baş, kilitli kapılar; `imza_kurulum` + mevcut olaylar).
     if (yakindaOn(begun.state)) meta.push(...yeniImzaStartEvents(meta.length ? applyEvents(begun.state, meta) : begun.state));
-    const started = meta.length > 0 ? { ok: true as const, state: applyEvents(begun.state, meta), events: [...begun.events, ...meta] } : begun;
+    let started = meta.length > 0 ? { ok: true as const, state: applyEvents(begun.state, meta), events: [...begun.events, ...meta] } : begun;
+    // Görev MALEK-CAGIRMA (182+): savaşın ilk oyuncusunun tur başı zinciri çalışmaz; boss ilk sıradaysa 1. tur dalgası ve uçuşu burada.
+    if (cagirOn(started.state)) {
+      const id = currentActorId(started.state);
+      const ilk = [...cagirmaTurBasi(started.state, id, rng), ...suzulmeTurBasi(started.state, id)];
+      if (ilk.length) started = { ok: true as const, state: applyEvents(started.state, ilk), events: [...started.events, ...ilk] };
+    }
     // Sıra bir masumla (ya da uyuyan/habersiz grup üyesiyle, Görev S4) başlıyorsa turu hemen atlanır.
     const first = started.state.combatants[currentActorId(started.state)];
     if (!first?.civilian && !(formed && (first?.asleep || (first?.unaware && !patrolOf(started.state, first))))) return started;
@@ -1196,6 +1205,8 @@ function turnEndChain(state: BattleState, id: string, rng: Rng, global: boolean)
   const events: BattleEvent[] = [];
   let cur = state;
   const push = (evs: readonly BattleEvent[]) => { events.push(...evs); cur = applyEvents(cur, evs as BattleEvent[]); };
+  // Görev MALEK-CAGIRMA (182+): süzülen bossun kendi turundaki uçuşu biter, süzülme yüksekliğine iner (harita etkilerinden önce).
+  push(suzulmeTurSonu(cur, id));
   // Tur sonu harita etkileri (sıcak, soğuk, alevde bitirme) sırası biten için.
   const ending = turnEndMapEvents(cur, cur.combatants[id] as Combatant, rng);
   push(ending);

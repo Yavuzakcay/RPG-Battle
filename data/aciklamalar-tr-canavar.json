@@ -2224,6 +2224,8 @@
   "cuggul-light-boss/action:tendril": "Yakın dövüş saldırısı +12, erişim 15 ft; isabette 2d10 + 7 ezici, ayrıca 2d6 ışıltı hasar.",
   "cuggul-light-boss/action:radiant-spores": "Savunma sporu (Nur Sporu): 30 ft içindeki her düşman CON kurtarma zarı atar; kaybeden 9d8 ışıltı hasar alır ve sonraki turunun sonuna dek Blinded olur, kazanan yarı hasar alır. Kurtarma DC 19.",
   "cuggul-light-boss/legendary:spore-puff": "15 ft içindeki yaratıklar CON kurtarma zarı atar (DC 19); kaybeden 3d8 ışıltı hasar alır ve savunma sporunun etkisine girer, kazanan yarı hasar alır. Turda bir kez.",
-  "cuggul-light-boss/legendary:tendril": "Bir Tendril saldırısı yapar."
+  "cuggul-light-boss/legendary:tendril": "Bir Tendril saldırısı yapar.",
+  "cekirdek-kulu/trait:core-bound": "Efendisinin çağrısıyla belirir ve belirdiği tur oynamaz. Efendisinin verdiği hasar türlerine bağışıktır. Efendisi düşünce dağılır.",
+  "cekirdek-kulu/action:core-slam": "Yakın dövüş saldırısı +8, erişim 5 ft; isabette 1d8 + 4 hasar. Hasar türü görünümünden gelir: azurit kuvvet, kızıl ateş, yeşim asit, altın yıldırım, ak soğuk, mor psişik."
  }
 }

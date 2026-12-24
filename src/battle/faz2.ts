@@ -10,6 +10,8 @@ import { rebirthReplacesPhase } from './katalog109Ozel';
 import { gucKimligi, gucOf, k109Auras } from './katalog109Data';
 import type { HexScaleSrc } from '../rules/hexScale';
 import { k109PhaseEvents } from './katalog109Faz';
+import { cagirmaFaz } from './cagirma';
+import { applyEvents } from './reduce';
 import { rollDice, rollTag, type Rng } from '../rules/dice';
 import type { FazBlock } from '../data';
 import { faz2On } from './faz2Surum';
@@ -114,6 +116,8 @@ function fazlarEvents(state: BattleState, rng: Rng): BattleEvent[] {
       if (due.phase === 2 && rebirthReplacesPhase(state, c)) break;
       out.push(phaseChangedEvent(c, due.block, rng, state.kuralSurumu ?? 1, due.phase, state));
       if (due.phase === 2) out.push(...k109PhaseEvents(state, c));
+      // Görev MALEK-CAGIRMA (182+): boss profilinin faz çağırması.
+      if (c.bossProfil?.cagirma) out.push(...cagirmaFaz(applyEvents(state, out), c.id, due.phase, rng));
       faz = due.phase;
     }
   }

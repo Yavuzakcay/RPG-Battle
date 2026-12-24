@@ -39,6 +39,22 @@ export function autoplayEnemyTurns(session: Session, rng: Rng, maxTurns = 40): S
 }
 
 /**
+ * Görev MALEK-CAGIRMA: sıradaki yaratık bir boss çağırmasıysa (`summon.bekle`) onunla art arda oynayacak aynı çağıranın birimleri
+ * (en az 1): arayüz bu turları bir çerçevede birlikte oynatır, savaş uzamaz. Motor sırası, zarlar ve kararlar tek tek oynatmayla aynı.
+ */
+export function kumeTuru(state: Session['state']): number {
+  const by = state.combatants[currentActorId(state)]?.summon;
+  if (by?.bekle === undefined) return 1;
+  let n = 0;
+  for (let i = state.turnIndex; i < state.order.length; i++) {
+    const s = state.combatants[state.order[i] ?? '']?.summon;
+    if (s?.bekle === undefined || s.by !== by.by) break;
+    if (!s.gone && s.bekle !== state.round) n++;
+  }
+  return Math.max(1, n);
+}
+
+/**
  * Oyuncunun çağrılmış yaratığının ya da yoldaşının (Görev YOLDAS-SAVAS) turunu yapay zekâ oynar (Görev R3; "Yapay zekâ oynasın" düğmesi): en yakın düşmana
  * saldırır, sahibine bitişik düşmanı öne alır (familiar Yardım ya da Kaçın yapar), sonra turu bitirir.
  */

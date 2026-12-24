@@ -67,6 +67,16 @@ describe('kademe tablosu (Malek zinciri)', () => {
     expect(kademeSavasci(c, k)).toBe(c);
   });
 
+  it('Kul düğmeleri (MALEK-CAGIRMA): can ve hasar çarpanı yalnız dalgada; sayı, sıklık ve Kara\'nın Yankısı sabit', () => {
+    const k = { canEk: 1, faz2Can: '1d4', efsaneviCarpan: 1, kulCan: 12, kulHasarCarpani: 0.5 };
+    const ak = K['malek-ak']!.sheet, kara = K['malek-kara']!.sheet;
+    expect(kademeSheet(ak, k).bossProfili!.cagirma).toEqual([{ ...ak.bossProfili!.cagirma![0], can: 12, hasarCarpani: 0.5 }]);
+    expect(kademeSheet(kara, k).bossProfili!.cagirma).toEqual(kara.bossProfili!.cagirma);
+    expect(kademeSheet(ak, { canEk: 1, faz2Can: '1d4', efsaneviCarpan: 1 }).bossProfili!.cagirma).toEqual(ak.bossProfili!.cagirma);
+    // Ayar yapılmadı: hiçbir kademe bu düğmeleri kullanmıyor (MALEK-OLCUM).
+    for (const z of Object.values((kademeJson as unknown as { zincirler: Record<string, KademeZinciri> }).zincirler)) for (const x of z.kademeler) expect([x.kulCan, x.kulHasarCarpani]).toEqual([undefined, undefined]);
+  });
+
   it('kademeSheet yalnız can eki, Faz 2 canı ve efsanevi hasarı değiştirir', () => {
     const s = K['malek-kizil']!.sheet;
     const r = kademeSheet(s, { canEk: 10, faz2Can: '4d10', efsaneviCarpan: 0.5 });

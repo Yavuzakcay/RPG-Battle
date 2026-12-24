@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { createDemoSession } from '../demo';
 import { scripted } from '../battle/fixtures';
-import { autoplayEnemyTurns, chooseEnemyCommand } from './autoplay';
+import { autoplayEnemyTurns, chooseEnemyCommand, kumeTuru } from './autoplay';
 import { dispatch } from './session';
 
 /** Sıra: Troll (19), Mira (13), Bor (6), Wolf 1 (5), Wolf 2 (4). */
@@ -91,5 +91,17 @@ describe('senaryolar', () => {
     expect(s.state.combatants.mira?.hp).toBe(6);
     expect(s.state.combatants.bor?.hp).toBe(10);
     expect(demo().state.combatants.mira?.hp).toBe(32);
+  });
+});
+
+describe('kumeTuru (Görev MALEK-CAGIRMA)', () => {
+  it('art arda oynayan boss çağırmaları birlikte sayılır; başkası, kaybolan ve bu tur belirenler sayılmaz', () => {
+    const c = (o: object | undefined) => ({ summon: o });
+    const kul = (x: object = {}) => c({ by: 'B', bekle: 1, ...x });
+    const state = { round: 5, turnIndex: 1, order: ['B', 'k1', 'k2', 'k3', 'k4', 'P', 'k5'],
+      combatants: { B: c(undefined), k1: kul(), k2: kul({ gone: true }), k3: kul(), k4: kul({ bekle: 5 }), P: c(undefined), k5: kul() } } as never;
+    expect(kumeTuru(state)).toBe(2);
+    expect(kumeTuru({ ...(state as object), turnIndex: 0 } as never)).toBe(1);
+    expect(kumeTuru(demo().state)).toBe(1);
   });
 });

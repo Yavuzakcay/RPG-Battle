@@ -1492,6 +1492,7 @@ export const en: Strings = {
     reckless: (a: string) => `${a} attacks recklessly (Reckless Attack): Advantage on Strength attacks, attacks against them have Advantage.`,
     featureUsed: (a: string, name: string, left: number) => `${a}: ${name} (${left} left).`,
     concStart: (a: string, spell: string) => `${a} concentrates on ${spell}.`,
+    bossSummoned: (owner: string, who: string): string => `${owner} calls ${who} (acts from the next round).`,
     summoned: (owner: string, spell: string, who: string, level: number, own: boolean, initiative: number) =>
       `${owner} summons ${who} with ${spell} (spell level ${level}; ${own ? `own initiative ${initiative}` : 'acts right after its summoner'}).`,
     autoMiss: (why: string): string => `${why}: ranged weapon attack misses automatically`,
@@ -1940,7 +1941,7 @@ export const en: Strings = {
       status: { ayakta: '', 'düştü': 'down', 'öldü': 'dead' } as Record<string, string> },
     enemyPlay: 'Play enemy turn', log: (open: boolean) => (open ? 'Close log' : 'Log'),
     wakeDialog: { label: 'Wake the dragon', title: 'Wake the dragon?', text: (name: string) => `${name} wakes immediately; the log says "The Game Master woke the dragon".`, go: 'Wake' },
-    boss: { title: 'Boss', legendary: (name: string, left: number, max: number, acts: string) => `${name}: legendary actions ${left}/${max} (${acts}); after another creature's turn, refreshed on its own turn`, lair: 'Lair action: lava eruption at each round start (DEX save, one round of fire)', resistance: (n: number) => `Legendary Resistance ${n} left (turns a failed save into a success; once between its turns)` },
+    boss: { title: 'Boss', calls: (who: string, n: number) => (n === 0 ? `${who}: this round` : `${who}: in ${n} ${n === 1 ? 'round' : 'rounds'}`), callsSoon: (who: string, n: number) => (n === 0 ? `${who} arrive this round: their spots are marked.` : `${who} arrive in ${n} ${n === 1 ? 'round' : 'rounds'}: their spots are marked.`), legendary: (name: string, left: number, max: number, acts: string) => `${name}: legendary actions ${left}/${max} (${acts}); after another creature's turn, refreshed on its own turn`, lair: 'Lair action: lava eruption at each round start (DEX save, one round of fire)', resistance: (n: number) => `Legendary Resistance ${n} left (turns a failed save into a success; once between its turns)` },
     civPicker: (name: string) => `${name} look`, portrait: 'Turn your phone sideways.', unavailable: 'Not available now',
   },
   hints: {
@@ -2162,7 +2163,7 @@ export const en: Strings = {
     } as Record<string, string>,
     noHex: 'No empty space in range.',
     spellNote: (rangeFt: number): string => `summon · ${rangeFt} ft`,
-    ownedBy: (owner: string, spell: string): string => `Summoned by ${owner} (${spell})`,
+    ownedBy: (owner: string, spell: string): string => (spell ? `Summoned by ${owner} (${spell})` : `Summoned by ${owner}`),
     autoplay: 'Let the AI play',
     familiar: {
       title: (who: string, spell: string): string => `${who}: ${spell} (before battle)`,

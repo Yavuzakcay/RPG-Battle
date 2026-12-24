@@ -8,7 +8,7 @@
  *   … -- 40 --kip havuz --hal malek-ak --kademe 5 --havuz <önceki jsonl[,…]>                              önceki savaşı kazananlardan
  *   … -- 100 --kip zincir [--son 6] [--ters]                                                              zincir (`--son N`: ilk N savaş)
  * Ayar (veri yazılmaz): `--can-ek N`, `--faz2 XdY`, `--carpan C`. `--parti <sim partisi>`, `--ilk-tohum N` (parçalı ölçüm),
- * `--isit` savaş ekranının yapay zekâ ısıtması (`ui/yzIsitma.ts`; kararlar aynı), `--tur N` tur sınırı (yoksa `roundLimit`). Her savaş bir JSON satırı (`--cikti`, eklenir); `--ozet <jsonl,…>` satırları özetler.
+ * `--isit` savaş ekranının yapay zekâ ısıtması (`ui/yzIsitma.ts`; kararlar aynı), `--tur N` tur sınırı (yoksa `roundLimit`), `--kural-surumu N`. Her savaş bir JSON satırı (`--cikti`, eklenir); `--ozet <jsonl,…>` satırları özetler.
  */
 import { loadTrExtra } from '../i18n';
 import { loadClassData, loadMonsters } from '../data';
@@ -60,6 +60,8 @@ async function kos(): Promise<void> {
   const { kagitSheet, sheetFoeCombatant } = await import('../app/sheetFoe');
   const { currentStatus, fullStatus, longRestStatus, shortRestStatus } = await import('../rules/characterRest');
   const { describeEvent } = await import('../ui/log');
+  // `--kural-surumu N`: önce/sonra karşılaştırması (yeni savaşlar o sürümle).
+  if (opt('--kural-surumu')) (await import('../battle/create')).setDefaultRuleVersion(Number(opt('--kural-surumu')));
 
   const runs = Number(args.find((a) => /^\d+$/.test(a)) ?? 40);
   const ilk = Number(opt('--ilk-tohum') ?? 1);

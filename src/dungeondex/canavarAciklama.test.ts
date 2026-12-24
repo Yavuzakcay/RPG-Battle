@@ -10,7 +10,7 @@ import { gemTam3Monster } from '../battle/gemTam3Core';
 import { gemHatOf } from '../battle/gemTam2Core';
 import { CURRENT_RULES } from '../battle/ruleVersion';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { cuggulMonsters, fuzyonMonsters, kadimMonsters, loadMonsters, monsters, muhurMonsters, yeniMonsters } from '../data';
+import { cuggulMonsters, fuzyonMonsters, kadimMonsters, katalogMonsters, loadMonsters, monsters, muhurMonsters, yeniMonsters } from '../data';
 import { looksEnglish } from '../data/aciklamaDil';
 import { setLang } from '../i18n';
 import { buildDex, loadDexExtras, type DexEntry } from './catalog';
@@ -19,6 +19,7 @@ import kadimJson from '../../data/canavarlar-kadim.json';
 import yeniJson from '../../data/canavarlar-yeni.json';
 import fuzyonJson from '../../data/canavarlar-fuzyon.json';
 import cuggulJson from '../../data/canavarlar-cuggul.json';
+import cekirdekJson from '../../data/canavarlar-cekirdek.json';
 import aciklama from '../../data/aciklamalar-tr-canavar.json';
 
 type Feat = { anahtar: string; ad: string; tur: string };
@@ -27,7 +28,10 @@ const KADIM_L = (kadimJson as unknown as { ozellikler: Record<string, Feat[]> })
 // Görev KESIM-VE-EKLEME: yeni yaratıkların listesi (`data/canavarlar-yeni.json` `ozellikler`, `scripts/yeni-canavarlar.mjs`); kadim listeyle aynı denetim.
 // Füzyonlar da (`data/canavarlar-fuzyon.json` `ozellikler`, `scripts/fuzyon-canavarlar.ts`).
 const YENI_L = { ...(yeniJson as unknown as { ozellikler: Record<string, Feat[]> }).ozellikler, ...(fuzyonJson as unknown as { ozellikler: Record<string, Feat[]> }).ozellikler,
-  ...(cuggulJson as unknown as { ozellikler: Record<string, Feat[]> }).ozellikler };
+  ...(cuggulJson as unknown as { ozellikler: Record<string, Feat[]> }).ozellikler,
+  // MALEK-CAGIRMA: Dungeondex'teki çekirdek yaratığı (Çekirdek Kulu; Yankı'nın kaydı Dungeondex'te yok).
+  ...(cekirdekJson as unknown as { ozellikler: Record<string, Feat[]> }).ozellikler };
+const cekirdekDex = () => katalogMonsters.filter((m) => m.id in cekirdekJson.dex);
 const L: Record<string, Feat[]> = { ...SRD_L, ...KADIM_L, ...YENI_L };
 const TR = ((aciklama as unknown as Record<string, Record<string, string>>).canavar ?? {});
 const SRD_ALL = Object.values(SRD_L).flat();
@@ -50,7 +54,7 @@ describe('Canavar özellik ve eylem açıklamaları', () => {
     // KATALOG-F2: kadim liste kadim kayıtlarla aynı, SRD kimlikleriyle çakışmaz.
     expect(Object.keys(KADIM_L).sort()).toEqual(kadimMonsters().map((m) => m.id).sort());
     for (const id of Object.keys(KADIM_L)) expect(SRD_L[id], id).toBeUndefined();
-    expect(Object.keys(YENI_L).sort()).toEqual([...yeniMonsters(), ...fuzyonMonsters(), ...cuggulMonsters()].map((m) => m.id).sort());
+    expect(Object.keys(YENI_L).sort()).toEqual([...yeniMonsters(), ...fuzyonMonsters(), ...cuggulMonsters(), ...cekirdekDex()].map((m) => m.id).sort());
     for (const id of Object.keys(YENI_L)) expect(SRD_L[id] ?? KADIM_L[id], id).toBeUndefined();
     expect(new Set(ALL.map((e) => e.anahtar)).size).toBe(ALL.length);
     const keys = new Set(ALL.map((e) => e.anahtar));
@@ -65,7 +69,7 @@ describe('Canavar özellik ve eylem açıklamaları', () => {
   it('sayısal tutarlılık: saldırının zarı, isabet bonusu ve kurtarma DC\'si açıklamada', () => {
     const bad: string[] = [];
     // GEM-IMZA-DOGRULA: taş ejderhaların metni savaştaki değerleri (135 + 138 denge kolları) yazar; karşılaştırma o katmanla.
-    for (const m0 of [...monsters, ...kadimMonsters(), ...yeniMonsters(), ...fuzyonMonsters(), ...cuggulMonsters()]) for (const a of (gemHatOf(m0.id) ? gemTam3Monster(m0, CURRENT_RULES) : m0).attacks) {
+    for (const m0 of [...monsters, ...kadimMonsters(), ...yeniMonsters(), ...fuzyonMonsters(), ...cuggulMonsters(), ...cekirdekDex()]) for (const a of (gemHatOf(m0.id) ? gemTam3Monster(m0, CURRENT_RULES) : m0).attacks) {
       const m = m0;
       const key = L[m.id]?.find((e) => e.tur !== 'trait' && slug(e.ad.replace(/ \(.*$/, '')) === slug(a.name))?.anahtar;
       const tr = key ? TR[key] : undefined;

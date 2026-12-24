@@ -13,6 +13,7 @@
  */
 import { korumaliVurus } from './korumaVurus';
 import { nefesKipOn } from './nefesKipSurum';
+import { cagirOn } from './cagirSurum';
 import { sakatlikAdaylari, sakatlikBuyuHepsi } from './sakatlik';
 import { sakatlikSurumOn } from './sakatlikSurum';
 import { b94On } from './b94Surum';
@@ -115,7 +116,10 @@ export function after69(before: BattleState, state: BattleState, actor: Combatan
   // Finger of Death: ölen Humanoid büyücünün kontrolünde zombi olarak kalkar.
   if (m.riseZombie) for (const e of [...out]) if (e.type === 'save_resolved' && e.targetHpAfter === 0) {
     const t = cur.combatants[e.targetId];
-    if (!t || t.creatureType !== 'humanoid' || !t.pos) continue;
+    if (!t || !t.pos) continue;
+    // Görev MALEK-CAGIRMA (182+): karakter kâğıdında yaratık türü yazılmaz (Humanoid); ölen karakter de kalkar. SRD "killed by this
+    // spell": 0 HP'de ölüm kurtarması atan (ölmemiş) karakter kalkmaz. 181 ve altı: yalnız türü yazılı canavar.
+    if (cagirOn(cur) ? (t.creatureType ?? 'humanoid') !== 'humanoid' || t.hp > 0 || !!t.summon || (!t.monsterId && t.life !== 'dead' && t.side === 'party') : t.creatureType !== 'humanoid') continue;
     const z = combatantFromMonster(getMonster('zombie'), { id: `${t.id}-zombie`, name: `Zombi (${t.name})`, kuralSurumu: cur.kuralSurumu ?? 1 });
     // Görev D2 (88+): zombi savaş başındaki gibi canavar özellikleri ve yetenekleriyle (Zombie: Exhaustion/Poisoned bağışıklığı).
     add(lateSummonEvents(cur, { type: 'summoned', ownerId: actor.id, spell: spell.name, combatant: { ...z, side: actor.side, pos: t.pos, initiative: actor.initiative, summon: { by: actor.id, spellId: spell.id, spell: spell.name, level: spell.level, turn: 'after-owner' } }, index: cur.order.indexOf(actor.id) + 1 }));

@@ -43,6 +43,7 @@ import { cmpCode } from '../rules/order';
 import { uzak166 } from './mesafe166';
 import { govde169On, uzak169 } from './govde169';
 import { sakinCuggul } from './cuggulCore';
+import { suzulmeYasak } from './suzulme';
 import { govdeSigar169, yanindaYer169 } from './cagriYeri165';
 export { registerLegendaryCaster } from './castHook';
 
@@ -238,6 +239,8 @@ export function pounceMove(state: BattleState, b: Combatant, foes: Combatant[], 
     if (cost === 0) continue;
     const [col, row] = key.split(',').map(Number) as [number, number];
     const to = { col, row };
+    // Görev MALEK-CAGIRMA (182+): süzülen boss efsanevi hamlesini de lav, uçurum, asit üstünde bitirmez.
+    if (suzulmeYasak(state, b, to)) continue;
     if (occupantAt(state, to, b.id) || terrainAt(state, to).movement !== 'normal' && terrainAt(state, to).movement !== 'difficult') continue;
     const d = Math.min(...foes.map((f) => uzak169(state, f, { ...b, pos: to })));
     if (!best || d < best.d || (d === best.d && cost < best.cost)) best = { to, d, cost };
@@ -531,7 +534,7 @@ export function legendaryTeleport(s: BattleState, b: Combatant, a: LegendaryActi
   const burstR = a.burst?.radiusFt ?? 10;
   // Görev YZ-HIZ: önce ucuz ölçü (menzil, düşman/dost uzaklığı), yerin boşluğu ve gövdenin sığması yalnız en iyiden başlayarak
   // sorulur; sıra kararlı olduğundan seçilen yer bütün yerleri önceden süzmekle aynı.
-  const yer = (h: Offset) => freeHex(s, h, b.id)
+  const yer = (h: Offset) => freeHex(s, h, b.id) && !suzulmeYasak(s, b, h)
     // MESAFE-GOVDE-3 (169+ ince ızgara): varışta bütün gövde sığar.
     && (!govde169On(s) || govdeSigar169(s, b, h, (x) => terrainAt(s, x).movement === 'normal'));
   if (a.away ? !near(hexOf(b), burstR).length : foes.length < 2) return [];
