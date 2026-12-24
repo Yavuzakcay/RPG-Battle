@@ -13,6 +13,8 @@
  *  7 ana       : ana betik iki kez HTML gelir: sayfa kendini yeniler; hiç gelmezse "Yeniden dene" çıkar
  *  8 cokme     : savaş ekranı çöker: sayfa boşalmaz; hata günlüğe yazılır, "Kaldığın yerden devam et" aynı savaşı açar
  *  9 satir     : ana ekranda "Yeni sürüm hazır, yenile"; dokununca yeni yayın açılır
+ * 10 geri      : yenilemeden sonra geri tuşu: açık ekran kapanır, ana ekranda tek basış siteden çıkarır (Görev DOKUNMA nöbetçileri)
+ * 11 taslak    : sihirbaz açıkken sayfa yenilenir: taslak ve adım geri gelir, çıkarken "Kaydetmeden çıkılsın mı?" sorulur
  *
  * Çalıştırma: önce `npm run build`, sonra
  *   node scripts/yayin-dayanikli-e2e.mjs [--dist <klasör>] [--tarayici chromium|firefox|webkit] [--yalniz gecici,ana] [--ekran <klasör>]
@@ -76,6 +78,18 @@ async function sahne(t, ad, fn) {
   const y = {
     ...sv, sayfa: s, gor, var: (q) => sor((x) => !!document.querySelector(x), q), metin: (q) => sor((x) => document.querySelector(x)?.textContent ?? null, q),
     dokun: async (q, metin = '') => { await gor(q, 25_000, metin); await s.kos(([x, m]) => { [...document.querySelectorAll(x)].find((e) => (e.textContent ?? '').includes(m)).click(); }, [q, metin]); },
+    // Gerçek dokunuş: tarayıcılar dokunuş olmadan eklenen geçmiş girdisini geri tuşunda atlar.
+    tikla: async (q, metin = '') => {
+      await gor(q, 25_000, metin);
+      const n = await s.kos(async ([x, m]) => {
+        const e = [...document.querySelectorAll(x)].find((k) => (k.textContent ?? '').includes(m));
+        e.scrollIntoView({ block: 'center', behavior: 'instant' });
+        await new Promise((ok) => { setTimeout(ok, 250); });
+        const k = e.getBoundingClientRect();
+        return { x: k.x + k.width / 2, y: k.y + k.height / 2 };
+      }, [q, metin]);
+      await s.tikla(n.x, n.y);
+    },
     ac: async (secici = '[data-testid="home-resume"]') => { await s.git(sv.url); if (secici) await gor(secici); },
     resim: async (x) => { if (EKRAN) { await bekle(400); await s.ekran(path.join(EKRAN, `yayin-${x}.png`)); } },
   };
@@ -209,6 +223,64 @@ const SAHNELER = {
     for (let i = 0; i < 60 && y.d.sayfa < 2; i++) await bekle(200);
     await y.gor('[data-testid="home-resume"]');
     if (y.d.sayfa !== 2 || await y.var('[data-testid="yeni-surum"]')) HATA('yeni yayın açılmadı');
+  },
+  async geri(y) {
+    const ANA = '[data-testid="home-resume"]', DIS = '/favicon.ico';
+    const konum = () => y.sayfa.kos(() => history.state?.geri ?? null);
+    const tekBasistaCikar = async (neden) => {
+      await y.gor(ANA);
+      for (let i = 0; i < 40 && await konum() !== 0; i++) await bekle(100);
+      if (await konum() !== 0) HATA(`${neden}: ana ekranda nöbetçi kaldı (${await konum()})`);
+      await y.sayfa.geri();
+      await bekle(1000);
+      const yol = await y.sayfa.kos(() => location.pathname);
+      if (yol !== DIS) HATA(`${neden}: tek basışta çıkmadı (${yol})`);
+    };
+    const basla = async () => { await y.sayfa.git(new URL(DIS, y.url).href); await y.ac(); };
+    // Çöken savaştan "Ana ekran": yenileme sıra numarasını silmez.
+    y.d.cokert = (ad) => /^EffectsLayer-/.test(ad);
+    await basla();
+    await y.tikla(ANA);
+    await y.gor('[data-testid="kok-hata"]');
+    if (!(await konum() > 0)) HATA('savaş ekranında nöbetçi yok');
+    y.d.cokert = () => false;
+    await y.tikla('[data-testid="kok-ana"]');
+    await tekBasistaCikar('çökmeden sonra');
+    // Yeni yayında yenilenip açılan ekran: geri ana ekrana, bir geri daha dışarı.
+    await basla();
+    y.d.yeni = true;
+    const once = y.d.sayfa;
+    await y.tikla('[data-testid="home-dex"]');
+    await y.gor('.dex, .dexbook, .dex-screen, [class^="dex"]');
+    if (y.d.sayfa !== once + 1) HATA(`${y.d.sayfa - once} yenileme`);
+    await y.sayfa.geri();
+    await tekBasistaCikar('yeni yayından sonra');
+  },
+  async taslak(y) {
+    const secili = () => y.metin('.race-card-small[aria-pressed="true"]');
+    await y.ac();
+    await y.tikla('.home-card.player');
+    await y.tikla('button', 'Yeni karakter');
+    await y.tikla('.race-card-small[aria-pressed="false"]');
+    const tur = await secili();
+    await y.tikla('button', 'Ayrıntılı düzenle');
+    await y.dokun('.wiz-step:last-of-type');
+    y.d.yeni = true;
+    await y.tikla('.wiz-nav button', 'Karakter kâğıdı');
+    for (let i = 0; i < 100 && y.d.sayfa < 2; i++) await bekle(100);
+    await y.gor('.wiz-step.current:last-of-type');
+    await y.tikla('.wiz-back');
+    await y.gor('[data-testid="cikis-soru"]', 5000, 'Kaydetmeden çıkılsın mı');
+    await y.resim('taslak');
+    await y.sayfa.geri();
+    await bekle(400);
+    if (await y.var('[data-testid="cikis-soru"]')) HATA('geri tuşu soruyu kapatmadı');
+    // Son adımdan ilk adıma, oradan Hızlı kura: seçilen tür duruyor.
+    await y.dokun('.wiz-step:first-of-type');
+    await y.gor('.wiz-step.current:first-of-type');
+    await y.sayfa.geri();
+    await y.gor('.race-card-small[aria-pressed="true"]');
+    if (await secili() !== tur || y.d.sayfa !== 2) HATA(`taslak: ${await secili()} (${tur} olmalı), ${y.d.sayfa} sayfa`);
   },
 };
 

@@ -66,7 +66,8 @@ export const YERINDE = 'rpg-yerinde-basla';
 /** Sayfa zaten kapanıyor: aynı anda düşen parçalar ikinci kez yenilemesin. */
 let gidiyor = false;
 const git = () => { if (!gidiyor) { gidiyor = true; location.reload(); } };
-const adresiTemizle = () => { try { history.replaceState(null, '', location.pathname); } catch { /* adres kalır */ } };
+/** `history.state` korunur: geri tuşunun sıra numarası orada (`geriTusu.ts`). */
+const adresiTemizle = () => { try { history.replaceState(history.state, '', location.pathname); } catch { /* adres kalır */ } };
 
 /**
  * Uygulamayı baştan başlatır: `d` verilen yere, null ana ekrana. Sunucuya ulaşılıyorsa sayfa yenilenir (yeni sürüm de iner), yoksa

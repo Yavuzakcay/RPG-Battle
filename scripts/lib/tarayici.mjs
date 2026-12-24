@@ -1,7 +1,7 @@
 /**
  * Görev SAGLAMLIK: uçtan uca betikler için üç tarayıcı, tek küçük arayüz. Chromium Playwright ile; Firefox ve WebKit standart
  * WebDriver ile (PATH'te `geckodriver` + `firefox`, ya da `WebKitWebDriver` + `xvfb-run`; Safari'nin motoru WebKitGTK).
- * Sayfa: `git(url)`, `kos(işlev, değer)` (sayfada çalışır, sonucunu verir), `ekran(yol)`, `kapat()`.
+ * Sayfa: `git(url)`, `geri()` (tarayıcının geri tuşu), `tikla(x, y)` (gerçek işaretçi), `kos(işlev, değer)` (sayfada çalışır, sonucunu verir), `ekran(yol)`, `kapat()`.
  */
 import { spawn } from 'node:child_process';
 import { writeFileSync } from 'node:fs';
@@ -22,7 +22,7 @@ async function chromiumAc() {
       const c = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: olcek });
       if (kur) await c.addInitScript(kur.fn, kur.deger);
       const p = await c.newPage();
-      return { git: (u) => p.goto(u, { waitUntil: 'commit' }), kos: (fn, x) => p.evaluate(fn, x), ekran: (yol) => p.screenshot({ path: yol }), kapat: () => c.close() };
+      return { git: (u) => p.goto(u, { waitUntil: 'commit' }), geri: () => p.goBack({ waitUntil: 'commit' }).catch(() => null), tikla: (x, y) => p.mouse.click(x, y), kos: (fn, x) => p.evaluate(fn, x), ekran: (yol) => p.screenshot({ path: yol }), kapat: () => c.close() };
     },
     kapat: () => b.close(),
   };
@@ -59,6 +59,8 @@ async function webdriverSayfa(tur, { w, h, kur }) {
       if (!kuruldu) { kuruldu = true; await cagir('POST', `${o}/url`, { url: new URL('/favicon.ico', u).href }); await kos(kur.fn, kur.deger); }
       await cagir('POST', `${o}/url`, { url: u });
     },
+    geri: () => cagir('POST', `${o}/back`, {}),
+    tikla: (x, y) => cagir('POST', `${o}/actions`, { actions: [{ type: 'pointer', id: 'fare', actions: [{ type: 'pointerMove', duration: 0, x: Math.round(x), y: Math.round(y) }, { type: 'pointerDown', button: 0 }, { type: 'pointerUp', button: 0 }] }] }),
     kos,
     ekran: async (yol) => writeFileSync(yol, Buffer.from(await cagir('GET', `${o}/screenshot`), 'base64')),
     kapat: async () => { try { await cagir('DELETE', o); } catch { /* kapanmış */ } try { process.kill(-p.pid); } catch { /* kapanmış */ } },

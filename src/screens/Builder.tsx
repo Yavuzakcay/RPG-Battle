@@ -226,7 +226,7 @@ export function Builder(props: { initial: SavedCharacter; onSave: (c: SavedChara
   const fix = (x: CharacterIssue) => { setQuick(false); go(x.step, x.slot); };
   // Görev DOKUNMA: sihirbazdan çıkış (‹, Vazgeç, geri tuşu): kaydedilmemiş değişiklik varsa sorar, yoksa doğrudan çıkar.
   const [cikisSor, setCikisSor] = useState(false);
-  const cik = () => (degisti(boot.character, c) ? setCikisSor(true) : props.onCancel());
+  const cik = () => (degisti(boot.character, c, !!props.taslak) ? setCikisSor(true) : props.onCancel());
   const cikisKutusu = cikisSor
     ? <CikisKutusu title={W.exitTitle} text={W.exitText} stay={W.exitStay} go={W.exitGo} onCancel={() => setCikisSor(false)} onGo={props.onCancel} /> : null;
   // Görev DOKUNMA: geri tuşu bir önceki adıma döner; ilk adımdan Hızlı kura, oradan (ya da doğrudan sihirbazdan) çıkışa.
