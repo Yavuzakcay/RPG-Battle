@@ -156,6 +156,8 @@ import { helpBase, helpFor, helpUsed } from './helpCheck';
 import { genel96On } from './genel96Surum';
 import { te99On } from './te99Surum';
 import { heroic112On } from './heroic112Surum';
+import { executeSurrender, executeSurrenderFate } from './teslim';
+import { teslimOldu } from './teslimSurum';
 import { executeBridgeCatch, executeGateGmOpen, executeGateLift, executeGatePick, gateRoundEvents } from './kaleKapi';
 import { bumerangProblem, bumerangThrowEvents } from './bumerang';
 import type { AttackOption } from './types';
@@ -265,7 +267,16 @@ function executeOuter(state: BattleState, cmd: Command, ctx: CommandContext, rng
   // Görev MC3 (kural sürümü 105): çoklu sınıflı büyücünün büyüsü kendi sınıfının DC/saldırısıyla ve (`pact`) ayrı Pact
   // havuzundan: komut gölge durumda çalışır, olaylar gerçek duruma uygulanır (`mc3.ts`). Tek sınıfta doğrudan.
   const mc = mcCastView(state, cmd);
-  if (!mc) return executeBase(state, cmd, ctx, rng);
+  if (!mc) {
+    const r = executeBase(state, cmd, ctx, rng);
+    // Görev TESLIM (182+): sırası gelen düşman teslim olduysa turu hemen biter. MALEK-CAGIRMA (183+): sıra onun çağrısındaysa (sahibiyle
+    // kayboldu) onunki de.
+    if (cmd.type !== 'surrender' || !r.ok || r.state.status !== 'active') return r;
+    const sira = r.state.combatants[currentActorId(r.state)];
+    if (!teslimOldu(sira) && !(cagirOn(r.state) && sira?.summon?.gone)) return r;
+    const son = executeBase(r.state, { type: 'end_turn', actorId: currentActorId(r.state) }, ctx, rng);
+    return son.ok ? { ok: true, state: son.state, events: [...r.events, ...son.events] } : son;
+  }
   if ('error' in mc) return fail(mc.error);
   const r = executeBase(mc.state, cmd, ctx, rng);
   if (!r.ok) return r;
@@ -511,6 +522,8 @@ function sanctuaryRetarget(state: BattleState, cmd: Command, ctx: CommandContext
 
 function executeCommand(state: BattleState, cmd: Command, ctx: CommandContext, rng: Rng): CommandResult {
   if (cmd.type === 'explore_move') return executeExploreMove(state, cmd, ctx, rng);
+  // Görev TESLIM: teslim olanların akıbeti savaş bitince seçilir.
+  if (cmd.type === 'surrender_fate') return executeSurrenderFate(state, cmd, ctx);
   if (state.status === 'finished') return fail('Savaş bitti.');
   if (cmd.type === 'place') return executePlace(state, cmd.actorId, cmd.at, ctx);
   if (cmd.type === 'choose_civilian_art') {
@@ -545,7 +558,7 @@ function executeCommand(state: BattleState, cmd: Command, ctx: CommandContext, r
     // saklı baş, kilitli kapılar; `imza_kurulum` + mevcut olaylar).
     if (yakindaOn(begun.state)) meta.push(...yeniImzaStartEvents(meta.length ? applyEvents(begun.state, meta) : begun.state));
     let started = meta.length > 0 ? { ok: true as const, state: applyEvents(begun.state, meta), events: [...begun.events, ...meta] } : begun;
-    // Görev MALEK-CAGIRMA (182+): savaşın ilk oyuncusunun tur başı zinciri çalışmaz; boss ilk sıradaysa 1. tur dalgası ve uçuşu burada.
+    // Görev MALEK-CAGIRMA (183+): savaşın ilk oyuncusunun tur başı zinciri çalışmaz; boss ilk sıradaysa 1. tur dalgası ve uçuşu burada.
     if (cagirOn(started.state)) {
       const id = currentActorId(started.state);
       const ilk = [...cagirmaTurBasi(started.state, id, rng), ...suzulmeTurBasi(started.state, id)];
@@ -612,6 +625,8 @@ function executeCommand(state: BattleState, cmd: Command, ctx: CommandContext, r
     if (cmd.role !== null && !['hasarci', 'kontrolcu', 'destek', 'tank'].includes(cmd.role)) return fail('Bilinmeyen rol.');
     return finish(state, [{ type: 'ai_role_set', targetId: target.id, role: cmd.role }]);
   }
+
+  if (cmd.type === 'surrender') return executeSurrender(state, cmd, ctx);
 
   if (cmd.type === 'grant_inspiration') {
     // Görev HEROIC-INSPIRATION-TAM (112+; SRD 5.2.1 s. 7 "Gaining Heroic Inspiration", "Only One at a Time").
@@ -1205,7 +1220,7 @@ function turnEndChain(state: BattleState, id: string, rng: Rng, global: boolean)
   const events: BattleEvent[] = [];
   let cur = state;
   const push = (evs: readonly BattleEvent[]) => { events.push(...evs); cur = applyEvents(cur, evs as BattleEvent[]); };
-  // Görev MALEK-CAGIRMA (182+): süzülen bossun kendi turundaki uçuşu biter, süzülme yüksekliğine iner (harita etkilerinden önce).
+  // Görev MALEK-CAGIRMA (183+): süzülen bossun kendi turundaki uçuşu biter, süzülme yüksekliğine iner (harita etkilerinden önce).
   push(suzulmeTurSonu(cur, id));
   // Tur sonu harita etkileri (sıcak, soğuk, alevde bitirme) sırası biten için.
   const ending = turnEndMapEvents(cur, cur.combatants[id] as Combatant, rng);

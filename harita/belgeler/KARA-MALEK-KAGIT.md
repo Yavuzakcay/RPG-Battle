@@ -176,12 +176,12 @@ Aşağıdaki tabloda altı renkli hâl kural sürümü 164'te; Kara sütunu Yaka
 Altı renkli hâl → uzun dinlenme durağı → teklif (anlatım; kabul = savaşsız "Lich Sonu", ret = devam) → Kara Malek. Yenilen son uzun dinlenmeye döner.
 Beklenen deneme sayısı: hedef oranlarla 3,3 zincir + 5 Kara. Ölçülen oranlarla (176) 1,9 zincir + 6 Kara (altıncı kademe %53, dinlenmiş zincir partisi Kara'ya karşı %17).
 
-## 8b. Çağırma ve süzülme (Görev MALEK-CAGIRMA, kural sürümü 182)
+## 8b. Çağırma ve süzülme (Görev MALEK-CAGIRMA, kural sürümü 183)
 
 - **Altı renkli hâl:** 1. turda 4 Çekirdek Kulu, sonra her 4 turda bir 4 tane daha; sahada en çok 8. Kul: 25 can, AC 14, 30 ft, turda bir vuruş (+8, 1d8 + 4, hâlin türü).
 - **Kara Malek:** Kul yok; Faz 2'ye geçince iki farklı renkte iki Yankı (40 can, AC 15, turda bir ışın: +8, 3d8, 120 ft).
 - **Yedi hâl süzülür;** Altın kendi turunda en çok 15 ft'e uçar.
-- **⚠ Yukarıdaki bütün ölçümler çağırmasız ve yürüyen Malek'ledir (181 ve öncesi).** 182'nin dengesi ölçülmedi; ayrı görev: MALEK-OLCUM. Düğmeler hazır: `kulCan`, `kulHasarCarpani`, `efsaneviCarpan`.
+- **⚠ Yukarıdaki bütün ölçümler çağırmasız ve yürüyen Malek'ledir (182 ve öncesi).** 183'ün dengesi ölçülmedi; ayrı görev: MALEK-OLCUM. Düğmeler hazır: `kulCan`, `kulHasarCarpani`, `efsaneviCarpan`.
 
 ## 9. Son kurulumlar
 

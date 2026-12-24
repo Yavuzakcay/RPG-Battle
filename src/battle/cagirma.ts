@@ -1,11 +1,12 @@
 /**
- * Görev MALEK-CAGIRMA (kural sürümü 182+): boss profilinin çağırması (`bossProfili.cagirma`; şema `bossProfil.ts` `BossCagirma`,
+ * Görev MALEK-CAGIRMA (kural sürümü 183+): boss profilinin çağırması (`bossProfili.cagirma`; şema `bossProfil.ts` `BossCagirma`,
  * belge harita/belgeler/BOSS-PROFIL-SEMA.md). Kodda boss ya da birim adı yok.
  * - Dalga: çağıranın kendi turunun başında, eylemsiz: `ilkTur`, sonra her `aralik` turda bir (1, 5, 9…). Çağıran sıra dışıysa
  *   (Incapacitated, haritada yok, düşmüş) o dalga atlanır; sonrakini öne almaz. Faz satırı: o faza geçtiği anda bir kez.
  * - Aynı satırın sahadaki birimi `ustSinir`i aşmaz; yer ya da sınır yetmezse sığan kadarı gelir.
  * - Yer: haritanın belirme noktaları (`BattleMap.belirme`; nokta doluysa en çok `noktaUzakFt` yakını), yoksa çağıranın yürüyüşle
- *   en yakın boş yerleri (en çok `enUzakFt`; `data/cagirma.json`).
+ *   en yakın boş yerleri (en çok `enUzakFt`; `data/cagirma.json`). Görünümü yazılı nokta yalnız o görünümün yuvasıdır; `yer: 'yakin'`
+ *   satırı yalnız böyle bir noktayı kullanır (Yankı kendi renginin yuvasından), yoksa ya da yuva doluysa çağıranın yanı.
  * - Çağrılan sıradaki ayrı savaşçıdır (`summoned`, `lateSummonEvents`), çağıranın hemen ardına girer, belirdiği tur oynamaz
  *   (`summon.bekle`, `common.ts` `nextActor`), tarafı ayakta tutmaz (`tarafiTutar`) ve çağıran düşünce kaybolur (`summonCleanup`).
  */
@@ -27,6 +28,7 @@ import { solidGround } from './maprules';
 import { lateSummonEvents } from './monsterSetup';
 import { occupantAt, terrainAt } from './movement';
 import { applyEvents } from './reduce';
+import { teslimOldu } from './teslimSurum';
 import { registerTurnStart } from './turnHooks';
 import type { BattleEvent, BattleState, Combatant } from './types';
 
@@ -63,9 +65,9 @@ export function birimKaydi(spec: BossCagirma, gorunum?: string): Monster {
 
 /**
  * Belirme yerleri (en çok `sayi`; birbiriyle çakışmaz, birimin bütün gövdesi boş ve durulabilir zemine sığar). Arayüz aynı işlevle
- * yaklaşan dalganın yerlerini gösterir.
+ * yaklaşan dalganın yerlerini gösterir. `gorunum`: birimin görünümü (kendi yuvası).
  */
-export function belirmeYerleri(state: BattleState, owner: Combatant, boy: Combatant['size'], sayi: number, yer: BossCagirma['yer'] = 'harita'): Offset[] {
+export function belirmeYerleri(state: BattleState, owner: Combatant, boy: Combatant['size'], sayi: number, yer: BossCagirma['yer'] = 'harita', gorunum?: string): Offset[] {
   if (!state.map || !owner.pos || sayi <= 0) return [];
   const size = { cols: state.map.tiles[0]?.length ?? 0, rows: state.map.tiles.length };
   const dolu = new Set<string>();
@@ -79,7 +81,7 @@ export function belirmeYerleri(state: BattleState, owner: Combatant, boy: Combat
   const koy = (h: Offset): boolean => {
     const g = govde(h);
     if (!g.every(uygun)) return false;
-    out.push(h);
+    out.push({ col: h.col, row: h.row });
     for (const b of g) dolu.add(anahtar(b));
     return true;
   };
@@ -102,7 +104,7 @@ export function belirmeYerleri(state: BattleState, owner: Combatant, boy: Combat
     return hepsi.sort((a, b) => a.d - b.d || distance(merkez, a.h) - distance(merkez, b.h) || a.h.row - b.h.row || a.h.col - b.h.col).map((x) => x.h);
   };
   const pos = owner.pos;
-  const noktalar = yer === 'yakin' ? [] : [...(haritaOf(state.map)?.belirme ?? [])].sort((a, b) => distance(pos, a) - distance(pos, b) || a.row - b.row || a.col - b.col);
+  const noktalar = (haritaOf(state.map)?.belirme ?? []).filter((p) => (p.gorunum === undefined ? yer !== 'yakin' : p.gorunum === gorunum)).sort((a, b) => distance(pos, a) - distance(pos, b) || a.row - b.row || a.col - b.col);
   if (noktalar.length) {
     // Noktalara sırayla birer birim; noktalar dolunca ikinci tur (noktanın yakını).
     const adaylar = noktalar.map((p) => cevre(p, hexesWithin(cagirmaVeri.noktaUzakFt, state), true));
@@ -113,7 +115,7 @@ export function belirmeYerleri(state: BattleState, owner: Combatant, boy: Combat
         while (l.length) if (koy(l.shift() as Offset)) { ilerledi = true; break; }
       }
     }
-    return out;
+    if (yer !== 'yakin') return out;
   }
   for (const h of cevre(pos, hexesWithin(cagirmaVeri.enUzakFt, state), false)) {
     if (out.length >= sayi) break;
@@ -129,22 +131,26 @@ function cagir(state: BattleState, owner: Combatant, spec: BossCagirma, i: numbe
   if (Object.keys(state.combatants).some((id) => id.startsWith(on))) return [];
   const m0 = getMonster(spec.birim);
   const adet = Math.min(spec.sayi, (spec.ustSinir ?? Infinity) - sahadakiler(state, owner.id, i).length);
-  const yerler = belirmeYerleri(state, owner, m0.size ?? 'M', adet, spec.yer);
   const havuz = Array.isArray(spec.gorunum) ? [...spec.gorunum] : [];
+  const sabit = typeof spec.gorunum === 'string' ? spec.gorunum : undefined;
+  // Görünüm havuzdan çekiliyorsa yer birim birim (her biri kendi yuvası), değilse dalga birlikte yerleşir.
+  const yerler = havuz.length ? [] : belirmeYerleri(state, owner, m0.size ?? 'M', adet, spec.yer, sabit);
   const once = Object.values(state.combatants).filter((o) => o.summon?.by === owner.id && o.summon.spellId === etiket(i)).length;
   let idx = state.order.indexOf(owner.id) + 1;
   while (state.combatants[state.order[idx] ?? '']?.summon?.by === owner.id) idx++;
   const out: BattleEvent[] = [];
   let cur = state;
-  for (const [k, pos] of yerler.entries()) {
-    const g = havuz.length ? havuz.splice(havuz.length === 1 ? 0 : rollDie(havuz.length, rollTag(rng, { by: owner.id, kind: 'percent' })) - 1, 1)[0]
-      : typeof spec.gorunum === 'string' ? spec.gorunum : undefined;
+  const ceker = havuz.length > 0;
+  for (let k = 0; k < (ceker ? adet : yerler.length); k++) {
+    const g = havuz.length ? havuz.splice(havuz.length === 1 ? 0 : rollDie(havuz.length, rollTag(rng, { by: owner.id, kind: 'percent' })) - 1, 1)[0] : sabit;
+    const pos = ceker ? belirmeYerleri(cur, owner, m0.size ?? 'M', 1, spec.yer, g)[0] : yerler[k];
+    if (!pos) break;
     const m = birimKaydi(spec, g);
     const gr = g ? m.gorunumler?.[g] : undefined;
     const base = combatantFromMonster(m, { id: `${on}${k}`, name: gr?.adla ? gr.ad.en : `${m.name} ${once + k + 1}`, kuralSurumu: state.kuralSurumu ?? 1 });
     const c: Combatant = {
       ...base, side: homeSide(owner), pos, initiative: owner.initiative, ...(gr?.opaklik && base.avatar ? { avatar: { ...base.avatar, opacity: gr.opaklik } } : {}),
-      summon: { by: owner.id, spellId: etiket(i), spell: m.name, level: 0, turn: 'after-owner', endsOnOwnerDeath: true, bekle: state.round },
+      summon: { by: owner.id, spellId: etiket(i), spell: m.name, level: 0, turn: 'after-owner', endsOnOwnerDeath: true, bekle: state.round, ...(m0.basitYz ? { basit: true as const } : {}) },
     };
     const evs = lateSummonEvents(cur, { type: 'summoned', ownerId: owner.id, spell: m.name, combatant: c, index: idx + k }, m);
     out.push(...evs);
@@ -190,7 +196,7 @@ export function cagriSayaclari(state: BattleState): CagriSayaci[] {
   if (state.status !== 'active' || !cagirOn(state)) return [];
   const out: CagriSayaci[] = [];
   for (const c of Object.values(state.combatants)) {
-    if (c.hp <= 0 || c.life === 'dead') continue;
+    if (c.hp <= 0 || c.life === 'dead' || c.knockedOut || teslimOldu(c)) continue;
     const oynadi = state.order.indexOf(c.id) <= state.turnIndex;
     for (const [i, spec] of satirlar(state, c).entries()) {
       if (spec.ilkTur === undefined || !spec.aralik) continue;
@@ -200,7 +206,7 @@ export function cagriSayaclari(state: BattleState): CagriSayaci[] {
       const sahada = sahadakiler(state, c.id, i).length;
       const adet = Math.min(spec.sayi, (spec.ustSinir ?? Infinity) - sahada);
       out.push({ ownerId: c.id, birim: spec.birim, kalan, sahada, ...(spec.ustSinir ? { ustSinir: spec.ustSinir } : {}),
-        yerler: kalan <= cagirmaVeri.uyariTur ? belirmeYerleri(state, c, getMonster(spec.birim).size ?? 'M', adet, spec.yer) : [] });
+        yerler: kalan <= cagirmaVeri.uyariTur ? belirmeYerleri(state, c, getMonster(spec.birim).size ?? 'M', adet, spec.yer, typeof spec.gorunum === 'string' ? spec.gorunum : undefined) : [] });
     }
   }
   return out;

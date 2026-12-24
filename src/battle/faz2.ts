@@ -116,7 +116,7 @@ function fazlarEvents(state: BattleState, rng: Rng): BattleEvent[] {
       if (due.phase === 2 && rebirthReplacesPhase(state, c)) break;
       out.push(phaseChangedEvent(c, due.block, rng, state.kuralSurumu ?? 1, due.phase, state));
       if (due.phase === 2) out.push(...k109PhaseEvents(state, c));
-      // Görev MALEK-CAGIRMA (182+): boss profilinin faz çağırması.
+      // Görev MALEK-CAGIRMA (183+): boss profilinin faz çağırması.
       if (c.bossProfil?.cagirma) out.push(...cagirmaFaz(applyEvents(state, out), c.id, due.phase, rng));
       faz = due.phase;
     }

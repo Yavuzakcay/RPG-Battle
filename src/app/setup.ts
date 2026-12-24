@@ -29,6 +29,7 @@ import { isMultiSize } from '../rules/footprint';
 import type { DiceRoll, DragonWakeMode, Goals, GroupState } from '../battle/types';
 import { isRecording, type DiceMode } from '../rules/manualDice';
 import type { CharacterSheet } from '../rules/stats';
+import { teslimOldu } from '../battle/teslimSurum';
 import { GM_CONTEXT, createSession, diceRoll, dispatch, type Session } from '../ui/session';
 
 /** GM'in elle tanımladığı canavar (tek saldırılı). */
@@ -438,7 +439,7 @@ export interface SummaryRow {
   downed: number;
   hpEnd: number;
   maxHp: number;
-  status: 'ayakta' | 'düştü' | 'öldü';
+  status: 'ayakta' | 'düştü' | 'öldü' | 'teslim';
 }
 
 /** Savaş sonu özeti: tur sayısı, kazanan ve savaşçı başına verilen/alınan hasar, iyileştirme, düşürme. */
@@ -451,7 +452,7 @@ export function battleSummary(events: BattleEvent[], state: BattleState): {
   for (const c of Object.values(state.combatants)) {
     rows.set(c.id, {
       id: c.id, name: c.name, side: c.allegiance?.side ?? c.side, civilian: c.civilian, dealt: 0, taken: 0, healed: 0, downed: 0,
-      hpEnd: c.hp, maxHp: c.maxHp, status: c.life === 'dead' ? 'öldü' : c.hp > 0 ? 'ayakta' : 'düştü',
+      hpEnd: c.hp, maxHp: c.maxHp, status: teslimOldu(c) ? 'teslim' : c.life === 'dead' ? 'öldü' : c.hp > 0 ? 'ayakta' : 'düştü',
     });
   }
   const hit = (actorId: string | null, targetId: string, amount: number, hpAfter: number) => {
@@ -466,6 +467,8 @@ export function battleSummary(events: BattleEvent[], state: BattleState): {
   for (const e of events) {
     if (e.type === 'attack_resolved') hit(e.actorId, e.targetId, e.appliedDamage, e.targetHpAfter);
     if (e.type === 'save_resolved') hit(e.actorId, e.targetId, e.appliedDamage, e.targetHpAfter);
+    // Görev SAVAS-SONU: isabete eklenen ayrı hasar (Eldritch Smite, Hellish Rebuke) da sayılır.
+    if (e.type === 'extra_damage') hit(e.actorId, e.targetId, e.applied, e.targetHpAfter);
     if (e.type === 'map_effect' && e.damage) hit(null, e.targetId, e.damage.applied, e.hpAfter ?? 1);
     if (e.type === 'mastery_applied' && e.damage) hit(e.actorId, e.targetId, e.damage.applied, e.hpAfter ?? 1);
     if (e.type === 'healed') { const a = rows.get(e.actorId); if (a) a.healed += e.amount; }

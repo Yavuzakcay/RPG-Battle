@@ -191,6 +191,8 @@ export function donusturucu(model: IzgaraModeli, v1: { cols: number; rows: numbe
     const uygun = tanim.yurunur || tanim.tur === 'kapi' ? (b: HexBilgi): boolean => basilir(b) && (b.harf !== 'w' || suda || !v1.tiles) : alanda;
     const dolu = new Set<string>();
     const sonuc: Offset[] = [];
+    /** Noktanın koordinat dışı üçüncü öğesi (belirme noktasının görünümü) yeni yerine taşınır. */
+    const ekler = new Map<string, unknown>();
     const ekle = (o: Offset): void => { if (!dolu.has(anahtar(o))) { dolu.add(anahtar(o)); sonuc.push(o); } };
     const kaydir = (o: Offset): void => {
       const y = enYakin(merkez(o), uygun, dolu);
@@ -224,11 +226,14 @@ export function donusturucu(model: IzgaraModeli, v1: { cols: number; rows: numbe
       for (const b of cikislar) if (hedefler.has(b.cikis as string)) ekle(b.hex);
       t.notlar.push(`görseldeki çıkış: ${[...hedefler].join(', ')}`);
     } else if (tanim.tur === 'nokta') {
-      for (const o of kaynaklar) {
+      for (const [i, o] of kaynaklar.entries()) {
         const m = merkez(o);
         const b = model.bilgi(m);
         if (!tanim.yurunur && b && alanda(b) && (b.engel || b.yariEngel)) t.notlar.push(`[${yaz(o).join(', ')}] görselde "${b.engel ?? b.yariEngel}" üstünde`);
+        const n = sonuc.length;
         kaydir(o);
+        const ek = dizge || tek ? undefined : (deger as unknown[][])[i]?.[2];
+        if (sonuc[n] && ek !== undefined) ekler.set(anahtar(sonuc[n]), ek);
       }
     } else {
       const kalan: Offset[] = [];
@@ -255,7 +260,7 @@ export function donusturucu(model: IzgaraModeli, v1: { cols: number; rows: numbe
       const c = sonuc.map((o) => o.col + taban), r = sonuc.map((o) => o.row + taban);
       t.v2 = sonuc.length ? [Math.min(...c), Math.min(...r), Math.max(...c), Math.max(...r)] : null;
     } else if (tek) t.v2 = sonuc[0] ? yaz(sonuc[0]) : null;
-    else t.v2 = sonuc.map((o) => (dizge ? yaz(o).join(',') : yaz(o)));
+    else t.v2 = sonuc.map((o) => (dizge ? yaz(o).join(',') : ekler.has(anahtar(o)) ? [...yaz(o), ekler.get(anahtar(o))] : yaz(o)));
     return t;
   };
 

@@ -36,7 +36,7 @@ interface Satir {
   /** Komut ve olay karması (karar imzası). */
   imza?: string;
   /** Yapay zekâ karar süreleri (ms). */
-  sure: Record<'boss' | 'diger', { n: number; toplam: number; enUzun: number; neyi: string }>;
+  sure: Record<'boss' | 'cagri' | 'diger', { n: number; toplam: number; enUzun: number; neyi: string }>;
   durum: Array<{ id: string; status: CharacterStatus }>;
 }
 const inc = (o: Say, k: string, n = 1) => { o[k] = (o[k] ?? 0) + n; };
@@ -112,7 +112,7 @@ async function kos(): Promise<void> {
     const p7: Satir['parti7'] = { hasar: {}, s7: 0, sonra: {} };
     const lr0 = state.combatants[B]!.resources.legendaryResistance ?? 0;
     // Karar süreleri (ms, bu makinede; telefon tahmini `data/yapay-zeka.json` `butce.telefonCarpan`).
-    const sure = { boss: { n: 0, toplam: 0, enUzun: 0, neyi: '' }, diger: { n: 0, toplam: 0, enUzun: 0, neyi: '' } };
+    const sure = { boss: { n: 0, toplam: 0, enUzun: 0, neyi: '' }, cagri: { n: 0, toplam: 0, enUzun: 0, neyi: '' }, diger: { n: 0, toplam: 0, enUzun: 0, neyi: '' } };
     const tepkiler: Say = {};
     // Karar imzası: savaşın bütün komutları ve ürettiği olaylar (FNV-1a); hızlandırma kararları değiştirmediyse aynı kalır.
     let imza = 2166136261;
@@ -164,7 +164,7 @@ async function kos(): Promise<void> {
       for (let step = 0; step < adimSiniri; step++) {
         const c0 = performance.now();
         const cmd = chooseCommand(state);
-        const su = sure[a === B ? 'boss' : 'diger'], c1 = performance.now() - c0;
+        const su = sure[a === B ? 'boss' : state.combatants[a]!.summon?.bekle !== undefined ? 'cagri' : 'diger'], c1 = performance.now() - c0;
         su.n++; su.toplam += c1;
         if (c1 > su.enUzun) { su.enUzun = c1; su.neyi = `T${state.round} ${cmd.type} ${'spellName' in cmd ? cmd.spellName : ''}`; }
         if (cmd.type === 'end_turn' || !adim(cmd)) break;

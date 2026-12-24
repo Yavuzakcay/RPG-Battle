@@ -15,6 +15,9 @@ export const IconAuto = ({ size = 24 }: P) => svg(size, <><circle cx="12" cy="12
 export const IconDoorEnter = ({ size = 24 }: P) => svg(size, <><path d="M13 3.5h6.5v17H13" /><path d="M3.5 12h11" /><path d="M11 8.2l3.8 3.8-3.8 3.8" /></>);
 /** KAYIT-41: uyarı (açılamayan kayıt): üçgen ve ünlem. */
 export const IconWarning = ({ size = 24 }: P) => svg(size, <><path d="M12 3.5l9 16H3z" /><path d="M12 10v4.5" /><circle cx="12" cy="17.2" r="0.6" /></>);
+/** Görev AKIN: art arda gelen üç ok ucu (savaş zinciri) ve boss tacı. */
+export const IconOnslaught = ({ size = 24 }: P) => svg(size, <><path d="M3.5 5l6 7-6 7" /><path d="M9.5 5l6 7-6 7" /><path d="M15.5 5l5 7-5 7" /></>);
+export const IconCrown = ({ size = 24 }: P) => svg(size, <><path d="M4 17.5L3 7.5l5 4 4-6.5 4 6.5 5-4-1 10z" /><path d="M4.5 20.5h15" /></>);
 /** Dungeondex: açık kitap. */
 export const IconBook = ({ size = 24 }: P) => svg(size, <><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z" /><path d="M12 6.5v13" /></>);
 export const IconSound = ({ size = 24 }: P) => svg(size, <><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" /><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" /></>);

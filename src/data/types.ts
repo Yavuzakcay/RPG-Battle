@@ -1317,6 +1317,8 @@ export interface Monster {
   gorunumler?: Record<string, BirimGorunum>;
   /** Görev MALEK-CAGIRMA: boss kartındaki geri sayımda birimin çoğul kısa adı ("Kullar: 3 tur sonra"). */
   cogul?: { tr: string; en: string };
+  /** Görev MALEK-CAGIRMA: çağrıldığında yapay zekâsı sade (`summon.basit`): en yakın düşmana yürü, vur. */
+  basitYz?: true;
   /** Görev KATALOG-F0: yarı can fazı (107+). */
   faz2?: Faz2Block;
   /** Görev BOSS-ATOLYESI (A3, 124+): sıralı faz geçişleri (verilirse `faz2`'nin yerine; en çok 3). */

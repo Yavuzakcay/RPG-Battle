@@ -1,5 +1,5 @@
 /**
- * Kural sürümü 182 (Görev MALEK-CAGIRMA, `cagirSurum.ts`): boss profilinin çağırması (`cagirma.ts`), süzülmesi (`suzulme.ts`) ve
+ * Kural sürümü 183 (Görev MALEK-CAGIRMA, `cagirSurum.ts`): boss profilinin çağırması (`cagirma.ts`), süzülmesi (`suzulme.ts`) ve
  * Finger of Death zombisi. Sahne: açık alan; yedi Malek kâğıdı ve saf profil.
  */
 import { afterEach, beforeAll, describe, expect, it } from 'vitest';
@@ -7,8 +7,8 @@ import kagitlar from '../../data/kagit-dusmanlar.json';
 import { kagitSheet, sheetFoeCombatant } from '../app/sheetFoe';
 import { katalogMonsters, monsters } from '../data';
 import { distance, hexKey, type Offset } from '../rules/hex';
-import { loadMap, RAW_MAPS } from '../map/maps';
-import { registerFixtureMap } from '../map/fixtures/ucFt';
+import { loadMap, maps, mirrorMap, RAW_MAPS } from '../map/maps';
+import { registerFixtureMap, UC_FT } from '../map/fixtures/ucFt';
 import { chooseCommand } from './ai';
 import { bossProfilHatalari, type BossProfil } from './bossProfil';
 import { belirmeYerleri, birimKaydi, cagriSayaclari, dalgaTuru } from './cagirma';
@@ -30,7 +30,10 @@ const H = (col: number, row = 7): Offset => ({ col, row });
 const profil = (hal: string) => (kagitlar.kagitlar as unknown as Record<string, { sheet: { bossProfili: BossProfil } }>)[`malek-${hal}`]!.sheet.bossProfili;
 const malek = (hal: string): Combatant => sheetFoeCombatant(kagitSheet(`kagit:malek-${hal}`)!, { id: 'B' });
 const kisi = (id: string, p: Partial<Combatant> = {}) => mk(id, { ownerId: id, hp: 9000, maxHp: 9000, ac: 17, level: 17, ...p });
-beforeAll(() => registerFixtureMap());
+/** Görünümlü ve görünümsüz belirme noktaları olan harita (yalnız noktaları okunur; zemin sahneninki). */
+const YUVA = { ...UC_FT, id: 'yuva-ornek', belirme: [[3, 3, 'kizil'], [20, 3, 'ak'], [20, 10]] } as typeof UC_FT;
+const yuvada = (s: BattleState): BattleState => ({ ...s, map: { ...s.map!, id: 'yuva-ornek' } });
+beforeAll(() => { registerFixtureMap(); registerFixtureMap(YUVA); });
 afterEach(() => setDefaultRuleVersion(CURRENT_RULES));
 
 /** Açık alan (31×15): boss (8,7), parti sağda; sıra boss, P1, P2…; tur 1, boss oynuyor. `zemin`: satır → harf dizisi. */
@@ -164,11 +167,22 @@ describe('dalga', () => {
   it('belirme noktası olan haritada oradan; dolu noktanın yakınından; yoksa çağıranın yanı', () => {
     const raw = RAW_MAPS.find((m) => m.id === 'uc-ft-ornek')!;
     expect(loadMap({ ...raw, belirme: [[3, 3], [20, 10]] }).belirme).toEqual([{ col: 2, row: 2 }, { col: 19, row: 9 }]);
-    expect(() => loadMap({ ...raw, belirme: [[13, 5]] })).toThrow(/belirme noktası/);
+    for (const kotu of [[13, 5], [3, 3, ''], [3, 3, 4], [3, 3, 'ak', 1]]) expect(() => loadMap({ ...raw, belirme: [kotu as never] }), String(kotu)).toThrow(/belirme noktası/);
     const s = sahne(malek('ak'));
     const yakin = belirmeYerleri(s, s.combatants.B!, 'M', 4);
     expect(yakin).toHaveLength(4);
     for (const h of yakin) expect(distance(h, H(8))).toBe(1);
+  });
+
+  it('görünümlü nokta: yalnız o görünümün; aynalı haritada görünüm kalır; bütün haritalarda bilinen görünüm', () => {
+    const s = yuvada(sahne(malek('ak')));
+    const yer = (g?: string, sayi = 1, tur: 'harita' | 'yakin' = 'harita') => belirmeYerleri(s, s.combatants.B!, 'M', sayi, tur, g);
+    expect(yer('ak', 2)).toEqual([{ col: 19, row: 2 }, { col: 19, row: 9 }]);
+    expect([yer('mor'), yer('mor', 1, 'yakin').map((h) => distance(h, H(8)))]).toEqual([[{ col: 19, row: 9 }], [1]]);
+    expect(yer('kizil', 1, 'yakin')).toEqual([{ col: 2, row: 2 }]);
+    const m = maps.find((x) => x.id === 'yuva-ornek')!;
+    expect(mirrorMap(m).belirme).toEqual([{ col: 22, row: 2, gorunum: 'kizil' }, { col: 5, row: 2, gorunum: 'ak' }, { col: 5, row: 9 }]);
+    for (const h of RAW_MAPS) for (const [, , g] of h.belirme ?? []) if (g !== undefined) expect(RENKLER, `${h.id} ${g}`).toContain(g);
   });
 
   it('çağıran düşünce Kullar kaybolur; tarafı ayakta tutmazlar', () => {
@@ -179,18 +193,18 @@ describe('dalga', () => {
     expect(r.ok && kullar(r.state)).toEqual([]);
   });
 
-  it('181: ne çağırma ne süzülme; profil kopyasında alanlar yok', () => {
-    expect([cagirOn({ kuralSurumu: 182 }), cagirOn({ kuralSurumu: 181 }), cagirOn(undefined)]).toEqual([true, false, false]);
-    setDefaultRuleVersion(181);
+  it('182: ne çağırma ne süzülme; profil kopyasında alanlar yok', () => {
+    expect([cagirOn({ kuralSurumu: 183 }), cagirOn({ kuralSurumu: 182 }), cagirOn(undefined)]).toEqual([true, false, false]);
+    setDefaultRuleVersion(182);
     const b = malek('altin');
     expect([b.bossProfil!.cagirma, b.bossProfil!.suzulme, b.effects, b.traits?.includes('hover') ?? false]).toEqual([undefined, undefined, undefined, false]);
-    expect(kullar(bossaDek(sahne(b, { v: 181, sira: ['P1', 'B', 'P2'] }), 5))).toHaveLength(0);
+    expect(kullar(bossaDek(sahne(b, { v: 182, sira: ['P1', 'B', 'P2'] }), 5))).toHaveLength(0);
   });
 });
 
 describe('Yankı (faz çağırması)', () => {
-  const faza = (rng: () => number) => {
-    let s = sahne(malek('kara'), { sira: ['P1', 'B', 'P2'] });
+  const faza = (rng: () => number, kur: (s: BattleState) => BattleState = (s) => s) => {
+    let s = kur(sahne(malek('kara'), { sira: ['P1', 'B', 'P2'] }));
     const b = s.combatants.B!;
     s = { ...s, combatants: { ...s.combatants, B: { ...b, hp: Math.floor(b.maxHp / 2) } } };
     return yap(s, { type: 'end_turn', actorId: 'P1' }, rng).state;
@@ -207,8 +221,85 @@ describe('Yankı (faz çağırması)', () => {
       expect(c.avatar!.opacity).toBe(0.5);
       expect(c.name).toMatch(/ Echo$/);
     }
+    for (const c of y) expect(distance(c.pos!, s.combatants.B!.pos!)).toBe(1);
     // Bir kez: sonraki turlarda yenisi gelmez.
     expect(Object.values(bossaDek(s, 5).combatants).filter((c) => c.summon?.by === 'B')).toHaveLength(2);
+  });
+});
+
+describe('Yankı kendi yuvasından', () => {
+  /** Faz 2'ye geçiş: ilk çekilen renk zara göre; yuvalar kizil (2,2) ve ak (19,2), öteki renklerin noktası yok. */
+  const yankilar = (zar: number, kur: (s: BattleState) => BattleState = (x) => x) => {
+    let s = kur(yuvada(sahne(malek('kara'), { sira: ['P1', 'B', 'P2'] })));
+    s = { ...s, combatants: { ...s.combatants, B: { ...s.combatants.B!, hp: Math.floor(s.combatants.B!.maxHp / 2) } } };
+    const son = yap(s, { type: 'end_turn', actorId: 'P1' }, () => zar).state;
+    return kullar(son).map((c) => ({ renk: /malek-(\w+)\./.exec(c.avatar!.src!)![1]!, yer: c.pos!, uzak: distance(c.pos!, son.combatants.B!.pos!) }));
+  };
+  it('çekilen rengin noktası varsa orada, yoksa Malek\'in yanında', () => {
+    const hepsi = [0.05, 0.2, 0.4, 0.55, 0.7, 0.9].flatMap((z) => { const y = yankilar(z); expect(y).toHaveLength(2); return y; });
+    expect(new Set(hepsi.map((y) => y.renk))).toEqual(new Set(RENKLER));
+    for (const y of hepsi) {
+      if (y.renk === 'kizil') expect(y.yer).toEqual({ col: 2, row: 2 });
+      else if (y.renk === 'ak') expect(y.yer).toEqual({ col: 19, row: 2 });
+      else expect(y.uzak, y.renk).toBe(1);
+    }
+  });
+  it('yuva doluysa yakınında, çevresi de kapalıysa Malek\'in yanında', () => {
+    const z = [0.05, 0.2, 0.4].find((x) => yankilar(x).some((y) => y.renk === 'kizil'))!;
+    const kizil = (kur?: (s: BattleState) => BattleState) => yankilar(z, kur).find((y) => y.renk === 'kizil')!;
+    const dolu = kizil((s) => ({ ...s, combatants: { ...s.combatants, P2: { ...s.combatants.P2!, pos: { col: 2, row: 2 } } } }));
+    expect(distance(dolu.yer, { col: 2, row: 2 })).toBe(1);
+    const kapali = kizil((s) => ({ ...s, map: { ...s.map!, tiles: s.map!.tiles.map((r, i) => (i < 6 ? 's'.repeat(6) + r.slice(6) : r)) } }));
+    expect(kapali.uzak).toBe(1);
+  });
+});
+
+describe('Kul\'un sade kararı (summon.basit)', () => {
+  /** 2. turda sıra ilk Kul'da; öteki Kullar kaldırılır, Kul `yer`de. */
+  const tekKul = (yer: Offset, o: Parameters<typeof sahne>[1] = {}, ek: Partial<Combatant> = {}): BattleState => {
+    const s = bitir(bossaDek(bitir(sahne(malek('ak'), { sira: ['P1', 'B', 'P2'], ...o })), 2));
+    const id = currentActorId(s);
+    const combatants = Object.fromEntries(Object.entries(s.combatants).map(([k, c]) => [k, k === id ? { ...c, pos: yer, ...ek } : c.summon ? { ...c, pos: null, summon: { ...c.summon, gone: true } } : c]));
+    return { ...s, combatants };
+  };
+  /** Kul turunu yapay zekâyla oynar: komut türleri ve son yeri. */
+  const oyna = (s0: BattleState) => {
+    let s = s0;
+    const id = currentActorId(s0), turler: string[] = [];
+    for (let i = 0; i < 12; i++) { const cmd = chooseCommand(s); turler.push(cmd.type); if (cmd.type === 'end_turn') break; s = yap(s, cmd).state; }
+    return { turler, yer: s.combatants[id]!.pos!, s };
+  };
+  it('işaret yalnız Kul\'da; Yankı ve öteki çağrılar olağan kararla', () => {
+    expect(kullar(bitir(sahne(malek('ak'), { sira: ['P1', 'B', 'P2'] }))).every((c) => c.summon!.basit === true)).toBe(true);
+    expect(katalogMonsters.filter((m) => m.basitYz).map((m) => m.id)).toEqual(['cekirdek-kulu']);
+  });
+  it('yanındaki düşmana vurur, sonra bitirir', () => {
+    expect(oyna(tekKul(H(15))).turler).toEqual(['monster_attack', 'end_turn']);
+  });
+  it('uzaktakine yürür ve vurur; yetişemezse yürür, Dash yapar, yürür', () => {
+    expect(oyna(tekKul(H(11))).turler).toEqual(['move', 'monster_attack', 'end_turn']);
+    const r = oyna(tekKul(H(2)));
+    expect(r.turler).toEqual(['move', 'dash', 'move', 'end_turn']);
+    expect(distance(r.yer, H(16))).toBe(distance(H(2), H(16)) - 12);
+  });
+  it('duvarı dolaşır (yol mesafesiyle), kuş uçuşu yakın köşede takılmaz', () => {
+    // 13. sütunda 1. satır dışında duvar; Kul duvarın dibinde.
+    let s = tekKul(H(12, 9), { zemin: (c, r) => (c === 13 && r !== 1 ? 's' : '.') });
+    const id = currentActorId(s);
+    let vurdu = false;
+    for (let t = 0; t < 4 && !vurdu; t++) {
+      const r = oyna(s);
+      vurdu = r.turler.includes('monster_attack');
+      s = { ...r.s, combatants: { ...r.s.combatants, [id]: { ...r.s.combatants[id]!, movementUsed: 0, economy: s.combatants[id]!.economy } } };
+    }
+    expect(vurdu).toBe(true);
+  });
+  it('yerdeyse kalkar; lavda durmaz; yakalandıysa olağan karar', () => {
+    expect(oyna(tekKul(H(15), {}, { conditions: ['Prone'] })).turler.slice(0, 2)).toEqual(['stand_up', 'monster_attack']);
+    const lav = oyna(tekKul(H(4), { zemin: (c) => (c >= 9 && c <= 11 ? '~' : '.') }));
+    expect(lav.yer.col).toBeLessThan(9);
+    const tutulan = tekKul(H(10), {}, { conditions: ['Grappled'], grapple: { by: 'P1', dc: 12 } as never });
+    expect(chooseCommand(tutulan).type).not.toBe('move');
   });
 });
 
@@ -329,22 +420,65 @@ describe('Finger of Death', () => {
     return yap(s, { type: 'cast_spell', actorId: 'B', spellName: 'Finger of Death', targetId: 'P1', slotLevel: 7 } as Command, () => 0.3).state;
   };
   const zombi = (s: BattleState) => Object.values(s.combatants).find((c) => c.id === 'P1-zombie');
-  it('kâğıt düşmanın öldürdüğü karakter Zombie olarak onun yanında kalkar; 181\'de kalkmaz', () => {
-    const s = oldur(182, {});
+  it('kâğıt düşmanın öldürdüğü karakter Zombie olarak onun yanında kalkar; 182\'de kalkmaz', () => {
+    const s = oldur(183, {});
     expect(s.combatants.P1!.life).toBe('dead');
     expect(zombi(s)).toMatchObject({ side: 'enemies', monsterId: 'zombie', summon: { by: 'B' } });
-    expect(zombi(oldur(181, {}))).toBeUndefined();
+    expect(zombi(oldur(182, {}))).toBeUndefined();
   });
   it('0 HP\'de ölüm kurtarması atan (ölmemiş) karakter kalkmaz', () => {
-    const s = oldur(182, { maxHp: 9000 });
+    const s = oldur(183, { maxHp: 9000 });
     expect(s.combatants.P1!.hp).toBe(0);
     expect(s.combatants.P1!.life).toBe('dying');
     expect(zombi(s)).toBeUndefined();
   });
   it('tür yazılı canavar eskisi gibi: Humanoid kalkar, Beast kalkmaz (iki sürümde)', () => {
-    for (const v of [181, 182]) {
+    for (const v of [182, 183]) {
       expect(!!zombi(oldur(v, { creatureType: 'humanoid', monsterId: 'bandit' })), `humanoid ${v}`).toBe(true);
       expect(!!zombi(oldur(v, { creatureType: 'beast', monsterId: 'wolf' })), `beast ${v}`).toBe(false);
     }
+  });
+});
+
+describe('Teslim oldu (TESLIM) Kulların sırasında', () => {
+  /** 1. tur dalgası belirmiş, 2. turda sıra ilk Kul'da (Kullar bossun hemen ardında). */
+  const kulSirasi = (ekFoe = false): BattleState => {
+    const parti: Array<[Combatant, Offset]> = [[kisi('P1'), H(16)], [kisi('P2'), H(17, 9)], ...(ekFoe ? [[kisi('F', { side: 'enemies', ownerId: undefined as never }), H(12, 3)] as [Combatant, Offset]] : [])];
+    const s0 = sahne(malek('ak'), { sira: ['P1', 'B', 'P2', ...(ekFoe ? ['F'] : [])], parti });
+    const s = bitir(bossaDek(bitir(s0), 2));
+    expect(s.combatants[currentActorId(s)]!.summon?.by).toBe('B');
+    return s;
+  };
+
+  const teslim = (s: BattleState, id = 'B') => execute(s, { type: 'surrender', ids: [id] }, GM, () => 0.5);
+  const teslimEt = (s: BattleState) => { const r = teslim(s); if (!r.ok) throw new Error(r.error); return r; };
+
+  it('Malek son düşmansa: Kullar kaybolur, savaş partinin zaferiyle hemen biter', () => {
+    const s = kulSirasi();
+    const r = teslimEt(bitir(s));
+    expect(kullar(r.state)).toHaveLength(0);
+    expect(r.events.filter((e) => e.type === 'summon_vanished').map((e) => (e as { reason: string }).reason)).toEqual(['owner', 'owner', 'owner', 'owner']);
+    expect([r.state.status, r.state.winner]).toEqual(['finished', 'party']);
+  });
+
+  it('başka düşman varsa: Kullar kaybolur, sıra kaybolan Kul\'da kalmaz, yeni dalga gelmez', () => {
+    const r = teslimEt(kulSirasi(true));
+    expect([kullar(r.state).length, r.state.status]).toEqual([0, 'active']);
+    expect(currentActorId(r.state)).toBe('P2');
+    let s = r.state;
+    for (let i = 0; i < 12; i++) { expect(s.combatants[currentActorId(s)]!.pos).not.toBeNull(); s = bitir(s); }
+    expect(s.round).toBeGreaterThan(5);
+    expect([kullar(s).length, cagriSayaclari(s)]).toEqual([0, []]);
+  });
+
+  it('bayıltılan Malek düşmüş sayılır: Kullar kaybolur, geri sayım durur', () => {
+    const s0 = kulSirasi(true);
+    const s = yap({ ...s0, combatants: { ...s0.combatants, B: { ...s0.combatants.B!, hp: 1, knockedOut: true, conditions: ['Unconscious'] } } }, { type: 'end_turn', actorId: currentActorId(s0) }).state;
+    expect([kullar(s).length, cagriSayaclari(s), s.status]).toEqual([0, [], 'active']);
+  });
+
+  it('Kul tek başına teslim olmaz', () => {
+    const s = kulSirasi();
+    expect(teslim(s, currentActorId(s))).toMatchObject({ ok: false, error: expect.stringContaining('Çağrılan yaratık') });
   });
 });

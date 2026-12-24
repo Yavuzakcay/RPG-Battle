@@ -12,6 +12,7 @@ import { mountSkipsTurn } from './binekMb2';
 import { mindJumperOf, zihinHitTarget } from './zihinCore';
 import { tarafKilidiOn } from './tarafKilidiSurum';
 import { ozgurUyeOn } from './s177Surum';
+import { teslimOldu } from './teslimSurum';
 import { homeSide, yonetenEtki } from './allegiance';
 import type { BattleEvent, BattleState, Combatant, CommandContext } from './types';
 
@@ -51,7 +52,7 @@ export function nextActor(state: BattleState): { id: string; round: number; refl
   const at = state.reflexResume ?? state.turnIndex;
   for (let i = 0; i <= at && i < state.order.length; i++) {
     const t = state.combatants[state.order[i] as string];
-    if (!t || !globalRule(state, 'featuresK19') || !t.traits?.includes('thiefs-reflexes') || t.hp <= 0 || state.reflexDone?.includes(t.id)) continue;
+    if (!t || !globalRule(state, 'featuresK19') || !t.traits?.includes('thiefs-reflexes') || t.hp <= 0 || teslimOldu(t) || state.reflexDone?.includes(t.id)) continue;
     if (t.initiative - 10 >= nextInit) {
       const resume = plain.round > 1 ? state.order.length - 1 : state.order.indexOf(plain.id) - 1;
       return { id: t.id, round: 1, reflex: resume };
@@ -89,7 +90,7 @@ function nextActorPlain(state: BattleState): { id: string; round: number } {
     const c = id ? state.combatants[id] : undefined;
     // CILA: sahibinin bonus eylemiyle taşınan çağrının (Flaming Sphere, ruh sürüsü) kendi turu yok.
     // Kuyruk MB2 (74+): kontrollü binek (ya da bu turdaki sırası binicinin turunda kullanılmış binek) kendi turunu almaz.
-    // Görev MALEK-CAGIRMA (182+): boss profilinin çağırdığı yaratık belirdiği tur oynamaz.
+    // Görev MALEK-CAGIRMA (183+): boss profilinin çağırdığı yaratık belirdiği tur oynamaz.
     if (id && c && !c.summon?.ownerBonus && c.summon?.bekle !== round && !c.offFloor && (c.hp > 0 || c.regenPending || c.life === 'dying') && !mountSkipsTurn(state, c, round)) return { id, round };
   }
   return { id: currentActorId(state), round };

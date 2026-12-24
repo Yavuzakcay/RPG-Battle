@@ -1,0 +1,91 @@
+/**
+ * Görev AKIN: zafer ödülleri ve koşu sonu eşyası. Havuz var olan eşya verisinden: Dungeondex'te "Savaşta çalışır" etiketli
+ * (`itemTone` ok), partide en az bir canlı üyenin kullanabileceği eşyalar; "Kısmen çalışır" ve savaş dışı olan girmez. Sayılar ve
+ * dışarıda bırakılanlar `data/akin.json`. Saf; zar `rng` ile.
+ */
+import data from '../../data/akin.json';
+import { armor, items, type Item } from '../data';
+import { seededRng, type Rng } from '../rules/dice';
+import { bindableItem, eligibleWeaponsOf } from '../rules/itemBinding';
+import { ITEM_TIERS, itemKind, itemTier, type ItemTier } from '../rules/itemCategory';
+import { itemHasMechanic, itemTone } from '../rules/itemWorks';
+import { isStone } from '../rules/sockets';
+import { attunementCount, bareScores, classLockMet, deriveStats, maxAttuned, requirementMet, type CharacterSheet } from '../rules/stats';
+import type { JourneyMember, JourneyPrize, JourneyState } from '../journey/types';
+
+const HARIC = new Set<string>(data.haricEsya.idler);
+const SADE_ZIRH = new RegExp(data.haricEsya.zirhKalibi);
+const SEVIYE = data.esya as Record<ItemTier, number>;
+/** Katalog zırhının giyildiği tür (`KatalogEsya.yuva`). */
+const YUVA_TUR: Record<string, string> = { 'ağır': 'heavy', orta: 'medium', hafif: 'light', 'zırhsız': 'none' };
+
+/** Tek kullanımlık mı: savaşta bitince kopyanın çantasından düşer (iksir, yağ, bomba; yüklü ya da her savaş dolan eşya değil). */
+export const tekKullanimlik = (it: Item): boolean => !!it.use && (it.katalog?.tur === 'tuketilebilir' || !!it.srd?.startsWith('gear:') || new RegExp(data.tukenenKalibi).test(it.name));
+
+/** Ödül havuzu: çalışan, tek kullanımlık olmayan, tek parça ve satılabilir büyülü eşyalar (kim kullanır bakılmadan). */
+let havuz: Item[] | null = null;
+export function odulHavuzu(): Item[] {
+  havuz ??= items.filter((it) => {
+    if (itemTone(it) !== 'ok' || !itemHasMechanic(it) || HARIC.has(it.id)) return false;
+    const kind = itemKind(it);
+    if (kind === 'tuketilebilir' || kind === 'arac' || isStone(it.id) || it.muhur || it.cerceve) return false;
+    if (it.katalog) return kind !== 'sihirli' && it.katalog.fiyatGp !== null && (!it.katalog.uyumKosulu || !!it.uyumSinif);
+    return kind === 'zirh' ? SADE_ZIRH.test(it.name) : kind === 'silah' ? bindableItem(it.name) : true;
+  });
+  return havuz;
+}
+
+/** Karakter bu eşyayı alınca işler mi: yok, uyum hakkı, sınıf kilidi, giyme şartı, uygun silah / zırh / kalkan, büyücülük. */
+export function esyaUygun(sheet: CharacterSheet, it: Item): boolean {
+  if (sheet.itemNames.includes(it.name) || !classLockMet(it, sheet)) return false;
+  if (it.attunement && attunementCount([...sheet.itemNames, it.name]) > maxAttuned(sheet)) return false;
+  if (it.aile && sheet.itemNames.some((n) => items.find((i) => i.name === n)?.aile)) return false;
+  if (it.requires && !requirementMet(it, bareScores(sheet))) return false;
+  if (bindableItem(it.name) && eligibleWeaponsOf(sheet, it.name).length === 0) return false;
+  const kind = itemKind(it);
+  if (kind === 'kalkan' && !sheet.shield) return false;
+  if (kind === 'zirh') {
+    const giyilen = armor.find((a) => a.name === sheet.armorName)?.type ?? 'none';
+    const tur = it.katalog ? YUVA_TUR[it.katalog.yuva] : undefined;
+    if (it.katalog ? tur !== giyilen : giyilen === 'none') return false;
+  }
+  if (it.spells?.length || it.bonus?.spell || it.bonus?.spellAttack || it.bonus?.spellDc) return deriveStats(sheet).spellSaveDc !== null;
+  return true;
+}
+
+const canli = (party: readonly JourneyMember[]) => party.filter((m) => !m.status.dead);
+/** Eşyayı alabilecek canlı üyeler. */
+export const alabilenler = (party: readonly JourneyMember[], it: Item): JourneyMember[] => canli(party).filter((m) => esyaUygun(m.sheet, it));
+/** İksiri taşıyabilecek canlı üyeler (aynı iksirden bir üyede bir adet). */
+export const iksirAlabilenler = (party: readonly JourneyMember[], ad: string): JourneyMember[] => canli(party).filter((m) => !m.sheet.itemNames.includes(ad));
+
+const sec = <T>(list: readonly T[], rng: Rng): T | undefined => list[Math.min(list.length - 1, Math.floor(rng() * list.length))];
+function agirlikli<T extends { agirlik: number }>(list: readonly T[], rng: Rng): T | undefined {
+  let left = rng() * list.reduce((n, x) => n + x.agirlik, 0);
+  return list.find((x) => (left -= x.agirlik) < 0) ?? list[list.length - 1];
+}
+
+function esyaSec(party: readonly JourneyMember[], level: number, verilen: readonly string[], rng: Rng): JourneyPrize | null {
+  const acik = ITEM_TIERS.filter((k) => level >= (SEVIYE[k] ?? 99));
+  const ust = acik.slice(-2);
+  const uyan = odulHavuzu().filter((it) => ust.includes(itemTier(it)) && !verilen.includes(it.id) && alabilenler(party, it).length > 0);
+  // En üst nadirlik daha seyrek (aynı seçim zarı: önce kademe, sonra eşya).
+  const kademe = rng() < data.ustNadirlikOrani ? ust[ust.length - 1] : ust[0];
+  const list = uyan.filter((it) => itemTier(it) === kademe);
+  const it = sec(list.length ? list : uyan, rng);
+  return it ? { tur: 'esya', id: it.id, ad: it.name } : null;
+}
+
+function iksirSec(party: readonly JourneyMember[], level: number, rng: Rng, haric?: string): JourneyPrize | null {
+  const x = agirlikli(data.iksirler.filter((p) => level >= p.enAz && level <= p.enCok && p.id !== haric && iksirAlabilenler(party, p.ad).length > 0), rng);
+  return x ? { tur: 'iksir', id: x.id, ad: x.ad } : null;
+}
+
+/** Zaferden sonra sunulan üç ödül: eşya, iksir (partide ölü varsa onun yerine Diriltme) ve ek kısa dinlenme. */
+export function akinOdulleri(j: JourneyState, party: readonly JourneyMember[]): JourneyPrize[] {
+  const rng = seededRng((j.seed ^ ((j.stop + 1) * 0x9e3779b1)) >>> 0);
+  const olu = party.some((m) => m.status.dead);
+  const iksir = iksirSec(party, j.level, rng);
+  const esya = esyaSec(party, j.level, j.items ?? [], rng) ?? (olu ? iksir : iksirSec(party, j.level, rng, iksir && 'id' in iksir ? iksir.id : undefined));
+  return [esya, olu ? { tur: 'diriltme' } as const : iksir, { tur: 'kisa' } as const].filter((x): x is JourneyPrize => !!x);
+}

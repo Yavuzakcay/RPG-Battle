@@ -112,7 +112,8 @@
    "cogul": {
     "tr": "Kullar",
     "en": "Thralls"
-   }
+   },
+   "basitYz": true
   },
   {
    "id": "cekirdek-yankisi",

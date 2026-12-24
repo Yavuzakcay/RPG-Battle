@@ -58,6 +58,7 @@ describe('dönüşüm', () => {
     const liste = [[1, 1], [21, 11], [8, 4], [9, 4]];
     expect(d.tasi(kayit('alan', liste)).v2).toEqual(liste);
     expect(d.tasi(kayit('nokta', [4, 2])).v2).toEqual([4, 2]);
+    expect(d.tasi(kayit('nokta', [[4, 2, 'kizil'], [6, 3]])).v2).toEqual([[4, 2, 'kizil'], [6, 3]]);
     expect(d.tasi(kayit('alan', ['26,5', '0,0'].slice(1), { taban: 0 })).v2).toEqual(['0,0']);
     expect(d.tasi(kayit('kutu', [2, 4, 5, 6], { taban: 0 })).v2).toEqual([2, 4, 5, 6]);
     expect(d.tasi(kayit('sutunAralik', [3, 7])).v2).toEqual([3, 7]);

@@ -33,8 +33,8 @@ savaşçının kopyasını taşır, replay veri dosyasından bağımsızdır.
 | `fazlar` | `FazBlock[]` (1–3) | Görev BOSS-ATOLYESI (kural sürümü 124+): sıralı faz geçişleri (toplam en çok 4 faz); verilirse `faz2`'nin yerine. Ayrıntı aşağıda "BOSS-ATOLYESI" | `bossFazlar.ts` `bossGuardsOf` → `Combatant.fazlar` → `faz2.ts` |
 | `buyusuzSilah` | `bagisik` \| `direnc` | Görev BOSS-ATOLYESI (124+): büyüsüz silah/doğal saldırının B/P/S hasarına bağışıklık ya da direnç | `Combatant.buyusuzSilah` → `bossSavunma.ts` |
 | `buyuSeviyeBagisik` | 0–9 | Görev BOSS-ATOLYESI (124+): karşı taraftan N. seviye ve altında yapılan büyülere bağışıklık (0 = yalnız cantrip) | `Combatant.buyuSeviyeBagisik` → `bossSavunma.ts` |
-| `cagirma` | `[{ birim, gorunum?, sayi, ilkTur + aralik \| faz, ustSinir?, yer?, can?, hasarCarpani? }]` | Görev MALEK-CAGIRMA (182+): eylemsiz yaratık çağırma; aşağıda | `Combatant.bossProfil.cagirma` → `cagirma.ts` |
-| `suzulme` | `{ ft: 5, ucusFt?: 10–60 }` | Görev MALEK-CAGIRMA (182+): savaş boyunca süzülme; `ucusFt`: yalnız kendi turunda uçuş; aşağıda | süren etki `boss:suzulme`, işaret `hover` → `suzulmeCore.ts`, `suzulme.ts` |
+| `cagirma` | `[{ birim, gorunum?, sayi, ilkTur + aralik \| faz, ustSinir?, yer?, can?, hasarCarpani? }]` | Görev MALEK-CAGIRMA (183+): eylemsiz yaratık çağırma; aşağıda | `Combatant.bossProfil.cagirma` → `cagirma.ts` |
+| `suzulme` | `{ ft: 5, ucusFt?: 10–60 }` | Görev MALEK-CAGIRMA (183+): savaş boyunca süzülme; `ucusFt`: yalnız kendi turunda uçuş; aşağıda | süren etki `boss:suzulme`, işaret `hover` → `suzulmeCore.ts`, `suzulme.ts` |
 
 `efsanevi` içindeki `strike` eylemi kâğıtta saldırı adı **vermeden** yazılır: en iyi yakın dövüş silahıyla vurur
 (`attack` adı canavar saldırısı arar; kâğıtta bulunmaz).
@@ -125,9 +125,9 @@ yarı. Aynı türdeki ek zarlar da (Sneak Attack, Rage, saldırı eki). Büyül�
 bonusu ya da Radiant veren güçlendirme (Magic Weapon, Sacred Weapon…); paket büyülü vuruşu; canavar saldırısında `buyulu: true`.
 Saldırı olmayan hasar (düşme, çarpma, yüzey, alan) etkilenmez.
 
-### `cagirma` (Görev MALEK-CAGIRMA, kural sürümü 182+)
+### `cagirma` (Görev MALEK-CAGIRMA, kural sürümü 183+)
 
-181 ve altında alan savaşçıya hiç yazılmaz. Boss ya da birim adına özel kod yok.
+182 ve altında alan savaşçıya hiç yazılmaz. Boss ya da birim adına özel kod yok.
 
 | Alan | Değer | Anlamı |
 |---|---|---|
@@ -137,15 +137,16 @@ Saldırı olmayan hasar (düşme, çarpma, yüzey, alan) etkilenmez.
 | `ilkTur`, `aralik` | 1–20 | Dalga: çağıranın kendi turunun başında (1 ve 4 → 1, 5, 9, 13…) |
 | `faz` | 2–4 | Dalga yerine: o faza geçtiği anda bir kez |
 | `ustSinir` | 1–16 | Aynı anda sahada en çok; aşan kısım gelmez |
-| `yer` | `harita` (varsayılan) \| `yakin` | Haritanın belirme noktaları (`belirme`), yoksa çağıranın en yakın boş yeri; `yakin`: hep çağıranın yanı |
+| `yer` | `harita` (varsayılan) \| `yakin` | Haritanın belirme noktaları (`belirme`), yoksa çağıranın en yakın boş yeri; `yakin`: çağıranın yanı; haritada birimin kendi görünümünün noktası varsa orası |
 | `can`, `hasarCarpani` | 10–40, 0,25–2 | Ayar düğmeleri; kademe tablosu yazar (`kulCan`, `kulHasarCarpani`) |
 
 - Çağrılan sıradaki ayrı savaşçıdır, çağıranın hemen ardından oynar, belirdiği tur oynamaz (`summon.bekle`), tarafı ayakta tutmaz, çağıran düşünce kaybolur.
+- Birim kaydında `basitYz: true` (Kul): yapay zekâsı sade, en yakın düşmana yürür, vurur (yetişemezse Dash); karar süresi için. Yankı olağan kararla oynar.
 - Çağıran o anda Incapacitated ya da haritada değilse dalga atlanır, ertelenmez. Yer yetmezse sığan kadarı gelir.
-- Harita JSON'unda isteğe bağlı `belirme`: `[[sütun, satır], …]` (1 tabanlı, durulabilir zemin). Nokta doluysa en çok 10 ft yakını kullanılır. Şu an hiçbir haritada yok; MALEK-HARITA-V2 haritaları yazacak.
+- Harita JSON'unda isteğe bağlı `belirme`: `[[sütun, satır], …]` (1 tabanlı, durulabilir zemin); isteğe bağlı üçüncü öğe görünüm: `[12, 5, "kizil"]` yalnız o görünümün yuvası (Kızıl Kul ve Kızıl Yankı), görünümsüz nokta `yer: harita` satırlarının hepsinin. Yankı (`yer: yakin`) çekilen rengin noktası varsa orada, yoksa ya da yuva doluysa çağıranın yanında belirir. Nokta doluysa en çok 10 ft yakını kullanılır. Şu an hiçbir haritada yok; MALEK-HARITA-V2 haritaları yazacak.
 - Arayüz: boss kartında geri sayım, bir tur kala uyarı ve belirme yerleri (`cagriSayaclari`).
 
-### `suzulme` (Görev MALEK-CAGIRMA, kural sürümü 182+)
+### `suzulme` (Görev MALEK-CAGIRMA, kural sürümü 183+)
 
 - Var olan süzülme (Kuyruk U1a, `flight.ts` `hovers`): yürüme hızında, en çok 5 ft. Uçurum, yarık, çukur üstünden geçer; zorlu arazi, buz, tuzak işlemez. Lav, asit ve alanlar eskisi gibi işler. Yakın dövüşle vurulur, yüksek zemin almaz ve vermez.
 - `hover` işareti: Incapacitated, Prone ya da hız 0 iken düşmez.
