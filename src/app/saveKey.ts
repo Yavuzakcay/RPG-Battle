@@ -6,7 +6,7 @@ export const SAVE_KEY = 'rpg-battle-save';
  * denetleyebilsin diye burada (ana parça); `battleSave.ts` yeniden dışa aktarır. Yüklenebilen liste 3'ten güncel sürüme
  * kesintisiz olmalı (`src/app/kayitSurumleri.test.ts` denetler).
  */
-export const SAVE_VERSION = 44;
+export const SAVE_VERSION = 45;
 export const LOADABLE_VERSIONS: readonly number[] = Array.from({ length: SAVE_VERSION - 2 }, (_, i) => i + 3);
 
 type Store = Pick<Storage, 'getItem'>;
