@@ -1201,6 +1201,10 @@ body:has(.home-screen) .menu-bg-shade { display: none; }
 .home2 .home-card-text { display: grid; gap: 2px; }
 .home2 .home-card strong { font-size: 18px; }
 .home2 .home-card-text > span { color: var(--g-mute); font-size: 13.5px; line-height: 1.35; }
+/* Görev ILK-SAVAS: ilk açılış kartı ve kapatma düğmesi. */
+.home2 .home-ilk { position: relative; display: grid; }
+.home2 .home-card.ilk { border-color: var(--acc); padding-right: 56px; }
+.home2 .home-ilk-kapat { position: absolute; top: 50%; right: 6px; transform: translateY(-50%); min-width: 44px; min-height: 44px; padding: 0; }
 .home2 .home-card.resume { background: var(--acc); border-color: var(--acc); color: #1b130b; }
 .home2 .home-card.resume .home-card-text > span { color: #3a250f; }
 .home2 .home-icon { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 12px; background: rgba(0, 0, 0, 0.18); }

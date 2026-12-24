@@ -33,6 +33,7 @@ const tr = {
     gmDesc: 'Haritayı ve düşmanları seç, savaşı kur ve yönet',
     roomCreate: 'Oda kur', roomCreateDesc: 'Giriş yok: Game Master olarak tek cihazda hemen savaş kur ya da kalıcı masa hazırla', roomJoin: 'Odaya katıl', roomJoinDesc: 'Kayıtlı bir odayı aç ve karakterini seç',
     resume: 'Kayıtlı savaşa devam et', status: 'Durum', settings: 'Ayarlar',
+    ilkSavas: 'İlk savaşını yap', ilkSavasDesc: 'Yaklaşık 3 dakika: hazır bir kahramanla yürü, saldır, büyü yap', ilkSavasKapat: 'Kartı gizle (Ayarlar\'dan yine açılır)',
     saveProblem: 'Kayıtlı savaş açılamıyor',
     saveNewer: (v: number, max: number) => `Kayıt daha yeni bir oyun sürümüyle yazılmış (kayıt sürümü ${v}, bu sayfa en çok ${max} açar). Sayfayı yenile ya da uygulamayı güncelle; açılmazsa kaydı sil.`,
     saveOld: (v: number) => `Kayıt artık açılmayan eski bir sürümde (kayıt sürümü ${v}).`,
