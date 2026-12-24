@@ -9,6 +9,7 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Renk:** Mor'un gözleri ve kum saati korunan bölge (özgün renk, opak). Diğer beşinde macentaya kaçan iç pikseller nötrlendi. Ak'ın sağ ayağının arkasındaki gri çizgi silindi.
 - **Küçük kopya yok:** depoda küçük kopya yalnız karakter jetonlarında var (`thumbOf`, `public/characters/kucuk/`); canavar ve boss jetonları her boyda asıl dosyayı kullanır. Var olan düzene uyuldu.
 - **Bağlı değil:** `bagli: false`, galerinin "Bağlanmamış" sekmesinde (16 → 22). Stat bloğu ve çağırma MALEK-CAGIRMA'da; bağlanınca kayıtta `bagli: true` yapılır, yeniden kesim bunu korur.
+
 ## MALEK-KADEME-AYAR: dinlenmesiz zincirin 4–6. kademesi (2026-12-24; yalnız veri, kural sürümü 181 aynı)
 
 - **İstek (kullanıcı):** 4–6. kademe %50 / 40 / 30; bir ayar turu, tutmayan yazılır; Kara ve 1–3. kademe bozulmaz.
