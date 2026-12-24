@@ -2,6 +2,25 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## SAGLAMLIK PR-2: kayıt güvenliği (2026-12-24; kural, kayıt ve oda protokolü sürümü aynı)
+
+- **Neden:** tek bozuk karakter bütün ekranı çökertiyordu (eski derlemede denendi: "Bir şeyler ters gitti"), okunamayan listenin üstüne boş liste yazılıyordu, depo dolunca kayıt sessizce kayboluyordu, savaş yalnız tur bitince yazıldığı için telefonda arkaya alınan sayfa turun ortasını kaybediyordu.
+- **Okuma:** karakter, oda, kampanya ve kayıtlı canavarlar öğe öğe okunur. Okunamayan öğe silinmez: ham hâliyle `rpg-battle-bozuk-…` anahtarına taşınır, adıyla bir kez bildirilir, Ayarlar ▸ Genel'de durur ("Yeniden dene", iki dokunuşla "Sil"). Akın, keşif, zar, not defteri, yolculuk ve Serüven kayıtlarında da aynı. Kampanyadan ya da odadan düşen parça (not, karakter kopyası) varsa eski hâli de ayrılır.
+- **Üstüne yazma yasağı:** bütünü okunamayan ve yer olmadığı için ayrılamayan kaydın anahtarı kilitlenir; yeni hâl bellekte kalır ve "yazılamadı" diye bildirilir.
+- **Okunur sayılma ölçütü:** yalnız ekranın açılması için gereken alanlar (kimlik, ad, sınıf, yetenek puanları, eşya listesi). Beceri listesi olmayan çok eski karakter boş listeyle okunur.
+- **Savaş kaydı:** her sıra değişiminden 400 ms sonra, savaş başında ve sonunda, sayfa gizlenince ve kapanınca. Akın'ın savaşı ve çevrimiçi odanın host'u dahil. Değişmeyen hâl yeniden yazılmaz: boşta duran sekme başka sekmenin yeni savaşını ezmez.
+- **Yazılamayan kaydın üstüne kurulan değişiklik:** depo doluyken oda, kampanya, not, keşif ve zar kayıtları bellekteki son hâlden okunur; art arda yapılan değişiklikler birbirini düşürmez. Kayıtlı canavarda okunmaz: atölye "kaydedilmedi" diye kendisi söyler.
+- **Yazılamayan kayıt:** ekranın üstünde uyarı, "Yedek al" ve "Yeniden dene". Yedek dosyası depodaki eskiyi değil bellekteki son hâli içerir. Kapatılınca başka bir kayıt da yazılamayana dek yeniden çıkmaz.
+- **Yedek:** bütün `rpg-battle-…` kayıtları ve canavar görselleri tek JSON dosyasında, yalnız cihaza iner. Dönüşte önce gelecek ve şu anki sayılar gösterilir, onaysız bir şey yazılmaz. Birleştirme yok, dosya bu cihazdaki kayıtların yerine geçer. Sığmazsa eski hâle dönülür. Bu cihazın okunamayan kayıtları silinmez.
+- **Yedeğe girmeyenler:** geçici dönüş kaydı, hata günlüğü ve oda sunucusunun adresi (yedek dosyası odayı başka sunucuya yönlendiremesin). **⚠ Cihaz kimliği ve oda anahtarı dosyada var**: başka cihazda aynı oyuncu olarak sürebilmek için. Ayarlar'da "kimseyle paylaşma" yazar.
+- **Açık oda varken** yedekten dönülmez (oda kapanırken kendi kaydını yenisinin üstüne yazardı); önce oda kapatılır.
+- **Birden çok sekme:** karakter listesi alan alan birleşir. Aynı alanı iki sekme de değiştirdiyse son yazan kazanır. Bir sekmede silinen, ötekinde değişen karakter kalır.
+- **Kalıcı depo:** ilk karakter kaydında `navigator.storage.persist()` bir kez istenir (Firefox kullanıcıya sorar).
+- **⚠ APK:** WebView dosya indirmeyi kendiliğinden desteklemeyebilir; "Yedek al" APK kabuğunda denenmedi.
+- **Dışarıda kalan:** görünüm ayarları (tema, zar animasyonu…) yazılamazsa bildirilmez, yalnız o oturumda geçerli olur.
+- **Ana parça:** sınır büyütülmedi; hedef, kapı, sakatlık, çağrı ve alan metinleri tembel parçaya taşındı.
+- **Doğrulama:** typecheck; ilgili 68 test dosyasında 875 test; build, ana parça 494,79 kB / 500; aktarıcının tür denetimi ve kuru paketi; check:harita 166/166, #259 birleşince gelen 7 Malek haritası ayrıca 7/7; derlenmiş oyunla sekiz sahne Chromium 159, Firefox 162 ve WebKitGTK 2.52.6'da (`node scripts/kayit-guven-e2e.mjs`). Gizlenince kayıt, Akın, oda ve bozuk karakter sahneleri PR öncesi derlemede kırmızı. check:ses atlandı (ilgisiz). #259 birleştikten sonra 875 testin yalnız kritik altı dosyası yinelendi. Gerçek telefonda denenmedi. Tam `npm test` çalıştırılmadı.
+- **PR-1'den kalan:** ikinci deneme yayınında (#257) 108 eski parça taşındı, hiçbiri düşmedi; toplam 13 838 dosya. İlk yayında 0'dı, beklenen buydu.
 ## MALEK-HARITA-V2: Malek'in yedi hâline yedi harita ve bir sahne görseli (2026-12-24; yalnız harita ve arayüz, kural sürümü ve kayıt sürümü değişmedi)
 
 - **Yeni bölge "Kara Malek Krateri"** (`harita/malek/`): Neon Arena (Azurit), Savaş Dökümhanesi (Kızıl), Yaşayan Laboratuvar (Yeşim), Şimşek Santrali (Altın), Ayaz Ocağı (Ak), Saat Kulesi (Mor), Çekirdek Taht (Kara). 35×18, 3 ft. Harita kimliği kâğıt kimliğiyle aynı (`malek-<hâl>`); çakışma çıkmadı, `-harita` eki gerekmedi.
