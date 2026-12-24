@@ -6,16 +6,17 @@
 import { useEffect, useRef, useState } from 'react';
 import { getLang, t } from '../../i18n';
 import type { Oda } from '../../oda/model';
-import { cihazSirri, cihazSirriYaz, kampanyaGuncelle, kampanyaKaydet, kampanyaOku, kampanyaSil } from '../../oda/kampanyaStore';
+import { cihazSirri, cihazSirriYaz, kampanyaGuncelle, kampanyaKaydet, kampanyaOku, odaDefteri } from '../../oda/kampanyaStore';
 import { cihazKimligi, kurtarmaCoz, kurtarmaKodu } from '../../room/masa/cihaz';
 import {
-  acikOturum, kampanyaAdlandir, kampanyaDosyasi, kampanyaDosyasiOku, oyuncuEngelle, oyuncuSil, yeniKampanya, type Kampanya, type Oturum,
+  acikOturum, kampanyaAdlandir, kampanyaDosyasi, kampanyaDosyasiOku, kampanyaUyelikleri, oyuncuEngelle, oyuncuSil, yeniKampanya, type Kampanya, type Oturum,
 } from '../../room/masa/kampanya';
+import { uyelikBirlestir } from '../../room/masa/uyelik';
 import { oturumOzetVerisi, type OturumOzetVerisi } from '../../room/masa/notlar';
 import { anahtarUret, guvenliRng } from '../../room/code';
 import { downloadBlob } from '../sheet/io';
 import { maps } from '../../map/maps';
-import { aktifHost, hostAbone, hostKampanyaYenile, oturumuBitir, yeniOturum } from '../odaCanli';
+import { aktifHost, hostAbone, hostKampanyaYenile, kampanyaBitir, oturumuBitir, yeniOturum } from '../odaCanli';
 
 const tarih = (iso: string | undefined): string => {
   const d = iso ? new Date(iso) : null;
@@ -85,9 +86,11 @@ export function KampanyaPaneli(props: { room: Oda; onChange: (fn: (o: Oda) => Od
     setK(yeni);
     hostKampanyaYenile(room.id, yeni);
   };
-  const bagla = (yeni: Kampanya) => {
+  const bagla = (gelen: Kampanya) => {
+    // HIZALANMA-DUZENLE: odanın üyelikleri ve atılanlar yeni kampanyaya geçer (dosyadaki eski defter şimdikini ezmez).
+    const yeni = kampanyaUyelikleri(gelen, uyelikBirlestir(gelen.uyelikler, kampanyaOku(gelen.id)?.uyelikler, odaDefteri(room), aktifHost(room.id)?.uyelikler()), simdi());
     kampanyaKaydet(yeni);
-    props.onChange((o) => ({ ...o, kampanyaId: yeni.id }));
+    props.onChange((o) => { const { uyelikler: _u, ...r } = o; return { ...r, kampanyaId: yeni.id }; });
     setK(yeni);
     setAd(yeni.ad);
     hostKampanyaYenile(room.id, yeni);
@@ -102,10 +105,9 @@ export function KampanyaPaneli(props: { room: Oda; onChange: (fn: (o: Oda) => Od
   };
   const sil = () => {
     if (!k || !window.confirm(K.removeConfirm)) return;
-    kampanyaSil(k.id);
-    props.onChange((o) => { const { kampanyaId: _k, ...r } = o; return r; });
+    const uyelikler = kampanyaBitir(room);
+    props.onChange((o) => { const { kampanyaId: _k, ...r } = o; return { ...r, uyelikler }; });
     setK(null);
-    hostKampanyaYenile(room.id, null);
   };
   const engelle = (oyuncuId: string, engel: boolean) => {
     degistir((x) => oyuncuEngelle(x, oyuncuId, engel, simdi()));
@@ -164,7 +166,7 @@ export function KampanyaPaneli(props: { room: Oda; onChange: (fn: (o: Oda) => Od
       <div className="set-btns">
         <button type="button" className="ghost" data-testid="kampanya-disa" onClick={() => downloadBlob(new Blob([kampanyaDosyasi(k)], { type: 'application/json' }), `kampanya-${k.ad.replace(/[^\p{L}\p{N}]+/gu, '-')}.json`)}>{K.exportBtn}</button>
         <button type="button" className="ghost" onClick={() => dosya.current?.click()}>{K.importBtn}</button>
-        <button type="button" className="ghost" onClick={sil}>{K.remove}</button>
+        <button type="button" className="ghost" data-testid="kampanya-bitir" onClick={sil}>{K.remove}</button>
       </div>
       {dosyaGirdisi}
       {bilgi && <p className="mute" role="status">{bilgi}</p>}

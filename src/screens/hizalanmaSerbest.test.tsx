@@ -53,12 +53,12 @@ describe('HIZALANMA-SERBEST oluşturucu', () => {
       expect(r).toContain(text);
     }
   });
-  it('kayıtlı karakter: kaydırıcı yok; eski ±66 ve kaydırılmış başlangıç aynen', () => {
+  it('kayıtlı karakter (HIZALANMA-DUZENLE: odasızken kaydırıcılı): eski ±66 ve kaydırılmış başlangıç aynen', () => {
     const p = pointOf(equalAxes(66, -66)), s = pickSquare(suggestedStart(startValue(startContributions(fresh().sheet))), 'pos', 'neg');
     const moved = withAxis(s, 'cesaret', ALIGN.eksen);
     for (const a of [{ ...newAlignmentAt('pos', 'neg'), ...p, baslangic: p } as Alignment, moved]) {
       const h = draw({ ...fresh(), hizalanma: a });
-      expect(values(h)).toEqual([]);
+      expect(values(h)).toHaveLength(12);
       expect(h).toContain(`${t().view.hizalanma.law} ${a.duzen}<`);
       expect(h).toContain(`${t().view.hizalanma.good} ${a.iyilik}<`);
     }

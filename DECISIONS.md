@@ -2,6 +2,24 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## HIZALANMA-DUZENLE: Alignment kilidi oda üyeliğine bağlı (2026-12-24; oda protokolü 7 → 8, kural ve kayıt sürümü değişmedi)
+
+- **Kilit bağlantıya değil üyeliğe bağlı** (kullanıcı kararı): karakter odaya gönderilince üye olur, oyuncu Alignment'ı değiştiremez. Bağlantıyı kesmek, uygulamayı kapatmak, "Geri al", odanın kapanması kilidi
+  açmaz. "Odadan ayrıl" düğmesi üyelikten çıkarmadığı için adı "Bağlantıyı kes" oldu.
+- **Yalnız Game Master açar:** üye satırında ve odada olmayan üyeler listesinde (oda kapalıyken de) onaylı "Odadan at". Planda oda kapanması da kilidi açıyordu; kullanıcı kaldırdı. Aktarıcı kapanan odaları hatırlamaz.
+- **Kopuk oyuncu** atıldığını o odaya sonraki bağlantısında öğrenir. Liste kampanya kaydında, kampanyasız odada oda kaydında durur; oda yeniden açılınca da geçerli. Oyuncu yeniden katılabilir, karakterini gönderince yine kilitlenir.
+- **"Kampanyayı sil" → "Kampanyayı bitir":** önce herkes atılır, sonra kampanya silinir; atılanlar listesi oda kaydına geçer. Oda silinirse kilitli kalacak karakterler onayda adıyla yazılır.
+- **Host denetler:** üyenin gönderdiği kâğıtta Alignment ve üyelik odadakinden alınır; yalnız alt sınıf değişiminin kural güncellemesi ve dinlenme sayaçları geçer.
+- **Düzenleme:** odasız kayıtlı karakter (eski ±50 kayıtları dahil) on iki ekseni oluşturmadaki kaydırıcılar, kare seçici ve "Öneriye dön" ile değiştirir; "Kayıtlı değere dön" eklendi. Günlük silinmez, kayıt başına tek "elle düzenlendi"
+  satırı düşer. Moral ödülü, vicdan ve savrulma işlemez; eşik kovaları yeniden kurulur, sonraki olay bu geçişten ödül doğurmaz. Arınmış karakterde erdem eksenleri 0'ın altına inmez.
+- **Game Master** oda kopyasını sihirbazda ve panelde her zaman düzenler. Başka odanın üyesi olan karakter, o odanın kaydı olmayan cihazın Game Master panelinde kilitli.
+- **Kopya olarak içe aktarılan** (yeni kimlikli) karakter üye değildir.
+- **Birden çok oda** (kullanıcı kararı, 2026-12-24): karakterde oda üyelikleri listesi durur. Herhangi birine üyeyken Alignment kilitli, kilitli ekran bütün odaları yazar. "Odadan at" yalnız o odanın üyeliğini siler;
+  liste boşalınca kilit açılır, oyuncunun kendi açtığı odadan atılması ilk odanın kilidini açmaz. Eski tek üyelik kaydı listeye döner. Oda kopyasında yalnız o odanın üyeliği bulunur.
+- **Odanın kendi değeri:** Game Master'ın üyelik listesi karakterin o odadaki son Alignment'ını tutar. Oyuncu kendi odasında Game Master olarak değeri değiştirse de ilk odaya dönünce (oda kapanıp açılmış, karakter geri
+  çekilmiş olsa da) o odanın değeri geçerli. Oyuncunun cihazında son bağlandığı odanın değeri görünür.
+- Test güncellemesi: `hizalanmaSerbest.test.tsx` "kayıtlı karakterde kaydırıcı yok" bekliyordu; istenen davranış tersi.
+
 ## MAHSER-YOL-A doğrulama turu: 16 kadro 174'te yeniden ölçüldü (2026-12-24; yalnız ayar ve ölçüm, kural ve kayıt sürümü aynı)
 
 - **Neden:** ayarlar 170 ve 173'te yapılmıştı; Sanctuary düzeltmesi (174) Fettan'ı %33'e çıkardı. 16 kadronun hepsi 100'er savaşla aynı sürümde ölçüldü (tek tablo `harita/belgeler/DENGE.md`).
