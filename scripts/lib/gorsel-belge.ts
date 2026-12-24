@@ -62,7 +62,7 @@ export function belge(x: BelgeIn): string {
     `| 7 | Kalıcı büyü alanı dokusu | ${cnt(ex.alan, 'yedek')} renkli altıgen + ${cnt(ex.alan, 'genel')} varsayılan aura | ${ex.alan.filter((r) => r.durum !== 'var').map((r) => r.id).join(', ')} | Gemini: zemin hücresi (\`efekt-zemin-<kimlik>\`) |`,
     `| 8 | Mobil okunabilirlik | — | 390×844 dikeyde jeton ≈ 21 px, rozet ≈ 7 px (bkz. f) | Kod/tasarım: dar ekranda yakınlaştırma ya da rozet ölçeği (bu görevde değiştirilmedi) |`,
     `| 9 | Yüzey \`warning\` | 1 | Çığ uyarı yüzeyi renkli altıgen | Gemini: \`yuzey-warning-1\` |`, '',
-    '**Kayda özel resim GEREKMEYENLER** (ortak çerçeve + kategori glifi yeterli; CSV\'ye girmez): feat 17, geçmiş 14, Eldritch Invocation 28, Metamagic 10, sınıf özelliği satırı 185 (bkz. g). Bilinçli "orijinal" alt soy görünümleri de eksik sayılmaz.', '',
+    '**Kayda özel resim GEREKMEYENLER** (ortak çerçeve + kategori glifi yeterli; CSV\'ye girmez): feat 17, geçmiş 18, Eldritch Invocation 28, Metamagic 10, sınıf özelliği satırı 185 (bkz. g). Bilinçli "orijinal" alt soy görünümleri de eksik sayılmaz.', '',
     '**Bu görevde kodla çözülen:** `data/dungeondex-gorsel-esleme.json` `yedekler` tablosu (eşya türü, büyü okulu, feat kategorisi, geçmiş, Invocation, Metamagic, eylem türü, hasar türü, nesne, alan, zar: tek kaynak, galeri ve vitrin aynı glifi çizer) ve `nadirlikRenkleri` (oluşturucunun kenar şeridiyle aynı). Oyun ekranlarında eşleme/efekt/boyut kodu değişmedi: aşağıda yanlış eşleşmiş efekt bulunmadı (ödünç renkler bilinçli), boyut oranı ve rozet ölçeği tasarım kararı (öneri f).', '');
 
   // ── (a) Büyüler

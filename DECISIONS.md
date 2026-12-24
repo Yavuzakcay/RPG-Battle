@@ -2,6 +2,25 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## GECMIS-SON: Zanaatkâr, Esnaf, Sanatkâr, Münzevi ve Bilge → Âlim (2026-12-24; yalnız veri ve metin, kural ve kayıt sürümü değişmedi)
+
+- **Âlim (kullanıcı):** Sage geçmişinin yalnız TR görünen adı değişti; kimlik `sage` ve EN ad aynı. Bu dosyadaki eski kayıtlar ("Bilge", "Atalet Bilge") yazıldığı günkü adla kalır.
+- **Dört yeni geçmiş (kullanıcı; 15–18. geçmiş, özgün, kıtasız):** Zanaatkâr / Artisan (`zanaatkar`), Esnaf / Shopkeeper (`esnaf`), Sanatkâr / Artist (`sanatkar`), Münzevi / Hermit (`munzevi`).
+  Yetenek, feat, beceri ve aletler kullanıcının verdiği gibi; açıklama metinleri Claude'un.
+- **Tüccar, Esnaf, Zanaatkâr ayrımı:** Zanaatkâr malı yapar, Esnaf dükkânında alıp satar, Tüccar kervanla taşır. Yeni iki metin bunu ilk cümlede söyler; Tüccar'ın metni aynı.
+- **Bard listesi (SRD'den sapma; kullanıcı):** SRD 5.2.1 Magic Initiate yalnız Cleric, Druid ve Wizard listesini tanır. Sanatkâr Bard listesini verir: kaynak `magic-initiate-bard`, varsayılan yetenek CHA.
+  Seviye yuvası, Human Versatile ve Lessons of the First Ones seçiminde Bard yok (`MI_LISTS` aynı). Feat kartına bir cümle not eklendi (TR + EN).
+- **Hizalanma satırları (Claude önerdi, kullanıcı 2026-12-24'te onayladı):** sıra yönetim, toplumsal, aidiyet, hukuk | tevazu, cömertlik, sevgi, merhamet, gayret, itidal, iffet, cesaret.
+  - Zanaatkâr 5, 25, 10, 20 | −10, 0, 0, 0, 32, 5, 0, 0
+  - Esnaf 10, 15, 25, 10 | 0, −15, 10, 0, 20, 0, 0, −10
+  - Sanatkâr −25, −30, −15, −5 | −20, 5, 20, 5, 15, −5, −10, 5
+  - Münzevi −15, 10, −40, 5 | 20, 0, 0, 5, 10, 30, 20, 0
+- **Öneri aynı:** oluşturucunun önerdiği geçmişler dört SRD geçmişi; yeniler eklenmedi (Yetim'deki gibi).
+- **Dağılım (93.366 kombinasyon, ×0,7; yalnız rapor):** True Neutral %26,1 → %25,8; en az bir ekseni ±100 başlayan %5,4 aynı. Dokuz etiketin hepsi görülüyor (en az Lawful Evil, %0,9).
+- **Doğrulama:** typecheck, ilgili 77 test dosyası (917 test) ve build geçti; oluşturucu tarayıcıda açıldı (18 geçmiş, Sanatkâr'da Bard seçici, sayfa hatası yok). `check:harita` ve `check:ses` atlandı (ilgisiz).
+  Tam `npm test` çalıştırılmadı.
+  KADRO-YEDEK, 178 ve YOLDAS-SAVAS (179) eşitlemesinden sonra typecheck, build (ana parça 486,37 kB) ve ilgili 70 test dosyası (733 test) yeniden geçti.
+
 ## YOLDAS-SAVAS: karakterin yoldaşı savaşa girer (2026-12-24; kural sürümü 179, kayıt ve oda protokolü sürümü değişmedi)
 
 - **Kimler** (kullanıcı kararı): bütün hayvanlar (90 SRD Beast), bütün füzyonlar (50: 46 füzyon hayvan ve seçicide Füzyon sayılan 4 yeni yaratık), taş ejderhaların beş hattı dört evresiyle (20) ve yalnız dost iki
@@ -40,6 +59,7 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - `check:harita` gibi önce sayılmayan bir ısınma sayfası açılır, ilk sayfa açılışlarının sınırı 90 sn'dir. Ses kontrollerinin kendi süreleri değişmedi. Önbellek silinmiş hâlde 15/15, 84 sn.
 
 **Doğrulama (üç iş):** typecheck ve build temiz (ana parça 477,53 kB / 500); ilgili 201 dosya, 3844 test; regresyon ve sürüm testleri 9 dosya, 99 test; yakalama eki ve #234 eşitlemesinden sonra 74 dosya, 1203 test; `check:ses` 15/15; `check:harita` atlandı (ilgisiz).
+
 ## KADRO-YEDEK: karakter kadrosu Aktif / Yedek / Ölü (2026-12-24; kural, kayıt ve oda protokolü sürümü değişmedi)
 
 - **Sınır** (kullanıcı kararı): Aktif en çok 6, toplam kayıt en çok 30. Yedek ve Ölü 6'ya sayılmaz. Kadro doluyken oluşturulan ya da içe aktarılan karakter Yedek'e yazılır.
