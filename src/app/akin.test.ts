@@ -64,6 +64,25 @@ describe('durağın savaşı', () => {
       expect(l.every((c) => !!c.pos), h.mapId).toBe(true);
     }
   });
+  it('iri gövdeler haritaya yerleşemezse savaş kurulumda kalmaz: başka haritada kurulur, güzergâh o haritayı yazar', () => {
+    const j = basla().state;
+    // Purple Worm Kanyon Nehri'nde, beş T-Rex Patika'da otomatik yerleşemiyordu (koşu orada tıkanıyordu); başlamış koşuda da kurtarılır.
+    for (const [mapId, variantId, enemies] of [['col-kanyon-nehri', 'gunduz', { 'purple-worm': 1 }], ['orman', 'orman', { treant: 1, 'tyrannosaurus-rex': 5 }]] as const) {
+      const stops = j.route.stops.map((s, i) => (i ? s : { ...s, harita: { mapId, variantId }, enemies }));
+      const s = akinOturumu({ ...j, route: { ...j.route, stops } })!.state;
+      expect(s.status, mapId).toBe('active');
+      expect(s.map!.id).not.toBe(mapId);
+      expect(Object.values(s.combatants).every((c) => !!c.pos)).toBe(true);
+      expect(Object.values(s.combatants).filter((c) => c.side === 'enemies').length).toBe(Object.values(enemies).reduce((a, b) => a + b, 0));
+    }
+    const ust = partyAt(17, 'boss-hedef').map((sheet, i) => ({ ...KADRO[0]!, id: `u${i}`, sheet }));
+    for (const seed of [9, 27, 35]) {
+      const r = akinKomut(null, akinBaslat(ust, 'zor', 5, seed), rng()); if (!r.ok) throw new Error(r.error);
+      const k = r.kayit.state;
+      expect(new Set(k.route.stops.map((x) => x.harita!.mapId)).size).toBe(5);
+      k.route.stops.forEach((x, stop) => { const o = akinOturumu({ ...k, stop })!.state; expect([o.status, o.map!.id], `#${seed}/${stop + 1}`).toEqual(['active', x.harita!.mapId]); });
+    }
+  });
   it('sonuç koşuya: can, büyü hakkı ve ölüm taşınır, biten iksir kopyadan düşer; asıl karakter değişmez', () => {
     const chars = structuredClone(KADRO);
     chars[0]!.sheet.itemNames = [...chars[0]!.sheet.itemNames, 'Potion of Greater Healing'];
