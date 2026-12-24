@@ -2,6 +2,30 @@
 
 5. seviye 5 kişilik parti (Bor, Mira, Tavi, Sela, Kael), her senaryo 200 savaş, tohum 1–200, iki taraf da yapay zekâ ile. Komut: `npm run sim -- 200`. Hedef: parti galibiyeti %60–80. Canavar sayıları ve değerleri değiştirilmedi.
 
+## Not: AKIN (2026-12-24, kural sürümü 180) — tek ayar turu; dört satır hedefe yakın, 5. seviye Normal zor ⚠, 9. seviye Kolay kolay ⚠
+
+Akın koşusunu bitirme oranı: 4 kişilik `a2-klasik` partisi, satır başına 50 koşu (tohum 1–50), iki taraf da yapay zekâ. Hedef Kolay ≈%70, Normal ≈%45, Zor ≈%20.
+Bir savaş 40 turda bitmezse koşu kayıp sayılır (oyunda böyle bir sınır yok). 50 koşuda standart hata yaklaşık ±7 puan.
+
+| Seviye | Savaş | Zorluk | Hedef % | Önce | **Sonra (veride)** | Ort. kazanılan savaş | Ölüm / koşu | Boss'ta kayıp | Tur sınırı |
+|---:|---:|---|---:|---:|---|---:|---:|---:|---:|
+| 5 | 5 | Kolay | 70 | %70 | **%70** hedefte | 4,6 | 0,16 | 12 | 1 |
+| 5 | 5 | Normal | 45 | %26 | **%26** ⚠ zor | 3,8 | 0,32 | 24 | 3 |
+| 5 | 5 | Zor | 20 | %16 | **%20** hedefte | 3,2 | 0,36 | 16 | 3 |
+| 9 | 5 | Kolay | 70 | %6 | **%90** ⚠ kolay | 4,8 | 0,18 | 1 | 1 |
+| 9 | 5 | Normal | 45 | %0 | **%56** biraz kolay | 4,1 | 0,32 | 9 | 3 |
+| 9 | 5 | Zor | 20 | %0 | **%26** yakın | 3,2 | 0,28 | 11 | 3 |
+| 5 | 7 | Kolay | 70 | – | **%68** hedefte | 6,5 | 0,40 | 9 | 0 |
+| 5 | 7 | Normal | 45 | – | **%36** biraz zor | 5,1 | 0,68 | 6 | 3 |
+| 5 | 7 | Zor | 20 | – | **%6** ⚠ zor | 4,3 | 0,40 | 14 | 5 |
+
+- **Ayar (yalnız düşman bütçesi, `data/akin.json`):** Normal 0,6 / 1,1 / 1,5 → 0,55 / 1,0 / 1,35; Zor 0,8 / 1,4 / 1,9 → 0,75 / 1,3 / 1,75 (ilk durak / boss'tan önceki durak / boss; Moderate bütçesinin katı). Kolay aynı.
+  9. seviyede bütçe çarpanı 1,3 → 0,68: bölge üretecinin seviye çarpanı tek savaş içindi, zincirde fazla ağırdı. 7 savaşlık koşuda çarpan 0,9.
+- **Öneri (uygulanmadı, ayar hakkı bitti):** 5. seviye Normal'de boss'a gelenlerin çoğu orada düştü (24 kayıp, 13 bitiren): boss katı 1,35 → 1,2. 9. seviye çarpanı 0,68 → 0,75.
+- **Ölçülmeyen:** 5 ve 9 dışındaki seviyeler (arası doğrusal, 13 ve üstü tahmin), 9. seviyede 7 savaş, 4'ten az ya da çok üye. Simülasyonda binici, yoldaş ve oyuncu kararı yok.
+- Tur sınırına takılan savaşların çoğunda yenilenen Troll ya da Oni vardı.
+- Komut: `npm run sim:akin -- 50` ve `npm run sim:akin -- 50 --seviye 5 --uzunluk 7`.
+
 ## Not: ATALET-AYAR (2026-12-24, yalnız can eki) — Atalet %10 hedefte
 
 Buz duvarı düzelince (178) kadro hâlâ kolaydı (%24). Yalnız bossun can eki değişti, seviye ve refakatçiler aynı. İki deneme hakkının ikisi de kullanıldı.
