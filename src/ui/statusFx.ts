@@ -107,7 +107,7 @@ export function outlineColor(c: Partial<Pick<Combatant, 'effects'>>): string | n
   return null;
 }
 
-export function tokenFilters(c: Pick<Combatant, 'conditions' | 'life' | 'summon' | 'exhaustion'> & Partial<Pick<Combatant, 'effects' | 'rage' | 'frenzy' | 'shape'>>): TokenFilter[] {
+export function tokenFilters(c: Pick<Combatant, 'conditions' | 'life' | 'summon' | 'exhaustion'> & Partial<Pick<Combatant, 'effects' | 'rage' | 'frenzy' | 'shape' | 'avatar'>>): TokenFilter[] {
   const out: TokenFilter[] = [];
   const has = (n: string) => c.conditions.includes(n);
   if (has('Petrified')) out.push('petrified');
@@ -118,7 +118,8 @@ export function tokenFilters(c: Pick<Combatant, 'conditions' | 'life' | 'summon'
   if (has('Prone')) out.push('prone');
   if ((c.exhaustion ?? 0) > 0 || c.conditions.some((n) => n.startsWith('Exhaustion'))) out.push('exhaustion');
   // Görev MALEK-CAGIRMA: boss çağırması (`bekle`) ruh değil, gövdeli yaratık: rengi değişmez.
-  if (c.summon && c.summon.bekle === undefined) out.push('spirit');
+  // Görev BINEK-GORSEL: kendi görseli olan binek (türünün rengini taşır) ruh filtresiyle griye dönmez.
+  if (c.summon && c.summon.bekle === undefined && !c.avatar?.src.startsWith('binek/')) out.push('spirit');
   if (outlineColor(c)) out.push('outlined');
   // Çılgın Yol (Berserker, Frenzy): yalnız bu alt sınıfta ve Rage etkinken öfke efekti (yalnız görünüm; `frenzy` alt sınıf özelliğinden gelir).
   // DONUSUM-ANIM: dönüşmüş biçimde sınıf efekti görünmez (Polymorph'lu Berserker), dönünce geri gelir.
