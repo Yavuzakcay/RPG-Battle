@@ -5,12 +5,18 @@
 import { describe, expect, it } from 'vitest';
 import tablo from '../../data/neden-metinleri-en.json';
 import { motorMetinleri } from './motorMetinTara';
-import { motorText, reasonText } from './reasons';
+import { adlariKoru, gorunenAd, motorText, reasonText } from './reasons';
 import { getLang, setLang } from '../i18n';
 
 const KAYNAK = import.meta.glob<string>(['../battle/**/*.ts', '../rules/*.ts', '../map/*.ts', '../journey/engine.ts', '../app/setup.ts', '../room/auth.ts'], { query: '?raw', import: 'default', eager: true });
 const METINLER = motorMetinleri(KAYNAK);
 const SABLON = tablo.sablon as Record<string, string>;
+
+/** Çağrılan yaratık tanımları: depodaki ek paketler ve eşyalar (`yaratiklar`). */
+interface Yaratik { id: string; canavar?: string; ad?: { tr: string; en?: string } }
+const PAKETLER = import.meta.glob<unknown>(['../../icerik/ek-*.json', '../../data/items-*.json'], { import: 'default', eager: true });
+const yaratiklari = (o: unknown): Yaratik[] => (!o || typeof o !== 'object' ? []
+  : Object.entries(o).flatMap(([k, v]) => (k === 'yaratiklar' && Array.isArray(v) ? v as Yaratik[] : yaratiklari(v))));
 
 const KALIP = tablo.motor.map((p) => new RegExp(p.kalip, 's'));
 
@@ -44,5 +50,23 @@ describe('KUCUK-ARTIK-2: motor metinleri İngilizcede', () => {
     await setLang('en');
     expect(motorText('Alan: 10 ft küre, merkez sütun 10, satır 7; etkilenen: Rook.')).toBe('Area: 10 ft sphere, center column 10, row 7; affected: Rook.');
     try { expect(motorText('Lav')).toBe('Lava'); } finally { await setLang(once); }
+  });
+  it('ek paketin ve eşyanın çağırdığı her yaratığın adı İngilizce', async () => {
+    const hepsi = Object.entries(PAKETLER).flatMap(([dosya, p]) => yaratiklari(p).map((y) => ({ dosya, y })));
+    expect(hepsi.filter((x) => x.dosya.includes('/icerik/')).length).toBeGreaterThanOrEqual(10);
+    const once = getLang();
+    await setLang('en');
+    try {
+      const eksik = hepsi.filter(({ y: { ad } }) => ad).filter(({ y }) => {
+        const tr = y.ad?.tr as string, en = y.ad?.en;
+        // Savaştaki gibi: çağıran paketi taşır, çağrılanın adı "Türkçe ad (sahip)".
+        const cagri = { name: `${tr} (Mara)`, monsterId: `pk-x-${y.id}`, summon: {} };
+        adlariKoru({ sahip: { name: 'Mara', paket: { yaratiklar: { [y.id]: y as unknown as Record<string, unknown> } } }, cagri });
+        return !en || /[çğıöşüÇĞİÖŞÜ]/.test(en) || gorunenAd(cagri) !== `${en} (Mara)`;
+      }).map(({ dosya, y }) => `${dosya} ${y.id}: ${y.ad?.tr}`);
+      expect(eksik).toEqual([]);
+      expect(motorText('Sadık Yoldaş savaşta değil.')).toBe('Loyal Companion is not in the battle.');
+    } finally { await setLang(once); }
+    expect(gorunenAd({ name: 'Sadık Yoldaş (Mara)', summon: {} })).toBe('Sadık Yoldaş (Mara)');
   });
 });

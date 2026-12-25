@@ -16,6 +16,11 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Karar süresi:** aynı durumlarda ortalama +%4,5.
 - **Bilinen, dokunulmayan sorun:** Mielikki Gölü'nün gecesinde iki taraf birbirini görmeden başlar; görecek düşmanı olmayan yapay zekâ yürümediği için iki taraf da yapay zekâ iken savaş çoğu tohumda hiç başlamaz (191'de de). `akinHarita.test.ts`'in 3. tohumu bu duruma kaydı; o haritada 1, 2, 13 sınanır.
 - **Doğrulama:** typecheck; yapay zekâyı kullanan 144 test dosyası (bir kırmızı: yukarıdaki Akın haritası, tohumu değiştirildi, yeniden yeşil); regresyon `yzDash192Regresyon.test.ts` (dört senaryo, 5 ft ve 3 ft: ilk Dash'e dek 192 = 191), 190 ve 191 regresyonları; build; aktarıcı tür denetimi. check:harita ve check:ses atlandı (ilgisiz).
+## KUCUK-ARTIK-3: çağrılan yaratık adları, aktarıcı denetimi (2026-12-25; kural, kayıt ve oda protokolü sürümü değişmedi)
+
+- Ek paketin ve eşyanın çağırdığı yaratığın adı İngilizce arayüzde İngilizce ("Sadık Yoldaş" → "Loyal Companion"). Ad pakette zaten iki dilde; arayüz çağıranın taşıdığı paketten okur (`src/ui/reasons.ts` `adlariKoru`), ikinci tablo yok. Motorun yazdığı ad aynı.
+- Kilit testi (`src/ui/motorMetin.test.ts`) `icerik/ek-*.json` ve `data/items-*.json` içindeki bütün `yaratiklar`ı denetler.
+- Oda aktarıcısının tür denetimi her PR'da birleştirmeden önce çalışır (kullanıcı kararı): PR 276 ortak bir arayüz dosyasından aktarıcıya tarayıcı kodu taşıyıp deneme yayınını durdurmuştu.
 
 ## YZ-GIZLI (SIPER-GIZLEN PR-2): yapay zekâ gizleneni arar, siper ve Gizlen kullanır (2026-12-25; kural sürümü 191, kayıt sürümü aynı)
 
