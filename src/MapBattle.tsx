@@ -3489,7 +3489,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
           {active && actor && actorPx && mode === 'special' && (() => {
             const gid = (specialTab && specialGroups.includes(specialTab as SpecialGroup) ? specialTab : specialGroups[0]) as SpecialGroup | undefined;
             const rows = gid ? visible(menu.special[gid]) : [];
-            const size = { w: 250, h: Math.min(box.h - 16, 84 + (specialGroups.length > 1 ? 40 : 0) + Math.min(rows.length, 6) * 48) };
+            const size = { w: 250, h: Math.min(box.h - 16, 84 + (specialGroups.length > 1 ? 40 : 0) + Math.min(rows.length, 6) * 48 + rows.filter((r) => r.reason).length * 36) };
             const at = bubbleAt(actorPx, size, box, tokenR + 8);
             return (
               <div className="bubble" style={{ left: at.x, top: at.y, width: size.w, maxHeight: size.h }}>
@@ -3503,8 +3503,8 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                 {rows.length === 0 && <small>{N.noSpecialHere}</small>}
                 <div className="menu-scroll">
                   {rows.map((it) => (
-                    <button key={it.key} title={actionHint(it.key) || undefined} aria-label={`${it.label}${it.cost ? ` (${N.fast})` : ''}${it.reason ? `: ${loc(it.reason)}` : ''}`} disabled={!!it.reason} onClick={() => it.act()}>
-                      <span>{it.label}{it.cost && <i className="cost-badge" title={N.fast}>{N.fastMark}</i>}{it.reason && <small className="menu-neden">{loc(it.reason)}</small>}</span>
+                    <button key={it.key} title={actionHint(it.key) || undefined} aria-label={`${it.label}${it.cost ? ` (${N.fast})` : ''}${it.reason ? `: ${loc(it.reason)?.replace(`${it.label}: `, '')}` : ''}`} disabled={!!it.reason} onClick={() => it.act()}>
+                      <span>{it.label}{it.cost && <i className="cost-badge" title={N.fast}>{N.fastMark}</i>}{it.reason && <small className="menu-neden">{loc(it.reason)?.replace(`${it.label}: `, '')}</small>}</span>
                     </button>
                   ))}
                 </div>
