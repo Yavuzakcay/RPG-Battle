@@ -18,8 +18,8 @@ import type { BattleState, Combatant } from './types';
 // Yaprak modül (yalnız veri ve tür içe aktarır): hareket, fırsat saldırısı ve düşme modülleri buradan okur; savaş
 // modüllerini içe aktarmak döngü giriş sırasını değiştirip dev sunucusunda başlatma hatasına yol açıyordu (DECISIONS.md K71c).
 const BOY_FT = rules.irtifa.boyFt as Record<string, number>;
-/** Yaratığın boyu (ft; `altitude.ts` `bodyHeightFt` ile aynı veri). */
-const bodyHeightFt = (c: Pick<Combatant, 'size'>): number => BOY_FT[c.size] ?? 5;
+/** Yaratığın boyu (ft; `altitude.ts` `govdeBoyFt` ile aynı veri). */
+const govdeBoyFt = (c: Pick<Combatant, 'size'>): number => BOY_FT[c.size] ?? 5;
 
 /** Kuyruk K71c: hava ızgarasının kural sürümü. */
 export const CELLS_VERSION = 58;
@@ -34,7 +34,7 @@ export const levelToFt = (level: number): number => level * LEVEL_FT;
 /** 5'in katına oturtma (aşağı). */
 export const snapFt = (ft: number): number => levelToFt(levelOf(ft));
 /** Yaratığın boyu düzey olarak (en az 1). */
-export const heightLevels = (c: Pick<Combatant, 'size'>): number => Math.max(1, Math.ceil(bodyHeightFt(c) / LEVEL_FT));
+export const heightLevels = (c: Pick<Combatant, 'size'>): number => Math.max(1, Math.ceil(govdeBoyFt(c) / LEVEL_FT));
 
 /** Düzey aralığı (iki uç dahil). */
 export interface Band { lo: number; hi: number }
@@ -43,6 +43,11 @@ export const GROUND_BAND: Band = { lo: 0, hi: 0 };
 export const bandOf = (c: Pick<Combatant, 'size' | 'altitudeFt'>, altFt: number = c.altitudeFt ?? 0): Band => {
   const lo = levelOf(altFt);
   return { lo, hi: lo + heightLevels(c) - 1 };
+};
+/** Yaratığın başkalarına kapalı düzeyleri: uzayan kılıkta (190+ `boyFt`) uzun boyu, yoksa kendi bandı. Kendi hareketi ve erişim `bandOf` ile. */
+export const dolulukBandi = (c: Pick<Combatant, 'size' | 'altitudeFt' | 'boyFt'>): Band => {
+  const b = bandOf(c);
+  return c.boyFt === undefined ? b : { lo: b.lo, hi: Math.max(b.hi, b.lo + Math.ceil(c.boyFt / LEVEL_FT) - 1) };
 };
 export const bandsOverlap = (a: Band, b: Band): boolean => a.lo <= b.hi && b.lo <= a.hi;
 /** İki bant arası düzey aralığı (çakışıyorsa 0). */
@@ -68,5 +73,5 @@ export function fillsBand(state: BattleState, c: Combatant, probe: Band | undefi
   if (!cellsOn(state) || !probe) return true;
   if ((c.altitudeFt ?? 0) === 0 && probe.lo <= 0 && probe.hi >= 0) return true;
   cellStats.full++;
-  return bandsOverlap(bandOf(c), probe);
+  return bandsOverlap(dolulukBandi(c), probe);
 }

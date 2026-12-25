@@ -37,6 +37,11 @@ export interface K109Fx {
   legendFirst?: string;
   /** Size Shift: savaşçının boyutu bu olur (T/S/M/L/H/G; ayak izi `multiHex` açıkken). */
   sizeTo?: 'T' | 'S' | 'M' | 'L' | 'H' | 'G';
+  /** Görev BOYUT-GERCEK (189+; Large Form, Enlarge/Reduce): etki sürerken eklenen kademe (0: yer yok ya da sınırda). `sizeAt`: büyüyen gövdenin çapası (yalnız olayda). */
+  sizeStep?: 2 | 1 | 0 | -1;
+  sizeAt?: { col: number; row: number };
+  /** Görev BOYUT-GERCEK-2 (190+): kademe grubu: aynı gruptakiler toplanmaz, büyüğü geçerli (`boyutSurum.ts`). */
+  sizeGrup?: string;
   /** Ember Egg: bu kimliğin yeniden doğuş yumurtası. */
   eggOf?: string;
   /** Türe sabit hasar azaltma (yuvadaki Çatlak Element Taşı). */

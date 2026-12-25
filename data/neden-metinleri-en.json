@@ -398,6 +398,18 @@
    "en": "The floor slab is too low ($1 ft): you do not fit together with the mount."
   },
   {
+   "kalip": "^(.+): burada büyüyecek yer yok\\.$",
+   "en": "$1: there is no room to grow here."
+  },
+  {
+   "kalip": "^(.+): (.+) savaşta değil\\.$",
+   "en": "$1: $2 is not in the battle."
+  },
+  {
+   "kalip": "^(.+) etkin değil\\.$",
+   "en": "$1 is not active."
+  },
+  {
    "kalip": "^Tavan alçak \\((\\d+) ft\\): binekle birlikte sığmazsın\\.$",
    "en": "The ceiling is too low ($1 ft): you do not fit together with the mount."
   },
@@ -2283,9 +2295,14 @@
   "savaşçı yok": "no such combatant",
   "başkasının savaşçısı": "someone else's combatant",
   "yapay zekâda": "played by the AI",
-  "derin batak": "deep bog"
+  "derin batak": "deep bog",
+  "{1}: {2} için büyüyecek yer yok, boyutu değişmedi.": "{1}: there is no room for {2} to grow; its size did not change.",
+  "{1}: {2} için yer dar, bir kademe büyüdü.": "{1}: space is tight for {2}; it grew one size category.",
+  "{1} savaşta değil.": "{1} is not in the battle.",
+  "Çağırdığın yaratık": "Your summoned creature"
  },
  "veri": {
+  "Küçük Ejderha": "Small Dragon",
   "Hayali el 30 ft içinde nesne taşır (10 pound); saldıramaz, büyülü eşya etkinleştiremez": "A spectral hand carries objects within 30 ft (10 pounds); it can't attack or activate magic items",
   "tepki: düşen yaratık (60 ft) düşme hasarı almaz": "reaction: a falling creature (60 ft) takes no falling damage",
   "tepki: isabet alınca +5 AC (o saldırıya da), sonraki turunun başına dek; Magic Missile'dan hasar yok": "reaction: when hit, +5 AC (against that attack too) until the start of your next turn; no damage from Magic Missile",

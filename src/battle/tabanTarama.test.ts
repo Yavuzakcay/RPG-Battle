@@ -34,6 +34,7 @@ const KARAR: Record<string, [number, string]> = {
   'battle/alarm.ts': [1, 'belirli canavar listesi'],
   'battle/binekMb2.ts': [1, 'eğitimli binek listesi'],
   'battle/wilds.ts': [1, 'bataklık cadısı'],
+  'battle/paket/index.ts': [1, 'paketin kendi çağrı yaratığı (`pk:` kimliği); kâğıtta anlamı yok'],
   'battle/paket/p136.ts': [1, 'likantrop hedef'],
   // Yapay zekâ (PR2)
   'battle/ai.ts': [7, 'kâğıt dalı; canavar adaylarıyla tek havuz PR2'],
@@ -44,6 +45,7 @@ const KARAR: Record<string, [number, string]> = {
   'app/seruvenBattle.ts': [2, 'XP: profildeki CR'],
   'ui/audio/sound.tsx': [1, 'müzik kuralı'],
   'ui/bossIntroPlan.ts': [4, 'boss giriş videosu'],
+  'ui/reasons.ts': [1, 'KUCUK-ARTIK-2: motorun ek verdiği yaratık adı mı (görünen ad); kâğıt bossun adı aynen'],
 };
 const files = import.meta.glob(['../**/*.ts', '../**/*.tsx', '!../**/*.test.*', '!../**/fixtures/**', '!../sim/**', '!../preview/**'], { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
 

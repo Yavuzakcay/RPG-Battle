@@ -1,0 +1,6 @@
+{
+  "not": "Görev BOYUT-GERCEK (kural sürümü 189): yaratığın boyutunu gerçekten değiştiren süren etkiler (etki kimliği). Görev BOYUT-GERCEK-2 (190): `ayniEtki`: aynı etki sayılanlar (SRD 5.2.1: iksir Enlarge/Reduce'un etkisini verir; üst üste binmez, sonuncusu işler) ve paketin `boyut` ilkeli (L +1, H +2 kademe; aynı alt sınıfınkiler toplanmaz). `enCokBuyume`: toplam büyümenin üst sınırı (kademe). Bunların dışında kalan `size` etkileri yalnız etikettir.",
+  "gercek": ["srd19:large-form", "spells:enlarge-reduce"],
+  "ayniEtki": { "spells:enlarge-reduce": "enlarge-reduce", "item:potion-of-growth": "enlarge-reduce", "item:potion-of-diminution": "enlarge-reduce" },
+  "enCokBuyume": 2
+}

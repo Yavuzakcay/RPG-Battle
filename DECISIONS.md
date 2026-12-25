@@ -11,6 +11,42 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Ölçümün gösterdiği ek yerler:** ortam nedenleri, büyü notları, imza alt sınıf eylem adları ve oda/Akın kurulum uyarıları da çevrildi. Serüven'in ret metinleri (yaklaşık 110; menüde gizli) Türkçe kaldı.
 - **Adlar:** kahraman adı ve kâğıt boss adı çevrilmez.
 
+## BOYUT-GERCEK-2: büyüme kademe kademe, Gulyabani'nin boyu gerçek (2026-12-25; kural sürümü 190, kayıt sürümü aynı)
+
+- **Kademe (kullanıcı):** büyüme hedef boyut değil, yaratığın asıl boyundan kademe. +1: Potion of Growth, Dev Duruşu, Ulu'sal Paranoya, Titan Hâli, Monolit Sureti. +2: Ulu'sal Kudret, Başpehlivan. −1: Potion of Diminution.
+- **Sınır:** toplam büyüme en çok +2. İksirler Enlarge/Reduce ile aynı etki, üst üste binmez: son gelen geçerli, o bitince öncekinin süresi varsa yararı döner. Aynı alt sınıfın +1 ve +2 hâlinin büyüğü geçerli.
+- **Yer yoksa:** başka yararı olan güç sığabildiği en büyük boyla çalışır, günlük nedenini yazar. Tek yararı büyümek olan güç soluk durur, nedenini yazar, hak harcanmaz.
+- **Large Form:** sürerken eylemsiz "Large Form'u bitir" düğmesi.
+- **Titan Süvarisi:** yoldaş ejderha büyür (Medium'dan Large'a), karakter değil. Ejderha 7. seviyede Medium çağrılır. Ejderha savaşta değilse düğme bunu yazar.
+- **Jeton (yalnız görünüm, kullanıcı):** Halfling ve Gnome 0,5 / 0,75 / 1, Dwarf 0,75 / 1 / 1,5; öteki ırklar boyut sınıflarının oranıyla.
+- **Korku Kılığı:** jeton ırk ölçeğinin 3,2 katı boyda, 2,3 katı ende; ayak çizgisi yerinde. Dikey boyu 5 ft × ırk ölçeği × 3,2 (en yakın 5 ft): göz yüksekliği, siper, görüş ve üstünden uçma bunu okur, o herkesi, herkes onu görür. Boyut sınıfı, altıgen, erişim ve hasar aynı.
+- **Alçak tavan:** kılık tavana kadar uzar; daha alçağa girince eğilir, sıkışmaz, yolu kapanmaz. Üstünde uçan yaratık varken de eğilir (yorum). Jeton da o kadar kısalır.
+- **⚠ Yorum:** kılık sürerken Enlarge'ın boyu jetonu ayrıca büyütmez ("kademelerden bağımsız"); boyut sınıfı ve altıgenler yine büyür.
+- **Dokunulmadı:** Heybet Yolu 14. seviyede iki büyüme gücü birlikte açılırsa ek hasar (1d6 + 2d6) ve erişim (+5 + 10 ft) toplanıyor. "Hasar, erişim ve süreler değişmez" dendiği için öyle kaldı.
+- **Regresyon:** kimsenin boyutu değişmeyen savaşta 190 = 189 (4 senaryo, 5 ft; bir harita 3 ft).
+
+## SUZULME-GORUNUM: alçakta süzülen jeton gerçekten havada (2026-12-25; yalnız görünüm, kural ve kayıt sürümü aynı)
+
+- **Kapsam:** irtifası 10 ft ve altı olan uçan, `hovers()` olan ve süzülen boss (Malek). Daha yüksekte uçanın çizimi (kendi resmi gölge, ip, sağa kayma) aynen durur.
+- **Altın Malek (yorum):** kendi turunda 15 ft'teyken de yeni çizimde, yalnız biraz daha yüksek; yoksa her tur iki çizim arasında zıplardı.
+- **Girmeyenler (yorum):** duvara tutunan ve kat ya da sur üstünde duran yaratık havada değildir, eski çizimde kalır.
+- **Gölge:** yumuşak oval, yaratık yerde dursaydı ayak çizgisinin olacağı yerde; eni figürün yarısı. Ayakla arası figür boyunun beşte biri, gölgenin üst kenarından ölçülür.
+- **Harita üst kenarı:** figürün başı kesilecekse figür daha az kalkar, gölge o kadar aşağı iner; aradaki boşluk aynı kalır.
+- **Salınım:** 3,6 saniyede bir, figür boyunun %3'ü; figür ile gölge aynı adımda. Uyuyan ve taşlaşmış jeton da sallanmaz (yorum).
+- **Halka:** sıra, hedef ve seçim halkası gölgenin çevresinde; can çubuğu ve rozetler figürle yükselir, sallanmaz.
+- **Sayılar:** `data/token-sizes.json` `havada.alcak`.
+## BOYUT-GERCEK: Large Form ve Enlarge/Reduce boyutu gerçekten değiştirir (2026-12-25; kural sürümü 189, kayıt sürümü aynı)
+
+- **Boyut (SRD 5.2.1):** etki sürerken yaratık bir kademe büyür ya da küçülür: kapladığı altıgenler, yakalama ve itme sınırı, dar geçit, binek kuralı, taşıma ve jeton boyu yeni boyuta bakar. Hasar zarı, hız ve avantajlar eskisi gibi, bir kez.
+- **Tek yol:** Size Shift'in olayı. Etki kademe taşır, asıl boyut savaşçıda durur; boyut her olaydan sonra ikisinden yeniden hesaplanır. Large Form ile Enlarge üst üste iki kademe eder.
+- **Büyüme yeri:** çapasını en az kaydırarak sığan yer; yeni gövde eskisiyle kesişir, kimsenin üstüne binmez, kimseyi itmez, duvarı aşmaz, tavana sığar.
+- **Yer yoksa:** Large Form reddedilir, hak harcanmaz; menüde soluk durur ve nedeni yazar. Enlarge'da yaratık boyunda kalır, öteki yararlar işler.
+- **⚠ Yorum:** Enlarge yer yokken yapıldıysa yaratık sonradan açık alana çıkınca kendiliğinden büyümez.
+- **Etki bitince:** nasıl biterse bitsin (süre, konsantrasyon, 0 HP, biçim değişimi) asıl boyut döner; sığmıyorsa en yakın sığan yere geçer. Bu yer değişimi hareket sayılmaz: fırsat saldırısı ve zemin girişi yok.
+- **Binek (yorum):** binici ile bineğin boyları artık uymuyorsa binici save'siz, bineğin yanına iner.
+- **Yalnız iki kaynak** (`data/boyut.json`). Etiket kalanlar, kullanıcı kararı bekliyor: Potion of Growth, Potion of Diminution, Giantbreaker Blade (Dev Duruşu) ve ek paketin `boyut` ilkeli (altı özellik).
+- **Yapılmadı:** SRD Large Form'un "istediğinde bitirirsin (eylemsiz)" cümlesi oyunda yok; istenmedi, soruldu.
+- **Regresyon:** boyutu değişen yaratık olmayan savaşta 189 = 188 (4 senaryo, 5 ft ve 3 ft).
 ## KUCUK-ARTIK-1: boss adları, haritaya özgü zemin adı (2026-12-25; kural, kayıt ve oda protokolü sürümü değişmedi)
 
 - **Yeni adlar (kullanıcı):** Galathar, Lion of Hell; Frossgarm, Blizzard Wolf; Voltallion, Thunder Stallion; Sporoth, Spore Moth; Kongark, Tyrant of the Void; Lightaur, Celestial Bull. Cerbones, Crematorium ve nefesleri eski adıyla kaldı (kullanıcı). Kimlikler (`cimbombom`, `wolfgang`, `stormer`, `mothraq`…), görseller ve kazanılmış zarlar aynı.

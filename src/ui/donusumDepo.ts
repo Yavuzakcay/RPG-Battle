@@ -6,10 +6,11 @@
 import { useSyncExternalStore, type ComponentProps, type ComponentType } from 'react';
 import type { Combatant } from '../battle/types';
 import type { AvatarCircle } from './Avatar';
+import type { Uzama } from './tokenSize';
 
 export type FigurProps = ComponentProps<typeof AvatarCircle>;
 /** `c` ve `figur`: jetonun güncel hâli; `boy`: bir yaratığın jeton ölçeği (eski biçiminki için). */
-export interface CizimProps { kayit: DonusumKaydi; c: Combatant; figur: FigurProps; boy: (c: Combatant) => number }
+export interface CizimProps { kayit: DonusumKaydi; c: Combatant; figur: FigurProps; boy: (c: Combatant) => number; /** BOYUT-GERCEK-2: figürü şu an uzatan kılık (`JetonFigur` çizimi zaten uzatır). */ uzama?: Uzama | null }
 /**
  * `donusum`/`donus`: biçime geçiş ve asıl hâle dönüş; `diriltme`; `faz`: bossun faz geçişi; `boy`: boyut değişimi; `uyanis`:
  * Celestial'ın Göksel Uyanış'ı; `uyanma`: uyuyan ejderha uyandı.

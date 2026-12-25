@@ -12,7 +12,7 @@ import type { CSSProperties, ReactNode } from 'react';
 import { AvatarCircle } from '../Avatar';
 import { isAirborne } from '../../battle/flight';
 import { filterStyle, tokenFilters } from '../statusFx';
-import { bossFigure } from '../tokenSize';
+import { ayakY, bossFigure, uzunOf } from '../tokenSize';
 import type { CizimProps, FigurProps } from '../donusumDepo';
 import { B, FX, type FxSprite } from './fxPlan';
 import { FLAS, FLAS_AN, ISIK, VERI } from './donusum';
@@ -105,11 +105,18 @@ function Dirilt({ kayit: k, c, figur, zaman }: CizimProps & { zaman: CSSProperti
   );
 }
 
-/** Boyut değişimi: figür eski boyundan (ve gövde kaydıysa eski merkezinden) yenisine yumuşakça. */
-function Boyut({ kayit: k, c, figur, boy, zaman }: CizimProps & { zaman: CSSProperties }) {
-  const oran = boy(k.once) / boy(c);
+/**
+ * Boyut değişimi: figür eski boyundan (ve gövde kaydıysa eski merkezinden) yenisine yumuşakça. Uzayan kılık ayak çizgisinden uzar; bu çizim
+ * onun içindedir (`JetonFigur`), eski hâl o yüzden uzamaya bölünerek yazılır.
+ */
+function Boyut({ kayit: k, c, figur, boy, uzama, zaman }: CizimProps & { zaman: CSSProperties }) {
+  const oran = boy(k.once) / boy(c), bir = { en: 1, boy: 1 };
+  const yeni = uzama ?? bir, eski = uzunOf(k.once) ?? bir;
+  const r1 = figur.r * (figur.scale ?? 1), fy1 = ayakY(figur.cy, r1), fy0 = ayakY(figur.cy, r1 * oran);
+  const eskiMerkez = fy0 + (figur.cy - fy0) * eski.boy + k.kay.y;
   return (
-    <g className="don don-boy" data-donusum={k.tur} data-oran={oran.toFixed(3)} style={{ ...zaman, '--kx': px(k.kay.x), '--ky': px(k.kay.y), '--kucul': oran } as CSSProperties}>
+    <g className="don don-boy" data-donusum={k.tur} data-oran={oran.toFixed(3)} style={{ ...zaman, '--kx': px(k.kay.x / yeni.en), '--ky': px(fy1 + (eskiMerkez - fy1) / yeni.boy - figur.cy),
+      '--kucul': (oran * eski.en) / yeni.en, '--kucul-y': (oran * eski.boy) / yeni.boy } as CSSProperties}>
       <Merkez x={figur.cx} y={figur.cy} cls="don-buyu"><AvatarCircle {...figur} /></Merkez>
     </g>
   );

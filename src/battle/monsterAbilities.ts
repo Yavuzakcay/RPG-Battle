@@ -9,6 +9,7 @@
  *   (bağlı alan), Hydra başları, zıplama; tur başı/sonu (`monsterTurnEvents`), ölüm patlaması (`deathBurstEvents`),
  *   hasar tepkileri (`damage-effects.ts`: emme, Freeze, Aversion to Fire).
  */
+import { adimliBoyut, asilBoyut } from './boyutSurum';
 import { basariBagisikId, basariBagisikOn } from './basariBagisikSurum';
 import { yakindaOn } from './yakindaSurum';
 import { kapaliListe, notesOf, ozelKapali } from './ozelCanavar';
@@ -516,12 +517,13 @@ export function abilityEvents(state: BattleState, actor: Combatant, a: MonsterAb
     case 'resize': {
       // Görev KATALOG-GUC-TAM (109): Size Shift: boyut seçeneği; gövde şu anki çapada sığmalı; turda `perTurn` kez.
       const to = (opt ?? '') as 'T' | 'S' | 'M' | 'L' | 'H' | 'G';
-      if (!SIZE_ORDER.includes(to) || to === actor.size || !actor.pos) return [];
+      if (!SIZE_ORDER.includes(to) || to === asilBoyut(actor) || !actor.pos) return [];
       const mark = `mab:${a.id}`;
       const key = turnKey(state);
       const used = actor.traitTurns?.[mark]?.startsWith(`${key}#`) ? Number(actor.traitTurns[mark]!.split('#')[1]) : 0;
       if (used >= (a.perTurn ?? 2)) return [];
-      if (bodyFitProblem(state, { ...actor, size: to }, actor.pos, [actor.id])) return [];
+      // Görev BOYUT-GERCEK (189+): seçilen asıl boyuttur; süren Enlarge/Reduce kademesi üstüne eklenir.
+      if (bodyFitProblem(state, { ...actor, size: adimliBoyut(to, actor.effects) }, actor.pos, [actor.id])) return [];
       return [{ type: 'trait_turn', actorId: actor.id, trait: mark, key: `${key}#${used + 1}` },
         { type: 'effect_added', targetId: actor.id, effect: { id: `k109:size:${actor.id}`, name: `${a.tr}: ${to}`, sourceId: actor.id, k109: { sizeTo: to } } as ActiveEffect }];
     }

@@ -32,7 +32,7 @@ import { walkBudgetHexes } from './karar101Surum';
 import { sizeRank } from './forced';
 import { globalRule } from './ruleControl';
 import { binekOn } from './binekSurum';
-import { altitudeCapFt, bodyHeightFt, ceilingOver, climbingAloft } from './altitude';
+import { altitudeCapFt, govdeBoyFt, ceilingOver, climbingAloft } from './altitude';
 import { binekMb3On, binekMb4On, binekMb7On } from './binekSurum';
 import { binekMb2On } from './binekMb2Surum';
 import { mountControlled } from './binekMb2';
@@ -46,6 +46,8 @@ import { bodyAt, covers, isMultiHex53 } from './body';
 import type { BattleEvent, BattleState, Combatant } from './types';
 import { adjacentFt, adjacentHexes, ftToHex } from '../rules/hexScale';
 import { uzak166 } from './mesafe166';
+import { binekUyar, inisYeri } from './boyut';
+import { boyutOn } from './boyutSurum';
 
 /** Binme/inme maliyeti (altıgen). 68+: hızın yarısı 5 ft'e aşağı, en az 1 altıgen (B3); öncesi yukarı yuvarlama. */
 const halfSpeed = (state: Pick<BattleState, 'kuralSurumu' | 'hexFeet'>, c: Combatant) => (binekOn(state) ? Math.max(1, Math.floor(ftToHex(c.speed / 2, state))) : Math.ceil(ftToHex(c.speed / 2, state)));
@@ -81,7 +83,7 @@ export function mountProblem(state: BattleState, actor: Combatant, mountId: stri
     if (!actor.pos || !m.pos || !adjacent3D(state, actor, m)) return 'Bineğe bitişik olmalısın (havadaki bineğe havadan binilir).';
     if (m.burrowed) return 'Yer altındaki bineğe binilmez.';
     if (climbingAloft(m) && !climbs(m, state)) return 'Duvarda tutunan bineğe binilmez.';
-    const top = (m.altitudeFt ?? 0) + bodyHeightFt(m) + bodyHeightFt(actor);
+    const top = (m.altitudeFt ?? 0) + govdeBoyFt(m) + govdeBoyFt(actor);
     // Kuyruk MB4 (72+, çok altıgen): döşeme gövdenin bütün altıgenlerinde denetlenir.
     const under = binekMb4On(state) && isMultiHex53(state, m) ? bodyAt(state, m, m.pos).flatMap((h) => slabsAt(state, h)) : slabsAt(state, m.pos);
     const slab = under.find((f) => f > (m.altitudeFt ?? 0) && f < top);
@@ -91,7 +93,7 @@ export function mountProblem(state: BattleState, actor: Combatant, mountId: stri
     if (actor.conditions.includes('Prone')) return 'Yerde yatarken binilmez: önce kalk.';
     // B11 (⚠ SRD'de boy yok): bineğin boyu + binicinin boyu tavanın altına sığmalı.
     const ceil = ceilingOver(state, m);
-    if (ceil !== null && (m.altitudeFt ?? 0) + bodyHeightFt(m) + bodyHeightFt(actor) > ceil) return `Tavan alçak (${ceil} ft): binekle birlikte sığmazsın.`;
+    if (ceil !== null && (m.altitudeFt ?? 0) + govdeBoyFt(m) + govdeBoyFt(actor) > ceil) return `Tavan alçak (${ceil} ft): binekle birlikte sığmazsın.`;
   }
   if (actor.movementUsed + halfSpeed(state, actor) > walkBudgetHexes(actor, state)) return 'Binmek için hızının yarısı kadar hareketin kalmalı.';
   return null;
@@ -125,7 +127,7 @@ function dismount69(state: BattleState, actor: Combatant, to?: Offset, toFt?: nu
   const ft = toFt ?? alt;
   if (ft % 5 !== 0) return fail('İrtifa 5 ft\'in katı olmalı.');
   if (ft !== alt && flySpeed(actor) <= 0) return fail('Başka bir irtifada inmek için uçabilmelisin.');
-  if (m && (ft < alt - 5 || ft > alt + bodyHeightFt(m))) return fail('Bineğin 5 ft yakınında inilir.');
+  if (m && (ft < alt - 5 || ft > alt + govdeBoyFt(m))) return fail('Bineğin 5 ft yakınında inilir.');
   if (ft < Math.min(0, alt)) return fail('Bu derinliğe inilmez.');
   const band = bandOf(actor, ft);
   const size = { cols: state.map?.tiles[0]?.length ?? 0, rows: state.map?.tiles.length ?? 0 };
@@ -235,6 +237,12 @@ function riderCleanup68(state: BattleState, rng: Rng, before: BattleState | unde
     if (binekMb4On(state) && isMultiHex53(state, m) && m.pos && stackFitProblem(state, m, m.pos)) {
       const at = spot(m) ?? c.pos;
       if (at) out.push({ type: 'dismounted', actorId: c.id, at, cost: 0 });
+      continue;
+    }
+    // Görev BOYUT-GERCEK (189+; SRD "at least one size larger than you"): boyut etkisi (Large Form, Enlarge/Reduce) binici ile bineğin
+    // boylarını uymaz yaptıysa binici save'siz, bütün gövdesinin sığdığı en yakın yere iner.
+    if (boyutOn(state) && m.pos && !binekUyar(c, m) && [state, before].some((s) => [c.id, m.id].some((id) => s?.combatants[id]?.boyutAsil !== undefined))) {
+      out.push({ type: 'dismounted', actorId: c.id, at: inisYeri(state, c, m) ?? spot(m) ?? m.pos, cost: 0 });
       continue;
     }
     // Ölü ya da kaybolmuş binek (B10): save'siz iner.

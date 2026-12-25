@@ -10,6 +10,7 @@
  * - `coat` (Kuyruk 19): Basic Poison: sonraki isabetlere ek hasar (1 dakika ya da hasar verene dek).
  * Kuyruk 19 eklentileri `srdK19` Game Master anahtarına bağlı.
  */
+import { boyutluEtki, darNotu } from './boyut';
 import { tekParca } from './elmasKabuk';
 import { healRoll } from './healMax';
 import { items } from '../data';
@@ -75,6 +76,11 @@ export function executeUseItem(state: BattleState, actor: Combatant, itemId: str
       coated: { dice: u.dice, type: u.damageType }, icon: '🧪' } });
     return finish(state, events);
   }
+  // Görev BOYUT-GERCEK-2 (190+): Potion of Growth / Diminution boyutu gerçekten değiştirir.
+  const boylu = (effect: ActiveEffect): BattleEvent[] => {
+    const r = boyutluEtki(state, t, effect);
+    return [{ type: 'effect_added', targetId: t.id, effect: r.effect }, ...darNotu(it.name, t.name, r)];
+  };
   if (u.kind === 'effect') {
     if (u.damage) {
       // Potion of Poison: içen CON save (başarıda yarı) ve Poisoned.
@@ -99,12 +105,12 @@ export function executeUseItem(state: BattleState, actor: Combatant, itemId: str
       }
       if (u.cureExhaustion && (t.exhaustion ?? 0) > 0) events.push({ type: 'exhaustion_changed', targetId: t.id, level: 0, reason: it.name });
       if (Object.keys(rest).length) {
-        events.push({ type: 'effect_added', targetId: t.id, effect: { ...(rest as Partial<ActiveEffect>), id: `item:${itemId}`, name: it.name, sourceId: actor.id, until: state.round + u.rounds - 1 } });
+        events.push(...boylu({ ...(rest as Partial<ActiveEffect>), id: `item:${itemId}`, name: it.name, sourceId: actor.id, until: state.round + u.rounds - 1 }));
       }
       return finish(state, events);
     }
     if (u.effect) {
-      events.push({ type: 'effect_added', targetId: t.id, effect: { ...(u.effect as Partial<ActiveEffect>), id: `item:${itemId}`, name: it.name, sourceId: actor.id, until: state.round + u.rounds - 1 } });
+      events.push(...boylu({ ...(u.effect as Partial<ActiveEffect>), id: `item:${itemId}`, name: it.name, sourceId: actor.id, until: state.round + u.rounds - 1 }));
     }
     return finish(state, events);
   }

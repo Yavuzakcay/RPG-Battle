@@ -109,15 +109,21 @@ describe('boyut değişimi: silüetsiz', () => {
     expect(html).not.toMatch(/don-isik|data-fx/);
     expect(say(html, 'class="initials"')).toBe(1);
   });
-  it('Enlarge/Reduce ve Large Form jetonun boyunu değiştirmez (motorda yalnız etki): oynayacak bir şey yok', () => {
+  it('Enlarge/Reduce ve Large Form (189+): jeton gerçekten büyür, geçiş kendiliğinden oynar; bitince geri; 188de oynayacak bir şey yok', () => {
     const buyucu = mk('A', { ownerId: 'p1', hp: 60, maxHp: 60, level: 9, spellNames: ['Enlarge/Reduce'], spellSlots: [4, 4, 4], spellSaveDc: 30, spellAttack: 9, spellMod: 5 });
     const ogre = { ...combatantFromMonster(getMonster('ogre'), { id: 'B' }), saves: LOW };
-    const x = yap(arena(buyucu, ogre), { type: 'cast_spell', actorId: 'A', spellName: 'Enlarge/Reduce', slotLevel: 2, targetId: 'B', choice: 'Enlarge', crossSide: true } as Command);
-    const y = yap(arena(kisi('goliath')), { type: 'use_feature', actorId: 'A', feature: 'srd19:large-form' } as Command);
-    for (const [z, id] of [[x, 'B'], [y, 'A']] as const) {
+    const buyut = (s: BattleState) => yap(s, { type: 'cast_spell', actorId: 'A', spellName: 'Enlarge/Reduce', slotLevel: 2, targetId: 'B', choice: 'Enlarge', crossSide: true } as Command);
+    const dev = (s: BattleState) => yap(s, { type: 'use_feature', actorId: 'A', feature: 'srd19:large-form' } as Command);
+    const olcek = (x: Adim, id: string) => [x.once, x.sonra].map((s) => tokenScale(s.combatants[id]!));
+    const x = buyut(arena(buyucu, ogre)), y = dev(arena(kisi('goliath')));
+    expect([turler(x), turler(y)]).toEqual([[['B', 'boy']], [['A', 'boy']]]);
+    // Ogre Large → Huge; Goliath kendi ırk ölçeğinden (1,4) boyut sınıflarının oranıyla (1 → 1,5).
+    expect([olcek(x, 'B'), olcek(y, 'A')]).toEqual([[1.5, 2], [1.4, 1.4 * 1.5]]);
+    const geri = uygula(y.sonra, [{ type: 'effect_ended', targetId: 'A', effectId: 'srd19:large-form', name: 'Large Form', reason: 'expired' }]);
+    expect([turler(geri), olcek(geri, 'A')[1]]).toEqual([[['A', 'boy']], 1.4]);
+    for (const [z, id] of [[buyut({ ...arena(buyucu, ogre), kuralSurumu: 188 }), 'B'], [dev({ ...arena(kisi('goliath')), kuralSurumu: 188 }), 'A']] as const) {
       expect(z.sonra.combatants[id]!.effects?.some((e) => e.size === 1)).toBe(true);
-      expect([z.sonra.combatants[id]!.size, tokenScale(z.sonra.combatants[id]!)]).toEqual([z.once.combatants[id]!.size, tokenScale(z.once.combatants[id]!)]);
-      expect(turler(z)).toEqual([]);
+      expect([turler(z), olcek(z, id)[0] === olcek(z, id)[1]]).toEqual([[], true]);
     }
   });
   it('süren dönüşümü kesmez; bitince ya da başka boyut değişiminden sonra yeniden oynar', () => {
@@ -180,19 +186,23 @@ describe('likantrop', () => {
 
 describe('ek paketin biçim güçleri', () => {
   afterEach(() => applyPackSubclasses([]));
-  const bicimle = (): Adim => {
+  const bicimle = (kuralSurumu?: number): Adim => {
     const r = validatePack(pilot, { taken: classData.subclasses.map((s) => s.id), packs: [] });
     if (!r.ok) throw new Error(JSON.stringify(r.errors));
     applyPackSubclasses(r.pack.subclasses);
-    const k = kitArena({ cls: 'cleric', sub: 'safak-bekcisi', level: 10 });
+    const k = kitArena({ cls: 'cleric', sub: 'safak-bekcisi', level: 10, ...(kuralSurumu ? { kuralSurumu } : {}) });
     return yap(k.state, { type: 'use_feature', actorId: 'A', feature: 'pk:safak-bekcisi/safak-bicimi:bonus' } as Command, P1, () => 0.5);
   };
   it('güç açılınca dönüşüm, bitince kısa dönüş (figür aynı kalsa da)', () => {
-    const x = bicimle();
+    const x = bicimle(189);
     expect(turler(x)).toEqual([['A', 'donusum']]);
     expect(adim(x).yaz).toHaveLength(1);
     const biter = uygula(x.sonra, [{ type: 'effect_ended', targetId: 'A', effectId: formId('A', 'safak'), name: 'x', reason: 'expired' } as unknown as BattleEvent]);
     expect(turler(biter)).toEqual([['A', 'donus']]);
+  });
+  it('BOYUT-GERCEK-2 (190+): güç yaratığı büyütüyorsa silüetsiz boy geçişi', () => {
+    const x = bicimle();
+    expect([x.sonra.combatants.A!.size, turler(x)]).toEqual(['L', [['A', 'boy']]]);
   });
   it('eşyanın biçim ilkeli ve beden değiştirmeyen güçler (paketHaric) dönüşüm değildir', () => {
     const x = bicimle(), a = x.once.combatants.A!, P = a.paket!;

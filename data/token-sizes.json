@@ -20,6 +20,12 @@
     "dragonborn": 1.25,
     "goliath": 1.4
   },
+  "irkKademe": {
+    "not": "BOYUT-GERCEK-2 (yalnız görünüm; kullanıcı kararı): boyutu etkiyle büyüyen kısa ırkların jeton ölçeği, sırayla kendi boyu, +1 ve +2 kademe. Tabloda olmayan ırk ve küçülme boyut sınıflarının oranıyla. Boyut sınıfı ve kaplanan altıgen kademeden gelir.",
+    "halfling": [0.5, 0.75, 1],
+    "gnome": [0.5, 0.75, 1],
+    "dwarf": [0.75, 1, 1.5]
+  },
   "okunabilirlik": {
     "not": "Serüven öncesi (yalnız arayüz): dar ekranda jeton okunabilirliği. Ekran pikseli cinsinden alt sınırlar; mekanik ve tıklama alanı (tek altıgen) değişmez. darEkranAltigenPx: ekrandaki altıgen MIN_HEX_PX'ten (44) darsa (telefon dikey) küçük haritada da kamera açılır ve varsayılan yakınlaştırma altıgeni bu genişliğe getirir. minJetonPx: jetonun ekrandaki en küçük çapı (Tiny/Small yalnız görselde büyür, en çok Medium kadar). minHpPx: HP çubuğunun ekrandaki en küçük kalınlığı (hpDunya: dünya biriminde varsayılan kalınlık). minRozetPx: durum rozetinin ekrandaki en küçük yazı boyu (rozetDunya: dünya biriminde yazı boyu), rozetAzami: rozet büyütme üst sınırı.",
     "darEkranAltigenPx": 56,
@@ -83,6 +89,23 @@
     },
     "rozet": {
       "yazi": 22
+    },
+    "alcak": {
+      "not": "SUZULME-GORUNUM: irtifası enCokFt ve altı olan uçan ile süzülen (hover) yaratık: figür gölgenin tam üstünde (sağa kayma ve ip yok). bosluk: ayaklarla gölgenin üst kenarı arası, figür boyunun katı; enCokFt'in üstünde (süzülen boss kendi turunda uçarken) yükselme ftBolen ile sürer. golge: yumuşak kenarlı koyu oval, yaratık yerde dursaydı ayak çizgisinin olacağı yerde; en = figür eninin katı, basiklik = boy / en, koyu = ortadaki opaklık. kareEn: kare jetonda figürün eni (jeton kutusunun katı). salinim: figür sureMs'de bir yavaşça iner çıkar (boy = figür boyunun katı); en yüksekteyken gölge golgeBoy katına küçülür, opaklığı golgeSolma katına iner. Baygın, yerde, uyuyan, taşlaşmış ve ölü jeton sallanmaz; hareketi azalt, kapalı efekt ayarı ve gizli sekme durdurur.",
+      "enCokFt": 10,
+      "bosluk": 0.2,
+      "kareEn": 0.7,
+      "golge": {
+        "en": 0.5,
+        "basiklik": 0.42,
+        "koyu": 0.85
+      },
+      "salinim": {
+        "sureMs": 3600,
+        "boy": 0.03,
+        "golgeBoy": 0.88,
+        "golgeSolma": 0.72
+      }
     }
   }
 }
