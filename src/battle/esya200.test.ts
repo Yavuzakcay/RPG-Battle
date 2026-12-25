@@ -7,7 +7,7 @@ import ekVeri from '../../data/esya-etki-ek.json';
 import katalog from '../../data/items-katalog.json';
 import { items } from '../data';
 import { setDefaultRuleVersion } from './create';
-import { buyucu, esyaSahnesi, o, zar, type Kahraman, type Kur, type Sahne, type Sonuc, type Zarlar } from './metinKit';
+import { buyucu, esyaSahnesi, mk, o, zar, type Kahraman, type Kur, type Sahne, type Sonuc, type Zarlar } from './metinKit';
 import { METIN_DUZELT2_VERSION } from './metinDuzelt2Surum';
 import type { DiceHook, Rng } from '../rules/dice';
 import type { ReactionRequest } from '../rules/reactionChoice';
@@ -407,12 +407,40 @@ describe('birikme ve fırlatma', () => {
   });
 });
 
+describe('Süvari Hücum Kargısı: binekten düşme kurtarması avantajlı', () => {
+  /** A biner, bineği yanındaki düşman iter: DEX 10 kurtarması. Ardından, hâlâ binekteyken sıradan bir DEX kurtarması (Sacred Flame). */
+  const it2 = (surum: number, esya: string[]) => {
+    const r = esyaSahnesi(esya, { ...(esya.length ? { silah: 'Lance' } : {}), B: { strScore: 18, modifiers: { str: 4, dex: 0, con: 0, int: 0, wis: 0, cha: 0 }, ...buyucu(['Sacred Flame']) } },
+      { surum, place: { B: o(5, 3), C: o(1, 7) }, extra: [mk('H', { ownerId: 'p1', size: 'L', speed: 60, hp: 200, maxHp: 200, saves: { str: -20, dex: -20, con: 0, int: 0, wis: 0, cha: 0 } })] });
+    r.yama('H', { pos: o(4, 3) });
+    expect(r.yap({ type: 'mount', actorId: 'A', mountId: 'H' }).hata).toBeUndefined();
+    r.turaGel('B');
+    const e = r.yap({ type: 'shove', actorId: 'B', targetId: 'H', effect: 'push' });
+    const dusme = e.events.find((x) => x.type === 'save_resolved' && x.label === 'Binekten düşme');
+    r.taze('B');
+    const f = r.yap({ type: 'cast_spell', actorId: 'B', spellName: 'Sacred Flame', targetId: 'A' } as Command);
+    const ates = f.events.find((x) => x.type === 'save_resolved' && x.targetId === 'A');
+    return { hata: e.hata ?? f.hata, dusme: dusme?.type === 'save_resolved' ? [dusme.mode, dusme.d20.length] : null, ates: ates?.type === 'save_resolved' ? ates.d20.length : null };
+  };
+  it('200: yalnız düşme kurtarmasında iki d20; 199: binekteyken bütün DEX kurtarmalarında', () => {
+    // Çöl sıcağı Sacred Flame kurtarmasını dezavantajlı yapar (iki d20); kargının avantajı işleseydi ikisi birbirini götürürdü (tek d20).
+    expect(it2(V, ['lancers-charge-lance'])).toEqual({ hata: undefined, dusme: ['advantage', 2], ates: 2 });
+    expect(it2(V, [])).toEqual({ hata: undefined, dusme: ['normal', 1], ates: 2 });
+    expect(it2(ONCE, ['lancers-charge-lance']).ates).toBe(1);
+  });
+});
+
 describe('tüketilen eşyaların adı', () => {
   it('iki bombanın düğmesi ve rozeti ayrı adla görünür', () => {
     const r = sahne(['cinder-cluster-bomb', 'rimeburst-orb'], V);
     const ad = (r.c('A').features ?? []).filter((f) => f.key.startsWith('pk:esya:')).map((f) => f.name);
     expect(new Set(ad).size).toBe(ad.length);
     expect(ad).not.toContain('Nasıl kullanılır');
+  });
+  it('kart cümleleri yarım kalmaz: parantez kapanır, satır noktalı virgülle bitmez', () => {
+    const yarim = items.flatMap((i) => (((i as { katalog?: { ozellikler?: Array<{ ad: string; metin: string }> } }).katalog?.ozellikler ?? [])
+      .filter((x) => x.metin.split('(').length !== x.metin.split(')').length || /[;,(]$/.test(x.metin)).map((x) => `${i.name}: ${x.ad}`)));
+    expect(yarim).toEqual([]);
   });
 });
 void buyucu;

@@ -1841,13 +1841,13 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Hasar: 1d10 + 2 kesici hasarı; Finesse, Reach (10 ft) ve Two-Handed özelliklidir (Heavy özelliği kalkmıştır;",
+      "metin": "Hasar: 1d10 + 2 kesici hasarı; Finesse, Reach (10 ft) ve Two-Handed özelliklidir.",
       "durum": "calisir",
       "not": "YAKINDA-SIFIR (kural sürümü 136): taban silah glaive; fark (+Finesse, −Heavy) silah özelliği gücüyle uygulanır."
      },
      {
       "ad": "Silahın ek etkisi",
-      "metin": "STR veya DEX seçilebilir).",
+      "metin": "Heavy özelliği kalkmıştır; STR veya DEX seçilebilir.",
       "durum": "calisir",
       "not": "YAKINDA-SIFIR (kural sürümü 136) ile bağlandı."
      },
@@ -4079,13 +4079,13 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Hasar: 1d6 + 1 kuvvet hasarı; Ammunition, Light ve Loading özelliklidir (menzil 30/120 ft;",
+      "metin": "Hasar: 1d6 + 1 kuvvet hasarı; Ammunition, Light ve Loading özelliklidir (menzil 30/120 ft).",
       "durum": "calisir",
       "not": "YAKINDA-SIFIR (kural sürümü 136): taban silah hand-crossbow; fark (hasar türü kuvvet) silah özelliği gücüyle uygulanır."
      },
      {
       "ad": "Silahın ek etkisi",
-      "metin": "DEX kullanılır).",
+      "metin": "DEX kullanılır.",
       "durum": "calisir",
       "not": "YAKINDA-SIFIR (kural sürümü 136) ile bağlandı."
      },
@@ -5537,12 +5537,12 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Hasar: sabit 2 delici hasarı (1 + 1; Ammunition ve Loading özelliklidir (menzil 25/100 ft).",
+      "metin": "Hasar: sabit 2 delici hasarı (1 + 1; DEX eklenmez). Ammunition ve Loading özelliklidir (menzil 25/100 ft).",
       "durum": "calisir"
      },
      {
       "ad": "Silahın ek etkisi",
-      "metin": "DEX eklenmez) ve 1d6 zehir hasarı;",
+      "metin": "Her isabette 1d6 zehir hasarı.",
       "durum": "calisir",
       "not": "YAKINDA-SIFIR (kural sürümü 136): eşyanın zehir ek hasarı (1d6) silahın isabetinde (onHit)."
      },
@@ -5649,12 +5649,12 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Hasar: 1d4 + 1 ezici hasarı ve 1d4 kuvvet hasarı; Ammunition özelliklidir (menzil 30/120 ft;",
+      "metin": "Hasar: 1d4 + 1 ezici hasarı ve 1d4 kuvvet hasarı; Ammunition özelliklidir (menzil 30/120 ft).",
       "durum": "calisir"
      },
      {
       "ad": "Silahın ek etkisi",
-      "metin": "DEX kullanılır; tek elle ateşlenir).",
+      "metin": "DEX kullanılır; tek elle ateşlenir.",
       "durum": "calisir",
       "not": "YAKINDA-SIFIR (kural sürümü 136): Sling SRD'de DEX ile ve tek elle atılır."
      },

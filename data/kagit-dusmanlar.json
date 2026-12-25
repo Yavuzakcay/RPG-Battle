@@ -511,6 +511,11 @@
             "not": {
               "tr": "Dağın Gazabı: öfkesi büyür, vuruşları ağırlaşır",
               "en": "Mountain's Wrath: his fury grows and his blows land harder"
+            },
+            "notEski": {
+              "surum": 200,
+              "tr": "Dağın Gazabı: arena sütunları devrilir",
+              "en": "Mountain's Wrath: the arena pillars fall"
             }
           },
           "gorsel": "tarvok",
@@ -787,6 +792,11 @@
             "not": {
               "tr": "Kara Gölge Kanatları: gölgeler kılıcını sarar, vuruşlarına nekrotik hasar eklenir",
               "en": "Black Shadow Wings: shadows wrap his blade and his hits deal extra Necrotic damage"
+            },
+            "notEski": {
+              "surum": 200,
+              "tr": "Kara Gölge Kanatları açılır",
+              "en": "Black shadow wings unfurl"
             }
           },
           "yz": {

@@ -1287,6 +1287,8 @@ export interface Faz2Block {
   efsaneviEk?: number;
   /** Günlük ve kart metni. */
   not?: { tr: string; en: string };
+  /** METIN-DUZELT PR B: metin düzeltildiyse `surum` altındaki savaşın eski metni (savaşçıya yazılmaz; `faz2Kopya`). */
+  notEski?: { surum: number; tr: string; en: string };
   /** YAKINDA-SIFIR Tur 7: blok bu kural sürümünden önce yok sayılır (Bölük kuralı 136). */
   surum?: number;
 }

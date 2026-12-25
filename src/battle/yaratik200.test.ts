@@ -3,12 +3,15 @@
  * (`harita/belgeler/METIN-DENETIM-2.md` 3. bölüm). Her gücün 199'daki hâli de sınanır: eski savaş aynen.
  */
 import { afterEach, describe, expect, it } from 'vitest';
+import kagitlar from '../../data/kagit-dusmanlar.json';
 import bizim from '../../data/multiattack-bizim.json';
 import { getMonster } from '../data';
+import type { CharacterSheet } from '../rules/stats';
 import srdCanavar from '../../data/srd/monsters.json';
 import { chooseEnemyCommand } from './ai';
 import { legendaryOf, legendarySave } from './boss';
-import { setDefaultRuleVersion } from './create';
+import { withBossProfil } from './bossProfil';
+import { combatantFromMonster, combatantFromSheet, setDefaultRuleVersion } from './create';
 import { METIN_DUZELT2_VERSION } from './metinDuzelt2Surum';
 import { buyucu, mk, o, yaratikSahnesi, zar, type Kur, type Sonuc, type Yaratik } from './metinKit';
 import { applyEvents } from './reduce';
@@ -235,6 +238,19 @@ describe('Cosmic Phoenix: Rebirth from Ashes', () => {
   it('Halo: turuna yanında başlayan düşmanın Mirror Image\'ı dağılır', () => {
     const suret = (surum: number) => { const r = yar('kozmik-anka', surum, { A: { effects: [etki({ id: 'spells:mirror-image', name: 'Mirror Image', images: 3 })] } }); r.turaGel('A'); return !!r.c('A').effects?.some((e) => e.images); };
     expect([suret(V), suret(ONCE)]).toEqual([false, true]);
+  });
+});
+
+describe('faz metni günlüğe de girer: eski savaş eski metnini görür', () => {
+  type Kagit = { sheet: CharacterSheet };
+  it('Hex, Tarvok, Titan, Cosmic Phoenix: 199 eski metin, 200 yeni; savaşçıya `notEski` yazılmaz', () => {
+    const kagit = (id: string, v: number) => { setDefaultRuleVersion(v); const { sheet } = (kagitlar as unknown as { kagitlar: Record<string, Kagit> }).kagitlar[id]!; return withBossProfil(combatantFromSheet(sheet, { id: 'X', ownerId: 'gm' }), sheet.bossProfili, v); };
+    const canavar = (id: string, v: number) => { setDefaultRuleVersion(v); return combatantFromMonster(getMonster(id), { id: 'X', name: 'X' }); };
+    for (const [ad, kur, eski, yeni] of [['hex', kagit, 'Kara Gölge Kanatları açılır', 'nekrotik'], ['tarvok', kagit, 'arena sütunları', 'ağırlaşır'], ['titan-of-nightmare', canavar, 'yalnız günlük', 'dört dokunaç'], ['kozmik-anka', canavar, 'geçici canla', 'Ember Egg']] as const) {
+      expect(kur(ad, ONCE).faz2?.not?.tr, ad).toContain(eski);
+      expect(kur(ad, V).faz2?.not?.tr, ad).toContain(yeni);
+      for (const v of [ONCE, V]) expect(JSON.stringify(kur(ad, v)), ad).not.toContain('notEski');
+    }
   });
 });
 

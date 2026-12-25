@@ -25,7 +25,7 @@ import { TE99_VERSION, te99On } from './te99Surum';
 import { KANCA122_VERSION } from './kanca122Surum';
 import { KARAR101_VERSION } from './karar101Surum';
 import { KAPSAM103_VERSION } from './kapsam103Surum';
-import { FAZ2_VERSION } from './faz2Surum';
+import { FAZ2_VERSION, faz2Kopya } from './faz2Surum';
 import { monsterSenses } from '../rules/duyu';
 export { monsterSenses };
 import { BOSS_ATOLYE_VERSION } from './bossAtolyeSurum';
@@ -785,7 +785,7 @@ export function combatantFromMonster(
     vulnerabilities: monster.vulnerabilities ?? [],
     packTactics: monster.packTactics ?? false,
     // Görev KATALOG-F0 (107+): yarı can fazı bloğu (kopya; replay veri dosyasından bağımsız).
-    ...(monster.faz2 && v >= Math.max(FAZ2_VERSION, monster.faz2.surum ?? 0) ? { faz2: { ...monster.faz2 } } : {}),
+    ...(monster.faz2 && v >= Math.max(FAZ2_VERSION, monster.faz2.surum ?? 0) ? { faz2: faz2Kopya(monster.faz2, v) } : {}),
     // Görev BOSS-ATOLYESI (124+): sıralı fazlar (görseller çözülür) ve iki savunma (kopya; replay veri dosyasından bağımsız).
     ...(v >= BOSS_ATOLYE_VERSION ? bossGuardsOf(monster) : {}),
     ...(monsterPhase(monster.traits) ? { phase: monsterPhase(monster.traits) } : {}),

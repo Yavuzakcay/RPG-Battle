@@ -353,7 +353,8 @@ function cosmicPhoenix(id) {
     attacks: [beak.atk, talons.atk, glide, starFlame],
     traits: 'Uçma 150 ft. Legendary Resistance (4/Day), Cosmic Star Flame, Halo That Burns Veil and Sleep, Hunter Soul Bond, Rebirth from Ashes. Multiattack: The phoenix makes one Cosmic Beak attack and two Starfire Talons attacks.',
     immunities: ['fire', 'radiant', 'necrotic', 'psychic'],
-    faz2: { esik: 0.05, geciciCan: 450, nefesDoldur: true, not: { tr: 'Rebirth from Ashes: 0 HP\'ye düşünce Supernova patlar ve yerinde Ember Egg kalır; yumurta kırılmazsa Kozmik Anka sonraki tur başında 450 HP ve yenilenmiş Celestial Glide ile doğar.', en: 'Rebirth from Ashes: when it drops to 0 Hit Points it detonates a Supernova and leaves an Ember Egg; if the egg isn\'t destroyed, the Cosmic Phoenix rises at the start of the next turn with 450 Hit Points and a recharged Celestial Glide.' } },
+    faz2: { esik: 0.05, geciciCan: 450, nefesDoldur: true, not: { tr: 'Rebirth from Ashes: 0 HP\'ye düşünce Supernova patlar ve yerinde Ember Egg kalır; yumurta kırılmazsa Kozmik Anka sonraki tur başında 450 HP ve yenilenmiş Celestial Glide ile doğar.', en: 'Rebirth from Ashes: when it drops to 0 Hit Points it detonates a Supernova and leaves an Ember Egg; if the egg isn\'t destroyed, the Cosmic Phoenix rises at the start of the next turn with 450 Hit Points and a recharged Celestial Glide.' },
+      notEski: { surum: 200, tr: 'Rebirth from Ashes (yaklaşık): Kozmik Anka 450 geçici canla ve yenilenmiş Celestial Glide ile göğe yükselir.', en: 'Rebirth from Ashes (approximate): the Cosmic Phoenix rises with 450 Temporary Hit Points and a recharged Celestial Glide.' } },
     unsupported: [
       ...(id.endsWith('-savas') ? ['Savaş varyantı: kozmik-anka ile aynı değerler; Dungeondex\'te gizli'] : []),
       'Boyut: 7 altıgen (Huge); çok altıgen yalnız multiHex açıkken',
@@ -498,7 +499,8 @@ function titanOfNightmare() {
     attacks: [tentacle.atk, gaze, fling, lightning, swallow],
     traits: 'Uçma 60 ft. Amphibious, Siege Monster, Legendary Resistance (5/Day, or 6/Day in Lair), Non-Euclidean Aura, Alpha Resonance, The Sleeper Awakens. Multiattack: The Titan uses Maddening Gaze, then makes three Eldritch Tentacle attacks; it can replace two of them with Cosmic Fling, Void-Lightning Strike, or Abyssal Swallow.',
     resistances: ['force', 'necrotic', 'thunder'], immunities: ['lightning', 'psychic', 'acid', 'cold'],
-    faz2: { esik: 0.5, not: { tr: 'The Sleeper Awakens: su ve kıyı zorlu arazi olur, düşmanlar her tur merkeze çekilir, aurası 90 ft olur, Multiattack dört dokunaç vurur (ek can yok).', en: 'The Sleeper Awakens: water and shore become difficult terrain, foes are pulled toward the center each round, its aura grows to 90 feet, and Multiattack strikes with four tentacles (no extra Hit Points).' } },
+    faz2: { esik: 0.5, not: { tr: 'The Sleeper Awakens: su ve kıyı zorlu arazi olur, düşmanlar her tur merkeze çekilir, aurası 90 ft olur, Multiattack dört dokunaç vurur (ek can yok).', en: 'The Sleeper Awakens: water and shore become difficult terrain, foes are pulled toward the center each round, its aura grows to 90 feet, and Multiattack strikes with four tentacles (no extra Hit Points).' },
+      notEski: { surum: 200, tr: 'The Sleeper Awakens: su ve kıyı zorlu arazi olur, düşmanlar her tur merkeze çekilir, aura 90 ft, Multiattack 4 dokunaç (yalnız günlük; ek can yok).', en: 'The Sleeper Awakens: water and shore become difficult terrain, foes are pulled toward the center each round, aura 90 ft, Multiattack 4 tentacles (log only; no extra Hit Points).' } },
     unsupported: [
       'Faz 3 / 3 (ada haritası); 1.150 HP tek can çubuğu',
       'Boyut: 19 altıgen (Gargantuan); çok altıgen yalnız multiHex açıkken',
