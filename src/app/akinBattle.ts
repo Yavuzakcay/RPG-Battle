@@ -11,10 +11,12 @@ import type { SavedCharacter } from '../rules/builder';
 import { currentStop, executeJourney, isFinalStop } from '../journey/engine';
 import { AKIN_HARITALAR, akinKapali, akinRotasi, type AkinUzunluk, type AkinZorluk } from '../journey/akin';
 import { akinBiyomu, biyomRotasi, seyrelt, type HaritaYeri } from '../journey/akinBiyom';
+import { deneme } from '../journey/kosu';
 import type { JourneyCommand, JourneyRoute, JourneyState, JourneyStop } from '../journey/types';
 import { GM_CONTEXT, dispatch, type Session } from '../ui/session';
 import { AKIN_UYE } from './akinKayit';
 import { akinOdulleri, tekKullanimlik } from './akinOdul';
+import { MALEK, malekDusmanlari, malekRotasi } from './malekKosusu';
 import { durakDusmanlari, durakPartisi, uyeDurumlari } from './durakSavasi';
 import { hazirUygun } from './hazirKarsilasma';
 import { createMapBattle } from './setup';
@@ -45,15 +47,16 @@ export function akinGuzergahi(levels: readonly number[], zorluk: AkinZorluk, uzu
   return biyomRotasi(b, { levels, zorluk, uzunluk, uygun: (mapId, variantId) => { const f = uygun(mapId, variantId); return (id) => f(id) && yerlesir({ mapId, variantId }, id); } }, seed);
 }
 
-/** Başlatma komutu: üyeler karakterlerin kopyası, dinlenmiş (asıl karakterin yarası ve kaybı koşuya, koşununki asıla geçmez). */
+/** Başlatma komutu (`biyom` Malek Koşusu olabilir: orada zorluk ve uzunluk yok): üyeler karakterlerin kopyası, dinlenmiş (asıl karakterin yarası ve kaybı koşuya, koşununki asıla geçmez). */
 export function akinBaslat(chars: readonly SavedCharacter[], zorluk: AkinZorluk, uzunluk: AkinUzunluk, seed: number, biyom?: string): JourneyCommand {
   const kopya = structuredClone(chars.map((c) => ({ id: `${AKIN_UYE}${c.id}`, name: c.sheet.name, sheet: c.sheet })));
+  if (biyom === MALEK) return { type: 'start', id: `akin-${seed}`, route: malekRotasi(kopya.map((c) => c.sheet.level)), seed, difficulty: 'normal', progression: 'milestone', party: kopya };
   const komut: Extract<JourneyCommand, { type: 'start' }> = { type: 'start', id: `akin-${seed}`, route: akinGuzergahi(kopya.map((c) => c.sheet.level), zorluk, uzunluk, seed, biyom), seed, difficulty: zorluk, progression: 'milestone', party: kopya };
   const r = executeJourney(null, komut, seededRng(seed));
   return r.ok ? { ...komut, route: { ...komut.route, stops: yerlesenDuraklar(r.state) } } : komut;
 }
 
-const kurulumRng = (j: JourneyState): Rng => seededRng((j.seed + (j.stop + 1) * 7919) >>> 0);
+const kurulumRng = (j: JourneyState): Rng => seededRng((j.seed + (j.stop + 1) * 7919 + (deneme(j) - 1) * 104729) >>> 0);
 
 /**
  * Durağın savaşını kurar ve başlatır (otomatik yerleşim; elle yerleştirecek Game Master yok). İri gövdeler düşman bölgesine
@@ -64,12 +67,13 @@ function savasKur(j: JourneyState, rng: Rng): { session: Session; harita: Harita
   const stop = currentStop(j);
   if (stop?.kind !== 'battle' || !stop.harita || !stop.enemies || j.stopDone) return null;
   const dusmanlar = stop.enemies;
+  const malek = j.route.kosu?.ozel === 'malek';
   const dene = (harita: HaritaYeri, zar: Rng, enemies = dusmanlar) => ({
     harita, enemies,
-    session: dispatch(createMapBattle([...durakPartisi(j), ...durakDusmanlari(enemies)], { ...harita, goals: null, ruleToggles: akinKapali(harita.mapId) }, zar), { type: 'start_battle' }, zar, GM_CONTEXT),
+    session: dispatch(createMapBattle([...durakPartisi(j), ...(malek ? malekDusmanlari(enemies) : durakDusmanlari(enemies))], { ...harita, goals: null, ruleToggles: akinKapali(harita.mapId) }, zar), { type: 'start_battle' }, zar, GM_CONTEXT),
   });
   const ilk = dene(stop.harita, rng);
-  if (ilk.session.state.status !== 'setup') return ilk;
+  if (ilk.session.state.status !== 'setup' || malek) return ilk;
   if (akinBiyomu(j.route.kosu?.biyom)) for (let l = seyrelt(dusmanlar); l; l = seyrelt(l)) {
     const s = dene(stop.harita, kurulumRng(j), l);
     if (s.session.state.status !== 'setup') return s;
@@ -123,5 +127,5 @@ export function akinSonucu(j: JourneyState, final: BattleState): JourneyCommand 
   const harcanan = harcananlar(j, final);
   const party = j.party.map((m) => ({ ...m, status: statuses[m.id] ?? m.status, sheet: harcanan[m.id] ? { ...m.sheet, itemNames: m.sheet.itemNames.filter((n) => !harcanan[m.id]?.includes(n)) } : m.sheet }));
   return { type: 'battle_result', outcome: won ? 'won' : 'lost', statuses, xp: 0, ...(Object.keys(harcanan).length ? { harcanan } : {}),
-    ...(won && !isFinalStop(j) ? { oduller: akinOdulleri(j, party) } : {}) };
+    ...(won && !isFinalStop(j) && !j.route.kosu?.odulsuz ? { oduller: akinOdulleri(j, party) } : {}) };
 }

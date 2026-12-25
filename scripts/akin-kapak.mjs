@@ -1,7 +1,7 @@
 /**
  * AKIN-BIYOM: Akın kurulumundaki biyom kartlarının küçük görselleri. `node scripts/akin-kapak.mjs`: her biyomun `kapak` haritasının
  * (data/akin.json) v2 gündüz görselinden ortadan kırpılmış 480×216 webp → public/akin/<biyom>.webp; Karışık, bütün biyomlardan birer
- * dikey dilim. Harita görselleri yalnız okunur. Kapak haritası değişirse yeniden çalıştırılır.
+ * dikey dilim. Malek Koşusu kartı: Çekirdek Taht'ın önünde Kara Malek (iki kat en). Harita görselleri yalnız okunur. Kapak haritası değişirse yeniden çalıştırılır.
  */
 import { mkdirSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import sharp from 'sharp';
@@ -23,4 +23,7 @@ for (const b of biyomlar) await yaz(sharp(gorsel(b.kapak)).resize(EN, BOY, { fit
 // Karışık kartı telefonda iki sütun kaplar: iki kat en.
 const dilim = (EN * 2) / biyomlar.length;
 const parcalar = await Promise.all(biyomlar.map(async (b, i) => ({ input: await sharp(gorsel(b.kapak)).resize(Math.round(BOY * 1.78), BOY, { fit: 'cover' }).extract({ left: Math.round((BOY * 1.78 - dilim) / 2), top: 0, width: dilim, height: BOY }).toBuffer(), left: i * dilim, top: 0 })));
+const taht = await sharp(gorsel('malek-kara')).resize(EN * 2, BOY, { fit: 'cover', position: 'centre' }).toBuffer();
+const kara = await sharp('public/boss/malek-kara.webp').resize({ height: BOY - 8 }).toBuffer();
+await yaz(sharp(taht).composite([{ input: kara, left: 560, top: 8 }]), 'malek');
 await yaz(sharp({ create: { width: EN * 2, height: BOY, channels: 3, background: '#000' } }).composite(parcalar), 'karisik');
