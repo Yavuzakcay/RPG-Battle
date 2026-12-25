@@ -21,12 +21,14 @@ import { araziSiperi, lineOfFire, type LineOfFire } from '../cover';
 import { sheetFoe } from '../create';
 import { bonusOptionsOf } from '../economy';
 import { isAirborne } from '../flight';
+import { canSee } from '../maprules';
 import { terrainAt } from '../movement';
 import { speedHexes } from '../reduce';
 import { hiddenFromTruesight, knowsWhere } from '../sight';
 import { gizlenBaglami, hideCheck, hideSpot } from '../stealth';
 import type { BattleEvent, BattleState, Combatant, Command } from '../types';
 import { yzGizliOn } from '../yzGizliSurum';
+import { yzKaranlikOn } from '../yzKaranlikSurum';
 import { difficultyOf } from './evaluate';
 import { attackClassP } from './preview';
 
@@ -190,8 +192,10 @@ export function siperYeri(s: BattleState, actor: Combatant, now: Command, gorune
   const siper = (h: Offset): number => karsi.reduce((n, f) => { const l = araziSiperi(s, f, { ...actor, pos: h }, hat); return n + (l.blocked ? 5 : l.cover); }, 0);
   const s0 = siper(actor.pos);
   if (s0 >= 5 * karsi.length) return null;
-  const p0 = isabet(x.dene(s, actor, now).events, actor.id);
+  const vurus = x.dene(s, actor, now).events, p0 = isabet(vurus, actor.id);
   if (p0 === null) return null;
+  // YZ-KARANLIK (194+): karanlıkta hedefini göremeyeceği yere geçmez (orada kendi kararı artık o hedefe atmaz, atışı yanıyordu).
+  const hedefler = yzKaranlikOn(s) ? karsi.filter((f) => vurus?.some((e) => e.type === 'attack_resolved' && e.actorId === actor.id && e.targetId === f.id)) : [];
   const size = { cols: s.map.tiles[0]?.length ?? 0, rows: s.map.tiles.length };
   const verir = (h: Offset): boolean => { const t = terrainAt(s, h); return t.cover > 0 || !!t.blocksSight; };
   const enYakin = Math.min(d0, hexesWithin(G.siperYakinFt, s));
@@ -201,6 +205,7 @@ export function siperYeri(s: BattleState, actor: Combatant, now: Command, gorune
   for (const { y } of aday) {
     if (x.risk(s, actor, y.to) >= GUVENLI) continue;
     const orada = x.konumda(s, actor, y.to);
+    if (hedefler.some((f) => !canSee(orada, orada.combatants[actor.id] as Combatant, f))) continue;
     const p = isabet(x.dene(orada, orada.combatants[actor.id] as Combatant, now).events, actor.id);
     if (p === null || p < p0 - 1e-9) continue;
     const git = x.yuru(s, actor, [y]);
