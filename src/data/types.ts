@@ -1095,6 +1095,8 @@ export interface Item {
   kaynak?: 'katalog-1';
   /** Görev KATALOG-1: PDF bilgileri (yalnız `kaynak: 'katalog-1'`). */
   katalog?: KatalogEsya;
+  /** Görev CANAVAR-ESYA: yalnız canavarda ve Dungeondex'te görünür; oyuncu seçemez, ödül olmaz (Barding, Marksman's Eyepatch). */
+  gizli?: true;
   /**
    * Görev YAKINDA-SIFIR Tur 5 (136): yuvaya takılan eşya: `tas` Mühür Taşı (çerçevelenebilir), `efsun` kalıcı efsun (Ancient Imbuement
    * Relic). Karakterde yuvası `muhurYuva` (silah/zırh/tılsım; yoksa tılsım), etkisi `src/rules/sigilSlot.ts`.
