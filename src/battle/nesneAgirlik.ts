@@ -33,8 +33,9 @@ export const throwRangeByWeight = (lb: number): number => data.firlatma.find((b)
 
 const sizeMult = (size: string | undefined): number => (tasima.sizeCarry as Record<string, number>)[size ?? 'M'] ?? 1;
 
-/** Toplam taşıma kapasitesi (lb). */
-export const capacityOf = (c: Combatant): number => c.carryCapLb ?? c.strScore * tasima.capacityPerStr * sizeMult(c.size);
+/** Toplam taşıma kapasitesi (lb). BOYUT-GERCEK (189+): kâğıttan gelen kapasite de boyut değişince boyutların oranıyla değişir. */
+export const capacityOf = (c: Combatant): number => (c.carryCapLb !== undefined ? c.carryCapLb * (c.boyutAsil ? sizeMult(c.size) / sizeMult(c.boyutAsil) : 1)
+  : c.strScore * tasima.capacityPerStr * sizeMult(c.size));
 /** İtme/sürükleme/kaldırma sınırı (lb; STR × 30). */
 export const dragLimitOf = (c: Combatant): number => c.strScore * tasima.dragPerStr * sizeMult(c.size);
 

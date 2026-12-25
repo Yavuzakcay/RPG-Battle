@@ -18,11 +18,14 @@ const FIG_OLCEK = (sizes as unknown as { figurOlcek?: Record<string, number> }).
  * Jetonun görsel ölçeği: oyuncu karakterleri ırktan (tabloda olmayan ırk ve ırksız masum 1),
  * canavarlar boyut sınıfından; jetonda kendi ölçeği varsa o (MUHUR-OLCEK: Mühür Ruhu kademe ölçeği, `Avatar.scale`).
  * DELTA-GORSEL: görselin `figurOlcek` çarpanı varsa onunla çarpılır (geniş yılan gövdeli figür).
+ * BOYUT-GERCEK: Large Form ya da Enlarge/Reduce sürerken (`boyutAsil`) ölçek boyut sınıflarının oranıyla değişir (oyuncu jetonu ve kendi
+ * ölçeği olan görsel de).
  */
-export function tokenScale(c: { side: Combatant['side']; size: Size; civilian?: boolean; raceId?: string; avatar?: { scale?: number; src?: string | null } }): number {
-  if (c.side === 'party') return (c.raceId ? RACE[c.raceId] : undefined) ?? 1;
+export function tokenScale(c: { side: Combatant['side']; size: Size; boyutAsil?: Size; civilian?: boolean; raceId?: string; avatar?: { scale?: number; src?: string | null } }): number {
+  const asil = c.boyutAsil ?? c.size, oran = asil === c.size ? 1 : (SCALE[c.size] ?? 1) / (SCALE[asil] ?? 1);
+  if (c.side === 'party') return ((c.raceId ? RACE[c.raceId] : undefined) ?? 1) * oran;
   const k = c.avatar?.src ? FIG_OLCEK[c.avatar.src] ?? 1 : 1;
-  return (c.avatar?.scale ?? SCALE[c.size] ?? 1) * k;
+  return (c.avatar?.scale ?? SCALE[asil] ?? 1) * oran * k;
 }
 
 /** V2-HARITA-MEKANIK: jetonun boyu fiziksel: ölçekler 5 ft altıgene göre, ince ızgarada (3 ft) altıgen başına 5/3 büyür. */

@@ -31,6 +31,7 @@ import { saveMode, timedCondition } from './durations';
 import { saveDice } from './effectDice';
 import { globalRule } from './ruleControl';
 import { b94On } from './b94Surum';
+import { boyutluEtki } from './boyut';
 import { resourceLeft, type ActiveEffect, type BattleEvent, type BattleState, type Combatant, type UsableFeature } from './types';
 import { te99On } from './te99Surum';
 import { ftToHex, hexToFt } from '../rules/hexScale';
@@ -75,6 +76,14 @@ export function apexCost(state: BattleState, actor: Combatant, f: UsableFeature,
   return f.type;
 }
 
+/** Kendine süreli etki (tür özelliği) olayının etkisi. */
+const selfEffectOf = (state: BattleState, actor: Combatant, f: UsableFeature, e: Extract<UsableFeature['effect'], { kind: 'selfEffect' }>): ActiveEffect =>
+  ({ ...(e.effect as Partial<ActiveEffect>), id: f.key, name: f.name, sourceId: actor.id, until: state.round + e.rounds - 1 }) as ActiveEffect;
+
+/** Görev BOYUT-GERCEK (189+): özelliğin (Large Form) kullanılmasına yalnız büyüyecek yer olmaması engel mi. */
+export const buyumeyeYerYok = (state: BattleState, actor: Combatant, f: UsableFeature): boolean => f.effect.kind === 'selfEffect'
+  && !(f.resource && resourceLeft(actor, f.resource) <= 0) && !actor.effects?.some((x) => x.id === f.key) && boyutluEtki(state, actor, selfEffectOf(state, actor, f, f.effect)).yersiz;
+
 export function apexProblem(state: BattleState, actor: Combatant, f: UsableFeature, cmd: Use): string | null {
   if (!on(state)) return `${f.name} bu kural sürümünde ya da Game Master ayarında kapalı.`;
   const e = f.effect;
@@ -112,6 +121,8 @@ export function apexProblem(state: BattleState, actor: Combatant, f: UsableFeatu
     if (!globalRule(state, 'srdK19')) return `${f.name} bu kural sürümünde ya da Game Master ayarında kapalı.`;
     if (f.resource && resourceLeft(actor, f.resource) <= 0) return `${f.name}: kullanım kalmadı.`;
     if (actor.effects?.some((x) => x.id === f.key) && !e.dash) return `${f.name} zaten etkin.`;
+    // Görev BOYUT-GERCEK (189+; SRD 5.2.1 Large Form "if you're in a big enough space"): büyüyen gövdeye yer yoksa kullanılamaz, hak harcanmaz.
+    if (buyumeyeYerYok(state, actor, f)) return `${f.name}: burada büyüyecek yer yok.`;
     return null;
   }
   if (e.kind === 'shadowMerge') {
@@ -241,7 +252,7 @@ export function executeApex(state: BattleState, actor: Combatant, f: UsableFeatu
   }
   if (e.kind === 'selfEffect') {
     if (f.resource) events.push({ type: 'feature_used', actorId: actor.id, feature: f.resource, remaining: resourceLeft(actor, f.resource) - 1 });
-    if (Object.keys(e.effect).length) events.push({ type: 'effect_added', targetId: actor.id, effect: { ...(e.effect as Partial<ActiveEffect>), id: f.key, name: f.name, sourceId: actor.id, until: state.round + e.rounds - 1 } as ActiveEffect });
+    if (Object.keys(e.effect).length) events.push({ type: 'effect_added', targetId: actor.id, effect: boyutluEtki(state, actor, selfEffectOf(state, actor, f, e)).effect });
     if (e.tempHp) events.push({ type: 'temp_hp', targetId: actor.id, amount: e.tempHp, label: f.name });
     if (e.dash) events.push({ type: 'dashed', actorId: actor.id });
     return finish(state, events);

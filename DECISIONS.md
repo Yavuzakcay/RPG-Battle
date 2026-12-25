@@ -2,6 +2,18 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## BOYUT-GERCEK: Large Form ve Enlarge/Reduce boyutu gerçekten değiştirir (2026-12-25; kural sürümü 189, kayıt sürümü aynı)
+
+- **Boyut (SRD 5.2.1):** etki sürerken yaratık bir kademe büyür ya da küçülür: kapladığı altıgenler, yakalama ve itme sınırı, dar geçit, binek kuralı, taşıma ve jeton boyu yeni boyuta bakar. Hasar zarı, hız ve avantajlar eskisi gibi, bir kez.
+- **Tek yol:** Size Shift'in olayı. Etki kademe taşır, asıl boyut savaşçıda durur; boyut her olaydan sonra ikisinden yeniden hesaplanır. Large Form ile Enlarge üst üste iki kademe eder.
+- **Büyüme yeri:** çapasını en az kaydırarak sığan yer; yeni gövde eskisiyle kesişir, kimsenin üstüne binmez, kimseyi itmez, duvarı aşmaz, tavana sığar.
+- **Yer yoksa:** Large Form reddedilir, hak harcanmaz; menüde soluk durur ve nedeni yazar. Enlarge'da yaratık boyunda kalır, öteki yararlar işler.
+- **⚠ Yorum:** Enlarge yer yokken yapıldıysa yaratık sonradan açık alana çıkınca kendiliğinden büyümez.
+- **Etki bitince:** nasıl biterse bitsin (süre, konsantrasyon, 0 HP, biçim değişimi) asıl boyut döner; sığmıyorsa en yakın sığan yere geçer. Bu yer değişimi hareket sayılmaz: fırsat saldırısı ve zemin girişi yok.
+- **Binek (yorum):** binici ile bineğin boyları artık uymuyorsa binici save'siz, bineğin yanına iner.
+- **Yalnız iki kaynak** (`data/boyut.json`). Etiket kalanlar, kullanıcı kararı bekliyor: Potion of Growth, Potion of Diminution, Giantbreaker Blade (Dev Duruşu) ve ek paketin `boyut` ilkeli (altı özellik).
+- **Yapılmadı:** SRD Large Form'un "istediğinde bitirirsin (eylemsiz)" cümlesi oyunda yok; istenmedi, soruldu.
+- **Regresyon:** boyutu değişen yaratık olmayan savaşta 189 = 188 (4 senaryo, 5 ft ve 3 ft).
 ## KUCUK-ARTIK-1: boss adları, haritaya özgü zemin adı (2026-12-25; kural, kayıt ve oda protokolü sürümü değişmedi)
 
 - **Yeni adlar (kullanıcı):** Galathar, Lion of Hell; Frossgarm, Blizzard Wolf; Voltallion, Thunder Stallion; Sporoth, Spore Moth; Kongark, Tyrant of the Void; Lightaur, Celestial Bull. Cerbones, Crematorium ve nefesleri eski adıyla kaldı (kullanıcı). Kimlikler (`cimbombom`, `wolfgang`, `stormer`, `mothraq`…), görseller ve kazanılmış zarlar aynı.

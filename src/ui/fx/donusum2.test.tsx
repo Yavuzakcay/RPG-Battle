@@ -109,15 +109,21 @@ describe('boyut değişimi: silüetsiz', () => {
     expect(html).not.toMatch(/don-isik|data-fx/);
     expect(say(html, 'class="initials"')).toBe(1);
   });
-  it('Enlarge/Reduce ve Large Form jetonun boyunu değiştirmez (motorda yalnız etki): oynayacak bir şey yok', () => {
+  it('Enlarge/Reduce ve Large Form (189+): jeton gerçekten büyür, geçiş kendiliğinden oynar; bitince geri; 188de oynayacak bir şey yok', () => {
     const buyucu = mk('A', { ownerId: 'p1', hp: 60, maxHp: 60, level: 9, spellNames: ['Enlarge/Reduce'], spellSlots: [4, 4, 4], spellSaveDc: 30, spellAttack: 9, spellMod: 5 });
     const ogre = { ...combatantFromMonster(getMonster('ogre'), { id: 'B' }), saves: LOW };
-    const x = yap(arena(buyucu, ogre), { type: 'cast_spell', actorId: 'A', spellName: 'Enlarge/Reduce', slotLevel: 2, targetId: 'B', choice: 'Enlarge', crossSide: true } as Command);
-    const y = yap(arena(kisi('goliath')), { type: 'use_feature', actorId: 'A', feature: 'srd19:large-form' } as Command);
-    for (const [z, id] of [[x, 'B'], [y, 'A']] as const) {
+    const buyut = (s: BattleState) => yap(s, { type: 'cast_spell', actorId: 'A', spellName: 'Enlarge/Reduce', slotLevel: 2, targetId: 'B', choice: 'Enlarge', crossSide: true } as Command);
+    const dev = (s: BattleState) => yap(s, { type: 'use_feature', actorId: 'A', feature: 'srd19:large-form' } as Command);
+    const olcek = (x: Adim, id: string) => [x.once, x.sonra].map((s) => tokenScale(s.combatants[id]!));
+    const x = buyut(arena(buyucu, ogre)), y = dev(arena(kisi('goliath')));
+    expect([turler(x), turler(y)]).toEqual([[['B', 'boy']], [['A', 'boy']]]);
+    // Ogre Large → Huge; Goliath kendi ırk ölçeğinden (1,4) boyut sınıflarının oranıyla (1 → 1,5).
+    expect([olcek(x, 'B'), olcek(y, 'A')]).toEqual([[1.5, 2], [1.4, 1.4 * 1.5]]);
+    const geri = uygula(y.sonra, [{ type: 'effect_ended', targetId: 'A', effectId: 'srd19:large-form', name: 'Large Form', reason: 'expired' }]);
+    expect([turler(geri), olcek(geri, 'A')[1]]).toEqual([[['A', 'boy']], 1.4]);
+    for (const [z, id] of [[buyut({ ...arena(buyucu, ogre), kuralSurumu: 188 }), 'B'], [dev({ ...arena(kisi('goliath')), kuralSurumu: 188 }), 'A']] as const) {
       expect(z.sonra.combatants[id]!.effects?.some((e) => e.size === 1)).toBe(true);
-      expect([z.sonra.combatants[id]!.size, tokenScale(z.sonra.combatants[id]!)]).toEqual([z.once.combatants[id]!.size, tokenScale(z.once.combatants[id]!)]);
-      expect(turler(z)).toEqual([]);
+      expect([turler(z), olcek(z, id)[0] === olcek(z, id)[1]]).toEqual([[], true]);
     }
   });
   it('süren dönüşümü kesmez; bitince ya da başka boyut değişiminden sonra yeniden oynar', () => {

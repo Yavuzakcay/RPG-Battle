@@ -567,7 +567,7 @@ export interface ActiveEffect {
   /** Görev B1: ölüm kurtarma zarında avantaj ve iyileştirmede en yüksek değer (Beacon of Hope). */
   deathSaveAdv?: boolean;
   maxHeal?: boolean;
-  /** Görev B1: boyut değişimi (+1 büyür, −1 küçülür; yalnızca jeton etiketi, mekanik tek altıgen). */
+  /** Görev B1: boyut değişimi (+1 büyür, −1 küçülür). 189+ yalnız `data/boyut.json` listesindeki etkiler gerçek boyutu değiştirir (kademe `k109.sizeStep`); ötekiler etiket. */
   size?: 1 | -1;
   /** Görev B1: bitince uyuşukluk (Haste): bir tur Incapacitated ve hız 0. */
   lethargy?: boolean;
@@ -1415,6 +1415,8 @@ export interface Combatant {
   sneakTurn: string | null;
   /** Boyut (itme sınırı: hedef en çok bir boyut büyük). */
   size: CreatureSize;
+  /** Görev BOYUT-GERCEK (189+): asıl boyut, yalnız Large Form ya da Enlarge/Reduce sürerken (`boyutSurum.ts`). */
+  boyutAsil?: CreatureSize;
   /** Yetkinlik bonusu (Shove DC'si: 8 + STR + yetkinlik). */
   proficiency: number;
   /**
