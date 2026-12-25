@@ -13,6 +13,8 @@ export interface AttackArea extends AreaSpec {
   /** Noktadan çıkan alanda noktanın en çok uzaklığı (ft). */
   rangeFt?: number;
   targets: 'all' | 'enemies';
+  /** Görev METIN-DUZELT PR C: gökten inen sütun: çemberdeki yaratığın irtifası ve zemininin yüksekliği sorulmaz. */
+  gokten?: true;
 }
 
 export function monsterAttackArea(text: string): AttackArea | undefined {

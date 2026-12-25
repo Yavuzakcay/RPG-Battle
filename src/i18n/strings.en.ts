@@ -2317,7 +2317,7 @@ export const en: Strings = {
     recharge: 'not recharged (Recharge)',
     noUses: 'no uses left (long rest)',
     breathShape: (shape: string, size: number): string => `Breath Weapon: ${size} ft ${shape}`,
-    kip: { isin: 'Beam', nefes: 'Breath' },
+    kip: { isin: 'Beam', nefes: 'Breath', sutun: 'Column' },
     heals: (list: string): string => `Allies healed: ${list}`,
     revives: (list: string): string => `Allies revived: ${list}`,
     triggers: (list: string): string => `Weakness triggered: ${list}`,

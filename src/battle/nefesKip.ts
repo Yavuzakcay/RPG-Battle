@@ -1,9 +1,11 @@
 /**
- * Görev NEFES-IKI-KIP (kural sürümü 171): aynı nefesin iki kipi (ışın = çizgi, nefes = koni), ortak şarj, alandaki dostu iyileştiren ve
+ * Görev NEFES-IKI-KIP (kural sürümü 171): aynı nefesin kipleri (ışın = çizgi, nefes = koni; 203+ sütun = gökten inen çember, Görev
+ * METIN-DUZELT PR C), ortak şarj, alandaki dostu iyileştiren ve
  * hedefin her zayıflığını tetikleyen saldırılar. Hepsi canavar kaydındaki genel alanlardan (`MonsterAttack` `kip`, `kipler`, `sarj`,
  * `dostIyilestir`, `herZayiflik`, `direncYokSay`, `surum`); kodda yaratık adı yok.
  *
- * - Kipler savaşçıda ayrı saldırı girdisi: kaydın kendisi ışın (170 ve altı savaşın nefesiyle aynı sırada), koniler listenin sonunda.
+ * - Kipler savaşçıda ayrı saldırı girdisi: kaydın kendisi ışın (170 ve altı savaşın nefesiyle aynı sırada), koniler listenin sonunda,
+ *   sonradan gelen kipler (`kipler[].surum`: sütun) onların da ardında: eski savaşın dizinleri aynı kalır.
  *   Adları aynı: ekler ve efektler ada, kip alanın şekline (`area_used.shape`) bakar.
  * - Ortak şarj: aynı `sarj` grubunun saldırıları tek hak; `rechargeUsed` gruptaki ilk saldırının dizinini tutar (`sarjIndex`).
  */
@@ -16,11 +18,12 @@ import type { BattleState, Combatant, CombatantAttack } from './types';
 export function kipliSaldirilar(attacks: MonsterAttack[], v: number): MonsterAttack[] {
   const own = attacks.filter((a) => (a.surum ?? 0) <= v);
   if (v < NEFES_KIP_VERSION) return own.some((a) => a.kipler || a.sarj) ? own.map(kipsiz) : own;
-  const koniler = own.flatMap((a) => (a.kipler ?? []).map((k): MonsterAttack => {
+  const ac = (sonradan: boolean) => own.flatMap((a) => (a.kipler ?? []).filter((k) => !!k.surum === sonradan && (k.surum ?? 0) <= v).map((k): MonsterAttack => {
     const { kipler: _k, dostIyilestir: _d, ...rest } = a;
-    return { ...rest, ...k, surum: Math.max(NEFES_KIP_VERSION, a.surum ?? 0) };
+    return { ...rest, ...k, surum: Math.max(NEFES_KIP_VERSION, a.surum ?? 0, k.surum ?? 0) };
   }));
-  return koniler.length ? [...own, ...koniler] : own;
+  const kipler = [...ac(false), ...ac(true)];
+  return kipler.length ? [...own, ...kipler] : own;
 }
 
 /** Kip alanları olmayan saldırı (170 ve altı savaşın gördüğü). */
@@ -36,9 +39,13 @@ export const kipAlanlari = (a: MonsterAttack): Partial<CombatantAttack> => ({
   ...(a.adTr ? { adTr: a.adTr } : {}),
 });
 
-/** Güncel veriden kurulmuş savaşçı 170 ve altı savaşta: yalnız bugünkü çizgi nefes (koniler sonda olduğundan dizinler aynı kalır). */
+/**
+ * Güncel veriden kurulmuş savaşçı eski savaşta: sürümü yeni saldırı ve kipler yok (sonda olduklarından dizinler aynı kalır); 170 ve
+ * altında yalnız bugünkü çizgi nefes.
+ */
 export function nefesKipRevert(c: Combatant, v: number): Combatant {
-  if (v >= NEFES_KIP_VERSION || !c.attacks.some((a) => a.sarj || a.kip || a.surum)) return c;
+  if (!c.attacks.some((a) => a.sarj || a.kip || a.surum)) return c;
+  if (v >= NEFES_KIP_VERSION) return c.attacks.some((a) => (a.surum ?? 0) > v) ? { ...c, attacks: c.attacks.filter((a) => (a.surum ?? 0) <= v) } : c;
   return { ...c, attacks: c.attacks.filter((a) => (a.surum ?? 0) <= v).map(kipsiz) };
 }
 

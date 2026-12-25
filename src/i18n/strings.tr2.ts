@@ -96,7 +96,7 @@ export const TR_EXTRA = {
     recharge: 'şarj olmadı (Recharge)',
     noUses: 'kullanım kalmadı (uzun dinlenme)',
     breathShape: (shape: string, size: number): string => `Breath Weapon: ${size} ft ${shape === 'cone' ? 'koni' : 'çizgi'}`,
-    kip: { isin: 'Işın', nefes: 'Nefes' },
+    kip: { isin: 'Işın', nefes: 'Nefes', sutun: 'Sütun' },
     heals: (list: string): string => `İyileşecek dostlar: ${list}`,
     revives: (list: string): string => `Dirilecek dostlar: ${list}`,
     triggers: (list: string): string => `Zayıflığı tetiklenen: ${list}`,

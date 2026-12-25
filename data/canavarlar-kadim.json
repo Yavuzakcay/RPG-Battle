@@ -455,6 +455,26 @@
        "dostIyilestir": {
         "hp": 75
        }
+      },
+      {
+       "kip": "sutun",
+       "surum": 203,
+       "damage": "Constitution Saving Throw: DC 32, each enemy in a 60-foot-radius column from the sky, centered on a point the attacker can see within 300 feet. Failure: 165 (30d10) Force damage plus 110 (20d10) Radiant damage, and a foe reduced to 0 Hit Points is disintegrated; allies and cities take no damage. Success: Half damage.",
+       "range": [
+        300,
+        300
+       ],
+       "area": {
+        "shape": "sphere",
+        "sizeFt": 60,
+        "origin": "point",
+        "rangeFt": 300,
+        "targets": "enemies",
+        "gokten": true
+       },
+       "dostIyilestir": {
+        "hp": 100
+       }
       }
      ]
     },
@@ -509,6 +529,23 @@
          "type": "radiant"
         }
        ]
+      },
+      {
+       "kip": "sutun",
+       "surum": 203,
+       "damage": "Constitution Saving Throw: DC 32, each enemy in a 60-foot-radius column from the sky, centered on a point the attacker can see within 300 feet. Failure: 165 (30d10) Force damage plus 110 (20d10) Radiant damage, and a foe reduced to 0 Hit Points is disintegrated; allies and cities take no damage. Success: Half damage.",
+       "range": [
+        300,
+        300
+       ],
+       "area": {
+        "shape": "sphere",
+        "sizeFt": 60,
+        "origin": "point",
+        "rangeFt": 300,
+        "targets": "enemies",
+        "gokten": true
+       }
       }
      ],
      "surum": 171,
@@ -543,7 +580,7 @@
     "Trait: Spell-Reflecting Crystal Shell (büyü yansıtma)",
     "Trait: Size Shift (serbest eylemle boyut değiştirme)",
     "Sovereign Presence: alan 60 ft türetildi",
-    "Judgment Breath: ikinci hasar (20d10 radiant), atomlarına ayırma, gökten dikey sütun seçeneği",
+    "Judgment Breath: ikinci hasar (20d10 radiant), atomlarına ayırma",
     "Shaper Claw: 1 tur AC −3; Landslide Tail: 15 ft yarıçapta 40 ft savurma",
     "Seal That Strips Darkness (1/UD): anlatı eylemi",
     "Legendary Actions: Tectonic Shift yükseltme/çökertme; Ten Seals Burst Dispel ve dost iyileşmesi"
@@ -742,6 +779,26 @@
        "dostIyilestir": {
         "hp": 75
        }
+      },
+      {
+       "kip": "sutun",
+       "surum": 203,
+       "damage": "Constitution Saving Throw: DC 32, each enemy in a 60-foot-radius column from the sky, centered on a point the attacker can see within 300 feet. Failure: 165 (30d10) Force damage plus 110 (20d10) Radiant damage, and a foe reduced to 0 Hit Points is disintegrated; allies and cities take no damage. Success: Half damage.",
+       "range": [
+        300,
+        300
+       ],
+       "area": {
+        "shape": "sphere",
+        "sizeFt": 60,
+        "origin": "point",
+        "rangeFt": 300,
+        "targets": "enemies",
+        "gokten": true
+       },
+       "dostIyilestir": {
+        "hp": 100
+       }
       }
      ]
     },
@@ -796,6 +853,23 @@
          "type": "radiant"
         }
        ]
+      },
+      {
+       "kip": "sutun",
+       "surum": 203,
+       "damage": "Constitution Saving Throw: DC 32, each enemy in a 60-foot-radius column from the sky, centered on a point the attacker can see within 300 feet. Failure: 165 (30d10) Force damage plus 110 (20d10) Radiant damage, and a foe reduced to 0 Hit Points is disintegrated; allies and cities take no damage. Success: Half damage.",
+       "range": [
+        300,
+        300
+       ],
+       "area": {
+        "shape": "sphere",
+        "sizeFt": 60,
+        "origin": "point",
+        "rangeFt": 300,
+        "targets": "enemies",
+        "gokten": true
+       }
       }
      ],
      "surum": 171,
@@ -830,7 +904,7 @@
     "Trait: Spell-Reflecting Crystal Shell (büyü yansıtma)",
     "Trait: Size Shift (serbest eylemle boyut değiştirme)",
     "Sovereign Presence: alan 60 ft türetildi",
-    "Judgment Breath: ikinci hasar (20d10 radiant), atomlarına ayırma, gökten dikey sütun seçeneği",
+    "Judgment Breath: ikinci hasar (20d10 radiant), atomlarına ayırma",
     "Shaper Claw: 1 tur AC −3; Landslide Tail: 15 ft yarıçapta 40 ft savurma",
     "Seal That Strips Darkness (1/UD): anlatı eylemi",
     "Legendary Actions: Tectonic Shift yükseltme/çökertme; Ten Seals Burst Dispel ve dost iyileşmesi"

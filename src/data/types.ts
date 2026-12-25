@@ -1233,8 +1233,8 @@ export interface MonsterAttack {
    * Yoksa canavarın doğal ve silah saldırısı büyüsüzdür.
    */
   buyulu?: boolean;
-  /** Görev NEFES-IKI-KIP (171+): nefesin kipi (`isin` çizgi, `nefes` koni); aynı adlı saldırının iki girdisini ayırır. */
-  kip?: 'isin' | 'nefes';
+  /** Görev NEFES-IKI-KIP (171+): nefesin kipi (`isin` çizgi, `nefes` koni, 203+ `sutun` gökten sütun); aynı adlı saldırının girdilerini ayırır. */
+  kip?: 'isin' | 'nefes' | 'sutun';
   /** NEFES-IKI-KIP: ortak şarj grubu (aynı değerli saldırılar tek Recharge hakkı). */
   sarj?: string;
   /** NEFES-IKI-KIP: alandaki dostları bu kadar HP iyileştirir (kurtarma yok; kendisi ve ölüler hariç, 0 HP'deki dahil). */
@@ -1254,7 +1254,8 @@ export interface MonsterAttack {
   /** NEFES-IKI-KIP: Türkçe arayüzde görünen ad (yoksa `name`; olaylarda hep `name`). */
   adTr?: string;
   /** NEFES-IKI-KIP: saldırının öteki kipleri (verilen alanlar üstüne yazılır; `src/battle/nefesKip.ts` `kipliSaldirilar`). */
-  kipler?: Array<{ kip: 'nefes' } & Pick<MonsterAttack, 'damage' | 'damageDice' | 'area' | 'range' | 'rider' | 'saveEk' | 'dostIyilestir'>>;
+  kipler?: Array<{ kip: 'nefes' | 'sutun'; /** Kip bu kural sürümünden beri var (yoksa saldırıyla birlikte). */ surum?: number }
+    & Partial<Pick<MonsterAttack, 'damage' | 'damageDice' | 'area' | 'range' | 'rider' | 'saveEk' | 'dostIyilestir'>>>;
 }
 
 /** Yaratık boyutu (SRD 5.2.1): Tiny, Small, Medium, Large, Huge, Gargantuan. */

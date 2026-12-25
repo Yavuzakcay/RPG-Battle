@@ -16,6 +16,7 @@ import type { CharacterSheet } from '../../rules/stats';
 import { partyAt } from '../../sim/balance';
 import { dispatch, GM_CONTEXT } from '../session';
 import { abilityRun, attackRun, breathEvent, breathRows, drawn, legendRun, monsterField, phaseRun, verifyMonsterFx } from './canavarDogrula';
+import type { BattleState } from '../../battle/types';
 import { FX, fxShots, groundFx, stillFrame } from './fxPlan';
 import { auraNature, isMonster, M, zoneNature } from './monsterFx';
 
@@ -92,7 +93,8 @@ describe('EFEKT-BAGLA-1: örnekler', () => {
     expect(alpha('adult-blue-dragon', legendRun('Wing Attack')).concat(alpha('vrock', attackRun('Spores')))).not.toContain(max);
   });
   it('yutma ok atmaz, kapanan ağız', () => {
-    const x = got('titan-of-nightmare', attackRun('Abyssal Swallow'));
+    // 201+: Abyssal Swallow yalnız tuttuğu yaratığa.
+    const x = got('titan-of-nightmare', attackRun('Abyssal Swallow'), { prep: (s: BattleState) => ({ ...s, combatants: { ...s.combatants, A: { ...s.combatants.A!, grapple: { by: 'D', escapeDc: 30, restrained: false }, conditions: ['Grappled'] } } }) as BattleState });
     expect(x).toContain('yutma-agiz');
     expect(x).not.toContain('mermi-ok');
   });
@@ -126,6 +128,8 @@ describe('EFEKT-BAGLA-1: örnekler', () => {
     expect(p.filter((x) => !x.ok)).toEqual([]);
     expect(p.filter((x) => x.bekliyor)).toEqual([]);
     const s = monsterField('dragon-of-hexonia-b');
+    // METIN-DUZELT PR C: sütun kipi gökten inen sütunla, alanın ortasında.
+    expect(fxShots(breathEvent(s, 'Judgment Breath', 'sutun', 60), s).map((x) => [x.sprite.id, !!x.breath, !!x.at])).toEqual([['gokten-sutun', false, true]]);
     const shot = (ad: string, sekil: 'cizgi' | 'koni') => fxShots(breathEvent(s, ad, sekil, 60, 30), s).filter((x) => x.breath).map((x) => [x.sprite.id, !!x.cone, !!x.sprite.chained, x.sprite.blend]);
     expect(shot('Judgment Breath', 'cizgi')).toEqual([['ejder-isin-hexonia', false, true, 'normal']]);
     expect(shot('Judgment Breath', 'koni')).toEqual([['ejder-nefes-hexonia', true, false, 'normal']]);

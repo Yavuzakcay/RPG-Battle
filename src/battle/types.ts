@@ -872,8 +872,8 @@ export interface CombatantAttack {
   text: string;
   /** Alanlı save saldırısı (nefes, Cone/Line…; Görev R4): metinden ya da çağırma verisinden. */
   area?: AttackArea;
-  /** Görev NEFES-IKI-KIP (171+): nefesin kipi (`isin` çizgi, `nefes` koni); aynı adlı saldırının iki girdisini ayırır. */
-  kip?: 'isin' | 'nefes';
+  /** Görev NEFES-IKI-KIP (171+): nefesin kipi (`isin` çizgi, `nefes` koni, 203+ `sutun` gökten sütun); aynı adlı saldırının girdilerini ayırır. */
+  kip?: 'isin' | 'nefes' | 'sutun';
   /** NEFES-IKI-KIP: ortak şarj grubu (aynı değerli saldırılar tek Recharge hakkı). */
   sarj?: string;
   /** NEFES-IKI-KIP: alandaki dostları bu kadar HP iyileştirir (kurtarma yok; kendisi ve ölüler hariç, 0 HP'deki dahil). */

@@ -1,6 +1,5 @@
 /** Karakter formundan ve canavar şablonundan savaşçı oluşturma, savaşı başlatma. */
 import { kipAlanlari, kipliSaldirilar, nefesKipRevert } from './nefesKip';
-import { NEFES_KIP_VERSION } from './nefesKipSurum';
 import { BECERI_SRD_VERSION } from './beceriSrdSurum';
 import { YENILENME_VERSION, YENILENME151_VERSION, sifirdanKalkar } from './yenilenmeSurum';
 import { hexV2On } from './hexV2Surum';
@@ -70,6 +69,7 @@ import { imzaFeatures, imzaId, isImza, withImza } from './imza';
 import { itemBag, itemSpells136, itemStat136, mergeBags, paketBag, weaponProps136, bumerangProps, type PaketBag, type WeaponProps136 } from './paket/bag';
 import { YAKINDA_VERSION } from './yakindaSurum';
 import { METIN_DUZELT2_VERSION } from './metinDuzelt2Surum';
+import { METIN_DUZELT3_VERSION } from './metinDuzelt3Surum';
 import { kaynakSinirlari, kendiMerkezliDugmeler } from './esya201';
 import { BUMERANG_VERSION } from './bumerangSurum';
 import { SILAH_AILE_VERSION } from './silahAileSurum';
@@ -1092,8 +1092,9 @@ export function startBattle(
   if (rules < SRD_D1_VERSION) participants = participants.map((p) => srdD1Revert(p, rules));
   // Görev WS92: 92'de düzeltilen saldırı zarı (sabit 1 hasar) daha eski kural sürümüyle başlayan savaşta eski değerle.
   if (rules < WS92_VERSION) participants = participants.map((p) => ws92DiceRevert(p, rules));
-  // Görev NEFES-IKI-KIP: 170 ve altı savaşta yalnız çizgi nefes (koni kipi, ortak şarj ve 171 saldırıları yok).
-  if (rules < NEFES_KIP_VERSION) participants = participants.map((p) => nefesKipRevert(p, rules));
+  // Görev NEFES-IKI-KIP: 170 ve altı savaşta yalnız çizgi nefes (koni kipi, ortak şarj ve 171 saldırıları yok); METIN-DUZELT PR C: 202
+  // ve altında sütun kipi yok.
+  if (rules < METIN_DUZELT3_VERSION) participants = participants.map((p) => nefesKipRevert(p, rules));
   // Görev B94 (A2, sürüm 94+): Aura of Protection'ın Paladin'e kendi bonusu sheet'ten çıkar, aura yolundan (`auraSaveOf`)
   // gelir: Incapacitated/0 HP iken sürmez (SRD 5.2.1 s. 55).
   if (rules >= B94_VERSION) participants = participants.map(unbakeOwnAura);
