@@ -369,8 +369,8 @@
             "en": "Elemental Field"
           },
           "description": {
-            "tr": "Çöl (vurana misilleme), Deniz (Şimşek yiyen düşman 1 tur Con save atamazsa Paralize olur), Tundra (auradakilerin hızı 0 olur).",
-            "en": "Desert (retaliate against whoever hits you), Sea (an enemy that takes lightning damage is Paralyzed for 1 round if it fails a Con save), Tundra (those in the aura have a speed of 0)."
+            "tr": "Çöl (vurana misilleme), Deniz (auranın Şimşek hasarını alan düşman CON kurtarması atar, DC 8 + yeterlilik + Constitution; başaramazsa kendi sonraki turunun başına dek Paralyzed olur), Tundra (auradakilerin hızı 0 olur).",
+            "en": "Desert (retaliate against whoever hits you), Sea (an enemy that takes Lightning damage from your aura makes a Con save, DC 8 + Proficiency Bonus + Constitution; on a failure it is Paralyzed until the start of its next turn), Tundra (those in the aura have a speed of 0)."
           },
           "status": "calisir",
           "ilkeller": [
@@ -394,6 +394,27 @@
                 "ofke",
                 "harita:buzul"
               ]
+            },
+            {
+              "tur": "durumUygula",
+              "tetik": "hasarVerince",
+              "hedef": "olaydaki",
+              "durum": "Paralyzed",
+              "save": {
+                "yetenek": "con",
+                "dc": [
+                  "con"
+                ]
+              },
+              "sure": "hedefTurBasi",
+              "olayTurleri": [
+                "lightning"
+              ],
+              "olayKaynagi": "aura",
+              "kosul": [
+                "harita:deniz"
+              ],
+              "surumMin": 202
             }
           ]
         }
