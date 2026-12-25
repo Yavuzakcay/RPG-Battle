@@ -130,6 +130,9 @@ export interface RawZone {
 /** Belirme noktası: 1 tabanlı [sütun, satır], isteğe bağlı görünümle. */
 export type BelirmeKaydi = [number, number] | [number, number, string];
 
+/** Zemin harfi → haritaya özgü görünen ad. */
+export type ZeminAdlari = Readonly<Record<string, { tr: string; en: string }>>;
+
 /** JSON'daki ham biçim. Sütun aralıkları 1 tabanlı ve iki uç dahil. */
 export interface RawMap {
   id: string;
@@ -144,6 +147,8 @@ export interface RawMap {
   variants: MapVariant[];
   /** ARENA-SEYIRCI: bütün varyantların tribün seyircileri (varyantın `seyirci`'si ezer). */
   seyirci?: string | SeyirciAlani;
+  /** KUCUK-ARTIK-1 (yalnız görünüm): zemin harfinin bu haritadaki adı (`src/ui/zeminAdi.ts`); kuralı harfinki. */
+  zeminAdlari?: ZeminAdlari;
   /** Haritaya özel gizlenme yerleri (data/stealth.json'daki genel kurallara ek; Görev K). */
   hide?: RawHide;
   /** Görev K13B: sefer haritası: açtığı ev kuralları (`data/ev-kurallari.json`, `sefer: true` olanlar). */
@@ -250,6 +255,8 @@ export interface BattleMap {
   startZones: Record<Side, Offset[]>;
   /** Başlangıç altıgenleri JSON'daki hazır listeden mi geldi. */
   explicitZones: boolean;
+  /** KUCUK-ARTIK-1 (yalnız görünüm): zemin harfinin bu haritadaki adı (`src/ui/zeminAdi.ts`); kuralı harfinki. */
+  zeminAdlari?: ZeminAdlari;
   /** Haritanın gizlenme yerleri (genel kurallarla birleştirilmemiş ham hâli; birleşik: `battle/stealth.ts`). */
   hide: RawHide;
   /** Görev K13B: sefer haritasının açtığı ev kuralları (Klasik haritalarda boş). */
@@ -369,6 +376,9 @@ function withVariant(raw: RawMap, v: MapVariant): RawMap {
 /** Haritanın genel alanları (biçim, ortam, varyantlar). */
 function validateBase(raw: RawMap, opts: { images?: ReadonlySet<string> }): string[] {
   const errors: string[] = [];
+  for (const [ch, ad] of Object.entries(raw.zeminAdlari ?? {})) {
+    if (!TERRAIN[ch] || !ad?.tr?.trim() || !ad?.en?.trim()) errors.push(`Harita "${raw.id}": zeminAdlari "${ch}" bilinen harf ve TR/EN ad ister`);
+  }
   const where = `Harita "${raw.id}"`;
   if (raw.orientation !== 'flat-top') errors.push(`${where}: yön "flat-top" olmalı`);
   if (raw.offset !== 'odd-q') errors.push(`${where}: offset "odd-q" olmalı`);
@@ -526,6 +536,7 @@ function build(base: RawMap, variantId: string | undefined, mirrored: boolean): 
     ...(raw.gorsel ? { gorsel: raw.gorsel } : {}),
     ...(raw.sefer ? { sefer: raw.sefer } : {}),
     ...(raw.gizli ? { gizli: true } : {}),
+    ...(raw.zeminAdlari ? { zeminAdlari: raw.zeminAdlari } : {}),
     ...(raw.izgara === 2 ? { izgara: 2 as const } : {}),
     ...(raw.kenar ? { kenar: raw.kenar } : {}),
     ...(raw.heights ? { heights: raw.heights.map((row) => [...row]) } : {}),

@@ -3,6 +3,7 @@
  * Yolculuk kaydına dokunmaz. `ek` günlüğe girmeyen koşu bilgisi (hazır parti, koşu sonunda bir kez yapılanlar).
  */
 import { replayJourney } from '../journey/engine';
+import { savasNo, savasSayisi } from '../journey/kosu';
 import type { JourneyEvent, JourneyState } from '../journey/types';
 import { restoreSession, saveBattle } from './battleSave';
 import type { Session } from '../ui/session';
@@ -28,10 +29,7 @@ export interface AkinEk {
 export interface AkinKayit { events: JourneyEvent[]; state: JourneyState; ek: AkinEk }
 interface Dosya { version: number; savedAt: string; events: JourneyEvent[]; ek?: AkinEk; ozet: AkinOzet }
 
-/** Kazanılan savaş sayısı. */
-export const kazanilan = (j: JourneyState): number => (j.result === 'won' ? j.route.stops.length : j.stop + (j.stopDone && !j.result ? 1 : 0));
-
-const ozetle = (j: JourneyState): AkinOzet => ({ durak: j.stop + 1, uzunluk: j.route.stops.length, zorluk: j.difficulty, bitti: !!j.result });
+const ozetle = (j: JourneyState): AkinOzet => ({ durak: savasNo(j), uzunluk: savasSayisi(j), zorluk: j.route.kosu?.ozel ?? j.difficulty, bitti: !!j.result });
 
 export function saveAkin(k: AkinKayit, s: Depo | null = yerelDepo()): boolean {
   const f: Dosya = { version: AKIN_VERSION, savedAt: new Date().toISOString(), events: k.events, ek: k.ek, ozet: ozetle(k.state) };

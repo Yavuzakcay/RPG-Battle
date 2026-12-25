@@ -12,7 +12,7 @@ import type { BattleEvent, BattleState, DamageEffect } from '../battle';
 import type { Offset } from '../rules/hex';
 import { hexToFt } from '../rules/hexScale';
 import { skillLabel } from '../rules/skills';
-import { terrainOf } from '../map/terrain';
+import { zeminHarfAdi } from './zeminAdi';
 import { activeRules } from '../battle/maprules';
 import { getLang, t } from '../i18n';
 import { eventAttackName } from './attackLabel';
@@ -372,7 +372,7 @@ export function describeEvent(event: BattleEvent, state: BattleState): string {
       return `${parts.join('. ')}.`;
     }
     case 'tile_changed':
-      return event.to === '~' ? L.toLava(hexText(event.at)) : L.tile(hexText(event.at), terrainOf(event.to).name);
+      return event.to === '~' ? L.toLava(hexText(event.at)) : L.tile(hexText(event.at), zeminHarfAdi(state, event.to));
     case 'lava_warning':
       return L.lavaWarning(event.hexes.length);
     case 'map_note':

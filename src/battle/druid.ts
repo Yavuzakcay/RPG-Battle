@@ -9,6 +9,7 @@
  * - Land's Aid (`landsAid` etkisi): 60 ft içinde 10 ft küre, seçilen yaratıklar CON save, Necrotic; bir dost iyileşir.
  * Saf.
  */
+import { asilBoyut } from './boyutSurum';
 import { tekParca } from './elmasKabuk';
 import { featureLevel } from './classLevel';
 import { karar104On } from './karar104Surum';
@@ -101,7 +102,7 @@ export function shapeStats(m: Monster, druid: Combatant, o: ShapeOpts = {}): Sha
     int: mod(m.abilities.int), wis: mod(m.abilities.wis), cha: mod(m.abilities.cha) };
   const mods = o.srd87 === 'poly' ? beastMods : { ...druid.modifiers, str: beastMods.str, dex: beastMods.dex, con: beastMods.con };
   return {
-    form: m.id, name: m.name, ac: m.ac, speed: m.speed, fly: m.fly ?? 0, size: m.size ?? druid.size, modifiers: mods,
+    form: m.id, name: m.name, ac: m.ac, speed: m.speed, fly: m.fly ?? 0, size: m.size ?? asilBoyut(druid), modifiers: mods,
     saves: o.srd87 === 'poly' ? { ...beastMods, ...m.saves } : o.srd87 === 'wild' ? wildSaves(m, druid, mods, !!o.ws92)
       : { ...druid.saves, str: mods.str, dex: mods.dex, con: mods.con },
     weaponOptions: attacks, attacksPerAction: Math.max(1, multi),

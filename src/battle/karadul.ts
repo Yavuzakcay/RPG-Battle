@@ -10,6 +10,7 @@
  * - Karadul Zehri, Tatlı Tuzak, Ağ Duyusu, Son Öpücük: saldırı kancaları (`features.ts`).
  * Alt sınıf DC'si 8 + yeterlilik + insan biçimindeki CHA. Kural kapalıyken özellikler savaşta yok. Saf.
  */
+import { asilBoyut } from './boyutSurum';
 import { levelIn } from './classLevel';
 import { as2On } from './as2Surum';
 import data from '../../data/karadul.json';
@@ -119,7 +120,7 @@ export function spiderStats(m: Monster, c: Combatant): ShapeStats & { spider: tr
     damageType: bite?.damageType ?? 'piercing', ranged: false, spell: false, reachFt: bite?.reachFt ?? 5,
     tag: `${m.name} bite ${bite?.damageType ?? ''}`.toLowerCase(), weaponId: SPIDER_WEAPON,
   };
-  return { form: m.id, name: m.name, ac: m.ac, speed: m.speed, fly: 0, size: m.size ?? c.size, modifiers: mods, saves,
+  return { form: m.id, name: m.name, ac: m.ac, speed: m.speed, fly: 0, size: m.size ?? asilBoyut(c), modifiers: mods, saves,
     weaponOptions: [option], attacksPerAction: 1, avatar: monsterAvatar(m), spider: true };
 }
 

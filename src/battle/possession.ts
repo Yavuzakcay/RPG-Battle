@@ -13,6 +13,7 @@
  * - Protection from Evil and Good: korunan, korunan türlerce ele geçirilemez; zaten ele geçirilmişse SRD'nin "yeni
  *   save"ine avantaj verir, Ghost Possession'da yeni save olmadığı için etkisi yoktur (kendiliğinden bitiş yok).
  */
+import { asilBoyut } from './boyutSurum';
 import data from '../../data/ele-gecirme.json';
 import { monsters } from '../data';
 import { neighbors, ring, withinRange, hexKey, type Offset } from '../rules/hex';
@@ -98,7 +99,7 @@ export function possessionStats(ghost: Combatant, host: Combatant, spec: Possess
   const base = m ? shapeStats(m, host) : null;
   const phys = Object.fromEntries(spec.physical.map((k) => [k, host.modifiers[k]])) as Partial<Combatant['modifiers']>;
   return {
-    form: ghost.monsterId ?? ghost.id, name: ghost.name, ac: host.ac, speed: host.speed, fly: host.fly, size: host.size,
+    form: ghost.monsterId ?? ghost.id, name: ghost.name, ac: host.ac, speed: host.speed, fly: host.fly, size: asilBoyut(host),
     modifiers: { ...ghost.modifiers, ...phys }, saves: { ...ghost.saves, ...phys },
     weaponOptions: base?.weaponOptions ?? [], attacksPerAction: base?.attacksPerAction ?? 1, avatar: host.avatar,
     attacks: ghost.attacks.filter((a) => a.name !== spec.attack && !(spec.bodyExclude ?? []).includes(a.name) && !a.recharge), multiattack: !!ghost.multiattack, possession: true,

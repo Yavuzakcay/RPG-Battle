@@ -1,0 +1,4 @@
+{
+  "not": "Görev BOYUT-GERCEK (kural sürümü 189): yaratığın boyutunu gerçekten değiştiren süren etkiler (etki kimliği). Listede olmayan `size: 1 | -1` etkileri eskisi gibi yalnız etikettir (Potion of Growth/Diminution, ek paket `boyut` ilkeli).",
+  "gercek": ["srd19:large-form", "spells:enlarge-reduce"]
+}

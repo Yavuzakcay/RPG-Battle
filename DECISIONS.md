@@ -12,6 +12,41 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Salınım:** 3,6 saniyede bir, figür boyunun %3'ü; figür ile gölge aynı adımda. Uyuyan ve taşlaşmış jeton da sallanmaz (yorum).
 - **Halka:** sıra, hedef ve seçim halkası gölgenin çevresinde; can çubuğu ve rozetler figürle yükselir, sallanmaz.
 - **Sayılar:** `data/token-sizes.json` `havada.alcak`.
+## BOYUT-GERCEK: Large Form ve Enlarge/Reduce boyutu gerçekten değiştirir (2026-12-25; kural sürümü 189, kayıt sürümü aynı)
+
+- **Boyut (SRD 5.2.1):** etki sürerken yaratık bir kademe büyür ya da küçülür: kapladığı altıgenler, yakalama ve itme sınırı, dar geçit, binek kuralı, taşıma ve jeton boyu yeni boyuta bakar. Hasar zarı, hız ve avantajlar eskisi gibi, bir kez.
+- **Tek yol:** Size Shift'in olayı. Etki kademe taşır, asıl boyut savaşçıda durur; boyut her olaydan sonra ikisinden yeniden hesaplanır. Large Form ile Enlarge üst üste iki kademe eder.
+- **Büyüme yeri:** çapasını en az kaydırarak sığan yer; yeni gövde eskisiyle kesişir, kimsenin üstüne binmez, kimseyi itmez, duvarı aşmaz, tavana sığar.
+- **Yer yoksa:** Large Form reddedilir, hak harcanmaz; menüde soluk durur ve nedeni yazar. Enlarge'da yaratık boyunda kalır, öteki yararlar işler.
+- **⚠ Yorum:** Enlarge yer yokken yapıldıysa yaratık sonradan açık alana çıkınca kendiliğinden büyümez.
+- **Etki bitince:** nasıl biterse bitsin (süre, konsantrasyon, 0 HP, biçim değişimi) asıl boyut döner; sığmıyorsa en yakın sığan yere geçer. Bu yer değişimi hareket sayılmaz: fırsat saldırısı ve zemin girişi yok.
+- **Binek (yorum):** binici ile bineğin boyları artık uymuyorsa binici save'siz, bineğin yanına iner.
+- **Yalnız iki kaynak** (`data/boyut.json`). Etiket kalanlar, kullanıcı kararı bekliyor: Potion of Growth, Potion of Diminution, Giantbreaker Blade (Dev Duruşu) ve ek paketin `boyut` ilkeli (altı özellik).
+- **Yapılmadı:** SRD Large Form'un "istediğinde bitirirsin (eylemsiz)" cümlesi oyunda yok; istenmedi, soruldu.
+- **Regresyon:** boyutu değişen yaratık olmayan savaşta 189 = 188 (4 senaryo, 5 ft ve 3 ft).
+## KUCUK-ARTIK-1: boss adları, haritaya özgü zemin adı (2026-12-25; kural, kayıt ve oda protokolü sürümü değişmedi)
+
+- **Yeni adlar (kullanıcı):** Galathar, Lion of Hell; Frossgarm, Blizzard Wolf; Voltallion, Thunder Stallion; Sporoth, Spore Moth; Kongark, Tyrant of the Void; Lightaur, Celestial Bull. Cerbones, Crematorium ve nefesleri eski adıyla kaldı (kullanıcı). Kimlikler (`cimbombom`, `wolfgang`, `stormer`, `mothraq`…), görseller ve kazanılmış zarlar aynı.
+- **Türkçe unvan:** Boşluğun Kongu → Boşluğun Tiranı. Öbür unvanlar yeni İngilizcesiyle zaten uyuşuyor.
+- **Eski kayıt:** yarım kalmış savaşta bossun adı eskisi gibi kalır.
+- **Zemin adı haritadan:** ızgara dosyasında `zeminAdlari`. Yalnız Şehir Meydanı'nda `k` = "Alçak duvar" / "Low wall"; öbür haritalarda `k` kaya, kütük, dikili taş ya da devrik sütun, genel adı "Yıkık sütun" yerine "Alçak engel" / "Low obstacle" (kullanıcı). Kural aynı.
+- **İngilizcede kalan Türkçe metinler:** iş büyük (prospektüs yaklaşık 332 bin karakter, 871 motor metni), ikinci PR'a ayrıldı. Sayım `harita/belgeler/EN-METIN-ENVANTER.md`.
+
+## AKIN-BIYOM PR-2: Malek Koşusu ve dört yeni biyom haritası (2026-12-25; kural, kayıt ve oda protokolü sürümü değişmedi)
+
+- **Yeni haritalar (kullanıcı):** Dağ Etekleri Arenası Dağ'a, Hazine Odası Volkan'a, Hisar ve Hendekli Kale Yerleşimler'e. Final haritaları aynı. İki kalenin gece kapısı kapalı varyantı gelmez: yapay zekâ o kapıyı kullanmıyor.
+- **Malek Koşusu (kullanıcı):** "Nerede?" altında ayrı kart, zorluk ve uzunluk yok, "Yalnız 20. seviye partiler için" uyarısı var, düşük seviye engellenmez. Altı renkli Malek kendi haritalarında art arda, sonra uzun dinlenme, Vaat Edilen Bahçe'de teklif, Çekirdek Taht'ta Kara Malek. Kabul: koşu savaşsız biter, kazanılmış sayılmaz (6/7).
+- **Sıra:** harita seçicideki sıra (Azurit, Kızıl, Yeşim, Altın, Ak, Mor, Kara). Kâğıt dosyasının kendi dizilişi farklı, oyunda görünmüyor.
+- **Malek'lerin gücü (kullanıcı kararı):** yalnız bu koşuda `malek-dinlenmesiz` kademe tablosu uygulanır: can eki, en yüksek büyü seviyesi, Faz 2 canı, efsanevi çarpan. Kâğıtlar ve tablodaki sayılar değişmedi. Kod ölçüm aracından oyuna taşındı (`src/app/kademe.ts`), ikisi aynı işlevi kullanır.
+- **Uzun dinlenme (kullanıcı kararı):** ölenler dirilir, herkes tam canla kalkar. 2026-12-23'ün "ölü ölü kalır, 0 candaki 1 canla kalkar" kararının yerine geçer.
+- **Aralarda (kullanıcı kararı):** ödül ve dinlenme yok; kendi iksiri ve diriltme büyüsü var. Yediyi yenen koşu sonunda üç yeni eşyadan birini seçer; boss zarı da açılır (öteki koşulardaki gibi).
+- **Yenilgi (kullanıcı kararı):** Kara'ya yenilen parti dinlenmenin sonuna döner, teklif yeniden sunulur, deneme sayısı artar; isterse 6/7 ile bitirir. O savaşta içilen iksir de geri gelir. İlk altıdan birinde yenilen koşuyu bitirir.
+- **Derece:** ayrı tutulur, 7 üzerinden. Çok savaş kazanan iyidir; yedisini yenenlerden az denemeli olan iyidir ("7/7 · 1. deneme").
+- **Kayıt:** koşu teklif sahnesinde de kaydedilip açılır. Akın kayıt sürümü aynı: yeni alanlar isteğe bağlı, eski koşular aynen açılır.
+- **Teklif metni (kullanıcı):** 2026-12-04 kararındaki teklif, TR ve EN. Kabul edenler ve seçtikleri yoldaşlar kendileri kalır, dışarıda herkes Malek'in yüzüyle uyanır.
+- **Denge ölçülmedi (kullanıcı):** Malek Koşusu MALEK-OLCUM'da ölçülecek; ölçüm aracı hâlâ eski dinlenme kuralıyla dinlendirir. Dağ, Volkan ve Yerleşimler'in biyom oranları ve çarpanları yeni haritalardan önceki ölçümdür.
+- **Bilinen sınır:** hazır parti en çok 9. seviye. 20 denendi, eklenmedi: alt sınıf, büyüler ve yetenek artışları tam, ama dört üyenin de 19. seviye Epic Boon yuvası boş kalıyor. Oluşturucunun önerisi Epic Boon seçmiyor (`builderDefaults.ts` `withRecommendedAsi`), sorun listesi de boş yuvayı bildirmiyor. Önce o öneri yazılmalı; ayrı iş.
+- **Doğrulama:** typecheck; ilgili 43 dosyada 390 test; build, ana parça 495,28 kB / 500 (önce 495,25); `node scripts/akin-e2e.mjs` telefon ve masaüstünde, Malek Koşusu'nun iki sonuyla (metin değişince telefonda yeniden); check:harita 186/186. check:ses atlandı (ilgisiz). Tam `npm test` çalıştırılmadı.
 
 ## AKIN-BIYOM PR-1: Akın'da biyom seçimi (2026-12-24; kural, kayıt ve oda protokolü sürümü değişmedi)
 

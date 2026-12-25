@@ -6,10 +6,30 @@ import { MORAL } from '../rules/moral';
 import { classKit } from '../rules/classFeatures';
 import { classesOf } from '../rules/mcHook';
 import { deriveStats, type CharacterSheet } from '../rules/stats';
-import { fullStatus, type CharacterStatus } from '../rules/characterRest';
+import { fullStatus, longRestStatus, type CharacterStatus } from '../rules/characterRest';
+import { dirilenDurum } from '../rules/kadro';
 import type { JourneyMember, JourneyPrize, JourneyState } from './types';
 
 const olu = (m: JourneyMember) => !!m.status.dead;
+
+const savaslar = (j: JourneyState, son = j.route.stops.length) => j.route.stops.slice(0, son).filter((s) => s.kind === 'battle').length;
+/** Koşunun savaş sayısı (Malek Koşusu'nda teklif durağı sayılmaz). */
+export const savasSayisi = (j: JourneyState): number => savaslar(j);
+/** Bulunulan ya da sıradaki savaşın numarası (1'den). */
+export const savasNo = (j: JourneyState): number => Math.min(savaslar(j), savaslar(j, j.stop) + 1);
+/** Kazanılan savaş sayısı. */
+export const kazanilan = (j: JourneyState): number => (j.result === 'won' ? savaslar(j) : savaslar(j, j.stop + (j.stopDone && !j.result ? 1 : 0)));
+/** Son savaşın kaçıncı denemesi (yenilince dönülen koşuda; başka koşuda hep 1). */
+export const deneme = (j: JourneyState): number => j.kosu?.deneme ?? 1;
+
+/** Malek Koşusu'nun uzun dinlenmesi: ölen dirilir, düşen de tam canla kalkar; gerisi kurallı uzun dinlenme. */
+export function dirilterekDinlen(party: readonly JourneyMember[]): { statuses: Record<string, CharacterStatus>; dirilen: string[] } {
+  const statuses = Object.fromEntries(party.map((m) => {
+    const { dinlenmeLaneti: _l, ...s } = olu(m) ? dirilenDurum(m.status) : m.status;
+    return [m.id, longRestStatus(m.sheet, { ...s, hp: Math.max(1, s.hp) })];
+  }));
+  return { statuses, dirilen: party.filter(olu).map((m) => m.id) };
+}
 
 /** Kalan kısa dinlenme (güzergâh hakkı + ödülden gelen ek; uzun dinlenme yenilemez). */
 export const kosuKisaKalan = (s: JourneyState): number => Math.max(0, (s.route.kosu?.kisa ?? 0) + (s.kosu?.kisaEk ?? 0) - s.shortRests);

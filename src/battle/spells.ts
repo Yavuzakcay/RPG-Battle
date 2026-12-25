@@ -77,6 +77,7 @@ import { askChoice, askPicks } from '../rules/choice';
 import { karar104On } from './karar104Surum';
 import { crossOk, needsWilling } from './crossSide';
 import { gap } from './body';
+import { boyutluEtki } from './boyut';
 import { altitudeOf, areaOriginFt, areaReachesAltitude, levitateRiseEvents } from './altitude';
 import { katmanOn } from './heights';
 import { quakeCastEvents } from './quake';
@@ -2273,12 +2274,17 @@ function executeEffect(state: BattleState, actor: Combatant, cmd: CastCommand, s
     }
     // Mekanik matris B16 (sürüm 83): süren buyruk (`commandPersist`: Suggestion, Mass Suggestion) büyünün süresince
     // ("Charmed condition for the duration"); yalnız tek turluk buyruk (Command) yapım turu + 1'de biter.
-    else added.push({ type: 'effect_added', targetId: t.id, effect: { ...effect, ...(spec.command && !(spec.commandPersist && matrisOn(state)) ? { until: state.round + 1 } : {}),
+    else {
+      // Görev BOYUT-GERCEK (189+): Enlarge/Reduce boyutu değiştirir; büyüyecek yer yoksa hedef sığdığı boyda kalır, öteki etkiler işler.
+      const boylu = boyutluEtki(current, t, { ...effect, ...(spec.command && !(spec.commandPersist && matrisOn(state)) ? { until: state.round + 1 } : {}),
       // Kuyruk 19: Banishment: yerli olmayan tam sürede geri dönmez.
       ...(spec.banished && globalRule(state, 'spellsK19') && EXTRAPLANAR.includes(t.creatureType ?? '') ? { banishForever: true } : {}),
       // Mage Armor: AC tabanı 13 + hedefin DEX değiştiricisi.
       // Görev TE99 (99+, SRD 5.2.1 s. 145 "base AC becomes 13 + its Dexterity modifier"): taban (`acBase`); kalkan/eşya üstüne eklenir.
-      ...(spec.acMin === 'mageArmor' ? { acMin: 13 + t.modifiers.dex, acBase: 13 + t.modifiers.dex } : {}) } });
+      ...(spec.acMin === 'mageArmor' ? { acMin: 13 + t.modifiers.dex, acBase: 13 + t.modifiers.dex } : {}) });
+      if (boylu.yersiz) added.push({ type: 'map_note', text: `${spell.name}: ${t.name} için büyüyecek yer yok, boyutu değişmedi.` });
+      added.push({ type: 'effect_added', targetId: t.id, effect: boylu.effect });
+    }
     // Kuyruk 18 H2: Polymorph: biçim ve geçici HP (seçim `choice` = Beast kimliği).
     if (spec.polymorph) added.push(...polymorphEvents(current, actor, t, cmd.choice));
     // Görev B5: yapılınca kalkan durumlar (Protection from Poison: Poisoned).

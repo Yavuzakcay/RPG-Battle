@@ -24,6 +24,7 @@ import ayar from '../../../data/v2-izgara.json';
 import darKenar from '../../../data/dar-kenar.json';
 import { distance, neighbors, type Offset } from '../../rules/hex';
 import { isStandable, TERRAIN } from '../terrain';
+import type { ZeminAdlari } from '../maps';
 import {
   dikdortgenDortgen, duzlemBoyutu, duzlemdenHex, hexKoseleri, hexMerkezi, kaplamaOrani, poligonIcinde, ters, uygula,
   type Dortgen, type Homografi, type Nokta, type Poligon,
@@ -120,6 +121,8 @@ export interface IzgaraVeri {
    */
   resimde?: Readonly<Record<string, boolean | readonly string[]>>;
   yerler?: readonly KoordinatYeri[];
+  /** KUCUK-ARTIK-1: zemin harfinin bu haritadaki görünen adı (resme bakılarak); derleyici kayda aynen yazar. */
+  zeminAdlari?: ZeminAdlari;
   rampa?: readonly Rampa[];
   yukseklik?: readonly YukseklikBolgesi[];
   cikis?: readonly CikisBolgesi[];
