@@ -1,5 +1,5 @@
 /** KUCUK-ARTIK-2: motor metninin çeviri kapısı; yaprak ve küçük (ana parçadaki ekranlar da kullanır). */
-import { getLang } from '../i18n';
+import { getLang } from '../i18n/dil';
 
 /**
  * Motorun ürettiği ad, etiket ya da not → seçili dil (Türkçede aynen). Çeviriyi `ui/reasons.ts` kaydeder (İngilizce parça onu
