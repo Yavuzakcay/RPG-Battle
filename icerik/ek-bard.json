@@ -129,8 +129,8 @@
             "en": "Sprout Melody and Manifestation"
           },
           "description": {
-            "tr": "İlham alan dost Güç patlatır veya Temp HP alır; boş karede 1 tur süren geçici bir engel hex'i (barikat) var edersin.",
-            "en": "İlham alan dost Güç patlatır veya Temp HP alır; boş karede 1 tur süren geçici bir engel hex'i (barikat) var edersin."
+            "tr": "1 İlham harcayıp dostuna 1d6 + CHA Temp HP verir ya da eylemle 30 ft içinde bir noktada Güç patlatırsın (5 ft, yalnız düşmanlar, 1d6 + CHA Force, CON kurtarması yarıya indirir); boş karede 1 tur süren geçici bir engel hex'i (barikat) var edersin.",
+            "en": "Spend 1 Inspiration to give an ally 1d6 + Cha Temp HP, or as an action set off a Force blast at a point within 30 ft (5 ft, enemies only, 1d6 + Cha Force, Con save for half); on an empty hex you create a temporary barrier hex (barricade) that lasts 1 round."
           },
           "status": "calisir",
           "ilkeller": [
@@ -156,6 +156,26 @@
                 "id": "bardicInspiration",
                 "maliyet": 1
               }
+            },
+            {
+              "tur": "hasar",
+              "ad": "Filiz Ezgisi: Güç patlaması",
+              "tetik": "eylem",
+              "hedef": "alan",
+              "menzilFt": 30,
+              "yaricapFt": 5,
+              "zar": "1d6+$cha",
+              "hasarTuru": "force",
+              "save": {
+                "yetenek": "con",
+                "dc": "buyu",
+                "yari": true
+              },
+              "kaynak": {
+                "id": "bardicInspiration",
+                "maliyet": 1
+              },
+              "surumMin": 195
             }
           ]
         },
@@ -167,8 +187,8 @@
             "en": "Melody Guardian"
           },
           "description": {
-            "tr": "Alana bağımsız hareket eden, düşmanı iten ve yavaşlatan Ruhani Melodi Kuklası çağırırsın.",
-            "en": "Alana bağımsız hareket eden, düşmanı iten ve yavaşlatan Ruhani Melodi Kuklası çağırırsın."
+            "tr": "Alana bağımsız hareket eden Ruhani Melodi Kuklası çağırırsın; vurduğu düşmanı (en çok Large) 5 ft iter ve kuklanın sonraki turunun başına dek hızını 10 ft düşürür.",
+            "en": "You summon a Spirit Melody Puppet to the field that moves on its own; it pushes an enemy it hits (Large or smaller) 5 ft and reduces its speed by 10 ft until the start of the puppet's next turn."
           },
           "status": "calisir",
           "ilkeller": [
@@ -182,6 +202,12 @@
               "kaynak": {
                 "id": "bardicInspiration",
                 "maliyet": 1
+              },
+              "s195": {
+                "sayi": {
+                  "6": 1,
+                  "14": 2
+                }
               }
             }
           ]
@@ -218,7 +244,7 @@
           },
           "description": {
             "tr": "Aynı anda 2 Melodi Kuklası çağırabilir ve kuklaları +10 HP ile güçlendirirsin. (Rol yapma: yaratım eşya sınırları kalkar).",
-            "en": "Aynı anda 2 Melodi Kuklası çağırabilir ve kuklaları +10 HP ile güçlendirirsin. (Rol yapma: yaratım eşya sınırları kalkar)."
+            "en": "You can summon 2 Melody Puppets at once and strengthen your puppets with +10 HP. (Roleplay: item creation limits are lifted)."
           },
           "status": "calisir",
           "ilkeller": [
@@ -615,8 +641,8 @@
             "en": "Sword Dance"
           },
           "description": {
-            "tr": "Saldırınca hız +10 ft, İlham harcayıp Savunma (+AC), İtme (5 ft iter) veya Çift Kesik (aynı hedefe 2. saldırı, hasar yarım) seçersin.",
-            "en": "Saldırınca hız +10 ft, İlham harcayıp Savunma (+AC), İtme (5 ft iter) veya Çift Kesik (aynı hedefe 2. saldırı, hasar yarım) seçersin."
+            "tr": "Vurunca turda bir kez hız +10 ft. Her biri 1 İlham harcar: Savunma (sonraki turunun başına dek +2 AC), İtme (bonus eylemle; bu turki ilk isabetin hedefi 5 ft iter) veya Çift Kesik (bir saldırının yerine; hedefe saldırırsın, isabet +1d8 silah hasarı verir).",
+            "en": "When you hit, your speed increases by 10 ft once per turn. Each option costs 1 Inspiration: Defense (+2 AC until the start of your next turn), Push (as a bonus action; your first hit this turn pushes the target 5 ft) or Double Cut (in place of one attack; you attack the target and the hit deals +1d8 weapon damage)."
           },
           "status": "calisir",
           "ilkeller": [
@@ -624,7 +650,82 @@
               "tur": "hiz",
               "artiFt": 10,
               "sure": 1,
-              "tetik": "bonus"
+              "tetik": "bonus",
+              "s195": {
+                "tetik": "isabet",
+                "turdaBir": true
+              }
+            },
+            {
+              "tur": "zarEtkisi",
+              "ad": "Kılıç Raksı: Savunma",
+              "tetik": "serbest",
+              "hedef": "kendi",
+              "acBonusu": 2,
+              "sure": "hedefTurBasi",
+              "turdaBir": true,
+              "kaynak": {
+                "id": "bardicInspiration",
+                "maliyet": 1
+              },
+              "surumMin": 195
+            },
+            {
+              "tur": "bicim",
+              "id": "itme",
+              "ad": "Kılıç Raksı: İtme",
+              "tetik": "bonus",
+              "sure": "tur",
+              "kaynak": {
+                "id": "bardicInspiration",
+                "maliyet": 1
+              },
+              "surumMin": 195
+            },
+            {
+              "tur": "zorlaHareket",
+              "ad": "Kılıç Raksı: İtme",
+              "tetik": "isabet",
+              "yon": "it",
+              "mesafeFt": 5,
+              "turdaBir": true,
+              "kosul": [
+                "bicim:itme"
+              ],
+              "surumMin": 195
+            },
+            {
+              "tur": "bicim",
+              "id": "cift-kesik",
+              "ad": "Kılıç Raksı: Çift Kesik",
+              "tetik": "eylem",
+              "sure": "tur",
+              "saldiriYerine": true,
+              "turdaBir": true,
+              "kaynak": {
+                "id": "bardicInspiration",
+                "maliyet": 1
+              },
+              "surumMin": 195
+            },
+            {
+              "tur": "ekSaldiri",
+              "ad": "Kılıç Raksı: Çift Kesik",
+              "tetik": "eylem",
+              "hedef": "dusman",
+              "menzilFt": 5,
+              "surumMin": 195
+            },
+            {
+              "tur": "ekHasar",
+              "ad": "Çift Kesik",
+              "zar": "1d8",
+              "saldiri": "silah",
+              "turdaBir": true,
+              "kosul": [
+                "bicim:cift-kesik"
+              ],
+              "surumMin": 195
             }
           ]
         },
@@ -678,7 +779,7 @@
           },
           "description": {
             "tr": "Manevralarda kendi ilham havuzunu harcamak yerine ücretsiz bir d6 zarı kullanırsın.",
-            "en": "Manevralarda kendi ilham havuzunu harcamak yerine ücretsiz bir d6 zarı kullanırsın."
+            "en": "For your maneuvers you use a free d6 instead of spending from your own Inspiration pool."
           },
           "status": "calisir",
           "ilkeller": [
@@ -906,7 +1007,7 @@
           },
           "description": {
             "tr": "Hedef Cha/Wis save atamazsa 3 tur Charmed olur, sana saldıramaz ve tur başı 2d6 Psychic hasar yer.",
-            "en": "Hedef Cha/Wis save atamazsa 3 tur Charmed olur, sana saldıramaz ve tur başı 2d6 Psychic hasar yer."
+            "en": "If the target fails a Cha/Wis save, it is Charmed for 3 rounds, cannot attack you and takes 2d6 Psychic damage at the start of each turn."
           },
           "status": "calisir",
           "ilkeller": [
@@ -921,6 +1022,19 @@
               },
               "sure": 3,
               "menzilFt": 30
+            },
+            {
+              "tur": "surekliHasar",
+              "tetik": "eylem",
+              "hedef": "dusman",
+              "zar": "2d6",
+              "hasarTuru": "psychic",
+              "sure": 2,
+              "menzilFt": 30,
+              "kosul": [
+                "hedefDurum:Charmed"
+              ],
+              "surumMin": 195
             }
           ]
         }

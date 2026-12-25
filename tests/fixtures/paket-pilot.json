@@ -668,6 +668,27 @@
        "sure": 1
       }
      ]
+    },
+    {
+     "id": "kul-kiligi",
+     "level": 10,
+     "name": {
+      "tr": "Kül Kılığı",
+      "en": "Ash Guise"
+     },
+     "description": {
+      "tr": "Kurgusal test özelliği.",
+      "en": "Fictional test feature."
+     },
+     "status": "calisir",
+     "ilkeller": [
+      {
+       "tur": "vahsiSekil",
+       "crBolen": 3,
+       "gecicCanKat": 2,
+       "surumMin": 193
+      }
+     ]
     }
    ]
   },
