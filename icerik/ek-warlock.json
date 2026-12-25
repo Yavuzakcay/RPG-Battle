@@ -390,8 +390,8 @@
             "en": "Elemental Flight"
           },
           "description": {
-            "tr": "Bonus eylemle 10 dk 30 ft Uçma Hızı ve cin elementine direnç alırsın.",
-            "en": "Bonus eylemle 10 dk 30 ft Uçma Hızı ve cin elementine direnç alırsın."
+            "tr": "Bonus eylemle 10 dk 30 ft Uçma Hızı ve cin elementine (Fire) direnç alırsın; uzun dinlenmede bir.",
+            "en": "As a bonus action you gain a 30 ft flying speed and resistance to your genie's element (Fire) for 10 minutes; once per long rest."
           },
           "status": "calisir",
           "ilkeller": [
@@ -405,6 +405,16 @@
                 "sayi": 1,
                 "yenilenme": "uzun"
               }
+            },
+            {
+              "tur": "zarEtkisi",
+              "ad": "Elementel Uçuş: direnç",
+              "tetik": "bonus",
+              "direncler": [
+                "fire"
+              ],
+              "sure": 100,
+              "surumMin": 197
             }
           ]
         },
@@ -473,7 +483,7 @@
           },
           "description": {
             "tr": "Eylemle 10 ft etrafındakileri Wis save atamazlarsa 1 tur Korkutur veya Büyüler.",
-            "en": "Eylemle 10 ft etrafındakileri Wis save atamazlarsa 1 tur Korkutur veya Büyüler."
+            "en": "As an action you Frighten or Charm those within 10 ft of you for 1 round if they fail a Wis save."
           },
           "status": "calisir",
           "ilkeller": [
@@ -967,6 +977,16 @@
                 "id": "dehset",
                 "maliyet": 1
               }
+            },
+            {
+              "tur": "koruma",
+              "durumBagisikligi": [
+                "Frightened"
+              ],
+              "kosul": [
+                "bicim:dehset"
+              ],
+              "surumMin": 197
             }
           ]
         },
@@ -1019,7 +1039,7 @@
           },
           "description": {
             "tr": "Ruh bedenden ayrılır (uçar, duvardan geçer, vurduğu Nekrotik hasarın yarısı kadar iyileşir).",
-            "en": "Ruh bedenden ayrılır (uçar, duvardan geçer, vurduğu Nekrotik hasarın yarısı kadar iyileşir)."
+            "en": "Your soul leaves your body: you fly, pass through walls and regain Hit Points equal to half the Necrotic damage you deal with a hit."
           },
           "status": "calisir",
           "ilkeller": [
@@ -1038,6 +1058,23 @@
               "tur": "engeldenGec",
               "tetik": "bonus",
               "sure": 10
+            },
+            {
+              "tur": "bicim",
+              "id": "ruh",
+              "tetik": "bonus",
+              "sure": 10,
+              "surumMin": 197
+            },
+            {
+              "tur": "canCal",
+              "tetik": "isabet",
+              "hasarTuru": "necrotic",
+              "oran": 0.5,
+              "kosul": [
+                "bicim:ruh"
+              ],
+              "surumMin": 197
             }
           ]
         }
@@ -1083,8 +1120,8 @@
             "en": "Delayed Strike"
           },
           "description": {
-            "tr": "Vurduğun hedefe Gecikme Mührü koyarsın; hedef turunda +1d10 Güç hasarı patlar ve hızı yarıya iner.",
-            "en": "Vurduğun hedefe Gecikme Mührü koyarsın; hedef turunda +1d10 Güç hasarı patlar ve hızı yarıya iner."
+            "tr": "Vurduğun hedefe Gecikme Mührü koyarsın: hedefin sonraki turunun başında 1d10 Güç (Force) hasarı patlar ve o turun sonuna dek hızı yarıya iner.",
+            "en": "You place a Delay Seal on a target you hit: at the start of its next turn 1d10 Force damage erupts, and its speed is halved until the end of that turn."
           },
           "status": "calisir",
           "ilkeller": [
@@ -1092,7 +1129,31 @@
               "tur": "ekHasar",
               "zar": "1d10",
               "hasarTuru": "force",
-              "saldiri": "silah"
+              "saldiri": "silah",
+              "s197": {
+                "kapali": true
+              }
+            },
+            {
+              "tur": "surekliHasar",
+              "tetik": "isabet",
+              "saldiriTuru": "silah",
+              "hedef": "vurulan",
+              "zar": "1d10",
+              "hasarTuru": "force",
+              "sure": "hedefTurSonu",
+              "surumMin": 197
+            },
+            {
+              "tur": "hasar",
+              "tetik": "isabet",
+              "saldiriTuru": "silah",
+              "hedef": "vurulan",
+              "zar": "0",
+              "hasarTuru": "force",
+              "basarisizHizCarpan": 0.5,
+              "basarisizSure": "hedefTurSonu",
+              "surumMin": 197
             }
           ]
         },

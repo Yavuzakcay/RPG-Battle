@@ -187,6 +187,7 @@ export const ORTAK_ALANLAR: Record<string, AlanSpec> = {
   /** ALT-SINIF-VERI-1 */
   s195: { tip: 'nesne', not: 'Sürüm katmanı: `s156` ile aynı biçimde, 195+ savaşta (`"kapali": true` ilkeli 195+ savaştan çıkarır); 194 ve altında atılır (`paket/paket155.ts`).' },
   s196: { tip: 'nesne', not: 'Sürüm katmanı: `s156` ile aynı biçimde, 196+ savaşta (`"kapali": true` ilkeli 196+ savaştan çıkarır); 195 ve altında atılır (`paket/paket155.ts`).' },
+  s197: { tip: 'nesne', not: 'Sürüm katmanı: `s156` ile aynı biçimde, 197+ savaşta (`"kapali": true` ilkeli 197+ savaştan çıkarır); 196 ve altında atılır (`paket/paket155.ts`).' },
   surumMin: N('156: ilkel yalnız bu kural sürümü ve üstündeki savaşta var (altında savaş başında çıkar; `s156.kapali` ilkelin yeni hâli).'),
   /** BOYUT-ALT-SINIF */
   surumMax: N('193: ilkel yalnız bu kural sürümü ve altındaki savaşta var (üstünde savaş başında çıkar; yerini `surumMin`li yeni ilkel alır).'),
@@ -1087,14 +1088,14 @@ export function ilkelErrors(list: unknown, path: string, ctx: { kaynaklar: Set<s
       if (k === 'tur' && !katman) continue;
       // PAKET-DUZELT-155: sürüm katmanı aynı ilkelin alanlarıyla doğrulanır (iç içe katman ve `tur` yok).
       if (k === 's155' && !katman) { if (isObj(v)) alanlar(v, `${at}.s155`, true); else out.push({ path: `${at}.${k}`, kod: 'ilkelDeger', alan: k }); continue; }
-      // PAKET-DUZELT-156 (`s156`), ALT-SINIF-VERI-1 (`s195`, `s196`): aynı biçimde; katmanda yalnız `kapali: true` ek alanı.
-      if ((k === 's156' || k === 's195' || k === 's196') && !katman) {
+      // PAKET-DUZELT-156 (`s156`), ALT-SINIF-VERI-1 (`s195`–`s197`): aynı biçimde; katmanda yalnız `kapali: true` ek alanı.
+      if ((k === 's156' || k === 's195' || k === 's196' || k === 's197') && !katman) {
         if (!isObj(v) || (v.kapali !== undefined && v.kapali !== true)) { out.push({ path: `${at}.${k}`, kod: 'ilkelDeger', alan: k }); continue; }
         const { kapali: _k, ...rest } = v;
         alanlar(rest, `${at}.${k}`, true);
         continue;
       }
-      if (katman && (k === 's156' || k === 's195' || k === 's196' || k === 'surumMin' || k === 'surumMax')) { out.push({ path: `${at}.${k}`, kod: 'ilkelAlan', alan: k }); continue; }
+      if (katman && (k === 's156' || k === 's195' || k === 's196' || k === 's197' || k === 'surumMin' || k === 'surumMax')) { out.push({ path: `${at}.${k}`, kod: 'ilkelAlan', alan: k }); continue; }
       const a = k === 'tur' || k === 's155' ? undefined : spec.alanlar[k] ?? ORTAK_ALANLAR[k];
       if (!a || (k === 'hedef' && !spec.hedefler)) { out.push({ path: `${at}.${k}`, kod: 'ilkelAlan', alan: k }); continue; }
       if (k === 'tetik') { if (!spec.tetikler.includes(v as Tetik)) out.push({ path: `${at}.${k}`, kod: 'ilkelDeger', alan: k }); continue; }
