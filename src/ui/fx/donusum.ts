@@ -18,6 +18,7 @@ import { B, FX, onBoard, type FxShot } from './fxPlan';
 import { FAZ_SPRITE, fazGorunumu } from './monsterFx';
 import { ayniBoy } from '../tokenSize';
 import type { DiceAnimSpeed } from '../diceAnim';
+import { canliDevam } from '../gorunumSirasi';
 import type { DonusumKaydi, DonusumTuru } from '../donusumDepo';
 
 export type { DonusumTuru };
@@ -57,15 +58,6 @@ function paketBicimi(c: Combatant): string | null {
     if (!VERI.paketHaric.includes(id) && c.paket?.ozellikler.some((f) => !f.key.startsWith('esya:') && f.ilkeller.some((p) => p.tur === 'bicim' && p.id === id))) return id;
   }
   return null;
-}
-
-/**
- * Günlük öncekinin canlı devamı mı. Değilse (kayıt yüklendi, odaya geç katılındı, tam anlık geldi) ya da gelenler yeniden
- * bağlanınca yakalanan geçmişse (`gecmisSonu`: günlüğün bu sıraya kadarı geçmiş) eski olayların efekti oynamaz.
- */
-export function canliDevam(once: readonly BattleEvent[], simdi: readonly BattleEvent[], gecmisSonu = 0): boolean {
-  const n = once.length;
-  return simdi.length >= n && gecmisSonu <= n && (n === 0 || simdi[n - 1] === once[n - 1]);
 }
 
 /** Bu olaylarda görünümü değişen jetonlar (yaratık başına en çok bir, önemlisi önce); başta ve sonda aynı biçimde olan (girip çıkan) atlanır. */
