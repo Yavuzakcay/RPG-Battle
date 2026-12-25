@@ -19,12 +19,6 @@ const breath = (name, area, save, dc, dice, type, recharge = 5) => ({
   name, bonus: 0, damage: `${cap(save)} Saving Throw: DC ${dc}. Failure: ${dice} ${cap(type)} damage. Success: Half damage.`,
   damageDice: dice, damageType: type, save: { ability: save, dc, halfOnSave: true }, area: { ...area, targets: 'all' }, recharge, repeat: 0, ranged: false,
 });
-/** KUCUK-ARTIK-1: yeniden adlandırılan saldırılar (yeni → eski); kayıtta `eskiAdlar` (yarım kalmış kayıt, Boss atölyesi paketi). */
-const ESKI_SALDIRI = { 'Gravefire Breath': 'Crematorium Breath', 'Lesser Gravefire Breath': 'Lesser Crematorium Breath' };
-const eskiAdlar = (attacks) => {
-  const x = attacks.filter((a) => ESKI_SALDIRI[a.name]).map((a) => [ESKI_SALDIRI[a.name], a.name]);
-  return x.length ? { eskiAdlar: Object.fromEntries(x) } : {};
-};
 const cone = (ft) => ({ shape: 'cone', sizeFt: ft, origin: 'self' });
 const line = (ft) => ({ shape: 'line', sizeFt: ft, widthFt: 10, origin: 'self' });
 const condUntil = (condition, ability, dc) => ({ conditionSave: { ability, dc }, conditions: [{ condition, owner: 'source', end: 'turnEnd' }] });
@@ -50,10 +44,10 @@ const B = [
     ganimet: 'void-fracture', ortam: ['dag-karakol', 'kanyon-koprusu', 'isinlanma-salonu'],
     not: { tr: 'Taş Uyanışı: Boşluk Kırığı göğsünde açılıyor; artık hiçbir ses aklına ulaşmıyor.', en: 'Stone Awakening: the Void Fracture opens in its chest; no voice reaches its mind now.' },
     gmNot: 'Taş Uyanışı (PDF): düşük yerçekimi (itme/çekme +5 ft, elle); her 2 turda bir herkesi merkeze 15 ft çek.' },
-  { id: 'cerbones', ad: 'Cerbones', unvan: { tr: 'Mezar Tazısı', en: 'Grave Hound' }, eskiAd: 'Kemik Toplayıcı Lord', cizgi: 'nekrotik', el: 'necrotic', vuln: 'radiant', cr: '24', size: 'H', hp: 527, ac: 19,
+  { id: 'cerbones', ad: 'Cerbones', unvan: { tr: 'Krematoryum', en: 'Crematorium' }, eskiAd: 'Kemik Toplayıcı Lord', cizgi: 'nekrotik', el: 'necrotic', vuln: 'radiant', cr: '24', size: 'H', hp: 527, ac: 19,
     speed: 50, ab: { str: 30, dex: 14, con: 28, int: 10, wis: 16, cha: 16 }, saves: { con: 16, wis: 10 }, pb: 7, atkB: 12, dc: 21,
     ma: [['Bite', '1d8+10', 'piercing', 3]], elHit: '6d10', riders: { Bite: { drainMax: { type: 'necrotic' } } },
-    br: breath('Gravefire Breath', cone(60), 'con', 21, '16d10', 'necrotic'),
+    br: breath('Crematorium Breath', cone(60), 'con', 21, '16d10', 'necrotic'),
     la: [['ash-halo', 'Kül Halesi', 'Ash Halo', 'con', '3d8', 'necrotic', {}], ['black-spark', 'Kara Kıvılcım', 'Black Spark', null, '5d10'], ['tail-sweep', 'Kuyruk Süpürmesi', 'Tail Sweep', 'dex', '1d8+10', 'bludgeoning', { conditions: ['Prone'] }]],
     sanat: { id: 'black-flame-cleave', tr: 'Kara Alev Kesiği', en: 'Black Flame Cleave', area: { shape: 'line', sizeFt: 25, widthFt: 5, origin: 'self' }, save: 'con', damage: '5d6', damageType: 'necrotic', effect: { noHeal: true } },
     ganimet: 'sepulcher-orb', ortam: ['orman-kemik-acikligi', 'derinlikler-mezar-labirenti'],
@@ -242,7 +236,7 @@ for (const b0 of B) {
     kaynak: 'katalog-1', sinif: 'muhur-ruhu', element: b.el, kademe: 3, cizgi: b.cizgi, eskiAd: b.eskiAd, unvan: b.unvan,
     ganimet: b.ganimet, ortam: b.ortam, gorsel: null,
     faz2: { ...(b.vuln ? { zayiflikKaldir: [b.vuln] } : { geciciCan: 42 }), nefesDoldur: true, nefesAlan: 1.25, not: b.not },
-    gmNot: b.gmNot, riders, ...eskiAdlar(attacks), katalog: { kaynak: "Kaltakkıran'ın Paladin Zırhı ve On Mühür Taşı Sistemi", bolum: '§5–§6', tasarim: 'harita/belgeler/KATALOG-F-TASARIM.md §5' },
+    gmNot: b.gmNot, riders, katalog: { kaynak: "Kaltakkıran'ın Paladin Zırhı ve On Mühür Taşı Sistemi", bolum: '§5–§6', tasarim: 'harita/belgeler/KATALOG-F-TASARIM.md §5' },
   });
   DENGE_TABLO.push({ id: b.id, kademe: 3, eski: b.eski, yeni: { cr: b.cr, ac: b.ac, hp: b.hp, atk: b.atkB, dc: b.dc, tur: b.ma.reduce((n, x) => n + x[3] * (ort(x[1]) + ort(b.elHit)), 0), nefes: ort(b.br.damageDice), lr: LR_SV3 } });
   efsanevi.monsters[b.id] = {
@@ -285,7 +279,7 @@ for (const b0 of B) {
     };
     monsters.push({
       ...base(o), kaynak: 'katalog-1', sinif: 'muhur-ruhu', element: b.el, kademe: k + 1, cizgi: b.cizgi,
-      ganimet: `${k === 0 ? 'cracked' : 'awakened'}-elemental-stone-${b.el}`, ortam: b.ortam, gorsel: null, riders: riders2, ...eskiAdlar(attacks2),
+      ganimet: `${k === 0 ? 'cracked' : 'awakened'}-elemental-stone-${b.el}`, ortam: b.ortam, gorsel: null, riders: riders2,
       katalog: { tasarim: 'harita/belgeler/KATALOG-F-TASARIM.md §8' },
     });
     if ((e.siege || e.pull)) {

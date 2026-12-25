@@ -1796,6 +1796,8 @@ export const TR_EXTRA = {
     unavailable: (reason: string) => ` Şu an kullanılamaz: ${reason}`, unavailablePlain: ' Şu an kullanılamaz.',
   },
   view: {
+    /** Zemin adı (Türkçe) → bu dildeki adı; yalnız çeviride dolu (`ui/zeminAdi.ts`). */
+    zeminAd: {} as Record<string, string>,
     /** Kuyruk K51: Alignment (ev kuralı; tembel parça). Görev SD4: sistem, eksen ve etiket adları İngilizce; açıklamalar Türkçe. */
     hizalanma: {
       title: 'Alignment', step: 'Alignment', law: 'Law / Chaos', good: 'Good / Evil', start: 'Başlangıç', now: 'Şimdi',

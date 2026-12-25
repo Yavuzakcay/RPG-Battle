@@ -25,9 +25,11 @@ describe('haritaya özgü zemin adı', () => {
     await setLang('en');
     expect(zeminAdi(s, at)).toBe('Low wall');
   });
-  it('resminde duvar olmayan haritada katalog adı', () => {
+  it('resminde duvar olmayan haritada katalog adı: Alçak engel / Low obstacle', async () => {
     const s = kur('col-sutun-harabesi', 'gunduz');
-    expect(zeminAdi(s, ilkK(s))).toBe('Yıkık sütun');
+    expect(zeminAdi(s, ilkK(s))).toBe('Alçak engel');
+    await setLang('en');
+    expect(zeminAdi(s, ilkK(s))).toBe('Low obstacle');
     expect(Object.values(V2_FILES).filter((m) => (m as RawMap).zeminAdlari).map((m) => m.id)).toEqual(['sehir-meydani']);
   });
   it('geçersiz harf ya da eksik dil haritayı reddeder', () => {

@@ -1,7 +1,7 @@
 /**
  * EFEKT-BAGLA-1 kontrol sayfası (yalnız geliştirme; `npm run dev` → /onizleme-canavar-efekt.html; build girdisi değil). Temsilî
  * canavar eylemleri gerçek motorla oynatılır (`canavarDogrula.ts`), olaylar savaş ekranının efekt katmanıyla (`FxShots`, `FxGround`)
- * çizilir. Kareler sabittir (hareketi azalt kipi). `?eylem=cerbones:Gravefire Breath,mirage:Mind Wave` yalnız verilenleri çizer. Kontak görüntüsü: node scripts/canavar-efekt-kontak.mjs.
+ * çizilir. Kareler sabittir (hareketi azalt kipi). `?eylem=cerbones:Crematorium Breath,mirage:Mind Wave` yalnız verilenleri çizer. Kontak görüntüsü: node scripts/canavar-efekt-kontak.mjs.
  */
 import { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';

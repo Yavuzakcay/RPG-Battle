@@ -1613,13 +1613,10 @@
    }
   },
   "cerbones": {
-   "eskiAdlar": {
-    "Crematorium Breath": "Gravefire Breath"
-   },
    "ekler": {
-    "Gravefire Breath": {
+    "Crematorium Breath": {
      "effect": {
-      "name": "Mezar Ateşi",
+      "name": "Krematoryum",
       "sure": "rounds:1",
       "noHeal": true
      },
@@ -1630,7 +1627,7 @@
     "auralar": [
      {
       "id": "cremation-halve",
-      "name": "Mezar Ateşi Gölgesi",
+      "name": "Krematoryum Gölgesi",
       "radiusFt": 10,
       "filter": "enemies",
       "trigger": "passive",

@@ -620,7 +620,7 @@
     },
     {
       "id": "cerbones",
-      "name": "Cerbones, Grave Hound",
+      "name": "Cerbones, Crematorium",
       "size": "H",
       "ac": 22,
       "hp": 473,
@@ -651,7 +651,7 @@
           "repeat": 3
         },
         {
-          "name": "Gravefire Breath",
+          "name": "Crematorium Breath",
           "bonus": 0,
           "damage": "Con Saving Throw: DC 23. Failure: 15d10 Necrotic damage. Success: Half damage.",
           "damageDice": "15d10",
@@ -690,8 +690,8 @@
       "cizgi": "nekrotik",
       "eskiAd": "Kemik Toplayıcı Lord",
       "unvan": {
-        "tr": "Mezar Tazısı",
-        "en": "Grave Hound"
+        "tr": "Krematoryum",
+        "en": "Crematorium"
       },
       "ganimet": "sepulcher-orb",
       "ganimetEk": "primal-elemental-stone-necrotic",
@@ -725,9 +725,6 @@
           },
           "status": "uygulandı"
         }
-      },
-      "eskiAdlar": {
-        "Crematorium Breath": "Gravefire Breath"
       },
       "katalog": {
         "kaynak": "Kaltakkıran'ın Paladin Zırhı ve On Mühür Taşı Sistemi",
@@ -834,7 +831,7 @@
           "repeat": 2
         },
         {
-          "name": "Lesser Gravefire Breath",
+          "name": "Lesser Crematorium Breath",
           "bonus": 0,
           "damage": "Con Saving Throw: DC 18. Failure: 15d6 Necrotic damage. Success: Half damage.",
           "damageDice": "15d6",
@@ -887,9 +884,6 @@
           ],
           "status": "uygulandı"
         }
-      },
-      "eskiAdlar": {
-        "Lesser Crematorium Breath": "Lesser Gravefire Breath"
       },
       "katalog": {
         "tasarim": "harita/belgeler/KATALOG-F-TASARIM.md §8"

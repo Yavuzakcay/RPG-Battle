@@ -477,7 +477,7 @@
   },
   "cerbones": {
    "id": "cerbones",
-   "name": "Cerbones, Grave Hound",
+   "name": "Cerbones, Crematorium",
    "size": "H",
    "ac": 19,
    "hp": 527,
@@ -508,7 +508,7 @@
      "repeat": 3
     },
     {
-     "name": "Gravefire Breath",
+     "name": "Crematorium Breath",
      "bonus": 0,
      "damage": "Con Saving Throw: DC 21. Failure: 16d10 Necrotic damage. Success: Half damage.",
      "damageDice": "16d10",
@@ -547,8 +547,8 @@
    "cizgi": "nekrotik",
    "eskiAd": "Kemik Toplayıcı Lord",
    "unvan": {
-    "tr": "Mezar Tazısı",
-    "en": "Grave Hound"
+    "tr": "Krematoryum",
+    "en": "Crematorium"
    },
    "ganimet": "sepulcher-orb",
    "ortam": [
@@ -619,7 +619,7 @@
      "repeat": 2
     },
     {
-     "name": "Lesser Gravefire Breath",
+     "name": "Lesser Crematorium Breath",
      "bonus": 0,
      "damage": "Con Saving Throw: DC 16. Failure: 4d6 Necrotic damage. Success: Half damage.",
      "damageDice": "4d6",
