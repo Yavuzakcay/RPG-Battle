@@ -11,6 +11,7 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Eski üç jeton:** specter, gorgon ve will-o-wisp'in pembe/mor kenarı temizlendi (`-- --temizle`; kaynak git'teki ilk sürüm, yeniden çalışınca sonuç aynı).
 - **Uyku görselleri:** `-uyku` dosyalarına dokunulmadı, en sonda yenilenecek.
 - **Druid:** Wild Shape ve Polymorph biçimi jetonu kimlikten (`monsterAvatar`) alır; Elemental Kılık da 193'ten beri aynı yoldan (BOYUT-ALT-SINIF), dört elementalin yeni çizimi kendiliğinden gelir. Druid koduna dokunulmadı.
+
 ## YZ-KARANLIK: düşman görmeyen yapay zekâ arar (2026-12-25; kural sürümü 194, kayıt sürümü aynı)
 
 - **Hata:** gece ve karanlık haritada hiç düşman görmeyen yapay zekâ turunu bitiriyordu. Mielikki Gölü gecesi yalnız bir örnekti: 35 gece/karanlık varyantta (3. seviye, 140 savaş) turların %60'ı böyle geçti, 17 savaş 30 turda bitmedi. Savaş çoğu kez başlıyor, sonra uzağı gören tek karakter kıpırdamayan düşmanları tek tek vuruyordu.
