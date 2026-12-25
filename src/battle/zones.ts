@@ -530,7 +530,7 @@ export function profileIn(state: BattleState, c: Combatant, spell = false,
   const p0 = source && overcomesDefenses(state, source) ? { ...pr, resistances: pr.resistances.filter((x) => !BPS.includes(x)) } : pr;
   // Kuyruk P11 (sözde tür `buyu`: paket `direnc.hasarKaynagi: buyu`): büyü hasarının her türüne direnç.
   const p1 = spell && ruleVersion(state) >= 42 && p0.resistances.includes('buyu') ? { ...p0, resistances: [...new Set([...p0.resistances, ...SPELL_RESIST_ALL])] } : p0;
-  // Görev KATALOG-GUC-TAM (109+): hasarı verenin direnç delmesi (Ten Seals Core, Cosmic Star Flame, Mothraq zehri; `k109.pierceResist`).
+  // Görev KATALOG-GUC-TAM (109+): hasarı verenin direnç delmesi (Ten Seals Core, Cosmic Star Flame, Sporoth zehri; `k109.pierceResist`).
   const p2 = source && katalog109On(state) ? pierced(p1, source) : p1;
   // Görev KATALOG-GUC-TAM (109+): direnç kaybı (Delta Yetişkin nefesi; `k109.noResist`).
   const p = katalog109On(state) && c.effects?.some((e) => e.k109?.noResist) ? { ...p2, resistances: [] } : p2;

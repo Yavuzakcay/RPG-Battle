@@ -59,6 +59,7 @@
   {"ad":"guney-gecit-bati","poligon":[[770,1470],[905,1470],[905,1568],[770,1568]]},
   {"ad":"guney-gecit-dogu","poligon":[[1735,1470],[1850,1470],[1850,1568],[1735,1568]]}
  ],
+ "zeminAdlari": { "k": { "tr": "Alçak duvar", "en": "Low wall" } },
  "yerler": [
   {"yol":"startZones.players.hexes","poligon":[[190,690],[640,690],[640,1060],[190,1060]]},
   {"yol":"startZones.enemies.hexes","poligon":[[1960,690],[2435,690],[2435,1060],[1960,1060]]},

@@ -5,7 +5,7 @@
  * "gizli jetonları göster" anahtarını açmadıkça görünmez). Kendi tarafının gizli jetonu
  * zemine uygun örtü, kapalı göz ve "Gizli (DC n)" etiketiyle yarı saydam çizilir.
  */
-import { shownTerrainName } from '../battle/hiddenObjects';
+import { zeminAdi, zeminHarfAdi } from './zeminAdi';
 import { t } from '../i18n';
 import { sameHex, type Offset } from '../rules/hex';
 import { economyBlock, preferBonus } from '../battle/economy';
@@ -16,7 +16,6 @@ import { lineOfFire } from '../battle/cover';
 import { knowsWhere } from '../battle/sight';
 import { dimLightOn, hasDarkness, isUnlit, lightLevelAt, nightStealth } from '../battle/maprules';
 import { ceilingFt } from '../battle/altitude';
-import { TERRAIN } from '../map/terrain';
 import type { HideCover } from '../map/maps';
 import { terrainAt } from '../battle/movement';
 import type { BattleEvent, BattleState, Combatant, Command } from '../battle';
@@ -80,7 +79,7 @@ export function hideZones(state: BattleState, actor: Combatant | undefined, reac
 /** 188+ gizlenme satırı (yoksa null): gizli değilken yer şartı ve nedeni, gizliyken bu altıgende dursa ne olacağı. */
 function siperGizlenSatiri(state: BattleState, actor: Combatant | undefined, at: Offset): string | null {
   const V = t().view;
-  const zemin = (ch: string) => (TERRAIN[ch]?.name ?? ch).toLocaleLowerCase();
+  const zemin = (ch: string) => zeminHarfAdi(state, ch).toLocaleLowerCase();
   if (!actor?.pos) {
     // Savaşçısı bilinmeyen soru (kurulum): siper kime göre olduğuna bağlı, yalnız üstünde durulan gizlenme zemini söylenir.
     const yer = hideSpot(state, at);
@@ -95,7 +94,7 @@ function siperGizlenSatiri(state: BattleState, actor: Combatant | undefined, at:
   const c = hideCheck(state, actor, at, b);
   if (c.reason === 'adjacentEnemy') return V.hideNo(V.hideAdjacent(adi(c.adjacentId)));
   if (c.reason === 'exposed') return V.hideNo(V.hideExposed(adi(c.exposedTo)));
-  if (!c.spot) return V.hideNo(V.hideNoStand(shownTerrainName(state, at)));
+  if (!c.spot) return V.hideNo(V.hideNoStand(zeminAdi(state, at)));
   const what = c.spot.tur === 'zemin' ? zemin(c.spot.char) : V.hideWhat[c.spot.tur ?? 'siper'];
   return [V.hideYes(what, c.spot.bonus), c.advantage ? V.hideDark : '', c.watcher && c.dc > HIDE_DC ? V.hideWatch(c.dc, adi(c.watcher.id)) : ''].filter(Boolean).join(' · ');
 }
@@ -109,9 +108,9 @@ export function hideInfo(state: BattleState, actor: Combatant | undefined, at: O
     const satir = siperGizlenSatiri(state, actor, at);
     if (satir) parts.push(satir);
   } else if (!spot) {
-    parts.push(V.hideNo(V.hideNoCover(shownTerrainName(state, at))));
+    parts.push(V.hideNo(V.hideNoCover(zeminAdi(state, at))));
   } else {
-    const what = spot.adjacent ? V.hideBehind(TERRAIN[spot.char]?.name ?? spot.char) : (TERRAIN[spot.char]?.name ?? spot.char);
+    const what = spot.adjacent ? V.hideBehind(zeminHarfAdi(state, spot.char)) : zeminHarfAdi(state, spot.char);
     const check = actor?.pos && !actor.hidden ? hideCheck(state, actor, at) : null;
     if (check?.reason === 'adjacentEnemy') parts.push(V.hideNo(V.hideAdjacent(state.combatants[check.adjacentId ?? '']?.name ?? '')));
     else {
@@ -178,7 +177,7 @@ export function hideBlockReason(state: BattleState, actor: Combatant): string | 
     return economyBlock(state, actor, { type: 'hide', actorId: actor.id, bonus: preferBonus(actor, 'hide') });
   }
   if (hideSpotBonus(state, actor.pos) === null) {
-    return V.noHideHere(shownTerrainName(state, actor.pos));
+    return V.noHideHere(zeminAdi(state, actor.pos));
   }
   const check = hideCheck(state, actor);
   if (check.reason === 'adjacentEnemy') return V.hideNo(V.hideAdjacent(state.combatants[check.adjacentId ?? '']?.name ?? ''));
