@@ -38,6 +38,8 @@ import { newId } from '../app/storage';
 import { CUSTOM_ATTACK_MAX, CUSTOM_NAME_MAX, MAX_PARTY } from '../app/limits';
 import { CR_STEPS } from '../rules/crEstimate';
 import { getLang, t } from '../i18n';
+import { motorText } from '../ui/motorText';
+import { haritaAdi } from '../ui/haritaAdi';
 import type { Session } from '../ui/session';
 import type { Combatant } from '../battle';
 import { DICE_MODES, type DiceMode } from '../rules/manualDice';
@@ -462,7 +464,7 @@ export function GmScreen(props: {
                   onClick={() => { setMapId(m.id); setVariantId(m.variants[0]?.id ?? ''); setOptions([]); }}>
                   <img loading="lazy" src={`${BASE}${m.variants[0]?.image ?? ''}`} alt="" />
                   {finalHaritasi(m.id) && <span className="map-final" data-testid="map-final">{G.finalMap}</span>}
-                  <b>{G.mapInfo[m.id]?.name ?? m.name}</b>
+                  <b>{haritaAdi(m)}</b>
                   <small className="mute">{m.size.cols}×{m.size.rows}{dayNight(m) ? ` · ${G.dayNight}` : ''}</small>
                 </button>
               ))}
@@ -536,7 +538,7 @@ export function GmScreen(props: {
             )}
           </div>
           <div className="map-thumb-wrap">
-            <img className="map-thumb" src={`${BASE}${variant.image}`} alt={`${map.name} — ${variantLabel(variant, getLang())}`} />
+            <img className="map-thumb" src={`${BASE}${variant.image}`} alt={`${haritaAdi(map)} — ${variantLabel(variant, getLang())}`} />
             {manual && (
               <svg className="thumb-hexes" viewBox={`0 0 ${worldOf(map.size).w} ${worldOf(map.size).h}`} role="img" aria-label={G.civPlacementLabel}>
                 {allHexes(map.size).map((h) => {
@@ -579,10 +581,10 @@ export function GmScreen(props: {
                 onChange={(e: { target: { checked: boolean } }) => setAllMonsters(e.target.checked)} /> {G.allMonsters}
             </label>
           </div>
-          <p className="mute monster-scope">{allMonsters ? G.scopeAll(all.length) : G.scopeMap(map.name, pool.length)}</p>
+          <p className="mute monster-scope">{allMonsters ? G.scopeAll(all.length) : G.scopeMap(haritaAdi(map), pool.length)}</p>
           {/* Görev ODA-8b: hazır karşılaşma (bölge üreteci); Yerleştir canavar adetlerini değiştirir, kâğıt düşmanlar kalır. */}
           <HazirKarsilasma map={{ id: map.id, variantId: variant.id, ...(map.size ? { size: map.size } : {}), ...(map.hexFeet ? { hexFeet: map.hexFeet } : {}) }}
-            mapName={map.name} levels={plan.party.map((p) => p.sheet.level)} multiHex={multiHex}
+            mapName={haritaAdi(map)} levels={plan.party.map((p) => p.sheet.level)} multiHex={multiHex}
             monster={(id) => { const m = all.find((x) => x.id === id); return m ? { name: m.name, cr: String(m.cr) } : undefined; }}
             onPlace={(enemies) => setCounts(enemies)} />
           {/* ARAYUZ-SADE-3: seçilen düşmanlar üstte; kademeler katlı (arama ya da kademe süzgeci varken açık). */}
@@ -613,7 +615,7 @@ export function GmScreen(props: {
               <summary>{G.sheetFoes.title(plan.sheetEnemies.reduce((n, e) => n + e.count, 0))}</summary>
               <p className="mute">{G.sheetFoes.hint}</p>
               {bossMaps.map((m) => (
-                <p className="boss-map-hint" role="note" key={m.id}>{G.sheetFoes.ownMap(G.mapInfo[m.id]?.name ?? m.name)}{' '}
+                <p className="boss-map-hint" role="note" key={m.id}>{G.sheetFoes.ownMap(haritaAdi(m))}{' '}
                   <button className="ghost" onClick={() => { setMapId(m.id); setVariantId(m.variants[0]?.id ?? ''); setOptions([]); }}>{G.sheetFoes.ownMapGo}</button></p>
               ))}
               <div className="monster-list">
@@ -686,7 +688,7 @@ export function GmScreen(props: {
                 </label>
                 {draft.image && <img src={draft.image} alt="" width={48} height={48} />}
               </div>
-              {draftProblems.length > 0 && <p className="error">{draftProblems.join(' ')}</p>}
+              {draftProblems.length > 0 && <p className="error">{draftProblems.map(motorText).join(' ')}</p>}
               <button disabled={draftProblems.length > 0} onClick={() => {
                 const m = customMonster(draft, `ozel-${newId()}`);
                 setCustoms((c) => [...c, m]);
@@ -705,7 +707,7 @@ export function GmScreen(props: {
         </section>
 
         <section className="panel gm-goals">
-          {problems.length > 0 && <ul className="problems">{problems.map((p) => <li key={p}>{p}</li>)}</ul>}
+          {problems.length > 0 && <ul className="problems">{problems.map((p) => <li key={p}>{motorText(p)}</li>)}</ul>}
           {regenFoes.length > 0 && <p className="warn regen-warn" role="note">{G.regenWarn(regenFoes.join(', '))}</p>}
           {xpDiff && <p className="xp-tier" role="note">{G.xpTier(G.xpTiers[xpDiff.tier] ?? xpDiff.tier, xpDiff.xp, xpDiff.high)}</p>}
           {xpDiff?.soloBoss && <p className="warn solo-boss" role="note">{G.soloBossHint(xpDiff.soloBoss)}</p>}
@@ -762,8 +764,8 @@ export function GmScreen(props: {
               {...(dice.pending.remote ? { note: t().odaCevrimici.remoteWait(starting.current.find((c) => c.id === dice.pending?.request.by)?.name ?? '?') } : {})} />
           )}
           <span className="gm-startbar-sum">
-            <span>{L.oda.startSummary(plan.party.length, G.mapInfo[map.id]?.name ?? map.name, plan.enemies.reduce((n, e) => n + e.count, 0) + plan.sheetEnemies.reduce((n, e) => n + e.count, 0))}</span>
-            {problems.length > 0 && <small className="error">{L.oda.startMissing(problems.length, problems[0] ?? '')}</small>}
+            <span>{L.oda.startSummary(plan.party.length, haritaAdi(map), plan.enemies.reduce((n, e) => n + e.count, 0) + plan.sheetEnemies.reduce((n, e) => n + e.count, 0))}</span>
+            {problems.length > 0 && <small className="error">{L.oda.startMissing(problems.length, motorText(problems[0] ?? ''))}</small>}
             {roomLocked && <small className="mute oda-lock-start">{t().oda.startLocked}</small>}
           </span>
           <button className="cta" data-testid="map-start" disabled={problems.length > 0 || roomLocked}

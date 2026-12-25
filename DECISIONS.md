@@ -20,6 +20,15 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Denge (yalnız ölçüm, ayar yok; `harita/belgeler/DENGE.md`):** 5. seviyede 8 satırın 7'si 10 puanın içinde. Rogue'lu Mağara +13 (100 yeni tohumla +3; kaynağı partinin yapay zekâ Rogue'unun gizlenmesi). 1. seviyede dört Goblin Warrior'lı Kale, Mağara ve Orman 24–32 puan zorlaştı; asıl neden goblinlerin gizlenmesi. Kullanıcı kararı bekliyor.
 - **Karar süresi:** aynı durumlarda ortalama %2 artış (sınır %10); en yüksek satır Rogue'lu Kale ≈%10. Bütün altıgenler taranmaz, yalnız ulaşılabilenler.
 - **Doğrulama:** typecheck; yapay zekâyı kullanan 213 test dosyası (iki beklenti güncellendi: `ai.test.ts` 188'e bağlandı, `bossKatalog.test.ts` tohumları yenilendi; yeniden yeşil) ve 19 simülasyon dosyası; son eşitlemeden sonra 25 dosyada 346 test (Akın dahil); `yzHiz.test.ts`'e gizlenen ve arayan taraflar eklendi; eğitim savaşı uçtan uca; son hâlde build; check:harita v1 92/92, v2 94/94; aktarıcı tür denetimi. check:ses atlandı (ilgisiz).
+## KUCUK-ARTIK-2: İngilizce arayüzde Türkçe kalan metinler (2026-12-25; kural, kayıt ve oda protokolü sürümü değişmedi)
+
+- **Kapsam (kullanıcı):** motorun ret ve gerekçe metinleri, ekrana çıkan öbür motor metinleri, 34 zemin adı, 143 yadigâr metni, harita adını Türkçe yazan 6 yer. Dungeondex prospektüsü sonraya kaldı (kullanıcı).
+- **Motor aynı:** metni Türkçe üretir, kayıt ve replay değişmez; çeviri arayüzde, var olan neden tablosunun genişletilmişiyle (`data/neden-metinleri-en.json`).
+- **Tembel:** tablo yalnız İngilizce parçada. Verisi zaten iki dilli adlar kopyalanmadı, kendi kayıtlarından okunur.
+- **Kilit:** `src/ui/motorMetin.test.ts`; yeni motor metni çevirisiz eklenirse kırmızı.
+- **Ölçümün gösterdiği ek yerler:** ortam nedenleri, büyü notları, imza alt sınıf eylem adları ve oda/Akın kurulum uyarıları da çevrildi. Serüven'in ret metinleri (yaklaşık 110; menüde gizli) Türkçe kaldı.
+- **Adlar:** kahraman adı ve kâğıt boss adı çevrilmez.
+
 ## KADIN-JETON ve ALT-SINIF-METIN-DENETIM (2026-12-25; yalnız görünüm ve rapor, kural ve kayıt sürümü aynı)
 
 - **Kadın jetonu (kullanıcı):** kadın karakterin savaş jetonu boyca ve ence ×0,9; ayak çizgisi yerinde, kanat, hale ve gölge birlikte küçülür. Büyüme ve Korku Kılığı çarpanı bunun üstüne biner. Sayı `data/token-sizes.json` `kadin`.

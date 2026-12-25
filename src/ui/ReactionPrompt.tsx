@@ -7,6 +7,7 @@ import { useEffect, useRef } from 'react';
 import type { BattleState } from '../battle';
 import type { ReactionAnswer, ReactionRequest } from '../rules/reactionChoice';
 import { getLang, t } from '../i18n';
+import { motorText } from './motorText';
 import { tepkiSonucu } from './tepkiSonucu';
 import hazirla from '../../data/hazirla.json';
 
@@ -56,11 +57,11 @@ export function reactionButtons(req: ReactionRequest): Array<{ key: string; labe
   return req.options.flatMap((o) => (o.choices?.length
     ? o.choices.map((c) => {
       const answer = { option: o.id, choice: c.id };
-      const label = /^\d+$/.test(c.id) && c.label === c.id ? `${o.name} — ${R.slot(Number(c.id))}`
-        : `${o.name} — ${c.label === c.id && R.choice[c.id] ? R.choice[c.id] : c.label}`;
+      const label = /^\d+$/.test(c.id) && c.label === c.id ? `${motorText(o.name)} — ${R.slot(Number(c.id))}`
+        : `${motorText(o.name)} — ${c.label === c.id && R.choice[c.id] ? R.choice[c.id] : motorText(c.label)}`;
       return { key: `${o.id}:${c.id}`, label, answer, suggested: same(answer), ...(o.bagisik !== undefined || c.bagisik !== undefined ? { kapali: true } : {}) };
     })
-    : [{ key: o.id, label: o.name, answer: { option: o.id }, suggested: same({ option: o.id }), ...(o.bagisik !== undefined ? { kapali: true } : {}) }]));
+    : [{ key: o.id, label: motorText(o.name), answer: { option: o.id }, suggested: same({ option: o.id }), ...(o.bagisik !== undefined ? { kapali: true } : {}) }]));
 }
 
 export function ReactionPrompt(props: { request: ReactionRequest; state: BattleState; onAnswer: (a: ReactionAnswer) => void; /** Görev ODA-2: ek not. */ note?: string }) {

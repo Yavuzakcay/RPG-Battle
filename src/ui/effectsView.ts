@@ -5,6 +5,7 @@
 import { spells, spellDescriptionShown } from '../data';
 import type { BattleState, Combatant } from '../battle';
 import { getLang, t } from '../i18n';
+import { motorText } from './motorText';
 import { spellBadgeImg } from './damageFloats';
 import { describeTr } from './trDesc';
 import { spellGlyphs } from './glyph/glyphs';
@@ -39,7 +40,7 @@ export function effectRows(state: BattleState, c: Combatant): EffectRow[] {
     const left = e.concentration ? E.concentration(n(e.sourceId)) : e.until !== undefined && e.until < 100_000 ? E.rounds(Math.max(1, e.until - state.round + 1)) : '';
     const harmful = e.dice?.sign === -1 || !!e.ongoing || !!e.command || !!e.damagePenalty || !!e.attackDis || !!e.repeatSave || !!e.delayed || e.size === -1 || !!e.noReactions || !!e.saveDis;
     const desc = sp ? spellDescriptionShown(sp.id, getLang()) : undefined;
-    rows.push({ key: e.id, icon, name: e.name, detail: [e.sourceId ? E.from(n(e.sourceId)) : '', left].filter(Boolean).join(' · '), text: sp ? (describeTr('buyu', sp.id) ?? (getLang() === 'tr' ? sp.text : '')) : '', harmful, ...(desc ? { desc } : {}),
+    rows.push({ key: e.id, icon, name: motorText(e.name), detail: [e.sourceId ? E.from(n(e.sourceId)) : '', left].filter(Boolean).join(' · '), text: sp ? (describeTr('buyu', sp.id) ?? (getLang() === 'tr' ? sp.text : '')) : '', harmful, ...(desc ? { desc } : {}),
       ...(sp ? { glif: spellGlyphs(sp) } : {}) });
   }
   rows.push(...inj); // süren etkilerden sonra (jetonda en çok dört rozet: önce büyü etkileri)

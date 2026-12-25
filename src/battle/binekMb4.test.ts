@@ -18,7 +18,7 @@ import { footprint } from '../rules/footprint';
 import type { MapDikey } from '../map/maps';
 import type { Rng } from '../rules/dice';
 import type { AttackOption, BattleEvent, BattleState, Combatant, Command } from './types';
-import reasons from '../../data/neden-metinleri.json';
+import { hasPattern } from '../ui/reasons';
 import { hexCenter, tokenCenter } from '../ui/mapView';
 
 const o = (col: number, row = 3): Offset => ({ col, row });
@@ -56,8 +56,6 @@ const chain = (before: BattleState, evs: BattleEvent[]) => replay([{ type: 'batt
 const mountUp = (s: BattleState) => run(s, { type: 'mount', actorId: 'A', mountId: 'H' }).state;
 const riding = (s: BattleState) => s.combatants.A?.riding;
 const C = (s: BattleState, id: string) => s.combatants[id] as Combatant;
-/** `data/neden-metinleri.json` motor kalıbı bu metni karşılıyor mu (TR → EN çevirisi var). */
-const hasPattern = (text: string) => (reasons as { motor: Array<{ kalip: string }> }).motor.some((p) => new RegExp(p.kalip).test(text));
 
 describe('MB4: gövde ve binicinin yeri (sürüm 72)', () => {
   it('Large binek 3, Huge binek 7 altıgen kaplar; binici bineğin çapasında, ayrı hücre kaplamaz', () => {

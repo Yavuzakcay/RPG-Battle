@@ -9,6 +9,7 @@ import weaponData from '../../data/weapons.json';
 import { getMonster } from '../data';
 import { getLang, t } from '../i18n';
 import { resourceDef } from '../rules/classFeatures';
+import { motorText } from './motorText';
 import { entryOf } from '../battle/monsterAbilities';
 import { heldWeapons } from '../battle/heldItems';
 import type { BattleState, Combatant } from '../battle/types';
@@ -67,6 +68,6 @@ export function featureName(id: string, state: BattleState, actorId: string): st
     if (a) return getLang() === 'en' ? a.en : a.tr;
   }
   const def = resourceDef(id);
-  if (def?.name) return resourceLabel(id, def.name);
+  if (def?.name) return motorText(resourceLabel(id, def.name));
   return t().battle.held.feature;
 }
