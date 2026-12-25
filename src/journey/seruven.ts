@@ -20,7 +20,7 @@ import { armor, monsters, spells } from '../data';
 import { classKit, type ClassKit } from '../rules/classFeatures';
 import { isMultiSheet, mcImpl } from '../rules/mcHook';
 import { deriveStats } from '../rules/stats';
-import { eligibleForms, shapeLimits } from '../battle/druid';
+import { altSinifSekli, eligibleForms, shapeLimits } from '../battle/druid';
 import { skillBonus, type Skill } from '../rules/skills';
 import type { JourneyMember, JourneyStop } from './types';
 import { gorevById, irkBaslangic, urunById, satisFiyati, yerlesimById, yerlesimHarita, YERLESIM } from '../yerlesim/yerlesim';
@@ -989,9 +989,9 @@ export function nodeKapiAt(node: SeruvenNode, pos: { col: number; row: number })
 /** Görev WS92: üyenin Wild Shape biçim sınırı ve uygun biçimleri (Druid değilse null). */
 export function memberForms(m: Pick<JourneyMember, 'sheet'>): { known: number; options: string[]; current: string[] } | null {
   const f = classKit(m.sheet.classId, m.sheet.level, m.sheet.subclassId).usable.find((u) => u.effect.kind === 'wildShape');
-  const lim = f ? shapeLimits(f, m.sheet.level) : null;
+  const ek = altSinifSekli(m.sheet.classId, m.sheet.subclassId, m.sheet.level), lim = f ? shapeLimits(f, m.sheet.level, ek) : null;
   if (!f || !lim) return null;
-  const options = eligibleForms(monsters, f, m.sheet.level).map((x) => x.id);
+  const options = eligibleForms(monsters, f, m.sheet.level, undefined, ek).map((x) => x.id);
   return { known: lim.known, options, current: (m.sheet.wildShapeForms ?? []).filter((id) => options.includes(id)) };
 }
 

@@ -36,6 +36,7 @@ import { zoneStepEvents } from './zones';
 import type { BattleEvent, BattleState, Combatant } from './types';
 import { binekMb3On } from './binekSurum';
 import { riderStackFt } from './riderCore';
+import { esnekKapat } from './boyutSurum';
 
 /** Düğüm: altıgen ve düzey. */
 export interface AirNode { hex: Offset; level: number }
@@ -59,6 +60,7 @@ export const canAirMove = (state: BattleState, c: Combatant): boolean => cellsOn
 
 /** Düzey sınırları ve maliyet işlevleri (arama başına önbellek). */
 function searchCtx(state: BattleState, actor: Combatant) {
+  actor = esnekKapat(actor);
   // Tek maliyet işlevi, değişken irtifa (`AltRef`): düzey başına yeniden kurulum yok.
   const dyn = { ft: 0 };
   const fn = moveCostFn(state, actor, dyn);
@@ -94,6 +96,7 @@ function searchCtx(state: BattleState, actor: Combatant) {
 
 /** (h, l) üstünde durulabilir mi: engel altıgeni değil, hücreler boş, sınır içinde. */
 function canStop(state: BattleState, actor: Combatant, h: Offset, l: number, capAt: (h: Offset) => number): string | null {
+  actor = esnekKapat(actor);
   if (l < 0 || l > capAt(h)) return `İrtifa 0–${levelToFt(capAt(h))} ft olmalı.`;
   for (const b of bodyAt(state, actor, h)) {
     const t = terrainAt(state, b);

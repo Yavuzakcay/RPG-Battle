@@ -46,6 +46,7 @@ import type { Rng } from '../rules/dice';
 import type { BattleEvent, BattleState, MapState, Combatant, CommandContext } from './types';
 import { climbs, flySpeed, hovers, isAirborne, spellJumpFt } from './flight';
 import { riderStackFt, seatedRider } from './riderCore';
+import { esnekKapat } from './boyutSurum';
 import { binekMb3On, binekMb4On } from './binekSurum';
 import { altitudeCapFt, altitudeOf, atCeiling, govdeBoyFt, ceilingFt, climbingAloft, wallHex } from './altitude';
 import { k9On, dikeyOn, hasHexCeilings } from './vertical';
@@ -195,7 +196,9 @@ export function cageCrossed(state: BattleState, a: Offset, b: Offset): boolean {
   return false;
 }
 
-export function bodyFitProblem(state: BattleState, c: Pick<Combatant, 'id' | 'name' | 'size'> & { altitudeFt?: number; swimFt?: number }, at: Offset, ignore: readonly string[] = []): string | null {
+export function bodyFitProblem(state: BattleState, c: Pick<Combatant, 'id' | 'name' | 'size'> & { altitudeFt?: number; swimFt?: number; esnek?: Combatant['size'] }, at: Offset, ignore: readonly string[] = []): string | null {
+  // Görev BOYUT-ALT-SINIF (193+): kalıcı büyümüş yaratığın yolu ve varışı kendi boyuyla.
+  if (c.esnek !== undefined) c = { ...c, size: c.esnek, esnek: undefined };
   if (!isMultiHex53(state, c)) return null;
   // Kuyruk K73c (sürüm 64+): kat döşemesini aşan gövde yerleştirilemez: gövdenin bandını bir döşeme kesiyorsa ya da gövde bir
   // döşemede duruyorken ayak izinin bir altıgeninde o döşeme yoksa (yarısı boşlukta).
@@ -321,6 +324,7 @@ function riskliHex(state: BattleState, h: Offset): boolean {
 }
 
 function moveCostRaw(state: BattleState, actor: Combatant, dyn?: AltRef): (h: Offset, prev: Offset) => number | null {
+  actor = esnekKapat(actor);
   // Kuyruk MB3 (69+, B11 ⚠): binicisi üstündeki binek yığın boyu (binek + binici) sığmayan altıgene giremez (tavan, döşeme).
   const fn0 = moveCostFlat(state, actor, dyn);
   if (!actor.rider || !binekMb3On(state) || !riderStackFt(state, actor)) return fn0;
@@ -333,6 +337,7 @@ function moveCostRaw(state: BattleState, actor: Combatant, dyn?: AltRef): (h: Of
  */
 export function stackFitProblem(state: BattleState, mount: Combatant, at: Offset, alt: number = altitudeOf(mount)): string | null {
   if (!mount.rider || !binekMb3On(state)) return null;
+  mount = esnekKapat(mount);
   const extra = riderStackFt(state, mount);
   if (!extra) return null;
   const top = alt + govdeBoyFt(mount) + extra;

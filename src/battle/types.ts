@@ -1428,6 +1428,12 @@ export interface Combatant {
   boyutAsil?: CreatureSize;
   /** Görev BOYUT-GERCEK-2 (190+): uzayan kılığın şu anki dikey boyu (ft; tavan ve kat döşemesi alçaksa ona dek), yalnız o etki sürerken (`boyut.ts` `boyutEsitle`). */
   boyFt?: number;
+  /** Görev BOYUT-ALT-SINIF (193+): kalıcı büyüme kademesi (7+ paladin, paket yoldaşı; süre ve hak yok). */
+  kaliciBoy?: number;
+  /** 193+: kalıcı büyümüş yaratığın kendi boyu, yalnız büyükken (`size` büyük olan; `boyutSurum.ts` `kendiBoy`). */
+  esnek?: CreatureSize;
+  /** 193+: yalnız hareket komutunun iç durumunda: kendi boyunda yürüyen yaratığın komuttan önceki boyu (fırsat saldırısının ölçüsü). Duruma yazılmaz. */
+  dar?: CreatureSize;
   /** Yetkinlik bonusu (Shove DC'si: 8 + STR + yetkinlik). */
   proficiency: number;
   /**
@@ -1727,6 +1733,8 @@ export type ObjectAction = 'open' | 'close' | 'unlock' | 'tip' | 'knock' | 'take
  */
 export interface SpellZone {
   id: string;
+  /** Görev BOYUT-ALT-SINIF (193+): bağlı yaratığın Wild Shape biçiminin aurası: biçim (canavar kimliği) bitince kalkar. */
+  bicim?: string;
   /** Görev BOSS-ESYA-KANCA (113): alandakilerin kurtarma zarına ek (Kâbus Sisi: WIS −1d4; `paket/p113.ts` eşitler). */
   p113?: { saveDice?: { ability: Ability; die: string; sign: 1 | -1 } };
   /** Görev ALEV-YAYILMA (sürüm 115+): komşudan yayılmayla tutuşan alev; bu turun başında yayılır (`fireSpreadRoundEvents`). */
@@ -2498,7 +2506,7 @@ export type BattleEvent =
   /** Görev SORCERER: Font of Magic ile yaratılan slot. */
   | { type: 'slot_created'; actorId: string; level: number; /** Görev B93: Font of Magic: tablonun üstünde kalabilir, uzun dinlenmede kaybolur. */ extra?: boolean }
   /** Görev DRUID: Wild Shape biçimi (değerleri olayda) ya da bırakma (`stats: null`). */
-  | { type: 'shape_changed'; actorId: string; stats: ShapeStats | null; reason?: string }
+  | { type: 'shape_changed'; actorId: string; stats: ShapeStats | null; reason?: string; /** Görev BOYUT-ALT-SINIF (193+): büyüyen biçimin yeni çapası (yer değişmiyorsa yok). */ at?: Offset }
   /** Turda bir kez kullanılan özellik işaretlendi (Wild Resurgence). */
   | { type: 'trait_turn'; actorId: string; trait: string; key: string }
   | { type: 'sanctuary_save'; actorId: string; targetId: string; label: string; dc: number; d20: number[]; total: number; success: boolean; retarget?: string }

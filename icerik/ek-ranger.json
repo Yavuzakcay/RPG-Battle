@@ -204,14 +204,15 @@
             "en": "Wild Fury"
           },
           "description": {
-            "tr": "Hayvan dostun emredildiğinde turda 1 yerine 2 kez saldırır.",
-            "en": "Hayvan dostun emredildiğinde turda 1 yerine 2 kez saldırır."
+            "tr": "Hayvan dostun kalıcı olarak bir boy büyür (sığmadığı yerde kendi boyuna döner) ve emredildiğinde turda 1 yerine 2 kez saldırır.",
+            "en": "Your animal companion permanently grows by one size category (it returns to its own size where it doesn't fit) and attacks twice instead of once when you command it."
           },
           "status": "calisir",
           "ilkeller": [
             {
               "tur": "cagirGuclendir",
-              "komutSaldiri": 1
+              "komutSaldiri": 1,
+              "kaliciBuyume": 1
             }
           ]
         },

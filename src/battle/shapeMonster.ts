@@ -23,7 +23,7 @@ import { combatantFromMonster } from './create';
 import { setupMonster } from './monsterSetup';
 import { bicimYuzmeOn } from './wildShape87Surum';
 import { shape91On } from './shape91Surum';
-import type { BattleState, Combatant, CombatantAttack, ShapeMonster } from './types';
+import type { BattleState, Combatant, CombatantAttack, ShapeMonster, SpellZone } from './types';
 export { formMonsterId } from './shapeMonsterCore';
 
 /** Canavar kurulumunun savaşçıya yazdığı etki kimlikleri (`monsterTraits.ts`, `monsterAbilities.ts`). */
@@ -44,11 +44,11 @@ function ownOf(c: Combatant): Combatant {
  * Biçimin canavar parçası ve biçimin canavar saldırıları (olay anında; savaşın kural sürümündeki veriyle). 90 ve altı: null.
  * `kind` `wild`: Wild Shape (sınıf özellikleri korunur), `poly`: Polymorph.
  */
-export function shapeMonsterPart(state: BattleState, target: Combatant, m: Monster, kind: 'wild' | 'poly'): { monster: ShapeMonster; attacks: CombatantAttack[]; multiattack: boolean } | null {
+export function shapeMonsterPart(state: BattleState, target: Combatant, m: Monster, kind: 'wild' | 'poly'): { monster: ShapeMonster; attacks: CombatantAttack[]; multiattack: boolean; zones: SpellZone[] } | null {
   if (!shape91On(state)) return null;
   const v = state.kuralSurumu ?? 1;
   const b0 = combatantFromMonster(m, { id: target.id, name: target.name, kuralSurumu: v });
-  const b = setupMonster(state, { ...b0, side: target.side }, m).combatant;
+  const { combatant: b, zones } = setupMonster(state, { ...b0, side: target.side }, m);
   const own = ownOf(target);
   // Yüzme hızı 87'den beri Game Master anahtarı `bicimYuzme` ile (biçimin yüzme hızı ve çok derin su).
   const beastTraits = (b.traits ?? []).filter((t) => t !== 'gift-of-the-depths' || bicimYuzmeOn(state));
@@ -79,5 +79,5 @@ export function shapeMonsterPart(state: BattleState, target: Combatant, m: Monst
   };
   // Wild Shape: saldırı zarlı saldırılar silah seçeneği (`shapeStats`); save'li ya da şarjlı eylemler (Web) canavar saldırısı.
   const attacks = kind === 'wild' ? b.attacks.filter((a) => a.save || a.recharge !== undefined) : b.attacks;
-  return { monster, attacks, multiattack: kind === 'wild' ? false : b.multiattack };
+  return { monster, attacks, multiattack: kind === 'wild' ? false : b.multiattack, zones };
 }

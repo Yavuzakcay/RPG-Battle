@@ -607,8 +607,8 @@
             "en": "Predator Form"
           },
           "description": {
-            "tr": "Bonus eylemle yüksek güçlü hayvanlara dönüşürsün; slot yakıp formda can yenilersin.",
-            "en": "Bonus eylemle yüksek güçlü hayvanlara dönüşürsün; slot yakıp formda can yenilersin."
+            "tr": "Wild Shape ile daha güçlü hayvanlara dönüşürsün: en yüksek CR, Druid seviyenin üçte biridir (aşağı yuvarlanır), geçici canın Druid seviyenin iki katıdır. Biçimdeyken bonus eylemle bir büyü yuvası harcayıp yuva seviyesi başına 1d8 can yenilersin.",
+            "en": "Your Wild Shape reaches stronger Beasts: the maximum Challenge Rating equals your Druid level divided by 3 (round down), and you gain Temporary Hit Points equal to twice your Druid level. While in a form, you can expend a spell slot as a Bonus Action to regain 1d8 Hit Points per level of the slot."
           },
           "status": "calisir",
           "ilkeller": [
@@ -622,7 +622,23 @@
               "kaynak": {
                 "id": "wildShape",
                 "maliyet": 1
-              }
+              },
+              "surumMax": 192
+            },
+            {
+              "tur": "vahsiSekil",
+              "crBolen": 3,
+              "gecicCanKat": 2,
+              "surumMin": 193
+            },
+            {
+              "tur": "iyilestirme",
+              "tetik": "bonus",
+              "hedef": "kendi",
+              "miktar": "1d8",
+              "yuvaBasina": true,
+              "kosul": ["kendiSekilli"],
+              "surumMin": 193
             }
           ]
         },
@@ -658,8 +674,8 @@
             "en": "Elemental Guise"
           },
           "description": {
-            "tr": "2 dönüşüm hakkı yakarak Hava, Toprak, Ateş veya Su Elementali formuna geçersin.",
-            "en": "2 dönüşüm hakkı yakarak Hava, Toprak, Ateş veya Su Elementali formuna geçersin."
+            "tr": "Bonus eylemle 2 Wild Shape hakkı harcayıp Hava, Toprak, Ateş ya da Su Elementali'ne dönüşürsün: AC, hızlar, STR/DEX/CON, saldırılar, direnç ve bağışıklıklar, duyular ve özel yetenekler elementalinkidir, boyun Large olur. Canın ve zihinsel puanların kalır; geri kalan her şey Wild Shape gibidir.",
+            "en": "As a Bonus Action, expend two uses of Wild Shape to transform into an Air, Earth, Fire, or Water Elemental: its AC, speeds, Strength, Dexterity, and Constitution, attacks, Resistances and Immunities, senses, special traits, and Large size replace yours. You keep your Hit Points and mental ability scores; everything else works like Wild Shape."
           },
           "status": "calisir",
           "ilkeller": [
@@ -677,7 +693,19 @@
               "kaynak": {
                 "id": "wildShape",
                 "maliyet": 2
-              }
+              },
+              "surumMax": 192
+            },
+            {
+              "tur": "vahsiSekil",
+              "bicimler": [
+                "air-elemental",
+                "earth-elemental",
+                "fire-elemental",
+                "water-elemental"
+              ],
+              "maliyet": 2,
+              "surumMin": 193
             }
           ]
         },

@@ -847,8 +847,8 @@
             "en": "Shadow Guise"
           },
           "description": {
-            "tr": "30 ft yakınında ölenin gölgesini yakalayıp 1 saat kılığına girer ve anılarına ulaşırsın.",
-            "en": "30 ft yakınında ölenin gölgesini yakalayıp 1 saat kılığına girer ve anılarına ulaşırsın."
+            "tr": "Bonus eylemle gölge kılığına girersin: 1 dakika boyunca yerin 5 ft üstünde süzülür ve bir boy küçülürsün. 30 ft yakınında ölenin kılığına girmek ve anılarına ulaşmak savaş dışıdır.",
+            "en": "As a Bonus Action you take on a shadow guise: for 1 minute you glide up to 5 feet above the ground and shrink by one size category. Taking the form and memories of a creature that died within 30 feet happens outside combat."
           },
           "status": "kismi",
           "ilkeller": [
@@ -864,6 +864,13 @@
               },
               "azamiIrtifaFt": 5,
               "yeredegmez": true
+            },
+            {
+              "tur": "boyut",
+              "tetik": "bonus",
+              "boyut": "K",
+              "sure": 10,
+              "surumMin": 193
             }
           ]
         },

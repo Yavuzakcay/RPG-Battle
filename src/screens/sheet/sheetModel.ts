@@ -16,6 +16,7 @@ import { findSubclass, subclassMissing, textOf } from '../../rules/subclasses';
 import { lineageName, lineageOf } from '../../rules/lineage';
 import { carryLoad, type CarryRule } from '../../rules/carry';
 import { combatantFromSheet } from '../../battle/create';
+import { kaliciOzellik } from '../../battle/boyutSurum';
 import { featureSummary } from '../../ui/descriptions';
 import { spellComponents } from '../../rules/spellComponents';
 import { alignmentOf, labelOf } from '../../rules/alignment';
@@ -83,6 +84,8 @@ export function sheetModel(c: SavedCharacter, lang: Lang, opts: { carryRule?: Ca
       for (const f of gainedFeatures(e.classId, e.level, e.subclassId)) {
         features.push({ name: f.name, level: f.level, from: f.from, text: featureSummary(f, e.classId, e.subclassId, lang) });
       }
+      const k = kaliciOzellik(e.classId, e.level, lang);
+      if (k) features.push({ name: k.ad, level: k.seviye, from: 'class', text: k.metin });
     }
   } catch { /* ilerleme verisi yok */ }
   // Tür özellikleri (SRD tür kaydı; açıklama dile göre `aciklamalar-tr.json` / `aciklamalar-en.json` `tur`).
