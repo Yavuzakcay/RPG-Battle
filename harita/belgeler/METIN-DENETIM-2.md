@@ -285,7 +285,7 @@ Yalnız sayısı, süresi ya da alanı biraz farklı: **9** (Terrifying Glare ve
 | Öncü (`kasif`) | 3 | Çevik Sıyrılma (`cevik-siyrilma`, hikâye) | "Düşman 5 ft'e gelince tepkiyle yarı hızla kaçarsın": yok | **Evet.** `tepki` (`dusmanYaklasti`, `hareketEt`) | çok |
 | Ceren Ürperten (`ceren-urperten`) | 1 | Telepatik Sezgi (`telepatik-sezgi`, hikâye) | "Düşmanın sonraki eylemini görürsün ya da tepkiyle dezavantaj": ikisi de yok | **Hayır** | çok |
 | Otonom Evren (`otonom-evren`) | 1 | Terazi Ayarı (`dengeyi-geri-yukle`, hikâye) | "60 ft içinde avantaj ve dezavantajı tepkiyle sıfırlar": yok | **Evet.** `tepki` (`hedefAlindi`, `avantajSifirla`) | çok |
-| Kargışçı (`kargisci`) | 14 | Sonsuz Lanet (`sonsuz-lanet`) | "Lanet başka hedefe geçer": işaret geçiyor ama lanetin hiçbir etkisi yok (19–20 kritik lanetsize de var) | **Kısmen.** Önce Kargış Bağı'nın kritiği `isaretli:` koşuluna bağlanmalı | çok |
+| Kargışçı (`kargisci`) | 14 | Sonsuz Lanet (`sonsuz-lanet`) | "Lanet başka hedefe geçer": işaret geçiyor ama lanetin hiçbir etkisi yok (19–20 kritik lanetsize de var) | **Kısmen.** Önce Kargış Bağı'nın kritiği `isaretli:` koşuluna bağlanmalı | çok · **yapıldı (200)** |
 | Cin (`cin`) | 14 | Dile Benden Ne Dilersen (`sinirli-dilek`, kısmi) | "Hazır 8 büyüden birini yuva yakmadan": ekranda ne düğmesi ne listesi var. Motor kabul ediyor, menü yalnız bildiğin büyüleri gösteriyor | **Evet.** `buyuVer.rastgeleListe` (ortak neden 1) | çok |
 | Muhterem (`muhterem`) | 14 | Zihinsel İtaat (`zihinsel-itaat`, hikâye) | "Eylemsiz ya da baygın düşmanı savaş sonuna dek yönetirsin": yok | **Kısmen.** `kontrolEt` (`kurtulmasiz`); eylemsiz olmayana da kurtarmayla açılır | çok |
 | Hortlak (`hortlak`) | 10 | Zamana Meydan Okuma (`zamana-meydan-okuma`, hikâye) | "Nekrotik hasara kalıcı direnç": yok | **Evet.** `direnc` | az |
@@ -453,12 +453,12 @@ Sıran düşmandan (dosta verilende dosttan) sonraysa etki hiç işlemeden bitiy
 | İlahi Kan | İlahi Köken (`ilahi-koken`) | "Başarısız kurtarma zarına": her kurtarmaya +2d4 | az | yeni |
 | Paratoner | Rüzgar Fısıltısı (`ruzgar-fisiltisi`) | "1. seviye üstü büyü atınca": şartsız | az | var, hâlâ geçerli |
 | Alevbaz, Ruhsar, Anka Öğretisi | Basınç Boşalımı ve Havale (`basinc-bosalimi-havale`), Pus Firarı (`sisli-kacis`), Alev Kanatlı Kaçış (`alev-kanatli-kacis`) | Kartta yazmayan ikinci bir düğme: uzun dinlenmede bir, 1 dakika süzülme ya da uçuş | az | yeni |
-| Kargışçı | Kargış Bağı (`kargis-bagi`) | "Lanetli hedefe 19–20": her hedefe | çok | var, hâlâ geçerli |
-| Kargışçı | Kargış Gölgesi (`lanetli-hayalet`) | "Lanetli düşman ölünce": her ölü düşmandan, sınırsız | çok | var, hâlâ geçerli |
+| Kargışçı | Kargış Bağı (`kargis-bagi`) | "Lanetli hedefe 19–20": her hedefe | çok | var, hâlâ geçerli · **yapıldı (200)** |
+| Kargışçı | Kargış Gölgesi (`lanetli-hayalet`) | "Lanetli düşman ölünce": her ölü düşmandan, sınırsız | çok | var, hâlâ geçerli · **yapıldı (200)** |
 | Kargışçı | Zırh Kıran Lanet (`zirh-kiran-lanet`) | "Lanetli saldırınca, d6'da 4+": zar yok, lanetsiz saldıranda da hep ıska | çok | yeni · **yapıldı (199)** |
 | Melek | Göklerin Siperi (`goklerin-siperi`) | "Her dinlenme sonu": her savaşın başında | az | var, hâlâ geçerli |
 | Melek | Küllerinden Doğuş (`kullerinden-dogus`) | Kartta yazmayan sürekli uçuş | çok | yeni |
-| Paradoks | Kader Saptırma (`kader-saptirma`) | "Sonraki tura ertelersin": vuruş doğrudan ıska, sonra da gelmiyor | çok | ilk raporda anılıyor |
+| Paradoks | Kader Saptırma (`kader-saptirma`) | "Sonraki tura ertelersin": vuruş doğrudan ıska, sonra da gelmiyor | çok | ilk raporda anılıyor · **yapıldı (200)** |
 | Paradoks | Zaman Durgunluğu (`zaman-durgunlugu`) | "30 ft alan": bütün harita donuyor, hak sınırı yok | çok | var, hâlâ geçerli |
 | Sığınak Öğretisi | Siper Uzatma (`kalkan-aktarimi`) | Sihir Zırhı'na bağlı değil: kalkanın bitmişken de emiyor | az | yeni |
 | Diriltme Öğretisi | Kara Orak (`karanlik-hasat`) | "Büyüyle öldürünce": silahla da | az | var, hâlâ geçerli |
@@ -490,8 +490,8 @@ Element Alanı ve Kılıktan Kılığa'yı #280 "motor işi" diye bıraktı. Mon
 
 Bu satırlar düzeltilirken motorda görülen iki engel: **Charmed eklemek yetmiyor**, büyülenen düşman sana yine saldırıyor (Peri Cazibesi); **süresi 1 yazan durum** sırası geçmiş düşmanda hiç işlemiyor (Peri Cazibesi, Büyüleyici Nazar, Ani Donuş; #280'in Sarmaşık'ı da böyle).
 
-- **Barbarian (1):** Element Alanı (`element-yolu/element-alani`)
-- **Druid (1):** Kılıktan Kılığa (`element-cemberi/binbir-suret`)
+- **Barbarian (1):** Element Alanı (`element-yolu/element-alani`) **yapıldı (200)**
+- **Druid (1):** Kılıktan Kılığa (`element-cemberi/binbir-suret`) **yapıldı (200)**
 - **Monk (14):** Kalkan Beden (`astral-disiplini/bedenin-uyanisi`), Fıçı Dansı (`ayyaslik-disiplini/sarhosun-dansi`), Doğa Gücü Hamleleri (`element-disiplini/element-disiplinleri`), Buz Konisi (`element-disiplini/buz-konisi`), Usta Silahlar (`keskinlik-disiplini/kensei-silahlari`), Büyülü Çelik (`keskinlik-disiplini/buyulu-celik`), Bilenmiş Ağız (`keskinlik-disiplini/keskin-bicak`), Dokunuşta Şifa ve Zehir (`azizlik-disiplini/sifa-ve-zarar-eli`), Tabip Sırrı (`azizlik-disiplini/hekim-ustaligi`), Ejder Soluğu (`ejderha-disiplini/ejderha-nefesi`), Ejderha Aurası (`ejderha-disiplini/ejderha-aurasi`), Yüce Ejderha (`ejderha-disiplini/yuce-ejderha`), Yakıcı Alev (`isik-disiplini/yakici-alev`), Işık Zırhı (`isik-disiplini/gunes-kalkani`)
 - **Paladin (13):** Sadakat Töresi Büyüleri (`oath-of-devotion/oath-of-devotion-spells`), Ölülere Hükmet ve Korku Yayma (`asi-yemin-bozan/olumsuzu-yonet-dehset`), Hükümdar Çağrısı (`biat-yemini/hukumdar-cagrisi`), Yüce Muhafız (`biat-yemini/yuce-muhafiz`), Kısas Meleği (`intikam-yemini/intikam-melegi`), Boyut Muhafızı (`muhafiz-yemini/boyut-muhafizi`), Kök Hışmı (`antik-yemin/doganin-gazabi`), Dehşet Vuruşu (`fetih-yemini/dehset-vurusu`), Korku Aurası (`fetih-yemini/korku-aurasi`), Yenilmez Azap (`fetih-yemini/yenilmez-azap`), Demir Hükümdar (`fetih-yemini/demir-hukumdar`), Sulh Habercisi (`kefaret-yemini/baris-elcisi`), Merhamet Elçisi (`kefaret-yemini/kutsal-elci`)
 - **Ranger (4):** Büyülü Sürü (`kovanci/buyulu-suru`), Gür Sürü (`kovanci/guclu-suru`), Ürperti Vuruşu ve Peri Cazibesi (`avare/korkunc-vurus-peri-karizmasi`), Yadigar Nefesi (`ejder-muhafizi/ejderha-nefesi`)

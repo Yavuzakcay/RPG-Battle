@@ -29,7 +29,24 @@ Kart metnine uydurma işinin beklenen etkisi; ölçüm ve sayı ayarı yapılmad
 | Pehlivan (Fighter) | Taş Perde | zayıfladı | kesin ıska → isabet zarı yeniden atılır | 199 |
 | Kargışçı (Warlock) | Zırh Kıran Lanet | çok zayıfladı | kesin ıska → yalnız lanetlediğin saldırganda, d6'da 4+ (%50) | 199 |
 | Keskin Ezgi Öğretisi (Wizard) | Siper Ezgisi | zayıfladı | bedelsiz kesin ıska → büyü yuvası harcar, seviye × 5 hasar siler; saldırı dışı hasarda da çalışır (artı) | 199 |
-| Paradoks (Warlock) | Kader Saptırma | zayıflayacak | hasar silinmez, ertelenir; kareden çıkarak kaçılır | PR 3 |
+| Paradoks (Warlock) | Kader Saptırma | zayıfladı | hasar silinmez, sonraki turunun başında aynı karede durana gelir; o kareden itilerek ya da tepkiyle çıkan kurtulur | 200 |
+| Kargışçı (Warlock) | Kargış Bağı | zayıfladı | 19–20 kritik her hedefte değil, yalnız lanetlediğinde; Lanetle bonus eylem ister | 200 |
+| Kargışçı (Warlock) | Kargış Gölgesi | zayıfladı | her cesetten değil, yalnız lanetliyken ölenden, ceset başına bir kez | 200 |
+| Element Yolu (Barbarian) | Element Alanı, Deniz | güçlendi | auranın Şimşeği CON kurtarmasıyla Paralyzed yapabilir (Legendary Resistance ve bağışıklık çalışır) | 200 |
+| Element Çemberi (Druid) | Kılıktan Kılığa | biraz güçlendi | hak harcamadan biçim değiştirme, su altı nefesi | 200 |
+| Psişik Kirpi (Rogue) | yapay zekâ | yaklaşık aynı | bıçağı yalnız gerektiğinde atar, Düşün Sisi'ni kullanır | 200 |
+| Kılıçlı keşişler (Monk) | yapay zekâ | 11+ seviyede biraz güçlendi | bonus eylem ok bonusuna değil vuruşa ya da Bilenmiş Ağız'a gider | 200 |
+
+**Yapay zekâ, önce (199) / sonra (200):** küçük örnek, ayar değil; standart parti, hasar tur başına.
+
+| | Koşu | Çöl | Kale | Mağara | Orman |
+|---|---:|---:|---:|---:|---:|
+| Psişik Kirpi 17: hasar | 12 | 33,2 → 34,2 | 30,0 → 34,0 | 38,7 → 36,9 | 39,0 → 37,3 |
+| Zihin Bıçağı isabeti | | 19 → 5 | 12 → 0 | 48 → 0 | 6 → 0 |
+| Düşün Sisi kullanımı | | 0 → 5 | 8 → 8 | 2 → 3 | 0 → 1 |
+| Keskinlik Disiplini 5: hasar | 8 | 13,1 → 13,0 | 21,5 → 21,5 | 21,4 → 21,1 | 21,5 → 21,5 |
+| Keskinlik Disiplini 11: hasar | 5 | 11,4 → 15,7 | 26,2 → 21,8 | 11,4 → 16,5 | 14,8 → 20,6 |
+| "Oka +1d4" kullanımı (5 / 11) | | 34 → 0 / 27 → 0 | 6 → 4 / 6 → 6 | 12 → 0 / 29 → 19 | 5 → 0 / 28 → 0 |
 
 ## Not: YZ-KARANLIK (2026-12-25, kural sürümü 194) — gece ve karanlık haritalarda donan savaşlar çözüldü; standart senaryoların dengesi değişmedi
 
