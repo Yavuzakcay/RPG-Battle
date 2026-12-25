@@ -104,7 +104,7 @@ export function civiliansAlive(state: BattleState): number {
 }
 
 /**
- * Görev METIN-DUZELT PR B (200+): Rebirth from Ashes'ını henüz kullanmamış yaratık (Cosmic Phoenix) 0 HP'de tarafını tutar; yoksa
+ * Görev METIN-DUZELT PR B (201+): Rebirth from Ashes'ını henüz kullanmamış yaratık (Cosmic Phoenix) 0 HP'de tarafını tutar; yoksa
  * son düşman olduğunda savaş, yumurtası doğmadan bitiyordu. Yeniden doğuş komutun sonunda işler, sonrasını yumurtanın kendisi tutar.
  */
 const doguyor = (state: BattleState, c: Combatant): boolean =>

@@ -257,6 +257,8 @@ export function olayTaramasi(before: BattleState, next: BattleState, events: Bat
     // Düşmana durum verdin (süren etki ya da durum değişimi).
     if (e.type === 'condition_changed' && e.present && e.sourceId && ids.has(e.sourceId) && sideOf(e.targetId) !== sideOf(e.sourceId)) out.push({ ownerId: e.sourceId, tetik: 'durumVerince', otherId: e.targetId });
     if (e.type === 'effect_added' && e.effect.sourceId && ids.has(e.effect.sourceId) && (e.effect.grants?.length ?? 0) > 0 && sideOf(e.targetId) !== sideOf(e.effect.sourceId)) out.push({ ownerId: e.effect.sourceId, tetik: 'durumVerince', otherId: e.targetId });
+    // KUCUK-MOTOR 2 (199 verisi): Flurry of Blows başladı.
+    if (e.type === 'action_used' && e.kind === 'bonus' && e.flurryLeft !== undefined && ids.has(e.actorId)) out.push({ ownerId: e.actorId, tetik: 'flurryYapinca' });
     if (e.type === 'dashed' && ids.has(e.actorId)) out.push({ ownerId: e.actorId, tetik: 'dashYapinca' });
     if (e.type === 'jumped' && ids.has(e.actorId)) out.push({ ownerId: e.actorId, tetik: 'ziplayinca' });
     // Yakın dövüşte vuruldun / ıskalandın (5 ft içinden).

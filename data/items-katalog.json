@@ -1373,7 +1373,7 @@
          "zar": "1d6",
          "hasarTuru": "cold",
          "tepkiyle": true,
-         "surumMax": 199
+         "surumMax": 200
         },
         {
          "tur": "hasar",
@@ -1382,7 +1382,7 @@
          "zar": "1d6",
          "hasarTuru": "cold",
          "tepkiyle": true,
-         "surumMin": 200
+         "surumMin": 201
         },
         {
          "tur": "hiz",
@@ -1395,7 +1395,7 @@
          },
          "sure": "hedefTurSonu",
          "bagli": true,
-         "surumMax": 199
+         "surumMax": 200
         },
         {
          "tur": "hiz",
@@ -1408,7 +1408,7 @@
          },
          "sure": "hedefTurSonu",
          "bagli": true,
-         "surumMin": 200
+         "surumMin": 201
         },
         {
          "tur": "yuzeyOlustur",
@@ -1419,7 +1419,7 @@
           "hedefSuda"
          ],
          "bagli": true,
-         "surumMax": 199
+         "surumMax": 200
         },
         {
          "tur": "yuzeyOlustur",
@@ -1431,7 +1431,7 @@
          ],
          "bagli": true,
          "yaricapFt": 0,
-         "surumMin": 200
+         "surumMin": 201
         }
        ]
       }
@@ -1777,7 +1777,7 @@
           "id": "y",
           "maliyet": 1
          },
-         "surumMax": 199
+         "surumMax": 200
         },
         {
          "tur": "alanKurtulma",
@@ -1800,7 +1800,7 @@
           "maliyet": 1
          },
          "herkes": true,
-         "surumMin": 200
+         "surumMin": 201
         }
        ]
       }
@@ -3061,7 +3061,7 @@
          "tetik": "isabet",
          "yuzey": "water",
          "sure": 2,
-         "surumMax": 199
+         "surumMax": 200
         },
         {
          "tur": "yuzeyOlustur",
@@ -3069,7 +3069,7 @@
          "yuzey": "water",
          "sure": 2,
          "yaricapFt": 0,
-         "surumMin": 200
+         "surumMin": 201
         }
        ]
       }
@@ -5168,7 +5168,7 @@
          "kosul": [
           "binekte"
          ],
-         "surumMax": 199
+         "surumMax": 200
         }
        ]
       },
@@ -5775,7 +5775,7 @@
           "hedefSuda"
          ],
          "turdaBir": true,
-         "surumMax": 199
+         "surumMax": 200
         },
         {
          "tur": "yuzeyOlustur",
@@ -5787,7 +5787,7 @@
          ],
          "turdaBir": true,
          "yaricapFt": 0,
-         "surumMin": 200
+         "surumMin": 201
         }
        ]
       }
@@ -6285,7 +6285,7 @@
           "id": "y",
           "maliyet": 1
          },
-         "surumMax": 199
+         "surumMax": 200
         },
         {
          "tur": "alanKurtulma",
@@ -6313,7 +6313,7 @@
           "maliyet": 1
          },
          "herkes": true,
-         "surumMin": 200
+         "surumMin": 201
         }
        ]
       }
@@ -16119,7 +16119,7 @@
           "id": "y",
           "maliyet": 1
          },
-         "surumMax": 199
+         "surumMax": 200
         },
         {
          "tur": "yuzeyOlustur",
@@ -16133,7 +16133,7 @@
           "maliyet": 1
          },
          "menzilFt": 0,
-         "surumMin": 200
+         "surumMin": 201
         },
         {
          "tur": "bicim",
@@ -16626,7 +16626,7 @@
           "sure": 10,
           "yanma": true
          },
-         "surumMax": 199
+         "surumMax": 200
         },
         {
          "tur": "alanKurtulma",
@@ -16655,7 +16655,7 @@
           "yanma": true
          },
          "herkes": true,
-         "surumMin": 200
+         "surumMin": 201
         },
         {
          "tur": "zarEtkisi",
@@ -18456,7 +18456,7 @@
          "kosul": [
           "hedefDurum:Restrained"
          ],
-         "surumMin": 200
+         "surumMin": 201
         }
        ]
       },
@@ -21103,14 +21103,14 @@
          "id": "y",
          "sayi": 1,
          "yenilenme": "kisa",
-         "surumMax": 199
+         "surumMax": 200
         },
         {
          "tur": "kaynak",
          "id": "y2",
          "sayi": 1,
          "yenilenme": "kisa",
-         "surumMin": 200
+         "surumMin": 201
         },
         {
          "tur": "isinlan",
@@ -21121,7 +21121,7 @@
           "id": "y",
           "maliyet": 1
          },
-         "surumMax": 199
+         "surumMax": 200
         },
         {
          "tur": "isinlan",
@@ -21132,7 +21132,7 @@
           "id": "y2",
           "maliyet": 1
          },
-         "surumMin": 200
+         "surumMin": 201
         },
         {
          "tur": "hasar",
@@ -23813,7 +23813,7 @@
           "id": "y",
           "maliyet": 1
          },
-         "surumMax": 199
+         "surumMax": 200
         },
         {
          "tur": "kaynakYenile",
@@ -23827,7 +23827,7 @@
           "id": "y",
           "maliyet": 1
          },
-         "surumMin": 200
+         "surumMin": 201
         }
        ]
       },
@@ -27987,7 +27987,7 @@
       "ad": "Nasıl kullanılır",
       "metin": "Attack eylemindeki saldırılarından birinin yerine 30 ft içinde görebildiğin bir altıgene fırlatılır. 15 ft yarıçaptaki yerdeki (uçmayan) her yaratık DC 14 STR kurtarma zarı atar; geçemezse 2d6 ezici hasarı alır, Prone olur ve bu hasardan doğan konsantrasyon kurtarma zarında dezavantaj alır (geçerse yarı hasar, düşmez).",
       "durum": "calisir",
-      "not": "TEMIZLIK-DND (kural sürümü 137) ve METIN-DUZELT (200) ile tamamlandı."
+      "not": "TEMIZLIK-DND (kural sürümü 137) ve METIN-DUZELT (201) ile tamamlandı."
      }
     ],
     "riskler": "Uçan ve süzülen hedefleri etkilemez; 15 ft içindeki dost yaratıklar da sarsıntıya yakalanır.",

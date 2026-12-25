@@ -10,7 +10,7 @@ export const FAZ2_VERSION = 107;
 export const faz2On = (s: Pick<BattleState, 'kuralSurumu'> | undefined): boolean => (s?.kuralSurumu ?? 1) >= FAZ2_VERSION;
 
 /**
- * METIN-DUZELT PR B (200): savaşçıya kopyalanan faz bloğu. Faz metni savaş günlüğüne ve süren etkinin adına da girer; metni
+ * METIN-DUZELT PR B (201): savaşçıya kopyalanan faz bloğu. Faz metni savaş günlüğüne ve süren etkinin adına da girer; metni
  * düzeltilen fazda eski savaş eski metnini görür (`notEski`: bu sürümün altındaki savaşın metni; savaşçıya yazılmaz).
  */
 export function faz2Kopya<T extends Faz2Block>(f: T, rules: number): T {

@@ -263,7 +263,7 @@ export function executeHide(state: BattleState, actor: Combatant, rng: Rng): Com
       ? [{ effect: 'disadvantage' as const, reason: (actor.effects ?? []).find((e) => e.checkDis?.includes('dex'))?.name ?? 'Dezavantaj' }] : []),
     // Kuyruk 16 K16E (kural sürümü 2): korkan yaratık (kaynak görüş hattında) yetenek kontrolünde dezavantajlı.
     ...(checkBasePasif(state, actor) === 'disadvantage' ? [{ effect: 'disadvantage' as const, reason: 'Frightened' }] : []),
-    // Görev METIN-DUZELT (199+): Yıldız Falı'nın ilk zarı Gizlen'de de.
+    // Görev METIN-DUZELT (200+): Yıldız Falı'nın ilk zarı Gizlen'de de.
     ...ilkKontrol(actor),
     // Kuyruk AS1b (sürüm 71+ alt soy etkisi): Gizlen kontrolü dezavantajı (Blue, Storm; karanlıkta Parlayan Ruh).
     ...(soyCheckDis(state, actor, 'stealth') ? [{ effect: 'disadvantage' as const, reason: 'Alt soy' }] : []),
@@ -447,7 +447,7 @@ export function revealEvent(before: BattleState, after: BattleState, cmd: Comman
   if ((!reason && !v188) || !was?.hidden) return null;
   const me = after.combatants[cmd.actorId];
   if (after.status !== 'active' || !me?.hidden) return null;
-  // Görev METIN-DUZELT PR B (200+): "gizliliğin bozulmaz" diyen eşya gücü (Sessiz Kesim) saldırı komutunda da; eskiden yalnız tepki ve ek vuruşta.
+  // Görev METIN-DUZELT PR B (201+): "gizliliğin bozulmaz" diyen eşya gücü (Sessiz Kesim) saldırı komutunda da; eskiden yalnız tepki ve ek vuruşta.
   if (metinDuzelt2On(before) && cmd.type !== 'cast_spell' && events.some((e) => e.type === 'attack_resolved' && e.actorId === cmd.actorId) && keepsHidden136(after, cmd.actorId, [...events])) return null;
   // Kuyruk 18 H3: Supreme Sneak (Stealth Attack): hedefe göre ¾ ya da tam siperde saldıran gizli kalır (SRD: turun
   // sonunda siper; yaklaşık: saldırı anında). Anahtar supremeSneak (kural sürümü 14).

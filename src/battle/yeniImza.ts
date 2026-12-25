@@ -453,7 +453,7 @@ registerCastHook((state, caster, spellName, spellLevel) => {
     events.push({ type: 'map_note', text: `${e.name}: Spell Eater — ${spellName} (${amount} geçici can).` },
       { type: 'temp_hp', targetId: e.id, amount, label: 'Spell Eater' },
       { type: 'effect_added', targetId: e.id, effect: { id: `yeni:efsun:${e.id}:${state.round}:${caster.id}`, name: 'Spell Eater', sourceId: e.id,
-        // Görev METIN-DUZELT PR B (200+): "bir sonraki turunun sonuna dek"; savaş turunun sonunda düşmez.
+        // Görev METIN-DUZELT PR B (201+): "bir sonraki turunun sonuna dek"; savaş turunun sonunda düşmez.
         attackAdv: true, ...(metinDuzelt2On(state) ? { untilOwnTurnEnd: true, until: (state.round ?? 1) + 2 } : { until: (state.round ?? 1) + 1 }) } as ActiveEffect });
   }
   return events.length ? { countered: false, events } : null;

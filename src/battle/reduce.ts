@@ -89,6 +89,8 @@ export function speedHexes(c: Combatant, /** PR-B3: ızgara ölçeği (savaş du
   // Kuyruk 19: Freedom of Movement: büyüler ve büyülü etkiler hızı düşüremez (büyüsüz Grappled yine durdurur).
   const free = !!c.effects?.some((e) => e.freeMove);
   if (speedZero(c.conditions) || (effectSpeedZero(c) && fly === 0 && !free)) return 0;
+  // KUCUK-MOTOR 2 (199+): aura hızı 0 yaptı (Korku Aurası; uçuş dahil). Freedom of Movement bunu da aşar.
+  if (c.auraHizSifir && !free) return 0;
   // Kuyruk K68a (sürüm 52'de oluşan enkaz etkisi): uçuş hızı ve Freedom of Movement da aşamaz.
   if (c.effects?.some((e) => e.pinned)) return 0;
   // Haste ×2, Slow ×0,5 (Görev S1; etkilerin çarpımı).
@@ -330,7 +332,7 @@ function consumeSingles(state: BattleState, event: BattleEvent): BattleState {
   if ((event.type === 'save_resolved' || event.type === 'condition_save') && next.combatants[event.targetId]?.effects?.some((e) => e.firstRoll?.on.includes('save'))) {
     next = dropEffects(next, event.targetId, (e) => !!e.firstRoll?.on.includes('save'));
   }
-  // Görev METIN-DUZELT (199+): yetenek kontrolü de ilk zardır (etkinin `on` listesinde `check` varsa).
+  // Görev METIN-DUZELT (200+): yetenek kontrolü de ilk zardır (etkinin `on` listesinde `check` varsa).
   const kontrolEden = kontrolAtan(next, event);
   if (kontrolEden && next.combatants[kontrolEden]?.effects?.some(kontrolleBiter)) next = dropEffects(next, kontrolEden, kontrolleBiter);
   if (event.type === 'attack_resolved' && next.combatants[event.targetId]?.effects?.some((e) => e.consumeOnAttacked && e.sourceId !== event.actorId)) {
@@ -349,7 +351,7 @@ function consumeSingles(state: BattleState, event: BattleEvent): BattleState {
       const h = next.combatants[x.holderId];
       // Kuyruk 19: Burst of Ingenuity tepki havuzunu da azaltır.
       if (h) next = withCombatant(next, h.id, { economy: { ...h.economy, reaction: true }, ...(x.pool ? { reactionUses: { ...h.reactionUses, [x.pool.id]: x.pool.remaining } } : {}) });
-      // Görev METIN-DUZELT PR B (200+): tepkiyle ve kaynakla yeniden atılan zar (paket `zarYenile`) kaynağını da harcar; eskiden hiç düşmüyordu.
+      // Görev METIN-DUZELT PR B (201+): tepkiyle ve kaynakla yeniden atılan zar (paket `zarYenile`) kaynağını da harcar; eskiden hiç düşmüyordu.
       if (!pk && !(x.resource && metinDuzelt2On(state))) continue;
     }
     // Görev F: ikinci şansın kaynağı (Indomitable, Stroke of Luck, Tactical Mind → Second Wind).

@@ -66,7 +66,7 @@ export interface ImzaSpec {
   yedek?: { id: string; maliyet: number };
   /** Kuyruk K54b: yapay zekâ ipucu (özel sezgisel). */
   yz?: string;
-  /** Görev METIN-DUZELT (199+): eylemin kartında yazan hâli (yalnız değişen alanlar; `specAt` üstüne yazar). */
+  /** Görev METIN-DUZELT (200+): eylemin kartında yazan hâli (yalnız değişen alanlar; `specAt` üstüne yazar). */
   metin?: Partial<ImzaSpec>;
 }
 /** Kuyruk K54b: eylem bu kural sürümünde var mı (`k54` → 25+, `surumMin`/`surumMax`). */
@@ -80,7 +80,7 @@ export const IMZA = data;
 export const IMZA_VERSION = data.surum;
 export const IMZA_SPECS = data.eylemler as unknown as Record<string, ImzaSpec>;
 export { imzaId, imzaOn, isImza };
-/** Eylem kaydı bu savaşın kural sürümünde: 199+ savaşta `metin` alanları kaydın üstüne yazılır (kimlik ve etki kimliği aynı). */
+/** Eylem kaydı bu savaşın kural sürümünde: 200+ savaşta `metin` alanları kaydın üstüne yazılır (kimlik ve etki kimliği aynı). */
 export function specAt(key: string, state: Pick<BattleState, 'kuralSurumu'>): ImzaSpec | undefined {
   const spec = IMZA_SPECS[key];
   return spec?.metin && metinDuzeltOn(state) ? { ...spec, ...spec.metin } : spec;
@@ -272,7 +272,7 @@ export function imzaProblem(state: BattleState, actor0: Combatant, f: UsableFeat
   if ((spec.ozel === 'buyruk' || spec.ozel === 'buyrukYer') && ruleVersion(state) >= 28 && ally0) {
     const nm = ally0.name;
     if (!canReact(ally0)) return `${nm} tepkisini kullandı.`;
-    // Görev METIN-DUZELT (199+): dostun erişiminde düşman yoksa hak ve tepki boşa gitmesin (198 ve altında harcanıp vuruş gelmiyordu).
+    // Görev METIN-DUZELT (200+): dostun erişiminde düşman yoksa hak ve tepki boşa gitmesin (199 ve altında harcanıp vuruş gelmiyordu).
     if (spec.ozel === 'buyruk' && metinDuzeltOn(state) && !decreeFoe(state, ally0)) return `${nm} erişiminde düşman yok.`;
   }
   if (spec.ozel === 'buyrukYer') return decreeMoveProblem(state, t[0], to);

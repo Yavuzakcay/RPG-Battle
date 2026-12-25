@@ -70,7 +70,7 @@ import { imzaFeatures, imzaId, isImza, withImza } from './imza';
 import { itemBag, itemSpells136, itemStat136, mergeBags, paketBag, weaponProps136, bumerangProps, type PaketBag, type WeaponProps136 } from './paket/bag';
 import { YAKINDA_VERSION } from './yakindaSurum';
 import { METIN_DUZELT2_VERSION } from './metinDuzelt2Surum';
-import { kaynakSinirlari, kendiMerkezliDugmeler } from './esya200';
+import { kaynakSinirlari, kendiMerkezliDugmeler } from './esya201';
 import { BUMERANG_VERSION } from './bumerangSurum';
 import { SILAH_AILE_VERSION } from './silahAileSurum';
 import { ESYA180_VERSION } from './esya180Surum';
@@ -300,15 +300,15 @@ function combatantFromSheet0Items(
   // Görev P7: eşya kancaları (eşyanın paket ilkelleri savaşçının paketine).
   // KANCA-122 (A1b): eşya özelliğine bağlı silah (122+ savaşta isabet ilkelleri yalnız onunla; `featWeaponOk`).
   // Görev YAKINDA-SIFIR Tur 5 (136+): Mühür Taşı yuvası (`sigilSlot.ts`): silah yuvasında bağlı silah, çerçeve taşınkiyle.
-  // Görev METIN-DUZELT PR B (200+): Hex'in Paladin Zırhı'na ya da Koruyucu Ejderha Mührü'ne kaynaşmış taşların Boss Savaş Sanatı.
-  const v200 = defaultRuleVersion() >= METIN_DUZELT2_VERSION;
-  const taslar = sheet.yuvalar && v200 ? socketPowerNames(sheet) : [];
+  // Görev METIN-DUZELT PR B (201+): Hex'in Paladin Zırhı'na ya da Koruyucu Ejderha Mührü'ne kaynaşmış taşların Boss Savaş Sanatı.
+  const v201 = defaultRuleVersion() >= METIN_DUZELT2_VERSION;
+  const taslar = sheet.yuvalar && v201 ? socketPowerNames(sheet) : [];
   const ib = itemBag([...activeItemNames(sheet), ...taslar], defaultRuleVersion(), (n) => {
     const bn = bindNameOf(sheet, n);
     return bindableItem(bn) && slotAllowsBind(sheet, n) ? boundWeaponId(sheet, bn) : undefined;
   }, (n) => muhurSlot(sheet, n));
-  // METIN-DUZELT PR B (200+): sınıf kaynağını geri veren eşya gücü en çoğu bilir (`esya200.ts`).
-  const c1 = ib ? { ...c0, paket: mergeBags(c0.paket, v200 ? kaynakSinirlari(ib.bag, c0.resources) : ib.bag), resources: { ...c0.resources, ...ib.resources } } : c0;
+  // METIN-DUZELT PR B (201+): sınıf kaynağını geri veren eşya gücü en çoğu bilir (`esya201.ts`).
+  const c1 = ib ? { ...c0, paket: mergeBags(c0.paket, v201 ? kaynakSinirlari(ib.bag, c0.resources) : ib.bag), resources: { ...c0.resources, ...ib.resources } } : c0;
   // Görev YAKINDA-SIFIR (136+): eşya güçlerinin büyü DC'si / büyü saldırısı (`buyuGucu`; beceri ekleri süren etkiyle, `passiveBody`).
   const st = defaultRuleVersion() >= YAKINDA_VERSION && ib ? itemStat136(ib.bag) : null;
   const wp = st ? weaponProps136(ib?.bag) : [];
@@ -316,8 +316,8 @@ function combatantFromSheet0Items(
   // Görev BUMERANG PR 1 (147+): bumerang eşyasının bağlı silahının atış seçeneği (`bumerang` ilkeli).
   const bp = st && defaultRuleVersion() >= BUMERANG_VERSION ? bumerangProps(ib?.bag) : [];
   const c2b = bp.length ? { ...c2w, weaponOptions: c2w.weaponOptions.map((o) => withBumerang(o, bp)) } : c2w;
-  // METIN-DUZELT PR B (200+): eşyanın bağlı silahında kartının yazdığı kalan özellikler (`Item.silahEk`).
-  const se = v200 ? activeItemNames(sheet).flatMap((n) => { const ek = items.find((i) => i.name === n)?.silahEk; const w = ek && bindableItem(n) ? boundWeaponId(sheet, n) : undefined; return ek && w ? [{ ...ek, silah: w }] : []; }) : [];
+  // METIN-DUZELT PR B (201+): eşyanın bağlı silahında kartının yazdığı kalan özellikler (`Item.silahEk`).
+  const se = v201 ? activeItemNames(sheet).flatMap((n) => { const ek = items.find((i) => i.name === n)?.silahEk; const w = ek && bindableItem(n) ? boundWeaponId(sheet, n) : undefined; return ek && w ? [{ ...ek, silah: w }] : []; }) : [];
   const c2a = se.length ? { ...c2b, weaponOptions: c2b.weaponOptions.map((o) => withSilahEk(o, se)), ...(c2b.offHandOption ? { offHandOption: withSilahEk(c2b.offHandOption, se) } : {}) } : c2b;
   // Tur 4 (`zarEtkisi.yanElDegistirici`): yan el saldırısının hasarına artı yetenek değiştiricisi (Two-Weapon Fighting yoksa).
   const c2 = st?.offhand && !featEffects(sheetFeats(sheet)).offhandModifier && c2a.offHandOption
@@ -338,8 +338,8 @@ function combatantFromSheet0Items(
   const spellDc = Math.max(p.spellBonus, odak ? p.spellDcBonus : 0);
   if (!p.effects.length && !p.hits.length && !p.weaponBonus && !spellAtk && !spellDc && !p.addSpells.length && !p.traits.length && !p.fallReduction && !p.noStealthDis && !p.rangedReduce) return c;
   const newSpells = p.addSpells.filter((n) => !c.spellNames.includes(n));
-  // METIN-DUZELT PR B (200+): eşyanın yüklü tepki büyüsü (Counterspell) yalnız eşyanın yüküyle; büyüyü bilen zaten kendi tepkisinden kullanıyor.
-  const esyaTepkileri = v200 ? newSpells.flatMap((n) => { const s = spells.find((x) => x.name === n); return s?.mechanics.reaction && p.addFree[n] ? [{ ...(s.mechanics.reaction as ReactionMechanic), id: s.srd, name: s.name, spell: s.name, resource: p.addFree[n],
+  // METIN-DUZELT PR B (201+): eşyanın yüklü tepki büyüsü (Counterspell) yalnız eşyanın yüküyle; büyüyü bilen zaten kendi tepkisinden kullanıyor.
+  const esyaTepkileri = v201 ? newSpells.flatMap((n) => { const s = spells.find((x) => x.name === n); return s?.mechanics.reaction && p.addFree[n] ? [{ ...(s.mechanics.reaction as ReactionMechanic), id: s.srd, name: s.name, spell: s.name, resource: p.addFree[n],
     ...(s.mechanics.save ? { save: s.mechanics.save } : {}), ...(s.rangeFt > 0 ? { rangeFt: s.rangeFt } : {}) } as ReactionSpec] : []; }) : [];
   return {
     ...c,
@@ -1277,7 +1277,7 @@ function withBumerang(o: AttackOption, list: Array<{ silah: string | null | unde
   return { ...one(o), ...(o.te99Alt ? { te99Alt: one(o.te99Alt) } : {}), ...(o.k104Alt ? { k104Alt: one(o.k104Alt) } : {}) };
 }
 
-/** METIN-DUZELT PR B (200+): bağlı silahın kritik aralığı, 5 ft içindeki düşmanın dezavantajı olmaması, ustalığı, eşya bonusu. */
+/** METIN-DUZELT PR B (201+): bağlı silahın kritik aralığı, 5 ft içindeki düşmanın dezavantajı olmaması, ustalığı, eşya bonusu. */
 function withSilahEk(o: AttackOption, list: Array<NonNullable<Item['silahEk']> & { silah: string }>): AttackOption {
   return list.filter((x) => x.silah === o.weaponId && !o.spell).reduce((q, x) => ({
     ...(x.bonus ? withWeaponBonus(q, x.bonus) : q),

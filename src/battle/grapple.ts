@@ -130,7 +130,7 @@ export function dragEvents(before: BattleState, after: BattleState, events: Batt
   const out: BattleEvent[] = [];
   for (const e of events) {
     if (e.type !== 'moved' || e.path.length === 0) continue;
-    // Görev METIN-DUZELT PR B (200+): sırtındaki yapışmış binici sürüklenmez, bineğiyle gider (Lake Horse).
+    // Görev METIN-DUZELT PR B (201+): sırtındaki yapışmış binici sürüklenmez, bineğiyle gider (Lake Horse).
     const held = Object.values(after.combatants).filter((c) => c.grapple?.by === e.actorId && c.pos && !(c.riding === e.actorId && metinDuzelt2On(after)));
     for (const c of held) {
       const from = before.combatants[e.actorId]?.pos;
@@ -205,7 +205,7 @@ export function riderConditionEvents(
       for (const c0 of spec.conditions) {
         const c = c0.eski && ruleVersion(state) < c0.eski.surum ? { ...c0, maxRounds: c0.eski.maxRounds } : c0;
         const save = typeof c.saveEnds === 'object' ? c.saveEnds : undefined;
-        // Görev METIN-DUZELT PR B (200+): süresi yazılmamış Prone (kaya Cuggulunun Grit Burst'ü) kalkana dek sürer, sayaçla bitmez.
+        // Görev METIN-DUZELT PR B (201+): süresi yazılmamış Prone (kaya Cuggulunun Grit Burst'ü) kalkana dek sürer, sayaçla bitmez.
         if (c.condition === 'Prone' && metinDuzelt2On(state) && !c.end && !c.rounds && !c.saveEnds && !c.maxRounds) {
           out.push({ type: 'condition_changed', targetId: target.id, condition: 'Prone', present: true, reason: label });
           continue;

@@ -84,10 +84,10 @@ function dagitEvents(state: BattleState, hexes: Offset[], what: string[]): Battl
 }
 
 /** Alanın tanımı (paket alanları). */
-export function areaSpecOf(p: Record<string, unknown>): AreaTargetSpec {
+export function areaSpecOf(p: Record<string, unknown>, a?: Combatant): AreaTargetSpec {
   const sh = SHAPES[p.sekil as string] ?? SHAPES.yayilim!;
   // YAKINDA-SIFIR Tur 5 (136 verisi): `herkes`: alandaki bütün yaratıklar (fırlatılan bomba).
-  return { ...sh, sizeFt: Number(p.boyFt ?? 5), ...(p.sekil === 'cizgi' ? { widthFt: Number(p.genislikFt ?? 5) } : {}), targets: p.herkes === true ? 'all' : 'enemies' };
+  return { ...sh, sizeFt: a && typeof p.boyFt === 'object' ? flatNum(p.boyFt, a) : Number(p.boyFt ?? 5), ...(p.sekil === 'cizgi' ? { widthFt: Number(p.genislikFt ?? 5) } : {}), targets: p.herkes === true ? 'all' : 'enemies' };
 }
 
 /** Düğme alanı altıgen ister mi (yayılım kendinden). */
@@ -102,7 +102,7 @@ interface DurumSure { durum: string; sure?: number | 'kalici' | 'hedefSonrakiTur
  */
 export function alanKurtulmaRun(state: BattleState, a: Combatant, p: Record<string, unknown>, name: string, idBase: string, rng: Rng, to?: Offset, targetId?: string): BattleEvent[] | string {
   if (!bossEsya113On(state)) return 'Bu güç bu savaşta yok.';
-  const spec = areaSpecOf(p);
+  const spec = areaSpecOf(p, a);
   const range = spec.origin === 'point' ? Number(p.menzilFt ?? 60) : 0;
   let aim: Offset | null = null;
   if (spec.shape !== 'emanation') {

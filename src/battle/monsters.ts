@@ -58,7 +58,7 @@ import { castRaw } from './castHook';
 import { korumaKurtarma, korumaOf } from './korumaVurus';
 import { possessSpecOf, possessionProblem, possessionStartEvents } from './possession';
 import { effectiveAc, wardSources } from './divine';
-import { zarDezavantaji } from './reactionHooks';
+import { hedefEkZarlari, zarDezavantaji } from './reactionHooks';
 import { afterAttackReactions, corrodeEvents, hitReactions, targetedHookReactions, targetedReactions, type HitOutcome } from './reactions';
 import { formMonsterId } from './shapeMonsterCore';
 import { saveVs } from './te99Surum';
@@ -66,7 +66,7 @@ import { hexToFt } from '../rules/hexScale';
 import { cmpCode } from '../rules/order';
 import { uzak166 } from './mesafe166';
 
-/** Görev METIN-DUZELT PR B (200+): yaratığın konsantrasyonla sürdürdüğü işaretin (Hunter's Mark) hedefine isabette kendi zarı (veride `isaretZari`). */
+/** Görev METIN-DUZELT PR B (201+): yaratığın konsantrasyonla sürdürdüğü işaretin (Hunter's Mark) hedefine isabette kendi zarı (veride `isaretZari`). */
 function isaretZari(state: BattleState, actor: Combatant, target: Combatant): { ad: string; dice: string; type: string } | null {
   const dice = metinDuzelt2On(state) ? yeniOzel(state, actor)?.isaretZari : undefined;
   const c = actor.concentration;
@@ -94,7 +94,7 @@ export function monsterAttackEvents(
   // Görev KARAR104 (sürüm 104, A2): yapışıkken saldırı kısıtı (Stirge, Cloaker, Darkmantle).
   const attachWhy = attachBlock(state, actor, target, atk.name);
   if (attachWhy) return fail(attachWhy);
-  // Görev METIN-DUZELT PR B (200+): "tuttuğu Huge ya da daha küçük yaratık" (Fling, Abyssal Swallow, Cosmic Fling) kartta yazdığı gibi.
+  // Görev METIN-DUZELT PR B (201+): "tuttuğu Huge ya da daha küçük yaratık" (Fling, Abyssal Swallow, Cosmic Fling) kartta yazdığı gibi.
   if (atk.tuttugu && metinDuzelt2On(state)) {
     if (target.grapple?.by !== actor.id) return fail(`${atk.name}: yalnızca tuttuğu yaratığa.`);
     if (!fitsSize(target, atk.tuttugu)) return fail(`${atk.name}: hedef çok büyük.`);
@@ -240,7 +240,7 @@ export function monsterAttackEvents(
     let bonusDice: RolledExtra[] | undefined;
     if (atk.damageDice) {
       const res = resolveAttack(
-        { attackBonus: atk.bonus, targetAc, mode, ...(k19i && target.effects?.some((e) => e.noCrit) ? { noCrit: true } : {}), damage: dmgDice as string, autoCritical: isAutoCritical(target.conditions, withinFiveFt(state, actor, target, !atk.ranged)), extra: attackDice(actor) },
+        { attackBonus: atk.bonus, targetAc, mode, ...(k19i && target.effects?.some((e) => e.noCrit) ? { noCrit: true } : {}), damage: dmgDice as string, autoCritical: isAutoCritical(target.conditions, withinFiveFt(state, actor, target, !atk.ranged)), extra: [...attackDice(actor), ...hedefEkZarlari(dState, actor, dTarget)] },
         rollTag(rng, { by: actor.id }),
       );
       d20 = res.d20.rolls; natural = res.d20.kept; total = res.total; hit = res.hit; bonusDice = res.extra;
@@ -272,7 +272,7 @@ export function monsterAttackEvents(
       const a = adjustDamage(d.total, t, nonmagicalProfile(actor, target, t, profileIn(state, target, false, katalog109On(state) ? actor : undefined)));
       extras = [...extras, { label: e.name, rolls: d.rolls, raw: d.total, applied: a.amount, type: t, note: a.note }];
     }
-    // Görev METIN-DUZELT PR B (200+): yaratığın işaret büyüsünün zarı (Horned Huntsman: Quarry Mark); hasar türü büyününki.
+    // Görev METIN-DUZELT PR B (201+): yaratığın işaret büyüsünün zarı (Horned Huntsman: Quarry Mark); hasar türü büyününki.
     const isaret = hit ? isaretZari(state, actor, target) : null;
     if (isaret) {
       const d = rollDice(isaret.dice, rollTag(rng, { kind: 'damage', by: actor.id }), critical);
@@ -380,13 +380,13 @@ export interface MultiSpec {
    * yalnız bir seçeneği yapar, plan tek seçeneğe sığmalı. 86 ve altında yok sayılır (eski: hepsi / karışım).
    */
   secenekler?: Array<Record<string, number>>;
-  /** Görev METIN-DUZELT PR B (200+): ek kullanım saldırılardan önce ("Crushing Presence kullanır; ardından…"). */
+  /** Görev METIN-DUZELT PR B (201+): ek kullanım saldırılardan önce ("Crushing Presence kullanır; ardından…"). */
   ekOnce?: boolean;
-  /** Görev METIN-DUZELT PR B (200+): en çok bu kadar saldırının yerine `replace` ("birinin yerine", "ikisinin yerine"). */
+  /** Görev METIN-DUZELT PR B (201+): en çok bu kadar saldırının yerine `replace` ("birinin yerine", "ikisinin yerine"). */
   yerineEnCok?: number;
 }
 /**
- * Görev METIN-DUZELT PR B (200+): SRD dışı yaratığımızın planı (`data/multiattack-bizim.json`). Süren etkinin saldırı tekrarı
+ * Görev METIN-DUZELT PR B (201+): SRD dışı yaratığımızın planı (`data/multiattack-bizim.json`). Süren etkinin saldırı tekrarı
  * (Faz 2: Titan 4 dokunaç) adın payını ve toplamı birlikte büyütür.
  */
 function bizimPlan(id: string, actor: Combatant): MultiSpec | null {
@@ -397,7 +397,7 @@ function bizimPlan(id: string, actor: Combatant): MultiSpec | null {
   for (const e of actor.effects ?? []) for (const [n, k] of Object.entries(e.k109?.repeat ?? {})) if (max[n] !== undefined) { total += k - max[n]!; max[n] = k; }
   return { ...p, total, max };
 }
-/** Plansız Multiattack'ın planı (200+, ek kullanımı önce gelen yaratık): ek kullanım, ardından kartın bütün saldırıları aynı hedefe. */
+/** Plansız Multiattack'ın planı (201+, ek kullanımı önce gelen yaratık): ek kullanım, ardından kartın bütün saldırıları aynı hedefe. */
 function varsayilanPlan(actor: Combatant, target: Combatant, spec: MultiSpec): MultiStep[] {
   const ek = spec.extra?.[0];
   const alan = !!actor.attacks.find((a) => a.name === ek)?.area;
@@ -546,7 +546,7 @@ export function executeMultiattack(state: BattleState, actor: Combatant, targetI
   let current = state;
   // Görev D1 (86+): plansız Multiattack'ta da Hasten turunda ek saldırı (Clay Golem: 2 → 3).
   const sp = multiSpecOf(state, actor);
-  // Görev METIN-DUZELT PR B (200+): bakışı Multiattack'ın parçası olan yaratık plansız düğmede de önce onu kullanır.
+  // Görev METIN-DUZELT PR B (201+): bakışı Multiattack'ın parçası olan yaratık plansız düğmede de önce onu kullanır.
   if (sp?.ekOnce) return executeMultiPlan(state, actor, targetId, varsayilanPlan(actor, first, sp), sp, rng);
   const plus = sp && ifUsedNow(sp, actor, state) ? (sp.ifUsed as { total: number }).total - sp.total : 0;
   const plusAt = plus > 0 ? actor.attacks.findIndex((a) => a.name === sp?.names?.[0]) : -1;

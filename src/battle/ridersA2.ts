@@ -73,7 +73,7 @@ export interface A2Spec {
    * saldırandan uzağa `pushFt` savrulur, isteğe bağlı Prone (Landslide Tail); `dropConc`: hedefin konsantrasyonu biter (Alfa nefesi).
    */
   splash?: { radiusFt: number; pushFt: number; prone?: boolean };
-  /** Görev METIN-DUZELT PR B (200+): itilen (fırlatılan) hedefin indiği yerin çevresindekiler de kurtarma zarı atar (Cosmic Fling). */
+  /** Görev METIN-DUZELT PR B (201+): itilen (fırlatılan) hedefin indiği yerin çevresindekiler de kurtarma zarı atar (Cosmic Fling). */
   inis?: { radiusFt: number; save: { ability: Ability; dc: number }; parts: Part[]; prone?: boolean };
   dropConc?: boolean;
   /** Görev YAKINDA-SIFIR (136): bilgi eki (Sprite Heart Sight: hedefin duyguları günlüğe; `map_note`). */

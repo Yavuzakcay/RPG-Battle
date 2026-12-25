@@ -40,7 +40,7 @@ import { korumaliVurus } from './korumaVurus';
 import { formMonsterId } from './shapeMonsterCore';
 import { ftToHex, hexToFt, adjacentFt } from '../rules/hexScale';
 import { cmpCode } from '../rules/order';
-import { buyuleriDagit } from './yaratik200';
+import { buyuleriDagit } from './yaratik201';
 import { metinDuzelt2On } from './metinDuzelt2Surum';
 import { uzak166 } from './mesafe166';
 import { govde169On, uzak169 } from './govde169';
@@ -58,12 +58,12 @@ export interface LegendaryAction {
   /** GECE-KATALOG-KALAN (110): save eyleminde başarısız hedef bossa doğru N ft çekilir ve elindeki silahları düşürür. */
   pull?: number; dropHeld?: boolean;
   /**
-   * Görev METIN-DUZELT PR B (200+; save eylemi): ikinci hasar türü (Lightning Spear Rain, Ten Seals Burst); alandaki dost zarar görmez,
+   * Görev METIN-DUZELT PR B (201+; save eylemi): ikinci hasar türü (Lightning Spear Rain, Ten Seals Burst); alandaki dost zarar görmez,
    * bu kadar can kazanır (`dostHp`); başarısızın üzerindeki büyüler dağılır (`dagit`); ardından en çok N ft uçar (`moveAfterFt`: yalnız
    * yakın dövüş erişiminde düşman yokken, en yakın düşmana).
    */
   saveEk?: Array<{ dice: string; type: string }>; dostHp?: number; dagit?: boolean; moveAfterFt?: number;
-  /** METIN-DUZELT PR B (200+): durum hedefin kendi sonraki turunun sonunda biter (Scarecrow Terrifying Glare; eskiden bir tur uzundu). */
+  /** METIN-DUZELT PR B (201+): durum hedefin kendi sonraki turunun sonunda biter (Scarecrow Terrifying Glare; eskiden bir tur uzundu). */
   hedefTurSonu?: boolean;
   /** Kuyruk 19 (SRD Legendary Actions; `scripts/k19-efsanevi.mjs`): ikinci saldırı seçeneği, ışınlanıp vuruş (Arcane Prowl), fırsat saldırısız yürüyüş. */
   alt?: string; teleportFt?: number; noOA?: boolean;
@@ -239,7 +239,7 @@ export function legendaryEvents(state: BattleState, endedId: string, rng: Rng): 
 
 /** Kuyruk 43: Pounce hareketi: hızın yarısı kadar, en yakın düşmanın bitişiğine (yol bulma, fırsat saldırısı dahil). */
 export function pounceMove(state: BattleState, b: Combatant, foes: Combatant[], rng: Rng, allowFar = false,
-  /** Görev METIN-DUZELT PR B (200+): hızın yarısı yerine bu bütçe (altıgen). */ butce?: number): BattleEvent[] {
+  /** Görev METIN-DUZELT PR B (201+): hızın yarısı yerine bu bütçe (altıgen). */ butce?: number): BattleEvent[] {
   if (!state.map || !b.pos) return [];
   const budget = butce ?? Math.floor(speedHexes(b, state) / 2);
   if (budget <= 0) return [];
@@ -264,7 +264,7 @@ export function pounceMove(state: BattleState, b: Combatant, foes: Combatant[], 
 }
 
 /**
- * Görev METIN-DUZELT PR B (200+): efsanevi eylemin ardından en çok `ft` uçuş (Wing Storm, Ember Wing Flap): yakın dövüş erişiminde
+ * Görev METIN-DUZELT PR B (201+): efsanevi eylemin ardından en çok `ft` uçuş (Wing Storm, Ember Wing Flap): yakın dövüş erişiminde
  * düşman varsa yerinde kalır, yoksa en yakın düşmana doğru. Hızı 0 olan kıpırdamaz.
  */
 function ardindanUc(state: BattleState, id: string, ft: number, foes: Combatant[], rng: Rng): BattleEvent[] {
@@ -480,11 +480,11 @@ export function legendarySave(s: BattleState, b: Combatant, a: LegendaryAction, 
   if (!a.save) return [];
   if (a.underwater && !isUnderwater(s, b)) return [];
   const foes = foes0.filter((f) => !(a.skipTypes ?? []).includes(f.creatureType ?? ''));
-  const m200 = metinDuzelt2On(s);
-  const dostlu = m200 && !!a.dostHp;
+  const m201 = metinDuzelt2On(s);
+  const dostlu = m201 && !!a.dostHp;
   const atk = { name: a.tr, bonus: 0, damageDice: a.damage, damageType: a.damageType, save: { ability: a.save, dc: a.dc ?? 15, halfOnSave: !!a.half },
     repeat: 0, ranged: true, range: [a.rangeFt ?? 120, a.rangeFt ?? 120] as [number, number], text: a.en,
-    ...(m200 && a.saveEk ? { saveEk: a.saveEk } : {}), ...(dostlu ? { dostIyilestir: { hp: a.dostHp as number } } : {}),
+    ...(m201 && a.saveEk ? { saveEk: a.saveEk } : {}), ...(dostlu ? { dostIyilestir: { hp: a.dostHp as number } } : {}),
     ...(a.area ? { area: { ...a.area, targets: dostlu ? 'enemies' as const : 'all' as const } } : {}) } as unknown as Combatant['attacks'][number];
   const fake: Combatant = { ...b, attacks: [atk], rechargeUsed: [] };
   let r: { ok: true; events: BattleEvent[] } | { ok: false; error: string } = { ok: false, error: '' };
@@ -511,13 +511,13 @@ export function legendarySave(s: BattleState, b: Combatant, a: LegendaryAction, 
     const t = s.combatants[e.targetId];
     if (!t || (a.skipTypes ?? []).includes(t.creatureType ?? '')) continue;
     if ((e.targetHpAfter ?? 1) <= 0) continue;
-    const hedefTurSonu = m200 && !!a.hedefTurSonu;
+    const hedefTurSonu = m201 && !!a.hedefTurSonu;
     const until = hedefTurSonu ? s.round + 2 : a.rounds ? s.round + a.rounds : a.minute ? s.round + 10 : s.round + 1;
     const fx: Partial<ActiveEffect> = { ...(a.effect ?? {}), ...(hedefTurSonu ? { untilOwnTurnEnd: true } : {}) };
     if (a.conditions?.length) fx.grants = a.conditions;
     if (a.banish) fx.banished = true as never;
     if (Object.keys(fx).length) out.push({ type: 'effect_added', targetId: t.id, effect: { id: `leg:${b.id}:${a.id}:${t.id}`, name: a.tr, sourceId: b.id, until, ...fx } as ActiveEffect });
-    if (m200 && a.dagit) out.push(...buyuleriDagit(applyEvents(s, out), t.id));
+    if (m201 && a.dagit) out.push(...buyuleriDagit(applyEvents(s, out), t.id));
     if (a.exhaustion) out.push({ type: 'exhaustion_changed', targetId: t.id, level: Math.min(6, (t.exhaustion ?? 0) + a.exhaustion), reason: a.tr });
     if (a.push && t.pos && b.pos) out.push(...pushAway(applyEvents(s, out), b, t, Math.floor(ftToHex(a.push, s)), rng));
     // GECE-KATALOG-KALAN (110; yalnız `data/katalog-gucler.json` `s110` efsanevi eklemesi): başarısızda bossa doğru çekme ve
@@ -528,7 +528,7 @@ export function legendarySave(s: BattleState, b: Combatant, a: LegendaryAction, 
       for (const w of heldWeapons(st.combatants[t.id] as Combatant)) { const evs = dropEvents(st, st.combatants[t.id] as Combatant, w, `${a.tr}: silahı düştü`, true); out.push(...evs); st = applyEvents(st, evs); }
     }
   }
-  if (m200 && a.moveAfterFt) out.push(...ardindanUc(applyEvents(s, out), b.id, a.moveAfterFt, foes, rng));
+  if (m201 && a.moveAfterFt) out.push(...ardindanUc(applyEvents(s, out), b.id, a.moveAfterFt, foes, rng));
   if (a.moveAfter === 'full') out.push(...pounceMove({ ...applyEvents(s, out), combatants: { ...applyEvents(s, out).combatants, [b.id]: { ...b, movementUsed: -speedHexes(b, s) } } }, b, foes, rng));
   return out;
 }

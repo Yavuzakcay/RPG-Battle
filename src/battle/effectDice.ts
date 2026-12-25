@@ -18,7 +18,7 @@ function diceOn(c: Combatant | undefined, on: 'attack' | 'save' | 'check', skill
     .filter((e) => e.dice?.on.includes(on) && (on !== 'check' || !e.dice.skill || e.dice.skill === skill)
       // Görev BOSS-ESYA-KANCA (113): yeteneğe bağlı zar (Kâbus Sisi WIS) yalnız o yeteneğin kurtarmasında.
       && (!e.dice.ability || e.dice.ability === ability)
-      // Görev METIN-DUZELT PR B (200+): eşya zarı adı yazan büyününkiyle birikmez (Kutsanmış Şifa Yüzüğü ↔ Bless, Lanet Yağı ↔ Bane).
+      // Görev METIN-DUZELT PR B (201+): eşya zarı adı yazan büyününkiyle birikmez (Kutsanmış Şifa Yüzüğü ↔ Bless, Lanet Yağı ↔ Bane).
       && !(e.dice.birikmez && c?.effects?.some((x) => x !== e && x.name === e.dice?.birikmez && x.dice?.on.includes(on))))
     .map((e) => ({ label: e.name, die: e.dice?.die ?? '1d4', sign: e.dice?.sign ?? 1, effectId: e.id, holderId: c?.id ?? '',
       ...(e.dice?.single ? { single: true } : {}) }));
@@ -54,7 +54,7 @@ function secondChances(c: Combatant | undefined, on: 'attack' | 'save' | 'check'
   // Kuyruk 19 (srdK19): Burst of Ingenuity (Sphinx of Wonder): kendisi ya da 30 ft'teki dostunun başarısız save/kontrolüne +2,
   // yalnızca başarıya çevirecekse; sfenksin tepkisi ve 2/Day havuzu harcanır (`burstBy`: reducer `syncAuras` yazar).
   // Kuyruk K54b: Omuz Ver (Birlik Manastırı): Bağlı dostun başarısız kurtulmasına tepkiyle +WIS, yalnız başarıya çevirecekse.
-  // Görev METIN-DUZELT (199+, `hepsi`): saldırı ıskasına (doğal 1 hariç) ve kontrole de; destek verene sorulur (tetik `boon`, öneri: ver).
+  // Görev METIN-DUZELT (200+, `hepsi`): saldırı ıskasına (doğal 1 hariç) ve kontrole de; destek verene sorulur (tetik `boon`, öneri: ver).
   if (c.shoulderBy && (on === 'save' || c.shoulderBy.hepsi)) k18.push({ label: 'Omuz Ver', die: `+${c.shoulderBy.bonus}`, sign: 1, reroll: 'plus', rerollBonus: c.shoulderBy.bonus, reaction: true, holderId: c.shoulderBy.id,
     ...(c.shoulderBy.hepsi ? { ask: true, askTrigger: 'boon' as const, dogal1Yok: on === 'attack' } : {}) });
   if (on !== 'attack' && c.burstBy) k18.push({ label: 'Burst of Ingenuity', die: '+2', sign: 1, reroll: 'plus', rerollBonus: 2, reaction: true, holderId: c.burstBy.id, pool: c.burstBy.pool });
@@ -181,7 +181,7 @@ export function checkNatural(c: Combatant, skill: string, natural: number): numb
 }
 
 /**
- * Görev METIN-DUZELT (199+): olayında zar eklerini (`bonusDice`) taşımayan kontrolde (stabilize, kilit, kapı, lav atlayışı) Omuz
+ * Görev METIN-DUZELT (200+): olayında zar eklerini (`bonusDice`) taşımayan kontrolde (stabilize, kilit, kapı, lav atlayışı) Omuz
  * Ver'in bedeli: destek verenin tepkisi (öbür kontrollerde ve zarlarda reducer `consumeSingles` harcar).
  */
 export const omuzTepkisi = (extra: RolledExtra[] | undefined): BattleEvent[] => (extra ?? []).filter((x) => x.reaction && x.holderId && x.label === 'Omuz Ver')

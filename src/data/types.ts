@@ -1132,7 +1132,7 @@ export interface Item {
     /** Görev MORA-CUBBE-VE-DENGE 3b (118+; `moraDengeSurum.ts`): büyü saldırısı ve büyü DC'si ayrı bonus (`spell` ikisine birden). */
     spellAttack?: number; spellDc?: number; /** Görev TE99 (99+): `weapon` bonusu yalnız cephaneli silaha (Ammunition, +N). */ ammoOnly?: boolean };
   /**
-   * Görev METIN-DUZELT PR B (200+): bağlı silahın kartında yazan kalan özellikleri: `kritik` bu silahla kritik eşiği (19: doğal 19–20),
+   * Görev METIN-DUZELT PR B (201+): bağlı silahın kartında yazan kalan özellikleri: `kritik` bu silahla kritik eşiği (19: doğal 19–20),
    * `yakinDezYok` 5 ft içindeki düşman menzilli saldırıya dezavantaj vermez, `ustalik` taban silahın ustalığının yerine, `bonus` saldırı ve hasar.
    */
   silahEk?: { kritik?: number; yakinDezYok?: true; ustalik?: string; bonus?: number };
@@ -1241,9 +1241,9 @@ export interface MonsterAttack {
   dostIyilestir?: DostIyilestir;
   /** NEFES-IKI-KIP eki 2 (Star Flame Breath): hasar hedefin direncini ve bağışıklığını (emme dahil) yok sayar; zayıflık işler. */
   direncYokSay?: true;
-  /** Görev METIN-DUZELT PR B (200+): alandaki dostlar (kendisi hariç) bu kadar geçici can kazanır, hasardan önce (Sigma: Rainbow Burst). */
+  /** Görev METIN-DUZELT PR B (201+): alandaki dostlar (kendisi hariç) bu kadar geçici can kazanır, hasardan önce (Sigma: Rainbow Burst). */
   dostGecici?: number;
-  /** Görev METIN-DUZELT PR B (200+): yalnız tuttuğu (Grappled) yaratığa yapılır; değer en büyük hedef boyu (Fling, Abyssal Swallow). */
+  /** Görev METIN-DUZELT PR B (201+): yalnız tuttuğu (Grappled) yaratığa yapılır; değer en büyük hedef boyu (Fling, Abyssal Swallow). */
   tuttugu?: CreatureSize;
   /** NEFES-IKI-KIP: hedefin herhangi bir hasar türüne zayıflığı ve kurtarma dezavantajı bu saldırıda işler. */
   herZayiflik?: true;

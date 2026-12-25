@@ -66,6 +66,7 @@ import './p9';
 import './p10';
 import './p11hooks';
 import './p198';
+import { elementSecEvents, kontrolSiniri, seciliElement } from './p199';
 import { isP12Feature, p12Execute, p12Problem } from './p12';
 import { alanKurtulmaRun, deathReturnExtras, ekKaynakOk } from './p113';
 import { binekMb7On } from '../binekSurum';
@@ -181,8 +182,10 @@ function targetsOf(state: BattleState, c: Ctx): Combatant[] | string {
       return cap(list);
     }
     case 'dusmanlar': case 'bitisikDusmanlar': {
-      const list = cap(foesOf(state, a).filter((x) => within(state, a, x, h === 'bitisikDusmanlar' ? 5 : yaricap)).sort((x, y) => near(state, a)(x) - near(state, a)(y)));
-      return list.length ? list : 'Menzilde düşman yok.';
+      // KUCUK-MOTOR 2 (199 verisi): `yaratikTurleri` süzgeci.
+      const turler = Array.isArray(p.yaratikTurleri) ? p.yaratikTurleri as string[] : null;
+      const list = cap(foesOf(state, a).filter((x) => (!turler || turler.includes((x.creatureType ?? '').toLowerCase())) && within(state, a, x, h === 'bitisikDusmanlar' ? 5 : yaricap)).sort((x, y) => near(state, a)(x) - near(state, a)(y)));
+      return list.length ? list : turler ? 'Menzilde bu güçten etkilenecek düşman yok.' : 'Menzilde düşman yok.';
     }
     // Görev YAKINDA-SIFIR (136+): olaydaki yaratık (taraf bakılmaz) ve vurulanın çevresindeki düşmanlar.
     case 'olaydaki': {
@@ -445,7 +448,9 @@ function runPrim(state: BattleState, c: Ctx): BattleEvent[] | string {
       }
       const body = passiveBody(p, a);
       // Görev YAKINDA-SIFIR (136+): bu hareket fırsat saldırısı tetiklemez (`firsatYok`).
-      return body ? [effect(a, { ...body, ...(p.firsatYok === true && yakindaOn(state) ? { noProvoke: true } : {}),
+      // KUCUK-MOTOR 2 (199 verisi): eylemsiz Disengage (Fıçı Dansı).
+      const bedava: BattleEvent[] = p.bedavaDisengage === true ? [{ type: 'disengaged', actorId: a.id }] : [];
+      return body ? [...bedava, effect(a, { ...body, ...(p.firsatYok === true && yakindaOn(state) ? { noProvoke: true } : {}),
         ...(typeof p.carpan === 'number' && yakindaOn(state) ? { speedMult: p.carpan } : {}), ...(p.ekEylem === true && yakindaOn(state) ? { extraAction: true } : {}) } as Partial<ActiveEffect>)] : [];
     }
     case 'ucus': {
@@ -669,6 +674,9 @@ function runPrim(state: BattleState, c: Ctx): BattleEvent[] | string {
       const turler = typeof p.turler === 'string' ? p.turler.split(',').map((x) => x.trim().toLowerCase()).filter(Boolean) : [];
       for (const t of ts) {
         if (turler.length && !turler.includes((t.creatureType ?? '').toLowerCase())) { if (c.manual) return 'Bu yaratık türü yönetilemez.'; continue; }
+        // KUCUK-MOTOR 2 (199 verisi): CR ve boss sınırı.
+        const sinir = kontrolSiniri(state, a, t, p);
+        if (sinir) { if (c.manual) return sinir; continue; }
         // P10 (sürüm 39+): Incapacitated hedefte kurtulma yok.
         const helpless = p.kurtulmasiz === true && p10On(state) && isIncapacitated(t.conditions);
         if (!helpless) {
@@ -676,6 +684,8 @@ function runPrim(state: BattleState, c: Ctx): BattleEvent[] | string {
           out.push(sv.ev);
           if (sv.success) continue;
         }
+        // KUCUK-MOTOR 2 (199 verisi): `tek`: yeni yönetilen tutunca önceki serbest kalır.
+        if (p.tek === true) for (const o of Object.values(state.combatants)) if (o.id !== t.id && o.effects?.some((e) => e.id === id)) out.push({ type: 'effect_ended', targetId: o.id, effectId: id, name, reason: 'expired' });
         const save = p.save as Record<string, unknown>;
         out.push(effect(t, { dominate: true, icon: '♛', ...(p.tekrarKurtulma ? { repeatSave: { ability: save.yetenek as Ability, dc: dcOf(save, a) } } : tarafKilidiOn(state) ? { yonetimSave: { ability: save.yetenek as Ability, dc: dcOf(save, a) } } : {}) }));
       }
@@ -713,7 +723,19 @@ function runPrim(state: BattleState, c: Ctx): BattleEvent[] | string {
     }
     // P7: kaynak geri kazanma (üst sınır: verilen ya da savaş başındaki değer).
     // Görev BOSS-ESYA-KANCA (113): alan kurtulması (`paket/p113.ts`).
-    case 'alanKurtulma': return alanKurtulmaRun(state, a, p, name, `${id}:${state.round}`, rng, c.to, c.targetId);
+    // KUCUK-MOTOR 2 (199 verisi): `elementler`: hasar türü bu tur seçilmişse o, değilse şimdi seçilir.
+    case 'alanKurtulma': {
+      const turler = p.elementler as string[] | undefined;
+      if (!turler?.length) return alanKurtulmaRun(state, a, p, name, `${id}:${state.round}`, rng, c.to, c.targetId);
+      const once = seciliElement(a);
+      const sec = once ? [] : elementSecEvents(state, a, turler, c.feat.ad, rng);
+      const s1 = sec.length ? applyEvents(state, sec) : state;
+      const me = s1.combatants[a.id] as Combatant;
+      const tur = seciliElement(me) ?? turler[0];
+      const r = alanKurtulmaRun(s1, me, { ...p, hasarlar: ((p.hasarlar as Array<Record<string, unknown>> | undefined) ?? []).map((h) => ({ ...h, hasarTuru: tur })) }, name, `${id}:${state.round}`, rng, c.to, c.targetId);
+      return typeof r === 'string' ? r : [...sec, ...r];
+    }
+    case 'elementSec': return elementSecEvents(state, a, p.elementler as string[], c.feat.ad, rng);
     // YAKINDA-SIFIR Tur 5 (136): anında ölüm (Vorpal Sword, Nine Lives Stealer, Talisman of Pure Good).
     case 'aniOlum': {
       if (!yakindaOn(state)) return [];
@@ -1196,7 +1218,7 @@ registerAfterAttack((state, attackerId, targetId, info, rng) => {
     if (!g.paket || g.side !== target.side || !canReact(g) || g.hp <= 0) continue;
     const self = g.id === target.id;
     for (const feat of g.paket.ozellikler) for (const [i, p] of feat.ilkeller.entries()) {
-      if (p.tur !== 'tepki' || (p.etki !== 'saldiriYap' && p.etki !== 'yansit')) continue;
+      if (p.tur !== 'tepki' || (p.etki !== 'saldiriYap' && p.etki !== 'yansit') || p.tepkisiz === true) continue;
       const olay = val<string>(p, 'olay');
       const okOlay = self ? (olay === 'banaIsabet' || (olay === 'hasarAldim' && info.melee)) : olay === 'dostaVuruldu';
       if (!okOlay || (info.dealt <= 0 && p.etki === 'yansit') || (olay === 'dostaVuruldu' && info.dealt <= 0)) continue;
@@ -1404,6 +1426,14 @@ registerAllyHit((state, hit, rng) => {
       if (!askReactionSafe(rng, g, hit, opt)) continue;
       const k = costOf(g, p);
       const events: BattleEvent[] = [reactionUsed(g, { ...opt, ...(k ? { resource: k.id } : {}) }, 'ally', hit.attacker.id)];
+      // KUCUK-MOTOR 2 (199 verisi): `zarEsik`: tepkiden sonra zar; tutmazsa saldırı sürer.
+      const esik = p.zarEsik as { zar: string; enAz: number } | undefined;
+      if (etki === 'iskalat' && esik) {
+        const zar = rollDice(formul(esik.zar, g), rollTag(rng, { kind: 'check', by: g.id })).total;
+        const tuttu = zar >= esik.enAz;
+        events.push({ type: 'map_note', text: tuttu ? `${name}: zar ${zar} (en az ${esik.enAz}), saldırı ıskaladı` : `${name}: zar ${zar} (en az ${esik.enAz}), saldırı sürüyor` });
+        return tuttu ? { name, events } : { name, events, damage: hit.damage };
+      }
       if (etki === 'acBonusu' || etki === 'iskalat') return { name, events };
       if (etki === 'yonlendir') {
         // Saldırı ıskalar; hasar asıl hedefin menzilindeki başka bir (tepki verenin düşmanı) yaratığa.

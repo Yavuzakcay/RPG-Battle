@@ -1,6 +1,6 @@
 /**
- * Görev METIN-DUZELT PR B (kural sürümü 200): bizim yaratıkların kartında yazıp savaşta olmayan güçleri
- * (`harita/belgeler/METIN-DENETIM-2.md` 3. bölüm). Her gücün 199'daki hâli de sınanır: eski savaş aynen.
+ * Görev METIN-DUZELT PR B (kural sürümü 201): bizim yaratıkların kartında yazıp savaşta olmayan güçleri
+ * (`harita/belgeler/METIN-DENETIM-2.md` 3. bölüm). Her gücün 200'daki hâli de sınanır: eski savaş aynen.
  */
 import { afterEach, describe, expect, it } from 'vitest';
 import kagitlar from '../../data/kagit-dusmanlar.json';
@@ -74,7 +74,7 @@ describe('çok saldırı: bakış ve saldırılar aynı turda', () => {
 });
 
 describe('hiç çalışmayan güçler', () => {
-  it('Kongark: Çekim 30 ft içindeki hedefi 15 ft çeker (199: yalnız Restrained)', () => {
+  it('Kongark: Çekim 30 ft içindeki hedefi 15 ft çeker (200: yalnız Restrained)', () => {
     const cek = (surum: number) => yetenek(yar('kongark', surum, {}, { place: { A: o(9, 5) } }), 'gravity-pull');
     expect(olay(cek(V), 'pushed').some((e) => e.targetId === 'A')).toBe(true);
     expect(cek(ONCE).hata).toBeTruthy();
@@ -232,7 +232,7 @@ describe('Cosmic Phoenix: Rebirth from Ashes', () => {
     r.yap({ type: 'cast_spell', actorId: 'B', spellName: 'Magic Missile', targetId: 'X-ember-egg' } as Command);
     expect([r.state.status, r.state.winner]).toEqual(['finished', 'party']);
   });
-  it('199: yumurta kalsa da savaş 0 HP\'de bitiyordu', () => {
+  it('200: yumurta kalsa da savaş 0 HP\'de bitiyordu', () => {
     expect(dusur(ONCE).state.status).toBe('finished');
   });
   it('Halo: turuna yanında başlayan düşmanın Mirror Image\'ı dağılır', () => {
@@ -243,7 +243,7 @@ describe('Cosmic Phoenix: Rebirth from Ashes', () => {
 
 describe('faz metni günlüğe de girer: eski savaş eski metnini görür', () => {
   type Kagit = { sheet: CharacterSheet };
-  it('Hex, Tarvok, Titan, Cosmic Phoenix: 199 eski metin, 200 yeni; savaşçıya `notEski` yazılmaz', () => {
+  it('Hex, Tarvok, Titan, Cosmic Phoenix: 200 eski metin, 201 yeni; savaşçıya `notEski` yazılmaz', () => {
     const kagit = (id: string, v: number) => { setDefaultRuleVersion(v); const { sheet } = (kagitlar as unknown as { kagitlar: Record<string, Kagit> }).kagitlar[id]!; return withBossProfil(combatantFromSheet(sheet, { id: 'X', ownerId: 'gm' }), sheet.bossProfili, v); };
     const canavar = (id: string, v: number) => { setDefaultRuleVersion(v); return combatantFromMonster(getMonster(id), { id: 'X', name: 'X' }); };
     for (const [ad, kur, eski, yeni] of [['hex', kagit, 'Kara Gölge Kanatları açılır', 'nekrotik'], ['tarvok', kagit, 'arena sütunları', 'ağırlaşır'], ['titan-of-nightmare', canavar, 'yalnız günlük', 'dört dokunaç'], ['kozmik-anka', canavar, 'geçici canla', 'Ember Egg']] as const) {

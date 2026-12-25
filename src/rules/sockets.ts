@@ -114,7 +114,7 @@ export function socketItemNames(s: SheetLike): string[] {
 
 /**
  * Görev METIN-DUZELT PR B: özel konağa (Hex'in Paladin Zırhı, Koruyucu Ejderha Mührü) kaynaşmış Seviye 3 taşların eşya adları. Boss
- * Savaş Sanatı taşın kendi güç verisinde (`paket`): savaşçıya buradan yüklenir (200+, `create.ts`), hakkı dinlenmede buradan dolar
+ * Savaş Sanatı taşın kendi güç verisinde (`paket`): savaşçıya buradan yüklenir (201+, `create.ts`), hakkı dinlenmede buradan dolar
  * (`itemCharges.ts`). Taşın bağışıklığı `socketParts`'tan; bu yüzden etkin eşya listesine (`socketItemNames`) girmez.
  */
 export function socketPowerNames(s: SheetLike): string[] {

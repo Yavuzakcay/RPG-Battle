@@ -1,6 +1,6 @@
 /**
- * Görev METIN-DUZELT PR A (kural sürümü 199): bizim 13 alt sınıfımızda kartta yazıp savaşta olmayan etkiler
- * (`harita/belgeler/METIN-DENETIM-2.md` 1. bölüm). Her gücün 198'deki hâli de sınanır: eski savaş aynen.
+ * Görev METIN-DUZELT PR A (kural sürümü 200): bizim 13 alt sınıfımızda kartta yazıp savaşta olmayan etkiler
+ * (`harita/belgeler/METIN-DENETIM-2.md` 1. bölüm). Her gücün 199'deki hâli de sınanır: eski savaş aynen.
  */
 import { describe, it, expect } from 'vitest';
 import { kitArena, o, mid, low, high } from './k54bKit';
@@ -61,7 +61,7 @@ describe('Yaşlı Bilge: Sabır', () => {
     expect(r.c('A').resources.imzaSabir).toBe(hak);
     expect(r.c('A').economy.reaction).toBe(false);
   });
-  it('198: eskisi gibi hak ve tepki harcanır, vuruş yok', () => {
+  it('199: eskisi gibi hak ve tepki harcanır, vuruş yok', () => {
     const r = bilge(ONCE);
     const hak = r.c('A').resources.imzaSabir ?? 0;
     const ev = iska(r);
@@ -124,7 +124,7 @@ describe('Birlik Manastırı: Barış Azizi', () => {
     expect(havuz(s)).toMatchObject({ hp: 24, held: true });
     for (const id of ['A', 'C', 'D']) expect(s.combatants[id]!.life).toBe('alive');
   });
-  it('198: sahibe gelen son vuruşta herkes ölür; dosta gelirse dost yerde kalır (eski kayıt aynen)', () => {
+  it('199: sahibe gelen son vuruşta herkes ölür; dosta gelirse dost yerde kalır (eski kayıt aynen)', () => {
     const r = kur(ONCE);
     const s = applyEvents(r.state, [son('A')]);
     expect(havuz(s).hp).toBe(0);
@@ -155,7 +155,7 @@ describe('İmparator: Yüce Taht ve Buyruk', () => {
     expect(r.c('A').tempHp).toBe(30);
     expect(r.c('A').effects?.some((x) => x.name === 'Yüce Taht' && x.resist?.includes('fire'))).toBe(true);
   });
-  it('198: direnç bir tur', () => {
+  it('199: direnç bir tur', () => {
     const r = taht(ONCE);
     expect(r.c('A').effects?.find((x) => x.name === 'Yüce Taht' && x.resist?.length)?.until).toBe(r.state.round + 1);
   });
@@ -171,7 +171,7 @@ describe('İmparator: Yüce Taht ve Buyruk', () => {
     const y = buyruk(V, o(5, 3));
     expect(y.do(y.use('decree', 'C')).some((e) => e.type === 'attack_resolved' && e.actorId === 'C')).toBe(true);
   });
-  it('198: erişimde düşman yokken hak harcanır, vuruş gelmez', () => {
+  it('199: erişimde düşman yokken hak harcanır, vuruş gelmez', () => {
     const r = buyruk(ONCE, o(2, 3));
     const ev = r.do(r.use('decree', 'C'));
     expect(ev.some((e) => e.type === 'attack_resolved')).toBe(false);
@@ -209,7 +209,7 @@ describe('Hızır Yemini: Yetişen Yol ve Yetişen Mucize', () => {
     expect(s.combatants.C).toMatchObject({ hp: 1, life: 'alive' });
     expect(s.combatants.C!.conditions).not.toContain('Unconscious');
   });
-  it('198: yalnız saldırıda; büyüyle düşene yetişmez', () => {
+  it('199: yalnız saldırıda; büyüyle düşene yetişmez', () => {
     expect(buyuyleDus(H(ONCE, 15), 'dying').evs).toEqual([]);
   });
   it('gerçek saldırıda bir kez sorulur: istenmezse komut sonunda yeniden sorulmaz; Game Master HP ayarında sorulmaz', () => {
@@ -275,7 +275,7 @@ describe('Birlik Manastırı: Omuz Ver ve Ortak Şifa', () => {
     expect(r.c('A').economy.reaction).toBe(true);
     expect(replay(r.events).combatants.A?.economy.reaction).toBe(true);
   });
-  it('198: yalnız kurtulmada; saldırı ıskası ve kontrol desteksiz', () => {
+  it('199: yalnız kurtulmada; saldırı ıskası ve kontrol desteksiz', () => {
     const r = kur(ONCE);
     expect(r.c('C').shoulderBy).toBeDefined();
     expect(vur(r, 1).hit).toBe(false);
@@ -363,7 +363,7 @@ describe('Dunganga: Sepet; Astrolog: Yıldız Falı', () => {
     expect(r.gm({ type: 'search', actorId: 'B' }, iki()).find((e) => e.type === 'searched')).toMatchObject({ natural: 3 });
     expect(r.c('B').effects?.some((e) => e.name === 'Uğursuz')).toBe(false);
   });
-  it('198: kontrolü etkilemez ve etki durur', () => {
+  it('199: kontrolü etkilemez ve etki durur', () => {
     const r = fal(ONCE, 'luck-2', 'C');
     sira(r, 'C');
     expect(r.do({ type: 'search', actorId: 'C' }, iki()).find((e) => e.type === 'searched')).toMatchObject({ natural: 3 });
@@ -387,7 +387,7 @@ describe('Karadul: Ağ Duyusu', () => {
     expect(bilir(r)).toBe(false);
     expect(kur(V, 9).c('A').senses?.tremorsense ?? 0).toBe(0);
   });
-  it('198: titreşim algısı yok', () => {
+  it('199: titreşim algısı yok', () => {
     const r = kur(ONCE);
     expect(r.c('A').senses?.tremorsense ?? 0).toBe(0);
     expect(bilir(r)).toBe(false);

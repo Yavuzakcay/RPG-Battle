@@ -540,6 +540,8 @@ export interface ActiveEffect {
   hitDie?: string;
   /** Görev B1: `hitDie`'ın hasar türü (True Strike: Radiant); verilmezse silahın türü. */
   hitType?: string;
+  /** KUCUK-MOTOR 2 (199+): bu tur silahsız ve Monk silahı vuruşlarının hasar türü (paket `elementSec`; `features.ts`). */
+  pkElement?: string;
   /** Görev BARD: Bardic Inspiration zarı (başarısız D20 Testinde atılır, atılınca etki biter). */
   inspire?: string;
   /** Kuyruk P11 (paket `ilham.iade`): zar başarıyı getirmezse kalır (`target`) ya da Bard'a döner (`source`). */
@@ -878,9 +880,9 @@ export interface CombatantAttack {
   dostIyilestir?: import('../data/types').DostIyilestir;
   /** NEFES-IKI-KIP eki 2 (Star Flame Breath): hasar hedefin direncini ve bağışıklığını (emme dahil) yok sayar; zayıflık işler. */
   direncYokSay?: true;
-  /** Görev METIN-DUZELT PR B (200+): alandaki dostlar (kendisi hariç) bu kadar geçici can kazanır, hasardan önce. */
+  /** Görev METIN-DUZELT PR B (201+): alandaki dostlar (kendisi hariç) bu kadar geçici can kazanır, hasardan önce. */
   dostGecici?: number;
-  /** Görev METIN-DUZELT PR B (200+): yalnız tuttuğu yaratığa yapılır; değer en büyük hedef boyu. */
+  /** Görev METIN-DUZELT PR B (201+): yalnız tuttuğu yaratığa yapılır; değer en büyük hedef boyu. */
   tuttugu?: import('../data/types').CreatureSize;
   /** NEFES-IKI-KIP: hedefin herhangi bir hasar türüne zayıflığı ve kurtarma dezavantajı bu saldırıda işler. */
   herZayiflik?: true;
@@ -1004,6 +1006,8 @@ export interface Combatant {
   auraAc?: number;
   /** Görev GEM-TAM Faz 1 (132+, `syncAuras`): pasif aura ışınlanmayı engeller (Gamma Attribute 20: 60 ft içindeki düşmanlar). */
   auraNoTeleport?: true;
+  /** KUCUK-MOTOR 2 (199+): pasif aura hızını 0 yaptı (`auraCore.ts` `speedZero`; Korku Aurası). */
+  auraHizSifir?: true;
   /** Görev KATALOG-GUC-TAM (109): pasif aura iyileşme çarpanı (`auraCore` `healMult`). */
   auraHealMult?: number;
   auraDeathDis?: true;
@@ -1017,7 +1021,7 @@ export interface Combatant {
   /** Kuyruk K54b: Mevzi İşareti altıgeninde kurtulma bonusu (reducer sonu `syncAuras`). */
   wardSave?: number;
   /** Kuyruk K54b: Omuz Ver: başarısız kurtulmaya bonus verebilecek bağlı dost (reducer sonu `syncAuras`). */
-  /** `hepsi` (METIN-DUZELT, 199+): saldırı ıskasında ve kontrolde de; tepki verilmeden önce destek verene sorulur. */
+  /** `hepsi` (METIN-DUZELT, 200+): saldırı ıskasında ve kontrolde de; tepki verilmeden önce destek verene sorulur. */
   shoulderBy?: { id: string; bonus: number; hepsi?: true };
   /** Kuyruk K54c (Geride Kalan): Moral/Yıpranmanın normal üst sınırı (Yaralı Kalp tavanı üçte bir; eksik puan bundan). */
   yipranmaNormal?: number;
@@ -2043,7 +2047,7 @@ export interface AttackOption {
   hitExtra?: { label: string; expr: string; type: string };
   /** Görev KANCA-122 (122+; paket `ekSaldiri.silah.yakinDezavantajYok`): yanında düşman varken menzilli saldırı dezavantajsız. */
   noAdjacentDis?: boolean;
-  /** Görev METIN-DUZELT PR B (200+): bu silahla kritik eşiği (19: doğal 19–20). */
+  /** Görev METIN-DUZELT PR B (201+): bu silahla kritik eşiği (19: doğal 19–20). */
   critOn?: number;
   /** Görev MAHSER-YOL-A PR2: güçlendirmelerle toplam isabet bonusunun tavanı (Kar Yemini 17). */
   isabetTavan?: number;
@@ -2251,7 +2255,7 @@ export type Command =
       free?: boolean;
       /** Hazırla (Ready, sürüm 90): tutulan büyünün salınması (iç komut; slot hazırlarken harcandı, sıra dışı). Dışarıdan gönderilemez. */
       fromReady?: boolean;
-      /** Görev METIN-DUZELT PR B (200+, iç komut): Spell-Reflecting Crystal Shell'den geri seken büyü (atıcı kendi hedefi olur; dışarıdan reddedilir). */
+      /** Görev METIN-DUZELT PR B (201+, iç komut): Spell-Reflecting Crystal Shell'den geri seken büyü (atıcı kendi hedefi olur; dışarıdan reddedilir). */
       sekti?: true;
       /** K11: Transmuted Spell'in hedef türü. */
       transmute?: string;

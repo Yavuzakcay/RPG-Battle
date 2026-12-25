@@ -126,12 +126,12 @@ export function negateHit(state: BattleState, ctx: HitContext): { events: Battle
   return { events: [{ type: 'trait_turn', actorId: ctx.target.id, trait: mark, key }, { type: 'map_note', text: `${ctx.target.name}: Out-of-Time Storm (${ctx.label} iptal).` }], name: 'Out-of-Time Storm' };
 }
 
-/** Görev METIN-DUZELT PR B (200+): geri seken büyünün komut ekleri: atıcı kendi hedefi, seçtiği seçenek (Command sözü, körlük…) aynen. */
+/** Görev METIN-DUZELT PR B (201+): geri seken büyünün komut ekleri: atıcı kendi hedefi, seçtiği seçenek (Command sözü, körlük…) aynen. */
 const sekmeEki = (cmd: Command | undefined): { crossSide: true; sekti: true; choice?: string } =>
   ({ crossSide: true, sekti: true, ...(cmd?.type === 'cast_spell' && cmd.choice ? { choice: cmd.choice } : {}) });
 
 /**
- * Görev METIN-DUZELT PR B (200+): kurtarmalı büyüler `spell_cast` yazmaz (yalnız `save_resolved`), bu yüzden eskiden sekmiyordu:
+ * Görev METIN-DUZELT PR B (201+): kurtarmalı büyüler `spell_cast` yazmaz (yalnız `save_resolved`), bu yüzden eskiden sekmiyordu:
  * hedef olarak seçilen (`targetId`/`targetIds`) `reflectSpell` sahibi ilk kurtarmayı geçtiyse aynı büyü atıcıya, slotsuz.
  */
 function reflectSaveEvents(before: BattleState, next: BattleState, events: BattleEvent[], cmd: Command, rng: Rng): BattleEvent[] {

@@ -44,11 +44,11 @@ export function gemBreathEvents(state: BattleState, actor: Combatant, target: Co
   const out: BattleEvent[] = [];
   out.push(...a2Events(state, actor, target, attackName, rng, mid, spec));
   if (rider?.prone && !target.conditions.includes('Prone')) out.push({ type: 'condition_changed', targetId: target.id, condition: 'Prone', present: true, reason: label, sourceId: actor.id });
-  // Görev METIN-DUZELT PR B (200+): Rainbow Burst görünmez ya da gizlenmiş hedefin yerini açığa çıkarır.
+  // Görev METIN-DUZELT PR B (201+): Rainbow Burst görünmez ya da gizlenmiş hedefin yerini açığa çıkarır.
   if (sig.acigaCikar && metinDuzelt2On(state)) {
     if (target.hidden) out.push({ type: 'revealed', actorId: target.id, reason: sig.ad });
     if (target.conditions.includes('Invisible')) out.push({ type: 'effect_added', targetId: target.id,
-      effect: { id: `gem200:acik:${actor.id}`, name: label, sourceId: actor.id, until: state.round + k, revealed: true, icon: '🌈' } });
+      effect: { id: `gem201:acik:${actor.id}`, name: label, sourceId: actor.id, until: state.round + k, revealed: true, icon: '🌈' } });
   }
   if (sig.etki) {
     const { name, ...rest } = sig.etki;

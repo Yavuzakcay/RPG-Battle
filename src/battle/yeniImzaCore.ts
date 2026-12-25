@@ -45,7 +45,7 @@ export interface YeniOzel {
   mekan?: { kapiKilit: boolean };
   /** Spell Eater: `radiusFt` içinde karşı taraf büyü yapınca geçici can (büyü seviyesi × `can`, cantrip 1 sayılır) ve sonraki saldırısı avantajlı. */
   buyuYiyen?: { radiusFt: number; can: number };
-  /** Quarry Mark (Horned Huntsman; Görev METIN-DUZELT PR B, 200+): konsantrasyonla sürdürdüğü işaret büyüsünün hedefine isabette ek zar. */
+  /** Quarry Mark (Horned Huntsman; Görev METIN-DUZELT PR B, 201+): konsantrasyonla sürdürdüğü işaret büyüsünün hedefine isabette ek zar. */
   isaretZari?: string;
   /** Lightless: karanlık altıgende Blindsight/Truesight menzili dışından hedef alınamaz; tur başında `sondurFt` içindeki ışıkları söndürür. */
   isiksiz?: { sondurFt: number };

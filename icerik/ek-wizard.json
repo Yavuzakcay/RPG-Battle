@@ -973,15 +973,20 @@
             "en": "Cover Melody"
           },
           "description": {
-            "tr": "Hasar alınca yuva yakıp (Yuva Seviyesi x 5) kadar hasarı tamamen silersin.",
-            "en": "When you take damage, you expend a slot to completely negate up to (slot level x 5) damage."
+            "tr": "Hasar alınca Tepkiyle bir büyü yuvası yakıp (Yuva Seviyesi x 5) kadar hasarı tamamen silersin.",
+            "en": "When you take damage, as a Reaction you expend a spell slot to completely negate up to (slot level x 5) damage."
           },
           "status": "calisir",
           "ilkeller": [
             {
               "tur": "tepki",
               "olay": "banaIsabet",
-              "etki": "iskalat"
+              "etki": "iskalat",
+              "s199": {
+                "olay": "hasarAlinca",
+                "etki": "yuvaKalkani",
+                "yuvaBasina": 5
+              }
             }
           ]
         },
