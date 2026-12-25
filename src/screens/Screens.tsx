@@ -74,7 +74,7 @@ function resumeLine(sum: SaveSummary | null, mapName: string | undefined, lang: 
   const H = t().home;
   const when = sum.savedAt ? new Date(sum.savedAt).toLocaleString(lang === 'tr' ? 'tr-TR' : 'en-GB', { dateStyle: 'short', timeStyle: 'short' }) : '';
   const phase = /gece|night/i.test(sum.variantId ?? '') ? H.night : H.day;
-  return [mapName ?? sum.mapId ?? '', phase, H.round(sum.round), when].filter(Boolean).join(' · ');
+  return [(sum.mapId ? t().gm.mapInfo[sum.mapId]?.name : undefined) ?? mapName ?? sum.mapId ?? '', phase, H.round(sum.round), when].filter(Boolean).join(' · ');
 }
 
 /** KAYIT-41: açılamayan kayıt (giriş ekranı uyarısı); `oynatma`: sürüm uygun ama olaylar oynatılamadı (yükleme hatası). */

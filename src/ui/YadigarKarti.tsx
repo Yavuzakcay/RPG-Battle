@@ -2,8 +2,8 @@
  * Görev YADIGAR-IKON (yalnız görünüm ve bilgi): alt sınıfın yadigârı, varsa ikinci eşyaları ve (Dungeondex'te) Wizard asası.
  * `kompakt`: oluşturucunun alt sınıf kartı (96 px ikon, asa yok). Etki anlatılmaz; bilgi notu etkinin Serüven'de açılacağını söyler.
  */
-import { getLang, t } from '../i18n';
-import { yadigarKucuk, yadigarOf } from './yadigar';
+import { t } from '../i18n';
+import { yadigarKucuk, yadigarMetni, yadigarOf } from './yadigar';
 import './yadigar.css';
 
 const BASE = import.meta.env.BASE_URL;
@@ -13,12 +13,12 @@ export function YadigarKarti(props: { classId: string; subclassId: string | unde
   if (!k) return null;
   const L = t().dex.yadigar;
   const px = props.kompakt ? 64 : 96;
-  const satir = (o: { ikon: string; ad: string; metin: string }) => (
+  const satir = (k0: { ikon: string; ad: string; metin: string }) => { const o = yadigarMetni(k0); return (
     <li key={o.ikon} className="yadigar-satir">
       <img src={`${BASE}${props.kompakt ? yadigarKucuk(o.ikon) : o.ikon}`} alt="" width={px} height={px} loading="lazy" decoding="async" draggable={false} />
       <div><b>{o.ad}</b><p>{o.metin}</p></div>
     </li>
-  );
+  ); };
   const asa = props.kompakt ? undefined : k.asa;
   return (
     <section className={props.kompakt ? 'yadigar yadigar-kompakt info-card' : 'yadigar dex-sec'} data-testid="yadigar">
@@ -28,7 +28,7 @@ export function YadigarKarti(props: { classId: string; subclassId: string | unde
         {(k.ek ?? []).map(satir)}
         {asa && satir({ ...asa, metin: L.staff })}
       </ul>
-      <p className="mute yadigar-not">{L.note}{getLang() === 'en' ? ` ${t().common.descTrOnly}` : ''}</p>
+      <p className="mute yadigar-not">{L.note}</p>
     </section>
   );
 }

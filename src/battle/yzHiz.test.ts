@@ -66,6 +66,10 @@ describe('kısayollu karar = kısayolsuz karar', () => {
     const g = karsilastir(basla({ canavar: ['young-red-dragon', 'mage'] }, 'buyucu', 9, 3, 'orman'), 5, 45, () => true);
     expect(new Set(g).size).toBeGreaterThan(3);
   }, 120_000);
+  it('gizlenen ve arayan taraflar (YZ-GIZLI): Rogue ve goblinler', () => {
+    const g = karsilastir(basla({ canavar: ['goblin-boss', 'goblin-warrior', 'goblin-warrior', 'goblin-minion', 'goblin-minion'] }, 'rogue', 3, 5, 'orman'), 7, 60, () => true);
+    expect(g).toContain('hide');
+  }, 120_000);
 });
 
 /**

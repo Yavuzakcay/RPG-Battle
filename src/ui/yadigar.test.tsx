@@ -9,6 +9,7 @@ import sayfalar from '../../data/yadigar-ikon-sayfalar.json';
 import imza from '../../data/imza.json';
 import karadul from '../../data/karadul.json';
 import { getLang, setLang, t } from '../i18n';
+import { yadigarEn } from './motorEn';
 import { YadigarKarti } from './YadigarKarti';
 import { yadigarKucuk, yadigarOf, type YadigarKaydi } from './yadigar';
 
@@ -60,6 +61,13 @@ describe('Alt sınıf yadigârları', () => {
     expect(renderToStaticMarkup(<YadigarKarti classId="wizard" subclassId="yok" />)).toBe('');
     const once = getLang();
     await setLang('en');
-    try { expect(renderToStaticMarkup(<YadigarKarti classId="wizard" subclassId="evoker" />)).toContain(t().common.descTrOnly); } finally { await setLang(once); }
+    try {
+      const en = renderToStaticMarkup(<YadigarKarti classId="wizard" subclassId="evoker" />);
+      expect(en).toContain('Burnt Scroll'); expect(en).toContain('Staff of Torment'); expect(en).not.toContain(t().common.descTrOnly);
+      // KUCUK-ARTIK-2: her eşyanın İngilizce adı ve (varsa) metni var, fazla kayıt yok.
+      const ikonlar = KAYIT.flatMap((x) => [...esyalar(x.k), ...(x.k.asa ? [{ ...x.k.asa, metin: '' }] : [])]);
+      expect(Object.keys(yadigarEn()).sort()).toEqual(ikonlar.map((o) => o.ikon).sort());
+      for (const o of ikonlar) { const e = yadigarEn()[o.ikon]; expect(!!e?.ad && !!e.metin === !!o.metin, o.ikon).toBe(true); expect(`${e?.ad}${e?.metin ?? ''}`.replace(/Hızır/g, '')).not.toMatch(/[çğışÇĞİŞ]/); }
+    } finally { await setLang(once); }
   });
 });

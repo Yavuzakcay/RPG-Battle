@@ -2,6 +2,7 @@
 import { readErrors } from '../ui/errorLog';
 import { maps, variantLabel } from '../map/maps';
 import { getLang, t } from '../i18n';
+import { haritaAdi } from '../ui/haritaAdi';
 import gorev from '../../harita/belgeler/GOREV.md?raw';
 
 /** GOREV.md'deki adımlar ve durumları: satırda "(tamam)" yazanlar tamam. */
@@ -59,7 +60,7 @@ export function StatusScreen(props: { onBack: () => void }) {
         <section className="panel">
           <h2>{t().status.maps(maps.length)}</h2>
           <ul className="status-list">
-            {maps.map((m) => <li key={m.id}><b>{m.name}</b> {m.variants.map((v) => variantLabel(v, getLang())).join(', ')}</li>)}
+            {maps.map((m) => <li key={m.id}><b>{haritaAdi(m)}</b> {m.variants.map((v) => variantLabel(v, getLang())).join(', ')}</li>)}
           </ul>
         </section>
       </main>

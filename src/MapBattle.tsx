@@ -89,7 +89,7 @@ import type { UzakKomut } from './room/host';
 import type { ReactionAnswer, ReactionRequest } from './rules/reactionChoice';
 import { isRecording } from './rules/manualDice';
 import { getLang, t, useLang } from './i18n';
-import { completeReason, defenseReason, reasonOr, reasonText } from './ui/reasons';
+import { completeReason, defenseReason, gorunenDurum, motorText, reasonOr, reasonText } from './ui/reasons';
 import { fazlarOf } from './battle/bossFazlar';
 /** Motor gerekçesi seçili dile (null kalır). */
 /** SD9: haritanın bölgesi (zar teması ve açılma); bulunamazsa yok. */
@@ -448,7 +448,7 @@ function Drawer(props: { c: Combatant; state: BattleState; onClose: () => void; 
         </div>
       )}
       {c.load && <p className="carry-badge error">⚖ {t().carry.level[c.load]}</p>}
-      {!c.civilian && <p>{D.reactions(!c.economy.reaction, ['Opportunity Attack', ...(c.reactions ?? []).map((r) => r.name)].join(', '))}</p>}
+      {!c.civilian && <p>{D.reactions(!c.economy.reaction, ['Opportunity Attack', ...(c.reactions ?? []).map((r) => motorText(r.name))].join(', '))}</p>}
       {c.hidden && <p>{D.hidden(c.hidden.dc)}</p>}
       {/* Kuyruk K58 G5: Game Master yapay zekâ rolünü atar (yoksa veriden türetilir). */}
       {props.onAiRole && !c.civilian && c.life !== 'dead' && (
@@ -485,7 +485,7 @@ function Drawer(props: { c: Combatant; state: BattleState; onClose: () => void; 
         {' '}{D.stealth(mod(skillBonus(c, 'stealth')), c.stealthDisadvantage, mod(skillBonus(c, 'perception')))}</p>
       <p>{D.saves}: {(['str', 'dex', 'con', 'int', 'wis', 'cha'] as const).map((a) => `${a.toUpperCase()} ${mod(c.saves[a])}`).join(' · ')}</p>
       {c.weaponOptions.length > 0 && (
-        <ul>{c.weaponOptions.map((o) => <li key={o.label}>{D.weapon(o.label, mod(o.attackBonus), o.damage, o.damageType ?? '', o.range ? D.range(o.range[0], o.range[1]) : D.reach(o.reachFt ?? 5))}</li>)}</ul>
+        <ul>{c.weaponOptions.map((o) => <li key={o.label}>{D.weapon(motorText(o.label), mod(o.attackBonus), o.damage, o.damageType ?? '', o.range ? D.range(o.range[0], o.range[1]) : D.reach(o.reachFt ?? 5))}</li>)}</ul>
       )}
       {c.attacks.length > 0 && (
         <ul>{c.attacks.map((a, i) => <li key={i}>{attackLabel(a)}: {a.save ? `DC ${a.save.dc} ${a.save.ability.toUpperCase()}` : mod(a.bonus)} · {a.text}{a.repeat > 1 ? ` ×${a.repeat}` : ''}</li>)}</ul>
@@ -501,7 +501,7 @@ function Drawer(props: { c: Combatant; state: BattleState; onClose: () => void; 
       {c.concentration && <p>{D.concentration(c.concentration.spell)}</p>}
       {(plain(usableResources(c)).length > 0 || c.sneakAttackDice > 0) && (
         <p>{D.features([
-          ...plain(usableResources(c)).map(([id, n]) => `${resourceLabel(id, resourceDef(id)?.name)}${usesShown(n) === null ? '' : ` ${n}`}`),
+          ...plain(usableResources(c)).map(([id, n]) => `${motorText(resourceLabel(id, resourceDef(id)?.name))}${usesShown(n) === null ? '' : ` ${n}`}`),
           c.sneakAttackDice > 0 ? `Sneak Attack ${c.sneakAttackDice}d6` : '',
         ].filter(Boolean).join(' · '))}</p>
       )}
@@ -620,7 +620,7 @@ function SlotPicker(props: { actor: Combatant; spell: Spell; value: number | nul
       )}
       {freeId && (
         <button role="radio" aria-checked={current === FREE_SLOT} className={current === FREE_SLOT ? 'on' : 'ghost'} title={B.freeCastInfo}
-          onClick={() => props.onChange(current === FREE_SLOT ? null : FREE_SLOT)}>{B.freeCast(resourceDef(freeId)?.name ?? freeId, usesShown(resourceLeft(props.actor, freeId)))}</button>
+          onClick={() => props.onChange(current === FREE_SLOT ? null : FREE_SLOT)}>{B.freeCast(motorText(resourceDef(freeId)?.name ?? freeId), usesShown(resourceLeft(props.actor, freeId)))}</button>
       )}
       {props.state && (
         <Suspense fallback={null}>
@@ -1046,7 +1046,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
   const longPressed = useRef(false);
   const seenLines = useRef(session.lines.length);
 
-  const state = session.state;
+  const state = gorunenDurum(session.state);
   // Görev D: dikey çekmece. Karar bekleyen balon/soru (DOM'dan) açar, hedeflemede kapanır; elle seçim aynı bağlamda geçerli.
   const [ptTop, setPtTop] = useState<HTMLDivElement | null>(null);
   const [ptBar, setPtBar] = useState<HTMLDivElement | null>(null);
@@ -1280,7 +1280,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
     const fresh = session.lines.slice(seenLines.current).slice(-2);
     seenLines.current = session.lines.length;
     const items = fresh.map((text) => ({ id: Math.random(), text }));
-    if (session.error) items.push({ id: Math.random(), text: session.error, error: true } as { id: number; text: string; error?: boolean });
+    if (session.error) items.push({ id: Math.random(), text: reasonText(session.error, getLang()), error: true } as { id: number; text: string; error?: boolean });
     if (items.length === 0) return;
     setToasts((t) => [...t, ...items].slice(-3));
     const timer = window.setTimeout(() => setToasts((t) => t.filter((x) => !items.includes(x))), TOAST_MS);
@@ -2332,12 +2332,12 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
     ...(actor.traits?.includes('nature-magician') && globalRule(state, 'featuresK19') ? [1, 2, 3, 4].map((n) => ({ key: `magician-${n}`, label: N.natureMagician(n, Math.min(9, 2 * n)),
       reason: why({ type: 'wild_resurgence', actorId, mode: 'magician', uses: n }) ?? undefined, act: () => run({ type: 'wild_resurgence', actorId, mode: 'magician', uses: n }) })) : []),
     ...(actor.features ?? []).filter((f) => f.effect.kind !== 'wildShape').flatMap((f) => sparkItems(f, (f.effect.kind === 'healPool' || f.effect.kind === 'divineSpark' || f.effect.kind === 'inspire' || f.effect.kind === 'leash' || f.effect.kind === 'celestialHeal' || f.effect.kind === 'karadulGaze' || featTargeted(f)
-      ? { key: f.key, label: N.featureName[f.key] ?? f.name,
+      ? { key: f.key, label: N.featureName[f.key] ?? motorText(f.name),
         // Kuyruk K50: hedefli imza eylemi hedef seçilene dek yalnız kaynak denetlenir.
         // Kuyruk P11: paket `ilham.kaynaksiz` kaynak bitince de ilham verir.
         reason: (f.resource && resourceLeft(actor, f.resource) <= 0 && !(f.effect.kind === 'inspire' && (ilhamOf(state, actor)?.kaynaksiz || inspirePayable(state, actor, f))) ? Y.poolEmpty : undefined) ?? (featTargeted(f) ? undefined : why({ type: 'use_feature', actorId, feature: f.key })) ?? undefined,
         act: () => { reset(); setFeatureKey(f.key); setMode('feature'); setMenuOpen(false); } }
-      : { key: f.key, label: N.featureName[f.key] ?? f.name,
+      : { key: f.key, label: N.featureName[f.key] ?? motorText(f.name),
         reason: featHex(f) === 'hex' ? (f.resource && resourceLeft(actor, f.resource) <= 0 ? Y.poolEmpty : undefined)
           : featureProblem(state, actor, { feature: f.key }) ?? why({ type: 'use_feature', actorId, feature: f.key }) ?? undefined,
         // Görev BOYUT-GERCEK: Large Form'a (190+ paketin yalnız büyüten gücüne) yer yoksa öğe gizlenmez, nedeni yazar.
@@ -2679,7 +2679,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                   const first = hexes[0];
                   return (
                     <g key={`z${z.id}`} className={`spell-zone${spec?.windWall ? ' wall' : ''}${z.surface ? ` surface ${z.surface}` : ''}`} style={{ ['--zone' as string]: spec?.color ?? (z.fissure ? (z.fissure.pending ? '#d08a3c' : '#2a1a10') : z.ward ? '#e3c86a' : '#9ab') }} aria-hidden="true">
-                      <title>{z.name}</title>
+                      <title>{motorText(z.name)}</title>
                       {hexes.map((h) => <polygon key={hexKey(h)} points={hexPoints(h, 0.92)} />)}
                       {(z.surface ? hexes : first ? [first] : []).map((h) => spec?.icon
                         ? <text key={`i${hexKey(h)}`} x={hexCenter(h).x} y={hexCenter(h).y - HEX_H * 0.22} className="zone-icon">{spec.icon}</text> : null)}
@@ -3531,7 +3531,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                       }
                     }}>
                       <span>{sp.name}{sp.castingTime === 'bonus' && <i className="cost-badge" title={N.fast}>{N.fastMark}</i>}<SpellComps spell={sp} compact silenced={barred === 'silence'} /></span>
-                      <small title={why ?? sigmayanNote(state, sp) ?? undefined}>{sigmayanNote(state, sp) && !barred ? <>{B.spellNote.gmNote} · </> : null}{barred ? B.spellNote.barred[barred] : <>{onceFree(actor, sp) && slot && !why ? `${B.spellNote.onceFree} · ` : ''}{!slot ? B.spellNote.noSlot : why ? loc(why) : sp.castingTime === 'reaction' ? B.spellNote.reaction : kind === 'area' ? (freeShapeOf(state, sp) ? B.k65.note(freeShapeOf(state, sp)?.maxHexes ?? 0) : B.spellNote.area(sp.area?.sizeFt ?? 0)) : mechanicsAt(state, sp).offCombat ? B.spellNote.offCombat : kind === 'self' ? B.spellNote.self : kind === 'summon' ? t().summons.spellNote(sp.rangeFt) : B.spellNote.range(sp.rangeFt)}{((lf) => (lf ? ` · ${B.k67.light(lf.bright, lf.dim)}` : ''))(spellLightFt(state, sp))}</>}</small>
+                      <small title={loc(why) ?? sigmayanNote(state, sp) ?? undefined}>{sigmayanNote(state, sp) && !barred ? <>{B.spellNote.gmNote} · </> : null}{barred ? B.spellNote.barred[barred] : <>{onceFree(actor, sp) && slot && !why ? `${B.spellNote.onceFree} · ` : ''}{!slot ? B.spellNote.noSlot : why ? loc(why) : sp.castingTime === 'reaction' ? B.spellNote.reaction : kind === 'area' ? (freeShapeOf(state, sp) ? B.k65.note(freeShapeOf(state, sp)?.maxHexes ?? 0) : B.spellNote.area(sp.area?.sizeFt ?? 0)) : mechanicsAt(state, sp).offCombat ? B.spellNote.offCombat : kind === 'self' ? B.spellNote.self : kind === 'summon' ? t().summons.spellNote(sp.rangeFt) : B.spellNote.range(sp.rangeFt)}{((lf) => (lf ? ` · ${B.k67.light(lf.bright, lf.dim)}` : ''))(spellLightFt(state, sp))}</>}</small>
                     </button>
                   );
                 })}
@@ -3581,7 +3581,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                 <strong>{maskHp(B.targetHead(target.name, target.hp, target.maxHp, target.ac), target)}</strong>{spell && mode !== 'attack' && <SpellComps spell={spell} silenced={castBarrierKind(state, actor as Combatant, spell) === 'silence'} />}
                 {choices.map((ch) => (
                   <div className="choice" key={ch.id}>
-                    <div><span>{ch.label}</span><small>{ch.detail}</small></div>
+                    <div><span>{ch.label}</span><small>{ch.command ? ch.detail : loc(ch.detail)}</small></div>
                     <button disabled={!ch.command} onClick={() => { if (!ch.command) return; const go = () => run(withOrigin(withCunning(withSlot(withChoice(ch.command as Command), slotPick))));
                       if (ch.cross) confirmCross(`${ch.id}:${target.id}`, ch.cross, go); else go(); }}>{mode === 'spell' ? B.cast : B.hit}</button>
                     {!ch.command && <Why msg={ch.detail || Y.noCommand} />}
@@ -3713,7 +3713,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
               <div className="bubble" style={{ left: at.x, top: at.y, width: size.w }}>
                 <strong>{B.shove.head(target.name, best, dc)}</strong>
                 <div className="choice">
-                  <div><span>{B.shove.push}</span><small>{out && to ? (out.ok ? `${hexText(to)}: ${out.note}` : B.shove.cantPush(out.reason)) : B.shove.noPos}</small></div>
+                  <div><span>{B.shove.push}</span><small>{out && to ? (out.ok ? `${hexText(to)}: ${motorText(out.note)}` : B.shove.cantPush(motorText(out.reason))) : B.shove.noPos}</small></div>
                   <button disabled={!out?.ok || !!economyBlock(state, actor, cmd('push'))} onClick={() => run(cmd('push'))}>{B.shove.pushBtn}</button>
                   {out?.ok && economyBlock(state, actor, cmd('push')) && <Why msg={economyBlock(state, actor, cmd('push'))} />}
                   {pvSet.on && out?.ok && <Suspense fallback={null}><PreviewCard state={state} cmd={cmd('push')} ctx={contextFor(state, actorId)} disc={disc} settings={pvSet} /></Suspense>}
@@ -3827,7 +3827,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                     <button type="button" disabled={!aimPts.length} onClick={() => setAimPts((ps) => ps.slice(0, -1))}>{B.k65.undo}</button>
                     <button type="button" disabled={!aimPts.length && !aimHex} onClick={() => { setAimPts([]); setAimHex(null); }}>{B.k65.clear}</button>
                   </div>
-                  {done && areaInfo?.error && <small className="warn-text">{areaInfo.error}</small>}
+                  {done && areaInfo?.error && <small className="warn-text">{loc(areaInfo.error)}</small>}
                   {done && !areaInfo?.error && (
                     <small>
                       <span className="area-count foe">{A.foes(foes.length)}</span>{' · '}
@@ -3847,7 +3847,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                   <strong>{K.head}</strong>
                   <small>{K.dice(z ? beadDice(z) : 0)} · {K.hint}</small>
                   {!aimHex && <small>{A.pickPoint}</small>}
-                  {aimHex && areaInfo?.error && <small className="warn-text">{areaInfo.error}</small>}
+                  {aimHex && areaInfo?.error && <small className="warn-text">{loc(areaInfo.error)}</small>}
                   {aimHex && !areaInfo?.error && (
                     <small>
                       <span className="area-count foe">{A.foes(foes.length)}</span>{' · '}
@@ -3874,7 +3874,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                     ))}
                   </div>
                   {!aimHex && <small>{A.pickPoint}</small>}
-                  {aimHex && areaInfo?.error && <small className="warn-text">{areaInfo.error}</small>}
+                  {aimHex && areaInfo?.error && <small className="warn-text">{loc(areaInfo.error)}</small>}
                   {aimHex && !areaInfo?.error && (
                     <small>
                       <span className="area-count foe">{A.foes(foes.length)}</span>{' · '}
@@ -3917,7 +3917,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                 )}
                 {multi > 1 && !freeShape && !(areaAct.kind === 'spell' && danceMax(state, areaAct.spell)) && <small>{areaPathRules(state, areaAct) ? `${B.k65.panels(aimPts.length, multi)} · ${B.k65.pathHint}` : A.pickPoints(aimPts.length, multi)}</small>}
                 {!ready && multi <= 1 && <small>{selfShape ? A.pickDir : A.pickPoint}</small>}
-                {ready && areaInfo?.error && <small className="warn-text">{areaInfo.error}</small>}
+                {ready && areaInfo?.error && <small className="warn-text">{loc(areaInfo.error)}</small>}
                 {ready && !areaInfo?.error && (
                   <small>
                     <span className="area-count foe">{A.foes(foes.length)}</span>{' · '}
@@ -3937,7 +3937,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                   if (!f.structures.length) return null;
                   return (
                     <small className={f.friends.length ? 'warn-text' : ''}>
-                      {f.falling.length ? B.k66.structures(f.falling.length, f.falling.map((x) => x.label).join(', ')) : B.k66.structuresSafe(f.structures.length)}
+                      {f.falling.length ? B.k66.structures(f.falling.length, f.falling.map((x) => motorText(x.label)).join(', ')) : B.k66.structuresSafe(f.structures.length)}
                       {f.falling.length > 0 && <><br />{B.k66.collapseHits(f.foes.length, f.friends.length)}</>}
                     </small>
                   );
@@ -4086,7 +4086,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                 <strong>{B.gate}</strong>
                 {actor.weaponOptions.map((w) => (
                   <div className="choice" key={w.label}>
-                    <div><span>{w.label}</span><small>{w.damage}</small></div>
+                    <div><span>{motorText(w.label)}</span><small>{w.damage}</small></div>
                     <button onClick={() => gm.gate && run({ type: 'attack_gate', actorId, at: gm.gate.at, option: w })}>{B.hit}</button>
                   </div>
                 ))}

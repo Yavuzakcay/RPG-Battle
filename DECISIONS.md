@@ -2,6 +2,36 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## YZ-GIZLI (SIPER-GIZLEN PR-2): yapay zekâ gizleneni arar, siper ve Gizlen kullanır (2026-12-25; kural sürümü 191, kayıt sürümü aynı)
+
+- **Kapsam:** yalnız yapay zekâ kararı. Oyuncu komutları, kurallar, olay biçimi ve canavar verisi aynı; 190 ve altı savaş gizlenme değişikliği olmadan oynar.
+- **Arama (iki taraf, boss ve kâğıt düşman dahil):** vurabileceği görünür düşman yoksa gizlenenin son görüldüğü yere gider, orayı görebileceği açıya geçer ve Ara eylemini yapar. Bulursa kalan hakkıyla davranır, yetişemiyorsa koşar. Bilinen yer yoksa gizlenmeye elverişli, henüz bakılmamış en yakın yere bakar. INT puanı 3 ve altı yalnız yürür.
+- **"Son görülen yer":** gizlendiği turda bir düşmanın onu en son görebildiği altıgen; kimse görmediyse tura başladığı yer. Reducer var olan olaylardan yazar (`Combatant.gizliIz`), yapay zekâ gerçek konumu okumaz (testle kilitli). Orada tur başlatan düşman kimseyi görmezse yer unutulur.
+- **Yorumlar ⚠:**
+  - Görünen ama bu tur vurulamayan düşman varsa, gizlenenin son görüldüğü yer ondan yakınsa önce orası aranır.
+  - Menzilli yaratık uzaktan bir açıdan bakar; bulamazsa sonraki tur yanına gider.
+  - Kontrollü binekteki binici önce bineğini yürütür, sonra arar.
+- **Vur, çekil, gizlen:** bonus eylemle gizlenebilen (Goblin, Cunning Action'lı Rogue) saldırdıktan sonra kalan hareketiyle sipere çekilip gizlenir, tercihen oradan yeniden atış yapabileceği yere. Fırsat saldırısı doğuracaksa çekilmez. Partinin yapay zekâsı da aynısını yapar.
+- **Düşman Kolay iken gizlenmez (kullanıcı kararı):** Kolay zorlukta düşman ne vurduktan sonra ne yaralıyken gizlenir; gizleneni arar ve siperli yere geçer. Normal ve Usta'da gizlenir. Partinin yapay zekâsı zorluktan bağımsız gizlenir.
+- **Yaralıyken gizlenme:** can %35 ve altındaysa ve o tur vuramayacaksa. Bonus eylemi gitmişse yalnız o zaman eylemiyle gizlenir.
+- **Siperli atış yeri (yalnız düşman tarafı):** menzilli saldırıdan önce isabet olasılığı düşmeyen, siperi daha çok olan ulaşılabilir yere geçer. Siper için saldırıdan vazgeçmez, 30 ft'ten fazla yaklaşmaz.
+- **Boss ve kâğıt düşman:** gizlenme ve siper kuralı onlarda yok, yalnız arama geçerli.
+- **Bilinen, dokunulmayan hata:** 100. sürümden beri yapay zekânın görünen düşmana yaklaşırken yaptığı Dash'in ek hareketi kullanılmıyor (öncesinde ve sonrasında aynı). Yalnız arama turunda kullanılır. Ayrı işte düzeltilecek (YZ-DASH).
+- **PR-1 testinde düzeltme:** `siperGizlen188.test.ts`'in iki 3 ft sahnesi fikstür kataloğu sıfırlandığı için 5 ft haritada koşuyordu. Fikstür düzeltildi, testler gerçek 3 ft haritada da yeşil.
+- **Denge (yalnız ölçüm, ayar yok; `harita/belgeler/DENGE.md`):** 5. seviyede 8 satırın 7'si 10 puanın içinde. Rogue'lu Mağara +13 (100 yeni tohumla +3; kaynağı partinin yapay zekâ Rogue'unun gizlenmesi). 1. seviyede dört Goblin Warrior'lı Kale, Mağara ve Orman Normal'de 24–32 puan zorlaştı; asıl neden goblinlerin gizlenmesi. **Karar (kullanıcı):** Normal ve Usta'da kalır; Kolay'da aynı savaşlar bu işten önceki kadar kolay (Kale %100 → %100, Mağara %78 → %78, Orman %88 → %94, 50 savaş).
+- **Karar süresi:** aynı durumlarda ortalama %2 artış (sınır %10); en yüksek satır Rogue'lu Kale ≈%10. Bütün altıgenler taranmaz, yalnız ulaşılabilenler.
+- **Regresyon:** `yzGizli191Regresyon.test.ts`: gizlenebilen kimse yokken ve siperli atış yeri kapalıyken 191 = 190 (dört senaryo, 5 ft ve 3 ft); 190 = 175 altını.
+- **Doğrulama:** ilk sürümde (189 numarasıyla) yapay zekâyı kullanan 213 test dosyası ve 19 simülasyon dosyası, eğitim savaşı uçtan uca, check:harita v1 92/92, v2 94/94. 191'e geçince: typecheck, 46 ilgili test dosyası (576 test), 188 ve 190 regresyonları, motor metinleri kilit testi, build, aktarıcı tür denetimi. check:ses atlandı (ilgisiz).
+
+## KUCUK-ARTIK-2: İngilizce arayüzde Türkçe kalan metinler (2026-12-25; kural, kayıt ve oda protokolü sürümü değişmedi)
+
+- **Kapsam (kullanıcı):** motorun ret ve gerekçe metinleri, ekrana çıkan öbür motor metinleri, 34 zemin adı, 143 yadigâr metni, harita adını Türkçe yazan 6 yer. Dungeondex prospektüsü sonraya kaldı (kullanıcı).
+- **Motor aynı:** metni Türkçe üretir, kayıt ve replay değişmez; çeviri arayüzde, var olan neden tablosunun genişletilmişiyle (`data/neden-metinleri-en.json`).
+- **Tembel:** tablo yalnız İngilizce parçada. Verisi zaten iki dilli adlar kopyalanmadı, kendi kayıtlarından okunur.
+- **Kilit:** `src/ui/motorMetin.test.ts`; yeni motor metni çevirisiz eklenirse kırmızı.
+- **Ölçümün gösterdiği ek yerler:** ortam nedenleri, büyü notları, imza alt sınıf eylem adları ve oda/Akın kurulum uyarıları da çevrildi. Serüven'in ret metinleri (yaklaşık 110; menüde gizli) Türkçe kaldı.
+- **Adlar:** kahraman adı ve kâğıt boss adı çevrilmez.
+
 ## KADIN-JETON ve ALT-SINIF-METIN-DENETIM (2026-12-25; yalnız görünüm ve rapor, kural ve kayıt sürümü aynı)
 
 - **Kadın jetonu (kullanıcı):** kadın karakterin savaş jetonu boyca ve ence ×0,9; ayak çizgisi yerinde, kanat, hale ve gölge birlikte küçülür. Büyüme ve Korku Kılığı çarpanı bunun üstüne biner. Sayı `data/token-sizes.json` `kadin`.
