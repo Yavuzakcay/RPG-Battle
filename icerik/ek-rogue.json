@@ -162,7 +162,16 @@
               "dezavantaj": [
                 "kurtulma"
               ],
-              "sure": 1
+              "sure": 1,
+              "s199": {
+                "kapali": true
+              }
+            },
+            {
+              "tur": "buyuDegisimi",
+              "kurtulmaDezavantaji": true,
+              "turIlkBuyu": true,
+              "surumMin": 199
             }
           ]
         },

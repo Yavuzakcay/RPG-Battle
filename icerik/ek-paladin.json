@@ -176,8 +176,8 @@
             "en": "Command the Dead and Spreading Fear"
           },
           "description": {
-            "tr": "30 ft içindeki Ölümsüzü emrine alır; düşmanları 1 dk Korkutur.",
-            "en": "You take command of an Undead within 30 ft; you frighten enemies for 1 minute."
+            "tr": "30 ft içindeki bir Ölümsüzü 1 dk emrine alır (Wisdom kurtarması; CR'si paladin seviyenden düşük olmalı, efsanevi yaratık ve boss hariç; aynı anda en çok bir tane, savaş bitince serbest kalır); ya da 30 ft içindeki düşmanları 1 dk Korkutur (Wisdom kurtarması). Kurtarma DC'si Charisma ile; her biri 1 Channel Divinity harcar.",
+            "en": "You take command of one Undead within 30 ft for 1 minute (Wisdom save; its CR must be lower than your paladin level, no legendary creatures or bosses; only one at a time, and it is freed when the battle ends); or you frighten enemies within 30 ft for 1 minute (Wisdom save). The save DC uses Charisma; each costs 1 Channel Divinity."
           },
           "status": "calisir",
           "ilkeller": [
@@ -197,7 +197,34 @@
               "kaynak": {
                 "id": "channelDivinity",
                 "maliyet": 1
+              },
+              "s199": {
+                "ad": "Korku Yayma"
               }
+            },
+            {
+              "tur": "kontrolEt",
+              "tetik": "eylem",
+              "dugme": "hukmet",
+              "ad": "Ölülere Hükmet",
+              "hedef": "dusman",
+              "menzilFt": 30,
+              "turler": "undead",
+              "crAltinda": "$lvl",
+              "bossHaric": true,
+              "tek": true,
+              "save": {
+                "yetenek": "wis",
+                "dc": [
+                  "cha"
+                ]
+              },
+              "sure": 10,
+              "kaynak": {
+                "id": "channelDivinity",
+                "maliyet": 1
+              },
+              "surumMin": 199
             }
           ]
         },
@@ -661,8 +688,8 @@
             "en": "Wrath of the Root"
           },
           "description": {
-            "tr": "10 ft'teki düşmanı sarmaşıkla kilitler; Peri ve İblisleri alandan kaçırır.",
-            "en": "You bind an enemy within 10 ft with vines; you drive Fey and Fiends from the area."
+            "tr": "10 ft'teki düşmanı sarmaşıkla kilitler (Strength kurtarması, 1 dk Restrained); ya da 30 ft içindeki Peri ve İblisleri alandan kaçırır (Wisdom kurtarması, 1 dk Frightened). Kurtarma DC'si Charisma ile; her biri 1 Channel Divinity harcar.",
+            "en": "You bind an enemy within 10 ft with vines (Strength save, Restrained for 1 minute); or you drive Fey and Fiends within 30 ft from the area (Wisdom save, Frightened for 1 minute). The save DC uses Charisma; each costs 1 Channel Divinity."
           },
           "status": "calisir",
           "ilkeller": [
@@ -682,7 +709,35 @@
               "kaynak": {
                 "id": "channelDivinity",
                 "maliyet": 1
+              },
+              "s199": {
+                "ad": "Kök Hışmı: Kilitle"
               }
+            },
+            {
+              "tur": "durumUygula",
+              "tetik": "eylem",
+              "dugme": "kov",
+              "ad": "Kök Hışmı: Kov",
+              "hedef": "dusmanlar",
+              "yaricapFt": 30,
+              "yaratikTurleri": [
+                "fey",
+                "fiend"
+              ],
+              "durum": "Frightened",
+              "save": {
+                "yetenek": "wis",
+                "dc": [
+                  "cha"
+                ]
+              },
+              "sure": 10,
+              "kaynak": {
+                "id": "channelDivinity",
+                "maliyet": 1
+              },
+              "surumMin": 199
             }
           ]
         },
@@ -939,8 +994,8 @@
             "en": "Aura of Fear"
           },
           "description": {
-            "tr": "Senden korkan düşmanın hızı 10 ft içinde 0 olur, her tur Psychic hasar yer.",
-            "en": "An enemy frightened of you has its speed reduced to 0 within 10 ft and takes Psychic damage each turn."
+            "tr": "Senden korkan düşmanın hızı 10 ft içinde 0 olur, her turunun başında Charisma modun kadar Psychic hasar yer.",
+            "en": "An enemy frightened of you has its speed reduced to 0 within 10 ft and takes Psychic damage equal to your Charisma modifier at the start of each of its turns."
           },
           "status": "calisir",
           "ilkeller": [
@@ -954,7 +1009,18 @@
               "hasarTuru": "psychic",
               "s156": {
                 "hedefDurum": "Frightened"
+              },
+              "s199": {
+                "korkan": true
               }
+            },
+            {
+              "tur": "aura",
+              "yaricapFt": 10,
+              "suzgec": "dusmanlar",
+              "etki": "hizSifir",
+              "korkan": true,
+              "surumMin": 199
             }
           ]
         },
@@ -1156,8 +1222,8 @@
             "en": "Envoy of Mercy"
           },
           "description": {
-            "tr": "Tüm hasarlara Direnç kazanır; vuran düşman hasarın yarısını geri alır.",
-            "en": "You gain resistance to all damage; an enemy that hits you takes back half the damage."
+            "tr": "Tüm hasarlara Direnç kazanır; sana vuran düşman aldığın hasarın yarısını aynı türde geri alır (Tepki harcanmaz).",
+            "en": "You gain resistance to all damage; an enemy that hits you takes back half the damage you took, of the same type (no Reaction needed)."
           },
           "status": "calisir",
           "ilkeller": [
@@ -1176,7 +1242,32 @@
                 "slashing",
                 "thunder",
                 "force"
-              ]
+              ],
+              "s199": {
+                "turler": [
+                  "acid",
+                  "bludgeoning",
+                  "cold",
+                  "fire",
+                  "lightning",
+                  "necrotic",
+                  "piercing",
+                  "poison",
+                  "radiant",
+                  "slashing",
+                  "thunder",
+                  "force",
+                  "psychic"
+                ]
+              }
+            },
+            {
+              "tur": "tepki",
+              "olay": "banaIsabet",
+              "etki": "yansit",
+              "oran": 0.5,
+              "tepkisiz": true,
+              "surumMin": 199
             }
           ]
         }

@@ -18,6 +18,18 @@ Kart metnine uydurma işinin beklenen etkisi; ölçüm ve sayı ayarı yapılmad
 | Islık Koleji (Bard) | Gölge İrfanı | biraz güçlendi | büyülenen sahibine saldıramaz | 198 |
 | Paradoks (Warlock) | Gecikmeli Darbe | yaklaşık aynı | bütün büyü saldırılarında (artı), hedefte tek mühür (eksi) | 198 |
 | Gulyabani (Warlock) | Korku Kılığı | biraz güçlendi | bütün büyü saldırılarında | 198 |
+| Diyojen Disiplini (Monk) | Fıçı Dansı | biraz güçlendi | Flurry of Blows ile bedava Disengage; +10 ft artık yalnız o tur | 199 |
+| Ejderha Disiplini (Monk) | Ejder Soluğu | güçlendi | element seçimi (dirence göre), koni 11. seviyede 30 ft | 199 |
+| Fetih Töresi (Paladin) | Korku Aurası | biraz güçlendi | senden korkanın hızı 0 (artı); hasar yalnız senden korkana (eksi) | 199 |
+| Kefaret Töresi (Paladin) | Merhamet Elçisi | güçlendi | vuran düşman hasarın yarısını tepkisiz geri alır; Psychic direnci de var | 199 |
+| Antik Töresi (Paladin) | Kök Hışmı | biraz güçlendi | Fey ve Fiend'e 30 ft korku; ötekilere aynı | 199 |
+| Asi (Paladin) | Ölülere Hükmet | Undead'e karşı güçlendi | bir Undead 1 dk senin tarafında; Undead yoksa aynı | 199 |
+| İllüzyonist (Rogue) | Efsunlu Baskın | büyüde güçlendi, silahta zayıfladı | turun ilk büyüsünde dezavantaj; silah isabetinin etkisi kalktı | 199 |
+| Avare (Ranger) | Peri Cazibesi | aynı | CHA kontrolleri savaşta pek atılmaz | sürümsüz |
+| Pehlivan (Fighter) | Taş Perde | zayıfladı | kesin ıska → isabet zarı yeniden atılır | 199 |
+| Kargışçı (Warlock) | Zırh Kıran Lanet | çok zayıfladı | kesin ıska → yalnız lanetlediğin saldırganda, d6'da 4+ (%50) | 199 |
+| Keskin Ezgi Öğretisi (Wizard) | Siper Ezgisi | zayıfladı | bedelsiz kesin ıska → büyü yuvası harcar, seviye × 5 hasar siler; saldırı dışı hasarda da çalışır (artı) | 199 |
+| Paradoks (Warlock) | Kader Saptırma | zayıflayacak | hasar silinmez, ertelenir; kareden çıkarak kaçılır | PR 3 |
 
 ## Not: YZ-KARANLIK (2026-12-25, kural sürümü 194) — gece ve karanlık haritalarda donan savaşlar çözüldü; standart senaryoların dengesi değişmedi
 

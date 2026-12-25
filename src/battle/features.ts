@@ -91,7 +91,7 @@ import { monsterAttackEvents } from './monsters';
 import { checkReach, monsterAttackReach, optionReach, spellReach } from './range';
 import { ruleVersion } from './ruleVersion';
 import { afterAttackReactions, askOpportunity, canReact, hitReactions, OPPORTUNITY, reactionUsed, targetedReactions } from './reactions';
-import { registerStrikes, zarDezavantaji } from './reactionHooks';
+import { hedefEkZarlari, registerStrikes, zarDezavantaji } from './reactionHooks';
 import { applyEvents } from './reduce';
 import { damagePenalty } from './effects';
 import { resourceLeft, type AttackOption, type BattleEvent, type BattleState, type Combatant, type CunningOption, type ExtraDamage } from './types';
@@ -240,7 +240,10 @@ export function weaponAttackEvents(
   base = hands.ok;
   const buffed = withBuffs(state, actor, withRageDamage(actor, base));
   const pactTypes = !!buffed.altDamageTypes?.length && !!globalRule(state, 'pactBladeTypes');
-  const option = buffed.radiantOption || buffed.altDamageType || pactTypes ? { ...buffed, damageType: bestDamageType(buffed, target, pactTypes) } : buffed;
+  const option0 = buffed.radiantOption || buffed.altDamageType || pactTypes ? { ...buffed, damageType: bestDamageType(buffed, target, pactTypes) } : buffed;
+  // KUCUK-MOTOR 2 (199 verisi): bu tur seçilen element (Ejder Soluğu): silahsız ve Monk silahı vuruşunun hasar türü.
+  const element = !option0.spell && (option0.martialArts || option0.weaponId === 'unarmed-strike') ? actor.effects?.find((e) => e.pkElement)?.pkElement : undefined;
+  const option = element ? { ...option0, damageType: element } : option0;
   if (target.id === actor.id) return fail('Kendine saldıramazsın.');
   if (!isTargetable(target)) return fail('Hedef zaten düşmüş.');
   const reach = checkReach(state, actor, target, optionReach(option));
@@ -331,7 +334,7 @@ export function weaponAttackEvents(
     {
       attackBonus: Math.min(option.isabetTavan ?? Infinity, option.attackBonus + itemAttackPlus(actor, option, k19i) - corrodedOf(actor, option) + m136.bonus), targetAc, mode, ...(k19i && target.effects?.some((e) => e.noCrit) ? { noCrit: true } : {}), damage: swap?.dice ?? option.damage, autoCritical: isAutoCritical(target.conditions, withinFiveFt(state, actor, target, !option.ranged)) || kissReady(state, actor, target, option),
       // Kuyruk K54c: Yazgı Mührü: mühürlüye turun ilk saldırısı kendiliğinden isabet (kritik değil).
-      extra: sealed ? [{ label: 'Yazgı Mührü', die: 'hit', sign: 1, reroll: 'success' }, ...attackDice(actor)] : attackDice(actor),
+      extra: sealed ? [{ label: 'Yazgı Mührü', die: 'hit', sign: 1, reroll: 'success' }, ...attackDice(actor), ...hedefEkZarlari(state, actor, target)] : [...attackDice(actor), ...hedefEkZarlari(state, actor, target)],
       // Kuyruk MB1 (68+, B23): binekte tek elle tutulan Lance (diğer el dolu) iki elli sayılmaz: Great Weapon Fighting yok.
       ...(option.minDie && !(option.unlessMounted && option.handBusy && binekOn(state)) ? { minDie: option.minDie } : {}),
       // Improved/Superior Critical (Görev F): silah ve silahsız saldırılarda.
@@ -832,7 +835,7 @@ export function executeFollowup(state: BattleState, actor: Combatant, targetId: 
   const count = d0.count + upcastDiceCount(m, conc.slotLevel - spell.level);
   const expr = `${count}d${d0.sides}${actor.spellMod >= 0 ? '+' : ''}${actor.spellMod}`;
   const res = resolveAttack(
-    { attackBonus: actor.spellAttack ?? 0, targetAc: target.ac, mode, damage: expr, autoCritical: isAutoCritical(target.conditions, true), extra: attackDice(actor) },
+    { attackBonus: actor.spellAttack ?? 0, targetAc: target.ac, mode, damage: expr, autoCritical: isAutoCritical(target.conditions, true), extra: [...attackDice(actor), ...hedefEkZarlari(state, actor, target)] },
     rollTag(rng, { by: actor.id }),
   );
   const raw = res.damage?.total ?? 0;

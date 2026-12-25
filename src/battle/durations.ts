@@ -19,6 +19,7 @@ import { distance, type Offset } from '../rules/hex';
 import { fail, finish, isTargetable, type CommandResult } from './common';
 import { ruleVersion } from './ruleVersion';
 import { saveDisVs, type SaveCtx } from './altSoySurum';
+import { buyuDezavantaji } from './buyuKapsam';
 import { pfegRepeatAdv } from './mind';
 import { allyEscapeEvents } from './mapcommands';
 import type { ActiveEffect, BattleEvent, BattleState, Combatant, ConditionTimer, StageSpec } from './types';
@@ -193,7 +194,9 @@ export function saveModeWhy(base: RollMode, who: string[] | SaveSubject, ability
   // Mekanik matris B01 (sürüm 83+, `srd83` işareti): SRD 5.2.1 Restrained "You have Disadvantage on Dexterity saving throws."
   if (ability === 'dex' && !!s.srd83 && s.conditions.includes('Restrained')) D('condition', 'Restrained');
   // Görev P6: ek paket `buyuDegisimi.kurtulmaDezavantaji` (kaynağın büyüleri ve alan etkileri; koşulsuz pasif).
-  if (source?.paket?.ozellikler.some((f) => f.ilkeller.some((p) => p.tur === 'buyuDegisimi' && p.kurtulmaDezavantaji === true && !p.kosul))) D('pkSpell');
+  if (source?.paket?.ozellikler.some((f) => f.ilkeller.some((p) => p.tur === 'buyuDegisimi' && p.kurtulmaDezavantaji === true && p.turIlkBuyu !== true && !p.kosul))) D('pkSpell');
+  // KUCUK-MOTOR 2 (199+): yalnız turun ilk büyüsü (Efsunlu Baskın; büyünün yapımında atılan kurtulmalar).
+  else if (buyuDezavantaji(sid, (source as { id?: string } | undefined)?.id)) D('pkSpell');
   // Kuyruk K54c: Yıldız Falı (Uğurlu): ilk kurtulma zarı avantajlı.
   for (const e of fx) if (e.firstRoll?.on.includes('save') && e.firstRoll.mode === 'advantage') A('effect', e.name);
   // Avantaj ve dezavantaj (tabanla birlikte) birbirini götürür (SRD).

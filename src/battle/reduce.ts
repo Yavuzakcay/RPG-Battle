@@ -87,6 +87,8 @@ export function speedHexes(c: Combatant, /** PR-B3: ızgara ölçeği (savaş du
   // Kuyruk 19: Freedom of Movement: büyüler ve büyülü etkiler hızı düşüremez (büyüsüz Grappled yine durdurur).
   const free = !!c.effects?.some((e) => e.freeMove);
   if (speedZero(c.conditions) || (effectSpeedZero(c) && fly === 0 && !free)) return 0;
+  // KUCUK-MOTOR 2 (199+): aura hızı 0 yaptı (Korku Aurası; uçuş dahil). Freedom of Movement bunu da aşar.
+  if (c.auraHizSifir && !free) return 0;
   // Kuyruk K68a (sürüm 52'de oluşan enkaz etkisi): uçuş hızı ve Freedom of Movement da aşamaz.
   if (c.effects?.some((e) => e.pinned)) return 0;
   // Haste ×2, Slow ×0,5 (Görev S1; etkilerin çarpımı).

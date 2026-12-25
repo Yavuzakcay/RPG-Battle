@@ -298,11 +298,10 @@ export function spoilChance(extra: ExtraDie[] | undefined, ok: { total: number; 
  * (kipi aynı); yeni zar geçerlidir (yine tutabilir). Karar sahibine sorulur (tetik `boon`; öneri: kullan).
  */
 export function yenidenAttir(extra: ExtraDie[] | undefined, ok: { total: number; natural: number; bonus: number; need: number; kind: RollKind; mode: RollMode }, rng: Rng): { total: number; natural: number; entry: RolledExtra } | null {
-  const x = (extra ?? []).find((e) => e.reroll === 'rerollSpoil');
+  // KUCUK-MOTOR 2: birden çok sahip varsa sırayla sorulur; ilk kabul eden harcar.
+  const x = (extra ?? []).filter((e) => e.reroll === 'rerollSpoil').find((e) => askReaction(rng, { reactorId: e.holderId ?? '', trigger: 'boon', sourceId: e.holderId,
+    info: { label: e.label, total: ok.total, ac: ok.need }, options: [{ id: 'use', name: e.label }], suggested: { option: 'use' } })?.option === 'use');
   if (!x) return null;
-  const answer = askReaction(rng, { reactorId: x.holderId ?? '', trigger: 'boon', sourceId: x.holderId,
-    info: { label: x.label, total: ok.total, ac: ok.need }, options: [{ id: 'use', name: x.label }], suggested: { option: 'use' } });
-  if (answer?.option !== 'use') return null;
   const natural = rollD20(ok.mode, rollTag(rng, { kind: ok.kind, bonus: ok.bonus })).kept;
   const total = ok.total - ok.natural + natural;
   return { total, natural, entry: { label: x.label, die: 'd20', value: total - ok.total, ...(x.holderId ? { holderId: x.holderId } : {}), ...(x.resource ? { resource: x.resource } : {}), ...(x.reaction ? { reaction: true } : {}) } };
