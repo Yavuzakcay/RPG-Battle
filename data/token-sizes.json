@@ -83,6 +83,23 @@
     },
     "rozet": {
       "yazi": 22
+    },
+    "alcak": {
+      "not": "SUZULME-GORUNUM: irtifası enCokFt ve altı olan uçan ile süzülen (hover) yaratık: figür gölgenin tam üstünde (sağa kayma ve ip yok). bosluk: ayaklarla gölgenin üst kenarı arası, figür boyunun katı; enCokFt'in üstünde (süzülen boss kendi turunda uçarken) yükselme ftBolen ile sürer. golge: yumuşak kenarlı koyu oval, yaratık yerde dursaydı ayak çizgisinin olacağı yerde; en = figür eninin katı, basiklik = boy / en, koyu = ortadaki opaklık. kareEn: kare jetonda figürün eni (jeton kutusunun katı). salinim: figür sureMs'de bir yavaşça iner çıkar (boy = figür boyunun katı); en yüksekteyken gölge golgeBoy katına küçülür, opaklığı golgeSolma katına iner. Baygın, yerde, uyuyan, taşlaşmış ve ölü jeton sallanmaz; hareketi azalt, kapalı efekt ayarı ve gizli sekme durdurur.",
+      "enCokFt": 10,
+      "bosluk": 0.2,
+      "kareEn": 0.7,
+      "golge": {
+        "en": 0.5,
+        "basiklik": 0.32,
+        "koyu": 0.72
+      },
+      "salinim": {
+        "sureMs": 3600,
+        "boy": 0.03,
+        "golgeBoy": 0.88,
+        "golgeSolma": 0.72
+      }
     }
   }
 }

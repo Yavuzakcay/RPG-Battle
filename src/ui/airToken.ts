@@ -4,12 +4,17 @@
  * yerde gövde izine göre, havadakinin altında kalan yaratık üstte küçük halkalı jetonla gösterilir.
  */
 import sizes from '../../data/token-sizes.json';
+import type { BossFigure } from './figureRect';
 
 type Havada = {
   taban: number; ftBolen: number; ustFt: number; ustSonrasiBolen: number; enAzR: number; suzulme: number; kayX: number;
   golge: { en: number; basiklik: number; opaklik: number; opaklikFt: number; enAzOpaklik: number; bulanik: number };
   ortme: { isaretR: number; kutuEn: number; kutuBoy: number };
   rozet: { yazi: number };
+  alcak: {
+    enCokFt: number; bosluk: number; kareEn: number; golge: { en: number; basiklik: number; koyu: number };
+    salinim: { sureMs: number; boy: number; golgeBoy: number; golgeSolma: number };
+  };
 };
 export const HAVADA = (sizes as unknown as { havada: Havada }).havada;
 
@@ -43,6 +48,49 @@ export function airShadowOpacity(altFt: number): number {
 /** Yerdeki jeton (merkez `q`) havadaki jetonun çizilen resminin (merkez `p`, yarıçap `radius`) altında mı kalıyor. */
 export function coveredBy(p: { x: number; y: number }, radius: number, q: { x: number; y: number }): boolean {
   return Math.abs(q.x - p.x) < radius * HAVADA.ortme.kutuEn && Math.abs(q.y - p.y) < radius * HAVADA.ortme.kutuBoy;
+}
+
+/** Alçakta süzülen jetonun çizimi (dünya birimi; jeton merkezine göre). */
+export interface AlcakYer {
+  /** Figürün yukarı kayması. */
+  kalkis: number;
+  /** Gölgenin (ve sıra/hedef halkasının) jeton merkezinden aşağı uzaklığı: yerde dururken ayak çizgisi. */
+  zemin: number;
+  rx: number; ry: number;
+  /** Salınım boyu. */
+  sal: number;
+}
+const KARE = (sizes as unknown as { bossFigur: { ust: number; alt: number } }).bossFigur;
+/**
+ * SUZULME-GORUNUM: alçakta süzülen jeton. `fig` görselin figür kutusu (kare jetonda null), `radius` çizilen yarıçap, `room` figürün
+ * tepesiyle haritanın üst kenarı arasındaki yer: yetmezse figür o kadar kalkar, kalan boşluk gölgenin aşağı inmesiyle korunur.
+ */
+export function alcakYer(fig: BossFigure | null, radius: number, altFt: number, room = Infinity): AlcakYer {
+  const A = HAVADA.alcak, w = 2 * radius;
+  const ust = fig?.ust ?? KARE.ust, alt = fig?.alt ?? KARE.alt;
+  // Boss figürü kutuya en-boy oranıyla, ayak çizgisine yaslı sığar (`TokenFigure`); sığdırılmış figürün eni kendi kaydında.
+  const en = fig?.sigdir?.en ?? (fig ? Math.min(1, (alt - ust) * fig.oran) : A.kareEn);
+  const boy = w * (fig && !fig.sigdir ? en / fig.oran : alt - ust);
+  const rx = (w * en * A.golge.en) / 2, ry = rx * A.golge.basiklik;
+  const fazla = Math.max(0, Math.min(altFt, HAVADA.ustFt) - A.enCokFt) / HAVADA.ftBolen + Math.max(0, altFt - HAVADA.ustFt) / HAVADA.ustSonrasiBolen;
+  const tam = boy * A.bosluk + ry + radius * fazla;
+  // En az 1: `kalkis > 0` "havada çiziliyor" demek.
+  const kalkis = Math.max(1, Math.min(tam, room + w * ust));
+  return { kalkis, zemin: w * (alt - 0.5) + (tam - kalkis), rx, ry, sal: boy * A.salinim.boy };
+}
+/** Salınımın başlangıç anı (ms, 0…süre): yaratık kimliğinden, her jetonda farklı ve her çizimde aynı. */
+export function salinimFazi(id: string): number {
+  let h = 7;
+  for (const k of id) h = (h * 31 + (k.codePointAt(0) ?? 0)) >>> 0;
+  return Math.round(((Math.imul(h, 2654435761) >>> 0) / 2 ** 32) * HAVADA.alcak.salinim.sureMs);
+}
+/**
+ * Figür ile gölgesi ayrı katmanlarda aynı adımda sallanır: tarayıcı animasyonu sayfa saatine bağlanır (jetonun çizim sırası
+ * değişince öğe taşınır ve animasyonu baştan başlar; gölgeninki başlamaz).
+ */
+export function salinimHizala(e: { target: EventTarget | null; currentTarget: Element }): void {
+  if (e.target !== e.currentTarget) return;
+  for (const a of e.currentTarget.getAnimations?.() ?? []) a.startTime = 0;
 }
 
 type Box = { x: number; y: number; w: number; h: number };

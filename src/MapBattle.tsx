@@ -140,7 +140,7 @@ import { movableZoneOf } from './battle/zones';
 import { DANCE_COMBINED, danceAddProblem, danceMax } from './battle/danceLights';
 import { AvatarBadge, AvatarCircle } from './ui/Avatar';
 import { JetonFigur } from './ui/JetonFigur';
-import { HAVADA, airLiftOf, airShadowBox, airShadowOpacity, altPillPos, coveredBy } from './ui/airToken';
+import { HAVADA, airLiftOf, airShadowBox, airShadowOpacity, alcakYer, altPillPos, coveredBy, salinimFazi, salinimHizala, type AlcakYer } from './ui/airToken';
 import { naturalLeft } from './ui/tokenMirror';
 import { facesLeft as tokenFacesLeft } from './ui/tokenFacing';
 import { isAirborne } from './battle/flight';
@@ -183,7 +183,8 @@ import { canBurrow } from './battle/burrow';
 import { breathesWater, breathLimit, inWater, submerged } from './battle/underwaterCore';
 import { k73cOn } from './battle/k73cSurum';
 import { airAimable } from './battle/airArea';
-import { hasStandData, katlarOf } from './battle/stand';
+import { hasStandData, katlarOf, standingOn } from './battle/stand';
+import { bossSuzulur } from './battle/suzulmeCore';
 import { climbDc, heightDelta, heightShowRule, levelFeet, rampEdges } from './battle/heights';
 import { getMonster, monsters, spells } from './data';
 import { seesTrueForm, truesightRange } from './battle/sight';
@@ -1431,12 +1432,29 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
   // Kuyruk K71c: havadaki jetonun yukarı kayması (px; düzey başına, en çok bir jeton yarıçapı) ve seçili düzeyde mi.
   // Kuyruk U1a: süzülen (yere değmez) irtifa 0'da da hafif yukarıda ve gölgeli (K71c havadaki jetonla aynı çizim).
   // GARGANTUAN-UCUS (yalnız görünüm): yükselme jeton boyuyla ve irtifayla ölçeklenir (üst sınır yok; `ui/airToken.ts`).
+  // SUZULME-GORUNUM (yalnız görünüm): alçakta uçan (≤ `alcak.enCokFt`) ya da süzülen yaratık: figür gölgesinin tam üstünde, kendi
+  // çizimiyle (`alcakYer`). Süzülen boss kendi turunda uçarken de böyle: iki çizim arasında zıplamaz. Binici bineğiyle birlikte.
+  const alcakOf = (c: Combatant): AlcakYer | null => {
+    const k = riderStack(state, c) ? state.combatants[c.riding ?? ''] ?? c : c;
+    const alt = cellsOn(state) ? Math.max(0, k.altitudeFt ?? 0) : 0;
+    const suzulen = hovers(k) || (bossSuzulur(k) && isAirborne(k));
+    if ((k.altitudeFt ?? 0) < 0 || !(suzulen || (alt > 0 && alt <= HAVADA.alcak.enCokFt && isAirborne(k) && !climbingAloft(k) && !standingOn(state, k)))) return null;
+    const R = TOKEN_R * readableScale(tokenScaleAt(k, state), readable);
+    return alcakYer(bossFigure(k.asleep ? k.avatar.asleepSrc : k.avatar.src), R, alt, tokenCenter(state, k).y - R);
+  };
   const airLift = (c: Combatant): number => {
+    const alcak = alcakOf(c);
+    if (alcak) return alcak.kalkis;
     const alt = c.altitudeFt ?? 0;
     const up = cellsOn(state) && alt > 0, hov = alt === 0 && hovers(c);
     if (!up && !hov) return 0;
     const R = TOKEN_R * readableScale(tokenScaleAt(c, state), readable);
     return airLiftOf(up ? alt : 0, hov, R, TOKEN_R, tokenCenter(state, c).y - R - HAVADA.rozet.yazi * 2.4 * Math.max(1, readable.badge));
+  };
+  /** Jeton figürünün çizildiği yer (havadaysa yukarıda; alçakta süzülende gölgesinin tam üstünde). */
+  const drawnAt = (c: Combatant): { x: number; y: number } => {
+    const q = tokenCenter(state, c), l = airLift(c);
+    return l ? { x: q.x + (alcakOf(c) ? 0 : TOKEN_R * HAVADA.kayX), y: q.y - l } : q;
   };
   const inLevel = (c: Combatant): boolean => { const b = bandOf(c); return b.lo <= airLevel && airLevel <= b.hi; };
   const onExit = props.onExit;
@@ -2555,6 +2573,12 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                 <stop offset="1" stopColor={color} stopOpacity={0} />
               </linearGradient>
             ))}
+            {/* SUZULME-GORUNUM: alçakta süzülen jetonun yumuşak gölgesi (ortası koyu, kenarı soluk). */}
+            <radialGradient id="alcak-golge">
+              <stop offset="0" stopOpacity={HAVADA.alcak.golge.koyu} />
+              <stop offset="0.45" stopOpacity={HAVADA.alcak.golge.koyu * 0.8} />
+              <stop offset="1" stopOpacity={0} />
+            </radialGradient>
           </defs>
           {(cam.big ? cam.visibleHexes : allHexes()).map((h) => (
             <polygon key={hexKey(h)} points={hexPoints(h)} className={`${hexClass(h)}${infoHex && sameHex(infoHex, h) ? ' info' : ''}`} data-hex={hexKey(h)}
@@ -2720,7 +2744,13 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
             // o yaratık havadakinin üstünde küçük halkalı jetonla gösterilir (`peeks`; denemede yarı saydamlıktan temiz).
             // GARGANTUAN-UCUS: görünen pencere (dünya birimi): kamera penceresi ya da bütün harita (irtifa rozeti kırpılmasın).
             const pillView = cam.big ? { x: cam.cam.x, y: cam.cam.y, w: cam.screen.w / cam.k, h: cam.screen.h / cam.k } : { x: 0, y: 0, w: cam.world.w, h: cam.world.h };
-            const drawnAt = (c: Combatant) => { const q = tokenCenter(state, c); const l = airLift(c); return l ? { x: q.x + TOKEN_R * HAVADA.kayX, y: q.y - l } : q; };
+            // SUZULME-GORUNUM: salınım yalnız ayakta ve bilinçli jetonda; figür ve gölgesi aynı kimlikten (binici bineğinin adımında).
+            const salOlur = fxOn && spriteAnim && !reduceMotion && !tabHidden;
+            const salStil = (c: Combatant): React.CSSProperties | undefined => {
+              const a = salOlur && c.hp > 0 && !c.asleep && !tokenFilters(c).some((f) => f === 'prone' || f === 'unconscious' || f === 'petrified') ? alcakOf(c) : null;
+              return a ? { '--sal': `${a.sal.toFixed(2)}px`, '--sal-sure': `${HAVADA.alcak.salinim.sureMs}ms`, '--sal-bekle': `${-salinimFazi(riderStack(state, c) ? c.riding ?? c.id : c.id)}ms`,
+                '--sal-golge': HAVADA.alcak.salinim.golgeBoy, '--sal-solma': HAVADA.alcak.salinim.golgeSolma } as React.CSSProperties : undefined;
+            };
             const aloftShown = ordered.filter((x) => x.view === 'normal' && airLift(x.c) > 0 && !riderStack(state, x.c) && !swallowedStack(x.c));
             const peeks = ordered.filter((b) => b.view === 'normal' && aloftShown.some((a) => a.c.id !== b.c.id
               && (b.c.altitudeFt ?? 0) < (a.c.altitudeFt ?? 0) && coveredBy(drawnAt(a.c), r * a.scale, drawnAt(b.c))));
@@ -2755,6 +2785,12 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                 {/* GARGANTUAN-UCUS: havadaki yaratığın gölgesi asıl yerde (gövde izinin ortası, gövde genişliğinde), bütün jetonların
                     altında: kendi resmi kararmış, basık ve yarı saydam; resimsiz jetonda elips. Yükseldikçe solar. */}
                 {aloftShown.map(({ c }) => {
+                  // SUZULME-GORUNUM: alçakta yumuşak oval, ayak çizgisinin yerinde; figür yükselince küçülür ve solar.
+                  const alcak = alcakOf(c);
+                  if (alcak) {
+                    const q = tokenCenter(state, c), sal = salStil(c);
+                    return <ellipse key={`sh${c.id}`} cx={q.x} cy={q.y + alcak.zemin} rx={alcak.rx} ry={alcak.ry} fill="url(#alcak-golge)" className={`alcak-golge${sal ? ' salinir' : ''}`} style={sal} onAnimationStart={salinimHizala} data-golge={c.id} />;
+                  }
                   const b = airShadowBox(bodyOf(state, c).map(hexCenter), HEX_W);
                   const op = airShadowOpacity(c.altitudeFt ?? 0);
                   const src = c.avatar.src;
@@ -2802,7 +2838,8 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                   // Taban altıgenin alt kenarı; yükseklik ~1,1 altıgen (alan önizlemesinde kısa); figürün arkasında kalır.
                   const h = HEX_H * (area ? 0.75 : 1.15);
                   const w = r * (kind === 'pickable' || kind === 'selected' ? 1.9 : area ? 2 : 2.5);
-                  const base = p.y + HEX_H * 0.42;
+                  // SUZULME-GORUNUM: alçakta süzülende halka yerde, gölgenin çevresinde.
+                  const base = p.y + (alcakOf(c)?.zemin ?? HEX_H * 0.42);
                   return (
                     <g key={c.id} className={`beam beam-${kind}`}>
                       <rect x={p.x - w / 2} y={base - h} width={w} height={h} fill={`url(#beam-${kind})`} />
@@ -2833,7 +2870,8 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                 const scale = stack ? scale0 * stack.scale : shared ? scale0 * SHARE_SHIFT.olcek : scale0;
                 const p0 = tokenCenter(state, c);
                 const lift = airLift(c);
-                const p1 = lift ? { x: p0.x + TOKEN_R * HAVADA.kayX, y: p0.y - lift } : p0;
+                const alcak = alcakOf(c), sal = salStil(c);
+                const p1 = drawnAt(c);
                 const p = stack ? { x: p1.x, y: p1.y - r * stack.lift } : shared ? { x: p1.x + r * SHARE_SHIFT.x, y: p1.y + r * SHARE_SHIFT.y } : p1;
                 const mk0 = c.hp > 0 && !c.summon?.gone && view === 'normal' ? swarmKind(c) : null;
                 if (mk0) moteItems.push({ id: c.id, x: p.x, y: p.y, r: r * Math.max(1, scale), kind: mk0 });
@@ -2858,14 +2896,17 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                 return (
                   <g key={c.id} className={dipFt === null ? cls : `${cls} dipte`}>
                     {/* GARGANTUAN-UCUS: gölge yerde ayrı katmanda (bütün jetonların altında); ip gölgeden jetonun ayağına. */}
-                    {lift > 0 && <line x1={p0.x} y1={p0.y} x2={p.x} y2={p.y + r * scale * 0.85} className="air-tether" aria-hidden="true" />}
+                    {lift > 0 && !alcak && <line x1={p0.x} y1={p0.y} x2={p.x} y2={p.y + r * scale * 0.85} className="air-tether" aria-hidden="true" />}
                     {filters.includes('prone') && <ellipse cx={p.x} cy={p.y + r * 0.62} rx={r * 0.95} ry={r * 0.32} className="prone-shadow" aria-hidden="true" />}
                     <g className="token-filter" style={look.filter || look.opacity < 1 || c.avatar.opacity !== undefined ? { filter: look.filter || undefined, opacity: look.opacity * (c.avatar.opacity ?? 1) } : undefined}
                       transform={look.shrink < 1 || look.tilt ? `translate(${p.x} ${p.y}) rotate(${look.tilt ?? 0}) scale(${look.shrink}) translate(${-p.x} ${-p.y})` : undefined}>
+                      {/* SUZULME-GORUNUM: yalnız figür sallanır; can çubuğu ve rozetler onu izler ama sallanmaz. */}
+                      <g className={sal ? 'salinir' : undefined} style={sal} onAnimationStart={sal ? salinimHizala : undefined}>
                       <JetonFigur c={c} boy={(x) => readableScale(tokenScaleAt(x, state), readable)} avatar={c.avatar} cx={p.x} cy={p.y} r={r} asleep={c.asleep === true}
                         flip={!c.civilian && facesLeft(c)} scale={scale} flying={isAirborne(c)} figure={bossFigure(c.avatar.src)} asleepFigure={uykuFig} />
                       {/* Takım halkası yalnızca resimsiz (baş harfli) jetonda: resimli jetonda `.fig ~ .ring` gizler (Görev V2). */}
                       <circle cx={p.x} cy={p.y} r={r} className="ring" />
+                      </g>
                     </g>
                     {filters.includes('rage') && c.hp > 0 && <RageFlames x={p.x} y={top} r={r * Math.max(1, scale)} />}
                     {c.unaware && <text x={p.x + r * 0.7} y={top + 6} className="unaware-mark" aria-hidden="true">?</text>}
@@ -3042,7 +3083,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
             );
           })}
           <Suspense fallback={null}>
-            <FxShots state={state} events={session.events} gecmisSonu={session.gecmisSonu} enabled={fxOn} reduceMotion={reduceMotion} geo={fxGeo} onActive={setFxShotInfo}
+            <FxShots state={state} events={session.events} gecmisSonu={session.gecmisSonu} enabled={fxOn} reduceMotion={reduceMotion} geo={{ ...fxGeo, drawnAt }} onActive={setFxShotInfo}
               lead={(fresh) => diceLead(liveDiceRolls(fresh, 0).length, timings)} />
           </Suspense>
           {outcomes.map((m) => {
