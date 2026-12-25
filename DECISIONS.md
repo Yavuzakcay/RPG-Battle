@@ -17,6 +17,20 @@ Kural sürümü 193 (191 YZ-GIZLI'nın, 192 YZ-DASH'in). Kayıt ve oda protokol�
 - **Öbür alt sınıflar:** Çoban Vahşi Öfke yoldaşı +1 (süresiz); Islık Koleji Gölge Kılığı −1; Cin'in lambası Tiny. Lambanın ayrıntısı kullanıcının önceki tarifinden: bonus eylem, uzun dinlenmede yeterlilik bonusu kadar, hız 0, saldırı, büyü ve tepki yok, ona saldırı dezavantajlı, sonraki turunun başında çıkar.
 - **Yapay zekâ:** `src/battle/ai*` değişmedi. Elemental Kılık'ı ve lambayı kullanmıyor (eskiden de kullanmıyordu), bu yüzden "Toprak seçsin" kuralına gerek kalmadı; Wild Shape'te Yırtıcı Biçim'in yüksek CR'li hayvanlarını seçebilir.
 - **Ölçülmedi:** denge ölçümü yapılmadı (yeni parti yok). Regresyon `src/sim/boyut193Regresyon.test.ts`: standart partide 193 = 192; 7. seviye paladinli sahnede gövde duvara ve başka gövdeye binmiyor, yeniden oynatma aynı.
+## YZ-DASH: koşan yaratık ek hareketini kullanır (2026-12-25; kural sürümü 192, kayıt sürümü aynı)
+
+- **Hata:** 100. sürümden beri yapay zekâ görünen düşmana yetişemeyince eylemiyle koşuyor (Dash), ama saldırısı kalmadığı için turu hemen bitiriyordu. Ek hareket yanıyordu.
+- **Yeni:** eylemiyle koşan ve o tur saldırmayan yaratık ek hareketiyle aynı düşmana yaklaşmayı sürdürür. İki taraf, boss dahil. Yalnız yapay zekâ kararı; 191 ve altı savaş aynen oynar.
+- **Kurallar aynı:** yol mesafesi, tehlikeli zemin puanı, fırsat saldırısına karşı bonus Disengage; ilk yürüyüşle aynı işlev (`ai.ts` `yaklasAdimi`).
+- **Yorumlar ⚠:**
+  - Menzilli yaratık ve büyücü düşmanın yanına koşmaz: menzilinde, hattı açık ilk yerde durur.
+  - Bu tur düşmandan uzaklaşmış yaratık ek hareketini yaklaşmaya harcamaz.
+  - Bir düşmanın yanına varan durur.
+- **Dash'in ne zaman yapıldığı değişmedi:** yalnız bütün hareketini harcayan koşar. Zorlu zemin yüzünden 1–6 altıgen hareketi artan yaratık yine koşmaz (ölçümde 16 savaşta 11 tur; koşulan tur 56).
+- **Denge (yalnız ölçüm, ayar yok; `harita/belgeler/DENGE.md`):** 5. seviye Çöl %98 → %78 (50 savaş), 100 savaşta %97 → %83. Nedeni düşman yakın dövüşçülerinin bir tur erken ulaşması. Öteki yedi satırda fark ölçüm hatası düzeyinde. Kullanıcı kararı bekliyor.
+- **Karar süresi:** aynı durumlarda ortalama +%4,5.
+- **Bilinen, dokunulmayan sorun:** Mielikki Gölü'nün gecesinde iki taraf birbirini görmeden başlar; görecek düşmanı olmayan yapay zekâ yürümediği için iki taraf da yapay zekâ iken savaş çoğu tohumda hiç başlamaz (191'de de). `akinHarita.test.ts`'in 3. tohumu bu duruma kaydı; o haritada 1, 2, 13 sınanır.
+- **Doğrulama:** typecheck; yapay zekâyı kullanan 144 test dosyası (bir kırmızı: yukarıdaki Akın haritası, tohumu değiştirildi, yeniden yeşil); regresyon `yzDash192Regresyon.test.ts` (dört senaryo, 5 ft ve 3 ft: ilk Dash'e dek 192 = 191), 190 ve 191 regresyonları; build; aktarıcı tür denetimi. check:harita ve check:ses atlandı (ilgisiz).
 ## KUCUK-ARTIK-3: çağrılan yaratık adları, aktarıcı denetimi (2026-12-25; kural, kayıt ve oda protokolü sürümü değişmedi)
 
 - Ek paketin ve eşyanın çağırdığı yaratığın adı İngilizce arayüzde İngilizce ("Sadık Yoldaş" → "Loyal Companion"). Ad pakette zaten iki dilde; arayüz çağıranın taşıdığı paketten okur (`src/ui/reasons.ts` `adlariKoru`), ikinci tablo yok. Motorun yazdığı ad aynı.

@@ -2,6 +2,24 @@
 
 5. seviye 5 kişilik parti (Bor, Mira, Tavi, Sela, Kael), her senaryo 200 savaş, tohum 1–200, iki taraf da yapay zekâ ile. Komut: `npm run sim -- 200`. Hedef: parti galibiyeti %60–80. Canavar sayıları ve değerleri değiştirilmedi.
 
+## Not: YZ-DASH (2026-12-25, kural sürümü 192) — 5. seviye Çöl belirgin zorlaştı (−14 ±4, 100 savaş); öteki satırların farkı ölçüm hatası düzeyinde ⚠
+
+Yetişemeyip koşan yaratık (Dash) artık ek hareketiyle de yaklaşıyor. Aynı tohumlar (1–50) 191 ve 192 ile, standart parti, iki taraf da yapay zekâ, Normal zorluk. Yalnız ölçüm; ayar yapılmadı, düşman listesine dokunulmadı. ± eşli farkın standart hatasıdır.
+
+| Seviye | Senaryo | 191 | 192 | Fark | Tur | Ölen (savaş başına) |
+|---:|---|---:|---:|---:|---:|---:|
+| 1 | Çöl | %70 | %74 | +4 ±7 | 8,0 → 8,1 | 0,76 → 0,80 |
+| 1 | Kale | %70 | %58 | −12 ±10 | 8,7 → 7,8 | 0,68 → 0,82 |
+| 1 | Mağara | %26 | %32 | +6 ±7 | 6,0 → 6,0 | 0,82 → 0,74 |
+| 1 | Orman | %58 | %48 | −10 ±9 | 6,6 → 6,3 | 0,74 → 0,68 |
+| 5 | Çöl | %98 | %78 | **−20 ±6** ⚠ | 6,6 → 7,1 | 0,16 → 0,36 |
+| 5 | Kale | %32 | %36 | +4 ±9 | 8,7 → 7,5 | 0,74 → 0,42 |
+| 5 | Mağara | %88 | %92 | +4 ±6 | 6,7 → 7,0 | 0,22 → 0,14 |
+| 5 | Orman | %90 | %86 | −4 ±6 | 6,1 → 6,2 | 0,20 → 0,22 |
+
+- **5. seviye Çöl:** 51–100 tohumlarında %96 → %88 (−8 ±5); 100 savaşta birlikte %97 → %83 (−14 ±4). Nedeni düşmanın Dash'i: yalnız düşman koşunca %78, yalnız parti koşunca %98 (1–50). Giant Scorpion, Death Dog ve Giant Hyena partiye bir tur erken ulaşıyor.
+- **Karar süresi** (aynı durumlarda 191 ve 192, 8 satır × 2 savaş, 2.631 karar): ortalama 18,2 → 19,0 ms (+%4,5). Artışın tamamı eskiden boş geçen "Dash'ten sonraki adım"dan; o adım ortalama 17 ms.
+
 ## Not: YZ-GIZLI (2026-12-25, kural sürümü 191) — 5. seviyede 8 satırın 7'si 10 puanın içinde; 1. seviyede goblinli savaşlar Normal'de 24–32 puan zorlaştı, Kolay'da zorlaşmadı
 
 Aynı tohumlarla önce ve sonra, iki taraf da yapay zekâ, Normal zorluk. "Önce" kural sürümü 188, "Sonra" bu işin kuralları (ölçüldüğünde 189 numaralıydı, birleştirmede 191 oldu). Düşman listesine ve parametrelere dokunulmadı. **Karar (kullanıcı):** goblinler Normal ve Usta'da gizlenir, Kolay'da düşman gizlenmez. ± eşli farkın standart hatasıdır.
