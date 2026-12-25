@@ -4,10 +4,12 @@
  * değişince `useLang` kullanan kök yeniden çizer. Kayıtlı dil EN ise `main.tsx` ilk çizimden önce `ensureLang()` bekler.
  */
 import { useSyncExternalStore } from 'react';
+import { dilYaz, getLang } from './dil';
 import { STRINGS_TR, addTrExtra, type Lang, type Strings } from './strings';
 import { setIssueTexts, setMcIssueTexts } from '../rules/issueText';
 
 export type { Lang, Strings };
+export { getLang };
 export const LANGS: readonly Lang[] = ['tr', 'en'];
 const KEY = 'rpg-battle-lang';
 
@@ -19,12 +21,10 @@ function load(): Lang {
   }
 }
 
-let current: Lang = load();
+dilYaz(load());
 const listeners = new Set<() => void>();
 /** Yüklenmiş metin tabloları (TR her zaman). */
 const tables: Partial<Record<Lang, Strings>> = { tr: STRINGS_TR };
-
-export const getLang = (): Lang => current;
 
 /** Kuyruk 34a M0: Türkçe savaş metinleri (tembel parça) bir kez yüklenip TR tablosuna eklenir. */
 let trExtra: Promise<void> | null = null;
@@ -48,11 +48,11 @@ export function registerLang(lang: Lang, table: Strings): void {
 /** Kayıtlı dilin metinleri hazır olsun (ilk çizimden önce). Yüklenemezse Türkçe. */
 export async function ensureLang(): Promise<void> {
   await loadTrExtra();
-  try { await loadLang(current); } catch { current = 'tr'; }
+  try { await loadLang(getLang()); } catch { dilYaz('tr'); }
 }
 
 function apply(lang: Lang): void {
-  current = lang;
+  dilYaz(lang);
   try { localStorage.setItem(KEY, lang); } catch { /* yalnızca bu oturumda */ }
   if (typeof document !== 'undefined') document.documentElement.lang = lang;
   for (const f of listeners) f();
@@ -60,13 +60,13 @@ function apply(lang: Lang): void {
 
 /** Dili değiştirir; tablo yüklü değilse önce yüklenir (yüklenene dek eski dil kalır). */
 export function setLang(lang: Lang): void {
-  if (lang === current) return;
+  if (lang === getLang()) return;
   if (tables[lang]) { apply(lang); return; }
   void loadLang(lang).then(() => apply(lang), () => { /* yüklenemedi: dil değişmez */ });
 }
 
 /** Geçerli dilin metinleri (yüklenmemişse Türkçe). */
-export const t = (): Strings => tables[current] ?? STRINGS_TR;
+export const t = (): Strings => tables[getLang()] ?? STRINGS_TR;
 // Görev SD4: kural modüllerinin oluşturucu sorun metinleri arayüz diliyle (saf modüller i18n'i içe aktarmaz).
 setIssueTexts(() => t().issues);
 setMcIssueTexts(() => t().mcIssues);
