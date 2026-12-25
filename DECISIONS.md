@@ -20,6 +20,14 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **İngilizce:** 34 kartın İngilizce açıklaması Türkçeydi, çevrildi; özellik adları aynı.
 - **Regresyon:** dokunulan alt sınıf yokken 196 = 195 (dört senaryo, 5 ft ve 3 ft). Denge ölçülmedi. Belirgin güçlenen: Fetih Töresi (20), Keskinlik Disiplini, Işık Disiplini 17, Muhafız Töresi 20.
 - **Doğrulama:** typecheck, ilgili testler, build (ana parça 496,58 / 500 kB). check:harita ve check:ses atlandı (ilgisiz).
+## METIN-DENETIM-2: kartta yazıp oyunda olmayan etkiler (2026-12-25; yalnız rapor, kural ve kayıt sürümü aynı)
+
+- **Rapor:** `harita/belgeler/METIN-DENETIM-2.md`. Veri, kod ve test değişmedi; denemelerin geçici betikleri depoda yok.
+- **Kapsam (kullanıcı kararı):** bizim 13 alt sınıf (12 imza + Karadul), katalog eşyalarının `calisir` güçleri, SRD dışı yaratıklar, 108 paket alt sınıfının bütün özellikleri (`kismi` ve `hikaye` dahil). Güçler gerçek motorda oynatıldı; denenmeyen satırda "denenmedi" yazıyor.
+- **Sonuç:** 84 özellikte 24, 935 eşya gücünde 33, 204 yaratıkta 27 eksik satır; 452 paket özelliğinin 223'ü metindeki gibi, 200'ü eksik, 29'u hiç çalışmıyor (kural 195). En çok fark edilecek 20 eksik ve 121 alt sınıfın dökümü belgenin sonunda.
+- **Sayım (yorum):** metindeki etkilerden biri bile oyunda yoksa özellik "eksik", hiçbiri yoksa "hiç" sayıldı. `hikaye` işaretli özelliğin metninde savaş etkisi yoksa "tam". Yalnız sayısı farklı olanlar (49) ayrı sayıldı.
+- **İlk rapor değişmedi (yorum):** `ALT-SINIF-METIN-DENETIM.md`'nin yanlış ya da düzelmiş satırları yeni belgede yazıyor; o dosyayı ALT-SINIF-VERI-1 de değiştiriyor.
+- **4. grup açık (kullanıcı kararı):** ilk rapordaki 83 "Evet" satırını ALT-SINIF-VERI-1 düzeltiyor. #280'in 22 satırı birleşmiş kodda doğrulandı: 17'si tamam, 5'inde kartın bir parçası hâlâ yok. 61 satır bekliyor; PR'ları birleştikçe denenecek, hepsi birleşmeden grup kapanmayacak.
 
 ## ALT-SINIF-VERI-1 PR 1: kartında yazan eksik alt sınıf etkileri (2026-12-25; kural sürümü 195, kayıt sürümü aynı)
 
