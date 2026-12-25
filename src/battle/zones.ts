@@ -12,6 +12,8 @@
  * - Dokunulamaz çağrılar (Flaming Sphere, ruh sürüsü) alanlardan etkilenmez.
  */
 import { zoneSpellImmune } from './bossSavunma';
+import { gemHatOf } from './gemTam2Core';
+import { formMonsterId } from './shapeMonsterCore';
 import { katalog109On } from './katalog109Surum';
 import { sourceDown } from './sourceDown';
 import { b94On } from './b94Surum';
@@ -535,8 +537,11 @@ export function profileIn(state: BattleState, c: Combatant, spell = false,
   // Görev KATALOG-GUC-TAM (109+): hasarı verenin direnç delmesi (Ten Seals Core, Cosmic Star Flame, Sporoth zehri; `k109.pierceResist`).
   // Görev METIN-DUZELT PR B (199+): bağlı silahın ya da yakın dövüşün delmesi büyü ve alan hasarına geçmez (`delmeGecerli`).
   const p2 = source && katalog109On(state) ? pierced(p1, source, metinDuzelt2On(state) ? (id) => delmeGecerli(source, id) : undefined) : p1;
+  // Görev METIN-DUZELT PR B (199+): Alpha Resonance: Alfa hattının gök gürültüsü hasarında direnç yok (`k109.hattaDirencsiz`).
+  const hatli = source && metinDuzelt2On(state) ? c.effects?.find((e) => e.k109?.hattaDirencsiz)?.k109?.hattaDirencsiz : undefined;
+  const p3 = hatli && source && gemHatOf(formMonsterId(source))?.hat === hatli.hat ? { ...p2, resistances: p2.resistances.filter((x) => x !== hatli.tur) } : p2;
   // Görev KATALOG-GUC-TAM (109+): direnç kaybı (Delta Yetişkin nefesi; `k109.noResist`).
-  const p = katalog109On(state) && c.effects?.some((e) => e.k109?.noResist) ? { ...p2, resistances: [] } : p2;
+  const p = katalog109On(state) && c.effects?.some((e) => e.k109?.noResist) ? { ...p3, resistances: [] } : p3;
   return c.pos && silencedAt(state, c.pos) && !p.immunities.includes('thunder') ? { ...p, immunities: [...p.immunities, 'thunder'] } : p;
 }
 

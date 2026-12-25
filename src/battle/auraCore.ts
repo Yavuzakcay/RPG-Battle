@@ -12,6 +12,7 @@
  * Saf; `rng` enjekte.
  */
 import { yakindaOn } from './yakindaSurum';
+import { yanilsamaMi } from './yaratik199';
 import motion from '../../data/hareket.json';
 import { globalRule } from './ruleControl';
 import { ruleVersion } from './ruleVersion';
@@ -61,7 +62,7 @@ export type AuraEffect =
   | { kind: 'pull'; ft: number }
   /** Pasif: aldığı iyileşme bu katsayıyla (Cerbones Faz 2; en düşüğü). */
   | { kind: 'healMult'; mult: number }
-  | { kind: 'cleanse'; conditions: string[]; dice?: string; type?: string }
+  | { kind: 'cleanse'; conditions: string[]; dice?: string; type?: string; /** Görev METIN-DUZELT PR B (199+ verisi): yanılsamaları da dağıtır. */ yanilsama?: boolean }
   /** KANCA-122 (122+): auradaki yaratık iyileşir (Cuggul Korucusu Ağla Bir; 121 ve altı işlemez). */
   | { kind: 'heal'; dice: string }
   /** GEM-TAM Faz 1 (132+): pasif AC eki (`syncAuras` → `auraAc`; `effectiveAc`). */
@@ -257,6 +258,7 @@ function fireAura(state: BattleState, owner: Combatant, spec: AuraSpec, v: Comba
       const gone = e.conditions.filter((x) => v.conditions.includes(x));
       for (const x of gone) out.push({ type: 'map_effect', rule: 'auraCore', targetId: v.id, text: `${spec.name}: ${x} silindi`, removeCondition: x });
       for (const fx of v.effects ?? []) if (fx.grants?.some((g) => e.conditions.includes(g))) out.push({ type: 'effect_ended', targetId: v.id, effectId: fx.id, name: fx.name, reason: 'dispelled' });
+      if (e.yanilsama) for (const fx of v.effects ?? []) if (yanilsamaMi(state, v, fx) && !fx.grants?.some((g) => e.conditions.includes(g))) out.push({ type: 'effect_ended', targetId: v.id, effectId: fx.id, name: fx.name, reason: 'dispelled' });
       if (e.dice && (gone.length || v.effects?.some((fx) => fx.grants?.some((g) => e.conditions.includes(g))))) out.push(damageEffect(v, 'auraCore', spec.name, { dice: e.dice, type: e.type ?? 'force' }, rng));
     }
     if (e.kind === 'condition' && failed && !v.conditions.includes(e.condition)) out.push({ type: 'map_effect', rule: 'auraCore', targetId: v.id, text: spec.name, addCondition: e.condition });

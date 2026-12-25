@@ -1202,7 +1202,7 @@ export const en: Strings = {
     guc: {
       gamma: (n: string): string => `everyone in the party gains ${n} temporary HP at the start of battle`, sigma: (n: string): string => `everyone in the party heals ${n} after a won battle`,
       alpha: 'the party breathes water, swims and has advantage on checks in water during battle', omega: 'no difficult terrain for the party within 30 ft; hidden objects are easier to find',
-      delta: 'rests remove 1 extra Exhaustion',
+      delta: (yalnizUzun: boolean): string => `${yalnizUzun ? 'long rests' : 'rests'} remove 1 extra Exhaustion`,
     },
     sahibi: (kim: string): string => `Companion of ${kim}`,
   },

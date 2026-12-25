@@ -335,6 +335,8 @@ function executeInner(state: BattleState, cmd: Command, ctx: CommandContext, rng
   // Kuyruk S1: haritadan ayrılma, büyünün yapımıyla aynı yol (eylem, slot, hedef denetimi).
   // Hazırla (Ready): tutulan büyünün salınması yalnız motorun iç komutu (tepkiyle; `ready.ts`).
   if (cmd.type === 'cast_spell' && cmd.fromReady) return fail('Hazırlanan büyü yalnız tetikle salınır.');
+  // Görev METIN-DUZELT PR B (199+): geri sekme yalnız kabuğun kendi yolundan (`katalog109.ts`).
+  if (cmd.type === 'cast_spell' && cmd.sekti) return fail('Kendini hedefleyemezsin.');
   if (cmd.type === 'retreat') return execute(state, { type: 'cast_spell', actorId: cmd.actorId, spellName: cmd.spellName, targetIds: cmd.targetIds, ...(cmd.slotLevel ? { slotLevel: cmd.slotLevel } : {}) }, ctx, rng);
   // Eylem ekonomisi: komut çalışmadan önce harcanabilir mi bakılır, başarılıysa harcanır
   // (olay, komutun olaylarının ardına eklenir; ikisi farklı alanları değiştirir).

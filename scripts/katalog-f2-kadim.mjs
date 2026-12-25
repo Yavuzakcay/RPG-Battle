@@ -240,7 +240,7 @@ function captiveDragon() {
     dex: { type: 'dragon', alignment: 'Chaotic Neutral', conditionImmunities: ['Frightened', 'Paralyzed', 'Petrified', 'Unconscious'] },
     efsanevi: { uses: 3, srd: 'KATALOG-F2 (KATALOG-F2-OZELLIKLER.md §1): Efsanevi Eylem hakkı 3/tur; SRD 5.2.1: her eylem 1 hak (KATALOG-LA-SRD, puan bedeli kaldırıldı)', actions: [
       { id: 'tail', tr: 'Kuyruk', en: 'Tail', kind: 'strike', attack: 'Tail' },
-      { id: 'wing-storm', tr: 'Kanat Fırtınası', en: 'Wing Storm', kind: 'save', oncePerTurn: true, save: 'dex', dc: 26, area: { shape: 'emanation', sizeFt: 25, origin: 'self' }, damage: '3d8+10', damageType: 'bludgeoning', conditions: ['Prone'] },
+      { id: 'wing-storm', tr: 'Kanat Fırtınası', en: 'Wing Storm', kind: 'save', oncePerTurn: true, save: 'dex', dc: 26, area: { shape: 'emanation', sizeFt: 25, origin: 'self' }, damage: '3d8+10', damageType: 'bludgeoning', conditions: ['Prone'], moveAfterFt: 50 },
     ] },
     features: [
       ['trait', 'Legendary Resistance (4/Day)', 'Başarısız olduğu kurtarma zarını başarılı sayar (günde 4 kez).', 'If the dragon fails a saving throw, it can choose to succeed instead (4/Day).'],
@@ -309,8 +309,8 @@ function dragonOfHexonia(variant) {
       yon: variant === 'a' ? 'sag' : 'sol', ...(variant === 'b' ? { gizli: true } : {}) },
     efsanevi: { uses: 5, srd: 'KATALOG-F2 (KATALOG-F2-OZELLIKLER.md §2): Efsanevi Eylem hakkı 5/tur; SRD 5.2.1: her eylem 1 hak (KATALOG-LA-SRD, puan bedeli kaldırıldı)', actions: [
       { id: 'tectonic-shift', tr: 'Tektonik Kayma', en: 'Tectonic Shift', kind: 'quake', oncePerTurn: true, radiusFt: 60 },
-      { id: 'lightning-spear-rain', tr: 'Yıldırım Mızrağı Yağmuru', en: 'Lightning Spear Rain', kind: 'save', oncePerTurn: true, save: 'dex', dc: 32, area: { shape: 'sphere', sizeFt: 10, origin: 'point', rangeFt: 120 }, damage: '8d10', damageType: 'lightning' },
-      { id: 'ten-seals-burst', tr: 'On Mühür Patlaması', en: 'Ten Seals Burst', kind: 'save', oncePerTurn: true, save: 'con', dc: 32, area: { shape: 'emanation', sizeFt: 60, origin: 'self' }, damage: '12d10', damageType: 'force' },
+      { id: 'lightning-spear-rain', tr: 'Yıldırım Mızrağı Yağmuru', en: 'Lightning Spear Rain', kind: 'save', oncePerTurn: true, save: 'dex', dc: 32, area: { shape: 'sphere', sizeFt: 10, origin: 'point', rangeFt: 120 }, damage: '8d10', damageType: 'lightning', saveEk: [{ dice: '8d10', type: 'force' }] },
+      { id: 'ten-seals-burst', tr: 'On Mühür Patlaması', en: 'Ten Seals Burst', kind: 'save', oncePerTurn: true, save: 'con', dc: 32, area: { shape: 'emanation', sizeFt: 60, origin: 'self' }, damage: '12d10', damageType: 'force', saveEk: [{ dice: '12d10', type: 'radiant' }], dostHp: 100, dagit: true },
     ] },
     features: [
       ['trait', 'Legendary Resistance (6/Day)', 'Başarısız kurtarma zarını başarılı sayar ve üzerindeki bir olumsuz etkiyi siler (günde 6 kez).', 'If the dragon fails a saving throw, it can choose to succeed instead and remove one negative effect on itself (6/Day).'],
@@ -372,7 +372,7 @@ function cosmicPhoenix(id) {
     dex: { type: 'celestial', alignment: 'Chaotic Good', conditionImmunities: ['Blinded', 'Charmed', 'Exhaustion', 'Frightened', 'Grappled', 'Paralyzed', 'Petrified', 'Poisoned', 'Prone', 'Restrained', 'Unconscious'],
       ...(id.endsWith('-savas') ? { gizli: true } : {}) },
     efsanevi: { uses: 3, srd: 'KATALOG-F2 (KATALOG-F2-OZELLIKLER.md §3): Efsanevi Eylem hakkı 3/tur; SRD 5.2.1: her eylem 1 hak (KATALOG-LA-SRD, puan bedeli kaldırıldı)', actions: [
-      { id: 'ember-wing-flap', tr: 'Köz Kanat Çırpışı', en: 'Ember Wing Flap', kind: 'save', oncePerTurn: true, save: 'dex', dc: 27, half: true, area: { shape: 'emanation', sizeFt: 25, origin: 'self' }, damage: '4d8', damageType: 'fire' },
+      { id: 'ember-wing-flap', tr: 'Köz Kanat Çırpışı', en: 'Ember Wing Flap', kind: 'save', oncePerTurn: true, save: 'dex', dc: 27, half: true, area: { shape: 'emanation', sizeFt: 25, origin: 'self' }, damage: '4d8', damageType: 'fire', moveAfterFt: 50 },
     ] },
     features: [
       ['trait', 'Legendary Resistance (4/Day)', 'Başarısız kurtarma zarını başarılı sayar (günde 4 kez).', 'If the phoenix fails a saving throw, it can choose to succeed instead (4/Day).'],
@@ -456,7 +456,7 @@ function oceanNightmare(phase) {
       ['trait', 'Amphibious', 'Hem havada hem suda soluyabilir.', 'It can breathe air and water.'],
       ['trait', 'Siege Monster', 'Gemilere, nesnelere ve yapılara iki kat hasar verir.', 'It deals double damage to ships, objects, and structures.'],
       ['trait', 'Freedom of Movement', 'Büyüyle yavaşlatılamaz, tutulamaz, bağlanamaz.', 'Magic can\'t slow it, hold it, or bind it.'],
-      ['trait', 'Legendary Resistance (4/Day, or 5/Day in Lair)', 'Başarısız kurtarma zarını başarılı sayar (günde 4, inde 5 kez; MONSTER-BOSS-DENGE: önce 3).', 'If it fails a saving throw, it can choose to succeed instead (4/Day, or 5/Day in its lair).'],
+      ['trait', 'Legendary Resistance (4/Day, or 5/Day in Lair)', 'Başarısız kurtarma zarını başarılı sayar (günde 4 kez; inindeyken 5, savaşta bunu Game Master uygular).', 'If it fails a saving throw, it can choose to succeed instead (4/Day; 5/Day in its lair, which the Game Master applies).'],
       ['trait', 'Dread Tide', '30 ft aurasına giren ya da turuna orada başlayan düşman DC 23 WIS kurtarma zarı atar; kaybederse 1 tur saldırı ve kurtarma zarlarından 1d4 düşer.', 'A foe that enters its 30-foot aura or starts its turn there makes a DC 23 Wisdom saving throw. On a failure it subtracts 1d4 from attack rolls and saving throws for 1 round.'],
       ['trait', 'Alpha Resonance', 'Savaşta Alfa hattından (mavi) bir ejderha varsa, o ejderhanın gök gürültüsü hasarı bu yaratığın direncini yok sayar.', 'If an Alpha-line (blue) dragon is in the battle, that dragon\'s Thunder damage ignores this creature\'s Resistance.'],
       ...(sea ? [
@@ -524,7 +524,7 @@ function titanOfNightmare() {
     features: [
       ['trait', 'Amphibious', 'Hem havada hem suda soluyabilir.', 'It can breathe air and water.'],
       ['trait', 'Siege Monster', 'Gemilere, nesnelere ve yapılara iki kat hasar verir.', 'It deals double damage to ships, objects, and structures.'],
-      ['trait', 'Legendary Resistance (5/Day, or 6/Day in Lair)', 'Başarısız kurtarma zarını başarılı sayar (günde 5, inde 6 kez).', 'If it fails a saving throw, it can choose to succeed instead (5/Day, or 6/Day in its lair).'],
+      ['trait', 'Legendary Resistance (5/Day, or 6/Day in Lair)', 'Başarısız kurtarma zarını başarılı sayar (günde 5 kez; inindeyken 6, savaşta bunu Game Master uygular).', 'If it fails a saving throw, it can choose to succeed instead (5/Day; 6/Day in its lair, which the Game Master applies).'],
       ['trait', 'Non-Euclidean Aura', '60 ft içine giren ya da turuna orada başlayan düşman DC 26 WIS kurtarma zarı atar; kaybederse 1 tur Cosmic Madness yaşar: saldırı ve kurtarma zarlarından 1d6 düşer, tepki kullanamaz, 1d6\'da 1–2 gelirse ilk saldırısını en yakın müttefikine yapar.', 'A foe that enters the area within 60 feet or starts its turn there makes a DC 26 Wisdom saving throw. On a failure it suffers Cosmic Madness for 1 round: it subtracts 1d6 from attack rolls and saving throws, can\'t take Reactions, and on a 1–2 on a d6 makes its first attack against the nearest ally.'],
       ['trait', 'Alpha Resonance', 'Savaşta Alfa hattından (mavi) bir ejderha varsa, o ejderhanın gök gürültüsü hasarı bu yaratığın direncini yok sayar.', 'If an Alpha-line (blue) dragon is in the battle, that dragon\'s Thunder damage ignores this creature\'s Resistance.'],
       ['trait', 'The Sleeper Awakens', 'Titan canının yarısının altına inince (Bloodied) bir kez tetiklenir; ek can yok. Bütün su ve kıyı altıgenleri zorlu arazi olur, her tur başında düşmanlar DC 26 STR kurtarma zarında başarısız olursa merkeze 15 ft çekilir, aura 90 ft\'e çıkar ve Multiattack 4 dokunaç vurur.', 'It triggers once when the Titan drops below half its Hit Points (Bloodied); no extra Hit Points. All water and shore hexes become Difficult Terrain, at the start of each round foes that fail a DC 26 Strength saving throw are pulled 15 feet toward the center, the aura grows to 90 feet, and Multiattack strikes with 4 tentacles.'],

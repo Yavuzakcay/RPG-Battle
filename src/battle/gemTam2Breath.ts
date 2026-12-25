@@ -10,10 +10,11 @@ import { riderOf } from './riders';
 import { formMonsterId } from './shapeMonsterCore';
 import { gemKademe, gemNefes } from './gemTam2Core';
 import { ruleVersion } from './ruleVersion';
+import { metinDuzelt2On } from './metinDuzelt2Surum';
 import type { ActiveEffect, BattleEvent, BattleState, Combatant } from './types';
 import type { Rng } from '../rules/dice';
 
-type Sure = 'ownTurnEnd' | 'sourceTurnStart' | 'grapple' | `rounds:${number}`;
+type Sure = 'ownTurnEnd' | 'ownTurnStart' | 'sourceTurnStart' | 'grapple' | `rounds:${number}`;
 const scaleSure = (sure: Sure, k: number): Sure =>
   k < 2 ? sure : sure.startsWith('rounds:') ? `rounds:${Number(sure.slice(7)) * k}` as Sure : sure === 'grapple' ? sure : `rounds:${k}` as Sure;
 const scaleDice = (d: string, k: number): string => d.replace(/^(\d+)d/, (_m, n) => `${Number(n) * k}d`);
@@ -43,6 +44,12 @@ export function gemBreathEvents(state: BattleState, actor: Combatant, target: Co
   const out: BattleEvent[] = [];
   out.push(...a2Events(state, actor, target, attackName, rng, mid, spec));
   if (rider?.prone && !target.conditions.includes('Prone')) out.push({ type: 'condition_changed', targetId: target.id, condition: 'Prone', present: true, reason: label, sourceId: actor.id });
+  // Görev METIN-DUZELT PR B (199+): Rainbow Burst görünmez ya da gizlenmiş hedefin yerini açığa çıkarır.
+  if (sig.acigaCikar && metinDuzelt2On(state)) {
+    if (target.hidden) out.push({ type: 'revealed', actorId: target.id, reason: sig.ad });
+    if (target.conditions.includes('Invisible')) out.push({ type: 'effect_added', targetId: target.id,
+      effect: { id: `gem199:acik:${actor.id}`, name: label, sourceId: actor.id, until: state.round + k, revealed: true, icon: '🌈' } });
+  }
   if (sig.etki) {
     const { name, ...rest } = sig.etki;
     out.push({ type: 'effect_added', targetId: target.id, effect: { ...rest, id: `gem134:${sig.hat}:${actor.id}`, name: `${actor.name}: ${name}`, sourceId: actor.id, until: state.round + k } as ActiveEffect });

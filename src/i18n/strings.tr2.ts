@@ -725,7 +725,7 @@ export const TR_EXTRA = {
     guc: {
       gamma: (n: string): string => `savaş başında partide herkese ${n} geçici can`, sigma: (n: string): string => `kazanılan savaşın sonunda partide herkese ${n} iyileştirme`,
       alpha: 'savaş boyunca parti su solur, yüzer ve sudaki kontrolleri avantajla atar', omega: '30 ft yakınında partiye zorlu arazi yok; gizli nesneleri bulmak kolaylaşır',
-      delta: 'dinlenmede Exhaustion 1 fazla azalır',
+      delta: (yalnizUzun: boolean): string => `${yalnizUzun ? 'uzun ' : ''}dinlenmede Exhaustion 1 fazla azalır`,
     },
     sahibi: (kim: string): string => `${kim} adlı karakterin yoldaşı`,
   },

@@ -1,4 +1,5 @@
 /** Büyü yapma: slot harcama, saldırı ve save büyüleri, iyileştirme, durumlar. */
+import { konsantreEngeli } from './yaratik199';
 import { esyaBuyuIsabeti, esyaBuyuKipi, esyaBuyuSonrasi } from './esyaSaldiri199';
 import { dirilisYeri } from './dirilis';
 import { tekParca, vurusParcalari } from './elmasKabuk';
@@ -710,6 +711,9 @@ function executeCastAt(state: BattleState, actor00: Combatant, cmd: CastCommand,
 }
 
 function executeCastWith(state: BattleState, actor: Combatant, cmd: CastCommand, spell: Spell, rng: Rng): CommandResult {
+  // Görev METIN-DUZELT PR B (199+): Void-Lightning Strike'ın çarptığı büyücü 1 tur konsantrasyon sürdüremez (yuva harcanmaz).
+  const kesik = spell.concentration ? konsantreEngeli(state, actor) : undefined;
+  if (kesik) return fail(`${kesik.name}: konsantrasyon isteyen büyü yapılamaz.`);
   // GECE-KATALOG-KALAN (110+): Out-of-Time Storm doğrudan hedef alınan büyüyü (turda bir, saldırı iptaliyle ortak hak) boşa çıkarır.
   const oot = outOfTimeSpellEvents(state, actor, [...(cmd.targetId ? [cmd.targetId] : []), ...(((cmd as { targetIds?: string[] }).targetIds) ?? [])], spell.name);
   if (oot) {
@@ -991,7 +995,7 @@ function castSpell(state: BattleState, actor: Combatant, cmd: CastCommand, spell
     target = state.combatants[cmd.targetId];
     if (!target) return fail('Hedef bulunamadı.');
     if (!isTargetable(target)) return fail('Hedef ayakta değil.');
-    if (m.kind !== 'heal' && target.id === actor.id) return fail('Kendini hedefleyemezsin.');
+    if (m.kind !== 'heal' && target.id === actor.id && !cmd.sekti) return fail('Kendini hedefleyemezsin.');
     // Kuyruk Y1 (sürüm 55): Disintegrate kürede (Resilient Sphere) hedefi içindekine zarar vermeden küreyi yok eder.
     if (m.destroysSphere && !repeat && target.effects?.some((e) => e.sealed)) return executeDestroySphere(state, actor, cmd, spell, target);
   }

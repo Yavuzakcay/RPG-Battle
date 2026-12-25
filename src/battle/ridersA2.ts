@@ -26,7 +26,10 @@ import { autoFailsStrDexSave } from '../rules/conditions';
 import { saveDice } from './effectDice';
 import { makeTimer, saveMode, type Spec } from './durations';
 import { chargeHolds, fitsSize } from './grapple';
-import { damageEffect } from './maprules';
+import { damageEffect, saveEffect } from './maprules';
+import { metinDuzelt2On } from './metinDuzelt2Surum';
+import { cmpCode } from '../rules/order';
+import { isTargetable } from './common';
 import { forcedMove } from './motion';
 import { applyEvents } from './reduce';
 import { ruleVersion } from './ruleVersion';
@@ -39,8 +42,9 @@ export const RIDERS_A2_VERSION = 30;
 export const ridersA2On = (s: Pick<BattleState, 'kuralSurumu'>): boolean => ruleVersion(s) >= RIDERS_A2_VERSION;
 
 type Part = { dice: string; type: string };
-type Duration = 'ownTurnEnd' | 'sourceTurnStart' | 'grapple' | `rounds:${number}`;
-type EffectSpec = Partial<ActiveEffect> & { name: string; sure: Duration; unique?: boolean; replaceOwn?: boolean };
+type Duration = 'ownTurnEnd' | 'ownTurnStart' | 'sourceTurnStart' | 'grapple' | `rounds:${number}`;
+type EffectSpec = Partial<ActiveEffect> & { name: string; sure: Duration; unique?: boolean; replaceOwn?: boolean;
+  /** Görev METIN-DUZELT PR B: düzeltmeden önceki süre (`surum` altındaki savaş eskisi gibi). */ sureEski?: { surum: number; sure: Duration } };
 export interface A2Spec {
   conditions?: Array<Spec & { condition: string }>;
   conditionSave?: { ability: Ability; dc: number };
@@ -69,6 +73,8 @@ export interface A2Spec {
    * saldırandan uzağa `pushFt` savrulur, isteğe bağlı Prone (Landslide Tail); `dropConc`: hedefin konsantrasyonu biter (Alfa nefesi).
    */
   splash?: { radiusFt: number; pushFt: number; prone?: boolean };
+  /** Görev METIN-DUZELT PR B (199+): itilen (fırlatılan) hedefin indiği yerin çevresindekiler de kurtarma zarı atar (Cosmic Fling). */
+  inis?: { radiusFt: number; save: { ability: Ability; dc: number }; parts: Part[]; prone?: boolean };
   dropConc?: boolean;
   /** Görev YAKINDA-SIFIR (136): bilgi eki (Sprite Heart Sight: hedefin duyguları günlüğe; `map_note`). */
   bilgi?: 'duygu';
@@ -125,8 +131,10 @@ const PARTY_LIKE = (c: Combatant) => !c.monsterId || c.side === 'party';
 
 /** Süren etki: süre ifadesi `sure` → bitiş alanları. */
 function effectOf(state: BattleState, actor: Combatant, attackName: string, spec: EffectSpec, idFor: string): ActiveEffect {
-  const { sure, unique: _u, replaceOwn: _r, noBreath, ...rest } = spec;
+  const { sure: sure0, sureEski, unique: _u, replaceOwn: _r, noBreath, ...rest } = spec;
+  const sure = sureEski && ruleVersion(state) < sureEski.surum ? sureEski.sure : sure0;
   const dur: Partial<ActiveEffect> = sure === 'ownTurnEnd' ? { untilOwnTurnEnd: true, until: state.round + 2 }
+    : sure === 'ownTurnStart' ? { untilOwnTurnStart: true, until: state.round + 2 }
     : sure === 'sourceTurnStart' ? { untilSourceTurn: true, until: state.round + 2 }
       : sure === 'grapple' ? { whileGrappledBy: actor.id, until: state.round + 14400 }
         : { until: state.round + Number(sure.slice(7)) };
@@ -310,6 +318,34 @@ export function a2Events(state: BattleState, actor: Combatant, target: Combatant
     const p = a.push;
     const feet = p.adjacent ? Math.max(0, hexToFt(distance(actor.pos, target.pos as Offset) - 1, state)) : p.ft;
     if (feet > 0) out.push(...forcedMove(cur, target.id, p.mode, feet, actor.id, rng, { origin: actor.pos }));
+    if (a.inis && metinDuzelt2On(state)) out.push(...inisEvents(applyEvents(state, out), actor, target.id, a.inis, label, rng));
+  }
+  return out;
+}
+
+/** Fırlatılanın indiği yerin çevresi (`inis`): fırlatan ve fırlatılan dışında herkes kurtarma zarı atar; başarıda yarı hasar, Prone yok. */
+function inisEvents(state: BattleState, actor: Combatant, thrownId: string, sp: NonNullable<A2Spec['inis']>, label: string, rng: Rng): BattleEvent[] {
+  const at = state.combatants[thrownId]?.pos;
+  if (!at) return [];
+  const out: BattleEvent[] = [];
+  const near = Object.values(state.combatants).filter((o) => o.id !== actor.id && o.id !== thrownId && o.hp > 0 && o.pos && isTargetable(o) && hexToFt(uzak166(state, o, at), state) <= sp.radiusFt)
+    .sort((x, y) => cmpCode(x.id, y.id));
+  for (const o of near) {
+    const [ana, ...ek] = sp.parts;
+    const ev = saveEffect(o, 'a2', `${label} (iniş)`, sp.save.ability, sp.save.dc, rng, { ...(ana ? { hit: { dice: ana.dice, type: ana.type, halfOnSave: true } } : {}), ...(sp.prone ? { onFailCondition: 'Prone' } : {}) });
+    out.push(ev);
+    const ok = ev.type === 'map_effect' && !!ev.roll?.success;
+    for (const p of ek) {
+      const cur = applyEvents(state, out).combatants[o.id] as Combatant;
+      if (cur.hp <= 0) break;
+      const h = damageEffect(cur, 'a2', `${label} (${p.type})`, { dice: p.dice, type: p.type }, rng);
+      if (ok && h.type === 'map_effect' && h.damage) {
+        const half = Math.floor(h.damage.applied / 2);
+        h.hpAfter = Math.max(0, cur.hp - half);
+        h.damage = { ...h.damage, applied: half };
+      }
+      out.push(h);
+    }
   }
   return out;
 }

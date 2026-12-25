@@ -255,7 +255,7 @@ function kayit(y) {
       damage: `${ABIL_EN[n.yetenek]} Saving Throw: DC ${T.dc}, ${alanEn(n.alan)}. Failure: ${dice ? `${avg(dice)} (${dice}) ${EN_TUR(n.tur)} damage` : 'no damage'}${kosulTxt ? ` and ${kosulTxt}` : ''}.${half ? ' Success: Half damage.' : ''}`,
       save: { ability: n.yetenek, dc: T.dc, halfOnSave: half }, ranged: true, range: [r, r], ...(dice ? { damageDice: dice, damageType: n.tur } : {}),
       ...(n.recharge ? { recharge: n.recharge } : {}), repeat: 0, area: n.alan };
-    if (n.kosul?.length) riders[n.ad] = { conditions: n.kosul.map((c) => ({ condition: c.condition, owner: 'target', ...(c.saveEnds ? { saveEnds: { ability: n.yetenek, dc: T.dc }, maxRounds: c.maxRounds ?? 10 } : { end: c.end ?? 'turnEnd', rounds: c.rounds ?? 1 }) })), status: 'uygulandı' };
+    if (n.kosul?.length) riders[n.ad] = { conditions: n.kosul.map((c) => ({ condition: c.condition, owner: 'target', ...(c.saveEnds ? { saveEnds: { ability: n.yetenek, dc: T.dc }, maxRounds: c.maxRounds ?? 10, ...(c.eski ? { eski: c.eski } : {}) } : { end: c.end ?? 'turnEnd', rounds: c.rounds ?? 1 }) })), status: 'uygulandı' };
     if (n.a2) a2[n.ad] = n.a2;
     return { atk, n };
   });

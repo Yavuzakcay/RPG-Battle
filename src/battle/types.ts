@@ -2248,6 +2248,8 @@ export type Command =
       free?: boolean;
       /** Hazırla (Ready, sürüm 90): tutulan büyünün salınması (iç komut; slot hazırlarken harcandı, sıra dışı). Dışarıdan gönderilemez. */
       fromReady?: boolean;
+      /** Görev METIN-DUZELT PR B (199+, iç komut): Spell-Reflecting Crystal Shell'den geri seken büyü (atıcı kendi hedefi olur; dışarıdan reddedilir). */
+      sekti?: true;
       /** K11: Transmuted Spell'in hedef türü. */
       transmute?: string;
       /** Kuyruk 19 (11–20): Overchannel (Evoker 14): hasar zarları en yüksek. */
