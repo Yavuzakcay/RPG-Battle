@@ -2,6 +2,15 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## KUCUK-ARTIK-2: İngilizce arayüzde Türkçe kalan metinler (2026-12-25; kural, kayıt ve oda protokolü sürümü değişmedi)
+
+- **Kapsam (kullanıcı):** motorun ret ve gerekçe metinleri, ekrana çıkan öbür motor metinleri, 34 zemin adı, 143 yadigâr metni, harita adını Türkçe yazan 6 yer. Dungeondex prospektüsü sonraya kaldı (kullanıcı).
+- **Motor aynı:** metni Türkçe üretir, kayıt ve replay değişmez; çeviri arayüzde, var olan neden tablosunun genişletilmişiyle (`data/neden-metinleri-en.json`).
+- **Tembel:** tablo yalnız İngilizce parçada. Verisi zaten iki dilli adlar kopyalanmadı, kendi kayıtlarından okunur.
+- **Kilit:** `src/ui/motorMetin.test.ts`; yeni motor metni çevirisiz eklenirse kırmızı.
+- **Ölçümün gösterdiği ek yerler:** ortam nedenleri, büyü notları, imza alt sınıf eylem adları ve oda/Akın kurulum uyarıları da çevrildi. Serüven'in ret metinleri (yaklaşık 110; menüde gizli) Türkçe kaldı.
+- **Adlar:** kahraman adı ve kâğıt boss adı çevrilmez.
+
 ## KUCUK-ARTIK-1: boss adları, haritaya özgü zemin adı (2026-12-25; kural, kayıt ve oda protokolü sürümü değişmedi)
 
 - **Yeni adlar (kullanıcı):** Galathar, Lion of Hell; Frossgarm, Blizzard Wolf; Voltallion, Thunder Stallion; Sporoth, Spore Moth; Kongark, Tyrant of the Void; Lightaur, Celestial Bull. Cerbones, Crematorium ve nefesleri eski adıyla kaldı (kullanıcı). Kimlikler (`cimbombom`, `wolfgang`, `stormer`, `mothraq`…), görseller ve kazanılmış zarlar aynı.
