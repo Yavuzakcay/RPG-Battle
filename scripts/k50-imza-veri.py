@@ -18,6 +18,10 @@ SURUM_K54B = 27
 SURUM_K54C = 28
 # Görev KANCA-122: Cuggul Korucusu ve Dalgıç (kural sürümü 122; `k122=True` → `surumMin: 122`, `eski122=True` → `surumMax: 121`).
 SURUM_K122 = 122
+# Görev METIN-DUZELT PR A (kural sürümü 198; src/battle/metinDuzeltSurum.ts, test eşitliği denetler): `metin={...}` eylem alanları 198+
+# savaşta kaydın üstüne yazılır (`imza.ts` `specAt`); 197 ve altı eski alanlarla. Kart metinleri sürümsüz.
+SURUM_METIN = 198
+HEPSI = ['acid', 'bludgeoning', 'cold', 'fire', 'force', 'lightning', 'necrotic', 'piercing', 'poison', 'psychic', 'radiant', 'slashing', 'thunder']
 
 def F(fid, level, tr, en, dtr, den, status='calisir'):
     return {'id': fid, 'level': level, 'name': {'tr': tr, 'en': en}, 'status': status, 'description': {'tr': dtr, 'en': den}}
@@ -26,13 +30,16 @@ alt = []
 eylem = {}
 pasif = []
 
-def sub(sid, cls, tr, en, rtr, ren, feats, beceri=None, kural=True, cinsiyet=None, uzmanlik=None, eskiAd=None):
+def sub(sid, cls, tr, en, rtr, ren, feats, beceri=None, kural=True, cinsiyet=None, uzmanlik=None, eskiAd=None, beceriSecimi=None):
     d = {'id': sid, 'class': cls, 'ev': True, 'evKurali': sid if kural else None, 'name': {'tr': tr, 'en': en}, 'role': {'tr': rtr, 'en': ren}, 'features': feats}
     if beceri:
         d['ekBeceriler'] = beceri
     # Görev KANCA-122: alt sınıf seviyesinde beceri uzmanlığı (yetkinlik iki kat; `ekBeceriler` yetkinliğini verir).
     if uzmanlik:
         d['ekUzmanlik'] = uzmanlik
+    # Görev METIN-DUZELT: oyuncunun seçtiği beceriler (özelliğin kartında; seçilmezse `varsayilan`; zaten yetkinse uzmanlık).
+    if beceriSecimi:
+        d['beceriSecimi'] = beceriSecimi
     # Görev KANCA-122: yeniden adlandırılan alt sınıfın eski adı (eski kayıt ve belgeler için kayıt).
     if eskiAd:
         d['eskiAd'] = eskiAd
@@ -67,14 +74,14 @@ PB = {'sayi': 'pb', 'yenilenme': 'short'}
 # ---------------- Fighter: İmparator ----------------
 s = 'imza_imparator'
 sub(s, 'fighter', 'İmparator', 'Emperor', 'Komutan: dostlarını büyüten hükümdar', 'Commander: a ruler who lifts allies', [
-    F('noble-upbringing', 3, 'Asil Terbiye', 'Noble Upbringing', 'İkna becerisinde ustasın (Korkutma yerine İkna varsayılan), bir dil daha bilirsin.', 'You gain Persuasion proficiency (default over Intimidation) and one language.'),
-    F('decree', 3, 'Buyruk', 'Decree', 'Bir dostuna seslen: hemen bir saldırı yapar. Dinlenmeden önce birkaç kez kullanırsın.', 'Call to an ally: they make an attack at once. A few times between rests.'),
+    F('noble-upbringing', 3, 'Asil Terbiye', 'Noble Upbringing', 'İkna (Persuasion) becerisinde ustasın. Savaş dışı: bir dil daha bilirsin.', 'You gain Persuasion proficiency. Out of combat: you know one more language.'),
+    F('decree', 3, 'Buyruk', 'Decree', 'Bir dostuna seslen: tepkisini harcayıp erişimindeki bir düşmana hemen vurur ya da hızının yarısı kadar güvenle yer değiştirir. Dinlenmeden önce birkaç kez kullanırsın.', 'Call to an ally: it spends its reaction to strike a foe within reach at once, or to move safely up to half its speed. A few times between rests.'),
     F('crown-presence', 7, 'Taht Varlığı', 'Crown Presence', 'Etrafındaki dostlar (sen dahil) korkuya ve büyülenmeye karşı daha dirençli olur.', 'Nearby allies (you included) resist fear and charm better.'),
-    F('royal-word', 7, 'Hükümdar Sözü', 'Royal Word', 'Bir düşmana emret; direnemezse bir tur boyunca sana vurmakta zorlanır.', 'Command a foe; if it fails to resist it struggles to hit you for a round.'),
-    F('edict', 10, 'Ferman', 'Edict', 'Ek eylem kullandığında bir dostun da ek bir eylem kazanır.', 'When you surge, an ally also gains an extra action.'),
+    F('royal-word', 7, 'Hükümdar Sözü', 'Royal Word', 'Bir düşmana emret; direnemezse bir tur boyunca sana ve yanındaki (5 ft) dostlarına vurmakta zorlanır.', 'Command a foe; if it fails to resist, it struggles to hit you and the allies next to you (5 ft) for a round.'),
+    F('edict', 10, 'Ferman', 'Edict', 'Ek eylem (Action Surge) kullandığında 60 ft içindeki bir dostun da ek bir eylem kazanır: tek saldırı, Dash, Disengage ya da Hide. Dostu oyun seçer: önce en çok saldıran, sonra en yakın. Uzun dinlenmede bir kez.', 'When you use Action Surge, an ally within 60 ft also gains an extra action: one attack, Dash, Disengage or Hide. The game picks the ally: the one with the most attacks, then the nearest. Once per long rest.'),
     F('wider-throne', 10, 'Genişleyen Taht', 'Wider Throne', "Taht Varlığı'nın alanı büyür.", 'Crown Presence reaches farther.'),
-    F('exalted-throne', 15, 'Yüce Taht', 'Exalted Throne', '10 tur boyunca dostların daha sert vurur, sen hasara dayanıklı olur ve canın yenilenir.', 'For 10 rounds allies hit harder, you resist damage and regain vigor.'),
-    F('undying-throne', 15, 'Ölümsüz Taht', 'Undying Throne', 'Ölecekken bir kez 1 canla ayakta kalırsın.', 'Once, when you would drop, you stay up at 1 HP.'),
+    F('exalted-throne', 15, 'Yüce Taht', 'Exalted Throne', '10 tur boyunca dostların daha sert vurur; sen bütün hasara dirençli olursun ve her turunun başında 2 × Fighter seviyen kadar geçici can kazanırsın.', 'For 10 rounds your allies hit harder; you resist all damage and gain temporary HP equal to twice your Fighter level at the start of each of your turns.'),
+    F('undying-throne', 15, 'Ölümsüz Taht', 'Undying Throne', 'Savaşta bir kez, ölecekken 1 canla ayakta kalırsın; 30 ft içindeki dostlarının ilk saldırısı avantajlı olur.', 'Once per battle, when you would drop, you stay up at 1 HP; the next attack of each ally within 30 ft has advantage.'),
 ], beceri=['persuasion'], cinsiyet='erkek')
 act(s, 'decree', seviye=3, tur='bonus', kaynak={'id': 'imzaBuyruk', **PB}, hedef='ally', menzilFt=30, ozel='buyruk',
     ad='Buyruk', not_='En yakın düşmana tek silah saldırısı; sürüm 28+ dostun tepkisi harcanır.')
@@ -86,10 +93,11 @@ act(s, 'royal-word', seviye=7, tur='bonus', kaynak={'id': 'imzaHukumdar', 'sayi'
 act(s, 'royal-word-2', seviye=7, tur='bonus', kaynak={'id': 'imzaHukumdar', 'sayi': 1, 'yenilenme': 'short'}, hedef='enemy', menzilFt=60, ozellikAdi='royal-word',
     save={'yetenek': 'wis', 'dc': ['str', 'cha']}, etki={'name': 'Hükümdar Sözü', 'sure': 1, 'attackDisNear': {'id': '$actor', 'ft': 5}, 'icon': '👑'},
     ad='Hükümdar Sözü', k54c=True, not_='Sana ve 5 ft içindeki dostlarına saldırırken dezavantaj (1 tur).')
+YUCE_TAHT = {'name': 'Yüce Taht', 'sure': 1, 'resist': HEPSI, 'tempHp': '$lvl2', 'icon': '👑'}
 act(s, 'exalted-throne', seviye=15, tur='bonus', kaynak={'id': 'imzaYuceTaht', 'sayi': 1, 'yenilenme': 'long'}, hedef='allies', yaricapFt=30, kendisi=True,
     etki={'name': 'Yüce Taht', 'sure': 10, 'dice': {'die': '$pbHalf', 'sign': 1, 'on': ['attack']}, 'hitDie': '$pbHalf', 'icon': '👑'},
-    kendiEtki={'name': 'Yüce Taht', 'sure': 1, 'resist': ['acid', 'bludgeoning', 'cold', 'fire', 'force', 'lightning', 'necrotic', 'piercing', 'poison', 'psychic', 'radiant', 'slashing', 'thunder'], 'tempHp': '$lvl2', 'icon': '👑'},
-    ad='Yüce Taht')
+    kendiEtki=YUCE_TAHT, metin={'kendiEtki': {**YUCE_TAHT, 'sure': 10}},
+    ad='Yüce Taht', not_='Sürüm 198+: senin direncin ve tur başı geçici canın da 10 tur (öncesinde bir tur).')
 pas(s, 'crown-presence', 7, {'aura': {'yaricapFt': {'7': 10, '10': 20}, 'save': {'7': 1, '15': 2}, 'yetenekler': ['wis']}},
     'Kurtulma bonusu WIS kurtulmalarına (korku ve büyülenme çoğunlukla WIS); auranın içi savaş başında ve her olayda yenilenir.')
 pas(s, 'undying-throne', 15, {'name': 'Ölümsüz Taht', 'deathWard': True, 'icon': '👑'}, 'Sürüm 28+: tetiklenince 30 ft içindeki dostların sonraki saldırısı avantajlı.')
@@ -100,8 +108,8 @@ pas(s, 'edict', 10, {'ferman': {'menzilFt': 60, 'kaynak': 'imzaFerman'}, 'kaynak
 # ---------------- Rogue: İnfazcı ----------------
 s = 'imza_infazci'
 sub(s, 'rogue', 'İnfazcı', 'Vigilante', 'Hüküm veren gizli avcı', 'A hidden hunter who passes verdicts', [
-    F('verdict', 3, 'Hüküm', 'Verdict', 'Gördüğün birini "hükümlü" ilan et: 10 tur boyunca ona karşı gizli saldırın çok daha sert vurur.', 'Declare a foe "condemned": for 10 rounds your sneak attacks hit it much harder.'),
-    F('masked-justice', 3, 'Maskeli Adalet', 'Masked Justice', 'Kılık değiştirmede ustasın; sezgide de ustasın.', 'You master disguise and gain Insight proficiency.'),
+    F('verdict', 3, 'Hüküm', 'Verdict', 'Gördüğün birini "hükümlü" ilan et: 10 tur boyunca ona karşı gizli saldırın çok daha sert vurur. Hükümlü ölünce vereceğin yeni hüküm hak harcamaz (turda bir).', 'Declare a foe "condemned": for 10 rounds your sneak attacks hit it much harder. When the condemned dies, your next verdict costs no use (once per turn).'),
+    F('masked-justice', 3, 'Maskeli Adalet', 'Masked Justice', 'Sezgi (Insight) becerisinde ustasın. Savaş dışı: kılık değiştirmede ustasın.', 'You gain Insight proficiency. Out of combat: you master disguise.'),
     F('final-warning', 9, 'Son Uyarı', 'Final Warning', 'Hükümlüye bir uyarı yap: direnemezse korkar ve sana vurmakta zorlanır.', 'Warn the condemned: if it fails to resist it is frightened and struggles to hit you.'),
     F('intervention', 9, 'Müdahale', 'Intervention', 'Hükümlü dostuna vurursa hemen yetişir ve ona karşılık verirsin.', 'If the condemned hits an ally you rush in and strike back.'),
     F('relentless-pursuit', 13, 'Peşini Bırakmayan', 'Relentless Pursuit', 'Hükümlü kaçamaz; nerede olduğunu bilirsin ve peşinden gidersin.', 'The condemned cannot escape you.'),
@@ -121,7 +129,7 @@ pas(s, 'execution', 17, {'kaynak': {'id': 'imzaInfaz', 'sayi': 1, 'yenilenme': '
 # 121 ve altı savaşta (`eski122`), yerine Kök Sal; Savunma Sporu, Ağın Sezgisi, Ağla Bir yalnız 122+ (`k122`).
 s = 'imza_ciftci'
 sub(s, 'ranger', 'Cuggul Korucusu', 'Cuggul Warden', 'Mantar ağının bekçisi: sporlarıyla iyileştirir, zehirler ve kök saldırır', 'Warden of the fungal web: heals, poisons and roots with spores', [
-    F('farm-lore', 3, 'Ağ Bilgisi', 'Web Lore', "Doğa becerisinde uzmanlık (yetkinlik bonusunun iki katı; Hayvan Bakımı yerine varsayılan) ve Şifacı Takımı.", 'Expertise in Nature (twice your proficiency bonus; default over Animal Handling) and the Herbalism Kit.'),
+    F('farm-lore', 3, 'Ağ Bilgisi', 'Web Lore', 'Doğa (Nature) becerisinde uzmansın: yetkinlik bonusunun iki katı. Savaş dışı: Herbalism Kit (şifalı bitki takımı) kullanırsın.', 'Expertise in Nature: twice your proficiency bonus. Out of combat: Herbalism Kit proficiency.'),
     F('provisions', 3, 'Spor Kesesi', 'Spore Pouch', 'Uzun dinlenmede yeterlilik bonusun kadar spor toplarsın. Bonus eylemle bir spor harcarsın: Şifa Sporu (30 ft içinde bir dost ya da kendin 1d4 + WIS iyileşir) ya da Zehir Sporu (30 ft içinde bir düşmana 1d4 zehir hasarı; sonraki turuna dek hızı yarıya iner).', 'You gather spores equal to your proficiency bonus on a long rest. As a bonus action spend one: Healing Spore (an ally within 30 ft or you regains 1d4 + WIS) or Poison Spore (a foe within 30 ft takes 1d4 Poison damage and has half speed until its next turn).'),
     F('defensive-spores', 7, 'Savunma Sporu', 'Defensive Spores', 'Yakın dövüşte hasar aldığında tepkinle bir spor harcarsın: saldıran CON kurtulması yapar (DC 8 + yeterlilik + WIS); başaramazsa sonraki turunun sonuna dek Poisoned olur.', 'When melee damage hits you, use your reaction and one spore: the attacker makes a CON save (DC 8 + proficiency + WIS) or is Poisoned until the end of its next turn.'),
     F('harvest', 7, 'Spor Bulutu', 'Spore Cloud', 'Bonus eylemle iki spor harcarsın (turda bir): Şifa Bulutu (30 ft içindeki dostlar 2d6 + WIS iyileşir), Kök Sal (yanındaki düşmanlar STR kurtulması yapar; başaramayan sonraki turunun sonuna dek Restrained) ya da Spor Saç (yanındaki düşmanlar CON kurtulması yapar: 2d6 zehir hasarı ve 2 tur Poisoned; başarıda yarı hasar, durum yok).', 'As a bonus action spend two spores (once per turn): Healing Cloud (allies within 30 ft regain 2d6 + WIS), Take Root (adjacent foes make a STR save or are Restrained until the end of their next turn) or Spore Burst (adjacent foes make a CON save: 2d6 Poison damage and Poisoned for 2 rounds; half damage and no condition on a success).'),
@@ -191,10 +199,10 @@ pas(s, 'vurgun', 15, {'vurgun': {'zar': '4d8', 'tur': 'force', 'save': 'con', 'd
 # ---------------- Sorcerer: Dunganga ----------------
 s = 'imza_dunganga'
 sub(s, 'sorcerer', 'Dunganga', 'Dunganga', 'Ninniyle uyutan, sepete atan', 'Lulls foes to sleep and baskets them', [
-    F('lullaby-blood', 3, 'Ninni Kanı', 'Lullaby Blood', 'Uyku, korku ve kabus büyüleri hep elinin altında. Bir ninni mırıldan: duyan düşmanlar uykulanır, yavaşlar ve vurmakta zorlanır.', 'Sleep, fear and nightmare spells are always at hand. Hum a lullaby: listening foes grow drowsy, slow and clumsy.'),
-    F('basket', 6, 'Sepet', 'Basket', 'Bir düşmanı sepete at: direnemezse birkaç tur uykuya dalıp beklemek zorunda kalır.', 'Toss a foe into the basket: if it fails to resist it sleeps for a few rounds.'),
-    F('nightmare', 14, 'Kâbus', 'Nightmare', 'Uykudan, korkudan ve büyüden etkilenmezsin; korkan düşmanlar her tur acı çeker. Ninni daha çok kişiye ulaşır.', 'Sleep, fear and charm do not affect you; frightened foes suffer each round.'),
-    F('call', 18, 'Dunganga Çağrısı', 'Call of Dunganga', '10 tur boyunca etrafını karanlık bir ninni sarar: içindeki düşmanlar uykulanır, acı çeker ve can yenileyemez.', 'For 10 rounds a dark lullaby surrounds you: foes grow drowsy, suffer and cannot heal.'),
+    F('lullaby-blood', 3, 'Ninni Kanı', 'Lullaby Blood', 'Uyku, korku ve kâbus büyüleri hep elinin altında. Bir ninni mırıldan: duyan düşmanlar uykulanır, yavaşlar ve vurmakta zorlanır. Hakların bitince ninni 1 Sorcery Point harcar.', 'Sleep, fear and nightmare spells are always at hand. Hum a lullaby: listening foes grow drowsy, slow and clumsy. Once your uses run out, the lullaby costs 1 Sorcery Point.'),
+    F('basket', 6, 'Sepet', 'Basket', 'Bir düşmanı sepete at: direnemezse birkaç tur uykuya dalıp beklemek zorunda kalır; hasar uyandırır. Hakkın bitince 3 Sorcery Point harcar.', 'Toss a foe into the basket: if it fails to resist it falls asleep for a few rounds; damage wakes it. Once your use runs out, it costs 3 Sorcery Points.'),
+    F('nightmare', 14, 'Kâbus', 'Nightmare', 'Uykudan, korkudan ve büyülenmeden (Charmed) etkilenmezsin; korkan düşmanlar her tur acı çeker. Ninni daha çok kişiye ulaşır.', 'Sleep, fear and charm (Charmed) do not affect you; frightened foes suffer each round. Your lullaby reaches more foes.'),
+    F('call', 18, 'Dunganga Çağrısı', 'Call of Dunganga', '10 tur boyunca etrafını karanlık bir ninni sarar: içindeki düşmanlar uykulanır, acı çeker, can yenileyemez ve ölüm kurtulmasında zorlanır. Sürerken Sepet\'i bonus eylemle, aynı anda yeterlilik bonusun kadar düşmana atabilirsin.', 'For 10 rounds a dark lullaby surrounds you: foes grow drowsy, suffer, cannot heal and struggle on death saves. While it lasts you can use Basket as a bonus action, on as many foes at once as your proficiency bonus.'),
     F('standing-firm', 3, 'Cesaret', 'Standing Firm', 'Etkiye direnen yaratık, o etkiye 10 tur bağışık olur.', 'A creature that resists an effect is immune to it for 10 rounds.'),
 ])
 UYKULU = {'name': 'Uykulu', 'sure': 1, 'speedMult': 0.5, 'attackDis': {}, 'icon': '💤'}
@@ -203,14 +211,17 @@ act(s, 'lullaby', seviye=3, tur='action', kaynak={'id': 'imzaNinni', **PB}, hede
     save={'yetenek': 'wis', 'dc': ['cha'], 'dezVs': ['Frightened']}, cesaret=10, etki=UYKULU, ad='Ninni', ozellikAdi='lullaby-blood',
     yedek={'id': SP, 'maliyet': 1}, yz='kontrol', yzYaklas=True,
     not_='Sürüm 27+: ücretsiz kullanım bitince 1 Büyücülük Puanı. 14. seviyede 2 kat hedef ek puan istemeden (K50 yaklaşımı).')
+SEPET = {'name': 'Sepet', 'sure': 2, 'sureEfsanevi': 1, 'grants': ['Incapacitated'], 'speedZero': True, 'breakOnDamage': True, 'icon': '🧺'}
+# Sürüm 198+: hedef uyur (Unconscious): yakından vuruş kritik, hasar uyandırır.
+SEPET_UYKU = {'etki': {**SEPET, 'grants': ['Incapacitated', 'Unconscious']}}
 act(s, 'basket', seviye=6, tur='action', kaynak={'id': 'imzaSepet', 'sayi': 1, 'yenilenme': 'long'}, hedef='enemy', menzilFt=30,
     save={'yetenek': 'wis', 'dc': ['cha'], 'dezVs': ['Frightened'], 'dezEtki': ['Uykulu']}, cesaret=10,
-    etki={'name': 'Sepet', 'sure': 2, 'sureEfsanevi': 1, 'grants': ['Incapacitated'], 'speedZero': True, 'breakOnDamage': True, 'icon': '🧺'}, ad='Sepet',
+    etki=SEPET, metin=SEPET_UYKU, ad='Sepet',
     yedek={'id': SP, 'maliyet': 3}, param={'tekAd': 'Sepet', 'cagriEtki': 'imza:imza_dunganga/call-aura'}, yz='kontrol', yzYaklas=True,
     not_='Sürüm 27+: ücretsiz kullanım bitince 3 Büyücülük Puanı; aynı anda tek sepet (Dunganga Çağrısı sürerken yeterlilik kadar).')
 act(s, 'basket-swift', seviye=18, tur='bonus', kaynak={'id': 'imzaSepet', 'sayi': 1, 'yenilenme': 'long'}, hedef='enemy', menzilFt=30,
     save={'yetenek': 'wis', 'dc': ['cha'], 'dezVs': ['Frightened'], 'dezEtki': ['Uykulu']}, cesaret=10,
-    etki={'name': 'Sepet', 'sure': 2, 'sureEfsanevi': 1, 'grants': ['Incapacitated'], 'speedZero': True, 'breakOnDamage': True, 'icon': '🧺'}, ad='Sepet (Çağrı)',
+    etki=SEPET, metin=SEPET_UYKU, ad='Sepet (Çağrı)',
     yedek={'id': SP, 'maliyet': 3}, param={'tekAd': 'Sepet', 'cagriEtki': 'imza:imza_dunganga/call-aura', 'gerekEtki': 'imza:imza_dunganga/call-aura', 'gerekAd': 'Dunganga Çağrısı'},
     yz='kontrol', ozellikAdi='call', k54b=True, not_='Dunganga Çağrısı sürerken Sepet bonus eylemle.')
 act(s, 'call', seviye=18, tur='action', kaynak={'id': 'imzaCagri', 'sayi': 1, 'yenilenme': 'long'}, hedef='enemies', yaricapFt=30,
@@ -234,9 +245,9 @@ pas(s, 'nightmare-dread', 14, {'name': 'Kâbus: Korku', 'icon': '🌙', 'auras':
 # ---------------- Warlock: Astrolog ----------------
 s = 'imza_astrolog'
 sub(s, 'warlock', 'Astrolog', 'Astrologer', 'Yıldızlardan yazgı okuyan', 'Reads and bends fate from the stars', [
-    F('expanded', 3, 'Genişletilmiş büyüler', 'Expanded Spells', 'Işık, ay ve kehanet büyüleri listene eklenir.', 'Light, moon and divination spells join your list.'),
-    F('star-reading', 3, 'Yıldız Falı', 'Star Reading', 'Bir dostuna uğur, bir düşmanına uğursuzluk getir: ilk zarı daha iyi ya da daha kötü gelir.', 'Bring luck to an ally or ill luck to a foe: their first roll goes better or worse.'),
-    F('sky-guide', 3, 'Gök Rehberi', 'Sky Guide', 'Arcana becerisinde ustasın. Açık havada kamp dinlenmesi bütün partiye +1 Moral verir (Moral açıkken).', 'You gain Arcana proficiency. A camp rest in the open air gives the whole party +1 Morale (with Morale on).', 'calisir'),
+    F('expanded', 3, 'Genişletilmiş büyüler', 'Expanded Spells', 'Işık, ay ve kehanet büyülerin hep hazırdır.', 'Your light, moon and divination spells are always prepared.'),
+    F('star-reading', 3, 'Yıldız Falı', 'Star Reading', 'Bir dostuna uğur, bir düşmanına uğursuzluk getir: ilk zarı (saldırı, kurtulma ya da yetenek kontrolü) daha iyi ya da daha kötü gelir.', 'Bring luck to an ally or ill luck to a foe: its first roll (attack, save or ability check) goes better or worse.'),
+    F('sky-guide', 3, 'Gök Rehberi', 'Sky Guide', 'Arcana becerisinde ustasın. Açık havada partice uzun dinlenme bütün partiye +1 Moral verir (Moral açıkken).', 'You gain Arcana proficiency. A long rest taken together in the open air gives the whole party +1 Morale (with Morale on).', 'calisir'),
     F('fate-turned', 6, 'Yazgı Değişir', 'Fate Turned', 'Bir dostuna isabet eden saldırıyı iskaya çevirirsin; karşılığında sonraki turunda vurmak zorlaşır.', 'Turn a hit on an ally into a miss; your own attacks suffer next turn.'),
     F('comet', 10, 'Kuyruklu Yıldız', 'Comet', 'Açık havada gökten yıldız düşür: alandakiler ışıkla yanar. Kapalı yerde çalışmaz.', 'Under open sky, call down a star: all in the area burn with light.'),
     F('seal-of-fate', 14, 'Yazgı Mührü', 'Seal of Fate', 'Açık havada bir düşmanın yazgısını mühürle: ona vurmak kolaylaşır, o ise zor kurtulur.', 'Under open sky, seal a foe’s fate: easier to hit, harder to resist.'),
@@ -249,10 +260,12 @@ act(s, 'ill-luck', seviye=3, tur='bonus', kaynak={'id': 'imzaFal', **PB}, hedef=
     not_='Dezavantaj yerine ilk zardan −1d6 (tek kullanım).')
 act(s, 'luck-2', seviye=3, tur='bonus', kaynak={'id': 'imzaFal', **PB}, hedef='ally', menzilFt=60, yz='fal',
     etki={'name': 'Uğurlu', 'sure': 2, 'firstRoll': {'mode': 'advantage', 'on': ['attack', 'save']}, 'icon': '⭐'}, ad='Yıldız Falı: Uğur', ozellikAdi='star-reading', k54c=True,
-    not_='İlk saldırı ya da kurtulma zarı avantajlı (beceri zarı yok).')
+    metin={'etki': {'name': 'Uğurlu', 'sure': 2, 'firstRoll': {'mode': 'advantage', 'on': ['attack', 'save', 'check']}, 'icon': '⭐'}},
+    not_='İlk saldırı ya da kurtulma zarı avantajlı; sürüm 198+ yetenek kontrolü de (src/battle/ilkZar.ts).')
 act(s, 'ill-luck-2', seviye=3, tur='bonus', kaynak={'id': 'imzaFal', **PB}, hedef='enemy', menzilFt=60, save={'yetenek': 'wis', 'dc': ['cha']}, yz='falDusman',
     etki={'name': 'Uğursuz', 'sure': 2, 'firstRoll': {'mode': 'disadvantage', 'on': ['attack', 'save']}, 'icon': '🌑'}, ad='Yıldız Falı: Uğursuzluk', ozellikAdi='star-reading', k54c=True,
-    not_='İlk saldırı ya da kurtulma zarı dezavantajlı (beceri zarı yok).')
+    metin={'etki': {'name': 'Uğursuz', 'sure': 2, 'firstRoll': {'mode': 'disadvantage', 'on': ['attack', 'save', 'check']}, 'icon': '🌑'}},
+    not_='İlk saldırı ya da kurtulma zarı dezavantajlı; sürüm 198+ yetenek kontrolü de (src/battle/ilkZar.ts).')
 act(s, 'comet', seviye=10, tur='action', kaynak={'id': 'imzaKuyruklu', 'sayi': 1, 'yenilenme': 'short'}, hedef='areaEnemies', menzilFt=120, yaricapFt=20, acikHava=True,
     save={'yetenek': 'dex', 'dc': ['cha']}, yari=True, hasar={'zar': {'10': '6d10'}, 'tur': 'radiant'}, ad='Kuyruklu Yıldız', dostlarDahil=True,
     not_='Merkez seçilen düşmanın altıgeni; alandaki dostlar da kurtulma atar.')
@@ -273,18 +286,18 @@ pas(s, 'expanded', 3, {'alwaysPrepared': {'3': ['Guiding Bolt', 'Faerie Fire', '
 # 2026-11-19 (kullanıcı kararı): 17. seviye özelliğin adı 'Barış Azizi' / 'Saint of Peace' (eski 'Yıkılmaz Birlik'); kimlik ve etki aynı.
 s = 'imza_birlik'
 sub(s, 'cleric', 'Birlik Manastırı', 'Unity Monastery', 'Yükü paylaşan: bağ, ortak can', 'Shares the burden: bonds and a shared life pool', [
-    F('forge-bond', 3, 'Bağ Kurma', 'Forge Bond', 'Yakındaki üç dostunu birbirine bağlarsın, 10 tur sürer.', 'Bind up to three nearby allies together for 10 rounds.'),
-    F('lend-shoulder', 3, 'Omuz Ver', 'Lend a Shoulder', 'Bağlı bir dost zar tutturamazsa yanındaki bir dost ona destek olur.', 'When a bonded ally fails a roll, another bonded ally steadies them.'),
-    F('vigil', 3, 'Teselli Nöbeti', 'Vigil of Solace', 'Bağlı dostların geçici can ve biraz cesaret kazanır.', 'Bonded allies gain temporary HP and a little heart.'),
+    F('forge-bond', 3, 'Bağ Kurma', 'Forge Bond', 'Kendini ve yakındaki üç dostunu birbirine bağlarsın, 10 tur sürer.', 'Bind yourself and up to three nearby allies together for 10 rounds.'),
+    F('lend-shoulder', 3, 'Omuz Ver', 'Lend a Shoulder', 'Bağlı bir dost saldırıda, kurtulmada ya da kontrolde zar tutturamazsa yakınındaki (30 ft) bağlı bir dost tepkisiyle ona destek olur; destek yetiyorsa zar tutar.', 'When a bonded ally fails an attack, a save or a check, another bonded ally within 30 ft uses its reaction to steady it; if that is enough, the roll succeeds.'),
+    F('vigil', 3, 'Teselli Nöbeti', 'Vigil of Solace', 'Bağlı dostların geçici can ve biraz cesaret (Moral açıkken) kazanır.', 'Bonded allies gain temporary HP and a little heart (with Morale on).'),
     F('shared-vitality', 6, 'Birlik Can Havuzu', 'Shared Vitality', 'Bağlı dostların canı tek bir havuzda toplanır, hasar havuzdan düşer. Dikkat: havuz biterse bağlı herkes ölür.', 'Bonded allies pool their HP; damage comes off the pool. Warning: if the pool empties, all of them die.'),
-    F('common-cure', 8, 'Ortak Şifa', 'Common Cure', 'Birini iyileştirince diğer bağlı dostlar da biraz iyileşir.', 'Healing one bonded ally heals the others a little.'),
-    F('unbroken-union', 17, 'Barış Azizi', 'Saint of Peace', 'Havuz bitecekken ayakta kalır ve herkesin cesareti tazelenir.', 'When the pool would empty, it holds.'),
+    F('common-cure', 8, 'Ortak Şifa', 'Common Cure', 'Bağlı birini iyileştirince diğer bağlı dostlar da biraz iyileşir (turda bir).', 'Healing one bonded ally heals the others a little (once per turn).'),
+    F('unbroken-union', 17, 'Barış Azizi', 'Saint of Peace', 'Havuz bitecekken bir kez, seviyenin iki katı canla ayakta kalır (tepkini harcar) ve herkesin cesareti tazelenir (Moral açıkken).', 'Once, when the pool would empty, it holds at HP equal to twice your level (this spends your reaction) and everyone takes heart (with Morale on).'),
 ], kural=False)
 act(s, 'forge-bond', seviye=3, tur='bonus', kaynak={'id': 'imzaBag', 'sayi': 'pb', 'yenilenme': 'long'}, hedef='allies', yaricapFt=30, kendisi=True, enCok=3, bag=True,
     etki={'name': 'Bağlı', 'sure': 10, 'icon': '🔗'}, ad='Bağ Kurma', yz='bag', not_='Rahip kendisini de bağlar (3 dosta ek); yeni bağ eskisini bitirir.')
 act(s, 'vigil', seviye=3, tur='action', kullan={'id': 'channelDivinity', 'maliyet': 1}, hedef='bonded', tempHp='$lvl', moral=1, ad='Teselli Nöbeti', yz='nobet')
-pas(s, 'lend-shoulder', 3, {'omuz': {'menzilFt': 30}}, 'Tepki (destek veren Bağlı dostun): başarısız kurtulmaya WIS (en az 1); yalnız başarıya çevirecekse kullanılır.', k54b=True)
-pas(s, 'common-cure', 8, {'ortakSifa': {'enAz': 1}}, 'Rahibin büyüsüyle bir Bağlı dost iyileşince diğer Bağlı dostlar WIS (en az 1) can kazanır; turda bir; havuzdakilerin payı havuza.', k54b=True)
+pas(s, 'lend-shoulder', 3, {'omuz': {'menzilFt': 30}}, 'Tepki (destek veren Bağlı dostun): başarısız kurtulmaya WIS (en az 1); yalnız başarıya çevirecekse kullanılır. Sürüm 198+: tutmayan saldırı zarına (doğal 1 hariç) ve kontrole de; destek verene sorulur.', k54b=True)
+pas(s, 'common-cure', 8, {'ortakSifa': {'enAz': 1}}, 'Rahibin büyüsüyle (sürüm 198+: her iyileştirmesiyle) bir Bağlı dost iyileşince diğer Bağlı dostlar WIS (en az 1) can kazanır; turda bir; havuzdakilerin payı havuza.', k54b=True)
 pas(s, 'unbroken-union', 17, {'yikilmaz': {'carpan': 2, 'kaynak': 'imzaBirlik'}, 'kaynak': {'id': 'imzaBirlik', 'sayi': 1, 'yenilenme': 'long'}},
     'Tepki (uzun dinlenmede 1): havuz 0\'a düşecekken 2 × seviye canla ayakta; Bağlı dostların Motivasyonu dolar. Bağ sayısının 6\'ya çıkması yok.', k54b=True)
 act(s, 'shared-vitality', seviye=6, tur='action', kaynak={'id': 'imzaHavuz', 'sayi': 1, 'yenilenme': 'long'}, hedef='bonded', ozel='havuz', ad='Birlik Can Havuzu',
@@ -293,12 +306,12 @@ act(s, 'shared-vitality', seviye=6, tur='action', kaynak={'id': 'imzaHavuz', 'sa
 # ---------------- Barbarian: Geride Kalanın Yolu ----------------
 s = 'imza_geride_kalan'
 sub(s, 'barbarian', 'Geride Kalanın Yolu', 'Path of the Survivor', 'Yıpranmışlığından güç alan', 'Draws power from being worn down', [
-    F('wounded-heart', 3, 'Yaralı Kalp', 'Wounded Heart', 'Umudun hiçbir zaman tam dolmaz; en çok üçte birine kadar toparlanırsın.', 'Your heart never fills; it recovers to a third at most.'),
+    F('wounded-heart', 3, 'Yaralı Kalp', 'Wounded Heart', 'Umudun hiçbir zaman tam dolmaz; en çok üçte birine kadar toparlanırsın. Moral kapalıyken de umut puanın vardır: ilk kez yarı canın altına inince, kritik yiyince ve korkunca 1 azalır. Azaldıkça WIS ve CHA kurtulmaların, sonra korkuya ve büyülenmeye direncin zayıflar.', 'Your heart never fills; it recovers to a third at most. You have heart points even with Morale off: you lose 1 the first time you drop below half HP, when you suffer a critical hit and when you are Frightened. As they run low your WIS and CHA saves weaken, then your resistance to fear and charm.'),
     F('strength-of-the-worn', 3, 'Yıpranmışlığın Gücü', 'Strength of the Worn', 'Ne kadar yıpranmışsan, öfkeyle o kadar sert vurursun.', 'The more worn you are, the harder you hit in rage.'),
-    F('standing-in-rage', 3, 'Öfkeyle Ayakta', 'Standing in Rage', 'Öfkedeyken umudun bitse bile yıkılmazsın; öfken bitince yıkılırsın.', 'While raging you do not break even at zero heart.'),
-    F('mourning-wrath', 6, 'Dostunun Yası', 'Mourning Wrath', 'Bir dostun düşünce öfken taşar: hemen öfkelenir, dayanıklılık kazanırsın.', 'When an ally falls your rage overflows.'),
+    F('standing-in-rage', 3, 'Öfkeyle Ayakta', 'Standing in Rage', 'Öfkedeyken umudun bitse bile yıkılmazsın; öfken bitince yıkılırsın: eylem yapamaz, yerinden kıpırdayamazsın. Moral kapalıyken bu çoğu zaman savaşın sonuna dek sürer.', 'While raging you do not break even at zero heart; when the rage ends you do: no actions and no movement. With Morale off this usually lasts until the battle ends.'),
+    F('mourning-wrath', 6, 'Dostunun Yası', 'Mourning Wrath', 'Bir dostun düşünce öfken taşar: tepkinle hemen öfkelenir (öfke hakkın harcanmaz), dayanıklılık kazanırsın. Bedeli 1 umut puanı.', 'When an ally falls your rage overflows: as a reaction you rage at once (no use spent) and gain temporary HP. The price is 1 heart point.'),
     F('used-to-grief', 10, 'Alışkın Acı', 'Used to Grief', 'Yıpranmışlığın seni artık zayıflatmaz; ölümün eşiğinde daha dirençlisin.', 'Wear no longer weakens you; you resist death better.'),
-    F('risen-from-ashes', 14, 'Küllerden Doğan', 'Risen from Ashes', 'Ölecekken bir kez ayağa kalkarsın.', 'Once, when you would drop, you rise.'),
+    F('risen-from-ashes', 14, 'Küllerden Doğan', 'Risen from Ashes', 'Savaşta bir kez, ölecekken ayağa kalkarsın: bedava öfkelenirsin, 30 ft içindeki dostların da seviyen kadar geçici can (Moral açıkken bunun yerine +1 Moral) kazanır.', 'Once per battle, when you would drop, you rise: you rage for free and allies within 30 ft gain temporary HP equal to your level (with Morale on, +1 Morale instead).'),
 ])
 pas(s, 'strength-of-the-worn', 3, {'yipranma': {'tavanBolen': 3, 'carpan': 0.5}}, 'Öfkedeyken silah isabetine +min(PB, ⌊eksik puan / 2⌋); puan Moral (tam mod) ya da yoksa sabit üçte bir (Yıpranma sayacı tutulmaz).')
 pas(s, 'used-to-grief', 10, {'name': 'Alışkın Acı', 'deathSaveAdv': True, 'icon': '🔥'})
@@ -306,19 +319,19 @@ pas(s, 'risen-from-ashes', 14, {'name': 'Küllerden Doğan', 'deathWard': True, 
 pas(s, 'wounded-heart', 3, {'yaraliKalp': {'bolen': 3}}, 'Moral/Yıpranma tavanı normal üst sınırın üçte biri (en az 1); Moral kapalıyken savaşta Yıpranma havuzu (dost düşmesi, korku, ilk kez yarı can, kritik −1; zafer +1).', k54c=True)
 pas(s, 'standing-in-rage', 3, {'name': 'Öfkeyle Ayakta', 'rageHoldsMoral': True, 'icon': '🔥'}, 'Öfkedeyken 0 puanda çökmez; öfke bitince hâlâ 0 ise çöker.', k54c=True)
 pas(s, 'mourning-wrath', 6, {'yas': {'menzilFt': 30, 'kaynak': 'imzaYas'}, 'kaynak': {'id': 'imzaYas', 'sayi': 'pb', 'yenilenme': 'long'}},
-    'Tepki: 30 ft içindeki dost 0 HP ya da Çökmüş: öfke (kullanım harcamaz) + 2 × seviye geçici can, 1 puan kaybı.', k54c=True)
+    'Tepki: 30 ft içindeki dost 0 HP (sürüm 198+: doğrudan ölse de) ya da Çökmüş: öfke (kullanım harcamaz) + 2 × seviye geçici can, 1 puan kaybı.', k54c=True)
 pas(s, 'used-to-grief-2', 10, {'name': 'Alışkın Acı (ceza yok)', 'noMoralePenalty': True, 'icon': '🔥'}, 'Düşük puan cezaları işlemez.', k54c=True)
 
 # ---------------- Bard: Şair Koleji ----------------
 s = 'imza_sair'
 sub(s, 'bard', 'Şair Koleji', 'College of Poets', 'Övgüyle kaldıran, hicivle sarsan', 'Lifts with praise, shakes with satire', [
-    F('verse', 3, 'Mısra', 'Verse', 'Bir dize söyle: dostuna dayanıklılık ve umut verir, düşmanı sözlerinle sarsar; direnemezse hasar görür ve bir sonraki saldırısını kötü yapar.', 'Speak a verse: an ally gains resilience and heart, or a foe is shaken, taking damage and fumbling its next attack.'),
-    F('pens-power', 3, 'Kalemin Gücü', "Pen's Power", 'İki becerinde daha usta olursun.', 'You gain two more skill proficiencies.'),
-    F('night-verse', 3, 'Gece Şiiri', 'Night Verse', 'Kamp dinlenmesinde şiir okursun: dostların +1 Moral kazanır (Moral açıkken; han zaten doldurur).', 'You recite at a camp rest: your allies gain +1 Morale (with Morale on; an inn already fills it).', 'calisir'),
+    F('verse', 3, 'Mısra', 'Verse', 'Bardic Inspiration harcayıp bir dize söylersin: dostuna dayanıklılık ve umut (Moral açıkken) verir ya da düşmanı sözlerinle sarsar; direnemezse hasar görür ve bir sonraki saldırısını kötü yapar.', 'Spend a Bardic Inspiration to speak a verse: an ally gains resilience and heart (with Morale on), or a foe is shaken: if it fails to resist it takes damage and fumbles its next attack.'),
+    F('pens-power', 3, 'Kalemin Gücü', "Pen's Power", 'İki beceri seçersin: onlarda ustalaşırsın; zaten usta olduğunda uzmanlık (Expertise) kazanırsın.', 'Choose two skills: you gain proficiency in them, or Expertise if you already have it.'),
+    F('night-verse', 3, 'Gece Şiiri', 'Night Verse', 'Partice uzun dinlenmede şiir okursun: dostların +1 Moral kazanır (Moral açıkken; han zaten doldurur).', 'You recite when the party takes a long rest together: your allies gain +1 Morale (with Morale on; an inn already fills it).', 'calisir'),
     F('refrain', 6, 'Nakarat', 'Refrain', 'Dizen ikinci bir kişiye de ulaşır, ama etkisi daha zayıftır.', 'Your verse reaches a second target, more weakly.'),
     F('undying-verse', 14, 'Ölümsüz Dize', 'Undying Verse', 'Bir dostun ölecekken dizenle ayakta kalır.', 'An ally about to fall stays up with your verse.'),
     F('master-poet', 14, 'Usta Şair', 'Master Poet', 'Bir mısra için artık ilham zarı harcamazsın (kısa dinlenmede bir kez).', 'Once per short rest a verse costs no inspiration.'),
-], beceri=['performance', 'history'])
+], beceriSecimi={'ozellik': 'pens-power', 'varsayilan': ['performance', 'history']})
 act(s, 'praise', seviye=3, tur='bonus', kullan={'id': 'bardicInspiration', 'maliyet': 1}, hedef='ally', menzilFt=60, tempHp='$bardic+$cha', moral=1, ad='Mısra: Övgü', ozellikAdi='verse',
     param={'nakarat': True}, yz='ovgu', not_='Sürüm 28+ (6. seviye Nakarat): ilk hedefin 30 ft içindeki ikinci dosta yarım geçici can ve +1 Motivasyon.')
 act(s, 'satire', seviye=3, tur='bonus', kullan={'id': 'bardicInspiration', 'maliyet': 1}, hedef='enemy', menzilFt=60, save={'yetenek': 'wis', 'dc': ['cha']},
@@ -339,8 +352,8 @@ s = 'imza_bilge'
 sub(s, 'monk', 'Yaşlı Bilge Disiplini', 'Elder Sage Discipline', 'Gücü sabrından gelen yaşlı usta', 'An old master whose power is patience', [
     F('elder-wisdom', 3, 'Yaşlı Bilgelik', 'Elder Wisdom', "İçgörü'de ustasın.", 'You gain Insight proficiency.'),
     F('mind-might', 3, 'Zihin Gücü', 'Mind Might', 'Zihninle bir düşmanı ya da bir nesneyi iter, çeker ya da yana kaydırırsın.', 'You push, pull or slide a foe or an object with your mind.'),
-    F('patience', 3, 'Sabır', 'Patience', 'Bir düşman sana vurmayı kaçırırsa karşılık verirsin.', 'When a foe misses you, you strike back.'),
-    F('calm-word', 6, 'Sakin Söz', 'Calm Word', 'Bir dostunun korkusunu ve büyüsünü dağıtır, cesaretini tazelersin.', 'Dispel an ally’s fear and charm and lift their heart.'),
+    F('patience', 3, 'Sabır', 'Patience', 'Bir düşman yakın dövüşte sana vurmayı kaçırırsa tepkinle karşılık verirsin.', 'When a foe misses you in melee, you strike back with your reaction.'),
+    F('calm-word', 6, 'Sakin Söz', 'Calm Word', 'Bir dostunun ya da kendinin korkusunu ve büyülenmesini (Frightened, Charmed) dağıtır, cesaretini tazelersin (Moral açıkken).', 'End fear and charm (Frightened, Charmed) on an ally or yourself and lift their heart (with Morale on).'),
     F('greater-mind-might', 11, 'Zihin Gücü genişler', 'Greater Mind Might', 'Daha uzağa, istediğin yere taşırsın; bir nesneyi fırlatıp hedefe çarpabilirsin.', 'Move foes farther and anywhere; hurl an object at a target.'),
     F('nimble-elder', 11, 'Çevik Yaşlı', 'Nimble Elder', 'Daha hızlısın, kaçarken vurulmazsın.', 'You move faster and slip away unharmed.'),
     F('final-lesson', 17, 'Son Ders', 'Final Lesson', '10 tur boyunca dostların etrafında dinginlik yayılır: daha dirençli olurlar.', 'For 10 rounds calm spreads around your allies: they resist better.'),
@@ -373,15 +386,16 @@ pas(s, 'nimble-elder', 11, {'name': 'Çevik Yaşlı', 'speedFt': 10, 'noProvoke'
 s = 'imza_hizir'
 sub(s, 'paladin', 'Hızır Yemini', 'Oath of Hızır', 'İmdada yetişen', 'Arrives just in time', [
     F('oath-spells', 3, 'Yemin büyüleri', 'Oath Spells', 'İyileştirme ve koruma büyüleri listene eklenir.', 'Healing and warding spells join your list.'),
-    F('just-in-time', 3, 'Tam Zamanında', 'Just in Time', 'Bir dostuna vurulurken yanına belirir, vuruşu sen karşılarsın.', 'You appear beside an ally as they are struck and take the blow.'),
-    F('sense-of-need', 3, 'Muhtaç Sezgisi', 'Sense of Need', 'Yere düşen ya da cesareti tükenen dostlarını her yerde bilirsin.', 'You always know where fallen allies are.'),
+    F('just-in-time', 3, 'Tam Zamanında', 'Just in Time', 'Bir dostuna vurulurken Channel Divinity harcayıp yanına belirir, vuruşu sen karşılarsın; aldığın hasar yarıya iner.', 'As an ally is struck you spend Channel Divinity, appear beside it and take the blow; the damage you take is halved.'),
+    F('sense-of-need', 3, 'Muhtaç Sezgisi', 'Sense of Need', '120 ft içinde yere düşen ya da cesareti tükenen (Moral açıkken) dostlarını bilirsin.', 'You know where fallen allies within 120 ft are, and those whose heart has run out (with Morale on).'),
     F('aura-hard-times', 7, 'Dar Gün Aurası', 'Aura of Hard Times', 'Zor durumdaki dostların ölüme daha dirençli olur ve geçici can kazanır.', 'Struggling allies resist death and gain temporary HP.'),
-    F('miracle-in-time', 15, 'Yetişen Mucize', 'Miracle in Time', 'Ölecek dostunun yanına yetişir, ölümü engellersin.', 'You reach a dying ally and stop death.'),
-    F('hastening-road', 20, 'Yetişen Yol', 'The Hastening Road', '10 tur boyunca dostların daha dirençli.', 'For 10 rounds your allies are hardier.'),
+    F('miracle-in-time', 15, 'Yetişen Mucize', 'Miracle in Time', 'Ölecek dostunun yanına yetişir, ölümü engellersin; onu düşüren hasarın yarısı sana geçer.', 'You reach a dying ally and stop death; half of the damage that felled it passes to you.'),
+    F('hastening-road', 20, 'Yetişen Yol', 'The Hastening Road', '10 tur boyunca sen ve dostların bütün hasara dirençli olursunuz. Her turda bir kez bir dostunun yanına (60 ft) bedava ışınlanabilir, bir kez de bir dosta gelen hasarı üstlenebilirsin.', 'For 10 rounds you and your allies resist all damage. Once per turn you can teleport beside an ally (60 ft) for free, and once per turn take the damage dealt to an ally.'),
 ])
+YOL = {'name': 'Yetişen Yol', 'sure': 1, 'resist': HEPSI, 'icon': '🕊'}
 act(s, 'hastening-road', seviye=20, tur='action', kaynak={'id': 'imzaYetisenYol', 'sayi': 1, 'yenilenme': 'long'}, hedef='allies', yaricapFt=30, kendisi=True,
-    etki={'name': 'Yetişen Yol', 'sure': 1, 'resist': ['acid', 'bludgeoning', 'cold', 'fire', 'force', 'lightning', 'necrotic', 'piercing', 'poison', 'psychic', 'radiant', 'slashing', 'thunder'], 'icon': '🕊'},
-    ad='Yetişen Yol', not_='Sürüm 25+: tur başı dosta ışınlanma (Yetişen Yol: Adım) ve turda bir hasar devralma.')
+    etki=YOL, metin={'etki': {**YOL, 'sure': 10}},
+    ad='Yetişen Yol', not_='Sürüm 25+: tur başı dosta ışınlanma (Yetişen Yol: Adım) ve turda bir hasar devralma. Sürüm 198+: 10 tur (öncesinde bir tur).')
 act(s, 'road-step', seviye=20, tur='free', hedef='ally', menzilFt=60, ozel='yolAdimi', ad='Yetişen Yol: Adım', ozellikAdi='hastening-road', k54=True,
     not_='Yetişen Yol sürerken turda bir: 60 ft içindeki dostun yanına ışınlanma (hareket harcamaz).')
 pas(s, 'just-in-time', 3, {'tamZamaninda': {'menzilFt': 15, 'kaynak': 'channelDivinity', 'hasarPayi': 0.5}},
@@ -393,7 +407,7 @@ pas(s, 'aura-hard-times', 7, {'name': 'Dar Gün Aurası', 'icon': '🕊', 'auras
     {'id': 'dar-gun-can', 'name': 'Dar Gün Aurası', 'radiusFt': 10, 'filter': 'allies', 'trigger': 'turnStart', 'effect': {'kind': 'tempHp', 'amount': '$cha', 'belowHalf': True}}]},
     '10 ft aura (K53 auraCore): yarı canın altındaki dostlara ölüm save avantajı ve tur başı CHA (en az 1) geçici can.', k54=True)
 pas(s, 'miracle-in-time', 15, {'mucize': {'menzilFt': 120, 'kaynak': 'imzaMucize', 'pay': 0.5, 'tavanSeviye': 3}, 'kaynak': {'id': 'imzaMucize', 'sayi': 1, 'yenilenme': 'long'}},
-    'Tepki: 120 ft içindeki dost saldırıyla 0 HP\'ye düşünce yanına ışınlanıp 1 HP\'de tutarsın (Motivasyon tam); hasarın yarısı sana (en çok seviye × 3). Yalnız saldırı hasarında.', k54=True)
+    'Tepki: 120 ft içindeki dost saldırıyla 0 HP\'ye düşünce yanına ışınlanıp 1 HP\'de tutarsın (Motivasyon tam); hasarın yarısı sana (en çok seviye × 3). Sürüm 198+: her hasarla düşene ve doğrudan ölene de (öncesinde yalnız saldırı hasarında).', k54=True)
 pas(s, 'oath-spells', 3, {'alwaysPrepared': {'3': ['Cure Wounds', 'Sanctuary'], '5': ['Aid', 'Warding Bond'], '9': ['Beacon of Hope', 'Revivify'], '13': ['Death Ward', 'Guardian of Faith'], '17': ['Mass Cure Wounds', 'Greater Restoration']}},
     'Büyü listesi belgede yok: SRD iyileştirme/koruma büyülerinden seçildi.')
 
@@ -468,6 +482,7 @@ out = {
     'surumK54b': SURUM_K54B,
     'surumK54c': SURUM_K54C,
     'surumK122': SURUM_K122,
+    'surumMetin': SURUM_METIN,
     'kapaliOrtam': {'bolgeler': ['derinlikler', 'yeralti', 'hapishane'], 'varyantSozcukleri': ['karanlik', 'los', 'ic'], 'haritalar': ['kale-taht-salonu', 'kasaba-lagim', 'magara', 'magara-genis', 'dungeon', 'orman-heykel-magarasi', 'yeralti-nehri']},
     'eskiKimlik': {'baris-alani': 'imza_birlik'},
     'altSiniflar': alt,

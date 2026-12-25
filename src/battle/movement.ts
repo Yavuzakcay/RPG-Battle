@@ -14,6 +14,7 @@ import { solidBarrierAt } from './barriers';
 import { sizeRank } from './forced';
 import { genel96On } from './genel96Surum';
 import { rollSkillCheck } from './checks';
+import { omuzTepkisi } from './effectDice';
 import { interposeCost } from './arcaneHand';
 import { globalRule } from './ruleControl';
 import { buyuKimlikle } from '../data';
@@ -1094,7 +1095,7 @@ function executeIslandJump(state: BattleState, actor: Combatant, from: Offset, t
   const events: BattleEvent[] = [{
     type: 'jump_check', actorId: actor.id, from, to, skill: risk.skill, d20: roll.d20, natural: roll.natural,
     total: roll.total, dc: risk.dc, over: risk.over.length, outcome: roll.outcome,
-  }];
+  }, ...omuzTepkisi(roll.extra)];
   if (roll.outcome === 'fell') {
     // Uzun atlamada yolun ortasında düşer.
     const at = risk.over[Math.floor((risk.over.length - 1) / 2)] as Offset;

@@ -2,6 +2,30 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## METIN-DUZELT PR A: bizim 13 alt sınıf (2026-12-25; kural sürümü 198, kayıt sürümü aynı)
+
+- **Kapsam:** METIN-DENETIM-2 raporunun 1. grubu: kartında yazıp oyunda olmayan 24 satır ve oyunda olup kartta yazmayan 17 satır. Hepsi kapandı; satır başına sonuç raporun son sütununda. `icerik/ek-*.json` ve `src/battle/paket/` değişmedi. Katalog eşyaları ve yaratıklar PR B'de.
+- **İki motor hatası:**
+  - *Sabır:* karşı vuruş keşişin silahsız saldırısıyla gelir; hak ve tepki yalnız vuruş yapılınca harcanır.
+  - *Barış Azizi:* güç, havuzu bitiren vuruştan önceki hâle bakar; vuruş sahibine gelse de işler. Kimse düşmez: konsantrasyon, öfke ve duruş bozulmaz. Aynı komuttaki öbür hasarlar havuzdan düşmeye devam eder.
+- **Sayılar kartta ya da tasarım belgesinde yazılı, yeni sayı yok:** Yüce Taht'ın "canın yenilenir"i her tur başında 2 × Fighter seviyesi geçici can (`docs/imza-alt-siniflar/imza-fighter-imparator.md`); Kalemin Gücü'nde zaten yetkin olunan beceride uzmanlık (`imza-bard-sair-koleji.md`).
+- **Yorumlar:**
+  - *Sepet:* "uykuya dalar" = Unconscious: yakından isabet kritik, hasar uyandırır.
+  - *Omuz Ver:* tutmayan saldırı, kurtulma ve kontrolde; yalnız destek yetiyorsa ve destek verene sorularak. Doğal 1'le ıskalayan saldırıda sorulmaz (hiçbir ek onu isabete çevirmez).
+  - *Ortak Şifa:* rahibin her iyileştirmesi sayılır, turda bir. Vuruşla can emmek başkasını iyileştirmek sayılmaz.
+  - *Dostunun Yası, Ölümsüz Dize, Yetişen Mucize:* aşırı hasarla doğrudan ölen dost da "düşmüş" sayılır; ikisi onu 1 canla kaldırır. Bedeni kalmayan ve lava düşen kurtulmaz. Ölümsüz Dize'nin tek hakkı artık aynı anda düşen iki dosttan birine yeter (eskiden ikisi de kalkıyordu).
+  - *Yetişen Mucize:* saldırı dışındaki hasarda komut sonunda sorulur; saldırıda istemeyene yeniden sorulmaz. Game Master'ın elle can ayarı tetiklemez.
+  - *Buyruk:* dostun erişiminde düşman yoksa düğme reddedilir, hak gitmez.
+  - *Yıldız Falı:* ilk zar artık yetenek kontrolü de olabilir (pasif değerlerde işlemez, harcanmaz).
+- **Kalemin Gücü** oluşturucuda iki beceri seçtirir (18 becerinin hepsi: kart liste vermiyor); seçilmezse eski ikili (Performance, History). Karakter kâğıdına ait, sürümden bağımsız; süren savaş kendi kopyasını taşır. Serüven'de seçim bir kez yapılır, sonra değişmez.
+- **Gece Şiiri ve Gök Rehberi:** Game Master kurulumundaki "Herkes uzun dinlensin" de kamp sayılır (Gök Rehberi seçili harita tamamen kapalı değilse). Karakter listesindeki tek kişilik dinlenme sayılmaz.
+- **Oyunda karşılığı olmayanlar** (dil, kılık değiştirme, Herbalism Kit): kartta "Savaş dışı: …"; yeni sistem kurulmadı.
+- **Kartın devamı görünür:** oluşturucudaki güç satırı yalnız ilk cümleyi gösteriyordu; kart daha uzunsa tamamı satırdaki ⓘ'de (bütün alt sınıflarda). Hak, bedel ve menzil bilgisi böylece yalnız Dungeondex'te kalmaz.
+- **Veri biçimi:** sürümlü eylem alanları `data/imza.json` kaydında `metin` (198+ kaydın üstüne yazılır); tek kaynak `scripts/k50-imza-veri.py`.
+- **Bilinen, değiştirilmeyen:** Moral kapalıyken umudu 0'da öfkesi biten Geride Kalan'ı çoğu zaman kimse kaldıramıyor, savaşın sonuna dek yerinde kalıyor. Kart artık bunu söylüyor; kuralı değiştirmek kullanıcı kararı.
+- **Regresyon:** bu alt sınıflar yokken 198 = 197 (Çöl, Kale, Mağara, Orman 5 ft; Orman 3 ft). Denge ölçülmedi.
+- **Doğrulama:** typecheck, ilgili testler, içe aktarma testleri, aktarıcı tür denetimi, build (ana parça 497,26 / 500 kB). check:harita ve check:ses atlandı (ilgisiz).
+
 ## EFEKT-GECIKME: bekleyen efekt sırası gelene dek görünmez (2026-12-25; yalnız görünüm, kural, kayıt ve oda protokolü sürümü aynı)
 
 - **Hata:** gecikmesi olan animasyonlu efekt (zar dönerken, ya da önündeki parça sürerken) beklerken ilk karesiyle ekranda duruyordu. Gizleme yalnız sabit karede ve iki dönüşüm efektinde (`gizli`) vardı.

@@ -1495,6 +1495,11 @@ export interface SubclassDef {
   ekBeceriler?: string[];
   /** Görev KANCA-122: alt sınıf seviyesinde beceri uzmanlığı (yetkinlik bonusu iki kat; Cuggul Korucusu: Nature). */
   ekUzmanlik?: string[];
+  /**
+   * Görev METIN-DUZELT: alt sınıf seviyesinde oyuncunun seçtiği beceriler (Şair Kalemin Gücü): `ozellik` kartında seçilir, `varsayilan`
+   * yuva sayısını ve seçilmeyen yuvanın becerisini verir (eski kayıt). Zaten yetkin olunan beceride uzmanlık. `rules/stats.ts`.
+   */
+  beceriSecimi?: { ozellik: string; varsayilan: string[] };
   /** Görev KANCA-122: yeniden adlandırılan alt sınıfın eski adı (kayıt; Çiftçi → Cuggul Korucusu). Yalnız bilgi. */
   eskiAd?: LocalText;
   /** Kuyruk K50: imza alt sınıfın ev kuralı kimliği (`imza_<ad>`); null her zaman açık (Birlik Manastırı). Görev AS2: yalnız

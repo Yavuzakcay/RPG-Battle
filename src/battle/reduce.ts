@@ -34,7 +34,7 @@ import { syncAuras } from './auras';
 import { TESLIM_FLOOR } from './teslimSurum';
 import { applyFloorChange } from './floorState';
 import { globalRule } from './ruleControl';
-import { applyPoolEvent, trackPools } from './hpPool';
+import { applyPoolEvent, holdPools, trackPools } from './hpPool';
 import { isIncapacitated, speedZero } from '../rules/conditions';
 import { directionTo, isInside, neighbors, type Offset } from '../rules/hex';
 import { terrainOf } from '../map/terrain';
@@ -61,6 +61,7 @@ import { syncKarar101 } from './karar101';
 import { sakatlikEffect, sakatlikKaldirPatch, sakatlikPatch } from './sakatlik';
 import { ftToHex, hexToFt, withinFt, type HexScaleSrc } from '../rules/hexScale';
 import { bumerangPrune } from './bumerang';
+import { kontrolAtan, kontrolleBiter } from './ilkZar';
 import { uzak166 } from './mesafe166';
 import { metinDuzelt2On } from './metinDuzelt2Surum';
 
@@ -329,6 +330,9 @@ function consumeSingles(state: BattleState, event: BattleEvent): BattleState {
   if ((event.type === 'save_resolved' || event.type === 'condition_save') && next.combatants[event.targetId]?.effects?.some((e) => e.firstRoll?.on.includes('save'))) {
     next = dropEffects(next, event.targetId, (e) => !!e.firstRoll?.on.includes('save'));
   }
+  // Görev METIN-DUZELT (198+): yetenek kontrolü de ilk zardır (etkinin `on` listesinde `check` varsa).
+  const kontrolEden = kontrolAtan(next, event);
+  if (kontrolEden && next.combatants[kontrolEden]?.effects?.some(kontrolleBiter)) next = dropEffects(next, kontrolEden, kontrolleBiter);
   if (event.type === 'attack_resolved' && next.combatants[event.targetId]?.effects?.some((e) => e.consumeOnAttacked && e.sourceId !== event.actorId)) {
     next = dropEffects(next, event.targetId, (e) => !!e.consumeOnAttacked && e.sourceId !== event.actorId);
   }
@@ -521,7 +525,7 @@ const esitlenmis = new WeakSet<BattleState>();
 
 function applyEventCore(state0: BattleState, event: BattleEvent): BattleState {
   const state = esnekBirak(state0, event);
-  const next = esnekEsitle(state, yalin(event) && esitlenmis.has(state) ? applyRaw(state, event) : syncSwallowed(syncAuthority(syncRiders(syncDominatedReactions(syncAuras(syncAllegiance(trackPools(state, pruneZones(syncBoyut(pruneEffects(pruneTimers(dropBrokenRage(dropBrokenConcentration(consumeSingles(breakOnAct(dropOnDamage(state, markDeaths(state, applyRaw(state, event)), event), event), event))))))), event)))), state)), state));
+  const next = esnekEsitle(state, yalin(event) && esitlenmis.has(state) ? applyRaw(state, event) : syncSwallowed(syncAuthority(syncRiders(syncDominatedReactions(syncAuras(syncAllegiance(trackPools(state, pruneZones(syncBoyut(pruneEffects(pruneTimers(dropBrokenRage(dropBrokenConcentration(consumeSingles(breakOnAct(holdPools(state, dropOnDamage(state, markDeaths(state, applyRaw(state, event)), event), event), event), event))))))), event)))), state)), state));
   esitlenmis.add(next);
   return next;
 }

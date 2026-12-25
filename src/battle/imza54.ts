@@ -10,11 +10,14 @@ import { imzaOn, byLevel, imzaPasifler, hasImza, imzaLevelOf, pasifSeviye } from
 import { forcedMove } from './motion';
 import { conjureDebris, forcedMoveObject, throwObject, weightOf } from './objectMotion';
 import { objectAt } from './objectData';
+import { metinDuzeltOn } from './metinDuzeltSurum';
 import { applyEvents } from './reduce';
 import { saveDice } from './effectDice';
 import { saveMode } from './durations';
 import { canReact, reactionUsed, strikeApi } from './reactions';
 import { registerAfterAttack, registerTargeted } from './reactionHooks';
+import { registerCommandEnd } from './turnHooks';
+import { ayaktaTut, kurtarilabilir } from './ayaktaTut';
 import { teleportEvent, teleportProblem } from './teleport';
 import { withArrival } from './motion';
 import { hitEffect } from './maprules';
@@ -97,13 +100,19 @@ export function patienceEvents(state: BattleState, monkId: string, attackerId: s
   const free = resourceLeft(m, 'imzaSabir') > 0;
   if (!free && resourceLeft(m, 'focus') < 1) return [];
   const api = strikeApi();
-  if (!api || !api.can(state, m.id, a.id)) return [];
+  // Görev METIN-DUZELT (198+): karşı vuruş keşişin silahsız saldırı seçeneğiyle. 197 ve altında "Unarmed Strike" adı canavar
+  // saldırılarında aranıyor, bulunmuyordu: hak ve tepki harcanıyor, vuruş gelmiyordu (eski kayıtta aynen).
+  const fist = metinDuzeltOn(state) ? m.weaponOptions.find((o) => o.weaponId === 'unarmed-strike') : undefined;
+  if (!api || !api.can(state, m.id, a.id, fist)) return [];
   const ans = askReaction(rng, { reactorId: m.id, trigger: 'miss', sourceId: a.id, info: { label: 'Sabır' }, options: [{ id: 'imza-sabir', name: 'Sabır' }], suggested: { option: 'imza-sabir' } });
   if (ans?.option !== 'imza-sabir') return [];
   const res = free ? 'imzaSabir' : 'focus';
   const pre: BattleEvent[] = [{ type: 'feature_used', actorId: m.id, feature: res, remaining: resourceLeft(m, res) - 1 },
     reactionUsed(m, { id: 'imza-sabir', name: 'Sabır' }, 'miss', a.id)];
-  return [...pre, ...api.strike(applyEvents(state, pre), m.id, a.id, rng, 'Unarmed Strike')];
+  if (!metinDuzeltOn(state)) return [...pre, ...api.strike(applyEvents(state, pre), m.id, a.id, rng, 'Unarmed Strike')];
+  // Hak ve tepki yalnız vuruş yapılınca harcanır.
+  const blow = api.strike(applyEvents(state, pre), m.id, a.id, rng, fist);
+  return blow.length ? [...pre, ...blow] : [];
 }
 
 registerAfterAttack((state, attackerId, targetId, info, rng) => (!info.hit && info.melee ? patienceEvents(state, targetId, attackerId, rng) : []));
@@ -167,33 +176,74 @@ registerAfterAttack((state, attackerId, targetId, info, rng) => {
   return out;
 });
 
-/** Yetişen Mucize (15): dost saldırıyla 0 HP'ye düştü (ölmedi): yanına ışınlan, 1 HP, Motivasyon tam; hasarın yarısı sana. */
+/** Yetişen Mucize bu sırada bu dost için soruldu ve istenmedi (paladinin `traitTurns` işareti; komut sonunda yeniden sorulmaz). */
+const MUCIZE_SORULDU = (allyId: string) => `imza:mucize-soruldu:${allyId}`;
+const siraAnahtari = (s: BattleState) => `${s.round}|${s.turnIndex}`;
+/**
+ * Yetişen Mucize (15): dost 0 HP'ye düştü: yanına ışınlan, 1 HP, Motivasyon tam; hasarın yarısı sana. 197 ve altında yalnız saldırıyla
+ * düşen ve ölmeyen dosta; Görev METIN-DUZELT (198+): her hasarla düşene (saldırı dışındakiler komut sonunda, aşağıdaki kanca) ve
+ * doğrudan ölene de.
+ */
 function miracleEvents(state: BattleState, allyId: string, attackerId: string, dealt: number, rng: Rng): BattleEvent[] {
   const a = state.combatants[allyId];
-  if (!a || a.hp > 0 || a.life === 'dead' || a.summon) return [];
+  const yeni = metinDuzeltOn(state);
+  if (!a || a.hp > 0 || (a.life === 'dead' && !yeni) || a.summon) return [];
+  const istemeyen: BattleEvent[] = [];
   for (const p of Object.values(state.combatants)) {
-    if (p.id === a.id || p.side !== a.side || p.hp <= 0 || !p.pos || !a.pos || !canReact(p)) continue;
+    if (p.id === a.id || p.side !== a.side || p.hp <= 0 || !p.pos || !a.pos || !canReact(p) || (yeni && p.traitTurns?.[MUCIZE_SORULDU(a.id)] === siraAnahtari(state))) continue;
     const prm = pasifOf(state, p, 'miracle-in-time')?.mucize as { menzilFt: number; kaynak: string; pay: number; tavanSeviye: number } | undefined;
     if (!prm || resourceLeft(p, prm.kaynak) < 1 || hexToFt(uzak166(state, p, a), state) > prm.menzilFt) continue;
     const spot = spotBeside(state, p, a, null, prm.menzilFt);
     if (!spot) continue;
     const ans = askReaction(rng, { reactorId: p.id, trigger: 'ally', sourceId: attackerId, info: { label: 'Yetişen Mucize' },
       options: [{ id: 'imza-mucize', name: 'Yetişen Mucize' }], suggested: { option: 'imza-mucize' } });
-    if (ans?.option !== 'imza-mucize') continue;
+    if (ans?.option !== 'imza-mucize') {
+      if (yeni) istemeyen.push({ type: 'trait_turn', actorId: p.id, trait: MUCIZE_SORULDU(a.id), key: siraAnahtari(state) });
+      continue;
+    }
     const evs: BattleEvent[] = [{ type: 'feature_used', actorId: p.id, feature: prm.kaynak, remaining: resourceLeft(p, prm.kaynak) - 1 },
       reactionUsed(p, { id: 'imza-mucize', name: 'Yetişen Mucize' }, 'ally', attackerId)];
     let cur = applyEvents(state, evs);
     const tele = moveBeside(cur, p, spot, 'Yetişen Mucize', rng);
     evs.push(...tele); cur = applyEvents(cur, tele);
-    evs.push({ type: 'healed', actorId: p.id, targetId: a.id, label: 'Yetişen Mucize', amount: 1, targetHpAfter: 1 });
+    evs.push(ayaktaTut(a, p, 'Yetişen Mucize'));
     if (a.moralMax !== undefined && (a.moral ?? a.moralMax) < a.moralMax) evs.push({ type: 'moral_changed', targetId: a.id, delta: a.moralMax - (a.moral ?? 0), moral: a.moralMax, reason: 'toparlama', byId: p.id });
     const share = Math.min(Math.floor(dealt * prm.pay), pasifSeviye(p, 'miracle-in-time') * prm.tavanSeviye);
     const me = applyEvents(cur, evs.slice(-1)).combatants[p.id] as Combatant;
     if (share > 0) evs.push(hitEffect(me, 'imza', 'Yetişen Mucize', { damage: String(share), damageType: 'force' }, rng));
     return evs;
   }
-  return [];
+  return istemeyen;
 }
+
+/** Bu savaşçıyı 0 cana düşüren son olay: hasarı ve kaynağı (hasar alanı olay türüne göre değişir); yoksa null. */
+function dusuren(events: readonly BattleEvent[], id: string): { hasar: number; kaynak?: string } | null {
+  type Gevsek = { targetId?: string; actorId?: string; targetHpAfter?: number; hpAfter?: number; appliedDamage?: number; applied?: number; amount?: number; damage?: { applied?: number } };
+  for (let i = events.length - 1; i >= 0; i--) {
+    const e = events[i] as unknown as Gevsek;
+    if (e.targetId !== id || (e.targetHpAfter ?? e.hpAfter ?? 1) > 0) continue;
+    const hasar = e.appliedDamage ?? e.applied ?? e.damage?.applied ?? e.amount ?? 0;
+    if (hasar > 0) return { hasar, ...(e.actorId && e.actorId !== id ? { kaynak: e.actorId } : {}) };
+  }
+  return null;
+}
+
+// Görev METIN-DUZELT (198+): büyü, nefes, alan, zemin ve süregelen hasarla (ya da hasarsız ani ölümle) düşen dosta da Yetişen Mucize
+// (komut sonu). Saldırıyla düşene saldırının hemen ardından soruldu; o sırada istemeyene yeniden sorulmaz. Game Master'ın elle HP
+// ayarı sayılmaz.
+registerCommandEnd((before, next, events, cmd, rng) => {
+  if (cmd.type === 'adjust_hp' || !metinDuzeltOn(next) || next.status !== 'active' || !Object.values(next.combatants).some((c) => hasImza(c, 'imza_hizir'))) return [];
+  const out: BattleEvent[] = [];
+  let cur = next;
+  for (const c of Object.values(next.combatants)) {
+    if (c.hp > 0 || (before.combatants[c.id]?.hp ?? 0) <= 0 || !kurtarilabilir(c, events)) continue;
+    const son = dusuren(events, c.id);
+    const evs = miracleEvents(cur, c.id, son?.kaynak ?? c.id, son?.hasar ?? 0, rng);
+    out.push(...evs);
+    cur = applyEvents(cur, evs);
+  }
+  return out;
+});
 
 /** Yetişen Yol (20) sürerken: turda bir, auradaki dostun aldığı saldırı hasarını üstlen (dost iyileşir, hasar sana). */
 function roadTakeover(state: BattleState, allyId: string, attackerId: string, dealt: number, type: string, rng: Rng): BattleEvent[] {

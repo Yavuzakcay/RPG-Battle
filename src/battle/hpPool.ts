@@ -9,6 +9,7 @@
  *   ayrı ayrı düşülür.
  * Üyenin kendi HP'si yok; jeton ve kart üyenin `hp`'sini (= havuz) gösterir. Saf modül.
  */
+import { metinDuzeltOn } from './metinDuzeltSurum';
 import type { BattleEvent, BattleState, Combatant, HpPool } from './types';
 
 const members = (state: BattleState, poolId: string) => Object.values(state.combatants).filter((c) => c.poolId === poolId);
@@ -49,12 +50,60 @@ export function trackPools(before: BattleState, after: BattleState, event: Battl
   return next;
 }
 
-/** Barış Azizi: koşullar tutuyorsa havuz `guard.hp` ile kalır (sahibin kaynağı −1, tepkisi harcanır, üyelerin Motivasyonu dolar). */
-function holdPool(state: BattleState, pool: HpPool): BattleState | null {
+/** Barış Azizi'nin koşulları bu durumda tutuyor mu (kullanılmamış, sahip ayakta, tepkisi ve hakkı duruyor); sahip. */
+function guardReady(state: BattleState, pool: HpPool): Combatant | null {
   const g = pool.guard;
   const o = g ? state.combatants[g.ownerId] : undefined;
   if (!g || pool.held || !o || o.life === 'dead' || o.economy.reaction || (o.resources[g.resource] ?? 0) < 1
     || o.conditions.some((x) => ['Incapacitated', 'Stunned', 'Paralyzed', 'Unconscious', 'Petrified'].includes(x))) return null;
+  return o;
+}
+
+/**
+ * Görev METIN-DUZELT (198+): korunan havuzun (Barış Azizi) üyesi havuz ayaktayken düşmez. Olay havuzu bitirecekse ve koşullar olaydan
+ * ÖNCEKİ hâlde tutuyorsa (son vuruş sahibinin kendisine gelmiş olabilir) havuz `guard.hp` canla kalır. Reducer düşmenin sonuçlarından
+ * (konsantrasyon, öfke, Prone…) önce çağırır: vurulan üye hiç düşmemiş olur. Üyelerin canı olaydan önceki değerinde bırakılır, farkı
+ * havuz taşır (komutun kalan olayları komut başındaki candan hesaplanır; komut sonunda `hp_pool_synced`). 197 ve altı: `holdPool`.
+ */
+export function holdPools(before: BattleState, after: BattleState, event: BattleEvent): BattleState {
+  if (!after.hpPools || !metinDuzeltOn(after) || event.type === 'hp_pool_created' || event.type === 'hp_pool_synced') return after;
+  let next = after;
+  for (const pool of Object.values(after.hpPools)) {
+    if (!pool.guard || pool.hp <= 0) continue;
+    const hurt = members(after, pool.id).filter((c) => c.hp !== (before.combatants[c.id]?.hp ?? c.hp));
+    // Haritadan ayrılan üye (sürgün, kaybolan çağrı) düşmüş sayılmaz: eski yol.
+    if (!hurt.length || hurt.some((c) => c.exiled || c.summon?.gone)) continue;
+    const left = Math.min(pool.max, pool.hp + hurt.reduce((s, c) => s + c.hp - (before.combatants[c.id] as Combatant).hp, 0));
+    const fell = hurt.some((c) => c.hp <= 0 || c.life === 'dead');
+    if (left > 0 && !fell) continue;
+    const owner = left > 0 ? null : guardReady(before, pool);
+    if (left <= 0 && !owner) continue;
+    const combatants = { ...next.combatants };
+    for (const c of hurt) {
+      const b = before.combatants[c.id] as Combatant;
+      combatants[c.id] = { ...c, hp: b.hp, life: b.life, deathSaves: b.deathSaves, regenPending: b.regenPending, diedRound: b.diedRound,
+        conditions: b.conditions.includes('Unconscious') ? c.conditions : c.conditions.filter((x) => x !== 'Unconscious') };
+    }
+    if (owner) {
+      for (const c of members(next, pool.id)) {
+        const cur = combatants[c.id] as Combatant;
+        if (cur.life !== 'dead' && cur.moralMax !== undefined) combatants[c.id] = { ...cur, moral: cur.moralMax };
+      }
+      const own = combatants[owner.id] as Combatant;
+      const res = pool.guard.resource;
+      combatants[owner.id] = { ...own, resources: { ...own.resources, [res]: Math.max(0, (own.resources[res] ?? 1) - 1) }, economy: { ...own.economy, reaction: true } };
+    }
+    const kept: HpPool = owner ? { ...pool, hp: Math.min(pool.max, pool.guard.hp), held: true } : { ...pool, hp: left };
+    next = { ...next, combatants, hpPools: { ...next.hpPools, [pool.id]: kept } };
+  }
+  return next;
+}
+
+/** Barış Azizi: koşullar tutuyorsa havuz `guard.hp` ile kalır (sahibin kaynağı −1, tepkisi harcanır, üyelerin Motivasyonu dolar). */
+function holdPool(state: BattleState, pool: HpPool): BattleState | null {
+  const g = pool.guard;
+  const o = guardReady(state, pool);
+  if (!g || !o) return null;
   const hp = Math.min(pool.max, g.hp);
   const combatants = { ...state.combatants };
   for (const c of members(state, pool.id)) {

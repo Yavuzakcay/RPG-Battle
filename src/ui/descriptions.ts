@@ -32,6 +32,17 @@ export function featureSummary(f: { key: string; id: string; from: 'class' | 'su
   return FEATURES[lang]?.[f.key] || FEATURES.tr[f.key] || '';
 }
 
+/**
+ * Görev METIN-DUZELT: alt sınıf özelliğinin kartının tamamı; özet (`featureSummary`, ilk cümle) hepsini gösteriyorsa boş. Güç satırının
+ * ⓘ'si: hak, bedel ve menzil gibi kartın devamı yalnız Dungeondex'te kalmasın.
+ */
+export function featureRest(f: { key: string; id: string; from: 'class' | 'subclass' }, classId: string, subclassId: string | undefined, lang: Lang): string {
+  if (f.from !== 'subclass' || aciklamaOf('altsinif', f.key, lang)) return '';
+  const d = findSubclass(classId, subclassId)?.features.find((x) => x.id === f.id)?.description;
+  const full = (d?.[lang] ?? d?.tr ?? '').trim();
+  return full && firstSentence(full) !== full ? full : '';
+}
+
 /** Görev K20: feat'in "Ne yapar?" ve "Örnek" metni (yoksa null: çeviri yok). */
 export function featInfo(id: string, lang: Lang): { what: string; example: string } | null {
   const F = (data as unknown as { feats: Record<Lang, Record<string, { what: string; example: string }>> }).feats;

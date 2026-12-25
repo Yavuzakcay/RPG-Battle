@@ -344,7 +344,8 @@ export const TR_EXTRA = {
       arid: 'Arid (kurak: Fire)', polar: 'Polar (kutup: Cold)', temperate: 'Temperate (ılıman: Lightning)', tropical: 'Tropical (tropik: Poison)' } as Record<string, string>,
     spellPickAuto: (l: number) => `${l}. seviye: hazırlanan ilk büyü`,
     /** Kuyruk P12: ek paket rastgele büyü listesi ve hikâye özelliği etiketi. */
-    wishPick: (n: number, k: number) => `Rastgele liste: ${n} bildiğin/hazırladığın büyüyü seç (${k}/${n})`, wishSlot: (i: number) => `${i}. büyü`, wishEmpty: 'seçilmedi', storyTag: 'Hikâye', metamagicPick: (n: number, k: number) => `Metamagic: ${n} seçenek seç (${k}/${n})`,
+    wishPick: (n: number, k: number) => `Rastgele liste: ${n} bildiğin/hazırladığın büyüyü seç (${k}/${n})`, wishSlot: (i: number) => `${i}. büyü`, wishEmpty: 'seçilmedi',
+    skillPick: (n: number) => `${n} beceri seç:`, skillPickSlot: (i: number) => `${i}. beceri`, skillPickExpert: 'zaten ustasın: uzmanlık', storyTag: 'Hikâye', metamagicPick: (n: number, k: number) => `Metamagic: ${n} seçenek seç (${k}/${n})`,
     invocationPick: (n: number, k: number) => `Eldritch Invocations: ${n} seç (${k}/${n})`,
     formPick: (n: number, k: number) => `Wild Shape biçimleri: en çok ${n} (${k}/${n}; boşsa savaşta en güçlüleri)`,
     formTitle: 'Bilinen Wild Shape biçimleri', formCount: (n: number, k: number) => `(${k}/${n} seçildi)`,
@@ -421,7 +422,7 @@ export const TR_EXTRA = {
       title: 'Karakter oluştur',
       exitTitle: 'Kaydetmeden çıkılsın mı?', exitText: 'Yaptığın değişiklikler kaybolur.', exitStay: 'Düzenlemeye dön', exitGo: 'Kaydetmeden çık',
       // Görev SD3: sadeleştirilmiş oluşturucu metinleri (düz Türkçe; İngilizce SRD adları yalnızca ⓘ'de).
-      powers: 'Sınıf güçlerin', featureLevel: (n: number) => `${n}. seviye`, packOffTag: 'çalışmıyor (paket)',
+      powers: 'Sınıf güçlerin', featureLevel: (n: number) => `${n}. seviye`, featureFull: (n: string) => `${n}: tam metin`, packOffTag: 'çalışmıyor (paket)',
       moreFeatures: (n: number) => `Diğer güçler (${n})`, enName: (n: string) => `İngilizce adı: ${n}`,
       metamagicFold: (n: number, k: number) => `Büyü biçimleri: ${k}/${n} seçildi`,
       invocationFold: (n: number, k: number) => `Karanlık çağrılar: ${k}/${n} seçildi`,
