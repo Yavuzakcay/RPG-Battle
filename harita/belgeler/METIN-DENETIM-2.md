@@ -158,3 +158,71 @@ Yalnız sayısı farklı: 31 güç (21'inde kartta yazmayan "turda bir" sınır�
 | Gölge Örtüsü Kalkanı (`shadecloak-greatshield`) | Karanlık Perdesi | "Kendi merkezli" yazıyor, başka altıgen seçilebiliyor; çok uzağı seçince hak gidiyor, karanlık gelmiyor | az |
 | Süvari Hücum Kargısı (`lancers-charge-lance`) | Silahın ek etkisi | Binekteyken yalnız düşme değil, bütün DEX kurtulmaları avantajlı | az |
 | Zırh Kıran Balyoz (`shellbreaker-maul`) | Kabuk Yaran | Direnci yalnız balyozla değil, hangi silahla vurursan vur yok sayıyor | az |
+
+## 3. Bizim yaratıklar
+
+SRD'de olmayan **204** kayıt: 46 füzyon, 36 Cuggul, 35 yeni yaratık, 30 Mühür Ruhu, 29 kadim yaratık ve taş ejderha, Malek'in 2 çağrısı, 26 kâğıt düşman (Hex, Tarvok, Mora, yedi Malek ve Mahşer kadrosu). Her yaratık gerçek motorda bir hedefin yanına kondu; her saldırı (tutan ve tutmayan kurtarmayla), koşarak vuruş, çok saldırı, yetenek ve efsanevi eylem tek tek yapıldı, durumların ne zaman bittiği izlendi, yarı can fazları tetiklendi. Kart başlığındaki AC, can, hız, direnç ve bağışıklıklar 175 yaratığın hepsinde oyunla aynı.
+
+**27** satır eksik bulundu, **9**'u çok fark edilir. Beş satırdaki güç hiç çalışmıyor. **Füzyonların ve Cugguların hepsi temiz.** Taş ejderhaların nefesleri, imza eylemleri (Yüksel, Toprağa Gömül, Kuvvet Kalkanı), Yutma, Frozen Dread ve yoldaşken verdikleri beş güç de metindeki gibi.
+
+Kâğıt düşmanların sınıf güçleri 4. grupta, eşyaları 2. grupta sayılıyor; burada yalnız boss profilleri (efsanevi eylem, faz, çağırma) var. Mahşer kadrosunun 16 düşmanının imza silahında ad dışında metin yok, karşılaştırılacak bir şey çıkmadı.
+
+### Hiç çalışmayan güçler
+
+| Yaratık | Güç | Metinde var, oyunda yok | Tamamlanır mı? | Fark | Denendi mi |
+|---|---|---|---|---|---|
+| Spelltoad (`efsunbaga`) | Spell Eater | "Karşı taraf büyü yapınca geçici can kazanır ve saldırıları avantajlı olur": ikisi de olmuyor. Bless, Fire Bolt ve Fireball yanında yapıldı | **Hayır.** Büyü kancası yalnız karşı tarafta Counterspell ya da büyüye tepki veren paket gücü varken çalışıyor (`src/battle/spells.ts` `executeCastWith2`, `watched`); düzeltme küçük | çok | motorda |
+| Horned Huntsman (`horned-huntsman`) | Quarry Mark | "İşaretliye isabetlerinde +1d8": işaret konuyor, zar hiçbir vuruşa eklenmiyor; bonus eylemi boşa gidiyor | **Hayır.** Canavar saldırısı Hunter's Mark zarını okumuyor (`src/battle/monsters.ts`) | çok | motorda |
+| Kongark (`kongark`) | Çekim (Gravity Pull) | "30 ft içindeki hedefi 15 ft çeker": hiçbir hedefte kullanılamıyor. Motorun çekme eylemi hedefin Restrained olmasını arıyor, Kongark kimseyi Restrained yapamıyor | **Hayır.** Koşulsuz çekme seçeneği yok (`src/battle/monsterAbilities.ts`); düzeltme küçük | çok | motorda |
+| Ocean-Nightmare (`ocean-nightmare`), Ocean-Nightmare (Open Sea) (`ocean-nightmare-open-sea`), Titan of Nightmare (`titan-of-nightmare`) | Alpha Resonance | "Alfa ejderhanın gök gürültüsü hasarı bu yaratığın direncini yok sayar": Alphazar'ın nefesi başka herkesinki gibi yarıya iniyor | **Hayır.** Yalnız bir hedefe karşı direnç delme yok | az | motorda |
+| Dragon of Hexonia (`dragon-of-hexonia-a`) | Seal That Strips Darkness (1/Long Rest) | Böyle bir eylem yok, düğmesi de yok (lanet silme, Hex zırhını parçalama, Koruyucu Ejderha Mührü) | **Hayır.** | az | motorda |
+
+### Kısmen eksik güçler
+
+| Yaratık | Güç | Metinde var, oyunda yok | Tamamlanır mı? | Fark | Denendi mi |
+|---|---|---|---|---|---|
+| Captive Dragon (`tutsak-dragon`), Titan of Nightmare (`titan-of-nightmare`), Dragon of Hexonia (`dragon-of-hexonia-a`) | Multiattack | "Crushing Presence (Maddening Gaze, Sovereign Presence) kullanır; ardından saldırır": oyunda bu güç ayrı bir eylem. Yaratık ya bakışını kullanıyor ya saldırıyor, ikisi aynı turda olmuyor | **Evet.** `data/multiattack.json`'a satır (`extra`; mummy'nin Dreadful Glare'i böyle) | çok | motorda |
+| Ocean-Nightmare (iki hâli), Titan of Nightmare | Multiattack | "Dokunaçlardan birinin (Titan'da ikisinin) yerine Fling, Storm Lightning, Abyssal Swallow ya da Void-Lightning Strike": çok saldırıda yalnız dokunaç var, ötekiler tek başına bütün eylemi harcıyor | **Evet.** Aynı dosyada `replace` | az | motorda |
+| Lake Horse (`lake-horse`) | Lure, Drag Under | "Biniciyi taşıyarak suya koşar, derin sudaysa onunla dalar": binici ilk taşımada düşüyor, at onunla hiç dalmıyor. Sonraki turlarda at onu kendi üstüne çekiyor, ikisi de çarpma hasarı alıyor | **Hayır.** Sürükleme motorda itme sayılıyor, itilen binici iniyor | çok | motorda |
+| Dragon of Hexonia (`dragon-of-hexonia-a`) | Spell-Reflecting Crystal Shell | "Kurtarma zarını geçtiği büyü atıcısına geri seker": yalnız beş büyüde oluyor (Levitate, Enlarge/Reduce, Resilient Sphere, Polymorph, True Polymorph). Hold Monster, Disintegrate, Blindness/Deafness ve kurtarmalı büyülerin geri kalanı sekmiyor | **Hayır.** Kanca büyü olayını arıyor, kurtarmalı büyüler onu yazmıyor (`src/battle/katalog109.ts` `reflectEvents`) | çok | motorda |
+| Dragon of Hexonia (`dragon-of-hexonia-a`) | Ten Seals Burst (efsanevi) | "12d10 ışıltı da, üzerindeki büyüler dağılır, dostlar 100 can iyileşir": yalnız 12d10 kuvvet var | **Kısmen.** İkinci hasar veriyle; dağıtma ve iyileştirme efsanevi eylemde yok | çok | motorda |
+| Dragon of Hexonia (`dragon-of-hexonia-a`) | Lightning Spear Rain (efsanevi) | "Ayrıca 8d10 kuvvet": yalnız yıldırım vuruyor, hasarın yarısı yok | **Evet.** `saveEk` | az | motorda |
+| Dragon of Hexonia (`dragon-of-hexonia-a`) | Tectonic Shift (efsanevi) | "Alanı 30 ft yükseltir ya da çökertir": yalnız Prone var, zemin değişmiyor | **Hayır.** | az | motorda |
+| Dragon of Hexonia (`dragon-of-hexonia-a`) | Judgment Breath, Ten Seals Breath | "Ya da gökten 60 ft yarıçaplı sütun": yalnız Işın ve Nefes seçilebiliyor | **Kısmen.** Kipler veride, sütun kipi yok | az | motorda |
+| Sigmatiny, Sigmanair, Sigmanite, Sigmazar (`sigmlet`, `sigmyr`, `sigmadrake`, `sigmawyrm`) | Crystal Invisibility | "Yeri açığa çıkmadıkça rakipler onu hedef seçemez; saldırınca yeri açılır": kural 159'dan beri görünmezken de hedef seçilebiliyor, saldırı yalnız dezavantajlı (büyülerde görme şartı duruyor) | **Evet.** Metin eski kuralı anlatıyor | çok | motorda |
+| Sigmanite, Sigmazar (`sigmadrake`, `sigmawyrm`) | Rainbow Burst | "Alandaki dostlar 30 geçici can kazanır": dost geçici can almıyor, herkes gibi yalnız hasar alıyor. Sigma yoldaşın nefesi partiyi iyileştirmek yerine yaralıyor | **Kısmen.** Nefeste dosta can veren alan var (`dostIyilestir`), geçici can vereni yok | çok | motorda |
+| Sigma hattının dört evresi | Rainbow Burst | "Yeri açığa çıkar": görünmez ya da gizlenmiş hedef öyle kalıyor | **Kısmen.** | az | motorda |
+| Deltanite, Deltazar (`deltadrake`, `deltawyrm`) | Attribute 20 Lock | "Saldırılarına 1d8 psişik hasar ekler": saldırıda ek zar yok, 1d8 yalnız görünmezliği silinen hedefe bir kez vuruyor. "İllüzyonları açığa çıkarır": Mirror Image kalıyor | **Kısmen.** Ek zar veriyle | az | motorda |
+| Gammanite, Gammazar (`gammadrake`, `gammawyrm`) | Attribute 20 Lock | "Taşıyıcı kuvvet hasarına bağışık olur": yok. Işınlanma engeli var | **Kısmen.** | az | denenmedi |
+| Captive Dragon (`tutsak-dragon`), Cosmic Phoenix (`kozmik-anka`) | Wing Storm, Ember Wing Flap (efsanevi) | "Ardından 50 ft uçar": yerinden oynamıyor | **Kısmen.** Eylemden sonra hareket veride var, ama tam hız kadar | az | motorda |
+| Cosmic Phoenix (`kozmik-anka`) | Halo That Burns Veil and Sleep, Star Mark | "İllüzyonları dağıtır, Kâbus Sisi'ni aleve çevirir": Mirror Image kalıyor, Kâbus Sisi oyunda yok. Star Mark'ın "mesafe dezavantajı veremez"i de yok | **Hayır.** | az | motorda |
+| Titan of Nightmare (`titan-of-nightmare`) | Cosmic Fling | "Varış noktasının 10 ft yarıçapındakiler de kurtarma zarı atar": yalnız fırlatılan atıyor; çarptığı kişi küçük bir çarpma hasarı alıyor | **Kısmen.** | az | motorda |
+| Titan of Nightmare (`titan-of-nightmare`) | Void-Lightning Strike | "1 tur konsantrasyon sürdüremez": o anki konsantrasyon bozuluyor, kendi turunda hemen yenisini kurabiliyor | **Kısmen.** | az | motorda |
+| Ocean-Nightmare (iki hâli) | Ship Sinks, Dreamer Stirs | "Canı bitince gemi batar, sonraki faz başlar", "0 HP'de ölmez": yaratık ölüyor, savaş bitiyor. Üç savaş arasında bağ yok | **Hayır.** Serüven işi | az | denenmedi |
+| Yeti (`yeti`) | Chilling Gaze | "Tur sonunda yeniden kurtarma zarı atar": zar atılmıyor, Paralyzed hep bir turda bitiyor | **Evet.** Veride en çok tur sayısı 1 | az | motorda |
+| Mothcoon (`mothcoon`), Sporoth (`mothraq`) | Spor Çekimi | "Hedefi çeker": yalnız Poisoned hedefi çekiyor, kart bunu söylemiyor | **Evet.** Metin | az | motorda |
+| Chained Colossus (`statue-golem`) | Magic Resistance | Efsanevi direnç hakkı varken büyüye karşı avantaj zarı hiç atılmıyor: ilk zar tutmayınca hemen Legendary Resistance harcanıyor. Hak bitince avantaj geliyor. İki güce birden sahip her yaratıkta aynı | **Hayır.** Zar sırası `src/battle/effectDice.ts` | az | motorda |
+| Dağezen Tarvok (`tarvok`), Hex (`hex`) | Faz 2 yazısı | "Arena sütunları devrilir", "Kara Gölge Kanatları açılır": ne sütun devriliyor ne Hex uçuyor. Faz geçici can, ek zar ve bir efsanevi hak veriyor | **Kısmen.** | az | motorda |
+
+### Ters yön: oyunda var, kartta yok
+
+| Yaratık | Oyunda olup kartta yazmayan | Fark |
+|---|---|---|
+| Mühür Ruhu Seviye 3 (10 boss) | Legendary Resistance günde 4 | çok |
+| Mühür Ruhu Seviye 3 (10 boss) | Yarı canda kart yalnız "zayıflık kalkar, nefes dolar, alan ×1,25" diyor. Oyunda ayrıca: Lightaur 15 ft körleten aura; Kongark iki turda bir 60 ft'ten çeker; Cerbones yakınındakilerin iyileşmesini yarıya indirir, vuruşuna 1d8 ekler, iskelet çağırır; Hydraxe yakından vurana 1d8 asit; Galathar 15 ft'e tur başı 2d6 ateş; Mirage 60 ft Frightened ve üç suret; Gongar yakınındakileri Prone eder; Voltallion 42 geçici can (kart yalnız "fırtına zırh gibi sarıyor" diyor) | çok |
+| Mühür Ruhu Seviye 2 ve 3 | Nefesin durumu yazmıyor: Poisoned (Mothcoon, Sporoth), Restrained (Wolfie, Frossgarm), Prone (Gongi, Kongilla, Kongark, Gongar), Blinded (Lighty, Lightaur) | çok |
+| Cerbones, Hydraxe, Frossgarm, Galathar | Vuruşların yan etkisi yazmıyor: azami can düşer; AC her ısırıkta 1 düşer; hız yarıya iner; hedef yanar (tur başı 2d6). Cerbones'in nefesi ve kesiği iyileşmeyi de keser | çok |
+| Hydraxe, Frossgarm, Galathar, Sporoth, Voltallion | Savaşta bir kezlik sanatları yerde asit gölü, buz, alev, zehir bulutu ya da su bırakıyor | az |
+| Mirage, Mirath | Misty Step (Mirage 3, Mirath 1 kez) ve Mirage'ın Sahte Gölge'si (iki Shadow çağırır) kartta hiç yok. Misty Step yalnız aynı anda iki düşmanın yanına inebiliyorsa çalışıyor | çok |
+| Yedi Malek | Altı renkli hâl 1, 5, 9… turda dört Çekirdek Kulu, Kara yarı canda iki Yankı çağırır; savaşa Mirror Image ile başlar; her yaratığın turunda bir tepki verebilir; havada süzülür; yarı canda 20d10 geçici can ve bir efsanevi hak daha. Yeşim ve Kara yakından vurana 4d6 hasar verir | çok |
+| Altın Malek, Kara Malek | Kayma "30 ft ışınlanır" diyor; indiği yerin 10 ft çevresine 2d6 hasar da veriyor. Altın'ınki yalnız iki düşmanın yanına inebiliyorsa kullanılıyor | az |
+| Hex, Tarvok, Mora | Yarı canda bir efsanevi hak daha; Hex'in vuruşuna 1d8 nekrotik, Tarvok'unkine 1d6 eklenir | az |
+| Taş ejderhaların Yetişkin ve Kadim evreleri (10) | Attribute 20 Lock "Taşıyıcının puanı 20 olunca" diyor; oyunda koşul yok, güç hep açık | az |
+| Gammanite, Gammazar | Violet Soundwave hedefi ayrıca Prone yapıyor | az |
+| Titan of Nightmare, Cosmic Phoenix | Faz 2 satırı eski: Titan'da "yalnız günlük" yazıyor, oyunda uyanış tam işliyor (dört dokunaç, 90 ft aura, tur başı çekme, zorlu su). Anka'da "yarı canda 450 geçici can" yazıyor, oyunda 0 HP'de Supernova ve Ember Egg var | çok |
+| Ocean-Nightmare, Titan of Nightmare | Fling ve Abyssal Swallow tutmadığı hedefe de yapılabiliyor (kart "tuttuğu yaratık" diyor) | az |
+| Bükrek Yavrusu, Koro-yı Nisyan, Girdap Ağzı | Bite ve Tendril isabette hedefi yakalıyor (Grappled) | az |
+| 60 yaratık | Blindsight, Tremorsense ya da Truesight'ı kartta yok: 15 füzyon, 36 Cuggul, üç Mühür Ruhu (Twinkle, Gongi, Gongar), altı kadim. Gizlenerek yaklaşan oyuncu nedenini göremiyor | az |
+| Cosmic Phoenix, Titan of Nightmare, Dragon of Hexonia; altı Mühür Ruhu | Süzülme (üç kadim), Hexonia'nın 80 ft kazması, Kong ve Kurt çizgilerinin tırmanma hızı kartta yok | az |
+
+Yalnız sayısı, süresi ya da alanı biraz farklı: **9** (Terrifying Glare ve Lesser Wail'in korkusu bir tur uzun; Batak Yayını'nın tepki engeli yaratığın turuna dek; kaya Cuggulunun Prone'u kendiliğinden kalkıyor; Altın Yargı Sütunu 10 yerine 20 ft; üç kadimin "inde" bir fazla Legendary Resistance'ı; Deltatiny yoldaşın dinlenme gücü yalnız uzun dinlenmede).
