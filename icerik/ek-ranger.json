@@ -590,7 +590,12 @@
             {
               "tur": "tepki",
               "olay": "banaIsabet",
-              "etki": "iskalat"
+              "etki": "iskalat",
+              "s198": {
+                "olay": "hedefAlindi",
+                "etki": "dezavantaj",
+                "kim": "kendi"
+              }
             }
           ]
         }

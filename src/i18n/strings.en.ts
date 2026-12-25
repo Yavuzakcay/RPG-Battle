@@ -960,7 +960,7 @@ export const en: Strings = {
     increaseTo: (n: number) => `+${n}:`, chooseAbility: 'Choose ability',
     /** Görev P7: ek paket ilkellerinin kısa özeti (özellik kartı). */
     paketOzet: { ekHasar: 'extra damage on hit', direnc: 'resistance', aura: 'aura', tepki: 'reaction', gecicCan: 'temporary HP', iyilestirme: 'healing', hasar: 'damage', durumUygula: 'applies a condition', isaret: 'mark', cagir: 'summons a creature', boyut: 'growth', ucus: 'flight', isinlan: 'teleport', zorlaHareket: 'push/pull', olumdenDon: 'cheats death', ekSaldiri: 'extra attack', zarEtkisi: 'dice/defence bonus', kaynak: 'use pool', bicim: 'form', yuzeyOlustur: 'surface/ground', buyuVer: 'prepared spells', buyuDegisimi: 'spell empowerment', gorunmezlik: 'invisibility', moralEtkisi: 'morale', zarMuhru: 'stored die', engeldenGec: 'passes through walls', hiz: 'speed', buyuluVurus: 'magical strikes', zarDegistir: 'changes damage dice', koruma: 'protection', algi: 'senses', cagirGuclendir: 'empowers summons', ortakCan: 'shared HP pool', yuvaGeriKazan: 'regains a spell slot', meydanOkuma: 'challenge', saldirmadanSave: 'save before attacking', kaynakYenile: 'regains uses', tepkiHakki: 'reaction every turn', zarYenile: 'rerolls a d20', buyuPaylas: 'shares spells with an ally', kontrolEt: 'controls a creature', zamanDurdur: 'stops time', flurryEk: 'extra Flurry strike', olumZari: 'HP on a death save', canArtisi: 'hit point maximum increase', silahFirlat: 'thrown weapon returns', silahBagi: 'weapon bond', yetkinlik: 'armor/weapon training', ilham: 'inspiration die changes', buyuSakla: 'stores a spell', gucDeposu: 'power store', zarYarisi: 'contest', zarHavuzu: 'dice pool' } as Record<string, string>,
-    paketEtki: { avantajSifirla: 'cancels advantage', hareketEt: 'moves', hizSifir: 'stops movement', buyuIptal: 'counters a spell', hasarEkle: 'extra damage', saldiriYap: 'counterattack', yansit: 'reflects' } as Record<string, string>,
+    paketEtki: { dezavantaj: 'imposes disadvantage', avantajSifirla: 'cancels advantage', hareketEt: 'moves', hizSifir: 'stops movement', buyuIptal: 'counters a spell', hasarEkle: 'extra damage', saldiriYap: 'counterattack', yansit: 'reflects' } as Record<string, string>,
     featStatus: { ok: 'in play', partial: 'partly', none: 'no combat effect', story: 'story: out of combat (narrative)' } as Record<string, string>,
     expertise: (n: number, chosen: number) => `Expertise: choose ${n} skills (${chosen} chosen); proficiency bonus doubled.`,
     masteryTitle: (n: number, max: number) => `Weapon Mastery: ${n} / ${max}`,
@@ -2337,7 +2337,7 @@ export const en: Strings = {
       miss: (src: string) => `${src} missed you.`,
       ally: (src: string, label: string) => `${src}: ${label}`,
       inspire: (label: string, total: number, need: number) => `${label}: you rolled ${total}, you need ${need}. Use the Inspiration die?`,
-      boon: (label: string, total: number, need: number) => `${label}: you rolled ${total}, you need ${need}. Use it?`,
+      boon: (label: string, total: number, need: number) => `${label}: the roll is ${total}, ${need} needed. Use it?`,
       giant: (label: string) => `Hit: use ${label}?`,
       power: (label: string, item: string, left: number, cost: number) => `${item}: use ${label}? (${cost} charge${cost === 1 ? '' : 's'}; ${left} left)`,
       dive: (src: string) => `${src} is about to dive: spend your reaction and try to hold it with an Athletics check?`,

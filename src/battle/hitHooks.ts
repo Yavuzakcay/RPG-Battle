@@ -39,6 +39,15 @@ export function dealtOf(ev: { appliedDamage: number; damageType: string; extra?:
   return { total: ev.appliedDamage, byType };
 }
 export type HitHook = (state: BattleState, actor: Combatant, target: Combatant, ctx: HitContext, rng: Rng) => { extras: ExtraDamage[]; after: HitAfter[] } | null;
+/**
+ * Görev KUCUK-MOTOR 1 (198+): büyü saldırısı isabeti (`spells.ts` ışını, `features.ts` sürdürülen güç; Hazırla, tekrar ve eylemsiz büyü aynı
+ * yoldan). Silah yolundaki büyü saldırısı `HitHook`'tan geçer. Durum: `attack_resolved` uygulanmış.
+ */
+export type BuyuIsabetHook = (state: BattleState, actorId: string, targetId: string, info: { melee: boolean; ranged: boolean }, rng: Rng) => BattleEvent[];
+const BUYU: BuyuIsabetHook[] = [];
+export const registerBuyuIsabet = (h: BuyuIsabetHook): void => { if (!BUYU.includes(h)) BUYU.push(h); };
+export const buyuIsabetEvents = (state: BattleState, actorId: string, targetId: string, info: { melee: boolean; ranged: boolean }, rng: Rng): BattleEvent[] =>
+  BUYU.flatMap((h) => h(state, actorId, targetId, info, rng));
 const HOOKS: HitHook[] = [];
 export const registerHitHook = (h: HitHook): void => { if (!HOOKS.includes(h)) HOOKS.push(h); };
 
