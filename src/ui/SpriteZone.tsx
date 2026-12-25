@@ -634,11 +634,11 @@ export function SurfaceLayer({ items, visible, animate, hexW, base, hexPoints, h
 }
 
 /** Tek seferlik patlama: 0,3 → 1,2 ölçek, sönerek (`ms`). */
-export function SpriteBurst({ at, name, w, ms, base, hexCenter }: { at: Offset; name: string; w: number; ms: number; base: string; hexCenter: (h: Offset) => { x: number; y: number } }) {
+export function SpriteBurst({ at, name, w, ms, bekle, base, hexCenter }: { at: Offset; name: string; w: number; ms: number; /** Zarlar dönerken bekleme (ms); o sırada görünmez. */ bekle: number; base: string; hexCenter: (h: Offset) => { x: number; y: number } }) {
   const c = hexCenter(at);
   return (
     <g transform={`translate(${c.x} ${c.y})`} className="sprite-burst-wrap" aria-hidden="true">
-      <image href={`${base}sprites/${name}.webp`} x={-w / 2} y={-w / 2} width={w} height={w} className="sprite sprite-burst" style={{ animationDuration: `${ms}ms` }} />
+      <image href={`${base}sprites/${name}.webp`} x={-w / 2} y={-w / 2} width={w} height={w} className="sprite sprite-burst" style={{ animation: `sz-burst ${ms}ms ease-out ${bekle}ms forwards, fx-appear 1ms step-end ${bekle}ms backwards` }} />
     </g>
   );
 }
