@@ -24,7 +24,7 @@ import { featWeaponOk, flatNum, formul, kosulOk, tetikOf, val } from './core';
 import type { ModeSource } from '../../rules/modes';
 import type { BattleEvent, BattleState, Combatant, Command, ExtraDamage } from '../types';
 import { ayak169 } from '../govde169';
-import { auraHasarlari } from './p200';
+import { auraHasarlari } from './p202';
 
 const NOT_LIVING = ['undead', 'construct'];
 
@@ -190,7 +190,7 @@ export interface Olay136 {
   /** Aynı hedefe bu komutta verilen bütün hasar türleri (silah + ek hasarlar). */
   hasarTurleri?: string[];
   /** Olayın kaynağı: büyü, cantrip, silah, silahsız. */
-  kaynak?: 'buyu' | 'cantrip' | 'silah' | 'silahsiz' | /** Tur 4: büyü dışı alan (nefes, özellik/yetenek alanı; `area_used`) */ 'alan' | /** 200: paketin kendi aurası */ 'aura';
+  kaynak?: 'buyu' | 'cantrip' | 'silah' | 'silahsiz' | /** Tur 4: büyü dışı alan (nefes, özellik/yetenek alanı; `area_used`) */ 'alan' | /** 202: paketin kendi aurası */ 'aura';
 }
 
 const SPELL_CMDS = new Set(['cast_spell', 'spell_followup']);
@@ -277,7 +277,7 @@ export function olayTaramasi(before: BattleState, next: BattleState, events: Bat
       out.push({ ownerId: e.actorId, tetik: 'bicimeGirince' });
     }
   }
-  // KUCUK-MOTOR 3 (200 verisi): kendi auranın verdiği hasar.
+  // KUCUK-MOTOR 3 (202 verisi): kendi auranın verdiği hasar.
   for (const d of auraHasarlari(next, events)) if (ids.has(d.ownerId) && sideOf(d.targetId) !== sideOf(d.ownerId)) out.push({ ownerId: d.ownerId, tetik: 'hasarVerince', otherId: d.targetId, hasarTuru: d.type, kaynak: 'aura' });
   // Saldırmadan tur sonu (`turSonu` ilkelleri `paket/index.ts` komut sonunda zaten çalışır).
   if (cmd.type === 'end_turn' && actorId && ids.has(actorId)) {

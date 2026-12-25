@@ -754,7 +754,7 @@
               "tetik": "bonus",
               "sure": 10,
               "acBonusu": "1",
-              "s200": {
+              "s202": {
                 "ad": "Kılıktan Kılığa: +1 AC"
               }
             },
@@ -766,12 +766,12 @@
               "ad": "Kılıktan Kılığa: su altı nefesi",
               "sure": 10,
               "suSolur": true,
-              "surumMin": 200
+              "surumMin": 202
             },
             {
               "tur": "vahsiSekil",
               "gecis": true,
-              "surumMin": 200
+              "surumMin": 202
             }
           ]
         }

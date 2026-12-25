@@ -27,7 +27,7 @@ export const sonrakiAvantaj = (c: Combatant | undefined): ModeSource[] =>
 export const sonrakiAvantajBitti = (c: Combatant | undefined): BattleEvent[] =>
   (c?.effects ?? []).filter((e) => e.p136Next?.herSaldiri).map((e) => ({ type: 'effect_ended', targetId: (c as Combatant).id, effectId: e.id, name: e.name, reason: 'used' }));
 
-/** Görev KUCUK-MOTOR 3 (200+): hedefe bağlı kritik eşiği (lanetli hedefe 19–20; kayıt `p200.ts`); yoksa 20. Silah saldırısı ve yapay zekâ önizlemesi okur. */
+/** Görev KUCUK-MOTOR 3 (202+): hedefe bağlı kritik eşiği (lanetli hedefe 19–20; kayıt `p202.ts`); yoksa 20. Silah saldırısı ve yapay zekâ önizlemesi okur. */
 type KritikFn = (state: BattleState, actor: Combatant, target: Combatant) => number;
 let kritikFn: KritikFn | null = null;
 export const registerHedefKritik = (f: KritikFn): void => { kritikFn = f; };

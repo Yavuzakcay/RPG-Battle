@@ -131,8 +131,8 @@
     "_aciklama": "Görev KUCUK-MOTOR 2 (kural sürümü 199; paket/p199.ts, tepki yuvaKalkani, Siper Ezgisi): bu kadardan az ve öldürmeyen hasarda büyü yuvası harcanması önerilmez. Yeten en küçük yuva, yetmiyorsa en büyüğü önerilir.",
     "yuvaKalkaniEnAz": 10
   },
-  "yz200": {
-    "_aciklama": "Görev KUCUK-MOTOR 3 (kural sürümü 200; ai/kucukMotor200.ts). sisTur: savaşın kalan süresi (düşmanların canı / partinin bir turluk beklenen hasarı) bu kadar tur ya da çoksa ya da canı sisCan oranına düştüyse savaş boyu görünmezliğe (Düşün Sisi) eylemini harcar; yoksa yalnız saldırısı zayıf kalacak turda (vuramıyor ya da Sneak Attack tutmuyor).",
+  "yz202": {
+    "_aciklama": "Görev KUCUK-MOTOR 3 (kural sürümü 202; ai/kucukMotor202.ts). sisTur: savaşın kalan süresi (düşmanların canı / partinin bir turluk beklenen hasarı) bu kadar tur ya da çoksa ya da canı sisCan oranına düştüyse savaş boyu görünmezliğe (Düşün Sisi) eylemini harcar; yoksa yalnız saldırısı zayıf kalacak turda (vuramıyor ya da Sneak Attack tutmuyor).",
     "sisTur": 6,
     "sisCan": 0.5
   },

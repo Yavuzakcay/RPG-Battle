@@ -24,6 +24,7 @@ import { distance, neighbors, offsetToAxial, type Offset } from '../rules/hex';
 import type { BattleEvent, BattleState, Combatant, MapObject } from './types';
 import { ftToHex, hexToFt, adjacentFt, type HexScaleSrc } from '../rules/hexScale';
 import { nesneUzak166 } from './mesafe166';
+import { firlatmaEki } from './esya201';
 
 export const OBJECT_MOTION = data;
 type Weight = keyof typeof data.agirlik;
@@ -111,7 +112,7 @@ export const throwRangeFt = (o: MapObject, s?: BattleState): number => {
  * 3d6 kuvvet) bir kez atılır; yaratık hasarı alır, nesne de aynı hasarı (kırılabilir) ve yaratığın yanındaki boş altıgene
  * düşer. Hedef boşsa nesne oraya iner. Geçersizse neden.
  */
-export function throwObject(state: BattleState, from: Offset, objectId: string, to: Offset, by: string, rng: Rng, hit?: { dice: string; type: string }, rangeFt?: number): { problem: string } | { events: BattleEvent[] } {
+export function throwObject(state: BattleState, from: Offset, objectId: string, to: Offset, by: string, rng: Rng, hit?: { dice: string; type: string; /** 201+: fırlatmaya eklenen eşya zarları. */ ek?: string[] }, rangeFt?: number): { problem: string } | { events: BattleEvent[] } {
   if (!objectMotionOn(state)) return { problem: 'Nesne hareketi kapalı.' };
   const obj = objOf(state, objectId);
   if (!obj) return { problem: 'Nesne yok.' };
@@ -128,7 +129,8 @@ export function throwObject(state: BattleState, from: Offset, objectId: string, 
     return { events: [{ type: 'object_changed', objectId, label: `${by}: fırlattı`, at: to }] };
   }
   const h = hit ?? { dice: data.firlatmaHasari.zar, type: data.firlatmaHasari.tur };
-  const d = rollDice(h.dice, rollTag(rng, { kind: 'damage', by }));
+  const d0 = rollDice(h.dice, rollTag(rng, { kind: 'damage', by }));
+  const d = { ...d0, total: d0.total + (hit?.ek ?? []).reduce((n, z) => n + rollDice(z, rollTag(rng, { kind: 'damage', by })).total, 0) };
   const events: BattleEvent[] = [hitEffect(target, 'objectThrow', `${obj.kind} fırlatıldı`, { damage: `${d.total}`, damageType: h.type }, rng)];
   let cur = applyEvents(state, events);
   const land = neighbors(to, sizeOf(cur)).filter((n) => objectStep(cur, n) === 'ok').sort((x, y) => distance(x, from) - distance(y, from))[0];
@@ -154,7 +156,7 @@ export function throwProblem(state: BattleState, actor: Combatant, obj: MapObjec
   return null;
 }
 
-export function playerThrowObject(state: BattleState, actor: Combatant, objectId: string, to: Offset | undefined): { problem: string } | { hit: { dice: string; type: string }; range: number } {
+export function playerThrowObject(state: BattleState, actor: Combatant, objectId: string, to: Offset | undefined): { problem: string } | { hit: { dice: string; type: string; ek?: string[] }; range: number } {
   const obj = objOf(state, objectId);
   const why = throwProblem(state, actor, obj);
   if (why || !obj) return { problem: why ?? 'Nesne yok.' };
@@ -163,7 +165,8 @@ export function playerThrowObject(state: BattleState, actor: Combatant, objectId
   if (!to) return { problem: 'Hedef altıgen seçmelisin.' };
   if (same(to, obj.at)) return { problem: 'Nesne kendi yerine fırlatılamaz.' };
   const d = parseDice(dmg.zar);
-  return { hit: { dice: formatDice(d.count, d.sides, d.bonus + actor.modifiers.str), type: dmg.tur }, range: nesneOn(state) ? throwRangeByWeight(objectWeightLb(obj)) : data.agirlik[w].firlatmaFt };
+  const ek = firlatmaEki(state, actor);
+  return { hit: { dice: formatDice(d.count, d.sides, d.bonus + actor.modifiers.str), type: dmg.tur, ...(ek.length ? { ek } : {}) }, range: nesneOn(state) ? throwRangeByWeight(objectWeightLb(obj)) : data.agirlik[w].firlatmaFt };
 }
 
 /**

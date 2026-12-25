@@ -2335,7 +2335,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
     // Görev DRUID: Wild Shape (biçim başına bir düğme; biçimdeyken bırak) ve Wild Resurgence.
     ...(wildShapeFeature(actor) ? (actor.shape
       ? [{ key: 'shape-off', label: N.shapeOff(actor.shape.name), reason: why({ type: 'wild_shape', actorId }) ?? undefined, act: () => run({ type: 'wild_shape', actorId }) },
-        // KUCUK-MOTOR 3 (200+): biçimdeyken hak harcamadan başka biçime (Kılıktan Kılığa).
+        // KUCUK-MOTOR 3 (202+): biçimdeyken hak harcamadan başka biçime (Kılıktan Kılığa).
         ...availableForms(monsters, actor, state.kuralSurumu ?? 1).filter((m) => m.id !== actor.shape?.form && bedelsizGecis(actor, m.id)).map((m) => ({ key: `shape-${m.id}`, label: N.shapeOn(isFusionForm(m.id) ? `${m.name} (${N.shapeFusion})` : m.name, m.cr),
           reason: why({ type: 'wild_shape', actorId, form: m.id }) ?? undefined, ...(!actor.economy.bonus && bicimSigmaz(state, actor, m) ? { goster: true } : {}), act: () => run({ type: 'wild_shape', actorId, form: m.id }) }))]
       : availableForms(monsters, actor, state.kuralSurumu ?? 1).map((m) => ({ key: `shape-${m.id}`, label: N.shapeOn(isFusionForm(m.id) ? `${m.name} (${N.shapeFusion})` : m.name, m.cr),

@@ -38,7 +38,7 @@ import { registerBuyuIsabet, registerHitHook, type HitAfter, type HitDealt } fro
 import { kucukMotorOn } from '../altSinifVeriSurum';
 import { registerCommandEnd, registerTurnStart } from '../turnHooks';
 import { registerAction } from '../ai/actions';
-import { bicakGereksiz, dugmeGereksiz } from '../ai/kucukMotor200';
+import { bicakGereksiz, dugmeGereksiz } from '../ai/kucukMotor202';
 import { bondRecallEvents } from '../heldItems';
 import { p11On } from './p11';
 import { castOrigins } from './p11cast';
@@ -68,7 +68,7 @@ import './p10';
 import './p11hooks';
 import './p198';
 import { elementSecEvents, kontrolSiniri, seciliElement } from './p199';
-import { bagisikMi, erteleEvents, lanetliCeset } from './p200';
+import { bagisikMi, erteleEvents, lanetliCeset } from './p202';
 import { checkReach } from '../range';
 import { canSeeTarget } from '../sight';
 import { isP12Feature, p12Execute, p12Problem } from './p12';
@@ -171,7 +171,7 @@ function targetsOf(state: BattleState, c: Ctx): Combatant[] | string {
       const v = c.manual ? t : c.hit && alive(c.hit) ? c.hit : foesOf(state, a).filter((x) => within(state, a, x, menzil)).sort((x, y) => near(state, a)(x) - near(state, a)(y))[0];
       if (!alive(v) || v.side === a.side) return 'Bir düşman seç.';
       if (!within(state, a, v, menzil)) return `${menzil} ft içinde olmalı.`;
-      // KUCUK-MOTOR 3 (200 verisi): `gorus`: hedefi görmen gerekir.
+      // KUCUK-MOTOR 3 (202 verisi): `gorus`: hedefi görmen gerekir.
       if (p.gorus === true) {
         const r = checkReach(state, a, v, { kind: 'effect', rangeFt: menzil ?? 30 });
         if (!r.ok) return r.error;
@@ -390,7 +390,7 @@ function runPrim(state: BattleState, c: Ctx): BattleEvent[] | string {
           if (t.effects?.some((e) => e.id === resistImmunityId('pk', ck, a.id))) continue;
           // Görev YAKINDA-SIFIR (136+): boyut sınırı.
           if (yakindaOn(state) && typeof p.boyutSiniri === 'string' && sizeRank(t.size) > sizeRank(p.boyutSiniri as Combatant['size'])) continue;
-          // KUCUK-MOTOR 3 (200 verisi): auranın hasarıyla: duruma bağışık olana zar attırılmaz (Legendary Resistance boşa gitmez).
+          // KUCUK-MOTOR 3 (202 verisi): auranın hasarıyla: duruma bağışık olana zar attırılmaz (Legendary Resistance boşa gitmez).
           if (p.olayKaynagi === 'aura' && bagisikMi(state, t, p.durum as string, a.id)) continue;
           const foe = t.side !== a.side;
           const sv = p.save && foe ? saveEvent(state, c, t, null, '', false) : null;
@@ -500,7 +500,7 @@ function runPrim(state: BattleState, c: Ctx): BattleEvent[] | string {
       if (p.direncler) body.resist = p.direncler;
       if (p.ekHasar !== undefined) { body.hitDie = formul(p.ekHasar, a); if (p.hasarTuru && p.hasarTuru !== 'silah') body.hitType = p.hasarTuru; }
       if (p.saldiriAvantaji) body.attackAdv = true;
-      // KUCUK-MOTOR 3 (200 verisi): su altında soluk alır.
+      // KUCUK-MOTOR 3 (202 verisi): su altında soluk alır.
       if (p.suSolur === true) body.waterBreathing = true;
       // YAKINDA-SIFIR (136 verisi): biçimin erişim eki.
       if (typeof p.erisimFt === 'number') body.reachPlus = p.erisimFt;
@@ -1450,7 +1450,7 @@ registerAllyHit((state, hit, rng) => {
         return tuttu ? { name, events } : { name, events, damage: hit.damage };
       }
       if (etki === 'acBonusu' || etki === 'iskalat') return { name, events };
-      // KUCUK-MOTOR 3 (200 verisi): vuruş o an işlemez, hasarı ertelenir (`p200.ts`).
+      // KUCUK-MOTOR 3 (202 verisi): vuruş o an işlemez, hasarı ertelenir (`p202.ts`).
       if (etki === 'ertele') return { name, events: [...events, ...erteleEvents(state, g, hit, name)] };
       if (etki === 'yonlendir') {
         // Saldırı ıskalar; hasar asıl hedefin menzilindeki başka bir (tepki verenin düşmanı) yaratığa.
@@ -1504,7 +1504,7 @@ registerAction({
       if (!d) continue;
       // Görev HARIS-ESYA (180+): tabanlı bossun eşyayla ışınlanması yerini `ai/esyaAi.ts` seçer.
       if (actor.tabanId && esya180On(state) && d.feat.key.startsWith('esya:') && d.prims.some((x) => x.p.tur === 'isinlan')) continue;
-      // KUCUK-MOTOR 3 (200+): bu tur işe yaramayacak düğme (`ai/kucukMotor200.ts`).
+      // KUCUK-MOTOR 3 (202+): bu tur işe yaramayacak düğme (`ai/kucukMotor202.ts`).
       if (dugmeGereksiz(state, actor, d)) continue;
       const need = dugmeNeeds(d);
       const base = { type: 'use_feature' as const, actorId: actor.id, feature: f.key };

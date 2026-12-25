@@ -2,7 +2,7 @@
  * Kuyruk K48 Adım C: Karadul Çemberi (özgün Druid alt sınıfı), EV KURALI (`data/karadul.json`; ev kuralı
  * `karadulCemberi`, varsayılan kapalı; kural sürümü `surum`; Görev AS2: 78+ ev kuralı yok, hep açık). Wild Shape alt sınıf seçilince düşer (`replaces`,
  * `gainedFeatures`); savaşta (kural açıkken) yerine:
- * - Büyüleyici Bakış (`ev:karadul/gaze`, eylem; 6+ bonus eylem): menzildeki insansı/canavar WIS save ya da Charmed
+ * - Büyüleyici Bakış (`ev:karadul/gaze`, eylem; 6+ bonus eylem): menzildeki Humanoid/Monstrosity WIS save ya da Charmed
  *   (`charm`: büyüleyene saldıramaz; büyüleyenin tarafı saldırır ya da zarar verirse biter). En çok CHA kadar hedef.
  * - Örümcek Biçimi (`ev:karadul/spider`, bonus eylem; gir/bırak): SRD canavar verisinden biçim (`shape_changed`,
  *   `spider`), biçim canı = canavarın HP'si (geçici HP; bitince geri döner), AC canavarın. Skor takası STR↔CHA,
@@ -31,6 +31,9 @@ import type { Ability } from '../rules/abilities';
 import type { CharacterSheet } from '../rules/stats';
 import { resourceLeft, type AttackOption, type BattleEvent, type BattleState, type Combatant, type ExtraDamage, type ShapeStats, type UsableFeature } from './types';
 import { hexToFt } from '../rules/hexScale';
+import { registerKnowsWhere } from './moduleHooks';
+import { metinDuzeltOn } from './metinDuzeltSurum';
+import { titresimBilir } from './titresim';
 
 export const KARADUL = data;
 export const KARADUL_ID = data.subclass.id;
@@ -48,6 +51,10 @@ export function byLevel<T>(table: Record<string, T>, level: number): T | undefin
   return Object.entries(table).filter(([l]) => level >= Number(l)).sort((a, b) => Number(b[0]) - Number(a[0]))[0]?.[1];
 }
 const isKaradul = (c: Combatant) => !!c.features?.some((f) => f.key.startsWith('ev:karadul/'));
+/** Ağ Duyusu'nun süren etkisi (savaş başında kurulur). */
+const AG_DUYUSU = 'ev:karadul/web-sense';
+// Görev METIN-DUZELT (200+): Tremorsense menzilindeki gizlenmiş yaratığın yeri bilinir (ikisi de yere değerken; Ağın Sezgisi gibi).
+registerKnowsWhere((state, observer, target) => metinDuzeltOn(state) && !!observer.effects?.some((e) => e.id === AG_DUYUSU) && titresimBilir(state, observer, target));
 /** İnsan biçimindeki değiştiriciler (biçimdeyken `shape.prev`). */
 const humanMods = (c: Combatant) => c.shape?.prev.modifiers ?? c.modifiers;
 /** Alt sınıf DC'si: 8 + yeterlilik + insan biçimindeki CHA (biçim değişince düşmez). */
@@ -63,7 +70,10 @@ export function karadulFeatures(sheet: CharacterSheet): UsableFeature[] {
   ];
 }
 
-/** Savaş başı: kural açıksa Ağ Duyusu (zehir ve Poisoned bağışıklığı); kapalıysa Karadul özellikleri kaldırılır. */
+/**
+ * Savaş başı: kural açıksa Ağ Duyusu (zehir ve Poisoned bağışıklığı; Görev METIN-DUZELT, 200+: 30 ft Tremorsense); kapalıysa Karadul
+ * özellikleri kaldırılır.
+ */
 export function withKaradul(state: BattleState): BattleState {
   const on = karadulOn(state);
   let changed = false;
@@ -73,7 +83,8 @@ export function withKaradul(state: BattleState): BattleState {
     changed = true;
     if (!on) { combatants[id] = { ...c, features: (c.features ?? []).filter((f) => !f.key.startsWith('ev:karadul/')) }; continue; }
     combatants[id] = levelIn(c, KARADUL_ID) >= data.ag.seviye
-      ? { ...c, effects: [...(c.effects ?? []), { id: 'ev:karadul/web-sense', name: 'Ağ Duyusu', sourceId: c.id, immune: ['Poisoned'], immuneDamage: ['poison'] }] }
+      ? { ...c, effects: [...(c.effects ?? []), { id: AG_DUYUSU, name: 'Ağ Duyusu', sourceId: c.id, immune: ['Poisoned'], immuneDamage: ['poison'] }],
+        ...(metinDuzeltOn(state) ? { senses: { ...(c.senses ?? {}), tremorsense: Math.max(c.senses?.tremorsense ?? 0, data.ag.titresimFt) } } : {}) }
       : c;
   }
   return changed ? { ...state, combatants } : state;
@@ -97,7 +108,7 @@ export function karadulProblem(state: BattleState, actor: Combatant, f: UsableFe
   if (resourceLeft(actor, R.bakis) <= 0) return `${f.name}: kullanım kalmadı (uzun dinlenmede yenilenir).`;
   const t = targetId ? state.combatants[targetId] : undefined;
   if (!t || t.hp <= 0 || t.side === actor.side) return 'Bir düşman seç.';
-  if (!data.bakis.turler.includes(typeOf(state, t) ?? '')) return `${t.name} insansı ya da canavar değil.`;
+  if (!data.bakis.turler.includes(typeOf(state, t) ?? '')) return `${t.name} Humanoid ya da Monstrosity değil.`;
   if (charmedBy(t, actor)) return `${t.name} zaten büyülenmiş.`;
   if (state.map && (!actor.pos || !t.pos || hexToFt(gap64(state, actor, t), state) > data.bakis.menzilFt)) return `${data.bakis.menzilFt} ft içinde olmalı.`;
   if (charmCount(state, actor) >= Math.max(data.bakis.enAzHedef, humanMods(actor).cha)) return 'Aynı anda büyüleyebileceğin hedef sınırı doldu (CHA).';

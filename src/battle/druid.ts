@@ -57,11 +57,11 @@ export const wildShapeFeature = (c: Combatant): UsableFeature | undefined => (c.
 
 /** Alt sınıfın Wild Shape ekleri (193+; paket ilkeli `vahsiSekil`). */
 export interface SekilEki { crBolen?: number; gecicCanKat?: number; bicimler?: string[]; maliyet?: number; /** Ek biçimleri veren özelliğin adı. */ ad?: string;
-  /** KUCUK-MOTOR 3 (200+): biçimdeyken başka Beast biçimine hak harcamadan geçiş (Kılıktan Kılığa). */ gecis?: boolean }
+  /** KUCUK-MOTOR 3 (202+): biçimdeyken başka Beast biçimine hak harcamadan geçiş (Kılıktan Kılığa). */ gecis?: boolean }
 const ekTopla = (ozellikler: ReadonlyArray<{ ad: string; ilkeller?: ReadonlyArray<Record<string, unknown>> | undefined }>): SekilEki => ozellikler.reduce<SekilEki>((ek, o) =>
   (o.ilkeller ?? []).filter((p) => p.tur === 'vahsiSekil').reduce<SekilEki>((e, { crBolen, gecicCanKat, bicimler, maliyet, gecis }) => ({ ...e, ...(crBolen ? { crBolen } : {}), ...(gecis === true ? { gecis } : {}),
     ...(gecicCanKat ? { gecicCanKat } : {}), ...(bicimler ? { bicimler, maliyet: maliyet ?? 1, ad: o.ad } : {}) }) as SekilEki, ek), {});
-/** Biçimden biçime bedelsiz geçiş mi (200+; Elemental Kılık bedelini öder, Polymorph ve ele geçirilmiş beden sayılmaz). */
+/** Biçimden biçime bedelsiz geçiş mi (202+; Elemental Kılık bedelini öder, Polymorph ve ele geçirilmiş beden sayılmaz). */
 export const bedelsizGecis = (c: Combatant, form: string | undefined): boolean => {
   const ek = c.shape && !c.shape.polymorph && !c.shape.possession && !c.shape.spider ? sekilEki(c) : null;
   return !!ek?.gecis && !!form && !ek.bicimler?.includes(form);

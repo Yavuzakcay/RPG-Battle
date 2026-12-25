@@ -844,7 +844,7 @@ function ClassStep({ c, setC, set, suggest, taken, lockClass }: StepProps & { /*
       metamagic={s.metamagic ?? []} onMetamagic={(ids) => set({ metamagic: ids })}
       invocations={s.invocations ?? []} onInvocations={(ids) => set({ invocations: ids })} known={s.spellNames ?? []} book={s.spellbook}
       weapons={(s.weapons ?? []).map((w) => w.name)} pactWeapon={s.pactWeapon} onPact={(w) => set({ pactWeapon: w })}
-      forms={s.wildShapeForms ?? []} onForms={(ids) => set({ wildShapeForms: ids })} />
+      forms={s.wildShapeForms ?? []} onForms={(ids) => set({ wildShapeForms: ids })} skills={withSkills(c).sheet.skills} />
   );
   if (multi && !lockClass) {
     return (
@@ -886,7 +886,7 @@ function ClassStep({ c, setC, set, suggest, taken, lockClass }: StepProps & { /*
         metamagic={s.metamagic ?? []} onMetamagic={(ids) => set({ metamagic: ids })}
         invocations={s.invocations ?? []} onInvocations={(ids) => set({ invocations: ids })} known={s.spellNames ?? []} book={s.spellbook}
         weapons={(s.weapons ?? []).map((w) => w.name)} pactWeapon={s.pactWeapon} onPact={(w) => set({ pactWeapon: w })}
-        forms={s.wildShapeForms ?? []} onForms={(ids) => set({ wildShapeForms: ids })} />
+        forms={s.wildShapeForms ?? []} onForms={(ids) => set({ wildShapeForms: ids })} skills={withSkills(c).sheet.skills} />
       {lockClass && <MasteryPick s={s} set={set} />}
       {/* ARAYUZ-SADE-2: tek sınıflı karakterde çoklu sınıf seçicisi "Gelişmiş" katında (çoklu sınıflıda panel açık, yukarıda). */}
       {!lockClass && <Fold title={W.mcFold} className="mc-fold"><MulticlassPanel sheet={s} setSheet={(f) => setC((x) => ({ ...x, sheet: f(x.sheet) }))} /></Fold>}

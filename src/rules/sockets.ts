@@ -113,6 +113,15 @@ export function socketItemNames(s: SheetLike): string[] {
 }
 
 /**
+ * Görev METIN-DUZELT PR B: özel konağa (Hex'in Paladin Zırhı, Koruyucu Ejderha Mührü) kaynaşmış Seviye 3 taşların eşya adları. Boss
+ * Savaş Sanatı taşın kendi güç verisinde (`paket`): savaşçıya buradan yüklenir (201+, `create.ts`), hakkı dinlenmede buradan dolar
+ * (`itemCharges.ts`). Taşın bağışıklığı `socketParts`'tan; bu yüzden etkin eşya listesine (`socketItemNames`) girmez.
+ */
+export function socketPowerNames(s: SheetLike): string[] {
+  return socketedStones(s).filter((x) => D.konak.ozel[x.host.key]).flatMap((x) => x.stones).map((id) => itemById(id)?.name).filter((n): n is string => !!n);
+}
+
+/**
  * Görev SILAH-AILELERI (plan §4.4): aile silah yuvalarındaki taşların bağlı silaha ek hasarı. `itemName` aile eşyası (bağlı silahı
  * çağıran çözer), `dice` kademeye göre (Sv.1 1d8, Sv.2 2d6, Sv.3 2d8), `once` turda bir (Sv.3).
  */

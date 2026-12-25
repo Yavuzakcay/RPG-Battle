@@ -9,7 +9,7 @@ import { monsterAvatar } from '../battle/avatar';
 import { loadMonsters, monstersLoaded } from '../data';
 import { t } from '../i18n';
 import type { SavedCharacter } from '../rules/builder';
-import { forceBulwarkTempHp, gemYoldasOf, radiantMendingDice } from '../rules/gemYoldas';
+import { forceBulwarkTempHp, gemYoldasOf, radiantMendingDice, sereneExhaustion } from '../rules/gemYoldas';
 import { savasYoldasi, yoldasAdla, yoldasCikar, yoldasEkle, yoldasGetir, yoldasHazir, yoldaslarOf, yoldasSec, YOLDAS_AD_MAX, type Yoldas } from '../rules/yoldas';
 import { AvatarBadge } from './Avatar';
 import { olumMetni } from './olumText';
@@ -22,7 +22,7 @@ type Girdi = { target: { value: string } };
 export function yoldasGucu(monsterId: string): string | null {
   const g = gemYoldasOf(monsterId), G = t().yoldas.guc;
   if (!g) return null;
-  return `${g.ad}: ${g.hat === 'gamma' ? G.gamma(String(forceBulwarkTempHp(g.evre))) : g.hat === 'sigma' ? G.sigma(radiantMendingDice(g.evre)) : G[g.hat]}`;
+  return `${g.ad}: ${g.hat === 'gamma' ? G.gamma(String(forceBulwarkTempHp(g.evre))) : g.hat === 'sigma' ? G.sigma(radiantMendingDice(g.evre)) : g.hat === 'delta' ? G.delta(!sereneExhaustion(g.evre, 'kisa')) : G[g.hat]}`;
 }
 /** Canavar verisi hazır mı (yüklenmediyse yükler). */
 export function useCanavarlar(): boolean {

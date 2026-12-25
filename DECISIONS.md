@@ -14,6 +14,52 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Eski kayıtlar:** yeni davranış paketin `s200` katmanında ve `surumMin: 200` ilkellerinde; 199 ve altında başlamış savaş aynen sürer.
 - **Denge:** ayar yapılmadı; dört senaryoluk küçük önce/sonra örneği ve güçlenen/zayıflayan listesi `DENGE.md`'de.
 - **Doğrulama:** `src/battle/kucukMotor200.test.ts` (gerçek motor, 199 karşılaştırması, replay), regresyon `src/sim/kucukMotor200Regresyon.test.ts` (dokunulan alt sınıf yokken 200 = 199), biçim menüsü tarayıcıda, typecheck, aktarıcı denetimi, build; check:harita sonucu PR'da. check:ses atlandı (ilgisiz).
+## METIN-DUZELT PR B: katalog eşyaları ve bizim yaratıklar (2026-12-25; kural sürümü 201, kayıt sürümü aynı)
+
+- **Kapsam:** METIN-DENETIM-2 raporunun 2. ve 3. grubu. Eşyalarda 33 satırın 31'i, yaratıklarda 27 satırın 23'ü kapandı; ters yöndeki bilgiler kartlara yazıldı (yaratıklar TR ve EN; katalog eşyasının kartı yalnız Türkçe, İngilizcesi zaten yok). Satır başına sonuç ve yapılmayanların nedeni raporda. `icerik/ek-*.json`, `src/battle/paket/` ve `data/monsters.json` değişmedi.
+- **"1 tur" (eşya güçleri):** kullananın bir sonraki turunun başına dek (SRD "1 round"); sıra ne olursa olsun herkes bir tur oynar. Kartı "o tur" diyen güçler eskisi gibi. "N tur" süren hasar ve iyileşme engeli tam N kez işler. Alt sınıf paketlerindeki aynı satırlar kapsam dışı (4. grup).
+- **Büyülenen düşman büyüleyene saldıramaz:** ortak kuralda (`range.ts`), eşya ve alt sınıf güçlerinin hepsinde. Gölge İrfanı ile Peri Cazibesi'ni 198 zaten paket verisiyle düzeltmişti; ikisi çakışmaz.
+- **"Saldırına ekle" diyen eşya gücü büyü saldırısında da** (yalnız kartı büyüyü ayırmayan eşyalarda). Önce eşyanın kaynakları eklenir, sonra 198'in tepkiyle dezavantajı sorulur: zaten dezavantajlı saldırıda tepki boşa gitmez.
+- **Eşya yükü:** 12 eşyanın yükü her savaşta kendiliğinden doluyordu; artık karakterde kalır ve kartındaki gibi dinlenmede dolar (sürümden bağımsız).
+- **Yorumlar:**
+  - *Titan, Ocean-Nightmare:* "dokunaçlardan birinin yerine": her seçenek çok saldırıda en çok bir kez; Fling ve Abyssal Swallow yalnız tutulan yaratığa.
+  - *Ten Seals Burst:* alandaki dost zarar görmez, 100 can iyileşir. *Rainbow Burst:* dost önce 30 geçici can alır, hasarın kalanı işler (kartın söylediği sıra).
+  - *Wing Storm, Ember Wing Flap:* uçuş yalnız yaratığın yakın dövüş erişiminde düşman yokken.
+  - *Gamma:* binicisi üstündeyken kuvvet hasarına hep bağışık. *Rainbow Burst'ün "yeri açığa çıkar"ı* yalnız görünmez ya da gizlenmiş hedefte.
+  - *Kristal Kabuk:* tek hedefli, kurtarma isteyen büyü seker; alan büyüsü sekmez.
+  - *Yeti, Chilling Gaze:* süre kartta yok; motorun genel sınırı (1 dakika) ve her tur sonunda yeniden kurtarma.
+- **Cosmic Phoenix:** son düşman olarak 0 HP'ye inince savaş bitiyor, Rebirth from Ashes hiç işlemiyordu. Artık yumurta çatlayana ya da kırılana dek savaş sürer.
+- **Denetimin iki yanlışı düzeltildi:** Zırh Kıran Balyoz'un direnç delmesi "her silahta" değil, hiçbir silahta işlemiyordu; Cosmic Phoenix'in doğuşu "çalışıyor" yazılmıştı.
+- **Faz metni sürümlü:** faz bloğunun metni günlüğe ve süren etkinin adına da giriyor. Düzeltilen dört fazda eski savaş eski metnini görür (`notEski`, `faz2Surum.ts` `faz2Kopya`).
+- **On kalkanın +2 AC'si** sihirli, kalkanın kendi +2'sine ek (2026-11-26 kararı, K8). Değer aynı; kart artık toplam +4'ü yazıyor.
+- **Kartta olmayan sayı eklenmedi.** Kullanıcı kararı bekleyenler: 27 eşyanın sınıf koşulu, Judgment ve Ten Seals Breath'in sütun kipinin menzili, Magic Resistance ile Legendary Resistance'ın sırası (bütün efsanevi yaratıklarda ortak).
+- **Güçlenenler (denge ölçülmedi):** Hex on taşın hepsini taktığı için günde birer kez on alan gücü daha kullanır; korkutan bakışlı üç ejderha bakıştan sonra bütün saldırılarını yapar.
+- **Eski kayıt ve replay:** 198 kuralıyla bütün SRD dışı yaratıklar, 26 kâğıt düşman, bütün eşyalar ve 13 alt sınıf `birlesik`'le birebir karşılaştırıldı; iki fark var: eskiden hata veren Sessiz İğne Üfleci (ve bağlı Blowgun) artık her sürümde atılıyor, iki Gamma ejderhasının nefes açıklaması yeni metinle. Regresyon: değişen güç yokken 201 = 200 (Çöl, Kale, Mağara, Orman 5 ft; Orman 3 ft).
+- **Doğrulama:** `src/battle/esya201.test.ts`, `yaratik201.test.ts`, 198–200'ün testleri, eski kayıt testi ve ilgili 142 test dosyası, regresyonlar 201 = 200, 200 = 199, 199 = 198, 198 = 197, typecheck, içe aktarma testleri, aktarıcı denetimi, build (ana parça 498,02 / 500 kB), check:harita 186/186. check:ses atlandı (ilgisiz). `faz2Regresyon`, `katalog109Regresyon` ve `katalog110Regresyon` `birlesik`'in kendisinde de kırmızı (#288'den beri altın dosya yenilenmedi); bu işle ilgisi yok.
+
+## METIN-DUZELT PR A: bizim 13 alt sınıf (2026-12-25; kural sürümü 200, kayıt sürümü aynı)
+
+- **Kapsam:** METIN-DENETIM-2 raporunun 1. grubu: kartında yazıp oyunda olmayan 24 satır ve oyunda olup kartta yazmayan 17 satır. Hepsi kapandı; satır başına sonuç raporun son sütununda. `icerik/ek-*.json` ve `src/battle/paket/` değişmedi. Katalog eşyaları ve yaratıklar PR B'de.
+- **İki motor hatası:**
+  - *Sabır:* karşı vuruş keşişin silahsız saldırısıyla gelir; hak ve tepki yalnız vuruş yapılınca harcanır.
+  - *Barış Azizi:* güç, havuzu bitiren vuruştan önceki hâle bakar; vuruş sahibine gelse de işler. Kimse düşmez: konsantrasyon, öfke ve duruş bozulmaz. Aynı komuttaki öbür hasarlar havuzdan düşmeye devam eder.
+- **Sayılar kartta ya da tasarım belgesinde yazılı, yeni sayı yok:** Yüce Taht'ın "canın yenilenir"i her tur başında 2 × Fighter seviyesi geçici can (`docs/imza-alt-siniflar/imza-fighter-imparator.md`); Kalemin Gücü'nde zaten yetkin olunan beceride uzmanlık (`imza-bard-sair-koleji.md`).
+- **Yorumlar:**
+  - *Sepet:* "uykuya dalar" = Unconscious: yakından isabet kritik, hasar uyandırır.
+  - *Omuz Ver:* tutmayan saldırı, kurtulma ve kontrolde; yalnız destek yetiyorsa ve destek verene sorularak. Doğal 1'le ıskalayan saldırıda sorulmaz (hiçbir ek onu isabete çevirmez).
+  - *Ortak Şifa:* rahibin her iyileştirmesi sayılır, turda bir. Vuruşla can emmek başkasını iyileştirmek sayılmaz.
+  - *Dostunun Yası, Ölümsüz Dize, Yetişen Mucize:* aşırı hasarla doğrudan ölen dost da "düşmüş" sayılır; ikisi onu 1 canla kaldırır. Bedeni kalmayan ve lava düşen kurtulmaz. Ölümsüz Dize'nin tek hakkı artık aynı anda düşen iki dosttan birine yeter (eskiden ikisi de kalkıyordu).
+  - *Yetişen Mucize:* saldırı dışındaki hasarda komut sonunda sorulur; saldırıda istemeyene yeniden sorulmaz. Game Master'ın elle can ayarı tetiklemez.
+  - *Buyruk:* dostun erişiminde düşman yoksa düğme reddedilir, hak gitmez.
+  - *Yıldız Falı:* ilk zar artık yetenek kontrolü de olabilir (pasif değerlerde işlemez, harcanmaz).
+- **Kalemin Gücü** oluşturucuda iki beceri seçtirir (18 becerinin hepsi: kart liste vermiyor); seçilmezse eski ikili (Performance, History). Karakter kâğıdına ait, sürümden bağımsız; süren savaş kendi kopyasını taşır. Serüven'de seçim bir kez yapılır, sonra değişmez.
+- **Gece Şiiri ve Gök Rehberi:** Game Master kurulumundaki "Herkes uzun dinlensin" de kamp sayılır (Gök Rehberi seçili harita tamamen kapalı değilse). Karakter listesindeki tek kişilik dinlenme sayılmaz.
+- **Oyunda karşılığı olmayanlar** (dil, kılık değiştirme, Herbalism Kit): kartta "Savaş dışı: …"; yeni sistem kurulmadı.
+- **Kartın devamı görünür:** oluşturucudaki güç satırı yalnız ilk cümleyi gösteriyordu; kart daha uzunsa tamamı satırdaki ⓘ'de (bütün alt sınıflarda). Hak, bedel ve menzil bilgisi böylece yalnız Dungeondex'te kalmaz.
+- **Veri biçimi:** sürümlü eylem alanları `data/imza.json` kaydında `metin` (200+ kaydın üstüne yazılır); tek kaynak `scripts/k50-imza-veri.py`.
+- **Bilinen, değiştirilmeyen:** Moral kapalıyken umudu 0'da öfkesi biten Geride Kalan'ı çoğu zaman kimse kaldıramıyor, savaşın sonuna dek yerinde kalıyor. Kart artık bunu söylüyor; kuralı değiştirmek kullanıcı kararı.
+- **Regresyon:** bu alt sınıflar yokken 200 = 199 (Çöl, Kale, Mağara, Orman 5 ft; Orman 3 ft). Denge ölçülmedi.
+- **Doğrulama:** typecheck, ilgili testler (198 ve 199'un testleriyle birlikte), içe aktarma testleri, aktarıcı tür denetimi, build (ana parça 497,71 / 500 kB). check:harita ve check:ses atlandı (ilgisiz).
 
 ## KUCUK-MOTOR 2: on iki alt sınıf işi (2026-12-25; kural sürümü 199, kayıt ve oda protokolü sürümü aynı)
 

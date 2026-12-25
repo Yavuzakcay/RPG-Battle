@@ -1,11 +1,11 @@
 /**
- * Görev KUCUK-MOTOR 3 (kural sürümü 200; DECISIONS.md KUCUK-MOTOR 3): kartında yazdığı hâlde var olan ilkelle yapılamayan alt sınıf
+ * Görev KUCUK-MOTOR 3 (kural sürümü 202; DECISIONS.md KUCUK-MOTOR 3): kartında yazdığı hâlde var olan ilkelle yapılamayan alt sınıf
  * etkilerinin üçüncü motor paketi.
  * - Lanetli hedefe kritik eşiği: pasif `zarEtkisi.kritikAralik` + `kosul: lanetledim` yalnız o hedefe yapılan silah saldırısında (Kargış Bağı).
  * - Lanetliyken ölen yaratığın işareti (`cagir` `lanetli`; Kargış Gölgesi).
  * - `tepki` `ertele`: isabet o an işlemez; hasarı sahibin sonraki turunun başında vurulduğu altıgende durana gelir (Kader Saptırma).
  * - Paketin kendi aurasının verdiği hasarın olay tetiği (`olayKaynagi: aura`; Element Alanı).
- * Biçimden biçime hak harcamadan geçiş (`vahsiSekil.gecis`) `druid.ts`'te. Veri yalnız 200 katmanında (`s200`, `surumMin: 200`); 199 ve
+ * Biçimden biçime hak harcamadan geçiş (`vahsiSekil.gecis`) `druid.ts`'te. Veri yalnız 202 katmanında (`s202`, `surumMin: 202`); 201 ve
  * altı savaşta hiçbiri yok. Saf; zar `rng` ile.
  */
 import { registerCommandEnd, registerTurnStart } from '../turnHooks';

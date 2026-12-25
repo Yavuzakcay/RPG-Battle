@@ -53,6 +53,9 @@ import { riderExtras, riderOf, riderReplace } from './riders';
 import { distance, neighbors, type Offset } from '../rules/hex';
 import { combineModes, environmentSources, invertMode, underwaterSources } from '../rules/modes';
 import { attackMods136, hedefKritik, sonrakiAvantaj } from './paket/p136hook';
+import { delmeGecerli, firsatsizGecis } from './esya201';
+import { pierced } from './zones';
+import { metinDuzelt2On } from './metinDuzelt2Surum';
 import { fail, finish, isTargetable, upcastDiceCount, withinFiveFt, type CommandResult, type Failure, damageProfile } from './common';
 import { attackHeights, heightOf } from './cover';
 import { damageEffects } from './damage-effects';
@@ -339,7 +342,7 @@ export function weaponAttackEvents(
       ...(option.minDie && !(option.unlessMounted && option.handBusy && binekOn(state)) ? { minDie: option.minDie } : {}),
       // Improved/Superior Critical (Görev F): silah ve silahsız saldırılarda.
       // Görev P6: ek paket kritik eşiği (`zarEtkisi.kritikAralik`; süren etki `pkCritOn`).
-      ...((c) => (c < 20 ? { critOn: c } : {}))(Math.min(actor.critOn && !option.spell ? actor.critOn : 20, ...(actor.effects ?? []).map((e) => e.pkCritOn ?? 20), option.spell ? 20 : hedefKritik(state, actor, target))),
+      ...((c) => (c < 20 ? { critOn: c } : {}))(Math.min(option.critOn ?? 20, actor.critOn && !option.spell ? actor.critOn : 20, ...(actor.effects ?? []).map((e) => e.pkCritOn ?? 20), option.spell ? 20 : hedefKritik(state, actor, target))),
       // F1: Savage Attacker: turda bir kez silah isabetinde (büyü saldırısı ve canavar biçimi değil).
       ...(savageReady(state, actor, option) ? { savage: true } : {}),
     },
@@ -354,7 +357,9 @@ export function weaponAttackEvents(
   const rawDamage = penalty?.total ?? result.damage?.total ?? 0;
   // Kuyruk 19 (Irresistible Offense): Overcome Defenses: B/P/S hasarı direnci yok sayar.
   const overcome = !!actor.k19Traits && !!actor.traits?.includes('overcome-defenses') && ['bludgeoning', 'piercing', 'slashing'].includes(dmgType ?? '');
-  const tprof0 = overcome ? { ...profileOf(target), resistances: profileOf(target).resistances.filter((x) => x !== dmgType) } : profileOf(target);
+  const tprofO = overcome ? { ...profileOf(target), resistances: profileOf(target).resistances.filter((x) => x !== dmgType) } : profileOf(target);
+  // Görev METIN-DUZELT PR B (201+): saldıranın direnç delmesi (Kabuk Yaran, Vorpal Sword) silah saldırısında da; eskiden yalnız büyü, alan ve canavar yolunda okunuyordu.
+  const tprof0 = metinDuzelt2On(state) ? pierced(tprofO, actor, (id) => delmeGecerli(actor, id, option)) : tprofO;
   // Kuyruk 19 (SRD Underwater Combat): tamamen su altındaki yaratık Fire hasarına dirençli.
   const tprof1 = k19i && isUnderwater(state, target) && !tprof0.resistances.includes('fire') ? { ...tprof0, resistances: [...tprof0.resistances, 'fire'] } : tprof0;
   // Görev P7: büyüsüz saldırıya direnç (büyülü vuruş aşar).
@@ -416,6 +421,8 @@ export function weaponAttackEvents(
     bonus = { ...bonus, extras: [...bonus.extras, { label: oh.label, rolls: od.rolls, raw: od.total, applied: oa.amount, type: oh.type, note: oa.note }] };
   }
   if (brutal && result.hit) bonus = { ...bonus, extras: [...bonus.extras, brutalExtra(target, dmgType ?? '', result.critical, rng, profileOf(target), actor)] };
+  // Görev METIN-DUZELT PR B (201+): delinen direnç aynı türdeki ek hasarda da işlemez (auranın kendi zarı, Sneak Attack).
+  if (tprof0 !== tprofO && result.hit) bonus = { ...bonus, extras: bonus.extras.map((x) => (x.note === 'resistant' && !tprof.resistances.includes(x.type) ? ((a) => ({ ...x, applied: a.amount, note: a.note }))(adjustDamage(x.raw, x.type, tprof)) : x)) };
   // Görev BOSS-ATOLYESI (A1, 124+): B/P/S türündeki ek zarlar (Sneak Attack, Colossus Slayer, Brutal Strike…) da savunmaya.
   if (guard && result.hit) bonus = { ...bonus, extras: guardExtras(bonus.extras, guard, profileOf(target)) };
   // Hedefin isabet tepkisi (Görev R1): Shield/Parry ıskalatabilir; Uncanny Dodge, Deflect Attacks hasarı azaltır.
@@ -572,6 +579,8 @@ export function opportunityAttacks(
   if (mover0.traits?.includes('agile')) return [];
   // Kuyruk K54 (Çevik İhtiyar vb.): süren etkide `noProvoke` (sürüm 25+).
   if (mover0.effects?.some((e) => e.noProvoke) && ruleVersion(state) >= 25) return [];
+  // Görev METIN-DUZELT PR B (201+): eşyanın sürekli gücü (Son Kaçış).
+  if (firsatsizGecis(state, mover0)) return [];
   const events: BattleEvent[] = [];
   let current = state;
   for (const id of state.order) {

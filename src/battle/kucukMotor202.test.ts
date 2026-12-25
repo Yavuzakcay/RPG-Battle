@@ -1,6 +1,6 @@
 /**
- * Görev KUCUK-MOTOR 3 (kural sürümü 200; DECISIONS.md KUCUK-MOTOR 3): her satır gerçek motorla: etki oluyor, hakkı düşüyor, süresi bitiyor;
- * 199 eski davranış; replay aynı. Paketler depodaki `icerik/` dosyalarından.
+ * Görev KUCUK-MOTOR 3 (kural sürümü 202; DECISIONS.md KUCUK-MOTOR 3): her satır gerçek motorla: etki oluyor, hakkı düşüyor, süresi bitiyor;
+ * 201 eski davranış; replay aynı. Paketler depodaki `icerik/` dosyalarından.
  */
 import { afterEach, describe, expect, it } from 'vitest';
 import barbarian from '../../icerik/ek-barbarian.json';
@@ -120,7 +120,7 @@ describe('Kargış Bağı (warlock 1): Lanetle', () => {
     for (let i = 0; i < 9; i++) { until(r, 'B'); until(r, 'A'); } expect(lanetli(r)).toBe(true);
     until(r, 'B'); until(r, 'A'); expect(lanetli(r)).toBe(false); same(r);
   });
-  it('30 ft ve görüş ister; aynı anda tek hedef, yenisi eskisini kaldırır; 199: düğme yok', () => {
+  it('30 ft ve görüş ister; aynı anda tek hedef, yenisi eskisini kaldırır; 201: düğme yok', () => {
     const uzak = (col: number) => isit(arena('warlock', 'kargisci', 5, YENI, { place: { B: { col, row: 3 } } }));
     const ok = (r: Run) => r.try(use(r, 'kargis-bagi', ':bonus', { targetId: 'B' }), mid);
     expect([ok(uzak(9)).ok, ok(uzak(10)).ok]).toEqual([true, false]);
@@ -131,7 +131,7 @@ describe('Kargış Bağı (warlock 1): Lanetle', () => {
     lanetle(r); r.fresh(); lanetle(r, 'D'); expect([lanetli(r), lanetli(r, 'D')]).toEqual([false, true]); same(r);
     expect(btn(isit(arena('warlock', 'kargisci', 5, ESKI)), 'kargis-bagi', ':bonus')).toBeUndefined();
   });
-  it('19–20 kritik yalnız senin lanetlediğin hedefte: Lanetle, Hex, Bestow Curse, Sonsuz Lanet; 199: her hedefte', () => {
+  it('19–20 kritik yalnız senin lanetlediğin hedefte: Lanetle, Hex, Bestow Curse, Sonsuz Lanet; 201: her hedefte', () => {
     const krit = (r: Run, id = 'B') => vurus(saldir(r, kilic({ attackBonus: 5 }), id, on9())).critical;
     const yeni = () => isit(arena('warlock', 'kargisci', 14, YENI, { extra: [D('D')], place: { D: { col: 3, row: 4 } }, sheet: { spellNames: ['Hex', 'Bestow Curse'] } as never }));
     expect(krit(yeni())).toBe(false); expect(krit(isit(arena('warlock', 'kargisci', 5, ESKI)))).toBe(true);
@@ -158,7 +158,7 @@ describe('Kargış Bağı (warlock 1): Lanetle', () => {
 describe('Kargış Gölgesi (warlock 6)', () => {
   const oldur = (r: Run) => { patch(r, 'B', { hp: 5 }); saldir(r, kilic()); r.fresh(); basla(r); return r.try(use(r, 'lanetli-hayalet', ':eylem'), mid); };
   const kur = (v = YENI, x = {}) => isit(arena('warlock', 'kargisci', 6, v, { extra: [D('D')], place: { D: { col: 8, row: 6 } }, ...x }));
-  it('yalnız lanetliyken ölen düşman kalkar; ceset başına bir kez; 199: her ceset', () => {
+  it('yalnız lanetliyken ölen düşman kalkar; ceset başına bir kez; 201: her ceset', () => {
     const y = kur(); const no = oldur(y); expect(no.ok ? '' : no.error).toBe('Menzilde lanetliyken ölen düşman yok.');
     const l = kur(); lanetle(l); expect(oldur(l).ok).toBe(true);
     l.do(use(l, 'lanetli-hayalet', ':eylem'), mid); expect(Object.values(l.state.combatants).filter((c) => c.summon?.by === 'A').length).toBe(1); same(l);
@@ -207,7 +207,7 @@ describe('Element Alanı: Deniz (barbarian 14)', () => {
     patch(r, 'B', { saves: { ...r.c('B').saves, con: 40 } }); felcAt(r, high); expect(felc(r)).toBe(false); same(r);
     const g = kur(YENI, { saves: { str: 0, dex: 0, con: 40, int: 0, wis: 0, cha: 0 } }); felcAt(g, high); expect([felc(g), kayip(g) > 0]).toEqual([false, true]);
   });
-  it('bağışık olana zar atılmaz; Legendary Resistance kurtarır ve harcanır; Şimşek bağışığı, öfkesiz ve başka harita etkilenmez; 199 yok', () => {
+  it('bağışık olana zar atılmaz; Legendary Resistance kurtarır ve harcanır; Şimşek bağışığı, öfkesiz ve başka harita etkilenmez; 201 yok', () => {
     const zarlar = (r: Run) => r.events.filter((e) => e.type === 'save_resolved').length;
     const b = kur(YENI, { effects: [{ id: 'x', name: 'x', sourceId: 'B', immune: ['Paralyzed'] }] as never }); felcAt(b, low); expect([felc(b), zarlar(b)]).toEqual([false, 0]);
     const l = kur(YENI, { resources: { legendaryResistance: 3 } }); felcAt(l, low); expect([felc(l), l.c('B').resources.legendaryResistance]).toEqual([false, 2]); same(l);

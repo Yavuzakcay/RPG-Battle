@@ -22,7 +22,9 @@ import { castWithoutAction } from './eylemsizBuyu';
 import { applyEvents } from './reduce';
 import { registerCommandEnd, registerTurnStart } from './turnHooks';
 import { damageEffect } from './maprules';
-import type { BattleEvent, BattleState, Combatant } from './types';
+import type { BattleEvent, BattleState, Combatant, Command } from './types';
+import { buyuAdiyla } from '../data';
+import { metinDuzelt2On } from './metinDuzelt2Surum';
 import { cmpCode } from '../rules/order';
 
 const fxOf = (c: Combatant) => (c.effects ?? []).map((e) => e.k109).filter((x): x is NonNullable<typeof x> => !!x);
@@ -93,8 +95,9 @@ export function lrCleanseEvents(next: BattleState, events: BattleEvent[]): Battl
 }
 
 /** Crystal Shell: büyünün hedefi `reflectSpell` taşıyıp save'i geçtiyse aynı büyü atıcının kendisine (slotsuz) yapılır. */
-export function reflectEvents(next: BattleState, events: BattleEvent[], rng: Rng): BattleEvent[] {
+export function reflectEvents(next: BattleState, events: BattleEvent[], rng: Rng, cmd?: Command): BattleEvent[] {
   if (!katalog109On(next)) return [];
+  const ek = metinDuzelt2On(next) ? sekmeEki(cmd) : {};
   const out: BattleEvent[] = [];
   let cur = next;
   for (const [i, e] of events.entries()) {
@@ -105,7 +108,7 @@ export function reflectEvents(next: BattleState, events: BattleEvent[], rng: Rng
     const saved = events.slice(i + 1).find((x) => (x.type === 'save_resolved' && x.targetId === t.id) || (x.type === 'map_effect' && x.targetId === t.id && !!x.roll));
     const ok = saved?.type === 'save_resolved' ? saved.success : saved?.type === 'map_effect' ? !!saved.roll?.success : false;
     if (!ok) continue;
-    const evs = castWithoutAction(cur, caster, e.label, { targetId: caster.id }, rng, { ...(e.slotLevel ? { level: e.slotLevel } : {}) });
+    const evs = castWithoutAction(cur, caster, e.label, { targetId: caster.id, ...ek }, rng, { ...(e.slotLevel ? { level: e.slotLevel } : {}) });
     if (!evs?.length) continue;
     const back = [{ type: 'map_note', text: `${t.name}: Spell-Reflecting Crystal Shell (${e.label} ${caster.name}'a sekti).` } as BattleEvent, ...evs];
     out.push(...back);
@@ -123,5 +126,37 @@ export function negateHit(state: BattleState, ctx: HitContext): { events: Battle
   return { events: [{ type: 'trait_turn', actorId: ctx.target.id, trait: mark, key }, { type: 'map_note', text: `${ctx.target.name}: Out-of-Time Storm (${ctx.label} iptal).` }], name: 'Out-of-Time Storm' };
 }
 
-registerCommandEnd((_b, next, events, _cmd, rng) => [...lrCleanseEvents(next, events), ...reflectEvents(next, events, rng)]);
+/** Görev METIN-DUZELT PR B (201+): geri seken büyünün komut ekleri: atıcı kendi hedefi, seçtiği seçenek (Command sözü, körlük…) aynen. */
+const sekmeEki = (cmd: Command | undefined): { crossSide: true; sekti: true; choice?: string } =>
+  ({ crossSide: true, sekti: true, ...(cmd?.type === 'cast_spell' && cmd.choice ? { choice: cmd.choice } : {}) });
+
+/**
+ * Görev METIN-DUZELT PR B (201+): kurtarmalı büyüler `spell_cast` yazmaz (yalnız `save_resolved`), bu yüzden eskiden sekmiyordu:
+ * hedef olarak seçilen (`targetId`/`targetIds`) `reflectSpell` sahibi ilk kurtarmayı geçtiyse aynı büyü atıcıya, slotsuz.
+ */
+function reflectSaveEvents(before: BattleState, next: BattleState, events: BattleEvent[], cmd: Command, rng: Rng): BattleEvent[] {
+  if (!metinDuzelt2On(next) || cmd.type !== 'cast_spell') return [];
+  const caster = next.combatants[cmd.actorId];
+  const spell = buyuAdiyla(cmd.spellName);
+  if (!caster || !spell || spell.area || caster.hp <= 0) return [];
+  const out: BattleEvent[] = [];
+  let cur = next;
+  for (const id of new Set([...(cmd.targetId ? [cmd.targetId] : []), ...(cmd.targetIds ?? [])])) {
+    const t = before.combatants[id];
+    if (!t || id === caster.id || !fxOf(t).some((f) => f.reflectSpell)) continue;
+    // Büyü olayı yazan yol yukarıdaki `reflectEvents`te.
+    if (events.some((e) => e.type === 'spell_cast' && e.targetId === id)) continue;
+    const sv = events.find((e) => e.type === 'save_resolved' && e.targetId === id && e.actorId === caster.id);
+    if (sv?.type !== 'save_resolved' || !sv.success) continue;
+    const evs = castWithoutAction(cur, cur.combatants[caster.id] as Combatant, spell.name, { targetId: caster.id, ...sekmeEki(cmd) }, rng,
+      cmd.slotLevel ? { level: cmd.slotLevel } : {});
+    if (!evs?.length) continue;
+    const back = [{ type: 'map_note', text: `${t.name}: Spell-Reflecting Crystal Shell (${spell.name} ${caster.name}'a sekti).` } as BattleEvent, ...evs];
+    out.push(...back);
+    cur = applyEvents(cur, back);
+  }
+  return out;
+}
+
+registerCommandEnd((b, next, events, cmd, rng) => [...lrCleanseEvents(next, events), ...reflectEvents(next, events, rng, cmd), ...reflectSaveEvents(b, next, events, cmd, rng)]);
 registerAllyHit((s, ctx) => negateHit(s, ctx));

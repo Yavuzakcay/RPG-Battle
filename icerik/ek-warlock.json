@@ -252,7 +252,7 @@
               "tur": "zarEtkisi",
               "tetik": "pasif",
               "kritikAralik": 19,
-              "s200": {
+              "s202": {
                 "kosul": [
                   "lanetledim"
                 ]
@@ -264,7 +264,7 @@
               "ad": "Lanetle",
               "sayi": "$pb",
               "yenilenme": "uzun",
-              "surumMin": 200
+              "surumMin": 202
             },
             {
               "tur": "isaret",
@@ -280,7 +280,7 @@
                 "id": "lanet",
                 "maliyet": 1
               },
-              "surumMin": 200
+              "surumMin": 202
             }
           ]
         },
@@ -306,7 +306,7 @@
               "sayi": 1,
               "sure": "kalici",
               "inisiyatif": "sahip",
-              "s200": {
+              "s202": {
                 "lanetli": true
               }
             }
@@ -1594,7 +1594,7 @@
               "tur": "tepki",
               "olay": "banaIsabet",
               "etki": "iskalat",
-              "s200": {
+              "s202": {
                 "etki": "ertele"
               }
             }

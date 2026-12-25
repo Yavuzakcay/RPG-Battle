@@ -550,17 +550,31 @@ export const en: Strings = {
       range: (ft: number) => `range ${ft} ft`, hit: 'Hit', plus: ' plus ', times: (n: number) => ` ${n} times per turn (Multiattack).`,
       save: (ab: string, dc: number) => `${ab} saving throw, DC ${dc}`, half: ' Half damage on a success.', recharge: (n: number) => ` Recharge ${n}–6.`,
       area: { cone: (ft: number) => `${ft}-foot cone`, line: (ft: number, w: number) => `${ft}-foot line (${w} ft wide)`, emanation: (ft: number) => `${ft}-foot emanation`,
-        sphere: (ft: number) => `${ft}-foot-radius sphere`, cube: (ft: number) => `${ft}-foot cube` } as Record<string, (ft: number, w: number) => string>,
+        sphere: (ft: number) => `${ft}-foot-radius sphere`, cylinder: (ft: number) => `${ft}-foot-radius cylinder`, cube: (ft: number) => `${ft}-foot cube` } as Record<string, (ft: number, w: number) => string>,
       conds: (list: string) => ` Condition: ${list}.`, push: (ft: number) => ` Pushed ${ft} ft.`, pull: (range: number, ft: number) => `Pulls a target within ${range} ft by ${ft} ft.`,
       rays: (n: number, ft: number) => `${n} ray(s), range ${ft} ft`, strike: (name: string) => `${name} attack.`, uses: (n: number) => ` ${n} use(s) per battle.`,
       legendary: (n: number) => `Legendary action (${n} per round)`, weakLoss: (list: string) => `Vulnerability lost: ${list}.`, breathRefill: 'Breath recharges.',
       areaMul: (x: number) => `Breath area ×${x}.`, condImmune: 'Condition immunities',
       // Görev BOSS-ADLARI-DEX: sheet boss legendary actions (teleport, self temporary HP, pull).
       teleport: (ft: number) => `Teleports up to ${ft} ft.`, buff: (d: string) => `Gains ${d} temporary Hit Points.`, pulled: (ft: number) => ` Pulled ${ft} ft.`,
+      // METIN-DUZELT PR B: powers the game has but the card didn't mention (values from the data).
+      phaseOnly: 'Phase 2', senses: 'Senses', lr: (n: number) => `If it fails a saving throw, it can choose to succeed instead (${n}/Day).`, regen: (n: number) => `It regains ${n} Hit Points at the start of its turn.`,
+      bonusActs: 'It can take these as a Bonus Action.', proneSave: (ab: string, dc: number) => ` On a failure the target also makes a DC ${dc} ${ab} saving throw or has the Prone condition.`,
+      charge: (ft: number, ab: string, dc: number) => ` If it moved at least ${ft} ft straight toward the target, the target makes a DC ${dc} ${ab} saving throw or has the Prone condition.`,
+      grapple: (dc: number) => ` The target has the Grappled condition (escape DC ${dc}).`, drain: (tur: string) => ` The target's Hit Point maximum decreases by the ${tur} damage taken.`, needs: (c: string) => ` Only a target with the ${c} condition.`,
+      phaseBits: (temp: string, die: string, tur: string, leg: number) => [temp ? `gains ${temp} Temporary Hit Points` : '', die ? `its hits deal an extra ${[die, tur].filter(Boolean).join(' ')} damage` : '', leg ? `gains ${leg} more Legendary Action use per round` : ''].filter(Boolean).join(', ').replace(/^./, (c) => c.toUpperCase()) + '.',
+      burst: (ft: number, die: string, tur: string) => ` Each foe within ${ft} ft of where it lands takes ${die} ${tur} damage.`, toward: ' It uses this only if it can land next to at least two foes.',
     },
     /** Görev BOSS-ADLARI-DEX: sheet bosses in the Dungeondex (data/dungeondex-bosslar.json). */
     boss: { tag: 'Main boss', loading: 'Loading stats…', cls: 'Class', species: 'Species', lr: 'Legendary Resistance', lrN: (n: number) => `${n}/Day`, items: 'Items',
       attacks: 'Attacks', spells: (n: number) => `${n} spells`, tempHp: (d: string) => `Temporary Hit Points: ${d}.`,
+      // METIN-DUZELT PR B: Malek's core powers and summons (values from the boss profile and the power record).
+      ek: { cagir: 'Summons', suzul: 'Hover', suret: 'Mirror Image', tepki: 'Chained Reactions', kabuk: 'Recoiling Shell',
+        dalga: (sayi: number, ad: string, ilk: number, aralik: number, ust: number) => `Summons ${sayi} ${ad}s on rounds ${ilk}, ${ilk + aralik}, ${ilk + 2 * aralik}… (up to ${ust} at once).`,
+        faz: (sayi: number, ad: string) => `At half Hit Points, ${sayi} ${ad}es appear next to him.`,
+        suzulme: (ft: number, ucus: number) => `Hovers ${ft} ft above the ground; Difficult Terrain and ground traps don't affect him.${ucus ? ` On his own turn he rises to ${ucus} ft.` : ''}`,
+        suretler: (n: number) => `Starts the battle with ${n} images (as with Mirror Image).`, tepkiler: 'His Reaction refreshes on every creature\'s turn: he can take one Reaction on each turn.',
+        kabukMetin: (die: string, tur: string) => `A creature that hits him with a melee attack takes ${die} ${tur} damage.` },
       mind: { name: 'Mindbender', text: (ab: string, dc: number, kAb: string, kDc: number, acilis: boolean) =>
         `Leaps its mind into the mind of an enemy it can see: the target makes a DC ${dc} ${ab} saving throw; on a failure it falls under the boss's control and attacks its own allies. The chain continues with the next enemy, a successful save breaks it; the mind can return to its body.${kDc ? ` The empty body takes damage only from attacks that hit; on a hit it makes a DC ${kDc} ${kAb} saving throw and takes no damage on a success.` : ''}${acilis ? ' At the start of combat it reaches into the mind of the first enemy to act, as a Bonus Action.' : ''}` } },
     /** Görev KESIM-VE-EKLEME: new creature (signature features in the next task) and fusion animal card. */
@@ -899,7 +913,8 @@ export const en: Strings = {
       magician: 'Magician (one extra Druid cantrip)', warden: 'Warden (Martial weapons and Medium armor)', 'primal-strike': 'Primal Strike (+1d8 elemental on one hit per turn)',
       arid: 'Arid (Fire)', polar: 'Polar (Cold)', temperate: 'Temperate (Lightning)', tropical: 'Tropical (Poison)' } as Record<string, string>,
     spellPickAuto: (l: number) => `Level ${l}: first prepared spell`,
-    wishPick: (n: number, k: number) => `Random list: choose ${n} spells you know or prepare (${k}/${n})`, wishSlot: (i: number) => `Spell ${i}`, wishEmpty: 'not chosen', storyTag: 'Story', metamagicPick: (n: number, k: number) => `Metamagic: choose ${n} options (${k}/${n})`,
+    wishPick: (n: number, k: number) => `Random list: choose ${n} spells you know or prepare (${k}/${n})`, wishSlot: (i: number) => `Spell ${i}`, wishEmpty: 'not chosen',
+    skillPick: (n: number) => `Choose ${n} skills:`, skillPickSlot: (i: number) => `Skill ${i}`, skillPickExpert: 'already proficient: Expertise', storyTag: 'Story', metamagicPick: (n: number, k: number) => `Metamagic: choose ${n} options (${k}/${n})`,
     invocationPick: (n: number, k: number) => `Eldritch Invocations: choose ${n} (${k}/${n})`,
     formPick: (n: number, k: number) => `Wild Shape forms: up to ${n} (${k}/${n}; if empty, the strongest are used)`,
     formTitle: 'Known Wild Shape forms', formCount: (n: number, k: number) => `(${k}/${n} chosen)`,
@@ -976,7 +991,7 @@ export const en: Strings = {
       title: 'Create character',
       exitTitle: 'Leave without saving?', exitText: 'Your changes will be lost.', exitStay: 'Keep editing', exitGo: 'Leave without saving',
       // Task SD3: simplified builder texts.
-      powers: 'Your class powers', featureLevel: (n: number) => `level ${n}`, packOffTag: 'not working (pack)',
+      powers: 'Your class powers', featureLevel: (n: number) => `level ${n}`, featureFull: (n: string) => `${n}: full text`, packOffTag: 'not working (pack)',
       moreFeatures: (n: number) => `More powers (${n})`, enName: (n: string) => `Rules name: ${n}`,
       metamagicFold: (n: number, k: number) => `Spell styles: ${k}/${n} chosen`,
       invocationFold: (n: number, k: number) => `Dark invocations: ${k}/${n} chosen`,
@@ -1202,7 +1217,7 @@ export const en: Strings = {
     guc: {
       gamma: (n: string): string => `everyone in the party gains ${n} temporary HP at the start of battle`, sigma: (n: string): string => `everyone in the party heals ${n} after a won battle`,
       alpha: 'the party breathes water, swims and has advantage on checks in water during battle', omega: 'no difficult terrain for the party within 30 ft; hidden objects are easier to find',
-      delta: 'rests remove 1 extra Exhaustion',
+      delta: (yalnizUzun: boolean): string => `${yalnizUzun ? 'long rests' : 'rests'} remove 1 extra Exhaustion`,
     },
     sahibi: (kim: string): string => `Companion of ${kim}`,
   },

@@ -1,5 +1,5 @@
 /**
- * Görev KUCUK-MOTOR 3 (kural sürümü 200+; yalnız yapay zekâ kararı, saf): paket düğmelerinin puanlamaya bırakılamayan seçimleri.
+ * Görev KUCUK-MOTOR 3 (kural sürümü 202+; yalnız yapay zekâ kararı, saf): paket düğmelerinin puanlamaya bırakılamayan seçimleri.
  * - `lanetAdimi`: Lanetle (Kargış Bağı) ve Sonsuz Lanet: bonus eylemle, lanetli ayakta düşman yokken, henüz lanetlemediği ilk hedefe.
  * - `dugmeGereksiz`: bu tur işe yaramayacak düğme aday olmaz (karada su altı nefesi, sürerken yeniden lanet; kılıçlı keşişin ok bonusu).
  * - `bicakGereksiz`: paketin kendi silahı (Zihin Bıçağı) yalnız eldeki silahtan iyiyse: silah saldırısı Steady Aim ve Sneak Attack yeri de arar.
@@ -37,7 +37,7 @@ const yakinci = (a: Combatant): boolean => {
   return en(false) > 0 && en(false) >= en(true);
 };
 
-/** Bu düğme şu an aday olmamalı mı (200+). */
+/** Bu düğme şu an aday olmamalı mı (202+). */
 export function dugmeGereksiz(state: BattleState, a: Combatant, d: Dugme): boolean {
   if (!kucukMotor3On(state)) return false;
   // Yerleri `lanetAdimi` ve `sisAdimi`: puan, etkinin sonraki turlara kazancını göremez.
@@ -46,7 +46,7 @@ export function dugmeGereksiz(state: BattleState, a: Combatant, d: Dugme): boole
   return d.prims.every((x) => x.p.suSolur === true) && !inWater(state, a);
 }
 
-/** Lanetleme (200+): önce bedelsiz düğme (Sonsuz Lanet), sonra hakkı olan. `foes` öncelik sırasında; `ok` komutu dener. */
+/** Lanetleme (202+): önce bedelsiz düğme (Sonsuz Lanet), sonra hakkı olan. `foes` öncelik sırasında; `ok` komutu dener. */
 export function lanetAdimi(state: BattleState, a: Combatant, foes: () => Combatant[], ok: (c: Command) => boolean): Command | null {
   if (!kucukMotor3On(state) || !a.paket || a.economy.bonus) return null;
   const ds = dugmeler(a.paket).filter(lanetDugmesi);
@@ -62,7 +62,7 @@ export function lanetAdimi(state: BattleState, a: Combatant, foes: () => Combata
   return null;
 }
 
-/** Paketin kendi silahı bu hedefe eldeki bir silahtan iyi değil mi (200+): isabeti ve hasarı ondan düşük olmayan silah menzilinde, dezavantajsız. */
+/** Paketin kendi silahı bu hedefe eldeki bir silahtan iyi değil mi (202+): isabeti ve hasarı ondan düşük olmayan silah menzilinde, dezavantajsız. */
 export function bicakGereksiz(state: BattleState, a: Combatant, d: Dugme, t: Combatant): boolean {
   if (!kucukMotor3On(state)) return false;
   const p = d.prims.find((x) => x.p.tur === 'ekSaldiri' && x.p.silah !== undefined)?.p;
@@ -76,7 +76,7 @@ export function bicakGereksiz(state: BattleState, a: Combatant, d: Dugme, t: Com
 
 const sisDugmesi = (d: Dugme): boolean => d.tetik === 'eylem' && d.prims.some((y) => y.p.tur === 'gorunmezlik' && y.p.sure === 'kalici' && y.p.saldirincaBiter === false);
 /**
- * Savaş boyu görünmezlik (200+; Düşün Sisi): eylem, saldırı boşa gidecekse (`zayif`: bu tur vuramıyor ya da Sneak Attack tutmuyor), savaş
+ * Savaş boyu görünmezlik (202+; Düşün Sisi): eylem, saldırı boşa gidecekse (`zayif`: bu tur vuramıyor ya da Sneak Attack tutmuyor), savaş
  * uzun sürecekse ya da canı azaldıysa harcanır. `tehdit`: bir turda beklenen hasar.
  */
 export function sisAdimi(state: BattleState, a: Combatant, zayif: boolean, foes: () => Combatant[], tehdit: (c: Combatant) => number, ok: (c: Command) => boolean): Command | null {
@@ -86,7 +86,7 @@ export function sisAdimi(state: BattleState, a: Combatant, zayif: boolean, foes:
   if (!d || !list.length) return null;
   const dostlar = Object.values(state.combatants).filter((c) => c.side === a.side && c.hp > 0 && !c.civilian);
   const kalanTur = list.reduce((n, f) => n + Math.max(0, f.hp) + (f.tempHp ?? 0), 0) / Math.max(1, dostlar.reduce((n, c) => n + tehdit(c), 0));
-  if (!zayif && kalanTur < yz.yz200.sisTur && a.hp > a.maxHp * yz.yz200.sisCan) return null;
+  if (!zayif && kalanTur < yz.yz202.sisTur && a.hp > a.maxHp * yz.yz202.sisCan) return null;
   const cmd: Command = { type: 'use_feature', actorId: a.id, feature: d.key };
   return ok(cmd) ? cmd : null;
 }

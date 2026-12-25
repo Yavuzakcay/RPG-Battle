@@ -18,6 +18,7 @@ import { adjacentFt, ftToHex, hexesWithin, hexToFt } from '../rules/hexScale';
 import tagData from '../../data/zemin-etiketleri.json';
 import { yakindaOn } from './yakindaSurum';
 import { temizlikOn } from './temizlikSurum';
+import { metinDuzelt2On } from './metinDuzelt2Surum';
 import { kenarMi, yeniOzel, zeminOk, type YeniOzel } from './yeniImzaCore';
 import { damageEffect, saveEffect } from './maprules';
 import { forcedMove } from './motion';
@@ -452,7 +453,8 @@ registerCastHook((state, caster, spellName, spellLevel) => {
     events.push({ type: 'map_note', text: `${e.name}: Spell Eater — ${spellName} (${amount} geçici can).` },
       { type: 'temp_hp', targetId: e.id, amount, label: 'Spell Eater' },
       { type: 'effect_added', targetId: e.id, effect: { id: `yeni:efsun:${e.id}:${state.round}:${caster.id}`, name: 'Spell Eater', sourceId: e.id,
-        attackAdv: true, until: (state.round ?? 1) + 1 } as ActiveEffect });
+        // Görev METIN-DUZELT PR B (201+): "bir sonraki turunun sonuna dek"; savaş turunun sonunda düşmez.
+        attackAdv: true, ...(metinDuzelt2On(state) ? { untilOwnTurnEnd: true, until: (state.round ?? 1) + 2 } : { until: (state.round ?? 1) + 1 }) } as ActiveEffect });
   }
   return events.length ? { countered: false, events } : null;
 });

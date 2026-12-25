@@ -14,7 +14,7 @@ import { gemTam2Monster } from './gemTam2Core';
 import { gemTam3Monster } from './gemTam3Core';
 import { withSakatlikMarks } from './sakatlik';
 import { yoldaslariBaslat } from './yoldasHak';
-import { familySpellWeapon, socketParts, weaponSocketHits } from '../rules/sockets';
+import { familySpellWeapon, socketParts, socketPowerNames, weaponSocketHits } from '../rules/sockets';
 import { BOSS_ESYA113_VERSION } from './bossEsya113Surum';
 import { MORA_DENGE_VERSION } from './moraDengeSurum';
 import { soulBondSetup } from './katalog109Ozel';
@@ -25,7 +25,9 @@ import { TE99_VERSION, te99On } from './te99Surum';
 import { KANCA122_VERSION } from './kanca122Surum';
 import { KARAR101_VERSION } from './karar101Surum';
 import { KAPSAM103_VERSION } from './kapsam103Surum';
-import { FAZ2_VERSION } from './faz2Surum';
+import { FAZ2_VERSION, faz2Kopya } from './faz2Surum';
+import { monsterSenses } from '../rules/duyu';
+export { monsterSenses };
 import { BOSS_ATOLYE_VERSION } from './bossAtolyeSurum';
 import { bossGuardsOf, stripBossGuards } from './bossFazlar';
 import { bossProfilHatalari, withBossProfil } from './bossProfil';
@@ -51,7 +53,7 @@ import type { DiceMode } from '../rules/manualDice';
 import { skillBonus, type Skill } from '../rules/skills';
 import { activeItemNames, armorProficient, effectItemNames, deriveStats, raceResistances, type CharacterSheet, type Scores } from '../rules/stats';
 import { bindNameOf, muhurSlot, slotAllowsBind } from '../rules/sigilSlot';
-import { armor, getClass, getMonster, getRace, items, spells, weapons, type Lineage, type MasteryId, type Monster, type ReactionMechanic } from '../data';
+import { armor, getClass, getMonster, getRace, items, spells, weapons, type Item, type Lineage, type MasteryId, type Monster, type ReactionMechanic } from '../data';
 import { lineageOf, lineageSpells, raceDarkvision } from '../rules/lineage';
 import { activeSheet, featEffects, sheetFeats } from '../rules/advancement';
 import { backgroundById, featFreeSpells, featResources, magicInitiateAbilities, magicInitiateSpells } from '../rules/backgrounds';
@@ -67,6 +69,8 @@ import { karadulFeatures, withKaradul } from './karadul';
 import { imzaFeatures, imzaId, isImza, withImza } from './imza';
 import { itemBag, itemSpells136, itemStat136, mergeBags, paketBag, weaponProps136, bumerangProps, type PaketBag, type WeaponProps136 } from './paket/bag';
 import { YAKINDA_VERSION } from './yakindaSurum';
+import { METIN_DUZELT2_VERSION } from './metinDuzelt2Surum';
+import { kaynakSinirlari, kendiMerkezliDugmeler } from './esya201';
 import { BUMERANG_VERSION } from './bumerangSurum';
 import { SILAH_AILE_VERSION } from './silahAileSurum';
 import { ESYA180_VERSION } from './esya180Surum';
@@ -159,7 +163,7 @@ function stripItemsWhenOff(state: BattleState): BattleState {
     const itemSpells = new Set(Object.entries(c.freeSpells ?? {}).filter(([, r]) => r.startsWith('item:')).map(([n]) => n));
     const { itemHits: _h, itemTraits: _t, itemSpellCost: _ic, ...rest } = c;
     const traits = (c.traits ?? []).filter((t) => !(c.itemTraits ?? []).includes(t));
-    const reactions = (c.reactions ?? []).filter((r) => !r.id.startsWith('item:'));
+    const reactions = (c.reactions ?? []).filter((r) => !r.id.startsWith('item:') && !r.resource?.startsWith('item:'));
     combatants[id] = { ...rest, effects, ...(c.features ? { features } : {}), ...(c.traits ? { traits } : {}), ...(c.reactions ? { reactions } : {}), ...(Object.keys(freeSpells).length || c.freeSpells ? { freeSpells } : {}),
       spellNames: c.spellNames.filter((n) => !itemSpells.has(n) || !(c.itemOnlySpells ?? []).includes(n)) } as Combatant;
   }
@@ -296,18 +300,25 @@ function combatantFromSheet0Items(
   // Görev P7: eşya kancaları (eşyanın paket ilkelleri savaşçının paketine).
   // KANCA-122 (A1b): eşya özelliğine bağlı silah (122+ savaşta isabet ilkelleri yalnız onunla; `featWeaponOk`).
   // Görev YAKINDA-SIFIR Tur 5 (136+): Mühür Taşı yuvası (`sigilSlot.ts`): silah yuvasında bağlı silah, çerçeve taşınkiyle.
-  const ib = itemBag(activeItemNames(sheet), defaultRuleVersion(), (n) => {
+  // Görev METIN-DUZELT PR B (201+): Hex'in Paladin Zırhı'na ya da Koruyucu Ejderha Mührü'ne kaynaşmış taşların Boss Savaş Sanatı.
+  const v201 = defaultRuleVersion() >= METIN_DUZELT2_VERSION;
+  const taslar = sheet.yuvalar && v201 ? socketPowerNames(sheet) : [];
+  const ib = itemBag([...activeItemNames(sheet), ...taslar], defaultRuleVersion(), (n) => {
     const bn = bindNameOf(sheet, n);
     return bindableItem(bn) && slotAllowsBind(sheet, n) ? boundWeaponId(sheet, bn) : undefined;
   }, (n) => muhurSlot(sheet, n));
-  const c1 = ib ? { ...c0, paket: mergeBags(c0.paket, ib.bag), resources: { ...c0.resources, ...ib.resources } } : c0;
+  // METIN-DUZELT PR B (201+): sınıf kaynağını geri veren eşya gücü en çoğu bilir (`esya201.ts`).
+  const c1 = ib ? { ...c0, paket: mergeBags(c0.paket, v201 ? kaynakSinirlari(ib.bag, c0.resources) : ib.bag), resources: { ...c0.resources, ...ib.resources } } : c0;
   // Görev YAKINDA-SIFIR (136+): eşya güçlerinin büyü DC'si / büyü saldırısı (`buyuGucu`; beceri ekleri süren etkiyle, `passiveBody`).
   const st = defaultRuleVersion() >= YAKINDA_VERSION && ib ? itemStat136(ib.bag) : null;
   const wp = st ? weaponProps136(ib?.bag) : [];
   const c2w = wp.length ? { ...c1, weaponOptions: c1.weaponOptions.map((o) => withWeaponProps136(o, c1, wp)) } : c1;
   // Görev BUMERANG PR 1 (147+): bumerang eşyasının bağlı silahının atış seçeneği (`bumerang` ilkeli).
   const bp = st && defaultRuleVersion() >= BUMERANG_VERSION ? bumerangProps(ib?.bag) : [];
-  const c2a = bp.length ? { ...c2w, weaponOptions: c2w.weaponOptions.map((o) => withBumerang(o, bp)) } : c2w;
+  const c2b = bp.length ? { ...c2w, weaponOptions: c2w.weaponOptions.map((o) => withBumerang(o, bp)) } : c2w;
+  // METIN-DUZELT PR B (201+): eşyanın bağlı silahında kartının yazdığı kalan özellikler (`Item.silahEk`).
+  const se = v201 ? activeItemNames(sheet).flatMap((n) => { const ek = items.find((i) => i.name === n)?.silahEk; const w = ek && bindableItem(n) ? boundWeaponId(sheet, n) : undefined; return ek && w ? [{ ...ek, silah: w }] : []; }) : [];
+  const c2a = se.length ? { ...c2b, weaponOptions: c2b.weaponOptions.map((o) => withSilahEk(o, se)), ...(c2b.offHandOption ? { offHandOption: withSilahEk(c2b.offHandOption, se) } : {}) } : c2b;
   // Tur 4 (`zarEtkisi.yanElDegistirici`): yan el saldırısının hasarına artı yetenek değiştiricisi (Two-Weapon Fighting yoksa).
   const c2 = st?.offhand && !featEffects(sheetFeats(sheet)).offhandModifier && c2a.offHandOption
     ? { ...c2a, offHandOption: withOffhandMod136(c2a.offHandOption) } : c2a;
@@ -327,6 +338,9 @@ function combatantFromSheet0Items(
   const spellDc = Math.max(p.spellBonus, odak ? p.spellDcBonus : 0);
   if (!p.effects.length && !p.hits.length && !p.weaponBonus && !spellAtk && !spellDc && !p.addSpells.length && !p.traits.length && !p.fallReduction && !p.noStealthDis && !p.rangedReduce) return c;
   const newSpells = p.addSpells.filter((n) => !c.spellNames.includes(n));
+  // METIN-DUZELT PR B (201+): eşyanın yüklü tepki büyüsü (Counterspell) yalnız eşyanın yüküyle; büyüyü bilen zaten kendi tepkisinden kullanıyor.
+  const esyaTepkileri = v201 ? newSpells.flatMap((n) => { const s = spells.find((x) => x.name === n); return s?.mechanics.reaction && p.addFree[n] ? [{ ...(s.mechanics.reaction as ReactionMechanic), id: s.srd, name: s.name, spell: s.name, resource: p.addFree[n],
+    ...(s.mechanics.save ? { save: s.mechanics.save } : {}), ...(s.rangeFt > 0 ? { rangeFt: s.rangeFt } : {}) } as ReactionSpec] : []; }) : [];
   return {
     ...c,
     ...(p.effects.length ? { effects: [...(c.effects ?? []), ...p.effects] } : {}),
@@ -336,6 +350,7 @@ function combatantFromSheet0Items(
     ...(p.noStealthDis ? { stealthDisadvantage: false } : {}),
     // Gloves of Missile Snaring: menzilli silah isabetine tepkiyle 1d10 + DEX azaltma.
     ...(p.rangedReduce ? { reactions: [...(c.reactions ?? []), { id: 'item:gloves-of-missile-snaring', name: 'Gloves of Missile Snaring', kind: 'reduce' as const, dice: `${p.rangedReduce}${c.modifiers.dex >= 0 ? '+' : ''}${c.modifiers.dex}`, ranged: true }] } : {}),
+    ...(esyaTepkileri.length ? { reactions: [...(c.reactions ?? []), ...esyaTepkileri] } : {}),
     ...(Object.keys(p.casts).length ? { itemCasts: p.casts } : {}),
     ...(p.weaponBonus ? { weaponOptions: c.weaponOptions.map((o) => {
       if (o.weaponId === 'unarmed-strike') return o;
@@ -379,6 +394,8 @@ function withWeaponBonus(o: AttackOption, n: number): AttackOption {
   const m = /^(.*?)([+-]\d+)?$/.exec(o.damage.replace(/\s/g, ''));
   const base = m?.[1] ?? o.damage;
   const bonus = Number(m?.[2] ?? 0) + extra;
+  // Görev METIN-DUZELT PR B: sabit hasarlı silahta (Blowgun "1") bonus sayıya eklenir; "1+1" okunamıyor, her isabet hata veriyordu.
+  if (/^\d+$/.test(base)) return { ...o, attackBonus: o.attackBonus + extra, damage: String(Number(base) + bonus), enchant: n };
   return { ...o, attackBonus: o.attackBonus + extra, damage: bonus === 0 ? base : `${base}${bonus > 0 ? '+' : ''}${bonus}`, enchant: n };
 }
 
@@ -704,16 +721,6 @@ export function monsterBurrowFt(monster: Pick<Monster, 'unsupported'>): number {
   return 0;
 }
 
-/** Kuyruk 19: canavarın Blindsight/Truesight/Tremorsense menzilleri (ft); verinin "Duyu:" notundan. */
-export function monsterSenses(monster: Pick<Monster, 'unsupported'>): Combatant['senses'] | undefined {
-  const out: NonNullable<Combatant['senses']> = {};
-  for (const u of monster.unsupported ?? []) {
-    if (!/^Duyu:/.test(u)) continue;
-    for (const m of u.matchAll(/(Blindsight|Truesight|Tremorsense)\s+(\d+)\s*ft/g)) out[(m[1] as string).toLowerCase() as keyof typeof out] = Number(m[2]);
-  }
-  return Object.keys(out).length ? out : undefined;
-}
-
 export function combatantFromMonster(
   monster0: Monster,
   /** Görev D1: `kuralSurumu` (yoksa yeni savaşın sürümü `defaultRuleVersion()`): < 86'da SRD düzeltmesi öncesi veri. */
@@ -778,7 +785,7 @@ export function combatantFromMonster(
     vulnerabilities: monster.vulnerabilities ?? [],
     packTactics: monster.packTactics ?? false,
     // Görev KATALOG-F0 (107+): yarı can fazı bloğu (kopya; replay veri dosyasından bağımsız).
-    ...(monster.faz2 && v >= Math.max(FAZ2_VERSION, monster.faz2.surum ?? 0) ? { faz2: { ...monster.faz2 } } : {}),
+    ...(monster.faz2 && v >= Math.max(FAZ2_VERSION, monster.faz2.surum ?? 0) ? { faz2: faz2Kopya(monster.faz2, v) } : {}),
     // Görev BOSS-ATOLYESI (124+): sıralı fazlar (görseller çözülür) ve iki savunma (kopya; replay veri dosyasından bağımsız).
     ...(v >= BOSS_ATOLYE_VERSION ? bossGuardsOf(monster) : {}),
     ...(monsterPhase(monster.traits) ? { phase: monsterPhase(monster.traits) } : {}),
@@ -810,6 +817,7 @@ export function combatantFromMonster(
       // Alanlı save saldırısı (nefes, koni, çizgi…; Görev R4).
       ...(a.save && (a.area ?? monsterAttackArea(a.damage)) ? { area: a.area ?? monsterAttackArea(a.damage) } : {}),
       ...kipAlanlari(a),
+      ...(v >= METIN_DUZELT2_VERSION ? { ...(a.dostGecici ? { dostGecici: a.dostGecici } : {}), ...(a.tuttugu ? { tuttugu: a.tuttugu } : {}) } : {}),
       text: a.damage,
     })),
     multiattack: monster.multiattack ?? false,
@@ -1192,7 +1200,7 @@ export function startBattle(
   };
   // Kuyruk 24: Orman mekaniklerinin savaş başı kısmı (alarm grupları, kütük siperi, nehir; kural sürümü 3 ve Game Master anahtarı).
   // Kuyruk K48: Moral tam modu (ev kuralı + sürüm 20): karakterlere havuz; kapalıysa kayıtlı Moral alanı silinir.
-  const built = withPaket(withImza(withKaradul(withMorale(withSoy(withCelestial(stripItemsWhenOff(map ? applyForestStart(state) : state)))))));
+  const built = kendiMerkezliDugmeler(withPaket(withImza(withKaradul(withMorale(withSoy(withCelestial(stripItemsWhenOff(map ? applyForestStart(state) : state))))))));
   // Mekanik matris (sürüm 83+): durum bilmeyen save yolları için sürüm işareti baştan (sonra `syncAuras` korur; replay aynı).
   const m83 = matrisOn(built);
   const g96 = genel96On(built);
@@ -1267,6 +1275,16 @@ function withBumerang(o: AttackOption, list: Array<{ silah: string | null | unde
   if (!hit) return o;
   const one = (opt: AttackOption): AttackOption => (opt.ranged ? { ...opt, bumerang: { bekleme: hit.bekleme } } : opt);
   return { ...one(o), ...(o.te99Alt ? { te99Alt: one(o.te99Alt) } : {}), ...(o.k104Alt ? { k104Alt: one(o.k104Alt) } : {}) };
+}
+
+/** METIN-DUZELT PR B (201+): bağlı silahın kritik aralığı, 5 ft içindeki düşmanın dezavantajı olmaması, ustalığı, eşya bonusu. */
+function withSilahEk(o: AttackOption, list: Array<NonNullable<Item['silahEk']> & { silah: string }>): AttackOption {
+  return list.filter((x) => x.silah === o.weaponId && !o.spell).reduce((q, x) => ({
+    ...(x.bonus ? withWeaponBonus(q, x.bonus) : q),
+    ...(x.kritik ? { critOn: Math.min(q.critOn ?? 20, x.kritik) } : {}),
+    ...(x.yakinDezYok && q.ranged ? { noAdjacentDis: true } : {}),
+    ...(x.ustalik && q.mastery && masteryWorks(x.ustalik as MasteryId) ? { mastery: x.ustalik as MasteryId } : {}),
+  }), o);
 }
 
 function withWeaponProps136(o: AttackOption, c: Combatant, list: Array<{ silah: string | null | undefined; props: WeaponProps136 }>): AttackOption {
