@@ -2,8 +2,15 @@
  * İngilizce ekran metinleri (F1: ana parçadan ayrı, tembel yüklenir; `src/i18n/index.ts` `loadLang`). Biçim `tr` ile aynı
  * olmak zorunda (`Strings` tipi).
  */
+import yadigarEnTablo from '../../data/alt-sinif-yadigar-en.json';
+import motorEnTablo from '../../data/neden-metinleri-en.json';
+import { setMotorEn, setYadigarEn } from '../ui/motorEn';
 import { whyTable } from '../ui/reasons';
 import type { Strings } from './strings';
+
+// KUCUK-ARTIK-2: motor metinlerinin çevirisi yalnız bu (tembel) parçayla gelir.
+setMotorEn(motorEnTablo);
+setYadigarEn(yadigarEnTablo.yadigar);
 
 const OBJ_EN: Record<string, string> = { oilBarrel: 'oil barrel', powderKeg: 'powder keg', chest: 'chest', table: 'table', door: 'door', brazier: 'brazier' };
 
@@ -2154,7 +2161,6 @@ export const en: Strings = {
     unavailable: (reason: string) => ` Not available now: ${reason}`, unavailablePlain: ' Not available now.',
   },
   view: {
-    zeminAd: (ad: string) => (ad === 'Alçak engel' ? 'Low obstacle' : ad),
     hizalanma: {
       title: 'Alignment', step: 'Alignment', law: 'Law / Chaos', good: 'Good / Evil', start: 'Start', now: 'Now',
       cols: ['Lawful', 'Neutral', 'Chaotic'], rows: ['Good', 'Neutral', 'Evil'],

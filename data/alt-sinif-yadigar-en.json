@@ -1,0 +1,562 @@
+{
+ "_aciklama": "KUCUK-ARTIK-2: yadigar adları ve metinlerinin İngilizcesi (anahtar data/alt-sinif-yadigar.json ikon yolu). Yalnız İngilizce arayüzde yüklenir (src/ui/yadigar.ts); eksik kayıt testte kırmızı.",
+ "yadigar": {
+  "esya/yadigar/yadigar-barbarian-path-of-the-berserker.webp": {
+   "ad": "Bearskin Collar",
+   "metin": "A thick collar cut from bearskin, a bear's head at its front. The smell of blood never washes out; its bearer remembers their fury by it."
+  },
+  "esya/yadigar/yadigar-barbarian-varis-yolu.webp": {
+   "ad": "Ancestral Shield",
+   "metin": "A round shield passed down from generation to generation. Every notch in its face comes from the battle of an ancestor who carried it before."
+  },
+  "esya/yadigar/yadigar-barbarian-element-yolu.webp": {
+   "ad": "Element Bracer",
+   "metin": "A heavy bracer of interwoven steel and copper. It is given to those who reach an arm into nature's fury and do not pull it back."
+  },
+  "esya/yadigar/yadigar-barbarian-kaos-yolu.webp": {
+   "ad": "Chaos Kaleidoscope",
+   "metin": "An old kaleidoscope that shows a different pattern at every look. No one has ever seen the same image twice."
+  },
+  "esya/yadigar/yadigar-barbarian-saman-yolu.webp": {
+   "ad": "Totem Charm",
+   "metin": "A small totem carved from bone and dressed with feathers. The tribe's shamans call to the animal spirits through its mouth."
+  },
+  "esya/yadigar/yadigar-barbarian-ilkelligin-yolu.webp": {
+   "ad": "Fang Necklace",
+   "metin": "A necklace strung with the teeth of hunted creatures. No one knows which creature the oldest tooth belonged to."
+  },
+  "esya/yadigar/yadigar-barbarian-vahset-yolu.webp": {
+   "ad": "Holy Claw Bracelet",
+   "metin": "A bracelet ringed with claws and engraved with prayers. It is the badge of those who count rage as worship, not sin."
+  },
+  "esya/yadigar/yadigar-barbarian-heybet-yolu.webp": {
+   "ad": "Horn Tankard",
+   "metin": "A huge tankard carved from the horn of a giant creature. Whoever cannot empty it in one draught has no seat at the giants' table."
+  },
+  "esya/yadigar/yadigar-barbarian-imza_geride_kalan.webp": {
+   "ad": "Survivor's Bone Ring",
+   "metin": "A ring of bone tied with colored ribbons. Each ribbon is the memory of someone who did not return."
+  },
+  "esya/yadigar/yadigar-bard-college-of-lore.webp": {
+   "ad": "Book of Ancient Lore",
+   "metin": "A thick book, its margins full of notes. Every owner has added one more story to the last blank page."
+  },
+  "esya/yadigar/yadigar-bard-varolus-koleji.webp": {
+   "ad": "Mask of Existence",
+   "metin": "A small stage mask hung on a chain. The look on its face seems to change with the play being told."
+  },
+  "esya/yadigar/yadigar-bard-hatip-koleji.webp": {
+   "ad": "Orator's Cane",
+   "metin": "An elegant cane whose head opens like a speaking horn. When it strikes the ground of a square, the crowd falls silent on its own."
+  },
+  "esya/yadigar/yadigar-bard-arzu-koleji.webp": {
+   "ad": "Perfume of Desire",
+   "metin": "A perfume bottle of fine cut glass. Everyone likens its scent to whatever they long for."
+  },
+  "esya/yadigar/yadigar-bard-agit-koleji.webp": {
+   "ad": "Vial of Tears",
+   "metin": "A black vial that keeps the tears shed over a lament. Before its seal is opened, the name of the dead is spoken."
+  },
+  "esya/yadigar/yadigar-bard-akrobat-koleji.webp": {
+   "ad": "Dagger Club",
+   "metin": "A juggling club that hides a slim dagger in its body. The audience never notices until the show is over."
+  },
+  "esya/yadigar/yadigar-bard-harp-koleji.webp": {
+   "ad": "Mehter Standard",
+   "metin": "A mehter standard with horsehair tassels. Even when the drums fall silent, it shows the army its march."
+  },
+  "esya/yadigar/yadigar-bard-islik-koleji.webp": {
+   "ad": "Whistle Necklace",
+   "metin": "A small metal whistle worn around the neck. Most ears cannot hear it; those that do look behind them."
+  },
+  "esya/yadigar/yadigar-bard-imza_sair.webp": {
+   "ad": "Inkwell and Quill",
+   "metin": "The inkwell and quill the poet is never without. Praise and satire come out of the same ink."
+  },
+  "esya/yadigar/yadigar-cleric-life-domain.webp": {
+   "ad": "Healer's White Gloves",
+   "metin": "A pair of spotless white gloves. They are worn by those who swear to bind the world's wounds."
+  },
+  "esya/yadigar/yadigar-cleric-demirci-alani.webp": {
+   "ad": "Hammer Necklace",
+   "metin": "A small smith's hammer hung on a chain. It is said to be forged from the iron of the first hearth."
+  },
+  "esya/yadigar/yadigar-cleric-firtina-alani.webp": {
+   "ad": "Storm Gauntlets",
+   "metin": "A pair of armored gauntlets. When the sky thunders, the monastery's priests raise their hands to it in these."
+  },
+  "esya/yadigar/yadigar-cleric-aydin-alani.webp": {
+   "ad": "Crown of the Sun",
+   "metin": "A golden crown with points like rays. In the dawn rite, the first light falls upon it."
+  },
+  "esya/yadigar/yadigar-cleric-yakamoz-alani.webp": {
+   "ad": "Seaglow Lantern",
+   "metin": "A lantern with a soft glow, like moonlight on water. Night travelers know it from the shore."
+  },
+  "esya/yadigar/yadigar-cleric-mezar-alani.webp": {
+   "ad": "Gravekeeper's Staff",
+   "metin": "A staff that bears a skull at its head. It passes from generation to generation among those who guard the peace of the dead."
+  },
+  "esya/yadigar/yadigar-cleric-savas-alani.webp": {
+   "ad": "Shield of the War Monastery",
+   "metin": "A ceremonial shield of blue and gold. Every company that marched to war has prayed before it."
+  },
+  "esya/yadigar/yadigar-cleric-imza_birlik.webp": {
+   "ad": "Necklace of Unity",
+   "metin": "A necklace of interlocking rings. If one ring breaks, none of them means anything."
+  },
+  "esya/yadigar/yadigar-druid-circle-of-the-land.webp": {
+   "ad": "Treant Staff",
+   "metin": "A staff made from a branch that an old treant broke off with its own hand. Planted in the earth, it stands as if about to take root."
+  },
+  "esya/yadigar/yadigar-druid-uyku-cemberi.webp": {
+   "ad": "Pendulum of Sleep",
+   "metin": "A pendulum swinging slowly at the end of a thin chain. Whoever is lost in its swing finds the door of dreams ajar."
+  },
+  "esya/yadigar/yadigar-druid-cagri-cemberi.webp": {
+   "ad": "Horn of the Call",
+   "metin": "A horn carved to call into the depths of the forest. When its sound fades, eyes appear among the bushes."
+  },
+  "esya/phoenix-flame-torch.webp": {
+   "ad": "Phoenix Torch",
+   "metin": "A torch lit from the flame of a phoenix feather. Those who think it went out have not seen the ember beneath the ash."
+  },
+  "esya/yadigar/yadigar-druid-element-cemberi.webp": {
+   "ad": "Gloves of Fire and Ice",
+   "metin": "A pair of gloves, one the color of embers, the other of frost. The circle believes opposing powers can stand in the same body."
+  },
+  "esya/yadigar/yadigar-druid-curuyus-cemberi.webp": {
+   "ad": "Mushroom Staff",
+   "metin": "A rotting staff with an old face, mushrooms growing on it. To the circle, nothing that decays is ever finished."
+  },
+  "esya/yadigar/yadigar-druid-feza-cemberi.webp": {
+   "ad": "Astrolabe of the Cosmos",
+   "metin": "A brass astrolabe that shows the places of the stars. One of its rings is set to a star no chart names."
+  },
+  "esya/yadigar/yadigar-druid-karadul-cemberi.webp": {
+   "ad": "Black Perfume",
+   "metin": "A small perfume bottle of black glass. Its scent invites first; the web is noticed only when it is too late."
+  },
+  "esya/yadigar/yadigar-fighter-champion.webp": {
+   "ad": "Arena Shield",
+   "metin": "A red shield marked by the sand and the crowd. The audience learned this shield before it learned the gladiator's name."
+  },
+  "esya/yadigar/yadigar-fighter-sahin-gozlu.webp": {
+   "ad": "Hawk Quiver",
+   "metin": "A finely made quiver. Every arrow in it is said to have a target chosen before it is loosed."
+  },
+  "esya/yadigar/yadigar-fighter-capkin-kavalye.webp": {
+   "ad": "Plumed Hat",
+   "metin": "A showy, wide-brimmed hat with a plume. Friend and foe alike know by it who stands at the very front of the line."
+  },
+  "esya/yadigar/yadigar-fighter-hissi-kablel.webp": {
+   "ad": "Violet Stones of Premonition",
+   "metin": "Violet stones that stay warm in the palm. Their shiver tells their bearer what will happen before it does."
+  },
+  "esya/yadigar/yadigar-fighter-pehlivan.webp": {
+   "ad": "Wrestler's Flask",
+   "metin": "A large flask from the wrestling ground. Before the match, one sip is the wrestler's and one is the earth's."
+  },
+  "esya/yadigar/yadigar-fighter-ninja.webp": {
+   "ad": "Ninja Mask and Wraps",
+   "metin": "A black face cloth and wrist wraps. Whoever puts them on leaves both name and face behind."
+  },
+  "esya/yadigar/yadigar-fighter-cift-dikis.webp": {
+   "ad": "Two-Eyed Needle",
+   "metin": "A thick needle that carries two threads at once. Its tailor claimed to cut two people from a single cloth."
+  },
+  "esya/yadigar/yadigar-fighter-samuray.webp": {
+   "ad": "Janissary Cap",
+   "metin": "The corps' white felt cap. Its wearer knows their place in the line, and that the line trusts them."
+  },
+  "esya/yadigar/yadigar-fighter-hokkabaz.webp": {
+   "ad": "Dagger Satchel",
+   "metin": "A leather satchel ringed with row upon row of daggers. Those who count them always come up one short."
+  },
+  "esya/yadigar/yadigar-fighter-sancaktar.webp": {
+   "ad": "Regimental Banner",
+   "metin": "A regimental banner that ripples in the wind. As long as it stands, no one thinks the battle is over."
+  },
+  "esya/yadigar/yadigar-fighter-imza_imparator.webp": {
+   "ad": "Dove Necklace",
+   "metin": "A silver medallion with a white dove at its center. The throne's strength is in the sword, its weight in this small bird."
+  },
+  "esya/yadigar/yadigar-monk-warrior-of-the-open-hand.webp": {
+   "ad": "Scroll of Simplicity",
+   "metin": "A plain scroll tied with rough string. The whole teaching of the discipline lies in the parts left unwritten."
+  },
+  "esya/yadigar/yadigar-monk-astral-disiplini.webp": {
+   "ad": "Book of the Star Soul",
+   "metin": "A midnight-blue book with constellations shining on its cover. They say its pages are easier to read with closed eyes."
+  },
+  "esya/yadigar/yadigar-monk-ayyaslik-disiplini.webp": {
+   "ad": "Diogenes' Stained Scroll",
+   "metin": "A crumpled scroll covered in wine stains. Half of the teaching is in the writing, half in the stains."
+  },
+  "esya/yadigar/yadigar-monk-olumsuzluk-disiplini.webp": {
+   "ad": "Wrapped Scroll",
+   "metin": "A scroll wrapped in old bandages. Its writer is believed to be reading somewhere still."
+  },
+  "esya/yadigar/yadigar-monk-element-disiplini.webp": {
+   "ad": "Book of the Elements",
+   "metin": "A book whose cover sets a volcano against a stormy sea. Each chapter was written in the temple of a different mountain."
+  },
+  "esya/yadigar/yadigar-monk-keskinlik-disiplini.webp": {
+   "ad": "Steel Book",
+   "metin": "A book with a cover of forged steel and edges like blades. Whoever opens it without a cut has passed the first lesson."
+  },
+  "esya/yadigar/yadigar-monk-azizlik-disiplini.webp": {
+   "ad": "White Scroll",
+   "metin": "A spotless, pure white scroll. The prayers of the saints appear on it only in silence."
+  },
+  "esya/yadigar/yadigar-monk-ejderha-disiplini.webp": {
+   "ad": "Scaled Book",
+   "metin": "A heavy book bound in dragon scales. In the hand it warms and cools like a deep breath."
+  },
+  "esya/yadigar/yadigar-monk-karanlik-disiplini.webp": {
+   "ad": "Black Scroll",
+   "metin": "A scroll written in black upon black. It cannot be read in the light; it was never written to be."
+  },
+  "esya/yadigar/yadigar-monk-isik-disiplini.webp": {
+   "ad": "Book of Light",
+   "metin": "A pale book with beams of light spreading from its cover. Even when it is shut, the corners of the room stay bright for a while."
+  },
+  "esya/yadigar/yadigar-monk-imza_bilge.webp": {
+   "ad": "Book of the Elder Sage",
+   "metin": "An old book whose binding is about to fall apart. The master has not opened it for years, having long since lived what it holds."
+  },
+  "esya/yadigar/yadigar-paladin-oath-of-devotion.webp": {
+   "ad": "Ring of Loyalty",
+   "metin": "A gold ring with a raised sun. It is a reminder that a given word is the same in daylight and in darkness."
+  },
+  "esya/yadigar/yadigar-paladin-asi-yemin-bozan.webp": {
+   "ad": "Rebel's Ring",
+   "metin": "A blackened ring cracked through the middle. Since the oath was broken it has been neither taken off nor mended."
+  },
+  "esya/yadigar/yadigar-paladin-biat-yemini.webp": {
+   "ad": "Ring of Allegiance",
+   "metin": "A blue ring worked with chains. Each link bears the name of someone who was a shield for their sovereign."
+  },
+  "esya/yadigar/yadigar-paladin-intikam-yemini.webp": {
+   "ad": "Ring of Retribution",
+   "metin": "A thorned ring the color of embers. It does not leave the finger until the account is settled."
+  },
+  "esya/yadigar/yadigar-paladin-muhafiz-yemini.webp": {
+   "ad": "Guardian's Ring",
+   "metin": "A ring of overlapping violet plates. It is the badge of those who watch the doors between the planes."
+  },
+  "esya/yadigar/yadigar-paladin-muhafiz-yemini-2.webp": {
+   "ad": "Guardian's Horn",
+   "metin": "A watch horn blown when the doors open. A guardian who hears it turns to face it, wherever they are."
+  },
+  "esya/yadigar/yadigar-paladin-antik-yemin.webp": {
+   "ad": "Ancient Ring",
+   "metin": "A green ring worked with leaves and branches. It remains from a vow made beneath the oldest tree of the forest."
+  },
+  "esya/yadigar/yadigar-paladin-zafer-yemini.webp": {
+   "ad": "Ring of Victory",
+   "metin": "A copper ring wreathed in laurel. It is given not to those who finish the race but to those who never stop."
+  },
+  "esya/yadigar/yadigar-paladin-fetih-yemini.webp": {
+   "ad": "Ring of Conquest",
+   "metin": "A red ring with iron thorns. It is the first thing seen on the hand raised before the walls."
+  },
+  "esya/yadigar/yadigar-paladin-fetih-yemini-2.webp": {
+   "ad": "Banner of Conquest",
+   "metin": "A banner planted on walls that have been taken. Its cloth carries a burn from every siege."
+  },
+  "esya/yadigar/yadigar-paladin-kefaret-yemini.webp": {
+   "ad": "Ring of Atonement",
+   "metin": "A silver ring, its cracks mended with gold. It says that what is broken can be repaired without being hidden."
+  },
+  "esya/yadigar/yadigar-paladin-imza_hizir.webp": {
+   "ad": "Hızır's Ring",
+   "metin": "An ivory-white ring worked with branches. Those in need remember this ring before they see its bearer."
+  },
+  "esya/yadigar/yadigar-paladin-imza_hizir-2.webp": {
+   "ad": "Hızır's Staff",
+   "metin": "A white staff held out to those stranded on the road. When its bearer has gone, only its mark remains on the ground."
+  },
+  "esya/yadigar/yadigar-ranger-hunter.webp": {
+   "ad": "Hunter's Trap",
+   "metin": "An iron trap with worn teeth. The hunter keeps it mostly for the days it was not set."
+  },
+  "esya/yadigar/yadigar-ranger-coban.webp": {
+   "ad": "Belled Crook",
+   "metin": "A shepherd's crook with a small bell swinging at its tip. The flock knows its keeper by this bell before the voice."
+  },
+  "esya/yadigar/yadigar-ranger-seyyah.webp": {
+   "ad": "Wayfarer's Bag",
+   "metin": "A sturdy, embroidered leather travel bag. Everything put in it carries the story of another road."
+  },
+  "esya/yadigar/yadigar-ranger-kovanci.webp": {
+   "ad": "Beekeeper's Smoker",
+   "metin": "A smoker with bellows, used to calm bees. Its smoke smells of honey and dry grass."
+  },
+  "esya/yadigar/yadigar-ranger-izci.webp": {
+   "ad": "Scout's Spyglass",
+   "metin": "An old hand spyglass that extends and collapses. Whoever looks through it learns the patience of seeing unseen."
+  },
+  "esya/yadigar/yadigar-ranger-avare.webp": {
+   "ad": "Vagabond's Compass",
+   "metin": "A compass that does not point north. Its needle turns to the place its owner has not yet been."
+  },
+  "esya/yadigar/yadigar-ranger-ibliskiran.webp": {
+   "ad": "Toothed Necklace",
+   "metin": "A necklace made of the teeth of defeated fiends. Each tooth is the last line of a closed hunting log."
+  },
+  "esya/yadigar/yadigar-ranger-ejder-muhafizi.webp": {
+   "ad": "Claw Glove",
+   "metin": "A sturdy glove in the shape of a dragon's claw. A young dragon once perched for the first time on this hand."
+  },
+  "esya/yadigar/yadigar-ranger-imza_ciftci.webp": {
+   "ad": "Cuggul Staff",
+   "metin": "A warden's staff with mushrooms growing on it. When it touches the earth, the far end of the web hears it too."
+  },
+  "esya/yadigar/yadigar-ranger-imza_dalgic.webp": {
+   "ad": "Diver's Helmet",
+   "metin": "A heavy metal diving helmet with a round glass. The salt of deep water is still on the inside of the glass."
+  },
+  "esya/yadigar/yadigar-rogue-thief.webp": {
+   "ad": "Lockpick Set",
+   "metin": "A roll-up case full of well-oiled lockpicks. The one missing tool broke off inside a door and stayed there."
+  },
+  "esya/yadigar/yadigar-rogue-illuzyonist.webp": {
+   "ad": "Deck of Cards",
+   "metin": "A deck of cards, its edges lightly marked. The card drawn is always the one after the card you thought of."
+  },
+  "esya/yadigar/yadigar-rogue-kamufle.webp": {
+   "ad": "Paint Box",
+   "metin": "A small box full of paints for faces and cloth. This box was the last to see its owner's real face."
+  },
+  "esya/yadigar/yadigar-rogue-taktisyen.webp": {
+   "ad": "Crow-Headed Cane",
+   "metin": "A cane with a crow's skull for a head. Where it wanders over the map is where the plan is made."
+  },
+  "esya/yadigar/yadigar-rogue-psisik-hancerler-kirpi.webp": {
+   "ad": "Crystal Dagger",
+   "metin": "A dagger with a clear crystal at the end of its hilt. The crystal seems to refract not light but the thoughts of whoever looks."
+  },
+  "esya/yadigar/yadigar-rogue-dedektif.webp": {
+   "ad": "Detective's Magnifying Glass",
+   "metin": "A magnifying glass with a worn handle. At the scene it is held not where everyone looks but where no one does."
+  },
+  "esya/yadigar/yadigar-rogue-suikastci.webp": {
+   "ad": "Wrist Blade",
+   "metin": "A slim blade mechanism hidden beneath the sleeve. If you heard it, the work was already done."
+  },
+  "esya/yadigar/yadigar-rogue-kasif.webp": {
+   "ad": "Hooked Rope",
+   "metin": "A long rope with an iron hook at its end. It is the only trace left by the one who went ahead."
+  },
+  "esya/yadigar/yadigar-rogue-silahsor.webp": {
+   "ad": "Dueling Glove",
+   "metin": "An elegant glove of thin leather. Each time it was thrown down, it came back to its owner."
+  },
+  "esya/yadigar/yadigar-rogue-imza_infazci.webp": {
+   "ad": "Executioner's Mask",
+   "metin": "A dark executioner's mask that covers the whole face. The one who passes the sentence and the one who carries it out stand behind the same silence."
+  },
+  "esya/yadigar/yadigar-sorcerer-draconic-sorcery.webp": {
+   "ad": "Scaled Goblet",
+   "metin": "A goblet covered in dragon scales. The bloodline's first drink is said to have been taken from it."
+  },
+  "esya/yadigar/yadigar-sorcerer-ceren-urperten.webp": {
+   "ad": "White Anklet",
+   "metin": "A finely cracked anklet wound with white feathers. The gazelle herd shivers at the footstep of whoever wears it."
+  },
+  "esya/yadigar/yadigar-sorcerer-ilahi-kan.webp": {
+   "ad": "Sunlit Ring",
+   "metin": "A ring of ivory with a raised sun. It is the mark of lineage of those who carry a holy spark in their veins."
+  },
+  "esya/yadigar/yadigar-sorcerer-lanetli.webp": {
+   "ad": "Iron Ring",
+   "metin": "An iron ring with a broken chain still at its end, its cold never fading. Wherever it is left, its shadow stays beside its owner."
+  },
+  "esya/yadigar/yadigar-sorcerer-otonom-evren.webp": {
+   "ad": "Clockwork Orb",
+   "metin": "A metal orb whose gears turn by themselves. It is said to be a part of the universe's clock."
+  },
+  "esya/yadigar/yadigar-sorcerer-paratoner.webp": {
+   "ad": "Storm Crystal",
+   "metin": "An ice-colored crystal with lightning flashing inside. Clouds linger over it a little longer."
+  },
+  "esya/yadigar/yadigar-sorcerer-alevbaz.webp": {
+   "ad": "Flame Crystal",
+   "metin": "A cluster of ember-red crystals. When its owner grows angry, its color turns from ember to white."
+  },
+  "esya/yadigar/yadigar-sorcerer-titan-kani.webp": {
+   "ad": "Titan's Hammer",
+   "metin": "A heavy hammer said to come from a titan's forge. Where it is set down, the earth trembles faintly."
+  },
+  "esya/yadigar/yadigar-sorcerer-imza_dunganga.webp": {
+   "ad": "Black Braided Anklet",
+   "metin": "An anklet braided from black thread. It follows the gentle swing of the foot while a lullaby is sung."
+  },
+  "esya/yadigar/yadigar-sorcerer-imza_dunganga-2.webp": {
+   "ad": "Wicker Basket",
+   "metin": "A wicker basket with its lid ajar and darkness inside. Lullabies always fall silent as its lid opens."
+  },
+  "esya/yadigar/yadigar-warlock-fiend-patron.webp": {
+   "ad": "Sealed Contract",
+   "metin": "A contract sealed with red wax. It is signed once; the fine print is read afterward."
+  },
+  "esya/yadigar/yadigar-warlock-kargisci.webp": {
+   "ad": "Chained Black Ledger",
+   "metin": "A black ledger bound in chains, with its quill. The names written in it are never erased, only struck through."
+  },
+  "esya/yadigar/yadigar-warlock-cin.webp": {
+   "ad": "Oil Lamp",
+   "metin": "An old oil lamp polished bright by rubbing. Whose master the one inside is remains a matter of debate."
+  },
+  "esya/yadigar/yadigar-warlock-ruhsar.webp": {
+   "ad": "Soul Lantern",
+   "metin": "A lantern burning pale in the mist. Not all who come to its light are living."
+  },
+  "esya/yadigar/yadigar-warlock-kraken.webp": {
+   "ad": "Tentacled Ship Model",
+   "metin": "A model ship, its hull wrapped in tentacles. The ship's name has been scraped off and only a depth written in its place."
+  },
+  "esya/yadigar/yadigar-warlock-muhterem.webp": {
+   "ad": "Black Branch Staff",
+   "metin": "A staff made of a black branch unlike that of any tree. After a long look, its knots seem to have moved."
+  },
+  "esya/yadigar/yadigar-warlock-melek.webp": {
+   "ad": "Black-and-Crimson Quill",
+   "metin": "A quill made from an angel's feather whose black fades to crimson. Names written with it appear in two books at once."
+  },
+  "esya/yadigar/yadigar-warlock-gulyabani.webp": {
+   "ad": "Hairy Ring",
+   "metin": "An uncanny ring wrapped in coarse hair. It is said to grow warm on its owner's arm at night."
+  },
+  "esya/yadigar/yadigar-warlock-paradoks.webp": {
+   "ad": "Brass Pocket Watch",
+   "metin": "A pocket watch with a brass cover. Its hour hand runs forward and its minute hand backward; still it always shows the right time."
+  },
+  "esya/yadigar/yadigar-warlock-paradoks-2.webp": {
+   "ad": "Paradox Staff",
+   "metin": "A staff joined from pieces of different moments in time. The same scratch is there one day and has not happened yet the next."
+  },
+  "esya/yadigar/yadigar-warlock-paradoks-3.webp": {
+   "ad": "Paradox Wand",
+   "metin": "A slim wand with a strange light at its tip. Asked when it was made, people give two different dates."
+  },
+  "esya/yadigar/yadigar-warlock-hortlak.webp": {
+   "ad": "Grave-Soil Ring",
+   "metin": "A rough ring of stone and clay, wrapped in roots. The soil on it is from its owner's own grave."
+  },
+  "esya/yadigar/yadigar-warlock-imza_astrolog.webp": {
+   "ad": "Crystal Ball",
+   "metin": "A crystal ball with a dark sky turning inside. It does not show fate; it shows which star to ask."
+  },
+  "esya/yadigar/yadigar-wizard-evoker.webp": {
+   "ad": "Burnt Scroll",
+   "metin": "A scroll whose edges still smolder. The spell on it burned the scribe's desk too on the day it was written."
+  },
+  "esya/yadigar/asa-wizard-evoker.webp": {
+   "ad": "Staff of Torment"
+  },
+  "esya/yadigar/yadigar-wizard-siginak-ogretisi.webp": {
+   "ad": "Stone Wall Scroll",
+   "metin": "A scroll framed by a stone wall pattern. The first sentence of the doctrine is this: first a roof, then a book."
+  },
+  "esya/yadigar/asa-wizard-siginak-ogretisi.webp": {
+   "ad": "Staff of Shelter"
+  },
+  "esya/yadigar/yadigar-wizard-kehanet-ogretisi.webp": {
+   "ad": "Star Circle Scroll",
+   "metin": "A scroll full of green star circles. Each line read tells of the reader's next day."
+  },
+  "esya/yadigar/asa-wizard-kehanet-ogretisi.webp": {
+   "ad": "Staff of Prophecy"
+  },
+  "esya/yadigar/yadigar-wizard-diriltme-ogretisi.webp": {
+   "ad": "Black Bone Scroll",
+   "metin": "A black scroll wound on rods of bone. The hand that wrote its last line is a hundred years younger than the one that wrote its first."
+  },
+  "esya/yadigar/asa-wizard-diriltme-ogretisi.webp": {
+   "ad": "Staff of Resurrection"
+  },
+  "esya/yadigar/yadigar-wizard-tezahur-ogretisi.webp": {
+   "ad": "Violet Spiral Scroll",
+   "metin": "A scroll with a violet spiral turning on it. Here the line between what is drawn and what exists grows thin."
+  },
+  "esya/yadigar/asa-wizard-tezahur-ogretisi.webp": {
+   "ad": "Staff of Manifestation"
+  },
+  "esya/yadigar/yadigar-wizard-aldatma-ogretisi.webp": {
+   "ad": "Pink Scroll",
+   "metin": "An innocent-looking scroll of sweet pink. Everyone who reads it takes what is written for their own idea."
+  },
+  "esya/yadigar/asa-wizard-aldatma-ogretisi.webp": {
+   "ad": "Staff of Deception"
+  },
+  "esya/yadigar/yadigar-wizard-serap-ogretisi.webp": {
+   "ad": "Sand Scroll",
+   "metin": "A scroll with sand drifting over its surface. From afar it looks like the map of an oasis."
+  },
+  "esya/yadigar/asa-wizard-serap-ogretisi.webp": {
+   "ad": "Staff of Mirage"
+  },
+  "esya/yadigar/yadigar-wizard-simya-ogretisi.webp": {
+   "ad": "Crimson Alchemy Scroll",
+   "metin": "A scroll full of crimson geometric drawings. The missing step on the road between lead and gold is here."
+  },
+  "esya/yadigar/asa-wizard-simya-ogretisi.webp": {
+   "ad": "Staff of Alchemy"
+  },
+  "esya/yadigar/yadigar-wizard-kilic-sarkisi-ogretisi.webp": {
+   "ad": "Ice-Blue Scroll",
+   "metin": "An ice-blue scroll adorned with sharp lines. Read correctly, it rings like steel."
+  },
+  "esya/yadigar/yadigar-wizard-kilic-sarkisi-ogretisi-2.webp": {
+   "ad": "Keen Melody Sword",
+   "metin": "A graceful sword that leaves a thin melody when swung. The music of the doctrine is in the scroll, its words are in the steel."
+  },
+  "esya/yadigar/asa-wizard-kilic-sarkisi-ogretisi.webp": {
+   "ad": "Staff of Keen Melody"
+  },
+  "esya/yadigar/yadigar-wizard-uzay-bukme-ogretisi.webp": {
+   "ad": "Gridded Scroll",
+   "metin": "A gridded scroll whose lines bend toward the middle. A drop of ink placed at its center does not run to the edge."
+  },
+  "esya/yadigar/asa-wizard-uzay-bukme-ogretisi.webp": {
+   "ad": "Staff of Space Bending"
+  },
+  "esya/yadigar/yadigar-wizard-harp-ogretisi.webp": {
+   "ad": "Steel Scroll",
+   "metin": "A steel-colored scroll, stiff as a plate. In councils of war it is the first thing laid on the table."
+  },
+  "esya/yadigar/asa-wizard-harp-ogretisi.webp": {
+   "ad": "Staff of War"
+  },
+  "esya/yadigar/yadigar-wizard-hattat-ogretisi.webp": {
+   "ad": "Calligraphy Scroll",
+   "metin": "A calligraphy scroll adorned with fine ornament. Calligraphers say a letter breathes when it is written right."
+  },
+  "esya/yadigar/asa-wizard-hattat-ogretisi.webp": {
+   "ad": "Calligrapher's Staff"
+  },
+  "esya/yadigar/yadigar-wizard-zamanalti-ogretisi.webp": {
+   "ad": "Water-Ring Scroll",
+   "metin": "A scroll with rings of water spreading on it. The rings move from the outside in, that is, in reverse."
+  },
+  "esya/yadigar/asa-wizard-zamanalti-ogretisi.webp": {
+   "ad": "Staff of Undertime"
+  },
+  "esya/yadigar/yadigar-wizard-anka-ogretisi.webp": {
+   "ad": "Flaming Scroll",
+   "metin": "A scroll on which feathers of flame unfold. Each time it is reborn from its ashes with one line more."
+  },
+  "esya/yadigar/asa-wizard-anka-ogretisi.webp": {
+   "ad": "Phoenix Staff"
+  },
+  "esya/yadigar/yadigar-wizard-imza_harita.webp": {
+   "ad": "Map Scroll",
+   "metin": "A map whose lines do not stay in place. The mapmaker does not follow the land; the land follows the map."
+  },
+  "esya/yadigar/asa-wizard-imza_harita.webp": {
+   "ad": "Staff of the Map"
+  }
+ }
+}

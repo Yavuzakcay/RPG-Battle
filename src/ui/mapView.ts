@@ -36,6 +36,7 @@ import { ftToHex, hexToFt } from '../rules/hexScale';
 import { GM_CONTEXT, contextFor } from './session';
 import { hexText } from './log';
 import { getLang, t } from '../i18n';
+import { motorText } from './motorText';
 import { SURFACES, surfacesAt } from '../battle/surfaces';
 import { CONVEYOR_CHAR, conveyorFlow, flowAngle } from '../battle/conveyor';
 import { uzak166 } from '../battle/mesafe166';
@@ -178,7 +179,7 @@ function previewText(state: BattleState, actor: Combatant, target: Combatant, re
     if (ha > ht) parts.push(V.highGround);
     if (ha < ht) parts.push(V.lowGround);
   }
-  for (const s of r.sources) parts.push(`${s.reason} (${s.effect === 'advantage' ? V.adv : V.dis})`);
+  for (const s of r.sources) parts.push(`${motorText(s.reason)} (${s.effect === 'advantage' ? V.adv : V.dis})`);
   return { ok: true, text: parts.join(' · ') };
 }
 
@@ -199,9 +200,9 @@ export function attackChoices(state: BattleState, actorId: string, targetId: str
   };
   const hostile = sameSide ? 'ally' as const : undefined;
   actor.weaponOptions.forEach((o, i) =>
-    add(`w${i}`, o.label, optionReach(o), { type: 'attack', actorId, targetId, option: o }, hostile));
+    add(`w${i}`, motorText(o.label), optionReach(o), { type: 'attack', actorId, targetId, option: o }, hostile));
   // Görev TE99 (99+): kalkanla kullanılamayan iki elli silah kapalı, nedeniyle.
-  (actor.shieldBlocked ?? []).forEach((o, i) => out.push({ id: `wb${i}`, label: o.label, command: null, detail: t().view.shieldTwoHanded }));
+  (actor.shieldBlocked ?? []).forEach((o, i) => out.push({ id: `wb${i}`, label: motorText(o.label), command: null, detail: t().view.shieldTwoHanded }));
   actor.attacks.forEach((a, i) => {
     // Haritalı savaşta alanlı saldırı (nefes, koni, çizgi) hedefle değil "Nefes / alan" menüsünden, önizlemeyle (Görev R4).
     if (state.map && a.area) return;

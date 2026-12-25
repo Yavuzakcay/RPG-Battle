@@ -17,6 +17,7 @@ import { aktifMi } from '../rules/kadro';
 import type { BattleState } from '../battle';
 import type { Session } from '../ui/session';
 import { getLang, t } from '../i18n';
+import { motorText } from '../ui/motorText';
 import { seferById, seferOfRoute, seferRoutes } from '../journey/sefer';
 import { RewardScene, SeferMap } from './SeferMap';
 
@@ -63,7 +64,7 @@ export function JourneyScreen(props: {
   const head = (
     <header><h1>{J.title}</h1><button className="ghost" onClick={props.onBack}>{t().common.home}</button></header>
   );
-  if (!state) return <div className="menu-screen"><main className="app journey">{head}<StartForm characters={props.characters.filter(aktifMi)} onStart={run} error={error} {...(props.preset ? { preset: props.preset } : {})} /></main></div>;
+  if (!state) return <div className="menu-screen"><main className="app journey">{head}<StartForm characters={props.characters.filter(aktifMi)} onStart={run} error={error && motorText(error)} {...(props.preset ? { preset: props.preset } : {})} /></main></div>;
   const stop = currentStop(state);
   const seferId = seferOfRoute(state.route);
   const sefer = seferId ? seferById(seferId) : undefined;
@@ -140,7 +141,7 @@ export function JourneyScreen(props: {
             )}
           </section>
         )}
-        {error && <p className="error">{error}</p>}
+        {error && <p className="error">{motorText(error)}</p>}
         <p>
           {confirm
             ? <button type="button" className="danger" onClick={() => { clearJourney(); setEvents([]); setState(null); setConfirm(false); }}>{J.eraseConfirm}</button>

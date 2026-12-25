@@ -6,7 +6,7 @@
  */
 import { useMemo } from 'react';
 import { getLang, t } from '../../i18n';
-import { completeReason, defenseReason } from '../reasons';
+import { completeReason, defenseReason, motorText } from '../reasons';
 import { hexText } from '../log';
 import type { BattleState, Command, CommandContext } from '../../battle/types';
 import type { DiscoveryStore, PreviewSettings } from '../../app/discovery';
@@ -35,8 +35,8 @@ export default function PreviewCard(props: { state: BattleState; cmd: Command | 
           {l.killP > 0.01 && !hpModeFor(props.state.combatants[l.id]) && <span>{P.kill(pct(l.killP))}</span>}
           {l.movedTo && <span>{P.moved(hexText(l.movedTo))}</span>}
           {l.teleportedTo && <span>{P.teleport(hexText(l.teleportedTo))}</span>}
-          {full && l.conditions.length > 0 && <small>{P.conditions}: {l.conditions.join(', ')}</small>}
-          {full && l.reasons.length > 0 && <small>{l.reasons.join(' · ')}</small>}
+          {full && l.conditions.length > 0 && <small>{P.conditions}: {l.conditions.map(motorText).join(', ')}</small>}
+          {full && l.reasons.length > 0 && <small>{l.reasons.map(motorText).join(' · ')}</small>}
           {l.defense?.map((d) => <em key={d.key} className="pv-defense">{defenseReason(d.key, getLang() === 'en' ? 'en' : 'tr', d.vars)}</em>)}
           {l.ally && !l.self && l.damage.max > 0 && <em className="warn">{P.friendly(l.name, Math.round(l.damage.avg))}</em>}
         </div>
@@ -51,7 +51,7 @@ export default function PreviewCard(props: { state: BattleState; cmd: Command | 
       {mp.help?.map((h, i) => <small key={`help-${i}`} className="pv-help">{h.kind === 'adv' ? P.helpAdv : P.helpGive(h.skill, name(h.targetId))}</small>)}
       {mp.selfDamage > 0.5 && <em className="warn">{P.self(Math.round(mp.selfDamage))}</em>}
       {mp.opportunity.map((o, i) => <em key={i} className="warn">{P.oa(name(o.attackerId), o.at ? hexText(o.at) : '', Math.round(o.damage))}</em>)}
-      {mp.reactions.length > 0 && <small>{P.reactions}: {mp.reactions.join(', ')}</small>}
+      {mp.reactions.length > 0 && <small>{P.reactions}: {mp.reactions.map(motorText).join(', ')}</small>}
       {mp.mystery && <span className="pv-mystery" title={P.mystery}>?</span>}
       {mp.lines.length === 0 && !mp.mystery && !mp.help?.length && <small>{P.none}</small>}
     </div>
