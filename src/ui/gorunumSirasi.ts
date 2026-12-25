@@ -233,8 +233,7 @@ export function sonrakiAn(k: Kuyruk, an: number): number | null {
 
 /**
  * Çizilecek durum (`durum`), bu paketin zamanı, ilk sonuca kalan süre (`ilkSonuca`, yalnız etkide çağrılır) ve `oneCek`: her arttığında
- * bekleyen sayı, işaret ve efektler hemen başlar. Oyuncunun
- * dokunuşu (ya da tuşu) sırayı boşaltır; dokunmadan gelen paket boşaltmaz, sıraya girer.
+ * bekleyen sayı, işaret ve efektler hemen başlar. Oyuncunun dokunuşu (ya da tuşu) sırayı boşaltır; dokunmadan gelen paket sıraya girer.
  */
 export function useGorunumSirasi(o: Akis & GorunumAyari & { donusen: { has(id: string): boolean } }): { durum: BattleState; zaman: PaketZamani; ilkSonuca: () => number; oneCek: number } {
   const { state, events } = o;
