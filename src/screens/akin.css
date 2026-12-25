@@ -19,6 +19,7 @@
 .akin-uye small, .akin-kart small, .akin-odul small { color: var(--mute); }
 /* Malek Koşusu: biyomların altında ayrı kart ve teklif sahnesi. */
 .akin .akin-biyom.malek { grid-column: 1 / -1; height: 104px; margin-top: 6px; }
+.akin-biyom.malek img { object-position: 72% 0; }
 .akin-biyom.malek > span > span { display: grid; }
 .akin-biyom.malek em { font-style: normal; font-size: 13px; color: #ffb27a; }
 .akin-teklif { display: grid; gap: 10px; }
