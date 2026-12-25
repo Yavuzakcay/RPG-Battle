@@ -346,6 +346,34 @@ describe('"saldırına ekle" diyen güçler büyü saldırısında da', () => {
   });
 });
 
+describe('tepkiyle dezavantaj (KUCUK-MOTOR 1) eşyanın kaynaklarından sonra sorulur', () => {
+  type Ilkel = Record<string, unknown>;
+  const paket = (key: string, ad: string, ilkel: Ilkel) => ({ key, ad, ilkeller: [ilkel] });
+  const KALKAN = paket('muhterem/psisik-kalkan', 'Psişik Kalkan', { tur: 'tepki', olay: 'hedefAlindi', etki: 'dezavantaj', kim: 'kendi' });
+  const dene = (vuran: Ilkel | null, savunan: Ilkel | null, ne: (r: Sahne) => Sonuc) => {
+    const r = sahne([], V, { cls: 'sorcerer', sheet: { weapons: [{ name: 'Shortbow' }] } }, { place: { B: o(9, 3), D: o(12, 6) } });
+    const ekle = (id: string, f: unknown[]) => r.yama(id, { paket: { ...r.c(id).paket, ozellikler: [...(r.c(id).paket?.ozellikler ?? []), ...f] } as unknown as Combatant['paket'] });
+    r.yama('A', { ...buyucu(['Guiding Bolt']) });
+    if (vuran) ekle('A', [paket('esya:deneme/o0', 'Deneme', { tur: 'saldiriEtkisi', saldiri: 'hepsi', ...vuran })]);
+    ekle('B', [KALKAN, ...(savunan ? [paket('esya:deneme/o0', 'Deneme', savunan)] : [])]);
+    const s = ne(r);
+    expect(s.hata).toBeUndefined();
+    return { kip: (isabet(s)[0] as { mode?: string } | undefined)?.mode, tepki: olay(s, 'reaction_used').filter((e) => e.actorId === 'B').length };
+  };
+  const buyu = (r: Sahne) => r.yap({ type: 'cast_spell', actorId: 'A', spellName: 'Guiding Bolt', targetId: 'B' } as Command, zar());
+  const ok = (r: Sahne) => vur(r, 'shortbow');
+  it.each([['büyü', buyu], ['silah', ok]] as const)('%s: zaten dezavantajlı saldırıda tepki boşa gitmez; avantajlıda sorulur', (_ad, ne) => {
+    expect(dene(null, null, ne)).toEqual({ kip: 'disadvantage', tepki: 1 });
+    expect(dene({ etki: 'dezavantaj' }, null, ne)).toEqual({ kip: 'disadvantage', tepki: 0 });
+    expect(dene({ etki: 'avantaj' }, null, ne)).toEqual({ kip: 'normal', tepki: 1 });
+  });
+  it('savunanın eşyası (Saptıran Şövalye Kalkanı: menzilli silah saldırıları dezavantajlı) varken de sorulmaz', () => {
+    const kalkan = { tur: 'saldiriEtkisi', etki: 'dezavantaj', saldiri: 'menzilli', yon: 'bana' };
+    expect(dene(null, kalkan, ok)).toEqual({ kip: 'disadvantage', tepki: 0 });
+    expect(dene(null, kalkan, buyu)).toEqual({ kip: 'disadvantage', tepki: 1 });
+  });
+});
+
 describe('birikme ve fırlatma', () => {
   it.each([['whispering-promise-ring', 'Bless'], ['oil-of-hexing', 'Bane']])('%s: %s ile üst üste binmez', (id, b) => {
     const zarlar = (surum: number): number => {
