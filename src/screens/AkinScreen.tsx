@@ -23,6 +23,7 @@ import { sheetAvatar } from '../battle/avatar';
 import { items, type Item } from '../data';
 import akin from '../../data/akin.json';
 import { getLang, t } from '../i18n';
+import { motorText } from '../ui/motorText';
 import { getMap } from '../map/maps';
 import type { SavedCharacter } from '../rules/builder';
 import { fullStatus } from '../rules/characterRest';
@@ -100,7 +101,7 @@ export function AkinScreen(props: {
         ) : (
           <Ara kayit={kayit} run={run} onFight={savasa} onAbandon={sifirla} />
         )}
-        {error && <p className="error" role="alert">{error}</p>}
+        {error && <p className="error" role="alert">{motorText(error)}</p>}
       </main>
     </div>
   );

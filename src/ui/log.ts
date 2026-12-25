@@ -1,6 +1,7 @@
 /** Olayları insanın okuyacağı satırlara çevirir (geçerli dilde; metinler src/i18n/strings.ts `log`). */
+import './veriAdlari';
 import { canavarKimligi } from '../battle/shapeMonsterCore';
-import { defenseReason, reasonText } from './reasons';
+
 import { sakatlikAd, sakatlikBilgi } from '../battle/sakatlik';
 import { featureName, groupName, heldItemName } from './heldItemName';
 import { leafGoals } from '../battle/goals';
@@ -8,7 +9,7 @@ import { goalText } from './goalText';
 import { riderOf } from '../battle/riders';
 import { riderHandled } from '../battle/ridersA2';
 import { civilianLook } from '../battle/civilianLooks';
-import type { BattleEvent, BattleState, DamageEffect } from '../battle';
+import type { BattleEvent, BattleState, Combatant, DamageEffect } from '../battle';
 import type { Offset } from '../rules/hex';
 import { hexToFt } from '../rules/hexScale';
 import { skillLabel } from '../rules/skills';
@@ -20,8 +21,9 @@ import { spells } from '../data';
 import hazirla from '../../data/hazirla.json';
 import { SECENEK_ADI } from '../battle/girdapSurum';
 import { hpModeFor, hpPhrase } from './hpVisibility';
+import { adlariKoru, defenseReason, gorunenAd, motorText, reasonText, saveWhyParts } from './reasons';
 import terrainTable from '../../data/arazi-buyu-etkileri.json';
-import { saveWhyParts } from './reasons';
+
 import { homeSide } from '../battle/allegiance';
 import { ozgurUyesizBitti } from '../battle/common';
 import { TARAF_KILIDI_LABEL } from '../battle/tarafKilidiSurum';
@@ -97,6 +99,9 @@ function damagePart(rolls: number[], raw: number, applied: number, type: string,
   return L.damage(rolls.length > 1 ? `${rolls.join('+')} = ` : '', raw, note ? ` (${L.note[note] ?? note})` : '', applied, type).trim();
 }
 
+/** Nesne kimliği → türü (haritanın adlı nesnesi, ör. iç kapı, durumdaki kaydından; yoksa kimlik önekinden). */
+const nesneTuru = (state: BattleState, id: string): string => state.map?.objects?.find((o) => o.id === id)?.kind ?? id.split(':')[0] ?? '';
+
 /** Canavar saldırısının uygulanamayan ek etkisi (uygulananlar zaten yazıldı; attack-riders.json). */
 function riderPart(state: BattleState, actorId: string, label: string, rider: string | undefined): string | null {
   if (!rider) return null;
@@ -116,10 +121,25 @@ export function readyTriggerName(id: string): string {
   return d ? d.ad[getLang() === 'en' ? 'en' : 'tr'] : id;
 }
 
-export function describeEvent(event: BattleEvent, state: BattleState): string {
+/** KUCUK-ARTIK-2: olayın ekrana çıkan metin alanları (motor Türkçe yazar; olay, kayıt ve replay değişmez). */
+const METIN_ALANI = new Set(['label', 'name', 'text', 'note', 'reason', 'reasons', 'autoMiss', 'what', 'labels']);
+const IC_ALAN = new Set(['effects', 'effect', 'extra', 'bonusDice', 'reacted', 'stats', 'zone', 'object', 'timer', 'save', 'triggers']);
+function cevrilenOlay<T>(o: T, metin: (x: string) => string): T {
+  if (Array.isArray(o)) return o.map((x) => (typeof x === 'string' ? metin(x) : cevrilenOlay(x, metin))) as T;
+  if (!o || typeof o !== 'object') return o;
+  return Object.fromEntries(Object.entries(o).map(([k, v]) => [k, METIN_ALANI.has(k) ? (typeof v === 'string' ? metin(v) : cevrilenOlay(v, metin)) : IC_ALAN.has(k) ? cevrilenOlay(v, metin) : v])) as T;
+}
+
+export function describeEvent(olay: BattleEvent, state: BattleState): string {
   const L = t().log;
+  let event = olay;
+  if (getLang() === 'en') {
+    adlariKoru(state.combatants);
+    event = cevrilenOlay(olay, (x) => { const z = zeminMetni(state, x); return z === x ? motorText(x) : z; });
+  }
   // Görev K13B: Game Master'ın yerleştirdiği yüzey/nesne kaynağı `gm`.
-  const n = (id: string) => state.combatants[id]?.name ?? (id === 'gm' ? 'Game Master' : id);
+  const ad = (c: Combatant | undefined) => (c ? gorunenAd(c) : undefined);
+  const n = (id: string) => ad(state.combatants[id]) ?? (id === 'gm' ? 'Game Master' : id);
   const mode = (m: string) => L.mode[m] ?? '';
   // Görev OD1B: gizli düşman HP'si (oda ayarı): hasar/iyileşme sayısı yerine kısa ifade. `hpAfter` yoksa şimdiki can.
   const hid = (id: string) => hpModeFor(state.combatants[id]);
@@ -163,7 +183,7 @@ export function describeEvent(event: BattleEvent, state: BattleState): string {
       const shown = why ? (why.kind === 'adv' ? 'advantage' : why.kind === 'dis' ? 'disadvantage' : 'normal') : event.mode;
       parts.push(event.natural === null ? L.saveAuto(ab)
         : L.saveRoll(ab, event.d20.join(' / '), mode(shown), event.total ?? 0, event.cover ?? 0, event.dc, event.success));
-      if (why && event.natural !== null) parts.push(L.saveWhy(why.kind, why.names, ab));
+      if (why && event.natural !== null) parts.push(L.saveWhy(why.kind, motorText(why.names), ab));
       if (event.rawDamage > 0) parts.push(hid(event.targetId) ? phrase(event.targetId, event.targetHpAfter) : damagePart(event.damageRolls, event.rawDamage, event.secondary ? event.appliedDamage - event.secondary.applied : event.appliedDamage, event.damageType, event.damageNote));
       // Kuyruk 19: ikinci hasar türü (Ice Storm, Flame Strike).
       if (event.secondary && event.secondary.raw > 0 && !hid(event.targetId)) parts.push(damagePart(event.secondary.rolls, event.secondary.raw, event.secondary.applied, event.secondary.type, event.secondary.note));
@@ -479,7 +499,7 @@ export function describeEvent(event: BattleEvent, state: BattleState): string {
     case 'object_removed':
       return '';
     case 'object_damaged':
-      return L.objectDamaged(event.label, event.objectId.split(':')[0] ?? '', event.roll ? `${event.roll.d20}+ = ${event.roll.total} / AC ${event.roll.ac}${event.roll.hit ? '' : ' (ıska)'}` : '', event.damage, event.damageType, event.hpAfter);
+      return L.objectDamaged(event.label, nesneTuru(state, event.objectId), event.roll ? `${event.roll.d20}+ = ${event.roll.total} / AC ${event.roll.ac}${event.roll.hit ? '' : ` (${L.verdict.miss})`}` : '', event.damage, event.damageType, event.hpAfter);
     case 'object_destroyed':
       return L.objectDestroyed(event.label);
     case 'object_changed':

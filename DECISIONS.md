@@ -2,6 +2,15 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## KUCUK-ARTIK-2: İngilizce arayüzde Türkçe kalan metinler (2026-12-25; kural, kayıt ve oda protokolü sürümü değişmedi)
+
+- **Kapsam (kullanıcı):** motorun ret ve gerekçe metinleri, ekrana çıkan öbür motor metinleri, 34 zemin adı, 143 yadigâr metni, harita adını Türkçe yazan 6 yer. Dungeondex prospektüsü sonraya kaldı (kullanıcı).
+- **Motor aynı:** metni Türkçe üretir, kayıt ve replay değişmez; çeviri arayüzde, var olan neden tablosunun genişletilmişiyle (`data/neden-metinleri-en.json`).
+- **Tembel:** tablo yalnız İngilizce parçada. Verisi zaten iki dilli adlar kopyalanmadı, kendi kayıtlarından okunur.
+- **Kilit:** `src/ui/motorMetin.test.ts`; yeni motor metni çevirisiz eklenirse kırmızı.
+- **Ölçümün gösterdiği ek yerler:** ortam nedenleri, büyü notları, imza alt sınıf eylem adları ve oda/Akın kurulum uyarıları da çevrildi. Serüven'in ret metinleri (yaklaşık 110; menüde gizli) Türkçe kaldı.
+- **Adlar:** kahraman adı ve kâğıt boss adı çevrilmez.
+
 ## KADIN-JETON ve ALT-SINIF-METIN-DENETIM (2026-12-25; yalnız görünüm ve rapor, kural ve kayıt sürümü aynı)
 
 - **Kadın jetonu (kullanıcı):** kadın karakterin savaş jetonu boyca ve ence ×0,9; ayak çizgisi yerinde, kanat, hale ve gölge birlikte küçülür. Büyüme ve Korku Kılığı çarpanı bunun üstüne biner. Sayı `data/token-sizes.json` `kadin`.
