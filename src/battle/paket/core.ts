@@ -47,7 +47,7 @@ const castMod = (c: Combatant) => c.spellMod || Math.max(mod(c, 'int'), mod(c, '
 /** Görev MC4: paket alt sınıfının sınıfının seviyesi (çoklu sınıfta `classLevels`; tek sınıfta karakter seviyesi). */
 export const paketLevel = (c: Pick<Combatant, 'level' | 'classLevels' | 'paket'>): number => levelIn(c, c.paket?.altSinif);
 /** Seviye tablosundan değer (`{ "3": x, "11": y }`: seviyeye göre en yüksek eşik). */
-function byLevel(v: unknown, level: number): unknown {
+export function byLevel(v: unknown, level: number): unknown {
   if (typeof v !== 'object' || v === null || Array.isArray(v)) return v;
   return Object.entries(v as Record<string, unknown>).filter(([l]) => level >= Number(l)).sort((a, b) => Number(b[0]) - Number(a[0]))[0]?.[1];
 }
@@ -136,6 +136,12 @@ export function featWeaponOk(state: BattleState, feat: Pick<PaketOzellik, 'silah
   return feat.silah !== null && weaponId === feat.silah;
 }
 
+const LANETLER = new Set(['spells:bestow-curse']);
+/** KUCUK-MOTOR 2 (199): bu yaratığı `a` lanetledi: paket işareti `kargis` (Sonsuz Lanet), süren Hex ya da Bestow Curse. */
+export function lanetledim(a: Combatant, t: Combatant): boolean {
+  return !!t.effects?.some((e) => e.id === markId(a.id, 'kargis') || (e.sourceId === a.id && LANETLER.has(e.id)))
+    || (a.concentration?.targetId === t.id && a.concentration.spell === 'Hex');
+}
 /** Koşullar (hepsi). `target`: isabet/hedef; `adv`: saldırı avantajlıydı. */
 export function kosulOk(state: BattleState, actor: Combatant, p: Ilkel, target?: Combatant, adv = false, /** GECE-KATALOG-KALAN (110): isabet kritik. */ crit = false): boolean {
   for (const k of (p.kosul as string[] | undefined) ?? []) {
@@ -178,6 +184,8 @@ export function kosulOk(state: BattleState, actor: Combatant, p: Ilkel, target?:
     // P9: bu tur Flurry of Blows (kalan vuruş tanımlı), savaşın ilk turu.
     if (k === 'flurryVurusu' && actor.economy.flurryLeft === undefined) return false;
     if (k === 'ilkTur' && state.round !== 1) return false;
+    // KUCUK-MOTOR 2 (199 verisi): hedefi sen lanetledin.
+    if (k === 'lanetledim' && !(target && lanetledim(actor, target))) return false;
     // P11: zar yarışını kazandığın hedef (`zarYarisi`).
     if (k === 'zarYarisi' && !target?.effects?.some((e) => e.id === `pk-yaris:${actor.id}`)) return false;
   }
@@ -369,11 +377,13 @@ export function auraSpec(p: Ilkel, c: Combatant, i: number, s: HexScaleSrc): Rec
               : etki === 'olumKurtulmaAvantaji' ? { kind: 'deathSaveAdv' }
                 : etki === 'olumKurtulmaDezavantaji' ? { kind: 'deathSaveDis' }
                   : etki === 'direnc' ? { kind: 'resist', types: [...((p.turler as string[] | undefined) ?? []), ...(p.hasarKaynagi === 'buyu' ? ['buyu'] : [])] }
+                    : etki === 'hizSifir' ? { kind: 'speedZero' }
                     : etki === 'kurtulmaDezavantaji' ? { kind: 'saveDis', ...(Array.isArray(p.durumlar) && p.durumlar.length ? { conditions: p.durumlar } : {}) } : { kind: 'moral', amount: n() };
   const save = p.save as Record<string, unknown> | undefined;
   return { id: `pk-aura:${c.id}:${i}`, name: (p.ad as string | undefined) ?? 'Aura', radius: Math.max(0, Math.floor(ftToHex(flatNum(p.yaricapFt, c), s))), filter, trigger, effect,
     ...(save ? { save: { ability: save.yetenek, dc: dcOf(save, c) } } : {}), ...(p.cesaret !== undefined ? { cesaret: p.cesaret } : {}),
     ...(typeof p.hedefDurum === 'string' ? { requires: p.hedefDurum } : {}),
+    ...(p.korkan === true ? { korkan: true } : {}),
     // YAKINDA-SIFIR (136 verisi): yalnız bu yaratık türleri.
     ...(Array.isArray(p.yaratikTurleri) ? { requiresType: p.yaratikTurleri } : {}),
     // KANCA-122 (122+ okunur, `auraCore.ts`): duyulan aura ve sahibinin canına bağlı DC kademesi.
@@ -502,6 +512,13 @@ export function withPaket(state: BattleState): BattleState {
   const map = books.length && state.map ? { ...state.map, objects: [...(state.map.objects ?? []),
     ...books.map((c) => ({ id: BOOK(c.id), kind: 'spellbook' as const, at: c.pos ?? { col: 0, row: 0 }, hp: 2, carriedBy: c.id }))] } : state.map;
   return { ...state, combatants, ...(map !== state.map ? { map } : {}) };
+}
+
+/** KUCUK-MOTOR 2 (199 verisi `buyuDegisimi.turIlkBuyu`): bu turun ilk büyüsü mü (hedefler kurtulmayı dezavantajlı atar). */
+export function ilkBuyuDezavantaji(state: BattleState, id: string): boolean {
+  const c = state.combatants[id];
+  return !!c?.paket && c.traitTurns?.['pk-buyu'] !== turnKey(state)
+    && c.paket.ozellikler.some((f) => f.ilkeller.some((p) => p.tur === 'buyuDegisimi' && p.kurtulmaDezavantaji === true && p.turIlkBuyu === true && kosulOk(state, c, p)));
 }
 
 /** Büyü hasarı eklentisi (`buyuDegisimi.hasarEki`; türe/okula göre; koşulsuz pasifler). `spells.ts` `damageExpr` okur. */

@@ -52,7 +52,7 @@ function secondChances(c: Combatant | undefined, on: 'attack' | 'save' | 'check'
   // Kuyruk 19 (srdK19): Burst of Ingenuity (Sphinx of Wonder): kendisi ya da 30 ft'teki dostunun başarısız save/kontrolüne +2,
   // yalnızca başarıya çevirecekse; sfenksin tepkisi ve 2/Day havuzu harcanır (`burstBy`: reducer `syncAuras` yazar).
   // Kuyruk K54b: Omuz Ver (Birlik Manastırı): Bağlı dostun başarısız kurtulmasına tepkiyle +WIS, yalnız başarıya çevirecekse.
-  // Görev METIN-DUZELT (199+, `hepsi`): saldırı ıskasına (doğal 1 hariç) ve kontrole de; destek verene sorulur (tetik `boon`, öneri: ver).
+  // Görev METIN-DUZELT (200+, `hepsi`): saldırı ıskasına (doğal 1 hariç) ve kontrole de; destek verene sorulur (tetik `boon`, öneri: ver).
   if (c.shoulderBy && (on === 'save' || c.shoulderBy.hepsi)) k18.push({ label: 'Omuz Ver', die: `+${c.shoulderBy.bonus}`, sign: 1, reroll: 'plus', rerollBonus: c.shoulderBy.bonus, reaction: true, holderId: c.shoulderBy.id,
     ...(c.shoulderBy.hepsi ? { ask: true, askTrigger: 'boon' as const, dogal1Yok: on === 'attack' } : {}) });
   if (on !== 'attack' && c.burstBy) k18.push({ label: 'Burst of Ingenuity', die: '+2', sign: 1, reroll: 'plus', rerollBonus: 2, reaction: true, holderId: c.burstBy.id, pool: c.burstBy.pool });
@@ -179,7 +179,7 @@ export function checkNatural(c: Combatant, skill: string, natural: number): numb
 }
 
 /**
- * Görev METIN-DUZELT (199+): olayında zar eklerini (`bonusDice`) taşımayan kontrolde (stabilize, kilit, kapı, lav atlayışı) Omuz
+ * Görev METIN-DUZELT (200+): olayında zar eklerini (`bonusDice`) taşımayan kontrolde (stabilize, kilit, kapı, lav atlayışı) Omuz
  * Ver'in bedeli: destek verenin tepkisi (öbür kontrollerde ve zarlarda reducer `consumeSingles` harcar).
  */
 export const omuzTepkisi = (extra: RolledExtra[] | undefined): BattleEvent[] => (extra ?? []).filter((x) => x.reaction && x.holderId && x.label === 'Omuz Ver')

@@ -288,15 +288,24 @@
             "en": "Armor-Breaking Curse"
           },
           "description": {
-            "tr": "Lanetli saldırınca Tepkiyle d6 atar; 4+ gelirse saldırı otomatik ıskalar.",
-            "en": "When a cursed creature attacks, you roll a d6 as a Reaction; on a 4+ the attack automatically misses."
+            "tr": "Lanetlediğin yaratık (Hex, Bestow Curse ya da Sonsuz Lanet) sana vurunca Tepkiyle d6 atarsın; 4+ gelirse saldırı ıskalar.",
+            "en": "When a creature you have cursed (Hex, Bestow Curse, or Endless Curse) hits you, you roll a d6 as a Reaction; on a 4+ the attack misses."
           },
           "status": "calisir",
           "ilkeller": [
             {
               "tur": "tepki",
               "olay": "banaIsabet",
-              "etki": "iskalat"
+              "etki": "iskalat",
+              "s199": {
+                "kosul": [
+                  "lanetledim"
+                ],
+                "zarEsik": {
+                  "zar": "1d6",
+                  "enAz": 4
+                }
+              }
             }
           ]
         },

@@ -60,10 +60,10 @@ function guardReady(state: BattleState, pool: HpPool): Combatant | null {
 }
 
 /**
- * Görev METIN-DUZELT (199+): korunan havuzun (Barış Azizi) üyesi havuz ayaktayken düşmez. Olay havuzu bitirecekse ve koşullar olaydan
+ * Görev METIN-DUZELT (200+): korunan havuzun (Barış Azizi) üyesi havuz ayaktayken düşmez. Olay havuzu bitirecekse ve koşullar olaydan
  * ÖNCEKİ hâlde tutuyorsa (son vuruş sahibinin kendisine gelmiş olabilir) havuz `guard.hp` canla kalır. Reducer düşmenin sonuçlarından
  * (konsantrasyon, öfke, Prone…) önce çağırır: vurulan üye hiç düşmemiş olur. Üyelerin canı olaydan önceki değerinde bırakılır, farkı
- * havuz taşır (komutun kalan olayları komut başındaki candan hesaplanır; komut sonunda `hp_pool_synced`). 198 ve altı: `holdPool`.
+ * havuz taşır (komutun kalan olayları komut başındaki candan hesaplanır; komut sonunda `hp_pool_synced`). 199 ve altı: `holdPool`.
  */
 export function holdPools(before: BattleState, after: BattleState, event: BattleEvent): BattleState {
   if (!after.hpPools || !metinDuzeltOn(after) || event.type === 'hp_pool_created' || event.type === 'hp_pool_synced') return after;

@@ -695,8 +695,8 @@
       "en": "Stone Curtain"
      },
      "description": {
-      "tr": "Dosta vurulunca Tepkiyle düşmanın isabet zarını yeniden attırırsın.",
-      "en": "When an ally is hit, as a Reaction you make the enemy reroll its attack roll."
+      "tr": "30 ft içindeki dosta vurulunca Tepkiyle düşmanın isabet zarını yeniden attırırsın; yeni zar geçerlidir.",
+      "en": "When an ally within 30 ft is hit, as a Reaction you make the enemy reroll its attack roll; the new roll counts."
      },
      "status": "calisir",
      "ilkeller": [
@@ -704,7 +704,10 @@
        "tur": "tepki",
        "olay": "dostaIsabet",
        "etki": "iskalat",
-       "menzilFt": 30
+       "menzilFt": 30,
+       "s199": {
+        "etki": "yenidenAttir"
+       }
       }
      ]
     },

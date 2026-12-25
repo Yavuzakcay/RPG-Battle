@@ -107,7 +107,7 @@ const freeRage = (c: Combatant): BattleEvent | null => (c.rage ? null
 registerCommandEnd((before, next, events, _cmd, rng) => {
   if (ruleVersion(next) < K54C_VERSION || next.status !== 'active') return [];
   const out: BattleEvent[] = [];
-  // Görev METIN-DUZELT (199+): doğrudan ölen (aşırı hasar) dost da düşmüş sayılır; 198 ve altında yalnız 0 canda yerde kalan.
+  // Görev METIN-DUZELT (200+): doğrudan ölen (aşırı hasar) dost da düşmüş sayılır; 199 ve altında yalnız 0 canda yerde kalan.
   const fell = Object.values(next.combatants).filter((c) => (before.combatants[c.id]?.hp ?? 0) > 0 && c.hp <= 0 && (c.life !== 'dead' || metinDuzeltOn(next)) && !c.summon);
   const collapsedNow = Object.values(next.combatants).filter((c) => !before.combatants[c.id]?.effects?.some((e) => e.id === 'moral:cokmus') && c.effects?.some((e) => e.id === 'moral:cokmus'));
   // Şair: Ölümsüz Dize (her hasar kaynağı; komut sonunda).
@@ -117,7 +117,7 @@ registerCommandEnd((before, next, events, _cmd, rng) => {
       if (b.id === a.id || b.side !== a.side || !alive(b) || !canReact(b)) continue;
       const p = pasif28(next, b, 'undying-verse')?.olumsuz as { menzilFt: number; kaynak: string } | undefined;
       if (!p || resourceLeft(b, p.kaynak) < 1 || ftOf(b, a, next) > p.menzilFt) continue;
-      // Görev METIN-DUZELT (199+): aynı komutta iki dost düşerse tek hak tek dosta (198 ve altında ikisi de kalkıyordu).
+      // Görev METIN-DUZELT (200+): aynı komutta iki dost düşerse tek hak tek dosta (199 ve altında ikisi de kalkıyordu).
       if (metinDuzeltOn(next) && out.some((e) => e.type === 'reaction_used' && e.actorId === b.id)) continue;
       const ans = askReaction(rng, { reactorId: b.id, trigger: 'ally', sourceId: a.id, info: { label: 'Ölümsüz Dize' }, options: [{ id: 'imza-olumsuz-dize', name: 'Ölümsüz Dize' }], suggested: { option: 'imza-olumsuz-dize' } });
       if (ans?.option !== 'imza-olumsuz-dize') continue;

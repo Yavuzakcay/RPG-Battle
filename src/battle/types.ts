@@ -540,6 +540,8 @@ export interface ActiveEffect {
   hitDie?: string;
   /** Görev B1: `hitDie`'ın hasar türü (True Strike: Radiant); verilmezse silahın türü. */
   hitType?: string;
+  /** KUCUK-MOTOR 2 (199+): bu tur silahsız ve Monk silahı vuruşlarının hasar türü (paket `elementSec`; `features.ts`). */
+  pkElement?: string;
   /** Görev BARD: Bardic Inspiration zarı (başarısız D20 Testinde atılır, atılınca etki biter). */
   inspire?: string;
   /** Kuyruk P11 (paket `ilham.iade`): zar başarıyı getirmezse kalır (`target`) ya da Bard'a döner (`source`). */
@@ -1000,6 +1002,8 @@ export interface Combatant {
   auraAc?: number;
   /** Görev GEM-TAM Faz 1 (132+, `syncAuras`): pasif aura ışınlanmayı engeller (Gamma Attribute 20: 60 ft içindeki düşmanlar). */
   auraNoTeleport?: true;
+  /** KUCUK-MOTOR 2 (199+): pasif aura hızını 0 yaptı (`auraCore.ts` `speedZero`; Korku Aurası). */
+  auraHizSifir?: true;
   /** Görev KATALOG-GUC-TAM (109): pasif aura iyileşme çarpanı (`auraCore` `healMult`). */
   auraHealMult?: number;
   auraDeathDis?: true;
@@ -1013,7 +1017,7 @@ export interface Combatant {
   /** Kuyruk K54b: Mevzi İşareti altıgeninde kurtulma bonusu (reducer sonu `syncAuras`). */
   wardSave?: number;
   /** Kuyruk K54b: Omuz Ver: başarısız kurtulmaya bonus verebilecek bağlı dost (reducer sonu `syncAuras`). */
-  /** `hepsi` (METIN-DUZELT, 199+): saldırı ıskasında ve kontrolde de; tepki verilmeden önce destek verene sorulur. */
+  /** `hepsi` (METIN-DUZELT, 200+): saldırı ıskasında ve kontrolde de; tepki verilmeden önce destek verene sorulur. */
   shoulderBy?: { id: string; bonus: number; hepsi?: true };
   /** Kuyruk K54c (Geride Kalan): Moral/Yıpranmanın normal üst sınırı (Yaralı Kalp tavanı üçte bir; eksik puan bundan). */
   yipranmaNormal?: number;

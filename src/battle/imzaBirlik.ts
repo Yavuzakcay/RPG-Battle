@@ -3,7 +3,7 @@
  * - Omuz Ver (3): Bağlı dostun başarısız kurtulmasına 30 ft içindeki başka bir Bağlı dost tepkisiyle WIS (en az 1)
  *   ekler; yalnız başarıya çevirecekse kullanılır (tepki harcanmaz yoksa). `syncAuras` → `shoulderBy`, `saveDice` ikinci
  *   şans (`plus`; Burst of Ingenuity ile aynı yol).
- * - Ortak Şifa (8): rahip büyüyle (199+: her yolla) bir Bağlı dostu iyileştirince diğer Bağlı dostlar WIS (en az 1) can kazanır;
+ * - Ortak Şifa (8): rahip büyüyle (200+: her yolla) bir Bağlı dostu iyileştirince diğer Bağlı dostlar WIS (en az 1) can kazanır;
  *   turda bir (havuz açıksa can havuza gider: `trackPools`).
  * - Barış Azizi (17): havuz kurulurken `guard` (2 × seviye); havuz 0'a düşecekken bir kez ayakta (reducer
  *   `trackPools`; kaynak + tepki). Bağ sayısının 6'ya çıkması yok (açık).
@@ -30,7 +30,7 @@ function pasif(state: BattleState, cleric: Combatant | undefined, ozellik: strin
 
 /**
  * Omuz Ver: bu Bağlı dostun başarısız kurtulmasına destek verebilecek başka Bağlı dost (tepkisi hazır, 30 ft). Görev METIN-DUZELT
- * (199+): tutmayan saldırı zarına ve kontrole de (`hepsi`; doğal 1'le ıskalayan saldırıya yaramaz), destek verene sorularak.
+ * (200+): tutmayan saldırı zarına ve kontrole de (`hepsi`; doğal 1'le ıskalayan saldırıya yaramaz), destek verene sorularak.
  */
 export function shoulderOf(state: BattleState, c: Combatant): Combatant['shoulderBy'] {
   const owner = bondOwner(c);
@@ -54,8 +54,8 @@ export function unbrokenGuard(state: BattleState, cleric: Combatant): { ownerId:
   return { ownerId: cleric.id, hp: prm.carpan * imzaLevelOf(cleric, 'imza_birlik'), resource: prm.kaynak };
 }
 
-// Ortak Şifa: komut sonu (rahibin büyüsüyle Bağlı dost iyileşti). Görev METIN-DUZELT (199+): Divine Spark, iksir ve rahibin öbür
-// iyileştirmeleri de ("birini iyileştirince"); 198 ve altında yalnız büyü. Rahibin kendine gelen can yalnız kendi büyüsü, gücü ya da
+// Ortak Şifa: komut sonu (rahibin büyüsüyle Bağlı dost iyileşti). Görev METIN-DUZELT (200+): Divine Spark, iksir ve rahibin öbür
+// iyileştirmeleri de ("birini iyileştirince"); 199 ve altında yalnız büyü. Rahibin kendine gelen can yalnız kendi büyüsü, gücü ya da
 // iksiriyle sayılır (isabetle can emme gibi yollar başkasını iyileştirmek değil).
 const SIFA_KOMUTU = new Set(['cast_spell', 'use_feature', 'use_item']);
 registerCommandEnd((_before, next, events, cmd) => {
@@ -83,6 +83,6 @@ function ortakSifa(next: BattleState, events: BattleEvent[], cleric: Combatant |
   return out.length > 1 ? out : [];
 }
 
-// Görev METIN-DUZELT (199+): Barış Azizi havuzu tuttu (reducer `holdPools`; olayı yok): günlükte görünsün.
+// Görev METIN-DUZELT (200+): Barış Azizi havuzu tuttu (reducer `holdPools`; olayı yok): günlükte görünsün.
 registerCommandEnd((before, next) => (metinDuzeltOn(next) ? Object.values(next.hpPools ?? {}).filter((p) => p.held && p.guard && !before.hpPools?.[p.id]?.held)
   .map((p) => ({ type: 'map_note', text: `Barış Azizi: can havuzu biterken ${p.guard?.hp ?? p.hp} canla ayakta kaldı` })) : []));

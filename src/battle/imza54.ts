@@ -100,7 +100,7 @@ export function patienceEvents(state: BattleState, monkId: string, attackerId: s
   const free = resourceLeft(m, 'imzaSabir') > 0;
   if (!free && resourceLeft(m, 'focus') < 1) return [];
   const api = strikeApi();
-  // Görev METIN-DUZELT (199+): karşı vuruş keşişin silahsız saldırı seçeneğiyle. 198 ve altında "Unarmed Strike" adı canavar
+  // Görev METIN-DUZELT (200+): karşı vuruş keşişin silahsız saldırı seçeneğiyle. 199 ve altında "Unarmed Strike" adı canavar
   // saldırılarında aranıyor, bulunmuyordu: hak ve tepki harcanıyor, vuruş gelmiyordu (eski kayıtta aynen).
   const fist = metinDuzeltOn(state) ? m.weaponOptions.find((o) => o.weaponId === 'unarmed-strike') : undefined;
   if (!api || !api.can(state, m.id, a.id, fist)) return [];
@@ -180,8 +180,8 @@ registerAfterAttack((state, attackerId, targetId, info, rng) => {
 const MUCIZE_SORULDU = (allyId: string) => `imza:mucize-soruldu:${allyId}`;
 const siraAnahtari = (s: BattleState) => `${s.round}|${s.turnIndex}`;
 /**
- * Yetişen Mucize (15): dost 0 HP'ye düştü: yanına ışınlan, 1 HP, Motivasyon tam; hasarın yarısı sana. 198 ve altında yalnız saldırıyla
- * düşen ve ölmeyen dosta; Görev METIN-DUZELT (199+): her hasarla düşene (saldırı dışındakiler komut sonunda, aşağıdaki kanca) ve
+ * Yetişen Mucize (15): dost 0 HP'ye düştü: yanına ışınlan, 1 HP, Motivasyon tam; hasarın yarısı sana. 199 ve altında yalnız saldırıyla
+ * düşen ve ölmeyen dosta; Görev METIN-DUZELT (200+): her hasarla düşene (saldırı dışındakiler komut sonunda, aşağıdaki kanca) ve
  * doğrudan ölene de.
  */
 function miracleEvents(state: BattleState, allyId: string, attackerId: string, dealt: number, rng: Rng): BattleEvent[] {
@@ -228,7 +228,7 @@ function dusuren(events: readonly BattleEvent[], id: string): { hasar: number; k
   return null;
 }
 
-// Görev METIN-DUZELT (199+): büyü, nefes, alan, zemin ve süregelen hasarla (ya da hasarsız ani ölümle) düşen dosta da Yetişen Mucize
+// Görev METIN-DUZELT (200+): büyü, nefes, alan, zemin ve süregelen hasarla (ya da hasarsız ani ölümle) düşen dosta da Yetişen Mucize
 // (komut sonu). Saldırıyla düşene saldırının hemen ardından soruldu; o sırada istemeyene yeniden sorulmaz. Game Master'ın elle HP
 // ayarı sayılmaz.
 registerCommandEnd((before, next, events, cmd, rng) => {

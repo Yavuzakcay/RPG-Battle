@@ -2,7 +2,7 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
-## METIN-DUZELT PR A: bizim 13 alt sınıf (2026-12-25; kural sürümü 199, kayıt sürümü aynı)
+## METIN-DUZELT PR A: bizim 13 alt sınıf (2026-12-25; kural sürümü 200, kayıt sürümü aynı)
 
 - **Kapsam:** METIN-DENETIM-2 raporunun 1. grubu: kartında yazıp oyunda olmayan 24 satır ve oyunda olup kartta yazmayan 17 satır. Hepsi kapandı; satır başına sonuç raporun son sütununda. `icerik/ek-*.json` ve `src/battle/paket/` değişmedi. Katalog eşyaları ve yaratıklar PR B'de.
 - **İki motor hatası:**
@@ -21,10 +21,27 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Gece Şiiri ve Gök Rehberi:** Game Master kurulumundaki "Herkes uzun dinlensin" de kamp sayılır (Gök Rehberi seçili harita tamamen kapalı değilse). Karakter listesindeki tek kişilik dinlenme sayılmaz.
 - **Oyunda karşılığı olmayanlar** (dil, kılık değiştirme, Herbalism Kit): kartta "Savaş dışı: …"; yeni sistem kurulmadı.
 - **Kartın devamı görünür:** oluşturucudaki güç satırı yalnız ilk cümleyi gösteriyordu; kart daha uzunsa tamamı satırdaki ⓘ'de (bütün alt sınıflarda). Hak, bedel ve menzil bilgisi böylece yalnız Dungeondex'te kalmaz.
-- **Veri biçimi:** sürümlü eylem alanları `data/imza.json` kaydında `metin` (199+ kaydın üstüne yazılır); tek kaynak `scripts/k50-imza-veri.py`.
+- **Veri biçimi:** sürümlü eylem alanları `data/imza.json` kaydında `metin` (200+ kaydın üstüne yazılır); tek kaynak `scripts/k50-imza-veri.py`.
 - **Bilinen, değiştirilmeyen:** Moral kapalıyken umudu 0'da öfkesi biten Geride Kalan'ı çoğu zaman kimse kaldıramıyor, savaşın sonuna dek yerinde kalıyor. Kart artık bunu söylüyor; kuralı değiştirmek kullanıcı kararı.
-- **Regresyon:** bu alt sınıflar yokken 199 = 198 (Çöl, Kale, Mağara, Orman 5 ft; Orman 3 ft). Denge ölçülmedi.
+- **Regresyon:** bu alt sınıflar yokken 200 = 199 (Çöl, Kale, Mağara, Orman 5 ft; Orman 3 ft). Denge ölçülmedi.
 - **Doğrulama:** typecheck, ilgili testler, içe aktarma testleri, aktarıcı tür denetimi, build (ana parça 497,26 / 500 kB). check:harita ve check:ses atlandı (ilgisiz).
+
+## KUCUK-MOTOR 2: on iki alt sınıf işi (2026-12-25; kural sürümü 199, kayıt ve oda protokolü sürümü aynı)
+
+- **Kapsam (kullanıcı kararı):** 11–19. maddeler + PR 1'de sorulan Taş Perde, Zırh Kıran Lanet, Siper Ezgisi. Ölçü Türkçe kart; kartta olmayan sayı TR ve EN karta eklendi.
+- **Fıçı Dansı:** Flurry of Blows yapılınca (isabet beklenmez) o tur Disengage ve +10 ft; eskiden hep açık olan +10 ft kalktı.
+- **Ejder Soluğu:** beş element; seçim o turun nefesine ve silahsız/Monk silahı vuruşlarına işler, tur bitince kalkar. Nefesten önce ayrı bedava düğmeyle de seçilir; seçiliyse nefes yeniden sormaz. Koni 11. seviyede 30 ft. Karta 17. seviyedeki 3d10 da yazıldı (oyunda zaten vardı).
+- **Korku Aurası:** hız 0 ve hasar yalnız **senden** korkana (eskiden hasarda korkunun kaynağına bakılmıyordu).
+- **Merhamet Elçisi:** her isabette, tepki harcamadan, aldığın hasarın yarısı aynı türde. "Tüm hasarlara Direnç" listesinde Psychic eksikti, eklendi.
+- **Kök Hışmı ve Ölülere Hükmet:** ikişer düğme, Channel Divinity hakkı ortak. Uygun hedef yoksa hak harcanmaz. Hükmette CR paladin seviyesinden düşük olmalı (çoklu sınıfta paladin seviyesi), efsanevi yaratık, Legendary Resistance'ı olan ve boss profilli kâğıt hariç; yenisi tutunca önceki serbest, tutmazsa önceki kalır. Etki savaş durumunda yaşar, savaş bitince kendiliğinden biter.
+- **Efsunlu Baskın:** turun ilk büyüsündeki bütün kurtarmalar (alan dahil; yapanın kendisi hariç); silah isabetine bağlı eski etki kalktı.
+- **Peri Cazibesi:** WIS eki karakter kâğıdında bütün CHA becerilerine (en az 0); kâğıttan geldiği için sürümden bağımsız.
+- **Taş Perde:** isabet eden d20 yeniden atılır, yeni zar geçerli (kritik de gidebilir, gelebilir). Vakit Kaydırma ile aynı yol; ikisi de varsa sırayla sorulur.
+- **Zırh Kıran Lanet:** "lanetlediğin" = senin Hex'in, Bestow Curse'ün ya da Sonsuz Lanet'in. d6 tepki verilince atılır, tutmazsa da tepki harcanır.
+- **Siper Ezgisi:** saldırı dışı hasarda da sorulur; her yuva seviyesi ayrı seçenek (Pact yuvası dahil), istemde kalan hasar yazar. Yapay zekâ yeten en küçük yuvayı seçer; 10'dan az ve öldürmeyen hasara harcamaz (`data/yapay-zeka.json` `yz199`).
+- **Eski kayıtlar:** yeni davranış paketin `s199` katmanında ve `surumMin: 199` ilkellerinde; 198 ve altında başlamış savaş aynen sürer.
+- **Denge:** ölçülmedi; `DENGE.md` "KUCUK-MOTOR" listesine eklendi.
+- **Doğrulama:** `src/battle/kucukMotor199.test.ts` (her satır gerçek motorla, 198 karşılaştırması, replay), regresyon `src/sim/kucukMotor199Regresyon.test.ts` (dokunulan alt sınıf yokken 199 = 198), typecheck, aktarıcı denetimi, build, check:harita. check:ses atlandı (ilgisiz).
 ## GORUNUM-SIRASI-2: düşman zincirinde her sonuç kendi zarı durunca (2026-12-25; yalnız görünüm, kural, kayıt ve oda protokolü sürümü aynı)
 
 - **Eski sınır kalktı:** "Düşmanlar oynasın" zincirinde sonraki düşmanın turu 0,2–0,4 sn sonra geldiği için öncekinin sonucu zarından önce görünüyor, tepsi ise dört düşmanın zarını tek tek 12 saniyede bitiriyordu.

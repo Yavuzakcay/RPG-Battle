@@ -53,7 +53,7 @@ export function byLevel<T>(table: Record<string, T>, level: number): T | undefin
 const isKaradul = (c: Combatant) => !!c.features?.some((f) => f.key.startsWith('ev:karadul/'));
 /** Ağ Duyusu'nun süren etkisi (savaş başında kurulur). */
 const AG_DUYUSU = 'ev:karadul/web-sense';
-// Görev METIN-DUZELT (199+): Tremorsense menzilindeki gizlenmiş yaratığın yeri bilinir (ikisi de yere değerken; Ağın Sezgisi gibi).
+// Görev METIN-DUZELT (200+): Tremorsense menzilindeki gizlenmiş yaratığın yeri bilinir (ikisi de yere değerken; Ağın Sezgisi gibi).
 registerKnowsWhere((state, observer, target) => metinDuzeltOn(state) && !!observer.effects?.some((e) => e.id === AG_DUYUSU) && titresimBilir(state, observer, target));
 /** İnsan biçimindeki değiştiriciler (biçimdeyken `shape.prev`). */
 const humanMods = (c: Combatant) => c.shape?.prev.modifiers ?? c.modifiers;
@@ -71,7 +71,7 @@ export function karadulFeatures(sheet: CharacterSheet): UsableFeature[] {
 }
 
 /**
- * Savaş başı: kural açıksa Ağ Duyusu (zehir ve Poisoned bağışıklığı; Görev METIN-DUZELT, 199+: 30 ft Tremorsense); kapalıysa Karadul
+ * Savaş başı: kural açıksa Ağ Duyusu (zehir ve Poisoned bağışıklığı; Görev METIN-DUZELT, 200+: 30 ft Tremorsense); kapalıysa Karadul
  * özellikleri kaldırılır.
  */
 export function withKaradul(state: BattleState): BattleState {
