@@ -743,8 +743,8 @@
             "en": "From Guise to Guise"
           },
           "description": {
-            "tr": "Yuva harcamadan savaşa uygun form değiştirirsin (sualtı nefesi, +1 AC veya Biçim Değişimi).",
-            "en": "Without spending a slot, you take a form suited to battle (underwater breathing, +1 AC or Alter Self)."
+            "tr": "Yuva harcamadan, bonus eylemle savaşa uygun kılığa girersin: 1 dakika su altında nefes alırsın ya da AC'n 1 artar (biri öbürünün yerini alır). Wild Shape biçimindeyken bonus eylemle, Wild Shape hakkı harcamadan bildiğin başka bir hayvan biçimine de geçebilirsin (yeni geçici can vermez).",
+            "en": "Without spending a slot, as a Bonus Action you take a guise suited to battle: for 1 minute you can breathe underwater or gain +1 AC (one replaces the other). While in a Wild Shape form, you can also use a Bonus Action to change into another Beast form you know without expending a use of Wild Shape (you gain no new Temporary Hit Points)."
           },
           "status": "calisir",
           "ilkeller": [
@@ -753,7 +753,25 @@
               "id": "binbir",
               "tetik": "bonus",
               "sure": 10,
-              "acBonusu": "1"
+              "acBonusu": "1",
+              "s202": {
+                "ad": "Kılıktan Kılığa: +1 AC"
+              }
+            },
+            {
+              "tur": "bicim",
+              "id": "binbir",
+              "tetik": "bonus",
+              "dugme": "nefes",
+              "ad": "Kılıktan Kılığa: su altı nefesi",
+              "sure": 10,
+              "suSolur": true,
+              "surumMin": 202
+            },
+            {
+              "tur": "vahsiSekil",
+              "gecis": true,
+              "surumMin": 202
             }
           ]
         }
