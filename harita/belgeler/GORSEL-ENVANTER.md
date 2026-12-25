@@ -10,7 +10,7 @@
 |---|---|---|---|---|---|
 | Büyü | 339 | 223 | 8 | 108 | efekt 230, ikon 1, yedek 108 |
 | Eşya | 941 | 941 | 0 | 0 | ikon 941 |
-| Canavar | 515 | 515 | 0 | 0 | jeton 515 |
+| Canavar | 531 | 531 | 0 | 0 | jeton 531 |
 | Tür | 10 | 10 | 0 | 0 | jeton 10 |
 | Alt soy | 41 | 34 | 7 | 0 | jeton 41 |
 | Sınıf | 12 | 12 | 0 | 0 | jeton 12 |
@@ -24,7 +24,7 @@
 | Harita nesnesi | 34 | 34 | 0 | 0 | efekt 34 |
 | Büyü alanı (savaşta) | 36 | 36 | 0 | 0 | efekt 36 |
 | Zar teması | 80 | 80 | 0 | 0 | ikon 80 |
-| **Toplam** | **2226** | **2030** | **15** | **181** | |
+| **Toplam** | **2242** | **2046** | **15** | **181** | |
 
 Dungeondex denetimi: Dungeondex'in 2052 kaydının hepsi eşlemede, her `ref` çözülüyor (public/ dosyası ya da `yedekler` anahtarı): sorun 0. CSV 116 satır.
 
@@ -889,6 +889,27 @@ Eşyanın hiçbir görseli yok: `src/ui/icons.tsx` yalnız ana menünün 10 SVG 
 | `esya/bukrek-fang.webp` |  | 1 |
 | `esya/bukrek-blade.webp` |  | 1 |
 | `esya/boomerang.webp` |  | 1 |
+| `esya/khopesh.webp` |  | 1 |
+| `esya/pharaohs-nemes.webp` |  | 1 |
+| `esya/kanabo.webp` |  | 1 |
+| `esya/samurai-armor.webp` |  | 1 |
+| `esya/roped-harpoon.webp` |  | 1 |
+| `esya/war-scythe.webp` |  | 1 |
+| `esya/gladiators-helm.webp` |  | 1 |
+| `esya/captains-tricorn.webp` |  | 1 |
+| `esya/frost-giants-axe.webp` |  | 1 |
+| `esya/horned-helm.webp` |  | 1 |
+| `esya/ice-devils-spear.webp` |  | 1 |
+| `esya/antler-crown.webp` |  | 1 |
+| `esya/bone-fiend-mask.webp` |  | 1 |
+| `esya/bear-pelt-cloak.webp` |  | 1 |
+| `esya/marksmans-eyepatch.webp` |  | 1 |
+| `esya/soul-sack.webp` |  | 1 |
+| `esya/lich-crown.webp` |  | 1 |
+| `esya/floating-grimoire.webp` |  | 1 |
+| `esya/goblin-kings-crown.webp` |  | 1 |
+| `esya/barding.webp` |  | 1 |
+| `esya/salamander-spear.webp` |  | 1 |
 | `esya/oath-greatsword-l1.webp` |  | 1 |
 | `esya/oath-greatsword-l2.webp` |  | 1 |
 | `esya/oath-greatsword-l3.webp` |  | 1 |
@@ -983,27 +1004,6 @@ Eşyanın hiçbir görseli yok: `src/ui/icons.tsx` yalnız ana menünün 10 SVG 
 | `esya/primal-elemental-stone-necrotic.webp` |  | 1 |
 | `esya/primal-elemental-stone-psychic.webp` |  | 1 |
 | `esya/primal-elemental-stone-force.webp` |  | 1 |
-| `esya/khopesh.webp` |  | 1 |
-| `esya/pharaohs-nemes.webp` |  | 1 |
-| `esya/kanabo.webp` |  | 1 |
-| `esya/samurai-armor.webp` |  | 1 |
-| `esya/roped-harpoon.webp` |  | 1 |
-| `esya/war-scythe.webp` |  | 1 |
-| `esya/gladiators-helm.webp` |  | 1 |
-| `esya/captains-tricorn.webp` |  | 1 |
-| `esya/frost-giants-axe.webp` |  | 1 |
-| `esya/horned-helm.webp` |  | 1 |
-| `esya/ice-devils-spear.webp` |  | 1 |
-| `esya/antler-crown.webp` |  | 1 |
-| `esya/bone-fiend-mask.webp` |  | 1 |
-| `esya/bear-pelt-cloak.webp` |  | 1 |
-| `esya/marksmans-eyepatch.webp` |  | 1 |
-| `esya/soul-sack.webp` |  | 1 |
-| `esya/lich-crown.webp` |  | 1 |
-| `esya/floating-grimoire.webp` |  | 1 |
-| `esya/goblin-kings-crown.webp` |  | 1 |
-| `esya/barding.webp` |  | 1 |
-| `esya/salamander-spear.webp` |  | 1 |
 | `esya/dagger.webp` |  | 1 |
 | `esya/handaxe.webp` |  | 1 |
 | `esya/javelin.webp` |  | 1 |
@@ -1059,7 +1059,7 @@ Tür `src/rules/itemCategory.ts` (`itemKind`: SRD sihirli eşya türü + ad söz
 
 ## (c) Canavarlar (330)
 
-Jeton: `public/monsters/<kimlik>.webp` (256×256; `monsterAvatar`). **515/330 dosyası var, silüet ya da yer tutucu yok** (yer tutucu baş harfli daire yalnız Game Master'ın eklediği özel canavarda). Klasör 352 dosya = 330 ana + 22 `-uyku`; çözülmüş piksel özdeşliğiyle 346 farklı görüntü.
+Jeton: `public/monsters/<kimlik>.webp` (256×256; `monsterAvatar`). **531/330 dosyası var, silüet ya da yer tutucu yok** (yer tutucu baş harfli daire yalnız Game Master'ın eklediği özel canavarda). Klasör 352 dosya = 330 ana + 22 `-uyku`; çözülmüş piksel özdeşliğiyle 346 farklı görüntü.
 
 **Genel (0):** ejderhaların dört yaşı (wyrmling, young, adult, ancient) aynı görüntü, 0 renk: . Uyuyan varyant (`-uyku`, 22): `adult-gold-dragon`, `adult-red-dragon`, `ancient-gold-dragon`, `ancient-red-dragon`, `bandit-captain`, `bandit`, `brown-bear`, `dire-wolf`, `goblin-warrior`, `gold-dragon-wyrmling`, `hell-hound`, `hill-giant`, `hobgoblin-warrior`, `minotaur-of-baphomet`, `ogre`, `owlbear`, `red-dragon-wyrmling`, `troll`, `wolf`, `wyvern`, `young-gold-dragon`, `young-red-dragon`.
 

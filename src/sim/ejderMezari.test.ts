@@ -4,7 +4,7 @@
  * ulaşır (ejderha gövdesi bir partiliye bitişen çapaya, partili ejderhaya bitişen altıgene).
  */
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import boss from '../../data/sim-boss.json';
+import boss from './bossSatir';
 import { haritaOf, setVarsayilanIzgara } from '../map/maps';
 import { bodyAt, bodyOf } from '../battle/body';
 import { moveCostFn } from '../battle/movement';

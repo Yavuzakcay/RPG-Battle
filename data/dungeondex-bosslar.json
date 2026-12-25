@@ -1,5 +1,5 @@
 {
- "_aciklama": "Görev BOSS-ADLARI-DEX: Dungeondex canavar kategorisindeki kâğıt bosslar (savaşta seçilebilen canavar listesine girmez). `kagit`: data/kagit-dusmanlar.json kaydı; ad, CR, AC, HP, hız, yetenekler, sınıf/seviye, saldırılar, eşyalar, Legendary Resistance, efsanevi eylemler ve Faz 2 kâğıttan ve boss profilinden, savaştaki kâğıt düşmanla aynı yoldan (src/app/sheetFoe.ts sheetFoeCombatant) Dungeondex açılırken türetilir; burada yalnız liste ve kısa özet. Görsel boss profilinin `gorsel` anahtarıyla data/boss-gorsel.json'dan. `ozet`: TR/EN kısa betimleme (savaş tarzı; hikâye ve nerede çıktığı yazılmaz). `ad` (isteğe bağlı): arayüz diline göre görünen ad (yoksa kâğıttaki ad). Görev KARA-MALEK-KAGIT: Malek'in yedi hâli (referans sırayla; metin hikâyeyi de içerir, kullanıcı kararı).",
+ "_aciklama": "Görev BOSS-ADLARI-DEX: Dungeondex canavar kategorisindeki kâğıt bosslar (savaşta seçilebilen canavar listesine girmez). `kagit`: data/kagit-dusmanlar.json kaydı; ad, CR, AC, HP, hız, yetenekler, sınıf/seviye, saldırılar, eşyalar, Legendary Resistance, efsanevi eylemler ve Faz 2 kâğıttan ve boss profilinden, savaştaki kâğıt düşmanla aynı yoldan (src/app/sheetFoe.ts sheetFoeCombatant) Dungeondex açılırken türetilir; burada yalnız liste ve kısa özet. Görsel boss profilinin `gorsel` anahtarıyla data/boss-gorsel.json'dan. `ozet`: TR/EN kısa betimleme (savaş tarzı; hikâye ve nerede çıktığı yazılmaz). `ad` (isteğe bağlı): arayüz diline göre görünen ad (yoksa kâğıttaki ad). Görev KARA-MALEK-KAGIT: Malek'in yedi hâli (referans sırayla; metin hikâyeyi de içerir, kullanıcı kararı). UNUTULANLAR-1: Mahşer'in 8 iblisi ve 8 meleği (etiket kâğıt kaydının `grup`undan); profilinde CR olmayanlarda `crTahmini`: kâğıdın tahmini CR'si (`sheetFoeCr`; test eşitliği denetler, taslak kart motoru yüklemeden gösterir), kartta \"tahmini\" yazılır.",
  "bosslar": [
   {
    "kagit": "hex",
@@ -97,6 +97,134 @@
    "ozet": {
     "tr": "Malek, göğe ait bir enkazın başında aklını yitirip ölümsüzleşmiş kadim bir büyücüdür: Bataklık'ta kendi adıyla anılan kraterdeki gemiyi söktü, parçalarını etine taktı. Asa, yüzük, tılsım taşımaz; gereci kendi bedenidir. Bütün bilinçli canlıları tek bir zihinde toplayıp dünyayı dışarıdan gelecek tehditlere karşı savunacağına inanır; kendini kurtarıcı sayar. Kara Malek son hâldir; altı renkli hâl yenilmeden ortaya çıkmaz. Çekirdeğin altı parçasını kömür rengi cübbesinin altında birleştirmiştir: öteki hâllerin toplamıdır. Ölüleri kaldırır, zamanı durdurur, zayıf büyüleri hiç hissetmez. Güçlü bulduğuna önce saf değiştirmeyi teklif eder.",
     "en": "Malek is an ancient mage who lost his mind and his mortality over a wreck that fell from the sky: he stripped the ship in the swamp crater that now bears his name and set its parts into his own flesh. He carries no staff, ring or charm; his body is his instrument. He means to gather every thinking creature into a single mind that can guard the world against what may come from beyond, and he takes himself for its savior. Malek the Black is the last form and does not appear until the six colored ones have fallen. Beneath a robe the color of coal it has joined all six shards of the core: it is the sum of the others. It raises the dead, halts time and does not even feel lesser spells. To those it finds strong, it first offers a place at its side."
+   }
+  },
+  {
+   "kagit": "hodbin",
+   "crTahmini": "19",
+   "ozet": {
+    "tr": "Kibrin iblisi: ağır zırhlı bir Paladin. Taç Kıran'ı on ayak öteye savurur, vurduğunu ışıl hasarla yakar ve diz çöktürür. Refakatçi istemez, tek başına dövüşür; geniş can havuzu ve sıra dışı vuruşlarıyla herkese birden yeter.",
+    "en": "The demon of pride: a heavily armored Paladin. It swings Crownbreaker at a reach of ten feet, sears with radiant damage and brings its target to its knees. It wants no retinue and fights alone, relying on a deep pool of Hit Points and strikes outside its turn."
+   }
+  },
+  {
+   "kagit": "haris",
+   "crTahmini": "8",
+   "ozet": {
+    "tr": "Açgözlülüğün iblisi: gölgeden vuran bir Rogue. Kesesiz ile yakından bıçaklar ya da uzaktan fırlatır, vurduğunun elindekini düşürür. Dört sihirli eşya kuşanır, ışınlanarak yer değiştirir.",
+    "en": "The demon of greed: a Rogue who strikes from the shadows. It stabs with Cutpurse up close or throws it from afar and makes its target drop what it holds. It wears four magic items and teleports around the field."
+   }
+  },
+  {
+   "kagit": "hasid",
+   "crTahmini": "9",
+   "ozet": {
+    "tr": "Hasedin iblisi: yanılsamacı bir Rogue. Yeşil Göz'le zihne işleyen yaralar açar; vurduğu iyileşemez. Kendi yarasını sarmak yerine başkasının şifasını keser.",
+    "en": "The demon of envy: an illusionist Rogue. Green Eye leaves wounds that reach the mind, and whoever it hits cannot regain Hit Points. It would rather cut off another's healing than tend to its own."
+   }
+  },
+  {
+   "kagit": "gazab",
+   "crTahmini": "10",
+   "ozet": {
+    "tr": "Öfkenin iblisi: hızlı ve pervasız bir Barbarian. Kızıl Boynuz'un ağır, alevli darbeleriyle hedefini on ayak geriye savurur. Savunmayı düşünmez, sürekli üstüne gelir.",
+    "en": "The demon of wrath: a fast and reckless Barbarian. The heavy, burning blows of Red Horn hurl its target ten feet back. It gives no thought to defense and keeps coming."
+   }
+  },
+  {
+   "kagit": "atalet",
+   "crTahmini": "13",
+   "ozet": {
+    "tr": "Tembelliğin iblisi: acele etmeyen bir Sorcerer. Ninni Çanı'nın gök gürültüsü vurduğunu yavaşlatır; uyku, yavaşlatma ve karmaşa büyüleri savaşı ağırlaştırır. Kendisi yerinden az kıpırdar, düşmanın temposunu düşürür.",
+    "en": "The demon of sloth: a Sorcerer in no hurry. The thunder of Lullaby Bell slows whoever it hits, while spells of sleep, slowness and confusion drag the fight down. It barely moves and saps the pace of its foes instead."
+   }
+  },
+  {
+   "kagit": "semiz",
+   "crTahmini": "9",
+   "ozet": {
+    "tr": "Oburluğun iblisi: iri ve doymak bilmez bir Barbarian. Kasap Çengeli'yle on beş ayak öteden yakalar, asitle dağlar ve avını yanına çeker. Uzakta duranı uzakta bırakmaz.",
+    "en": "The demon of gluttony: a huge, insatiable Barbarian. It catches prey from fifteen feet away with Butcher's Hook, burns it with acid and drags it close. Nobody who keeps their distance gets to keep it."
+   }
+  },
+  {
+   "kagit": "fettan",
+   "crTahmini": "10",
+   "ozet": {
+    "tr": "Şehvetin iblisi: sözüyle dövüşen bir Bard. Kızıl Tüy'ün uzun erişimli vuruşu hedefi büyüler; telkin, hükmetme ve korku büyüleri partiyi birbirinden koparır. Kaba kuvvete değil, karşısındakinin iradesine oynar.",
+    "en": "The demon of lust: a Bard who fights with words. The long-reaching strike of Scarlet Plume charms its target, and spells of suggestion, domination and fear pull a party apart. It plays on the will of its foes rather than on brute force."
+   }
+  },
+  {
+   "kagit": "cebin",
+   "crTahmini": "9",
+   "ozet": {
+    "tr": "Korkaklığın iblisi: mesafesini koruyan bir Fighter. Kaçak Zıpkın'ı uzaktan atar, her isabetin ardından geri çekilir. Kolay vurulur ama Elmas Kabuk'u küçük darbeleri hiç geçirmez; ancak ağır vuruşlar işler.",
+    "en": "The demon of cowardice: a Fighter who keeps its distance. It hurls Fugitive Harpoon from afar and falls back after every hit. It is easy to hit, yet its Diamond Shell shrugs off small blows entirely; only heavy ones get through."
+   }
+  },
+  {
+   "kagit": "yavuz",
+   "crTahmini": "16",
+   "ozet": {
+    "tr": "Cesaretin meleği, Savaş Meleği: en öne geçen bir Fighter. Serdengeçti Yatağanı alev ve ışıkla keser, her isabet bir sonrakini kolaylaştırır; silahını uzağa da savurur. Sekiz meleğin en dayanıklısıdır.",
+    "en": "The angel of courage, Angel of War: a Fighter always at the front. Vanguard Yatagan cuts with fire and light, and each hit makes the next one easier; the blade reaches far targets as well. It is the toughest of the eight angels."
+   }
+  },
+  {
+   "kagit": "yalin",
+   "crTahmini": "12",
+   "ozet": {
+    "tr": "Tevazunun meleği, Toprak Meleği: gösterişsiz bir Paladin. Toprak Asası'nın değdiği düşmanın sıradaki saldırısı zayıflar. Dostlarını kutsar, korur ve iyileştirir; zaferi onlara bırakır.",
+    "en": "The angel of humility, Angel of Earth: an unassuming Paladin. A foe touched by Earthen Staff falters on its next attack. It blesses, guards and heals its allies and leaves the glory to them."
+   }
+  },
+  {
+   "kagit": "armagan",
+   "crTahmini": "8",
+   "ozet": {
+    "tr": "Cömertliğin meleği, Akarsu Meleği: uzaktan dövüşen bir Warlock. Pınar Yayı'nın her isabeti yakındaki bir dostunun yarasını da kapatır. Büyüleriyle düşmanı durdurur, karşı büyüyle dostlarını korur.",
+    "en": "The angel of generosity, Angel of Stream: a Warlock who fights from range. Every hit of Wellspring Bow also closes the wounds of a nearby ally. Its spells hold foes in place, and its counterspells shield its friends."
+   }
+  },
+  {
+   "kagit": "candan",
+   "crTahmini": "9",
+   "ozet": {
+    "tr": "Sevginin meleği, Gece Meleği: şifacı bir Cleric. Yakamoz Orağı vurduğunu ışığa boğar; hedef saklanamaz ve herkes ona daha kolay vurur. Güçlü iyileştirme büyüleriyle yanındakileri ayakta tutar.",
+    "en": "The angel of love, Angel of Night: a healing Cleric. Moonglade Sickle bathes its target in light, leaving it unable to hide and easier for everyone to hit. Mighty healing spells keep those at its side on their feet."
+   }
+  },
+  {
+   "kagit": "rafet",
+   "crTahmini": "7",
+   "ozet": {
+    "tr": "Merhametin meleği, Güneş Meleği: silahsız dövüşen bir Monk. Şefkat Eli'nin kendi darbesi hafiftir, asıl hasarı ışığıdır; değdiği düşman tepki veremez. Işıltılı Işınlanma ile savaş alanında bir anda yer değiştirir, vardığı yeri ışıkla yakar.",
+    "en": "The angel of mercy, Angel of the Sun: a Monk who fights unarmed. The blow of Hand of Mercy itself is light, its radiance does the harm, and a foe it touches cannot take reactions. With Radiant Teleport it crosses the field in an instant and scorches the place where it lands."
+   }
+  },
+  {
+   "kagit": "mahir",
+   "crTahmini": "7",
+   "ozet": {
+    "tr": "Gayretin meleği, Şafak Meleği: demirci bir Cleric. Şafak Çekici'nin alevli vuruşu zırhı döver, vurduğunun AC'sini düşürür. Sönmeyen büyüleriyle hem saldırır hem dostlarını iyileştirir.",
+    "en": "The angel of diligence, Angel of Dawn: a smith Cleric. The blazing strikes of Dawnhammer beat down armor and lower the AC of whoever they hit. Its spells serve attack and healing alike."
+   }
+  },
+  {
+   "kagit": "mutedil",
+   "crTahmini": "12",
+   "ozet": {
+    "tr": "İtidalin meleği, Deniz Meleği: dengeyi gözeten bir Druid. Medcezir Mızrağı düşmanı duruma göre iter ya da çeker. Fırtına, buz ve ateş duvarıyla alanı böler, kimsenin rahat durmasına izin vermez.",
+    "en": "The angel of temperance, Angel of Sea: a Druid who keeps the balance. Tidal Spear pushes or pulls its foe as the moment demands. It divides the field with storm, ice and walls of fire and lets no one stand at ease."
+   }
+  },
+  {
+   "kagit": "duru",
+   "crTahmini": "10",
+   "ozet": {
+    "tr": "İffetin meleği, Kar Meleği: sözüne bağlı bir Paladin. Kar Yemini'nin soğuğu vurduğunun hızını yarıya indirir. Yavaşlattığı düşmanın karşısına dikilir, dostlarını kutsamalarıyla korur.",
+    "en": "The angel of chastity, Angel of Snow: a Paladin true to its word. The cold of Oath of Snow halves the Speed of whoever it hits. It stands in the way of the foe it has slowed and protects its allies with blessings."
    }
   }
  ]

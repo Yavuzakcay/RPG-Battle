@@ -1,6 +1,6 @@
 /** Kuyruk 43b: Volkan boss listesi (Normal) gerçek Volkan senaryosunun 5. seviye listesine bağlı. */
 import { describe, expect, it } from 'vitest';
-import boss from '../../data/sim-boss.json';
+import boss from './bossSatir';
 import scen from '../../data/sim-senaryolar.json';
 import mon from '../../data/monsters.json';
 

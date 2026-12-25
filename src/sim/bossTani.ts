@@ -5,7 +5,7 @@
  */
 import { loadTrExtra } from '../i18n';
 import { loadClassData, loadMonsters } from '../data';
-import data from '../../data/sim-boss.json';
+import data from './bossSatir';
 await Promise.all([loadMonsters(), loadClassData(), loadTrExtra()]);
 await (await import('./simIcerik')).loadSimContent();
 const { SCENARIOS, setupBattle, setPartyKind, setPartyResist, roundLimit } = await import('./balance');

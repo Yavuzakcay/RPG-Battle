@@ -6,7 +6,7 @@ import { describe, expect, it } from 'vitest';
 import kademeJson from '../../data/boss-kademe.json';
 import kagitJson from '../../data/kagit-dusmanlar.json';
 import guclerJson from '../../data/katalog-gucler.json';
-import simBoss from '../../data/sim-boss.json';
+import simBoss from './bossSatir';
 import type { CharacterSheet } from '../rules/stats';
 import { kademeSavasci, kademeSheet, zarCarp, type KademeZinciri } from './kademe';
 

@@ -12,6 +12,15 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Bilinen sınır (var olan ilkel):** Floating Grimoire'ın yuvası, öbür yuva eşyaları gibi, en çok 4. seviyenin en yüksek yuvasına eklenir; motor o yuvanın harcanmış olduğunu denetlemez.
 - **İkon:** ruh çuvalının ağzındaki gri duman ve geyik tacındaki iki küçük macenta boşluk manifestteki `zeminBoya` ile temizlendi; çizimler yeniden boyanmadı.
 - **PR 2** (bütün canavarların eşyası) bu PR birleşince.
+## UNUTULANLAR-1 PR 1: 19 boss seçilebilir (2026-12-26; veri ve arayüz, kural ve kayıt sürümü aynı)
+
+- **Hata:** Game Master seçicisi yalnız kendi haritası olan kâğıt bossları (Malek'in yedi hâli) gösteriyordu. `data/kagit-dusmanlar.json`'daki Mora, Tarvok, Hex, sekiz iblis ve sekiz melek hazırdı ama seçilemiyordu.
+- **Dört grup veriden:** kayıtta `grup` (`ana`, `malek`, `iblis`, `melek`), Hex'te `uyari: "yenilmez"` ("neredeyse yenilmez"). Bosslar canavar listesinde kendi katlarında; arama ve kademe süzgeci onlara da işler, haritaya uyma süzgeci işlemez. "Karakter düşmanlar" katında yalnız kayıtlı karakterler kaldı.
+- **Ortak kadro:** `data/mahser-kadro.json`. `data/sim-boss.json`'un 16 `mahser-<ad>` satırı listeyi `kadro` ile oradan alır (`src/sim/bossSatir.ts`), "Kadrosuyla ekle" de (`src/app/kadro.ts`). Listeler taşımadan öncekiyle birebir, sırası dahil (`src/app/kadro.test.ts`). `mahser-<ad>-tek` satırları olduğu gibi. Hodbin'de düğme yok, "tek başına savaşır" yazar.
+- **"Kadrosuyla ekle" seçime ne yapar (kullanıcı kararı):** seçim hiç değiştirilmemiş açılış varsayılanıysa (iki Wolf) kadro onun yerine gelir; kullanıcı canavar ya da boss sayısına dokunduysa üstüne eklenir (`kadroSecimi`, `src/app/kadro.ts`). Boss zaten seçiliyse sayısı artmaz; boss seçiliyken düğme ikinci kez basılmaz.
+- **Kadronun hayvanı:** yedi iblisin yanındaki canavar sunak hayvanı çizimi ve kendi adıyla gelir; stat, canavar kimliği ve mekanik aynı (test savaşçının bütün alanlarını karşılaştırır). Seçicide ayrı satır; tek başına seçilen Griffon, Harpy vb. değişmez. Savaşta ad Türkçe yazılır, EN arayüzde çizerken çevrilir. Hasid'in Yılanı'nda sürü parçacıkları çizilmez (tek yılan çizimi). `sunak-aslan` bağlanmadı: Hodbin'in hayvanı yok.
+- **Dungeondex:** 16 kart Mora kartıyla aynı düzende; etiket İblis / Melek. İmza silahının adı iki dilde, ek hasarı saldırı satırında.
+- **CR yerine seviye (kullanıcı kararı):** profilinde CR olmayan 16 kâğıtta kart ve seçici tahmini CR yazmaz, kâğıdın gerçek seviyesini yazar ("18. seviye", "Level 18"; kâğıtlar 11–20 arası). Tahmin (`crTahmini`, `sheetFoeCr`) yalnız süzme, sıralama ve bütçe hesabında; kâğıda CR yazılmadı (savaşçıya ve XP'ye girerdi).
 ## KUCUK-MOTOR 3: Kargış Bağı, Kader Saptırma, Sonsuz Lanet, Element Alanı, Kılıktan Kılığa ve yapay zekâ (2026-12-25; kural sürümü 202, kayıt ve oda protokolü sürümü aynı)
 
 - **Kapsam (kullanıcı kararı):** denetimin 20–23. maddeleri + Kader Saptırma + Kargış Bağı; ikinci turda Sonsuz Lanet, CHA ve zırh yetkinliği. Ölçü Türkçe kart; kartta olmayan sayı TR ve EN karta eklendi. 200 ve 201 METIN-DUZELT'in, bu iş 202.

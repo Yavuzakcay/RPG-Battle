@@ -11,7 +11,7 @@
  */
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
-import boss from '../../data/sim-boss.json';
+import boss from './bossSatir';
 import gem3 from '../../data/gem-tam3.json';
 import { ayarImzasi, type BossSatir, type OlcumDosyasi, type Zorluk } from './bossDengeKilit';
 import { CURRENT_RULES } from '../battle/ruleVersion';

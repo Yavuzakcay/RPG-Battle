@@ -1,5 +1,5 @@
 {
-  "_aciklama": "Kuyruk 43: boss savaşları dengesi (npm run sim:boss). Her boss: senaryo (data/sim-senaryolar.json), parti seviyesi, Normal ve Kolay düşman listeleri. Hedef Normal %45–65, Kolay %70–85. Savaş motoru kuralı değişmez; yalnızca liste/sayı. BOSS-ESYA-KANCA: düşman listesinde `kagit:<kimlik>` karakter kâğıdı boss (data/kagit-dusmanlar.json; sim yalnız ölçer); `--kural-surumu N` önce/sonra. RENKLI-KADIM-DENGE: `renkli: true` satırlar SRD renkli/metalik ejderhalar (aile, evre 1–4; hedef Yavru ≥%70, Genç %65–70, Yetişkin %50–65, Kadim %30–50, hazırlıklı kol; eşlikçi yalnız aynı aileden; RENKLI-KADIM-DENGE-2: Kolay listesi ayrı ayarlı, satırda isteğe bağlı `kolaySenaryo` / `kolaySeviye` yalnız Kolay'da okunur; Serüven bu satırları boss senaryosu saymaz; DENGE.md). MAHSER-YOL-A PR3: `mahser: true` satırlar Mahşer kadrosu (parti kazanması iblis %5–15, melek %35–50, Yavuz ≈%30; `-tek` boss tek başına, hedefsiz; Kolay listesi Normal ile aynı, ayrı ayarlanmadı; Serüven boss senaryosu saymaz).",
+  "_aciklama": "Kuyruk 43: boss savaşları dengesi (npm run sim:boss). Her boss: senaryo (data/sim-senaryolar.json), parti seviyesi, Normal ve Kolay düşman listeleri. Hedef Normal %45–65, Kolay %70–85. Savaş motoru kuralı değişmez; yalnızca liste/sayı. BOSS-ESYA-KANCA: düşman listesinde `kagit:<kimlik>` karakter kâğıdı boss (data/kagit-dusmanlar.json; sim yalnız ölçer); `--kural-surumu N` önce/sonra. RENKLI-KADIM-DENGE: `renkli: true` satırlar SRD renkli/metalik ejderhalar (aile, evre 1–4; hedef Yavru ≥%70, Genç %65–70, Yetişkin %50–65, Kadim %30–50, hazırlıklı kol; eşlikçi yalnız aynı aileden; RENKLI-KADIM-DENGE-2: Kolay listesi ayrı ayarlı, satırda isteğe bağlı `kolaySenaryo` / `kolaySeviye` yalnız Kolay'da okunur; Serüven bu satırları boss senaryosu saymaz; DENGE.md). MAHSER-YOL-A PR3: `mahser: true` satırlar Mahşer kadrosu (parti kazanması iblis %5–15, melek %35–50, Yavuz ≈%30; `-tek` boss tek başına, hedefsiz; Kolay listesi Normal ile aynı, ayrı ayarlanmadı; Serüven boss senaryosu saymaz). UNUTULANLAR-1: Mahşer kadro satırlarının listesi data/mahser-kadro.json'da (`kadro: \"<ad>\"`; Normal ve Kolay aynı liste; Game Master seçicisinin \"Kadrosuyla ekle\" düğmesi de onu okur); satırlar src/sim/bossSatir.ts üzerinden okunur.",
   "bosslar": [
     {
       "id": "beyaz-sehir",
@@ -1862,20 +1862,7 @@
       "ad": "Mahşer: Haris kadrosu (boss + 3 iblis + hayvan)",
       "senaryo": "k29-buzul-acik",
       "seviye": 20,
-      "normal": {
-        "kagit:haris": 1,
-        "glabrezu": 1,
-        "horned-devil": 1,
-        "balor": 1,
-        "griffon": 1
-      },
-      "kolay": {
-        "kagit:haris": 1,
-        "glabrezu": 1,
-        "horned-devil": 1,
-        "balor": 1,
-        "griffon": 1
-      },
+      "kadro": "haris",
       "mahser": true
     },
     {
@@ -1896,20 +1883,7 @@
       "ad": "Mahşer: Hasid kadrosu (boss + 3 iblis + hayvan)",
       "senaryo": "k29-buzul-acik",
       "seviye": 20,
-      "normal": {
-        "kagit:hasid": 1,
-        "spirit-naga": 1,
-        "rakshasa": 1,
-        "balor": 1,
-        "swarm-of-venomous-snakes": 1
-      },
-      "kolay": {
-        "kagit:hasid": 1,
-        "spirit-naga": 1,
-        "rakshasa": 1,
-        "balor": 1,
-        "swarm-of-venomous-snakes": 1
-      },
+      "kadro": "hasid",
       "mahser": true
     },
     {
@@ -1930,20 +1904,7 @@
       "ad": "Mahşer: Gazab kadrosu (boss + 3 iblis + hayvan)",
       "senaryo": "k29-buzul-acik",
       "seviye": 20,
-      "normal": {
-        "kagit:gazab": 1,
-        "vrock": 1,
-        "horned-devil": 1,
-        "balor": 1,
-        "minotaur-of-baphomet": 1
-      },
-      "kolay": {
-        "kagit:gazab": 1,
-        "vrock": 1,
-        "horned-devil": 1,
-        "balor": 1,
-        "minotaur-of-baphomet": 1
-      },
+      "kadro": "gazab",
       "mahser": true
     },
     {
@@ -1964,20 +1925,7 @@
       "ad": "Mahşer: Atalet kadrosu (boss + 3 iblis + hayvan)",
       "senaryo": "k29-buzul-acik",
       "seviye": 20,
-      "normal": {
-        "kagit:atalet": 1,
-        "oni": 1,
-        "ice-devil": 1,
-        "balor": 1,
-        "werebear": 1
-      },
-      "kolay": {
-        "kagit:atalet": 1,
-        "oni": 1,
-        "ice-devil": 1,
-        "balor": 1,
-        "werebear": 1
-      },
+      "kadro": "atalet",
       "mahser": true
     },
     {
@@ -1998,20 +1946,7 @@
       "ad": "Mahşer: Semiz kadrosu (boss + 3 iblis + hayvan)",
       "senaryo": "k29-buzul-acik",
       "seviye": 20,
-      "normal": {
-        "kagit:semiz": 1,
-        "hezrou": 1,
-        "nalfeshnee": 1,
-        "balor": 1,
-        "wereboar": 1
-      },
-      "kolay": {
-        "kagit:semiz": 1,
-        "hezrou": 1,
-        "nalfeshnee": 1,
-        "balor": 1,
-        "wereboar": 1
-      },
+      "kadro": "semiz",
       "mahser": true
     },
     {
@@ -2032,20 +1967,7 @@
       "ad": "Mahşer: Fettan kadrosu (boss + 3 iblis + hayvan)",
       "senaryo": "k29-buzul-acik",
       "seviye": 20,
-      "normal": {
-        "kagit:fettan": 1,
-        "chain-devil": 1,
-        "erinyes": 1,
-        "balor": 1,
-        "harpy": 1
-      },
-      "kolay": {
-        "kagit:fettan": 1,
-        "chain-devil": 1,
-        "erinyes": 1,
-        "balor": 1,
-        "harpy": 1
-      },
+      "kadro": "fettan",
       "mahser": true
     },
     {
@@ -2066,20 +1988,7 @@
       "ad": "Mahşer: Cebin kadrosu (boss + 3 iblis + hayvan)",
       "senaryo": "k29-buzul-acik",
       "seviye": 20,
-      "normal": {
-        "kagit:cebin": 1,
-        "barbed-devil": 1,
-        "bone-devil": 1,
-        "balor": 1,
-        "bulette": 1
-      },
-      "kolay": {
-        "kagit:cebin": 1,
-        "barbed-devil": 1,
-        "bone-devil": 1,
-        "balor": 1,
-        "bulette": 1
-      },
+      "kadro": "cebin",
       "mahser": true
     },
     {
@@ -2100,12 +2009,7 @@
       "ad": "Mahşer: Hodbin (tek başına savaşır)",
       "senaryo": "k29-buzul-acik",
       "seviye": 20,
-      "normal": {
-        "kagit:hodbin": 1
-      },
-      "kolay": {
-        "kagit:hodbin": 1
-      },
+      "kadro": "hodbin",
       "mahser": true
     },
     {
@@ -2113,18 +2017,7 @@
       "ad": "Mahşer: Yalın kadrosu (boss + 3 göksel)",
       "senaryo": "k29-buzul-acik",
       "seviye": 20,
-      "normal": {
-        "kagit:yalin": 1,
-        "unicorn": 1,
-        "deva": 1,
-        "sphinx-of-lore": 1
-      },
-      "kolay": {
-        "kagit:yalin": 1,
-        "unicorn": 1,
-        "deva": 1,
-        "sphinx-of-lore": 1
-      },
+      "kadro": "yalin",
       "mahser": true
     },
     {
@@ -2145,18 +2038,7 @@
       "ad": "Mahşer: Armağan kadrosu (boss + 3 göksel)",
       "senaryo": "k29-buzul-acik",
       "seviye": 20,
-      "normal": {
-        "kagit:armagan": 1,
-        "unicorn": 1,
-        "sphinx-of-lore": 1,
-        "deva": 1
-      },
-      "kolay": {
-        "kagit:armagan": 1,
-        "unicorn": 1,
-        "sphinx-of-lore": 1,
-        "deva": 1
-      },
+      "kadro": "armagan",
       "mahser": true
     },
     {
@@ -2177,18 +2059,7 @@
       "ad": "Mahşer: Candan kadrosu (boss + 3 göksel)",
       "senaryo": "k29-buzul-acik",
       "seviye": 20,
-      "normal": {
-        "kagit:candan": 1,
-        "couatl": 1,
-        "deva": 1,
-        "planetar": 1
-      },
-      "kolay": {
-        "kagit:candan": 1,
-        "couatl": 1,
-        "deva": 1,
-        "planetar": 1
-      },
+      "kadro": "candan",
       "mahser": true
     },
     {
@@ -2209,18 +2080,7 @@
       "ad": "Mahşer: Rafet kadrosu (boss + 3 göksel)",
       "senaryo": "k29-buzul-acik",
       "seviye": 20,
-      "normal": {
-        "kagit:rafet": 1,
-        "unicorn": 1,
-        "deva": 1,
-        "sphinx-of-lore": 1
-      },
-      "kolay": {
-        "kagit:rafet": 1,
-        "unicorn": 1,
-        "deva": 1,
-        "sphinx-of-lore": 1
-      },
+      "kadro": "rafet",
       "mahser": true
     },
     {
@@ -2241,18 +2101,7 @@
       "ad": "Mahşer: Mahir kadrosu (boss + 3 göksel)",
       "senaryo": "k29-buzul-acik",
       "seviye": 20,
-      "normal": {
-        "kagit:mahir": 1,
-        "couatl": 1,
-        "deva": 1,
-        "sphinx-of-valor": 1
-      },
-      "kolay": {
-        "kagit:mahir": 1,
-        "couatl": 1,
-        "deva": 1,
-        "sphinx-of-valor": 1
-      },
+      "kadro": "mahir",
       "mahser": true
     },
     {
@@ -2273,18 +2122,7 @@
       "ad": "Mahşer: Mutedil kadrosu (boss + 3 göksel)",
       "senaryo": "k29-buzul-acik",
       "seviye": 20,
-      "normal": {
-        "kagit:mutedil": 1,
-        "couatl": 1,
-        "sphinx-of-lore": 1,
-        "planetar": 1
-      },
-      "kolay": {
-        "kagit:mutedil": 1,
-        "couatl": 1,
-        "sphinx-of-lore": 1,
-        "planetar": 1
-      },
+      "kadro": "mutedil",
       "mahser": true
     },
     {
@@ -2305,18 +2143,7 @@
       "ad": "Mahşer: Duru kadrosu (boss + 3 göksel)",
       "senaryo": "k29-buzul-acik",
       "seviye": 20,
-      "normal": {
-        "kagit:duru": 1,
-        "unicorn": 1,
-        "guardian-naga": 1,
-        "planetar": 1
-      },
-      "kolay": {
-        "kagit:duru": 1,
-        "unicorn": 1,
-        "guardian-naga": 1,
-        "planetar": 1
-      },
+      "kadro": "duru",
       "mahser": true
     },
     {
@@ -2337,18 +2164,7 @@
       "ad": "Mahşer: Yavuz kadrosu (boss + 3 göksel)",
       "senaryo": "k29-buzul-acik",
       "seviye": 20,
-      "normal": {
-        "kagit:yavuz": 1,
-        "couatl": 1,
-        "sphinx-of-lore": 1,
-        "sphinx-of-valor": 1
-      },
-      "kolay": {
-        "kagit:yavuz": 1,
-        "couatl": 1,
-        "sphinx-of-lore": 1,
-        "sphinx-of-valor": 1
-      },
+      "kadro": "yavuz",
       "mahser": true
     }
   ]

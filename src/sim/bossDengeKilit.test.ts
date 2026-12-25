@@ -1,6 +1,6 @@
 /** DENGE-SIFIR (kilit): ejderha boss satırlarının kayıtlı ölçümleri aralıkta (ölçüm koşturulmaz; `bossDengeKilit.ts`). */
 import { describe, expect, it } from 'vitest';
-import boss from '../../data/sim-boss.json';
+import boss from './bossSatir';
 import olcum from '../../data/boss-denge-olcum.json';
 import { ayarImzasi, ejderhaSatirlari, hedefAraligi, kilitSorunlari, senaryoIzgarasi, type BossSatir, type OlcumDosyasi } from './bossDengeKilit';
 

@@ -4,7 +4,7 @@
  * dere ya da siper yok), eşlikçiler de yerleşir ve iki taraf yürüyerek birbirine ulaşır. Gündüz ve gece aynı ızgara (tek zemin).
  */
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import boss from '../../data/sim-boss.json';
+import boss from './bossSatir';
 import { haritaOf, setVarsayilanIzgara } from '../map/maps';
 import { bodyAt, bodyOf } from '../battle/body';
 import { moveCostFn } from '../battle/movement';

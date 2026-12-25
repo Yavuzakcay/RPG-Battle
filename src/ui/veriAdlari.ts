@@ -19,13 +19,14 @@ import kagitDusmanlar from '../../data/kagit-dusmanlar.json';
 import kaleKapi from '../../data/kale-kapi.json';
 import karadul from '../../data/karadul.json';
 import katalogGucler from '../../data/katalog-gucler.json';
+import mahserKadro from '../../data/mahser-kadro.json';
 import nesneHareket from '../../data/nesne-hareket.json';
 import nesneler from '../../data/nesneler.json';
 import sakatlik from '../../data/sakatlik.json';
 import yuzeyler from '../../data/yuzeyler.json';
-import { setVeriEn } from './motorEn';
+import { setVeriEn, setYaratikEn } from './motorEn';
 
-export const VERILER: unknown[] = [araziBuyuEtkileri, bosslarMuhur, canavarYetenekleri, canavarlarYeni, celestial, dikey, efsanevi, engeller, hareket, hazirla, imza, imzaSilahlari, k74, kagitDusmanlar, kaleKapi, karadul, katalogGucler, nesneHareket, nesneler, sakatlik, yuzeyler];
+export const VERILER: unknown[] = [araziBuyuEtkileri, bosslarMuhur, canavarYetenekleri, canavarlarYeni, celestial, dikey, efsanevi, engeller, hareket, hazirla, imza, imzaSilahlari, k74, kagitDusmanlar, kaleKapi, karadul, katalogGucler, mahserKadro, nesneHareket, nesneler, sakatlik, yuzeyler];
 
 const ALANLAR = [['tr', 'en'], ['ad', 'en'], ['name', 'en'], ['ad', 'adEn'], ['name', 'nameEn']] as const;
 
@@ -47,3 +48,4 @@ export function veriSozlugu(veriler: unknown[] = VERILER): Record<string, string
 }
 
 setVeriEn(veriSozlugu);
+setYaratikEn(veriSozlugu([mahserKadro]));
