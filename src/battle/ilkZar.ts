@@ -1,7 +1,7 @@
 /**
- * Görev METIN-DUZELT PR A (198+; DECISIONS.md METIN-DUZELT PR A): "ilk zar" etkisi (`firstRoll`: Yıldız Falı) yetenek kontrolünde de.
+ * Görev METIN-DUZELT PR A (199+; DECISIONS.md METIN-DUZELT PR A): "ilk zar" etkisi (`firstRoll`: Yıldız Falı) yetenek kontrolünde de.
  * Kontrolün kipine girer (`ruleVersion.ts` `checkBase`; zar atılmayan pasif skorlara girmez) ve kontrolün olayıyla biter (`reduce.ts`
- * `consumeSingles`; saldırı ve kurtulmadaki kural gibi). Etkinin `on` listesinde `check` yalnız 198+ savaşta bulunur (`data/imza.json`
+ * `consumeSingles`; saldırı ve kurtulmadaki kural gibi). Etkinin `on` listesinde `check` yalnız 199+ savaşta bulunur (`data/imza.json`
  * `metin`): eski kayıtta hiçbir şey değişmez. Yaprak modül, saf.
  */
 import { SKILLS } from '../rules/skills';

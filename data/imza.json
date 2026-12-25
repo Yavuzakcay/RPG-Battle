@@ -5,7 +5,7 @@
  "surumK54b": 27,
  "surumK54c": 28,
  "surumK122": 122,
- "surumMetin": 198,
+ "surumMetin": 199,
  "kapaliOrtam": {
   "bolgeler": [
    "derinlikler",
@@ -1932,7 +1932,7 @@
     }
    },
    "ad": "Yüce Taht",
-   "not": "Sürüm 198+: senin direncin ve tur başı geçici canın da 10 tur (öncesinde bir tur)."
+   "not": "Sürüm 199+: senin direncin ve tur başı geçici canın da 10 tur (öncesinde bir tur)."
   },
   "imza:imza_infazci/verdict": {
    "sinif": "imza_infazci",
@@ -2649,7 +2649,7 @@
      "icon": "⭐"
     }
    },
-   "not": "İlk saldırı ya da kurtulma zarı avantajlı; sürüm 198+ yetenek kontrolü de (src/battle/ilkZar.ts).",
+   "not": "İlk saldırı ya da kurtulma zarı avantajlı; sürüm 199+ yetenek kontrolü de (src/battle/ilkZar.ts).",
    "surumMin": 28
   },
   "imza:imza_astrolog/ill-luck-2": {
@@ -2699,7 +2699,7 @@
      "icon": "🌑"
     }
    },
-   "not": "İlk saldırı ya da kurtulma zarı dezavantajlı; sürüm 198+ yetenek kontrolü de (src/battle/ilkZar.ts).",
+   "not": "İlk saldırı ya da kurtulma zarı dezavantajlı; sürüm 199+ yetenek kontrolü de (src/battle/ilkZar.ts).",
    "surumMin": 28
   },
   "imza:imza_astrolog/comet": {
@@ -3288,7 +3288,7 @@
     }
    },
    "ad": "Yetişen Yol",
-   "not": "Sürüm 25+: tur başı dosta ışınlanma (Yetişen Yol: Adım) ve turda bir hasar devralma. Sürüm 198+: 10 tur (öncesinde bir tur)."
+   "not": "Sürüm 25+: tur başı dosta ışınlanma (Yetişen Yol: Adım) ve turda bir hasar devralma. Sürüm 199+: 10 tur (öncesinde bir tur)."
   },
   "imza:imza_hizir/road-step": {
    "sinif": "imza_hizir",
@@ -3800,7 +3800,7 @@
      "menzilFt": 30
     }
    },
-   "not": "Tepki (destek veren Bağlı dostun): başarısız kurtulmaya WIS (en az 1); yalnız başarıya çevirecekse kullanılır. Sürüm 198+: tutmayan saldırı zarına (doğal 1 hariç) ve kontrole de; destek verene sorulur.",
+   "not": "Tepki (destek veren Bağlı dostun): başarısız kurtulmaya WIS (en az 1); yalnız başarıya çevirecekse kullanılır. Sürüm 199+: tutmayan saldırı zarına (doğal 1 hariç) ve kontrole de; destek verene sorulur.",
    "surumMin": 27
   },
   {
@@ -3812,7 +3812,7 @@
      "enAz": 1
     }
    },
-   "not": "Rahibin büyüsüyle (sürüm 198+: her iyileştirmesiyle) bir Bağlı dost iyileşince diğer Bağlı dostlar WIS (en az 1) can kazanır; turda bir; havuzdakilerin payı havuza.",
+   "not": "Rahibin büyüsüyle (sürüm 199+: her iyileştirmesiyle) bir Bağlı dost iyileşince diğer Bağlı dostlar WIS (en az 1) can kazanır; turda bir; havuzdakilerin payı havuza.",
    "surumMin": 27
   },
   {
@@ -3905,7 +3905,7 @@
      "yenilenme": "long"
     }
    },
-   "not": "Tepki: 30 ft içindeki dost 0 HP (sürüm 198+: doğrudan ölse de) ya da Çökmüş: öfke (kullanım harcamaz) + 2 × seviye geçici can, 1 puan kaybı.",
+   "not": "Tepki: 30 ft içindeki dost 0 HP (sürüm 199+: doğrudan ölse de) ya da Çökmüş: öfke (kullanım harcamaz) + 2 × seviye geçici can, 1 puan kaybı.",
    "surumMin": 28
   },
   {
@@ -4060,7 +4060,7 @@
      "yenilenme": "long"
     }
    },
-   "not": "Tepki: 120 ft içindeki dost saldırıyla 0 HP'ye düşünce yanına ışınlanıp 1 HP'de tutarsın (Motivasyon tam); hasarın yarısı sana (en çok seviye × 3). Sürüm 198+: her hasarla düşene ve doğrudan ölene de (öncesinde yalnız saldırı hasarında).",
+   "not": "Tepki: 120 ft içindeki dost saldırıyla 0 HP'ye düşünce yanına ışınlanıp 1 HP'de tutarsın (Motivasyon tam); hasarın yarısı sana (en çok seviye × 3). Sürüm 199+: her hasarla düşene ve doğrudan ölene de (öncesinde yalnız saldırı hasarında).",
    "k54": true
   },
   {

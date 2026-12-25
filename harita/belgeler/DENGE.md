@@ -2,6 +2,23 @@
 
 5. seviye 5 kişilik parti (Bor, Mira, Tavi, Sela, Kael), her senaryo 200 savaş, tohum 1–200, iki taraf da yapay zekâ ile. Komut: `npm run sim -- 200`. Hedef: parti galibiyeti %60–80. Canavar sayıları ve değerleri değiştirilmedi.
 
+## Not: KUCUK-MOTOR — güçlenen ve zayıflayan alt sınıflar (ölçülmedi; toplu ölçüm sonra)
+
+Kart metnine uydurma işinin beklenen etkisi; ölçüm ve sayı ayarı yapılmadı (kullanıcı kararı). Liste PR'larla büyür.
+
+| Alt sınıf | Özellik | Yön | Neden | Kural sürümü |
+|---|---|---|---|---:|
+| Aydınlık Alanı (Cleric) | Kör Eden Parıltı, Koruyucu Hale | zayıfladı | kesin ıska → dezavantaj; tepki zardan önce harcanır | 198 |
+| İzci (Ranger) | Karanlık Geçiş | zayıfladı | kesin ıska → dezavantaj | 198 |
+| Muhterem (Warlock) | Psişik Kalkan | zayıfladı | kesin ıska → dezavantaj; ıskalatırsa sonraki saldırı avantajlı (biraz geri alır) | 198 |
+| Melek (Warlock) | Küllerinden Doğuş | zayıfladı | savaşta bir kez; körlük biraz daha erken bitebilir | 198 |
+| Zamanaltı Öğretisi (Wizard) | Vakit Kaydırma | zayıfladı | düşmanın tutan zarı kesin başarısız değil, yeniden atılır | 198 |
+| Ruhsar (Warlock) | Kara Sayıklama | biraz zayıfladı | tek zar üç durumu birden bitirir | 198 |
+| Ruhsar (Warlock) | Peri Cazibesi | biraz güçlendi | ikinci seçenek: Charmed, sahibine saldıramaz | 198 |
+| Islık Koleji (Bard) | Gölge İrfanı | biraz güçlendi | büyülenen sahibine saldıramaz | 198 |
+| Paradoks (Warlock) | Gecikmeli Darbe | yaklaşık aynı | bütün büyü saldırılarında (artı), hedefte tek mühür (eksi) | 198 |
+| Gulyabani (Warlock) | Korku Kılığı | biraz güçlendi | bütün büyü saldırılarında | 198 |
+
 ## Not: YZ-KARANLIK (2026-12-25, kural sürümü 194) — gece ve karanlık haritalarda donan savaşlar çözüldü; standart senaryoların dengesi değişmedi
 
 Karanlıkta hiç düşman görmeyen yapay zekâ turunu bitirmek yerine arayarak yürüyor. Yalnız ölçüm; ayar yapılmadı, düşman listesine dokunulmadı. "Önce" 192'dir: aradaki 193 (BOYUT-ALT-SINIF) yalnız 7+ seviye Paladin ve Element Çemberi'ni değiştirir, bu partilerde yok.

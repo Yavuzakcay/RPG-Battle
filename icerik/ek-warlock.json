@@ -232,7 +232,7 @@
       },
       "role": {
         "tr": "Kılıç & Lanet",
-        "en": "Kılıç & Lanet"
+        "en": "Sword & Curse"
       },
       "features": [
         {
@@ -244,7 +244,7 @@
           },
           "description": {
             "tr": "Kılıçla Cha ile vurur, lanetli hedefe 19-20'de kritik vurursun; Orta Zırh/Kalkan yetkinliği.",
-            "en": "Kılıçla Cha ile vurur, lanetli hedefe 19-20'de kritik vurursun; Orta Zırh/Kalkan yetkinliği."
+            "en": "You use Cha to strike with your sword and score a critical on 19–20 against a cursed target; proficiency with Medium Armor/Shields."
           },
           "status": "calisir",
           "ilkeller": [
@@ -264,7 +264,7 @@
           },
           "description": {
             "tr": "Lanetli düşman ölünce ruhunu Hayalet olarak emrine alıp dövüştürürsün.",
-            "en": "Lanetli düşman ölünce ruhunu Hayalet olarak emrine alıp dövüştürürsün."
+            "en": "When a cursed enemy dies, you take its soul into your service as a Specter and have it fight for you."
           },
           "status": "calisir",
           "ilkeller": [
@@ -289,7 +289,7 @@
           },
           "description": {
             "tr": "Lanetli saldırınca Tepkiyle d6 atar; 4+ gelirse saldırı otomatik ıskalar.",
-            "en": "Lanetli saldırınca Tepkiyle d6 atar; 4+ gelirse saldırı otomatik ıskalar."
+            "en": "When a cursed creature attacks, you roll a d6 as a Reaction; on a 4+ the attack automatically misses."
           },
           "status": "calisir",
           "ilkeller": [
@@ -309,7 +309,7 @@
           },
           "description": {
             "tr": "Lanetli ölünce Tepkiyle laneti 30 ft içindeki başka hedefe aktarırsın.",
-            "en": "Lanetli ölünce Tepkiyle laneti 30 ft içindeki başka hedefe aktarırsın."
+            "en": "When a cursed creature dies, as a Reaction you move the curse to another target within 30 ft."
           },
           "status": "calisir",
           "ilkeller": [
@@ -335,7 +335,7 @@
       },
       "role": {
         "tr": "Lamba / Element / Taktik Büyü",
-        "en": "Lamba / Element / Taktik Büyü"
+        "en": "Lamp / Element / Tactical Magic"
       },
       "features": [
         {
@@ -427,7 +427,7 @@
           },
           "description": {
             "tr": "Lambaya 5 dostu sokarak kısa dinlenmeyi 10 dakikada tamamlarsın.",
-            "en": "Lambaya 5 dostu sokarak kısa dinlenmeyi 10 dakikada tamamlarsın."
+            "en": "You bring 5 allies into your lamp and finish a Short Rest in 10 minutes."
           },
           "status": "hikaye"
         },
@@ -440,7 +440,7 @@
           },
           "description": {
             "tr": "Hazır 8 taktik büyüden birini yuva yakmadan anında tetikler.",
-            "en": "Hazır 8 taktik büyüden birini yuva yakmadan anında tetikler."
+            "en": "You instantly trigger one of 8 prepared tactical spells without expending a slot."
           },
           "status": "kismi",
           "ilkeller": [
@@ -471,7 +471,7 @@
       },
       "role": {
         "tr": "Peri Cazibesi & Sis",
-        "en": "Peri Cazibesi & Sis"
+        "en": "Fey Charm & Mist"
       },
       "features": [
         {
@@ -482,8 +482,8 @@
             "en": "Fairy Allure"
           },
           "description": {
-            "tr": "Eylemle 10 ft etrafındakileri Wis save atamazlarsa 1 tur Korkutur veya Büyüler.",
-            "en": "As an action you Frighten or Charm those within 10 ft of you for 1 round if they fail a Wis save."
+            "tr": "Eylemle 10 ft etrafındaki düşmanları Wis save atamazlarsa 1 tur Korkutur ya da Büyülersin (uzun dinlenmede yeterlilik bonusu kadar); büyülenen sana saldıramaz.",
+            "en": "As an Action you Frighten or Charm enemies within 10 ft of you for 1 round if they fail a Wis save (a number of times equal to your Proficiency Bonus per Long Rest); a Charmed enemy cannot attack you."
           },
           "status": "calisir",
           "ilkeller": [
@@ -509,7 +509,32 @@
               "kaynak": {
                 "id": "peri",
                 "maliyet": 1
+              },
+              "s198": {
+                "ad": "Peri Cazibesi: Korkut"
               }
+            },
+            {
+              "tur": "durumUygula",
+              "ad": "Peri Cazibesi: Büyüle",
+              "dugme": "buyule",
+              "tetik": "eylem",
+              "hedef": "dusmanlar",
+              "yaricapFt": 10,
+              "durum": "Charmed",
+              "save": {
+                "yetenek": "wis",
+                "dc": [
+                  "cha"
+                ]
+              },
+              "sure": 1,
+              "kaynak": {
+                "id": "peri",
+                "maliyet": 1
+              },
+              "buyuleyen": true,
+              "surumMin": 198
             }
           ]
         },
@@ -522,7 +547,7 @@
           },
           "description": {
             "tr": "Hasar alınca Tepkiyle Görünmez olur ve 60 ft öteye sis içinde ışınlanırsın.",
-            "en": "Hasar alınca Tepkiyle Görünmez olur ve 60 ft öteye sis içinde ışınlanırsın."
+            "en": "When you take damage, as a Reaction you turn Invisible and teleport up to 60 ft away in mist."
           },
           "status": "calisir",
           "ilkeller": [
@@ -569,7 +594,7 @@
           },
           "description": {
             "tr": "Büyülenmeye bağışıklık alır; seni büyülemeye çalışanın büyüsünü geri yansıtırsın.",
-            "en": "Büyülenmeye bağışıklık alır; seni büyülemeye çalışanın büyüsünü geri yansıtırsın."
+            "en": "You gain immunity to being charmed; you reflect the spell back at anyone who tries to charm you."
           },
           "status": "calisir",
           "ilkeller": [
@@ -593,8 +618,8 @@
             "en": "Dark Delirium"
           },
           "description": {
-            "tr": "Eylemle 60 ft içindeki bir düşmanı 1 dakikalığına illüzyon kafesine kilitlersin (uzun dinlenmede bir). WIS kurtarması atamazsa Restrained, Blinded ve Frightened olur; her turunun sonunda her durum için yeniden kurtarma atar, başardığı durum biter.",
-            "en": "As an Action you lock one enemy within 60 ft in a cage of illusion for 1 minute (once per Long Rest). On a failed Wis save it is Restrained, Blinded, and Frightened; at the end of each of its turns it repeats the save for each condition, ending that condition on a success."
+            "tr": "Eylemle 60 ft içindeki bir düşmanı 1 dakikalığına illüzyon kafesine kilitlersin (uzun dinlenmede bir). WIS kurtarması atamazsa Restrained, Blinded ve Frightened olur; her turunun sonunda bir kez yeniden kurtarma atar, başarırsa üçü birden biter.",
+            "en": "As an Action you lock one enemy within 60 ft in a cage of illusion for 1 minute (once per Long Rest). On a failed Wis save it is Restrained, Blinded, and Frightened; at the end of each of its turns it repeats the save once, ending all three conditions on a success."
           },
           "status": "calisir",
           "ilkeller": [
@@ -669,7 +694,10 @@
                 "id": "sayiklama",
                 "maliyet": 1
               },
-              "surumMin": 197
+              "surumMin": 197,
+              "s198": {
+                "tekKurtulma": true
+              }
             }
           ]
         }
@@ -684,7 +712,7 @@
       },
       "role": {
         "tr": "Dokunaç / Soğuk Yavaşlatma",
-        "en": "Dokunaç / Soğuk Yavaşlatma"
+        "en": "Tentacle / Cold Slow"
       },
       "features": [
         {
@@ -696,7 +724,7 @@
           },
           "description": {
             "tr": "Bonus eylemle dokunaç çıkarır (1d8 Soğuk hasarı, hız -10 ft); sualtı nefesi ve yüzme hızı.",
-            "en": "Bonus eylemle dokunaç çıkarır (1d8 Soğuk hasarı, hız -10 ft); sualtı nefesi ve yüzme hızı."
+            "en": "As a Bonus Action you bring forth a tentacle (1d8 Cold damage, speed -10 ft); you can breathe underwater and gain a swimming speed."
           },
           "status": "calisir",
           "ilkeller": [
@@ -719,7 +747,7 @@
           },
           "description": {
             "tr": "Dokunaç 30 ft içindeki dosta vurulan hasarı Tepkiyle 1d8 (S10'da 2d8) azaltır.",
-            "en": "Dokunaç 30 ft içindeki dosta vurulan hasarı Tepkiyle 1d8 (S10'da 2d8) azaltır."
+            "en": "As a Reaction the tentacle reduces the damage dealt to an ally within 30 ft by 1d8 (2d8 at level 10)."
           },
           "status": "calisir",
           "ilkeller": [
@@ -744,7 +772,7 @@
           },
           "description": {
             "tr": "Yuva yakmadan Kara Dokunaçlar atar, konsantrasyonu bozulmaz.",
-            "en": "Yuva yakmadan Kara Dokunaçlar atar, konsantrasyonu bozulmaz."
+            "en": "You cast Black Tentacles without expending a slot, and your concentration on it can't be broken."
           },
           "status": "calisir",
           "ilkeller": [
@@ -775,7 +803,7 @@
           },
           "description": {
             "tr": "5 dostunla birlikte su noktalarını kullanarak 1 mil uzağa ışınlanırsın.",
-            "en": "5 dostunla birlikte su noktalarını kullanarak 1 mil uzağa ışınlanırsın."
+            "en": "With 5 allies, you teleport up to 1 mile away using points of water."
           },
           "status": "hikaye"
         }
@@ -790,7 +818,7 @@
       },
       "role": {
         "tr": "Kozmik Dehşet / Zihin İtaati",
-        "en": "Kozmik Dehşet / Zihin İtaati"
+        "en": "Cosmic Horror / Mental Obedience"
       },
       "features": [
         {
@@ -802,7 +830,7 @@
           },
           "description": {
             "tr": "30 ft içindeki yaratıkla dil sınırı olmaksızın zihinsel iletişim kurarsın.",
-            "en": "30 ft içindeki yaratıkla dil sınırı olmaksızın zihinsel iletişim kurarsın."
+            "en": "You communicate mentally with a creature within 30 ft, with no language barrier."
           },
           "status": "hikaye"
         },
@@ -815,14 +843,20 @@
           },
           "description": {
             "tr": "Saldırgana Tepkiyle Dezavantaj verir, ıskalarsa sonraki vuruşa Avantaj alırsın.",
-            "en": "Saldırgana Tepkiyle Dezavantaj verir, ıskalarsa sonraki vuruşa Avantaj alırsın."
+            "en": "As a Reaction you impose Disadvantage on an attacker; if it misses, you have Advantage on your next attack."
           },
           "status": "calisir",
           "ilkeller": [
             {
               "tur": "tepki",
               "olay": "banaIsabet",
-              "etki": "iskalat"
+              "etki": "iskalat",
+              "s198": {
+                "olay": "hedefAlindi",
+                "etki": "dezavantaj",
+                "kim": "kendi",
+                "iskalayincaAvantaj": true
+              }
             }
           ]
         },
@@ -835,7 +869,7 @@
           },
           "description": {
             "tr": "Zihnin okunamaz; Psychic direnci alır ve yediğin zihinsel hasarı aynen yansıtırsın.",
-            "en": "Zihnin okunamaz; Psychic direnci alır ve yediğin zihinsel hasarı aynen yansıtırsın."
+            "en": "Your mind can't be read; you gain Psychic resistance and reflect the psychic damage you take back in full."
           },
           "status": "calisir",
           "ilkeller": [
@@ -856,7 +890,7 @@
           },
           "description": {
             "tr": "Eylemsiz veya baygın düşmanı savaş sonuna kadar müttefik birim olarak yönetirsin.",
-            "en": "Eylemsiz veya baygın düşmanı savaş sonuna kadar müttefik birim olarak yönetirsin."
+            "en": "You control an Incapacitated or Unconscious enemy as an allied unit until the end of the battle."
           },
           "status": "hikaye"
         }
@@ -871,7 +905,7 @@
       },
       "role": {
         "tr": "Işık & Diriliş Şifası",
-        "en": "Işık & Diriliş Şifası"
+        "en": "Light & Resurrection Healing"
       },
       "features": [
         {
@@ -883,7 +917,7 @@
           },
           "description": {
             "tr": "Seviye+1 adet d6 şifa havuzu kazanır; Bonus eylemle 60 ft'ten can basarsın.",
-            "en": "Seviye+1 adet d6 şifa havuzu kazanır; Bonus eylemle 60 ft'ten can basarsın."
+            "en": "You gain a healing pool of level + 1 d6s; as a Bonus Action you restore Hit Points from up to 60 ft away."
           },
           "status": "calisir",
           "ilkeller": [
@@ -915,7 +949,7 @@
           },
           "description": {
             "tr": "Radiant veya Ateş büyülerinin hasarına Charisma bonusunu eklersin.",
-            "en": "Radiant veya Ateş büyülerinin hasarına Charisma bonusunu eklersin."
+            "en": "You add your Charisma bonus to the damage of your Radiant or Fire spells."
           },
           "status": "calisir",
           "ilkeller": [
@@ -938,7 +972,7 @@
           },
           "description": {
             "tr": "Her dinlenme sonu kendine ve 5 dosta büyük miktarda Geçici Can sağlarsın.",
-            "en": "Her dinlenme sonu kendine ve 5 dosta büyük miktarda Geçici Can sağlarsın."
+            "en": "At the end of every rest you give yourself and 5 allies a large number of Temporary Hit Points."
           },
           "status": "calisir",
           "ilkeller": [
@@ -959,8 +993,8 @@
             "en": "Born from Its Ashes"
           },
           "description": {
-            "tr": "Can 0 olunca patlamayla yarı canla ayağa kalkarsın (Şifa Pınarı'ndan 1 kullanım harcar). 30 ft içindeki düşmanlar CON kurtarması atar: başaramayan 2d8 + CHA Radiant hasar alır ve sonraki turun sonuna dek kör olur, başaran yarısını alır.",
-            "en": "When you drop to 0 Hit Points you rise in an explosion with half your Hit Points (spends 1 use of Healing Spring). Enemies within 30 ft make a Con save: on a failure they take 2d8 + Cha Radiant damage and are Blinded until the end of the next round; on a success they take half."
+            "tr": "Savaşta bir kez, can 0 olunca patlamayla yarı canla ayağa kalkarsın (Şifa Pınarı'ndan 1 kullanım harcar). 30 ft içindeki düşmanlar CON kurtarması atar: başaramayan 2d8 + CHA Radiant hasar alır ve kendi sonraki turunun sonuna dek kör olur, başaran yarısını alır.",
+            "en": "Once per battle, when you drop to 0 Hit Points you rise in an explosion with half your Hit Points (spends 1 use of Healing Spring). Enemies within 30 ft make a Con save: on a failure they take 2d8 + Cha Radiant damage and are Blinded until the end of their next turn; on a success they take half."
           },
           "status": "calisir",
           "ilkeller": [
@@ -995,6 +1029,32 @@
                     }
                   ]
                 }
+              },
+              "s198": {
+                "savastaBir": true,
+                "patlama": {
+                  "sekil": "yayilim",
+                  "boyFt": 30,
+                  "save": {
+                    "yetenek": "con",
+                    "dc": [
+                      "cha"
+                    ],
+                    "yari": true
+                  },
+                  "hasarlar": [
+                    {
+                      "zar": "2d8+$cha",
+                      "hasarTuru": "radiant"
+                    }
+                  ],
+                  "durumlar": [
+                    {
+                      "durum": "Blinded",
+                      "sure": "hedefSonrakiTurSonu"
+                    }
+                  ]
+                }
               }
             },
             {
@@ -1015,7 +1075,7 @@
       },
       "role": {
         "tr": "Dehşet Sureti / Nekrotik",
-        "en": "Dehşet Sureti / Nekrotik"
+        "en": "Dread Form / Necrotic"
       },
       "features": [
         {
@@ -1026,8 +1086,8 @@
             "en": "Guise of Fear"
           },
           "description": {
-            "tr": "Bonus eylemle 1 dakikalığına form değiştirirsin (uzun dinlenmede yeterlilik bonusu kadar): Seviye + CHA Geçici Can kazanır, Korku'ya bağışıklık alırsın. Turda bir kez vurduğun hedef WIS kurtarması atamazsa kendi sonraki turunun sonuna dek Frightened olur. Bu kılıkta boyun üç katından fazla uzar.",
-            "en": "As a Bonus Action you change form for 1 minute (a number of times equal to your Proficiency Bonus per Long Rest): you gain Temporary Hit Points equal to your level + Cha and become immune to Frightened. Once per turn, a target you hit must succeed on a Wis save or be Frightened until the end of its next turn. In this guise you stand more than three times as tall."
+            "tr": "Bonus eylemle 1 dakikalığına form değiştirirsin (uzun dinlenmede yeterlilik bonusu kadar): Seviye + CHA Geçici Can kazanır, Korku'ya bağışıklık alırsın. Turda bir kez silah ya da büyü saldırısıyla vurduğun hedef WIS kurtarması atamazsa kendi sonraki turunun sonuna dek Frightened olur. Bu kılıkta boyun üç katından fazla uzar.",
+            "en": "As a Bonus Action you change form for 1 minute (a number of times equal to your Proficiency Bonus per Long Rest): you gain Temporary Hit Points equal to your level + Cha and become immune to Frightened. Once per turn, a target you hit with a weapon or spell attack must succeed on a Wis save or be Frightened until the end of its next turn. In this guise you stand more than three times as tall."
           },
           "status": "calisir",
           "ilkeller": [
@@ -1076,7 +1136,11 @@
               "kosul": [
                 "bicim:dehset"
               ],
-              "surumMin": 197
+              "surumMin": 197,
+              "s198": {
+                "buyuSaldirisi": true,
+                "sure": "hedefSonrakiTurSonu"
+              }
             },
             {
               "tur": "durumUygula",
@@ -1095,7 +1159,10 @@
               "kosul": [
                 "bicim:dehset"
               ],
-              "surumMin": 197
+              "surumMin": 197,
+              "s198": {
+                "kapali": true
+              }
             },
             {
               "tur": "durumUygula",
@@ -1114,7 +1181,10 @@
               "kosul": [
                 "bicim:dehset"
               ],
-              "surumMin": 197
+              "surumMin": 197,
+              "s198": {
+                "kapali": true
+              }
             },
             {
               "tur": "durumUygula",
@@ -1133,7 +1203,10 @@
               "kosul": [
                 "bicim:dehset"
               ],
-              "surumMin": 197
+              "surumMin": 197,
+              "s198": {
+                "kapali": true
+              }
             },
             {
               "tur": "durumUygula",
@@ -1152,7 +1225,10 @@
               "kosul": [
                 "bicim:dehset"
               ],
-              "surumMin": 197
+              "surumMin": 197,
+              "s198": {
+                "kapali": true
+              }
             }
           ]
         },
@@ -1165,7 +1241,7 @@
           },
           "description": {
             "tr": "Vuruşları Nekrotik yapar ve formdayken fazladan +1 hasar zarı ekler.",
-            "en": "Vuruşları Nekrotik yapar ve formdayken fazladan +1 hasar zarı ekler."
+            "en": "You turn your hits Necrotic and add +1 extra damage die while in your form."
           },
           "status": "calisir",
           "ilkeller": [
@@ -1274,7 +1350,7 @@
       },
       "role": {
         "tr": "Zamansal Kırılma / Gecikme",
-        "en": "Zamansal Kırılma / Gecikme"
+        "en": "Temporal Fracture / Delay"
       },
       "features": [
         {
@@ -1286,7 +1362,7 @@
           },
           "description": {
             "tr": "Tur başı başladığın kareye Zaman İzi bırakırsın; Bonus eylemle o kareye fırsatsız dönersin.",
-            "en": "Tur başı başladığın kareye Zaman İzi bırakırsın; Bonus eylemle o kareye fırsatsız dönersin."
+            "en": "At the start of your turn you leave a Time Trace in the space where you began; as a Bonus Action you return to that space without provoking Opportunity Attacks."
           },
           "status": "calisir",
           "ilkeller": [
@@ -1327,7 +1403,14 @@
               "zar": "1d10",
               "hasarTuru": "force",
               "sure": "hedefTurSonu",
-              "surumMin": 197
+              "surumMin": 197,
+              "s198": {
+                "saldiriTuru": "hepsi",
+                "buyuSaldirisi": true,
+                "sure": "hedefSonrakiTurSonu",
+                "hizCarpan": 0.5,
+                "tek": true
+              }
             },
             {
               "tur": "hasar",
@@ -1338,7 +1421,10 @@
               "hasarTuru": "force",
               "basarisizHizCarpan": 0.5,
               "basarisizSure": "hedefTurSonu",
-              "surumMin": 197
+              "surumMin": 197,
+              "s198": {
+                "kapali": true
+              }
             },
             {
               "tur": "surekliHasar",
@@ -1348,7 +1434,10 @@
               "zar": "1d10",
               "hasarTuru": "force",
               "sure": "hedefTurSonu",
-              "surumMin": 197
+              "surumMin": 197,
+              "s198": {
+                "kapali": true
+              }
             },
             {
               "tur": "hasar",
@@ -1359,7 +1448,10 @@
               "hasarTuru": "force",
               "basarisizHizCarpan": 0.5,
               "basarisizSure": "hedefTurSonu",
-              "surumMin": 197
+              "surumMin": 197,
+              "s198": {
+                "kapali": true
+              }
             },
             {
               "tur": "surekliHasar",
@@ -1369,7 +1461,10 @@
               "zar": "1d10",
               "hasarTuru": "force",
               "sure": "hedefTurSonu",
-              "surumMin": 197
+              "surumMin": 197,
+              "s198": {
+                "kapali": true
+              }
             },
             {
               "tur": "hasar",
@@ -1380,7 +1475,10 @@
               "hasarTuru": "force",
               "basarisizHizCarpan": 0.5,
               "basarisizSure": "hedefTurSonu",
-              "surumMin": 197
+              "surumMin": 197,
+              "s198": {
+                "kapali": true
+              }
             },
             {
               "tur": "surekliHasar",
@@ -1390,7 +1488,10 @@
               "zar": "1d10",
               "hasarTuru": "force",
               "sure": "hedefTurSonu",
-              "surumMin": 197
+              "surumMin": 197,
+              "s198": {
+                "kapali": true
+              }
             },
             {
               "tur": "hasar",
@@ -1401,7 +1502,10 @@
               "hasarTuru": "force",
               "basarisizHizCarpan": 0.5,
               "basarisizSure": "hedefTurSonu",
-              "surumMin": 197
+              "surumMin": 197,
+              "s198": {
+                "kapali": true
+              }
             },
             {
               "tur": "surekliHasar",
@@ -1411,7 +1515,10 @@
               "zar": "1d10",
               "hasarTuru": "force",
               "sure": "hedefTurSonu",
-              "surumMin": 197
+              "surumMin": 197,
+              "s198": {
+                "kapali": true
+              }
             },
             {
               "tur": "hasar",
@@ -1422,7 +1529,10 @@
               "hasarTuru": "force",
               "basarisizHizCarpan": 0.5,
               "basarisizSure": "hedefTurSonu",
-              "surumMin": 197
+              "surumMin": 197,
+              "s198": {
+                "kapali": true
+              }
             }
           ]
         },
@@ -1435,7 +1545,7 @@
           },
           "description": {
             "tr": "Sana gelen saldırının sonucunu Tepkiyle 1 tur ertelersin; sonraki tur o kareye vurur.",
-            "en": "Sana gelen saldırının sonucunu Tepkiyle 1 tur ertelersin; sonraki tur o kareye vurur."
+            "en": "As a Reaction you delay the outcome of an attack against you by 1 round; the next round it strikes that space."
           },
           "status": "calisir",
           "ilkeller": [
@@ -1455,7 +1565,7 @@
           },
           "description": {
             "tr": "30 ft alanda zamanı dondurursun (1 tur); mermiler ve düşmanlar asılı kalır.",
-            "en": "30 ft alanda zamanı dondurursun (1 tur); mermiler ve düşmanlar asılı kalır."
+            "en": "You freeze time within 30 ft (1 round); projectiles and enemies hang suspended."
           },
           "status": "calisir",
           "ilkeller": [
@@ -1477,7 +1587,7 @@
       },
       "role": {
         "tr": "Ölüm Direnci / Yenilenme",
-        "en": "Ölüm Direnci / Yenilenme"
+        "en": "Death Resistance / Regeneration"
       },
       "features": [
         {
@@ -1489,7 +1599,7 @@
           },
           "description": {
             "tr": "Spare the Dying bedava gelir, Ölümsüzler sana vurmadan önce Wis save atar.",
-            "en": "Spare the Dying bedava gelir, Ölümsüzler sana vurmadan önce Wis save atar."
+            "en": "You get Spare the Dying for free, and Undead must make a Wis save before they attack you."
           },
           "status": "calisir",
           "ilkeller": [
@@ -1510,7 +1620,7 @@
           },
           "description": {
             "tr": "Ölüm zarı başardığında veya birini kurtardığında anında HP yenilersin.",
-            "en": "Ölüm zarı başardığında veya birini kurtardığında anında HP yenilersin."
+            "en": "When you succeed on a Death Saving Throw or stabilize someone, you instantly regain HP."
           },
           "status": "calisir",
           "ilkeller": [
@@ -1529,7 +1639,7 @@
           },
           "description": {
             "tr": "Nefes ve yemek ihtiyacın biter; Nekrotik hasara kalıcı Direnç alırsın.",
-            "en": "Nefes ve yemek ihtiyacın biter; Nekrotik hasara kalıcı Direnç alırsın."
+            "en": "You no longer need to breathe or eat; you gain permanent Resistance to Necrotic damage."
           },
           "status": "hikaye"
         },
@@ -1542,7 +1652,7 @@
           },
           "description": {
             "tr": "Bonus eylemle Seviye+Con kadar anında can yeniler ve her tur başı can yenileme (Regen) kazanırsın.",
-            "en": "Bonus eylemle Seviye+Con kadar anında can yeniler ve her tur başı can yenileme (Regen) kazanırsın."
+            "en": "As a Bonus Action you instantly regain level + Con Hit Points and gain regeneration at the start of each turn (Regen)."
           },
           "status": "calisir",
           "ilkeller": [

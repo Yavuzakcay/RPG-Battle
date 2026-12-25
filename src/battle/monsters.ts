@@ -55,6 +55,7 @@ import { castRaw } from './castHook';
 import { korumaKurtarma, korumaOf } from './korumaVurus';
 import { possessSpecOf, possessionProblem, possessionStartEvents } from './possession';
 import { effectiveAc, wardSources } from './divine';
+import { zarDezavantaji } from './reactionHooks';
 import { afterAttackReactions, corrodeEvents, hitReactions, targetedHookReactions, targetedReactions, type HitOutcome } from './reactions';
 import { formMonsterId } from './shapeMonsterCore';
 import { saveVs } from './te99Surum';
@@ -190,6 +191,11 @@ export function monsterAttackEvents(
     const kept = [...elusiveFilter(target, sources)];
     sources.length = 0;
     sources.push(...kept);
+    // Görev KUCUK-MOTOR 1 (198+): tepkiyle dezavantaj, zar atılmadan önce (fırsat saldırısı dahil).
+    const dez = zarDezavantaji(state, actor, target, sources, { melee: !atk.ranged, ranged: atk.ranged, label: atk.name }, rng);
+    if (dez) { sources.push(dez.source); events.push(...dez.events); }
+    const dState = dez ? applyEvents(state, dez.events) : state;
+    const dTarget = dez ? dState.combatants[target.id] as Combatant : target;
     const mode = combineModes(sources);
     const k19i = !!globalRule(state, 'srdK19');
     const targetAc = effectiveAc(state, target) + inReach.cover + (atk.ranged && k19i ? Math.max(0, ...(target.effects ?? []).map((e) => e.acRanged ?? 0)) : 0);
@@ -252,8 +258,8 @@ export function monsterAttackEvents(
     }
     if (guard && hit) extras = guardExtras(extras, guard, profileIn(state, target, false, katalog109On(state) ? actor : undefined));
     // Hedefin isabet tepkisi (Görev R1): Shield ıskalatabilir; Uncanny Dodge, Deflect Attacks hasarı azaltır.
-    hr = hit ? hitReactions(state, {
-      attacker: actor, target, label: atk.name, total, ac: targetAc, critical, melee: !atk.ranged, ranged: atk.ranged,
+    hr = hit ? hitReactions(dState, {
+      attacker: actor, target: dTarget, label: atk.name, total, ac: targetAc, critical, melee: !atk.ranged, ranged: atk.ranged,
       damage: adj.amount + extras.reduce((n, x) => n + x.applied, 0), damageType: dmgType ?? '',
     }, rng) : null;
     zihinHitEnd(zihinPrev);
@@ -264,7 +270,7 @@ export function monsterAttackEvents(
     damageType = dmgType ?? '';
     // KARAR101 (101+, SRD Knocking Out): yakın dövüş canavar saldırısında da (oyuncunun yönettiği çağrı/biçim; yapay zekâ bayıltmaz).
     // Görev BOSS-ESYA-KANCA (113+): isabet tepkisi harcandıysa hasar tepkisi onu görür.
-    const fx = knockOutFx(state, actor, target, !atk.ranged, damageEffects(reactedTarget(state, target, hr?.events), dealt, dmgType ?? '', critical, rng, target.sakatlikOn ? dominantType([{ amount: adj.amount, type: dmgType }, ...extras.map((x) => ({ amount: x.applied, type: x.type }))]) : undefined, vurusParcalari(raw, adj.amount, dmgType, extras)), rng, !!imzaSilahOfKey(atk.imzaSilah)?.bayiltir);
+    const fx = knockOutFx(state, actor, target, !atk.ranged, damageEffects(reactedTarget(dState, dTarget, hr?.events), dealt, dmgType ?? '', critical, rng, target.sakatlikOn ? dominantType([{ amount: adj.amount, type: dmgType }, ...extras.map((x) => ({ amount: x.applied, type: x.type }))]) : undefined, vurusParcalari(raw, adj.amount, dmgType, extras)), rng, !!imzaSilahOfKey(atk.imzaSilah)?.bayiltir);
     events.push({
       type: 'attack_resolved', actorId: actor.id, targetId: target.id, label: atk.name, mode,
       reasons: sources.map((s) => s.reason), d20, natural, total, targetAc: hr?.ac ?? targetAc, hit, critical, fumble,
@@ -279,6 +285,7 @@ export function monsterAttackEvents(
       ...(hr?.reacted ? { reacted: hr.reacted } : {}),
       ...(bonusDice?.length ? { bonusDice } : {}),
     });
+    if (dez && !hit) events.push(...dez.kacinca);
     // Kuyruk 19: kalıcı azalmalar (HP maksimumu, yetenek puanı).
     if (hit) events.push(...drainEvents(state, actor, target, spec, dealt, dmgType ?? '', extras, atk.name, rng));
     // Kuyruk 19: Web Bolt: hız 0, saldıranın sonraki turunun başına dek.

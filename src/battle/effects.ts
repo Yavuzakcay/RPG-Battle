@@ -217,6 +217,7 @@ export function effectTurnEndEvents(state: BattleState, id: string, rng: Rng): B
     if (c.hp <= 0) break;
     const evs: BattleEvent[] = [];
     // Görev B2: o turun sonuna dek süren (Stinking Cloud).
+    if (e.untilOwnTurnEnd && e.turAtla === state.round) continue;
     if (e.untilOwnTurnEnd) evs.push({ type: 'effect_ended', targetId: id, effectId: e.id, name: e.name, reason: 'turn' });
     else if (e.delayed) {
       const d = rollDice(e.delayed.dice, rollTag(rng, { kind: 'damage', by: e.sourceId }));

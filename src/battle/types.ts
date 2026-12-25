@@ -135,7 +135,7 @@ export interface ActiveEffect {
   illusionZone?: string;
   suppressed?: Array<{ condition: string; timer?: ConditionTimer; round?: number; by?: string }>;
   /** Görev YAKINDA-SIFIR (136, paket `sonrakiIsabet`): sonraki isabete ek hasar (harcanınca biter), istenirse saldırılara avantaj. */
-  p136Next?: { dice?: string; type?: string; attack?: string; targetId?: string; adv?: boolean };
+  p136Next?: { dice?: string; type?: string; attack?: string; targetId?: string; adv?: boolean; /** 198+: büyü saldırısında ve fırsat saldırısında da (ilk saldırıda harcanır). */ herSaldiri?: boolean };
   /** Görev YAKINDA-SIFIR (136): saldırı zarı eklentisi (paket `sonrakiIsabet.bonus`; `p136hook.ts` `attackMods136`). */
   attackBonus136?: number;
   /** Görev YAKINDA-SIFIR (136, paket `surekliHasar.iyilesinceBiter`): taşıyıcı iyileşince biter (kanama). */
@@ -584,6 +584,8 @@ export interface ActiveEffect {
   deathWard?: boolean;
   /** Görev B2: kendi turunun sonunda biter (Stinking Cloud: o turun sonuna dek Poisoned). */
   untilOwnTurnEnd?: boolean;
+  /** Görev KUCUK-MOTOR 1 (198+): `untilOwnTurnEnd` bu turda (sıra taşıyandayken konmuş etki) işlemez: taşıyanın SONRAKİ turunun sonu. */
+  turAtla?: number;
   /** KANCA-122: taşıyanın bir sonraki turunun başında biter (zarEtkisi `tepkiYok`: "bir sonraki turunun başına kadar"). */
   untilOwnTurnStart?: boolean;
   /** KANCA-122 B3 (Dalgıç Derin Nefes): su soluma (nefes sayacı yok; `breathesWater`). */
@@ -1011,7 +1013,7 @@ export interface Combatant {
   /** Kuyruk K54b: Mevzi İşareti altıgeninde kurtulma bonusu (reducer sonu `syncAuras`). */
   wardSave?: number;
   /** Kuyruk K54b: Omuz Ver: başarısız kurtulmaya bonus verebilecek bağlı dost (reducer sonu `syncAuras`). */
-  /** `hepsi` (METIN-DUZELT, 198+): saldırı ıskasında ve kontrolde de; tepki verilmeden önce destek verene sorulur. */
+  /** `hepsi` (METIN-DUZELT, 199+): saldırı ıskasında ve kontrolde de; tepki verilmeden önce destek verene sorulur. */
   shoulderBy?: { id: string; bonus: number; hepsi?: true };
   /** Kuyruk K54c (Geride Kalan): Moral/Yıpranmanın normal üst sınırı (Yaralı Kalp tavanı üçte bir; eksik puan bundan). */
   yipranmaNormal?: number;

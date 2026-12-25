@@ -148,7 +148,7 @@
       },
       "role": {
         "tr": "Hayvan Dostu",
-        "en": "Hayvan Dostu"
+        "en": "Friend of Animals"
       },
       "features": [
         {
@@ -160,7 +160,7 @@
           },
           "description": {
             "tr": "Büyülü hayvan çağırır (HP = Seviye x 5); Bonus eylemle saldırı emri verirsin.",
-            "en": "Büyülü hayvan çağırır (HP = Seviye x 5); Bonus eylemle saldırı emri verirsin."
+            "en": "You summon a magical animal (HP = level x 5); as a Bonus Action you command it to attack."
           },
           "status": "calisir",
           "ilkeller": [
@@ -184,7 +184,7 @@
           },
           "description": {
             "tr": "Bonus eylemle hayvana Dash/Disengage/Dodge yaptırır; vuruşları büyülü sayılır.",
-            "en": "Bonus eylemle hayvana Dash/Disengage/Dodge yaptırır; vuruşları büyülü sayılır."
+            "en": "As a Bonus Action you have the animal Dash, Disengage, or Dodge; its strikes count as magical."
           },
           "status": "calisir",
           "ilkeller": [
@@ -225,7 +225,7 @@
           },
           "description": {
             "tr": "Kendine attığın büyüyü (örn: Acele / Haste) hayvana da bedava uygularsın.",
-            "en": "Kendine attığın büyüyü (örn: Acele / Haste) hayvana da bedava uygularsın."
+            "en": "You also apply a spell you cast on yourself (e.g. Haste) to the animal for free."
           },
           "status": "calisir",
           "ilkeller": [
@@ -246,7 +246,7 @@
       },
       "role": {
         "tr": "Boyut Sıçraması",
-        "en": "Boyut Sıçraması"
+        "en": "Dimensional Leap"
       },
       "features": [
         {
@@ -258,7 +258,7 @@
           },
           "description": {
             "tr": "Portal sezer; Bonus eylemle ilk vuruşu Güç yapıp +1d8 (S11'de 2d8) ekler.",
-            "en": "Portal sezer; Bonus eylemle ilk vuruşu Güç yapıp +1d8 (S11'de 2d8) ekler."
+            "en": "You sense portals; as a Bonus Action you turn your first hit into Force damage and add +1d8 (2d8 at level 11)."
           },
           "status": "calisir",
           "ilkeller": [
@@ -283,7 +283,7 @@
           },
           "description": {
             "tr": "Bonus eylemle Ethereal Step basıp duvarların ve engellerin içinden geçersin.",
-            "en": "Bonus eylemle Ethereal Step basıp duvarların ve engellerin içinden geçersin."
+            "en": "As a Bonus Action you use Ethereal Step to pass through walls and obstacles."
           },
           "status": "calisir",
           "ilkeller": [
@@ -303,7 +303,7 @@
           },
           "description": {
             "tr": "Vuruşlardan önce 10 ft ışınlanır; 2 farklı hedefe vurursa 3. ekstra vuruş alır.",
-            "en": "Vuruşlardan önce 10 ft ışınlanır; 2 farklı hedefe vurursa 3. ekstra vuruş alır."
+            "en": "You teleport 10 ft before each attack; if you hit 2 different targets, you get a third, extra attack."
           },
           "status": "calisir",
           "ilkeller": [
@@ -326,7 +326,7 @@
           },
           "description": {
             "tr": "Hasar alınca Tepkiyle o turun tüm hasarını yarıya indirir.",
-            "en": "Hasar alınca Tepkiyle o turun tüm hasarını yarıya indirir."
+            "en": "When you take damage, as a Reaction you halve all damage you take that turn."
           },
           "status": "calisir",
           "ilkeller": [
@@ -348,7 +348,7 @@
       },
       "role": {
         "tr": "Böcek Sürüsü / İtme",
-        "en": "Böcek Sürüsü / İtme"
+        "en": "Insect Swarm / Push"
       },
       "features": [
         {
@@ -423,7 +423,7 @@
           },
           "description": {
             "tr": "Bonus eylemle sürünün seni 1 dk boyunca havaya kaldırıp uçurmasını sağlarsın.",
-            "en": "Bonus eylemle sürünün seni 1 dk boyunca havaya kaldırıp uçurmasını sağlarsın."
+            "en": "As a Bonus Action you have your swarm lift you into the air and carry you in flight for 1 minute."
           },
           "status": "calisir",
           "ilkeller": [
@@ -472,7 +472,7 @@
           },
           "description": {
             "tr": "Hasar alınca Tepkiyle Direnç alır ve 30 ft öteye ışınlanırsın.",
-            "en": "Hasar alınca Tepkiyle Direnç alır ve 30 ft öteye ışınlanırsın."
+            "en": "When you take damage, as a Reaction you gain Resistance and teleport up to 30 ft away."
           },
           "status": "calisir",
           "ilkeller": [
@@ -504,7 +504,7 @@
       },
       "role": {
         "tr": "Pusu / Karanlık Görünmezliği",
-        "en": "Pusu / Karanlık Görünmezliği"
+        "en": "Ambush / Unseen in the Dark"
       },
       "features": [
         {
@@ -516,7 +516,7 @@
           },
           "description": {
             "tr": "60 ft Darkvision; karanlıkta görene bile Görünmezdir; ilk tur +1d8 vurur.",
-            "en": "60 ft Darkvision; karanlıkta görene bile Görünmezdir; ilk tur +1d8 vurur."
+            "en": "60 ft Darkvision; in darkness you are Invisible even to those who can see in it; in the first round you deal +1d8."
           },
           "status": "calisir",
           "ilkeller": [
@@ -540,7 +540,7 @@
           },
           "description": {
             "tr": "Wisdom kurtarma zarı yetkinliği (Proficiency) kazanır.",
-            "en": "Wisdom kurtarma zarı yetkinliği (Proficiency) kazanır."
+            "en": "You gain Proficiency in Wisdom saving throws."
           },
           "status": "calisir",
           "ilkeller": [
@@ -564,7 +564,7 @@
           },
           "description": {
             "tr": "Iskaladığı saldırı olursa bedava 1 ekstra vuruş daha kazanır.",
-            "en": "Iskaladığı saldırı olursa bedava 1 ekstra vuruş daha kazanır."
+            "en": "If one of your attacks misses, you gain 1 free extra attack."
           },
           "status": "calisir",
           "ilkeller": [
@@ -583,14 +583,19 @@
           },
           "description": {
             "tr": "Saldırgana Tepkiyle dezavantaj verdirir.",
-            "en": "Saldırgana Tepkiyle dezavantaj verdirir."
+            "en": "As a Reaction you impose Disadvantage on an attacker."
           },
           "status": "calisir",
           "ilkeller": [
             {
               "tur": "tepki",
               "olay": "banaIsabet",
-              "etki": "iskalat"
+              "etki": "iskalat",
+              "s198": {
+                "olay": "hedefAlindi",
+                "etki": "dezavantaj",
+                "kim": "kendi"
+              }
             }
           ]
         }
@@ -605,7 +610,7 @@
       },
       "role": {
         "tr": "Peri Karizması / Zihin",
-        "en": "Peri Karizması / Zihin"
+        "en": "Fey Charisma / Mind"
       },
       "features": [
         {
@@ -639,7 +644,7 @@
           },
           "description": {
             "tr": "Charmed/Frightened save avantajı; etkiyi Tepkiyle başkasına saptırır.",
-            "en": "Charmed/Frightened save avantajı; etkiyi Tepkiyle başkasına saptırır."
+            "en": "You have Advantage on saves against Charmed/Frightened; as a Reaction you redirect the effect to someone else."
           },
           "status": "calisir",
           "ilkeller": [
@@ -664,7 +669,7 @@
           },
           "description": {
             "tr": "Yuva harcamadan SRD'deki bir peri yaratığını (örn. Sprite) müttefik olarak çağırırsın.",
-            "en": "Yuva harcamadan SRD'deki bir peri yaratığını (örn. Sprite) müttefik olarak çağırırsın."
+            "en": "Without expending a slot you summon a fey creature from the SRD (e.g. a Sprite) as an ally."
           },
           "status": "calisir",
           "ilkeller": [
@@ -697,7 +702,7 @@
           },
           "description": {
             "tr": "Yuva yakmadan Sis Adımı (Misty Step) atar, yanına dost alıp ışınlar.",
-            "en": "Yuva yakmadan Sis Adımı (Misty Step) atar, yanına dost alıp ışınlar."
+            "en": "You cast Misty Step without expending a slot and can take an ally next to you along."
           },
           "status": "calisir",
           "ilkeller": [
@@ -729,7 +734,7 @@
       },
       "role": {
         "tr": "Büyü Bozan Avcı",
-        "en": "Büyü Bozan Avcı"
+        "en": "Spellbreaking Hunter"
       },
       "features": [
         {
@@ -741,7 +746,7 @@
           },
           "description": {
             "tr": "Yaratığın dirençlerini öğrenir; Bonus eylemle işaretleyip turda ilk vuruşa +1d6 hasar ekler.",
-            "en": "Yaratığın dirençlerini öğrenir; Bonus eylemle işaretleyip turda ilk vuruşa +1d6 hasar ekler."
+            "en": "You learn a creature's resistances; as a Bonus Action you mark it and add +1d6 damage to your first hit each turn."
           },
           "status": "calisir",
           "ilkeller": [
@@ -771,7 +776,7 @@
           },
           "description": {
             "tr": "İşaretli hedefin kurtarma zarlarına karşı zarlarına +1d6 ekler.",
-            "en": "İşaretli hedefin kurtarma zarlarına karşı zarlarına +1d6 ekler."
+            "en": "You add +1d6 to your rolls against saving throws forced by your marked target."
           },
           "status": "hikaye"
         },
@@ -784,7 +789,7 @@
           },
           "description": {
             "tr": "Düşman büyü atarken Tepkiyle vurur; save atamazsa büyü iptal olur.",
-            "en": "Düşman büyü atarken Tepkiyle vurur; save atamazsa büyü iptal olur."
+            "en": "While an enemy is casting a spell, you strike it as a Reaction; on a failed save the spell is cancelled."
           },
           "status": "calisir",
           "ilkeller": [
@@ -806,7 +811,7 @@
           },
           "description": {
             "tr": "Hedef sana save attırınca vurursun; tutarsa zarı otomatik başarırsın.",
-            "en": "Hedef sana save attırınca vurursun; tutarsa zarı otomatik başarırsın."
+            "en": "When your target forces you to make a save, you strike it; if you hit, you automatically succeed on the roll."
           },
           "status": "hikaye"
         }
@@ -821,7 +826,7 @@
       },
       "role": {
         "tr": "Ejderha Bineği",
-        "en": "Ejderha Bineği"
+        "en": "Dragon Mount"
       },
       "features": [
         {
@@ -833,7 +838,7 @@
           },
           "description": {
             "tr": "Küçük Ejderha çağırır; Bonus eylemle ısırtır (1d6), vuruşlara element hasarı ekler.",
-            "en": "Küçük Ejderha çağırır; Bonus eylemle ısırtır (1d6), vuruşlara element hasarı ekler."
+            "en": "You summon a Small Dragon; as a Bonus Action you have it bite (1d6), and it adds elemental damage to your hits."
           },
           "status": "calisir",
           "ilkeller": [

@@ -262,7 +262,7 @@ export function executeHide(state: BattleState, actor: Combatant, rng: Rng): Com
       ? [{ effect: 'disadvantage' as const, reason: (actor.effects ?? []).find((e) => e.checkDis?.includes('dex'))?.name ?? 'Dezavantaj' }] : []),
     // Kuyruk 16 K16E (kural sürümü 2): korkan yaratık (kaynak görüş hattında) yetenek kontrolünde dezavantajlı.
     ...(checkBasePasif(state, actor) === 'disadvantage' ? [{ effect: 'disadvantage' as const, reason: 'Frightened' }] : []),
-    // Görev METIN-DUZELT (198+): Yıldız Falı'nın ilk zarı Gizlen'de de.
+    // Görev METIN-DUZELT (199+): Yıldız Falı'nın ilk zarı Gizlen'de de.
     ...ilkKontrol(actor),
     // Kuyruk AS1b (sürüm 71+ alt soy etkisi): Gizlen kontrolü dezavantajı (Blue, Storm; karanlıkta Parlayan Ruh).
     ...(soyCheckDis(state, actor, 'stealth') ? [{ effect: 'disadvantage' as const, reason: 'Alt soy' }] : []),
