@@ -34,6 +34,7 @@ import { combineModes, environmentSources, invertMode } from '../rules/modes';
 import { getEnvironment } from '../data';
 import type { Cover } from '../map/terrain';
 import { fail, finish, isTargetable, type CommandResult, type Failure, damageProfile, isIntangible } from './common';
+import { metinDuzelt2On } from './metinDuzelt2Surum';
 import { coverFrom, sightBlockedBetween, type LineOfFire } from './cover';
 import { areaOriginFt, areaReachesAltitude } from './altitude';
 import { airPoint } from './airArea';
@@ -213,6 +214,8 @@ export interface AreaSave {
   monster?: { attackName: string; /** NEFES-IKI-KIP (171+): saldırının kendi ek zarları (nefes kipi). */ saveEk?: Array<{ dice: string; type: string }> };
   /** NEFES-IKI-KIP (171+): alandaki dostlar bu kadar HP iyileşir (`areaHealEvents`). */
   dostIyilestir?: DostIyilestir;
+  /** Görev METIN-DUZELT PR B (199+): alandaki dostlara (kendisi hariç) hasardan önce geçici can. */
+  dostGecici?: number;
   /** NEFES-IKI-KIP: hasar direnci ve bağışıklığı yok sayar. */
   direncYokSay?: true;
   /** NEFES-IKI-KIP (171+): hedefin herhangi bir zayıflığı ve hasar türüne bağlı kurtarma dezavantajı bu alanda işler. */
@@ -280,6 +283,13 @@ export function areaSaveEvents(state: BattleState, actor: Combatant, pick0: Area
   // Görev KATALOG-GUC-TAM (109+): canavar alan saldırısının ikinci hasar türü (zar bir kez).
   const extraRolls = save.monster && katalog109On(state) && pick.reached.length > 0 ? saveExtraRolls(state, actor, save.monster.attackName, rng, save.monster.saveEk) : [];
   let current = applyEvents(state, events);
+  // Görev METIN-DUZELT PR B (199+): nefesin alanındaki dostlar önce geçici can kazanır (Sigma: Rainbow Burst); hasar ondan düşer.
+  if (save.dostGecici) {
+    const gecici = pick.reached.filter(({ c }) => c.side === actor.side && c.id !== actor.id && (c.tempHp ?? 0) < (save.dostGecici ?? 0))
+      .map(({ c }): BattleEvent => ({ type: 'temp_hp', targetId: c.id, amount: save.dostGecici ?? 0, label: save.label }));
+    events.push(...gecici);
+    current = applyEvents(current, gecici);
+  }
   for (const { c, cover } of pick.reached) {
     const t = current.combatants[c.id];
     if (!t || !isTargetable(t)) continue;
@@ -364,7 +374,7 @@ export function monsterAreaOf(actor: Combatant, index: number, state?: Pick<Batt
       ...(a2d ? { damageDice: a2d.dice, damageType: a2d.type } : {}),
       monster: { attackName: atk.name, ...(atk.saveEk ? { saveEk: atk.saveEk } : {}) },
       ...(atk.dostIyilestir ? { dostIyilestir: atk.dostIyilestir } : {}), ...(atk.herZayiflik ? { herZayiflik: true as const } : {}),
-      ...(atk.direncYokSay ? { direncYokSay: true as const } : {}) },
+      ...(atk.direncYokSay ? { direncYokSay: true as const } : {}), ...(atk.dostGecici && metinDuzelt2On(state) ? { dostGecici: atk.dostGecici } : {}) },
   };
 }
 

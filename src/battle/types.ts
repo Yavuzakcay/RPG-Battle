@@ -876,6 +876,10 @@ export interface CombatantAttack {
   dostIyilestir?: import('../data/types').DostIyilestir;
   /** NEFES-IKI-KIP eki 2 (Star Flame Breath): hasar hedefin direncini ve bağışıklığını (emme dahil) yok sayar; zayıflık işler. */
   direncYokSay?: true;
+  /** Görev METIN-DUZELT PR B (199+): alandaki dostlar (kendisi hariç) bu kadar geçici can kazanır, hasardan önce. */
+  dostGecici?: number;
+  /** Görev METIN-DUZELT PR B (199+): yalnız tuttuğu yaratığa yapılır; değer en büyük hedef boyu. */
+  tuttugu?: import('../data/types').CreatureSize;
   /** NEFES-IKI-KIP: hedefin herhangi bir hasar türüne zayıflığı ve kurtarma dezavantajı bu saldırıda işler. */
   herZayiflik?: true;
   /** NEFES-IKI-KIP: saldırının kendi ek hasar zarları (yoksa `data/katalog-gucler.json` `saveEk`, saldırı adıyla). */

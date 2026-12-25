@@ -3214,7 +3214,8 @@
   "horned-huntsman": {
    "ozel": {
     "yeni": {
-     "gizlenZemin": "forest"
+     "gizlenZemin": "forest",
+     "isaretZari": "1d8"
     }
    }
   },

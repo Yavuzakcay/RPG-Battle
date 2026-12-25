@@ -111,7 +111,8 @@ const HATLAR = {
     ek: [{ tr: ' ve 1 tur Blinded olur', en: 'has the Blinded condition for 1 round' },
       { tr: ' ve 1 tur Blinded olur', en: 'has the Blinded condition for 1 round' },
       { tr: ' ve 1 tur Blinded olur', en: 'has the Blinded condition for 1 round' }],
-    sonra: { tr: 'Alandaki dostlar 30 geçici can kazanır.', en: 'Allies in the area gain 30 Temporary Hit Points.' },
+    // METIN-DUZELT PR B (199): geçici can motorda da (`dostGecici`); hasar önce ondan düşer.
+    sonra: { tr: 'Alandaki dostlar hasardan önce 30 geçici can kazanır.', en: 'Allies in the area gain 30 Temporary Hit Points before the damage.', gecici: 30 },
     ekVeri: [1, 1, 1].map(() => ({ conditions: [{ condition: 'Blinded', owner: 'target', end: 'turnEnd', rounds: 1 }] })),
     bag: { tr: 'Binicisine ışıltı direnci ve uzun dinlenmede 2 kez d20 yeniden atma verir.', en: 'Grants its rider Resistance to Radiant damage and lets it reroll a d20 twice per Long Rest.' },
     pasif: { tr: 'Taşıyıcının CHA puanı 20 olunca: 60 ft içindeki dostlar Blinded ve Charmed durumlarına bağışık olur.', en: 'When the carrier\'s Charisma is 20: allies within 60 feet are immune to the Blinded and Charmed conditions.' },
@@ -169,8 +170,8 @@ function melee(name, bonus, dice, type, reachFt, repeat, extras = [], extraRider
     ek: extras.length ? { extra: extras.map((e) => ({ dice: e.dice, type: e.type })) } : undefined,
   };
 }
-/** Kurtarma zarlı saldırı (nefes, bakış…). `area`: AttackArea; yoksa tek hedef (`rangeFt`). */
-function saveAttack(name, { ability, dc, dice, type, area, rangeFt, recharge, half = true, extras = [], target, failText, repeat = 0, bonusAction = false }) {
+/** Kurtarma zarlı saldırı (nefes, bakış…). `area`: AttackArea; yoksa tek hedef (`rangeFt`). `tuttugu`: yalnız tuttuğu, en çok bu boydaki yaratığa (METIN-DUZELT, 199+). */
+function saveAttack(name, { ability, dc, dice, type, area, rangeFt, recharge, half = true, extras = [], target, failText, repeat = 0, bonusAction = false, tuttugu = undefined }) {
   const x = extrasOf(extras);
   const where = area ? areaEn(area) : (target ?? `one creature the attacker can see within ${rangeFt} feet`);
   const fail = dice ? `${avg(dice)} (${dice}) ${EN_TUR(type)} damage${x.en}${failText ? `, and ${failText}` : ''}.` : `${failText[0].toUpperCase()}${failText.slice(1)}.`;
@@ -181,7 +182,7 @@ function saveAttack(name, { ability, dc, dice, type, area, rangeFt, recharge, ha
     save: { ability, dc, halfOnSave: half }, ranged: true, range: [r, r],
     ...(dice ? { damageDice: dice, damageType: type } : {}),
     ...(x.rider || failText ? { rider: [x.rider, failText].filter(Boolean).join('. ') } : {}),
-    ...(recharge ? { recharge } : {}), repeat, ...(area ? { area } : {}),
+    ...(recharge ? { recharge } : {}), repeat, ...(area ? { area } : {}), ...(tuttugu ? { tuttugu } : {}),
   };
 }
 function areaEn(a) {
@@ -229,7 +230,7 @@ function captiveDragon() {
       'Trait: Groggy Veil (ilk 2 tur yarım uçuş, INT kurtarma dezavantajı)',
       'Trait: Armor\'s Betrayal (Hex zırhı kancası)',
       'Trait: Ten Stones Resonance (Dragon of Hexonia\'ya evrim)',
-      'Multiattack (kısmi): Crushing Presence ayrı eylem (alan 60 ft türetildi)',
+      'Crushing Presence: alan 60 ft türetildi',
       'Continent Roar Breath: ikinci hasar (8d8 thunder), 30 ft savrulma ve kalıcı Çatlak Kaya yüzeyi',
       'Tail: 20 ft itme',
       'Legendary Actions: Seal Pull; Wing Storm sonrası 50 ft uçuş',
@@ -296,7 +297,7 @@ function dragonOfHexonia(variant) {
       'Trait: Out-of-Time Storm (iki inisiyatif 30 ve 15; turda bir tepkisiz iptal)',
       'Trait: Spell-Reflecting Crystal Shell (büyü yansıtma)',
       'Trait: Size Shift (serbest eylemle boyut değiştirme)',
-      'Multiattack (kısmi): Sovereign Presence ayrı eylem (alan 60 ft türetildi)',
+      'Sovereign Presence: alan 60 ft türetildi',
       'Judgment Breath: ikinci hasar (20d10 radiant), atomlarına ayırma, gökten dikey sütun seçeneği',
       'Shaper Claw: 1 tur AC −3; Landslide Tail: 15 ft yarıçapta 40 ft savurma',
       'Seal That Strips Darkness (1/UD): anlatı eylemi',
@@ -414,10 +415,10 @@ function emberEgg() {
 function oceanNightmare(phase) {
   const sea = phase === 2;
   const tentacle = melee('Tentacle', 20, '4d8+11', 'bludgeoning', 30, 3, [{ dice: '2d8', type: 'cold' }], 'The target has the Grappled condition (escape DC 24) and the Restrained condition (up to 8 targets)');
-  const fling = saveAttack('Fling', { ability: 'dex', dc: 25, dice: '5d10', type: 'bludgeoning', rangeFt: 60,
+  const fling = saveAttack('Fling', { ability: 'dex', dc: 25, dice: '5d10', type: 'bludgeoning', rangeFt: 60, tuttugu: 'H',
     target: 'the Huge or smaller creature it is grappling, thrown up to 60 feet', failText: 'the target has the Prone condition' });
   const storm = saveAttack('Storm Lightning', { ability: 'dex', dc: 25, dice: '8d10', type: 'lightning', rangeFt: 120, recharge: 5, target: 'up to three creatures within 120 feet' });
-  const swallow = saveAttack('Abyssal Swallow', { ability: 'dex', dc: 26, dice: '4d10+11', type: 'piercing', rangeFt: 30, half: false,
+  const swallow = saveAttack('Abyssal Swallow', { ability: 'dex', dc: 26, dice: '4d10+11', type: 'piercing', rangeFt: 30, half: false, tuttugu: 'H',
     target: 'one Huge or smaller creature it is grappling', failText: 'the target is swallowed (up to 4): it has the Blinded and Restrained conditions, has Total Cover, and takes 6d6 Acid damage at the start of each turn' });
   const ink = saveAttack('Ink Cloud', { ability: 'con', dc: 24, area: { shape: 'emanation', sizeFt: 30, origin: 'self', targets: 'all' }, recharge: 5, half: false, bonusAction: true,
     failText: 'the target has the Blinded and Poisoned conditions' });
@@ -440,7 +441,6 @@ function oceanNightmare(phase) {
       'Trait: Siege Monster, Freedom of Movement, Dread Tide (30 ft aura), Alpha Resonance',
       ...(sea ? ['Trait: Wounded Dreamer, Dreamer Stirs (0 HP\'de ölmez; Faz 3 Titan of Nightmare)', 'Abyssal Swallow: yutma ve kusma yok; Ink Cloud kalıcı bulut değil (tek seferlik kurtarma)']
         : ['Trait: Hull Crusher (gemi gövdesine vuruş), Ship Sinks (700 HP bitince gemi batar, Faz 2)']),
-      'Multiattack (kısmi): yerine geçen seçenekler ayrı eylem; Fling yalnız tuttuğu hedef; Storm Lightning tek hedef (en çok 3)',
       'Tentacle: aynı anda en çok 8 hedef',
       'Legendary Actions: Tidal Surge itmesi',
     ],
@@ -485,11 +485,11 @@ function oceanNightmare(phase) {
 function titanOfNightmare() {
   const tentacle = melee('Eldritch Tentacle', 22, '5d8+12', 'bludgeoning', 45, 3, [{ dice: '3d8', type: 'psychic' }], 'The target has the Grappled condition (escape DC 26) and the Restrained condition (up to 12 targets)');
   const gaze = saveAttack('Maddening Gaze', { ability: 'int', dc: 27, dice: '8d10', type: 'psychic', rangeFt: 120, failText: 'the target has the Stunned condition for 1 round' });
-  const fling = saveAttack('Cosmic Fling', { ability: 'dex', dc: 28, dice: '6d10', type: 'bludgeoning', extras: [{ dice: '3d8', type: 'force' }], rangeFt: 90,
+  const fling = saveAttack('Cosmic Fling', { ability: 'dex', dc: 28, dice: '6d10', type: 'bludgeoning', extras: [{ dice: '3d8', type: 'force' }], rangeFt: 90, tuttugu: 'H',
     target: 'the Huge or smaller creature it is grappling, thrown to a point within 90 feet, and each creature within 10 feet of the landing point', failText: 'the target has the Prone condition' });
   const lightning = saveAttack('Void-Lightning Strike', { ability: 'dex', dc: 27, dice: '8d10', type: 'lightning', extras: [{ dice: '4d10', type: 'psychic' }], rangeFt: 180,
     target: 'up to three creatures within 180 feet', failText: 'the target can\'t maintain Concentration for 1 round' });
-  const swallow = saveAttack('Abyssal Swallow', { ability: 'dex', dc: 28, dice: '4d10+12', type: 'piercing', rangeFt: 45, half: false,
+  const swallow = saveAttack('Abyssal Swallow', { ability: 'dex', dc: 28, dice: '4d10+12', type: 'piercing', rangeFt: 45, half: false, tuttugu: 'H',
     target: 'one Huge or smaller creature it is grappling', failText: 'the target is swallowed (up to 6), taking 8d6 Acid plus 6d6 Psychic damage at the start of each turn' });
   return {
     id: 'titan-of-nightmare', name: 'Titan of Nightmare', size: 'G', ac: 26, hp: 1150, speed: 40, fly: 60, swim: 120,
@@ -508,7 +508,6 @@ function titanOfNightmare() {
       'Durum bağışıklığı: 12 durum (yalnız Dungeondex)',
       'Trait: Siege Monster, Non-Euclidean Aura (60/90 ft Cosmic Madness), Alpha Resonance',
       'Trait: The Sleeper Awakens — yarı canda Faz 2 bloğu yalnız günlük notu; zorlu arazi, 15 ft çekim, 90 ft aura ve 4 dokunaç yok',
-      'Multiattack (kısmi): Maddening Gaze ayrı eylem; yerine geçen seçenekler ayrı eylem',
       'Eldritch Tentacle: aynı anda en çok 12 hedef',
       'Cosmic Fling / Abyssal Swallow: yalnız tuttuğu hedef; fırlatma, yutma ve kusma yok',
       'Void-Lightning Strike: en çok 3 hedef (tek hedef), ikinci hasar (4d10 psychic) ve konsantrasyon yasağı',
@@ -615,8 +614,8 @@ function imzaFeatures(hat, i, id, dc) {
   }
   if (hat === 'sigma' && s) {
     const pct = Math.round(GEM2.prizma.oran[i] * 100);
-    out.push(['bonus', 'Crystal Invisibility', `Görünmez olur (Invisible); saldırınca ya da nefes verince bitmez.${s.konumGizli ? ' Görünmezken yeri açığa çıkmadıkça rakipler onu hedef seçemez; saldırısı ya da nefesi yerini sonraki kendi turuna dek açar (See Invisibility, Truesight, Blindsight ve Faerie Fire görür; alan hasarı işler).' : ''} Canı azami canının yarısına inince görünmezlik kırılır ve bir daha giremez.`,
-      `It becomes Invisible; attacking or using its breath doesn't end it.${s.konumGizli ? ' While invisible, enemies can\'t target it unless its location is revealed; an attack or breath reveals it until the start of its next turn (See Invisibility, Truesight, Blindsight, and Faerie Fire see it; area damage still applies).' : ''} When it drops to half its Hit Point maximum the invisibility breaks and it can't use this again.`]);
+    out.push(['bonus', 'Crystal Invisibility', `Görünmez olur (Invisible); saldırınca ya da nefes verince bitmez. Görünmezken de hedef seçilebilir: ona saldırılar dezavantajlı, onun saldırıları avantajlıdır; hedefini görmeyi isteyen büyüler ona yapılamaz (See Invisibility, Truesight, Blindsight ve Faerie Fire onu gösterir). Canı azami canının yarısına inince görünmezlik kırılır ve bir daha giremez.`,
+      `It becomes Invisible; attacking or using its breath doesn't end it. It can still be targeted while invisible: attack rolls against it have Disadvantage and its own have Advantage, and spells that require seeing the target can\'t be cast on it (See Invisibility, Truesight, Blindsight, and Faerie Fire show it). When it drops to half its Hit Point maximum the invisibility breaks and it can't use this again.`]);
     out.push(['trait', 'Prism Ward', `Aldığı büyü hasarının %${pct}'i büyüyü yapana aynı türde yansır.`, `${pct}% of the spell damage it takes is reflected back to the caster as the same damage type.`]);
   }
   if (hat === 'delta' && s) {
@@ -693,8 +692,8 @@ function gemDragon(hat, i) {
   // Nefes ekinin tamamı savaşta: saldırı eki + 109+ katalog-gucler `ekler` (ya da ek yalnız saldırı eki tablosunda ve eksiği yok).
   const katmanli = !!(KATALOG_GUC[id]?.ekler?.[breathName] ?? KATALOG_GUC[id]?.ekler?.[eskiNefes]) || (!!ekVeri && !H.ekEksik?.[j]);
   const ek = H.ek[j];
-  const breath = saveAttack(breathName, { ability: E.yet, dc: E.dc, dice: zar, type: btype, recharge: 5,
-    area: { shape: 'cone', sizeFt: S.cone, origin: 'self', targets: 'all' }, failText: `the target ${ek.en}` });
+  const breath = { ...saveAttack(breathName, { ability: E.yet, dc: E.dc, dice: zar, type: btype, recharge: 5,
+    area: { shape: 'cone', sizeFt: S.cone, origin: 'self', targets: 'all' }, failText: `the target ${ek.en}` }), ...(adult && H.sonra?.gecici ? { dostGecici: H.sonra.gecici } : {}) };
   // GEM-TAM Faz 2 (134): Alfa Tidal Surge (eylem, Recharge 5–6): kendi merkezli alan, STR kurtarma; başarısızlıkta itme + Prone +
   // ezici hasar (nefes zarının ~%25'i); alan 3 tur su yüzeyi (katalog-gucler `ekler`/`alanBirak`).
   const DG = GEM2.dalga;

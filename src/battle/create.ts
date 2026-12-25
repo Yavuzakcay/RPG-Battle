@@ -825,6 +825,7 @@ export function combatantFromMonster(
       // Alanlı save saldırısı (nefes, koni, çizgi…; Görev R4).
       ...(a.save && (a.area ?? monsterAttackArea(a.damage)) ? { area: a.area ?? monsterAttackArea(a.damage) } : {}),
       ...kipAlanlari(a),
+      ...(v >= METIN_DUZELT2_VERSION ? { ...(a.dostGecici ? { dostGecici: a.dostGecici } : {}), ...(a.tuttugu ? { tuttugu: a.tuttugu } : {}) } : {}),
       text: a.damage,
     })),
     multiattack: monster.multiattack ?? false,

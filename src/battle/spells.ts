@@ -68,6 +68,8 @@ import { hexLabel, occupantAt, speedHexes } from './movement';
 import type { Cover } from '../map/terrain';
 import { damageEffects } from './damage-effects';
 import { atSlot, fail, finish, isTargetable, upcastDiceCount, withinFiveFt, type CommandResult, damageProfile } from './common';
+import { metinDuzelt2On } from './metinDuzelt2Surum';
+import { yeniOzel } from './yeniImzaCore';
 import { elusiveFilter, saveDamage, traitSources } from './classTraits';
 import { turnKey } from './economy';
 import { concentrationEvent, spendSlot } from './slots';
@@ -763,7 +765,9 @@ function executeCastWith2(state: BattleState, actor: Combatant, cmd: CastCommand
   // Subtle Spell: bileşensiz büyü görülmez; Counterspell tetiklenmez.
   const watched = !cmd.metamagic?.includes('subtle') && Object.values(state.combatants).some((c) => c.side !== actor.side && c.reactions?.some((r) => r.kind === 'counterspell'))
     // Kuyruk P9: ek paket tepkisi `dusmanBuyuAtiyor` (büyü yapılırken kancası `registerCastHook`).
-    || (!cmd.metamagic?.includes('subtle') && Object.values(state.combatants).some((c) => c.side !== actor.side && c.paket?.ozellikler.some((f) => f.ilkeller.some((p) => p.tur === 'tepki' && p.olay === 'dusmanBuyuAtiyor'))));
+    || (!cmd.metamagic?.includes('subtle') && Object.values(state.combatants).some((c) => c.side !== actor.side && c.paket?.ozellikler.some((f) => f.ilkeller.some((p) => p.tur === 'tepki' && p.olay === 'dusmanBuyuAtiyor'))))
+    // Görev METIN-DUZELT PR B (199+): Spell Eater (Spelltoad) tepki değil: karşı tarafta büyüyü izleyen başka kimse yokken de işler.
+    || (metinDuzelt2On(state) && Object.values(state.combatants).some((c) => c.side !== actor.side && !!yeniOzel(state, c)?.buyuYiyen));
   if (!watched) return castSpell(state, actor, cmd, spell, rng);
   const saldiri = saldiriSuzgeciAl();
   // Görev YZ-HIZ: yapay zekânın alan denemesinde Counterspell'e uğrayan büyü (durdurulsun ya da büyücü save'i geçsin) zaten seçilmez:

@@ -263,7 +263,7 @@ export const IMZA = {
       ['action', 'Hunting Horn (1/savaş)', 'Boruyu öttürür, üç Azılı Kurt çağırır.', 'It sounds its horn, calling three Tuskwolves.'],
       ['bonus', 'Hide', 'Bonus eylemle Gizlen.', 'It takes the Hide action as a Bonus Action.'],
       ['legendary', 'Vanish', '30 ft uzağa yer değiştirir.', 'It moves 30 feet away without provoking.']],
-    mek: { gizlenZemin: 'forest' },
+    mek: { gizlenZemin: 'forest', isaretZari: '1d8' },
     calisanEk: [['trait', 'Forest Only', 'Bonus eylemle Gizlen yalnız ormanlık zeminde (çalılık, ağaç ya da ağaç dibi).', 'It can take the Hide action as a Bonus Action only on forested ground (brush, a tree, or next to one).']],
   },
 
