@@ -4,15 +4,23 @@ Tarih: 2026-12-25. Yalnız rapor: veri, kod ve test değişmedi. İlk denetim (1
 
 **Soru:** Oyuncunun gördüğü kartta yazıp oyunda olmayan etkiler hangileri? Dört grup: bizim 13 alt sınıf, katalog eşyaları, SRD'de olmayan yaratıklar, 108 paket alt sınıfı.
 
-**Sonuç:** Denetim sürüyor; özet gruplar bitince buraya yazılacak.
+**Sonuç:** Dört grup da gerçek motorda denendi. Kartta yazıp oyunda olmayanlar:
+
+- **Bizim 13 alt sınıf:** 84 özelliğin 24'ünde eksik var (7'si çok fark edilir, 1'i hiç çalışmıyor).
+- **Katalog eşyaları:** 935 güçte 33 satır (18'i çok fark edilir). 14 güç hiç çalışmıyor; altısı boss taşlarının Savaş Sanatı.
+- **Bizim yaratıklar:** 204 yaratıkta 27 satır (9'u çok fark edilir). Füzyonlar ve Cugguller temiz.
+- **108 paket alt sınıfı:** 452 özelliğin 206'sı metindeki gibi, 216'sı eksik, 30'u hiç çalışmıyor. İlk raporun 193 satırından 188'i duruyor, 58 yeni satır var.
+- **4. grup açık:** ilk rapordaki 83 "Evet" satırını ALT-SINIF-VERI-1 düzeltiyor, hiçbiri henüz birleşmedi. Birleştikçe burada yeniden denenecek.
+
+En çok fark edilecek 20 eksik ve alt sınıf başına döküm 7. bölümde.
 
 ## Nasıl okunur
 
-- Türkçe kart metni, verideki ve koddaki gerçek etkiyle karşılaştırıldı (kural sürümü 191, güncel `birlesik`). Kuşkulu satırlar geçici betikle gerçek motorda denendi; betikler depoda yok.
+- Türkçe kart metni, verideki ve koddaki gerçek etkiyle karşılaştırıldı (güncel `birlesik`). Güçler geçici betiklerle gerçek motorda denendi; betikler depoda yok. İlk denemeler kural sürümü 191'de yapıldı, 193'te yeniden koşuldu: ilk üç grupta sonuç aynı, dördüncüde değişen beş güç yazıldı.
 - **Tamamlanır mı?** Var olan parçalarla yapılabilir mi: **Evet** (yalnız veri ya da metin), **Kısmen** (bir parçası yapılır), **Hayır** (yeni motor işi).
 - **Fark:** oyuncu ne kadar fark eder: çok ya da az.
 - **Denendi mi:** "motorda" gerçek motorda görüldü; "denenmedi" yalnız veri ve kod okundu.
-- `kismi` ve `hikaye` işaretli güçler listede yok: kart eksikliği zaten söylüyor. Yalnız sayısı biraz farklı olanlar satır olmadı, her grubun sonunda topluca sayıldı.
+- İlk üç grupta `kismi` ve `hikaye` işaretli güçler listede yok: kart eksikliği zaten söylüyor. 4. grupta onlar da denendi. Yalnız sayısı biraz farklı olanlar satır olmadı, her grubun sonunda topluca sayıldı.
 - Ters yön (oyunda olup metinde olmayan) ayrı tabloda.
 
 ## 1. Bizim 13 alt sınıf
@@ -226,3 +234,452 @@ Kâğıt düşmanların sınıf güçleri 4. grupta, eşyaları 2. grupta sayıl
 | Cosmic Phoenix, Titan of Nightmare, Dragon of Hexonia; altı Mühür Ruhu | Süzülme (üç kadim), Hexonia'nın 80 ft kazması, Kong ve Kurt çizgilerinin tırmanma hızı kartta yok | az |
 
 Yalnız sayısı, süresi ya da alanı biraz farklı: **9** (Terrifying Glare ve Lesser Wail'in korkusu bir tur uzun; Batak Yayını'nın tepki engeli yaratığın turuna dek; kaya Cuggulunun Prone'u kendiliğinden kalkıyor; Altın Yargı Sütunu 10 yerine 20 ft; üç kadimin "inde" bir fazla Legendary Resistance'ı; Deltatiny yoldaşın dinlenme gücü yalnız uzun dinlenmede).
+
+## 4. 108 paket alt sınıfı
+
+`icerik/ek-*.json`: 108 alt sınıf, **452** özellik (405 `calisir`, 9 `kismi`, 38 `hikaye`). İlk rapor yalnız okumayla yapılmıştı; bu sefer her özellik gerçek motorda oynandı: düğmesi var mı, etkisi oluyor mu, hakkı düşüyor mu, süresi bitiyor mu, seçeneklerin hepsi geliyor mu. `hikaye` olanlarda yalnız şuna bakıldı: metinde savaş etkisi var mı? Önce kural 191'de, BOYUT-ALT-SINIF birleşince 193'te bütün sınıflar yeniden; yalnız onun değiştirdiği beş güç farklı çıktı.
+
+**Sonuç:** 452 özelliğin **206**'sı metindeki gibi, **216**'sında en az bir etki eksik, **30**'u hiç çalışmıyor. İlk rapordaki 193 satırın 188'i duruyor; 58 yeni satır var, 28'i çok fark edilir.
+
+**Bu grup açık.** İlk rapordaki 83 "Evet" satırını ALT-SINIF-VERI-1 düzeltiyor; hiçbiri `birlesik`'e girmedi. PR'ları birleştikçe düzelen satırlar burada yeniden denenecek (liste en altta).
+
+- Bu gruptaki her satır motorda denendi; "Denendi mi" sütunu bu yüzden yok.
+- **Sv.** kartın yazdığı seviye. Cleric, Sorcerer ve Warlock'ta 1., Druid, Wizard ve Cleric'te 2. seviye yazan 47 özellik oyunda 3. seviyede geliyor (alt sınıf o zaman seçiliyor); Dungeondex hâlâ 1 ve 2 yazıyor. Onlar 3. seviyede denendi.
+- "Bir tur kuralı": süresi 1 yazan etki savaş turunun sonunda bitiyor; ayrıntı 2. ortak nedende.
+
+### Ortak nedenler (biri düzelince birçok güç düzelir)
+
+1. **Tam bu güçler için yazılmış alanlar veride hiç kullanılmıyor.** P12'de `vertigo`, `vertigoKontrol`, `buyuVer.rastgeleListe`, `buyuDegisimi.kitapCikis` ve `ikizOkul`, `buyuSakla.dostTetikler`, `zarHavuzu.patlar`, `gucDeposu.depo` ile `buyuHasari` yazılmış, testleri var; `icerik/` dosyalarının hiçbiri onları yazmıyor. Kartı "kısmi" olan dokuz özelliğin sekizi yalnız veriyle tamamlanır (dokuzuncusu, Gölge Kılığı, 193'te tamamlandı).
+2. **"1 tur" savaş turunun sonunda bitiyor.** Eşyalardaki 4. nedenin aynısı: sıran sondaysa etki kimseye denk gelmeden kayboluyor. 16 güç; liste aşağıda. Süre "hedefin sonraki turunun sonu" yazılabiliyor.
+3. **Vuruşa bağlı ek büyü saldırısında yok.** Eldritch Blast ya da Fire Bolt isabet edince Kabir Elleri, Gecikmeli Darbe ve Yerçekimi İtişi hiçbir şey yapmıyor; silahla vurunca yapıyor.
+4. **Paketin büyülediği (Charmed) düşman sana yine saldırabiliyor.** Eşyalardaki 2. neden: Gölge İrfanı.
+5. **"Öldürünce" yalnız kendi öldürdüğünde.** Dostun düşürdüğü düşman sayılmıyor: Ruh Yankısı, Közün Şifası, Mezarlık Azizi.
+6. **"Yeniden attır" ve "dezavantaj" yerine kesin sonuç.** Tepkiyle zarı değiştiren güçlerin çoğu isabeti doğrudan ıskaya ya da ıskayı doğrudan isabete çeviriyor. Ters yön tablosunun en büyük kısmı bu.
+7. **Koşul okunmuyor.** Zarı yenileyen ya da sonucu zorlayan ilkeller ve karşı vuruş `kosul` alanına bakmıyor; Sarsılmaz İnanç öfkesiz, Element Alanı'nın karşı vuruşu her haritada çalışıyor (`src/battle/paket/sans.ts`).
+8. **Saldırıyı saptıran tepkiler** (Eğilip Bükülme, Gölge Kalkanı, İçgüdüsel Sapma) yalnız isabette, kurtarmasız; yanında başka düşman yoksa hasarı saldıranın kendisi yiyor.
+9. **Dolu altıgene duvar.** Taktiksel Duvar ve Tezahür'ün engeli dolu altıgene konursa eylem ya da hak gidiyor, duvar gelmiyor, uyarı yok.
+
+**Karanlık isteyen dört güç** (Karanlık Yürüyüşü, Karanlıkta Sıçrama, Gölge Kefen, Gölgeden Gölgeye) gece haritalarında çalışıyor. Gündüz haritalarında ve Maden Ocağı ile Mantar Mağarası'nda kapalı: bu iki mağara, Game Master isteğe bağlı karanlık kuralını açmadıkça aydınlık sayılıyor. Şehir Meydanı'nın gecesinde de fenerler yüzünden haritanın yalnız %5'inde açık.
+
+### Hiç çalışmayan güçler (27 yeni)
+
+İlk raporda zaten satırı olan üç güç de hiç çalışmıyor: Parıltılı Suret, Dolu Sadak, Yerçekimi İtişi (düzeltme tablosunda).
+
+| Alt sınıf | Sv. | Özellik | Metinde var, oyunda yok | Tamamlanır mı? | Fark |
+|---|---|---|---|---|---|
+| Şaman Yolu (`saman-yolu`) | 10 | Yaban Sezgisi (`ruh-yuruyusu`, hikâye) | "Harita tehlikelerini ve yaratık yerlerini sezersin": ikisi de yok | **Kısmen.** Yaratık yeri `algi` (`titresimFt`); tehlikeyi gösteren yok | az |
+| Fırtına Manastırı (`firtina-alani`) | 2 | Azami Şimşek (`yikici-simsek`) | "Yıldırım veya ses hasarında zar atmaz, en yükseği uygularsın": Call Lightning, Shatter, Thunderwave ve kendi Gök Darbesi zarı normal atıyor | **Hayır.** Zarı değiştiren ilkel yalnız silahın kendi hasar türüne bakıyor | çok |
+| Uyku Çemberi (`uyku-cemberi`) | 6 | Mehtap Sığınağı (`ay-isigi-siginagi`, hikâye) | "10 ft aura, dostların Gizlilik ve kurtarmasına +5": aura yok | **Kısmen.** Kurtarma `aura` (`kurtulmaBonusu`); Gizlilik yok | çok |
+| Hokkabaz (`hokkabaz`) | 18 | Usta Kılıç ve Büyü (`gelismis-savas-buyusu`) | "Seviyeli büyü attığın tur bonus eylemle vuruş": tek sınıflı Fighter'da düğme hiç açılmıyor. Alt sınıf büyü yuvası vermiyor; tür büyüsü (Drow, Wood Elf) de sayılmıyor | **Hayır.** Yuva veren ilkel yok | çok |
+| Yıldız Ruhu Disiplini (`astral-disiplini`) | 6 | Ruh Maskesi (`astral-maske`, hikâye) | "1 Ki ile 120 ft Darkvision, Sezgi'de avantaj": ikisi de yok | **Evet.** `algi` (`karanlikGorusFt`, Focus ile); Sezgi savaşta kullanılmıyor | az |
+| Azizlik Disiplini (`azizlik-disiplini`) | 11 | Seri Şifa (`flurry-sifasi`, hikâye) | "Flurry vuruşlarında bedava Şifa ya da Zarar Eli": Flurry düz vuruyor | **Kısmen.** `iyilestirme` ya da `ekHasar` + `kosul: flurryVurusu` | çok |
+| Karanlık Disiplini (`karanlik-disiplini`) | 3 | Karanlık Hünerler (`golge-sanatlari`) | "2 Ki ile Karanlık, İzsiz Geçiş, Sessizlik, Karanlıkta Görüş": dördü de "Uygun büyü slotu kalmadı" diye reddediliyor; Ki ile yapmanın yolu yok | **Kısmen.** Paketin kendi sayacıyla (`kaynak`); Focus'a bağlanamıyor | çok |
+| İntikam Töresi (`intikam-yemini`) | 7 | Kaçınılmaz Avcı (`kacinilmaz-avci`, hikâye) | "Fırsat saldırısı vurunca yarı hızla ilerler": yok | **Evet.** `tepki` (`firsatSaldirisi`, `hareketEt`) | az |
+| Muhafız Töresi (`muhafiz-yemini`) | 15 | Boyut Karşıtı Vuruş (`boyut-karsiti-vurus`, hikâye) | "Düşman büyüyü başarınca ona 2d8 + CHA Güç": yok | **Evet.** `tepki` (`kurtulmaAttirildi`, `hasarEkle`) | çok |
+| Çoban (`coban`) | 15 | Efsun Ortaklığı (`buyu-paylasimi`) | "Kendine attığın büyüyü hayvana da uygularsın": hayvana hiç gitmiyor, yanındaki en zayıf dosta gidiyor (Barkskin ile denendi) | **Hayır.** İlkel çağrılanları dışlıyor | çok |
+| İbliskıran (`ibliskiran`) | 7 | Gayb Siperi (`dogaustu-savunma`, hikâye) | "İşaretli hedefin zorladığı kurtarmalara +1d6": yok | **Hayır** | çok |
+| İbliskıran (`ibliskiran`) | 15 | Ters Vuruş (`karsi-darbe`, hikâye) | "Hedef sana kurtarma attırınca vurursun, tutarsa kendiliğinden başarırsın": yok | **Hayır** | çok |
+| Kamufle (`kamufle`) | 17 | Ecel Kardeşi (`olumun-dostu`, hikâye) | "Yan hedefe Sneak'in tamamı": yan hedefe hasar hiç yok (3. seviyedeki Gölge Islığı da hasarını vurduğuna veriyor) | **Hayır** | çok |
+| Dedektif (`dedektif`) | 9 | Keskin Göz (`keskin-goz`, hikâye) | "Yarım hızla yürüdüğün tur Algı ve İnceleme avantajlı": Ara eyleminde tek zar | **Kısmen.** `zarEtkisi` (kontrole avantaj); hız koşulu yok | az |
+| Sessiz Ecel (`suikastci`) | 9 | Zehir Ustalığı (`zehir-ustaligi`, hikâye) | "Zehrin kurtarma DC'sine DEX eklenir": yok | **Hayır** | az |
+| Öncü (`kasif`) | 3 | Çevik Sıyrılma (`cevik-siyrilma`, hikâye) | "Düşman 5 ft'e gelince tepkiyle yarı hızla kaçarsın": yok | **Evet.** `tepki` (`dusmanYaklasti`, `hareketEt`) | çok |
+| Ceren Ürperten (`ceren-urperten`) | 1 | Telepatik Sezgi (`telepatik-sezgi`, hikâye) | "Düşmanın sonraki eylemini görürsün ya da tepkiyle dezavantaj": ikisi de yok | **Hayır** | çok |
+| Otonom Evren (`otonom-evren`) | 1 | Terazi Ayarı (`dengeyi-geri-yukle`, hikâye) | "60 ft içinde avantaj ve dezavantajı tepkiyle sıfırlar": yok | **Evet.** `tepki` (`hedefAlindi`, `avantajSifirla`) | çok |
+| Kargışçı (`kargisci`) | 14 | Sonsuz Lanet (`sonsuz-lanet`) | "Lanet başka hedefe geçer": işaret geçiyor ama lanetin hiçbir etkisi yok (19–20 kritik lanetsize de var) | **Kısmen.** Önce Kargış Bağı'nın kritiği `isaretli:` koşuluna bağlanmalı | çok |
+| Cin (`cin`) | 14 | Dile Benden Ne Dilersen (`sinirli-dilek`, kısmi) | "Hazır 8 büyüden birini yuva yakmadan": ekranda ne düğmesi ne listesi var. Motor kabul ediyor, menü yalnız bildiğin büyüleri gösteriyor | **Evet.** `buyuVer.rastgeleListe` (ortak neden 1) | çok |
+| Muhterem (`muhterem`) | 14 | Zihinsel İtaat (`zihinsel-itaat`, hikâye) | "Eylemsiz ya da baygın düşmanı savaş sonuna dek yönetirsin": yok | **Kısmen.** `kontrolEt` (`kurtulmasiz`); eylemsiz olmayana da kurtarmayla açılır | çok |
+| Hortlak (`hortlak`) | 10 | Zamana Meydan Okuma (`zamana-meydan-okuma`, hikâye) | "Nekrotik hasara kalıcı direnç": yok | **Evet.** `direnc` | az |
+| Sığınak Öğretisi (`siginak-ogretisi`) | 10 | Sağlam Siper (`gelismis-koruma`, hikâye) | "Counterspell ve Dispel Magic'e yeterlilik bonusu": yok | **Hayır** | az |
+| Simya Öğretisi (`simya-ogretisi`) | 14 | Büyük Başyapıt (`buyuk-basyapit`, hikâye) | "Taşı tüketip laneti siler ya da ölüyü diriltirsin": yok | **Hayır** | az |
+| Uzay Bükme Öğretisi (`uzay-bukme-ogretisi`) | 2 | Ağırlık Ayarı (`yogunluk-ayari`, hikâye) | "Ağırlığı iki katına çıkarır (hız −10 ft) ya da yarıya indirir (zıplama iki kat)": yok | **Evet.** `hiz` (düşmana −10; zıplama `ziplamaFt` yalnız kendine) | az |
+| Harp Öğretisi (`harp-ogretisi`) | 14 | Misillemeli Sapma (`misillemeli-sapma`, hikâye) | "Tepki kalkanı açınca 3 hedefe seviyenin yarısı Güç": yok | **Hayır** | çok |
+| Hattat Öğretisi (`hattat-ogretisi`) | 6 | Kitabın Ruhu (`kitabin-ruhu`, kısmi) | "Büyüyü kitabın durduğu altıgenden atarsın": kitap gelmiyor, büyü hep senden çıkıyor | **Evet.** `buyuDegisimi.kitapCikis` (ortak neden 1) | çok |
+
+### Kısmen eksik güçler (31 yeni)
+
+| Alt sınıf | Sv. | Özellik | Metinde var, oyunda yok | Tamamlanır mı? | Fark |
+|---|---|---|---|---|---|
+| Kaos Yolu (`kaos-yolu`) | 10 | Denge Arayışı (`denge-arayisi`, kısmi) | "Hasar alınca d8 vertigo'yu yeniden atarsın": vertigo değişmiyor. Yerine tutmayan ilk kurtarman ya da kontrolün sormadan yeniden atılıyor ve hak gidiyor | **Evet.** `vertigoKontrol` (`hasardaYenile`) | az |
+| Kaos Yolu (`kaos-yolu`) | 14 | Kaosa Dizgin (`kontrol-saglama`, kısmi) | "d8'i iki kez atıp seçersin": yerine tutmayan saldırı ya da kurtarma iki d20 ile yeniden atılıyor | **Evet.** `vertigoKontrol` (`ikiAtSec`) | az |
+| Kutsal Hiddet Yolu (`vahset-yolu`) | 3 | Kutsal Gazap ve Diriliş (`kutsal-gazap-dirilis`) | "Radiant/Necrotic": seçim yok, hep Radiant | **Hayır.** Tür seçimi yok | az |
+| Kutsal Hiddet Yolu (`vahset-yolu`) | 10 | Mukaddes Nara (`kutsal-ciglik`) | "Bir sonraki saldırı ve kurtarma": bir tur kuralı yüzünden senden önce oynamış dost hiç yararlanmıyor | **Evet.** `sure` | çok |
+| Ağıt Koleji (`agit-koleji`) | 6 | Ruh Yankısı (`ruh-yankisi`) | "Ölen yaratığın karesi": yalnız Bard kendi öldürünce; dost öldürünce alan kurulmuyor | **Hayır.** Dostun öldürmesini duyan tetik yok | çok |
+| Akrobat Koleji (`akrobat-koleji`) | 10 | Akrobatik Siper (`akrobatik-siper`) | "Manevra yaptığın tur +2 AC": manevraya bağlı değil, ayrı bir bonus eylem; Kılıç Raksı ile aynı turda olmuyor. Bir tur kuralı da var | **Kısmen** | az |
+| Harp Koleji (`harp-koleji`) | 10 | Savaş Çığlığı (`savas-cigligi`) | "Dosta bonus eylem hakkı": hak yok, dost kendi tepkisiyle hemen bir kez vuruyor | **Hayır** | az |
+| Fırtına Manastırı (`firtina-alani`) | 8 | Gök Darbesi (`ilahi-vurus`) | "Şimşek veya Gök Gürültüsü": seçim yok, hep Lightning | **Hayır.** Tür seçimi yok | az |
+| Yakamoz Manastırı (`yakamoz-alani`) | 17 | Gece Azizi (`gece-azizi`) | "Auradaki tüm dostlara": aura değil. Savaş başında 30 ft içinde olanlar savaş boyu alıyor, sonradan gelen hiç almıyor | **Hayır.** `aura`da AC yok | az |
+| Savaş Manastırı (`savas-alani`) | 2 | İsabetli Vuruş (`kesin-vurus`) | "Kendi isabet zarına anında +10": zarı görmeden, önceden bonus eylemle | **Evet.** `zarYenile` (`arti`) | az |
+| Uyku Çemberi (`uyku-cemberi`) | 14 | Düş Seyyahı (`dusler-gezgini`) | "Işınlanma Çemberi açarsın": çember yok, yalnız sen 120 ft ışınlanıyorsun | **Hayır** | az |
+| Anka Çemberi (`anka-cemberi`) | 10 | Közün Şifası (`kozun-sifasi`) | "Ölen düşman yerde kor bırakır": yalnız Druid kendi öldürünce | **Hayır.** Ruh Yankısı ile aynı | çok |
+| Çürüyüş Çemberi (`curuyus-cemberi`) | 10 | Spor Fırtınası (`spor-bulutu`) | "Kör edici": Blinded bir tur kuralıyla bitiyor, sırası geçmiş düşmanda işe yaramıyor. Hasar var | **Evet.** `sure` | az |
+| Pehlivan (`pehlivan`) | 10 | Koca Dev (`gelismis-dev`, hikâye) | "Rün pasifleri güçlenir": yok. 1d8 var | **Hayır** | az |
+| Ninja (`ninja`) | 18 | Usta Hamle (`ustun-taktik`, kısmi) | "Havuz genişler, zarlar patlar": savaşta değişen bir şey yok; yalnız zarın bitmişse savaşa 2 zarla başlıyorsun | **Evet.** `zarHavuzu.patlar` | az |
+| Hokkabaz (`hokkabaz`) | 7 | Kılıç ve Büyü (`savas-buyusu`) | "Tılsım attığın tur bonus eylemle vuruş": alt sınıf cantrip vermiyor. Tek sınıflı Fighter'da düğme ancak tür ya da feat cantrip'iyle açılıyor | **Evet.** `buyuVer` | çok |
+| Sancaktar (`sancaktar`) | 3 | Sancak Çağrısı (`ilham-veren-can`) | "İkinci Soluk bastığında": Second Wind hakkın gidiyor, kendi 1d10'un gelmiyor. 5. seviyede 5 can (Second Wind ortalama 10) | **Evet.** İkinci `iyilestirme` | çok |
+| Ejderha Disiplini (`ejderha-disiplini`) | 6 | Kanatlı Sıçrayış (`ejderha-kanatlari`) | "Step of the Wind basınca kanat": ayrı bonus eylem ve ayrı 1 Focus; Step of the Wind ile aynı turda olmuyor | **Kısmen** | az |
+| Seyyah (`seyyah`) | 3 | Boyut Büyüsü ve Işınlanma Vuruşu (`boyut-buyusu-isinlanma-vurusu`) | "İlk vuruşu Güç yapar": silahın kendi hasarı değişmiyor, yalnız ek zar Force | **Hayır** | az |
+| Ejder Muhafızı (`ejder-muhafizi`) | 3 | Yadigar Yoldaşı (`ejderha-yoldasi`) | "Vuruşlara element hasarı ekler": 7. seviyeye dek yok | **Evet.** `cagirGuclendir` ya da `ekHasar` | az |
+| İllüzyonist (`illuzyonist`) | 17 | Efsun Çalan (`buyu-hirsizi`) | "Çalıp kendin atarsın": büyü kesiliyor ama çalınan büyü menüde hiç çıkmıyor; çıksa da DC'si 0 | **Hayır.** `src/ui/hud.ts` `spellMenu` yalnız bildiğin büyüleri listeliyor | çok |
+| Taktisyen (`taktisyen`) | 3 | Uzaktan Taktik (`uzaktan-taktik`) | "Dostun vuruşuna avantaj": bir tur kuralı yüzünden dost senden önce oynadıysa hiç yararlanmıyor | **Evet.** `sure` | çok |
+| Silahşör (`silahsor`) | 9 | Zarif Tehdit (`zarif-tehdit`) | "Senden başkasına vuramaz ya da dostu büyülersin": vurabiliyor, yalnız dezavantajlı ve bir tur kuralıyla; dost büyüleme yok | **Kısmen** | az |
+| Alevbaz (`alevbaz`) | 1 | Termal İntikal (`termal-intikal`) | "1 tur kor alanı, hız −10 ft": alan o turun sonunda sönüyor; hız cezası yerine zorlu arazi | **Evet.** `sure` | çok |
+| Titan Kanı (`titan-kani`) | 6 | Sismik Adım (`sismik-adim`) | "15 ft zemin; STR atamayan yıkılır": yalnız sonradan giren zar atıyor, içinde duran atmıyor. Alan o turun sonunda bitiyor | **Evet.** `zaman: turBasi`, `sure` | çok |
+| Hortlak (`hortlak`) | 14 | Kopmaz Beden (`kopmaz-beden`) | "Her tur başı can yenileme": yalnız canın yarının altındayken | **Evet.** Koşulu kaldırmak | az |
+| Aldatma Öğretisi (`aldatma-ogretisi`) | 10 | Çift Tılsım (`ikiz-buyuleme`, kısmi) | "Tek hedefli Büyüleme büyüsü 2 hedefe": yalnız yukarı slotta hedef eklenen büyülerde (Hold Person, Charm Person, Banishment). Suggestion, Dominate Person ve Monster, Power Word Stun, Irresistible Dance reddediliyor | **Evet.** `buyuDegisimi.ikizOkul` | az |
+| Serap Öğretisi (`serap-ogretisi`) | 6 | Zihin Karışıklığı (`zihin-karisikligi`) | "Sersemler veya dostuna saldırır": ikincisi yok; Stunned bir tur kuralıyla bitiyor | **Kısmen.** Süre veriyle | çok |
+| Uzay Bükme Öğretisi (`uzay-bukme-ogretisi`) | 10 | Hırçın Çekim (`siddetli-cekim`) | "Vurulan veya düşen hedefe tepkiyle": tepki değil, düz eylem | **Kısmen.** `tepki` (`komsuHedefVuruldu`, `hasarEkle`) yalnız bitişiğindekine | az |
+| Harp Öğretisi (`harp-ogretisi`) | 6 | Kudret Birikimi (`guc-deposu`, kısmi) | "Hasara (seviye/2) Güç": büyü hasarına hiç eklenmiyor; yalnız silah isabetinde 1d6 | **Evet.** `gucDeposu` (`depo`, `buyuHasari`) | az |
+| Zamanaltı Öğretisi (`zamanalti-ogretisi`) | 10 | Büyü Mühürleme (`buyu-muhurleme`, kısmi) | "Kendin veya dostun patlatır": yalnız kendin | **Evet.** `buyuSakla.dostTetikler` | az |
+
+### İlk rapora düzeltmeler
+
+193 satırın hepsi motorda denendi; aşağıdakiler dışında yazdıkları gibi. Beşi artık eksik değil (biri baştan yanlıştı, dördü sonradan düzeldi). `ALT-SINIF-METIN-DENETIM.md`'yi açık #280 de değiştirdiği için satırlar orada değil burada düzeltildi. O belgenin girişi "17 alt sınıf temiz" diyor; adı sayılan 16.
+
+| Alt sınıf | Sv. | Özellik | Durum | Motorda görülen |
+|---|---|---|---|---|
+| Heybet Yolu (`heybet-yolu`) | 10 | Dev Savuruşu (`guclu-puskurtme`) | Eksik değil | Çarpma kuralı varsayılan açık: duvara fırlattığın hedef 3d6 aldı (altıgen başına 1d6) |
+| Element Çemberi (`element-cemberi`) | 2 | Yırtıcı Biçim (`savas-donusumu`) | Düzelmiş | BOYUT-ALT-SINIF (193): biçimdeyken yuvadan iyileşme var |
+| Element Çemberi (`element-cemberi`) | 10 | Elemental Kılık (`elementel-form`) | Düzelmiş | BOYUT-ALT-SINIF (193): dört elementalin kendisi, iki kullanım |
+| Ejder Muhafızı (`ejder-muhafizi`) | 7 | Büyüyen Ejderha (`buyuyen-ejderha`) | Düzelmiş | Ejderha 7. seviyede Medium geliyor (BOYUT-GERCEK-2) |
+| Cin (`cin`) | 1 | Cin Mühürü ve Darbe (`cin-kabi-darbe`) | Düzelmiş | BOYUT-ALT-SINIF (193): Lambaya Sığın çalışıyor, hakkı ve süresi doğru |
+| Ejder Muhafızı (`ejder-muhafizi`) | 15 | Titan Süvarisi (`titan-suvarisi`) | Bir kısmı düzelmiş | Büyüyen artık ejderha; koruma ve direnç hâlâ yok |
+| Titan Kanı (`titan-kani`) | 14 | Monolit Sureti (`monolit-sureti`) | Bir kısmı düzelmiş | Büyüme artık gerçek (BOYUT-GERCEK-2); büyü menzili hâlâ iki katına çıkmıyor |
+| Feza Çemberi (`feza-cemberi`) | 10 | Parıltılı Suret (`pariltili-suret`) | Hiç çalışmıyor | 2d8 de yok: 6. ve 10. seviyede Burç Biçimi aynı 1d8'i veriyor |
+| Şahin Gözlü (`sahin-gozlu`) | 15 | Dolu Sadak (`tukenmez-sadak`) | Hiç çalışmıyor | Motorda doğrulandı: ok hakkı 0'ken savaşa yine 0 ile giriliyor |
+| Uzay Bükme Öğretisi (`uzay-bukme-ogretisi`) | 6 | Yerçekimi İtişi (`yercekimi-itisi`) | Hiç çalışmıyor | Büyü isabetinde itme yok (Fire Bolt, Ray of Frost); yalnız asayla vurunca itiyor |
+| Akrobat Koleji (`akrobat-koleji`) | 14 | Zirve Raksı (`usta-gosterisi`) | Daha dar | Bedava d6 dosta ilhamda da yalnız havuzun bitmişse geliyor |
+| Ağıt Koleji (`agit-koleji`) | 10 | Prangası Kopanlar (`prangasi-kopanlar`) | Bir eksik daha | CHA eki geliyor ama Nekrotik değil, zombinin vurma türünde (Bludgeoning) |
+| Islık Koleji (`islik-koleji`) | 14 | Gölge İrfanı (`golge-irfani`) | Bir eksik daha | "Sana saldıramaz": büyülenen hedef Bard'a saldırabiliyor (ortak neden 4) |
+| Aydın Manastırı (`aydin-alani`) | 1 | Kör Eden Parıltı (`kor-eden-parilti`) | Bir eksik daha | Saldırgan Blinded olmuyor |
+| Çağrı Çemberi (`cagri-cemberi`) | 10 | Bekçi Ruhlar (`koruyucu-ruhlar`) | Bir eksik daha | Tur başında can değil geçici can geliyor: yaralı hayvan iyileşmiyor |
+| Diyojen Disiplini (`ayyaslik-disiplini`) | 6 | Eğilip Bükülme (`yon-saptirma`) | Bir eksik daha | "Iskalayan saldırıyı saptırır": ıskada hiçbir şey olmuyor, yalnız isabette çalışıyor |
+| Ejderha Disiplini (`ejderha-disiplini`) | 17 | Yüce Ejderha (`yuce-ejderha`) | Bir eksik daha | Korkutan aura 30 ft olmuyor, 10 ft kalıyor; 30 ft'lik hasar aurası ayrı |
+| Karanlık Disiplini (`karanlik-disiplini`) | 6 | Karanlıkta Sıçrama (`golge-adimi`) | Bir eksik daha | Darkvision'ı olmayan karakter gece uzak karanlığı "görülmüyor" diye seçemiyor: Kale Önü'nde 178 karanlık altıgenin 36'sı açık, Dwarf'ta 174'ü |
+| Seyyah (`seyyah`) | 11 | Işınlanan Saldırı (`isinlanan-saldiri`) | Bir eksik daha | "Vuruşlardan önce" ışınlanma her vuruşta değil, turda bir |
+| Lanetli (`lanetli`) | 14 | Gölgeden Gölgeye (`golge-adimi`) | Bir eksik daha | Aynı görme engeli (Karanlıkta Sıçrama gibi) |
+| Gulyabani (`gulyabani`) | 6 | Kabir Elleri (`mezar-dokunusu`) | Bir eksik daha | Eldritch Blast ve Chill Touch isabetinde ek zar hiç yok (ortak neden 3) |
+| Paradoks (`paradoks`) | 6 | Gecikmeli Darbe (`gecikmeli-darbe`) | Bir eksik daha | Eldritch Blast isabetinde mühür de hasar da yok (ortak neden 3) |
+
+### Bir tur süren güçler
+
+Sıran düşmandan (dosta verilende dosttan) sonraysa etki hiç işlemeden bitiyor; önceyse bir kez işliyor.
+
+- Mukaddes Nara (`kutsal-ciglik`), Kutsal Hiddet Yolu 10: dostların saldırı ve kurtarma avantajı
+- Yılan Dilli ve Laf Cambazı (`yilan-dilli-laf-cambazi`), Hatip Koleji 3: düşmanın kurtarma cezası
+- Ağır Tahrik (`agir-tahrik`), Hatip Koleji 10: düşmanın isabet cezası
+- Akrobatik Siper (`akrobatik-siper`), Akrobat Koleji 10: +2 AC
+- Spor Fırtınası (`spor-bulutu`), Çürüyüş Çemberi 10: Blinded
+- Yıldız Falı (`kozmik-alamet`), Feza Çemberi 6: dosta +1d6
+- Sihir Yarası (`buyu-kirici`), Hokkabaz 10: hedefin kurtarma dezavantajı
+- Uzaktan Taktik (`uzaktan-taktik`), Taktisyen 3: dostun avantajı
+- Zarif Tehdit (`zarif-tehdit`), Silahşör 9: düşmanın meydan okuma cezası
+- Termal İntikal (`termal-intikal`), Alevbaz 1: kor alanı
+- Sismik Adım (`sismik-adim`), Titan Kanı 6: zorlu zemin
+- Peri Cazibesi (`peri-cazibesi`), Ruhsar 1: Frightened
+- Pus Firarı (`sisli-kacis`), Ruhsar 6: Invisible
+- Büyüleyici Nazar (`hipnotik-bakis`), Aldatma Öğretisi 2: Incapacitated
+- Zihin Karışıklığı (`zihin-karisikligi`), Serap Öğretisi 6: Stunned
+- Ani Donuş (`anlik-durgunluk`), Zamanaltı Öğretisi 6: Incapacitated
+
+### Ters yön: metinden fazlasını yapan güçler
+
+**73** satır, 105 güç. Son sütun: `PAKET-HATA-TARAMA.md`'de var mı.
+
+| Alt sınıf | Özellik | Oyunda olup kartta yazmayan | Fark | Taramada |
+|---|---|---|---|---|
+| Varis Yolu | Ata Fısıltısı (`gayba-danisma`) | "Dinlenme sonrası ilk savaşta": her savaşta | az | var, hâlâ geçerli |
+| Varis Yolu | Yansıyan Hınç (`celik-ayna`) | Ruh Kalkanı'na bağlı değil: her yakın dövüş hasarına karşılık veriyor | az | var, hâlâ geçerli |
+| Element Yolu | Element Aurası (`element-aurasi`) | Deniz'de "1 hedefe": auradaki bütün düşmanlara | az | yeni |
+| Element Yolu | Element Kalkanı (`element-kalkani`) | "Seçtiğin direnci": Ateş, Şimşek ve Soğuk direnci birden, her haritada | çok | yeni |
+| Element Yolu | Element Alanı (`element-alani`) | "Çöl": karşı vuruş her haritada. Tundra'da hız 0 yerine Restrained (onlara vurmak da avantajlı) | az | yeni |
+| İlkelliğin Yolu | Eksik Vicdan (`eksik-vicdan`) | Isırığın 1d8'i her silah vuruşuna, attığın mızrağa da ekleniyor (#280 düzeltiyor) | çok | yeni |
+| Kutsal Hiddet Yolu | Sarsılmaz İnanç (`sarsilmaz-inanc`) | "Öfke başına 1": öfkesiz de, her tur | çok | var, hâlâ geçerli |
+| Hatip Koleji | Boşa Gitmeyen Esin (`kusursuz-ilham`) | Tutmayan ilham zarı dostta kalmakla kalmıyor: aynı atışta ikinci kez atılıp ikisi birden ekleniyor | çok | yeni |
+| Hatip Koleji | Mutlak Hitabet (`mutlak-hitabet`) | "Yetenek ve kurtarma zarları": ıskalayan saldırıyı da isabete çeviriyor | çok | yeni |
+| Arzu Koleji | Hükümdar Havası (`hasmet-pelerini`) | "1 dk boyunca": süresi ve hakkı yok, savaş boyu her tur | çok | var, hâlâ geçerli |
+| Arzu Koleji | Büyülü Cazibe Aurası (`buyulu-cazibe-aurasi`) | "10 ft": her mesafeden, oka ve hedefli büyüye karşı da; sen saldırınca da bitmiyor. Kurtaramayan o tur sana hiç saldıramıyor. Bu, 14. seviyedeki Taçlı Dokunulmazlık'ın metni: 14'te hiçbir şey değişmiyor | çok | yeni |
+| Harp Koleji | Savaş Çığlığı (`savas-cigligi`) | "Silahla vurduğunda": vurmadan da, sınırsız | az | var, hâlâ geçerli |
+| Islık Koleji, Hissi Kablel, Ninja, Keskinlik Disiplini | Zihin Yarığı (`zihinsel-kesik`), Ruhsal Kudret (`psiyonik-guc`), Gölge Hamleleri (`savas-manevralari`), Büyülü Çelik (`buyulu-celik`) | Hak sormadan harcanıyor: her isabette bir ilham, psi zarı, üstünlük zarı ya da Focus gidiyor, saklayamıyorsun | çok | yeni |
+| Aydın Manastırı, İzci, Muhterem | Kör Eden Parıltı (`kor-eden-parilti`), Koruyucu Hale (`koruyucu-hale`), Karanlık Geçiş (`golge-siyrilmasi`), Psişik Kalkan (`psisik-kalkan`) | "Dezavantaj": isabet doğrudan ıskaya dönüyor | çok | var, hâlâ geçerli |
+| Aydın Manastırı, Mezar Manastırı | Pekişmiş Ayin (`guclu-tilsim`), Gölgeli Ayin (`guclu-tilsim`) | "Cantrip": bütün büyülere WIS ekleniyor (Guiding Bolt, Inflict Wounds) | az | yeni |
+| Aydın Manastırı | Işık Azizi (`isik-azizi`) | "Ateş ve ışık kurtarmaları": bütün kurtarmalar dezavantajlı; ayrıca kartta yazmayan sürekli uçuş | çok | yeni |
+| Mezar Manastırı | Yaşam Döngüsü (`yasam-dongusu`) | "0 HP'deki dosta": her dosta, sınırsız, bedava bonus eylemle iyileştirme | çok | yeni |
+| Mezar Manastırı, Ölümsüzlük Disiplini, Çürüyüş Çemberi | Mezarlık Azizi (`mezarlik-azizi`), Soğuk Dokunuş (`olum-dokunusu`), Mantar Zombisi (`mantar-zombisi`) | "Yakınında", "5 ft": mesafeye bakılmıyor | az | var, hâlâ geçerli |
+| Savaş Manastırı, Taktisyen | İsabetli Vuruş (`kesin-vurus`), Uzaktan Taktik (`uzaktan-taktik`) | Tek zar ya da tek vuruş yerine o turun bütün saldırıları | az | yeni |
+| Savaş Manastırı | Cenk Lütfu (`savas-tanrisinin-lutfu`) | "+10": doğrudan isabet (AC 25'e 2 atan da vurdu); kendi ıskana da | çok | yeni |
+| Savaş Manastırı, Feza Çemberi, Asi | Savaş Azizi (`savas-azizi`), Yıldız Beden (`yildiz-beden`), Gaipten Dayanıklılık (`dogaustu-direnc`) | "Büyülü olmayan": büyülü silahın hasarına da direnç; Yıldız Beden biçim açık değilken de | az | yeni |
+| Çağrı Çemberi, Anka Çemberi, Kamufle | Bekçi Ruhlar (`koruyucu-ruhlar`), Alev Bağı (`alev-bagi`), Ruh Belirteci (`ruh-belirteci`) | Totem aurası, alev ruhu ya da saklanan ruh olmadan da çalışıyor | az | var, hâlâ geçerli |
+| Çağrı Çemberi | Vefalı Nöbetçiler (`sadik-muhafizlar`) | Her bayıldığında dört hayvan daha, sınırsız | az | var, hâlâ geçerli |
+| Feza Çemberi | Yıldız Falı (`kozmik-alamet`) | "Zar atana tepkiyle": önceden bonus eylemle, hak yok | az | var, hâlâ geçerli |
+| Şahin Gözlü | Zirve Efsun (`zirve-efsun`) | Yalnız efsunlu oklar değil, bütün menzilli silah zarları iki kat (#280 düzeltiyor) | çok | ilk raporda anılıyor |
+| Pehlivan | Taş Perde (`run-siperi`) | "Yeniden attırırsın": isabet doğrudan ıskaya dönüyor | çok | yeni |
+| Ninja | Keskinleşen Zarlar (`gelismis-zarlar`) | Zarları büyütmüyor, dört zarlık ikinci bir havuz veriyor | çok | yeni |
+| Hokkabaz | Sihir Yarası (`buyu-kirici`) | "Attığın büyüye": hedefin bütün kurtarmaları, dostlarının büyüsüne karşı da | az | var, hâlâ geçerli |
+| Sancaktar | Çelik İrade (`sarsilmaz-irade`) | Indomitable hakkı gitmiyor, her tur | çok | yeni |
+| Yıldız Ruhu Disiplini | Kalkan Beden (`bedenin-uyanisi`) | "Element hasarı": her hasar türü | az | yeni |
+| Diyojen Disiplini, Taktisyen, Aldatma Öğretisi | Eğilip Bükülme (`yon-saptirma`), Gölge Kalkanı (`golge-kalkani`), İçgüdüsel Sapma (`icgudusel-sapma`) | Kurtarma yok; yanında başka düşman olmasa da oluyor, hasarı saldıranın kendisi yiyor | çok | yeni |
+| Diyojen Disiplini | Talihli Dilenci (`sansli-sarhos`) | "2 Ki ile dezavantajı siler": 1 Focus ile tutmayan zar doğrudan tutuyor (AC 25'e 2 atınca da) | çok | yeni |
+| Diyojen Disiplini | Çılgın Kasırga (`cilgin-kasirga`) | "Farklı hedeflere": altı vuruşun hepsi aynı hedefe yapılabiliyor | çok | yeni |
+| Ölümsüzlük Disiplini, İlkelliğin Yolu, Asi, Fetih Töresi, Psişik Kirpi, Ruhsar, Aldatma Öğretisi, Serap Öğretisi, Keskin Ezgi Öğretisi, Zamanaltı Öğretisi | Dehşet Havası (`korku-aurasi`), Panik Atak (`endemik-ofke`), Korku Efendisi (`dehset-lordu`), Demir Hükümdar (`demir-hukumdar`), Düşün Sisi (`psiyonik-perde`), Kara Sayıklama (`karanlik-hezeyan`), Büyüleyici Nazar (`hipnotik-bakis`), Zihin Karışıklığı (`zihin-karisikligi`), Keskin Tını (`kilic-sarkisi`), Ani Donuş (`anlik-durgunluk`) | Kart bir sınır yazmıyor, oyunda da yok: her tur yeniden kullanılıyor | az | var, hâlâ geçerli |
+| Element Disiplini | Alev Topu (`alev-topu`) | Dostları yakmıyor | az | yeni |
+| Keskinlik Disiplini | Usta Silahlar (`kensei-silahlari`) | "Kılıç vurup tekme atarsa +2 AC": hep +2 AC | çok | ilk raporda anılıyor |
+| Keskinlik Disiplini | İkinci Kesiş (`kusursuz-isabet`) | "Her tur 1": her ıskada, silahsız vuruşta da | çok | yeni |
+| Ejderha Disiplini | Yüce Ejderha (`yuce-ejderha`) | Tur başı hasar aurası Ki harcamadan savaş boyu açık | az | yeni |
+| Biat Töresi | Hükümdar Çağrısı (`hukumdar-cagrisi`) | "Yarı can altındaki": bütün dostlar iyileşiyor | az | var, hâlâ geçerli |
+| Biat Töresi, Avare, Sığınak Öğretisi | Dik Duruş (`sarsilmaz-durus`), Büyüleyici Yanıt (`buyuleyici-yanit`), Muska Sahibi (`buyu-direnci`) | Belli kurtarmalar yerine bütün CON ve WIS, bütün WIS ya da bütün kurtarmalar avantajlı | az | var, hâlâ geçerli |
+| Zafer Töresi | Cesaret Aşılayan Darbe (`ilham-veren-vurus`) | "Smite vurunca": smite'sız vuruşta da | çok | yeni |
+| Zafer Töresi, Silahşör | Dillere Destan (`yasayan-efsane`), Kılıç Hocası (`usta-duellocu`) | "Iskayı yeniden atar": doğrudan isabet | çok | var, hâlâ geçerli |
+| Çoban, Ejder Muhafızı | Sadık Yoldaş (`sadik-yoldas`), Yadigar Yoldaşı (`ejderha-yoldasi`) | Yoldaş ölünce sınırsız yeniden çağrılıyor | az | yeni |
+| Seyyah | Boyut Büyüsü ve Işınlanma Vuruşu (`boyut-buyusu-isinlanma-vurusu`) | "Bonus eylemle": eylemsiz, her tur kendiliğinden | az | yeni |
+| Kovancı | Büyülü Sürü (`buyulu-suru`), Gür Sürü (`guclu-suru`) | "Hasar, itme ya da kaydırma": hasar ve itme birlikte, sormadan ve kurtarmasız. Yakın dövüşte ikinci saldırın erişim dışında kalıyor | çok | yeni |
+| İzci | Iskalamaz Okçu (`iskalamaz-okcu`) | "Iskaladığı saldırı olursa": ıskalamadan da her tur | çok | var, hâlâ geçerli |
+| İbliskıran | Büyü Kesen Vuruş (`buyu-kesen-vurus`) | "Kurtarma atamazsa": kurtarma yok, büyü doğrudan iptal | çok | yeni |
+| İllüzyonist | Efsunlu Baskın (`buyulu-pusu`) | "İlk büyünde": silahla vurduğunda da | az | var, hâlâ geçerli |
+| Dedektif | İllüzyon Avcısı (`illuzyon-avcisi`) | "Eylemle": eylemsiz, sürekli | az | yeni |
+| Dedektif | Açık Arama (`zayiflik-analizi`) | "Sinsi Saldırı vurduğunda +3d6": her silah isabetinde | çok | yeni |
+| Silahşör | Akrobatik Zarafet (`akrobatik-zarafet`) | "Atletizm veya Akrobasi": bütün STR ve DEX kontrolleri | az | var, hâlâ geçerli |
+| İlahi Kan | İlahi Köken (`ilahi-koken`) | "Başarısız kurtarma zarına": her kurtarmaya +2d4 | az | yeni |
+| Paratoner | Rüzgar Fısıltısı (`ruzgar-fisiltisi`) | "1. seviye üstü büyü atınca": şartsız | az | var, hâlâ geçerli |
+| Alevbaz, Ruhsar, Anka Öğretisi | Basınç Boşalımı ve Havale (`basinc-bosalimi-havale`), Pus Firarı (`sisli-kacis`), Alev Kanatlı Kaçış (`alev-kanatli-kacis`) | Kartta yazmayan ikinci bir düğme: uzun dinlenmede bir, 1 dakika süzülme ya da uçuş | az | yeni |
+| Kargışçı | Kargış Bağı (`kargis-bagi`) | "Lanetli hedefe 19–20": her hedefe | çok | var, hâlâ geçerli |
+| Kargışçı | Kargış Gölgesi (`lanetli-hayalet`) | "Lanetli düşman ölünce": her ölü düşmandan, sınırsız | çok | var, hâlâ geçerli |
+| Kargışçı | Zırh Kıran Lanet (`zirh-kiran-lanet`) | "Lanetli saldırınca, d6'da 4+": zar yok, lanetsiz saldıranda da hep ıska | çok | yeni |
+| Melek | Göklerin Siperi (`goklerin-siperi`) | "Her dinlenme sonu": her savaşın başında | az | var, hâlâ geçerli |
+| Melek | Küllerinden Doğuş (`kullerinden-dogus`) | Kartta yazmayan sürekli uçuş | çok | yeni |
+| Paradoks | Kader Saptırma (`kader-saptirma`) | "Sonraki tura ertelersin": vuruş doğrudan ıska, sonra da gelmiyor | çok | ilk raporda anılıyor |
+| Paradoks | Zaman Durgunluğu (`zaman-durgunlugu`) | "30 ft alan": bütün harita donuyor, hak sınırı yok | çok | var, hâlâ geçerli |
+| Sığınak Öğretisi | Siper Uzatma (`kalkan-aktarimi`) | Sihir Zırhı'na bağlı değil: kalkanın bitmişken de emiyor | az | yeni |
+| Diriltme Öğretisi | Kara Orak (`karanlik-hasat`) | "Büyüyle öldürünce": silahla da | az | var, hâlâ geçerli |
+| Tezahür Öğretisi | Kararlı Çağrı (`sarsilmaz-odak`) | "Çağırma büyüleri": bütün konsantrasyonlar | az | var, hâlâ geçerli |
+| Aldatma Öğretisi | Çift Tılsım (`ikiz-buyuleme`) | "Büyüleme okulu": okula bakmıyor, Fly, Invisibility ve Blindness da ikizleniyor | az | yeni |
+| Keskin Ezgi Öğretisi | Siper Ezgisi (`savunma-sarkisi`) | Yuva harcamadan isabet ıskaya dönüyor | çok | ilk raporda anılıyor |
+| Keskin Ezgi Öğretisi | Galibiyet Ezgisi (`zafer-sarkisi`) | "Şarkıdayken, yakın dövüş": şarkısız ve menzillide de | az | yeni |
+| Uzay Bükme Öğretisi | Hırçın Çekim (`siddetli-cekim`) | Hak sınırı yok: her tur 60 ft'ten 2d10 | az | var, hâlâ geçerli |
+| Uzay Bükme Öğretisi | Dönüşsüz Eşik (`olay-ufku`) | Kuyu dostları da yavaşlatıp yıkıyor | az | yeni |
+| Zamanaltı Öğretisi | Vakit Kaydırma (`zamansal-kayma`) | "Yeniden attırırsın": zar doğrudan başarısız | çok | var, hâlâ geçerli |
+| Zamanaltı Öğretisi | Birleşen Yarınlar (`yakinsayan-gelecek`) | "Bedel: 1 Yorgunluk": bedelsiz, her tur | çok | var, hâlâ geçerli |
+| Anka Öğretisi | Küllerin Şifası (`kullerin-sifasi`) | "Ateş büyüsü atınca": büyüsüz de, sınırsız bonus eylemle iyileştirme | çok | var, hâlâ geçerli |
+| Anka Öğretisi | Anka Kıyameti (`anka-kiyameti`) | "Can 0 olunca": 0'a düşmeden de her tur bedava 30 ft, 8d6 ateş | çok | var, hâlâ geçerli |
+
+**`PAKET-HATA-TARAMA.md` hâlâ geçerli mi?** Çoğu evet; yukarıda "var, hâlâ geçerli" yazanlar motorda yeniden görüldü. Şunlar düzelmiş (motorda doğrulandı):
+
+- **Sıklık ve koşul:** Kader Mührü, Uzman Kahin, Sihir Zırhı, Kudret Birikimi'nin tetiği, Termal İntikal'in tetiği, Fetih'in Korku Aurası, Karanlıkta Sıçrama, Gölge Kefen, Gölgeden Gölgeye, Karanlık Yürüyüşü, Gök Savuruşu, Kombinasyon, Zihin Kesisi, Vahşi Darbe, Titan Süvarisi'nin büyümesi, Sulh Habercisi'nin Radiant'ı.
+- **Sınırsız bedava ışınlanma:** Pus Firarı, Alev Kanatlı Kaçış ve Sürü Formu artık hasar alınca ve tepkiyle; Işınlanan Saldırı turda bir.
+- **Zincir:** Zaman Durgunluğu ek turda yeniden kullanılamıyor (hak sınırı ise hâlâ yok).
+- **Çoklu sınıf (Kalıp 5):** her güç kendi sınıfının seviyesini okuyor (Ninja 3 + Aydın 7), Cleric ve Paladin'in Channel Divinity'si ayrı ve ikisi de harcanıyor, ikinci imza alt sınıfının pasifleri ve düğmeleri geliyor.
+- **Yanlış çıkan:** tarama Boşa Gitmeyen Esin için "zincir yok" diyor; oysa tutmayan zar aynı atışta ikinci kez atılıyor.
+- **Geçerli, ama fazlası değil eksiği:** Işık Zırhı "tepkisiz" diyor, tepkini harcıyor; Ölümsüz Taht ve Küllerden Doğan savaş başına bir kez.
+
+Yalnız sayısı farklı: **8** (Kritik İptali hasarı yarıya indiriyor, Alaca Barınak, Yaz Merhemi ve Şifa Pınarı'nın zar havuzu, Zihinsel Sıçrama'nın 30 ft'i, Mucizevi Yenilenme 110 can yerine 77, Çılgın Kasırga beş yerine altı vuruş, Talihli Dilenci 2 yerine 1 Focus).
+
+### Bekleyen "Evet" satırları (83)
+
+ALT-SINIF-VERI-1'in ilk PR'ı (**#280**, Barbarian–Fighter, 24 satır) açık: 22'sini düzeltiyor, Element Alanı ve Kılıktan Kılığa'yı "motor işi" diye bırakıyor. Monk–Wizard'ın 59 satırı için henüz PR yok.
+
+Bu satırlar düzeltilirken motorda görülen iki engel: **Charmed eklemek yetmiyor**, büyülenen düşman sana yine saldırıyor (Peri Cazibesi, Gölge İrfanı); **süresi 1 kalan durum** sırası geçmiş düşmanda hiç işlemiyor (Peri Cazibesi, Büyüleyici Nazar, Ani Donuş).
+
+- **Barbarian (3):** Element Alanı (`element-yolu/element-alani`), Vertigo (`kaos-yolu/vertigo`), Eksik Vicdan (`ilkelligin-yolu/eksik-vicdan`)
+- **Bard (5):** Filiz Ezgisi ve Tezahür (`varolus-koleji/potansiyel-ezgi-tezahur`), Melodi Muhafızı (`varolus-koleji/melodi-muhafizi`), Yaratılışın Şakırtısı (`varolus-koleji/yaratilisin-sakirtisi`), Kılıç Raksı (`akrobat-koleji/kilic-gosterisi`), Gölge İrfanı (`islik-koleji/golge-irfani`)
+- **Cleric (4):** Kasırga Bozgunu (`firtina-alani/firtinanin-gazabi`), Kör Eden Parıltı (`aydin-alani/kor-eden-parilti`), Alaca Barınak (`yakamoz-alani/alacakaranlik-siginagi`), Silahlı Ruhban (`savas-alani/savas-rahibi`)
+- **Druid (6):** Büyüyen Sürü (`cagri-cemberi/kudretli-suru`), Bekçi Ruhlar (`cagri-cemberi/koruyucu-ruhlar`), Küllerden Doğuş (`anka-cemberi/kullerden-dogus`), Kılıktan Kılığa (`element-cemberi/binbir-suret`), Küf Tacı (`curuyus-cemberi/spor-halesi`), Küf Beden (`curuyus-cemberi/mantar-beden`)
+- **Fighter (6):** Efsun Okları (`sahin-gozlu/buyulu-oklar`), Dolu Sadak (`sahin-gozlu/tukenmez-sadak`), Zirve Efsun (`sahin-gozlu/zirve-efsun`), Damga (`capkin-kavalye/degerli-hedef`), Ruhsal Kudret (`hissi-kablel/psiyonik-guc`), Zihin Uçuşu (`hissi-kablel/zihin-ucusu`)
+- **Monk (14):** Kalkan Beden (`astral-disiplini/bedenin-uyanisi`), Fıçı Dansı (`ayyaslik-disiplini/sarhosun-dansi`), Doğa Gücü Hamleleri (`element-disiplini/element-disiplinleri`), Buz Konisi (`element-disiplini/buz-konisi`), Usta Silahlar (`keskinlik-disiplini/kensei-silahlari`), Büyülü Çelik (`keskinlik-disiplini/buyulu-celik`), Bilenmiş Ağız (`keskinlik-disiplini/keskin-bicak`), Dokunuşta Şifa ve Zehir (`azizlik-disiplini/sifa-ve-zarar-eli`), Tabip Sırrı (`azizlik-disiplini/hekim-ustaligi`), Ejder Soluğu (`ejderha-disiplini/ejderha-nefesi`), Ejderha Aurası (`ejderha-disiplini/ejderha-aurasi`), Yüce Ejderha (`ejderha-disiplini/yuce-ejderha`), Yakıcı Alev (`isik-disiplini/yakici-alev`), Işık Zırhı (`isik-disiplini/gunes-kalkani`)
+- **Paladin (13):** Sadakat Töresi Büyüleri (`oath-of-devotion/oath-of-devotion-spells`), Ölülere Hükmet ve Korku Yayma (`asi-yemin-bozan/olumsuzu-yonet-dehset`), Hükümdar Çağrısı (`biat-yemini/hukumdar-cagrisi`), Yüce Muhafız (`biat-yemini/yuce-muhafiz`), Kısas Meleği (`intikam-yemini/intikam-melegi`), Boyut Muhafızı (`muhafiz-yemini/boyut-muhafizi`), Kök Hışmı (`antik-yemin/doganin-gazabi`), Dehşet Vuruşu (`fetih-yemini/dehset-vurusu`), Korku Aurası (`fetih-yemini/korku-aurasi`), Yenilmez Azap (`fetih-yemini/yenilmez-azap`), Demir Hükümdar (`fetih-yemini/demir-hukumdar`), Sulh Habercisi (`kefaret-yemini/baris-elcisi`), Merhamet Elçisi (`kefaret-yemini/kutsal-elci`)
+- **Ranger (4):** Büyülü Sürü (`kovanci/buyulu-suru`), Gür Sürü (`kovanci/guclu-suru`), Ürperti Vuruşu ve Peri Cazibesi (`avare/korkunc-vurus-peri-karizmasi`), Yadigar Nefesi (`ejder-muhafizi/ejderha-nefesi`)
+- **Rogue (4):** Efsunlu Baskın (`illuzyonist/buyulu-pusu`), Zihin Bıçakları (`psisik-hancerler-kirpi/ruh-bicaklari`), İllüzyon Avcısı (`dedektif/illuzyon-avcisi`), Gizli Akıncı (`kasif/pusu-oncusu`)
+- **Sorcerer (7):** İlahi Köken (`ilahi-kan/ilahi-koken`), Gölgeden Gölgeye (`lanetli/golge-adimi`), Gölge Sureti (`lanetli/golge-sureti`), Rüzgar Fısıltısı (`paratoner/ruzgar-fisiltisi`), Yıldırım Gazabı (`paratoner/firtinanin-gazabi`), Kasırga Öfkesi (`paratoner/firtina-misillemesi`), Kül Zırhı ve Ateş Bükücü (`alevbaz/kul-zirhi-ates-bukucu`)
+- **Warlock (9):** Elementel Uçuş (`cin/elementel-ucus`), Peri Cazibesi (`ruhsar/peri-cazibesi`), Kara Sayıklama (`ruhsar/karanlik-hezeyan`), Psişik Kalkan (`muhterem/psisik-kalkan`), Küllerinden Doğuş (`melek/kullerinden-dogus`), Korku Kılığı (`gulyabani/dehset-sureti`), Nekrotik Patlama (`gulyabani/nekrotik-patlama`), Ruh Ayrışması (`gulyabani/ruh-ayrismasi`), Gecikmeli Darbe (`paradoks/gecikmeli-darbe`)
+- **Wizard (8):** Muska Sahibi (`siginak-ogretisi/buyu-direnci`), Büyüleyici Nazar (`aldatma-ogretisi/hipnotik-bakis`), Keskin Tını (`kilic-sarkisi-ogretisi/kilic-sarkisi`), Taktiksel Sapma (`harp-ogretisi/taktiksel-sapma`), Vakit Kaydırma (`zamanalti-ogretisi/zamansal-kayma`), Ani Donuş (`zamanalti-ogretisi/anlik-durgunluk`), Kızıl Odak (`anka-ogretisi/kizil-odak`), Anka Kıyameti (`anka-ogretisi/anka-kiyameti`)
+
+## 5. İngilizce arayüzde Türkçe kalanlar
+
+Arayüz İngilizceyken kart, savaş menüsü, rozet ve günlük tarandı.
+
+| Yer | Türkçe kalan | Kaç |
+|---|---|---|
+| Paket alt sınıfları | Özellik açıklaması (Dungeondex ve oluşturucu). "Yalnız Türkçe" notu da çıkmıyor | 452 özelliğin 369'u |
+| Paket alt sınıfları | Rol yazısı | 108 alt sınıfın 80'i |
+| Paket alt sınıfları | Savaş menüsündeki düğme adı. İngilizce adı pakette var, menü Türkçesini gösteriyor; biri yarım çevrilmiş ("Target Ahdi") | 145 düğmenin 139'u |
+| Paket alt sınıfları | Hak adı (kart ve savaş çekmecesi) | 40 hakkın 38'i |
+| Katalog eşyaları | Açıklama. "Yalnız Türkçe" notu da çıkmıyor | 471 eşyanın 466'sı |
+| Katalog eşyaları | Güç adı (menü, rozet, günlük) | 351 adın 334'ü |
+| Bizim alt sınıflar | "Zehir Sporu" (Cuggul Korucusu), "Ninni" (Dunganga), "Zemin: Zor zemin" ve "Zemin: Ice" (Harita), "Mind Might: Nesne" (Yaşlı Bilge) | 5 |
+| Yaratıklar | "Kaltakkıran Swing" (Hex), "Hunting Horn (1/savaş)" (Horned Huntsman) | 2 |
+
+**İki dilde de ham kimlik görünen haklar (9):** `edict`, `execution`, `vurgun`, `fate-turned`, `unbroken-union`, `mourning-wrath`, `undying-verse`, `patience`, `miracle-in-time`. Kartta ve savaş çekmecesinde ad yerine bunlar yazıyor (`data/imza.json` `kaynaklar`).
+
+Büyüler, türler, soylar, sınıflar, Invocation, Metamagic, feat, geçmiş, durum ve kalan yaratıklar temiz. Paket alt sınıfları ve katalog eşyaları `EN-METIN-ENVANTER.md`'de yok; ilk kez burada sayıldı.
+
+## 6. Yalnız sayısı farklı olanlar
+
+Satır yapılmadı, toplam **49**: bizim alt sınıflar 1, katalog eşyaları 31, yaratıklar 9, paket alt sınıfları 8. Neler olduğu her grubun sonunda.
+
+## 7. Özet
+
+### Grup başına
+
+| Grup | Bakılan | Eksik satır | Çok fark edilir | Hiç çalışmayan | Ters yön satırı |
+|---|---|---|---|---|---|
+| 1. Bizim 13 alt sınıf | 84 özellik | 24 | 7 | 1 özellik | 17 |
+| 2. Katalog eşyaları | 935 güç | 33 | 18 | 14 güç | 8 |
+| 3. Bizim yaratıklar | 204 yaratık | 27 | 9 | 5 satır | 16 |
+| 4. Paket alt sınıfları (açık) | 452 özellik | 58 yeni + ilk rapordan 188 | 28 (yenilerde) | 30 özellik | 73 |
+
+Var olan parçalarla tamamlanır mı: 1. grup 11 Evet, 6 Kısmen, 7 Hayır; 2. grup 11 Evet, 4 Kısmen, 18 Hayır; 3. grup 6 Evet, 10 Kısmen, 11 Hayır; 4. grubun yeni satırları 25 Evet, 12 Kısmen, 21 Hayır.
+
+### En çok fark edilecek 20 eksik
+
+Dört grubun hepsinden, en çok fark edilenden aşağı. ALT-SINIF-VERI-1'in düzelttiği 83 satır sayılmadı.
+
+| # | Eksik | Grup | Tamamlanır mı? |
+|---|---|---|---|
+| 1 | **Altı boss taşının Savaş Sanatı** oyuna hiç gelmiyor: taşı takınca düğme çıkmıyor | 2 | **Kısmen.** Taşı eşya listesine katmak kod işi, güçler hazır |
+| 2 | **"1 tur" süren etkiler** (16 eşya, 16 alt sınıf gücü): sıran sondaysa kimseye işlemeden bitiyor | 2, 4 | **Evet.** Veride süre |
+| 3 | **Büyülediğin düşman sana yine saldırıyor:** Aşk Tozu Şişesi, Büyülü Kin Hançeri, Korsan Kaptanı Ceketi, Islık Koleji'nin Gölge İrfanı | 2, 4 | **Hayır.** Tek satır kod |
+| 4 | **Hokkabaz büyü yapamıyor:** alt sınıf ne tılsım (cantrip) ne yuva veriyor; bu yüzden Kılıç ve Büyü ancak tür ya da feat tılsımıyla, Usta Kılıç ve Büyü hiç açılmıyor | 4 | **Kısmen.** Tılsım veriyle, yuva yeni motor işi |
+| 5 | **Karanlık Hünerler** (Karanlık Disiplini, 3. seviye): dört büyünün dördü de reddediliyor | 4 | **Kısmen.** Focus'a değil kendi sayacına bağlanır |
+| 6 | **Totem ve biçim seçimi yok:** Şaman hep Ayı, Çağrı hep geçici can, Feza'da Kadeh ve Ejderha yok | 4 (ilk rapor) | **Kısmen.** Her seçeneğe ayrı düğme |
+| 7 | **Alev Ruhu** (Anka Çemberi, 2. seviye): ruh çağrılmıyor, yalnız bir patlama var | 4 (ilk rapor) | **Kısmen.** Çağrı yaratığı tanımı |
+| 8 | **Sessiz İğne Üfleci:** her atış hata veriyor, silah kullanılamıyor | 2 | **Hayır.** Motor hatası |
+| 9 | **Dile Benden Ne Dilersen** (Cin, 14): ekranda düğmesi yok | 4 | **Evet** |
+| 10 | **Azami Şimşek** (Fırtına Manastırı): yıldırım ve ses hasarında zar en yükseğe çekilmiyor | 4 | **Hayır** |
+| 11 | **Çevik Sıyrılma** (Öncü, 3) ve **Terazi Ayarı** (Otonom Evren, 1): alt sınıfın ilk gücü hiç sorulmuyor | 4 | **Evet.** Tepki veride |
+| 12 | **Yüce Taht** (İmparator, 15) ve **Yetişen Yol** (Hızır, 20): "10 tur" yerine en çok iki tur | 1 | **Evet.** Veride tek sayı |
+| 13 | **Sabır** (Yaşlı Bilge, 3) karşılık vermiyor; **Barış Azizi** (Birlik, 17) can havuzunu kurtarmıyor | 1 | **Hayır.** İki motor hatası |
+| 14 | **Captive Dragon, Titan of Nightmare ve Dragon of Hexonia** korkutan bakışını saldırılarıyla aynı turda kullanamıyor | 3 | **Evet.** Veride satır |
+| 15 | **Kongark'ın çekimi, Horned Huntsman'ın işareti ve Spelltoad'un büyü yemesi** hiç işlemiyor | 3 | **Hayır.** Üç küçük kod işi |
+| 16 | **Sancak Çağrısı** (Sancaktar, 3): Second Wind hakkın gidiyor, kendi iyileşmen gelmiyor | 4 | **Evet** |
+| 17 | **Rainbow Burst** (Sigma ejderhaları): 30 geçici can vermesi gereken dostu yaralıyor | 3 | **Kısmen** |
+| 18 | **Efsun Ortaklığı** (Çoban, 15): büyün hayvana değil başka bir dosta gidiyor | 4 | **Hayır** |
+| 19 | **Kitabın Ruhu** (Hattat, 6): kitap gelmiyor, büyü hep senden çıkıyor | 4 | **Evet** |
+| 20 | **Efsun Çalan** (İllüzyonist, 17): çaldığın büyü menüde çıkmıyor | 4 | **Hayır** |
+
+### Alt sınıf başına, en eksikten en tama
+
+121 alt sınıf, 536 özellik: **266** tam, **239** eksik, **31** hiç çalışmıyor. 15 alt sınıf tam; 18 alt sınıfta tam çalışan tek bir özellik yok. Sıra: tam özelliklerin payı, eşitlikte hiç çalışmayanı çok olan önce.
+
+**Bekleyen:** ALT-SINIF-VERI-1'in düzelttiği satır; birleştikçe sıra değişecek. "Eksik" küçük eksikleri de sayıyor: sayı, gücün kötü olduğu değil metninin tutmadığı anlamına gelir.
+
+| # | Alt sınıf | Sınıf | Tam | Eksik | Hiç | Bekleyen |
+|---|---|---|---|---|---|---|
+| 1 | Azizlik Disiplini (`azizlik-disiplini`) | Monk | 0 | 3 | 1 | 2 |
+| 2 | Hortlak (`hortlak`) | Warlock | 0 | 3 | 1 | – |
+| 3 | Muhafız Töresi (`muhafiz-yemini`) | Paladin | 0 | 3 | 1 | 1 |
+| 4 | Yıldız Ruhu Disiplini (`astral-disiplini`) | Monk | 0 | 3 | 1 | 1 |
+| 5 | Öncü (`kasif`) | Rogue | 0 | 3 | 1 | 1 |
+| 6 | Şahin Gözlü (`sahin-gozlu`) | Fighter | 0 | 3 | 1 | 3 |
+| 7 | Alevbaz (`alevbaz`) | Sorcerer | 0 | 4 | 0 | 1 |
+| 8 | Anka Çemberi (`anka-cemberi`) | Druid | 0 | 4 | 0 | 1 |
+| 9 | Anka Öğretisi (`anka-ogretisi`) | Wizard | 0 | 4 | 0 | 2 |
+| 10 | Ejderha Disiplini (`ejderha-disiplini`) | Monk | 0 | 4 | 0 | 3 |
+| 11 | Fetih Töresi (`fetih-yemini`) | Paladin | 0 | 4 | 0 | 4 |
+| 12 | Gulyabani (`gulyabani`) | Warlock | 0 | 4 | 0 | 3 |
+| 13 | Kaos Yolu (`kaos-yolu`) | Barbarian | 0 | 4 | 0 | 1 |
+| 14 | Lanetli (`lanetli`) | Sorcerer | 0 | 4 | 0 | 2 |
+| 15 | Paratoner (`paratoner`) | Sorcerer | 0 | 4 | 0 | 3 |
+| 16 | Varoluş Koleji (`varolus-koleji`) | Bard | 0 | 4 | 0 | 3 |
+| 17 | Zamanaltı Öğretisi (`zamanalti-ogretisi`) | Wizard | 0 | 4 | 0 | 2 |
+| 18 | İlkelliğin Yolu (`ilkelligin-yolu`) | Barbarian | 0 | 4 | 0 | 1 |
+| 19 | Uzay Bükme Öğretisi (`uzay-bukme-ogretisi`) | Wizard | 1 | 1 | 2 | – |
+| 20 | İbliskıran (`ibliskiran`) | Ranger | 1 | 1 | 2 | – |
+| 21 | Ceren Ürperten (`ceren-urperten`) | Sorcerer | 1 | 2 | 1 | – |
+| 22 | Feza Çemberi (`feza-cemberi`) | Druid | 1 | 2 | 1 | – |
+| 23 | Harp Öğretisi (`harp-ogretisi`) | Wizard | 1 | 2 | 1 | 1 |
+| 24 | Hattat Öğretisi (`hattat-ogretisi`) | Wizard | 1 | 2 | 1 | – |
+| 25 | Hokkabaz (`hokkabaz`) | Fighter | 1 | 2 | 1 | – |
+| 26 | Kamufle (`kamufle`) | Rogue | 1 | 2 | 1 | – |
+| 27 | Muhterem (`muhterem`) | Warlock | 1 | 2 | 1 | 1 |
+| 28 | Sessiz Ecel (`suikastci`) | Rogue | 1 | 2 | 1 | – |
+| 29 | Uyku Çemberi (`uyku-cemberi`) | Druid | 1 | 2 | 1 | – |
+| 30 | Şaman Yolu (`saman-yolu`) | Barbarian | 1 | 2 | 1 | – |
+| 31 | Akrobat Koleji (`akrobat-koleji`) | Bard | 1 | 3 | 0 | 1 |
+| 32 | Asi (`asi-yemin-bozan`) | Paladin | 1 | 3 | 0 | 1 |
+| 33 | Avare (`avare`) | Ranger | 1 | 3 | 0 | 1 |
+| 34 | Biat Töresi (`biat-yemini`) | Paladin | 1 | 3 | 0 | 2 |
+| 35 | Diriltme Öğretisi (`diriltme-ogretisi`) | Wizard | 1 | 3 | 0 | – |
+| 36 | Ejder Muhafızı (`ejder-muhafizi`) | Ranger | 1 | 3 | 0 | 1 |
+| 37 | Element Disiplini (`element-disiplini`) | Monk | 1 | 3 | 0 | 2 |
+| 38 | Hatip Koleji (`hatip-koleji`) | Bard | 1 | 3 | 0 | – |
+| 39 | Işık Disiplini (`isik-disiplini`) | Monk | 1 | 3 | 0 | 2 |
+| 40 | Kefaret Töresi (`kefaret-yemini`) | Paladin | 1 | 3 | 0 | 2 |
+| 41 | Keskin Ezgi Öğretisi (`kilic-sarkisi-ogretisi`) | Wizard | 1 | 3 | 0 | 1 |
+| 42 | Keskinlik Disiplini (`keskinlik-disiplini`) | Monk | 1 | 3 | 0 | 3 |
+| 43 | Kutsal Hiddet Yolu (`vahset-yolu`) | Barbarian | 1 | 3 | 0 | – |
+| 44 | Paradoks (`paradoks`) | Warlock | 1 | 3 | 0 | 1 |
+| 45 | Ruhsar (`ruhsar`) | Warlock | 1 | 3 | 0 | 2 |
+| 46 | Sancaktar (`sancaktar`) | Fighter | 1 | 3 | 0 | – |
+| 47 | Seyyah (`seyyah`) | Ranger | 1 | 3 | 0 | – |
+| 48 | Titan Kanı (`titan-kani`) | Sorcerer | 1 | 3 | 0 | – |
+| 49 | Çağrı Çemberi (`cagri-cemberi`) | Druid | 1 | 3 | 0 | 2 |
+| 50 | Çürüyüş Çemberi (`curuyus-cemberi`) | Druid | 1 | 3 | 0 | 2 |
+| 51 | Birlik Manastırı (`imza_birlik`) | Cleric | 2 | 4 | 0 | – |
+| 52 | Fırtına Manastırı (`firtina-alani`) | Cleric | 2 | 2 | 1 | 1 |
+| 53 | Mezar Manastırı (`mezar-alani`) | Cleric | 2 | 3 | 0 | – |
+| 54 | Yakamoz Manastırı (`yakamoz-alani`) | Cleric | 2 | 3 | 0 | 1 |
+| 55 | Cin (`cin`) | Warlock | 2 | 1 | 1 | 1 |
+| 56 | Dedektif (`dedektif`) | Rogue | 2 | 1 | 1 | 1 |
+| 57 | Karanlık Disiplini (`karanlik-disiplini`) | Monk | 2 | 1 | 1 | – |
+| 58 | Kargışçı (`kargisci`) | Warlock | 2 | 1 | 1 | – |
+| 59 | Otonom Evren (`otonom-evren`) | Sorcerer | 2 | 1 | 1 | – |
+| 60 | Simya Öğretisi (`simya-ogretisi`) | Wizard | 2 | 1 | 1 | – |
+| 61 | Sığınak Öğretisi (`siginak-ogretisi`) | Wizard | 2 | 1 | 1 | 1 |
+| 62 | İntikam Töresi (`intikam-yemini`) | Paladin | 2 | 1 | 1 | 1 |
+| 63 | Hızır Yemini (`imza_hizir`) | Paladin | 3 | 3 | 0 | – |
+| 64 | Karadul Çemberi (`karadul-cemberi`) | Druid | 3 | 3 | 0 | – |
+| 65 | Şair Koleji (`imza_sair`) | Bard | 3 | 3 | 0 | – |
+| 66 | Aldatma Öğretisi (`aldatma-ogretisi`) | Wizard | 2 | 2 | 0 | 1 |
+| 67 | Antik Töresi (`antik-yemin`) | Paladin | 2 | 2 | 0 | 1 |
+| 68 | Arzu Koleji (`arzu-koleji`) | Bard | 2 | 2 | 0 | – |
+| 69 | Ağıt Koleji (`agit-koleji`) | Bard | 2 | 2 | 0 | – |
+| 70 | Diyojen Disiplini (`ayyaslik-disiplini`) | Monk | 2 | 2 | 0 | 1 |
+| 71 | Element Yolu (`element-yolu`) | Barbarian | 2 | 2 | 0 | 1 |
+| 72 | Hissi Kablel (`hissi-kablel`) | Fighter | 2 | 2 | 0 | 2 |
+| 73 | Kovancı (`kovanci`) | Ranger | 2 | 2 | 0 | 2 |
+| 74 | Ninja (`ninja`) | Fighter | 2 | 2 | 0 | – |
+| 75 | Pehlivan (`pehlivan`) | Fighter | 2 | 2 | 0 | – |
+| 76 | Silahşör (`silahsor`) | Rogue | 2 | 2 | 0 | – |
+| 77 | Tezahür Öğretisi (`tezahur-ogretisi`) | Wizard | 2 | 2 | 0 | – |
+| 78 | Varis Yolu (`varis-yolu`) | Barbarian | 2 | 2 | 0 | – |
+| 79 | Zafer Töresi (`zafer-yemini`) | Paladin | 2 | 2 | 0 | – |
+| 80 | Çift Dikiş (`cift-dikis`) | Fighter | 2 | 2 | 0 | – |
+| 81 | İllüzyonist (`illuzyonist`) | Rogue | 2 | 2 | 0 | 1 |
+| 82 | Aydın Manastırı (`aydin-alani`) | Cleric | 3 | 2 | 0 | 1 |
+| 83 | Dunganga (`imza_dunganga`) | Sorcerer | 3 | 2 | 0 | – |
+| 84 | Hırsız (`thief`) | Rogue | 3 | 2 | 0 | – |
+| 85 | Savaş Manastırı (`savas-alani`) | Cleric | 3 | 2 | 0 | 1 |
+| 86 | Astrolog (`imza_astrolog`) | Warlock | 4 | 2 | 0 | – |
+| 87 | Yaşlı Bilge Disiplini (`imza_bilge`) | Monk | 5 | 1 | 1 | – |
+| 88 | Çoban (`coban`) | Ranger | 3 | 0 | 1 | – |
+| 89 | İmparator (`imza_imparator`) | Fighter | 6 | 2 | 0 | – |
+| 90 | Element Çemberi (`element-cemberi`) | Druid | 3 | 1 | 0 | 1 |
+| 91 | Harp Koleji (`harp-koleji`) | Bard | 3 | 1 | 0 | – |
+| 92 | Heybet Yolu (`heybet-yolu`) | Barbarian | 3 | 1 | 0 | – |
+| 93 | Islık Koleji (`islik-koleji`) | Bard | 3 | 1 | 0 | 1 |
+| 94 | Kraken (`kraken`) | Warlock | 3 | 1 | 0 | – |
+| 95 | Melek (`melek`) | Warlock | 3 | 1 | 0 | 1 |
+| 96 | Psişik Kirpi (`psisik-hancerler-kirpi`) | Rogue | 3 | 1 | 0 | 1 |
+| 97 | Serap Öğretisi (`serap-ogretisi`) | Wizard | 3 | 1 | 0 | – |
+| 98 | Taktisyen (`taktisyen`) | Rogue | 3 | 1 | 0 | – |
+| 99 | Çapkın Kavalye (`capkin-kavalye`) | Fighter | 3 | 1 | 0 | 1 |
+| 100 | Ölümsüzlük Disiplini (`olumsuzluk-disiplini`) | Monk | 3 | 1 | 0 | – |
+| 101 | İlahi Kan (`ilahi-kan`) | Sorcerer | 3 | 1 | 0 | 1 |
+| 102 | İzci (`izci`) | Ranger | 3 | 1 | 0 | – |
+| 103 | Sadakat Töresi (`oath-of-devotion`) | Paladin | 4 | 1 | 0 | 1 |
+| 104 | Geride Kalanın Yolu (`imza_geride_kalan`) | Barbarian | 5 | 1 | 0 | – |
+| 105 | İnfazcı (`imza_infazci`) | Rogue | 5 | 1 | 0 | – |
+| 106 | Cuggul Korucusu (`imza_ciftci`) | Ranger | 7 | 1 | 0 | – |
+| 107 | Avcı (`hunter`) | Ranger | 5 | 0 | 0 | – |
+| 108 | Azap Öğretisi (`evoker`) | Wizard | 5 | 0 | 0 | – |
+| 109 | Berserker Yolu (`path-of-the-berserker`) | Barbarian | 4 | 0 | 0 | – |
+| 110 | Dalgıç (`imza_dalgic`) | Ranger | 9 | 0 | 0 | – |
+| 111 | Demirci Manastırı (`demirci-alani`) | Cleric | 5 | 0 | 0 | – |
+| 112 | Gladyatör (`champion`) | Fighter | 6 | 0 | 0 | – |
+| 113 | Harita Öğretisi (`imza_harita`) | Wizard | 5 | 0 | 0 | – |
+| 114 | Kadim Bilgi Koleji (`college-of-lore`) | Bard | 4 | 0 | 0 | – |
+| 115 | Kehanet Öğretisi (`kehanet-ogretisi`) | Wizard | 4 | 0 | 0 | – |
+| 116 | Pulkanat (`draconic-sorcery`) | Sorcerer | 5 | 0 | 0 | – |
+| 117 | Sadelik Disiplini (`warrior-of-the-open-hand`) | Monk | 4 | 0 | 0 | – |
+| 118 | Toprak Çemberi (`circle-of-the-land`) | Druid | 5 | 0 | 0 | – |
+| 119 | Yaşam Manastırı (`life-domain`) | Cleric | 5 | 0 | 0 | – |
+| 120 | Yeniçeri (`samuray`) | Fighter | 8 | 0 | 0 | – |
+| 121 | Zebani (`fiend-patron`) | Warlock | 5 | 0 | 0 | – |
