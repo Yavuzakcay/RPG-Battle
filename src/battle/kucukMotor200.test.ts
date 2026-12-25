@@ -237,3 +237,35 @@ describe('Kılıktan Kılığa (druid 14)', () => {
     const e = kur(ESKI); e.do({ type: 'wild_shape', actorId: 'A', form: 'wolf' }, mid); const h = res(e, 'wildShape'); e.fresh(); if (h > 0) { e.do({ type: 'wild_shape', actorId: 'A', form: 'brown-bear' }, mid); expect(res(e, 'wildShape')).toBe(h - 1); }
   });
 });
+
+/** Yapay zekânın bir turda seçtiği komutlar. */
+const turOyna = (r: Run): string[] => {
+  const out: string[] = [];
+  for (let i = 0; i < 12; i++) { const c = chooseCommand(r.state); if (c.type === 'end_turn') break; out.push(`${c.type}:${(c as { feature?: string }).feature ?? (c as { option?: { label: string } }).option?.label ?? ''}`); r.do(c, mid); }
+  return out;
+};
+
+describe('Yapay zekâ: Psişik Kirpi (rogue 17)', () => {
+  const yay = { weapons: [{ name: 'Shortbow' }, { name: 'Rapier' }] };
+  const kur = (v: number, col: number, enemy: Partial<Combatant> = {}) => { const r = isit(arena('rogue', 'psisik-hancerler-kirpi', 17, v, { place: { B: { col, row: 3 }, C: { col: 0, row: 8 } }, sheet: yay as never })); patch(r, 'B', { hp: 40, maxHp: 40, ...enemy }); return r; };
+  it('eldeki silah bıçaktan aşağı değilse silahla vurur; hedef silaha dirençliyse bıçağı atar', () => {
+    expect(turOyna(kur(YENI, 9)).some((x) => x.includes('ruh-bicaklari'))).toBe(false);
+    expect(turOyna(kur(YENI, 9, { immunities: ['piercing', 'slashing', 'bludgeoning'] })).some((x) => x.includes('ruh-bicaklari'))).toBe(true);
+  });
+  it('uzun savaşta ya da canı azalınca Düşün Sisi ile görünmez olur, bir kez; kısa savaşta saldırır', () => {
+    const uzun = kur(YENI, 9, { hp: 400, maxHp: 400 }); expect(turOyna(uzun).some((x) => x.includes('psiyonik-perde'))).toBe(true); expect(uzun.c('A').conditions).toContain('Invisible');
+    until(uzun, 'B'); until(uzun, 'A'); expect(turOyna(uzun).some((x) => x.includes('psiyonik-perde'))).toBe(false); same(uzun);
+    const yarali = kur(YENI, 9); patch(yarali, 'A', { hp: 20 }); expect(turOyna(yarali).some((x) => x.includes('psiyonik-perde'))).toBe(true);
+    expect(turOyna(kur(YENI, 9)).some((x) => x.includes('psiyonik-perde'))).toBe(false);
+  });
+});
+
+describe('Yapay zekâ: kılıçlı keşiş (monk 11)', () => {
+  const kur = (v: number, col: number, silahlar: string[]) => { const r = isit(arena('monk', 'keskinlik-disiplini', 11, v, { place: { B: { col, row: 3 }, C: { col: 0, row: 8 } }, sheet: { weapons: silahlar.map((name) => ({ name })) } as never })); patch(r, 'B', { hp: 300, maxHp: 300 }); return r; };
+  const ok = (r: Run) => turOyna(r).filter((x) => x.includes('kensei-silahlari')).length;
+  it('düşmana yetişebiliyorken bonus eylemi ok bonusuna gitmez; atılacak ok kalmayınca da gitmez', () => {
+    expect(ok(kur(YENI, 8, ['Spear', 'Dagger']))).toBe(0); expect(ok(kur(YENI, 4, ['Spear', 'Dagger']))).toBe(0);
+    const r = kur(YENI, 8, ['Shortbow']); const s = turOyna(r); const i = s.findIndex((x) => x.includes('kensei-silahlari')); expect(i < 0 || s.slice(i).some((x) => x.startsWith('attack'))).toBe(true);
+    expect([ok(kur(ESKI, 10, ['Spear', 'Shortbow'])), ok(kur(YENI, 10, ['Spear', 'Shortbow']))]).toEqual([1, 0]);
+  });
+});

@@ -1,7 +1,7 @@
 /**
  * Görev KUCUK-MOTOR 3 (kural sürümü 200+; yalnız yapay zekâ kararı, saf): paket düğmelerinin puanlamaya bırakılamayan seçimleri.
  * - `lanetAdimi`: Lanetle (Kargış Bağı) ve Sonsuz Lanet: bonus eylemle, lanetli ayakta düşman yokken, henüz lanetlemediği ilk hedefe.
- * - `dugmeGereksiz`: bu tur işe yaramayacak düğme aday olmaz (karada su altı nefesi, sürerken yeniden lanet).
+ * - `dugmeGereksiz`: bu tur işe yaramayacak düğme aday olmaz (karada su altı nefesi, sürerken yeniden lanet; kılıçlı keşişin ok bonusu).
  * - `bicakGereksiz`: paketin kendi silahı (Zihin Bıçağı) yalnız eldeki silahtan iyiyse: silah saldırısı Steady Aim ve Sneak Attack yeri de arar.
  * - `sisAdimi`: savaş boyu süren görünmezlik (Düşün Sisi): saldırısı zayıf kalacak turda, uzun savaşta ya da canı azalınca eylemini ona harcar.
  */
@@ -17,15 +17,32 @@ import { enemyAdjacent } from '../range';
 import { uzak166 } from '../mesafe166';
 import type { AttackOption, BattleState, Combatant, Command } from '../types';
 
+const ortalama = (d: string): number => { const m = /^(\d+)d(\d+)([+-]\d+)?/.exec(d.replace(/\s/g, '')); return m ? Number(m[1]) * (Number(m[2]) + 1) / 2 + Number(m[3] ?? 0) : Number(d) || 0; };
 const lanetDugmesi = (d: Dugme): boolean => d.prims.some((x) => x.p.tur === 'isaret' && x.p.id === 'kargis');
 const lanetSuruyor = (state: BattleState, a: Combatant): boolean =>
   Object.values(state.combatants).some((c) => c.hp > 0 && c.side !== a.side && !!c.effects?.some((e) => e.id === markId(a.id, 'kargis')));
+
+/** Bonus eylemle bu turun ilk ok isabetine ek hasar (Usta Silahlar). */
+const okBonusu = (d: Dugme): boolean => d.tetik === 'bonus' && d.prims.every((x) => x.p.tur === 'sonrakiIsabet' && x.p.saldiri === 'menzilli');
+/** Ok bonusu: yalnız bu tur atılacak ok varken; yakın dövüşçü bir düşmana yetişebiliyorsa bonus eylemi vuruşa (tekme) kalır. */
+function okBonusuDeger(state: BattleState, a: Combatant): boolean {
+  if ((a.economy.action && a.economy.attacksLeft <= 0) || !a.weaponOptions.some((o) => o.ranged && !o.spell)) return false;
+  if (!yakinci(a)) return true;
+  const erim = Math.max(5, ...a.weaponOptions.filter((o) => !o.ranged && !o.spell).map((o) => o.reachFt ?? 5)) + Math.max(0, a.speed - hexToFt(a.movementUsed, state));
+  return !!state.map && !!a.pos && !Object.values(state.combatants).some((f) => f.side !== a.side && !f.civilian && f.hp > 0 && f.pos && hexToFt(uzak166(state, a, f), state) <= erim);
+}
+/** En iyi yakın dövüş silahı menzillisinden aşağı kalmıyor mu. */
+const yakinci = (a: Combatant): boolean => {
+  const en = (menzilli: boolean) => Math.max(0, ...a.weaponOptions.filter((o) => !o.spell && o.ranged === menzilli).map((o) => ortalama(o.damage)));
+  return en(false) > 0 && en(false) >= en(true);
+};
 
 /** Bu düğme şu an aday olmamalı mı (200+). */
 export function dugmeGereksiz(state: BattleState, a: Combatant, d: Dugme): boolean {
   if (!kucukMotor3On(state)) return false;
   // Yerleri `lanetAdimi` ve `sisAdimi`: puan, etkinin sonraki turlara kazancını göremez.
   if (lanetDugmesi(d) || sisDugmesi(d)) return true;
+  if (okBonusu(d)) return !okBonusuDeger(state, a);
   return d.prims.every((x) => x.p.suSolur === true) && !inWater(state, a);
 }
 
@@ -45,7 +62,6 @@ export function lanetAdimi(state: BattleState, a: Combatant, foes: () => Combata
   return null;
 }
 
-const ortalama = (d: string): number => { const m = /^(\d+)d(\d+)([+-]\d+)?/.exec(d.replace(/\s/g, '')); return m ? Number(m[1]) * (Number(m[2]) + 1) / 2 + Number(m[3] ?? 0) : Number(d) || 0; };
 /** Paketin kendi silahı bu hedefe eldeki bir silahtan iyi değil mi (200+): isabeti ve hasarı ondan düşük olmayan silah menzilinde, dezavantajsız. */
 export function bicakGereksiz(state: BattleState, a: Combatant, d: Dugme, t: Combatant): boolean {
   if (!kucukMotor3On(state)) return false;
