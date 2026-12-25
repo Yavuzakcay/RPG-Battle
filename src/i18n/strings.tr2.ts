@@ -443,6 +443,12 @@ export const TR_EXTRA = {
       attuneCount: (n: number, max: number) => `Uyumlu eşya ${n}/${max}`,
       attuneInfo: (max: number) => `Bazı sihirli eşyalar "uyum" ister (Attunement): aynı anda en çok ${max} tanesine uyum sağlayabilirsin. Uyum istemeyen eşyaların sayı sınırı yok.`,
       attuneFull: (max: number) => `Uyum doldu (${max}/${max}): yeni uyumlu eşya için birini çıkar.`, attuneTag: 'uyum ister',
+      // Görev METIN-DUZELT PR C: uyum koşulu (`src/rules/takmaKosulu.ts`; yalnız eşya yeni takılırken).
+      takma: {
+        sinif: (who: string) => `Takılamaz: yalnız ${who} uyumlanabilir.`, ya: 'ya da',
+        ozellik: 'Takılamaz: Spellcasting ya da Pact Magic özelliği gerekir.', yapan: 'Takılamaz: yalnız büyü yapabilen bir karakter uyumlanabilir.',
+        tur: (tur: string, esya: string) => `Takılamaz: yalnız ${tur} ya da ${esya} takan uyumlanabilir.`,
+      },
       // Görev KATALOG-GUC-TAM D: mühür taşı yuvaları.
       sockets: 'Yuvalar', socketsSum: (n: number, max: number) => `${n}/${max} taş`, socketEmpty: 'Boş yuva', socketSlot: (i: number) => `Yuva ${i}`,
       socketTier: (t: number) => `kademe ${t}`, socketPermanent: 'kalıcı kaynaşma (sökülemez)', socketWeapon: 'silah yuvası: taş bu silahın isabetine ek hasar verir', socketNone: 'Yuva taşıyan zırh, kalkan, cübbe ya da sınıf silahı yok.', socketInfo: 'Mühür taşı yuvaya takılınca etkisini zırhı giyene verir; yuvada olmayan taş etkisizdir. Sv.1 zırh ve kalkana, Sv.2 nadir ve üstü zırh/kalkan/cübbeye, Sv.3 yalnız Kaltakkıran\'ın Paladin Zırhı ve Koruyucu Ejderha Mührü\'ne. Sınıf silahında (L3 ve üstü) taş savunma vermez, silahın isabetine kendi türünden ek hasar verir; L7 İlkel Element Taşı alır. Bir taş tek yuvada durur.',

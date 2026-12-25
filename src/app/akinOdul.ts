@@ -11,6 +11,7 @@ import { ITEM_TIERS, itemKind, itemTier, type ItemTier } from '../rules/itemCate
 import { itemHasMechanic, itemTone } from '../rules/itemWorks';
 import { isStone } from '../rules/sockets';
 import { attunementCount, bareScores, classLockMet, deriveStats, maxAttuned, requirementMet, type CharacterSheet } from '../rules/stats';
+import { takmaEngeli } from '../rules/takmaKosulu';
 import type { JourneyMember, JourneyPrize, JourneyState } from '../journey/types';
 
 const HARIC = new Set<string>(data.haricEsya.idler);
@@ -35,9 +36,9 @@ export function odulHavuzu(): Item[] {
   return havuz;
 }
 
-/** Karakter bu eşyayı alınca işler mi: yok, uyum hakkı, sınıf kilidi, giyme şartı, uygun silah / zırh / kalkan, büyücülük. */
+/** Karakter bu eşyayı alınca işler mi: yok, uyum hakkı, sınıf kilidi ve uyum koşulu, giyme şartı, uygun silah / zırh / kalkan, büyücülük. */
 export function esyaUygun(sheet: CharacterSheet, it: Item): boolean {
-  if (sheet.itemNames.includes(it.name) || !classLockMet(it, sheet)) return false;
+  if (sheet.itemNames.includes(it.name) || !classLockMet(it, sheet) || takmaEngeli(sheet, it)) return false;
   if (it.attunement && attunementCount([...sheet.itemNames, it.name]) > maxAttuned(sheet)) return false;
   if (it.aile && sheet.itemNames.some((n) => items.find((i) => i.name === n)?.aile)) return false;
   if (it.requires && !requirementMet(it, bareScores(sheet))) return false;

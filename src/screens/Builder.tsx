@@ -66,7 +66,8 @@ import onerilen from '../../data/onerilen-baslangic.json';
 import { mainAttack } from './builder/anaSaldiri';
 import { degisti } from './builder/degisti';
 import { CikisKutusu } from '../ui/CikisSorusu';
-import { EquipmentStep } from './builder/Equipment';
+import { EquipmentStep, takmaMetni } from './builder/Equipment';
+import { takmaSorunlari } from '../rules/takmaKosulu';
 import { FeaturesPanel } from './builder/Features';
 import { MulticlassPanel } from './builder/Multiclass';
 import { YadigarKarti } from '../ui/YadigarKarti';
@@ -192,7 +193,12 @@ export function Builder(props: { initial: SavedCharacter; onSave: (c: SavedChara
   const final = withSkills(c);
   // Görev K5: taşıma kuralı (Ayarlar); SRD sınırında aşan karakter eksik.
   const carryRule = useMemo(() => storedCarryRule(), []);
-  const allIssues = characterIssues(final, { carryRule });
+  // Görev METIN-DUZELT PR C: uyum koşulu yalnız bu düzenlemede takılan eşyada (kayıtta olan eşya muaf); büyü adımının sorunlarından önce.
+  const eskiEsya = props.initial.sheet.itemNames;
+  const takma: CharacterIssue[] = takmaSorunlari(final.sheet, eskiEsya).map((x) => ({ step: 'equipment', text: `${x.ad}: ${takmaMetni(x.engel)}` }));
+  const kuralSorunlari = characterIssues(final, { carryRule });
+  const son = kuralSorunlari.findIndex((x) => x.step === 'spells' || x.step === 'summary');
+  const allIssues = takma.length === 0 ? kuralSorunlari : son < 0 ? [...kuralSorunlari, ...takma] : [...kuralSorunlari.slice(0, son), ...takma, ...kuralSorunlari.slice(son)];
   // Görev B93: seçim kipinde açılıştaki sorunlar (sayfada tutulmayan sınıf becerileri gibi) sayılmaz.
   const [baseIssues] = useState(() => (props.choices ? new Set(characterIssues(withSkills(boot.character), { carryRule: storedCarryRule() }).map((x) => x.text)) : null));
   // ALT-SINIF-KAPI-1: alt sınıf zorunlu değil (B95'in seçim kipinde alt sınıf isteği kalktı).
@@ -323,7 +329,7 @@ export function Builder(props: { initial: SavedCharacter; onSave: (c: SavedChara
             {current === 'scores' && <ScoresStep c={c} setC={setC} set={set} />}
             {current === 'skills' && <SkillsStep c={c} setC={setC} set={set} expertiseOnly={props.choices} />}
             {current === 'progress' && <ProgressStep c={c} setC={setC} set={set} target={target} />}
-            {current === 'equipment' && <EquipmentStep sheet={s} set={set} carryRule={carryRule} />}
+            {current === 'equipment' && <EquipmentStep sheet={s} set={set} carryRule={carryRule} eskiEsya={eskiEsya} />}
             {current === 'spells' && (isMultiSheet(s) ? <McSpellsStep sheet={s} set={set} /> : <SpellsStep sheet={s} set={set} />)}
             </RecoProvider>
             </StepBoundary>
