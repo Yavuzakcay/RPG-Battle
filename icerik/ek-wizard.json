@@ -1539,8 +1539,8 @@
             "en": "Phoenix Apocalypse"
           },
           "description": {
-            "tr": "Savaşta bir kez, can 0 olunca infilak edersin (30 ft'e 8d6 Ateş + 4d6 Radiant, DEX kurtarması yarıya indirir) ve küllerden %50 canla dönersin.",
-            "en": "Once per battle, when you drop to 0 Hit Points you explode (8d6 Fire + 4d6 Radiant within 30 ft, a Dex save halves it) and return from the ashes with 50% of your Hit Points."
+            "tr": "Savaşta bir kez, can 0 olunca infilak edersin (30 ft'e 8d6 Ateş + 4d6 Radiant, DEX kurtarması yarıya indirir); sonraki tur küllerden %50 canla dönersin.",
+            "en": "Once per battle, when you drop to 0 Hit Points you explode (8d6 Fire + 4d6 Radiant within 30 ft, a Dex save halves it); on your next turn you return from the ashes with 50% of your Hit Points."
           },
           "status": "calisir",
           "ilkeller": [
