@@ -4,6 +4,7 @@
  */
 import { afterEach, describe, expect, it } from 'vitest';
 import ekVeri from '../../data/esya-etki-ek.json';
+import katalog from '../../data/items-katalog.json';
 import { items } from '../data';
 import { setDefaultRuleVersion } from './create';
 import { buyucu, esyaSahnesi, o, zar, type Kahraman, type Kur, type Sahne, type Sonuc, type Zarlar } from './metinKit';
@@ -125,8 +126,15 @@ describe('"1 tur" süren eşya gücü en az bir kez işler', () => {
     expect(oynayan('shellbreaker-maul', ONCE, true, 'B', { silah: 'Maul' }, (r) => vur(r, 'maul', { saldiri: 20 }))).toEqual([]);
     expect(oynayan('horizonlight-greatsword', ONCE, true, 'B', { silah: 'Greatsword' }, (r) => guc(r, 'horizonlight-greatsword/o2'))).toEqual([]);
   });
-  it('kartı "o tur" diyen güçler dışarıda; listedeki eşyaların hepsi katalogda', () => {
+  it('kartı "o tur" diyen güçler dışarıda (yeni eşyada da); listedeki eşyaların hepsi katalogda', () => {
     const idler = new Set(items.map((i) => i.id));
+    type Guc = { id: string; ad: string; metin?: string; ilkeller?: Array<{ sure?: number; surumMax?: number }> };
+    for (const it of (katalog as unknown as { esyalar: Array<{ id: string; katalog?: { ozellikler?: Guc[] }; paket?: Record<string, { ozellikler?: Guc[] }> }> }).esyalar) {
+      for (const f of [it.paket as { ozellikler?: Guc[] } | undefined, ...Object.values(it.paket ?? {})].flatMap((x) => x?.ozellikler ?? [])) {
+        const metin = it.katalog?.ozellikler?.find((x) => x.ad === f.ad)?.metin ?? '';
+        if (f.ilkeller?.some((q) => q.sure === 1 && (q.surumMax ?? V) >= V) && /(^|\s)(o|aynı|bu) tur(\s|$)/.test(metin)) expect(Object.keys(ekVeri.buTur), `${it.id}/${f.id}`).toContain(`${it.id}/${f.id}`);
+      }
+    }
     for (const k of [...Object.keys(ekVeri.buTur), ...Object.keys(ekVeri.ek), ...Object.keys(ekVeri.bitir), ...ekVeri.sondur, ...Object.keys(ekVeri.yukselt), ...Object.keys(ekVeri.dus), ...ekVeri.konsantrasyon]) {
       const id = k.split('/')[0] as string;
       expect(idler.has(id), k).toBe(true);
