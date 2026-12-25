@@ -36,8 +36,11 @@ export type GateGuard = {
  *  `hiddenObjects.ts` gizli nesne okur: ±5 kip, loş ışık, hafif örtü). */
 export type PassiveHook = (state: BattleState, watcher: Combatant, at: Offset) => number;
 
-export const moduleSlots: { resolver: ResolverHook | null; readyCast: CastExec | null; readyChain: CastChain | null; gate: GateGuard | null; passive: PassiveHook | null } = { resolver: null, readyCast: null, readyChain: null, gate: null, passive: null };
+/** YZ-GIZLI (191+): yaratığın bu tur bir düşmana en son göründüğü altıgen (`stealth.ts` kaydeder; `gizliIz.ts` okur). */
+export type GorulenHook = (state: BattleState, me: Combatant) => Offset | null;
+export const moduleSlots: { resolver: ResolverHook | null; readyCast: CastExec | null; readyChain: CastChain | null; gate: GateGuard | null; passive: PassiveHook | null; gorulen: GorulenHook | null } = { resolver: null, readyCast: null, readyChain: null, gate: null, passive: null, gorulen: null };
 export const registerPassivePerception = (f: PassiveHook): void => { moduleSlots.passive = f; };
+export const registerGorulenYer = (f: GorulenHook): void => { moduleSlots.gorulen = f; };
 export const registerGateGuard = (g: GateGuard): void => { moduleSlots.gate = g; };
 export const registerResolver = (h: ResolverHook): void => { moduleSlots.resolver = h; };
 export const registerReadyCast = (f: CastExec): void => { moduleSlots.readyCast = f; };

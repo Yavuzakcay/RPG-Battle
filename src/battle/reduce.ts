@@ -10,6 +10,8 @@ import { s161On } from './s161Surum';
 import { yzBagisikOn } from './yzBagisikSurum';
 import { duvarIzi } from './duvarIzi176';
 import { kilitDenedi, kilitSay } from './kilitSayaci';
+import { izKur, izSil, izTur, yolYaz } from './gizliIz';
+import { yzGizliOn } from './yzGizliSurum';
 import { submerged } from './underwaterCore';
 import { dalisSpec } from './dalisCore';
 import { b94On, weaponBase } from './b94Surum';
@@ -805,6 +807,8 @@ function applyRaw(state: BattleState, event: BattleEvent): BattleState {
       }
       // YZ-DONUK-HAVA (173+): kilit sayacı (hasar vermeden ve yaklaşmadan biten tur).
       next = kilitSay(next, event.actorId, event.nextActorId);
+      // YZ-GIZLI (191+): gizlenene bakılan yerler ve düşen "son görülen yer"; tur yolları silinir.
+      next = izTur(next, event.actorId, event.nextActorId);
       if (ender?.rage?.refreshed) next = withCombatant(next, ender.id, { rage: { ...ender.rage, refreshed: false } });
       // Kuyruk 19 (11–20): "geçerli turun sonuna dek" süren etkiler (Superior Hunter's Defense) biten turla biter.
       for (const c of Object.values(next.combatants)) {
@@ -887,7 +891,7 @@ function applyRaw(state: BattleState, event: BattleEvent): BattleState {
         ? { pos: last ?? c.pos, run, economy: { ...c.economy, shiftLeft: Math.max(0, (c.economy.shiftLeft ?? 0) - event.cost) } }
         // Hazırla (Ready, sürüm 90): tepkiyle hareket turun hareketinden düşmez.
         : event.reaction ? { pos: last ?? c.pos, run } : { pos: last ?? c.pos, movementUsed: c.movementUsed + event.cost, run });
-      if (!event.reaction) moved = izYaz(moved, c);
+      if (!event.reaction) moved = yolYaz(izYaz(moved, c), c, event.path);
       moved = syncWater(moved, event.actorId);
       // Kuyruk 19: Resilient Sphere: taşınan küre taşıyanın bir arkasındaki altıgende kalır.
       const behind = event.path.length > 1 ? event.path[event.path.length - 2] : c.pos;
@@ -899,15 +903,15 @@ function applyRaw(state: BattleState, event: BattleEvent): BattleState {
     case 'jumped': {
       const c = state.combatants[event.actorId];
       if (!c) throw new Error(`Savaşçı bulunamadı: ${event.actorId}`);
-      return izYaz(withCombatant(state, event.actorId, {
+      return yolYaz(izYaz(withCombatant(state, event.actorId, {
         pos: event.to, movementUsed: c.movementUsed + event.cost, run: null,
         ...(event.traitTurns ? { traitTurns: { ...c.traitTurns, ...event.traitTurns } } : {}),
-      }), c);
+      }), c), c, [event.to]);
     }
     case 'hide_attempted':
-      return event.success ? withCombatant(state, event.actorId, { hidden: { dc: event.total } }) : state;
+      return event.success ? izKur(withCombatant(state, event.actorId, { hidden: { dc: event.total } }), event.actorId) : state;
     case 'revealed':
-      return withCombatant(state, event.actorId, { hidden: null });
+      return izSil(withCombatant(state, event.actorId, { hidden: null }), event.actorId);
     case 'skill_checked':
       return state;
     case 'action_used': {
@@ -1185,8 +1189,11 @@ function applyRaw(state: BattleState, event: BattleEvent): BattleState {
       if (!c) throw new Error(`Savaşçı bulunamadı: ${event.actorId}`);
       return withCombatant(state, event.actorId, { economy: { ...c.economy, disengaged: true } });
     }
-    case 'searched':
-      return event.found.reduce((s, id) => withCombatant(s, id, { hidden: null }), state);
+    case 'searched': {
+      const bulunan = event.found.reduce((s, id) => izSil(withCombatant(s, id, { hidden: null }), id), state);
+      const c = bulunan.combatants[event.actorId];
+      return c && yzGizliOn(state) ? withCombatant(bulunan, c.id, { economy: { ...c.economy, aradi: true } }) : bulunan;
+    }
     case 'fell_into_lava': {
       const c = state.combatants[event.actorId];
       if (!c) throw new Error(`Savaşçı bulunamadı: ${event.actorId}`);
@@ -1738,10 +1745,10 @@ function applyRaw(state: BattleState, event: BattleEvent): BattleState {
     case 'teleported': {
       const c = state.combatants[event.actorId];
       if (!c) throw new Error(`Savaşçı bulunamadı: ${event.actorId}`);
-      return syncWater(withCombatant(state, c.id, { pos: event.to, ...(event.cost ? { movementUsed: c.movementUsed + event.cost } : {}),
+      return yolYaz(syncWater(withCombatant(state, c.id, { pos: event.to, ...(event.cost ? { movementUsed: c.movementUsed + event.cost } : {}),
         // Kuyruk AS1b (alt soy etkisi `teleportEnds`, Cloud): ışınlanınca turun kalan hareketi biter.
         ...(soyTeleportEnds(c) ? { movementUsed: Math.max(c.movementUsed + (event.cost ?? 0), speedHexes(c, state)) } : {}),
-        ...(event.stride ? { economy: { ...c.economy, treeStride: true } } : {}) }), c.id);
+        ...(event.stride ? { economy: { ...c.economy, treeStride: true } } : {}) }), c.id), c, [event.to]);
     }
     case 'ability_recharge': {
       const c = state.combatants[event.actorId];
