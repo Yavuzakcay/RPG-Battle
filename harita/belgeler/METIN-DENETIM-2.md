@@ -16,7 +16,7 @@ En çok fark edilecek 20 eksik ve alt sınıf başına döküm 7. bölümde.
 
 ## Nasıl okunur
 
-- Türkçe kart metni, verideki ve koddaki gerçek etkiyle karşılaştırıldı (güncel `birlesik`). Güçler geçici betiklerle gerçek motorda denendi; betikler depoda yok. İlk denemeler kural sürümü 191'de yapıldı, 193'te yeniden koşuldu: ilk üç grupta sonuç aynı, dördüncüde değişen beş güç yazıldı.
+- Türkçe kart metni, verideki ve koddaki gerçek etkiyle karşılaştırıldı (güncel `birlesik`). Güçler geçici betiklerle gerçek motorda denendi; betikler depoda yok. İlk denemeler kural sürümü 191'de yapıldı, 193 ve 194'te yeniden koşuldu: ilk üç grupta sonuç aynı, dördüncüde yalnız 193'ün değiştirdiği beş güç farklı.
 - **Tamamlanır mı?** Var olan parçalarla yapılabilir mi: **Evet** (yalnız veri ya da metin), **Kısmen** (bir parçası yapılır), **Hayır** (yeni motor işi).
 - **Fark:** oyuncu ne kadar fark eder: çok ya da az.
 - **Denendi mi:** "motorda" gerçek motorda görüldü; "denenmedi" yalnız veri ve kod okundu.
@@ -237,7 +237,7 @@ Yalnız sayısı, süresi ya da alanı biraz farklı: **9** (Terrifying Glare ve
 
 ## 4. 108 paket alt sınıfı
 
-`icerik/ek-*.json`: 108 alt sınıf, **452** özellik (405 `calisir`, 9 `kismi`, 38 `hikaye`). İlk rapor yalnız okumayla yapılmıştı; bu sefer her özellik gerçek motorda oynandı: düğmesi var mı, etkisi oluyor mu, hakkı düşüyor mu, süresi bitiyor mu, seçeneklerin hepsi geliyor mu. `hikaye` olanlarda yalnız şuna bakıldı: metinde savaş etkisi var mı? Önce kural 191'de, BOYUT-ALT-SINIF birleşince 193'te bütün sınıflar yeniden; yalnız onun değiştirdiği beş güç farklı çıktı.
+`icerik/ek-*.json`: 108 alt sınıf, **452** özellik (405 `calisir`, 9 `kismi`, 38 `hikaye`). İlk rapor yalnız okumayla yapılmıştı; bu sefer her özellik gerçek motorda oynandı: düğmesi var mı, etkisi oluyor mu, hakkı düşüyor mu, süresi bitiyor mu, seçeneklerin hepsi geliyor mu. `hikaye` olanlarda yalnız şuna bakıldı: metinde savaş etkisi var mı? Önce kural 191'de, sonra 193 ve 194'te bütün sınıflar yeniden; yalnız BOYUT-ALT-SINIF'ın (193) değiştirdiği beş güç farklı çıktı.
 
 **Sonuç:** 452 özelliğin **206**'sı metindeki gibi, **216**'sında en az bir etki eksik, **30**'u hiç çalışmıyor. İlk rapordaki 193 satırın 188'i duruyor; 58 yeni satır var, 28'i çok fark edilir.
 
@@ -558,7 +558,7 @@ Dört grubun hepsinden, en çok fark edilenden aşağı. ALT-SINIF-VERI-1'in dü
 
 121 alt sınıf, 536 özellik: **266** tam, **239** eksik, **31** hiç çalışmıyor. 15 alt sınıf tam; 18 alt sınıfta tam çalışan tek bir özellik yok. Sıra: tam özelliklerin payı, eşitlikte hiç çalışmayanı çok olan önce.
 
-**Bekleyen:** ALT-SINIF-VERI-1'in düzelttiği satır; birleştikçe sıra değişecek. "Eksik" küçük eksikleri de sayıyor: sayı, gücün kötü olduğu değil metninin tutmadığı anlamına gelir.
+**Tam:** metindeki her etki oyunda var (savaş etkisi yazmayan hikâye gücü de tam). **Eksik:** en az bir etki yok; küçük eksikler de sayıldı. **Hiç:** hiçbiri yok. **Bekleyen:** ALT-SINIF-VERI-1'in düzelttiği satır; birleştikçe sıra değişecek.
 
 | # | Alt sınıf | Sınıf | Tam | Eksik | Hiç | Bekleyen |
 |---|---|---|---|---|---|---|

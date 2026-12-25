@@ -2,6 +2,15 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## METIN-DENETIM-2: kartta yazıp oyunda olmayan etkiler (2026-12-25; yalnız rapor, kural ve kayıt sürümü aynı)
+
+- **Rapor:** `harita/belgeler/METIN-DENETIM-2.md`. Veri, kod ve test değişmedi; denemelerin geçici betikleri depoda yok.
+- **Kapsam (kullanıcı kararı):** bizim 13 alt sınıf (12 imza + Karadul), katalog eşyalarının `calisir` güçleri, SRD dışı yaratıklar, 108 paket alt sınıfının bütün özellikleri (`kismi` ve `hikaye` dahil). Güçler gerçek motorda oynatıldı; denenmeyen satırda "denenmedi" yazıyor.
+- **Sonuç:** 84 özellikte 24, 935 eşya gücünde 33, 204 yaratıkta 27 eksik satır; 452 paket özelliğinin 206'sı metindeki gibi, 216'sı eksik, 30'u hiç çalışmıyor. En çok fark edilecek 20 eksik ve 121 alt sınıfın dökümü belgenin sonunda.
+- **Sayım (yorum):** metindeki etkilerden biri bile oyunda yoksa özellik "eksik", hiçbiri yoksa "hiç" sayıldı. `hikaye` işaretli özelliğin metninde savaş etkisi yoksa "tam". Yalnız sayısı farklı olanlar (49) ayrı sayıldı.
+- **İlk rapor değişmedi (yorum):** `ALT-SINIF-METIN-DENETIM.md`'nin yanlış ya da düzelmiş satırları yeni belgede yazıyor; aynı dosyayı açık #280 de değiştiriyor.
+- **4. grup açık (kullanıcı kararı):** ilk rapordaki 83 "Evet" satırını ALT-SINIF-VERI-1 düzeltiyor. PR'ları birleştikçe satırlar motorda yeniden denenecek, hepsi birleşmeden grup kapanmayacak.
+
 ## YZ-KARANLIK: düşman görmeyen yapay zekâ arar (2026-12-25; kural sürümü 194, kayıt sürümü aynı)
 
 - **Hata:** gece ve karanlık haritada hiç düşman görmeyen yapay zekâ turunu bitiriyordu. Mielikki Gölü gecesi yalnız bir örnekti: 35 gece/karanlık varyantta (3. seviye, 140 savaş) turların %60'ı böyle geçti, 17 savaş 30 turda bitmedi. Savaş çoğu kez başlıyor, sonra uzağı gören tek karakter kıpırdamayan düşmanları tek tek vuruyordu.
