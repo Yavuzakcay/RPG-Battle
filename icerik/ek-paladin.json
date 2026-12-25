@@ -165,7 +165,7 @@
       },
       "role": {
         "tr": "Ölümsüz Efendisi",
-        "en": "Ölümsüz Efendisi"
+        "en": "Master of the Undead"
       },
       "features": [
         {
@@ -210,7 +210,7 @@
           },
           "description": {
             "tr": "Kendisi ve 10 ft içindeki dost iblis/ölümsüzler silaha Charisma modunu ekler.",
-            "en": "Kendisi ve 10 ft içindeki dost iblis/ölümsüzler silaha Charisma modunu ekler."
+            "en": "You and allied fiends/undead within 10 ft add your Charisma modifier to weapon attacks."
           },
           "status": "calisir",
           "ilkeller": [
@@ -231,7 +231,7 @@
           },
           "description": {
             "tr": "Büyülü olmayan fiziksel hasarlara kalıcı Direnç kazanır.",
-            "en": "Büyülü olmayan fiziksel hasarlara kalıcı Direnç kazanır."
+            "en": "You gain permanent Resistance to nonmagical physical damage."
           },
           "status": "calisir",
           "ilkeller": [
@@ -254,7 +254,7 @@
           },
           "description": {
             "tr": "30 ft karanlık aura; düşman tur başı 4d10 Psychic yer, saldırıları dezavantaj alır.",
-            "en": "30 ft karanlık aura; düşman tur başı 4d10 Psychic yer, saldırıları dezavantaj alır."
+            "en": "You have a 30 ft aura of darkness; enemies take 4d10 Psychic at the start of their turns, and their attacks have Disadvantage."
           },
           "status": "calisir",
           "ilkeller": [
@@ -282,7 +282,7 @@
       },
       "role": {
         "tr": "Hükümdar Kalkanı",
-        "en": "Hükümdar Kalkanı"
+        "en": "Sovereign's Shield"
       },
       "features": [
         {
@@ -337,7 +337,7 @@
           },
           "description": {
             "tr": "5 ft yanındaki dost hasar alacakken Tepkiyle hasarı üstüne çeker.",
-            "en": "5 ft yanındaki dost hasar alacakken Tepkiyle hasarı üstüne çeker."
+            "en": "When an ally within 5 ft would take damage, as a Reaction you take that damage yourself."
           },
           "status": "calisir",
           "ilkeller": [
@@ -359,7 +359,7 @@
           },
           "description": {
             "tr": "Felç (Paralyzed) ve Sersemleme (Stunned) kurtarmalarına avantaj alır.",
-            "en": "Felç (Paralyzed) ve Sersemleme (Stunned) kurtarmalarına avantaj alır."
+            "en": "You have Advantage on saves against being Paralyzed or Stunned."
           },
           "status": "calisir",
           "ilkeller": [
@@ -424,7 +424,7 @@
       },
       "role": {
         "tr": "Hedef Odaklı DPS",
-        "en": "Hedef Odaklı DPS"
+        "en": "Single-Target DPS"
       },
       "features": [
         {
@@ -436,7 +436,7 @@
           },
           "description": {
             "tr": "Bonus eylemle hedefi işaretleyip 1 dk boyunca tüm saldırılarına Avantaj alırsın.",
-            "en": "Bonus eylemle hedefi işaretleyip 1 dk boyunca tüm saldırılarına Avantaj alırsın."
+            "en": "As a Bonus Action you mark a target and have Advantage on all your attacks against it for 1 minute."
           },
           "status": "calisir",
           "ilkeller": [
@@ -462,7 +462,7 @@
           },
           "description": {
             "tr": "Fırsat saldırısı vurunca fırsat yemeden hızının yarısı kadar hareket eder.",
-            "en": "Fırsat saldırısı vurunca fırsat yemeden hızının yarısı kadar hareket eder."
+            "en": "When you hit with an Opportunity Attack, you move up to half your speed without provoking Opportunity Attacks."
           },
           "status": "hikaye"
         },
@@ -475,7 +475,7 @@
           },
           "description": {
             "tr": "İşaretli düşman vuruş yapınca Tepkiyle araya girip kılıç vurur.",
-            "en": "İşaretli düşman vuruş yapınca Tepkiyle araya girip kılıç vurur."
+            "en": "When your marked enemy hits, you step in and strike it with your sword as a Reaction."
           },
           "status": "calisir",
           "ilkeller": [
@@ -545,7 +545,7 @@
       },
       "role": {
         "tr": "Boyut Karşıtı",
-        "en": "Boyut Karşıtı"
+        "en": "Anti-Dimensional"
       },
       "features": [
         {
@@ -557,7 +557,7 @@
           },
           "description": {
             "tr": "Zihinsel save zarlarına avantaj; Aberration, Fiend ve Fey türü yaratıkları kovar (Banish).",
-            "en": "Zihinsel save zarlarına avantaj; Aberration, Fiend ve Fey türü yaratıkları kovar (Banish)."
+            "en": "You have Advantage on mental saves; you turn away Aberrations, Fiends, and Fey (Banish)."
           },
           "status": "calisir",
           "ilkeller": [
@@ -585,7 +585,7 @@
           },
           "description": {
             "tr": "Kendisine ve 10 ft alandaki dostlara İnisiyatife Prof. Bonusu ekletir.",
-            "en": "Kendisine ve 10 ft alandaki dostlara İnisiyatife Prof. Bonusu ekletir."
+            "en": "You and allies within 10 ft add your Proficiency Bonus to Initiative."
           },
           "status": "calisir",
           "ilkeller": [
@@ -606,7 +606,7 @@
           },
           "description": {
             "tr": "Düşman büyü başarınca ona anında 2d8+Cha Güç fırlatır.",
-            "en": "Düşman büyü başarınca ona anında 2d8+Cha Güç fırlatır."
+            "en": "When an enemy succeeds against a spell, you instantly hurl 2d8 + Cha Force damage at it."
           },
           "status": "hikaye"
         },
@@ -650,7 +650,7 @@
       },
       "role": {
         "tr": "Büyü Direnci / Doğa",
-        "en": "Büyü Direnci / Doğa"
+        "en": "Spell Resistance / Nature"
       },
       "features": [
         {
@@ -695,7 +695,7 @@
           },
           "description": {
             "tr": "Kendine ve 10 ft içindeki dostlara büyülerden gelen TÜM hasarlara Direnç verir.",
-            "en": "Kendine ve 10 ft içindeki dostlara büyülerden gelen TÜM hasarlara Direnç verir."
+            "en": "You and allies within 10 ft have Resistance to ALL damage from spells."
           },
           "status": "calisir",
           "ilkeller": [
@@ -721,7 +721,7 @@
           },
           "description": {
             "tr": "Can 0 olunca günde 1 kez 1 HP ile ayakta kalır.",
-            "en": "Can 0 olunca günde 1 kez 1 HP ile ayakta kalır."
+            "en": "Once per day, when you drop to 0 Hit Points, you stay up with 1 HP."
           },
           "status": "calisir",
           "ilkeller": [
@@ -750,7 +750,7 @@
           },
           "description": {
             "tr": "1 dk boyunca tur başı 10 HP yeniler, büyüleri Bonus eylemle atar.",
-            "en": "1 dk boyunca tur başı 10 HP yeniler, büyüleri Bonus eylemle atar."
+            "en": "For 1 minute you regain 10 HP at the start of each turn and cast spells as a Bonus Action."
           },
           "status": "calisir",
           "ilkeller": [
@@ -773,7 +773,7 @@
       },
       "role": {
         "tr": "Mobilite / Hızlı Saldırı",
-        "en": "Mobilite / Hızlı Saldırı"
+        "en": "Mobility / Fast Attacks"
       },
       "features": [
         {
@@ -785,7 +785,7 @@
           },
           "description": {
             "tr": "Smite vurunca etrafa Geçici Can (Seviye+Cha) dağıtır.",
-            "en": "Smite vurunca etrafa Geçici Can (Seviye+Cha) dağıtır."
+            "en": "When you hit with a Smite, you hand out Temporary Hit Points (level + Cha) to those around you."
           },
           "status": "calisir",
           "ilkeller": [
@@ -808,7 +808,7 @@
           },
           "description": {
             "tr": "Kendisi ve 10 ft içindeki dostların hareket hızı +10 ft artar.",
-            "en": "Kendisi ve 10 ft içindeki dostların hareket hızı +10 ft artar."
+            "en": "You and allies within 10 ft gain +10 ft speed."
           },
           "status": "calisir",
           "ilkeller": [
@@ -827,7 +827,7 @@
           },
           "description": {
             "tr": "Tepkiyle AC'ye Cha mod ekler, ıskalarsa anında karşı vuruş yapar.",
-            "en": "Tepkiyle AC'ye Cha mod ekler, ıskalarsa anında karşı vuruş yapar."
+            "en": "As a Reaction you add your Cha modifier to AC; if the attack misses, you instantly strike back."
           },
           "status": "calisir",
           "ilkeller": [
@@ -848,7 +848,7 @@
           },
           "description": {
             "tr": "Kaçan zarı Tepkiyle başarıya çevirir veya ıskayı yeniden atar.",
-            "en": "Kaçan zarı Tepkiyle başarıya çevirir veya ıskayı yeniden atar."
+            "en": "As a Reaction you turn a failed roll into a success or reroll a miss."
           },
           "status": "calisir",
           "ilkeller": [
@@ -872,7 +872,7 @@
       },
       "role": {
         "tr": "Korku / Kitle Kontrol",
-        "en": "Korku / Kitle Kontrol"
+        "en": "Fear / Crowd Control"
       },
       "features": [
         {
@@ -1065,7 +1065,7 @@
       },
       "role": {
         "tr": "Barış & Yansıtma",
-        "en": "Barış & Yansıtma"
+        "en": "Peace & Reflection"
       },
       "features": [
         {
@@ -1107,7 +1107,7 @@
           },
           "description": {
             "tr": "10 ft içindeki dost hasar aldığında hasarı doğrudan kendi bedenine aktarır.",
-            "en": "10 ft içindeki dost hasar aldığında hasarı doğrudan kendi bedenine aktarır."
+            "en": "When an ally within 10 ft takes damage, you transfer that damage directly to your own body."
           },
           "status": "calisir",
           "ilkeller": [
@@ -1128,7 +1128,7 @@
           },
           "description": {
             "tr": "Canı yarıdan azsa her tur (1d6 + Seviye/2) can yeniler.",
-            "en": "Canı yarıdan azsa her tur (1d6 + Seviye/2) can yeniler."
+            "en": "While you are below half your Hit Points, you regain (1d6 + level/2) Hit Points each round."
           },
           "status": "calisir",
           "ilkeller": [

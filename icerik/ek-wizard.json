@@ -120,7 +120,7 @@
       },
       "role": {
         "tr": "Büyülü Kalkan / Savunma",
-        "en": "Büyülü Kalkan / Savunma"
+        "en": "Magic Shield / Defense"
       },
       "features": [
         {
@@ -132,7 +132,7 @@
           },
           "description": {
             "tr": "Koruma büyüsü atınca (2xSeviye + Int) HP'li kalkan belirir; hasarı önce o emer.",
-            "en": "Koruma büyüsü atınca (2xSeviye + Int) HP'li kalkan belirir; hasarı önce o emer."
+            "en": "When you cast an Abjuration spell, a shield with (2 x level + Int) HP appears; it absorbs damage first."
           },
           "status": "calisir",
           "ilkeller": [
@@ -156,7 +156,7 @@
           },
           "description": {
             "tr": "30 ft içindeki dost hasar aldığında Tepkiyle kalkanını araya sokup hasarı emdirirsin.",
-            "en": "30 ft içindeki dost hasar aldığında Tepkiyle kalkanını araya sokup hasarı emdirirsin."
+            "en": "When an ally within 30 ft takes damage, as a Reaction you put your shield in the way to absorb it."
           },
           "status": "calisir",
           "ilkeller": [
@@ -178,7 +178,7 @@
           },
           "description": {
             "tr": "Counterspell ve Dispel Magic atarken Proficiency zarına eklenir.",
-            "en": "Counterspell ve Dispel Magic atarken Proficiency zarına eklenir."
+            "en": "When you cast Counterspell or Dispel Magic, you add your Proficiency Bonus to the roll."
           },
           "status": "hikaye"
         },
@@ -228,7 +228,7 @@
       },
       "role": {
         "tr": "Kader Mührü / Zar Kontrolü",
-        "en": "Kader Mührü / Zar Kontrolü"
+        "en": "Seal of Fate / Dice Control"
       },
       "features": [
         {
@@ -240,7 +240,7 @@
           },
           "description": {
             "tr": "Uzun dinlenmede havuzda 2 adet d20 saklarsın; görülen bir zar yerine bu zarlardan birini yazdırırsın. Harcanan zar uzun dinlenmeye dek dönmez.",
-            "en": "Uzun dinlenmede havuzda 2 adet d20 saklarsın; görülen bir zar yerine bu zarlardan birini yazdırırsın. Harcanan zar uzun dinlenmeye dek dönmez."
+            "en": "On a Long Rest you store 2 d20s in your pool; you have one of these dice stand in for a roll you can see. A spent die doesn't return until your next Long Rest."
           },
           "status": "calisir",
           "ilkeller": [
@@ -279,7 +279,7 @@
           },
           "description": {
             "tr": "Kehanet (Divination) büyüsü attığında, harcanandan daha düşük seviyeli bir büyü yuvasını (en çok 5. seviye) geri kazanırsın. Turda bir kez.",
-            "en": "Kehanet (Divination) büyüsü attığında, harcanandan daha düşük seviyeli bir büyü yuvasını (en çok 5. seviye) geri kazanırsın. Turda bir kez."
+            "en": "When you cast a Divination spell, you regain an expended spell slot of a lower level than the one you spent (level 5 at most). Once per turn."
           },
           "status": "calisir",
           "ilkeller": [
@@ -304,7 +304,7 @@
           },
           "description": {
             "tr": "60 ft Darkvision, Görünmezleri Görme veya Ruhani Düzlemi görme duyularını açarsın.",
-            "en": "60 ft Darkvision, Görünmezleri Görme veya Ruhani Düzlemi görme duyularını açarsın."
+            "en": "You unlock 60 ft Darkvision, the ability to see Invisible creatures, or sight into the Ethereal Plane."
           },
           "status": "calisir",
           "ilkeller": [
@@ -325,7 +325,7 @@
           },
           "description": {
             "tr": "Kader Mührü havuzundaki saklanan zar sayısı 2'den 3'e çıkar.",
-            "en": "Kader Mührü havuzundaki saklanan zar sayısı 2'den 3'e çıkar."
+            "en": "The number of dice stored in your Seal of Fate pool rises from 2 to 3."
           },
           "status": "calisir",
           "ilkeller": [
@@ -357,7 +357,7 @@
       },
       "role": {
         "tr": "Ölümsüz Ordusu / Can Emme",
-        "en": "Ölümsüz Ordusu / Can Emme"
+        "en": "Undead Army / Life Drain"
       },
       "features": [
         {
@@ -369,7 +369,7 @@
           },
           "description": {
             "tr": "Büyüyle öldürünce (Yuva Seviyesi x 2) can yeniler (Nekromansi ise 3 katı).",
-            "en": "Büyüyle öldürünce (Yuva Seviyesi x 2) can yeniler (Nekromansi ise 3 katı)."
+            "en": "When you kill with a spell, you regain (slot level x 2) Hit Points (x 3 if it is Necromancy)."
           },
           "status": "calisir",
           "ilkeller": [
@@ -390,7 +390,7 @@
           },
           "description": {
             "tr": "Fazladan 1 Zombi kaldırırsın; Zombilerin HP'si +Seviye artar, hasara Prof. eklenir.",
-            "en": "Fazladan 1 Zombi kaldırırsın; Zombilerin HP'si +Seviye artar, hasara Prof. eklenir."
+            "en": "You raise 1 extra Zombie; your Zombies' HP increases by your level, and your Proficiency Bonus is added to their damage."
           },
           "status": "calisir",
           "ilkeller": [
@@ -410,7 +410,7 @@
           },
           "description": {
             "tr": "Nekrotik direnci alır, Maksimum HP hiçbir büyüyle düşürülemez.",
-            "en": "Nekrotik direnci alır, Maksimum HP hiçbir büyüyle düşürülemez."
+            "en": "You gain Necrotic resistance, and no spell can reduce your maximum HP."
           },
           "status": "calisir",
           "ilkeller": [
@@ -431,7 +431,7 @@
           },
           "description": {
             "tr": "Karşılaştığı yabancı bir Ölümsüzü kalıcı zihinsel kontrolü altına alabilir.",
-            "en": "Karşılaştığı yabancı bir Ölümsüzü kalıcı zihinsel kontrolü altına alabilir."
+            "en": "You can take permanent mental control of an unfamiliar Undead you encounter."
           },
           "status": "calisir",
           "ilkeller": [
@@ -459,7 +459,7 @@
       },
       "role": {
         "tr": "Işınlanma / Sağlam Yoldaş",
-        "en": "Işınlanma / Sağlam Yoldaş"
+        "en": "Teleportation / Sturdy Companion"
       },
       "features": [
         {
@@ -471,7 +471,7 @@
           },
           "description": {
             "tr": "Eylemle 10 ft mesafede 10 lb altı büyülü cansız bir nesne yoktan var edersin.",
-            "en": "Eylemle 10 ft mesafede 10 lb altı büyülü cansız bir nesne yoktan var edersin."
+            "en": "As an Action you conjure from nothing a magical inanimate object weighing less than 10 lb within 10 ft."
           },
           "status": "hikaye"
         },
@@ -484,7 +484,7 @@
           },
           "description": {
             "tr": "Eylemle 30 ft uzağa ışınlanır veya oradaki razı dostunla anında yer değiştirirsin.",
-            "en": "Eylemle 30 ft uzağa ışınlanır veya oradaki razı dostunla anında yer değiştirirsin."
+            "en": "As an Action you teleport up to 30 ft away or instantly swap places with a willing ally there."
           },
           "status": "calisir",
           "ilkeller": [
@@ -504,7 +504,7 @@
           },
           "description": {
             "tr": "Çağırma büyülerine odaklanmışken alınan darbeler konsantrasyonunu asla bozamaz.",
-            "en": "Çağırma büyülerine odaklanmışken alınan darbeler konsantrasyonunu asla bozamaz."
+            "en": "While you concentrate on a Conjuration spell, the blows you take can never break your concentration."
           },
           "status": "calisir",
           "ilkeller": [
@@ -524,7 +524,7 @@
           },
           "description": {
             "tr": "Çağırdığın tüm yaratıklar sahaya fazladan 30 Geçici Can (Temp HP) ile çıkar.",
-            "en": "Çağırdığın tüm yaratıklar sahaya fazladan 30 Geçici Can (Temp HP) ile çıkar."
+            "en": "All creatures you summon take the field with 30 additional Temporary Hit Points (Temp HP)."
           },
           "status": "calisir",
           "ilkeller": [
@@ -545,7 +545,7 @@
       },
       "role": {
         "tr": "Zihin Kilidi / İkiz Büyüleme",
-        "en": "Zihin Kilidi / İkiz Büyüleme"
+        "en": "Mind Lock / Twin Charm"
       },
       "features": [
         {
@@ -614,7 +614,7 @@
           },
           "description": {
             "tr": "Saldırgana Tepki atar; save atamazsa saldırıyı menzildeki başka hedefe saptırır.",
-            "en": "Saldırgana Tepki atar; save atamazsa saldırıyı menzildeki başka hedefe saptırır."
+            "en": "You use your Reaction against an attacker; on a failed save its attack is redirected to another target in range."
           },
           "status": "calisir",
           "ilkeller": [
@@ -635,7 +635,7 @@
           },
           "description": {
             "tr": "Tek hedefli Büyüleme büyüsü atınca aynı anda menzildeki 2 hedefe birden vurur.",
-            "en": "Tek hedefli Büyüleme büyüsü atınca aynı anda menzildeki 2 hedefe birden vurur."
+            "en": "When you cast a single-target Enchantment spell, it affects 2 targets in range at once."
           },
           "status": "kismi",
           "ilkeller": [
@@ -655,7 +655,7 @@
           },
           "description": {
             "tr": "Büyülenen hedefin büyü bitince sana karşı tehdit/ öfke geliştirmesini engeller.",
-            "en": "Büyülenen hedefin büyü bitince sana karşı tehdit/ öfke geliştirmesini engeller."
+            "en": "You prevent a charmed target from becoming hostile or angry toward you when the spell ends."
           },
           "status": "hikaye"
         }
@@ -670,7 +670,7 @@
       },
       "role": {
         "tr": "Zihin Karışıklığı / Taktiksel Duvar",
-        "en": "Zihin Karışıklığı / Taktiksel Duvar"
+        "en": "Mental Confusion / Tactical Wall"
       },
       "features": [
         {
@@ -682,7 +682,7 @@
           },
           "description": {
             "tr": "Küçük İllüzyon büyüsüyle hem ses hem görüntüyü aynı anda yaratabilirsin.",
-            "en": "Küçük İllüzyon büyüsüyle hem ses hem görüntüyü aynı anda yaratabilirsin."
+            "en": "With Minor Illusion you can create both sound and image at once."
           },
           "status": "hikaye"
         },
@@ -695,7 +695,7 @@
           },
           "description": {
             "tr": "Düşmana serap eker; hedef 1 tur Sersemler (Stun) veya dostuna saldırır.",
-            "en": "Düşmana serap eker; hedef 1 tur Sersemler (Stun) veya dostuna saldırır."
+            "en": "You plant a mirage in an enemy; for 1 round the target is Stunned or attacks its own ally."
           },
           "status": "calisir",
           "ilkeller": [
@@ -721,7 +721,7 @@
           },
           "description": {
             "tr": "Saldırı isabet ettiğinde Tepkiyle araya kopya sokup saldırıyı OTOMATİK ISKALATIRSIN.",
-            "en": "Saldırı isabet ettiğinde Tepkiyle araya kopya sokup saldırıyı OTOMATİK ISKALATIRSIN."
+            "en": "When an attack hits, as a Reaction you slip a copy in between and make the attack AUTOMATICALLY MISS."
           },
           "status": "calisir",
           "ilkeller": [
@@ -741,7 +741,7 @@
           },
           "description": {
             "tr": "İllüzyonu somutlaştırarak haritada 1 dk boyunca geçilmez Fiziksel Engel kurarsın.",
-            "en": "İllüzyonu somutlaştırarak haritada 1 dk boyunca geçilmez Fiziksel Engel kurarsın."
+            "en": "You give your illusion substance and place an impassable Physical Obstacle on the map for 1 minute."
           },
           "status": "calisir",
           "ilkeller": [
@@ -766,7 +766,7 @@
       },
       "role": {
         "tr": "Madde Dönüşümü / Felsefe Taşı",
-        "en": "Madde Dönüşümü / Felsefe Taşı"
+        "en": "Transmutation / Philosopher's Stone"
       },
       "features": [
         {
@@ -778,7 +778,7 @@
           },
           "description": {
             "tr": "Ahşap, taş, demir ve gümüş maddeleri ritüelle birbirine dönüştürürsün.",
-            "en": "Ahşap, taş, demir ve gümüş maddeleri ritüelle birbirine dönüştürürsün."
+            "en": "With a ritual you transform wood, stone, iron, and silver into one another."
           },
           "status": "hikaye"
         },
@@ -791,7 +791,7 @@
           },
           "description": {
             "tr": "Taş üretir; taşıyana +10 ft hız, Con save yetkinliği veya element direnci sağlar.",
-            "en": "Taş üretir; taşıyana +10 ft hız, Con save yetkinliği veya element direnci sağlar."
+            "en": "You create a stone; it gives its bearer +10 ft speed, proficiency in Con saves, or resistance to an element."
           },
           "status": "calisir",
           "ilkeller": [
@@ -810,7 +810,7 @@
           },
           "description": {
             "tr": "Kendine yuva harcamadan Dönüşüm (Polymorph) uygularsın.",
-            "en": "Kendine yuva harcamadan Dönüşüm (Polymorph) uygularsın."
+            "en": "You cast Polymorph on yourself without expending a slot."
           },
           "status": "calisir",
           "ilkeller": [
@@ -841,7 +841,7 @@
           },
           "description": {
             "tr": "Taşı tüketerek bir nesneyi altına çevirir, lanetleri siler veya ölü diriltirsin.",
-            "en": "Taşı tüketerek bir nesneyi altına çevirir, lanetleri siler veya ölü diriltirsin."
+            "en": "You consume the stone to turn an object to gold, remove curses, or raise the dead."
           },
           "status": "hikaye"
         }
@@ -856,7 +856,7 @@
       },
       "role": {
         "tr": "Büyülü Düello / Yakın Dövüş",
-        "en": "Büyülü Düello / Yakın Dövüş"
+        "en": "Magical Duel / Melee"
       },
       "features": [
         {
@@ -954,7 +954,7 @@
           },
           "description": {
             "tr": "Turda 2 saldırı yapıp bu vuruşlardan birinin yerine cantrip büyü atabilirsin.",
-            "en": "Turda 2 saldırı yapıp bu vuruşlardan birinin yerine cantrip büyü atabilirsin."
+            "en": "You attack twice on your turn and can cast a cantrip in place of one of those attacks."
           },
           "status": "calisir",
           "ilkeller": [
@@ -974,7 +974,7 @@
           },
           "description": {
             "tr": "Hasar alınca yuva yakıp (Yuva Seviyesi x 5) kadar hasarı tamamen silersin.",
-            "en": "Hasar alınca yuva yakıp (Yuva Seviyesi x 5) kadar hasarı tamamen silersin."
+            "en": "When you take damage, you expend a slot to completely negate up to (slot level x 5) damage."
           },
           "status": "calisir",
           "ilkeller": [
@@ -994,7 +994,7 @@
           },
           "description": {
             "tr": "Kılıç şarkısındayken yakın dövüş silah hasarına Intelligence modunu eklersin.",
-            "en": "Kılıç şarkısındayken yakın dövüş silah hasarına Intelligence modunu eklersin."
+            "en": "While your blade song is active, you add your Intelligence modifier to melee weapon damage."
           },
           "status": "calisir",
           "ilkeller": [
@@ -1017,7 +1017,7 @@
       },
       "role": {
         "tr": "Yerçekimi / Alan Kontrolü",
-        "en": "Yerçekimi / Alan Kontrolü"
+        "en": "Gravity / Area Control"
       },
       "features": [
         {
@@ -1029,7 +1029,7 @@
           },
           "description": {
             "tr": "Nesne/yaratığın ağırlığını 2 katına çıkarır (hız -10 ft) veya yarıya indirir (zıplama x2).",
-            "en": "Nesne/yaratığın ağırlığını 2 katına çıkarır (hız -10 ft) veya yarıya indirir (zıplama x2)."
+            "en": "You double the weight of an object/creature (speed -10 ft) or halve it (jump x2)."
           },
           "status": "hikaye"
         },
@@ -1042,7 +1042,7 @@
           },
           "description": {
             "tr": "Büyü isabet ettiğinde hedefi istediğin bir yöne 5 ft fiziksel kaydırırsın.",
-            "en": "Büyü isabet ettiğinde hedefi istediğin bir yöne 5 ft fiziksel kaydırırsın."
+            "en": "When your spell hits, you physically slide the target 5 ft in a direction of your choice."
           },
           "status": "calisir",
           "ilkeller": [
@@ -1064,7 +1064,7 @@
           },
           "description": {
             "tr": "Vurulan veya düşen hedefe Tepkiyle yerçekimini büküp +2d10 hasar aldırırsın.",
-            "en": "Vurulan veya düşen hedefe Tepkiyle yerçekimini büküp +2d10 hasar aldırırsın."
+            "en": "As a Reaction you bend gravity on a target that is hit or falls, making it take +2d10 damage."
           },
           "status": "calisir",
           "ilkeller": [
@@ -1087,7 +1087,7 @@
           },
           "description": {
             "tr": "30 ft yerçekimi kuyusu açar; hız düşer, tur başı 2d10 Güç yer ve hedefler yere serilir.",
-            "en": "30 ft yerçekimi kuyusu açar; hız düşer, tur başı 2d10 Güç yer ve hedefler yere serilir."
+            "en": "You open a 30 ft gravity well; targets are slowed, take 2d10 Force at the start of their turns, and are knocked Prone."
           },
           "status": "calisir",
           "ilkeller": [
@@ -1134,7 +1134,7 @@
       },
       "role": {
         "tr": "Taktik Savunma & İnisiyatif",
-        "en": "Taktik Savunma & İnisiyatif"
+        "en": "Tactical Defense & Initiative"
       },
       "features": [
         {
@@ -1185,7 +1185,7 @@
           },
           "description": {
             "tr": "Karşı büyü yaptıkça güç depolar, hasara (Seviye/2) Güç eklersin.",
-            "en": "Karşı büyü yaptıkça güç depolar, hasara (Seviye/2) Güç eklersin."
+            "en": "You store power as you cast Counterspell and add (level/2) Force to your damage."
           },
           "status": "kismi",
           "ilkeller": [
@@ -1209,7 +1209,7 @@
           },
           "description": {
             "tr": "Konsantrasyon boyunca kalıcı +2 AC ve tüm kurtarma zarlarına +2 bonus alırsın.",
-            "en": "Konsantrasyon boyunca kalıcı +2 AC ve tüm kurtarma zarlarına +2 bonus alırsın."
+            "en": "While you concentrate you have a constant +2 bonus to AC and to all saving throws."
           },
           "status": "calisir",
           "ilkeller": [
@@ -1233,7 +1233,7 @@
           },
           "description": {
             "tr": "Tepki kalkanı açınca 60 ft'teki 3 hedefe (Seviye/2) Güç fırlatırsın.",
-            "en": "Tepki kalkanı açınca 60 ft'teki 3 hedefe (Seviye/2) Güç fırlatırsın."
+            "en": "When you raise your Reaction shield, you hurl (level/2) Force at 3 targets within 60 ft."
           },
           "status": "hikaye"
         }
@@ -1248,7 +1248,7 @@
       },
       "role": {
         "tr": "Büyülü Kitap / Hasar Dönüşümü",
-        "en": "Büyülü Kitap / Hasar Dönüşümü"
+        "en": "Magic Book / Damage Conversion"
       },
       "features": [
         {
@@ -1260,7 +1260,7 @@
           },
           "description": {
             "tr": "Kitaptaki aynı seviyeli büyünün hasar türünü (örn: Ateş yerine Şimşek) anlık aktarırsın.",
-            "en": "Kitaptaki aynı seviyeli büyünün hasar türünü (örn: Ateş yerine Şimşek) anlık aktarırsın."
+            "en": "You instantly swap in the damage type of another spell of the same level in your book (e.g. Lightning instead of Fire)."
           },
           "status": "calisir",
           "ilkeller": [
@@ -1279,7 +1279,7 @@
           },
           "description": {
             "tr": "Kitabın zihnini çağırır, büyüleri kendi durduğun yerden değil kitabın bulunduğu altıgenden ateşlersin.",
-            "en": "Kitabın zihnini çağırır, büyüleri kendi durduğun yerden değil kitabın bulunduğu altıgenden ateşlersin."
+            "en": "You call forth the mind of your book and cast spells from the hex where the book is instead of your own position."
           },
           "status": "kismi",
           "ilkeller": [
@@ -1298,7 +1298,7 @@
           },
           "description": {
             "tr": "Her uzun dinlenmede 1. veya 2. seviye bedava Büyü Parşömeni (Scroll) üretirsin.",
-            "en": "Her uzun dinlenmede 1. veya 2. seviye bedava Büyü Parşömeni (Scroll) üretirsin."
+            "en": "On every Long Rest you produce a free level 1 or 2 Spell Scroll."
           },
           "status": "hikaye"
         },
@@ -1311,7 +1311,7 @@
           },
           "description": {
             "tr": "Ölümcül hasar alınca kitaptan büyü devre dışı bırakarak TÜM HASARI İPTAL EDERSİN.",
-            "en": "Ölümcül hasar alınca kitaptan büyü devre dışı bırakarak TÜM HASARI İPTAL EDERSİN."
+            "en": "When you take lethal damage, you disable spells in your book to CANCEL ALL THE DAMAGE."
           },
           "status": "calisir",
           "ilkeller": [
@@ -1332,7 +1332,7 @@
       },
       "role": {
         "tr": "Zamansal Kayma / Dondurma",
-        "en": "Zamansal Kayma / Dondurma"
+        "en": "Time Shift / Freezing"
       },
       "features": [
         {
@@ -1445,7 +1445,7 @@
           },
           "description": {
             "tr": "4. seviye altı bir büyüyü boncuğa hapseder; savaş sonuna kadar kendin veya dostun anında patlatır.",
-            "en": "4. seviye altı bir büyüyü boncuğa hapseder; savaş sonuna kadar kendin veya dostun anında patlatır."
+            "en": "You trap a spell below level 4 in a bead; until the end of the battle, you or an ally can detonate it instantly."
           },
           "status": "kismi",
           "ilkeller": [
@@ -1465,7 +1465,7 @@
           },
           "description": {
             "tr": "Gördüğün bir zarın sonucunu doğrudan Başarılı veya Başarısız yaparsın (Bedel: 1 Yorgunluk).",
-            "en": "Gördüğün bir zarın sonucunu doğrudan Başarılı veya Başarısız yaparsın (Bedel: 1 Yorgunluk)."
+            "en": "You turn the result of a roll you can see directly into a Success or a Failure (cost: 1 Exhaustion)."
           },
           "status": "calisir",
           "ilkeller": [
@@ -1490,7 +1490,7 @@
       },
       "role": {
         "tr": "Küllerin Şifası / Döngüsel Alev",
-        "en": "Küllerin Şifası / Döngüsel Alev"
+        "en": "Healing from Ashes / Cyclical Flame"
       },
       "features": [
         {
@@ -1546,7 +1546,7 @@
           },
           "description": {
             "tr": "Dostun olduğu alana ateş büyüsü atınca dost zarar görmez; harcanan yuva başına 1d6+Int can yeniler.",
-            "en": "Dostun olduğu alana ateş büyüsü atınca dost zarar görmez; harcanan yuva başına 1d6+Int can yeniler."
+            "en": "When you cast a fire spell on an area containing an ally, the ally isn't harmed and regains 1d6 + Int Hit Points per slot level spent."
           },
           "status": "calisir",
           "ilkeller": [
@@ -1567,7 +1567,7 @@
           },
           "description": {
             "tr": "Hasar alınca Tepkiyle geride 2d8 ateş patlaması bırakıp 30 ft boş kareye fırsatsız ışınlanırsın.",
-            "en": "Hasar alınca Tepkiyle geride 2d8 ateş patlaması bırakıp 30 ft boş kareye fırsatsız ışınlanırsın."
+            "en": "When you take damage, as a Reaction you leave behind a 2d8 fire blast and teleport to an empty space within 30 ft without provoking Opportunity Attacks."
           },
           "status": "calisir",
           "ilkeller": [
