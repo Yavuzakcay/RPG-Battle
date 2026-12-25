@@ -11,6 +11,7 @@ import { yzBagisikOn } from './yzBagisikSurum';
 import { duvarIzi } from './duvarIzi176';
 import { kilitDenedi, kilitSay } from './kilitSayaci';
 import { izKur, izSil, izTur, yolYaz } from './gizliIz';
+import { karanlikTur } from './karanlikIz';
 import { yzGizliOn } from './yzGizliSurum';
 import { submerged } from './underwaterCore';
 import { dalisSpec } from './dalisCore';
@@ -809,6 +810,8 @@ function applyRaw(state: BattleState, event: BattleEvent): BattleState {
       next = kilitSay(next, event.actorId, event.nextActorId);
       // YZ-GIZLI (191+): gizlenene bakılan yerler ve düşen "son görülen yer"; tur yolları silinir.
       next = izTur(next, event.actorId, event.nextActorId);
+      // YZ-KARANLIK (193+): biten yaratığın karanlıkta gördüğü ya da boş bulduğu yer.
+      next = karanlikTur(next, event.actorId, state.combatants[event.actorId]);
       if (ender?.rage?.refreshed) next = withCombatant(next, ender.id, { rage: { ...ender.rage, refreshed: false } });
       // Kuyruk 19 (11–20): "geçerli turun sonuna dek" süren etkiler (Superior Hunter's Defense) biten turla biter.
       for (const c of Object.values(next.combatants)) {
@@ -1619,8 +1622,11 @@ function applyRaw(state: BattleState, event: BattleEvent): BattleState {
       const c = state.combatants[event.actorId];
       return c ? { ...state, combatants: { ...state.combatants, [c.id]: { ...c, movementUsed: 0, economy: { ...c.economy, dashes: 0, ...(c.economy.dashFt !== undefined ? { dashFt: 0 } : {}) } } } } : state;
     }
-    case 'floor_changed':
-      return applyFloorChange(state, event);
+    case 'floor_changed': {
+      // YZ-KARANLIK (193+): bakılan ve son görülen yerler bırakılan haritanındır.
+      const { karanlikIz: _iz, ...rest } = applyFloorChange(state, event);
+      return rest;
+    }
     case 'zone_moved':
       return state.map ? { ...state, map: { ...state.map, zones: (state.map.zones ?? []).map((z) => (z.id === event.zoneId ? { ...z, hexes: event.hexes, ...(event.until !== undefined ? { until: event.until } : {}), ...(event.center ? { center: event.center } : {}) } : z)) } } : state;
     case 'zone_triggered':

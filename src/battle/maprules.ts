@@ -13,7 +13,7 @@
  */
 import { beceriSrdOn } from './beceriSrdSurum';
 import { passiveSkill } from './helpCheck';
-import { moduleSlots } from './moduleHooks';
+import { moduleSlots, registerKaranlik } from './moduleHooks';
 import { gemStormVeilOn } from './gemTam2Core';
 import { bodyOf, gap, isMultiHex53 } from './body';
 import { dataFt, dataHexes, ftToHex, hexToFt, hexesWithin } from '../rules/hexScale';
@@ -844,7 +844,11 @@ export function canSee(state: BattleState, observer: Combatant, target: Combatan
   const decoy = (state.map?.zones ?? []).find((z) => z.casterId === observer.id && z.center && z.name.endsWith('(ikiz)'));
   if (decoy?.center && !(decoy.center.col === observer.pos.col && decoy.center.row === observer.pos.row) && canSee(state, { ...observer, pos: decoy.center }, target, litSet)) return true;
   // Görev B4: büyülü karanlığın içini karanlık görüş göremez.
-  const magicDark = magicDarkHexes(state).has(`${target.pos.col},${target.pos.row}`);
+  return gap(state, observer, target) <= sightHexes(state, observer, dark, magicDarkHexes(state).has(`${target.pos.col},${target.pos.row}`));
+}
+
+/** Karanlıkta görüş menzili (altıgen); `magicDark`: hedef büyülü karanlığın içinde. */
+function sightHexes(state: BattleState, observer: Combatant, dark: MapRuleData, magicDark: boolean): number {
   // Devil's Sight (Görev WARLOCK): büyülü karanlığın içini de görür.
   // Denge turu (kural sürümü 17, `darkvisionRange`): karanlık görüş menzili yaratığın kendi değeri (SRD: 60/90/120… ft);
   // eski savaşlarda kuraldaki sabit `darkvisionFt` (60 ft = 12 altıgen; V2-HARITA B2 öncesi `darkvisionHexes`).
@@ -852,8 +856,15 @@ export function canSee(state: BattleState, observer: Combatant, target: Combatan
   const dvHexes = globalRule(state, 'darkvisionRange') ? Math.floor(ftToHex(dv, state)) : numHexes(state, dark, 'darkvisionFt', 'darkvisionHexes');
   const range = dv > 0 && (!magicDark || !!observer.traits?.includes('devils-sight')) ? dvHexes : numHexes(state, dark, 'unlitSightFt', 'unlitSightHexes');
   // Feral Senses (Ranger; Görev F): 30 ft Blindsight (karanlıkta 6 altıgen içi görülür).
-  return gap(state, observer, target) <= (observer.traits?.includes('feral-senses') ? Math.max(range, hexesWithin(30, state)) : range);
+  return observer.traits?.includes('feral-senses') ? Math.max(range, hexesWithin(30, state)) : range;
 }
+
+/** Görev YZ-KARANLIK (193+): yaratığın karanlıkta görebildiği uzaklık (altıgen; özel duyuları dahil; karanlık yoksa sınırsız). */
+export function darkSightHexes(state: BattleState, observer: Combatant): number {
+  const dark = darkRule(state);
+  return dark ? Math.max(sightHexes(state, observer, dark, false), hexesWithin(sightSenseFt(state, observer), state)) : Infinity;
+}
+registerKaranlik({ var: (s) => !!darkRule(s), gorur: (s, a, b) => canSee(s, a, b), menzil: darkSightHexes });
 
 /** Haritadan gelen saldırı etkileri ve siper; görülemeyen hedefte hata. */
 export function mapAttackSources(

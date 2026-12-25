@@ -24,12 +24,6 @@ afterEach(() => { vi.unstubAllGlobals(); setVarsayilanIzgara(1); });
 
 /** Koşuda bundan uzun süren savaş takılmış sayılır (denge ölçümünün sınırı, `src/sim/akin.ts`). */
 const TUR = 40;
-/**
- * Mielikki Gölü'nün gecesinde iki taraf birbirini görmeden başlar ve görecek düşmanı olmayan yapay zekâ yürümez: iki taraf da yapay
- * zekâ iken çoğu tohumda savaş hiç başlamaz (kural sürümü 191'de de; bilinen, ayrı iş, DECISIONS YZ-DASH). 192'nin Dash'i 3. tohumu da
- * bu duruma kaydırdı; burada savaşın başladığı tohumlar sınanır.
- */
-const TOHUM: Record<string, number[]> = { 'orman-heykel-golu': [1, 2, 13] };
 const parti = (level: number, n: number): SavedCharacter[] => Array.from({ length: n }, (_, i) => ({ ...(demoCharacters()[0] as SavedCharacter), id: `k${i}`, sheet: partyAt(level, 'boss-hedef')[i % 4]! }));
 const kosu = (biyom: string, level: number, n: number, seed: number): JourneyState => {
   const r = akinKomut(null, akinBaslat(parti(level, n), 'normal', 7, seed, biyom), seededRng(seed));
@@ -64,7 +58,7 @@ describe.each(data.ekHaritalar.map((h) => [h.mapId, h.varyantlar] as const))('%s
     }
   });
   it('üç tohumda savaş takılmadan biter', () => {
-    for (const seed of TOHUM[mapId] ?? [1, 2, 3]) {
+    for (const seed of [1, 2, 3]) {
       const v = varyantlar[seed % varyantlar.length]!;
       const son = playBattle(savas(kosu(biyomu(mapId), 3, 4, seed), mapId, v), seededRng(seed), TUR);
       expect([son.status, son.round <= TUR], `${v} #${seed}: ${son.round}. tur`).toEqual(['finished', true]);
