@@ -16,6 +16,7 @@ import { Strip, gelinceGor } from './Strip';
 import { donusumOlaylari, donusumSuresi, donusumSuz } from './donusum';
 import { efektDefteri } from './efektOmru';
 import { useDonusumKayitlari } from '../donusumDepo';
+import { oneAl, type Anlik } from '../gorunumSirasi';
 import { useDonusum } from './donusumAkis';
 import { DonusumCizim } from './DonusumCizim';
 import { storedDiceAnim } from '../diceAnim';
@@ -40,7 +41,7 @@ function TintFilter({ color }: { color: string }) {
   );
 }
 
-type Live = FxShot & { id: number; animated: boolean };
+type Live = FxShot & Anlik & { animated: boolean };
 
 /** Kuyruk E4b: durum halkası çapı (altıgen yüksekliği katı; jeton çapı 0,72 × ölçek, halka deliği karenin ~%60'ı). */
 const RING_D = 1.3;
@@ -163,17 +164,19 @@ function FireArea({ id, s, fire, geo }: { id: string; s: Live; fire: NonNullable
 /** Kuyruk E2: koni dokusu kırpma yolu (çıkıştan nişana, SRD genişliği = uzaklık: yarı açı ≈ 26,6°). */
 const CONE_TAN = 0.5;
 
-export function FxShots({ state, events, gecmisSonu, enabled, reduceMotion, geo, lead, onActive }: {
-  state: BattleState; events: BattleEvent[]; enabled: boolean; reduceMotion: boolean; geo: Geo;
+export function FxShots({ state, gosterilen = state, events, gecmisSonu, enabled, reduceMotion, geo, lead, oneCek = 0, onActive }: {
+  state: BattleState; /** Jetonların çizildiği durum (GORUNUM-SIRASI): efekt jetonun göründüğü yerde. */ gosterilen?: BattleState; events: BattleEvent[]; enabled: boolean; reduceMotion: boolean; geo: Geo;
   /** DONUSUM-ANIM: günlüğün bu sıraya kadarı geçmiş (odaya yeniden bağlanınca yakalanan olaylar): efekti oynamaz. */
   gecmisSonu?: number;
   /** Zar tepsisi önce dönsün: yeni olaylar için gecikme (ms). */
   lead: (fresh: BattleEvent[]) => number;
+  /** GORUNUM-SIRASI-2: artınca bekleyen efektler hemen başlar (oyuncu dokundu, sonuç hemen gösterildi). */
+  oneCek?: number;
   onActive: (info: { targets: Set<string>; count: number; loopBudget: number }) => void;
 }) {
   const [live, setLive] = useState<Live[]>([]);
   // DONUSUM-ANIM: biçim değişimi ve diriltme jetonun kendi yerinde oynar (`JetonFigur`); yeni olaylar da buradan.
-  const ani = useDonusum({ state, events, gecmisSonu, acik: enabled && !reduceMotion, merkez: geo.drawnAt ?? geo.tokenCenter, lead, Ciz: DonusumCizim });
+  const ani = useDonusum({ state, events, gecmisSonu, acik: enabled && !reduceMotion, merkez: geo.drawnAt ?? geo.tokenCenter, lead, oneCek, Ciz: DonusumCizim });
   const donusen = useDonusumKayitlari();
   // Her efekt kendi süresi dolunca kalkar (arkadan gelen olay öncekinin zamanlayıcısını iptal etmez).
   const defter = useRef<ReturnType<typeof efektDefteri<Live>>>();
@@ -181,13 +184,19 @@ export function FxShots({ state, events, gecmisSonu, enabled, reduceMotion, geo,
   useEffect(() => () => defter.current?.kapat(), []);
   const count = live.reduce((n, s) => n + (s.animated ? s.fire ? s.fire.flames.length + 1 : 1 : 0), 0) + donusen.size;
   useEffect(() => {
+    const one = oneAl(live, performance.now());
+    if (!one.size) return;
+    setLive((l) => l.map((x) => one.get(x) ?? x));
+    defter.current?.ekle([...one.values()]);
+  }, [oneCek]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
     const { taze: fresh, before, plan } = ani.current;
     if (fresh.length === 0) return;
     const start = lead(fresh);
     const shots = donusumSuz([...fxShots(donusumOlaylari(fresh, plan), before), ...deathShots(before, state)], plan, (tur) => donusumSuresi(tur, storedDiceAnim()));
     if (!shots.length) return;
     // Bütçe: tek seferlikler önce; jeton başına ve ekranda sınır (aşan statik tek kare).
-    const keyed = shots.map((s, i) => ({ ...s, id: Math.random() + i, delay: s.delay + start }));
+    const keyed = shots.map((s, i) => ({ ...s, id: Math.random() + i, delay: s.delay + start, an: performance.now() + s.delay + start }));
     const anim = allocate(keyed.map((s) => ({ key: String(s.id), tokenId: s.targetId })), { enabled, reduceMotion, used: 0 });
     // EFEKT-KESIM-1c: her alev ayrı animasyon. Alevler bütçede kalan yere sığar; fazlası çizilmez, yerinde yalnız kor tabanı kalır.
     let room = Math.max(0, SCREEN_BUDGET - count - anim.size);
@@ -210,7 +219,7 @@ export function FxShots({ state, events, gecmisSonu, enabled, reduceMotion, geo,
     <g className="fx-shots" aria-hidden="true">
       {tints.length > 0 && <defs>{tints.map((t) => <TintFilter key={t} color={t} />)}</defs>}
       {live.map((s) => {
-        const c = s.targetId ? state.combatants[s.targetId] : undefined;
+        const c = s.targetId ? gosterilen.combatants[s.targetId] ?? state.combatants[s.targetId] : undefined;
         const p = c?.pos ? geo.tokenCenter(c) : s.at ? geo.hexCenter(s.at) : null;
         if (s.from && s.to && s.link) {
           // Kuyruk E2: bağ çizgisi (işaret büyüleri): büyücüden hedefe kesik çizgi, söner.

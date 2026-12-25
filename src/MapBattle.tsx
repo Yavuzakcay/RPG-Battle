@@ -12,7 +12,7 @@ import { sinif97On } from './battle/sinif97Surum';
 import { karar101On } from './battle/karar101Surum';
 import { heroic112On } from './battle/heroic112Surum';
 import { SavasKartlari } from './ui/SavasKartlari';
-import { titresimOf, titret } from './ui/titresim';
+import { titresimOf, titret, type Titresim } from './ui/titresim';
 import { teslimOldu } from './battle/teslimSurum';
 import { TeslimAkibeti, TeslimOnayi, TeslimSatiri } from './ui/gm/Teslim';
 import { heldBy } from './battle/karar101';
@@ -145,7 +145,7 @@ import { ayaktan, kadinOrani } from './ui/kadinJeton';
 import { HAVADA, airLiftOf, airShadowBox, airShadowOpacity, alcakYer, altPillPos, coveredBy, salinimFazi, salinimHizala, type AlcakYer } from './ui/airToken';
 import { naturalLeft } from './ui/tokenMirror';
 import { facesLeft as tokenFacesLeft } from './ui/tokenFacing';
-import { useGorunumSirasi } from './ui/gorunumSirasi';
+import { useAnlik, useGorunumSirasi } from './ui/gorunumSirasi';
 import { useDonusumKayitlari } from './ui/donusumDepo';
 import { isAirborne } from './battle/flight';
 import { LookFrame } from './ui/LookFrame';
@@ -297,7 +297,7 @@ import { OBJECTS, objectAt, onObject } from './battle/objectData';
 import { hideBlockReason, hideCover, hideZones, revealPuff, tokenView, viewerOf } from './ui/stealthView';
 import { setViewerHpVis } from './oda/active';
 import { useWakeLock } from './ui/wakeLock';
-import { IZLEYICI_GM, alanGorunur, gmTuzaklari, jetonGorunumu, nesneGorunumu, type Izleyici } from './room/view';
+import { IZLEYICI_GM, alanGorunur, gmTuzaklari, jetonGorunumu, kendiSavascilari, nesneGorunumu, type Izleyici } from './room/view';
 import type { SisArac } from './screens/masa/SisKatmani';
 import type { CizimArac } from './screens/masa/CizimKatmani';
 import { MoralBar } from './ui/MoralBar';
@@ -1015,10 +1015,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
   const [walkAim, setWalkAim] = useState(false);
   // Görev DOKUNMA: boş altıgene atılan büyünün (Fire Bolt) nişanı: ilk dokunuş nişan, aynı altıgene ikincisi onay.
   const [fireAim, setFireAim] = useState<Offset | null>(null);
-  const [puffs, setPuffs] = useState<Array<{ id: number; at: Offset; kind: 'leaves' | 'dust'; bekle: number }>>([]);
   const seenEvents = useRef(session.events.length);
-  // Durum/zemin hasarı animasyonu: yalnızca canlı gelen yeni olaylar (kayıt yüklenince toplu oynamaz).
-  const [floats, setFloats] = useState<Array<DamageHit & { id: number; delay: number }>>([]);
   // Hasar efekti sprite'ları önceden yüklenir; yüklenemeyen efekt emoji/CSS animasyonuna düşer.
   const [spritesOk, setSpritesOk] = useState<Set<string>>(() => new Set());
   useEffect(() => {
@@ -1032,8 +1029,6 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
   const reduceMotion = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true;
   const timings = diceTimings(diceAnim, reduceMotion);
   const seenDamage = useRef(session.events.length);
-  // Eylem sonucu (✔ isabet / ✖ ıska, kurtarma…): ~1 sn, yalnızca canlı olaylar.
-  const [outcomes, setOutcomes] = useState<Array<OutcomeMark & { id: number; delay: number }>>([]);
   const [toasts, setToasts] = useState<Array<{ id: number; text: string; error?: boolean; discovery?: boolean }>>([]);
   // Görev OYUNCU-HEDEF-DOST: karşı taraf hedefi (dosta saldırı, düşmana yardım) ilk dokunuşta onay ister; ikinci dokunuş uygular.
   const [crossArmed, setCrossArmed] = useState<string | null>(null);
@@ -1137,14 +1132,23 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
     document.addEventListener('visibilitychange', on);
     return () => document.removeEventListener('visibilitychange', on);
   }, []);
+  // Görev YOLDAS-SAVAS: oyuncu cihazında "Yapay zekâ oynasın" (çağrı, yoldaş): komutlar host'a tek tek gider.
+  const [uzakYz, setUzakYz] = useState<UzakTur | null>(null);
   // Görev GORUNUM-SIRASI: çizilen durum. Zarlar dönerken jeton, can, durum, zemin ve nesne eski hâlinde durur; tıklama, hedef seçimi,
-  // komutlar ve menüler hep `state`. Sekme gizliyken, savaş bitince ve oyuncudan zar ya da tepki istenirken beklemez.
+  // komutlar ve menüler hep `state`. Sekme gizliyken, savaş bitince ve oyuncudan zar ya da tepki istenirken beklemez. Oyuncunun dokunmadan
+  // gelen turlar (yapay zekâ, odadaki başkaları) sıraya girer, dokunuş sırayı boşaltır; bütün sayı, işaret, efekt ve zarlar `zaman`ı kullanır.
   const donusenler = useDonusumKayitlari();
-  const cizilenHam = useGorunumSirasi({ state: session.state, events: session.events, ...(session.gecmisSonu !== undefined ? { gecmisSonu: session.gecmisSonu } : {}), donusen: donusenler,
-    lead: timings && ((taze) => diceLead(liveDiceRolls(taze, 0).length, timings)),
+  const { durum: cizilenHam, zaman, oneCek } = useGorunumSirasi({ state: session.state, events: session.events, ...(session.gecmisSonu !== undefined ? { gecmisSonu: session.gecmisSonu } : {}), donusen: donusenler,
+    zar: timings,
+    // Odada tur komut komut gelir: bu cihazın yapay zekâya bıraktığı ya da başka cihazın çağrısı ve yoldaşı.
+    otomatik: (once) => { const c = once.combatants[once.order[once.turnIndex] ?? '']; return !!uzakYz || (!!c && !!(c.summon ?? c.yoldas) && (odaHost ? !!odaId && !!odaMod.current?.uzakSahipMi(odaId, once, c.id) : !!iz && !kendiSavascilari(once, iz).some((x) => x.id === c.id))); },
     hemen: tabHidden || bitti || !!(dice.pending ?? dice.reaction ?? uzakFlow.pending ?? uzakFlow.reaction) });
   const gosterilen = cizilenHam === session.state ? state : binekliDurum(gorunenDurum(cizilenHam));
-  const [bursts, setBursts] = useState<Array<{ id: number; at: Offset; bekle: number }>>([]);
+  // Durum/zemin hasarı, eylem sonucu (✔ isabet / ✖ ıska, kurtarma…), ortaya çıkma tozu ve patlama: yalnızca canlı gelen yeni olaylar.
+  const [floats, floatEkle] = useAnlik<DamageHit>(OUTCOME_MS + 100, oneCek);
+  const [outcomes, outcomeEkle] = useAnlik<OutcomeMark>(OUTCOME_MS + 100, oneCek);
+  const [puffs, puffEkle] = useAnlik<{ at: Offset; kind: 'leaves' | 'dust' }>(900, oneCek);
+  const [bursts, burstEkle] = useAnlik<{ at: Offset }>((burstSprite()?.ms ?? 0) + 50, oneCek);
   const seenBursts = useRef(-1);
   const prevObjects = useRef(new Map<string, { kind: string; at: Offset }>());
   const [fxDensity, cycleFxDensity] = useEffectsDensity();
@@ -1238,8 +1242,6 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
     return () => window.clearTimeout(timer);
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [yzSirasi, session, dice.pending, dice.reaction, dice.dusunuyor]);
-  // Görev YOLDAS-SAVAS: oyuncu cihazında "Yapay zekâ oynasın" (çağrı, yoldaş): komutlar host'a tek tek gider.
-  const [uzakYz, setUzakYz] = useState<UzakTur | null>(null);
   useEffect(() => {
     if (!uzakYz) return;
     const { tur, cmd } = uzakTurAdimi(uzakYz, session);
@@ -1337,14 +1339,10 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
     const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     if (reduce) return;
     const ids = fresh.flatMap((e) => (e.type === 'revealed' ? [e.actorId] : e.type === 'searched' ? e.found : []));
-    const bekle = diceLead(liveDiceRolls(fresh, 0).length, timings);
-    const items = ids.flatMap((id) => {
+    puffEkle(ids.flatMap((id) => {
       const pos = session.state.combatants[id]?.pos;
-      return pos ? [{ id: Math.random(), at: pos, kind: revealPuff(session.state, pos), bekle }] : [];
-    });
-    if (items.length === 0) return;
-    setPuffs((p) => [...p, ...items]);
-    window.setTimeout(() => setPuffs((p) => p.filter((x) => !items.includes(x))), bekle + 900);
+      return pos ? [{ at: pos, kind: revealPuff(session.state, pos), delay: zaman.lead }] : [];
+    }));
   }, [session]);
 
   // Kuyruk 15 K15C: yüzey tepkimesi ve barut fıçısı patlaması → tek seferlik patlama sprite'ı (yalnızca görsel).
@@ -1358,38 +1356,31 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
         : e.type === 'object_destroyed' && known.get(e.objectId)?.kind === 'powderKeg' ? [known.get(e.objectId)!.at] : [])) : [];
     prevObjects.current = new Map((session.state.map?.objects ?? []).map((o) => [o.id, { kind: o.kind, at: o.at }]));
     if (!sp || hexes.length === 0) return;
-    const bekle = diceLead(liveDiceRolls(fresh, 0).length, timings);
-    const items = hexes.map((at) => ({ id: Math.random(), at, bekle }));
-    setBursts((b) => [...b, ...items]);
-    window.setTimeout(() => setBursts((b) => b.filter((x) => !items.includes(x))), bekle + sp.ms + 50);
+    burstEkle(hexes.map((at) => ({ at, delay: zaman.lead })));
   }, [session]);
 
+  const titresim = useRef<{ t: number; vib: Titresim } | null>(null);
+  useEffect(() => { const b = titresim.current; if (b && oneCek) { titresim.current = null; window.clearTimeout(b.t); titret(b.vib); } }, [oneCek]);
   // Tur başı/sonu hasarı (yanma, zehir, soğuk, asit…): jetonun üstünde kısa animasyon ve -N. Birden çok
   // jetonda aynı anda olursa sırayla (FLOAT_STAGGER_MS); hareket azaltmada yalnızca sayı ve simge.
   useEffect(() => {
     const fresh = session.events.slice(seenDamage.current);
     seenDamage.current = session.events.length;
     // Zar tepsisiyle çakışmasın: önce zarlar döner, sonuç ve hasar işaretleri ardından gelir.
-    const lead = diceLead(liveDiceRolls(fresh, 0).length, timings);
+    const { lead, aralik } = zaman;
     // Görev SAVAS-SONU: telefonda kısa titreşim, zarın sonucuyla birlikte.
     const vib = titresimOf(fresh, session.state);
-    if (vib) window.setTimeout(() => titret(vib), lead);
-    const items = damageHits(fresh).map((h, i) => ({ ...h, id: Math.random(), delay: lead + i * FLOAT_STAGGER_MS }));
-    const marks = outcomeMarks(fresh).map((m, i) => ({ ...m, id: Math.random(), delay: lead + i * FLOAT_STAGGER_MS }));
-    if (items.length === 0 && marks.length === 0) return;
-    setFloats((f) => [...f, ...items]);
-    setOutcomes((o) => [...o, ...marks]);
-    const last = Math.max(items[items.length - 1]?.delay ?? 0, marks[marks.length - 1]?.delay ?? 0);
-    window.setTimeout(() => {
-      setFloats((f) => f.filter((x) => !items.includes(x)));
-      setOutcomes((o) => o.filter((x) => !marks.includes(x)));
-    }, OUTCOME_MS + last + 100);
+    if (vib) { const t = window.setTimeout(() => { if (titresim.current?.t === t) titresim.current = null; titret(vib); }, lead); titresim.current = { t, vib }; }
+    floatEkle(damageHits(fresh).map((h, i) => ({ ...h, delay: lead + i * aralik })));
+    outcomeEkle(outcomeMarks(fresh).map((m, i) => ({ ...m, delay: lead + i * aralik })));
   }, [session]);
 
   // Ses (Görev S, T): savaş ekranına girince (kayıttan yükleme dahil) ortam sesi ve yavaşça açılan savaş müziği;
   // çıkınca menü müziği döner.
   useSceneRequest('battle', battleSoundScene(session.state));
 
+  // Bekleyen sonuçlar hemen gösterilince (dokunuş, tuş, sınır) onların zarları da kalkar.
+  useEffect(() => { if (oneCek) setDiceQueue([]); }, [oneCek]);
   useEffect(() => {
     const rolls = liveDiceRolls(session.events, seenDice.current);
     seenDice.current = session.events.length;
@@ -1410,7 +1401,11 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
     // SD8 eki: oyuncunun zarı karakter kaydındaki seçimden (kayıt yoksa profil yedeği); yalnız görünüm.
     const chars = loadCharacters(), dstore = loadDiceStore();
     const charChoice = (ownerId: string) => { const ch = chars.find((x) => x.id === asilKimlik(ownerId)); return ch ? resolveDice(ch, dstore) : undefined; };
-    setDiceQueue((q) => [...q, ...rolls.map((roll) => ({ id: Math.random(), roll, title: diceTitle(roll, session.state), themeId: themeForRoll(roll.by, { state: session.state, store: dstore, regionOf: mapRegionOf, charChoice }) }))]);
+    // GORUNUM-SIRASI-2: sırada bekleyen turlarda zar grubu kısalır (seçilemeyecek kadar kısalan hiç gösterilmez), sonuç yine zarın ardından.
+    const { grup, bas } = zaman, k = (grup ?? 0) / (timings.spin + timings.show);
+    if (grup !== null && grup < 100) return;
+    const zamanli = (i: number) => ({ ...(grup === null ? {} : { sure: { spin: timings.spin * k, show: timings.show * k } }), ...(i ? {} : { bas }) });
+    setDiceQueue((q) => [...q, ...rolls.map((roll, i) => ({ ...zamanli(i), id: Math.random(), roll, title: diceTitle(roll, session.state), themeId: themeForRoll(roll.by, { state: session.state, store: dstore, regionOf: mapRegionOf, charChoice }) }))]);
   }, [session]);
 
   // SD9: açılma kancası: savaş olaylarını DİNLER (yenilen düşman, bölge haritası, kullanılan eşya/büyü) ve oyuncu profiline yazar
@@ -2761,7 +2756,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
               </g>
             );
           })}
-          {((sp) => (sp ? bursts.map((b) => <SpriteBurst key={b.id} at={b.at} name={sp.name} w={HEX_W * sp.scale} ms={sp.ms} bekle={b.bekle} base={BASE} hexCenter={hexCenter} />) : null))(burstSprite())}
+          {((sp) => (sp ? bursts.map((b) => <SpriteBurst key={b.id} at={b.at} name={sp.name} w={HEX_W * sp.scale} ms={sp.ms} bekle={b.delay} base={BASE} hexCenter={hexCenter} />) : null))(burstSprite())}
           {zones.map(({ hex, ok }) => {
             const c = hexCenter(hex);
             return (
@@ -3099,7 +3094,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
             ];
           })()}
           {floats.map((fl) => {
-            const c = state.combatants[fl.targetId];
+            const c = gosterilen.combatants[fl.targetId] ?? state.combatants[fl.targetId];
             if (!c?.pos || sisteGizli(c)) return null;
             const p = hexCenter(c.pos);
             const top = p.y - TOKEN_R * Math.min(1.2 * 5 / (state.hexFeet ?? 5), tokenScaleAt(c, state));
@@ -3129,10 +3124,10 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
           })}
           <Suspense fallback={null}>
             <FxShots state={state} events={session.events} gecmisSonu={session.gecmisSonu} enabled={fxOn} reduceMotion={reduceMotion} geo={{ ...fxGeo, drawnAt }} onActive={setFxShotInfo}
-              lead={(fresh) => diceLead(liveDiceRolls(fresh, 0).length, timings)} />
+              lead={() => zaman.lead} oneCek={oneCek} gosterilen={gosterilen} />
           </Suspense>
           {outcomes.map((m) => {
-            const c = state.combatants[m.targetId];
+            const c = gosterilen.combatants[m.targetId] ?? state.combatants[m.targetId];
             if (!c?.pos || sisteGizli(c)) return null;
             const p = hexCenter(c.pos);
             const top = p.y - TOKEN_R * Math.min(1.2 * 5 / (state.hexFeet ?? 5), tokenScaleAt(c, state)) - 30;
@@ -3151,7 +3146,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
               <g key={pf.id} className={`puff ${pf.kind}`} transform={`translate(${p.x},${p.y})`} aria-hidden="true">
                 {Array.from({ length: 9 }, (_, i) => {
                   const a = (i / 9) * Math.PI * 2;
-                  return <circle key={i} r={pf.kind === 'leaves' ? 6 : 8} style={{ '--dx': `${Math.cos(a) * 46}px`, '--dy': `${Math.sin(a) * 34 - 10}px`, animationDelay: `${pf.bekle}ms` } as React.CSSProperties} />;
+                  return <circle key={i} r={pf.kind === 'leaves' ? 6 : 8} style={{ '--dx': `${Math.cos(a) * 46}px`, '--dy': `${Math.sin(a) * 34 - 10}px`, animationDelay: `${pf.delay}ms` } as React.CSSProperties} />;
                 })}
               </g>
             );
