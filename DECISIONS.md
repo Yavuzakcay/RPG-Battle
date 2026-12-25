@@ -6,10 +6,11 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
 - **Rapor:** `harita/belgeler/METIN-DENETIM-2.md`. Veri, kod ve test değişmedi; denemelerin geçici betikleri depoda yok.
 - **Kapsam (kullanıcı kararı):** bizim 13 alt sınıf (12 imza + Karadul), katalog eşyalarının `calisir` güçleri, SRD dışı yaratıklar, 108 paket alt sınıfının bütün özellikleri (`kismi` ve `hikaye` dahil). Güçler gerçek motorda oynatıldı; denenmeyen satırda "denenmedi" yazıyor.
-- **Sonuç:** 84 özellikte 24, 935 eşya gücünde 33, 204 yaratıkta 27 eksik satır; 452 paket özelliğinin 206'sı metindeki gibi, 216'sı eksik, 30'u hiç çalışmıyor. En çok fark edilecek 20 eksik ve 121 alt sınıfın dökümü belgenin sonunda.
+- **Sonuç:** 84 özellikte 24, 935 eşya gücünde 33, 204 yaratıkta 27 eksik satır; 452 paket özelliğinin 223'ü metindeki gibi, 200'ü eksik, 29'u hiç çalışmıyor (kural 195). En çok fark edilecek 20 eksik ve 121 alt sınıfın dökümü belgenin sonunda.
 - **Sayım (yorum):** metindeki etkilerden biri bile oyunda yoksa özellik "eksik", hiçbiri yoksa "hiç" sayıldı. `hikaye` işaretli özelliğin metninde savaş etkisi yoksa "tam". Yalnız sayısı farklı olanlar (49) ayrı sayıldı.
-- **İlk rapor değişmedi (yorum):** `ALT-SINIF-METIN-DENETIM.md`'nin yanlış ya da düzelmiş satırları yeni belgede yazıyor; aynı dosyayı açık #280 de değiştiriyor.
-- **4. grup açık (kullanıcı kararı):** ilk rapordaki 83 "Evet" satırını ALT-SINIF-VERI-1 düzeltiyor. PR'ları birleştikçe satırlar motorda yeniden denenecek, hepsi birleşmeden grup kapanmayacak.
+- **İlk rapor değişmedi (yorum):** `ALT-SINIF-METIN-DENETIM.md`'nin yanlış ya da düzelmiş satırları yeni belgede yazıyor; o dosyayı ALT-SINIF-VERI-1 de değiştiriyor.
+- **4. grup açık (kullanıcı kararı):** ilk rapordaki 83 "Evet" satırını ALT-SINIF-VERI-1 düzeltiyor. #280'in 22 satırı birleşmiş kodda doğrulandı: 17'si tamam, 5'inde kartın bir parçası hâlâ yok. 61 satır bekliyor; PR'ları birleştikçe denenecek, hepsi birleşmeden grup kapanmayacak.
+
 ## ALT-SINIF-VERI-1 PR 1: kartında yazan eksik alt sınıf etkileri (2026-12-25; kural sürümü 195, kayıt sürümü aynı)
 
 - **Kapsam (kullanıcı):** `ALT-SINIF-METIN-DENETIM.md`'nin yalnız "Evet" satırları; Barbarian, Bard, Cleric, Druid, Fighter. Ölçü Türkçe kart metni; kartta olmayan sayı uydurulmaz. Yeni ilkel, motor ve yapay zekâ kodu yok.
