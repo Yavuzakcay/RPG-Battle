@@ -10,6 +10,15 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Sayım (yorum):** metindeki etkilerden biri bile oyunda yoksa özellik "eksik", hiçbiri yoksa "hiç" sayıldı. `hikaye` işaretli özelliğin metninde savaş etkisi yoksa "tam". Yalnız sayısı farklı olanlar (49) ayrı sayıldı.
 - **İlk rapor değişmedi (yorum):** `ALT-SINIF-METIN-DENETIM.md`'nin yanlış ya da düzelmiş satırları yeni belgede yazıyor; aynı dosyayı açık #280 de değiştiriyor.
 - **4. grup açık (kullanıcı kararı):** ilk rapordaki 83 "Evet" satırını ALT-SINIF-VERI-1 düzeltiyor. PR'ları birleştikçe satırlar motorda yeniden denenecek, hepsi birleşmeden grup kapanmayacak.
+## CANAVAR-GORSEL: SRD canavar jetonları yeni çizimlerle (2026-12-25; yalnız görünüm, kural ve kayıt sürümü aynı)
+
+- **Kapsam:** 26 jeton (dört elemental, dört mephit, magmin, azer, salamander, efreeti, djinni, invisible stalker, merfolk, gargoyle, xorn ve dokuz insan) yeni sayfalardan kesildi. Liste ve ayarlar `data/canavar-sayfalar.json`, betik `npm run canavar-kesim`; ham sayfalar depoda değil. Yeni sayfa eklemek için veriye satır yazmak yeter.
+- **Kesim:** sayfa ızgarayla hücreye bölünür, hücredeki kopuk parçalar (buhar, yaprak, damla) figürle kalır. Zemin renk karışımından çözülür: ince şimşek, duman ve kum silinmez, asıl rengine döner (`kesim.renk`). Xorn'un arkadaki üçüncü bacağı koyu kaya rengine çekildi (`kesim.golge`).
+- **Boy ve pay:** eski jetonlarla aynı kural: 256 × 256, 8 px pay, figür kutuya sığdırılıp ortalanır.
+- **Çizim:** yeni çizimler piksel sanatı değil; vitrin ve savaş jetonunda `image-rendering: auto` (`src/ui/yumusakJeton.ts`, liste aynı veriden). Eski jetonların çizimi değişmedi.
+- **Eski üç jeton:** specter, gorgon ve will-o-wisp'in pembe/mor kenarı temizlendi (`-- --temizle`; kaynak git'teki ilk sürüm, yeniden çalışınca sonuç aynı).
+- **Uyku görselleri:** `-uyku` dosyalarına dokunulmadı, en sonda yenilenecek.
+- **Druid:** Wild Shape ve Polymorph biçimi jetonu kimlikten (`monsterAvatar`) alır; Elemental Kılık da 193'ten beri aynı yoldan (BOYUT-ALT-SINIF), dört elementalin yeni çizimi kendiliğinden gelir. Druid koduna dokunulmadı.
 
 ## YZ-KARANLIK: düşman görmeyen yapay zekâ arar (2026-12-25; kural sürümü 194, kayıt sürümü aynı)
 
