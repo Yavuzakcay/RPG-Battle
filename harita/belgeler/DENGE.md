@@ -2,7 +2,7 @@
 
 5. seviye 5 kişilik parti (Bor, Mira, Tavi, Sela, Kael), her senaryo 200 savaş, tohum 1–200, iki taraf da yapay zekâ ile. Komut: `npm run sim -- 200`. Hedef: parti galibiyeti %60–80. Canavar sayıları ve değerleri değiştirilmedi.
 
-## Not: AKIN-BIYOM (2026-12-24, kural sürümü 187) — 16 biyom satırının 14'ü Karışık'a ±15 puan içinde; 13. seviye Buzul ve Yerleşimler sert kaldı ⚠
+## Not: AKIN-BIYOM (2026-12-24, kural sürümü 187) — 16 biyom satırının 14'ü Karışık'a ±15 puan içinde ölçüldü; 13. seviye Buzul ve Yerleşimler ara değerde, ölçülmedi ⚠
 
 Akın koşusunu bitirme oranı: Normal, 5 savaş, 4 kişi (`boss-hedef`), satır başına 30 koşu (tohum 1–30), iki taraf da yapay zekâ. 30 koşuda standart hata yaklaşık ±9 puan.
 Kıyas, Karışık'ın kendi oranı: iki seviyede de **%44** (50 koşu, tohum 1–50). İlk 30 tohumda %50 ve %37 çıkmıştı; sekiz biyom bu sayıyla kıyaslandığı için yalnız Karışık'a 20 koşu eklendi.
@@ -12,7 +12,7 @@ Kıyas, Karışık'ın kendi oranı: iki seviyede de **%44** (50 koşu, tohum 1�
 | Orman | 5 | %53 | +9 | – | **%53** | 8 | 4 |
 | Orman | 13 | %70 | +26 | 1,25 | **%37** (−7) | 11 | 3 |
 | Buzul | 5 | %37 | −7 | – | **%37** | 6 | 1 |
-| Buzul | 13 | %70 | +26 | 1,25 | **%20** (−24) ⚠ zor | 1 | 0 |
+| Buzul | 13 | %70 | +26 | 1,25 → **1,12** | 1,25'te %20 (−24); 1,12 ara değer, ölçülmedi: iki uçtan tahmin ≈%45 ⚠ | 1 (1,25'te) | 0 |
 | Dağ | 5 | %47 | +3 | – | **%47** | 7 | 6 |
 | Dağ | 13 | %53 | +9 | – | **%53** | 7 | 1 |
 | Bataklık | 5 | %47 | +3 | – | **%47** | 12 | 4 |
@@ -24,9 +24,9 @@ Kıyas, Karışık'ın kendi oranı: iki seviyede de **%44** (50 koşu, tohum 1�
 | Volkan | 5 | %20 | −24 | 0,78 | **%57** (+13) | 2 | 0 |
 | Volkan | 13 | %23 | −21 | 0,8 | **%53** (+9) | 2 | 0 |
 | Yerleşimler | 5 | %33 | −11 | – | **%33** | 6 | 0 |
-| Yerleşimler | 13 | %63 | +19 | 1,18 | **%27** (−17) ⚠ zor | 9 | 1 |
+| Yerleşimler | 13 | %63 | +19 | 1,18 → **1,08** | 1,18'de %27 (−17); 1,08 ara değer, ölçülmedi: iki uçtan tahmin ≈%45 ⚠ | 9 (1,18'de) | 1 |
 
-- **Kalan sapma:** 13. seviye Buzul (%20) ve Yerleşimler (%27). Tek ayar turu istendiği için ikinci düzeltme yapılmadı. Öneri, ölçülmedi: Buzul 1,25 → 1,12, Yerleşimler 1,18 → 1,08.
+- **İki satır yeniden ayarlandı (kullanıcı kararı):** tek ayar turunda 13. seviye Buzul %20'ye, Yerleşimler %27'ye indi. Veride artık Buzul 1,12, Yerleşimler 1,08: ara değer, ölçülmedi; iki uçtan tahmin ≈%45.
 - **Çarpan** 15 puandan fazla sapan yedi satıra kondu. Arası doğrusal: 1–4. seviye 5'in, 14–20. seviye 13'ün çarpanını alır; bu seviyeler biyom başına ölçülmedi. Kolay, Zor ve 7 savaş da ölçülmedi.
 - **Ortam verisi ölçüm sürerken değişti (#265, ESKI-HARITA PR-1):** ilk ölçüm eski veriyle. Yeni veride Yerleşimler 5'in 30, Yerleşimler 13'ün 13, Yeraltı 5'in 28, Karışık'ın yaklaşık %7 koşusu başka düşmanla kuruluyor; diğer satırlar aynı. Ölçüm baştan alınmadı; ayarlanan yedi satırın son ölçümü yeni veriyle. Kural sürümü 188 (SIPER-GIZLEN) ile ölçülmedi.
 - **Tur sınırı (40 tur) kayıp sayılır, oyuncunun takılması değildir:** bu savaşlarda yapay zekânın yönettiği parti, uzakta bekleyen ya da gizlenmiş son düşmana yürümüyor (çoğu Heykel Gölü, Adalar ve Troll'lü savaşlar; Karışık'ta da var). Biyom haritalarının hepsinde yol açık ya da oyuncunun açabildiği kapıyla kesik.
