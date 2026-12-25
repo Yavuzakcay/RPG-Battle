@@ -56,10 +56,16 @@ const crValue = (cr: string) => (cr.includes('/') ? Number(cr.split('/')[0]) / N
 export const wildShapeFeature = (c: Combatant): UsableFeature | undefined => (c.features ?? []).find((f) => f.effect.kind === 'wildShape');
 
 /** Alt sınıfın Wild Shape ekleri (193+; paket ilkeli `vahsiSekil`). */
-export interface SekilEki { crBolen?: number; gecicCanKat?: number; bicimler?: string[]; maliyet?: number; /** Ek biçimleri veren özelliğin adı. */ ad?: string }
+export interface SekilEki { crBolen?: number; gecicCanKat?: number; bicimler?: string[]; maliyet?: number; /** Ek biçimleri veren özelliğin adı. */ ad?: string;
+  /** KUCUK-MOTOR 3 (200+): biçimdeyken başka Beast biçimine hak harcamadan geçiş (Kılıktan Kılığa). */ gecis?: boolean }
 const ekTopla = (ozellikler: ReadonlyArray<{ ad: string; ilkeller?: ReadonlyArray<Record<string, unknown>> | undefined }>): SekilEki => ozellikler.reduce<SekilEki>((ek, o) =>
-  (o.ilkeller ?? []).filter((p) => p.tur === 'vahsiSekil').reduce<SekilEki>((e, { crBolen, gecicCanKat, bicimler, maliyet }) => ({ ...e, ...(crBolen ? { crBolen } : {}),
+  (o.ilkeller ?? []).filter((p) => p.tur === 'vahsiSekil').reduce<SekilEki>((e, { crBolen, gecicCanKat, bicimler, maliyet, gecis }) => ({ ...e, ...(crBolen ? { crBolen } : {}), ...(gecis === true ? { gecis } : {}),
     ...(gecicCanKat ? { gecicCanKat } : {}), ...(bicimler ? { bicimler, maliyet: maliyet ?? 1, ad: o.ad } : {}) }) as SekilEki, ek), {});
+/** Biçimden biçime bedelsiz geçiş mi (200+; Elemental Kılık bedelini öder, Polymorph ve ele geçirilmiş beden sayılmaz). */
+export const bedelsizGecis = (c: Combatant, form: string | undefined): boolean => {
+  const ek = c.shape && !c.shape.polymorph && !c.shape.possession && !c.shape.spider ? sekilEki(c) : null;
+  return !!ek?.gecis && !!form && !ek.bicimler?.includes(form);
+};
 /** Savaşçının ekleri (192 ve altında torbada yok: `surumMin`). */
 export const sekilEki = (c: Pick<Combatant, 'paket'>): SekilEki => ekTopla(c.paket?.ozellikler ?? []);
 /** Karakterin alt sınıfından ekler (oluşturucu, Serüven; `level` Druid seviyesi). */
@@ -193,7 +199,8 @@ export function wildShapeProblem(state: BattleState, actor: Combatant, form: str
     const kalan = f.resource ? resourceLeft(actor, f.resource) : Infinity;
     return kalan < (ek.maliyet ?? 1) ? `${ek.ad}: ${ek.maliyet} Wild Shape hakkı gerekir (${kalan} kaldı).` : yerYok(state, actor, monsters.find((x) => x.id === form));
   }
-  if (f.resource && resourceLeft(actor, f.resource) <= 0) return `${f.name}: kullanım kalmadı.`;
+  if (bedelsizGecis(actor, form)) { if (actor.shape?.form === form) return 'Zaten bu biçimdesin.'; }
+  else if (f.resource && resourceLeft(actor, f.resource) <= 0) return `${f.name}: kullanım kalmadı.`;
   const m = eligibleForms(monsters, f, featureLevel(actor, f.key), state.kuralSurumu ?? 1, ek).find((x) => x.id === form);
   if (!m) return 'Bu biçim bu seviyede alınamaz.';
   // Kural sürümü 87: seviyede artık alınamayan ya da Beast olmayan seçili biçimler yok sayılır (kayıtta kalır).
@@ -221,11 +228,12 @@ export function executeWildShape(state: BattleState, actor: Combatant, form: str
   const at = boyut3On(state) ? bicimYeri(state, actor, stats0.size)?.at : undefined;
   const stats: ShapeStats = mp ? { ...stats0, monster: mp.monster, attacks: mp.attacks, multiattack: false } : stats0;
   const events: BattleEvent[] = [];
-  if (f.resource) events.push({ type: 'feature_used', actorId: actor.id, feature: f.resource, remaining: resourceLeft(actor, f.resource) - (ozel ? ek.maliyet ?? 1 : 1) });
+  const gecis = bedelsizGecis(actor, form);
+  if (f.resource && !gecis) events.push({ type: 'feature_used', actorId: actor.id, feature: f.resource, remaining: resourceLeft(actor, f.resource) - (ozel ? ek.maliyet ?? 1 : 1) });
   events.push({ type: 'shape_changed', actorId: actor.id, stats, ...(at ? { at } : {}) });
   // Biçimin aurası (193+; Fire Elemental): biçimle biter (`SpellZone.bicim`).
   if (boyut3On(state)) for (const zone of mp?.zones ?? []) events.push({ type: 'zone_created', zone: { ...zone, bicim: stats.form } });
-  events.push({ type: 'temp_hp', targetId: actor.id, amount: featureLevel(actor, f.key) * (ek.gecicCanKat ?? 1), label: f.name });
+  if (!gecis) events.push({ type: 'temp_hp', targetId: actor.id, amount: featureLevel(actor, f.key) * (ek.gecicCanKat ?? 1), label: f.name });
   return finish(state, events);
 }
 

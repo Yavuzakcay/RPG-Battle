@@ -243,15 +243,44 @@
             "en": "Curse Bond"
           },
           "description": {
-            "tr": "Kılıçla Cha ile vurur, lanetli hedefe 19-20'de kritik vurursun; Orta Zırh/Kalkan yetkinliği.",
-            "en": "You use Cha to strike with your sword and score a critical on 19–20 against a cursed target; proficiency with Medium Armor/Shields."
+            "tr": "Kılıçla Cha ile vurursun; Orta Zırh/Kalkan yetkinliği. Lanetle: Bonus eylemle 30 ft içinde gördüğün bir düşmanı 1 dakika lanetlersin (kurtarma ve konsantrasyon yok; uzun dinlenme başına yeterlilik bonusun kadar; aynı anda tek hedef, yenisi eskisini kaldırır). Lanetlediğin hedefe (Lanetle, Hex, Bestow Curse ya da Sonsuz Lanet) silah saldırıların 19–20'de kritik vurur.",
+            "en": "You use Cha to strike with your sword; proficiency with Medium Armor/Shields. Curse: as a Bonus Action you curse an enemy you can see within 30 ft for 1 minute (no save, no Concentration; a number of times equal to your Proficiency Bonus per Long Rest; one target at a time, a new curse ends the old one). Your weapon attacks score a critical on 19–20 against a target you have cursed (Curse, Hex, Bestow Curse, or Endless Curse)."
           },
           "status": "calisir",
           "ilkeller": [
             {
               "tur": "zarEtkisi",
               "tetik": "pasif",
-              "kritikAralik": 19
+              "kritikAralik": 19,
+              "s200": {
+                "kosul": [
+                  "lanetledim"
+                ]
+              }
+            },
+            {
+              "tur": "kaynak",
+              "id": "lanet",
+              "ad": "Lanetle",
+              "sayi": "$pb",
+              "yenilenme": "uzun",
+              "surumMin": 200
+            },
+            {
+              "tur": "isaret",
+              "id": "kargis",
+              "tetik": "bonus",
+              "hedef": "dusman",
+              "ad": "Lanetle",
+              "sure": 10,
+              "avantaj": "yok",
+              "menzilFt": 30,
+              "gorus": true,
+              "kaynak": {
+                "id": "lanet",
+                "maliyet": 1
+              },
+              "surumMin": 200
             }
           ]
         },
@@ -263,8 +292,8 @@
             "en": "Curse Shadow"
           },
           "description": {
-            "tr": "Lanetli düşman ölünce ruhunu Hayalet olarak emrine alıp dövüştürürsün.",
-            "en": "When a cursed enemy dies, you take its soul into your service as a Specter and have it fight for you."
+            "tr": "Lanetlediğin düşman ölünce (Lanetle, Hex, Bestow Curse ya da Sonsuz Lanet sürerken) eyleminle 30 ft içindeki cesedinden ruhunu Hayalet olarak emrine alıp dövüştürürsün (en çok Large, ceset başına bir kez).",
+            "en": "When an enemy you have cursed dies (while Curse, Hex, Bestow Curse, or Endless Curse lasts), you use your action to take its soul from its corpse within 30 ft into your service as a Specter and have it fight for you (up to Large, once per corpse)."
           },
           "status": "calisir",
           "ilkeller": [
@@ -276,7 +305,10 @@
               "yaratik": "hayalet-hizmetkar",
               "sayi": 1,
               "sure": "kalici",
-              "inisiyatif": "sahip"
+              "inisiyatif": "sahip",
+              "s200": {
+                "lanetli": true
+              }
             }
           ]
         },
@@ -288,8 +320,8 @@
             "en": "Armor-Breaking Curse"
           },
           "description": {
-            "tr": "Lanetlediğin yaratık (Hex, Bestow Curse ya da Sonsuz Lanet) sana vurunca Tepkiyle d6 atarsın; 4+ gelirse saldırı ıskalar.",
-            "en": "When a creature you have cursed (Hex, Bestow Curse, or Endless Curse) hits you, you roll a d6 as a Reaction; on a 4+ the attack misses."
+            "tr": "Lanetlediğin yaratık (Lanetle, Hex, Bestow Curse ya da Sonsuz Lanet) sana vurunca Tepkiyle d6 atarsın; 4+ gelirse saldırı ıskalar.",
+            "en": "When a creature you have cursed (Curse, Hex, Bestow Curse, or Endless Curse) hits you, you roll a d6 as a Reaction; on a 4+ the attack misses."
           },
           "status": "calisir",
           "ilkeller": [
@@ -1553,15 +1585,18 @@
             "en": "Fate Deflection"
           },
           "description": {
-            "tr": "Sana gelen saldırının sonucunu Tepkiyle 1 tur ertelersin; sonraki tur o kareye vurur.",
-            "en": "As a Reaction you delay the outcome of an attack against you by 1 round; the next round it strikes that space."
+            "tr": "Bir saldırı sana isabet edince Tepkiyle onu ertelersin: vuruş o an işlemez. Hasarı senin sonraki turunun başında, vurulduğun karede kim duruyorsa ona gelir; kare boşsa boşa gider.",
+            "en": "When an attack hits you, you delay it as a Reaction: the hit has no effect at that moment. At the start of your next turn its damage strikes whoever stands in the space where you were hit; if the space is empty, it is wasted."
           },
           "status": "calisir",
           "ilkeller": [
             {
               "tur": "tepki",
               "olay": "banaIsabet",
-              "etki": "iskalat"
+              "etki": "iskalat",
+              "s200": {
+                "etki": "ertele"
+              }
             }
           ]
         },

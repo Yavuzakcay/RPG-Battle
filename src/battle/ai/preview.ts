@@ -23,6 +23,7 @@ import type { Offset } from '../../rules/hex';
 import { execute } from '../commands';
 import { dengeSifirOn } from '../dengeSifirSurum';
 import type { ActiveEffect, BattleEvent, BattleState, Combatant, Command, CommandContext } from '../types';
+import { hedefKritik } from '../paket/p136hook';
 import roles from '../../../data/yz-roller.json';
 
 type AttackClass = 'miss' | 'hit' | 'crit';
@@ -341,7 +342,8 @@ function yokla(state: BattleState, events: BattleEvent[]): { attP: Array<Record<
     if (e.type !== 'attack_resolved') continue;
     const a = e as Att;
     const bonus = a.total - a.natural;
-    const critOn = state.combatants[a.actorId]?.critOn ?? 20;
+    const vuran = state.combatants[a.actorId];
+    const critOn = Math.min(vuran?.critOn ?? 20, vuran?.weaponOptions.some((o) => !o.spell && o.label === a.label) ? hedefKritik(state, vuran, state.combatants[a.targetId]) : 20);
     const p = attackClassP(bonus, a.targetAc, a.mode, Math.min(critOn, 20), !!a.autoMiss);
     attP.push(p);
     if (!firstAtt[a.targetId]) firstAtt[a.targetId] = p;

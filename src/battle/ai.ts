@@ -180,6 +180,7 @@ import { nefesSec } from './ai/nefesSec';
 import { sarjBekler } from './nefesKip';
 import { sheetFoe } from './create';
 import { izliGizli, karanlikAdimi } from './ai/karanlik194';
+import { lanetAdimi } from './ai/kucukMotor200';
 import { aramaAdimi, bulduYaklas, gizlenAdimi, menzilOf, siperYeri, uzakci, type GizliAraclari } from './ai/gizli191';
 import { yz121On } from './yz121Surum';
 import { kenarMi, yeniOzel } from './yeniImzaCore';
@@ -2729,6 +2730,9 @@ function decide(state: BattleState, actor: Combatant, end: Command, yalnizBuyu =
   // Kuyruk K50: imza alt sınıf eylemleri (basit kural). Y1: bonus/serbest imza özellikleri ve G3 havuzu puanlanır.
   const sig = state.yz?.eski ? imzaAi(state, actor) : bonusEvaluated(state, actor);
   if (sig) return sig;
+  // Görev KUCUK-MOTOR 3 (200+): Lanetle (Kargış Bağı) saldırıdan önce.
+  const lanet = lanetAdimi(state, actor, () => byPriority(actor, foesOf(state, actor), state), (c) => tryCmd(state, actor, c).ok);
+  if (lanet) return lanet;
   // Kuyruk K48 (Moral tam modu, basit kural): eylemi duruyorsa menzildeki çökmüş dostu toparla.
   if (!actor.economy.action && actor.moralMax !== undefined) {
     for (const c of Object.values(state.combatants)) {
