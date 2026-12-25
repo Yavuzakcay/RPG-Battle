@@ -14,6 +14,8 @@ import sharp from 'sharp';
 import { zeminAyir, bilesenler, figurler, figurTampon, kutu, kirp, hex } from './lib/zemin-kesim.mjs';
 // MAHSER-YOL-A: oyuna bağlanan iblis/melek jetonları (`boss-gorsel.json` `mahser`).
 const BAGLI = new Set(Object.keys(JSON.parse(fs.readFileSync('data/boss-gorsel.json', 'utf8')).mahser ?? {}));
+// UNUTULANLAR-1: kadronun hayvanı olarak bağlanan sunak hayvanları (`data/mahser-kadro.json`).
+for (const k of Object.values(JSON.parse(fs.readFileSync('data/mahser-kadro.json', 'utf8')).kadrolar)) if (k.hayvan) BAGLI.add(path.basename(k.hayvan.gorsel, '.webp'));
 
 const args = process.argv.slice(2);
 const opt = (n) => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : undefined; };
@@ -113,7 +115,7 @@ if (!GRUP || GRUP === 'sunak') for (const [sf, liste] of SUNAK) {
   liste.forEach(([id, iblis], i) => {
     const f = r.figs[i];
     yaz(id, f.b);
-    veri.sunak[id] = { dosya: `boss/${id}.webp`, iblis: `iblis-${iblis}`, kaynak: `${sf}.jpg`, hucre: i + 1, bagli: false, boyut: f.boyut, figur: f.figur, sayfaOlcek: r.olcek, zemin: r.zemin };
+    veri.sunak[id] = { dosya: `boss/${id}.webp`, iblis: `iblis-${iblis}`, kaynak: `${sf}.jpg`, hucre: i + 1, bagli: BAGLI.has(id), boyut: f.boyut, figur: f.figur, sayfaOlcek: r.olcek, zemin: r.zemin };
     kontrol.sunak.push([id, f.b]);
     console.log(id, f.figur.join('x'), `atılan ${f.atilanPx} px`);
   });

@@ -135,9 +135,11 @@ interface KatAct {
  * kâğıdından savaştaki kâğıt düşmanla aynı yoldan (`sheetFoeCombatant`) türetilir; burada yalnız çizime hazır düz veri.
  */
 export interface DexBoss {
-  id: string; name: string; cr: string; size: string; type: string; ac: number; hp: number; speed: number; fly: number; darkvision: number;
+  id: string; name: string; cr: string; seviye?: number; grup: string; size: string; type: string; ac: number; hp: number; speed: number; fly: number; darkvision: number;
   scores: Record<string, number>; classLabel: string; raceId: string; lineageId?: string;
-  attacks: Array<{ label: string; attackBonus: number; damage: string; damageType?: string; ranged: boolean; reachFt?: number; rangeFt?: number }>;
+  attacks: Array<{ label: string; attackBonus: number; damage: string; damageType?: string; ranged: boolean; reachFt?: number; rangeFt?: number;
+    /** İmza silahının ek hasarı. */
+    ek?: Array<{ dice: string; type: string }> }>;
   items: string[]; spells: string[]; lr: number; legendary?: { uses?: number; actions: KatAct[] };
   faz2?: { not?: { tr: string; en: string }; geciciCan?: string; hasar?: string; hasarTuru?: string; efsaneviEk?: number }; ek?: BossEk; resist: string[]; immune: string[]; img?: string;
   ozet: { tr: string; en: string };
@@ -146,8 +148,10 @@ export interface DexBoss {
   /** FUZYON-KUYRUK 3: zihin atlama (Zihin Bükücü; `bossProfili.zihinAtlama`), kartta özellik satırı. */
   zihin?: { ad?: { tr: string; en: string }; dc: number; yetenek: string; kacinma?: { yetenek: string; dc: number }; acilis?: boolean };
 }
+/** `data/dungeondex-bosslar.json` satırı; `crTahmini`: profilinde CR olmayan kâğıdın tahmini CR'si. */
+interface DexBossSatiri { kagit: string; crTahmini?: string; ad?: { tr: string; en: string }; ozet: { tr: string; en: string } }
 /** DEX-DUZELT: boss değerleri gelmeden önceki taslak (yalnız veri dosyalarından: ad, CR, portre, özet). */
-export interface DexBossStub { id: string; name: string; cr: string; img?: string; ozet: { tr: string; en: string }; pending: true }
+export interface DexBossStub { id: string; name: string; cr: string; seviye?: number; grup: string; img?: string; ozet: { tr: string; en: string }; pending: true }
 
 /**
  * DEX-DUZELT: kâğıt bossların taslakları; savaş motoru yüklenmez (liste hemen açılır). Ad ve CR kâğıttan (kayıttaki `cr` profildekini
@@ -155,7 +159,7 @@ export interface DexBossStub { id: string; name: string; cr: string; img?: strin
  */
 export async function loadDexBossStubs(): Promise<DexBossStub[]> {
   const [list, kagit, gorsel] = await Promise.all([import('../../data/dungeondex-bosslar.json'), import('../../data/kagit-dusmanlar.json'), import('../../data/boss-gorsel.json')]);
-  type Kayit = { sheet: { name: string; bossProfili?: { cr?: string; gorsel?: string } }; cr?: string };
+  type Kayit = { sheet: { name: string; level: number; bossProfili?: { cr?: string; gorsel?: string } }; cr?: string; grup: string };
   type Gorsel = { dosya?: string | null; ortak?: string };
   const K = (kagit.default as unknown as { kagitlar: Record<string, Kayit> }).kagitlar;
   const G = gorsel.default as unknown as Record<string, Record<string, Gorsel> | undefined>;
@@ -166,11 +170,13 @@ export async function loadDexBossStubs(): Promise<DexBossStub[]> {
     }
     return undefined;
   };
-  return (list.default as unknown as { bosslar: Array<{ kagit: string; ad?: { tr: string; en: string }; ozet: { tr: string; en: string } }> }).bosslar.flatMap((b): DexBossStub[] => {
+  return (list.default as unknown as { bosslar: DexBossSatiri[] }).bosslar.flatMap((b): DexBossStub[] => {
     const k = K[b.kagit];
     if (!k) return [];
     const img = k.sheet.bossProfili?.gorsel ? pic(k.sheet.bossProfili.gorsel) : undefined;
-    return [{ id: b.kagit, name: b.ad?.[getLang()] ?? k.sheet.name, cr: k.cr ?? k.sheet.bossProfili?.cr ?? '—', ...(img ? { img } : {}), ozet: b.ozet, pending: true }];
+    const cr = k.cr ?? k.sheet.bossProfili?.cr;
+    return [{ id: b.kagit, name: b.ad?.[getLang()] ?? k.sheet.name, cr: cr ?? b.crTahmini ?? '0', ...(cr ? {} : { seviye: k.sheet.level }), grup: k.grup,
+      ...(img ? { img } : {}), ozet: b.ozet, pending: true }];
   });
 }
 
@@ -224,10 +230,13 @@ export async function loadDexExtras(): Promise<Omit<DexExtras, 'mapNames'>> {
  * listeyi taslaklarla (`loadDexBossStubs`) açar, bunu liste hazır olduktan sonra arka planda yükler.
  */
 export async function loadDexBosses(): Promise<DexBoss[]> {
-  const [list, foe, stats, bp, lbl, itemName, guc] = await Promise.all([import('../../data/dungeondex-bosslar.json'), import('../app/sheetFoe'), import('../rules/stats'),
-    import('../battle/bossProfil'), import('../ui/classLabel'), import('../rules/itemRename'), import('../battle/katalog109Data'), loadClassData()]);
+  const [list, foe, stats, bp, lbl, itemName, imzaJson, guc] = await Promise.all([import('../../data/dungeondex-bosslar.json'), import('../app/sheetFoe'), import('../rules/stats'),
+    import('../battle/bossProfil'), import('../ui/classLabel'), import('../rules/itemRename'), import('../../data/imza-silahlari.json'), import('../battle/katalog109Data'), loadClassData()]);
+  // İmza silahının adı ve ek hasarı (motorda silah kimliği `imza-silah:<kimlik>`, etiket Türkçe).
+  const imza = (imzaJson.default as unknown as { silahlar: Record<string, { ad: { tr: string; en: string }; ek?: Array<{ dice: string; type: string }> }> }).silahlar;
+  const imzaAdi = (tr: string): string => Object.values(imza).find((s) => s.ad.tr === tr)?.ad[getLang()] ?? tr;
   const out: DexBoss[] = [];
-  for (const b of (list.default as unknown as { bosslar: Array<{ kagit: string; ad?: { tr: string; en: string }; ozet: { tr: string; en: string } }> }).bosslar) {
+  for (const b of (list.default as unknown as { bosslar: DexBossSatiri[] }).bosslar) {
     const sheet = foe.kagitSheet(`${foe.KAGIT_PREFIX}${b.kagit}`);
     if (!sheet) continue;
     try {
@@ -240,21 +249,22 @@ export async function loadDexBosses(): Promise<DexBoss[]> {
         if (o.spell || seen.has(k) || (k === 'unarmed-strike' && c.weaponOptions.some((x) => !x.spell && x.weaponId && x.weaponId !== 'unarmed-strike'))) return false;
         seen.add(k);
         return true;
-      }).map((o) => ({ label: o.label, attackBonus: o.attackBonus, damage: o.damage, ...(o.damageType ? { damageType: o.damageType } : {}), ranged: o.ranged,
-        ...(o.reachFt ? { reachFt: o.reachFt } : {}), ...(o.range ? { rangeFt: o.range[0] } : {}) }));
+      }).map((o) => { const s = imza[o.weaponId?.replace(/^imza-silah:/, '') ?? '']; return { label: s?.ad[getLang()] ?? o.label, attackBonus: o.attackBonus, damage: o.damage, ...(s?.ek ? { ek: s.ek } : {}), ...(o.damageType ? { damageType: o.damageType } : {}), ranged: o.ranged,
+        ...(o.reachFt ? { reachFt: o.reachFt } : {}), ...(o.range ? { rangeFt: o.range[0] } : {}) }; });
       const g = guc.gucOf({ kuralSurumu: CURRENT_RULES }, p?.katalog);
       const suret = Math.max(0, ...(g?.baslangic ?? []).map((x) => Number(x.etki.images ?? 0))), kabuk = g?.pasif?.k109?.meleeRetaliate;
       const ek: BossEk = { ...(p?.cagirma ? { cagirma: p.cagirma } : {}), ...(p?.suzulme ? { suzulme: p.suzulme } : {}), ...(suret ? { suret } : {}),
         ...(g?.pasif?.pkReactive ? { tepki: true } : {}), ...(kabuk ? { kabuk } : {}) };
       const gorsel = p?.gorsel ? bp.bossGorsel(p.gorsel)?.dosya ?? undefined : undefined;
       out.push({
-        id: b.kagit, name: b.ad?.[getLang()] ?? c.name, cr: p?.cr ?? foe.sheetFoeCr(sheet).cr, size: c.size ?? 'M', type: c.creatureType ?? 'humanoid',
+        id: b.kagit, name: b.ad?.[getLang()] ?? c.name, cr: p?.cr ?? b.crTahmini ?? foe.sheetFoeCr(sheet).cr, ...(p?.cr ? {} : { seviye: sheet.level }),
+        grup: foe.kagitKaydi(`${foe.KAGIT_PREFIX}${b.kagit}`)?.grup ?? 'ana', size: c.size ?? 'M', type: c.creatureType ?? 'humanoid',
         ac: c.ac, hp: c.maxHp, speed: c.speed, fly: c.fly ?? 0, darkvision: c.darkvision ?? 0,
         scores: stats.deriveStats(sheet).scores as unknown as Record<string, number>, classLabel: lbl.sheetClassLevel(sheet),
         raceId: sheet.raceId, ...(sheet.lineageId ? { lineageId: sheet.lineageId } : {}),
         attacks, items: (sheet.itemNames ?? []).flatMap((n) => { const it = items.find((i) => i.name === itemName.currentItemName(n)); return it ? [it.id] : []; }),
         spells: [...(c.spellNames ?? [])], lr: c.resources.legendaryResistance ?? 0,
-        ...(p?.efsanevi ? { legendary: p.efsanevi as unknown as { uses?: number; actions: KatAct[] } } : {}),
+        ...(p?.efsanevi ? { legendary: { ...p.efsanevi, actions: (p.efsanevi.actions as unknown as KatAct[]).map((a) => (a.attack ? { ...a, attack: imzaAdi(a.attack) } : a)) } } : {}),
         ...(p?.faz2 ? { faz2: { ...(p.faz2.not ? { not: p.faz2.not } : {}), ...(p.faz2.geciciCan ? { geciciCan: String(p.faz2.geciciCan) } : {}),
           ...(p.faz2.hasar ? { hasar: String(p.faz2.hasar), ...(p.faz2.hasarTuru ? { hasarTuru: p.faz2.hasarTuru } : {}) } : {}), ...(p.faz2.efsaneviEk ? { efsaneviEk: p.faz2.efsaneviEk } : {}) } } : {}),
         ...(Object.keys(ek).length ? { ek } : {}),
@@ -334,12 +344,15 @@ function katFmt(condName: (id: string) => string, lang: Lang) {
  * Görev BOSS-ADLARI-DEX: kâğıt boss kartı (sınıf/seviye, tür, AC, HP, hız, yetenekler, Legendary Resistance, saldırılar, efsanevi
  * eylemler, Faz 2; eşyalar ve büyüler kendi kayıtlarına bağlı). Metin arayüz dilinde; özet TR/EN veride.
  */
+/** Kartın etiketi (kâğıt kaydının `grup`undan: iblis, melek; öbürleri ana boss) ve CR yazısı; profilinde CR olmayan kâğıtta (`seviye`) CR yerine seviye yazar, tahmini CR yalnız süzgeç ve sıralamada. */
+const bossTag = (b: { grup: string }): string => t().dex.boss.groupTag[b.grup] ?? t().dex.boss.tag;
+const bossCr = (b: { cr: string; seviye?: number }): string => (b.seviye ? t().dex.boss.level(b.seviye) : `CR ${b.cr}`);
 /** DEX-DUZELT: boss değerleri yüklenene dek kart: ad, CR, portre, özet ve kısa "yükleniyor" (süzgeç ve arama aynı çalışır). */
 function bossStubCard(b: DexBossStub): DexEntry {
   const L = t().dex;
   return {
-    cat: 'canavar', id: b.id, name: b.name, header: `CR ${b.cr}`, summary: { ui: L.boss.loading }, desc: { tr: b.ozet.tr, en: b.ozet.en },
-    facts: [], sections: [], links: [], tags: [L.boss.tag], f: { cr: crBand(b.cr), type: 'humanoid' },
+    cat: 'canavar', id: b.id, name: b.name, header: bossCr(b), summary: { ui: L.boss.loading }, desc: { tr: b.ozet.tr, en: b.ozet.en },
+    facts: [], sections: [], links: [], tags: [bossTag(b)], f: { cr: crBand(b.cr), type: 'humanoid' },
     sort: `${String(crNum(b.cr)).padStart(6, '0')}${b.name}`, ...(b.img ? { img: b.img } : {}),
   };
 }
@@ -400,7 +413,7 @@ function bossCard(b: DexBoss, condName: (id: string) => string, typeName: (type:
   const spellList = [...new Map(b.spells.flatMap((n) => { const s = spellsByName.get(spellKey(n)); return s ? [[s.id, s] as const] : []; })).values()];
   const rows: DexRow[] = [
     ...b.attacks.map((a): DexRow => ({ name: a.label, tag: L.monsterKind.action, glif: actionGlyph('action'),
-      text: { ui: `${a.ranged ? K.ranged : K.melee}: +${a.attackBonus}, ${a.ranged ? K.range(a.rangeFt ?? 0) : K.reach(a.reachFt ?? 5)}. ${K.hit}: ${a.damage} ${dmg(a.damageType)}.` } })),
+      text: { ui: `${a.ranged ? K.ranged : K.melee}: +${a.attackBonus}, ${a.ranged ? K.range(a.rangeFt ?? 0) : K.reach(a.reachFt ?? 5)}. ${K.hit}: ${a.damage} ${dmg(a.damageType)}${(a.ek ?? []).map((e) => `${K.plus}${e.dice} ${dmg(e.type)}`).join('')}.` } })),
     ...(b.legendary?.actions ?? []).map((a): DexRow => ({ name: actName(a), tag: K.legendary(b.legendary?.uses ?? 3), glif: actionGlyph('legendary'), text: { ui: actText(a) } })),
     // FUZYON-KUYRUK 3: Zihin Bükücü (adı ve değerleri profilden; metin arayüz dilinde).
     ...(z ? [{ name: z.ad?.[lang] ?? B.mind.name, tag: L.monsterKind.trait, glif: actionGlyph('trait'),
@@ -412,8 +425,8 @@ function bossCard(b: DexBoss, condName: (id: string) => string, typeName: (type:
     ...(b.faz2.geciciCan || b.faz2.hasar || b.faz2.efsaneviEk ? [{ name: '—', text: { ui: K.phaseBits(b.faz2.geciciCan ?? '', b.faz2.hasar ?? '', b.faz2.hasarTuru ? dmg(b.faz2.hasarTuru) : '', b.faz2.efsaneviEk ?? 0) } }] : []),
   ] : [];
   return {
-    cat: 'canavar', id: b.id, name: b.name, header: `${size} ${typeName(b.type)} · CR ${b.cr}`,
-    summary: { ui: L.monsterSummary(size, typeName(b.type), b.cr, b.ac, b.hp) },
+    cat: 'canavar', id: b.id, name: b.name, header: `${size} ${typeName(b.type)} · ${bossCr(b)}`,
+    summary: { ui: b.seviye ? B.summaryLv(size, typeName(b.type), b.seviye, b.ac, b.hp) : L.monsterSummary(size, typeName(b.type), b.cr, b.ac, b.hp) },
     desc: { tr: b.ozet.tr, en: b.ozet.en },
     facts: [
       [B.cls, b.classLabel],
@@ -435,7 +448,7 @@ function bossCard(b: DexBoss, condName: (id: string) => string, typeName: (type:
       ...itemList.map((i): DexLink => ({ cat: 'esya', id: i.id, label: i.name })),
       ...spellList.map((s): DexLink => ({ cat: 'buyu', id: s.id, label: s.name })),
     ],
-    tags: [B.tag], f: { cr: crBand(b.cr), type: b.type }, sort: `${String(crNum(b.cr)).padStart(6, '0')}${b.name}`,
+    tags: [bossTag(b)], f: { cr: crBand(b.cr), type: b.type }, sort: `${String(crNum(b.cr)).padStart(6, '0')}${b.name}`,
     ...(b.img ? { img: b.img } : {}),
   };
 }

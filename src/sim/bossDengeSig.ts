@@ -3,7 +3,7 @@
  * satırın senaryosu ve seviyesi, `k18-fighter` partisi, verilen tohum ve kural sürümü; sonuç (can, yaşam, konum, irtifa) özeti.
  * Satırda olmayan kimlik (yeni Kadim evre) için `seviye` ve `senaryo` verilir.
  */
-import data from '../../data/sim-boss.json';
+import data from './bossSatir';
 import { setDefaultRuleVersion } from '../battle/create';
 import { hash12 } from './mc3EskiYeni';
 import { playBattle, SCENARIOS, seeded, setPartyKind, setupBattle } from './balance';

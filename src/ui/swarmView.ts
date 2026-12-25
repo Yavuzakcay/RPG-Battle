@@ -19,6 +19,11 @@ export function swarmKind(c: Pick<Combatant, 'monsterId' | 'shape' | 'effects'>)
   return isSwarm(c) ? (data.varsayilan as MoteKind) : null;
 }
 
+/** Parçacık çizilecek tür: kendi çizimi olan yaratıkta (jetonu canavarın `monsters/<kimlik>` dosyası değil) yok. */
+export function moteKindOf(c: Pick<Combatant, 'monsterId' | 'shape' | 'effects' | 'avatar'>): MoteKind | null {
+  return !c.shape && c.monsterId && c.avatar?.src?.startsWith('boss/') ? null : swarmKind(c);
+}
+
 /**
  * Çizilecek parçacık grupları. Efekt ayarı kapalıysa hiç; hareketi azaltta hepsi sabit; animasyonlu olanlar `budget`
  * (ekrandaki animasyon sınırının kalanı) kadar, gerisi sabit.

@@ -15,7 +15,7 @@
  */
 import { loadTrExtra } from '../i18n';
 import { classData, loadClassData, loadMonsters, spells } from '../data';
-import data from '../../data/sim-boss.json';
+import data from './bossSatir';
 import katalog from '../../data/items-katalog.json';
 import gorselEsleme from '../../data/dungeondex-gorsel-esleme.json';
 await Promise.all([loadMonsters(), loadClassData(), loadTrExtra()]);

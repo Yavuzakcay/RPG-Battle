@@ -73,7 +73,7 @@ import { loadSettings as loadPreviewSettings, loadStore as loadDiscovery, record
 import { focusActionProblem, stunningProblem } from './battle/martial';
 import { civiliansAlive, isTargetable, ozgurUyesizBitti } from './battle/common';
 import { hexLabel, highJumpReachFt, occupantAt, occupantsAt, speedHexes } from './battle/movement';
-import { SHARE_SHIFT, planMotes, swarmKind, type SwarmMote } from './ui/swarmView';
+import { SHARE_SHIFT, moteKindOf, planMotes, swarmKind, type SwarmMote } from './ui/swarmView';
 import { altitudeCapFt, atCeiling, ceilingFt, climbingAloft } from './battle/altitude';
 import { dexClimber, holdSurface } from './battle/climbing';
 import { bandOf, cellsOn, levelOf, levelToFt } from './battle/cells';
@@ -2910,7 +2910,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                 const at = c.riding ? gosterilen.combatants[c.riding] : undefined;
                 const sele = stack && at ? biniciYeri(bossFigure(at.avatar.src), at.avatar.src, r * readableScale(tokenScaleAt(at, gosterilen), readable), r * scale) : null;
                 const p = stack ? { x: p1.x, y: p1.y + (sele ?? -r * stack.lift) } : shared ? { x: p1.x + r * SHARE_SHIFT.x, y: p1.y + r * SHARE_SHIFT.y } : p1;
-                const mk0 = c.hp > 0 && !c.summon?.gone && view === 'normal' ? swarmKind(c) : null;
+                const mk0 = c.hp > 0 && !c.summon?.gone && view === 'normal' ? moteKindOf(c) : null;
                 if (mk0) moteItems.push({ id: c.id, x: p.x, y: p.y, r: r * Math.max(1, scale), kind: mk0 });
                 const offLevel = (airOn && !inLevel(c)) || (katFt !== null && (c.altitudeFt ?? 0) !== katFt);
                 // Jeton filtreleri (Görev V): taşlaşma, görünmezlik, baygınlık, yerde, bitkinlik, çağrılmış.

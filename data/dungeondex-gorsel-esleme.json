@@ -260,7 +260,7 @@
     "meld-into-stone": {"kaynak":"yedek","ref":"yedek:okul-transmutation","durum":"yedek","ad":"Meld into Stone","not":"döküm görsel üretmiyor"},
     "mending": {"kaynak":"yedek","ref":"yedek:okul-transmutation","durum":"yedek","ad":"Mending","not":"döküm görsel üretmiyor"},
     "message": {"kaynak":"yedek","ref":"yedek:okul-transmutation","durum":"yedek","ad":"Message","not":"döküm görsel üretmiyor"},
-    "meteor-swarm": {"kaynak":"efekt","ref":"efekt/efekt-gokten-meteor.webp","durum":"var","ad":"Meteor Swarm","not":"gokten-meteor","efekt":"gokten-meteor"},
+    "meteor-swarm": {"kaynak":"efekt","ref":"efekt/efekt-gokten-meteor.webp","durum":"var","ad":"Meteor Swarm","not":"alan-fireball, gokten-meteor","efekt":"gokten-meteor"},
     "mind-blank": {"kaynak":"efekt","ref":"efekt/efekt-mind-blank.webp","durum":"var","ad":"Mind Blank","not":"mind-blank","efekt":"mind-blank"},
     "mind-spike": {"kaynak":"efekt","ref":"sprites/efekt-alan-psisik.webp","durum":"var","ad":"Mind Spike","not":"alan-psisik","efekt":"alan-psisik"},
     "minor-illusion": {"kaynak":"yedek","ref":"yedek:okul-illusion","durum":"yedek","ad":"Minor Illusion","not":"döküm görsel üretmiyor"},
@@ -1826,7 +1826,23 @@
     "malek-altin": {"kaynak":"jeton","ref":"boss/malek-altin.webp","durum":"var","ad":"Altın Malek"},
     "malek-ak": {"kaynak":"jeton","ref":"boss/malek-ak.webp","durum":"var","ad":"Ak Malek"},
     "malek-mor": {"kaynak":"jeton","ref":"boss/malek-mor.webp","durum":"var","ad":"Mor Malek"},
-    "malek-kara": {"kaynak":"jeton","ref":"boss/malek-kara.webp","durum":"var","ad":"Kara Malek"}
+    "malek-kara": {"kaynak":"jeton","ref":"boss/malek-kara.webp","durum":"var","ad":"Kara Malek"},
+    "hodbin": {"kaynak":"jeton","ref":"boss/iblis-hodbin.webp","durum":"var","ad":"Hodbin"},
+    "haris": {"kaynak":"jeton","ref":"boss/iblis-haris.webp","durum":"var","ad":"Haris"},
+    "hasid": {"kaynak":"jeton","ref":"boss/iblis-hasid.webp","durum":"var","ad":"Hasid"},
+    "gazab": {"kaynak":"jeton","ref":"boss/iblis-gazab.webp","durum":"var","ad":"Gazab"},
+    "atalet": {"kaynak":"jeton","ref":"boss/iblis-atalet.webp","durum":"var","ad":"Atalet"},
+    "semiz": {"kaynak":"jeton","ref":"boss/iblis-semiz.webp","durum":"var","ad":"Semiz"},
+    "fettan": {"kaynak":"jeton","ref":"boss/iblis-fettan.webp","durum":"var","ad":"Fettan"},
+    "cebin": {"kaynak":"jeton","ref":"boss/iblis-cebin.webp","durum":"var","ad":"Cebin"},
+    "yavuz": {"kaynak":"jeton","ref":"boss/melek-cesaret.webp","durum":"var","ad":"Yavuz"},
+    "yalin": {"kaynak":"jeton","ref":"boss/melek-tevazu.webp","durum":"var","ad":"Yalın"},
+    "armagan": {"kaynak":"jeton","ref":"boss/melek-comertlik.webp","durum":"var","ad":"Armağan"},
+    "candan": {"kaynak":"jeton","ref":"boss/melek-sevgi.webp","durum":"var","ad":"Candan"},
+    "rafet": {"kaynak":"jeton","ref":"boss/melek-merhamet.webp","durum":"var","ad":"Rafet"},
+    "mahir": {"kaynak":"jeton","ref":"boss/melek-gayret.webp","durum":"var","ad":"Mahir"},
+    "mutedil": {"kaynak":"jeton","ref":"boss/melek-itidal.webp","durum":"var","ad":"Mutedil"},
+    "duru": {"kaynak":"jeton","ref":"boss/melek-iffet.webp","durum":"var","ad":"Duru"}
   },
   "tur": {
     "celestial": {"kaynak":"jeton","ref":"characters/celestial-male-fighter.webp","durum":"var","ad":"Celestial","not":"24 sınıf-genel jeton (celestial-<male|female>-<sınıf>)","gorunum":{"raceId":"celestial","classId":"fighter","gender":"erkek"}},
@@ -2289,12 +2305,6 @@
   },
   "bagsiz": {
     "sunak-aslan": {"kaynak":"jeton","ref":"boss/sunak-aslan.webp","durum":"var","ad":"sunak-aslan","not":"bağlanmamış (sunak)"},
-    "sunak-kuzgun": {"kaynak":"jeton","ref":"boss/sunak-kuzgun.webp","durum":"var","ad":"sunak-kuzgun","not":"bağlanmamış (sunak)"},
-    "sunak-siren": {"kaynak":"jeton","ref":"boss/sunak-siren.webp","durum":"var","ad":"sunak-siren","not":"bağlanmamış (sunak)"},
-    "sunak-yilan": {"kaynak":"jeton","ref":"boss/sunak-yilan.webp","durum":"var","ad":"sunak-yilan","not":"bağlanmamış (sunak)"},
-    "sunak-domuz": {"kaynak":"jeton","ref":"boss/sunak-domuz.webp","durum":"var","ad":"sunak-domuz","not":"bağlanmamış (sunak)"},
-    "sunak-minotor": {"kaynak":"jeton","ref":"boss/sunak-minotor.webp","durum":"var","ad":"sunak-minotor","not":"bağlanmamış (sunak)"},
-    "sunak-panda": {"kaynak":"jeton","ref":"boss/sunak-panda.webp","durum":"var","ad":"sunak-panda","not":"bağlanmamış (sunak)"},
     "alphadrake-b": {"kaynak":"jeton","ref":"boss/alphadrake-b.webp","durum":"var","ad":"alphadrake-b","not":"bağlanmamış (kadim ejderha)"},
     "alphawyrm-b": {"kaynak":"jeton","ref":"boss/alphawyrm-b.webp","durum":"var","ad":"alphawyrm-b","not":"bağlanmamış (kadim ejderha)"},
     "sigmadrake-b": {"kaynak":"jeton","ref":"boss/sigmadrake-b.webp","durum":"var","ad":"sigmadrake-b","not":"bağlanmamış (kadim ejderha)"},
@@ -2302,8 +2312,7 @@
     "kasgarli-mamut": {"kaynak":"jeton","ref":"boss/kasgarli-mamut.webp","durum":"var","ad":"kasgarli-mamut","not":"bağlanmamış (NPC)"},
     "kasgarli-mamut-arena": {"kaynak":"jeton","ref":"boss/kasgarli-mamut-arena.webp","durum":"var","ad":"kasgarli-mamut-arena","not":"bağlanmamış (NPC)"},
     "dragonborn-ara-form-erkek": {"kaynak":"jeton","ref":"boss/dragonborn-ara-form-erkek.webp","durum":"var","ad":"dragonborn-ara-form-erkek","not":"bağlanmamış (Dragonborn ara form)"},
-    "dragonborn-ara-form-kadin": {"kaynak":"jeton","ref":"boss/dragonborn-ara-form-kadin.webp","durum":"var","ad":"dragonborn-ara-form-kadin","not":"bağlanmamış (Dragonborn ara form)"},
-    "sunak-armadillo": {"kaynak":"jeton","ref":"boss/sunak-armadillo.webp","durum":"var","ad":"sunak-armadillo","not":"bağlanmamış (sunak)"}
+    "dragonborn-ara-form-kadin": {"kaynak":"jeton","ref":"boss/dragonborn-ara-form-kadin.webp","durum":"var","ad":"dragonborn-ara-form-kadin","not":"bağlanmamış (Dragonborn ara form)"}
   }
  }
 }

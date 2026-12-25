@@ -688,6 +688,11 @@ export const TR_EXTRA = {
       noEstimate: 'Hasar ifadesi geçerli olunca CR hesaplanır.', add: 'Listeye ekle', defaultAttack: 'Saldırı',
       nameCount: (n: number, max: number) => `Ad: ${n}/${max} karakter` },
     sheetFoes: {
+      groups: { ana: 'Ana bosslar', malek: 'Malek', iblis: 'İblisler', melek: 'Melekler' } as Record<string, string>,
+      warn: { yenilmez: 'neredeyse yenilmez' } as Record<string, string>,
+      lineCr: (label: string, cr: string) => `${label} · CR ${cr}`,
+      lineLv: (label: string, n: number) => `${label} · ${n}. seviye`,
+      roster: 'Kadrosuyla ekle', rosterOf: (n: string, list: string) => `${n} kadrosuyla ekle: ${list}`, alone: 'tek başına savaşır',
       title: (n: number) => `Karakter düşmanlar (${n})`,
       hint: 'Kayıtlı karakterler düşman olarak: yapay zekâ ya da Game Master oynatır, tam can ve kaynakla başlar; savaş sonu karakterin kaydına yazılmaz.',
       ownMap: (n: string) => `Bu bossun kendi haritası var: ${n}.`, ownMapGo: 'Bu haritaya geç',
@@ -2003,7 +2008,7 @@ export const TR_EXTRA = {
       burst: (ft: number, die: string, tur: string) => ` İndiği yerin ${ft} ft çevresindeki her düşman ${die} ${hasarSoz(tur)} alır.`, toward: ' Yalnız en az iki düşmanın yanına inebiliyorsa kullanır.',
     },
     /** Görev BOSS-ADLARI-DEX: Dungeondex'teki kâğıt bosslar (data/dungeondex-bosslar.json). */
-    boss: { tag: 'Ana boss', loading: 'Değerler yükleniyor…', cls: 'Sınıf', species: 'Tür', lr: 'Legendary Resistance', lrN: (n: number) => `günde ${n}`, items: 'Eşyalar',
+    boss: { tag: 'Ana boss', groupTag: { iblis: 'İblis', melek: 'Melek' } as Record<string, string>, level: (n: number) => `${n}. seviye`, summaryLv: (size: string, type: string, n: number, ac: number, hp: number) => `${size} ${type}; ${n}. seviye, AC ${ac}, ${hp} HP.`, loading: 'Değerler yükleniyor…', cls: 'Sınıf', species: 'Tür', lr: 'Legendary Resistance', lrN: (n: number) => `günde ${n}`, items: 'Eşyalar',
       attacks: 'Saldırılar', spells: (n: number) => `${n} büyü`, tempHp: (d: string) => `Geçici can: ${d}.`,
       // METIN-DUZELT PR B: Malek'in çekirdek güçleri ve çağırması (değerler boss profilinden ve güç kaydından).
       ek: { cagir: 'Çağırma', suzul: 'Süzülme', suret: 'Mirror Image', tepki: 'Art arda tepkiler', kabuk: 'Geri Tepen Kabuk',
