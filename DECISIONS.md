@@ -11,6 +11,12 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Ölçümün gösterdiği ek yerler:** ortam nedenleri, büyü notları, imza alt sınıf eylem adları ve oda/Akın kurulum uyarıları da çevrildi. Serüven'in ret metinleri (yaklaşık 110; menüde gizli) Türkçe kaldı.
 - **Adlar:** kahraman adı ve kâğıt boss adı çevrilmez.
 
+## KADIN-JETON ve ALT-SINIF-METIN-DENETIM (2026-12-25; yalnız görünüm ve rapor, kural ve kayıt sürümü aynı)
+
+- **Kadın jetonu (kullanıcı):** kadın karakterin savaş jetonu boyca ve ence ×0,9; ayak çizgisi yerinde, kanat, hale ve gölge birlikte küçülür. Büyüme ve Korku Kılığı çarpanı bunun üstüne biner. Sayı `data/token-sizes.json` `kadin`.
+- **Aynı kalanlar:** can çubuğu, rozetler, dokunma alanı, telefondaki en küçük jeton sınırı, bütün kurallar. Canavar, boss, sivil, hayvan biçimi ve karakter ekranları değişmedi; cinsiyetsiz eski kayıt erkek ölçüsünde.
+- **Nereden okunur:** cinsiyet jetonun dosya adından (savaş durumuna alan eklenmedi, yarım kalmış savaşlar da yeni ölçüyle açılır).
+- **Metin denetimi:** 108 paket alt sınıfının 405 "çalışır" özelliğinden 193'ünde metindeki en az bir etki yok; 83'ü yalnız veriyle tamamlanır. Liste `harita/belgeler/ALT-SINIF-METIN-DENETIM.md`. Hiçbir özellik değiştirilmedi, düzeltme kullanıcı kararı bekliyor.
 ## BOYUT-GERCEK-2: büyüme kademe kademe, Gulyabani'nin boyu gerçek (2026-12-25; kural sürümü 190, kayıt sürümü aynı)
 
 - **Kademe (kullanıcı):** büyüme hedef boyut değil, yaratığın asıl boyundan kademe. +1: Potion of Growth, Dev Duruşu, Ulu'sal Paranoya, Titan Hâli, Monolit Sureti. +2: Ulu'sal Kudret, Başpehlivan. −1: Potion of Diminution.
