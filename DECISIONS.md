@@ -2,6 +2,25 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## ALT-SINIF-VERI-1 PR 2: Monk, Paladin, Ranger, Rogue (2026-12-25; kural sürümü 196, kayıt sürümü aynı)
+
+- **Kapsam:** PR 1'in kuralları (yalnız "Evet" satırları, ölçü Türkçe kart metni, sayı uydurulmaz, motor ve yapay zekâ kodu aynı). Katman `s196`, yeni ilkel `surumMin: 196`; 195 ve altı aynen. Sadakat Töresi büyüleri karakter kaydından, sürümden bağımsız.
+- **Yapılan 15 satır:** Büyülü Çelik, Bilenmiş Ağız, Yüce Ejderha, Yakıcı Alev, Işık Zırhı, Sadakat Töresi Büyüleri, Yüce Muhafız, Boyut Muhafızı, Dehşet Vuruşu, Yenilmez Azap, Demir Hükümdar, Sulh Habercisi, Büyülü Sürü, Yadigar Nefesi, Gizli Akıncı.
+- **Kaldırılan geçici etkiler:** Işık Zırhı ve Yenilmez Azap'ın tepkiyle silah saldırısı; Yakıcı Alev'in bitişik, Yadigar Nefesi'nin daire alanı.
+- **Yorumlar ⚠:**
+  - Işık Zırhı ve Yenilmez Azap yalnız 5 ft içinden vurana işler (ilkelin tetiği böyle; Kasırga Bozgunu gibi).
+  - Bilenmiş Ağız: bonus eylem +1 açar (1 Ki); +2 ve +3 için "+1 daha" düğmesi eylemsiz, her biri 1 Ki.
+  - Yakıcı Alev bonus eylem (metin "vuruş sonrası" diyor; eylem olsaydı vuruşla aynı turda yapılamazdı).
+  - Yüce Muhafız dostları savaş başındaki yerlerine göre seçer, sonra uzaklaşan da avantajlı kalır.
+  - Boyut Muhafızı'nda "yabancı yaratık": Aberration, Celestial, Elemental, Fey, Fiend.
+  - Dehşet Vuruşu'nun +10'u sonraki ilk saldırıya; kullanılmazsa sonraki turunun sonunda biter (hak boşa gitmesin).
+  - Demir Hükümdar'ın ek saldırısı kendiliğinden, turda bir, silahla hasar verdiğin hedefe. Kart "tüm hasarlara direnç" dediği için Psychic de eklendi.
+  - Büyülü Sürü'de itme eskisi gibi kendiliğinden; kayma onun yerine değil, yanında.
+- **Bekleyen 20 satır:** 15'inde metinde gereken sayı yok, 5'i ("Fıçı Dansı", "Korku Aurası", "Merhamet Elçisi", "Peri Cazibesi", "Efsunlu Baskın") var olan ilkelle tam karşılanmıyor. Nedenler denetim belgesinde.
+- **İngilizce:** 34 kartın İngilizce açıklaması Türkçeydi, çevrildi; özellik adları aynı.
+- **Regresyon:** dokunulan alt sınıf yokken 196 = 195 (dört senaryo, 5 ft ve 3 ft). Denge ölçülmedi. Belirgin güçlenen: Fetih Töresi (20), Keskinlik Disiplini, Işık Disiplini 17, Muhafız Töresi 20.
+- **Doğrulama:** typecheck, ilgili testler, build (ana parça 496,58 / 500 kB). check:harita ve check:ses atlandı (ilgisiz).
+
 ## ALT-SINIF-VERI-1 PR 1: kartında yazan eksik alt sınıf etkileri (2026-12-25; kural sürümü 195, kayıt sürümü aynı)
 
 - **Kapsam (kullanıcı):** `ALT-SINIF-METIN-DENETIM.md`'nin yalnız "Evet" satırları; Barbarian, Bard, Cleric, Druid, Fighter. Ölçü Türkçe kart metni; kartta olmayan sayı uydurulmaz. Yeni ilkel, motor ve yapay zekâ kodu yok.
