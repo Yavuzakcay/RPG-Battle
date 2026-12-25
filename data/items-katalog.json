@@ -15764,9 +15764,9 @@
     "ozellikler": [
      {
       "ad": "Kalkan",
-      "metin": "+2 AC sağlar.",
+      "metin": "Kalkanın kendi +2'sine ek olarak +2 AC sağlar (toplam +4).",
       "durum": "calisir",
-      "not": "Shield taşınmalı; kalkanın kendi +2'si + sihirli +2 (K8)"
+      "not": "Shield taşınmalı."
      },
      {
       "ad": "Kalkan ek etkisi",
@@ -15857,9 +15857,9 @@
     "ozellikler": [
      {
       "ad": "Kalkan",
-      "metin": "+2 AC sağlar.",
+      "metin": "Kalkanın kendi +2'sine ek olarak +2 AC sağlar (toplam +4).",
       "durum": "calisir",
-      "not": "Shield taşınmalı; kalkanın kendi +2'si + sihirli +2 (K8)"
+      "not": "Shield taşınmalı."
      },
      {
       "ad": "Kalkan ek etkisi",
@@ -15951,9 +15951,9 @@
     "ozellikler": [
      {
       "ad": "Kalkan",
-      "metin": "+2 AC sağlar.",
+      "metin": "Kalkanın kendi +2'sine ek olarak +2 AC sağlar (toplam +4).",
       "durum": "calisir",
-      "not": "Shield taşınmalı; kalkanın kendi +2'si + sihirli +2 (K8)"
+      "not": "Shield taşınmalı."
      },
      {
       "ad": "Kalkan ek etkisi",
@@ -15994,7 +15994,7 @@
     "ozellikler": [
      {
       "ad": "Kalkan",
-      "metin": "+2 AC sağlar ve ateş hasarına direnç verir.",
+      "metin": "Kalkanın kendi +2'sine ek olarak +2 AC sağlar (toplam +4) ve ateş hasarına direnç verir.",
       "durum": "calisir"
      },
      {
@@ -16081,7 +16081,7 @@
     "ozellikler": [
      {
       "ad": "Kalkan",
-      "metin": "+2 AC sağlar ve Perception kontrollerinde avantaj verir.",
+      "metin": "Kalkanın kendi +2'sine ek olarak +2 AC sağlar (toplam +4) ve Perception kontrollerinde avantaj verir.",
       "durum": "kismi",
       "not": "+2 AC çalışır; Perception avantajı yok (beceri düzeyinde avantaj kancası)"
      },
@@ -16179,7 +16179,7 @@
     "ozellikler": [
      {
       "ad": "Kalkan",
-      "metin": "+2 AC sağlar ve tüm kurtarma zarlarına +1 bonus verir.",
+      "metin": "Kalkanın kendi +2'sine ek olarak +2 AC sağlar (toplam +4) ve tüm kurtarma zarlarına +1 bonus verir.",
       "durum": "calisir"
      },
      {
@@ -16252,7 +16252,7 @@
     "ozellikler": [
      {
       "ad": "Kalkan",
-      "metin": "Kalkan yuvasında +2 AC sağlar ve aynı zamanda tek elli savaş silahı olarak kullanılır (1d8 + 2 delici hasarı, STR veya DEX seçilebilir).",
+      "metin": "Kalkan yuvasında kalkanın kendi +2'sine ek olarak +2 AC sağlar (toplam +4) ve aynı zamanda tek elli savaş silahı olarak kullanılır (1d8 + 2 delici hasarı, STR veya DEX seçilebilir).",
       "durum": "kismi",
       "not": "kalkan +2 AC çalışır (K8); kalkanla silah saldırısı (1d8 + 2 delici, STR/DEX, Vex) kancası yok, en yakın SRD silahı Rapier"
      },
@@ -16394,7 +16394,7 @@
     "ozellikler": [
      {
       "ad": "Kalkan",
-      "metin": "+2 AC sağlar ve ateş hasarına direnç verir.",
+      "metin": "Kalkanın kendi +2'sine ek olarak +2 AC sağlar (toplam +4) ve ateş hasarına direnç verir.",
       "durum": "calisir"
      },
      {
@@ -16520,7 +16520,7 @@
     "ozellikler": [
      {
       "ad": "Kalkan",
-      "metin": "+2 AC sağlar ve ateş hasarına direnç verir.",
+      "metin": "Kalkanın kendi +2'sine ek olarak +2 AC sağlar (toplam +4) ve ateş hasarına direnç verir.",
       "durum": "calisir"
      },
      {
@@ -16701,7 +16701,7 @@
     "ozellikler": [
      {
       "ad": "Kalkan",
-      "metin": "+2 AC sağlar ve zorla itilme etkilerine karşı STR kurtarma zarlarında avantaj verir.",
+      "metin": "Kalkanın kendi +2'sine ek olarak +2 AC sağlar (toplam +4) ve zorla itilme etkilerine karşı STR kurtarma zarlarında avantaj verir.",
       "durum": "kismi",
       "not": "+2 AC çalışır; zorla itilmeye karşı STR kurtarma avantajı yok"
      },

@@ -98,7 +98,7 @@ METIN-DUZELT PR A bu tablodaki bilgileri kartlara yazdı (TR ve EN).
 
 ## 2. Katalog eşyaları
 
-**Durum: 33 satırın 31'i kapandı** (Görev METIN-DUZELT PR B, 2026-12-25, kural sürümü 201); ikisi ve ters yöndeki kalkanlar bölümün sonunda. Aşağıdaki metin denetim günündeki hâli anlatır; her satırın sonucu son sütunda.
+**Durum: 33 satırın 31'i kapandı** (Görev METIN-DUZELT PR B, 2026-12-25, kural sürümü 201); kalan ikisi bölümün sonunda. Aşağıdaki metin denetim günündeki hâli anlatır; her satırın sonucu son sütunda.
 
 `data/items-katalog.json`: 471 eşya, 1127 güç; **935**'i `calisir` ve bu grupta bakılan onlar (190 `kismi`, 2 `hikaye` atlandı). Her eşya gerçek motorda bir karaktere takıldı; taban değerleri (AC, can, kurtulma, büyü DC'si) takılı ve takısız karşılaştırıldı, düğmesi olan her güç kullanıldı, tetikli güçler tetiklendi. 84 sınıf silahı (12 aile, 7 evre), 8 mühür taşı üç yuvada, element taşları, bombalar, oklar, yağlar ve iksirler dahil.
 
@@ -166,7 +166,7 @@ Yalnız sayısı farklı: 31 güç (21'inde kartta yazmayan "turda bir" sınır�
 
 | Eşya | Güç | Oyunda olup kartta yazmayan | Fark | Sonuç (PR B) |
 |---|---|---|---|---|
-| 10 kalkan: `deflector-knight-shield`, `dreadwall-shield`, `sunward-shield`, `cinderback-shield`, `shadecloak-greatshield`, `briarvine-shield`, `piercing-knight-shield`, `one-eyed-mortar-shield`, `flamevisage-greatshield`, `barbed-monolith-shield` | Kalkan | Kart "+2 AC" diyor; düz kalkanın +2'sinin üstüne bir +2 daha geliyor, toplam +4. Kartında "toplam +3" yazan iki efsanevi kalkan bile bunlardan zayıf | çok | **Değişmedi**, sana soruldu (bölümün sonunda) |
+| 10 kalkan: `deflector-knight-shield`, `dreadwall-shield`, `sunward-shield`, `cinderback-shield`, `shadecloak-greatshield`, `briarvine-shield`, `piercing-knight-shield`, `one-eyed-mortar-shield`, `flamevisage-greatshield`, `barbed-monolith-shield` | Kalkan | Kart "+2 AC" diyor; düz kalkanın +2'sinin üstüne bir +2 daha geliyor, toplam +4. Kartında "toplam +3" yazan iki efsanevi kalkan bile bunlardan zayıf | çok | Kartta: "kalkanın kendi +2'sine ek olarak +2 AC sağlar (toplam +4)". Değer aynı: 2026-11-26 kararı |
 | Gök Sıçrayışı Çizmeleri (`skyvault-boots`) | Sarsılmaz Adım | Yükü hiç düşmüyor: her turda bir, sınırsız +4 kurtulma. Motor hatası, tepkiyle yeniden atılan her zarda aynı (`src/battle/reduce.ts` `consumeSingles`) | çok | 201: yükü düşer |
 | Kutsanmış Şifa Yüzüğü (`whispering-promise-ring`) | Şifa Kutsaması | "Bless ile üst üste birikmez" yazıyor, birikiyor: iki 1d4 birden | çok | 201: Bless ile birikmez |
 | Lanet Yağı (`oil-of-hexing`) | Nasıl kullanılır | "Bane ile birikmez" yazıyor, birikiyor | az | 201: Bane ile birikmez |
@@ -186,7 +186,6 @@ Yalnız sayısı farklı: 31 güç (21'inde kartta yazmayan "turda bir" sınır�
 
 - **Yankı Adımı Çizmeleri, Sarsan Yankı:** verdiğin durumu sayan yer `src/battle/paket/` içinde ve o klasör bu görevde kapalıydı.
 - **27 eşyanın sınıf koşulu:** şimdi zorunlu kılınırsa bu eşyaları takmış karakterler parti seçiminde geçersiz kalır (SRD'nin 21 eşyasında da denetlenmiyor); kullanıcı kararı.
-- **10 kalkanın +4 AC'si:** kartı mı yoksa değeri mi değiştirmek gerektiği kullanıcı kararı.
 
 ## 3. Bizim yaratıklar
 
