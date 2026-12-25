@@ -42,7 +42,7 @@ export function useTinted(src: string | null, tint: TintSpec | undefined): strin
 
 const BASE = import.meta.env.BASE_URL;
 /** Kuyruk 18 H10: özel canavarın yerel görseli data URL (taban yolu eklenmez). */
-const assetSrc = (s: string) => (s.startsWith('data:') ? s : `${BASE}${s}`);
+export const assetSrc = (s: string) => (s.startsWith('data:') ? s : `${BASE}${s}`);
 /**
  * GORSEL-DUZELTME: çizilen jeton boyanamadıysa (maske yok) soyun yedek CSS filtresi; karar `tint.ts` `fallbackFilterFor`, değer
  * `lineageLook.ts` `tintFallbackFilter` (veriden). Boya sonucu gelince (`useTinted` yeniden çizer) okunur.
@@ -85,10 +85,10 @@ export function useImageChain(srcs: string[]): string | null {
 
 const chainOf = (a: AvatarData, asleep = false) => [...(asleep && a.asleepSrc ? [a.asleepSrc] : []), a.src, ...(a.fallbacks ?? [])];
 
-/** Küçük rozetlerde karakter jetonunun 96 px kopyası (`public/characters/kucuk/`, `npm run karakter-kucuk`). */
+/** Küçük rozetlerde karakter jetonunun 96 px kopyası (`public/characters/kucuk/`, `npm run karakter-kucuk`; bineğinki `public/binek/kucuk/`). */
 export function thumbOf(src: string): string | null {
-  const m = /^characters\/([^/]+\.webp)$/.exec(src);
-  return m ? `characters/kucuk/${m[1]}` : null;
+  const m = /^(characters|binek)\/([^/]+\.webp)$/.exec(src);
+  return m ? `${m[1]}/kucuk/${m[2]}` : null;
 }
 
 /** Rozetin yedek zinciri: küçükse önce küçük kopya, sonra asıl görsel ve eski yollar. */

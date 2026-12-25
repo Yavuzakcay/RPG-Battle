@@ -5,6 +5,8 @@
     { "yol": "maps", "durum": "kapali", "not": "Harita görselleri zaten yaklaşık %80 kalitede: q82'de %0,8, q75'te %13 kazanç (SSIM p5 0,981). Haritalar onaysız yeniden yazılmaz." },
     { "yol": "characters/kucuk", "durum": "kapali", "not": "96 px rozet kopyaları dokunulmadan kalır: q85'te yalnız −0,6 MB (2896 dosyanın 111'i küçülüyor; jeton kazancı 28,2 MB'ın %2'si), kullanıcının 3 MB eşiğinin altında (APK-BOYUT)." },
     { "yol": "characters", "durum": "acik", "webp": { "quality": 85, "effort": 5 }, "kayipsiz": "donustur", "not": "Karakter jetonları; 462 kayıpsız (VP8L) jeton asıl kazanç. Alfa kayıpsız kalır (rozet/jeton alfa zarfı ölçümleri)." },
+    { "yol": "binek/kucuk", "durum": "kapali", "not": "Görev BINEK-GORSEL: 96 px rozet kopyaları (karakterinkiyle aynı kural)." },
+    { "yol": "binek", "durum": "acik", "webp": { "quality": 85, "effort": 5 }, "kayipsiz": "donustur", "not": "Görev BINEK-GORSEL: çağrılan binek jetonları; alfa kayıpsız." },
     { "yol": "monsters", "durum": "acik", "webp": { "quality": 85, "effort": 5 }, "kayipsiz": "donustur", "not": "Canavar jetonları; alfa kayıpsız." },
     { "yol": "boss", "durum": "acik", "webp": { "quality": 85, "effort": 5 }, "kayipsiz": "donustur", "not": "Boss jetonları (data/jeton-figur.json alfa sınırı); alfa kayıpsız." },
     { "yol": "esya", "durum": "acik", "webp": { "quality": 82, "alphaQuality": 80, "effort": 5 }, "kayipsiz": "koru", "not": "Eşya, gövde, yadigâr, çalgı ikonları (256 ve 96 px)." },
