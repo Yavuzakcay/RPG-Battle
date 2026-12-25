@@ -1,7 +1,7 @@
 /**
- * Kural sürümü 193 (YZ-KARANLIK) regresyonu, 1 tohum, 12 tur, 5 ft (v1) ve 3 ft (v2) ızgara. Aynı zarlarla 192 ve 193: karanlığı
+ * Kural sürümü 194 (YZ-KARANLIK) regresyonu, 1 tohum, 12 tur, 5 ft (v1) ve 3 ft (v2) ızgara. Aynı zarlarla 193 ve 194: karanlığı
  * olmayan haritada (Çöl, Kale, Orman) olay günlüğü birebir aynı; Mağara'da ilk farkı yapan yaratık o an hiç düşman görmüyordur
- * (ya da göremeyeceği sipere geçmeyen okçudur). Hepsi: `$env:YZKARANLIK193_TAM=1` (yoksa 3 ft'te yalnız Mağara).
+ * (ya da göremeyeceği sipere geçmeyen okçudur). Hepsi: `$env:YZKARANLIK194_TAM=1` (yoksa 3 ft'te yalnız Mağara).
  */
 import { afterEach, describe, expect, it } from 'vitest';
 import { recordBattle } from './mc3EskiYeni';
@@ -15,14 +15,14 @@ import { setVarsayilanIzgara } from '../map/maps';
 import type { BattleEvent } from '../battle/types';
 
 declare const process: { env: Record<string, string | undefined> };
-const TAM = process.env.YZKARANLIK193_TAM === '1';
+const TAM = process.env.YZKARANLIK194_TAM === '1';
 afterEach(() => { setDefaultRuleVersion(CURRENT_RULES); setVarsayilanIzgara(1); });
 
 const gunluk = (id: string, surum: number): BattleEvent[] => { setDefaultRuleVersion(surum); return recordBattle(id, 1, 12).events; };
 const duz = (l: BattleEvent[]): string[] => l.map((e) => (e.type === 'battle_started' ? e.type : JSON.stringify(e)));
 
 describe('YZ-KARANLIK: düşman gören yaratığın kararı aynı', () => {
-  it('güncel sürüm en az 193', () => expect(CURRENT_RULES).toBeGreaterThanOrEqual(YZ_KARANLIK_VERSION));
+  it('güncel sürüm en az 194', () => expect(CURRENT_RULES).toBeGreaterThanOrEqual(YZ_KARANLIK_VERSION));
   for (const izgara of [1, 2] as const) for (const id of ['col', 'kale', 'orman', 'magara']) {
     if (!TAM && izgara === 2 && id !== 'magara') continue;
     it(`${izgara === 1 ? '5 ft' : '3 ft'} ${id}`, () => {

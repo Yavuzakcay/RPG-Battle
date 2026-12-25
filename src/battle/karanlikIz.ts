@@ -1,6 +1,6 @@
 /**
- * Görev YZ-KARANLIK (193+): bir tarafın karanlıktaki karşı taraf hakkında bildiği. Reducer tur sonunda yazar, olay yok, kayıt sürümü
- * aynı; yalnız yapay zekâ okur (`ai/karanlik193.ts`).
+ * Görev YZ-KARANLIK (194+): bir tarafın karanlıktaki karşı taraf hakkında bildiği. Reducer tur sonunda yazar, olay yok, kayıt sürümü
+ * aynı; yalnız yapay zekâ okur (`ai/karanlik194.ts`).
  * - `son`: karşı tarafın en son görüldüğü altıgenler (turunu bitirenin o an gördükleri).
  * - `bakilan`: ondan sonra kimseyi görmeden biten turların yolu (`turYolu`, görüş menzili aralıklarla) ve oradaki görüş menzili
  *   (altıgen); aynı yere yeniden gidilmesin.

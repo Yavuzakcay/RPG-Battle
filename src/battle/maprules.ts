@@ -859,7 +859,7 @@ function sightHexes(state: BattleState, observer: Combatant, dark: MapRuleData, 
   return observer.traits?.includes('feral-senses') ? Math.max(range, hexesWithin(30, state)) : range;
 }
 
-/** Görev YZ-KARANLIK (193+): yaratığın karanlıkta görebildiği uzaklık (altıgen; özel duyuları dahil; karanlık yoksa sınırsız). */
+/** Görev YZ-KARANLIK (194+): yaratığın karanlıkta görebildiği uzaklık (altıgen; özel duyuları dahil; karanlık yoksa sınırsız). */
 export function darkSightHexes(state: BattleState, observer: Combatant): number {
   const dark = darkRule(state);
   return dark ? Math.max(sightHexes(state, observer, dark, false), hexesWithin(sightSenseFt(state, observer), state)) : Infinity;

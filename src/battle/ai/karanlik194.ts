@@ -1,5 +1,5 @@
 /**
- * Görev YZ-KARANLIK (kural sürümü 193+; yalnız karar, saf): karanlıkta hiç düşman görmeyen yaratık karşı tarafı arayarak yürür.
+ * Görev YZ-KARANLIK (kural sürümü 194+; yalnız karar, saf): karanlıkta hiç düşman görmeyen yaratık karşı tarafı arayarak yürür.
  * Sırayla ilk ulaşılabilen: bir dostunun o an gördüğü düşman, karşı tarafın en son görüldüğü yer, karşı başlangıç bölgesi, haritanın
  * bakılmamış en yakın yeri. Görülmeyenin gerçek yeri okunmaz (`karanlikIz.ts`). Görüş menzilinde kalan ve aydınlık altıgenler bakılmış
  * sayılır; adımı görüş menzili kadardır, her adımda yeniden bakar. Uyuyan ve habersiz düşman aranmaz; gizlenen `gizli191.ts`'indir. Eylem ve Dash harcanmaz.

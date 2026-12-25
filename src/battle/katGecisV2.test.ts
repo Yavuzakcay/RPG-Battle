@@ -58,7 +58,7 @@ describe('v2 kat geçişi', () => {
     expect([g.map?.id, g.map?.izgara, g.hexFeet]).toEqual(['derinlikler-magara-karakol', 2, 3]);
     yerlesik(g);
   });
-  it('YZ-KARANLIK (193): bakılan ve son görülen yerler bırakılan haritanındır, kat değişince silinir', () => {
+  it('YZ-KARANLIK (194): bakılan ve son görülen yerler bırakılan haritanındır, kat değişince silinir', () => {
     const iz = { party: { son: [{ col: 3, row: 3 }], bakilan: [{ col: 5, row: 5, r: 3 }] } };
     expect(gec({ ...kur('derinlikler-magara-karakol', 'derinlikler-lav-salonu'), karanlikIz: iz }).karanlikIz).toBeUndefined();
   });

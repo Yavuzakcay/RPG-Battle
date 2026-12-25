@@ -96,8 +96,8 @@ describe('haritada düşman yapay zekâsı', () => {
     expect(['move', 'dodge']).toContain(chooseEnemyCommand(hidden).type);
     expect(chooseEnemyCommand(baska)).toEqual(chooseEnemyCommand(hidden));
     const dark = field('dungeon', [{ ...wolf(), darkvision: 0 }, hero()], { W: o(12, 3), H: o(2, 3) }, board('.'), ['darkness']);
-    expect(chooseEnemyCommand({ ...dark, kuralSurumu: 192 }).type).toBe('end_turn');
-    // 193+ (YZ-KARANLIK): karanlıkta yerinde beklemez, arayarak yürür; karar gerçek yerine bağlı değildir.
+    expect(chooseEnemyCommand({ ...dark, kuralSurumu: 193 }).type).toBe('end_turn');
+    // 194+ (YZ-KARANLIK): karanlıkta yerinde beklemez, arayarak yürür; karar gerçek yerine bağlı değildir.
     const obur = { ...dark, combatants: { ...dark.combatants, H: { ...(dark.combatants.H as Combatant), pos: o(1, 6) } } };
     expect(chooseEnemyCommand(dark).type).toBe('move');
     expect(chooseEnemyCommand(obur)).toEqual(chooseEnemyCommand(dark));

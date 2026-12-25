@@ -28,7 +28,10 @@ const isObj = (v: unknown): v is Record<string, unknown> => typeof v === 'object
  */
 export function ilkel156(p: Ilkel, rules: number): Ilkel | null {
   if (typeof p.surumMin === 'number' && rules < p.surumMin) return null;
+  // Görev BOYUT-ALT-SINIF: `surumMax: N` olan ilkel N'nin üstündeki savaşta yok (yerini yeni ilkel aldı).
+  if (typeof p.surumMax === 'number' && rules > p.surumMax) return null;
   let q = p;
+  if (q.surumMax !== undefined) { const { surumMax: _x, ...rest } = q; q = rest as Ilkel; }
   if (q.surumMin !== undefined) { const { surumMin: _m, ...rest } = q; q = rest as Ilkel; }
   const layer = q.s156;
   if (layer === undefined) return q;
@@ -38,7 +41,7 @@ export function ilkel156(p: Ilkel, rules: number): Ilkel | null {
   return { ...rest, ...layer } as Ilkel;
 }
 
-const layered = (p: Ilkel): boolean => p.s155 !== undefined || p.s156 !== undefined || p.surumMin !== undefined;
+const layered = (p: Ilkel): boolean => p.s155 !== undefined || p.s156 !== undefined || p.surumMin !== undefined || p.surumMax !== undefined;
 
 /** Torbadaki bütün ilkellere sürüm katmanları (155, 156; düşen ilkeller çıkar). */
 export function bag155(bag: PaketBag, rules: number): PaketBag {

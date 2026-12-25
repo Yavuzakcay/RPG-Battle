@@ -134,6 +134,7 @@ const durumListesiHata = (v: unknown) => !Array.isArray(v) || v.length === 0 || 
   || v.some((x) => !isObj0(x) || !onlyKeys(x, ['durum', 'sure']) || !condOk(x.durum) || (x.sure !== undefined && !sureOk(x.sure)));
 const saveHata = (v: unknown) => !isObj0(v) || !(ABILITY_IDS as readonly string[]).includes(v.yetenek as string) || !onlyKeys(v, ['yetenek', 'dc', 'yari'])
   || !(v.dc === undefined || v.dc === 'buyu' || (Number.isInteger(v.dc) && (v.dc as number) >= 1 && (v.dc as number) <= 30)) || (v.yari !== undefined && typeof v.yari !== 'boolean');
+const bicimlerHata = (v: unknown) => !Array.isArray(v) || v.length === 0 || v.length > 12 || v.some((x) => typeof x !== 'string');
 const itmeHata = (v: unknown) => !isObj0(v) || !onlyKeys(v, ['yon', 'mesafeFt', 'merkezden']) || (v.merkezden !== undefined && typeof v.merkezden !== 'boolean') || !['it', 'cek'].includes(v.yon as string) || !intOk(v.mesafeFt);
 const uykuHata = (v: unknown) => !isObj0(v) || !onlyKeys(v, ['sure', 'turBasiZar', 'turBasiHasarTuru', 'uyandiranTurler'])
   || (v.sure !== undefined && !sureOk(v.sure)) || (v.turBasiZar !== undefined && !formulOk(v.turBasiZar)) || (v.turBasiHasarTuru !== undefined && !dmgOk(v.turBasiHasarTuru))
@@ -184,6 +185,8 @@ export const ORTAK_ALANLAR: Record<string, AlanSpec> = {
   /** PAKET-DUZELT-156 */
   s156: { tip: 'nesne', not: 'Sürüm katmanı: 156+ savaşta savaş başında ilkelin üstüne yazılan alanlar (aynı ilkelin alanları; `tur` ve iç içe katman yok); `"kapali": true` ilkeli 156+ savaştan çıkarır (yerine `surumMin` ilkeli gelir); 155 ve altında atılır (`paket/paket155.ts`).' },
   surumMin: N('156: ilkel yalnız bu kural sürümü ve üstündeki savaşta var (altında savaş başında çıkar; `s156.kapali` ilkelin yeni hâli).'),
+  /** BOYUT-ALT-SINIF */
+  surumMax: N('193: ilkel yalnız bu kural sürümü ve altındaki savaşta var (üstünde savaş başında çıkar; yerini `surumMin`li yeni ilkel alır).'),
   /** YAKINDA-SIFIR (136). */
   bagli: B('136: aynı özelliğin bu tetikteki kaynaklı ilkeli bu olayda çalıştıysa çalışır; kendisi kaynak harcamaz (bir yükle birden çok etki).'),
   tepkiyle: B('136 otomatik tetiklerde: tepki hakkı harcanır (yoksa çalışmaz; oyuncuya tepki sorusu). Aynı özelliğin `bagli` ilkelleri onunla çalışır.'),
@@ -292,7 +295,7 @@ export const ILKELLER: Record<string, IlkelSpec> = {
   iyilestirme: {
     not: 'İyileştirme (ve isteğe bağlı durum kaldırma).', tetikler: ['eylem', 'bonus', 'serbest', 'turBasi', 'oldurunce', 'isabet', ...OLAY_TETIKLERI],
     hedefler: ['dostVeyaKendi', 'kendi', 'dost', 'dostlar', 'olaydaki'],
-    alanlar: { miktar: F('İyileşen can.', { zorunlu: true }), durumKaldir: { tip: 'durumlar', not: 'Varsa bu durumlar da kalkar.' }, menzilFt: MENZIL, yaricapFt: YARICAP,
+    alanlar: { yuvaBasina: B('193 düğmede: bir büyü yuvası harcanır, `miktar` zarı yuva seviyesiyle çarpılır (`1d8` → 3. seviye yuvada `3d8`).'), miktar: F('İyileşen can.', { zorunlu: true }), durumKaldir: { tip: 'durumlar', not: 'Varsa bu durumlar da kalkar.' }, menzilFt: MENZIL, yaricapFt: YARICAP,
       /** YAKINDA-SIFIR Tur 4 (136) */ haricKendi: B('136 dostlar: sen hariç.'), yalnizYarali: B('136 dostlar: yalnız yaralı ve en az 1 canı olan.') },
     sistem: '`healed` / `condition_ended` olayları (en çok HP aşılmaz; ölüyü kaldırmaz).',
     ornek: { tur: 'iyilestirme', tetik: 'bonus', hedef: 'dostVeyaKendi', miktar: '2d4+$wis', menzilFt: 30, kaynak: { id: 'sifa', maliyet: 1 } },
@@ -352,7 +355,7 @@ export const ILKELLER: Record<string, IlkelSpec> = {
   },
   boyut: {
     not: 'Büyüme: L asıl boyuttan bir, H iki kademe (190+ gerçek boyut); ek hasar zarı, erişim.', tetikler: ['bonus', 'eylem', 'pasif'], hedefler: ['kendi', 'cagri'],
-    alanlar: { boyut: E(['L', 'H'], 'Büyüme: `L` bir kademe, `H` iki kademe (hedef boyut değil, asıl boyuttan; 189 ve altında yalnız etiket).'), sure: SURE,
+    alanlar: { boyut: E(['L', 'H', 'K'], 'Büyüme: `L` bir kademe, `H` iki kademe; 193: `K` bir kademe küçülme (`surumMin: 193` ile) (hedef boyut değil, asıl boyuttan; 189 ve altında yalnız etiket).'), sure: SURE,
       yaratik: { tip: 'yaratikRef', not: '190, `hedef: cagri`: büyüyen paket yaratığı (yoksa bu paketten çağrılan hepsi). 189 ve altında etki sahibinde.' }, ekHasar: F('Silah isabetinde ek zar (`"1d4"`).'),
       erisimFt: N('Yakın dövüş erişimine eklenen (ft; saldırı ve fırsat saldırısı).') },
     sistem: '190+: süren etki `size` + kademe `k109.sizeStep` (`boyut.ts` `boyutluEtki`): yer darsa sığan kademe, toplam en çok +2, aynı alt sınıfın kademeleri toplanmaz; yalnız büyüten düğme yer yoksa kullanılamaz. Pasif tetikte yalnız etiket. 189 ve altı: `size` etiketi. `hitDie`, `reachPlus` aynen.',
@@ -449,11 +452,20 @@ export const ILKELLER: Record<string, IlkelSpec> = {
     sistem: 'Sınıf kaynakları (`data/class-features.json` `resources` biçimi; `classResources`, `rechargeResources`, savaş sonu karaktere yazılır).',
     ornek: { tur: 'kaynak', id: 'cagri', sayi: '$pb', yenilenme: 'uzun' },
   },
+  vahsiSekil: {
+    not: '193: Wild Shape\'i değiştirir (Druid): en yüksek CR, geçici can, Beast dışı ek biçimler. Biçime giriş, çıkış ve kurallar Wild Shape\'in kendi yolundan.', tetikler: ['pasif'],
+    alanlar: { crBolen: N('En yüksek CR = Druid seviyesi / N (aşağı; Wild Shape\'in kendi sınırından düşük olamaz).'), gecicCanKat: N('Biçime girince geçici can = Druid seviyesi × N.'),
+      bicimler: OBJ('Beast olmasa da girilebilen biçimler (canavar kimlikleri; bilinen biçimlerden sayılmaz).', bicimlerHata), maliyet: N('Ek biçimin harcadığı Wild Shape kullanımı.', { varsayilan: 1 }) },
+    sistem: '`druid.ts` `sekilEki`: `wild_shape` komutu (`shapeLimits`, `wildShapeProblem`, `executeWildShape`), oluşturucunun biçim seçicisi.',
+    ornek: { tur: 'vahsiSekil', crBolen: 3, gecicCanKat: 2 },
+  },
   bicim: {
     not: 'Süreli biçim (dönüşüm): geçici can, AC, hız, direnç, ek hasar, uçuş, avantaj.', tetikler: ['bonus', 'eylem', /** 136 */ 'isabet', 'oldurunce', /** Tur 5 */ 'serbest', ...OLAY_TETIKLERI],
     alanlar: { id: { tip: 'kimlik', zorunlu: true, not: 'Biçim kimliği (`bicim:<id>` koşulu).' }, sure: SURE, gecicCan: F('Girişte geçici can.'), acBonusu: F('AC eklentisi.'),
       boyCarpani: { tip: 'sayi', not: '190: uzayan kılık: jetonun boyu ırk ölçeğinin bu katı; dikey boy 5 ft × ırk ölçeği × bu (en yakın 5 ft; göz yüksekliği, siper, görüş, uçanların geçişi; tavan alçaksa ona dek). Boyut sınıfı değişmez.' },
       enCarpani: { tip: 'sayi', not: '190: uzayan kılıkta jetonun eni (ırk ölçeğinin katı; yoksa 1).' },
+      /** BOYUT-ALT-SINIF */ boyut: E(['T', 'S', 'M', 'L', 'H'], '193: biçimin gerçek boyutu: asıl boydan büyükse kademe olarak eklenir (yer darsa sığdığı kadar), küçükse sabittir (başka büyüme işlemez).'),
+      hareketsiz: B('193: biçimdeyken hız 0.'), eylemsiz: B('193: biçimdeyken saldırı, büyü ve tepki yok.'), saldirilanDezavantaj: B('193: biçimdekine saldırılar dezavantajlı.'),
       hizFt: F('Hız eklentisi (ft).'), ucusFt: F('Uçuş hızı (ft).'), direncler: { tip: 'hasarTurleri', not: 'Direnç türleri.' },
       ekHasar: F('Silah isabetinde ek zar.'), hasarTuru: { tip: 'hasarTuru', not: 'ekHasar türü (yoksa silahın).' }, saldiriAvantaji: B('Saldırılar avantajlı.'),
       /** YAKINDA-SIFIR Tur 4 */ erisimFt: N('136: biçim süresince yakın dövüş erişimine eklenen ft (`reachPlus`; aynı kimlikli biçim öncekinin yerini alır).'),
@@ -585,7 +597,8 @@ export const ILKELLER: Record<string, IlkelSpec> = {
     not: 'Sahibin çağırdığı her yaratık (büyü ya da paket) geçici can, AC ve isabette ek zar kazanır.', tetikler: ['pasif'],
     alanlar: { gecicCan: F('Çağrılınca geçici can.'), acBonusu: F('AC eklentisi.'), ekHasar: F('İsabette ek zar (silah ve canavar saldırısı).'), buyuluVurus: B('Saldırıları büyülü.'),
       turBasiCan: F('P9: çağrılan her yaratık kendi tur başında bu kadar geçici can alır (yükseği kalır).'),
-      komutSaldiri: F('P11: komut verdiğin turda (`command_summons`) komutlu çağrı bu kadar ek saldırı yapar (eylemi harcanmışken); sürüm 42+.') },
+      komutSaldiri: F('P11: komut verdiğin turda (`command_summons`) komutlu çağrı bu kadar ek saldırı yapar (eylemi harcanmışken); sürüm 42+.'),
+      kaliciBuyume: N('193: bu paketten çağırdığın yaratık kalıcı bu kadar kademe büyür (süre ve hak yok; sığmadığı yerde kendi boyunda).') },
     sistem: 'Komut sonu: bu komutta çağrılan (`summoned` olayı) ve sahibi bu ilkeli taşıyan yaratığa süren etki (`ac`, `hitDie`, `pkMagic`) ve `temp_hp`.',
     ornek: { tur: 'cagirGuclendir', gecicCan: '$lvl', acBonusu: 2, ekHasar: '1d6' },
   },
@@ -1078,7 +1091,7 @@ export function ilkelErrors(list: unknown, path: string, ctx: { kaynaklar: Set<s
         alanlar(rest, `${at}.s156`, true);
         continue;
       }
-      if (katman && (k === 's156' || k === 'surumMin')) { out.push({ path: `${at}.${k}`, kod: 'ilkelAlan', alan: k }); continue; }
+      if (katman && (k === 's156' || k === 'surumMin' || k === 'surumMax')) { out.push({ path: `${at}.${k}`, kod: 'ilkelAlan', alan: k }); continue; }
       const a = k === 'tur' || k === 's155' ? undefined : spec.alanlar[k] ?? ORTAK_ALANLAR[k];
       if (!a || (k === 'hedef' && !spec.hedefler)) { out.push({ path: `${at}.${k}`, kod: 'ilkelAlan', alan: k }); continue; }
       if (k === 'tetik') { if (!spec.tetikler.includes(v as Tetik)) out.push({ path: `${at}.${k}`, kod: 'ilkelDeger', alan: k }); continue; }

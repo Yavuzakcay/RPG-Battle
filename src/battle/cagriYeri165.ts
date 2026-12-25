@@ -11,6 +11,7 @@ import { nearestSolid, solidGround } from './maprules';
 import { around165, govde165, mesafe165On } from './mesafe165';
 import { occupantAt } from './movement';
 import { moverBand, type Band } from './cells';
+import { esnekKapat } from './boyutSurum';
 import type { BattleState, Combatant } from './types';
 
 type Boy = Combatant['size'];
@@ -65,6 +66,7 @@ export function haritaCagriYeri(state: BattleState, merkez: { size?: Boy; pos: O
  * sığar. `c`nin yerine en yakın olan önce (eşitlikte hedefe yakın, satır, sütun). `kabul`: menzil gibi çapa denetimi.
  */
 export function yanindaYer169(state: BattleState, c: Combatant, hedef: { size: Boy; pos: Offset | null }, ok: (h: Offset) => boolean, kabul?: (capa: Offset) => boolean, enUzak = 1): Offset | null {
+  c = esnekKapat(c);
   if (!hedef.pos || !c.pos) return null;
   return cagriYerleri165(state, { size: hedef.size, pos: hedef.pos }, c.size, 1, enUzak, ok, c.pos, { haric: c.id, bant: moverBand(state, c), ...(kabul ? { kabul } : {}) })[0] ?? null;
 }
@@ -72,5 +74,6 @@ export function yanindaYer169(state: BattleState, c: Combatant, hedef: { size: B
 /** `c` bu çapada bütün gövdesiyle `ok` ve boş altıgenlere sığıyor mu (serbest varış taramaları; 169+ ince ızgara). */
 export function govdeSigar169(state: BattleState, c: Combatant, at: Offset, ok: (h: Offset) => boolean): boolean {
   const cols = state.map?.tiles[0]?.length ?? 0, rows = state.map?.tiles.length ?? 0;
+  c = esnekKapat(c);
   return sigar(state, c.size, at, (h) => h.col >= 0 && h.row >= 0 && h.col < cols && h.row < rows && ok(h), new Set(), c.id, moverBand(state, c));
 }

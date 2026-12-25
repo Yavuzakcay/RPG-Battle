@@ -179,7 +179,7 @@ import { yzDashOn } from './yzDashSurum';
 import { nefesSec } from './ai/nefesSec';
 import { sarjBekler } from './nefesKip';
 import { sheetFoe } from './create';
-import { izliGizli, karanlikAdimi } from './ai/karanlik193';
+import { izliGizli, karanlikAdimi } from './ai/karanlik194';
 import { aramaAdimi, bulduYaklas, gizlenAdimi, menzilOf, siperYeri, uzakci, type GizliAraclari } from './ai/gizli191';
 import { yz121On } from './yz121Surum';
 import { kenarMi, yeniOzel } from './yeniImzaCore';
@@ -3157,7 +3157,7 @@ function decide(state: BattleState, actor: Combatant, end: Command, yalnizBuyu =
   // Görev YZ-GIZLI (191+): menzilli düşman isabet şansı eşit yerlerden siperli olanına geçip saldırır.
   if (now && !poor) return (canAct ? siperYeri(state, actor, now, () => foesOf(state, actor), GIZLI_ARAC) : null) ?? withBrutal(state, actor, withCunning(state, actor, now));
   const foes = foesOf(state, actor);
-  // Görev YZ-KARANLIK (193+): karanlıkta hiç düşman görmeyen yaratık karşı tarafı arayarak yürür (eylemi bitmiş olsa da).
+  // Görev YZ-KARANLIK (194+): karanlıkta hiç düşman görmeyen yaratık karşı tarafı arayarak yürür (eylemi bitmiş olsa da).
   const karanlik = (): Command | null => (foes.length || yalnizBuyu ? null : karanlikAdimi(state, actor, GIZLI_ARAC, (a) => foesOf(state, a)));
   // Görev YZ-GIZLI (191+): eylemi biten, bonus eylemle gizlenebilen yaratık sipere çekilip gizlenir; arama turu kalan hareketle sürer.
   if (!canAct) return now ?? gizlenAdimi(state, actor, foes, GIZLI_ARAC) ?? bulduYaklas(state, actor, foes, GIZLI_ARAC) ?? (actor.economy.dashes > 0 ? aramaAdimi(state, actor, foes, GIZLI_ARAC) ?? dashYaklas(state, actor, foes) : null) ?? karanlik() ?? end;

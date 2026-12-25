@@ -11,7 +11,7 @@ import type { BattleState, Combatant, MountRule } from './types';
 
 const BOY_FT = rules.irtifa.boyFt as Record<string, number>;
 /** Yaratığın boyu (ft; `altitude.ts` `govdeBoyFt` ile aynı veri; yaprak kopya). */
-export const heightFtOf = (c: Pick<Combatant, 'size'>): number => BOY_FT[c.size] ?? 5;
+export const heightFtOf = (c: Pick<Combatant, 'size'> & Partial<Pick<Combatant, 'esnek'>>): number => BOY_FT[c.esnek ?? c.size] ?? 5;
 
 /** Savaşta binici var mı (hızlı yol). */
 export function anyRiders(state: Pick<BattleState, 'combatants'>): boolean {
@@ -35,7 +35,7 @@ export function seatedRider(state: Pick<BattleState, 'combatants' | 'kuralSurumu
 export function riderStackFt(state: Pick<BattleState, 'kuralSurumu'> & Partial<Pick<BattleState, 'combatants'>>, mount: { rider?: string }): number {
   if (!mount.rider || !binekOn(state) || !state.combatants) return 0;
   const r = state.combatants[mount.rider];
-  return r && riderOnMount(state as Pick<BattleState, 'combatants'>, r) ? BOY_FT[r.size] ?? 5 : 0;
+  return r && riderOnMount(state as Pick<BattleState, 'combatants'>, r) ? heightFtOf(r) : 0;
 }
 
 // --- Kuyruk MB3 (kural sürümü 69) -------------------------------------------------------------------------------------

@@ -1,6 +1,6 @@
 /**
- * Görev YZ-KARANLIK (kural sürümü 193): karanlıkta hiç düşman görmeyen yaratık yerinde beklemez, karşı tarafı gerçek yerini
- * okumadan arar. 192 ve altında turunu bitirirdi.
+ * Görev YZ-KARANLIK (kural sürümü 194): karanlıkta hiç düşman görmeyen yaratık yerinde beklemez, karşı tarafı gerçek yerini
+ * okumadan arar. 193 ve altında turunu bitirirdi.
  */
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { execute, startBattle } from './index';
@@ -62,7 +62,7 @@ const yer = (s: BattleState, id: string) => c(s, id).pos as Offset;
 
 describe('karanlıkta düşman görmeyen yaratık arar', () => {
   for (const id of ['kr-5', 'kr-3']) {
-    it(`${id}: düşman da parti de karşı başlangıç bölgesine yürür; 192 yerinde bekler`, () => {
+    it(`${id}: düşman da parti de karşı başlangıç bölgesine yürür; 193 yerinde bekler`, () => {
       const s = sahne([dusman('B'), kahraman('A')], { B: o(37, 5), A: o(2, 5) }, id);
       expect(canSee(s, c(s, 'B'), c(s, 'A'))).toBe(false);
       const t = tur(s);
@@ -135,7 +135,7 @@ describe('değişmeyenler', () => {
     const s = sahne([{ ...combatantFromMonster(getMonster(m.id), { id: 'B' }) }, kahraman('A')], { B: o(37, 5), A: o(2, 5) });
     expect(sec(s).type).toBe('end_turn');
   });
-  it('gündüz ve 192\'de iz tutulmaz, karar aynı', () => {
+  it('gündüz ve 193\'de iz tutulmaz, karar aynı', () => {
     const g = sahne([dusman('B'), kahraman('A')], { B: o(37, 5), A: o(2, 5) }, 'kr-gunduz');
     expect(sec(g)).toEqual(sec({ ...g, kuralSurumu: V - 1 }));
     expect(tur(g).state.karanlikIz).toBeUndefined();
@@ -145,7 +145,7 @@ describe('değişmeyenler', () => {
 });
 
 describe('siperli yer karanlıkta hedefi kaybettirmez', () => {
-  it('okçu artık göremeyeceği sipere geçmez, atışını yapar; 192 geçip hedefini kaybederdi', () => {
+  it('okçu artık göremeyeceği sipere geçmez, atışını yapar; 193 geçip hedefini kaybederdi', () => {
     const scout = { ...combatantFromMonster(getMonster('scout'), { id: 'B' }), darkvision: 60 };
     const s0 = sahne([scout, kahraman('A', { darkvision: 60 })], { B: o(14, 5), A: o(2, 5) }, 'kr-gece');
     // Kum tepesi (`d`, yarım siper) iki altıgen geride: oradan iki taraf da ötekini görmez, kör atışın artısı ile eksisi birbirini götürür.
