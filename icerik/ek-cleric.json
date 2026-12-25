@@ -150,7 +150,7 @@
    },
    "role": {
     "tr": "Ağır Zırh / Silah Güçlendirme",
-    "en": "Ağır Zırh / Silah Güçlendirme"
+    "en": "Heavy Armor / Weapon Enhancement"
    },
    "features": [
     {
@@ -236,7 +236,7 @@
      },
      "description": {
       "tr": "Silah vuruşuna turda 1 kez +1d8 (S14'te 2d8) Ateş hasarı eklersin.",
-      "en": "Silah vuruşuna turda 1 kez +1d8 (S14'te 2d8) Ateş hasarı eklersin."
+      "en": "Once per turn you add +1d8 (2d8 at level 14) Fire damage to a weapon hit."
      },
      "status": "calisir",
      "ilkeller": [
@@ -293,7 +293,7 @@
    },
    "role": {
     "tr": "Şimşek / İtme",
-    "en": "Şimşek / İtme"
+    "en": "Lightning / Push"
    },
    "features": [
     {
@@ -358,7 +358,7 @@
      },
      "description": {
       "tr": "Yıldırım veya Ses hasarı vurduğunda zar atmaz, doğrudan maksimum hasarı uygularsın.",
-      "en": "Yıldırım veya Ses hasarı vurduğunda zar atmaz, doğrudan maksimum hasarı uygularsın."
+      "en": "When you deal Lightning or Thunder damage you don't roll; you deal the maximum damage."
      },
      "status": "calisir",
      "ilkeller": [
@@ -382,7 +382,7 @@
      },
      "description": {
       "tr": "Şimşek hasarı vurduğun Large veya küçük hedefleri 10 ft geriye fırlatırsın.",
-      "en": "Şimşek hasarı vurduğun Large veya küçük hedefleri 10 ft geriye fırlatırsın."
+      "en": "You hurl Large or smaller targets you hit with Lightning damage 10 ft back."
      },
      "status": "calisir",
      "ilkeller": [
@@ -410,7 +410,7 @@
      },
      "description": {
       "tr": "Silah vuruşuna turda 1 kez +1d8 (S14'te 2d8) Şimşek veya Gök Gürültüsü hasarı eklersin.",
-      "en": "Silah vuruşuna turda 1 kez +1d8 (S14'te 2d8) Şimşek veya Gök Gürültüsü hasarı eklersin."
+      "en": "Once per turn you add +1d8 (2d8 at level 14) Lightning or Thunder damage to a weapon hit."
      },
      "status": "calisir",
      "ilkeller": [
@@ -435,7 +435,7 @@
      },
      "description": {
       "tr": "Çatışmada sürekli olarak hızın kadar Uçma Hızı kazanırsın.",
-      "en": "Çatışmada sürekli olarak hızın kadar Uçma Hızı kazanırsın."
+      "en": "In battle you constantly have a Fly Speed equal to your speed."
      },
      "status": "calisir",
      "ilkeller": [
@@ -457,7 +457,7 @@
    },
    "role": {
     "tr": "Güneş / Hasar Büyücüsü",
-    "en": "Güneş / Hasar Büyücüsü"
+    "en": "Sun / Damage Caster"
    },
    "features": [
     {
@@ -495,7 +495,7 @@
      },
      "description": {
       "tr": "30 ft alandaki büyülü karanlığı siler ve düşmanlara 2d10 + Seviye Radiant vurursun.",
-      "en": "30 ft alandaki büyülü karanlığı siler ve düşmanlara 2d10 + Seviye Radiant vurursun."
+      "en": "You dispel magical darkness within 30 ft and deal 2d10 + level Radiant damage to enemies."
      },
      "status": "calisir",
      "ilkeller": [
@@ -523,7 +523,7 @@
      },
      "description": {
       "tr": "Kör etme parıltısını 30 ft içindeki bir müttefikine saldırıldığında onu korumak için de harcarsın.",
-      "en": "Kör etme parıltısını 30 ft içindeki bir müttefikine saldırıldığında onu korumak için de harcarsın."
+      "en": "You can also spend your blinding glare to protect an ally within 30 ft when it is attacked."
      },
      "status": "calisir",
      "ilkeller": [
@@ -544,7 +544,7 @@
      },
      "description": {
       "tr": "Ruhban cantrip büyülerine Bilgelik (Wis) modunu hasar olarak eklersin.",
-      "en": "Ruhban cantrip büyülerine Bilgelik (Wis) modunu hasar olarak eklersin."
+      "en": "You add your Wisdom (Wis) modifier to the damage of your Cleric cantrips."
      },
      "status": "calisir",
      "ilkeller": [
@@ -563,7 +563,7 @@
      },
      "description": {
       "tr": "60 ft güneş aurası açarsın; içindeki düşmanlar ateş ve ışık kurtarmalarında dezavantaj alır.",
-      "en": "60 ft güneş aurası açarsın; içindeki düşmanlar ateş ve ışık kurtarmalarında dezavantaj alır."
+      "en": "You open a 60 ft sun aura; enemies inside have Disadvantage on saves against fire and light."
      },
      "status": "calisir",
      "ilkeller": [
@@ -592,7 +592,7 @@
    },
    "role": {
     "tr": "Gece / Aura Şifası",
-    "en": "Gece / Aura Şifası"
+    "en": "Night / Aura Healing"
    },
    "features": [
     {
@@ -604,7 +604,7 @@
      },
      "description": {
       "tr": "Ağır Zırh; 300 ft Darkvision ve bir müttefikin İnisiyatifine kalıcı avantaj sağlarsın.",
-      "en": "Ağır Zırh; 300 ft Darkvision ve bir müttefikin İnisiyatifine kalıcı avantaj sağlarsın."
+      "en": "Heavy Armor; you gain 300 ft Darkvision and give one ally permanent Advantage on Initiative."
      },
      "status": "calisir",
      "ilkeller": [
@@ -677,7 +677,7 @@
      },
      "description": {
       "tr": "Loş veya karanlık ortamlarda Bonus eylemle 1 dk uçma hızı kazanırsın.",
-      "en": "Loş veya karanlık ortamlarda Bonus eylemle 1 dk uçma hızı kazanırsın."
+      "en": "In dim light or darkness you gain a Fly Speed for 1 minute as a Bonus Action."
      },
      "status": "calisir",
      "ilkeller": [
@@ -706,7 +706,7 @@
      },
      "description": {
       "tr": "Silah vuruşuna turda 1 kez +1d8 (S14'te 2d8) Radiant hasarı eklersin.",
-      "en": "Silah vuruşuna turda 1 kez +1d8 (S14'te 2d8) Radiant hasarı eklersin."
+      "en": "Once per turn you add +1d8 (2d8 at level 14) Radiant damage to a weapon hit."
      },
      "status": "calisir",
      "ilkeller": [
@@ -731,7 +731,7 @@
      },
      "description": {
       "tr": "Gece aurasındaki tüm dostlara kalıcı Yarı-Siper (+2 AC ve Dex save) sağlarsın.",
-      "en": "Gece aurasındaki tüm dostlara kalıcı Yarı-Siper (+2 AC ve Dex save) sağlarsın."
+      "en": "You give all allies in your night aura permanent Half Cover (+2 to AC and Dex saves)."
      },
      "status": "calisir",
      "ilkeller": [
@@ -760,7 +760,7 @@
    },
    "role": {
     "tr": "Ölüm Eşiği / Lanet",
-    "en": "Ölüm Eşiği / Lanet"
+    "en": "Death's Threshold / Curse"
    },
    "features": [
     {
@@ -772,7 +772,7 @@
      },
      "description": {
       "tr": "0 HP'deki dosta maksimum can basarsın. Spare the Dying Bonus eylemle 30 ft'ten atılır.",
-      "en": "0 HP'deki dosta maksimum can basarsın. Spare the Dying Bonus eylemle 30 ft'ten atılır."
+      "en": "You restore maximum Hit Points to an ally at 0 HP. You cast Spare the Dying as a Bonus Action from 30 ft away."
      },
      "status": "calisir",
      "ilkeller": [
@@ -794,7 +794,7 @@
      },
      "description": {
       "tr": "Düşmanı lanetlersin; hedefe senin veya dostunun yapacağı sonraki ilk vuruş tam 2 katı hasar vurur.",
-      "en": "Düşmanı lanetlersin; hedefe senin veya dostunun yapacağı sonraki ilk vuruş tam 2 katı hasar vurur."
+      "en": "You curse an enemy; the next hit that you or an ally lands on it deals double damage."
      },
      "status": "calisir",
      "ilkeller": [
@@ -816,7 +816,7 @@
      },
      "description": {
       "tr": "30 ft içindeki dosta vurulan Kritik Vuruşu Tepkiyle normal vuruşa çevirirsin.",
-      "en": "30 ft içindeki dosta vurulan Kritik Vuruşu Tepkiyle normal vuruşa çevirirsin."
+      "en": "As a Reaction you turn a Critical Hit against an ally within 30 ft into a normal hit."
      },
      "status": "calisir",
      "ilkeller": [
@@ -837,7 +837,7 @@
      },
      "description": {
       "tr": "Cantriplerine Wisdom modunu hasar olarak eklersin.",
-      "en": "Cantriplerine Wisdom modunu hasar olarak eklersin."
+      "en": "You add your Wisdom modifier to the damage of your cantrips."
      },
      "status": "calisir",
      "ilkeller": [
@@ -856,7 +856,7 @@
      },
      "description": {
       "tr": "Yakınında düşman ölünce onun Can Zarları kadar miktarda canı sahadaki dosta aktarırsın.",
-      "en": "Yakınında düşman ölünce onun Can Zarları kadar miktarda canı sahadaki dosta aktarırsın."
+      "en": "When an enemy near you dies, you transfer Hit Points equal to its number of Hit Dice to an ally on the field."
      },
      "status": "calisir",
      "ilkeller": [
@@ -879,7 +879,7 @@
    },
    "role": {
     "tr": "Harp Silahı / İsabet",
-    "en": "Harp Silahı / İsabet"
+    "en": "Martial Weapons / Accuracy"
    },
    "features": [
     {
@@ -930,7 +930,7 @@
      },
      "description": {
       "tr": "Kendi saldırı (isabet) zarına anında +10 bonus eklersin.",
-      "en": "Kendi saldırı (isabet) zarına anında +10 bonus eklersin."
+      "en": "You instantly add a +10 bonus to your own attack roll."
      },
      "status": "calisir",
      "ilkeller": [
@@ -959,7 +959,7 @@
      },
      "description": {
       "tr": "Müttefikinin ıskalayan saldırı zarına Tepkiyle +10 bonus ekletirsin.",
-      "en": "Müttefikinin ıskalayan saldırı zarına Tepkiyle +10 bonus ekletirsin."
+      "en": "As a Reaction you add a +10 bonus to an ally's missed attack roll."
      },
      "status": "calisir",
      "ilkeller": [
@@ -988,7 +988,7 @@
      },
      "description": {
       "tr": "Silah vuruşuna turda 1 kez +1d8 (S14'te 2d8) ekstra silah hasarı eklersin.",
-      "en": "Silah vuruşuna turda 1 kez +1d8 (S14'te 2d8) ekstra silah hasarı eklersin."
+      "en": "Once per turn you add +1d8 (2d8 at level 14) extra weapon damage to a weapon hit."
      },
      "status": "calisir",
      "ilkeller": [
@@ -1012,7 +1012,7 @@
      },
      "description": {
       "tr": "Büyülü olmayan tüm fiziksel hasarlara (Kırma, Kesme, Delme) kalıcı direnç kazanırsın.",
-      "en": "Büyülü olmayan tüm fiziksel hasarlara (Kırma, Kesme, Delme) kalıcı direnç kazanırsın."
+      "en": "You gain permanent resistance to all nonmagical physical damage (Bludgeoning, Slashing, Piercing)."
      },
      "status": "calisir",
      "ilkeller": [

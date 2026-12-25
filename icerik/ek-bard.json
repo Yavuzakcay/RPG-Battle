@@ -118,7 +118,7 @@
       },
       "role": {
         "tr": "Kukla Ustası / Yaratılış",
-        "en": "Kukla Ustası / Yaratılış"
+        "en": "Puppet Master / Creation"
       },
       "features": [
         {
@@ -221,7 +221,7 @@
           },
           "description": {
             "tr": "Kukla yakındaki dostların kurtarma zarlarına bardın Karizma modunu ekler.",
-            "en": "Kukla yakındaki dostların kurtarma zarlarına bardın Karizma modunu ekler."
+            "en": "Your puppet adds the bard's Charisma modifier to the saving throws of nearby allies."
           },
           "status": "calisir",
           "ilkeller": [
@@ -265,7 +265,7 @@
       },
       "role": {
         "tr": "Sosyal & Debuff",
-        "en": "Sosyal & Debuff"
+        "en": "Social & Debuff"
       },
       "features": [
         {
@@ -277,7 +277,7 @@
           },
           "description": {
             "tr": "İkna ve Kandırmada 9 ve altı gelen her zar 10 sayılır; Bonus eylemle İlham harcayıp düşmanın atacağı kurtarma zarından eksiltirsin.",
-            "en": "İkna ve Kandırmada 9 ve altı gelen her zar 10 sayılır; Bonus eylemle İlham harcayıp düşmanın atacağı kurtarma zarından eksiltirsin."
+            "en": "On Persuasion and Deception checks you treat any roll of 9 or lower as a 10; as a Bonus Action you spend Inspiration to subtract from a saving throw an enemy is about to make."
           },
           "status": "calisir",
           "ilkeller": [
@@ -307,7 +307,7 @@
           },
           "description": {
             "tr": "Müttefikin kullandığı İlham zarı başarısız olursa zar harcanmaz, dostta kalır.",
-            "en": "Müttefikin kullandığı İlham zarı başarısız olursa zar harcanmaz, dostta kalır."
+            "en": "If the roll an ally adds your Inspiration die to still fails, the die isn't expended and stays with the ally."
           },
           "status": "calisir",
           "ilkeller": [
@@ -326,7 +326,7 @@
           },
           "description": {
             "tr": "Düşman saldırı yaptığında Tepki ve İlham zarı harcayarak düşmanın İsabet Zarına veya Büyü Zorluk Derecesine (DC) attığın İlham zarı kadar eksi (-) ceza verirsin.",
-            "en": "Düşman saldırı yaptığında Tepki ve İlham zarı harcayarak düşmanın İsabet Zarına veya Büyü Zorluk Derecesine (DC) attığın İlham zarı kadar eksi (-) ceza verirsin."
+            "en": "When an enemy attacks, you spend your Reaction and an Inspiration die to impose a penalty equal to the die roll on the enemy's attack roll or spell save DC."
           },
           "status": "calisir",
           "ilkeller": [
@@ -356,7 +356,7 @@
           },
           "description": {
             "tr": "Sahadaki tüm müttefiklerin 1 tur boyunca attığı tüm yetenek ve kurtarma zarlarındaki başarısızlıkları doğrudan başarıya dönüştürürsün.",
-            "en": "Sahadaki tüm müttefiklerin 1 tur boyunca attığı tüm yetenek ve kurtarma zarlarındaki başarısızlıkları doğrudan başarıya dönüştürürsün."
+            "en": "For 1 round you turn every failed ability check and saving throw of all allies on the field directly into a success."
           },
           "status": "calisir",
           "ilkeller": [
@@ -385,7 +385,7 @@
       },
       "role": {
         "tr": "Büyüleme / Kitle Kontrol",
-        "en": "Büyüleme / Kitle Kontrol"
+        "en": "Charm / Crowd Control"
       },
       "features": [
         {
@@ -397,7 +397,7 @@
           },
           "description": {
             "tr": "1 İlhamla dostlara Geçici Can verir, fırsat yemeden kaçırır; dinleyeni büyülersin.",
-            "en": "1 İlhamla dostlara Geçici Can verir, fırsat yemeden kaçırır; dinleyeni büyülersin."
+            "en": "For 1 Inspiration you give allies Temporary Hit Points and let them move away without Opportunity Attacks; you charm those who listen."
           },
           "status": "calisir",
           "ilkeller": [
@@ -423,7 +423,7 @@
           },
           "description": {
             "tr": "1 dk boyunca her tur Bonus eylemle slot harcamadan Komut (Command) atarsın.",
-            "en": "1 dk boyunca her tur Bonus eylemle slot harcamadan Komut (Command) atarsın."
+            "en": "For 1 minute you cast Command as a Bonus Action each turn without expending a slot."
           },
           "status": "calisir",
           "ilkeller": [
@@ -451,7 +451,7 @@
           },
           "description": {
             "tr": "Etrafındaki 10 ft alandaki düşmanlar, Bard'a karşı saldırı yapmadan önce Cha save atmak zorundadır; başarısız olursa saldırı iptal olur.",
-            "en": "Etrafındaki 10 ft alandaki düşmanlar, Bard'a karşı saldırı yapmadan önce Cha save atmak zorundadır; başarısız olursa saldırı iptal olur."
+            "en": "Enemies within 10 ft of you must make a Cha save before they attack the Bard; on a failure the attack is cancelled."
           },
           "status": "calisir",
           "ilkeller": [
@@ -476,7 +476,7 @@
           },
           "description": {
             "tr": "Saldırgan Cha save atamazsa o tur sana saldırmaktan vazgeçmek zorunda kalır.",
-            "en": "Saldırgan Cha save atamazsa o tur sana saldırmaktan vazgeçmek zorunda kalır."
+            "en": "If an attacker fails a Cha save, it must give up attacking you for that turn."
           },
           "status": "calisir",
           "ilkeller": [
@@ -503,7 +503,7 @@
       },
       "role": {
         "tr": "Ölüm Ozanı & Zombi Mührü",
-        "en": "Ölüm Ozanı & Zombi Mührü"
+        "en": "Death Bard & Zombie Seal"
       },
       "features": [
         {
@@ -515,7 +515,7 @@
           },
           "description": {
             "tr": "Ölen 1 birimi Ateş, Soğuk, Zehir ve Yıldırım bağışıklığı olan yarı hızlı bir Ruhani Zombi olarak uyandırırsın. Bard ölmedikçe zombi yok olmaz.",
-            "en": "Ölen 1 birimi Ateş, Soğuk, Zehir ve Yıldırım bağışıklığı olan yarı hızlı bir Ruhani Zombi olarak uyandırırsın. Bard ölmedikçe zombi yok olmaz."
+            "en": "You awaken 1 dead creature as a Spirit Zombie that moves at half speed and is immune to Fire, Cold, Poison, and Lightning. The zombie doesn't vanish until the Bard dies."
           },
           "status": "calisir",
           "ilkeller": [
@@ -544,7 +544,7 @@
           },
           "description": {
             "tr": "Ölen yaratığın karesini işaretlersin; 3 tur boyunca oradan geçen dostlara Bard seviyesi kadar Şifa, düşmanlara Psychic hasar verirsin.",
-            "en": "Ölen yaratığın karesini işaretlersin; 3 tur boyunca oradan geçen dostlara Bard seviyesi kadar Şifa, düşmanlara Psychic hasar verirsin."
+            "en": "You mark the space of a creature that died; for 3 rounds, allies who pass through it are healed by your Bard level and enemies take that much Psychic damage."
           },
           "status": "calisir",
           "ilkeller": [
@@ -584,7 +584,7 @@
           },
           "description": {
             "tr": "Zombinin hızı normale döner ve saldırılarına Bard'ın Karizma modu kadar ek Nekrotik hasar eklenir.",
-            "en": "Zombinin hızı normale döner ve saldırılarına Bard'ın Karizma modu kadar ek Nekrotik hasar eklenir."
+            "en": "The zombie's speed returns to normal, and its attacks deal extra Necrotic damage equal to the Bard's Charisma modifier."
           },
           "status": "calisir",
           "ilkeller": [
@@ -603,7 +603,7 @@
           },
           "description": {
             "tr": "Haritada o ana kadar ölmüş en fazla 3 dost veya düşman bedenini bağışıklı Ruhani Zombiler olarak ayağa kaldırırsın.",
-            "en": "Haritada o ana kadar ölmüş en fazla 3 dost veya düşman bedenini bağışıklı Ruhani Zombiler olarak ayağa kaldırırsın."
+            "en": "You raise the bodies of up to 3 allies or enemies who have died on the map so far as Spirit Zombies with the same immunities."
           },
           "status": "calisir",
           "ilkeller": [
@@ -630,7 +630,7 @@
       },
       "role": {
         "tr": "Yakın Düello",
-        "en": "Yakın Düello"
+        "en": "Melee Duelist"
       },
       "features": [
         {
@@ -738,7 +738,7 @@
           },
           "description": {
             "tr": "Turunda Eylem harcayıp silahla saldırdığında 1 yerine 2 kez saldırı yaparsın.",
-            "en": "Turunda Eylem harcayıp silahla saldırdığında 1 yerine 2 kez saldırı yaparsın."
+            "en": "When you use your Action to attack with a weapon on your turn, you attack twice instead of once."
           },
           "status": "calisir",
           "ilkeller": [
@@ -758,7 +758,7 @@
           },
           "description": {
             "tr": "Manevra yaptığın tur Zırh Sınıfına ekstradan +2 kalkan bonusu kazanırsın.",
-            "en": "Manevra yaptığın tur Zırh Sınıfına ekstradan +2 kalkan bonusu kazanırsın."
+            "en": "On a turn when you use a maneuver you gain an additional +2 shield bonus to your Armor Class."
           },
           "status": "calisir",
           "ilkeller": [
@@ -801,7 +801,7 @@
       },
       "role": {
         "tr": "Savaş Destek / Zırh",
-        "en": "Savaş Destek / Zırh"
+        "en": "Battle Support / Armor"
       },
       "features": [
         {
@@ -813,7 +813,7 @@
           },
           "description": {
             "tr": "Orta zırh, kalkan ve harp silahları; dostlar İlhamı hasara veya AC'ye ekleyebilir.",
-            "en": "Orta zırh, kalkan ve harp silahları; dostlar İlhamı hasara veya AC'ye ekleyebilir."
+            "en": "Medium armor, shields, and martial weapons; allies can add your Inspiration to damage or AC."
           },
           "status": "calisir",
           "ilkeller": [
@@ -845,7 +845,7 @@
           },
           "description": {
             "tr": "Turunda Eylem harcayıp silahla saldırdığında 1 yerine 2 kez saldırırsın.",
-            "en": "Turunda Eylem harcayıp silahla saldırdığında 1 yerine 2 kez saldırırsın."
+            "en": "When you use your Action to attack with a weapon on your turn, you attack twice instead of once."
           },
           "status": "calisir",
           "ilkeller": [
@@ -865,7 +865,7 @@
           },
           "description": {
             "tr": "Silahla vurduğunda 30 ft içindeki bir dosta Bonus eylem hakkı kazandırırsın.",
-            "en": "Silahla vurduğunda 30 ft içindeki bir dosta Bonus eylem hakkı kazandırırsın."
+            "en": "When you hit with a weapon, you grant an ally within 30 ft an extra Bonus Action."
           },
           "status": "calisir",
           "ilkeller": [
@@ -885,7 +885,7 @@
           },
           "description": {
             "tr": "Büyü attığın tur Bonus eylemle anında 1 ekstra silah saldırısı yaparsın.",
-            "en": "Büyü attığın tur Bonus eylemle anında 1 ekstra silah saldırısı yaparsın."
+            "en": "On a turn when you cast a spell, you make 1 extra weapon attack as a Bonus Action."
           },
           "status": "calisir",
           "ilkeller": [
@@ -909,7 +909,7 @@
       },
       "role": {
         "tr": "Gölge & Zihin Avcısı",
-        "en": "Gölge & Zihin Avcısı"
+        "en": "Shadow & Mind Hunter"
       },
       "features": [
         {
@@ -921,7 +921,7 @@
           },
           "description": {
             "tr": "Vurunca İlham harcayıp silaha ekstra Zihinsel (Psychic) hasar (2d6 ile başlar, S14'te 5d6) eklersin.",
-            "en": "Vurunca İlham harcayıp silaha ekstra Zihinsel (Psychic) hasar (2d6 ile başlar, S14'te 5d6) eklersin."
+            "en": "When you hit, you spend Inspiration to add extra Psychic damage to the weapon (starting at 2d6, 5d6 at level 14)."
           },
           "status": "calisir",
           "ilkeller": [
@@ -984,7 +984,7 @@
           },
           "description": {
             "tr": "Hedefe fısıldayarak onu dehşet içinde bırakırsın; savaş sonuna kadar senden korkar.",
-            "en": "Hedefe fısıldayarak onu dehşet içinde bırakırsın; savaş sonuna kadar senden korkar."
+            "en": "You whisper to a target and leave it in terror; it fears you until the end of the battle."
           },
           "status": "calisir",
           "ilkeller": [
