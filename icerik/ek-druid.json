@@ -392,8 +392,8 @@
             "en": "Growing Herd"
           },
           "description": {
-            "tr": "Çağırdığın yaratıklar ekstra Can kazanır ve vuruşları büyülü sayılır.",
-            "en": "Creatures you summon gain extra HP, and their strikes count as magical."
+            "tr": "Çağırdığın yaratıklar seviyen kadar geçici can kazanır ve vuruşları büyülü sayılır.",
+            "en": "Creatures you summon gain Temp HP equal to your level, and their strikes count as magical."
           },
           "status": "calisir",
           "ilkeller": [
@@ -402,6 +402,11 @@
               "kapsam": [
                 "cagrilanlar"
               ]
+            },
+            {
+              "tur": "cagirGuclendir",
+              "gecicCan": "$lvl",
+              "surumMin": 192
             }
           ]
         },
@@ -413,14 +418,18 @@
             "en": "Watcher Spirits"
           },
           "description": {
-            "tr": "Totem auranın içindeki çağrılan hayvanlar tur başı can yeniler ve güçlenir.",
-            "en": "Summoned animals inside your totem aura regain HP at the start of each turn and grow stronger."
+            "tr": "Totem auranın içindeki çağrılan hayvanlar tur başı can yeniler ve güçlenir (+1 AC, isabette +1d4 hasar).",
+            "en": "Summoned animals inside your totem aura regain HP at the start of each turn and grow stronger (+1 AC, +1d4 damage on a hit)."
           },
           "status": "calisir",
           "ilkeller": [
             {
               "tur": "cagirGuclendir",
-              "turBasiCan": "$wis"
+              "turBasiCan": "$wis",
+              "s192": {
+                "acBonusu": 1,
+                "ekHasar": "1d4"
+              }
             }
           ]
         },
@@ -564,8 +573,8 @@
             "en": "Birth from the Ashes"
           },
           "description": {
-            "tr": "Can 0 olunca anka patlamasıyla maksimum canının yarısıyla ayakta kalırsın.",
-            "en": "When you drop to 0 HP, you stay on your feet with half your maximum HP in a phoenix blast."
+            "tr": "Can 0 olunca anka patlamasıyla (10 ft, 4d10 Fire, DEX kurtarması yarıya indirir) maksimum canının yarısıyla ayakta kalırsın.",
+            "en": "When you drop to 0 HP, you stay on your feet with half your maximum HP in a phoenix blast (10 ft, 4d10 Fire, Dex save for half)."
           },
           "status": "calisir",
           "ilkeller": [
@@ -581,6 +590,23 @@
               "kaynak": {
                 "id": "kul",
                 "maliyet": 1
+              },
+              "s192": {
+                "patlama": {
+                  "sekil": "yayilim",
+                  "boyFt": 10,
+                  "save": {
+                    "yetenek": "dex",
+                    "dc": "buyu",
+                    "yari": true
+                  },
+                  "hasarlar": [
+                    {
+                      "zar": "4d10",
+                      "hasarTuru": "fire"
+                    }
+                  ]
+                }
               }
             }
           ]
@@ -725,8 +751,8 @@
             "en": "Mold Crown"
           },
           "description": {
-            "tr": "Dönüşüm yakıp Seviye x 4 Temp HP alırsın; silahlara +1d6 Necrotic eklenir, yaklaşana spor vurulur.",
-            "en": "Spend a Wild Shape use to gain Temp HP equal to level x 4; your weapons deal +1d6 Necrotic damage, and spores strike whoever comes close."
+            "tr": "Dönüşüm yakıp Seviye x 4 Temp HP alırsın; silahlara +1d6 Necrotic eklenir, biçim sürerken yanında (5 ft) turuna başlayan düşmana spor vurulur (1d6 Necrotic, CON kurtarması hasarı önler).",
+            "en": "Spend a Wild Shape use to gain Temp HP equal to level x 4; your weapons deal +1d6 Necrotic damage, and while the form lasts, spores strike an enemy that starts its turn next to you (5 ft; 1d6 Necrotic, a successful Con save negates it)."
           },
           "status": "calisir",
           "ilkeller": [
@@ -742,6 +768,25 @@
                 "id": "wildShape",
                 "maliyet": 1
               }
+            },
+            {
+              "tur": "aura",
+              "ad": "Küf Tacı: sporlar",
+              "yaricapFt": 5,
+              "suzgec": "dusmanlar",
+              "zaman": "turBasi",
+              "etki": "hasar",
+              "zar": "1d6",
+              "hasarTuru": "necrotic",
+              "save": {
+                "yetenek": "con",
+                "dc": "buyu",
+                "yari": false
+              },
+              "kosul": [
+                "bicim:spor"
+              ],
+              "surumMin": 192
             }
           ]
         },

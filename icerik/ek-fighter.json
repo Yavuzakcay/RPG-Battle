@@ -158,8 +158,8 @@
       "en": "Enchanted Arrows"
      },
      "description": {
-      "tr": "2 Ok Yuvası: Patlama (2d6 alan), Sarmaşık (hız kilitler), Delici Çizgi.",
-      "en": "2 Arrow Slots: Blast (2d6 area), Vines (locks speed), Piercing Line."
+      "tr": "2 Ok Yuvası: Patlama (eylem, 60 ft, 10 ft alan, 2d6 Force, DEX kurtarması yarıya indirir), Sarmaşık (bu turki ilk menzilli isabetin hedefi STR kurtarmasını geçemezse 1 tur Restrained), Delici Çizgi (bonus eylem, 30 ft çizgi, 2d6 Force, DEX kurtarması yarıya indirir).",
+      "en": "2 Arrow Slots: Blast (action, 60 ft, 10 ft area, 2d6 Force, Dex save for half), Vines (the target of your first ranged hit this turn is Restrained for 1 round if it fails a Str save), Piercing Line (bonus action, 30 ft line, 2d6 Force, Dex save for half)."
      },
      "status": "calisir",
      "ilkeller": [
@@ -192,6 +192,63 @@
          "18": "4d6"
         }
        }
+      },
+      {
+       "tur": "bicim",
+       "id": "sarmasik",
+       "ad": "Efsun Oku: Sarmaşık",
+       "tetik": "serbest",
+       "sure": "tur",
+       "turdaBir": true,
+       "kaynak": {
+        "id": "buyu-oku",
+        "maliyet": 1
+       },
+       "surumMin": 192
+      },
+      {
+       "tur": "durumUygula",
+       "ad": "Efsun Oku: Sarmaşık",
+       "tetik": "isabet",
+       "hedef": "vurulan",
+       "durum": "Restrained",
+       "save": {
+        "yetenek": "str",
+        "dc": "buyu"
+       },
+       "sure": 1,
+       "saldiriTuru": "menzilli",
+       "turdaBir": true,
+       "kosul": [
+        "bicim:sarmasik"
+       ],
+       "surumMin": 192
+      },
+      {
+       "tur": "alanKurtulma",
+       "ad": "Efsun Oku: Delici Çizgi",
+       "tetik": "bonus",
+       "sekil": "cizgi",
+       "boyFt": 30,
+       "save": {
+        "yetenek": "dex",
+        "dc": "buyu",
+        "yari": true
+       },
+       "hasarlar": [
+        {
+         "zar": {
+          "3": "2d6",
+          "18": "4d6"
+         },
+         "hasarTuru": "force"
+        }
+       ],
+       "kaynak": {
+        "id": "buyu-oku",
+        "maliyet": 1
+       },
+       "surumMin": 192
       }
      ]
     },
@@ -287,8 +344,8 @@
       "en": "Brand"
      },
      "description": {
-      "tr": "Vurduğunu işaretlersin; başkasına vurursa dezavantaj alır ve sonraki tur senden ek hasar yer.",
-      "en": "You mark whoever you hit; if it attacks someone else it has disadvantage, and it takes extra damage from you on the next turn."
+      "tr": "Vurduğunu işaretlersin; sonraki turunun sonuna dek başkasına vurursa dezavantaj alır ve senden turda bir kez +1d8 ek hasar yer.",
+      "en": "You mark whoever you hit; until the end of your next turn it has disadvantage if it attacks someone else, and once per turn it takes +1d8 extra damage from you."
      },
      "status": "calisir",
      "ilkeller": [
@@ -300,7 +357,36 @@
         "saldiri"
        ],
        "sure": 2,
-       "turdaBir": true
+       "turdaBir": true,
+       "s192": {
+        "kapali": true
+       }
+      },
+      {
+       "tur": "meydanOkuma",
+       "tetik": "isabet",
+       "hedef": "vurulan",
+       "sure": 2,
+       "surumMin": 192
+      },
+      {
+       "tur": "isaret",
+       "id": "damga",
+       "tetik": "isabet",
+       "hedef": "vurulan",
+       "sure": 2,
+       "tek": false,
+       "surumMin": 192
+      },
+      {
+       "tur": "ekHasar",
+       "zar": "1d8",
+       "saldiri": "silah",
+       "turdaBir": true,
+       "kosul": [
+        "isaretli:damga"
+       ],
+       "surumMin": 192
       }
      ]
     },
@@ -387,8 +473,8 @@
       "en": "Spiritual Might"
      },
      "description": {
-      "tr": "Psiyonik zarlarla (d6-d12) hasarı azaltır, vuruşa Güç hasarı ekler veya iter.",
-      "en": "With psionic dice (d6-d12) you reduce damage, add Force damage to a strike, or push."
+      "tr": "Psiyonik zarlarla (d6-d12) tepkiyle aldığın hasarı zar kadar azaltır, vuruşa Güç hasarı ekler veya bu turki ilk isabetinde hedefi 10 ft itersin (STR kurtarması önler).",
+      "en": "With psionic dice (d6-d12) you reduce the damage you take by the die as a reaction, add Force damage to a strike, or push the target of your first hit this turn 10 ft (a successful Str save prevents it)."
      },
      "status": "calisir",
      "ilkeller": [
@@ -412,6 +498,52 @@
         "id": "psi",
         "maliyet": 1
        }
+      },
+      {
+       "tur": "tepki",
+       "ad": "Ruhsal Kudret: hasar azalt",
+       "olay": "banaIsabet",
+       "etki": "hasarAzalt",
+       "miktar": {
+        "3": "1d6",
+        "5": "1d8",
+        "11": "1d10",
+        "17": "1d12"
+       },
+       "kaynak": {
+        "id": "psi",
+        "maliyet": 1
+       },
+       "surumMin": 192
+      },
+      {
+       "tur": "bicim",
+       "id": "itis",
+       "ad": "Ruhsal Kudret: itme",
+       "tetik": "serbest",
+       "sure": "tur",
+       "turdaBir": true,
+       "kaynak": {
+        "id": "psi",
+        "maliyet": 1
+       },
+       "surumMin": 192
+      },
+      {
+       "tur": "zorlaHareket",
+       "ad": "Ruhsal Kudret: itme",
+       "tetik": "isabet",
+       "yon": "it",
+       "mesafeFt": 10,
+       "save": {
+        "yetenek": "str",
+        "dc": "buyu"
+       },
+       "turdaBir": true,
+       "kosul": [
+        "bicim:itis"
+       ],
+       "surumMin": 192
       }
      ]
     },
@@ -423,8 +555,8 @@
       "en": "Mind Flight"
      },
      "description": {
-      "tr": "Bonus eylemle uçma hızı alırsın; Güç vurduğun düşmanı 10 ft fırlatır veya serersin.",
-      "en": "As a bonus action you gain a flying speed; you hurl an enemy you hit with Force 10 ft or knock it prone."
+      "tr": "Bonus eylemle uçma hızı alırsın; Güç vurduğun düşman STR kurtarmasını geçemezse 10 ft fırlar.",
+      "en": "As a bonus action you gain a flying speed; an enemy you hit with Force is hurled 10 ft if it fails a Str save."
      },
      "status": "calisir",
      "ilkeller": [
@@ -437,6 +569,21 @@
         "id": "psi",
         "maliyet": 1
        }
+      },
+      {
+       "tur": "zorlaHareket",
+       "tetik": "hasarVerince",
+       "hedef": "olaydaki",
+       "olayTurleri": [
+        "force"
+       ],
+       "yon": "it",
+       "mesafeFt": 10,
+       "save": {
+        "yetenek": "str",
+        "dc": "buyu"
+       },
+       "surumMin": 192
       }
      ]
     },

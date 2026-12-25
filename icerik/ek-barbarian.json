@@ -419,8 +419,8 @@
             "en": "Vertigo"
           },
           "description": {
-            "tr": "Öfkeye girince d8 atılır: Alan patlaması, ışınlanma, kör edici ışık veya +1 AC sihir tetiklenir.",
-            "en": "When you enter Rage, roll a d8: an area blast, a teleport, a blinding light or +1 AC magic is triggered."
+            "tr": "Öfkeye girince d8 atılır ve sonucu öfke boyunca sürer: 1-2 alan patlaması (10 ft, 1d8 Force, DEX kurtarması yarıya indirir), 3-4 ışınlanma (30 ft; girişte bedava, sonra bonus eylemle), 5-6 kör edici ışık (10 ft, CON kurtarması ya da 1 tur Blinded), 7-8 sihirli koruma (+1 AC).",
+            "en": "When you enter Rage, roll a d8; the result lasts for the Rage: 1-2 an area blast (10 ft, 1d8 Force, Dex save for half), 3-4 a teleport (30 ft; free on entering, then as a bonus action), 5-6 a blinding light (10 ft, Con save or Blinded for 1 round), 7-8 protective magic (+1 AC)."
           },
           "status": "calisir",
           "ilkeller": [
@@ -441,7 +441,51 @@
               },
               "kosul": [
                 "ofke"
-              ]
+              ],
+              "s192": {
+                "kapali": true
+              }
+            },
+            {
+              "tur": "vertigo",
+              "zar": 8,
+              "tablo": [
+                {
+                  "etki": "patlama",
+                  "zar": "1d8",
+                  "hasarTuru": "force",
+                  "yaricapFt": 10,
+                  "save": {
+                    "yetenek": "dex",
+                    "dc": [
+                      "str"
+                    ],
+                    "yari": true
+                  }
+                },
+                {
+                  "etki": "isinlan",
+                  "mesafeFt": 30,
+                  "hemen": true
+                },
+                {
+                  "etki": "isik",
+                  "yaricapFt": 10,
+                  "save": {
+                    "yetenek": "con",
+                    "dc": [
+                      "str"
+                    ]
+                  },
+                  "durum": "Blinded",
+                  "sure": 1
+                },
+                {
+                  "etki": "acBonusu",
+                  "miktar": 1
+                }
+              ],
+              "surumMin": 192
             }
           ]
         },
@@ -656,8 +700,8 @@
             "en": "Missing Conscience"
           },
           "description": {
-            "tr": "Isırık (1d8, yarı canda vurunca can yeniler), Pençe (1d6, ek vuruş), Kuyruk (Tepkiyle d8 AC).",
-            "en": "Bite (1d8, heals you when you hit at half HP), Claw (1d6, extra strike), Tail (d8 AC as a reaction)."
+            "tr": "Isırık (öfkedeyken +1d8; canın yarının altındayken vurunca turda bir kez 1d8 can yeniler), Pençe (öfkedeyken bonus eylemle 1d6'lık ek vuruş), Kuyruk (tepkiyle o vuruşa karşı +4 AC).",
+            "en": "Bite (+1d8 while raging; when you hit below half HP, you regain 1d8 HP once per turn), Claw (an extra 1d6 strike as a bonus action while raging), Tail (+4 AC against that hit as a reaction)."
           },
           "status": "calisir",
           "ilkeller": [
@@ -669,6 +713,44 @@
               "kosul": [
                 "ofke"
               ]
+            },
+            {
+              "tur": "iyilestirme",
+              "ad": "Isırık",
+              "tetik": "isabet",
+              "hedef": "kendi",
+              "miktar": "1d8",
+              "saldiriTuru": "silah",
+              "turdaBir": true,
+              "kosul": [
+                "ofke",
+                "yarimCanAlti"
+              ],
+              "surumMin": 192
+            },
+            {
+              "tur": "ekSaldiri",
+              "ad": "Pençe",
+              "tetik": "bonus",
+              "hedef": "dusman",
+              "silah": {
+                "ad": "Pençe",
+                "zar": "1d6",
+                "hasarTuru": "slashing",
+                "yetenek": "str"
+              },
+              "kosul": [
+                "ofke"
+              ],
+              "surumMin": 192
+            },
+            {
+              "tur": "tepki",
+              "ad": "Kuyruk",
+              "olay": "banaIsabet",
+              "etki": "acBonusu",
+              "miktar": 4,
+              "surumMin": 192
             }
           ]
         },

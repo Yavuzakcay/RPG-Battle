@@ -55,6 +55,8 @@ describe('A2 veri', () => {
     expect(CURRENT_RULES).toBeGreaterThanOrEqual(30);
     const riders = allRiders();
     for (const k of Object.keys(A2_RIDERS)) {
+      // Görev ALT-SINIF-VERI-1: paketin çağrı yaratığı (`pk-…`) canavar kaydı değil; eki `altSinifVeri192.test.ts`'te sınanır.
+      if (k.startsWith('pk-')) continue;
       expect(riders[k], k).toBeDefined();
       // Görev WS92 (`surum` 92): üretilmiş kaydı "uygulandı" görünüp SRD ek cümlesi eksik olan saldırılar (Cacophony) da.
       if (!A2_RIDERS[k]!.surum) expect(['yok', 'kısmen'], k).toContain(riders[k]!.status);
@@ -241,6 +243,7 @@ describe('duman: her A2 bağlaması gerçek saldırıyla çökmez, replay aynı'
   it('68 saldırı × (isabet/başarısız save, ıska/başarılı save)', () => {
     let ran = 0;
     for (const key of Object.keys(A2_RIDERS)) {
+      if (key.startsWith('pk-')) continue;
       const [mid, name] = [key.slice(0, key.indexOf(':')), key.slice(key.indexOf(':') + 1)];
       for (const rng of [HIGH, LOW]) {
         const s = field([monster(mid, 'X'), hero({ hp: 400, maxHp: 400, ac: 14 })], { X: o(6, 3), A: o(7, 3) });
