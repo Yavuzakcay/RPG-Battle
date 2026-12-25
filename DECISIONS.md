@@ -20,6 +20,12 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Denge (yalnız ölçüm, ayar yok; `harita/belgeler/DENGE.md`):** 5. seviyede 8 satırın 7'si 10 puanın içinde. Rogue'lu Mağara +13 (100 yeni tohumla +3; kaynağı partinin yapay zekâ Rogue'unun gizlenmesi). 1. seviyede dört Goblin Warrior'lı Kale, Mağara ve Orman 24–32 puan zorlaştı; asıl neden goblinlerin gizlenmesi. Kullanıcı kararı bekliyor.
 - **Karar süresi:** aynı durumlarda ortalama %2 artış (sınır %10); en yüksek satır Rogue'lu Kale ≈%10. Bütün altıgenler taranmaz, yalnız ulaşılabilenler.
 - **Doğrulama:** typecheck; yapay zekâyı kullanan 213 test dosyası (iki beklenti güncellendi: `ai.test.ts` 188'e bağlandı, `bossKatalog.test.ts` tohumları yenilendi; yeniden yeşil) ve 19 simülasyon dosyası; son eşitlemeden sonra 25 dosyada 346 test (Akın dahil); `yzHiz.test.ts`'e gizlenen ve arayan taraflar eklendi; eğitim savaşı uçtan uca; son hâlde build; check:harita v1 92/92, v2 94/94; aktarıcı tür denetimi. check:ses atlandı (ilgisiz).
+## KADIN-JETON ve ALT-SINIF-METIN-DENETIM (2026-12-25; yalnız görünüm ve rapor, kural ve kayıt sürümü aynı)
+
+- **Kadın jetonu (kullanıcı):** kadın karakterin savaş jetonu boyca ve ence ×0,9; ayak çizgisi yerinde, kanat, hale ve gölge birlikte küçülür. Büyüme ve Korku Kılığı çarpanı bunun üstüne biner. Sayı `data/token-sizes.json` `kadin`.
+- **Aynı kalanlar:** can çubuğu, rozetler, dokunma alanı, telefondaki en küçük jeton sınırı, bütün kurallar. Canavar, boss, sivil, hayvan biçimi ve karakter ekranları değişmedi; cinsiyetsiz eski kayıt erkek ölçüsünde.
+- **Nereden okunur:** cinsiyet jetonun dosya adından (savaş durumuna alan eklenmedi, yarım kalmış savaşlar da yeni ölçüyle açılır).
+- **Metin denetimi:** 108 paket alt sınıfının 405 "çalışır" özelliğinden 193'ünde metindeki en az bir etki yok; 83'ü yalnız veriyle tamamlanır. Liste `harita/belgeler/ALT-SINIF-METIN-DENETIM.md`. Hiçbir özellik değiştirilmedi, düzeltme kullanıcı kararı bekliyor.
 ## BOYUT-GERCEK-2: büyüme kademe kademe, Gulyabani'nin boyu gerçek (2026-12-25; kural sürümü 190, kayıt sürümü aynı)
 
 - **Kademe (kullanıcı):** büyüme hedef boyut değil, yaratığın asıl boyundan kademe. +1: Potion of Growth, Dev Duruşu, Ulu'sal Paranoya, Titan Hâli, Monolit Sureti. +2: Ulu'sal Kudret, Başpehlivan. −1: Potion of Diminution.
