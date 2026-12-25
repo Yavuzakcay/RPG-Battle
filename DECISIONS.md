@@ -10,6 +10,15 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Kilit testi `src/content/paketEn.test.ts`:** açıklama ya da rolün `en`'i boş, `tr` ile aynı ya da Türkçe harfliyse kırmızı. Adlar kapsam dışı; iki dilde aynı kalan özel ad `OZEL` listesinde (Gülbank).
 - **Doğrulama:** typecheck, içerik ve ekran testleri, `check:icerik`, build. check:harita ve check:ses atlandı (ilgisiz).
 
+## EFEKT-GECIKME: bekleyen efekt sırası gelene dek görünmez (2026-12-25; yalnız görünüm, kural, kayıt ve oda protokolü sürümü aynı)
+
+- **Hata:** gecikmesi olan animasyonlu efekt (zar dönerken, ya da önündeki parça sürerken) beklerken ilk karesiyle ekranda duruyordu. Gizleme yalnız sabit karede ve iki dönüşüm efektinde (`gizli`) vardı.
+- **Tek kural:** `Strip` gecikmesi olan her şeridi kendisi gizler (`gelinceGor`); `gizli` işareti gereksiz kaldı, kalktı. Mermi, ışın, zincir, koni, nefes çizgisi ve konileri, alan, çok nokta, Fire Storm alevleri ve hedef efektleri bu yoldan.
+- **Görünürlükle, saydamlıkla değil:** eski `fx-appear` bitince saydamlığı 1'e çekiyordu (hareketi azaltta koni 0,9 ve geniş alan 0,65 yerine 1) ve zincir ışınının grubunu yalıtıp karışım kipini haritadan koparıyordu.
+- **Kendi animasyonu olanlar:** işaret simgesi (Hex, Hunter's Mark…) gecikmeye hiç bakmıyordu, zar dönerken belirip sönüyordu; artık sırasında başlar. Hareketi azaltta sabit kor, simge ve bağ çizgisi de bekler.
+- **Aynı hatanın savaş ekranındaki eşi:** zemin ve tur hasarının sprite'ı (yanma, zehir, soğuk, asit, kanama) sayıyla birlikte bekler.
+- **Aynı kalan:** gecikmeler, süreler, efektlerin kalkması (`efektOmru.ts`), hangi efektin çizildiği. Zemin yüzeyi ve can çubuğu durumdan çizildiği için zar dönerken de yeni hâlindedir; bu işin dışında.
+- **Doğrulama:** `node scripts/efekt-gecikme-e2e.mjs` gerçek tarayıcıda 14 sahne × 2 kip + savaş ekranı, 45 ölçüm; düzeltmesiz kodda kırmızı. `donusum-e2e.mjs` geçti (flaşın gizliliğini artık görünürlükten okur).
 ## ALT-SINIF-VERI-1 PR 3: Sorcerer, Warlock, Wizard (2026-12-25; kural sürümü 197, kayıt sürümü aynı)
 
 - **Kapsam:** PR 1 ve 2'nin kuralları (yalnız "Evet" satırları, ölçü Türkçe kart metni, sayı uydurulmaz, motor ve yapay zekâ kodu aynı). Katman `s197`, yeni ilkel `surumMin: 197`; 196 ve altı aynen. 24 satırın 22'si yapıldı.
