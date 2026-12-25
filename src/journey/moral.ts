@@ -36,11 +36,14 @@ const hasImza = (m: JourneyMember, sub: string): boolean => alive(m.status) && c
  * dinlenmesinde Şair'in öbür dostları +1. Gök Rehberi (Astrolog): açık havada (kapalı bölge sayfaları dışında) kamp
  * dinlenmesinde bütün parti +1. `kamp`: Serüven kampı (uzun dinlenme; yorum: Serüven'de kamp geceleyin kurulur).
  */
-export function imzaRestGain(party: JourneyMember[], page: string, kamp: boolean): Record<string, number> {
+export const imzaRestGain = (party: JourneyMember[], page: string, kamp: boolean): Record<string, number> => imzaKampKazanci(party, kamp && !CLOSED_PAGES.has(page));
+
+/** İmza dinlenme kazancının kendisi (`acikHava`: Gök Rehberi yalnız o zaman); Game Master kurulumunun kampı da kullanır (`app/kampMorali.ts`). */
+export function imzaKampKazanci(party: JourneyMember[], acikHava: boolean): Record<string, number> {
   const out: Record<string, number> = {};
   const poets = party.filter((m) => hasImza(m, IMZA_REST.sair));
   if (poets.length) for (const m of party) if (poets.some((p) => p.id !== m.id)) out[m.id] = (out[m.id] ?? 0) + IMZA_REST.geceSiiri;
-  if (kamp && !CLOSED_PAGES.has(page) && party.some((m) => hasImza(m, IMZA_REST.astrolog))) for (const m of party) out[m.id] = (out[m.id] ?? 0) + IMZA_REST.gokRehberi;
+  if (acikHava && party.some((m) => hasImza(m, IMZA_REST.astrolog))) for (const m of party) out[m.id] = (out[m.id] ?? 0) + IMZA_REST.gokRehberi;
   return out;
 }
 

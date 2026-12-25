@@ -26,7 +26,7 @@ import { buyuSeviyeErrors, buyusuzSilahErrors, faz2Errors, fazlarErrors } from '
 import { bossGorsel, bossGuardsOf, fazGorselOk } from './bossFazlar';
 import { BOSS_ATOLYE_VERSION } from './bossAtolyeSurum';
 import type { LegendaryAction, LegendarySpec } from './boss';
-import { FAZ2_VERSION } from './faz2Surum';
+import { FAZ2_VERSION, faz2Kopya } from './faz2Surum';
 import { CAGIR_VERSION } from './cagirSurum';
 import { withSuzulme } from './suzulmeCore';
 import cagirmaVeri from '../../data/cagirma.json';
@@ -342,6 +342,7 @@ export function withBossProfil(c: Combatant, p: BossProfil | undefined, rules: n
   const copy = JSON.parse(JSON.stringify(p)) as BossProfil;
   // Görev MALEK-CAGIRMA: 184 ve altında iki alan savaşçıya hiç yazılmaz (savaş eski kayıtla birebir aynı).
   if (rules < CAGIR_VERSION) { delete copy.cagirma; delete copy.suzulme; }
+  if (copy.faz2) copy.faz2 = faz2Kopya(copy.faz2, rules);
   const g = copy.gorsel ? bossGorsel(copy.gorsel) : undefined;
   const words = c.name.split(' ');
   const label = words.length > 1 ? `${words[0]?.[0] ?? ''}${words[1]?.[0] ?? ''}` : c.name.slice(0, 2);

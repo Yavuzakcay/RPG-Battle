@@ -158,7 +158,7 @@
      },
      {
       "ad": "Zihin Kırığı",
-      "metin": "İsabet anında 1 yük harcayarak ek 2d6 psişik hasarı eklersin; hedef DC 15 INT kurtarma zarını geçemezse bir sonraki turunun sonuna kadar Stunned olur. 2 yükü vardır; uzun dinlenmede 1d2 yük yenilenir.",
+      "metin": "İsabet anında turda bir kez 1 yük harcayarak ek 2d6 psişik hasarı eklersin; hedef DC 15 INT kurtarma zarını geçemezse bir sonraki turunun sonuna kadar Stunned olur. 2 yükü vardır; uzun dinlenmede 1d2 yük yenilenir.",
       "durum": "calisir",
       "not": "YAKINDA-SIFIR (kural sürümü 136) ile bağlandı."
      }
@@ -364,7 +364,7 @@
      },
      {
       "ad": "Sözü Kes",
-      "metin": "Bir yaratığa isabet ettiğinde 1 yük harcayabilirsin; hedef DC 14 CON kurtarma zarını geçemezse 2 tur boyunca susturulur (V bileşenli büyü yapamaz) ve bu sürede konsantrasyon kurtarma zarlarında dezavantaj alır. 3 yükü vardır; uzun dinlenmede 1d3 yük yenilenir.",
+      "metin": "Bir yaratığa isabet ettiğinde turda bir kez 1 yük harcayabilirsin; hedef DC 14 CON kurtarma zarını geçemezse 2 tur boyunca susturulur (V bileşenli büyü yapamaz) ve bu sürede konsantrasyon kurtarma zarlarında dezavantaj alır. 3 yükü vardır; uzun dinlenmede 1d3 yük yenilenir.",
       "durum": "calisir",
       "not": "YAKINDA-SIFIR (kural sürümü 136) ile bağlandı."
      }
@@ -1038,6 +1038,9 @@
     "riskler": "Normal fırlatma menzili (20 ft) ötesinde saldırı dezavantajlıdır. Kanama etkisi Construct ve Undead hedeflere işlemez.",
     "kimlerKullanamaz": "Uyum yapmayan karakter büyülü özelliklerini kullanamaz; Simple silah yetkinliği olmayan yetkinlik bonusunu ekleyemez."
    },
+   "silahEk": {
+    "kritik": 19
+   },
    "paket": {
     "s136": {
      "ozellikler": [
@@ -1145,6 +1148,9 @@
     "riskler": "Gölge Avcısı avantajı çalışmaz.",
     "kimlerKullanamaz": "Uyum yapmayan karakter kritik ve gölge pasiflerini kullanamaz; Martial silah yetkinliği olmayan yetkinlik bonusunu ekleyemez."
    },
+   "silahEk": {
+    "kritik": 19
+   },
    "paket": {
     "s136": {
      "ozellikler": [
@@ -1225,7 +1231,7 @@
      },
      {
       "ad": "Zihin Çelme",
-      "metin": "İsabet anında 1 yük harcayabilirsin; hedef DC 15 WIS kurtarma zarını geçemezse 2 tur Charmed olur (senin veya dostlarının yeni hasarıyla biter). 2 yükü vardır; uzun dinlenmede 1d2 yük yenilenir.",
+      "metin": "İsabet anında turda bir kez 1 yük harcayabilirsin; hedef DC 15 WIS kurtarma zarını geçemezse 2 tur Charmed olur (senin veya dostlarının yeni hasarıyla biter). 2 yükü vardır; uzun dinlenmede 1d2 yük yenilenir.",
       "durum": "calisir",
       "not": "YAKINDA-SIFIR (kural sürümü 136) ile bağlandı."
      }
@@ -1366,7 +1372,17 @@
          "hedef": "olaydaki",
          "zar": "1d6",
          "hasarTuru": "cold",
-         "tepkiyle": true
+         "tepkiyle": true,
+         "surumMax": 200
+        },
+        {
+         "tur": "hasar",
+         "tetik": "iskalandim",
+         "hedef": "olaydaki",
+         "zar": "1d6",
+         "hasarTuru": "cold",
+         "tepkiyle": true,
+         "surumMin": 201
         },
         {
          "tur": "hiz",
@@ -1378,7 +1394,21 @@
           "dc": 13
          },
          "sure": "hedefTurSonu",
-         "bagli": true
+         "bagli": true,
+         "surumMax": 200
+        },
+        {
+         "tur": "hiz",
+         "tetik": "iskalandim",
+         "hedef": "olaydaki",
+         "artiFt": -10,
+         "save": {
+          "yetenek": "con",
+          "dc": 13
+         },
+         "sure": "hedefTurSonu",
+         "bagli": true,
+         "surumMin": 201
         },
         {
          "tur": "yuzeyOlustur",
@@ -1388,7 +1418,20 @@
          "kosul": [
           "hedefSuda"
          ],
-         "bagli": true
+         "bagli": true,
+         "surumMax": 200
+        },
+        {
+         "tur": "yuzeyOlustur",
+         "tetik": "iskalandim",
+         "yuzey": "ice",
+         "sure": 2,
+         "kosul": [
+          "hedefSuda"
+         ],
+         "bagli": true,
+         "yaricapFt": 0,
+         "surumMin": 201
         }
        ]
       }
@@ -1733,7 +1776,31 @@
          "kaynak": {
           "id": "y",
           "maliyet": 1
-         }
+         },
+         "surumMax": 200
+        },
+        {
+         "tur": "alanKurtulma",
+         "tetik": "eylem",
+         "sekil": "koni",
+         "boyFt": 15,
+         "save": {
+          "yetenek": "dex",
+          "dc": 15,
+          "yari": true
+         },
+         "hasarlar": [
+          {
+           "zar": "3d6",
+           "hasarTuru": "fire"
+          }
+         ],
+         "kaynak": {
+          "id": "y",
+          "maliyet": 1
+         },
+         "herkes": true,
+         "surumMin": 201
         }
        ]
       }
@@ -1774,13 +1841,13 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Hasar: 1d10 + 2 kesici hasarı; Finesse, Reach (10 ft) ve Two-Handed özelliklidir (Heavy özelliği kalkmıştır;",
+      "metin": "Hasar: 1d10 + 2 kesici hasarı; Finesse, Reach (10 ft) ve Two-Handed özelliklidir.",
       "durum": "calisir",
       "not": "YAKINDA-SIFIR (kural sürümü 136): taban silah glaive; fark (+Finesse, −Heavy) silah özelliği gücüyle uygulanır."
      },
      {
       "ad": "Silahın ek etkisi",
-      "metin": "STR veya DEX seçilebilir).",
+      "metin": "Heavy özelliği kalkmıştır; STR veya DEX seçilebilir.",
       "durum": "calisir",
       "not": "YAKINDA-SIFIR (kural sürümü 136) ile bağlandı."
      },
@@ -2955,7 +3022,7 @@
       "ad": "Şimşek Ucu",
       "metin": "İsabet anında 1 yük harcayarak ek 1d8 yıldırım hasarı eklersin (su yüzeyinde yıldırım zincirini tetikler). 2 yükü vardır; uzun dinlenmede 1d2 yük yenilenir.",
       "durum": "calisir",
-      "not": "GECE-KATALOG-KALAN (kural sürümü 110) ile bağlandı: ⚠ yük varken her isabette kendiliğinden harcanır; su zinciri yok; yük her savaş başında dolu (eşya yükünde dinlenme takibi yok); UD 1d2 yenilenme yerine tam."
+      "not": "GECE-KATALOG-KALAN (kural sürümü 110) ile bağlandı; yük isabette sana sorulur, uzun dinlenmede 1d2 dolar."
      }
     ],
     "riskler": "Oluşan su yüzeyi üstünde duran dostlar düşman yıldırım veya soğuk saldırılarına karşı risk altına girebilir.",
@@ -2968,7 +3035,8 @@
        "tur": "kaynak",
        "id": "tidecaller-trident",
        "sayi": 2,
-       "yenilenme": "uzun"
+       "yenilenme": "uzun",
+       "uzunZar": "1d2"
       },
       {
        "tur": "ekHasar",
@@ -2992,7 +3060,16 @@
          "tur": "yuzeyOlustur",
          "tetik": "isabet",
          "yuzey": "water",
-         "sure": 2
+         "sure": 2,
+         "surumMax": 200
+        },
+        {
+         "tur": "yuzeyOlustur",
+         "tetik": "isabet",
+         "yuzey": "water",
+         "sure": 2,
+         "yaricapFt": 0,
+         "surumMin": 201
         }
        ]
       }
@@ -3504,7 +3581,7 @@
      },
      {
       "ad": "Buz Kıskacı",
-      "metin": "Bir yaratığa soğuk hasarı verdiğinde 1 yük harcayabilirsin; hedef DC 15 CON kurtarma zarını geçemezse sonraki turunun sonuna kadar Restrained olur. 2 yükü vardır; uzun dinlenmede 1d2 yük yenilenir.",
+      "metin": "Bir yaratığa soğuk hasarı verdiğinde turda bir kez 1 yük harcayabilirsin; hedef DC 15 CON kurtarma zarını geçemezse sonraki turunun sonuna kadar Restrained olur. 2 yükü vardır; uzun dinlenmede 1d2 yük yenilenir.",
       "durum": "calisir",
       "not": "YAKINDA-SIFIR (kural sürümü 136) ile bağlandı."
      }
@@ -3796,7 +3873,7 @@
       "ad": "Işık İşareti (3 yük, uzun dinlenme 1d3)",
       "metin": "İsabet hâlinde 1 yük harcayarak ek 2d6 ışıltı hasarı eklersin ve hedefe bir sonraki saldırı avantajlı olur.",
       "durum": "kismi",
-      "not": "GECE-KATALOG-KALAN (kural sürümü 110) ile bağlandı: ek 2d6 ışıltı çalışır (yük varken her isabette kendiliğinden); sonraki saldırı avantajı yok; yük her savaş başında dolu (eşya yükünde dinlenme takibi yok); UD 1d2 yenilenme yerine tam."
+      "not": "GECE-KATALOG-KALAN (kural sürümü 110) ile bağlandı: ek 2d6 ışıltı çalışır (yük isabette sana sorulur, uzun dinlenmede 1d3 dolar); sonraki saldırı avantajı yok."
      },
      {
       "ad": "Gök İvmesi (1 yük, uzun dinlenme)",
@@ -3815,7 +3892,8 @@
        "tur": "kaynak",
        "id": "skylight-longbow",
        "sayi": 3,
-       "yenilenme": "uzun"
+       "yenilenme": "uzun",
+       "uzunZar": "1d3"
       },
       {
        "tur": "ekHasar",
@@ -3924,6 +4002,9 @@
     "riskler": "Üç çeyrek siper (+5 AC) ve tam siper yine geçerlidir. 5 ft içinde gören düşman varken veya 150 ft ötesinde atışlar dezavantajlıdır.",
     "kimlerKullanamaz": "Uyum yapmayan karakter kritik, siper yok sayma ve kule pasiflerini kullanamaz; Martial silah yetkinliği olmayan yetkinlik bonusunu ekleyemez."
    },
+   "silahEk": {
+    "kritik": 19
+   },
    "paket": {
     "s136": {
      "ozellikler": [
@@ -3998,13 +4079,13 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Hasar: 1d6 + 1 kuvvet hasarı; Ammunition, Light ve Loading özelliklidir (menzil 30/120 ft;",
+      "metin": "Hasar: 1d6 + 1 kuvvet hasarı; Ammunition, Light ve Loading özelliklidir (menzil 30/120 ft).",
       "durum": "calisir",
       "not": "YAKINDA-SIFIR (kural sürümü 136): taban silah hand-crossbow; fark (hasar türü kuvvet) silah özelliği gücüyle uygulanır."
      },
      {
       "ad": "Silahın ek etkisi",
-      "metin": "DEX kullanılır).",
+      "metin": "DEX kullanılır.",
       "durum": "calisir",
       "not": "YAKINDA-SIFIR (kural sürümü 136) ile bağlandı."
      },
@@ -4097,7 +4178,7 @@
      },
      {
       "ad": "Sarsan Ok",
-      "metin": "İsabet anında 1 yük harcayarak Large veya daha küçük hedefe DC 14 STR kurtarma zarı attırırsın; geçemezse 10 ft geri itilir (çarpma hasarı ve uçurum kuralları geçerlidir). 2 yükü vardır; uzun dinlenmede 1d2 yük yenilenir.",
+      "metin": "İsabet anında turda bir kez 1 yük harcayarak Large veya daha küçük hedefe DC 14 STR kurtarma zarı attırırsın; geçemezse 10 ft geri itilir (çarpma hasarı ve uçurum kuralları geçerlidir). 2 yükü vardır; uzun dinlenmede 1d2 yük yenilenir.",
       "durum": "calisir",
       "not": "YAKINDA-SIFIR (kural sürümü 136) ile bağlandı."
      }
@@ -4306,7 +4387,7 @@
      },
      {
       "ad": "Aşındıran Darbe (3 yük, UD 1d3)",
-      "metin": "İsabet anında 1 yük harcayarak hedefe DC 15 CON kurtarma zarı attırırsın; geçemezse 2 tur boyunca AC −2 alır ve 10 ft yarıçapında 3 tur süren yağ yüzeyi oluşur (ateş değerse tutuşur).",
+      "metin": "İsabet anında turda bir kez 1 yük harcayarak hedefe DC 15 CON kurtarma zarı attırırsın; geçemezse 2 tur boyunca AC −2 alır ve 10 ft yarıçapında 3 tur süren yağ yüzeyi oluşur (ateş değerse tutuşur).",
       "durum": "calisir",
       "not": "YAKINDA-SIFIR (kural sürümü 136) ile bağlandı."
      }
@@ -4645,7 +4726,7 @@
      },
      {
       "ad": "Batak Dumanı (2 yük, UD 1d2)",
-      "metin": "İsabet anında 1 yük harcayarak hedefin 5 ft çevresinde 2 tur süren zehir bulutu yüzeyi oluşturursun (DC 14 CON kurtarma zarını geçemeyen Poisoned olur).",
+      "metin": "İsabet anında turda bir kez 1 yük harcayarak hedefin 5 ft çevresinde 2 tur süren zehir bulutu yüzeyi oluşturursun (DC 14 CON kurtarma zarını geçemeyen Poisoned olur).",
       "durum": "kismi",
       "not": "YAKINDA-SIFIR (kural sürümü 136): zehir bulutunun kurtarma DC'si ve hasarı yüzey verisinden."
      }
@@ -5064,6 +5145,11 @@
     "riskler": "Süvari Hücumu ve binek kurtarma avantajını kullanamaz;",
     "kimlerKullanamaz": "Uyum yapmayan karakter Süvari Hücumu ve binek kurtarma avantajını kullanamaz; Martial silah yetkinliği olmayan yetkinlik bonusunu ekleyemez."
    },
+   "passive": {
+    "traits": [
+     "binekte-tutunur"
+    ]
+   },
    "paket": {
     "s136": {
      "ozellikler": [
@@ -5081,7 +5167,8 @@
          ],
          "kosul": [
           "binekte"
-         ]
+         ],
+         "surumMax": 200
         }
        ]
       },
@@ -5161,7 +5248,7 @@
      },
      {
       "ad": "Zincir Çekişi (3 yük, UD 1d3)",
-      "metin": "İsabet anında 1 yük harcayarak Large veya küçük hedefe DC 15 STR kurtarma zarı attırırsın; geçemezse sana doğru 5 ft çekilir ve bir sonraki turunun başına kadar Restrained olur (aynı anda en fazla bir yaratık bağlanabilir).",
+      "metin": "İsabet anında turda bir kez 1 yük harcayarak Large veya küçük hedefe DC 15 STR kurtarma zarı attırırsın; geçemezse sana doğru 5 ft çekilir ve bir sonraki turunun başına kadar Restrained olur (aynı anda en fazla bir yaratık bağlanabilir).",
       "durum": "calisir",
       "not": "YAKINDA-SIFIR (kural sürümü 136) ile bağlandı."
      }
@@ -5357,7 +5444,7 @@
      },
      {
       "ad": "Zırh Çatlağı (2 yük, UD 1d2)",
-      "metin": "Ağır zırhlı veya AC 17+ hedefe isabette 1 yük harcayarak sonraki turun sonuna kadar hedefin AC'sini −2 düşürürsün.",
+      "metin": "Ağır zırhlı veya AC 17+ hedefe isabette turda bir kez 1 yük harcayarak sonraki turun sonuna kadar hedefin AC'sini −2 düşürürsün.",
       "durum": "kismi",
       "not": "YAKINDA-SIFIR (kural sürümü 136): ağır zırh ayrımı yok; AC 17+ hedeflerde."
      }
@@ -5450,12 +5537,12 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Hasar: sabit 2 delici hasarı (1 + 1; Ammunition ve Loading özelliklidir (menzil 25/100 ft).",
+      "metin": "Hasar: sabit 2 delici hasarı (1 + 1; DEX eklenmez). Ammunition ve Loading özelliklidir (menzil 25/100 ft).",
       "durum": "calisir"
      },
      {
       "ad": "Silahın ek etkisi",
-      "metin": "DEX eklenmez) ve 1d6 zehir hasarı;",
+      "metin": "Her isabette 1d6 zehir hasarı.",
       "durum": "calisir",
       "not": "YAKINDA-SIFIR (kural sürümü 136): eşyanın zehir ek hasarı (1d6) silahın isabetinde (onHit)."
      },
@@ -5467,7 +5554,7 @@
      },
      {
       "ad": "Uyku İğnesi (3 yük, UD 1d3)",
-      "metin": "İsabet anında 1 yük harcayarak hedefe DC 14 CON kurtarma zarı attırırsın; geçemezse 2 tur Poisoned ve 1 tur Blinded olur.",
+      "metin": "İsabet anında turda bir kez 1 yük harcayarak hedefe DC 14 CON kurtarma zarı attırırsın; geçemezse 2 tur Poisoned ve 1 tur Blinded olur.",
       "durum": "kismi",
       "not": "YAKINDA-SIFIR (kural sürümü 136): uyku yerine Poisoned + Blinded (1 tur)."
      }
@@ -5562,18 +5649,18 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Hasar: 1d4 + 1 ezici hasarı ve 1d4 kuvvet hasarı; Ammunition özelliklidir (menzil 30/120 ft;",
+      "metin": "Hasar: 1d4 + 1 ezici hasarı ve 1d4 kuvvet hasarı; Ammunition özelliklidir (menzil 30/120 ft).",
       "durum": "calisir"
      },
      {
       "ad": "Silahın ek etkisi",
-      "metin": "DEX kullanılır; tek elle ateşlenir).",
+      "metin": "DEX kullanılır; tek elle ateşlenir.",
       "durum": "calisir",
       "not": "YAKINDA-SIFIR (kural sürümü 136): Sling SRD'de DEX ile ve tek elle atılır."
      },
      {
       "ad": "Sarsan Taş (2 yük, UD 1d2)",
-      "metin": "İsabet anında 1 yük harcayarak hedefe DC 14 CON kurtarma zarı attırırsın; geçemezse 10 ft geri itilir ve Prone olur.",
+      "metin": "İsabet anında turda bir kez 1 yük harcayarak hedefe DC 14 CON kurtarma zarı attırırsın; geçemezse 10 ft geri itilir ve Prone olur.",
       "durum": "calisir",
       "not": "YAKINDA-SIFIR (kural sürümü 136) ile bağlandı."
      }
@@ -5657,7 +5744,7 @@
      },
      {
       "ad": "Kıyı Üstünlüğü",
-      "metin": "Su altıgeninde veya su yüzeyinde duran hedeflere yapılan saldırı zarları avantajlı olur; isabet hâlinde hedefin su altıgeni donarak buz yüzeyine dönüşür.",
+      "metin": "Su altıgeninde veya su yüzeyinde duran hedeflere yapılan saldırı zarları avantajlı olur; isabet hâlinde turda bir kez hedefin su altıgeni donarak buz yüzeyine dönüşür.",
       "durum": "calisir",
       "not": "YAKINDA-SIFIR (kural sürümü 136) ile bağlandı."
      }
@@ -5687,7 +5774,20 @@
          "kosul": [
           "hedefSuda"
          ],
-         "turdaBir": true
+         "turdaBir": true,
+         "surumMax": 200
+        },
+        {
+         "tur": "yuzeyOlustur",
+         "tetik": "isabet",
+         "yuzey": "ice",
+         "sure": 2,
+         "kosul": [
+          "hedefSuda"
+         ],
+         "turdaBir": true,
+         "yaricapFt": 0,
+         "surumMin": 201
         }
        ]
       }
@@ -5958,6 +6058,9 @@
     ],
     "riskler": "Huge ve Gargantuan yaratıklar Koç Darbesi ile itilemez ve sersemletilemez; itme hedefi kendi yakın dövüş erişiminden çıkarabilir."
    },
+   "silahEk": {
+    "bonus": 2
+   },
    "paket": {
     "s136": {
      "ozellikler": [
@@ -6181,7 +6284,36 @@
          "kaynak": {
           "id": "y",
           "maliyet": 1
-         }
+         },
+         "surumMax": 200
+        },
+        {
+         "tur": "alanKurtulma",
+         "tetik": "eylem",
+         "sekil": "yayilim",
+         "boyFt": 10,
+         "save": {
+          "yetenek": "str",
+          "dc": 14,
+          "yari": true
+         },
+         "hasarlar": [
+          {
+           "zar": "2d6",
+           "hasarTuru": "thunder"
+          }
+         ],
+         "itme": {
+          "yon": "it",
+          "mesafeFt": 5
+         },
+         "yereSer": true,
+         "kaynak": {
+          "id": "y",
+          "maliyet": 1
+         },
+         "herkes": true,
+         "surumMin": 201
         }
        ]
       }
@@ -6310,7 +6442,7 @@
      },
      {
       "ad": "Rüzgâr İtişi (1 yük, KD)",
-      "metin": "İsabet anında 1 yük harcayarak (veya her kritik vuruşta yüksüz olarak) Large veya küçük hedefi 10 ft geri itersin (DC 13 STR kurtarma zarı engeller).",
+      "metin": "İsabet anında 1 yük harcayarak (veya turda bir kez kritik vuruşta yüksüz olarak) Large veya küçük hedefi 10 ft geri itersin (DC 13 STR kurtarma zarı engeller).",
       "durum": "calisir",
       "not": "YAKINDA-SIFIR (kural sürümü 136) ile bağlandı."
      }
@@ -6489,7 +6621,7 @@
      },
      {
       "ad": "Kuvvet Vuruşu (1 yük, KD)",
-      "metin": "İsabet anında 1 yük harcayarak ek 1d6 kuvvet hasarı eklersin ve Large veya küçük hedef DC 13 STR kurtarma zarını geçemezse 15 ft geri itilir (engele çarparsa çarpma hasarı alır).",
+      "metin": "İsabet anında turda bir kez 1 yük harcayarak ek 1d6 kuvvet hasarı eklersin ve Large veya küçük hedef DC 13 STR kurtarma zarını geçemezse 15 ft geri itilir (engele çarparsa çarpma hasarı alır).",
       "durum": "calisir",
       "not": "YAKINDA-SIFIR (kural sürümü 136) ile bağlandı."
      }
@@ -6690,7 +6822,7 @@
      },
      {
       "ad": "Sessiz Kesim (2 yük, UD 1d2)",
-      "metin": "Gizliyken (Hidden) yaptığın bir saldırıda 1 yük harcayarak ek 1d6 psişik hasarı eklersin ve saldırı sonrası gizliliğin bozulmaz.",
+      "metin": "Gizliyken (Hidden) yaptığın bir saldırıda turda bir kez 1 yük harcayarak ek 1d6 psişik hasarı eklersin ve saldırı sonrası gizliliğin bozulmaz.",
       "durum": "calisir",
       "not": "YAKINDA-SIFIR (kural sürümü 136) ile bağlandı."
      }
@@ -6964,7 +7096,7 @@
      },
      {
       "ad": "Körleştirici Ok (2 yük, UD 1d2)",
-      "metin": "İsabet hâlinde 1 yük harcayarak hedefe DC 14 CON kurtarma zarı attırırsın; geçemezse sonraki turunun sonuna kadar Blinded olur.",
+      "metin": "İsabet hâlinde turda bir kez 1 yük harcayarak hedefe DC 14 CON kurtarma zarı attırırsın; geçemezse sonraki turunun sonuna kadar Blinded olur.",
       "durum": "calisir",
       "not": "YAKINDA-SIFIR (kural sürümü 136) ile bağlandı."
      }
@@ -8196,7 +8328,7 @@
      },
      {
       "ad": "Ürperten Ok (3 yük, UD 1d3)",
-      "metin": "İsabet anında 1 yük harcayarak hedefe DC 15 WIS kurtarma zarı attırırsın; geçemezse 2 tur Frightened olur.",
+      "metin": "İsabet anında turda bir kez 1 yük harcayarak hedefe DC 15 WIS kurtarma zarı attırırsın; geçemezse 2 tur Frightened olur.",
       "durum": "calisir",
       "not": "YAKINDA-SIFIR (kural sürümü 136) ile bağlandı."
      }
@@ -10708,7 +10840,7 @@
      },
      {
       "ad": "Bumerang Kesimi (2 yük, UD 1d2)",
-      "metin": "Fırlatma saldırısı isabet ettiğinde 1 yük harcayarak hedefin 5 ft bitişiğindeki bir başka düşmana da baltanın dönüş yayında 1d12 + 1 kesici hasarı (DC 14 DEX geçerse yarı) vurursun.",
+      "metin": "Fırlatma saldırısı isabet ettiğinde turda bir kez 1 yük harcayarak hedefin 5 ft bitişiğindeki bir başka düşmana da baltanın dönüş yayında 1d12 + 1 kesici hasarı (DC 14 DEX geçerse yarı) vurursun.",
       "durum": "calisir",
       "not": "YAKINDA-SIFIR (kural sürümü 136) ile bağlandı."
      }
@@ -11020,7 +11152,7 @@
      },
      {
       "ad": "Çınlayan Tokmak (1 yük, KD)",
-      "metin": "İsabet anında 1 yük harcayarak hedefin 10 ft çevresindeki tüm düşmanlara 1d6 gürültü hasarı yayarsın; konsantrasyon sürdüren hedefler bu hasar için attıkları konsantrasyon kurtarma zarında dezavantaj alır.",
+      "metin": "İsabet anında turda bir kez 1 yük harcayarak hedefin 10 ft çevresindeki tüm düşmanlara 1d6 gürültü hasarı yayarsın; konsantrasyon sürdüren hedefler bu hasar için attıkları konsantrasyon kurtarma zarında dezavantaj alır.",
       "durum": "calisir",
       "not": "YAKINDA-SIFIR (kural sürümü 136) ile bağlandı."
      }
@@ -12220,6 +12352,9 @@
     "riskler": "15 ft menzil kısadır; ateş bağışıklığı olan yaratıklara karşı temel saldırı dahi 0 hasar vurur.",
     "kimlerKullanamaz": "Simple silah yetkinliği olmayan saldırı zarına yetkinlik bonusunu ekleyemez."
    },
+   "silahEk": {
+    "yakinDezYok": true
+   },
    "paket": {
     "s136": {
      "ozellikler": [
@@ -12332,6 +12467,9 @@
     "riskler": "15 ft menzil kısadır; suda tetiklenen zincir yakın dostlara da sıçrayabilir.",
     "kimlerKullanamaz": "Simple silah yetkinliği olmayan saldırı zarına yetkinlik bonusunu ekleyemez. Maliyet: 1450 GP · Ağırlık: 1 lb"
    },
+   "silahEk": {
+    "yakinDezYok": true
+   },
    "paket": {
     "s136": {
      "ozellikler": [
@@ -12433,6 +12571,10 @@
     ],
     "riskler": "Düz +1 saldırı bonusu yoktur; buz yüzeyi dostları da kaydırabilir.",
     "kimlerKullanamaz": "Simple silah yetkinliği olmayan saldırı zarına yetkinlik bonusunu ekleyemez. Maliyet: 480 GP · Ağırlık: 1 lb"
+   },
+   "silahEk": {
+    "yakinDezYok": true,
+    "ustalik": "slow"
    },
    "paket": {
     "s136": {
@@ -12617,7 +12759,8 @@
        "tur": "kaynak",
        "id": "ravenwing-leather",
        "sayi": 2,
-       "yenilenme": "uzun"
+       "yenilenme": "uzun",
+       "uzunZar": "1d2"
       },
       {
        "tur": "ucus",
@@ -12685,7 +12828,7 @@
       "ad": "Kuzgun Kanadı (2 yük, UD 1d2)",
       "metin": "Bonus eylemle 1 yük harcayarak 5 tur boyunca yürüme hızın kadar uçuş hızı (Fly) kazanırsın (konsantrasyon gerekmez).",
       "durum": "calisir",
-      "not": "GECE-KATALOG-KALAN (kural sürümü 110) ile bağlandı: yük her savaş başında dolu (eşya yükünde dinlenme takibi yok); UD 1d2 yenilenme yerine tam."
+      "not": "GECE-KATALOG-KALAN (kural sürümü 110) ile bağlandı; yük uzun dinlenmede 1d2 dolar."
      }
     ],
     "riskler": "Uçuş süresi havadayken biterse veya Prone/Incapacitated olunursa düşme hasarı kuralı uygulanır; tavanlı iç mekânlarda yükselme tavanla sınırlıdır.",
@@ -13027,7 +13170,8 @@
          "tip": "del",
          "turler": [
           "piercing"
-         ]
+         ],
+         "saldiri": "yakin"
         }
        ]
       }
@@ -15620,9 +15764,9 @@
     "ozellikler": [
      {
       "ad": "Kalkan",
-      "metin": "+2 AC sağlar.",
+      "metin": "Kalkanın kendi +2'sine ek olarak +2 AC sağlar (toplam +4).",
       "durum": "calisir",
-      "not": "Shield taşınmalı; kalkanın kendi +2'si + sihirli +2 (K8)"
+      "not": "Shield taşınmalı."
      },
      {
       "ad": "Kalkan ek etkisi",
@@ -15713,9 +15857,9 @@
     "ozellikler": [
      {
       "ad": "Kalkan",
-      "metin": "+2 AC sağlar.",
+      "metin": "Kalkanın kendi +2'sine ek olarak +2 AC sağlar (toplam +4).",
       "durum": "calisir",
-      "not": "Shield taşınmalı; kalkanın kendi +2'si + sihirli +2 (K8)"
+      "not": "Shield taşınmalı."
      },
      {
       "ad": "Kalkan ek etkisi",
@@ -15807,9 +15951,9 @@
     "ozellikler": [
      {
       "ad": "Kalkan",
-      "metin": "+2 AC sağlar.",
+      "metin": "Kalkanın kendi +2'sine ek olarak +2 AC sağlar (toplam +4).",
       "durum": "calisir",
-      "not": "Shield taşınmalı; kalkanın kendi +2'si + sihirli +2 (K8)"
+      "not": "Shield taşınmalı."
      },
      {
       "ad": "Kalkan ek etkisi",
@@ -15850,7 +15994,7 @@
     "ozellikler": [
      {
       "ad": "Kalkan",
-      "metin": "+2 AC sağlar ve ateş hasarına direnç verir.",
+      "metin": "Kalkanın kendi +2'sine ek olarak +2 AC sağlar (toplam +4) ve ateş hasarına direnç verir.",
       "durum": "calisir"
      },
      {
@@ -15937,7 +16081,7 @@
     "ozellikler": [
      {
       "ad": "Kalkan",
-      "metin": "+2 AC sağlar ve Perception kontrollerinde avantaj verir.",
+      "metin": "Kalkanın kendi +2'sine ek olarak +2 AC sağlar (toplam +4) ve Perception kontrollerinde avantaj verir.",
       "durum": "kismi",
       "not": "+2 AC çalışır; Perception avantajı yok (beceri düzeyinde avantaj kancası)"
      },
@@ -15974,7 +16118,22 @@
          "kaynak": {
           "id": "y",
           "maliyet": 1
-         }
+         },
+         "surumMax": 200
+        },
+        {
+         "tur": "yuzeyOlustur",
+         "tetik": "bonus",
+         "yuzey": "alan",
+         "yaricapFt": 10,
+         "sure": 2,
+         "karanlik": true,
+         "kaynak": {
+          "id": "y",
+          "maliyet": 1
+         },
+         "menzilFt": 0,
+         "surumMin": 201
         },
         {
          "tur": "bicim",
@@ -16020,7 +16179,7 @@
     "ozellikler": [
      {
       "ad": "Kalkan",
-      "metin": "+2 AC sağlar ve tüm kurtarma zarlarına +1 bonus verir.",
+      "metin": "Kalkanın kendi +2'sine ek olarak +2 AC sağlar (toplam +4) ve tüm kurtarma zarlarına +1 bonus verir.",
       "durum": "calisir"
      },
      {
@@ -16093,7 +16252,7 @@
     "ozellikler": [
      {
       "ad": "Kalkan",
-      "metin": "Kalkan yuvasında +2 AC sağlar ve aynı zamanda tek elli savaş silahı olarak kullanılır (1d8 + 2 delici hasarı, STR veya DEX seçilebilir).",
+      "metin": "Kalkan yuvasında kalkanın kendi +2'sine ek olarak +2 AC sağlar (toplam +4) ve aynı zamanda tek elli savaş silahı olarak kullanılır (1d8 + 2 delici hasarı, STR veya DEX seçilebilir).",
       "durum": "kismi",
       "not": "kalkan +2 AC çalışır (K8); kalkanla silah saldırısı (1d8 + 2 delici, STR/DEX, Vex) kancası yok, en yakın SRD silahı Rapier"
      },
@@ -16235,7 +16394,7 @@
     "ozellikler": [
      {
       "ad": "Kalkan",
-      "metin": "+2 AC sağlar ve ateş hasarına direnç verir.",
+      "metin": "Kalkanın kendi +2'sine ek olarak +2 AC sağlar (toplam +4) ve ateş hasarına direnç verir.",
       "durum": "calisir"
      },
      {
@@ -16361,7 +16520,7 @@
     "ozellikler": [
      {
       "ad": "Kalkan",
-      "metin": "+2 AC sağlar ve ateş hasarına direnç verir.",
+      "metin": "Kalkanın kendi +2'sine ek olarak +2 AC sağlar (toplam +4) ve ateş hasarına direnç verir.",
       "durum": "calisir"
      },
      {
@@ -16466,7 +16625,37 @@
           "hasarTuru": "fire",
           "sure": 10,
           "yanma": true
-         }
+         },
+         "surumMax": 200
+        },
+        {
+         "tur": "alanKurtulma",
+         "tetik": "eylem",
+         "sekil": "koni",
+         "boyFt": 15,
+         "save": {
+          "yetenek": "dex",
+          "dc": 14,
+          "yari": true
+         },
+         "hasarlar": [
+          {
+           "zar": "3d6",
+           "hasarTuru": "fire"
+          }
+         ],
+         "kaynak": {
+          "id": "y",
+          "maliyet": 1
+         },
+         "surekli": {
+          "zar": "1d4",
+          "hasarTuru": "fire",
+          "sure": 10,
+          "yanma": true
+         },
+         "herkes": true,
+         "surumMin": 201
         },
         {
          "tur": "zarEtkisi",
@@ -16512,13 +16701,13 @@
     "ozellikler": [
      {
       "ad": "Kalkan",
-      "metin": "+2 AC sağlar ve zorla itilme etkilerine karşı STR kurtarma zarlarında avantaj verir.",
+      "metin": "Kalkanın kendi +2'sine ek olarak +2 AC sağlar (toplam +4) ve zorla itilme etkilerine karşı STR kurtarma zarlarında avantaj verir.",
       "durum": "kismi",
       "not": "+2 AC çalışır; zorla itilmeye karşı STR kurtarma avantajı yok"
      },
      {
       "ad": "Dikenli İtiş",
-      "metin": "Bu kalkanı tutarken yaptığın her başarılı Shove (itme veya devirme) hamlesi hedefe ek olarak 1d8 delici hasarı ve 1d4 psişik hasarı verir; hedef DC 14 CON kurtarma zarını geçemezse 2 tur 1d4 kesici kanama alır (itme seçildiyse mesafe 10 ft olur).",
+      "metin": "Bu kalkanı tutarken yaptığın başarılı Shove (itme veya devirme) hamlesi turda bir kez hedefe ek olarak 1d8 delici hasarı ve 1d4 psişik hasarı verir; hedef DC 14 CON kurtarma zarını geçemezse 2 tur 1d4 kesici kanama alır (itme seçildiyse mesafe 10 ft olur).",
       "durum": "kismi",
       "not": "YAKINDA-SIFIR (kural sürümü 136): kalkanla birine Prone verince 1d8 delici (psişik, kanama ve itme ekleri yok)."
      }
@@ -18256,6 +18445,18 @@
          ],
          "basarisizCekFt": 10,
          "basarisizDurum": "Prone"
+        },
+        {
+         "tur": "bicim",
+         "tetik": "bonus",
+         "id": "kaltak-form",
+         "sure": "kalici",
+         "ekHasar": "2d6",
+         "hasarTuru": "slashing",
+         "kosul": [
+          "hedefDurum:Restrained"
+         ],
+         "surumMin": 201
         }
        ]
       },
@@ -20008,7 +20209,7 @@
      },
      {
       "ad": "Hızlı Cantrip (1 yük, KD)",
-      "metin": "Normalde 1 Eylem döküm süresine sahip bildiğin bir cantrip'i bonus eylemle yaparsın (aynı tur eyleminle başka bir büyü ya da saldırı yapmaya devam edebilirsin).",
+      "metin": "Normalde 1 Eylem döküm süresine sahip bildiğin bir cantrip'i bonus eylemle yaparsın (aynı tur eyleminle saldırabilir ya da başka bir cantrip yapabilirsin; 1. seviye ve üstü büyü yapamazsın).",
       "durum": "calisir",
       "not": "YAKINDA-SIFIR (kural sürümü 136): bir cantrip'i bonus eylemle yaparsın (yük harcanır; eylem cantrip'inden sonra da kullanılabilir)."
      }
@@ -20901,7 +21102,15 @@
          "tur": "kaynak",
          "id": "y",
          "sayi": 1,
-         "yenilenme": "kisa"
+         "yenilenme": "kisa",
+         "surumMax": 200
+        },
+        {
+         "tur": "kaynak",
+         "id": "y2",
+         "sayi": 1,
+         "yenilenme": "kisa",
+         "surumMin": 201
         },
         {
          "tur": "isinlan",
@@ -20911,7 +21120,19 @@
          "kaynak": {
           "id": "y",
           "maliyet": 1
-         }
+         },
+         "surumMax": 200
+        },
+        {
+         "tur": "isinlan",
+         "tetik": "bonus",
+         "mesafeFt": 30,
+         "gorus": true,
+         "kaynak": {
+          "id": "y2",
+          "maliyet": 1
+         },
+         "surumMin": 201
         },
         {
          "tur": "hasar",
@@ -22124,7 +22345,7 @@
     "ozellikler": [
      {
       "ad": "Aydınlık Avı",
-      "metin": "Parlak ışık altındaki bir altıgende duran (gündüz açık alan, meşale, Daylight veya parlayan etki altında) bir yaratığa silah veya büyüyle hasar verdiğinde saldırı/büyü başına +2 ışıltı hasarı eklenir (Magic Missile gibi çok oklu büyülerde hedef başına en fazla bir kez).",
+      "metin": "Parlak ışık altındaki bir altıgende duran (gündüz açık alan, meşale, Daylight veya parlayan etki altında) bir yaratığa silah veya büyüyle hasar verdiğinde +2 ışıltı hasarı eklenir (silahta her isabette, büyüde turda bir kez).",
       "durum": "kismi",
       "not": "YAKINDA-SIFIR (kural sürümü 136): kurtarmalı büyüde turda bir hedefe."
      }
@@ -22143,7 +22364,7 @@
          "tur": "ekHasar",
          "zar": 2,
          "hasarTuru": "radiant",
-         "saldiri": "hepsi",
+         "saldiri": "silah",
          "kosul": [
           "hedefParlak"
          ]
@@ -23591,7 +23812,22 @@
          "kaynak": {
           "id": "y",
           "maliyet": 1
-         }
+         },
+         "surumMax": 200
+        },
+        {
+         "tur": "kaynakYenile",
+         "tetik": "bonus",
+         "yenile": {
+          "id": "focus",
+          "maliyet": 2
+         },
+         "enCok": 2,
+         "kaynak": {
+          "id": "y",
+          "maliyet": 1
+         },
+         "surumMin": 201
         }
        ]
       },
@@ -23744,7 +23980,7 @@
       "ad": "Acil Müdahale (2 yük, UD 1d2)",
       "metin": "Bonus eylemle 1 yük harcayarak 1. seviye Healing Word (60 ft, 2d4 + 2 can) yaparsın; ya da eylemle 2 yük harcayarak 15 ft çevrendeki en fazla 3 dostu 1d6 + 2 can iyileştirirsin.",
       "durum": "kismi",
-      "not": "GECE-KATALOG-KALAN (kural sürümü 110) ile bağlandı: bonus eylem kolu çalışır; eylemle 3 dosta 1d6 + 2 kolu yok; yük her savaş başında dolu (eşya yükünde dinlenme takibi yok); UD 1d2 yenilenme yerine tam."
+      "not": "GECE-KATALOG-KALAN (kural sürümü 110) ile bağlandı: bonus eylem kolu çalışır, yük uzun dinlenmede 1d2 dolar; eylemle 3 dosta 1d6 + 2 kolu yok."
      }
     ],
     "riskler": "Undead ve Construct dostlara şifa işlemez; 2 yükü toplu şifaya harcamak acil tekil kaldırma hakkını tüketir.",
@@ -23757,7 +23993,8 @@
        "tur": "kaynak",
        "id": "silverthread-locket",
        "sayi": 2,
-       "yenilenme": "uzun"
+       "yenilenme": "uzun",
+       "uzunZar": "1d2"
       },
       {
        "tur": "iyilestirme",
@@ -27044,7 +27281,7 @@
      "ozellikler": [
       {
        "id": "o0",
-       "ad": "Nasıl kullanılır",
+       "ad": "Sinkhole Orb",
        "ilkeller": [
         {
          "tur": "kaynak",
@@ -27088,7 +27325,7 @@
      "ozellikler": [
       {
        "id": "o0",
-       "ad": "Nasıl kullanılır",
+       "ad": "Sinkhole Orb",
        "ilkeller": [
         {
          "tur": "kaynak",
@@ -27164,7 +27401,7 @@
      "ozellikler": [
       {
        "id": "o0",
-       "ad": "Nasıl kullanılır",
+       "ad": "Sparkburst Flask",
        "ilkeller": [
         {
          "tur": "kaynak",
@@ -27203,7 +27440,7 @@
      "ozellikler": [
       {
        "id": "o0",
-       "ad": "Nasıl kullanılır",
+       "ad": "Sparkburst Flask",
        "ilkeller": [
         {
          "tur": "kaynak",
@@ -27274,7 +27511,7 @@
      "ozellikler": [
       {
        "id": "o0",
-       "ad": "Nasıl kullanılır",
+       "ad": "Rimeburst Orb",
        "ilkeller": [
         {
          "tur": "kaynak",
@@ -27318,7 +27555,7 @@
      "ozellikler": [
       {
        "id": "o0",
-       "ad": "Nasıl kullanılır",
+       "ad": "Rimeburst Orb",
        "ilkeller": [
         {
          "tur": "kaynak",
@@ -27394,7 +27631,7 @@
      "ozellikler": [
       {
        "id": "o0",
-       "ad": "Nasıl kullanılır",
+       "ad": "Flashblind Capsule",
        "ilkeller": [
         {
          "tur": "kaynak",
@@ -27439,7 +27676,7 @@
      "ozellikler": [
       {
        "id": "o0",
-       "ad": "Nasıl kullanılır",
+       "ad": "Flashblind Capsule",
        "ilkeller": [
         {
          "tur": "kaynak",
@@ -27531,7 +27768,7 @@
      "ozellikler": [
       {
        "id": "o0",
-       "ad": "Nasıl kullanılır",
+       "ad": "Websac Bomb",
        "ilkeller": [
         {
          "tur": "kaynak",
@@ -27570,7 +27807,7 @@
      "ozellikler": [
       {
        "id": "o0",
-       "ad": "Nasıl kullanılır",
+       "ad": "Websac Bomb",
        "ilkeller": [
         {
          "tur": "kaynak",
@@ -27641,7 +27878,7 @@
      "ozellikler": [
       {
        "id": "o0",
-       "ad": "Nasıl kullanılır",
+       "ad": "Shrapnel Nailbomb",
        "ilkeller": [
         {
          "tur": "kaynak",
@@ -27685,7 +27922,7 @@
      "ozellikler": [
       {
        "id": "o0",
-       "ad": "Nasıl kullanılır",
+       "ad": "Shrapnel Nailbomb",
        "ilkeller": [
         {
          "tur": "kaynak",
@@ -27749,8 +27986,8 @@
      {
       "ad": "Nasıl kullanılır",
       "metin": "Attack eylemindeki saldırılarından birinin yerine 30 ft içinde görebildiğin bir altıgene fırlatılır. 15 ft yarıçaptaki yerdeki (uçmayan) her yaratık DC 14 STR kurtarma zarı atar; geçemezse 2d6 ezici hasarı alır, Prone olur ve bu hasardan doğan konsantrasyon kurtarma zarında dezavantaj alır (geçerse yarı hasar, düşmez).",
-      "durum": "kismi",
-      "not": "TEMIZLIK-DND (kural sürümü 137): konsantrasyon dezavantajı bu hasarın kurtarmasında değil, hasardan sonra 1 tur."
+      "durum": "calisir",
+      "not": "TEMIZLIK-DND (kural sürümü 137) ve METIN-DUZELT (201) ile tamamlandı."
      }
     ],
     "riskler": "Uçan ve süzülen hedefleri etkilemez; 15 ft içindeki dost yaratıklar da sarsıntıya yakalanır.",
@@ -27761,7 +27998,7 @@
      "ozellikler": [
       {
        "id": "o0",
-       "ad": "Nasıl kullanılır",
+       "ad": "Tremor Sphere",
        "ilkeller": [
         {
          "tur": "kaynak",
@@ -27805,7 +28042,7 @@
      "ozellikler": [
       {
        "id": "o0",
-       "ad": "Nasıl kullanılır",
+       "ad": "Tremor Sphere",
        "ilkeller": [
         {
          "tur": "kaynak",
@@ -27882,7 +28119,7 @@
      "ozellikler": [
       {
        "id": "o0",
-       "ad": "Nasıl kullanılır",
+       "ad": "Dreadcenser Bomb",
        "ilkeller": [
         {
          "tur": "kaynak",
@@ -27926,7 +28163,7 @@
      "ozellikler": [
       {
        "id": "o0",
-       "ad": "Nasıl kullanılır",
+       "ad": "Dreadcenser Bomb",
        "ilkeller": [
         {
          "tur": "kaynak",
@@ -28003,7 +28240,7 @@
      "ozellikler": [
       {
        "id": "o0",
-       "ad": "Nasıl kullanılır",
+       "ad": "Haste Spore Pod",
        "ilkeller": [
         {
          "tur": "kaynak",
@@ -28040,7 +28277,7 @@
      "ozellikler": [
       {
        "id": "o0",
-       "ad": "Nasıl kullanılır",
+       "ad": "Haste Spore Pod",
        "ilkeller": [
         {
          "tur": "kaynak",
@@ -28109,7 +28346,7 @@
      "ozellikler": [
       {
        "id": "o0",
-       "ad": "Nasıl kullanılır",
+       "ad": "Armor-Piercing Canister",
        "ilkeller": [
         {
          "tur": "kaynak",
@@ -28148,7 +28385,7 @@
      "ozellikler": [
       {
        "id": "o0",
-       "ad": "Nasıl kullanılır",
+       "ad": "Armor-Piercing Canister",
        "ilkeller": [
         {
          "tur": "kaynak",
@@ -28220,7 +28457,7 @@
      "ozellikler": [
       {
        "id": "o0",
-       "ad": "Nasıl kullanılır",
+       "ad": "Enthralling Mist Vial",
        "ilkeller": [
         {
          "tur": "kaynak",
@@ -28254,7 +28491,7 @@
      "ozellikler": [
       {
        "id": "o0",
-       "ad": "Nasıl kullanılır",
+       "ad": "Enthralling Mist Vial",
        "ilkeller": [
         {
          "tur": "kaynak",
@@ -28320,7 +28557,7 @@
      "ozellikler": [
       {
        "id": "o0",
-       "ad": "Nasıl kullanılır",
+       "ad": "Cinder Cluster Bomb",
        "ilkeller": [
         {
          "tur": "kaynak",
@@ -28363,7 +28600,7 @@
      "ozellikler": [
       {
        "id": "o0",
-       "ad": "Nasıl kullanılır",
+       "ad": "Cinder Cluster Bomb",
        "ilkeller": [
         {
          "tur": "kaynak",
@@ -28438,7 +28675,7 @@
      "ozellikler": [
       {
        "id": "o0",
-       "ad": "Nasıl kullanılır",
+       "ad": "Watersplash Arrow",
        "ilkeller": [
         {
          "tur": "kaynak",
@@ -28506,7 +28743,7 @@
      "ozellikler": [
       {
        "id": "o0",
-       "ad": "Nasıl kullanılır",
+       "ad": "Steamveil Arrow",
        "ilkeller": [
         {
          "tur": "kaynak",
@@ -28574,7 +28811,7 @@
      "ozellikler": [
       {
        "id": "o0",
-       "ad": "Nasıl kullanılır",
+       "ad": "Hoarfrost Arrow",
        "ilkeller": [
         {
          "tur": "kaynak",
@@ -28651,7 +28888,7 @@
      "ozellikler": [
       {
        "id": "o0",
-       "ad": "Nasıl kullanılır",
+       "ad": "Roaring Knockback Arrow",
        "ilkeller": [
         {
          "tur": "kaynak",
@@ -28733,7 +28970,7 @@
      "ozellikler": [
       {
        "id": "o0",
-       "ad": "Nasıl kullanılır",
+       "ad": "Blightbone Arrow",
        "ilkeller": [
         {
          "tur": "kaynak",
@@ -28809,7 +29046,7 @@
      "ozellikler": [
       {
        "id": "o0",
-       "ad": "Nasıl kullanılır",
+       "ad": "Arcing Bolt Arrow",
        "ilkeller": [
         {
          "tur": "kaynak",
@@ -28894,7 +29131,7 @@
      "ozellikler": [
       {
        "id": "o0",
-       "ad": "Nasıl kullanılır",
+       "ad": "Splitflight Arrow",
        "ilkeller": [
         {
          "tur": "kaynak",
@@ -28965,7 +29202,7 @@
      "ozellikler": [
       {
        "id": "o0",
-       "ad": "Nasıl kullanılır",
+       "ad": "Transposition Arrow",
        "ilkeller": [
         {
          "tur": "kaynak",
@@ -29021,7 +29258,7 @@
      "ozellikler": [
       {
        "id": "o0",
-       "ad": "Nasıl kullanılır",
+       "ad": "Spellsever Arrow",
        "ilkeller": [
         {
          "tur": "kaynak",
@@ -29098,7 +29335,7 @@
      "ozellikler": [
       {
        "id": "o0",
-       "ad": "Nasıl kullanılır",
+       "ad": "Knockdown Blunt Arrow",
        "ilkeller": [
         {
          "tur": "kaynak",
@@ -29170,7 +29407,7 @@
      "ozellikler": [
       {
        "id": "o0",
-       "ad": "Nasıl kullanılır",
+       "ad": "Blessed Mending Arrow",
        "ilkeller": [
         {
          "tur": "kaynak",
@@ -29227,7 +29464,7 @@
      "ozellikler": [
       {
        "id": "o0",
-       "ad": "Nasıl kullanılır",
+       "ad": "Shadowpierce Arrow",
        "ilkeller": [
         {
          "tur": "kaynak",
@@ -29320,7 +29557,7 @@
      "ozellikler": [
       {
        "id": "o0",
-       "ad": "Nasıl kullanılır",
+       "ad": "Oil of Precision",
        "ilkeller": [
         {
          "tur": "kaynak",
@@ -29385,7 +29622,7 @@
      "ozellikler": [
       {
        "id": "o0",
-       "ad": "Nasıl kullanılır",
+       "ad": "Oil of Combustion",
        "ilkeller": [
         {
          "tur": "kaynak",
@@ -29460,7 +29697,7 @@
      "ozellikler": [
       {
        "id": "o0",
-       "ad": "Nasıl kullanılır",
+       "ad": "Magebane Venom",
        "ilkeller": [
         {
          "tur": "kaynak",
@@ -29536,7 +29773,7 @@
      "ozellikler": [
       {
        "id": "o0",
-       "ad": "Nasıl kullanılır",
+       "ad": "Arsonist's Tincture",
        "ilkeller": [
         {
          "tur": "kaynak",
@@ -29645,7 +29882,7 @@
      "ozellikler": [
       {
        "id": "o0",
-       "ad": "Nasıl kullanılır",
+       "ad": "Oil of Hexing",
        "ilkeller": [
         {
          "tur": "kaynak",
@@ -29721,7 +29958,7 @@
      "ozellikler": [
       {
        "id": "o0",
-       "ad": "Nasıl kullanılır",
+       "ad": "Drowsleep Venom",
        "ilkeller": [
         {
          "tur": "kaynak",
@@ -29793,7 +30030,7 @@
      "ozellikler": [
       {
        "id": "o0",
-       "ad": "Nasıl kullanılır",
+       "ad": "Crawler Paralytic",
        "ilkeller": [
         {
          "tur": "kaynak",
@@ -29866,7 +30103,7 @@
      "ozellikler": [
       {
        "id": "o0",
-       "ad": "Nasıl kullanılır",
+       "ad": "Crimson Wyrm Toxin",
        "ilkeller": [
         {
          "tur": "kaynak",
@@ -30137,7 +30374,7 @@
      "ozellikler": [
       {
        "id": "o0",
-       "ad": "Nasıl kullanılır",
+       "ad": "Angelic Reprieve Potion",
        "ilkeller": [
         {
          "tur": "kaynak",
@@ -30222,7 +30459,7 @@
      "ozellikler": [
       {
        "id": "o0",
-       "ad": "Nasıl kullanılır",
+       "ad": "Elixir of Bloodlust",
        "ilkeller": [
         {
          "tur": "kaynak",
@@ -30303,7 +30540,7 @@
      "ozellikler": [
       {
        "id": "o0",
-       "ad": "Nasıl kullanılır",
+       "ad": "Elixir of Vigilance",
        "ilkeller": [
         {
          "tur": "kaynak",
@@ -30362,7 +30599,7 @@
      "ozellikler": [
       {
        "id": "o0",
-       "ad": "Nasıl kullanılır",
+       "ad": "Elixir of Viciousness",
        "ilkeller": [
         {
          "tur": "kaynak",
@@ -30421,7 +30658,7 @@
      "ozellikler": [
       {
        "id": "o0",
-       "ad": "Nasıl kullanılır",
+       "ad": "Elixir of Battlemage Focus",
        "ilkeller": [
         {
          "tur": "kaynak",
@@ -30480,7 +30717,7 @@
      "ozellikler": [
       {
        "id": "o0",
-       "ad": "Nasıl kullanılır",
+       "ad": "Elixir of Peerless Focus",
        "ilkeller": [
         {
          "tur": "kaynak",
@@ -32505,7 +32742,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Mace: 1d6 ezici; ustalığı Sap.",
+      "metin": "Taban Mace: 1d6 ezici; ustalığı Sap. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Cleric sınıfında o özellik yoktur (çoklu sınıfla gelir).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `mace` (data/esya-silah-bagi.json)."
      },
@@ -32553,7 +32790,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Mace: 1d6 ezici; ustalığı Sap. Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
+      "metin": "Taban Mace: 1d6 ezici; ustalığı Sap. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Cleric sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `mace` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
      },
@@ -32601,7 +32838,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Mace: 1d6 ezici; ustalığı Sap. Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
+      "metin": "Taban Mace: 1d6 ezici; ustalığı Sap. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Cleric sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `mace` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
      },
@@ -32655,7 +32892,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Mace: 1d6 ezici; ustalığı Sap. Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
+      "metin": "Taban Mace: 1d6 ezici; ustalığı Sap. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Cleric sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `mace` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
      },
@@ -32709,7 +32946,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Mace: 1d6 ezici; ustalığı Sap. Saldırı ve hasar zarlarına +2 (yalnız bu silahla).",
+      "metin": "Taban Mace: 1d6 ezici; ustalığı Sap. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Cleric sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +2 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `mace` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
      },
@@ -32763,7 +33000,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Mace: 1d6 ezici; ustalığı Sap. Saldırı ve hasar zarlarına +2 (yalnız bu silahla).",
+      "metin": "Taban Mace: 1d6 ezici; ustalığı Sap. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Cleric sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +2 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `mace` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
      },
@@ -32817,7 +33054,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Mace: 1d6 ezici; ustalığı Sap. Saldırı ve hasar zarlarına +3 (yalnız bu silahla).",
+      "metin": "Taban Mace: 1d6 ezici; ustalığı Sap. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Cleric sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +3 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `mace` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
      },
@@ -32871,7 +33108,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Quarterstaff: 1d8 kuvvet (INT); Versatile, Thrown; menzil 60/120 ft (geri döner); ustalığı Topple.",
+      "metin": "Taban Quarterstaff: 1d8 kuvvet (INT); Versatile, Thrown; menzil 60/120 ft (geri döner); ustalığı Topple. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Wizard sınıfında o özellik yoktur (çoklu sınıfla gelir).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `quarterstaff` (data/esya-silah-bagi.json)."
      },
@@ -32953,7 +33190,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Quarterstaff: 1d8 kuvvet (INT); Versatile, Thrown; menzil 60/120 ft (geri döner); ustalığı Topple. Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
+      "metin": "Taban Quarterstaff: 1d8 kuvvet (INT); Versatile, Thrown; menzil 60/120 ft (geri döner); ustalığı Topple. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Wizard sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `quarterstaff` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
      },
@@ -33035,7 +33272,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Quarterstaff: 1d8 kuvvet (INT); Versatile, Thrown; menzil 60/120 ft (geri döner); ustalığı Topple. Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
+      "metin": "Taban Quarterstaff: 1d8 kuvvet (INT); Versatile, Thrown; menzil 60/120 ft (geri döner); ustalığı Topple. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Wizard sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `quarterstaff` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
      },
@@ -33123,7 +33360,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Quarterstaff: 1d8 kuvvet (INT); Versatile, Thrown; menzil 60/120 ft (geri döner); ustalığı Topple. Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
+      "metin": "Taban Quarterstaff: 1d8 kuvvet (INT); Versatile, Thrown; menzil 60/120 ft (geri döner); ustalığı Topple. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Wizard sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `quarterstaff` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
      },
@@ -33211,7 +33448,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Quarterstaff: 1d8 kuvvet (INT); Versatile, Thrown; menzil 60/120 ft (geri döner); ustalığı Topple. Saldırı ve hasar zarlarına +2 (yalnız bu silahla).",
+      "metin": "Taban Quarterstaff: 1d8 kuvvet (INT); Versatile, Thrown; menzil 60/120 ft (geri döner); ustalığı Topple. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Wizard sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +2 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `quarterstaff` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
      },
@@ -33299,7 +33536,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Quarterstaff: 1d8 kuvvet (INT); Versatile, Thrown; menzil 60/120 ft (geri döner); ustalığı Topple. Saldırı ve hasar zarlarına +2 (yalnız bu silahla).",
+      "metin": "Taban Quarterstaff: 1d8 kuvvet (INT); Versatile, Thrown; menzil 60/120 ft (geri döner); ustalığı Topple. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Wizard sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +2 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `quarterstaff` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
      },
@@ -33387,7 +33624,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Quarterstaff: 1d8 kuvvet (INT); Versatile, Thrown; menzil 60/120 ft (geri döner); ustalığı Topple. Saldırı ve hasar zarlarına +3 (yalnız bu silahla).",
+      "metin": "Taban Quarterstaff: 1d8 kuvvet (INT); Versatile, Thrown; menzil 60/120 ft (geri döner); ustalığı Topple. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Wizard sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +3 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `quarterstaff` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
      },
@@ -33471,7 +33708,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Dart: 1d8 ışıltı (CHA); Finesse, Thrown; menzil 60/120 ft; ustalığı Vex.",
+      "metin": "Taban Dart: 1d8 ışıltı (CHA); Finesse, Thrown; menzil 60/120 ft; ustalığı Vex. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Sorcerer sınıfında o özellik yoktur (çoklu sınıfla gelir).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `dart` (data/esya-silah-bagi.json)."
      },
@@ -33551,7 +33788,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Dart: 1d8 ışıltı (CHA); Finesse, Thrown; menzil 60/120 ft; ustalığı Vex. Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
+      "metin": "Taban Dart: 1d8 ışıltı (CHA); Finesse, Thrown; menzil 60/120 ft; ustalığı Vex. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Sorcerer sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `dart` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
      },
@@ -33631,7 +33868,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Dart: 1d8 ışıltı (CHA); Finesse, Thrown; menzil 60/120 ft; ustalığı Vex. Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
+      "metin": "Taban Dart: 1d8 ışıltı (CHA); Finesse, Thrown; menzil 60/120 ft; ustalığı Vex. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Sorcerer sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `dart` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
      },
@@ -33717,7 +33954,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Dart: 1d8 ışıltı (CHA); Finesse, Thrown; menzil 60/120 ft; ustalığı Vex. Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
+      "metin": "Taban Dart: 1d8 ışıltı (CHA); Finesse, Thrown; menzil 60/120 ft; ustalığı Vex. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Sorcerer sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `dart` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
      },
@@ -33803,7 +34040,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Dart: 1d8 ışıltı (CHA); Finesse, Thrown; menzil 60/120 ft; ustalığı Vex. Saldırı ve hasar zarlarına +2 (yalnız bu silahla).",
+      "metin": "Taban Dart: 1d8 ışıltı (CHA); Finesse, Thrown; menzil 60/120 ft; ustalığı Vex. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Sorcerer sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +2 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `dart` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
      },
@@ -33889,7 +34126,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Dart: 1d8 ışıltı (CHA); Finesse, Thrown; menzil 60/120 ft; ustalığı Vex. Saldırı ve hasar zarlarına +2 (yalnız bu silahla).",
+      "metin": "Taban Dart: 1d8 ışıltı (CHA); Finesse, Thrown; menzil 60/120 ft; ustalığı Vex. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Sorcerer sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +2 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `dart` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
      },
@@ -33975,7 +34212,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Dart: 1d8 ışıltı (CHA); Finesse, Thrown; menzil 60/120 ft; ustalığı Vex. Saldırı ve hasar zarlarına +3 (yalnız bu silahla).",
+      "metin": "Taban Dart: 1d8 ışıltı (CHA); Finesse, Thrown; menzil 60/120 ft; ustalığı Vex. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Sorcerer sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +3 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `dart` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
      },
@@ -34058,7 +34295,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Dagger: 1d6 gürültü (CHA); Finesse, Light, Thrown; menzil 30/60 ft; ustalığı Nick.",
+      "metin": "Taban Dagger: 1d6 gürültü (CHA); Finesse, Light, Thrown; menzil 30/60 ft; ustalığı Nick. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Bard sınıfında o özellik yoktur (çoklu sınıfla gelir).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `dagger` (data/esya-silah-bagi.json)."
      },
@@ -34139,7 +34376,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Dagger: 1d6 gürültü (CHA); Finesse, Light, Thrown; menzil 30/60 ft; ustalığı Nick. Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
+      "metin": "Taban Dagger: 1d6 gürültü (CHA); Finesse, Light, Thrown; menzil 30/60 ft; ustalığı Nick. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Bard sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `dagger` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
      },
@@ -34220,7 +34457,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Dagger: 1d6 gürültü (CHA); Finesse, Light, Thrown; menzil 30/60 ft; ustalığı Nick. Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
+      "metin": "Taban Dagger: 1d6 gürültü (CHA); Finesse, Light, Thrown; menzil 30/60 ft; ustalığı Nick. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Bard sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `dagger` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
      },
@@ -34307,7 +34544,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Dagger: 1d6 gürültü (CHA); Finesse, Light, Thrown; menzil 30/60 ft; ustalığı Nick. Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
+      "metin": "Taban Dagger: 1d6 gürültü (CHA); Finesse, Light, Thrown; menzil 30/60 ft; ustalığı Nick. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Bard sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `dagger` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
      },
@@ -34394,7 +34631,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Dagger: 1d6 gürültü (CHA); Finesse, Light, Thrown; menzil 30/60 ft; ustalığı Nick. Saldırı ve hasar zarlarına +2 (yalnız bu silahla).",
+      "metin": "Taban Dagger: 1d6 gürültü (CHA); Finesse, Light, Thrown; menzil 30/60 ft; ustalığı Nick. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Bard sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +2 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `dagger` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
      },
@@ -34481,7 +34718,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Dagger: 1d6 gürültü (CHA); Finesse, Light, Thrown; menzil 30/60 ft; ustalığı Nick. Saldırı ve hasar zarlarına +2 (yalnız bu silahla).",
+      "metin": "Taban Dagger: 1d6 gürültü (CHA); Finesse, Light, Thrown; menzil 30/60 ft; ustalığı Nick. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Bard sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +2 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `dagger` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
      },
@@ -34568,7 +34805,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Dagger: 1d6 gürültü (CHA); Finesse, Light, Thrown; menzil 30/60 ft; ustalığı Nick. Saldırı ve hasar zarlarına +3 (yalnız bu silahla).",
+      "metin": "Taban Dagger: 1d6 gürültü (CHA); Finesse, Light, Thrown; menzil 30/60 ft; ustalığı Nick. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Bard sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +3 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `dagger` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
      },
@@ -35229,7 +35466,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Handaxe: 1d6 kesici; Light, Thrown; menzil 20/60 ft; ustalığı Vex.",
+      "metin": "Taban Handaxe: 1d6 kesici; Light, Thrown; menzil 20/60 ft; ustalığı Vex. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Monk sınıfında o özellik yoktur (çoklu sınıfla gelir).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `handaxe` (data/esya-silah-bagi.json)."
      },
@@ -35281,7 +35518,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Handaxe: 1d6 kesici; Light, Thrown; menzil 20/60 ft; ustalığı Vex. Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
+      "metin": "Taban Handaxe: 1d6 kesici; Light, Thrown; menzil 20/60 ft; ustalığı Vex. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Monk sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `handaxe` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
      },
@@ -35333,7 +35570,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Handaxe: 1d6 kesici; Light, Thrown; menzil 20/60 ft; ustalığı Vex. Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
+      "metin": "Taban Handaxe: 1d6 kesici; Light, Thrown; menzil 20/60 ft; ustalığı Vex. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Monk sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `handaxe` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
      },
@@ -35391,7 +35628,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Handaxe: 1d6 kesici; Light, Thrown; menzil 20/60 ft; ustalığı Vex. Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
+      "metin": "Taban Handaxe: 1d6 kesici; Light, Thrown; menzil 20/60 ft; ustalığı Vex. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Monk sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `handaxe` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
      },
@@ -35449,7 +35686,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Handaxe: 1d6 kesici; Light, Thrown; menzil 20/60 ft; ustalığı Vex. Saldırı ve hasar zarlarına +2 (yalnız bu silahla).",
+      "metin": "Taban Handaxe: 1d6 kesici; Light, Thrown; menzil 20/60 ft; ustalığı Vex. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Monk sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +2 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `handaxe` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
      },
@@ -35507,7 +35744,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Handaxe: 1d6 kesici; Light, Thrown; menzil 20/60 ft; ustalığı Vex. Saldırı ve hasar zarlarına +2 (yalnız bu silahla).",
+      "metin": "Taban Handaxe: 1d6 kesici; Light, Thrown; menzil 20/60 ft; ustalığı Vex. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Monk sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +2 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `handaxe` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
      },
@@ -35565,7 +35802,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Handaxe: 1d6 kesici; Light, Thrown; menzil 20/60 ft; ustalığı Vex. Saldırı ve hasar zarlarına +3 (yalnız bu silahla).",
+      "metin": "Taban Handaxe: 1d6 kesici; Light, Thrown; menzil 20/60 ft; ustalığı Vex. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Monk sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +3 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `handaxe` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
      },
@@ -36002,7 +36239,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Sickle: 1d4 kesici; Light, Thrown; menzil 20/60 ft (geri döner); ustalığı Nick.",
+      "metin": "Taban Sickle: 1d4 kesici; Light, Thrown; menzil 20/60 ft (geri döner); ustalığı Nick. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Druid sınıfında o özellik yoktur (çoklu sınıfla gelir).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `sickle` (data/esya-silah-bagi.json)."
      },
@@ -36078,7 +36315,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Sickle: 1d4 kesici; Light, Thrown; menzil 20/60 ft (geri döner); ustalığı Nick. Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
+      "metin": "Taban Sickle: 1d4 kesici; Light, Thrown; menzil 20/60 ft (geri döner); ustalığı Nick. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Druid sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `sickle` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
      },
@@ -36154,7 +36391,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Sickle: 1d4 kesici; Light, Thrown; menzil 20/60 ft (geri döner); ustalığı Nick. Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
+      "metin": "Taban Sickle: 1d4 kesici; Light, Thrown; menzil 20/60 ft (geri döner); ustalığı Nick. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Druid sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `sickle` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
      },
@@ -36236,7 +36473,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Sickle: 1d4 kesici; Light, Thrown; menzil 20/60 ft (geri döner); ustalığı Nick. Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
+      "metin": "Taban Sickle: 1d4 kesici; Light, Thrown; menzil 20/60 ft (geri döner); ustalığı Nick. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Druid sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `sickle` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
      },
@@ -36318,7 +36555,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Sickle: 1d4 kesici; Light, Thrown; menzil 20/60 ft (geri döner); ustalığı Nick. Saldırı ve hasar zarlarına +2 (yalnız bu silahla).",
+      "metin": "Taban Sickle: 1d4 kesici; Light, Thrown; menzil 20/60 ft (geri döner); ustalığı Nick. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Druid sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +2 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `sickle` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
      },
@@ -36400,7 +36637,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Sickle: 1d4 kesici; Light, Thrown; menzil 20/60 ft (geri döner); ustalığı Nick. Saldırı ve hasar zarlarına +2 (yalnız bu silahla).",
+      "metin": "Taban Sickle: 1d4 kesici; Light, Thrown; menzil 20/60 ft (geri döner); ustalığı Nick. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Druid sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +2 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `sickle` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
      },
@@ -36482,7 +36719,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Sickle: 1d4 kesici; Light, Thrown; menzil 20/60 ft (geri döner); ustalığı Nick. Saldırı ve hasar zarlarına +3 (yalnız bu silahla).",
+      "metin": "Taban Sickle: 1d4 kesici; Light, Thrown; menzil 20/60 ft (geri döner); ustalığı Nick. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Druid sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +3 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `sickle` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
      },
@@ -36561,7 +36798,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Rapier: 1d8 delici (CHA); Finesse, Thrown; menzil 30/60 ft (geri döner); ustalığı Vex.",
+      "metin": "Taban Rapier: 1d8 delici (CHA); Finesse, Thrown; menzil 30/60 ft (geri döner); ustalığı Vex. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Warlock sınıfında o özellik yoktur (çoklu sınıfla gelir).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `rapier` (data/esya-silah-bagi.json)."
      },
@@ -36642,7 +36879,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Rapier: 1d8 delici (CHA); Finesse, Thrown; menzil 30/60 ft (geri döner); ustalığı Vex. Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
+      "metin": "Taban Rapier: 1d8 delici (CHA); Finesse, Thrown; menzil 30/60 ft (geri döner); ustalığı Vex. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Warlock sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `rapier` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
      },
@@ -36723,7 +36960,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Rapier: 1d8 delici (CHA); Finesse, Thrown; menzil 30/60 ft (geri döner); ustalığı Vex. Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
+      "metin": "Taban Rapier: 1d8 delici (CHA); Finesse, Thrown; menzil 30/60 ft (geri döner); ustalığı Vex. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Warlock sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `rapier` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
      },
@@ -36810,7 +37047,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Rapier: 1d8 delici (CHA); Finesse, Thrown; menzil 30/60 ft (geri döner); ustalığı Vex. Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
+      "metin": "Taban Rapier: 1d8 delici (CHA); Finesse, Thrown; menzil 30/60 ft (geri döner); ustalığı Vex. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Warlock sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `rapier` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
      },
@@ -36897,7 +37134,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Rapier: 1d8 delici (CHA); Finesse, Thrown; menzil 30/60 ft (geri döner); ustalığı Vex. Saldırı ve hasar zarlarına +2 (yalnız bu silahla).",
+      "metin": "Taban Rapier: 1d8 delici (CHA); Finesse, Thrown; menzil 30/60 ft (geri döner); ustalığı Vex. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Warlock sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +2 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `rapier` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
      },
@@ -36984,7 +37221,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Rapier: 1d8 delici (CHA); Finesse, Thrown; menzil 30/60 ft (geri döner); ustalığı Vex. Saldırı ve hasar zarlarına +2 (yalnız bu silahla).",
+      "metin": "Taban Rapier: 1d8 delici (CHA); Finesse, Thrown; menzil 30/60 ft (geri döner); ustalığı Vex. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Warlock sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +2 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `rapier` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
      },
@@ -37071,7 +37308,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Rapier: 1d8 delici (CHA); Finesse, Thrown; menzil 30/60 ft (geri döner); ustalığı Vex. Saldırı ve hasar zarlarına +3 (yalnız bu silahla).",
+      "metin": "Taban Rapier: 1d8 delici (CHA); Finesse, Thrown; menzil 30/60 ft (geri döner); ustalığı Vex. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Warlock sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +3 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `rapier` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
      },

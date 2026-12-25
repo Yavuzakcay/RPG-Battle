@@ -8,12 +8,15 @@ import { applyEvents, execute, type BattleEvent, type BattleState, type Command 
 import { P1 } from '../battle/fixtures';
 import { getMonster, spells } from '../data';
 import { seededRng } from '../rules/dice';
+import { newBook, recordingRng } from '../rules/manualDice';
 import { demoCharacters } from '../screens/fixtures';
 import { seeded } from '../sim/balance';
 import { autoplayEnemyTurns, autoplayPartyTurn } from './autoplay';
 import { FLOAT_STAGGER_MS, damageHits, outcomeMarks } from './damageFloats';
+import { liveDiceRolls } from './diceAnim';
 import { field } from './fx/e2Verify';
-import { akisPlani, gorunumDurumu, gorunumPlani, olayAnlari, type GorunumPlani } from './gorunumSirasi';
+import VERI from '../../data/gorunum-sirasi.json';
+import { BOS_KUYRUK, gorunumDurumu, gorunumPlani, kuyrugaEkle, kuyrukDurumu, olayAnlari, oneAl, saatiBaslat, type GorunumAyari, type GorunumPlani, type Kuyruk } from './gorunumSirasi';
 import { dispatch, type Session } from './session';
 
 const LEAD = 1500;
@@ -105,31 +108,38 @@ describe('zemin, nesne, yer ve gizlilik', () => {
   });
 });
 
+/** Zar grubu 1,5 sn (Normal hız). */
+const ZAR = { spin: 750, show: 750 }, AYAR: GorunumAyari = { zar: ZAR, hemen: false };
+type Akis = { state: BattleState; events: readonly BattleEvent[] };
+const ilerlet = (a: Akis, ev: BattleEvent[]): Akis => ({ state: applyEvents(a.state, ev), events: [...a.events, ...ev] });
+const zar = (n: number): BattleEvent => ({ type: 'dice_rolled', rolls: Array.from({ length: n }, () => ({ sides: 20, values: [7] })) }) as BattleEvent;
+
 describe('oyun beklemez', () => {
-  const s = sahne('Fireball'), ev = yap(s, { type: 'cast_spell', actorId: 'A', spellName: 'Fireball', slotLevel: 3, targetHex: { col: 9, row: 5 } });
-  const once = { state: s, events: [{ type: 'map_note', text: 'önce' } as BattleEvent] }, simdi = { state: applyEvents(s, ev), events: [...once.events, ...ev] };
-  const lead = () => LEAD;
-  it('canlı komutun planı var; yeni komut öncekinin son hâlinden başlar', () => {
-    expect(akisPlani(once, simdi, { lead, hemen: false })!.once).toBe(s);
-    const sonra = yap({ ...simdi.state }, { type: 'end_turn', actorId: 'A' }), p = akisPlani(simdi, { state: applyEvents(simdi.state, sonra), events: [...simdi.events, ...sonra] }, { lead, hemen: false });
-    expect(can(p ? gorunumDurumu(p, 0) : simdi.state, 'B')).toBe(can(simdi.state, 'B'));
+  const s = sahne('Fireball'), ev = [zar(2), ...yap(s, { type: 'cast_spell', actorId: 'A', spellName: 'Fireball', slotLevel: 3, targetHex: { col: 9, row: 5 } })];
+  const once: Akis = { state: s, events: [{ type: 'map_note', text: 'önce' } as BattleEvent] }, simdi = ilerlet(once, ev);
+  const ekle = (a: Akis, b: Akis, o: Partial<GorunumAyari> = {}) => kuyrugaEkle(BOS_KUYRUK, a, b, { ...AYAR, ...o }, 1000);
+  it('tek komut zarının olağan süresini bekler, ayardaki zar hızı değişmez', () => {
+    const { kuyruk, zaman } = ekle(once, simdi);
+    expect(zaman).toEqual({ bas: 1000, ilk: 4000, aralik: FLOAT_STAGGER_MS, grup: null });
+    expect(can(kuyrukDurumu(kuyruk, 3999, simdi.state), 'B')).toBe(can(s, 'B'));
+    expect(kuyrukDurumu(kuyruk, kuyruk.dilimler[0]!.biter, simdi.state)).toBe(simdi.state);
   });
-  it('zar animasyonu kapalı, sekme gizli ya da istem açıkken, kayıt açılınca, odaya dönünce, savaş bitince plan yok', () => {
-    expect(akisPlani(once, simdi, { lead: null, hemen: false })).toBeNull();
-    expect(akisPlani(once, simdi, { lead, hemen: true })).toBeNull();
-    expect(akisPlani({ ...once, events: [{ type: 'map_note', text: 'başka savaş' } as BattleEvent] }, simdi, { lead, hemen: false })).toBeNull();
-    expect(akisPlani(once, simdi, { lead, hemen: false, gecmisSonu: simdi.events.length })).toBeNull();
-    expect(akisPlani(once, once, { lead, hemen: false })).toBeNull();
-    expect(akisPlani(once, { ...simdi, state: { ...simdi.state, status: 'finished' } }, { lead, hemen: false })).toBeNull();
-    expect(akisPlani({ ...once, state: { ...s, status: 'setup' } }, simdi, { lead, hemen: false })).toBeNull();
+  it('zar animasyonu kapalı, sekme gizli ya da istem açıkken, kayıt açılınca, odaya dönünce, savaş bitince hemen son hâl', () => {
+    for (const [a, b, o] of [[once, simdi, { zar: null }], [once, simdi, { hemen: true }], [{ ...once, events: [{ type: 'map_note', text: 'başka savaş' } as BattleEvent] }, simdi, {}],
+      [once, simdi, { gecmisSonu: simdi.events.length }], [once, { ...simdi, state: { ...simdi.state, status: 'finished' as const } }, {}], [once, { ...once, state: simdi.state }, {}]] as const) {
+      const { kuyruk, zaman } = ekle(a, b, o);
+      expect(kuyrukDurumu(kuyruk, 1000, b.state)).toBe(b.state);
+      expect(zaman.ilk).toBe(1000);
+    }
+    // Savaş başı beklemez; ilk düşman inisiyatif zarını en çok sınır kadar bekler.
+    const basta = ekle({ ...once, state: { ...s, status: 'setup' } }, simdi).kuyruk;
+    expect(kuyrukDurumu(basta, 1000, simdi.state)).toBe(simdi.state);
+    expect(basta.dilimler[0]!.biter).toBe(1000 + SINIR);
   });
-  it('gerçek savaş: her adımda ilk kare eski can, son kare motorun durumu, ara karelerde uydurma can yok', () => {
-    const plan = { party: demoCharacters().slice(0, 3).map((c) => ({ id: c.id, sheet: c.sheet })), enemies: [{ monster: getMonster('ogre')!, count: 2 }, { monster: getMonster('wolf')!, count: 2 }], mapId: 'col', variantId: 'gunduz' };
-    const rng = seeded(4);
-    let o: Session = dispatch(createMapBattle(planParticipants(plan), plan, rng), { type: 'start_battle' }, rng), sayi = 0;
+  it('gerçek savaş: her turda ilk kare eski can, son kare motorun durumu, ara karelerde uydurma can yok', () => {
+    let o = savas(), sayi = 0;
     for (let i = 0; i < 24 && o.state.status === 'active'; i++) {
-      const y = o.state.combatants[o.state.order[o.state.turnIndex]!]!.side === 'enemies' ? autoplayEnemyTurns(o, rng, 1) : autoplayPartyTurn(o, rng);
-      const p = akisPlani(o, y, { lead: () => LEAD, hemen: false });
+      const y = tur(o), p = gorunumPlani(o.state, y.events.slice(o.events.length), y.state, LEAD);
       if (p) {
         sayi++;
         const canlar = new Map<string, Set<number>>();
@@ -142,5 +152,107 @@ describe('oyun beklemez', () => {
       o = y;
     }
     expect(sayi).toBeGreaterThan(5);
+  });
+});
+
+const SINIR = VERI.gecikmeMs, rng4 = seeded(4);
+/** Gerçek savaş: üç kahraman, `dusman` canavar; zarlar kaydedilir (arayüzdeki gibi). */
+function savas(dusman = { ogre: 2, wolf: 2 } as Record<string, number>): Session {
+  const plan = { party: demoCharacters().slice(0, 3).map((c) => ({ id: c.id, sheet: c.sheet })), enemies: Object.entries(dusman).map(([id, count]) => ({ monster: getMonster(id)!, count })), mapId: 'col', variantId: 'gunduz' };
+  return dispatch(createMapBattle(planParticipants(plan), plan, seeded(4)), { type: 'start_battle' }, seeded(4));
+}
+function tur(o: Session): Session {
+  const r = recordingRng(newBook(), { ask: () => false, auto: rng4 });
+  return o.state.combatants[o.state.order[o.state.turnIndex]!]!.side === 'enemies' ? autoplayEnemyTurns(o, r, 1) : autoplayPartyTurn(o, r);
+}
+
+describe('GORUNUM-SIRASI-2: düşman zinciri', () => {
+  const canlar = (x: Session) => JSON.stringify(Object.values(x.state.combatants).map((c) => c.hp));
+  /** Önce hepsi yanaşır, sonra zincir (bir düşman sırasından oyuncuya dek): en az üçü zar atar, en az ikisi can götürür. */
+  function zincir(): Session[] {
+    let o = savas({ ogre: 4 });
+    for (let i = 0; i < 60; i++) {
+      const enemies = (x: Session) => x.state.combatants[x.state.order[x.state.turnIndex]!]!.side === 'enemies';
+      const l = [o];
+      while (l.length < 9 && enemies(l[l.length - 1]!) && l[l.length - 1]!.state.status === 'active') l.push(tur(l[l.length - 1]!));
+      const vuran = l.slice(1).filter((y, j) => y.events.slice(l[j]!.events.length).some((e) => e.type === 'dice_rolled')).length;
+      if (vuran >= 3 && l.slice(1).filter((y, j) => canlar(y) !== canlar(l[j]!)).length >= 2 && l[l.length - 1]!.state.status === 'active') return l;
+      o = l.length > 1 ? l[l.length - 1]! : tur(o);
+      if (o.state.status !== 'active') break;
+    }
+    throw new Error('zincir kurulamadı');
+  }
+  const l = zincir();
+  /** Paketler `ara` ms'de bir gelir; her gelişin zamanı ve sonundaki sıra. */
+  function oynat(ara: number, o: Partial<GorunumAyari> = {}) {
+    let k: Kuyruk = BOS_KUYRUK;
+    const gelen = l.slice(1).map((y, i) => { const an = 1000 + i * ara, r = kuyrugaEkle(k, l[i]!, y, { ...AYAR, ...o }, an); k = r.kuyruk; return { an, ...r }; });
+    return { gelen, k };
+  }
+  for (const ara of [60, 250, 700, 1600, 5000]) it(`${ara} ms arayla: sırayla, zarı durunca, oyundan en çok ${SINIR} ms geride`, () => {
+    const { gelen } = oynat(ara);
+    let onceki = 0;
+    gelen.forEach(({ an, zaman, kuyruk }, i) => {
+      const y = l[i + 1]!, d = kuyruk.dilimler.find((x) => x.son === y.state), zarlar = liveDiceRolls(y.events.slice(l[i]!.events.length), 0).length;
+      if (!d) return;
+      // Sonraki, öncekinin son sonucundan önce başlamaz.
+      expect(d.bas).toBeGreaterThanOrEqual(onceki);
+      onceki = d.biter;
+      // İlk sonuç, bu paketin zarları durunca.
+      expect(zaman.ilk - d.bas).toBeCloseTo(zarlar ? zarlar * (zaman.grup ?? 1500) : 0, 3);
+      expect(d.biter - an).toBeLessThanOrEqual(SINIR + 0.001);
+    });
+  });
+  it('can geri zıplamaz: her yaratığın görünen canları motordaki sırayla', () => {
+    const { gelen } = oynat(250), son = l[l.length - 1]!.state;
+    const beklenen = new Map<string, number[]>(), gorunen = new Map<string, number[]>();
+    const yaz = (m: Map<string, number[]>, d: BattleState) => { for (const c of Object.values(d.combatants)) { const x = m.get(c.id) ?? []; if (x[x.length - 1] !== c.hp) x.push(c.hp); m.set(c.id, x); } };
+    let d = l[0]!.state; yaz(beklenen, d);
+    for (const e of l[l.length - 1]!.events.slice(l[0]!.events.length)) { d = applyEvents(d, [e]); yaz(beklenen, d); }
+    // Kare kare: o ana dek gelen paketlerle.
+    for (let t = 1000; t < 12_000; t += 5) { const g = [...gelen].reverse().find((x) => x.an <= t)!; yaz(gorunen, kuyrukDurumu(g.kuyruk, t, l[gelen.indexOf(g) + 1]!.state)); }
+    let degisen = 0;
+    for (const [id, canlar] of gorunen) {
+      // Görünen dizi, motordaki dizinin (olası atlamalı) alt dizisi.
+      let i = 0;
+      for (const x of canlar) { while (i < beklenen.get(id)!.length && beklenen.get(id)![i] !== x) i++; expect(i, `${id}: ${canlar} / ${beklenen.get(id)}`).toBeLessThan(beklenen.get(id)!.length); }
+      expect(canlar[canlar.length - 1]).toBe(can(son, id));
+      degisen += canlar.length - 1;
+    }
+    expect(degisen).toBeGreaterThan(1);
+  });
+  it('sınırı aşacak bekleyen eski sonuç hemen gösterilir, efektleri öne alınır', () => {
+    const s = sahne('Fireball'), a: Akis = { state: s, events: [] }, b = ilerlet(a, [zar(2), ...yap(s, { type: 'cast_spell', actorId: 'A', spellName: 'Fireball', slotLevel: 3, targetHex: { col: 9, row: 5 } })]);
+    const c = ilerlet(b, [zar(1), ...yap(b.state, { type: 'end_turn', actorId: 'A' })]);
+    const ilk = kuyrugaEkle(BOS_KUYRUK, a, b, AYAR, 0), iki = kuyrugaEkle(ilk.kuyruk, b, c, AYAR, 300);
+    expect(ilk.kuyruk.dilimler[0]!.biter).toBeGreaterThan(300 + SINIR);
+    expect([iki.kuyruk.kesildi, iki.zaman.bas]).toEqual([1, 300]);
+    expect(can(kuyrukDurumu(iki.kuyruk, 300, c.state), 'B')).toBe(can(b.state, 'B'));
+  });
+  it('odada komut komut gelen yapay zekâ turu: son komut (tur bitti) sonucu öne çekmez', () => {
+    const s = sahne('Fireball'), a: Akis = { state: s, events: [] }, b = ilerlet(a, [zar(2), ...yap(s, { type: 'cast_spell', actorId: 'A', spellName: 'Fireball', slotLevel: 3, targetHex: { col: 9, row: 5 } })]);
+    const c = ilerlet(b, yap(b.state, { type: 'end_turn', actorId: 'A' })), o: GorunumAyari = { ...AYAR, otomatik: () => true };
+    const ilk = kuyrugaEkle(BOS_KUYRUK, a, b, o, 0), iki = kuyrugaEkle(ilk.kuyruk, b, c, o, 150);
+    expect(ilk.kuyruk.dilimler[0]!.biter).toBeLessThanOrEqual(SINIR);
+    expect(iki.kuyruk.kesildi).toBe(0);
+    expect(can(kuyrukDurumu(iki.kuyruk, ilk.zaman.ilk - 1, c.state), 'B')).toBe(can(s, 'B'));
+  });
+  it('yavaş çizimde paketin saati ekrana çıkınca başlar; sırada bekleyen paket yerinde kalır', () => {
+    const k: Kuyruk = { ...BOS_KUYRUK }, a = kuyrugaEkle(k, l[0]!, l[1]!, AYAR, 1000), ilk = { ...a.zaman }, d = a.kuyruk.dilimler[0]!, sure = d.biter - d.bas;
+    saatiBaslat(a, l[1]!.state, 1300);
+    expect([a.zaman.bas, a.zaman.ilk, d.bas, d.biter - d.bas]).toEqual([1300, ilk.ilk + 300, 1300, sure]);
+    const b = kuyrugaEkle(a.kuyruk, l[1]!, l[2]!, AYAR, 1310), bas = b.zaman.bas;
+    saatiBaslat(b, l[2]!.state, 1400);
+    expect([bas, b.zaman.bas]).toEqual([d.biter, d.biter]);
+  });
+  it('sırada beklerken gizlenen düşman önceki paketlerde de görünmez', () => {
+    const { gelen } = oynat(250), g = gelen[0]!, id = l[1]!.state.order.find((x) => l[1]!.state.combatants[x]!.side === 'enemies')!;
+    const guncel = { ...l[1]!.state, combatants: { ...l[1]!.state.combatants, [id]: { ...l[1]!.state.combatants[id]!, hidden: { dc: 15 } as BattleState['combatants'][string]['hidden'] } } };
+    expect(kuyrukDurumu(g.kuyruk, g.an, guncel).combatants[id]!.hidden).toBeTruthy();
+  });
+  it('öne alınan sayılar sırayı korur, başlamış olana dokunmaz', () => {
+    const x = (id: number, an: number) => ({ id, delay: 500, an }), m = oneAl([x(1, 90), x(2, 900), x(3, 700)], 100);
+    expect([...m.keys()].map((y) => y.id)).toEqual([3, 2]);
+    expect([...m.values()].map((y) => y.delay)).toEqual([0, 60]);
   });
 });

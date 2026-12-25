@@ -14,7 +14,7 @@
 import yardim from '../../data/yardim-kontrol.json';
 import { SKILLS, isSkill, checkMode, skillBonus, type Skill } from '../rules/skills';
 import { beceriSrdOn } from './beceriSrdSurum';
-import { checkBase } from './ruleVersion';
+import { checkBase, checkBasePasif } from './ruleVersion';
 import type { ActiveEffect, BattleEvent, BattleState, Combatant } from './types';
 
 /** Kontrole yardımla seçilebilen anahtarlar: beceri kimliği ya da `thieves-tools` (alet). */
@@ -56,7 +56,7 @@ export function skillCheckMode(state: BattleState, c: Combatant, skill: Skill, h
 
 /** Pasif beceri skoru (SRD 5.2.1 s. 186): 10 + beceri bonusu, avantajda +5, dezavantajda −5 (ortak kip). */
 export function passiveSkill(state: BattleState, c: Combatant, skill: Skill, base: 'normal' | 'disadvantage' = 'normal'): number {
-  const mode = checkMode(c, skill, checkBase(state, c, base, skill));
+  const mode = checkMode(c, skill, checkBasePasif(state, c, base, skill));
   return 10 + skillBonus(c, skill) + (mode === 'advantage' ? 5 : mode === 'disadvantage' ? -5 : 0);
 }
 

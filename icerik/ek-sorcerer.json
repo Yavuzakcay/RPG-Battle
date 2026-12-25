@@ -200,7 +200,7 @@
       },
       "role": {
         "tr": "Psiyonik / Faz Geçişi",
-        "en": "Psiyonik / Faz Geçişi"
+        "en": "Psionic / Phasing"
       },
       "features": [
         {
@@ -212,7 +212,7 @@
           },
           "description": {
             "tr": "Düşmanın sonraki tur yapacağı eylem türünü arayüzde önceden görürsün (veya Tepkiyle dezavantaj verirsin).",
-            "en": "Düşmanın sonraki tur yapacağı eylem türünü arayüzde önceden görürsün (veya Tepkiyle dezavantaj verirsin)."
+            "en": "You see in the interface what type of action the enemy will take next turn (or impose Disadvantage as a Reaction)."
           },
           "status": "hikaye"
         },
@@ -225,7 +225,7 @@
           },
           "description": {
             "tr": "Büyüleri Büyü Puanı ile materyalsiz gizlice atar, Zihinsel (Psychic) direnci alır.",
-            "en": "Büyüleri Büyü Puanı ile materyalsiz gizlice atar, Zihinsel (Psychic) direnci alır."
+            "en": "You cast spells secretly with Sorcery Points and without materials, and gain Psychic resistance."
           },
           "status": "calisir",
           "ilkeller": [
@@ -246,7 +246,7 @@
           },
           "description": {
             "tr": "Fırsat yemez, düşman modellerinin ve engellerin içinden cezasız geçersin.",
-            "en": "Fırsat yemez, düşman modellerinin ve engellerin içinden cezasız geçersin."
+            "en": "You don't provoke Opportunity Attacks and pass through enemy models and obstacles without penalty."
           },
           "status": "calisir",
           "ilkeller": [
@@ -267,7 +267,7 @@
           },
           "description": {
             "tr": "5 puanla 120 ft ışınlanır; eski yerinde karadelik açıp düşmanları çeker (3d10 Güç).",
-            "en": "5 puanla 120 ft ışınlanır; eski yerinde karadelik açıp düşmanları çeker (3d10 Güç)."
+            "en": "For 5 points you teleport up to 120 ft, opening a black hole where you stood that pulls enemies in (3d10 Force)."
           },
           "status": "calisir",
           "ilkeller": [
@@ -293,7 +293,7 @@
       },
       "role": {
         "tr": "Rahip Büyüleri / Şifa",
-        "en": "Rahip Büyüleri / Şifa"
+        "en": "Cleric Spells / Healing"
       },
       "features": [
         {
@@ -336,7 +336,7 @@
           },
           "description": {
             "tr": "Dosta veya kendine atılan kötü şifa zarlarını 1 puan yakarak yeniden attırırsın.",
-            "en": "Dosta veya kendine atılan kötü şifa zarlarını 1 puan yakarak yeniden attırırsın."
+            "en": "You burn 1 point to reroll poor healing dice for an ally or yourself."
           },
           "status": "calisir",
           "ilkeller": [
@@ -362,7 +362,7 @@
           },
           "description": {
             "tr": "Bonus eylemle sırtından kanatlar çıkarıp yürüme hızın kadar uçma hızı kazanırsın.",
-            "en": "Bonus eylemle sırtından kanatlar çıkarıp yürüme hızın kadar uçma hızı kazanırsın."
+            "en": "As a Bonus Action you sprout wings from your back and gain a Fly Speed equal to your walking speed."
           },
           "status": "calisir",
           "ilkeller": [
@@ -388,7 +388,7 @@
           },
           "description": {
             "tr": "Can yarı altındayken Bonus eylemle MAKSİMUM CANININ YARISINI tek hamlede yenilersin.",
-            "en": "Can yarı altındayken Bonus eylemle MAKSİMUM CANININ YARISINI tek hamlede yenilersin."
+            "en": "While you are below half your Hit Points, as a Bonus Action you regain HALF YOUR MAXIMUM HIT POINTS at once."
           },
           "status": "calisir",
           "ilkeller": [
@@ -418,7 +418,7 @@
       },
       "role": {
         "tr": "Gölge Tazısı / Karanlık",
-        "en": "Gölge Tazısı / Karanlık"
+        "en": "Shadow Hound / Darkness"
       },
       "features": [
         {
@@ -430,7 +430,7 @@
           },
           "description": {
             "tr": "120 ft Darkvision; can 0'a düşecekken Charisma save atarak 1 HP ile ayakta kalır.",
-            "en": "120 ft Darkvision; can 0'a düşecekken Charisma save atarak 1 HP ile ayakta kalır."
+            "en": "120 ft Darkvision; when you would drop to 0 Hit Points, you make a Charisma save to stay up with 1 HP."
           },
           "status": "calisir",
           "ilkeller": [
@@ -449,7 +449,7 @@
           },
           "description": {
             "tr": "3 puanla Gölge Tazısı çağırır; tazı hedefin yanındayken save zarları dezavantajlıdır.",
-            "en": "3 puanla Gölge Tazısı çağırır; tazı hedefin yanındayken save zarları dezavantajlıdır."
+            "en": "For 3 points you summon a Shadow Hound; while the hound is next to its target, the target's saves have Disadvantage."
           },
           "status": "calisir",
           "ilkeller": [
@@ -552,7 +552,7 @@
       },
       "role": {
         "tr": "Nizam / Hasar Kalkanı",
-        "en": "Nizam / Hasar Kalkanı"
+        "en": "Order / Damage Shield"
       },
       "features": [
         {
@@ -564,7 +564,7 @@
           },
           "description": {
             "tr": "60 ft içindeki hedefin Avantaj veya Dezavantajını Tepkiyle sıfırlar.",
-            "en": "60 ft içindeki hedefin Avantaj veya Dezavantajını Tepkiyle sıfırlar."
+            "en": "As a Reaction you cancel the Advantage or Disadvantage of a target within 60 ft."
           },
           "status": "hikaye"
         },
@@ -577,7 +577,7 @@
           },
           "description": {
             "tr": "Büyü Puanı harcayarak d8 zarlarından oluşan hasar emici kalkan yüklersin.",
-            "en": "Büyü Puanı harcayarak d8 zarlarından oluşan hasar emici kalkan yüklersin."
+            "en": "You spend Sorcery Points to load a damage-absorbing shield made of d8s."
           },
           "status": "calisir",
           "ilkeller": [
@@ -601,7 +601,7 @@
           },
           "description": {
             "tr": "1 dk boyunca saldırı, kurtarma ve yetenek zarlarında 9 ve altı gelenleri 10 sayarsın.",
-            "en": "1 dk boyunca saldırı, kurtarma ve yetenek zarlarında 9 ve altı gelenleri 10 sayarsın."
+            "en": "For 1 minute you treat rolls of 9 or lower on attack rolls, saves, and ability checks as 10."
           },
           "status": "calisir",
           "ilkeller": [
@@ -627,7 +627,7 @@
           },
           "description": {
             "tr": "30 ft alanda 100 HP şifa dağıtır, 6. seviye altı tüm büyü ve lanetleri silersin.",
-            "en": "30 ft alanda 100 HP şifa dağıtır, 6. seviye altı tüm büyü ve lanetleri silersin."
+            "en": "You distribute 100 HP of healing within 30 ft and remove all spells and curses below level 6."
           },
           "status": "calisir",
           "ilkeller": [
@@ -655,7 +655,7 @@
       },
       "role": {
         "tr": "Fırtına / Yıldırım Rüzgarı",
-        "en": "Fırtına / Yıldırım Rüzgarı"
+        "en": "Storm / Lightning Wind"
       },
       "features": [
         {
@@ -775,7 +775,7 @@
           },
           "description": {
             "tr": "Şimşek ve Ses hasarına TAM BAĞIŞIKLIK; 60 ft uçma hızı ve takıma uçuş verir.",
-            "en": "Şimşek ve Ses hasarına TAM BAĞIŞIKLIK; 60 ft uçma hızı ve takıma uçuş verir."
+            "en": "FULL IMMUNITY to Lightning and Thunder damage; you gain a 60 ft Fly Speed and give your team flight."
           },
           "status": "calisir",
           "ilkeller": [
@@ -806,7 +806,7 @@
       },
       "role": {
         "tr": "Termal Basınç / Aşırı Isınma",
-        "en": "Termal Basınç / Aşırı Isınma"
+        "en": "Thermal Pressure / Overheating"
       },
       "features": [
         {
@@ -818,7 +818,7 @@
           },
           "description": {
             "tr": "Ateş vurduğunda hedef karede 1 tur Kızgın Kor Alanı kalır; basan Seviye kadar hasar yer, hızı 10 ft düşer.",
-            "en": "Ateş vurduğunda hedef karede 1 tur Kızgın Kor Alanı kalır; basan Seviye kadar hasar yer, hızı 10 ft düşer."
+            "en": "When you deal Fire damage, an area of Glowing Embers remains in the target's space for 1 round; anyone who steps on it takes damage equal to your level and its speed drops by 10 ft."
           },
           "status": "calisir",
           "ilkeller": [
@@ -882,7 +882,7 @@
           },
           "description": {
             "tr": "Yakın temas darbede Tepkiyle Seviye kadar Ateş hasarı vurur; kor alanını patlatırsın.",
-            "en": "Yakın temas darbede Tepkiyle Seviye kadar Ateş hasarı vurur; kor alanını patlatırsın."
+            "en": "When you are struck up close, as a Reaction you deal Fire damage equal to your level; you detonate the ember area."
           },
           "status": "calisir",
           "ilkeller": [
@@ -916,7 +916,7 @@
           },
           "description": {
             "tr": "Ateş bağışıklığı kazanırsın; hedefin bağışıklığı olsa dahi tam/yarı vurur, 20 ft etrafa tur başı Cha hasarı saçar.",
-            "en": "Ateş bağışıklığı kazanırsın; hedefin bağışıklığı olsa dahi tam/yarı vurur, 20 ft etrafa tur başı Cha hasarı saçar."
+            "en": "You gain Fire immunity; you deal full/half damage even if the target is immune, and at the start of each turn you radiate Cha damage within 20 ft."
           },
           "status": "calisir",
           "ilkeller": [
@@ -940,7 +940,7 @@
       },
       "role": {
         "tr": "Tektonik Yoğunluk / Sismik Şok",
-        "en": "Tektonik Yoğunluk / Sismik Şok"
+        "en": "Tectonic Density / Seismic Shock"
       },
       "features": [
         {
@@ -952,7 +952,7 @@
           },
           "description": {
             "tr": "Her seviye +1 Max HP; yere devrilme/itilmeye karşı Avantaj; yakın büyü vuruşlarına Con mod ekler.",
-            "en": "Her seviye +1 Max HP; yere devrilme/itilmeye karşı Avantaj; yakın büyü vuruşlarına Con mod ekler."
+            "en": "+1 maximum HP per level; Advantage against being knocked Prone or pushed; you add your Con modifier to close-range spell hits."
           },
           "status": "calisir",
           "ilkeller": [
@@ -984,7 +984,7 @@
           },
           "description": {
             "tr": "Büyü yuvası harcayınca 15 ft zemin 1 tur Zorlu Arazi olur; Str save atamayan yere yıkılır.",
-            "en": "Büyü yuvası harcayınca 15 ft zemin 1 tur Zorlu Arazi olur; Str save atamayan yere yıkılır."
+            "en": "When you expend a spell slot, the ground within 15 ft becomes Difficult Terrain for 1 round; anyone who fails a Str save falls Prone."
           },
           "status": "calisir",
           "ilkeller": [
@@ -1051,7 +1051,7 @@
           },
           "description": {
             "tr": "60 ft mesafeye meteor gibi iner; 20 ft alandakiler 6d10 Ezilme hasarı yer, 20 ft savrulur ve Sersemler.",
-            "en": "60 ft mesafeye meteor gibi iner; 20 ft alandakiler 6d10 Ezilme hasarı yer, 20 ft savrulur ve Sersemler."
+            "en": "You land like a meteor up to 60 ft away; those within 20 ft take 6d10 Bludgeoning damage, are thrown 20 ft, and are Stunned."
           },
           "status": "calisir",
           "ilkeller": [

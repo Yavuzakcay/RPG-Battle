@@ -19,6 +19,7 @@ import { distance, type Offset } from '../rules/hex';
 import { fail, finish, isTargetable, type CommandResult } from './common';
 import { ruleVersion } from './ruleVersion';
 import { saveDisVs, type SaveCtx } from './altSoySurum';
+import { buyuDezavantaji } from './buyuKapsam';
 import { pfegRepeatAdv } from './mind';
 import { allyEscapeEvents } from './mapcommands';
 import type { ActiveEffect, BattleEvent, BattleState, Combatant, ConditionTimer, StageSpec } from './types';
@@ -139,7 +140,7 @@ export function dodgeActive(conds: string[]): boolean {
 
 /** Kurtarma zarını yapan: durumları, avantajlı save'leri (Danger Sense) ve Rage (STR avantajı). */
 export type SaveSubject = { conditions: string[]; saveAdvantage?: Ability[]; packStrAdv?: boolean; rage?: unknown; rageStrAdvantage?: boolean; hp?: number; maxHp?: number; authorityAdv?: boolean; auraSaveDis?: boolean; auraSaveDisVs?: string[]; srd83?: true; srd96?: true; allyAura?: { saveAdvAll?: true };
-  effects?: Array<{ name?: string; saveDisVs?: Array<{ damage?: string; condition?: string }>; saveDisVsGenis?: true; saveAdv?: Ability[]; saveDis?: Ability[]; saveDisAll?: boolean; saveAdvVs?: string[]; saveAdvKind?: string[]; bloodiedAdv?: { save?: boolean }; firstRoll?: { mode: 'advantage' | 'disadvantage'; on: Array<'attack' | 'save'> }; speedZero?: boolean }> };
+  effects?: Array<{ name?: string; saveDisVs?: Array<{ damage?: string; condition?: string }>; saveDisVsGenis?: true; saveAdv?: Ability[]; saveDis?: Ability[]; saveDisAll?: boolean; saveAdvVs?: string[]; saveAdvKind?: string[]; bloodiedAdv?: { save?: boolean }; firstRoll?: { mode: 'advantage' | 'disadvantage'; on: Array<'attack' | 'save' | 'check'> }; speedZero?: boolean }> };
 
 /**
  * G01 (yalnız görünüm): save kipinin bir kaynağı. `key` `data/neden-metinleri.json` `saveKipi` anahtarı; `name` kaynağın adı
@@ -193,7 +194,9 @@ export function saveModeWhy(base: RollMode, who: string[] | SaveSubject, ability
   // Mekanik matris B01 (sürüm 83+, `srd83` işareti): SRD 5.2.1 Restrained "You have Disadvantage on Dexterity saving throws."
   if (ability === 'dex' && !!s.srd83 && s.conditions.includes('Restrained')) D('condition', 'Restrained');
   // Görev P6: ek paket `buyuDegisimi.kurtulmaDezavantaji` (kaynağın büyüleri ve alan etkileri; koşulsuz pasif).
-  if (source?.paket?.ozellikler.some((f) => f.ilkeller.some((p) => p.tur === 'buyuDegisimi' && p.kurtulmaDezavantaji === true && !p.kosul))) D('pkSpell');
+  if (source?.paket?.ozellikler.some((f) => f.ilkeller.some((p) => p.tur === 'buyuDegisimi' && p.kurtulmaDezavantaji === true && p.turIlkBuyu !== true && !p.kosul))) D('pkSpell');
+  // KUCUK-MOTOR 2 (199+): yalnız turun ilk büyüsü (Efsunlu Baskın; büyünün yapımında atılan kurtulmalar).
+  else if (buyuDezavantaji(sid, (source as { id?: string } | undefined)?.id)) D('pkSpell');
   // Kuyruk K54c: Yıldız Falı (Uğurlu): ilk kurtulma zarı avantajlı.
   for (const e of fx) if (e.firstRoll?.on.includes('save') && e.firstRoll.mode === 'advantage') A('effect', e.name);
   // Avantaj ve dezavantaj (tabanla birlikte) birbirini götürür (SRD).

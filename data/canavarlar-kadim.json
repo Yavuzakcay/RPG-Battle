@@ -277,7 +277,7 @@
     "Trait: Groggy Veil (ilk 2 tur yarım uçuş, INT kurtarma dezavantajı)",
     "Trait: Armor's Betrayal (Hex zırhı kancası)",
     "Trait: Ten Stones Resonance (Dragon of Hexonia'ya evrim)",
-    "Multiattack (kısmi): Crushing Presence ayrı eylem (alan 60 ft türetildi)",
+    "Crushing Presence: alan 60 ft türetildi",
     "Continent Roar Breath: ikinci hasar (8d8 thunder), 30 ft savrulma ve kalıcı Çatlak Kaya yüzeyi",
     "Tail: 20 ft itme",
     "Legendary Actions: Seal Pull; Wing Storm sonrası 50 ft uçuş"
@@ -542,7 +542,7 @@
     "Trait: Out-of-Time Storm (iki inisiyatif 30 ve 15; turda bir tepkisiz iptal)",
     "Trait: Spell-Reflecting Crystal Shell (büyü yansıtma)",
     "Trait: Size Shift (serbest eylemle boyut değiştirme)",
-    "Multiattack (kısmi): Sovereign Presence ayrı eylem (alan 60 ft türetildi)",
+    "Sovereign Presence: alan 60 ft türetildi",
     "Judgment Breath: ikinci hasar (20d10 radiant), atomlarına ayırma, gökten dikey sütun seçeneği",
     "Shaper Claw: 1 tur AC −3; Landslide Tail: 15 ft yarıçapta 40 ft savurma",
     "Seal That Strips Darkness (1/UD): anlatı eylemi",
@@ -829,7 +829,7 @@
     "Trait: Out-of-Time Storm (iki inisiyatif 30 ve 15; turda bir tepkisiz iptal)",
     "Trait: Spell-Reflecting Crystal Shell (büyü yansıtma)",
     "Trait: Size Shift (serbest eylemle boyut değiştirme)",
-    "Multiattack (kısmi): Sovereign Presence ayrı eylem (alan 60 ft türetildi)",
+    "Sovereign Presence: alan 60 ft türetildi",
     "Judgment Breath: ikinci hasar (20d10 radiant), atomlarına ayırma, gökten dikey sütun seçeneği",
     "Shaper Claw: 1 tur AC −3; Landslide Tail: 15 ft yarıçapta 40 ft savurma",
     "Seal That Strips Darkness (1/UD): anlatı eylemi",
@@ -918,6 +918,11 @@
     "geciciCan": 450,
     "nefesDoldur": true,
     "not": {
+     "tr": "Rebirth from Ashes: 0 HP'ye düşünce Supernova patlar ve yerinde Ember Egg kalır; yumurta kırılmazsa Kozmik Anka sonraki tur başında 450 HP ve yenilenmiş Celestial Glide ile doğar.",
+     "en": "Rebirth from Ashes: when it drops to 0 Hit Points it detonates a Supernova and leaves an Ember Egg; if the egg isn't destroyed, the Cosmic Phoenix rises at the start of the next turn with 450 Hit Points and a recharged Celestial Glide."
+    },
+    "notEski": {
+     "surum": 201,
      "tr": "Rebirth from Ashes (yaklaşık): Kozmik Anka 450 geçici canla ve yenilenmiş Celestial Glide ile göğe yükselir.",
      "en": "Rebirth from Ashes (approximate): the Cosmic Phoenix rises with 450 Temporary Hit Points and a recharged Celestial Glide."
     }
@@ -1108,6 +1113,11 @@
     "geciciCan": 450,
     "nefesDoldur": true,
     "not": {
+     "tr": "Rebirth from Ashes: 0 HP'ye düşünce Supernova patlar ve yerinde Ember Egg kalır; yumurta kırılmazsa Kozmik Anka sonraki tur başında 450 HP ve yenilenmiş Celestial Glide ile doğar.",
+     "en": "Rebirth from Ashes: when it drops to 0 Hit Points it detonates a Supernova and leaves an Ember Egg; if the egg isn't destroyed, the Cosmic Phoenix rises at the start of the next turn with 450 Hit Points and a recharged Celestial Glide."
+    },
+    "notEski": {
+     "surum": 201,
      "tr": "Rebirth from Ashes (yaklaşık): Kozmik Anka 450 geçici canla ve yenilenmiş Celestial Glide ile göğe yükselir.",
      "en": "Rebirth from Ashes (approximate): the Cosmic Phoenix rises with 450 Temporary Hit Points and a recharged Celestial Glide."
     }
@@ -1355,7 +1365,8 @@
      "damageDice": "5d10",
      "damageType": "bludgeoning",
      "rider": "the target has the Prone condition",
-     "repeat": 0
+     "repeat": 0,
+     "tuttugu": "H"
     },
     {
      "name": "Storm Lightning",
@@ -1394,7 +1405,6 @@
     "Durum bağışıklığı: Frightened, Paralyzed, Restrained (yalnız Dungeondex)",
     "Trait: Siege Monster, Freedom of Movement, Dread Tide (30 ft aura), Alpha Resonance",
     "Trait: Hull Crusher (gemi gövdesine vuruş), Ship Sinks (700 HP bitince gemi batar, Faz 2)",
-    "Multiattack (kısmi): yerine geçen seçenekler ayrı eylem; Fling yalnız tuttuğu hedef; Storm Lightning tek hedef (en çok 3)",
     "Tentacle: aynı anda en çok 8 hedef",
     "Legendary Actions: Tidal Surge itmesi"
    ],
@@ -1478,7 +1488,8 @@
      "damageDice": "5d10",
      "damageType": "bludgeoning",
      "rider": "the target has the Prone condition",
-     "repeat": 0
+     "repeat": 0,
+     "tuttugu": "H"
     },
     {
      "name": "Storm Lightning",
@@ -1516,7 +1527,8 @@
      "damageDice": "4d10+11",
      "damageType": "piercing",
      "rider": "the target is swallowed (up to 4): it has the Blinded and Restrained conditions, has Total Cover, and takes 6d6 Acid damage at the start of each turn",
-     "repeat": 0
+     "repeat": 0,
+     "tuttugu": "H"
     },
     {
      "name": "Ink Cloud",
@@ -1562,7 +1574,6 @@
     "Trait: Siege Monster, Freedom of Movement, Dread Tide (30 ft aura), Alpha Resonance",
     "Trait: Wounded Dreamer, Dreamer Stirs (0 HP'de ölmez; Faz 3 Titan of Nightmare)",
     "Abyssal Swallow: yutma ve kusma yok; Ink Cloud kalıcı bulut değil (tek seferlik kurtarma)",
-    "Multiattack (kısmi): yerine geçen seçenekler ayrı eylem; Fling yalnız tuttuğu hedef; Storm Lightning tek hedef (en çok 3)",
     "Tentacle: aynı anda en çok 8 hedef",
     "Legendary Actions: Tidal Surge itmesi"
    ],
@@ -1640,6 +1651,11 @@
    "faz2": {
     "esik": 0.5,
     "not": {
+     "tr": "The Sleeper Awakens: su ve kıyı zorlu arazi olur, düşmanlar her tur merkeze çekilir, aurası 90 ft olur, Multiattack dört dokunaç vurur (ek can yok).",
+     "en": "The Sleeper Awakens: water and shore become difficult terrain, foes are pulled toward the center each round, its aura grows to 90 feet, and Multiattack strikes with four tentacles (no extra Hit Points)."
+    },
+    "notEski": {
+     "surum": 201,
      "tr": "The Sleeper Awakens: su ve kıyı zorlu arazi olur, düşmanlar her tur merkeze çekilir, aura 90 ft, Multiattack 4 dokunaç (yalnız günlük; ek can yok).",
      "en": "The Sleeper Awakens: water and shore become difficult terrain, foes are pulled toward the center each round, aura 90 ft, Multiattack 4 tentacles (log only; no extra Hit Points)."
     }
@@ -1692,7 +1708,8 @@
      "damageDice": "6d10",
      "damageType": "bludgeoning",
      "rider": "+ 3d8 force. the target has the Prone condition",
-     "repeat": 0
+     "repeat": 0,
+     "tuttugu": "H"
     },
     {
      "name": "Void-Lightning Strike",
@@ -1730,7 +1747,8 @@
      "damageDice": "4d10+12",
      "damageType": "piercing",
      "rider": "the target is swallowed (up to 6), taking 8d6 Acid plus 6d6 Psychic damage at the start of each turn",
-     "repeat": 0
+     "repeat": 0,
+     "tuttugu": "H"
     }
    ],
    "traits": "Uçma 60 ft. Amphibious, Siege Monster, Legendary Resistance (5/Day, or 6/Day in Lair), Non-Euclidean Aura, Alpha Resonance, The Sleeper Awakens. Multiattack: The Titan uses Maddening Gaze, then makes three Eldritch Tentacle attacks; it can replace two of them with Cosmic Fling, Void-Lightning Strike, or Abyssal Swallow.",
@@ -1754,7 +1772,6 @@
     "Durum bağışıklığı: 12 durum (yalnız Dungeondex)",
     "Trait: Siege Monster, Non-Euclidean Aura (60/90 ft Cosmic Madness), Alpha Resonance",
     "Trait: The Sleeper Awakens — yarı canda Faz 2 bloğu yalnız günlük notu; zorlu arazi, 15 ft çekim, 90 ft aura ve 4 dokunaç yok",
-    "Multiattack (kısmi): Maddening Gaze ayrı eylem; yerine geçen seçenekler ayrı eylem",
     "Eldritch Tentacle: aynı anda en çok 12 hedef",
     "Cosmic Fling / Abyssal Swallow: yalnız tuttuğu hedef; fırlatma, yutma ve kusma yok",
     "Void-Lightning Strike: en çok 3 hedef (tek hedef), ikinci hasar (4d10 psychic) ve konsantrasyon yasağı",
@@ -3640,7 +3657,8 @@
       "sizeFt": 90,
       "origin": "self",
       "targets": "all"
-     }
+     },
+     "dostGecici": 30
     }
    ],
    "traits": "Uçma 80 ft. Carrier's Imprint, Legendary Resistance (3/Day), Attribute 20 Lock. Multiattack: The dragon makes one Bite attack and two Tail Lash attacks.",
@@ -3765,7 +3783,8 @@
       "sizeFt": 90,
       "origin": "self",
       "targets": "all"
-     }
+     },
+     "dostGecici": 30
     }
    ],
    "traits": "Uçma 80 ft. Carrier's Imprint, Legendary Resistance (4/Day), Attribute 20 Lock. Multiattack: The dragon makes one Bite attack and two Tail Lash attacks.",
@@ -4074,7 +4093,7 @@
     {
      "name": "Violet Soundwave",
      "bonus": 0,
-     "damage": "Strength Saving Throw: DC 21, each creature in a 90-foot Cone. Failure: 66 (12d10) Force damage, and the target is pulled 30 feet, stops flying, and its Speed becomes 0. Success: Half damage.",
+     "damage": "Strength Saving Throw: DC 21, each creature in a 90-foot Cone. Failure: 66 (12d10) Force damage, and the target is pulled 30 feet, stops flying, has the Prone condition, and its Speed becomes 0. Success: Half damage.",
      "save": {
       "ability": "str",
       "dc": 21,
@@ -4087,7 +4106,7 @@
      ],
      "damageDice": "12d10",
      "damageType": "force",
-     "rider": "the target is pulled 30 feet, stops flying, and its Speed becomes 0",
+     "rider": "the target is pulled 30 feet, stops flying, has the Prone condition, and its Speed becomes 0",
      "recharge": 5,
      "repeat": 0,
      "area": {
@@ -4187,7 +4206,7 @@
     {
      "name": "Violet Soundwave",
      "bonus": 0,
-     "damage": "Strength Saving Throw: DC 27, each creature in a 90-foot Cone. Failure: 104 (19d10) Force damage, and the target is pulled 30 feet, stops flying, and its Speed becomes 0. Success: Half damage.",
+     "damage": "Strength Saving Throw: DC 27, each creature in a 90-foot Cone. Failure: 104 (19d10) Force damage, and the target is pulled 30 feet, stops flying, has the Prone condition, and its Speed becomes 0. Success: Half damage.",
      "save": {
       "ability": "str",
       "dc": 27,
@@ -4200,7 +4219,7 @@
      ],
      "damageDice": "19d10",
      "damageType": "force",
-     "rider": "the target is pulled 30 feet, stops flying, and its Speed becomes 0",
+     "rider": "the target is pulled 30 feet, stops flying, has the Prone condition, and its Speed becomes 0",
      "recharge": 5,
      "repeat": 0,
      "area": {

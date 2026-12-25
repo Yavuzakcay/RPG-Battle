@@ -3,11 +3,17 @@
  * hep güncel `session.state`'tir; burası yalnız çizilen durumu üretir. Canlı gelen olaylar önceki durumun üstünde tek tek oynatılır, her
  * yaratığın hangi anda nasıl göründüğü çıkarılır: hasar sayısı ya da ✔/✖ işareti çıktığı anda (`damageFloats.ts`; var olan gecikme) o
  * vuruşun hâline geçer. Kendi yürüyüşü hemen görünür, itilme ve düşme sonuçla birlikte.
+ *
+ * GORUNUM-SIRASI-2: oyuncunun dokunmadan gelen paketler (yapay zekâ turları, odadaki başkaları) sıraya girer: her paket öncekinin son
+ * sonucundan sonra başlar, kendi zarı durunca görünür. Oyun beklemez; görüntü ondan en çok `gecikmeMs` geride kalsın diye sıradaki zarlar
+ * kısalır, sığmayan eskiler hemen gösterilir.
  */
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { applyEvent } from '../battle/reduce';
 import type { BattleEvent, BattleState, Combatant } from '../battle/types';
+import AYAR from '../../data/gorunum-sirasi.json';
 import { FLOAT_STAGGER_MS, damageHits, outcomeMarks } from './damageFloats';
+import { diceLead, liveDiceRolls } from './diceAnim';
 
 /**
  * Günlük öncekinin canlı devamı mı. Değilse (kayıt yüklendi, odaya geç katılındı, tam anlık geldi) ya da gelenler yeniden
@@ -19,11 +25,11 @@ export function canliDevam(once: readonly BattleEvent[], simdi: readonly BattleE
 }
 
 /** Her olayın ekranda belirdiği an (ms): kendi sayısının ya da işaretinin anı; işareti olmayan olay öncekininkiyle. */
-export function olayAnlari(events: readonly BattleEvent[], lead: number): number[] {
+export function olayAnlari(events: readonly BattleEvent[], lead: number, aralik = FLOAT_STAGGER_MS): number[] {
   let an = lead, hasar = 0, isaret = 0;
   return events.map((e) => {
     const h = damageHits([e]).length, m = outcomeMarks([e]).length;
-    if (h || m) an = lead + (h ? hasar : isaret) * FLOAT_STAGGER_MS;
+    if (h || m) an = lead + (h ? hasar : isaret) * aralik;
     hasar += h; isaret += m;
     return an;
   });
@@ -59,11 +65,13 @@ function hareketi(e: BattleEvent): Array<[string, 1 | -1]> {
   }
 }
 
+const sirali = (once: BattleState, son: BattleState): boolean => once.status === 'active' && son.status === 'active' && once.map?.id === son.map?.id && once.map?.variantId === son.map?.variantId;
+
 /** Canlı gelen olayların görünüm planı; bekleyecek bir şey yoksa `null` (çizilen durum hemen motorunki). `lead`: zarların süresi (ms). */
-export function gorunumPlani(once: BattleState, events: readonly BattleEvent[], son: BattleState, lead: number): GorunumPlani | null {
+export function gorunumPlani(once: BattleState, events: readonly BattleEvent[], son: BattleState, lead: number, aralik = FLOAT_STAGGER_MS): GorunumPlani | null {
   // Savaş başı ve sonu beklemez (biten savaşta zar tepsisi de kalkar); kat değişince harita başkadır.
-  if (!events.length || once.status !== 'active' || son.status !== 'active' || once.map?.id !== son.map?.id || once.map?.variantId !== son.map?.variantId) return null;
-  const an = olayAnlari(events, lead);
+  if (!events.length || !sirali(once, son)) return null;
+  const an = olayAnlari(events, lead, aralik);
   if (!an.some((x) => x > 0)) return null;
   const kisiler = new Map<string, Surum<Combatant>>(), nesneler = new Map<string, Surum<Nesne>>();
   const ekle = <T,>(m: Map<string, Surum<T>>, id: string, ilk: T | undefined, deger: T | undefined, zaman: number) => {
@@ -138,32 +146,152 @@ export function gorunumDurumu(p: GorunumPlani, an: number, donusen: { has(id: st
 }
 
 interface Akis { state: BattleState; events: readonly BattleEvent[] }
-/** `lead`: bu olayların zar süresi; zar animasyonu kapalıysa `null`. `hemen`: sekme gizli, savaş bitti ya da oyuncudan zar/tepki isteniyor. */
-export interface GorunumAyari { gecmisSonu?: number; lead: ((taze: readonly BattleEvent[]) => number) | null; hemen: boolean }
-
-/** Ekrandaki akıştan (`once`) yenisine geçişin planı; yalnız canlı devam bekler (yüklenen kayıt, odaya dönüş ve geçmiş olaylar değil). */
-export function akisPlani(once: Akis, simdi: Akis, o: GorunumAyari): GorunumPlani | null {
-  if (!o.lead || o.hemen || simdi.events === once.events || !canliDevam(once.events, simdi.events, o.gecmisSonu)) return null;
-  const taze = simdi.events.slice(once.events.length);
-  return gorunumPlani(once.state, taze, simdi.state, o.lead(taze));
+export interface GorunumAyari {
+  gecmisSonu?: number;
+  /** Bir zar grubunun süresi; zar animasyonu kapalıysa `null`: hiçbir şey beklemez. */
+  zar: { spin: number; show: number } | null;
+  /** Sekme gizli, savaş bitti ya da oyuncudan zar/tepki isteniyor: hemen son hâl. */
+  hemen: boolean;
+  /** Tur komut komut gelse de yapay zekâ oynuyor (odada, oyuncu cihazından yönetilen çağrı ve yoldaş). */
+  otomatik?: (once: BattleState) => boolean;
+}
+/** Bir paketin (tek oturum güncellemesi) ekrandaki yeri: `bas`'tan önce önceki paket görünür, `biter`'de hepsi görünmüş olur (ms, mutlak). */
+export interface Dilim { plan: GorunumPlani | null; son: BattleState; bas: number; biter: number }
+export interface Kuyruk {
+  dilimler: readonly Dilim[];
+  /** Son paketin geldiği an ve arka arkaya gelenlerin arası (sıradaki düşmanın ne zaman geleceğinin tahmini). */
+  geldi: number; ara: number;
+  /** Bekleyen eski sonuçların kaçıncı kez öne alındığı (`useGorunumSirasi` `oneCek`). */
+  kesildi: number;
+}
+export const BOS_KUYRUK: Kuyruk = { dilimler: [], geldi: -Infinity, ara: AYAR.aralikMs, kesildi: 0 };
+/** Bu paketin sayı, işaret, efekt ve zarlarının zamanı: zarların başlayacağı ve ilk sonucun görüneceği an (mutlak), sonuçlar arası, zar grubu (ms; `null`: ayardaki süre). */
+export interface PaketZamani { bas: number; ilk: number; aralik: number; grup: number | null }
+/** Paketin saati, çizimi ekrana çıkınca (`simdi`) işlemeye başlar: yavaş çizimde zar, sayı ve can birlikte kayar. */
+export function saatiBaslat({ kuyruk, zaman }: { kuyruk: Kuyruk; zaman: PaketZamani }, son: BattleState, simdi: number): void {
+  const kay = Math.max(0, simdi - zaman.bas), d = kuyruk.dilimler[kuyruk.dilimler.length - 1];
+  zaman.bas += kay; zaman.ilk += kay;
+  if (d?.son === son) { d.bas += kay; d.biter += kay; }
 }
 
-/** Çizilecek durum. Yeni komut öncekinin planını bırakır (yeni plan son durumdan başlar); reddedilen komut (olaysız) bırakmaz. */
-export function useGorunumSirasi(o: Akis & GorunumAyari & { donusen: { has(id: string): boolean } }): BattleState {
+/** Paket bir yaratığın baştan sona oynanmış turu mu (yapay zekâ turu tek güncellemede gelir; elle oynanan komut komut). */
+function tamTur(events: readonly BattleEvent[]): boolean {
+  const i = events.findIndex((e) => e.type === 'turn_ended'), biten = events[i];
+  return biten?.type === 'turn_ended' && events.slice(0, i).some((e) => (e.type === 'action_used' || e.type === 'moved' || e.type === 'jumped' || e.type === 'attack_resolved') && 'actorId' in e && e.actorId === biten.actorId);
+}
+/** Sıradaki, araya oyuncu girmeden oynayacak düşman sayısı. */
+function siradakiDusman(s: BattleState): number {
+  let n = 0;
+  for (let i = 0; i < s.order.length; i++) {
+    const c = s.combatants[s.order[(s.turnIndex + i) % s.order.length] ?? ''];
+    if (!c || c.life === 'dead' || (c.hp <= 0 && c.life === 'alive') || c.summon?.gone || c.offFloor) continue;
+    if (c.side !== 'enemies') break;
+    n++;
+  }
+  return n;
+}
+
+/** Yeni paketi sıraya koyar (`an`: şimdi, ms). Canlı devam değilse, savaş biterken ve `hemen` iken sıra boşalır. */
+export function kuyrugaEkle(k: Kuyruk, once: Akis, simdi: Akis, o: GorunumAyari, an: number): { kuyruk: Kuyruk; zaman: PaketZamani } {
+  if (simdi.events === once.events) return { kuyruk: simdi.state === once.state ? k : { ...k, dilimler: [] }, zaman: { bas: an, ilk: an, aralik: FLOAT_STAGGER_MS, grup: null } };
+  const canli = canliDevam(once.events, simdi.events, o.gecmisSonu), taze = canli ? simdi.events.slice(once.events.length) : [];
+  const grup = liveDiceRolls(taze, 0).length, bekleyen = k.dilimler.filter((d) => d.biter > an);
+  const kes = bekleyen.length ? k.kesildi + 1 : k.kesildi, bos = { ...k, dilimler: [], kesildi: kes };
+  if (!o.zar || o.hemen || !canli || simdi.state.status === 'finished') return { kuyruk: bos, zaman: { bas: an, ilk: an, aralik: FLOAT_STAGGER_MS, grup: null } };
+  const lead = diceLead(grup, o.zar), tek = o.zar.spin + o.zar.show;
+  // Savaş başı beklemez; ilk düşmanlar inisiyatif zarını en çok sınır kadar bekler.
+  if (!sirali(once.state, simdi.state)) return { kuyruk: { ...bos, geldi: an, dilimler: lead ? [{ plan: null, son: simdi.state, bas: an, biter: an + Math.min(lead, AYAR.gecikmeMs) }] : [] }, zaman: { bas: an, ilk: an + lead, aralik: FLOAT_STAGGER_MS, grup: null } };
+  const dogal = Math.max(0, ...olayAnlari(taze, lead)), tur = tamTur(taze), parca = !tur && !!o.otomatik?.(once.state);
+  const kalan = tur ? siradakiDusman(simdi.state) : parca ? 1 : 0;
+  // Sınırı aşacak kadar beklemek yerine eskiler hemen gösterilir.
+  const son = bekleyen[bekleyen.length - 1]?.biter ?? an, asti = son > an + AYAR.gecikmeMs;
+  const kalir = asti ? [] : bekleyen, bas = asti ? an : son;
+  const ara = kalir.length && tur ? Math.min(AYAR.gecikmeMs, Math.max(AYAR.aralikMs / 2, an - k.geldi)) : k.ara;
+  // Oyuncunun komutu zarın olağan süresini bekler. Yapay zekânın turu (ve önü dolu olan) sınıra sığar; arkası gelecekse süreyi paylaşır.
+  const toplam = kalir.length || tur || parca ? Math.min(dogal, an + AYAR.gecikmeMs - bas, (an + kalan * ara + AYAR.gecikmeMs - bas) / (kalan + 1)) : dogal;
+  const oran = dogal ? toplam / dogal : 1, L = lead * oran, aralik = FLOAT_STAGGER_MS * oran;
+  // Yapay zekânın çok zarlı turunda bütün zarlar ilk sonuca sığar; elle oynananda zarlar ayardaki hızda.
+  const sure = grup && (oran < 1 || tur || parca) && L / grup < tek ? L / grup : null;
+  const dilim: Dilim = { plan: gorunumPlani(once.state, taze, simdi.state, L, aralik), son: simdi.state, bas, biter: bas + toplam };
+  return { kuyruk: { dilimler: dilim.biter > an ? [...kalir, dilim] : kalir, geldi: an, ara, kesildi: asti ? kes : k.kesildi }, zaman: { bas, ilk: bas + L, aralik, grup: sure } };
+}
+
+/** `an`'da çizilecek durum: sonucu henüz tamamlanmamış ilk paketin hâli. Güncel durumda gizlenmiş düşman hiçbir pakette görünmez. */
+export function kuyrukDurumu(k: Kuyruk, an: number, guncel: BattleState, donusen?: { has(id: string): boolean }): BattleState {
+  const d = k.dilimler.find((x) => x.biter > an);
+  if (!d) return guncel;
+  const s = d.plan ? gorunumDurumu(d.plan, an - d.bas, donusen) : d.son;
+  if (s === guncel) return s;
+  const gizli = Object.values(s.combatants).filter((c) => !c.hidden && guncel.combatants[c.id]?.hidden && (c.side !== 'party' || guncel.combatants[c.id]!.side !== 'party' || c.civilian));
+  return gizli.length ? { ...s, combatants: { ...s.combatants, ...Object.fromEntries(gizli.map((c) => [c.id, { ...c, hidden: guncel.combatants[c.id]!.hidden }])) } } : s;
+}
+/** Görünümün `an`'dan sonraki ilk değişme anı. */
+export function sonrakiAn(k: Kuyruk, an: number): number | null {
+  const l = k.dilimler.flatMap((d) => [d.biter, ...(d.plan?.anlar ?? []).map((x) => d.bas + x)]).filter((x) => x > an);
+  return l.length ? Math.min(...l) : null;
+}
+
+/**
+ * Çizilecek durum (`durum`), bu paketin zamanı, ilk sonuca kalan süre (`ilkSonuca`, yalnız etkide çağrılır) ve `oneCek`: her arttığında
+ * bekleyen sayı, işaret ve efektler hemen başlar. Oyuncunun dokunuşu (ya da tuşu) sırayı boşaltır; dokunmadan gelen paket sıraya girer.
+ */
+export function useGorunumSirasi(o: Akis & GorunumAyari & { donusen: { has(id: string): boolean } }): { durum: BattleState; zaman: PaketZamani; ilkSonuca: () => number; oneCek: number } {
   const { state, events } = o;
-  const onceki = useRef<Akis>({ state, events });
+  const onceki = useRef<{ akis: Akis; kuyruk: Kuyruk }>({ akis: { state, events }, kuyruk: BOS_KUYRUK });
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  const plan = useMemo(() => akisPlani(onceki.current, { state, events }, o), [events, state]);
-  const [gecen, setGecen] = useState<{ plan: GorunumPlani | null; an: number }>({ plan: null, an: 0 });
-  useLayoutEffect(() => { onceki.current = { state, events }; }, [events, state]);
-  const birak = o.hemen || !o.lead;
+  const adim = useMemo(() => { const an = performance.now(); return { an, basladi: false, ...kuyrugaEkle(onceki.current.kuyruk, onceki.current.akis, { state, events }, o, an) }; }, [events, state]);
+  const [saat, setSaat] = useState(0);
+  // Boşaltılan sıra geri dönmez (sekme yeniden açılınca, istem kapanınca).
+  const [bosalan, setBosalan] = useState<{ adim: typeof adim | null; kez: number }>({ adim: null, kez: 0 });
+  // Önce soran başlatır (alt bileşenlerin etkileri daha erken çalışır).
+  const ilkSonuca = () => {
+    const simdi = performance.now();
+    if (!adim.basladi) { adim.basladi = true; saatiBaslat(adim, state, simdi); }
+    return Math.max(0, adim.zaman.ilk - simdi);
+  };
+  useLayoutEffect(() => { ilkSonuca(); onceki.current = { akis: { state, events }, kuyruk: adim.kuyruk }; }, [adim]); // eslint-disable-line react-hooks/exhaustive-deps
+  const an = Math.max(saat, adim.an), birak = o.hemen || !o.zar, bos = birak || bosalan.adim === adim;
+  const bekliyor = bosalan.adim !== adim && sonrakiAn(adim.kuyruk, an) !== null;
   useEffect(() => {
-    if (!plan) return undefined;
-    // Bırakılan plan geri dönmez (sekme yeniden açılınca, istem kapanınca).
-    if (birak) { setGecen({ plan, an: Infinity }); return undefined; }
-    const saatler = plan.anlar.map((an) => window.setTimeout(() => setGecen((g) => (g.plan === plan && g.an >= an ? g : { plan, an })), an));
-    return () => saatler.forEach((s) => window.clearTimeout(s));
-  }, [plan, birak]);
-  const an = gecen.plan === plan ? gecen.an : 0;
-  return useMemo(() => (plan && !birak ? gorunumDurumu(plan, an, o.donusen) : state), [plan, birak, an, o.donusen, state]);
+    if (!bekliyor) return undefined;
+    const bosalt = () => { onceki.current = { ...onceki.current, kuyruk: { ...onceki.current.kuyruk, dilimler: [] } }; setBosalan((b) => ({ adim, kez: b.kez + 1 })); };
+    if (birak) { bosalt(); return undefined; }
+    const olaylar = ['pointerdown', 'keydown'] as const;
+    for (const ad of olaylar) document.addEventListener(ad, bosalt, { capture: true, passive: true });
+    return () => { for (const ad of olaylar) document.removeEventListener(ad, bosalt, { capture: true }); };
+  }, [adim, bekliyor, birak]);
+  useEffect(() => {
+    const sonraki = bos ? null : sonrakiAn(adim.kuyruk, an);
+    if (sonraki === null) return undefined;
+    const t = window.setTimeout(() => setSaat(Math.max(sonraki, performance.now()) + 0.5), Math.max(0, sonraki - performance.now()));
+    return () => window.clearTimeout(t);
+  }, [adim, an, bos]);
+  const durum = useMemo(() => (bos ? state : kuyrukDurumu(adim.kuyruk, an, state, o.donusen)), [bos, adim, an, o.donusen, state]);
+  return { durum, zaman: adim.zaman, ilkSonuca, oneCek: bosalan.kez + adim.kuyruk.kesildi };
+}
+
+/** Haritada bir süre görünüp kalkan öğe (hasar sayısı, ✔/✖ işareti, toz, patlama): `delay` ms sonra, `an`'da başlar. */
+export interface Anlik { id: number; delay: number; an: number }
+/** Öne alınan bekleyenler: sırayla, kısa aralıkla (ms). */
+const ONE_ARA = 60;
+export function oneAl<T extends Anlik>(liste: readonly T[], simdi: number): Map<T, T> {
+  const bekleyen = liste.filter((x) => x.delay > 0 && x.an > simdi + ONE_ARA).sort((a, b) => a.an - b.an);
+  return new Map(bekleyen.map((x, i) => { const delay = Math.min(x.an - simdi, i * ONE_ARA); return [x, { ...x, id: Math.random(), delay, an: simdi + delay }]; }));
+}
+/** Anlık öğelerin listesi: her öğe kendi süresinde kalkar (yeni olay öncekinin zamanlayıcısını iptal etmez), `oneCek` artınca bekleyenler hemen başlar. */
+export function useAnlik<T extends object>(sure: number, oneCek: number): [Array<T & Anlik>, (yeni: Array<T & { delay: number }>) => void] {
+  const [liste, setListe] = useState<Array<T & Anlik>>([]);
+  const kaldir = (xs: Array<T & Anlik>) => { const s = new Set(xs); window.setTimeout(() => setListe((l) => l.filter((x) => !s.has(x))), Math.max(...xs.map((x) => x.delay)) + sure); };
+  useEffect(() => {
+    const one = oneAl(liste, performance.now());
+    if (!one.size) return;
+    setListe((l) => l.map((x) => one.get(x) ?? x));
+    kaldir([...one.values()]);
+  }, [oneCek]); // eslint-disable-line react-hooks/exhaustive-deps
+  return [liste, (yeni) => {
+    if (!yeni.length) return;
+    const xs = yeni.map((x) => ({ ...x, id: Math.random(), an: performance.now() + x.delay }));
+    setListe((l) => [...l, ...xs]);
+    kaldir(xs);
+  }];
 }

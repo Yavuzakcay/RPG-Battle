@@ -1,0 +1,471 @@
+{
+ "_not": "Görev METIN-DUZELT PR B: Mühür Ruhu kartında (Dungeondex, `muhurCard`) saldırı ve yetenek kaydından kendiliğinden yazılmayan güçler (kaynak: data/katalog-gucler.json, 109+). `ozellik`: ayrı satır (tur: trait | action | bonus), `eylem`: saldırı adı ya da yetenek kimliğinin satırına eklenen cümle, `faz2`: Faz 2 bölümünün satırları. Yalnız açıklama; motor okumaz. TR ve EN birlikte yazılır; sayılar güç kaydıyla aynı kalır (test src/dungeondex/muhurKart.test.ts).",
+ "canavarlar": {
+  "cimbombom": {
+   "eylem": {
+    "Bite": {
+     "tr": "Hedef yanmaya başlar: 10 tur boyunca kendi tur başında 2d6 ateş hasarı alır; DC 21 DEX kurtarma zarını geçince ya da eylemle söndürünce biter.",
+     "en": "The target catches fire: for 10 rounds it takes 2d6 Fire damage at the start of its turn, until it succeeds on a DC 21 Dexterity saving throw or uses an action to put the fire out."
+    },
+    "molten-anvil-burst": {
+     "tr": "Alanda 2 tur alev kalır.",
+     "en": "Flames remain in the area for 2 rounds."
+    }
+   },
+   "faz2": [
+    {
+     "tur": "trait",
+     "ad": {
+      "tr": "Kor Sıcağı",
+      "en": "Ember Heat"
+     },
+     "metin": {
+      "tr": "Turuna 15 ft içinde başlayan her düşman 2d6 ateş hasarı alır.",
+      "en": "Each foe that starts its turn within 15 feet takes 2d6 Fire damage."
+     }
+    },
+    {
+     "tur": "trait",
+     "ad": {
+      "tr": "Alev Çemberi",
+      "en": "Ring of Flame"
+     },
+     "metin": {
+      "tr": "Haritanın kenarları 3 tur alev alır.",
+      "en": "The edges of the map burn for 3 rounds."
+     }
+    }
+   ]
+  },
+  "wolfgang": {
+   "ozellik": [
+    {
+     "tur": "trait",
+     "ad": {
+      "tr": "Ice Walk",
+      "en": "Ice Walk"
+     },
+     "metin": {
+      "tr": "Buz ve kar onu yavaşlatmaz.",
+      "en": "Ice and snow don't slow it."
+     }
+    }
+   ],
+   "eylem": {
+    "Claw": {
+     "tr": "Hedefin hızı Frossgarm'ın sonraki turunun başına dek yarıya iner.",
+     "en": "The target's Speed is halved until the start of Frossgarm's next turn."
+    },
+    "rime-breath": {
+     "tr": "Alanda 3 tur buz kalır.",
+     "en": "Ice remains in the area for 3 rounds."
+    }
+   },
+   "faz2": [
+    {
+     "tur": "trait",
+     "ad": {
+      "tr": "Donan Zemin",
+      "en": "Freezing Ground"
+     },
+     "metin": {
+      "tr": "30 ft çevresini 10 tur buz kaplar.",
+      "en": "Ice covers the ground within 30 feet for 10 rounds."
+     }
+    }
+   ]
+  },
+  "wolfie": {
+   "ozellik": [
+    {
+     "tur": "trait",
+     "ad": {
+      "tr": "Ice Walk",
+      "en": "Ice Walk"
+     },
+     "metin": {
+      "tr": "Buz ve kar onu yavaşlatmaz.",
+      "en": "Ice and snow don't slow it."
+     }
+    }
+   ]
+  },
+  "doggie": {
+   "ozellik": [
+    {
+     "tur": "trait",
+     "ad": {
+      "tr": "Ice Walk",
+      "en": "Ice Walk"
+     },
+     "metin": {
+      "tr": "Buz ve kar onu yavaşlatmaz.",
+      "en": "Ice and snow don't slow it."
+     }
+    }
+   ]
+  },
+  "stormer": {
+   "eylem": {
+    "sky-spear": {
+     "tr": "Kaybeden sonraki savaş turunun sonuna dek tepki kullanamaz. Alanda 3 tur su kalır.",
+     "en": "On a failed save the target can't take Reactions until the end of the next round. Water remains in the area for 3 rounds."
+    }
+   },
+   "faz2": [
+    {
+     "tur": "trait",
+     "ad": {
+      "tr": "Sağanak",
+      "en": "Downpour"
+     },
+     "metin": {
+      "tr": "20 ft çevresini 10 tur su kaplar.",
+      "en": "Water covers the ground within 20 feet for 10 rounds."
+     }
+    }
+   ]
+  },
+  "gongar": {
+   "ozellik": [
+    {
+     "tur": "trait",
+     "ad": {
+      "tr": "Siege Monster",
+      "en": "Siege Monster"
+     },
+     "metin": {
+      "tr": "Nesnelere ve yapılara iki kat hasar verir.",
+      "en": "It deals double damage to objects and structures."
+     }
+    },
+    {
+     "tur": "trait",
+     "ad": {
+      "tr": "Sarsılmaz",
+      "en": "Immovable"
+     },
+     "metin": {
+      "tr": "İtilemez, çekilemez ve fırlatılamaz.",
+      "en": "It can't be pushed, pulled, or thrown."
+     }
+    }
+   ],
+   "faz2": [
+    {
+     "tur": "trait",
+     "ad": {
+      "tr": "Çan Sarsıntısı",
+      "en": "Bell Quake"
+     },
+     "metin": {
+      "tr": "Turuna 10 ft içinde başlayan düşman DC 15 CON kurtarma zarı atar; kaybeden Prone olur.",
+      "en": "A foe that starts its turn within 10 feet makes a DC 15 Constitution saving throw or has the Prone condition."
+     }
+    }
+   ]
+  },
+  "gongi": {
+   "ozellik": [
+    {
+     "tur": "trait",
+     "ad": {
+      "tr": "Siege Monster",
+      "en": "Siege Monster"
+     },
+     "metin": {
+      "tr": "Nesnelere ve yapılara iki kat hasar verir.",
+      "en": "It deals double damage to objects and structures."
+     }
+    }
+   ]
+  },
+  "hydraxe": {
+   "eylem": {
+    "Bite": {
+     "tr": "Her isabet hedefin giydiği zırhı aşındırır: AC 1 düşer (en az 10).",
+     "en": "Each hit corrodes the armor the target wears: its AC drops by 1 (minimum 10)."
+    },
+    "sulphur-deluge": {
+     "tr": "Kaybedenin AC'si 3 tur boyunca 3 düşer. Alanda 3 tur asit gölü kalır: içine giren ya da turuna orada başlayan herkes 2d6 asit hasarı alır.",
+     "en": "On a failed save the target's AC drops by 3 for 3 rounds. A pool of acid remains for 3 rounds: any creature that enters it or starts its turn there takes 2d6 Acid damage."
+    }
+   },
+   "faz2": [
+    {
+     "tur": "trait",
+     "ad": {
+      "tr": "Asit Kanı",
+      "en": "Acid Blood"
+     },
+     "metin": {
+      "tr": "Yakın dövüşte ona vuran 1d8 asit hasarı alır.",
+      "en": "A creature that hits it with a melee attack takes 1d8 Acid damage."
+     }
+    },
+    {
+     "tur": "trait",
+     "ad": {
+      "tr": "Erime Gölü",
+      "en": "Melting Pool"
+     },
+     "metin": {
+      "tr": "10 ft çevresinde savaş sonuna dek asit gölü kalır: içine giren ya da turuna orada başlayan düşman 2d6 asit hasarı alır.",
+      "en": "A pool of acid within 10 feet remains until the battle ends: a foe that enters it or starts its turn there takes 2d6 Acid damage."
+     }
+    }
+   ]
+  },
+  "mothraq": {
+   "ozellik": [
+    {
+     "tur": "trait",
+     "ad": {
+      "tr": "Ağu",
+      "en": "Venom"
+     },
+     "metin": {
+      "tr": "Zehir hasarı dirençleri yok sayar.",
+      "en": "Its Poison damage ignores Resistance."
+     }
+    }
+   ],
+   "eylem": {
+    "plague-cloud": {
+     "tr": "Alanda 10 tur zehir bulutu kalır.",
+     "en": "A poison cloud remains in the area for 10 rounds."
+    }
+   },
+   "faz2": [
+    {
+     "tur": "trait",
+     "ad": {
+      "tr": "Spor Bulutu",
+      "en": "Spore Cloud"
+     },
+     "metin": {
+      "tr": "15 ft çevresini 10 tur zehir bulutu kaplar.",
+      "en": "A poison cloud fills the area within 15 feet for 10 rounds."
+     }
+    }
+   ]
+  },
+  "lightaur": {
+   "ozellik": [
+    {
+     "tur": "trait",
+     "ad": {
+      "tr": "Illumination",
+      "en": "Illumination"
+     },
+     "metin": {
+      "tr": "Çevresine ışık saçar.",
+      "en": "It sheds light around itself."
+     }
+    }
+   ],
+   "eylem": {
+    "golden-judgment": {
+     "tr": "Sütun 40 ft yüksekliğindedir, uçanı da vurur ve alandaki büyülü karanlığı dağıtır.",
+     "en": "The pillar is 40 feet high, strikes flying creatures too, and dispels magical darkness in the area."
+    }
+   },
+   "faz2": [
+    {
+     "tur": "trait",
+     "ad": {
+      "tr": "Kör Güneş",
+      "en": "Blinding Sun"
+     },
+     "metin": {
+      "tr": "Turuna 15 ft içinde başlayan düşman DC 15 CON kurtarma zarı atar; kaybeden 1 tur Blinded olur.",
+      "en": "A foe that starts its turn within 15 feet makes a DC 15 Constitution saving throw or has the Blinded condition for 1 round."
+     }
+    },
+    {
+     "tur": "trait",
+     "ad": {
+      "tr": "Kör Güneş Işığı",
+      "en": "Blinding Sunlight"
+     },
+     "metin": {
+      "tr": "Bütün harita parlak ışıkla dolar.",
+      "en": "Bright light fills the whole map."
+     }
+    }
+   ]
+  },
+  "lumbo": {
+   "ozellik": [
+    {
+     "tur": "trait",
+     "ad": {
+      "tr": "Illumination",
+      "en": "Illumination"
+     },
+     "metin": {
+      "tr": "Çevresine ışık saçar.",
+      "en": "It sheds light around itself."
+     }
+    }
+   ]
+  },
+  "cerbones": {
+   "eylem": {
+    "Crematorium Breath": {
+     "tr": "Kaybeden sonraki savaş turunun sonuna dek can kazanamaz.",
+     "en": "On a failed save the target can't regain Hit Points until the end of the next round."
+    },
+    "black-flame-cleave": {
+     "tr": "Kaybeden sonraki savaş turunun sonuna dek can kazanamaz.",
+     "en": "On a failed save the target can't regain Hit Points until the end of the next round."
+    }
+   },
+   "faz2": [
+    {
+     "tur": "trait",
+     "ad": {
+      "tr": "Krematoryum Gölgesi",
+      "en": "Crematorium Shadow"
+     },
+     "metin": {
+      "tr": "10 ft içindeki düşmanlar yarı can iyileşir.",
+      "en": "Foes within 10 feet regain only half as many Hit Points."
+     }
+    },
+    {
+     "tur": "trait",
+     "ad": {
+      "tr": "Kara Alev",
+      "en": "Black Flame"
+     },
+     "metin": {
+      "tr": "Vuruşları ayrıca 1d8 nekrotik hasar verir.",
+      "en": "Its hits deal an extra 1d8 Necrotic damage."
+     }
+    },
+    {
+     "tur": "trait",
+     "ad": {
+      "tr": "Kemik Çağrısı",
+      "en": "Call of Bone"
+     },
+     "metin": {
+      "tr": "Her turunun başında iki Skeleton çağırır (aynı anda en çok 6).",
+      "en": "At the start of each of its turns it summons two Skeletons (up to 6 at once)."
+     }
+    }
+   ]
+  },
+  "mirage": {
+   "ozellik": [
+    {
+     "tur": "bonus",
+     "ad": {
+      "tr": "Misty Step",
+      "en": "Misty Step"
+     },
+     "metin": {
+      "tr": "30 ft ışınlanır; yalnız en az iki düşmanın yanına inebiliyorsa kullanır. Savaşta 3 kez.",
+      "en": "It teleports up to 30 feet, but only if it can land next to at least two foes. 3 uses per battle."
+     }
+    },
+    {
+     "tur": "action",
+     "ad": {
+      "tr": "Sahte Gölge",
+      "en": "False Shadow"
+     },
+     "metin": {
+      "tr": "Yanında iki Shadow belirir. Savaşta 1 kez.",
+      "en": "Two Shadows appear next to it. 1 use per battle."
+     }
+    }
+   ],
+   "faz2": [
+    {
+     "tur": "trait",
+     "ad": {
+      "tr": "Vesvese",
+      "en": "Whisper of Dread"
+     },
+     "metin": {
+      "tr": "Mirage'ın her tur başında 60 ft içindeki düşmanlar DC 21 WIS kurtarma zarı atar; kaybeden Frightened olur.",
+      "en": "At the start of each of Mirage's turns, foes within 60 feet make a DC 21 Wisdom saving throw or have the Frightened condition."
+     }
+    },
+    {
+     "tur": "trait",
+     "ad": {
+      "tr": "Üç Suret",
+      "en": "Three Images"
+     },
+     "metin": {
+      "tr": "Çevresinde üç suret belirir (Mirror Image gibi).",
+      "en": "Three images appear around it (as with Mirror Image)."
+     }
+    }
+   ]
+  },
+  "mirath": {
+   "ozellik": [
+    {
+     "tur": "bonus",
+     "ad": {
+      "tr": "Misty Step",
+      "en": "Misty Step"
+     },
+     "metin": {
+      "tr": "30 ft ışınlanır; yalnız en az iki düşmanın yanına inebiliyorsa kullanır. Savaşta 1 kez.",
+      "en": "It teleports up to 30 feet, but only if it can land next to at least two foes. 1 use per battle."
+     }
+    }
+   ]
+  },
+  "kongark": {
+   "ozellik": [
+    {
+     "tur": "trait",
+     "ad": {
+      "tr": "Sarsılmaz",
+      "en": "Immovable"
+     },
+     "metin": {
+      "tr": "İtilemez, çekilemez ve fırlatılamaz.",
+      "en": "It can't be pushed, pulled, or thrown."
+     }
+    }
+   ],
+   "eylem": {
+    "star-collapse": {
+     "tr": "Önce 30 ft içindeki düşmanlar DC 16 STR kurtarma zarı atar; kaybeden 15 ft çekilir.",
+     "en": "First, foes within 30 feet make a DC 16 Strength saving throw; on a failure they are pulled 15 feet."
+    }
+   },
+   "faz2": [
+    {
+     "tur": "trait",
+     "ad": {
+      "tr": "Boşluk Çekimi",
+      "en": "Void Gravity"
+     },
+     "metin": {
+      "tr": "İki turda bir, turuna 60 ft içinde başlayan düşman DC 21 STR kurtarma zarı atar; kaybeden 15 ft çekilir.",
+      "en": "Every other round, a foe that starts its turn within 60 feet makes a DC 21 Strength saving throw or is pulled 15 feet."
+     }
+    },
+    {
+     "tur": "trait",
+     "ad": {
+      "tr": "Düşük Yerçekimi",
+      "en": "Low Gravity"
+     },
+     "metin": {
+      "tr": "Savaştaki her itme, çekme ve fırlatma 5 ft uzar.",
+      "en": "Every push, pull, and throw in the battle carries 5 feet farther."
+     }
+    }
+   ]
+  }
+ }
+}

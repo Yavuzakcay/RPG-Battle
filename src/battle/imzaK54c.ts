@@ -23,6 +23,8 @@ import { resourceLeft, type ActiveEffect, type BattleEvent, type BattleState, ty
 import { hexToFt, type HexScaleSrc } from '../rules/hexScale';
 import { cmpCode } from '../rules/order';
 import { uzak166 } from './mesafe166';
+import { metinDuzeltOn } from './metinDuzeltSurum';
+import { ayaktaTut, kurtarilabilir } from './ayaktaTut';
 
 export const K54C_VERSION = 28;
 type Etki = Record<string, unknown>;
@@ -105,18 +107,22 @@ const freeRage = (c: Combatant): BattleEvent | null => (c.rage ? null
 registerCommandEnd((before, next, events, _cmd, rng) => {
   if (ruleVersion(next) < K54C_VERSION || next.status !== 'active') return [];
   const out: BattleEvent[] = [];
-  const fell = Object.values(next.combatants).filter((c) => (before.combatants[c.id]?.hp ?? 0) > 0 && c.hp <= 0 && c.life !== 'dead' && !c.summon);
+  // Görev METIN-DUZELT (200+): doğrudan ölen (aşırı hasar) dost da düşmüş sayılır; 199 ve altında yalnız 0 canda yerde kalan.
+  const fell = Object.values(next.combatants).filter((c) => (before.combatants[c.id]?.hp ?? 0) > 0 && c.hp <= 0 && (c.life !== 'dead' || metinDuzeltOn(next)) && !c.summon);
   const collapsedNow = Object.values(next.combatants).filter((c) => !before.combatants[c.id]?.effects?.some((e) => e.id === 'moral:cokmus') && c.effects?.some((e) => e.id === 'moral:cokmus'));
   // Şair: Ölümsüz Dize (her hasar kaynağı; komut sonunda).
   for (const a of fell) {
+    if (!kurtarilabilir(a, events)) continue;
     for (const b of Object.values(next.combatants)) {
       if (b.id === a.id || b.side !== a.side || !alive(b) || !canReact(b)) continue;
       const p = pasif28(next, b, 'undying-verse')?.olumsuz as { menzilFt: number; kaynak: string } | undefined;
       if (!p || resourceLeft(b, p.kaynak) < 1 || ftOf(b, a, next) > p.menzilFt) continue;
+      // Görev METIN-DUZELT (200+): aynı komutta iki dost düşerse tek hak tek dosta (199 ve altında ikisi de kalkıyordu).
+      if (metinDuzeltOn(next) && out.some((e) => e.type === 'reaction_used' && e.actorId === b.id)) continue;
       const ans = askReaction(rng, { reactorId: b.id, trigger: 'ally', sourceId: a.id, info: { label: 'Ölümsüz Dize' }, options: [{ id: 'imza-olumsuz-dize', name: 'Ölümsüz Dize' }], suggested: { option: 'imza-olumsuz-dize' } });
       if (ans?.option !== 'imza-olumsuz-dize') continue;
       out.push(used(b, p.kaynak), reactionUsed(b, { id: 'imza-olumsuz-dize', name: 'Ölümsüz Dize' }, 'ally', a.id),
-        { type: 'healed', actorId: b.id, targetId: a.id, label: 'Ölümsüz Dize', amount: 1, targetHpAfter: 1 }, { type: 'temp_hp', targetId: a.id, amount: pasifSeviye(b, 'undying-verse'), label: 'Ölümsüz Dize' });
+        ayaktaTut(a, b, 'Ölümsüz Dize'), { type: 'temp_hp', targetId: a.id, amount: pasifSeviye(b, 'undying-verse'), label: 'Ölümsüz Dize' });
       break;
     }
   }

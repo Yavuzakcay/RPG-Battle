@@ -12,9 +12,10 @@
  * Saf; `rng` enjekte.
  */
 import { yakindaOn } from './yakindaSurum';
+import { yanilsamaMi } from './yaratik201';
 import motion from '../../data/hareket.json';
 import { globalRule } from './ruleControl';
-import { ruleVersion } from './ruleVersion';
+import { fearSources, ruleVersion } from './ruleVersion';
 import { MOTION_VERSION, forcedMove } from './motion';
 import { kanca122On } from './kanca122Surum';
 import { healRoll } from './healMax';
@@ -61,13 +62,15 @@ export type AuraEffect =
   | { kind: 'pull'; ft: number }
   /** Pasif: aldığı iyileşme bu katsayıyla (Cerbones Faz 2; en düşüğü). */
   | { kind: 'healMult'; mult: number }
-  | { kind: 'cleanse'; conditions: string[]; dice?: string; type?: string }
+  | { kind: 'cleanse'; conditions: string[]; dice?: string; type?: string; /** Görev METIN-DUZELT PR B (201+ verisi): yanılsamaları da dağıtır. */ yanilsama?: boolean }
   /** KANCA-122 (122+): auradaki yaratık iyileşir (Cuggul Korucusu Ağla Bir; 121 ve altı işlemez). */
   | { kind: 'heal'; dice: string }
   /** GEM-TAM Faz 1 (132+): pasif AC eki (`syncAuras` → `auraAc`; `effectiveAc`). */
   | { kind: 'acBonus'; amount: number }
   /** GEM-TAM Faz 1 (132+): pasif ışınlanma engeli (`syncAuras` → `auraNoTeleport`; `teleportProblem`). */
-  | { kind: 'noTeleport' };
+  | { kind: 'noTeleport' }
+  /** KUCUK-MOTOR 2 (199 verisi): pasif: auradakinin hızı 0 (`syncAuras` → `auraHizSifir`; `speedHexes`). */
+  | { kind: 'speedZero' };
 export interface AuraSpec {
   id: string;
   name: string;
@@ -85,6 +88,8 @@ export interface AuraSpec {
   requiresItem?: string[];
   /** Görev YAKINDA-SIFIR (136 verisi): yalnız bu yaratık türleri (küçük harf). */
   requiresType?: string[];
+  /** KUCUK-MOTOR 2 (199 verisi): yalnız aura sahibinden korkanlar. */
+  korkan?: boolean;
   /**
    * GECE-KATALOG-KALAN (110): yalnız N turda bir işler (sahibine bağlı sayaç: ilk işlediği turdan sonra her N'inci tur; Kongark
    * Boşluk Çekimi "her 2 turda bir"). Sayaç sahibin `traitTurns` alanında `aura-every:<id>` = `r<tur>`.
@@ -133,6 +138,8 @@ const passes = (spec: AuraSpec, owner: Combatant, v: Combatant) =>
   spec.filter === 'enemies' ? v.side !== owner.side : spec.filter === 'allies' ? v.side === owner.side : spec.filter === 'others' ? v.id !== owner.id
     : spec.filter === 'alliesOther' ? v.side === owner.side && v.id !== owner.id : true;
 
+/** KUCUK-MOTOR 2 (199 verisi `korkan`): yalnız aura sahibinden korkan (Frightened'ı o vermiş). */
+const korkuOk = (state: BattleState, spec: AuraSpec, owner: Combatant, v: Combatant) => !spec.korkan || fearSources(state, v).some((x) => x.id === owner.id);
 const typeOk = (spec: AuraSpec, v: Combatant) => !spec.requiresType || spec.requiresType.includes((v.creatureType ?? '').toLowerCase());
 
 /** Bu yaratığı (isteğe bağlı başka konumda) kapsayan auralar. */
@@ -140,7 +147,7 @@ export function aurasOn(state: BattleState, v: Combatant, at: Offset | null = v.
   if (!at || !auraCoreOn(state)) return [];
   const probe = at === v.pos ? v : { ...v, pos: at };
   const deaf = kanca122On(state) && (v.conditions.includes('Deafened') || !!v.silenced);
-  return activeAuras(state).filter(({ owner, spec }) => passes(spec, owner, v) && (!spec.requires || v.conditions.includes(spec.requires)) && typeOk(spec, v) && !(deaf && duymaOn(state, spec))
+  return activeAuras(state).filter(({ owner, spec }) => passes(spec, owner, v) && (!spec.requires || v.conditions.includes(spec.requires)) && typeOk(spec, v) && korkuOk(state, spec, owner, v) && !(deaf && duymaOn(state, spec))
     && (!spec.requiresItem || !!v.carried?.some((x) => spec.requiresItem!.some((p) => x === p || x.startsWith(p)))) && auraDist(state, owner, probe) <= spec.radius);
 }
 
@@ -165,9 +172,9 @@ export function strongest(list: Array<{ owner: Combatant; spec: AuraSpec }>): Ar
 }
 
 /** Pasif aura alanları (syncAuras): save bonusu, durum bağışıklığı, can yenileyemez, ölüm save dezavantajı. */
-export function passiveAuraOf(state: BattleState, v: Combatant): { saveBonus: number; immune: string[]; noHeal: boolean; deathDis: boolean; deathAdv: boolean; resist: string[]; saveDis: boolean; saveDisVs: string[]; healMult: number; ac: number; noTeleport: boolean } {
+export function passiveAuraOf(state: BattleState, v: Combatant): { saveBonus: number; immune: string[]; noHeal: boolean; deathDis: boolean; deathAdv: boolean; resist: string[]; saveDis: boolean; saveDisVs: string[]; healMult: number; ac: number; noTeleport: boolean; hizSifir: boolean } {
   const list = strongest(aurasOn(state, v).filter((x) => x.spec.trigger === 'passive'));
-  const out = { saveBonus: 0, immune: [] as string[], noHeal: false, deathDis: false, deathAdv: false, resist: [] as string[], saveDis: false, saveDisVs: [] as string[], healMult: 1, ac: 0, noTeleport: false };
+  const out = { saveBonus: 0, immune: [] as string[], noHeal: false, deathDis: false, deathAdv: false, resist: [] as string[], saveDis: false, saveDisVs: [] as string[], healMult: 1, ac: 0, noTeleport: false, hizSifir: false };
   for (const { spec } of list) {
     const e = spec.effect;
     if (e.kind === 'saveBonus') out.saveBonus = Math.max(out.saveBonus, e.amount);
@@ -179,6 +186,7 @@ export function passiveAuraOf(state: BattleState, v: Combatant): { saveBonus: nu
     else if (e.kind === 'saveDis') out.saveDis = true;
     else if (e.kind === 'acBonus') out.ac = Math.max(out.ac, e.amount);
     else if (e.kind === 'noTeleport') out.noTeleport = true;
+    else if (e.kind === 'speedZero') out.hizSifir = true;
     else if (e.kind === 'deathSaveDis') out.deathDis = true;
     else if (e.kind === 'deathSaveAdv' && (!e.belowHalf || v.hp < v.maxHp / 2)) out.deathAdv = true;
   }
@@ -257,6 +265,7 @@ function fireAura(state: BattleState, owner: Combatant, spec: AuraSpec, v: Comba
       const gone = e.conditions.filter((x) => v.conditions.includes(x));
       for (const x of gone) out.push({ type: 'map_effect', rule: 'auraCore', targetId: v.id, text: `${spec.name}: ${x} silindi`, removeCondition: x });
       for (const fx of v.effects ?? []) if (fx.grants?.some((g) => e.conditions.includes(g))) out.push({ type: 'effect_ended', targetId: v.id, effectId: fx.id, name: fx.name, reason: 'dispelled' });
+      if (e.yanilsama) for (const fx of v.effects ?? []) if (yanilsamaMi(state, v, fx) && !fx.grants?.some((g) => e.conditions.includes(g))) out.push({ type: 'effect_ended', targetId: v.id, effectId: fx.id, name: fx.name, reason: 'dispelled' });
       if (e.dice && (gone.length || v.effects?.some((fx) => fx.grants?.some((g) => e.conditions.includes(g))))) out.push(damageEffect(v, 'auraCore', spec.name, { dice: e.dice, type: e.type ?? 'force' }, rng));
     }
     if (e.kind === 'condition' && failed && !v.conditions.includes(e.condition)) out.push({ type: 'map_effect', rule: 'auraCore', targetId: v.id, text: spec.name, addCondition: e.condition });

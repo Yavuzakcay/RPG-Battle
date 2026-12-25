@@ -1,0 +1,5 @@
+{
+  "not": "Görev GORUNUM-SIRASI-2 (yalnız görünüm): gecikmeMs: arka arkaya gelen turların sonucu oyundan en çok bu kadar geride görünür. aralikMs: sıradaki düşmanın geleceği sürenin ilk tahmini (sonra ölçülen aralık).",
+  "gecikmeMs": 1500,
+  "aralikMs": 250
+}

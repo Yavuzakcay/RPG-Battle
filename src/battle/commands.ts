@@ -6,6 +6,7 @@ import { bagliSilah } from './yeniImzaCore';
 import { diveProblem, executeDive } from './dalis';
 import { hexToFt } from '../rules/hexScale';
 import { buyuKapsamiAc, buyuKapsamiKapat } from './buyuKapsam';
+import { ilkBuyuDezavantaji } from './paket/core';
 import { spellBaseLevel, spellImmuneFilter } from './bossSavunma';
 import { resourceLevel } from './classLevel';
 import { executeJumpDown } from './drop';
@@ -125,6 +126,8 @@ import { cagirOn } from './cagirSurum';
 import { yakindaOn } from './yakindaSurum';
 import { zihinHitReset } from './zihinCore';
 import { yukKorumaEvents } from './yukKoruma';
+import { esyaOlaylari } from './esyaOlay201';
+import { kendiMerkezinde } from './esya201';
 import { poolCreateEvents, poolSyncEvents } from './hpPool';
 import { executeSetupSummon, executeSummonMove, summonCleanup } from './summons';
 import { carryCleanupEvents, executeSetObjectWeight } from './nesneAgirlik';
@@ -151,7 +154,7 @@ import { resourceLeft, type BattleEvent, type BattleState, type Combatant, type 
 import type { RolledExtra } from '../rules/attack';
 import { executeReady } from './ready';
 import { registerReadyCast, registerReadyChain } from './moduleHooks';
-import { finishCheck } from './effectDice';
+import { finishCheck, omuzTepkisi } from './effectDice';
 import { checkMode, skillBonus } from '../rules/skills';
 import { beceriSrdOn } from './beceriSrdSurum';
 import { helpBase, helpFor, helpUsed } from './helpCheck';
@@ -259,7 +262,10 @@ export function execute(state: BattleState, cmd: Command, ctx: CommandContext, r
   if (execDepth === 0) { zihinHitReset(); olayBellegiAc(); }
   execDepth++;
   try {
-    const r = executeOuter(state, cmd, ctx, rng);
+    const r0 = executeOuter(state, kendiMerkezinde(state, cmd), ctx, rng);
+    // Görev METIN-DUZELT PR B (201+): eşya güçlerinin kartında yazan kalan parçalar ("1 tur" süresi, ek etki; `esyaOlay201.ts`).
+    const esya = r0.ok && execDepth === 1 ? esyaOlaylari(state, cmd, r0.events, rng) : null;
+    const r: CommandResult = esya ? { ok: true, events: esya, state: applyEvents(state, esya) } : r0;
     // Görev HARIS-ESYA (180+): Use Magic Device: yük harcayan her eşya gücünde 1d6 = 6 ise yük harcanmaz.
     const korunan = r.ok && execDepth === 1 ? yukKorumaEvents(state, r.events, rng) : null;
     return korunan ? { ok: true, events: korunan, state: applyEvents(state, korunan) } : r;
@@ -297,7 +303,8 @@ function executeOuter(state: BattleState, cmd: Command, ctx: CommandContext, rng
 /** Görev BAGISIK-TEPKI: büyü komutunun kapsamı (yapan ve seviye) açıkken çalışır (`buyuKapsam.ts`). */
 function executeBase(state: BattleState, cmd: Command, ctx: CommandContext, rng: Rng): CommandResult {
   if (cmd.type !== 'cast_spell' && cmd.type !== 'spell_followup') return executeInner(state, cmd, ctx, rng);
-  const once = buyuKapsamiAc(cmd.actorId, cmd.type === 'cast_spell' ? cmd.slotLevel ?? spellBaseLevel(cmd.spellName) : state.combatants[cmd.actorId]?.concentration?.slotLevel ?? null);
+  const once = buyuKapsamiAc(cmd.actorId, cmd.type === 'cast_spell' ? cmd.slotLevel ?? spellBaseLevel(cmd.spellName) : state.combatants[cmd.actorId]?.concentration?.slotLevel ?? null,
+    cmd.type === 'cast_spell' && ilkBuyuDezavantaji(state, cmd.actorId));
   try { return executeInner(state, cmd, ctx, rng); } finally { buyuKapsamiKapat(once); }
 }
 
@@ -330,6 +337,8 @@ function executeInner(state: BattleState, cmd: Command, ctx: CommandContext, rng
   // Kuyruk S1: haritadan ayrılma, büyünün yapımıyla aynı yol (eylem, slot, hedef denetimi).
   // Hazırla (Ready): tutulan büyünün salınması yalnız motorun iç komutu (tepkiyle; `ready.ts`).
   if (cmd.type === 'cast_spell' && cmd.fromReady) return fail('Hazırlanan büyü yalnız tetikle salınır.');
+  // Görev METIN-DUZELT PR B (201+): geri sekme yalnız kabuğun kendi yolundan (`katalog109.ts`).
+  if (cmd.type === 'cast_spell' && cmd.sekti) return fail('Kendini hedefleyemezsin.');
   if (cmd.type === 'retreat') return execute(state, { type: 'cast_spell', actorId: cmd.actorId, spellName: cmd.spellName, targetIds: cmd.targetIds, ...(cmd.slotLevel ? { slotLevel: cmd.slotLevel } : {}) }, ctx, rng);
   // Eylem ekonomisi: komut çalışmadan önce harcanabilir mi bakılır, başarılıysa harcanır
   // (olay, komutun olaylarının ardına eklenir; ikisi farklı alanları değiştirir).
@@ -959,7 +968,7 @@ function executeCommand(state: BattleState, cmd: Command, ctx: CommandContext, r
       const mode = checkMode(actor, 'medicine', checkBase(state, actor, helpBase(help), 'medicine'));
       const r = rollD20(mode, rollTag(rng, { kind: 'check', by: actor.id, bonus: med }));
       const fin = finishCheck(actor, 'medicine', r.kept, med, 10, mode, rng);
-      events.push({ type: 'stabilized', actorId: actor.id, targetId: target.id, natural: r.kept, success: fin.total >= 10 }, ...helpUsed(actor, help));
+      events.push({ type: 'stabilized', actorId: actor.id, targetId: target.id, natural: r.kept, success: fin.total >= 10 }, ...helpUsed(actor, help), ...omuzTepkisi(fin.extra));
       return { ok: true, state: applyEvents(state, events), events };
     }
     const roll = rollD20('normal', rollTag(rng, { kind: 'check', by: actor.id, bonus: med }));
@@ -1402,7 +1411,7 @@ registerReadyCast((s, cmd, rng) => {
   readyInner = true;
   // Görev BAGISIK-TEPKI-2 (184+): salınan büyü de büyü komutu gibi: bağışık yaratığa işlemez, o da buna hasar tepkisi vermez.
   const buyu = cmd.type === 'cast_spell' && tepki184On(s) ? cmd : null;
-  const once = buyu ? buyuKapsamiAc(buyu.actorId, buyu.slotLevel ?? spellBaseLevel(buyu.spellName)) : null;
+  const once = buyu ? buyuKapsamiAc(buyu.actorId, buyu.slotLevel ?? spellBaseLevel(buyu.spellName), ilkBuyuDezavantaji(s, buyu.actorId)) : null;
   try {
     const r = executeCommand(s, cmd, { isGm: true, playerId: s.combatants[(cmd as { actorId: string }).actorId]?.ownerId ?? null }, rng);
     const suzulen = buyu && r.ok ? spellImmuneFilter(s, buyu, r.events) : null;

@@ -64,7 +64,7 @@ const HATLAR = {
     // GEM-TAM Faz 1 (kural sürümü 132): ALPHAZAR-HAREKET-SETI'nin (127) Kadim buz nefesi geri alındı; Alphazar da Thunder Breath
     // (itme + Prone + konsantrasyon kaybı). 131 ve altı eski kayıt data/gem-tam-eski.json'dan (Ice Breath).
     bag: { tr: 'Binicisine gök gürültüsü direnci verir; tepkisiyle bir müttefik saldırısı yapar.', en: 'Grants its rider Resistance to Thunder damage; it makes an ally attack as a Reaction.' },
-    pasif: { tr: 'Taşıyıcının STR ya da CON puanı 20 olunca: Far Realm yaratıklarına +2d10 hasar, dostlara AC +2.', en: 'When the carrier\'s Strength or Constitution is 20: +2d10 damage against Far Realm creatures and +2 AC for allies.' },
+    pasif: { tr: 'Savaşta hep açıktır (taşıyıcının STR ya da CON puanı 20 sayılır): Far Realm yaratıklarına +2d10 hasar, dostlara AC +2.', en: 'Always active in battle (the carrier\'s Strength or Constitution counts as 20): +2d10 damage against Far Realm creatures and +2 AC for allies.' },
   },
   omega: {
     ad: { tr: 'Omega', en: 'Omega' }, renk: { tr: 'kırmızı', en: 'red' }, hasar: 'necrotic', tip: { tr: 'kara ejderi', en: 'land dragon' },
@@ -80,7 +80,7 @@ const HATLAR = {
     ekVeri: [null, null, { drainMax: {} }],
     ekEksik: [null, null, 'iyileşme engeli (109: katalog-gucler ekler)'],
     bag: { tr: 'Binicisine nekrotik direnci verir; binicinin darbesi hedefin iyileşmesini engeller.', en: 'Grants its rider Resistance to Necrotic damage; the rider\'s hits stop the target from healing.' },
-    pasif: { tr: 'Taşıyıcının CON puanı 20 olunca: düşen rakipten 25 geçici can kazanır ve rakibin yenilenmesini kilitler.', en: 'When the carrier\'s Constitution is 20: gains 25 Temporary Hit Points from a foe that falls and locks the foe\'s regeneration.' },
+    pasif: { tr: 'Savaşta hep açıktır (taşıyıcının CON puanı 20 sayılır): düşen rakipten 25 geçici can kazanır ve rakibin yenilenmesini kilitler.', en: 'Always active in battle (the carrier\'s Constitution counts as 20): gains 25 Temporary Hit Points from a foe that falls and locks the foe\'s regeneration.' },
   },
   delta: {
     ad: { tr: 'Delta', en: 'Delta' }, renk: { tr: 'yeşil', en: 'green' }, hasar: 'psychic', tip: { tr: 'Doğu ejderi', en: 'eastern dragon' },
@@ -96,7 +96,7 @@ const HATLAR = {
     ekVeri: [null, null, { conditions: [{ condition: 'Stunned', owner: 'target', end: 'turnEnd', rounds: 1 }] }],
     ekEksik: [null, null, 'direnç kaybı (109: katalog-gucler ekler)'],
     bag: { tr: 'Binicisine psişik direnç ve tuzak ile illüzyonlara karşı avantaj verir.', en: 'Grants its rider Resistance to Psychic damage and Advantage against traps and illusions.' },
-    pasif: { tr: 'Taşıyıcının INT puanı 20 olunca: 60 ft içindeki görünmezleri ve illüzyonları açığa çıkarır, saldırılarına 1d8 psişik hasar ekler.', en: 'When the carrier\'s Intelligence is 20: reveals invisible creatures and illusions within 60 feet, and its attacks deal an extra 1d8 Psychic damage.' },
+    pasif: { tr: 'Savaşta hep açıktır (taşıyıcının INT puanı 20 sayılır): 60 ft içindeki görünmezleri açığa çıkarır, illüzyonları (Mirror Image, Blur) dağıtır, saldırılarına 1d8 psişik hasar ekler.', en: 'Always active in battle (the carrier\'s Intelligence counts as 20): reveals invisible creatures and dispels illusions (Mirror Image, Blur) within 60 feet, and its attacks deal an extra 1d8 Psychic damage.' },
   },
   sigma: {
     ad: { tr: 'Sigma', en: 'Sigma' }, renk: { tr: 'kristal', en: 'crystal' }, hasar: 'radiant',
@@ -111,10 +111,11 @@ const HATLAR = {
     ek: [{ tr: ' ve 1 tur Blinded olur', en: 'has the Blinded condition for 1 round' },
       { tr: ' ve 1 tur Blinded olur', en: 'has the Blinded condition for 1 round' },
       { tr: ' ve 1 tur Blinded olur', en: 'has the Blinded condition for 1 round' }],
-    sonra: { tr: 'Alandaki dostlar 30 geçici can kazanır.', en: 'Allies in the area gain 30 Temporary Hit Points.' },
+    // METIN-DUZELT PR B (201): geçici can motorda da (`dostGecici`); hasar önce ondan düşer.
+    sonra: { tr: 'Alandaki dostlar hasardan önce 30 geçici can kazanır.', en: 'Allies in the area gain 30 Temporary Hit Points before the damage.', gecici: 30 },
     ekVeri: [1, 1, 1].map(() => ({ conditions: [{ condition: 'Blinded', owner: 'target', end: 'turnEnd', rounds: 1 }] })),
     bag: { tr: 'Binicisine ışıltı direnci ve uzun dinlenmede 2 kez d20 yeniden atma verir.', en: 'Grants its rider Resistance to Radiant damage and lets it reroll a d20 twice per Long Rest.' },
-    pasif: { tr: 'Taşıyıcının CHA puanı 20 olunca: 60 ft içindeki dostlar Blinded ve Charmed durumlarına bağışık olur.', en: 'When the carrier\'s Charisma is 20: allies within 60 feet are immune to the Blinded and Charmed conditions.' },
+    pasif: { tr: 'Savaşta hep açıktır (taşıyıcının CHA puanı 20 sayılır): 60 ft içindeki dostlar Blinded ve Charmed durumlarına bağışık olur.', en: 'Always active in battle (the carrier\'s Charisma counts as 20): allies within 60 feet are immune to the Blinded and Charmed conditions.' },
   },
   gamma: {
     ad: { tr: 'Gamma', en: 'Gamma' }, renk: { tr: 'ametist', en: 'amethyst' }, hasar: 'force',
@@ -132,10 +133,10 @@ const HATLAR = {
     evre: [{ cr: '8', ac: 18, hp: 175, dc: 16, yet: 'str', zar: '8d8' }, { cr: '20', ac: 21, hp: 340, dc: 22, yet: 'str', zar: '12d8' }, { cr: '30', ac: 25, hp: 650, dc: 26, yet: 'str', zar: '20d10' }],
     ek: [{ tr: ' ve 10 ft çekilir', en: 'is pulled 10 feet' },
       { tr: ', 15 ft çekilir ve hızı 0 olur', en: 'is pulled 15 feet and its Speed becomes 0' },
-      { tr: ', 30 ft çekilir, uçuşu biter ve hızı 0 olur', en: 'is pulled 30 feet, stops flying, and its Speed becomes 0' }],
+      { tr: ', 30 ft çekilir, uçuşu biter, Prone olur ve hızı 0\'a iner', en: 'is pulled 30 feet, stops flying, has the Prone condition, and its Speed becomes 0' }],
     ekVeri: [null, null, null],
     bag: { tr: 'Binicisine kuvvet direnci verir; binicinin yerçekimini kaldırır.', en: 'Grants its rider Resistance to Force damage and lifts its gravity.' },
-    pasif: { tr: 'Taşıyıcının WIS ya da INT puanı 20 olunca: düşmanlar ışınlanamaz; taşıyıcı kuvvet hasarına bağışık olur.', en: 'When the carrier\'s Wisdom or Intelligence is 20: foes can\'t teleport, and the carrier is immune to Force damage.' },
+    pasif: { tr: 'Savaşta hep açıktır (taşıyıcının WIS ya da INT puanı 20 sayılır): düşmanlar ışınlanamaz; binicisi kuvvet hasarına bağışık olur.', en: 'Always active in battle (the carrier\'s Wisdom or Intelligence counts as 20): foes can\'t teleport, and its rider is immune to Force damage.' },
   },
 };
 
@@ -169,8 +170,8 @@ function melee(name, bonus, dice, type, reachFt, repeat, extras = [], extraRider
     ek: extras.length ? { extra: extras.map((e) => ({ dice: e.dice, type: e.type })) } : undefined,
   };
 }
-/** Kurtarma zarlı saldırı (nefes, bakış…). `area`: AttackArea; yoksa tek hedef (`rangeFt`). */
-function saveAttack(name, { ability, dc, dice, type, area, rangeFt, recharge, half = true, extras = [], target, failText, repeat = 0, bonusAction = false }) {
+/** Kurtarma zarlı saldırı (nefes, bakış…). `area`: AttackArea; yoksa tek hedef (`rangeFt`). `tuttugu`: yalnız tuttuğu, en çok bu boydaki yaratığa (METIN-DUZELT, 201+). */
+function saveAttack(name, { ability, dc, dice, type, area, rangeFt, recharge, half = true, extras = [], target, failText, repeat = 0, bonusAction = false, tuttugu = undefined }) {
   const x = extrasOf(extras);
   const where = area ? areaEn(area) : (target ?? `one creature the attacker can see within ${rangeFt} feet`);
   const fail = dice ? `${avg(dice)} (${dice}) ${EN_TUR(type)} damage${x.en}${failText ? `, and ${failText}` : ''}.` : `${failText[0].toUpperCase()}${failText.slice(1)}.`;
@@ -181,7 +182,7 @@ function saveAttack(name, { ability, dc, dice, type, area, rangeFt, recharge, ha
     save: { ability, dc, halfOnSave: half }, ranged: true, range: [r, r],
     ...(dice ? { damageDice: dice, damageType: type } : {}),
     ...(x.rider || failText ? { rider: [x.rider, failText].filter(Boolean).join('. ') } : {}),
-    ...(recharge ? { recharge } : {}), repeat, ...(area ? { area } : {}),
+    ...(recharge ? { recharge } : {}), repeat, ...(area ? { area } : {}), ...(tuttugu ? { tuttugu } : {}),
   };
 }
 function areaEn(a) {
@@ -229,7 +230,7 @@ function captiveDragon() {
       'Trait: Groggy Veil (ilk 2 tur yarım uçuş, INT kurtarma dezavantajı)',
       'Trait: Armor\'s Betrayal (Hex zırhı kancası)',
       'Trait: Ten Stones Resonance (Dragon of Hexonia\'ya evrim)',
-      'Multiattack (kısmi): Crushing Presence ayrı eylem (alan 60 ft türetildi)',
+      'Crushing Presence: alan 60 ft türetildi',
       'Continent Roar Breath: ikinci hasar (8d8 thunder), 30 ft savrulma ve kalıcı Çatlak Kaya yüzeyi',
       'Tail: 20 ft itme',
       'Legendary Actions: Seal Pull; Wing Storm sonrası 50 ft uçuş',
@@ -239,7 +240,7 @@ function captiveDragon() {
     dex: { type: 'dragon', alignment: 'Chaotic Neutral', conditionImmunities: ['Frightened', 'Paralyzed', 'Petrified', 'Unconscious'] },
     efsanevi: { uses: 3, srd: 'KATALOG-F2 (KATALOG-F2-OZELLIKLER.md §1): Efsanevi Eylem hakkı 3/tur; SRD 5.2.1: her eylem 1 hak (KATALOG-LA-SRD, puan bedeli kaldırıldı)', actions: [
       { id: 'tail', tr: 'Kuyruk', en: 'Tail', kind: 'strike', attack: 'Tail' },
-      { id: 'wing-storm', tr: 'Kanat Fırtınası', en: 'Wing Storm', kind: 'save', oncePerTurn: true, save: 'dex', dc: 26, area: { shape: 'emanation', sizeFt: 25, origin: 'self' }, damage: '3d8+10', damageType: 'bludgeoning', conditions: ['Prone'] },
+      { id: 'wing-storm', tr: 'Kanat Fırtınası', en: 'Wing Storm', kind: 'save', oncePerTurn: true, save: 'dex', dc: 26, area: { shape: 'emanation', sizeFt: 25, origin: 'self' }, damage: '3d8+10', damageType: 'bludgeoning', conditions: ['Prone'], moveAfterFt: 50 },
     ] },
     features: [
       ['trait', 'Legendary Resistance (4/Day)', 'Başarısız olduğu kurtarma zarını başarılı sayar (günde 4 kez).', 'If the dragon fails a saving throw, it can choose to succeed instead (4/Day).'],
@@ -296,7 +297,7 @@ function dragonOfHexonia(variant) {
       'Trait: Out-of-Time Storm (iki inisiyatif 30 ve 15; turda bir tepkisiz iptal)',
       'Trait: Spell-Reflecting Crystal Shell (büyü yansıtma)',
       'Trait: Size Shift (serbest eylemle boyut değiştirme)',
-      'Multiattack (kısmi): Sovereign Presence ayrı eylem (alan 60 ft türetildi)',
+      'Sovereign Presence: alan 60 ft türetildi',
       'Judgment Breath: ikinci hasar (20d10 radiant), atomlarına ayırma, gökten dikey sütun seçeneği',
       'Shaper Claw: 1 tur AC −3; Landslide Tail: 15 ft yarıçapta 40 ft savurma',
       'Seal That Strips Darkness (1/UD): anlatı eylemi',
@@ -308,8 +309,8 @@ function dragonOfHexonia(variant) {
       yon: variant === 'a' ? 'sag' : 'sol', ...(variant === 'b' ? { gizli: true } : {}) },
     efsanevi: { uses: 5, srd: 'KATALOG-F2 (KATALOG-F2-OZELLIKLER.md §2): Efsanevi Eylem hakkı 5/tur; SRD 5.2.1: her eylem 1 hak (KATALOG-LA-SRD, puan bedeli kaldırıldı)', actions: [
       { id: 'tectonic-shift', tr: 'Tektonik Kayma', en: 'Tectonic Shift', kind: 'quake', oncePerTurn: true, radiusFt: 60 },
-      { id: 'lightning-spear-rain', tr: 'Yıldırım Mızrağı Yağmuru', en: 'Lightning Spear Rain', kind: 'save', oncePerTurn: true, save: 'dex', dc: 32, area: { shape: 'sphere', sizeFt: 10, origin: 'point', rangeFt: 120 }, damage: '8d10', damageType: 'lightning' },
-      { id: 'ten-seals-burst', tr: 'On Mühür Patlaması', en: 'Ten Seals Burst', kind: 'save', oncePerTurn: true, save: 'con', dc: 32, area: { shape: 'emanation', sizeFt: 60, origin: 'self' }, damage: '12d10', damageType: 'force' },
+      { id: 'lightning-spear-rain', tr: 'Yıldırım Mızrağı Yağmuru', en: 'Lightning Spear Rain', kind: 'save', oncePerTurn: true, save: 'dex', dc: 32, area: { shape: 'sphere', sizeFt: 10, origin: 'point', rangeFt: 120 }, damage: '8d10', damageType: 'lightning', saveEk: [{ dice: '8d10', type: 'force' }] },
+      { id: 'ten-seals-burst', tr: 'On Mühür Patlaması', en: 'Ten Seals Burst', kind: 'save', oncePerTurn: true, save: 'con', dc: 32, area: { shape: 'emanation', sizeFt: 60, origin: 'self' }, damage: '12d10', damageType: 'force', saveEk: [{ dice: '12d10', type: 'radiant' }], dostHp: 100, dagit: true },
     ] },
     features: [
       ['trait', 'Legendary Resistance (6/Day)', 'Başarısız kurtarma zarını başarılı sayar ve üzerindeki bir olumsuz etkiyi siler (günde 6 kez).', 'If the dragon fails a saving throw, it can choose to succeed instead and remove one negative effect on itself (6/Day).'],
@@ -327,7 +328,7 @@ function dragonOfHexonia(variant) {
         `The dragon chooses one of two modes. Beam: ${breath.damage} Breath: ${breath.kipler[0].damage} In either mode, allies in the area regain Hit Points: 100 with the Beam or 75 with the Breath (an ally at 0 Hit Points is healed too, but not a dead one). It shares its Recharge with Ten Seals Breath: one of the two per Recharge.`, 'continent-judgment-breath'],
       ['action', 'Ten Seals Breath (Recharge 5–6)', 'On Mühür Nefesi: kipleri, alanı, kurtarma zarı ve hasarı Judgment Breath ile aynıdır (Işın 30d10 kuvvet + 20d10 ışıltı, Nefes 22d10 + 15d10; DC 32 CON, başarıda yarı) ama dostları iyileştirmez. Hedefin aleyhine her hasar türünden sayılır: herhangi bir türe zayıflığı varsa hasar iki katına çıkar (bir kez), herhangi bir hasar türüne karşı kurtarma dezavantajı varsa bu zarda da işler. Direnç ve bağışıklık gerçek türe göre kalır. Şarjı Judgment Breath ile ortaktır.',
         `The dragon chooses one of two modes, with the same area, saving throw, and damage as Judgment Breath. Beam: ${tenSeals.damage} Breath: ${tenSeals.kipler[0].damage} It doesn't heal allies. It counts as every damage type against the target: if the target has Vulnerability to any damage type, this breath's damage is doubled (once, even with several Vulnerabilities), and if the target has Disadvantage on saving throws against any damage type, that Disadvantage applies to this save. It shares its Recharge with Judgment Breath: one of the two per Recharge.`],
-      ['action', 'Seal That Strips Darkness (1/Long Rest)', '300 ft içindeki bir eserin ya da hedefin bütün lanetlerini siler. Hex zırhını parçalar, kılıcı Devrim Simgesi\'ne çevirir ve partiye Koruyucu Ejderha Mührü verir.', 'It removes every curse from an artifact or target within 300 feet. It shatters Hex\'s armor, turns the sword into the Symbol of Revolution, and grants the party the Guardian Dragon Seal.'],
+      ['action', 'Seal That Strips Darkness (1/Long Rest)', 'Savaş dışı; Game Master uygular. 300 ft içindeki bir eserin ya da hedefin bütün lanetlerini siler. Hex zırhını parçalar, kılıcı Devrim Simgesi\'ne çevirir ve partiye Koruyucu Ejderha Mührü verir.', 'Out of battle; applied by the Game Master. It removes every curse from an artifact or target within 300 feet. It shatters Hex\'s armor, turns the sword into the Symbol of Revolution, and grants the party the Guardian Dragon Seal.'],
       ['legendary', 'Tectonic Shift', '60 ft\'lik bir alanı 30 ft yükseltir ya da çökertir; alandakiler Prone olur.', 'It raises or sinks a 60-foot area by 30 feet; creatures there have the Prone condition.'],
       ['legendary', 'Lightning Spear Rain', '4 altıgendeki herkes DC 32 DEX kurtarma zarı atar; kaybeden 8d10 yıldırım ve 8d10 kuvvet hasarı alır.', 'Dexterity Saving Throw: DC 32, each creature in 4 hexes. Failure: 8d10 Lightning damage plus 8d10 Force damage.'],
       ['legendary', 'Ten Seals Burst', '60 ft içindeki herkes DC 32 CON kurtarma zarı atar; kaybeden 12d10 kuvvet ve 12d10 ışıltı hasarı alır, üzerindeki büyüler dağılır. Dostlar 100 can iyileşir.', 'Constitution Saving Throw: DC 32, each creature within 60 feet. Failure: 12d10 Force damage plus 12d10 Radiant damage, and magic on the target is dispelled. Allies regain 100 Hit Points.'],
@@ -352,7 +353,8 @@ function cosmicPhoenix(id) {
     attacks: [beak.atk, talons.atk, glide, starFlame],
     traits: 'Uçma 150 ft. Legendary Resistance (4/Day), Cosmic Star Flame, Halo That Burns Veil and Sleep, Hunter Soul Bond, Rebirth from Ashes. Multiattack: The phoenix makes one Cosmic Beak attack and two Starfire Talons attacks.',
     immunities: ['fire', 'radiant', 'necrotic', 'psychic'],
-    faz2: { esik: 0.05, geciciCan: 450, nefesDoldur: true, not: { tr: 'Rebirth from Ashes (yaklaşık): Kozmik Anka 450 geçici canla ve yenilenmiş Celestial Glide ile göğe yükselir.', en: 'Rebirth from Ashes (approximate): the Cosmic Phoenix rises with 450 Temporary Hit Points and a recharged Celestial Glide.' } },
+    faz2: { esik: 0.05, geciciCan: 450, nefesDoldur: true, not: { tr: 'Rebirth from Ashes: 0 HP\'ye düşünce Supernova patlar ve yerinde Ember Egg kalır; yumurta kırılmazsa Kozmik Anka sonraki tur başında 450 HP ve yenilenmiş Celestial Glide ile doğar.', en: 'Rebirth from Ashes: when it drops to 0 Hit Points it detonates a Supernova and leaves an Ember Egg; if the egg isn\'t destroyed, the Cosmic Phoenix rises at the start of the next turn with 450 Hit Points and a recharged Celestial Glide.' },
+      notEski: { surum: 201, tr: 'Rebirth from Ashes (yaklaşık): Kozmik Anka 450 geçici canla ve yenilenmiş Celestial Glide ile göğe yükselir.', en: 'Rebirth from Ashes (approximate): the Cosmic Phoenix rises with 450 Temporary Hit Points and a recharged Celestial Glide.' } },
     unsupported: [
       ...(id.endsWith('-savas') ? ['Savaş varyantı: kozmik-anka ile aynı değerler; Dungeondex\'te gizli'] : []),
       'Boyut: 7 altıgen (Huge); çok altıgen yalnız multiHex açıkken',
@@ -371,12 +373,12 @@ function cosmicPhoenix(id) {
     dex: { type: 'celestial', alignment: 'Chaotic Good', conditionImmunities: ['Blinded', 'Charmed', 'Exhaustion', 'Frightened', 'Grappled', 'Paralyzed', 'Petrified', 'Poisoned', 'Prone', 'Restrained', 'Unconscious'],
       ...(id.endsWith('-savas') ? { gizli: true } : {}) },
     efsanevi: { uses: 3, srd: 'KATALOG-F2 (KATALOG-F2-OZELLIKLER.md §3): Efsanevi Eylem hakkı 3/tur; SRD 5.2.1: her eylem 1 hak (KATALOG-LA-SRD, puan bedeli kaldırıldı)', actions: [
-      { id: 'ember-wing-flap', tr: 'Köz Kanat Çırpışı', en: 'Ember Wing Flap', kind: 'save', oncePerTurn: true, save: 'dex', dc: 27, half: true, area: { shape: 'emanation', sizeFt: 25, origin: 'self' }, damage: '4d8', damageType: 'fire' },
+      { id: 'ember-wing-flap', tr: 'Köz Kanat Çırpışı', en: 'Ember Wing Flap', kind: 'save', oncePerTurn: true, save: 'dex', dc: 27, half: true, area: { shape: 'emanation', sizeFt: 25, origin: 'self' }, damage: '4d8', damageType: 'fire', moveAfterFt: 50 },
     ] },
     features: [
       ['trait', 'Legendary Resistance (4/Day)', 'Başarısız kurtarma zarını başarılı sayar (günde 4 kez).', 'If the phoenix fails a saving throw, it can choose to succeed instead (4/Day).'],
       ['trait', 'Cosmic Star Flame', 'Verdiği bütün ateş hasarı Ateş + Işıltı (Yıldız Alevi) sayılır. Ateş ve ışıltı direncini yok sayar, bağışıklığı dirence indirir.', 'All Fire damage it deals counts as Fire and Radiant (Starfire). It ignores Resistance to Fire and Radiant damage and treats Immunity as Resistance.'],
-      ['trait', 'Halo That Burns Veil and Sleep', '40 ft (8 altıgen) içindeki illüzyonları, Invisible etkilerini ve zihinsel kör noktaları dağıtır. Dostlardaki Frightened ve Kâbus Uykusu durumlarını siler; Kâbus Sisi altıgenlerini Kozmik Anka Alevi yüzeyine çevirir.', 'Within 40 feet (8 hexes) it dispels illusions, Invisible effects, and mental blind spots. It removes the Frightened condition and Nightmare Sleep from allies and turns Nightmare Mist hexes into Cosmic Phoenix Flame.'],
+      ['trait', 'Halo That Burns Veil and Sleep', '40 ft içine giren ya da turuna orada başlayan düşmanın illüzyonlarını (Mirror Image, Blur) ve Invisible etkilerini dağıtır. Turuna orada başlayan dosttan Frightened\'ı ve uykuyu (Unconscious) siler. Kâbus Sisi\'ni Kozmik Anka Alevi\'ne çevirmesi savaş dışıdır.', 'It dispels the illusions (Mirror Image, Blur) and Invisible effects of each foe that enters the area within 40 feet or starts its turn there. An ally that starts its turn there loses the Frightened condition and wakes from sleep (Unconscious). Turning Nightmare Mist into Cosmic Phoenix Flame happens out of battle.'],
       ['trait', 'Hunter Soul Bond', '40. kuşun mirası: kendisini doğuran Avcı ile bağlıdır. Avcı\'nın turundan hemen sonra oynar; Avcı 60 ft içindeyken onun aldığı hasarın yarısını üstlenir ve Avcı\'nın konsantrasyon zarlarına avantaj verir. Kırk kuş kendini feda eder, ruhları Anka Alevi\'nde tutuşur ve Kozmik Anka doğar; Avcı\'nın atmacası 40. kuştur.', 'Legacy of the 40th bird: it is bound to the Hunter who gave birth to it. It acts right after the Hunter\'s turn, takes half the damage the Hunter takes while within 60 feet, and gives the Hunter Advantage on Concentration saves. Forty birds sacrifice themselves, their souls ignite in the Phoenix Flame, and the Cosmic Phoenix is born; the Hunter\'s hawk is the 40th bird.'],
       ['trait', 'Rebirth from Ashes (1/Day)', '0 HP\'ye düştüğünde 60 ft yarıçaplı Supernova patlatır: düşmanlar DC 27 CON kurtarma zarı atar ve 16d10 Yıldız Alevi hasarı alır, dostlar 80 can iyileşir. Merkezde Ember Egg oluşur; sonraki tur başında yumurta çatlar ve Anka 450 canla ve yenilenmiş Celestial Glide ile göğe yükselir. Yumurta kırılırsa Anka dirilmez ve ölür.', 'When it drops to 0 Hit Points it detonates a 60-foot-radius Supernova: foes make a DC 27 Constitution saving throw and take 16d10 Starfire damage, and allies regain 80 Hit Points. An Ember Egg forms at the center; at the start of the next turn the egg hatches and the phoenix rises with 450 Hit Points and a recharged Celestial Glide. If the egg is destroyed, the phoenix is not reborn and dies.'],
       ['action', 'Multiattack', 'Bir Cosmic Beak ve iki Starfire Talons saldırısı yapar. İsabet alan hedef 1 tur Star Mark taşır: görünmez olamaz, mesafe dezavantajı veremez ve konsantrasyon bonuslarını kaybeder.', 'The phoenix makes one Cosmic Beak attack and two Starfire Talons attacks. A target hit bears a Star Mark for 1 round: it can\'t become invisible, can\'t impose range Disadvantage, and loses its Concentration bonuses.'],
@@ -414,10 +416,10 @@ function emberEgg() {
 function oceanNightmare(phase) {
   const sea = phase === 2;
   const tentacle = melee('Tentacle', 20, '4d8+11', 'bludgeoning', 30, 3, [{ dice: '2d8', type: 'cold' }], 'The target has the Grappled condition (escape DC 24) and the Restrained condition (up to 8 targets)');
-  const fling = saveAttack('Fling', { ability: 'dex', dc: 25, dice: '5d10', type: 'bludgeoning', rangeFt: 60,
+  const fling = saveAttack('Fling', { ability: 'dex', dc: 25, dice: '5d10', type: 'bludgeoning', rangeFt: 60, tuttugu: 'H',
     target: 'the Huge or smaller creature it is grappling, thrown up to 60 feet', failText: 'the target has the Prone condition' });
   const storm = saveAttack('Storm Lightning', { ability: 'dex', dc: 25, dice: '8d10', type: 'lightning', rangeFt: 120, recharge: 5, target: 'up to three creatures within 120 feet' });
-  const swallow = saveAttack('Abyssal Swallow', { ability: 'dex', dc: 26, dice: '4d10+11', type: 'piercing', rangeFt: 30, half: false,
+  const swallow = saveAttack('Abyssal Swallow', { ability: 'dex', dc: 26, dice: '4d10+11', type: 'piercing', rangeFt: 30, half: false, tuttugu: 'H',
     target: 'one Huge or smaller creature it is grappling', failText: 'the target is swallowed (up to 4): it has the Blinded and Restrained conditions, has Total Cover, and takes 6d6 Acid damage at the start of each turn' });
   const ink = saveAttack('Ink Cloud', { ability: 'con', dc: 24, area: { shape: 'emanation', sizeFt: 30, origin: 'self', targets: 'all' }, recharge: 5, half: false, bonusAction: true,
     failText: 'the target has the Blinded and Poisoned conditions' });
@@ -440,7 +442,6 @@ function oceanNightmare(phase) {
       'Trait: Siege Monster, Freedom of Movement, Dread Tide (30 ft aura), Alpha Resonance',
       ...(sea ? ['Trait: Wounded Dreamer, Dreamer Stirs (0 HP\'de ölmez; Faz 3 Titan of Nightmare)', 'Abyssal Swallow: yutma ve kusma yok; Ink Cloud kalıcı bulut değil (tek seferlik kurtarma)']
         : ['Trait: Hull Crusher (gemi gövdesine vuruş), Ship Sinks (700 HP bitince gemi batar, Faz 2)']),
-      'Multiattack (kısmi): yerine geçen seçenekler ayrı eylem; Fling yalnız tuttuğu hedef; Storm Lightning tek hedef (en çok 3)',
       'Tentacle: aynı anda en çok 8 hedef',
       'Legendary Actions: Tidal Surge itmesi',
     ],
@@ -456,7 +457,7 @@ function oceanNightmare(phase) {
       ['trait', 'Amphibious', 'Hem havada hem suda soluyabilir.', 'It can breathe air and water.'],
       ['trait', 'Siege Monster', 'Gemilere, nesnelere ve yapılara iki kat hasar verir.', 'It deals double damage to ships, objects, and structures.'],
       ['trait', 'Freedom of Movement', 'Büyüyle yavaşlatılamaz, tutulamaz, bağlanamaz.', 'Magic can\'t slow it, hold it, or bind it.'],
-      ['trait', 'Legendary Resistance (4/Day, or 5/Day in Lair)', 'Başarısız kurtarma zarını başarılı sayar (günde 4, inde 5 kez; MONSTER-BOSS-DENGE: önce 3).', 'If it fails a saving throw, it can choose to succeed instead (4/Day, or 5/Day in its lair).'],
+      ['trait', 'Legendary Resistance (4/Day, or 5/Day in Lair)', 'Başarısız kurtarma zarını başarılı sayar (günde 4 kez; inindeyken 5, savaşta bunu Game Master uygular).', 'If it fails a saving throw, it can choose to succeed instead (4/Day; 5/Day in its lair, which the Game Master applies).'],
       ['trait', 'Dread Tide', '30 ft aurasına giren ya da turuna orada başlayan düşman DC 23 WIS kurtarma zarı atar; kaybederse 1 tur saldırı ve kurtarma zarlarından 1d4 düşer.', 'A foe that enters its 30-foot aura or starts its turn there makes a DC 23 Wisdom saving throw. On a failure it subtracts 1d4 from attack rolls and saving throws for 1 round.'],
       ['trait', 'Alpha Resonance', 'Savaşta Alfa hattından (mavi) bir ejderha varsa, o ejderhanın gök gürültüsü hasarı bu yaratığın direncini yok sayar.', 'If an Alpha-line (blue) dragon is in the battle, that dragon\'s Thunder damage ignores this creature\'s Resistance.'],
       ...(sea ? [
@@ -485,11 +486,11 @@ function oceanNightmare(phase) {
 function titanOfNightmare() {
   const tentacle = melee('Eldritch Tentacle', 22, '5d8+12', 'bludgeoning', 45, 3, [{ dice: '3d8', type: 'psychic' }], 'The target has the Grappled condition (escape DC 26) and the Restrained condition (up to 12 targets)');
   const gaze = saveAttack('Maddening Gaze', { ability: 'int', dc: 27, dice: '8d10', type: 'psychic', rangeFt: 120, failText: 'the target has the Stunned condition for 1 round' });
-  const fling = saveAttack('Cosmic Fling', { ability: 'dex', dc: 28, dice: '6d10', type: 'bludgeoning', extras: [{ dice: '3d8', type: 'force' }], rangeFt: 90,
+  const fling = saveAttack('Cosmic Fling', { ability: 'dex', dc: 28, dice: '6d10', type: 'bludgeoning', extras: [{ dice: '3d8', type: 'force' }], rangeFt: 90, tuttugu: 'H',
     target: 'the Huge or smaller creature it is grappling, thrown to a point within 90 feet, and each creature within 10 feet of the landing point', failText: 'the target has the Prone condition' });
   const lightning = saveAttack('Void-Lightning Strike', { ability: 'dex', dc: 27, dice: '8d10', type: 'lightning', extras: [{ dice: '4d10', type: 'psychic' }], rangeFt: 180,
     target: 'up to three creatures within 180 feet', failText: 'the target can\'t maintain Concentration for 1 round' });
-  const swallow = saveAttack('Abyssal Swallow', { ability: 'dex', dc: 28, dice: '4d10+12', type: 'piercing', rangeFt: 45, half: false,
+  const swallow = saveAttack('Abyssal Swallow', { ability: 'dex', dc: 28, dice: '4d10+12', type: 'piercing', rangeFt: 45, half: false, tuttugu: 'H',
     target: 'one Huge or smaller creature it is grappling', failText: 'the target is swallowed (up to 6), taking 8d6 Acid plus 6d6 Psychic damage at the start of each turn' });
   return {
     id: 'titan-of-nightmare', name: 'Titan of Nightmare', size: 'G', ac: 26, hp: 1150, speed: 40, fly: 60, swim: 120,
@@ -498,7 +499,8 @@ function titanOfNightmare() {
     attacks: [tentacle.atk, gaze, fling, lightning, swallow],
     traits: 'Uçma 60 ft. Amphibious, Siege Monster, Legendary Resistance (5/Day, or 6/Day in Lair), Non-Euclidean Aura, Alpha Resonance, The Sleeper Awakens. Multiattack: The Titan uses Maddening Gaze, then makes three Eldritch Tentacle attacks; it can replace two of them with Cosmic Fling, Void-Lightning Strike, or Abyssal Swallow.',
     resistances: ['force', 'necrotic', 'thunder'], immunities: ['lightning', 'psychic', 'acid', 'cold'],
-    faz2: { esik: 0.5, not: { tr: 'The Sleeper Awakens: su ve kıyı zorlu arazi olur, düşmanlar her tur merkeze çekilir, aura 90 ft, Multiattack 4 dokunaç (yalnız günlük; ek can yok).', en: 'The Sleeper Awakens: water and shore become difficult terrain, foes are pulled toward the center each round, aura 90 ft, Multiattack 4 tentacles (log only; no extra Hit Points).' } },
+    faz2: { esik: 0.5, not: { tr: 'The Sleeper Awakens: su ve kıyı zorlu arazi olur, düşmanlar her tur merkeze çekilir, aurası 90 ft olur, Multiattack dört dokunaç vurur (ek can yok).', en: 'The Sleeper Awakens: water and shore become difficult terrain, foes are pulled toward the center each round, its aura grows to 90 feet, and Multiattack strikes with four tentacles (no extra Hit Points).' },
+      notEski: { surum: 201, tr: 'The Sleeper Awakens: su ve kıyı zorlu arazi olur, düşmanlar her tur merkeze çekilir, aura 90 ft, Multiattack 4 dokunaç (yalnız günlük; ek can yok).', en: 'The Sleeper Awakens: water and shore become difficult terrain, foes are pulled toward the center each round, aura 90 ft, Multiattack 4 tentacles (log only; no extra Hit Points).' } },
     unsupported: [
       'Faz 3 / 3 (ada haritası); 1.150 HP tek can çubuğu',
       'Boyut: 19 altıgen (Gargantuan); çok altıgen yalnız multiHex açıkken',
@@ -508,7 +510,6 @@ function titanOfNightmare() {
       'Durum bağışıklığı: 12 durum (yalnız Dungeondex)',
       'Trait: Siege Monster, Non-Euclidean Aura (60/90 ft Cosmic Madness), Alpha Resonance',
       'Trait: The Sleeper Awakens — yarı canda Faz 2 bloğu yalnız günlük notu; zorlu arazi, 15 ft çekim, 90 ft aura ve 4 dokunaç yok',
-      'Multiattack (kısmi): Maddening Gaze ayrı eylem; yerine geçen seçenekler ayrı eylem',
       'Eldritch Tentacle: aynı anda en çok 12 hedef',
       'Cosmic Fling / Abyssal Swallow: yalnız tuttuğu hedef; fırlatma, yutma ve kusma yok',
       'Void-Lightning Strike: en çok 3 hedef (tek hedef), ikinci hasar (4d10 psychic) ve konsantrasyon yasağı',
@@ -525,7 +526,7 @@ function titanOfNightmare() {
     features: [
       ['trait', 'Amphibious', 'Hem havada hem suda soluyabilir.', 'It can breathe air and water.'],
       ['trait', 'Siege Monster', 'Gemilere, nesnelere ve yapılara iki kat hasar verir.', 'It deals double damage to ships, objects, and structures.'],
-      ['trait', 'Legendary Resistance (5/Day, or 6/Day in Lair)', 'Başarısız kurtarma zarını başarılı sayar (günde 5, inde 6 kez).', 'If it fails a saving throw, it can choose to succeed instead (5/Day, or 6/Day in its lair).'],
+      ['trait', 'Legendary Resistance (5/Day, or 6/Day in Lair)', 'Başarısız kurtarma zarını başarılı sayar (günde 5 kez; inindeyken 6, savaşta bunu Game Master uygular).', 'If it fails a saving throw, it can choose to succeed instead (5/Day; 6/Day in its lair, which the Game Master applies).'],
       ['trait', 'Non-Euclidean Aura', '60 ft içine giren ya da turuna orada başlayan düşman DC 26 WIS kurtarma zarı atar; kaybederse 1 tur Cosmic Madness yaşar: saldırı ve kurtarma zarlarından 1d6 düşer, tepki kullanamaz, 1d6\'da 1–2 gelirse ilk saldırısını en yakın müttefikine yapar.', 'A foe that enters the area within 60 feet or starts its turn there makes a DC 26 Wisdom saving throw. On a failure it suffers Cosmic Madness for 1 round: it subtracts 1d6 from attack rolls and saving throws, can\'t take Reactions, and on a 1–2 on a d6 makes its first attack against the nearest ally.'],
       ['trait', 'Alpha Resonance', 'Savaşta Alfa hattından (mavi) bir ejderha varsa, o ejderhanın gök gürültüsü hasarı bu yaratığın direncini yok sayar.', 'If an Alpha-line (blue) dragon is in the battle, that dragon\'s Thunder damage ignores this creature\'s Resistance.'],
       ['trait', 'The Sleeper Awakens', 'Titan canının yarısının altına inince (Bloodied) bir kez tetiklenir; ek can yok. Bütün su ve kıyı altıgenleri zorlu arazi olur, her tur başında düşmanlar DC 26 STR kurtarma zarında başarısız olursa merkeze 15 ft çekilir, aura 90 ft\'e çıkar ve Multiattack 4 dokunaç vurur.', 'It triggers once when the Titan drops below half its Hit Points (Bloodied); no extra Hit Points. All water and shore hexes become Difficult Terrain, at the start of each round foes that fail a DC 26 Strength saving throw are pulled 15 feet toward the center, the aura grows to 90 feet, and Multiattack strikes with 4 tentacles.'],
@@ -615,8 +616,8 @@ function imzaFeatures(hat, i, id, dc) {
   }
   if (hat === 'sigma' && s) {
     const pct = Math.round(GEM2.prizma.oran[i] * 100);
-    out.push(['bonus', 'Crystal Invisibility', `Görünmez olur (Invisible); saldırınca ya da nefes verince bitmez.${s.konumGizli ? ' Görünmezken yeri açığa çıkmadıkça rakipler onu hedef seçemez; saldırısı ya da nefesi yerini sonraki kendi turuna dek açar (See Invisibility, Truesight, Blindsight ve Faerie Fire görür; alan hasarı işler).' : ''} Canı azami canının yarısına inince görünmezlik kırılır ve bir daha giremez.`,
-      `It becomes Invisible; attacking or using its breath doesn't end it.${s.konumGizli ? ' While invisible, enemies can\'t target it unless its location is revealed; an attack or breath reveals it until the start of its next turn (See Invisibility, Truesight, Blindsight, and Faerie Fire see it; area damage still applies).' : ''} When it drops to half its Hit Point maximum the invisibility breaks and it can't use this again.`]);
+    out.push(['bonus', 'Crystal Invisibility', `Görünmez olur (Invisible); saldırınca ya da nefes verince bitmez. Görünmezken de hedef seçilebilir: ona saldırılar dezavantajlı, onun saldırıları avantajlıdır; hedefini görmeyi isteyen büyüler ona yapılamaz (See Invisibility, Truesight, Blindsight ve Faerie Fire onu gösterir). Canı azami canının yarısına inince görünmezlik kırılır ve bir daha giremez.`,
+      `It becomes Invisible; attacking or using its breath doesn't end it. It can still be targeted while invisible: attack rolls against it have Disadvantage and its own have Advantage, and spells that require seeing the target can\'t be cast on it (See Invisibility, Truesight, Blindsight, and Faerie Fire show it). When it drops to half its Hit Point maximum the invisibility breaks and it can't use this again.`]);
     out.push(['trait', 'Prism Ward', `Aldığı büyü hasarının %${pct}'i büyüyü yapana aynı türde yansır.`, `${pct}% of the spell damage it takes is reflected back to the caster as the same damage type.`]);
   }
   if (hat === 'delta' && s) {
@@ -693,8 +694,8 @@ function gemDragon(hat, i) {
   // Nefes ekinin tamamı savaşta: saldırı eki + 109+ katalog-gucler `ekler` (ya da ek yalnız saldırı eki tablosunda ve eksiği yok).
   const katmanli = !!(KATALOG_GUC[id]?.ekler?.[breathName] ?? KATALOG_GUC[id]?.ekler?.[eskiNefes]) || (!!ekVeri && !H.ekEksik?.[j]);
   const ek = H.ek[j];
-  const breath = saveAttack(breathName, { ability: E.yet, dc: E.dc, dice: zar, type: btype, recharge: 5,
-    area: { shape: 'cone', sizeFt: S.cone, origin: 'self', targets: 'all' }, failText: `the target ${ek.en}` });
+  const breath = { ...saveAttack(breathName, { ability: E.yet, dc: E.dc, dice: zar, type: btype, recharge: 5,
+    area: { shape: 'cone', sizeFt: S.cone, origin: 'self', targets: 'all' }, failText: `the target ${ek.en}` }), ...(adult && H.sonra?.gecici ? { dostGecici: H.sonra.gecici } : {}) };
   // GEM-TAM Faz 2 (134): Alfa Tidal Surge (eylem, Recharge 5–6): kendi merkezli alan, STR kurtarma; başarısızlıkta itme + Prone +
   // ezici hasar (nefes zarının ~%25'i); alan 3 tur su yüzeyi (katalog-gucler `ekler`/`alanBirak`).
   const DG = GEM2.dalga;

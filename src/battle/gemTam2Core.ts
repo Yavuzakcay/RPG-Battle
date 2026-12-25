@@ -10,7 +10,7 @@ import type { BattleState, Combatant } from './types';
 import { uzak166 } from './mesafe166';
 
 export type GemHat5 = 'alpha' | 'omega' | 'delta' | 'sigma' | 'gamma';
-interface Nefes { ad: string; eski: string; durum?: string[]; etki?: Record<string, unknown> & { name: string; icon?: string }; yuzeyEk?: string }
+interface Nefes { ad: string; eski: string; durum?: string[]; etki?: Record<string, unknown> & { name: string; icon?: string }; yuzeyEk?: string; /** METIN-DUZELT PR B (201+): görünmez/gizlenmiş hedefin yeri açığa çıkar. */ acigaCikar?: boolean }
 interface Veri {
   kimlikler: Record<GemHat5, string[]>;
   kademe: { yok: number; bir: number };

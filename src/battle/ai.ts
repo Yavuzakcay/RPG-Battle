@@ -84,7 +84,10 @@ import { canSee, hasDarkness, isRiskyHex, perceivedLevel, ruleOf, stuckInBog } f
 import { danceLinked, isCombined } from './danceLights';
 import { masteryMechanic } from '../rules/mastery';
 import { lineOfFire, hatBellegiAc, heightOf } from './cover';
-import { canavarKimligi } from './shapeMonsterCore';
+import { canavarKimligi, formMonsterId } from './shapeMonsterCore';
+import { attackConditions, riderOf } from './riders';
+import { a2Of } from './ridersA2';
+import { gucOf } from './katalog109Data';
 import { heightAt, heightCombatRule, katmanOn } from './heights';
 import { climbOdds, surfaceAt, surfacesNear } from './climbing';
 import { hasStandData, katlarOf, stairsAt, standAlt, standingOn, surTop } from './stand';
@@ -1580,6 +1583,15 @@ function bestNowCore(state: BattleState, actor: Combatant): Command | null {
   return null;
 }
 
+/** Görev METIN-DUZELT PR B: saldırının bütün zarlarının ortalaması (ek hasar, ikinci hasar, yutulanın tur hasarı), hedef sayısı ve yutup yutmadığı. */
+function planOrt(state: BattleState, actor: Combatant, n: string, dice: string | undefined): { ort: number; hedef: number; yutar: boolean } {
+  const mid = formMonsterId(actor);
+  const guc = gucOf(state, mid);
+  const yut = a2Of(state, mid, n)?.swallow;
+  const ek = [...(riderOf(mid, n, ruleVersion(state))?.extra ?? []), ...(guc?.saveEk?.[n] ?? [])].reduce((t, p) => t + avg(p.dice), 0);
+  return { ort: avg(dice) + ek + avg(yut?.dice) + avg(yut?.dice2), hedef: guc?.hedefSayisi?.[n] ?? 1, yutar: !!yut };
+}
+
 /**
  * Kuyruk 19: Multiattack planı kurar: (1) yerine geçen alan saldırısı (en az iki düşman, dost yok) ya da erişimde düşman
  * yokken yerine geçen büyü; (2) kalan saldırılar her adımda erişimdeki en yüksek ortalamalı saldırı, hedef beklenen
@@ -1618,6 +1630,27 @@ function multiPlanCommand(state: BattleState, actor: Combatant, foes: Combatant[
     return !r.ok && r.error === 'yz170';
   });
   const per: Record<string, number> = {};
+  // Görev METIN-DUZELT PR B (201+): bizim yaratıkların yerine geçen tek hedefli eylemleri (`yerineEnCok`): ulaştığı hedeflerle ortalaması,
+  // yerine geçtiği saldırınınkini aşıyorsa, büyükten küçüğe. Yutma sona kalır (yutulan artık vurulamaz).
+  const yutma: MultiStep[] = [];
+  if (spec.yerineEnCok) {
+    const guc = (n: string) => planOrt(state, actor, n, ready(n)?.damageDice);
+    const vurus = Math.max(0, ...(spec.names ?? []).filter((n) => foes.some((f) => inReach(n, f))).map((n) => guc(n).ort));
+    const aday = (spec.replace ?? []).flatMap((r) => {
+      const n = r.name ?? '';
+      const a = ready(n);
+      if (!a || a.area) return [];
+      const kime = foes.filter((f) => inReach(n, f) && !bos(n, f) && yapilir(state, actor, { type: 'monster_attack', actorId: actor.id, targetId: f.id, attackIndex: idx(n) }));
+      const g = guc(n);
+      return kime.length ? [{ n, f: kime[0]!, cost: r.cost, yutar: g.yutar, v: g.ort * Math.min(kime.length, g.hedef) }] : [];
+    }).filter((x) => x.v > vurus).sort((x, y) => y.v - x.v || cmpCode(x.n, y.n));
+    let hak = spec.yerineEnCok;
+    for (const x of aday) {
+      if (x.cost > Math.min(left, hak)) continue;
+      left -= x.cost; hak -= x.cost;
+      (x.yutar ? yutma : steps).push({ attack: x.n, targetId: x.f.id });
+    }
+  }
   for (let k = 0; k < left; k++) {
     let best: { n: string; f: Combatant; v: number } | null = null;
     for (const f of foes) {
@@ -1635,9 +1668,19 @@ function multiPlanCommand(state: BattleState, actor: Combatant, foes: Combatant[
     hpLeft.set(best.f.id, (hpLeft.get(best.f.id) ?? 0) - best.v);
     steps.push({ attack: best.n, targetId: best.f.id });
   }
+  steps.push(...yutma);
   for (const n of spec.extra ?? []) {
     const a = ready(n);
     if (!a || a.damageDice === undefined && !a.save) continue;
+    // Görev METIN-DUZELT PR B (201+): saldırılardan önceki bakış: henüz etkilenmemiş, ulaşılan ilk düşman; hasarsız bakış herkes
+    // etkilenmişse yinelenmez.
+    if (spec.ekOnce) {
+      const durum = attackConditions(formMonsterId(actor), n);
+      const yeter = foes.filter((x) => (a.area ? withinFt(gap(state, actor, x), a.area.sizeFt, state) : reachOk(state, actor, x, atkReach(a)).ok && !bos(n, x)));
+      const kime = yeter.find((x) => !durum.length || !durum.every((c) => x.conditions.includes(c))) ?? (a.damageDice ? yeter[0] : undefined);
+      if (kime) steps.unshift(a.area ? { attack: n, targetHex: kime.pos as Offset } : { attack: n, targetId: kime.id });
+      break;
+    }
     const f = foes.find((x) => a.area ? true : reachOk(state, actor, x, atkReach(a)).ok && !bos(n, x));
     if (!f) continue;
     steps.push(a.area ? { attack: n, targetHex: f.pos as Offset } : { attack: n, targetId: f.id });

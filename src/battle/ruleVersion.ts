@@ -10,6 +10,7 @@ import { globalRule } from './ruleControl';
 import type { Skill } from '../rules/skills';
 import { soyCheckHook } from './altSoySurum';
 import { genel96On } from './genel96Surum';
+import { ilkKontrolKipi } from './ilkZar';
 import type { BattleState, Combatant } from './types';
 import { uzak166 } from './mesafe166';
 
@@ -71,8 +72,15 @@ export function fearBlocksStep(state: BattleState, c: Combatant): ((to: { col: n
   return (to, from) => src.some((s) => distance(to, s.pos as { col: number; row: number }) < distance(from, s.pos as { col: number; row: number }));
 }
 
+/**
+ * Atılan yetenek kontrolünün temel kipi: `checkBasePasif` + ilk zar etkisi (Yıldız Falı, 200+; `ilkZar.ts`). Zar atılmayan pasif
+ * skorlar `checkBasePasif` ile hesaplanır.
+ */
+export const checkBase = (state: BattleState, c: Combatant, base: 'normal' | 'advantage' | 'disadvantage' = 'normal', skill?: Skill): 'normal' | 'advantage' | 'disadvantage' =>
+  ilkKontrolKipi(c, checkBasePasif(state, c, base, skill));
+
 /** Yetenek kontrolünün temel kipi: sürüm 2'de korku kaynağı görüş hattındaki Frightened yaratık dezavantajlı. */
-export function checkBase(state: BattleState, c: Combatant, base: 'normal' | 'advantage' | 'disadvantage' = 'normal', skill?: Skill): 'normal' | 'advantage' | 'disadvantage' {
+export function checkBasePasif(state: BattleState, c: Combatant, base: 'normal' | 'advantage' | 'disadvantage' = 'normal', skill?: Skill): 'normal' | 'advantage' | 'disadvantage' {
   // Kuyruk AS1b (sürüm 71+ alt soy etkisi): beceri ve koşula (ışık, su, yerleşim) bağlı kontrol dezavantajı.
   const soyDis = !!skill && soyCheckHook(state, c, skill);
   const fear = srdConditions(state) && frightenedNow(state, c);

@@ -6,6 +6,9 @@ import { whyTable } from '../ui/reasons';
 import { trAciklama } from '../data';
 /** Görev S2: nesne adları (günlük). */
 const OBJ_TR: Record<string, string> = { oilBarrel: 'yağ fıçısı', powderKeg: 'barut fıçısı', chest: 'sandık', table: 'masa', door: 'kapı', brazier: 'mangal' };
+/** "nekrotik hasar" ama "asit hasarı": sıfat olan hasar türü ek almaz. */
+const HASAR_SIFAT = ['ezici', 'delici', 'kesici', 'nekrotik', 'psişik', 'ışıl'];
+const hasarSoz = (tur: string): string => (!tur ? 'hasar' : HASAR_SIFAT.includes(tur) ? `${tur} hasar` : `${tur} hasarı`);
 
 export const TR_EXTRA = {
   /** Görev SAKATLIK-S2: kalıcı sakatlıklar (karakter kâğıdı, tapınak). */
@@ -341,7 +344,8 @@ export const TR_EXTRA = {
       arid: 'Arid (kurak: Fire)', polar: 'Polar (kutup: Cold)', temperate: 'Temperate (ılıman: Lightning)', tropical: 'Tropical (tropik: Poison)' } as Record<string, string>,
     spellPickAuto: (l: number) => `${l}. seviye: hazırlanan ilk büyü`,
     /** Kuyruk P12: ek paket rastgele büyü listesi ve hikâye özelliği etiketi. */
-    wishPick: (n: number, k: number) => `Rastgele liste: ${n} bildiğin/hazırladığın büyüyü seç (${k}/${n})`, wishSlot: (i: number) => `${i}. büyü`, wishEmpty: 'seçilmedi', storyTag: 'Hikâye', metamagicPick: (n: number, k: number) => `Metamagic: ${n} seçenek seç (${k}/${n})`,
+    wishPick: (n: number, k: number) => `Rastgele liste: ${n} bildiğin/hazırladığın büyüyü seç (${k}/${n})`, wishSlot: (i: number) => `${i}. büyü`, wishEmpty: 'seçilmedi',
+    skillPick: (n: number) => `${n} beceri seç:`, skillPickSlot: (i: number) => `${i}. beceri`, skillPickExpert: 'zaten ustasın: uzmanlık', storyTag: 'Hikâye', metamagicPick: (n: number, k: number) => `Metamagic: ${n} seçenek seç (${k}/${n})`,
     invocationPick: (n: number, k: number) => `Eldritch Invocations: ${n} seç (${k}/${n})`,
     formPick: (n: number, k: number) => `Wild Shape biçimleri: en çok ${n} (${k}/${n}; boşsa savaşta en güçlüleri)`,
     formTitle: 'Bilinen Wild Shape biçimleri', formCount: (n: number, k: number) => `(${k}/${n} seçildi)`,
@@ -402,7 +406,7 @@ export const TR_EXTRA = {
     increaseTo: (n: number) => `+${n}:`, chooseAbility: 'Yetenek seç',
     /** Görev P7: ek paket ilkellerinin kısa özeti (özellik kartı). */
     paketOzet: { ekHasar: 'isabette ek zar', direnc: 'direnç', aura: 'aura', tepki: 'tepki', gecicCan: 'geçici can', iyilestirme: 'iyileştirme', hasar: 'hasar', durumUygula: 'durum uygular', isaret: 'işaret', cagir: 'yaratık çağırır', boyut: 'büyüme', ucus: 'uçuş', isinlan: 'ışınlanma', zorlaHareket: 'itme/çekme', olumdenDon: 'ölümden döner', ekSaldiri: 'ek saldırı', zarEtkisi: 'zar/savunma eklentisi', kaynak: 'kullanım havuzu', bicim: 'biçim', yuzeyOlustur: 'yüzey/zemin', buyuVer: 'hazır büyüler', buyuDegisimi: 'büyü güçlendirme', gorunmezlik: 'görünmezlik', moralEtkisi: 'moral', zarMuhru: 'saklı zar', engeldenGec: 'engelden geçer', hiz: 'hız', buyuluVurus: 'büyülü vuruş', zarDegistir: 'hasar zarlarını değiştirir', koruma: 'koruma', algi: 'algı', cagirGuclendir: 'çağrıları güçlendirir', ortakCan: 'ortak can havuzu', yuvaGeriKazan: 'büyü yuvası geri kazanır', meydanOkuma: 'meydan okuma', saldirmadanSave: 'saldırmadan önce kurtulma', kaynakYenile: 'kullanım geri kazanır', tepkiHakki: 'her turda tepki', zarYenile: 'zarı yeniden attırır', buyuPaylas: 'büyüyü dostla paylaşır', kontrolEt: 'yaratık yönetir', zamanDurdur: 'zamanı durdurur', flurryEk: 'ek Flurry vuruşu', olumZari: 'ölüm kurtulmasında can', canArtisi: 'en çok can artışı', silahFirlat: 'silah fırlatılır ve döner', silahBagi: 'silah bağı', yetkinlik: 'zırh/silah eğitimi', ilham: 'ilham zarı değişikliği', buyuSakla: 'büyü saklama', gucDeposu: 'güç deposu', zarYarisi: 'zar yarışı', zarHavuzu: 'zar havuzu' } as Record<string, string>,
-    paketEtki: { avantajSifirla: 'avantaj sıfırlama', hareketEt: 'hareket', hizSifir: 'hızı sıfırlar', buyuIptal: 'büyü iptali', hasarEkle: 'ek hasar', saldiriYap: 'karşı saldırı', yansit: 'yansıtma' } as Record<string, string>,
+    paketEtki: { dezavantaj: 'dezavantaj verdirme', avantajSifirla: 'avantaj sıfırlama', hareketEt: 'hareket', hizSifir: 'hızı sıfırlar', buyuIptal: 'büyü iptali', hasarEkle: 'ek hasar', saldiriYap: 'karşı saldırı', yansit: 'yansıtma' } as Record<string, string>,
     featStatus: { ok: 'uygulanıyor', partial: 'kısmen', none: 'savaşta etkisi yok', story: 'hikâye: savaş dışı (anlatım)' } as Record<string, string>,
     expertise: (n: number, chosen: number) => `Uzmanlık (Expertise): ${n} beceri seç (${chosen} seçildi); yetkinlik bonusu iki kat.`,
     masteryTitle: (n: number, max: number) => `Silah ustalığı (Weapon Mastery): ${n} / ${max}`,
@@ -418,7 +422,7 @@ export const TR_EXTRA = {
       title: 'Karakter oluştur',
       exitTitle: 'Kaydetmeden çıkılsın mı?', exitText: 'Yaptığın değişiklikler kaybolur.', exitStay: 'Düzenlemeye dön', exitGo: 'Kaydetmeden çık',
       // Görev SD3: sadeleştirilmiş oluşturucu metinleri (düz Türkçe; İngilizce SRD adları yalnızca ⓘ'de).
-      powers: 'Sınıf güçlerin', featureLevel: (n: number) => `${n}. seviye`, packOffTag: 'çalışmıyor (paket)',
+      powers: 'Sınıf güçlerin', featureLevel: (n: number) => `${n}. seviye`, featureFull: (n: string) => `${n}: tam metin`, packOffTag: 'çalışmıyor (paket)',
       moreFeatures: (n: number) => `Diğer güçler (${n})`, enName: (n: string) => `İngilizce adı: ${n}`,
       metamagicFold: (n: number, k: number) => `Büyü biçimleri: ${k}/${n} seçildi`,
       invocationFold: (n: number, k: number) => `Karanlık çağrılar: ${k}/${n} seçildi`,
@@ -725,7 +729,7 @@ export const TR_EXTRA = {
     guc: {
       gamma: (n: string): string => `savaş başında partide herkese ${n} geçici can`, sigma: (n: string): string => `kazanılan savaşın sonunda partide herkese ${n} iyileştirme`,
       alpha: 'savaş boyunca parti su solur, yüzer ve sudaki kontrolleri avantajla atar', omega: '30 ft yakınında partiye zorlu arazi yok; gizli nesneleri bulmak kolaylaşır',
-      delta: 'dinlenmede Exhaustion 1 fazla azalır',
+      delta: (yalnizUzun: boolean): string => `${yalnizUzun ? 'uzun ' : ''}dinlenmede Exhaustion 1 fazla azalır`,
     },
     sahibi: (kim: string): string => `${kim} adlı karakterin yoldaşı`,
   },
@@ -1977,17 +1981,31 @@ export const TR_EXTRA = {
       range: (ft: number) => `menzil ${ft} ft`, hit: 'İsabet', plus: ' + ', times: (n: number) => ` Turda ${n} kez (Multiattack).`,
       save: (ab: string, dc: number) => `${ab} kurtarma zarı, DC ${dc}`, half: ' Başarıda yarısı.', recharge: (n: number) => ` Yeniden dolar: ${n}–6.`,
       area: { cone: (ft: number) => `${ft} ft koni`, line: (ft: number, w: number) => `${ft} ft çizgi (${w} ft geniş)`, emanation: (ft: number) => `${ft} ft yayılım`,
-        sphere: (ft: number) => `${ft} ft yarıçaplı küre`, cube: (ft: number) => `${ft} ft küp` } as Record<string, (ft: number, w: number) => string>,
+        sphere: (ft: number) => `${ft} ft yarıçaplı küre`, cylinder: (ft: number) => `${ft} ft yarıçaplı silindir`, cube: (ft: number) => `${ft} ft küp` } as Record<string, (ft: number, w: number) => string>,
       conds: (list: string) => ` Durum: ${list}.`, push: (ft: number) => ` ${ft} ft itme.`, pull: (range: number, ft: number) => `${range} ft içindeki hedefi ${ft} ft çeker.`,
       rays: (n: number, ft: number) => `${n} ışın, menzil ${ft} ft`, strike: (name: string) => `${name} saldırısı.`, uses: (n: number) => ` Savaşta ${n} kez.`,
       legendary: (n: number) => `Efsanevi eylem (turda ${n})`, weakLoss: (list: string) => `Zayıflık kalkar: ${list}.`, breathRefill: 'Nefes yeniden dolar.',
       areaMul: (x: number) => `Nefes alanı ×${String(x).replace(".", ",")}.`, condImmune: 'Durum bağışıklığı',
       // Görev BOSS-ADLARI-DEX: kâğıt boss efsanevi eylemleri (ışınlanma, kendine geçici can, çekme).
       teleport: (ft: number) => `${ft} ft ışınlanır.`, buff: (d: string) => `Kendine ${d} geçici can.`, pulled: (ft: number) => ` ${ft} ft çekilir.`,
+      // METIN-DUZELT PR B: oyunda olup kartta yazmayan güçler (değerler veriden).
+      phaseOnly: 'Faz 2', senses: 'Duyular', lr: (n: number) => `Başarısız kurtarma zarını başarılı sayar (günde ${n} kez).`, regen: (n: number) => `Kendi turunun başında ${n} can yeniler.`,
+      bonusActs: 'Bonus eylemle kullanır.', proneSave: (ab: string, dc: number) => ` Kaybeden ayrıca ${ab} kurtarma zarı (DC ${dc}) atar; bunu da kaybederse Prone olur.`,
+      charge: (ft: number, ab: string, dc: number) => ` En az ${ft} ft düz koşup vurursa hedef ${ab} kurtarma zarı (DC ${dc}) atar; kaybeden Prone olur.`,
+      grapple: (dc: number) => ` Hedef yakalanır (Grappled, kaçış DC ${dc}).`, drain: (tur: string) => ` Hedefin azami canı aldığı ${hasarSoz(tur)} kadar düşer.`, needs: (c: string) => ` Yalnız ${c} hedefi çeker.`,
+      phaseBits: (temp: string, die: string, tur: string, leg: number) => [temp ? `${temp} geçici can kazanır` : '', die ? `vuruşlarına ${die} ${hasarSoz(tur)} eklenir` : '', leg ? `turda ${leg} efsanevi eylem hakkı daha kazanır` : ''].filter(Boolean).join(', ').replace(/^./, (c) => c.toLocaleUpperCase('tr')) + '.',
+      burst: (ft: number, die: string, tur: string) => ` İndiği yerin ${ft} ft çevresindeki her düşman ${die} ${hasarSoz(tur)} alır.`, toward: ' Yalnız en az iki düşmanın yanına inebiliyorsa kullanır.',
     },
     /** Görev BOSS-ADLARI-DEX: Dungeondex'teki kâğıt bosslar (data/dungeondex-bosslar.json). */
     boss: { tag: 'Ana boss', loading: 'Değerler yükleniyor…', cls: 'Sınıf', species: 'Tür', lr: 'Legendary Resistance', lrN: (n: number) => `günde ${n}`, items: 'Eşyalar',
       attacks: 'Saldırılar', spells: (n: number) => `${n} büyü`, tempHp: (d: string) => `Geçici can: ${d}.`,
+      // METIN-DUZELT PR B: Malek'in çekirdek güçleri ve çağırması (değerler boss profilinden ve güç kaydından).
+      ek: { cagir: 'Çağırma', suzul: 'Süzülme', suret: 'Mirror Image', tepki: 'Art arda tepkiler', kabuk: 'Geri Tepen Kabuk',
+        dalga: (sayi: number, ad: string, ilk: number, aralik: number, ust: number) => `${ilk}., ${ilk + aralik}., ${ilk + 2 * aralik}… turda ${sayi} ${ad} çağırır (aynı anda en çok ${ust}).`,
+        faz: (sayi: number, ad: string) => `Canı yarıya inince yanında ${sayi} ${ad} belirir.`,
+        suzulme: (ft: number, ucus: number) => `Yerden ${ft} ft yukarıda süzülür; zorlu arazi ve zemin tuzakları işlemez.${ucus ? ` Kendi turunda ${ucus} ft'e yükselir.` : ''}`,
+        suretler: (n: number) => `Savaşa ${n} suretle başlar (Mirror Image gibi).`, tepkiler: 'Tepkisi her yaratığın turunda yenilenir: her turda bir tepki kullanabilir.',
+        kabukMetin: (die: string, tur: string) => `Yakın dövüşte ona vuran ${die} ${hasarSoz(tur)} alır.` },
       // FUZYON-KUYRUK 3: Zihin Bükücü satırı (değerler boss profilinden).
       mind: { name: 'Zihin Bükücü', text: (ab: string, dc: number, kAb: string, kDc: number, acilis: boolean) =>
         `Zihnini görebildiği bir düşmanın zihnine atlatır: hedef ${ab} DC ${dc} kurtarma zarı atar; başarısızsa onun yönetimine geçer ve kendi dostlarına saldırır. Zincir sıradaki düşmanla sürer, başarılı kurtarma zinciri keser; zihin bedenine dönebilir.${kDc ? ` Boş beden yalnız isabetli saldırıdan hasar alır; isabette ${kAb} DC ${kDc} kaçınma zarını geçerse hasar almaz.` : ''}${acilis ? ' Savaş başında bonus eylemiyle ilk oynayacak düşmanın zihnine uzanır.' : ''}` } },
