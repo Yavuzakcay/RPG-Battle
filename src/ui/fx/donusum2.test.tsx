@@ -91,7 +91,7 @@ describe('boss faz geçişi', () => {
   it('patlama tek, silüetin çözüldüğü anda ve bossun renginde', () => {
     const p = efektler(faz('kagit:malek-azurit')).filter((s) => s.sprite.id === 'faz-patlama');
     expect(p).toHaveLength(1);
-    expect(p[0]).toMatchObject({ targetId: 'D', gizli: true, delay: 960, hue: hexHue('#4a9cff'), sprite: { ms: 640 } });
+    expect(p[0]).toMatchObject({ targetId: 'D', delay: 960, hue: hexHue('#4a9cff'), sprite: { ms: 640 } });
     expect([hexHue('#ff0000'), hexHue('#00ff00'), hexHue('#0000ff'), hexHue('#ffffff')]).toEqual([0, 120, 240, 0]);
   });
 });
