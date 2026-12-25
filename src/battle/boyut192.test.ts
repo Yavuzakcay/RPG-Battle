@@ -259,6 +259,14 @@ describe('BOYUT-ALT-SINIF: alt sınıflar', () => {
     const dip = sahne([druid(10)], { A: h(9, 5) }, { harf: (x) => (x.row < 5 ? 's' : '.') }), r = yap(dip, sekil('air-elemental'));
     expect([boy(r.state), C(r.state, 'A').pos === C(dip, 'A').pos, r.events.some((e) => e.type === 'shape_changed' && !!e.at)]).toEqual(['L', false, true]);
   });
+  it('sıradan hayvan biçiminin gövdesi de sığmalı (191: duvarın içine taşıyordu)', () => {
+    const dar = (v: number) => { setDefaultRuleVersion(v); return sahne([druid(9)], { A: h(9, 5) }, { v, harf: (x) => (x.row >= 5 && x.row <= 6 ? '.' : 's') }); };
+    const kayit = (s: BattleState) => ({ ...s, combatants: { ...s.combatants, A: { ...C(s, 'A'), wildShapeForms: ['brown-bear'] } } });
+    expect(hata(kayit(dar(192)), sekil('brown-bear'))).toBe('Brown Bear: gövdesi buraya sığmıyor.');
+    const eski = execute(kayit(dar(191)), sekil('brown-bear'), { playerId: 'p1', isGm: true }, () => 0.5);
+    if (!eski.ok) throw new Error(eski.error);
+    expect(bodyOf(eski.state, C(eski.state, 'A')).some((x) => terrainAt(eski.state, x).movement === 'blocked')).toBe(true);
+  });
   it('Yırtıcı Biçim: en yüksek CR = Druid seviyesi / 3 (normal sınırdan düşük olmaz), geçici can iki kat', () => {
     const cr = (lv: number, alt = 'element-cemberi') => { const c = kisi('druid', alt, lv), s = startBattle('x', 'x', [c, dusman('E')], () => 0.5, { kuralSurumu: 192 }).state, x = C(s, 'A'); return shapeLimits(wildShapeFeature(x)!, lv, sekilEki(x))!.maxCr; };
     expect([3, 5, 6, 9, 14, 20].map((n) => cr(n))).toEqual([1, 1, 2, 3, 4, 6]);
