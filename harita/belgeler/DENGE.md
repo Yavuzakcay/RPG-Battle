@@ -2,6 +2,41 @@
 
 5. seviye 5 kişilik parti (Bor, Mira, Tavi, Sela, Kael), her senaryo 200 savaş, tohum 1–200, iki taraf da yapay zekâ ile. Komut: `npm run sim -- 200`. Hedef: parti galibiyeti %60–80. Canavar sayıları ve değerleri değiştirilmedi.
 
+## Not: YZ-GIZLI (2026-12-25, kural sürümü 189) — 5. seviyede 8 satırın 7'si 10 puanın içinde; 1. seviyede goblinli savaşlar 24–32 puan zorlaştı ⚠
+
+Aynı tohumlar 188 ve 189 ile, iki taraf da yapay zekâ. Yalnız ölçüm; düşman listesine ve parametrelere dokunulmadı, karar kullanıcıda. ± eşli farkın standart hatasıdır.
+
+**5. seviye, 100 savaş (istenen ölçüm):**
+
+| Parti | Senaryo | 188 | 189 | Fark | Tur | Ölen (savaş başına) |
+|---|---|---:|---:|---:|---:|---:|
+| standart | Çöl | %95 | %97 | +2 ±2 | 6,5 → 6,4 | 0,20 → 0,11 |
+| standart | Kale | %35 | %37 | +2 ±5 | 8,5 → 8,7 | 0,48 → 0,70 |
+| standart | Mağara | %87 | %86 | −1 ±5 | 7,1 → 6,8 | 0,19 → 0,22 |
+| standart | Orman | %90 | %93 | +3 ±3 | 5,8 → 5,7 | 0,21 → 0,19 |
+| rogue | Çöl | %86 | %87 | +1 ±3 | 7,5 → 7,0 | 0,42 → 0,31 |
+| rogue | Kale | %12 | %15 | +3 ±4 | 6,8 → 7,4 | 0,37 → 0,48 |
+| rogue | Mağara | %75 | %88 | **+13 ±6** ⚠ | 8,1 → 6,6 | 0,44 → 0,19 |
+| rogue | Orman | %85 | %80 | −5 ±5 | 5,8 → 6,7 | 0,21 → 0,44 |
+
+- **Rogue'lu Mağara +13:** 101–200 tohumlarında fark +3 ±5 (%78 → %81), 200 savaşta +8. Kaynağı partinin yapay zekâ Rogue'u: vurup gizlenince sonraki atışı avantajlı. Partinin gizlenmesi kapatılan deneyde aynı 100 savaş %75 → %74.
+
+**1. ve 3. seviye, standart parti, 50 savaş (ek bilgi):**
+
+| Seviye | Senaryo | 188 | 189 | Fark | Deney: düşman gizlenmesi kapalı |
+|---:|---|---:|---:|---:|---:|
+| 1 | Çöl | %66 | %70 | +4 ±5 | ölçülmedi (goblin yok) |
+| 1 | Kale | %100 | %70 | **−30 ±6** ⚠ | %100 |
+| 1 | Mağara | %58 | %26 | **−32 ±8** ⚠ | %46 |
+| 1 | Orman | %82 | %58 | **−24 ±10** ⚠ | %74 |
+| 3 | Çöl | %56 | %68 | +12 ±7 ⚠ | ölçülmedi (goblin yok) |
+| 3 | Kale | %96 | %92 | −4 ±5 | |
+| 3 | Mağara | %70 | %70 | 0 ±7 | |
+| 3 | Orman | %96 | %92 | −4 ±4 | |
+
+- **1. seviyenin nedeni** listelerdeki dört Goblin Warrior: vurup gizleniyor, sonraki turda avantajla vuruyor. Mağara ve Orman'da kalan fark siperli atış yeri ve aramadan.
+- **Karar süresi** (aynı durumlarda 188 ve 189, 5. seviye, 8 satır × 3 savaş, 4.801 karar): ortalama %2 artış. En yüksek satır Rogue'lu Kale: ilk ölçümde %13; tekrarla birlikte altı savaşta ≈%10.
+
 ## Not: AKIN-BIYOM (2026-12-24, kural sürümü 187) — 16 biyom satırının 14'ü Karışık'a ±15 puan içinde ölçüldü; 13. seviye Buzul ve Yerleşimler ara değerde, ölçülmedi ⚠
 
 Akın koşusunu bitirme oranı: Normal, 5 savaş, 4 kişi (`boss-hedef`), satır başına 30 koşu (tohum 1–30), iki taraf da yapay zekâ. 30 koşuda standart hata yaklaşık ±9 puan.
