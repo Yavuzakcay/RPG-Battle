@@ -2,6 +2,24 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## AKIN-BIYOM PR-1: Akın'da biyom seçimi (2026-12-24; kural, kayıt ve oda protokolü sürümü değişmedi)
+
+- **"Nerede?" (kullanıcı):** Karışık (varsayılan) ve 8 biyom. Haritalar ve final haritası `data/akin.json` `biyomlar`'da; final yalnız boss savaşında gelir. Karışık'ın üreteci aynen durur.
+- **Harita sırası:** önce hepsi bir kez, yetmezse en çok bir kez daha: art arda değil, gecesi varsa gece, ilk gelişteki düşman türleri olmadan.
+- **Düşmanlar biyomdan:** biyomun bütün haritalarının ortam birleşimi ve seçilebilir katalog yaratıkları. Aynı tür en çok iki savaşta lider olur; boss da sayılır.
+- **Gelmeyenler (yorum):** yüzüp karada en çok 10 ft yürüyen (köpekbalığı, piranha, aboleth) hiçbir haritada; hızı 0 olan (Living Inn) yalnız kendi haritasında. Gövdesi sığmayan yaratık eskisi gibi süzülür.
+- **Yerleşemeyen iri grup:** biyomda harita değişmez, en iri yardımcı birer birer eksilir. Karışık'ta eskisi gibi başka haritaya geçilir.
+- **Boss:** listedeki bosslardan ortamı biyomda olanlar. Ortamı olmayanlar yalnız Karışık'ta. Seviyeye uyan üçten azsa, biyomun en yakın CR'li yaratıklarıyla üçe tamamlanır.
+- **Üçten az bossu olan seviyeler** (4 kişi, Normal, 5 savaş): Orman 2, 4, 5, 17–20; Buzul 1, 2, 4, 16, 20; Dağ 1, 2, 4; Bataklık 1–5, 10–20; Çöl 1–4, 7–10, 19, 20; Yeraltı 1, 4, 6, 7, 12–20; Volkan 1–4, 9; Yerleşimler 1, 2, 4, 8–10, 15, 17–20.
+- **Kapatılan mekanikler** (yeni haritalarda): Mielikki Gölü şelale geçidi (`waterfall`); Lav Salonu, Maden Ocağı, Mantar Mağarası kat bağı (`floorLink`); Lav Gölü patlama ve lav yükselmesi (`eruption`, `lavaRise`).
+- **Gizli haritalar:** Heykel Mağarası ve Yeraltı Nehri `data/apk-haric.json` önerilerinden çıktı; seçicide gizli kalır.
+- **Dereceler** biyom başına. Karışık eski anahtarı kullanır, eski dereceler ona sayılır. Biyomsuz eski koşu ve yarım savaşı gerçek eski kayıtla denendi.
+- **Denge:** yedi satıra biyom çarpanı, tek ayar turu. 16 satırın 14'ü Karışık'a ±15 içinde; 13. seviye Buzul (%20) ve Yerleşimler (%27) sert kaldı (DENGE.md). Kıyas sayısı sağlam olsun diye yalnız Karışık'a 20 koşu eklendi (toplam 50).
+- **#265'in ortam verisi Karışık'ı değiştirdi:** eski kodla güncel veride yeniden üretilen 696 kayıtlık altın yeni kodla birebir aynı. Fark yalnız veriden.
+- **Lav Gölü'nde yapay zekâ (istek dışı, kullanıcı onayladı):** ada atlaması aynı adayı her altıgen için yeniden tarıyordu; `jumprisk.ts` `islandOf` artık harita başına bellekte. Üç savaşın kararları birebir aynı, ortalama süre yaklaşık dörtte bir.
+- **⚠ `birlesik`'te kırmızı test, bu işten değil:** `src/i18n/strings.test.ts`, SIPER-GIZLEN'in (#267) boş bıraktığı `view.hideWhat.zemin` yüzünden düşüyor. Temiz `birlesik`'te de düşüyor; dokunulmadı.
+- **Doğrulama** (`birlesik` #268'e dek içeride): typecheck; ilgili 66 dosyada 1019 testin 1018'i yeşil (düşen yukarıdaki); 15 yeni haritanın duman testi (güvenli başlangıç, üç tohumda biten savaş); `node scripts/akin-e2e.mjs` telefon ve masaüstünde (#268'den önceki ağaçta; #268 Akın'a dokunmuyor); build, ana parça 495,25 kB / 500 (temiz `birlesik` 495,56); check:harita 186/186. check:ses atlandı (ilgisiz).
+
 ## ESKI-HARITA PR-2: Taht Salonu düz serildi, beş yeni harita (2026-12-25; yalnız harita, veri ve metin; motor, kural sürümü ve kayıt sürümü aynı)
 
 - **Seçicide istisna kalmadı:** görünen 54 haritanın hepsi 3 ft; `src/map/eskiHarita.test.ts` artık boş liste bekler.
