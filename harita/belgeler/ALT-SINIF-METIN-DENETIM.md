@@ -12,7 +12,7 @@ Tarih: 2026-12-25. Yalnız rapor: veri, kod ve test değişmedi.
 | Kısmen: bir parçası yapılır, kalanı için yeni alan gerekir | 56 |
 | Hayır: yeni ilkel ya da motor işi | 54 |
 
-**Yapılanlar (Görev ALT-SINIF-VERI-1):** PR 1 (Barbarian, Bard, Cleric, Druid, Fighter; kural sürümü 195): 24 "Evet" satırının 22'si yapıldı (13'ünün sayılarını kullanıcı verdi, karta yazıldı), 2'si (Element Alanı, Kılıktan Kılığa) motor işi olarak bekliyor. Durum satırın son sütununda ("Yapıldı" / "Bekliyor"); yukarıdaki sayılar denetim günündendir.
+**Yapılanlar (Görev ALT-SINIF-VERI-1):** PR 1 (Barbarian, Bard, Cleric, Druid, Fighter; kural sürümü 195): 24 "Evet" satırının 22'si yapıldı (13'ünün sayılarını kullanıcı verdi, karta yazıldı), 2'si (Element Alanı, Kılıktan Kılığa) motor işi olarak bekliyor. PR 2 (Monk, Paladin, Ranger, Rogue; kural sürümü 196): 35 satırın 15'i yapıldı, 20'si bekliyor. Durum satırın son sütununda ("Yapıldı" / "Bekliyor"); yukarıdaki sayılar denetim günündendir.
 
 ## Nasıl okunur
 
@@ -128,54 +128,54 @@ Tarih: 2026-12-25. Yalnız rapor: veri, kod ve test değişmedi.
 | Alt sınıf | Sv. | Özellik | Metinde var, oyunda yok | Var olan ilkelle? |
 |---|---|---|---|---|
 | Yıldız Ruhu Disiplini (`astral-disiplini`) | 3 | Hayalet Kollar (`astral-kollar`) | Saldırıda WIS ve +5 ft erişim yok | **Kısmen.** `bicim.erisimFt`; WIS ile vurma yalnız eşya silahında |
-| Yıldız Ruhu Disiplini (`astral-disiplini`) | 11 | Kalkan Beden (`bedenin-uyanisi`) | Turda bir vuruşa ekstra zar yok | **Evet.** `ekHasar` (`turdaBir`) |
+| Yıldız Ruhu Disiplini (`astral-disiplini`) | 11 | Kalkan Beden (`bedenin-uyanisi`) | Turda bir vuruşa ekstra zar yok | **Evet.** `ekHasar` (`turdaBir`) **Bekliyor (196):** metinde zarın büyüklüğü yok |
 | Yıldız Ruhu Disiplini (`astral-disiplini`) | 17 | Ruhun Tam Hâli (`tam-astral-suret`) | 4 saldırı yok; kollar aynı kimlikte olduğu için +1d8 Force da kalkıyor | **Kısmen.** Kollar aynı `bicim`e yazılır; `ekSaldiri.saldiriSayisi` biçime bağlanıp denenmeli |
-| Diyojen Disiplini (`ayyaslik-disiplini`) | 3 | Fıçı Dansı (`sarhosun-dansi`) | Flurry sonrası bedava Disengage yok | **Evet.** `hiz.firsatYok` (`flurryVurusu`) |
+| Diyojen Disiplini (`ayyaslik-disiplini`) | 3 | Fıçı Dansı (`sarhosun-dansi`) | Flurry sonrası bedava Disengage yok | **Evet.** `hiz.firsatYok` (`flurryVurusu`) **Bekliyor (196):** "Evet" değilmiş: Flurry yapınca çalışan tetik yok, yalnız Flurry vuruşu isabet edince |
 | Diyojen Disiplini (`ayyaslik-disiplini`) | 6 | Eğilip Bükülme (`yon-saptirma`) | 5 ft'e ayağa kalkma yok | **Hayır.** Kalkma maliyeti ilkeli yok |
 | Ölümsüzlük Disiplini (`olumsuzluk-disiplini`) | 17 | Ölüm Patlaması (`olum-patlamasi`) | 1–10 Ki seçimi yok; hep 5 Ki, 10d10 | **Hayır.** Kaynak miktarı seçilemiyor |
-| Element Disiplini (`element-disiplini`) | 3 | Doğa Gücü Hamleleri (`element-disiplinleri`) | Su Kamçısı (çekme) ve Hava İtişi yok, yalnız Ateş Kırbacı | **Evet.** `hasar.basarisizCekFt`, `zorlaHareket` (`eylem`) |
+| Element Disiplini (`element-disiplini`) | 3 | Doğa Gücü Hamleleri (`element-disiplinleri`) | Su Kamçısı (çekme) ve Hava İtişi yok, yalnız Ateş Kırbacı | **Evet.** `hasar.basarisizCekFt`, `zorlaHareket` (`eylem`) **Bekliyor (196):** metinde çekme ve itme mesafesi, kurtarmalar ve Ki bedeli yok |
 | Element Disiplini (`element-disiplini`) | 6 | Uçuş ve Yıldırım (`ucus-yildirim`) | Şimşek Adımı yok | **Kısmen.** `isinlan`; kalkılan yerde hasar ayrı düğme olur |
-| Element Disiplini (`element-disiplini`) | 17 | Buz Konisi (`buz-konisi`) | Koni değil, çevrende 30 ft daire | **Evet.** `alanKurtulma` (`koni`) |
-| Keskinlik Disiplini (`keskinlik-disiplini`) | 3 | Usta Silahlar (`kensei-silahlari`) | Oka bonus eylemle +1d4 yok; +2 AC tekme şartı olmadan hep var | **Evet.** `sonrakiIsabet` (1d4) |
-| Keskinlik Disiplini (`keskinlik-disiplini`) | 6 | Büyülü Çelik (`buyulu-celik`) | Silahlar büyülü sayılmıyor | **Evet.** `buyuluVurus` |
-| Keskinlik Disiplini (`keskinlik-disiplini`) | 11 | Bilenmiş Ağız (`keskin-bicak`) | İsabet bonusu ve 1/3 Ki seçenekleri yok; hep 2 Ki, +2 hasar | **Evet.** `zarEtkisi` (`zarIcin: saldiri`), üç ayrı düğme |
-| Azizlik Disiplini (`azizlik-disiplini`) | 3 | Dokunuşta Şifa ve Zehir (`sifa-ve-zarar-eli`) | Zarar Eli zehirlemiyor | **Evet.** `durumUygula` (`Poisoned`) |
-| Azizlik Disiplini (`azizlik-disiplini`) | 6 | Tabip Sırrı (`hekim-ustaligi`) | Zarar Eli'nin kurtarmasız zehri yok | **Evet.** `durumUygula` (`Poisoned`, `save`siz) |
+| Element Disiplini (`element-disiplini`) | 17 | Buz Konisi (`buz-konisi`) | Koni değil, çevrende 30 ft daire | **Evet.** `alanKurtulma` (`koni`) **Bekliyor (196):** metinde koninin uzunluğu yok |
+| Keskinlik Disiplini (`keskinlik-disiplini`) | 3 | Usta Silahlar (`kensei-silahlari`) | Oka bonus eylemle +1d4 yok; +2 AC tekme şartı olmadan hep var | **Evet.** `sonrakiIsabet` (1d4) **Bekliyor (196):** metinde +2 AC'nin süresi yok |
+| Keskinlik Disiplini (`keskinlik-disiplini`) | 6 | Büyülü Çelik (`buyulu-celik`) | Silahlar büyülü sayılmıyor | **Evet.** `buyuluVurus` **Yapıldı (196):** silahlar büyülü; 1 Ki ek hasar Keşiş Zarı kadar |
+| Keskinlik Disiplini (`keskinlik-disiplini`) | 11 | Bilenmiş Ağız (`keskin-bicak`) | İsabet bonusu ve 1/3 Ki seçenekleri yok; hep 2 Ki, +2 hasar | **Evet.** `zarEtkisi` (`zarIcin: saldiri`), üç ayrı düğme **Yapıldı (196):** bonus eylemle 1 Ki +1; ardından eylemsiz 1 Ki ile +2, 1 Ki daha ile +3 (isabet ve hasar, 10 tur) |
+| Azizlik Disiplini (`azizlik-disiplini`) | 3 | Dokunuşta Şifa ve Zehir (`sifa-ve-zarar-eli`) | Zarar Eli zehirlemiyor | **Evet.** `durumUygula` (`Poisoned`) **Bekliyor (196):** metinde zehrin kurtarması ve süresi yok |
+| Azizlik Disiplini (`azizlik-disiplini`) | 6 | Tabip Sırrı (`hekim-ustaligi`) | Zarar Eli'nin kurtarmasız zehri yok | **Evet.** `durumUygula` (`Poisoned`, `save`siz) **Bekliyor (196):** metinde zehrin süresi yok |
 | Azizlik Disiplini (`azizlik-disiplini`) | 17 | Son Nefes Diriltmesi (`son-nefes-diriltmesi`) | Ölü dirilmiyor, can tam dolmuyor (10d10) | **Kısmen.** `buyuVer` (Revivify, Ki ile) ölüyü 1 canla kaldırır; tam can için yeni alan |
-| Ejderha Disiplini (`ejderha-disiplini`) | 3 | Ejder Soluğu (`ejderha-nefesi`) | Vuruşu elemente çevirme yok; nefes koni değil çevrende daire, bir vuruşun değil bütün eylemin yerine | **Evet.** `alanKurtulma` (`koni`), `saldiriYerine`; tür için `zarEtkisi`/`ekHasar` |
-| Ejderha Disiplini (`ejderha-disiplini`) | 11 | Ejderha Aurası (`ejderha-aurasi`) | Dostlara element direnci yok | **Evet.** `aura` (`direnc`) |
-| Ejderha Disiplini (`ejderha-disiplini`) | 17 | Yüce Ejderha (`yuce-ejderha`) | Nefes 3d10 olmuyor | **Evet.** Ejder Soluğu'nda `zar` seviye tablosu |
+| Ejderha Disiplini (`ejderha-disiplini`) | 3 | Ejder Soluğu (`ejderha-nefesi`) | Vuruşu elemente çevirme yok; nefes koni değil çevrende daire, bir vuruşun değil bütün eylemin yerine | **Evet.** `alanKurtulma` (`koni`), `saldiriYerine`; tür için `zarEtkisi`/`ekHasar` **Bekliyor (196):** metin "20/30 ft" diyor, hangisinin ne zaman olduğu yok; element seçimi ilkelle sorulamıyor (zarı 17'de 3d10 oldu) |
+| Ejderha Disiplini (`ejderha-disiplini`) | 11 | Ejderha Aurası (`ejderha-aurasi`) | Dostlara element direnci yok | **Evet.** `aura` (`direnc`) **Bekliyor (196):** metinde hangi elementler olduğu yok |
+| Ejderha Disiplini (`ejderha-disiplini`) | 17 | Yüce Ejderha (`yuce-ejderha`) | Nefes 3d10 olmuyor | **Evet.** Ejder Soluğu'nda `zar` seviye tablosu **Yapıldı (196):** Ejder Soluğu 17'de 3d10 |
 | Karanlık Disiplini (`karanlik-disiplini`) | 6 | Karanlıkta Sıçrama (`golge-adimi`) | Işınlanınca ilk vuruşa avantaj yok; varış karanlık olmak zorunda değil | **Kısmen.** `isinlan.varisLos`; avantaj ışınlanmaya bağlanamaz, ayrı düğme olur |
 | Işık Disiplini (`isik-disiplini`) | 3 | Parlak Kıvılcım (`gunes-isini`) | Yumruklar 30 ft'ten atılmıyor; 1 Ki iki ek cıvata değil, eylemle tek cıvata | **Kısmen.** `ekSaldiri.silah` (menzilli, 1 Ki); Attack eyleminde menzilli yumruk yok |
-| Işık Disiplini (`isik-disiplini`) | 6 | Yakıcı Alev (`yakici-alev`) | 15 ft koni değil, yalnız bitişik düşmanlar | **Evet.** `alanKurtulma` (`koni`) |
-| Işık Disiplini (`isik-disiplini`) | 17 | Işık Zırhı (`gunes-kalkani`) | 30 ft ışık yok. Metindeki sabit hasar verilmiyor: `karsiVurus` saldırana bir silah saldırısı yapıyor (yalnız 5 ft içinde), `miktar` okunmuyor ve tepkini harcıyor (metin: tepkisiz) | **Evet.** `hasar` + `yakinVuruldum` + `olaydaki`, `algi.isikFt` |
+| Işık Disiplini (`isik-disiplini`) | 6 | Yakıcı Alev (`yakici-alev`) | 15 ft koni değil, yalnız bitişik düşmanlar | **Evet.** `alanKurtulma` (`koni`) **Yapıldı (196):** 15 ft koni, 3d6, DEX yarı, 2 Ki, bonus eylem |
+| Işık Disiplini (`isik-disiplini`) | 17 | Işık Zırhı (`gunes-kalkani`) | 30 ft ışık yok. Metindeki sabit hasar verilmiyor: `karsiVurus` saldırana bir silah saldırısı yapıyor (yalnız 5 ft içinde), `miktar` okunmuyor ve tepkini harcıyor (metin: tepkisiz) | **Evet.** `hasar` + `yakinVuruldum` + `olaydaki`, `algi.isikFt` **Yapıldı (196):** 30 ft ışık; yakından vurana her seferinde tepkisiz 5 + WIS; uzaktan vurana karşılık yok |
 
 ### Paladin (22)
 
 | Alt sınıf | Sv. | Özellik | Metinde var, oyunda yok | Var olan ilkelle? |
 |---|---|---|---|---|
-| Sadakat Töresi (`oath-of-devotion`) | 3 | Sadakat Töresi Büyüleri (`oath-of-devotion-spells`) | 9, 13 ve 17. seviye büyüleri (Beacon of Hope, Dispel Magic; Freedom of Movement, Guardian of Faith; Commune, Flame Strike) hazır gelmiyor | **Evet.** Veride `alwaysPrepared` satırları |
-| Asi (`asi-yemin-bozan`) | 3 | Ölülere Hükmet ve Korku Yayma (`olumsuzu-yonet-dehset`) | Ölümsüzü emrine alma yok, yalnız korkutma | **Evet.** `kontrolEt` (`turler: undead`) |
+| Sadakat Töresi (`oath-of-devotion`) | 3 | Sadakat Töresi Büyüleri (`oath-of-devotion-spells`) | 9, 13 ve 17. seviye büyüleri (Beacon of Hope, Dispel Magic; Freedom of Movement, Guardian of Faith; Commune, Flame Strike) hazır gelmiyor | **Evet.** Veride `alwaysPrepared` satırları **Yapıldı (196):** üç satır da hazır |
+| Asi (`asi-yemin-bozan`) | 3 | Ölülere Hükmet ve Korku Yayma (`olumsuzu-yonet-dehset`) | Ölümsüzü emrine alma yok, yalnız korkutma | **Evet.** `kontrolEt` (`turler: undead`) **Bekliyor (196):** metinde emir altına almanın kurtarması ve süresi yok |
 | Asi (`asi-yemin-bozan`) | 7 | Kin Aurası (`nefret-aurasi`) | Dost iblis ve ölümsüzlere hasar eki yok, yalnız kendine | **Hayır.** Hasar eki veren aura yok |
 | Asi (`asi-yemin-bozan`) | 20 | Korku Efendisi (`dehset-lordu`) | Karanlık ve düşman saldırılarına dezavantaj yok | **Kısmen.** `zarEtkisi` (`dusmanlar`, `dezavantaj`), `yuzeyOlustur.karanlik`; ikisi de seninle yürümez |
-| Biat Töresi (`biat-yemini`) | 3 | Hükümdar Çağrısı (`hukumdar-cagrisi`) | Düşmanları kilitleme yok, yalnız şifa | **Evet.** `durumUygula` (`dusmanlar`) |
+| Biat Töresi (`biat-yemini`) | 3 | Hükümdar Çağrısı (`hukumdar-cagrisi`) | Düşmanları kilitleme yok, yalnız şifa | **Evet.** `durumUygula` (`dusmanlar`) **Bekliyor (196):** metinde kilitlemenin ne olduğu (durum, kurtarma, süre) yok |
 | Biat Töresi (`biat-yemini`) | 7 | Sadakat Aurası (`sadakat-aurasi`) | Hasar sana geçmiyor, yalnız azalıyor | **Hayır.** Hasarı sahibine aktaran etki yok |
-| Biat Töresi (`biat-yemini`) | 20 | Yüce Muhafız (`yuce-muhafiz`) | Dostlara WIS kurtarma avantajı yok | **Evet.** `zarEtkisi` (`savasBasi`, `dostlar`) |
-| İntikam Töresi (`intikam-yemini`) | 20 | Kısas Meleği (`intikam-melegi`) | Düşmanları korkutma yok, yalnız uçuş | **Evet.** `durumUygula` (`Frightened`) |
+| Biat Töresi (`biat-yemini`) | 20 | Yüce Muhafız (`yuce-muhafiz`) | Dostlara WIS kurtarma avantajı yok | **Evet.** `zarEtkisi` (`savasBasi`, `dostlar`) **Yapıldı (196):** savaş başında 30 ft içindeki dostlara savaş boyu WIS kurtarma avantajı |
+| İntikam Töresi (`intikam-yemini`) | 20 | Kısas Meleği (`intikam-melegi`) | Düşmanları korkutma yok, yalnız uçuş | **Evet.** `durumUygula` (`Frightened`) **Bekliyor (196):** metinde korkunun yarıçapı, kurtarması ve süresi yok |
 | Muhafız Töresi (`muhafiz-yemini`) | 3 | Nöbetçi Kudreti (`gozcunun-iradesi`) | Aberration, Fiend ve Fey kovma yok | **Kısmen.** `durumUygula` (`Frightened`, `hedefTur:`) ya da `buyuVer` (Banishment) |
 | Muhafız Töresi (`muhafiz-yemini`) | 7 | Teyakkuz Aurası (`teyakkuz-aurasi`) | 10 ft içindeki dostlara inisiyatif bonusu yok | **Hayır.** İnisiyatif yalnız kendine |
-| Muhafız Töresi (`muhafiz-yemini`) | 20 | Boyut Muhafızı (`boyut-muhafizi`) | Yabancı yaratıklara avantajlı vurma yok | **Evet.** `saldiriEtkisi` (`avantaj`, `hedefTur:`) |
-| Antik Töresi (`antik-yemin`) | 3 | Kök Hışmı (`doganin-gazabi`) | Peri ve İblisleri kaçırma yok | **Evet.** `durumUygula` (`Frightened`, `hedefTur:`) |
+| Muhafız Töresi (`muhafiz-yemini`) | 20 | Boyut Muhafızı (`boyut-muhafizi`) | Yabancı yaratıklara avantajlı vurma yok | **Evet.** `saldiriEtkisi` (`avantaj`, `hedefTur:`) **Yapıldı (196):** Aberration, Celestial, Elemental, Fey, Fiend hedefe avantaj |
+| Antik Töresi (`antik-yemin`) | 3 | Kök Hışmı (`doganin-gazabi`) | Peri ve İblisleri kaçırma yok | **Evet.** `durumUygula` (`Frightened`, `hedefTur:`) **Bekliyor (196):** metinde kaçırmanın yarıçapı, kurtarması ve süresi yok |
 | Antik Töresi (`antik-yemin`) | 20 | Kadim Savaşçı (`kadim-sampiyon`) | Büyüleri bonus eylemle atma yok; can yenileme 1 dakikalık değil sürekli | **Kısmen.** Süre `bicim` ile; büyünün eylemini değiştiren alan yok |
 | Zafer Töresi (`zafer-yemini`) | 7 | Kahramanlık Aurası (`kahramanlik-aurasi`) | 10 ft içindeki dostlara hız yok, yalnız kendine | **Kısmen.** `hiz` (`dostlar`) savaş başında ya da düğmeyle; seninle yürüyen hız aurası yok |
 | Zafer Töresi (`zafer-yemini`) | 15 | Şanlı Siper (`gorkemli-savunma`) | Iskalarsa karşı vuruş yok | **Kısmen.** `ekSaldiri` + `iskalandim` (tepkiye bağlı olmadan) |
-| Fetih Töresi (`fetih-yemini`) | 3 | Dehşet Vuruşu (`dehset-vurusu`) | Saldırı zarına +10 seçeneği yok | **Evet.** `zarEtkisi` (`zar: 10`, `channelDivinity`) |
-| Fetih Töresi (`fetih-yemini`) | 7 | Korku Aurası (`korku-aurasi`) | Korkan düşmanın hızı 0 olmuyor | **Evet.** `aura` (`durum`, `hedefDurum: Frightened`) |
-| Fetih Töresi (`fetih-yemini`) | 15 | Yenilmez Azap (`yenilmez-azap`) | Metindeki sabit hasar verilmiyor: `karsiVurus` saldırana bir silah saldırısı yapıyor (yalnız 5 ft içinde), `miktar` okunmuyor | **Evet.** `hasar` + `yakinVuruldum` + `olaydaki` |
-| Fetih Töresi (`fetih-yemini`) | 20 | Demir Hükümdar (`demir-hukumdar`) | Ek saldırı ve 19–20 kritik yok | **Evet.** `bicim.kritikEsik`, `ekSaldiri` (`bicim:demir`) |
-| Kefaret Töresi (`kefaret-yemini`) | 3 | Sulh Habercisi (`baris-elcisi`) | İkna zarına +10 yok | **Evet.** `beceriBonusu` |
+| Fetih Töresi (`fetih-yemini`) | 3 | Dehşet Vuruşu (`dehset-vurusu`) | Saldırı zarına +10 seçeneği yok | **Evet.** `zarEtkisi` (`zar: 10`, `channelDivinity`) **Yapıldı (196):** 1 Channel Divinity: sonraki tek saldırıya +10 |
+| Fetih Töresi (`fetih-yemini`) | 7 | Korku Aurası (`korku-aurasi`) | Korkan düşmanın hızı 0 olmuyor | **Evet.** `aura` (`durum`, `hedefDurum: Frightened`) **Bekliyor (196):** "Evet" değilmiş: aura yalnız durum verebiliyor; Grappled ve Restrained hız 0 dışında ek zararlar da getirir |
+| Fetih Töresi (`fetih-yemini`) | 15 | Yenilmez Azap (`yenilmez-azap`) | Metindeki sabit hasar verilmiyor: `karsiVurus` saldırana bir silah saldırısı yapıyor (yalnız 5 ft içinde), `miktar` okunmuyor | **Evet.** `hasar` + `yakinVuruldum` + `olaydaki` **Yapıldı (196):** yakından vurana her seferinde CHA kadar Psychic; uzaktan vurana karşılık yok |
+| Fetih Töresi (`fetih-yemini`) | 20 | Demir Hükümdar (`demir-hukumdar`) | Ek saldırı ve 19–20 kritik yok | **Evet.** `bicim.kritikEsik`, `ekSaldiri` (`bicim:demir`) **Yapıldı (196):** 19–20 kritik, turda bir isabetten sonra aynı hedefe ek saldırı, Psychic direnci de |
+| Kefaret Töresi (`kefaret-yemini`) | 3 | Sulh Habercisi (`baris-elcisi`) | İkna zarına +10 yok | **Evet.** `beceriBonusu` **Yapıldı (196):** İkna +10 |
 | Kefaret Töresi (`kefaret-yemini`) | 7 | Kefaret Siperi (`kefaret-siperi`) | Hasar sana geçmiyor, dostun aldığı yarılanıyor | **Hayır.** Hasarı sahibine aktaran etki yok |
-| Kefaret Töresi (`kefaret-yemini`) | 20 | Merhamet Elçisi (`kutsal-elci`) | Vuran düşman hasarın yarısını geri almıyor | **Evet.** `tepki` `yansit` (`oran: 0.5`, `hasarAldim`) |
+| Kefaret Töresi (`kefaret-yemini`) | 20 | Merhamet Elçisi (`kutsal-elci`) | Vuran düşman hasarın yarısını geri almıyor | **Evet.** `tepki` `yansit` (`oran: 0.5`, `hasarAldim`) **Bekliyor (196):** "Evet" değilmiş: yansıtma ilkeli tepki harcıyor, metinde tepki yok |
 
 ### Ranger (12)
 
@@ -183,15 +183,15 @@ Tarih: 2026-12-25. Yalnız rapor: veri, kod ve test değişmedi.
 |---|---|---|---|---|
 | Seyyah (`seyyah`) | 11 | Işınlanan Saldırı (`isinlanan-saldiri`) | İki farklı hedefe vurunca 3. vuruş yok | **Kısmen.** `ekSaldiri` (`bonus`); "iki farklı hedef" koşulu yok |
 | Seyyah (`seyyah`) | 15 | Boyut Kalkanı (`boyut-kalkani`) | O turun bütün hasarı değil, yalnız o isabet yarılanıyor | **Hayır.** Tur boyu genel hasar yarılama yok |
-| Kovancı (`kovanci`) | 3 | Büyülü Sürü (`buyulu-suru`) | Sürünün seni 10 ft kaydırması yok | **Evet.** `isinlan` (`serbest`, 10 ft, `turdaBir`) |
-| Kovancı (`kovanci`) | 11 | Gür Sürü (`guclu-suru`) | Yarım siper (+2 AC) yok | **Evet.** `zarEtkisi` (`isabet`, `acBonusu`) |
+| Kovancı (`kovanci`) | 3 | Büyülü Sürü (`buyulu-suru`) | Sürünün seni 10 ft kaydırması yok | **Evet.** `isinlan` (`serbest`, 10 ft, `turdaBir`) **Yapıldı (196):** isabetten sonra turda bir eylemsiz 10 ft kayma |
+| Kovancı (`kovanci`) | 11 | Gür Sürü (`guclu-suru`) | Yarım siper (+2 AC) yok | **Evet.** `zarEtkisi` (`isabet`, `acBonusu`) **Bekliyor (196):** metinde +2 AC'nin süresi yok |
 | İzci (`izci`) | 3 | Pusucu ve Gece Görüşü (`pusucu-gece-gorusu`) | 60 ft Darkvision ve karanlıkta görünmezlik yok; +1d8 ilk turda değil avantajlı her vuruşta | **Kısmen.** `algi`, `ekHasar` (`ilkTur`); görünmezlik ancak `kendiLos` koşullu düğmeyle |
-| Avare (`avare`) | 3 | Ürperti Vuruşu ve Peri Cazibesi (`korkunc-vurus-peri-karizmasi`) | CHA kontrollerine WIS eklenmiyor | **Evet.** `beceriBonusu` |
+| Avare (`avare`) | 3 | Ürperti Vuruşu ve Peri Cazibesi (`korkunc-vurus-peri-karizmasi`) | CHA kontrollerine WIS eklenmiyor | **Evet.** `beceriBonusu` **Bekliyor (196):** "Evet" değilmiş: beceri eki yalnız sabit sayı alıyor, WIS değiştiricisi yazılamıyor |
 | Avare (`avare`) | 7 | Büyüleyici Yanıt (`buyuleyici-yanit`) | Etkiyi tepkiyle başkasına saptırma yok | **Hayır.** Durum aktaran etki yok |
 | Avare (`avare`) | 15 | Pus Yürüyüşü (`sisli-adimlar`) | Yanına dost alma yok | **Hayır.** `isinlan` yalnız kendine |
 | İbliskıran (`ibliskiran`) | 3 | Kan Kokusu ve Av Laneti (`avci-sezgisi-avci-laneti`) | Hedefin dirençleri öğrenilmiyor | **Hayır.** Yalnız SRD Hunter'da (`hunters-lore`) |
 | Ejder Muhafızı (`ejder-muhafizi`) | 7 | Büyüyen Ejderha (`buyuyen-ejderha`) | Ejderha Medium olmuyor | **Hayır.** PR A'da (BOYUT-GERCEK-2) yapıldı: `boyutSeviye` |
-| Ejder Muhafızı (`ejder-muhafizi`) | 11 | Yadigar Nefesi (`ejderha-nefesi`) | 30 ft koni değil, çevrende 30 ft daire | **Evet.** `alanKurtulma` (`koni`) |
+| Ejder Muhafızı (`ejder-muhafizi`) | 11 | Yadigar Nefesi (`ejderha-nefesi`) | 30 ft koni değil, çevrende 30 ft daire | **Evet.** `alanKurtulma` (`koni`) **Yapıldı (196):** 30 ft koni |
 | Ejder Muhafızı (`ejder-muhafizi`) | 15 | Titan Süvarisi (`titan-suvarisi`) | Karakteri büyütüyor; ejderhanın koruma ve direnci yok | **Kısmen.** Büyüme PR A'da yapıldı; koruma `cagirGuclendir.acBonusu`, direnç alanı yok |
 
 ### Rogue (13)
@@ -200,15 +200,15 @@ Tarih: 2026-12-25. Yalnız rapor: veri, kod ve test değişmedi.
 |---|---|---|---|---|
 | Hırsız (`thief`) | 3 | Çevik Eller (`fast-hands`) | Bonus eylemle Sleight of Hand (tuzak sökme, yankesicilik) ve Magic eylemi isteyen eşya yok | **Hayır.** Motor işi, ilkel değil |
 | Hırsız (`thief`) | 13 | Büyülü Eşya Kullanımı (`use-magic-device`) | Her Spell Scroll'u Zekâ ile okuma yok | **Hayır.** Motor işi, ilkel değil |
-| İllüzyonist (`illuzyonist`) | 9 | Efsunlu Baskın (`buyulu-pusu`) | Büyünün kendisi dezavantajlı atılmıyor; isabet alan hedef sonraki kurtarmalarda dezavantajlı | **Evet.** `buyuDegisimi.kurtulmaDezavantaji` |
+| İllüzyonist (`illuzyonist`) | 9 | Efsunlu Baskın (`buyulu-pusu`) | Büyünün kendisi dezavantajlı atılmıyor; isabet alan hedef sonraki kurtarmalarda dezavantajlı | **Evet.** `buyuDegisimi.kurtulmaDezavantaji` **Bekliyor (196):** "Evet" değilmiş: dezavantaj turun yalnız ilk büyüsüne sınırlanamıyor, bütün büyülere olurdu |
 | Kamufle (`kamufle`) | 3 | Gölge Islığı (`olulerin-fisiltisi`) | Hasar diğer hedefe değil vurulana gidiyor; Sneak zarının yarısı değil sabit 2d6 | **Kısmen.** `ekHasar.yanHedef` (bitişikteki), seviye tablosu; 30 ft yok |
 | Kamufle (`kamufle`) | 9 | Ruh Belirteci (`ruh-belirteci`) | Ölüm kurtarmalarına avantaj yok; ölenin ruhunu saklama yok, etki hep açık | **Kısmen.** `aura` (`olumKurtulmaAvantaji`) dostlara; ruh sayacı yok |
-| Psişik Kirpi (`psisik-hancerler-kirpi`) | 3 | Zihin Bıçakları (`ruh-bicaklari`) | Fırlatılan bıçak yok, zar başarısız teste eklenmiyor | **Evet.** `ekSaldiri.silah`, `zarHavuzu` (`kontrol`) |
-| Dedektif (`dedektif`) | 13 | İllüzyon Avcısı (`illuzyon-avcisi`) | İllüzyon ve şekil değiştirenler görülmüyor, yalnız görünmezler | **Evet.** `algi.gercekGorusFt: 30` |
+| Psişik Kirpi (`psisik-hancerler-kirpi`) | 3 | Zihin Bıçakları (`ruh-bicaklari`) | Fırlatılan bıçak yok, zar başarısız teste eklenmiyor | **Evet.** `ekSaldiri.silah`, `zarHavuzu` (`kontrol`) **Bekliyor (196):** metinde fırlatma menzili ve zar sayısı yok |
+| Dedektif (`dedektif`) | 13 | İllüzyon Avcısı (`illuzyon-avcisi`) | İllüzyon ve şekil değiştirenler görülmüyor, yalnız görünmezler | **Evet.** `algi.gercekGorusFt: 30` **Bekliyor (196):** metinde eylemle açılan görüşün süresi yok |
 | Sessiz Ecel (`suikastci`) | 3 | Pusu Vuruşu (`pusu-vurusu`) | Baskında otomatik kritik yok; avantaj hedef oynamış olsa da var | **Kısmen.** `saldiriEtkisi` (`hedefOynamadi`); koşullu `kritikAralik` denenmeli |
 | Sessiz Ecel (`suikastci`) | 17 | Son Darbe (`olum-darbesi`) | CON kurtarması ve iki kat hasar yok; her tur +4d6 | **Kısmen.** `zarDegistir` (`carpan`, `ilkTur`) kurtarmasız |
 | Öncü (`kasif`) | 9 | Üstün İntikal (`ustun-intikal`) | Yüzme ve tırmanma hızı artmıyor | **Hayır.** `hiz` yalnız yürüme hızı |
-| Öncü (`kasif`) | 13 | Gizli Akıncı (`pusu-oncusu`) | Vurduğun hedefe dostların avantajı yok | **Evet.** `isaret` (`isabet`, `avantaj: herkes`, `ilkTur`) |
+| Öncü (`kasif`) | 13 | Gizli Akıncı (`pusu-oncusu`) | Vurduğun hedefe dostların avantajı yok | **Evet.** `isaret` (`isabet`, `avantaj: herkes`, `ilkTur`) **Yapıldı (196):** ilk turda vurulan hedefe dostlar avantajlı |
 | Öncü (`kasif`) | 17 | Çifte İnfaz (`cifte-infaz`) | İkinci hedefe ek Sneak Attack yok | **Hayır.** Sneak Attack'ı tekrar veren ilkel yok |
 | Silahşör (`silahsor`) | 3 | Zarif Dövüş (`zarif-dovus`) | Vurduğundan fırsat saldırısı yememe ve teke tekte Sneak Attack yok | **Kısmen.** `hiz.firsatYok` (`isabet`); Sneak koşulu yok |
 
