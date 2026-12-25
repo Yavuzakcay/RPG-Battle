@@ -13,10 +13,10 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Yenilgi (kullanıcı kararı):** Kara'ya yenilen parti dinlenmenin sonuna döner, teklif yeniden sunulur, deneme sayısı artar; isterse 6/7 ile bitirir. O savaşta içilen iksir de geri gelir. İlk altıdan birinde yenilen koşuyu bitirir.
 - **Derece:** ayrı tutulur, 7 üzerinden. Çok savaş kazanan iyidir; yedisini yenenlerden az denemeli olan iyidir ("7/7 · 1. deneme").
 - **Kayıt:** koşu teklif sahnesinde de kaydedilip açılır. Akın kayıt sürümü aynı: yeni alanlar isteğe bağlı, eski koşular aynen açılır.
-- **Teklif metni bu görevde yazıldı** (TR/EN), kullanıcı onayı bekliyor.
+- **Teklif metni (kullanıcı):** 2026-12-04 kararındaki teklif, TR ve EN. Kabul edenler ve seçtikleri yoldaşlar kendileri kalır, dışarıda herkes Malek'in yüzüyle uyanır.
 - **Denge ölçülmedi (kullanıcı):** Malek Koşusu MALEK-OLCUM'da ölçülecek; ölçüm aracı hâlâ eski dinlenme kuralıyla dinlendirir. Dağ, Volkan ve Yerleşimler'in biyom oranları ve çarpanları yeni haritalardan önceki ölçümdür.
-- **Bilinen sınır:** hazır parti en çok 9. seviye. Karakteri olmayan oyuncu Malek Koşusu'na 20. seviye partiyle giremiyor.
-- **Doğrulama:** typecheck; ilgili 43 dosyada 390 test; build, ana parça 495,28 kB / 500 (önce 495,25); `node scripts/akin-e2e.mjs` telefon ve masaüstünde, Malek Koşusu'nun iki sonuyla; check:harita 186/186. check:ses atlandı (ilgisiz). Tam `npm test` çalıştırılmadı.
+- **Bilinen sınır:** hazır parti en çok 9. seviye. 20 denendi, eklenmedi: alt sınıf, büyüler ve yetenek artışları tam, ama dört üyenin de 19. seviye Epic Boon yuvası boş kalıyor. Oluşturucunun önerisi Epic Boon seçmiyor (`builderDefaults.ts` `withRecommendedAsi`), sorun listesi de boş yuvayı bildirmiyor. Önce o öneri yazılmalı; ayrı iş.
+- **Doğrulama:** typecheck; ilgili 43 dosyada 390 test; build, ana parça 495,28 kB / 500 (önce 495,25); `node scripts/akin-e2e.mjs` telefon ve masaüstünde, Malek Koşusu'nun iki sonuyla (metin değişince telefonda yeniden); check:harita 186/186. check:ses atlandı (ilgisiz). Tam `npm test` çalıştırılmadı.
 
 ## AKIN-BIYOM PR-1: Akın'da biyom seçimi (2026-12-24; kural, kayıt ve oda protokolü sürümü değişmedi)
 
