@@ -1,7 +1,7 @@
 /**
  * Görev SUZULME-GORUNUM uçtan uca (npm test dışında; gerçek tarayıcı): alçakta süzülen jeton gölgesinin tam üstünde durur. Yedi Malek kendi
- * haritasında, Altın Malek 15 ft'te ve inerken, 5 ft harita, harita üst kenarı, telefon dikey, baygın jeton, boyut değişimi, hareketi
- * azalt ve yüksekten uçan (çizimi eskisi gibi) denetlenir.
+ * haritasında, Altın Malek 15 ft'te ve inerken, 5 ft harita, harita üst kenarı, telefon dikey, yerdeki jeton, faz ve boyut geçişi
+ * (kare kare: jeton zıplamaz), hareketi azalt ve yüksekten uçan (çizimi eskisi gibi) denetlenir.
  * Çalıştırma: `node scripts/suzulme-e2e.mjs [--ekran <klasör>] [--yalniz mor,ak,…] [--yalniz-ekran]` (`--yalniz-ekran`: ölçmeden
  * yalnız görüntü, eski kodla "önce" karesi için; tarayıcı `PW_CHROMIUM`, yoksa Playwright'ınki).
  */
@@ -22,7 +22,7 @@ let kirmizi = 0;
 const bak = (k, m) => { if (yalnizEkran) return; console.log(`${k ? '·' : 'HATA'} ${m}`); if (!k) kirmizi++; };
 
 /** `boss`: kâğıt kimliği; `ft`: ızgara (3 ya da 5); `ust`: boss üst kenarda; `olay`: kayda eklenen olaylar (`B` = boss, `P` = kahraman). */
-async function sahne({ boss, harita, ft = 3, ust = false, olay = [], ekran: [w, h] = [1280, 800], azalt = false }) {
+async function sahne({ boss, harita, ft = 3, ust = false, olay = [], ekran: [w, h] = [1280, 800], azalt = false, canli = false }) {
   const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 2, hasTouch: w < h, reducedMotion: azalt ? 'reduce' : 'no-preference' });
   await ctx.addInitScript(() => { for (const [k, v] of [['effects', 'on'], ['dice-anim', 'off'], ['acilis', 'off'], ['son-video', 'off'], ['boss-giris', 'off'], ['oda-sunucu', 'kapali']]) localStorage.setItem(`rpg-battle-${k}`, v); });
   const p = await ctx.newPage();
@@ -58,7 +58,9 @@ async function sahne({ boss, harita, ft = 3, ust = false, olay = [], ekran: [w, 
     if (su !== sira) ekle([{ type: 'turn_ended', actorId: su, nextActorId: sira, round: s.state.round }]);
     ekle(doldur(olay.filter((e) => !e.sira)));
     if (!kayit.saveBattle(s)) throw new Error('kayıt yazılamadı');
+    window.__s = s; window.__B = B;
   }, { boss, harita, ft, ust, olay });
+  if (canli) return p;
   await p.reload();
   await p.click('[data-testid="home-resume"]');
   await p.waitForSelector('[data-testid="battle-stage"]');
@@ -76,7 +78,7 @@ const olc = (p, ad) => p.evaluate((ad) => {
   const golgeler = [...document.querySelectorAll('.alcak-golge')], f = r(img);
   const golge = golgeler.map(r).sort((a, b) => Math.abs(a.x - f.x) - Math.abs(b.x - f.x))[0] ?? null;
   const out = { figur: f, golge, resimGolge: document.querySelectorAll('.air-shadow-img').length, ip: jeton.querySelectorAll('.air-tether').length,
-    halka: [...document.querySelectorAll('.beam-turn .beam-foot, .beam-target .beam-foot')].map(r), can: r(jeton.querySelector('.hpbg')), sahne: r(document.querySelector('[data-testid="battle-stage"]')) };
+    halka: [...document.querySelectorAll('.beam-turn .beam-foot, .beam-target .beam-foot')].map(r), can: r(jeton.querySelector('.hpbg')), sahne: r(jeton.closest('svg.layer')) };
   st.remove();
   return out;
 }, ad);
@@ -107,8 +109,9 @@ const isler = {
     const p = await sahne({ boss: `malek-${k}` });
     if (!yalnizEkran) {
       denetle(k, await olc(p, `malek-${k}`));
+      await p.waitForTimeout(300);
       const s = await salinim(p);
-      bak(s.length === 2 && s[0].bas === s[1].bas && s[0].bekle === s[1].bekle && s[0].sure >= 3000 && s[0].sure <= 4000, `${k}: figür ve gölge aynı adımda (${JSON.stringify(s[0])}, ${s.length} animasyon)`);
+      bak(s.length === 2 && s.every((x) => x.bas === 0) && s[0].bekle === s[1].bekle && s[0].sure >= 3000 && s[0].sure <= 4000, `${k}: figür ve gölge aynı adımda (${JSON.stringify(s[0])}, ${s.length} animasyon)`);
     }
     await kes(p, `malek-${k}`, k); await p.close();
   }])),
@@ -127,18 +130,49 @@ const isler = {
   },
   besFt: async () => { const p = await sahne({ boss: 'malek-mor', harita: 'orman', ft: 5 }); if (!yalnizEkran) denetle('5 ft harita', await olc(p, 'malek-mor')); await kes(p, 'malek-mor', '5ft'); await p.close(); },
   ustKenar: async () => {
-    for (const [ad, x] of [['3ft', { boss: 'malek-ak' }], ['5ft', { boss: 'malek-ak', harita: 'orman', ft: 5 }]]) {
+    for (const [ad, x] of [['3ft', { boss: 'malek-ak', harita: 'orman' }], ['5ft', { boss: 'malek-ak', harita: 'orman', ft: 5 }]]) {
       const p = await sahne({ ...x, ust: true });
       if (!yalnizEkran) { const m = await olc(p, 'malek-ak'); denetle(`üst kenar ${ad}`, m); bak(m.figur.ust >= m.sahne.ust - 1.5, `üst kenar ${ad}: baş kesilmiyor (${(m.figur.ust - m.sahne.ust).toFixed(1)} px)`); }
       await kes(p, 'malek-ak', `ust-${ad}`, 2.1); await p.close();
     }
   },
-  telefon: async () => { const p = await sahne({ boss: 'malek-mor', ekran: [390, 844] }); if (!yalnizEkran) denetle('telefon dikey', await olc(p, 'malek-mor')); if (ekran) await p.screenshot({ path: join(ekran, 'telefon.png') }); await p.close(); },
+  telefon: async () => { const p = await sahne({ boss: 'malek-mor', ekran: [390, 844], olay: [{ sira: 'boss' }] }); if (!yalnizEkran) denetle('telefon dikey', await olc(p, 'malek-mor')); if (ekran) await p.screenshot({ path: join(ekran, 'telefon.png') }); await p.close(); },
   durgun: async () => {
-    const p = await sahne({ boss: 'malek-ak', olay: [{ type: 'condition_changed', targetId: '@B', condition: 'Prone', active: true }] });
+    const p = await sahne({ boss: 'malek-ak', olay: [{ type: 'condition_changed', targetId: '@B', condition: 'Prone', present: true, reason: 'deneme' }] });
     bak((await salinim(p)).length === 0, 'yerdeki (Prone) jeton sallanmaz'); await p.close();
     const q = await sahne({ boss: 'malek-ak', azalt: true });
     bak((await salinim(q)).length === 0, 'hareketi azaltta sallanmaz'); await q.close();
+  },
+  gecis: async () => {
+    // Canlı olay: gerçek `Battle`, oturum `watch` aboneliğinden; figürün merkezi ve ayağı kare kare izlenir.
+    const p = await sahne({ boss: 'malek-mor', canli: true });
+    await p.evaluate(async () => {
+      const [React, dom, { Battle }] = await Promise.all([import('/node_modules/.vite/deps/react.js'), import('/node_modules/.vite/deps/react-dom_client.js'), import('/src/MapBattle.tsx')]);
+      const R = React.default ?? React, D = dom.default ?? dom;
+      document.querySelector('#root').remove();
+      const kok = document.body.appendChild(Object.assign(document.createElement('div'), { id: 'root' })), abone = new Set();
+      window.__yay = (s) => { window.__s = s; for (const f of abone) f(s); };
+      D.createRoot(kok).render(R.createElement(R.Suspense, { fallback: null }, R.createElement(Battle, { initial: window.__s, restored: true, onExit: () => {},
+        watch: { current: () => window.__s, subscribe: (f) => { abone.add(f); return () => abone.delete(f); } } })));
+    });
+    await p.waitForSelector('.fx-shots', { state: 'attached' });
+    await p.waitForTimeout(800);
+    for (const [ad, tur] of [['boy', 'boyut değişimi'], ['faz', 'faz geçişi']]) {
+      const r = await p.evaluate(async (ad) => {
+        const [oturum, motor] = await Promise.all([import('/src/ui/session.ts'), import('/src/battle/index.ts')]);
+        const olc = () => { const k = [...document.querySelectorAll('.token image')].filter((x) => (x.getAttribute('href') ?? '').includes('malek-mor')).filter((x) => { for (let e = x; e && !e.classList?.contains('token'); e = e.parentElement) if (getComputedStyle(e).opacity === '0') return false; return true; }).map((x) => x.getBoundingClientRect()); return k.length ? { y: Math.max(...k.map((b) => b.bottom)), x: k[0].x + k[0].width / 2, h: Math.max(...k.map((b) => b.height)) } : null; };
+        const kare = () => new Promise((f) => requestAnimationFrame(f));
+        const iz = [olc()]; let don = null;
+        const s = window.__s, B = window.__B, ek = ad === 'boy' ? [{ type: 'effect_added', targetId: B, effect: { id: 'deneme', name: 'Boy', sourceId: B, until: 99, k109: { sizeTo: 'L' } } }] : null;
+        window.__yay(ek ? { ...s, events: [...s.events, ...ek], state: motor.applyEvents(s.state, ek) }
+          : oturum.dispatch(s, { type: 'adjust_hp', targetId: B, hp: Math.floor(s.state.combatants[B].maxHp / 2) - 1 }, () => 0.5, oturum.GM_CONTEXT));
+        for (const t0 = performance.now(); performance.now() - t0 < 2600;) { await kare(); don ??= document.querySelector('[data-donusum]')?.dataset.donusum ?? null; const o = olc(); if (o) iz.push(o); }
+        const adim = Math.max(...iz.slice(1).map((b, i) => Math.max(Math.abs(b.y - iz[i].y), Math.abs(b.x - iz[i].x)) / iz[0].h));
+        return { don, adim, n: iz.length, boy: [iz[0].h, iz.at(-1).h], hata: window.__s.error };
+      }, ad);
+      bak(r.don === ad && r.adim < 0.12, `${tur}: jeton zıplamıyor (kareler arası en çok ${(r.adim * 100).toFixed(1)}% boy, ${r.n} kare, ${JSON.stringify(r.boy.map(Math.round))}, ${r.don}${r.hata ? `, ${r.hata}` : ''})`);
+    }
+    await p.close();
   },
   yuksek: async () => {
     const p = await sahne({ boss: 'malek-ak', olay: [{ type: 'effect_added', targetId: '@P', effect: { id: 'spells:fly', name: 'Fly', sourceId: '@P', until: 99, fly: 60, airborne: true } }, { type: 'altitude_changed', targetId: '@P', altitudeFt: 30, byId: '@P' }] });

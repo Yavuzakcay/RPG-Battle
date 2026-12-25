@@ -91,8 +91,8 @@
       "kareEn": 0.7,
       "golge": {
         "en": 0.5,
-        "basiklik": 0.32,
-        "koyu": 0.72
+        "basiklik": 0.42,
+        "koyu": 0.85
       },
       "salinim": {
         "sureMs": 3600,

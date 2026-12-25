@@ -2576,7 +2576,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
             {/* SUZULME-GORUNUM: alçakta süzülen jetonun yumuşak gölgesi (ortası koyu, kenarı soluk). */}
             <radialGradient id="alcak-golge">
               <stop offset="0" stopOpacity={HAVADA.alcak.golge.koyu} />
-              <stop offset="0.45" stopOpacity={HAVADA.alcak.golge.koyu * 0.8} />
+              <stop offset="0.55" stopOpacity={HAVADA.alcak.golge.koyu * 0.8} />
               <stop offset="1" stopOpacity={0} />
             </radialGradient>
           </defs>
@@ -2785,12 +2785,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                 {/* GARGANTUAN-UCUS: havadaki yaratığın gölgesi asıl yerde (gövde izinin ortası, gövde genişliğinde), bütün jetonların
                     altında: kendi resmi kararmış, basık ve yarı saydam; resimsiz jetonda elips. Yükseldikçe solar. */}
                 {aloftShown.map(({ c }) => {
-                  // SUZULME-GORUNUM: alçakta yumuşak oval, ayak çizgisinin yerinde; figür yükselince küçülür ve solar.
-                  const alcak = alcakOf(c);
-                  if (alcak) {
-                    const q = tokenCenter(state, c), sal = salStil(c);
-                    return <ellipse key={`sh${c.id}`} cx={q.x} cy={q.y + alcak.zemin} rx={alcak.rx} ry={alcak.ry} fill="url(#alcak-golge)" className={`alcak-golge${sal ? ' salinir' : ''}`} style={sal} onAnimationStart={salinimHizala} data-golge={c.id} />;
-                  }
+                  if (alcakOf(c)) return null;
                   const b = airShadowBox(bodyOf(state, c).map(hexCenter), HEX_W);
                   const op = airShadowOpacity(c.altitudeFt ?? 0);
                   const src = c.avatar.src;
@@ -2846,6 +2841,13 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                       <ellipse cx={p.x} cy={base} rx={w * 0.62} ry={HEX_H * 0.1} className="beam-foot" />
                     </g>
                   );
+                })}
+                {/* SUZULME-GORUNUM: alçakta süzülenin gölgesi yumuşak oval, ayak çizgisinin yerinde (hüzmenin üstünde, bütün jetonların altında). */}
+                {aloftShown.map(({ c }) => {
+                  const alcak = alcakOf(c);
+                  if (!alcak) return null;
+                  const q = tokenCenter(state, c), sal = salStil(c);
+                  return <ellipse key={`al${c.id}`} cx={q.x} cy={q.y + alcak.zemin} rx={alcak.rx} ry={alcak.ry} fill="url(#alcak-golge)" className={`alcak-golge${sal ? ' salinir' : ''}`} style={sal} onAnimationStart={salinimHizala} data-golge={c.id} />;
                 })}
               </g>
             );
