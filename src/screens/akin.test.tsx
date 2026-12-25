@@ -182,7 +182,7 @@ describe('Akın ekranı', () => {
     for (const x of ['data-testid="akin-bitir"', 'data-testid="akin-deneme"', 'data-testid="akin-savas"', 'data-testid="akin-sonraki"']) expect(h).not.toContain(x);
     setLang('en');
     h = ekran();
-    for (const x of ['The offer of Kara Malek', 'The Promised Garden', 'Core Throne · attempt 1']) expect(h).toContain(x);
+    for (const x of ["Kara Malek's Offer", 'The Promised Garden', 'Core Throne · attempt 1']) expect(h).toContain(x);
     setLang('tr');
     saveAkin(kosu([...yol, ret, kaybet], KADRO, 5, 'malek'));
     h = ekran();
