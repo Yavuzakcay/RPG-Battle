@@ -78,7 +78,7 @@ describe('Mühür taşları (Dungeondex bilgisi)', () => {
     expect(en.some((x) => !x.label && x.text === EN[r.ganimet] && !x.trOnly)).toBe(true);
     const sv3 = ne('ember-core', 'tr');
     expect(sv3.find((x) => x.label === 'Kademe')?.text).toBe('Seviye 3 · Boss Taşı');
-    expect(sv3.find((x) => x.label === 'Mühür Ruhu')?.text).toBe('Cimbombom, Lion of the Hell');
+    expect(sv3.find((x) => x.label === 'Mühür Ruhu')?.text).toBe('Galathar, Lion of Hell');
     // Taş olmayan katalog eşyası (soket mühür taşı YT#40 dahil) Mühür Ruhu satırı almaz
     for (const id of ['umbral-sigil-stone', 'brimstone-flail', 'kaltakkirans-paladin-armor']) {
       expect(muhurRuhu(id), id).toBeNull();

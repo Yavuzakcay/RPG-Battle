@@ -3,7 +3,7 @@
   "canavarlar": [
     {
       "id": "cimbombom",
-      "name": "Cimbombom, Lion of the Hell",
+      "name": "Galathar, Lion of Hell",
       "size": "H",
       "ac": 22,
       "hp": 525,
@@ -85,7 +85,7 @@
       "eskiAd": "Erimiş Örs Muhafızı",
       "unvan": {
         "tr": "Cehennem Aslanı",
-        "en": "Lion of the Hell"
+        "en": "Lion of Hell"
       },
       "ganimet": "ember-core",
       "ganimetEk": "primal-elemental-stone-fire",
@@ -299,7 +299,7 @@
     },
     {
       "id": "kongark",
-      "name": "Kongark, Kong of the Void",
+      "name": "Kongark, Tyrant of the Void",
       "size": "H",
       "ac": 21,
       "hp": 378,
@@ -382,8 +382,8 @@
       "cizgi": "kuvvet",
       "eskiAd": "Yörünge Nöbetçisi",
       "unvan": {
-        "tr": "Boşluğun Kongu",
-        "en": "Kong of the Void"
+        "tr": "Boşluğun Tiranı",
+        "en": "Tyrant of the Void"
       },
       "ganimet": "void-fracture",
       "ganimetEk": "primal-elemental-stone-force",
@@ -620,7 +620,7 @@
     },
     {
       "id": "cerbones",
-      "name": "Cerbones, Crematorium",
+      "name": "Cerbones, Grave Hound",
       "size": "H",
       "ac": 22,
       "hp": 473,
@@ -651,7 +651,7 @@
           "repeat": 3
         },
         {
-          "name": "Crematorium Breath",
+          "name": "Gravefire Breath",
           "bonus": 0,
           "damage": "Con Saving Throw: DC 23. Failure: 15d10 Necrotic damage. Success: Half damage.",
           "damageDice": "15d10",
@@ -690,8 +690,8 @@
       "cizgi": "nekrotik",
       "eskiAd": "Kemik Toplayıcı Lord",
       "unvan": {
-        "tr": "Krematoryum",
-        "en": "Crematorium"
+        "tr": "Mezar Tazısı",
+        "en": "Grave Hound"
       },
       "ganimet": "sepulcher-orb",
       "ganimetEk": "primal-elemental-stone-necrotic",
@@ -725,6 +725,9 @@
           },
           "status": "uygulandı"
         }
+      },
+      "eskiAdlar": {
+        "Crematorium Breath": "Gravefire Breath"
       },
       "katalog": {
         "kaynak": "Kaltakkıran'ın Paladin Zırhı ve On Mühür Taşı Sistemi",
@@ -831,7 +834,7 @@
           "repeat": 2
         },
         {
-          "name": "Lesser Crematorium Breath",
+          "name": "Lesser Gravefire Breath",
           "bonus": 0,
           "damage": "Con Saving Throw: DC 18. Failure: 15d6 Necrotic damage. Success: Half damage.",
           "damageDice": "15d6",
@@ -884,6 +887,9 @@
           ],
           "status": "uygulandı"
         }
+      },
+      "eskiAdlar": {
+        "Lesser Crematorium Breath": "Lesser Gravefire Breath"
       },
       "katalog": {
         "tasarim": "harita/belgeler/KATALOG-F-TASARIM.md §8"
@@ -1510,7 +1516,7 @@
     },
     {
       "id": "lightaur",
-      "name": "Lightaur, Bull of Celestial",
+      "name": "Lightaur, Celestial Bull",
       "size": "L",
       "ac": 20,
       "hp": 307,
@@ -1596,7 +1602,7 @@
       "eskiAd": "Kırık Hale Şövalyesi",
       "unvan": {
         "tr": "Göksel Boğa",
-        "en": "Bull of Celestial"
+        "en": "Celestial Bull"
       },
       "ganimet": "blinding-sun-shard",
       "ganimetEk": "primal-elemental-stone-radiant",
@@ -2135,7 +2141,7 @@
     },
     {
       "id": "mothraq",
-      "name": "Mothraq, Spore Moth",
+      "name": "Sporoth, Spore Moth",
       "size": "H",
       "ac": 23,
       "hp": 555,
@@ -2466,7 +2472,7 @@
     },
     {
       "id": "stormer",
-      "name": "Stormer, Thunder Stallion",
+      "name": "Voltallion, Thunder Stallion",
       "size": "L",
       "ac": 23,
       "hp": 555,
@@ -2751,7 +2757,7 @@
     },
     {
       "id": "wolfgang",
-      "name": "Wolfgang, Blizzard Wolf",
+      "name": "Frossgarm, Blizzard Wolf",
       "size": "H",
       "ac": 22,
       "hp": 525,

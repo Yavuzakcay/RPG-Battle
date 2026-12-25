@@ -319,7 +319,9 @@ function temizle(x: Record<string, unknown>): KayitliCanavar {
       const s = (s0 ?? {}) as Record<string, unknown>;
       // Şablondaki asıl saldırı dosyadan alınmaz: aynı adlı şablon saldırısı (yoksa yok; save/alan/ek şablondan).
       const kn = s.kaynak && typeof s.kaynak === 'object' ? (s.kaynak as { name?: unknown }).name : undefined;
-      const kaynak = sablon && typeof kn === 'string' ? safeMonster(sablon)?.attacks.find((a) => a.name === kn) : undefined;
+      // KUCUK-ARTIK-1: paket eski saldırı adını taşıyabilir (`eskiAdlar`).
+      const m = sablon && typeof kn === 'string' ? safeMonster(sablon) : undefined;
+      const kaynak = m?.attacks.find((a) => a.name === (m.eskiAdlar?.[kn as string] ?? kn));
       return { ad: String(s.ad ?? ''), bonus: num(s.bonus), hasar: String(s.hasar ?? ''), tur: String(s.tur ?? ''), menzilli: !!s.menzilli, erimFt: num(s.erimFt, 5), tekrar: num(s.tekrar, 1),
         ...(s.buyulu ? { buyulu: true } : {}), ...(kaynak ? { kaynak } : {}) };
     }),

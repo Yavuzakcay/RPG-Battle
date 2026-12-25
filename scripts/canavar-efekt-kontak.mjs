@@ -1,6 +1,6 @@
 /**
  * EFEKT-BAGLA-1: canavar efekt kontak görüntüsü (`onizleme-canavar-efekt.html`) → harita/belgeler/EFEKT-BAGLA-1/kontak.jpg.
- * Kullanım: node scripts/canavar-efekt-kontak.mjs [çıktı] ["cerbones:Crematorium Breath,…" ya da "?kume=kesim2" (EFEKT-KESIM-2, 11 efekt)]
+ * Kullanım: node scripts/canavar-efekt-kontak.mjs [çıktı] ["cerbones:Gravefire Breath,…" ya da "?kume=kesim2" (EFEKT-KESIM-2, 11 efekt)]
  */
 import { createServer } from 'vite';
 import { chromium } from 'playwright';

@@ -80,10 +80,16 @@ const store = (): Store | null => {
 /** `missingContent`: kayıttaki dış içerik paketlerinden şu an yüklü olmayanlar (bilgi; savaş yine oynar). */
 export type Restored = { ok: true; session: Session; savedAt: string; /** Kaydın düşman HP görünürlüğü (yoksa Tam). */ hp: HpVis; missingContent?: string[] } | { ok: false; error: string };
 
+/**
+ * KUCUK-ARTIK-1: yeniden adlandırılan saldırının eski adı kayıtta yeni ada çevrilir (savaşçı, olay ve günlük birlikte; ekler ve
+ * efekt bağlaması ada göre aranır). "Lesser …" aynı parçayla geçer. Zar, durum ve sürüm değişmez.
+ */
+export const yeniAdlarla = (text: string): string => text.replaceAll('Crematorium Breath', 'Gravefire Breath');
+
 export function restoreSession(text: string | null): Restored {
   if (!text) return { ok: false, error: 'Kayıt yok.' };
   try {
-    const file = JSON.parse(text) as Partial<SaveFile>;
+    const file = JSON.parse(yeniAdlarla(text)) as Partial<SaveFile>;
     if (typeof file.version === 'number' && file.version > SAVE_VERSION) return { ok: false, error: `Kayıt yüklenemedi: sürüm ${file.version} bu uygulamadan yeni (en çok ${SAVE_VERSION}); uygulamayı güncelle.` };
     if (!LOADABLE_VERSIONS.includes(file.version as number)) return { ok: false, error: `Kayıt yüklenemedi: sürüm ${String(file.version)} desteklenmiyor.` };
     if (!Array.isArray(file.events) || file.events.length === 0) return { ok: false, error: 'Kayıt yüklenemedi: olay günlüğü boş.' };

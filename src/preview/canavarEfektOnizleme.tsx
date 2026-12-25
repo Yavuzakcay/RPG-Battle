@@ -1,7 +1,7 @@
 /**
  * EFEKT-BAGLA-1 kontrol sayfası (yalnız geliştirme; `npm run dev` → /onizleme-canavar-efekt.html; build girdisi değil). Temsilî
  * canavar eylemleri gerçek motorla oynatılır (`canavarDogrula.ts`), olaylar savaş ekranının efekt katmanıyla (`FxShots`, `FxGround`)
- * çizilir. Kareler sabittir (hareketi azalt kipi). `?eylem=cerbones:Crematorium Breath,mirage:Mind Wave` yalnız verilenleri çizer. Kontak görüntüsü: node scripts/canavar-efekt-kontak.mjs.
+ * çizilir. Kareler sabittir (hareketi azalt kipi). `?eylem=cerbones:Gravefire Breath,mirage:Mind Wave` yalnız verilenleri çizer. Kontak görüntüsü: node scripts/canavar-efekt-kontak.mjs.
  */
 import { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
@@ -31,14 +31,14 @@ type Run = ReturnType<typeof attackRun>;
 const yok: Run = () => [];
 const SAHNE: Array<[id: string, baslik: string, not: string, run: Run, f: FieldOpts, genislik?: number, temsili?: { sprite: string; en: number }]> = [
   ['kongark', 'Kongark · Void Stone', 'efsanevi ışın (kuvvet)', legendRun('Void Stone'), uzak],
-  ['wolfgang', 'Wolfgang · Ice Spear', 'efsanevi ışın (soğuk)', legendRun('Ice Spear'), uzak],
+  ['wolfgang', 'Frossgarm · Ice Spear', 'efsanevi ışın (soğuk)', legendRun('Ice Spear'), uzak],
   ['kagit:mora', 'Mora · Psychic Lance', 'efsanevi ışın (psişik)', legendRun('Psychic Lance'), uzak],
   ['horned-devil', 'Horned Devil · Hurl Flame', 'menzilli mermi (ateş)', attackRun('Hurl Flame'), uzak],
   ['scarecrow', 'Scarecrow · Terrifying Glare', 'bakış', abilityRun('Terrifying Glare'), uzak],
   ['tutsak-dragon', 'Captive Dragon · Crushing Presence', 'korku alanı', attackRun('Crushing Presence'), yakin, 17],
   ['titan-of-nightmare', 'Titan of Nightmare · Abyssal Swallow', 'yutma', attackRun('Abyssal Swallow'), yakin, 8.5],
   ['omegyr', 'Omegatiny · Burrow In', 'kazma', abilityRun('Burrow In'), yakin],
-  ['cimbombom', 'Cimbombom · Taş Uyanışı', 'faz geçişi', phaseRun, yakin, 10],
+  ['cimbombom', 'Galathar · Taş Uyanışı', 'faz geçişi', phaseRun, yakin, 10],
   ['kongark', 'Kongark · Gravity Pull', 'çekme', abilityRun('Gravity Pull'), { ...uzak, prep: (s) => ({ ...s, combatants: { ...s.combatants, A: { ...s.combatants.A!, conditions: ['Restrained'] } } }) as BattleState }],
   ['cursed-oathbreaker', 'Cursed Oathbreaker · Aura of Dread', 'aura rengi etkisinden: kırmızı', yok, { ...yakin, pos: { ...yakin.pos, A: o(19, 10), B: o(19, 12) } }, 9],
   ['ocean-nightmare', 'Ocean-Nightmare · Storm Bolt', 'gökten yıldırım', legendRun('Storm Bolt'), uzak, 8.5],
@@ -47,13 +47,13 @@ const faz2 = (s: BattleState) => applyEvents(s, phaseRun(s, 3) ?? []);
 const kucuk = (s: BattleState) => ({ ...s, combatants: { ...s.combatants, A: { ...s.combatants.A!, size: 'T', grapple: { by: 'D', escapeDc: 30, restrained: true }, conditions: ['Grappled', 'Restrained'] } } }) as BattleState;
 /** `?kume=kesim2`: EFEKT-KESIM-2'nin efektleri. Oyunda kaydı olmayan ikisi temsilî (sprite doğrudan jetonun yerinde). */
 const KESIM2: typeof SAHNE = [
-  ['cimbombom', 'faz-patlama · Cimbombom', 'faz geçişi: Taş Uyanışı', phaseRun, yakin, 10],
+  ['cimbombom', 'faz-patlama · Galathar', 'faz geçişi: Taş Uyanışı', phaseRun, yakin, 10],
   ['mire-catfish', 'yutma-agiz · Mire Catfish', 'Swallow', attackRun('Bite'), { ...yakin, prep: kucuk }, 6.5],
   ['walking-grove', 'mermi-kaya · Walking Grove', 'Boulder Throw (uçuşun sonu)', attackRun('Boulder Throw'), uzak, 9],
-  ...(new URLSearchParams(location.search).has('canli') ? [['wolfgang', 'Wolfgang (soğuk faz)', '', phaseRun, yakin, 10] as (typeof SAHNE)[number]] : []),
+  ...(new URLSearchParams(location.search).has('canli') ? [['wolfgang', 'Frossgarm (soğuk faz)', '', phaseRun, yakin, 10] as (typeof SAHNE)[number]] : []),
   ['cursed-judge', 'ferman-tomar · Cursed Judge', 'Edict ilanı', (s, t) => turnStartHookEvents(s, 'D', seededRng(t), applyEvents as never), yakin, 6.5],
   ['cursed-jailer', 'isin-zincir · Cursed Jailer', 'Chain', attackRun('Chain'), { ...uzak, pos: { A: o(19, 9), B: o(20, 11), C: o(19, 12) } }, 7.5],
-  ['cimbombom', 'supurme-yay · Cimbombom', 'Tail Sweep', legendRun('Tail Sweep'), yakin, 11],
+  ['cimbombom', 'supurme-yay · Galathar', 'Tail Sweep', legendRun('Tail Sweep'), yakin, 11],
   ['pit-fiend', 'aura-dehset · Pit Fiend', 'Fear Aura', yok, yakin, 18],
   ['gongar', 'aura-nota · Gongar', 'Çan Sarsıntısı (Faz 2)', yok, { ...yakin, prep: faz2 }, 13],
   ['taban:solar:vanguard-yatagan', 'mermi-silah · Serdengeçti Yatağanı', 'fırlatma (Solar tabanlı kâğıt boss)', (s, t) => { const w = s.combatants.D!.weaponOptions.find((x) => x.label.includes('(menzilli)')); const i = (s.combatants.D!.attacks ?? []).findIndex((a) => a.name.includes('Yatağanı (menzilli)'));

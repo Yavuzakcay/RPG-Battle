@@ -13,7 +13,8 @@ import { objectWeightLb, weightClassOf } from '../battle/nesneAgirlik';
 import { climbOn, surfaceAt } from '../battle/climbing';
 import { heightAt, isRamp, levelFeet } from '../battle/heights';
 import { OBJECTS, objectAt } from '../battle/objectData';
-import { concealed, shownTerrainName } from '../battle/hiddenObjects';
+import { concealed } from '../battle/hiddenObjects';
+import { zeminAdi } from './zeminAdi';
 import { nesneDurumMetni } from './mapObjectLook';
 import { bodyOf, isMultiHex } from '../battle/body';
 import { spells, type Spell } from '../data';
@@ -249,7 +250,7 @@ export function areaPreview(state: BattleState, actor: Combatant, spell: Spell, 
 export function terrainInfo(state: BattleState, o: Offset, actor?: Combatant, opts: { raw?: boolean } = {}): string {
   const V = t().view;
   // Kuyruk 30 D1: bulunmamış gizli nesne zeminin adını değiştirmez (ad sızmasın).
-  const tt = { ...terrainAt(state, o), name: shownTerrainName(state, o) };
+  const tt = { ...terrainAt(state, o), name: zeminAdi(state, o) };
   // Görev MALEK-HARITA-V2: haritanın kendi zemin adı (asit) iki dilde.
   const zt = getLang() === 'en' ? zeminTuruOf(state, tt.char) : undefined;
   if (zt && zt.name === tt.name) tt.name = zt.nameEn;

@@ -19,13 +19,19 @@ const breath = (name, area, save, dc, dice, type, recharge = 5) => ({
   name, bonus: 0, damage: `${cap(save)} Saving Throw: DC ${dc}. Failure: ${dice} ${cap(type)} damage. Success: Half damage.`,
   damageDice: dice, damageType: type, save: { ability: save, dc, halfOnSave: true }, area: { ...area, targets: 'all' }, recharge, repeat: 0, ranged: false,
 });
+/** KUCUK-ARTIK-1: yeniden adlandırılan saldırılar (yeni → eski); kayıtta `eskiAdlar` (yarım kalmış kayıt, Boss atölyesi paketi). */
+const ESKI_SALDIRI = { 'Gravefire Breath': 'Crematorium Breath', 'Lesser Gravefire Breath': 'Lesser Crematorium Breath' };
+const eskiAdlar = (attacks) => {
+  const x = attacks.filter((a) => ESKI_SALDIRI[a.name]).map((a) => [ESKI_SALDIRI[a.name], a.name]);
+  return x.length ? { eskiAdlar: Object.fromEntries(x) } : {};
+};
 const cone = (ft) => ({ shape: 'cone', sizeFt: ft, origin: 'self' });
 const line = (ft) => ({ shape: 'line', sizeFt: ft, widthFt: 10, origin: 'self' });
 const condUntil = (condition, ability, dc) => ({ conditionSave: { ability, dc }, conditions: [{ condition, owner: 'source', end: 'turnEnd' }] });
 
 // ------------------------------------------------------------------ bosslar (§5, §10)
 const B = [
-  { id: 'cimbombom', ad: 'Cimbombom', unvan: { tr: 'Cehennem Aslanı', en: 'Lion of the Hell' }, eskiAd: 'Erimiş Örs Muhafızı', cizgi: 'ates', el: 'fire', vuln: 'cold', cr: '26', size: 'H', hp: 627, ac: 19,
+  { id: 'cimbombom', ad: 'Galathar', unvan: { tr: 'Cehennem Aslanı', en: 'Lion of Hell' }, eskiAd: 'Erimiş Örs Muhafızı', cizgi: 'ates', el: 'fire', vuln: 'cold', cr: '26', size: 'H', hp: 627, ac: 19,
     speed: 50, ab: { str: 30, dex: 16, con: 30, int: 10, wis: 18, cha: 22 }, saves: { dex: 11, con: 18, wis: 12 }, pb: 8, atkB: 12, dc: 21,
     ma: [['Bite', '2d8+10', 'piercing', 1], ['Claw', '2d8+10', 'slashing', 2]], elHit: '7d10',
     br: breath('Hellfire Roar', cone(60), 'dex', 21, '19d10', 'fire'),
@@ -34,7 +40,7 @@ const B = [
     ganimet: 'ember-core', ortam: ['volkanik-demirhane', 'lav-tapinagi', 'derinlikler-lav-salonu', 'volkan'],
     not: { tr: 'Taş Uyanışı: Kor Çekirdeği yarılıyor; alev artık soğukla sönmüyor.', en: 'Stone Awakening: the Ember Core splits; cold no longer quenches the flame.' },
     gmNot: 'Taş Uyanışı (PDF): arena kenarındaki altıgenleri 3 tur alev yüzeyi yap (place_surface); her tur başında bossun 15 ft içindekilere 2d6 ateş uygula.' },
-  { id: 'kongark', ad: 'Kongark', unvan: { tr: 'Boşluğun Kongu', en: 'Kong of the Void' }, eskiAd: 'Yörünge Nöbetçisi', cizgi: 'kuvvet', el: 'force', vuln: 'psychic', cr: '25', size: 'H', hp: 578, ac: 19,
+  { id: 'kongark', ad: 'Kongark', unvan: { tr: 'Boşluğun Tiranı', en: 'Tyrant of the Void' }, eskiAd: 'Yörünge Nöbetçisi', cizgi: 'kuvvet', el: 'force', vuln: 'psychic', cr: '25', size: 'H', hp: 578, ac: 19,
     speed: 40, climb: true, ab: { str: 30, dex: 14, con: 30, int: 8, wis: 16, cha: 14 }, saves: { str: 18, con: 18, wis: 11 }, pb: 8, atkB: 12, dc: 21,
     ma: [['Fist', '2d8+10', 'bludgeoning', 2], ['Grab', '2d8+10', 'bludgeoning', 1]], elHit: '6d10', riders: { Grab: { grapple: { escapeDc: 21, restrained: false } } },
     br: breath('Void Roar', cone(60), 'str', 21, '18d10', 'force'), brRider: { prone: { save: { ability: 'str', dc: 21 } } },
@@ -44,10 +50,10 @@ const B = [
     ganimet: 'void-fracture', ortam: ['dag-karakol', 'kanyon-koprusu', 'isinlanma-salonu'],
     not: { tr: 'Taş Uyanışı: Boşluk Kırığı göğsünde açılıyor; artık hiçbir ses aklına ulaşmıyor.', en: 'Stone Awakening: the Void Fracture opens in its chest; no voice reaches its mind now.' },
     gmNot: 'Taş Uyanışı (PDF): düşük yerçekimi (itme/çekme +5 ft, elle); her 2 turda bir herkesi merkeze 15 ft çek.' },
-  { id: 'cerbones', ad: 'Cerbones', unvan: { tr: 'Krematoryum', en: 'Crematorium' }, eskiAd: 'Kemik Toplayıcı Lord', cizgi: 'nekrotik', el: 'necrotic', vuln: 'radiant', cr: '24', size: 'H', hp: 527, ac: 19,
+  { id: 'cerbones', ad: 'Cerbones', unvan: { tr: 'Mezar Tazısı', en: 'Grave Hound' }, eskiAd: 'Kemik Toplayıcı Lord', cizgi: 'nekrotik', el: 'necrotic', vuln: 'radiant', cr: '24', size: 'H', hp: 527, ac: 19,
     speed: 50, ab: { str: 30, dex: 14, con: 28, int: 10, wis: 16, cha: 16 }, saves: { con: 16, wis: 10 }, pb: 7, atkB: 12, dc: 21,
     ma: [['Bite', '1d8+10', 'piercing', 3]], elHit: '6d10', riders: { Bite: { drainMax: { type: 'necrotic' } } },
-    br: breath('Crematorium Breath', cone(60), 'con', 21, '16d10', 'necrotic'),
+    br: breath('Gravefire Breath', cone(60), 'con', 21, '16d10', 'necrotic'),
     la: [['ash-halo', 'Kül Halesi', 'Ash Halo', 'con', '3d8', 'necrotic', {}], ['black-spark', 'Kara Kıvılcım', 'Black Spark', null, '5d10'], ['tail-sweep', 'Kuyruk Süpürmesi', 'Tail Sweep', 'dex', '1d8+10', 'bludgeoning', { conditions: ['Prone'] }]],
     sanat: { id: 'black-flame-cleave', tr: 'Kara Alev Kesiği', en: 'Black Flame Cleave', area: { shape: 'line', sizeFt: 25, widthFt: 5, origin: 'self' }, save: 'con', damage: '5d6', damageType: 'necrotic', effect: { noHeal: true } },
     ganimet: 'sepulcher-orb', ortam: ['orman-kemik-acikligi', 'derinlikler-mezar-labirenti'],
@@ -73,7 +79,7 @@ const B = [
     ganimet: 'resonance-seal', ortam: ['col-kanyon-nehri', 'col-sutun-harabesi', 'kanyon-koprusu'],
     not: { tr: 'Taş Uyanışı: Çınlama Mührü kabuğu kaplıyor; yıldırım artık metale tutunmuyor.', en: 'Stone Awakening: the Resonance Seal coats the shell; lightning no longer clings to the metal.' },
     gmNot: 'Taş Uyanışı (PDF): her tur başında bossun 10 ft içindekiler DC 15 CON yoksa Prone (set_condition); siper sütunları yıkılmaya başlar (anlatım).' },
-  { id: 'lightaur', ad: 'Lightaur', unvan: { tr: 'Göksel Boğa', en: 'Bull of Celestial' }, eskiAd: 'Kırık Hale Şövalyesi', cizgi: 'isilti', el: 'radiant', vuln: 'necrotic', cr: '23', size: 'L', hp: 432, ac: 19, type: 'celestial',
+  { id: 'lightaur', ad: 'Lightaur', unvan: { tr: 'Göksel Boğa', en: 'Celestial Bull' }, eskiAd: 'Kırık Hale Şövalyesi', cizgi: 'isilti', el: 'radiant', vuln: 'necrotic', cr: '23', size: 'L', hp: 432, ac: 19, type: 'celestial',
     speed: 50, ab: { str: 28, dex: 12, con: 26, int: 10, wis: 18, cha: 20 }, saves: { con: 15, wis: 11, cha: 12 }, pb: 7, atkB: 11, dc: 20, condImm: ['Blinded'], regen: 10, illumination: true,
     ma: [['Gore', '1d8+9', 'piercing', 1], ['Hoof', '1d8+9', 'bludgeoning', 2]], elHit: '6d10',
     riders: { Gore: { ...condUntil('Blinded', 'con', 20), charge: { feet: 20, prone: true, save: { ability: 'str', dc: 20 } } } },
@@ -92,7 +98,7 @@ const B = [
     ganimet: 'dissolution-drop', ortam: ['batak-cukur', 'batak-adalar', 'batak-kale', 'bataklik'],
     not: { tr: 'Taş Uyanışı: Erime Damlası boyunlara yayılıyor; ateş artık dağlamıyor.', en: 'Stone Awakening: the Dissolution Drop spreads through the necks; fire no longer cauterizes.' },
     gmNot: 'Taş Uyanışı (PDF): kopan başın 10 ft çevresi kalıcı asit yüzeyi (place_surface); her yakın dövüş isabetinde saldırana 1d8 asit (elle).' },
-  { id: 'mothraq', ad: 'Mothraq', unvan: { tr: 'Spor Güvesi', en: 'Spore Moth' }, eskiAd: 'Spor Hükümdarı', cizgi: 'zehir', el: 'poison', vuln: 'radiant', cr: '22', size: 'H', hp: 421, ac: 19,
+  { id: 'mothraq', ad: 'Sporoth', unvan: { tr: 'Spor Güvesi', en: 'Spore Moth' }, eskiAd: 'Spor Hükümdarı', cizgi: 'zehir', el: 'poison', vuln: 'radiant', cr: '22', size: 'H', hp: 421, ac: 19,
     speed: 20, fly: 60, ab: { str: 28, dex: 18, con: 26, int: 8, wis: 14, cha: 10 }, saves: { dex: 11, con: 15 }, pb: 7, atkB: 11, dc: 20, condImm: ['Poisoned'],
     ma: [['Proboscis', '1d8+9', 'piercing', 1], ['Wing', '1d8+9', 'bludgeoning', 2]], elHit: '5d10',
     riders: { Proboscis: { conditions: [{ condition: 'Poisoned', saveEnds: { ability: 'con', dc: 20 }, maxRounds: 10 }] } },
@@ -103,7 +109,7 @@ const B = [
     ganimet: 'venom-essence', ortam: ['derinlikler-mantar-magarasi', 'orman-kemik-acikligi', 'orman-heykel-golu'],
     not: { tr: 'Taş Uyanışı: Ağu Özü kanatlara işliyor; ışık artık sporları yakmıyor.', en: 'Stone Awakening: the Venom Essence seeps into the wings; light no longer burns the spores.' },
     gmNot: 'Taş Uyanışı (PDF): arenaya 3 hareketli zehir bulutu (place_surface); bossun kendi turunda 20 ft içindeki ölü düşmanlar spor hizmetkârına döner (Game Master çağırır).' },
-  { id: 'stormer', ad: 'Stormer', unvan: { tr: 'Gök Gürültüsü Aygırı', en: 'Thunder Stallion' }, eskiAd: 'Şimşek Süvarisi', cizgi: 'yildirim', el: 'lightning', vuln: null, cr: '21', size: 'L', hp: 338, ac: 19,
+  { id: 'stormer', ad: 'Voltallion', unvan: { tr: 'Gök Gürültüsü Aygırı', en: 'Thunder Stallion' }, eskiAd: 'Şimşek Süvarisi', cizgi: 'yildirim', el: 'lightning', vuln: null, cr: '21', size: 'L', hp: 338, ac: 19,
     speed: 90, ab: { str: 28, dex: 20, con: 26, int: 8, wis: 14, cha: 12 }, saves: { dex: 12, con: 15 }, pb: 7, atkB: 11, dc: 20, bonusActions: ['dash', 'disengage'],
     ma: [['Hoof', '2d8+9', 'bludgeoning', 2]], elHit: '7d10', riders: { Hoof: { charge: { feet: 20, prone: true, save: { ability: 'str', dc: 20 } } } },
     br: breath('Lightning Gale', line(100), 'dex', 20, '12d10', 'lightning'),
@@ -112,7 +118,7 @@ const B = [
     ganimet: 'storm-spire', ortam: ['dag-kayalik', 'dag-kopru', 'dag-nobetci', 'dag'],
     not: { tr: 'Taş Uyanışı: Fırtına Mili yeleye saplanıyor; gök artık onun için çakıyor, fırtına onu bir zırh gibi sarıyor.', en: 'Stone Awakening: the Storm Spire pierces the mane; the sky strikes for it now, wrapping it like armor.' },
     gmNot: 'Taş Uyanışı (PDF): yağmur şiddetlenir, rastgele su altıgenleri açılır (place_surface su); her turun sonunda en yüksek irtifadaki ya da metal zırhlı hedefe yıldırım (Game Master seçer).' },
-  { id: 'wolfgang', ad: 'Wolfgang', unvan: { tr: 'Tipi Kurdu', en: 'Blizzard Wolf' }, eskiAd: 'Tipi Yutan Dev', cizgi: 'soguk', el: 'cold', vuln: 'fire', cr: '20', size: 'H', hp: 319, ac: 19,
+  { id: 'wolfgang', ad: 'Frossgarm', unvan: { tr: 'Tipi Kurdu', en: 'Blizzard Wolf' }, eskiAd: 'Tipi Yutan Dev', cizgi: 'soguk', el: 'cold', vuln: 'fire', cr: '20', size: 'H', hp: 319, ac: 19,
     speed: 50, climb: true, ab: { str: 26, dex: 14, con: 26, int: 8, wis: 14, cha: 10 }, saves: { con: 14, wis: 8 }, pb: 6, atkB: 10, dc: 19, iceWalk: true,
     ma: [['Bite', '1d8+8', 'piercing', 1], ['Claw', '1d8+8', 'slashing', 1]], elHit: '6d10', riders: { Bite: condUntil('Restrained', 'str', 19) },
     br: breath('Blizzard Breath', cone(60), 'con', 19, '10d10', 'cold'), brRider: { conditions: [{ condition: 'Restrained', owner: 'source', end: 'turnEnd' }] },
@@ -236,7 +242,7 @@ for (const b0 of B) {
     kaynak: 'katalog-1', sinif: 'muhur-ruhu', element: b.el, kademe: 3, cizgi: b.cizgi, eskiAd: b.eskiAd, unvan: b.unvan,
     ganimet: b.ganimet, ortam: b.ortam, gorsel: null,
     faz2: { ...(b.vuln ? { zayiflikKaldir: [b.vuln] } : { geciciCan: 42 }), nefesDoldur: true, nefesAlan: 1.25, not: b.not },
-    gmNot: b.gmNot, riders, katalog: { kaynak: "Kaltakkıran'ın Paladin Zırhı ve On Mühür Taşı Sistemi", bolum: '§5–§6', tasarim: 'harita/belgeler/KATALOG-F-TASARIM.md §5' },
+    gmNot: b.gmNot, riders, ...eskiAdlar(attacks), katalog: { kaynak: "Kaltakkıran'ın Paladin Zırhı ve On Mühür Taşı Sistemi", bolum: '§5–§6', tasarim: 'harita/belgeler/KATALOG-F-TASARIM.md §5' },
   });
   DENGE_TABLO.push({ id: b.id, kademe: 3, eski: b.eski, yeni: { cr: b.cr, ac: b.ac, hp: b.hp, atk: b.atkB, dc: b.dc, tur: b.ma.reduce((n, x) => n + x[3] * (ort(x[1]) + ort(b.elHit)), 0), nefes: ort(b.br.damageDice), lr: LR_SV3 } });
   efsanevi.monsters[b.id] = {
@@ -279,7 +285,7 @@ for (const b0 of B) {
     };
     monsters.push({
       ...base(o), kaynak: 'katalog-1', sinif: 'muhur-ruhu', element: b.el, kademe: k + 1, cizgi: b.cizgi,
-      ganimet: `${k === 0 ? 'cracked' : 'awakened'}-elemental-stone-${b.el}`, ortam: b.ortam, gorsel: null, riders: riders2,
+      ganimet: `${k === 0 ? 'cracked' : 'awakened'}-elemental-stone-${b.el}`, ortam: b.ortam, gorsel: null, riders: riders2, ...eskiAdlar(attacks2),
       katalog: { tasarim: 'harita/belgeler/KATALOG-F-TASARIM.md §8' },
     });
     if ((e.siege || e.pull)) {

@@ -3,7 +3,7 @@
  "canavarlar": {
   "cimbombom": {
    "id": "cimbombom",
-   "name": "Cimbombom, Lion of the Hell",
+   "name": "Galathar, Lion of Hell",
    "size": "H",
    "ac": 19,
    "hp": 627,
@@ -85,7 +85,7 @@
    "eskiAd": "Erimiş Örs Muhafızı",
    "unvan": {
     "tr": "Cehennem Aslanı",
-    "en": "Lion of the Hell"
+    "en": "Lion of Hell"
    },
    "ganimet": "ember-core",
    "ortam": [
@@ -228,7 +228,7 @@
   },
   "kongark": {
    "id": "kongark",
-   "name": "Kongark, Kong of the Void",
+   "name": "Kongark, Tyrant of the Void",
    "size": "H",
    "ac": 19,
    "hp": 578,
@@ -311,8 +311,8 @@
    "cizgi": "kuvvet",
    "eskiAd": "Yörünge Nöbetçisi",
    "unvan": {
-    "tr": "Boşluğun Kongu",
-    "en": "Kong of the Void"
+    "tr": "Boşluğun Tiranı",
+    "en": "Tyrant of the Void"
    },
    "ganimet": "void-fracture",
    "ortam": [
@@ -477,7 +477,7 @@
   },
   "cerbones": {
    "id": "cerbones",
-   "name": "Cerbones, Crematorium",
+   "name": "Cerbones, Grave Hound",
    "size": "H",
    "ac": 19,
    "hp": 527,
@@ -508,7 +508,7 @@
      "repeat": 3
     },
     {
-     "name": "Crematorium Breath",
+     "name": "Gravefire Breath",
      "bonus": 0,
      "damage": "Con Saving Throw: DC 21. Failure: 16d10 Necrotic damage. Success: Half damage.",
      "damageDice": "16d10",
@@ -547,8 +547,8 @@
    "cizgi": "nekrotik",
    "eskiAd": "Kemik Toplayıcı Lord",
    "unvan": {
-    "tr": "Krematoryum",
-    "en": "Crematorium"
+    "tr": "Mezar Tazısı",
+    "en": "Grave Hound"
    },
    "ganimet": "sepulcher-orb",
    "ortam": [
@@ -619,7 +619,7 @@
      "repeat": 2
     },
     {
-     "name": "Lesser Crematorium Breath",
+     "name": "Lesser Gravefire Breath",
      "bonus": 0,
      "damage": "Con Saving Throw: DC 16. Failure: 4d6 Necrotic damage. Success: Half damage.",
      "damageDice": "4d6",
@@ -1156,7 +1156,7 @@
   },
   "lightaur": {
    "id": "lightaur",
-   "name": "Lightaur, Bull of Celestial",
+   "name": "Lightaur, Celestial Bull",
    "size": "L",
    "ac": 19,
    "hp": 432,
@@ -1242,7 +1242,7 @@
    "eskiAd": "Kırık Hale Şövalyesi",
    "unvan": {
     "tr": "Göksel Boğa",
-    "en": "Bull of Celestial"
+    "en": "Celestial Bull"
    },
    "ganimet": "blinding-sun-shard",
    "ortam": [
@@ -1637,7 +1637,7 @@
   },
   "mothraq": {
    "id": "mothraq",
-   "name": "Mothraq, Spore Moth",
+   "name": "Sporoth, Spore Moth",
    "size": "H",
    "ac": 19,
    "hp": 421,
@@ -1895,7 +1895,7 @@
   },
   "stormer": {
    "id": "stormer",
-   "name": "Stormer, Thunder Stallion",
+   "name": "Voltallion, Thunder Stallion",
    "size": "L",
    "ac": 19,
    "hp": 338,
@@ -2108,7 +2108,7 @@
   },
   "wolfgang": {
    "id": "wolfgang",
-   "name": "Wolfgang, Blizzard Wolf",
+   "name": "Frossgarm, Blizzard Wolf",
    "size": "H",
    "ac": 19,
    "hp": 319,

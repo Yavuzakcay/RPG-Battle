@@ -1,6 +1,6 @@
 /**
  * KATALOG-1 F Aşama 2: Mühür Ruhu verisi (`data/bosslar-muhur.json`, `scripts/katalog-f-bosslar.mjs`). 30 kayıt, SRD
- * listesine karışmaz (330 kalır), getMonster bulur, faz2 şeması geçerli, efsanevi eylem ve sanat bağlı, Cimbombom zirvede,
+ * listesine karışmaz (330 kalır), getMonster bulur, faz2 şeması geçerli, efsanevi eylem ve sanat bağlı, Galathar zirvede,
  * savaşçı kurulur (tür, bağışıklık, zayıflık, faz bloğu, efsanevi direnç).
  */
 import { describe, expect, it } from 'vitest';
@@ -50,7 +50,7 @@ describe('KATALOG-1 F: Mühür Ruhu verisi', () => {
       expect(b.traits).toContain('Legendary Resistance (4/Day)');
     }
   });
-  it('Cimbombom zirvede: CR, HP, saldırı sayısı', () => {
+  it('Galathar zirvede: CR, HP, saldırı sayısı', () => {
     // DENGE-DEVAM 4: CR ayar düğmesi (`data/boss-cr-ayar.json`) kaydırılan bossun CR'sini ve eğri değerlerini değiştirir; zirve kuralı
     // tasarım CR'sine (kayıt CR − kaydırma) bakar, HP ayarlı CR'nin eğrisinden geldiği için karşılaştırılmaz.
     const base = (b: Monster) => crNumber(b.cr) - ((crAyar.kaydir as Record<string, number>)[b.id] ?? 0);
