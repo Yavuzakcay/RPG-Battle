@@ -35,7 +35,8 @@ const featHex = (f: UsableFeature | undefined): 'hex' | 'after' | null => (!f ? 
 import { needSensed } from './battle/imza54';
 import { changeFloorProblem, floorLinkOf } from './battle/floors';
 import { metamagicProblem, TRANSMUTE_TYPES } from './battle/sorcerer';
-import { buyumeyeYerYok, overchannelProblem, palmEnding, quiveringOf } from './battle/apex';
+import { buyumeyeYerYok, formEndable, overchannelProblem, palmEnding, quiveringOf } from './battle/apex';
+import { boyutEngeli } from './battle/paket';
 import { mountProblem } from './battle/mounted';
 import { dismountOptions } from './ui/dismountOptions';
 import { swallowedOnTop, swallowedStack } from './ui/swallowUi';
@@ -147,7 +148,7 @@ import { isAirborne } from './battle/flight';
 import { LookFrame } from './ui/LookFrame';
 /** Kuyruk AS1c: alt soyu olan oyuncu karakterinin rozetine alt soy görünümü (oran, hale, filtre, kanat); diğerleri aynen. */
 const framedBadge = (c: Combatant, size: number, node: ReactNode): ReactNode => (c.avatar.look ? <LookFrame sheet={c.avatar.look} size={size} flying={isAirborne(c)}>{node}</LookFrame> : node);
-import { bossFigure, drawOrder, tokenScaleAt } from './ui/tokenSize';
+import { ayakY, bossFigure, drawOrder, tokenScaleAt, uzunOf, uzunSigdir, uzunTepe } from './ui/tokenSize';
 import { ucurumDibi } from './ui/ucurumDibi';
 import { actionHint, actionTip } from './ui/actionHints';
 import { contextStarters } from './ui/contextActions';
@@ -1059,7 +1060,15 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
   const sheetOpen = portrait && !bitti && sheetOpenFor({ idle: mode === 'idle', menuOpen, decision: sheetDecision, manual: sheetManual?.key === sheetKey ? sheetManual.open : null });
   const sheetH = sheetOpenHeight(stage.vh);
   // Görev H1: kamera (yalnızca geniş haritada; kayda girmez). Görev D: dikeyde her haritada, ölçek çekmeceden bağımsız.
-  const cam = useMapCamera(state, box, portrait ? portraitScaleScreen(box.h, sheetOpen, sheetH, RATIO) : undefined);
+  // Görev ODA-8d: sis yalnız çevrimiçi odada (oyuncu cihazı ya da çevrimiçi host). Oyuncuda ve Game Master'ın "Oyuncu
+  // gözüyle" önizlemesinde gövdesi bütünüyle sisteki parti dışı yaratık (düşman, sivil) çizilmez; kendi tarafın her zaman.
+  const sisAcik = !!props.watch || (odaHost && !!odaId);
+  const sisGizler = !!sisli && sisli.size > 0 && (!!props.watch || !!sisArac?.onizle);
+  const sisteGizli = (c: Combatant): boolean =>
+    sisGizler && !!c.pos && !(c.side === 'party' && !c.civilian) && bodyOf(state, c).every((h) => sisli!.has(hexKey(h)));
+  // BOYUT-GERCEK-2: uzayan kılığın (Korku Kılığı) başı haritanın üst kenarından taşıyorsa kamera o kadar yukarı çıkabilir.
+  const tepeler = Object.fromEntries(Object.values(state.combatants).flatMap((c) => { const u = c.pos && !sisteGizli(c) ? uzunOf(c) : null; return u ? [[c.id, uzunTepe(tokenCenter(state, c).y, TOKEN_R * tokenScaleAt(c, state), u)]] : []; }));
+  const cam = useMapCamera(state, box, portrait ? portraitScaleScreen(box.h, sheetOpen, sheetH, RATIO) : undefined, tepeler);
   const visibleSet = useMemo(() => new Set(cam.visibleHexes.map(hexKey)), [cam.visibleHexes]);
   // Savaş sonu (Görev U): bu ekranda savaş bitince bir kez görsel efekt ve ezgi (kayıttan yüklenen bitmiş savaşta değil).
   const [endFx, setEndFx] = useState<'victory' | 'defeat' | null>(null);
@@ -1129,12 +1138,6 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
   const [fxNow, setFxNow] = useState(0);
   // Görev E1: oynayan tek seferlik efektler (hedef jetonların durum döngüsü durur; ekran bütçesi paylaşılır).
   const [fxShotInfo, setFxShotInfo] = useState<{ targets: Set<string>; count: number; loopBudget: number }>(() => ({ targets: new Set(), count: 0, loopBudget: MAX_ANIMATED }));
-  // Görev ODA-8d: sis yalnız çevrimiçi odada (oyuncu cihazı ya da çevrimiçi host). Oyuncuda ve Game Master'ın "Oyuncu
-  // gözüyle" önizlemesinde gövdesi bütünüyle sisteki parti dışı yaratık (düşman, sivil) çizilmez; kendi tarafın her zaman.
-  const sisAcik = !!props.watch || (odaHost && !!odaId);
-  const sisGizler = !!sisli && sisli.size > 0 && (!!props.watch || !!sisArac?.onizle);
-  const sisteGizli = (c: Combatant): boolean =>
-    sisGizler && !!c.pos && !(c.side === 'party' && !c.civilian) && bodyOf(state, c).every((h) => sisli!.has(hexKey(h)));
   const fxGeo = useMemo(() => ({ hexCenter, tokenCenter: (c: Combatant) => tokenCenter(state, c), hexW: HEX_W, hexH: HEX_H }), [state]);
   useEffect(() => {
     if (!rotating) return;
@@ -1780,7 +1783,9 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
       .filter((c) => !sisteGizli(c))
       .map((c) => ({ c, view: iz ? jetonGorunumu(c, iz) : tokenView(state, c, showHidden) }))
       .filter((x) => x.view !== 'invisible')
-      .map((x) => ({ ...x, id: x.c.id, pos: x.c.pos as Offset, y: hexCenter(x.c.pos as Offset).y, scale: readableScale(tokenScaleAt(x.c, state), readable) }));
+      .map((x) => ({ ...x, id: x.c.id, pos: x.c.pos as Offset, y: hexCenter(x.c.pos as Offset).y, scale: readableScale(tokenScaleAt(x.c, state), readable) }))
+      // BOYUT-GERCEK-2: uzayan jetonun arkasında kalan küçükler onun üstünde çizilir.
+      .map((x) => { const u = uzunOf(x.c); return u ? { ...x, sira: x.scale * u.boy } : x; });
     // Aşağıdaki jeton üstte; büyük jeton komşusundaki küçüğü örtmez (drawOrder).
     // Kuyruk K71c: aynı yerde havadaki jeton yerdekinin üstünde çizilir (kararlı sıralama: yer sırası aynı).
     // Görev MB6b: binici bineğinden sonra (üstte) çizilir.
@@ -2334,8 +2339,8 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
       : { key: f.key, label: N.featureName[f.key] ?? f.name,
         reason: featHex(f) === 'hex' ? (f.resource && resourceLeft(actor, f.resource) <= 0 ? Y.poolEmpty : undefined)
           : featureProblem(state, actor, { feature: f.key }) ?? why({ type: 'use_feature', actorId, feature: f.key }) ?? undefined,
-        // Görev BOYUT-GERCEK: Large Form'a yer yoksa öğe gizlenmez, nedeni yazar.
-        ...(!actor.economy.bonus && buyumeyeYerYok(state, actor, f) ? { goster: true } : {}),
+        // Görev BOYUT-GERCEK: Large Form'a (190+ paketin yalnız büyüten gücüne) yer yoksa öğe gizlenmez, nedeni yazar.
+        ...(!actor.economy.bonus && (buyumeyeYerYok(state, actor, f) || boyutEngeli(state, actor, f)) ? { goster: true } : {}),
         act: () => (f.effect.kind === 'sanctuary' || featHex(f) === 'hex'
           // Kuyruk 19 (11–20): Nature's Sanctuary küpünün merkezi (varken taşıma) altıgenle seçilir.
           ? (reset(), setPickHexCmd({ make: (h) => ({ type: 'use_feature', actorId, feature: f.key, to: h }) }), setMode('pickHex'), setMenuOpen(false))
@@ -2346,6 +2351,9 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
     ...(actor.features ?? []).filter((f) => f.effect.kind === 'quiveringPalm' && palmEnding(state, 'end') && quiveringOf(state, actor).length > 0 && !!actor.economy.meleeHit)
       .map((f) => ({ key: `${f.key}-end`, label: N.quiveringEnd, reason: why({ type: 'use_feature', actorId, feature: f.key, choice: 'end' }) ?? undefined,
         act: () => run({ type: 'use_feature', actorId, feature: f.key, choice: 'end' }) })),
+    // Görev BOYUT-GERCEK-2 (190+): Large Form eylemsiz bitirilir.
+    ...(actor.features ?? []).filter((f) => formEndable(state, actor, f)).map((f) => ({ key: `${f.key}-end`, label: N.formEnd(N.featureName[f.key] ?? f.name), reason: why({ type: 'use_feature', actorId, feature: f.key, choice: 'end' }) ?? undefined,
+      act: () => run({ type: 'use_feature', actorId, feature: f.key, choice: 'end' }) })),
     // Kuyruk 19: Find Steed atının bonus eylemleri.
     ...steedActions(state, actor).map((k) => ({ key: `steed-${k}`, label: N.steed[k] ?? k, reason: actor.economy.bonus ? Y.steerBonus : undefined,
       act: () => { reset(); if (k === 'fey-step') { setPickHexCmd({ make: (h) => ({ type: 'steed_action', actorId, kind: k, to: h }) }); setMode('pickHex'); }
@@ -2565,7 +2573,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
               mask={wMask ? { image: wMask, size: cam.big ? { w: cam.world.w * cam.k, h: cam.world.h * cam.k } : null } : null} />
           </Suspense>
         )}
-        <svg viewBox={`0 0 ${cam.world.w} ${cam.world.h}`} width={cam.big ? cam.world.w * cam.k : box.w} height={cam.big ? cam.world.h * cam.k : box.h} className={`layer${tabHidden || !spriteAnim ? ' sprites-paused' : ''}`} role="img" aria-label={B.mapLabel}>
+        <svg viewBox={`0 0 ${cam.world.w} ${cam.world.h}`} width={cam.big ? cam.world.w * cam.k : box.w} height={cam.big ? cam.world.h * cam.k : box.h} overflow={cam.world.ust ? 'visible' : undefined} className={`layer${tabHidden || !spriteAnim ? ' sprites-paused' : ''}`} role="img" aria-label={B.mapLabel}>
           <defs>
             {/* Görev V2: ışık hüzmesi gradyanları (alttan yukarı solar; blur yok). */}
             {Object.entries(BEAM_COLORS).map(([kind, [color, alpha]]) => (
@@ -2896,7 +2904,9 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                 // Figür altıgen merkezinde ortalı, ölçekle her yöne eşit büyür; Zzz rozeti figürün tepesine yakın.
                 // TUTSAK-UYKU: yatan (alçak) uyku figüründe rozetler figürün sırtına iner (en az bir jeton yarıçapı yukarıda).
                 const uykuFig = c.asleep ? bossFigure(c.avatar.asleepSrc) : null;
-                const top = p.y - r * (uykuFig ? Math.min(scale, Math.max(1, scale * (1 - 2 * uykuFig.ust))) : scale);
+                // BOYUT-GERCEK-2: uzayan kılık ayak çizgisinden uzar, başı görünen alanın (kamera payı) üstüne taşmaz; rozetler başın yanında.
+                const uz0 = uzunOf(c), payUst = -(cam.world.ust ?? 0), uzama = uz0 && uzunSigdir(p.y, r * scale, uz0, payUst + 4);
+                const top = uzama ? uzunTepe(p.y, r * scale, uzama) : p.y - r * (uykuFig ? Math.min(scale, Math.max(1, scale * (1 - 2 * uykuFig.ust))) : scale);
                 return (
                   <g key={c.id} className={dipFt === null ? cls : `${cls} dipte`}>
                     {/* GARGANTUAN-UCUS: gölge yerde ayrı katmanda (bütün jetonların altında); ip gölgeden jetonun ayağına. */}
@@ -2907,7 +2917,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                       {/* SUZULME-GORUNUM: yalnız figür sallanır; can çubuğu ve rozetler onu izler ama sallanmaz. */}
                       <g className={sal ? 'salinir' : undefined} style={sal} onAnimationStart={sal ? salinimHizala : undefined}>
                       <JetonFigur c={c} boy={(x) => readableScale(tokenScaleAt(x, state), readable)} avatar={c.avatar} cx={p.x} cy={p.y} r={r} asleep={c.asleep === true}
-                        flip={!c.civilian && facesLeft(c)} scale={scale} flying={isAirborne(c)} figure={bossFigure(c.avatar.src)} asleepFigure={uykuFig} />
+                        flip={!c.civilian && facesLeft(c)} scale={scale} flying={isAirborne(c)} figure={bossFigure(c.avatar.src)} asleepFigure={uykuFig} uzama={uzama} />
                       {/* Takım halkası yalnızca resimsiz (baş harfli) jetonda: resimli jetonda `.fig ~ .ring` gizler (Görev V2). */}
                       <circle cx={p.x} cy={p.y} r={r} className="ring" />
                       </g>
@@ -2992,7 +3002,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                       if (mb) for (const x of all) if (x.key === 'mounted' || x.key === 'ridden') x.title = `${x.title} · ${B.mb6b.badge[mb]}`;
                       const { shown, more } = limitBadges(all);
                       return (
-                        <g className="status-icons" transform={`translate(${badgeX(c, p.x, r, scale, readable.badge)},${Math.max(30, Math.min(top + r * 0.4, p.y - r * 0.7))})${readable.badge > 1 ? ` scale(${readable.badge.toFixed(2)})` : ''}`} aria-hidden="true">
+                        <g className="status-icons" transform={`translate(${badgeX(c, p.x, r, scale, readable.badge)},${Math.max(30 + payUst, Math.min(top + r * 0.4, p.y - r * 0.7))})${readable.badge > 1 ? ` scale(${readable.badge.toFixed(2)})` : ''}`} aria-hidden="true">
                           {shown.map((s, i) => (s.img
                             // Görev E1: ikon görseli (bitkinlikte kum saati + seviye).
                             ? <g key={s.key}><title>{s.title}</title><image href={`${BASE}${s.img}`} x={-i * 20 - 11} y={-17} width={22} height={22} className="status-img" />

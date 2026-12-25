@@ -47,7 +47,7 @@ import type { BattleEvent, BattleState, MapState, Combatant, CommandContext } fr
 import { climbs, flySpeed, hovers, isAirborne, spellJumpFt } from './flight';
 import { riderStackFt, seatedRider } from './riderCore';
 import { binekMb3On, binekMb4On } from './binekSurum';
-import { altitudeCapFt, altitudeOf, atCeiling, bodyHeightFt, ceilingFt, climbingAloft, wallHex } from './altitude';
+import { altitudeCapFt, altitudeOf, atCeiling, govdeBoyFt, ceilingFt, climbingAloft, wallHex } from './altitude';
 import { k9On, dikeyOn, hasHexCeilings } from './vertical';
 import { floorsAt, hasStandData, katlarOf, slabsAt, standHeights, standingOn, surTop } from './stand';
 import { k73cOn } from './k73cSurum';
@@ -201,7 +201,7 @@ export function bodyFitProblem(state: BattleState, c: Pick<Combatant, 'id' | 'na
   // döşemede duruyorken ayak izinin bir altıgeninde o döşeme yoksa (yarısı boşlukta).
   if (k73cOn(state) && katlarOf(state).length) {
     const alt = c.altitudeFt ?? 0;
-    const top = alt + bodyHeightFt(c);
+    const top = alt + govdeBoyFt(c);
     const onFloor = alt > 0 && floorsAt(state, at).includes(alt);
     for (const h of bodyAt(state, c, at)) {
       if (slabsAt(state, h).some((f) => f > alt && f < top)) return `${c.name}: gövde ${hexLabel(at)} çapasında kat döşemesini aşıyor (${hexLabel(h)}).`;
@@ -335,7 +335,7 @@ export function stackFitProblem(state: BattleState, mount: Combatant, at: Offset
   if (!mount.rider || !binekMb3On(state)) return null;
   const extra = riderStackFt(state, mount);
   if (!extra) return null;
-  const top = alt + bodyHeightFt(mount) + extra;
+  const top = alt + govdeBoyFt(mount) + extra;
   // Kuyruk MB4 (72+, çok altıgen): yığın gövdenin bütün altıgenlerinde sığmalı (MB3: yalnız çapa).
   for (const h of binekMb4On(state) && isMultiHex53(state, mount) ? bodyAt(state, mount, at) : [at]) {
     const ceil = ceilingFt(state, h);
@@ -501,7 +501,7 @@ function hexCostFn(state: BattleState, actor: Combatant, dyn?: AltRef): (h: Offs
   const roofs = v56 && hasHexCeilings(state);
   const overFt = flyOver && altFt > 0 ? altFt : -1;
   const roofCheck = roofs && altFt > 0;
-  const boy = bodyHeightFt(actor);
+  const boy = govdeBoyFt(actor);
   // Kuyruk K71b (sürüm 57+, K68 karar 9 geri): duvardaki tırmanıcı irtifası engelin tepesine yetiyorsa engelin üstünden öte
   // yana geçer (tepede duramaz: `executeMove`); tırmanma hızı olmayan (Çeviklik tırmanıcısı) yalnız tırmanılabilir yüzeyde
   // (`climbing.ts` `surfaceAt`) ve tepesi irtifasına yeten yüzeye bitişik altıgende yürür, her adım yüzeyin çarpanı kadar.

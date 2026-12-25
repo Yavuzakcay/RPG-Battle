@@ -17,10 +17,10 @@
 import type { Rng } from '../rules/dice';
 import { distance, hexKey, neighbors, sameHex, type Offset } from '../rules/hex';
 import { HEX_FEET_DEFAULT, hexFeetOf, type HexScaleSrc } from '../rules/hexScale';
-import { altitudeCapFt, altitudeOf, bodyHeightFt, climbingAloft } from './altitude';
+import { altitudeCapFt, altitudeOf, climbingAloft, govdeBoyFt } from './altitude';
 import { katlarOf, slabBetween, slabsAt, standHeights } from './stand';
 import { bodyAt, covers } from './body';
-import { bandOf, bandsOverlap, cellsOn, levelOf, levelToFt } from './cells';
+import { bandOf, bandsOverlap, cellsOn, dolulukBandi, levelOf, levelToFt } from './cells';
 import { fail, finish, isTargetable, type CommandResult } from './common';
 import { obstacleTopFt } from './cover';
 import { afterStepEvents } from './turnHooks';
@@ -74,7 +74,7 @@ function searchCtx(state: BattleState, actor: Combatant) {
   // Kuyruk K72 (sürüm 60+): kat döşemesi düzey geçişini keser (merdiven ve delik dışında); gövde döşemenin içinde olamaz.
   const kat = katlarOf(state).length > 0;
   // Kuyruk MB3 (69+, B11): binicisi üstündeki binekte yığın boyu.
-  const boy = bodyHeightFt(actor) + (actor.rider && binekMb3On(state) ? riderStackFt(state, actor) : 0);
+  const boy = govdeBoyFt(actor) + (actor.rider && binekMb3On(state) ? riderStackFt(state, actor) : 0);
   const slabOk = (fromHex: Offset, fl: number, h: Offset, l: number): boolean => {
     if (!kat) return true;
     const a = levelToFt(fl), b = levelToFt(l);
@@ -87,7 +87,7 @@ function searchCtx(state: BattleState, actor: Combatant) {
   const swarm95 = swarm95On(state);
   const blockedBy = (h: Offset, l: number, foesOnly: boolean) => {
     const band = bandOf(actor, levelToFt(l));
-    return others.find((c) => (!foesOnly || c.side !== actor.side) && covers(state, c, h) && bandsOverlap(bandOf(c), band) && !(swarm95 && (isSwarm(actor) || isSwarm(c))));
+    return others.find((c) => (!foesOnly || c.side !== actor.side) && covers(state, c, h) && bandsOverlap(dolulukBandi(c), band) && !(swarm95 && (isSwarm(actor) || isSwarm(c))));
   };
   return { fnAt, capAt, blockedBy, slabOk };
 }
