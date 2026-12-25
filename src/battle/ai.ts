@@ -183,6 +183,7 @@ import { nefesSec } from './ai/nefesSec';
 import { sarjBekler } from './nefesKip';
 import { sheetFoe } from './create';
 import { izliGizli, karanlikAdimi } from './ai/karanlik194';
+import { erteleCikis, lanetAdimi, sisAdimi } from './ai/kucukMotor202';
 import { aramaAdimi, bulduYaklas, gizlenAdimi, menzilOf, siperYeri, uzakci, type GizliAraclari } from './ai/gizli191';
 import { yz121On } from './yz121Surum';
 import { kenarMi, yeniOzel } from './yeniImzaCore';
@@ -2520,7 +2521,10 @@ function kararVer(state: BattleState): Command {
   const dropped = ownDroppedNear(state, actor);
   if (dropped) { const pick: Command = { type: 'pick_up', actorId, objectId: dropped }; if (tryCmd(state, actor, pick).ok) return pick; }
   // Görev MALEK-CAGIRMA (185+): Çekirdek Kulu gibi sade birim (`summon.basit`) kısa yoldan karar verir (telefonda karar süresi).
-  const cmd0 = withMetamagic(state, actor, basitAdim(state, actor, end) ?? decide(state, actor, end), end);
+  const karar0 = withMetamagic(state, actor, basitAdim(state, actor, end) ?? decide(state, actor, end), end);
+  // Görev KUCUK-MOTOR 3 (202+): savaş boyu görünmezlik (Düşün Sisi), saldırı ya da tur sonu yerine.
+  const cmd0 = ['attack', 'end_turn'].includes(karar0.type) ? sisAdimi(state, actor, karar0.type === 'end_turn' || (actor.sneakAttackDice > 0 && sneakBonus(state, actor, karar0) === 0),
+    () => foesOf(state, actor), (c) => threatOf(state, c), (c) => tryCmd(state, actor, c).ok) ?? karar0 : karar0;
   // Kuyruk K73a (sürüm 62+): turu bitirmeden önce uçuşu bu tur bitenin (süre, zorunlu iniş) ya da konsantrasyonlu uçuşta canı
   // azalanın inişi (düşme riski yok).
   const cmd1 = cmd0.type === 'end_turn' && k73aOn(state) ? landCommand(state, actor) ?? cmd0 : cmd0;
@@ -2531,13 +2535,23 @@ function kararVer(state: BattleState): Command {
   // Görev ZIHIN-ATLAMA-2 (116): kendi saldırısından sonra (turu bitirecekken) zihin zincirini başlatır.
   const cmd4 = cmd3.type === 'end_turn' ? mindJumpCommand(state, actor) ?? cmd3 : cmd3;
   // Görev MALEK-CAGIRMA (185+): lav, uçurum ya da asit üstüne itilmiş süzülen boss turu bitirmeden çıkar.
-  const cmd = cmd4.type === 'end_turn' ? suzulmeCikis(state, actor) ?? cmd4 : cmd4;
+  const cmd5 = cmd4.type === 'end_turn' ? suzulmeCikis(state, actor) ?? cmd4 : cmd4;
+  // Görev KUCUK-MOTOR 3 (202+): ertelediği vuruş bu turun sonunda gelecekse o altıgenden güvenle çıkar (Kader Saptırma).
+  const cmd = cmd5.type === 'end_turn' ? erteleKacis(state, actor) ?? cmd5 : cmd5;
   // Ejderhayı uyandırmaması gereken düşman: komut yine de uyandırıyorsa (gürültülü saldırı gibi) yapmaz.
   if (cmd.type !== 'end_turn' && mustNotWake(state, actor)) {
     const r = tryCmd(state, actor, cmd);
     if (r.ok && wakesDragon(r.events)) return (actor.side === 'party' ? sessizHamle(state, actor, cmd, end) : null) ?? end;
   }
   return cmd;
+}
+
+/** Görev KUCUK-MOTOR 3 (202+): `erteleCikis` için aday yerler, güvenlik ölçüsü ve deneme. */
+function erteleKacis(state: BattleState, actor: Combatant): Command | null {
+  const komsu = (h: Offset) => foesOf(state, actor).filter((f) => f.pos && adjacentFt(gapFromAt(state, actor, h, f), state)).length;
+  return erteleCikis(state, actor, () => reachable(state, actor).filter((s) => s.kind === 'move' && s.toFt === undefined),
+    (h) => risk(state, actor, h) <= risk(state, actor, actor.pos as Offset) && komsu(h) <= komsu(actor.pos as Offset),
+    (c) => { const r = tryCmd(kenarsiz(state, actor.id), actor, c); return r.ok ? r.events : null; });
 }
 
 /**
@@ -2772,6 +2786,9 @@ function decide(state: BattleState, actor: Combatant, end: Command, yalnizBuyu =
   // Kuyruk K50: imza alt sınıf eylemleri (basit kural). Y1: bonus/serbest imza özellikleri ve G3 havuzu puanlanır.
   const sig = state.yz?.eski ? imzaAi(state, actor) : bonusEvaluated(state, actor);
   if (sig) return sig;
+  // Görev KUCUK-MOTOR 3 (202+): Lanetle (Kargış Bağı) saldırıdan önce.
+  const lanet = lanetAdimi(state, actor, () => byPriority(actor, foesOf(state, actor), state), (c) => tryCmd(state, actor, c).ok);
+  if (lanet) return lanet;
   // Kuyruk K48 (Moral tam modu, basit kural): eylemi duruyorsa menzildeki çökmüş dostu toparla.
   if (!actor.economy.action && actor.moralMax !== undefined) {
     for (const c of Object.values(state.combatants)) {

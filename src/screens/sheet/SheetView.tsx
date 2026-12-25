@@ -116,6 +116,7 @@ export function SheetView(props: { c: SavedCharacter; model?: SheetModel }) {
         )}
         <h2>{S.gear}</h2>
         <p>{[m.gear.armor, m.gear.shield ? 'Shield' : '', ...m.gear.weapons, ...m.gear.items].filter(Boolean).join(', ') || '—'}</p>
+        <p className="sheet-sub">{t().dex.fact.armorTraining}: {m.gear.training.map((x) => t().dex.armorType[x]).join(', ') || t().dex.none}</p>
         <p className="sheet-sub">{S.carry(Math.round(m.gear.weight * 10) / 10, Math.round(m.gear.capacity))}</p>
         {m.story.length > 0 && (
           <>

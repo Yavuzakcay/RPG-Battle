@@ -542,6 +542,8 @@ export interface ActiveEffect {
   hitType?: string;
   /** KUCUK-MOTOR 2 (199+): bu tur silahsız ve Monk silahı vuruşlarının hasar türü (paket `elementSec`; `features.ts`). */
   pkElement?: string;
+  /** KUCUK-MOTOR 3 (202+): ertelenen vuruş (paket `tepki.ertele`): sahibin sonraki tur sonunda bu altıgende durana gelir (`paket/p202.ts`). */
+  ertelenen?: { damage: number; damageType: string; at?: Offset; band?: { lo: number; hi: number } };
   /** Görev BARD: Bardic Inspiration zarı (başarısız D20 Testinde atılır, atılınca etki biter). */
   inspire?: string;
   /** Kuyruk P11 (paket `ilham.iade`): zar başarıyı getirmezse kalır (`target`) ya da Bard'a döner (`source`). */
@@ -1989,8 +1991,8 @@ export interface AttackOption {
   meleeWeapon?: boolean;
   /** Ortam kurallarında anahtar kelime aramak için küçük harfli tarif. */
   tag: string;
-  /** Saldırı zarındaki yetenek (Rage hasarı ve Reckless Attack: STR). */
-  ability?: 'str' | 'dex';
+  /** Saldırı zarındaki yetenek (Rage hasarı ve Reckless Attack: STR; `cha`: Kargış Bağı). */
+  ability?: 'str' | 'dex' | 'cha';
   /** Finesse silah (Sneak Attack için). */
   finesse?: boolean;
   /** Silahın kimliği (data/weapons.json). */
