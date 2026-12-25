@@ -191,7 +191,7 @@
           },
           "description": {
             "tr": "Büyülere karşı kurtarma zarlarına kalıcı Avantaj ve büyü hasarlarına Direnç alırsın.",
-            "en": "Büyülere karşı kurtarma zarlarına kalıcı Avantaj ve büyü hasarlarına Direnç alırsın."
+            "en": "You permanently gain advantage on saving throws against spells and resistance to spell damage."
           },
           "status": "calisir",
           "ilkeller": [
@@ -200,7 +200,20 @@
               "tetik": "pasif",
               "avantaj": [
                 "kurtulma"
-              ]
+              ],
+              "s197": {
+                "kapali": true
+              }
+            },
+            {
+              "tur": "koruma",
+              "buyulereAvantaj": true,
+              "surumMin": 197
+            },
+            {
+              "tur": "direnc",
+              "hasarKaynagi": "buyu",
+              "surumMin": 197
             }
           ]
         }
@@ -543,11 +556,19 @@
             "en": "Bewitching Gaze"
           },
           "description": {
-            "tr": "5 ft içindeki hedefe bakar, Wis save atamazsa hızı 0 olur ve Eylemsiz kalır.",
-            "en": "5 ft içindeki hedefe bakar, Wis save atamazsa hızı 0 olur ve Eylemsiz kalır."
+            "tr": "Eylemle 5 ft içindeki bir düşmana bakarsın (uzun dinlenmede yeterlilik bonusu kadar). WIS kurtarması atamazsa kendi sonraki turunun sonuna dek hızı 0 olur ve Eylemsiz (Incapacitated) kalır.",
+            "en": "As an Action you gaze at an enemy within 5 ft (a number of times equal to your Proficiency Bonus per Long Rest). On a failed Wis save its speed is 0 and it is Incapacitated until the end of its next turn."
           },
           "status": "calisir",
           "ilkeller": [
+            {
+              "tur": "kaynak",
+              "id": "nazar",
+              "ad": "Büyüleyici Nazar",
+              "sayi": "$pb",
+              "yenilenme": "uzun",
+              "surumMin": 197
+            },
             {
               "tur": "durumUygula",
               "tetik": "eylem",
@@ -557,7 +578,30 @@
                 "yetenek": "wis",
                 "dc": "buyu"
               },
-              "sure": 1
+              "sure": 1,
+              "s197": {
+                "kapali": true
+              }
+            },
+            {
+              "tur": "hasar",
+              "tetik": "eylem",
+              "hedef": "dusman",
+              "menzilFt": 5,
+              "zar": "0",
+              "hasarTuru": "psychic",
+              "save": {
+                "yetenek": "wis",
+                "dc": "buyu"
+              },
+              "basarisizDurum": "Incapacitated",
+              "basarisizHizCarpan": 0,
+              "basarisizSure": "hedefTurSonu",
+              "kaynak": {
+                "id": "nazar",
+                "maliyet": 1
+              },
+              "surumMin": 197
             }
           ]
         },
@@ -824,7 +868,7 @@
           },
           "description": {
             "tr": "Moda geçince AC'ye ve Konsantrasyona Int ekler, yürüme hızı +10 ft artar.",
-            "en": "Moda geçince AC'ye ve Konsantrasyona Int ekler, yürüme hızı +10 ft artar."
+            "en": "When you enter the mode, you add Int to your AC and concentration saves, and your walking speed increases by 10 ft."
           },
           "status": "calisir",
           "ilkeller": [
@@ -835,6 +879,69 @@
               "sure": 10,
               "acBonusu": "$int",
               "hizFt": 10
+            },
+            {
+              "tur": "koruma",
+              "konsantrasyonBonusu": 1,
+              "kosul": [
+                "bicim:sarki",
+                "kendiMod:int:1"
+              ],
+              "surumMin": 197
+            },
+            {
+              "tur": "koruma",
+              "konsantrasyonBonusu": 2,
+              "kosul": [
+                "bicim:sarki",
+                "kendiMod:int:2"
+              ],
+              "surumMin": 197
+            },
+            {
+              "tur": "koruma",
+              "konsantrasyonBonusu": 3,
+              "kosul": [
+                "bicim:sarki",
+                "kendiMod:int:3"
+              ],
+              "surumMin": 197
+            },
+            {
+              "tur": "koruma",
+              "konsantrasyonBonusu": 4,
+              "kosul": [
+                "bicim:sarki",
+                "kendiMod:int:4"
+              ],
+              "surumMin": 197
+            },
+            {
+              "tur": "koruma",
+              "konsantrasyonBonusu": 5,
+              "kosul": [
+                "bicim:sarki",
+                "kendiMod:int:5"
+              ],
+              "surumMin": 197
+            },
+            {
+              "tur": "koruma",
+              "konsantrasyonBonusu": 6,
+              "kosul": [
+                "bicim:sarki",
+                "kendiMod:int:6"
+              ],
+              "surumMin": 197
+            },
+            {
+              "tur": "koruma",
+              "konsantrasyonBonusu": 7,
+              "kosul": [
+                "bicim:sarki",
+                "kendiMod:int:7"
+              ],
+              "surumMin": 197
             }
           ]
         },
@@ -1039,7 +1146,7 @@
           },
           "description": {
             "tr": "İnisiyatife Int ekler; vurulunca Tepkiyle AC'ye +2 veya Save'e +4 ekler.",
-            "en": "İnisiyatife Int ekler; vurulunca Tepkiyle AC'ye +2 veya Save'e +4 ekler."
+            "en": "You add Int to initiative; when hit, you use your reaction to add +2 to AC, or +4 to a saving throw."
           },
           "status": "calisir",
           "ilkeller": [
@@ -1053,6 +1160,19 @@
               "olay": "banaIsabet",
               "etki": "acBonusu",
               "miktar": "2"
+            },
+            {
+              "tur": "zarYenile",
+              "kim": [
+                "kendi"
+              ],
+              "testler": [
+                "kurtulma"
+              ],
+              "mod": "arti",
+              "miktar": 4,
+              "tepkiyle": true,
+              "surumMin": 197
             }
           ]
         },
@@ -1224,7 +1344,7 @@
           },
           "description": {
             "tr": "İnisiyatife Int ekler; 30 ft içindeki herhangi bir saldırı/save zarını yeniden attırırsın.",
-            "en": "İnisiyatife Int ekler; 30 ft içindeki herhangi bir saldırı/save zarını yeniden attırırsın."
+            "en": "You add Int to initiative; you force any attack or saving throw roll within 30 ft to be rerolled."
           },
           "status": "calisir",
           "ilkeller": [
@@ -1240,6 +1360,21 @@
               "sonuc": "basarisiz",
               "kim": "dusman",
               "menzilFt": 30
+            },
+            {
+              "tur": "zarYenile",
+              "kim": [
+                "kendi",
+                "dost"
+              ],
+              "testler": [
+                "saldiri",
+                "kurtulma"
+              ],
+              "mod": "yenidenAt",
+              "tepkiyle": true,
+              "menzilFt": 30,
+              "surumMin": 197
             }
           ]
         },
@@ -1251,11 +1386,19 @@
             "en": "Sudden Freeze"
           },
           "description": {
-            "tr": "60 ft içindeki yaratığı Con save atamazsa sonraki turuna kadar zaman küresinde dondurursun.",
-            "en": "60 ft içindeki yaratığı Con save atamazsa sonraki turuna kadar zaman küresinde dondurursun."
+            "tr": "Eylemle 60 ft içindeki bir düşmanı zaman küresinde dondurursun (uzun dinlenmede yeterlilik bonusu kadar). CON kurtarması atamazsa kendi sonraki turunun sonuna dek hızı 0 olur ve Eylemsiz (Incapacitated) kalır.",
+            "en": "As an Action you freeze an enemy within 60 ft in a sphere of time (a number of times equal to your Proficiency Bonus per Long Rest). On a failed Con save its speed is 0 and it is Incapacitated until the end of its next turn."
           },
           "status": "calisir",
           "ilkeller": [
+            {
+              "tur": "kaynak",
+              "id": "donus",
+              "ad": "Ani Donuş",
+              "sayi": "$pb",
+              "yenilenme": "uzun",
+              "surumMin": 197
+            },
             {
               "tur": "durumUygula",
               "tetik": "eylem",
@@ -1266,7 +1409,30 @@
                 "yetenek": "con",
                 "dc": "buyu"
               },
-              "sure": 1
+              "sure": 1,
+              "s197": {
+                "kapali": true
+              }
+            },
+            {
+              "tur": "hasar",
+              "tetik": "eylem",
+              "hedef": "dusman",
+              "menzilFt": 60,
+              "zar": "0",
+              "hasarTuru": "force",
+              "save": {
+                "yetenek": "con",
+                "dc": "buyu"
+              },
+              "basarisizDurum": "Incapacitated",
+              "basarisizHizCarpan": 0,
+              "basarisizSure": "hedefTurSonu",
+              "kaynak": {
+                "id": "donus",
+                "maliyet": 1
+              },
+              "surumMin": 197
             }
           ]
         },
@@ -1336,7 +1502,7 @@
           },
           "description": {
             "tr": "Alan etkili ateş büyülerinin menzili +30 ft artar; ateşle düşman yere serince sonraki tur hızın +10 ft artar.",
-            "en": "Alan etkili ateş büyülerinin menzili +30 ft artar; ateşle düşman yere serince sonraki tur hızın +10 ft artar."
+            "en": "The range of your area fire spells increases by 30 ft; when you drop an enemy with fire, your speed increases by 10 ft on your next turn."
           },
           "status": "calisir",
           "ilkeller": [
@@ -1346,6 +1512,28 @@
                 "fire"
               ],
               "menzilEkiFt": 30
+            },
+            {
+              "tur": "bicim",
+              "id": "kul",
+              "ad": "Kızıl Odak: düşman düştü",
+              "tetik": "oldurunce",
+              "sure": "tur",
+              "surumMin": 197
+            },
+            {
+              "tur": "hiz",
+              "tetik": "hasarVerince",
+              "olayTurleri": [
+                "fire"
+              ],
+              "artiFt": "10",
+              "sure": 2,
+              "turdaBir": true,
+              "kosul": [
+                "bicim:kul"
+              ],
+              "surumMin": 197
             }
           ]
         },
@@ -1413,14 +1601,35 @@
             "en": "Phoenix Apocalypse"
           },
           "description": {
-            "tr": "Can 0 olunca infilak edersin (30 ft'e 8d6 Ateş + 4d6 Radiant); sonraki tur küllerden %50 canla dönersin.",
-            "en": "Can 0 olunca infilak edersin (30 ft'e 8d6 Ateş + 4d6 Radiant); sonraki tur küllerden %50 canla dönersin."
+            "tr": "Savaşta bir kez, can 0 olunca infilak edersin (30 ft'e 8d6 Ateş + 4d6 Radiant, DEX kurtarması yarıya indirir); sonraki tur küllerden %50 canla dönersin.",
+            "en": "Once per battle, when you drop to 0 Hit Points you explode (8d6 Fire + 4d6 Radiant within 30 ft, a Dex save halves it); on your next turn you return from the ashes with 50% of your Hit Points."
           },
           "status": "calisir",
           "ilkeller": [
             {
               "tur": "olumdenDon",
-              "hp": "yari"
+              "hp": "yari",
+              "s197": {
+                "patlama": {
+                  "sekil": "yayilim",
+                  "boyFt": 30,
+                  "save": {
+                    "yetenek": "dex",
+                    "dc": "buyu",
+                    "yari": true
+                  },
+                  "hasarlar": [
+                    {
+                      "zar": "8d6",
+                      "hasarTuru": "fire"
+                    },
+                    {
+                      "zar": "4d6",
+                      "hasarTuru": "radiant"
+                    }
+                  ]
+                }
+              }
             },
             {
               "tur": "hasar",
@@ -1434,6 +1643,9 @@
                 "yetenek": "dex",
                 "dc": "buyu",
                 "yari": true
+              },
+              "s197": {
+                "kapali": true
               }
             }
           ]
