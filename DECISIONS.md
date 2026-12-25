@@ -18,6 +18,17 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Eski kayıtlar:** yeni davranış paketin `s199` katmanında ve `surumMin: 199` ilkellerinde; 198 ve altında başlamış savaş aynen sürer.
 - **Denge:** ölçülmedi; `DENGE.md` "KUCUK-MOTOR" listesine eklendi.
 - **Doğrulama:** `src/battle/kucukMotor199.test.ts` (her satır gerçek motorla, 198 karşılaştırması, replay), regresyon `src/sim/kucukMotor199Regresyon.test.ts` (dokunulan alt sınıf yokken 199 = 198), typecheck, aktarıcı denetimi, build, check:harita. check:ses atlandı (ilgisiz).
+## GORUNUM-SIRASI-2: düşman zincirinde her sonuç kendi zarı durunca (2026-12-25; yalnız görünüm, kural, kayıt ve oda protokolü sürümü aynı)
+
+- **Eski sınır kalktı:** "Düşmanlar oynasın" zincirinde sonraki düşmanın turu 0,2–0,4 sn sonra geldiği için öncekinin sonucu zarından önce görünüyor, tepsi ise dört düşmanın zarını tek tek 12 saniyede bitiriyordu.
+- **Sıra:** dokunmadan gelen her tur öncekinin son sonucundan sonra başlar, kendi zarı durunca görünür (`src/ui/gorunumSirasi.ts` `kuyrugaEkle`). Oyun ve yapay zekâ beklemez.
+- **En çok 1,5 saniye** (`data/gorunum-sirasi.json` `gecikmeMs`): yapay zekânın oynattığı turun son sonucu, turun gelişinden en çok bu kadar sonra. Sığdırmak için zarlar kısalır; pay, sırada bekleyen düşman sayısına bölünür. Buna rağmen sınırı aşacak eski sonuçlar sırayla hemen gösterilir. Oyuncunun kendi komutunda zar hızı aynı.
+- **Oyuncunun sırası gelince:** sıra oyuncuya son düşmanın turuyla aynı anda geçer. O an hemen son hâle geçilseydi zincirde hiçbir zar beklenmezdi; bu yüzden kalan sonuçlar en çok 1,5 saniyede biter, oyuncu dokunursa ya da tuşa basarsa hemen.
+- **Hemen son hâl:** dokunuş, tuş, açık zar ya da tepki istemi, gizli sekme, savaş sonu, kayıt açma, odaya dönüş, kapalı zar animasyonu. Bekleyen sayı, işaret ve efektler de o an başlar, tepsideki zarlar kalkar.
+- **Dostlar ve oda:** aynı yol. Tur, olaylarından tanınır (bir yaratığın eylemi ve tur sonu tek pakette), böylece izleyen cihazda da çalışır; odada komut komut gelen çağrı ve yoldaş turu da sıraya girer.
+- **Tek zaman:** can, sayı, işaret, efekt, dönüşüm, titreşim ve zar tepsisi aynı saatten okur; saat, çizim ekrana çıkınca başlar.
+- **Doğrulama:** `src/ui/gorunumSirasi.test.ts` (gerçek motor), `node scripts/gorunum-sirasi-e2e.mjs` (zincir, izleyici, dokunuş sahneleri).
+
 ## KUCUK-MOTOR 1: dokuz alt sınıf işi (2026-12-25; kural sürümü 198, kayıt ve oda protokolü sürümü aynı)
 
 - **Kapsam (kullanıcı kararı):** denetimde "Küçük motor işi" diye ayrılan 23 madde üç PR'da; bu ilki, 1–9. maddeler. Ölçü Türkçe kart.
