@@ -23,8 +23,9 @@ describe('dil dosyası', () => {
     expect(shape(STRINGS.en)).toEqual(shape(STRINGS.tr));
     const empty = (o: unknown, p: string): string[] => typeof o === 'string' ? (o === '' ? [p] : [])
       : typeof o === 'object' && o !== null ? Object.entries(o).flatMap(([k, v]) => empty(v, `${p}.${k}`)) : [];
-    // Bilerek boş: koşulsuz mod eki, "ayakta" durum etiketi ve ODA-6a'nın sessiz `eski` reddi (taban eskidi; kendiliğinden düzelir).
-    const allowed = ['.log.mode.normal', '.battle.summary.status.ayakta', '.odaCevrimici.charRejected.eski', '.odaCevrimici.liveRejected.eski'];
+    // Bilerek boş: koşulsuz mod eki, "ayakta" durum etiketi ODA-6a'nın sessiz `eski` reddi (taban eskidi; kendiliğinden düzelir)
+    // ve gizlenme yerinin türü `zemin` (SIPER-GIZLEN: o türde sabit metin değil zeminin kendi adı yazılır, `ui/stealthView.ts`).
+    const allowed = ['.log.mode.normal', '.battle.summary.status.ayakta', '.odaCevrimici.charRejected.eski', '.odaCevrimici.liveRejected.eski', '.view.hideWhat.zemin'];
     expect(empty(STRINGS.tr, '').filter((p) => !allowed.includes(p))).toEqual([]);
     expect(empty(STRINGS.en, '').filter((p) => !allowed.includes(p))).toEqual([]);
   });

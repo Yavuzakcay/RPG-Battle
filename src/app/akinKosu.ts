@@ -13,7 +13,8 @@ import type { Rng } from '../rules/dice';
 import { currentStop, executeJourney } from '../journey/engine';
 import type { JourneyCommand, JourneyState } from '../journey/types';
 import { akinSonucu } from './akinBattle';
-import { asilKimlik, dereceYaz } from './akinKayit';
+import { dereceYaz } from './akinDerece';
+import { asilKimlik } from './akinKayit';
 import { akinEkOdulleri, esyaUygun } from './akinOdul';
 import { kazanilan, type AkinEk, type AkinKayit } from './akinSave';
 import { isUnlocked, loadDiceStore, recordUnlocks, type DiceStore } from './diceUnlock';
@@ -41,7 +42,7 @@ export function savasSonu(k: AkinKayit, final: BattleState, rng: Rng): AkinKayit
   const r = akinKomut(k, akinSonucu(k.state, final), rng, ek);
   if (!r.ok) return k;
   const j = r.kayit.state;
-  const rekor = dereceYaz(j.difficulty, j.route.stops.length, kazanilan(j)) || ek.rekor;
+  const rekor = dereceYaz(j.difficulty, j.route.stops.length, kazanilan(j), j.route.kosu?.biyom) || ek.rekor;
   let zar: string | undefined;
   if (j.result === 'won') {
     const kapali = kapaliZarlar();

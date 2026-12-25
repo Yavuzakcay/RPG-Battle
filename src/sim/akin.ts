@@ -55,11 +55,11 @@ export function akinAra(j0: JourneyState, run: (c: JourneyCommand) => JourneySta
   else if ((shortRestsLeft(j) ?? 0) > 0 && hpOrani(j) < 0.65) run({ type: 'short_rest', dice: autoShortRestDice(j) });
 }
 
-export function akinKosusu(sheets: readonly CharacterSheet[], zorluk: AkinZorluk, uzunluk: AkinUzunluk, seed: number): AkinOlcum {
+export function akinKosusu(sheets: readonly CharacterSheet[], zorluk: AkinZorluk, uzunluk: AkinUzunluk, seed: number, biyom?: string): AkinOlcum {
   const rng = seeded(seed);
   let j = null as JourneyState | null;
   const run = (c: JourneyCommand): JourneyState => { const r = executeJourney(j, c, rng); if (r.ok) j = r.state; return j as JourneyState; };
-  run(akinBaslat(sheets.map((sheet, i) => ({ id: `p${i + 1}`, sheet }) as SavedCharacter), zorluk, uzunluk, seed));
+  run(akinBaslat(sheets.map((sheet, i) => ({ id: `p${i + 1}`, sheet }) as SavedCharacter), zorluk, uzunluk, seed, biyom));
   const out: AkinOlcum = { bitti: false, kazanilan: 0, berabere: false, olum: 0, dirilen: 0, turlar: [] };
   for (let guard = 0; guard < 20 && j && !j.result; guard++) {
     const s = akinOturumu(j, rng);

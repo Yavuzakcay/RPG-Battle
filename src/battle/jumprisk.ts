@@ -19,7 +19,7 @@ import { hexKey, line, neighbors, type Offset } from '../rules/hex';
 import { skillBonus, type Skill } from '../rules/skills';
 import { ruleOf } from './maprules';
 import { occupantAt, terrainAt } from './movement';
-import type { BattleState, Combatant } from './types';
+import type { BattleState, Combatant, MapState } from './types';
 import { isAirborne } from './flight';
 import { hexToFt } from '../rules/hexScale';
 
@@ -130,20 +130,38 @@ export function lavaOver(state: BattleState, from: Offset, to: Offset): Offset[]
   return [];
 }
 
-/** Altıgenin bulunduğu ada: lav ve engel olmayan, birbirine bağlı kara altıgenleri (anahtarlar). */
-export function islandOf(state: BattleState, start: Offset): Set<string> {
-  const size = { cols: state.map?.tiles[0]?.length ?? 0, rows: state.map?.tiles.length ?? 0 };
-  const land = (h: Offset) => { const t = terrainAt(state, h); return t.movement !== 'deadly' && t.movement !== 'blocked'; };
+/**
+ * Altıgenin bulunduğu ada: lav ve engel olmayan, birbirine bağlı kara altıgenleri (anahtarlar). Ada, haritanın zemini, alanları,
+ * nesneleri ve kurallarından ibaret (`terrainAt` belleğinin ölçütü): harita başına bir kez taranır, adanın bütün altıgenleri aynı
+ * kümeyi paylaşır (62×31'lik Lav Gölü'nde her atlama hedefi için yeniden taramak yapay zekâ kararının çoğunu yiyordu).
+ */
+export function islandOf(state: BattleState, start: Offset): ReadonlySet<string> {
+  const map = state.map;
+  const b = map ? adaBellegi(state, map) : undefined;
+  const hit = b?.get(hexKey(start));
+  if (hit) return hit;
+  const size = { cols: map?.tiles[0]?.length ?? 0, rows: map?.tiles.length ?? 0 };
   const out = new Set<string>();
-  if (!land(start)) return out;
+  if (!isLand(state, start)) return out;
   const todo = [start];
   out.add(hexKey(start));
   while (todo.length) {
     for (const n of neighbors(todo.pop() as Offset, size)) {
-      if (!out.has(hexKey(n)) && land(n)) { out.add(hexKey(n)); todo.push(n); }
+      if (!out.has(hexKey(n)) && isLand(state, n)) { out.add(hexKey(n)); todo.push(n); }
     }
   }
+  if (b) for (const k of out) b.set(k, out);
   return out;
+}
+interface AdaBellek { zones: MapState['zones']; nz?: number; objects: MapState['objects']; no?: number; surum?: number; toggles: MapState['ruleToggles']; params: MapState['ruleParams']; tiles: string[]; ada: Map<string, ReadonlySet<string>> }
+const adalar = new WeakMap<MapState, AdaBellek>();
+function adaBellegi(state: BattleState, map: MapState): AdaBellek['ada'] {
+  const b = adalar.get(map);
+  if (b && b.zones === map.zones && b.nz === map.zones?.length && b.objects === map.objects && b.no === map.objects?.length && b.surum === state.kuralSurumu
+    && b.toggles === map.ruleToggles && b.params === map.ruleParams && b.tiles.length === map.tiles.length && b.tiles.every((r, i) => r === map.tiles[i])) return b.ada;
+  const ada: AdaBellek['ada'] = new Map();
+  adalar.set(map, { zones: map.zones, nz: map.zones?.length, objects: map.objects, no: map.objects?.length, surum: state.kuralSurumu, toggles: map.ruleToggles, params: map.ruleParams, tiles: [...map.tiles], ada });
+  return ada;
 }
 
 /** Atlama riskli mi; öyleyse DC ve olasılıklar. */

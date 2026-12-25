@@ -3,9 +3,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { akinBaslat } from '../app/akinBattle';
 import { akinKomut } from '../app/akinKosu';
-import { dereceYaz } from '../app/akinKayit';
+import { dereceYaz } from '../app/akinDerece';
 import { saveAkin, type AkinKayit } from '../app/akinSave';
 import { setLang, t } from '../i18n';
+import { AKIN_BIYOMLAR } from '../journey/akinBiyom';
 import { seededRng } from '../rules/dice';
 import type { SavedCharacter } from '../rules/builder';
 import type { JourneyCommand } from '../journey/types';
@@ -20,9 +21,9 @@ afterEach(() => { setLang('tr'); vi.unstubAllGlobals(); });
 
 const menu = () => renderToStaticMarkup(<Home onPlayer={() => {}} onGm={() => {}} onAkin={() => {}} />);
 const ekran = (list = KADRO) => renderToStaticMarkup(<AkinScreen characters={list} onBack={() => {}} onBattle={() => {}} onUpdateCharacters={() => {}} />).replaceAll('&#x27;', "'");
-const kosu = (cmds: ((k: AkinKayit) => JourneyCommand)[] = [], chars = KADRO, uzunluk: 5 | 7 = 5): AkinKayit => {
+const kosu = (cmds: ((k: AkinKayit) => JourneyCommand)[] = [], chars = KADRO, uzunluk: 5 | 7 = 5, biyom?: string): AkinKayit => {
   let k: AkinKayit | null = null;
-  for (const c of [() => akinBaslat(chars, 'normal', uzunluk, 7), ...cmds]) { const r = akinKomut(k, c(k as unknown as AkinKayit), seededRng(3)); if (!r.ok) throw new Error(r.error); k = r.kayit; }
+  for (const c of [() => akinBaslat(chars, 'normal', uzunluk, 7, biyom), ...cmds]) { const r = akinKomut(k, c(k as unknown as AkinKayit), seededRng(3)); if (!r.ok) throw new Error(r.error); k = r.kayit; }
   return k as unknown as AkinKayit;
 };
 const kazan = (olu = false) => (k: AkinKayit): JourneyCommand => ({ type: 'battle_result', outcome: 'won', xp: 0, statuses: Object.fromEntries(k.state.party.map((m, i) => [m.id, i === 0 && olu ? { ...m.status, hp: 0, dead: true } : { ...m.status, hp: 5 }])),
@@ -62,6 +63,39 @@ describe('Akın ekranı', () => {
     expect(h.match(/class="akin-uye on"/g)?.length).toBe(4);
     for (const n of [1, 3, 5, 9]) expect(h).toContain(`>${n}</button>`);
     expect(h).not.toMatch(/data-testid="akin-basla" disabled/);
+  });
+  it('"Nerede?": Karışık seçili, sekiz biyom kartı görseliyle; biyomun derecesi kendi kartında; EN adlar', () => {
+    dereceYaz('normal', 5, 3, 'dag');
+    const h = ekran();
+    const kart = (id: string, x = h) => new RegExp(`<button[^>]*data-testid="akin-biyom-${id}".*?</button>`).exec(x)?.[0] ?? '';
+    const idler = ['karisik', ...AKIN_BIYOMLAR.map((b) => b.id)];
+    expect([...h.matchAll(/data-testid="akin-biyom-([a-z]+)"/g)].map((x) => x[1])).toEqual(idler);
+    for (const id of idler) {
+      expect(kart(id)).toContain(`akin/${id}.webp`);
+      expect(kart(id)).toContain(`<strong>${t().akin.biome[id]}</strong>`);
+      expect(kart(id)).toContain(`aria-checked="${id === 'karisik'}"`);
+      expect(kart(id).includes('3/5'), id).toBe(id === 'dag');
+    }
+    expect(h).toContain(t().akin.where);
+    expect(h).toContain(t().akin.mixedNote);
+    setLang('en');
+    expect([kart('yeralti', ekran()), kart('karisik', ekran())].map((x) => /<strong>(.*?)</.exec(x)?.[1])).toEqual(['Underground', 'Mixed']);
+  });
+  it('koşu başlığında ve sonuçta biyomun adı; biyomsuz koşu Karışık', () => {
+    const baslik = () => /<h1>.*?<\/h1>/.exec(ekran())?.[0];
+    saveAkin(kosu());
+    expect(baslik()).toContain('Karışık');
+    saveAkin(kosu([], KADRO, 5, 'col'));
+    expect(baslik()).toContain('Çöl');
+    expect(baslik()).not.toContain('Karışık');
+    dereceYaz('normal', 5, 4);
+    saveAkin(kosu([...ilerle(2), kaybet], KADRO, 5, 'col'));
+    dereceYaz('normal', 5, 1, 'col');
+    const h = ekran();
+    expect(h).toContain('>1/5<');
+    expect(h).not.toContain('>4/5<');
+    setLang('en');
+    expect(baslik()).toContain('Desert');
   });
   it('savaş arası: üç ödül, dinlenme hakları, ödül seçilmeden sonraki savaş kapalı; ölü varsa Diriltme ve Raise Dead', () => {
     saveAkin(kosu([kazan()]));
