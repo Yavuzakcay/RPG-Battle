@@ -57,8 +57,9 @@ export interface JourneyRoute {
   /**
    * Görev AKIN: koşu kipi. Dinlenme hakları bütün güzergâh için (uzun dinlenme kısaları yenilemez), dinlenme yeri aranmaz;
    * zaferden sonra ödül seçilir; ölü yalnız ödülle ya da büyüyle döner (Kolay'ın 1 HP ile kaldırması yok).
+   * `biyom` (AKIN-BIYOM): koşunun biyomu (`data/akin.json` `biyomlar`); Karışık koşuda ve eski kayıtta yok.
    */
-  kosu?: { kisa: number; uzun: number };
+  kosu?: { kisa: number; uzun: number; biyom?: string };
 }
 
 export interface JourneyMember { id: string; name: string; sheet: CharacterSheet; status: CharacterStatus }

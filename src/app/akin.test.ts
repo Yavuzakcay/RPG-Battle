@@ -2,8 +2,10 @@
  * Görev AKIN: koşunun uygulama tarafı. Savaş kopyalarla kurulur ve sonucu yalnız koşuya yazılır; ödül havuzu yalnız çalışan ve
  * partinin kullanabildiği eşyalar; kayıt ve sürdürme; en iyi derece; boss zarı; koşu sonu eşyası (odaya üye karaktere yazılmaz).
  */
+import { readFileSync } from 'node:fs';
+import { gunzipSync } from 'node:zlib';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { BattleState } from '../battle';
+import { currentActorId, type BattleState } from '../battle';
 import { items } from '../data';
 import { AKIN_HARITALAR } from '../journey/akin';
 import type { JourneyState } from '../journey/types';
@@ -18,7 +20,8 @@ import { partyAt } from '../sim/balance';
 import { SAVE_KEY } from './saveKey';
 import { akinBaslat, akinOturumu, akinSonucu } from './akinBattle';
 import { hazirParti, HAZIR_SEVIYELER } from './akinHazir';
-import { AKIN_KEY, AKIN_SAVAS_KEY, akinDereceleri, akinOzeti, dereceYaz } from './akinKayit';
+import { AKIN_DERECE_KEY, KARISIK, akinDereceleri, dereceAnahtari, dereceYaz } from './akinDerece';
+import { AKIN_KEY, AKIN_SAVAS_KEY, akinOzeti } from './akinKayit';
 import { akinKomut, ekOdulEsyalari, esyaAdaylari, esyaHakki, esyaVer, kapaliZarlar, kazanilanEsyalar, savasSonu } from './akinKosu';
 import { akinOdulleri, alabilenler, esyaUygun, odulHavuzu, tekKullanimlik } from './akinOdul';
 import { clearAkin, loadAkin, loadAkinSavas, saveAkin, saveAkinSavas, type AkinKayit } from './akinSave';
@@ -31,7 +34,7 @@ afterEach(() => { vi.unstubAllGlobals(); setVarsayilanIzgara(1); });
 
 const KADRO: SavedCharacter[] = partyAt(5, 'a2-klasik').map((sheet, i) => ({ ...(demoCharacters()[0] as SavedCharacter), id: `kar${i + 1}`, sheet }));
 const rng = () => seededRng(5);
-const basla = (chars = KADRO, uzunluk: 5 | 7 = 5): AkinKayit => { const r = akinKomut(null, akinBaslat(chars, 'normal', uzunluk, 42), rng()); if (!r.ok) throw new Error(r.error); return r.kayit; };
+const basla = (chars = KADRO, uzunluk: 5 | 7 = 5, biyom?: string): AkinKayit => { const r = akinKomut(null, akinBaslat(chars, 'normal', uzunluk, 42, biyom), rng()); if (!r.ok) throw new Error(r.error); return r.kayit; };
 /** Savaşın bitmiş hâli: kazanan taraf ve elle değiştirilen savaşçılar. */
 const bitir = (j: JourneyState, winner: 'party' | 'enemies' = 'party', degis: (s: BattleState) => void = () => {}): BattleState => {
   const s = structuredClone(akinOturumu(j)!.state);
@@ -182,18 +185,48 @@ describe('kayıt, derece ve koşu sonu', () => {
     expect(dereceYaz('zor', 7, 1)).toBe(true);
     expect(akinDereceleri()).toEqual({ 'zor:5': 2, 'zor:7': 1 });
   });
+  it('dereceler biyom başına; biyomsuz (eski) derece Karışık\'ın; biyom koşusu kendi derecesini yazar, kayıt biyomuyla açılır', () => {
+    m.set(AKIN_DERECE_KEY, '{"normal:5":4}');
+    expect(akinDereceleri()[dereceAnahtari('normal', 5, KARISIK)]).toBe(4);
+    expect(dereceYaz('normal', 5, 3, KARISIK)).toBe(false);
+    expect(dereceYaz('normal', 5, 3, 'dag')).toBe(true);
+    const k = basla(KADRO, 5, 'orman');
+    expect(k.state.route.kosu!.biyom).toBe('orman');
+    expect(basla(KADRO, 5, KARISIK).state).toEqual(basla().state);
+    expect(basla().state.route.kosu).not.toHaveProperty('biyom');
+    saveAkin(k);
+    expect(loadAkin()).toEqual({ ...k, ek: {} });
+    const son = tamamla(KADRO, {}, 5, 2, 'orman');
+    expect([son.state.result, son.ek.rekor]).toEqual(['lost', true]);
+    expect(akinDereceleri()).toEqual({ 'normal:5': 4, 'normal:5:dag': 3, 'normal:5:orman': 2 });
+  });
+  it('biyomlardan önceki koşu kaydı (gerçek eski dosya): koşu ve yarım savaşı açılır, sonuna dek sürer, derecesi Karışık\'a', () => {
+    const eski = JSON.parse(gunzipSync(readFileSync(new URL('../../tests/fixtures/akin-biyomsuz.json.gz', import.meta.url))).toString('utf8')) as Record<string, string>;
+    for (const [k, v] of Object.entries(eski)) m.set(k, v);
+    setVarsayilanIzgara(2);
+    expect(akinOzeti()).toEqual({ durak: 2, uzunluk: 5, zorluk: 'normal', bitti: false });
+    let k = loadAkin() as AkinKayit;
+    expect(k.state.route.kosu!.biyom).toBeUndefined();
+    const s = loadAkinSavas()!.state;
+    expect([s.status, s.map!.id, k.ek.savas]).toEqual(['active', k.state.route.stops[1]!.harita!.mapId, 1]);
+    expect(currentActorId(s)).toBeTruthy();
+    k = savasSonu(k, { ...s, status: 'finished', winner: 'party' }, rng());
+    k = surdur(k);
+    expect(k.state.result).toBe('won');
+    expect(akinDereceleri()).toEqual({ 'normal:5': 5, 'zor:7': 2 });
+  });
   /** Koşuyu sonuna dek oynar: her zaferde eşya ödülü; `zafer`: bu kadar savaştan sonra yenilir. */
-  const tamamla = (chars = KADRO, ek = {}, uzunluk: 5 | 7 = 5, zafer = 99) => {
-    let k: AkinKayit = { ...basla(chars, uzunluk), ek };
+  const tamamla = (chars = KADRO, ek = {}, uzunluk: 5 | 7 = 5, zafer = 99, biyom?: string) => surdur({ ...basla(chars, uzunluk, biyom), ek }, zafer);
+  function surdur(k: AkinKayit, zafer = 99): AkinKayit {
     while (!k.state.result) {
-      k = savasSonu({ ...k, ek: { ...k.ek, savas: k.state.stop } }, bitir(k.state, k.state.stop < zafer ? 'party' : 'enemies'), rng());
+      if (!k.state.stopDone) k = savasSonu({ ...k, ek: { ...k.ek, savas: k.state.stop } }, bitir(k.state, k.state.stop < zafer ? 'party' : 'enemies'), rng());
       const p = k.state.kosu?.oduller?.[0];
       if (!p) break;
       const it = p.tur === 'esya' ? items.find((x) => x.id === p.id)! : undefined;
       for (const c of [{ type: 'pick_prize', index: 0, memberId: it ? alabilenler(k.state.party, it)[0]!.id : k.state.party[0]!.id } as const, { type: 'advance' } as const]) { const r = akinKomut(k, c, rng()); if (!r.ok) throw new Error(r.error); k = r.kayit; }
     }
     return k;
-  };
+  }
   it('boss yenilince kapalı bir zar teması açılır, derece yazılır', () => {
     const kapali = kapaliZarlar();
     const k = tamamla();

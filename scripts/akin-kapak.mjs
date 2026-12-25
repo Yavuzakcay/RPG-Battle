@@ -1,0 +1,26 @@
+/**
+ * AKIN-BIYOM: Akın kurulumundaki biyom kartlarının küçük görselleri. `node scripts/akin-kapak.mjs`: her biyomun `kapak` haritasının
+ * (data/akin.json) v2 gündüz görselinden ortadan kırpılmış 480×216 webp → public/akin/<biyom>.webp; Karışık, bütün biyomlardan birer
+ * dikey dilim. Harita görselleri yalnız okunur. Kapak haritası değişirse yeniden çalıştırılır.
+ */
+import { mkdirSync, readFileSync, readdirSync, statSync } from 'node:fs';
+import sharp from 'sharp';
+
+const EN = 480, BOY = 216, WEBP = { quality: 74, effort: 6 };
+const { biyomlar } = JSON.parse(readFileSync('data/akin.json', 'utf8'));
+const haritalar = readdirSync('harita', { withFileTypes: true }).filter((d) => d.isDirectory()).flatMap((d) => {
+  try { return readdirSync(`harita/${d.name}/izgara`).filter((f) => f.endsWith('.harita.json')).map((f) => JSON.parse(readFileSync(`harita/${d.name}/izgara/${f}`, 'utf8'))); } catch { return []; }
+}).filter((m) => !m.donmus);
+const gorsel = (id) => {
+  const m = haritalar.find((x) => x.id === id);
+  if (!m) throw new Error(`v2 haritası yok: ${id}`);
+  return `public/${m.variants[0].image}`;
+};
+const yaz = async (img, ad) => { await img.webp(WEBP).toFile(`public/akin/${ad}.webp`); console.log(`public/akin/${ad}.webp ${(statSync(`public/akin/${ad}.webp`).size / 1024).toFixed(1)} kB`); };
+
+mkdirSync('public/akin', { recursive: true });
+for (const b of biyomlar) await yaz(sharp(gorsel(b.kapak)).resize(EN, BOY, { fit: 'cover' }), b.id);
+// Karışık kartı telefonda iki sütun kaplar: iki kat en.
+const dilim = (EN * 2) / biyomlar.length;
+const parcalar = await Promise.all(biyomlar.map(async (b, i) => ({ input: await sharp(gorsel(b.kapak)).resize(Math.round(BOY * 1.78), BOY, { fit: 'cover' }).extract({ left: Math.round((BOY * 1.78 - dilim) / 2), top: 0, width: dilim, height: BOY }).toBuffer(), left: i * dilim, top: 0 })));
+await yaz(sharp({ create: { width: EN * 2, height: BOY, channels: 3, background: '#000' } }).composite(parcalar), 'karisik');
