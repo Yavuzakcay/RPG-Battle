@@ -2,6 +2,7 @@
   "aciklama": "Görev DUSMAN-KAGIT-1: Serüven ve sefer düşman listelerinin `kagit:<kimlik>` anahtarıyla başvurduğu karakter kâğıtları (CharacterSheet). Kod hiçbir kimliği bilmez; boss ve rakip parti kâğıtları buraya veri olarak eklenir. Kayıt: { \"sheet\": CharacterSheet (isteğe bağlı `bossProfili` dahil; şema harita/belgeler/BOSS-PROFIL-SEMA.md), \"cr\"?: \"<CR>\" } (kayıttaki cr profildekini ezer; ikisi de yoksa tahmin). Görev BOSS-KARAKTER-VERI: isteğe bağlı `olusturucu` ({ method, rolled, classSkills, otherSkills }) kâğıdın oluşturucu kaydının geri kalanıdır (veri testi oluşturucu kurallarıyla denetler; motor okumaz). Üç ana boss (mora, tarvok, hex) ve onay listesi harita/belgeler/BOSS-KARAKTER-VERI.md.",
   "kagitlar": {
     "mora": {
+      "grup": "ana",
       "olusturucu": {
         "method": "roll",
         "rolled": [
@@ -328,6 +329,7 @@
       }
     },
     "tarvok": {
+      "grup": "ana",
       "olusturucu": {
         "method": "roll",
         "rolled": [
@@ -534,6 +536,8 @@
       }
     },
     "hex": {
+      "grup": "ana",
+      "uyari": "yenilmez",
       "olusturucu": {
         "method": "roll",
         "rolled": [
@@ -819,6 +823,7 @@
       }
     },
     "malek-kizil": {
+      "grup": "malek",
       "olusturucu": {
         "method": "roll",
         "rolled": [
@@ -1111,6 +1116,7 @@
       }
     },
     "malek-ak": {
+      "grup": "malek",
       "olusturucu": {
         "method": "roll",
         "rolled": [
@@ -1424,6 +1430,7 @@
       }
     },
     "malek-altin": {
+      "grup": "malek",
       "olusturucu": {
         "method": "roll",
         "rolled": [
@@ -1704,6 +1711,7 @@
       }
     },
     "malek-yesim": {
+      "grup": "malek",
       "olusturucu": {
         "method": "roll",
         "rolled": [
@@ -1968,6 +1976,7 @@
       }
     },
     "malek-mor": {
+      "grup": "malek",
       "olusturucu": {
         "method": "roll",
         "rolled": [
@@ -2277,6 +2286,7 @@
       }
     },
     "malek-azurit": {
+      "grup": "malek",
       "olusturucu": {
         "method": "roll",
         "rolled": [
@@ -2602,6 +2612,7 @@
       }
     },
     "malek-kara": {
+      "grup": "malek",
       "olusturucu": {
         "method": "roll",
         "rolled": [
@@ -2975,6 +2986,7 @@
       }
     },
     "hodbin": {
+      "grup": "iblis",
       "olusturucu": {
         "method": "standard",
         "classSkills": [
@@ -3115,6 +3127,7 @@
       }
     },
     "yavuz": {
+      "grup": "melek",
       "olusturucu": {
         "method": "standard",
         "classSkills": [
@@ -3229,6 +3242,7 @@
       }
     },
     "haris": {
+      "grup": "iblis",
       "olusturucu": {
         "method": "standard",
         "classSkills": [
@@ -3350,6 +3364,7 @@
       }
     },
     "hasid": {
+      "grup": "iblis",
       "olusturucu": {
         "method": "standard",
         "classSkills": [
@@ -3458,6 +3473,7 @@
       }
     },
     "gazab": {
+      "grup": "iblis",
       "olusturucu": {
         "method": "standard",
         "classSkills": [
@@ -3544,6 +3560,7 @@
       }
     },
     "atalet": {
+      "grup": "iblis",
       "olusturucu": {
         "method": "standard",
         "classSkills": [
@@ -3652,6 +3669,7 @@
       }
     },
     "semiz": {
+      "grup": "iblis",
       "olusturucu": {
         "method": "standard",
         "classSkills": [
@@ -3740,6 +3758,7 @@
       }
     },
     "fettan": {
+      "grup": "iblis",
       "olusturucu": {
         "method": "standard",
         "classSkills": [
@@ -3869,6 +3888,7 @@
       }
     },
     "cebin": {
+      "grup": "iblis",
       "olusturucu": {
         "method": "standard",
         "classSkills": [
@@ -3961,6 +3981,7 @@
       }
     },
     "yalin": {
+      "grup": "melek",
       "olusturucu": {
         "method": "standard",
         "classSkills": [
@@ -4072,6 +4093,7 @@
       }
     },
     "armagan": {
+      "grup": "melek",
       "olusturucu": {
         "method": "standard",
         "classSkills": [
@@ -4184,6 +4206,7 @@
       }
     },
     "candan": {
+      "grup": "melek",
       "olusturucu": {
         "method": "standard",
         "classSkills": [
@@ -4307,6 +4330,7 @@
       }
     },
     "rafet": {
+      "grup": "melek",
       "olusturucu": {
         "method": "standard",
         "classSkills": [
@@ -4421,6 +4445,7 @@
       }
     },
     "mahir": {
+      "grup": "melek",
       "olusturucu": {
         "method": "standard",
         "classSkills": [
@@ -4531,6 +4556,7 @@
       }
     },
     "mutedil": {
+      "grup": "melek",
       "olusturucu": {
         "method": "standard",
         "classSkills": [
@@ -4655,6 +4681,7 @@
       }
     },
     "duru": {
+      "grup": "melek",
       "olusturucu": {
         "method": "standard",
         "classSkills": [

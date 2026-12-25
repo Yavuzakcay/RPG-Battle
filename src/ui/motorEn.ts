@@ -14,6 +14,11 @@ let yadigar: YadigarEn = {};
 export const setYadigarEn = (t: YadigarEn): void => { yadigar = t; };
 export const yadigarEn = (): YadigarEn => yadigar;
 
+/** Kendi adı olan yaratıkların (Mahşer kadrosunun hayvanları) Türkçe adı → İngilizcesi; savaş parçası kaydeder, okuyan `gorunenAd`. */
+let yaratik: Record<string, string> = {};
+export const setYaratikEn = (t: Record<string, string>): void => { yaratik = t; };
+export const yaratikEn = (ad: string): string | undefined => yaratik[ad];
+
 /**
  * Veri dosyalarında zaten iki dilde duran adlar (`{ tr, en }`: canavar yeteneği, yüzey, nesne, imza…): savaş parçası
  * (`ui/veriAdlari.ts`) kaydeder, tablo ilk sorulduğunda kurulur; burada kopyası tutulmaz.

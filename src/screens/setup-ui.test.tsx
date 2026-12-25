@@ -55,7 +55,7 @@ describe('GM kurulum ekranı: canavar listesi', () => {
     expect(names).not.toContain('Commoner');
     expect(names).toContain('Wolf'); // başlangıçta seçili (2 Wolf), Volkan'a uymasa da görünür
     // FUZYON-KUYRUK 2: füzyonlar kademelerin dışında kendi katında ("Füzyon", sonda); katta yalnız füzyonlar.
-    expect(tiers(m)).toEqual(['Giriş Seviye', 'Orta', 'Güçlü', 'Boss', 'Efsanevi', 'Füzyon', 'Mühür Ruhları, taş ejderhaları ve Kadimler']);
+    expect(tiers(m)).toEqual(['Giriş Seviye', 'Orta', 'Güçlü', 'Boss', 'Efsanevi', 'Füzyon', 'Mühür Ruhları, taş ejderhaları ve Kadimler', 'Ana bosslar', 'Malek', 'İblisler', 'Melekler']);
     const fold = /<details class="tier-fold fusion-fold">([\s\S]*?)<\/details>/.exec(m)?.[1] ?? '';
     const fusionNames = new Set(selectableKatalogMonsters().filter(isFusionMonster).map((x) => x.name));
     expect(rows(fold).length).toBeGreaterThan(0);
@@ -70,7 +70,7 @@ describe('GM kurulum ekranı: canavar listesi', () => {
     expect(m).toMatch(/<input type="checkbox" aria-label="Tüm canavarlar"\/>/);
   });
   it('Taverna: Giriş Seviye, Orta, Güçlü kademeleri; boss yok', () => {
-    expect(tiers(html({ mapId: 'taverna' }))).toEqual(['Giriş Seviye', 'Orta', 'Güçlü', 'Füzyon', 'Mühür Ruhları, taş ejderhaları ve Kadimler']);
+    expect(tiers(html({ mapId: 'taverna' }))).toEqual(['Giriş Seviye', 'Orta', 'Güçlü', 'Füzyon', 'Mühür Ruhları, taş ejderhaları ve Kadimler', 'Ana bosslar', 'Malek', 'İblisler', 'Melekler']);
   });
   it('"Tüm canavarlar" açıkken 330 SRD canavarının hepsi + yeni yaratıklar ve füzyonlar', () => {
     const m = html({ mapId: 'volkan', allMonsters: true });

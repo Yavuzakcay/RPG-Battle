@@ -4,7 +4,7 @@
  * herkes yerleşir, Gargantuan tam gövdeyle durur ve iki taraf yürüyerek birbirine ulaşır.
  */
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import boss from '../../data/sim-boss.json';
+import boss from './bossSatir';
 import { setVarsayilanIzgara } from '../map/maps';
 import { bodyAt, bodyOf } from '../battle/body';
 import { moveCostFn } from '../battle/movement';

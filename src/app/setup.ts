@@ -101,7 +101,7 @@ export interface BattlePlan {
   /** Oyuncu karakterleri; `status` savaşlar arası durum (yaralı başlama, Görev N). */
   party: Array<{ id: string; sheet: CharacterSheet; status?: CharacterStatus; /** Görev YOLDAS-SAVAS: yoldaşları (götürdüğü ayrı savaşçı). */ yoldaslar?: Yoldas[]; yoldasSecili?: string }>;
   /** Düşmanlar: canavar ve adedi. */
-  enemies: Array<{ monster: Monster; count: number }>;
+  enemies: Array<{ monster: Monster; count: number; /** Kendi adı (Mahşer kadrosunun hayvanı); yoksa canavarın adı. */ name?: string }>;
   /**
    * Görev DUSMAN-KAGIT-1: karakter kâğıdından düşmanlar (`id` kayıtlı karakterin kimliği: partiyle çakışma denetimi).
    * Savaşçı kâğıdın tam kopyası; savaş sonu karaktere yazılmaz.
@@ -244,7 +244,7 @@ export function planParticipants(plan: BattlePlan): Combatant[] {
   for (const e of plan.enemies) {
     for (let i = 1; i <= e.count; i++) {
       const n = enemies.length + 1;
-      enemies.push(combatantFromMonster(e.monster, { id: `foe${n}`, name: e.count > 1 ? `${e.monster.name} ${i}` : e.monster.name }));
+      enemies.push(combatantFromMonster(e.monster, { id: `foe${n}`, name: e.count > 1 ? `${e.name ?? e.monster.name} ${i}` : e.name ?? e.monster.name }));
     }
   }
   // Görev DUSMAN-KAGIT-1: kâğıt düşmanlar canavarlardan sonra, aynı numaralamayla (kayıtlı durumu değil, tam kopya).
