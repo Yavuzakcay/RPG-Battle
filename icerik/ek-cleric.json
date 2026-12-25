@@ -476,7 +476,12 @@
       {
        "tur": "tepki",
        "olay": "banaIsabet",
-       "etki": "iskalat"
+       "etki": "iskalat",
+       "s198": {
+        "olay": "hedefAlindi",
+        "etki": "dezavantaj",
+        "kim": "kendi"
+       }
       },
       {
        "tur": "buyuVer",
@@ -531,7 +536,12 @@
        "tur": "tepki",
        "olay": "dostaIsabet",
        "etki": "iskalat",
-       "menzilFt": 30
+       "menzilFt": 30,
+       "s198": {
+        "olay": "hedefAlindi",
+        "etki": "dezavantaj",
+        "kim": "dost"
+       }
       }
      ]
     },

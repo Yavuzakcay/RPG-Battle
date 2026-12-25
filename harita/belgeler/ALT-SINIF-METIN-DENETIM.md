@@ -21,36 +21,40 @@ Tarih: 2026-12-25. Yalnız rapor: veri, kod ve test değişmedi.
 - Yalnız sayısı ya da sıklığı metinden biraz farklı olanlar (ör. d6 havuzu yerine sabit zar) ve metindeki koşulu aramadığı için **fazla** güçlü olanlar ayrı bir bulgu sayılmadı; ikincilerin listesi `PAKET-HATA-TARAMA.md`'de. Aynı satırda eksik bir etki de varsa koşul farkı yanına yazıldı.
 - Büyüme maddeleri (Heybet Yolu, Pehlivan, Monolit Sureti, Titan Süvarisi, Büyüyen Ejderha) BOYUT-GERCEK-2'de (PR A), Elemental Kılık ve Cin'in lambası BOYUT-ALT-SINIF'ta (PR C) ele alınıyor; burada yalnız kalan parçaları sayıldı.
 
-## Küçük motor işi (PR 2 ve PR 3'ten kalanlar; henüz yapılmadı)
+## Küçük motor işi (PR 2 ve PR 3'ten kalanlar; Görev KUCUK-MOTOR, üç PR)
 
 Var olan ilkelle tam karşılanmayan satırlar ve gereken ek:
 
-| Alt sınıf | Özellik | Gereken ek |
-|---|---|---|
-| Diyojen Disiplini | Fıçı Dansı | Flurry of Blows kullanılınca (isabet beklemeden) çalışan bir olay tetiği (`flurryYapinca`). |
-| Fetih Töresi | Korku Aurası | `aura` ilkeline hız etkisi (`etki: hizSifir`), `hedefDurum: Frightened` ile. |
-| Kefaret Töresi | Merhamet Elçisi | `yansit` için tepki harcamayan kip (`tepkiyle: false`). |
-| Avare | Peri Cazibesi | `beceriBonusu.miktar` alanının formül kabul etmesi (`$wis`) ve bütün CHA kontrollerini kapsaması. |
-| İllüzyonist | Efsunlu Baskın | `buyuDegisimi.kurtulmaDezavantaji` için "turun ilk büyüsü" sınırı (`turdaBir`). |
-| Asi | Ölülere Hükmet | `kontrolEt` ilkeline CR sınırı ve boss muafiyeti: hedefin CR'si paladin seviyesinden düşük olmalı; efsanevi yaratık ve boss'lara işlemez (öneri: WIS kurtarması, 1 dakika). |
-| Antik Töresi | Kök Hışmı (kovma) | Çok hedefli `durumUygula` için yaratık türü süzgeci (`yaratikTurleri: fey, fiend`); ikinci düğme aynı Channel Divinity hakkını harcar (30 ft, WIS, 1 dakika Frightened). |
-| Ejderha Disiplini | Ejder Soluğu (30 ft) | `alanKurtulma.boyFt` alanının seviye tablosu kabul etmesi (`{ "3": 20, "11": 30 }`). |
-| Ejderha Disiplini | Ejder Soluğu (element) | Düğmede hasar türü seçimi (beş element; nefes ve o turdaki vuruş için). |
-| Ruhsar, Gölge İrfanı | Peri Cazibesi ve Gölge İrfanı | Paketin `durumUygula` ilkelinde Charmed, büyüleyeni taşımalı (`charm: true`): büyülenen büyüleyene saldıramasın (aynı eksik Gölge İrfanı'nda da var). |
-| Muhterem | Psişik Kalkan | `iskalandim` tetiğine "aynı özelliğin tepkisiyle ıskaladıysa" koşulu. |
-| Zamanaltı Öğretisi | Vakit Kaydırma (düşman zarı) | `tepki` `zarTesti` için "başarılı zarı yeniden attır" etkisi (bugün yalnız başarısız saydırıyor). |
-| Anka Öğretisi | Anka Kıyameti (dönüş) | `olumdenDon` için gecikme alanı: 0 HP'de kal, sonraki turunun başında kalk. |
-| Paradoks, Gulyabani | Gecikmeli Darbe ve Korku Kılığı (büyü saldırısı) | Paketin isabet tetiği büyü komutundaki saldırı zarında da çalışmalı. Bugün dört Warlock büyüsü (Eldritch Blast, Chill Touch, Poison Spray, Vampiric Touch) adıyla bağlı; başka listeden gelen büyü saldırısı, hazırlanıp tepkiyle salınan büyü ve Vampiric Touch'ın yinelenen vuruşu mühür koymuyor. |
-| Paradoks | Gecikmeli Darbe (tek mühür) | `surekliHasar` için ortak kimlik (`id`): silahın ve her büyünün mührü ayrı ilkel olduğu için, hedefin turundan önce iki farklı yolla vurulursa (ör. fırsat saldırısı + Eldritch Blast) iki mühür birden patlar. |
-| Ruhsar | Kara Sayıklama (yeniden kurtarma) | `tekrarKurtulma` tek zarla `ekDurumlar`ı da bitirmeli (bugün üç durum için üç ayrı zar). |
-| Melek | Küllerinden Doğuş (körlüğün süresi) | `alanKurtulma.durumlar` için `hedefTurSonu` süresi (bugün sonraki turun, yani bütün sıranın sonu). |
+| Alt sınıf | Özellik | Gereken ek | Durum |
+|---|---|---|---|
+| Diyojen Disiplini | Fıçı Dansı | Flurry of Blows kullanılınca (isabet beklemeden) çalışan bir olay tetiği (`flurryYapinca`). | PR 2 |
+| Fetih Töresi | Korku Aurası | `aura` ilkeline hız etkisi (`etki: hizSifir`), `hedefDurum: Frightened` ile. | PR 2 |
+| Kefaret Töresi | Merhamet Elçisi | `yansit` için tepki harcamayan kip (`tepkiyle: false`). | PR 2 |
+| Avare | Peri Cazibesi | `beceriBonusu.miktar` alanının formül kabul etmesi (`$wis`) ve bütün CHA kontrollerini kapsaması. | PR 2 |
+| İllüzyonist | Efsunlu Baskın | `buyuDegisimi.kurtulmaDezavantaji` için "turun ilk büyüsü" sınırı (`turdaBir`). | PR 2 |
+| Asi | Ölülere Hükmet | `kontrolEt` ilkeline CR sınırı ve boss muafiyeti: hedefin CR'si paladin seviyesinden düşük olmalı; efsanevi yaratık ve boss'lara işlemez (öneri: WIS kurtarması, 1 dakika). | PR 2 |
+| Antik Töresi | Kök Hışmı (kovma) | Çok hedefli `durumUygula` için yaratık türü süzgeci (`yaratikTurleri: fey, fiend`); ikinci düğme aynı Channel Divinity hakkını harcar (30 ft, WIS, 1 dakika Frightened). | PR 2 |
+| Ejderha Disiplini | Ejder Soluğu (30 ft) | `alanKurtulma.boyFt` alanının seviye tablosu kabul etmesi (`{ "3": 20, "11": 30 }`). | PR 2 |
+| Ejderha Disiplini | Ejder Soluğu (element) | Düğmede hasar türü seçimi (beş element; nefes ve o turdaki vuruş için). | PR 2 |
+| Ruhsar, Gölge İrfanı | Peri Cazibesi ve Gölge İrfanı | Paketin `durumUygula` ilkelinde Charmed, büyüleyeni taşımalı (`charm: true`): büyülenen büyüleyene saldıramasın (aynı eksik Gölge İrfanı'nda da var). | **yapıldı** (198) |
+| Muhterem | Psişik Kalkan | `iskalandim` tetiğine "aynı özelliğin tepkisiyle ıskaladıysa" koşulu. | **yapıldı** (198) |
+| Zamanaltı Öğretisi | Vakit Kaydırma (düşman zarı) | `tepki` `zarTesti` için "başarılı zarı yeniden attır" etkisi (bugün yalnız başarısız saydırıyor). | **yapıldı** (198) |
+| Anka Öğretisi | Anka Kıyameti (dönüş) | `olumdenDon` için gecikme alanı: 0 HP'de kal, sonraki turunun başında kalk. | **yapılmayacak** (kullanıcı kararı): bugünkü davranış kalır (0 HP'de infilak ve hemen %50 canla kalkma), kart onu anlatır |
+| Paradoks, Gulyabani | Gecikmeli Darbe ve Korku Kılığı (büyü saldırısı) | Paketin isabet tetiği büyü komutundaki saldırı zarında da çalışmalı. Bugün dört Warlock büyüsü (Eldritch Blast, Chill Touch, Poison Spray, Vampiric Touch) adıyla bağlı; başka listeden gelen büyü saldırısı, hazırlanıp tepkiyle salınan büyü ve Vampiric Touch'ın yinelenen vuruşu mühür koymuyor. | **yapıldı** (198) |
+| Paradoks | Gecikmeli Darbe (tek mühür) | `surekliHasar` için ortak kimlik (`id`): silahın ve her büyünün mührü ayrı ilkel olduğu için, hedefin turundan önce iki farklı yolla vurulursa (ör. fırsat saldırısı + Eldritch Blast) iki mühür birden patlar. | **yapıldı** (198) |
+| Ruhsar | Kara Sayıklama (yeniden kurtarma) | `tekrarKurtulma` tek zarla `ekDurumlar`ı da bitirmeli (bugün üç durum için üç ayrı zar). | **yapıldı** (198) |
+| Melek | Küllerinden Doğuş (körlüğün süresi) | `alanKurtulma.durumlar` için `hedefTurSonu` süresi (bugün sonraki turun, yani bütün sıranın sonu). | **yapıldı** (198) |
+| Melek | Küllerinden Doğuş (sıklık) | `olumdenDon` kaynak harcasa da savaşta bir kez (`savastaBir`; kullanıcı kararı). | **yapıldı** (198) |
+| Aydınlık Alanı, İzci, Muhterem | Kör Eden Parıltı, Koruyucu Hale, Karanlık Geçiş, Psişik Kalkan | Kesin ıska yerine gerçek dezavantaj, zar atılmadan önce (`tepki` `hedefAlindi` + `dezavantaj`). | **yapıldı** (198) |
+| Element Yolu | Element Alanı (Deniz) | Şimşek yiyen düşman CON atamazsa 1 tur Paralyzed. | PR 3 |
+| Element Çemberi | Kılıktan Kılığa | Su altı nefesi, +1 AC ya da biçim değişimi. | PR 3 |
 
-Yapay zekâ (kart etkisi değil, karar kodu; kullanıcı listesi):
+Yapay zekâ (kart etkisi değil, karar kodu; kullanıcı listesi; PR 3):
 
 - Psişik Kirpi 17 hep Zihin Bıçağı atmasın, görünmezliğini de kullansın (denemede tur başına hasar yaklaşık 34 → 14).
 - Kılıçlı keşiş (Usta Silahlar) bonus eylemini ok bonusuna harcamasın.
 
-Hepsi PR 4'ten sonra tek PR olarak konuşulacak (kullanıcı, 2026-12-25).
+Kullanıcı kararı (2026-12-25): üç PR, her biri tek kural sürümü. Güçlenen ve zayıflayan alt sınıflar `DENGE.md` "KUCUK-MOTOR" notunda; ölçüm sonra.
 
 ## PR 3: sayıları kullanıcının onayladığı satırlar (yapıldı)
 

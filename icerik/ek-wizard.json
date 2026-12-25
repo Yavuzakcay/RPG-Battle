@@ -1343,8 +1343,8 @@
             "en": "Time Shifting"
           },
           "description": {
-            "tr": "İnisiyatife Int ekler; 30 ft içindeki herhangi bir saldırı/save zarını yeniden attırırsın.",
-            "en": "You add Int to initiative; you force any attack or saving throw roll within 30 ft to be rerolled."
+            "tr": "İnisiyatife Int ekler; Tepkiyle 30 ft içindeki bir saldırı ya da kurtarma zarını yeniden attırırsın: düşmanın tutan zarını ya da senin veya dostunun tutmayan zarını; yeni zar geçerlidir.",
+            "en": "You add Int to initiative; as a Reaction you force an attack roll or saving throw within 30 ft to be rerolled: an enemy's success, or a failure of yours or an ally's; the new roll stands."
           },
           "status": "calisir",
           "ilkeller": [
@@ -1359,7 +1359,14 @@
               "etki": "zorlaSonuc",
               "sonuc": "basarisiz",
               "kim": "dusman",
-              "menzilFt": 30
+              "menzilFt": 30,
+              "s198": {
+                "yenidenAt": true,
+                "testler": [
+                  "saldiri",
+                  "kurtulma"
+                ]
+              }
             },
             {
               "tur": "zarYenile",
@@ -1601,8 +1608,8 @@
             "en": "Phoenix Apocalypse"
           },
           "description": {
-            "tr": "Savaşta bir kez, can 0 olunca infilak edersin (30 ft'e 8d6 Ateş + 4d6 Radiant, DEX kurtarması yarıya indirir); sonraki tur küllerden %50 canla dönersin.",
-            "en": "Once per battle, when you drop to 0 Hit Points you explode (8d6 Fire + 4d6 Radiant within 30 ft, a Dex save halves it); on your next turn you return from the ashes with 50% of your Hit Points."
+            "tr": "Savaşta bir kez, can 0 olunca infilak edersin (30 ft'e 8d6 Ateş + 4d6 Radiant, DEX kurtarması yarıya indirir); küllerden hemen %50 canla kalkarsın.",
+            "en": "Once per battle, when you drop to 0 Hit Points you explode (8d6 Fire + 4d6 Radiant within 30 ft, a Dex save halves it); you rise from the ashes at once with 50% of your Hit Points."
           },
           "status": "calisir",
           "ilkeller": [
