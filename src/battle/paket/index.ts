@@ -38,7 +38,7 @@ import { registerBuyuIsabet, registerHitHook, type HitAfter, type HitDealt } fro
 import { kucukMotorOn } from '../altSinifVeriSurum';
 import { registerCommandEnd, registerTurnStart } from '../turnHooks';
 import { registerAction } from '../ai/actions';
-import { dugmeGereksiz } from '../ai/kucukMotor200';
+import { bicakGereksiz, dugmeGereksiz } from '../ai/kucukMotor200';
 import { bondRecallEvents } from '../heldItems';
 import { p11On } from './p11';
 import { castOrigins } from './p11cast';
@@ -1511,6 +1511,7 @@ registerAction({
       const targets = need.target === 'enemy' ? h.foes.slice(0, 3) : need.target === 'ally' ? h.allies.filter((x) => x.hp < x.maxHp || d.prims.some((y) => y.p.tur !== 'iyilestirme')).slice(0, 3)
         : need.target === 'any' ? [...h.foes.slice(0, 2), ...h.allies.slice(0, 2)] : [null];
       for (const t of targets) {
+        if (t && bicakGereksiz(state, actor, d, t)) continue;
         if (!need.hex) { out.push({ ...base, ...(t ? { targetId: t.id } : {}) }); continue; }
         // Altıgen adayları: düşmanın kendisi (alan/yüzey) ya da düşmana bitişik boş altıgen (ışınlanma).
         const foe = h.foes[0];

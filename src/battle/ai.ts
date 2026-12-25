@@ -180,7 +180,7 @@ import { nefesSec } from './ai/nefesSec';
 import { sarjBekler } from './nefesKip';
 import { sheetFoe } from './create';
 import { izliGizli, karanlikAdimi } from './ai/karanlik194';
-import { lanetAdimi } from './ai/kucukMotor200';
+import { lanetAdimi, sisAdimi } from './ai/kucukMotor200';
 import { aramaAdimi, bulduYaklas, gizlenAdimi, menzilOf, siperYeri, uzakci, type GizliAraclari } from './ai/gizli191';
 import { yz121On } from './yz121Surum';
 import { kenarMi, yeniOzel } from './yeniImzaCore';
@@ -2478,7 +2478,10 @@ function kararVer(state: BattleState): Command {
   const dropped = ownDroppedNear(state, actor);
   if (dropped) { const pick: Command = { type: 'pick_up', actorId, objectId: dropped }; if (tryCmd(state, actor, pick).ok) return pick; }
   // Görev MALEK-CAGIRMA (185+): Çekirdek Kulu gibi sade birim (`summon.basit`) kısa yoldan karar verir (telefonda karar süresi).
-  const cmd0 = withMetamagic(state, actor, basitAdim(state, actor, end) ?? decide(state, actor, end), end);
+  const karar0 = withMetamagic(state, actor, basitAdim(state, actor, end) ?? decide(state, actor, end), end);
+  // Görev KUCUK-MOTOR 3 (200+): savaş boyu görünmezlik (Düşün Sisi), saldırı ya da tur sonu yerine.
+  const cmd0 = ['attack', 'end_turn'].includes(karar0.type) ? sisAdimi(state, actor, karar0.type === 'end_turn' || (actor.sneakAttackDice > 0 && sneakBonus(state, actor, karar0) === 0),
+    () => foesOf(state, actor), (c) => threatOf(state, c), (c) => tryCmd(state, actor, c).ok) ?? karar0 : karar0;
   // Kuyruk K73a (sürüm 62+): turu bitirmeden önce uçuşu bu tur bitenin (süre, zorunlu iniş) ya da konsantrasyonlu uçuşta canı
   // azalanın inişi (düşme riski yok).
   const cmd1 = cmd0.type === 'end_turn' && k73aOn(state) ? landCommand(state, actor) ?? cmd0 : cmd0;
