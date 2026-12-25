@@ -12,6 +12,18 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Bilinen sınır (var olan ilkel):** Floating Grimoire'ın yuvası, öbür yuva eşyaları gibi, en çok 4. seviyenin en yüksek yuvasına eklenir; motor o yuvanın harcanmış olduğunu denetlemez.
 - **İkon:** ruh çuvalının ağzındaki gri duman ve geyik tacındaki iki küçük macenta boşluk manifestteki `zeminBoya` ile temizlendi; çizimler yeniden boyanmadı.
 - **PR 2** (bütün canavarların eşyası) bu PR birleşince.
+## GORUNUM-SIRASI: savaş ekranı sonucu zar durmadan göstermez (2026-12-25; yalnız görünüm, kural, kayıt ve oda protokolü sürümü aynı)
+
+- **Hata:** zarlar dönerken can çubuğu düşmüş, ölen düşman kaybolmuş, durum rozeti ve büyünün alevi belirmiş oluyordu; hasar sayısı ve ✔/✖ işareti ise zardan sonra geliyordu.
+- **İki durum:** `state` motorun güncel hâli (tıklama, hedef seçimi, menü, önizleme, Game Master düğmeleri), `gosterilen` haritaya çizilen hâl (`src/ui/gorunumSirasi.ts`). Motor, kayıt ve oda bunu bilmez.
+- **An:** yeni gecikme yok; her yaratık kendi hasar sayısının ya da işaretinin var olan anında yeni hâline geçer. Çok vuruşta can her vuruşta ayrı iner. Yaratılan ya da kalkan zemin, yüzey patlaması ve bulunma tozu zarlar durunca; vurulan nesne kendi olayında.
+- **Beklemeyenler:** yaratığın kendi yürüyüşü, atlaması, ışınlanması. İtilme, düşme ve sürüklenme sonuçla birlikte.
+- **Gizlilik:** gizlenen düşman hemen kaybolur, bulunan düşman zarından önce belirmez. Odanın gizli can ayarı çizilen hâle de uygulanır.
+- **Hemen son hâl:** yeni komut, gizli sekme, açık zar ya da tepki istemi (fiziksel zar), savaşın bitmesi, kayıt açma, odaya dönüş, kapalı zar animasyonu.
+- **Bilinen sınır:** "Düşmanlar oynasın" zincirinde sonraki düşmanın komutu 0,2–0,3 sn sonra gelir ("yeni komutta hemen son hâl"), bu yüzden önceki düşmanın sonucu zarından önce görünür; yalnız zincirin son düşmanı bekler.
+- **Değişmeyen:** savaş günlüğü, kısa bildirimler ve tur şeridi sonucu hemen yazar (kullanıcı kararı: dokunulmadı).
+- **Yan düzeltme:** sayı, işaret, toz ve patlama öğeleri art arda gelen olaylarda ekran ağacında kalıyordu (görünmez, ama animasyon bütçesini yiyordu); her öğe kendi süresinde kalkar.
+- **Doğrulama:** `src/ui/gorunumSirasi.test.ts` (gerçek motor), `node scripts/gorunum-sirasi-e2e.mjs` gerçek tarayıcıda.
 
 ## EFEKT-GECIKME: bekleyen efekt sırası gelene dek görünmez (2026-12-25; yalnız görünüm, kural, kayıt ve oda protokolü sürümü aynı)
 
