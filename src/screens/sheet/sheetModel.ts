@@ -8,7 +8,7 @@ import { sheetClassName } from '../../ui/classLabel';
 import { classes, getRace, spells as allSpells, aciklamaOf } from '../../data';
 import srdSpecies from '../../../data/srd/species.json';
 import { ABILITIES, type Ability } from '../../rules/abilities';
-import { deriveStats, finalScores, proficientSkills, type CharacterSheet } from '../../rules/stats';
+import { deriveStats, finalScores, expertSkills, proficientSkills, type CharacterSheet } from '../../rules/stats';
 import { SKILLS, SKILL_IDS, skillBonus, type Skill } from '../../rules/skills';
 import { backgroundOf } from '../../rules/backgrounds';
 import { gainedFeatures } from '../../rules/classFeatures';
@@ -67,7 +67,7 @@ export function sheetModel(c: SavedCharacter, lang: Lang, opts: { carryRule?: Ca
   // Görev BECERI-SRD (D15): bonus savaştaki ortak yoldan (`skillBonus`: yetkin olunmayan beceride Jack of All Trades); yetkinlik
   // alt sınıf ve çoklu sınıf becerileri dahil (`proficientSkills`), alt soy eki yetkinlik sayılmaz.
   const prof = new Set(proficientSkills(sheet));
-  const exp = new Set(sheet.expertise ?? []);
+  const exp = new Set(expertSkills(sheet));
   const skills = SKILL_IDS.map((s) => ({ skill: s, name: SKILLS[s].name, bonus: skillBonus(d, s), proficient: prof.has(s), expertise: exp.has(s) }));
   const passive = 10 + skillBonus(d, 'perception');
   // Silah satırları: savaşçının saldırı seçenekleri (aynı hesap: yeterlilik, yetenek, büyülü bonus).

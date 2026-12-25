@@ -899,7 +899,8 @@ export const en: Strings = {
       magician: 'Magician (one extra Druid cantrip)', warden: 'Warden (Martial weapons and Medium armor)', 'primal-strike': 'Primal Strike (+1d8 elemental on one hit per turn)',
       arid: 'Arid (Fire)', polar: 'Polar (Cold)', temperate: 'Temperate (Lightning)', tropical: 'Tropical (Poison)' } as Record<string, string>,
     spellPickAuto: (l: number) => `Level ${l}: first prepared spell`,
-    wishPick: (n: number, k: number) => `Random list: choose ${n} spells you know or prepare (${k}/${n})`, wishSlot: (i: number) => `Spell ${i}`, wishEmpty: 'not chosen', storyTag: 'Story', metamagicPick: (n: number, k: number) => `Metamagic: choose ${n} options (${k}/${n})`,
+    wishPick: (n: number, k: number) => `Random list: choose ${n} spells you know or prepare (${k}/${n})`, wishSlot: (i: number) => `Spell ${i}`, wishEmpty: 'not chosen',
+    skillPick: (n: number) => `Choose ${n} skills:`, skillPickSlot: (i: number) => `Skill ${i}`, skillPickExpert: 'already proficient: Expertise', storyTag: 'Story', metamagicPick: (n: number, k: number) => `Metamagic: choose ${n} options (${k}/${n})`,
     invocationPick: (n: number, k: number) => `Eldritch Invocations: choose ${n} (${k}/${n})`,
     formPick: (n: number, k: number) => `Wild Shape forms: up to ${n} (${k}/${n}; if empty, the strongest are used)`,
     formTitle: 'Known Wild Shape forms', formCount: (n: number, k: number) => `(${k}/${n} chosen)`,
@@ -976,7 +977,7 @@ export const en: Strings = {
       title: 'Create character',
       exitTitle: 'Leave without saving?', exitText: 'Your changes will be lost.', exitStay: 'Keep editing', exitGo: 'Leave without saving',
       // Task SD3: simplified builder texts.
-      powers: 'Your class powers', featureLevel: (n: number) => `level ${n}`, packOffTag: 'not working (pack)',
+      powers: 'Your class powers', featureLevel: (n: number) => `level ${n}`, featureFull: (n: string) => `${n}: full text`, packOffTag: 'not working (pack)',
       moreFeatures: (n: number) => `More powers (${n})`, enName: (n: string) => `Rules name: ${n}`,
       metamagicFold: (n: number, k: number) => `Spell styles: ${k}/${n} chosen`,
       invocationFold: (n: number, k: number) => `Dark invocations: ${k}/${n} chosen`,

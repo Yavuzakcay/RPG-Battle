@@ -4,6 +4,7 @@
  */
 import { WeatherPicker } from '../ui/gm/WeatherPicker';
 import { kapaliHarita } from '../battle/hava';
+import { kampMorali } from '../app/kampMorali';
 import { NO_WEATHER } from '../map/weather';
 import { sheetClassLevel } from '../ui/classLabel';
 import { storedCarryRule } from '../ui/carrySetting';
@@ -439,8 +440,9 @@ export function GmScreen(props: {
           {tired.length > 0 && props.onUpdateCharacters && (
             <div className="gm-row">
               <small className="mute">{G.restNote}</small>
-              <button className="ghost" onClick={() => props.onUpdateCharacters?.(props.characters.map((c) =>
-                (tired.includes(c) ? yoldasDinlenmesi(alignmentLongRest({ ...c, status: longRestStatus(c.sheet, c.status) }), 'uzun', tired) : c)))}>{G.restAll}</button>
+              {/* Görev METIN-DUZELT: toplu uzun dinlenme kamp sayılır (Gece Şiiri, Gök Rehberi: `kampMorali`). */}
+              <button className="ghost" onClick={() => props.onUpdateCharacters?.(kampMorali(props.characters.map((c) =>
+                (tired.includes(c) ? yoldasDinlenmesi(alignmentLongRest({ ...c, status: longRestStatus(c.sheet, c.status) }), 'uzun', tired) : c)), !indoorMap))}>{G.restAll}</button>
             </div>
           )}
         </section>

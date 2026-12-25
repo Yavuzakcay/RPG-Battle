@@ -429,7 +429,7 @@ export interface ActiveEffect {
   /** Kuyruk K54c (Hükümdar Sözü): bu kimliğe ve onun `ft` içindeki dostlarına saldırılar dezavantajlı. */
   attackDisNear?: { id: string; ft: number };
   /** Kuyruk K54c (Yıldız Falı, Ölümsüz Taht): ilk saldırı/kurtulma zarı avantajlı ya da dezavantajlı; atılınca biter. */
-  firstRoll?: { mode: 'advantage' | 'disadvantage'; on: Array<'attack' | 'save'> };
+  firstRoll?: { mode: 'advantage' | 'disadvantage'; on: Array<'attack' | 'save' | 'check'> };
   /** Kuyruk K54c (Ferman): ek eylem bir kez (Haste ek eylem yolu; kullanılınca etki biter). */
   extraActionOnce?: boolean;
   /** Kuyruk K54c (Yazgı Mührü): mühürleyenin yeterliliği (dostların isabetine ek hasar) ve turun ilk saldırısı kendiliğinden isabet. */
@@ -1017,7 +1017,8 @@ export interface Combatant {
   /** Kuyruk K54b: Mevzi İşareti altıgeninde kurtulma bonusu (reducer sonu `syncAuras`). */
   wardSave?: number;
   /** Kuyruk K54b: Omuz Ver: başarısız kurtulmaya bonus verebilecek bağlı dost (reducer sonu `syncAuras`). */
-  shoulderBy?: { id: string; bonus: number };
+  /** `hepsi` (METIN-DUZELT, 200+): saldırı ıskasında ve kontrolde de; tepki verilmeden önce destek verene sorulur. */
+  shoulderBy?: { id: string; bonus: number; hepsi?: true };
   /** Kuyruk K54c (Geride Kalan): Moral/Yıpranmanın normal üst sınırı (Yaralı Kalp tavanı üçte bir; eksik puan bundan). */
   yipranmaNormal?: number;
   /** Kuyruk 18 H4: başka kattaki savaşçı (o katın harita kimliği) ve oradaki konumu. */
