@@ -24,7 +24,7 @@
     { "dosya": "onemli-16.jpg", "izgara": [2, 2], "kimlik": ["tyrannosaurus-rex", "giant-ape", "ankylosaurus", "triceratops"] },
     { "dosya": "onemli-17.jpg", "izgara": [2, 2], "kimlik": ["elephant", "mammoth", "giant-elk", "archelon"] },
     { "dosya": "onemli-18.jpg", "izgara": [2, 2], "kimlik": ["killer-whale", "giant-shark", "giant-crocodile", "giant-constrictor-snake"] },
-    { "dosya": "dev-1.jpg", "izgara": [1, 1], "kimlik": ["kraken"] },
+    { "dosya": "kraken.png", "izgara": [1, 1], "kimlik": ["kraken"] },
     { "dosya": "dev-2.jpg", "izgara": [1, 1], "kimlik": ["tarrasque"] },
     { "dosya": "dev-3.jpg", "izgara": [1, 1], "kimlik": ["purple-worm"], "zemin": "#00FF00" },
     { "dosya": "dev-4.jpg", "izgara": [1, 1], "kimlik": ["roc"] },
