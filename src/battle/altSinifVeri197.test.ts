@@ -228,9 +228,132 @@ describe('Warlock', () => {
     const e = arena('warlock', 'paradoks', 6, ESKI); saldir(e, kilic());
     expect(kayip(e)).toBe(16);
   });
+  it('Gecikmeli Darbe: büyü saldırısında da (Eldritch Blast); çok ışın isabetinde tek mühür; ıskada ve kurtarmalı büyüde yok; 196\'da büyüde yok', () => {
+    const dene = (v: number, spell: string, rng: Rng = mid, enemy: Partial<Combatant> = {}) => {
+      const r = arena('warlock', 'paradoks', 6, v, { ...spellHero([spell]), enemy: { hp: 300, maxHp: 300, ac: 5, weaponOptions: [club], ...enemy } });
+      cast(r, spell, { targetId: 'B' }, rng); same(r);
+      const vurus = kayip(r); const muhur = (r.c('B').effects ?? []).filter((e) => e.ongoing).length;
+      const tam = hiz(r, 'A');
+      until(r, 'B');
+      return { vurus, muhur, sonra: kayip(r) - vurus, yavas: hiz(r, 'B') === Math.floor(tam / 2) };
+    };
+    const a = dene(YENI, 'Eldritch Blast');
+    expect(a.vurus).toBeGreaterThan(6); // iki ışın
+    expect([a.muhur, a.sonra, a.yavas]).toEqual([1, 6, true]);
+    expect(dene(YENI, 'Eldritch Blast', low).sonra).toBe(0);
+    expect(dene(YENI, 'Poison Spray', mid, { ac: 40 }).sonra).toBe(0);
+    for (const s of ['Chill Touch', 'Poison Spray']) expect(dene(YENI, s).sonra, s).toBe(6);
+    expect(dene(YENI, 'Hex').muhur).toBe(0);
+    expect(dene(ESKI, 'Eldritch Blast').sonra).toBe(0);
+  });
+  it('Kara Sayıklama: 60 ft, tek WIS kurtarması, üç durum 1 dakika; her tur sonunda yeniden kurtarma, uzun dinlenmede bir; 196\'da iki kurtarma, hak yok', () => {
+    const dur = (r: Run) => ['Restrained', 'Blinded', 'Frightened'].filter((d) => (r.c('B').effects ?? []).some((e) => e.grants?.includes(d)));
+    const dene = (v: number, rng: Rng = mid, B = { col: 4, row: 3 }) => {
+      const r = arena('warlock', 'ruhsar', 14, v, { place: { B, C: { col: 0, row: 8 } } });
+      const evs = r.do(use(r, 'karanlik-hezeyan', 'eylem', v === YENI ? { to: B } : { targetId: 'B' }), rng); same(r);
+      return { r, kurtarma: evs.filter((e) => e.type === 'save_resolved').length };
+    };
+    const { r, kurtarma } = dene(YENI);
+    expect([kurtarma, dur(r)]).toEqual([1, ['Restrained', 'Blinded', 'Frightened']]);
+    expect([res(r, 'sayiklama'), hiz(r, 'B')]).toEqual([0, 0]);
+    r.fresh();
+    expect(r.try(use(r, 'karanlik-hezeyan', 'eylem', { to: { col: 4, row: 3 } })).ok, 'ikinci kez').toBe(false);
+    until(r, 'B'); until(r, 'A', low);
+    expect(dur(r), 'başarısız yeniden kurtarma').toHaveLength(3);
+    until(r, 'B'); until(r, 'A', high);
+    expect(dur(r), 'başarılı yeniden kurtarma').toEqual([]);
+    expect(dur(dene(YENI, high).r)).toEqual([]);
+    const uzun = dene(YENI).r; uzun.state = { ...uzun.state, round: uzun.state.round + 9 };
+    until(uzun, 'A', low);
+    expect(dur(uzun), '1 dakika').toEqual([]);
+    expect(dur(dene(YENI, mid, { col: 14, row: 3 }).r), '55 ft').toHaveLength(3);
+    const e = dene(ESKI);
+    expect([e.kurtarma, dur(e.r)]).toEqual([2, ['Blinded', 'Frightened']]);
+    expect(e.r.c('A').resources.sayiklama).toBeUndefined();
+  });
+  it('Küllerinden Doğuş: 0 HP\'de yarı can + 30 ft 2d8 + CHA Radiant (CON yarı) ve Blinded; dosta yok; Şifa Pınarı düşer; 196\'da patlama yok', () => {
+    const kor = (r: Run) => (r.c('B').effects ?? []).some((e) => e.grants?.includes('Blinded'));
+    const dene = (v: number, zar: number) => {
+      const r = arena('warlock', 'melek', 14, v, { place: { C: { col: 3, row: 4 } } });
+      const once = res(r, 'pinar');
+      until(r, 'B'); patch(r, 'A', { hp: 5, maxHp: 80 });
+      r.gm({ type: 'attack', actorId: 'B', targetId: 'A', option: club }, tepkili(null, zar)); same(r);
+      return { r, can: r.c('A').hp, hasar: kayip(r), dost: r.c('C').hp, kor: kor(r), harcanan: once - res(r, 'pinar') };
+    };
+    const a = dene(YENI, 0.5);
+    expect([a.can, a.hasar, a.dost, a.kor, a.harcanan]).toEqual([40, 12, 20, true, 1]);
+    until(a.r, 'A'); expect(kor(a.r), 'saldıranın sonraki turuna dek').toBe(true);
+    until(a.r, 'B'); expect(kor(a.r)).toBe(true);
+    until(a.r, 'A'); expect(kor(a.r), 'sonraki tur bitince').toBe(false);
+    const b = dene(YENI, 0.99);
+    expect([b.hasar, b.kor]).toEqual([9, false]);
+    const e = dene(ESKI, 0.5);
+    expect([e.can, e.hasar, e.kor]).toEqual([40, 0, false]);
+  });
+  it('Korku Kılığı: kılıktayken turda bir vuruşta WIS, hedefin sonraki turunun sonuna dek Frightened; kılıksız, kurtulunca ve 196\'da yok', () => {
+    const kork = (r: Run) => (r.c('B').effects ?? []).some((e) => e.grants?.includes('Frightened'));
+    const dene = (v: number, kilik: boolean, rng: Rng = mid) => {
+      const r = arena('warlock', 'gulyabani', 5, v);
+      if (kilik) r.do(use(r, 'dehset-sureti', 'bonus'));
+      r.events = [{ type: 'battle_started', state: r.state } as BattleEvent];
+      const kur = () => r.do({ type: 'attack', actorId: 'A', targetId: 'B', option: kilic() }, rng).filter((e) => e.type === 'save_resolved').length;
+      const ilk = kur();
+      r.state = { ...r.state, combatants: { ...r.state.combatants, A: { ...r.c('A'), economy: { ...r.c('A').economy, action: false } } } };
+      r.events = [{ type: 'battle_started', state: r.state } as BattleEvent];
+      return { r, ilk, ikinci: kur() };
+    };
+    const { r, ilk, ikinci } = dene(YENI, true);
+    expect([ilk, ikinci, kork(r)]).toEqual([1, 0, true]);
+    until(r, 'B'); expect(kork(r)).toBe(true);
+    until(r, 'A'); expect(kork(r)).toBe(false);
+    expect(kork(dene(YENI, false).r)).toBe(false);
+    const b = arena('warlock', 'gulyabani', 5, YENI, spellHero(['Eldritch Blast']));
+    b.do(use(b, 'dehset-sureti', 'bonus')); cast(b, 'Eldritch Blast', { targetId: 'B' }); same(b);
+    expect(kork(b), 'büyü saldırısı').toBe(true);
+    expect(kork(dene(YENI, true, high).r)).toBe(false);
+    expect(kork(dene(ESKI, true).r)).toBe(false);
+  });
+  it('Nekrotik Patlama: 0 HP\'de 1 HP + 30 ft 2d10 + CHA Necrotic (CON yarı), savaşta bir; dosta yok; 196\'da yalnız 1 HP', () => {
+    const dene = (v: number, zar: number) => {
+      const r = arena('warlock', 'gulyabani', 10, v, { place: { C: { col: 3, row: 4 } } });
+      until(r, 'B'); patch(r, 'A', { hp: 5, maxHp: 80 });
+      const vur = () => r.gm({ type: 'attack', actorId: 'B', targetId: 'A', option: club }, tepkili(null, zar));
+      vur(); same(r);
+      return { r, vur, can: r.c('A').hp, hasar: kayip(r), dost: r.c('C').hp };
+    };
+    const a = dene(YENI, 0.5);
+    expect([a.can, a.hasar, a.dost]).toEqual([1, 14, 20]);
+    a.r.fresh('B'); a.vur();
+    expect([a.r.c('A').hp, kayip(a.r)]).toEqual([0, 14]);
+    expect(dene(YENI, 0.99).hasar).toBe(11);
+    const e = dene(ESKI, 0.5);
+    expect([e.can, e.hasar]).toEqual([1, 0]);
+  });
 });
 
 describe('Wizard', () => {
+  for (const [ad, sub, feat, level, kaynak, uzakta, disari] of [
+    ['Büyüleyici Nazar', 'aldatma-ogretisi', 'hipnotik-bakis', 5, 'nazar', 4, 5],
+    ['Ani Donuş', 'zamanalti-ogretisi', 'anlik-durgunluk', 6, 'donus', 14, 0],
+  ] as const) it(`${ad}: hız 0 ve Incapacitated, hedefin sonraki turunun sonuna dek; menzil, kurtarma, yeterlilik bonusu kadar hak; 196'da hız kesilmez`, () => {
+    const inc = (r: Run) => (r.c('B').effects ?? []).some((e) => e.grants?.includes('Incapacitated'));
+    const dene = (v: number, col: number, rng: Rng = mid) => {
+      const r = arena('wizard', sub, level, v, { place: { B: { col, row: 3 } } });
+      const ok = r.try(use(r, feat, 'eylem', { targetId: 'B' })).ok;
+      if (ok) { r.do(use(r, feat, 'eylem', { targetId: 'B' }), rng); same(r); }
+      return { r, ok };
+    };
+    const { r } = dene(YENI, uzakta);
+    expect([inc(r), hiz(r, 'B'), res(r, kaynak)]).toEqual([true, 0, 2]);
+    until(r, 'B'); expect([inc(r), hiz(r, 'B')]).toEqual([true, 0]);
+    until(r, 'A'); expect([inc(r), hiz(r, 'B') > 0]).toEqual([false, true]);
+    for (let i = 0; i < 2; i++) { r.fresh(); r.do(use(r, feat, 'eylem', { targetId: 'B' })); }
+    r.fresh(); expect(r.try(use(r, feat, 'eylem', { targetId: 'B' })).ok, 'hak bitti').toBe(false);
+    expect(inc(dene(YENI, uzakta, high).r), 'kurtuldu').toBe(false);
+    if (disari) expect(dene(YENI, disari).ok, 'menzil dışı').toBe(false);
+    const e = dene(ESKI, uzakta).r;
+    expect([inc(e), hiz(e, 'B') > 0]).toEqual([true, true]);
+  });
   it('Muska Sahibi: büyü kurtarması avantajlı ve büyü hasarı yarım; büyü dışı kurtarmada avantaj yok; 196\'da tersi', () => {
     const dene = (v: number) => {
       const r = arena('wizard', 'siginak-ogretisi', 14, v, { place: { C: { col: 3, row: 5 } }, ally: { spellNames: ['Fireball'], spellSlots: [4, 4, 4], spellSaveDc: 15, casterTag: 'wizard' } as Partial<Combatant> });

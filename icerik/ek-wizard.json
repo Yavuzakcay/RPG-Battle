@@ -556,11 +556,19 @@
             "en": "Bewitching Gaze"
           },
           "description": {
-            "tr": "5 ft içindeki hedefe bakar, Wis save atamazsa hızı 0 olur ve Eylemsiz kalır.",
-            "en": "5 ft içindeki hedefe bakar, Wis save atamazsa hızı 0 olur ve Eylemsiz kalır."
+            "tr": "Eylemle 5 ft içindeki bir düşmana bakarsın (uzun dinlenmede yeterlilik bonusu kadar). WIS kurtarması atamazsa kendi sonraki turunun sonuna dek hızı 0 olur ve Eylemsiz (Incapacitated) kalır.",
+            "en": "As an Action you gaze at an enemy within 5 ft (a number of times equal to your Proficiency Bonus per Long Rest). On a failed Wis save its speed is 0 and it is Incapacitated until the end of its next turn."
           },
           "status": "calisir",
           "ilkeller": [
+            {
+              "tur": "kaynak",
+              "id": "nazar",
+              "ad": "Büyüleyici Nazar",
+              "sayi": "$pb",
+              "yenilenme": "uzun",
+              "surumMin": 197
+            },
             {
               "tur": "durumUygula",
               "tetik": "eylem",
@@ -570,7 +578,30 @@
                 "yetenek": "wis",
                 "dc": "buyu"
               },
-              "sure": 1
+              "sure": 1,
+              "s197": {
+                "kapali": true
+              }
+            },
+            {
+              "tur": "hasar",
+              "tetik": "eylem",
+              "hedef": "dusman",
+              "menzilFt": 5,
+              "zar": "0",
+              "hasarTuru": "psychic",
+              "save": {
+                "yetenek": "wis",
+                "dc": "buyu"
+              },
+              "basarisizDurum": "Incapacitated",
+              "basarisizHizCarpan": 0,
+              "basarisizSure": "hedefTurSonu",
+              "kaynak": {
+                "id": "nazar",
+                "maliyet": 1
+              },
+              "surumMin": 197
             }
           ]
         },
@@ -1355,11 +1386,19 @@
             "en": "Sudden Freeze"
           },
           "description": {
-            "tr": "60 ft içindeki yaratığı Con save atamazsa sonraki turuna kadar zaman küresinde dondurursun.",
-            "en": "60 ft içindeki yaratığı Con save atamazsa sonraki turuna kadar zaman küresinde dondurursun."
+            "tr": "Eylemle 60 ft içindeki bir düşmanı zaman küresinde dondurursun (uzun dinlenmede yeterlilik bonusu kadar). CON kurtarması atamazsa kendi sonraki turunun sonuna dek hızı 0 olur ve Eylemsiz (Incapacitated) kalır.",
+            "en": "As an Action you freeze an enemy within 60 ft in a sphere of time (a number of times equal to your Proficiency Bonus per Long Rest). On a failed Con save its speed is 0 and it is Incapacitated until the end of its next turn."
           },
           "status": "calisir",
           "ilkeller": [
+            {
+              "tur": "kaynak",
+              "id": "donus",
+              "ad": "Ani Donuş",
+              "sayi": "$pb",
+              "yenilenme": "uzun",
+              "surumMin": 197
+            },
             {
               "tur": "durumUygula",
               "tetik": "eylem",
@@ -1370,7 +1409,30 @@
                 "yetenek": "con",
                 "dc": "buyu"
               },
-              "sure": 1
+              "sure": 1,
+              "s197": {
+                "kapali": true
+              }
+            },
+            {
+              "tur": "hasar",
+              "tetik": "eylem",
+              "hedef": "dusman",
+              "menzilFt": 60,
+              "zar": "0",
+              "hasarTuru": "force",
+              "save": {
+                "yetenek": "con",
+                "dc": "buyu"
+              },
+              "basarisizDurum": "Incapacitated",
+              "basarisizHizCarpan": 0,
+              "basarisizSure": "hedefTurSonu",
+              "kaynak": {
+                "id": "donus",
+                "maliyet": 1
+              },
+              "surumMin": 197
             }
           ]
         },
