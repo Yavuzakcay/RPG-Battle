@@ -1889,6 +1889,8 @@ export interface BattleState {
    * yoksa 5 (eski kayıtlar ve bütün v1 haritalar). Okuma tek yerden: `src/rules/hexScale.ts`.
    */
   hexFeet?: number;
+  /** YZ-KARANLIK (194+, yalnız yapay zekâ): tarafların karanlıkta en son gördüğü ve baktığı yerler (`karanlikIz.ts`; reducer yazar, olay yok). */
+  karanlikIz?: Partial<Record<Side, import('./karanlikIz').KaranlikIz>>;
   /** Kuyruk 18 H4: bırakılan katların haritaları (harita kimliği → harita durumu). */
   floors?: Record<string, NonNullable<BattleState['map']>>;
   /**

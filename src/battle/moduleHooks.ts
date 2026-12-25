@@ -38,9 +38,12 @@ export type PassiveHook = (state: BattleState, watcher: Combatant, at: Offset) =
 
 /** YZ-GIZLI (191+): yaratığın bu tur bir düşmana en son göründüğü altıgen (`stealth.ts` kaydeder; `gizliIz.ts` okur). */
 export type GorulenHook = (state: BattleState, me: Combatant) => Offset | null;
-export const moduleSlots: { resolver: ResolverHook | null; readyCast: CastExec | null; readyChain: CastChain | null; gate: GateGuard | null; passive: PassiveHook | null; gorulen: GorulenHook | null } = { resolver: null, readyCast: null, readyChain: null, gate: null, passive: null, gorulen: null };
+/** YZ-KARANLIK (194+): karanlık kuralı var mı, görür mü, görüş menzili (altıgen); `maprules.ts` kaydeder, `karanlikIz.ts` okur. */
+export type KaranlikHook = { var: (state: BattleState) => boolean; gorur: (state: BattleState, a: Combatant, b: Combatant) => boolean; menzil: (state: BattleState, a: Combatant) => number };
+export const moduleSlots: { resolver: ResolverHook | null; readyCast: CastExec | null; readyChain: CastChain | null; gate: GateGuard | null; passive: PassiveHook | null; gorulen: GorulenHook | null; karanlik: KaranlikHook | null } = { resolver: null, readyCast: null, readyChain: null, gate: null, passive: null, gorulen: null, karanlik: null };
 export const registerPassivePerception = (f: PassiveHook): void => { moduleSlots.passive = f; };
 export const registerGorulenYer = (f: GorulenHook): void => { moduleSlots.gorulen = f; };
+export const registerKaranlik = (h: KaranlikHook): void => { moduleSlots.karanlik = h; };
 export const registerGateGuard = (g: GateGuard): void => { moduleSlots.gate = g; };
 export const registerResolver = (h: ResolverHook): void => { moduleSlots.resolver = h; };
 export const registerReadyCast = (f: CastExec): void => { moduleSlots.readyCast = f; };
