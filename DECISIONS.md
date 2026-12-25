@@ -2,6 +2,12 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## KUCUK-ARTIK-3: çağrılan yaratık adları, aktarıcı denetimi (2026-12-25; kural, kayıt ve oda protokolü sürümü değişmedi)
+
+- Ek paketin ve eşyanın çağırdığı yaratığın adı İngilizce arayüzde İngilizce ("Sadık Yoldaş" → "Loyal Companion"). Ad pakette zaten iki dilde; arayüz çağıranın taşıdığı paketten okur (`src/ui/reasons.ts` `adlariKoru`), ikinci tablo yok. Motorun yazdığı ad aynı.
+- Kilit testi (`src/ui/motorMetin.test.ts`) `icerik/ek-*.json` ve `data/items-*.json` içindeki bütün `yaratiklar`ı denetler.
+- Oda aktarıcısının tür denetimi her PR'da birleştirmeden önce çalışır (kullanıcı kararı): PR 276 ortak bir arayüz dosyasından aktarıcıya tarayıcı kodu taşıyıp deneme yayınını durdurmuştu.
+
 ## YZ-GIZLI (SIPER-GIZLEN PR-2): yapay zekâ gizleneni arar, siper ve Gizlen kullanır (2026-12-25; kural sürümü 191, kayıt sürümü aynı)
 
 - **Kapsam:** yalnız yapay zekâ kararı. Oyuncu komutları, kurallar, olay biçimi ve canavar verisi aynı; 190 ve altı savaş gizlenme değişikliği olmadan oynar.
