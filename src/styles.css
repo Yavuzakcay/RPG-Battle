@@ -358,6 +358,13 @@ input[type='number'] { width: 90px; }
 .token.burrowed .token-filter { opacity: 0.35; filter: grayscale(0.6) sepia(0.4); }
 .token.submerged .token-filter { opacity: 0.6; filter: hue-rotate(160deg) saturate(0.7); }
 .air-shadow { fill: #000; }
+/* SUZULME-GORUNUM: alçakta süzülen figür yavaşça iner çıkar, gölgesi aynı adımda küçülüp solar (değerler MapBattle `salStil`). */
+.token .salinir { animation: salin var(--sal-sure) ease-in-out var(--sal-bekle) infinite; }
+@keyframes salin { 0%, 100% { translate: 0 0; } 50% { translate: 0 calc(-1 * var(--sal)); } }
+.alcak-golge { transform-box: fill-box; transform-origin: 50% 50%; }
+.alcak-golge.salinir { animation: salin-golge var(--sal-sure) ease-in-out var(--sal-bekle) infinite; }
+@keyframes salin-golge { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(var(--sal-golge)); opacity: var(--sal-solma); } }
+@media (prefers-reduced-motion: reduce) { .token .salinir, .alcak-golge.salinir { animation: none; } }
 .air-tether { stroke: rgba(255, 255, 255, 0.5); stroke-width: 2; stroke-dasharray: 4 4; }
 /* GARGANTUAN-UCUS: havadakinin irtifa rozeti (okunur, koyu zemin). */
 .alt-pill { pointer-events: none; }

@@ -27,7 +27,7 @@ const BASE = import.meta.env.BASE_URL;
 const TRAVEL_MS = 320;
 
 type Pt = { x: number; y: number };
-interface Geo { hexCenter: (o: Offset) => Pt; tokenCenter: (c: Combatant) => Pt; hexW: number; hexH: number }
+interface Geo { hexCenter: (o: Offset) => Pt; tokenCenter: (c: Combatant) => Pt; hexW: number; hexH: number; /** Figürün çizildiği yer (havadaysa yukarıda; yoksa `tokenCenter`). */ drawnAt?: (c: Combatant) => Pt }
 
 /** Renk çarpanı filtresi (çizili duvar: Harita Öğretisi tonu). */
 function TintFilter({ color }: { color: string }) {
@@ -173,7 +173,7 @@ export function FxShots({ state, events, gecmisSonu, enabled, reduceMotion, geo,
 }) {
   const [live, setLive] = useState<Live[]>([]);
   // DONUSUM-ANIM: biçim değişimi ve diriltme jetonun kendi yerinde oynar (`JetonFigur`); yeni olaylar da buradan.
-  const ani = useDonusum({ state, events, gecmisSonu, acik: enabled && !reduceMotion, merkez: geo.tokenCenter, lead, Ciz: DonusumCizim });
+  const ani = useDonusum({ state, events, gecmisSonu, acik: enabled && !reduceMotion, merkez: geo.drawnAt ?? geo.tokenCenter, lead, Ciz: DonusumCizim });
   const donusen = useDonusumKayitlari();
   // Her efekt kendi süresi dolunca kalkar (arkadan gelen olay öncekinin zamanlayıcısını iptal etmez).
   const defter = useRef<ReturnType<typeof efektDefteri<Live>>>();

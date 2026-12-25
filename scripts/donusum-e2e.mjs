@@ -119,7 +119,7 @@ const goruldu = (p) => p.evaluate(() => window.__don.map((g) => ({ tur: g.tur, s
 /** Animasyonun belli anlarını dondurup jetonun çevresini çeker. */
 async function kareler(p, anlar, ad, ek = {}) {
   const kutu = await p.locator('[data-donusum]').evaluate((e, pay) => {
-    const h = e.closest('.token').querySelector('.ring'), m = h.parentNode.closest('g:not(.token-filter)').getScreenCTM();
+    const h = e.closest('.token').querySelector('.ring'), m = e.closest('.token').getScreenCTM();
     const o = new DOMPoint(h.cx.baseVal.value, h.cy.baseVal.value).matrixTransform(m), cx = o.x, cy = o.y, r = pay * h.r.baseVal.value * m.a * 1.6;
     // Kare ekranın dışına taşmaz (büyük jeton harita kenarında olabilir).
     const x = Math.max(0, cx - r), y = Math.max(0, cy - r * 1.05);

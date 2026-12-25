@@ -2,6 +2,16 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## SUZULME-GORUNUM: alçakta süzülen jeton gerçekten havada (2026-12-25; yalnız görünüm, kural ve kayıt sürümü aynı)
+
+- **Kapsam:** irtifası 10 ft ve altı olan uçan, `hovers()` olan ve süzülen boss (Malek). Daha yüksekte uçanın çizimi (kendi resmi gölge, ip, sağa kayma) aynen durur.
+- **Altın Malek (yorum):** kendi turunda 15 ft'teyken de yeni çizimde, yalnız biraz daha yüksek; yoksa her tur iki çizim arasında zıplardı.
+- **Girmeyenler (yorum):** duvara tutunan ve kat ya da sur üstünde duran yaratık havada değildir, eski çizimde kalır.
+- **Gölge:** yumuşak oval, yaratık yerde dursaydı ayak çizgisinin olacağı yerde; eni figürün yarısı. Ayakla arası figür boyunun beşte biri, gölgenin üst kenarından ölçülür.
+- **Harita üst kenarı:** figürün başı kesilecekse figür daha az kalkar, gölge o kadar aşağı iner; aradaki boşluk aynı kalır.
+- **Salınım:** 3,6 saniyede bir, figür boyunun %3'ü; figür ile gölge aynı adımda. Uyuyan ve taşlaşmış jeton da sallanmaz (yorum).
+- **Halka:** sıra, hedef ve seçim halkası gölgenin çevresinde; can çubuğu ve rozetler figürle yükselir, sallanmaz.
+- **Sayılar:** `data/token-sizes.json` `havada.alcak`.
 ## BOYUT-GERCEK: Large Form ve Enlarge/Reduce boyutu gerçekten değiştirir (2026-12-25; kural sürümü 189, kayıt sürümü aynı)
 
 - **Boyut (SRD 5.2.1):** etki sürerken yaratık bir kademe büyür ya da küçülür: kapladığı altıgenler, yakalama ve itme sınırı, dar geçit, binek kuralı, taşıma ve jeton boyu yeni boyuta bakar. Hasar zarı, hız ve avantajlar eskisi gibi, bir kez.
