@@ -255,7 +255,7 @@ function kayit(y) {
       damage: `${ABIL_EN[n.yetenek]} Saving Throw: DC ${T.dc}, ${alanEn(n.alan)}. Failure: ${dice ? `${avg(dice)} (${dice}) ${EN_TUR(n.tur)} damage` : 'no damage'}${kosulTxt ? ` and ${kosulTxt}` : ''}.${half ? ' Success: Half damage.' : ''}`,
       save: { ability: n.yetenek, dc: T.dc, halfOnSave: half }, ranged: true, range: [r, r], ...(dice ? { damageDice: dice, damageType: n.tur } : {}),
       ...(n.recharge ? { recharge: n.recharge } : {}), repeat: 0, area: n.alan };
-    if (n.kosul?.length) riders[n.ad] = { conditions: n.kosul.map((c) => ({ condition: c.condition, owner: 'target', ...(c.saveEnds ? { saveEnds: { ability: n.yetenek, dc: T.dc }, maxRounds: c.maxRounds ?? 10 } : { end: c.end ?? 'turnEnd', rounds: c.rounds ?? 1 }) })), status: 'uygulandı' };
+    if (n.kosul?.length) riders[n.ad] = { conditions: n.kosul.map((c) => ({ condition: c.condition, owner: 'target', ...(c.saveEnds ? { saveEnds: { ability: n.yetenek, dc: T.dc }, maxRounds: c.maxRounds ?? 10, ...(c.eski ? { eski: c.eski } : {}) } : { end: c.end ?? 'turnEnd', rounds: c.rounds ?? 1 }) })), status: 'uygulandı' };
     if (n.a2) a2[n.ad] = n.a2;
     return { atk, n };
   });
@@ -268,10 +268,20 @@ function kayit(y) {
     const parts = attacks.filter((a) => a.repeat > 0).map((a) => (dil === 'en' ? `${SAYI_EN[a.repeat]} ${a.name} attack${a.repeat > 1 ? 's' : ''}` : `${SAYI_TR[a.repeat]} ${a.name}`));
     return dil === 'en' ? `The ${y.en} makes ${parts.join(' and ')}.` : `${parts.join(' ve ')} saldırısı yapar.`.replace(/^./, (c) => c.toUpperCase());
   };
+  // METIN-DUZELT PR B: isabette yakalayan saldırının satırı bunu da söyler (boyut sınırı, kaçış DC, Restrained).
+  const BOY_TR = { S: 'Small', M: 'Medium', L: 'Large', H: 'Huge' };
+  const tutma = (a, dil) => {
+    const g = riders[a.name]?.grapple;
+    if (!g) return '';
+    const boy = g.maxSize ? BOY_TR[g.maxSize] : '';
+    return dil === 'en'
+      ? ` ${boy ? `If the target is ${boy} or smaller, it` : 'The target'} has the Grappled condition (escape DC ${g.escapeDc})${g.restrained ? ' and the Restrained condition until the grapple ends' : ''}.`
+      : ` ${boy ? `${boy} ya da daha küçük hedef` : 'Hedef'} yakalanır (Grappled, kaçış DC ${g.escapeDc})${g.restrained ? '; tutulurken Restrained olur' : ''}.`;
+  };
   const trSaldiri = (a) => (a.ranged
     ? `Menzilli saldırı +${a.bonus}, menzil ${a.range[0]}/${a.range[1]} ft; isabette ${spaced(a.damageDice)} ${TR_TUR[a.damageType]} hasar.`
-    : `Yakın dövüş saldırısı +${a.bonus}, erişim ${a.reachFt} ft; isabette ${spaced(a.damageDice)} ${TR_TUR[a.damageType]}${a._ek ? `, ayrıca ${a._ek}` : ''} hasar.`);
-  const enSaldiri = (a) => (a.ranged ? `Ranged Attack Roll: +${a.bonus}, range ${a.range[0]}/${a.range[1]} ft. Hit: ${a.damage}` : `Melee Attack Roll: +${a.bonus}, reach ${a.reachFt} ft. Hit: ${a.damage}`);
+    : `Yakın dövüş saldırısı +${a.bonus}, erişim ${a.reachFt} ft; isabette ${spaced(a.damageDice)} ${TR_TUR[a.damageType]}${a._ek ? `, ayrıca ${a._ek}` : ''} hasar.${tutma(a, 'tr')}`);
+  const enSaldiri = (a) => (a.ranged ? `Ranged Attack Roll: +${a.bonus}, range ${a.range[0]}/${a.range[1]} ft. Hit: ${a.damage}` : `Melee Attack Roll: +${a.bonus}, reach ${a.reachFt} ft. Hit: ${a.damage}${tutma(a, 'en')}`);
   const efsAtk = attacks.find((a) => !a.ranged) ?? attacks[0];
   const efsTr = y.saldiri[efsAtk._k][1];
   const features = [

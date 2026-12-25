@@ -100,7 +100,7 @@ export interface ActiveEffect {
   /** A1: bu büyüye (SRD kimliği) karşı save'i başardı; büyü onu yeniden hedefleyemez (Eyebite `repeat.noRetarget`). */
   resisted?: string;
   concentration?: string;
-  dice?: { die: string; sign: 1 | -1; on: Array<'attack' | 'save' | 'check'>; skill?: string; single?: boolean;
+  dice?: { die: string; sign: 1 | -1; on: Array<'attack' | 'save' | 'check'>; skill?: string; single?: boolean; /** Görev METIN-DUZELT PR B: bu adlı büyünün zarıyla birikmez (o varken atılmaz). */ birikmez?: string;
     /** Görev BOSS-ESYA-KANCA (113): yalnız bu yeteneğin kurtarma zarına (Kâbus Sisi: WIS). */ ability?: Ability };
   reduce?: { die: string; types: string[]; spent?: boolean };
   tempHp?: number;
@@ -880,6 +880,10 @@ export interface CombatantAttack {
   dostIyilestir?: import('../data/types').DostIyilestir;
   /** NEFES-IKI-KIP eki 2 (Star Flame Breath): hasar hedefin direncini ve bağışıklığını (emme dahil) yok sayar; zayıflık işler. */
   direncYokSay?: true;
+  /** Görev METIN-DUZELT PR B (201+): alandaki dostlar (kendisi hariç) bu kadar geçici can kazanır, hasardan önce. */
+  dostGecici?: number;
+  /** Görev METIN-DUZELT PR B (201+): yalnız tuttuğu yaratığa yapılır; değer en büyük hedef boyu. */
+  tuttugu?: import('../data/types').CreatureSize;
   /** NEFES-IKI-KIP: hedefin herhangi bir hasar türüne zayıflığı ve kurtarma dezavantajı bu saldırıda işler. */
   herZayiflik?: true;
   /** NEFES-IKI-KIP: saldırının kendi ek hasar zarları (yoksa `data/katalog-gucler.json` `saveEk`, saldırı adıyla). */
@@ -2043,6 +2047,8 @@ export interface AttackOption {
   hitExtra?: { label: string; expr: string; type: string };
   /** Görev KANCA-122 (122+; paket `ekSaldiri.silah.yakinDezavantajYok`): yanında düşman varken menzilli saldırı dezavantajsız. */
   noAdjacentDis?: boolean;
+  /** Görev METIN-DUZELT PR B (201+): bu silahla kritik eşiği (19: doğal 19–20). */
+  critOn?: number;
   /** Görev MAHSER-YOL-A PR2: güçlendirmelerle toplam isabet bonusunun tavanı (Kar Yemini 17). */
   isabetTavan?: number;
 }
@@ -2249,6 +2255,8 @@ export type Command =
       free?: boolean;
       /** Hazırla (Ready, sürüm 90): tutulan büyünün salınması (iç komut; slot hazırlarken harcandı, sıra dışı). Dışarıdan gönderilemez. */
       fromReady?: boolean;
+      /** Görev METIN-DUZELT PR B (201+, iç komut): Spell-Reflecting Crystal Shell'den geri seken büyü (atıcı kendi hedefi olur; dışarıdan reddedilir). */
+      sekti?: true;
       /** K11: Transmuted Spell'in hedef türü. */
       transmute?: string;
       /** Kuyruk 19 (11–20): Overchannel (Evoker 14): hasar zarları en yüksek. */

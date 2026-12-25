@@ -1131,6 +1131,11 @@ export interface Item {
   bonus?: { armor?: number; shield?: number; weapon?: number; spell?: number;
     /** Görev MORA-CUBBE-VE-DENGE 3b (118+; `moraDengeSurum.ts`): büyü saldırısı ve büyü DC'si ayrı bonus (`spell` ikisine birden). */
     spellAttack?: number; spellDc?: number; /** Görev TE99 (99+): `weapon` bonusu yalnız cephaneli silaha (Ammunition, +N). */ ammoOnly?: boolean };
+  /**
+   * Görev METIN-DUZELT PR B (201+): bağlı silahın kartında yazan kalan özellikleri: `kritik` bu silahla kritik eşiği (19: doğal 19–20),
+   * `yakinDezYok` 5 ft içindeki düşman menzilli saldırıya dezavantaj vermez, `ustalik` taban silahın ustalığının yerine, `bonus` saldırı ve hasar.
+   */
+  silahEk?: { kritik?: number; yakinDezYok?: true; ustalik?: string; bonus?: number };
   /** Kuyruk 19: silah isabetinde ek hasar (Flame Tongue, Dragon Slayer…); `vs` yaratık türleri; `ranged`/`melee` silah türü. */
   onHit?: { dice: string; type: string; vs?: string[]; ranged?: boolean; melee?: boolean; label?: string; /** yalnızca doğal 20 */ critOnly?: boolean;
     /** Görev TE99 (99+): yalnız cephaneli silahın isabetinde (Ammunition of Slaying). */ ammo?: boolean;
@@ -1236,6 +1241,10 @@ export interface MonsterAttack {
   dostIyilestir?: DostIyilestir;
   /** NEFES-IKI-KIP eki 2 (Star Flame Breath): hasar hedefin direncini ve bağışıklığını (emme dahil) yok sayar; zayıflık işler. */
   direncYokSay?: true;
+  /** Görev METIN-DUZELT PR B (201+): alandaki dostlar (kendisi hariç) bu kadar geçici can kazanır, hasardan önce (Sigma: Rainbow Burst). */
+  dostGecici?: number;
+  /** Görev METIN-DUZELT PR B (201+): yalnız tuttuğu (Grappled) yaratığa yapılır; değer en büyük hedef boyu (Fling, Abyssal Swallow). */
+  tuttugu?: CreatureSize;
   /** NEFES-IKI-KIP: hedefin herhangi bir hasar türüne zayıflığı ve kurtarma dezavantajı bu saldırıda işler. */
   herZayiflik?: true;
   /** NEFES-IKI-KIP: saldırının kendi ek hasar zarları (yoksa `data/katalog-gucler.json` `saveEk`, saldırı adıyla). */
@@ -1278,6 +1287,8 @@ export interface Faz2Block {
   efsaneviEk?: number;
   /** Günlük ve kart metni. */
   not?: { tr: string; en: string };
+  /** METIN-DUZELT PR B: metin düzeltildiyse `surum` altındaki savaşın eski metni (savaşçıya yazılmaz; `faz2Kopya`). */
+  notEski?: { surum: number; tr: string; en: string };
   /** YAKINDA-SIFIR Tur 7: blok bu kural sürümünden önce yok sayılır (Bölük kuralı 136). */
   surum?: number;
 }

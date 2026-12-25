@@ -13,10 +13,11 @@
 import { helpBase, helpFor, helpUsed } from './helpCheck';
 import { grappleCapReached } from './katalog110';
 import { cuttingWordsCheck } from './reactions';
+import { metinDuzelt2On } from './metinDuzelt2Surum';
 import { formMonsterId } from './shapeMonsterCore';
 import { ws92On } from './ws92Surum';
 import { adjacent3D, k73bOn } from './adjacency';
-import { checkBase } from './ruleVersion';
+import { checkBase, ruleVersion } from './ruleVersion';
 import { extrasTotal, rollExtras } from '../rules/attack';
 import { finishCheck, saveDice } from './effectDice';
 import type { Ability } from '../rules/abilities';
@@ -129,7 +130,8 @@ export function dragEvents(before: BattleState, after: BattleState, events: Batt
   const out: BattleEvent[] = [];
   for (const e of events) {
     if (e.type !== 'moved' || e.path.length === 0) continue;
-    const held = Object.values(after.combatants).filter((c) => c.grapple?.by === e.actorId && c.pos);
+    // Görev METIN-DUZELT PR B (201+): sırtındaki yapışmış binici sürüklenmez, bineğiyle gider (Lake Horse).
+    const held = Object.values(after.combatants).filter((c) => c.grapple?.by === e.actorId && c.pos && !(c.riding === e.actorId && metinDuzelt2On(after)));
     for (const c of held) {
       const from = before.combatants[e.actorId]?.pos;
       const to = e.path.length >= 2 ? e.path[e.path.length - 2] : from;
@@ -200,8 +202,14 @@ export function riderConditionEvents(
   if (spec.conditions?.length && !attackEffect(monsterId, attackName)) {
     const ok = !spec.conditionSave || saveFails(target, spec.conditionSave, rng, out, spec.conditions[0]?.condition ?? '');
     if (ok) {
-      for (const c of spec.conditions) {
+      for (const c0 of spec.conditions) {
+        const c = c0.eski && ruleVersion(state) < c0.eski.surum ? { ...c0, maxRounds: c0.eski.maxRounds } : c0;
         const save = typeof c.saveEnds === 'object' ? c.saveEnds : undefined;
+        // Görev METIN-DUZELT PR B (201+): süresi yazılmamış Prone (kaya Cuggulunun Grit Burst'ü) kalkana dek sürer, sayaçla bitmez.
+        if (c.condition === 'Prone' && metinDuzelt2On(state) && !c.end && !c.rounds && !c.saveEnds && !c.maxRounds) {
+          out.push({ type: 'condition_changed', targetId: target.id, condition: 'Prone', present: true, reason: label });
+          continue;
+        }
         out.push({ type: 'condition_changed', targetId: target.id, condition: c.condition, present: true, reason: label, sourceId: actor.id,
           timer: makeTimer(state, c, c.condition, actor.id, target.id, label, save) });
       }

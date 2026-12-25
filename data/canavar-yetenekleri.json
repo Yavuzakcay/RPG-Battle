@@ -1841,6 +1841,7 @@
     "conditions": [
      "Frightened"
     ],
+    "hedefTurSonu": true,
     "noHalf": true,
     "basariBagisik": true
    }

@@ -2,6 +2,29 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## METIN-DUZELT PR B: katalog eşyaları ve bizim yaratıklar (2026-12-25; kural sürümü 201, kayıt sürümü aynı)
+
+- **Kapsam:** METIN-DENETIM-2 raporunun 2. ve 3. grubu. Eşyalarda 33 satırın 31'i, yaratıklarda 27 satırın 23'ü kapandı; ters yöndeki bilgiler kartlara yazıldı (yaratıklar TR ve EN; katalog eşyasının kartı yalnız Türkçe, İngilizcesi zaten yok). Satır başına sonuç ve yapılmayanların nedeni raporda. `icerik/ek-*.json`, `src/battle/paket/` ve `data/monsters.json` değişmedi.
+- **"1 tur" (eşya güçleri):** kullananın bir sonraki turunun başına dek (SRD "1 round"); sıra ne olursa olsun herkes bir tur oynar. Kartı "o tur" diyen güçler eskisi gibi. "N tur" süren hasar ve iyileşme engeli tam N kez işler. Alt sınıf paketlerindeki aynı satırlar kapsam dışı (4. grup).
+- **Büyülenen düşman büyüleyene saldıramaz:** ortak kuralda (`range.ts`), eşya ve alt sınıf güçlerinin hepsinde. Gölge İrfanı ile Peri Cazibesi'ni 198 zaten paket verisiyle düzeltmişti; ikisi çakışmaz.
+- **"Saldırına ekle" diyen eşya gücü büyü saldırısında da** (yalnız kartı büyüyü ayırmayan eşyalarda). Önce eşyanın kaynakları eklenir, sonra 198'in tepkiyle dezavantajı sorulur: zaten dezavantajlı saldırıda tepki boşa gitmez.
+- **Eşya yükü:** 12 eşyanın yükü her savaşta kendiliğinden doluyordu; artık karakterde kalır ve kartındaki gibi dinlenmede dolar (sürümden bağımsız).
+- **Yorumlar:**
+  - *Titan, Ocean-Nightmare:* "dokunaçlardan birinin yerine": her seçenek çok saldırıda en çok bir kez; Fling ve Abyssal Swallow yalnız tutulan yaratığa.
+  - *Ten Seals Burst:* alandaki dost zarar görmez, 100 can iyileşir. *Rainbow Burst:* dost önce 30 geçici can alır, hasarın kalanı işler (kartın söylediği sıra).
+  - *Wing Storm, Ember Wing Flap:* uçuş yalnız yaratığın yakın dövüş erişiminde düşman yokken.
+  - *Gamma:* binicisi üstündeyken kuvvet hasarına hep bağışık. *Rainbow Burst'ün "yeri açığa çıkar"ı* yalnız görünmez ya da gizlenmiş hedefte.
+  - *Kristal Kabuk:* tek hedefli, kurtarma isteyen büyü seker; alan büyüsü sekmez.
+  - *Yeti, Chilling Gaze:* süre kartta yok; motorun genel sınırı (1 dakika) ve her tur sonunda yeniden kurtarma.
+- **Cosmic Phoenix:** son düşman olarak 0 HP'ye inince savaş bitiyor, Rebirth from Ashes hiç işlemiyordu. Artık yumurta çatlayana ya da kırılana dek savaş sürer.
+- **Denetimin iki yanlışı düzeltildi:** Zırh Kıran Balyoz'un direnç delmesi "her silahta" değil, hiçbir silahta işlemiyordu; Cosmic Phoenix'in doğuşu "çalışıyor" yazılmıştı.
+- **Faz metni sürümlü:** faz bloğunun metni günlüğe ve süren etkinin adına da giriyor. Düzeltilen dört fazda eski savaş eski metnini görür (`notEski`, `faz2Surum.ts` `faz2Kopya`).
+- **On kalkanın +2 AC'si** sihirli, kalkanın kendi +2'sine ek (2026-11-26 kararı, K8). Değer aynı; kart artık toplam +4'ü yazıyor.
+- **Kartta olmayan sayı eklenmedi.** Kullanıcı kararı bekleyenler: 27 eşyanın sınıf koşulu, Judgment ve Ten Seals Breath'in sütun kipinin menzili, Magic Resistance ile Legendary Resistance'ın sırası (bütün efsanevi yaratıklarda ortak).
+- **Güçlenenler (denge ölçülmedi):** Hex on taşın hepsini taktığı için günde birer kez on alan gücü daha kullanır; korkutan bakışlı üç ejderha bakıştan sonra bütün saldırılarını yapar.
+- **Eski kayıt ve replay:** 198 kuralıyla bütün SRD dışı yaratıklar, 26 kâğıt düşman, bütün eşyalar ve 13 alt sınıf `birlesik`'le birebir karşılaştırıldı; iki fark var: eskiden hata veren Sessiz İğne Üfleci (ve bağlı Blowgun) artık her sürümde atılıyor, iki Gamma ejderhasının nefes açıklaması yeni metinle. Regresyon: değişen güç yokken 201 = 200 (Çöl, Kale, Mağara, Orman 5 ft; Orman 3 ft).
+- **Doğrulama:** `src/battle/esya201.test.ts`, `yaratik201.test.ts`, 198–200'ün testleri, eski kayıt testi ve ilgili 142 test dosyası, regresyonlar 201 = 200, 200 = 199, 199 = 198, 198 = 197, typecheck, içe aktarma testleri, aktarıcı denetimi, build (ana parça 498,02 / 500 kB), check:harita 186/186. check:ses atlandı (ilgisiz). `faz2Regresyon`, `katalog109Regresyon` ve `katalog110Regresyon` `birlesik`'in kendisinde de kırmızı (#288'den beri altın dosya yenilenmedi); bu işle ilgisi yok.
+
 ## METIN-DUZELT PR A: bizim 13 alt sınıf (2026-12-25; kural sürümü 200, kayıt sürümü aynı)
 
 - **Kapsam:** METIN-DENETIM-2 raporunun 1. grubu: kartında yazıp oyunda olmayan 24 satır ve oyunda olup kartta yazmayan 17 satır. Hepsi kapandı; satır başına sonuç raporun son sütununda. `icerik/ek-*.json` ve `src/battle/paket/` değişmedi. Katalog eşyaları ve yaratıklar PR B'de.

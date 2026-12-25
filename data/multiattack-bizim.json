@@ -1,0 +1,11 @@
+{
+ "_not": "Görev METIN-DUZELT PR B (kural sürümü 201+): SRD dışı yaratıklarımızın Multiattack planı, kartlarında yazdığı gibi. Elle yazılır (SRD'ninki data/multiattack.json, betikten). Alanlar src/battle/monsters.ts MultiSpec; ekOnce: ek kullanım (bakış) saldırılardan önce; yerineEnCok: en çok bu kadar saldırının yerine başka bir eylem.",
+ "tutsak-dragon": { "total": 3, "names": ["Bite", "Claw"], "max": { "Bite": 1, "Claw": 2 }, "extra": ["Crushing Presence"], "ekOnce": true },
+ "dragon-of-hexonia-a": { "total": 4, "names": ["World-Breaker Bite", "Shaper Claw", "Landslide Tail"], "max": { "World-Breaker Bite": 1, "Shaper Claw": 2, "Landslide Tail": 1 }, "extra": ["Sovereign Presence"], "ekOnce": true },
+ "dragon-of-hexonia-b": { "total": 4, "names": ["World-Breaker Bite", "Shaper Claw", "Landslide Tail"], "max": { "World-Breaker Bite": 1, "Shaper Claw": 2, "Landslide Tail": 1 }, "extra": ["Sovereign Presence"], "ekOnce": true },
+ "titan-of-nightmare": { "total": 3, "names": ["Eldritch Tentacle"], "max": { "Eldritch Tentacle": 3 }, "extra": ["Maddening Gaze"], "ekOnce": true,
+  "replace": [{ "name": "Abyssal Swallow", "cost": 1 }, { "name": "Void-Lightning Strike", "cost": 1 }, { "name": "Cosmic Fling", "cost": 1 }], "yerineEnCok": 2 },
+ "ocean-nightmare": { "total": 3, "names": ["Tentacle"], "max": { "Tentacle": 3 }, "replace": [{ "name": "Storm Lightning", "cost": 1 }, { "name": "Fling", "cost": 1 }], "yerineEnCok": 1 },
+ "ocean-nightmare-open-sea": { "total": 3, "names": ["Tentacle"], "max": { "Tentacle": 3 },
+  "replace": [{ "name": "Abyssal Swallow", "cost": 1 }, { "name": "Storm Lightning", "cost": 1 }, { "name": "Fling", "cost": 1 }], "yerineEnCok": 1 }
+}

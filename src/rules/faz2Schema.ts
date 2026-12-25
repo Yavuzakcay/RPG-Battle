@@ -6,7 +6,7 @@ import { parseDice } from './dice';
 
 const LISTS = ['direncEkle', 'direncKaldir', 'zayiflikEkle', 'zayiflikKaldir', 'bagisiklikEkle', 'bagisiklikKaldir'] as const;
 const DICE = ['geciciCan', 'saldiri', 'hasar'] as const;
-const KNOWN = new Set<string>(['esik', 'ac', 'hasarTuru', 'nefesDoldur', 'nefesAlan', 'efsaneviEk', 'not', ...LISTS, ...DICE]);
+const KNOWN = new Set<string>(['esik', 'ac', 'hasarTuru', 'nefesDoldur', 'nefesAlan', 'efsaneviEk', 'not', 'notEski', ...LISTS, ...DICE]);
 
 const diceOk = (v: unknown): boolean => {
   if (typeof v === 'number') return Number.isFinite(v);
@@ -73,6 +73,10 @@ function blockErrors(block: unknown, where: string, faz: boolean): string[] {
   if (b.not !== undefined) {
     const n = b.not as Record<string, unknown> | null;
     if (!n || typeof n !== 'object' || typeof n.tr !== 'string' || typeof n.en !== 'string') out.push(`${where}.not: { tr, en } olmalı`);
+  }
+  if (b.notEski !== undefined) {
+    const n = b.notEski as Record<string, unknown> | null;
+    if (!b.not || !n || typeof n !== 'object' || !Number.isInteger(n.surum) || typeof n.tr !== 'string' || typeof n.en !== 'string') out.push(`${where}.notEski: { surum, tr, en } olmalı (\`not\` ile birlikte)`);
   }
   return out;
 }

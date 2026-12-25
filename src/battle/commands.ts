@@ -126,6 +126,8 @@ import { cagirOn } from './cagirSurum';
 import { yakindaOn } from './yakindaSurum';
 import { zihinHitReset } from './zihinCore';
 import { yukKorumaEvents } from './yukKoruma';
+import { esyaOlaylari } from './esyaOlay201';
+import { kendiMerkezinde } from './esya201';
 import { poolCreateEvents, poolSyncEvents } from './hpPool';
 import { executeSetupSummon, executeSummonMove, summonCleanup } from './summons';
 import { carryCleanupEvents, executeSetObjectWeight } from './nesneAgirlik';
@@ -260,7 +262,10 @@ export function execute(state: BattleState, cmd: Command, ctx: CommandContext, r
   if (execDepth === 0) { zihinHitReset(); olayBellegiAc(); }
   execDepth++;
   try {
-    const r = executeOuter(state, cmd, ctx, rng);
+    const r0 = executeOuter(state, kendiMerkezinde(state, cmd), ctx, rng);
+    // Görev METIN-DUZELT PR B (201+): eşya güçlerinin kartında yazan kalan parçalar ("1 tur" süresi, ek etki; `esyaOlay201.ts`).
+    const esya = r0.ok && execDepth === 1 ? esyaOlaylari(state, cmd, r0.events, rng) : null;
+    const r: CommandResult = esya ? { ok: true, events: esya, state: applyEvents(state, esya) } : r0;
     // Görev HARIS-ESYA (180+): Use Magic Device: yük harcayan her eşya gücünde 1d6 = 6 ise yük harcanmaz.
     const korunan = r.ok && execDepth === 1 ? yukKorumaEvents(state, r.events, rng) : null;
     return korunan ? { ok: true, events: korunan, state: applyEvents(state, korunan) } : r;
@@ -332,6 +337,8 @@ function executeInner(state: BattleState, cmd: Command, ctx: CommandContext, rng
   // Kuyruk S1: haritadan ayrılma, büyünün yapımıyla aynı yol (eylem, slot, hedef denetimi).
   // Hazırla (Ready): tutulan büyünün salınması yalnız motorun iç komutu (tepkiyle; `ready.ts`).
   if (cmd.type === 'cast_spell' && cmd.fromReady) return fail('Hazırlanan büyü yalnız tetikle salınır.');
+  // Görev METIN-DUZELT PR B (201+): geri sekme yalnız kabuğun kendi yolundan (`katalog109.ts`).
+  if (cmd.type === 'cast_spell' && cmd.sekti) return fail('Kendini hedefleyemezsin.');
   if (cmd.type === 'retreat') return execute(state, { type: 'cast_spell', actorId: cmd.actorId, spellName: cmd.spellName, targetIds: cmd.targetIds, ...(cmd.slotLevel ? { slotLevel: cmd.slotLevel } : {}) }, ctx, rng);
   // Eylem ekonomisi: komut çalışmadan önce harcanabilir mi bakılır, başarılıysa harcanır
   // (olay, komutun olaylarının ardına eklenir; ikisi farklı alanları değiştirir).

@@ -9,26 +9,26 @@ Sınıflandırma kuralları betikte (anahtar sözcük; elle not yok): **eksik** 
 
 ## Özet
 
-Toplam **360** kayıt: kısmi 218, hikâye 41, savaş dışı 101, çalışmıyor-paket 0.
+Toplam **359** kayıt: kısmi 217, hikâye 41, savaş dışı 101, çalışmıyor-paket 0.
 
 | Tür | kısmi | hikâye | savaş dışı | toplam |
 |---|---:|---:|---:|---:|
 | alt sınıf | 7 | 38 | 0 | 45 |
 | canavar eki | 18 | 0 | 0 | 18 |
-| katalog eşyası | 190 | 2 | 0 | 192 |
+| katalog eşyası | 189 | 2 | 0 | 191 |
 | sınıf | 2 | 1 | 0 | 3 |
 | SRD eşyası | 0 | 0 | 100 | 100 |
 | tür soyu | 0 | 0 | 1 | 1 |
 | yeni yaratık | 1 | 0 | 0 | 1 |
-| **toplam** | 218 | 41 | 101 | 360 |
+| **toplam** | 217 | 41 | 101 | 359 |
 
 | Taktik etki \ zorluk | kolay | orta | zor |
 |---|---:|---:|---:|
-| yüksek | 57 | 44 | 20 |
+| yüksek | 58 | 45 | 17 |
 | orta | 24 | 30 | 7 |
 | düşük | 9 | 24 | 145 |
 
-Neden: motor kısıtı 158, tasarım sadeleştirmesi 51, savaş dışı 151.
+Neden: motor kısıtı 159, tasarım sadeleştirmesi 49, savaş dışı 151.
 
 ## Liste (önce taktik yüksek + kolay)
 
@@ -76,6 +76,7 @@ Neden: motor kısıtı 158, tasarım sadeleştirmesi 51, savaş dışı 151.
 | yüksek | kolay | katalog eşyası | kısmi | Royal Remnant Plate: Kraliyet Dirilişi (özellik adı yalnız TR) | Kraliyet Kalıntısı Zırhı: Kraliyet Dirilişi (`royal-remnant-plate#2`) | Kraliyet Dirilişi · kısmen çalışır (+ not) / Kraliyet Dirilişi · partly works (+ not) | Canın en yüksek canının çeyreğinin altındayken tur başında 1d6 + 2 iyileşirsin (çeyrek eşiğinde kesilmez). | motor kısıtı |
 | yüksek | kolay | katalog eşyası | kısmi | Scarlet Anvil Maul: Çürük Darbesi (2 yük, UD 1d2) (özellik adı yalnız TR) | Kızıl Çekiç: Çürük Darbesi (2 yük, UD 1d2) (`scarlet-anvil-maul#1`) | Çürük Darbesi (2 yük, UD 1d2) · kısmen çalışır (+ not) / Çürük Darbesi (2 yük, UD 1d2) · partly works (+ not) | Asıl metinden farkı: asit yüzeyi alan tehlikesi (girişte 1d4 asit) olarak. | tasarım sadeleştirmesi |
 | yüksek | kolay | katalog eşyası | kısmi | Shattervow Greatsword: Son Hüküm (Tek Kullanım) (özellik adı yalnız TR) | Kırılgan Hüküm: Son Hüküm (Tek Kullanım) (`shattervow-greatsword#1`) | Son Hüküm (Tek Kullanım) · kısmen çalışır (+ not) / Son Hüküm (Tek Kullanım) · partly works (+ not) | Mühür kırılınca isabet kritik yerine silah zarı kadar ek hasar; yük bir daha dolmaz (kılıç kırılmaz, gücü tükenir). | tasarım sadeleştirmesi |
+| yüksek | kolay | katalog eşyası | kısmi | Silverthread Locket: Acil Müdahale (2 yük, UD 1d2) (özellik adı yalnız TR) | Gümüş İğne Muskası: Acil Müdahale (2 yük, UD 1d2) (`silverthread-locket#0`) | Acil Müdahale (2 yük, UD 1d2) · kısmen çalışır (+ not) / Acil Müdahale (2 yük, UD 1d2) · partly works (+ not) | Eylemle 3 dosta 1d6 + 2 kolu yok. | motor kısıtı |
 | yüksek | kolay | katalog eşyası | kısmi | Skybolt Spear: Kadim Şimşek Atışı (2 yük, UD 1d2) (özellik adı yalnız TR) | Gök Yıldırımı Mızrağı: Kadim Şimşek Atışı (2 yük, UD 1d2) (`skybolt-spear#1`) | Kadim Şimşek Atışı (2 yük, UD 1d2) · kısmen çalışır (+ not) / Kadim Şimşek Atışı (2 yük, UD 1d2) · partly works (+ not) | Asıl metinden farkı: atış saldırısına yetenek değiştiricisi eklenir; itme düğmeyle aynı yükte (bağlı). | tasarım sadeleştirmesi |
 | yüksek | kolay | katalog eşyası | kısmi | Solitude Knight Plate: Siper Karşılığı (özellik adı yalnız TR) | Yalnızlık Şövalyesi Plakası: Siper Karşılığı (`solitude-knight-plate#2`) | Siper Karşılığı · kısmen çalışır (+ not) / Siper Karşılığı · partly works (+ not) | Iskalayan saldırgana sonraki yakın dövüş isabetin +1d8 (silah türü değil ek hasar); DC 15 STR Prone kısmı ve kalkanla vurulma tetiği yok. | motor kısıtı |
 | yüksek | kolay | katalog eşyası | kısmi | Spellmirror Greatshield: Ayna Yansıtması (3 yük, UD 1d3) (özellik adı yalnız TR) | Büyü Yansıtan Büyük Kalkan: Ayna Yansıtması (3 yük, UD 1d3) (`spellmirror-greatshield#1`) | Ayna Yansıtması (3 yük, UD 1d3) · kısmen çalışır (+ not) / Ayna Yansıtması (3 yük, UD 1d3) · partly works (+ not) | Tepkiyle aldığın hasar yarıya iner (yalnız büyü değil her hasarda); geri tepme ışını ve +4 AC yok. | motor kısıtı |
@@ -124,6 +125,7 @@ Neden: motor kısıtı 158, tasarım sadeleştirmesi 51, savaş dışı 151.
 | yüksek | orta | katalog eşyası | kısmi | Resonant Caster Robe: Gür Cantrip (özellik adı yalnız TR) | Karizmatik Büyücü Cübbesi: Gür Cantrip (`resonant-caster-robe#1`) | Gür Cantrip · kısmen çalışır (+ not) / Gür Cantrip · partly works (+ not) | Ek hasar güç (force) türünde (cantrip'in türünde değil). | motor kısıtı |
 | yüksek | orta | katalog eşyası | kısmi | Shadecloak Greatshield: Kalkan (özellik adı yalnız TR) | Gölge Örtüsü Kalkanı: Kalkan (`shadecloak-greatshield#0`) | Kalkan · kısmen çalışır (+ not) / Kalkan · partly works (+ not) | Perception avantajı yok (beceri düzeyinde avantaj kancası). | motor kısıtı |
 | yüksek | orta | katalog eşyası | kısmi | Silentblade Scale: Suskun Adım (özellik adı yalnız TR) | Sessiz Bıçak Zırhı: Suskun Adım (`silentblade-scale#2`) | Suskun Adım · kısmen çalışır (+ not) / Suskun Adım · partly works (+ not) | Gizliyken ıskalayan saldırın gizliliğini bozmaz (sessiz adım); Tremorsense ve uyuyan grup kuralı ayrı değil. | motor kısıtı |
+| yüksek | orta | katalog eşyası | kısmi | Skylight Longbow: Işık İşareti (3 yük, uzun dinlenme 1d3) (özellik adı yalnız TR) | Gök Işığı Uzun Yayı: Işık İşareti (3 yük, uzun dinlenme 1d3) (`skylight-longbow#2`) | Işık İşareti (3 yük, uzun dinlenme 1d3) · kısmen çalışır (+ not) / Işık İşareti (3 yük, uzun dinlenme 1d3) · partly works (+ not) | Sonraki saldırı avantajı yok. | motor kısıtı |
 | yüksek | orta | katalog eşyası | kısmi | Soulcatcher Gauntlets: Ruh Akışı (özellik adı yalnız TR) | Ruh Yakalayan Eldiven: Ruh Akışı (`soulcatcher-gauntlets#1`) | Ruh Akışı · kısmen çalışır (+ not) / Ruh Akışı · partly works (+ not) | Iki ayrı pasif: ilk Unarmed Strike isabetinde ikisi de işler (seçim sorulmaz). | motor kısıtı |
 | yüksek | orta | katalog eşyası | kısmi | Sparkmesh Chain Shirt: Çarpan Halka (2 yük, UD 1d2) (özellik adı yalnız TR) | Kıvılcım Yeleği: Çarpan Halka (2 yük, UD 1d2) (`sparkmesh-chain-shirt#2`) | Çarpan Halka (2 yük, UD 1d2) · kısmen çalışır (+ not) / Çarpan Halka (2 yük, UD 1d2) · partly works (+ not) | Asıl metinden farkı: yıldırım hasarı ve tepki kaybı ayrı DEX 14 kurtarma zarıyla. | tasarım sadeleştirmesi |
 | yüksek | orta | katalog eşyası | kısmi | Spellsever Arrow: Nasıl kullanılır (özellik adı yalnız TR) | Büyü Kıran Ok: Nasıl kullanılır (`spellsever-arrow#0`) | Nasıl kullanılır · kısmen çalışır (+ not) / Nasıl kullanılır · partly works (+ not) | Büyülü etki kaldırma (Dispel Magic) yok. | motor kısıtı |
@@ -148,12 +150,9 @@ Neden: motor kısıtı 158, tasarım sadeleştirmesi 51, savaş dışı 151.
 | yüksek | zor | katalog eşyası | kısmi | Delver's War Pick: Kaya Yaran (özellik adı yalnız TR) | Çukur Delen Savaş Kazması: Kaya Yaran (`delvers-war-pick#1`) | Kaya Yaran · kısmen çalışır (+ not) / Kaya Yaran · partly works (+ not) | Nesne ve duvar paneli saldırılarında yok. | motor kısıtı |
 | yüksek | zor | katalog eşyası | kısmi | Mountain-Crusher's Chained Monolith: Silah (özellik adı yalnız TR) | Dağezen'in Zincirli Dikilitaşı: Silah (`mountain-crushers-chained-monolith#0`) | Silah · kısmen çalışır (+ not) / Silah · partly works (+ not) | 2d8 zarı, Reach 10 ft, geri dönen Thrown 20/60 ve Push seçimi yok. | motor kısıtı |
 | yüksek | zor | katalog eşyası | kısmi | Resonance Seal: Boss Savaş Sanatı — Kanyon Yırtığı (1/UD, Eylem) (özellik adı yalnız TR) | Çınlama Mührü (Gürültü): Boss Savaş Sanatı — Kanyon Yırtığı (1/UD, Eylem) (`resonance-seal#1`) | Boss Savaş Sanatı — Kanyon Yırtığı (1/UD, Eylem) · kısmen çalışır (+ not) / Boss Savaş Sanatı — Kanyon Yırtığı (1/UD, Eylem) · partly works (+ not) | Kırılabilir duvar ve nesnelere iki kat hasar yok (yalnız yaratıklar). | motor kısıtı |
-| yüksek | zor | katalog eşyası | kısmi | Silverthread Locket: Acil Müdahale (2 yük, UD 1d2) (özellik adı yalnız TR) | Gümüş İğne Muskası: Acil Müdahale (2 yük, UD 1d2) (`silverthread-locket#0`) | Acil Müdahale (2 yük, UD 1d2) · kısmen çalışır (+ not) / Acil Müdahale (2 yük, UD 1d2) · partly works (+ not) | Eylemle 3 dosta 1d6 + 2 kolu yok; yük her savaş başında dolu (eşya yükünde dinlenme takibi yok); UD 1d2 yenilenme yerine tam. | tasarım sadeleştirmesi |
-| yüksek | zor | katalog eşyası | kısmi | Skylight Longbow: Işık İşareti (3 yük, uzun dinlenme 1d3) (özellik adı yalnız TR) | Gök Işığı Uzun Yayı: Işık İşareti (3 yük, uzun dinlenme 1d3) (`skylight-longbow#2`) | Işık İşareti (3 yük, uzun dinlenme 1d3) · kısmen çalışır (+ not) / Işık İşareti (3 yük, uzun dinlenme 1d3) · partly works (+ not) | Sonraki saldırı avantajı yok; yük her savaş başında dolu (eşya yükünde dinlenme takibi yok); UD 1d2 yenilenme yerine tam. | tasarım sadeleştirmesi |
 | yüksek | zor | katalog eşyası | kısmi | Sparkhand Gloves: İletken Darbe (özellik adı yalnız TR) | Kıvılcım Eldiveni: İletken Darbe (`sparkhand-gloves#0`) | İletken Darbe · kısmen çalışır (+ not) / İletken Darbe · partly works (+ not) | Asıl metinden farkı: metal ve su koşulları ayrı işler (ikisi birden +2d4); su altıgeninde yıldırım zinciri yüzey çözücüsünden. | tasarım sadeleştirmesi |
 | yüksek | zor | katalog eşyası | kısmi | Sparkswall Ring: Yalıtımlı Taban (özellik adı yalnız TR) | Kıvılcım Halkası: Yalıtımlı Taban (`sparkswall-ring#1`) | Yalıtımlı Taban · kısmen çalışır (+ not) / Yalıtımlı Taban · partly works (+ not) | Su altıgenindeyken bütün yıldırım hasarına bağışıklık (yalnız zincir hasarı değil). | tasarım sadeleştirmesi |
 | yüksek | zor | katalog eşyası | kısmi | Stormbrand: Silah (özellik adı yalnız TR) | Kıvılcım Kılıcı: Silah (`stormbrand#0`) | Silah · kısmen çalışır (+ not) / Silah · partly works (+ not) | Saldırı ve hasarda INT seçimi yok (kanca). | motor kısıtı |
-| yüksek | zor | katalog eşyası | kısmi | Tremor Sphere: Nasıl kullanılır (özellik adı yalnız TR) | Sarsıntı Küresi: Nasıl kullanılır (`tremor-sphere#0`) | Nasıl kullanılır · kısmen çalışır (+ not) / Nasıl kullanılır · partly works (+ not) | Konsantrasyon dezavantajı bu hasarın kurtarmasında değil, hasardan sonra 1 tur. | motor kısıtı |
 | yüksek | zor | yeni yaratık | kısmi | Nazire: Mirror Copy | Nazire: Mirror Copy (`nazire/trait:mirror-copy`) | (kartta durum etiketi yok) / (no status label on the card) | Sınıf özellikleri ve kaynakları (Sneak Attack, Rage, Action Surge…), bonus eylemler ve eşya güçleri kopyalanmaz. | motor kısıtı |
 | orta | kolay | canavar eki | kısmi | Cloaker: Attach | Cloaker: Attach (`cloaker:Attach`) | (kartta durum etiketi yok) / (no status label on the card) | Darkmantle hızı 0 ve hız bonusu yok sayılmadı (hareket edince ayrılır). | motor kısıtı |
 | orta | kolay | canavar eki | kısmi | Darkmantle: Crush | Darkmantle: Crush (`darkmantle:Crush`) | (kartta durum etiketi yok) / (no status label on the card) | Darkmantle hızı 0 ve hız bonusu yok sayılmadı (hareket edince ayrılır). | motor kısıtı |
