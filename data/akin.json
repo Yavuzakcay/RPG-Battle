@@ -1,5 +1,5 @@
 {
- "_aciklama": "Görev AKIN: Game Master'sız savaş zinciri (src/journey/akin.ts, src/app/akinOdul.ts, src/screens/AkinScreen.tsx). `butce`: partinin SRD 5.2.1 Moderate bütçesinin katı (`ilk` ilk durak, `son` boss'tan önceki durak, aradakiler doğrusal; `boss` boss durağı); `seviyeCarpani` zorluk başına parti seviyesine göre çarpan (arası doğrusal, uçların dışında uç değer; 3, 5, 9, 13 ve 17 ölçüldü, 20 aynı eğilimin devamı); `uzunluk` uzunluğa göre çarpan. Denge yalnız buradan (ölçüm harita/belgeler/DENGE.md; `npm run sim:akin`). `haritalar`: `kapali` o haritada kapatılan mekanikler (düşman ekleyen ya da Game Master isteyen). `bosslar`: canavar kimlikleri; parti bütçesine uyan seçilir (`bossPay`: XP'sinin boss bütçesine oranı). `esya`: ödül eşyasının nadirliği için en az parti seviyesi. `kosuSonu`: yenilgide eşya için gereken en az zafer; bu uzunluktaki koşuyu bitirene ek eşya seçimi ve teklif sayısı.",
+ "_aciklama": "Görev AKIN: Game Master'sız savaş zinciri (src/journey/akin.ts, src/app/akinOdul.ts, src/screens/AkinScreen.tsx). `butce`: partinin SRD 5.2.1 Moderate bütçesinin katı (`ilk` ilk durak, `son` boss'tan önceki durak, aradakiler doğrusal; `boss` boss durağı); `seviyeCarpani` zorluk başına parti seviyesine göre çarpan (arası doğrusal, uçların dışında uç değer; 3, 5, 9, 13 ve 17 ölçüldü, 20 aynı eğilimin devamı); `uzunluk` uzunluğa göre çarpan. Denge yalnız buradan (ölçüm harita/belgeler/DENGE.md; `npm run sim:akin`). `haritalar`: `kapali` o haritada kapatılan mekanikler (düşman ekleyen ya da Game Master isteyen). `bosslar`: canavar kimlikleri; parti bütçesine uyan seçilir (`bossPay`: XP'sinin boss bütçesine oranı). `esya`: ödül eşyasının nadirliği için en az parti seviyesi. `kosuSonu`: yenilgide eşya için gereken en az zafer; bu uzunluktaki koşuyu bitirene ek eşya seçimi ve teklif sayısı. AKIN-BIYOM (src/journey/akinBiyom.ts): `haritalar` Karışık koşunun listesi (sırası ve içeriği değişirse eski tohumlar başka koşu verir); `ekHaritalar` yalnız biyomlarda kullanılanlar. `biyomlar`: `haritalar` (son savaş dışındakiler), `final` (yalnız boss savaşı), `kapak` (kart görselinin haritası, scripts/akin-kapak.mjs), isteğe bağlı `carpan` (seviye → biyomun bütçe çarpanı, arası doğrusal; yoksa 1).",
  "uzunluklar": [5, 7],
  "dinlenme": { "kisa": 2, "uzun": 1 },
  "kosuSonu": { "yenilgiEnAzZafer": 3, "ekOdulUzunluk": 7, "ekOdulTeklif": 3 },
@@ -85,6 +85,33 @@
   {"mapId": "kasaba-demirci-tapinak", "varyantlar": ["gunduz", "gece"]},
   {"mapId": "kasaba-han", "varyantlar": ["gunduz", "gece"]},
   {"mapId": "beyaz-sehir-saray-avlusu", "varyantlar": ["gunduz", "gece"]}
+ ],
+ "ekHaritalar": [
+  {"mapId": "orman-heykel-golu", "varyantlar": ["gunduz", "gece"], "kapali": ["waterfall"]},
+  {"mapId": "orman-oduncu-kampi", "varyantlar": ["gunduz", "gece"]},
+  {"mapId": "orman-aciklik", "varyantlar": ["gunduz", "gece"]},
+  {"mapId": "col-ejder-mezari", "varyantlar": ["gunduz"]},
+  {"mapId": "derinlikler-lav-salonu", "varyantlar": ["varsayilan"], "kapali": ["floorLink"]},
+  {"mapId": "derinlikler-magara-karakol", "varyantlar": ["varsayilan"], "kapali": ["floorLink"]},
+  {"mapId": "derinlikler-mantar-magarasi", "varyantlar": ["varsayilan"], "kapali": ["floorLink"]},
+  {"mapId": "orman-heykel-magarasi", "varyantlar": ["karanlik"]},
+  {"mapId": "yeralti-nehri", "varyantlar": ["gunduz"]},
+  {"mapId": "derinlikler-buyuk-magara", "varyantlar": ["karanlik"]},
+  {"mapId": "isinlanma-salonu", "varyantlar": ["varsayilan"]},
+  {"mapId": "kanyon-koprusu", "varyantlar": ["varsayilan"]},
+  {"mapId": "volkan", "varyantlar": ["normal"], "kapali": ["eruption", "lavaRise"]},
+  {"mapId": "volkanik-demirhane", "varyantlar": ["varsayilan"]},
+  {"mapId": "lav-tapinagi", "varyantlar": ["varsayilan"]}
+ ],
+ "biyomlar": [
+  {"id": "orman", "kapak": "orman-heykel-golu", "haritalar": ["orman-heykel-golu", "orman-kemik-acikligi", "orman-oduncu-kampi", "orman-ork-kampi", "orman"], "final": "orman-aciklik", "carpan": {"5": 1, "13": 1.25}},
+  {"id": "buzul", "kapak": "buzul-kamp", "haritalar": ["buzul-acik", "buzul-kamp", "buzul-kayalik"], "final": "buzul-tapinak", "carpan": {"5": 1, "13": 1.12}},
+  {"id": "dag", "kapak": "dag-kopru", "haritalar": ["dag-kayalik", "dag-kopru", "dag-nobetci"], "final": "dag-karakol"},
+  {"id": "bataklik", "kapak": "batak-adalar", "haritalar": ["batak-adalar", "batak-cukur", "batak-kamp"], "final": "batak-kale", "carpan": {"5": 1, "13": 1.35}},
+  {"id": "col", "kapak": "col-ejder-mezari", "haritalar": ["col-gemi-enkazi", "col-kanyon-nehri", "col-sutun-harabesi", "col-vaha"], "final": "col-ejder-mezari", "carpan": {"5": 1.2, "13": 1}},
+  {"id": "yeralti", "kapak": "derinlikler-mantar-magarasi", "haritalar": ["derinlikler-lav-salonu", "derinlikler-magara-karakol", "derinlikler-mantar-magarasi", "orman-heykel-magarasi", "yeralti-nehri"], "final": "derinlikler-buyuk-magara"},
+  {"id": "volkan", "kapak": "volkan", "haritalar": ["isinlanma-salonu", "kanyon-koprusu", "volkan", "volkanik-demirhane"], "final": "lav-tapinagi", "carpan": {"5": 0.78, "13": 0.8}},
+  {"id": "yerlesim", "kapak": "kasaba-han", "haritalar": ["kale-ic-avlu", "kale-onu", "kasaba-demirci-tapinak", "kasaba-han"], "final": "beyaz-sehir-saray-avlusu", "carpan": {"5": 1, "13": 1.08}}
  ],
  "bosslar": [
   "goblin-boss", "bugbear-warrior", "scarecrow", "orc-hornblower", "dire-wolf", "hydrop", "sporlet", "sparkle", "doggie", "ogre", "bandit-captain", "minotaur-skeleton",

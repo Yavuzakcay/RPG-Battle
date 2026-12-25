@@ -64,6 +64,28 @@ export function zoneNature(z: Pick<SpellZone, 'spec'>): AuraNature {
   return s && s.targets !== 'allies' && (s.damage || s.damageType || s.conditions?.length || s.save) ? 'zararli' : 'yararli';
 }
 
+// ------------------------------------------------------------------ faz geçişi
+
+export const FAZ_SPRITE = data.faz.sprite;
+/** #rrggbb renginin tonu (derece, 0–359). */
+export function hexHue(hex: string): number {
+  const n = parseInt(hex.slice(1), 16);
+  const r = n >> 16, g = (n >> 8) & 255, b = n & 255, max = Math.max(r, g, b), d = max - Math.min(r, g, b);
+  const h = !d ? 0 : max === r ? ((g - b) / d) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  return Math.round((h * 60 + 360) % 360);
+}
+/**
+ * Bossun faz rengi: kendi satırı (`renk`, jeton dosyasının adıyla), yoksa fazın getirdiği hasar türü, o da yoksa yaratığın nefesi.
+ * `hue`: kızıl patlama sprite'ının ton dönüşü (satırı olmayan türde kendi rengi).
+ */
+export function fazGorunumu(e: Extract<BattleEvent, { type: 'phase_changed' }>, c: Combatant): { renk?: string; type?: string; hue?: number } {
+  const renk = (data.faz.renk as Record<string, string>)[c.avatar.src?.replace(/^.*\/|\.\w+$/g, '') ?? ''];
+  if (renk) return { renk, hue: hexHue(renk) };
+  const fx = e.effect as (ActiveEffect & { hitType?: string }) | undefined;
+  const type = fx?.hitType ?? fx?.auras?.map((a) => (a.effect.kind === 'damage' ? a.effect.type : undefined)).find(Boolean) ?? c.attacks?.find((a) => a.area && a.damageType)?.damageType;
+  return type ? { type, hue: (data.faz.hue as Record<string, number>)[type] } : {};
+}
+
 // ------------------------------------------------------------------ olaylar
 
 type Extra = Omit<FxShot, 'sprite' | 'delay' | 'scale'> & { scale?: number; delay?: number };
@@ -312,11 +334,8 @@ export function monsterFx(events: BattleEvent[], before: BattleState, kit: Kit):
       case 'phase_changed': {
         const c = who(e.targetId);
         if (!isMonster(c)) return false;
-        // Faz geçişi: patlamanın rengi fazın getirdiği hasar türünden, yoksa yaratığın nefesinden (kızıl sprite'ın tonu döner; satırı olmayan türde kendi rengi).
-        const fx = e.effect as (ActiveEffect & { hitType?: string }) | undefined;
-        const type = fx?.hitType ?? fx?.auras?.map((a) => (a.effect.kind === 'damage' ? a.effect.type : undefined)).find(Boolean) ?? c.attacks?.find((a) => a.area && a.damageType)?.damageType;
-        const hue = type ? (data.faz.hue as Record<string, number>)[type] : undefined;
-        kit.pushOnce(`m:faz:${c.id}`, kit.sp(data.faz.sprite), { targetId: c.id, scale: data.faz.olcek, ...(hue ? { hue } : {}) });
+        const { hue } = fazGorunumu(e, c);
+        kit.pushOnce(`m:faz:${c.id}`, kit.sp(FAZ_SPRITE), { targetId: c.id, scale: data.faz.olcek, ...(hue ? { hue } : {}) });
         return false;
       }
       case 'mind_jump': {

@@ -2,6 +2,35 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## AKIN-BIYOM PR-1: Akın'da biyom seçimi (2026-12-24; kural, kayıt ve oda protokolü sürümü değişmedi)
+
+- **"Nerede?" (kullanıcı):** Karışık (varsayılan) ve 8 biyom. Haritalar ve final haritası `data/akin.json` `biyomlar`'da; final yalnız boss savaşında gelir. Karışık'ın üreteci aynen durur.
+- **Harita sırası:** önce hepsi bir kez, yetmezse en çok bir kez daha: art arda değil, gecesi varsa gece, ilk gelişteki düşman türleri olmadan.
+- **Düşmanlar biyomdan:** biyomun bütün haritalarının ortam birleşimi ve seçilebilir katalog yaratıkları. Aynı tür en çok iki savaşta lider olur; boss da sayılır.
+- **Gelmeyenler (yorum):** yüzüp karada en çok 10 ft yürüyen (köpekbalığı, piranha, aboleth) hiçbir haritada; hızı 0 olan (Living Inn) yalnız kendi haritasında. Gövdesi sığmayan yaratık eskisi gibi süzülür.
+- **Yerleşemeyen iri grup:** biyomda harita değişmez, en iri yardımcı birer birer eksilir. Karışık'ta eskisi gibi başka haritaya geçilir.
+- **Boss:** listedeki bosslardan ortamı biyomda olanlar. Ortamı olmayanlar yalnız Karışık'ta. Seviyeye uyan üçten azsa, biyomun en yakın CR'li yaratıklarıyla üçe tamamlanır.
+- **Üçten az bossu olan seviyeler** (4 kişi, Normal, 5 savaş): Orman 2, 4, 5, 17–20; Buzul 1, 2, 4, 16, 20; Dağ 1, 2, 4; Bataklık 1–5, 10–20; Çöl 1–4, 7–10, 19, 20; Yeraltı 1, 4, 6, 7, 12–20; Volkan 1–4, 9; Yerleşimler 1, 2, 4, 8–10, 15, 17–20.
+- **Kapatılan mekanikler** (yeni haritalarda): Mielikki Gölü şelale geçidi (`waterfall`); Lav Salonu, Maden Ocağı, Mantar Mağarası kat bağı (`floorLink`); Lav Gölü patlama ve lav yükselmesi (`eruption`, `lavaRise`).
+- **Gizli haritalar:** Heykel Mağarası ve Yeraltı Nehri `data/apk-haric.json` önerilerinden çıktı; seçicide gizli kalır.
+- **Dereceler** biyom başına. Karışık eski anahtarı kullanır, eski dereceler ona sayılır. Biyomsuz eski koşu ve yarım savaşı gerçek eski kayıtla denendi.
+- **Denge:** yedi satıra biyom çarpanı, tek ayar turu. 16 satırın 14'ü Karışık'a ±15 içinde ölçüldü. 13. seviye Buzul (1,25'te %20) ve Yerleşimler (1,18'de %27) sert kaldığı için kullanıcı kararıyla 1,12 ve 1,08'e indi: ara değer, ölçülmedi, tahmin ≈%45 (DENGE.md). Kıyas sayısı sağlam olsun diye yalnız Karışık'a 20 koşu eklendi (toplam 50).
+- **#265'in ortam verisi Karışık'ı değiştirdi:** eski kodla güncel veride yeniden üretilen 696 kayıtlık altın yeni kodla birebir aynı. Fark yalnız veriden.
+- **Lav Gölü'nde yapay zekâ (istek dışı, kullanıcı onayladı):** ada atlaması aynı adayı her altıgen için yeniden tarıyordu; `jumprisk.ts` `islandOf` artık harita başına bellekte. Üç savaşın kararları birebir aynı, ortalama süre yaklaşık dörtte bir.
+- **Dil testi:** SIPER-GIZLEN'in (#267) bilerek boş bıraktığı `view.hideWhat.zemin` (o türde zeminin kendi adı yazılır) `src/i18n/strings.test.ts` izin listesine eklendi; test `birlesik`'te kırmızıydı.
+- **Doğrulama** (`birlesik` #268'e dek içeride): typecheck; ilgili 66 dosyada 1019 test; 15 yeni haritanın duman testi (güvenli başlangıç, üç tohumda biten savaş); `node scripts/akin-e2e.mjs` telefon ve masaüstünde (#268'den önceki ağaçta; #268 Akın'a dokunmuyor); build, ana parça 495,25 kB / 500 (temiz `birlesik` 495,56); check:harita 186/186. check:ses atlandı (ilgisiz).
+- **Birleştirmeden önce** (#269, iki çarpan ve dil testi içeride): typecheck, ilgili 45 dosyada 461 test, build yeşil; ana parça 495,25 kB / 500. check:harita yinelenmedi (harita değişmedi).
+## DONUSUM-ANIM PR-2: kalan değişimler ve biten efektlerin temizliği (2026-12-24; yalnız görünüm, sürümler aynı)
+
+- **Efekt hatası:** yeni olay gelince önceki efektlerin silme zamanlayıcısı iptal oluyordu. Hızlı 20 olaydan sonra ekranda 19 bitmiş efekt kalıyor, bütçe doluyor, durum döngüleri ve auralar sabit kareye düşüyordu. Artık her efekt kendi süresinde kalkar (`src/ui/fx/efektOmru.ts`).
+- **Boss fazı:** dönüşümün uzun hâli (1,6 sn), silüet bossun renginde. Önceden var olan faz patlaması silüetin çözüldüğü ana kaydı: ikinci flaş yok. Hazır bossların hiçbirinde faz görseli yok; onlarda aynı figür silüete dönüp geri gelir. Görsel yalnız Boss atölyesinde verilebilir.
+- **Boyut:** yalnız Size Shift'te oynar. Large Form ve Enlarge/Reduce motorda yalnız süren etkidir, jetonun boyunu değiştirmez; motora dokunulmadı.
+- **Göksel Uyanış:** seçilen uyanışa göre kısa ışık (0,9 sn). Jetonun uyanış görünümü 3. seviyeden beri sürekli olduğu için uyanış anında değişen bir görünüm yok.
+- **Likantrop:** karakter savaştan çekilip yerine yeni savaşçı geldiği için dönüşüm iki savaşçı arasında oynar; çağrı ışığı ve ölüm tozu ayrıca çizilmez.
+- **Ek paketin biçim güçleri:** açılınca dönüşüm, bitince kısa dönüş; görselleri olmadığı için figür aynı kalır. Silahı bileyen, ezgi çalan ve eşyadan gelen `bicim` güçleri beden değiştirmediği için hariç (`paketHaric`).
+- **Uyuyan ejderha:** yalnız `dragon_woke` olayıyla (0,9 sn). Alarmla ya da hasarla uyanan grup üyeleri (goblin, kurt, trol…) kapsam dışı: uyku görselleri var, eskisi gibi anında değişir.
+- Kısa olanlar (boyut, uyanış, uyanma) süren bir dönüşümü kesmez.
+
 ## ESKI-HARITA PR-2: Taht Salonu düz serildi, beş yeni harita (2026-12-25; yalnız harita, veri ve metin; motor, kural sürümü ve kayıt sürümü aynı)
 
 - **Seçicide istisna kalmadı:** görünen 54 haritanın hepsi 3 ft; `src/map/eskiHarita.test.ts` artık boş liste bekler.

@@ -1,10 +1,11 @@
 /**
  * Görev DONUSUM-ANIM uçtan uca (npm test dışında; gerçek tarayıcı): 1) savaş ekranında düğmeyle Wild Shape: animasyon oynar, süresi dolunca
  * jeton yeni biçimde kalır, kayıttan dönünce geçmiş oynamaz; 2) odadaki izleyici yolu (`watch`): Polymorph, dönüş ve Revivify canlı oynar,
- * Hızlı hızda yarı sürede; art arda iki değişimde son biçim doğru; 3) efekt ayarı kapalı ve hareketi azaltta jeton doğrudan değişir.
- * Görüntü: `--ekran <klasör>` (kareler; `donusum-kareler.jpg` dönüşümün dört karesi yan yana).
+ * Hızlı hızda yarı sürede; art arda iki değişimde son biçim doğru; 3) efekt ayarı kapalı ve hareketi azaltta jeton doğrudan değişir;
+ * 4) 20 hızlı olayda her efekt kendi süresinde kalkar; 5) PR-2'nin değişimleri: boss fazı, Size Shift, Göksel Uyanış, likantrop, uyuyan ejderha.
+ * Görüntü: `--ekran <klasör>` (kareler; `donusum-kareler.jpg` dönüşümün, `faz-kareler.jpg` boss fazının dört karesi yan yana).
  *
- * Çalıştırma: `node scripts/donusum-e2e.mjs [--ekran <klasör>] [--yalniz dugmeyle,izleyici,kapali,kareSahnesi]` (Vite geliştirme sunucusu kendiliğinden açılır; tarayıcı `PW_CHROMIUM`).
+ * Çalıştırma: `node scripts/donusum-e2e.mjs [--ekran <klasör>] [--yalniz dugmeyle,izleyici,kapali,hizliOlay,yeniler,kareSahnesi,kareYeni] [--kare <ad,…>]` (Vite geliştirme sunucusu kendiliğinden açılır; tarayıcı `PW_CHROMIUM`).
  */
 import { chromium } from 'playwright';
 import { createServer } from 'vite';
@@ -120,11 +121,13 @@ async function kareler(p, anlar, ad, ek = {}) {
   const kutu = await p.locator('[data-donusum]').evaluate((e, pay) => {
     const h = e.closest('.token').querySelector('.ring'), m = h.parentNode.closest('g:not(.token-filter)').getScreenCTM();
     const o = new DOMPoint(h.cx.baseVal.value, h.cy.baseVal.value).matrixTransform(m), cx = o.x, cy = o.y, r = pay * h.r.baseVal.value * m.a * 1.6;
-    return { x: cx - r, y: cy - r * 1.05, width: 2 * r, height: 2 * r };
+    // Kare ekranın dışına taşmaz (büyük jeton harita kenarında olabilir).
+    const x = Math.max(0, cx - r), y = Math.max(0, cy - r * 1.05);
+    return { x, y, width: Math.min(innerWidth, cx + r) - x, height: Math.min(innerHeight, cy + r * 0.95) - y };
   }, ek.pay ?? 1.5);
   const out = [];
   for (const [n, a] of anlar.entries()) {
-    await p.evaluate((a) => { for (const x of document.getAnimations()) if (x.effect?.target?.closest?.('[data-donusum]')) { x.pause(); x.currentTime = a; } }, a);
+    await p.evaluate((a) => { for (const x of document.getAnimations()) if (x.effect?.target?.closest?.('[data-donusum], .fx-shots')) { x.pause(); x.currentTime = a; } }, a);
     await p.waitForTimeout(120);
     const dosya = join(ekran, `${ad}-${n + 1}.png`);
     await p.screenshot({ path: dosya, clip: kutu });
@@ -138,12 +141,60 @@ async function yanYana(dosyalar, cikti) {
     .composite(dosyalar.map((input, n) => ({ input, left: n * (m.width + ara), top: 0 }))).jpeg({ quality: 88 }).toFile(cikti);
 }
 /** Kayıtların süre dolunca silinmesi durur (kare çekerken). */
-const dondur = (p) => p.evaluate(() => { document.head.append(Object.assign(document.createElement('style'), { textContent: '.hud { visibility: hidden !important; } .fx-shots { display: none; }' })); const st = window.setTimeout; window.setTimeout = (f, ms, ...x) => st(f, ms >= 700 && ms < 6000 ? 600_000 : ms, ...x); });
+const dondur = (p, efekt = false) => p.evaluate((efekt) => { document.head.append(Object.assign(document.createElement('style'), { textContent: `.hud { visibility: hidden !important; } ${efekt ? '' : '.fx-shots { display: none; }'}` })); const st = window.setTimeout; window.setTimeout = (f, ms, ...x) => st(f, ms >= 500 && ms < 6000 ? 600_000 : ms, ...x); }, efekt);
+
+/** PR-2 sahnesi: Celestial savaşçı, lanetli hedef, werewolf ve ek düşman (`boss`: canavar kimliği ya da `kagit:<ad>`; `faz`: Boss atölyesindeki gibi faz görseli). */
+const kurYeni = (p, { uyanis = 'parlayan-ruh', boss = 'wolfie', faz = null, ejderha = null } = {}) => p.evaluate(async ({ uyanis, boss, faz, ejderha }) => {
+  const [veri, i18n, setup, oturum, haritalar, denge, uretim, foe, hex, { applyEvents }] = await Promise.all(['/src/data/index.ts', '/src/i18n/index.ts', '/src/app/setup.ts', '/src/ui/session.ts',
+    '/src/map/maps.ts', '/src/sim/balance.ts', '/src/rules/builder.ts', '/src/app/sheetFoe.ts', '/src/rules/hex.ts', '/src/battle/index.ts'].map((m) => import(m)));
+  await Promise.all([veri.loadMonsters(), veri.loadClassData(), i18n.ensureLang?.()]);
+  const kisi = (id, sheet) => ({ ...uretim.blankCharacter(id), id, sheet: { ...uretim.blankCharacter(id).sheet, classId: 'fighter', subclassId: 'champion', level: 8, baseScores: uretim.suggestedScores('fighter'), ...sheet } });
+  const cs = [kisi('ayla', { name: 'Ayla', raceId: 'celestial', gender: 'kadin', celestialAwakening: uyanis }), kisi('doruk', { name: 'Doruk', raceId: 'human', gender: 'erkek' })];
+  const kagit = boss.startsWith('kagit:') ? (await (await fetch('/data/kagit-dusmanlar.json')).json().catch(async () => (await import('/data/kagit-dusmanlar.json')).default)).kagitlar[boss.slice(6)].sheet : null;
+  const harita = ejderha ? 'volkan' : 'orman';
+  const plan = { party: cs.map((c) => ({ id: c.id, sheet: c.sheet })), mapId: harita, variantId: ejderha ? 'uyuyan-ejderha' : haritalar.getMap(harita).variants[0].id, ...(ejderha ? { dragon: ejderha } : {}),
+    enemies: ejderha ? [{ monster: veri.getMonster('werewolf'), count: 1 }] : [{ monster: veri.getMonster('werewolf'), count: 1 }, ...(kagit ? [] : [{ monster: { ...veri.getMonster(boss), ...(faz ? { fazlar: [{ esik: 0.5, gorsel: faz, not: { tr: 'Uyanış', en: 'Awakening' } }] } : {}) }, count: 1 }])] };
+  const parts = [...setup.planParticipants(plan), ...(kagit ? [{ ...foe.sheetFoeCombatant(kagit, { id: 'boss' }) }] : [])];
+  const rng = denge.seeded(5);
+  let s = oturum.dispatch(setup.createMapBattle(parts, plan, rng), { type: 'start_battle' }, rng);
+  if (s.error) throw new Error(s.error);
+  const olay = (x, ek) => ({ ...x, events: [...x.events, ...ek], state: applyEvents(x.state, ek) });
+  const hepsi = Object.values(s.state.combatants), id = (f) => hepsi.find(f)?.id;
+  const K = { celestial: id((c) => c.name === 'Ayla'), kurban: id((c) => c.name === 'Doruk'), kurt: id((c) => c.monsterId === 'werewolf'), boss: ejderha ? id((c) => c.asleep) : kagit ? 'boss' : id((c) => c.monsterId === boss) };
+  const sira = (x, kim) => { for (let n = 0; n < 9 && x.state.order[x.state.turnIndex] !== kim; n++) x = oturum.dispatch(x, { type: 'end_turn', actorId: x.state.order[x.state.turnIndex] }, rng); return x; };
+  // Ejderha ekranda olsun: kahraman yanına gelir, sıra onda (kamera ona bakar).
+  if (ejderha) {
+    const e = s.state.combatants[K.boss].pos, yerler = s.state.map.tiles.flatMap((row, r) => [...row].flatMap((t, c) => (t === '.' ? [{ col: c, row: r }] : [])));
+    s = sira(olay(s, [{ type: 'teleported', actorId: K.celestial, to: yerler.filter((x) => hex.distance(x, e) >= 5).sort((a, b) => hex.distance(a, e) - hex.distance(b, e))[0] }]), K.celestial);
+  }
+  // Kahraman ortada, kurt kurbanın yanında, boss üç altıgen ötede (boş zemin).
+  if (!ejderha) {
+    const boy = haritalar.getMap(harita), d = s.state.combatants[K.celestial].pos, dolu = [d], uz = (a, b) => hex.distance(a, b);
+    const bos = [];
+    s.state.map.tiles.forEach((row, r) => [...row].forEach((t, c) => { if (t === '.') bos.push({ col: c, row: r }); }));
+    void boy;
+    const koy = (kim, ok) => { const h = bos.filter((x) => dolu.every((y) => uz(x, y) >= 1) && ok(x)).sort((a, b) => uz(a, d) - uz(b, d))[0]; dolu.push(h); s = olay(s, [{ type: 'teleported', actorId: K[kim], to: h }]); return h; };
+    const kb = koy('kurban', (x) => uz(x, d) >= 5); koy('kurt', (x) => uz(x, kb) === 1); koy('boss', (x) => uz(x, d) >= 5 && uz(x, kb) >= 6);
+  }
+  window.__k = { K, sira, olay, oturum, rng, denge };
+  window.__s = s;
+}, { uyanis, boss, faz, ejderha });
+/** Game Master komutu ya da hazır olay (sıra gözetmez). */
+const gm = (p, cmd, zar = 0.5) => p.evaluate(([cmd, zar]) => {
+  const { K, olay, oturum } = window.__k, kimlik = (x) => (typeof x === 'string' && x in K ? K[x] : x);
+  const c = Object.fromEntries(Object.entries(cmd).map(([a, b]) => [a, kimlik(b)]));
+  const y = c.olay ? olay(window.__s, c.olay.map((e) => Object.fromEntries(Object.entries(e).map(([a, b]) => [a, kimlik(b)])))) : oturum.dispatch(window.__s, c, () => zar);
+  if (y.error) throw new Error(`${cmd.type}: ${y.error}`);
+  window.__s = y; window.__yay?.(y);
+}, [cmd, zar]);
+const yariCan = (p) => p.evaluate(() => { const { K } = window.__k; return Math.floor(window.__s.state.combatants[K.boss].maxHp / 2) - 1; });
+const LANET = { olay: [{ type: 'effect_added', targetId: 'kurban', effect: { id: 'likantropi', name: 'Likantropi', sourceId: 'x', until: 1000000, lycanthropy: 'werewolf' } }] };
+const UYAN = { type: 'use_feature', feature: 'ev:celestial/awakening' };
 
 let sonuc = 1;
 try {
   const yalniz = process.argv[process.argv.indexOf('--yalniz') + 1 || Infinity]?.split(',');
-  await Promise.all(Object.entries({ dugmeyle, izleyici, kapali, ...(ekran ? { kareSahnesi } : {}) }).filter(([ad]) => !yalniz || yalniz.includes(ad)).map(([, f]) => f()));
+  await Promise.all(Object.entries({ dugmeyle, izleyici, kapali, hizliOlay, yeniler, ...(ekran ? { kareSahnesi, kareYeni } : {}) }).filter(([ad]) => !yalniz || yalniz.includes(ad)).map(([, f]) => f()));
   bekle(!hatalar.length, `sayfa hatası: ${hatalar.join(' | ')}`);
   console.log('TAMAM'); sonuc = 0;
 } catch (e) { console.error('HATA', e?.message ?? e, hatalar.slice(0, 3)); }
@@ -235,6 +286,94 @@ async function kapali() {
     adim(`${ad}: animasyon yok, jeton doğrudan kurt`);
     await p.context().close();
   }
+}
+
+/** PR-2: art arda 20 hızlı olay: her efekt kendi süresinde kalkar; sonra gelen efekt yine oynar. Efekt kapalıyken de sabit kare ekranda kalmaz. */
+async function hizliOlay() {
+  for (const efekt of ['on', 'off']) {
+    const p = await sayfa({ efekt });
+    await kur(p); await izle(p);
+    const r = await p.evaluate(async () => {
+      const { olay, K } = window.__k, bekle = (ms) => new Promise((r) => setTimeout(r, ms));
+      const say = () => document.querySelectorAll('.fx-shots > *:not(defs)').length;
+      const ver = (id) => { const c = window.__s.state.combatants[id]; window.__s = olay(window.__s, [{ type: 'healed', actorId: K.cleric, targetId: id, label: 'x', amount: 1, targetHpAfter: c.hp }]); window.__yay(window.__s); };
+      let enCok = 0;
+      for (let n = 0; n < 20; n++) { ver([K.druid, K.cleric, K.ogre][n % 3]); await bekle(100); enCok = Math.max(enCok, say()); }
+      await bekle(1500);
+      const kalan = say();
+      ver(K.druid); await bekle(60);
+      const yeni = document.querySelector('.fx-shots > *:last-child')?.dataset.animated;
+      return { enCok, kalan, yeni };
+    });
+    bekle(r.kalan === 0 && r.enCok < 20 && r.yeni === (efekt === 'on' ? '1' : '0'), `20 hızlı olay (efekt ${efekt}) ${JSON.stringify(r)}`);
+    adim(`20 hızlı olay (efekt ${efekt}): aynı anda en çok ${r.enCok}, süre dolunca ${r.kalan} efekt`);
+    await p.context().close();
+  }
+}
+
+async function yeniler() {
+  const oyna = async (p, bekle_, f) => {
+    const n = (await goruldu(p)).length;
+    await f();
+    await p.waitForFunction((n) => window.__don.length > n && window.__don.every((x) => x.t1 !== null), n).catch(async () => { throw new Error(`${bekle_} beklenirken ${JSON.stringify(await goruldu(p))}`); });
+    const g = (await goruldu(p)).slice(n);
+    bekle(g.length === 1 && g[0].tur === bekle_, `${bekle_}: ${JSON.stringify(g)}`);
+    return g[0].sure;
+  };
+  await Promise.all([async () => {
+    const p = await sayfa(); await kurYeni(p, { faz: 'boss/wolfgang.webp' }); await izle(p);
+    const can = await yariCan(p);
+    const a = await oyna(p, 'faz', () => gm(p, { type: 'adjust_hp', targetId: 'boss', hp: can }));
+    bekle(a >= 1500 && a < 2600, `faz ${a}`);
+    bekle(await p.evaluate(() => [...document.querySelectorAll('.token image')].some((x) => /boss\/wolfgang/.test(x.getAttribute('href') ?? ''))), 'faz görseli yok');
+    const b = await oyna(p, 'uyanis', () => yap(p, 'celestial', UYAN));
+    await gm(p, LANET);
+    const c = await oyna(p, 'donusum', () => gm(p, { type: 'adjust_hp', targetId: 'kurban', hp: 0 }));
+    adim(`boss fazı ${a}, Göksel Uyanış ${b}, likantrop ${c} ms`);
+    await p.context().close();
+  }, async () => {
+    const p = await sayfa({ zar: 'fast' }); await kurYeni(p, { boss: 'dragon-of-hexonia-a' }); await izle(p);
+    const a = await oyna(p, 'boy', () => yap(p, 'boss', { type: 'monster_ability', abilityId: 'size-shift', option: 'L' }));
+    bekle(a >= 250 && a < 900, `Hızlı boyut ${a}`);
+    adim(`Size Shift (Hızlı) ${a} ms`);
+    await p.context().close();
+  }, async () => {
+    const p = await sayfa(); await kurYeni(p, { ejderha: 'tutsak-dragon' }); await izle(p);
+    const a = await oyna(p, 'uyanma', () => gm(p, { type: 'wake_dragon' }));
+    adim(`uyuyan ejderha ${a} ms`);
+    await p.context().close();
+  }].map((f) => f()));
+}
+
+/** PR-2 kareleri: `faz-kareler.jpg` (üstte faz görseli olan boss, altta görseli değişmeyen), öbürleri `<ad>-hepsi.jpg`. */
+async function kareYeni() {
+  const secili = process.argv[process.argv.indexOf('--kare') + 1 || Infinity]?.split(',');
+  const cek = async (ad, kurulum, f, anlar, pay) => {
+    if (secili && !secili.includes(ad)) return null;
+    const p = await sayfa({ olcek: 2 }); await kurYeni(p, kurulum); await izle(p); await dondur(p, true);
+    await f(p);
+    await p.waitForSelector('[data-donusum]'); await p.waitForTimeout(700);
+    const k = await kareler(p, anlar, ad, { pay });
+    await yanYana(k, join(ekran, `${ad}-hepsi.jpg`));
+    await p.context().close();
+    return k;
+  };
+  const fazla = async (p) => gm(p, { type: 'adjust_hp', targetId: 'boss', hp: await yariCan(p) });
+  const FAZ = [0, 420, 700, 1180, 1330, 1600], sec = (k) => [k[0], k[1], k[3], k[5]];
+  const [ust, alt] = await Promise.all([cek('faz-gorselli', { faz: 'boss/wolfgang.webp' }, fazla, FAZ, 2.6), cek('faz-malek', { boss: 'kagit:malek-mor' }, fazla, FAZ, 2.6)]);
+  const ara = join(ekran, 'faz-kareler');
+  if (ust && alt) {
+    await Promise.all([yanYana(sec(ust), `${ara}-1.jpg`), yanYana(sec(alt), `${ara}-2.jpg`)]);
+    const m = await sharp(`${ara}-1.jpg`).metadata(), a = await sharp(`${ara}-2.jpg`).resize(m.width).toBuffer(), h = (await sharp(a).metadata()).height;
+    await sharp({ create: { width: m.width, height: m.height + h + 8, channels: 3, background: '#14110d' } }).composite([{ input: `${ara}-1.jpg`, left: 0, top: 0 }, { input: a, left: 0, top: m.height + 8 }]).jpeg({ quality: 88 }).toFile(`${ara}.jpg`);
+  }
+  await Promise.all([
+    ...['parlayan-ruh', 'gece-gozyasi', 'kirik-kanat'].map((u) => cek(`uyanis-${u}`, { uyanis: u }, (p) => yap(p, 'celestial', UYAN), [100, 300, 450, 600, 750, 900], 1.9)),
+    cek('likantrop', {}, async (p) => { await gm(p, LANET); await gm(p, { type: 'adjust_hp', targetId: 'kurban', hp: 0 }); }, [0, 420, 760, 1180, 1330, 1600], 1.9),
+    cek('boy', { boss: 'dragon-of-hexonia-a' }, (p) => yap(p, 'boss', { type: 'monster_ability', abilityId: 'size-shift', option: 'L' }), [0, 150, 300, 450, 600], 5),
+    cek('uyanma', { ejderha: 'tutsak-dragon' }, (p) => gm(p, { type: 'wake_dragon' }), [0, 180, 330, 420, 600, 750, 900], 4),
+  ]);
+  adim(`PR-2 kareleri: ${ekran}`);
 }
 
 async function kareSahnesi() {

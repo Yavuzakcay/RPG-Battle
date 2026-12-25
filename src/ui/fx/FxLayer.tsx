@@ -13,7 +13,8 @@ import type { BattleEvent, BattleState, Combatant } from '../../battle/types';
 import { ARC_FADE, BIG_AURA, FX, SCREEN_BUDGET, SU, allocate, deathShots, fxShots, groundFx, hexVariant, stillFrame, waterHexes, type FxShot, type FxSprite, type GroundPatch, type WaterHex } from './fxPlan';
 import { hash01 } from './flames';
 import { Strip, gelinceGor } from './Strip';
-import { donusumSuresi, donusumSuz } from './donusum';
+import { donusumOlaylari, donusumSuresi, donusumSuz } from './donusum';
+import { efektDefteri } from './efektOmru';
 import { useDonusumKayitlari } from '../donusumDepo';
 import { useDonusum } from './donusumAkis';
 import { DonusumCizim } from './DonusumCizim';
@@ -174,12 +175,16 @@ export function FxShots({ state, events, gecmisSonu, enabled, reduceMotion, geo,
   // DONUSUM-ANIM: biçim değişimi ve diriltme jetonun kendi yerinde oynar (`JetonFigur`); yeni olaylar da buradan.
   const ani = useDonusum({ state, events, gecmisSonu, acik: enabled && !reduceMotion, merkez: geo.tokenCenter, lead, Ciz: DonusumCizim });
   const donusen = useDonusumKayitlari();
+  // Her efekt kendi süresi dolunca kalkar (arkadan gelen olay öncekinin zamanlayıcısını iptal etmez).
+  const defter = useRef<ReturnType<typeof efektDefteri<Live>>>();
+  defter.current ??= efektDefteri<Live>((biten) => setLive((l) => l.filter((x) => !biten.has(x))));
+  useEffect(() => () => defter.current?.kapat(), []);
   const count = live.reduce((n, s) => n + (s.animated ? s.fire ? s.fire.flames.length + 1 : 1 : 0), 0) + donusen.size;
   useEffect(() => {
     const { taze: fresh, before, plan } = ani.current;
     if (fresh.length === 0) return;
     const start = lead(fresh);
-    const shots = [...donusumSuz(fxShots(fresh, before), plan, (tur) => donusumSuresi(tur, storedDiceAnim())), ...deathShots(before, state)];
+    const shots = donusumSuz([...fxShots(donusumOlaylari(fresh, plan), before), ...deathShots(before, state)], plan, (tur) => donusumSuresi(tur, storedDiceAnim()));
     if (!shots.length) return;
     // Bütçe: tek seferlikler önce; jeton başına ve ekranda sınır (aşan statik tek kare).
     const keyed = shots.map((s, i) => ({ ...s, id: Math.random() + i, delay: s.delay + start }));
@@ -194,9 +199,7 @@ export function FxShots({ state, events, gecmisSonu, enabled, reduceMotion, geo,
       return { ...s, animated, fire: { ...s.fire, flames } };
     });
     setLive((l) => [...l, ...items]);
-    const end = Math.max(...items.map((s) => s.delay + Math.max(0, ...(s.points ?? s.fire?.flames ?? []).map((q) => q.delay)) + s.sprite.ms * (s.sprite.loop ? 2 : 1)));
-    const timer = window.setTimeout(() => setLive((l) => l.filter((x) => !items.includes(x))), end + 80);
-    return () => window.clearTimeout(timer);
+    defter.current?.ekle(items);
   }, [events, state]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const targets = useMemo(() => new Set([...live.flatMap((s) => (s.targetId ? [s.targetId] : [])), ...donusen.keys()]), [live, donusen]);
