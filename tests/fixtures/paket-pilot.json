@@ -687,6 +687,12 @@
        "crBolen": 3,
        "gecicCanKat": 2,
        "surumMin": 193
+      },
+      {
+       "tur": "elementSec",
+       "tetik": "serbest",
+       "elementler": ["fire", "cold"],
+       "surumMin": 199
       }
      ]
     }

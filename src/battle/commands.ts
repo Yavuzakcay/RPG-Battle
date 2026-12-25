@@ -15,7 +15,7 @@ import { executeAirMove } from './airMove';
 import { beadAfterEvents, beadTurnEndEvents, executeBeadTouch } from './bead';
 import { distance } from '../rules/hex';
 import { exhaustionGain } from './deathWard';
-import { commandEndHookEvents, turnStartHookEvents } from './turnHooks';
+import { commandEndHookEvents, turnEndHookEvents, turnStartHookEvents } from './turnHooks';
 import { auraOwnerTurnEvents, auraTriggerEvents } from './auraCore';
 import { executeDismount, executeMount, riderCleanup } from './mounted';
 import { controlledCommandProblem, controlledMountOf, controlledNow, ridMountIds } from './binekMb2';
@@ -916,6 +916,7 @@ function executeCommand(state: BattleState, cmd: Command, ctx: CommandContext, r
       const skippedEnd = [...timerEvents(current, next.id, 'turnEnd', rng)];
       skippedEnd.push(...effectTurnEndEvents(applyEvents(current, skippedEnd), next.id, rng));
       skippedEnd.push(...tarafKilidiEvents(applyEvents(current, skippedEnd), next.id, rng));
+      skippedEnd.push(...turnEndHookEvents(applyEvents(current, skippedEnd), next.id, rng));
       events.push(...skippedEnd);
       current = applyEvents(current, skippedEnd);
       from = next.id;
@@ -1312,6 +1313,8 @@ function turnEndChain(state: BattleState, id: string, rng: Rng, global: boolean)
   // Kuyruk 19 (srdK19): tur sonu canavar tepkileri (Ink Cloud, Pursuit).
   const reactEnd = reactionTurnEndEvents(cur, id, rng);
   push(reactEnd);
+  // KUCUK-MOTOR 3 (202+): ertelenen vuruş (Kader Saptırma) turun en sonunda.
+  push(turnEndHookEvents(cur, id, rng));
   return { events, state: cur };
 }
 

@@ -21,6 +21,11 @@ export function turnStartHookEvents(state: BattleState, id: string, rng: Rng, ap
   return out;
 }
 
+/** KUCUK-MOTOR 3 (202): tur sonu kancaları (sırası biten savaşçının turu; atlanan turda da). Kayıt yoksa olay yok. */
+const FINISH: TurnHook[] = [];
+export const registerTurnEnd = (h: TurnHook): void => { FINISH.push(h); };
+export const turnEndHookEvents = (state: BattleState, id: string, rng: Rng): BattleEvent[] => FINISH.flatMap((h) => h(state, id, rng));
+
 /** Komut sonu kancası: komutun öncesi, sonrası, olayları ve komutu (Ortak Şifa, Peşini Bırakmayan). */
 type EndHook = (before: BattleState, next: BattleState, events: BattleEvent[], cmd: Command, rng: Rng) => BattleEvent[];
 const END: EndHook[] = [];

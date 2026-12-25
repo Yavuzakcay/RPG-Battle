@@ -13,7 +13,7 @@ import { useState } from 'react';
 import { armor, obtainable, weapons, items } from '../../data';
 import { masteryDescription, propertyDescription, weaponPropertyKeys } from '../../ui/descriptions';
 import { carryLoad, type CarryLoad, type CarryRule } from '../../rules/carry';
-import { armorProficient, attunementCount, maxAttuned, type CharacterSheet } from '../../rules/stats';
+import { sheetArmorProficient, attunementCount, maxAttuned, type CharacterSheet } from '../../rules/stats';
 import { masteryOptions, masteryRight, masteryText, weaponMasteryId, weaponProficient } from '../../rules/mastery';
 import { offHandOptionProblem, offHandProblem } from '../../rules/hands';
 import { bindableItem, eligibleWeaponsOf } from '../../rules/itemBinding';
@@ -65,12 +65,12 @@ export function EquipmentStep({ sheet: s, set, carryRule }: { sheet: CharacterSh
   const right = masteryRight(s);
   const eligible = new Set(masteryOptions(s).map((w) => w.id));
   const chosenM = s.weaponMasteries ?? [];
-  const trained = (k: 'light' | 'medium' | 'heavy' | 'shield') => armorProficient(s.classId, k, s.featureChoices, s);
+  const trained = (k: 'light' | 'medium' | 'heavy' | 'shield') => sheetArmorProficient(s, k);
   // Görev B1 (kuyruk 14): eğitimsiz zırh/kalkan kuşanmadan önce uyarı ve onay (engel yok; SRD 5.2.1 Armor Training).
   const [pending, setPending] = useState<{ armorName?: string; shield?: true } | null>(null);
   const wearArmor = (name: string) => {
     const a = armor.find((x) => x.name === name);
-    if (name !== s.armorName && !armorProficient(s.classId, a?.type, s.featureChoices, s)) setPending({ armorName: name });
+    if (name !== s.armorName && !sheetArmorProficient(s, a?.type)) setPending({ armorName: name });
     else { setPending(null); set({ armorName: name }); }
   };
   const toggleShield = () => {
@@ -163,7 +163,7 @@ export function EquipmentStep({ sheet: s, set, carryRule }: { sheet: CharacterSh
             </div>
           )}
           {/* Görev K9d: eğitimsiz zırh ve kalkan uyarısı (SRD 5.2.1 Armor Training). */}
-          {!armorProficient(s.classId, chosenArmor?.type, s.featureChoices, s) && <p className="warn armor-warn">{W.armorUntrained}</p>}
+          {!sheetArmorProficient(s, chosenArmor?.type) && <p className="warn armor-warn">{W.armorUntrained}</p>}
           {s.shield && !trained('shield') && <p className="warn armor-warn">{W.shieldUntrained}</p>}
           {/* Görev TE99: kalkan + Two-Handed silah (savaşta kural sürümü 99+ saldırı yok; Lance binekte serbest). */}
           {s.shield && chosenWeapons.some((w) => w.twoHanded && !w.twoHandedUnlessMounted) && (
@@ -324,7 +324,8 @@ export function EquipmentStep({ sheet: s, set, carryRule }: { sheet: CharacterSh
           <li className="eq-row"><span className="eq-main"><b>{W.autoUnarmed}</b><small>{W.autoUnarmedText}</small></span></li>
           <li className="eq-row"><span className="eq-main"><b>{W.autoTraining}</b>
             <small>{W.autoTrainingText(
-              cls.armorTraining.length ? cls.armorTraining.map((k) => (k === 'shield' ? W.shieldBtn : W.armorKinds[k])).join(', ') : W.noneShort,
+              // Alt sınıftan ve seçenekli özellikten gelen eğitim dahil (KUCUK-MOTOR 3: Kargış Bağı).
+              (['light', 'medium', 'heavy', 'shield'] as const).filter(trained).map((k) => (k === 'shield' ? W.shieldBtn : W.armorKinds[k])).join(', ') || W.noneShort,
               cls.weaponProficiency === 'martial' ? W.weaponsMartial : cls.martialWeaponProperties.length ? W.weaponsSimplePlus : W.weaponsSimple)}</small></span></li>
         </ul>
       </section>

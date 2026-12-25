@@ -52,7 +52,7 @@ import { attackEffectEvents, riderConditionEvents } from './grapple';
 import { riderExtras, riderOf, riderReplace } from './riders';
 import { distance, neighbors, type Offset } from '../rules/hex';
 import { combineModes, environmentSources, invertMode, underwaterSources } from '../rules/modes';
-import { attackMods136, sonrakiAvantaj } from './paket/p136hook';
+import { attackMods136, hedefKritik, sonrakiAvantaj } from './paket/p136hook';
 import { delmeGecerli, firsatsizGecis } from './esya201';
 import { pierced } from './zones';
 import { metinDuzelt2On } from './metinDuzelt2Surum';
@@ -342,7 +342,7 @@ export function weaponAttackEvents(
       ...(option.minDie && !(option.unlessMounted && option.handBusy && binekOn(state)) ? { minDie: option.minDie } : {}),
       // Improved/Superior Critical (Görev F): silah ve silahsız saldırılarda.
       // Görev P6: ek paket kritik eşiği (`zarEtkisi.kritikAralik`; süren etki `pkCritOn`).
-      ...((c) => (c < 20 ? { critOn: c } : {}))(Math.min(option.critOn ?? 20, actor.critOn && !option.spell ? actor.critOn : 20, ...(actor.effects ?? []).map((e) => e.pkCritOn ?? 20))),
+      ...((c) => (c < 20 ? { critOn: c } : {}))(Math.min(option.critOn ?? 20, actor.critOn && !option.spell ? actor.critOn : 20, ...(actor.effects ?? []).map((e) => e.pkCritOn ?? 20), option.spell ? 20 : hedefKritik(state, actor, target))),
       // F1: Savage Attacker: turda bir kez silah isabetinde (büyü saldırısı ve canavar biçimi değil).
       ...(savageReady(state, actor, option) ? { savage: true } : {}),
     },

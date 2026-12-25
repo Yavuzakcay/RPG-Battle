@@ -1298,7 +1298,9 @@ function withWeaponProps136(o: AttackOption, c: Combatant, list: Array<{ silah: 
         const m = c.modifiers;
         const pick: Record<string, number> = { strDex: Math.max(m.str, m.dex), strInt: Math.max(m.str, m.int), buyu: Math.max(m.int, m.wis, m.cha),
           str: m.str, dex: m.dex, int: m.int, wis: m.wis, cha: m.cha };
-        const next = pick[props.yetenek] ?? out.abilityMod;
+        const next0 = pick[props.yetenek] ?? out.abilityMod;
+        // Kargış Bağı (CHA): eşyanın verdiği seçenek daha düşükse CHA kalır.
+        const next = out.ability === 'cha' ? Math.max(next0, out.abilityMod) : next0;
         const delta = next - out.abilityMod;
         if (delta !== 0) {
           const mm = /^(.*?)([+-]\d+)?$/.exec(out.damage);
