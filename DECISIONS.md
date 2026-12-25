@@ -2,6 +2,25 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## YZ-GIZLI (SIPER-GIZLEN PR-2): yapay zekâ gizleneni arar, siper ve Gizlen kullanır (2026-12-25; kural sürümü 189, kayıt sürümü aynı)
+
+- **Kapsam:** yalnız yapay zekâ kararı. Oyuncu komutları, kurallar, olay biçimi ve canavar verisi aynı; 188 ve altı savaş aynen oynar.
+- **Arama (iki taraf, boss ve kâğıt düşman dahil):** vurabileceği görünür düşman yoksa gizlenenin son görüldüğü yere gider, orayı görebileceği açıya geçer ve Ara eylemini yapar. Bulursa kalan hakkıyla davranır, yetişemiyorsa koşar. Bilinen yer yoksa gizlenmeye elverişli, henüz bakılmamış en yakın yere bakar. INT puanı 3 ve altı yalnız yürür.
+- **"Son görülen yer":** gizlendiği turda bir düşmanın onu en son görebildiği altıgen; kimse görmediyse tura başladığı yer. Reducer var olan olaylardan yazar (`Combatant.gizliIz`), yapay zekâ gerçek konumu okumaz (testle kilitli). Orada tur başlatan düşman kimseyi görmezse yer unutulur.
+- **Yorumlar ⚠:**
+  - Görünen ama bu tur vurulamayan düşman varsa, gizlenenin son görüldüğü yer ondan yakınsa önce orası aranır.
+  - Menzilli yaratık uzaktan bir açıdan bakar; bulamazsa sonraki tur yanına gider.
+  - Kontrollü binekteki binici önce bineğini yürütür, sonra arar.
+- **Vur, çekil, gizlen:** bonus eylemle gizlenebilen (Goblin, Cunning Action'lı Rogue) saldırdıktan sonra kalan hareketiyle sipere çekilip gizlenir, tercihen oradan yeniden atış yapabileceği yere. Fırsat saldırısı doğuracaksa çekilmez. Partinin yapay zekâsı da aynısını yapar.
+- **Yaralıyken gizlenme:** can %35 ve altındaysa ve o tur vuramayacaksa. Bonus eylemi gitmişse yalnız o zaman eylemiyle gizlenir.
+- **Siperli atış yeri (yalnız düşman tarafı):** menzilli saldırıdan önce isabet olasılığı düşmeyen, siperi daha çok olan ulaşılabilir yere geçer. Siper için saldırıdan vazgeçmez, 30 ft'ten fazla yaklaşmaz.
+- **Boss ve kâğıt düşman:** gizlenme ve siper kuralı onlarda yok, yalnız arama geçerli.
+- **Bilinen, dokunulmayan hata:** 100. sürümden beri yapay zekânın görünen düşmana yaklaşırken yaptığı Dash'in ek hareketi kullanılmıyor (188 ve 189'da aynı). Yalnız arama turunda kullanılır.
+- **PR-1 testinde düzeltme:** `siperGizlen188.test.ts`'in iki 3 ft sahnesi fikstür kataloğu sıfırlandığı için 5 ft haritada koşuyordu. Fikstür düzeltildi, testler gerçek 3 ft haritada da yeşil.
+- **Denge (yalnız ölçüm, ayar yok; `harita/belgeler/DENGE.md`):** 5. seviyede 8 satırın 7'si 10 puanın içinde. Rogue'lu Mağara +13 (100 yeni tohumla +3; kaynağı partinin yapay zekâ Rogue'unun gizlenmesi). 1. seviyede dört Goblin Warrior'lı Kale, Mağara ve Orman 24–32 puan zorlaştı; asıl neden goblinlerin gizlenmesi. Kullanıcı kararı bekliyor.
+- **Karar süresi:** aynı durumlarda ortalama %2 artış (sınır %10); en yüksek satır Rogue'lu Kale ≈%10. Bütün altıgenler taranmaz, yalnız ulaşılabilenler.
+- **Doğrulama:** typecheck; yapay zekâyı kullanan 213 test dosyası (iki beklenti güncellendi: `ai.test.ts` 188'e bağlandı, `bossKatalog.test.ts` tohumları yenilendi; yeniden yeşil) ve 19 simülasyon dosyası; son eşitlemeden sonra 25 dosyada 346 test (Akın dahil); `yzHiz.test.ts`'e gizlenen ve arayan taraflar eklendi; eğitim savaşı uçtan uca; son hâlde build; check:harita v1 92/92, v2 94/94; aktarıcı tür denetimi. check:ses atlandı (ilgisiz).
+
 ## AKIN-BIYOM PR-1: Akın'da biyom seçimi (2026-12-24; kural, kayıt ve oda protokolü sürümü değişmedi)
 
 - **"Nerede?" (kullanıcı):** Karışık (varsayılan) ve 8 biyom. Haritalar ve final haritası `data/akin.json` `biyomlar`'da; final yalnız boss savaşında gelir. Karışık'ın üreteci aynen durur.
