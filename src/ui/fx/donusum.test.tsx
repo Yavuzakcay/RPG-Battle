@@ -18,7 +18,8 @@ import type { CharacterSheet } from '../../rules/stats';
 import { tokenFilters } from '../statusFx';
 import { AvatarCircle } from '../Avatar';
 import { fxShots } from './fxPlan';
-import { canliDevam, donusumAdimi, donusumPlan, donusumSuresi, donusumSuz, FLAS, ISIK, VERI } from './donusum';
+import { canliDevam } from '../gorunumSirasi';
+import { donusumAdimi, donusumPlan, donusumSuresi, donusumSuz, FLAS, ISIK, VERI } from './donusum';
 import type { DonusumKaydi, FigurProps } from '../donusumDepo';
 import { DonusumCizim } from './DonusumCizim';
 
