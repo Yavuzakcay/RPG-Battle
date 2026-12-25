@@ -393,7 +393,7 @@
           },
           "description": {
             "tr": "Çağırdığın yaratıklar ekstra Can kazanır ve vuruşları büyülü sayılır.",
-            "en": "Çağırdığın yaratıklar ekstra Can kazanır ve vuruşları büyülü sayılır."
+            "en": "Creatures you summon gain extra HP, and their strikes count as magical."
           },
           "status": "calisir",
           "ilkeller": [
@@ -414,7 +414,7 @@
           },
           "description": {
             "tr": "Totem auranın içindeki çağrılan hayvanlar tur başı can yeniler ve güçlenir.",
-            "en": "Totem auranın içindeki çağrılan hayvanlar tur başı can yeniler ve güçlenir."
+            "en": "Summoned animals inside your totem aura regain HP at the start of each turn and grow stronger."
           },
           "status": "calisir",
           "ilkeller": [
@@ -565,7 +565,7 @@
           },
           "description": {
             "tr": "Can 0 olunca anka patlamasıyla maksimum canının yarısıyla ayakta kalırsın.",
-            "en": "Can 0 olunca anka patlamasıyla maksimum canının yarısıyla ayakta kalırsın."
+            "en": "When you drop to 0 HP, you stay on your feet with half your maximum HP in a phoenix blast."
           },
           "status": "calisir",
           "ilkeller": [
@@ -690,7 +690,7 @@
           },
           "description": {
             "tr": "Yuva harcamadan savaşa uygun form değiştirirsin (sualtı nefesi, +1 AC veya Biçim Değişimi).",
-            "en": "Yuva harcamadan savaşa uygun form değiştirirsin (sualtı nefesi, +1 AC veya Biçim Değişimi)."
+            "en": "Without spending a slot, you take a form suited to battle (underwater breathing, +1 AC or Alter Self)."
           },
           "status": "calisir",
           "ilkeller": [
@@ -726,7 +726,7 @@
           },
           "description": {
             "tr": "Dönüşüm yakıp Seviye x 4 Temp HP alırsın; silahlara +1d6 Necrotic eklenir, yaklaşana spor vurulur.",
-            "en": "Dönüşüm yakıp Seviye x 4 Temp HP alırsın; silahlara +1d6 Necrotic eklenir, yaklaşana spor vurulur."
+            "en": "Spend a Wild Shape use to gain Temp HP equal to level x 4; your weapons deal +1d6 Necrotic damage, and spores strike whoever comes close."
           },
           "status": "calisir",
           "ilkeller": [
@@ -821,7 +821,7 @@
           },
           "description": {
             "tr": "Kritik vuruşlar sıradan vuruşa döner; Kör/Sağır/Korkma etkilerine bağışıklık.",
-            "en": "Kritik vuruşlar sıradan vuruşa döner; Kör/Sağır/Korkma etkilerine bağışıklık."
+            "en": "Critical hits against you become normal hits; immunity to Blinded, Deafened and Frightened."
           },
           "status": "calisir",
           "ilkeller": [
@@ -833,7 +833,14 @@
                 "Deafened",
                 "Frightened"
               ],
-              "sure": "kalici"
+              "sure": "kalici",
+              "s192": {
+                "durumBagisikligi": [
+                  "Blinded",
+                  "Deafened",
+                  "Frightened"
+                ]
+              }
             }
           ]
         }

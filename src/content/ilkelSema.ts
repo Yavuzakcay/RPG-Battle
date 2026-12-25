@@ -183,6 +183,8 @@ export const ORTAK_ALANLAR: Record<string, AlanSpec> = {
   s155: { tip: 'nesne', not: 'Sürüm katmanı: 155+ savaşta savaş başında ilkelin üstüne yazılan alanlar (aynı ilkelin alanları; `tur` ve iç içe katman yok); 154 ve altında atılır (`paket/paket155.ts`).' },
   /** PAKET-DUZELT-156 */
   s156: { tip: 'nesne', not: 'Sürüm katmanı: 156+ savaşta savaş başında ilkelin üstüne yazılan alanlar (aynı ilkelin alanları; `tur` ve iç içe katman yok); `"kapali": true` ilkeli 156+ savaştan çıkarır (yerine `surumMin` ilkeli gelir); 155 ve altında atılır (`paket/paket155.ts`).' },
+  /** ALT-SINIF-VERI-1 */
+  s192: { tip: 'nesne', not: 'Sürüm katmanı: `s156` ile aynı biçimde, 192+ savaşta (`"kapali": true` ilkeli 192+ savaştan çıkarır); 191 ve altında atılır (`paket/paket155.ts`).' },
   surumMin: N('156: ilkel yalnız bu kural sürümü ve üstündeki savaşta var (altında savaş başında çıkar; `s156.kapali` ilkelin yeni hâli).'),
   /** YAKINDA-SIFIR (136). */
   bagli: B('136: aynı özelliğin bu tetikteki kaynaklı ilkeli bu olayda çalıştıysa çalışır; kendisi kaynak harcamaz (bir yükle birden çok etki).'),
@@ -1071,14 +1073,14 @@ export function ilkelErrors(list: unknown, path: string, ctx: { kaynaklar: Set<s
       if (k === 'tur' && !katman) continue;
       // PAKET-DUZELT-155: sürüm katmanı aynı ilkelin alanlarıyla doğrulanır (iç içe katman ve `tur` yok).
       if (k === 's155' && !katman) { if (isObj(v)) alanlar(v, `${at}.s155`, true); else out.push({ path: `${at}.${k}`, kod: 'ilkelDeger', alan: k }); continue; }
-      // PAKET-DUZELT-156: aynı biçimde; katmanda yalnız `kapali: true` ek alanı.
-      if (k === 's156' && !katman) {
+      // PAKET-DUZELT-156 (`s156`), ALT-SINIF-VERI-1 (`s192`): aynı biçimde; katmanda yalnız `kapali: true` ek alanı.
+      if ((k === 's156' || k === 's192') && !katman) {
         if (!isObj(v) || (v.kapali !== undefined && v.kapali !== true)) { out.push({ path: `${at}.${k}`, kod: 'ilkelDeger', alan: k }); continue; }
         const { kapali: _k, ...rest } = v;
-        alanlar(rest, `${at}.s156`, true);
+        alanlar(rest, `${at}.${k}`, true);
         continue;
       }
-      if (katman && (k === 's156' || k === 'surumMin')) { out.push({ path: `${at}.${k}`, kod: 'ilkelAlan', alan: k }); continue; }
+      if (katman && (k === 's156' || k === 's192' || k === 'surumMin')) { out.push({ path: `${at}.${k}`, kod: 'ilkelAlan', alan: k }); continue; }
       const a = k === 'tur' || k === 's155' ? undefined : spec.alanlar[k] ?? ORTAK_ALANLAR[k];
       if (!a || (k === 'hedef' && !spec.hedefler)) { out.push({ path: `${at}.${k}`, kod: 'ilkelAlan', alan: k }); continue; }
       if (k === 'tetik') { if (!spec.tetikler.includes(v as Tetik)) out.push({ path: `${at}.${k}`, kod: 'ilkelDeger', alan: k }); continue; }

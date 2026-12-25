@@ -159,7 +159,7 @@
      },
      "description": {
       "tr": "2 Ok Yuvası: Patlama (2d6 alan), Sarmaşık (hız kilitler), Delici Çizgi.",
-      "en": "2 Ok Yuvası: Patlama (2d6 alan), Sarmaşık (hız kilitler), Delici Çizgi."
+      "en": "2 Arrow Slots: Blast (2d6 area), Vines (locks speed), Piercing Line."
      },
      "status": "calisir",
      "ilkeller": [
@@ -185,6 +185,12 @@
        "kaynak": {
         "id": "buyu-oku",
         "maliyet": 1
+       },
+       "s192": {
+        "zar": {
+         "3": "2d6",
+         "18": "4d6"
+        }
        }
       }
      ]
@@ -219,7 +225,7 @@
      },
      "description": {
       "tr": "İnisiyatif atıldığında hiç ok büyün kalmamışsa bedavadan 1 kullanım kazanırsın.",
-      "en": "İnisiyatif atıldığında hiç ok büyün kalmamışsa bedavadan 1 kullanım kazanırsın."
+      "en": "If you have no arrow spells left when initiative is rolled, you gain 1 use for free."
      },
      "status": "calisir",
      "ilkeller": [
@@ -229,6 +235,9 @@
        "yenile": {
         "id": "buyu-oku",
         "maliyet": 1
+       },
+       "s192": {
+        "enCok": 1
        }
       }
      ]
@@ -242,14 +251,17 @@
      },
      "description": {
       "tr": "Efsunlu okların ek hasar zarları iki katına (4d6) fırlar.",
-      "en": "Efsunlu okların ek hasar zarları iki katına (4d6) fırlar."
+      "en": "The extra damage dice of your enchanted arrows double (4d6)."
      },
      "status": "calisir",
      "ilkeller": [
       {
        "tur": "zarDegistir",
        "mod": "carpan",
-       "saldiri": "menzilli"
+       "saldiri": "menzilli",
+       "s192": {
+        "kapali": true
+       }
       }
      ]
     }
@@ -276,7 +288,7 @@
      },
      "description": {
       "tr": "Vurduğunu işaretlersin; başkasına vurursa dezavantaj alır ve sonraki tur senden ek hasar yer.",
-      "en": "Vurduğunu işaretlersin; başkasına vurursa dezavantaj alır ve sonraki tur senden ek hasar yer."
+      "en": "You mark whoever you hit; if it attacks someone else it has disadvantage, and it takes extra damage from you on the next turn."
      },
      "status": "calisir",
      "ilkeller": [
@@ -376,7 +388,7 @@
      },
      "description": {
       "tr": "Psiyonik zarlarla (d6-d12) hasarı azaltır, vuruşa Güç hasarı ekler veya iter.",
-      "en": "Psiyonik zarlarla (d6-d12) hasarı azaltır, vuruşa Güç hasarı ekler veya iter."
+      "en": "With psionic dice (d6-d12) you reduce damage, add Force damage to a strike, or push."
      },
      "status": "calisir",
      "ilkeller": [
@@ -412,7 +424,7 @@
      },
      "description": {
       "tr": "Bonus eylemle uçma hızı alırsın; Güç vurduğun düşmanı 10 ft fırlatır veya serersin.",
-      "en": "Bonus eylemle uçma hızı alırsın; Güç vurduğun düşmanı 10 ft fırlatır veya serersin."
+      "en": "As a bonus action you gain a flying speed; you hurl an enemy you hit with Force 10 ft or knock it prone."
      },
      "status": "calisir",
      "ilkeller": [

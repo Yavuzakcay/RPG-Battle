@@ -370,7 +370,7 @@
           },
           "description": {
             "tr": "Çöl (vurana misilleme), Deniz (Şimşek yiyen düşman 1 tur Con save atamazsa Paralize olur), Tundra (auradakilerin hızı 0 olur).",
-            "en": "Çöl (vurana misilleme), Deniz (Şimşek yiyen düşman 1 tur Con save atamazsa Paralize olur), Tundra (auradakilerin hızı 0 olur)."
+            "en": "Desert (retaliate against whoever hits you), Sea (an enemy that takes lightning damage is Paralyzed for 1 round if it fails a Con save), Tundra (those in the aura have a speed of 0)."
           },
           "status": "calisir",
           "ilkeller": [
@@ -420,7 +420,7 @@
           },
           "description": {
             "tr": "Öfkeye girince d8 atılır: Alan patlaması, ışınlanma, kör edici ışık veya +1 AC sihir tetiklenir.",
-            "en": "Öfkeye girince d8 atılır: Alan patlaması, ışınlanma, kör edici ışık veya +1 AC sihir tetiklenir."
+            "en": "When you enter Rage, roll a d8: an area blast, a teleport, a blinding light or +1 AC magic is triggered."
           },
           "status": "calisir",
           "ilkeller": [
@@ -657,7 +657,7 @@
           },
           "description": {
             "tr": "Isırık (1d8, yarı canda vurunca can yeniler), Pençe (1d6, ek vuruş), Kuyruk (Tepkiyle d8 AC).",
-            "en": "Isırık (1d8, yarı canda vurunca can yeniler), Pençe (1d6, ek vuruş), Kuyruk (Tepkiyle d8 AC)."
+            "en": "Bite (1d8, heals you when you hit at half HP), Claw (1d6, extra strike), Tail (d8 AC as a reaction)."
           },
           "status": "calisir",
           "ilkeller": [

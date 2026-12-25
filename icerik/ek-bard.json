@@ -130,7 +130,7 @@
           },
           "description": {
             "tr": "İlham alan dost Güç patlatır veya Temp HP alır; boş karede 1 tur süren geçici bir engel hex'i (barikat) var edersin.",
-            "en": "İlham alan dost Güç patlatır veya Temp HP alır; boş karede 1 tur süren geçici bir engel hex'i (barikat) var edersin."
+            "en": "An inspired ally sets off a Force blast or gains Temp HP; on an empty hex you create a temporary barrier hex (barricade) that lasts 1 round."
           },
           "status": "calisir",
           "ilkeller": [
@@ -168,7 +168,7 @@
           },
           "description": {
             "tr": "Alana bağımsız hareket eden, düşmanı iten ve yavaşlatan Ruhani Melodi Kuklası çağırırsın.",
-            "en": "Alana bağımsız hareket eden, düşmanı iten ve yavaşlatan Ruhani Melodi Kuklası çağırırsın."
+            "en": "You summon a Spirit Melody Puppet to the field that moves on its own and pushes and slows enemies."
           },
           "status": "calisir",
           "ilkeller": [
@@ -182,6 +182,12 @@
               "kaynak": {
                 "id": "bardicInspiration",
                 "maliyet": 1
+              },
+              "s192": {
+                "sayi": {
+                  "6": 1,
+                  "14": 2
+                }
               }
             }
           ]
@@ -218,7 +224,7 @@
           },
           "description": {
             "tr": "Aynı anda 2 Melodi Kuklası çağırabilir ve kuklaları +10 HP ile güçlendirirsin. (Rol yapma: yaratım eşya sınırları kalkar).",
-            "en": "Aynı anda 2 Melodi Kuklası çağırabilir ve kuklaları +10 HP ile güçlendirirsin. (Rol yapma: yaratım eşya sınırları kalkar)."
+            "en": "You can summon 2 Melody Puppets at once and strengthen your puppets with +10 HP. (Roleplay: item creation limits are lifted)."
           },
           "status": "calisir",
           "ilkeller": [
@@ -616,7 +622,7 @@
           },
           "description": {
             "tr": "Saldırınca hız +10 ft, İlham harcayıp Savunma (+AC), İtme (5 ft iter) veya Çift Kesik (aynı hedefe 2. saldırı, hasar yarım) seçersin.",
-            "en": "Saldırınca hız +10 ft, İlham harcayıp Savunma (+AC), İtme (5 ft iter) veya Çift Kesik (aynı hedefe 2. saldırı, hasar yarım) seçersin."
+            "en": "When you attack, your speed increases by 10 ft; spend an Inspiration to choose Defense (+AC), Push (pushes 5 ft) or Double Cut (a 2nd attack on the same target, half damage)."
           },
           "status": "calisir",
           "ilkeller": [
@@ -899,7 +905,7 @@
           },
           "description": {
             "tr": "Hedef Cha/Wis save atamazsa 3 tur Charmed olur, sana saldıramaz ve tur başı 2d6 Psychic hasar yer.",
-            "en": "Hedef Cha/Wis save atamazsa 3 tur Charmed olur, sana saldıramaz ve tur başı 2d6 Psychic hasar yer."
+            "en": "If the target fails a Cha/Wis save, it is Charmed for 3 rounds, cannot attack you and takes 2d6 Psychic damage at the start of each turn."
           },
           "status": "calisir",
           "ilkeller": [
@@ -914,6 +920,19 @@
               },
               "sure": 3,
               "menzilFt": 30
+            },
+            {
+              "tur": "surekliHasar",
+              "tetik": "eylem",
+              "hedef": "dusman",
+              "zar": "2d6",
+              "hasarTuru": "psychic",
+              "sure": 2,
+              "menzilFt": 30,
+              "kosul": [
+                "hedefDurum:Charmed"
+              ],
+              "surumMin": 192
             }
           ]
         }

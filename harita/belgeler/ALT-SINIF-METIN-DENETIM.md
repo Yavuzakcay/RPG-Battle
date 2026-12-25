@@ -12,6 +12,8 @@ Tarih: 2026-12-25. Yalnız rapor: veri, kod ve test değişmedi.
 | Kısmen: bir parçası yapılır, kalanı için yeni alan gerekir | 56 |
 | Hayır: yeni ilkel ya da motor işi | 54 |
 
+**Yapılanlar (Görev ALT-SINIF-VERI-1):** PR 1 (Barbarian, Bard, Cleric, Druid, Fighter; kural sürümü 192): 24 "Evet" satırının 9'u yapıldı, 15'i bekliyor. Durum satırın son sütununda ("Yapıldı" / "Bekliyor"); yukarıdaki sayılar denetim günündendir.
+
 ## Nasıl okunur
 
 - Türkçe açıklama ile özelliğin ilkelleri (`ilkeller`, sürüm katmanları `s155`/`s156` dahil) ve SRD özelliklerinde `effect` karşılaştırıldı; kuşkulu yerlerde yorumlayıcı kodu okundu (`src/battle/paket/`). Üç bulgu motorda denendi ve doğrulandı (`karsiVurus`, Dolu Sadak, Sadakat Töresi Büyüleri); kalanı oyunda tek tek denenmedi. SRD mekaniğine bağlı satırlar (`effect`) motor koduyla ikinci kez karşılaştırıldı. "Evet" ilkel şemasında (`PAKET-ILKELLER.md`) alanın bulunduğunu söyler, dengeyi ölçmez.
@@ -37,12 +39,12 @@ Tarih: 2026-12-25. Yalnız rapor: veri, kod ve test değişmedi.
 | Varis Yolu (`varis-yolu`) | 3 | Soy Nöbeti (`ruhani-korucu`) | İşaretlinin dostuna verdiği hasar yarıya inmiyor; dezavantaj yalnız başkasına saldırırken değil, bütün saldırılarında | **Kısmen.** Dezavantaj: `meydanOkuma` (`vurulan`). Hasarın yarılanması için ilkel yok |
 | Varis Yolu (`varis-yolu`) | 14 | Yansıyan Hınç (`celik-ayna`) | Ruh Kalkanı'nın engellediği kadar Force hasarı yok; yerine kalkandan bağımsız bir silah saldırısı var (`karsiVurus`) | **Kısmen.** Sabit Force hasarı `hasar` + `yakinVuruldum` + `olaydaki`; engellenen miktara bağlanamaz |
 | Element Yolu (`element-yolu`) | 6 | Element Ruhu (`element-ruhu`) | Deniz: sualtı nefesi yok | **Hayır.** Su soluma ilkeli yok |
-| Element Yolu (`element-yolu`) | 14 | Element Alanı (`element-alani`) | Deniz: şimşek yiyen düşmanın CON kurtarması ve Paralyzed yok | **Evet.** `durumUygula` + `hasarVerince` (`olayTurleri: lightning`), `kosul: harita:deniz` |
-| Kaos Yolu (`kaos-yolu`) | 3 | Vertigo (`vertigo`) | d8 tablosu yok: ışınlanma, kör edici ışık ve +1 AC hiç gelmiyor, her zaman patlama | **Evet.** `vertigo` (tam bu özellik için yazılmış; aynı alt sınıfın iki `kismi` özelliği de `vertigoKontrol` ile tamamlanır) |
+| Element Yolu (`element-yolu`) | 14 | Element Alanı (`element-alani`) | Deniz: şimşek yiyen düşmanın CON kurtarması ve Paralyzed yok | **Evet.** `durumUygula` + `hasarVerince` (`olayTurleri: lightning`), `kosul: harita:deniz`. **Bekliyor (192):** "Evet" değilmiş: alt sınıfın tek şimşeği kendi aurası, aura hasarı bu tetiği çalıştırmıyor; aura durumunun da süresi yok |
+| Kaos Yolu (`kaos-yolu`) | 3 | Vertigo (`vertigo`) | d8 tablosu yok: ışınlanma, kör edici ışık ve +1 AC hiç gelmiyor, her zaman patlama | **Evet.** `vertigo` (tam bu özellik için yazılmış; aynı alt sınıfın iki `kismi` özelliği de `vertigoKontrol` ile tamamlanır). **Bekliyor (192):** metinde ışınlanma mesafesi, ışığın yarıçapı/kurtarması ve süreler yok |
 | Kaos Yolu (`kaos-yolu`) | 6 | Sırt Sıvazlama (`sirt-sivazlama`) | Dostun harcanmış 1–3. seviye yuvası dolmuyor | **Hayır.** `yuvaGeriKazan` yalnız sahibine |
 | Şaman Yolu (`saman-yolu`) | 3 | Can Bağı (`yasamsal-uyum`) | Kartal (bonus eylemle koşu/kaçış) ve Kurt (dostlara avantaj) yok, hep Ayı | **Kısmen.** Kartal `hiz` (`firsatYok`), Kurt `zarEtkisi` (`dostlar`); totem seçimi için alan yok |
 | Şaman Yolu (`saman-yolu`) | 14 | Ruh Bağı (`zihinsel-uyum`) | Ayı (dezavantaj) ve Kurt (yere serme) yok, hep Kartal | **Kısmen.** `meydanOkuma`, `durumUygula` (`Prone`); totem seçimi için alan yok |
-| İlkelliğin Yolu (`ilkelligin-yolu`) | 3 | Eksik Vicdan (`eksik-vicdan`) | Yarı canda iyileşme, Pençe'nin ek vuruşu ve Kuyruk'un tepkiyle d8 AC'si yok | **Evet.** `iyilestirme` (`isabet`, `yarimCanAlti`), `ekSaldiri.silah`, `tepki` `acBonusu` |
+| İlkelliğin Yolu (`ilkelligin-yolu`) | 3 | Eksik Vicdan (`eksik-vicdan`) | Yarı canda iyileşme, Pençe'nin ek vuruşu ve Kuyruk'un tepkiyle d8 AC'si yok | **Evet.** `iyilestirme` (`isabet`, `yarimCanAlti`), `ekSaldiri.silah`, `tepki` `acBonusu`. **Bekliyor (192):** metinde ısırığın iyileştirme miktarı yok; d8 AC zar olarak atılamıyor |
 | İlkelliğin Yolu (`ilkelligin-yolu`) | 6 | Vahşi Doğa (`vahsi-doga`) | Tırmanma ve yüzme hızı yok | **Hayır.** `hiz` yalnız yürüme hızını değiştiriyor |
 | İlkelliğin Yolu (`ilkelligin-yolu`) | 10 | Panik Atak (`endemik-ofke`) | Hedefin kendi dostuna saldırması yok, yalnız hasar | **Kısmen.** `kontrolEt` (1 tur) ya da `zarEtkisi.cilginlik`; "ya o ya bu" seçimi yok |
 | İlkelliğin Yolu (`ilkelligin-yolu`) | 14 | Av Mevsimi (`av-partisi`) | Dostlara +1d6 hasar ve katılan dost başına sana +5 geçici can yok; yalnız dostlara 5 geçici can | **Hayır.** Dostun hasarına zar ekleyen, dost sayan ilkel yok |
@@ -54,33 +56,33 @@ Tarih: 2026-12-25. Yalnız rapor: veri, kod ve test değişmedi.
 
 | Alt sınıf | Sv. | Özellik | Metinde var, oyunda yok | Var olan ilkelle? |
 |---|---|---|---|---|
-| Varoluş Koleji (`varolus-koleji`) | 3 | Filiz Ezgisi ve Tezahür (`potansiyel-ezgi-tezahur`) | İlham alan dostun Güç patlaması yok, hep geçici can | **Evet.** `hasar` (`bardicInspiration` kaynağıyla ikinci düğme) |
-| Varoluş Koleji (`varolus-koleji`) | 6 | Melodi Muhafızı (`melodi-muhafizi`) | Kukla itmiyor ve yavaşlatmıyor, yalnız hasar veriyor | **Evet.** Yaratığın saldırısında `ek` alanı |
+| Varoluş Koleji (`varolus-koleji`) | 3 | Filiz Ezgisi ve Tezahür (`potansiyel-ezgi-tezahur`) | İlham alan dostun Güç patlaması yok, hep geçici can | **Evet.** `hasar` (`bardicInspiration` kaynağıyla ikinci düğme). **Bekliyor (192):** metinde patlamanın hasarı ve yarıçapı yok |
+| Varoluş Koleji (`varolus-koleji`) | 6 | Melodi Muhafızı (`melodi-muhafizi`) | Kukla itmiyor ve yavaşlatmıyor, yalnız hasar veriyor | **Evet.** Yaratığın saldırısında `ek` alanı. **Bekliyor (192):** metinde itme ve yavaşlatma mesafesi yok |
 | Varoluş Koleji (`varolus-koleji`) | 10 | Müzikal Uyum (`muzikal-uyum`) | Aura kukladan değil Bard'dan yayılıyor, kukla yokken de çalışıyor | **Hayır.** `aura` yalnız sahibine bağlı |
-| Varoluş Koleji (`varolus-koleji`) | 14 | Yaratılışın Şakırtısı (`yaratilisin-sakirtisi`) | Aynı anda 2 kukla çağırma yok, yalnız +10 geçici can | **Evet.** `cagir` (`sayi: 2`) |
+| Varoluş Koleji (`varolus-koleji`) | 14 | Yaratılışın Şakırtısı (`yaratilisin-sakirtisi`) | Aynı anda 2 kukla çağırma yok, yalnız +10 geçici can | **Evet.** `cagir` (`sayi: 2`). **Yapıldı (192):** tek kullanımla iki kukla |
 | Hatip Koleji (`hatip-koleji`) | 3 | Yılan Dilli ve Laf Cambazı (`yilan-dilli-laf-cambazi`) | İkna ve Kandırmada 9 ve altının 10 sayılması yok | **Kısmen.** `d20AltSinir` bütün kontrollere; beceriye daraltılamıyor |
 | Hatip Koleji (`hatip-koleji`) | 10 | Ağır Tahrik (`agir-tahrik`) | Tepkiyle değil önceden bonus eylemle; düşmanın büyü DC'sini düşürme yok | **Hayır.** Saldırı anında zar düşüren tepki ve DC cezası yok |
 | Hatip Koleji (`hatip-koleji`) | 14 | Mutlak Hitabet (`mutlak-hitabet`) | 1 tur boyunca bütün dostların bütün başarısızlıkları değil, tepkiyle tek bir zar dönüyor | **Hayır.** Tepkisiz, süreli toplu başarı yok |
 | Arzu Koleji (`arzu-koleji`) | 3 | İlham Hâlesi ve Sihirli Dans (`ilham-pelerini-buyuleyici-dans`) | Dostların fırsat saldırısı yemeden kaçması ve dinleyeni büyüleme yok | **Kısmen.** Büyüleme `durumUygula` (`Charmed`); `hiz.firsatYok` yalnız kendine |
 | Arzu Koleji (`arzu-koleji`) | 6 | Hükümdar Havası (`hasmet-pelerini`) | Command büyüsü yok, yerine WIS kurtarmalı Prone | **Kısmen.** `buyuVer` Command'ı slotsuz verir ama bonus eylemle yaptırmaz |
 | Ağıt Koleji (`agit-koleji`) | 10 | Prangası Kopanlar (`prangasi-kopanlar`) | Zombinin hızı 15 ft'te kalıyor | **Hayır.** `cagirGuclendir`'de hız yok |
-| Akrobat Koleji (`akrobat-koleji`) | 3 | Kılıç Raksı (`kilic-gosterisi`) | İlham harcayıp AC, itme ya da çift kesik seçme yok; yalnız +10 ft hız | **Evet.** `zarEtkisi`, `zorlaHareket`, `ekSaldiri` (üçü de `bardicInspiration` ile) |
+| Akrobat Koleji (`akrobat-koleji`) | 3 | Kılıç Raksı (`kilic-gosterisi`) | İlham harcayıp AC, itme ya da çift kesik seçme yok; yalnız +10 ft hız | **Evet.** `zarEtkisi`, `zorlaHareket`, `ekSaldiri` (üçü de `bardicInspiration` ile). **Bekliyor (192):** metinde AC miktarı yok; "hasar yarım" ikinci vuruş ilkelle verilemiyor |
 | Akrobat Koleji (`akrobat-koleji`) | 14 | Zirve Raksı (`usta-gosterisi`) | Manevralar olmadığı için bedava d6 yalnız dosta verilen ilhamda işliyor | **Kısmen.** Önce Kılıç Raksı'nın manevraları gerekir |
-| Islık Koleji (`islik-koleji`) | 14 | Gölge İrfanı (`golge-irfani`) | Tur başı 2d6 Psychic yok | **Evet.** `surekliHasar` (3 tur) |
+| Islık Koleji (`islik-koleji`) | 14 | Gölge İrfanı (`golge-irfani`) | Tur başı 2d6 Psychic yok | **Evet.** `surekliHasar` (3 tur). **Yapıldı (192):** büyülenene tur başı 2d6 Psychic, Charmed ile aynı süre |
 
 ### Cleric (9)
 
 | Alt sınıf | Sv. | Özellik | Metinde var, oyunda yok | Var olan ilkelle? |
 |---|---|---|---|---|
-| Fırtına Manastırı (`firtina-alani`) | 1 | Kasırga Bozgunu (`firtinanin-gazabi`) | Ağır zırh ve harp silahı yetkinliği yok. Metindeki sabit hasar verilmiyor: `karsiVurus` saldırana bir silah saldırısı yapıyor (yalnız 5 ft içinde), `miktar` okunmuyor | **Evet.** `yetkinlik`; `hasar` + `yakinVuruldum` + `olaydaki` (2d8) |
-| Aydın Manastırı (`aydin-alani`) | 1 | Kör Eden Parıltı (`kor-eden-parilti`) | Light büyüsü gelmiyor | **Evet.** `buyuVer` |
+| Fırtına Manastırı (`firtina-alani`) | 1 | Kasırga Bozgunu (`firtinanin-gazabi`) | Ağır zırh ve harp silahı yetkinliği yok. Metindeki sabit hasar verilmiyor: `karsiVurus` saldırana bir silah saldırısı yapıyor (yalnız 5 ft içinde), `miktar` okunmuyor | **Evet.** `yetkinlik`; `hasar` + `yakinVuruldum` + `olaydaki` (2d8). **Yapıldı (192):** yetkinlikler ve 5 ft içinden vurana 2d8 (Yıldırım ya da Ses); uzaktan vurana karşılık yok |
+| Aydın Manastırı (`aydin-alani`) | 1 | Kör Eden Parıltı (`kor-eden-parilti`) | Light büyüsü gelmiyor | **Evet.** `buyuVer`. **Yapıldı (192):** Light her zaman hazır |
 | Aydın Manastırı (`aydin-alani`) | 2 | Seher Işığı (`safak-patlamasi`) | Büyülü karanlık silinmiyor | **Hayır.** Alan kaldıran ilkel yok |
 | Yakamoz Manastırı (`yakamoz-alani`) | 1 | Gece Sezisi (`gecenin-gozleri`) | Ağır zırh yetkinliği ve bir dosta inisiyatif avantajı yok | **Kısmen.** `yetkinlik`; inisiyatif yalnız kendine |
-| Yakamoz Manastırı (`yakamoz-alani`) | 2 | Alaca Barınak (`alacakaranlik-siginagi`) | Korku/büyülenme silme yok | **Evet.** `iyilestirme.durumKaldir` (`dostlar`) |
+| Yakamoz Manastırı (`yakamoz-alani`) | 2 | Alaca Barınak (`alacakaranlik-siginagi`) | Korku/büyülenme silme yok | **Evet.** `iyilestirme.durumKaldir` (`dostlar`). **Yapıldı (192):** barınak sürerken turda bir dosttan Frightened ve Charmed silinir (geçici canın yerine değil, yanında) |
 | Mezar Manastırı (`mezar-alani`) | 1 | Yaşam Döngüsü (`yasam-dongusu`) | Zar en yükseğe çekilmiyor, bonus eylemle 30 ft'ten Spare the Dying yok; yerine kendi iyileştirme düğmesi | **Kısmen.** `zarDegistir` (`iyilestirme`, `maks`) her hedefte; büyünün eylemini değiştiren alan yok |
 | Mezar Manastırı (`mezar-alani`) | 2 | Mezar Damgası (`mezarin-isareti`) | İlk vuruş iki kat hasar vermiyor; onun yerine 10 tur herkese avantaj | **Kısmen.** `zarDegistir` (`carpan`, `isaretli:mezar`) yalnız kendi vuruşunda |
 | Mezar Manastırı (`mezar-alani`) | 17 | Mezarlık Azizi (`mezarlik-azizi`) | Düşmanı başkası öldürünce çalışmıyor | **Hayır.** `oldurunce` yalnız sahibinin öldürmesi |
-| Savaş Manastırı (`savas-alani`) | 1 | Silahlı Ruhban (`savas-rahibi`) | Ağır zırh ve harp silahı yetkinliği yok | **Evet.** `yetkinlik` |
+| Savaş Manastırı (`savas-alani`) | 1 | Silahlı Ruhban (`savas-rahibi`) | Ağır zırh ve harp silahı yetkinliği yok | **Evet.** `yetkinlik`. **Yapıldı (192):** iki yetkinlik |
 
 ### Druid (15)
 
@@ -88,16 +90,16 @@ Tarih: 2026-12-25. Yalnız rapor: veri, kod ve test değişmedi.
 |---|---|---|---|---|
 | Uyku Çemberi (`uyku-cemberi`) | 10 | Örtülü Geçit (`gizli-patikalar`) | Dokunduğun dostu 30 ft ışınlama yok | **Hayır.** `isinlan` yalnız kendine |
 | Çağrı Çemberi (`cagri-cemberi`) | 2 | Ata Totemi (`ruh-totemi`) | Şahin (saldırı avantajı) ve Kurt (şifa) yok; 1 dakikalık alan değil tek seferlik geçici can | **Kısmen.** `zarEtkisi` ve `iyilestirme` düğmeleri; totem seçimi ve yere kurulan yararlı alan yok |
-| Çağrı Çemberi (`cagri-cemberi`) | 6 | Büyüyen Sürü (`kudretli-suru`) | Çağrılanlar ekstra can almıyor | **Evet.** `cagirGuclendir.gecicCan` |
-| Çağrı Çemberi (`cagri-cemberi`) | 10 | Bekçi Ruhlar (`koruyucu-ruhlar`) | Çağrılanlar güçlenmiyor (yalnız tur başı can) | **Evet.** `cagirGuclendir` `ekHasar` / `acBonusu` |
+| Çağrı Çemberi (`cagri-cemberi`) | 6 | Büyüyen Sürü (`kudretli-suru`) | Çağrılanlar ekstra can almıyor | **Evet.** `cagirGuclendir.gecicCan`. **Bekliyor (192):** metinde ek can miktarı yok |
+| Çağrı Çemberi (`cagri-cemberi`) | 10 | Bekçi Ruhlar (`koruyucu-ruhlar`) | Çağrılanlar güçlenmiyor (yalnız tur başı can) | **Evet.** `cagirGuclendir` `ekHasar` / `acBonusu`. **Bekliyor (192):** metinde güçlenmenin ne olduğu yok |
 | Anka Çemberi (`anka-cemberi`) | 2 | Alev Ruhu (`alev-ruhu`) | Ruh çağrılmıyor; yalnız belirme patlaması var, uzaktan alev ve ışınlama yok | **Kısmen.** `cagir` + `yaratiklar` tanımı (menzilli saldırı); ruhun seni ışınlaması yok |
 | Anka Çemberi (`anka-cemberi`) | 6 | Alev Bağı (`alev-bagi`) | Şifa büyülerine +1d8 yok | **Kısmen.** `iyilestirmeEki` sabit sayı, zar değil |
-| Anka Çemberi (`anka-cemberi`) | 14 | Küllerden Doğuş (`kullerden-dogus`) | Kalkarken anka patlaması yok | **Evet.** `olumdenDon.patlama` |
+| Anka Çemberi (`anka-cemberi`) | 14 | Küllerden Doğuş (`kullerden-dogus`) | Kalkarken anka patlaması yok | **Evet.** `olumdenDon.patlama`. **Bekliyor (192):** metinde patlamanın hasarı, yarıçapı ve kurtarması yok |
 | Element Çemberi (`element-cemberi`) | 2 | Yırtıcı Biçim (`savas-donusumu`) | Hayvana dönüşmüyor (geçici can ve +1 AC); slot yakıp can yenileme yok | **Hayır.** `bicim` stat bloğunu değiştirmez; ilkel büyü slotu harcayamaz |
 | Element Çemberi (`element-cemberi`) | 10 | Elemental Kılık (`elementel-form`) | Element seçimi, elemental görseli ve boyut yok | **Hayır.** PR C'de (BOYUT-ALT-SINIF, 5. madde) yapılacak |
-| Element Çemberi (`element-cemberi`) | 14 | Kılıktan Kılığa (`binbir-suret`) | Sualtı nefesi ve biçim değişimi yok, yalnız +1 AC | **Evet.** `buyuVer` (Alter Self, slotsuz) |
-| Çürüyüş Çemberi (`curuyus-cemberi`) | 2 | Küf Tacı (`spor-halesi`) | Yaklaşana spor hasarı yok | **Evet.** `aura` (`girince`/`turBasi`, `kosul: bicim:spor`) |
-| Çürüyüş Çemberi (`curuyus-cemberi`) | 14 | Küf Beden (`mantar-beden`) | Blinded, Deafened, Frightened bağışıklığı yok, yalnız kurtarmada avantaj | **Evet.** `koruma.durumBagisikligi` |
+| Element Çemberi (`element-cemberi`) | 14 | Kılıktan Kılığa (`binbir-suret`) | Sualtı nefesi ve biçim değişimi yok, yalnız +1 AC | **Evet.** `buyuVer` (Alter Self, slotsuz). **Bekliyor (192):** "Evet" değilmiş: Alter Self'in su seçeneği yüzme veriyor, nefes vermiyor |
+| Çürüyüş Çemberi (`curuyus-cemberi`) | 2 | Küf Tacı (`spor-halesi`) | Yaklaşana spor hasarı yok | **Evet.** `aura` (`girince`/`turBasi`, `kosul: bicim:spor`). **Bekliyor (192):** metinde spor hasarı yok |
+| Çürüyüş Çemberi (`curuyus-cemberi`) | 14 | Küf Beden (`mantar-beden`) | Blinded, Deafened, Frightened bağışıklığı yok, yalnız kurtarmada avantaj | **Evet.** `koruma.durumBagisikligi`. **Yapıldı (192):** üç duruma bağışıklık |
 | Feza Çemberi (`feza-cemberi`) | 2 | Burç Biçimi (`takimyildiz-formu`) | Kadeh (+1d8 şifa) ve Ejderha (konsantrasyonda 10) yok; Okçu bonus eylemle ışın atmıyor, silaha +1d8 ekliyor | **Kısmen.** Işın `hasar` (`bonus`, `bicim:`); şifa zarı ve yalnız konsantrasyona alt sınır yok |
 | Feza Çemberi (`feza-cemberi`) | 6 | Yıldız Falı (`kozmik-alamet`) | −1d6 yok; tepkiyle değil önceden bonus eylemle | **Kısmen.** −1d6 `zarYonu: eksi`; zar anında tepki yok |
 | Feza Çemberi (`feza-cemberi`) | 10 | Parıltılı Suret (`pariltili-suret`) | Tur başı ücretsiz biçim geçişi yok | **Kısmen.** `bicim` (`serbest`); önce üç biçim gerekir |
@@ -106,13 +108,13 @@ Tarih: 2026-12-25. Yalnız rapor: veri, kod ve test değişmedi.
 
 | Alt sınıf | Sv. | Özellik | Metinde var, oyunda yok | Var olan ilkelle? |
 |---|---|---|---|---|
-| Şahin Gözlü (`sahin-gozlu`) | 3 | Efsun Okları (`buyulu-oklar`) | Sarmaşık (hız kilidi) ve Delici Çizgi yok, yalnız Patlama | **Evet.** `durumUygula` (`Restrained`), `alanKurtulma` (`cizgi`) |
+| Şahin Gözlü (`sahin-gozlu`) | 3 | Efsun Okları (`buyulu-oklar`) | Sarmaşık (hız kilidi) ve Delici Çizgi yok, yalnız Patlama | **Evet.** `durumUygula` (`Restrained`), `alanKurtulma` (`cizgi`). **Bekliyor (192):** metinde Sarmaşık'ın kurtarması/süresi, Delici Çizgi'nin uzunluğu ve hasarı yok (Patlama 18'de 4d6 oldu) |
 | Şahin Gözlü (`sahin-gozlu`) | 7 | Işıltılı Yay ve Yön Değiştiren Ok (`sihirli-yay-kivrilan-ok`) | Iskalayan oku yan hedefe yöneltme yok | **Hayır.** Kendi ıskalamasını dinleyen tetik yok |
-| Şahin Gözlü (`sahin-gozlu`) | 15 | Dolu Sadak (`tukenmez-sadak`) | Hiç kazandırmıyor: üst sınır savaş başındaki sayı, o da 0 | **Evet.** `kaynakYenile.enCok: 1` |
-| Şahin Gözlü (`sahin-gozlu`) | 18 | Zirve Efsun (`zirve-efsun`) | Patlama'nın 2d6'sı 4d6 olmuyor; onun yerine bütün menzilli silah zarları iki katı | **Evet.** Patlama `hasar.zar` seviye tablosu |
-| Çapkın Kavalye (`capkin-kavalye`) | 3 | Damga (`degerli-hedef`) | Sonraki tur ek hasar yok; dezavantaj yalnız başkasına saldırırken değil | **Evet.** `meydanOkuma` ve `isaret` (`vurulan`), `ekHasar` (`isaretli:`) |
-| Hissi Kablel (`hissi-kablel`) | 3 | Ruhsal Kudret (`psiyonik-guc`) | Hasarı azaltma ve itme yok | **Evet.** `tepki` `hasarAzalt`, `zorlaHareket` (`psi` kaynağıyla) |
-| Hissi Kablel (`hissi-kablel`) | 7 | Zihin Uçuşu (`zihin-ucusu`) | 10 ft fırlatma ya da serme yok | **Evet.** `zorlaHareket` (`isabet`, `yereSer`) |
+| Şahin Gözlü (`sahin-gozlu`) | 15 | Dolu Sadak (`tukenmez-sadak`) | Hiç kazandırmıyor: üst sınır savaş başındaki sayı, o da 0 | **Evet.** `kaynakYenile.enCok: 1`. **Yapıldı (192):** savaş başında ok kalmadıysa 1 |
+| Şahin Gözlü (`sahin-gozlu`) | 18 | Zirve Efsun (`zirve-efsun`) | Patlama'nın 2d6'sı 4d6 olmuyor; onun yerine bütün menzilli silah zarları iki katı | **Evet.** Patlama `hasar.zar` seviye tablosu. **Yapıldı (192):** Patlama 4d6, menzilli zarları ikiye katlama kalktı |
+| Çapkın Kavalye (`capkin-kavalye`) | 3 | Damga (`degerli-hedef`) | Sonraki tur ek hasar yok; dezavantaj yalnız başkasına saldırırken değil | **Evet.** `meydanOkuma` ve `isaret` (`vurulan`), `ekHasar` (`isaretli:`). **Bekliyor (192):** metinde ek hasar miktarı yok |
+| Hissi Kablel (`hissi-kablel`) | 3 | Ruhsal Kudret (`psiyonik-guc`) | Hasarı azaltma ve itme yok | **Evet.** `tepki` `hasarAzalt`, `zorlaHareket` (`psi` kaynağıyla). **Bekliyor (192):** metinde itme mesafesi yok |
+| Hissi Kablel (`hissi-kablel`) | 7 | Zihin Uçuşu (`zihin-ucusu`) | 10 ft fırlatma ya da serme yok | **Evet.** `zorlaHareket` (`isabet`, `yereSer`). **Bekliyor (192):** "fırlatır veya serersin" seçimi ilkelle sorulamıyor; ikisi birden olurdu |
 | Pehlivan (`pehlivan`) | 3 | Rün İşleme ve Titan Hâli (`run-ustaligi-dev-heybeti`) | Eşyaya rün işleme yok | **Hayır.** Eşyaya güç yazan ilkel yok |
 | Ninja (`ninja`) | 3 | Gölge Hamleleri (`savas-manevralari`) | Yere serme, silahsızlandırma ve isabet ekleme yok, zar yalnız hasara | **Kısmen.** `durumUygula` (`Prone`), `zarHavuzu` (`saldiri`); silahsızlandırma yok |
 | Çift Dikiş (`cift-dikis`) | 3 | Gölge Çağrısı (`yanki-cagrimi`) | Gölgenin yerinden sen vuramıyorsun, klon kendi saldırısını yapıyor | **Hayır.** Silah saldırısını çağrının yerinden yapan alan yok (`cikisCagri` yalnız büyü) |
