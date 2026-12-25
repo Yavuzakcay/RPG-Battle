@@ -2,6 +2,19 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## CANAVAR-GORSEL-2: kalan SRD canavar jetonları ve uyuyanlar (2026-12-25; yalnız görünüm, kural, kayıt ve oda sürümü aynı)
+
+- **Kapsam:** 45 sayfadan 278 jeton (264 canavar, 14 uyuyan). İki sayfa birleşince 304 jeton yeni çizimde; `public/monsters`'ta eski piksel çizimle yalnız 48 renkli ejderha dosyası (8'i uyuyan) kaldı.
+- **Yeşil zemin:** sayfada `zemin: "#00FF00"` (dev-3, siradan-9). Resim ters çevrilip macentayla aynı çözümden geçer; Ankheg salyası ve Gelatinous Cube silinmez.
+- **Yumuşak çizim ters listeden:** `src/ui/yumusakJeton.ts` artık piksel kalanları (`data/canavar-sayfalar.json` `eski`) okur, geri kalan her canavar ve uykusu `auto`. Neden: 304 kimliğin tamamı ana parçaya girseydi 500 kB sınırına dayanırdı. Test `eski`yi diskle karşılaştırır; ejderha sayfası gelince kimliği `eski`den silinir.
+- **Renk ve çizim düzeltmeleri veride (`kesim`):** `isima` (kılıç şimşeği, ağız şimşeği, sırt parıltısı), `hale` (Ghost'ta silindi, Will-o'-Wisp'te hafif camgöbeği ışıma), `mor` (zeminden mor kapan arka parça gövdenin koyusuna), `sil` (Couatl'ın kopuk kuyruk parçası), `madalyon` (Priest'in göğsündeki haç yerine düz madalyon). Violet Fungus ve Purple Worm gerçekten mor, dokunulmadı.
+- **İstek dışında aynı kusur görülen yerler ⚠:** arka kanat, kuyruk, bacak ya da dal ucundaki mor Wyvern, Pit Fiend, Chimera, Darkmantle, Crab, Warhorse Skeleton, Awakened Shrub, Shambling Mound, Dryad ve Green Hag'de de; pembe ince çizgi Solar'ın kirişinde, Gladiator'ın ağında, Hezrou'nun salyasında, Hell Hound'un kıvılcımında, Animated Flying Sword'un hız çizgisinde ve böcek sürüsünün kanatlarında giderildi.
+- **Eski `--temizle` kalktı:** Specter, Gorgon ve Will-o'-Wisp artık yeni çizimden. Betikte yeni `--kimlik a,b` yalnız o jetonları keser.
+- **Kraken** `kraken.png`den (kullanıcı; `dev-1.jpg` kullanılmaz), renk ve çizim ayarı yok. Ocean-Nightmare ve Titan of Nightmare değişmedi (`public/boss`, `data/boss-gorsel.json` aynı).
+- **Boyut:** `public/monsters` 9.340.902 → 10.022.608 bayt (352 dosya).
+- **Kontrol:** 278 jeton koyu ve açık zeminde (`docs/sabah/canavar-gorsel-2/`); sayımda pembe kenar yalnız Violet Fungus'ta (kendi rengi). Game Master'ın canavar listesi yalnız ad gösterir; görselli seçici Wild Shape biçim listesidir.
+- **Doğrulama:** typecheck, aktarıcı tür denetimi, ilgili testler, build (ana parça 497,08 / 500 kB). check:harita 186/186 (#289 alındıktan sonra). check:ses atlandı (ilgisiz).
+
 ## ALT-SINIF-VERI-1 PR 3: Sorcerer, Warlock, Wizard (2026-12-25; kural sürümü 197, kayıt sürümü aynı)
 
 - **Kapsam:** PR 1 ve 2'nin kuralları (yalnız "Evet" satırları, ölçü Türkçe kart metni, sayı uydurulmaz, motor ve yapay zekâ kodu aynı). Katman `s197`, yeni ilkel `surumMin: 197`; 196 ve altı aynen. 24 satırın 22'si yapıldı.
