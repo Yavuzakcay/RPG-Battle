@@ -19,6 +19,16 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Lav Gölü'nde yapay zekâ (istek dışı, kullanıcı onayladı):** ada atlaması aynı adayı her altıgen için yeniden tarıyordu; `jumprisk.ts` `islandOf` artık harita başına bellekte. Üç savaşın kararları birebir aynı, ortalama süre yaklaşık dörtte bir.
 - **⚠ `birlesik`'te kırmızı test, bu işten değil:** `src/i18n/strings.test.ts`, SIPER-GIZLEN'in (#267) boş bıraktığı `view.hideWhat.zemin` yüzünden düşüyor. Temiz `birlesik`'te de düşüyor; dokunulmadı.
 - **Doğrulama** (`birlesik` #268'e dek içeride): typecheck; ilgili 66 dosyada 1019 testin 1018'i yeşil (düşen yukarıdaki); 15 yeni haritanın duman testi (güvenli başlangıç, üç tohumda biten savaş); `node scripts/akin-e2e.mjs` telefon ve masaüstünde (#268'den önceki ağaçta; #268 Akın'a dokunmuyor); build, ana parça 495,25 kB / 500 (temiz `birlesik` 495,56); check:harita 186/186. check:ses atlandı (ilgisiz).
+## DONUSUM-ANIM PR-2: kalan değişimler ve biten efektlerin temizliği (2026-12-24; yalnız görünüm, sürümler aynı)
+
+- **Efekt hatası:** yeni olay gelince önceki efektlerin silme zamanlayıcısı iptal oluyordu. Hızlı 20 olaydan sonra ekranda 19 bitmiş efekt kalıyor, bütçe doluyor, durum döngüleri ve auralar sabit kareye düşüyordu. Artık her efekt kendi süresinde kalkar (`src/ui/fx/efektOmru.ts`).
+- **Boss fazı:** dönüşümün uzun hâli (1,6 sn), silüet bossun renginde. Önceden var olan faz patlaması silüetin çözüldüğü ana kaydı: ikinci flaş yok. Hazır bossların hiçbirinde faz görseli yok; onlarda aynı figür silüete dönüp geri gelir. Görsel yalnız Boss atölyesinde verilebilir.
+- **Boyut:** yalnız Size Shift'te oynar. Large Form ve Enlarge/Reduce motorda yalnız süren etkidir, jetonun boyunu değiştirmez; motora dokunulmadı.
+- **Göksel Uyanış:** seçilen uyanışa göre kısa ışık (0,9 sn). Jetonun uyanış görünümü 3. seviyeden beri sürekli olduğu için uyanış anında değişen bir görünüm yok.
+- **Likantrop:** karakter savaştan çekilip yerine yeni savaşçı geldiği için dönüşüm iki savaşçı arasında oynar; çağrı ışığı ve ölüm tozu ayrıca çizilmez.
+- **Ek paketin biçim güçleri:** açılınca dönüşüm, bitince kısa dönüş; görselleri olmadığı için figür aynı kalır. Silahı bileyen, ezgi çalan ve eşyadan gelen `bicim` güçleri beden değiştirmediği için hariç (`paketHaric`).
+- **Uyuyan ejderha:** yalnız `dragon_woke` olayıyla (0,9 sn). Alarmla ya da hasarla uyanan grup üyeleri (goblin, kurt, trol…) kapsam dışı: uyku görselleri var, eskisi gibi anında değişir.
+- Kısa olanlar (boyut, uyanış, uyanma) süren bir dönüşümü kesmez.
 
 ## ESKI-HARITA PR-2: Taht Salonu düz serildi, beş yeni harita (2026-12-25; yalnız harita, veri ve metin; motor, kural sürümü ve kayıt sürümü aynı)
 
