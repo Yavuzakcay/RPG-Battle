@@ -1045,6 +1045,6 @@
   "vampire:Bite": {"vampirTohumu": "vampire-spawn", "tur": "donusum", "surum": 136, "not_": "YAKINDA-SIFIR: 0 HP'ye düşen Humanoid ölürse sonraki turun başında vampirin tarafında Vampire Spawn olarak kalkar (gömme + gün batımı savaşa sıkıştırıldı, yorum)."},
   "wolf-sheep:Bite": {"effect":{"name":"Sheep Wolf Bite","attackedAdv":true,"consumeOnAttacked":true,"sure":"sourceTurnStart"},"tur":"hizEylem","not_":"Görev FUZYON-50: worg:Bite ekinin kopyası (scripts/fuzyon-canavarlar.ts yazar)."},
   "giant-mosquito:Proboscis": {"yapisma":{"blocked":"self","sourceTurnDamage":{"dice":"2d4","type":"necrotic"},"auto":true,"help":true},"surum":104,"tur":"yapisma","not_":"Görev FUZYON-50: stirge:Proboscis ekinin kopyası (scripts/fuzyon-canavarlar.ts yazar)."},
-  "pk-varolus-koleji-melodi-kuklasi:Melodi Darbesi": {"push":{"mode":"push","ft":5,"maxSize":"L"},"effect":{"name":"Melodi Darbesi","speedFt":-10,"sure":"sourceTurnStart"},"surum":192,"tur":"itme","not_":"Görev ALT-SINIF-VERI-1: Varoluş Koleji Melodi Muhafızı (paket çağrısı; canavar kaydı değil): 5 ft iter (en çok Large), hız −10 ft kuklanın sonraki tur başına dek."}
+  "pk-varolus-koleji-melodi-kuklasi:Melodi Darbesi": {"push":{"mode":"push","ft":5,"maxSize":"L"},"effect":{"name":"Melodi Darbesi","speedFt":-10,"sure":"sourceTurnStart"},"surum":195,"tur":"itme","not_":"Görev ALT-SINIF-VERI-1: Varoluş Koleji Melodi Muhafızı (paket çağrısı; canavar kaydı değil): 5 ft iter (en çok Large), hız −10 ft kuklanın sonraki tur başına dek."}
  }
 }

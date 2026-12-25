@@ -7,9 +7,13 @@
  * - Wild Resurgence (`wild_resurgence`): kullanım yoksa slotla bir kullanım (turda bir); uzun dinlenmede bir kez kullanımla
  *   1. seviye slot.
  * - Land's Aid (`landsAid` etkisi): 60 ft içinde 10 ft küre, seçilen yaratıklar CON save, Necrotic; bir dost iyileşir.
+ * - Alt sınıfın Wild Shape ekleri (193+, Görev BOYUT-ALT-SINIF; paket ilkeli `vahsiSekil`, `sekilEki`): Yırtıcı Biçim (CR sınırı, geçici
+ *   can katı) ve Elemental Kılık (Beast olmayan ek biçimler, iki kullanım). Ayrı dönüşüm yolu yok; 193+'da gövdesi sığmayan biçim reddedilir.
  * Saf.
  */
-import { asilBoyut } from './boyutSurum';
+import { asilBoyut, boyut3On } from './boyutSurum';
+import { bicimYeri } from './boyut';
+import { findSubclass } from '../rules/subclasses';
 import { tekParca } from './elmasKabuk';
 import { featureLevel } from './classLevel';
 import { karar104On } from './karar104Surum';
@@ -51,20 +55,31 @@ const crValue = (cr: string) => (cr.includes('/') ? Number(cr.split('/')[0]) / N
 /** Wild Shape özelliği (yoksa undefined). */
 export const wildShapeFeature = (c: Combatant): UsableFeature | undefined => (c.features ?? []).find((f) => f.effect.kind === 'wildShape');
 
+/** Alt sınıfın Wild Shape ekleri (193+; paket ilkeli `vahsiSekil`). */
+export interface SekilEki { crBolen?: number; gecicCanKat?: number; bicimler?: string[]; maliyet?: number; /** Ek biçimleri veren özelliğin adı. */ ad?: string }
+const ekTopla = (ozellikler: ReadonlyArray<{ ad: string; ilkeller?: ReadonlyArray<Record<string, unknown>> | undefined }>): SekilEki => ozellikler.reduce<SekilEki>((ek, o) =>
+  (o.ilkeller ?? []).filter((p) => p.tur === 'vahsiSekil').reduce<SekilEki>((e, { crBolen, gecicCanKat, bicimler, maliyet }) => ({ ...e, ...(crBolen ? { crBolen } : {}),
+    ...(gecicCanKat ? { gecicCanKat } : {}), ...(bicimler ? { bicimler, maliyet: maliyet ?? 1, ad: o.ad } : {}) }) as SekilEki, ek), {});
+/** Savaşçının ekleri (192 ve altında torbada yok: `surumMin`). */
+export const sekilEki = (c: Pick<Combatant, 'paket'>): SekilEki => ekTopla(c.paket?.ozellikler ?? []);
+/** Karakterin alt sınıfından ekler (oluşturucu, Serüven; `level` Druid seviyesi). */
+export const altSinifSekli = (classId: string, subclassId: string | undefined, level: number): SekilEki =>
+  ekTopla((findSubclass(classId, subclassId)?.features ?? []).filter((x) => x.level <= Math.max(level, 3)).map((x) => ({ ad: x.name.tr, ilkeller: x.ilkeller })));
+
 /** Seviyede biçim sınırları: bilinen biçim sayısı, en yüksek CR, uçuş. */
-export function shapeLimits(f: UsableFeature, level: number): { known: number; maxCr: number; fly: boolean } | null {
+export function shapeLimits(f: UsableFeature, level: number, ek: SekilEki = {}): { known: number; maxCr: number; fly: boolean } | null {
   if (f.effect.kind !== 'wildShape') return null;
   const rows = Object.entries(f.effect.forms).filter(([l]) => level >= Number(l)).sort((a, b) => Number(b[0]) - Number(a[0]));
   const row = rows[0]?.[1];
-  return row ? { known: row[0], maxCr: crValue(row[1]), fly: row[2] } : null;
+  return row ? { known: row[0], maxCr: Math.max(crValue(row[1]), ek.crBolen ? Math.floor(level / ek.crBolen) : 0), fly: row[2] } : null;
 }
 
 /**
  * Bu seviyede alınabilen Beast biçimleri (SRD canavarlarından). Görev D1: `v` kural sürümü (yoksa güncel tür).
  * Görev ANLATI-BIRLESTIR (123+): havuza altı füzyon da girer (`fuzyonBicim.ts`; CR/uçuş kuralı aynı); 122 ve altı yalnız SRD.
  */
-export function eligibleForms(monsters: Monster[], f: UsableFeature, level: number, v?: number): Monster[] {
-  const lim = shapeLimits(f, level);
+export function eligibleForms(monsters: Monster[], f: UsableFeature, level: number, v?: number, ek?: SekilEki): Monster[] {
+  const lim = shapeLimits(f, level, ek);
   if (!lim) return [];
   return withFusionForms(monsters, v).filter((m) => (creatureTypeAt(m.id, v) === 'beast' || fusionBeastAt(m, v))
     && crValue(m.cr) <= lim.maxCr && (lim.fly || !m.fly));
@@ -83,9 +98,9 @@ export interface ShapeOpts { swimFt?: number; srd87?: 'wild' | 'poly'; /** Göre
  * Kural sürümü 87: seçili biçimlerden bu seviyede hâlâ alınabilenler (CR, uçuş, Beast türü sürümde). Geçersizler kayıtta
  * kalır, yalnız sayılmaz; seviye geri gelince yine geçerli. Oluşturucu `v` vermez (güncel tür).
  */
-export function validKnownForms(ids: string[] | undefined, f: UsableFeature, level: number, v?: number): string[] {
+export function validKnownForms(ids: string[] | undefined, f: UsableFeature, level: number, v?: number, ek?: SekilEki): string[] {
   if (!ids?.length) return [];
-  const ok = new Set(eligibleForms(ids.map((id) => getMonster(id)).filter((x): x is Monster => !!x), f, level, v).map((m) => m.id));
+  const ok = new Set(eligibleForms(ids.map((id) => getMonster(id)).filter((x): x is Monster => !!x), f, level, v, ek).map((m) => m.id));
   return ids.filter((id) => ok.has(id));
 }
 
@@ -172,14 +187,23 @@ export function wildShapeProblem(state: BattleState, actor: Combatant, form: str
   if (!f) return 'Wild Shape yok.';
   if (form === undefined) return actor.shape ? null : 'Biçimde değilsin.';
   if (isIncapacitated(actor.conditions)) return 'Incapacitated iken biçim değiştirilemez.';
+  const ek = sekilEki(actor);
+  if (ek.bicimler?.includes(form)) {
+    // Elemental Kılık (193+): Beast ve bilinen biçim aranmaz, bedeli daha çok.
+    const kalan = f.resource ? resourceLeft(actor, f.resource) : Infinity;
+    return kalan < (ek.maliyet ?? 1) ? `${ek.ad}: ${ek.maliyet} Wild Shape hakkı gerekir (${kalan} kaldı).` : yerYok(state, actor, monsters.find((x) => x.id === form));
+  }
   if (f.resource && resourceLeft(actor, f.resource) <= 0) return `${f.name}: kullanım kalmadı.`;
-  const m = eligibleForms(monsters, f, featureLevel(actor, f.key), state.kuralSurumu ?? 1).find((x) => x.id === form);
+  const m = eligibleForms(monsters, f, featureLevel(actor, f.key), state.kuralSurumu ?? 1, ek).find((x) => x.id === form);
   if (!m) return 'Bu biçim bu seviyede alınamaz.';
   // Kural sürümü 87: seviyede artık alınamayan ya da Beast olmayan seçili biçimler yok sayılır (kayıtta kalır).
-  const known = ws87On(state) ? validKnownForms(actor.wildShapeForms, f, featureLevel(actor, f.key), state.kuralSurumu ?? 1) : actor.wildShapeForms ?? [];
+  const known = ws87On(state) ? validKnownForms(actor.wildShapeForms, f, featureLevel(actor, f.key), state.kuralSurumu ?? 1, ek) : actor.wildShapeForms ?? [];
   if (known.length && !known.includes(form)) return 'Bu biçim bilinen biçimlerin arasında değil.';
-  return null;
+  return yerYok(state, actor, m);
 }
+/** Biçimin gövdesine yer yoksa nedeni (193+). */
+const yerYok = (state: BattleState, actor: Combatant, m: Monster | undefined): string | null =>
+  (!m ? 'Bu biçim bu seviyede alınamaz.' : boyut3On(state) && !bicimYeri(state, actor, m.size ?? 'M') ? `${m.name}: gövdesi buraya sığmıyor.` : null);
 
 /** `wild_shape`: biçime gir (`form`) ya da bırak (`form` yok). Eylem ekonomisi `economy.ts`'te (bonus eylem). */
 export function executeWildShape(state: BattleState, actor: Combatant, form: string | undefined): CommandResult {
@@ -193,11 +217,15 @@ export function executeWildShape(state: BattleState, actor: Combatant, form: str
   const stats0 = shapeStats(monsters[0] as Monster, actor.shape ? { ...actor, ...actor.shape.prev } : actor, shapeOptsAt(state, monsters[0] as Monster, 'wild'));
   // Görev WS91 (91+): stat bloğunun kalanı canavar kurulumunun geçişinden (`shapeMonster.ts`).
   const mp = shapeMonsterPart(state, actor, monsters[0] as Monster, 'wild');
+  const ek = sekilEki(actor), ozel = !!form && !!ek.bicimler?.includes(form);
+  const at = boyut3On(state) ? bicimYeri(state, actor, stats0.size)?.at : undefined;
   const stats: ShapeStats = mp ? { ...stats0, monster: mp.monster, attacks: mp.attacks, multiattack: false } : stats0;
   const events: BattleEvent[] = [];
-  if (f.resource) events.push({ type: 'feature_used', actorId: actor.id, feature: f.resource, remaining: resourceLeft(actor, f.resource) - 1 });
-  events.push({ type: 'shape_changed', actorId: actor.id, stats });
-  events.push({ type: 'temp_hp', targetId: actor.id, amount: featureLevel(actor, f.key), label: f.name });
+  if (f.resource) events.push({ type: 'feature_used', actorId: actor.id, feature: f.resource, remaining: resourceLeft(actor, f.resource) - (ozel ? ek.maliyet ?? 1 : 1) });
+  events.push({ type: 'shape_changed', actorId: actor.id, stats, ...(at ? { at } : {}) });
+  // Biçimin aurası (193+; Fire Elemental): biçimle biter (`SpellZone.bicim`).
+  if (boyut3On(state)) for (const zone of mp?.zones ?? []) events.push({ type: 'zone_created', zone: { ...zone, bicim: stats.form } });
+  events.push({ type: 'temp_hp', targetId: actor.id, amount: featureLevel(actor, f.key) * (ek.gecicCanKat ?? 1), label: f.name });
   return finish(state, events);
 }
 
@@ -311,12 +339,18 @@ export function evergreenEvents(c: Combatant): BattleEvent[] {
 /** Savaşta seçilebilen biçimler: bilinen biçimler (karakterde seçildiyse) ya da uygun olanlardan en yüksek CR'li ilk N. */
 export function availableForms(monsters: Monster[], c: Combatant, v?: number): Monster[] {
   const f = wildShapeFeature(c);
-  const lim = f ? shapeLimits(f, featureLevel(c, f.key)) : null;
+  const ek = sekilEki(c), lim = f ? shapeLimits(f, featureLevel(c, f.key), ek) : null;
   if (!f || !lim) return [];
-  const all = eligibleForms(monsters, f, featureLevel(c, f.key), v);
+  const all = eligibleForms(monsters, f, featureLevel(c, f.key), v, ek);
   // Kural sürümü 87: geçersiz seçili biçimler sayılmaz; geçerli seçim kalmadıysa seçimsiz gibi en güçlüleri.
   const chosen = all.filter((m) => c.wildShapeForms?.includes(m.id));
   if (c.wildShapeForms?.length && (chosen.length || (v ?? CURRENT_RULES) < WS87_VERSION)) return chosen;
   // Görev ANLATI-BIRLESTIR (123+): füzyon yalnız seçilince; seçimsiz (sim, yapay zekâ) en güçlüler SRD Beast'lerinden (122 ile aynı).
   return all.filter((m) => !isFusionForm(m.id)).sort((a, b) => crValue(b.cr) - crValue(a.cr) || b.hp - a.hp).slice(0, lim.known);
 }
+
+/** Ek biçimler (193+, Elemental Kılık; menüde biçim başına satır, yapılamasa da nedeniyle soluk). Yapay zekâ bunları seçmez: `availableForms`ta yok. */
+export const ekBicimler = (monsters: Monster[], c: Combatant): Monster[] =>
+  (wildShapeFeature(c) ? sekilEki(c).bicimler ?? [] : []).map((id) => monsters.find((m) => m.id === id)).filter((m): m is Monster => !!m);
+/** Biçimin gövdesi sığmıyor mu (193+; menüde nedeni soluk satırla yazılır). */
+export const bicimSigmaz = (state: BattleState, c: Combatant, m: Monster): boolean => yerYok(state, c, m) !== null;

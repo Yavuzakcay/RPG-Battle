@@ -186,7 +186,7 @@
         "id": "buyu-oku",
         "maliyet": 1
        },
-       "s192": {
+       "s195": {
         "zar": {
          "3": "2d6",
          "18": "4d6"
@@ -204,7 +204,7 @@
         "id": "buyu-oku",
         "maliyet": 1
        },
-       "surumMin": 192
+       "surumMin": 195
       },
       {
        "tur": "durumUygula",
@@ -222,7 +222,7 @@
        "kosul": [
         "bicim:sarmasik"
        ],
-       "surumMin": 192
+       "surumMin": 195
       },
       {
        "tur": "alanKurtulma",
@@ -248,7 +248,7 @@
         "id": "buyu-oku",
         "maliyet": 1
        },
-       "surumMin": 192
+       "surumMin": 195
       }
      ]
     },
@@ -293,7 +293,7 @@
         "id": "buyu-oku",
         "maliyet": 1
        },
-       "s192": {
+       "s195": {
         "enCok": 1
        }
       }
@@ -316,7 +316,7 @@
        "tur": "zarDegistir",
        "mod": "carpan",
        "saldiri": "menzilli",
-       "s192": {
+       "s195": {
         "kapali": true
        }
       }
@@ -358,7 +358,7 @@
        ],
        "sure": 2,
        "turdaBir": true,
-       "s192": {
+       "s195": {
         "kapali": true
        }
       },
@@ -367,7 +367,7 @@
        "tetik": "isabet",
        "hedef": "vurulan",
        "sure": 2,
-       "surumMin": 192
+       "surumMin": 195
       },
       {
        "tur": "isaret",
@@ -376,7 +376,7 @@
        "hedef": "vurulan",
        "sure": 2,
        "tek": false,
-       "surumMin": 192
+       "surumMin": 195
       },
       {
        "tur": "ekHasar",
@@ -386,7 +386,7 @@
        "kosul": [
         "isaretli:damga"
        ],
-       "surumMin": 192
+       "surumMin": 195
       }
      ]
     },
@@ -514,7 +514,7 @@
         "id": "psi",
         "maliyet": 1
        },
-       "surumMin": 192
+       "surumMin": 195
       },
       {
        "tur": "bicim",
@@ -527,7 +527,7 @@
         "id": "psi",
         "maliyet": 1
        },
-       "surumMin": 192
+       "surumMin": 195
       },
       {
        "tur": "zorlaHareket",
@@ -543,7 +543,7 @@
        "kosul": [
         "bicim:itis"
        ],
-       "surumMin": 192
+       "surumMin": 195
       }
      ]
     },
@@ -583,7 +583,7 @@
         "yetenek": "str",
         "dc": "buyu"
        },
-       "surumMin": 192
+       "surumMin": 195
       }
      ]
     },

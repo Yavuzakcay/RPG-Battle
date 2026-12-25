@@ -442,7 +442,7 @@
               "kosul": [
                 "ofke"
               ],
-              "s192": {
+              "s195": {
                 "kapali": true
               }
             },
@@ -485,7 +485,7 @@
                   "miktar": 1
                 }
               ],
-              "surumMin": 192
+              "surumMin": 195
             }
           ]
         },
@@ -726,7 +726,7 @@
                 "ofke",
                 "yarimCanAlti"
               ],
-              "surumMin": 192
+              "surumMin": 195
             },
             {
               "tur": "ekSaldiri",
@@ -742,7 +742,7 @@
               "kosul": [
                 "ofke"
               ],
-              "surumMin": 192
+              "surumMin": 195
             },
             {
               "tur": "tepki",
@@ -750,7 +750,7 @@
               "olay": "banaIsabet",
               "etki": "acBonusu",
               "miktar": 4,
-              "surumMin": 192
+              "surumMin": 195
             }
           ]
         },

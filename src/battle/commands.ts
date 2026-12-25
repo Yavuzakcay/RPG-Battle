@@ -142,6 +142,7 @@ import { greaseAfterEvents } from './ignite';
 import { fireSpreadRoundEvents, hexResolverOn, resolveCommandEffects } from './hexResolver';
 import { applyEvents, olayBellegiAc, olayBellegiKapat, speedHexes } from './reduce';
 import { mcCastView } from './mc3';
+import { yuruyenGorunum } from './boyut';
 import { goalEvents } from './goals';
 import { executeRally, moraleAfterEvents, moraleStartEvents } from './morale';
 import { yoldasStartEvents, yoldasZaferEvents } from './yoldas179';
@@ -269,6 +270,13 @@ function executeOuter(state: BattleState, cmd: Command, ctx: CommandContext, rng
   // Görev MC3 (kural sürümü 105): çoklu sınıflı büyücünün büyüsü kendi sınıfının DC/saldırısıyla ve (`pact`) ayrı Pact
   // havuzundan: komut gölge durumda çalışır, olaylar gerçek duruma uygulanır (`mc3.ts`). Tek sınıfta doğrudan.
   const mc = mcCastView(state, cmd);
+  // Görev BOYUT-ALT-SINIF (193+): kalıcı büyümüş yaratık (bineğiyle) kendi boyunda yürür; olaylar gerçek duruma uygulanır, vardığı yerde
+  // sığıyorsa yine büyüktür.
+  const dar = mc ? null : yuruyenGorunum(state, cmd);
+  if (dar) {
+    const r = executeBase(dar, cmd, ctx, rng);
+    return r.ok ? { ok: true, events: r.events, state: applyEvents(state, r.events) } : r;
+  }
   if (!mc) {
     const r = executeBase(state, cmd, ctx, rng);
     // Görev TESLIM (182+): sırası gelen düşman teslim olduysa turu hemen biter. MALEK-CAGIRMA (185+): sıra onun çağrısındaysa (sahibiyle

@@ -1,6 +1,6 @@
 /**
- * Görev ALT-SINIF-VERI-1 (kural sürümü 192; DECISIONS.md ALT-SINIF-VERI-1): kartında yazdığı hâlde savaşta olmayan alt sınıf
- * etkileri. Her satır gerçek motorla: etki oluyor, hakkı düşüyor, süresi bitiyor; 191 eski davranış; replay aynı.
+ * Görev ALT-SINIF-VERI-1 (kural sürümü 195; DECISIONS.md ALT-SINIF-VERI-1): kartında yazdığı hâlde savaşta olmayan alt sınıf
+ * etkileri. Her satır gerçek motorla: etki oluyor, hakkı düşüyor, süresi bitiyor; 194 eski davranış; replay aynı.
  * PR 1: Barbarian, Bard, Cleric, Druid, Fighter (paketler depodaki `icerik/` dosyalarından).
  */
 import { afterEach, describe, expect, it } from 'vitest';
@@ -60,13 +60,13 @@ const until = (r: Run, id: string, rng: Rng = mid) => { for (let i = 0; i < 12; 
 const hurt = (evs: BattleEvent[], id: string) => evs.filter((e) => (e as { targetId?: string }).targetId === id);
 
 describe('ALT-SINIF-VERI-1: sürüm katmanı', () => {
-  it('güncel kural sürümü en az 192', () => expect(kural.surum).toBeGreaterThanOrEqual(YENI));
-  it('`s192` 192+ üstüne yazar, `kapali` düşürür, 191 ve altında atılır; `s156` ile birlikte sırayla', () => {
-    const p = { tur: 'hasar', zar: '1d6', s156: { zar: '2d6' }, s192: { zar: '3d6' } } as unknown as Ilkel;
+  it('güncel kural sürümü en az 195', () => expect(kural.surum).toBeGreaterThanOrEqual(YENI));
+  it('`s195` 195+ üstüne yazar, `kapali` düşürür, 194 ve altında atılır; `s156` ile birlikte sırayla', () => {
+    const p = { tur: 'hasar', zar: '1d6', s156: { zar: '2d6' }, s195: { zar: '3d6' } } as unknown as Ilkel;
     expect(ilkel156(p, 155)).toEqual({ tur: 'hasar', zar: '1d6' });
     expect(ilkel156(p, ESKI)).toEqual({ tur: 'hasar', zar: '2d6' });
     expect(ilkel156(p, YENI)).toEqual({ tur: 'hasar', zar: '3d6' });
-    const k = { tur: 'hasar', zar: '1d6', s192: { kapali: true } } as unknown as Ilkel;
+    const k = { tur: 'hasar', zar: '1d6', s195: { kapali: true } } as unknown as Ilkel;
     expect(ilkel156(k, ESKI)).toEqual({ tur: 'hasar', zar: '1d6' });
     expect(ilkel156(k, YENI)).toBeNull();
   });
@@ -110,7 +110,7 @@ describe('Bard', () => {
     expect(r.events.some((e) => e.type === 'effect_tick' && e.damageType === 'psychic')).toBe(true);
     same(r);
   });
-  it('Gölge İrfanı: başarılı kurtarmada ne Charmed ne hasar; 191\'de hasar yok', () => {
+  it('Gölge İrfanı: başarılı kurtarmada ne Charmed ne hasar; 194\'de hasar yok', () => {
     const ok = irfan(YENI, high);
     expect(ok.c('B').conditions).not.toContain('Charmed');
     until(ok, 'B');
@@ -169,7 +169,7 @@ describe('Cleric', () => {
       same(r);
     }
   });
-  it('Kasırga Bozgunu: ikisi de reddedilirse tepki kalır; 191\'de eski silah karşılığı', () => {
+  it('Kasırga Bozgunu: ikisi de reddedilirse tepki kalır; 194\'de eski silah karşılığı', () => {
     const r = firtina(YENI);
     vur(r, club, null);
     expect(sorulan.filter((x) => x.includes('Kasırga'))).toHaveLength(2);
@@ -210,7 +210,7 @@ describe('Cleric', () => {
     for (let i = 0; i < 10; i++) until(r, 'A');
     expect(r.try(sil('A')).ok, 'süre bitti').toBe(false);
   });
-  it('Alaca Barınak: süren etkinin verdiği korku da silinir ve geri gelmez; 191\'de düğme yok', () => {
+  it('Alaca Barınak: süren etkinin verdiği korku da silinir ve geri gelmez; 194\'de düğme yok', () => {
     const r = arena('cleric', 'yakamoz-alani', 3, YENI);
     r.do(use(r, 'alacakaranlik-siginagi', 'eylem'));
     const fx = { type: 'effect_added', targetId: 'A', effect: { id: 'korku', name: 'Korku', sourceId: 'B', grants: ['Frightened'], until: 99 } } as unknown as BattleEvent;
@@ -226,7 +226,7 @@ describe('Cleric', () => {
 });
 
 describe('Druid', () => {
-  it('Küf Beden: Blinded, Deafened, Frightened bağışıklığı; 191\'de yalnız kurtarma avantajı', () => {
+  it('Küf Beden: Blinded, Deafened, Frightened bağışıklığı; 194\'de yalnız kurtarma avantajı', () => {
     const dene = (v: number) => {
       const r = arena('druid', 'curuyus-cemberi', 14, v);
       for (const d of ['Blinded', 'Deafened', 'Frightened', 'Charmed']) {
@@ -251,7 +251,7 @@ describe('Fighter', () => {
     return r.state.combatants.A?.resources[okId(hero)];
   };
   const okId = (c: Combatant) => Object.keys(c.resources).find((k) => k.includes('buyu-oku')) as string;
-  it('Dolu Sadak (15): savaş başında ok kalmadıysa 1; okun varsa artmaz; 191\'de hiç', () => {
+  it('Dolu Sadak (15): savaş başında ok kalmadıysa 1; okun varsa artmaz; 194\'de hiç', () => {
     expect(sahin(15, YENI, 0)).toBe(1);
     expect(sahin(15, YENI, 1)).toBe(1);
     expect(sahin(15, YENI, 2)).toBe(2);
@@ -268,12 +268,12 @@ describe('Fighter', () => {
     same(r);
     return { r, zar: (evs.find((e) => e.type === 'save_resolved' && e.targetId === 'B') as { damageRolls?: number[] } | undefined)?.damageRolls?.length };
   };
-  it('Zirve Efsun (18): Patlama 4d6; 17\'de ve 191\'de 2d6', () => {
+  it('Zirve Efsun (18): Patlama 4d6; 17\'de ve 194\'de 2d6', () => {
     expect(patlama(18, YENI).zar).toBe(4);
     expect(patlama(17, YENI).zar).toBe(2);
     expect(patlama(18, ESKI).zar).toBe(2);
   });
-  it('Zirve Efsun: menzilli silah zarları artık ikiye katlanmaz (191\'de katlanır)', () => {
+  it('Zirve Efsun: menzilli silah zarları artık ikiye katlanmaz (194\'de katlanır)', () => {
     const ok = (v: number) => {
       const r = arena('fighter', 'sahin-gozlu', 18, v, { place: { B: { col: 8, row: 3 } } });
       patch(r, 'A', { weaponOptions: [{ ...bow, damage: '1d8' }] });
@@ -330,7 +330,7 @@ describe('Barbarian (onaylı değerler)', () => {
     expect(r.c('B').conditions).not.toContain('Blinded');
     expect(ofke(6, 0.99).r.c('B').conditions).not.toContain('Blinded');
   });
-  it('Vertigo 7–8: öfke sürdükçe +1 AC; 3–4: ışınlanma düğmesi 30 ft; 191\'de ikisi de yok', () => {
+  it('Vertigo 7–8: öfke sürdükçe +1 AC; 3–4: ışınlanma düğmesi 30 ft; 194\'de ikisi de yok', () => {
     const { r } = ofke(7);
     const ac = (x: Run) => (x.c('A').effects ?? []).reduce((n, e) => n + (e.ac ?? 0), 0);
     expect(ac(r)).toBe(1);
@@ -356,7 +356,7 @@ describe('Barbarian (onaylı değerler)', () => {
     r.do({ type: 'rage', actorId: 'A' });
     return r;
   };
-  it('Eksik Vicdan, Isırık: öfkede ve canın yarısının altında 1d8 can, turda bir; yarının üstünde ve 191\'de yok', () => {
+  it('Eksik Vicdan, Isırık: öfkede ve canın yarısının altında 1d8 can, turda bir; yarının üstünde ve 194\'de yok', () => {
     const r = yaratik(YENI, 20);
     saldir(r, kilic());
     expect(r.c('A').hp).toBe(25);
@@ -409,7 +409,7 @@ describe('Bard (onaylı değerler)', () => {
     expect(dene(high)).toBe(4);
     expect(btn(arena('bard', 'varolus-koleji', 3, ESKI), 'potansiyel-ezgi-tezahur', 'eylem')).toBeUndefined();
   });
-  it('Melodi Muhafızı: vuruşu 5 ft iter ve hızı 10 ft düşürür (sonraki tur başına dek); 191\'de yok', () => {
+  it('Melodi Muhafızı: vuruşu 5 ft iter ve hızı 10 ft düşürür (sonraki tur başına dek); 194\'de yok', () => {
     const dene = (v: number) => {
       const r = arena('bard', 'varolus-koleji', 6, v, { place: { B: { col: 7, row: 3 } } });
       r.do(use(r, 'melodi-muhafizi', 'bonus'));
@@ -475,7 +475,7 @@ describe('Bard (onaylı değerler)', () => {
 });
 
 describe('Druid (onaylı değerler)', () => {
-  it('Çağrılan yaratık: geçici can seviye kadar, AC +1, isabette 1d4; 191\'de yok', () => {
+  it('Çağrılan yaratık: geçici can seviye kadar, AC +1, isabette 1d4; 194\'de yok', () => {
     const dene = (v: number) => {
       const r = arena('druid', 'cagri-cemberi', 10, v);
       patch(r, 'A', { spellNames: [...(r.c('A').spellNames ?? []), 'Summon Dragon'] });
@@ -553,7 +553,7 @@ describe('Fighter (onaylı değerler)', () => {
     expect(dene(3, high)).toBe(6);
   });
 
-  it('Damga: işaretlenen başkasına dezavantajlı; sonraki turda bir kez +1d8, aynı vuruşta ve 191\'de yok', () => {
+  it('Damga: işaretlenen başkasına dezavantajlı; sonraki turda bir kez +1d8, aynı vuruşta ve 194\'de yok', () => {
     const r = arena('fighter', 'capkin-kavalye', 3, YENI);
     saldir(r, kilic());
     expect(kayip(r), 'işaretleyen vuruş').toBe(10);
@@ -595,7 +595,7 @@ describe('Fighter (onaylı değerler)', () => {
     expect(dene(() => 0.3)).toBe(3);
     expect(dene(high)).toBe(1);
   });
-  it('Zihin Uçuşu: Force hasarı alan STR\'de kalırsa 10 ft fırlar; psi yokken ve 191\'de fırlamaz', () => {
+  it('Zihin Uçuşu: Force hasarı alan STR\'de kalırsa 10 ft fırlar; psi yokken ve 194\'de fırlamaz', () => {
     const dene = (v: number, psi: boolean, rng: Rng = () => 0.3) => {
       const r = arena('fighter', 'hissi-kablel', 7, v);
       if (!psi) patch(r, 'A', { resources: Object.fromEntries(Object.entries(r.c('A').resources).map(([k, x]) => [k, k.endsWith('-psi') ? 0 : x])) as Combatant['resources'] });

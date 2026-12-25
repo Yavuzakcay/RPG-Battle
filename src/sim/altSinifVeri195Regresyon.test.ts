@@ -1,7 +1,7 @@
 /**
- * Kural sürümü 192 (ALT-SINIF-VERI-1 PR 1) regresyonu: Çöl/Kale/Mağara/Orman, 1 tohum, 5 ft (v1) ve 3 ft (v2) ızgara. Yalnız
- * dokunulan alt sınıfların paket verisi değişti: onları taşımayan partide **192 = 191**.
- * Hepsi: `$env:ALTSINIF192_TAM=1` (yoksa 3 ft'te yalnız Orman).
+ * Kural sürümü 195 (ALT-SINIF-VERI-1 PR 1) regresyonu: Çöl/Kale/Mağara/Orman, 1 tohum, 5 ft (v1) ve 3 ft (v2) ızgara. Yalnız
+ * dokunulan alt sınıfların paket verisi değişti: onları taşımayan partide **195 = 194**.
+ * Hepsi: `$env:ALTSINIF195_TAM=1` (yoksa 3 ft'te yalnız Orman).
  */
 import { afterEach, describe, expect, it } from 'vitest';
 import { signature } from './mc3EskiYeni';
@@ -11,15 +11,15 @@ import { ALT_SINIF_VERI_VERSION } from '../battle/altSinifVeriSurum';
 import { setVarsayilanIzgara } from '../map/maps';
 
 declare const process: { env: Record<string, string | undefined> };
-const TAM = process.env.ALTSINIF192_TAM === '1';
+const TAM = process.env.ALTSINIF195_TAM === '1';
 const HEPSI = ['col', 'kale', 'magara', 'orman'];
 afterEach(() => { setDefaultRuleVersion(CURRENT_RULES); setVarsayilanIzgara(1); });
 
 describe('ALT-SINIF-VERI-1: dokunulan alt sınıf yokken savaş aynı', () => {
-  it('güncel sürüm en az 192', () => expect(CURRENT_RULES).toBeGreaterThanOrEqual(ALT_SINIF_VERI_VERSION));
+  it('güncel sürüm en az 195', () => expect(CURRENT_RULES).toBeGreaterThanOrEqual(ALT_SINIF_VERI_VERSION));
   for (const izgara of [1, 2] as const) for (const id of HEPSI) {
     if (!TAM && izgara === 2 && id !== 'orman') continue;
-    it(`${izgara === 1 ? '5 ft' : '3 ft'} ${id}: 192 = 191`, () => {
+    it(`${izgara === 1 ? '5 ft' : '3 ft'} ${id}: 195 = 194`, () => {
       setVarsayilanIzgara(izgara);
       expect(signature(id, 1, ALT_SINIF_VERI_VERSION)).toBe(signature(id, 1, ALT_SINIF_VERI_VERSION - 1));
     }, 1_800_000);

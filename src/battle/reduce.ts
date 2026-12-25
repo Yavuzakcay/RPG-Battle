@@ -11,6 +11,7 @@ import { yzBagisikOn } from './yzBagisikSurum';
 import { duvarIzi } from './duvarIzi176';
 import { kilitDenedi, kilitSay } from './kilitSayaci';
 import { izKur, izSil, izTur, yolYaz } from './gizliIz';
+import { karanlikTur } from './karanlikIz';
 import { yzGizliOn } from './yzGizliSurum';
 import { submerged } from './underwaterCore';
 import { dalisSpec } from './dalisCore';
@@ -19,8 +20,8 @@ import { sourceDown } from './sourceDown';
 import nesneAgirlik from '../../data/nesne-agirlik.json';
 import { BOON_TURN_REFILL } from './boons';
 import { syncRiders } from './mounted';
-import { boyutEsitle } from './boyut';
-import { asilBoyut, golgele } from './boyutSurum';
+import { boyutEsitle, esnekEsitle } from './boyut';
+import { asilBoyut, esnekKapat, golgele } from './boyutSurum';
 import { syncSwallowed } from './swallow92';
 import { binekOn } from './binekSurum';
 import { binekMb2On } from './binekMb2Surum';
@@ -516,10 +517,18 @@ function syncUnconsciousProne(prev: BattleState, next: BattleState): BattleState
 const yalin = (e: BattleEvent): boolean => e.type === 'slot_spent' || (e.type === 'trait_turn' && !e.trait.startsWith('aura'));
 const esitlenmis = new WeakSet<BattleState>();
 
-function applyEventCore(state: BattleState, event: BattleEvent): BattleState {
-  const next = yalin(event) && esitlenmis.has(state) ? applyRaw(state, event) : syncSwallowed(syncAuthority(syncRiders(syncDominatedReactions(syncAuras(syncAllegiance(trackPools(state, pruneZones(syncBoyut(pruneEffects(pruneTimers(dropBrokenRage(dropBrokenConcentration(consumeSingles(breakOnAct(dropOnDamage(state, markDeaths(state, applyRaw(state, event)), event), event), event))))))), event)))), state)), state);
+function applyEventCore(state0: BattleState, event: BattleEvent): BattleState {
+  const state = esnekBirak(state0, event);
+  const next = esnekEsitle(state, yalin(event) && esitlenmis.has(state) ? applyRaw(state, event) : syncSwallowed(syncAuthority(syncRiders(syncDominatedReactions(syncAuras(syncAllegiance(trackPools(state, pruneZones(syncBoyut(pruneEffects(pruneTimers(dropBrokenRage(dropBrokenConcentration(consumeSingles(breakOnAct(dropOnDamage(state, markDeaths(state, applyRaw(state, event)), event), event), event))))))), event)))), state)), state));
   esitlenmis.add(next);
   return next;
+}
+
+/** Görev BOYUT-ALT-SINIF (193+): boyutu yazan olay (boyut etkisi, biçim) kalıcı büyümüş yaratığın kendi boyuna uygulanır. */
+function esnekBirak(state: BattleState, e: BattleEvent): BattleState {
+  const id = e.type === 'shape_changed' ? e.actorId : e.type === 'effect_added' && e.effect.k109 ? e.targetId : undefined;
+  const c = id === undefined ? undefined : state.combatants[id];
+  return c?.esnek === undefined ? state : { ...state, combatants: { ...state.combatants, [c.id]: esnekKapat(c) } };
 }
 
 /** Görev BOYUT-GERCEK (189+): boyut etkisi eklenen, biten ya da biçimi değişen yaratığın boyutu ve yeri (`boyut.ts`); yer değişince suda işareti. */
@@ -549,6 +558,8 @@ function pruneZones(state: BattleState): BattleState {
     if (z.anchorId) {
       const a = state.combatants[z.anchorId];
       if (!a || a.summon?.gone || a.hp <= 0) return false;
+      // Görev BOYUT-ALT-SINIF (193+): Wild Shape biçiminin aurası (Fire Elemental Fire Aura) biçimle biter.
+      if (z.bicim && a.shape?.form !== z.bicim) return false;
       // Görev AURA-YERLESIM-162 (162+): savaş başında henüz konmamış sahibin aurası budanmaz.
       if (!a.pos && !yerlesmeyiBekler(state, a)) return false;
     }
@@ -809,6 +820,8 @@ function applyRaw(state: BattleState, event: BattleEvent): BattleState {
       next = kilitSay(next, event.actorId, event.nextActorId);
       // YZ-GIZLI (191+): gizlenene bakılan yerler ve düşen "son görülen yer"; tur yolları silinir.
       next = izTur(next, event.actorId, event.nextActorId);
+      // YZ-KARANLIK (194+): biten yaratığın karanlıkta gördüğü ya da boş bulduğu yer.
+      next = karanlikTur(next, event.actorId, state.combatants[event.actorId]);
       if (ender?.rage?.refreshed) next = withCombatant(next, ender.id, { rage: { ...ender.rage, refreshed: false } });
       // Kuyruk 19 (11–20): "geçerli turun sonuna dek" süren etkiler (Superior Hunter's Defense) biten turla biter.
       for (const c of Object.values(next.combatants)) {
@@ -1233,11 +1246,11 @@ function applyRaw(state: BattleState, event: BattleEvent): BattleState {
       const shaped = withCombatant(state1, c.id, { shape: { ...s, prev: mon ? { ...base, mon } : base }, ac: s.ac, speed: s.speed, fly: s.fly, size: s.size, ...(c.boyutAsil !== undefined ? { boyutAsil: s.size } : {}), modifiers: s.modifiers,
         saves: s.saves, weaponOptions: s.weaponOptions, attacksPerAction: s.attacksPerAction, avatar: s.avatar,
         ...(s.attacks ? { attacks: s.attacks, multiattack: !!s.multiattack } : {}),
-        ...('swimFt' in s ? { swimFt: s.swimFt || undefined } : {}), ...(s.skills ? { skills: s.skills } : {}),
+        ...(event.at ? { pos: event.at } : {}), ...('swimFt' in s ? { swimFt: s.swimFt || undefined } : {}), ...(s.skills ? { skills: s.skills } : {}),
         ...('nonProfSkills' in s ? { nonProfSkills: s.nonProfSkills?.length ? s.nonProfSkills : undefined } : {}),
         ...(s.scores ? { strScore: s.scores.str, dexScore: s.scores.dex, carryCapLb: undefined } : {}) });
       // Kural sürümü 87: yüzen biçim sudaysa "suda" işareti hemen (yüzme hızı ve çok derin su).
-      return 'swimFt' in s ? syncWater(shaped, c.id) : shaped;
+      return 'swimFt' in s || event.at ? syncWater(shaped, c.id) : shaped;
     }
     case 'trait_turn': {
       const c = state.combatants[event.actorId];
@@ -1619,8 +1632,11 @@ function applyRaw(state: BattleState, event: BattleEvent): BattleState {
       const c = state.combatants[event.actorId];
       return c ? { ...state, combatants: { ...state.combatants, [c.id]: { ...c, movementUsed: 0, economy: { ...c.economy, dashes: 0, ...(c.economy.dashFt !== undefined ? { dashFt: 0 } : {}) } } } } : state;
     }
-    case 'floor_changed':
-      return applyFloorChange(state, event);
+    case 'floor_changed': {
+      // YZ-KARANLIK (194+): bakılan ve son görülen yerler bırakılan haritanındır.
+      const { karanlikIz: _iz, ...rest } = applyFloorChange(state, event);
+      return rest;
+    }
     case 'zone_moved':
       return state.map ? { ...state, map: { ...state.map, zones: (state.map.zones ?? []).map((z) => (z.id === event.zoneId ? { ...z, hexes: event.hexes, ...(event.until !== undefined ? { until: event.until } : {}), ...(event.center ? { center: event.center } : {}) } : z)) } } : state;
     case 'zone_triggered':

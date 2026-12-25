@@ -2,10 +2,10 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
-## ALT-SINIF-VERI-1 PR 1: kartında yazan eksik alt sınıf etkileri (2026-12-25; kural sürümü 192, kayıt sürümü aynı)
+## ALT-SINIF-VERI-1 PR 1: kartında yazan eksik alt sınıf etkileri (2026-12-25; kural sürümü 195, kayıt sürümü aynı)
 
 - **Kapsam (kullanıcı):** `ALT-SINIF-METIN-DENETIM.md`'nin yalnız "Evet" satırları; Barbarian, Bard, Cleric, Druid, Fighter. Ölçü Türkçe kart metni; kartta olmayan sayı uydurulmaz. Yeni ilkel, motor ve yapay zekâ kodu yok.
-- **Sürüm:** ilkel katmanı `s192` (156'nınkiyle aynı biçim) ve `surumMin: 192`. 191 ve altı aynen. Yetkinlikler ve Light büyüsü karakter kaydından geldiği için sürümden bağımsız: eski savaş kaydı etkilenmez, karakter hemen kazanır.
+- **Sürüm:** ilkel katmanı `s195` (156'nınkiyle aynı biçim) ve `surumMin: 195`. 194 ve altı aynen. Yetkinlikler ve Light büyüsü karakter kaydından geldiği için sürümden bağımsız: eski savaş kaydı etkilenmez, karakter hemen kazanır.
 - **Yapılan 9 satır:** Yaratılışın Şakırtısı (tek kullanımla iki kukla), Gölge İrfanı (tur başı 2d6 Psychic), Kasırga Bozgunu, Silahlı Ruhban, Kör Eden Parıltı, Alaca Barınak, Küf Beden, Dolu Sadak, Zirve Efsun.
 - **Kaldırılan geçici etkiler:** Kasırga Bozgunu'nun silah saldırısı, Zirve Efsun'un bütün menzilli zarları ikiye katlaması.
 - **Yorumlar ⚠:**
@@ -23,8 +23,58 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Seçenek düğmeleri ⚠:** ilkel düğmesi özellik başına eylem, bonus ve serbest olmak üzere üç tanedir. Vuruşa bağlı seçenek (İtme, Sarmaşık, psi itmesi) vuruştan önce açılır, hakkı o an düşer, bu turun ilk isabetinde işler; ıskalarsan hak geri gelmez. Kılıç Raksı'nın hızı bonus eylemden isabete geçti. Çift Kesik bir saldırının yerine geçer (Attack eylemi ve 1 ilham), hedef 5 ft içinde olmalı. Filiz Ezgisi patlaması eylem, İtme ve Delici Çizgi bonus eylem.
 - **Bekleyen 2 satır (kullanıcı):** Element Alanı (Deniz) ve Kılıktan Kılığa ayrı motor işi.
 - **İngilizce:** 25 kartın (Zirve Raksı dahil) İngilizce açıklaması Türkçeydi, çevrildi; özellik adları aynı.
-- **Regresyon:** dokunulan alt sınıf yokken 192 = 191 (dört senaryo, 5 ft ve 3 ft). Denge ölçülmedi. Belirgin güçlenen: Islık Koleji 14, Fırtına Manastırı, Akrobat Koleji, İlkelliğin Yolu, Hissi Kablel, Şahin Gözlü 3–17, Çürüyüş Çemberi, Anka Çemberi 14, Çapkın Kavalye. Kaos Yolu ise azaldı: eskiden öfkede her tur bonus eylemle patlama vardı, artık d8'e bağlı ve öfke başına bir sonuç. Zayıflayan: Şahin Gözlü 18.
+- **Regresyon:** dokunulan alt sınıf yokken 195 = 194 (dört senaryo, 5 ft ve 3 ft). Denge ölçülmedi. Belirgin güçlenen: Islık Koleji 14, Fırtına Manastırı, Akrobat Koleji, İlkelliğin Yolu, Hissi Kablel, Şahin Gözlü 3–17, Çürüyüş Çemberi, Anka Çemberi 14, Çapkın Kavalye. Kaos Yolu ise azaldı: eskiden öfkede her tur bonus eylemle patlama vardı, artık d8'e bağlı ve öfke başına bir sonuç. Zayıflayan: Şahin Gözlü 18.
 - **Doğrulama:** typecheck, ilgili testler, build (ana parça 495,76 / 500 kB). check:harita ve check:ses atlandı (ilgisiz).
+## YZ-KARANLIK: düşman görmeyen yapay zekâ arar (2026-12-25; kural sürümü 194, kayıt sürümü aynı)
+
+- **Hata:** gece ve karanlık haritada hiç düşman görmeyen yapay zekâ turunu bitiriyordu. Mielikki Gölü gecesi yalnız bir örnekti: 35 gece/karanlık varyantta (3. seviye, 140 savaş) turların %60'ı böyle geçti, 17 savaş 30 turda bitmedi. Savaş çoğu kez başlıyor, sonra uzağı gören tek karakter kıpırdamayan düşmanları tek tek vuruyordu.
+- **Yeni (`src/battle/ai/karanlik194.ts`; iki taraf, boss dahil):** hiç düşman görmeyen yaratık arayarak yürür. Sırayla ilk ulaşılabilen: bir dostunun o an gördüğü düşman, karşı tarafın en son görüldüğü yer, karşı başlangıç bölgesi (önce ortası), haritanın bakılmamış en yakın yeri. Yürüyüşü görüş menzili kadar adımlara bölünür, her adımda yeniden bakar. Eylem ve Dash harcamaz.
+- **Gerçek yer okunmaz:** tarafın bildiği `BattleState.karanlikIz` (`karanlikIz.ts`): son görülen yerler ve bakılmış yerler. Reducer tur sonunda yazar, olay yok; kat değişince silinir. Test: görülmeyen düşman nereye konursa konsun ilk turlar aynı.
+- **Yorumlar ⚠:**
+  - Yalnız savaş başında değil, düşman gözden kaybolunca da işler (aynı donma orada da vardı).
+  - Bir dostun gördüğü düşmanın yeri bütün tarafça bilinir sayılır.
+- **Aynen:** uyuyan ve habersiz düşman aranmaz; uyuyan, habersiz, devriye, sivil ve sakin Cuggul kıpırdamaz. Gizleneni arama (191) aynı; yeri bilinen gizli düşman önce gelir.
+- **191 hatası da düzeldi (194+):** gece, siperli yere geçen okçu bazen hedefini göremeyeceği yere gidip atışını yakıyordu. Artık hedefini göremeyeceği yere geçmez.
+- **Etki (DENGE.md; ayar yapılmadı):** aynı 140 savaşta kör bekleme %60 → %1, bitmeyen savaş 17 → 1. Mağara, Maden Ocağı ve Mantar Mağarası'nın dengesi ölçüm hatası içinde aynı. Akın (5. seviye Normal, 100 koşu) bitirme %45 → %41 (−4 ±6).
+- **Kural sürümü 194:** iş 193 ile hazırlandı, 193'ü önce birleşen BOYUT-ALT-SINIF aldı.
+- **Karar süresi:** arama kararı ortalama 24–46 ms, en uzun 120 ms (telefon tahmini ×4: 100–180, en uzun 480 ms; sınır 250 / 1500).
+- **Test:** `yzKaranlik194.test.ts`, regresyon `yzKaranlik194Regresyon.test.ts` (karanlıksız haritada 194 = 193; Mağara'da ilk farkı yapan hiç düşman görmüyor). Akın harita testinde Mielikki Gölü yeniden 1–3. tohumlarla sınanıyor.
+- **Doğrulama:** typecheck; yapay zekâyı kullanan 155 test dosyası (tek kırmızı `paket/pilot.test.ts`, `birlesik`te de kırmızı: #283'ün yeni ilkeli pilot pakette yok; bu PR'da dokunulmadı); build; aktarıcı tür denetimi. #283'ün kırık bıraktığı sürüm testi (`determinizm.test.ts`, 192 bekliyordu) burada 194 oldu. check:harita ve check:ses atlandı (ilgisiz).
+
+## BOYUT-ALT-SINIF: 7. seviyeden paladin ve bineği kalıcı büyür, Element Çemberi Wild Shape yolundan (2026-12-25)
+
+Kural sürümü 193 (191 YZ-GIZLI'nın, 192 YZ-DASH'in). Kayıt ve oda protokolü sürümü aynı; 192 ve altı aynen.
+
+- **Paladin (kullanıcı kararı):** Paladin seviyesi 7'den itibaren bütün alt sınıflar süresiz ve haksız bir kademe büyür; çoklu sınıfta Paladin seviyesine bakılır. Eşik, kademe ve kâğıt satırı tek yerde (`data/boyut.json` `kalici`).
+- **Binek:** Find Steed bineği hep bir kademe büyük; başka binek yalnız 7+ paladin üstündeyken. Binme koşulu (binek en az bir boy büyük) kendi boylarıyla sorulur; ikisi tek birimdir, birlikte büyür ve küçülür.
+- **Dar yer:** büyüme süren etki değil, durumdan türer (olay yok). Yol, varış, tavan ve kapı kendi boyuyla; komut sonunda gövde sığıyorsa büyür, sığmıyorsa kendi boyunda kalır, çapası hiç kaymaz. Yorumlar: büyük gövde yeni bir tehlikeli altıgene (alev, batak, zararlı alan) uzanmaz; yürürken küçülmek fırsat saldırısından kaçırmaz, saldırı büyük gövdeyle ölçülür.
+- **Sınır:** toplam büyüme yine en çok +2, kalıcı kademe de sayılır.
+- **Kapsam dışı (yorum):** kendi profili olan boss paladinler (Hex, Hodbin, Yalın, Duru) büyümez; dengeleri kendi boylarıyla ölçüldü.
+- **Elemental Kılık (kullanıcı kararı, jeton değiştiren ilk sürümün yerine):** gerçek dönüşüm. Hava, Toprak, Ateş ya da Su Elementali'nin stat bloğu `wild_shape` komutuyla gelir; bonus eylem ve iki Wild Shape hakkı. Zihinsel puanlar, can, büyü yasağı, konsantrasyon ve çıkış Wild Shape gibi. Eski genel yararlar (üç direnç, herkese 30 ft uçuş) kalktı. Ateş'in aurası biçimle başlar ve biter.
+- **Yırtıcı Biçim (kullanıcı kararı):** Wild Shape'te en yüksek CR = Druid seviyesi / 3 (aşağı; normal sınırdan düşük olmaz), geçici can Druid seviyesinin iki katı, biçimdeyken bonus eylemle bir yuva harcayıp yuva seviyesi başına 1d8 can. Eski +1 AC kalktı. Geçici can katı Elemental Kılık'ta da geçerli (aynı Wild Shape).
+- **Yer denetimi bütün Wild Shape'te (yorum):** 193'ten beri gövdesi sığmayan hayvan biçimi de reddedilir ve hak harcanmaz; bir altıgen kaymayla sığıyorsa kayar. Eskiden Large biçim duvarın içine taşabiliyordu.
+- **Öbür alt sınıflar:** Çoban Vahşi Öfke yoldaşı +1 (süresiz); Islık Koleji Gölge Kılığı −1; Cin'in lambası Tiny. Lambanın ayrıntısı kullanıcının önceki tarifinden: bonus eylem, uzun dinlenmede yeterlilik bonusu kadar, hız 0, saldırı, büyü ve tepki yok, ona saldırı dezavantajlı, sonraki turunun başında çıkar.
+- **Yapay zekâ:** `src/battle/ai*` değişmedi. Elemental Kılık'ı ve lambayı kullanmıyor (eskiden de kullanmıyordu), bu yüzden "Toprak seçsin" kuralına gerek kalmadı; Wild Shape'te Yırtıcı Biçim'in yüksek CR'li hayvanlarını seçebilir.
+- **Ölçülmedi:** denge ölçümü yapılmadı (yeni parti yok). Regresyon `src/sim/boyut193Regresyon.test.ts`: standart partide 193 = 192; 7. seviye paladinli sahnede gövde duvara ve başka gövdeye binmiyor, yeniden oynatma aynı.
+## YZ-DASH: koşan yaratık ek hareketini kullanır (2026-12-25; kural sürümü 192, kayıt sürümü aynı)
+
+- **Hata:** 100. sürümden beri yapay zekâ görünen düşmana yetişemeyince eylemiyle koşuyor (Dash), ama saldırısı kalmadığı için turu hemen bitiriyordu. Ek hareket yanıyordu.
+- **Yeni:** eylemiyle koşan ve o tur saldırmayan yaratık ek hareketiyle aynı düşmana yaklaşmayı sürdürür. İki taraf, boss dahil. Yalnız yapay zekâ kararı; 191 ve altı savaş aynen oynar.
+- **Kurallar aynı:** yol mesafesi, tehlikeli zemin puanı, fırsat saldırısına karşı bonus Disengage; ilk yürüyüşle aynı işlev (`ai.ts` `yaklasAdimi`).
+- **Yorumlar ⚠:**
+  - Menzilli yaratık ve büyücü düşmanın yanına koşmaz: menzilinde, hattı açık ilk yerde durur.
+  - Bu tur düşmandan uzaklaşmış yaratık ek hareketini yaklaşmaya harcamaz.
+  - Bir düşmanın yanına varan durur.
+- **Dash'in ne zaman yapıldığı değişmedi:** yalnız bütün hareketini harcayan koşar. Zorlu zemin yüzünden 1–6 altıgen hareketi artan yaratık yine koşmaz (ölçümde 16 savaşta 11 tur; koşulan tur 56).
+- **Denge (yalnız ölçüm, ayar yok; `harita/belgeler/DENGE.md`):** 5. seviye Çöl %98 → %78 (50 savaş), 100 savaşta %97 → %83. Nedeni düşman yakın dövüşçülerinin bir tur erken ulaşması. Öteki yedi satırda fark ölçüm hatası düzeyinde. Kullanıcı kararı bekliyor.
+- **Karar süresi:** aynı durumlarda ortalama +%4,5.
+- **Bilinen, dokunulmayan sorun:** Mielikki Gölü'nün gecesinde iki taraf birbirini görmeden başlar; görecek düşmanı olmayan yapay zekâ yürümediği için iki taraf da yapay zekâ iken savaş çoğu tohumda hiç başlamaz (191'de de). `akinHarita.test.ts`'in 3. tohumu bu duruma kaydı; o haritada 1, 2, 13 sınanır.
+- **Doğrulama:** typecheck; yapay zekâyı kullanan 144 test dosyası (bir kırmızı: yukarıdaki Akın haritası, tohumu değiştirildi, yeniden yeşil); regresyon `yzDash192Regresyon.test.ts` (dört senaryo, 5 ft ve 3 ft: ilk Dash'e dek 192 = 191), 190 ve 191 regresyonları; build; aktarıcı tür denetimi. check:harita ve check:ses atlandı (ilgisiz).
+## KUCUK-ARTIK-3: çağrılan yaratık adları, aktarıcı denetimi (2026-12-25; kural, kayıt ve oda protokolü sürümü değişmedi)
+
+- Ek paketin ve eşyanın çağırdığı yaratığın adı İngilizce arayüzde İngilizce ("Sadık Yoldaş" → "Loyal Companion"). Ad pakette zaten iki dilde; arayüz çağıranın taşıdığı paketten okur (`src/ui/reasons.ts` `adlariKoru`), ikinci tablo yok. Motorun yazdığı ad aynı.
+- Kilit testi (`src/ui/motorMetin.test.ts`) `icerik/ek-*.json` ve `data/items-*.json` içindeki bütün `yaratiklar`ı denetler.
+- Oda aktarıcısının tür denetimi her PR'da birleştirmeden önce çalışır (kullanıcı kararı): PR 276 ortak bir arayüz dosyasından aktarıcıya tarayıcı kodu taşıyıp deneme yayınını durdurmuştu.
 
 ## YZ-GIZLI (SIPER-GIZLEN PR-2): yapay zekâ gizleneni arar, siper ve Gizlen kullanır (2026-12-25; kural sürümü 191, kayıt sürümü aynı)
 

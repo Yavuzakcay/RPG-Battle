@@ -6,7 +6,7 @@ Bu belge `src/content/ilkelSema.ts` tablosundan üretilir (`npx vite-node script
 
 Ek paket alt sınıfının her özelliği `ilkeller` dizisi taşıyabilir: `"ilkeller": [{ "tur": "ekHasar", ... }, ...]`. Eski alanlar (`effect`: stat, trait, reaction, effect) aynen çalışır; ikisi birlikte de yazılabilir. Paket düzeyinde `yaratiklar` dizisi `cagir` ilkelinin çağırdığı yaratıkları tanımlar.
 
-İlkeller (69; P6: zarMuhru, engeldenGec eklendi):
+İlkeller (70; P6: zarMuhru, engeldenGec eklendi):
 
 | İlkel | Ne yapar | Tetikler | Mevcut sistem |
 |---|---|---|---|
@@ -28,6 +28,7 @@ Ek paket alt sınıfının her özelliği `ilkeller` dizisi taşıyabilir: `"ilk
 | `ekSaldiri` | Ek silah saldırısı: kendin (bonus/öldürünce) ya da bir dostun (tepkisiyle); pasifte Saldırı eylemindeki saldırı sayısı. | `bonus`, `oldurunce`, `eylem`, `pasif`, `hasarVerince`, `kurtulunca`, `iyilestirince`, `durumVerince`, `dashYapinca`, `ziplayinca`, `yakinVuruldum`, `iskalandim`, `iyilesince`, `saldirmadanTurSonu`, `kurtulamadi`, `buyuVerince`, `uzaktanIskalandim`, `bicimeGirince`, `turSonu` | Kayıtlı saldırı yolu (`reactions.ts` `strikeApi`); dost: dostun tepkisi harcanır (`reactionUsed`), en zayıf düşmana. |
 | `zarEtkisi` | Zar ve savunma eklentileri: AC, kurtulma, avantaj/dezavantaj, bonus zar, inisiyatif. | `pasif`, `bonus`, `eylem`, `isabet`, `savasBasi`, `oldurunce`, `serbest`, `hasarAlinca`, `hasarVerince`, `kurtulunca`, `iyilestirince`, `durumVerince`, `dashYapinca`, `ziplayinca`, `yakinVuruldum`, `iskalandim`, `iyilesince`, `saldirmadanTurSonu`, `kurtulamadi`, `buyuVerince`, `uzaktanIskalandim`, `bicimeGirince`, `turSonu` | Süren etki alanları `ac`, `saveMod`, `saveAdv`, `attackAdv`, `checkAdv`, `attackDis`, `saveDis`, `dice` (`effectDice.ts`); inisiyatif `initiativeBonus`. |
 | `kaynak` | Kullanım havuzu tanımı (diğer ilkeller `kaynak.id` ile harcar). | `pasif` | Sınıf kaynakları (`data/class-features.json` `resources` biçimi; `classResources`, `rechargeResources`, savaş sonu karaktere yazılır). |
+| `vahsiSekil` | 193: Wild Shape'i değiştirir (Druid): en yüksek CR, geçici can, Beast dışı ek biçimler. Biçime giriş, çıkış ve kurallar Wild Shape'in kendi yolundan. | `pasif` | `druid.ts` `sekilEki`: `wild_shape` komutu (`shapeLimits`, `wildShapeProblem`, `executeWildShape`), oluşturucunun biçim seçicisi. |
 | `bicim` | Süreli biçim (dönüşüm): geçici can, AC, hız, direnç, ek hasar, uçuş, avantaj. | `bonus`, `eylem`, `isabet`, `oldurunce`, `serbest`, `hasarVerince`, `kurtulunca`, `iyilestirince`, `durumVerince`, `dashYapinca`, `ziplayinca`, `yakinVuruldum`, `iskalandim`, `iyilesince`, `saldirmadanTurSonu`, `kurtulamadi`, `buyuVerince`, `uzaktanIskalandim`, `bicimeGirince`, `turSonu` | Wild Shape/Karadul biçim yolu yerine tek süren etki (`tempHpNow`, `ac`, `speedFt`, `fly`, `resist`, `hitDie`, `attackAdv`); jeton değişmez. |
 | `yuzeyOlustur` | Altıgenlere yüzey (yağ, buz, alev…) ya da geçici engel koyar. | `eylem`, `bonus`, `oldurunce`, `isabet`, `buyuYuvasi`, `turBasi`, `hasarVerince`, `kurtulunca`, `iyilestirince`, `durumVerince`, `dashYapinca`, `ziplayinca`, `yakinVuruldum`, `iskalandim`, `iyilesince`, `saldirmadanTurSonu`, `kurtulamadi`, `buyuVerince`, `uzaktanIskalandim`, `bicimeGirince`, `turSonu` | Yüzey olayı (`surfaces.ts` `surfaceEvent`; K55 çözücüsü komut sonunda tepkimeleri işler), K53 geçici engel (`barriers.ts` `barrierEvents`) ya da satır içi kurallı alan (`SpellZone.spec`: tur başı/sonu/giriş tetikleri, kurtulma, hasar, durum, zorlu arazi; `zones.ts`). |
 | `buyuVer` | Her an hazır büyüler; isteğe bağlı kaynakla slotsuz. | `pasif` | Sınıf kiti `alwaysPrepared` ve kaynak `freeSpellList` (Favored Enemy yolu). P11 (sürüm 42+): `paket/p11cast.ts` (yalnız kendine, konsantrasyonsuz, kopya). P12 (sürüm 45+): `paket/p12.ts` rastgele liste (düğme `pk12:dilek:<özellik>`, seçimler `featureChoices["<özellik>/dilek<n>"]`, süren etki `grantSpell`). |
@@ -104,8 +105,9 @@ Ek paket alt sınıfının her özelliği `ilkeller` dizisi taşıyabilir: `"ilk
 | `turdaBir` | true/false | hayır | `false` | Turda en çok bir kez (her savaşçının kendi turu sayılır). |
 | `s155` | nesne/liste (açıklamadaki biçim) | hayır | — | Sürüm katmanı: 155+ savaşta savaş başında ilkelin üstüne yazılan alanlar (aynı ilkelin alanları; `tur` ve iç içe katman yok); 154 ve altında atılır (`paket/paket155.ts`). |
 | `s156` | nesne/liste (açıklamadaki biçim) | hayır | — | Sürüm katmanı: 156+ savaşta savaş başında ilkelin üstüne yazılan alanlar (aynı ilkelin alanları; `tur` ve iç içe katman yok); `"kapali": true` ilkeli 156+ savaştan çıkarır (yerine `surumMin` ilkeli gelir); 155 ve altında atılır (`paket/paket155.ts`). |
-| `s192` | nesne/liste (açıklamadaki biçim) | hayır | — | Sürüm katmanı: `s156` ile aynı biçimde, 192+ savaşta (`"kapali": true` ilkeli 192+ savaştan çıkarır); 191 ve altında atılır (`paket/paket155.ts`). |
+| `s195` | nesne/liste (açıklamadaki biçim) | hayır | — | Sürüm katmanı: `s156` ile aynı biçimde, 195+ savaşta (`"kapali": true` ilkeli 195+ savaştan çıkarır); 194 ve altında atılır (`paket/paket155.ts`). |
 | `surumMin` | tamsayı | hayır | — | 156: ilkel yalnız bu kural sürümü ve üstündeki savaşta var (altında savaş başında çıkar; `s156.kapali` ilkelin yeni hâli). |
+| `surumMax` | tamsayı | hayır | — | 193: ilkel yalnız bu kural sürümü ve altındaki savaşta var (üstünde savaş başında çıkar; yerini `surumMin`li yeni ilkel alır). |
 | `bagli` | true/false | hayır | `false` | 136: aynı özelliğin bu tetikteki kaynaklı ilkeli bu olayda çalıştıysa çalışır; kendisi kaynak harcamaz (bir yükle birden çok etki). |
 | `tepkiyle` | true/false | hayır | `false` | 136 otomatik tetiklerde: tepki hakkı harcanır (yoksa çalışmaz; oyuncuya tepki sorusu). Aynı özelliğin `bagli` ilkelleri onunla çalışır. |
 | `olayTurleri` | hasar türü listesi | hayır | — | 136 `hasarVerince`/`yakinVuruldum`: yalnız bu hasar türleri. |
@@ -258,6 +260,7 @@ Geçici can.
 
 | Alan | Tip | Zorunlu | Varsayılan | Açıklama |
 |---|---|---|---|---|
+| `yuvaBasina` | true/false | hayır | `false` | 193 düğmede: bir büyü yuvası harcanır, `miktar` zarı yuva seviyesiyle çarpılır (`1d8` → 3. seviye yuvada `3d8`). |
 | `miktar` | formül | evet | — | İyileşen can. |
 | `durumKaldir` | durum listesi | hayır | — | Varsa bu durumlar da kalkar. |
 | `menzilFt` | tamsayı | hayır | `30` | Hedef menzili (ft). |
@@ -397,7 +400,7 @@ Büyüme: L asıl boyuttan bir, H iki kademe (190+ gerçek boyut); ek hasar zar�
 
 | Alan | Tip | Zorunlu | Varsayılan | Açıklama |
 |---|---|---|---|---|
-| `boyut` | seçenek: `L`, `H` | hayır | `"L"` | Büyüme: `L` bir kademe, `H` iki kademe (hedef boyut değil, asıl boyuttan; 189 ve altında yalnız etiket). |
+| `boyut` | seçenek: `L`, `H`, `K` | hayır | `"L"` | Büyüme: `L` bir kademe, `H` iki kademe; 193: `K` bir kademe küçülme (`surumMin: 193` ile) (hedef boyut değil, asıl boyuttan; 189 ve altında yalnız etiket). |
 | `sure` | süre | hayır | `10` | Süre: tur sayısı (1 tur = 6 sn), "kalici" (savaş boyu) ya da KANCA-122 (122+): "tur" (yalnız bu tur: sahibinin bu turunun sonunda biter; `isaret`, `zarEtkisi`), "hedefTurBasi" / "hedefTurSonu" (etkiyi taşıyanın bir sonraki turunun başına / sonuna dek; `durumUygula`, `zarEtkisi`, `isaret`, `iyilesmeYok`; 121 ve altı yalnız bu tur). |
 | `yaratik` | yaratık kimliği | hayır | — | 190, `hedef: cagri`: büyüyen paket yaratığı (yoksa bu paketten çağrılan hepsi). 189 ve altında etki sahibinde. |
 | `ekHasar` | formül | hayır | — | Silah isabetinde ek zar (`"1d4"`). |
@@ -584,6 +587,26 @@ Kullanım havuzu tanımı (diğer ilkeller `kaynak.id` ile harcar).
 {"tur":"kaynak","id":"cagri","sayi":"$pb","yenilenme":"uzun"}
 ```
 
+## `vahsiSekil`
+
+193: Wild Shape'i değiştirir (Druid): en yüksek CR, geçici can, Beast dışı ek biçimler. Biçime giriş, çıkış ve kurallar Wild Shape'in kendi yolundan.
+
+- Tetikler: `pasif` (varsayılan `pasif`).
+- Sistem ve kanca: `druid.ts` `sekilEki`: `wild_shape` komutu (`shapeLimits`, `wildShapeProblem`, `executeWildShape`), oluşturucunun biçim seçicisi.
+
+| Alan | Tip | Zorunlu | Varsayılan | Açıklama |
+|---|---|---|---|---|
+| `crBolen` | tamsayı | hayır | — | En yüksek CR = Druid seviyesi / N (aşağı; Wild Shape'in kendi sınırından düşük olamaz). |
+| `gecicCanKat` | tamsayı | hayır | — | Biçime girince geçici can = Druid seviyesi × N. |
+| `bicimler` | nesne/liste (açıklamadaki biçim) | hayır | — | Beast olmasa da girilebilen biçimler (canavar kimlikleri; bilinen biçimlerden sayılmaz). |
+| `maliyet` | tamsayı | hayır | `1` | Ek biçimin harcadığı Wild Shape kullanımı. |
+
+Örnek:
+
+```json
+{"tur":"vahsiSekil","crBolen":3,"gecicCanKat":2}
+```
+
 ## `bicim`
 
 Süreli biçim (dönüşüm): geçici can, AC, hız, direnç, ek hasar, uçuş, avantaj.
@@ -599,6 +622,10 @@ Süreli biçim (dönüşüm): geçici can, AC, hız, direnç, ek hasar, uçuş, 
 | `acBonusu` | formül | hayır | — | AC eklentisi. |
 | `boyCarpani` | sayı | hayır | — | 190: uzayan kılık: jetonun boyu ırk ölçeğinin bu katı; dikey boy 5 ft × ırk ölçeği × bu (en yakın 5 ft; göz yüksekliği, siper, görüş, uçanların geçişi; tavan alçaksa ona dek). Boyut sınıfı değişmez. |
 | `enCarpani` | sayı | hayır | — | 190: uzayan kılıkta jetonun eni (ırk ölçeğinin katı; yoksa 1). |
+| `boyut` | seçenek: `T`, `S`, `M`, `L`, `H` | hayır | `"T"` | 193: biçimin gerçek boyutu: asıl boydan büyükse kademe olarak eklenir (yer darsa sığdığı kadar), küçükse sabittir (başka büyüme işlemez). |
+| `hareketsiz` | true/false | hayır | `false` | 193: biçimdeyken hız 0. |
+| `eylemsiz` | true/false | hayır | `false` | 193: biçimdeyken saldırı, büyü ve tepki yok. |
+| `saldirilanDezavantaj` | true/false | hayır | `false` | 193: biçimdekine saldırılar dezavantajlı. |
 | `hizFt` | formül | hayır | — | Hız eklentisi (ft). |
 | `ucusFt` | formül | hayır | — | Uçuş hızı (ft). |
 | `direncler` | hasar türü listesi | hayır | — | Direnç türleri. |
@@ -919,6 +946,7 @@ Sahibin çağırdığı her yaratık (büyü ya da paket) geçici can, AC ve isa
 | `buyuluVurus` | true/false | hayır | `false` | Saldırıları büyülü. |
 | `turBasiCan` | formül | hayır | — | P9: çağrılan her yaratık kendi tur başında bu kadar geçici can alır (yükseği kalır). |
 | `komutSaldiri` | formül | hayır | — | P11: komut verdiğin turda (`command_summons`) komutlu çağrı bu kadar ek saldırı yapar (eylemi harcanmışken); sürüm 42+. |
+| `kaliciBuyume` | tamsayı | hayır | — | 193: bu paketten çağırdığın yaratık kalıcı bu kadar kademe büyür (süre ve hak yok; sığmadığı yerde kendi boyunda). |
 
 Örnek:
 

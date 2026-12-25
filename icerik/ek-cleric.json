@@ -323,7 +323,7 @@
        "olay": "hasarAldim",
        "etki": "karsiVurus",
        "miktar": "2d8",
-       "s192": {
+       "s195": {
         "kapali": true
        }
       },
@@ -335,7 +335,7 @@
        "zar": "2d8",
        "hasarTuru": "lightning",
        "tepkiyle": true,
-       "surumMin": 192
+       "surumMin": 195
       },
       {
        "tur": "hasar",
@@ -345,7 +345,7 @@
        "zar": "2d8",
        "hasarTuru": "thunder",
        "tepkiyle": true,
-       "surumMin": 192
+       "surumMin": 195
       }
      ]
     },
@@ -647,7 +647,7 @@
        "id": "barinak",
        "tetik": "eylem",
        "sure": 10,
-       "surumMin": 192
+       "surumMin": 195
       },
       {
        "tur": "iyilestirme",
@@ -664,7 +664,7 @@
        "kosul": [
         "bicim:barinak"
        ],
-       "surumMin": 192
+       "surumMin": 195
       }
      ]
     },

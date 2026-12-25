@@ -22,8 +22,8 @@ export function ilkel155(p: Ilkel, rules: number): Ilkel {
 
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
 
-/** 156 ve sonrasının katmanları (artan sürüm sırası; ALT-SINIF-VERI-1: `s192`). Yeni katman şemaya da yazılır (`ilkelSema.ts`). */
-const KATMANLAR = [['s156', PAKET156_VERSION], ['s192', ALT_SINIF_VERI_VERSION]] as const;
+/** 156 ve sonrasının katmanları (artan sürüm sırası; ALT-SINIF-VERI-1: `s195`). Yeni katman şemaya da yazılır (`ilkelSema.ts`). */
+const KATMANLAR = [['s156', PAKET156_VERSION], ['s195', ALT_SINIF_VERI_VERSION]] as const;
 
 /**
  * PAKET-DUZELT-156: ilkelin sürüm katmanları ve sürüm alt sınırı. `surumMin: N` olan ilkel N'nin altındaki savaşta yok (bu
@@ -32,7 +32,10 @@ const KATMANLAR = [['s156', PAKET156_VERSION], ['s192', ALT_SINIF_VERI_VERSION]]
  */
 export function ilkel156(p: Ilkel, rules: number): Ilkel | null {
   if (typeof p.surumMin === 'number' && rules < p.surumMin) return null;
+  // Görev BOYUT-ALT-SINIF: `surumMax: N` olan ilkel N'nin üstündeki savaşta yok (yerini yeni ilkel aldı).
+  if (typeof p.surumMax === 'number' && rules > p.surumMax) return null;
   let q = p;
+  if (q.surumMax !== undefined) { const { surumMax: _x, ...rest } = q; q = rest as Ilkel; }
   if (q.surumMin !== undefined) { const { surumMin: _m, ...rest } = q; q = rest as Ilkel; }
   for (const [ad, surum] of KATMANLAR) {
     const layer = q[ad];
@@ -45,9 +48,9 @@ export function ilkel156(p: Ilkel, rules: number): Ilkel | null {
   return q;
 }
 
-const layered = (p: Ilkel): boolean => p.s155 !== undefined || p.surumMin !== undefined || KATMANLAR.some(([ad]) => p[ad] !== undefined);
+const layered = (p: Ilkel): boolean => p.s155 !== undefined || p.surumMin !== undefined || p.surumMax !== undefined || KATMANLAR.some(([ad]) => p[ad] !== undefined);
 
-/** Torbadaki bütün ilkellere sürüm katmanları (155, 156, 192; düşen ilkeller çıkar). */
+/** Torbadaki bütün ilkellere sürüm katmanları (155, 156, 195; düşen ilkeller çıkar). */
 export function bag155(bag: PaketBag, rules: number): PaketBag {
   if (!bag.ozellikler.some((f) => f.ilkeller.some(layered))) return bag;
   return { ...bag, ozellikler: bag.ozellikler.map((f) => (f.ilkeller.some(layered)

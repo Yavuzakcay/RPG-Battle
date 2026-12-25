@@ -55,7 +55,7 @@ describe('A2 veri', () => {
     expect(CURRENT_RULES).toBeGreaterThanOrEqual(30);
     const riders = allRiders();
     for (const k of Object.keys(A2_RIDERS)) {
-      // Görev ALT-SINIF-VERI-1: paketin çağrı yaratığı (`pk-…`) canavar kaydı değil; eki `altSinifVeri192.test.ts`'te sınanır.
+      // Görev ALT-SINIF-VERI-1: paketin çağrı yaratığı (`pk-…`) canavar kaydı değil; eki `altSinifVeri195.test.ts`'te sınanır.
       if (k.startsWith('pk-')) continue;
       expect(riders[k], k).toBeDefined();
       // Görev WS92 (`surum` 92): üretilmiş kaydı "uygulandı" görünüp SRD ek cümlesi eksik olan saldırılar (Cacophony) da.

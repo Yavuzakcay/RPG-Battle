@@ -83,7 +83,7 @@ import { currentActorId, isTargetable } from './common';
 import { canSee, hasDarkness, isRiskyHex, perceivedLevel, ruleOf, stuckInBog } from './maprules';
 import { danceLinked, isCombined } from './danceLights';
 import { masteryMechanic } from '../rules/mastery';
-import { hatBellegiAc, heightOf } from './cover';
+import { lineOfFire, hatBellegiAc, heightOf } from './cover';
 import { canavarKimligi } from './shapeMonsterCore';
 import { heightAt, heightCombatRule, katmanOn } from './heights';
 import { climbOdds, surfaceAt, surfacesNear } from './climbing';
@@ -175,10 +175,12 @@ import aiRoles from '../../data/yz-roller.json';
 import { bonusPoolCands } from './ai/behaviors';
 import { aiStats, iyimserOnizleme, previewCommand } from './ai/preview';
 import { kalan100On } from './kalan100Surum';
+import { yzDashOn } from './yzDashSurum';
 import { nefesSec } from './ai/nefesSec';
 import { sarjBekler } from './nefesKip';
 import { sheetFoe } from './create';
-import { aramaAdimi, bulduYaklas, gizlenAdimi, siperYeri, type GizliAraclari } from './ai/gizli191';
+import { izliGizli, karanlikAdimi } from './ai/karanlik194';
+import { aramaAdimi, bulduYaklas, gizlenAdimi, menzilOf, siperYeri, uzakci, type GizliAraclari } from './ai/gizli191';
 import { yz121On } from './yz121Surum';
 import { kenarMi, yeniOzel } from './yeniImzaCore';
 import { SAVUNMA, sakinCuggul } from './cuggulCore';
@@ -3155,11 +3157,17 @@ function decide(state: BattleState, actor: Combatant, end: Command, yalnizBuyu =
   // Görev YZ-GIZLI (191+): menzilli düşman isabet şansı eşit yerlerden siperli olanına geçip saldırır.
   if (now && !poor) return (canAct ? siperYeri(state, actor, now, () => foesOf(state, actor), GIZLI_ARAC) : null) ?? withBrutal(state, actor, withCunning(state, actor, now));
   const foes = foesOf(state, actor);
+  // Görev YZ-KARANLIK (194+): karanlıkta hiç düşman görmeyen yaratık karşı tarafı arayarak yürür (eylemi bitmiş olsa da).
+  const karanlik = (): Command | null => (foes.length || yalnizBuyu ? null : karanlikAdimi(state, actor, GIZLI_ARAC, (a) => foesOf(state, a)));
   // Görev YZ-GIZLI (191+): eylemi biten, bonus eylemle gizlenebilen yaratık sipere çekilip gizlenir; arama turu kalan hareketle sürer.
-  if (!canAct) return now ?? gizlenAdimi(state, actor, foes, GIZLI_ARAC) ?? bulduYaklas(state, actor, foes, GIZLI_ARAC) ?? (actor.economy.dashes > 0 ? aramaAdimi(state, actor, foes, GIZLI_ARAC) : null) ?? end;
+  if (!canAct) return now ?? gizlenAdimi(state, actor, foes, GIZLI_ARAC) ?? bulduYaklas(state, actor, foes, GIZLI_ARAC) ?? (actor.economy.dashes > 0 ? aramaAdimi(state, actor, foes, GIZLI_ARAC) ?? dashYaklas(state, actor, foes) : null) ?? karanlik() ?? end;
 
   // Görev YZ-GIZLI (191+): görünen düşman yok, gizlenen var: son görüldüğü yerde arar.
-  if (foes.length === 0) return now ?? (yalnizBuyu ? null : aramaAdimi(state, actor, foes, GIZLI_ARAC)) ?? end;
+  if (foes.length === 0) {
+    // Yeri bilinen gizlenmiş düşman varsa önce o; yoksa önce karanlıkta görülmeyenler.
+    const izli = izliGizli(state, actor);
+    return now ?? (izli ? null : karanlik()) ?? (yalnizBuyu ? null : aramaAdimi(state, actor, foes, GIZLI_ARAC)) ?? (izli ? karanlik() : null) ?? end;
+  }
   // Bundan sonra büyü yalnız uçuş büyüsünden ya da kilit açmadan gelebilir.
   if (yalnizBuyu && !now && !kilitli(state, actor) && !castable(actor).some((s) => s.mechanics.kind === 'effect' && (s.mechanics.effect?.fly ?? 0) > 0)) return end;
   // Kuyruk K71c: uçan düşmanın yer ve düşük düzey yerleri (birleşik uçuş).
@@ -3234,6 +3242,12 @@ function decide(state: BattleState, actor: Combatant, end: Command, yalnizBuyu =
   const gizli = gizlenAdimi(state, actor, foes, GIZLI_ARAC, true) ?? aramaAdimi(state, actor, foes, GIZLI_ARAC);
   if (gizli) return gizli;
 
+  return yaklasAdimi(state, actor, foes, spots0, spots) ?? end;
+}
+
+/** Görünen düşmana yaklaşma: kat merdiveni, duvar tırmanışı, yol mesafesini en çok kısaltan yürüyüş, yukarı tırmanma, seyir uçuşu. */
+function yaklasAdimi(state: BattleState, actor: Combatant, foes: Combatant[], spots0: Spot[], spots: Spot[]): Command | null {
+  const pos = actor.pos as Offset;
   // Kuyruk K72 (sürüm 60+): bütün düşmanlar başka katta duruyorsa merdivene yürür, merdivende kat değiştirir (yol bulma; yeni
   // taktik değil).
   const katGo = floorRoute(state, actor, foes, spots0);
@@ -3243,12 +3257,12 @@ function decide(state: BattleState, actor: Combatant, end: Command, yalnizBuyu =
   const climbWall = wallClimbCommand(state, actor, foes, tryCmd);
   if (climbWall) return climbWall;
   // Yaklaş: en yakın hedefe mesafeyi en çok kısaltan güvenli altıgen.
-  const nearest = (h: Offset) => Math.min(...foes.map((t) => gapFrom(h, t)));
-  const here = nearest(actor.pos);
+  const nearest = (h: Offset) => Math.min(...foes.map((t) => gapFromAt(state, actor, h, t)));
+  const here = nearest(pos);
   // Kuyruk K73a (sürüm 62+): yaklaşma yol mesafesiyle (düşmanın yanına yürüyüş alanı): düz mesafe engel arkasındaki cepte
   // yerel minimumda kalıyordu (Buzul — Kamp kilitlenmesi). Buradan yürüyerek yetişilemiyorsa eski ölçü (düz mesafe).
   const field = k73aOn(state) ? approachField(state, actor, foes) : null;
-  const fHere = field ? field(actor.pos) : Infinity;
+  const fHere = field ? field(pos) : Infinity;
   const metric = field && Number.isFinite(fHere) ? field : nearest;
   const mHere = field && Number.isFinite(fHere) ? fHere : here;
   const approach = spots
@@ -3257,7 +3271,32 @@ function decide(state: BattleState, actor: Combatant, end: Command, yalnizBuyu =
     .sort((a, b) => a.score - b.score);
   // K17 G5: yürüyerek yaklaşamıyorsa yukarı tırman (kural sürümü 13).
   // Kuyruk K71c: uçan düşman yaklaşamıyorsa seyir düzeyinde uçar.
-  return guardMove(state, actor, firstMove(state, actor, approach)) ?? climbToward(state, actor, nearest, here) ?? (cellsOn(state) ? cruiseMove(state, actor, nearest, here) : null) ?? end;
+  return guardMove(state, actor, firstMove(state, actor, approach)) ?? climbToward(state, actor, nearest, here) ?? (cellsOn(state) ? cruiseMove(state, actor, nearest, here) : null);
+}
+
+/**
+ * Görev YZ-DASH (192+): eylemiyle koşan ve bu tur saldırmayan yaratık, ek hareketiyle yaklaşmayı aynı kurallarla sürdürür (yol
+ * mesafesi, tehlikeli zemin puanı, fırsat saldırısına karşı bonus Disengage). Menzilli yaratık düşmanın yanına koşmaz: normal
+ * menzilinde hattı açık ilk yerde durur. Bu tur düşmandan uzaklaşmışsa (kaçış) ek hareketi yaklaşmaya harcamaz.
+ */
+function dashYaklas(state: BattleState, actor: Combatant, foes: Combatant[]): Command | null {
+  if (!yzDashOn(state) || !actor.pos || !foes.length || !actor.economy.action || actor.economy.lastTargetId || actor.movementUsed >= speedHexes(actor, state)) return null;
+  const temas = (h: Offset): boolean => foes.some((f) => f.pos && adjacentFt(gapFromAt(state, actor, h, f), state));
+  if (temas(actor.pos)) return null;
+  const kilit = kilitAdimi(state, actor, foes, false);
+  if (kilit) return kilit;
+  const bas = actor.turIzi?.[0], alan = bas ? approachField(state, actor, foes) : null;
+  if (alan && bas && Number.isFinite(alan(actor.pos)) && alan(actor.pos) > alan(bas)) return null;
+  const spots0 = reachable(state, actor);
+  const spots = cellsOn(state) ? [...spots0, ...airSpots(state, actor, spots0)] : spots0;
+  if (!uzakci(actor, GIZLI_ARAC)) return yaklasAdimi(state, actor, foes, spots0, spots);
+  const menzil = menzilOf(actor);
+  const atis = (h: Offset): boolean => foes.some((f) => f.pos && hexToFt(gapFromAt(state, actor, h, f), state) <= menzil && !lineOfFire(state, { ...actor, pos: h }, f).blocked);
+  if (atis(actor.pos)) return null;
+  const uzak = spots.filter((s) => !temas(s.to));
+  const yer: Spot[] = [];
+  for (const s of [...uzak].sort((a, b) => a.cost - b.cost)) { if (atis(s.to) && risk(state, actor, s.to) < 50) yer.push(s); if (yer.length >= 6) break; }
+  return guardMove(state, actor, firstMove(state, actor, yer)) ?? yaklasAdimi(state, actor, foes, spots0.filter((s) => !temas(s.to)), uzak);
 }
 
 /**
