@@ -5,7 +5,7 @@
  * bütün metinleri (günlük notu, etiket, ad) aynı tablodan; İngilizce bölüm tembel (`data/neden-metinleri-en.json`, `motorEn.ts`).
  */
 import table from '../../data/neden-metinleri.json';
-import { getLang } from '../i18n';
+import { getLang } from '../i18n/dil';
 import { motorEn, veriEn, type MotorEn } from './motorEn';
 import { setCevirici } from './motorText';
 
