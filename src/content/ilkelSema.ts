@@ -206,6 +206,7 @@ export const ORTAK_ALANLAR: Record<string, AlanSpec> = {
   bagli: B('136: aynı özelliğin bu tetikteki kaynaklı ilkeli bu olayda çalıştıysa çalışır; kendisi kaynak harcamaz (bir yükle birden çok etki).'),
   tepkiyle: B('136 otomatik tetiklerde: tepki hakkı harcanır (yoksa çalışmaz; oyuncuya tepki sorusu). Aynı özelliğin `bagli` ilkelleri onunla çalışır.'),
   olayTurleri: { tip: 'hasarTurleri', not: '136 `hasarVerince`/`yakinVuruldum`: yalnız bu hasar türleri.' },
+  herDurum: B('203 `durumVerince`: kendi komutunla düşmanın üstünde beliren her durum sayılır (büyü, Topple, Shove, Grapple, sınıf özelliği, itilince düşme; Exhaustion, Slow ve Sap dahil). Yazılmazsa ve 202 ve altında yalnız kaynağı yazılı durumlar (eşya, alt sınıf, süren etki).'),
   vurulanHaric: B('136 `vurulanCevresi`: vurulanın kendisi hariç.'),
   olayBuyu: { tip: 'metin', not: '136 `buyuVerince`: yalnız bu büyünün etkisi (ad, ör. Bless); Tur 5 `hasarVerince`: yalnız bu büyünün hasarı (Magic Missile).' },
   saldiriTuru: { tip: 'enum', degerler: ['silah', 'yakin', 'menzilli', 'buyu', 'hepsi'], not: '136 isabet tetikli ilkel (ek hasar dışı): yalnız bu saldırı türünün isabetinde.' },

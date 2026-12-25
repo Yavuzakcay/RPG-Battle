@@ -69,7 +69,7 @@ import { imzaFeatures, imzaId, isImza, withImza } from './imza';
 import { itemBag, itemSpells136, itemStat136, mergeBags, paketBag, weaponProps136, bumerangProps, type PaketBag, type WeaponProps136 } from './paket/bag';
 import { YAKINDA_VERSION } from './yakindaSurum';
 import { METIN_DUZELT2_VERSION } from './metinDuzelt2Surum';
-import { METIN_DUZELT3_VERSION } from './metinDuzelt3Surum';
+import { lrSonraOf, METIN_DUZELT3_VERSION, metinDuzelt3On } from './metinDuzelt3Surum';
 import { kaynakSinirlari, kendiMerkezliDugmeler } from './esya201';
 import { BUMERANG_VERSION } from './bumerangSurum';
 import { SILAH_AILE_VERSION } from './silahAileSurum';
@@ -1208,7 +1208,9 @@ export function startBattle(
   const t99 = te99On(built);
   // Görev HEROIC-INSPIRATION-TAM (112+): oyuncu karakterleri (kâğıttan; canavar ve çağrı değil) Heroic Inspiration'ı işaretsiz kullanır.
   const h112 = heroic112On(built);
-  const final = m83 || g96 ? { ...built, combatants: Object.fromEntries(Object.entries(built.combatants).map(([k, c]) => [k, { ...c, ...(m83 ? { srd83: true as const } : {}), ...(g96 ? { srd96: true as const } : {}), ...(t99 ? { te99: true as const } : {}),
+  // METIN-DUZELT PR C (203+): kurtarma avantajı Legendary Resistance'tan önce sayılır.
+  const v203 = metinDuzelt3On(built);
+  const final = m83 || g96 ? { ...built, combatants: Object.fromEntries(Object.entries(built.combatants).map(([k, c]) => [k, { ...c, ...(m83 ? { srd83: true as const } : {}), ...(g96 ? { srd96: true as const } : {}), ...(t99 ? { te99: true as const } : {}), ...(v203 && lrSonraOf(c) ? { lrSonra: true as const } : {}),
     ...(h112 && c.raceId && !c.monsterId && !c.summon && !c.civilian ? { hi112: true as const } : {}) }])) } : built;
   // Görev SAKATLIK-S1 (111+, ev kuralı `sakatlik`): parti kâğıtlarına sakatlanabilir işareti (kapalıyken durum aynen).
   // Görev YOLDAS-SAVAS: yoldaşın kayıtlı kalan hakları (kurulum hakları doldurduktan sonra).

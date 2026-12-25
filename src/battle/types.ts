@@ -1282,6 +1282,8 @@ export interface Combatant {
   carried?: string[];
   /** Kuyruk 43: Legendary Resistance bu turlar arasında kullanıldı (kendi turunun başında kalkar). */
   lrLock?: boolean;
+  /** Görev METIN-DUZELT PR C (203+): kurtarma avantajı (Magic Resistance…) Legendary Resistance'tan önce sayılır (`syncAuras` yazar). */
+  lrSonra?: boolean;
   /** Kuyruk 19 (srdK19): 30 ft içindeki Sphinx of Wonder'ın Burst of Ingenuity'si (reducer `syncAuras` yazar). */
   burstBy?: { id: string; pool: { id: string; remaining: number } };
   legendaryUsed?: string[];

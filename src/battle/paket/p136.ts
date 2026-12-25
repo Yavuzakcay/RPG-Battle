@@ -21,6 +21,7 @@ import { adjacentFt, hexToFt } from '../../rules/hexScale';
 import { gap64 } from '../adjacency';
 import { damageProfile } from '../common';
 import { featWeaponOk, flatNum, formul, kosulOk, tetikOf, val } from './core';
+import { herDurumHedefleri } from './p203';
 import type { ModeSource } from '../../rules/modes';
 import type { BattleEvent, BattleState, Combatant, Command, ExtraDamage } from '../types';
 import { ayak169 } from '../govde169';
@@ -182,6 +183,8 @@ export interface Olay136 {
   tetik: string;
   /** Karşı yaratık (hasar verilen düşman, kurtulduğun büyücü, iyileştirilen, saldıran). */
   otherId?: string;
+  /** 203 `durumVerince`: geniş sayımın bulduğu durum (`paket/p203.ts`); yalnız `herDurum` yazan ilkelde. */
+  herDurum?: true;
   /** `buyuVerince`: dosta verilen büyü etkisinin adı (Bless). */
   buyu?: string;
   /** Hasar türü (hasar olaylarında; ilk/ana tür). */
@@ -281,6 +284,9 @@ export function olayTaramasi(before: BattleState, next: BattleState, events: Bat
     const b = before.combatants[actorId];
     if (b && !(b.economy.attackedIds?.length) && !b.economy.lastTargetId) out.push({ ownerId: actorId, tetik: 'saldirmadanTurSonu' });
   }
+  // METIN-DUZELT PR C (203+): Sarsan Yankı'nın sayımı.
+  const g = herDurumHedefleri(before, next, events, cmd);
+  for (const id of g?.hedefler ?? []) out.push({ ownerId: g!.ownerId, tetik: 'durumVerince', otherId: id, herDurum: true });
   return out;
 }
 
@@ -298,6 +304,7 @@ export function olayUygun(p: Record<string, unknown>, o: Olay136): boolean {
   const have = o.hasarTurleri ?? (o.hasarTuru ? [o.hasarTuru] : []);
   if (t?.length && !have.some((x) => t.includes(x))) return false;
   if (typeof p.olayBuyu === 'string' && o.buyu !== p.olayBuyu) return false;
+  if (o.herDurum && p.herDurum !== true) return false;
   return true;
 }
 
