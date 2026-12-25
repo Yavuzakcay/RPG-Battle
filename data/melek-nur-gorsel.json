@@ -268,7 +268,7 @@
    "dosya": "boss/sunak-armadillo.webp",
    "iblis": "iblis-cebin",
    "kaynak": "iblis-hayvan-armadillo.jpg",
-   "bagli": false,
+   "bagli": true,
    "boyut": [
     512,
     512

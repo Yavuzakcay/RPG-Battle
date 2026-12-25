@@ -9,7 +9,7 @@
  */
 import { loadTrExtra } from '../i18n';
 import { getMonster, loadClassData, loadMonsters } from '../data';
-import data from '../../data/sim-boss.json';
+import data from './bossSatir';
 import efsanevi from '../../data/efsanevi.json';
 import yetenek from '../../data/canavar-yetenekleri.json';
 await Promise.all([loadMonsters(), loadClassData(), loadTrExtra()]);

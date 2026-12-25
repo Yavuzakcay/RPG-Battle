@@ -4,7 +4,7 @@
  * Large/Huge/Gargantuan gövde kırpılmaz; taşınan satırlarda iki taraf yürüyerek birbirine ulaşır.
  */
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import boss from '../../data/sim-boss.json';
+import boss from './bossSatir';
 import biyom from '../../data/ejder-biyom.json';
 import senaryolar from '../../data/sim-senaryolar.json';
 import { getMap, setVarsayilanIzgara } from '../map/maps';

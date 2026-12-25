@@ -1,0 +1,21 @@
+{
+ "_aciklama": "UNUTULANLAR-1: Mahşer kadroları (8 iblis, 8 melek). Tek kaynak: Game Master seçicisindeki \"Kadrosuyla ekle\" (src/app/kadro.ts) ve denge ölçümü (data/sim-boss.json `kadro`, src/sim/bossSatir.ts) aynı listeyi okur. `dusmanlar`: `kagit:<kimlik>` kâğıt boss (data/kagit-dusmanlar.json) ve SRD canavarları, adetleriyle; sayı değişirse denge yeniden ölçülür. `hayvan`: kadrodaki hayvan yoldaş; statı `canavar` kaydının aynısı, yalnız kadroyla eklenince `gorsel` jetonuyla ve kendi adıyla görünür (savaşta TR ad yazılır, EN karşılığı data/neden-metinleri-en.json `veri`).",
+ "kadrolar": {
+  "hodbin": {"dusmanlar": {"kagit:hodbin": 1}},
+  "haris": {"dusmanlar": {"kagit:haris": 1, "glabrezu": 1, "horned-devil": 1, "balor": 1, "griffon": 1}, "hayvan": {"canavar": "griffon", "gorsel": "boss/sunak-kuzgun.webp", "ad": {"tr": "Haris'in Kuzgunu", "en": "Haris's Raven"}}},
+  "hasid": {"dusmanlar": {"kagit:hasid": 1, "spirit-naga": 1, "rakshasa": 1, "balor": 1, "swarm-of-venomous-snakes": 1}, "hayvan": {"canavar": "swarm-of-venomous-snakes", "gorsel": "boss/sunak-yilan.webp", "ad": {"tr": "Hasid'in Yılanı", "en": "Hasid's Serpent"}}},
+  "gazab": {"dusmanlar": {"kagit:gazab": 1, "vrock": 1, "horned-devil": 1, "balor": 1, "minotaur-of-baphomet": 1}, "hayvan": {"canavar": "minotaur-of-baphomet", "gorsel": "boss/sunak-minotor.webp", "ad": {"tr": "Gazab'ın Minotoru", "en": "Gazab's Minotaur"}}},
+  "atalet": {"dusmanlar": {"kagit:atalet": 1, "oni": 1, "ice-devil": 1, "balor": 1, "werebear": 1}, "hayvan": {"canavar": "werebear", "gorsel": "boss/sunak-panda.webp", "ad": {"tr": "Atalet'in Pandası", "en": "Atalet's Panda"}}},
+  "semiz": {"dusmanlar": {"kagit:semiz": 1, "hezrou": 1, "nalfeshnee": 1, "balor": 1, "wereboar": 1}, "hayvan": {"canavar": "wereboar", "gorsel": "boss/sunak-domuz.webp", "ad": {"tr": "Semiz'in Domuzu", "en": "Semiz's Boar"}}},
+  "fettan": {"dusmanlar": {"kagit:fettan": 1, "chain-devil": 1, "erinyes": 1, "balor": 1, "harpy": 1}, "hayvan": {"canavar": "harpy", "gorsel": "boss/sunak-siren.webp", "ad": {"tr": "Fettan'ın Sireni", "en": "Fettan's Siren"}}},
+  "cebin": {"dusmanlar": {"kagit:cebin": 1, "barbed-devil": 1, "bone-devil": 1, "balor": 1, "bulette": 1}, "hayvan": {"canavar": "bulette", "gorsel": "boss/sunak-armadillo.webp", "ad": {"tr": "Cebin'in Armadillosu", "en": "Cebin's Armadillo"}}},
+  "yavuz": {"dusmanlar": {"kagit:yavuz": 1, "couatl": 1, "sphinx-of-lore": 1, "sphinx-of-valor": 1}},
+  "yalin": {"dusmanlar": {"kagit:yalin": 1, "unicorn": 1, "deva": 1, "sphinx-of-lore": 1}},
+  "armagan": {"dusmanlar": {"kagit:armagan": 1, "unicorn": 1, "sphinx-of-lore": 1, "deva": 1}},
+  "candan": {"dusmanlar": {"kagit:candan": 1, "couatl": 1, "deva": 1, "planetar": 1}},
+  "rafet": {"dusmanlar": {"kagit:rafet": 1, "unicorn": 1, "deva": 1, "sphinx-of-lore": 1}},
+  "mahir": {"dusmanlar": {"kagit:mahir": 1, "couatl": 1, "deva": 1, "sphinx-of-valor": 1}},
+  "mutedil": {"dusmanlar": {"kagit:mutedil": 1, "couatl": 1, "sphinx-of-lore": 1, "planetar": 1}},
+  "duru": {"dusmanlar": {"kagit:duru": 1, "unicorn": 1, "guardian-naga": 1, "planetar": 1}}
+ }
+}

@@ -519,6 +519,8 @@ li.soft-warn { color: #9a7a3a; border-left: 3px dashed #c9a24d; padding-left: 8p
 .monster-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 2px 0; border-bottom: 1px solid var(--line); }
 .monster-row small { color: var(--mute); }
 .monster-row .winter { color: #5aa9e6; }
+.monster-row > .warn, .monster-row > span > .warn { font-weight: 700; font-size: 0.9em; }
+.monster-row .roster-add { margin-left: auto; white-space: nowrap; }
 .custom-monster { margin-top: 8px; display: flex; flex-direction: column; gap: 8px; }
 .custom-monster input { width: 110px; }
 .status-list { list-style: none; padding: 0; margin: 0; }
