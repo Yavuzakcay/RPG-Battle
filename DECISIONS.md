@@ -9,6 +9,7 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Eski kayıt:** yarım kalmış savaşta bossun adı eskisi gibi kalır.
 - **Zemin adı haritadan:** ızgara dosyasında `zeminAdlari`. Yalnız Şehir Meydanı'nda `k` = "Alçak duvar" / "Low wall"; öbür haritalarda `k` kaya, kütük, dikili taş ya da devrik sütun, genel adı "Yıkık sütun" yerine "Alçak engel" / "Low obstacle" (kullanıcı). Kural aynı.
 - **İngilizcede kalan Türkçe metinler:** iş büyük (prospektüs yaklaşık 332 bin karakter, 871 motor metni), ikinci PR'a ayrıldı. Sayım `harita/belgeler/EN-METIN-ENVANTER.md`.
+
 ## AKIN-BIYOM PR-2: Malek Koşusu ve dört yeni biyom haritası (2026-12-25; kural, kayıt ve oda protokolü sürümü değişmedi)
 
 - **Yeni haritalar (kullanıcı):** Dağ Etekleri Arenası Dağ'a, Hazine Odası Volkan'a, Hisar ve Hendekli Kale Yerleşimler'e. Final haritaları aynı. İki kalenin gece kapısı kapalı varyantı gelmez: yapay zekâ o kapıyı kullanmıyor.
