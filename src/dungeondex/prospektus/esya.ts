@@ -7,7 +7,7 @@
  */
 import { isStone, stoneHostKinds } from '../../rules/sockets';
 import { itemTone } from '../../rules/itemWorks';
-import { gucMetni } from '../../ui/gucMetni';
+import { gucMetni } from '../../ui/trDesc';
 import { aciklamaOf, armor, isMagicItem, items, katalogMonsters, trAciklama, weapons } from '../../data';
 import type { Armor, Item, Monster, Weapon } from '../../data';
 import type { Lang, Strings } from '../../i18n';
