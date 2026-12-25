@@ -7,7 +7,8 @@
  * tamamlanmamışsa bölüm açık gelir.
  */
 import { useEffect, useState } from 'react';
-import { eligibleForms, shapeLimits } from '../../battle/druid';
+import { altSinifSekli, eligibleForms, shapeLimits } from '../../battle/druid';
+import { kaliciOzellik } from '../../battle/boyutSurum';
 import { creatureTypeAt, swimSpeedAt } from '../../battle/srdD1';
 import { fusionPurpose, isFusionForm } from '../../battle/fuzyonBicim';
 import { eligibleCantrips, invocationKit, invocationSlots, LESSON_FEATS, parseInvocation } from '../../rules/invocations';
@@ -107,7 +108,8 @@ export function InvocationPicker(props: { classId: string; level: number; invoca
 export function FormPicker(props: { classId: string; level: number; subclassId?: string; forms: string[]; onForms: (ids: string[]) => void }) {
   const T = t().builder;
   const f = classKit(props.classId, props.level, props.subclassId).usable.find((u) => u.effect.kind === 'wildShape');
-  const lim = f ? shapeLimits({ ...f }, props.level) : null;
+  const ek = altSinifSekli(props.classId, props.subclassId, props.level);
+  const lim = f ? shapeLimits({ ...f }, props.level, ek) : null;
   const [ready, setReady] = useState(monstersLoaded());
   useEffect(() => {
     if (!f || ready) return;
@@ -116,7 +118,7 @@ export function FormPicker(props: { classId: string; level: number; subclassId?:
     return () => { live = false; };
   }, [!!f, ready]);
   if (!f || !lim) return null;
-  const list = ready ? eligibleForms(monsters, f, props.level).sort((a, b) => a.name.localeCompare(b.name)) : [];
+  const list = ready ? eligibleForms(monsters, f, props.level, undefined, ek).sort((a, b) => a.name.localeCompare(b.name)) : [];
   // Görev WS87 (kural sürümü 87): seviye düşünce ya da tür düzeltmesiyle (D1: Giant Eagle/Owl/Elk Celestial, Death Dog
   // Monstrosity) artık alınamayan seçili biçimler sayılmaz, savaşta kullanılmaz; kayıtta kalır (seviye geri gelince geçerli).
   const valid = ready ? props.forms.filter((id) => list.some((m) => m.id === id)) : props.forms;
@@ -199,6 +201,7 @@ export function FeaturesPanel(props: {
   const features = gainedFeatures(props.classId, props.level, props.subclassId);
   const mm = classKit(props.classId, props.level, props.subclassId).metamagic;
   const { main, rest } = splitFeatures(features, props.classId, props.subclassId, props.level);
+  const kalici = kaliciOzellik(props.classId, props.level, lang);
 
   const row = (f: Gained) => {
     const sum = featureSummary(f, props.classId, props.subclassId, lang);
@@ -251,7 +254,11 @@ export function FeaturesPanel(props: {
     <section className="panel feature-panel">
       <h2>{W.powers}</h2>
       {props.level >= props.experimentalFrom && <p className="warn">{T.experimental(props.experimentalFrom)}</p>}
-      <ul className="feature-list">{main.map(row)}</ul>
+      <ul className="feature-list">
+        {main.map(row)}
+        {/* Görev BOYUT-ALT-SINIF: 7. seviyeden paladinin kalıcı büyümesi (alt sınıftan bağımsız). */}
+        {kalici && <li className="feature"><span className="feature-head"><b>{kalici.ad}</b> <small className="feature-lv">{W.featureLevel(kalici.seviye)}</small></span><small className="feature-sum">{kalici.metin}</small></li>}
+      </ul>
       {rest.length > 0 && (
         <Fold title={W.moreFeatures(rest.length)} className="feature-more">
           <ul className="feature-list">{rest.map(row)}</ul>

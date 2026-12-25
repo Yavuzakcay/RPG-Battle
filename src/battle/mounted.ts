@@ -47,7 +47,7 @@ import type { BattleEvent, BattleState, Combatant } from './types';
 import { adjacentFt, adjacentHexes, ftToHex } from '../rules/hexScale';
 import { uzak166 } from './mesafe166';
 import { binekUyar, inisYeri } from './boyut';
-import { boyutOn } from './boyutSurum';
+import { boyutOn, esnekKapat, kendiBoy } from './boyutSurum';
 
 /** Binme/inme maliyeti (altıgen). 68+: hızın yarısı 5 ft'e aşağı, en az 1 altıgen (B3); öncesi yukarı yuvarlama. */
 const halfSpeed = (state: Pick<BattleState, 'kuralSurumu' | 'hexFeet'>, c: Combatant) => (binekOn(state) ? Math.max(1, Math.floor(ftToHex(c.speed / 2, state))) : Math.ceil(ftToHex(c.speed / 2, state)));
@@ -67,13 +67,14 @@ export function mountProblem(state: BattleState, actor: Combatant, mountId: stri
   if (!m || m.hp <= 0 || m.id === actor.id) return 'Binek bulunamadı.';
   if (m.side !== actor.side) return 'Yalnızca gönüllü (dost) bir yaratığa binilir.';
   if (m.rider) return 'Bineğin üstünde zaten biri var.';
-  if (sizeRank(m.size) <= sizeRank(actor.size)) return 'Binek senden en az bir boy büyük olmalı.';
+  // Görev BOYUT-ALT-SINIF (193+): ikisinin kendi boyu (kalıcı büyüme sayılmaz).
+  if (sizeRank(kendiBoy(m)) <= sizeRank(kendiBoy(actor))) return 'Binek senden en az bir boy büyük olmalı.';
   // Kuyruk MB7 (70+): çağrılan yaratığa yalnız binek kuralı varsa binilir (Find Steed, Phantom Steed, paket `binek`).
   if (m.summon && binekMb7On(state)) {
     const rule = m.summon.mount;
     if (!rule) return `${m.name} binek değil (çağrılan yaratık).`;
     if (rule.ownerOnly && actor.id !== m.summon.by) return `${m.name}: yalnız çağıranı biner.`;
-    if (rule.maxRider && sizeRank(actor.size) > sizeRank(rule.maxRider)) return `${m.name}: binici en çok ${rule.maxRider} boyutunda olur.`;
+    if (rule.maxRider && sizeRank(kendiBoy(actor)) > sizeRank(rule.maxRider)) return `${m.name}: binici en çok ${rule.maxRider} boyutunda olur.`;
     const owner = state.combatants[m.summon.by];
     if (rule.minLevel && (owner?.level ?? 0) < rule.minLevel) return `${m.name}: çağıranın ${rule.minLevel}. seviyesinden binilir.`;
   }
@@ -129,13 +130,13 @@ function dismount69(state: BattleState, actor: Combatant, to?: Offset, toFt?: nu
   if (ft !== alt && flySpeed(actor) <= 0) return fail('Başka bir irtifada inmek için uçabilmelisin.');
   if (m && (ft < alt - 5 || ft > alt + govdeBoyFt(m))) return fail('Bineğin 5 ft yakınında inilir.');
   if (ft < Math.min(0, alt)) return fail('Bu derinliğe inilmez.');
-  const band = bandOf(actor, ft);
+  const band = bandOf(esnekKapat(actor), ft);
   const size = { cols: state.map?.tiles[0]?.length ?? 0, rows: state.map?.tiles.length ?? 0 };
   const free = (h: Offset) => !occupantAt(state, h, actor.id, band) && (ft > 0 || !placeProblem(state, h));
   // Kuyruk MB4 (72+, çok altıgen): bineğin gövdesinin dışına, gövdeye bitişik boş altıgene (çapaya en yakın); binicinin kendi
   // gövdesi (Large binici) sığmalı.
   if (m && binekMb4On(state) && isMultiHex53(state, m)) {
-    const off = { ...actor, riding: undefined } as Combatant;
+    const off = { ...esnekKapat(actor), riding: undefined } as Combatant;
     const spots = bodyOutsideSpots(state, m);
     const fits = (h: Offset) => free(h) && !bodyFitProblem(state, { ...off, altitudeFt: ft }, h, []) && !bodyAt(state, off, h).some((x) => covers(state, m, x));
     const at = to ?? spots.find(fits) ?? null;

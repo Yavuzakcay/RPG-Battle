@@ -2,5 +2,16 @@
   "not": "Görev BOYUT-GERCEK (kural sürümü 189): yaratığın boyutunu gerçekten değiştiren süren etkiler (etki kimliği). Görev BOYUT-GERCEK-2 (190): `ayniEtki`: aynı etki sayılanlar (SRD 5.2.1: iksir Enlarge/Reduce'un etkisini verir; üst üste binmez, sonuncusu işler) ve paketin `boyut` ilkeli (L +1, H +2 kademe; aynı alt sınıfınkiler toplanmaz). `enCokBuyume`: toplam büyümenin üst sınırı (kademe). Bunların dışında kalan `size` etkileri yalnız etikettir.",
   "gercek": ["srd19:large-form", "spells:enlarge-reduce"],
   "ayniEtki": { "spells:enlarge-reduce": "enlarge-reduce", "item:potion-of-growth": "enlarge-reduce", "item:potion-of-diminution": "enlarge-reduce" },
-  "enCokBuyume": 2
+  "enCokBuyume": 2,
+  "kalici": {
+    "not": "Görev BOYUT-ALT-SINIF (kural sürümü 193): süresiz ve haksız büyüme. `sinif`ın kendi seviyesi `seviye`ye gelince karakter `kademe` kadar büyür (boss profilli kâğıt düşman hariç); `binekBuyuleri` ile çağırdığı binek hep, bindiği başka binek o üstündeyken. Büyük gövde sığmadıkça kendi boyunda kalır; yolu, tavanı ve binme koşulu hep kendi boyuyla.",
+    "sinif": "paladin",
+    "seviye": 7,
+    "kademe": 1,
+    "binekBuyuleri": ["find-steed"],
+    "ozellik": {
+      "tr": { "ad": "Yemin Heybeti", "metin": "Boyun kalıcı olarak bir kademe büyür. Find Steed bineğin de hep bir kademe büyüktür; başka bir bineğe binersen yalnız sen üstündeyken büyür. Sığmadığınız yerde kendi boyunuzda kalırsınız." },
+      "en": { "ad": "Oathbound Stature", "metin": "Your size permanently increases by one category. Your Find Steed mount is always one size larger too; any other mount grows only while you ride it. Where the larger size doesn't fit, you stay at your normal size." }
+    }
+  }
 }
