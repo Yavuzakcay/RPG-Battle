@@ -62,6 +62,7 @@ import { sakatlikEffect, sakatlikKaldirPatch, sakatlikPatch } from './sakatlik';
 import { ftToHex, hexToFt, withinFt, type HexScaleSrc } from '../rules/hexScale';
 import { bumerangPrune } from './bumerang';
 import { uzak166 } from './mesafe166';
+import { metinDuzelt2On } from './metinDuzelt2Surum';
 
 /** Yürüyüşün sonundaki düz koşuyu bulur; önceki koşu aynı yönde sürüyorsa üstüne ekler. */
 function runAfter(start: Offset, path: Offset[], before: Combatant['run']): Combatant['run'] {
@@ -344,7 +345,8 @@ function consumeSingles(state: BattleState, event: BattleEvent): BattleState {
       const h = next.combatants[x.holderId];
       // Kuyruk 19: Burst of Ingenuity tepki havuzunu da azaltır.
       if (h) next = withCombatant(next, h.id, { economy: { ...h.economy, reaction: true }, ...(x.pool ? { reactionUses: { ...h.reactionUses, [x.pool.id]: x.pool.remaining } } : {}) });
-      if (!pk) continue;
+      // Görev METIN-DUZELT PR B (199+): tepkiyle ve kaynakla yeniden atılan zar (paket `zarYenile`) kaynağını da harcar; eskiden hiç düşmüyordu.
+      if (!pk && !(x.resource && metinDuzelt2On(state))) continue;
     }
     // Görev F: ikinci şansın kaynağı (Indomitable, Stroke of Luck, Tactical Mind → Second Wind).
     if (x.resource && x.holderId) {

@@ -17,7 +17,9 @@ function diceOn(c: Combatant | undefined, on: 'attack' | 'save' | 'check', skill
   return (c?.effects ?? [])
     .filter((e) => e.dice?.on.includes(on) && (on !== 'check' || !e.dice.skill || e.dice.skill === skill)
       // Görev BOSS-ESYA-KANCA (113): yeteneğe bağlı zar (Kâbus Sisi WIS) yalnız o yeteneğin kurtarmasında.
-      && (!e.dice.ability || e.dice.ability === ability))
+      && (!e.dice.ability || e.dice.ability === ability)
+      // Görev METIN-DUZELT PR B (199+): eşya zarı adı yazan büyününkiyle birikmez (Kutsanmış Şifa Yüzüğü ↔ Bless, Lanet Yağı ↔ Bane).
+      && !(e.dice.birikmez && c?.effects?.some((x) => x !== e && x.name === e.dice?.birikmez && x.dice?.on.includes(on))))
     .map((e) => ({ label: e.name, die: e.dice?.die ?? '1d4', sign: e.dice?.sign ?? 1, effectId: e.id, holderId: c?.id ?? '',
       ...(e.dice?.single ? { single: true } : {}) }));
 }

@@ -100,7 +100,7 @@ export interface ActiveEffect {
   /** A1: bu büyüye (SRD kimliği) karşı save'i başardı; büyü onu yeniden hedefleyemez (Eyebite `repeat.noRetarget`). */
   resisted?: string;
   concentration?: string;
-  dice?: { die: string; sign: 1 | -1; on: Array<'attack' | 'save' | 'check'>; skill?: string; single?: boolean;
+  dice?: { die: string; sign: 1 | -1; on: Array<'attack' | 'save' | 'check'>; skill?: string; single?: boolean; /** Görev METIN-DUZELT PR B: bu adlı büyünün zarıyla birikmez (o varken atılmaz). */ birikmez?: string;
     /** Görev BOSS-ESYA-KANCA (113): yalnız bu yeteneğin kurtarma zarına (Kâbus Sisi: WIS). */ ability?: Ability };
   reduce?: { die: string; types: string[]; spent?: boolean };
   tempHp?: number;
@@ -2036,6 +2036,8 @@ export interface AttackOption {
   hitExtra?: { label: string; expr: string; type: string };
   /** Görev KANCA-122 (122+; paket `ekSaldiri.silah.yakinDezavantajYok`): yanında düşman varken menzilli saldırı dezavantajsız. */
   noAdjacentDis?: boolean;
+  /** Görev METIN-DUZELT PR B (199+): bu silahla kritik eşiği (19: doğal 19–20). */
+  critOn?: number;
   /** Görev MAHSER-YOL-A PR2: güçlendirmelerle toplam isabet bonusunun tavanı (Kar Yemini 17). */
   isabetTavan?: number;
 }

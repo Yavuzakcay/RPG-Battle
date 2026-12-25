@@ -48,6 +48,7 @@ import { karar104On } from './karar104Surum';
 import { yakindaOn } from './yakindaSurum';
 import { registerGorulenYer, registerPassivePerception } from './moduleHooks';
 import { menzil166, uzak166 } from './mesafe166';
+import { metinDuzelt2On } from './metinDuzelt2Surum';
 
 /** SRD 5.2.1 Hide eyleminin zorluğu (data/stealth.json). */
 export const HIDE_DC: number = stealthJson.dc;
@@ -443,6 +444,8 @@ export function revealEvent(before: BattleState, after: BattleState, cmd: Comman
   if ((!reason && !v188) || !was?.hidden) return null;
   const me = after.combatants[cmd.actorId];
   if (after.status !== 'active' || !me?.hidden) return null;
+  // Görev METIN-DUZELT PR B (199+): "gizliliğin bozulmaz" diyen eşya gücü (Sessiz Kesim) saldırı komutunda da; eskiden yalnız tepki ve ek vuruşta.
+  if (metinDuzelt2On(before) && cmd.type !== 'cast_spell' && events.some((e) => e.type === 'attack_resolved' && e.actorId === cmd.actorId) && keepsHidden136(after, cmd.actorId, [...events])) return null;
   // Kuyruk 18 H3: Supreme Sneak (Stealth Attack): hedefe göre ¾ ya da tam siperde saldıran gizli kalır (SRD: turun
   // sonunda siper; yaklaşık: saldırı anında). Anahtar supremeSneak (kural sürümü 14).
   if (cmd.type === 'attack' && cmd.cunning?.includes('stealth') && globalRule(before, 'supremeSneak')) {

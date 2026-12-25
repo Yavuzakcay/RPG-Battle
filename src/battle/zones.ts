@@ -66,6 +66,8 @@ import { ftToHex, hexesWithin, hexToFt } from '../rules/hexScale';
 import { around165, hexGap165, mesafe165On } from './mesafe165';
 import { uzak166 } from './mesafe166';
 import { ayak169 } from './govde169';
+import { delmeGecerli } from './esya199';
+import { metinDuzelt2On } from './metinDuzelt2Surum';
 
 type CastCommand = Extract<Command, { type: 'cast_spell' }>;
 
@@ -531,18 +533,19 @@ export function profileIn(state: BattleState, c: Combatant, spell = false,
   // Kuyruk P11 (sözde tür `buyu`: paket `direnc.hasarKaynagi: buyu`): büyü hasarının her türüne direnç.
   const p1 = spell && ruleVersion(state) >= 42 && p0.resistances.includes('buyu') ? { ...p0, resistances: [...new Set([...p0.resistances, ...SPELL_RESIST_ALL])] } : p0;
   // Görev KATALOG-GUC-TAM (109+): hasarı verenin direnç delmesi (Ten Seals Core, Cosmic Star Flame, Sporoth zehri; `k109.pierceResist`).
-  const p2 = source && katalog109On(state) ? pierced(p1, source) : p1;
+  // Görev METIN-DUZELT PR B (199+): bağlı silahın ya da yakın dövüşün delmesi büyü ve alan hasarına geçmez (`delmeGecerli`).
+  const p2 = source && katalog109On(state) ? pierced(p1, source, metinDuzelt2On(state) ? (id) => delmeGecerli(source, id) : undefined) : p1;
   // Görev KATALOG-GUC-TAM (109+): direnç kaybı (Delta Yetişkin nefesi; `k109.noResist`).
   const p = katalog109On(state) && c.effects?.some((e) => e.k109?.noResist) ? { ...p2, resistances: [] } : p2;
   return c.pos && silencedAt(state, c.pos) && !p.immunities.includes('thunder') ? { ...p, immunities: [...p.immunities, 'thunder'] } : p;
 }
 
 /** Görev KATALOG-GUC-TAM (109+): kaynağın `pierceResist` etkileri: türlerin direnci yok, bağışıklık dirence iner ya da yok sayılır. */
-function pierced<P extends { resistances: string[]; immunities: string[] }>(p: P, source: Combatant): P {
+export function pierced<P extends { resistances: string[]; immunities: string[] }>(p: P, source: Combatant, gecerli?: (effectId: string) => boolean): P {
   let out = p;
   for (const e of source.effects ?? []) {
     const pr = e.k109?.pierceResist;
-    if (!pr) continue;
+    if (!pr || (gecerli && !gecerli(e.id))) continue;
     const hit = (t: string) => !pr.types || pr.types.includes(t);
     const moved = pr.immuneToResist && !pr.ignoreImmune ? out.immunities.filter(hit) : [];
     out = { ...out, resistances: [...out.resistances.filter((t) => !hit(t)), ...moved],

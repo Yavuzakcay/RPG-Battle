@@ -48,6 +48,7 @@ import { adjacentFt, adjacentHexes, ftToHex } from '../rules/hexScale';
 import { uzak166 } from './mesafe166';
 import { binekUyar, inisYeri } from './boyut';
 import { boyutOn, esnekKapat, kendiBoy } from './boyutSurum';
+import { metinDuzelt2On } from './metinDuzelt2Surum';
 
 /** Binme/inme maliyeti (altıgen). 68+: hızın yarısı 5 ft'e aşağı, en az 1 altıgen (B3); öncesi yukarı yuvarlama. */
 const halfSpeed = (state: Pick<BattleState, 'kuralSurumu' | 'hexFeet'>, c: Combatant) => (binekOn(state) ? Math.max(1, Math.floor(ftToHex(c.speed / 2, state))) : Math.ceil(ftToHex(c.speed / 2, state)));
@@ -185,9 +186,11 @@ export function syncRiders(state: BattleState, prev?: BattleState): BattleState 
   return next;
 }
 
-function fallSave(c: Combatant, rng: Rng) {
-  const save = resolveSave({ extra: saveDice(c, 'dex'), modifier: c.saves.dex, dc: 10, mode: saveMode('normal', c, 'dex') }, rollTag(rng, { by: c.id }));
-  const event: BattleEvent = { type: 'save_resolved', actorId: c.id, targetId: c.id, label: 'Binekten düşme', ability: 'dex', dc: 10, mode: 'normal', reasons: [],
+function fallSave(state: BattleState, c: Combatant, rng: Rng) {
+  // Görev METIN-DUZELT PR B (199+): Süvari Hücum Kargısı: yalnız binekten düşme kurtarması avantajlı (eşya işareti; eskiden binekteki her DEX kurtarması).
+  const mode = saveMode(metinDuzelt2On(state) && c.traits?.includes('binekte-tutunur') ? 'advantage' : 'normal', c, 'dex');
+  const save = resolveSave({ extra: saveDice(c, 'dex'), modifier: c.saves.dex, dc: 10, mode }, rollTag(rng, { by: c.id }));
+  const event: BattleEvent = { type: 'save_resolved', actorId: c.id, targetId: c.id, label: 'Binekten düşme', ability: 'dex', dc: 10, mode: metinDuzelt2On(state) ? mode : 'normal', reasons: [],
     d20: save.d20?.rolls ?? [], natural: save.d20?.kept ?? null, total: save.total, success: save.success,
     damageRolls: [], rawDamage: 0, appliedDamage: 0, damageType: '', damageNote: null, targetHpAfter: c.hp, effects: [], conditionsAdded: save.success ? [] : ['Prone'] };
   return { success: save.success, event };
@@ -254,7 +257,7 @@ function riderCleanup68(state: BattleState, rng: Rng, before: BattleState | unde
     }
     // Baygın ya da Incapacitated binek: DEX 10 yalnız Prone'u belirler, her durumda iner.
     if (m.hp <= 0 || isIncapacitated(m.conditions)) {
-      const s = fallSave(c, rng);
+      const s = fallSave(state, c, rng);
       out.push(s.event);
       const at = m.pos ? spot(m) ?? m.pos : c.pos;
       if (at) out.push({ type: 'dismounted', actorId: c.id, at, cost: 0, ...(s.success ? {} : { fell: true as const }) });
@@ -267,7 +270,7 @@ function riderCleanup68(state: BattleState, rng: Rng, before: BattleState | unde
     const pushed = events.some((e) => e.type === 'pushed' && e.targetId === m.id);
     const riderProne = c.conditions.includes('Prone') && !b?.[c.id]?.conditions.includes('Prone');
     if (!mountProne && !pushed && !riderProne) continue;
-    const s = fallSave(c, rng);
+    const s = fallSave(state, c, rng);
     out.push(s.event);
     if (s.success) {
       // B8 (⚠ yorum): başarıda binici Prone olmaz, bineğin üstünde kalır.

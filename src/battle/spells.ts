@@ -1,4 +1,5 @@
 /** Büyü yapma: slot harcama, saldırı ve save büyüleri, iyileştirme, durumlar. */
+import { esyaBuyuIsabeti, esyaBuyuKipi, esyaBuyuSonrasi } from './esyaSaldiri199';
 import { dirilisYeri } from './dirilis';
 import { tekParca, vurusParcalari } from './elmasKabuk';
 import { yakindaOn } from './yakindaSurum';
@@ -1192,6 +1193,7 @@ function castSpell(state: BattleState, actor: Combatant, cmd: CastCommand, spell
     const expr = damageExpr(m, actor, tier, upcast, spell.school, spell.name, v93 ? SKIP_ALL : undefined);
     let ev: BattleEvent;
     let gh: GiantHit | null = null;
+    let esyaEk: ReturnType<typeof esyaBuyuIsabeti> = null;
     if (m.kind === 'attack') {
       const sc = sightConditions(actor, t, current, !rangedSpell);
       const sources = [
@@ -1208,10 +1210,14 @@ function castSpell(state: BattleState, actor: Combatant, cmd: CastCommand, spell
         // Görev SORCERER: Innate Sorcery etkinken büyü saldırısında avantaj.
         ...(innateFor(current, actor, spell.name) ? [{ effect: 'advantage' as const, reason: 'Innate Sorcery' }] : []),
       ];
+      // Görev METIN-DUZELT PR B (199+): "saldırına ekle" diyen eşya güçleri büyü saldırısında da (`esyaSaldiri199.ts`).
+      const esyaci = current.combatants[actor.id] ?? actor;
+      const esyaKip = esyaBuyuKipi(current, esyaci, t, { label: spell.name, ranged: rangedSpell });
+      if (esyaKip) sources.push(...esyaKip.sources);
       const mode = combineModes(elusiveFilter(t, sources));
       // Görev YAKINDA-SIFIR Tur 5 (136+): eliksir kritik eşiği büyü saldırısında da (`pkCritOn`, eliksir etkisi).
       const crit136 = yakindaOn(current) ? Math.min(20, ...(actor.effects ?? []).filter((e) => e.eliksir136).map((e) => e.pkCritOn ?? 20)) : 20;
-      const attackInput = { attackBonus: actor.spellAttack ?? 0, targetAc: effectiveAc(current, t) + cover, mode, damage: expr, autoCritical: isAutoCritical(t.conditions, near5(t)), extra: attackDice(actor), ...(crit136 < 20 ? { critOn: crit136 } : {}) };
+      const attackInput = { attackBonus: (actor.spellAttack ?? 0) + (esyaKip?.bonus ?? 0), targetAc: effectiveAc(current, t) + cover, mode, damage: expr, autoCritical: isAutoCritical(t.conditions, near5(t)), extra: attackDice(actor), ...(crit136 < 20 ? { critOn: crit136 } : {}) };
       // Görev YZ-HIZ: yapay zekâ yalnız geçerliliği ve kipi soruyorsa zar atılmaz (`yzSuzgec.ts`).
       if (saldiriSuzuldu({ targetId: t.id, mode, cover: cover === 2 || cover === 5 ? cover : 0, autoMiss: false, damageType: m.damageType ?? '' }, r === 0 && !redirected?.events.length)) return fail(SUZULDU);
       let res = resolveAttack(attackInput, rollTag(rng, { by: actor.id }));
@@ -1254,6 +1260,8 @@ function castSpell(state: BattleState, actor: Combatant, cmd: CastCommand, spell
         const a = adjustDamage(actor.boonScore, m.damageType, profileIn(state, t, true, actor));
         bonus = { ...bonus, extras: [...bonus.extras, { label: 'Overwhelming Strike', rolls: [], raw: actor.boonScore, applied: a.amount, type: m.damageType ?? '', note: a.note }] };
       }
+      esyaEk = res.hit ? esyaBuyuIsabeti(current, esyaci, t, { ranged: rangedSpell, critical: res.critical, advantage: mode === 'advantage', type: m.damageType ?? '', rolls: rolls1, dice: expr }, rng) : null;
+      if (esyaEk?.extras.length) bonus = { ...bonus, extras: [...bonus.extras, ...esyaEk.extras] };
       const ac = effectiveAc(current, t) + cover;
       // Hedefin isabet tepkisi (Shield, Parry, Uncanny Dodge; Görev R1).
       const hr = res.hit ? hitReactions(current, {
@@ -1316,6 +1324,7 @@ function castSpell(state: BattleState, actor: Combatant, cmd: CastCommand, spell
     events.push(ev);
     current = applyEvents(current, [ev]);
     if (gh && ev.type === 'attack_resolved' && ev.hit) { const ga = gh.after(current); events.push(...ga); current = applyEvents(current, ga); }
+    if (esyaEk?.after.length && ev.type === 'attack_resolved' && ev.hit) { const ea = esyaBuyuSonrasi(current, actor.id, esyaEk.after, ev); events.push(...ea.events); current = ea.state; }
     // Görev B1: isabetten sonra kalan etki (Acid Arrow, Heat Metal) ve can emme (Vampiric Touch).
     if (ev.type === 'attack_resolved' && ev.hit) {
       const after = afterHitEvents(current, actor, t.id, spell, ev.appliedDamage, rng, upcast);
