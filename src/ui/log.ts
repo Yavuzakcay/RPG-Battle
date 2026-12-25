@@ -477,8 +477,8 @@ export function describeEvent(olay: BattleEvent, state: BattleState): string {
     case 'area_used':
       return L.area(n(event.actorId), eventAttackName(state, event.actorId, event.label), event.sizeFt, L.shapeName[event.shape] ?? event.shape, event.targetIds.map(n).join(', '));
     case 'summoned':
-      if (event.combatant.summon?.bekle !== undefined) return L.bossSummoned(n(event.ownerId), event.combatant.name);
-      return L.summoned(n(event.ownerId), event.spell, event.combatant.name, event.combatant.summon?.level ?? 0,
+      if (event.combatant.summon?.bekle !== undefined) return L.bossSummoned(n(event.ownerId), gorunenAd(event.combatant));
+      return L.summoned(n(event.ownerId), event.spell, gorunenAd(event.combatant), event.combatant.summon?.level ?? 0,
         event.combatant.summon?.turn === 'own', event.combatant.initiative);
     case 'zone_created':
       return L.zoneCreated(n(event.zone.casterId), event.zone.name, event.zone.anchorId ? 0 : event.zone.hexes.length);

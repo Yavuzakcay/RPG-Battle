@@ -2306,7 +2306,6 @@
   "Çağırdığın yaratık": "Your summoned creature"
  },
  "veri": {
-  "Küçük Ejderha": "Small Dragon",
   "Hayali el 30 ft içinde nesne taşır (10 pound); saldıramaz, büyülü eşya etkinleştiremez": "A spectral hand carries objects within 30 ft (10 pounds); it can't attack or activate magic items",
   "tepki: düşen yaratık (60 ft) düşme hasarı almaz": "reaction: a falling creature (60 ft) takes no falling damage",
   "tepki: isabet alınca +5 AC (o saldırıya da), sonraki turunun başına dek; Magic Missile'dan hasar yok": "reaction: when hit, +5 AC (against that attack too) until the start of your next turn; no damage from Magic Missile",

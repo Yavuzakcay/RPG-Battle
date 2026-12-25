@@ -40,7 +40,21 @@ function kurallar(): Kural[] {
 
 /** Savaşçı adları çevrilmez (adı "Mavi" olan kahraman "Blue" olmasın). */
 let adlar = '\n';
-export function adlariKoru(savascilar: Record<string, { name: string; monsterId?: string | null; summon?: unknown }>): void {
+/** Ek paketin (ve eşyanın) çağırdığı yaratık adları: Türkçesi → İngilizcesi, çağıranın taşıdığı pakette (`yaratiklar[].ad`) yazılı. */
+const cagriAdlari = new Map<string, string>();
+const okunanlar = new WeakSet<object>();
+type Adli = { name: string; monsterId?: string | null; summon?: unknown; paket?: { yaratiklar?: Record<string, Record<string, unknown>> } };
+export function adlariKoru(savascilar: Record<string, Adli>): void {
+  for (const c of Object.values(savascilar)) {
+    const y = c.paket?.yaratiklar;
+    if (!y || okunanlar.has(y)) continue;
+    okunanlar.add(y);
+    for (const { ad } of Object.values(y) as Array<{ ad?: { tr?: string; en?: string } }>) {
+      if (!ad?.tr || !ad.en || ad.tr === ad.en || cagriAdlari.has(ad.tr)) continue;
+      cagriAdlari.set(ad.tr, ad.en);
+      bellek.clear();
+    }
+  }
   const y = `\n${Object.values(savascilar).filter((c) => gorunenAd(c) === c.name).map((c) => c.name).join('\n')}\n`;
   if (y !== adlar) { adlar = y; bellek.clear(); }
 }
@@ -51,7 +65,7 @@ function ingilizcesi(msg: string): string | null {
   const liste = kurallar();
   const hazir = bellek.get(msg);
   if (hazir !== undefined) return hazir;
-  let out: string | null = motorEn()?.sablon[msg] ?? motorEn()?.veri[msg] ?? veriEn()?.[msg] ?? null;
+  let out: string | null = motorEn()?.sablon[msg] ?? motorEn()?.veri[msg] ?? veriEn()?.[msg] ?? cagriAdlari.get(msg) ?? null;
   if (out === null) {
     for (const p of liste) {
       if (!msg.includes(p.sabit)) continue;
@@ -152,7 +166,7 @@ export function gorunenAd(c: { name: string; monsterId?: string | null; summon?:
 
 const gorunumler = new WeakMap<object, unknown>();
 /** Çizim için savaş durumu: yaratık adları dile göre (Türkçede ve değişen ad yoksa durumun kendisi). Kayda ve komuta girmez. */
-export function gorunenDurum<S extends { combatants: Record<string, { name: string; monsterId?: string | null; summon?: unknown }> }>(state: S): S {
+export function gorunenDurum<S extends { combatants: Record<string, Adli> }>(state: S): S {
   if (getLang() !== 'en') return state;
   const hazir = gorunumler.get(state);
   if (hazir) return hazir as S;
