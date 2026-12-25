@@ -2,6 +2,19 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## KUCUK-MOTOR 3: Kargış Bağı, Kader Saptırma, Element Alanı, Kılıktan Kılığa ve iki yapay zekâ işi (2026-12-25; kural sürümü 200, kayıt ve oda protokolü sürümü aynı)
+
+- **Kapsam (kullanıcı kararı):** denetimin 20–23. maddeleri + Kader Saptırma + Kargış Bağı. Ölçü Türkçe kart; kartta olmayan sayı TR ve EN karta eklendi.
+- **Lanetle (Kargış Bağı):** bonus eylem, 30 ft içinde görülen bir düşman, 1 dakika, kurtarma ve konsantrasyon yok, uzun dinlenmede yeterlilik bonusu kadar; tek hedef, yenisi eskisini kaldırır. 19–20 kritik (yalnız silah saldırısı), Kargış Gölgesi ve Zırh Kıran Lanet "senin lanetlediğin" hedefe bakar: Lanetle, Hex, Bestow Curse, Sonsuz Lanet.
+- **Kargış Gölgesi:** düşman lanet sürerken ölmüş olmalı; ceset başına bir kez.
+- **Kader Saptırma:** isabet o an işlemez, vuruşun ek etkileri de gelmez. Hasar sonraki turun başında o altıgende kim duruyorsa ona gelir (dost dahil), boşsa boşa gider; altıgen haritada ⏳ ile işaretli. Hasar tur başında geldiği için sahibi o kareden yalnız itilerek, tepkiyle ya da başkasının yardımıyla çıkabilir.
+- **Element Alanı (Deniz):** auranın Şimşek hasarını alan düşman CON kurtarması atar (DC 8 + yeterlilik + CON); geçemezse kendi sonraki turunun başına dek Paralyzed. Bağışık yaratığa zar atılmaz, Legendary Resistance çalışır.
+- **Kılıktan Kılığa:** 1 dakika su altı nefesi ya da +1 AC (biri öbürünün yerini alır); biçimdeyken bonus eylemle bilinen başka Beast biçimine hak harcamadan geçiş, yeni geçici can yok, seçim var olan Wild Shape menüsünden. Elemental Kılık bedelini öder.
+- **Yapay zekâ (ayrı commit'ler):** laneti saldırıdan önce kullanır, lanetli düşman ayaktayken yenilemez. Psişik Kirpi: bıçak yalnız eldeki silahtan iyiyse; Düşün Sisi zayıf saldırı turunda, uzun savaşta ya da canı yarıya inince. Kılıçlı keşiş: ok bonusu yalnız ok atacakken ve yetişebileceği düşman yokken.
+- **Eski kayıtlar:** yeni davranış paketin `s200` katmanında ve `surumMin: 200` ilkellerinde; 199 ve altında başlamış savaş aynen sürer.
+- **Denge:** ayar yapılmadı; dört senaryoluk küçük önce/sonra örneği ve güçlenen/zayıflayan listesi `DENGE.md`'de.
+- **Doğrulama:** `src/battle/kucukMotor200.test.ts` (gerçek motor, 199 karşılaştırması, replay), regresyon `src/sim/kucukMotor200Regresyon.test.ts` (dokunulan alt sınıf yokken 200 = 199), biçim menüsü tarayıcıda, typecheck, aktarıcı denetimi, build; check:harita sonucu PR'da. check:ses atlandı (ilgisiz).
+
 ## KUCUK-MOTOR 2: on iki alt sınıf işi (2026-12-25; kural sürümü 199, kayıt ve oda protokolü sürümü aynı)
 
 - **Kapsam (kullanıcı kararı):** 11–19. maddeler + PR 1'de sorulan Taş Perde, Zırh Kıran Lanet, Siper Ezgisi. Ölçü Türkçe kart; kartta olmayan sayı TR ve EN karta eklendi.
