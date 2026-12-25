@@ -17,6 +17,7 @@ import type { CizimProps, FigurProps } from '../donusumDepo';
 import { B, FX, type FxSprite } from './fxPlan';
 import { FLAS, FLAS_AN, ISIK, VERI } from './donusum';
 import { Strip, gelinceGor } from './Strip';
+import { kadinOrani } from '../kadinJeton';
 
 /** Yükselen ışığın süresi (diriltmenin oranı). */
 const ISIK_SURE = 0.86;
@@ -67,7 +68,8 @@ export function DonusumCizim(p: CizimProps) {
 function Degisim({ kayit: k, c, figur, boy, zaman }: CizimProps & { zaman: CSSProperties }) {
   const { cx, cy, r } = figur;
   const yeniBoy = figur.scale ?? 1;
-  const eskiBoy = (yeniBoy * boy(k.once)) / boy(c);
+  // KADIN-JETON: jetonun çizimi güncel hâlin çarpanının içinde (kadın karakter hayvan biçimine geçince 1); eski figür kendi boyunda.
+  const eskiBoy = (yeniBoy * boy(k.once) * kadinOrani(k.once)) / (boy(c) * kadinOrani(c));
   const eski: FigurProps = { ...figur, avatar: k.once.avatar, scale: eskiBoy, asleep: false, asleepFigure: null, figure: bossFigure(k.once.avatar.src), flying: isAirborne(k.once) };
   // Yatık jetonda (Prone) grup zaten dönük: merkez kayması atlanır.
   const kay = filterStyle(tokenFilters(c)).tilt ? { x: 0, y: 0 } : k.kay;

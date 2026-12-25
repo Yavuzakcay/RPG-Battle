@@ -1,5 +1,7 @@
 {
   "note": "Jeton görsel ölçeği (hex genişliği çarpanı; 1 = Medium jeton). Canavarlar boyut sınıfından (scale), oyuncu karakterleri ırktan (race; tabloda olmayan ırk 1). Ölçek yalnızca görseldir: mekanik olarak her yaratık tek altıgen, tıklama alanı kendi altıgeni.",
+  "kadinNot": "KADIN-JETON (yalnız görünüm): kadın karakter jetonunun savaştaki boy ve en çarpanı; ayak çizgisi yerinde (`src/ui/kadinJeton.ts`).",
+  "kadin": 0.9,
   "scale": {
     "T": 0.3,
     "S": 0.5,

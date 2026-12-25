@@ -140,6 +140,7 @@ import { movableZoneOf } from './battle/zones';
 import { DANCE_COMBINED, danceAddProblem, danceMax } from './battle/danceLights';
 import { AvatarBadge, AvatarCircle } from './ui/Avatar';
 import { JetonFigur } from './ui/JetonFigur';
+import { ayaktan, kadinOrani } from './ui/kadinJeton';
 import { HAVADA, airLiftOf, airShadowBox, airShadowOpacity, alcakYer, altPillPos, coveredBy, salinimFazi, salinimHizala, type AlcakYer } from './ui/airToken';
 import { naturalLeft } from './ui/tokenMirror';
 import { facesLeft as tokenFacesLeft } from './ui/tokenFacing';
@@ -2786,9 +2787,9 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                 ))}
                 {/* GARGANTUAN-UCUS: havadaki yaratığın gölgesi asıl yerde (gövde izinin ortası, gövde genişliğinde), bütün jetonların
                     altında: kendi resmi kararmış, basık ve yarı saydam; resimsiz jetonda elips. Yükseldikçe solar. */}
-                {aloftShown.map(({ c }) => {
+                {aloftShown.map(({ c, scale }) => {
                   if (alcakOf(c)) return null;
-                  const b = airShadowBox(bodyOf(state, c).map(hexCenter), HEX_W);
+                  const b0 = airShadowBox(bodyOf(state, c).map(hexCenter), HEX_W), kadin = kadinOrani(c, scale, readable.minScale), b = { ...b0, w: b0.w * kadin, h: b0.h * kadin };
                   const op = airShadowOpacity(c.altitudeFt ?? 0);
                   const src = c.avatar.src;
                   if (!src) return <ellipse key={`sh${c.id}`} cx={b.cx} cy={b.cy} rx={b.w / 2} ry={b.h / 2} className="air-shadow" style={{ opacity: op }} />;
@@ -2845,11 +2846,11 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                   );
                 })}
                 {/* SUZULME-GORUNUM: alçakta süzülenin gölgesi yumuşak oval, ayak çizgisinin yerinde (hüzmenin üstünde, bütün jetonların altında). */}
-                {aloftShown.map(({ c }) => {
+                {aloftShown.map(({ c, scale }) => {
                   const alcak = alcakOf(c);
                   if (!alcak) return null;
-                  const q = tokenCenter(state, c), sal = salStil(c);
-                  return <ellipse key={`al${c.id}`} cx={q.x} cy={q.y + alcak.zemin} rx={alcak.rx} ry={alcak.ry} fill="url(#alcak-golge)" className={`alcak-golge${sal ? ' salinir' : ''}`} style={sal} onAnimationStart={salinimHizala} data-golge={c.id} />;
+                  const q = tokenCenter(state, c), sal = salStil(c), kadin = kadinOrani(c, scale, readable.minScale);
+                  return <ellipse key={`al${c.id}`} cx={q.x} cy={q.y + alcak.zemin} rx={alcak.rx * kadin} ry={alcak.ry * kadin} fill="url(#alcak-golge)" className={`alcak-golge${sal ? ' salinir' : ''}`} style={sal} onAnimationStart={salinimHizala} data-golge={c.id} />;
                 })}
               </g>
             );
@@ -2892,6 +2893,8 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                   c.burrowed ? 'burrowed' : '', !c.burrowed && (c.altitudeFt ?? 0) < 0 && submerged(state, c) ? 'submerged' : ''].join(' ');
                 // DUSMUS-GOSTER (yalnız görünüm): uçurumun dibindeki yaratık soluk, altında derinlik rozeti.
                 const dipFt = ucurumDibi(state, c);
+                // KADIN-JETON (yalnız görünüm): kadın karakterin figürü ayak çizgisinden küçülür; rozetler ve can çubuğu aynı yerde.
+                const kadin = kadinOrani(c, scale0, readable.minScale);
                 const cover = view !== 'normal' ? hideCover(state, c.pos as Offset) : null;
                 // Figür altıgen merkezinde ortalı, ölçekle her yöne eşit büyür; Zzz rozeti figürün tepesine yakın.
                 // TUTSAK-UYKU: yatan (alçak) uyku figüründe rozetler figürün sırtına iner (en az bir jeton yarıçapı yukarıda).
@@ -2901,9 +2904,9 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                   <g key={c.id} className={dipFt === null ? cls : `${cls} dipte`}>
                     {/* GARGANTUAN-UCUS: gölge yerde ayrı katmanda (bütün jetonların altında); ip gölgeden jetonun ayağına. */}
                     {lift > 0 && !alcak && <line x1={p0.x} y1={p0.y} x2={p.x} y2={p.y + r * scale * 0.85} className="air-tether" aria-hidden="true" />}
-                    {filters.includes('prone') && <ellipse cx={p.x} cy={p.y + r * 0.62} rx={r * 0.95} ry={r * 0.32} className="prone-shadow" aria-hidden="true" />}
+                    {filters.includes('prone') && <ellipse cx={p.x} cy={p.y + r * 0.62} rx={r * 0.95 * kadin} ry={r * 0.32 * kadin} className="prone-shadow" aria-hidden="true" />}
                     <g className="token-filter" style={look.filter || look.opacity < 1 || c.avatar.opacity !== undefined ? { filter: look.filter || undefined, opacity: look.opacity * (c.avatar.opacity ?? 1) } : undefined}
-                      transform={look.shrink < 1 || look.tilt ? `translate(${p.x} ${p.y}) rotate(${look.tilt ?? 0}) scale(${look.shrink}) translate(${-p.x} ${-p.y})` : undefined}>
+                      transform={[look.shrink < 1 || look.tilt ? `translate(${p.x} ${p.y}) rotate(${look.tilt ?? 0}) scale(${look.shrink}) translate(${-p.x} ${-p.y})` : '', kadin < 1 ? ayaktan(p.x, p.y, r * scale, kadin) : ''].join(' ').trim() || undefined}>
                       {/* SUZULME-GORUNUM: yalnız figür sallanır; can çubuğu ve rozetler onu izler ama sallanmaz. */}
                       <g className={sal ? 'salinir' : undefined} style={sal} onAnimationStart={sal ? salinimHizala : undefined}>
                       <JetonFigur c={c} boy={(x) => readableScale(tokenScaleAt(x, state), readable)} avatar={c.avatar} cx={p.x} cy={p.y} r={r} asleep={c.asleep === true}
