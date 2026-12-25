@@ -2,6 +2,14 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## ALT-SINIF-VERI-1 PR 4: paket açıklamalarının İngilizcesi (2026-12-25; yalnız metin, kural, kayıt ve oda protokolü sürümü aynı)
+
+- **Kapsam:** `icerik/ek-*.json`'da İngilizcesi Türkçe kalan 286 açıklama ve 95 alt sınıf rolü çevrildi (görev yazılırken 350 açıklamaydı; aradaki 64'ü önceki PR'larda kartlarıyla çevrildi). Türkçe metin, ad, ilkel ve etiket değişmedi.
+- **Ölçü Türkçe kart:** sayı, menzil, süre ve hak aynen; kartta olmayan bilgi eklenmedi. Oyunun kartın bir kısmını yapmadığı satırlarda çeviri de kartı izler (durum `ALT-SINIF-METIN-DENETIM.md`).
+- **Tek fark:** Soy Duvarı'nı eski adıyla (Ruh Kalkanı) anan Yansıyan Hınç'ın İngilizcesi bugünkü adı yazar (Lineage Wall); "GM onayıyla" → "with the Game Master's approval".
+- **Kilit testi `src/content/paketEn.test.ts`:** açıklama ya da rolün `en`'i boş, `tr` ile aynı ya da Türkçe harfliyse kırmızı. Adlar kapsam dışı; iki dilde aynı kalan özel ad `OZEL` listesinde (Gülbank).
+- **Doğrulama:** typecheck, içerik ve ekran testleri, `check:icerik`, build. check:harita ve check:ses atlandı (ilgisiz).
+
 ## ALT-SINIF-VERI-1 PR 3: Sorcerer, Warlock, Wizard (2026-12-25; kural sürümü 197, kayıt sürümü aynı)
 
 - **Kapsam:** PR 1 ve 2'nin kuralları (yalnız "Evet" satırları, ölçü Türkçe kart metni, sayı uydurulmaz, motor ve yapay zekâ kodu aynı). Katman `s197`, yeni ilkel `surumMin: 197`; 196 ve altı aynen. 24 satırın 22'si yapıldı.

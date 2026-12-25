@@ -124,7 +124,7 @@
       },
       "role": {
         "tr": "Ruhani Kollar / Uzaklık",
-        "en": "Ruhani Kollar / Uzaklık"
+        "en": "Spirit Arms / Reach"
       },
       "features": [
         {
@@ -136,7 +136,7 @@
           },
           "description": {
             "tr": "1 Ki ile dev kollar çıkarır, saldırıda Wisdom kullanır, erişim +5 ft artar ve Force vurur.",
-            "en": "1 Ki ile dev kollar çıkarır, saldırıda Wisdom kullanır, erişim +5 ft artar ve Force vurur."
+            "en": "For 1 Ki you manifest giant arms: you use Wisdom for attacks, your reach increases by 5 ft, and you deal Force damage."
           },
           "status": "calisir",
           "ilkeller": [
@@ -163,7 +163,7 @@
           },
           "description": {
             "tr": "1 Ki ile 120 ft Darkvision kazanır, Sezgi (Insight) zarlarında avantaj elde eder.",
-            "en": "1 Ki ile 120 ft Darkvision kazanır, Sezgi (Insight) zarlarında avantaj elde eder."
+            "en": "For 1 Ki you gain 120 ft Darkvision and Advantage on Insight checks."
           },
           "status": "hikaye"
         },
@@ -215,7 +215,7 @@
           },
           "description": {
             "tr": "5 Ki ile tam set kuşanıp +2 AC alır ve her tur 3 yerine 4 kez saldırır.",
-            "en": "5 Ki ile tam set kuşanıp +2 AC alır ve her tur 3 yerine 4 kez saldırır."
+            "en": "For 5 Ki you don the complete set: you gain +2 AC and attack 4 times each turn instead of 3."
           },
           "status": "calisir",
           "ilkeller": [
@@ -243,7 +243,7 @@
       },
       "role": {
         "tr": "Kaçış & Yön Değiştirme",
-        "en": "Kaçış & Yön Değiştirme"
+        "en": "Evasion & Redirection"
       },
       "features": [
         {
@@ -274,7 +274,7 @@
           },
           "description": {
             "tr": "Yere düşünce kalkmak 5 ft harcar; ıskalayan saldırıyı Tepkiyle yanındaki düşmana saptırır.",
-            "en": "Yere düşünce kalkmak 5 ft harcar; ıskalayan saldırıyı Tepkiyle yanındaki düşmana saptırır."
+            "en": "Standing up from Prone costs you 5 ft; as a Reaction you redirect an attack that misses you to an enemy next to you."
           },
           "status": "calisir",
           "ilkeller": [
@@ -295,7 +295,7 @@
           },
           "description": {
             "tr": "2 Ki harcayarak kendi zarındaki Dezavantajı silip normale çevirir.",
-            "en": "2 Ki harcayarak kendi zarındaki Dezavantajı silip normale çevirir."
+            "en": "You spend 2 Ki to remove Disadvantage from your own roll and make it a normal roll."
           },
           "status": "calisir",
           "ilkeller": [
@@ -325,7 +325,7 @@
           },
           "description": {
             "tr": "Farklı hedeflere olmak şartıyla Flurry of Blows ile 2 yerine 5 silahsız vuruş yapar.",
-            "en": "Farklı hedeflere olmak şartıyla Flurry of Blows ile 2 yerine 5 silahsız vuruş yapar."
+            "en": "With Flurry of Blows you make 5 Unarmed Strikes instead of 2, provided each is against a different target."
           },
           "status": "calisir",
           "ilkeller": [
@@ -346,7 +346,7 @@
       },
       "role": {
         "tr": "Korku / Can Emme",
-        "en": "Korku / Can Emme"
+        "en": "Fear / Life Drain"
       },
       "features": [
         {
@@ -358,7 +358,7 @@
           },
           "description": {
             "tr": "5 ft mesafesinde düşman öldürünce (Wisdom + Monk Seviyesi) Geçici Can emer.",
-            "en": "5 ft mesafesinde düşman öldürünce (Wisdom + Monk Seviyesi) Geçici Can emer."
+            "en": "When you kill an enemy within 5 ft, you absorb (Wisdom + Monk level) Temporary Hit Points."
           },
           "status": "calisir",
           "ilkeller": [
@@ -378,7 +378,7 @@
           },
           "description": {
             "tr": "Eylemle 30 ft alandaki tüm yaratıkları korkutur (Frightened).",
-            "en": "Eylemle 30 ft alandaki tüm yaratıkları korkutur (Frightened)."
+            "en": "As an Action you frighten all creatures within 30 ft (Frightened)."
           },
           "status": "calisir",
           "ilkeller": [
@@ -407,7 +407,7 @@
           },
           "description": {
             "tr": "Canı 0'a düşüp bayılacakken 1 Ki harcayarak 1 HP ile ayakta kalır.",
-            "en": "Canı 0'a düşüp bayılacakken 1 Ki harcayarak 1 HP ile ayakta kalır."
+            "en": "When you would drop to 0 Hit Points and fall Unconscious, you spend 1 Ki to stay up with 1 HP."
           },
           "status": "calisir",
           "ilkeller": [
@@ -430,7 +430,7 @@
           },
           "description": {
             "tr": "Dokunup 1-10 Ki harcar; hedef save atamazsa Ki başına 2d10 Nekrotik yer.",
-            "en": "Dokunup 1-10 Ki harcar; hedef save atamazsa Ki başına 2d10 Nekrotik yer."
+            "en": "You touch a target and spend 1–10 Ki; on a failed save it takes 2d10 Necrotic per Ki."
           },
           "status": "calisir",
           "ilkeller": [
@@ -465,7 +465,7 @@
       },
       "role": {
         "tr": "Element Büyüleri",
-        "en": "Element Büyüleri"
+        "en": "Elemental Spells"
       },
       "features": [
         {
@@ -581,7 +581,7 @@
           },
           "description": {
             "tr": "Ki ile Uçuş (Fly) ve Şimşek Adımı büyü disiplinlerini savaşta aktif eder.",
-            "en": "Ki ile Uçuş (Fly) ve Şimşek Adımı büyü disiplinlerini savaşta aktif eder."
+            "en": "You use Ki to activate the Fly and Lightning Step disciplines in battle."
           },
           "status": "calisir",
           "ilkeller": [
@@ -606,7 +606,7 @@
           },
           "description": {
             "tr": "Ki harcayarak 3. seviye Ateş Topu (Fireball) alan patlaması fırlatır.",
-            "en": "Ki harcayarak 3. seviye Ateş Topu (Fireball) alan patlaması fırlatır."
+            "en": "You spend Ki to hurl a level 3 Fireball that explodes in an area."
           },
           "status": "calisir",
           "ilkeller": [
@@ -705,7 +705,7 @@
       },
       "role": {
         "tr": "Kensei Silahları / Çelik",
-        "en": "Kensei Silahları / Çelik"
+        "en": "Kensei Weapons / Steel"
       },
       "features": [
         {
@@ -909,7 +909,7 @@
           },
           "description": {
             "tr": "Turunda Kensei silahıyla ıskaladığı 1 saldırı zarını her tur yeniden atabilir.",
-            "en": "Turunda Kensei silahıyla ıskaladığı 1 saldırı zarını her tur yeniden atabilir."
+            "en": "Once on each of your turns you can reroll 1 attack roll that missed with a Kensei weapon."
           },
           "status": "calisir",
           "ilkeller": [
@@ -937,7 +937,7 @@
       },
       "role": {
         "tr": "Şifa & Zehir",
-        "en": "Şifa & Zehir"
+        "en": "Healing & Poison"
       },
       "features": [
         {
@@ -1090,7 +1090,7 @@
           },
           "description": {
             "tr": "Flurry of Blows vuruşlarında fazladan Ki harcamadan Şifa veya Zarar Eli uygular.",
-            "en": "Flurry of Blows vuruşlarında fazladan Ki harcamadan Şifa veya Zarar Eli uygular."
+            "en": "With your Flurry of Blows strikes you apply your healing or harming touch without spending extra Ki."
           },
           "status": "hikaye"
         },
@@ -1103,7 +1103,7 @@
           },
           "description": {
             "tr": "5 Ki harcayarak son 1 turda 0 HP'ye düşmüş birini anında tam canla savaşa döndürür.",
-            "en": "5 Ki harcayarak son 1 turda 0 HP'ye düşmüş birini anında tam canla savaşa döndürür."
+            "en": "You spend 5 Ki to instantly return someone who dropped to 0 HP within the last round to the battle with full Hit Points."
           },
           "status": "calisir",
           "ilkeller": [
@@ -1130,7 +1130,7 @@
       },
       "role": {
         "tr": "Nefes & Kanatlar",
-        "en": "Nefes & Kanatlar"
+        "en": "Breath & Wings"
       },
       "features": [
         {
@@ -1209,7 +1209,7 @@
           },
           "description": {
             "tr": "Step of the Wind basınca kanatlar açıp tur sonuna kadar Uçma Hızı kazanırsın.",
-            "en": "Step of the Wind basınca kanatlar açıp tur sonuna kadar Uçma Hızı kazanırsın."
+            "en": "When you use Step of the Wind, you spread wings and gain a Fly Speed until the end of the turn."
           },
           "status": "calisir",
           "ilkeller": [
@@ -1346,7 +1346,7 @@
       },
       "role": {
         "tr": "Gölge Suikastçisi",
-        "en": "Gölge Suikastçisi"
+        "en": "Shadow Assassin"
       },
       "features": [
         {
@@ -1358,7 +1358,7 @@
           },
           "description": {
             "tr": "2 Ki ile malzeme gerekmeden Karanlık, İzsiz Geçiş, Sessizlik, Karanlıkta Görüş atar.",
-            "en": "2 Ki ile malzeme gerekmeden Karanlık, İzsiz Geçiş, Sessizlik, Karanlıkta Görüş atar."
+            "en": "For 2 Ki you cast Darkness, Pass without Trace, Silence, or Darkvision without material components."
           },
           "status": "calisir",
           "ilkeller": [
@@ -1385,7 +1385,7 @@
           },
           "description": {
             "tr": "Loş/karanlık alanda Bonus eylemle 60 ft ötedeki karanlığa ışınlanır, ilk vuruşa Avantaj alır.",
-            "en": "Loş/karanlık alanda Bonus eylemle 60 ft ötedeki karanlığa ışınlanır, ilk vuruşa Avantaj alır."
+            "en": "In dim light or darkness you teleport to darkness up to 60 ft away as a Bonus Action, and your first attack has Advantage."
           },
           "status": "calisir",
           "ilkeller": [
@@ -1408,7 +1408,7 @@
           },
           "description": {
             "tr": "Karanlıkta Eylem harcayarak tamamen Görünmez (Invisible) olursun.",
-            "en": "Karanlıkta Eylem harcayarak tamamen Görünmez (Invisible) olursun."
+            "en": "In darkness you spend your Action to become completely Invisible."
           },
           "status": "calisir",
           "ilkeller": [
@@ -1431,7 +1431,7 @@
           },
           "description": {
             "tr": "5 ft yanındaki hedefe başkası vurduğunda Tepkiyle bedava vuruş yaparsın.",
-            "en": "5 ft yanındaki hedefe başkası vurduğunda Tepkiyle bedava vuruş yaparsın."
+            "en": "When someone else hits a target within 5 ft of you, you make a free attack against it as a Reaction."
           },
           "status": "calisir",
           "ilkeller": [
@@ -1454,7 +1454,7 @@
       },
       "role": {
         "tr": "Güneş Işını / Uzak Vuruş",
-        "en": "Güneş Işını / Uzak Vuruş"
+        "en": "Sun Ray / Ranged Strikes"
       },
       "features": [
         {
@@ -1466,7 +1466,7 @@
           },
           "description": {
             "tr": "Yumruklarını 30 ft menzilli Işık Cıvatası yapar; 1 Ki ile uzaktan 2 ekstra cıvata sıkar.",
-            "en": "Yumruklarını 30 ft menzilli Işık Cıvatası yapar; 1 Ki ile uzaktan 2 ekstra cıvata sıkar."
+            "en": "You turn your punches into Bolts of Light with a 30 ft range; for 1 Ki you fire 2 extra bolts."
           },
           "status": "calisir",
           "ilkeller": [
@@ -1553,7 +1553,7 @@
           },
           "description": {
             "tr": "60 ft öteye 20 ft çapında patlama atıp 2d6 Radiant alan hasarı vurur.",
-            "en": "60 ft öteye 20 ft çapında patlama atıp 2d6 Radiant alan hasarı vurur."
+            "en": "You throw a burst 20 ft across up to 60 ft away, dealing 2d6 Radiant damage in the area."
           },
           "status": "calisir",
           "ilkeller": [
