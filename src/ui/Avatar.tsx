@@ -16,6 +16,7 @@ import type { Avatar as AvatarData } from '../battle';
 import type { TintSpec } from '../battle/types';
 import { fallbackFilterFor, tintedReady, tintedUrl } from './tint';
 import { naturalLeft } from './tokenMirror';
+import { softStyle } from './yumusakJeton';
 import { figureRect, type BossFigure } from './figureRect';
 import { badgeFit, fitCss } from './badgeFit';
 import { knownHull, measureHull, tryHull } from './badgeHull';
@@ -262,7 +263,7 @@ export function TokenFigure(props: { href: string; cx: number; cy: number; w: nu
       {wing && wb && <WingImage wing={wing} wb={wb} flip={props.flip} cx={cx} />}
       <g transform={shape}>
         <image href={props.href} {...(fit ?? { x: cx - w / 2, y: cy - w / 2 + (props.figure ? w * props.figure.ust : 0), width: w, height: props.figure ? w * (props.figure.alt - props.figure.ust) : w })} preserveAspectRatio={props.figure ? 'xMidYMax meet' : 'xMidYMid slice'}
-          transform={props.flip ? `translate(${2 * cx} 0) scale(-1 1)` : undefined} style={{ ...(lk?.filter || props.extraFilter ? { filter: [lk?.filter, props.extraFilter].filter(Boolean).join(' ') } : {}), ...(shape ? { imageRendering: 'pixelated' as const } : {}) }} />
+          transform={props.flip ? `translate(${2 * cx} 0) scale(-1 1)` : undefined} style={{ ...(lk?.filter || props.extraFilter ? { filter: [lk?.filter, props.extraFilter].filter(Boolean).join(' ') } : {}), ...(shape ? { imageRendering: 'pixelated' as const } : {}), ...softStyle(props.src ?? props.href) }} />
         {/* KQ6-19: Celestial yıldız tacı, sprite'ın üstünde (yön çevrilince x aynalanır) */}
         {props.crown && <g className="star-crown-g" transform={`translate(${cx - w / 2 + (props.flip ? 256 - props.crown.x : props.crown.x) * (w / 256)} ${cy - w / 2 + props.crown.y * (w / 256)}) scale(${props.crown.olcek * (w / 256)})`}><StarCrownShape /></g>}
       </g>

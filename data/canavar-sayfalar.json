@@ -1,0 +1,40 @@
+{
+  "not": "CANAVAR-GORSEL (yalnız görünüm): SRD canavar jetonlarının çizim sayfaları. Kesim `npm run canavar-kesim` (scripts/canavar-kesim.py): sayfa ızgarayla hücreye bölünür, hücredeki her şey (kopuk buhar, yaprak, damla dahil) figürle kalır → public/monsters/<kimlik>.webp. `kimlik` soldan sağa, yukarıdan aşağıya; null = boş hücre. Bu listedeki kimlikler piksel sanatı değildir: vitrin ve savaş jetonunda image-rendering auto (src/ui/yumusakJeton.ts). Ham sayfalar depoda değil (assets-ham/canavar/).",
+  "sayfalar": [
+    { "dosya": "elemental-4.jpg", "izgara": [2, 2], "kimlik": ["air-elemental", "earth-elemental", "fire-elemental", "water-elemental"] },
+    { "dosya": "elemental-mephit.jpg", "izgara": [2, 2], "kimlik": ["steam-mephit", "dust-mephit", "ice-mephit", "magma-mephit"] },
+    { "dosya": "elemental-ates.jpg", "izgara": [2, 2], "kimlik": ["magmin", "azer-sentinel", "salamander", "efreeti"] },
+    { "dosya": "elemental-diger.jpg", "izgara": [3, 2], "kimlik": ["djinni", "invisible-stalker", "merfolk-skirmisher", "gargoyle", "xorn", null] },
+    { "dosya": "insanlar-1.jpg", "izgara": [3, 3], "kimlik": ["commoner", "tough", "bandit", "bandit-captain", "guard", "knight", "warrior-veteran", "cultist", "mage"] }
+  ],
+  "kesim": {
+    "not": "`boy` × `boy` saydam tuval, figür `pay` px kenar payıyla sığdırılıp ortalanır (eski jetonlarla aynı). `renk`: zemine karışan yarı saydam bölgelerin asıl rengi (parıltı, kum, duman); yalnız zemin ile bu renk arasındaki karışıma uyan piksele uygulanır (`renkTol`: izin verilen renk uzaklığı, yoksa 42). `golge`: hücre oranıyla kutu [sol, üst, sağ, alt] içinde mor kaçağı alınıp verilen renge çekilen parça.",
+    "boy": 256,
+    "pay": 8,
+    "renk": {
+      "air-elemental": ["#ffee78"],
+      "fire-elemental": ["#f47a1c"],
+      "water-elemental": ["#2b7a87", "#9fd8dc"],
+      "dust-mephit": ["#d7b478"],
+      "ice-mephit": ["#a8d4e6"],
+      "magma-mephit": ["#f47a1c"],
+      "magmin": ["#f47a1c"],
+      "azer-sentinel": ["#f47a1c"],
+      "salamander": ["#f47a1c"],
+      "efreeti": ["#f47a1c", "#6a6664"],
+      "djinni": ["#a0e1ff", "#6e737d"],
+      "invisible-stalker": ["#b9bfb4"]
+    },
+    "renkTol": { "air-elemental": 95, "dust-mephit": 75, "ice-mephit": 60, "djinni": 60 },
+    "golge": { "xorn": { "kutu": [0.38, 0.72, 0.6, 0.94], "renk": "#3b332c" } }
+  },
+  "temizle": {
+    "not": "Eski piksel jetonlarda macenta zeminden kalan pembe/mor kenar. Kaynak hep `surum` commit'indeki dosya (betik yeniden çalışınca sonuç aynı). `sil`: bu macenta fazlasının üstündeki açık mor hale silinir; `isima`: hale zemine karışmış parıltıdır, bu renge ve saydamlığa çözülür. Kalan mor ton hepsinde nötre çekilir.",
+    "surum": "e03f83c4",
+    "jetonlar": {
+      "specter": { "sil": 25 },
+      "gorgon": {},
+      "will-o-wisp": { "isima": "#5fe6cd" }
+    }
+  }
+}

@@ -2,6 +2,16 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## CANAVAR-GORSEL: SRD canavar jetonları yeni çizimlerle (2026-12-25; yalnız görünüm, kural ve kayıt sürümü aynı)
+
+- **Kapsam:** 26 jeton (dört elemental, dört mephit, magmin, azer, salamander, efreeti, djinni, invisible stalker, merfolk, gargoyle, xorn ve dokuz insan) yeni sayfalardan kesildi. Liste ve ayarlar `data/canavar-sayfalar.json`, betik `npm run canavar-kesim`; ham sayfalar depoda değil. Yeni sayfa eklemek için veriye satır yazmak yeter.
+- **Kesim:** sayfa ızgarayla hücreye bölünür, hücredeki kopuk parçalar (buhar, yaprak, damla) figürle kalır. Zemin renk karışımından çözülür: ince şimşek, duman ve kum silinmez, asıl rengine döner (`kesim.renk`). Xorn'un arkadaki üçüncü bacağı koyu kaya rengine çekildi (`kesim.golge`).
+- **Boy ve pay:** eski jetonlarla aynı kural: 256 × 256, 8 px pay, figür kutuya sığdırılıp ortalanır.
+- **Çizim:** yeni çizimler piksel sanatı değil; vitrin ve savaş jetonunda `image-rendering: auto` (`src/ui/yumusakJeton.ts`, liste aynı veriden). Eski jetonların çizimi değişmedi.
+- **Eski üç jeton:** specter, gorgon ve will-o-wisp'in pembe/mor kenarı temizlendi (`-- --temizle`; kaynak git'teki ilk sürüm, yeniden çalışınca sonuç aynı).
+- **Uyku görselleri:** `-uyku` dosyalarına dokunulmadı, en sonda yenilenecek.
+- **Druid:** Wild Shape ve Polymorph biçimi jetonu kimlikten (`monsterAvatar`) alır, yeni çizim kendiliğinden gelir. Elemental Kılık (ek paket `bicim` gücü) şu an Druid'in kendi jetonunu gösterir; dört elemental jetonunu kullanan kod yok, bu görevde de eklenmedi.
+
 ## YZ-GIZLI (SIPER-GIZLEN PR-2): yapay zekâ gizleneni arar, siper ve Gizlen kullanır (2026-12-25; kural sürümü 191, kayıt sürümü aynı)
 
 - **Kapsam:** yalnız yapay zekâ kararı. Oyuncu komutları, kurallar, olay biçimi ve canavar verisi aynı; 190 ve altı savaş gizlenme değişikliği olmadan oynar.
