@@ -24,7 +24,7 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Veri biçimi:** sürümlü eylem alanları `data/imza.json` kaydında `metin` (200+ kaydın üstüne yazılır); tek kaynak `scripts/k50-imza-veri.py`.
 - **Bilinen, değiştirilmeyen:** Moral kapalıyken umudu 0'da öfkesi biten Geride Kalan'ı çoğu zaman kimse kaldıramıyor, savaşın sonuna dek yerinde kalıyor. Kart artık bunu söylüyor; kuralı değiştirmek kullanıcı kararı.
 - **Regresyon:** bu alt sınıflar yokken 200 = 199 (Çöl, Kale, Mağara, Orman 5 ft; Orman 3 ft). Denge ölçülmedi.
-- **Doğrulama:** typecheck, ilgili testler, içe aktarma testleri, aktarıcı tür denetimi, build (ana parça 497,26 / 500 kB). check:harita ve check:ses atlandı (ilgisiz).
+- **Doğrulama:** typecheck, ilgili testler (198 ve 199'un testleriyle birlikte), içe aktarma testleri, aktarıcı tür denetimi, build (ana parça 497,71 / 500 kB). check:harita ve check:ses atlandı (ilgisiz).
 
 ## KUCUK-MOTOR 2: on iki alt sınıf işi (2026-12-25; kural sürümü 199, kayıt ve oda protokolü sürümü aynı)
 
