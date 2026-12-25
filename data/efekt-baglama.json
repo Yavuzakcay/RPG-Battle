@@ -68,7 +68,7 @@
       "gece-gozyasi": { "sprite": "gokten-sutun", "renk": "#9b7bff", "olcek": 2.4, "taban": 0.82, "filtre": "sepia(1) saturate(5) hue-rotate(215deg)" },
       "kirik-kanat": { "sprite": "koruma-kutsama", "renk": "#f0dcb4", "olcek": 1.7, "filtre": "saturate(0.35) brightness(1.15)" }
     },
-    "paketHaric": ["keskin", "sarki", "itme", "cift-kesik", "sarmasik", "itis"]
+    "paketHaric": ["keskin", "sarki", "itme", "cift-kesik", "sarmasik", "itis", "keskin-2", "keskin-3", "dehset", "suru", "yakin-isabet", "kilic-isabet"]
   },
   "buyu": {
     "fire-bolt": { "yol": "mermi", "sprite": "mermi-kure", "ton": "#ff8a3a" },

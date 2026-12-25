@@ -359,8 +359,8 @@
             "en": "Magic Swarm"
           },
           "description": {
-            "tr": "Vurunca: +1d6 hasar, hedefi 15 ft itme veya sürünün seni 10 ft kaydırması.",
-            "en": "Vurunca: +1d6 hasar, hedefi 15 ft itme veya sürünün seni 10 ft kaydırması."
+            "tr": "Turda 1 kez silahla vurunca: +1d6 hasar, Large ve küçük hedefi 15 ft itme; o tur sürü seni eylemsiz 10 ft kaydırabilir.",
+            "en": "Once per turn on a weapon hit: +1d6 damage and a 15 ft push for a Large or smaller target; that turn the swarm can also slide you 10 ft with no action."
           },
           "status": "calisir",
           "ilkeller": [
@@ -377,6 +377,40 @@
               "mesafeFt": 15,
               "boyutSiniri": "L",
               "turdaBir": true
+            },
+            {
+              "tur": "bicim",
+              "id": "suru",
+              "ad": "Büyülü Sürü",
+              "tetik": "isabet",
+              "sure": "tur",
+              "saldiriTuru": "silah",
+              "turdaBir": true,
+              "surumMin": 196
+            },
+            {
+              "tur": "isinlan",
+              "ad": "Büyülü Sürü: 10 ft kay",
+              "tetik": "serbest",
+              "mesafeFt": 10,
+              "turdaBir": true,
+              "kosul": [
+                "bicim:suru"
+              ],
+              "surumMin": 196
+            },
+            {
+              "tur": "zarEtkisi",
+              "ad": "Büyülü Sürü: kayma siperi",
+              "tetik": "serbest",
+              "acBonusu": {
+                "11": "2"
+              },
+              "sure": "hedefTurBasi",
+              "kosul": [
+                "bicim:suru"
+              ],
+              "surumMin": 196
             }
           ]
         },
@@ -414,8 +448,8 @@
             "en": "Dense Swarm"
           },
           "description": {
-            "tr": "İtme düşmanı yere serer, kaydırma sana +2 AC yarım siper verir.",
-            "en": "İtme düşmanı yere serer, kaydırma sana +2 AC yarım siper verir."
+            "tr": "Turda 1 kez silahla vurunca Large ve küçük hedefi 10 ft daha itip yere serer; kaydırma sana sonraki turunun başına dek +2 AC yarım siper verir.",
+            "en": "Once per turn on a weapon hit you push a Large or smaller target 10 ft more and knock it prone; the slide gives you half cover (+2 AC) until the start of your next turn."
           },
           "status": "calisir",
           "ilkeller": [
@@ -583,7 +617,7 @@
           },
           "description": {
             "tr": "Vuruşa +1d4 Zihinsel ekler; Charisma zarlarına Wisdom modunu ekler.",
-            "en": "Vuruşa +1d4 Zihinsel ekler; Charisma zarlarına Wisdom modunu ekler."
+            "en": "Your strikes deal an extra 1d4 Psychic damage; you add your Wisdom modifier to Charisma checks."
           },
           "status": "calisir",
           "ilkeller": [
@@ -843,8 +877,8 @@
             "en": "Keepsake Breath"
           },
           "description": {
-            "tr": "30 ft konik alanda 8d6 Elementel Nefes fırlatır.",
-            "en": "30 ft konik alanda 8d6 Elementel Nefes fırlatır."
+            "tr": "Uzun dinlenmede bir kez eylemle 30 ft konik alanda 8d6 Elementel Nefes (Fire) fırlatır; DEX kurtarması yarıya indirir.",
+            "en": "Once per long rest, as an action, you unleash an 8d6 elemental breath (Fire) in a 30 ft cone; Dex save for half."
           },
           "status": "calisir",
           "ilkeller": [
@@ -872,7 +906,34 @@
               "kaynak": {
                 "id": "nefes",
                 "maliyet": 1
+              },
+              "s196": {
+                "kapali": true
               }
+            },
+            {
+              "tur": "alanKurtulma",
+              "tetik": "eylem",
+              "sekil": "koni",
+              "boyFt": 30,
+              "save": {
+                "yetenek": "dex",
+                "dc": [
+                  "wis"
+                ],
+                "yari": true
+              },
+              "hasarlar": [
+                {
+                  "zar": "8d6",
+                  "hasarTuru": "fire"
+                }
+              ],
+              "kaynak": {
+                "id": "nefes",
+                "maliyet": 1
+              },
+              "surumMin": 196
             }
           ]
         },

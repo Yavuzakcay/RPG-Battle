@@ -827,6 +827,18 @@
        "5": [
         "Aid",
         "Zone of Truth"
+       ],
+       "9": [
+        "Beacon of Hope",
+        "Dispel Magic"
+       ],
+       "13": [
+        "Freedom of Movement",
+        "Guardian of Faith"
+       ],
+       "17": [
+        "Commune",
+        "Flame Strike"
        ]
       },
       "note": "Yemin büyüleri her zaman hazır (hazır büyü sayısına girmez); büyülerin kendi durumları büyü listesinde"

@@ -2,6 +2,25 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## ALT-SINIF-VERI-1 PR 2: Monk, Paladin, Ranger, Rogue (2026-12-25; kural sürümü 196, kayıt sürümü aynı)
+
+- **Kapsam:** PR 1'in kuralları (yalnız "Evet" satırları, ölçü Türkçe kart metni, sayı uydurulmaz, motor ve yapay zekâ kodu aynı). Katman `s196`, yeni ilkel `surumMin: 196`; 195 ve altı aynen. Sadakat Töresi büyüleri karakter kaydından, sürümden bağımsız.
+- **Kartta sayısı olan 15 satır:** Büyülü Çelik, Bilenmiş Ağız, Yüce Ejderha, Yakıcı Alev, Işık Zırhı, Sadakat Töresi Büyüleri, Yüce Muhafız, Boyut Muhafızı, Dehşet Vuruşu, Yenilmez Azap, Demir Hükümdar, Sulh Habercisi, Büyülü Sürü, Yadigar Nefesi, Gizli Akıncı.
+- **Sayıları kullanıcının onayladığı 13 satır (kartlara TR ve EN yazıldı):** Kalkan Beden (ek zar = Keşiş Zarı); Doğa Gücü Hamleleri (Su Kamçısı 2 Ki, 3d10, 25 ft çekme, STR yarı ve çekme yok; Hava İtişi 1 Ki, 20 ft); Buz Konisi 60 ft; Usta Silahlar; Dokunuşta Şifa ve Zehir (CON, hedefin sonraki turunun sonuna dek); Tabip Sırrı (kurtarmasız); Ejder Soluğu 20 ft koni; Ejderha Aurası (beş direnç); Hükümdar Çağrısı (WIS, hız 0); Kısas Meleği (eylem, uzun dinlenmede bir, 30 ft, WIS, 1 dakika); Gür Sürü (+2 AC sonraki tur başına dek); Zihin Bıçakları; İllüzyon Avcısı (10 dakika Truesight 30 ft).
+- **Kaos Yolu:** Denge Arayışı ve Kaosa Dizgin `vertigoKontrol` ile tamamlandı, etiketleri "çalışır" oldu. Eski yerine konmuş yeniden atma ve iki sayacı (`denge`, `kontrol`) veriden çıktı: süren kayıtlı savaş kendi kopyasını taşıdığı için etkilenmez.
+- **Kaldırılan geçici etkiler:** Işık Zırhı ve Yenilmez Azap'ın tepkiyle silah saldırısı; daire alanlar (Yakıcı Alev, Yadigar Nefesi, Buz Konisi, Ejder Soluğu); Usta Silahlar'ın sürekli +2 AC'si; Zihin Bıçakları'nın her silaha +1d6'sı; İllüzyon Avcısı'nın sürekli görünmez görmesi.
+- **Veri kararları:**
+  - Aynı özellikte aynı tetikli ilkeller tek düğmede birleşir; bu yüzden Su Kamçısı, Hava İtişi ve 6. seviyenin kurtarmasız Zarar Eli'si kendi düğmeleri olan **üç yeni özellik kaydı** (karakter kartında ayrı satır). Zarar Eli'nin kurtarmalı eski düğmesi 6. seviyeden sonra da durur; Ejderha Aurası'nda da 17. seviyede 10 ft ve 30 ft düğmeleri yan yana.
+  - Usta Silahlar'da "kılıç" = kesici ya da delici yakın silah, "tekme" = ardından gelen ezici (ya da Force) isabet; sıra kılıç → tekme. İlkelin `silahsiz` süzgeci silah isabetini de kabul ettiği için ayrım hasar türünden.
+  - Zihin Zarı yalnız yetenek kontrolünde; yalnız başarıya çevirirse harcanır. Zihin Bıçağı yakında da dezavantajsız.
+  - Kısas Meleği'nde eylem korku içindir; 60 ft uçuş eskisi gibi sürekli (kart süre vermiyor).
+  - Ejder Soluğu'nda element seçimi var olan ilkelle yapılamıyor, ateş kaldı.
+- **Yorumlar (onaylı):** Işık Zırhı ve Yenilmez Azap yalnız 5 ft içinden vurana; Yakıcı Alev bonus eylem; Yüce Muhafız dostları savaş başındaki yerlerine göre seçer; Demir Hükümdar'ın ek saldırısı turda bir, isabetten sonra kendiliğinden; Dehşet Vuruşu'nun +10'u kullanılmazsa sonraki turun sonunda biter; "yabancı yaratık" Aberration, Celestial, Elemental, Fey, Fiend.
+- **Yapılmayan (denetim belgesinde "Küçük motor işi"):** Fıçı Dansı, Korku Aurası, Merhamet Elçisi, Peri Cazibesi, Efsunlu Baskın; Ölülere Hükmet (CR sınırı ve boss muafiyeti yok: hedefin CR'si paladin seviyesinden düşük olmalı, boss'lara işlemez); Kök Hışmı'nın kovması (çok hedefli durum ilkelinde yaratık türü süzgeci yok); Ejder Soluğu'nun 11. seviyede 30 ft'i ve elementi.
+- **Yapay zekâ (kodu aynı, 24 alt sınıf/seviye denendi):** ret, takılma ve dosta zarar yok. İki zayıf seçim: kılıçlı keşiş bonus eylemini ok bonusuna harcayabiliyor; Psişik Kirpi 17 hep Zihin Bıçağı atıp görünmez olmuyor (tur başına hasar yaklaşık 34 → 14).
+- **Regresyon:** dokunulan alt sınıf yokken 196 = 195 (dört senaryo, 5 ft ve 3 ft). Denge ölçülmedi. Belirgin güçlenen: Fetih Töresi (20), Işık Disiplini 17, Muhafız Töresi 20, Element Disiplini, Ejderha Disiplini 17.
+- **Doğrulama:** typecheck, ilgili testler, aktarıcı tür denetimi, build (ana parça 496,58 / 500 kB). check:harita ve check:ses atlandı (ilgisiz).
+
 ## BINEK-GORSEL: çağrılan bineğin kendi görseli (2026-12-25; yalnız görünüm, kural, kayıt ve oda protokolü sürümü aynı)
 
 - **Görsel yalnız çizilen durumda değişir:** `binekliDurum` savaş ekranının çizdiği durumda Find Steed ve Phantom Steed'in jetonunu değiştirir; motor, kayıt ve komut eski yolu (`monsters/draft-horse.webp`) tutar. Eski savaşlar da yeni görseli gösterir.

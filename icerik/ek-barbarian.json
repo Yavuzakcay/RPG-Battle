@@ -519,31 +519,15 @@
             "en": "Search for Balance"
           },
           "description": {
-            "tr": "Hasar alınca d8 vertigo etkisini Tepkiyle yeniden atıp değiştirirsin.",
-            "en": "Hasar alınca d8 vertigo etkisini Tepkiyle yeniden atıp değiştirirsin."
+            "tr": "Öfkedeyken hasar alınca d8 vertigo etkisini Tepkiyle yeniden atıp değiştirirsin.",
+            "en": "When you take damage while raging, you can use your reaction to reroll your d8 Vertigo effect and replace it."
           },
-          "status": "kismi",
+          "status": "calisir",
           "ilkeller": [
             {
-              "tur": "kaynak",
-              "id": "denge",
-              "sayi": "$pb",
-              "yenilenme": "uzun"
-            },
-            {
-              "tur": "zarYenile",
-              "kim": [
-                "kendi"
-              ],
-              "testler": [
-                "kurtulma",
-                "kontrol"
-              ],
-              "mod": "yenidenAt",
-              "kaynak": {
-                "id": "denge",
-                "maliyet": 1
-              }
+              "tur": "vertigoKontrol",
+              "mod": "hasardaYenile",
+              "surumMin": 196
             }
           ]
         },
@@ -555,27 +539,15 @@
             "en": "Bridle the Chaos"
           },
           "description": {
-            "tr": "d8 patlama zarında 2 zar atıp istediğin sonucu seçersin.",
-            "en": "d8 patlama zarında 2 zar atıp istediğin sonucu seçersin."
+            "tr": "Öfkeye girince ve yeniden atınca d8 vertigo zarında 2 zar atıp istediğin sonucu seçersin.",
+            "en": "When you enter Rage or reroll, you roll two d8 for your Vertigo effect and choose the result."
           },
-          "status": "kismi",
+          "status": "calisir",
           "ilkeller": [
             {
-              "tur": "kaynak",
-              "id": "kontrol",
-              "sayi": "$pb",
-              "yenilenme": "uzun"
-            },
-            {
-              "tur": "zarYenile",
-              "kim": [
-                "kendi"
-              ],
+              "tur": "vertigoKontrol",
               "mod": "ikiAtSec",
-              "kaynak": {
-                "id": "kontrol",
-                "maliyet": 1
-              }
+              "surumMin": 196
             }
           ]
         }
