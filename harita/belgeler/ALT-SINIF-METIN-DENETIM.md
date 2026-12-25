@@ -4,17 +4,17 @@ Tarih: 2026-12-25. Yalnız rapor: veri, kod ve test değişmedi.
 
 **Soru:** `icerik/ek-*.json`'daki 108 paket alt sınıfında `calisir` işaretli olup açıklamasındaki bir etkiyi yapmayan özellik hangileri?
 
-**Sonuç:** 108 alt sınıf, 452 özellik okundu; 405 özellik `calisir`. Bunların **194** tanesinde metindeki en az bir etki yok (16 alt sınıf temiz).
+**Sonuç:** 108 alt sınıf, 452 özellik okundu; 405 özellik `calisir`. Bunların **193** tanesinde metindeki en az bir etki yok (17 alt sınıf temiz).
 
 | Var olan ilkelle tamamlanır mı? | Özellik |
 |---|---|
 | Evet: yalnız veri değişikliği | 83 |
-| Kısmen: bir parçası yapılır, kalanı için yeni alan gerekir | 55 |
-| Hayır: yeni ilkel ya da motor işi | 56 |
+| Kısmen: bir parçası yapılır, kalanı için yeni alan gerekir | 56 |
+| Hayır: yeni ilkel ya da motor işi | 54 |
 
 ## Nasıl okunur
 
-- Türkçe açıklama ile özelliğin ilkelleri (`ilkeller`, sürüm katmanları `s155`/`s156` dahil) ve SRD özelliklerinde `effect` karşılaştırıldı; kuşkulu yerlerde yorumlayıcı kodu okundu (`src/battle/paket/`). Üç bulgu motorda denendi ve doğrulandı (`karsiVurus`, Dolu Sadak, Sadakat Töresi Büyüleri); kalanı oyunda tek tek denenmedi. "Evet" ilkel şemasında (`PAKET-ILKELLER.md`) alanın bulunduğunu söyler, dengeyi ölçmez.
+- Türkçe açıklama ile özelliğin ilkelleri (`ilkeller`, sürüm katmanları `s155`/`s156` dahil) ve SRD özelliklerinde `effect` karşılaştırıldı; kuşkulu yerlerde yorumlayıcı kodu okundu (`src/battle/paket/`). Üç bulgu motorda denendi ve doğrulandı (`karsiVurus`, Dolu Sadak, Sadakat Töresi Büyüleri); kalanı oyunda tek tek denenmedi. SRD mekaniğine bağlı satırlar (`effect`) motor koduyla ikinci kez karşılaştırıldı. "Evet" ilkel şemasında (`PAKET-ILKELLER.md`) alanın bulunduğunu söyler, dengeyi ölçmez.
 - `kismi` ve `hikaye` işaretli özellikler listede yok: oyuncu eksikliği kartta zaten görüyor.
 - Yalnız sayısı ya da sıklığı metinden biraz farklı olanlar (ör. d6 havuzu yerine sabit zar) ve metindeki koşulu aramadığı için **fazla** güçlü olanlar ayrı bir bulgu sayılmadı; ikincilerin listesi `PAKET-HATA-TARAMA.md`'de. Aynı satırda eksik bir etki de varsa koşul farkı yanına yazıldı.
 - Büyüme maddeleri (Heybet Yolu, Pehlivan, Monolit Sureti, Titan Süvarisi, Büyüyen Ejderha) BOYUT-GERCEK-2'de (PR A), Elemental Kılık ve Cin'in lambası BOYUT-ALT-SINIF'ta (PR C) ele alınıyor; burada yalnız kalan parçaları sayıldı.
@@ -50,11 +50,10 @@ Tarih: 2026-12-25. Yalnız rapor: veri, kod ve test değişmedi.
 | Heybet Yolu (`heybet-yolu`) | 3 | Ulu'sal Paranoya (`ulu-sal-paranoya`) | +1d6 hasar element türünde değil, silahın türünde | **Hayır.** `boyut` ilkelinde hasar türü alanı yok |
 | Heybet Yolu (`heybet-yolu`) | 10 | Dev Savuruşu (`guclu-puskurtme`) | Engele çarpınca 2d6 hasar ya da yere serme yok (genel çarpma kuralı ayrı anahtar) | **Kısmen.** Yere serme `zorlaHareket.sonrasi`; çarpmaya bağlı 2d6 yok |
 
-### Bard (14)
+### Bard (13)
 
 | Alt sınıf | Sv. | Özellik | Metinde var, oyunda yok | Var olan ilkelle? |
 |---|---|---|---|---|
-| Kadim Bilgi Koleji (`college-of-lore`) | 3 | Kesici Sözler (`cutting-words`) | Başarılı yetenek kontrolünden zar düşme yok (saldırı ve hasarda var) | **Hayır.** SRD tepkisi `cutting`; kontrole tetik motorda yok |
 | Varoluş Koleji (`varolus-koleji`) | 3 | Filiz Ezgisi ve Tezahür (`potansiyel-ezgi-tezahur`) | İlham alan dostun Güç patlaması yok, hep geçici can | **Evet.** `hasar` (`bardicInspiration` kaynağıyla ikinci düğme) |
 | Varoluş Koleji (`varolus-koleji`) | 6 | Melodi Muhafızı (`melodi-muhafizi`) | Kukla itmiyor ve yavaşlatmıyor, yalnız hasar veriyor | **Evet.** Yaratığın saldırısında `ek` alanı |
 | Varoluş Koleji (`varolus-koleji`) | 10 | Müzikal Uyum (`muzikal-uyum`) | Aura kukladan değil Bard'dan yayılıyor, kukla yokken de çalışıyor | **Hayır.** `aura` yalnız sahibine bağlı |
@@ -140,7 +139,7 @@ Tarih: 2026-12-25. Yalnız rapor: veri, kod ve test değişmedi.
 | Keskinlik Disiplini (`keskinlik-disiplini`) | 11 | Bilenmiş Ağız (`keskin-bicak`) | İsabet bonusu ve 1/3 Ki seçenekleri yok; hep 2 Ki, +2 hasar | **Evet.** `zarEtkisi` (`zarIcin: saldiri`), üç ayrı düğme |
 | Azizlik Disiplini (`azizlik-disiplini`) | 3 | Dokunuşta Şifa ve Zehir (`sifa-ve-zarar-eli`) | Zarar Eli zehirlemiyor | **Evet.** `durumUygula` (`Poisoned`) |
 | Azizlik Disiplini (`azizlik-disiplini`) | 6 | Tabip Sırrı (`hekim-ustaligi`) | Zarar Eli'nin kurtarmasız zehri yok | **Evet.** `durumUygula` (`Poisoned`, `save`siz) |
-| Azizlik Disiplini (`azizlik-disiplini`) | 17 | Son Nefes Diriltmesi (`son-nefes-diriltmesi`) | Ölü dirilmiyor, can tam dolmuyor (10d10) | **Hayır.** Diriltme ilkeli yok |
+| Azizlik Disiplini (`azizlik-disiplini`) | 17 | Son Nefes Diriltmesi (`son-nefes-diriltmesi`) | Ölü dirilmiyor, can tam dolmuyor (10d10) | **Kısmen.** `buyuVer` (Revivify, Ki ile) ölüyü 1 canla kaldırır; tam can için yeni alan |
 | Ejderha Disiplini (`ejderha-disiplini`) | 3 | Ejder Soluğu (`ejderha-nefesi`) | Vuruşu elemente çevirme yok; nefes koni değil çevrende daire, bir vuruşun değil bütün eylemin yerine | **Evet.** `alanKurtulma` (`koni`), `saldiriYerine`; tür için `zarEtkisi`/`ekHasar` |
 | Ejderha Disiplini (`ejderha-disiplini`) | 11 | Ejderha Aurası (`ejderha-aurasi`) | Dostlara element direnci yok | **Evet.** `aura` (`direnc`) |
 | Ejderha Disiplini (`ejderha-disiplini`) | 17 | Yüce Ejderha (`yuce-ejderha`) | Nefes 3d10 olmuyor | **Evet.** Ejder Soluğu'nda `zar` seviye tablosu |

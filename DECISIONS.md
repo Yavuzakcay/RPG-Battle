@@ -7,7 +7,7 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Kadın jetonu (kullanıcı):** kadın karakterin savaş jetonu boyca ve ence ×0,9; ayak çizgisi yerinde, kanat, hale ve gölge birlikte küçülür. Büyüme ve Korku Kılığı çarpanı bunun üstüne biner. Sayı `data/token-sizes.json` `kadin`.
 - **Aynı kalanlar:** can çubuğu, rozetler, dokunma alanı, telefondaki en küçük jeton sınırı, bütün kurallar. Canavar, boss, sivil, hayvan biçimi ve karakter ekranları değişmedi; cinsiyetsiz eski kayıt erkek ölçüsünde.
 - **Nereden okunur:** cinsiyet jetonun dosya adından (savaş durumuna alan eklenmedi, yarım kalmış savaşlar da yeni ölçüyle açılır).
-- **Metin denetimi:** 108 paket alt sınıfının 405 "çalışır" özelliğinden 194'ünde metindeki en az bir etki yok; 83'ü yalnız veriyle tamamlanır. Liste `harita/belgeler/ALT-SINIF-METIN-DENETIM.md`. Hiçbir özellik değiştirilmedi, düzeltme kullanıcı kararı bekliyor.
+- **Metin denetimi:** 108 paket alt sınıfının 405 "çalışır" özelliğinden 193'ünde metindeki en az bir etki yok; 83'ü yalnız veriyle tamamlanır. Liste `harita/belgeler/ALT-SINIF-METIN-DENETIM.md`. Hiçbir özellik değiştirilmedi, düzeltme kullanıcı kararı bekliyor.
 
 ## SUZULME-GORUNUM: alçakta süzülen jeton gerçekten havada (2026-12-25; yalnız görünüm, kural ve kayıt sürümü aynı)
 
