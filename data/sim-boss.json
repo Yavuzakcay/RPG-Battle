@@ -100,7 +100,7 @@
     },
     {
       "id": "cimbombom",
-      "ad": "Cimbombom (Sv.3)",
+      "ad": "Galathar (Sv.3)",
       "senaryo": "volkan",
       "seviye": 20,
       "normal": {
@@ -429,7 +429,7 @@
     },
     {
       "id": "mothraq",
-      "ad": "Mothraq (Sv.3)",
+      "ad": "Sporoth (Sv.3)",
       "senaryo": "derin-mantar",
       "seviye": 20,
       "normal": {
@@ -476,7 +476,7 @@
     },
     {
       "id": "stormer",
-      "ad": "Stormer (Sv.3)",
+      "ad": "Voltallion (Sv.3)",
       "senaryo": "k29-dag-kayalik",
       "seviye": 20,
       "normal": {
@@ -523,7 +523,7 @@
     },
     {
       "id": "wolfgang",
-      "ad": "Wolfgang (Sv.3)",
+      "ad": "Frossgarm (Sv.3)",
       "senaryo": "k29-buzul-kayalik",
       "seviye": 20,
       "normal": {

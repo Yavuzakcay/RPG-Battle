@@ -178,7 +178,7 @@ import { kalan100On } from './kalan100Surum';
 import { nefesSec } from './ai/nefesSec';
 import { sarjBekler } from './nefesKip';
 import { sheetFoe } from './create';
-import { aramaAdimi, bulduYaklas, gizlenAdimi, siperYeri, type GizliAraclari } from './ai/gizli189';
+import { aramaAdimi, bulduYaklas, gizlenAdimi, siperYeri, type GizliAraclari } from './ai/gizli191';
 import { yz121On } from './yz121Surum';
 import { kenarMi, yeniOzel } from './yeniImzaCore';
 import { SAVUNMA, sakinCuggul } from './cuggulCore';
@@ -2375,7 +2375,7 @@ const ESYA_ARAC: Parameters<typeof esyaYerKarari>[4] = {
   dusmanlar: (s, a) => byPriority(a, foesOf(s, a), s),
 };
 
-/** Görev YZ-GIZLI: `ai/gizli189.ts`'in yardımcıları. */
+/** Görev YZ-GIZLI: `ai/gizli191.ts`'in yardımcıları. */
 const GIZLI_ARAC: GizliAraclari = {
   dene: (s, a, c) => tryCmd(s, a, c), konumda: (s, a, to) => at(s, a, to), yerler: (s, a) => reachable(s, a), yuru: (s, a, sira) => firstMove(s, a, sira), koru: (s, a, c) => guardMove(s, a, c),
   aralik: (s, a, h, f) => gapFromSpot(s, a, h, f), risk: (s, a, h) => risk(s, a, h), yol: (s, a, hedef) => approachField(s, a, hedef), ort: (d) => avg(d), menzilli: (c, s, a) => rangedCommand(c, s, a),
@@ -3152,13 +3152,13 @@ function decide(state: BattleState, actor: Combatant, end: Command, yalnizBuyu =
   const poorNow = now !== null && canAct && poorOdds(state, actor, now);
   const legacyNow = poorNow && !state.yz?.eski ? bestNow(state, actor) : null;
   const poor = poorNow && !(legacyNow && !poorOdds(state, actor, legacyNow));
-  // Görev YZ-GIZLI (189+): menzilli düşman isabet şansı eşit yerlerden siperli olanına geçip saldırır.
+  // Görev YZ-GIZLI (191+): menzilli düşman isabet şansı eşit yerlerden siperli olanına geçip saldırır.
   if (now && !poor) return (canAct ? siperYeri(state, actor, now, () => foesOf(state, actor), GIZLI_ARAC) : null) ?? withBrutal(state, actor, withCunning(state, actor, now));
   const foes = foesOf(state, actor);
-  // Görev YZ-GIZLI (189+): eylemi biten, bonus eylemle gizlenebilen yaratık sipere çekilip gizlenir; arama turu kalan hareketle sürer.
+  // Görev YZ-GIZLI (191+): eylemi biten, bonus eylemle gizlenebilen yaratık sipere çekilip gizlenir; arama turu kalan hareketle sürer.
   if (!canAct) return now ?? gizlenAdimi(state, actor, foes, GIZLI_ARAC) ?? bulduYaklas(state, actor, foes, GIZLI_ARAC) ?? (actor.economy.dashes > 0 ? aramaAdimi(state, actor, foes, GIZLI_ARAC) : null) ?? end;
 
-  // Görev YZ-GIZLI (189+): görünen düşman yok, gizlenen var: son görüldüğü yerde arar.
+  // Görev YZ-GIZLI (191+): görünen düşman yok, gizlenen var: son görüldüğü yerde arar.
   if (foes.length === 0) return now ?? (yalnizBuyu ? null : aramaAdimi(state, actor, foes, GIZLI_ARAC)) ?? end;
   // Bundan sonra büyü yalnız uçuş büyüsünden ya da kilit açmadan gelebilir.
   if (yalnizBuyu && !now && !kilitli(state, actor) && !castable(actor).some((s) => s.mechanics.kind === 'effect' && (s.mechanics.effect?.fly ?? 0) > 0)) return end;
@@ -3229,7 +3229,7 @@ function decide(state: BattleState, actor: Combatant, end: Command, yalnizBuyu =
   // YZ-DONUK-HAVA (173+): art arda sonuçsuz turlar geçiren yaratık en ucuz sağ kalınan yoldan ilerler.
   const kilit = kilitAdimi(state, actor, foes, canAct);
   if (kilit) return kilit;
-  // Görev YZ-GIZLI (189+): bu tur kimseye vuramıyor: ağır yaralı goblin türü gizlenir; gizlenenin son görüldüğü yer görünen
+  // Görev YZ-GIZLI (191+): bu tur kimseye vuramıyor: ağır yaralı goblin türü gizlenir; gizlenenin son görüldüğü yer görünen
   // düşmanlardan yakınsa önce orası aranır.
   const gizli = gizlenAdimi(state, actor, foes, GIZLI_ARAC, true) ?? aramaAdimi(state, actor, foes, GIZLI_ARAC);
   if (gizli) return gizli;

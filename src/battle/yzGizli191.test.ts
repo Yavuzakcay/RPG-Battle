@@ -1,6 +1,6 @@
 /**
- * Görev YZ-GIZLI (kural sürümü 189): yapay zekâ gizleneni son görüldüğü yerde arar (gerçek yerini okumaz), bonus eylemle gizlenebilen
- * yaratık vurup sipere çekilir, menzilli düşman eşit isabetli yerlerden siperlisini seçer. 188 ve altı aynen.
+ * Görev YZ-GIZLI (kural sürümü 191): yapay zekâ gizleneni son görüldüğü yerde arar (gerçek yerini okumaz), bonus eylemle gizlenebilen
+ * yaratık vurup sipere çekilir, menzilli düşman eşit isabetli yerlerden siperlisini seçer. 190 ve altı aynen.
  */
 import { describe, expect, it } from 'vitest';
 import { execute, startBattle } from './index';
@@ -67,7 +67,7 @@ const tip = (l: Command[]) => l.map((x) => x.type);
 const taraf = (s: BattleState, id: string, side: 'party' | 'enemies'): BattleState => ({ ...s, combatants: { ...s.combatants, [id]: { ...c(s, id), side } } });
 
 describe('arama: vur-saklan Rogue karşısında tur boş geçmez', () => {
-  it('üç tur üst üste: düşman her turunda yürür ve arar; 188 boş geçer', () => {
+  it('üç tur üst üste: düşman her turunda yürür ve arar; 190 boş geçer', () => {
     let s = sahne(DUVAR, [rogue(), dev()], { A: o(5, 1), B: o(13, 3) });
     const eski = vurSaklan({ ...s, kuralSurumu: V - 1 }, [o(5, 3)]);
     expect(tur(eski).adimlar).toEqual([]);
@@ -107,7 +107,7 @@ describe('arama: vur-saklan Rogue karşısında tur boş geçmez', () => {
   it('vurabileceği görünür düşman varsa aramaz, ona saldırır', () => {
     const s0 = sahne(DUVAR, [rogue(), dev(), mk('C', { ownerId: 'p1', weaponOptions: [sword] })], { A: o(5, 1), B: o(11, 2), C: o(12, 2) });
     const t = tur(vurSaklan(s0, [o(5, 3)]));
-    // 188 ile aynı hamle: yanındaki C'yi iter ya da ona vurur.
+    // 190 ile aynı hamle: yanındaki C'yi iter ya da ona vurur.
     expect(['shove', 'monster_attack']).toContain(t.adimlar[0]?.type);
     expect(tip(t.adimlar)).not.toContain('search');
   });
@@ -181,7 +181,7 @@ const okcu = (p: Partial<Combatant> = {}) => rogue({ bonusActions: [], ...p });
 describe('goblin türü: vur, çekil, gizlen', () => {
   // Arkasından atılamayan duvar: atış açıktan, saklanma duvarın ardında.
   const tiles = bos([[10, 2, 's'], [10, 3, 's'], [10, 4, 's']]);
-  it('atıştan sonra siperli yere geçip bonus eylemle gizlenir; sonraki tur avantajla vurur; 188 yerinde kalır', () => {
+  it('atıştan sonra siperli yere geçip bonus eylemle gizlenir; sonraki tur avantajla vurur; 190 yerinde kalır', () => {
     const s = sahne(tiles, [goblin(), okcu()], { G: o(12, 1), A: o(2, 1) });
     const t = tur(s, 15);
     expect(tip(t.adimlar)).toEqual(['monster_attack', 'move', 'hide']);
@@ -217,7 +217,7 @@ describe('menzilli düşman: eşit isabette siperli yer', () => {
   const scout = (p: Partial<Combatant> = {}): Combatant => ({ ...combatantFromMonster(getMonster('scout'), { id: 'G' }), side: 'enemies', ...p });
   // Kum tepesi (`d`): üstünde durana yarım siper, attığı oku kesmez.
   const tepe = bos([[11, 2, 'd']]);
-  it('atmadan önce siperli altıgene geçer, sonra atar; 188 yerinde atar', () => {
+  it('atmadan önce siperli altıgene geçer, sonra atar; 190 yerinde atar', () => {
     const s = sahne(tepe, [scout(), okcu()], { G: o(12, 4), A: o(2, 3) });
     const t = tur(s);
     expect(t.adimlar[0]).toMatchObject({ type: 'move', to: o(11, 2) });
@@ -232,5 +232,47 @@ describe('menzilli düşman: eşit isabette siperli yer', () => {
   it('boss profilli düşman yerini değiştirmez', () => {
     const s = sahne(tepe, [scout({ bossProfil: {} as NonNullable<Combatant['bossProfil']> }), okcu()], { G: o(12, 4), A: o(2, 3) });
     expect(tip(tur(s).adimlar)).not.toContain('move');
+  });
+});
+
+describe('düşman zorluğu Kolay: düşman gizlenmez, arar ve siper kullanır (kullanıcı kararı)', () => {
+  const tiles = bos([[10, 2, 's'], [10, 3, 's'], [10, 4, 's']]);
+  const zor = (s: BattleState, z: { party?: 'kolay' | 'normal' | 'usta'; enemies?: 'kolay' | 'normal' | 'usta' }): BattleState => ({ ...s, yz: { zorluk: z } });
+  const vurdu = () => sahne(tiles, [goblin(), okcu()], { G: o(12, 1), A: o(2, 1) });
+  it('vurduktan sonra çekilip gizlenmez; Normal ve Usta gizlenir', () => {
+    expect(tip(tur(zor(vurdu(), { enemies: 'kolay' }), 15).adimlar)).toEqual(['monster_attack']);
+    for (const enemies of ['normal', 'usta'] as const) expect(tip(tur(zor(vurdu(), { enemies }), 15).adimlar)).toContain('hide');
+  });
+  it('yaralıyken de gizlenmez (bonus eylemi dururken de, gitmişken de)', () => {
+    const ada = bos([[7, 0, 's'], [7, 1, 's'], [7, 2, 's'], [7, 3, 's'], [7, 4, 's'], [7, 5, 's'], [7, 6, 's']]);
+    for (const bonus of [false, true]) {
+      const s = sahne(ada, [goblin(), okcu()], { G: o(12, 3), A: o(2, 3) });
+      const g = { ...s, combatants: { ...s.combatants, G: { ...c(s, 'G'), hp: 2, economy: { ...c(s, 'G').economy, bonus } } } };
+      expect(chooseEnemyCommand(zor(g, { enemies: 'normal' })).type).toBe('hide');
+      expect(tip(tur(zor(g, { enemies: 'kolay' })).adimlar)).not.toContain('hide');
+    }
+  });
+  it('gizleneni aramayı ve siperli yere geçmeyi sürdürür', () => {
+    const arama = vurSaklan(zor(sahne(DUVAR, [rogue(), dev()], { A: o(5, 1), B: o(13, 3) }), { enemies: 'kolay' }), [o(5, 3)]);
+    expect(tip(tur(arama).adimlar)).toContain('search');
+    const scout: Combatant = { ...combatantFromMonster(getMonster('scout'), { id: 'G' }), side: 'enemies' };
+    const siper = zor(sahne(bos([[11, 2, 'd']]), [scout, okcu()], { G: o(12, 4), A: o(2, 3) }), { enemies: 'kolay' });
+    expect(tur(siper).adimlar[0]).toMatchObject({ type: 'move', to: o(11, 2) });
+  });
+  it('partinin yapay zekâsı değişmez: düşman Kolay iken de, parti Kolay iken de Rogue vurup gizlenir', () => {
+    const s = sahne(tiles, [rogue(), dev({ speed: 0 })], { A: o(12, 1), B: o(2, 1) });
+    for (const z of [{}, { enemies: 'kolay' }, { party: 'kolay', enemies: 'kolay' }] as const) expect([z, tip(tur(zor(s, z), 15).adimlar).includes('hide')]).toEqual([z, true]);
+  });
+});
+
+describe('190 ve altı savaşlar gizlenme değişikliği olmadan oynar', () => {
+  it.each([188, 189, 190])('kural sürümü %i: arama, vur-saklan ve siperli yer yok', (surum) => {
+    const arama = vurSaklan(sahne(DUVAR, [rogue(), dev()], { A: o(5, 1), B: o(13, 3) }, surum), [o(5, 3)]);
+    expect(tur(arama).adimlar).toEqual([]);
+    expect('gizliIz' in c(arama, 'A') || 'turYolu' in c(arama, 'A')).toBe(false);
+    const g = sahne(bos([[10, 2, 's'], [10, 3, 's'], [10, 4, 's']]), [goblin(), okcu()], { G: o(12, 1), A: o(2, 1) }, surum);
+    expect(tip(tur(g, 15).adimlar)).toEqual(['monster_attack']);
+    const scout: Combatant = { ...combatantFromMonster(getMonster('scout'), { id: 'G' }), side: 'enemies' };
+    expect(tur(sahne(bos([[11, 2, 'd']]), [scout, okcu()], { G: o(12, 4), A: o(2, 3) }, surum)).adimlar[0]?.type).not.toBe('move');
   });
 });

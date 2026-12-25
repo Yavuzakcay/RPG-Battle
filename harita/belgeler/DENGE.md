@@ -67,6 +67,7 @@ Kıyas, Karışık'ın kendi oranı: iki seviyede de **%44** (50 koşu, tohum 1�
 - **Tur sınırı (40 tur) kayıp sayılır, oyuncunun takılması değildir:** bu savaşlarda yapay zekânın yönettiği parti, uzakta bekleyen ya da gizlenmiş son düşmana yürümüyor (çoğu Heykel Gölü, Adalar ve Troll'lü savaşlar; Karışık'ta da var). Biyom haritalarının hepsinde yol açık ya da oyuncunun açabildiği kapıyla kesik.
 - **Lav Gölü'nde yapay zekâ kararı** ortalama yaklaşık 4 kat hızlandı (ada taraması harita başına bellekte); kararlar aynı.
 - Komut: `npm run sim:akin -- 30 --seviye 5,13 --zorluk normal --biyom hepsi --ayrinti`.
+- **PR-2 (2026-12-25) ölçülmedi ⚠:** Dağ'a Dağ Etekleri Arenası, Volkan'a Hazine Odası, Yerleşimler'e Hisar ve Hendekli Kale sonradan eklendi; bu üç biyomun yukarıdaki oranları ve çarpanları eski harita listesiyledir. Malek Koşusu da ölçülmedi (MALEK-OLCUM).
 
 ## Not: HEDEF-SOR (2026-12-24, kural sürümü 187) — denge ölçülmedi, Malek formlarının gücü değişebilir
 

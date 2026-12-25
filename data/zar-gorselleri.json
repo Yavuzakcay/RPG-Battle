@@ -1867,8 +1867,8 @@
       "id": "boss-cimbombom",
       "kategori": "boss",
       "name": {
-        "tr": "Cimbombom",
-        "en": "Cimbombom"
+        "tr": "Galathar",
+        "en": "Galathar"
       },
       "base": "klasik",
       "seti": "zarlar/boss-cimbombom",

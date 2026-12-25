@@ -42,6 +42,12 @@ export interface JourneyStop {
   harita?: { mapId: string; variantId: string };
   /** Görev AKIN: durağın boss'u (canavar kimliği; `enemies`te de var). */
   boss?: string;
+  /** AKIN-BIYOM PR-2 (Malek Koşusu): teklif sahnesi (`event` durağı): `answer_offer` ile yanıtlanmadan bitmiş sayılmaz. */
+  teklif?: true;
+  /** Varınca bütün parti uzun dinlenir; ölenler dirilir, herkes tam canla kalkar. Yenilince dönülecek parti budur. */
+  dinlenme?: true;
+  /** Bu savaşı kaybeden parti koşuyu bitirmez: `dinlenme` durağının sonuna (kimlik) döner ve yeniden dener. */
+  yenilince?: string;
 }
 
 /**
@@ -58,8 +64,9 @@ export interface JourneyRoute {
    * Görev AKIN: koşu kipi. Dinlenme hakları bütün güzergâh için (uzun dinlenme kısaları yenilemez), dinlenme yeri aranmaz;
    * zaferden sonra ödül seçilir; ölü yalnız ödülle ya da büyüyle döner (Kolay'ın 1 HP ile kaldırması yok).
    * `biyom` (AKIN-BIYOM): koşunun biyomu (`data/akin.json` `biyomlar`); Karışık koşuda ve eski kayıtta yok.
+   * `ozel` (PR-2): sırası belli koşu (Malek Koşusu); `odulsuz`: savaş arasında ödül yok.
    */
-  kosu?: { kisa: number; uzun: number; biyom?: string };
+  kosu?: { kisa: number; uzun: number; biyom?: string; ozel?: 'malek'; odulsuz?: true };
 }
 
 export interface JourneyMember { id: string; name: string; sheet: CharacterSheet; status: CharacterStatus }
@@ -95,7 +102,9 @@ export interface JourneyState {
   /** Kuyruk 21 D3: dallanan güzergâhta gidilen duraklar (sırayla; ilk durak dahil). */
   path?: string[];
   /** Görev AKIN (yalnız `route.kosu`): ödülden gelen ek kısa dinlenme, kullanılan uzun dinlenme, seçilmeyi bekleyen ödüller. */
-  kosu?: { kisaEk: number; uzun: number; oduller?: JourneyPrize[] };
+  kosu?: { kisaEk: number; uzun: number; oduller?: JourneyPrize[];
+    /** Malek Koşusu: son savaşın kaçıncı denemesi (yoksa ilk), `dinlenme` durağının sonundaki parti, kabul edilen teklif. */
+    deneme?: number; kamp?: JourneyMember[]; teklif?: 'kabul' };
 }
 
 export type JourneyCommand =
@@ -112,6 +121,10 @@ export type JourneyCommand =
   | { type: 'pick_prize'; index: number; memberId?: string }
   /** Görev AKIN: savaş arasında diriltme büyüsü (hazırlanmış ve hakkı olan üye; malzeme aranmaz). */
   | { type: 'revive_spell'; casterId: string; memberId: string; spell: string }
+  /** Malek Koşusu: teklifi yanıtla. Kabul koşuyu bitirir (kazanılmış sayılmaz), ret sonraki savaşa geçirir. */
+  | { type: 'answer_offer'; kabul: boolean }
+  /** Malek Koşusu: son savaşa yenildikten sonra yeniden denemeyip koşuyu bitir. */
+  | { type: 'finish_run' }
   /** Kuyruk 18 V3: ödül durağında ganimeti al (son duraksa yolculuk biter). */
   | { type: 'claim_reward' };
 
@@ -120,7 +133,10 @@ export type JourneyEvent =
   | { type: 'battle_recorded'; stopId: string; outcome: 'won' | 'lost'; statuses: Record<string, CharacterStatus>; xp: number; gold: number; potions: number; flags?: string[]; harcanan?: Record<string, string[]>; oduller?: JourneyPrize[] }
   | { type: 'leveled'; level: number }
   | { type: 'short_rested'; statuses: Record<string, CharacterStatus>; rolls: Record<string, number[]>; hour: number; free?: string }
-  | { type: 'long_rested'; statuses: Record<string, CharacterStatus>; hour: number; /** KARAR104-KALAN: 0 HP'den kalkış (1d4 saat, `hour`a dahil). */ wakeHours?: number }
+  | { type: 'long_rested'; statuses: Record<string, CharacterStatus>; hour: number; /** KARAR104-KALAN: 0 HP'den kalkış (1d4 saat, `hour`a dahil). */ wakeHours?: number; /** `dinlenme` durağı: dirilenler (kimse ölmediyse boş). */ dirilen?: string[] }
+  | { type: 'offer_answered'; kabul: boolean }
+  /** Yenilen parti `dinlenme` durağının sonuna döndü. */
+  | { type: 'run_returned'; stop: number }
   | { type: 'advanced'; stop: number; hour: number; revived: string[] }
   | { type: 'potion_drunk'; memberId: string; rolls: number[]; hp: number; item?: string; ownerId?: string }
   | { type: 'prize_picked'; prize: JourneyPrize; memberId?: string }

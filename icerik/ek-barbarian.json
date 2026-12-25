@@ -896,8 +896,8 @@
             "en": "Colossal Paranoia"
           },
           "description": {
-            "tr": "Large boyuta geçersin (jeton tek hex kalır, görseli büyür); erişim +5 ft artar, silahlara +1d6 element eklenir.",
-            "en": "Large boyuta geçersin (jeton tek hex kalır, görseli büyür); erişim +5 ft artar, silahlara +1d6 element eklenir."
+            "tr": "Bir kademe büyürsün; erişim +5 ft artar, silahlara +1d6 element eklenir.",
+            "en": "You grow one size category; your reach increases by 5 ft and your weapons deal an extra 1d6 elemental damage."
           },
           "status": "calisir",
           "ilkeller": [
@@ -966,8 +966,8 @@
             "en": "Colossal Might"
           },
           "description": {
-            "tr": "Huge boyuta geçersin; fazladan hasar +2d6'ya çıkar ve erişim menzilin +10 ft olur.",
-            "en": "Huge boyuta geçersin; fazladan hasar +2d6'ya çıkar ve erişim menzilin +10 ft olur."
+            "tr": "İki kademe büyürsün; fazladan hasar +2d6'ya çıkar ve erişim menzilin +10 ft olur.",
+            "en": "You grow two size categories; the extra damage rises to 2d6 and your reach increases by 10 ft."
           },
           "status": "calisir",
           "ilkeller": [

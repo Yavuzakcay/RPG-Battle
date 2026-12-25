@@ -89,7 +89,7 @@ describe('katalog güçleri kâğıt bossta', () => {
   it('çökmesiz savaş, katalog gücü kullanılır; replay ve kayıt/yükleme aynı (3 tohum)', () => {
     const added = new Set(G[KID]!.efsanevi!.filter((a) => a.add).map((a) => a.id));
     let added_ = 0, reborn = 0;
-    // Tohumlar katalog eylemine sıra gelenlerden (189: partinin Rogue'u gizlenince savaşların akışı değişti; 1, 2, 3'te hiç gelmiyor).
+    // Tohumlar katalog eylemine sıra gelenlerden (191: partinin Rogue'u gizlenince savaşların akışı değişti; 1, 2, 3'te hiç gelmiyor).
     for (const seed of [1, 7, 10]) {
       const session = createMapBattle(planParticipants(plan({ sheetEnemies: [{ id: 'b', sheet: boss }] })), { mapId: 'col', variantId: 'gunduz' }, seededRng(400 + seed));
       const id = Object.values(session.state.combatants).find(sheetFoe)!.id;

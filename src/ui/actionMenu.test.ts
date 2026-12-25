@@ -115,4 +115,9 @@ describe('menüde çıkan her özelliğin Türkçe adı var (ham İngilizce kura
     expect(L.featureName['ev:celestial/healing-touch']).toBe('Şifa Eli');
     for (const [s, w] of [[L.resurgeShape, 'Wild Resurgence'], [L.fontToPoints(1), 'Font of Magic'], [L.shapeOn('Bear', '1'), 'Wild Shape'], [L.superiorDefense, 'Superior Defense'], [L.eldritchSmite, 'Eldritch Smite']] as const) expect(s).toContain(w);
   });
+  it('BOYUT-GERCEK: `goster` işaretli öğe yapılamasa da nedeniyle görünür, grubunu açık tutar; öbürleri gizli', () => {
+    const it = (key: string, p: Partial<MenuItem> = {}): MenuItem => ({ key, label: key, act: () => {}, ...p });
+    const s = splitMenu([it('srd19:large-form', { reason: 'yer yok', goster: true }), it('rage', { reason: 'hak yok' })]);
+    expect([visible(s.special.combat).map((x) => x.key), activeSpecialGroups(s)]).toEqual([['srd19:large-form'], ['combat']]);
+  });
 });

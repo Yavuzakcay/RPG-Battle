@@ -181,7 +181,7 @@ function gorusSiperi(state: BattleState, w: Combatant, me: Combatant, { lit, hat
 }
 
 /**
- * YZ-GIZLI (189+): bu turun yolunda (`turYolu`) ve durduğu yerde bir düşmanın onu en son görebildiği altıgen; hiçbiri görmediyse
+ * YZ-GIZLI (191+): bu turun yolunda (`turYolu`) ve durduğu yerde bir düşmanın onu en son görebildiği altıgen; hiçbiri görmediyse
  * tura başladığı yer (gizlenmemiş yaratığın yeri bilinir).
  */
 registerGorulenYer((state, me) => {

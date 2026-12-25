@@ -1,11 +1,12 @@
 /**
- * Görev YZ-GIZLI (kural sürümü 189+; yalnız karar, saf). Dört parça; komutu `ai.ts` sırasına göre sorar:
+ * Görev YZ-GIZLI (kural sürümü 191+; yalnız karar, saf). Dört parça; komutu `ai.ts` sırasına göre sorar:
  * - `aramaAdimi` (iki taraf, boss ve kâğıt dahil): vurulabilecek görünür düşman yokken gizleneni son görüldüğü yerde arar: orayı
  *   görebileceği (yakın dövüşçü: yanına) yere yürür, Ara eylemini yapar; yetişemiyorsa koşar. Bilinen yer yoksa gizlenmeye elverişli,
  *   henüz bakılmamış en yakın yere bakar. INT'i `zekaPuani` ve altında olan yalnız yürür. Gerçek konum okunmaz: bilinen yalnız
  *   `Combatant.gizliIz` (`gizliIz.ts`) ve yerini açık eden etkiler (`knowsWhere`).
  * - `gizlenAdimi` (iki taraf): bonus eylemle gizlenebilen, bu tur saldırmış yaratık kalan hareketiyle sipere çekilip gizlenir; tercihen
  *   oradan yeniden atış yapabileceği yere. Fırsat saldırısı doğuracaksa çekilmez.
+ *   Düşman zorluğu Kolay ise düşman tarafı gizlenmez (kullanıcı kararı); arama ve siperli yer kalır.
  * - `siperYeri` (yalnız düşman tarafı): menzilli saldırıdan önce isabet olasılığı düşmeyen, siperi daha çok olan yere geçer.
  * Son ikisi boss ve kâğıt düşmanda yok (`bossMu`).
  */
@@ -26,9 +27,10 @@ import { hiddenFromTruesight, knowsWhere } from '../sight';
 import { gizlenBaglami, hideCheck, hideSpot } from '../stealth';
 import type { BattleEvent, BattleState, Combatant, Command } from '../types';
 import { yzGizliOn } from '../yzGizliSurum';
+import { difficultyOf } from './evaluate';
 import { attackClassP } from './preview';
 
-const G = data.yz189;
+const G = data.yz191;
 type Yer = { to: Offset; cost: number; kind: 'move' | 'jump'; toFt?: number };
 /** `ai.ts`'in ortak yardımcıları (döngüsel içe aktarma yok). */
 export interface GizliAraclari {
@@ -142,7 +144,8 @@ const firsatli = (r: { events?: BattleEvent[] }): boolean => !!r.events?.some((e
  * `yaraliCan` oranının altındaysa; bonus eylemi gitmişse yalnız o zaman eylemiyle gizlenir.
  */
 export function gizlenAdimi(s: BattleState, actor: Combatant, foes: Combatant[], x: GizliAraclari, yarali = false): Command | null {
-  if (!yzGizliOn(s) || !s.map || !actor.pos || actor.hidden || actor.civilian || !foes.length || !bonusOptionsOf(actor).includes('hide') || bossMu(s, actor)) return null;
+  if (!yzGizliOn(s) || !s.map || !actor.pos || actor.hidden || actor.civilian || !foes.length || !bonusOptionsOf(actor).includes('hide') || bossMu(s, actor)
+    || (actor.side === 'enemies' && difficultyOf(s, 'enemies') === 'kolay')) return null;
   if (yarali ? actor.economy.action || actor.hp > actor.maxHp * G.yaraliCan : !actor.economy.action || !actor.economy.lastTargetId) return null;
   const bonus = !actor.economy.bonus;
   if (!bonus && !yarali) return null;

@@ -42,6 +42,8 @@ import { p11On } from './p11';
 import { castOrigins } from './p11cast';
 import { spellOf } from '../features';
 import { JETON_ARKETIP, JETON_YEDEK, kaynakRefOf } from '../../content/ilkelSema';
+import { boyutluEtki, darNotu, uzunKilik } from '../boyut';
+import { boyut2On } from '../boyutSurum';
 import { glideSubEvent, u1aOn, ucusAt, ucusBody, ucusRounds } from '../flightPrim';
 import { resolveSave } from '../../rules/attack';
 import { askReaction } from '../../rules/reactionChoice';
@@ -448,7 +450,20 @@ function runPrim(state: BattleState, c: Ctx): BattleEvent[] | string {
       if (parent.pkGlide && state.order[state.turnIndex] === a.id) evs.push(glideSubEvent(a.id, parent, state.round));
       return evs;
     }
-    case 'boyut': case 'aura': case 'engeldenGec': case 'koruma': case 'algi': case 'saldirmadanSave': {
+    case 'boyut': {
+      const body = passiveBody(p, a, state) as Partial<ActiveEffect>;
+      if (!boyut2On(state)) return [effect(a, body)];
+      // Görev BOYUT-GERCEK-2 (190+): gerçek boyut (`boyut.ts`); aynı alt sınıfın (eşyanın) kademeleri tek grup. `hedef: cagri`: çağırdığı yaratık.
+      const hedefler = val<string>(p, 'hedef') === 'cagri' ? paketCagrilari(state, a, p) : [a];
+      if (!hedefler.length) return cagriYok(a, p);
+      for (const t of hedefler) {
+        const ev = effect(t, { ...body, k109: { sizeGrup: `pk:${key.split('/')[0] as string}` } }) as Extract<BattleEvent, { type: 'effect_added' }>;
+        const r = boyutluEtki(applyEvents(state, out), t, ev.effect);
+        out.push({ ...ev, effect: r.effect }, ...darNotu(name, t.name, r));
+      }
+      return out;
+    }
+    case 'aura': case 'engeldenGec': case 'koruma': case 'algi': case 'saldirmadanSave': {
       const body = p.tur === 'aura' ? { auras: [auraSpec(p, a, c.i, state)] } : passiveBody(p, a);
       return body ? [effect(a, body as Partial<ActiveEffect>)] : [];
     }
@@ -462,6 +477,8 @@ function runPrim(state: BattleState, c: Ctx): BattleEvent[] | string {
       if (p.saldiriAvantaji) body.attackAdv = true;
       // YAKINDA-SIFIR (136 verisi): biçimin erişim eki.
       if (typeof p.erisimFt === 'number') body.reachPlus = p.erisimFt;
+      // Görev BOYUT-GERCEK-2 (190+): uzayan kılık (dikey boy ve jeton; boyut sınıfı, erişim ve hasar aynı).
+      if (typeof p.boyCarpani === 'number' && boyut2On(state)) body.uzun = uzunKilik(a, p.boyCarpani, p.enCarpani as number | undefined);
       // Tur 5 (136 verisi): ilk uygun saldırıdan sonra biter (özel ok, tek vuruşluk kaplama; `p136.ts`).
       if (typeof p.saldiridaBiter === 'string' && yakindaOn(state)) body.endsOnAttack136 = p.saldiridaBiter;
       if (yakindaOn(state)) {
@@ -756,8 +773,12 @@ function runPrim(state: BattleState, c: Ctx): BattleEvent[] | string {
 
 // ------------------------------------------------------------------ çağırma
 
+/** Görev BOYUT-GERCEK-2 (190+): yaratığın asıl boyutu sahibinin sınıf seviyesiyle büyür (`boyutSeviye: { "7": "M" }`; ulaşılan en yüksek eşik). */
+const yaratikBoyu = (def: Record<string, unknown>, level: number): Monster['size'] | undefined => (typeof def.boyutSeviye === 'string' ? def.boyutSeviye as Monster['size']
+  : Object.entries((def.boyutSeviye as Record<string, Monster['size']> | undefined) ?? {}).filter(([l]) => level >= Number(l)).sort((x, y) => Number(y[0]) - Number(x[0]))[0]?.[1]);
+
 /** Paket yaratığı → canavar şablonu (sahibinin seviyesi ve yeterliliğiyle). */
-function creatureMonster(def: Record<string, unknown>, owner: Combatant, monsterId: string): Monster {
+function creatureMonster(def: Record<string, unknown>, owner: Combatant, monsterId: string, boyut?: Monster['size']): Monster {
   // P7: SRD canavarından stat bloğu (eşyadan çağırma: Staff of the Python, Figurine…).
   if (typeof def.canavar === 'string') {
     const m = getMonster(def.canavar);
@@ -785,7 +806,7 @@ function creatureMonster(def: Record<string, unknown>, owner: Combatant, monster
   const art = JETON_ARKETIP[g] ?? (JETON_ARKETIP[g] === undefined && g !== JETON_YEDEK ? g : JETON_ARKETIP[JETON_YEDEK]);
   const ozel = (def.ozellikler as string[] | undefined) ?? [];
   return {
-    id: monsterId, name: (def.ad as { tr: string }).tr, size: (def.boyut as Monster['size']) ?? 'M', ac: n(def.ac), hp: Math.max(1, n(def.hp)), speed: hiz.yurume ?? 30,
+    id: monsterId, name: (def.ad as { tr: string }).tr, size: boyut ?? (def.boyut as Monster['size']) ?? 'M', ac: n(def.ac), hp: Math.max(1, n(def.hp)), speed: hiz.yurume ?? 30,
     ...(hiz.ucma ? { fly: hiz.ucma } : {}), avatar: `monsters/${art}.webp`, abilities: def.yetenekler as Record<Ability, number>, cr: '0', attacks, traits: '',
     multiattack: multi > 1, ...(ozel.includes('surudeTaktik') ? { packTactics: true } : {}),
     ...(def.direncler ? { resistances: def.direncler as string[] } : {}), ...(def.bagisikliklar ? { immunities: def.bagisikliklar as string[] } : {}),
@@ -838,7 +859,7 @@ function summonEvents(state: BattleState, c: Ctx): BattleEvent[] | string {
   if (olenden && !corpses.length) return 'Menzilde diriltilecek ölü yok.';
   const count = Math.max(1, Math.min(8, flatNum(val(p, 'sayi'), a), olenden ? corpses.length : 8));
   const monsterId = paketMonsterId(a.paket?.altSinif ?? 'x', ref);
-  const monster = creatureMonster(def, a, monsterId);
+  const monster = creatureMonster(def, a, monsterId, boyut2On(state) ? yaratikBoyu(def, typeof p.seviye155 === 'number' ? p.seviye155 : paketLevel(a)) : undefined);
   registerRiders(def, monsterId);
   const own = val<string>(p, 'inisiyatif') === 'ayri';
   const sure = val<number | 'kalici'>(p, 'sure');
@@ -905,6 +926,28 @@ function registerAllRiders(state: BattleState): void {
 
 function pickDugme(actor: Combatant, f: UsableFeature): Dugme | undefined { return dugmeOf(actor, f.key); }
 
+/** Sahibin bu paketten çağırdığı ayaktaki yaratıklar (`yaratik` verilirse yalnız o). */
+const paketCagrilari = (state: BattleState, a: Combatant, p: Ilkel): Combatant[] => Object.values(state.combatants).filter((c) => c.summon?.by === a.id && !c.summon.gone && c.hp > 0
+  && c.summon.spellId.startsWith('pk:') && (p.yaratik === undefined || c.monsterId === paketMonsterId(a.paket?.altSinif ?? 'x', p.yaratik as string)));
+const cagriYok = (a: Combatant, p: Ilkel): string => `${(a.paket?.yaratiklar?.[p.yaratik as string]?.ad as { tr?: string } | undefined)?.tr ?? 'Çağırdığın yaratık'} savaşta değil.`;
+
+/**
+ * Görev BOYUT-GERCEK-2 (190+): tek yararı büyümek olan düğmenin engeli (yaratık savaşta değil, büyüyecek yer yok): hak harcanmaz, menüde
+ * nedeniyle soluk durur. Başka yararı da olan düğme (hasar zarı, erişim, biçim, geçici can) sığabildiği en büyük boyutla çalışır: null.
+ */
+export function boyutEngeli(state: BattleState, actor: Combatant, f: UsableFeature): string | null {
+  if (!boyut2On(state) || f.effect.kind !== 'paket') return null;
+  const d = pickDugme(actor, f);
+  if (!d || d.prims.some(({ p }) => p.tur !== 'boyut' || p.ekHasar !== undefined || p.erisimFt !== undefined)) return null;
+  for (const { p } of d.prims) {
+    const hedefler = val<string>(p, 'hedef') === 'cagri' ? paketCagrilari(state, actor, p) : [actor];
+    if (!hedefler.length) return `${f.name}: ${cagriYok(actor, p)}`;
+    const e = { ...passiveBody(p, actor, state), id: 'x', name: f.name, sourceId: actor.id, k109: { sizeGrup: `pk:${d.feat.key.split('/')[0] as string}` } } as ActiveEffect;
+    if (hedefler.some((t) => !boyutluEtki(state, t, e).yersiz)) return null;
+  }
+  return `${f.name}: burada büyüyecek yer yok.`;
+}
+
 export function paketProblem(state: BattleState, actor: Combatant, f: UsableFeature, targetId?: string, to?: Offset): string | null {
   // Kuyruk P12 (sürüm 43+): rastgele büyü listesi ve vertigo düğmeleri.
   if (isP12Feature(f.key)) return p12Problem(state, actor, f, targetId, to);
@@ -915,6 +958,8 @@ export function paketProblem(state: BattleState, actor: Combatant, f: UsableFeat
   if (pay && !canPay(actor, pay.p)) return `${f.name}: kullanım kalmadı.`;
   if (d.prims.some((x) => x.p.turdaBir && usedThisTurn(state, actor, d.feat.key, x.i))) return `${f.name}: bu tur kullanıldı.`;
   if (d.prims.every((x) => !kosulOk(state, actor, x.p, targetId ? state.combatants[targetId] : undefined))) return `${f.name}: koşul sağlanmıyor.`;
+  const dar = boyutEngeli(state, actor, f);
+  if (dar) return dar;
   const need = dugmeNeeds(d);
   if (need.target && !targetId) return 'Bir hedef seç.';
   if (need.hex && !to && !targetId) return 'Bir altıgen seç.';

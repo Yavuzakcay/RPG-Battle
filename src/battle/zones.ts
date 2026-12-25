@@ -530,7 +530,7 @@ export function profileIn(state: BattleState, c: Combatant, spell = false,
   const p0 = source && overcomesDefenses(state, source) ? { ...pr, resistances: pr.resistances.filter((x) => !BPS.includes(x)) } : pr;
   // Kuyruk P11 (sözde tür `buyu`: paket `direnc.hasarKaynagi: buyu`): büyü hasarının her türüne direnç.
   const p1 = spell && ruleVersion(state) >= 42 && p0.resistances.includes('buyu') ? { ...p0, resistances: [...new Set([...p0.resistances, ...SPELL_RESIST_ALL])] } : p0;
-  // Görev KATALOG-GUC-TAM (109+): hasarı verenin direnç delmesi (Ten Seals Core, Cosmic Star Flame, Mothraq zehri; `k109.pierceResist`).
+  // Görev KATALOG-GUC-TAM (109+): hasarı verenin direnç delmesi (Ten Seals Core, Cosmic Star Flame, Sporoth zehri; `k109.pierceResist`).
   const p2 = source && katalog109On(state) ? pierced(p1, source) : p1;
   // Görev KATALOG-GUC-TAM (109+): direnç kaybı (Delta Yetişkin nefesi; `k109.noResist`).
   const p = katalog109On(state) && c.effects?.some((e) => e.k109?.noResist) ? { ...p2, resistances: [] } : p2;
@@ -587,7 +587,7 @@ export function zoneAttackSources(state: BattleState, attacker: Combatant, targe
   // Kuyruk K73c (sürüm 64+): havada merkezli yoğun örtü (`SpellZone.air`) varken yükseklikli yol: alan yalnız kendi aralığında;
   // uçtaki yaratık prizma bandı aralıkla kesişirse örtüde. Hava alanı yokken 63'teki kod aynen.
   const v64air = k73cOn(state) && (state.map.zones ?? []).some((z) => z.air);
-  const alt3 = (((attacker.altitudeFt ?? 0) !== 0 || (target.altitudeFt ?? 0) !== 0) && ruleVersion(state) >= 52) || v64air;
+  const alt3 = (((attacker.altitudeFt ?? 0) !== 0 || (target.altitudeFt ?? 0) !== 0) && ruleVersion(state) >= 52) || v64air || attacker.boyFt !== undefined || target.boyFt !== undefined;
   const heavyZ = (z: SpellZone, ft: number) => { const sp = zoneSpecOf(z); return sp?.obscured === 'heavy' && (z.air && v64air ? ft >= z.air.loFt && ft <= z.air.hiFt : ft <= zoneTopFt(z, sp)); };
   const heavyAt = (at: Offset, ft: number) => zonesAt(state, at).some((z) => heavyZ(z, ft));
   const heavyOn = (c: Combatant) => zonesAt(state, c.pos).some((z) => (z.air && v64air ? zoneSpecOf(z)?.obscured === 'heavy' && inZoneAir(z, c) : heavyZ(z, altitudeOf(c))));

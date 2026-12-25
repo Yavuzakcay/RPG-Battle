@@ -1,6 +1,6 @@
 /**
- * Görev YZ-GIZLI (189+): karşı tarafın gizlenmiş yaratık hakkında bildiği. Reducer yazar, olay yok, kayıt sürümü aynı; yalnız yapay
- * zekâ okur (`ai/gizli189.ts`), gerçek konuma bakmaz.
+ * Görev YZ-GIZLI (191+): karşı tarafın gizlenmiş yaratık hakkında bildiği. Reducer yazar, olay yok, kayıt sürümü aynı; yalnız yapay
+ * zekâ okur (`ai/gizli191.ts`), gerçek konuma bakmaz.
  * - `Combatant.turYolu`: gizli olmayanın bu tur bastığı altıgenler (başlangıcı dahil; tur sonunda silinir).
  * - `Combatant.gizliIz.yer`: gizlendiği turda bir düşmanın onu en son görebildiği altıgen (yolun sonundan geriye doğru); kimse
  *   görmediyse tura başladığı yer. Yanında tur başlatan düşman orayı kesin görür: hâlâ gizliyse yer düşer.

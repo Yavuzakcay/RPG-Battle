@@ -942,8 +942,8 @@
             "en": "Monolith Likeness"
           },
           "description": {
-            "tr": "Bonus eylemle 1 dk Large boyuta geçer; fiziksel hasarlara Direnç alır; büyü menzili 2 katına çıkar.",
-            "en": "Bonus eylemle 1 dk Large boyuta geçer; fiziksel hasarlara Direnç alır; büyü menzili 2 katına çıkar."
+            "tr": "Bonus eylemle 1 dk bir kademe büyürsün; fiziksel hasarlara Direnç alırsın; büyü menzilin 2 katına çıkar.",
+            "en": "As a Bonus Action you grow one size category for 1 minute, gain Resistance to Bludgeoning, Piercing, and Slashing damage, and double the range of your spells."
           },
           "status": "calisir",
           "ilkeller": [

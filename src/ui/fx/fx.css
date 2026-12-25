@@ -75,7 +75,7 @@ svg:has(.token.turn .don) .beam-turn rect { visibility: hidden; }
 .don-isik.renkli { filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 8px var(--renk)); }
 /* Boyut değişimi: silüetsiz, eski boydan yeniye. */
 .don-buyu { animation-name: don-buyu; animation-timing-function: ease-in-out; }
-@keyframes don-buyu { from { transform: translate(var(--kx), var(--ky)) scale(var(--kucul)); } to { transform: translate(0, 0) scale(1); } }
+@keyframes don-buyu { from { transform: translate(var(--kx), var(--ky)) scale(var(--kucul), var(--kucul-y, var(--kucul))); } to { transform: translate(0, 0) scale(1); } }
 .don-uyanis .don-isik.nabiz { animation-name: don-uyanis; }
 @keyframes don-uyanis { 0%, 15% { opacity: 0; } 50% { opacity: 0.8; } 100% { opacity: 0; } }
 /* Uyuyan ejderha: titreme (yer değiştirme ve açı küçük), sonra doğrulma; flaş yok. */

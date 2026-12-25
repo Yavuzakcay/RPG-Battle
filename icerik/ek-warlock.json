@@ -921,8 +921,8 @@
             "en": "Guise of Fear"
           },
           "description": {
-            "tr": "Bonus eylemle form değiştirir: Geçici Can kazanır, vurduğunu korkutur, Korku'ya bağışıklık alır.",
-            "en": "Bonus eylemle form değiştirir: Geçici Can kazanır, vurduğunu korkutur, Korku'ya bağışıklık alır."
+            "tr": "Bonus eylemle form değiştirir: Geçici Can kazanır, vurduğunu korkutur, Korku'ya bağışıklık alır. Bu kılıkta boyun üç katından fazla uzar.",
+            "en": "As a Bonus Action you change form: you gain Temporary Hit Points, frighten those you hit, and become immune to Frightened. In this guise you stand more than three times as tall."
           },
           "status": "calisir",
           "ilkeller": [
@@ -937,6 +937,8 @@
               "id": "dehset",
               "tetik": "bonus",
               "sure": 10,
+              "boyCarpani": 3.2,
+              "enCarpani": 2.3,
               "gecicCan": "$lvl+$cha",
               "kaynak": {
                 "id": "dehset",

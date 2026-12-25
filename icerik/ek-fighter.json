@@ -501,8 +501,8 @@
       "en": "Rune Carving and Titan State"
      },
      "description": {
-      "tr": "Eşyalara rün işler; Bonus eylemle Large boyuta geçer, vuruşa +1d6 hasar eklersin.",
-      "en": "Eşyalara rün işler; Bonus eylemle Large boyuta geçer, vuruşa +1d6 hasar eklersin."
+      "tr": "Eşyalara rün işler; Bonus eylemle bir kademe büyür, vuruşa +1d6 hasar eklersin.",
+      "en": "You carve runes into items; as a Bonus Action you grow one size category and add 1d6 damage to your hits."
      },
      "status": "calisir",
      "ilkeller": [
@@ -570,8 +570,8 @@
       "en": "Grand Wrestler"
      },
      "description": {
-      "tr": "Huge boyuta geçersin; fazladan hasarın 1d10 olur.",
-      "en": "Huge boyuta geçersin; fazladan hasarın 1d10 olur."
+      "tr": "İki kademe büyürsün; fazladan hasarın 1d10 olur.",
+      "en": "You grow two size categories; your extra damage becomes 1d10."
      },
      "status": "calisir",
      "ilkeller": [

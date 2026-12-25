@@ -196,7 +196,7 @@ faz2_110('kongark', auralar=[{**a, "everyRounds": 2} for a in C['kongark']['faz2
 # ⚠ düzeltmesi (kullanıcı kararı): Mirage Vesvese her tur başında 60 ft içindeki rastgele **bir** parti üyesine (PDF "bir oyuncuya").
 faz2_110('mirage', auralar=[{**a, "trigger": "ownerTurnStart"} for a in C['mirage']['faz2']['auralar']])
 
-# GECE-KATALOG-KALAN 4 (110): motor yaklaşıkları. Değerler kayıttaki PDF metninden; sayı vermeyen güç (Stormer, Mothraq, Wolfgang
+# GECE-KATALOG-KALAN 4 (110): motor yaklaşıkları. Değerler kayıttaki PDF metninden; sayı vermeyen güç (Voltallion, Sporoth, Frossgarm
 # Taş Uyanışı ayrıntıları) eklenmedi (KATALOG-SIGMAYAN.md).
 import re
 MIL = 5280
@@ -217,7 +217,7 @@ put110('titan-of-nightmare', 'efsanevi', [*C['titan-of-nightmare'].get('efsanevi
     {"id": "dream-call", "add": {"tr": "Rüya Çağrısı", "en": "Dream Call", "kind": "save", "save": "wis", "dc": 27, "rangeFt": 120, "pull": 30, "dropHeld": True, "oncePerTurn": True}}])
 # Kongark Taş Uyanışı: düşük yerçekimi, itme/çekme +5 ft (2 turda bir çekimle birlikte; yukarıdaki faz2_110'un üstüne).
 C['kongark']['s110']['faz2']['etki'] = {**C['kongark']['s110']['faz2'].get('etki', {}), "k109": {"lowGravity": 5}}
-# Cimbombom Taş Uyanışı: arena kenarı 3 tur alev (bossun çevresindeki 30 ft halka yerine).
+# Galathar Taş Uyanışı: arena kenarı 3 tur alev (bossun çevresindeki 30 ft halka yerine).
 faz2_110('cimbombom', yuzey={"kind": "fire", "radiusFt": 30, "rounds": 3, "kenar": True})
 # Lightaur Taş Uyanışı: harita parlak ışıkla dolar (bütün harita ışık alanı; savaş boyu).
 faz2_110('lightaur', alan={"name": "Kör Güneş Işığı", "radiusFt": 1000, "rounds": 100000, "spec": {"light": 1, "targets": "all"}})

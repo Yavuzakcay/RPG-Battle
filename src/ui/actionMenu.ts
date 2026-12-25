@@ -6,7 +6,7 @@
  *
  * Kurallar (denetim: harita/belgeler/SADELESTIRME-DENETIM.md):
  * - Üst düzey 6 düğme sabit: kullanılamıyorsa gizlenmez, soluk kalır ve dokununca nedeni söylenir.
- * - Alt menüde kullanılamayan öğe gizlenir (`visible`).
+ * - Alt menüde kullanılamayan öğe gizlenir (`visible`); yalnız `goster` işaretli öğe soluk kalır, nedeni altında yazar (Large Form'a yer yok).
  * - Hızlı eylem (bonus) rozeti öğenin kendisinde (`cost`), ayrı düğme değil.
  */
 
@@ -18,6 +18,8 @@ export interface MenuItem {
   label: string;
   /** Doluysa o an yapılamaz; değer nedenin tek cümlesi. */
   reason?: string;
+  /** Görev BOYUT-GERCEK: yapılamasa da alt menüde görünür (soluk, nedeniyle): oyuncu yerini değiştirip kullanabilir. */
+  goster?: boolean;
   cost?: MenuCost;
   /** Görev ARAYUZ-SADE-5: kısa etiketli öğenin ayrıntılı açıklaması (üzerine gelince / uzun basınca; yoksa `hints`). */
   tip?: string;
@@ -77,7 +79,7 @@ export function costOfKey(key: string, featureType?: string): MenuCost | undefin
 }
 
 /** Alt menüde yalnız yapılabilen öğeler kalır (üst düzeyde değil). */
-export const visible = <T extends { reason?: string }>(items: T[]): T[] => items.filter((i) => !i.reason);
+export const visible = <T extends { reason?: string; goster?: boolean }>(items: T[]): T[] => items.filter((i) => !i.reason || i.goster);
 
 export interface SplitMenu {
   top: Partial<Record<TopKey, MenuItem>>;

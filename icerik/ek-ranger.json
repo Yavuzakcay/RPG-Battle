@@ -822,7 +822,7 @@
           },
           "description": {
             "tr": "Ejderha Medium olur ve yanında dövüşür (binek değil); silahlarına +1d6 element eklenir.",
-            "en": "Ejderha Medium olur ve yanında dövüşür (binek değil); silahlarına +1d6 element eklenir."
+            "en": "Your dragon becomes Medium and fights beside you (it is not a mount); your weapons deal an extra 1d6 elemental damage."
           },
           "status": "calisir",
           "ilkeller": [
@@ -883,14 +883,16 @@
             "en": "Titan Rider"
           },
           "description": {
-            "tr": "Ejderha Large boyuta geçer, uçar; koruma ve direnç sağlar.",
-            "en": "Ejderha Large boyuta geçer, uçar; koruma ve direnç sağlar."
+            "tr": "Bonus eylemle ejderhan bir kademe büyür (Large) ve uçar; koruma ve direnç sağlar.",
+            "en": "As a Bonus Action your dragon grows one size category (Large) and flies; it grants protection and resistance."
           },
           "status": "calisir",
           "ilkeller": [
             {
               "tur": "boyut",
               "tetik": "bonus",
+              "hedef": "cagri",
+              "yaratik": "kucuk-ejderha",
               "boyut": "L",
               "sure": 10
             }
@@ -943,6 +945,9 @@
         "en": "Small Dragon"
       },
       "boyut": "S",
+      "boyutSeviye": {
+        "7": "M"
+      },
       "tur": "dragon",
       "ac": "13+$pb",
       "hp": "$lvl2+$lvl2+$lvl",

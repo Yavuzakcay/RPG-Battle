@@ -19,6 +19,8 @@ import { sourceDown } from './sourceDown';
 import nesneAgirlik from '../../data/nesne-agirlik.json';
 import { BOON_TURN_REFILL } from './boons';
 import { syncRiders } from './mounted';
+import { boyutEsitle } from './boyut';
+import { asilBoyut, golgele } from './boyutSurum';
 import { syncSwallowed } from './swallow92';
 import { binekOn } from './binekSurum';
 import { binekMb2On } from './binekMb2Surum';
@@ -515,9 +517,16 @@ const yalin = (e: BattleEvent): boolean => e.type === 'slot_spent' || (e.type ==
 const esitlenmis = new WeakSet<BattleState>();
 
 function applyEventCore(state: BattleState, event: BattleEvent): BattleState {
-  const next = yalin(event) && esitlenmis.has(state) ? applyRaw(state, event) : syncSwallowed(syncAuthority(syncRiders(syncDominatedReactions(syncAuras(syncAllegiance(trackPools(state, pruneZones(pruneEffects(pruneTimers(dropBrokenRage(dropBrokenConcentration(consumeSingles(breakOnAct(dropOnDamage(state, markDeaths(state, applyRaw(state, event)), event), event), event)))))), event)))), state)), state);
+  const next = yalin(event) && esitlenmis.has(state) ? applyRaw(state, event) : syncSwallowed(syncAuthority(syncRiders(syncDominatedReactions(syncAuras(syncAllegiance(trackPools(state, pruneZones(syncBoyut(pruneEffects(pruneTimers(dropBrokenRage(dropBrokenConcentration(consumeSingles(breakOnAct(dropOnDamage(state, markDeaths(state, applyRaw(state, event)), event), event), event))))))), event)))), state)), state);
   esitlenmis.add(next);
   return next;
+}
+
+/** Görev BOYUT-GERCEK (189+): boyut etkisi eklenen, biten ya da biçimi değişen yaratığın boyutu ve yeri (`boyut.ts`); yer değişince suda işareti. */
+function syncBoyut(state: BattleState): BattleState {
+  const next = boyutEsitle(state);
+  if (next === state) return state;
+  return Object.keys(next.combatants).reduce((s, id) => (next.combatants[id]?.pos === state.combatants[id]?.pos ? s : syncWater(s, id)), next);
 }
 
 /**
@@ -798,7 +807,7 @@ function applyRaw(state: BattleState, event: BattleEvent): BattleState {
       }
       // YZ-DONUK-HAVA (173+): kilit sayacı (hasar vermeden ve yaklaşmadan biten tur).
       next = kilitSay(next, event.actorId, event.nextActorId);
-      // YZ-GIZLI (189+): gizlenene bakılan yerler ve düşen "son görülen yer"; tur yolları silinir.
+      // YZ-GIZLI (191+): gizlenene bakılan yerler ve düşen "son görülen yer"; tur yolları silinir.
       next = izTur(next, event.actorId, event.nextActorId);
       if (ender?.rage?.refreshed) next = withCombatant(next, ender.id, { rage: { ...ender.rage, refreshed: false } });
       // Kuyruk 19 (11–20): "geçerli turun sonuna dek" süren etkiler (Superior Hunter's Defense) biten turla biter.
@@ -997,11 +1006,18 @@ function applyRaw(state: BattleState, event: BattleEvent): BattleState {
         if (!kept) return state;
         if (kept !== effect.grants) effect = { ...effect, grants: kept };
       }
-      const effects = [...(c.effects ?? []).filter((e) => e.id !== effect.id), effect];
+      const effects = golgele([...(c.effects ?? []).filter((e) => e.id !== effect.id), effect], effect);
       // Görev S1: etkinin verdiği durumlar (Invisibility → Invisible) etki sürdükçe.
       const grants = (effect.grants ?? []).filter((g) => !c.conditions.includes(g));
       // Görev KATALOG-GUC-TAM (109; Size Shift): boyut değişimi (alan yalnız 109 savaşında oluşur; hasar/saldırı değişmez).
-      const resized = effect.k109?.sizeTo ? { size: effect.k109.sizeTo } : {};
+      // Görev BOYUT-GERCEK (189+): `sizeStep`li etki (Large Form, Enlarge/Reduce) asıl boyutu saklar, büyüyen gövdenin çapası `sizeAt`;
+      // Size Shift asıl boyutu seçer (süren kademeler `syncBoyut`te üstüne eklenir).
+      const k = effect.k109;
+      const resized = k?.sizeStep !== undefined ? { boyutAsil: c.boyutAsil ?? c.size, ...(k.sizeTo ? { size: k.sizeTo } : {}), ...(k.sizeAt ? { pos: k.sizeAt } : {}) }
+        : k?.sizeTo ? { size: k.sizeTo, ...(c.boyutAsil !== undefined ? { boyutAsil: k.sizeTo } : {}) } : {};
+      if (k?.sizeAt) return syncWater(withCombatant(state, c.id, { effects, ...resized }), c.id);
+      // Görev BOYUT-GERCEK-2 (190+): uzayan kılık: dikey boy `syncBoyut`te tavana göre.
+      if (effect.uzun) return withCombatant(state, c.id, { effects, boyFt: effect.uzun.boyFt });
       return withCombatant(state, c.id, { effects, ...resized, ...(grants.length ? { conditions: [...c.conditions, ...grants] } : {}) });
     }
     case 'effect_ended': {
@@ -1189,7 +1205,7 @@ function applyRaw(state: BattleState, event: BattleEvent): BattleState {
       // Görev DRUID: Wild Shape: biçimin değerleri uygulanır, eskileri `prev`te; bırakınca geri gelir.
       const c = state.combatants[event.actorId];
       if (!c) return state;
-      const base = c.shape?.prev ?? { ac: c.ac, speed: c.speed, fly: c.fly, size: c.size, modifiers: c.modifiers, saves: c.saves,
+      const base = c.shape?.prev ?? { ac: c.ac, speed: c.speed, fly: c.fly, size: asilBoyut(c), modifiers: c.modifiers, saves: c.saves,
         weaponOptions: c.weaponOptions, attacksPerAction: c.attacksPerAction, avatar: c.avatar,
         // Kuyruk 18 H2: Polymorph canavar saldırılarını da değiştirir.
         ...(event.stats?.attacks ? { attacks: c.attacks, multiattack: c.multiattack } : {}),
@@ -1209,12 +1225,12 @@ function applyRaw(state: BattleState, event: BattleEvent): BattleState {
         const { shape: _s, ...rest0 } = bare;
         const rest = c.shape?.spider || (c.shape?.polymorph && c.shape.monster) ? { ...rest0, tempHp: 0 } : rest0;
         const { mon: _m, ...back } = base as typeof base & { mon?: unknown };
-        return withCombatant({ ...state, combatants: { ...state.combatants, [c.id]: rest as Combatant } }, c.id, back);
+        return withCombatant({ ...state, combatants: { ...state.combatants, [c.id]: rest as Combatant } }, c.id, { ...back, ...(c.boyutAsil !== undefined ? { boyutAsil: back.size } : {}) });
       }
       const s = event.stats;
       const mon = s.monster ? monsterPrevOf(bare, s.monster, monPrev) : undefined;
       const state1 = s.monster || bare !== c ? { ...state, combatants: { ...state.combatants, [c.id]: s.monster ? withMonsterPart(bare, s.monster) : bare } } : state;
-      const shaped = withCombatant(state1, c.id, { shape: { ...s, prev: mon ? { ...base, mon } : base }, ac: s.ac, speed: s.speed, fly: s.fly, size: s.size, modifiers: s.modifiers,
+      const shaped = withCombatant(state1, c.id, { shape: { ...s, prev: mon ? { ...base, mon } : base }, ac: s.ac, speed: s.speed, fly: s.fly, size: s.size, ...(c.boyutAsil !== undefined ? { boyutAsil: s.size } : {}), modifiers: s.modifiers,
         saves: s.saves, weaponOptions: s.weaponOptions, attacksPerAction: s.attacksPerAction, avatar: s.avatar,
         ...(s.attacks ? { attacks: s.attacks, multiattack: !!s.multiattack } : {}),
         ...('swimFt' in s ? { swimFt: s.swimFt || undefined } : {}), ...(s.skills ? { skills: s.skills } : {}),

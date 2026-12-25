@@ -17,7 +17,7 @@ import type { Offset } from '../rules/hex';
 import { HEX_W, VIEW, gridOf, hexCenter, hexPoints, hexesIn, worldOf } from './mapView';
 import {
   DRAG_PX, centerOn, clampCamera, dragViewTo, ensureVisible, fitZoom, inView, narrowZoom, offscreenDir, panBy, scaleOf, viewSize, zoomAt, zoomLimits,
-  type Camera, type Point, type Size,
+  type Camera, type Point, type Size, type World,
 } from './camera';
 import { t } from '../i18n';
 import { NARROW_HEX_PX } from './tokenReadability';
@@ -27,7 +27,7 @@ const readFollow = (): boolean => { try { return localStorage.getItem(FOLLOW_KEY
 
 export interface MapCam {
   big: boolean;
-  world: Size;
+  world: World;
   cam: Camera;
   /** Ekran pikseli / dünya pikseli. */
   k: number;
@@ -71,9 +71,12 @@ export function cameraFrame(world: Size, screen: Size, scaleScreen?: Size) {
  * `scaleScreen` (Görev D, telefon dikey): ölçeği veren standart oranlı sanal ekran. Verilirse pencere `screen`'in kendi
  * oranında (`Camera.v1`) ve 15×7 harita da kaydırılır; çekmece açılıp sahne kısalınca ölçek değişmez, pencere kısalır.
  * Verilmezse (masaüstü, yatay) eski davranış aynen.
+ * `tepeler` (BOYUT-GERCEK-2): uzayan jetonların tepesi (yaratık kimliği → dünya y'si); üst kenardan taşan varsa kamera o kadar yukarı çıkabilir
+ * ve takip sıradaki yaratığın başını da gösterir.
  */
-export function useMapCamera(state: BattleState, screen: Size, scaleScreen?: Size): MapCam {
-  const world = worldOf(gridOf(state));
+export function useMapCamera(state: BattleState, screen: Size, scaleScreen?: Size, tepeler: Readonly<Record<string, number>> = {}): MapCam {
+  const ust = Math.ceil(Math.max(0, ...Object.values(tepeler).map((y) => 8 - y)));
+  const world: World = { ...worldOf(gridOf(state)), ...(ust ? { ust } : {}) };
   const { sk, v1, vw, narrow, big, limits } = cameraFrame(world, screen, scaleScreen);
   const [cam0, setCam] = useState<Camera>({ x: 0, y: 0, zoom: 1 });
   // V2-HARITA-MEKANIK: ince (3 ft) ızgarada ilk açılış penceresi v1'deki fiziksel alanı gösterir (altıgen yine ≥ 44 px).
@@ -100,6 +103,7 @@ export function useMapCamera(state: BattleState, screen: Size, scaleScreen?: Siz
 
   // Takip: sıra değişince aktif yaratığa kay (elle kaydırılan turda değil).
   const actorPos = state.combatants[state.order[state.turnIndex] ?? '']?.pos;
+  const bas = tepeler[state.order[state.turnIndex] ?? ''];
   useEffect(() => {
     if (ilk === null || narrowDone.current) return;
     narrowDone.current = true;
@@ -109,9 +113,9 @@ export function useMapCamera(state: BattleState, screen: Size, scaleScreen?: Siz
   }, [ilk === null]);
   useEffect(() => {
     if (!big || !follow || !actorPos || manualTurn.current === turnKey(state)) return;
-    setCam((c) => ensureVisible(clampCamera(withV(c), world), [hexCenter(actorPos)], world, 160));
+    setCam((c) => ensureVisible(clampCamera(withV(c), world), [hexCenter(actorPos), ...(bas === undefined ? [] : [{ x: hexCenter(actorPos).x, y: bas + 150 }])], world, 160));
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [big, follow, state.round, state.turnIndex, actorPos?.col, actorPos?.row, Math.round(vw.h)]);
+  }, [big, follow, state.round, state.turnIndex, actorPos?.col, actorPos?.row, Math.round(vw.h), Math.round(bas ?? 0)]);
 
   // Klavye: ok tuşları / WASD kaydırır; Space basılıyken sol tuş sürükler.
   useEffect(() => {

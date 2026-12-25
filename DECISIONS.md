@@ -20,6 +20,65 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Denge (yalnız ölçüm, ayar yok; `harita/belgeler/DENGE.md`):** 5. seviyede 8 satırın 7'si 10 puanın içinde. Rogue'lu Mağara +13 (100 yeni tohumla +3; kaynağı partinin yapay zekâ Rogue'unun gizlenmesi). 1. seviyede dört Goblin Warrior'lı Kale, Mağara ve Orman 24–32 puan zorlaştı; asıl neden goblinlerin gizlenmesi. Kullanıcı kararı bekliyor.
 - **Karar süresi:** aynı durumlarda ortalama %2 artış (sınır %10); en yüksek satır Rogue'lu Kale ≈%10. Bütün altıgenler taranmaz, yalnız ulaşılabilenler.
 - **Doğrulama:** typecheck; yapay zekâyı kullanan 213 test dosyası (iki beklenti güncellendi: `ai.test.ts` 188'e bağlandı, `bossKatalog.test.ts` tohumları yenilendi; yeniden yeşil) ve 19 simülasyon dosyası; son eşitlemeden sonra 25 dosyada 346 test (Akın dahil); `yzHiz.test.ts`'e gizlenen ve arayan taraflar eklendi; eğitim savaşı uçtan uca; son hâlde build; check:harita v1 92/92, v2 94/94; aktarıcı tür denetimi. check:ses atlandı (ilgisiz).
+## BOYUT-GERCEK-2: büyüme kademe kademe, Gulyabani'nin boyu gerçek (2026-12-25; kural sürümü 190, kayıt sürümü aynı)
+
+- **Kademe (kullanıcı):** büyüme hedef boyut değil, yaratığın asıl boyundan kademe. +1: Potion of Growth, Dev Duruşu, Ulu'sal Paranoya, Titan Hâli, Monolit Sureti. +2: Ulu'sal Kudret, Başpehlivan. −1: Potion of Diminution.
+- **Sınır:** toplam büyüme en çok +2. İksirler Enlarge/Reduce ile aynı etki, üst üste binmez: son gelen geçerli, o bitince öncekinin süresi varsa yararı döner. Aynı alt sınıfın +1 ve +2 hâlinin büyüğü geçerli.
+- **Yer yoksa:** başka yararı olan güç sığabildiği en büyük boyla çalışır, günlük nedenini yazar. Tek yararı büyümek olan güç soluk durur, nedenini yazar, hak harcanmaz.
+- **Large Form:** sürerken eylemsiz "Large Form'u bitir" düğmesi.
+- **Titan Süvarisi:** yoldaş ejderha büyür (Medium'dan Large'a), karakter değil. Ejderha 7. seviyede Medium çağrılır. Ejderha savaşta değilse düğme bunu yazar.
+- **Jeton (yalnız görünüm, kullanıcı):** Halfling ve Gnome 0,5 / 0,75 / 1, Dwarf 0,75 / 1 / 1,5; öteki ırklar boyut sınıflarının oranıyla.
+- **Korku Kılığı:** jeton ırk ölçeğinin 3,2 katı boyda, 2,3 katı ende; ayak çizgisi yerinde. Dikey boyu 5 ft × ırk ölçeği × 3,2 (en yakın 5 ft): göz yüksekliği, siper, görüş ve üstünden uçma bunu okur, o herkesi, herkes onu görür. Boyut sınıfı, altıgen, erişim ve hasar aynı.
+- **Alçak tavan:** kılık tavana kadar uzar; daha alçağa girince eğilir, sıkışmaz, yolu kapanmaz. Üstünde uçan yaratık varken de eğilir (yorum). Jeton da o kadar kısalır.
+- **⚠ Yorum:** kılık sürerken Enlarge'ın boyu jetonu ayrıca büyütmez ("kademelerden bağımsız"); boyut sınıfı ve altıgenler yine büyür.
+- **Dokunulmadı:** Heybet Yolu 14. seviyede iki büyüme gücü birlikte açılırsa ek hasar (1d6 + 2d6) ve erişim (+5 + 10 ft) toplanıyor. "Hasar, erişim ve süreler değişmez" dendiği için öyle kaldı.
+- **Regresyon:** kimsenin boyutu değişmeyen savaşta 190 = 189 (4 senaryo, 5 ft; bir harita 3 ft).
+
+## SUZULME-GORUNUM: alçakta süzülen jeton gerçekten havada (2026-12-25; yalnız görünüm, kural ve kayıt sürümü aynı)
+
+- **Kapsam:** irtifası 10 ft ve altı olan uçan, `hovers()` olan ve süzülen boss (Malek). Daha yüksekte uçanın çizimi (kendi resmi gölge, ip, sağa kayma) aynen durur.
+- **Altın Malek (yorum):** kendi turunda 15 ft'teyken de yeni çizimde, yalnız biraz daha yüksek; yoksa her tur iki çizim arasında zıplardı.
+- **Girmeyenler (yorum):** duvara tutunan ve kat ya da sur üstünde duran yaratık havada değildir, eski çizimde kalır.
+- **Gölge:** yumuşak oval, yaratık yerde dursaydı ayak çizgisinin olacağı yerde; eni figürün yarısı. Ayakla arası figür boyunun beşte biri, gölgenin üst kenarından ölçülür.
+- **Harita üst kenarı:** figürün başı kesilecekse figür daha az kalkar, gölge o kadar aşağı iner; aradaki boşluk aynı kalır.
+- **Salınım:** 3,6 saniyede bir, figür boyunun %3'ü; figür ile gölge aynı adımda. Uyuyan ve taşlaşmış jeton da sallanmaz (yorum).
+- **Halka:** sıra, hedef ve seçim halkası gölgenin çevresinde; can çubuğu ve rozetler figürle yükselir, sallanmaz.
+- **Sayılar:** `data/token-sizes.json` `havada.alcak`.
+## BOYUT-GERCEK: Large Form ve Enlarge/Reduce boyutu gerçekten değiştirir (2026-12-25; kural sürümü 189, kayıt sürümü aynı)
+
+- **Boyut (SRD 5.2.1):** etki sürerken yaratık bir kademe büyür ya da küçülür: kapladığı altıgenler, yakalama ve itme sınırı, dar geçit, binek kuralı, taşıma ve jeton boyu yeni boyuta bakar. Hasar zarı, hız ve avantajlar eskisi gibi, bir kez.
+- **Tek yol:** Size Shift'in olayı. Etki kademe taşır, asıl boyut savaşçıda durur; boyut her olaydan sonra ikisinden yeniden hesaplanır. Large Form ile Enlarge üst üste iki kademe eder.
+- **Büyüme yeri:** çapasını en az kaydırarak sığan yer; yeni gövde eskisiyle kesişir, kimsenin üstüne binmez, kimseyi itmez, duvarı aşmaz, tavana sığar.
+- **Yer yoksa:** Large Form reddedilir, hak harcanmaz; menüde soluk durur ve nedeni yazar. Enlarge'da yaratık boyunda kalır, öteki yararlar işler.
+- **⚠ Yorum:** Enlarge yer yokken yapıldıysa yaratık sonradan açık alana çıkınca kendiliğinden büyümez.
+- **Etki bitince:** nasıl biterse bitsin (süre, konsantrasyon, 0 HP, biçim değişimi) asıl boyut döner; sığmıyorsa en yakın sığan yere geçer. Bu yer değişimi hareket sayılmaz: fırsat saldırısı ve zemin girişi yok.
+- **Binek (yorum):** binici ile bineğin boyları artık uymuyorsa binici save'siz, bineğin yanına iner.
+- **Yalnız iki kaynak** (`data/boyut.json`). Etiket kalanlar, kullanıcı kararı bekliyor: Potion of Growth, Potion of Diminution, Giantbreaker Blade (Dev Duruşu) ve ek paketin `boyut` ilkeli (altı özellik).
+- **Yapılmadı:** SRD Large Form'un "istediğinde bitirirsin (eylemsiz)" cümlesi oyunda yok; istenmedi, soruldu.
+- **Regresyon:** boyutu değişen yaratık olmayan savaşta 189 = 188 (4 senaryo, 5 ft ve 3 ft).
+## KUCUK-ARTIK-1: boss adları, haritaya özgü zemin adı (2026-12-25; kural, kayıt ve oda protokolü sürümü değişmedi)
+
+- **Yeni adlar (kullanıcı):** Galathar, Lion of Hell; Frossgarm, Blizzard Wolf; Voltallion, Thunder Stallion; Sporoth, Spore Moth; Kongark, Tyrant of the Void; Lightaur, Celestial Bull. Cerbones, Crematorium ve nefesleri eski adıyla kaldı (kullanıcı). Kimlikler (`cimbombom`, `wolfgang`, `stormer`, `mothraq`…), görseller ve kazanılmış zarlar aynı.
+- **Türkçe unvan:** Boşluğun Kongu → Boşluğun Tiranı. Öbür unvanlar yeni İngilizcesiyle zaten uyuşuyor.
+- **Eski kayıt:** yarım kalmış savaşta bossun adı eskisi gibi kalır.
+- **Zemin adı haritadan:** ızgara dosyasında `zeminAdlari`. Yalnız Şehir Meydanı'nda `k` = "Alçak duvar" / "Low wall"; öbür haritalarda `k` kaya, kütük, dikili taş ya da devrik sütun, genel adı "Yıkık sütun" yerine "Alçak engel" / "Low obstacle" (kullanıcı). Kural aynı.
+- **İngilizcede kalan Türkçe metinler:** iş büyük (prospektüs yaklaşık 332 bin karakter, 871 motor metni), ikinci PR'a ayrıldı. Sayım `harita/belgeler/EN-METIN-ENVANTER.md`.
+
+## AKIN-BIYOM PR-2: Malek Koşusu ve dört yeni biyom haritası (2026-12-25; kural, kayıt ve oda protokolü sürümü değişmedi)
+
+- **Yeni haritalar (kullanıcı):** Dağ Etekleri Arenası Dağ'a, Hazine Odası Volkan'a, Hisar ve Hendekli Kale Yerleşimler'e. Final haritaları aynı. İki kalenin gece kapısı kapalı varyantı gelmez: yapay zekâ o kapıyı kullanmıyor.
+- **Malek Koşusu (kullanıcı):** "Nerede?" altında ayrı kart, zorluk ve uzunluk yok, "Yalnız 20. seviye partiler için" uyarısı var, düşük seviye engellenmez. Altı renkli Malek kendi haritalarında art arda, sonra uzun dinlenme, Vaat Edilen Bahçe'de teklif, Çekirdek Taht'ta Kara Malek. Kabul: koşu savaşsız biter, kazanılmış sayılmaz (6/7).
+- **Sıra:** harita seçicideki sıra (Azurit, Kızıl, Yeşim, Altın, Ak, Mor, Kara). Kâğıt dosyasının kendi dizilişi farklı, oyunda görünmüyor.
+- **Malek'lerin gücü (kullanıcı kararı):** yalnız bu koşuda `malek-dinlenmesiz` kademe tablosu uygulanır: can eki, en yüksek büyü seviyesi, Faz 2 canı, efsanevi çarpan. Kâğıtlar ve tablodaki sayılar değişmedi. Kod ölçüm aracından oyuna taşındı (`src/app/kademe.ts`), ikisi aynı işlevi kullanır.
+- **Uzun dinlenme (kullanıcı kararı):** ölenler dirilir, herkes tam canla kalkar. 2026-12-23'ün "ölü ölü kalır, 0 candaki 1 canla kalkar" kararının yerine geçer.
+- **Aralarda (kullanıcı kararı):** ödül ve dinlenme yok; kendi iksiri ve diriltme büyüsü var. Yediyi yenen koşu sonunda üç yeni eşyadan birini seçer; boss zarı da açılır (öteki koşulardaki gibi).
+- **Yenilgi (kullanıcı kararı):** Kara'ya yenilen parti dinlenmenin sonuna döner, teklif yeniden sunulur, deneme sayısı artar; isterse 6/7 ile bitirir. O savaşta içilen iksir de geri gelir. İlk altıdan birinde yenilen koşuyu bitirir.
+- **Derece:** ayrı tutulur, 7 üzerinden. Çok savaş kazanan iyidir; yedisini yenenlerden az denemeli olan iyidir ("7/7 · 1. deneme").
+- **Kayıt:** koşu teklif sahnesinde de kaydedilip açılır. Akın kayıt sürümü aynı: yeni alanlar isteğe bağlı, eski koşular aynen açılır.
+- **Teklif metni (kullanıcı):** 2026-12-04 kararındaki teklif, TR ve EN. Kabul edenler ve seçtikleri yoldaşlar kendileri kalır, dışarıda herkes Malek'in yüzüyle uyanır.
+- **Denge ölçülmedi (kullanıcı):** Malek Koşusu MALEK-OLCUM'da ölçülecek; ölçüm aracı hâlâ eski dinlenme kuralıyla dinlendirir. Dağ, Volkan ve Yerleşimler'in biyom oranları ve çarpanları yeni haritalardan önceki ölçümdür.
+- **Bilinen sınır:** hazır parti en çok 9. seviye. 20 denendi, eklenmedi: alt sınıf, büyüler ve yetenek artışları tam, ama dört üyenin de 19. seviye Epic Boon yuvası boş kalıyor. Oluşturucunun önerisi Epic Boon seçmiyor (`builderDefaults.ts` `withRecommendedAsi`), sorun listesi de boş yuvayı bildirmiyor. Önce o öneri yazılmalı; ayrı iş.
+- **Doğrulama:** typecheck; ilgili 43 dosyada 390 test; build, ana parça 495,28 kB / 500 (önce 495,25); `node scripts/akin-e2e.mjs` telefon ve masaüstünde, Malek Koşusu'nun iki sonuyla (metin değişince telefonda yeniden); check:harita 186/186. check:ses atlandı (ilgisiz). Tam `npm test` çalıştırılmadı.
 
 ## AKIN-BIYOM PR-1: Akın'da biyom seçimi (2026-12-24; kural, kayıt ve oda protokolü sürümü değişmedi)
 

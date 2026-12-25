@@ -441,8 +441,8 @@
      "tasTr": "Kor Çekirdeği",
      "bolge": "Yanık Demirhane",
      "boss": {
-      "ad": "Cimbombom",
-      "unvan": "Lion of the Hell",
+      "ad": "Galathar",
+      "unvan": "Lion of Hell",
       "eskiAd": "Erimiş Örs Muhafızı"
      }
     },
@@ -454,7 +454,7 @@
      "tasTr": "Ayaz Kalbi",
      "bolge": "Donmuş Geçit",
      "boss": {
-      "ad": "Wolfgang",
+      "ad": "Frossgarm",
       "unvan": "Blizzard Wolf",
       "eskiAd": "Tipi Yutan Dev"
      }
@@ -467,7 +467,7 @@
      "tasTr": "Fırtına Mili",
      "bolge": "Paratoner Yaylası",
      "boss": {
-      "ad": "Stormer",
+      "ad": "Voltallion",
       "unvan": "Thunder Stallion",
       "eskiAd": "Şimşek Süvarisi"
      }
@@ -506,7 +506,7 @@
      "tasTr": "Ağu Özü",
      "bolge": "Çürük Orman",
      "boss": {
-      "ad": "Mothraq",
+      "ad": "Sporoth",
       "unvan": "Spore Moth",
       "eskiAd": "Spor Hükümdarı"
      }
@@ -520,7 +520,7 @@
      "bolge": "Terk Edilmiş Katedral",
      "boss": {
       "ad": "Lightaur",
-      "unvan": "Bull of Celestial",
+      "unvan": "Celestial Bull",
       "eskiAd": "Kırık Hale Şövalyesi"
      },
      "tasEskiTr": "Kör Güneş Parçası"
@@ -560,7 +560,7 @@
      "bolge": "Yıkık Gözlemevi",
      "boss": {
       "ad": "Kongark",
-      "unvan": "Kong of the Void",
+      "unvan": "Tyrant of the Void",
       "eskiAd": "Yörünge Nöbetçisi"
      }
     }
