@@ -156,8 +156,8 @@ describe('ODA-8: masa araçları savaşa dokunmaz', () => {
   });
 
   // Kural sürümünü masa araçları değil GOVDE-158, SIGMA-GORUNMEZ (159), GUMUS-KILIT-160, BATIK-KILIT-161, AURA-YERLESIM-162, YAKLASMA-163, MAHSER-YOL-A (164), MESAFE-GOVDE-3FT (165), MESAFE-GOVDE-2 (166), MESAFE-GOVDE-3 (169), YZ-BAGISIKLIK (170), NEFES-IKI-KIP (171), YZ-DONUK-HAVA (173), SANCTUARY-MENZIL (174), TARAF-KILIDI (175), YZ-DUVAR-ZAMAN (176), SANCTUARY-HASARLI + OZGUR-UYE (177), KONS-YENIDEN + ITME-DUVAR (178), YOLDAS-SAVAS (179), HARIS-ESYA (180), CUGGUL-KAYIT (181), TESLIM (182; kayıt 45), BAGISIK-TEPKI (183), BAGISIK-TEPKI-2 (184), MALEK-CAGIRMA (185), HAZIRLA-HEDEF (186), HEDEF-SOR (187), SIPER-GIZLEN (188), BOYUT-GERCEK (189), BOYUT-GERCEK-2 (190), YZ-GIZLI (191), YZ-DASH (192), BOYUT-ALT-SINIF (193), YZ-KARANLIK (194) ve ALT-SINIF-VERI-1 (195, 196), karakter kaydını HIZALANMA-8EKSEN (5) artırdı; masa dilimleri sürüm değiştirmez.
-  it('sürümler değişmedi (kural 196, kayıt 45, karakter kaydı 5)', () => {
-    expect(CURRENT_RULES).toBe(196);
+  it('sürümler değişmedi (kural 197, kayıt 45, karakter kaydı 5)', () => {
+    expect(CURRENT_RULES).toBe(197);
     expect(SAVE_VERSION).toBe(45);
     expect(CHARACTER_SAVE_VERSION).toBe(5);
   });

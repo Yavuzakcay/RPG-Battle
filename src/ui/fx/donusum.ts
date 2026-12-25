@@ -172,11 +172,11 @@ export function donusumSuz(shots: FxShot[], plan: readonly DonusumPlani[], sure:
     if (!x) return [s];
     if (x.tur === 'faz' && s.sprite.id === FAZ_SPRITE) {
       const [an, pay] = FLAS_AN.faz;
-      return [{ ...s, sprite: { ...s.sprite, ms: sure('faz') * pay }, delay: s.delay + sure('faz') * an, gizli: true as const }];
+      return [{ ...s, sprite: { ...s.sprite, ms: sure('faz') * pay }, delay: s.delay + sure('faz') * an }];
     }
     const kendi = x.tur === 'diriltme' ? VERI.isik.sprite : x.tur === 'uyanis' ? VERI.uyanis[x.uyanis!]!.sprite : x.tur === 'donusum' || x.tur === 'donus' ? VERI.flas.sprite : null;
     if (s.sprite.id === kendi) return [];
-    return [s.sprite.id === V.tempHp && !HAFIF.has(x.tur) ? { ...s, delay: s.delay + sure(x.tur), gizli: true as const } : s];
+    return [s.sprite.id === V.tempHp && !HAFIF.has(x.tur) ? { ...s, delay: s.delay + sure(x.tur) } : s];
   });
 }
 

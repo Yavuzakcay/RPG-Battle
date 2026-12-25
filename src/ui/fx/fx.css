@@ -4,7 +4,6 @@
 .fx-aura { opacity: 0.85; }
 /* EFEKT-KESIM-2: ardışık parçalı ışın çıkıştan uca kayar (bir tam döngü = altı parça). */
 @keyframes fx-flow { from { transform: translateX(calc(-1 * var(--flow))); } to { transform: none; } }
-@keyframes fx-appear { from { opacity: 0; } to { opacity: var(--op, 1); } }
 /* Hareketi azalt: animasyon yok (bileşen zaten statik tek kare çizer; bu ikinci güvence). */
 @media (prefers-reduced-motion: reduce) { .fx-e1 image, .fx-flow { animation: none !important; } }
 /* Durum ikon görselleri ve bitkinlik seviyesi (jeton rozetleri). */
@@ -30,12 +29,13 @@
 .fx-patch { opacity: 0.7; }
 /* Control Water girdabı: altıgen çizgileri dokunun üstünde (`.hx` ile aynı). */
 .fx-patch-grid { fill: none; stroke: rgba(255, 255, 255, 0.45); stroke-width: 1.2; }
-@media (prefers-reduced-motion: reduce) { .fx-travel, .fx-simge, .fx-link { animation: none !important; } .fx-simge { opacity: 0.9; } .fx-link { opacity: 0.7; } }
+/* `.still` parça zaten hareketsiz: tek animasyonu sırasını beklemesi (`fx-appear`). */
+@media (prefers-reduced-motion: reduce) { .fx-travel, .fx-simge:not(.still), .fx-link:not(.still) { animation: none !important; } .fx-simge { opacity: 0.9; } .fx-link { opacity: 0.7; } }
 /* EFEKT-KESIM-1c: Fire Storm'un kor tabanı: belirir, kalır, söner. Hareketi azaltta sabit. */
 .fx-kor { opacity: 0; animation: fx-kor 1s ease-out both; }
 .fx-kor.still { opacity: var(--kor); animation: none; }
 @keyframes fx-kor { 0% { opacity: 0; } 18% { opacity: var(--kor); } 70% { opacity: var(--kor); } 100% { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .fx-kor { opacity: var(--kor); animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .fx-kor { opacity: var(--kor); } .fx-kor:not(.still) { animation: none !important; } }
 /* Görev DONUSUM-ANIM: biçim değişimi ve diriltme (`DonusumCizim.tsx`; süre `--sure`, bekleme `--bekle`). Silüet açık renkte sabit
    kalır, yalnız biçimi değişir (yanıp sönme yok); parlayan tek an flaştır. */
 .token .don ~ .ring { display: none; }
@@ -70,7 +70,7 @@ svg:has(.token.turn .don) .beam-turn rect { visibility: hidden; }
 }
 .don-isik.nabiz { animation-name: don-nabiz; }
 @keyframes don-nabiz { 0%, 30% { opacity: 0; } 52% { opacity: 0.85; } 90%, 100% { opacity: 0; } }
-.don-on { --op: 0.4; opacity: var(--op); }
+.don-on { opacity: 0.4; }
 /* PR-2. Renkli silüet (bossun rengi, Göksel Uyanış): rengi SVG filtresi verir, burada yalnız ışıma. */
 .don-isik.renkli { filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 8px var(--renk)); }
 /* Boyut değişimi: silüetsiz, eski boydan yeniye. */

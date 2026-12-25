@@ -16,7 +16,7 @@ import { ayakY, bossFigure, uzunOf } from '../tokenSize';
 import type { CizimProps, FigurProps } from '../donusumDepo';
 import { B, FX, type FxSprite } from './fxPlan';
 import { FLAS, FLAS_AN, ISIK, VERI } from './donusum';
-import { Strip, gelinceGor } from './Strip';
+import { Strip } from './Strip';
 import { kadinOrani } from '../kadinJeton';
 
 /** Yükselen ışığın süresi (diriltmenin oranı). */
@@ -50,7 +50,7 @@ function Siluetli({ figur, cls, renk }: { figur: FigurProps; cls: string; renk?:
 }
 
 const Parca = ({ s, d, cx, y, sure, bekle, hue, cls, filtre }: { s: FxSprite; d: number; cx: number; y: number; sure: number; bekle: number; hue?: number; cls?: string; filtre?: string }) => (
-  <Strip s={{ ...s, ms: sure }} x={cx - d / 2} y={y} w={d} h={(d * s.h) / s.w} animated delay={bekle} hue={hue} className={cls} style={{ ...(bekle > 0 ? gelinceGor(bekle) : {}), ...(filtre ? { filter: filtre } : {}) }} />
+  <Strip s={{ ...s, ms: sure }} x={cx - d / 2} y={y} w={d} h={(d * s.h) / s.w} animated delay={bekle} hue={hue} className={cls} style={filtre ? { filter: filtre } : undefined} />
 );
 
 export function DonusumCizim(p: CizimProps) {
