@@ -64,7 +64,7 @@ const HATLAR = {
     // GEM-TAM Faz 1 (kural sürümü 132): ALPHAZAR-HAREKET-SETI'nin (127) Kadim buz nefesi geri alındı; Alphazar da Thunder Breath
     // (itme + Prone + konsantrasyon kaybı). 131 ve altı eski kayıt data/gem-tam-eski.json'dan (Ice Breath).
     bag: { tr: 'Binicisine gök gürültüsü direnci verir; tepkisiyle bir müttefik saldırısı yapar.', en: 'Grants its rider Resistance to Thunder damage; it makes an ally attack as a Reaction.' },
-    pasif: { tr: 'Taşıyıcının STR ya da CON puanı 20 olunca: Far Realm yaratıklarına +2d10 hasar, dostlara AC +2.', en: 'When the carrier\'s Strength or Constitution is 20: +2d10 damage against Far Realm creatures and +2 AC for allies.' },
+    pasif: { tr: 'Savaşta hep açıktır (taşıyıcının STR ya da CON puanı 20 sayılır): Far Realm yaratıklarına +2d10 hasar, dostlara AC +2.', en: 'Always active in battle (the carrier\'s Strength or Constitution counts as 20): +2d10 damage against Far Realm creatures and +2 AC for allies.' },
   },
   omega: {
     ad: { tr: 'Omega', en: 'Omega' }, renk: { tr: 'kırmızı', en: 'red' }, hasar: 'necrotic', tip: { tr: 'kara ejderi', en: 'land dragon' },
@@ -80,7 +80,7 @@ const HATLAR = {
     ekVeri: [null, null, { drainMax: {} }],
     ekEksik: [null, null, 'iyileşme engeli (109: katalog-gucler ekler)'],
     bag: { tr: 'Binicisine nekrotik direnci verir; binicinin darbesi hedefin iyileşmesini engeller.', en: 'Grants its rider Resistance to Necrotic damage; the rider\'s hits stop the target from healing.' },
-    pasif: { tr: 'Taşıyıcının CON puanı 20 olunca: düşen rakipten 25 geçici can kazanır ve rakibin yenilenmesini kilitler.', en: 'When the carrier\'s Constitution is 20: gains 25 Temporary Hit Points from a foe that falls and locks the foe\'s regeneration.' },
+    pasif: { tr: 'Savaşta hep açıktır (taşıyıcının CON puanı 20 sayılır): düşen rakipten 25 geçici can kazanır ve rakibin yenilenmesini kilitler.', en: 'Always active in battle (the carrier\'s Constitution counts as 20): gains 25 Temporary Hit Points from a foe that falls and locks the foe\'s regeneration.' },
   },
   delta: {
     ad: { tr: 'Delta', en: 'Delta' }, renk: { tr: 'yeşil', en: 'green' }, hasar: 'psychic', tip: { tr: 'Doğu ejderi', en: 'eastern dragon' },
@@ -96,7 +96,7 @@ const HATLAR = {
     ekVeri: [null, null, { conditions: [{ condition: 'Stunned', owner: 'target', end: 'turnEnd', rounds: 1 }] }],
     ekEksik: [null, null, 'direnç kaybı (109: katalog-gucler ekler)'],
     bag: { tr: 'Binicisine psişik direnç ve tuzak ile illüzyonlara karşı avantaj verir.', en: 'Grants its rider Resistance to Psychic damage and Advantage against traps and illusions.' },
-    pasif: { tr: 'Taşıyıcının INT puanı 20 olunca: 60 ft içindeki görünmezleri ve illüzyonları açığa çıkarır, saldırılarına 1d8 psişik hasar ekler.', en: 'When the carrier\'s Intelligence is 20: reveals invisible creatures and illusions within 60 feet, and its attacks deal an extra 1d8 Psychic damage.' },
+    pasif: { tr: 'Savaşta hep açıktır (taşıyıcının INT puanı 20 sayılır): 60 ft içindeki görünmezleri açığa çıkarır, illüzyonları (Mirror Image, Blur) dağıtır, saldırılarına 1d8 psişik hasar ekler.', en: 'Always active in battle (the carrier\'s Intelligence counts as 20): reveals invisible creatures and dispels illusions (Mirror Image, Blur) within 60 feet, and its attacks deal an extra 1d8 Psychic damage.' },
   },
   sigma: {
     ad: { tr: 'Sigma', en: 'Sigma' }, renk: { tr: 'kristal', en: 'crystal' }, hasar: 'radiant',
@@ -115,7 +115,7 @@ const HATLAR = {
     sonra: { tr: 'Alandaki dostlar hasardan önce 30 geçici can kazanır.', en: 'Allies in the area gain 30 Temporary Hit Points before the damage.', gecici: 30 },
     ekVeri: [1, 1, 1].map(() => ({ conditions: [{ condition: 'Blinded', owner: 'target', end: 'turnEnd', rounds: 1 }] })),
     bag: { tr: 'Binicisine ışıltı direnci ve uzun dinlenmede 2 kez d20 yeniden atma verir.', en: 'Grants its rider Resistance to Radiant damage and lets it reroll a d20 twice per Long Rest.' },
-    pasif: { tr: 'Taşıyıcının CHA puanı 20 olunca: 60 ft içindeki dostlar Blinded ve Charmed durumlarına bağışık olur.', en: 'When the carrier\'s Charisma is 20: allies within 60 feet are immune to the Blinded and Charmed conditions.' },
+    pasif: { tr: 'Savaşta hep açıktır (taşıyıcının CHA puanı 20 sayılır): 60 ft içindeki dostlar Blinded ve Charmed durumlarına bağışık olur.', en: 'Always active in battle (the carrier\'s Charisma counts as 20): allies within 60 feet are immune to the Blinded and Charmed conditions.' },
   },
   gamma: {
     ad: { tr: 'Gamma', en: 'Gamma' }, renk: { tr: 'ametist', en: 'amethyst' }, hasar: 'force',
@@ -133,10 +133,10 @@ const HATLAR = {
     evre: [{ cr: '8', ac: 18, hp: 175, dc: 16, yet: 'str', zar: '8d8' }, { cr: '20', ac: 21, hp: 340, dc: 22, yet: 'str', zar: '12d8' }, { cr: '30', ac: 25, hp: 650, dc: 26, yet: 'str', zar: '20d10' }],
     ek: [{ tr: ' ve 10 ft çekilir', en: 'is pulled 10 feet' },
       { tr: ', 15 ft çekilir ve hızı 0 olur', en: 'is pulled 15 feet and its Speed becomes 0' },
-      { tr: ', 30 ft çekilir, uçuşu biter ve hızı 0 olur', en: 'is pulled 30 feet, stops flying, and its Speed becomes 0' }],
+      { tr: ', 30 ft çekilir, uçuşu biter, Prone olur ve hızı 0\'a iner', en: 'is pulled 30 feet, stops flying, has the Prone condition, and its Speed becomes 0' }],
     ekVeri: [null, null, null],
     bag: { tr: 'Binicisine kuvvet direnci verir; binicinin yerçekimini kaldırır.', en: 'Grants its rider Resistance to Force damage and lifts its gravity.' },
-    pasif: { tr: 'Taşıyıcının WIS ya da INT puanı 20 olunca: düşmanlar ışınlanamaz; taşıyıcı kuvvet hasarına bağışık olur.', en: 'When the carrier\'s Wisdom or Intelligence is 20: foes can\'t teleport, and the carrier is immune to Force damage.' },
+    pasif: { tr: 'Savaşta hep açıktır (taşıyıcının WIS ya da INT puanı 20 sayılır): düşmanlar ışınlanamaz; binicisi kuvvet hasarına bağışık olur.', en: 'Always active in battle (the carrier\'s Wisdom or Intelligence counts as 20): foes can\'t teleport, and its rider is immune to Force damage.' },
   },
 };
 
@@ -328,7 +328,7 @@ function dragonOfHexonia(variant) {
         `The dragon chooses one of two modes. Beam: ${breath.damage} Breath: ${breath.kipler[0].damage} In either mode, allies in the area regain Hit Points: 100 with the Beam or 75 with the Breath (an ally at 0 Hit Points is healed too, but not a dead one). It shares its Recharge with Ten Seals Breath: one of the two per Recharge.`, 'continent-judgment-breath'],
       ['action', 'Ten Seals Breath (Recharge 5–6)', 'On Mühür Nefesi: kipleri, alanı, kurtarma zarı ve hasarı Judgment Breath ile aynıdır (Işın 30d10 kuvvet + 20d10 ışıltı, Nefes 22d10 + 15d10; DC 32 CON, başarıda yarı) ama dostları iyileştirmez. Hedefin aleyhine her hasar türünden sayılır: herhangi bir türe zayıflığı varsa hasar iki katına çıkar (bir kez), herhangi bir hasar türüne karşı kurtarma dezavantajı varsa bu zarda da işler. Direnç ve bağışıklık gerçek türe göre kalır. Şarjı Judgment Breath ile ortaktır.',
         `The dragon chooses one of two modes, with the same area, saving throw, and damage as Judgment Breath. Beam: ${tenSeals.damage} Breath: ${tenSeals.kipler[0].damage} It doesn't heal allies. It counts as every damage type against the target: if the target has Vulnerability to any damage type, this breath's damage is doubled (once, even with several Vulnerabilities), and if the target has Disadvantage on saving throws against any damage type, that Disadvantage applies to this save. It shares its Recharge with Judgment Breath: one of the two per Recharge.`],
-      ['action', 'Seal That Strips Darkness (1/Long Rest)', '300 ft içindeki bir eserin ya da hedefin bütün lanetlerini siler. Hex zırhını parçalar, kılıcı Devrim Simgesi\'ne çevirir ve partiye Koruyucu Ejderha Mührü verir.', 'It removes every curse from an artifact or target within 300 feet. It shatters Hex\'s armor, turns the sword into the Symbol of Revolution, and grants the party the Guardian Dragon Seal.'],
+      ['action', 'Seal That Strips Darkness (1/Long Rest)', 'Savaş dışı; Game Master uygular. 300 ft içindeki bir eserin ya da hedefin bütün lanetlerini siler. Hex zırhını parçalar, kılıcı Devrim Simgesi\'ne çevirir ve partiye Koruyucu Ejderha Mührü verir.', 'Out of battle; applied by the Game Master. It removes every curse from an artifact or target within 300 feet. It shatters Hex\'s armor, turns the sword into the Symbol of Revolution, and grants the party the Guardian Dragon Seal.'],
       ['legendary', 'Tectonic Shift', '60 ft\'lik bir alanı 30 ft yükseltir ya da çökertir; alandakiler Prone olur.', 'It raises or sinks a 60-foot area by 30 feet; creatures there have the Prone condition.'],
       ['legendary', 'Lightning Spear Rain', '4 altıgendeki herkes DC 32 DEX kurtarma zarı atar; kaybeden 8d10 yıldırım ve 8d10 kuvvet hasarı alır.', 'Dexterity Saving Throw: DC 32, each creature in 4 hexes. Failure: 8d10 Lightning damage plus 8d10 Force damage.'],
       ['legendary', 'Ten Seals Burst', '60 ft içindeki herkes DC 32 CON kurtarma zarı atar; kaybeden 12d10 kuvvet ve 12d10 ışıltı hasarı alır, üzerindeki büyüler dağılır. Dostlar 100 can iyileşir.', 'Constitution Saving Throw: DC 32, each creature within 60 feet. Failure: 12d10 Force damage plus 12d10 Radiant damage, and magic on the target is dispelled. Allies regain 100 Hit Points.'],
@@ -353,7 +353,7 @@ function cosmicPhoenix(id) {
     attacks: [beak.atk, talons.atk, glide, starFlame],
     traits: 'Uçma 150 ft. Legendary Resistance (4/Day), Cosmic Star Flame, Halo That Burns Veil and Sleep, Hunter Soul Bond, Rebirth from Ashes. Multiattack: The phoenix makes one Cosmic Beak attack and two Starfire Talons attacks.',
     immunities: ['fire', 'radiant', 'necrotic', 'psychic'],
-    faz2: { esik: 0.05, geciciCan: 450, nefesDoldur: true, not: { tr: 'Rebirth from Ashes (yaklaşık): Kozmik Anka 450 geçici canla ve yenilenmiş Celestial Glide ile göğe yükselir.', en: 'Rebirth from Ashes (approximate): the Cosmic Phoenix rises with 450 Temporary Hit Points and a recharged Celestial Glide.' } },
+    faz2: { esik: 0.05, geciciCan: 450, nefesDoldur: true, not: { tr: 'Rebirth from Ashes: 0 HP\'ye düşünce Supernova patlar ve yerinde Ember Egg kalır; yumurta kırılmazsa Kozmik Anka sonraki tur başında 450 HP ve yenilenmiş Celestial Glide ile doğar.', en: 'Rebirth from Ashes: when it drops to 0 Hit Points it detonates a Supernova and leaves an Ember Egg; if the egg isn\'t destroyed, the Cosmic Phoenix rises at the start of the next turn with 450 Hit Points and a recharged Celestial Glide.' } },
     unsupported: [
       ...(id.endsWith('-savas') ? ['Savaş varyantı: kozmik-anka ile aynı değerler; Dungeondex\'te gizli'] : []),
       'Boyut: 7 altıgen (Huge); çok altıgen yalnız multiHex açıkken',
@@ -377,7 +377,7 @@ function cosmicPhoenix(id) {
     features: [
       ['trait', 'Legendary Resistance (4/Day)', 'Başarısız kurtarma zarını başarılı sayar (günde 4 kez).', 'If the phoenix fails a saving throw, it can choose to succeed instead (4/Day).'],
       ['trait', 'Cosmic Star Flame', 'Verdiği bütün ateş hasarı Ateş + Işıltı (Yıldız Alevi) sayılır. Ateş ve ışıltı direncini yok sayar, bağışıklığı dirence indirir.', 'All Fire damage it deals counts as Fire and Radiant (Starfire). It ignores Resistance to Fire and Radiant damage and treats Immunity as Resistance.'],
-      ['trait', 'Halo That Burns Veil and Sleep', '40 ft (8 altıgen) içindeki illüzyonları, Invisible etkilerini ve zihinsel kör noktaları dağıtır. Dostlardaki Frightened ve Kâbus Uykusu durumlarını siler; Kâbus Sisi altıgenlerini Kozmik Anka Alevi yüzeyine çevirir.', 'Within 40 feet (8 hexes) it dispels illusions, Invisible effects, and mental blind spots. It removes the Frightened condition and Nightmare Sleep from allies and turns Nightmare Mist hexes into Cosmic Phoenix Flame.'],
+      ['trait', 'Halo That Burns Veil and Sleep', '40 ft içine giren ya da turuna orada başlayan düşmanın illüzyonlarını (Mirror Image, Blur) ve Invisible etkilerini dağıtır. Turuna orada başlayan dosttan Frightened\'ı ve uykuyu (Unconscious) siler. Kâbus Sisi\'ni Kozmik Anka Alevi\'ne çevirmesi savaş dışıdır.', 'It dispels the illusions (Mirror Image, Blur) and Invisible effects of each foe that enters the area within 40 feet or starts its turn there. An ally that starts its turn there loses the Frightened condition and wakes from sleep (Unconscious). Turning Nightmare Mist into Cosmic Phoenix Flame happens out of battle.'],
       ['trait', 'Hunter Soul Bond', '40. kuşun mirası: kendisini doğuran Avcı ile bağlıdır. Avcı\'nın turundan hemen sonra oynar; Avcı 60 ft içindeyken onun aldığı hasarın yarısını üstlenir ve Avcı\'nın konsantrasyon zarlarına avantaj verir. Kırk kuş kendini feda eder, ruhları Anka Alevi\'nde tutuşur ve Kozmik Anka doğar; Avcı\'nın atmacası 40. kuştur.', 'Legacy of the 40th bird: it is bound to the Hunter who gave birth to it. It acts right after the Hunter\'s turn, takes half the damage the Hunter takes while within 60 feet, and gives the Hunter Advantage on Concentration saves. Forty birds sacrifice themselves, their souls ignite in the Phoenix Flame, and the Cosmic Phoenix is born; the Hunter\'s hawk is the 40th bird.'],
       ['trait', 'Rebirth from Ashes (1/Day)', '0 HP\'ye düştüğünde 60 ft yarıçaplı Supernova patlatır: düşmanlar DC 27 CON kurtarma zarı atar ve 16d10 Yıldız Alevi hasarı alır, dostlar 80 can iyileşir. Merkezde Ember Egg oluşur; sonraki tur başında yumurta çatlar ve Anka 450 canla ve yenilenmiş Celestial Glide ile göğe yükselir. Yumurta kırılırsa Anka dirilmez ve ölür.', 'When it drops to 0 Hit Points it detonates a 60-foot-radius Supernova: foes make a DC 27 Constitution saving throw and take 16d10 Starfire damage, and allies regain 80 Hit Points. An Ember Egg forms at the center; at the start of the next turn the egg hatches and the phoenix rises with 450 Hit Points and a recharged Celestial Glide. If the egg is destroyed, the phoenix is not reborn and dies.'],
       ['action', 'Multiattack', 'Bir Cosmic Beak ve iki Starfire Talons saldırısı yapar. İsabet alan hedef 1 tur Star Mark taşır: görünmez olamaz, mesafe dezavantajı veremez ve konsantrasyon bonuslarını kaybeder.', 'The phoenix makes one Cosmic Beak attack and two Starfire Talons attacks. A target hit bears a Star Mark for 1 round: it can\'t become invisible, can\'t impose range Disadvantage, and loses its Concentration bonuses.'],
@@ -498,7 +498,7 @@ function titanOfNightmare() {
     attacks: [tentacle.atk, gaze, fling, lightning, swallow],
     traits: 'Uçma 60 ft. Amphibious, Siege Monster, Legendary Resistance (5/Day, or 6/Day in Lair), Non-Euclidean Aura, Alpha Resonance, The Sleeper Awakens. Multiattack: The Titan uses Maddening Gaze, then makes three Eldritch Tentacle attacks; it can replace two of them with Cosmic Fling, Void-Lightning Strike, or Abyssal Swallow.',
     resistances: ['force', 'necrotic', 'thunder'], immunities: ['lightning', 'psychic', 'acid', 'cold'],
-    faz2: { esik: 0.5, not: { tr: 'The Sleeper Awakens: su ve kıyı zorlu arazi olur, düşmanlar her tur merkeze çekilir, aura 90 ft, Multiattack 4 dokunaç (yalnız günlük; ek can yok).', en: 'The Sleeper Awakens: water and shore become difficult terrain, foes are pulled toward the center each round, aura 90 ft, Multiattack 4 tentacles (log only; no extra Hit Points).' } },
+    faz2: { esik: 0.5, not: { tr: 'The Sleeper Awakens: su ve kıyı zorlu arazi olur, düşmanlar her tur merkeze çekilir, aurası 90 ft olur, Multiattack dört dokunaç vurur (ek can yok).', en: 'The Sleeper Awakens: water and shore become difficult terrain, foes are pulled toward the center each round, its aura grows to 90 feet, and Multiattack strikes with four tentacles (no extra Hit Points).' } },
     unsupported: [
       'Faz 3 / 3 (ada haritası); 1.150 HP tek can çubuğu',
       'Boyut: 19 altıgen (Gargantuan); çok altıgen yalnız multiHex açıkken',

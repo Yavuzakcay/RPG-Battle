@@ -509,8 +509,8 @@
             "hasar": "1d6",
             "efsaneviEk": 1,
             "not": {
-              "tr": "Dağın Gazabı: arena sütunları devrilir",
-              "en": "Mountain's Wrath: the arena pillars fall"
+              "tr": "Dağın Gazabı: öfkesi büyür, vuruşları ağırlaşır",
+              "en": "Mountain's Wrath: his fury grows and his blows land harder"
             }
           },
           "gorsel": "tarvok",
@@ -785,8 +785,8 @@
             "hasarTuru": "necrotic",
             "efsaneviEk": 1,
             "not": {
-              "tr": "Kara Gölge Kanatları açılır",
-              "en": "Black shadow wings unfurl"
+              "tr": "Kara Gölge Kanatları: gölgeler kılıcını sarar, vuruşlarına nekrotik hasar eklenir",
+              "en": "Black Shadow Wings: shadows wrap his blade and his hits deal extra Necrotic damage"
             }
           },
           "yz": {

@@ -14,6 +14,8 @@ import { tarafKilidiOn } from './tarafKilidiSurum';
 import { ozgurUyeOn } from './s177Surum';
 import { teslimOldu } from './teslimSurum';
 import { homeSide, yonetenEtki } from './allegiance';
+import { metinDuzelt2On } from './metinDuzelt2Surum';
+import { gucKimligi, gucOf } from './katalog109Data';
 import type { BattleEvent, BattleState, Combatant, CommandContext } from './types';
 
 export interface Failure {
@@ -101,12 +103,19 @@ export function civiliansAlive(state: BattleState): number {
   return Object.values(state.combatants).filter((c) => c.civilian && c.hp > 0).length;
 }
 
+/**
+ * Görev METIN-DUZELT PR B (199+): Rebirth from Ashes'ını henüz kullanmamış yaratık (Cosmic Phoenix) 0 HP'de tarafını tutar; yoksa
+ * son düşman olduğunda savaş, yumurtası doğmadan bitiyordu. Yeniden doğuş komutun sonunda işler, sonrasını yumurtanın kendisi tutar.
+ */
+const doguyor = (state: BattleState, c: Combatant): boolean =>
+  c.hp <= 0 && !!state.map && !!c.pos && metinDuzelt2On(state) && !c.traitTurns?.['k109:rebirth'] && !!gucOf(state, gucKimligi(c))?.ozel?.rebirth;
+
 /** Asıl tarafını ayakta tutan üye mi (`winnerOf`; TARAF-KILIDI aynı üyeleri sayar)? */
 export const tarafiTutar = (state: BattleState, c: Combatant): boolean =>
   !c.civilian && !c.summon && (!c.offFloor || c.offFloor === POSSESS_FLOOR) && !isPossessedBody(c)
   // Görev ZIHIN-ATLAMA-1 (116): zihninde bir zihin atlayan olan konak tarafını ayakta tutmaz (ele geçirilmiş beden gibi).
   // Görev TARAF-KILIDI (175–176): tutar; savaş hemen bitmez, konak her tur sonunda yeniden kurtarma atar.
-  && (tarafKilidiOn(state) || !mindJumperOf(state, c)) && !(c.asleep && !c.group) && (c.hp > 0 || !!c.regenPending)
+  && (tarafKilidiOn(state) || !mindJumperOf(state, c)) && !(c.asleep && !c.group) && (c.hp > 0 || !!c.regenPending || doguyor(state, c))
   // KARAR101 (101+, SRD Knocking Out): bayıltılan (1 HP, Unconscious) yenilmiş sayılır (SRD savaş sonunu tanımlamıyor; karar).
   && !c.knockedOut
   // OZGUR-UYE (177+, kullanıcı kararı): karşı tarafın yönettiği üye (Dominate, Charm Person, canavar ve paket yönetimi) tarafını ayakta tutmaz.

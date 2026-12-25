@@ -26,6 +26,8 @@ import { KANCA122_VERSION } from './kanca122Surum';
 import { KARAR101_VERSION } from './karar101Surum';
 import { KAPSAM103_VERSION } from './kapsam103Surum';
 import { FAZ2_VERSION } from './faz2Surum';
+import { monsterSenses } from '../rules/duyu';
+export { monsterSenses };
 import { BOSS_ATOLYE_VERSION } from './bossAtolyeSurum';
 import { bossGuardsOf, stripBossGuards } from './bossFazlar';
 import { bossProfilHatalari, withBossProfil } from './bossProfil';
@@ -717,16 +719,6 @@ export function monsterBurrowFt(monster: Pick<Monster, 'unsupported'>): number {
     if (m) return Number(m[1]);
   }
   return 0;
-}
-
-/** Kuyruk 19: canavarın Blindsight/Truesight/Tremorsense menzilleri (ft); verinin "Duyu:" notundan. */
-export function monsterSenses(monster: Pick<Monster, 'unsupported'>): Combatant['senses'] | undefined {
-  const out: NonNullable<Combatant['senses']> = {};
-  for (const u of monster.unsupported ?? []) {
-    if (!/^Duyu:/.test(u)) continue;
-    for (const m of u.matchAll(/(Blindsight|Truesight|Tremorsense)\s+(\d+)\s*ft/g)) out[(m[1] as string).toLowerCase() as keyof typeof out] = Number(m[2]);
-  }
-  return Object.keys(out).length ? out : undefined;
 }
 
 export function combatantFromMonster(

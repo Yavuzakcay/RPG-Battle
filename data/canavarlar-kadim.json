@@ -918,8 +918,8 @@
     "geciciCan": 450,
     "nefesDoldur": true,
     "not": {
-     "tr": "Rebirth from Ashes (yaklaşık): Kozmik Anka 450 geçici canla ve yenilenmiş Celestial Glide ile göğe yükselir.",
-     "en": "Rebirth from Ashes (approximate): the Cosmic Phoenix rises with 450 Temporary Hit Points and a recharged Celestial Glide."
+     "tr": "Rebirth from Ashes: 0 HP'ye düşünce Supernova patlar ve yerinde Ember Egg kalır; yumurta kırılmazsa Kozmik Anka sonraki tur başında 450 HP ve yenilenmiş Celestial Glide ile doğar.",
+     "en": "Rebirth from Ashes: when it drops to 0 Hit Points it detonates a Supernova and leaves an Ember Egg; if the egg isn't destroyed, the Cosmic Phoenix rises at the start of the next turn with 450 Hit Points and a recharged Celestial Glide."
     }
    },
    "attacks": [
@@ -1108,8 +1108,8 @@
     "geciciCan": 450,
     "nefesDoldur": true,
     "not": {
-     "tr": "Rebirth from Ashes (yaklaşık): Kozmik Anka 450 geçici canla ve yenilenmiş Celestial Glide ile göğe yükselir.",
-     "en": "Rebirth from Ashes (approximate): the Cosmic Phoenix rises with 450 Temporary Hit Points and a recharged Celestial Glide."
+     "tr": "Rebirth from Ashes: 0 HP'ye düşünce Supernova patlar ve yerinde Ember Egg kalır; yumurta kırılmazsa Kozmik Anka sonraki tur başında 450 HP ve yenilenmiş Celestial Glide ile doğar.",
+     "en": "Rebirth from Ashes: when it drops to 0 Hit Points it detonates a Supernova and leaves an Ember Egg; if the egg isn't destroyed, the Cosmic Phoenix rises at the start of the next turn with 450 Hit Points and a recharged Celestial Glide."
     }
    },
    "attacks": [
@@ -1641,8 +1641,8 @@
    "faz2": {
     "esik": 0.5,
     "not": {
-     "tr": "The Sleeper Awakens: su ve kıyı zorlu arazi olur, düşmanlar her tur merkeze çekilir, aura 90 ft, Multiattack 4 dokunaç (yalnız günlük; ek can yok).",
-     "en": "The Sleeper Awakens: water and shore become difficult terrain, foes are pulled toward the center each round, aura 90 ft, Multiattack 4 tentacles (log only; no extra Hit Points)."
+     "tr": "The Sleeper Awakens: su ve kıyı zorlu arazi olur, düşmanlar her tur merkeze çekilir, aurası 90 ft olur, Multiattack dört dokunaç vurur (ek can yok).",
+     "en": "The Sleeper Awakens: water and shore become difficult terrain, foes are pulled toward the center each round, its aura grows to 90 feet, and Multiattack strikes with four tentacles (no extra Hit Points)."
     }
    },
    "attacks": [
@@ -4078,7 +4078,7 @@
     {
      "name": "Violet Soundwave",
      "bonus": 0,
-     "damage": "Strength Saving Throw: DC 21, each creature in a 90-foot Cone. Failure: 66 (12d10) Force damage, and the target is pulled 30 feet, stops flying, and its Speed becomes 0. Success: Half damage.",
+     "damage": "Strength Saving Throw: DC 21, each creature in a 90-foot Cone. Failure: 66 (12d10) Force damage, and the target is pulled 30 feet, stops flying, has the Prone condition, and its Speed becomes 0. Success: Half damage.",
      "save": {
       "ability": "str",
       "dc": 21,
@@ -4091,7 +4091,7 @@
      ],
      "damageDice": "12d10",
      "damageType": "force",
-     "rider": "the target is pulled 30 feet, stops flying, and its Speed becomes 0",
+     "rider": "the target is pulled 30 feet, stops flying, has the Prone condition, and its Speed becomes 0",
      "recharge": 5,
      "repeat": 0,
      "area": {
@@ -4191,7 +4191,7 @@
     {
      "name": "Violet Soundwave",
      "bonus": 0,
-     "damage": "Strength Saving Throw: DC 27, each creature in a 90-foot Cone. Failure: 104 (19d10) Force damage, and the target is pulled 30 feet, stops flying, and its Speed becomes 0. Success: Half damage.",
+     "damage": "Strength Saving Throw: DC 27, each creature in a 90-foot Cone. Failure: 104 (19d10) Force damage, and the target is pulled 30 feet, stops flying, has the Prone condition, and its Speed becomes 0. Success: Half damage.",
      "save": {
       "ability": "str",
       "dc": 27,
@@ -4204,7 +4204,7 @@
      ],
      "damageDice": "19d10",
      "damageType": "force",
-     "rider": "the target is pulled 30 feet, stops flying, and its Speed becomes 0",
+     "rider": "the target is pulled 30 feet, stops flying, has the Prone condition, and its Speed becomes 0",
      "recharge": 5,
      "repeat": 0,
      "area": {
