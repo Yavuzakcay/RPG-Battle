@@ -2,6 +2,16 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## BINEK-GORSEL: çağrılan bineğin kendi görseli (2026-12-25; yalnız görünüm, kural, kayıt ve oda protokolü sürümü aynı)
+
+- **Görsel yalnız çizilen durumda değişir:** `binekliDurum` savaş ekranının çizdiği durumda Find Steed ve Phantom Steed'in jetonunu değiştirir; motor, kayıt ve komut eski yolu (`monsters/draft-horse.webp`) tutar. Eski savaşlar da yeni görseli gösterir.
+- **Eşleme:** paladin alt sınıfı → binek; alt sınıf yoksa ya da Find Steed'i başka sınıf yaptıysa Oath of Devotion'ın beyaz atı. Yemin Bozan'da at karakterin toplam seviyesinden (1–8, 9–15, 16–20), alev türden.
+- **Renk kesimde üretilir** (çalışma anında filtre yok): dokuz binekte gözler çizimdeki gibi, yalnız dört ayak kanadı türün renginde (celestial altın, fey pembe, fiend kızıl); Yemin Bozan'da alev, ışıyan toynak ve göz. Bordo kenar çizgisi mavi taşımadığı için dışarıda kalır (ölçüm: bordo pikselde ortalama fark 3/255).
+- **Geyiğin çiçekleri** kaynakta krem ve şeftali: dallar arasındaki macenta silindi, çiçekler aynı.
+- **Ölçü** gövde kutusunun alanından: her binekte aynı; boynuz, alev, kanat taşar. Parti tarafındaki binek eskiden ırkı olmadığından Medium çiziliyordu; kendi görseli olan binek artık o anki boyutunda (Large 1,5, Huge 2). Başka dost yaratıklarda ölçek aynı bırakıldı.
+- **Binici** sırt çizgisinde oturur (`biniciYeri`); çağrılmış yaratığın gri mavi ruh filtresi bu bineklerde yok, yoksa kanat ve alev rengi kaybolurdu.
+- **Uçuş ışığı** %30 opaklık, ± %8 parıltı: tam %25'te altın renk açık çimende görünmüyordu. Değerler `data/binek-gorsel.json` `isik`.
+
 ## BOYUT-ALT-SINIF: 7. seviyeden paladin ve bineği kalıcı büyür, Element Çemberi Wild Shape yolundan (2026-12-25)
 
 Kural sürümü 193 (191 YZ-GIZLI'nın, 192 YZ-DASH'in). Kayıt ve oda protokolü sürümü aynı; 192 ve altı aynen.
