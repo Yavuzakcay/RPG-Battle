@@ -522,7 +522,7 @@
             "tr": "Öfkedeyken hasar alınca d8 vertigo etkisini Tepkiyle yeniden atıp değiştirirsin.",
             "en": "When you take damage while raging, you can use your reaction to reroll your d8 Vertigo effect and replace it."
           },
-          "status": "kismi",
+          "status": "calisir",
           "ilkeller": [
             {
               "tur": "vertigoKontrol",
@@ -542,7 +542,7 @@
             "tr": "Öfkeye girince ve yeniden atınca d8 vertigo zarında 2 zar atıp istediğin sonucu seçersin.",
             "en": "When you enter Rage or reroll, you roll two d8 for your Vertigo effect and choose the result."
           },
-          "status": "kismi",
+          "status": "calisir",
           "ilkeller": [
             {
               "tur": "vertigoKontrol",

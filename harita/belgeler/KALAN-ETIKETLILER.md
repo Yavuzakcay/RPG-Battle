@@ -9,26 +9,26 @@ Sınıflandırma kuralları betikte (anahtar sözcük; elle not yok): **eksik** 
 
 ## Özet
 
-Toplam **362** kayıt: kısmi 220, hikâye 41, savaş dışı 101, çalışmıyor-paket 0.
+Toplam **360** kayıt: kısmi 218, hikâye 41, savaş dışı 101, çalışmıyor-paket 0.
 
 | Tür | kısmi | hikâye | savaş dışı | toplam |
 |---|---:|---:|---:|---:|
-| alt sınıf | 9 | 38 | 0 | 47 |
+| alt sınıf | 7 | 38 | 0 | 45 |
 | canavar eki | 18 | 0 | 0 | 18 |
 | katalog eşyası | 190 | 2 | 0 | 192 |
 | sınıf | 2 | 1 | 0 | 3 |
 | SRD eşyası | 0 | 0 | 100 | 100 |
 | tür soyu | 0 | 0 | 1 | 1 |
 | yeni yaratık | 1 | 0 | 0 | 1 |
-| **toplam** | 220 | 41 | 101 | 362 |
+| **toplam** | 218 | 41 | 101 | 360 |
 
 | Taktik etki \ zorluk | kolay | orta | zor |
 |---|---:|---:|---:|
 | yüksek | 57 | 44 | 20 |
-| orta | 24 | 31 | 7 |
-| düşük | 9 | 25 | 145 |
+| orta | 24 | 30 | 7 |
+| düşük | 9 | 24 | 145 |
 
-Neden: motor kısıtı 160, tasarım sadeleştirmesi 51, savaş dışı 151.
+Neden: motor kısıtı 158, tasarım sadeleştirmesi 51, savaş dışı 151.
 
 ## Liste (önce taktik yüksek + kolay)
 
@@ -179,7 +179,6 @@ Neden: motor kısıtı 160, tasarım sadeleştirmesi 51, savaş dışı 151.
 | orta | kolay | katalog eşyası | kısmi | Sepulcher Orb: Boss Savaş Sanatı — Kara Alev Kesiği (1/UD, Eylem) (özellik adı yalnız TR) | Mezar Küresi (Nekrotik): Boss Savaş Sanatı — Kara Alev Kesiği (1/UD, Eylem) (`sepulcher-orb#1`) | Boss Savaş Sanatı — Kara Alev Kesiği (1/UD, Eylem) · kısmen çalışır (+ not) / Boss Savaş Sanatı — Kara Alev Kesiği (1/UD, Eylem) · partly works (+ not) | En yüksek can tavanı düşmez (yalnız 2 tur iyileşme kilidi). | motor kısıtı |
 | orta | kolay | katalog eşyası | kısmi | Spellblade Coat: Silah Sanatı Odağı (özellik adı yalnız TR) | Savaş Büyücüsü Cübbe Zırhı: Silah Sanatı Odağı (`spellblade-coat#1`) | Silah Sanatı Odağı · kısmen çalışır (+ not) / Silah Sanatı Odağı · partly works (+ not) | Yük harcayan silah yeteneğinin DC +1'i yok. | motor kısıtı |
 | orta | kolay | katalog eşyası | kısmi | Stoneskin Draught: Nasıl kullanılır (özellik adı yalnız TR) | Taş Deri İksiri: Nasıl kullanılır (`stoneskin-draught#0`) | Nasıl kullanılır · kısmen çalışır (+ not) / Nasıl kullanılır · partly works (+ not) | Burning motorda durum değil (yanma süren etkisi), bağışıklığı yok; geçici canın süre sonunda bitmesi motorda yok (use.effect geçici canı kalıcı verir). | motor kısıtı |
-| orta | orta | alt sınıf | kısmi | Path of Chaos: Search for Balance | Kaos Yolu: Denge Arayışı (`barbarian/kaos-yolu:denge-arayisi`) | kısmi / partial | Paket kısmi işaretli; hangi parçanın eksik olduğu pakette yazmıyor (ilkellerde kısmi alan yok, metnin bir parçası ilkellere çevrilmemiş). | motor kısıtı |
 | orta | orta | alt sınıf | kısmi | College of the Whistle: Shadow Guise | Islık Koleji: Gölge Kılığı (`bard/islik-koleji:golge-sureti`) | kısmi / partial | Paket kısmi işaretli; hangi parçanın eksik olduğu pakette yazmıyor (ilkellerde kısmi alan yok, metnin bir parçası ilkellere çevrilmemiş). | motor kısıtı |
 | orta | orta | alt sınıf | kısmi | Djinn: Ask What You Will | Cin: Dile Benden Ne Dilersen (`warlock/cin:sinirli-dilek`) | kısmi / partial | Paket kısmi işaretli; hangi parçanın eksik olduğu pakette yazmıyor (ilkellerde kısmi alan yok, metnin bir parçası ilkellere çevrilmemiş). | motor kısıtı |
 | orta | orta | alt sınıf | kısmi | Deception Doctrine: Double Charm | Aldatma Öğretisi: Çift Tılsım (`wizard/aldatma-ogretisi:ikiz-buyuleme`) | kısmi / partial | Paket kısmi işaretli; hangi parçanın eksik olduğu pakette yazmıyor (ilkellerde kısmi alan yok, metnin bir parçası ilkellere çevrilmemiş). | motor kısıtı |
@@ -226,7 +225,6 @@ Neden: motor kısıtı 160, tasarım sadeleştirmesi 51, savaş dışı 151.
 | düşük | kolay | katalog eşyası | kısmi | Spellstrike Ring: Cantrip Ahengi (özellik adı yalnız TR) | Örgü Ahengi Yüzüğü: Cantrip Ahengi (`spellstrike-ring#0`) | Cantrip Ahengi · kısmen çalışır (+ not) / Cantrip Ahengi · partly works (+ not) | En çok +5 sınırı yok. | motor kısıtı |
 | düşük | kolay | katalog eşyası | kısmi | Stormsong Hat: Fırtına Yükselişi (özellik adı yalnız TR) | Gök Gürültüsü Şapkası: Fırtına Yükselişi (`stormsong-hat#1`) | Fırtına Yükselişi · kısmen çalışır (+ not) / Fırtına Yükselişi · partly works (+ not) | DC +1 yerine vurduğun düşmanın kurtarma zarları −1. | tasarım sadeleştirmesi |
 | düşük | kolay | katalog eşyası | kısmi | Umbral Sigil Stone: Tılsım yuvası (özellik adı yalnız TR) | Gölge Özü Mühür Taşı: Tılsım yuvası (`umbral-sigil-stone#3`) | Tılsım yuvası · kısmen çalışır (+ not) / Tılsım yuvası · partly works (+ not) | Stealth +2 yok. | motor kısıtı |
-| düşük | orta | alt sınıf | kısmi | Path of Chaos: Bridle the Chaos | Kaos Yolu: Kaosa Dizgin (`barbarian/kaos-yolu:kontrol-saglama`) | kısmi / partial | Paket kısmi işaretli; hangi parçanın eksik olduğu pakette yazmıyor (ilkellerde kısmi alan yok, metnin bir parçası ilkellere çevrilmemiş). | motor kısıtı |
 | düşük | orta | alt sınıf | kısmi | Ninja: Master Move | Ninja: Usta Hamle (`fighter/ninja:ustun-taktik`) | kısmi / partial | Paket kısmi işaretli; hangi parçanın eksik olduğu pakette yazmıyor (ilkellerde kısmi alan yok, metnin bir parçası ilkellere çevrilmemiş). | motor kısıtı |
 | düşük | orta | canavar eki | kısmi | Mummy Lord: Rotting Fist | Mummy Lord: Rotting Fist (`mummy-lord:Rotting Fist`) | (kartta durum etiketi yok) / (no status label on the card) | 24 saatte bir HP maksimumu azalması ve uzun dinlenme yasağı savaş dışı. | savaş dışı |
 | düşük | orta | canavar eki | kısmi | Mummy: Rotting Fist | Mummy: Rotting Fist (`mummy:Rotting Fist`) | (kartta durum etiketi yok) / (no status label on the card) | 24 saatte bir HP maksimumu azalması savaş dışı. | savaş dışı |
