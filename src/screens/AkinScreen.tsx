@@ -32,6 +32,7 @@ import { uyelikleriOf } from '../rules/odaUyeligi';
 import { AvatarBadge } from '../ui/Avatar';
 import { sheetClassLevel } from '../ui/classLabel';
 import { itemSummary } from '../ui/equipmentText';
+import { gucMetni } from '../ui/gucMetni';
 import { describeTr } from '../ui/trDesc';
 import { IconCrown, IconOnslaught } from '../ui/icons';
 import type { Session } from '../ui/session';
@@ -305,8 +306,8 @@ function Teklif(props: { j: JourneyState; onAnswer: (kabul: boolean) => void; on
 }
 
 /** Eşyanın ne yaptığı: katalog eşyasında güçlerinin metni (yalnız Türkçe yazılı), yoksa etki özeti ve açıklaması. */
-function esyaAciklama(it: Item): string {
-  const guc = getLang() === 'tr' ? it.katalog?.ozellikler.filter((o) => o.durum === 'calisir').map((o) => o.metin).join(' ') : '';
+export function esyaAciklama(it: Item): string {
+  const guc = getLang() === 'tr' ? it.katalog?.ozellikler.filter((o) => o.durum === 'calisir').map(gucMetni).join(' ') : '';
   const uyum = it.attunement ? ` ${t().equip.attunement}.` : '';
   if (guc) return `${guc}${uyum}`;
   const ozet = itemSummary(it);

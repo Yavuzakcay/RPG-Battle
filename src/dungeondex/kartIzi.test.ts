@@ -1,6 +1,7 @@
 /**
  * Görev METIN-DUZELT PR C kilit testi: hiçbir kartta geliştirici izi görünmez (kural sürümü, görev adı, dosya adı, kod sözcüğü).
- * Taranan: Dungeondex'in bütün kartları ve prospektüsleri, oluşturucunun eşya ve soy yazıları, alt sınıf yadigârları (TR ve EN).
+ * Taranan: Dungeondex'in bütün kartları ve prospektüsleri, oluşturucunun eşya ve soy yazıları, Akın'ın ödül kartı, alt sınıf
+ * yadigârları (TR ve EN).
  * Katalog eşyasında geliştirici notu veride `not` alanında kalır, karta çıkmaz; oyuncunun bilmesi gereken fark `oyuncuNotu`dur
  * (düz dille, kısmen çalışan her güçte zorunlu).
  */
@@ -9,6 +10,7 @@ import { classData, classes, items, loadClassData, loadMonsters, races, type Sub
 import { loadLocalFolder } from '../content/store';
 import { setExternalSubclasses, visibleSubclasses } from '../rules/subclasses';
 import { setLang, t, type Lang } from '../i18n';
+import { esyaAciklama } from '../screens/AkinScreen';
 import { itemDetail } from '../ui/equipmentText';
 import { lineageAbilityList, lineageLine } from '../ui/lineageText';
 import { buildDex, loadDexBosses, loadDexExtras } from './catalog';
@@ -62,7 +64,7 @@ describe('METIN-DUZELT PR C kilit: kartta geliştirici izi yok', () => {
     for (const id of Object.keys(OZELLIK_DATA.tur.kayitlar)) ekle(`prospektüs/tür/${id}`, turOzellikProspektus(id, P, lang));
     for (const id of Object.keys(OZELLIK_DATA.sinif.kayitlar)) ekle(`prospektüs/sınıf/${id}`, sinifOzellikProspektus(id, P, lang));
     for (const c of classes) for (const s of visibleSubclasses(c.id)) ekle(`prospektüs/alt sınıf/${s.id}`, altSinifProspektus(s, P, lang));
-    for (const it of items) ekle(`oluşturucu/eşya/${it.id}`, itemDetail(it));
+    for (const it of items) { ekle(`oluşturucu/eşya/${it.id}`, itemDetail(it)); ekle(`akın/ödül/${it.id}`, esyaAciklama(it)); }
     for (const r of races) for (const l of r.lineages ?? []) { const s = { raceId: r.id, lineageId: l.id, level: 20 }; ekle(`oluşturucu/soy/${r.id}/${l.id}`, [lineageLine(s), lineageAbilityList(s)]); }
     // Dosyanın başındaki açıklama kart değil.
     for (const [k, v] of Object.entries(lang === 'tr' ? yadigar : yadigarEn)) if (typeof v !== 'string') ekle(`yadigâr/${k}`, v);
