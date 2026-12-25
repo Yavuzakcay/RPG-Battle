@@ -187,7 +187,7 @@ export function placeProblem(state: BattleState, at: Offset, actor?: Pick<Combat
  * null (çağıran kendi tek altıgen denetimini yapar). Çağırma, ışınlanma, atlama ve sürükleme varışı bu tek denetimden geçer.
  */
 /** Kuyruk K73c: Forcecage sınırı kazarken de geçilmez (kafes/kutu altıgen kümesinin içi ile dışı arası). */
-function cageCrossed(state: BattleState, a: Offset, b: Offset): boolean {
+export function cageCrossed(state: BattleState, a: Offset, b: Offset): boolean {
   for (const z of state.map?.zones ?? []) {
     if (!z.cage) continue;
     if (z.hexes.some((h) => sameHex(h, a)) !== z.hexes.some((h) => sameHex(h, b))) return true;

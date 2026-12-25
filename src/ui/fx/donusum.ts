@@ -4,8 +4,8 @@
  *   dönüş (bırakma, biçim canı bitince, konsantrasyon düşünce, 0 HP); `diriltme`: ölmüş yaratık yeniden ayakta (Revivify, dirilten
  *   nefes, küllerinden doğma).
  * - PR-2: `faz` bossun faz geçişi, kendi renginde (görseli değişmeyen boss aynı figürle döner); `boy` boyut değişimi, silüetsiz
- *   (Size Shift; Large Form ve Enlarge/Reduce motorda yalnız süren etkidir, jetonun boyu değişmez: oynamaz); `uyanis` Celestial'ın
- *   Göksel Uyanış'ı; `uyanma` uyuyan ejderha.
+ *   (Size Shift; 189+ savaşta Large Form ve Enlarge/Reduce, bitişleri dahil: BOYUT-GERCEK); `uyanis` Celestial'ın Göksel Uyanış'ı;
+ *   `uyanma` uyuyan ejderha.
  * - Ele geçirme (`shape.possession`) biçim değişimi sayılmaz. Gaseous Form ve Alter Self kapsam dışı (kullanıcı kararı).
  * - Animasyon yalnız "önceki hâl"i taşır; yeni hâl her çizimde güncel durumdan okunur, bu yüzden art arda olayda son biçim doğru kalır.
  * Süreler ve sprite'lar data/efekt-baglama.json `donusumAnim`; boss rengi data/canavar-efekt.json `faz`.

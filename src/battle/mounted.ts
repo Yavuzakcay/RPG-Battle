@@ -46,6 +46,8 @@ import { bodyAt, covers, isMultiHex53 } from './body';
 import type { BattleEvent, BattleState, Combatant } from './types';
 import { adjacentFt, adjacentHexes, ftToHex } from '../rules/hexScale';
 import { uzak166 } from './mesafe166';
+import { binekUyar, inisYeri } from './boyut';
+import { boyutOn } from './boyutSurum';
 
 /** Binme/inme maliyeti (altıgen). 68+: hızın yarısı 5 ft'e aşağı, en az 1 altıgen (B3); öncesi yukarı yuvarlama. */
 const halfSpeed = (state: Pick<BattleState, 'kuralSurumu' | 'hexFeet'>, c: Combatant) => (binekOn(state) ? Math.max(1, Math.floor(ftToHex(c.speed / 2, state))) : Math.ceil(ftToHex(c.speed / 2, state)));
@@ -235,6 +237,12 @@ function riderCleanup68(state: BattleState, rng: Rng, before: BattleState | unde
     if (binekMb4On(state) && isMultiHex53(state, m) && m.pos && stackFitProblem(state, m, m.pos)) {
       const at = spot(m) ?? c.pos;
       if (at) out.push({ type: 'dismounted', actorId: c.id, at, cost: 0 });
+      continue;
+    }
+    // Görev BOYUT-GERCEK (189+; SRD "at least one size larger than you"): boyut etkisi (Large Form, Enlarge/Reduce) binici ile bineğin
+    // boylarını uymaz yaptıysa binici save'siz, bütün gövdesinin sığdığı en yakın yere iner.
+    if (boyutOn(state) && m.pos && !binekUyar(c, m) && [state, before].some((s) => [c.id, m.id].some((id) => s?.combatants[id]?.boyutAsil !== undefined))) {
+      out.push({ type: 'dismounted', actorId: c.id, at: inisYeri(state, c, m) ?? spot(m) ?? m.pos, cost: 0 });
       continue;
     }
     // Ölü ya da kaybolmuş binek (B10): save'siz iner.

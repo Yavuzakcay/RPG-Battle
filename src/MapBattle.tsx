@@ -35,7 +35,7 @@ const featHex = (f: UsableFeature | undefined): 'hex' | 'after' | null => (!f ? 
 import { needSensed } from './battle/imza54';
 import { changeFloorProblem, floorLinkOf } from './battle/floors';
 import { metamagicProblem, TRANSMUTE_TYPES } from './battle/sorcerer';
-import { overchannelProblem, palmEnding, quiveringOf } from './battle/apex';
+import { buyumeyeYerYok, overchannelProblem, palmEnding, quiveringOf } from './battle/apex';
 import { mountProblem } from './battle/mounted';
 import { dismountOptions } from './ui/dismountOptions';
 import { swallowedOnTop, swallowedStack } from './ui/swallowUi';
@@ -2316,6 +2316,8 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
       : { key: f.key, label: N.featureName[f.key] ?? f.name,
         reason: featHex(f) === 'hex' ? (f.resource && resourceLeft(actor, f.resource) <= 0 ? Y.poolEmpty : undefined)
           : featureProblem(state, actor, { feature: f.key }) ?? why({ type: 'use_feature', actorId, feature: f.key }) ?? undefined,
+        // Görev BOYUT-GERCEK: Large Form'a yer yoksa öğe gizlenmez, nedeni yazar.
+        ...(!actor.economy.bonus && buyumeyeYerYok(state, actor, f) ? { goster: true } : {}),
         act: () => (f.effect.kind === 'sanctuary' || featHex(f) === 'hex'
           // Kuyruk 19 (11–20): Nature's Sanctuary küpünün merkezi (varken taşıma) altıgenle seçilir.
           ? (reset(), setPickHexCmd({ make: (h) => ({ type: 'use_feature', actorId, feature: f.key, to: h }) }), setMode('pickHex'), setMenuOpen(false))
@@ -2426,7 +2428,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
       // Görev OYUNCU-HEDEF-DOST: seçili dost hedef (kendisi değil) onaylı `crossSide` ile (yutma, çekme, hedefli yetenek).
       const ally = !foe && targetId && targetId !== actorId && state.combatants[targetId]?.side === actor.side ? targetId : undefined;
       // Görev KATALOG-GUC-TAM (109): Size Shift seçenekleri (şu anki boyut dışında).
-      const opts: Array<string | undefined> = a.kind === 'resize' ? ['T', 'S', 'M', 'L', 'H', 'G'].filter((x) => x !== actor.size)
+      const opts: Array<string | undefined> = a.kind === 'resize' ? ['T', 'S', 'M', 'L', 'H', 'G'].filter((x) => x !== (actor.boyutAsil ?? actor.size))
         : a.kind === 'grant' && (a.grant?.length ?? 0) > 1 ? a.grant ?? []
           // Görev MAHSER-YOL-A PR2 (164+): Hellfire'ın bir Fireball'ı yerine geçebilen büyüler.
           : a.alternatif && (state.kuralSurumu ?? 1) >= 164 ? [undefined, ...a.alternatif.map((x) => x.spell)] : [undefined];
@@ -3501,8 +3503,8 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                 {rows.length === 0 && <small>{N.noSpecialHere}</small>}
                 <div className="menu-scroll">
                   {rows.map((it) => (
-                    <button key={it.key} title={actionHint(it.key) || undefined} aria-label={`${it.label}${it.cost ? ` (${N.fast})` : ''}`} onClick={() => it.act()}>
-                      <span>{it.label}{it.cost && <i className="cost-badge" title={N.fast}>{N.fastMark}</i>}</span>
+                    <button key={it.key} title={actionHint(it.key) || undefined} aria-label={`${it.label}${it.cost ? ` (${N.fast})` : ''}${it.reason ? `: ${loc(it.reason)}` : ''}`} disabled={!!it.reason} onClick={() => it.act()}>
+                      <span>{it.label}{it.cost && <i className="cost-badge" title={N.fast}>{N.fastMark}</i>}{it.reason && <small className="menu-neden">{loc(it.reason)}</small>}</span>
                     </button>
                   ))}
                 </div>
