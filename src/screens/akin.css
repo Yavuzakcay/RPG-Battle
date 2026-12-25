@@ -17,6 +17,19 @@
 .akin-uye:disabled { cursor: default; }
 .akin-uye > span, .akin-odul > button > span:last-child, .akin-odul-bas > span { display: grid; gap: 2px; min-width: 0; }
 .akin-uye small, .akin-kart small, .akin-odul small { color: var(--mute); }
+/* Malek Koşusu: biyomların altında ayrı kart ve teklif sahnesi. */
+.akin .akin-biyom.malek { grid-column: 1 / -1; height: 104px; margin-top: 6px; }
+.akin-biyom.malek > span > span { display: grid; }
+.akin-biyom.malek em { font-style: normal; font-size: 13px; color: #ffb27a; }
+.akin-teklif { display: grid; gap: 10px; }
+.akin-sahne { position: relative; height: clamp(210px, 34vw, 320px); overflow: hidden; border-radius: 12px; background: #1c2417; }
+.akin-sahne img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; }
+.akin-sahne img.kara { position: absolute; left: 50%; bottom: 12%; width: auto; height: 74%; transform: translateX(-50%); object-fit: contain; filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.55)); }
+.akin-sahne small { position: absolute; left: 8px; bottom: 8px; padding: 3px 8px; border-radius: 8px; background: rgba(8, 6, 4, 0.72); color: #fff; }
+.akin-teklif blockquote { margin: 0; padding: 2px 0 2px 12px; border-left: 3px solid #e8781e; font-size: 17px; line-height: 1.45; }
+.akin-donus { font-weight: 600; }
+.akin-onay { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.akin-onay p { flex: 1 1 100%; }
 /* AKIN-BIYOM: "Nerede?" kartları. Telefonda iki sütun (Karışık iki sütun kaplar), geniş ekranda üç. */
 .akin header h1 small { font-weight: 400; font-size: 0.62em; color: var(--mute); }
 .akin-nerede { display: grid; gap: 8px; }

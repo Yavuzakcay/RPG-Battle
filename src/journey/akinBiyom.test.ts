@@ -17,12 +17,12 @@ import { crXp, regionEncounter, regionMonsters } from './encounter';
 const LISTE: Record<string, [string[], string]> = {
   orman: [['orman-heykel-golu', 'orman-kemik-acikligi', 'orman-oduncu-kampi', 'orman-ork-kampi', 'orman'], 'orman-aciklik'],
   buzul: [['buzul-acik', 'buzul-kamp', 'buzul-kayalik'], 'buzul-tapinak'],
-  dag: [['dag-kayalik', 'dag-kopru', 'dag-nobetci'], 'dag-karakol'],
+  dag: [['dag-kayalik', 'dag-kopru', 'dag-nobetci', 'dag-arena'], 'dag-karakol'],
   bataklik: [['batak-adalar', 'batak-cukur', 'batak-kamp'], 'batak-kale'],
   col: [['col-gemi-enkazi', 'col-kanyon-nehri', 'col-sutun-harabesi', 'col-vaha'], 'col-ejder-mezari'],
   yeralti: [['derinlikler-lav-salonu', 'derinlikler-magara-karakol', 'derinlikler-mantar-magarasi', 'orman-heykel-magarasi', 'yeralti-nehri'], 'derinlikler-buyuk-magara'],
-  volkan: [['isinlanma-salonu', 'kanyon-koprusu', 'volkan', 'volkanik-demirhane'], 'lav-tapinagi'],
-  yerlesim: [['kale-ic-avlu', 'kale-onu', 'kasaba-demirci-tapinak', 'kasaba-han'], 'beyaz-sehir-saray-avlusu'],
+  volkan: [['isinlanma-salonu', 'kanyon-koprusu', 'volkan', 'volkanik-demirhane', 'volkan-hazine'], 'lav-tapinagi'],
+  yerlesim: [['kale-ic-avlu', 'kale-onu', 'kasaba-demirci-tapinak', 'kasaba-han', 'kale-esas-kare', 'kale-esas-altigen'], 'beyaz-sehir-saray-avlusu'],
 };
 const dort = (lv: number) => [lv, lv, lv, lv];
 const secim = (lv: number, zorluk: AkinSecim['zorluk'] = 'normal', uzunluk: AkinSecim['uzunluk'] = 5): AkinSecim => ({ zorluk, uzunluk, levels: dort(lv) });
@@ -45,7 +45,7 @@ describe('biyom verisi', () => {
   });
   it('kapak görselleri hazır (dosya adı)', () => {
     const adlar = Object.keys(import.meta.glob('/public/akin/*.webp')).map((f) => f.replace(/^.*\/|\.webp$/g, ''));
-    expect(adlar.sort()).toEqual(['karisik', ...Object.keys(LISTE)].sort());
+    expect(adlar.sort()).toEqual(['karisik', 'malek', ...Object.keys(LISTE)].sort());
   });
   it('yeni haritalarda Game Master isteyen ya da düşman ekleyen kural kapalı; kapatılan her kural haritada var', () => {
     const GM = ['eruption', 'lavaRise', 'swell', 'avalanche', 'flashFlood', 'floorLink', 'waterfall', 'boneRise', 'wormAmbush', 'iceSeal', 'hornAlarm', 'hornReinforce', 'sleepingDragon', 'lairEruption'];
