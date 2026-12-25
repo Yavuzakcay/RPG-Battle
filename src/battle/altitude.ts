@@ -462,7 +462,8 @@ function staysUp(state: BattleState, c: Combatant): boolean {
   if (flySpeed(c) <= 0) return !!c.effects?.some((e) => e.airborne);
   // Görev WS91 (91+; SRD s. 183 "Flying": "You can stay aloft in those circumstances if you can hover"): Hover'lı canavar.
   if (shape91On(state) && c.hp > 0 && c.traits?.includes('hover')) return true;
-  return !c.conditions.includes('Prone') && !isIncapacitated(c.conditions) && !speedZero(c.conditions);
+  // KUCUK-MOTOR 2 (199+): aura hızı 0 yaptıysa (Korku Aurası) havada kalamaz.
+  return !c.conditions.includes('Prone') && !isIncapacitated(c.conditions) && !speedZero(c.conditions) && !c.auraHizSifir;
 }
 
 // Komut sonu: düşüş, süzülerek iniş, nesnenin inişi.

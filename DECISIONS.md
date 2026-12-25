@@ -12,6 +12,57 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Bilinen sınır (var olan ilkel):** Floating Grimoire'ın yuvası, öbür yuva eşyaları gibi, en çok 4. seviyenin en yüksek yuvasına eklenir; motor o yuvanın harcanmış olduğunu denetlemez.
 - **İkon:** ruh çuvalının ağzındaki gri duman ve geyik tacındaki iki küçük macenta boşluk manifestteki `zeminBoya` ile temizlendi; çizimler yeniden boyanmadı.
 - **PR 2** (bütün canavarların eşyası) bu PR birleşince.
+## KUCUK-MOTOR 2: on iki alt sınıf işi (2026-12-25; kural sürümü 199, kayıt ve oda protokolü sürümü aynı)
+
+- **Kapsam (kullanıcı kararı):** 11–19. maddeler + PR 1'de sorulan Taş Perde, Zırh Kıran Lanet, Siper Ezgisi. Ölçü Türkçe kart; kartta olmayan sayı TR ve EN karta eklendi.
+- **Fıçı Dansı:** Flurry of Blows yapılınca (isabet beklenmez) o tur Disengage ve +10 ft; eskiden hep açık olan +10 ft kalktı.
+- **Ejder Soluğu:** beş element; seçim o turun nefesine ve silahsız/Monk silahı vuruşlarına işler, tur bitince kalkar. Nefesten önce ayrı bedava düğmeyle de seçilir; seçiliyse nefes yeniden sormaz. Koni 11. seviyede 30 ft. Karta 17. seviyedeki 3d10 da yazıldı (oyunda zaten vardı).
+- **Korku Aurası:** hız 0 ve hasar yalnız **senden** korkana (eskiden hasarda korkunun kaynağına bakılmıyordu).
+- **Merhamet Elçisi:** her isabette, tepki harcamadan, aldığın hasarın yarısı aynı türde. "Tüm hasarlara Direnç" listesinde Psychic eksikti, eklendi.
+- **Kök Hışmı ve Ölülere Hükmet:** ikişer düğme, Channel Divinity hakkı ortak. Uygun hedef yoksa hak harcanmaz. Hükmette CR paladin seviyesinden düşük olmalı (çoklu sınıfta paladin seviyesi), efsanevi yaratık, Legendary Resistance'ı olan ve boss profilli kâğıt hariç; yenisi tutunca önceki serbest, tutmazsa önceki kalır. Etki savaş durumunda yaşar, savaş bitince kendiliğinden biter.
+- **Efsunlu Baskın:** turun ilk büyüsündeki bütün kurtarmalar (alan dahil; yapanın kendisi hariç); silah isabetine bağlı eski etki kalktı.
+- **Peri Cazibesi:** WIS eki karakter kâğıdında bütün CHA becerilerine (en az 0); kâğıttan geldiği için sürümden bağımsız.
+- **Taş Perde:** isabet eden d20 yeniden atılır, yeni zar geçerli (kritik de gidebilir, gelebilir). Vakit Kaydırma ile aynı yol; ikisi de varsa sırayla sorulur.
+- **Zırh Kıran Lanet:** "lanetlediğin" = senin Hex'in, Bestow Curse'ün ya da Sonsuz Lanet'in. d6 tepki verilince atılır, tutmazsa da tepki harcanır.
+- **Siper Ezgisi:** saldırı dışı hasarda da sorulur; her yuva seviyesi ayrı seçenek (Pact yuvası dahil), istemde kalan hasar yazar. Yapay zekâ yeten en küçük yuvayı seçer; 10'dan az ve öldürmeyen hasara harcamaz (`data/yapay-zeka.json` `yz199`).
+- **Eski kayıtlar:** yeni davranış paketin `s199` katmanında ve `surumMin: 199` ilkellerinde; 198 ve altında başlamış savaş aynen sürer.
+- **Denge:** ölçülmedi; `DENGE.md` "KUCUK-MOTOR" listesine eklendi.
+- **Doğrulama:** `src/battle/kucukMotor199.test.ts` (her satır gerçek motorla, 198 karşılaştırması, replay), regresyon `src/sim/kucukMotor199Regresyon.test.ts` (dokunulan alt sınıf yokken 199 = 198), typecheck, aktarıcı denetimi, build, check:harita. check:ses atlandı (ilgisiz).
+## GORUNUM-SIRASI-2: düşman zincirinde her sonuç kendi zarı durunca (2026-12-25; yalnız görünüm, kural, kayıt ve oda protokolü sürümü aynı)
+
+- **Eski sınır kalktı:** "Düşmanlar oynasın" zincirinde sonraki düşmanın turu 0,2–0,4 sn sonra geldiği için öncekinin sonucu zarından önce görünüyor, tepsi ise dört düşmanın zarını tek tek 12 saniyede bitiriyordu.
+- **Sıra:** dokunmadan gelen her tur öncekinin son sonucundan sonra başlar, kendi zarı durunca görünür (`src/ui/gorunumSirasi.ts` `kuyrugaEkle`). Oyun ve yapay zekâ beklemez.
+- **En çok 1,5 saniye** (`data/gorunum-sirasi.json` `gecikmeMs`): yapay zekânın oynattığı turun son sonucu, turun gelişinden en çok bu kadar sonra. Sığdırmak için zarlar kısalır; pay, sırada bekleyen düşman sayısına bölünür. Buna rağmen sınırı aşacak eski sonuçlar sırayla hemen gösterilir. Oyuncunun kendi komutunda zar hızı aynı.
+- **Oyuncunun sırası gelince:** sıra oyuncuya son düşmanın turuyla aynı anda geçer. O an hemen son hâle geçilseydi zincirde hiçbir zar beklenmezdi; bu yüzden kalan sonuçlar en çok 1,5 saniyede biter, oyuncu dokunursa ya da tuşa basarsa hemen.
+- **Hemen son hâl:** dokunuş, tuş, açık zar ya da tepki istemi, gizli sekme, savaş sonu, kayıt açma, odaya dönüş, kapalı zar animasyonu. Bekleyen sayı, işaret ve efektler de o an başlar, tepsideki zarlar kalkar.
+- **Dostlar ve oda:** aynı yol. Tur, olaylarından tanınır (bir yaratığın eylemi ve tur sonu tek pakette), böylece izleyen cihazda da çalışır; odada komut komut gelen çağrı ve yoldaş turu da sıraya girer.
+- **Tek zaman:** can, sayı, işaret, efekt, dönüşüm, titreşim ve zar tepsisi aynı saatten okur; saat, çizim ekrana çıkınca başlar.
+- **Doğrulama:** `src/ui/gorunumSirasi.test.ts` (gerçek motor), `node scripts/gorunum-sirasi-e2e.mjs` (zincir, izleyici, dokunuş sahneleri).
+
+## KUCUK-MOTOR 1: dokuz alt sınıf işi (2026-12-25; kural sürümü 198, kayıt ve oda protokolü sürümü aynı)
+
+- **Kapsam (kullanıcı kararı):** denetimde "Küçük motor işi" diye ayrılan 23 madde üç PR'da; bu ilki, 1–9. maddeler. Ölçü Türkçe kart.
+- **Gerçek dezavantaj:** Kör Eden Parıltı, Koruyucu Hale, Karanlık Geçiş ve Psişik Kalkan isabet eden saldırıyı kesin ıskaya çeviriyordu. Artık zar atılmadan önce sorulur, saldırı dezavantajlı atılır; tepki sonuç ne olursa olsun harcanır (SRD tepki kalıbı). Saldırı zaten dezavantajlıysa sorulmaz; avantajı götürür. Çok ışınlı büyüde her ışın ayrı saldırıdır, tepki bir ışına yeter. Silah, canavar, fırsat, hazırlanan ve büyü saldırısı aynı yoldan.
+- **Psişik Kalkan:** bu tepkiyle ıskalatınca sahibinin sonraki saldırısı (silah ya da büyü) avantajlı, bir kez.
+- **Büyü saldırısı isabeti:** Gecikmeli Darbe ve Korku Kılığı bütün büyü saldırılarında (başka sınıfın büyüsü, Hazırla ile salınan, Vampiric Touch'ın yinelenen vuruşu).
+- **Tek mühür:** Gecikmeli Darbe'de hedefte tek mühür; hangi yolla ve hangi Paradoks vurursa vursun yenisi eskisinin yerine geçer.
+- **"Sonraki turunun sonu":** Küllerinden Doğuş körlüğü, Korku Kılığı ve Gecikmeli Darbe taşıyanın kendi SONRAKİ turunun sonunda biter; kendi turunda konduysa o tur sayılmaz.
+- **Gerçek Charmed:** Gölge İrfanı ve Peri Cazibesi'nde büyülenen sahibine saldıramaz. Peri Cazibesi iki düğme (Korkut, Büyüle), hak ortak.
+- **Küllerinden Doğuş savaşta bir kez** (kullanıcı kararı); Şifa Pınarı bedeli aynı.
+- **Kara Sayıklama:** tur sonunda tek WIS zarı üç durumu birden bitirir.
+- **Vakit Kaydırma:** düşmanın tutan saldırı ya da kurtarma zarı kesin başarısız sayılmaz, yeniden atılır; yeni zar geçerlidir (kritik de gidebilir, gelebilir). Sahibine sorulur.
+- **Anka Kıyameti (madde 10) yapılmadı** (kullanıcı kararı): 0 HP'de infilak ve hemen %50 canla kalkma kalır; kart "sonraki tur" diyordu, metin düzeldi.
+- **Dokunulmayan:** kesin ıskayı kullanan öbür beş özellik (Taş Perde, Zırh Kıran Lanet, Kader Saptırma, Sahte Ben, Siper Ezgisi) onaylı listede yoktu, aynı.
+- **Eski kayıtlar:** yeni davranış yalnız paketin `s198` katmanında; 197 ve altında başlamış savaş aynen sürer.
+- **Denge:** ölçülmedi; güçlenen ve zayıflayan alt sınıflar `DENGE.md`'de tek liste.
+- **Doğrulama:** `src/battle/kucukMotor198.test.ts` (her madde gerçek motorla, 197 karşılaştırması, replay), regresyon `src/sim/kucukMotor198Regresyon.test.ts` (dokunulan alt sınıf yokken 198 = 197), typecheck, aktarıcı denetimi, build. check:harita ve check:ses atlandı (ilgisiz).
+## ALT-SINIF-VERI-1 PR 4: paket açıklamalarının İngilizcesi (2026-12-25; yalnız metin, kural, kayıt ve oda protokolü sürümü aynı)
+
+- **Kapsam:** `icerik/ek-*.json`'da İngilizcesi Türkçe kalan 286 açıklama ve 95 alt sınıf rolü çevrildi (görev yazılırken 350 açıklamaydı; aradaki 64'ü önceki PR'larda kartlarıyla çevrildi). Türkçe metin, ad, ilkel ve etiket değişmedi.
+- **Ölçü Türkçe kart:** sayı, menzil, süre ve hak aynen; kartta olmayan bilgi eklenmedi. Oyunun kartın bir kısmını yapmadığı satırlarda çeviri de kartı izler (durum `ALT-SINIF-METIN-DENETIM.md`).
+- **Tek fark:** Soy Duvarı'nı eski adıyla (Ruh Kalkanı) anan Yansıyan Hınç'ın İngilizcesi bugünkü adı yazar (Lineage Wall); "GM onayıyla" → "with the Game Master's approval".
+- **Kilit testi `src/content/paketEn.test.ts`:** açıklama ya da rolün `en`'i boş, `tr` ile aynı ya da Türkçe harfliyse kırmızı. Adlar kapsam dışı; iki dilde aynı kalan özel ad `OZEL` listesinde (Gülbank).
+- **Doğrulama:** typecheck, içerik ve ekran testleri, `check:icerik`, build. check:harita ve check:ses atlandı (ilgisiz).
 ## GORUNUM-SIRASI: savaş ekranı sonucu zar durmadan göstermez (2026-12-25; yalnız görünüm, kural, kayıt ve oda protokolü sürümü aynı)
 
 - **Hata:** zarlar dönerken can çubuğu düşmüş, ölen düşman kaybolmuş, durum rozeti ve büyünün alevi belirmiş oluyordu; hasar sayısı ve ✔/✖ işareti ise zardan sonra geliyordu.

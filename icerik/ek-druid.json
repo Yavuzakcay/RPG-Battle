@@ -229,7 +229,7 @@
       },
       "role": {
         "tr": "Rüya Şifası & Boyut",
-        "en": "Rüya Şifası & Boyut"
+        "en": "Dream Healing & Dimension"
       },
       "features": [
         {
@@ -241,7 +241,7 @@
           },
           "description": {
             "tr": "Seviyen kadar d6 şifa havuzu kazanır, Bonus eylemle 60 ft'ten can ve Geçici Can basarsın.",
-            "en": "Seviyen kadar d6 şifa havuzu kazanır, Bonus eylemle 60 ft'ten can ve Geçici Can basarsın."
+            "en": "You gain a healing pool of d6s equal to your level, and as a Bonus Action you restore Hit Points and grant Temporary Hit Points from up to 60 ft away."
           },
           "status": "calisir",
           "ilkeller": [
@@ -280,7 +280,7 @@
           },
           "description": {
             "tr": "Savaş haritasında 10 ft aura açar; içindeki dostlar Gizlilik ve kurtarma zarlarına +5 bonus alır.",
-            "en": "Savaş haritasında 10 ft aura açar; içindeki dostlar Gizlilik ve kurtarma zarlarına +5 bonus alır."
+            "en": "You open a 10 ft aura on the battle map; allies inside gain a +5 bonus to Stealth and saving throws."
           },
           "status": "hikaye"
         },
@@ -293,7 +293,7 @@
           },
           "description": {
             "tr": "Bonus eylemle kendini 60 ft veya dokunduğun dostunu 30 ft öteye ışınlarsın.",
-            "en": "Bonus eylemle kendini 60 ft veya dokunduğun dostunu 30 ft öteye ışınlarsın."
+            "en": "As a Bonus Action you teleport yourself up to 60 ft, or an ally you touch up to 30 ft."
           },
           "status": "calisir",
           "ilkeller": [
@@ -323,7 +323,7 @@
           },
           "description": {
             "tr": "Yuva harcamadan günde 1 kez haritadaki boş bir noktaya Işınlanma Çemberi açarsın.",
-            "en": "Yuva harcamadan günde 1 kez haritadaki boş bir noktaya Işınlanma Çemberi açarsın."
+            "en": "Once per day, without expending a slot, you open a Teleportation Circle at an empty point on the map."
           },
           "status": "calisir",
           "ilkeller": [
@@ -355,7 +355,7 @@
       },
       "role": {
         "tr": "Hayvan Çağırma / Totem",
-        "en": "Hayvan Çağırma / Totem"
+        "en": "Animal Summoning / Totem"
       },
       "features": [
         {
@@ -367,7 +367,7 @@
           },
           "description": {
             "tr": "Ayı (Temp HP), Şahin (Saldırı avantajı), Kurt (Şifa aurası) ile 1 dk alan desteği sağlarsın.",
-            "en": "Ayı (Temp HP), Şahin (Saldırı avantajı), Kurt (Şifa aurası) ile 1 dk alan desteği sağlarsın."
+            "en": "With the Bear (Temp HP), Hawk (attack Advantage), or Wolf (healing aura) you provide area support for 1 minute."
           },
           "status": "calisir",
           "ilkeller": [
@@ -442,7 +442,7 @@
           },
           "description": {
             "tr": "Canın 0'a düşüp bayılınca seni koruması için anında 4 koruyucu hayvan belirir.",
-            "en": "Canın 0'a düşüp bayılınca seni koruması için anında 4 koruyucu hayvan belirir."
+            "en": "When you drop to 0 Hit Points and fall Unconscious, 4 guardian animals instantly appear to protect you."
           },
           "status": "calisir",
           "ilkeller": [
@@ -467,7 +467,7 @@
       },
       "role": {
         "tr": "Alev Ruhu / Yeniden Doğuş",
-        "en": "Alev Ruhu / Yeniden Doğuş"
+        "en": "Flame Spirit / Rebirth"
       },
       "features": [
         {
@@ -479,7 +479,7 @@
           },
           "description": {
             "tr": "Dönüşüm yakıp Alev Ruhu çağırırsın (Belirirken 2d6 Ateş vurur, uzaktan alev sıkar veya ışınlar).",
-            "en": "Dönüşüm yakıp Alev Ruhu çağırırsın (Belirirken 2d6 Ateş vurur, uzaktan alev sıkar veya ışınlar)."
+            "en": "You spend a Wild Shape use to summon a Flame Spirit (it deals 2d6 Fire as it appears, then shoots flame from a distance or teleports)."
           },
           "status": "calisir",
           "ilkeller": [
@@ -512,7 +512,7 @@
           },
           "description": {
             "tr": "Ruh sahadayken attığın Ateş hasarı ve Şifa büyüleri +1d8 ekstra zar kazanır.",
-            "en": "Ruh sahadayken attığın Ateş hasarı ve Şifa büyüleri +1d8 ekstra zar kazanır."
+            "en": "While the spirit is on the field, your Fire damage and healing spells gain an extra +1d8."
           },
           "status": "calisir",
           "ilkeller": [
@@ -534,7 +534,7 @@
           },
           "description": {
             "tr": "Ölen düşman yerde kor bırakır; dost basarsa iyileşir, düşman basarsa Ateş hasarı yer.",
-            "en": "Ölen düşman yerde kor bırakır; dost basarsa iyileşir, düşman basarsa Ateş hasarı yer."
+            "en": "An enemy that dies leaves an ember on the ground; an ally who steps on it is healed, an enemy who steps on it takes Fire damage."
           },
           "status": "calisir",
           "ilkeller": [
@@ -622,7 +622,7 @@
       },
       "role": {
         "tr": "Savaş Dönüşümü / Tank",
-        "en": "Savaş Dönüşümü / Tank"
+        "en": "Battle Transformation / Tank"
       },
       "features": [
         {
@@ -677,7 +677,7 @@
           },
           "description": {
             "tr": "Hayvan formundaki tüm pençe ve diş vuruşların büyülü sayılır.",
-            "en": "Hayvan formundaki tüm pençe ve diş vuruşların büyülü sayılır."
+            "en": "All your claw and bite strikes in animal form count as magical."
           },
           "status": "calisir",
           "ilkeller": [
@@ -768,7 +768,7 @@
       },
       "role": {
         "tr": "Mantar / Zombi",
-        "en": "Mantar / Zombi"
+        "en": "Fungus / Zombie"
       },
       "features": [
         {
@@ -827,7 +827,7 @@
           },
           "description": {
             "tr": "Yanında ölen yaratığı 1 HP'lik Mantar Zombisi olarak anında ayağa kaldırırsın.",
-            "en": "Yanında ölen yaratığı 1 HP'lik Mantar Zombisi olarak anında ayağa kaldırırsın."
+            "en": "You instantly raise a creature that dies near you as a Mushroom Zombie with 1 HP."
           },
           "status": "calisir",
           "ilkeller": [
@@ -852,7 +852,7 @@
           },
           "description": {
             "tr": "30 ft öteye kör edici ve hasar verici zehirli spor alanı fırlatırsın.",
-            "en": "30 ft öteye kör edici ve hasar verici zehirli spor alanı fırlatırsın."
+            "en": "You launch an area of poisonous spores up to 30 ft away that blinds and deals damage."
           },
           "status": "calisir",
           "ilkeller": [
@@ -928,7 +928,7 @@
       },
       "role": {
         "tr": "Yıldız Formları / Uzak Büyücü",
-        "en": "Yıldız Formları / Uzak Büyücü"
+        "en": "Star Forms / Ranged Caster"
       },
       "features": [
         {
@@ -940,7 +940,7 @@
           },
           "description": {
             "tr": "Okçu (Bonus eylemle 1d8 Radiant), Kadeh (+1d8 şifa), Ejderha (Konsantrasyonda 9 altı zarlar 10 sayılır).",
-            "en": "Okçu (Bonus eylemle 1d8 Radiant), Kadeh (+1d8 şifa), Ejderha (Konsantrasyonda 9 altı zarlar 10 sayılır)."
+            "en": "Archer (1d8 Radiant as a Bonus Action), Chalice (+1d8 healing), Dragon (on Concentration, rolls of 9 or lower count as 10)."
           },
           "status": "calisir",
           "ilkeller": [
@@ -967,7 +967,7 @@
           },
           "description": {
             "tr": "Zar atan hedefe Tepkiyle +1d6 ekler veya -1d6 düşerek kaderi bükersin.",
-            "en": "Zar atan hedefe Tepkiyle +1d6 ekler veya -1d6 düşerek kaderi bükersin."
+            "en": "As a Reaction you bend fate, adding +1d6 to or subtracting 1d6 from the roll of a creature rolling a die."
           },
           "status": "calisir",
           "ilkeller": [
@@ -993,7 +993,7 @@
           },
           "description": {
             "tr": "Yıldız zarları 2d8 olur; formlar arası her tur başı ücretsiz geçiş yaparsın.",
-            "en": "Yıldız zarları 2d8 olur; formlar arası her tur başı ücretsiz geçiş yaparsın."
+            "en": "Your star dice become 2d8, and at the start of each turn you switch between forms for free."
           },
           "status": "calisir",
           "ilkeller": [
@@ -1016,7 +1016,7 @@
           },
           "description": {
             "tr": "Formdayken büyülü olmayan fiziksel hasarlara karşı Direnç kazanırsın.",
-            "en": "Formdayken büyülü olmayan fiziksel hasarlara karşı Direnç kazanırsın."
+            "en": "While in a form you have resistance to nonmagical physical damage."
           },
           "status": "calisir",
           "ilkeller": [

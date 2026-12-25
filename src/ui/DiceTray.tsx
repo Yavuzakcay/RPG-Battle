@@ -23,8 +23,13 @@ import { sus } from './sus';
 const Dice3D = sus(() => import('./dice3d/Dice3D'));
 import { t } from '../i18n';
 
-/** `themeId`: bu atışın zar teması (SD9: atıcıya göre); yoksa tepsinin varsayılan teması. */
-export interface TrayItem { id: number; roll: DiceRoll; title: string; themeId?: string }
+/**
+ * `themeId`: bu atışın zar teması (SD9: atıcıya göre); yoksa tepsinin varsayılan teması. GORUNUM-SIRASI-2: `sure` bu grubun kendi süresi
+ * (arka arkaya gelen turlarda kısalır), `bas` paketinin başladığı an (`performance.now`): o an gelince öndeki, sonucu artık görünmüş zarlar bırakılır.
+ */
+export interface TrayItem { id: number; roll: DiceRoll; title: string; themeId?: string; sure?: { spin: number; show: number }; bas?: number }
+/** Bundan kısa dönüşte 3D atış okunmaz: 2D (ms). */
+const UC_BOYUT_EN_AZ = 500;
 
 const SHAPES: Record<number, string> = {
   4: '50,8 94,88 6,88',
@@ -80,8 +85,8 @@ export default function DiceTray(props: {
   allow3d?: boolean;
 }) {
   const [, rerender] = useState(0);
-  const { items, timings } = props;
-  const cur = items[0];
+  const { items } = props;
+  const cur = items[0], timings = cur?.sure ?? props.timings, allow3d = props.allow3d && !(cur?.sure && cur.sure.spin < UC_BOYUT_EN_AZ);
   // SD9: tema atışa göre (atıcının zarı); tema ya da görseli yoksa Klasik yedek (`resolveDice`/`broken`).
   const theme = cur?.themeId ? diceThemeOf(cur.themeId) : props.theme;
   // Temanın bütün zarları tepsi ilk açılınca önceden yüklenir (tembel; ana parçada değil).
@@ -103,7 +108,7 @@ export default function DiceTray(props: {
       ? window.setInterval(() => setFlicker(roll.values.map(() => 1 + Math.floor(Math.random() * roll.sides))), 70) : null;
     // Ses (Görev S): atış anında tekli/çoklu zar sesi; 3D'de sekme ve durma sesini Dice3D yayınlar, 2D'de durma burada.
     emitDiceSound({ type: 'throw', sides: roll.sides, count: roll.values.length });
-    const threeD = props.allow3d && timings.spin > 0 && !!theme.three;
+    const threeD = allow3d && timings.spin > 0 && !!theme.three;
     const settle = () => {
       if (threeD) return;
       const v = roll.values[keptIndex(roll)] ?? 0;
@@ -115,6 +120,14 @@ export default function DiceTray(props: {
     return () => { if (tick) window.clearInterval(tick); window.clearTimeout(toShow); window.clearTimeout(done); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [cur?.id, timings.spin, timings.show]);
+  // Sıradaki paketin anı gelince ondan öncekiler bırakılır: tepside hep sonucu beklenen zar döner.
+  const sira = items.findIndex((x, i) => i > 0 && x.bas !== undefined), sonraki = items[sira];
+  useEffect(() => {
+    if (!sonraki) return;
+    const t = window.setTimeout(() => { for (const x of items.slice(0, sira)) props.onDone(x.id); }, Math.max(0, sonraki.bas! - performance.now()));
+    return () => window.clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [sonraki?.id, sira]);
   // Dokununca atla: tıklamayı yutmaz, yalnızca kuyruğu boşaltır.
   useEffect(() => {
     if (!cur) return;
@@ -140,7 +153,7 @@ export default function DiceTray(props: {
       ))}
     </div>
   );
-  const colors3d = props.allow3d && timings.spin > 0 ? theme.three : undefined;
+  const colors3d = allow3d && timings.spin > 0 ? theme.three : undefined;
   return (
     <div className={`dice-tray${cap.crit && !spinning ? ' crit' : ''}${cap.fumble && !spinning ? ' fumble' : ''}${colors3d ? ' has3d' : ''}`} aria-live="polite">
       <small>{cur.title}</small>

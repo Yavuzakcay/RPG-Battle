@@ -135,7 +135,7 @@ export interface ActiveEffect {
   illusionZone?: string;
   suppressed?: Array<{ condition: string; timer?: ConditionTimer; round?: number; by?: string }>;
   /** Görev YAKINDA-SIFIR (136, paket `sonrakiIsabet`): sonraki isabete ek hasar (harcanınca biter), istenirse saldırılara avantaj. */
-  p136Next?: { dice?: string; type?: string; attack?: string; targetId?: string; adv?: boolean };
+  p136Next?: { dice?: string; type?: string; attack?: string; targetId?: string; adv?: boolean; /** 198+: büyü saldırısında ve fırsat saldırısında da (ilk saldırıda harcanır). */ herSaldiri?: boolean };
   /** Görev YAKINDA-SIFIR (136): saldırı zarı eklentisi (paket `sonrakiIsabet.bonus`; `p136hook.ts` `attackMods136`). */
   attackBonus136?: number;
   /** Görev YAKINDA-SIFIR (136, paket `surekliHasar.iyilesinceBiter`): taşıyıcı iyileşince biter (kanama). */
@@ -540,6 +540,8 @@ export interface ActiveEffect {
   hitDie?: string;
   /** Görev B1: `hitDie`'ın hasar türü (True Strike: Radiant); verilmezse silahın türü. */
   hitType?: string;
+  /** KUCUK-MOTOR 2 (199+): bu tur silahsız ve Monk silahı vuruşlarının hasar türü (paket `elementSec`; `features.ts`). */
+  pkElement?: string;
   /** Görev BARD: Bardic Inspiration zarı (başarısız D20 Testinde atılır, atılınca etki biter). */
   inspire?: string;
   /** Kuyruk P11 (paket `ilham.iade`): zar başarıyı getirmezse kalır (`target`) ya da Bard'a döner (`source`). */
@@ -584,6 +586,8 @@ export interface ActiveEffect {
   deathWard?: boolean;
   /** Görev B2: kendi turunun sonunda biter (Stinking Cloud: o turun sonuna dek Poisoned). */
   untilOwnTurnEnd?: boolean;
+  /** Görev KUCUK-MOTOR 1 (198+): `untilOwnTurnEnd` bu turda (sıra taşıyandayken konmuş etki) işlemez: taşıyanın SONRAKİ turunun sonu. */
+  turAtla?: number;
   /** KANCA-122: taşıyanın bir sonraki turunun başında biter (zarEtkisi `tepkiYok`: "bir sonraki turunun başına kadar"). */
   untilOwnTurnStart?: boolean;
   /** KANCA-122 B3 (Dalgıç Derin Nefes): su soluma (nefes sayacı yok; `breathesWater`). */
@@ -998,6 +1002,8 @@ export interface Combatant {
   auraAc?: number;
   /** Görev GEM-TAM Faz 1 (132+, `syncAuras`): pasif aura ışınlanmayı engeller (Gamma Attribute 20: 60 ft içindeki düşmanlar). */
   auraNoTeleport?: true;
+  /** KUCUK-MOTOR 2 (199+): pasif aura hızını 0 yaptı (`auraCore.ts` `speedZero`; Korku Aurası). */
+  auraHizSifir?: true;
   /** Görev KATALOG-GUC-TAM (109): pasif aura iyileşme çarpanı (`auraCore` `healMult`). */
   auraHealMult?: number;
   auraDeathDis?: true;

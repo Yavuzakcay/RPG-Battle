@@ -34,7 +34,8 @@ import { barrierEvents } from '../barriers';
 import { sizeRank } from '../forced';
 import { combatantFromMonster } from '../create';
 import { registerSummonRider } from '../riders';
-import { registerHitHook, type HitAfter, type HitDealt } from '../hitHooks';
+import { registerBuyuIsabet, registerHitHook, type HitAfter, type HitDealt } from '../hitHooks';
+import { kucukMotorOn } from '../altSinifVeriSurum';
 import { registerCommandEnd, registerTurnStart } from '../turnHooks';
 import { registerAction } from '../ai/actions';
 import { bondRecallEvents } from '../heldItems';
@@ -57,13 +58,15 @@ import type { ActiveEffect, BattleEvent, BattleState, Combatant, Command, ExtraD
 import {
   alive, amount, canPay, costOf, dcOf, dugmeNeeds, dugmeOf, effId, flatNum, formId, formul, kosulOk, markId, passiveBody, resKey, tetikOf,
   auraSpec, p10On, p9On, usedKey, usedThisTurn, val, within, zarBody, type Dugme, type Ilkel, type PaketOzellik,
-  paketLevel, featWeaponOk, boundPassive,
+  paketLevel, featWeaponOk, boundPassive, sonrakiTurSonu,
 } from './core';
 import { kanca122On } from '../kanca122Surum';
 import { paketWeapon, type PaketSilah } from './p122';
 import './p9';
 import './p10';
 import './p11hooks';
+import './p198';
+import { elementSecEvents, kontrolSiniri, seciliElement } from './p199';
 import { isP12Feature, p12Execute, p12Problem } from './p12';
 import { alanKurtulmaRun, deathReturnExtras, ekKaynakOk } from './p113';
 import { binekMb7On } from '../binekSurum';
@@ -110,8 +113,9 @@ interface Ctx {
 }
 
 const nameOf = (c: Ctx) => (c.p.ad as string | undefined) ?? c.feat.ad;
-const untilOf = (state: BattleState, p: Ilkel): Partial<ActiveEffect> => {
-  const s = val<number | 'kalici' | 'tur' | 'hedefTurBasi' | 'hedefTurSonu' | undefined>(p, 'sure');
+const untilOf = (state: BattleState, p: Ilkel, targetId?: string): Partial<ActiveEffect> => {
+  const s = val<number | 'kalici' | 'tur' | 'hedefTurBasi' | 'hedefTurSonu' | 'hedefSonrakiTurSonu' | undefined>(p, 'sure');
+  if (s === 'hedefSonrakiTurSonu') return sonrakiTurSonu(state, targetId ?? '');
   // KANCA-122 (122+): "tur": sahibinin bu turunun sonunda biter (`effects.ts` kaynağın tur sonu; yedek `until`).
   if (s === 'tur') return { endAfterSourceTurn: state.round - 1, until: state.round + 1 };
   // KANCA-122 D (122+): etkinin taşıyıcısının (hedefin) bir sonraki turunun başına / sonuna dek; 121 ve altı bu tur.
@@ -178,8 +182,10 @@ function targetsOf(state: BattleState, c: Ctx): Combatant[] | string {
       return cap(list);
     }
     case 'dusmanlar': case 'bitisikDusmanlar': {
-      const list = cap(foesOf(state, a).filter((x) => within(state, a, x, h === 'bitisikDusmanlar' ? 5 : yaricap)).sort((x, y) => near(state, a)(x) - near(state, a)(y)));
-      return list.length ? list : 'Menzilde düşman yok.';
+      // KUCUK-MOTOR 2 (199 verisi): `yaratikTurleri` süzgeci.
+      const turler = Array.isArray(p.yaratikTurleri) ? p.yaratikTurleri as string[] : null;
+      const list = cap(foesOf(state, a).filter((x) => (!turler || turler.includes((x.creatureType ?? '').toLowerCase())) && within(state, a, x, h === 'bitisikDusmanlar' ? 5 : yaricap)).sort((x, y) => near(state, a)(x) - near(state, a)(y)));
+      return list.length ? list : turler ? 'Menzilde bu güçten etkilenecek düşman yok.' : 'Menzilde düşman yok.';
     }
     // Görev YAKINDA-SIFIR (136+): olaydaki yaratık (taraf bakılmaz) ve vurulanın çevresindeki düşmanlar.
     case 'olaydaki': {
@@ -342,7 +348,7 @@ function runPrim(state: BattleState, c: Ctx): BattleEvent[] | string {
   const key = c.feat.key;
   const id = effId(key, c.i, a.id);
   const effect = (t: Combatant, body: Partial<ActiveEffect>, eid = id): BattleEvent =>
-    ({ type: 'effect_added', targetId: t.id, effect: { ...body, id: eid, name, sourceId: a.id, ...untilOf(state, p) } as ActiveEffect });
+    ({ type: 'effect_added', targetId: t.id, effect: { ...body, id: eid, name, sourceId: a.id, ...untilOf(state, p, t.id) } as ActiveEffect });
   const out: BattleEvent[] = [];
   switch (p.tur) {
     case 'gecicCan': case 'iyilestirme': case 'hasar': case 'durumUygula': case 'isaret': case 'zarEtkisi': case 'gorunmezlik': case 'moralEtkisi': case 'zorlaHareket': case 'meydanOkuma': {
@@ -383,7 +389,9 @@ function runPrim(state: BattleState, c: Ctx): BattleEvent[] | string {
           if (p.durum === 'Prone' && yakindaOn(state)) { if (!t.conditions.includes('Prone')) out.push({ type: 'condition_changed', targetId: t.id, condition: 'Prone', present: true, reason: name, sourceId: a.id }); }
           else out.push(effect(t, { grants: [p.durum as string], ...(p.tekrarKurtulma && save ? { repeatSave: { ability: save.yetenek as Ability, dc: dcOf(save, a) } } : {}),
             // Görev YAKINDA-SIFIR (136+): sahibinin tarafından gelen hasarla biter (büyüleme).
-            ...(p.hasarlaBiter === true && yakindaOn(state) ? { breakOnDamage: 'casterSide' as const } : {}) }));
+            ...(p.hasarlaBiter === true && yakindaOn(state) ? { breakOnDamage: 'casterSide' as const } : {}),
+            // Görev KUCUK-MOTOR 1 (198 verisi): gerçek Charmed: büyülenen sahibine saldıramaz (`range.ts` `charmedAgainst`).
+            ...(p.buyuleyen === true ? { charm: true } : {}) }));
           if (yakindaOn(state)) out.push(...condExtras136(applyEvents(state, out), c, t));
         }
         if (p.tur === 'isaret') {
@@ -440,7 +448,9 @@ function runPrim(state: BattleState, c: Ctx): BattleEvent[] | string {
       }
       const body = passiveBody(p, a);
       // Görev YAKINDA-SIFIR (136+): bu hareket fırsat saldırısı tetiklemez (`firsatYok`).
-      return body ? [effect(a, { ...body, ...(p.firsatYok === true && yakindaOn(state) ? { noProvoke: true } : {}),
+      // KUCUK-MOTOR 2 (199 verisi): eylemsiz Disengage (Fıçı Dansı).
+      const bedava: BattleEvent[] = p.bedavaDisengage === true ? [{ type: 'disengaged', actorId: a.id }] : [];
+      return body ? [...bedava, effect(a, { ...body, ...(p.firsatYok === true && yakindaOn(state) ? { noProvoke: true } : {}),
         ...(typeof p.carpan === 'number' && yakindaOn(state) ? { speedMult: p.carpan } : {}), ...(p.ekEylem === true && yakindaOn(state) ? { extraAction: true } : {}) } as Partial<ActiveEffect>)] : [];
     }
     case 'ucus': {
@@ -664,6 +674,9 @@ function runPrim(state: BattleState, c: Ctx): BattleEvent[] | string {
       const turler = typeof p.turler === 'string' ? p.turler.split(',').map((x) => x.trim().toLowerCase()).filter(Boolean) : [];
       for (const t of ts) {
         if (turler.length && !turler.includes((t.creatureType ?? '').toLowerCase())) { if (c.manual) return 'Bu yaratık türü yönetilemez.'; continue; }
+        // KUCUK-MOTOR 2 (199 verisi): CR ve boss sınırı.
+        const sinir = kontrolSiniri(state, a, t, p);
+        if (sinir) { if (c.manual) return sinir; continue; }
         // P10 (sürüm 39+): Incapacitated hedefte kurtulma yok.
         const helpless = p.kurtulmasiz === true && p10On(state) && isIncapacitated(t.conditions);
         if (!helpless) {
@@ -671,6 +684,8 @@ function runPrim(state: BattleState, c: Ctx): BattleEvent[] | string {
           out.push(sv.ev);
           if (sv.success) continue;
         }
+        // KUCUK-MOTOR 2 (199 verisi): `tek`: yeni yönetilen tutunca önceki serbest kalır.
+        if (p.tek === true) for (const o of Object.values(state.combatants)) if (o.id !== t.id && o.effects?.some((e) => e.id === id)) out.push({ type: 'effect_ended', targetId: o.id, effectId: id, name, reason: 'expired' });
         const save = p.save as Record<string, unknown>;
         out.push(effect(t, { dominate: true, icon: '♛', ...(p.tekrarKurtulma ? { repeatSave: { ability: save.yetenek as Ability, dc: dcOf(save, a) } } : tarafKilidiOn(state) ? { yonetimSave: { ability: save.yetenek as Ability, dc: dcOf(save, a) } } : {}) }));
       }
@@ -708,7 +723,19 @@ function runPrim(state: BattleState, c: Ctx): BattleEvent[] | string {
     }
     // P7: kaynak geri kazanma (üst sınır: verilen ya da savaş başındaki değer).
     // Görev BOSS-ESYA-KANCA (113): alan kurtulması (`paket/p113.ts`).
-    case 'alanKurtulma': return alanKurtulmaRun(state, a, p, name, `${id}:${state.round}`, rng, c.to, c.targetId);
+    // KUCUK-MOTOR 2 (199 verisi): `elementler`: hasar türü bu tur seçilmişse o, değilse şimdi seçilir.
+    case 'alanKurtulma': {
+      const turler = p.elementler as string[] | undefined;
+      if (!turler?.length) return alanKurtulmaRun(state, a, p, name, `${id}:${state.round}`, rng, c.to, c.targetId);
+      const once = seciliElement(a);
+      const sec = once ? [] : elementSecEvents(state, a, turler, c.feat.ad, rng);
+      const s1 = sec.length ? applyEvents(state, sec) : state;
+      const me = s1.combatants[a.id] as Combatant;
+      const tur = seciliElement(me) ?? turler[0];
+      const r = alanKurtulmaRun(s1, me, { ...p, hasarlar: ((p.hasarlar as Array<Record<string, unknown>> | undefined) ?? []).map((h) => ({ ...h, hasarTuru: tur })) }, name, `${id}:${state.round}`, rng, c.to, c.targetId);
+      return typeof r === 'string' ? r : [...sec, ...r];
+    }
+    case 'elementSec': return elementSecEvents(state, a, p.elementler as string[], c.feat.ad, rng);
     // YAKINDA-SIFIR Tur 5 (136): anında ölüm (Vorpal Sword, Nine Lives Stealer, Talisman of Pure Good).
     case 'aniOlum': {
       if (!yakindaOn(state)) return [];
@@ -744,9 +771,11 @@ function runPrim(state: BattleState, c: Ctx): BattleEvent[] | string {
       for (const t of ts) {
         if (t.life === 'dead' || t.hp <= 0) continue;
         if (p.save && t.side !== a.side) { const sv = saveEvent(state, c, t, null, '', false); out.push(sv.ev); if (sv.success) continue; }
-        const until = typeof sure === 'number' ? { until: state.round + sure } : untilOf(state, p);
-        out.push({ type: 'effect_added', targetId: t.id, effect: { id: `${id}:${t.id}`, name, sourceId: a.id, icon: p.yanma === true ? '🔥' : '🩸',
+        const until = typeof sure === 'number' ? { until: state.round + sure } : untilOf(state, p, t.id);
+        // Görev KUCUK-MOTOR 1 (198 verisi): `tek`: hedefte bu özellikten tek etki (kim, hangi saldırıyla koyarsa koysun yenisi eskisinin yerine).
+        out.push({ type: 'effect_added', targetId: t.id, effect: { id: p.tek === true ? `pk-tek:${key}` : `${id}:${t.id}`, name, sourceId: a.id, icon: p.yanma === true ? '🔥' : '🩸',
           ongoing: { dice: formul(p.zar, a), type: p.hasarTuru as string, save: 'con', dc: 0, noSave: true, ...(p.yanma === true ? { extinguish: true } : {}) },
+          ...(typeof p.hizCarpan === 'number' ? { speedMult: p.hizCarpan } : {}),
           ...(p.iyilesinceBiter === true ? { endsOnHeal: true } : {}), ...until } as ActiveEffect });
       }
       return out;
@@ -1125,6 +1154,10 @@ registerHitHook((state, actor, target, ctx, rng) => {
   return { extras, after };
 });
 
+/** Görev KUCUK-MOTOR 1 (198+): büyü saldırısı isabeti: `isabet` tetikli `buyuSaldirisi` ilkelleri (silah isabetiyle aynı ilkel, aynı turda bir). */
+registerBuyuIsabet((state, actorId, targetId, info, rng) => (kucukMotorOn(state) && state.combatants[actorId]?.paket
+  ? autoEvents(state, actorId, 'isabet', rng, state.combatants[targetId], (p) => p.buyuSaldirisi === true, { kind: { spell: true, ...info } }) : []));
+
 /** P7: saldırı türü süzgeci (ekHasar ile aynı). */
 function attackKindOk(p: Ilkel, ctx: { spell: boolean; melee: boolean; ranged: boolean }): boolean {
   const s = val<string>(p, 'saldiri');
@@ -1185,7 +1218,7 @@ registerAfterAttack((state, attackerId, targetId, info, rng) => {
     if (!g.paket || g.side !== target.side || !canReact(g) || g.hp <= 0) continue;
     const self = g.id === target.id;
     for (const feat of g.paket.ozellikler) for (const [i, p] of feat.ilkeller.entries()) {
-      if (p.tur !== 'tepki' || (p.etki !== 'saldiriYap' && p.etki !== 'yansit')) continue;
+      if (p.tur !== 'tepki' || (p.etki !== 'saldiriYap' && p.etki !== 'yansit') || p.tepkisiz === true) continue;
       const olay = val<string>(p, 'olay');
       const okOlay = self ? (olay === 'banaIsabet' || (olay === 'hasarAldim' && info.melee)) : olay === 'dostaVuruldu';
       if (!okOlay || (info.dealt <= 0 && p.etki === 'yansit') || (olay === 'dostaVuruldu' && info.dealt <= 0)) continue;
@@ -1309,9 +1342,10 @@ registerCommandEnd((before, next, events0, cmd, rng) => {
     for (const e of events0) if (e.type === 'jumped' && cur.combatants[e.actorId]?.paket) push([{ type: 'trait_turn', actorId: e.actorId, trait: 'p136:ziplama', key: turnKey(cur) }]);
     // Zarsız "sonraki saldırı" eklentisi (yalnız isabet bonusu/avantaj) ilk saldırıda (isabet ya da ıska) harcanır.
     for (const e of events0) {
-      if (e.type !== 'attack_resolved' || e.opportunity) continue;
+      if (e.type !== 'attack_resolved') continue;
       const at = cur.combatants[e.actorId];
-      for (const x of at?.effects ?? []) if (x.p136Next && !x.p136Next.dice && (!x.p136Next.targetId || x.p136Next.targetId === e.targetId)) push([{ type: 'effect_ended', targetId: e.actorId, effectId: x.id, name: x.name, reason: 'used' }]);
+      // 198+ (`herSaldiri`): fırsat saldırısı da harcar; bu komutta yeni kazanılan durur.
+      for (const x of at?.effects ?? []) if (x.p136Next && (x.p136Next.herSaldiri ? !!before.combatants[e.actorId]?.effects?.some((y) => y.id === x.id) : !e.opportunity) && !x.p136Next.dice && (!x.p136Next.targetId || x.p136Next.targetId === e.targetId)) push([{ type: 'effect_ended', targetId: e.actorId, effectId: x.id, name: x.name, reason: 'used' }]);
     }
     for (const o of olayTaramasi(before, next, events0, cmd)) {
       const other = o.otherId ? cur.combatants[o.otherId] : undefined;
@@ -1351,7 +1385,9 @@ registerCommandEnd((before, next, events0, cmd, rng) => {
           return;
         }
         const me2 = cur.combatants[c.id] as Combatant;
-        const ready = me2.hp > 0 && kosulOk(cur, me2, p) && canPay(me2, p) && ekKaynakOk(me2, p) && (!!p.kaynak || me2.traitTurns?.[usedFlag] !== 'kullanildi');
+        const ready = me2.hp > 0 && kosulOk(cur, me2, p) && canPay(me2, p) && ekKaynakOk(me2, p)
+          // Görev KUCUK-MOTOR 1 (198 verisi): `savastaBir`: kaynaklı olan da savaşta bir kez.
+          && ((!!p.kaynak && p.savastaBir !== true) || me2.traitTurns?.[usedFlag] !== 'kullanildi');
         if (ready && !me2.effects?.some((e) => e.id === eid)) push([{ type: 'effect_added', targetId: me2.id, effect: { id: eid, name: (p.ad as string | undefined) ?? feat.ad, sourceId: me2.id, deathWard: true, icon: '✚' } }]);
         else if (!ready && me2.effects?.some((e) => e.id === eid)) push([{ type: 'effect_ended', targetId: me2.id, effectId: eid, name: (p.ad as string | undefined) ?? feat.ad, reason: 'expired' }]);
       }
@@ -1390,6 +1426,14 @@ registerAllyHit((state, hit, rng) => {
       if (!askReactionSafe(rng, g, hit, opt)) continue;
       const k = costOf(g, p);
       const events: BattleEvent[] = [reactionUsed(g, { ...opt, ...(k ? { resource: k.id } : {}) }, 'ally', hit.attacker.id)];
+      // KUCUK-MOTOR 2 (199 verisi): `zarEsik`: tepkiden sonra zar; tutmazsa saldırı sürer.
+      const esik = p.zarEsik as { zar: string; enAz: number } | undefined;
+      if (etki === 'iskalat' && esik) {
+        const zar = rollDice(formul(esik.zar, g), rollTag(rng, { kind: 'check', by: g.id })).total;
+        const tuttu = zar >= esik.enAz;
+        events.push({ type: 'map_note', text: tuttu ? `${name}: zar ${zar} (en az ${esik.enAz}), saldırı ıskaladı` : `${name}: zar ${zar} (en az ${esik.enAz}), saldırı sürüyor` });
+        return tuttu ? { name, events } : { name, events, damage: hit.damage };
+      }
       if (etki === 'acBonusu' || etki === 'iskalat') return { name, events };
       if (etki === 'yonlendir') {
         // Saldırı ıskalar; hasar asıl hedefin menzilindeki başka bir (tepki verenin düşmanı) yaratığa.

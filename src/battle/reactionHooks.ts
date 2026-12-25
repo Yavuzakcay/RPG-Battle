@@ -6,6 +6,7 @@
  * initialization"). Yaprak modül her zaman çağıranından önce tamamen değerlendirilir.
  * `reactions.ts` aynı adları yeniden dışa aktarır; kanca kaydeden yeni modül buradan içe aktarmalı.
  */
+import type { ExtraDie } from '../rules/attack';
 import type { Rng } from '../rules/dice';
 import type { HitContext } from './reactions';
 import type { AttackOption, BattleEvent, BattleState, Combatant } from './types';
@@ -22,6 +23,30 @@ export function registerAllyHit(h: AllyHitHook): void { if (!allyHitHooks.includ
 export type TargetedHook = (state: BattleState, attacker: Combatant, target: Combatant, rng: Rng) => { events: BattleEvent[]; targetId: string } | null;
 export const targetHooks: TargetedHook[] = [];
 export function registerTargeted(h: TargetedHook): void { if (!targetHooks.includes(h)) targetHooks.push(h); }
+
+/**
+ * Görev KUCUK-MOTOR 1 (198+): saldırı zarına tepkiyle dezavantaj (paket `tepki` `hedefAlindi` + `dezavantaj`). Kip kaynakları
+ * toplandıktan sonra, zar atılmadan önce, dört saldırı yolundan da (silah, canavar, büyü ışını, sürdürülen güç) sorulur; yalnız o zara
+ * işler. Saldırı zaten dezavantajlıysa sorulmaz. `kacinca`: saldırı ıskalarsa eklenecek olaylar.
+ */
+export interface ZarDezavantaji { events: BattleEvent[]; source: { effect: 'disadvantage'; reason: string }; kacinca: BattleEvent[] }
+export type ZarOncesiHook = (state: BattleState, attacker: Combatant, target: Combatant, info: { melee: boolean; ranged: boolean; label: string }, rng: Rng) => ZarDezavantaji | null;
+export const zarOncesiHooks: ZarOncesiHook[] = [];
+export function registerZarOncesi(h: ZarOncesiHook): void { if (!zarOncesiHooks.includes(h)) zarOncesiHooks.push(h); }
+export function zarDezavantaji(state: BattleState, attacker: Combatant, target: Combatant, sources: { effect: string }[], info: { melee: boolean; ranged: boolean; label: string }, rng: Rng): ZarDezavantaji | null {
+  if (attacker.side === target.side || sources.some((s) => s.effect === 'disadvantage')) return null;
+  for (const h of zarOncesiHooks) { const r = h(state, attacker, target, info, rng); if (r) return r; }
+  return null;
+}
+
+/**
+ * Görev KUCUK-MOTOR 2 (199+): saldırının zarına hedef tarafından gelen ekler (dostun tepkisiyle isabet zarını yeniden attırma; paket
+ * `yenidenAttir`). Saldırı zarı atan her yol saldıranın `attackDice` listesine ekler.
+ */
+export type HedefEkZarHook = (state: BattleState, attacker: Combatant, target: Combatant) => ExtraDie[];
+const hedefEkZarHooks: HedefEkZarHook[] = [];
+export function registerHedefEkZar(h: HedefEkZarHook): void { if (!hedefEkZarHooks.includes(h)) hedefEkZarHooks.push(h); }
+export const hedefEkZarlari = (state: BattleState, attacker: Combatant, target: Combatant): ExtraDie[] => hedefEkZarHooks.flatMap((h) => h(state, attacker, target));
 
 /** Kuyruk K54: saldırı sonrası tepki kancaları (imza alt sınıflar; `registerAfterAttack`). */
 export type AfterAttackHook = (state: BattleState, attackerId: string, targetId: string, info: { melee: boolean; damageType: string; dealt: number; hit: boolean }, rng: Rng) => BattleEvent[];

@@ -38,6 +38,12 @@ describe('tepkinin sonucu', () => {
     expect(tepkiSonucu(i(14), s, 'p11-ilham-ac')).toBe('ıska olur');
     expect(tepkiSonucu(i(30), s, 'p11-ilham-ac')).toBe('1d8 yetmez, yine isabet');
   });
+  it('Siper Ezgisi (KUCUK-MOTOR 2): alınacak hasar ve seçilen yuvanın sildiği görünür', () => {
+    const o = [{ id: 'p199yuva:pk:x', name: 'Siper Ezgisi', choices: [{ id: '1', label: '1' }, { id: '3', label: '3' }] }];
+    const i = istek({ damage: 12 }, o, { trigger: 'damaged' });
+    expect(tepkiSonucu(i, durum([]), 'p199yuva:pk:x', '1')).toBe('hasar 12 → 7');
+    expect(tepkiSonucu(i, durum([]), 'p199yuva:pk:x', '3')).toBe('hasar 12 → 0');
+  });
   it('bilinmeyen tepkide sonuç yazılmaz', () => {
     expect(tepkiSonucu(istek({ label: 'Claw', total: 18, ac: 14 }, [{ id: 'x', name: 'X' }]), durum([]), 'x')).toBeNull();
   });

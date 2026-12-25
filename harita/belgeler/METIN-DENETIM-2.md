@@ -424,7 +424,7 @@ Sıran düşmandan (dosta verilende dosttan) sonraysa etki hiç işlemeden bitiy
 | Çağrı Çemberi, Anka Çemberi, Kamufle | Bekçi Ruhlar (`koruyucu-ruhlar`), Alev Bağı (`alev-bagi`), Ruh Belirteci (`ruh-belirteci`) | Totem aurası, alev ruhu ya da saklanan ruh olmadan da çalışıyor | az | var, hâlâ geçerli |
 | Çağrı Çemberi | Vefalı Nöbetçiler (`sadik-muhafizlar`) | Her bayıldığında dört hayvan daha, sınırsız | az | var, hâlâ geçerli |
 | Feza Çemberi | Yıldız Falı (`kozmik-alamet`) | "Zar atana tepkiyle": önceden bonus eylemle, hak yok | az | var, hâlâ geçerli |
-| Pehlivan | Taş Perde (`run-siperi`) | "Yeniden attırırsın": isabet doğrudan ıskaya dönüyor | çok | yeni |
+| Pehlivan | Taş Perde (`run-siperi`) | "Yeniden attırırsın": isabet doğrudan ıskaya dönüyor | çok | yeni · **yapıldı (199)** |
 | Ninja | Keskinleşen Zarlar (`gelismis-zarlar`) | Zarları büyütmüyor, dört zarlık ikinci bir havuz veriyor | çok | yeni |
 | Hokkabaz | Sihir Yarası (`buyu-kirici`) | "Attığın büyüye": hedefin bütün kurtarmaları, dostlarının büyüsüne karşı da | az | var, hâlâ geçerli |
 | Sancaktar | Çelik İrade (`sarsilmaz-irade`) | Indomitable hakkı gitmiyor, her tur | çok | yeni |
@@ -455,7 +455,7 @@ Sıran düşmandan (dosta verilende dosttan) sonraysa etki hiç işlemeden bitiy
 | Alevbaz, Ruhsar, Anka Öğretisi | Basınç Boşalımı ve Havale (`basinc-bosalimi-havale`), Pus Firarı (`sisli-kacis`), Alev Kanatlı Kaçış (`alev-kanatli-kacis`) | Kartta yazmayan ikinci bir düğme: uzun dinlenmede bir, 1 dakika süzülme ya da uçuş | az | yeni |
 | Kargışçı | Kargış Bağı (`kargis-bagi`) | "Lanetli hedefe 19–20": her hedefe | çok | var, hâlâ geçerli |
 | Kargışçı | Kargış Gölgesi (`lanetli-hayalet`) | "Lanetli düşman ölünce": her ölü düşmandan, sınırsız | çok | var, hâlâ geçerli |
-| Kargışçı | Zırh Kıran Lanet (`zirh-kiran-lanet`) | "Lanetli saldırınca, d6'da 4+": zar yok, lanetsiz saldıranda da hep ıska | çok | yeni |
+| Kargışçı | Zırh Kıran Lanet (`zirh-kiran-lanet`) | "Lanetli saldırınca, d6'da 4+": zar yok, lanetsiz saldıranda da hep ıska | çok | yeni · **yapıldı (199)** |
 | Melek | Göklerin Siperi (`goklerin-siperi`) | "Her dinlenme sonu": her savaşın başında | az | var, hâlâ geçerli |
 | Melek | Küllerinden Doğuş (`kullerinden-dogus`) | Kartta yazmayan sürekli uçuş | çok | yeni |
 | Paradoks | Kader Saptırma (`kader-saptirma`) | "Sonraki tura ertelersin": vuruş doğrudan ıska, sonra da gelmiyor | çok | ilk raporda anılıyor |
@@ -464,7 +464,7 @@ Sıran düşmandan (dosta verilende dosttan) sonraysa etki hiç işlemeden bitiy
 | Diriltme Öğretisi | Kara Orak (`karanlik-hasat`) | "Büyüyle öldürünce": silahla da | az | var, hâlâ geçerli |
 | Tezahür Öğretisi | Kararlı Çağrı (`sarsilmaz-odak`) | "Çağırma büyüleri": bütün konsantrasyonlar | az | var, hâlâ geçerli |
 | Aldatma Öğretisi | Çift Tılsım (`ikiz-buyuleme`) | "Büyüleme okulu": okula bakmıyor, Fly, Invisibility ve Blindness da ikizleniyor | az | yeni |
-| Keskin Ezgi Öğretisi | Siper Ezgisi (`savunma-sarkisi`) | Yuva harcamadan isabet ıskaya dönüyor | çok | ilk raporda anılıyor |
+| Keskin Ezgi Öğretisi | Siper Ezgisi (`savunma-sarkisi`) | Yuva harcamadan isabet ıskaya dönüyor | çok | ilk raporda anılıyor · **yapıldı (199)** |
 | Keskin Ezgi Öğretisi | Galibiyet Ezgisi (`zafer-sarkisi`) | "Şarkıdayken, yakın dövüş": şarkısız ve menzillide de | az | yeni |
 | Uzay Bükme Öğretisi | Hırçın Çekim (`siddetli-cekim`) | Hak sınırı yok: her tur 60 ft'ten 2d10 | az | var, hâlâ geçerli |
 | Uzay Bükme Öğretisi | Dönüşsüz Eşik (`olay-ufku`) | Kuyu dostları da yavaşlatıp yıkıyor | az | yeni |

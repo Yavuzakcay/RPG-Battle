@@ -52,7 +52,7 @@ import { attackEffectEvents, riderConditionEvents } from './grapple';
 import { riderExtras, riderOf, riderReplace } from './riders';
 import { distance, neighbors, type Offset } from '../rules/hex';
 import { combineModes, environmentSources, invertMode, underwaterSources } from '../rules/modes';
-import { attackMods136 } from './paket/p136hook';
+import { attackMods136, sonrakiAvantaj } from './paket/p136hook';
 import { fail, finish, isTargetable, upcastDiceCount, withinFiveFt, type CommandResult, type Failure, damageProfile } from './common';
 import { attackHeights, heightOf } from './cover';
 import { damageEffects } from './damage-effects';
@@ -62,7 +62,7 @@ import { pickHitType, reactedTarget } from './bossEsya113';
 import { celestialStrikeOf } from './celestial';
 import { gazeBreakEvents, karadulHit, karadulOn, kissReady, snareReady } from './karadul';
 import { imzaHit } from './imza';
-import { dealtOf, hitHookResults } from './hitHooks';
+import { buyuIsabetEvents, dealtOf, hitHookResults } from './hitHooks';
 import { nonmagicalProfile } from './magicStrike';
 import { guardExtras, guardedType, magicalOption, spellImmuneTo, strikeGuard, withGuard } from './bossSavunma';
 import { edictEvents, sealAutoHit, sealBonus } from './imzaK54c';
@@ -91,7 +91,7 @@ import { monsterAttackEvents } from './monsters';
 import { checkReach, monsterAttackReach, optionReach, spellReach } from './range';
 import { ruleVersion } from './ruleVersion';
 import { afterAttackReactions, askOpportunity, canReact, hitReactions, OPPORTUNITY, reactionUsed, targetedReactions } from './reactions';
-import { registerStrikes } from './reactionHooks';
+import { hedefEkZarlari, registerStrikes, zarDezavantaji } from './reactionHooks';
 import { applyEvents } from './reduce';
 import { damagePenalty } from './effects';
 import { resourceLeft, type AttackOption, type BattleEvent, type BattleState, type Combatant, type CunningOption, type ExtraDamage } from './types';
@@ -240,7 +240,10 @@ export function weaponAttackEvents(
   base = hands.ok;
   const buffed = withBuffs(state, actor, withRageDamage(actor, base));
   const pactTypes = !!buffed.altDamageTypes?.length && !!globalRule(state, 'pactBladeTypes');
-  const option = buffed.radiantOption || buffed.altDamageType || pactTypes ? { ...buffed, damageType: bestDamageType(buffed, target, pactTypes) } : buffed;
+  const option0 = buffed.radiantOption || buffed.altDamageType || pactTypes ? { ...buffed, damageType: bestDamageType(buffed, target, pactTypes) } : buffed;
+  // KUCUK-MOTOR 2 (199 verisi): bu tur seçilen element (Ejder Soluğu): silahsız ve Monk silahı vuruşunun hasar türü.
+  const element = !option0.spell && (option0.martialArts || option0.weaponId === 'unarmed-strike') ? actor.effects?.find((e) => e.pkElement)?.pkElement : undefined;
+  const option = element ? { ...option0, damageType: element } : option0;
   if (target.id === actor.id) return fail('Kendine saldıramazsın.');
   if (!isTargetable(target)) return fail('Hedef zaten düşmüş.');
   const reach = checkReach(state, actor, target, optionReach(option));
@@ -301,6 +304,9 @@ export function weaponAttackEvents(
   const filtered = elusiveFilter(target, [...sources, ...traitSrc]);
   sources.length = 0;
   sources.push(...filtered);
+  // Görev KUCUK-MOTOR 1 (198+): tepkiyle dezavantaj, zar atılmadan önce (paket `hedefAlindi` + `dezavantaj`).
+  const dez = zarDezavantaji(state, actor, target, sources, { melee: !option.ranged, ranged: option.ranged, label: option.label }, rng);
+  if (dez) { sources.push(dez.source); state = applyEvents(state, dez.events); target = state.combatants[target.id] as Combatant; }
   // Kuyruk 18 H3: Brutal Strike: Reckless sürerken bir STR saldırısında avantajdan vazgeçilir (dezavantajlı olmamalı).
   const brutal = opts.brutal && !opportunity && brutalReady(state, actor, option) && !sources.some((x) => x.effect === 'disadvantage') ? opts.brutal : undefined;
   if (brutal) { const keep = sources.filter((x) => x.effect !== 'advantage'); sources.length = 0; sources.push(...keep); }
@@ -328,7 +334,7 @@ export function weaponAttackEvents(
     {
       attackBonus: Math.min(option.isabetTavan ?? Infinity, option.attackBonus + itemAttackPlus(actor, option, k19i) - corrodedOf(actor, option) + m136.bonus), targetAc, mode, ...(k19i && target.effects?.some((e) => e.noCrit) ? { noCrit: true } : {}), damage: swap?.dice ?? option.damage, autoCritical: isAutoCritical(target.conditions, withinFiveFt(state, actor, target, !option.ranged)) || kissReady(state, actor, target, option),
       // Kuyruk K54c: Yazgı Mührü: mühürlüye turun ilk saldırısı kendiliğinden isabet (kritik değil).
-      extra: sealed ? [{ label: 'Yazgı Mührü', die: 'hit', sign: 1, reroll: 'success' }, ...attackDice(actor)] : attackDice(actor),
+      extra: sealed ? [{ label: 'Yazgı Mührü', die: 'hit', sign: 1, reroll: 'success' }, ...attackDice(actor), ...hedefEkZarlari(state, actor, target)] : [...attackDice(actor), ...hedefEkZarlari(state, actor, target)],
       // Kuyruk MB1 (68+, B23): binekte tek elle tutulan Lance (diğer el dolu) iki elli sayılmaz: Great Weapon Fighting yok.
       ...(option.minDie && !(option.unlessMounted && option.handBusy && binekOn(state)) ? { minDie: option.minDie } : {}),
       // Improved/Superior Critical (Görev F): silah ve silahsız saldırılarda.
@@ -457,7 +463,7 @@ export function weaponAttackEvents(
     ...(hr?.deflected ? { deflected: hr.deflected } : {}),
     ...(result.extra ? { bonusDice: result.extra } : {}),
   };
-  const before = [...marks.used, ...(hr?.events ?? []), ...(giant && hit ? giant.before : []), attackEvent, ...bumerangThrowEvents(state, actor, base),
+  const before = [...marks.used, ...(hr?.events ?? []), ...(giant && hit ? giant.before : []), attackEvent, ...(dez && !hit ? dez.kacinca : []), ...bumerangThrowEvents(state, actor, base),
     ...(coat && hit ? [{ type: 'effect_ended' as const, targetId: actor.id, effectId: coat.id, name: coat.name, reason: 'used' as const }] : [])];
   if (giant && hit) before.push(...giant.after(applyEvents(state, before)));
   // Kuyruk K48: Karadul vuruş sonrası (zehir, Stunned, Son Öpücük kullanımı) ve büyüleyenin tarafı saldırınca bakışın bitmesi.
@@ -515,7 +521,7 @@ export function weaponAttackEvents(
   // Geri yöneltme, karşılık saldırısı ve hasar alanın tepkisi (Hellish Rebuke, Retaliation).
   const reacted = afterAttackReactions(applyEvents(state, [...before, ...after]), actor.id, target.id, hr,
     { melee, damageType: dmgType ?? '', dealt: total }, rng);
-  return { ok: true, events: [...before, ...after, ...reacted] };
+  return { ok: true, events: [...(dez?.events ?? []), ...before, ...after, ...reacted] };
 }
 
 // ---------------------------------------------------------------- fırsat saldırısı
@@ -778,12 +784,13 @@ export function weaponHexNear(state: BattleState, target: Combatant, from: Offse
  * Hunter's Mark: işaretli hedef 0 HP'ye düştüyse işaret menzildeki yeni hedefe taşınır.
  */
 export function executeFollowup(state: BattleState, actor: Combatant, targetId: string, rng: Rng): CommandResult {
+  const durum0 = state;
   const conc = actor.concentration;
   // Kuyruk A6: sürüme göre mekanik (`a4`/`a6`; Conjure Fey ruhu sürüm 35+ güç gibi).
   const spell0 = spellOf(conc?.spell);
   const spell = spell0 ? { ...spell0, mechanics: mechanicsAt(state, spell0) } : undefined;
   if (!conc || !spell) return fail('Sürdürülecek bir konsantrasyon büyüsü yok.');
-  const target = state.combatants[targetId];
+  let target = state.combatants[targetId];
   if (!target) return fail('Hedef bulunamadı.');
   if (target.id === actor.id) return fail('Kendini hedefleyemezsin.');
   if (!isTargetable(target) || target.hp <= 0) return fail('Hedef ayakta değil.');
@@ -818,13 +825,17 @@ export function executeFollowup(state: BattleState, actor: Combatant, targetId: 
       attackerHeight: heightOf(state, target), targetHeight: heightOf(state, target), ranged: false, spell: true,
       targetAsleep: target.asleep === true,
     }),
+    ...sonrakiAvantaj(actor),
   ];
+  // Görev KUCUK-MOTOR 1 (198+): tepkiyle dezavantaj (güç yakın dövüş büyü saldırısı yapar).
+  const dez = zarDezavantaji(state, actor, target, sources, { melee: true, ranged: false, label: spell.name }, rng);
+  if (dez) { sources.push(dez.source); state = applyEvents(state, dez.events); target = state.combatants[target.id] as Combatant; }
   const mode = combineModes(sources);
   const d0 = parseDice(m.damage ?? '1d8');
   const count = d0.count + upcastDiceCount(m, conc.slotLevel - spell.level);
   const expr = `${count}d${d0.sides}${actor.spellMod >= 0 ? '+' : ''}${actor.spellMod}`;
   const res = resolveAttack(
-    { attackBonus: actor.spellAttack ?? 0, targetAc: target.ac, mode, damage: expr, autoCritical: isAutoCritical(target.conditions, true), extra: attackDice(actor) },
+    { attackBonus: actor.spellAttack ?? 0, targetAc: target.ac, mode, damage: expr, autoCritical: isAutoCritical(target.conditions, true), extra: [...attackDice(actor), ...hedefEkZarlari(state, actor, target)] },
     rollTag(rng, { by: actor.id }),
   );
   const raw = res.damage?.total ?? 0;
@@ -859,8 +870,10 @@ export function executeFollowup(state: BattleState, actor: Combatant, targetId: 
   if (hit && ah?.grants?.length && fx.hpAfter > 0) events.push({ type: 'effect_added', targetId: target.id, effect: { id: spell.srd, name: spell.name, sourceId: actor.id,
     grants: ah.grants, untilSourceTurn: true, until: state.round + 1 } });
   // Hasar alanın tepkisi: güç büyücünün değil, uzaktaki büyücü 60 ft içindeyse Hellish Rebuke ona gider.
+  if (dez && !hit) events.push(...dez.kacinca);
+  if (hit) events.push(...buyuIsabetEvents(applyEvents(state, events), actor.id, target.id, { melee: true, ranged: false }, rng));
   events.push(...afterAttackReactions(applyEvents(state, events), actor.id, target.id, hr, { melee: true, damageType: m.damageType ?? '', dealt: total }, rng));
-  return finish(state, events);
+  return finish(durum0, [...(dez?.events ?? []), ...events]);
 }
 
 export { withPos };

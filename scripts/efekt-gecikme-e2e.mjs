@@ -43,9 +43,9 @@ const olc = (azalt) => async () => {
   const kutu = () => document.body.appendChild(document.createElement('div'));
   /** Öğenin ekrandaki görünürlüğü: görünürlük ve üstündekilerin saydamlığı. */
   const gorunur = (e) => { let k = getComputedStyle(e).visibility === 'hidden' ? 0 : 1; for (let x = e; k && x; x = x.parentElement) k *= Number(getComputedStyle(x).opacity); return k; };
-  const izle = async (kap, secici, ad, bekleme) => {
+  const izle = async (kap, secici, ad, bekleme, bas = null) => {
     // Saat, karenin zamanı (animasyonların saati): sahneler aynı karede ölçüldüğü için `performance.now()` kayardı.
-    const m = new Map(), son = performance.now() + 20_000; let t0 = null;
+    const m = new Map(), son = performance.now() + 20_000; let t0 = bas;
     for (;;) {
       const t = await new Promise(requestAnimationFrame), ogeler = [...kap.querySelectorAll(secici)];
       if (ogeler.length) t0 ??= t;
@@ -83,9 +83,11 @@ const olc = (azalt) => async () => {
     oturum = { ...oturum, state: battle.applyEvents(s, yeni), events: [...oturum.events, ...yeni] };
     for (const f of abone) f(oturum);
     await bekle("hasar sprite'ı", () => kap.querySelector('.fx-sprite image'));
-    const bekleme = kap.querySelector('.fx-sprite image').getAnimations()[0].effect.getTiming().delay;
-    if (bekleme < 300) throw new Error(`hasar sprite'ı beklemedi (${bekleme} ms)`);
-    sonuc.push(...await izle(kap, '.fx-sprite image', "hasar sprite'ı", bekleme));
+    const anim = kap.querySelector('.fx-sprite image').getAnimations()[0], { delay } = anim.effect.getTiming();
+    if (delay < 300) throw new Error(`hasar sprite'ı beklemedi (${delay} ms)`);
+    // Başlangıç animasyonun kendi saatinden (yüklü makinede sprite birkaç kare geç yakalanır).
+    await anim.ready;
+    sonuc.push(...await izle(kap, '.fx-sprite image', "hasar sprite'ı", delay, Number(anim.startTime)));
   }
   return sonuc;
 };
