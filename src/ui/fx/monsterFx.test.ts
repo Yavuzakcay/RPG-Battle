@@ -11,12 +11,11 @@ import { applyEvents, execute, startBattle } from '../../battle';
 import { setVarsayilanIzgara } from '../../map/maps';
 import { mk, P1, sword } from '../../battle/fixtures';
 import { seededRng } from '../../rules/dice';
-import type { BattleEvent } from '../../battle/types';
+import { FRESH_ECONOMY, type BattleEvent, type BattleState } from '../../battle/types';
 import type { CharacterSheet } from '../../rules/stats';
 import { partyAt } from '../../sim/balance';
 import { dispatch, GM_CONTEXT } from '../session';
 import { abilityRun, attackRun, breathEvent, breathRows, drawn, legendRun, monsterField, phaseRun, verifyMonsterFx } from './canavarDogrula';
-import type { BattleState } from '../../battle/types';
 import { FX, fxShots, groundFx, stillFrame } from './fxPlan';
 import { auraNature, isMonster, M, zoneNature } from './monsterFx';
 
@@ -92,9 +91,14 @@ describe('EFEKT-BAGLA-1: örnekler', () => {
     expect(alpha('tutsak-dragon', attackRun('Crushing Presence'))).toEqual([max]);
     expect(alpha('adult-blue-dragon', legendRun('Wing Attack')).concat(alpha('vrock', attackRun('Spores')))).not.toContain(max);
   });
-  it('yutma ok atmaz, kapanan ağız', () => {
-    // 201+: Abyssal Swallow yalnız tuttuğu yaratığa.
-    const x = got('titan-of-nightmare', attackRun('Abyssal Swallow'), { prep: (s: BattleState) => ({ ...s, combatants: { ...s.combatants, A: { ...s.combatants.A!, grapple: { by: 'D', escapeDc: 30, restrained: false }, conditions: ['Grappled'] } } }) as BattleState });
+  it.each([['titan-of-nightmare', 'Eldritch Tentacle'], ['ocean-nightmare-open-sea', 'Tentacle']] as const)('yutma ok atmaz, kapanan ağız (%s)', (id, dokunac) => {
+    // 201+: Abyssal Swallow yalnız tuttuğu yaratığa. Hedefi önce kendi dokunacı tutar, sonra yutar.
+    const bos = monsterField(id);
+    expect(attackRun('Abyssal Swallow')(bos, 11)).toBeNull();
+    const s = applyEvents(bos, attackRun(dokunac)(bos, 11) ?? []);
+    expect(s.combatants.A?.grapple?.by).toBe('D');
+    const tutan: BattleState = { ...s, combatants: { ...s.combatants, D: { ...s.combatants.D!, economy: FRESH_ECONOMY } } };
+    const x = drawn(tutan, attackRun('Abyssal Swallow')(tutan, 11) ?? []);
     expect(x).toContain('yutma-agiz');
     expect(x).not.toContain('mermi-ok');
   });
