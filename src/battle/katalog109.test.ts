@@ -263,7 +263,7 @@ describe('Grup 4: faz bloğu ve Hexonia çekirdeği', () => {
     return r;
   };
 
-  it('Cimbombom Faz 2: aura (2d6 ateş), saldırı sırası, ilk efsanevi, alev halkası', async () => {
+  it('Galathar Faz 2: aura (2d6 ateş), saldırı sırası, ilk efsanevi, alev halkası', async () => {
     const r = await toPhase(arena109('cimbombom', [foe('A', 12)]));
     const fx = C(r.state, 'D').effects?.find((e) => e.id === 'faz2:D');
     expect(fx?.auras?.[0]?.effect).toMatchObject({ kind: 'damage', dice: '2d6' });

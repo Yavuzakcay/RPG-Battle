@@ -55,7 +55,7 @@ const tr = {
     akin: 'Akın', akinDesc: 'Game Master gerekmez: art arda 5 ya da 7 savaş, sonunda boss',
     akinResume: 'Akın sürüyor', akinResumeLine: (n: number, all: number, zorluk: string) => `${n}/${all}. savaş · ${zorluk}`,
     akinDone: (zorluk: string) => `Koşu bitti, sonucu gör · ${zorluk}`,
-    akinDiff: { kolay: 'Kolay', normal: 'Normal', zor: 'Zor' } as Record<string, string>,
+    akinDiff: { kolay: 'Kolay', normal: 'Normal', zor: 'Zor', malek: 'Malek Koşusu' } as Record<string, string>,
   },
   sound: {
     button: 'Ses', title: 'Ses', channel: { master: 'Ana ses', ambient: 'Ortam', music: 'Müzik', effects: 'Efekt' } as Record<string, string>,

@@ -132,7 +132,7 @@ describe('4. adım: motor yaklaşıkları (110)', () => {
     expect(k109Legendary({ kuralSurumu: 109 }, 'titan-of-nightmare', [] as Array<{ id: string }>).some((x) => x.id === 'dream-call')).toBe(false);
   });
 
-  it('Cimbombom Faz 2: arena kenarı alev; Lightaur Faz 2: harita ışık alanı', () => {
+  it('Galathar Faz 2: arena kenarı alev; Lightaur Faz 2: harita ışık alanı', () => {
     const s = inPhase(arena109('cimbombom', [foe('A', 8)]));
     const fire = (s.map?.zones ?? []).find((z) => z.surface === 'fire' || z.spellId.includes('fire') || z.name.toLowerCase().includes('alev'));
     expect(fire).toBeDefined();

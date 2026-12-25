@@ -52,7 +52,7 @@ const TYPES: TerrainType[] = [
   { char: 'd', name: 'Kum tepesi', height: 0, movement: 'normal', cover: 2 },
   { char: 'r', name: 'Kaya kümesi', height: 0, movement: 'difficult', cover: 5, shade: true, noStart: true },
   { char: 'c', name: 'Ayakta sütun', height: 0, movement: 'blocked', cover: 5, shade: true },
-  { char: 'k', name: 'Yıkık sütun', height: 0, movement: 'difficult', cover: 2, shade: true },
+  { char: 'k', name: 'Alçak engel', height: 0, movement: 'difficult', cover: 2, shade: true },
   { char: 't', name: 'Taşlık', height: 0, movement: 'difficult', cover: 0 },
   { char: 'H', name: 'Yüksek bazalt', height: 1, movement: 'normal', cover: 0 },
   { char: '~', name: 'Lav', height: 0, movement: 'deadly', cover: 0 },

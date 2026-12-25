@@ -11,12 +11,13 @@ import type { SavedCharacter } from '../rules/builder';
 import { uyelikleriOf } from '../rules/odaUyeligi';
 import type { Rng } from '../rules/dice';
 import { currentStop, executeJourney } from '../journey/engine';
+import { deneme, kazanilan, savasSayisi } from '../journey/kosu';
 import type { JourneyCommand, JourneyState } from '../journey/types';
 import { akinSonucu } from './akinBattle';
-import { dereceYaz } from './akinDerece';
+import { dereceYaz, malekDereceYaz } from './akinDerece';
 import { asilKimlik } from './akinKayit';
 import { akinEkOdulleri, esyaUygun } from './akinOdul';
-import { kazanilan, type AkinEk, type AkinKayit } from './akinSave';
+import type { AkinEk, AkinKayit } from './akinSave';
 import { isUnlocked, loadDiceStore, recordUnlocks, type DiceStore } from './diceUnlock';
 
 export type AkinAdim = { ok: true; kayit: AkinKayit } | { ok: false; error: string };
@@ -42,7 +43,8 @@ export function savasSonu(k: AkinKayit, final: BattleState, rng: Rng): AkinKayit
   const r = akinKomut(k, akinSonucu(k.state, final), rng, ek);
   if (!r.ok) return k;
   const j = r.kayit.state;
-  const rekor = dereceYaz(j.difficulty, j.route.stops.length, kazanilan(j), j.route.kosu?.biyom) || ek.rekor;
+  const yeni = j.route.kosu?.ozel === 'malek' ? malekDereceYaz({ kazanilan: kazanilan(j), deneme: deneme(j) }) : dereceYaz(j.difficulty, j.route.stops.length, kazanilan(j), j.route.kosu?.biyom);
+  const rekor = yeni || ek.rekor;
   let zar: string | undefined;
   if (j.result === 'won') {
     const kapali = kapaliZarlar();
@@ -60,7 +62,7 @@ export const kazanilanEsyalar = (j: JourneyState): Item[] => esyalar(j.items ?? 
 export const esyaHakki = (j: JourneyState): boolean => j.result === 'won' || (j.result === 'lost' && kazanilan(j) >= akin.kosuSonu.yenilgiEnAzZafer);
 
 /** Uzun koşuyu (7 savaş) bitirenin ek seçimi: yeni eşya teklifleri; başka koşuda boş. */
-export const ekOdulEsyalari = (j: JourneyState): Item[] => (j.result === 'won' && j.route.stops.length >= akin.kosuSonu.ekOdulUzunluk ? esyalar(akinEkOdulleri(j)) : []);
+export const ekOdulEsyalari = (j: JourneyState): Item[] => (j.result === 'won' && savasSayisi(j) >= akin.kosuSonu.ekOdulUzunluk ? esyalar(akinEkOdulleri(j)) : []);
 
 /** Koşuya giren asıl karakterler (hâlâ kayıtlı olanlar). */
 export const kosuKarakterleri = (j: JourneyState, characters: readonly SavedCharacter[]): SavedCharacter[] =>

@@ -8,14 +8,15 @@ import { useGeri } from '../app/geriTusu';
 import { autoShortRestDice, currentStop, isFinalStop, longRestBlock, shortRestsLeft } from '../journey/engine';
 import { AKIN_UZUNLUKLAR, AKIN_ZORLUKLAR, type AkinUzunluk, type AkinZorluk } from '../journey/akin';
 import { AKIN_BIYOMLAR, akinBiyomu } from '../journey/akinBiyom';
-import { diriltenler, kosuUzunKalan } from '../journey/kosu';
+import { deneme, diriltenler, kazanilan, kosuUzunKalan, savasNo, savasSayisi } from '../journey/kosu';
 import type { JourneyCommand, JourneyMember, JourneyPrize, JourneyState } from '../journey/types';
 import { akinBaslat, akinOturumu } from '../app/akinBattle';
 import { HAZIR_SEVIYELER, HAZIR_VARSAYILAN, hazirParti } from '../app/akinHazir';
-import { KARISIK, akinDereceleri, dereceAnahtari } from '../app/akinDerece';
+import { KARISIK, akinDereceleri, dereceAnahtari, malekDerecesi } from '../app/akinDerece';
+import { MALEK, MALEK_SIRA, MALEK_TEKLIF_HARITA } from '../app/malekKosusu';
 import { akinKomut, ekOdulEsyalari, esyaAdaylari, esyaHakki, esyaVer, kazanilanEsyalar, kosuKarakterleri, savasSonu } from '../app/akinKosu';
 import { alabilenler, iksirAlabilenler } from '../app/akinOdul';
-import { ayirAkin, clearAkin, clearAkinSavas, kazanilan, loadAkin, loadAkinSavas, saveAkin, saveAkinSavas, type AkinKayit } from '../app/akinSave';
+import { ayirAkin, clearAkin, clearAkinSavas, loadAkin, loadAkinSavas, saveAkin, saveAkinSavas, type AkinKayit } from '../app/akinSave';
 import { themeLabel } from '../app/diceUnlock';
 import { MAX_PARTY } from '../app/limits';
 import { sheetAvatar } from '../battle/avatar';
@@ -83,7 +84,7 @@ export function AkinScreen(props: {
   return (
     <div className="menu-screen">
       <main className="app akin">
-        <header><h1>{A.title}{kayit && <small data-testid="akin-biyom-adi"> · {biyomAdi(kayit.state.route.kosu?.biyom)}</small>}</h1><button type="button" className="ghost" onClick={props.onBack}>{t().common.home}</button></header>
+        <header><h1>{A.title}{kayit && <small data-testid="akin-biyom-adi"> · {kosuAdi(kayit.state)}</small>}</h1><button type="button" className="ghost" onClick={props.onBack}>{t().common.home}</button></header>
         {bozuk ? (
           <section className="panel akin-son"><p role="alert">{A.broken}</p><button type="button" onClick={() => { ayirAkin(); sifirla(); }}>{A.clear}</button></section>
         ) : !kayit ? (
@@ -107,6 +108,13 @@ export function AkinScreen(props: {
 
 const haritaAdi = (mapId?: string): string => { try { return mapId ? t().gm.mapInfo[mapId]?.name ?? getMap(mapId).name : ''; } catch { return ''; } };
 const biyomAdi = (id: string = KARISIK): string => t().akin.biome[id] ?? id;
+const malekMi = (j: JourneyState): boolean => j.route.kosu?.ozel === MALEK;
+const kosuAdi = (j: JourneyState): string => biyomAdi(malekMi(j) ? MALEK : j.route.kosu?.biyom);
+/** Malek Koşusu'nun derecesi: "5/7" ya da "7/7 · 2. deneme". */
+const malekDerece = (): string => {
+  const d = malekDerecesi(), n = MALEK_SIRA.length;
+  return !d ? '' : d.kazanilan >= n ? `${n}/${n} · ${t().akin.attempt(d.deneme)}` : `${d.kazanilan}/${n}`;
+};
 
 // ------------------------------------------------------------------ kurulum
 function Kurulum(props: { characters: SavedCharacter[]; onStart: (party: SavedCharacter[], zorluk: AkinZorluk, uzunluk: AkinUzunluk, biyom: string, hazir: boolean) => void }) {
@@ -123,7 +131,10 @@ function Kurulum(props: { characters: SavedCharacter[]; onStart: (party: SavedCh
   const hazirlik = (lv: number) => { const l = hazirlar.get(lv) ?? hazirParti(lv); hazirlar.set(lv, l); return l; };
   const party = hazir ? hazirlik(seviye) : props.characters.filter((c) => secili.includes(c.id));
   const dereceler = akinDereceleri();
-  const derece = dereceler[dereceAnahtari(zorluk, uzunluk, biyom)] ?? 0;
+  const malek = biyom === MALEK;
+  const malekEnIyi = malekDerece();
+  const n = dereceler[dereceAnahtari(zorluk, uzunluk, biyom)] ?? 0;
+  const derece = malek ? malekEnIyi : n ? `${n}/${uzunluk}` : '';
   return (
     <section className="panel akin-kurulum">
       <p className="akin-giris">{A.intro}</p>
@@ -156,20 +167,24 @@ function Kurulum(props: { characters: SavedCharacter[]; onStart: (party: SavedCh
             return (
               <button key={id} type="button" role="radio" aria-checked={biyom === id} data-testid={`akin-biyom-${id}`} className={`akin-biyom ${id}${biyom === id ? ' on' : ''}`} onClick={() => setBiyom(id)}>
                 <img src={`${BASE}akin/${id}.webp`} alt="" draggable={false} />
-                <span><strong>{biyomAdi(id)}</strong>{d ? <small aria-label={A.best(d, uzunluk)}>{d}/{uzunluk}</small> : null}</span>
+                <span><strong>{biyomAdi(id)}</strong>{d ? <small aria-label={A.best(`${d}/${uzunluk}`)}>{d}/{uzunluk}</small> : null}</span>
               </button>
             );
           })}
+          <button type="button" role="radio" aria-checked={malek} data-testid="akin-biyom-malek" className={`akin-biyom malek${malek ? ' on' : ''}`} onClick={() => setBiyom(MALEK)}>
+            <img src={`${BASE}akin/malek.webp`} alt="" draggable={false} />
+            <span><span><strong>{biyomAdi(MALEK)}</strong><em>{A.malek.warn}</em></span>{malekEnIyi && <small aria-label={A.best(malekEnIyi)}>{malekEnIyi}</small>}</span>
+          </button>
         </div>
-        <p className="mute">{final ? A.biomeNote(haritaAdi(final)) : A.mixedNote}</p>
+        <p className="mute">{malek ? A.malek.note : final ? A.biomeNote(haritaAdi(final)) : A.mixedNote}</p>
       </div>
-      <Secim label={A.difficulty} value={zorluk} options={AKIN_ZORLUKLAR.map((z) => [z, H.akinDiff[z] ?? z])} onPick={setZorluk} show />
-      <Secim label={A.length} value={uzunluk} options={AKIN_UZUNLUKLAR.map((n) => [n, A.battles(n)])} onPick={setUzunluk} show />
+      {!malek && <Secim label={A.difficulty} value={zorluk} options={AKIN_ZORLUKLAR.map((z) => [z, H.akinDiff[z] ?? z])} onPick={setZorluk} show />}
+      {!malek && <Secim label={A.length} value={uzunluk} options={AKIN_UZUNLUKLAR.map((u) => [u, A.battles(u)])} onPick={setUzunluk} show />}
       <button type="button" className="akin-ana" data-testid="akin-basla" disabled={party.length === 0} onClick={() => props.onStart(party, zorluk, uzunluk, biyom, hazir)}>
         <IconOnslaught size={24} /><span>{A.start}</span>
       </button>
-      <p className="akin-derece">{party.length === 0 ? A.pickOne : derece ? A.best(derece, uzunluk) : A.noBest}</p>
-      <p className="mute">{A.rules(akin.dinlenme.kisa, akin.dinlenme.uzun)}{!hazir && ` ${A.itemRule(akin.kosuSonu.yenilgiEnAzZafer, akin.kosuSonu.ekOdulUzunluk)}`}</p>
+      <p className="akin-derece">{party.length === 0 ? A.pickOne : derece ? A.best(derece) : A.noBest}</p>
+      <p className="mute">{malek ? A.malek.rules : A.rules(akin.dinlenme.kisa, akin.dinlenme.uzun)}{malek ? !hazir && ` ${A.malek.itemRule}` : !hazir && ` ${A.itemRule(akin.kosuSonu.yenilgiEnAzZafer, akin.kosuSonu.ekOdulUzunluk)}`}</p>
     </section>
   );
 }
@@ -191,9 +206,9 @@ function Yol({ j }: { j: JourneyState }) {
   const n = kazanilan(j);
   return (
     <ol className="akin-yol" aria-label={A.track}>
-      {j.route.stops.map((s, i) => {
-        const durum = i < n ? 'gecti' : i === j.stop && j.result === 'lost' ? 'dustu' : i === n && !j.result ? 'simdi' : '';
-        return <li key={s.id} className={`${durum}${s.boss ? ' boss' : ''}`} aria-current={durum === 'simdi' ? 'step' : undefined} aria-label={`${A.stop(i + 1, j.route.stops.length)}${s.boss ? `, ${A.boss}` : ''}`}>{s.boss ? <IconCrown size={18} /> : i + 1}</li>;
+      {j.route.stops.filter((s) => s.kind === 'battle').map((s, i) => {
+        const durum = i < n ? 'gecti' : i === n && j.result === 'lost' && !j.kosu?.teklif ? 'dustu' : i === n && !j.result ? 'simdi' : '';
+        return <li key={s.id} className={`${durum}${s.boss ? ' boss' : ''}`} aria-current={durum === 'simdi' ? 'step' : undefined} aria-label={`${A.stop(i + 1, savasSayisi(j))}${s.boss ? `, ${A.boss}` : ''}`}>{s.boss ? <IconCrown size={18} /> : i + 1}</li>;
       })}
     </ol>
   );
@@ -205,15 +220,18 @@ function Ara(props: { kayit: AkinKayit; run: (c: JourneyCommand) => AkinKayit | 
   const [birak, setBirak] = useState(false);
   useGeri(birak, () => setBirak(false));
   const stop = currentStop(j);
-  const all = j.route.stops.length;
+  const malek = malekMi(j);
   const oduller = j.kosu?.oduller ?? [];
   const sonraki = j.route.stops[j.stop + 1];
+  const teklif = !!stop?.teklif && !j.stopDone;
   return (
     <>
       <section className="panel akin-durum">
         <Yol j={j} />
-        {j.stopDone ? <h2>{A.won(j.stop + 1)}</h2> : <h2>{A.stop(j.stop + 1, all)}{stop?.boss ? ` · ${A.boss}` : ''}<small> {haritaAdi(stop?.harita?.mapId)}</small></h2>}
-        {!j.stopDone && (
+        {teklif ? null : j.stopDone ? <h2>{A.won(kazanilan(j))}</h2>
+          : <h2>{A.stop(savasNo(j), savasSayisi(j))}{malek ? ` · ${stop?.name[getLang()] ?? ''}` : stop?.boss ? ` · ${A.boss}` : ''}<small> {haritaAdi(stop?.harita?.mapId)}{malek && stop?.boss ? ` · ${A.attempt(deneme(j))}` : ''}</small></h2>}
+        {teklif && <Teklif j={j} onAnswer={(kabul) => { const k = props.run({ type: 'answer_offer', kabul }); if (k && !kabul) props.onFight(k); }} onFinish={() => props.run({ type: 'finish_run' })} />}
+        {!j.stopDone && !teklif && (
           <button type="button" className="akin-ana" data-testid="akin-savas" onClick={() => props.onFight(props.kayit)}>
             <IconOnslaught size={24} /><span>{props.kayit.ek.savas === j.stop ? A.back : A.fight}</span>
           </button>
@@ -223,7 +241,7 @@ function Ara(props: { kayit: AkinKayit; run: (c: JourneyCommand) => AkinKayit | 
       <section className="panel">
         <h2>{A.partyTitle}</h2>
         <div className="akin-parti">{j.party.map((m) => <Uye key={m.id} j={j} m={m} run={props.run} />)}</div>
-        {j.stopDone && (
+        {j.stopDone && !malek && (
           <div className="akin-dinlen">
             <button type="button" disabled={!shortRestsLeft(j)} onClick={() => props.run({ type: 'short_rest', dice: autoShortRestDice(j) })}>{A.shortRest(shortRestsLeft(j) ?? 0)}</button>
             <button type="button" disabled={longRestBlock(j) !== null} onClick={() => props.run({ type: 'long_rest' })}>{A.longRest(kosuUzunKalan(j))}</button>
@@ -232,18 +250,56 @@ function Ara(props: { kayit: AkinKayit; run: (c: JourneyCommand) => AkinKayit | 
       </section>
       {j.stopDone && !isFinalStop(j) && (
         <div className="akin-devam">
-          <button type="button" className="akin-ana" data-testid="akin-sonraki" disabled={oduller.length > 0} onClick={() => { const k = props.run({ type: 'advance' }); if (k) props.onFight(k); }}>
-            {sonraki?.boss ? <IconCrown size={24} /> : <IconOnslaught size={24} />}<span>{sonraki?.boss ? A.nextBoss : A.next}<small>{haritaAdi(sonraki?.harita?.mapId)}</small></span>
+          <button type="button" className="akin-ana" data-testid="akin-sonraki" disabled={oduller.length > 0} onClick={() => { const k = props.run({ type: 'advance' }); if (k && !sonraki?.dinlenme) props.onFight(k); }}>
+            {sonraki?.dinlenme ? <><IconOnslaught size={24} /><span>{A.malek.rest}<small>{A.malek.restNote}</small></span></>
+              : <>{sonraki?.boss ? <IconCrown size={24} /> : <IconOnslaught size={24} />}<span>{sonraki?.boss ? A.nextBoss : A.next}<small>{malek ? `${sonraki?.name[getLang()] ?? ''} · ` : ''}{haritaAdi(sonraki?.harita?.mapId)}</small></span></>}
           </button>
           {oduller.length > 0 && <p className="mute">{A.prizeFirst}</p>}
         </div>
       )}
-      <p className="akin-birak">
+      {!(teklif && deneme(j) > 1) && <p className="akin-birak">
         {birak
           ? <><span>{A.abandonAsk}</span> <button type="button" className="danger" onClick={props.onAbandon}>{A.abandonYes}</button> <button type="button" className="ghost" onClick={() => setBirak(false)}>{t().common.cancel}</button></>
           : <button type="button" className="ghost" onClick={() => setBirak(true)}>{A.abandon}</button>}
-      </p>
+      </p>}
     </>
+  );
+}
+
+/** Malek Koşusu: Kara Malek'in teklifi. Kabul koşuyu bitirdiği için bir kez daha sorulur; Kara'ya yenilmiş parti burada bitirebilir. */
+function Teklif(props: { j: JourneyState; onAnswer: (kabul: boolean) => void; onFinish: () => void }) {
+  const A = t().akin;
+  const M = A.malek;
+  const [sor, setSor] = useState<'kabul' | 'bitir' | null>(null);
+  useGeri(sor !== null, () => setSor(null));
+  const n = deneme(props.j);
+  const skor = `${kazanilan(props.j)}/${savasSayisi(props.j)}`;
+  return (
+    <div className="akin-teklif" data-testid="akin-teklif">
+      <div className="akin-sahne">
+        <img src={`${BASE}maps/malek/${MALEK_TEKLIF_HARITA}-v2.webp`} alt="" draggable={false} />
+        <img className="kara" src={`${BASE}boss/malek-kara.webp`} alt={currentStop(props.j)?.name[getLang()] ?? ''} draggable={false} />
+        <small>{haritaAdi(MALEK_TEKLIF_HARITA)}</small>
+      </div>
+      <h2>{M.offerTitle}</h2>
+      {n > 1 && <p className="akin-donus" data-testid="akin-deneme">{M.returned(n)}</p>}
+      <p>{M.scene}</p>
+      <blockquote>{M.speech}</blockquote>
+      <p className="mute">{M.choice}</p>
+      {sor ? (
+        <div className="akin-onay" role="group" aria-label={sor === 'kabul' ? M.accept : M.finish(skor)}>
+          <p>{sor === 'kabul' ? M.acceptAsk(skor) : M.finishAsk(skor)}</p>
+          <button type="button" className="akin-al" data-testid="akin-onayla" onClick={() => (sor === 'kabul' ? props.onAnswer(true) : props.onFinish())}>{sor === 'kabul' ? M.acceptYes : M.finishYes}</button>
+          <button type="button" className="ghost" onClick={() => setSor(null)}>{t().common.cancel}</button>
+        </div>
+      ) : (
+        <>
+          <button type="button" className="akin-ana" data-testid="akin-ret" onClick={() => props.onAnswer(false)}><IconCrown size={24} /><span>{M.refuse}<small>{M.refuseNote(A.attempt(n))}</small></span></button>
+          <button type="button" data-testid="akin-kabul" onClick={() => setSor('kabul')}>{M.accept}</button>
+          {n > 1 && <button type="button" className="ghost" data-testid="akin-bitir" onClick={() => setSor('bitir')}>{M.finish(skor)}</button>}
+        </>
+      )}
+    </div>
   );
 }
 
@@ -325,7 +381,8 @@ function Sonuc(props: { kayit: AkinKayit; characters: SavedCharacter[]; onGive: 
   const A = t().akin;
   const H = t().home;
   const { state: j, ek } = props.kayit;
-  const all = j.route.stops.length;
+  const all = savasSayisi(j);
+  const malek = malekMi(j);
   const list = ek.hazir ? [] : kazanilanEsyalar(j);
   const ekList = ek.hazir ? [] : ekOdulEsyalari(j);
   const kendi = kosuKarakterleri(j, props.characters);
@@ -355,21 +412,22 @@ function Sonuc(props: { kayit: AkinKayit; characters: SavedCharacter[]; onGive: 
   return (
     <>
       <section className={`panel akin-son ${j.result ?? ''}`} data-testid="akin-sonuc">
-        <h2>{j.result === 'won' ? A.complete : A.fallen}</h2>
-        <p className="akin-skor">{A.result(kazanilan(j), all)}</p>
+        <h2>{j.kosu?.teklif ? A.malek.accepted : j.result === 'won' ? (malek ? A.malek.complete : A.complete) : A.fallen}</h2>
+        {j.kosu?.teklif && <p>{A.malek.acceptedNote}</p>}
+        <p className="akin-skor">{A.result(kazanilan(j), all)}{malek && j.result === 'won' ? ` · ${A.attempt(deneme(j))}` : ''}</p>
         <Yol j={j} />
-        <p>{H.akinDiff[j.difficulty]} · {A.battles(all)}{ek.rekor ? <strong className="akin-rekor"> {A.record}</strong> : ''}</p>
+        <p>{malek ? kosuAdi(j) : `${H.akinDiff[j.difficulty]} · ${A.battles(all)}`}{ek.rekor ? <strong className="akin-rekor"> {A.record}</strong> : ''}</p>
         {ek.zar && <p className="akin-zar"><img src={`${BASE}zarlar/${ek.zar}/d20.webp`} alt="" width={56} height={56} />{A.die(themeLabel(ek.zar, getLang()))}</p>}
       </section>
       {esyaHakki(j)
-        ? <>{secim('akin-ek-esya', A.extra(all), A.extraNote, ekList, ek.ekVerildi)}{secim('akin-esya', A.keep, A.keepNote, list, ek.verildi)}</>
+        ? <>{secim('akin-ek-esya', malek ? A.malek.extra : A.extra(all), malek ? A.malek.extraNote : A.extraNote, ekList, ek.ekVerildi)}{secim('akin-esya', A.keep, A.keepNote, list, ek.verildi)}</>
         : list.length > 0 && kendi.length > 0 && <section className="panel"><p className="mute">{A.needWins(akin.kosuSonu.yenilgiEnAzZafer)}</p></section>}
       <section className="panel">
-        <h2>{A.bestTitle}<small> · {biyomAdi(j.route.kosu?.biyom)}</small></h2>
-        <table className="akin-tablo">
+        <h2>{A.bestTitle}<small> · {kosuAdi(j)}</small></h2>
+        {malek ? <p className="akin-skor" data-testid="akin-malek-derece">{malekDerece()}</p> : <table className="akin-tablo">
           <thead><tr><th aria-hidden="true" />{AKIN_UZUNLUKLAR.map((n) => <th key={n}>{A.battles(n)}</th>)}</tr></thead>
           <tbody>{AKIN_ZORLUKLAR.map((z) => <tr key={z}><th>{H.akinDiff[z]}</th>{AKIN_UZUNLUKLAR.map((n) => { const d = dereceler[dereceAnahtari(z, n, j.route.kosu?.biyom)]; return <td key={n} className={z === j.difficulty && n === all ? 'bu' : ''}>{d ? `${d}/${n}` : '–'}</td>; })}</tr>)}</tbody>
-        </table>
+        </table>}
       </section>
       <div className="akin-devam iki">
         <button type="button" className="akin-ana" data-testid="akin-yeni" onClick={props.onAgain}><IconOnslaught size={24} /><span>{A.again}</span></button>

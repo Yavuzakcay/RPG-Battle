@@ -253,6 +253,7 @@ function bitir(model: IzgaraModeli, h: RawMap, raw: RawMap, sorunlar: string[], 
   const kenar = model.hepsi().filter((b) => b.kenar !== undefined && !b.engel);
   if (kenar.length) h.kenar = { ft: Math.max(...kenar.map((b) => b.dusmeFt ?? 0)), pay: Object.fromEntries(kenar.map((b) => [`${b.hex.col},${b.hex.row}`, b.kenar!])) };
   if (new Set(kenar.map((b) => b.dusmeFt)).size > 1) notlar.push('dar kenarda birden çok derinlik: en büyüğü yazıldı');
+  if (model.veri.zeminAdlari) h.zeminAdlari = model.veri.zeminAdlari;
   delete (h as { notes?: unknown }).notes;
   return { harita: h, sorunlar, notlar };
 }

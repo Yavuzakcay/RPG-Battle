@@ -3,7 +3,7 @@
 2026-12-22. Kural sürümü ve kayıt sürümü değişmedi. Yapay zekâ koduna, `data/monsters.json`'a, mevcut sim partilerine ve Mora/Tarvok/Hex kâğıtlarına dokunulmadı.
 Hepsi taslaktır, son kararı kullanıcı verir.
 
-**Durum:** yedi kâğıt oyunda ve taze partiye göre ayarlı. Kara'nın bitmeyen savaşları düzeldi (Görev KARA-MALEK-2, bölüm 3). Dinlenmesiz zincir için hedef eğriye yaklaşan bir kurulum bulundu, kullanıcı kabul etti; 181'de yeniden ayarlandı: 4. kademe hedefte (%50), 5. ve 6. kademe hedefin 10 ve 8 puan altında, Kara Malek kabul aralığında (dinlenmiş zincir partisine karşı %24; bölüm 4). Zincir henüz oyuna bağlı değil.
+**Durum:** yedi kâğıt oyunda ve taze partiye göre ayarlı. Kara'nın bitmeyen savaşları düzeldi (Görev KARA-MALEK-2, bölüm 3). Dinlenmesiz zincir için hedef eğriye yaklaşan bir kurulum bulundu, kullanıcı kabul etti; 181'de yeniden ayarlandı: 4. kademe hedefte (%50), 5. ve 6. kademe hedefin 10 ve 8 puan altında, Kara Malek kabul aralığında (dinlenmiş zincir partisine karşı %24; bölüm 4). Zincir 2026-12-25'te Akın'ın Malek Koşusu olarak oyuna bağlandı (bölüm 8).
 
 ## 1. Taze partiye karşı sonuç
 
@@ -124,7 +124,7 @@ Altı renkli hâl art arda, arada hiç dinlenme yok; yalnız Kara'dan önce bir 
 - Bütün zincirlerin yaklaşık %5'i yedi hâli de yener (0,22 × 0,24; 176'da %9).
 - Dinlenme ölüyü diriltmediği için sonuç ayakta kalan üye sayısına bağlı (176): dört kişiyle 14/64 (%22), üç kişiyle 4/26 (%15), iki ya da tek kişiyle 0/18.
 
-**Kurulum henüz oyunda değil.** Kademe can eki, `enYuksekBuyu`, Faz 2 canı ve efsanevi çarpan yalnız ölçüm aracında uygulanır (`src/sim/kademeZincir.ts --zincir malek-dinlenmesiz`); oyunda her hâl kâğıdındaki taze parti değerleriyle gelir. **Dördü de zincir oyuna bağlanırken yapılacak.**
+**Kurulum oyunda (AKIN-BIYOM PR-2):** kademe can eki, `enYuksekBuyu`, Faz 2 canı ve efsanevi çarpan Akın'ın Malek Koşusu'nda savaş kurulurken uygulanır (`src/app/kademe.ts`; ölçüm aracı `src/sim/kademeZincir.ts --zincir malek-dinlenmesiz` aynı işlevleri kullanır). Game Master kurulumunda her hâl yine kâğıdındaki taze parti değerleriyle gelir.
 
 Yaratık türü Humanoid kaldı: kâğıt düşmana Undead verecek alan yok.
 
@@ -171,9 +171,13 @@ Aşağıdaki tabloda altı renkli hâl kural sürümü 164'te; Kara sütunu Yaka
 - **Kara da hazır:** oran hedefte, savaşlar bitiyor. "Zamanı durdurur" tarifi 176'dan beri işliyor.
 - **Ak** 176'dan beri partiyi duvarla bölüyor; rolü hâlâ `hasarci`.
 
-## 8. Not: "Malek Seferi" (bu görevde kurulmadı)
+## 8. Malek Koşusu (Akın; AKIN-BIYOM PR-2, 2026-12-25)
 
-Altı renkli hâl → uzun dinlenme durağı → teklif (anlatım; kabul = savaşsız "Lich Sonu", ret = devam) → Kara Malek. Yenilen son uzun dinlenmeye döner.
+Altı renkli hâl kendi haritalarında → uzun dinlenme → Vaat Edilen Bahçe'de teklif (kabul = koşu savaşsız biter, kazanılmış sayılmaz; ret = devam) → Çekirdek Taht'ta Kara Malek. Kara'ya yenilen dinlenmenin sonuna döner, teklif yeniden sunulur; isterse 6/7 ile bitirir. İlk altıdan birinde yenilen koşuyu bitirir.
+
+- **Uzun dinlenme (kullanıcı kararı 2026-12-25):** ölenler dirilir, herkes tam canla kalkar. Bölüm 4'teki "ölü ölü kalır, 0 candaki 1 canla kalkar" kuralının yerine geçer.
+- **⚠ Ölçülmedi:** bölüm 4'ün sayıları eski dinlenme kuralıyla, çağırmasız ve Çöl haritasındadır. Dört kişiyle Kara'ya gelen partinin eski oranı %24'tü (89/108). Yeni kural, kendi haritaları ve 185'in Kul'ları MALEK-OLCUM'da ölçülecek; ölçüm aracının dinlenmesi de o görevde güncellenecek (`kademeZincir.ts`).
+
 Beklenen deneme sayısı: hedef oranlarla 3,3 zincir + 5 Kara. Ölçülen oranlarla (176) 1,9 zincir + 6 Kara (altıncı kademe %53, dinlenmiş zincir partisi Kara'ya karşı %17).
 
 ## 8b. Çağırma ve süzülme (Görev MALEK-CAGIRMA, kural sürümü 185)
