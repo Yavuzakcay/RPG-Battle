@@ -8,6 +8,7 @@
  */
 import { useEffect, useState } from 'react';
 import { altSinifSekli, eligibleForms, shapeLimits } from '../../battle/druid';
+import { kaliciOzellik } from '../../battle/boyutSurum';
 import { creatureTypeAt, swimSpeedAt } from '../../battle/srdD1';
 import { fusionPurpose, isFusionForm } from '../../battle/fuzyonBicim';
 import { eligibleCantrips, invocationKit, invocationSlots, LESSON_FEATS, parseInvocation } from '../../rules/invocations';
@@ -200,6 +201,7 @@ export function FeaturesPanel(props: {
   const features = gainedFeatures(props.classId, props.level, props.subclassId);
   const mm = classKit(props.classId, props.level, props.subclassId).metamagic;
   const { main, rest } = splitFeatures(features, props.classId, props.subclassId, props.level);
+  const kalici = kaliciOzellik(props.classId, props.level, lang);
 
   const row = (f: Gained) => {
     const sum = featureSummary(f, props.classId, props.subclassId, lang);
@@ -252,7 +254,11 @@ export function FeaturesPanel(props: {
     <section className="panel feature-panel">
       <h2>{W.powers}</h2>
       {props.level >= props.experimentalFrom && <p className="warn">{T.experimental(props.experimentalFrom)}</p>}
-      <ul className="feature-list">{main.map(row)}</ul>
+      <ul className="feature-list">
+        {main.map(row)}
+        {/* Görev BOYUT-ALT-SINIF: 7. seviyeden paladinin kalıcı büyümesi (alt sınıftan bağımsız). */}
+        {kalici && <li className="feature"><span className="feature-head"><b>{kalici.ad}</b> <small className="feature-lv">{W.featureLevel(kalici.seviye)}</small></span><small className="feature-sum">{kalici.metin}</small></li>}
+      </ul>
       {rest.length > 0 && (
         <Fold title={W.moreFeatures(rest.length)} className="feature-more">
           <ul className="feature-list">{rest.map(row)}</ul>

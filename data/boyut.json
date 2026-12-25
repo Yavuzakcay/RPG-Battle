@@ -8,6 +8,10 @@
     "sinif": "paladin",
     "seviye": 7,
     "kademe": 1,
-    "binekBuyuleri": ["find-steed"]
+    "binekBuyuleri": ["find-steed"],
+    "ozellik": {
+      "tr": { "ad": "Yemin Heybeti", "metin": "Boyun kalıcı olarak bir kademe büyür. Find Steed bineğin de hep bir kademe büyüktür; başka bir bineğe binersen yalnız sen üstündeyken büyür. Sığmadığınız yerde kendi boyunuzda kalırsınız." },
+      "en": { "ad": "Oathbound Stature", "metin": "Your size permanently increases by one category. Your Find Steed mount is always one size larger too; any other mount grows only while you ride it. Where the larger size doesn't fit, you stay at your normal size." }
+    }
   }
 }

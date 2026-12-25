@@ -62,8 +62,9 @@ const BINEK_BUYU: ReadonlySet<string> = new Set(KALICI.binekBuyuleri);
 /** Karakter sınıfıyla kalıcı büyüyor mu: sınıf → o sınıfın seviyesi; büyüyorsa kademesi, yoksa 0. */
 export const sinifBuyumesi = (siniflar: ReadonlyArray<{ classId?: string; level: number }>): number =>
   (siniflar.some((x) => x.classId === KALICI.sinif && x.level >= KALICI.seviye) ? KALICI.kademe : 0);
-/** Kalıcı büyümenin sınıfı ve seviyesi (karakter kâğıdındaki özellik satırı). */
-export const KALICI_BUYUME: Readonly<{ sinif: string; seviye: number }> = KALICI;
+/** Kalıcı büyümenin özellik satırı (oluşturucu ve karakter kâğıdı): sınıf kendi seviyesiyle eşiğe geldiyse adı ve metni. */
+export const kaliciOzellik = (classId: string, level: number, lang: string): { ad: string; metin: string; seviye: number } | null =>
+  (classId === KALICI.sinif && level >= KALICI.seviye ? { ...KALICI.ozellik[lang === 'en' ? 'en' : 'tr'], seviye: KALICI.seviye } : null);
 
 /** Yaratığın kalıcı büyüme olmadan boyu: yolu, varışı, tavanı, yığını ve binme koşulu bununla. */
 export const kendiBoy = (c: Pick<Combatant, 'size'> & Partial<Pick<Combatant, 'esnek'>>): Boy => c.esnek ?? c.size;

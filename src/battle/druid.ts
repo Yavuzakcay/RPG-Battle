@@ -348,3 +348,9 @@ export function availableForms(monsters: Monster[], c: Combatant, v?: number): M
   // Görev ANLATI-BIRLESTIR (123+): füzyon yalnız seçilince; seçimsiz (sim, yapay zekâ) en güçlüler SRD Beast'lerinden (122 ile aynı).
   return all.filter((m) => !isFusionForm(m.id)).sort((a, b) => crValue(b.cr) - crValue(a.cr) || b.hp - a.hp).slice(0, lim.known);
 }
+
+/** Ek biçimler (192+, Elemental Kılık; menüde biçim başına satır, yapılamasa da nedeniyle soluk). Yapay zekâ bunları seçmez: `availableForms`ta yok. */
+export const ekBicimler = (monsters: Monster[], c: Combatant): Monster[] =>
+  (wildShapeFeature(c) ? sekilEki(c).bicimler ?? [] : []).map((id) => monsters.find((m) => m.id === id)).filter((m): m is Monster => !!m);
+/** Biçimin gövdesi sığmıyor mu (192+; menüde nedeni soluk satırla yazılır). */
+export const bicimSigmaz = (state: BattleState, c: Combatant, m: Monster): boolean => yerYok(state, c, m) !== null;

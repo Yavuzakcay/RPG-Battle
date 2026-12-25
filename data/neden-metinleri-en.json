@@ -877,6 +877,10 @@
   "Polymorph bitti": "Polymorph ended",
   "biçim canı bitti": "the form's HP ran out",
   "Nature Magician yok ya da kapalı.": "No Nature Magician, or it is off.",
+  "{1}: {2} Wild Shape hakkı gerekir ({3} kaldı).": "{1}: needs {2} Wild Shape uses ({3} left).",
+  "{1}: gövdesi buraya sığmıyor.": "{1}: its body does not fit here.",
+  "{1}: bu seviyede büyü yuvan yok.": "{1}: you have no spell slot of this level.",
+  "{1}: canın dolu.": "{1}: you are at full HP.",
   "{1} Wild Shape kullanımı gerekli ({2} var).": "{1} Wild Shape uses needed (you have {2}).",
   "Wild Resurgence yok.": "No Wild Resurgence.",
   "Wild Shape kullanımın var.": "You still have Wild Shape uses.",
@@ -2546,6 +2550,10 @@
   "Gölge Isırığı": "Shadow Bite",
   "Hayalet Dokunuşu": "Ghostly Touch",
   "Hunting Horn (1/savaş)": "Hunting Horn (1/battle)",
+  "Lambaya Sığın": "Enter the Lamp",
+  "Gölge Kılığı": "Shadow Guise",
+  "Yırtıcı Biçim": "Predator Form",
+  "Elemental Kılık": "Elemental Guise",
   "çadır": "tent",
   "yarı": "half"
  }
