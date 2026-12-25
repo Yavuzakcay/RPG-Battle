@@ -621,8 +621,8 @@
             "en": "Shiver Strike and Fairy Charm"
           },
           "description": {
-            "tr": "Vuruşa +1d4 Zihinsel ekler; Charisma zarlarına Wisdom modunu ekler.",
-            "en": "Your strikes deal an extra 1d4 Psychic damage; you add your Wisdom modifier to Charisma checks."
+            "tr": "Turda bir vuruşa +1d4 Zihinsel ekler; bütün Charisma kontrollerine Wisdom modunu ekler.",
+            "en": "Once per turn your strike deals an extra 1d4 Psychic damage; you add your Wisdom modifier to all Charisma checks."
           },
           "status": "calisir",
           "ilkeller": [
@@ -632,6 +632,13 @@
               "hasarTuru": "psychic",
               "saldiri": "silah",
               "turdaBir": true
+            },
+            {
+              "tur": "yetkinlik",
+              "kontrolEki": {
+                "yetenek": "cha",
+                "ek": "wis"
+              }
             }
           ]
         },

@@ -540,6 +540,8 @@ export interface ActiveEffect {
   hitDie?: string;
   /** Görev B1: `hitDie`'ın hasar türü (True Strike: Radiant); verilmezse silahın türü. */
   hitType?: string;
+  /** KUCUK-MOTOR 2 (199+): bu tur silahsız ve Monk silahı vuruşlarının hasar türü (paket `elementSec`; `features.ts`). */
+  pkElement?: string;
   /** Görev BARD: Bardic Inspiration zarı (başarısız D20 Testinde atılır, atılınca etki biter). */
   inspire?: string;
   /** Kuyruk P11 (paket `ilham.iade`): zar başarıyı getirmezse kalır (`target`) ya da Bard'a döner (`source`). */
@@ -1000,6 +1002,8 @@ export interface Combatant {
   auraAc?: number;
   /** Görev GEM-TAM Faz 1 (132+, `syncAuras`): pasif aura ışınlanmayı engeller (Gamma Attribute 20: 60 ft içindeki düşmanlar). */
   auraNoTeleport?: true;
+  /** KUCUK-MOTOR 2 (199+): pasif aura hızını 0 yaptı (`auraCore.ts` `speedZero`; Korku Aurası). */
+  auraHizSifir?: true;
   /** Görev KATALOG-GUC-TAM (109): pasif aura iyileşme çarpanı (`auraCore` `healMult`). */
   auraHealMult?: number;
   auraDeathDis?: true;

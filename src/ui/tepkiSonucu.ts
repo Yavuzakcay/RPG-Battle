@@ -54,6 +54,11 @@ export function tepkiSonucu(req: ReactionRequest, state: Pick<BattleState, 'comb
     }
     return null;
   }
+  // KUCUK-MOTOR 2 (Siper Ezgisi): yuva seviyesi × azaltma kadar hasar silinir (`paket/p199.ts`).
+  if (req.trigger === 'damaged' && optionId.startsWith('p199yuva:') && damage) {
+    const basina = Number(who?.paket?.ozellikler.flatMap((f) => f.ilkeller).find((p) => p.etki === 'yuvaKalkani')?.yuvaBasina ?? 5);
+    return S.hasar(damage, Math.max(0, damage - Number(choice ?? 0) * basina));
+  }
   if (!spec) return null;
   if (req.trigger === 'targeted' && spec.kind === 'shield') return S.hasarYok;
   if (req.trigger === 'cast' && spec.kind === 'counterspell') {

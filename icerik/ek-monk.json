@@ -254,14 +254,25 @@
             "en": "Barrel Dance"
           },
           "description": {
-            "tr": "Flurry of Blows yapınca bedava Disengage kazanır ve yürüme hızı +10 ft artar.",
-            "en": "When you use Flurry of Blows, you gain a free Disengage and your walking speed increases by 10 ft."
+            "tr": "Flurry of Blows yapınca (isabet gerekmez) o tur bedava Disengage kazanır ve yürüme hızı +10 ft artar.",
+            "en": "When you use Flurry of Blows (no hit required), you gain a free Disengage and your walking speed increases by 10 ft for that turn."
           },
           "status": "calisir",
           "ilkeller": [
             {
               "tur": "hiz",
-              "artiFt": 10
+              "artiFt": 10,
+              "s199": {
+                "kapali": true
+              }
+            },
+            {
+              "tur": "hiz",
+              "tetik": "flurryYapinca",
+              "artiFt": 10,
+              "sure": "tur",
+              "bedavaDisengage": true,
+              "surumMin": 199
             }
           ]
         },
@@ -1141,8 +1152,8 @@
             "en": "Wyrm’s Breath"
           },
           "description": {
-            "tr": "Vuruşunu elemente çevirir; turda 1 vuruşunu 1 Ki ile 20 ft konik Ejderha Nefesine dönüştürür: 3d6 Fire, DEX kurtarması yarıya indirir.",
-            "en": "You turn your strike elemental; once per turn you spend 1 Ki to turn one strike into a 20 ft cone of Dragon Breath: 3d6 Fire, Dex save for half."
+            "tr": "Vuruşunu elemente çevirir: Acid, Cold, Fire, Lightning ya da Poison seçersin, o tur silahsız ve Monk silahı vuruşların o türde olur. Turda 1 vuruşunu 1 Ki ile 20 ft (11. seviyede 30 ft) konik Ejderha Nefesine dönüştürür: seçtiğin türde 3d6 (17. seviyede 3d10), DEX kurtarması yarıya indirir.",
+            "en": "You turn your strike elemental: choose Acid, Cold, Fire, Lightning, or Poison, and your unarmed and Monk weapon strikes deal that type for the turn. Once per turn you spend 1 Ki to turn one strike into a 20 ft cone (30 ft at level 11) of Dragon Breath: 3d6 (3d10 at level 17) of the chosen type, Dex save for half."
           },
           "status": "calisir",
           "ilkeller": [
@@ -1196,7 +1207,33 @@
                 "id": "focus",
                 "maliyet": 1
               },
-              "surumMin": 196
+              "surumMin": 196,
+              "s199": {
+                "boyFt": {
+                  "3": 20,
+                  "11": 30
+                },
+                "elementler": [
+                  "fire",
+                  "acid",
+                  "cold",
+                  "lightning",
+                  "poison"
+                ]
+              }
+            },
+            {
+              "tur": "elementSec",
+              "tetik": "serbest",
+              "ad": "Ejder Soluğu: element seç",
+              "elementler": [
+                "fire",
+                "acid",
+                "cold",
+                "lightning",
+                "poison"
+              ],
+              "surumMin": 199
             }
           ]
         },
