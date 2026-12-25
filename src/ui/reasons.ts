@@ -6,7 +6,7 @@
  */
 import table from '../../data/neden-metinleri.json';
 import { getLang } from '../i18n/dil';
-import { motorEn, veriEn, type MotorEn } from './motorEn';
+import { motorEn, veriEn, yaratikEn, type MotorEn } from './motorEn';
 import { setCevirici } from './motorText';
 
 type Lang = 'tr' | 'en';
@@ -161,7 +161,12 @@ export const spellDefenseLine = (n: number, lang: Lang): string => (n === 0 ? de
 
 /** Motorun yaratık adına eklediği Türkçe ek ("Orc (takviye 2)", "Zombi (Mara)"): görünen ad. Oyuncunun verdiği ad değişmez. */
 export function gorunenAd(c: { name: string; monsterId?: string | null; summon?: unknown }): string {
-  return getLang() === 'en' && (c.monsterId || c.summon) && /\(.*\)$/.test(c.name) ? ingilizcesi(c.name) ?? c.name : c.name;
+  if (getLang() !== 'en' || !(c.monsterId || c.summon)) return c.name;
+  // Mahşer kadrosunun hayvanı ("Haris'in Kuzgunu", ikincisi "Haris'in Kuzgunu 2").
+  const sayi = / \d+$/.exec(c.name)?.[0] ?? '';
+  const ozel = yaratikEn(c.name.slice(0, c.name.length - sayi.length));
+  if (ozel) return ozel + sayi;
+  return /\(.*\)$/.test(c.name) ? ingilizcesi(c.name) ?? c.name : c.name;
 }
 
 const gorunumler = new WeakMap<object, unknown>();

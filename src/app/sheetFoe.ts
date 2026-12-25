@@ -15,7 +15,10 @@ import type { CharacterSheet } from '../rules/stats';
 export const KAGIT_PREFIX = 'kagit:';
 export const isKagitKey = (key: string): boolean => key.startsWith(KAGIT_PREFIX);
 
-interface KagitKaydi { sheet: CharacterSheet; cr?: string }
+/** Seçicideki boss grupları, görünüş sırasıyla (kayıtta `grup`). */
+export const KAGIT_GRUPLARI = ['ana', 'malek', 'iblis', 'melek'] as const;
+export type KagitGrubu = (typeof KAGIT_GRUPLARI)[number];
+interface KagitKaydi { sheet: CharacterSheet; cr?: string; grup: KagitGrubu; uyari?: string }
 const KAYITLAR = (registry as unknown as { kagitlar: Record<string, KagitKaydi> }).kagitlar;
 
 /** `kagit:<kimlik>` anahtarının kaydı (yoksa undefined). */
@@ -31,9 +34,10 @@ export function kagitSheet(key: string): CharacterSheet | undefined {
   const k = kagitKaydi(key);
   return k ? kayitSheet(k) : undefined;
 }
-/** Kendi haritası olan kâğıt bosslar, harita sırasıyla (kayıt kimliği = harita kimliği); kimlik `kagit:<kimlik>`. */
-export const mapBosses = (all: readonly { id: string }[]): Array<{ id: string; sheet: CharacterSheet }> =>
-  all.flatMap((m) => { const id = `${KAGIT_PREFIX}${m.id}`; const sheet = kagitSheet(id); return sheet ? [{ id, sheet }] : []; });
+export interface KagitBoss { id: string; sheet: CharacterSheet; grup: KagitGrubu; uyari?: string }
+/** Kayıttaki bütün kâğıt bosslar, dosya sırasıyla; kimlik `kagit:<kimlik>`, grup ve uyarı veriden. */
+export const kagitBosslar = (): KagitBoss[] =>
+  Object.entries(KAYITLAR).map(([id, k]) => ({ id: `${KAGIT_PREFIX}${id}`, sheet: kayitSheet(k), grup: k.grup, ...(k.uyari ? { uyari: k.uyari } : {}) }));
 /** Seçilen kâğıt bossların kendi haritaları (harita kimliği = profildeki `katalog`; Görev MALEK-HARITA-V2). Şu anki harita çıkmaz. */
 export const bossMapsOf = <M extends { id: string }>(sheets: CharacterSheet[], all: readonly M[], current: string): M[] =>
   all.filter((m) => m.id !== current && sheets.some((s) => s.bossProfili?.katalog === m.id));

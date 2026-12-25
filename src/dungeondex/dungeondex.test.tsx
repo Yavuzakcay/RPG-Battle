@@ -8,7 +8,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { armor, classes, cuggulMonsters, fuzyonEk, fuzyonMonsters, items, kadimMonsters, loadMonsters, muhurMonsters, monsters, obtainable, races, spells, weapons, yeniMonsters } from '../data';
 import { subclassesOf } from '../rules/classFeatures';
 import { looksEnglish } from '../data/aciklamaDil';
-import { setLang, t } from '../i18n';
+import { loadLang, setLang, t } from '../i18n';
 import { APP_NAME } from '../app/appName';
 import { buildDex, dexFilters, dexSearch, loadDexExtras, loadDexBosses, loadDexBossStubs, shownText, dexVisibleCount, CONDITION_IDS, DEX_CATS, DEX_VISIBLE_FILTERS, type DexCat, type DexEntry, type DexExtras } from './catalog';
 import { Dungeondex, type DexView } from '../screens/Dungeondex';
@@ -44,7 +44,9 @@ describe('Dungeondex kataloğu', () => {
     const muhur = new Set(muhurMonsters().map((m) => m.id));
     expect(muhur.size).toBe(30);
     // Görev KARA-MALEK-KAGIT: + 7 kâğıt boss (Malek'in yedi hâli).
-    const boss = new Set(['hex', 'tarvok', 'mora', 'malek-azurit', 'malek-kizil', 'malek-yesim', 'malek-altin', 'malek-ak', 'malek-mor', 'malek-kara']);
+    const boss = new Set(['hex', 'tarvok', 'mora', 'malek-azurit', 'malek-kizil', 'malek-yesim', 'malek-altin', 'malek-ak', 'malek-mor', 'malek-kara',
+      // UNUTULANLAR-1: Mahşer'in sekiz iblisi ve sekiz meleği.
+      'hodbin', 'haris', 'hasid', 'gazab', 'atalet', 'semiz', 'fettan', 'cebin', 'yavuz', 'yalin', 'armagan', 'candan', 'rafet', 'mahir', 'mutedil', 'duru']);
     // Görev KESIM-VE-EKLEME: + 35 yeni yaratık (`data/canavarlar-yeni.json`; Kaşgarlı Mamut NPC, kaydı yok).
     // Görev KESIM-VE-EKLEME B: + 26 füzyon, Görev FUZYON-50: + 20 (`data/canavarlar-fuzyon.json`); hiçbir SRD hayvanı düşmez.
     // Görev CUGGUL-KAYIT: + 36 Cuggul (`data/canavarlar-cuggul.json`).
@@ -55,7 +57,7 @@ describe('Dungeondex kataloğu', () => {
     expect(dex.canavar.some((e) => e.id === 'cekirdek-yankisi')).toBe(false);
     expect(dex.canavar).toHaveLength(330 + muhur.size + kadim.size + boss.size + yeni.size);
     // MONSTER-BOSS-DENGE: + 5 Kadim mücevher evresi; toplam 390. KESIM-VE-EKLEME: + 35.
-    expect(dex.canavar).toHaveLength(390 + 35 + 26 + 20 + 7 + 36 + 1);
+    expect(dex.canavar).toHaveLength(390 + 35 + 26 + 20 + 7 + 36 + 1 + 16);
     expect(dex.canavar.filter((e) => gizli.has(e.id))).toEqual([]);
     for (const e of dex.canavar) if (!kadim.has(e.id) && !muhur.has(e.id) && !boss.has(e.id) && !yeni.has(e.id)) expect((srdMonsters.monsters as Record<string, unknown>)[e.id], e.id).toBeDefined();
     const armorCount = armor.filter((a) => (a as { srd?: string }).srd).length;
@@ -169,6 +171,38 @@ describe('Dungeondex kataloğu', () => {
     expect(zihin?.text?.ui).toMatch(/WIS DC \d+ kurtarma.*DEX DC 14/);
     for (const id of ['hex', 'tarvok']) expect(cv.find((x) => x.id === id)!.sections[0]!.rows.some((r) => r.name === 'Zihin Bükücü'), id).toBe(false);
   }, 90_000); // Savaş motorunun ilk içe aktarımı paralel koşuda 30 sn'yi aşabiliyor (yalnız bu test motoru yükler).
+
+  it('UNUTULANLAR-1: sekiz iblis ve sekiz melek kartı; etiket, tahmini CR ve değerler kâğıttan, imza silahı iki dilde', async () => {
+    const { kagitBosslar, sheetFoeCombatant, sheetFoeCr } = await import('../app/sheetFoe');
+    const mahser = kagitBosslar().filter((b) => b.grup === 'iblis' || b.grup === 'melek');
+    expect(mahser).toHaveLength(16);
+    const cv = buildDex({ ...extras, bosslar: await loadDexBosses(), mapNames: {} }).canavar;
+    for (const b of mahser) {
+      const id = b.id.slice('kagit:'.length), e = cv.find((x) => x.id === id)!, taslak = dex.canavar.find((x) => x.id === id)!;
+      const c = sheetFoeCombatant(b.sheet, { id }), cr = sheetFoeCr(b.sheet).cr;
+      const facts = Object.fromEntries(e.facts);
+      expect(e.name, id).toBe(b.sheet.name);
+      expect(e.header, id).toBe(`Büyük İnsansı · CR ${cr} (tahmini)`);
+      expect([taslak.header, taslak.f.cr, taslak.f.type], id).toEqual([`CR ${cr} (tahmini)`, e.f.cr, e.f.type]);
+      expect([facts['AC'], facts['HP']], id).toEqual([String(c.ac), String(c.maxHp)]);
+      expect([e.tags, taslak.tags], id).toEqual([[b.grup === 'iblis' ? 'İblis' : 'Melek'], [b.grup === 'iblis' ? 'İblis' : 'Melek']]);
+      expect(e.img, id).toMatch(b.grup === 'iblis' ? new RegExp(`^boss/iblis-${id}\\.webp$`) : /^boss\/melek-.+\.webp$/);
+      expect(e.desc?.tr && e.desc.en, id).toBeTruthy();
+      expect(facts['Saldırılar'], id).toBeTruthy();
+    }
+    const satir = (list: typeof cv, id: string) => list.find((x) => x.id === id)!.sections[0]!.rows;
+    expect(satir(cv, 'hodbin').map((r) => r.name)).toEqual(['Taç Kıran', 'Taç Kıran']);
+    expect(satir(cv, 'hodbin')[0]!.text?.ui).toContain('6d6 ışıl');
+    await loadLang('en');
+    setLang('en');
+    try {
+      const en = buildDex({ ...extras, bosslar: await loadDexBosses(), mapNames: {} }).canavar;
+      expect(en.find((x) => x.id === 'hodbin')!.tags).toEqual(['Demon']);
+      expect(satir(en, 'hodbin').map((r) => r.name)).toEqual(['Crownbreaker', 'Crownbreaker']);
+      expect(satir(en, 'hodbin')[1]!.text?.ui).toContain('Crownbreaker');
+      for (const b of mahser) for (const r of satir(en, b.id.slice('kagit:'.length))) expect(`${r.name} ${r.text?.ui ?? ''}`, b.id).not.toMatch(/[çğıöşüÇĞİÖŞÜ]/);
+    } finally { setLang('tr'); }
+  }, 90_000);
 
   it('DEX-DUZELT: liste motoru beklemez; boss taslağı ad, CR, portre ve özetle, değerler yerine "yükleniyor"', () => {
     for (const id of ['hex', 'tarvok', 'mora']) {

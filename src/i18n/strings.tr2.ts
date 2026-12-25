@@ -678,6 +678,10 @@ export const TR_EXTRA = {
       noEstimate: 'Hasar ifadesi geçerli olunca CR hesaplanır.', add: 'Listeye ekle', defaultAttack: 'Saldırı',
       nameCount: (n: number, max: number) => `Ad: ${n}/${max} karakter` },
     sheetFoes: {
+      groups: { ana: 'Ana bosslar', malek: 'Malek', iblis: 'İblisler', melek: 'Melekler' } as Record<string, string>,
+      warn: { yenilmez: 'neredeyse yenilmez' } as Record<string, string>,
+      lineCr: (label: string, cr: string) => `${label} · CR ${cr}`,
+      roster: 'Kadrosuyla ekle', rosterOf: (n: string, list: string) => `${n} kadrosuyla ekle: ${list}`, alone: 'tek başına savaşır',
       title: (n: number) => `Karakter düşmanlar (${n})`,
       hint: 'Kayıtlı karakterler düşman olarak: yapay zekâ ya da Game Master oynatır, tam can ve kaynakla başlar; savaş sonu karakterin kaydına yazılmaz.',
       ownMap: (n: string) => `Bu bossun kendi haritası var: ${n}.`, ownMapGo: 'Bu haritaya geç',
@@ -1986,7 +1990,7 @@ export const TR_EXTRA = {
       teleport: (ft: number) => `${ft} ft ışınlanır.`, buff: (d: string) => `Kendine ${d} geçici can.`, pulled: (ft: number) => ` ${ft} ft çekilir.`,
     },
     /** Görev BOSS-ADLARI-DEX: Dungeondex'teki kâğıt bosslar (data/dungeondex-bosslar.json). */
-    boss: { tag: 'Ana boss', loading: 'Değerler yükleniyor…', cls: 'Sınıf', species: 'Tür', lr: 'Legendary Resistance', lrN: (n: number) => `günde ${n}`, items: 'Eşyalar',
+    boss: { tag: 'Ana boss', groupTag: { iblis: 'İblis', melek: 'Melek' } as Record<string, string>, est: (cr: string) => `${cr} (tahmini)`, loading: 'Değerler yükleniyor…', cls: 'Sınıf', species: 'Tür', lr: 'Legendary Resistance', lrN: (n: number) => `günde ${n}`, items: 'Eşyalar',
       attacks: 'Saldırılar', spells: (n: number) => `${n} büyü`, tempHp: (d: string) => `Geçici can: ${d}.`,
       // FUZYON-KUYRUK 3: Zihin Bükücü satırı (değerler boss profilinden).
       mind: { name: 'Zihin Bükücü', text: (ab: string, dc: number, kAb: string, kDc: number, acilis: boolean) =>

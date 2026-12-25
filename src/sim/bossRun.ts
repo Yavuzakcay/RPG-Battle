@@ -17,7 +17,7 @@
  */
 import { loadTrExtra } from '../i18n';
 import { loadClassData, loadMonsters } from '../data';
-import data from '../../data/sim-boss.json';
+import data from './bossSatir';
 await Promise.all([loadMonsters(), loadClassData(), loadTrExtra()]);
 // Görev AS2: alt sınıf paketi (icerik/ ya da 12 kaydın fikstürü).
 await (await import('./simIcerik')).loadSimContent();

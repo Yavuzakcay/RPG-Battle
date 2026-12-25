@@ -559,7 +559,7 @@ export const en: Strings = {
       teleport: (ft: number) => `Teleports up to ${ft} ft.`, buff: (d: string) => `Gains ${d} temporary Hit Points.`, pulled: (ft: number) => ` Pulled ${ft} ft.`,
     },
     /** Görev BOSS-ADLARI-DEX: sheet bosses in the Dungeondex (data/dungeondex-bosslar.json). */
-    boss: { tag: 'Main boss', loading: 'Loading stats…', cls: 'Class', species: 'Species', lr: 'Legendary Resistance', lrN: (n: number) => `${n}/Day`, items: 'Items',
+    boss: { tag: 'Main boss', groupTag: { iblis: 'Demon', melek: 'Angel' } as Record<string, string>, est: (cr: string) => `${cr} (estimated)`, loading: 'Loading stats…', cls: 'Class', species: 'Species', lr: 'Legendary Resistance', lrN: (n: number) => `${n}/Day`, items: 'Items',
       attacks: 'Attacks', spells: (n: number) => `${n} spells`, tempHp: (d: string) => `Temporary Hit Points: ${d}.`,
       mind: { name: 'Mindbender', text: (ab: string, dc: number, kAb: string, kDc: number, acilis: boolean) =>
         `Leaps its mind into the mind of an enemy it can see: the target makes a DC ${dc} ${ab} saving throw; on a failure it falls under the boss's control and attacks its own allies. The chain continues with the next enemy, a successful save breaks it; the mind can return to its body.${kDc ? ` The empty body takes damage only from attacks that hit; on a hit it makes a DC ${kDc} ${kAb} saving throw and takes no damage on a success.` : ''}${acilis ? ' At the start of combat it reaches into the mind of the first enemy to act, as a Bonus Action.' : ''}` } },
@@ -1334,6 +1334,10 @@ export const en: Strings = {
       noEstimate: 'The CR is calculated once the damage expression is valid.', add: 'Add to list', defaultAttack: 'Attack',
       nameCount: (n: number, max: number) => `Name: ${n}/${max} characters` },
     sheetFoes: {
+      groups: { ana: 'Main bosses', malek: 'Malek', iblis: 'Demons', melek: 'Angels' } as Record<string, string>,
+      warn: { yenilmez: 'nearly unbeatable' } as Record<string, string>,
+      lineCr: (label: string, cr: string) => `${label} · CR ${cr}`,
+      roster: 'Add with retinue', rosterOf: (n: string, list: string) => `Add ${n} with retinue: ${list}`, alone: 'fights alone',
       title: (n: number) => `Character foes (${n})`,
       hint: 'Saved characters as foes: played by the AI or the Game Master, start at full HP and resources; the result is not written to the character.',
       ownMap: (n: string) => `This boss has its own map: ${n}.`, ownMapGo: 'Switch to this map',

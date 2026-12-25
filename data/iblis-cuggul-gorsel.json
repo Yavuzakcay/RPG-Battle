@@ -95,7 +95,7 @@
    "iblis": "iblis-haris",
    "kaynak": "iblis-hayvan-1.jpg",
    "hucre": 2,
-   "bagli": false,
+   "bagli": true,
    "boyut": [
     512,
     512
@@ -112,7 +112,7 @@
    "iblis": "iblis-fettan",
    "kaynak": "iblis-hayvan-1.jpg",
    "hucre": 3,
-   "bagli": false,
+   "bagli": true,
    "boyut": [
     512,
     512
@@ -129,7 +129,7 @@
    "iblis": "iblis-hasid",
    "kaynak": "iblis-hayvan-1.jpg",
    "hucre": 4,
-   "bagli": false,
+   "bagli": true,
    "boyut": [
     512,
     512
@@ -146,7 +146,7 @@
    "iblis": "iblis-semiz",
    "kaynak": "iblis-hayvan-2.jpg",
    "hucre": 1,
-   "bagli": false,
+   "bagli": true,
    "boyut": [
     512,
     512
@@ -163,7 +163,7 @@
    "iblis": "iblis-gazab",
    "kaynak": "iblis-hayvan-2.jpg",
    "hucre": 2,
-   "bagli": false,
+   "bagli": true,
    "boyut": [
     512,
     512
@@ -180,7 +180,7 @@
    "iblis": "iblis-atalet",
    "kaynak": "iblis-hayvan-2.jpg",
    "hucre": 3,
-   "bagli": false,
+   "bagli": true,
    "boyut": [
     512,
     512
