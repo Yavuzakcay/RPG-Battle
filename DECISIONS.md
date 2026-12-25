@@ -2,6 +2,16 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## UNUTULANLAR-1 PR 1: 19 boss seçilebilir (2026-12-26; veri ve arayüz, kural ve kayıt sürümü aynı)
+
+- **Hata:** Game Master seçicisi yalnız kendi haritası olan kâğıt bossları (Malek'in yedi hâli) gösteriyordu. `data/kagit-dusmanlar.json`'daki Mora, Tarvok, Hex, sekiz iblis ve sekiz melek hazırdı ama seçilemiyordu.
+- **Dört grup veriden:** kayıtta `grup` (`ana`, `malek`, `iblis`, `melek`), Hex'te `uyari: "yenilmez"` ("neredeyse yenilmez"). Bosslar canavar listesinde kendi katlarında; arama ve kademe süzgeci onlara da işler, haritaya uyma süzgeci işlemez. "Karakter düşmanlar" katında yalnız kayıtlı karakterler kaldı.
+- **Ortak kadro:** `data/mahser-kadro.json`. `data/sim-boss.json`'un 16 `mahser-<ad>` satırı listeyi `kadro` ile oradan alır (`src/sim/bossSatir.ts`), "Kadrosuyla ekle" de (`src/app/kadro.ts`). Listeler taşımadan öncekiyle birebir, sırası dahil (`src/app/kadro.test.ts`). `mahser-<ad>-tek` satırları olduğu gibi. Hodbin'de düğme yok, "tek başına savaşır" yazar.
+- **Düğme ekler, değiştirmez:** seçili canavarlar (açılıştaki iki Wolf dahil) kalır; boss zaten seçiliyse sayısı artmaz. Boss seçiliyken düğme ikinci kez basılmaz.
+- **Kadronun hayvanı:** yedi iblisin yanındaki canavar sunak hayvanı çizimi ve kendi adıyla gelir; stat, canavar kimliği ve mekanik aynı (test savaşçının bütün alanlarını karşılaştırır). Seçicide ayrı satır; tek başına seçilen Griffon, Harpy vb. değişmez. Savaşta ad Türkçe yazılır, EN arayüzde çizerken çevrilir. Hasid'in Yılanı'nda sürü parçacıkları çizilmez (tek yılan çizimi). `sunak-aslan` bağlanmadı: Hodbin'in hayvanı yok.
+- **Dungeondex:** 16 kart Mora kartıyla aynı düzende; etiket İblis / Melek. Profilinde CR olmayan bu 16 kâğıtta kart tahmini CR'yi "tahmini" diye gösterir (`crTahmini`; test `sheetFoeCr` ile eşitliği denetler). Kâğıda CR yazılmadı: savaşçıya ve XP'ye girerdi. İmza silahının adı iki dilde, ek hasarı saldırı satırında.
+- **Bilinen:** tahmini CR'ler (7–19) 20. seviye kâğıt için düşüktür; tahmin yalnız can, AC ve silahın kendi zarına bakar (ek hasar, büyü ve kadro girmez). Karar kullanıcının.
+
 ## EFEKT-GECIKME: bekleyen efekt sırası gelene dek görünmez (2026-12-25; yalnız görünüm, kural, kayıt ve oda protokolü sürümü aynı)
 
 - **Hata:** gecikmesi olan animasyonlu efekt (zar dönerken, ya da önündeki parça sürerken) beklerken ilk karesiyle ekranda duruyordu. Gizleme yalnız sabit karede ve iki dönüşüm efektinde (`gizli`) vardı.
