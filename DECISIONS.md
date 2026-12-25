@@ -4,10 +4,10 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
 ## KUCUK-ARTIK-1: boss adları, haritaya özgü zemin adı (2026-12-25; kural, kayıt ve oda protokolü sürümü değişmedi)
 
-- **Yeni adlar (kullanıcı):** Galathar, Lion of Hell; Frossgarm, Blizzard Wolf; Voltallion, Thunder Stallion; Sporoth, Spore Moth; Cerbones, Grave Hound; Kongark, Tyrant of the Void; Lightaur, Celestial Bull. Nefesler Gravefire Breath ve Lesser Gravefire Breath. Kimlikler (`cimbombom`, `wolfgang`, `stormer`, `mothraq`…), görseller ve kazanılmış zarlar aynı.
-- **Türkçe unvanlar:** Krematoryum → Mezar Tazısı, Boşluğun Kongu → Boşluğun Tiranı. Etki adları da: Krematoryum → Mezar Ateşi, Krematoryum Gölgesi → Mezar Ateşi Gölgesi. Öbür unvanlar yeni İngilizcesiyle zaten uyuşuyor.
-- **Eski kayıt:** eski nefes adı `eskiAdlar` ile aynı güç kaydını bulur, kayıt yüklenirken yeni ada çevrilir (`yeniAdlarla`), Boss atölyesi paketi de tanır. Yarım kalmış savaşta bossun kendi adı eskisi gibi kalır.
-- **Zemin adı haritadan:** ızgara dosyasında `zeminAdlari`. Yalnız Şehir Meydanı'nda `k` = "Alçak duvar" / "Low wall"; öbür haritalarda `k` kaya, kütük, dikili taş ya da devrik sütun. Kural aynı.
+- **Yeni adlar (kullanıcı):** Galathar, Lion of Hell; Frossgarm, Blizzard Wolf; Voltallion, Thunder Stallion; Sporoth, Spore Moth; Kongark, Tyrant of the Void; Lightaur, Celestial Bull. Cerbones, Crematorium ve nefesleri eski adıyla kaldı (kullanıcı). Kimlikler (`cimbombom`, `wolfgang`, `stormer`, `mothraq`…), görseller ve kazanılmış zarlar aynı.
+- **Türkçe unvan:** Boşluğun Kongu → Boşluğun Tiranı. Öbür unvanlar yeni İngilizcesiyle zaten uyuşuyor.
+- **Eski kayıt:** yarım kalmış savaşta bossun adı eskisi gibi kalır.
+- **Zemin adı haritadan:** ızgara dosyasında `zeminAdlari`. Yalnız Şehir Meydanı'nda `k` = "Alçak duvar" / "Low wall"; öbür haritalarda `k` kaya, kütük, dikili taş ya da devrik sütun, genel adı "Yıkık sütun" yerine "Alçak engel" / "Low obstacle" (kullanıcı). Kural aynı.
 - **İngilizcede kalan Türkçe metinler:** iş büyük (prospektüs yaklaşık 332 bin karakter, 871 motor metni), ikinci PR'a ayrıldı. Sayım `harita/belgeler/EN-METIN-ENVANTER.md`.
 
 ## AKIN-BIYOM PR-1: Akın'da biyom seçimi (2026-12-24; kural, kayıt ve oda protokolü sürümü değişmedi)
