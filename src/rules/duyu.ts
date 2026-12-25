@@ -12,10 +12,11 @@ export function monsterSenses(monster: Pick<Monster, 'unsupported'>): Partial<Re
   return Object.keys(out).length ? out : undefined;
 }
 
+const HIZ_TURU = { Climb: /\bClimb (\d+) ft/, Burrow: /\bBurrow (\d+) ft/ };
 /** Verinin "Hız:" notundaki tırmanma ya da kazma hızı (ft; yoksa 0). */
-export function hizNotu(monster: Pick<Monster, 'unsupported'>, tur: 'Climb' | 'Burrow'): number {
+export function hizNotu(monster: Pick<Monster, 'unsupported'>, tur: keyof typeof HIZ_TURU): number {
   for (const u of monster.unsupported ?? []) {
-    const m = new RegExp(`^Hız:.*\\b${tur} (\\d+) ft`).exec(u);
+    const m = /^Hız:/.test(u) ? HIZ_TURU[tur].exec(u) : null;
     if (m) return Number(m[1]);
   }
   return 0;
