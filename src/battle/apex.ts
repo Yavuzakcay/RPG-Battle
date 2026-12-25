@@ -32,6 +32,7 @@ import { saveDice } from './effectDice';
 import { globalRule } from './ruleControl';
 import { b94On } from './b94Surum';
 import { boyutluEtki } from './boyut';
+import { boyut2On } from './boyutSurum';
 import { resourceLeft, type ActiveEffect, type BattleEvent, type BattleState, type Combatant, type UsableFeature } from './types';
 import { te99On } from './te99Surum';
 import { ftToHex, hexToFt } from '../rules/hexScale';
@@ -73,8 +74,14 @@ export function apexCost(state: BattleState, actor: Combatant, f: UsableFeature,
   const e = f.effect;
   if (e.kind === 'quiveringPalm') return quiveringOf(state, actor).length > 0 && (!palmHit(actor) || palmEnding(state, choice)) ? 'action' : 'free';
   if (e.kind === 'sanctuary') return sanctuaryOf(state, actor, f.key) ? 'bonus' : 'action';
+  if (e.kind === 'selfEffect' && formEnding(state, f, choice)) return 'free';
   return f.type;
 }
+
+/** Görev BOYUT-GERCEK-2 (190+; SRD 5.2.1 Large Form "until you end it (no action required)"): boyutu değiştiren kendi etkisini eylemsiz bitirme. */
+const formEnding = (state: BattleState, f: UsableFeature, choice?: string): boolean => boyut2On(state) && choice === 'end' && f.effect.kind === 'selfEffect' && !!(f.effect.effect as Partial<ActiveEffect>).size;
+/** Bitirme düğmesi görünür mü: etki sürüyor (arayüz). */
+export const formEndable = (state: BattleState, actor: Combatant, f: UsableFeature): boolean => formEnding(state, f, 'end') && !!actor.effects?.some((x) => x.id === f.key);
 
 /** Kendine süreli etki (tür özelliği) olayının etkisi. */
 const selfEffectOf = (state: BattleState, actor: Combatant, f: UsableFeature, e: Extract<UsableFeature['effect'], { kind: 'selfEffect' }>): ActiveEffect =>
@@ -119,6 +126,7 @@ export function apexProblem(state: BattleState, actor: Combatant, f: UsableFeatu
   // Kuyruk 19 (tür özellikleri, `srdK19`): kendine süreli etki.
   if (e.kind === 'selfEffect') {
     if (!globalRule(state, 'srdK19')) return `${f.name} bu kural sürümünde ya da Game Master ayarında kapalı.`;
+    if (formEnding(state, f, cmd.choice)) return actor.effects?.some((x) => x.id === f.key) ? null : `${f.name} etkin değil.`;
     if (f.resource && resourceLeft(actor, f.resource) <= 0) return `${f.name}: kullanım kalmadı.`;
     if (actor.effects?.some((x) => x.id === f.key) && !e.dash) return `${f.name} zaten etkin.`;
     // Görev BOYUT-GERCEK (189+; SRD 5.2.1 Large Form "if you're in a big enough space"): büyüyen gövdeye yer yoksa kullanılamaz, hak harcanmaz.
@@ -251,6 +259,7 @@ export function executeApex(state: BattleState, actor: Combatant, f: UsableFeatu
     return finish(state, events);
   }
   if (e.kind === 'selfEffect') {
+    if (formEnding(state, f, cmd.choice)) return finish(state, [{ type: 'effect_ended', targetId: actor.id, effectId: f.key, name: f.name, reason: 'used' }]);
     if (f.resource) events.push({ type: 'feature_used', actorId: actor.id, feature: f.resource, remaining: resourceLeft(actor, f.resource) - 1 });
     if (Object.keys(e.effect).length) events.push({ type: 'effect_added', targetId: actor.id, effect: boyutluEtki(state, actor, selfEffectOf(state, actor, f, e)).effect });
     if (e.tempHp) events.push({ type: 'temp_hp', targetId: actor.id, amount: e.tempHp, label: f.name });

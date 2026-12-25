@@ -22,6 +22,12 @@
     "dragonborn": 1.25,
     "goliath": 1.4
   },
+  "irkKademe": {
+    "not": "BOYUT-GERCEK-2 (yalnız görünüm; kullanıcı kararı): boyutu etkiyle büyüyen kısa ırkların jeton ölçeği, sırayla kendi boyu, +1 ve +2 kademe. Tabloda olmayan ırk ve küçülme boyut sınıflarının oranıyla. Boyut sınıfı ve kaplanan altıgen kademeden gelir.",
+    "halfling": [0.5, 0.75, 1],
+    "gnome": [0.5, 0.75, 1],
+    "dwarf": [0.75, 1, 1.5]
+  },
   "okunabilirlik": {
     "not": "Serüven öncesi (yalnız arayüz): dar ekranda jeton okunabilirliği. Ekran pikseli cinsinden alt sınırlar; mekanik ve tıklama alanı (tek altıgen) değişmez. darEkranAltigenPx: ekrandaki altıgen MIN_HEX_PX'ten (44) darsa (telefon dikey) küçük haritada da kamera açılır ve varsayılan yakınlaştırma altıgeni bu genişliğe getirir. minJetonPx: jetonun ekrandaki en küçük çapı (Tiny/Small yalnız görselde büyür, en çok Medium kadar). minHpPx: HP çubuğunun ekrandaki en küçük kalınlığı (hpDunya: dünya biriminde varsayılan kalınlık). minRozetPx: durum rozetinin ekrandaki en küçük yazı boyu (rozetDunya: dünya biriminde yazı boyu), rozetAzami: rozet büyütme üst sınırı.",
     "darEkranAltigenPx": 56,

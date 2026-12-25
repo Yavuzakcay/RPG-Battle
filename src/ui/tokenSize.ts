@@ -7,10 +7,14 @@ import figurler from '../../data/jeton-figur.json';
 import { distance, type Offset } from '../rules/hex';
 import type { Combatant } from '../battle/types';
 import type { BossFigure } from './figureRect';
+import { FOOT_FRAC } from './lineageLook';
 
 type Size = Combatant['size'];
+const SIRA: Size[] = ['T', 'S', 'M', 'L', 'H', 'G'];
 const SCALE = sizes.scale as Record<Size, number>;
 const RACE = sizes.race as Record<string, number>;
+/** BOYUT-GERCEK-2: kısa ırkların jetonu büyüyünce sınıf oranı yerine bu ölçekler (0, +1, +2 kademe). */
+const KADEME = (sizes as unknown as { irkKademe?: Record<string, number[]> }).irkKademe ?? {};
 /** DELTA-GORSEL: geniş figürlü görselin ölçek çarpanı (`data/token-sizes.json` `figurOlcek`; yalnız görünüm). */
 const FIG_OLCEK = (sizes as unknown as { figurOlcek?: Record<string, number> }).figurOlcek ?? {};
 
@@ -19,13 +23,42 @@ const FIG_OLCEK = (sizes as unknown as { figurOlcek?: Record<string, number> }).
  * canavarlar boyut sınıfından; jetonda kendi ölçeği varsa o (MUHUR-OLCEK: Mühür Ruhu kademe ölçeği, `Avatar.scale`).
  * DELTA-GORSEL: görselin `figurOlcek` çarpanı varsa onunla çarpılır (geniş yılan gövdeli figür).
  * BOYUT-GERCEK: Large Form ya da Enlarge/Reduce sürerken (`boyutAsil`) ölçek boyut sınıflarının oranıyla değişir (oyuncu jetonu ve kendi
- * ölçeği olan görsel de).
+ * ölçeği olan görsel de). BOYUT-GERCEK-2: büyüyen Halfling, Gnome ve Dwarf `irkKademe` ölçeğiyle; uzayan kılıkta (`uzunOf`) ırk ölçeği.
  */
-export function tokenScale(c: { side: Combatant['side']; size: Size; boyutAsil?: Size; civilian?: boolean; raceId?: string; avatar?: { scale?: number; src?: string | null } }): number {
-  const asil = c.boyutAsil ?? c.size, oran = asil === c.size ? 1 : (SCALE[c.size] ?? 1) / (SCALE[asil] ?? 1);
-  if (c.side === 'party') return ((c.raceId ? RACE[c.raceId] : undefined) ?? 1) * oran;
+export function tokenScale(c: { side: Combatant['side']; size: Size; boyutAsil?: Size; civilian?: boolean; raceId?: string; avatar?: { scale?: number; src?: string | null } } & Partial<Pick<Combatant, 'boyFt' | 'effects' | 'shape'>>): number {
+  const asil = c.boyutAsil ?? c.size, oran = asil === c.size || uzunOf(c) ? 1 : (SCALE[c.size] ?? 1) / (SCALE[asil] ?? 1);
+  if (c.side === 'party') {
+    const irk = (c.raceId ? RACE[c.raceId] : undefined) ?? 1, kademe = SIRA.indexOf(c.size) - SIRA.indexOf(asil);
+    return (oran !== 1 && kademe > 0 && c.raceId ? KADEME[c.raceId]?.[kademe] : undefined) ?? irk * oran;
+  }
   const k = c.avatar?.src ? FIG_OLCEK[c.avatar.src] ?? 1 : 1;
   return (c.avatar?.scale ?? SCALE[asil] ?? 1) * oran * k;
+}
+
+/**
+ * BOYUT-GERCEK-2: uzayan kılığın (Korku Kılığı) jeton çarpanları: ırk ölçeğinin üstüne en ve boy, ayak çizgisi yerinde. Tavan alçaksa
+ * (`boyFt` kılığın boyundan kısa) figür o kadar eğilir. Kılık yoksa ya da başka biçimdeyken null.
+ */
+export interface Uzama { en: number; boy: number }
+export function uzunOf(c: Partial<Pick<Combatant, 'boyFt' | 'effects' | 'shape'>>): Uzama | null {
+  if (c.boyFt === undefined || c.shape) return null;
+  const u = c.effects?.find((e) => e.uzun)?.uzun;
+  return u ? { en: u.en, boy: u.boy * Math.min(1, c.boyFt / u.boyFt) } : null;
+}
+/** İki hâlin jetonu aynı boyda mı (`boy` geçişi oynamaz). */
+export const ayniBoy = (a: Combatant, b: Combatant): boolean => {
+  const x = uzunOf(a), y = uzunOf(b);
+  return tokenScale(a) === tokenScale(b) && x?.en === y?.en && x?.boy === y?.boy;
+};
+/** Jetonun ayak çizgisi (dünya birimi): merkezi `cy`, çizilen yarıçapı `radius` (`TokenFigure` ile aynı). */
+export const ayakY = (cy: number, radius: number): number => cy + radius * (2 * FOOT_FRAC - 1);
+/** Uzayan jetonun tepesi. */
+export const uzunTepe = (cy: number, radius: number, u: Uzama): number => ayakY(cy, radius) - 2 * radius * FOOT_FRAC * u.boy;
+/** Tepesi `enUst`ün (haritanın ya da görünen payın üst kenarı) üstüne taşan figür oranı korunarak kısalır, en az asıl boyu. */
+export function uzunSigdir(cy: number, radius: number, u: Uzama, enUst: number): Uzama {
+  const yer = (ayakY(cy, radius) - enUst) / (2 * radius * FOOT_FRAC);
+  const k = Math.min(1, Math.max(1 / u.boy, yer / u.boy));
+  return k === 1 ? u : { en: Math.max(1, u.en * k), boy: u.boy * k };
 }
 
 /** V2-HARITA-MEKANIK: jetonun boyu fiziksel: ölçekler 5 ft altıgene göre, ince ızgarada (3 ft) altıgen başına 5/3 büyür. */
@@ -56,8 +89,9 @@ export function bossFigure(src: string | null | undefined): BossFigure | null {
 /** Büyük jetonun komşu altıgenlere taşma menzili (altıgen): 1.5 ve 2 → 1, 3 → 2. */
 export const overhang = (scale: number) => Math.max(0, Math.ceil(scale - 1));
 
-export interface DrawToken { id: string; pos: Offset; y: number; scale: number }
+export interface DrawToken { id: string; pos: Offset; y: number; scale: number; /** Çizim sırasındaki ölçek (uzayan kılıkta boyuyla; yoksa `scale`). */ sira?: number }
 
+const sira = (t: DrawToken) => t.sira ?? t.scale;
 /**
  * Çizim sırası: ekranda daha aşağıdaki (merkezi daha büyük y) jeton üstte. Ancak daha büyük bir
  * jeton küçüğün üstüne taşıyorsa (taşma menzilinde ve ondan sonra çiziliyorsa) küçük olan o büyük
@@ -68,7 +102,7 @@ export function drawOrder<T extends DrawToken>(tokens: readonly T[]): T[] {
   const key = base.map((s, i) => {
     let k = i;
     base.forEach((b, j) => {
-      if (j > i && b.scale > s.scale && distance(b.pos, s.pos) <= overhang(b.scale)) k = Math.max(k, j + 0.5);
+      if (j > i && sira(b) > sira(s) && distance(b.pos, s.pos) <= overhang(sira(b))) k = Math.max(k, j + 0.5);
     });
     return k;
   });

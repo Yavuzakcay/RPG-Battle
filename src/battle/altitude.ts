@@ -35,7 +35,7 @@ import { k72On, katmanOn } from './heights';
 import { katlarOf, landingFt, slabAbove, slabBetween, slabsAt, stairsAt, standingOn } from './stand';
 import { obstacleTopFt } from './cover';
 import { climbOn, dexClimbMove, dexClimberHolds } from './climbing';
-import { bandGap, bandOf, bandsOverlap, cellsOn, levelOf } from './cells';
+import { bandGap, bandOf, bandsOverlap, cellsOn, dolulukBandi, levelOf } from './cells';
 import { verticalOpportunity } from './verticalHook';
 import { k73bOn } from './adjacency';
 import { k73cOn } from './k73cSurum';
@@ -166,11 +166,13 @@ export function ceilingOver(state: Pick<BattleState, 'kuralSurumu' | 'map'>, c: 
   return low;
 }
 
-/** Yaratığın boyu (ft; ⚠ SRD vermez, K68 karar 3: boyuttan). */
-export const bodyHeightFt = (c: Pick<Combatant, 'size'>): number => (ALT.boyFt as Record<string, number>)[c.size] ?? 5;
+/** Yaratığın boyutundan boyu (ft; ⚠ SRD vermez, K68 karar 3): kendi yolu, uçuş sınırı, sığması, yığını. */
+export const govdeBoyFt = (c: Pick<Combatant, 'size'>): number => (ALT.boyFt as Record<string, number>)[c.size] ?? 5;
+/** Yaratığın dikey boyu (ft): göz yüksekliği, siper, görüş; 190+ uzayan kılıkta (Korku Kılığı) `boyFt`. Uçanların geçişi `cells.ts` `dolulukBandi`. */
+export const bodyHeightFt = (c: Pick<Combatant, 'size'> & Partial<Pick<Combatant, 'boyFt'>>): number => c.boyFt ?? govdeBoyFt(c);
 
 /** Kuyruk K68c: göz yüksekliği (ft): irtifa + boyun yarısı (görüş hattının ucu). */
-export const eyeFt = (c: Pick<Combatant, 'size' | 'altitudeFt'>): number => altitudeOf(c) + bodyHeightFt(c) / 2;
+export const eyeFt = (c: Pick<Combatant, 'size' | 'altitudeFt'> & Partial<Pick<Combatant, 'boyFt'>>): number => altitudeOf(c) + bodyHeightFt(c) / 2;
 
 type CapSubject = Pick<Combatant, 'size'> & { pos?: Offset | null; id?: string; fly?: number; effects?: Combatant['effects']; climbing?: true; altitudeFt?: number; rider?: string };
 
@@ -179,7 +181,7 @@ export function altitudeCapFt(state: Pick<BattleState, 'kuralSurumu' | 'map'>, c
   const ceil = ceilingOver(state, c);
   // Kuyruk K71c (sürüm 58+): açık gökte uçuş üst sınırı (`ucusUstFt`, yoksa 60 ft); 57 ve altında `irtifa.maxFt`.
   // Kuyruk MB1 (68+, B11 ⚠): binicisi üstündeki binekte yığın boyu (binek + binici) tavanın altına sığmalı.
-  const base = ceil === null ? (cellsOn(state) ? flyCapFt(state) : ALT.maxFt) : Math.max(0, Math.floor((ceil - bodyHeightFt(c) - (c.rider ? riderStackFt(state, c) : 0)) / ALT.stepFt) * ALT.stepFt);
+  const base = ceil === null ? (cellsOn(state) ? flyCapFt(state) : ALT.maxFt) : Math.max(0, Math.floor((ceil - govdeBoyFt(c) - (c.rider ? riderStackFt(state, c) : 0)) / ALT.stepFt) * ALT.stepFt);
   // Kuyruk U1a (sürüm 61+): yaratığın kendi uçuş sınırı (`ucus.azamiIrtifaFt`, süzülme 5 ft); tırmanırken ve duruş
   // yüzeyindeyken (sur tepesi, kat) değil: sınır yalnız o etkiyle uçarken.
   if (!c.effects?.length || !u1aOn(state)) return base;
@@ -382,7 +384,7 @@ export function verticalCellProblem(state: BattleState, t: Combatant, from: numb
     if (c.id === t.id || !c.pos || c.summon?.noSpace || !isTargetable(c) || !hexes.some((h) => covers(state, c, h))) continue;
     // Kuyruk MB3 (69+): bineğinin üstündeki binici hücre kaplamaz (bineğin dikey hareketini, dalışını tıkamaz).
     if (c.riding && binekMb3On(state) && seatedRider(state, c)) continue;
-    const b = bandOf(c);
+    const b = dolulukBandi(c);
     if (bandsOverlap(b, dest)) return `Hücre dolu: ${c.name} (${b.lo * 5}–${b.hi * 5 + 5} ft).`;
     if (c.side !== t.side && bandsOverlap(b, { lo, hi })) return `${c.name} yolda: düşmanın hücresinden geçilmez.`;
   }
@@ -394,7 +396,7 @@ export function slabProblem(state: BattleState, t: Combatant, from: number, to: 
   if (!t.pos || !katlarOf(state).length) return null;
   if (slabBetween(state, t.pos, from, to)) return 'Arada kat döşemesi var: katlar arası yalnız merdiven ya da delikten.';
   // Kuyruk MB3 (69+, B11 ⚠): binicisi üstündeki binekte yığın boyu (binek + binicinin boyu).
-  const top = to + bodyHeightFt(t) + (t.rider ? riderStackFt(state, t) : 0);
+  const top = to + govdeBoyFt(t) + (t.rider ? riderStackFt(state, t) : 0);
   for (const f of slabsAt(state, t.pos)) if (to < f && f < top) return `Döşemenin içinde durulmaz (${f} ft).`;
   return null;
 }
@@ -439,7 +441,7 @@ export function levitateRiseEvents(state: BattleState, events: BattleEvent[], wa
     if (!c || e.type !== 'effect_added') return [];
     // Kuyruk K68b (sürüm 52): tavana dek (tavan − boy). Kuyruk K72 (sürüm 60+): üstteki kat döşemesine dek.
     const slab = c.pos ? slabAbove(state, c.pos, altitudeOf(c)) : null;
-    const cap = slab === null ? altitudeCapFt(state, c) : Math.min(altitudeCapFt(state, c), Math.max(0, Math.floor((slab - bodyHeightFt(c)) / ALT.stepFt) * ALT.stepFt));
+    const cap = slab === null ? altitudeCapFt(state, c) : Math.min(altitudeCapFt(state, c), Math.max(0, Math.floor((slab - govdeBoyFt(c)) / ALT.stepFt) * ALT.stepFt));
     const to = Math.max(altitudeOf(c), Math.min(ft, cap));
     return to === altitudeOf(c) && ceilingOver(state, c) !== null ? []
       : [{ type: 'altitude_changed', targetId: e.targetId, altitudeFt: to, label: 'Levitate', byId: e.effect.sourceId, gentle: true }];

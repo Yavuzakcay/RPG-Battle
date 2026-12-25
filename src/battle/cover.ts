@@ -69,7 +69,8 @@ export const losStats = { altPath: 0, groundFast: 0 };
 function endsOf(state: BattleState, a: Combatant | null | undefined, b: Combatant | null | undefined, aEyeFt?: number): Ends | null {
   const aa = a?.altitudeFt ?? 0;
   const bb = b?.altitudeFt ?? 0;
-  if (aa === 0 && bb === 0) {
+  // Görev BOYUT-GERCEK-2 (190+): uzayan kılıktaki yerdeki yaratık da (iki yönde) kendi göz yüksekliğinden: irtifalı yol.
+  if (aa === 0 && bb === 0 && a?.boyFt === undefined && b?.boyFt === undefined) {
     if (!state.map?.heights || !katmanOn(state) || !layerActive(state) || !heightSightRule(state)) return null;
     return { a: a ? eyeFt(a) : aEyeFt ?? POINT_EYE_FT, b: b ? eyeFt(b) : POINT_EYE_FT, ground: true, feetB: 0 };
   }
@@ -224,8 +225,8 @@ function evaluateAlt(state: BattleState, path: Offset[], ignore: string[], targe
   }
   if (end) {
     const own = terrainAt(state, end);
-    // Kuyruk K72 (sürüm 60+): duvarın tepesinde duran, durduğu duvardan siper almaz.
-    if (own.cover && !(altitudeOf(target) > obstacleTopFt(state, end, own)) && !standingOn(state, target)) take(own.cover, own.name);
+    // Kuyruk K72 (sürüm 60+): duvarın tepesinde duran, durduğu duvardan siper almaz. 190+: uzayan kılığın gözü engeli aşıyorsa da.
+    if (own.cover && !((target.boyFt === undefined ? altitudeOf(target) : eyeFt(target)) > obstacleTopFt(state, end, own)) && !standingOn(state, target)) take(own.cover, own.name);
   }
   // Kuyruk K71d (sürüm 59+): kenar siperi geometrik: göz–göz hattı açık, gözden hedefin ayağına hat zeminde kesiliyor (hedefin
   // alt yarısı kenarın ardında; `heightCombat` anahtarı). 58 ve altında 2B seviye kuralı.

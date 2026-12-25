@@ -34,6 +34,7 @@ const KARAR: Record<string, [number, string]> = {
   'battle/alarm.ts': [1, 'belirli canavar listesi'],
   'battle/binekMb2.ts': [1, 'eğitimli binek listesi'],
   'battle/wilds.ts': [1, 'bataklık cadısı'],
+  'battle/paket/index.ts': [1, 'paketin kendi çağrı yaratığı (`pk:` kimliği); kâğıtta anlamı yok'],
   'battle/paket/p136.ts': [1, 'likantrop hedef'],
   // Yapay zekâ (PR2)
   'battle/ai.ts': [7, 'kâğıt dalı; canavar adaylarıyla tek havuz PR2'],

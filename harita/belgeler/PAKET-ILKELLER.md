@@ -20,7 +20,7 @@ Ek paket alt sınıfının her özelliği `ilkeller` dizisi taşıyabilir: `"ilk
 | `durumUygula` | Durum uygular (kurtulmalı, süreli, tekrar kurtulmalı). | `eylem`, `bonus`, `isabet`, `oldurunce`, `hasarVerince`, `kurtulunca`, `iyilestirince`, `durumVerince`, `dashYapinca`, `ziplayinca`, `yakinVuruldum`, `iskalandim`, `iyilesince`, `saldirmadanTurSonu`, `kurtulamadi`, `buyuVerince`, `uzaktanIskalandim`, `bicimeGirince`, `turSonu` | Süren etki `grants` + `repeatSave` (`effects.ts`), Cesaret `resistImmunityEvent` (`auraCore.ts`). |
 | `isaret` | Hedefi işaretler; işaretliye avantaj ve diğer ilkellerin `isaretli:<id>` koşulu. | `bonus`, `eylem`, `isabet`, `hasarVerince`, `kurtulunca`, `iyilestirince`, `durumVerince`, `dashYapinca`, `ziplayinca`, `yakinVuruldum`, `iskalandim`, `iyilesince`, `saldirmadanTurSonu`, `kurtulamadi`, `buyuVerince`, `uzaktanIskalandim`, `bicimeGirince`, `turSonu` | Hedefte süren etki (`attackedAdvBy` işaretleyene, `attackedAdv` herkese; `wardSources`). |
 | `cagir` | Paketin `yaratiklar` tanımından yaratık çağırır. | `eylem`, `bonus`, `savasBasi`, `sifirCan`, `oldurunce` | R3 çağırma (`summons.ts`): `summoned` olayı (yaratık olayın içinde, replay aynı), `summonCleanup` (0 HP, süre, sahip ölümü). |
-| `boyut` | Büyüme (Large/Huge): ek hasar zarı, jeton ölçeği. | `bonus`, `eylem`, `pasif` | Süren etki `size` (+1) ve `hitDie` (Enlarge yolu). |
+| `boyut` | Büyüme: L asıl boyuttan bir, H iki kademe (190+ gerçek boyut); ek hasar zarı, erişim. | `bonus`, `eylem`, `pasif` | 190+: süren etki `size` + kademe `k109.sizeStep` (`boyut.ts` `boyutluEtki`): yer darsa sığan kademe, toplam en çok +2, aynı alt sınıfın kademeleri toplanmaz; yalnız büyüten düğme yer yoksa kullanılamaz. Pasif tetikte yalnız etiket. 189 ve altı: `size` etiketi. `hitDie`, `reachPlus` aynen. |
 | `ucus` | Uçuş hızı. Kuyruk U1a (sürüm 61+) kademeleri: kalıcı (pasif), kısa süreli (bonus + `sureDakika` + `kullanim`), süzülme (`azamiIrtifaFt: 5` + `yeredegmez`), zorunlu inişli (`zorunluInis`); seviye eşiğinde parametre değişimi (`seviyeEsigi` + `esikSonrasi`). Sürüm 60 ve altında yalnız `hizFt` ve `sure`. | `pasif`, `bonus`, `eylem`, `savasBasi` | Süren etki `fly` (`flight.ts` `flySpeed`, `isAirborne`); U1a: `flightPrim.ts` `ucusAt`/`ucusBody` (etkide `flyCapFt`, `hover`, `pkGlide`), sınır `altitude.ts` `altitudeCapFt`, süzülme `flight.ts` `hovers`/`groundBound`, zorunlu iniş tur kancaları `glideTurnStartEvents`/`glideTurnEndEvents`, kullanım `content/paket.ts` örtük kaynak. |
 | `isinlan` | Kendini görülen boş altıgene ışınlar. 156 `hasarAlinca` (`tepkiyle`): varış, menzilde görülen ve düşmanlardan en uzak boş altıgen. | `bonus`, `eylem`, `serbest`, `hasarAlinca` | K53 tek ışınlanma girişi (`teleport.ts` `teleportEvent`, `motion.ts` `withArrival`). |
 | `zorlaHareket` | İtme/çekme/yana kaydırma (isabette ya da eylemle). | `isabet`, `eylem`, `bonus`, `hasarVerince`, `kurtulunca`, `iyilestirince`, `durumVerince`, `dashYapinca`, `ziplayinca`, `yakinVuruldum`, `iskalandim`, `iyilesince`, `saldirmadanTurSonu`, `kurtulamadi`, `buyuVerince`, `uzaktanIskalandim`, `bicimeGirince`, `turSonu` | K53 tek zorla hareket girişi (`motion.ts` `forcedMove`: çarpma, düşme, zemin tetikleri). |
@@ -98,7 +98,7 @@ Ek paket alt sınıfının her özelliği `ilkeller` dizisi taşıyabilir: `"ilk
 | `tur` | metin | evet | — | İlkelin adı (aşağıdaki listeden). |
 | `id` | kimlik | hayır | — | Bu ilkelin kimliği (özellik içinde benzersiz; `bicim:<id>`, `isaretli:<id>` koşulları ve `kaynak` tanımı buna başvurur). |
 | `tetik` | seçenek: `pasif`, `eylem`, `bonus`, `serbest`, `isabet`, `turBasi`, `turSonu`, `savasBasi`, `oldurunce`, `hasarAlinca`, `sifirCan`, `tepki`, `buyuYuvasi`, `dusmanOlayi`, `hasarVerince`, `kurtulunca`, `iyilestirince`, `durumVerince`, `dashYapinca`, `ziplayinca`, `yakinVuruldum`, `iskalandim`, `iyilesince`, `saldirmadanTurSonu`, `kurtulamadi`, `buyuVerince`, `uzaktanIskalandim`, `bicimeGirince` | hayır | — | Ne zaman çalışır (ilkelin izin verdikleri; yazılmazsa ilki). |
-| `hedef` | seçenek: `kendi`, `dost`, `dostVeyaKendi`, `dostlar`, `dusman`, `dusmanlar`, `bitisikDusmanlar`, `alan`, `vurulan`, `olaydaki`, `vurulanCevresi` | hayır | — | Kime (ilkelin izin verdikleri; yazılmazsa ilki). |
+| `hedef` | seçenek: `kendi`, `dost`, `dostVeyaKendi`, `dostlar`, `dusman`, `dusmanlar`, `bitisikDusmanlar`, `alan`, `vurulan`, `olaydaki`, `vurulanCevresi`, `cagri` | hayır | — | Kime (ilkelin izin verdikleri; yazılmazsa ilki). |
 | `kaynak` | kaynak başvurusu | hayır | — | Harcanan kaynak: `{ "id": "<kaynak ilkeli id ya da sınıf kaynağı (rage, focus, channelDivinity…)>", "maliyet": 1 }`. Düğmede yalnızca ilk kaynaklı ilkel harcar (düğme başına bir kez). |
 | `kosul` | koşul listesi | hayır | — | Hepsi doğruysa çalışır: ofke, yarimCanAlti, zirhsiz, avantajli (isabet), dostBitisik (hedefe bitişik dost), konsantrasyon, buyuTurunda (bu tur büyü yaptın), seviyeliBuyuTurunda (bu tur slotlu büyü), hedefBuyuk (hedef senden büyük), bicim:<id>, isaretli:<id> (hedef bu işaretle işaretli), harita:<bölge> (savaş haritasının bölgesi); P9: flurryVurusu (bu tur Flurry of Blows kullanıldı), ilkTur (savaşın 1. turu); P11: zarYarisi (hedefe karşı `zarYarisi` kazanıldı); 110: yariCan (canın yarısı ya da altı), yarali, kalkansiz, hedefYariCan, hedefTamCan, kritik (isabet kritik), hedefOynamadi (savaşın 1. turunda hedef henüz oynamadı), hedefDurum:<A>/<B>, hedefTur:<a>/<b>, hedefBoyut:<boy> (en az); 122: kendiDurum:<A>/<B> (kendinde durumlardan biri), yutuldu (bir yaratığın midesindesin), hedefTutan (hedef seni tutuyor), hedefsiz bağlamda (pasif, düğme) dostBitisik = senin 5 ft içinde bilinci açık bir dost. |
 | `turdaBir` | true/false | hayır | `false` | Turda en çok bir kez (her savaşçının kendi turu sayılır). |
@@ -388,15 +388,17 @@ Paketin `yaratiklar` tanımından yaratık çağırır.
 
 ## `boyut`
 
-Büyüme (Large/Huge): ek hasar zarı, jeton ölçeği.
+Büyüme: L asıl boyuttan bir, H iki kademe (190+ gerçek boyut); ek hasar zarı, erişim.
 
 - Tetikler: `bonus`, `eylem`, `pasif` (varsayılan `bonus`).
-- Sistem ve kanca: Süren etki `size` (+1) ve `hitDie` (Enlarge yolu).
+- Hedefler: `kendi`, `cagri` (varsayılan `kendi`).
+- Sistem ve kanca: 190+: süren etki `size` + kademe `k109.sizeStep` (`boyut.ts` `boyutluEtki`): yer darsa sığan kademe, toplam en çok +2, aynı alt sınıfın kademeleri toplanmaz; yalnız büyüten düğme yer yoksa kullanılamaz. Pasif tetikte yalnız etiket. 189 ve altı: `size` etiketi. `hitDie`, `reachPlus` aynen.
 
 | Alan | Tip | Zorunlu | Varsayılan | Açıklama |
 |---|---|---|---|---|
-| `boyut` | seçenek: `L`, `H` | hayır | `"L"` | Hedef boyut (jeton etiketi; tek altıgen). |
+| `boyut` | seçenek: `L`, `H` | hayır | `"L"` | Büyüme: `L` bir kademe, `H` iki kademe (hedef boyut değil, asıl boyuttan; 189 ve altında yalnız etiket). |
 | `sure` | süre | hayır | `10` | Süre: tur sayısı (1 tur = 6 sn), "kalici" (savaş boyu) ya da KANCA-122 (122+): "tur" (yalnız bu tur: sahibinin bu turunun sonunda biter; `isaret`, `zarEtkisi`), "hedefTurBasi" / "hedefTurSonu" (etkiyi taşıyanın bir sonraki turunun başına / sonuna dek; `durumUygula`, `zarEtkisi`, `isaret`, `iyilesmeYok`; 121 ve altı yalnız bu tur). |
+| `yaratik` | yaratık kimliği | hayır | — | 190, `hedef: cagri`: büyüyen paket yaratığı (yoksa bu paketten çağrılan hepsi). 189 ve altında etki sahibinde. |
 | `ekHasar` | formül | hayır | — | Silah isabetinde ek zar (`"1d4"`). |
 | `erisimFt` | tamsayı | hayır | — | Yakın dövüş erişimine eklenen (ft; saldırı ve fırsat saldırısı). |
 
@@ -594,6 +596,8 @@ Süreli biçim (dönüşüm): geçici can, AC, hız, direnç, ek hasar, uçuş, 
 | `sure` | süre | hayır | `10` | Süre: tur sayısı (1 tur = 6 sn), "kalici" (savaş boyu) ya da KANCA-122 (122+): "tur" (yalnız bu tur: sahibinin bu turunun sonunda biter; `isaret`, `zarEtkisi`), "hedefTurBasi" / "hedefTurSonu" (etkiyi taşıyanın bir sonraki turunun başına / sonuna dek; `durumUygula`, `zarEtkisi`, `isaret`, `iyilesmeYok`; 121 ve altı yalnız bu tur). |
 | `gecicCan` | formül | hayır | — | Girişte geçici can. |
 | `acBonusu` | formül | hayır | — | AC eklentisi. |
+| `boyCarpani` | sayı | hayır | — | 190: uzayan kılık: jetonun boyu ırk ölçeğinin bu katı; dikey boy 5 ft × ırk ölçeği × bu (en yakın 5 ft; göz yüksekliği, siper, görüş, uçanların geçişi; tavan alçaksa ona dek). Boyut sınıfı değişmez. |
+| `enCarpani` | sayı | hayır | — | 190: uzayan kılıkta jetonun eni (ırk ölçeğinin katı; yoksa 1). |
 | `hizFt` | formül | hayır | — | Hız eklentisi (ft). |
 | `ucusFt` | formül | hayır | — | Uçuş hızı (ft). |
 | `direncler` | hasar türü listesi | hayır | — | Direnç türleri. |
@@ -1691,6 +1695,7 @@ Paket düzeyinde (alt sınıfların yanında) `"yaratiklar": [ ... ]`. `cagir` i
 | `id` | kimlik | evet | — | Paket içinde benzersiz kimlik (`cagir.yaratik`). |
 | `ad` | metin | evet | — | `{ "tr": "...", "en": "..." }`. |
 | `boyut` | seçenek: `T`, `S`, `M`, `L`, `H`, `G` | hayır | `"M"` | Boyut (T, S, M, L, H, G). |
+| `boyutSeviye` | nesne | hayır | — | 190: sahibinin sınıf seviyesine göre asıl boyut (`{ "7": "M" }`; 189 ve altında `boyut`). |
 | `tur` | metin | hayır | `"beast"` | Yaratık türü (beast, fey, undead, construct, elemental, celestial, fiend, dragon, plant, aberration…). |
 | `ac` | formül | evet | — | Zırh sınıfı (sayı ya da formül: `"13+$pb"`). |
 | `hp` | formül | evet | — | Can (sayı, formül `"5+$lvl2"` ya da seviye tablosu `{ "3": 20, "11": 45 }`; çarpma yok). |

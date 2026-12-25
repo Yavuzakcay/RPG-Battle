@@ -9,26 +9,26 @@ Sınıflandırma kuralları betikte (anahtar sözcük; elle not yok): **eksik** 
 
 ## Özet
 
-Toplam **363** kayıt: kısmi 221, hikâye 41, savaş dışı 101, çalışmıyor-paket 0.
+Toplam **362** kayıt: kısmi 220, hikâye 41, savaş dışı 101, çalışmıyor-paket 0.
 
 | Tür | kısmi | hikâye | savaş dışı | toplam |
 |---|---:|---:|---:|---:|
 | alt sınıf | 9 | 38 | 0 | 47 |
 | canavar eki | 18 | 0 | 0 | 18 |
-| katalog eşyası | 191 | 2 | 0 | 193 |
+| katalog eşyası | 190 | 2 | 0 | 192 |
 | sınıf | 2 | 1 | 0 | 3 |
 | SRD eşyası | 0 | 0 | 100 | 100 |
 | tür soyu | 0 | 0 | 1 | 1 |
 | yeni yaratık | 1 | 0 | 0 | 1 |
-| **toplam** | 221 | 41 | 101 | 363 |
+| **toplam** | 220 | 41 | 101 | 362 |
 
 | Taktik etki \ zorluk | kolay | orta | zor |
 |---|---:|---:|---:|
-| yüksek | 58 | 44 | 20 |
+| yüksek | 57 | 44 | 20 |
 | orta | 24 | 31 | 7 |
 | düşük | 9 | 25 | 145 |
 
-Neden: motor kısıtı 160, tasarım sadeleştirmesi 52, savaş dışı 151.
+Neden: motor kısıtı 160, tasarım sadeleştirmesi 51, savaş dışı 151.
 
 ## Liste (önce taktik yüksek + kolay)
 
@@ -57,7 +57,6 @@ Neden: motor kısıtı 160, tasarım sadeleştirmesi 52, savaş dışı 151.
 | yüksek | kolay | katalog eşyası | kısmi | Focus Surge Helm: Vuruştan Odak (özellik adı yalnız TR) | Odak Kıvılcımı Miğferi: Vuruştan Odak (`focus-surge-helm#0`) | Vuruştan Odak · kısmen çalışır (+ not) / Vuruştan Odak · partly works (+ not) | Silah isabetinden sonra ilk büyüye DC/saldırı +2 kancası yok. | motor kısıtı |
 | yüksek | kolay | katalog eşyası | kısmi | Frost Sigil Stone: Tılsım yuvası (özellik adı yalnız TR) | Kırağı Mühür Taşı: Tılsım yuvası (`frost-sigil-stone#3`) | Tılsım yuvası · kısmen çalışır (+ not) / Tılsım yuvası · partly works (+ not) | Hız +5 ft ve buz/kar zorlu arazi değil (Ice Walk) çalışır; buzda kayıp Prone olmama yok. | motor kısıtı |
 | yüksek | kolay | katalog eşyası | kısmi | Fungal Crown: Spor Beslenmesi (özellik adı yalnız TR) | Mantar Taç Başlığı: Spor Beslenmesi (`fungal-crown#0`) | Spor Beslenmesi · kısmen çalışır (+ not) / Spor Beslenmesi · partly works (+ not) | Yalnız senin Poisoned verdiğin düşmanda (20 ft içindeki herhangi biri ve yüzey hasarı izlenmez). | motor kısıtı |
-| yüksek | kolay | katalog eşyası | kısmi | Giantbreaker Blade: Dev Duruşu (özellik adı yalnız TR) | Devkıran Pala: Dev Duruşu (`giantbreaker-blade#2`) | Dev Duruşu · kısmen çalışır (+ not) / Dev Duruşu · partly works (+ not) | Asıl metinden farkı: boyut tek basamak (Large) büyür; STR kurtarma avantajı ve geçici can aynı düğmede. | tasarım sadeleştirmesi |
 | yüksek | kolay | katalog eşyası | kısmi | Haste Spore Pod: Nasıl kullanılır (özellik adı yalnız TR) | Hızlandıran Spor Kesesi: Nasıl kullanılır (`haste-spore-pod#0`) | Nasıl kullanılır · kısmen çalışır (+ not) / Nasıl kullanılır · partly works (+ not) | Bulut bırakmaz: atanın 10 ft çevresindeki dostlara (sen dahil) 1 tur Haste (+10 ft, +2 AC, ek sınırlı eylem). | motor kısıtı |
 | yüksek | kolay | katalog eşyası | kısmi | High Command Ring: İnfaz Mührü (1 yük, UD) (özellik adı yalnız TR) | Yüksek Emir Yüzüğü: İnfaz Mührü (1 yük, UD) (`high-command-ring#0`) | İnfaz Mührü (1 yük, UD) · kısmen çalışır (+ not) / İnfaz Mührü (1 yük, UD) · partly works (+ not) | Sonraki isabetinin hasar zarları bir kez daha eklenir (kritik hasarı; kritiğe bağlı diğer etkiler yok, 3 tur sınırı yerine savaş sonuna dek). | tasarım sadeleştirmesi |
 | yüksek | kolay | katalog eşyası | kısmi | Hoarfrost Coating: Nasıl kullanılır (özellik adı yalnız TR) | Ayaz Kaplama Yağı: Nasıl kullanılır (`hoarfrost-coating#0`) | Nasıl kullanılır · kısmen çalışır (+ not) / Nasıl kullanılır · partly works (+ not) | DC 14 CON −10 ft hız ve su altıgenini dondurma: isabet sonrası save'li etki/durum O7 şema genişlemesini bekler (KATALOG-2). | motor kısıtı |

@@ -4,7 +4,7 @@
  *   dönüş (bırakma, biçim canı bitince, konsantrasyon düşünce, 0 HP); `diriltme`: ölmüş yaratık yeniden ayakta (Revivify, dirilten
  *   nefes, küllerinden doğma).
  * - PR-2: `faz` bossun faz geçişi, kendi renginde (görseli değişmeyen boss aynı figürle döner); `boy` boyut değişimi, silüetsiz
- *   (Size Shift; 189+ savaşta Large Form ve Enlarge/Reduce, bitişleri dahil: BOYUT-GERCEK); `uyanis` Celestial'ın Göksel Uyanış'ı;
+ *   (Size Shift; 189+ savaşta Large Form ve Enlarge/Reduce, 190+ iksirler, paketin büyüten güçleri ve uzayan kılık, bitişleri dahil); `uyanis` Celestial'ın Göksel Uyanış'ı;
  *   `uyanma` uyuyan ejderha.
  * - Ele geçirme (`shape.possession`) biçim değişimi sayılmaz. Gaseous Form ve Alter Self kapsam dışı (kullanıcı kararı).
  * - Animasyon yalnız "önceki hâl"i taşır; yeni hâl her çizimde güncel durumdan okunur, bu yüzden art arda olayda son biçim doğru kalır.
@@ -16,7 +16,7 @@ import { LYCAN_FLOOR, lycanFormId } from '../../battle/lycanthrope';
 import { sameHex } from '../../rules/hex';
 import { B, FX, onBoard, type FxShot } from './fxPlan';
 import { FAZ_SPRITE, fazGorunumu } from './monsterFx';
-import { tokenScale } from '../tokenSize';
+import { ayniBoy } from '../tokenSize';
 import type { DiceAnimSpeed } from '../diceAnim';
 import type { DonusumKaydi, DonusumTuru } from '../donusumDepo';
 
@@ -96,11 +96,13 @@ export function donusumPlan(events: readonly BattleEvent[], before: BattleState,
     if (renk) { out.push({ id: a.id, tur: 'faz', once: b, renk }); continue; }
     if (degisen.has(a.id) && !b.shape?.possession && !a.shape?.possession && !ayniBicim(a, b)) { out.push({ id: a.id, tur: a.shape ? 'donusum' : 'donus', once: b }); continue; }
     const guc = paketBicimi(a);
-    if (guc !== paketBicimi(b)) { out.push({ id: a.id, tur: guc ? 'donusum' : 'donus', once: b }); continue; }
+    // BOYUT-GERCEK-2: büyüten ya da uzatan biçim gücü (Monolit Sureti, Korku Kılığı) silüetsiz boy geçişiyle.
+    const boyu = ayniBicim(a, b) && !ayniBoy(a, b);
+    if (guc !== paketBicimi(b)) { out.push({ id: a.id, tur: boyu ? 'boy' : guc ? 'donusum' : 'donus', once: b }); continue; }
     if (uyanan.has(a.id) && b.asleep && !a.asleep) { out.push({ id: a.id, tur: 'uyanma', once: b }); continue; }
     const isik = uyanis.get(a.id);
     if (isik) { out.push({ id: a.id, tur: 'uyanis', once: b, uyanis: isik, renk: VERI.uyanis[isik]!.renk }); continue; }
-    if (a.size !== b.size && ayniBicim(a, b) && tokenScale(a) !== tokenScale(b)) out.push({ id: a.id, tur: 'boy', once: b });
+    if (boyu) out.push({ id: a.id, tur: 'boy', once: b });
   }
   return out;
 }
@@ -119,7 +121,7 @@ export interface DonusumAdimi {
 const HAFIF: ReadonlySet<DonusumTuru> = new Set(['boy', 'uyanis', 'uyanma']);
 /** Değişim başlamadan geri alındı mı: ekranda zaten yeni hâlin aynısı var. */
 function bosa(tur: DonusumTuru, once: Combatant, c: Combatant): boolean {
-  if (tur === 'boy') return tokenScale(once) === tokenScale(c);
+  if (tur === 'boy') return ayniBoy(once, c);
   return (tur === 'donusum' || tur === 'donus') && once.id === c.id && ayniBicim(once, c) && paketBicimi(once) === paketBicimi(c);
 }
 

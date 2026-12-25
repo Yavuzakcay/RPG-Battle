@@ -587,7 +587,7 @@ export function zoneAttackSources(state: BattleState, attacker: Combatant, targe
   // Kuyruk K73c (sürüm 64+): havada merkezli yoğun örtü (`SpellZone.air`) varken yükseklikli yol: alan yalnız kendi aralığında;
   // uçtaki yaratık prizma bandı aralıkla kesişirse örtüde. Hava alanı yokken 63'teki kod aynen.
   const v64air = k73cOn(state) && (state.map.zones ?? []).some((z) => z.air);
-  const alt3 = (((attacker.altitudeFt ?? 0) !== 0 || (target.altitudeFt ?? 0) !== 0) && ruleVersion(state) >= 52) || v64air;
+  const alt3 = (((attacker.altitudeFt ?? 0) !== 0 || (target.altitudeFt ?? 0) !== 0) && ruleVersion(state) >= 52) || v64air || attacker.boyFt !== undefined || target.boyFt !== undefined;
   const heavyZ = (z: SpellZone, ft: number) => { const sp = zoneSpecOf(z); return sp?.obscured === 'heavy' && (z.air && v64air ? ft >= z.air.loFt && ft <= z.air.hiFt : ft <= zoneTopFt(z, sp)); };
   const heavyAt = (at: Offset, ft: number) => zonesAt(state, at).some((z) => heavyZ(z, ft));
   const heavyOn = (c: Combatant) => zonesAt(state, c.pos).some((z) => (z.air && v64air ? zoneSpecOf(z)?.obscured === 'heavy' && inZoneAir(z, c) : heavyZ(z, altitudeOf(c))));
