@@ -44,7 +44,7 @@
 svg:has(.token.turn .don) .beam-turn rect { visibility: hidden; }
 .don-isik { filter: brightness(0) invert(1) drop-shadow(0 0 3px #fff3cf) drop-shadow(0 0 7px #ffd98a); }
 .token .don-isik .fig { filter: none; }
-.don-eski, .don-yeni, .don-isik, .don-boy-eski, .don-boy-yeni, .don-kalk { animation: var(--sure) linear var(--bekle) both; }
+.don-eski, .don-yeni, .don-isik, .don-boy-eski, .don-boy-yeni, .don-kalk, .don-buyu, .don-uyku, .don-uyanik, .don-titre, .don-dogrul { animation: var(--sure) linear var(--bekle) both; }
 .don-eski, .don-yeni { animation-timing-function: step-end; }
 .don-donusum .don-eski { animation-name: don-eski; } .don-donusum .don-yeni { animation-name: don-yeni; }
 .don-donus .don-eski { animation-name: don-eski-kisa; } .don-donus .don-yeni { animation-name: don-yeni-kisa; }
@@ -71,3 +71,22 @@ svg:has(.token.turn .don) .beam-turn rect { visibility: hidden; }
 .don-isik.nabiz { animation-name: don-nabiz; }
 @keyframes don-nabiz { 0%, 30% { opacity: 0; } 52% { opacity: 0.85; } 90%, 100% { opacity: 0; } }
 .don-on { --op: 0.4; opacity: var(--op); }
+/* PR-2. Renkli silüet (bossun rengi, Göksel Uyanış): rengi SVG filtresi verir, burada yalnız ışıma. */
+.don-isik.renkli { filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 8px var(--renk)); }
+/* Boyut değişimi: silüetsiz, eski boydan yeniye. */
+.don-buyu { animation-name: don-buyu; animation-timing-function: ease-in-out; }
+@keyframes don-buyu { from { transform: translate(var(--kx), var(--ky)) scale(var(--kucul)); } to { transform: translate(0, 0) scale(1); } }
+.don-uyanis .don-isik.nabiz { animation-name: don-uyanis; }
+@keyframes don-uyanis { 0%, 15% { opacity: 0; } 50% { opacity: 0.8; } 100% { opacity: 0; } }
+/* Uyuyan ejderha: titreme (yer değiştirme ve açı küçük), sonra doğrulma; flaş yok. */
+.don-uyku { animation-name: don-uyku; } .don-uyanik { animation-name: don-uyanik; }
+@keyframes don-uyku { 0%, 42% { opacity: 1; } 50%, 100% { opacity: 0; } }
+@keyframes don-uyanik { 0%, 42% { opacity: 0; } 50%, 100% { opacity: 1; } }
+.don-titre { animation-name: don-titre; }
+@keyframes don-titre {
+  0% { transform: none; } 6% { transform: translate(-1.5px, 0) rotate(-0.8deg); } 12% { transform: translate(1.5px, 0) rotate(0.8deg); }
+  18% { transform: translate(-2px, 0) rotate(-1.1deg); } 24% { transform: translate(2px, 0) rotate(1.1deg); } 30% { transform: translate(-2.5px, 0) rotate(-1.4deg); }
+  36% { transform: translate(2.5px, 0) rotate(1.4deg); } 42%, 100% { transform: scale(1.02, 1.06); }
+}
+.don-dogrul { animation-name: don-dogrul; animation-timing-function: ease-out; }
+@keyframes don-dogrul { 0%, 42% { transform: scale(1.06, 0.66); } 80% { transform: scale(0.98, 1.05); } 100% { transform: none; } }
