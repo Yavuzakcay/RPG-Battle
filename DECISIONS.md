@@ -11,6 +11,21 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Ölçü** gövde kutusunun alanından: her binekte aynı; boynuz, alev, kanat taşar. Parti tarafındaki binek eskiden ırkı olmadığından Medium çiziliyordu; kendi görseli olan binek artık o anki boyutunda (Large 1,5, Huge 2). Başka dost yaratıklarda ölçek aynı bırakıldı.
 - **Binici** sırt çizgisinde oturur (`biniciYeri`); çağrılmış yaratığın gri mavi ruh filtresi bu bineklerde yok, yoksa kanat ve alev rengi kaybolurdu.
 - **Uçuş ışığı** %30 opaklık, ± %8 parıltı: tam %25'te altın renk açık çimende görünmüyordu. Değerler `data/binek-gorsel.json` `isik`.
+## YZ-KARANLIK: düşman görmeyen yapay zekâ arar (2026-12-25; kural sürümü 194, kayıt sürümü aynı)
+
+- **Hata:** gece ve karanlık haritada hiç düşman görmeyen yapay zekâ turunu bitiriyordu. Mielikki Gölü gecesi yalnız bir örnekti: 35 gece/karanlık varyantta (3. seviye, 140 savaş) turların %60'ı böyle geçti, 17 savaş 30 turda bitmedi. Savaş çoğu kez başlıyor, sonra uzağı gören tek karakter kıpırdamayan düşmanları tek tek vuruyordu.
+- **Yeni (`src/battle/ai/karanlik194.ts`; iki taraf, boss dahil):** hiç düşman görmeyen yaratık arayarak yürür. Sırayla ilk ulaşılabilen: bir dostunun o an gördüğü düşman, karşı tarafın en son görüldüğü yer, karşı başlangıç bölgesi (önce ortası), haritanın bakılmamış en yakın yeri. Yürüyüşü görüş menzili kadar adımlara bölünür, her adımda yeniden bakar. Eylem ve Dash harcamaz.
+- **Gerçek yer okunmaz:** tarafın bildiği `BattleState.karanlikIz` (`karanlikIz.ts`): son görülen yerler ve bakılmış yerler. Reducer tur sonunda yazar, olay yok; kat değişince silinir. Test: görülmeyen düşman nereye konursa konsun ilk turlar aynı.
+- **Yorumlar ⚠:**
+  - Yalnız savaş başında değil, düşman gözden kaybolunca da işler (aynı donma orada da vardı).
+  - Bir dostun gördüğü düşmanın yeri bütün tarafça bilinir sayılır.
+- **Aynen:** uyuyan ve habersiz düşman aranmaz; uyuyan, habersiz, devriye, sivil ve sakin Cuggul kıpırdamaz. Gizleneni arama (191) aynı; yeri bilinen gizli düşman önce gelir.
+- **191 hatası da düzeldi (194+):** gece, siperli yere geçen okçu bazen hedefini göremeyeceği yere gidip atışını yakıyordu. Artık hedefini göremeyeceği yere geçmez.
+- **Etki (DENGE.md; ayar yapılmadı):** aynı 140 savaşta kör bekleme %60 → %1, bitmeyen savaş 17 → 1. Mağara, Maden Ocağı ve Mantar Mağarası'nın dengesi ölçüm hatası içinde aynı. Akın (5. seviye Normal, 100 koşu) bitirme %45 → %41 (−4 ±6).
+- **Kural sürümü 194:** iş 193 ile hazırlandı, 193'ü önce birleşen BOYUT-ALT-SINIF aldı.
+- **Karar süresi:** arama kararı ortalama 24–46 ms, en uzun 120 ms (telefon tahmini ×4: 100–180, en uzun 480 ms; sınır 250 / 1500).
+- **Test:** `yzKaranlik194.test.ts`, regresyon `yzKaranlik194Regresyon.test.ts` (karanlıksız haritada 194 = 193; Mağara'da ilk farkı yapan hiç düşman görmüyor). Akın harita testinde Mielikki Gölü yeniden 1–3. tohumlarla sınanıyor.
+- **Doğrulama:** typecheck; yapay zekâyı kullanan 155 test dosyası (tek kırmızı `paket/pilot.test.ts`, `birlesik`te de kırmızı: #283'ün yeni ilkeli pilot pakette yok; bu PR'da dokunulmadı); build; aktarıcı tür denetimi. #283'ün kırık bıraktığı sürüm testi (`determinizm.test.ts`, 192 bekliyordu) burada 194 oldu. check:harita ve check:ses atlandı (ilgisiz).
 
 ## BOYUT-ALT-SINIF: 7. seviyeden paladin ve bineği kalıcı büyür, Element Çemberi Wild Shape yolundan (2026-12-25)
 
