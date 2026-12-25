@@ -2,6 +2,21 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## ALT-SINIF-VERI-1 PR 1: kartında yazan eksik alt sınıf etkileri (2026-12-25; kural sürümü 192, kayıt sürümü aynı)
+
+- **Kapsam (kullanıcı):** `ALT-SINIF-METIN-DENETIM.md`'nin yalnız "Evet" satırları; Barbarian, Bard, Cleric, Druid, Fighter. Ölçü Türkçe kart metni; kartta olmayan sayı uydurulmaz. Yeni ilkel, motor ve yapay zekâ kodu yok.
+- **Sürüm:** ilkel katmanı `s192` (156'nınkiyle aynı biçim) ve `surumMin: 192`. 191 ve altı aynen. Yetkinlikler ve Light büyüsü karakter kaydından geldiği için sürümden bağımsız: eski savaş kaydı etkilenmez, karakter hemen kazanır.
+- **Yapılan 9 satır:** Yaratılışın Şakırtısı (tek kullanımla iki kukla), Gölge İrfanı (tur başı 2d6 Psychic), Kasırga Bozgunu, Silahlı Ruhban, Kör Eden Parıltı, Alaca Barınak, Küf Beden, Dolu Sadak, Zirve Efsun.
+- **Kaldırılan geçici etkiler:** Kasırga Bozgunu'nun silah saldırısı, Zirve Efsun'un bütün menzilli zarları ikiye katlaması.
+- **Yorumlar ⚠:**
+  - Kasırga Bozgunu yalnız 5 ft içinden vurana işler (ilkelin tetiği böyle; eskisi de öyleydi). Önce Yıldırım sorulur, hayır denirse Ses; yapay zekâ Yıldırım seçer.
+  - Alaca Barınak'ta kart "geçici can veya silme" diyor. Geçici can kendiliğinden geldiği için silme onun yerine değil, turda bir kez ek olarak yapılır (tek dost, eylemsiz, 30 ft).
+  - Gölge İrfanı'nda hasar, hedef Charmed ise başlar: büyülenmeye bağışık hedef hasar almaz. Hedef önceden Charmed ise kurtarmayı geçse de hasar yenilenir.
+- **Bekleyen 15 satır:** 12'sinde kartta gereken sayı yok (kiminde ayrıca ilkel yetmiyor). Element Alanı, Kılıktan Kılığa ve Zihin Uçuşu var olan ilkelle yapılamıyor. Nedenler denetim belgesinde.
+- **İngilizce:** 24 kartın İngilizce açıklaması Türkçeydi, çevrildi; özellik adları aynı.
+- **Regresyon:** dokunulan alt sınıf yokken 192 = 191 (dört senaryo, 5 ft ve 3 ft). Denge ölçülmedi. Belirgin güçlenen: Islık Koleji 14, Fırtına Manastırı. Zayıflayan: Şahin Gözlü 18.
+- **Doğrulama:** typecheck, ilgili testler, build (ana parça 495,73 / 500 kB). check:harita ve check:ses atlandı (ilgisiz).
+
 ## YZ-GIZLI (SIPER-GIZLEN PR-2): yapay zekâ gizleneni arar, siper ve Gizlen kullanır (2026-12-25; kural sürümü 191, kayıt sürümü aynı)
 
 - **Kapsam:** yalnız yapay zekâ kararı. Oyuncu komutları, kurallar, olay biçimi ve canavar verisi aynı; 190 ve altı savaş gizlenme değişikliği olmadan oynar.
