@@ -149,6 +149,9 @@ import { isAirborne } from './battle/flight';
 import { LookFrame } from './ui/LookFrame';
 /** Kuyruk AS1c: alt soyu olan oyuncu karakterinin rozetine alt soy görünümü (oran, hale, filtre, kanat); diğerleri aynen. */
 const framedBadge = (c: Combatant, size: number, node: ReactNode): ReactNode => (c.avatar.look ? <LookFrame sheet={c.avatar.look} size={size} flying={isAirborne(c)}>{node}</LookFrame> : node);
+import { BinekIsigi } from './ui/BinekIsigi';
+import { biniciYeri } from './ui/binekFigur';
+import { binekliDurum } from './ui/binekGorsel';
 import { ayakY, bossFigure, drawOrder, tokenScaleAt, uzunOf, uzunSigdir, uzunTepe } from './ui/tokenSize';
 import { ucurumDibi } from './ui/ucurumDibi';
 import { actionHint, actionTip } from './ui/actionHints';
@@ -1046,7 +1049,8 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
   const longPressed = useRef(false);
   const seenLines = useRef(session.lines.length);
 
-  const state = gorunenDurum(session.state);
+  // Görev BINEK-GORSEL: çağrılan bineğin görseli de yalnız çizilen durumda.
+  const state = binekliDurum(gorunenDurum(session.state));
   // Görev D: dikey çekmece. Karar bekleyen balon/soru (DOM'dan) açar, hedeflemede kapanır; elle seçim aynı bağlamda geçerli.
   const [ptTop, setPtTop] = useState<HTMLDivElement | null>(null);
   const [ptBar, setPtBar] = useState<HTMLDivElement | null>(null);
@@ -2893,7 +2897,10 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                 const lift = airLift(c);
                 const alcak = alcakOf(c), sal = salStil(c);
                 const p1 = drawnAt(c);
-                const p = stack ? { x: p1.x, y: p1.y - r * stack.lift } : shared ? { x: p1.x + r * SHARE_SHIFT.x, y: p1.y + r * SHARE_SHIFT.y } : p1;
+                // Görev BINEK-GORSEL: kendi görseli olan bineğin binicisi eyerde oturur.
+                const at = c.riding ? state.combatants[c.riding] : undefined;
+                const sele = stack && at ? biniciYeri(bossFigure(at.avatar.src), at.avatar.src, r * readableScale(tokenScaleAt(at, state), readable), r * scale) : null;
+                const p = stack ? { x: p1.x, y: p1.y + (sele ?? -r * stack.lift) } : shared ? { x: p1.x + r * SHARE_SHIFT.x, y: p1.y + r * SHARE_SHIFT.y } : p1;
                 const mk0 = c.hp > 0 && !c.summon?.gone && view === 'normal' ? swarmKind(c) : null;
                 if (mk0) moteItems.push({ id: c.id, x: p.x, y: p.y, r: r * Math.max(1, scale), kind: mk0 });
                 const offLevel = (airOn && !inLevel(c)) || (katFt !== null && (c.altitudeFt ?? 0) !== katFt);
@@ -2929,6 +2936,8 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                       <g className={sal ? 'salinir' : undefined} style={sal} onAnimationStart={sal ? salinimHizala : undefined}>
                       <JetonFigur c={c} boy={(x) => readableScale(tokenScaleAt(x, state), readable)} avatar={c.avatar} cx={p.x} cy={p.y} r={r} asleep={c.asleep === true}
                         flip={!c.civilian && facesLeft(c)} scale={scale} flying={isAirborne(c)} figure={bossFigure(c.avatar.src)} asleepFigure={uykuFig} uzama={uzama} />
+                      {/* Görev BINEK-GORSEL: uçuş ışığı bineğin üstünde, binicinin altında (binici sonra çizilir). */}
+                      {lift > 0 && <BinekIsigi c={c} cx={p.x} cy={p.y} r={r * scale} flip={!c.civilian && facesLeft(c)} sabit={!salOlur} />}
                       {/* Takım halkası yalnızca resimsiz (baş harfli) jetonda: resimli jetonda `.fig ~ .ring` gizler (Görev V2). */}
                       <circle cx={p.x} cy={p.y} r={r} className="ring" />
                       </g>

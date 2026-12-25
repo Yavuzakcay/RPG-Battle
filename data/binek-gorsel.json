@@ -1,0 +1,27 @@
+{
+  "not": "Görev BINEK-GORSEL (yalnız görünüm): büyüyle çağrılan bineğin görseli (public/binek/<görsel>[-<tür>].webp; src/ui/binekGorsel.ts, kesim data/binek-kesim.json). `altSinif`: çağıranın alt sınıfı → görsel, listede yoksa `varsayilan`. `rutbe`: karakter seviyesine göre at (`enAz` dahil). Alev ve kanat renkleri kesim verisinde.",
+  "find-steed": {
+    "varsayilan": "oath-of-devotion",
+    "altSinif": {
+      "oath-of-devotion": "oath-of-devotion",
+      "biat-yemini": "biat-yemini",
+      "antik-yemin": "antik-yemin",
+      "imza_hizir": "imza_hizir",
+      "zafer-yemini": "zafer-yemini",
+      "fetih-yemini": "fetih-yemini",
+      "kefaret-yemini": "kefaret-yemini",
+      "intikam-yemini": "intikam-yemini",
+      "muhafiz-yemini": "muhafiz-yemini"
+    },
+    "rutbe": {
+      "asi-yemin-bozan": [
+        { "enAz": 1, "gorsel": "asi-ahid-bozan", "ad": "Ahid Bozan" },
+        { "enAz": 9, "gorsel": "asi-infazci", "ad": "İnfazcı" },
+        { "enAz": 16, "gorsel": "asi-kara-komutan", "ad": "Kara Komutan" }
+      ]
+    },
+    "turler": ["celestial", "fey", "fiend"]
+  },
+  "phantom-steed": { "varsayilan": "phantom" },
+  "isik": { "opaklik": 0.3, "parilti": 0.08, "sureMs": 2600, "boy": 1.3 }
+}
