@@ -305,15 +305,47 @@
      },
      "description": {
       "tr": "Ağır Zırh ve Harp Silahları yetkinliği. Sana vurana Tepkiyle 2d8 Yıldırım veya Ses hasarı vurursun.",
-      "en": "Ağır Zırh ve Harp Silahları yetkinliği. Sana vurana Tepkiyle 2d8 Yıldırım veya Ses hasarı vurursun."
+      "en": "Heavy Armor and Martial Weapon proficiency. As a reaction, you deal 2d8 Lightning or Thunder damage to whoever hits you."
      },
      "status": "calisir",
      "ilkeller": [
       {
+       "tur": "yetkinlik",
+       "zirhlar": [
+        "agir"
+       ],
+       "silahlar": [
+        "harp"
+       ]
+      },
+      {
        "tur": "tepki",
        "olay": "hasarAldim",
        "etki": "karsiVurus",
-       "miktar": "2d8"
+       "miktar": "2d8",
+       "s195": {
+        "kapali": true
+       }
+      },
+      {
+       "tur": "hasar",
+       "ad": "Kasırga Bozgunu (Yıldırım)",
+       "tetik": "yakinVuruldum",
+       "hedef": "olaydaki",
+       "zar": "2d8",
+       "hasarTuru": "lightning",
+       "tepkiyle": true,
+       "surumMin": 195
+      },
+      {
+       "tur": "hasar",
+       "ad": "Kasırga Bozgunu (Ses)",
+       "tetik": "yakinVuruldum",
+       "hedef": "olaydaki",
+       "zar": "2d8",
+       "hasarTuru": "thunder",
+       "tepkiyle": true,
+       "surumMin": 195
       }
      ]
     },
@@ -437,7 +469,7 @@
      },
      "description": {
       "tr": "Işık büyüsü bedava gelir; saldırganı Tepkiyle kör edip saldırısını dezavantajlı attırırsın.",
-      "en": "Işık büyüsü bedava gelir; saldırganı Tepkiyle kör edip saldırısını dezavantajlı attırırsın."
+      "en": "You get the Light spell for free; as a reaction you blind an attacker and make it roll its attack with disadvantage."
      },
      "status": "calisir",
      "ilkeller": [
@@ -445,6 +477,12 @@
        "tur": "tepki",
        "olay": "banaIsabet",
        "etki": "iskalat"
+      },
+      {
+       "tur": "buyuVer",
+       "buyular": [
+        "Light"
+       ]
       }
      ]
     },
@@ -586,7 +624,7 @@
      },
      "description": {
       "tr": "30 ft gece aurası açarak dostlara her tur 1d6+Seviye Temp HP verir veya Korku/Büyülenme silersin.",
-      "en": "30 ft gece aurası açarak dostlara her tur 1d6+Seviye Temp HP verir veya Korku/Büyülenme silersin."
+      "en": "You open a 30 ft night aura and each round give allies 1d6 + level Temp HP or remove Fear/Charm."
      },
      "status": "calisir",
      "ilkeller": [
@@ -603,6 +641,30 @@
         "id": "channelDivinity",
         "maliyet": 1
        }
+      },
+      {
+       "tur": "bicim",
+       "id": "barinak",
+       "tetik": "eylem",
+       "sure": 10,
+       "surumMin": 195
+      },
+      {
+       "tur": "iyilestirme",
+       "ad": "Alaca Barınak: Korku/Büyülenme sil",
+       "tetik": "serbest",
+       "hedef": "dostVeyaKendi",
+       "miktar": 0,
+       "durumKaldir": [
+        "Frightened",
+        "Charmed"
+       ],
+       "menzilFt": 30,
+       "turdaBir": true,
+       "kosul": [
+        "bicim:barinak"
+       ],
+       "surumMin": 195
       }
      ]
     },
@@ -829,10 +891,19 @@
      },
      "description": {
       "tr": "Ağır Zırh ve Harp Silahları. Bonus eylemle 1 ekstra silah vuruşu yaparsın (Günde Wis mod kadar).",
-      "en": "Ağır Zırh ve Harp Silahları. Bonus eylemle 1 ekstra silah vuruşu yaparsın (Günde Wis mod kadar)."
+      "en": "Heavy Armor and Martial Weapons. As a bonus action you make 1 extra weapon strike (Wis mod times per day)."
      },
      "status": "calisir",
      "ilkeller": [
+      {
+       "tur": "yetkinlik",
+       "zirhlar": [
+        "agir"
+       ],
+       "silahlar": [
+        "harp"
+       ]
+      },
       {
        "tur": "kaynak",
        "id": "savas-rahibi",

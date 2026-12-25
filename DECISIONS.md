@@ -11,6 +11,29 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Ölçü** gövde kutusunun alanından: her binekte aynı; boynuz, alev, kanat taşar. Parti tarafındaki binek eskiden ırkı olmadığından Medium çiziliyordu; kendi görseli olan binek artık o anki boyutunda (Large 1,5, Huge 2). Başka dost yaratıklarda ölçek aynı bırakıldı.
 - **Binici** sırt çizgisinde oturur (`biniciYeri`); çağrılmış yaratığın gri mavi ruh filtresi bu bineklerde yok, yoksa kanat ve alev rengi kaybolurdu.
 - **Uçuş ışığı** %30 opaklık, ± %8 parıltı: tam %25'te altın renk açık çimende görünmüyordu. Değerler `data/binek-gorsel.json` `isik`.
+## ALT-SINIF-VERI-1 PR 1: kartında yazan eksik alt sınıf etkileri (2026-12-25; kural sürümü 195, kayıt sürümü aynı)
+
+- **Kapsam (kullanıcı):** `ALT-SINIF-METIN-DENETIM.md`'nin yalnız "Evet" satırları; Barbarian, Bard, Cleric, Druid, Fighter. Ölçü Türkçe kart metni; kartta olmayan sayı uydurulmaz. Yeni ilkel, motor ve yapay zekâ kodu yok.
+- **Sürüm:** ilkel katmanı `s195` (156'nınkiyle aynı biçim) ve `surumMin: 195`. 194 ve altı aynen. Yetkinlikler ve Light büyüsü karakter kaydından geldiği için sürümden bağımsız: eski savaş kaydı etkilenmez, karakter hemen kazanır.
+- **Yapılan 9 satır:** Yaratılışın Şakırtısı (tek kullanımla iki kukla), Gölge İrfanı (tur başı 2d6 Psychic), Kasırga Bozgunu, Silahlı Ruhban, Kör Eden Parıltı, Alaca Barınak, Küf Beden, Dolu Sadak, Zirve Efsun.
+- **Kaldırılan geçici etkiler:** Kasırga Bozgunu'nun silah saldırısı, Zirve Efsun'un bütün menzilli zarları ikiye katlaması.
+- **Yorumlar ⚠:**
+  - Kasırga Bozgunu yalnız 5 ft içinden vurana işler (ilkelin tetiği böyle; eskisi de öyleydi). Önce Yıldırım sorulur, hayır denirse Ses; yapay zekâ Yıldırım seçer.
+  - Alaca Barınak'ta kart "geçici can veya silme" diyor. Geçici can kendiliğinden geldiği için silme onun yerine değil, turda bir kez ek olarak yapılır (tek dost, eylemsiz, 30 ft).
+  - Gölge İrfanı'nda hasar, hedef Charmed ise başlar: büyülenmeye bağışık hedef hasar almaz. Hedef önceden Charmed ise kurtarmayı geçse de hasar yenilenir.
+- **Onaylanan değerlerle yapılan 13 satır (kullanıcı, 2026-12-25; sayılar karta TR + EN yazıldı):**
+  - Vertigo: d8 tablosu (patlama; ışınlanma 30 ft; ışık 10 ft, CON ya da 1 tur Blinded; öfke boyunca +1 AC).
+  - Eksik Vicdan: ısırık turda bir 1d8 iyileştirir, pençe bonus eylemle 1d6, kuyruk tepkiyle +4 AC.
+  - Filiz Ezgisi 1d6 + CHA Force, 5 ft, yalnız düşman, CON yarı. Melodi Muhafızı 5 ft iter, hız −10 ft (`canavar-ekleri-a2.json`, `pk-` anahtarı).
+  - Kılıç Raksı: +2 AC, 5 ft itme ya da Çift Kesik (+1d8); her biri 1 ilham.
+  - Büyüyen Sürü seviye kadar geçici can; Bekçi Ruhlar +1 AC, +1d4; Küllerden Doğuş 4d10 Fire, 10 ft, DEX yarı; Küf Tacı 1d6 Necrotic, CON geçerse yok.
+  - Efsun Okları: Sarmaşık STR ya da 1 tur Restrained; Delici Çizgi 30 ft, 2d6 (18'de 4d6), DEX yarı. Damga turda bir +1d8.
+  - Ruhsal Kudret: tepkiyle psi zarı kadar az hasar, 10 ft itme (STR). Zihin Uçuşu: 10 ft fırlatma (STR); "serme" karttan çıktı.
+- **Seçenek düğmeleri ⚠:** ilkel düğmesi özellik başına eylem, bonus ve serbest olmak üzere üç tanedir. Vuruşa bağlı seçenek (İtme, Sarmaşık, psi itmesi) vuruştan önce açılır, hakkı o an düşer, bu turun ilk isabetinde işler; ıskalarsan hak geri gelmez. Kılıç Raksı'nın hızı bonus eylemden isabete geçti. Çift Kesik bir saldırının yerine geçer (Attack eylemi ve 1 ilham), hedef 5 ft içinde olmalı. Filiz Ezgisi patlaması eylem, İtme ve Delici Çizgi bonus eylem.
+- **Bekleyen 2 satır (kullanıcı):** Element Alanı (Deniz) ve Kılıktan Kılığa ayrı motor işi.
+- **İngilizce:** 25 kartın (Zirve Raksı dahil) İngilizce açıklaması Türkçeydi, çevrildi; özellik adları aynı.
+- **Regresyon:** dokunulan alt sınıf yokken 195 = 194 (dört senaryo, 5 ft ve 3 ft). Denge ölçülmedi. Belirgin güçlenen: Islık Koleji 14, Fırtına Manastırı, Akrobat Koleji, İlkelliğin Yolu, Hissi Kablel, Şahin Gözlü 3–17, Çürüyüş Çemberi, Anka Çemberi 14, Çapkın Kavalye. Kaos Yolu ise azaldı: eskiden öfkede her tur bonus eylemle patlama vardı, artık d8'e bağlı ve öfke başına bir sonuç. Zayıflayan: Şahin Gözlü 18.
+- **Doğrulama:** typecheck, ilgili testler, build (ana parça 495,76 / 500 kB). check:harita ve check:ses atlandı (ilgisiz).
 ## CANAVAR-GORSEL: SRD canavar jetonları yeni çizimlerle (2026-12-25; yalnız görünüm, kural ve kayıt sürümü aynı)
 
 - **Kapsam:** 26 jeton (dört elemental, dört mephit, magmin, azer, salamander, efreeti, djinni, invisible stalker, merfolk, gargoyle, xorn ve dokuz insan) yeni sayfalardan kesildi. Liste ve ayarlar `data/canavar-sayfalar.json`, betik `npm run canavar-kesim`; ham sayfalar depoda değil. Yeni sayfa eklemek için veriye satır yazmak yeter.
