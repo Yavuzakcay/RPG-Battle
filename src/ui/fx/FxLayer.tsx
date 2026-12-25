@@ -116,7 +116,7 @@ const FLOW_TURNS = 4;
 function FlowBeam({ id, s, a, len, ph, animated, delay, n, pw }: { id: string; s: FxSprite; a: Pt; len: number; ph: number; animated: boolean; delay: number; n: number; pw: number }) {
   const back = animated ? s.frames : 0;
   return (
-    <g style={delay > 0 ? { animation: `fx-appear 1ms step-end ${delay}ms both` } : undefined}>
+    <g style={gelinceGor(delay)}>
       <BeamEnds id={id} a={a} len={len} ph={ph} />
       <g mask={`url(#${id}-m)`} style={{ mixBlendMode: s.blend === 'screen' ? 'screen' : 'normal' }}>
         <g className="fx-flow" style={animated ? ({ '--flow': `${pw * s.frames}px`, animation: `fx-flow ${s.ms * FLOW_TURNS}ms linear ${delay}ms infinite` } as CSSProperties) : undefined}>
@@ -143,7 +143,7 @@ function FireArea({ id, s, fire, geo }: { id: string; s: Live; fire: NonNullable
     <g className="fx-fire">
       <defs><filter id={`fx-kor-${id}`} x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation={W * 0.13} /></filter>
         <clipPath id={`fx-kor-sekil-${id}`}><path d={hexPath(fire.hexes, geo, 1.02)} /></clipPath></defs>
-      <g className={`fx-kor${s.animated ? '' : ' still'}`} style={{ '--kor': kor.opaklik, animationDuration: `${total}ms`, animationDelay: `${s.delay}ms` } as CSSProperties}>
+      <g className={`fx-kor${s.animated ? '' : ' still'}`} style={{ '--kor': kor.opaklik, ...(s.animated ? { animationDuration: `${total}ms`, animationDelay: `${s.delay}ms` } : gelinceGor(s.delay)) } as CSSProperties}>
         <g filter={`url(#fx-kor-${id})`}><g clipPath={`url(#fx-kor-sekil-${id})`}>
           <path d={hexPath(fire.hexes, geo, 1.02)} fill={kor.taban} />
           {fire.hexes.filter((h) => hash01(h, 8) < 0.45).map((h) => {
@@ -215,7 +215,7 @@ export function FxShots({ state, events, gecmisSonu, enabled, reduceMotion, geo,
         if (s.from && s.to && s.link) {
           // Kuyruk E2: bağ çizgisi (işaret büyüleri): büyücüden hedefe kesik çizgi, söner.
           const a = geo.hexCenter(s.from); const b = geo.hexCenter(s.to);
-          return <line key={s.id} className={`fx-link${s.animated ? '' : ' still'}`} x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke={s.ton} style={{ animationDelay: `${s.delay}ms` }} />;
+          return <line key={s.id} className={`fx-link${s.animated ? '' : ' still'}`} x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke={s.ton} style={s.animated ? { animationDelay: `${s.delay}ms` } : gelinceGor(s.delay)} />;
         }
         if (s.from && s.to && s.cone) {
           // Kuyruk E2: koni dokusu; çıkıştan nişana döndürülür, üçgen kırpma (dokunun sol kenarı çıkış).
@@ -273,7 +273,7 @@ export function FxShots({ state, events, gecmisSonu, enabled, reduceMotion, geo,
             const k = Math.max(1, Math.round(len / (geo.hexW * 1.35))); const cw = len / k; const ch = (geo.hexW * 1.35 * s.sprite.h) / s.sprite.w;
             const deg = (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI; const step = s.sprite.ms / s.sprite.frames;
             return (
-              <g key={s.id} className="fx-beam" transform={`rotate(${deg} ${a.x} ${a.y})`} style={s.delay > 0 ? { animation: `fx-appear 1ms step-end ${s.delay}ms both` } : undefined}>
+              <g key={s.id} className="fx-beam" transform={`rotate(${deg} ${a.x} ${a.y})`} style={gelinceGor(s.delay)}>
                 {Array.from({ length: k }, (_, i) => (
                   <Strip key={i} s={{ ...s.sprite, still: i % s.sprite.frames }} x={a.x + i * cw} y={a.y - ch / 2} w={cw} h={ch} animated={s.animated} delay={-(i % s.sprite.frames) * step} loop tint={s.ton} hue={s.hue} />
                 ))}
@@ -320,9 +320,11 @@ export function FxShots({ state, events, gecmisSonu, enabled, reduceMotion, geo,
         }
         // Kuyruk E4c: çapa (karenin üstten oranı) jetonun tabanına (merkez + 0,36 altıgen yüksekliği) oturur: yükselen toz jetonun altından çıkar.
         const y = s.anchor !== undefined ? p.y + geo.hexH * 0.36 - (s.anchor - 0.5) * h : p.y + (s.dy ?? 0) * geo.hexW;
+        // Simgenin belirip sönmesi kendi animasyonudur (saydamdan başlar): sırasını onunla bekler.
+        const simge = s.sprite.kind === 'isaret';
         return <Strip key={s.id} s={s.sprite} x={p.x - w / 2} y={y - h / 2} w={w} h={h} animated={s.animated} delay={s.delay} rotate={s.rotate} tint={s.ton} hue={s.hue}
-          style={s.gizli ? gelinceGor(s.delay) : s.alpha !== undefined ? { opacity: s.alpha } : undefined}
-          className={s.sprite.kind === 'isaret' ? `fx-simge${s.animated ? '' : ' still'}` : undefined} />;
+          style={simge && s.animated ? { animation: `fx-simge 1.1s ease-out ${s.delay}ms both` } : s.alpha !== undefined ? { opacity: s.alpha } : undefined}
+          className={simge ? `fx-simge${s.animated ? '' : ' still'}` : undefined} />;
       })}
     </g>
   );

@@ -2,6 +2,39 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## EFEKT-GECIKME: bekleyen efekt sırası gelene dek görünmez (2026-12-25; yalnız görünüm, kural, kayıt ve oda protokolü sürümü aynı)
+
+- **Hata:** gecikmesi olan animasyonlu efekt (zar dönerken, ya da önündeki parça sürerken) beklerken ilk karesiyle ekranda duruyordu. Gizleme yalnız sabit karede ve iki dönüşüm efektinde (`gizli`) vardı.
+- **Tek kural:** `Strip` gecikmesi olan her şeridi kendisi gizler (`gelinceGor`); `gizli` işareti gereksiz kaldı, kalktı. Mermi, ışın, zincir, koni, nefes çizgisi ve konileri, alan, çok nokta, Fire Storm alevleri ve hedef efektleri bu yoldan.
+- **Görünürlükle, saydamlıkla değil:** eski `fx-appear` bitince saydamlığı 1'e çekiyordu (hareketi azaltta koni 0,9 ve geniş alan 0,65 yerine 1) ve zincir ışınının grubunu yalıtıp karışım kipini haritadan koparıyordu.
+- **Kendi animasyonu olanlar:** işaret simgesi (Hex, Hunter's Mark…) gecikmeye hiç bakmıyordu, zar dönerken belirip sönüyordu; artık sırasında başlar. Hareketi azaltta sabit kor, simge ve bağ çizgisi de bekler.
+- **Aynı hatanın savaş ekranındaki eşi:** zemin ve tur hasarının sprite'ı (yanma, zehir, soğuk, asit, kanama) sayıyla birlikte bekler.
+- **Aynı kalan:** gecikmeler, süreler, efektlerin kalkması (`efektOmru.ts`), hangi efektin çizildiği. Zemin yüzeyi ve can çubuğu durumdan çizildiği için zar dönerken de yeni hâlindedir; bu işin dışında.
+- **Doğrulama:** `node scripts/efekt-gecikme-e2e.mjs` gerçek tarayıcıda 14 sahne × 2 kip + savaş ekranı, 45 ölçüm; düzeltmesiz kodda kırmızı. `donusum-e2e.mjs` geçti (flaşın gizliliğini artık görünürlükten okur).
+## ALT-SINIF-VERI-1 PR 3: Sorcerer, Warlock, Wizard (2026-12-25; kural sürümü 197, kayıt sürümü aynı)
+
+- **Kapsam:** PR 1 ve 2'nin kuralları (yalnız "Evet" satırları, ölçü Türkçe kart metni, sayı uydurulmaz, motor ve yapay zekâ kodu aynı). Katman `s197`, yeni ilkel `surumMin: 197`; 196 ve altı aynen. 24 satırın 22'si yapıldı.
+- **Yapılan:** İlahi Köken (oluşturucuda Cleric listesi; sürümden bağımsız), Gölgeden Gölgeye, Gölge Sureti, Rüzgar Fısıltısı, Yıldırım Gazabı, Kasırga Öfkesi, Ateş Bükücü, Elementel Uçuş, Korku Kılığı, Ruh Ayrışması, Gecikmeli Darbe, Muska Sahibi, Keskin Tını, Taktiksel Sapma, Vakit Kaydırma (yeniden atma), Kızıl Odak, Anka Kıyameti (patlama).
+- **Kaldırılan geçici etkiler:** Muska Sahibi'nin büyü dışı kurtarma avantajı, Kasırga Öfkesi'nin silah karşılığı, Gecikmeli Darbe'nin anında hasarı, Anka Kıyameti'nin bedava patlama düğmesi.
+- **Sayılarını kullanıcının onayladığı 6 satır (kartlara TR ve EN yazıldı):** Kara Sayıklama (60 ft, tek WIS kurtarması, 1 dakika Restrained, Blinded ve Frightened, her tur sonunda yeniden kurtarma, uzun dinlenmede bir); Küllerinden Doğuş (30 ft, 2d8 + CHA Radiant, CON yarı, Blinded); Korku Kılığı'nın korkutması (turda bir vuruşta WIS, hedefin sonraki turunun sonuna dek); Nekrotik Patlama (30 ft, 2d10 + CHA, CON yarı, savaşta bir); Büyüleyici Nazar (5 ft, WIS) ve Ani Donuş (60 ft, CON): hız 0 ve Incapacitated, hedefin sonraki turunun sonuna dek, uzun dinlenmede yeterlilik bonusu kadar.
+- **Var olan ilkelin sınırı (motor aynı; gereken ekler "Küçük motor işi" başlığında):**
+  - Paketin isabet tetiği büyü komutunda çalışmıyor. Gecikmeli Darbe ve Korku Kılığı büyü saldırısına dört Warlock büyüsünün adıyla bağlandı: Eldritch Blast, Chill Touch, Poison Spray, Vampiric Touch.
+  - Aynı yolla yeniden vurmak mührü biriktirmez. Hedefin turundan önce iki farklı yolla vurulursa (fırsat saldırısı + Eldritch Blast) iki mühür birden patlar.
+  - Kara Sayıklama'da ilk kurtarma tek; tur sonunda üç durum için ayrı zar atılır, kart da böyle yazar.
+  - Küllerinden Doğuş'un körlüğü hedefin kendi turunun değil sonraki turun (bütün sıranın) sonunda biter. Dönüşün bedeli eskisi gibi Şifa Pınarı'ndan 1 kullanım, savaşta bir sınırı yok; patlama da her dönüşte gelir.
+- **Yorumlar (onaylandı, kullanıcı 2026-12-25):**
+  - Yıldırım Gazabı'nın hasarı Lightning; büyü hasar verince ve turda bir işler (cantrip dahil).
+  - Kasırga Öfkesi yalnız 5 ft içinden vurana; kurtarma yok (kart yazmıyor), hakkı tepki.
+  - Elementel Uçuş'un elementi Fire (Cin'in vuruş ekiyle aynı).
+  - Gecikmeli Darbe silah ve büyü saldırısında; hedef başına tek mühür, yeniden vurmak hasarı biriktirmez.
+  - Keskin Tını'nın INT'i sabit eklerle (INT değiştiricisi 1–7), çünkü ilkel formül almıyor; sonuç aynı.
+  - Kızıl Odak'ın hızı düşürdüğün turun kalanında da var. Aynı turda başka türle düşürüp ardından ateş hasarı verirsen de işler (ilkelde "düşüren tür" süzgeci yok).
+  - Anka Kıyameti'nin kurtarması eski düğmedeki gibi DEX yarı. Alev Kanatlı Kaçış aynı vuruşta kullanılırsa patlama yeni yerden olur.
+- **"Evet" değilmiş ("Küçük motor işi" başlığında):** Peri Cazibesi (paketin verdiği Charmed yalnız etiket: büyülenen büyüleyene saldırabiliyor; 195'teki Gölge İrfanı da öyle), Psişik Kalkan; ayrıca Vakit Kaydırma'nın düşman zarı ve Anka Kıyameti'nin gecikmeli dönüşü. Bu liste, iki yapay zekâ seçimiyle birlikte (Psişik Kirpi 17, kılıçlı keşiş) PR 4'ten sonra tek PR olarak konuşulacak.
+- **Yapay zekâ (kodu aynı, 21 alt sınıf/seviye denendi):** ret, takılma, dosta zarar yok; boş tur sayısı aynı.
+- **Regresyon:** dokunulan alt sınıf yokken 197 = 196 (dört senaryo, 5 ft ve 3 ft). Denge ölçülmedi. Belirgin güçlenen: Anka Öğretisi 14, Lanetli 18, Paratoner, Melek 14, Gulyabani. Sınırsızken haklı olan: Kara Sayıklama, Büyüleyici Nazar, Ani Donuş. Zayıflayan: Sığınak Öğretisi 14 (büyü dışı kurtarmalar), Paradoks 6.
+- **Doğrulama:** typecheck, ilgili testler, aktarıcı tür denetimi, build. check:harita ve check:ses atlandı (ilgisiz).
+
 ## ALT-SINIF-VERI-1 PR 2: Monk, Paladin, Ranger, Rogue (2026-12-25; kural sürümü 196, kayıt sürümü aynı)
 
 - **Kapsam:** PR 1'in kuralları (yalnız "Evet" satırları, ölçü Türkçe kart metni, sayı uydurulmaz, motor ve yapay zekâ kodu aynı). Katman `s196`, yeni ilkel `surumMin: 196`; 195 ve altı aynen. Sadakat Töresi büyüleri karakter kaydından, sürümden bağımsız.

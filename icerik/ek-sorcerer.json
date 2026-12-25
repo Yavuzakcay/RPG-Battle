@@ -305,9 +305,17 @@
           },
           "description": {
             "tr": "Rahip büyü listesinden büyü seçer; başarısız kurtarma zarına +2d4 eklersin.",
-            "en": "Rahip büyü listesinden büyü seçer; başarısız kurtarma zarına +2d4 eklersin."
+            "en": "You can also choose your spells from the Cleric spell list; you add +2d4 to a failed saving throw."
           },
           "status": "calisir",
+          "effect": {
+            "type": "passive",
+            "status": "ok",
+            "spellLists": [
+              "cleric"
+            ],
+            "note": "ALT-SINIF-VERI-1: büyüler Cleric listesinden de seçilir (hazırlanan sayısına girer)."
+          },
           "ilkeller": [
             {
               "tur": "zarEtkisi",
@@ -468,7 +476,7 @@
           },
           "description": {
             "tr": "Loş veya karanlık alandayken Bonus eylemle 120 ft ötedeki başka bir karanlığa sınırsız ışınlanır.",
-            "en": "Loş veya karanlık alandayken Bonus eylemle 120 ft ötedeki başka bir karanlığa sınırsız ışınlanır."
+            "en": "While in Dim Light or Darkness, you teleport as a bonus action to another dim or dark spot up to 120 ft away, any number of times."
           },
           "status": "calisir",
           "ilkeller": [
@@ -478,6 +486,10 @@
               "mesafeFt": 120,
               "s156": {
                 "kosul": ["kendiLos"]
+              },
+              "s197": {
+                "kosul": ["kendiLos"],
+                "varisLos": true
               }
             }
           ]
@@ -491,7 +503,7 @@
           },
           "description": {
             "tr": "6 puanla gölge formuna geçer: Güç hariç TÜM HASARLARA direnç alır ve duvardan geçer.",
-            "en": "6 puanla gölge formuna geçer: Güç hariç TÜM HASARLARA direnç alır ve duvardan geçer."
+            "en": "For 6 Sorcery Points you take a shadow form: you gain resistance to ALL DAMAGE except Force and pass through walls."
           },
           "status": "calisir",
           "ilkeller": [
@@ -518,6 +530,14 @@
                 "id": "sorceryPoints",
                 "maliyet": 6
               }
+            },
+            {
+              "tur": "engeldenGec",
+              "tetik": "pasif",
+              "kosul": [
+                "bicim:golge"
+              ],
+              "surumMin": 197
             }
           ]
         }
@@ -647,7 +667,7 @@
           },
           "description": {
             "tr": "1. seviye üstü büyü atınca Bonus eylemle fırsat yemeden 10 ft rüzgarla uçar.",
-            "en": "1. seviye üstü büyü atınca Bonus eylemle fırsat yemeden 10 ft rüzgarla uçar."
+            "en": "After you cast a spell of level 1 or higher, you fly 10 ft on the wind as a bonus action without provoking opportunity attacks."
           },
           "status": "calisir",
           "ilkeller": [
@@ -655,7 +675,24 @@
               "tur": "ucus",
               "tetik": "bonus",
               "hizFt": 10,
-              "sure": 1
+              "sure": 1,
+              "s197": {
+                "kosul": [
+                  "seviyeliBuyuTurunda"
+                ]
+              }
+            },
+            {
+              "tur": "hiz",
+              "ad": "Rüzgar Fısıltısı: fırsat yok",
+              "tetik": "bonus",
+              "artiFt": "0",
+              "firsatYok": true,
+              "sure": "tur",
+              "kosul": [
+                "seviyeliBuyuTurunda"
+              ],
+              "surumMin": 197
             }
           ]
         },
@@ -667,8 +704,8 @@
             "en": "Lightning Wrath"
           },
           "description": {
-            "tr": "Şimşek/Ses direnci; Yıldırım büyüsü atınca 10 ft etrafa Seviye/2 hasar vurur.",
-            "en": "Şimşek/Ses direnci; Yıldırım büyüsü atınca 10 ft etrafa Seviye/2 hasar vurur."
+            "tr": "Şimşek/Ses direnci; yıldırım büyüsü atınca (turda bir) 10 ft etrafındaki düşmanlara Seviye/2 Lightning hasar vurur.",
+            "en": "Lightning/Thunder resistance; when you cast a lightning spell (once per turn), enemies within 10 ft take Lightning damage equal to half your level."
           },
           "status": "calisir",
           "ilkeller": [
@@ -678,6 +715,20 @@
                 "lightning",
                 "thunder"
               ]
+            },
+            {
+              "tur": "hasar",
+              "tetik": "hasarVerince",
+              "olayKaynagi": "buyu",
+              "olayTurleri": [
+                "lightning"
+              ],
+              "hedef": "dusmanlar",
+              "yaricapFt": 10,
+              "zar": "$lvlYari",
+              "hasarTuru": "lightning",
+              "turdaBir": true,
+              "surumMin": 197
             }
           ]
         },
@@ -690,7 +741,7 @@
           },
           "description": {
             "tr": "Darbe yiyince Tepkiyle saldırgana Seviye kadar Şimşek vurup 20 ft fırlatır.",
-            "en": "Darbe yiyince Tepkiyle saldırgana Seviye kadar Şimşek vurup 20 ft fırlatır."
+            "en": "When you take a blow, you use your reaction to deal Lightning damage equal to your level to the attacker and hurl it 20 ft away."
           },
           "status": "calisir",
           "ilkeller": [
@@ -698,7 +749,20 @@
               "tur": "tepki",
               "olay": "hasarAldim",
               "etki": "karsiVurus",
-              "miktar": "$lvl"
+              "miktar": "$lvl",
+              "s197": {
+                "kapali": true
+              }
+            },
+            {
+              "tur": "hasar",
+              "tetik": "yakinVuruldum",
+              "tepkiyle": true,
+              "hedef": "olaydaki",
+              "zar": "$lvl",
+              "hasarTuru": "lightning",
+              "basarisizItFt": 20,
+              "surumMin": 197
             }
           ]
         },
@@ -786,7 +850,7 @@
           },
           "description": {
             "tr": "Büyü Puanıyla büyü yapınca Seviye x 3 Temp HP duman kalkanı örer; hedefin Ateş Direncini yok sayarsın.",
-            "en": "Büyü Puanıyla büyü yapınca Seviye x 3 Temp HP duman kalkanı örer; hedefin Ateş Direncini yok sayarsın."
+            "en": "When you cast a spell with Sorcery Points, you weave a smoke shield of Temporary Hit Points equal to 3 x your level; you ignore the target's Fire resistance."
           },
           "status": "calisir",
           "ilkeller": [
@@ -798,6 +862,14 @@
                 "id": "sorceryPoints",
                 "maliyet": 1
               }
+            },
+            {
+              "tur": "direnc",
+              "tip": "del",
+              "turler": [
+                "fire"
+              ],
+              "surumMin": 197
             }
           ]
         },

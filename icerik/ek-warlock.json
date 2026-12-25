@@ -390,8 +390,8 @@
             "en": "Elemental Flight"
           },
           "description": {
-            "tr": "Bonus eylemle 10 dk 30 ft Uçma Hızı ve cin elementine direnç alırsın.",
-            "en": "Bonus eylemle 10 dk 30 ft Uçma Hızı ve cin elementine direnç alırsın."
+            "tr": "Bonus eylemle 10 dk 30 ft Uçma Hızı ve cin elementine (Fire) direnç alırsın; uzun dinlenmede bir.",
+            "en": "As a bonus action you gain a 30 ft flying speed and resistance to your genie's element (Fire) for 10 minutes; once per long rest."
           },
           "status": "calisir",
           "ilkeller": [
@@ -405,6 +405,16 @@
                 "sayi": 1,
                 "yenilenme": "uzun"
               }
+            },
+            {
+              "tur": "zarEtkisi",
+              "ad": "Elementel Uçuş: direnç",
+              "tetik": "bonus",
+              "direncler": [
+                "fire"
+              ],
+              "sure": 100,
+              "surumMin": 197
             }
           ]
         },
@@ -473,7 +483,7 @@
           },
           "description": {
             "tr": "Eylemle 10 ft etrafındakileri Wis save atamazlarsa 1 tur Korkutur veya Büyüler.",
-            "en": "Eylemle 10 ft etrafındakileri Wis save atamazlarsa 1 tur Korkutur veya Büyüler."
+            "en": "As an action you Frighten or Charm those within 10 ft of you for 1 round if they fail a Wis save."
           },
           "status": "calisir",
           "ilkeller": [
@@ -583,11 +593,19 @@
             "en": "Dark Delirium"
           },
           "description": {
-            "tr": "Hedefi 1 dk illüzyon kafesine kilitler, körleşir ve dehşetle korkar.",
-            "en": "Hedefi 1 dk illüzyon kafesine kilitler, körleşir ve dehşetle korkar."
+            "tr": "Eylemle 60 ft içindeki bir düşmanı 1 dakikalığına illüzyon kafesine kilitlersin (uzun dinlenmede bir). WIS kurtarması atamazsa Restrained, Blinded ve Frightened olur; her turunun sonunda her durum için yeniden kurtarma atar, başardığı durum biter.",
+            "en": "As an Action you lock one enemy within 60 ft in a cage of illusion for 1 minute (once per Long Rest). On a failed Wis save it is Restrained, Blinded, and Frightened; at the end of each of its turns it repeats the save for each condition, ending that condition on a success."
           },
           "status": "calisir",
           "ilkeller": [
+            {
+              "tur": "kaynak",
+              "id": "sayiklama",
+              "ad": "Kara Sayıklama",
+              "sayi": 1,
+              "yenilenme": "uzun",
+              "surumMin": 197
+            },
             {
               "tur": "durumUygula",
               "tetik": "eylem",
@@ -599,7 +617,10 @@
                   "cha"
                 ]
               },
-              "sure": 10
+              "sure": 10,
+              "s197": {
+                "kapali": true
+              }
             },
             {
               "tur": "durumUygula",
@@ -612,7 +633,43 @@
                   "cha"
                 ]
               },
-              "sure": 10
+              "sure": 10,
+              "s197": {
+                "kapali": true
+              }
+            },
+            {
+              "tur": "alanKurtulma",
+              "tetik": "eylem",
+              "sekil": "kure",
+              "boyFt": 0,
+              "menzilFt": 60,
+              "save": {
+                "yetenek": "wis",
+                "dc": [
+                  "cha"
+                ]
+              },
+              "durumlar": [
+                {
+                  "durum": "Restrained",
+                  "sure": 10
+                },
+                {
+                  "durum": "Blinded",
+                  "sure": 10
+                },
+                {
+                  "durum": "Frightened",
+                  "sure": 10
+                }
+              ],
+              "tekrarKurtulma": true,
+              "kaynak": {
+                "id": "sayiklama",
+                "maliyet": 1
+              },
+              "surumMin": 197
             }
           ]
         }
@@ -902,8 +959,8 @@
             "en": "Born from Its Ashes"
           },
           "description": {
-            "tr": "Can 0 olunca patlamayla yarı canla ayağa kalkar, 2d8+Cha Radiant vurup kör edersin.",
-            "en": "Can 0 olunca patlamayla yarı canla ayağa kalkar, 2d8+Cha Radiant vurup kör edersin."
+            "tr": "Can 0 olunca patlamayla yarı canla ayağa kalkarsın (Şifa Pınarı'ndan 1 kullanım harcar). 30 ft içindeki düşmanlar CON kurtarması atar: başaramayan 2d8 + CHA Radiant hasar alır ve sonraki turun sonuna dek kör olur, başaran yarısını alır.",
+            "en": "When you drop to 0 Hit Points you rise in an explosion with half your Hit Points (spends 1 use of Healing Spring). Enemies within 30 ft make a Con save: on a failure they take 2d8 + Cha Radiant damage and are Blinded until the end of the next round; on a success they take half."
           },
           "status": "calisir",
           "ilkeller": [
@@ -913,6 +970,31 @@
               "kaynak": {
                 "id": "pinar",
                 "maliyet": 1
+              },
+              "s197": {
+                "patlama": {
+                  "sekil": "yayilim",
+                  "boyFt": 30,
+                  "save": {
+                    "yetenek": "con",
+                    "dc": [
+                      "cha"
+                    ],
+                    "yari": true
+                  },
+                  "hasarlar": [
+                    {
+                      "zar": "2d8+$cha",
+                      "hasarTuru": "radiant"
+                    }
+                  ],
+                  "durumlar": [
+                    {
+                      "durum": "Blinded",
+                      "sure": 2
+                    }
+                  ]
+                }
               }
             },
             {
@@ -944,8 +1026,8 @@
             "en": "Guise of Fear"
           },
           "description": {
-            "tr": "Bonus eylemle form değiştirir: Geçici Can kazanır, vurduğunu korkutur, Korku'ya bağışıklık alır. Bu kılıkta boyun üç katından fazla uzar.",
-            "en": "As a Bonus Action you change form: you gain Temporary Hit Points, frighten those you hit, and become immune to Frightened. In this guise you stand more than three times as tall."
+            "tr": "Bonus eylemle 1 dakikalığına form değiştirirsin (uzun dinlenmede yeterlilik bonusu kadar): Seviye + CHA Geçici Can kazanır, Korku'ya bağışıklık alırsın. Turda bir kez vurduğun hedef WIS kurtarması atamazsa kendi sonraki turunun sonuna dek Frightened olur. Bu kılıkta boyun üç katından fazla uzar.",
+            "en": "As a Bonus Action you change form for 1 minute (a number of times equal to your Proficiency Bonus per Long Rest): you gain Temporary Hit Points equal to your level + Cha and become immune to Frightened. Once per turn, a target you hit must succeed on a Wis save or be Frightened until the end of its next turn. In this guise you stand more than three times as tall."
           },
           "status": "calisir",
           "ilkeller": [
@@ -967,6 +1049,110 @@
                 "id": "dehset",
                 "maliyet": 1
               }
+            },
+            {
+              "tur": "koruma",
+              "durumBagisikligi": [
+                "Frightened"
+              ],
+              "kosul": [
+                "bicim:dehset"
+              ],
+              "surumMin": 197
+            },
+            {
+              "tur": "durumUygula",
+              "tetik": "isabet",
+              "hedef": "vurulan",
+              "durum": "Frightened",
+              "save": {
+                "yetenek": "wis",
+                "dc": [
+                  "cha"
+                ]
+              },
+              "sure": "hedefTurSonu",
+              "turdaBir": true,
+              "kosul": [
+                "bicim:dehset"
+              ],
+              "surumMin": 197
+            },
+            {
+              "tur": "durumUygula",
+              "tetik": "hasarVerince",
+              "olayBuyu": "Eldritch Blast",
+              "hedef": "olaydaki",
+              "durum": "Frightened",
+              "save": {
+                "yetenek": "wis",
+                "dc": [
+                  "cha"
+                ]
+              },
+              "sure": "hedefTurSonu",
+              "turdaBir": true,
+              "kosul": [
+                "bicim:dehset"
+              ],
+              "surumMin": 197
+            },
+            {
+              "tur": "durumUygula",
+              "tetik": "hasarVerince",
+              "olayBuyu": "Chill Touch",
+              "hedef": "olaydaki",
+              "durum": "Frightened",
+              "save": {
+                "yetenek": "wis",
+                "dc": [
+                  "cha"
+                ]
+              },
+              "sure": "hedefTurSonu",
+              "turdaBir": true,
+              "kosul": [
+                "bicim:dehset"
+              ],
+              "surumMin": 197
+            },
+            {
+              "tur": "durumUygula",
+              "tetik": "hasarVerince",
+              "olayBuyu": "Poison Spray",
+              "hedef": "olaydaki",
+              "durum": "Frightened",
+              "save": {
+                "yetenek": "wis",
+                "dc": [
+                  "cha"
+                ]
+              },
+              "sure": "hedefTurSonu",
+              "turdaBir": true,
+              "kosul": [
+                "bicim:dehset"
+              ],
+              "surumMin": 197
+            },
+            {
+              "tur": "durumUygula",
+              "tetik": "hasarVerince",
+              "olayBuyu": "Vampiric Touch",
+              "hedef": "olaydaki",
+              "durum": "Frightened",
+              "save": {
+                "yetenek": "wis",
+                "dc": [
+                  "cha"
+                ]
+              },
+              "sure": "hedefTurSonu",
+              "turdaBir": true,
+              "kosul": [
+                "bicim:dehset"
+              ],
+              "surumMin": 197
             }
           ]
         },
@@ -999,14 +1185,33 @@
             "en": "Necrotic Burst"
           },
           "description": {
-            "tr": "0 HP'ye düşünce patlayıp 1 HP'de kalır ve etrafa alan hasarı saçar.",
-            "en": "0 HP'ye düşünce patlayıp 1 HP'de kalır ve etrafa alan hasarı saçar."
+            "tr": "0 HP'ye düşünce 1 HP'de kalıp patlarsın (savaşta bir). 30 ft içindeki düşmanlar CON kurtarması atar: başaramayan 2d10 + CHA Necrotic hasar alır, başaran yarısını alır.",
+            "en": "When you drop to 0 HP you stay at 1 HP and explode (once per battle). Enemies within 30 ft make a Con save, taking 2d10 + Cha Necrotic damage on a failure or half as much on a success."
           },
           "status": "calisir",
           "ilkeller": [
             {
               "tur": "olumdenDon",
-              "hp": "1"
+              "hp": "1",
+              "s197": {
+                "patlama": {
+                  "sekil": "yayilim",
+                  "boyFt": 30,
+                  "save": {
+                    "yetenek": "con",
+                    "dc": [
+                      "cha"
+                    ],
+                    "yari": true
+                  },
+                  "hasarlar": [
+                    {
+                      "zar": "2d10+$cha",
+                      "hasarTuru": "necrotic"
+                    }
+                  ]
+                }
+              }
             }
           ]
         },
@@ -1019,7 +1224,7 @@
           },
           "description": {
             "tr": "Ruh bedenden ayrılır (uçar, duvardan geçer, vurduğu Nekrotik hasarın yarısı kadar iyileşir).",
-            "en": "Ruh bedenden ayrılır (uçar, duvardan geçer, vurduğu Nekrotik hasarın yarısı kadar iyileşir)."
+            "en": "Your soul leaves your body: you fly, pass through walls and regain Hit Points equal to half the Necrotic damage you deal with a hit."
           },
           "status": "calisir",
           "ilkeller": [
@@ -1038,6 +1243,23 @@
               "tur": "engeldenGec",
               "tetik": "bonus",
               "sure": 10
+            },
+            {
+              "tur": "bicim",
+              "id": "ruh",
+              "tetik": "bonus",
+              "sure": 10,
+              "surumMin": 197
+            },
+            {
+              "tur": "canCal",
+              "tetik": "isabet",
+              "hasarTuru": "necrotic",
+              "oran": 0.5,
+              "kosul": [
+                "bicim:ruh"
+              ],
+              "surumMin": 197
             }
           ]
         }
@@ -1083,8 +1305,8 @@
             "en": "Delayed Strike"
           },
           "description": {
-            "tr": "Vurduğun hedefe Gecikme Mührü koyarsın; hedef turunda +1d10 Güç hasarı patlar ve hızı yarıya iner.",
-            "en": "Vurduğun hedefe Gecikme Mührü koyarsın; hedef turunda +1d10 Güç hasarı patlar ve hızı yarıya iner."
+            "tr": "Silah ya da büyü saldırısıyla vurduğun hedefe Gecikme Mührü koyarsın: hedefin sonraki turunun başında 1d10 Güç (Force) hasarı patlar ve o turun sonuna dek hızı yarıya iner. Bir hedefte tek mühür olur; yeniden vurmak hasarı artırmaz.",
+            "en": "You place a Delay Seal on a target you hit with a weapon or spell attack: at the start of its next turn 1d10 Force damage erupts, and its speed is halved until the end of that turn. A target can bear only one seal; hitting it again doesn't increase the damage."
           },
           "status": "calisir",
           "ilkeller": [
@@ -1092,7 +1314,115 @@
               "tur": "ekHasar",
               "zar": "1d10",
               "hasarTuru": "force",
-              "saldiri": "silah"
+              "saldiri": "silah",
+              "s197": {
+                "kapali": true
+              }
+            },
+            {
+              "tur": "surekliHasar",
+              "tetik": "isabet",
+              "saldiriTuru": "silah",
+              "hedef": "vurulan",
+              "zar": "1d10",
+              "hasarTuru": "force",
+              "sure": "hedefTurSonu",
+              "surumMin": 197
+            },
+            {
+              "tur": "hasar",
+              "tetik": "isabet",
+              "saldiriTuru": "silah",
+              "hedef": "vurulan",
+              "zar": "0",
+              "hasarTuru": "force",
+              "basarisizHizCarpan": 0.5,
+              "basarisizSure": "hedefTurSonu",
+              "surumMin": 197
+            },
+            {
+              "tur": "surekliHasar",
+              "tetik": "hasarVerince",
+              "olayBuyu": "Eldritch Blast",
+              "hedef": "olaydaki",
+              "zar": "1d10",
+              "hasarTuru": "force",
+              "sure": "hedefTurSonu",
+              "surumMin": 197
+            },
+            {
+              "tur": "hasar",
+              "tetik": "hasarVerince",
+              "olayBuyu": "Eldritch Blast",
+              "hedef": "olaydaki",
+              "zar": "0",
+              "hasarTuru": "force",
+              "basarisizHizCarpan": 0.5,
+              "basarisizSure": "hedefTurSonu",
+              "surumMin": 197
+            },
+            {
+              "tur": "surekliHasar",
+              "tetik": "hasarVerince",
+              "olayBuyu": "Chill Touch",
+              "hedef": "olaydaki",
+              "zar": "1d10",
+              "hasarTuru": "force",
+              "sure": "hedefTurSonu",
+              "surumMin": 197
+            },
+            {
+              "tur": "hasar",
+              "tetik": "hasarVerince",
+              "olayBuyu": "Chill Touch",
+              "hedef": "olaydaki",
+              "zar": "0",
+              "hasarTuru": "force",
+              "basarisizHizCarpan": 0.5,
+              "basarisizSure": "hedefTurSonu",
+              "surumMin": 197
+            },
+            {
+              "tur": "surekliHasar",
+              "tetik": "hasarVerince",
+              "olayBuyu": "Poison Spray",
+              "hedef": "olaydaki",
+              "zar": "1d10",
+              "hasarTuru": "force",
+              "sure": "hedefTurSonu",
+              "surumMin": 197
+            },
+            {
+              "tur": "hasar",
+              "tetik": "hasarVerince",
+              "olayBuyu": "Poison Spray",
+              "hedef": "olaydaki",
+              "zar": "0",
+              "hasarTuru": "force",
+              "basarisizHizCarpan": 0.5,
+              "basarisizSure": "hedefTurSonu",
+              "surumMin": 197
+            },
+            {
+              "tur": "surekliHasar",
+              "tetik": "hasarVerince",
+              "olayBuyu": "Vampiric Touch",
+              "hedef": "olaydaki",
+              "zar": "1d10",
+              "hasarTuru": "force",
+              "sure": "hedefTurSonu",
+              "surumMin": 197
+            },
+            {
+              "tur": "hasar",
+              "tetik": "hasarVerince",
+              "olayBuyu": "Vampiric Touch",
+              "hedef": "olaydaki",
+              "zar": "0",
+              "hasarTuru": "force",
+              "basarisizHizCarpan": 0.5,
+              "basarisizSure": "hedefTurSonu",
+              "surumMin": 197
             }
           ]
         },
