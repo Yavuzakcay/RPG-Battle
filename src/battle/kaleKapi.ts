@@ -28,7 +28,7 @@ import { effectiveAc } from './divine';
 import { checkEffect, ruleHex, ruleOf, saveEffect } from './maprules';
 import { ruleEnabled } from './ruleControl';
 import { checkBase, ruleVersion } from './ruleVersion';
-import { finishCheck } from './effectDice';
+import { finishCheck, omuzTepkisi } from './effectDice';
 import { beceriSrdOn } from './beceriSrdSurum';
 import { helpBase, helpFor, helpUsed, proficientIn } from './helpCheck';
 import { applyEvents } from './reduce';
@@ -295,7 +295,7 @@ export function executeGatePick(state: BattleState, actor: Combatant, rng: Rng):
   const fails = success ? st.lockFails : st.lockFails + 1;
   const broken = !success && fails >= k.enCokBasarisiz;
   const out: BattleEvent[] = [{ type: 'gate_roll', kind: 'pick', actorId: actor.id, round: state.round, d20: d.rolls, natural, total, dc,
-    outcome: success ? 'basarili' : 'basarisiz', lockFails: fails, ...(broken ? { lockBroken: true } : {}) }, ...helpUsed(actor, help)];
+    outcome: success ? 'basarili' : 'basarisiz', lockFails: fails, ...(broken ? { lockBroken: true } : {}) }, ...helpUsed(actor, help), ...omuzTepkisi(fin?.extra)];
   if (success) out.push(...doorOpenEvents(applyEvents(state, out), 'kilit', actor.id));
   return finish(state, out);
 }

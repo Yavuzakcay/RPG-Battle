@@ -16,7 +16,8 @@
 import { GEM2, gemStormVeilOn } from './gemTam2Core';
 import { sizeRank } from './forced';
 import { adjacentFt, hexToFt, withinFt } from '../rules/hexScale';
-import { checkBase, ruleVersion } from './ruleVersion';
+import { checkBase, checkBasePasif, ruleVersion } from './ruleVersion';
+import { ilkKontrol } from './ilkZar';
 import { gemCheckAdv, soyCheckDis } from './soyEtki';
 import { searchZoneEvents } from './hiddenZones';
 import { extrasTotal, rollExtras } from '../rules/attack';
@@ -122,7 +123,7 @@ export function passivePerception(state: BattleState, watcher: Combatant, at: Of
   // GENEL96 F11 (sürüm 96+; SRD 5.2.1 s. 186 Passive Perception): Algı kontrolündeki avantaj +5, dezavantaj −5; kaynaklar tek
   // kipte birleşir (görmeye dayalı hafif örtü/loş, alt soy, Poisoned, Frightened; Enhance Ability, Rage gibi avantajlar).
   if (genel96On(state)) {
-    const mode = checkMode(watcher, 'perception', checkBase(state, watcher, light > 0 ? 'disadvantage' : 'normal', 'perception'));
+    const mode = checkMode(watcher, 'perception', checkBasePasif(state, watcher, light > 0 ? 'disadvantage' : 'normal', 'perception'));
     return stealthJson.passivePerceptionBase + skillBonus(watcher, 'perception') - dark - distracted + (mode === 'advantage' ? 5 : mode === 'disadvantage' ? -5 : 0);
   }
   return stealthJson.passivePerceptionBase + skillBonus(watcher, 'perception') - dark - distracted - light - soyDis;
@@ -260,7 +261,9 @@ export function executeHide(state: BattleState, actor: Combatant, rng: Rng): Com
     ...(te99On(state) && checkMode(actor, 'stealth') === 'disadvantage'
       ? [{ effect: 'disadvantage' as const, reason: (actor.effects ?? []).find((e) => e.checkDis?.includes('dex'))?.name ?? 'Dezavantaj' }] : []),
     // Kuyruk 16 K16E (kural sürümü 2): korkan yaratık (kaynak görüş hattında) yetenek kontrolünde dezavantajlı.
-    ...(checkBase(state, actor) === 'disadvantage' ? [{ effect: 'disadvantage' as const, reason: 'Frightened' }] : []),
+    ...(checkBasePasif(state, actor) === 'disadvantage' ? [{ effect: 'disadvantage' as const, reason: 'Frightened' }] : []),
+    // Görev METIN-DUZELT (198+): Yıldız Falı'nın ilk zarı Gizlen'de de.
+    ...ilkKontrol(actor),
     // Kuyruk AS1b (sürüm 71+ alt soy etkisi): Gizlen kontrolü dezavantajı (Blue, Storm; karanlıkta Parlayan Ruh).
     ...(soyCheckDis(state, actor, 'stealth') ? [{ effect: 'disadvantage' as const, reason: 'Alt soy' }] : []),
     // Görev GEM-TAM Faz 1 (132+): Alfa Sea Camouflage (suda Gizlen avantajı; süren etkinin `checkAdvSkill` kaydı).

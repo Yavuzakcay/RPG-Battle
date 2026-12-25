@@ -25,7 +25,7 @@
    "bukrek-blade": "A greatsword cut from a tooth of Gonca-i Bükrek. A +3 magic weapon; it deals an extra 2d10 Acid damage to Huge or larger targets, and on a Critical Hit the target's AC drops by 2 for a turn."
   },
   "altsinif": {
-   "bard/imza_sair:pens-power": "At level 3, you gain proficiency in two more skills.",
+   "bard/imza_sair:pens-power": "At level 3, choose two skills: you gain proficiency in them, or Expertise if you already have it.",
    "ranger/imza_ciftci:spore-hardened": "From level 7, you are immune to Poison damage and the Poisoned condition; the fungal web in your blood shrugs off poison."
   },
   "buyuSecenek": {

@@ -36,6 +36,8 @@ export interface ExtraDie {
   pool?: { id: string; remaining: number };
   /** Kuyruk 19 (Halfling Luck): yalnızca doğal 1'de. */
   onNatural1?: boolean;
+  /** Görev METIN-DUZELT (Omuz Ver, saldırıda): doğal 1'de seçilmez (doğal 1 sabit ekle de ıska kalır; tepki boşa gitmesin). */
+  dogal1Yok?: boolean;
   rerollBonus?: number;
   /** Görev B95-B (97+): `d20` yeniden atışı en iyi zarla (20) bile başarıya yetmiyorsa seçilmez (kaynak harcanmaz; Indomitable). */
   skipHopeless?: boolean;
@@ -100,7 +102,7 @@ export function secondChance(
     }
   }
   // Kuyruk 19 (`plus`, Burst of Ingenuity): sabit ek yalnızca başarıya çevirecekse seçilir.
-  const x = (extra ?? []).find((e) => e.reroll && !['floor', 'onSuccess', 'worse', 'set', 'natFloor', 'setSpoil', 'forceFail'].includes(e.reroll) && (!e.onNatural1 || fail.natural === 1) && (!e.against || e.against.some((c) => fail.against?.includes(c)))
+  const x = (extra ?? []).find((e) => e.reroll && !['floor', 'onSuccess', 'worse', 'set', 'natFloor', 'setSpoil', 'forceFail'].includes(e.reroll) && (!e.onNatural1 || fail.natural === 1) && !(e.dogal1Yok && fail.natural === 1) && (!e.against || e.against.some((c) => fail.against?.includes(c)))
     && (e.reroll !== 'plus' || fail.total + (e.rerollBonus ?? 0) >= fail.need)
     && !(e.skipHopeless && (e.reroll === 'onFail' ? fail.total + diceMax(e.die) : fail.total - fail.natural + 20 + (e.rerollBonus ?? 0)) < fail.need));
   if (!x) return null;

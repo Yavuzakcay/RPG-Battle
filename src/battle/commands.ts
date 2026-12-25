@@ -151,7 +151,7 @@ import { resourceLeft, type BattleEvent, type BattleState, type Combatant, type 
 import type { RolledExtra } from '../rules/attack';
 import { executeReady } from './ready';
 import { registerReadyCast, registerReadyChain } from './moduleHooks';
-import { finishCheck } from './effectDice';
+import { finishCheck, omuzTepkisi } from './effectDice';
 import { checkMode, skillBonus } from '../rules/skills';
 import { beceriSrdOn } from './beceriSrdSurum';
 import { helpBase, helpFor, helpUsed } from './helpCheck';
@@ -959,7 +959,7 @@ function executeCommand(state: BattleState, cmd: Command, ctx: CommandContext, r
       const mode = checkMode(actor, 'medicine', checkBase(state, actor, helpBase(help), 'medicine'));
       const r = rollD20(mode, rollTag(rng, { kind: 'check', by: actor.id, bonus: med }));
       const fin = finishCheck(actor, 'medicine', r.kept, med, 10, mode, rng);
-      events.push({ type: 'stabilized', actorId: actor.id, targetId: target.id, natural: r.kept, success: fin.total >= 10 }, ...helpUsed(actor, help));
+      events.push({ type: 'stabilized', actorId: actor.id, targetId: target.id, natural: r.kept, success: fin.total >= 10 }, ...helpUsed(actor, help), ...omuzTepkisi(fin.extra));
       return { ok: true, state: applyEvents(state, events), events };
     }
     const roll = rollD20('normal', rollTag(rng, { kind: 'check', by: actor.id, bonus: med }));

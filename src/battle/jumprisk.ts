@@ -14,6 +14,7 @@
 import { beceriSrdOn } from './beceriSrdSurum';
 import { skillCheckMode } from './helpCheck';
 import { finishCheck } from './effectDice';
+import type { RolledExtra } from '../rules/attack';
 import { rollD20, rollTag, type Rng } from '../rules/dice';
 import { hexKey, line, neighbors, type Offset } from '../rules/hex';
 import { skillBonus, type Skill } from '../rules/skills';
@@ -190,16 +191,17 @@ export function jumpRisk(state: BattleState, actor: Combatant, from: Offset, to:
 }
 
 /** Zar: doğal 20/1 ve toplam; sonuç güvenli, yanarak ya da düşerek. */
-export function rollJump(risk: JumpRisk, state: BattleState, rng: Rng, actor?: Combatant): { d20: number[]; natural: number; total: number; outcome: 'safe' | 'burned' | 'fell' } {
+export function rollJump(risk: JumpRisk, state: BattleState, rng: Rng, actor?: Combatant): { d20: number[]; natural: number; total: number; outcome: 'safe' | 'burned' | 'fell'; extra?: RolledExtra[] } {
   const rule = ruleOf(state, 'lavJump');
   // Görev BECERI-SRD (144+, D5): ortak kontrol yolu (Rage/Remarkable Athlete avantajı, Poisoned/Frightened, Exhaustion, Guidance,
   // ikinci şans, Reliable Talent); harita kuralının doğal 20/1 sonucu ham zarla. 143 ve altı ham d20 + bonus.
   const srd = !!actor && beceriSrdOn(state);
   const mode = srd ? skillCheckMode(state, actor as Combatant, risk.skill) : 'normal';
   const r = rollD20(mode, rollTag(rng, { kind: 'check', ...(srd ? { by: (actor as Combatant).id } : {}), bonus: risk.bonus }));
-  const total = srd ? finishCheck(actor as Combatant, risk.skill, r.kept, risk.bonus, risk.dc, mode, rng).total : r.kept + risk.bonus;
+  const fin = srd ? finishCheck(actor as Combatant, risk.skill, r.kept, risk.bonus, risk.dc, mode, rng) : null;
+  const total = fin ? fin.total : r.kept + risk.bonus;
   const outcome = r.kept === 20 && rule?.natural20 === 'safe' ? 'safe'
     : r.kept === 1 && rule?.natural1 === 'fall' ? 'fell'
       : total >= risk.dc ? 'safe' : 'burned';
-  return { d20: r.rolls, natural: r.kept, total, outcome };
+  return { d20: r.rolls, natural: r.kept, total, outcome, ...(fin?.extra.length ? { extra: fin.extra } : {}) };
 }
