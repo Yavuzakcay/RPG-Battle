@@ -13,12 +13,15 @@ import { creatureTypeAt, swimSpeedAt } from '../../battle/srdD1';
 import { fusionPurpose, isFusionForm } from '../../battle/fuzyonBicim';
 import { eligibleCantrips, invocationKit, invocationSlots, LESSON_FEATS, parseInvocation } from '../../rules/invocations';
 import { loadMonsters, monsters, monstersLoaded, spells, weapons } from '../../data';
-import { featureSummary } from '../../ui/descriptions';
+import { featureRest, featureSummary } from '../../ui/descriptions';
 import { describeTr } from '../../ui/trDesc';
 import { monsterAvatar } from '../../battle/avatar';
 import { AvatarBadge } from '../../ui/Avatar';
 import { classKit, gainedFeatures } from '../../rules/classFeatures';
 import { findSubclass } from '../../rules/subclasses';
+import { beceriSecimKey } from '../../rules/stats';
+import { SKILL_IDS, SKILLS, type Skill } from '../../rules/skills';
+import type { SubclassDef } from '../../data/types';
 import { wishPickKey } from '../../battle/paket/bag';
 import { getLang, t } from '../../i18n';
 import { Fold, InfoPop, InfoTip } from './shared';
@@ -164,6 +167,12 @@ export function wishCountOf(classId: string, subclassId: string | undefined, key
 }
 
 
+/** Görev METIN-DUZELT: bu özellik alt sınıfın beceri seçimi mi (Şair Kalemin Gücü; `SubclassDef.beceriSecimi`): alt sınıfı döner. */
+export function skillPickOf(classId: string, subclassId: string | undefined, key: string): SubclassDef | undefined {
+  const sub = findSubclass(classId, subclassId);
+  return sub?.beceriSecimi && `${classId}/${sub.id}:${sub.beceriSecimi.ozellik}` === key ? sub : undefined;
+}
+
 /** Ana listede en çok kaç güç görünür (kalanı "Diğer güçler" altında). */
 export const FEATURE_VISIBLE = 6;
 
@@ -171,7 +180,7 @@ type Gained = ReturnType<typeof gainedFeatures>[number];
 
 /** Karar isteyen güç mü (seçenek, rastgele liste, büyü seçimi): her zaman ana listede. */
 function needsChoice(f: Gained, classId: string, subclassId: string | undefined, level: number): boolean {
-  return !!f.mechanic?.options || wishCountOf(classId, subclassId, f.key) > 0
+  return !!f.mechanic?.options || wishCountOf(classId, subclassId, f.key) > 0 || !!skillPickOf(classId, subclassId, f.key)
     || !!f.mechanic?.spellPicks?.some((p) => level >= (p.minClassLevel ?? 1));
 }
 
@@ -194,6 +203,8 @@ export function FeaturesPanel(props: {
   weapons: string[]; pactWeapon?: string; onPact: (w: string) => void;
   /** Görev DRUID: bilinen Wild Shape biçimleri. */
   forms: string[]; onForms: (ids: string[]) => void;
+  /** Görev METIN-DUZELT: alt sınıf dışından gelen beceriler (beceri seçiminde "zaten ustasın" notu). */
+  skills?: readonly string[];
 }) {
   const T = t().builder;
   const W = T.wiz;
@@ -208,10 +219,13 @@ export function FeaturesPanel(props: {
     // Yalnız dış (içe aktarılan) paketin ilkelsiz özelliği: oyunun kendi verisinde kilit testi 0 tutar.
     const packOff = !f.mechanic || f.mechanic.status === 'missing';
     const n = wishCountOf(props.classId, props.subclassId, f.key);
+    const pickSub = skillPickOf(props.classId, props.subclassId, f.key);
+    // Görev METIN-DUZELT: kart tek cümleden uzunsa tamamı ⓘ'de.
+    const full = featureRest(f, props.classId, props.subclassId, lang);
     return (
       <li key={f.key} className={`feature${f.mechanic?.story ? ' story' : ''}${packOff ? ' pack-off' : ''}`}>
         <span className="feature-head">
-          <b>{f.name}<GlyphBadges list={[actionGlyph(f.mechanic?.type)]} /></b> <small className="feature-lv">{W.featureLevel(f.level)}</small>
+          <b>{f.name}<GlyphBadges list={[actionGlyph(f.mechanic?.type)]} /></b> <small className="feature-lv">{W.featureLevel(f.level)}</small>{full && <> <InfoPop text={full} label={W.featureFull(f.name)} /></>}
           {f.mechanic?.story && <span className="feature-tag">{T.storyTag}</span>}
           {packOff && <span className="feature-tag pack-off">{W.packOffTag}</span>}
         </span>
@@ -233,6 +247,16 @@ export function FeaturesPanel(props: {
                 {props.known.map((x) => <option key={x} value={x}>{x}</option>)}
               </select>;
             })}</div>;
+        })()}
+        {/* Görev METIN-DUZELT: alt sınıfın beceri seçimi (Kalemin Gücü): yuva başına bir beceri; zaten yetkinse uzmanlık. */}
+        {pickSub && (() => {
+          const cur = (pickSub.beceriSecimi?.varsayilan ?? []).map((v, i) => (props.choices[beceriSecimKey(pickSub, i + 1)] || v) as Skill);
+          return <div className="wish-pick"><small>{T.skillPick(cur.length)}</small>
+            {cur.map((v, i) => (
+              <select key={i} aria-label={`${f.name} ${T.skillPickSlot(i + 1)}`} value={v} onChange={(e: { target: { value: string } }) => props.onChoose(beceriSecimKey(pickSub, i + 1), e.target.value)}>
+                {SKILL_IDS.filter((k) => k === v || !cur.includes(k)).map((k) => <option key={k} value={k}>{t().skillNames[k] ?? SKILLS[k].name}{props.skills?.includes(k) ? ` (${T.skillPickExpert})` : ''}</option>)}
+              </select>
+            ))}</div>;
         })()}
         {/* Kuyruk 19: Spell Mastery / Signature Spells (bilinen Wizard büyüleri), Mystic Arcanum (bütün Warlock listesi, seviye eşiğiyle). */}
         {f.mechanic?.spellPicks?.filter((p) => props.level >= (p.minClassLevel ?? 1)).map((p) => {

@@ -6,6 +6,7 @@ import data from '../../data/katalog-gucler.json';
 import { katalog109On } from './katalog109Surum';
 import { katalog110On } from './katalog110Surum';
 import { gemTam1On } from './gemTamSurum';
+import { metinDuzelt2On } from './metinDuzelt2Surum';
 import type { K109Aura, K109Monster } from './katalog109Types';
 import type { AuraSpec } from './auraCore';
 import type { BattleState, Combatant } from './types';
@@ -30,7 +31,7 @@ function withOldNames(all: Record<string, K109Monster>): Record<string, K109Mons
   return Object.fromEntries(Object.entries(all).map(([id, g]) => {
     const map = g.eskiAdlar;
     if (!map) return [id, g];
-    return [id, { ...fix(g, map), ...(g.s110 ? { s110: fix(g.s110, map) } : {}) }];
+    return [id, { ...fix(g, map), ...(g.s110 ? { s110: fix(g.s110, map) } : {}), ...(g.s201 ? { s201: fix(g.s201, map) } : {}) }];
   }));
 }
 
@@ -38,10 +39,11 @@ function withOldNames(all: Record<string, K109Monster>): Record<string, K109Mons
 const MERGED110 = new Map<string, K109Monster>();
 const BASE109 = new Map<string, K109Monster>();
 const MERGED132 = new Map<string, K109Monster>();
+const MERGED201 = new Map<string, K109Monster>();
 function merged110(id: string, g: K109Monster): K109Monster {
-  if (!g.s110 && !g.s132) return g;
+  if (!g.s110 && !g.s132 && !g.s201) return g;
   let m = MERGED110.get(id);
-  if (!m) { const { s110, s132: _z, ...base } = g; m = { ...base, ...(s110 ?? {}) }; MERGED110.set(id, m); }
+  if (!m) { const { s110, s132: _z, s201: _y, ...base } = g; m = { ...base, ...(s110 ?? {}) }; MERGED110.set(id, m); }
   return m;
 }
 /** Canavar kimliğinin 109 kaydı (sürüm < 109 ya da kayıt yoksa undefined; 110+ `s110` katmanıyla). */
@@ -49,6 +51,12 @@ export function gucOf(s: Pick<BattleState, 'kuralSurumu'> | undefined, monsterId
   if (!monsterId || !katalog109On(s)) return undefined;
   const g = DATA[monsterId];
   if (!g) return undefined;
+  // Görev METIN-DUZELT PR B (201): `s201` bloğu 132 birleşik kaydın üst anahtarlarının yerine geçer (200 ve altı aynen).
+  if (g.s201 && metinDuzelt2On(s)) {
+    let m = MERGED201.get(monsterId);
+    if (!m) { m = { ...merged110(monsterId, g), ...(g.s132 ?? {}), ...g.s201 } as K109Monster; MERGED201.set(monsterId, m); }
+    return m;
+  }
   // Görev GEM-TAM Faz 1 (132): `s132` bloğu 110 birleşik kaydın üst anahtarlarının yerine geçer (taş ejderhalar; 131 ve altı aynen).
   if (g.s132 && gemTam1On(s)) {
     let m = MERGED132.get(monsterId);
@@ -56,9 +64,9 @@ export function gucOf(s: Pick<BattleState, 'kuralSurumu'> | undefined, monsterId
     return m;
   }
   if (katalog110On(s)) return merged110(monsterId, g);
-  if (!g.s110 && !g.s132) return g;
+  if (!g.s110 && !g.s132 && !g.s201) return g;
   let b = BASE109.get(monsterId);
-  if (!b) { const { s110: _x, s132: _y, ...base } = g; b = base; BASE109.set(monsterId, b); }
+  if (!b) { const { s110: _x, s132: _y, s201: _z, ...base } = g; b = base; BASE109.set(monsterId, b); }
   return b;
 }
 /**

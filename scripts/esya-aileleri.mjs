@@ -60,6 +60,9 @@ function silahYuvasiSatiri(kademe, tur) {
 // ——— Aile eşyaları ———
 const SILAHLAR = JSON.parse(oku('data/weapons.json'));
 const SILAH_ADI = Object.fromEntries((Array.isArray(SILAHLAR) ? SILAHLAR : SILAHLAR.weapons).map((w) => [w.id, w.name]));
+// METIN-DUZELT PR B: sınıfında Weapon Mastery olmayan ailede kart, yazan ustalığın ne zaman işlediğini söyler (SRD sınıf tablosundan).
+const USTALIKLI = new Set(JSON.parse(oku('data/srd/progression.json')).classes.filter((c) => JSON.stringify(c.rows).includes('weapon-mastery')).map((c) => c.id));
+const ustalikNotu = (f) => (USTALIKLI.has(f.sinif) ? '' : ` Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; ${f.sinifAd} sınıfında o özellik yoktur (çoklu sınıfla gelir).`);
 function aileEsyalari(f) {
   return A.evreler.map((e) => {
     const ad = f.evreler[e.evre - 1];
@@ -68,7 +71,7 @@ function aileEsyalari(f) {
     const taban = SILAH_ADI[f.taban] ?? f.taban;
     const ozellikler = [{
       ad: 'Silah',
-      metin: `Taban ${taban}: ${[f.hasar, f.silahOzellikleri.join(', '), f.menzil ? `menzil ${f.menzil}` : ''].filter(Boolean).join('; ')}; ustalığı ${f.ustalik}.${bonus ? ` Saldırı ve hasar zarlarına +${bonus} (yalnız bu silahla).` : ''}`,
+      metin: `Taban ${taban}: ${[f.hasar, f.silahOzellikleri.join(', '), f.menzil ? `menzil ${f.menzil}` : ''].filter(Boolean).join('; ')}; ustalığı ${f.ustalik}.${ustalikNotu(f)}${bonus ? ` Saldırı ve hasar zarlarına +${bonus} (yalnız bu silahla).` : ''}`,
       durum: 'calisir',
       not: `SILAH-AILELERI (kural sürümü ${SURUM}): taban silah \`${f.taban}\` (data/esya-silah-bagi.json)${bonus ? ', büyülü bonus `bonus.weapon`' : ''}.`,
     }];

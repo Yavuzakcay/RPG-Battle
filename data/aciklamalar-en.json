@@ -630,7 +630,7 @@
   "monk:heightened-focus": "Your Flurry of Blows, Patient Defense, and Step of the Wind gain the following benefits.\nFlurry of Blows. You can expend 1 Focus Point to use Flurry of Blows and make three Unarmed Strikes with it instead of two.\nPatient Defense. When you expend a Focus Point to use Patient Defense, you gain a number of Temporary Hit Points equal to two rolls of your Martial Arts die.\nStep of the Wind. When you expend a Focus Point to use Step of the Wind, you can choose a willing creature within 5 feet of yourself that is Large or smaller. You move the creature with you until the end of your turn. The creature’s movement doesn’t provoke Opportunity Attacks."
  },
  "altsinif": {
-  "bard/imza_sair:pens-power": "At level 3, you gain proficiency in two more skills.",
+  "bard/imza_sair:pens-power": "At level 3, choose two skills: you gain proficiency in them, or Expertise if you already have it.",
   "ranger/imza_ciftci:spore-hardened": "From level 7, you are immune to Poison damage and the Poisoned condition; the fungal web in your blood shrugs off poison."
  },
  "invocation": {

@@ -69,7 +69,7 @@
   "sigma": {
    "ad": "Rainbow Burst",
    "eski": "Radiant Breath",
-   "trEk": ", yeri açığa çıkar"
+   "acigaCikar": true, "trEk": ", yeri açığa çıkar"
   },
   "gamma": {
    "ad": "Violet Soundwave",

@@ -13,6 +13,7 @@
  * - Time Stop sürerken başkasının hazırlığı tetiklenmez ("no time passes for other creatures").
  * - Yapay zekâ Ready kullanmaz (bu sürümde).
  */
+import { konsantreEngeli } from './yaratik201';
 import { sinif97On } from './sinif97Surum';
 import { karar104On } from './karar104Surum';
 import { cunningProblem } from './classTraits';
@@ -118,6 +119,9 @@ export function readyProblem(state: BattleState, actor: Combatant, cmd: Extract<
     if (sp.castingTime !== 'action') return `${sp.name} hazırlanamaz: döküm süresi eylem olmalı.`;
     if (actor.shape && !actor.traits?.includes('beast-spells')) return 'Wild Shape biçiminde büyü hazırlanamaz.';
     if (actor.rage) return 'Rage sürerken büyü hazırlanamaz (konsantrasyon sürdürülemez).';
+    // Görev METIN-DUZELT PR B (201+): hazırlanan büyüyü tutmak da konsantrasyon ister.
+    const kesik = konsantreEngeli(state, actor);
+    if (kesik) return `${kesik.name}: konsantrasyon isteyen büyü yapılamaz.`;
   }
   return null;
 }

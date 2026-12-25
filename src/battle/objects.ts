@@ -22,6 +22,7 @@ import { tekParca } from './elmasKabuk';
 import { canavarKimligi } from './shapeMonsterCore';
 import { beceriSrdOn } from './beceriSrdSurum';
 import { helpBase, helpFor, helpUsed, proficientIn } from './helpCheck';
+import { ilkKontrolBitti } from './ilkZar';
 import { carriersOf, liftPlan, nesneOn, putEvents } from './nesneAgirlik';
 import { adjacentFt, hexToFt } from '../rules/hexScale';
 import { bodyOf } from './body';
@@ -36,7 +37,7 @@ import { damageProfile, fail, finish, isTargetable, type CommandResult } from '.
 import { damageEffects } from './damage-effects';
 import { sightBlockedBetween } from './cover';
 import { saveMode } from './durations';
-import { finishCheck, saveDice } from './effectDice';
+import { finishCheck, omuzTepkisi, saveDice } from './effectDice';
 import { checkBase } from './ruleVersion';
 import { saveDamage } from './classTraits';
 import { applyEvents } from './reduce';
@@ -270,7 +271,7 @@ export function executeObjectUse(state: BattleState, actor: Combatant, objectId:
         const r = finishCheck(actor, 'thieves-tools', d.kept, bonus, dc, mode, rng);
         const success = r.total >= dc;
         return finish(state, [{ type: 'object_changed', objectId: obj.id, ...(success ? { state: 'closed' as const } : {}), label: success ? `${name} kilidi açıldı` : `${name} kilidi açılamadı`,
-          check: { d20: r.natural, total: r.total, dc, success } }, ...helpUsed(actor, help)]);
+          check: { d20: r.natural, total: r.total, dc, success } }, ...helpUsed(actor, help), ...ilkKontrolBitti(actor), ...omuzTepkisi(r.extra)]);
       }
       const d = rollD20(t99 && actor.skills.sleightOfHand !== undefined ? 'advantage' : 'normal', rollTag(rng, { by: actor.id, kind: 'check' }));
       // KAPSAM103 (103+; SRD 5.2.1 s. 63 Reliable Talent "ability check that uses one of your skill or tool proficiencies … treat a

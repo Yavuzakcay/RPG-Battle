@@ -30,6 +30,7 @@ import { ftToHex, hexToFt } from '../rules/hexScale';
 import { gap165 } from './mesafe165';
 import { isIncapacitated } from '../rules/conditions';
 import { registerKnowsWhere } from './moduleHooks';
+import { titresimBilir } from './titresim';
 import { temizlikOn } from './temizlikSurum';
 import { cmpCode } from '../rules/order';
 
@@ -226,10 +227,6 @@ export const darkvisionPlusFt = (c: Combatant, p: { yoksa: number; varsa: number
  */
 export function webSenseKnows(state: Pick<BattleState, 'map' | 'kuralSurumu'> & Partial<Pick<BattleState, 'houseRules' | 'hexFeet'>>, observer: Combatant, target: Combatant): boolean {
   if (!temizlikOn(state) || !hasImza(observer, 'imza_ciftci') || !imzaOn(state as BattleState, 'imza_ciftci')) return false;
-  if (!imzaPasifler(observer).some((p) => p.ozellik === 'web-sense') || isIncapacitated(observer.conditions)) return false;
-  if (!observer.pos || !target.pos) return false;
-  const yerde = (c: Combatant) => (c.altitudeFt ?? 0) <= 0 && !c.effects?.some((e) => e.airborne || e.hover);
-  if (!yerde(observer) || !yerde(target)) return false;
-  return hexToFt(gap165(state, observer, target), state as BattleState) <= (observer.senses?.tremorsense ?? 0);
+  return imzaPasifler(observer).some((p) => p.ozellik === 'web-sense') && titresimBilir(state, observer, target);
 }
 registerKnowsWhere(webSenseKnows);

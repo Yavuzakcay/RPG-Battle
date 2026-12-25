@@ -46,7 +46,7 @@
    "salamander-spear": "A salamander's spear whose tip never stops burning. A +1 magic weapon; a hit deals an extra 1d6 Fire damage, and it sheds Bright Light in a 10 ft radius and Dim Light for an additional 10 ft."
   },
   "altsinif": {
-   "bard/imza_sair:pens-power": "At level 3, you gain proficiency in two more skills.",
+   "bard/imza_sair:pens-power": "At level 3, choose two skills: you gain proficiency in them, or Expertise if you already have it.",
    "ranger/imza_ciftci:spore-hardened": "From level 7, you are immune to Poison damage and the Poisoned condition; the fungal web in your blood shrugs off poison."
   },
   "buyuSecenek": {
