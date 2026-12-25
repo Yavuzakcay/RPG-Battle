@@ -2319,6 +2319,9 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
       ];
     })() : []),
     // Sınıf özellikleri (veriden; Paladin: Lay On Hands hedef seçer, Sacred Weapon hemen).
+    // Görev BOYUT-ALT-SINIF (192+): Elemental Kılık (element başına satır; hak ya da yer yoksa soluk, nedeniyle).
+    ...(actor.shape ? [] : ekBicimler(monsters, actor).map((m) => ({ key: `shape-${m.id}`, label: N.shapeElemental[m.id] ?? N.shapeOn(m.name, m.cr),
+      reason: why({ type: 'wild_shape', actorId, form: m.id }) ?? undefined, ...(actor.economy.bonus ? {} : { goster: true }), act: () => run({ type: 'wild_shape', actorId, form: m.id }) }))),
     // Görev DRUID: Wild Shape (biçim başına bir düğme; biçimdeyken bırak) ve Wild Resurgence.
     ...(wildShapeFeature(actor) ? (actor.shape
       ? [{ key: 'shape-off', label: N.shapeOff(actor.shape.name), reason: why({ type: 'wild_shape', actorId }) ?? undefined, act: () => run({ type: 'wild_shape', actorId }) }]
@@ -2326,9 +2329,6 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
         reason: why({ type: 'wild_shape', actorId, form: m.id }) ?? undefined,
         // Görev BOYUT-ALT-SINIF (192+): gövdesi buraya sığmayan biçim gizlenmez, nedeni yazar.
         ...(!actor.economy.bonus && bicimSigmaz(state, actor, m) ? { goster: true } : {}), act: () => run({ type: 'wild_shape', actorId, form: m.id }) }))) : []),
-    // Görev BOYUT-ALT-SINIF (192+): Elemental Kılık (element başına satır; hak ya da yer yoksa soluk, nedeniyle).
-    ...(actor.shape ? [] : ekBicimler(monsters, actor).map((m) => ({ key: `shape-${m.id}`, label: N.shapeElemental[m.id] ?? N.shapeOn(m.name, m.cr),
-      reason: why({ type: 'wild_shape', actorId, form: m.id }) ?? undefined, ...(actor.economy.bonus ? {} : { goster: true }), act: () => run({ type: 'wild_shape', actorId, form: m.id }) }))),
     // Biçimdeyken yuva harcayan güç (Yırtıcı Biçim): dolu yuva seviyesi başına satır.
     ...(actor.features ?? []).flatMap((f) => { const zar = yuvaZari(actor, f.key); return !zar || !actor.shape ? [] : actor.spellSlots.flatMap((n, i) => (n <= 0 ? [] : [{ key: `${f.key}-${i + 1}`, label: N.slotHeal(i + 1, yuvaKat(zar, i + 1)),
       reason: why({ type: 'use_feature', actorId, feature: f.key, amount: i + 1 }) ?? undefined, act: () => run({ type: 'use_feature', actorId, feature: f.key, amount: i + 1 }) }])); }),
