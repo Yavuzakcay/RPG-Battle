@@ -567,8 +567,12 @@ export interface ActiveEffect {
   /** Görev B1: ölüm kurtarma zarında avantaj ve iyileştirmede en yüksek değer (Beacon of Hope). */
   deathSaveAdv?: boolean;
   maxHeal?: boolean;
-  /** Görev B1: boyut değişimi (+1 büyür, −1 küçülür). 189+ yalnız `data/boyut.json` listesindeki etkiler gerçek boyutu değiştirir (kademe `k109.sizeStep`); ötekiler etiket. */
-  size?: 1 | -1;
+  /** Görev B1: boyut değişimi (+1 büyür, −1 küçülür). 189+ yalnız `data/boyut.json` listesindeki etkiler gerçek boyutu değiştirir (kademe `k109.sizeStep`); 190+ iksirler ve paketin `boyut` ilkeli de (+2: Huge gücü); ötekiler etiket. */
+  size?: 2 | 1 | -1;
+  /** Görev BOYUT-GERCEK-2 (190+): aynı etki sayılan yenisi sürerken bekleyen yararlar (iksir ↔ Enlarge/Reduce; `boyutSurum.ts` `golgele`). */
+  golge?: Partial<Pick<ActiveEffect, 'size' | 'hitDie' | 'saveAdv' | 'saveDis' | 'checkAdv' | 'checkDis' | 'damagePenalty' | 'k109'>>;
+  /** Görev BOYUT-GERCEK-2 (190+): uzayan kılık (Korku Kılığı): dikey boy (ft) ve jetonun en/boy çarpanı; boyut sınıfı değişmez. */
+  uzun?: { boyFt: number; en: number; boy: number };
   /** Görev B1: bitince uyuşukluk (Haste): bir tur Incapacitated ve hız 0. */
   lethargy?: boolean;
   /** Görev B1: süreli tekrar (Heat Metal, Call Lightning, Vampiric Touch, Gust of Wind): büyücü konsantrasyon sürerken
@@ -1417,6 +1421,8 @@ export interface Combatant {
   size: CreatureSize;
   /** Görev BOYUT-GERCEK (189+): asıl boyut, yalnız Large Form ya da Enlarge/Reduce sürerken (`boyutSurum.ts`). */
   boyutAsil?: CreatureSize;
+  /** Görev BOYUT-GERCEK-2 (190+): uzayan kılığın şu anki dikey boyu (ft; tavan ve kat döşemesi alçaksa ona dek), yalnız o etki sürerken (`boyut.ts` `boyutEsitle`). */
+  boyFt?: number;
   /** Yetkinlik bonusu (Shove DC'si: 8 + STR + yetkinlik). */
   proficiency: number;
   /**

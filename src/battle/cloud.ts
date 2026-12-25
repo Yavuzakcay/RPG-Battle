@@ -20,7 +20,7 @@
  */
 import { distance, type Offset } from '../rules/hex';
 import type { Spell, SpellMechanics } from '../data/types';
-import { altitudeOf, bodyHeightFt, ceilingFt, flyCapFt } from './altitude';
+import { altitudeOf, govdeBoyFt, ceilingFt, flyCapFt } from './altitude';
 import { newZoneId, zoneHexes } from './zones';
 import { ruleOf } from './maprules';
 import { k73cOn } from './k73cSurum';
@@ -39,7 +39,7 @@ export function cloudBaseFt(state: BattleState, spec: CloudSpec, at?: Offset | n
 /** Dökümün tavan sorunu (yoksa null): tavan − büyücü boyu `minRoomFt`'ten az. */
 export function cloudCastProblem(state: BattleState, actor: Combatant, spell: Spell, spec: CloudSpec): string | null {
   const ceil = ceilingFt(state, actor.pos);
-  if (ceil !== null && ceil - bodyHeightFt(actor) < spec.minRoomFt) return `${spell.name}: bulut için tavan alçak (${ceil} ft).`;
+  if (ceil !== null && ceil - govdeBoyFt(actor) < spec.minRoomFt) return `${spell.name}: bulut için tavan alçak (${ceil} ft).`;
   return null;
 }
 

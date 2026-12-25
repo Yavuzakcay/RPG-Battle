@@ -2,6 +2,20 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## BOYUT-GERCEK-2: büyüme kademe kademe, Gulyabani'nin boyu gerçek (2026-12-25; kural sürümü 190, kayıt sürümü aynı)
+
+- **Kademe (kullanıcı):** büyüme hedef boyut değil, yaratığın asıl boyundan kademe. +1: Potion of Growth, Dev Duruşu, Ulu'sal Paranoya, Titan Hâli, Monolit Sureti. +2: Ulu'sal Kudret, Başpehlivan. −1: Potion of Diminution.
+- **Sınır:** toplam büyüme en çok +2. İksirler Enlarge/Reduce ile aynı etki, üst üste binmez: son gelen geçerli, o bitince öncekinin süresi varsa yararı döner. Aynı alt sınıfın +1 ve +2 hâlinin büyüğü geçerli.
+- **Yer yoksa:** başka yararı olan güç sığabildiği en büyük boyla çalışır, günlük nedenini yazar. Tek yararı büyümek olan güç soluk durur, nedenini yazar, hak harcanmaz.
+- **Large Form:** sürerken eylemsiz "Large Form'u bitir" düğmesi.
+- **Titan Süvarisi:** yoldaş ejderha büyür (Medium'dan Large'a), karakter değil. Ejderha 7. seviyede Medium çağrılır. Ejderha savaşta değilse düğme bunu yazar.
+- **Jeton (yalnız görünüm, kullanıcı):** Halfling ve Gnome 0,5 / 0,75 / 1, Dwarf 0,75 / 1 / 1,5; öteki ırklar boyut sınıflarının oranıyla.
+- **Korku Kılığı:** jeton ırk ölçeğinin 3,2 katı boyda, 2,3 katı ende; ayak çizgisi yerinde. Dikey boyu 5 ft × ırk ölçeği × 3,2 (en yakın 5 ft): göz yüksekliği, siper, görüş ve üstünden uçma bunu okur, o herkesi, herkes onu görür. Boyut sınıfı, altıgen, erişim ve hasar aynı.
+- **Alçak tavan:** kılık tavana kadar uzar; daha alçağa girince eğilir, sıkışmaz, yolu kapanmaz. Üstünde uçan yaratık varken de eğilir (yorum). Jeton da o kadar kısalır.
+- **⚠ Yorum:** kılık sürerken Enlarge'ın boyu jetonu ayrıca büyütmez ("kademelerden bağımsız"); boyut sınıfı ve altıgenler yine büyür.
+- **Dokunulmadı:** Heybet Yolu 14. seviyede iki büyüme gücü birlikte açılırsa ek hasar (1d6 + 2d6) ve erişim (+5 + 10 ft) toplanıyor. "Hasar, erişim ve süreler değişmez" dendiği için öyle kaldı.
+- **Regresyon:** kimsenin boyutu değişmeyen savaşta 190 = 189 (4 senaryo, 5 ft; bir harita 3 ft).
+
 ## SUZULME-GORUNUM: alçakta süzülen jeton gerçekten havada (2026-12-25; yalnız görünüm, kural ve kayıt sürümü aynı)
 
 - **Kapsam:** irtifası 10 ft ve altı olan uçan, `hovers()` olan ve süzülen boss (Malek). Daha yüksekte uçanın çizimi (kendi resmi gölge, ip, sağa kayma) aynen durur.

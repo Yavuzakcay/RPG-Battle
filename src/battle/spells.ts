@@ -77,7 +77,7 @@ import { askChoice, askPicks } from '../rules/choice';
 import { karar104On } from './karar104Surum';
 import { crossOk, needsWilling } from './crossSide';
 import { gap } from './body';
-import { boyutluEtki } from './boyut';
+import { boyutluEtki, darNotu } from './boyut';
 import { altitudeOf, areaOriginFt, areaReachesAltitude, levitateRiseEvents } from './altitude';
 import { katmanOn } from './heights';
 import { quakeCastEvents } from './quake';
@@ -2282,7 +2282,7 @@ function executeEffect(state: BattleState, actor: Combatant, cmd: CastCommand, s
       // Mage Armor: AC tabanı 13 + hedefin DEX değiştiricisi.
       // Görev TE99 (99+, SRD 5.2.1 s. 145 "base AC becomes 13 + its Dexterity modifier"): taban (`acBase`); kalkan/eşya üstüne eklenir.
       ...(spec.acMin === 'mageArmor' ? { acMin: 13 + t.modifiers.dex, acBase: 13 + t.modifiers.dex } : {}) });
-      if (boylu.yersiz) added.push({ type: 'map_note', text: `${spell.name}: ${t.name} için büyüyecek yer yok, boyutu değişmedi.` });
+      added.push(...darNotu(spell.name, t.name, boylu));
       added.push({ type: 'effect_added', targetId: t.id, effect: boylu.effect });
     }
     // Kuyruk 18 H2: Polymorph: biçim ve geçici HP (seçim `choice` = Beast kimliği).

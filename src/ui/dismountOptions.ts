@@ -4,7 +4,7 @@
  * 5 ft adımlarla, tavan/uçuş üst sınırının altında ve yerin altına inmeden irtifa seçebilir. Uçamayan binici için seçici
  * yoktur: havadaki binekten iner ve düşer. Saf.
  */
-import { altitudeCapFt, bodyHeightFt } from '../battle/altitude';
+import { altitudeCapFt, govdeBoyFt } from '../battle/altitude';
 import { binekMb3On } from '../battle/binekSurum';
 import { flySpeed } from '../battle/flight';
 import type { BattleState, Combatant } from '../battle/types';
@@ -29,7 +29,7 @@ export function dismountOptions(state: BattleState, rider: Combatant): DismountO
   // Uçamayan binici: seçici yok, havadaki binekten iner ve düşer.
   if (flySpeed(rider) <= 0) return { ...none, fallWarning: alt > 0 };
   const lo = Math.max(Math.min(0, alt), alt - 5);
-  const hi = alt + bodyHeightFt(mount);
+  const hi = alt + govdeBoyFt(mount);
   const cap = rider.pos ? altitudeCapFt(state, rider) : Infinity;
   const levels: number[] = [];
   for (let ft = hi - (hi % 5); ft >= lo; ft -= 5) if (ft <= 0 || ft <= cap) levels.push(ft);

@@ -186,19 +186,23 @@ describe('likantrop', () => {
 
 describe('ek paketin biçim güçleri', () => {
   afterEach(() => applyPackSubclasses([]));
-  const bicimle = (): Adim => {
+  const bicimle = (kuralSurumu?: number): Adim => {
     const r = validatePack(pilot, { taken: classData.subclasses.map((s) => s.id), packs: [] });
     if (!r.ok) throw new Error(JSON.stringify(r.errors));
     applyPackSubclasses(r.pack.subclasses);
-    const k = kitArena({ cls: 'cleric', sub: 'safak-bekcisi', level: 10 });
+    const k = kitArena({ cls: 'cleric', sub: 'safak-bekcisi', level: 10, ...(kuralSurumu ? { kuralSurumu } : {}) });
     return yap(k.state, { type: 'use_feature', actorId: 'A', feature: 'pk:safak-bekcisi/safak-bicimi:bonus' } as Command, P1, () => 0.5);
   };
   it('güç açılınca dönüşüm, bitince kısa dönüş (figür aynı kalsa da)', () => {
-    const x = bicimle();
+    const x = bicimle(189);
     expect(turler(x)).toEqual([['A', 'donusum']]);
     expect(adim(x).yaz).toHaveLength(1);
     const biter = uygula(x.sonra, [{ type: 'effect_ended', targetId: 'A', effectId: formId('A', 'safak'), name: 'x', reason: 'expired' } as unknown as BattleEvent]);
     expect(turler(biter)).toEqual([['A', 'donus']]);
+  });
+  it('BOYUT-GERCEK-2 (190+): güç yaratığı büyütüyorsa silüetsiz boy geçişi', () => {
+    const x = bicimle();
+    expect([x.sonra.combatants.A!.size, turler(x)]).toEqual(['L', [['A', 'boy']]]);
   });
   it('eşyanın biçim ilkeli ve beden değiştirmeyen güçler (paketHaric) dönüşüm değildir', () => {
     const x = bicimle(), a = x.once.combatants.A!, P = a.paket!;

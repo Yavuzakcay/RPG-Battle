@@ -18,7 +18,7 @@ import nesneAgirlik from '../../data/nesne-agirlik.json';
 import { BOON_TURN_REFILL } from './boons';
 import { syncRiders } from './mounted';
 import { boyutEsitle } from './boyut';
-import { asilBoyut } from './boyutSurum';
+import { asilBoyut, golgele } from './boyutSurum';
 import { syncSwallowed } from './swallow92';
 import { binekOn } from './binekSurum';
 import { binekMb2On } from './binekMb2Surum';
@@ -1002,7 +1002,7 @@ function applyRaw(state: BattleState, event: BattleEvent): BattleState {
         if (!kept) return state;
         if (kept !== effect.grants) effect = { ...effect, grants: kept };
       }
-      const effects = [...(c.effects ?? []).filter((e) => e.id !== effect.id), effect];
+      const effects = golgele([...(c.effects ?? []).filter((e) => e.id !== effect.id), effect], effect);
       // Görev S1: etkinin verdiği durumlar (Invisibility → Invisible) etki sürdükçe.
       const grants = (effect.grants ?? []).filter((g) => !c.conditions.includes(g));
       // Görev KATALOG-GUC-TAM (109; Size Shift): boyut değişimi (alan yalnız 109 savaşında oluşur; hasar/saldırı değişmez).
@@ -1012,6 +1012,8 @@ function applyRaw(state: BattleState, event: BattleEvent): BattleState {
       const resized = k?.sizeStep !== undefined ? { boyutAsil: c.boyutAsil ?? c.size, ...(k.sizeTo ? { size: k.sizeTo } : {}), ...(k.sizeAt ? { pos: k.sizeAt } : {}) }
         : k?.sizeTo ? { size: k.sizeTo, ...(c.boyutAsil !== undefined ? { boyutAsil: k.sizeTo } : {}) } : {};
       if (k?.sizeAt) return syncWater(withCombatant(state, c.id, { effects, ...resized }), c.id);
+      // Görev BOYUT-GERCEK-2 (190+): uzayan kılık: dikey boy `syncBoyut`te tavana göre.
+      if (effect.uzun) return withCombatant(state, c.id, { effects, boyFt: effect.uzun.boyFt });
       return withCombatant(state, c.id, { effects, ...resized, ...(grants.length ? { conditions: [...c.conditions, ...grants] } : {}) });
     }
     case 'effect_ended': {

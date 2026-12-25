@@ -9,23 +9,30 @@
  * - Küçülme: çapa yerinde kalır (küçük gövde aynı çapada hep büyüğün içinde).
  * - Bitiş (`boyutEsitle`, reducer): etki nasıl biterse bitsin (süre, konsantrasyon, dispel, ölüm) boyut asıldan yeniden hesaplanır. Büyüyen
  *   gövde yerine sığmıyorsa en yakın sığan yere geçer; haritada hiç yer yoksa yer açılana dek küçük kalır (sıkışan yaratık olmaz).
+ * - 190+ (BOYUT-GERCEK-2): iksirler ve paketin `boyut` ilkeli de bu yoldan; +2 kademe isteyen güç yer darsa +1'le yetinir. Uzayan kılığın
+ *   (`ActiveEffect.uzun`) dikey boyu `Combatant.boyFt`: tavan ya da üstteki döşeme alçaksa ona dek; kendi yolunu, uçuşunu ve sığmasını
+ *   etkilemez (`altitude.ts` `govdeBoyFt`).
  * - Binek: binici ile bineğin boyları artık uymuyorsa binici save'siz, bineğin yanına iner (`mounted.ts` `riderCleanup`, yer `inisYeri`).
  */
+import jeton from '../../data/token-sizes.json';
 import { distance, hexKey, neighbors, sameHex, withinRange, type Offset } from '../rules/hex';
 import { footprintDistance } from '../rules/footprint';
 import { adjacentHexes } from '../rules/hexScale';
 import { enterCost } from '../map/terrain';
-import { bodyHeightFt, ceilingFt } from './altitude';
-import { bodyAt } from './body';
-import { adimliBoyut, asilBoyut, boyRank, boyutOn, gercekBoyut } from './boyutSurum';
+import { ceilingFt, ceilingOver, govdeBoyFt } from './altitude';
+import { bodyAt, covers } from './body';
+import { adimliBoyut, asilBoyut, boyRank, boyut2On, boyutGrubu, boyutOn, gercekBoyut, golgeKaldir } from './boyutSurum';
 import { diggable } from './burrow';
 import { moverBand } from './cells';
+import { isTargetable } from './common';
 import { hovers, isAirborne } from './flight';
 import { heightMoveRule, isCliff } from './heights';
 import { blockingOccupant, cageCrossed, placeProblem, stackFitProblem, terrainAt } from './movement';
 import { riderOnMount, riderStackFt } from './riderCore';
-import { slabsAt, standHeights, standingOn } from './stand';
+import { slabAbove, slabsAt, standHeights, standingOn } from './stand';
 import type { ActiveEffect, BattleState, Combatant } from './types';
+
+const IRK = jeton.race as Record<string, number>;
 
 type Boy = Combatant['size'];
 const izgara = (s: BattleState) => ({ cols: s.map?.tiles[0]?.length ?? 0, rows: s.map?.tiles.length ?? 0 });
@@ -48,7 +55,7 @@ function zeminUygun(state: BattleState, c: Combatant, h: Offset): boolean {
 /** `c`nin gövdesi (boyutu `c.size`) `at` çapasına sığıyor mu. `eski`: şu an kapladığı altıgenler (zemini zaten altında). `tavan`: boyu da sığmalı. */
 function sigar(state: BattleState, c: Combatant, at: Offset, eski: ReadonlySet<string>, tavan: boolean): boolean {
   const { cols, rows } = izgara(state);
-  const alt = c.altitudeFt ?? 0, boy = bodyHeightFt(c), bant = moverBand(state, c);
+  const alt = c.altitudeFt ?? 0, boy = govdeBoyFt(c), bant = moverBand(state, c);
   const yigin = tavan ? boy + riderStackFt(state, c) : boy;
   const yerde = !isAirborne(c) && !c.burrowed && !!heightMoveRule(state);
   return bodyAt(state, c, at).every((h) => {
@@ -134,38 +141,73 @@ function yerBul(state: BattleState, c: Combatant, size: Boy): { at?: Offset } | 
 }
 
 /**
- * Süren etkiye boyut kademesini yazar (189+, yalnız `data/boyut.json` kaynakları). `yersiz`: büyüyecek yer yok; etki kademe 0 ile döner
- * (öteki yararları işler). 188 ve altında ve öteki etkilerde etki aynen.
+ * Süren etkiye boyut kademesini yazar (189+, yalnız gerçek boyut kaynakları: `boyutSurum.ts` `gercekBoyut`). `dar`: istenen kademe
+ * sığmadı (190+ +2 isteyen +1'le yetinir); `yersiz`: hiç büyüyecek yer yok, etki kademe 0 ile döner (öteki yararları işler). 188 ve
+ * altında ve öteki etkilerde etki aynen.
  */
-export function boyutluEtki(state: BattleState, target: Combatant, effect: ActiveEffect): { effect: ActiveEffect; yersiz: boolean } {
-  if (!boyutOn(state) || !gercekBoyut(effect)) return { effect, yersiz: false };
-  const adim = effect.size as 1 | -1;
-  const kalan = (target.effects ?? []).filter((e) => e.id !== effect.id);
-  const kademe = (step: 1 | 0 | -1): ActiveEffect => ({ ...effect, k109: { ...effect.k109, sizeStep: step } });
-  const to = adimliBoyut(asilBoyut(target), [...kalan, kademe(adim)]);
-  const yer = yerBul(state, target, to);
-  if (!yer) return { effect: kademe(0), yersiz: true };
-  const e = kademe(adim);
-  return { effect: { ...e, k109: { ...e.k109, sizeTo: to, ...(yer.at ? { sizeAt: yer.at } : {}) } }, yersiz: false };
+export function boyutluEtki(state: BattleState, target: Combatant, effect: ActiveEffect): { effect: ActiveEffect; yersiz: boolean; dar: boolean } {
+  if (!boyutOn(state) || !gercekBoyut(state, effect)) return { effect, yersiz: false, dar: false };
+  const adim = effect.size as 2 | 1 | -1, grup = boyutGrubu(effect);
+  // Aynı etki sayılan (iksir, Enlarge/Reduce) önceki etki yerini bırakır; aynı alt sınıfın öteki kademesi kalır (büyüğü geçerli).
+  const kalan = (target.effects ?? []).filter((e) => e.id !== effect.id && !(boyut2On(state) && !effect.k109?.sizeGrup && boyutGrubu(e) === grup));
+  const kademe = (step: 2 | 1 | 0 | -1): ActiveEffect => ({ ...effect, k109: { ...effect.k109, sizeStep: step, ...(boyut2On(state) ? { sizeGrup: grup } : {}) } });
+  for (let n: number = adim; n !== 0; n -= Math.sign(adim)) {
+    const e = kademe(n as 2 | 1 | -1);
+    const to = adimliBoyut(asilBoyut(target), [...kalan, e]);
+    const yer = yerBul(state, target, to);
+    if (yer) return { effect: { ...e, k109: { ...e.k109, sizeTo: to, ...(yer.at ? { sizeAt: yer.at } : {}) } }, yersiz: false, dar: n !== adim };
+  }
+  return { effect: kademe(0), yersiz: true, dar: true };
+}
+/** Yer darlığının günlük notu (yoksa boş). */
+export const darNotu = (ad: string, hedef: string, r: { yersiz: boolean; dar: boolean }): Array<{ type: 'map_note'; text: string }> => (!r.dar ? []
+  : [{ type: 'map_note', text: r.yersiz ? `${ad}: ${hedef} için büyüyecek yer yok, boyutu değişmedi.` : `${ad}: ${hedef} için yer dar, bir kademe büyüdü.` }]);
+
+/**
+ * Uzayan kılığın (190+) şu anki dikey boyu: tavan, üstteki döşeme ya da tam üstünde uçan yaratık alçaksa ona dek (eğilir), kendi
+ * boyundan kısa değil; başka biçimdeyken (Wild Shape) o biçimin boyu, kılık bitince undefined.
+ */
+function uzunBoy(state: BattleState, c: Combatant): number | undefined {
+  const boy = Math.max(0, ...(c.effects ?? []).map((e) => e.uzun?.boyFt ?? 0));
+  if (!boy) return undefined;
+  if (c.shape) return govdeBoyFt(c);
+  const alt = c.altitudeFt ?? 0, tavan = state.map ? ceilingOver(state, c) : null;
+  const govde = state.map && c.pos ? bodyAt(state, c, c.pos) : [];
+  const ucan = Object.values(state.combatants).filter((o) => o.id !== c.id && o.pos && (o.altitudeFt ?? 0) > alt && isTargetable(o) && govde.some((h) => covers(state, o, h)));
+  const ust = [tavan, ...govde.map((h) => slabAbove(state, h, alt)), ...ucan.map((o) => o.altitudeFt ?? 0)].filter((x): x is number => x !== null);
+  return Math.max(govdeBoyFt(c), Math.min(boy, ...ust.map((x) => x - alt)));
 }
 
-/** Reducer eşitlemesi: boyutu etkiyle değişmiş yaratıklarda boyut = asıl + süren kademeler; büyüyüp sığmayan en yakın sığan yere geçer. */
+/** Uzayan kılık (190+, Korku Kılığı): dikey boy = 5 ft × ırk ölçeği (`data/token-sizes.json`) × `boy`, en yakın 5 ft; boyut kademelerinden bağımsız. */
+export const uzunKilik = (c: Pick<Combatant, 'raceId'>, boy: number, en = 1): NonNullable<ActiveEffect['uzun']> =>
+  ({ boyFt: Math.max(5, 5 * Math.round(((IRK[c.raceId ?? ''] ?? 1) * boy * 5) / 5)), en, boy });
+
+/** Boyut = asıl + süren kademeler; büyüyüp sığmayan en yakın sığan yere geçer, haritada hiç yer yoksa boyu kalır. */
+function boyutuEsitle(state: BattleState, c0: Combatant): Combatant {
+  const effects = c0.effects && golgeKaldir(c0.effects);
+  const c = effects === c0.effects ? c0 : { ...c0, effects };
+  const size = adimliBoyut(c.boyutAsil as Boy, c.effects);
+  let boy = size, pos = c.pos;
+  if (boyRank(size) > boyRank(c.size) && state.map && c.pos && c.life !== 'dead' && !yutulmus(c) && !(c.riding && riderOnMount(state, c))) {
+    const yer = donusYeri(state, c, size);
+    if (yer) pos = yer; else boy = c.size;
+  }
+  const bitti = boy === c.boyutAsil && !c.effects?.some((e) => e.k109?.sizeStep !== undefined);
+  if (boy === c.size && pos === c.pos && !bitti) return c;
+  const { boyutAsil: asil, ...oteki } = c;
+  return { ...oteki, size: boy, pos, ...(bitti ? {} : { boyutAsil: asil }) } as Combatant;
+}
+
+/** Reducer eşitlemesi: boyutu etkiyle değişmiş yaratıkların boyutu ve yeri, uzayan kılığın dikey boyu. */
 export function boyutEsitle(state: BattleState): BattleState {
   let next = state;
+  const yaz = (c: Combatant) => { next = { ...next, combatants: { ...next.combatants, [c.id]: c } }; };
   for (const id in state.combatants) {
-    const c = state.combatants[id] as Combatant;
-    if (c.boyutAsil === undefined) continue;
-    const size = adimliBoyut(c.boyutAsil, c.effects);
-    const suruyor = !!c.effects?.some((e) => e.k109?.sizeStep !== undefined);
-    let boy = size, pos = c.pos;
-    if (boyRank(size) > boyRank(c.size) && state.map && c.pos && c.life !== 'dead' && !yutulmus(c) && !(c.riding && riderOnMount(state, c))) {
-      const yer = donusYeri(next, c, size);
-      if (yer) pos = yer; else boy = c.size;
-    }
-    const bitti = !suruyor && boy === c.boyutAsil;
-    if (boy === c.size && pos === c.pos && !bitti) continue;
-    const { boyutAsil: asil, ...oteki } = c;
-    next = { ...next, combatants: { ...next.combatants, [id]: { ...oteki, size: boy, pos, ...(bitti ? {} : { boyutAsil: asil }) } as Combatant } };
+    let c = state.combatants[id] as Combatant;
+    if (c.boyutAsil !== undefined) { const y = boyutuEsitle(next, c); if (y !== c) yaz(c = y); }
+    if (c.boyFt === undefined) continue;
+    const { boyFt, ...oteki } = c, yeni = uzunBoy(next, c);
+    if (yeni !== boyFt) yaz((yeni === undefined ? oteki : { ...oteki, boyFt: yeni }) as Combatant);
   }
   return next;
 }

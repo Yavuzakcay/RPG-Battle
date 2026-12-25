@@ -72,7 +72,8 @@ export const KOSUL_ONEKLERI = /^(hedefDurum:[A-Z][A-Za-z]+(\/[A-Z][A-Za-z]+)*|ke
 /** P6: `harita:<bölge>` koşulunun bölgeleri (`harita/_ortak/harita-bolgeleri.json`). */
 export const HARITA_TEMALARI: readonly string[] = ((bolgeler as { bolgeler?: Array<{ id: string }> }).bolgeler ?? []).map((b) => b.id);
 export const HEDEFLER = ['kendi', 'dost', 'dostVeyaKendi', 'dostlar', 'dusman', 'dusmanlar', 'bitisikDusmanlar', 'alan', 'vurulan',
-  /** YAKINDA-SIFIR (136): olay tetiğindeki karşı yaratık, tarafı ne olursa olsun (iyileştirilen dost, hasar verilen düşman); vurulanın `yaricapFt` çevresindeki düşmanlar (vurulan dahil, `vurulanHaric` değilse). */ 'olaydaki', 'vurulanCevresi'] as const;
+  /** YAKINDA-SIFIR (136): olay tetiğindeki karşı yaratık, tarafı ne olursa olsun (iyileştirilen dost, hasar verilen düşman); vurulanın `yaricapFt` çevresindeki düşmanlar (vurulan dahil, `vurulanHaric` değilse). */ 'olaydaki', 'vurulanCevresi',
+  /** BOYUT-GERCEK-2 (190): sahibin bu paketten çağırdığı yaratık(lar). */ 'cagri'] as const;
 export type Hedef = typeof HEDEFLER[number];
 
 export type AlanTip = 'tamsayi' | 'sayi' | 'bool' | 'metin' | 'enum' | 'formul' | 'hasarTuru' | 'hasarTurleri' | 'durum' | 'durumlar'
@@ -350,10 +351,11 @@ export const ILKELLER: Record<string, IlkelSpec> = {
     ornek: { tur: 'cagir', tetik: 'eylem', yaratik: 'kul-kurdu', sayi: 2, sure: 10, inisiyatif: 'sahip', kaynak: { id: 'cagri', maliyet: 1 } },
   },
   boyut: {
-    not: 'Büyüme (Large/Huge): ek hasar zarı, jeton ölçeği.', tetikler: ['bonus', 'eylem', 'pasif'],
-    alanlar: { boyut: E(['L', 'H'], 'Hedef boyut (jeton etiketi; tek altıgen).'), sure: SURE, ekHasar: F('Silah isabetinde ek zar (`"1d4"`).'),
+    not: 'Büyüme: L asıl boyuttan bir, H iki kademe (190+ gerçek boyut); ek hasar zarı, erişim.', tetikler: ['bonus', 'eylem', 'pasif'], hedefler: ['kendi', 'cagri'],
+    alanlar: { boyut: E(['L', 'H'], 'Büyüme: `L` bir kademe, `H` iki kademe (hedef boyut değil, asıl boyuttan; 189 ve altında yalnız etiket).'), sure: SURE,
+      yaratik: { tip: 'yaratikRef', not: '190, `hedef: cagri`: büyüyen paket yaratığı (yoksa bu paketten çağrılan hepsi). 189 ve altında etki sahibinde.' }, ekHasar: F('Silah isabetinde ek zar (`"1d4"`).'),
       erisimFt: N('Yakın dövüş erişimine eklenen (ft; saldırı ve fırsat saldırısı).') },
-    sistem: 'Süren etki `size` (+1) ve `hitDie` (Enlarge yolu).',
+    sistem: '190+: süren etki `size` + kademe `k109.sizeStep` (`boyut.ts` `boyutluEtki`): yer darsa sığan kademe, toplam en çok +2, aynı alt sınıfın kademeleri toplanmaz; yalnız büyüten düğme yer yoksa kullanılamaz. Pasif tetikte yalnız etiket. 189 ve altı: `size` etiketi. `hitDie`, `reachPlus` aynen.',
     ornek: { tur: 'boyut', tetik: 'bonus', boyut: 'L', sure: 10, ekHasar: '1d4', kaynak: { id: 'dev-ofkesi', maliyet: 1 } },
   },
   ucus: {
@@ -450,6 +452,8 @@ export const ILKELLER: Record<string, IlkelSpec> = {
   bicim: {
     not: 'Süreli biçim (dönüşüm): geçici can, AC, hız, direnç, ek hasar, uçuş, avantaj.', tetikler: ['bonus', 'eylem', /** 136 */ 'isabet', 'oldurunce', /** Tur 5 */ 'serbest', ...OLAY_TETIKLERI],
     alanlar: { id: { tip: 'kimlik', zorunlu: true, not: 'Biçim kimliği (`bicim:<id>` koşulu).' }, sure: SURE, gecicCan: F('Girişte geçici can.'), acBonusu: F('AC eklentisi.'),
+      boyCarpani: { tip: 'sayi', not: '190: uzayan kılık: jetonun boyu ırk ölçeğinin bu katı; dikey boy 5 ft × ırk ölçeği × bu (en yakın 5 ft; göz yüksekliği, siper, görüş, uçanların geçişi; tavan alçaksa ona dek). Boyut sınıfı değişmez.' },
+      enCarpani: { tip: 'sayi', not: '190: uzayan kılıkta jetonun eni (ırk ölçeğinin katı; yoksa 1).' },
       hizFt: F('Hız eklentisi (ft).'), ucusFt: F('Uçuş hızı (ft).'), direncler: { tip: 'hasarTurleri', not: 'Direnç türleri.' },
       ekHasar: F('Silah isabetinde ek zar.'), hasarTuru: { tip: 'hasarTuru', not: 'ekHasar türü (yoksa silahın).' }, saldiriAvantaji: B('Saldırılar avantajlı.'),
       /** YAKINDA-SIFIR Tur 4 */ erisimFt: N('136: biçim süresince yakın dövüş erişimine eklenen ft (`reachPlus`; aynı kimlikli biçim öncekinin yerini alır).'),
@@ -916,6 +920,7 @@ export const YARATIK_ALANLARI: Record<string, AlanSpec> = {
   id: { tip: 'kimlik', zorunlu: true, not: 'Paket içinde benzersiz kimlik (`cagir.yaratik`).' },
   ad: { tip: 'metin', zorunlu: true, not: '`{ "tr": "...", "en": "..." }`.' },
   boyut: { tip: 'enum', degerler: SIZES, varsayilan: 'M', not: 'Boyut (T, S, M, L, H, G).' },
+  boyutSeviye: { tip: 'save', not: '190: sahibinin sınıf seviyesine göre asıl boyut (`{ "7": "M" }`; 189 ve altında `boyut`).' },
   tur: { tip: 'metin', varsayilan: 'beast', not: 'Yaratık türü (beast, fey, undead, construct, elemental, celestial, fiend, dragon, plant, aberration…).' },
   ac: F('Zırh sınıfı (sayı ya da formül: `"13+$pb"`).', { zorunlu: true }),
   hp: F('Can (sayı, formül `"5+$lvl2"` ya da seviye tablosu `{ "3": 20, "11": 45 }`; çarpma yok).', { zorunlu: true }),
@@ -1185,6 +1190,7 @@ export function yaratikErrors(raw: unknown, path: string, monsterIds?: Set<strin
       continue;
     }
     if (k === 'yetenekler') { if (!isObj(v) || ABILITY_IDS.some((ab) => !Number.isInteger(v[ab]) || (v[ab] as number) < 1 || (v[ab] as number) > 30) || Object.keys(v).length !== 6) bad(k); continue; }
+    if (k === 'boyutSeviye') { if (!isObj(v) || !Object.keys(v).length || Object.entries(v).some(([l, b]) => !/^\d+$/.test(l) || Number(l) < 1 || Number(l) > 20 || !(SIZES as readonly unknown[]).includes(b))) bad(k); continue; }
     if (k === 'jeton') {
       if (!isObj(v) || Object.keys(v).some((x) => !['gorsel', 'ton', 'halka'].includes(x))
         || (v.ton !== undefined && (!Number.isInteger(v.ton) || (v.ton as number) < 0 || (v.ton as number) > 359))

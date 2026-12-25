@@ -10,7 +10,7 @@ import { binekMb3On, binekMb4On, binekOn } from './binekSurum';
 import type { BattleState, Combatant, MountRule } from './types';
 
 const BOY_FT = rules.irtifa.boyFt as Record<string, number>;
-/** Yaratığın boyu (ft; `altitude.ts` `bodyHeightFt` ile aynı veri; yaprak kopya). */
+/** Yaratığın boyu (ft; `altitude.ts` `govdeBoyFt` ile aynı veri; yaprak kopya). */
 export const heightFtOf = (c: Pick<Combatant, 'size'>): number => BOY_FT[c.size] ?? 5;
 
 /** Savaşta binici var mı (hızlı yol). */

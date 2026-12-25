@@ -1882,7 +1882,7 @@ export const en: Strings = {
       choicePick: 'Choice', tacticalPick: 'Tactical Master', tacticalOpt: { own: 'Weapon\'s mastery', push: 'Push', sap: 'Sap', slow: 'Slow' } as Record<string, string>, pushPick: 'Push mastery', pushOpt: { auto: 'Push on last attack', push: 'Push on every hit', push5: 'Push 5 ft on every hit', skip: 'Do not push' } as Record<string, string>,
       bonusStrike: 'Punch', flurryStrike: (n: number) => `Flurry of Blows (${n})`, stunning: 'Stunning Strike', eldritchSmite: 'Eldritch Smite',
       shapeOn: (name: string, _cr: string) => `Wild Shape: ${name}`, shapeFusion: 'Fusion', shapeOff: (_name: string) => 'Return to normal',
-      quiveringEnd: 'Quivering Palm: end the vibrations', mount: 'Mount', dismount: 'Dismount', natureMagician: (n: number, l: number) => `Nature Magician: level ${l} slot (${n} uses)`, resurgeShape: 'Wild Resurgence: slot → Wild Shape', resurgeSlot: 'Wild Resurgence: Wild Shape → slot',
+      quiveringEnd: 'Quivering Palm: end the vibrations', formEnd: (ad: string) => `End ${ad}`, mount: 'Mount', dismount: 'Dismount', natureMagician: (n: number, l: number) => `Nature Magician: level ${l} slot (${n} uses)`, resurgeShape: 'Wild Resurgence: slot → Wild Shape', resurgeSlot: 'Wild Resurgence: Wild Shape → slot',
       focusName: { 'flurry-of-blows': 'Flurry of Blows', 'patient-defense': 'Patient Defense', 'step-of-the-wind': 'Step of the Wind' } as Record<string, string>,
       fontToPoints: (l: number) => `Font of Magic: slot → Sorcery Points (lvl ${l})`, fontToSlot: (l: number) => `Font of Magic: Sorcery Points → slot (lvl ${l})`,
     },

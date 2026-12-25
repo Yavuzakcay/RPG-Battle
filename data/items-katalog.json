@@ -43,8 +43,7 @@
      {
       "ad": "Dev Duruşu",
       "metin": "Bonus eylemle 1 yük harcayarak 10 tur boyunca boyutunu bir kademe büyütürsün, 15 geçici can kazanırsın ve STR kurtarma zarlarında avantaj alırsın. 2 yükü vardır; uzun dinlenmede 1d2 yük yenilenir.",
-      "durum": "kismi",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): boyut tek basamak (Large) büyür; STR kurtarma avantajı ve geçici can aynı düğmede."
+      "durum": "calisir"
      }
     ],
     "riskler": "Heavy özelliği nedeniyle STR skoru 13 altındaki karakterler saldırı zarlarında dezavantaj alır; kalkanla birlikte kullanılamaz. Boyut artışı tavanı alçak iç mekânlarda dikey hareket sınırını düşürebilir.",
