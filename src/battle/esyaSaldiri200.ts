@@ -1,8 +1,8 @@
 /**
- * Görev METIN-DUZELT PR B (kural sürümü 199): "saldırına ekle" diyen eşya güçleri büyü saldırısında da. Kip, isabet eki ve isabet
+ * Görev METIN-DUZELT PR B (kural sürümü 200): "saldırına ekle" diyen eşya güçleri büyü saldırısında da. Kip, isabet eki ve isabet
  * kancası silah saldırısının kendi yolundan (`paket/p136hook.ts` `attackMods136`, `hitHooks.ts` `hitHookResults`) sorulur; büyüye
  * yalnız verisi büyüyü de söyleyen eşya ilkelleri gider (`saldiri: hepsi` ya da `buyu`; türsüz `saldiriEtkisi`). Alt sınıf
- * paketlerinin güçleri bu yola girmez (verileri büyüyü ayırmıyor; METIN-DENETIM-2 4. grup). 198 ve altında boş. Saf.
+ * paketlerinin güçleri bu yola girmez (verileri büyüyü ayırmıyor; METIN-DENETIM-2 4. grup). 199 ve altında boş. Saf.
  */
 import type { Rng } from '../rules/dice';
 import type { ModeSource } from '../rules/modes';

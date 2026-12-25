@@ -1,7 +1,7 @@
 /**
  * Titreşim algısının (Tremorsense) "yerini bilir" kuralı: gözlemci ve hedef ikisi de zemine değerken (irtifa ≤ 0, süzülme ve havada
  * etkisi yok) menzildeki gizlenmiş yaratığın yeri bilinir; Incapacitated iken sezilmez. Cuggul Korucusu Ağın Sezgisi (137+,
- * `imza122.ts`) ve Karadul Ağ Duyusu (198+, `karadul.ts`) kullanır. Yaprak, saf.
+ * `imza122.ts`) ve Karadul Ağ Duyusu (199+, `karadul.ts`) kullanır. Yaprak, saf.
  */
 import { gap165 } from './mesafe165';
 import { hexToFt } from '../rules/hexScale';

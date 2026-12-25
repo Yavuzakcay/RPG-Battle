@@ -1,5 +1,5 @@
 /**
- * Görev METIN-DUZELT PR B (kural sürümü 199): eşya gücünün kartında yazıp ilkelin veremediği parçaları, dış komutun sonunda
+ * Görev METIN-DUZELT PR B (kural sürümü 200): eşya gücünün kartında yazıp ilkelin veremediği parçaları, dış komutun sonunda
  * (`commands.ts` `execute`) olaylardan. Veri `data/esya-etki-ek.json` (anahtar `<eşya>/<güç>`):
  *
  * - "1 tur": ilkelde `sure: 1` savaş turunun sonunda bitiyordu; sırası sonda olanın etkisi (Blinded, Stunned, tepki yok, direnç, AC…)
@@ -15,7 +15,7 @@
  * - İsabetle gelen "sonraki saldırın" etkisi onu veren vuruşta harcanmaz.
  * - İşaretli düşman 0 HP'ye inince gelen geçici can (`oldurunce` + `isaretli:`): işaret düşmanla birlikte silindiğinden önceki hâle bakılır.
  *
- * Süre ve alanlar olayda yazılı kalır: kayıt ve replay veriden bağımsız. 198 ve altı aynen. Saf.
+ * Süre ve alanlar olayda yazılı kalır: kayıt ve replay veriden bağımsız. 199 ve altı aynen. Saf.
  */
 import data from '../../data/esya-etki-ek.json';
 import { rollDie, rollTag, type Rng } from '../rules/dice';
@@ -54,8 +54,8 @@ function ilkelSuresi(state: BattleState, e: ActiveEffect): number | undefined {
   return typeof sure === 'number' ? sure : undefined;
 }
 
-/** Eşya gücünün etkisi, 199 süresi ve ek alanlarıyla; değişmeyecekse null. `oynayacak`: taşıyanın bu savaş turunda sırası daha gelecek. */
-function etki199(state: BattleState, e: ActiveEffect, round: number, oynayacak: boolean): ActiveEffect | null {
+/** Eşya gücünün etkisi, 200 süresi ve ek alanlarıyla; değişmeyecekse null. `oynayacak`: taşıyanın bu savaş turunda sırası daha gelecek. */
+function etki200(state: BattleState, e: ActiveEffect, round: number, oynayacak: boolean): ActiveEffect | null {
   const ucBu = e.until === round;
   if (!ucBu && !e.id.startsWith('pk:esya:')) return null;
   const guc = esyaGucu(state, e);
@@ -138,7 +138,7 @@ function gucEki(cur0: BattleState, guc: string, cmd: Extract<Command, { type: 'u
   return out;
 }
 
-/** Komutun olayları, eşya güçlerinin 199 parçalarıyla; değişen yoksa null (olaylar ve durum aynı kalır). */
+/** Komutun olayları, eşya güçlerinin 200 parçalarıyla; değişen yoksa null (olaylar ve durum aynı kalır). */
 export function esyaOlaylari(state: BattleState, cmd: Command, events: readonly BattleEvent[], rng: Rng): BattleEvent[] | null {
   if (!metinDuzelt2On(state)) return null;
   let out: BattleEvent[] | null = null;
@@ -162,7 +162,7 @@ export function esyaOlaylari(state: BattleState, cmd: Command, events: readonly 
         if (ev) out[at as number] = ev;
         return;
       }
-      const yeni = etki199(state, e.effect, round, state.order.indexOf(e.targetId) > sira);
+      const yeni = etki200(state, e.effect, round, state.order.indexOf(e.targetId) > sira);
       if (yeni) out ??= events.slice(0, i);
       out?.push(yeni ? { ...e, effect: yeni } : e);
       return;

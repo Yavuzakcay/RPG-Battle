@@ -187,7 +187,7 @@ export function syncRiders(state: BattleState, prev?: BattleState): BattleState 
 }
 
 function fallSave(state: BattleState, c: Combatant, rng: Rng) {
-  // Görev METIN-DUZELT PR B (199+): Süvari Hücum Kargısı: yalnız binekten düşme kurtarması avantajlı (eşya işareti; eskiden binekteki her DEX kurtarması).
+  // Görev METIN-DUZELT PR B (200+): Süvari Hücum Kargısı: yalnız binekten düşme kurtarması avantajlı (eşya işareti; eskiden binekteki her DEX kurtarması).
   const mode = saveMode(metinDuzelt2On(state) && c.traits?.includes('binekte-tutunur') ? 'advantage' : 'normal', c, 'dex');
   const save = resolveSave({ extra: saveDice(c, 'dex'), modifier: c.saves.dex, dc: 10, mode }, rollTag(rng, { by: c.id }));
   const event: BattleEvent = { type: 'save_resolved', actorId: c.id, targetId: c.id, label: 'Binekten düşme', ability: 'dex', dc: 10, mode: metinDuzelt2On(state) ? mode : 'normal', reasons: [],

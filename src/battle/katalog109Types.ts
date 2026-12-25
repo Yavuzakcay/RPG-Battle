@@ -56,9 +56,9 @@ export interface K109Fx {
   soulBondOf?: string;
   /** Soul Bond'un Avcı tarafı: konsantrasyon save'leri avantajlı. */
   concAdv?: boolean;
-  /** Görev METIN-DUZELT PR B (199+): bu etki sürerken konsantrasyon isteyen büyü kurulamaz (Void-Lightning Strike). */
+  /** Görev METIN-DUZELT PR B (200+): bu etki sürerken konsantrasyon isteyen büyü kurulamaz (Void-Lightning Strike). */
   noConc?: boolean;
-  /** Görev METIN-DUZELT PR B (199+): bu taş ejderha hattının verdiği hasarda sahibinin bu türe direnci yok (Alpha Resonance). */
+  /** Görev METIN-DUZELT PR B (200+): bu taş ejderha hattının verdiği hasarda sahibinin bu türe direnci yok (Alpha Resonance). */
   hattaDirencsiz?: { hat: string; tur: string };
   /** GECE-KATALOG-KALAN (110): düşük yerçekimi: bu yaratık ayaktayken zorla hareket N ft uzar (Kongark Taş Uyanışı). */
   lowGravity?: number;
@@ -160,7 +160,7 @@ export interface K109Monster {
   /** GECE-KATALOG-KALAN (110): 110+ savaşta bu anahtarlar kaydın aynı anahtarlarının yerine geçer. */
   s110?: Omit<K109Monster, 's110'>;
   /** Görev GEM-TAM Faz 1 (132+): taş ejderha katmanı (110 birleşik kaydın üstüne). */
-  s132?: Omit<K109Monster, 's110' | 's132' | 's199'>;
-  /** Görev METIN-DUZELT PR B (199+): kartta yazan parçalar (132 birleşik kaydın üstüne). */
-  s199?: Omit<K109Monster, 's110' | 's132' | 's199'>;
+  s132?: Omit<K109Monster, 's110' | 's132' | 's200'>;
+  /** Görev METIN-DUZELT PR B (200+): kartta yazan parçalar (132 birleşik kaydın üstüne). */
+  s200?: Omit<K109Monster, 's110' | 's132' | 's200'>;
 }

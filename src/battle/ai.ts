@@ -1630,7 +1630,7 @@ function multiPlanCommand(state: BattleState, actor: Combatant, foes: Combatant[
     return !r.ok && r.error === 'yz170';
   });
   const per: Record<string, number> = {};
-  // Görev METIN-DUZELT PR B (199+): bizim yaratıkların yerine geçen tek hedefli eylemleri (`yerineEnCok`): ulaştığı hedeflerle ortalaması,
+  // Görev METIN-DUZELT PR B (200+): bizim yaratıkların yerine geçen tek hedefli eylemleri (`yerineEnCok`): ulaştığı hedeflerle ortalaması,
   // yerine geçtiği saldırınınkini aşıyorsa, büyükten küçüğe. Yutma sona kalır (yutulan artık vurulamaz).
   const yutma: MultiStep[] = [];
   if (spec.yerineEnCok) {
@@ -1672,7 +1672,7 @@ function multiPlanCommand(state: BattleState, actor: Combatant, foes: Combatant[
   for (const n of spec.extra ?? []) {
     const a = ready(n);
     if (!a || a.damageDice === undefined && !a.save) continue;
-    // Görev METIN-DUZELT PR B (199+): saldırılardan önceki bakış: henüz etkilenmemiş, ulaşılan ilk düşman; hasarsız bakış herkes
+    // Görev METIN-DUZELT PR B (200+): saldırılardan önceki bakış: henüz etkilenmemiş, ulaşılan ilk düşman; hasarsız bakış herkes
     // etkilenmişse yinelenmez.
     if (spec.ekOnce) {
       const durum = attackConditions(formMonsterId(actor), n);

@@ -73,7 +73,7 @@ export function fearBlocksStep(state: BattleState, c: Combatant): ((to: { col: n
 }
 
 /**
- * Atılan yetenek kontrolünün temel kipi: `checkBasePasif` + ilk zar etkisi (Yıldız Falı, 198+; `ilkZar.ts`). Zar atılmayan pasif
+ * Atılan yetenek kontrolünün temel kipi: `checkBasePasif` + ilk zar etkisi (Yıldız Falı, 199+; `ilkZar.ts`). Zar atılmayan pasif
  * skorlar `checkBasePasif` ile hesaplanır.
  */
 export const checkBase = (state: BattleState, c: Combatant, base: 'normal' | 'advantage' | 'disadvantage' = 'normal', skill?: Skill): 'normal' | 'advantage' | 'disadvantage' =>

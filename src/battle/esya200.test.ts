@@ -1,6 +1,6 @@
 /**
- * Görev METIN-DUZELT PR B (kural sürümü 199): katalog eşyalarının kartında yazıp savaşta olmayan güçleri
- * (`harita/belgeler/METIN-DENETIM-2.md` 2. bölüm). Her gücün 198'deki hâli de sınanır: eski savaş aynen.
+ * Görev METIN-DUZELT PR B (kural sürümü 200): katalog eşyalarının kartında yazıp savaşta olmayan güçleri
+ * (`harita/belgeler/METIN-DENETIM-2.md` 2. bölüm). Her gücün 199'daki hâli de sınanır: eski savaş aynen.
  */
 import { afterEach, describe, expect, it } from 'vitest';
 import ekVeri from '../../data/esya-etki-ek.json';
@@ -49,7 +49,7 @@ describe('boss taşlarının Savaş Sanatı', () => {
       expect(r.yap({ type: 'use_feature', actorId: 'A', feature: f[0]!.key, targetId: 'B', to: o(4, 3) }).hata).toBeTruthy();
     }
   });
-  it('198: düğme yok', () => {
+  it('199: düğme yok', () => {
     for (const t of TAS) expect((kur(t, ONCE, 'kaltakkirans-paladin-armor', 'kaltakkirans-paladin-armor').c('A').features ?? []).some((q) => q.key.includes(t)), t).toBe(false);
   });
 });
@@ -117,12 +117,12 @@ describe('"1 tur" süren eşya gücü en az bir kez işler', () => {
     expect(oynayan('stormbolt-javelin', V, true, 'B', { silah: 'Javelin' }, at, undefined, ['C', 'D', 'B', 'A'])).toEqual(['C', 'D']);
     expect(oynayan('stormbolt-javelin', ONCE, true, 'B', { silah: 'Javelin' }, at, undefined, ['C', 'D', 'B', 'A'])).toEqual([]);
   });
-  it('Çürük Kemik Oku: "2 tur iyileşemez" iki tur sürer (198\'de kullananın sonraki turunun sonunda bitiyordu)', () => {
+  it('Çürük Kemik Oku: "2 tur iyileşemez" iki tur sürer (199\'da kullananın sonraki turunun sonunda bitiyordu)', () => {
     const at = (r: Sahne) => { guc(r, 'blightbone-arrow/o0'); return vur(r, 'longbow'); };
     expect(oynayan('blightbone-arrow', V, false, 'B', { silah: 'Longbow' }, at, (e) => !!e.noHeal)).toEqual(['C', 'B', 'D', 'A', 'C', 'B', 'D']);
     expect(oynayan('blightbone-arrow', ONCE, false, 'B', { silah: 'Longbow' }, at, (e) => !!e.noHeal)).toEqual(['C', 'B', 'D', 'A']);
   });
-  it('198: sonuncunun Sarsıcı Kritik\'i ve Horizonlight\'ı kimse oynamadan bitiyordu', () => {
+  it('199: sonuncunun Sarsıcı Kritik\'i ve Horizonlight\'ı kimse oynamadan bitiyordu', () => {
     expect(oynayan('shellbreaker-maul', ONCE, true, 'B', { silah: 'Maul' }, (r) => vur(r, 'maul', { saldiri: 20 }))).toEqual([]);
     expect(oynayan('horizonlight-greatsword', ONCE, true, 'B', { silah: 'Greatsword' }, (r) => guc(r, 'horizonlight-greatsword/o2'))).toEqual([]);
   });
@@ -143,7 +143,7 @@ describe('"1 tur" süren eşya gücü en az bir kez işler', () => {
 });
 
 describe('Sessiz İğne Üfleci ve düz Blowgun', () => {
-  it('atılır ve hasar verir (kritik dahil); 198\'de motor hata veriyordu', () => {
+  it('atılır ve hasar verir (kritik dahil); 199\'da motor hata veriyordu', () => {
     const r = sahne('silent-needle-blowgun', V, { silah: 'Blowgun' }, { place: { B: o(6, 3), D: o(12, 7) } });
     const a = vur(r, 'blowgun');
     expect(a.hata).toBeUndefined();

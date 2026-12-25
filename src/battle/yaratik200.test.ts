@@ -1,6 +1,6 @@
 /**
- * Görev METIN-DUZELT PR B (kural sürümü 199): bizim yaratıkların kartında yazıp savaşta olmayan güçleri
- * (`harita/belgeler/METIN-DENETIM-2.md` 3. bölüm). Her gücün 198'deki hâli de sınanır: eski savaş aynen.
+ * Görev METIN-DUZELT PR B (kural sürümü 200): bizim yaratıkların kartında yazıp savaşta olmayan güçleri
+ * (`harita/belgeler/METIN-DENETIM-2.md` 3. bölüm). Her gücün 199'daki hâli de sınanır: eski savaş aynen.
  */
 import { afterEach, describe, expect, it } from 'vitest';
 import bizim from '../../data/multiattack-bizim.json';
@@ -71,7 +71,7 @@ describe('çok saldırı: bakış ve saldırılar aynı turda', () => {
 });
 
 describe('hiç çalışmayan güçler', () => {
-  it('Kongark: Çekim 30 ft içindeki hedefi 15 ft çeker (198: yalnız Restrained)', () => {
+  it('Kongark: Çekim 30 ft içindeki hedefi 15 ft çeker (199: yalnız Restrained)', () => {
     const cek = (surum: number) => yetenek(yar('kongark', surum, {}, { place: { A: o(9, 5) } }), 'gravity-pull');
     expect(olay(cek(V), 'pushed').some((e) => e.targetId === 'A')).toBe(true);
     expect(cek(ONCE).hata).toBeTruthy();
@@ -229,7 +229,7 @@ describe('Cosmic Phoenix: Rebirth from Ashes', () => {
     r.yap({ type: 'cast_spell', actorId: 'B', spellName: 'Magic Missile', targetId: 'X-ember-egg' } as Command);
     expect([r.state.status, r.state.winner]).toEqual(['finished', 'party']);
   });
-  it('198: yumurta kalsa da savaş 0 HP\'de bitiyordu', () => {
+  it('199: yumurta kalsa da savaş 0 HP\'de bitiyordu', () => {
     expect(dusur(ONCE).state.status).toBe('finished');
   });
   it('Halo: turuna yanında başlayan düşmanın Mirror Image\'ı dağılır', () => {

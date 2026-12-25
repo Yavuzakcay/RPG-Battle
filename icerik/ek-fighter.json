@@ -147,7 +147,7 @@
    },
    "role": {
     "tr": "Büyülü Okçu / Menzil",
-    "en": "Büyülü Okçu / Menzil"
+    "en": "Magic Archer / Range"
    },
    "features": [
     {
@@ -261,7 +261,7 @@
      },
      "description": {
       "tr": "Oklar büyülü sayılır; ıskalayan oku Bonus eylemle yan hedefe yönlendirirsin.",
-      "en": "Oklar büyülü sayılır; ıskalayan oku Bonus eylemle yan hedefe yönlendirirsin."
+      "en": "Your arrows count as magical; as a Bonus Action you redirect an arrow that missed to another target nearby."
      },
      "status": "calisir",
      "ilkeller": [
@@ -333,7 +333,7 @@
    },
    "role": {
     "tr": "Alan Savunucusu / Tank",
-    "en": "Alan Savunucusu / Tank"
+    "en": "Area Defender / Tank"
    },
    "features": [
     {
@@ -399,7 +399,7 @@
      },
      "description": {
       "tr": "Dosta vurulurken Tepkiyle 1d8 atıp dostunun AC'sine eklersin.",
-      "en": "Dosta vurulurken Tepkiyle 1d8 atıp dostunun AC'sine eklersin."
+      "en": "When an ally is hit, as a Reaction you roll 1d8 and add it to the ally's AC."
      },
      "status": "calisir",
      "ilkeller": [
@@ -421,7 +421,7 @@
      },
      "description": {
       "tr": "Yanından geçen fırsat saldırısı yer; vurursan düşmanın hızı anında 0 olur.",
-      "en": "Yanından geçen fırsat saldırısı yer; vurursan düşmanın hızı anında 0 olur."
+      "en": "Anyone passing you provokes an Opportunity Attack; if you hit, the enemy's speed instantly becomes 0."
      },
      "status": "calisir",
      "ilkeller": [
@@ -441,7 +441,7 @@
      },
      "description": {
       "tr": "Her düşman turunda bedava 1 Tepki alıp sürekli fırsat vurursun.",
-      "en": "Her düşman turunda bedava 1 Tepki alıp sürekli fırsat vurursun."
+      "en": "You get 1 free Reaction on every enemy's turn and keep making Opportunity Attacks."
      },
      "status": "calisir",
      "ilkeller": [
@@ -462,7 +462,7 @@
    },
    "role": {
     "tr": "Psiyonik Güç",
-    "en": "Psiyonik Güç"
+    "en": "Psionic Power"
    },
    "features": [
     {
@@ -596,7 +596,7 @@
      },
      "description": {
       "tr": "Kendine ve 30 ft içindeki dostlara yarım siper (+2 AC) bariyeri açarsın.",
-      "en": "Kendine ve 30 ft içindeki dostlara yarım siper (+2 AC) bariyeri açarsın."
+      "en": "You raise a barrier that gives you and allies within 30 ft Half Cover (+2 AC)."
      },
      "status": "calisir",
      "ilkeller": [
@@ -623,7 +623,7 @@
      },
      "description": {
       "tr": "Yuva harcamadan doğrudan Zihinsel Taşıma (Telekinesis) atarsın.",
-      "en": "Yuva harcamadan doğrudan Zihinsel Taşıma (Telekinesis) atarsın."
+      "en": "You cast Telekinesis directly without expending a slot."
      },
      "status": "calisir",
      "ilkeller": [
@@ -649,7 +649,7 @@
    },
    "role": {
     "tr": "Dev Rünü / Büyüme",
-    "en": "Dev Rünü / Büyüme"
+    "en": "Giant Rune / Growth"
    },
    "features": [
     {
@@ -696,7 +696,7 @@
      },
      "description": {
       "tr": "Dosta vurulunca Tepkiyle düşmanın isabet zarını yeniden attırırsın.",
-      "en": "Dosta vurulunca Tepkiyle düşmanın isabet zarını yeniden attırırsın."
+      "en": "When an ally is hit, as a Reaction you make the enemy reroll its attack roll."
      },
      "status": "calisir",
      "ilkeller": [
@@ -717,7 +717,7 @@
      },
      "description": {
       "tr": "Boyut büyümesindeki ek hasarın 1d8 olur, rün pasifleri güçlenir.",
-      "en": "Boyut büyümesindeki ek hasarın 1d8 olur, rün pasifleri güçlenir."
+      "en": "The extra damage from your growth becomes 1d8, and your rune passives grow stronger."
      },
      "status": "hikaye"
     },
@@ -758,7 +758,7 @@
    },
    "role": {
     "tr": "Taktik Manevralar",
-    "en": "Taktik Manevralar"
+    "en": "Tactical Maneuvers"
    },
    "features": [
     {
@@ -770,7 +770,7 @@
      },
      "description": {
       "tr": "4 adet d8 Üstünlük Zarı. Düşmanı Yere Serme, Silahsızlandırma, İsabet Ekleme.",
-      "en": "4 adet d8 Üstünlük Zarı. Düşmanı Yere Serme, Silahsızlandırma, İsabet Ekleme."
+      "en": "You have 4 Superiority Dice (d8): Trip an enemy, Disarm it, or add to your attack roll."
      },
      "status": "calisir",
      "ilkeller": [
@@ -804,7 +804,7 @@
      },
      "description": {
       "tr": "Düşmanı incelersin (aksiyon/1 dk); AC, HP, Save ve Zayıflıkları GM onayıyla görünür.",
-      "en": "Düşmanı incelersin (aksiyon/1 dk); AC, HP, Save ve Zayıflıkları GM onayıyla görünür."
+      "en": "You study an enemy (an action / 1 minute); with the Game Master's approval you see its AC, HP, saves, and vulnerabilities."
      },
      "status": "hikaye"
     },
@@ -817,7 +817,7 @@
      },
      "description": {
       "tr": "Zarlar d10 (S10) ve d12 (S15) olur; inisiyatifte zar yoksa tur başı bedava zar gelir.",
-      "en": "Zarlar d10 (S10) ve d12 (S15) olur; inisiyatifte zar yoksa tur başı bedava zar gelir."
+      "en": "Your dice become d10 (level 10) and d12 (level 15); if you have none left at Initiative, you get a free die at the start of each turn."
      },
      "status": "calisir",
      "ilkeller": [
@@ -857,7 +857,7 @@
      },
      "description": {
       "tr": "Manevra havuzu genişler, zarlar maksimum etkiyle patlar.",
-      "en": "Manevra havuzu genişler, zarlar maksimum etkiyle patlar."
+      "en": "Your maneuver pool widens and your dice explode for maximum effect."
      },
      "status": "kismi",
      "ilkeller": [
@@ -888,7 +888,7 @@
    },
    "role": {
     "tr": "Ayrı Klon Kontrolü / Çift Sıra",
-    "en": "Ayrı Klon Kontrolü / Çift Sıra"
+    "en": "Separate Clone Control / Two Turns"
    },
    "features": [
     {
@@ -900,7 +900,7 @@
      },
      "description": {
       "tr": "Bonus eylemle gölge klonunu inisiyatif sırasına sokar, onun karesinden vurursun.",
-      "en": "Bonus eylemle gölge klonunu inisiyatif sırasına sokar, onun karesinden vurursun."
+      "en": "As a Bonus Action you add your shadow clone to the Initiative order and strike from its space."
      },
      "status": "calisir",
      "ilkeller": [
@@ -923,7 +923,7 @@
      },
      "description": {
       "tr": "Gölgeyi 1000 ft öteye keşfe gönderirsin; klonun yanından geçene fırsat vurursun.",
-      "en": "Gölgeyi 1000 ft öteye keşfe gönderirsin; klonun yanından geçene fırsat vurursun."
+      "en": "You send your shadow to scout up to 1000 ft away; you make Opportunity Attacks against those who pass your clone."
      },
      "status": "hikaye"
     },
@@ -936,7 +936,7 @@
      },
      "description": {
       "tr": "Dosta saldırıldığında gölgeyi feda ederek o tur saldırıyı tamamen savuşturursun (+3 AC).",
-      "en": "Dosta saldırıldığında gölgeyi feda ederek o tur saldırıyı tamamen savuşturursun (+3 AC)."
+      "en": "When an ally is attacked, you sacrifice your shadow to deflect the attack entirely that turn (+3 AC)."
      },
      "status": "calisir",
      "ilkeller": [
@@ -957,7 +957,7 @@
      },
      "description": {
       "tr": "İnisiyatif tablosuna 2 ayrı gölge klonu birden sürüp sahada tam hakimiyet kurarsın.",
-      "en": "İnisiyatif tablosuna 2 ayrı gölge klonu birden sürüp sahada tam hakimiyet kurarsın."
+      "en": "You field 2 separate shadow clones in the Initiative order at once and take full control of the battlefield."
      },
      "status": "calisir",
      "ilkeller": [
@@ -1241,7 +1241,7 @@
    },
    "role": {
     "tr": "Büyülü Kılıç",
-    "en": "Büyülü Kılıç"
+    "en": "Magic Sword"
    },
    "features": [
     {
@@ -1253,7 +1253,7 @@
      },
      "description": {
       "tr": "Büyücü listesinden büyü atar; 2 silaha mühürlenip silahı eline ışınlarsın.",
-      "en": "Büyücü listesinden büyü atar; 2 silaha mühürlenip silahı eline ışınlarsın."
+      "en": "You cast spells from the Wizard list; you bond with 2 weapons and teleport a bonded weapon to your hand."
      },
      "status": "calisir",
      "ilkeller": [
@@ -1272,7 +1272,7 @@
      },
      "description": {
       "tr": "Tılsım attığın tur Bonus eylemle anında 1 silah vuruşu yaparsın.",
-      "en": "Tılsım attığın tur Bonus eylemle anında 1 silah vuruşu yaparsın."
+      "en": "On a turn when you cast a cantrip, you make 1 weapon attack as a Bonus Action."
      },
      "status": "calisir",
      "ilkeller": [
@@ -1294,7 +1294,7 @@
      },
      "description": {
       "tr": "Vurduğun hedefe attığın büyüye karşı düşman kurtarma zarını dezavantajlı atar.",
-      "en": "Vurduğun hedefe attığın büyüye karşı düşman kurtarma zarını dezavantajlı atar."
+      "en": "A target you have hit has Disadvantage on its saving throw against the spell you cast at it."
      },
      "status": "calisir",
      "ilkeller": [
@@ -1318,7 +1318,7 @@
      },
      "description": {
       "tr": "Seviyeli büyü attığın tur Bonus eylemle anında 1 silah saldırısı yaparsın.",
-      "en": "Seviyeli büyü attığın tur Bonus eylemle anında 1 silah saldırısı yaparsın."
+      "en": "On a turn when you cast a leveled spell, you make 1 weapon attack as a Bonus Action."
      },
      "status": "calisir",
      "ilkeller": [
@@ -1342,7 +1342,7 @@
    },
    "role": {
     "tr": "Komutan / Takım Desteği",
-    "en": "Komutan / Takım Desteği"
+    "en": "Commander / Team Support"
    },
    "features": [
     {
@@ -1354,7 +1354,7 @@
      },
      "description": {
       "tr": "İkinci Soluk bastığında 3 dosta da Fighter seviyen kadar can verirsin.",
-      "en": "İkinci Soluk bastığında 3 dosta da Fighter seviyen kadar can verirsin."
+      "en": "When you use Second Wind, you also restore Hit Points equal to your Fighter level to 3 allies."
      },
      "status": "calisir",
      "ilkeller": [
@@ -1380,7 +1380,7 @@
      },
      "description": {
       "tr": "İkna (Persuasion) yeteneğinde Çifte Yetkinlik (Expertise) kazanırsın.",
-      "en": "İkna (Persuasion) yeteneğinde Çifte Yetkinlik (Expertise) kazanırsın."
+      "en": "You gain Expertise in Persuasion."
      },
      "status": "hikaye"
     },
@@ -1393,7 +1393,7 @@
      },
      "description": {
       "tr": "Action Surge bastığında 1 dosta Tepkiyle anında bedava 1 vuruş yaptırırsın.",
-      "en": "Action Surge bastığında 1 dosta Tepkiyle anında bedava 1 vuruş yaptırırsın."
+      "en": "When you use Action Surge, you let 1 ally make 1 free attack at once with its Reaction."
      },
      "status": "calisir",
      "ilkeller": [
@@ -1417,7 +1417,7 @@
      },
      "description": {
       "tr": "Taarruz hakkı kazanan dost sayısı artar; zar yenilemeyi başarısız müttefike aktarırsın.",
-      "en": "Taarruz hakkı kazanan dost sayısı artar; zar yenilemeyi başarısız müttefike aktarırsın."
+      "en": "More allies gain the free attack, and you can pass your reroll to an ally who failed."
      },
      "status": "calisir",
      "ilkeller": [

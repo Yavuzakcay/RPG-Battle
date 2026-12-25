@@ -1,5 +1,5 @@
 /**
- * Görev METIN-DUZELT PR B (kural sürümü 199): bizim yaratıkların kartında yazan küçük parçaların ortak yardımcıları.
+ * Görev METIN-DUZELT PR B (kural sürümü 200): bizim yaratıkların kartında yazan küçük parçaların ortak yardımcıları.
  * - `buyuleriDagit` (Ten Seals Burst): yaratığın üzerindeki büyüler biter (yarattığı değil, ona işleyen).
  * - `yanilsamaMi` (Attribute 20 Lock, Halo That Burns Veil and Sleep): kendi tarafının koyduğu yanılsama (Mirror Image, Blur…).
  * - `konsantreEngeli` (Void-Lightning Strike): konsantrasyon isteyen büyü kuramaz.

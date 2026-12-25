@@ -224,7 +224,7 @@
        },
        "maxRounds": 10,
        "eski": {
-        "surum": 199,
+        "surum": 200,
         "maxRounds": 1
        }
       }
@@ -5153,7 +5153,7 @@
       "noReactions": true,
       "sure": "ownTurnStart",
       "sureEski": {
-       "surum": 199,
+       "surum": 200,
        "sure": "sourceTurnStart"
       }
      },

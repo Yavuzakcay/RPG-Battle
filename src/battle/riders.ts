@@ -37,7 +37,7 @@ export interface RiderSpec {
   prone?: { maxSize?: string; save?: Save };
   /** Süreli durumlar (elle tanım condition-effects.json'da yoksa). */
   conditions?: Array<{ condition: string; owner?: 'source' | 'target'; end?: 'turnStart' | 'turnEnd'; rounds?: number; saveEnds?: Save; maxRounds?: number;
-    /** Görev METIN-DUZELT PR B: bu kural sürümünün altında geçerli eski süre (Yeti Chilling Gaze: 198 ve altında 1 tur). */
+    /** Görev METIN-DUZELT PR B: bu kural sürümünün altında geçerli eski süre (Yeti Chilling Gaze: 199 ve altında 1 tur). */
     eski?: { surum: number; maxRounds: number } }>;
   /** Durumlardan önce hedefin kurtarma zarı. */
   conditionSave?: Save;

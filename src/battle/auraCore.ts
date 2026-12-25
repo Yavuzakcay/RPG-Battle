@@ -12,7 +12,7 @@
  * Saf; `rng` enjekte.
  */
 import { yakindaOn } from './yakindaSurum';
-import { yanilsamaMi } from './yaratik199';
+import { yanilsamaMi } from './yaratik200';
 import motion from '../../data/hareket.json';
 import { globalRule } from './ruleControl';
 import { ruleVersion } from './ruleVersion';
@@ -62,7 +62,7 @@ export type AuraEffect =
   | { kind: 'pull'; ft: number }
   /** Pasif: aldığı iyileşme bu katsayıyla (Cerbones Faz 2; en düşüğü). */
   | { kind: 'healMult'; mult: number }
-  | { kind: 'cleanse'; conditions: string[]; dice?: string; type?: string; /** Görev METIN-DUZELT PR B (199+ verisi): yanılsamaları da dağıtır. */ yanilsama?: boolean }
+  | { kind: 'cleanse'; conditions: string[]; dice?: string; type?: string; /** Görev METIN-DUZELT PR B (200+ verisi): yanılsamaları da dağıtır. */ yanilsama?: boolean }
   /** KANCA-122 (122+): auradaki yaratık iyileşir (Cuggul Korucusu Ağla Bir; 121 ve altı işlemez). */
   | { kind: 'heal'; dice: string }
   /** GEM-TAM Faz 1 (132+): pasif AC eki (`syncAuras` → `auraAc`; `effectiveAc`). */

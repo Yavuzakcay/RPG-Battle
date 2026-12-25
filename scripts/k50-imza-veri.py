@@ -18,9 +18,9 @@ SURUM_K54B = 27
 SURUM_K54C = 28
 # Görev KANCA-122: Cuggul Korucusu ve Dalgıç (kural sürümü 122; `k122=True` → `surumMin: 122`, `eski122=True` → `surumMax: 121`).
 SURUM_K122 = 122
-# Görev METIN-DUZELT PR A (kural sürümü 198; src/battle/metinDuzeltSurum.ts, test eşitliği denetler): `metin={...}` eylem alanları 198+
-# savaşta kaydın üstüne yazılır (`imza.ts` `specAt`); 197 ve altı eski alanlarla. Kart metinleri sürümsüz.
-SURUM_METIN = 198
+# Görev METIN-DUZELT PR A (kural sürümü 199; src/battle/metinDuzeltSurum.ts, test eşitliği denetler): `metin={...}` eylem alanları 199+
+# savaşta kaydın üstüne yazılır (`imza.ts` `specAt`); 198 ve altı eski alanlarla. Kart metinleri sürümsüz.
+SURUM_METIN = 199
 HEPSI = ['acid', 'bludgeoning', 'cold', 'fire', 'force', 'lightning', 'necrotic', 'piercing', 'poison', 'psychic', 'radiant', 'slashing', 'thunder']
 
 def F(fid, level, tr, en, dtr, den, status='calisir'):
@@ -97,7 +97,7 @@ YUCE_TAHT = {'name': 'Yüce Taht', 'sure': 1, 'resist': HEPSI, 'tempHp': '$lvl2'
 act(s, 'exalted-throne', seviye=15, tur='bonus', kaynak={'id': 'imzaYuceTaht', 'sayi': 1, 'yenilenme': 'long'}, hedef='allies', yaricapFt=30, kendisi=True,
     etki={'name': 'Yüce Taht', 'sure': 10, 'dice': {'die': '$pbHalf', 'sign': 1, 'on': ['attack']}, 'hitDie': '$pbHalf', 'icon': '👑'},
     kendiEtki=YUCE_TAHT, metin={'kendiEtki': {**YUCE_TAHT, 'sure': 10}},
-    ad='Yüce Taht', not_='Sürüm 198+: senin direncin ve tur başı geçici canın da 10 tur (öncesinde bir tur).')
+    ad='Yüce Taht', not_='Sürüm 199+: senin direncin ve tur başı geçici canın da 10 tur (öncesinde bir tur).')
 pas(s, 'crown-presence', 7, {'aura': {'yaricapFt': {'7': 10, '10': 20}, 'save': {'7': 1, '15': 2}, 'yetenekler': ['wis']}},
     'Kurtulma bonusu WIS kurtulmalarına (korku ve büyülenme çoğunlukla WIS); auranın içi savaş başında ve her olayda yenilenir.')
 pas(s, 'undying-throne', 15, {'name': 'Ölümsüz Taht', 'deathWard': True, 'icon': '👑'}, 'Sürüm 28+: tetiklenince 30 ft içindeki dostların sonraki saldırısı avantajlı.')
@@ -212,7 +212,7 @@ act(s, 'lullaby', seviye=3, tur='action', kaynak={'id': 'imzaNinni', **PB}, hede
     yedek={'id': SP, 'maliyet': 1}, yz='kontrol', yzYaklas=True,
     not_='Sürüm 27+: ücretsiz kullanım bitince 1 Büyücülük Puanı. 14. seviyede 2 kat hedef ek puan istemeden (K50 yaklaşımı).')
 SEPET = {'name': 'Sepet', 'sure': 2, 'sureEfsanevi': 1, 'grants': ['Incapacitated'], 'speedZero': True, 'breakOnDamage': True, 'icon': '🧺'}
-# Sürüm 198+: hedef uyur (Unconscious): yakından vuruş kritik, hasar uyandırır.
+# Sürüm 199+: hedef uyur (Unconscious): yakından vuruş kritik, hasar uyandırır.
 SEPET_UYKU = {'etki': {**SEPET, 'grants': ['Incapacitated', 'Unconscious']}}
 act(s, 'basket', seviye=6, tur='action', kaynak={'id': 'imzaSepet', 'sayi': 1, 'yenilenme': 'long'}, hedef='enemy', menzilFt=30,
     save={'yetenek': 'wis', 'dc': ['cha'], 'dezVs': ['Frightened'], 'dezEtki': ['Uykulu']}, cesaret=10,
@@ -261,11 +261,11 @@ act(s, 'ill-luck', seviye=3, tur='bonus', kaynak={'id': 'imzaFal', **PB}, hedef=
 act(s, 'luck-2', seviye=3, tur='bonus', kaynak={'id': 'imzaFal', **PB}, hedef='ally', menzilFt=60, yz='fal',
     etki={'name': 'Uğurlu', 'sure': 2, 'firstRoll': {'mode': 'advantage', 'on': ['attack', 'save']}, 'icon': '⭐'}, ad='Yıldız Falı: Uğur', ozellikAdi='star-reading', k54c=True,
     metin={'etki': {'name': 'Uğurlu', 'sure': 2, 'firstRoll': {'mode': 'advantage', 'on': ['attack', 'save', 'check']}, 'icon': '⭐'}},
-    not_='İlk saldırı ya da kurtulma zarı avantajlı; sürüm 198+ yetenek kontrolü de (src/battle/ilkZar.ts).')
+    not_='İlk saldırı ya da kurtulma zarı avantajlı; sürüm 199+ yetenek kontrolü de (src/battle/ilkZar.ts).')
 act(s, 'ill-luck-2', seviye=3, tur='bonus', kaynak={'id': 'imzaFal', **PB}, hedef='enemy', menzilFt=60, save={'yetenek': 'wis', 'dc': ['cha']}, yz='falDusman',
     etki={'name': 'Uğursuz', 'sure': 2, 'firstRoll': {'mode': 'disadvantage', 'on': ['attack', 'save']}, 'icon': '🌑'}, ad='Yıldız Falı: Uğursuzluk', ozellikAdi='star-reading', k54c=True,
     metin={'etki': {'name': 'Uğursuz', 'sure': 2, 'firstRoll': {'mode': 'disadvantage', 'on': ['attack', 'save', 'check']}, 'icon': '🌑'}},
-    not_='İlk saldırı ya da kurtulma zarı dezavantajlı; sürüm 198+ yetenek kontrolü de (src/battle/ilkZar.ts).')
+    not_='İlk saldırı ya da kurtulma zarı dezavantajlı; sürüm 199+ yetenek kontrolü de (src/battle/ilkZar.ts).')
 act(s, 'comet', seviye=10, tur='action', kaynak={'id': 'imzaKuyruklu', 'sayi': 1, 'yenilenme': 'short'}, hedef='areaEnemies', menzilFt=120, yaricapFt=20, acikHava=True,
     save={'yetenek': 'dex', 'dc': ['cha']}, yari=True, hasar={'zar': {'10': '6d10'}, 'tur': 'radiant'}, ad='Kuyruklu Yıldız', dostlarDahil=True,
     not_='Merkez seçilen düşmanın altıgeni; alandaki dostlar da kurtulma atar.')
@@ -296,8 +296,8 @@ sub(s, 'cleric', 'Birlik Manastırı', 'Unity Monastery', 'Yükü paylaşan: ba�
 act(s, 'forge-bond', seviye=3, tur='bonus', kaynak={'id': 'imzaBag', 'sayi': 'pb', 'yenilenme': 'long'}, hedef='allies', yaricapFt=30, kendisi=True, enCok=3, bag=True,
     etki={'name': 'Bağlı', 'sure': 10, 'icon': '🔗'}, ad='Bağ Kurma', yz='bag', not_='Rahip kendisini de bağlar (3 dosta ek); yeni bağ eskisini bitirir.')
 act(s, 'vigil', seviye=3, tur='action', kullan={'id': 'channelDivinity', 'maliyet': 1}, hedef='bonded', tempHp='$lvl', moral=1, ad='Teselli Nöbeti', yz='nobet')
-pas(s, 'lend-shoulder', 3, {'omuz': {'menzilFt': 30}}, 'Tepki (destek veren Bağlı dostun): başarısız kurtulmaya WIS (en az 1); yalnız başarıya çevirecekse kullanılır. Sürüm 198+: tutmayan saldırı zarına (doğal 1 hariç) ve kontrole de; destek verene sorulur.', k54b=True)
-pas(s, 'common-cure', 8, {'ortakSifa': {'enAz': 1}}, 'Rahibin büyüsüyle (sürüm 198+: her iyileştirmesiyle) bir Bağlı dost iyileşince diğer Bağlı dostlar WIS (en az 1) can kazanır; turda bir; havuzdakilerin payı havuza.', k54b=True)
+pas(s, 'lend-shoulder', 3, {'omuz': {'menzilFt': 30}}, 'Tepki (destek veren Bağlı dostun): başarısız kurtulmaya WIS (en az 1); yalnız başarıya çevirecekse kullanılır. Sürüm 199+: tutmayan saldırı zarına (doğal 1 hariç) ve kontrole de; destek verene sorulur.', k54b=True)
+pas(s, 'common-cure', 8, {'ortakSifa': {'enAz': 1}}, 'Rahibin büyüsüyle (sürüm 199+: her iyileştirmesiyle) bir Bağlı dost iyileşince diğer Bağlı dostlar WIS (en az 1) can kazanır; turda bir; havuzdakilerin payı havuza.', k54b=True)
 pas(s, 'unbroken-union', 17, {'yikilmaz': {'carpan': 2, 'kaynak': 'imzaBirlik'}, 'kaynak': {'id': 'imzaBirlik', 'sayi': 1, 'yenilenme': 'long'}},
     'Tepki (uzun dinlenmede 1): havuz 0\'a düşecekken 2 × seviye canla ayakta; Bağlı dostların Motivasyonu dolar. Bağ sayısının 6\'ya çıkması yok.', k54b=True)
 act(s, 'shared-vitality', seviye=6, tur='action', kaynak={'id': 'imzaHavuz', 'sayi': 1, 'yenilenme': 'long'}, hedef='bonded', ozel='havuz', ad='Birlik Can Havuzu',
@@ -319,7 +319,7 @@ pas(s, 'risen-from-ashes', 14, {'name': 'Küllerden Doğan', 'deathWard': True, 
 pas(s, 'wounded-heart', 3, {'yaraliKalp': {'bolen': 3}}, 'Moral/Yıpranma tavanı normal üst sınırın üçte biri (en az 1); Moral kapalıyken savaşta Yıpranma havuzu (dost düşmesi, korku, ilk kez yarı can, kritik −1; zafer +1).', k54c=True)
 pas(s, 'standing-in-rage', 3, {'name': 'Öfkeyle Ayakta', 'rageHoldsMoral': True, 'icon': '🔥'}, 'Öfkedeyken 0 puanda çökmez; öfke bitince hâlâ 0 ise çöker.', k54c=True)
 pas(s, 'mourning-wrath', 6, {'yas': {'menzilFt': 30, 'kaynak': 'imzaYas'}, 'kaynak': {'id': 'imzaYas', 'sayi': 'pb', 'yenilenme': 'long'}},
-    'Tepki: 30 ft içindeki dost 0 HP (sürüm 198+: doğrudan ölse de) ya da Çökmüş: öfke (kullanım harcamaz) + 2 × seviye geçici can, 1 puan kaybı.', k54c=True)
+    'Tepki: 30 ft içindeki dost 0 HP (sürüm 199+: doğrudan ölse de) ya da Çökmüş: öfke (kullanım harcamaz) + 2 × seviye geçici can, 1 puan kaybı.', k54c=True)
 pas(s, 'used-to-grief-2', 10, {'name': 'Alışkın Acı (ceza yok)', 'noMoralePenalty': True, 'icon': '🔥'}, 'Düşük puan cezaları işlemez.', k54c=True)
 
 # ---------------- Bard: Şair Koleji ----------------
@@ -395,7 +395,7 @@ sub(s, 'paladin', 'Hızır Yemini', 'Oath of Hızır', 'İmdada yetişen', 'Arri
 YOL = {'name': 'Yetişen Yol', 'sure': 1, 'resist': HEPSI, 'icon': '🕊'}
 act(s, 'hastening-road', seviye=20, tur='action', kaynak={'id': 'imzaYetisenYol', 'sayi': 1, 'yenilenme': 'long'}, hedef='allies', yaricapFt=30, kendisi=True,
     etki=YOL, metin={'etki': {**YOL, 'sure': 10}},
-    ad='Yetişen Yol', not_='Sürüm 25+: tur başı dosta ışınlanma (Yetişen Yol: Adım) ve turda bir hasar devralma. Sürüm 198+: 10 tur (öncesinde bir tur).')
+    ad='Yetişen Yol', not_='Sürüm 25+: tur başı dosta ışınlanma (Yetişen Yol: Adım) ve turda bir hasar devralma. Sürüm 199+: 10 tur (öncesinde bir tur).')
 act(s, 'road-step', seviye=20, tur='free', hedef='ally', menzilFt=60, ozel='yolAdimi', ad='Yetişen Yol: Adım', ozellikAdi='hastening-road', k54=True,
     not_='Yetişen Yol sürerken turda bir: 60 ft içindeki dostun yanına ışınlanma (hareket harcamaz).')
 pas(s, 'just-in-time', 3, {'tamZamaninda': {'menzilFt': 15, 'kaynak': 'channelDivinity', 'hasarPayi': 0.5}},
@@ -407,7 +407,7 @@ pas(s, 'aura-hard-times', 7, {'name': 'Dar Gün Aurası', 'icon': '🕊', 'auras
     {'id': 'dar-gun-can', 'name': 'Dar Gün Aurası', 'radiusFt': 10, 'filter': 'allies', 'trigger': 'turnStart', 'effect': {'kind': 'tempHp', 'amount': '$cha', 'belowHalf': True}}]},
     '10 ft aura (K53 auraCore): yarı canın altındaki dostlara ölüm save avantajı ve tur başı CHA (en az 1) geçici can.', k54=True)
 pas(s, 'miracle-in-time', 15, {'mucize': {'menzilFt': 120, 'kaynak': 'imzaMucize', 'pay': 0.5, 'tavanSeviye': 3}, 'kaynak': {'id': 'imzaMucize', 'sayi': 1, 'yenilenme': 'long'}},
-    'Tepki: 120 ft içindeki dost saldırıyla 0 HP\'ye düşünce yanına ışınlanıp 1 HP\'de tutarsın (Motivasyon tam); hasarın yarısı sana (en çok seviye × 3). Sürüm 198+: her hasarla düşene ve doğrudan ölene de (öncesinde yalnız saldırı hasarında).', k54=True)
+    'Tepki: 120 ft içindeki dost saldırıyla 0 HP\'ye düşünce yanına ışınlanıp 1 HP\'de tutarsın (Motivasyon tam); hasarın yarısı sana (en çok seviye × 3). Sürüm 199+: her hasarla düşene ve doğrudan ölene de (öncesinde yalnız saldırı hasarında).', k54=True)
 pas(s, 'oath-spells', 3, {'alwaysPrepared': {'3': ['Cure Wounds', 'Sanctuary'], '5': ['Aid', 'Warding Bond'], '9': ['Beacon of Hope', 'Revivify'], '13': ['Death Ward', 'Guardian of Faith'], '17': ['Mass Cure Wounds', 'Greater Restoration']}},
     'Büyü listesi belgede yok: SRD iyileştirme/koruma büyülerinden seçildi.')
 

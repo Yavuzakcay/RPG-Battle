@@ -135,7 +135,7 @@ export interface ActiveEffect {
   illusionZone?: string;
   suppressed?: Array<{ condition: string; timer?: ConditionTimer; round?: number; by?: string }>;
   /** Görev YAKINDA-SIFIR (136, paket `sonrakiIsabet`): sonraki isabete ek hasar (harcanınca biter), istenirse saldırılara avantaj. */
-  p136Next?: { dice?: string; type?: string; attack?: string; targetId?: string; adv?: boolean };
+  p136Next?: { dice?: string; type?: string; attack?: string; targetId?: string; adv?: boolean; /** 198+: büyü saldırısında ve fırsat saldırısında da (ilk saldırıda harcanır). */ herSaldiri?: boolean };
   /** Görev YAKINDA-SIFIR (136): saldırı zarı eklentisi (paket `sonrakiIsabet.bonus`; `p136hook.ts` `attackMods136`). */
   attackBonus136?: number;
   /** Görev YAKINDA-SIFIR (136, paket `surekliHasar.iyilesinceBiter`): taşıyıcı iyileşince biter (kanama). */
@@ -584,6 +584,8 @@ export interface ActiveEffect {
   deathWard?: boolean;
   /** Görev B2: kendi turunun sonunda biter (Stinking Cloud: o turun sonuna dek Poisoned). */
   untilOwnTurnEnd?: boolean;
+  /** Görev KUCUK-MOTOR 1 (198+): `untilOwnTurnEnd` bu turda (sıra taşıyandayken konmuş etki) işlemez: taşıyanın SONRAKİ turunun sonu. */
+  turAtla?: number;
   /** KANCA-122: taşıyanın bir sonraki turunun başında biter (zarEtkisi `tepkiYok`: "bir sonraki turunun başına kadar"). */
   untilOwnTurnStart?: boolean;
   /** KANCA-122 B3 (Dalgıç Derin Nefes): su soluma (nefes sayacı yok; `breathesWater`). */
@@ -876,9 +878,9 @@ export interface CombatantAttack {
   dostIyilestir?: import('../data/types').DostIyilestir;
   /** NEFES-IKI-KIP eki 2 (Star Flame Breath): hasar hedefin direncini ve bağışıklığını (emme dahil) yok sayar; zayıflık işler. */
   direncYokSay?: true;
-  /** Görev METIN-DUZELT PR B (199+): alandaki dostlar (kendisi hariç) bu kadar geçici can kazanır, hasardan önce. */
+  /** Görev METIN-DUZELT PR B (200+): alandaki dostlar (kendisi hariç) bu kadar geçici can kazanır, hasardan önce. */
   dostGecici?: number;
-  /** Görev METIN-DUZELT PR B (199+): yalnız tuttuğu yaratığa yapılır; değer en büyük hedef boyu. */
+  /** Görev METIN-DUZELT PR B (200+): yalnız tuttuğu yaratığa yapılır; değer en büyük hedef boyu. */
   tuttugu?: import('../data/types').CreatureSize;
   /** NEFES-IKI-KIP: hedefin herhangi bir hasar türüne zayıflığı ve kurtarma dezavantajı bu saldırıda işler. */
   herZayiflik?: true;
@@ -1015,7 +1017,7 @@ export interface Combatant {
   /** Kuyruk K54b: Mevzi İşareti altıgeninde kurtulma bonusu (reducer sonu `syncAuras`). */
   wardSave?: number;
   /** Kuyruk K54b: Omuz Ver: başarısız kurtulmaya bonus verebilecek bağlı dost (reducer sonu `syncAuras`). */
-  /** `hepsi` (METIN-DUZELT, 198+): saldırı ıskasında ve kontrolde de; tepki verilmeden önce destek verene sorulur. */
+  /** `hepsi` (METIN-DUZELT, 199+): saldırı ıskasında ve kontrolde de; tepki verilmeden önce destek verene sorulur. */
   shoulderBy?: { id: string; bonus: number; hepsi?: true };
   /** Kuyruk K54c (Geride Kalan): Moral/Yıpranmanın normal üst sınırı (Yaralı Kalp tavanı üçte bir; eksik puan bundan). */
   yipranmaNormal?: number;
@@ -2041,7 +2043,7 @@ export interface AttackOption {
   hitExtra?: { label: string; expr: string; type: string };
   /** Görev KANCA-122 (122+; paket `ekSaldiri.silah.yakinDezavantajYok`): yanında düşman varken menzilli saldırı dezavantajsız. */
   noAdjacentDis?: boolean;
-  /** Görev METIN-DUZELT PR B (199+): bu silahla kritik eşiği (19: doğal 19–20). */
+  /** Görev METIN-DUZELT PR B (200+): bu silahla kritik eşiği (19: doğal 19–20). */
   critOn?: number;
   /** Görev MAHSER-YOL-A PR2: güçlendirmelerle toplam isabet bonusunun tavanı (Kar Yemini 17). */
   isabetTavan?: number;
@@ -2249,7 +2251,7 @@ export type Command =
       free?: boolean;
       /** Hazırla (Ready, sürüm 90): tutulan büyünün salınması (iç komut; slot hazırlarken harcandı, sıra dışı). Dışarıdan gönderilemez. */
       fromReady?: boolean;
-      /** Görev METIN-DUZELT PR B (199+, iç komut): Spell-Reflecting Crystal Shell'den geri seken büyü (atıcı kendi hedefi olur; dışarıdan reddedilir). */
+      /** Görev METIN-DUZELT PR B (200+, iç komut): Spell-Reflecting Crystal Shell'den geri seken büyü (atıcı kendi hedefi olur; dışarıdan reddedilir). */
       sekti?: true;
       /** K11: Transmuted Spell'in hedef türü. */
       transmute?: string;

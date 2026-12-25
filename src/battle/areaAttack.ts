@@ -214,7 +214,7 @@ export interface AreaSave {
   monster?: { attackName: string; /** NEFES-IKI-KIP (171+): saldırının kendi ek zarları (nefes kipi). */ saveEk?: Array<{ dice: string; type: string }> };
   /** NEFES-IKI-KIP (171+): alandaki dostlar bu kadar HP iyileşir (`areaHealEvents`). */
   dostIyilestir?: DostIyilestir;
-  /** Görev METIN-DUZELT PR B (199+): alandaki dostlara (kendisi hariç) hasardan önce geçici can. */
+  /** Görev METIN-DUZELT PR B (200+): alandaki dostlara (kendisi hariç) hasardan önce geçici can. */
   dostGecici?: number;
   /** NEFES-IKI-KIP: hasar direnci ve bağışıklığı yok sayar. */
   direncYokSay?: true;
@@ -283,7 +283,7 @@ export function areaSaveEvents(state: BattleState, actor: Combatant, pick0: Area
   // Görev KATALOG-GUC-TAM (109+): canavar alan saldırısının ikinci hasar türü (zar bir kez).
   const extraRolls = save.monster && katalog109On(state) && pick.reached.length > 0 ? saveExtraRolls(state, actor, save.monster.attackName, rng, save.monster.saveEk) : [];
   let current = applyEvents(state, events);
-  // Görev METIN-DUZELT PR B (199+): nefesin alanındaki dostlar önce geçici can kazanır (Sigma: Rainbow Burst); hasar ondan düşer.
+  // Görev METIN-DUZELT PR B (200+): nefesin alanındaki dostlar önce geçici can kazanır (Sigma: Rainbow Burst); hasar ondan düşer.
   if (save.dostGecici) {
     const gecici = pick.reached.filter(({ c }) => c.side === actor.side && c.id !== actor.id && (c.tempHp ?? 0) < (save.dostGecici ?? 0))
       .map(({ c }): BattleEvent => ({ type: 'temp_hp', targetId: c.id, amount: save.dostGecici ?? 0, label: save.label }));

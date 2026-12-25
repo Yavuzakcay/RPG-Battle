@@ -1,5 +1,5 @@
 /**
- * Görev METIN-DUZELT PR B (kural sürümü 199): kartında yazıp oyunda olmayan küçük eşya parçaları; savaşçının kendi verisinden okuyan
+ * Görev METIN-DUZELT PR B (kural sürümü 200): kartında yazıp oyunda olmayan küçük eşya parçaları; savaşçının kendi verisinden okuyan
  * yardımcılar. Yaprak modül (motor modüllerini içe aktarmaz): `create.ts`, `features.ts`, `objectMotion.ts`, `commands.ts` okur.
  */
 import { metinDuzelt2On } from './metinDuzelt2Surum';

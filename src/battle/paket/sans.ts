@@ -18,6 +18,8 @@ const ON: Record<string, On> = { saldiri: 'attack', kurtulma: 'save', kontrol: '
 export interface PkSans {
   holderId: string;
   kind: 'muhur' | 'zorla' | 'yenile';
+  /** Görev KUCUK-MOTOR 1 (198 verisi): zorla sonuç yerine düşmanın tutan zarı yeniden atılır. */
+  yeniden?: boolean;
   /** P9 yenile: iki zar, iyisi. */
   twice?: boolean;
   /** YAKINDA-SIFIR Tur 4 (zarYenile `mod: arti`): başarısız zara sabit ek (yalnız başarıya çevirecekse) ya da zar. */
@@ -92,7 +94,7 @@ export function paketSansOf(state: BattleState, c: Combatant): PkSans[] {
       const k = p.kaynak as { id: string } | undefined;
       if (k && (h.resources[resKey(h, k.id)] ?? 0) <= 0) continue;
       const on = ((p.testler as string[] | undefined) ?? ['saldiri', 'kurtulma', 'kontrol']).map((x) => ON[x] as On);
-      out.push({ holderId: h.id, kind: 'zorla', foe: kim === 'dusman', on, label: (p.ad as string | undefined) ?? f.ad, reaction: true, ...(k ? { resource: resKey(h, k.id) } : {}) });
+      out.push({ holderId: h.id, kind: 'zorla', foe: kim === 'dusman', on, label: (p.ad as string | undefined) ?? f.ad, reaction: true, ...(p.yenidenAt === true ? { yeniden: true } : {}), ...(k ? { resource: resKey(h, k.id) } : {}) });
     }
   }
   return out;
@@ -122,7 +124,7 @@ export function paketChances(c: Combatant, on: On): ExtraDie[] {
         out.push({ label: s.label, die: `d20=${v.v}`, sign: 1, reroll: s.foe ? 'setSpoil' : 'set', rerollBonus: v.v, single: true, effectId: v.effectId, holderId: s.holderId, ...(s.resource ? { resource: s.resource } : {}) });
       }
     } else {
-      out.push({ label: s.label, die: s.foe ? '✗' : '✓', sign: 1, reroll: s.foe ? 'forceFail' : 'success', effectId: `pk-zorla:${s.holderId}`, holderId: s.holderId, reaction: true, ...(s.resource ? { resource: s.resource } : {}) });
+      out.push({ label: s.label, die: s.yeniden ? 'd20' : s.foe ? '✗' : '✓', sign: 1, reroll: s.yeniden ? 'rerollSpoil' : s.foe ? 'forceFail' : 'success', ...(s.yeniden ? { ask: true } : {}), effectId: `pk-zorla:${s.holderId}`, holderId: s.holderId, reaction: true, ...(s.resource ? { resource: s.resource } : {}) });
     }
   }
   return out;

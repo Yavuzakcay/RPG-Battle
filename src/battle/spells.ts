@@ -1,6 +1,6 @@
 /** Büyü yapma: slot harcama, saldırı ve save büyüleri, iyileştirme, durumlar. */
-import { konsantreEngeli } from './yaratik199';
-import { esyaBuyuIsabeti, esyaBuyuKipi, esyaBuyuSonrasi } from './esyaSaldiri199';
+import { konsantreEngeli } from './yaratik200';
+import { esyaBuyuIsabeti, esyaBuyuKipi, esyaBuyuSonrasi } from './esyaSaldiri200';
 import { dirilisYeri } from './dirilis';
 import { tekParca, vurusParcalari } from './elmasKabuk';
 import { yakindaOn } from './yakindaSurum';
@@ -108,6 +108,9 @@ import { oneDieBonus, SKIP_ALL, usedOnce, type OnceSkip } from './oneDieBonus';
 import { buyucu93On } from './buyucu93Surum';
 import { esya180On } from './esya180Surum';
 import { outOfTimeSpellEvents } from './katalog110';
+import { zarDezavantaji } from './reactionHooks';
+import { buyuIsabetEvents } from './hitHooks';
+import { sonrakiAvantaj, sonrakiAvantajBitti } from './paket/p136hook';
 import { counterspellCheck, cuttingWordsDamage, damagedReactions, hitReactions, hunterDefenseEvents, targetedReactions } from './reactions';
 import { resourceLeft } from './types';
 import { resourceDef } from '../rules/classFeatures';
@@ -711,7 +714,7 @@ function executeCastAt(state: BattleState, actor00: Combatant, cmd: CastCommand,
 }
 
 function executeCastWith(state: BattleState, actor: Combatant, cmd: CastCommand, spell: Spell, rng: Rng): CommandResult {
-  // Görev METIN-DUZELT PR B (199+): Void-Lightning Strike'ın çarptığı büyücü 1 tur konsantrasyon sürdüremez (yuva harcanmaz).
+  // Görev METIN-DUZELT PR B (200+): Void-Lightning Strike'ın çarptığı büyücü 1 tur konsantrasyon sürdüremez (yuva harcanmaz).
   const kesik = spell.concentration ? konsantreEngeli(state, actor) : undefined;
   if (kesik) return fail(`${kesik.name}: konsantrasyon isteyen büyü yapılamaz.`);
   // GECE-KATALOG-KALAN (110+): Out-of-Time Storm doğrudan hedef alınan büyüyü (turda bir, saldırı iptaliyle ortak hak) boşa çıkarır.
@@ -770,7 +773,7 @@ function executeCastWith2(state: BattleState, actor: Combatant, cmd: CastCommand
   const watched = !cmd.metamagic?.includes('subtle') && Object.values(state.combatants).some((c) => c.side !== actor.side && c.reactions?.some((r) => r.kind === 'counterspell'))
     // Kuyruk P9: ek paket tepkisi `dusmanBuyuAtiyor` (büyü yapılırken kancası `registerCastHook`).
     || (!cmd.metamagic?.includes('subtle') && Object.values(state.combatants).some((c) => c.side !== actor.side && c.paket?.ozellikler.some((f) => f.ilkeller.some((p) => p.tur === 'tepki' && p.olay === 'dusmanBuyuAtiyor'))))
-    // Görev METIN-DUZELT PR B (199+): Spell Eater (Spelltoad) tepki değil: karşı tarafta büyüyü izleyen başka kimse yokken de işler.
+    // Görev METIN-DUZELT PR B (200+): Spell Eater (Spelltoad) tepki değil: karşı tarafta büyüyü izleyen başka kimse yokken de işler.
     || (metinDuzelt2On(state) && Object.values(state.combatants).some((c) => c.side !== actor.side && !!yeniOzel(state, c)?.buyuYiyen));
   if (!watched) return castSpell(state, actor, cmd, spell, rng);
   const saldiri = saldiriSuzgeciAl();
@@ -1202,6 +1205,8 @@ function castSpell(state: BattleState, actor: Combatant, cmd: CastCommand, spell
     let ev: BattleEvent;
     let gh: GiantHit | null = null;
     let esyaEk: ReturnType<typeof esyaBuyuIsabeti> = null;
+    // 198+: ıskayla gelen karşılık (Psişik Kalkan) ve bu saldırıda harcanan "sonraki saldırı" avantajı.
+    let zarSonrasi: BattleEvent[] = [];
     if (m.kind === 'attack') {
       const sc = sightConditions(actor, t, current, !rangedSpell);
       const sources = [
@@ -1217,11 +1222,17 @@ function castSpell(state: BattleState, actor: Combatant, cmd: CastCommand, spell
         ...traitSources(current, actor, t).filter((x) => x.reason !== 'Steady Aim'),
         // Görev SORCERER: Innate Sorcery etkinken büyü saldırısında avantaj.
         ...(innateFor(current, actor, spell.name) ? [{ effect: 'advantage' as const, reason: 'Innate Sorcery' }] : []),
+        ...sonrakiAvantaj(current.combatants[actor.id]),
       ];
-      // Görev METIN-DUZELT PR B (199+): "saldırına ekle" diyen eşya güçleri büyü saldırısında da (`esyaSaldiri199.ts`).
+      // Görev METIN-DUZELT PR B (200+): "saldırına ekle" diyen eşya güçleri büyü saldırısında da (`esyaSaldiri200.ts`).
       const esyaci = current.combatants[actor.id] ?? actor;
       const esyaKip = esyaBuyuKipi(current, esyaci, t, { label: spell.name, ranged: rangedSpell });
+      // Eşyanın kaynakları tepkiden önce: eşyadan zaten dezavantajlı saldırıda tepki sorulmaz.
       if (esyaKip) sources.push(...esyaKip.sources);
+      // Görev KUCUK-MOTOR 1 (198+): tepkiyle dezavantaj (her ışın ayrı saldırı; tepki tek ışına).
+      const dez = zarDezavantaji(current, actor, t, elusiveFilter(t, sources), { melee: !rangedSpell, ranged: rangedSpell, label: spell.name }, rng);
+      if (dez) { sources.push(dez.source); events.push(...dez.events); current = applyEvents(current, dez.events); }
+      const dT = dez ? current.combatants[t.id] as Combatant : t;
       const mode = combineModes(elusiveFilter(t, sources));
       // Görev YAKINDA-SIFIR Tur 5 (136+): eliksir kritik eşiği büyü saldırısında da (`pkCritOn`, eliksir etkisi).
       const crit136 = yakindaOn(current) ? Math.min(20, ...(actor.effects ?? []).filter((e) => e.eliksir136).map((e) => e.pkCritOn ?? 20)) : 20;
@@ -1273,7 +1284,7 @@ function castSpell(state: BattleState, actor: Combatant, cmd: CastCommand, spell
       const ac = effectiveAc(current, t) + cover;
       // Hedefin isabet tepkisi (Shield, Parry, Uncanny Dodge; Görev R1).
       const hr = res.hit ? hitReactions(current, {
-        attacker: actor, target: t, label: spell.name, total: res.total, ac, critical: res.critical, melee: !rangedSpell, ranged: rangedSpell,
+        attacker: actor, target: dT, label: spell.name, total: res.total, ac, critical: res.critical, melee: !rangedSpell, ranged: rangedSpell,
         damage: adj.amount + bonus.extras.reduce((n, x) => n + x.applied, 0), damageType: m.damageType ?? '',
       }, rng) : null;
       zihinHitEnd(zihinPrev);
@@ -1294,7 +1305,7 @@ function castSpell(state: BattleState, actor: Combatant, cmd: CastCommand, spell
       const total = hit ? hr?.damage ?? 0 : miss?.amount ?? 0;
       if (hr?.events.length) { events.push(...hr.events); current = applyEvents(current, hr.events); }
       if (miss?.events.length) { events.push(...miss.events); current = applyEvents(current, miss.events); }
-      const fx = damageEffects(t, total, m.damageType ?? '', hit && res.critical, rng, t.sakatlikOn && hit ? dominantType([{ amount: adj.amount, type: m.damageType }, ...bonus.extras.map((x) => ({ amount: x.applied, type: x.type }))]) : undefined, miss ? tekParca(miss.raw, miss.amount, m.damageType) : vurusParcalari(raw, adj.amount, m.damageType, bonus.extras));
+      const fx = damageEffects(dT, total, m.damageType ?? '', hit && res.critical, rng, t.sakatlikOn && hit ? dominantType([{ amount: adj.amount, type: m.damageType }, ...bonus.extras.map((x) => ({ amount: x.applied, type: x.type }))]) : undefined, miss ? tekParca(miss.raw, miss.amount, m.damageType) : vurusParcalari(raw, adj.amount, m.damageType, bonus.extras));
       ev = {
         type: 'attack_resolved', actorId: actor.id, targetId: t.id, label: spell.name, mode,
         reasons: sources.map((s) => s.reason), d20: res.d20.rolls, natural: res.d20.kept, total: res.total,
@@ -1306,6 +1317,7 @@ function castSpell(state: BattleState, actor: Combatant, cmd: CastCommand, spell
         ...(hr?.reacted ? { reacted: hr.reacted } : {}),
         ...(res.extra ? { bonusDice: res.extra } : {}),
       };
+      zarSonrasi = [...(dez && !hit ? dez.kacinca : []), ...sonrakiAvantajBitti(current.combatants[actor.id])];
     } else {
       const d0 = rollDice(expr, rollTag(rng, { kind: 'damage', by: actor.id }));
       // Görev B93 (sürüm 93+): Empowered Spell dartın zarında da; tek-zar eki ilk darta.
@@ -1329,8 +1341,13 @@ function castSpell(state: BattleState, actor: Combatant, cmd: CastCommand, spell
       };
     }
     if (gh && ev.type === 'attack_resolved' && ev.hit) { events.push(...gh.before); current = applyEvents(current, gh.before); }
-    events.push(ev);
-    current = applyEvents(current, [ev]);
+    events.push(ev, ...zarSonrasi);
+    current = applyEvents(current, [ev, ...zarSonrasi]);
+    // Görev KUCUK-MOTOR 1 (198+): büyü saldırısı isabeti (paket `isabet` + `buyuSaldirisi`).
+    if (m.kind === 'attack' && ev.type === 'attack_resolved' && ev.hit) {
+      const bi = buyuIsabetEvents(current, actor.id, t.id, { melee: !rangedSpell, ranged: rangedSpell }, rng);
+      if (bi.length) { events.push(...bi); current = applyEvents(current, bi); }
+    }
     if (gh && ev.type === 'attack_resolved' && ev.hit) { const ga = gh.after(current); events.push(...ga); current = applyEvents(current, ga); }
     if (esyaEk?.after.length && ev.type === 'attack_resolved' && ev.hit) { const ea = esyaBuyuSonrasi(current, actor.id, esyaEk.after, ev); events.push(...ea.events); current = ea.state; }
     // Görev B1: isabetten sonra kalan etki (Acid Arrow, Heat Metal) ve can emme (Vampiric Touch).

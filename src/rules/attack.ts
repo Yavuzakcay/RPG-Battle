@@ -31,7 +31,8 @@ export interface ExtraDie {
     /** Görev P6 (ek paket): `set` doğal zar `rerollBonus` sayılır (zar mührü; başarıya çevirecekse), `natFloor` doğal zar en az
      * `rerollBonus` (d20 alt sınırı; başarıya çevirecekse), `setSpoil` başarılı zarın doğalı `rerollBonus` olur (düşmana mühür;
      * bozacaksa), `forceFail` başarılı test başarısız sayılır (zorla sonuç). */
-    | 'set' | 'natFloor' | 'setSpoil' | 'forceFail';
+    | 'set' | 'natFloor' | 'setSpoil' | 'forceFail'
+    /** Görev KUCUK-MOTOR 1 (198): düşmanın tutan zarı yeniden atılır, yeni zar geçerli (sahibine sorulur). */ | 'rerollSpoil';
   /** Kuyruk 19 (`plus`): sahibinin tepki havuzu ve kalan (kullanılınca bir azalır). */
   pool?: { id: string; remaining: number };
   /** Kuyruk 19 (Halfling Luck): yalnızca doğal 1'de. */
@@ -102,7 +103,7 @@ export function secondChance(
     }
   }
   // Kuyruk 19 (`plus`, Burst of Ingenuity): sabit ek yalnızca başarıya çevirecekse seçilir.
-  const x = (extra ?? []).find((e) => e.reroll && !['floor', 'onSuccess', 'worse', 'set', 'natFloor', 'setSpoil', 'forceFail'].includes(e.reroll) && (!e.onNatural1 || fail.natural === 1) && !(e.dogal1Yok && fail.natural === 1) && (!e.against || e.against.some((c) => fail.against?.includes(c)))
+  const x = (extra ?? []).find((e) => e.reroll && !['floor', 'onSuccess', 'worse', 'set', 'natFloor', 'setSpoil', 'forceFail', 'rerollSpoil'].includes(e.reroll) && (!e.onNatural1 || fail.natural === 1) && !(e.dogal1Yok && fail.natural === 1) && (!e.against || e.against.some((c) => fail.against?.includes(c)))
     && (e.reroll !== 'plus' || fail.total + (e.rerollBonus ?? 0) >= fail.need)
     && !(e.skipHopeless && (e.reroll === 'onFail' ? fail.total + diceMax(e.die) : fail.total - fail.natural + 20 + (e.rerollBonus ?? 0)) < fail.need));
   if (!x) return null;
@@ -226,6 +227,11 @@ export function resolveAttack(input: AttackInput, rng: Rng): AttackResult {
     const spoil = spoilChance(input.extra, { total, need: input.targetAc, kind: 'attack', natural }, rng);
     if (spoil) { total = spoil.total; extra.push(spoil.entry); hit = false; }
   }
+  // Görev KUCUK-MOTOR 1 (198): tutan zar (kritik dahil) yeniden atılır; yeni zar geçerlidir.
+  if (hit) {
+    const yeni = yenidenAttir(input.extra, { total, natural, bonus: input.attackBonus, need: input.targetAc, kind: 'attack', mode: input.mode }, rng);
+    if (yeni) { natural = yeni.natural; total = yeni.total; extra.push(yeni.entry); hit = crit(natural) || (natural !== 1 && total >= input.targetAc); }
+  }
   const critical = !input.noCrit && (crit(natural) || (hit && !!input.autoCritical));
   const roll = () => withMinDie(rollDice(input.damage, rollTag(rng, { kind: 'damage' }), critical), input.minDie);
   const first = hit ? roll() : null;
@@ -289,6 +295,21 @@ export function spoilChance(extra: ExtraDie[] | undefined, ok: { total: number; 
   return { total: ok.total - v, entry: { label: x.label, die: x.die, value: -v, ...(x.holderId ? { holderId: x.holderId } : {}), ...(x.resource ? { resource: x.resource } : {}) } };
 }
 
+/**
+ * Görev KUCUK-MOTOR 1 (198; paket `zorlaSonuc.yenidenAt`, Vakit Kaydırma): düşmanın tutan zarını sahibi tepkiyle yeniden attırır
+ * (kipi aynı); yeni zar geçerlidir (yine tutabilir). Karar sahibine sorulur (tetik `boon`; öneri: kullan).
+ */
+export function yenidenAttir(extra: ExtraDie[] | undefined, ok: { total: number; natural: number; bonus: number; need: number; kind: RollKind; mode: RollMode }, rng: Rng): { total: number; natural: number; entry: RolledExtra } | null {
+  const x = (extra ?? []).find((e) => e.reroll === 'rerollSpoil');
+  if (!x) return null;
+  const answer = askReaction(rng, { reactorId: x.holderId ?? '', trigger: 'boon', sourceId: x.holderId,
+    info: { label: x.label, total: ok.total, ac: ok.need }, options: [{ id: 'use', name: x.label }], suggested: { option: 'use' } });
+  if (answer?.option !== 'use') return null;
+  const natural = rollD20(ok.mode, rollTag(rng, { kind: ok.kind, bonus: ok.bonus })).kept;
+  const total = ok.total - ok.natural + natural;
+  return { total, natural, entry: { label: x.label, die: 'd20', value: total - ok.total, ...(x.holderId ? { holderId: x.holderId } : {}), ...(x.resource ? { resource: x.resource } : {}), ...(x.reaction ? { reaction: true } : {}) } };
+}
+
 /** Save çözümleme: toplam DC'ye eşit veya büyükse başarılı. */
 export function resolveSave(input: SaveInput, rng: Rng): SaveResult {
   if (input.autoFail) return { d20: null, total: null, success: false };
@@ -309,6 +330,8 @@ export function resolveSave(input: SaveInput, rng: Rng): SaveResult {
     }
     const spoil = total >= input.dc ? spoilChance(input.extra, { total, need: input.dc, kind: 'save', natural: d20.kept }, rng) : null;
     if (spoil) { total = spoil.total; extra.push(spoil.entry); }
+    const yeni = total >= input.dc ? yenidenAttir(input.extra, { total, natural: d20.kept, bonus: input.modifier, need: input.dc, kind: 'save', mode: input.mode }, rng) : null;
+    if (yeni) { total = yeni.total; extra.push(yeni.entry); }
   }
   return { d20, total, success: total >= input.dc, ...(extra.length ? { extra } : {}) };
 }

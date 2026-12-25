@@ -24,7 +24,7 @@ import { distance, neighbors, offsetToAxial, type Offset } from '../rules/hex';
 import type { BattleEvent, BattleState, Combatant, MapObject } from './types';
 import { ftToHex, hexToFt, adjacentFt, type HexScaleSrc } from '../rules/hexScale';
 import { nesneUzak166 } from './mesafe166';
-import { firlatmaEki } from './esya199';
+import { firlatmaEki } from './esya200';
 
 export const OBJECT_MOTION = data;
 type Weight = keyof typeof data.agirlik;
@@ -112,7 +112,7 @@ export const throwRangeFt = (o: MapObject, s?: BattleState): number => {
  * 3d6 kuvvet) bir kez atılır; yaratık hasarı alır, nesne de aynı hasarı (kırılabilir) ve yaratığın yanındaki boş altıgene
  * düşer. Hedef boşsa nesne oraya iner. Geçersizse neden.
  */
-export function throwObject(state: BattleState, from: Offset, objectId: string, to: Offset, by: string, rng: Rng, hit?: { dice: string; type: string; /** 199+: fırlatmaya eklenen eşya zarları. */ ek?: string[] }, rangeFt?: number): { problem: string } | { events: BattleEvent[] } {
+export function throwObject(state: BattleState, from: Offset, objectId: string, to: Offset, by: string, rng: Rng, hit?: { dice: string; type: string; /** 200+: fırlatmaya eklenen eşya zarları. */ ek?: string[] }, rangeFt?: number): { problem: string } | { events: BattleEvent[] } {
   if (!objectMotionOn(state)) return { problem: 'Nesne hareketi kapalı.' };
   const obj = objOf(state, objectId);
   if (!obj) return { problem: 'Nesne yok.' };

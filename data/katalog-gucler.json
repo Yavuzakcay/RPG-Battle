@@ -267,7 +267,7 @@
      }
     ]
    },
-   "s199": {
+   "s200": {
     "pasif": {
      "immune": [
       "Blinded",
@@ -430,7 +430,7 @@
     "kusatma": true,
     "yakalamaSiniri": 8
    },
-   "s199": {
+   "s200": {
     "pasif": {
      "freeMove": true,
      "immune": [
@@ -568,7 +568,7 @@
     "kusatma": true,
     "yakalamaSiniri": 8
    },
-   "s199": {
+   "s200": {
     "pasif": {
      "freeMove": true,
      "immune": [
@@ -775,7 +775,7 @@
      "truesight": 120
     }
    },
-   "s199": {
+   "s200": {
     "auralar": [
      {
       "id": "halo-cleanse",
@@ -1015,7 +1015,7 @@
      "truesight": 120
     }
    },
-   "s199": {
+   "s200": {
     "auralar": [
      {
       "id": "halo-cleanse",
@@ -1541,7 +1541,7 @@
    "eskiAdlar": {
     "Psychic Breath": "Jade Beam"
    },
-   "s199": {
+   "s200": {
     "auralar": [
      {
       "id": "attr20-int",
@@ -1640,7 +1640,7 @@
    "eskiAdlar": {
     "Psychic Breath": "Jade Beam"
    },
-   "s199": {
+   "s200": {
     "auralar": [
      {
       "id": "attr20-int",
@@ -2773,7 +2773,7 @@
    "eskiAdlar": {
     "Force Breath": "Violet Soundwave"
    },
-   "s199": {
+   "s200": {
     "ozel": {
      "binekBag": {
       "name": "Mücevher Binek Bağı",
@@ -2850,7 +2850,7 @@
    "eskiAdlar": {
     "Force Breath": "Violet Soundwave"
    },
-   "s199": {
+   "s200": {
     "ozel": {
      "binekBag": {
       "name": "Mücevher Binek Bağı",
@@ -2997,7 +2997,7 @@
      }
     }
    },
-   "s199": {
+   "s200": {
     "yetenekler": {
      "golden-judgment": {
       "area": {
@@ -3217,7 +3217,7 @@
       "noReactions": true,
       "sure": "ownTurnStart",
       "sureEski": {
-       "surum": 199,
+       "surum": 200,
        "sure": "sourceTurnStart"
       }
      },

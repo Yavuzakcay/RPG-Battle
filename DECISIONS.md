@@ -2,7 +2,7 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
-## METIN-DUZELT PR A: bizim 13 alt sınıf (2026-12-25; kural sürümü 198, kayıt sürümü aynı)
+## METIN-DUZELT PR A: bizim 13 alt sınıf (2026-12-25; kural sürümü 199, kayıt sürümü aynı)
 
 - **Kapsam:** METIN-DENETIM-2 raporunun 1. grubu: kartında yazıp oyunda olmayan 24 satır ve oyunda olup kartta yazmayan 17 satır. Hepsi kapandı; satır başına sonuç raporun son sütununda. `icerik/ek-*.json` ve `src/battle/paket/` değişmedi. Katalog eşyaları ve yaratıklar PR B'de.
 - **İki motor hatası:**
@@ -21,10 +21,47 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Gece Şiiri ve Gök Rehberi:** Game Master kurulumundaki "Herkes uzun dinlensin" de kamp sayılır (Gök Rehberi seçili harita tamamen kapalı değilse). Karakter listesindeki tek kişilik dinlenme sayılmaz.
 - **Oyunda karşılığı olmayanlar** (dil, kılık değiştirme, Herbalism Kit): kartta "Savaş dışı: …"; yeni sistem kurulmadı.
 - **Kartın devamı görünür:** oluşturucudaki güç satırı yalnız ilk cümleyi gösteriyordu; kart daha uzunsa tamamı satırdaki ⓘ'de (bütün alt sınıflarda). Hak, bedel ve menzil bilgisi böylece yalnız Dungeondex'te kalmaz.
-- **Veri biçimi:** sürümlü eylem alanları `data/imza.json` kaydında `metin` (198+ kaydın üstüne yazılır); tek kaynak `scripts/k50-imza-veri.py`.
+- **Veri biçimi:** sürümlü eylem alanları `data/imza.json` kaydında `metin` (199+ kaydın üstüne yazılır); tek kaynak `scripts/k50-imza-veri.py`.
 - **Bilinen, değiştirilmeyen:** Moral kapalıyken umudu 0'da öfkesi biten Geride Kalan'ı çoğu zaman kimse kaldıramıyor, savaşın sonuna dek yerinde kalıyor. Kart artık bunu söylüyor; kuralı değiştirmek kullanıcı kararı.
-- **Regresyon:** bu alt sınıflar yokken 198 = 197 (Çöl, Kale, Mağara, Orman 5 ft; Orman 3 ft). Denge ölçülmedi.
+- **Regresyon:** bu alt sınıflar yokken 199 = 198 (Çöl, Kale, Mağara, Orman 5 ft; Orman 3 ft). Denge ölçülmedi.
 - **Doğrulama:** typecheck, ilgili testler, içe aktarma testleri, aktarıcı tür denetimi, build (ana parça 497,26 / 500 kB). check:harita ve check:ses atlandı (ilgisiz).
+
+## KUCUK-MOTOR 1: dokuz alt sınıf işi (2026-12-25; kural sürümü 198, kayıt ve oda protokolü sürümü aynı)
+
+- **Kapsam (kullanıcı kararı):** denetimde "Küçük motor işi" diye ayrılan 23 madde üç PR'da; bu ilki, 1–9. maddeler. Ölçü Türkçe kart.
+- **Gerçek dezavantaj:** Kör Eden Parıltı, Koruyucu Hale, Karanlık Geçiş ve Psişik Kalkan isabet eden saldırıyı kesin ıskaya çeviriyordu. Artık zar atılmadan önce sorulur, saldırı dezavantajlı atılır; tepki sonuç ne olursa olsun harcanır (SRD tepki kalıbı). Saldırı zaten dezavantajlıysa sorulmaz; avantajı götürür. Çok ışınlı büyüde her ışın ayrı saldırıdır, tepki bir ışına yeter. Silah, canavar, fırsat, hazırlanan ve büyü saldırısı aynı yoldan.
+- **Psişik Kalkan:** bu tepkiyle ıskalatınca sahibinin sonraki saldırısı (silah ya da büyü) avantajlı, bir kez.
+- **Büyü saldırısı isabeti:** Gecikmeli Darbe ve Korku Kılığı bütün büyü saldırılarında (başka sınıfın büyüsü, Hazırla ile salınan, Vampiric Touch'ın yinelenen vuruşu).
+- **Tek mühür:** Gecikmeli Darbe'de hedefte tek mühür; hangi yolla ve hangi Paradoks vurursa vursun yenisi eskisinin yerine geçer.
+- **"Sonraki turunun sonu":** Küllerinden Doğuş körlüğü, Korku Kılığı ve Gecikmeli Darbe taşıyanın kendi SONRAKİ turunun sonunda biter; kendi turunda konduysa o tur sayılmaz.
+- **Gerçek Charmed:** Gölge İrfanı ve Peri Cazibesi'nde büyülenen sahibine saldıramaz. Peri Cazibesi iki düğme (Korkut, Büyüle), hak ortak.
+- **Küllerinden Doğuş savaşta bir kez** (kullanıcı kararı); Şifa Pınarı bedeli aynı.
+- **Kara Sayıklama:** tur sonunda tek WIS zarı üç durumu birden bitirir.
+- **Vakit Kaydırma:** düşmanın tutan saldırı ya da kurtarma zarı kesin başarısız sayılmaz, yeniden atılır; yeni zar geçerlidir (kritik de gidebilir, gelebilir). Sahibine sorulur.
+- **Anka Kıyameti (madde 10) yapılmadı** (kullanıcı kararı): 0 HP'de infilak ve hemen %50 canla kalkma kalır; kart "sonraki tur" diyordu, metin düzeldi.
+- **Dokunulmayan:** kesin ıskayı kullanan öbür beş özellik (Taş Perde, Zırh Kıran Lanet, Kader Saptırma, Sahte Ben, Siper Ezgisi) onaylı listede yoktu, aynı.
+- **Eski kayıtlar:** yeni davranış yalnız paketin `s198` katmanında; 197 ve altında başlamış savaş aynen sürer.
+- **Denge:** ölçülmedi; güçlenen ve zayıflayan alt sınıflar `DENGE.md`'de tek liste.
+- **Doğrulama:** `src/battle/kucukMotor198.test.ts` (her madde gerçek motorla, 197 karşılaştırması, replay), regresyon `src/sim/kucukMotor198Regresyon.test.ts` (dokunulan alt sınıf yokken 198 = 197), typecheck, aktarıcı denetimi, build. check:harita ve check:ses atlandı (ilgisiz).
+## ALT-SINIF-VERI-1 PR 4: paket açıklamalarının İngilizcesi (2026-12-25; yalnız metin, kural, kayıt ve oda protokolü sürümü aynı)
+
+- **Kapsam:** `icerik/ek-*.json`'da İngilizcesi Türkçe kalan 286 açıklama ve 95 alt sınıf rolü çevrildi (görev yazılırken 350 açıklamaydı; aradaki 64'ü önceki PR'larda kartlarıyla çevrildi). Türkçe metin, ad, ilkel ve etiket değişmedi.
+- **Ölçü Türkçe kart:** sayı, menzil, süre ve hak aynen; kartta olmayan bilgi eklenmedi. Oyunun kartın bir kısmını yapmadığı satırlarda çeviri de kartı izler (durum `ALT-SINIF-METIN-DENETIM.md`).
+- **Tek fark:** Soy Duvarı'nı eski adıyla (Ruh Kalkanı) anan Yansıyan Hınç'ın İngilizcesi bugünkü adı yazar (Lineage Wall); "GM onayıyla" → "with the Game Master's approval".
+- **Kilit testi `src/content/paketEn.test.ts`:** açıklama ya da rolün `en`'i boş, `tr` ile aynı ya da Türkçe harfliyse kırmızı. Adlar kapsam dışı; iki dilde aynı kalan özel ad `OZEL` listesinde (Gülbank).
+- **Doğrulama:** typecheck, içerik ve ekran testleri, `check:icerik`, build. check:harita ve check:ses atlandı (ilgisiz).
+## GORUNUM-SIRASI: savaş ekranı sonucu zar durmadan göstermez (2026-12-25; yalnız görünüm, kural, kayıt ve oda protokolü sürümü aynı)
+
+- **Hata:** zarlar dönerken can çubuğu düşmüş, ölen düşman kaybolmuş, durum rozeti ve büyünün alevi belirmiş oluyordu; hasar sayısı ve ✔/✖ işareti ise zardan sonra geliyordu.
+- **İki durum:** `state` motorun güncel hâli (tıklama, hedef seçimi, menü, önizleme, Game Master düğmeleri), `gosterilen` haritaya çizilen hâl (`src/ui/gorunumSirasi.ts`). Motor, kayıt ve oda bunu bilmez.
+- **An:** yeni gecikme yok; her yaratık kendi hasar sayısının ya da işaretinin var olan anında yeni hâline geçer. Çok vuruşta can her vuruşta ayrı iner. Yaratılan ya da kalkan zemin, yüzey patlaması ve bulunma tozu zarlar durunca; vurulan nesne kendi olayında.
+- **Beklemeyenler:** yaratığın kendi yürüyüşü, atlaması, ışınlanması. İtilme, düşme ve sürüklenme sonuçla birlikte.
+- **Gizlilik:** gizlenen düşman hemen kaybolur, bulunan düşman zarından önce belirmez. Odanın gizli can ayarı çizilen hâle de uygulanır.
+- **Hemen son hâl:** yeni komut, gizli sekme, açık zar ya da tepki istemi (fiziksel zar), savaşın bitmesi, kayıt açma, odaya dönüş, kapalı zar animasyonu.
+- **Bilinen sınır:** "Düşmanlar oynasın" zincirinde sonraki düşmanın komutu 0,2–0,3 sn sonra gelir ("yeni komutta hemen son hâl"), bu yüzden önceki düşmanın sonucu zarından önce görünür; yalnız zincirin son düşmanı bekler.
+- **Değişmeyen:** savaş günlüğü, kısa bildirimler ve tur şeridi sonucu hemen yazar (kullanıcı kararı: dokunulmadı).
+- **Yan düzeltme:** sayı, işaret, toz ve patlama öğeleri art arda gelen olaylarda ekran ağacında kalıyordu (görünmez, ama animasyon bütçesini yiyordu); her öğe kendi süresinde kalkar.
+- **Doğrulama:** `src/ui/gorunumSirasi.test.ts` (gerçek motor), `node scripts/gorunum-sirasi-e2e.mjs` gerçek tarayıcıda.
 
 ## EFEKT-GECIKME: bekleyen efekt sırası gelene dek görünmez (2026-12-25; yalnız görünüm, kural, kayıt ve oda protokolü sürümü aynı)
 

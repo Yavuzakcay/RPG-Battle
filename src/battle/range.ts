@@ -76,7 +76,7 @@ export function charmedAgainst(state: BattleState, attacker: Combatant, target: 
   // or magical effects"): saldırı ekinden (süreli durum sayacı, kaynağı `sourceId`) gelen Charmed da büyüleyene karşı.
   const timer = kalan100On(state) && attacker.conditions.includes('Charmed')
     && !!attacker.conditionTimers?.some((t) => t.condition === 'Charmed' && t.sourceId === target.id);
-  // Görev METIN-DUZELT PR B (199+): eşya ve paket güçlerinin verdiği Charmed (`grants`, `charm` işareti yok) da büyüleyene karşı.
+  // Görev METIN-DUZELT PR B (200+): eşya ve paket güçlerinin verdiği Charmed (`grants`, `charm` işareti yok) da büyüleyene karşı.
   const veren = metinDuzelt2On(state) && attacker.conditions.includes('Charmed');
   return (timer || !!attacker.effects?.some((e) => (e.charm || (veren && e.grants?.includes('Charmed'))) && e.sourceId === target.id)) && !inProtectiveAura(state, attacker, 'aura-of-devotion')
     && !attacker.effects?.some((e) => e.suppressed?.some((x) => x.condition === 'Charmed'));
@@ -161,7 +161,7 @@ export function checkReach(
     if (ft > reach.longFt) return fail(`Hedef menzil dışında: ${feetText(d, state)}, en uzak menzil ${reach.longFt} ft.`);
     // Kuyruk 26: 2+ seviye üstten menzilli saldırıda normal menzil uzar (yükseklik katmanı, yüksek zemin anahtarı).
     if (ft > reach.normalFt + rangeBonusFt(state, attacker.pos, target.pos, { a: attacker, t: target }) + stormRangeBonusFt(state, attacker.pos, target.pos)
-      // Görev METIN-DUZELT PR B (199+): Star Mark taşıyan hedef uzaklığıyla dezavantaj veremez.
+      // Görev METIN-DUZELT PR B (200+): Star Mark taşıyan hedef uzaklığıyla dezavantaj veremez.
       && !(metinDuzelt2On(state) && target.effects?.some((e) => e.k109?.starMark))) sources.push({ effect: 'disadvantage', reason: 'Uzun menzil' });
     if (enemyAdjacent(state, attacker) && !(reach.noAdjacentDis && kanca122On(state)) && !(reach.spell && spellNoAdjDis136(state, attacker))) sources.push({ effect: 'disadvantage', reason: 'Yanında düşman (menzilli saldırı)' });
     // Gece kuyruğu 2 (K28 ortak): şiddetli rüzgâra karşı menzilli saldırı (Game Master: rüzgâr şiddeti; kural sürümü 7).

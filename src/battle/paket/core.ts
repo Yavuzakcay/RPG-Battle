@@ -33,6 +33,12 @@ export function val<T = unknown>(p: Ilkel, field: string): T {
   if (field === 'hedef') return ILKELLER[p.tur]?.hedefler?.[0] as T;
   return (ILKELLER[p.tur]?.alanlar[field]?.varsayilan ?? ORTAK_ALANLAR[field]?.varsayilan) as T;
 }
+/**
+ * Görev KUCUK-MOTOR 1 (198+; `sure: hedefSonrakiTurSonu`): taşıyanın SONRAKİ turunun sonuna dek. Sıra taşıyandayken konduysa içinde
+ * bulunulan tur sayılmaz (`turAtla`; fırsat saldırısı, Hazırla, kendi turunda patlayan özellik).
+ */
+export const sonrakiTurSonu = (state: BattleState, targetId: string): Partial<ActiveEffect> =>
+  ({ untilOwnTurnEnd: true, until: state.round + 1, ...(state.order[state.turnIndex] === targetId ? { turAtla: state.round } : {}) });
 export const tetikOf = (p: Ilkel): Tetik => val<Tetik>(p, 'tetik');
 
 const mod = (c: Combatant, a: string) => (c.modifiers as Record<string, number>)[a] ?? 0;
@@ -190,13 +196,14 @@ export const canPay = (c: Combatant, p: Ilkel): boolean => { const k = costOf(c,
 export const usedThisTurn = (state: BattleState, c: Combatant, key: string, i: number): boolean => c.traitTurns?.[usedKey(key, i)] === turnKey(state);
 
 /** Düğme: özellik × düğme tetiği; ilkellerin sırası korunur. */
+/** 198+: aynı tetikte ikinci düğme (`dugme`: Peri Cazibesi Korkut / Büyüle). */
 export interface Dugme { key: string; feat: PaketOzellik; tetik: Tetik; prims: Array<{ p: Ilkel; i: number }> }
-export const dugmeKey = (featKey: string, tetik: string): string => `pk:${featKey}:${tetik}`;
+export const dugmeKey = (featKey: string, tetik: string, dugme?: string): string => `pk:${featKey}:${tetik}${dugme ? `:${dugme}` : ''}`;
 export function dugmeler(bag: PaketBag | undefined): Dugme[] {
   const out: Dugme[] = [];
   for (const f of bag?.ozellikler ?? []) for (const t of DUGME_TETIKLERI) {
     const prims = f.ilkeller.map((p, i) => ({ p, i })).filter((x) => tetikOf(x.p) === t);
-    if (prims.length) out.push({ key: dugmeKey(f.key, t), feat: f, tetik: t, prims });
+    for (const ad of new Set(prims.map((x) => x.p.dugme as string | undefined))) out.push({ key: dugmeKey(f.key, t, ad), feat: f, tetik: t, prims: prims.filter((x) => x.p.dugme === ad) });
   }
   return out;
 }

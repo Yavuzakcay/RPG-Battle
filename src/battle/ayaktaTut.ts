@@ -1,7 +1,7 @@
 /**
- * Görev METIN-DUZELT PR A (198+): "ölecekken ayakta kalır" güçlerinin (Şair Ölümsüz Dize, Hızır Yetişen Mucize) ortak olayı. 0 canda
+ * Görev METIN-DUZELT PR A (199+): "ölecekken ayakta kalır" güçlerinin (Şair Ölümsüz Dize, Hızır Yetişen Mucize) ortak olayı. 0 canda
  * yerde olan dost 1 canla iyileşir (`healed`, eskisi gibi); doğrudan ölen dost (aşırı hasar) da 1 canla ayağa kalkar
- * (`life_restored`): kart "ölümü engellersin" diyor. Doğrudan öleni çağıranlar yalnız 198+ savaşta verir. Yaprak, saf.
+ * (`life_restored`): kart "ölümü engellersin" diyor. Doğrudan öleni çağıranlar yalnız 199+ savaşta verir. Yaprak, saf.
  */
 import type { BattleEvent, Combatant } from './types';
 

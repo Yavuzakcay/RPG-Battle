@@ -111,7 +111,7 @@ const HATLAR = {
     ek: [{ tr: ' ve 1 tur Blinded olur', en: 'has the Blinded condition for 1 round' },
       { tr: ' ve 1 tur Blinded olur', en: 'has the Blinded condition for 1 round' },
       { tr: ' ve 1 tur Blinded olur', en: 'has the Blinded condition for 1 round' }],
-    // METIN-DUZELT PR B (199): geçici can motorda da (`dostGecici`); hasar önce ondan düşer.
+    // METIN-DUZELT PR B (200): geçici can motorda da (`dostGecici`); hasar önce ondan düşer.
     sonra: { tr: 'Alandaki dostlar hasardan önce 30 geçici can kazanır.', en: 'Allies in the area gain 30 Temporary Hit Points before the damage.', gecici: 30 },
     ekVeri: [1, 1, 1].map(() => ({ conditions: [{ condition: 'Blinded', owner: 'target', end: 'turnEnd', rounds: 1 }] })),
     bag: { tr: 'Binicisine ışıltı direnci ve uzun dinlenmede 2 kez d20 yeniden atma verir.', en: 'Grants its rider Resistance to Radiant damage and lets it reroll a d20 twice per Long Rest.' },
@@ -170,7 +170,7 @@ function melee(name, bonus, dice, type, reachFt, repeat, extras = [], extraRider
     ek: extras.length ? { extra: extras.map((e) => ({ dice: e.dice, type: e.type })) } : undefined,
   };
 }
-/** Kurtarma zarlı saldırı (nefes, bakış…). `area`: AttackArea; yoksa tek hedef (`rangeFt`). `tuttugu`: yalnız tuttuğu, en çok bu boydaki yaratığa (METIN-DUZELT, 199+). */
+/** Kurtarma zarlı saldırı (nefes, bakış…). `area`: AttackArea; yoksa tek hedef (`rangeFt`). `tuttugu`: yalnız tuttuğu, en çok bu boydaki yaratığa (METIN-DUZELT, 200+). */
 function saveAttack(name, { ability, dc, dice, type, area, rangeFt, recharge, half = true, extras = [], target, failText, repeat = 0, bonusAction = false, tuttugu = undefined }) {
   const x = extrasOf(extras);
   const where = area ? areaEn(area) : (target ?? `one creature the attacker can see within ${rangeFt} feet`);
