@@ -2137,7 +2137,7 @@ export const en: Strings = {
     unavailable: (reason: string) => ` Not available now: ${reason}`, unavailablePlain: ' Not available now.',
   },
   view: {
-    zeminAd: { 'Alçak engel': 'Low obstacle' } as Record<string, string>,
+    zeminAd: (ad: string) => (ad === 'Alçak engel' ? 'Low obstacle' : ad),
     hizalanma: {
       title: 'Alignment', step: 'Alignment', law: 'Law / Chaos', good: 'Good / Evil', start: 'Start', now: 'Now',
       cols: ['Lawful', 'Neutral', 'Chaotic'], rows: ['Good', 'Neutral', 'Evil'],
