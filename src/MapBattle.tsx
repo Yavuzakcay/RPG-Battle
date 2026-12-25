@@ -1138,7 +1138,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
   // komutlar ve menüler hep `state`. Sekme gizliyken, savaş bitince ve oyuncudan zar ya da tepki istenirken beklemez. Oyuncunun dokunmadan
   // gelen turlar (yapay zekâ, odadaki başkaları) sıraya girer, dokunuş sırayı boşaltır; bütün sayı, işaret, efekt ve zarlar `zaman`ı kullanır.
   const donusenler = useDonusumKayitlari();
-  const { durum: cizilenHam, zaman, oneCek } = useGorunumSirasi({ state: session.state, events: session.events, ...(session.gecmisSonu !== undefined ? { gecmisSonu: session.gecmisSonu } : {}), donusen: donusenler,
+  const { durum: cizilenHam, zaman, ilkSonuca, oneCek } = useGorunumSirasi({ state: session.state, events: session.events, ...(session.gecmisSonu !== undefined ? { gecmisSonu: session.gecmisSonu } : {}), donusen: donusenler,
     zar: timings,
     // Odada tur komut komut gelir: bu cihazın yapay zekâya bıraktığı ya da başka cihazın çağrısı ve yoldaşı.
     otomatik: (once) => { const c = once.combatants[once.order[once.turnIndex] ?? '']; return !!uzakYz || (!!c && !!(c.summon ?? c.yoldas) && (odaHost ? !!odaId && !!odaMod.current?.uzakSahipMi(odaId, once, c.id) : !!iz && !kendiSavascilari(once, iz).some((x) => x.id === c.id))); },
@@ -1341,7 +1341,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
     const ids = fresh.flatMap((e) => (e.type === 'revealed' ? [e.actorId] : e.type === 'searched' ? e.found : []));
     puffEkle(ids.flatMap((id) => {
       const pos = session.state.combatants[id]?.pos;
-      return pos ? [{ at: pos, kind: revealPuff(session.state, pos), delay: zaman.lead }] : [];
+      return pos ? [{ at: pos, kind: revealPuff(session.state, pos), delay: ilkSonuca() }] : [];
     }));
   }, [session]);
 
@@ -1356,7 +1356,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
         : e.type === 'object_destroyed' && known.get(e.objectId)?.kind === 'powderKeg' ? [known.get(e.objectId)!.at] : [])) : [];
     prevObjects.current = new Map((session.state.map?.objects ?? []).map((o) => [o.id, { kind: o.kind, at: o.at }]));
     if (!sp || hexes.length === 0) return;
-    burstEkle(hexes.map((at) => ({ at, delay: zaman.lead })));
+    burstEkle(hexes.map((at) => ({ at, delay: ilkSonuca() })));
   }, [session]);
 
   const titresim = useRef<{ t: number; vib: Titresim } | null>(null);
@@ -1367,7 +1367,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
     const fresh = session.events.slice(seenDamage.current);
     seenDamage.current = session.events.length;
     // Zar tepsisiyle çakışmasın: önce zarlar döner, sonuç ve hasar işaretleri ardından gelir.
-    const { lead, aralik } = zaman;
+    const lead = ilkSonuca(), { aralik } = zaman;
     // Görev SAVAS-SONU: telefonda kısa titreşim, zarın sonucuyla birlikte.
     const vib = titresimOf(fresh, session.state);
     if (vib) { const t = window.setTimeout(() => { if (titresim.current?.t === t) titresim.current = null; titret(vib); }, lead); titresim.current = { t, vib }; }
@@ -3124,7 +3124,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
           })}
           <Suspense fallback={null}>
             <FxShots state={state} events={session.events} gecmisSonu={session.gecmisSonu} enabled={fxOn} reduceMotion={reduceMotion} geo={{ ...fxGeo, drawnAt }} onActive={setFxShotInfo}
-              lead={() => zaman.lead} oneCek={oneCek} gosterilen={gosterilen} />
+              lead={ilkSonuca} oneCek={oneCek} gosterilen={gosterilen} />
           </Suspense>
           {outcomes.map((m) => {
             const c = gosterilen.combatants[m.targetId] ?? state.combatants[m.targetId];

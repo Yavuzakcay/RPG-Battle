@@ -16,7 +16,7 @@ import { FLOAT_STAGGER_MS, damageHits, outcomeMarks } from './damageFloats';
 import { liveDiceRolls } from './diceAnim';
 import { field } from './fx/e2Verify';
 import VERI from '../../data/gorunum-sirasi.json';
-import { BOS_KUYRUK, gorunumDurumu, gorunumPlani, kuyrugaEkle, kuyrukDurumu, olayAnlari, oneAl, type GorunumAyari, type GorunumPlani, type Kuyruk } from './gorunumSirasi';
+import { BOS_KUYRUK, gorunumDurumu, gorunumPlani, kuyrugaEkle, kuyrukDurumu, olayAnlari, oneAl, saatiBaslat, type GorunumAyari, type GorunumPlani, type Kuyruk } from './gorunumSirasi';
 import { dispatch, type Session } from './session';
 
 const LEAD = 1500;
@@ -120,7 +120,7 @@ describe('oyun beklemez', () => {
   const ekle = (a: Akis, b: Akis, o: Partial<GorunumAyari> = {}) => kuyrugaEkle(BOS_KUYRUK, a, b, { ...AYAR, ...o }, 1000);
   it('tek komut zarının olağan süresini bekler, ayardaki zar hızı değişmez', () => {
     const { kuyruk, zaman } = ekle(once, simdi);
-    expect(zaman).toEqual({ lead: 3000, aralik: FLOAT_STAGGER_MS, grup: null, bas: 1000 });
+    expect(zaman).toEqual({ bas: 1000, ilk: 4000, aralik: FLOAT_STAGGER_MS, grup: null });
     expect(can(kuyrukDurumu(kuyruk, 3999, simdi.state), 'B')).toBe(can(s, 'B'));
     expect(kuyrukDurumu(kuyruk, kuyruk.dilimler[0]!.biter, simdi.state)).toBe(simdi.state);
   });
@@ -129,7 +129,7 @@ describe('oyun beklemez', () => {
       [once, simdi, { gecmisSonu: simdi.events.length }], [once, { ...simdi, state: { ...simdi.state, status: 'finished' as const } }, {}], [once, { ...once, state: simdi.state }, {}]] as const) {
       const { kuyruk, zaman } = ekle(a, b, o);
       expect(kuyrukDurumu(kuyruk, 1000, b.state)).toBe(b.state);
-      expect(zaman.lead).toBe(0);
+      expect(zaman.ilk).toBe(1000);
     }
     // Savaş başı beklemez; ilk düşman inisiyatif zarını en çok sınır kadar bekler.
     const basta = ekle({ ...once, state: { ...s, status: 'setup' } }, simdi).kuyruk;
@@ -199,7 +199,7 @@ describe('GORUNUM-SIRASI-2: düşman zinciri', () => {
       expect(d.bas).toBeGreaterThanOrEqual(onceki);
       onceki = d.biter;
       // İlk sonuç, bu paketin zarları durunca.
-      expect(an + zaman.lead - d.bas).toBeCloseTo(zarlar ? zarlar * (zaman.grup ?? 1500) : 0, 3);
+      expect(zaman.ilk - d.bas).toBeCloseTo(zarlar ? zarlar * (zaman.grup ?? 1500) : 0, 3);
       expect(d.biter - an).toBeLessThanOrEqual(SINIR + 0.001);
     });
   });
@@ -235,7 +235,15 @@ describe('GORUNUM-SIRASI-2: düşman zinciri', () => {
     const ilk = kuyrugaEkle(BOS_KUYRUK, a, b, o, 0), iki = kuyrugaEkle(ilk.kuyruk, b, c, o, 150);
     expect(ilk.kuyruk.dilimler[0]!.biter).toBeLessThanOrEqual(SINIR);
     expect(iki.kuyruk.kesildi).toBe(0);
-    expect(can(kuyrukDurumu(iki.kuyruk, ilk.zaman.lead - 1, c.state), 'B')).toBe(can(s, 'B'));
+    expect(can(kuyrukDurumu(iki.kuyruk, ilk.zaman.ilk - 1, c.state), 'B')).toBe(can(s, 'B'));
+  });
+  it('yavaş çizimde paketin saati ekrana çıkınca başlar; sırada bekleyen paket yerinde kalır', () => {
+    const k: Kuyruk = { ...BOS_KUYRUK }, a = kuyrugaEkle(k, l[0]!, l[1]!, AYAR, 1000), ilk = { ...a.zaman }, d = a.kuyruk.dilimler[0]!, sure = d.biter - d.bas;
+    saatiBaslat(a, l[1]!.state, 1300);
+    expect([a.zaman.bas, a.zaman.ilk, d.bas, d.biter - d.bas]).toEqual([1300, ilk.ilk + 300, 1300, sure]);
+    const b = kuyrugaEkle(a.kuyruk, l[1]!, l[2]!, AYAR, 1310), bas = b.zaman.bas;
+    saatiBaslat(b, l[2]!.state, 1400);
+    expect([bas, b.zaman.bas]).toEqual([d.biter, d.biter]);
   });
   it('sırada beklerken gizlenen düşman önceki paketlerde de görünmez', () => {
     const { gelen } = oynat(250), g = gelen[0]!, id = l[1]!.state.order.find((x) => l[1]!.state.combatants[x]!.side === 'enemies')!;

@@ -165,8 +165,14 @@ export interface Kuyruk {
   kesildi: number;
 }
 export const BOS_KUYRUK: Kuyruk = { dilimler: [], geldi: -Infinity, ara: AYAR.aralikMs, kesildi: 0 };
-/** Bu paketin sayı, işaret, efekt ve zarlarının zamanı: ilk sonuca dek (ms), sonuçlar arası, zar grubu (`null`: ayardaki süre), zarların başlayacağı an. */
-export interface PaketZamani { lead: number; aralik: number; grup: number | null; bas: number }
+/** Bu paketin sayı, işaret, efekt ve zarlarının zamanı: zarların başlayacağı ve ilk sonucun görüneceği an (mutlak), sonuçlar arası, zar grubu (ms; `null`: ayardaki süre). */
+export interface PaketZamani { bas: number; ilk: number; aralik: number; grup: number | null }
+/** Paketin saati, çizimi ekrana çıkınca (`simdi`) işlemeye başlar: yavaş çizimde zar, sayı ve can birlikte kayar. */
+export function saatiBaslat({ kuyruk, zaman }: { kuyruk: Kuyruk; zaman: PaketZamani }, son: BattleState, simdi: number): void {
+  const kay = Math.max(0, simdi - zaman.bas), d = kuyruk.dilimler[kuyruk.dilimler.length - 1];
+  zaman.bas += kay; zaman.ilk += kay;
+  if (d?.son === son) { d.bas += kay; d.biter += kay; }
+}
 
 /** Paket bir yaratığın baştan sona oynanmış turu mu (yapay zekâ turu tek güncellemede gelir; elle oynanan komut komut). */
 function tamTur(events: readonly BattleEvent[]): boolean {
@@ -187,14 +193,14 @@ function siradakiDusman(s: BattleState): number {
 
 /** Yeni paketi sıraya koyar (`an`: şimdi, ms). Canlı devam değilse, savaş biterken ve `hemen` iken sıra boşalır. */
 export function kuyrugaEkle(k: Kuyruk, once: Akis, simdi: Akis, o: GorunumAyari, an: number): { kuyruk: Kuyruk; zaman: PaketZamani } {
-  if (simdi.events === once.events) return { kuyruk: simdi.state === once.state ? k : { ...k, dilimler: [] }, zaman: { lead: 0, aralik: FLOAT_STAGGER_MS, grup: null, bas: an } };
+  if (simdi.events === once.events) return { kuyruk: simdi.state === once.state ? k : { ...k, dilimler: [] }, zaman: { bas: an, ilk: an, aralik: FLOAT_STAGGER_MS, grup: null } };
   const canli = canliDevam(once.events, simdi.events, o.gecmisSonu), taze = canli ? simdi.events.slice(once.events.length) : [];
   const grup = liveDiceRolls(taze, 0).length, bekleyen = k.dilimler.filter((d) => d.biter > an);
   const kes = bekleyen.length ? k.kesildi + 1 : k.kesildi, bos = { ...k, dilimler: [], kesildi: kes };
-  if (!o.zar || o.hemen || !canli || simdi.state.status === 'finished') return { kuyruk: bos, zaman: { lead: 0, aralik: FLOAT_STAGGER_MS, grup: null, bas: an } };
+  if (!o.zar || o.hemen || !canli || simdi.state.status === 'finished') return { kuyruk: bos, zaman: { bas: an, ilk: an, aralik: FLOAT_STAGGER_MS, grup: null } };
   const lead = diceLead(grup, o.zar), tek = o.zar.spin + o.zar.show;
   // Savaş başı beklemez; ilk düşmanlar inisiyatif zarını en çok sınır kadar bekler.
-  if (!sirali(once.state, simdi.state)) return { kuyruk: { ...bos, geldi: an, dilimler: lead ? [{ plan: null, son: simdi.state, bas: an, biter: an + Math.min(lead, AYAR.gecikmeMs) }] : [] }, zaman: { lead, aralik: FLOAT_STAGGER_MS, grup: null, bas: an } };
+  if (!sirali(once.state, simdi.state)) return { kuyruk: { ...bos, geldi: an, dilimler: lead ? [{ plan: null, son: simdi.state, bas: an, biter: an + Math.min(lead, AYAR.gecikmeMs) }] : [] }, zaman: { bas: an, ilk: an + lead, aralik: FLOAT_STAGGER_MS, grup: null } };
   const dogal = Math.max(0, ...olayAnlari(taze, lead)), tur = tamTur(taze), parca = !tur && !!o.otomatik?.(once.state);
   const kalan = tur ? siradakiDusman(simdi.state) : parca ? 1 : 0;
   // Sınırı aşacak kadar beklemek yerine eskiler hemen gösterilir.
@@ -207,7 +213,7 @@ export function kuyrugaEkle(k: Kuyruk, once: Akis, simdi: Akis, o: GorunumAyari,
   // Yapay zekânın çok zarlı turunda bütün zarlar ilk sonuca sığar; elle oynananda zarlar ayardaki hızda.
   const sure = grup && (oran < 1 || tur || parca) && L / grup < tek ? L / grup : null;
   const dilim: Dilim = { plan: gorunumPlani(once.state, taze, simdi.state, L, aralik), son: simdi.state, bas, biter: bas + toplam };
-  return { kuyruk: { dilimler: dilim.biter > an ? [...kalir, dilim] : kalir, geldi: an, ara, kesildi: asti ? kes : k.kesildi }, zaman: { lead: bas - an + L, aralik, grup: sure, bas } };
+  return { kuyruk: { dilimler: dilim.biter > an ? [...kalir, dilim] : kalir, geldi: an, ara, kesildi: asti ? kes : k.kesildi }, zaman: { bas, ilk: bas + L, aralik, grup: sure } };
 }
 
 /** `an`'da çizilecek durum: sonucu henüz tamamlanmamış ilk paketin hâli. Güncel durumda gizlenmiş düşman hiçbir pakette görünmez. */
@@ -226,19 +232,26 @@ export function sonrakiAn(k: Kuyruk, an: number): number | null {
 }
 
 /**
- * Çizilecek durum (`durum`), bu paketin zamanı ve `oneCek`: her arttığında bekleyen sayı, işaret ve efektler hemen başlar. Oyuncunun
+ * Çizilecek durum (`durum`), bu paketin zamanı, ilk sonuca kalan süre (`ilkSonuca`, yalnız etkide çağrılır) ve `oneCek`: her arttığında
+ * bekleyen sayı, işaret ve efektler hemen başlar. Oyuncunun
  * dokunuşu (ya da tuşu) sırayı boşaltır; dokunmadan gelen paket boşaltmaz, sıraya girer.
  */
-export function useGorunumSirasi(o: Akis & GorunumAyari & { donusen: { has(id: string): boolean } }): { durum: BattleState; zaman: PaketZamani; oneCek: number } {
+export function useGorunumSirasi(o: Akis & GorunumAyari & { donusen: { has(id: string): boolean } }): { durum: BattleState; zaman: PaketZamani; ilkSonuca: () => number; oneCek: number } {
   const { state, events } = o;
   const onceki = useRef<{ akis: Akis; kuyruk: Kuyruk }>({ akis: { state, events }, kuyruk: BOS_KUYRUK });
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  const adim = useMemo(() => { const an = performance.now(); return { an, ...kuyrugaEkle(onceki.current.kuyruk, onceki.current.akis, { state, events }, o, an) }; }, [events, state]);
+  const adim = useMemo(() => { const an = performance.now(); return { an, basladi: false, ...kuyrugaEkle(onceki.current.kuyruk, onceki.current.akis, { state, events }, o, an) }; }, [events, state]);
   const [saat, setSaat] = useState(0);
   // Boşaltılan sıra geri dönmez (sekme yeniden açılınca, istem kapanınca).
   const [bosalan, setBosalan] = useState<{ adim: typeof adim | null; kez: number }>({ adim: null, kez: 0 });
-  useLayoutEffect(() => { onceki.current = { akis: { state, events }, kuyruk: adim.kuyruk }; }, [adim]); // eslint-disable-line react-hooks/exhaustive-deps
-  const an = Math.max(saat, adim.an), birak = o.hemen || !o.zar, bos = birak || bosalan.adim === adim, sonraki = bos ? null : sonrakiAn(adim.kuyruk, an);
+  // Önce soran başlatır (alt bileşenlerin etkileri daha erken çalışır).
+  const ilkSonuca = () => {
+    const simdi = performance.now();
+    if (!adim.basladi) { adim.basladi = true; saatiBaslat(adim, state, simdi); }
+    return Math.max(0, adim.zaman.ilk - simdi);
+  };
+  useLayoutEffect(() => { ilkSonuca(); onceki.current = { akis: { state, events }, kuyruk: adim.kuyruk }; }, [adim]); // eslint-disable-line react-hooks/exhaustive-deps
+  const an = Math.max(saat, adim.an), birak = o.hemen || !o.zar, bos = birak || bosalan.adim === adim;
   const bekliyor = bosalan.adim !== adim && sonrakiAn(adim.kuyruk, an) !== null;
   useEffect(() => {
     if (!bekliyor) return undefined;
@@ -249,12 +262,13 @@ export function useGorunumSirasi(o: Akis & GorunumAyari & { donusen: { has(id: s
     return () => { for (const ad of olaylar) document.removeEventListener(ad, bosalt, { capture: true }); };
   }, [adim, bekliyor, birak]);
   useEffect(() => {
+    const sonraki = bos ? null : sonrakiAn(adim.kuyruk, an);
     if (sonraki === null) return undefined;
     const t = window.setTimeout(() => setSaat(Math.max(sonraki, performance.now()) + 0.5), Math.max(0, sonraki - performance.now()));
     return () => window.clearTimeout(t);
-  }, [sonraki]);
+  }, [adim, an, bos]);
   const durum = useMemo(() => (bos ? state : kuyrukDurumu(adim.kuyruk, an, state, o.donusen)), [bos, adim, an, o.donusen, state]);
-  return { durum, zaman: adim.zaman, oneCek: bosalan.kez + adim.kuyruk.kesildi };
+  return { durum, zaman: adim.zaman, ilkSonuca, oneCek: bosalan.kez + adim.kuyruk.kesildi };
 }
 
 /** Haritada bir süre görünüp kalkan öğe (hasar sayısı, ✔/✖ işareti, toz, patlama): `delay` ms sonra, `an`'da başlar. */
