@@ -1340,7 +1340,7 @@ function SpellsStep({ sheet: s, set }: { sheet: CharacterSheet; set: (patch: Par
     // SD3: oyunda olmayan ve her zaman hazır büyüler listede gizlenir (her zaman hazır olanlar üstte tek satırda yazılır).
     if (!sp || kit.alwaysPrepared.includes(x.name)) return null;
     return (
-      <li key={x.id} className={`spell-row${on ? ' on' : ''}`} title={sp.mechanics.approx ?? undefined}>
+      <li key={x.id} className={`spell-row${on ? ' on' : ''}`}>
         <span className="spell-name">{x.name}<GlyphBadges list={spellGlyphs(sp, spellRitual(sp))} /><RecoTag show={on && !!reco?.spells.includes(x.name)} /><InfoPop text={`${describeTr('buyu', sp.id) ?? ''} ${componentsInfo(sp)}`.trim()} desc={describeTr('buyu', sp.id)} /><SpellComps spell={sp} />
           {/* Kuyruk MB7: güncel sürümde savaşta çalışan büyü (Phantom Steed `mb7`) savaş dışı sayılmaz. */}{(sp.mechanics.mb7?.offCombat ?? sp.mechanics.offCombat) ? <small className="tag-offcombat" title={T.spellOffCombatTip}>{T.spellOffCombat}</small> : null}</span>
         {book && x.level > 0 && (

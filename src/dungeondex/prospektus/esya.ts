@@ -156,7 +156,7 @@ export function esyaProspektus(id: string, L: ProStrings, lang: Lang): ProSectio
     }
     const ek = ilkelTasKaynagi(id);
     if (ek.length) S.ne.push(...row(L.muhur.ganimetEk, ek.join(', ')));
-    for (const o of k.ozellikler) S.nasil.push({ label: `${o.ad} · ${L.katDurum[o.durum] ?? o.durum}`, text: o.not ? `${o.metin} (${o.not})` : o.metin, trOnly: tr || undefined });
+    for (const o of k.ozellikler) S.nasil.push({ label: `${o.ad} · ${L.katDurum[o.durum] ?? o.durum}`, text: o.oyuncuNotu ? `${o.metin} (${o.oyuncuNotu})` : o.metin, trOnly: tr || undefined });
     S.etken.push(...row(L.l.category, k.yuva, T));
     // Görev KATALOG-GUC-TAM D: mühür taşı yuvaya takılır (gevşek taş etkisiz; `src/rules/sockets.ts`).
     if (isStone(id)) S.etken.push(...row(L.muhur.socket, stoneHostKinds(id).map((h) => L.muhur.hosts[h] ?? h).join(', ')));

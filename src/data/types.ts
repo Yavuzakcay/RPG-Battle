@@ -1045,11 +1045,12 @@ export interface ItemEffects {
 /**
  * Görev KATALOG-1 (P0): özgün katalog eşyasının bir özelliği, PDF'teki metin ve sayılarla birebir. `durum` motorun bugünkü
  * karşılığı (alt sınıf AS2 deseni): `calisir` veriden çalışır, `kismi` bir parçası çalışır, `planli`/`calismiyor` metin olarak
- * kayıtta durur, savaşta etkisi yok. `not` hangi kancanın gerektiğini söyler.
+ * kayıtta durur, savaşta etkisi yok. `not` geliştirici notu (hangi kanca, hangi sürüm; kartta görünmez), `oyuncuNotu` kartta gücün
+ * yanında görünen, oyundaki farkı düz dille söyleyen cümle (METIN-DUZELT PR C; `kismi` güçte zorunlu, test `src/dungeondex/kartIzi.test.ts`).
  */
 /** Görev YAKINDA-SIFIR Tur 5: `hikaye` / `savas-disi` savaş dışı anlatı (Serüven, Game Master), açıkça etiketli. */
 export type KatalogDurum = 'calisir' | 'kismi' | 'planli' | 'calismiyor' | 'hikaye' | 'savas-disi';
-export interface KatalogOzellik { ad: string; metin: string; durum: KatalogDurum; not?: string }
+export interface KatalogOzellik { ad: string; metin: string; durum: KatalogDurum; not?: string; oyuncuNotu?: string }
 /** Görev KATALOG-1: özgün katalog eşyasının PDF'ten gelen bilgileri (Dungeondex prospektüsü ve oluşturucu için; savaş etkisi `Item` alanlarında). */
 export interface KatalogEsya {
   /** Kaynak katalog ve sıra (`harita/belgeler/KATALOG-1-ENVANTER.md`): S1#1, S2#41, KY#3, ZK#5, GY#7, YT#9, TK#12, BOSS#… */

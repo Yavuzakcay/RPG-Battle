@@ -9,7 +9,7 @@
     "scimitar-of-speed": "P7: eşyadan bonus saldırı (`paket.ekSaldiri`; en uygun silahla)"
   },
   "kod": {
-    "poisoners-kit": "Rogue Cunning Strike: Poison seçeneğini açar (savaşçıda `poisoners-kit` işareti, src/battle/create.ts)"
+    "poisoners-kit": "Rogue'un Cunning Strike özelliğinde Poison seçeneğini açar."
   },
   "gm": {}
 }

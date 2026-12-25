@@ -60,7 +60,8 @@ export interface LineageAbility { label: string; status: 'ok' | 'partial' | 'off
 
 /**
  * Seçili soyun karakterin bu seviyesinde verdiği yetenekler (büyüler, Giant Ancestry, oyunda olmayan özellikler).
- * Büyünün oyundaki durumu büyü verisinden: savaş dışı büyü `off`, yaklaşık olan `partial`.
+ * Büyünün oyundaki durumu büyü verisinden: savaş dışı büyü `off`. Verideki `approx` en eski kuralın geliştirici notudur (sonraki
+ * sürümler o eksikleri kapattı); oyuncuya gösterilmez (METIN-DUZELT PR C).
  */
 export function lineageAbilities(sheet: LineageSheet & Pick<CharacterSheet, 'level'> & { featureChoices?: Record<string, string> }, lang: 'tr' | 'en', notes: LineageNotes): LineageAbility[] {
   const l = lineageOf(sheet);
@@ -71,9 +72,7 @@ export function lineageAbilities(sheet: LineageSheet & Pick<CharacterSheet, 'lev
     const m = spells.find((x) => x.name === name)?.mechanics;
     // Görev YAKINDA-SIFIR: savaş dışı büyü `off` (göstermelik değil; ipucu "savaş dışı"). Oyunda olmayan büyü kalmadı
     // (kilit testi `src/data/gostermelikYok.test.ts`).
-    const status = m?.offCombat ? 'off' : m?.approx ? 'partial' : 'ok';
-    const note = m?.offCombat ? notes.offCombat : m?.approx;
-    out.push({ label: `${l.name}: ${name}`, status, ...(note ? { note } : {}) });
+    out.push({ label: `${l.name}: ${name}`, status: m?.offCombat ? 'off' : 'ok', ...(m?.offCombat ? { note: notes.offCombat } : {}) });
   }
   if (l.giant) {
     const g = notes.giant[l.giant];
