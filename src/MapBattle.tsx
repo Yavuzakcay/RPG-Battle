@@ -2936,11 +2936,11 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                       <g className={sal ? 'salinir' : undefined} style={sal} onAnimationStart={sal ? salinimHizala : undefined}>
                       <JetonFigur c={c} boy={(x) => readableScale(tokenScaleAt(x, state), readable)} avatar={c.avatar} cx={p.x} cy={p.y} r={r} asleep={c.asleep === true}
                         flip={!c.civilian && facesLeft(c)} scale={scale} flying={isAirborne(c)} figure={bossFigure(c.avatar.src)} asleepFigure={uykuFig} uzama={uzama} />
-                      {/* Görev BINEK-GORSEL: uçuş ışığı bineğin üstünde, binicinin altında (binici sonra çizilir). */}
-                      {lift > 0 && <BinekIsigi c={c} cx={p.x} cy={p.y} r={r * scale} flip={!c.civilian && facesLeft(c)} sabit={!salOlur} />}
                       {/* Takım halkası yalnızca resimsiz (baş harfli) jetonda: resimli jetonda `.fig ~ .ring` gizler (Görev V2). */}
                       <circle cx={p.x} cy={p.y} r={r} className="ring" />
                       </g>
+                      {/* Görev BINEK-GORSEL: uçuş ışığı bineğin üstünde, binicinin altında (binici sonra çizilir); figürle birlikte sallanır. */}
+                      {lift > 0 && <g className={sal ? 'salinir' : undefined} style={sal} onAnimationStart={sal ? salinimHizala : undefined}><BinekIsigi c={c} cx={p.x} cy={p.y} r={r * scale} flip={!c.civilian && facesLeft(c)} sabit={!salOlur} /></g>}
                     </g>
                     {filters.includes('rage') && c.hp > 0 && <RageFlames x={p.x} y={top} r={r * Math.max(1, scale)} />}
                     {c.unaware && <text x={p.x + r * 0.7} y={top + 6} className="unaware-mark" aria-hidden="true">?</text>}

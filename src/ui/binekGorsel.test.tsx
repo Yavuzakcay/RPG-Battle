@@ -55,7 +55,7 @@ describe('Görev BINEK-GORSEL', () => {
     for (const sub of PALADIN) for (const lvl of [5, 11]) expect(src(lvl, sub), `${sub}/${lvl}`).toBe(`binek/${sub}-celestial.webp`);
     expect(src(5, undefined)).toBe('binek/oath-of-devotion-celestial.webp');
     // Bütün paladin alt sınıfları eşlemede: yeni alt sınıf eklenince burada görülür.
-    const hepsi = classData.subclasses.filter((s) => s.class === 'paladin').map((s) => s.id).sort();
+    const hepsi = [...new Set([...classData.subclasses.filter((s) => s.class === 'paladin').map((s) => s.id), ...paladin.subclasses.map((s) => s.id)])].sort();
     expect(hepsi).toEqual([...Object.keys(gorsel['find-steed'].altSinif), ...Object.keys(gorsel['find-steed'].rutbe)].sort());
   });
   it('ayak kanadı yaratık türünün renginde (üç görsel); Find Steed yapan başka sınıf beyaz ata biner', () => {
