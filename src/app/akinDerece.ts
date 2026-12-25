@@ -21,3 +21,21 @@ export function dereceYaz(zorluk: string, uzunluk: number, kazanilan: number, bi
   if (kazanilan <= (d[k] ?? 0)) return false;
   return yaz(AKIN_DERECE_KEY, JSON.stringify({ ...d, [k]: kazanilan }), s);
 }
+
+/** Malek Koşusu'nun derecesi: yedi savaş üzerinden, yedisini yenende son savaşın kaçıncı denemesi olduğuyla. */
+export interface MalekDerece { kazanilan: number; deneme: number }
+const MALEK_KEY = 'malek', MALEK_DENEME = 'malek:deneme', MALEK_SAVAS = 7;
+
+export function malekDerecesi(d: AkinDereceler = akinDereceleri()): MalekDerece | null {
+  const kazanilan = d[MALEK_KEY] ?? 0;
+  return kazanilan > 0 ? { kazanilan, deneme: Math.max(1, d[MALEK_DENEME] ?? 1) } : null;
+}
+
+/** Çok savaş kazanan, hepsini kazananlardan da az denemeli olan iyidir; yeni en iyi ise true. */
+export function malekDereceYaz(y: MalekDerece, s: Depo | null = yerelDepo()): boolean {
+  const d = akinDereceleri(s);
+  const eski = malekDerecesi(d);
+  const tam = y.kazanilan >= MALEK_SAVAS;
+  if (y.kazanilan <= (eski?.kazanilan ?? 0) && !(tam && eski && y.deneme < eski.deneme)) return false;
+  return yaz(AKIN_DERECE_KEY, JSON.stringify({ ...d, [MALEK_KEY]: y.kazanilan, ...(tam ? { [MALEK_DENEME]: y.deneme } : {}) }), s);
+}

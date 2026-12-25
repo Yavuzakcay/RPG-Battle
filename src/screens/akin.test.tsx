@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { akinBaslat } from '../app/akinBattle';
 import { akinKomut } from '../app/akinKosu';
-import { dereceYaz } from '../app/akinDerece';
+import { dereceYaz, malekDereceYaz } from '../app/akinDerece';
 import { saveAkin, type AkinKayit } from '../app/akinSave';
 import { setLang, t } from '../i18n';
 import { AKIN_BIYOMLAR } from '../journey/akinBiyom';
@@ -54,7 +54,7 @@ describe('Akın ekranı', () => {
     expect(h.match(/class="akin-uye on"/g)?.length).toBe(4);
     expect(h).not.toContain('Yedekteki');
     expect(h).not.toMatch(/data-testid="akin-basla" disabled/);
-    expect(h).toContain(t().akin.best(3, 5));
+    expect(h).toContain(t().akin.best('3/5'));
     expect(h).toContain(t().akin.rules(2, 1));
   });
   it('karakteri olmayana hazır parti: dört kişi, seviye seçimi', () => {
@@ -68,7 +68,7 @@ describe('Akın ekranı', () => {
     dereceYaz('normal', 5, 3, 'dag');
     const h = ekran();
     const kart = (id: string, x = h) => new RegExp(`<button[^>]*data-testid="akin-biyom-${id}".*?</button>`).exec(x)?.[0] ?? '';
-    const idler = ['karisik', ...AKIN_BIYOMLAR.map((b) => b.id)];
+    const idler = ['karisik', ...AKIN_BIYOMLAR.map((b) => b.id), 'malek'];
     expect([...h.matchAll(/data-testid="akin-biyom-([a-z]+)"/g)].map((x) => x[1])).toEqual(idler);
     for (const id of idler) {
       expect(kart(id)).toContain(`akin/${id}.webp`);
@@ -151,6 +151,51 @@ describe('Akın ekranı', () => {
     expect(h).toContain(t().akin.keep);
     saveAkin({ ...son, ek: { hazir: true } });
     expect(ekran()).not.toContain('data-testid="akin-ver"');
+  });
+  it('Malek Koşusu: kartta 20. seviye uyarısı ve kendi derecesi; aralarda ödül ve dinlenme düğmesi yok; altıncıdan sonra uzun dinlenme', () => {
+    const M = () => t().akin.malek;
+    const kart = () => /<button[^>]*data-testid="akin-biyom-malek".*?<\/button>/.exec(ekran())?.[0] ?? '';
+    expect(kart()).toContain(M().warn);
+    expect(kart()).not.toContain('/7');
+    malekDereceYaz({ kazanilan: 6, deneme: 1 });
+    expect(kart()).toContain('>6/7<');
+    malekDereceYaz({ kazanilan: 7, deneme: 2 });
+    expect(kart()).toContain('>7/7 · 2. deneme<');
+    saveAkin(kosu([kazan()], KADRO, 5, 'malek'));
+    let h = ekran();
+    for (const x of ['Malek Koşusu', t().akin.won(1), 'Kızıl Malek · Savaş Dökümhanesi']) expect(h).toContain(x);
+    for (const x of ['akin-odul-', t().akin.shortRest(0), t().akin.longRest(0)]) expect(h).not.toContain(x);
+    expect(h.match(/<li /g)?.length).toBe(7);
+    saveAkin(kosu([...Array.from({ length: 5 }, () => [kazan(), (): JourneyCommand => ({ type: 'advance' })]).flat(), kazan()], KADRO, 5, 'malek'));
+    h = ekran();
+    expect(h).toContain(M().rest);
+    expect(h).toContain(M().restNote);
+    expect(menu()).toContain('6/7. savaş · Malek Koşusu');
+  });
+  it('teklif sahnesi: metin, kabul ve ret; Kara\'ya yenilince deneme sayısı ve bitirme düğmesi; kabul ve zafer sonucu; EN', () => {
+    const yol = [...Array.from({ length: 6 }, () => [kazan(), (): JourneyCommand => ({ type: 'advance' })]).flat()];
+    const ret = (): JourneyCommand => ({ type: 'answer_offer', kabul: false });
+    const M = () => t().akin.malek;
+    saveAkin(kosu(yol, KADRO, 5, 'malek'));
+    let h = ekran();
+    for (const x of ['data-testid="akin-teklif"', 'malek-teklif-v2.webp', 'boss/malek-kara.webp', 'Vaat Edilen Bahçe', M().offerTitle, M().speech, M().choice, M().accept, M().refuse, 'Çekirdek Taht · 1. deneme']) expect(h).toContain(x);
+    for (const x of ['data-testid="akin-bitir"', 'data-testid="akin-deneme"', 'data-testid="akin-savas"', 'data-testid="akin-sonraki"']) expect(h).not.toContain(x);
+    setLang('en');
+    h = ekran();
+    for (const x of ["Kara Malek's Offer", 'The Promised Garden', 'Core Throne · attempt 1']) expect(h).toContain(x);
+    setLang('tr');
+    saveAkin(kosu([...yol, ret, kaybet], KADRO, 5, 'malek'));
+    h = ekran();
+    for (const x of [M().returned(2), M().finish('6/7'), 'Çekirdek Taht · 2. deneme', M().accept]) expect(h).toContain(x);
+    expect(h).not.toContain(t().akin.abandon);
+    saveAkin(kosu([...yol, () => ({ type: 'answer_offer', kabul: true })], KADRO, 5, 'malek'));
+    h = ekran();
+    for (const x of [M().accepted, t().akin.result(6, 7)]) expect(h).toContain(x);
+    for (const x of [t().akin.fallen, t().akin.complete, 'data-testid="akin-ek-esya"', 'class="dustu']) expect(h).not.toContain(x);
+    malekDereceYaz({ kazanilan: 7, deneme: 2 });
+    saveAkin(kosu([...yol, ret, kaybet, ret, kazan()], KADRO, 5, 'malek'));
+    h = ekran();
+    for (const x of [M().complete, `${t().akin.result(7, 7)} · 2. deneme`, M().extra, '7/7 · 2. deneme']) expect(h).toContain(x);
   });
   it('bozuk kayıt ekranı açılır ve silinebilir', () => {
     localStorage.setItem('rpg-battle-akin', '{bozuk');

@@ -2,6 +2,22 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## AKIN-BIYOM PR-2: Malek Koşusu ve dört yeni biyom haritası (2026-12-25; kural, kayıt ve oda protokolü sürümü değişmedi)
+
+- **Yeni haritalar (kullanıcı):** Dağ Etekleri Arenası Dağ'a, Hazine Odası Volkan'a, Hisar ve Hendekli Kale Yerleşimler'e. Final haritaları aynı. İki kalenin gece kapısı kapalı varyantı gelmez: yapay zekâ o kapıyı kullanmıyor.
+- **Malek Koşusu (kullanıcı):** "Nerede?" altında ayrı kart, zorluk ve uzunluk yok, "Yalnız 20. seviye partiler için" uyarısı var, düşük seviye engellenmez. Altı renkli Malek kendi haritalarında art arda, sonra uzun dinlenme, Vaat Edilen Bahçe'de teklif, Çekirdek Taht'ta Kara Malek. Kabul: koşu savaşsız biter, kazanılmış sayılmaz (6/7).
+- **Sıra:** harita seçicideki sıra (Azurit, Kızıl, Yeşim, Altın, Ak, Mor, Kara). Kâğıt dosyasının kendi dizilişi farklı, oyunda görünmüyor.
+- **Malek'lerin gücü (kullanıcı kararı):** yalnız bu koşuda `malek-dinlenmesiz` kademe tablosu uygulanır: can eki, en yüksek büyü seviyesi, Faz 2 canı, efsanevi çarpan. Kâğıtlar ve tablodaki sayılar değişmedi. Kod ölçüm aracından oyuna taşındı (`src/app/kademe.ts`), ikisi aynı işlevi kullanır.
+- **Uzun dinlenme (kullanıcı kararı):** ölenler dirilir, herkes tam canla kalkar. 2026-12-23'ün "ölü ölü kalır, 0 candaki 1 canla kalkar" kararının yerine geçer.
+- **Aralarda (kullanıcı kararı):** ödül ve dinlenme yok; kendi iksiri ve diriltme büyüsü var. Yediyi yenen koşu sonunda üç yeni eşyadan birini seçer; boss zarı da açılır (öteki koşulardaki gibi).
+- **Yenilgi (kullanıcı kararı):** Kara'ya yenilen parti dinlenmenin sonuna döner, teklif yeniden sunulur, deneme sayısı artar; isterse 6/7 ile bitirir. O savaşta içilen iksir de geri gelir. İlk altıdan birinde yenilen koşuyu bitirir.
+- **Derece:** ayrı tutulur, 7 üzerinden. Çok savaş kazanan iyidir; yedisini yenenlerden az denemeli olan iyidir ("7/7 · 1. deneme").
+- **Kayıt:** koşu teklif sahnesinde de kaydedilip açılır. Akın kayıt sürümü aynı: yeni alanlar isteğe bağlı, eski koşular aynen açılır.
+- **Teklif metni (kullanıcı):** 2026-12-04 kararındaki teklif, TR ve EN. Kabul edenler ve seçtikleri yoldaşlar kendileri kalır, dışarıda herkes Malek'in yüzüyle uyanır.
+- **Denge ölçülmedi (kullanıcı):** Malek Koşusu MALEK-OLCUM'da ölçülecek; ölçüm aracı hâlâ eski dinlenme kuralıyla dinlendirir. Dağ, Volkan ve Yerleşimler'in biyom oranları ve çarpanları yeni haritalardan önceki ölçümdür.
+- **Bilinen sınır:** hazır parti en çok 9. seviye. 20 denendi, eklenmedi: alt sınıf, büyüler ve yetenek artışları tam, ama dört üyenin de 19. seviye Epic Boon yuvası boş kalıyor. Oluşturucunun önerisi Epic Boon seçmiyor (`builderDefaults.ts` `withRecommendedAsi`), sorun listesi de boş yuvayı bildirmiyor. Önce o öneri yazılmalı; ayrı iş.
+- **Doğrulama:** typecheck; ilgili 43 dosyada 390 test; build, ana parça 495,28 kB / 500 (önce 495,25); `node scripts/akin-e2e.mjs` telefon ve masaüstünde, Malek Koşusu'nun iki sonuyla (metin değişince telefonda yeniden); check:harita 186/186. check:ses atlandı (ilgisiz). Tam `npm test` çalıştırılmadı.
+
 ## AKIN-BIYOM PR-1: Akın'da biyom seçimi (2026-12-24; kural, kayıt ve oda protokolü sürümü değişmedi)
 
 - **"Nerede?" (kullanıcı):** Karışık (varsayılan) ve 8 biyom. Haritalar ve final haritası `data/akin.json` `biyomlar`'da; final yalnız boss savaşında gelir. Karışık'ın üreteci aynen durur.

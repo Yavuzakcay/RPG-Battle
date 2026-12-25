@@ -1,7 +1,8 @@
 /**
  * Görev AKIN uçtan uca (npm test dışında), gerçek tarayıcıda: ana menü kartı → hazır partiyle tek dokunuş → Game Master araçları
  * olmayan, düşman turları kendiliğinden oynanan savaş → çıkış, sayfa yenileme, ana menüden sürdürme → savaş sonu (ölü üyeyle) →
- * Diriltme ödülü, dinlenme, sonraki savaş → boss → sonuç, açılan zar; biyom koşusu (kartlar, harita, kendi derecesi). Sonra kendi karakterleriyle: 3 zaferden sonraki yenilgide bir
+ * Diriltme ödülü, dinlenme, sonraki savaş → boss → sonuç, açılan zar; biyom koşusu (kartlar, harita, kendi derecesi); Malek Koşusu
+ * (kart, altı savaş, dinlenme ve teklif sahnesi, sayfa yenileme, yenilgiden dönüş, kabul, 2. denemede zafer). Sonra kendi karakterleriyle: 3 zaferden sonraki yenilgide bir
  * eşya asıl karaktere yazılır, başka hiçbir alanı değişmez; 7 savaşı bitiren iki eşya seçer. Savaş sonları olay eklenerek kurulur (savaşın kendisi birim testlerinde).
  *
  * Çalıştırma: `node scripts/akin-e2e.mjs [--ekran <klasör>] [--yalniz telefon|masaustu]` (Vite sunucusu kendiliğinden açılır).
@@ -68,9 +69,9 @@ async function senaryo(ad, viewport) {
   await p.click('[data-testid="home-akin"]');
   await p.waitForSelector('[data-testid="akin-basla"]:not([disabled])');
   bekle(await p.locator('.akin-uye.on').count() === 4, 'hazır parti dört kişi değil');
-  // AKIN-BIYOM: dokuz kart, görselleri yüklü; Karışık seçili; telefonda iki sütun (Karışık bütün satır), masaüstünde üç.
+  // AKIN-BIYOM: dokuz kart ve ayrı Malek Koşusu kartı, görselleri yüklü; Karışık seçili; telefonda iki sütun (Karışık bütün satır), masaüstünde üç.
   const kartlar = await p.evaluate(() => [...document.querySelectorAll('.akin-biyom')].map((b) => { const r = b.getBoundingClientRect(); const i = b.querySelector('img'); return { id: b.dataset.testid.replace('akin-biyom-', ''), x: Math.round(r.x), w: Math.round(r.width), h: Math.round(r.height), img: i.complete && i.naturalWidth > 0, on: b.getAttribute('aria-checked') === 'true', tasan: b.querySelector('strong').scrollWidth > r.width }; }));
-  bekle(kartlar.length === 9 && kartlar.every((k) => k.img && !k.tasan && k.h >= 44), `biyom kartları eksik: ${JSON.stringify(kartlar)}`);
+  bekle(kartlar.length === 10 && kartlar.at(-1).id === 'malek' && kartlar.every((k) => k.img && !k.tasan && k.h >= 44), `biyom kartları eksik: ${JSON.stringify(kartlar)}`);
   bekle(kartlar.filter((k) => k.on).map((k) => k.id).join() === 'karisik', 'Karışık seçili gelmedi');
   bekle(new Set(kartlar.map((k) => k.x)).size === (ad === 'telefon' ? 2 : 3), `biyom kartlarının sütunu: ${JSON.stringify(kartlar.map((k) => k.x))}`);
   bekle(await p.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), 'kurulum yana taşıyor');
@@ -150,6 +151,65 @@ async function senaryo(ad, viewport) {
   const kartYazi = async (id) => (await p.locator(`[data-testid="akin-biyom-${id}"]`).innerText()).replace(/\s+/g, ' ').trim();
   bekle(/1\/5/.test(await kartYazi('orman')) && /5\/5/.test(await kartYazi('karisik')) && !/\//.test(await kartYazi('dag')), `kart dereceleri: ${await kartYazi('orman')} | ${await kartYazi('karisik')} | ${await kartYazi('dag')}`);
   adim('biyom koşusu: Orman haritaları, final Kadim Açıklık, başlıkta ad, kendi derecesi');
+
+  // Malek Koşusu: ayrı kart; zorluk ve uzunluk yok; altı savaş ödülsüz ve dinlenmesiz.
+  const malekBasla = async () => { await p.click('[data-testid="akin-biyom-malek"]'); await p.click('[data-testid="akin-basla"]'); await p.waitForFunction(() => !!document.querySelector('.strip-item') || !!document.querySelector('.boss-intro')); };
+  await p.click('[data-testid="akin-biyom-malek"]');
+  bekle(/20\. seviye/.test(await p.locator('[data-testid="akin-biyom-malek"]').innerText()), 'Malek kartında uyarı yok');
+  bekle(await p.locator('.akin-secim', { hasText: /Zorluk|Uzunluk/ }).count() === 0, 'Malek Koşusu\'nda zorluk ya da uzunluk seçiliyor');
+  bekle(await p.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), 'Malek kurulumu yana taşıyor');
+  await resim('9-malek-kurulum', true);
+  await malekBasla();
+  await resim('10-malek-savas');
+  /** Süren savaşı bitirip savaş arasına döner. */
+  const bitirDon = async (x) => { await savasiBitir(p, x); await akinAc(p); };
+  const altiSavas = async () => {
+    for (let i = 1; i <= 6; i++) {
+      await bitirDon({ olen: i === 6 ? 1 : -1 });
+      await p.waitForSelector('[data-testid="akin-sonraki"]');
+      bekle(await p.locator('.akin-odul, .akin-dinlen').count() === 0, `Malek ${i}: ödül ya da dinlenme sunuldu`);
+      if (i === 1) await resim('11-malek-ara', true);
+      if (i === 6) bekle(/Uzun dinlen/.test(await p.locator('[data-testid="akin-sonraki"]').innerText()) && await p.locator('.akin-kart.olu').count() === 1, 'altıncıdan sonra uzun dinlenme ya da ölü yok');
+      await p.click('[data-testid="akin-sonraki"]');
+      await p.waitForFunction(() => !!document.querySelector('.strip-item') || !!document.querySelector('.boss-intro') || !!document.querySelector('[data-testid="akin-teklif"]'));
+    }
+  };
+  await altiSavas();
+  await p.waitForSelector('[data-testid="akin-teklif"]');
+  const can = () => p.evaluate(() => [...document.querySelectorAll('.akin-kart .akin-can')].map((x) => x.getAttribute('aria-label')));
+  bekle((await can()).length === 4 && (await can()).every((x) => { const [a, b] = x.match(/\d+/g); return a === b; }), `dinlenmeden sonra herkes tam canda değil: ${await can()}`);
+  await resim('12-malek-teklif', true);
+  await p.goto(url);
+  bekle(/7\/7\. savaş · Malek Koşusu/.test(await p.locator('[data-testid="home-akin"]').innerText()), 'ana menüde teklif sahnesindeki koşu yok');
+  await p.click('[data-testid="home-akin"]');
+  await p.waitForSelector('[data-testid="akin-teklif"]');
+  bekle(await p.evaluate(() => [...document.querySelectorAll('.akin-sahne img')].every((i) => i.complete && i.naturalWidth > 0) && document.documentElement.scrollWidth <= window.innerWidth), 'teklif sahnesinin görseli ya da eni bozuk');
+  adim('Malek Koşusu: altı savaş ödülsüz ve dinlenmesiz, ölen dirildi, teklif sahnesi sayfa yenilenince sürüyor');
+  await p.click('[data-testid="akin-ret"]');
+  await p.waitForFunction(() => !!document.querySelector('.strip-item') || !!document.querySelector('.boss-intro'));
+  await bitirDon({ kazanan: 'enemies' });
+  await p.waitForSelector('[data-testid="akin-deneme"]');
+  bekle(/2\. deneme/.test(await p.locator('[data-testid="akin-teklif"]').innerText()) && /6\/7 ile bitir/.test(await p.locator('[data-testid="akin-bitir"]').innerText()), 'yenilgiden dönüş: deneme sayısı ya da bitirme yok');
+  await resim('13-malek-donus', true);
+  await p.click('[data-testid="akin-ret"]');
+  await p.waitForFunction(() => !!document.querySelector('.strip-item') || !!document.querySelector('.boss-intro'));
+  await bitirDon();
+  await p.waitForSelector('[data-testid="akin-sonuc"]');
+  bekle(/7\/7 savaş kazanıldı · 2\. deneme/.test(await p.locator('main').innerText()), `Malek sonucu: ${await p.locator('main').innerText()}`);
+  await resim('14-malek-zafer', true);
+  await p.click('[data-testid="akin-yeni"]');
+  bekle(/7\/7 · 2\. deneme/.test(await kartYazi('malek')) && /5\/5/.test(await kartYazi('karisik')), `Malek derecesi: ${await kartYazi('malek')}`);
+  await malekBasla();
+  await altiSavas();
+  await p.click('[data-testid="akin-kabul"]');
+  bekle(await p.locator('[data-testid="akin-sonuc"]').count() === 0, 'kabul sormadan bitirdi');
+  await p.click('[data-testid="akin-onayla"]');
+  await p.waitForSelector('[data-testid="akin-sonuc"]');
+  bekle(/Teklifi kabul ettin/.test(await p.locator('main').innerText()) && /6\/7 savaş/.test(await p.locator('main').innerText()) && !/Yeni zar/.test(await p.locator('main').innerText()), 'kabul sonucu yanlış');
+  await resim('15-malek-kabul', true);
+  await p.click('[data-testid="akin-yeni"]');
+  bekle(/7\/7 · 2\. deneme/.test(await kartYazi('malek')), 'kabul iyi dereceyi ezdi');
+  adim('Malek Koşusu: Kara\'ya yenilen 2. denemeyle döndü ve kazandı; ikinci koşuda teklif kabul edildi, derece korundu');
 
   // Kendi karakterleriyle: kopya oynar, sonda bir eşya asıl karaktere.
   await p.evaluate(async () => {
