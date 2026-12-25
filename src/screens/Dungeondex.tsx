@@ -26,6 +26,7 @@ import { currentVariant, defeatedBosses, itemVariants } from '../app/itemVariant
 import { LazySigilIcon, SIGIL_HOST } from '../ui/sigilLazy';
 import { GovdeIkonlari } from '../ui/GovdeIkonlari';
 import { YadigarKarti } from '../ui/YadigarKarti';
+import { softStyle } from '../ui/yumusakJeton';
 import './dungeondex.css';
 
 const BASE = import.meta.env.BASE_URL;
@@ -235,7 +236,7 @@ function Vitrine(props: { entry: DexEntry | null }) {
     // Görev KESIM-VE-EKLEME: iki görünümlü yeni yaratıkta görünüm seçici (varsayılan savaştaki görünüm).
     if ((e.views?.length ?? 0) > 1) return <MonsterViews key={e.id} entry={e} />;
     const src = e.img ?? (monsters.find((m) => m.id === e.id) ?? katalogMonsters.find((m) => m.id === e.id))?.avatar ?? `monsters/${e.id}.webp`;
-    return broken !== src ? <img src={`${BASE}${src}`} alt={e.name} onError={() => setBroken(src)} /> : <VitrineFallback entry={e} />;
+    return broken !== src ? <img src={`${BASE}${src}`} alt={e.name} style={softStyle(src)} onError={() => setBroken(src)} /> : <VitrineFallback entry={e} />;
   }
   // MUHUR-YUVA-DOLU: Koruyucu Ejderha Mührü boş ve dolu yan yana (Dungeondex'te karakter yok; karakterdeki taşlarla çizim yuva panelinde).
   if (e.cat === 'esya' && e.id === SIGIL_HOST) return (
@@ -284,7 +285,7 @@ function MonsterViews(props: { entry: DexEntry }) {
   if (!cur) return null;
   return (
     <div className="ddk-vitrin-vis dex-variant" data-testid="dex-monster-views">
-      <img src={`${BASE}${cur.img}`} alt={`${props.entry.name}: ${cur.label}`} />
+      <img src={`${BASE}${cur.img}`} alt={`${props.entry.name}: ${cur.label}`} style={softStyle(cur.img)} />
       <div className="dex-variant-pick" role="radiogroup" aria-label={L.yeni.gorunum}>
         {views.map((v) => (
           <button key={v.id} type="button" role="radio" aria-checked={v.id === cur.id} className={v.id === cur.id ? 'on' : ''} onClick={() => setPick(v.id)}>{v.label}</button>
