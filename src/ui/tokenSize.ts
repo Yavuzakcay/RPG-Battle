@@ -26,6 +26,8 @@ const FIG_OLCEK = (sizes as unknown as { figurOlcek?: Record<string, number> }).
  * ölçeği olan görsel de). BOYUT-GERCEK-2: büyüyen Halfling, Gnome ve Dwarf `irkKademe` ölçeğiyle; uzayan kılıkta (`uzunOf`) ırk ölçeği.
  */
 export function tokenScale(c: { side: Combatant['side']; size: Size; boyutAsil?: Size; civilian?: boolean; raceId?: string; avatar?: { scale?: number; src?: string | null } } & Partial<Pick<Combatant, 'boyFt' | 'effects' | 'shape'>>): number {
+  // Görev BOYUT-ALT-SINIF: Wild Shape ve Polymorph biçiminin jetonu kendi boyunda (Large elemental, küçük fare), ırk ölçeğinde değil.
+  if (c.shape?.monster && !c.shape.possession && !c.shape.spider) return SCALE[c.size] ?? 1;
   const asil = c.boyutAsil ?? c.size, oran = asil === c.size || uzunOf(c) ? 1 : (SCALE[c.size] ?? 1) / (SCALE[asil] ?? 1);
   if (c.side === 'party') {
     const irk = (c.raceId ? RACE[c.raceId] : undefined) ?? 1, kademe = SIRA.indexOf(c.size) - SIRA.indexOf(asil);

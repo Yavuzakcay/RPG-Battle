@@ -153,7 +153,7 @@ export function executeUseFeature(state: BattleState, actor: Combatant, cmd: Use
   if (e.kind === 'celestialHeal' || e.kind === 'celestialAwakening') return executeCelestial(state, actor, f, cmd.targetId, rng);
   if (e.kind === 'karadulGaze' || e.kind === 'karadulSpider') return executeKaradul(state, actor, f, cmd.targetId, rng);
   if (e.kind === 'imza') return executeImza(state, actor, f, cmd.targetId, rng, cmd.to);
-  if (e.kind === 'paket') return executePaket(state, actor, f, cmd.targetId, rng, cmd.to);
+  if (e.kind === 'paket') return executePaket(state, actor, f, cmd.targetId, rng, cmd.to, cmd.amount);
   if (e.kind === 'divineSpark' || e.kind === 'turnUndead' || e.kind === 'preserveLife' || e.kind === 'abjure') return executeClericFeature(state, actor, f, cmd, rng);
   if (e.kind === 'innate') return finish(state, innateSorceryEvents(state, actor, f.key, f.name, f.resource, e.rounds) as BattleEvent[]);
   if (e.kind === 'inspire') return finish(state, inspireEvents(state, actor, f, cmd.targetId as string));

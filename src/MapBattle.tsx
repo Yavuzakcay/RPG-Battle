@@ -36,7 +36,7 @@ import { needSensed } from './battle/imza54';
 import { changeFloorProblem, floorLinkOf } from './battle/floors';
 import { metamagicProblem, TRANSMUTE_TYPES } from './battle/sorcerer';
 import { buyumeyeYerYok, formEndable, overchannelProblem, palmEnding, quiveringOf } from './battle/apex';
-import { boyutEngeli } from './battle/paket';
+import { boyutEngeli, yuvaKat, yuvaZari } from './battle/paket';
 import { mountProblem } from './battle/mounted';
 import { dismountOptions } from './ui/dismountOptions';
 import { swallowedOnTop, swallowedStack } from './ui/swallowUi';
@@ -44,7 +44,7 @@ import { ws92On } from './battle/ws92Surum';
 import { mountActions, mountBadge, moverFor, ridersOnTop, riderStack, setupMountCandidates, stripMountOf } from './ui/mountUi';
 import { sizeRank } from './battle/forced';
 import { eldritchSmiteProblem } from './battle/warlock';
-import { availableForms, wildShapeFeature } from './battle/druid';
+import { availableForms, bicimSigmaz, ekBicimler, wildShapeFeature } from './battle/druid';
 import { isFusionForm } from './battle/fuzyonBicim';
 import { whirlpoolCast } from './battle/girdap';
 import { lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
@@ -2319,11 +2319,19 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
       ];
     })() : []),
     // Sınıf özellikleri (veriden; Paladin: Lay On Hands hedef seçer, Sacred Weapon hemen).
+    // Görev BOYUT-ALT-SINIF (193+): Elemental Kılık (element başına satır; hak ya da yer yoksa soluk, nedeniyle).
+    ...(actor.shape ? [] : ekBicimler(monsters, actor).map((m) => ({ key: `shape-${m.id}`, label: N.shapeElemental[m.id] ?? N.shapeOn(m.name, m.cr),
+      reason: why({ type: 'wild_shape', actorId, form: m.id }) ?? undefined, ...(actor.economy.bonus ? {} : { goster: true }), act: () => run({ type: 'wild_shape', actorId, form: m.id }) }))),
     // Görev DRUID: Wild Shape (biçim başına bir düğme; biçimdeyken bırak) ve Wild Resurgence.
     ...(wildShapeFeature(actor) ? (actor.shape
       ? [{ key: 'shape-off', label: N.shapeOff(actor.shape.name), reason: why({ type: 'wild_shape', actorId }) ?? undefined, act: () => run({ type: 'wild_shape', actorId }) }]
       : availableForms(monsters, actor, state.kuralSurumu ?? 1).map((m) => ({ key: `shape-${m.id}`, label: N.shapeOn(isFusionForm(m.id) ? `${m.name} (${N.shapeFusion})` : m.name, m.cr),
-        reason: why({ type: 'wild_shape', actorId, form: m.id }) ?? undefined, act: () => run({ type: 'wild_shape', actorId, form: m.id }) }))) : []),
+        reason: why({ type: 'wild_shape', actorId, form: m.id }) ?? undefined,
+        // Görev BOYUT-ALT-SINIF (193+): gövdesi buraya sığmayan biçim gizlenmez, nedeni yazar.
+        ...(!actor.economy.bonus && bicimSigmaz(state, actor, m) ? { goster: true } : {}), act: () => run({ type: 'wild_shape', actorId, form: m.id }) }))) : []),
+    // Biçimdeyken yuva harcayan güç (Yırtıcı Biçim): dolu yuva seviyesi başına satır.
+    ...(actor.features ?? []).flatMap((f) => { const zar = yuvaZari(actor, f.key); return !zar || !actor.shape ? [] : actor.spellSlots.flatMap((n, i) => (n <= 0 ? [] : [{ key: `${f.key}-${i + 1}`, label: N.slotHeal(i + 1, yuvaKat(zar, i + 1)),
+      reason: why({ type: 'use_feature', actorId, feature: f.key, amount: i + 1 }) ?? undefined, act: () => run({ type: 'use_feature', actorId, feature: f.key, amount: i + 1 }) }])); }),
     ...(actor.traits?.includes('wild-resurgence') ? [
       { key: 'resurge-shape', label: N.resurgeShape, reason: why({ type: 'wild_resurgence', actorId, mode: 'toShape' }) ?? undefined, act: () => run({ type: 'wild_resurgence', actorId, mode: 'toShape' }) },
       { key: 'resurge-slot', label: N.resurgeSlot, reason: why({ type: 'wild_resurgence', actorId, mode: 'toSlot' }) ?? undefined, act: () => run({ type: 'wild_resurgence', actorId, mode: 'toSlot' }) },
@@ -2331,7 +2339,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
     // Kuyruk 19 (11–20): Nature Magician: Wild Shape kullanımları → tek slot (kullanım başına 2 seviye).
     ...(actor.traits?.includes('nature-magician') && globalRule(state, 'featuresK19') ? [1, 2, 3, 4].map((n) => ({ key: `magician-${n}`, label: N.natureMagician(n, Math.min(9, 2 * n)),
       reason: why({ type: 'wild_resurgence', actorId, mode: 'magician', uses: n }) ?? undefined, act: () => run({ type: 'wild_resurgence', actorId, mode: 'magician', uses: n }) })) : []),
-    ...(actor.features ?? []).filter((f) => f.effect.kind !== 'wildShape').flatMap((f) => sparkItems(f, (f.effect.kind === 'healPool' || f.effect.kind === 'divineSpark' || f.effect.kind === 'inspire' || f.effect.kind === 'leash' || f.effect.kind === 'celestialHeal' || f.effect.kind === 'karadulGaze' || featTargeted(f)
+    ...(actor.features ?? []).filter((f) => f.effect.kind !== 'wildShape' && !yuvaZari(actor, f.key)).flatMap((f) => sparkItems(f, (f.effect.kind === 'healPool' || f.effect.kind === 'divineSpark' || f.effect.kind === 'inspire' || f.effect.kind === 'leash' || f.effect.kind === 'celestialHeal' || f.effect.kind === 'karadulGaze' || featTargeted(f)
       ? { key: f.key, label: N.featureName[f.key] ?? motorText(f.name),
         // Kuyruk K50: hedefli imza eylemi hedef seçilene dek yalnız kaynak denetlenir.
         // Kuyruk P11: paket `ilham.kaynaksiz` kaynak bitince de ilham verir.

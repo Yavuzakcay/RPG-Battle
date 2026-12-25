@@ -11,6 +11,40 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Eski üç jeton:** specter, gorgon ve will-o-wisp'in pembe/mor kenarı temizlendi (`-- --temizle`; kaynak git'teki ilk sürüm, yeniden çalışınca sonuç aynı).
 - **Uyku görselleri:** `-uyku` dosyalarına dokunulmadı, en sonda yenilenecek.
 - **Druid:** Wild Shape ve Polymorph biçimi jetonu kimlikten (`monsterAvatar`) alır, yeni çizim kendiliğinden gelir. Elemental Kılık (ek paket `bicim` gücü) şu an Druid'in kendi jetonunu gösterir; dört elemental jetonunu kullanan kod yok, bu görevde de eklenmedi.
+## BOYUT-ALT-SINIF: 7. seviyeden paladin ve bineği kalıcı büyür, Element Çemberi Wild Shape yolundan (2026-12-25)
+
+Kural sürümü 193 (191 YZ-GIZLI'nın, 192 YZ-DASH'in). Kayıt ve oda protokolü sürümü aynı; 192 ve altı aynen.
+
+- **Paladin (kullanıcı kararı):** Paladin seviyesi 7'den itibaren bütün alt sınıflar süresiz ve haksız bir kademe büyür; çoklu sınıfta Paladin seviyesine bakılır. Eşik, kademe ve kâğıt satırı tek yerde (`data/boyut.json` `kalici`).
+- **Binek:** Find Steed bineği hep bir kademe büyük; başka binek yalnız 7+ paladin üstündeyken. Binme koşulu (binek en az bir boy büyük) kendi boylarıyla sorulur; ikisi tek birimdir, birlikte büyür ve küçülür.
+- **Dar yer:** büyüme süren etki değil, durumdan türer (olay yok). Yol, varış, tavan ve kapı kendi boyuyla; komut sonunda gövde sığıyorsa büyür, sığmıyorsa kendi boyunda kalır, çapası hiç kaymaz. Yorumlar: büyük gövde yeni bir tehlikeli altıgene (alev, batak, zararlı alan) uzanmaz; yürürken küçülmek fırsat saldırısından kaçırmaz, saldırı büyük gövdeyle ölçülür.
+- **Sınır:** toplam büyüme yine en çok +2, kalıcı kademe de sayılır.
+- **Kapsam dışı (yorum):** kendi profili olan boss paladinler (Hex, Hodbin, Yalın, Duru) büyümez; dengeleri kendi boylarıyla ölçüldü.
+- **Elemental Kılık (kullanıcı kararı, jeton değiştiren ilk sürümün yerine):** gerçek dönüşüm. Hava, Toprak, Ateş ya da Su Elementali'nin stat bloğu `wild_shape` komutuyla gelir; bonus eylem ve iki Wild Shape hakkı. Zihinsel puanlar, can, büyü yasağı, konsantrasyon ve çıkış Wild Shape gibi. Eski genel yararlar (üç direnç, herkese 30 ft uçuş) kalktı. Ateş'in aurası biçimle başlar ve biter.
+- **Yırtıcı Biçim (kullanıcı kararı):** Wild Shape'te en yüksek CR = Druid seviyesi / 3 (aşağı; normal sınırdan düşük olmaz), geçici can Druid seviyesinin iki katı, biçimdeyken bonus eylemle bir yuva harcayıp yuva seviyesi başına 1d8 can. Eski +1 AC kalktı. Geçici can katı Elemental Kılık'ta da geçerli (aynı Wild Shape).
+- **Yer denetimi bütün Wild Shape'te (yorum):** 193'ten beri gövdesi sığmayan hayvan biçimi de reddedilir ve hak harcanmaz; bir altıgen kaymayla sığıyorsa kayar. Eskiden Large biçim duvarın içine taşabiliyordu.
+- **Öbür alt sınıflar:** Çoban Vahşi Öfke yoldaşı +1 (süresiz); Islık Koleji Gölge Kılığı −1; Cin'in lambası Tiny. Lambanın ayrıntısı kullanıcının önceki tarifinden: bonus eylem, uzun dinlenmede yeterlilik bonusu kadar, hız 0, saldırı, büyü ve tepki yok, ona saldırı dezavantajlı, sonraki turunun başında çıkar.
+- **Yapay zekâ:** `src/battle/ai*` değişmedi. Elemental Kılık'ı ve lambayı kullanmıyor (eskiden de kullanmıyordu), bu yüzden "Toprak seçsin" kuralına gerek kalmadı; Wild Shape'te Yırtıcı Biçim'in yüksek CR'li hayvanlarını seçebilir.
+- **Ölçülmedi:** denge ölçümü yapılmadı (yeni parti yok). Regresyon `src/sim/boyut193Regresyon.test.ts`: standart partide 193 = 192; 7. seviye paladinli sahnede gövde duvara ve başka gövdeye binmiyor, yeniden oynatma aynı.
+## YZ-DASH: koşan yaratık ek hareketini kullanır (2026-12-25; kural sürümü 192, kayıt sürümü aynı)
+
+- **Hata:** 100. sürümden beri yapay zekâ görünen düşmana yetişemeyince eylemiyle koşuyor (Dash), ama saldırısı kalmadığı için turu hemen bitiriyordu. Ek hareket yanıyordu.
+- **Yeni:** eylemiyle koşan ve o tur saldırmayan yaratık ek hareketiyle aynı düşmana yaklaşmayı sürdürür. İki taraf, boss dahil. Yalnız yapay zekâ kararı; 191 ve altı savaş aynen oynar.
+- **Kurallar aynı:** yol mesafesi, tehlikeli zemin puanı, fırsat saldırısına karşı bonus Disengage; ilk yürüyüşle aynı işlev (`ai.ts` `yaklasAdimi`).
+- **Yorumlar ⚠:**
+  - Menzilli yaratık ve büyücü düşmanın yanına koşmaz: menzilinde, hattı açık ilk yerde durur.
+  - Bu tur düşmandan uzaklaşmış yaratık ek hareketini yaklaşmaya harcamaz.
+  - Bir düşmanın yanına varan durur.
+- **Dash'in ne zaman yapıldığı değişmedi:** yalnız bütün hareketini harcayan koşar. Zorlu zemin yüzünden 1–6 altıgen hareketi artan yaratık yine koşmaz (ölçümde 16 savaşta 11 tur; koşulan tur 56).
+- **Denge (yalnız ölçüm, ayar yok; `harita/belgeler/DENGE.md`):** 5. seviye Çöl %98 → %78 (50 savaş), 100 savaşta %97 → %83. Nedeni düşman yakın dövüşçülerinin bir tur erken ulaşması. Öteki yedi satırda fark ölçüm hatası düzeyinde. Kullanıcı kararı bekliyor.
+- **Karar süresi:** aynı durumlarda ortalama +%4,5.
+- **Bilinen, dokunulmayan sorun:** Mielikki Gölü'nün gecesinde iki taraf birbirini görmeden başlar; görecek düşmanı olmayan yapay zekâ yürümediği için iki taraf da yapay zekâ iken savaş çoğu tohumda hiç başlamaz (191'de de). `akinHarita.test.ts`'in 3. tohumu bu duruma kaydı; o haritada 1, 2, 13 sınanır.
+- **Doğrulama:** typecheck; yapay zekâyı kullanan 144 test dosyası (bir kırmızı: yukarıdaki Akın haritası, tohumu değiştirildi, yeniden yeşil); regresyon `yzDash192Regresyon.test.ts` (dört senaryo, 5 ft ve 3 ft: ilk Dash'e dek 192 = 191), 190 ve 191 regresyonları; build; aktarıcı tür denetimi. check:harita ve check:ses atlandı (ilgisiz).
+## KUCUK-ARTIK-3: çağrılan yaratık adları, aktarıcı denetimi (2026-12-25; kural, kayıt ve oda protokolü sürümü değişmedi)
+
+- Ek paketin ve eşyanın çağırdığı yaratığın adı İngilizce arayüzde İngilizce ("Sadık Yoldaş" → "Loyal Companion"). Ad pakette zaten iki dilde; arayüz çağıranın taşıdığı paketten okur (`src/ui/reasons.ts` `adlariKoru`), ikinci tablo yok. Motorun yazdığı ad aynı.
+- Kilit testi (`src/ui/motorMetin.test.ts`) `icerik/ek-*.json` ve `data/items-*.json` içindeki bütün `yaratiklar`ı denetler.
+- Oda aktarıcısının tür denetimi her PR'da birleştirmeden önce çalışır (kullanıcı kararı): PR 276 ortak bir arayüz dosyasından aktarıcıya tarayıcı kodu taşıyıp deneme yayınını durdurmuştu.
 
 ## YZ-GIZLI (SIPER-GIZLEN PR-2): yapay zekâ gizleneni arar, siper ve Gizlen kullanır (2026-12-25; kural sürümü 191, kayıt sürümü aynı)
 
