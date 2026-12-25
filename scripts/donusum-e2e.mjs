@@ -263,7 +263,7 @@ async function izleyici() {
   // Zarlar dönerken ekranda eski hâl durur, flaş görünmez; animasyon ardından.
   await tazele(); await yap(p, 'druid', { type: 'wild_shape' }, { zarOlayi: true });
   const bek = await p.waitForSelector('[data-donusum="donus"]').then((e) => e.evaluate((g) => {
-    const op = (q) => Number(getComputedStyle(g.querySelector(q)).opacity);
+    const op = (q) => { const x = getComputedStyle(g.querySelector(q)); return x.visibility === 'hidden' ? 0 : Number(x.opacity); };
     return { eski: op('.don-eski'), yeni: op('.don-yeni'), isik: op('.don-eski .don-isik'), flas: op('[data-fx="donusum-flas"]') };
   }));
   bekle(bek.eski === 1 && bek.yeni === 0 && bek.isik === 0 && bek.flas === 0, `zar beklerken ${JSON.stringify(bek)}`);

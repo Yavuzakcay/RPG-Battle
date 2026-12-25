@@ -3104,7 +3104,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                   <svg className="fx-sprite" x={p.x - box / 2} y={p.y - box / 2} width={box} height={box} viewBox={`0 0 ${sprite.size} ${sprite.size}`} overflow="hidden">
                     <image href={`${BASE}${sprite.file}`} width={sprite.size * sprite.frames} height={sprite.size} preserveAspectRatio="none"
                       style={{ '--shift': `${-sprite.size * sprite.frames}px`,
-                        animation: `fx-play ${sprite.frames * sprite.frameMs}ms steps(${sprite.frames}) ${fl.delay}ms both` } as React.CSSProperties} />
+                        animation: `fx-play ${sprite.frames * sprite.frameMs}ms steps(${sprite.frames}) ${fl.delay}ms both, fx-appear 1ms step-end ${fl.delay}ms backwards` } as React.CSSProperties} />
                   </svg>
                 )}
                 <g className={`dmg-float ${fl.kind}`} transform={`translate(${p.x},${top})`}>
