@@ -1,7 +1,8 @@
 /**
  * CANAVAR-GORSEL (yalnız görünüm): canavar jetonları (`monsters/<kimlik>.webp`, uyuyan `-uyku` jetonları dahil) piksel sanatı değil,
- * yumuşak çizimdir. Piksel kalan dosyalar kesim verisinin kısa `eski` listesinde (`data/canavar-sayfalar.json`; test diskle
- * karşılaştırır): ana parçaya yalnız bu liste girer, yeni sayfa eklenince burada değişiklik gerekmez.
+ * yumuşak çizimdir. Piksel kalan yalnız sekiz uyuyan kırmızı ve altın ejderha: kesim verisinin kısa `eski` listesi
+ * (`data/canavar-sayfalar.json`; test diskle karşılaştırır). Ana parçaya yalnız bu liste girer, yeni sayfa eklenince burada
+ * değişiklik gerekmez.
  */
 import type { CSSProperties } from 'react';
 import { eski } from '../../data/canavar-sayfalar.json';

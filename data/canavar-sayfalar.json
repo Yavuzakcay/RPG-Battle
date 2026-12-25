@@ -115,15 +115,9 @@
     "madalyon": { "priest": { "sil": [[0.448, 0.35, 0.522, 0.452]], "merkez": [0.484, 0.392], "yaricap": 0.036, "acik": "#f3cf74", "koyu": "#9a6a1e" } },
     "golge": { "xorn": { "kutu": [0.38, 0.72, 0.6, 0.94], "renk": "#3b332c" } }
   },
-  "eskiNot": "Hâlâ eski piksel çizimle duran dosyalar (public/monsters − sayfalar): image-rendering pixelated yalnız bunlarda. Yeni sayfa eklenince oradaki kimlik buradan silinir (test denetler). Uygulama paketine yalnız bu kısa liste girer.",
+  "eskiNot": "Hâlâ eski piksel çizimle duran dosyalar: yalnız uyuyan kırmızı ve altın ejderhalar; Dungeondex vitrininde image-rendering pixelated yalnız bunlarda. Uyanık 40 renkli ejderha da yumuşak çizimdir, ama sayfaları burada değil: ne `sayfalar`da ne bu listede (test denetler). Yeni sayfa eklenince oradaki kimlik buradan silinir. Uygulama paketine yalnız bu kısa liste girer.",
   "eski": [
-    "adult-black-dragon", "adult-blue-dragon", "adult-brass-dragon", "adult-bronze-dragon", "adult-copper-dragon", "adult-gold-dragon",
-    "adult-gold-dragon-uyku", "adult-green-dragon", "adult-red-dragon", "adult-red-dragon-uyku", "adult-silver-dragon", "adult-white-dragon",
-    "ancient-black-dragon", "ancient-blue-dragon", "ancient-brass-dragon", "ancient-bronze-dragon", "ancient-copper-dragon", "ancient-gold-dragon",
-    "ancient-gold-dragon-uyku", "ancient-green-dragon", "ancient-red-dragon", "ancient-red-dragon-uyku", "ancient-silver-dragon", "ancient-white-dragon",
-    "black-dragon-wyrmling", "blue-dragon-wyrmling", "brass-dragon-wyrmling", "bronze-dragon-wyrmling", "copper-dragon-wyrmling", "gold-dragon-wyrmling",
-    "gold-dragon-wyrmling-uyku", "green-dragon-wyrmling", "red-dragon-wyrmling", "red-dragon-wyrmling-uyku", "silver-dragon-wyrmling", "white-dragon-wyrmling",
-    "young-black-dragon", "young-blue-dragon", "young-brass-dragon", "young-bronze-dragon", "young-copper-dragon", "young-gold-dragon",
-    "young-gold-dragon-uyku", "young-green-dragon", "young-red-dragon", "young-red-dragon-uyku", "young-silver-dragon", "young-white-dragon"
+    "adult-gold-dragon-uyku", "adult-red-dragon-uyku", "ancient-gold-dragon-uyku", "ancient-red-dragon-uyku",
+    "gold-dragon-wyrmling-uyku", "red-dragon-wyrmling-uyku", "young-gold-dragon-uyku", "young-red-dragon-uyku"
   ]
 }
