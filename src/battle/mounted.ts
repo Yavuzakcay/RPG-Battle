@@ -67,7 +67,7 @@ export function mountProblem(state: BattleState, actor: Combatant, mountId: stri
   if (!m || m.hp <= 0 || m.id === actor.id) return 'Binek bulunamadı.';
   if (m.side !== actor.side) return 'Yalnızca gönüllü (dost) bir yaratığa binilir.';
   if (m.rider) return 'Bineğin üstünde zaten biri var.';
-  // Görev BOYUT-ALT-SINIF (192+): ikisinin kendi boyu (kalıcı büyüme sayılmaz).
+  // Görev BOYUT-ALT-SINIF (193+): ikisinin kendi boyu (kalıcı büyüme sayılmaz).
   if (sizeRank(kendiBoy(m)) <= sizeRank(kendiBoy(actor))) return 'Binek senden en az bir boy büyük olmalı.';
   // Kuyruk MB7 (70+): çağrılan yaratığa yalnız binek kuralı varsa binilir (Find Steed, Phantom Steed, paket `binek`).
   if (m.summon && binekMb7On(state)) {

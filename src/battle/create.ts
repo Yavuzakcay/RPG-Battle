@@ -243,7 +243,7 @@ function combatantFromSheetSide(
 ): Combatant {
   // Görev HARIS-ESYA (180+): Use Magic Device'ın dördüncü uyum hakkı; 179 ve altında kurulan savaşçıda sınır 3.
   const sheet = activeSheet(defaultRuleVersion() < ESYA180_VERSION ? { ...raw, uyumEski: true as const } : raw);
-  // Görev BOYUT-ALT-SINIF (192+): 7. seviyeden paladin kalıcı bir kademe büyür.
+  // Görev BOYUT-ALT-SINIF (193+): 7. seviyeden paladin kalıcı bir kademe büyür.
   const buyume = defaultRuleVersion() >= BOYUT3_VERSION ? sinifBuyumesi(classesOf(sheet)) : 0;
   const c = withSockets(sheet, ((): Combatant => {
     if (!isMultiSheet(sheet)) return combatantFromSheet0(sheet, opts);

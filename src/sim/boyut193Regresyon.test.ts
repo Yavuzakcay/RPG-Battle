@@ -1,10 +1,10 @@
 /**
- * Kural sürümü 192 (BOYUT-ALT-SINIF) regresyonu: Çöl/Kale/Mağara/Orman, 1 tohum, 5 ft (v1) ve 3 ft (v2) ızgara.
- * - Standart partide (5. seviye; paladin ve Element Çemberi yok) **192 = 191**. Yapay zekâ 191'de değiştiği için eski altın değil, iki
+ * Kural sürümü 193 (BOYUT-ALT-SINIF) regresyonu: Çöl/Kale/Mağara/Orman, 1 tohum, 5 ft (v1) ve 3 ft (v2) ızgara.
+ * - Standart partide (5. seviye; paladin ve Element Çemberi yok) **193 = 192**. Yapay zekâ 191 ve 192'de değiştiği için eski altın değil, iki
  *   sürüm aynı koşuda karşılaştırılır.
- * - 7. seviye paladinli parti (`k18-paladin`): 191'de hep Medium; 192'de sığdığı yerde Large, gövdesi duvara ve başka gövdeye binmez,
+ * - 7. seviye paladinli parti (`k18-paladin`): 192'de hep Medium; 193'te sığdığı yerde Large, gövdesi duvara ve başka gövdeye binmez,
  *   baştan oynatma aynı durumu verir.
- * Hepsi: `$env:BOYUT192_TAM=1` (yoksa 3 ft'te yalnız Orman).
+ * Hepsi: `$env:BOYUT193_TAM=1` (yoksa 3 ft'te yalnız Orman).
  */
 import { afterEach, describe, expect, it } from 'vitest';
 import { playBattle, SCENARIOS, seeded, setGozlemci, setPartyKind, setupBattle } from './balance';
@@ -20,7 +20,7 @@ import { setVarsayilanIzgara } from '../map/maps';
 import { hexKey } from '../rules/hex';
 
 declare const process: { env: Record<string, string | undefined> };
-const TAM = process.env.BOYUT192_TAM === '1';
+const TAM = process.env.BOYUT193_TAM === '1';
 const HEPSI = ['col', 'kale', 'magara', 'orman'];
 afterEach(() => { setDefaultRuleVersion(CURRENT_RULES); setVarsayilanIzgara(1); setPartyKind('standart'); setGozlemci(null); });
 
@@ -47,11 +47,11 @@ function paladinli(id: string, surum: number, tur: number): { boylar: string[]; 
 }
 
 describe('BOYUT-ALT-SINIF regresyonu', () => {
-  it('güncel sürüm en az 192', () => expect(CURRENT_RULES).toBeGreaterThanOrEqual(BOYUT3_VERSION));
+  it('güncel sürüm en az 193', () => expect(CURRENT_RULES).toBeGreaterThanOrEqual(BOYUT3_VERSION));
   for (const izgara of [1, 2] as const) for (const id of HEPSI) {
     if (!TAM && izgara === 2 && id !== 'orman') continue;
     const ad = `${izgara === 1 ? '5 ft' : '3 ft'} ${id}`;
-    it(`${ad}: kimse büyümezken 192 = 191`, () => {
+    it(`${ad}: kimse büyümezken 193 = 192`, () => {
       setVarsayilanIzgara(izgara);
       expect(signature(id, 1, BOYUT3_VERSION)).toBe(signature(id, 1, BOYUT3_VERSION - 1));
     }, 1_800_000);

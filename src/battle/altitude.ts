@@ -166,7 +166,7 @@ export function ceilingOver(state: Pick<BattleState, 'kuralSurumu' | 'map'>, c: 
   return low;
 }
 
-/** Yaratığın boyutundan boyu (ft; ⚠ SRD vermez, K68 karar 3): kendi yolu, uçuş sınırı, sığması, yığını (192+ kalıcı büyüme sayılmaz). */
+/** Yaratığın boyutundan boyu (ft; ⚠ SRD vermez, K68 karar 3): kendi yolu, uçuş sınırı, sığması, yığını (193+ kalıcı büyüme sayılmaz). */
 export const govdeBoyFt = (c: Pick<Combatant, 'size'> & Partial<Pick<Combatant, 'esnek'>>): number => (ALT.boyFt as Record<string, number>)[c.esnek ?? c.size] ?? 5;
 /** Yaratığın dikey boyu (ft): göz yüksekliği, siper, görüş; 190+ uzayan kılıkta (Korku Kılığı) `boyFt`. Uçanların geçişi `cells.ts` `dolulukBandi`. */
 export const bodyHeightFt = (c: Pick<Combatant, 'size'> & Partial<Pick<Combatant, 'boyFt'>>): number => c.boyFt ?? govdeBoyFt({ size: c.size });

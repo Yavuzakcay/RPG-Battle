@@ -362,7 +362,7 @@
               "id": "lamba",
               "sayi": "$pb",
               "yenilenme": "uzun",
-              "surumMin": 192
+              "surumMin": 193
             },
             {
               "tur": "bicim",
@@ -378,7 +378,7 @@
                 "id": "lamba",
                 "maliyet": 1
               },
-              "surumMin": 192
+              "surumMin": 193
             }
           ]
         },

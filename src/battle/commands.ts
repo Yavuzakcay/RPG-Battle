@@ -270,7 +270,7 @@ function executeOuter(state: BattleState, cmd: Command, ctx: CommandContext, rng
   // Görev MC3 (kural sürümü 105): çoklu sınıflı büyücünün büyüsü kendi sınıfının DC/saldırısıyla ve (`pact`) ayrı Pact
   // havuzundan: komut gölge durumda çalışır, olaylar gerçek duruma uygulanır (`mc3.ts`). Tek sınıfta doğrudan.
   const mc = mcCastView(state, cmd);
-  // Görev BOYUT-ALT-SINIF (192+): kalıcı büyümüş yaratık (bineğiyle) kendi boyunda yürür; olaylar gerçek duruma uygulanır, vardığı yerde
+  // Görev BOYUT-ALT-SINIF (193+): kalıcı büyümüş yaratık (bineğiyle) kendi boyunda yürür; olaylar gerçek duruma uygulanır, vardığı yerde
   // sığıyorsa yine büyüktür.
   const dar = mc ? null : yuruyenGorunum(state, cmd);
   if (dar) {

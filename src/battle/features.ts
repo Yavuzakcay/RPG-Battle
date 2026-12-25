@@ -558,7 +558,7 @@ export function opportunityAttacks(
 ): BattleEvent[] {
   const mover0 = state.combatants[moverId];
   if (!mover0 || mover0.economy.disengaged || mover0.hp <= 0) return [];
-  // Görev BOYUT-ALT-SINIF (192+): kendi boyunda yürüyen büyük yaratığa saldırı büyük gövdesiyle ölçülür (küçülerek kaçılmaz).
+  // Görev BOYUT-ALT-SINIF (193+): kendi boyunda yürüyen büyük yaratığa saldırı büyük gövdesiyle ölçülür (küçülerek kaçılmaz).
   if (mover0.dar !== undefined) state = { ...state, combatants: { ...state.combatants, [moverId]: { ...mover0, size: mover0.dar } } };
   // Kuyruk 19 (canavar Flyby): uçarken erişimden çıkması fırsat saldırısı doğurmaz.
   if (mover0.traits?.includes('flyby') && isAirborne(mover0)) return [];

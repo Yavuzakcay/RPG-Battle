@@ -4,7 +4,7 @@
   "ayniEtki": { "spells:enlarge-reduce": "enlarge-reduce", "item:potion-of-growth": "enlarge-reduce", "item:potion-of-diminution": "enlarge-reduce" },
   "enCokBuyume": 2,
   "kalici": {
-    "not": "Görev BOYUT-ALT-SINIF (kural sürümü 192): süresiz ve haksız büyüme. `sinif`ın kendi seviyesi `seviye`ye gelince karakter `kademe` kadar büyür (boss profilli kâğıt düşman hariç); `binekBuyuleri` ile çağırdığı binek hep, bindiği başka binek o üstündeyken. Büyük gövde sığmadıkça kendi boyunda kalır; yolu, tavanı ve binme koşulu hep kendi boyuyla.",
+    "not": "Görev BOYUT-ALT-SINIF (kural sürümü 193): süresiz ve haksız büyüme. `sinif`ın kendi seviyesi `seviye`ye gelince karakter `kademe` kadar büyür (boss profilli kâğıt düşman hariç); `binekBuyuleri` ile çağırdığı binek hep, bindiği başka binek o üstündeyken. Büyük gövde sığmadıkça kendi boyunda kalır; yolu, tavanı ve binme koşulu hep kendi boyuyla.",
     "sinif": "paladin",
     "seviye": 7,
     "kademe": 1,

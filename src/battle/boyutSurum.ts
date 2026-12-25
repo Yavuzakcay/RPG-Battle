@@ -11,7 +11,7 @@
  * öncekinin yararları o sürdükçe bekler (`golgele`, `golgeKaldir`). Uzayan kılık (`ActiveEffect.uzun`, Korku Kılığı) dikey boyu
  * değiştirir (`Combatant.boyFt`), boyutu değil. 189 ve altı aynen.
  *
- * Kural sürümü 192 (Görev BOYUT-ALT-SINIF): kalıcı büyüme (`kaliciKademe`: 7+ paladin, bineği; paket yoldaşının `kaliciBuyume`si). Süren
+ * Kural sürümü 193 (Görev BOYUT-ALT-SINIF): kalıcı büyüme (`kaliciKademe`: 7+ paladin, bineği; paket yoldaşının `kaliciBuyume`si). Süren
  * etki değildir: gövde bulunduğu yere sığdıkça büyük, sığmadıkça kendi boyundadır (`boyut.ts` `esnekEsitle`). Büyükken `Combatant.esnek`
  * kendi boyudur; yol, varış, tavan, yığın ve binme koşulu hep onunla sorulur (`kendiBoy`, `esnekKapat`).
  */
@@ -20,7 +20,7 @@ import type { ActiveEffect, BattleState, Combatant } from './types';
 
 export const BOYUT_VERSION = 189;
 export const BOYUT2_VERSION = 190;
-export const BOYUT3_VERSION = 192;
+export const BOYUT3_VERSION = 193;
 export const boyutOn = (s: Pick<BattleState, 'kuralSurumu'> | undefined): boolean => (s?.kuralSurumu ?? 1) >= BOYUT_VERSION;
 export const boyut2On = (s: Pick<BattleState, 'kuralSurumu'> | undefined): boolean => (s?.kuralSurumu ?? 1) >= BOYUT2_VERSION;
 export const boyut3On = (s: Pick<BattleState, 'kuralSurumu'> | undefined): boolean => (s?.kuralSurumu ?? 1) >= BOYUT3_VERSION;
@@ -55,7 +55,7 @@ export function adimliBoyut(asil: Boy, effects: readonly ActiveEffect[] | undefi
 }
 export const boyRank = (s: Boy): number => SIRA.indexOf(s);
 
-// --- Kalıcı büyüme (192+) ---
+// --- Kalıcı büyüme (193+) ---
 
 const KALICI = data.kalici;
 const BINEK_BUYU: ReadonlySet<string> = new Set(KALICI.binekBuyuleri);
@@ -77,7 +77,7 @@ export function esnekKapat<T extends Combatant>(c: T): T {
 }
 
 const buyur = (c: Combatant): number => (c.shape || c.bossProfil ? 0 : c.kaliciBoy ?? 0);
-/** Yaratığın şu anki kalıcı büyüme kademesi (192+): kendisi, çağırdığı binek (hep) ya da bindiği binek (o üstündeyken). Yürürken 0 (`dar`). */
+/** Yaratığın şu anki kalıcı büyüme kademesi (193+): kendisi, çağırdığı binek (hep) ya da bindiği binek (o üstündeyken). Yürürken 0 (`dar`). */
 export function kaliciKademe(state: Pick<BattleState, 'combatants'>, c: Combatant): number {
   if (c.dar !== undefined) return 0;
   const kendi = buyur(c);

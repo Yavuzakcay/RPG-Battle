@@ -523,7 +523,7 @@ function applyEventCore(state0: BattleState, event: BattleEvent): BattleState {
   return next;
 }
 
-/** Görev BOYUT-ALT-SINIF (192+): boyutu yazan olay (boyut etkisi, biçim) kalıcı büyümüş yaratığın kendi boyuna uygulanır. */
+/** Görev BOYUT-ALT-SINIF (193+): boyutu yazan olay (boyut etkisi, biçim) kalıcı büyümüş yaratığın kendi boyuna uygulanır. */
 function esnekBirak(state: BattleState, e: BattleEvent): BattleState {
   const id = e.type === 'shape_changed' ? e.actorId : e.type === 'effect_added' && e.effect.k109 ? e.targetId : undefined;
   const c = id === undefined ? undefined : state.combatants[id];
@@ -557,7 +557,7 @@ function pruneZones(state: BattleState): BattleState {
     if (z.anchorId) {
       const a = state.combatants[z.anchorId];
       if (!a || a.summon?.gone || a.hp <= 0) return false;
-      // Görev BOYUT-ALT-SINIF (192+): Wild Shape biçiminin aurası (Fire Elemental Fire Aura) biçimle biter.
+      // Görev BOYUT-ALT-SINIF (193+): Wild Shape biçiminin aurası (Fire Elemental Fire Aura) biçimle biter.
       if (z.bicim && a.shape?.form !== z.bicim) return false;
       // Görev AURA-YERLESIM-162 (162+): savaş başında henüz konmamış sahibin aurası budanmaz.
       if (!a.pos && !yerlesmeyiBekler(state, a)) return false;

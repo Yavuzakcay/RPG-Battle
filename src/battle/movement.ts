@@ -197,7 +197,7 @@ export function cageCrossed(state: BattleState, a: Offset, b: Offset): boolean {
 }
 
 export function bodyFitProblem(state: BattleState, c: Pick<Combatant, 'id' | 'name' | 'size'> & { altitudeFt?: number; swimFt?: number; esnek?: Combatant['size'] }, at: Offset, ignore: readonly string[] = []): string | null {
-  // Görev BOYUT-ALT-SINIF (192+): kalıcı büyümüş yaratığın yolu ve varışı kendi boyuyla.
+  // Görev BOYUT-ALT-SINIF (193+): kalıcı büyümüş yaratığın yolu ve varışı kendi boyuyla.
   if (c.esnek !== undefined) c = { ...c, size: c.esnek, esnek: undefined };
   if (!isMultiHex53(state, c)) return null;
   // Kuyruk K73c (sürüm 64+): kat döşemesini aşan gövde yerleştirilemez: gövdenin bandını bir döşeme kesiyorsa ya da gövde bir

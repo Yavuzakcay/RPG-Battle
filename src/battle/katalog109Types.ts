@@ -42,7 +42,7 @@ export interface K109Fx {
   sizeAt?: { col: number; row: number };
   /** Görev BOYUT-GERCEK-2 (190+): kademe grubu: aynı gruptakiler toplanmaz, büyüğü geçerli (`boyutSurum.ts`). */
   sizeGrup?: string;
-  /** Görev BOYUT-ALT-SINIF (192+): küçülten biçimin sabit boyutu (Cin lambası: Tiny): sürerken başka büyüme işlemez. */
+  /** Görev BOYUT-ALT-SINIF (193+): küçülten biçimin sabit boyutu (Cin lambası: Tiny): sürerken başka büyüme işlemez. */
   sizeTam?: 'T' | 'S' | 'M' | 'L' | 'H' | 'G';
   /** Ember Egg: bu kimliğin yeniden doğuş yumurtası. */
   eggOf?: string;

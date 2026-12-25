@@ -1,5 +1,5 @@
 /**
- * Görev BOYUT-ALT-SINIF (kural sürümü 192): 7. seviyeden paladin (ve bineği) kalıcı bir kademe büyür; yol hep kendi boyuyla, gövde sığdığı
+ * Görev BOYUT-ALT-SINIF (kural sürümü 193): 7. seviyeden paladin (ve bineği) kalıcı bir kademe büyür; yol hep kendi boyuyla, gövde sığdığı
  * yerde büyük. Element Çemberi (Wild Shape yolundan Yırtıcı Biçim ve Elemental Kılık), Vahşi Öfke, Gölge Kılığı, Cin'in lambası. Sahne 3 ft ızgara: Small ve Medium 3, Large 7, Huge 19 altıgen.
  */
 import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
@@ -93,7 +93,7 @@ function cakismaz(s: BattleState): void {
 const kapi = (en: number) => (x: Offset) => (x.col >= 12 && x.col <= 14 && !(x.row >= 5 && x.row < 5 + en) ? 's' : '.');
 
 describe('BOYUT-ALT-SINIF: 7. seviyeden paladin', () => {
-  it('sürüm ve veri', () => { expect(BOYUT3_VERSION).toBe(192); expect(CURRENT_RULES).toBeGreaterThanOrEqual(192); expect(veri.kalici.seviye).toBe(7); });
+  it('sürüm ve veri', () => { expect(BOYUT3_VERSION).toBe(193); expect(CURRENT_RULES).toBeGreaterThanOrEqual(193); expect(veri.kalici.seviye).toBe(7); });
   it('6. seviye kendi boyunda, 7. seviye bir kademe büyük (bütün alt sınıflar, hak ve süre yok); jeton boyu', () => {
     const K = jeton.irkKademe as unknown as Record<string, number[]>;
     for (const irk of ['human', 'halfling', 'dwarf', 'goliath']) {
@@ -112,8 +112,8 @@ describe('BOYUT-ALT-SINIF: 7. seviyeden paladin', () => {
     const s = sahne([cok(7, 1)], { A: h(8, 9) });
     expect(boy(s)).toBe('L');
   });
-  it('191 ve altında yok; boss profilli kâğıt düşman büyümez', () => {
-    setDefaultRuleVersion(191);
+  it('192 ve altında yok; boss profilli kâğıt düşman büyümez', () => {
+    setDefaultRuleVersion(192);
     expect(paladin(20).kaliciBoy).toBeUndefined();
     setDefaultRuleVersion(CURRENT_RULES);
     const boss = { ...paladin(20), side: 'enemies' as const, ownerId: null, bossProfil: {} as Combatant['bossProfil'] };
@@ -259,20 +259,20 @@ describe('BOYUT-ALT-SINIF: alt sınıflar', () => {
     const dip = sahne([druid(10)], { A: h(9, 5) }, { harf: (x) => (x.row < 5 ? 's' : '.') }), r = yap(dip, sekil('air-elemental'));
     expect([boy(r.state), C(r.state, 'A').pos === C(dip, 'A').pos, r.events.some((e) => e.type === 'shape_changed' && !!e.at)]).toEqual(['L', false, true]);
   });
-  it('sıradan hayvan biçiminin gövdesi de sığmalı (191: duvarın içine taşıyordu)', () => {
+  it('sıradan hayvan biçiminin gövdesi de sığmalı (192: duvarın içine taşıyordu)', () => {
     const dar = (v: number) => { setDefaultRuleVersion(v); return sahne([druid(9)], { A: h(9, 5) }, { v, harf: (x) => (x.row >= 5 && x.row <= 6 ? '.' : 's') }); };
     const kayit = (s: BattleState) => ({ ...s, combatants: { ...s.combatants, A: { ...C(s, 'A'), wildShapeForms: ['brown-bear'] } } });
-    expect(hata(kayit(dar(192)), sekil('brown-bear'))).toBe('Brown Bear: gövdesi buraya sığmıyor.');
-    const eski = execute(kayit(dar(191)), sekil('brown-bear'), { playerId: 'p1', isGm: true }, () => 0.5);
+    expect(hata(kayit(dar(193)), sekil('brown-bear'))).toBe('Brown Bear: gövdesi buraya sığmıyor.');
+    const eski = execute(kayit(dar(192)), sekil('brown-bear'), { playerId: 'p1', isGm: true }, () => 0.5);
     if (!eski.ok) throw new Error(eski.error);
     expect(bodyOf(eski.state, C(eski.state, 'A')).some((x) => terrainAt(eski.state, x).movement === 'blocked')).toBe(true);
   });
   it('Yırtıcı Biçim: en yüksek CR = Druid seviyesi / 3 (normal sınırdan düşük olmaz), geçici can iki kat', () => {
-    const cr = (lv: number, alt = 'element-cemberi') => { const c = kisi('druid', alt, lv), s = startBattle('x', 'x', [c, dusman('E')], () => 0.5, { kuralSurumu: 192 }).state, x = C(s, 'A'); return shapeLimits(wildShapeFeature(x)!, lv, sekilEki(x))!.maxCr; };
+    const cr = (lv: number, alt = 'element-cemberi') => { const c = kisi('druid', alt, lv), s = startBattle('x', 'x', [c, dusman('E')], () => 0.5, { kuralSurumu: 193 }).state, x = C(s, 'A'); return shapeLimits(wildShapeFeature(x)!, lv, sekilEki(x))!.maxCr; };
     expect([3, 5, 6, 9, 14, 20].map((n) => cr(n))).toEqual([1, 1, 2, 3, 4, 6]);
     expect([3, 8].map((n) => cr(n, 'circle-of-the-land'))).toEqual([0.25, 1]);
     const s = sahne([druid(9)], { A: h(9, 5) });
-    expect(availableForms(monsters, C(s, 'A'), 192).map((m) => m.id)).toContain(monsters.find((m) => m.cr === '3' && m.id === 'giant-scorpion')!.id);
+    expect(availableForms(monsters, C(s, 'A'), 193).map((m) => m.id)).toContain(monsters.find((m) => m.cr === '3' && m.id === 'giant-scorpion')!.id);
     const r = yap(s, sekil('giant-scorpion')).state;
     expect([C(r, 'A').shape?.form, C(r, 'A').tempHp, hak(r)]).toEqual(['giant-scorpion', 18, hak(s) - 1]);
     // Eski +1 AC düğmesi yok.
@@ -322,17 +322,17 @@ describe('BOYUT-ALT-SINIF: alt sınıflar', () => {
     const r = yap(s, { type: 'end_turn', actorId: 'E' }).state;
     expect([boy(r), govde(r, 'A'), C(r, 'A').effects?.some((e) => e.id.startsWith('pk-bicim:lamba'))]).toEqual(['M', 3, false]);
   });
-  it('191 savaşında dördü eskisi gibi', () => {
-    setDefaultRuleVersion(191);
-    const d = sahne([kisi('druid', 'element-cemberi', 10)], { A: h(9, 9) }, { v: 191 }), r = yap(d, guc(ELEMENT)).state;
+  it('192 savaşında dördü eskisi gibi', () => {
+    setDefaultRuleVersion(192);
+    const d = sahne([kisi('druid', 'element-cemberi', 10)], { A: h(9, 9) }, { v: 192 }), r = yap(d, guc(ELEMENT)).state;
     expect([boy(r), C(r, 'A').shape, C(r, 'A').ac, C(r, 'A').effects!.find((e) => e.id === 'pk-bicim:element:A')]).toMatchObject(['M', undefined, C(d, 'A').ac, { fly: 30, resist: ['fire', 'cold', 'lightning'] }]);
     expect(hata(d, sekil('air-elemental'))).not.toBeNull();
     const y0 = yap(d, guc('pk:element-cemberi/savas-donusumu:bonus')).state;
     expect([C(y0, 'A').tempHp, C(y0, 'A').effects!.find((e) => e.id === 'pk-bicim:savas:A')?.ac, sekilEki(C(d, 'A'))]).toEqual([20, 1, {}]);
-    const i = yap(sahne([kisi('bard', 'islik-koleji', 6)], { A: h(9, 9) }, { v: 191 }), guc(GOLGE)).state;
+    const i = yap(sahne([kisi('bard', 'islik-koleji', 6)], { A: h(9, 9) }, { v: 192 }), guc(GOLGE)).state;
     expect(boy(i)).toBe('M');
-    expect(hata(sahne([kisi('warlock', 'cin', 3)], { A: h(9, 9) }, { v: 191 }), guc(LAMBA))).not.toBeNull();
-    const y = Object.values(yap(sahne([kisi('ranger', 'coban', 11)], { A: h(9, 9) }, { v: 191 }), guc(DOST)).state.combatants).find((c) => c.summon) as Combatant;
+    expect(hata(sahne([kisi('warlock', 'cin', 3)], { A: h(9, 9) }, { v: 192 }), guc(LAMBA))).not.toBeNull();
+    const y = Object.values(yap(sahne([kisi('ranger', 'coban', 11)], { A: h(9, 9) }, { v: 192 }), guc(DOST)).state.combatants).find((c) => c.summon) as Combatant;
     expect([y.size, 'kaliciBoy' in y]).toEqual(['M', false]);
   });
 });

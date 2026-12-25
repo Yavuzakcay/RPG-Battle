@@ -4,7 +4,7 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
 ## BOYUT-ALT-SINIF: 7. seviyeden paladin ve bineği kalıcı büyür, Element Çemberi Wild Shape yolundan (2026-12-25)
 
-Kural sürümü 192 (191 YZ-GIZLI'nın). Kayıt ve oda protokolü sürümü aynı; 191 ve altı aynen.
+Kural sürümü 193 (191 YZ-GIZLI'nın, 192 YZ-DASH'in). Kayıt ve oda protokolü sürümü aynı; 192 ve altı aynen.
 
 - **Paladin (kullanıcı kararı):** Paladin seviyesi 7'den itibaren bütün alt sınıflar süresiz ve haksız bir kademe büyür; çoklu sınıfta Paladin seviyesine bakılır. Eşik, kademe ve kâğıt satırı tek yerde (`data/boyut.json` `kalici`).
 - **Binek:** Find Steed bineği hep bir kademe büyük; başka binek yalnız 7+ paladin üstündeyken. Binme koşulu (binek en az bir boy büyük) kendi boylarıyla sorulur; ikisi tek birimdir, birlikte büyür ve küçülür.
@@ -13,10 +13,10 @@ Kural sürümü 192 (191 YZ-GIZLI'nın). Kayıt ve oda protokolü sürümü ayn�
 - **Kapsam dışı (yorum):** kendi profili olan boss paladinler (Hex, Hodbin, Yalın, Duru) büyümez; dengeleri kendi boylarıyla ölçüldü.
 - **Elemental Kılık (kullanıcı kararı, jeton değiştiren ilk sürümün yerine):** gerçek dönüşüm. Hava, Toprak, Ateş ya da Su Elementali'nin stat bloğu `wild_shape` komutuyla gelir; bonus eylem ve iki Wild Shape hakkı. Zihinsel puanlar, can, büyü yasağı, konsantrasyon ve çıkış Wild Shape gibi. Eski genel yararlar (üç direnç, herkese 30 ft uçuş) kalktı. Ateş'in aurası biçimle başlar ve biter.
 - **Yırtıcı Biçim (kullanıcı kararı):** Wild Shape'te en yüksek CR = Druid seviyesi / 3 (aşağı; normal sınırdan düşük olmaz), geçici can Druid seviyesinin iki katı, biçimdeyken bonus eylemle bir yuva harcayıp yuva seviyesi başına 1d8 can. Eski +1 AC kalktı. Geçici can katı Elemental Kılık'ta da geçerli (aynı Wild Shape).
-- **Yer denetimi bütün Wild Shape'te (yorum):** 192'den beri gövdesi sığmayan hayvan biçimi de reddedilir ve hak harcanmaz; bir altıgen kaymayla sığıyorsa kayar. Eskiden Large biçim duvarın içine taşabiliyordu.
+- **Yer denetimi bütün Wild Shape'te (yorum):** 193'ten beri gövdesi sığmayan hayvan biçimi de reddedilir ve hak harcanmaz; bir altıgen kaymayla sığıyorsa kayar. Eskiden Large biçim duvarın içine taşabiliyordu.
 - **Öbür alt sınıflar:** Çoban Vahşi Öfke yoldaşı +1 (süresiz); Islık Koleji Gölge Kılığı −1; Cin'in lambası Tiny. Lambanın ayrıntısı kullanıcının önceki tarifinden: bonus eylem, uzun dinlenmede yeterlilik bonusu kadar, hız 0, saldırı, büyü ve tepki yok, ona saldırı dezavantajlı, sonraki turunun başında çıkar.
 - **Yapay zekâ:** `src/battle/ai*` değişmedi. Elemental Kılık'ı ve lambayı kullanmıyor (eskiden de kullanmıyordu), bu yüzden "Toprak seçsin" kuralına gerek kalmadı; Wild Shape'te Yırtıcı Biçim'in yüksek CR'li hayvanlarını seçebilir.
-- **Ölçülmedi:** denge ölçümü yapılmadı (yeni parti yok). Regresyon `src/sim/boyut192Regresyon.test.ts`: standart partide 192 = 191; 7. seviye paladinli sahnede gövde duvara ve başka gövdeye binmiyor, yeniden oynatma aynı.
+- **Ölçülmedi:** denge ölçümü yapılmadı (yeni parti yok). Regresyon `src/sim/boyut193Regresyon.test.ts`: standart partide 193 = 192; 7. seviye paladinli sahnede gövde duvara ve başka gövdeye binmiyor, yeniden oynatma aynı.
 ## KUCUK-ARTIK-3: çağrılan yaratık adları, aktarıcı denetimi (2026-12-25; kural, kayıt ve oda protokolü sürümü değişmedi)
 
 - Ek paketin ve eşyanın çağırdığı yaratığın adı İngilizce arayüzde İngilizce ("Sadık Yoldaş" → "Loyal Companion"). Ad pakette zaten iki dilde; arayüz çağıranın taşıdığı paketten okur (`src/ui/reasons.ts` `adlariKoru`), ikinci tablo yok. Motorun yazdığı ad aynı.

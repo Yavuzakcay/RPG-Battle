@@ -12,7 +12,7 @@
  * - 190+ (BOYUT-GERCEK-2): iksirler ve paketin `boyut` ilkeli de bu yoldan; +2 kademe isteyen güç yer darsa +1'le yetinir. Uzayan kılığın
  *   (`ActiveEffect.uzun`) dikey boyu `Combatant.boyFt`: tavan ya da üstteki döşeme alçaksa ona dek; kendi yolunu, uçuşunu ve sığmasını
  *   etkilemez (`altitude.ts` `govdeBoyFt`).
- * - 192+ (BOYUT-ALT-SINIF) kalıcı büyüme (`esnekEsitle`, reducer sonu): çapa hiç kaymaz; gövde (binicide yığın) bulunduğu yere sığıyorsa
+ * - 193+ (BOYUT-ALT-SINIF) kalıcı büyüme (`esnekEsitle`, reducer sonu): çapa hiç kaymaz; gövde (binicide yığın) bulunduğu yere sığıyorsa
  *   büyük, sığmıyorsa kendi boyunda. Büyük gövde yeni tehlikeli altıgene (alev, batak, zararlı alan) uzanmaz. Hareket komutu kendi boyuyla
  *   yürür (`yuruyenGorunum`, `commands.ts`); kimse sıkışmaz, itilmez, yeri dolan küçülür.
  * - Binek: binici ile bineğin boyları artık uymuyorsa binici save'siz, bineğin yanına iner (`mounted.ts` `riderCleanup`, yer `inisYeri`).
@@ -116,7 +116,7 @@ export function donusYeri(state: BattleState, c: Combatant, size: Boy): Offset |
   return withinRange(pos, grid.cols + grid.rows, grid).sort(sira).find(ok) ?? null;
 }
 
-/** Binici bu boyuyla bu bineğe binebilir mi (SRD: binek en az bir boy büyük; çağrılan bineğin kendi üst sınırı). Kalıcı büyüme sayılmaz (192+). */
+/** Binici bu boyuyla bu bineğe binebilir mi (SRD: binek en az bir boy büyük; çağrılan bineğin kendi üst sınırı). Kalıcı büyüme sayılmaz (193+). */
 export const binekUyar = (rider: Pick<Combatant, 'size'> & Partial<Pick<Combatant, 'esnek'>>, mount: Combatant): boolean => boyRank(kendiBoy(mount)) > boyRank(kendiBoy(rider))
   && !(mount.summon?.mount?.maxRider && boyRank(kendiBoy(rider)) > boyRank(mount.summon.mount.maxRider));
 
@@ -145,7 +145,7 @@ function yerBul(state: BattleState, c: Combatant, size: Boy): { at?: Offset } | 
   return at && (sameHex(at, c.pos) ? {} : { at });
 }
 
-/** Wild Shape biçiminin gövdesine yer (192+): yeni çapa (`at`; yer değişmiyorsa yok), sığmıyorsa null. Boyutu değişmeyen ya da küçülen biçim hep sığar. */
+/** Wild Shape biçiminin gövdesine yer (193+): yeni çapa (`at`; yer değişmiyorsa yok), sığmıyorsa null. Boyutu değişmeyen ya da küçülen biçim hep sığar. */
 export const bicimYeri = (state: BattleState, actor: Combatant, size: Boy): { at?: Offset } | null => yerBul(birimKapat(state, actor.id), esnekKapat(actor), size);
 
 /**
@@ -155,7 +155,7 @@ export const bicimYeri = (state: BattleState, actor: Combatant, size: Boy): { at
  */
 export function boyutluEtki(state0: BattleState, target0: Combatant, effect: ActiveEffect): { effect: ActiveEffect; yersiz: boolean; dar: boolean } {
   if (!boyutOn(state0) || !gercekBoyut(state0, effect)) return { effect, yersiz: false, dar: false };
-  // 192+: kademe yaratığın (ve bineğinin) kendi boyuna eklenir; kalıcı büyüme üstüne biner.
+  // 193+: kademe yaratığın (ve bineğinin) kendi boyuna eklenir; kalıcı büyüme üstüne biner.
   const state = birimKapat(state0, target0.id), target = esnekKapat(target0);
   const adim = effect.size as 2 | 1 | -1, grup = boyutGrubu(effect);
   // Aynı etki sayılan (iksir, Enlarge/Reduce) önceki etki yerini bırakır; aynı alt sınıfın öteki kademesi kalır (büyüğü geçerli).
@@ -169,7 +169,7 @@ export function boyutluEtki(state0: BattleState, target0: Combatant, effect: Act
   }
   return { effect: kademe(0), yersiz: true, dar: true };
 }
-/** Biçimin boyutu (192+): asıl boydan büyükse kademe kademe (yer darsa sığdığı kadar), küçükse sabit (`sizeTam`). */
+/** Biçimin boyutu (193+): asıl boydan büyükse kademe kademe (yer darsa sığdığı kadar), küçükse sabit (`sizeTam`). */
 export function bicimBoyu(state: BattleState, target: Combatant, effect: ActiveEffect, boy: Boy): { effect: ActiveEffect; yersiz: boolean; dar: boolean } {
   const fark = boyRank(boy) - boyRank(asilBoyut(target));
   if (fark > 0) return boyutluEtki(state, target, { ...effect, size: fark > 1 ? 2 : 1 });
@@ -221,7 +221,7 @@ export function boyutEsitle(state: BattleState): BattleState {
   for (const id in state.combatants) {
     let c = state.combatants[id] as Combatant;
     if (c.boyutAsil !== undefined) {
-      // 192+: etki kademesi kendi boyuyla hesaplanır; değişmediyse kalıcı büyüme olduğu gibi kalır (`esnekEsitle`).
+      // 193+: etki kademesi kendi boyuyla hesaplanır; değişmediyse kalıcı büyüme olduğu gibi kalır (`esnekEsitle`).
       const k = esnekKapat(c), y = k.boyutAsil === undefined ? k : boyutuEsitle(next, k);
       if (y !== k) yaz(c = y);
     }
@@ -232,7 +232,7 @@ export function boyutEsitle(state: BattleState): BattleState {
   return next;
 }
 
-// --- Kalıcı büyüme (192+, Görev BOYUT-ALT-SINIF) ---
+// --- Kalıcı büyüme (193+, Görev BOYUT-ALT-SINIF) ---
 
 /** Yaratık ile bineği ya da binicisi (birlikte büyür ve küçülürler). */
 function birim(state: BattleState, id: string): Combatant[] {
@@ -294,7 +294,7 @@ function ayniYer(once: BattleState, simdi: BattleState): boolean {
   return true;
 }
 
-/** Reducer sonu (192+): kalıcı büyüyen yaratıkların şu anki boyu. `once`: olaydan önceki durum. */
+/** Reducer sonu (193+): kalıcı büyüyen yaratıkların şu anki boyu. `once`: olaydan önceki durum. */
 export function esnekEsitle(once: BattleState, state: BattleState): BattleState {
   if (!boyut3On(state) || !Object.values(state.combatants).some((c) => c.kaliciBoy)) return state;
   if (DENGEDE.has(once) && ayniYer(once, state)) { DENGEDE.add(state); return state; }

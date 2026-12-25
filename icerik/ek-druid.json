@@ -623,13 +623,13 @@
                 "id": "wildShape",
                 "maliyet": 1
               },
-              "surumMax": 191
+              "surumMax": 192
             },
             {
               "tur": "vahsiSekil",
               "crBolen": 3,
               "gecicCanKat": 2,
-              "surumMin": 192
+              "surumMin": 193
             },
             {
               "tur": "iyilestirme",
@@ -638,7 +638,7 @@
               "miktar": "1d8",
               "yuvaBasina": true,
               "kosul": ["kendiSekilli"],
-              "surumMin": 192
+              "surumMin": 193
             }
           ]
         },
@@ -694,7 +694,7 @@
                 "id": "wildShape",
                 "maliyet": 2
               },
-              "surumMax": 191
+              "surumMax": 192
             },
             {
               "tur": "vahsiSekil",
@@ -705,7 +705,7 @@
                 "water-elemental"
               ],
               "maliyet": 2,
-              "surumMin": 192
+              "surumMin": 193
             }
           ]
         },

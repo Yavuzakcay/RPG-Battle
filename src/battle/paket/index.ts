@@ -93,7 +93,7 @@ interface Ctx {
   rng: Rng;
   targetId?: string;
   to?: Offset;
-  /** Görev BOYUT-ALT-SINIF (192+): düğmede harcanan büyü yuvasının seviyesi (`iyilestirme.yuvaBasina`). */
+  /** Görev BOYUT-ALT-SINIF (193+): düğmede harcanan büyü yuvasının seviyesi (`iyilestirme.yuvaBasina`). */
   yuva?: number;
   /** İsabet edilen / öldürülen / tetikleyen yaratık. */
   hit?: Combatant;
@@ -503,16 +503,16 @@ function runPrim(state: BattleState, c: Ctx): BattleEvent[] | string {
           for (const e of a.effects ?? []) if (e.eliksir136) out.push({ type: 'effect_ended', targetId: a.id, effectId: e.id, name: e.name, reason: 'dispelled' });
         }
       }
-      // Görev BOYUT-ALT-SINIF (192+): biçimin gerçek boyutu ve kısıtları (yerinden kıpırdamaz, eylemsiz, ona saldırı dezavantajlı).
-      const v192 = boyut3On(state);
-      if (v192) {
+      // Görev BOYUT-ALT-SINIF (193+): biçimin gerçek boyutu ve kısıtları (yerinden kıpırdamaz, eylemsiz, ona saldırı dezavantajlı).
+      const v193 = boyut3On(state);
+      if (v193) {
         if (p.hareketsiz === true) body.speedZero = true;
         if (p.eylemsiz === true) { body.noAttack = true; body.noCastForm = true; body.noReactions = true; }
         if (p.saldirilanDezavantaj === true) body.attackedDis = true;
         if (typeof p.boyut === 'string') body.k109 = { sizeGrup: `pk:${key.split('/')[0] as string}` };
       }
       const ev = effect(a, { ...body, icon: p.eliksir === true && yakindaOn(state) ? '⚗' : '✦' } as Partial<ActiveEffect>, formId(a.id, p.id as string)) as Extract<BattleEvent, { type: 'effect_added' }>;
-      if (v192 && typeof p.boyut === 'string') {
+      if (v193 && typeof p.boyut === 'string') {
         const r = bicimBoyu(applyEvents(state, out), a, ev.effect, p.boyut as Combatant['size']);
         out.push({ ...ev, effect: r.effect }, ...darNotu(name, a.name, r));
       } else out.push(ev);
@@ -879,7 +879,7 @@ function summonEvents(state: BattleState, c: Ctx): BattleEvent[] | string {
   const own = val<string>(p, 'inisiyatif') === 'ayri';
   const sure = val<number | 'kalici'>(p, 'sure');
   const jeton = (def.jeton as Record<string, unknown> | undefined) ?? {};
-  // Görev BOYUT-ALT-SINIF (192+): `cagirGuclendir.kaliciBuyume`: çağırdığı yaratık kalıcı büyük (sığdığı yerde).
+  // Görev BOYUT-ALT-SINIF (193+): `cagirGuclendir.kaliciBuyume`: çağırdığı yaratık kalıcı büyük (sığdığı yerde).
   const buyume = boyut3On(state) ? Math.max(0, ...(a.paket?.ozellikler ?? []).flatMap((f) => f.ilkeller).map((x) => (x.kaliciBuyume === undefined ? 0 : flatNum(x.kaliciBuyume, a)))) : 0;
   const eylemler = (def.eylemler as string[] | undefined) ?? ['saldiri', 'kacin', 'yardim'];
   for (let k = 0; k < count; k++) {
@@ -942,7 +942,7 @@ function registerAllRiders(state: BattleState): void {
 
 // ------------------------------------------------------------------ düğme (use_feature)
 
-/** Düğmenin yuva başına zarı (192+ `iyilestirme.yuvaBasina`: menüde yuva seviyesi başına bir satır, `use_feature.amount` = yuva seviyesi); yoksa null. */
+/** Düğmenin yuva başına zarı (193+ `iyilestirme.yuvaBasina`: menüde yuva seviyesi başına bir satır, `use_feature.amount` = yuva seviyesi); yoksa null. */
 export const yuvaZari = (actor: Combatant, key: string): string | null => (dugmeOf(actor, key)?.prims.find(({ p }) => p.yuvaBasina === true)?.p.miktar as string | undefined) ?? null;
 /** `n`. seviye yuvanın zarı: "1d8" → "3d8". */
 export const yuvaKat = (zar: string, n: number): string => zar.replace(/^\d+/, (k) => String(Number(k) * n));
