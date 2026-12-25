@@ -151,7 +151,7 @@
           },
           "description": {
             "tr": "Turdaki ilk büyünde hedefler kurtarma zarlarını dezavantajlı atar.",
-            "en": "Turdaki ilk büyünde hedefler kurtarma zarlarını dezavantajlı atar."
+            "en": "Targets of your first spell each turn have disadvantage on their saves."
           },
           "status": "calisir",
           "ilkeller": [
@@ -434,7 +434,7 @@
           },
           "description": {
             "tr": "1d6 Zihinsel hasar vuran fırlatılabilir zihin bıçağı çıkarırsın; zarlar başarısız teste eklenir.",
-            "en": "1d6 Zihinsel hasar vuran fırlatılabilir zihin bıçağı çıkarırsın; zarlar başarısız teste eklenir."
+            "en": "You manifest a throwable mind blade that deals 1d6 Psychic damage; the dice are added to a failed check."
           },
           "status": "calisir",
           "ilkeller": [
@@ -579,7 +579,7 @@
           },
           "description": {
             "tr": "Eylemle 30 ft içindeki tüm illüzyonları ve şekil değiştirenleri tespit edersin.",
-            "en": "Eylemle 30 ft içindeki tüm illüzyonları ve şekil değiştirenleri tespit edersin."
+            "en": "As an action you detect all illusions and shapechangers within 30 ft."
           },
           "status": "calisir",
           "ilkeller": [
@@ -752,7 +752,7 @@
           },
           "description": {
             "tr": "İnisiyatife avantaj alırsın; ilk tur vurduğun hedefe tüm dostlar Avantajlı vurur.",
-            "en": "İnisiyatife avantaj alırsın; ilk tur vurduğun hedefe tüm dostlar Avantajlı vurur."
+            "en": "You have advantage on initiative; on the first turn all your allies have advantage against a target you hit."
           },
           "status": "calisir",
           "ilkeller": [
@@ -760,6 +760,18 @@
               "tur": "zarEtkisi",
               "tetik": "pasif",
               "inisiyatifAvantaji": true
+            },
+            {
+              "tur": "isaret",
+              "id": "akinci",
+              "tetik": "isabet",
+              "hedef": "vurulan",
+              "avantaj": "herkes",
+              "sure": 1,
+              "kosul": [
+                "ilkTur"
+              ],
+              "surumMin": 196
             }
           ]
         },

@@ -7,7 +7,7 @@ import type { Combatant } from '../types';
 import type { Ilkel, PaketBag } from './bag';
 import { PAKET155_VERSION } from '../paket155Surum';
 import { PAKET156_VERSION } from '../paket156Surum';
-import { ALT_SINIF_VERI_VERSION } from '../altSinifVeriSurum';
+import { ALT_SINIF_VERI2_VERSION, ALT_SINIF_VERI_VERSION } from '../altSinifVeriSurum';
 import { ucusAt } from '../flightPrim';
 import { classData } from '../../data';
 import { externalSubclasses } from '../../rules/subclasses';
@@ -22,8 +22,8 @@ export function ilkel155(p: Ilkel, rules: number): Ilkel {
 
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
 
-/** 156 ve sonrasının katmanları (artan sürüm sırası; ALT-SINIF-VERI-1: `s195`). Yeni katman şemaya da yazılır (`ilkelSema.ts`). */
-const KATMANLAR = [['s156', PAKET156_VERSION], ['s195', ALT_SINIF_VERI_VERSION]] as const;
+/** 156 ve sonrasının katmanları (artan sürüm sırası; ALT-SINIF-VERI-1: `s195`, `s196`). Yeni katman şemaya da yazılır (`ilkelSema.ts`). */
+const KATMANLAR = [['s156', PAKET156_VERSION], ['s195', ALT_SINIF_VERI_VERSION], ['s196', ALT_SINIF_VERI2_VERSION]] as const;
 
 /**
  * PAKET-DUZELT-156: ilkelin sürüm katmanları ve sürüm alt sınırı. `surumMin: N` olan ilkel N'nin altındaki savaşta yok (bu

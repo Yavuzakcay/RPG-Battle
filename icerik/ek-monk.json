@@ -176,7 +176,7 @@
           },
           "description": {
             "tr": "Gelen element hasarını Tepkiyle azaltır, turda 1 vuruşa ekstra zar ekler.",
-            "en": "Gelen element hasarını Tepkiyle azaltır, turda 1 vuruşa ekstra zar ekler."
+            "en": "You reduce incoming elemental damage as a reaction, and one strike per turn deals an extra die."
           },
           "status": "calisir",
           "ilkeller": [
@@ -243,7 +243,7 @@
           },
           "description": {
             "tr": "Flurry of Blows yapınca bedava Disengage kazanır ve yürüme hızı +10 ft artar.",
-            "en": "Flurry of Blows yapınca bedava Disengage kazanır ve yürüme hızı +10 ft artar."
+            "en": "When you use Flurry of Blows, you gain a free Disengage and your walking speed increases by 10 ft."
           },
           "status": "calisir",
           "ilkeller": [
@@ -465,7 +465,7 @@
           },
           "description": {
             "tr": "Ki harcayarak Ateş Kırbacı (uzaktan ateş), Su Kamçısı (çekme/3d10) veya Hava İtişi kullanır.",
-            "en": "Ki harcayarak Ateş Kırbacı (uzaktan ateş), Su Kamçısı (çekme/3d10) veya Hava İtişi kullanır."
+            "en": "You spend Ki to use Fire Whip (fire at range), Water Whip (pull/3d10) or Air Push."
           },
           "status": "calisir",
           "ilkeller": [
@@ -559,7 +559,7 @@
           },
           "description": {
             "tr": "Ki ile devasa alana 8d8 Soğuk hasarı vuran Buz Konisi patlatır.",
-            "en": "Ki ile devasa alana 8d8 Soğuk hasarı vuran Buz Konisi patlatır."
+            "en": "With Ki you unleash a Cone of Cold that deals 8d8 Cold damage over a huge area."
           },
           "status": "calisir",
           "ilkeller": [
@@ -608,7 +608,7 @@
           },
           "description": {
             "tr": "Özel silah seçer; kılıç vurup tekme atarsa +2 AC alır, oka Bonus eylemle +1d4 ekler.",
-            "en": "Özel silah seçer; kılıç vurup tekme atarsa +2 AC alır, oka Bonus eylemle +1d4 ekler."
+            "en": "You choose special weapons; if you strike with the sword and then kick, you gain +2 AC, and as a bonus action you add +1d4 to an arrow."
           },
           "status": "calisir",
           "ilkeller": [
@@ -628,7 +628,7 @@
           },
           "description": {
             "tr": "Silahları büyülü sayılır; 1 Ki harcayarak vuruşa Keşiş Zarı kadar hasar ekler.",
-            "en": "Silahları büyülü sayılır; 1 Ki harcayarak vuruşa Keşiş Zarı kadar hasar ekler."
+            "en": "Your weapons count as magical; spend 1 Ki to add damage equal to your Monk die to a strike."
           },
           "status": "calisir",
           "ilkeller": [
@@ -640,7 +640,19 @@
               "kaynak": {
                 "id": "focus",
                 "maliyet": 1
+              },
+              "s196": {
+                "zar": {
+                  "3": "1d6",
+                  "5": "1d8",
+                  "11": "1d10",
+                  "17": "1d12"
+                }
               }
+            },
+            {
+              "tur": "buyuluVurus",
+              "surumMin": 196
             }
           ]
         },
@@ -653,7 +665,7 @@
           },
           "description": {
             "tr": "1-3 Ki harcayıp silahına 1 dk boyunca +1, +2 veya +3 isabet/hasar yükler.",
-            "en": "1-3 Ki harcayıp silahına 1 dk boyunca +1, +2 veya +3 isabet/hasar yükler."
+            "en": "Spend 1-3 Ki to charge your weapon with +1, +2 or +3 to attack and damage rolls for 1 minute."
           },
           "status": "calisir",
           "ilkeller": [
@@ -666,7 +678,70 @@
               "kaynak": {
                 "id": "focus",
                 "maliyet": 2
+              },
+              "s196": {
+                "ad": "Bilenmiş Ağız: +1",
+                "ekHasar": "1",
+                "kaynak": {
+                  "id": "focus",
+                  "maliyet": 1
+                }
               }
+            },
+            {
+              "tur": "saldiriEtkisi",
+              "etki": "bonus",
+              "miktar": 1,
+              "kosul": [
+                "bicim:keskin"
+              ],
+              "surumMin": 196
+            },
+            {
+              "tur": "bicim",
+              "id": "keskin-3",
+              "ad": "Bilenmiş Ağız: +1 daha",
+              "tetik": "serbest",
+              "sure": 10,
+              "ekHasar": "1",
+              "kosul": [
+                "bicim:keskin-2"
+              ],
+              "kaynak": {
+                "id": "focus",
+                "maliyet": 1
+              },
+              "surumMin": 196
+            },
+            {
+              "tur": "bicim",
+              "id": "keskin-2",
+              "ad": "Bilenmiş Ağız: +1 daha",
+              "tetik": "serbest",
+              "sure": 10,
+              "ekHasar": "1",
+              "kosul": [
+                "bicim:keskin"
+              ],
+              "surumMin": 196
+            },
+            {
+              "tur": "saldiriEtkisi",
+              "etki": "bonus",
+              "miktar": 1,
+              "kosul": [
+                "bicim:keskin-2"
+              ],
+              "surumMin": 196
+            },
+            {
+              "tur": "saldiriEtkisi",
+              "etki": "bonus",
+              "miktar": 1,
+              "kosul": [
+                "bicim:keskin-3"
+              ],
+              "surumMin": 196
             }
           ]
         },
@@ -719,7 +794,7 @@
           },
           "description": {
             "tr": "1 Ki ile dokunup Keşiş Zarı + Wis can verir, veya 1 Ki ile Nekrotik vurup hedefe Zehir verir.",
-            "en": "1 Ki ile dokunup Keşiş Zarı + Wis can verir, veya 1 Ki ile Nekrotik vurup hedefe Zehir verir."
+            "en": "With 1 Ki your touch restores HP equal to your Monk die + Wis, or with 1 Ki you strike with Necrotic damage and poison the target."
           },
           "status": "calisir",
           "ilkeller": [
@@ -757,7 +832,7 @@
           },
           "description": {
             "tr": "Şifa Eli kör/sağır siler; Zarar Eli atılan hedef kurtarma yapmaksızın zehirlenir.",
-            "en": "Şifa Eli kör/sağır siler; Zarar Eli atılan hedef kurtarma yapmaksızın zehirlenir."
+            "en": "Your Healing Hand removes blindness and deafness; the target of your Harming Hand is poisoned without a save."
           },
           "status": "calisir",
           "ilkeller": [
@@ -838,7 +913,7 @@
           },
           "description": {
             "tr": "Vuruşunu elemente çevirir; turda 1 vuruşunu 20/30 ft konik Ejderha Nefesine dönüştürür.",
-            "en": "Vuruşunu elemente çevirir; turda 1 vuruşunu 20/30 ft konik Ejderha Nefesine dönüştürür."
+            "en": "You turn your strike elemental; once per turn you turn one strike into a 20/30 ft cone of Dragon Breath."
           },
           "status": "calisir",
           "ilkeller": [
@@ -860,6 +935,12 @@
               "kaynak": {
                 "id": "focus",
                 "maliyet": 1
+              },
+              "s196": {
+                "zar": {
+                  "3": "3d6",
+                  "17": "3d10"
+                }
               }
             }
           ]
@@ -898,7 +979,7 @@
           },
           "description": {
             "tr": "1 Ki ile 10 ft aura açar, dostlara element direnci verir, düşmanı korkutursun.",
-            "en": "1 Ki ile 10 ft aura açar, dostlara element direnci verir, düşmanı korkutursun."
+            "en": "With 1 Ki you open a 10 ft aura that gives allies elemental resistance and frightens enemies."
           },
           "status": "calisir",
           "ilkeller": [
@@ -931,7 +1012,7 @@
           },
           "description": {
             "tr": "Nefes 3d10 olur, aura 30 ft'e çıkar ve içindekiler tur başı element hasarı yer.",
-            "en": "Nefes 3d10 olur, aura 30 ft'e çıkar ve içindekiler tur başı element hasarı yer."
+            "en": "Your breath becomes 3d10, the aura grows to 30 ft, and those inside take elemental damage at the start of each turn."
           },
           "status": "calisir",
           "ilkeller": [
@@ -1104,7 +1185,7 @@
           },
           "description": {
             "tr": "Vuruş sonrası 2 Ki yakarak 15 ft Ateş Konisi (Burning Hands) patlatır.",
-            "en": "Vuruş sonrası 2 Ki yakarak 15 ft Ateş Konisi (Burning Hands) patlatır."
+            "en": "After a strike, spend 2 Ki to unleash a 15 ft Cone of Fire (Burning Hands)."
           },
           "status": "calisir",
           "ilkeller": [
@@ -1124,7 +1205,34 @@
               "kaynak": {
                 "id": "focus",
                 "maliyet": 2
+              },
+              "s196": {
+                "kapali": true
               }
+            },
+            {
+              "tur": "alanKurtulma",
+              "tetik": "bonus",
+              "sekil": "koni",
+              "boyFt": 15,
+              "save": {
+                "yetenek": "dex",
+                "dc": [
+                  "wis"
+                ],
+                "yari": true
+              },
+              "hasarlar": [
+                {
+                  "zar": "3d6",
+                  "hasarTuru": "fire"
+                }
+              ],
+              "kaynak": {
+                "id": "focus",
+                "maliyet": 2
+              },
+              "surumMin": 196
             }
           ]
         },
@@ -1172,7 +1280,7 @@
           },
           "description": {
             "tr": "30 ft parlak aura açar; sana vuran düşman Tepkisiz (5+Wis) Radiant hasarı yer.",
-            "en": "30 ft parlak aura açar; sana vuran düşman Tepkisiz (5+Wis) Radiant hasarı yer."
+            "en": "You open a 30 ft bright aura; an enemy that hits you takes (5+Wis) Radiant damage without using your reaction."
           },
           "status": "calisir",
           "ilkeller": [
@@ -1180,7 +1288,24 @@
               "tur": "tepki",
               "olay": "hasarAldim",
               "etki": "karsiVurus",
-              "miktar": "5+$wis"
+              "miktar": "5+$wis",
+              "s196": {
+                "kapali": true
+              }
+            },
+            {
+              "tur": "hasar",
+              "tetik": "yakinVuruldum",
+              "hedef": "olaydaki",
+              "zar": "5+$wis",
+              "hasarTuru": "radiant",
+              "surumMin": 196
+            },
+            {
+              "tur": "algi",
+              "isikFt": 30,
+              "sure": "kalici",
+              "surumMin": 196
             }
           ]
         }

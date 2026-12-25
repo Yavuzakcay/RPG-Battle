@@ -43,6 +43,18 @@
               "5": [
                 "Aid",
                 "Zone of Truth"
+              ],
+              "9": [
+                "Beacon of Hope",
+                "Dispel Magic"
+              ],
+              "13": [
+                "Freedom of Movement",
+                "Guardian of Faith"
+              ],
+              "17": [
+                "Commune",
+                "Flame Strike"
               ]
             },
             "note": "Yemin büyüleri her zaman hazır (hazır büyü sayısına girmez); büyülerin kendi durumları büyü listesinde"
@@ -165,7 +177,7 @@
           },
           "description": {
             "tr": "30 ft içindeki Ölümsüzü emrine alır; düşmanları 1 dk Korkutur.",
-            "en": "30 ft içindeki Ölümsüzü emrine alır; düşmanları 1 dk Korkutur."
+            "en": "You take command of an Undead within 30 ft; you frighten enemies for 1 minute."
           },
           "status": "calisir",
           "ilkeller": [
@@ -282,7 +294,7 @@
           },
           "description": {
             "tr": "Düşmanları 30 ft'e kilitler; yarı can altındaki dostlara (1d6+Cha) şifa dağıtır.",
-            "en": "Düşmanları 30 ft'e kilitler; yarı can altındaki dostlara (1d6+Cha) şifa dağıtır."
+            "en": "You lock enemies within 30 ft; you heal allies below half HP (1d6+Cha)."
           },
           "status": "calisir",
           "ilkeller": [
@@ -356,7 +368,7 @@
           },
           "description": {
             "tr": "Fiziksel hasarlara direnç; 30 ft alandaki dostlara Wis save avantajı.",
-            "en": "Fiziksel hasarlara direnç; 30 ft alandaki dostlara Wis save avantajı."
+            "en": "Resistance to physical damage; allies within 30 ft have advantage on Wis saves."
           },
           "status": "calisir",
           "ilkeller": [
@@ -367,6 +379,20 @@
                 "piercing",
                 "slashing"
               ]
+            },
+            {
+              "tur": "zarEtkisi",
+              "tetik": "savasBasi",
+              "hedef": "dostlar",
+              "yaricapFt": 30,
+              "avantaj": [
+                "kurtulma"
+              ],
+              "kurtulmalar": [
+                "wis"
+              ],
+              "sure": "kalici",
+              "surumMin": 196
             }
           ]
         }
@@ -452,7 +478,7 @@
           },
           "description": {
             "tr": "60 ft Uçma Hızı alır; etrafındaki düşmanlar dehşetle korkup kaçar.",
-            "en": "60 ft Uçma Hızı alır; etrafındaki düşmanlar dehşetle korkup kaçar."
+            "en": "You gain a 60 ft flying speed; enemies around you are overcome with terror and flee."
           },
           "status": "calisir",
           "ilkeller": [
@@ -549,7 +575,7 @@
           },
           "description": {
             "tr": "120 ft Hakiki Görüş (True Sight); yabancı yaratıklara Avantajlı vurur.",
-            "en": "120 ft Hakiki Görüş (True Sight); yabancı yaratıklara Avantajlı vurur."
+            "en": "120 ft Truesight; you attack otherworldly creatures with advantage."
           },
           "status": "calisir",
           "ilkeller": [
@@ -557,6 +583,15 @@
               "tur": "algi",
               "gercekGorusFt": 120,
               "sure": "kalici"
+            },
+            {
+              "tur": "saldiriEtkisi",
+              "etki": "avantaj",
+              "saldiri": "hepsi",
+              "kosul": [
+                "hedefTur:aberration/celestial/elemental/fey/fiend"
+              ],
+              "surumMin": 196
             }
           ]
         }
@@ -583,7 +618,7 @@
           },
           "description": {
             "tr": "10 ft'teki düşmanı sarmaşıkla kilitler; Peri ve İblisleri alandan kaçırır.",
-            "en": "10 ft'teki düşmanı sarmaşıkla kilitler; Peri ve İblisleri alandan kaçırır."
+            "en": "You bind an enemy within 10 ft with vines; you drive Fey and Fiends from the area."
           },
           "status": "calisir",
           "ilkeller": [
@@ -805,7 +840,7 @@
           },
           "description": {
             "tr": "30 ft alandakileri korkutur veya saldırı zarına +10 ekler.",
-            "en": "30 ft alandakileri korkutur veya saldırı zarına +10 ekler."
+            "en": "You frighten those in a 30 ft area, or add +10 to an attack roll."
           },
           "status": "calisir",
           "ilkeller": [
@@ -826,6 +861,29 @@
                 "id": "channelDivinity",
                 "maliyet": 1
               }
+            },
+            {
+              "tur": "bicim",
+              "id": "dehset",
+              "ad": "Dehşet Vuruşu: saldırıya +10",
+              "tetik": "serbest",
+              "sure": 2,
+              "saldiridaBiter": "hepsi",
+              "kaynak": {
+                "id": "channelDivinity",
+                "maliyet": 1
+              },
+              "surumMin": 196
+            },
+            {
+              "tur": "saldiriEtkisi",
+              "etki": "bonus",
+              "miktar": 10,
+              "saldiri": "hepsi",
+              "kosul": [
+                "bicim:dehset"
+              ],
+              "surumMin": 196
             }
           ]
         },
@@ -838,7 +896,7 @@
           },
           "description": {
             "tr": "Senden korkan düşmanın hızı 10 ft içinde 0 olur, her tur Psychic hasar yer.",
-            "en": "Senden korkan düşmanın hızı 10 ft içinde 0 olur, her tur Psychic hasar yer."
+            "en": "An enemy frightened of you has its speed reduced to 0 within 10 ft and takes Psychic damage each turn."
           },
           "status": "calisir",
           "ilkeller": [
@@ -865,7 +923,7 @@
           },
           "description": {
             "tr": "Sana vuran her düşman anında Cha modu kadar Psychic hasar geri alır.",
-            "en": "Sana vuran her düşman anında Cha modu kadar Psychic hasar geri alır."
+            "en": "Every enemy that hits you immediately takes Psychic damage equal to your Cha modifier."
           },
           "status": "calisir",
           "ilkeller": [
@@ -873,7 +931,18 @@
               "tur": "tepki",
               "olay": "hasarAldim",
               "etki": "karsiVurus",
-              "miktar": "$cha"
+              "miktar": "$cha",
+              "s196": {
+                "kapali": true
+              }
+            },
+            {
+              "tur": "hasar",
+              "tetik": "yakinVuruldum",
+              "hedef": "olaydaki",
+              "zar": "$cha",
+              "hasarTuru": "psychic",
+              "surumMin": 196
             }
           ]
         },
@@ -886,7 +955,7 @@
           },
           "description": {
             "tr": "1 dk tüm hasarlara direnç alır, ekstra saldırı hakkı kazanır, 19-20 kritik.",
-            "en": "1 dk tüm hasarlara direnç alır, ekstra saldırı hakkı kazanır, 19-20 kritik."
+            "en": "For 1 minute you gain resistance to all damage, an extra attack, and critical hits on 19-20."
           },
           "status": "calisir",
           "ilkeller": [
@@ -908,7 +977,36 @@
                 "slashing",
                 "thunder",
                 "force"
-              ]
+              ],
+              "s196": {
+                "direncler": [
+                  "acid",
+                  "bludgeoning",
+                  "cold",
+                  "fire",
+                  "lightning",
+                  "necrotic",
+                  "piercing",
+                  "poison",
+                  "psychic",
+                  "radiant",
+                  "slashing",
+                  "thunder",
+                  "force"
+                ],
+                "kritikEsik": 19
+              }
+            },
+            {
+              "tur": "ekSaldiri",
+              "tetik": "hasarVerince",
+              "hedef": "olaydaki",
+              "olayKaynagi": "silah",
+              "turdaBir": true,
+              "kosul": [
+                "bicim:demir"
+              ],
+              "surumMin": 196
             }
           ]
         }
@@ -935,7 +1033,7 @@
           },
           "description": {
             "tr": "İkna zarına +10 alır; dosta vurulan hasarı düşmana aynen Radiant olarak geri yansıtır.",
-            "en": "İkna zarına +10 alır; dosta vurulan hasarı düşmana aynen Radiant olarak geri yansıtır."
+            "en": "You gain +10 on Persuasion rolls; damage dealt to an ally is reflected back at the enemy in full as Radiant."
           },
           "status": "calisir",
           "ilkeller": [
@@ -947,6 +1045,12 @@
               "s156": {
                 "hasarTuru": "radiant"
               }
+            },
+            {
+              "tur": "beceriBonusu",
+              "beceriler": "persuasion",
+              "miktar": 10,
+              "surumMin": 196
             }
           ]
         },
@@ -1009,7 +1113,7 @@
           },
           "description": {
             "tr": "Tüm hasarlara Direnç kazanır; vuran düşman hasarın yarısını geri alır.",
-            "en": "Tüm hasarlara Direnç kazanır; vuran düşman hasarın yarısını geri alır."
+            "en": "You gain resistance to all damage; an enemy that hits you takes back half the damage."
           },
           "status": "calisir",
           "ilkeller": [
