@@ -2,13 +2,13 @@
 
 5. seviye 5 kişilik parti (Bor, Mira, Tavi, Sela, Kael), her senaryo 200 savaş, tohum 1–200, iki taraf da yapay zekâ ile. Komut: `npm run sim -- 200`. Hedef: parti galibiyeti %60–80. Canavar sayıları ve değerleri değiştirilmedi.
 
-## Not: YZ-GIZLI (2026-12-25, kural sürümü 189) — 5. seviyede 8 satırın 7'si 10 puanın içinde; 1. seviyede goblinli savaşlar 24–32 puan zorlaştı ⚠
+## Not: YZ-GIZLI (2026-12-25, kural sürümü 191) — 5. seviyede 8 satırın 7'si 10 puanın içinde; 1. seviyede goblinli savaşlar Normal'de 24–32 puan zorlaştı, Kolay'da zorlaşmadı
 
-Aynı tohumlar 188 ve 189 ile, iki taraf da yapay zekâ. Yalnız ölçüm; düşman listesine ve parametrelere dokunulmadı, karar kullanıcıda. ± eşli farkın standart hatasıdır.
+Aynı tohumlarla önce ve sonra, iki taraf da yapay zekâ, Normal zorluk. "Önce" kural sürümü 188, "Sonra" bu işin kuralları (ölçüldüğünde 189 numaralıydı, birleştirmede 191 oldu). Düşman listesine ve parametrelere dokunulmadı. **Karar (kullanıcı):** goblinler Normal ve Usta'da gizlenir, Kolay'da düşman gizlenmez. ± eşli farkın standart hatasıdır.
 
 **5. seviye, 100 savaş (istenen ölçüm):**
 
-| Parti | Senaryo | 188 | 189 | Fark | Tur | Ölen (savaş başına) |
+| Parti | Senaryo | Önce | Sonra | Fark | Tur | Ölen (savaş başına) |
 |---|---|---:|---:|---:|---:|---:|
 | standart | Çöl | %95 | %97 | +2 ±2 | 6,5 → 6,4 | 0,20 → 0,11 |
 | standart | Kale | %35 | %37 | +2 ±5 | 8,5 → 8,7 | 0,48 → 0,70 |
@@ -23,7 +23,7 @@ Aynı tohumlar 188 ve 189 ile, iki taraf da yapay zekâ. Yalnız ölçüm; düş
 
 **1. ve 3. seviye, standart parti, 50 savaş (ek bilgi):**
 
-| Seviye | Senaryo | 188 | 189 | Fark | Deney: düşman gizlenmesi kapalı |
+| Seviye | Senaryo | Önce | Sonra | Fark | Deney: düşman gizlenmesi kapalı |
 |---:|---|---:|---:|---:|---:|
 | 1 | Çöl | %66 | %70 | +4 ±5 | ölçülmedi (goblin yok) |
 | 1 | Kale | %100 | %70 | **−30 ±6** ⚠ | %100 |
@@ -35,7 +35,18 @@ Aynı tohumlar 188 ve 189 ile, iki taraf da yapay zekâ. Yalnız ölçüm; düş
 | 3 | Orman | %96 | %92 | −4 ±4 | |
 
 - **1. seviyenin nedeni** listelerdeki dört Goblin Warrior: vurup gizleniyor, sonraki turda avantajla vuruyor. Mağara ve Orman'da kalan fark siperli atış yeri ve aramadan.
-- **Karar süresi** (aynı durumlarda 188 ve 189, 5. seviye, 8 satır × 3 savaş, 4.801 karar): ortalama %2 artış. En yüksek satır Rogue'lu Kale: ilk ölçümde %13; tekrarla birlikte altı savaşta ≈%10.
+
+**Düşman Kolay, 1. seviye, standart parti, 50 savaş (tohum 1–50):** 190'da Kolay yalnız daha kötü seçim demekti; 191'de düşman ayrıca gizlenmez.
+
+| Senaryo | Kolay önce (190) | Kolay sonra (191) | Fark | Normal (191) |
+|---|---:|---:|---:|---:|
+| Kale | %100 | %100 | 0 | %70 |
+| Mağara | %78 | %78 | 0 ±6 | %26 |
+| Orman | %88 | %94 | +6 ±5 | %58 |
+
+- Kolay'da goblinli savaşlar bu işten önceki kadar kolay; arama ve siperli yer kaldı.
+
+- **Karar süresi** (aynı durumlarda önce ve sonra, 5. seviye, 8 satır × 3 savaş, 4.801 karar): ortalama %2 artış. En yüksek satır Rogue'lu Kale: ilk ölçümde %13; tekrarla birlikte altı savaşta ≈%10.
 
 ## Not: AKIN-BIYOM (2026-12-24, kural sürümü 187) — 16 biyom satırının 14'ü Karışık'a ±15 puan içinde ölçüldü; 13. seviye Buzul ve Yerleşimler ara değerde, ölçülmedi ⚠
 
