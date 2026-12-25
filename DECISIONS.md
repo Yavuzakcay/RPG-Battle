@@ -10,7 +10,8 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Çizim:** yeni çizimler piksel sanatı değil; vitrin ve savaş jetonunda `image-rendering: auto` (`src/ui/yumusakJeton.ts`, liste aynı veriden). Eski jetonların çizimi değişmedi.
 - **Eski üç jeton:** specter, gorgon ve will-o-wisp'in pembe/mor kenarı temizlendi (`-- --temizle`; kaynak git'teki ilk sürüm, yeniden çalışınca sonuç aynı).
 - **Uyku görselleri:** `-uyku` dosyalarına dokunulmadı, en sonda yenilenecek.
-- **Druid:** Wild Shape ve Polymorph biçimi jetonu kimlikten (`monsterAvatar`) alır, yeni çizim kendiliğinden gelir. Elemental Kılık (ek paket `bicim` gücü) şu an Druid'in kendi jetonunu gösterir; dört elemental jetonunu kullanan kod yok, bu görevde de eklenmedi.
+- **Druid:** Wild Shape ve Polymorph biçimi jetonu kimlikten (`monsterAvatar`) alır; Elemental Kılık da 193'ten beri aynı yoldan (BOYUT-ALT-SINIF), dört elementalin yeni çizimi kendiliğinden gelir. Druid koduna dokunulmadı.
+
 ## BOYUT-ALT-SINIF: 7. seviyeden paladin ve bineği kalıcı büyür, Element Çemberi Wild Shape yolundan (2026-12-25)
 
 Kural sürümü 193 (191 YZ-GIZLI'nın, 192 YZ-DASH'in). Kayıt ve oda protokolü sürümü aynı; 192 ve altı aynen.
