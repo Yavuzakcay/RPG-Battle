@@ -7,13 +7,15 @@
  */
 import { items as itemList } from '../data';
 import { rollDice, seededRng, type Rng } from './dice';
+import { socketImpl } from './socketHook';
 import { activeItemNames, type CharacterSheet } from './stats';
 
 type Rule = { long?: string; short?: boolean };
 
 function itemRules(sheet: Pick<CharacterSheet, 'itemNames'>): Map<string, { max: number; rule: Rule }> {
   const out = new Map<string, { max: number; rule: Rule }>();
-  for (const name of activeItemNames(sheet)) {
+  // Görev METIN-DUZELT PR B: zırha ya da mühre kaynaşmış Seviye 3 taşın Boss Savaş Sanatı hakkı da.
+  for (const name of [...activeItemNames(sheet), ...(socketImpl()?.socketPowerNames(sheet) ?? [])]) {
     const it = itemList.find((i) => i.name === name);
     if (!it) continue;
     if (it.spells?.length) out.set(`item:${it.id}`, { max: it.charges ?? 1, rule: it.recharge ? { long: it.recharge } : {} });

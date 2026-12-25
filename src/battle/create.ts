@@ -14,7 +14,7 @@ import { gemTam2Monster } from './gemTam2Core';
 import { gemTam3Monster } from './gemTam3Core';
 import { withSakatlikMarks } from './sakatlik';
 import { yoldaslariBaslat } from './yoldasHak';
-import { familySpellWeapon, socketParts, weaponSocketHits } from '../rules/sockets';
+import { familySpellWeapon, socketParts, socketPowerNames, weaponSocketHits } from '../rules/sockets';
 import { BOSS_ESYA113_VERSION } from './bossEsya113Surum';
 import { MORA_DENGE_VERSION } from './moraDengeSurum';
 import { soulBondSetup } from './katalog109Ozel';
@@ -67,6 +67,7 @@ import { karadulFeatures, withKaradul } from './karadul';
 import { imzaFeatures, imzaId, isImza, withImza } from './imza';
 import { itemBag, itemSpells136, itemStat136, mergeBags, paketBag, weaponProps136, bumerangProps, type PaketBag, type WeaponProps136 } from './paket/bag';
 import { YAKINDA_VERSION } from './yakindaSurum';
+import { METIN_DUZELT2_VERSION } from './metinDuzelt2Surum';
 import { BUMERANG_VERSION } from './bumerangSurum';
 import { SILAH_AILE_VERSION } from './silahAileSurum';
 import { ESYA180_VERSION } from './esya180Surum';
@@ -296,7 +297,9 @@ function combatantFromSheet0Items(
   // Görev P7: eşya kancaları (eşyanın paket ilkelleri savaşçının paketine).
   // KANCA-122 (A1b): eşya özelliğine bağlı silah (122+ savaşta isabet ilkelleri yalnız onunla; `featWeaponOk`).
   // Görev YAKINDA-SIFIR Tur 5 (136+): Mühür Taşı yuvası (`sigilSlot.ts`): silah yuvasında bağlı silah, çerçeve taşınkiyle.
-  const ib = itemBag(activeItemNames(sheet), defaultRuleVersion(), (n) => {
+  // Görev METIN-DUZELT PR B (199+): Hex'in Paladin Zırhı'na ya da Koruyucu Ejderha Mührü'ne kaynaşmış taşların Boss Savaş Sanatı.
+  const taslar = sheet.yuvalar && defaultRuleVersion() >= METIN_DUZELT2_VERSION ? socketPowerNames(sheet) : [];
+  const ib = itemBag([...activeItemNames(sheet), ...taslar], defaultRuleVersion(), (n) => {
     const bn = bindNameOf(sheet, n);
     return bindableItem(bn) && slotAllowsBind(sheet, n) ? boundWeaponId(sheet, bn) : undefined;
   }, (n) => muhurSlot(sheet, n));
@@ -379,6 +382,8 @@ function withWeaponBonus(o: AttackOption, n: number): AttackOption {
   const m = /^(.*?)([+-]\d+)?$/.exec(o.damage.replace(/\s/g, ''));
   const base = m?.[1] ?? o.damage;
   const bonus = Number(m?.[2] ?? 0) + extra;
+  // Görev METIN-DUZELT PR B: sabit hasarlı silahta (Blowgun "1") bonus sayıya eklenir; "1+1" okunamıyor, her isabet hata veriyordu.
+  if (/^\d+$/.test(base)) return { ...o, attackBonus: o.attackBonus + extra, damage: String(Number(base) + bonus), enchant: n };
   return { ...o, attackBonus: o.attackBonus + extra, damage: bonus === 0 ? base : `${base}${bonus > 0 ? '+' : ''}${bonus}`, enchant: n };
 }
 

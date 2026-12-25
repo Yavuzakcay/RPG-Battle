@@ -38,6 +38,7 @@ import { zoneAttackSources } from './zones';
 import { lineOfFire, solidWallBetween } from './cover';
 import { lightLevelAt, mapAttackSources } from './maprules';
 import { zulmetGizli } from './yeniImzaCore';
+import { metinDuzelt2On } from './metinDuzelt2Surum';
 import type { BattleState, Combatant } from './types';
 import { hexToFt, adjacentHexes, type HexScaleSrc } from '../rules/hexScale';
 
@@ -75,7 +76,9 @@ export function charmedAgainst(state: BattleState, attacker: Combatant, target: 
   // or magical effects"): saldırı ekinden (süreli durum sayacı, kaynağı `sourceId`) gelen Charmed da büyüleyene karşı.
   const timer = kalan100On(state) && attacker.conditions.includes('Charmed')
     && !!attacker.conditionTimers?.some((t) => t.condition === 'Charmed' && t.sourceId === target.id);
-  return (timer || !!attacker.effects?.some((e) => e.charm && e.sourceId === target.id)) && !inProtectiveAura(state, attacker, 'aura-of-devotion')
+  // Görev METIN-DUZELT PR B (199+): eşya ve paket güçlerinin verdiği Charmed (`grants`, `charm` işareti yok) da büyüleyene karşı.
+  const veren = metinDuzelt2On(state) && attacker.conditions.includes('Charmed');
+  return (timer || !!attacker.effects?.some((e) => (e.charm || (veren && e.grants?.includes('Charmed'))) && e.sourceId === target.id)) && !inProtectiveAura(state, attacker, 'aura-of-devotion')
     && !attacker.effects?.some((e) => e.suppressed?.some((x) => x.condition === 'Charmed'));
 }
 

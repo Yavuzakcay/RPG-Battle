@@ -3,7 +3,8 @@
  * eşyalarıyla birlikte yükleyip burada kaydeder (ana parça sınırı; `mcHook.ts` deseni). Mühür taşları yalnız katalog eşyası
  * olduğundan kayıt öncesinde taş yoktur. Yaprak modül.
  */
-export interface SocketImpl { isStone: (id: string) => boolean; socketItemNames: (s: { itemNames: string[]; armorName?: string | null; shield?: boolean; yuvalar?: Record<string, string[]> }) => string[] }
+export interface SocketImpl { isStone: (id: string) => boolean; socketItemNames: (s: { itemNames: string[]; armorName?: string | null; shield?: boolean; yuvalar?: Record<string, string[]> }) => string[];
+  /** Görev METIN-DUZELT PR B: özel konaktaki Seviye 3 taşlar (Boss Savaş Sanatı). */ socketPowerNames: SocketImpl['socketItemNames'] }
 let impl: SocketImpl | null = null;
 export const setSocketImpl = (x: SocketImpl): void => { impl = x; };
 export const socketImpl = (): SocketImpl | null => impl;

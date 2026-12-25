@@ -125,6 +125,7 @@ import { cagirOn } from './cagirSurum';
 import { yakindaOn } from './yakindaSurum';
 import { zihinHitReset } from './zihinCore';
 import { yukKorumaEvents } from './yukKoruma';
+import { birTurEvents } from './birTur';
 import { poolCreateEvents, poolSyncEvents } from './hpPool';
 import { executeSetupSummon, executeSummonMove, summonCleanup } from './summons';
 import { carryCleanupEvents, executeSetObjectWeight } from './nesneAgirlik';
@@ -259,7 +260,10 @@ export function execute(state: BattleState, cmd: Command, ctx: CommandContext, r
   if (execDepth === 0) { zihinHitReset(); olayBellegiAc(); }
   execDepth++;
   try {
-    const r = executeOuter(state, cmd, ctx, rng);
+    const r0 = executeOuter(state, cmd, ctx, rng);
+    // Görev METIN-DUZELT PR B (199+): eşya gücünde "1 tur" kullananın sonraki turunun başına dek (`birTur.ts`).
+    const birTur = r0.ok && execDepth === 1 ? birTurEvents(state, r0.events) : null;
+    const r: CommandResult = birTur ? { ok: true, events: birTur, state: applyEvents(state, birTur) } : r0;
     // Görev HARIS-ESYA (180+): Use Magic Device: yük harcayan her eşya gücünde 1d6 = 6 ise yük harcanmaz.
     const korunan = r.ok && execDepth === 1 ? yukKorumaEvents(state, r.events, rng) : null;
     return korunan ? { ok: true, events: korunan, state: applyEvents(state, korunan) } : r;
