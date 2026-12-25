@@ -256,7 +256,8 @@ export function passiveBody(p: Ilkel, c: Combatant, state?: BattleState): Partia
       : { fly: p.hizFt === undefined || p.hizFt === 'yurume' ? c.speed : flatNum(p.hizFt, c) };
     case 'hiz': return { speedFt: flatNum(p.artiFt, c), ...(typeof p.ziplamaFt === 'number' ? { jumpPlus136: p.ziplamaFt } : {}) };
     // Görev BOYUT-GERCEK-2 (190+): Huge gücü asıl boyuttan iki kademe.
-    case 'boyut': return { size: state && boyut2On(state) && p.boyut === 'H' ? 2 : 1, ...(p.ekHasar ? { hitDie: formul(p.ekHasar, c) } : {}), ...(typeof p.erisimFt === 'number' ? { reachPlus: p.erisimFt } : {}) };
+    // BOYUT-ALT-SINIF (192 verisi): `K` bir kademe küçülme.
+    case 'boyut': return { size: p.boyut === 'K' ? -1 : state && boyut2On(state) && p.boyut === 'H' ? 2 : 1, ...(p.ekHasar ? { hitDie: formul(p.ekHasar, c) } : {}), ...(typeof p.erisimFt === 'number' ? { reachPlus: p.erisimFt } : {}) };
     // P6: engelden geçme (`phase.ts`; zorlu arazi) ve fırsat saldırısı yok.
     case 'engeldenGec': return { phase: p.zorluArazi === false ? {} : { difficult: true }, ...(p.firsatYok === false ? {} : { noProvoke: true }) };
     case 'aura': return state && !auraCoreOn(state) ? null : { auras: [auraSpec(p, c, 0, state)] as unknown as ActiveEffect['auras'] };

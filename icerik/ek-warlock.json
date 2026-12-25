@@ -346,8 +346,8 @@
             "en": "Djinn Seal and Strike"
           },
           "description": {
-            "tr": "Lambaya sığınır, vuruşa Prof. kadar element hasarı eklersin.",
-            "en": "Lambaya sığınır, vuruşa Prof. kadar element hasarı eklersin."
+            "tr": "Silah vuruşlarına Prof. kadar Fire hasarı eklersin. Bonus eylemle lambana sığınırsın (uzun dinlenmede Prof. kadar): sonraki turunun başına dek Tiny olursun, hızın 0'dır, saldıramaz, büyü yapamaz ve tepki veremezsin; sana yapılan saldırılar dezavantajlıdır.",
+            "en": "Your weapon hits deal extra Fire damage equal to your Proficiency Bonus. As a Bonus Action you retreat into your lamp (uses equal to your Proficiency Bonus per Long Rest): until the start of your next turn you are Tiny, your Speed is 0, you can't attack, cast spells, or take Reactions, and attack rolls against you have Disadvantage."
           },
           "status": "calisir",
           "ilkeller": [
@@ -356,6 +356,29 @@
               "zar": "$pb",
               "hasarTuru": "fire",
               "saldiri": "silah"
+            },
+            {
+              "tur": "kaynak",
+              "id": "lamba",
+              "sayi": "$pb",
+              "yenilenme": "uzun",
+              "surumMin": 192
+            },
+            {
+              "tur": "bicim",
+              "id": "lamba",
+              "ad": "Lambaya Sığın",
+              "tetik": "bonus",
+              "sure": "hedefTurBasi",
+              "boyut": "T",
+              "hareketsiz": true,
+              "eylemsiz": true,
+              "saldirilanDezavantaj": true,
+              "kaynak": {
+                "id": "lamba",
+                "maliyet": 1
+              },
+              "surumMin": 192
             }
           ]
         },

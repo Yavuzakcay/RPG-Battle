@@ -42,8 +42,8 @@ import { p11On } from './p11';
 import { castOrigins } from './p11cast';
 import { spellOf } from '../features';
 import { JETON_ARKETIP, JETON_YEDEK, kaynakRefOf } from '../../content/ilkelSema';
-import { boyutluEtki, darNotu, uzunKilik } from '../boyut';
-import { boyut2On } from '../boyutSurum';
+import { bicimBoyu, boyutluEtki, darNotu, uzunKilik } from '../boyut';
+import { boyut2On, boyut3On } from '../boyutSurum';
 import { glideSubEvent, u1aOn, ucusAt, ucusBody, ucusRounds } from '../flightPrim';
 import { resolveSave } from '../../rules/attack';
 import { askReaction } from '../../rules/reactionChoice';
@@ -93,6 +93,8 @@ interface Ctx {
   rng: Rng;
   targetId?: string;
   to?: Offset;
+  /** Görev BOYUT-ALT-SINIF (192+): düğmede harcanan büyü yuvasının seviyesi (`iyilestirme.yuvaBasina`). */
+  yuva?: number;
   /** İsabet edilen / öldürülen / tetikleyen yaratık. */
   hit?: Combatant;
   /** Düğmeyle mi (hedef komutta) yoksa otomatik tetikle mi. */
@@ -356,7 +358,8 @@ function runPrim(state: BattleState, c: Ctx): BattleEvent[] | string {
           // Kuyruk K70 (sürüm 54): Beacon of Hope altındaki hedefe en yüksek değer (tek kural `healMax.ts`).
           // YAKINDA-SIFIR Tur 4: iyileştirme eki (`healPlus136`).
           const plus = Math.max(0, ...(a.effects ?? []).map((e) => e.healPlus136 ?? 0));
-          const n = Math.max(0, Math.min((beaconMax(state, t, formul(p.miktar, a), BEACON_K70_VERSION) ?? amount(p.miktar, a, rng)) + plus, t.maxHp - t.hp));
+          const miktar = p.yuvaBasina === true ? yuvaKat(String(p.miktar), c.yuva ?? 1) : p.miktar;
+          const n = Math.max(0, Math.min((beaconMax(state, t, formul(miktar, a), BEACON_K70_VERSION) ?? amount(miktar, a, rng)) + plus, t.maxHp - t.hp));
           out.push({ type: 'healed', actorId: a.id, targetId: t.id, label: name, amount: n, targetHpAfter: t.hp + n });
           for (const d of (p.durumKaldir as string[] | undefined) ?? []) if (t.conditions.includes(d)) out.push({ type: 'condition_ended', targetId: t.id, condition: d, reason: name });
         }
@@ -500,7 +503,19 @@ function runPrim(state: BattleState, c: Ctx): BattleEvent[] | string {
           for (const e of a.effects ?? []) if (e.eliksir136) out.push({ type: 'effect_ended', targetId: a.id, effectId: e.id, name: e.name, reason: 'dispelled' });
         }
       }
-      out.push(effect(a, { ...body, icon: p.eliksir === true && yakindaOn(state) ? '⚗' : '✦' } as Partial<ActiveEffect>, formId(a.id, p.id as string)));
+      // Görev BOYUT-ALT-SINIF (192+): biçimin gerçek boyutu ve kısıtları (yerinden kıpırdamaz, eylemsiz, ona saldırı dezavantajlı).
+      const v192 = boyut3On(state);
+      if (v192) {
+        if (p.hareketsiz === true) body.speedZero = true;
+        if (p.eylemsiz === true) { body.noAttack = true; body.noCastForm = true; body.noReactions = true; }
+        if (p.saldirilanDezavantaj === true) body.attackedDis = true;
+        if (typeof p.boyut === 'string') body.k109 = { sizeGrup: `pk:${key.split('/')[0] as string}` };
+      }
+      const ev = effect(a, { ...body, icon: p.eliksir === true && yakindaOn(state) ? '⚗' : '✦' } as Partial<ActiveEffect>, formId(a.id, p.id as string)) as Extract<BattleEvent, { type: 'effect_added' }>;
+      if (v192 && typeof p.boyut === 'string') {
+        const r = bicimBoyu(applyEvents(state, out), a, ev.effect, p.boyut as Combatant['size']);
+        out.push({ ...ev, effect: r.effect }, ...darNotu(name, a.name, r));
+      } else out.push(ev);
       if (p.gecicCan !== undefined) { const n = amount(p.gecicCan, a, rng); if (n > 0) out.push({ type: 'temp_hp', targetId: a.id, amount: n, label: name }); }
       return out;
     }
@@ -864,6 +879,8 @@ function summonEvents(state: BattleState, c: Ctx): BattleEvent[] | string {
   const own = val<string>(p, 'inisiyatif') === 'ayri';
   const sure = val<number | 'kalici'>(p, 'sure');
   const jeton = (def.jeton as Record<string, unknown> | undefined) ?? {};
+  // Görev BOYUT-ALT-SINIF (192+): `cagirGuclendir.kaliciBuyume`: çağırdığı yaratık kalıcı büyük (sığdığı yerde).
+  const buyume = boyut3On(state) ? Math.max(0, ...(a.paket?.ozellikler ?? []).flatMap((f) => f.ilkeller).map((x) => (x.kaliciBuyume === undefined ? 0 : flatNum(x.kaliciBuyume, a)))) : 0;
   const eylemler = (def.eylemler as string[] | undefined) ?? ['saldiri', 'kacin', 'yardim'];
   for (let k = 0; k < count; k++) {
     const corpse = olenden ? corpses[k] : undefined;
@@ -892,6 +909,7 @@ function summonEvents(state: BattleState, c: Ctx): BattleEvent[] | string {
       ...(Array.isArray(def.buyusuzDirencler) ? { nonmagicalResist: def.buyusuzDirencler as string[] } : {}),
       ...((def.ozellikler as string[] | undefined)?.includes('tirmanici') ? { traits: [...(base.traits ?? []), 'climber'] } : {}),
       ...(!eylemler.includes('saldiri') ? { attacks: [], multiattack: false } : {}),
+      ...(buyume ? { kaliciBoy: buyume } : {}),
       ...(immune?.length ? { effects: [{ id: `pk-bagisik:${id}`, name: 'Bağışıklık', sourceId: id, auras: [{ id: `pk-bagisik:${id}`, name: 'Bağışıklık', radius: 0, filter: 'allies', trigger: 'passive', effect: { kind: 'conditionImmune', conditions: immune } }] } as ActiveEffect] } : {}),
       summon,
     };
@@ -923,6 +941,11 @@ function registerAllRiders(state: BattleState): void {
 }
 
 // ------------------------------------------------------------------ düğme (use_feature)
+
+/** Düğmenin yuva başına zarı (192+ `iyilestirme.yuvaBasina`: menüde yuva seviyesi başına bir satır, `use_feature.amount` = yuva seviyesi); yoksa null. */
+export const yuvaZari = (actor: Combatant, key: string): string | null => (dugmeOf(actor, key)?.prims.find(({ p }) => p.yuvaBasina === true)?.p.miktar as string | undefined) ?? null;
+/** `n`. seviye yuvanın zarı: "1d8" → "3d8". */
+export const yuvaKat = (zar: string, n: number): string => zar.replace(/^\d+/, (k) => String(Number(k) * n));
 
 function pickDugme(actor: Combatant, f: UsableFeature): Dugme | undefined { return dugmeOf(actor, f.key); }
 
@@ -977,13 +1000,19 @@ export function paketProblem(state: BattleState, actor: Combatant, f: UsableFeat
   return null;
 }
 
-export function executePaket(state: BattleState, actor: Combatant, f: UsableFeature, targetId: string | undefined, rng: Rng | undefined, to?: Offset): CommandResult {
+export function executePaket(state: BattleState, actor: Combatant, f: UsableFeature, targetId: string | undefined, rng: Rng | undefined, to?: Offset, yuva?: number): CommandResult {
   if (isP12Feature(f.key)) return p12Execute(state, actor, f, rng, to);
   const why = paketProblem(state, actor, f, targetId, to);
   if (why) return fail(why);
   if (!rng) return fail('Zar gerekli.');
   const d = pickDugme(actor, f) as Dugme;
   const events: BattleEvent[] = [];
+  if (yuvaZari(actor, f.key)) {
+    const kalan = yuva === undefined ? 0 : actor.spellSlots[yuva - 1] ?? 0;
+    if (kalan <= 0) return fail(`${f.name}: bu seviyede büyü yuvan yok.`);
+    if (actor.hp >= actor.maxHp) return fail(`${f.name}: canın dolu.`);
+    events.push({ type: 'slot_spent', actorId: actor.id, level: yuva as number, remaining: kalan - 1 });
+  }
   const pay = d.prims.find((x) => kaynakRefOf(x.p));
   const k = pay ? costOf(actor, pay.p) : null;
   if (k) events.push({ type: 'feature_used', actorId: actor.id, feature: k.id, remaining: (actor.resources[k.id] ?? 0) - k.cost });
@@ -991,7 +1020,7 @@ export function executePaket(state: BattleState, actor: Combatant, f: UsableFeat
   for (const { p, i } of d.prims) {
     const a = cur.combatants[actor.id] as Combatant;
     if (!kosulOk(cur, a, p, targetId ? cur.combatants[targetId] : undefined)) continue;
-    const r = runPrim(cur, { actor: a, feat: d.feat, p, i, rng, targetId, to, manual: true });
+    const r = runPrim(cur, { actor: a, feat: d.feat, p, i, rng, targetId, to, ...(yuva ? { yuva } : {}), manual: true });
     if (typeof r === 'string') { if (d.prims.length === 1) return fail(r); continue; }
     const mark: BattleEvent[] = p.turdaBir ? [{ type: 'trait_turn', actorId: actor.id, trait: usedKey(d.feat.key, i), key: turnKey(cur) }] : [];
     events.push(...r, ...mark);

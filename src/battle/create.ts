@@ -93,6 +93,7 @@ import { FRESH_ECONOMY, FRESH_MAP_STATUS, NO_RESOURCES, type ReactionSpec, type 
 import { civilianLook, defaultCivilianLook } from './civilianLooks';
 import { exhaustionD20Penalty } from '../rules/exhaustion';
 import { classesOf, isMultiSheet, keyClassOf, mcImpl, sheetClassLevel } from '../rules/mcHook';
+import { BOYUT3_VERSION, sinifBuyumesi } from './boyutSurum';
 import { MC3_VERSION } from './mc3Surum';
 import { mcCombatant } from './mc3';
 
@@ -242,12 +243,15 @@ function combatantFromSheetSide(
 ): Combatant {
   // Görev HARIS-ESYA (180+): Use Magic Device'ın dördüncü uyum hakkı; 179 ve altında kurulan savaşçıda sınır 3.
   const sheet = activeSheet(defaultRuleVersion() < ESYA180_VERSION ? { ...raw, uyumEski: true as const } : raw);
-  return withSockets(sheet, ((): Combatant => {
+  // Görev BOYUT-ALT-SINIF (192+): 7. seviyeden paladin kalıcı bir kademe büyür.
+  const buyume = defaultRuleVersion() >= BOYUT3_VERSION ? sinifBuyumesi(classesOf(sheet)) : 0;
+  const c = withSockets(sheet, ((): Combatant => {
     if (!isMultiSheet(sheet)) return combatantFromSheet0(sheet, opts);
     // Görev MC3: kural sürümü 104 ve altında çoklu sınıflı sayfa MC öncesi gibi (ilk sınıf + toplam seviye); 105+ büyü parçaları.
     if (defaultRuleVersion() < MC3_VERSION) { const { classes: _c, spellClass: _s, ...old } = sheet; return combatantFromSheet0({ ...old, yuvaKapali: true }, opts); }
     return mcCombatant(combatantFromSheet0(sheet, opts), sheet);
   })());
+  return buyume ? { ...c, kaliciBoy: buyume } : c;
 }
 
 /** Görev KATALOG-GUC-TAM D: yuvadaki mühür taşlarının etkileri ve Hükümdar Vuruşu (yuva yoksa aynen). */

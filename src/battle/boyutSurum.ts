@@ -10,14 +10,20 @@
  * büyüme en çok +2. Aynı etki sayılanlarda (`data/boyut.json` `ayniEtki`: iksirler ile Enlarge/Reduce) yalnız sonuncusu işler,
  * öncekinin yararları o sürdükçe bekler (`golgele`, `golgeKaldir`). Uzayan kılık (`ActiveEffect.uzun`, Korku Kılığı) dikey boyu
  * değiştirir (`Combatant.boyFt`), boyutu değil. 189 ve altı aynen.
+ *
+ * Kural sürümü 192 (Görev BOYUT-ALT-SINIF): kalıcı büyüme (`kaliciKademe`: 7+ paladin, bineği; paket yoldaşının `kaliciBuyume`si). Süren
+ * etki değildir: gövde bulunduğu yere sığdıkça büyük, sığmadıkça kendi boyundadır (`boyut.ts` `esnekEsitle`). Büyükken `Combatant.esnek`
+ * kendi boyudur; yol, varış, tavan, yığın ve binme koşulu hep onunla sorulur (`kendiBoy`, `esnekKapat`).
  */
 import data from '../../data/boyut.json';
 import type { ActiveEffect, BattleState, Combatant } from './types';
 
 export const BOYUT_VERSION = 189;
 export const BOYUT2_VERSION = 190;
+export const BOYUT3_VERSION = 192;
 export const boyutOn = (s: Pick<BattleState, 'kuralSurumu'> | undefined): boolean => (s?.kuralSurumu ?? 1) >= BOYUT_VERSION;
 export const boyut2On = (s: Pick<BattleState, 'kuralSurumu'> | undefined): boolean => (s?.kuralSurumu ?? 1) >= BOYUT2_VERSION;
+export const boyut3On = (s: Pick<BattleState, 'kuralSurumu'> | undefined): boolean => (s?.kuralSurumu ?? 1) >= BOYUT3_VERSION;
 
 type Boy = Combatant['size'];
 type Boylu = Pick<Combatant, 'size'> & Partial<Pick<Combatant, 'boyutAsil'>>;
@@ -34,18 +40,52 @@ export const gercekBoyut = (state: Pick<BattleState, 'kuralSurumu'>, e: Pick<Act
 export const boyutGrubu = (e: Pick<ActiveEffect, 'id' | 'k109'>): string => e.k109?.sizeGrup ?? AYNI[e.id] ?? e.id;
 /** Yaratığın asıl boyutu (büyüten ya da küçülten etki yokken). */
 export const asilBoyut = (c: Boylu): Boy => c.boyutAsil ?? c.size;
-/** Asıl boyuta etkilerin kademeleri eklenmiş boyut. */
-export function adimliBoyut(asil: Boy, effects: readonly ActiveEffect[] | undefined): Boy {
+/** Asıl boyuta etkilerin kademeleri (ve `ek`: kalıcı büyüme) eklenmiş boyut. */
+export function adimliBoyut(asil: Boy, effects: readonly ActiveEffect[] | undefined, ek = 0): Boy {
+  const tam = effects?.find((e) => e.k109?.sizeTam)?.k109?.sizeTam;
+  if (tam) return tam;
   // Grup başına en büyük kademe (189'da her grup tek etki), toplam en çok +2.
   const grup = new Map<string, number>();
   for (const e of effects ?? []) {
     const n = e.k109?.sizeStep;
     if (n !== undefined) grup.set(boyutGrubu(e), Math.max(grup.get(boyutGrubu(e)) ?? -Infinity, n));
   }
-  const adim = Math.min(EN_COK, [...grup.values()].reduce((a, b) => a + b, 0));
+  const adim = Math.min(EN_COK, [...grup.values()].reduce((a, b) => a + b, ek));
   return SIRA[Math.min(SIRA.length - 1, Math.max(0, SIRA.indexOf(asil) + adim))] as Boy;
 }
 export const boyRank = (s: Boy): number => SIRA.indexOf(s);
+
+// --- Kalıcı büyüme (192+) ---
+
+const KALICI = data.kalici;
+const BINEK_BUYU: ReadonlySet<string> = new Set(KALICI.binekBuyuleri);
+/** Karakter sınıfıyla kalıcı büyüyor mu: sınıf → o sınıfın seviyesi; büyüyorsa kademesi, yoksa 0. */
+export const sinifBuyumesi = (siniflar: ReadonlyArray<{ classId?: string; level: number }>): number =>
+  (siniflar.some((x) => x.classId === KALICI.sinif && x.level >= KALICI.seviye) ? KALICI.kademe : 0);
+/** Kalıcı büyümenin sınıfı ve seviyesi (karakter kâğıdındaki özellik satırı). */
+export const KALICI_BUYUME: Readonly<{ sinif: string; seviye: number }> = KALICI;
+
+/** Yaratığın kalıcı büyüme olmadan boyu: yolu, varışı, tavanı, yığını ve binme koşulu bununla. */
+export const kendiBoy = (c: Pick<Combatant, 'size'> & Partial<Pick<Combatant, 'esnek'>>): Boy => c.esnek ?? c.size;
+/** Kalıcı büyümesi kapalı kopya (kendi boyunda; büyümüş değilse aynı nesne). */
+export function esnekKapat<T extends Combatant>(c: T): T {
+  if (c.esnek === undefined) return c;
+  const { esnek, boyutAsil, ...oteki } = c;
+  const suren = esnek !== boyutAsil || !!c.effects?.some((e) => e.k109?.sizeStep !== undefined);
+  return { ...oteki, size: esnek, ...(suren && boyutAsil !== undefined ? { boyutAsil } : {}) } as T;
+}
+
+const buyur = (c: Combatant): number => (c.shape || c.bossProfil ? 0 : c.kaliciBoy ?? 0);
+/** Yaratığın şu anki kalıcı büyüme kademesi (192+): kendisi, çağırdığı binek (hep) ya da bindiği binek (o üstündeyken). Yürürken 0 (`dar`). */
+export function kaliciKademe(state: Pick<BattleState, 'combatants'>, c: Combatant): number {
+  if (c.dar !== undefined) return 0;
+  const kendi = buyur(c);
+  if (kendi || c.shape) return kendi;
+  const by = c.summon && BINEK_BUYU.has(c.summon.spellId) ? state.combatants[c.summon.by] : undefined;
+  if (by?.kaliciBoy) return by.kaliciBoy;
+  const r = c.rider ? state.combatants[c.rider] : undefined;
+  return r?.riding === c.id ? buyur(r) : 0;
+}
 
 // --- Aynı etki (190+; SRD 5.2.1 "Combining Spell Effects"): iksirler Enlarge/Reduce'un etkisini verir, üst üste binmez; sonuncusu işler. ---
 
