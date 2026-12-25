@@ -359,8 +359,8 @@
             "en": "Magic Swarm"
           },
           "description": {
-            "tr": "Vurunca: +1d6 hasar, hedefi 15 ft itme veya sürünün seni 10 ft kaydırması.",
-            "en": "On a hit: +1d6 damage, push the target 15 ft, or the swarm slides you 10 ft."
+            "tr": "Turda 1 kez silahla vurunca: +1d6 hasar, Large ve küçük hedefi 15 ft itme; o tur sürü seni eylemsiz 10 ft kaydırabilir.",
+            "en": "Once per turn on a weapon hit: +1d6 damage and a 15 ft push for a Large or smaller target; that turn the swarm can also slide you 10 ft with no action."
           },
           "status": "calisir",
           "ilkeller": [
@@ -394,6 +394,19 @@
               "tetik": "serbest",
               "mesafeFt": 10,
               "turdaBir": true,
+              "kosul": [
+                "bicim:suru"
+              ],
+              "surumMin": 196
+            },
+            {
+              "tur": "zarEtkisi",
+              "ad": "Büyülü Sürü: kayma siperi",
+              "tetik": "serbest",
+              "acBonusu": {
+                "11": "2"
+              },
+              "sure": "hedefTurBasi",
               "kosul": [
                 "bicim:suru"
               ],
@@ -435,8 +448,8 @@
             "en": "Dense Swarm"
           },
           "description": {
-            "tr": "İtme düşmanı yere serer, kaydırma sana +2 AC yarım siper verir.",
-            "en": "The push knocks the enemy prone; the slide gives you half cover (+2 AC)."
+            "tr": "Turda 1 kez silahla vurunca Large ve küçük hedefi 10 ft daha itip yere serer; kaydırma sana sonraki turunun başına dek +2 AC yarım siper verir.",
+            "en": "Once per turn on a weapon hit you push a Large or smaller target 10 ft more and knock it prone; the slide gives you half cover (+2 AC) until the start of your next turn."
           },
           "status": "calisir",
           "ilkeller": [
@@ -864,8 +877,8 @@
             "en": "Keepsake Breath"
           },
           "description": {
-            "tr": "30 ft konik alanda 8d6 Elementel Nefes fırlatır.",
-            "en": "You unleash an 8d6 elemental breath in a 30 ft cone."
+            "tr": "Uzun dinlenmede bir kez eylemle 30 ft konik alanda 8d6 Elementel Nefes (Fire) fırlatır; DEX kurtarması yarıya indirir.",
+            "en": "Once per long rest, as an action, you unleash an 8d6 elemental breath (Fire) in a 30 ft cone; Dex save for half."
           },
           "status": "calisir",
           "ilkeller": [

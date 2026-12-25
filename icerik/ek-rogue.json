@@ -433,8 +433,8 @@
             "en": "Mind Knives"
           },
           "description": {
-            "tr": "1d6 Zihinsel hasar vuran fırlatılabilir zihin bıçağı çıkarırsın; zarlar başarısız teste eklenir.",
-            "en": "You manifest a throwable mind blade that deals 1d6 Psychic damage; the dice are added to a failed check."
+            "tr": "Eylemle 1d6 + Dex Zihinsel (Psychic) hasar vuran, 60 ft'e fırlatılabilen bir zihin bıçağı çıkarırsın; Sneak Attack onunla da çalışır. Başarısız yetenek kontrolüne 1d6 eklenir (uzun dinlenmede yeterlilik bonusu kadar; yalnız başarıya çevirirse harcanır).",
+            "en": "As an action you manifest a mind blade you can throw up to 60 ft; it deals 1d6 + Dex Psychic damage and works with Sneak Attack. You add 1d6 to a failed ability check (a number of times per long rest equal to your Proficiency Bonus; expended only if it turns the check into a success)."
           },
           "status": "calisir",
           "ilkeller": [
@@ -443,7 +443,53 @@
               "zar": "1d6",
               "hasarTuru": "psychic",
               "saldiri": "silah",
-              "turdaBir": true
+              "turdaBir": true,
+              "s196": {
+                "kapali": true
+              }
+            },
+            {
+              "tur": "ekSaldiri",
+              "ad": "Zihin Bıçağı",
+              "tetik": "eylem",
+              "hedef": "dusman",
+              "silah": {
+                "ad": "Zihin Bıçağı",
+                "zar": "1d6",
+                "hasarTuru": "psychic",
+                "menzil": [
+                  60,
+                  60
+                ],
+                "yetenek": "dex",
+                "yakinDezavantajYok": true
+              },
+              "surumMin": 196
+            },
+            {
+              "tur": "kaynak",
+              "id": "zihin-zari",
+              "ad": "Zihin Zarı",
+              "sayi": "$pb",
+              "yenilenme": "uzun",
+              "surumMin": 196
+            },
+            {
+              "tur": "zarYenile",
+              "ad": "Zihin Zarı",
+              "kim": [
+                "kendi"
+              ],
+              "testler": [
+                "kontrol"
+              ],
+              "mod": "arti",
+              "miktar": "1d6",
+              "kaynak": {
+                "id": "zihin-zari",
+                "maliyet": 1
+              },
+              "surumMin": 196
             }
           ]
         },
@@ -578,15 +624,25 @@
             "en": "Illusion Hunter"
           },
           "description": {
-            "tr": "Eylemle 30 ft içindeki tüm illüzyonları ve şekil değiştirenleri tespit edersin.",
-            "en": "As an action you detect all illusions and shapechangers within 30 ft."
+            "tr": "Eylemle 10 dk boyunca 30 ft içindeki tüm illüzyonları, görünmezleri ve şekil değiştirenleri tespit edersin (Truesight).",
+            "en": "As an action you detect all illusions, invisible creatures and shapechangers within 30 ft for 10 minutes (Truesight)."
           },
           "status": "calisir",
           "ilkeller": [
             {
               "tur": "algi",
               "gorunmezGor": true,
-              "sure": "kalici"
+              "sure": "kalici",
+              "s196": {
+                "kapali": true
+              }
+            },
+            {
+              "tur": "algi",
+              "tetik": "eylem",
+              "gercekGorusFt": 30,
+              "sure": 100,
+              "surumMin": 196
             }
           ]
         },
@@ -751,8 +807,8 @@
             "en": "Hidden Raider"
           },
           "description": {
-            "tr": "İnisiyatife avantaj alırsın; ilk tur vurduğun hedefe tüm dostlar Avantajlı vurur.",
-            "en": "You have advantage on initiative; on the first turn all your allies have advantage against a target you hit."
+            "tr": "İnisiyatife avantaj alırsın; ilk tur vurduğun hedefe o tur boyunca tüm dostlar Avantajlı vurur.",
+            "en": "You have advantage on initiative; on the first round all your allies have advantage against a target you hit until that round ends."
           },
           "status": "calisir",
           "ilkeller": [

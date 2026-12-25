@@ -175,8 +175,8 @@
             "en": "Shield Body"
           },
           "description": {
-            "tr": "Gelen element hasarını Tepkiyle azaltır, turda 1 vuruşa ekstra zar ekler.",
-            "en": "You reduce incoming elemental damage as a reaction, and one strike per turn deals an extra die."
+            "tr": "Gelen element hasarını (Acid, Cold, Fire, Lightning, Thunder) Tepkiyle yarıya indirir; turda 1 vuruşa Keşiş Zarı kadar ekstra hasar ekler.",
+            "en": "You halve incoming elemental damage (Acid, Cold, Fire, Lightning, Thunder) as a reaction, and one strike per turn deals extra damage equal to your Monk die."
           },
           "status": "calisir",
           "ilkeller": [
@@ -191,6 +191,18 @@
                 "acid",
                 "thunder"
               ]
+            },
+            {
+              "tur": "ekHasar",
+              "zar": {
+                "3": "1d6",
+                "5": "1d8",
+                "11": "1d10",
+                "17": "1d12"
+              },
+              "saldiri": "silah",
+              "turdaBir": true,
+              "surumMin": 196
             }
           ]
         },
@@ -464,8 +476,8 @@
             "en": "Force of Nature Moves"
           },
           "description": {
-            "tr": "Ki harcayarak Ateş Kırbacı (uzaktan ateş), Su Kamçısı (çekme/3d10) veya Hava İtişi kullanır.",
-            "en": "You spend Ki to use Fire Whip (fire at range), Water Whip (pull/3d10) or Air Push."
+            "tr": "Eylemle Ki harcar, 30 ft'ten üç hamleden birini yaparsın. Ateş Kırbacı: 1 Ki, 2d6 Fire, DEX kurtarması yarıya indirir. Su Kamçısı: 2 Ki, 3d10 Bludgeoning ve 25 ft çekme, STR kurtarması yarıya indirir ve çekmeyi önler. Hava İtişi: 1 Ki, 20 ft itme, STR kurtarması önler.",
+            "en": "As an action you spend Ki on one of three moves with a 30 ft range. Fire Whip: 1 Ki, 2d6 Fire, Dex save for half. Water Whip: 2 Ki, 3d10 Bludgeoning and a 25 ft pull; a Str save halves the damage and prevents the pull. Air Push: 1 Ki, a 20 ft push; a Str save prevents it."
           },
           "status": "calisir",
           "ilkeller": [
@@ -487,6 +499,76 @@
                 "id": "focus",
                 "maliyet": 1
               }
+            }
+          ]
+        },
+        {
+          "id": "su-kamcisi",
+          "level": 3,
+          "name": {
+            "tr": "Su Kamçısı",
+            "en": "Water Whip"
+          },
+          "description": {
+            "tr": "Doğa Gücü Hamlesi (eylem, 2 Ki): 30 ft içindeki düşmana 3d10 Bludgeoning vurur ve 25 ft çeker; STR kurtarması hasarı yarıya indirir, çekmeyi önler.",
+            "en": "Force of Nature move (action, 2 Ki): deals 3d10 Bludgeoning to an enemy within 30 ft and pulls it 25 ft; a Str save halves the damage and prevents the pull."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "hasar",
+              "tetik": "eylem",
+              "hedef": "dusman",
+              "menzilFt": 30,
+              "zar": "3d10",
+              "hasarTuru": "bludgeoning",
+              "save": {
+                "yetenek": "str",
+                "dc": [
+                  "wis"
+                ],
+                "yari": true
+              },
+              "basarisizCekFt": 25,
+              "kaynak": {
+                "id": "focus",
+                "maliyet": 2
+              },
+              "surumMin": 196
+            }
+          ]
+        },
+        {
+          "id": "hava-itisi",
+          "level": 3,
+          "name": {
+            "tr": "Hava İtişi",
+            "en": "Air Push"
+          },
+          "description": {
+            "tr": "Doğa Gücü Hamlesi (eylem, 1 Ki): 30 ft içindeki düşmanı 20 ft iter; STR kurtarması önler.",
+            "en": "Force of Nature move (action, 1 Ki): pushes an enemy within 30 ft 20 ft away; a Str save prevents it."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "zorlaHareket",
+              "tetik": "eylem",
+              "hedef": "dusman",
+              "yon": "it",
+              "menzilFt": 30,
+              "mesafeFt": 20,
+              "save": {
+                "yetenek": "str",
+                "dc": [
+                  "wis"
+                ]
+              },
+              "kaynak": {
+                "id": "focus",
+                "maliyet": 1
+              },
+              "surumMin": 196
             }
           ]
         },
@@ -558,8 +640,8 @@
             "en": "Ice Cone"
           },
           "description": {
-            "tr": "Ki ile devasa alana 8d8 Soğuk hasarı vuran Buz Konisi patlatır.",
-            "en": "With Ki you unleash a Cone of Cold that deals 8d8 Cold damage over a huge area."
+            "tr": "Eylemle 4 Ki harcayıp 60 ft koniye 8d8 Cold hasarı vuran Buz Konisi patlatır (CON kurtarması yarıya indirir).",
+            "en": "As an action you spend 4 Ki to unleash a 60 ft Cone of Cold that deals 8d8 Cold damage (Con save for half)."
           },
           "status": "calisir",
           "ilkeller": [
@@ -581,7 +663,34 @@
               "kaynak": {
                 "id": "focus",
                 "maliyet": 4
+              },
+              "s196": {
+                "kapali": true
               }
+            },
+            {
+              "tur": "alanKurtulma",
+              "tetik": "eylem",
+              "sekil": "koni",
+              "boyFt": 60,
+              "save": {
+                "yetenek": "con",
+                "dc": [
+                  "wis"
+                ],
+                "yari": true
+              },
+              "hasarlar": [
+                {
+                  "zar": "8d8",
+                  "hasarTuru": "cold"
+                }
+              ],
+              "kaynak": {
+                "id": "focus",
+                "maliyet": 4
+              },
+              "surumMin": 196
             }
           ]
         }
@@ -607,15 +716,61 @@
             "en": "Master Weapons"
           },
           "description": {
-            "tr": "Özel silah seçer; kılıç vurup tekme atarsa +2 AC alır, oka Bonus eylemle +1d4 ekler.",
-            "en": "You choose special weapons; if you strike with the sword and then kick, you gain +2 AC, and as a bonus action you add +1d4 to an arrow."
+            "tr": "Özel silah seçer; aynı turda önce kılıç, sonra tekme isabet ederse sonraki turunun başına dek +2 AC alır. Bonus eylemle o turdaki ilk ok isabetine +1d4 ekler.",
+            "en": "You choose special weapons; if a sword strike and then a kick hit on the same turn, you gain +2 AC until the start of your next turn. As a bonus action you add +1d4 to your first arrow hit that turn."
           },
           "status": "calisir",
           "ilkeller": [
             {
               "tur": "zarEtkisi",
               "tetik": "pasif",
-              "acBonusu": "2"
+              "acBonusu": "2",
+              "s196": {
+                "kapali": true
+              }
+            },
+            {
+              "tur": "bicim",
+              "id": "yakin-isabet",
+              "ad": "Usta Silahlar: yakın isabet",
+              "tetik": "isabet",
+              "saldiriTuru": "yakin",
+              "sure": "tur",
+              "surumMin": 196
+            },
+            {
+              "tur": "bicim",
+              "id": "kilic-isabet",
+              "ad": "Usta Silahlar: kılıç isabeti",
+              "tetik": "hasarVerince",
+              "olayKaynagi": "silah",
+              "olayTurleri": ["slashing", "piercing"],
+              "sure": "tur",
+              "kosul": [
+                "bicim:yakin-isabet"
+              ],
+              "surumMin": 196
+            },
+            {
+              "tur": "zarEtkisi",
+              "tetik": "hasarVerince",
+              "olayKaynagi": "silahsiz",
+              "olayTurleri": ["bludgeoning", "force"],
+              "acBonusu": 2,
+              "sure": "hedefTurBasi",
+              "kosul": [
+                "bicim:kilic-isabet"
+              ],
+              "surumMin": 196
+            },
+            {
+              "tur": "sonrakiIsabet",
+              "ad": "Usta Silahlar: oka +1d4",
+              "tetik": "bonus",
+              "zar": "1d4",
+              "saldiri": "menzilli",
+              "sure": "tur",
+              "surumMin": 196
             }
           ]
         },
@@ -664,8 +819,8 @@
             "en": "Honed Edge"
           },
           "description": {
-            "tr": "1-3 Ki harcayıp silahına 1 dk boyunca +1, +2 veya +3 isabet/hasar yükler.",
-            "en": "Spend 1-3 Ki to charge your weapon with +1, +2 or +3 to attack and damage rolls for 1 minute."
+            "tr": "Silahına 1 dk boyunca +1 isabet ve hasar yükler (Bonus eylem, 1 Ki); eylemsiz 1 Ki daha ile +2, 1 Ki daha ile +3 olur.",
+            "en": "You charge your weapon with +1 to attack and damage rolls for 1 minute (bonus action, 1 Ki); 1 more Ki, no action, makes it +2, and 1 more makes it +3."
           },
           "status": "calisir",
           "ilkeller": [
@@ -793,8 +948,8 @@
             "en": "Healing and Poison in a Touch"
           },
           "description": {
-            "tr": "1 Ki ile dokunup Keşiş Zarı + Wis can verir, veya 1 Ki ile Nekrotik vurup hedefe Zehir verir.",
-            "en": "With 1 Ki your touch restores HP equal to your Monk die + Wis, or with 1 Ki you strike with Necrotic damage and poison the target."
+            "tr": "1 Ki ve Bonus eylemle 5 ft içindekine dokunup Keşiş Zarı + Wis can verir; ya da 1 Ki ve eylemle 5 ft içindeki düşmana Keşiş Zarı + Wis Necrotic hasar vurur, CON kurtarmasını geçemeyen hedef sonraki turunun sonuna dek zehirlenir (Poisoned).",
+            "en": "With 1 Ki and a bonus action you touch a creature within 5 ft to restore HP equal to your Monk die + Wis; or with 1 Ki and an action you deal Monk die + Wis Necrotic damage to an enemy within 5 ft, which is Poisoned until the end of its next turn if it fails a Con save."
           },
           "status": "calisir",
           "ilkeller": [
@@ -807,6 +962,14 @@
               "kaynak": {
                 "id": "focus",
                 "maliyet": 1
+              },
+              "s196": {
+                "miktar": {
+                  "3": "1d6+$wis",
+                  "5": "1d8+$wis",
+                  "11": "1d10+$wis",
+                  "17": "1d12+$wis"
+                }
               }
             },
             {
@@ -819,7 +982,31 @@
               "kaynak": {
                 "id": "focus",
                 "maliyet": 1
+              },
+              "s196": {
+                "zar": {
+                  "3": "1d6+$wis",
+                  "5": "1d8+$wis",
+                  "11": "1d10+$wis",
+                  "17": "1d12+$wis"
+                }
               }
+            },
+            {
+              "tur": "durumUygula",
+              "ad": "Zarar Eli",
+              "tetik": "eylem",
+              "hedef": "dusman",
+              "menzilFt": 5,
+              "durum": "Poisoned",
+              "save": {
+                "yetenek": "con",
+                "dc": [
+                  "wis"
+                ]
+              },
+              "sure": "hedefTurSonu",
+              "surumMin": 196
             }
           ]
         },
@@ -831,8 +1018,8 @@
             "en": "Physician's Secret"
           },
           "description": {
-            "tr": "Şifa Eli kör/sağır siler; Zarar Eli atılan hedef kurtarma yapmaksızın zehirlenir.",
-            "en": "Your Healing Hand removes blindness and deafness; the target of your Harming Hand is poisoned without a save."
+            "tr": "Eylemle 1 Ki harcayan Şifa Eli Wis modu kadar can verir ve kör/sağır siler; Zarar Eli'nin hasar verdiği hedef kurtarma yapmaksızın sonraki turunun sonuna dek zehirlenir (Poisoned).",
+            "en": "As an action with 1 Ki, your Healing Hand restores HP equal to your Wis modifier and removes blindness and deafness; a target damaged by your Harming Hand is Poisoned until the end of its next turn, without a save."
           },
           "status": "calisir",
           "ilkeller": [
@@ -849,6 +1036,48 @@
                 "id": "focus",
                 "maliyet": 1
               }
+            }
+          ]
+        },
+        {
+          "id": "zarar-eli-zehir",
+          "level": 6,
+          "name": {
+            "tr": "Zarar Eli: Kesin Zehir",
+            "en": "Harming Hand: Sure Poison"
+          },
+          "description": {
+            "tr": "Tabip Sırrı'nın Zarar Eli (eylem, 1 Ki): 5 ft içindeki düşmana Keşiş Zarı + Wis Necrotic vurur; hedef kurtarma yapmaksızın sonraki turunun sonuna dek zehirlenir (Poisoned).",
+            "en": "Physician's Secret Harming Hand (action, 1 Ki): deals Monk die + Wis Necrotic damage to an enemy within 5 ft, which is Poisoned until the end of its next turn, without a save."
+          },
+          "status": "calisir",
+          "ilkeller": [
+            {
+              "tur": "hasar",
+              "tetik": "eylem",
+              "hedef": "dusman",
+              "menzilFt": 5,
+              "zar": {
+                "3": "1d6+$wis",
+                "5": "1d8+$wis",
+                "11": "1d10+$wis",
+                "17": "1d12+$wis"
+              },
+              "hasarTuru": "necrotic",
+              "kaynak": {
+                "id": "focus",
+                "maliyet": 1
+              },
+              "surumMin": 196
+            },
+            {
+              "tur": "durumUygula",
+              "tetik": "eylem",
+              "hedef": "dusman",
+              "menzilFt": 5,
+              "durum": "Poisoned",
+              "sure": "hedefTurSonu",
+              "surumMin": 196
             }
           ]
         },
@@ -912,8 +1141,8 @@
             "en": "Wyrm’s Breath"
           },
           "description": {
-            "tr": "Vuruşunu elemente çevirir; turda 1 vuruşunu 20/30 ft konik Ejderha Nefesine dönüştürür.",
-            "en": "You turn your strike elemental; once per turn you turn one strike into a 20/30 ft cone of Dragon Breath."
+            "tr": "Vuruşunu elemente çevirir; turda 1 vuruşunu 1 Ki ile 20 ft konik Ejderha Nefesine dönüştürür: 3d6 Fire, DEX kurtarması yarıya indirir.",
+            "en": "You turn your strike elemental; once per turn you spend 1 Ki to turn one strike into a 20 ft cone of Dragon Breath: 3d6 Fire, Dex save for half."
           },
           "status": "calisir",
           "ilkeller": [
@@ -937,11 +1166,37 @@
                 "maliyet": 1
               },
               "s196": {
-                "zar": {
-                  "3": "3d6",
-                  "17": "3d10"
-                }
+                "kapali": true
               }
+            },
+            {
+              "tur": "alanKurtulma",
+              "tetik": "eylem",
+              "sekil": "koni",
+              "boyFt": 20,
+              "saldiriYerine": true,
+              "turdaBir": true,
+              "save": {
+                "yetenek": "dex",
+                "dc": [
+                  "wis"
+                ],
+                "yari": true
+              },
+              "hasarlar": [
+                {
+                  "zar": {
+                    "3": "3d6",
+                    "17": "3d10"
+                  },
+                  "hasarTuru": "fire"
+                }
+              ],
+              "kaynak": {
+                "id": "focus",
+                "maliyet": 1
+              },
+              "surumMin": 196
             }
           ]
         },
@@ -978,8 +1233,8 @@
             "en": "Dragon Aura"
           },
           "description": {
-            "tr": "1 Ki ile 10 ft aura açar, dostlara element direnci verir, düşmanı korkutursun.",
-            "en": "With 1 Ki you open a 10 ft aura that gives allies elemental resistance and frightens enemies."
+            "tr": "Bonus eylem ve 1 Ki ile 1 dk süren 10 ft aura açar: dostlara Acid, Cold, Fire, Lightning ve Poison direnci verir; açıldığında 10 ft içindeki düşmanlar WIS kurtarmasını geçemezse 1 dk korkar (Frightened).",
+            "en": "With a bonus action and 1 Ki you open a 10 ft aura for 1 minute: allies gain resistance to Acid, Cold, Fire, Lightning and Poison; when it opens, enemies within 10 ft that fail a Wis save are Frightened for 1 minute."
           },
           "status": "calisir",
           "ilkeller": [
@@ -1000,6 +1255,22 @@
                 "id": "focus",
                 "maliyet": 1
               }
+            },
+            {
+              "tur": "aura",
+              "tetik": "bonus",
+              "yaricapFt": 10,
+              "suzgec": "dostlar",
+              "etki": "direnc",
+              "turler": [
+                "acid",
+                "cold",
+                "fire",
+                "lightning",
+                "poison"
+              ],
+              "sure": 10,
+              "surumMin": 196
             }
           ]
         },
@@ -1011,8 +1282,8 @@
             "en": "Exalted Dragon"
           },
           "description": {
-            "tr": "Nefes 3d10 olur, aura 30 ft'e çıkar ve içindekiler tur başı element hasarı yer.",
-            "en": "Your breath becomes 3d10, the aura grows to 30 ft, and those inside take elemental damage at the start of each turn."
+            "tr": "Nefes 3d10 olur, Ejderha Aurası (Bonus eylem, 1 Ki, 1 dk) 30 ft'e çıkar; 30 ft içindeki düşmanlar tur başında Wis modu kadar Fire hasarı yer.",
+            "en": "Your breath becomes 3d10, your Dragon Aura (bonus action, 1 Ki, 1 minute) grows to 30 ft, and enemies within 30 ft take Fire damage equal to your Wis modifier at the start of each of their turns."
           },
           "status": "calisir",
           "ilkeller": [
@@ -1024,6 +1295,43 @@
               "etki": "hasar",
               "zar": "$wis",
               "hasarTuru": "fire"
+            },
+            {
+              "tur": "durumUygula",
+              "ad": "Ejderha Aurası (30 ft)",
+              "tetik": "bonus",
+              "hedef": "dusmanlar",
+              "yaricapFt": 30,
+              "durum": "Frightened",
+              "save": {
+                "yetenek": "wis",
+                "dc": [
+                  "wis"
+                ]
+              },
+              "sure": 10,
+              "kaynak": {
+                "id": "focus",
+                "maliyet": 1
+              },
+              "surumMin": 196
+            },
+            {
+              "tur": "aura",
+              "ad": "Ejderha Aurası (30 ft)",
+              "tetik": "bonus",
+              "yaricapFt": 30,
+              "suzgec": "dostlar",
+              "etki": "direnc",
+              "turler": [
+                "acid",
+                "cold",
+                "fire",
+                "lightning",
+                "poison"
+              ],
+              "sure": 10,
+              "surumMin": 196
             }
           ]
         }
@@ -1184,8 +1492,8 @@
             "en": "Searing Flame"
           },
           "description": {
-            "tr": "Vuruş sonrası 2 Ki yakarak 15 ft Ateş Konisi (Burning Hands) patlatır.",
-            "en": "After a strike, spend 2 Ki to unleash a 15 ft Cone of Fire (Burning Hands)."
+            "tr": "Vuruş sonrası Bonus eylem ve 2 Ki ile 15 ft Ateş Konisi (Burning Hands) patlatır: 3d6 Fire, DEX kurtarması yarıya indirir.",
+            "en": "After a strike, spend a bonus action and 2 Ki to unleash a 15 ft Cone of Fire (Burning Hands): 3d6 Fire, Dex save for half."
           },
           "status": "calisir",
           "ilkeller": [
@@ -1279,8 +1587,8 @@
             "en": "Armor of Light"
           },
           "description": {
-            "tr": "30 ft parlak aura açar; sana vuran düşman Tepkisiz (5+Wis) Radiant hasarı yer.",
-            "en": "You open a 30 ft bright aura; an enemy that hits you takes (5+Wis) Radiant damage without using your reaction."
+            "tr": "30 ft parlak aura açar; 5 ft içinden sana vuran düşman Tepkisiz (5+Wis) Radiant hasarı yer.",
+            "en": "You open a 30 ft bright aura; an enemy that hits you from within 5 ft takes (5+Wis) Radiant damage without using your reaction."
           },
           "status": "calisir",
           "ilkeller": [
