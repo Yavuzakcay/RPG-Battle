@@ -2967,7 +2967,8 @@
     "dag-kopru",
     "dag-nobetci",
     "orman-heykel-golu",
-    "orman-aciklik"
+    "orman-aciklik",
+    "dag-arena"
    ]
   },
   "finjaw": {
@@ -3006,7 +3007,8 @@
     "dag-karakol",
     "dag-kayalik",
     "dag-kopru",
-    "dag-nobetci"
+    "dag-nobetci",
+    "dag-arena"
    ]
   },
   "stingbadger": {
@@ -3024,6 +3026,7 @@
     "dag-kayalik",
     "dag-kopru",
     "dag-nobetci",
+    "dag-arena",
     "col",
     "col-gemi-enkazi",
     "col-sutun-harabesi",
@@ -3048,7 +3051,8 @@
     "dag-nobetci",
     "orman-heykel-golu",
     "orman-ork-kampi",
-    "orman-kemik-acikligi"
+    "orman-kemik-acikligi",
+    "dag-arena"
    ]
   },
   "snapjaw": {
@@ -3095,7 +3099,9 @@
     "derinlikler-mezar-labirenti",
     "derinlikler-mantar-magarasi",
     "orman-heykel-magarasi",
-    "yeralti-nehri"
+    "yeralti-nehri",
+    "kale-esas-kare",
+    "kale-esas-altigen"
    ]
   },
   "bogmaw": {
@@ -3135,6 +3141,7 @@
     "dag-kayalik",
     "dag-kopru",
     "dag-nobetci",
+    "dag-arena",
     "orman",
     "orman-yolu",
     "orman-oduncu-kampi",
@@ -3161,7 +3168,8 @@
     "dag-kopru",
     "dag-nobetci",
     "orman-heykel-golu",
-    "orman-aciklik"
+    "orman-aciklik",
+    "dag-arena"
    ]
   },
   "skyelk": {
@@ -3178,7 +3186,8 @@
     "dag-karakol",
     "dag-kayalik",
     "dag-kopru",
-    "dag-nobetci"
+    "dag-nobetci",
+    "dag-arena"
    ]
   },
   "hornfang": {
@@ -3195,6 +3204,7 @@
     "dag-kayalik",
     "dag-kopru",
     "dag-nobetci",
+    "dag-arena",
     "duz-zemin"
    ]
   },
@@ -3262,7 +3272,9 @@
     "hapishane-hucre-platformu",
     "hapishane-mudur-kulesi",
     "hapishane-iskele",
-    "taverna"
+    "taverna",
+    "kale-esas-kare",
+    "kale-esas-altigen"
    ]
   },
   "emberscorp": {
@@ -3289,7 +3301,8 @@
     "yeralti-nehri",
     "malek-kizil",
     "malek-kara",
-    "malek-yesim"
+    "malek-yesim",
+    "volkan-hazine"
    ]
   },
   "silkbat": {
@@ -3361,6 +3374,7 @@
     "dag-kayalik",
     "dag-kopru",
     "dag-nobetci",
+    "dag-arena",
     "sehir-meydani",
     "taverna",
     "duz-zemin",
@@ -3377,7 +3391,9 @@
     "hapishane-dis-halka",
     "hapishane-hucre-platformu",
     "hapishane-mudur-kulesi",
-    "hapishane-iskele"
+    "hapishane-iskele",
+    "kale-esas-kare",
+    "kale-esas-altigen"
    ]
   },
   "trunk-penguin": {
@@ -3446,7 +3462,9 @@
     "hapishane-hucre-platformu",
     "hapishane-mudur-kulesi",
     "hapishane-iskele",
-    "taverna"
+    "taverna",
+    "kale-esas-kare",
+    "kale-esas-altigen"
    ]
   },
   "web-tiger": {
@@ -3475,7 +3493,8 @@
     "col-gemi-enkazi",
     "col-sutun-harabesi",
     "col-vaha",
-    "col-kanyon-nehri"
+    "col-kanyon-nehri",
+    "dag-arena"
    ]
   },
   "platypus-croc": {
@@ -3515,6 +3534,8 @@
     "hapishane-mudur-kulesi",
     "hapishane-iskele",
     "taverna",
+    "kale-esas-kare",
+    "kale-esas-altigen",
     "gemi"
    ]
   },
@@ -3536,6 +3557,8 @@
     "hapishane-hucre-platformu",
     "hapishane-mudur-kulesi",
     "hapishane-iskele",
+    "kale-esas-kare",
+    "kale-esas-altigen",
     "gemi",
     "ada",
     "orman-heykel-golu"
@@ -3555,6 +3578,7 @@
     "dag-kopru",
     "dag-nobetci",
     "orman-heykel-golu",
+    "dag-arena",
     "orman",
     "orman-yolu"
    ]
@@ -3577,6 +3601,8 @@
     "hapishane-hucre-platformu",
     "hapishane-mudur-kulesi",
     "hapishane-iskele",
+    "kale-esas-kare",
+    "kale-esas-altigen",
     "dag",
     "orman",
     "duz-zemin",
@@ -3588,7 +3614,8 @@
     "dag-karakol",
     "dag-kayalik",
     "dag-kopru",
-    "dag-nobetci"
+    "dag-nobetci",
+    "dag-arena"
    ]
   },
   "armor-ostrich": {
@@ -3615,7 +3642,8 @@
     "dag-karakol",
     "dag-kayalik",
     "dag-kopru",
-    "dag-nobetci"
+    "dag-nobetci",
+    "dag-arena"
    ]
   },
   "parrot-moray": {
@@ -3660,7 +3688,10 @@
     "hapishane-hucre-platformu",
     "hapishane-mudur-kulesi",
     "hapishane-iskele",
-    "taverna"
+    "taverna",
+    "dag-arena",
+    "kale-esas-kare",
+    "kale-esas-altigen"
    ]
   },
   "toucan-tapir": {
@@ -3677,7 +3708,8 @@
     "dag-karakol",
     "dag-kayalik",
     "dag-kopru",
-    "dag-nobetci"
+    "dag-nobetci",
+    "dag-arena"
    ]
   },
   "capy-snapper": {
@@ -3723,7 +3755,8 @@
     "dag-karakol",
     "dag-kayalik",
     "dag-kopru",
-    "dag-nobetci"
+    "dag-nobetci",
+    "dag-arena"
    ]
   },
   "mole-cuttle": {
@@ -3759,10 +3792,13 @@
     "dag-kayalik",
     "dag-kopru",
     "dag-nobetci",
+    "dag-arena",
     "duz-zemin",
     "kale-avlu",
     "kale-baskini",
-    "kale-ic-avlu"
+    "kale-ic-avlu",
+    "kale-esas-kare",
+    "kale-esas-altigen"
    ]
   },
   "kanga-chimp": {
@@ -3779,6 +3815,7 @@
     "dag-kayalik",
     "dag-kopru",
     "dag-nobetci",
+    "dag-arena",
     "duz-zemin"
    ]
   },
@@ -3800,7 +3837,8 @@
     "dag-nobetci",
     "orman-heykel-golu",
     "orman-oduncu-kampi",
-    "orman-kemik-acikligi"
+    "orman-kemik-acikligi",
+    "dag-arena"
    ]
   },
   "komodo-salamander": {

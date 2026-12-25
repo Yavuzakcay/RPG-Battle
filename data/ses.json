@@ -65,6 +65,25 @@
     "malek-mor": {
       "gunduz": { "ambient": ["ortam-dungeon-a", "ortam-dungeon-b"], "music": "gece" }
     },
+    "malek-teklif": {
+      "gunduz": { "ambient": ["ortam-orman-gunduz-a", "ortam-orman-gunduz-b"], "music": "gunduz" }
+    },
+    "dag-arena": {
+      "gunduz": { "ambient": ["ortam-sehir-meydani-gunduz-a", "ortam-sehir-meydani-gunduz-b"], "music": "gunduz" }
+    },
+    "volkan-hazine": {
+      "varsayilan": { "ambient": ["ortam-volkan-a", "ortam-volkan-b"], "music": "gece" }
+    },
+    "kale-esas-kare": {
+      "gunduz": { "ambient": ["ortam-kale-gunduz-a", "ortam-kale-gunduz-b"], "music": "gunduz" },
+      "gece": { "ambient": ["ortam-kale-gece-a", "ortam-kale-gece-b"], "music": "gece" },
+      "gece-kapi": { "ambient": ["ortam-kale-gece-a", "ortam-kale-gece-b"], "music": "gece" }
+    },
+    "kale-esas-altigen": {
+      "gunduz": { "ambient": ["ortam-kale-gunduz-a", "ortam-kale-gunduz-b"], "music": "gunduz" },
+      "gece": { "ambient": ["ortam-kale-gece-a", "ortam-kale-gece-b"], "music": "gece" },
+      "gece-kapi": { "ambient": ["ortam-kale-gece-a", "ortam-kale-gece-b"], "music": "gece" }
+    },
     "kale-taht-salonu": {
       "ic-mekan": { "ambient": ["ortam-dungeon-a", "ortam-dungeon-b"], "music": "gece" }
     },
