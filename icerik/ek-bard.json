@@ -893,7 +893,9 @@
               "tur": "ekSaldiri",
               "tetik": "bonus",
               "s156": {
-                "kosul": ["buyuTurunda"]
+                "kosul": [
+                  "buyuTurunda"
+                ]
               }
             }
           ]
@@ -1021,7 +1023,10 @@
                 "dc": "buyu"
               },
               "sure": 3,
-              "menzilFt": 30
+              "menzilFt": 30,
+              "s198": {
+                "buyuleyen": true
+              }
             },
             {
               "tur": "surekliHasar",

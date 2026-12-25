@@ -482,8 +482,8 @@
             "en": "Fairy Allure"
           },
           "description": {
-            "tr": "Eylemle 10 ft etrafındakileri Wis save atamazlarsa 1 tur Korkutur veya Büyüler.",
-            "en": "As an action you Frighten or Charm those within 10 ft of you for 1 round if they fail a Wis save."
+            "tr": "Eylemle 10 ft etrafındaki düşmanları Wis save atamazlarsa 1 tur Korkutur ya da Büyülersin (uzun dinlenmede yeterlilik bonusu kadar); büyülenen sana saldıramaz.",
+            "en": "As an Action you Frighten or Charm enemies within 10 ft of you for 1 round if they fail a Wis save (a number of times equal to your Proficiency Bonus per Long Rest); a Charmed enemy cannot attack you."
           },
           "status": "calisir",
           "ilkeller": [
@@ -509,7 +509,32 @@
               "kaynak": {
                 "id": "peri",
                 "maliyet": 1
+              },
+              "s198": {
+                "ad": "Peri Cazibesi: Korkut"
               }
+            },
+            {
+              "tur": "durumUygula",
+              "ad": "Peri Cazibesi: Büyüle",
+              "dugme": "buyule",
+              "tetik": "eylem",
+              "hedef": "dusmanlar",
+              "yaricapFt": 10,
+              "durum": "Charmed",
+              "save": {
+                "yetenek": "wis",
+                "dc": [
+                  "cha"
+                ]
+              },
+              "sure": 1,
+              "kaynak": {
+                "id": "peri",
+                "maliyet": 1
+              },
+              "buyuleyen": true,
+              "surumMin": 198
             }
           ]
         },
@@ -593,8 +618,8 @@
             "en": "Dark Delirium"
           },
           "description": {
-            "tr": "Eylemle 60 ft içindeki bir düşmanı 1 dakikalığına illüzyon kafesine kilitlersin (uzun dinlenmede bir). WIS kurtarması atamazsa Restrained, Blinded ve Frightened olur; her turunun sonunda her durum için yeniden kurtarma atar, başardığı durum biter.",
-            "en": "As an Action you lock one enemy within 60 ft in a cage of illusion for 1 minute (once per Long Rest). On a failed Wis save it is Restrained, Blinded, and Frightened; at the end of each of its turns it repeats the save for each condition, ending that condition on a success."
+            "tr": "Eylemle 60 ft içindeki bir düşmanı 1 dakikalığına illüzyon kafesine kilitlersin (uzun dinlenmede bir). WIS kurtarması atamazsa Restrained, Blinded ve Frightened olur; her turunun sonunda bir kez yeniden kurtarma atar, başarırsa üçü birden biter.",
+            "en": "As an Action you lock one enemy within 60 ft in a cage of illusion for 1 minute (once per Long Rest). On a failed Wis save it is Restrained, Blinded, and Frightened; at the end of each of its turns it repeats the save once, ending all three conditions on a success."
           },
           "status": "calisir",
           "ilkeller": [
@@ -669,7 +694,10 @@
                 "id": "sayiklama",
                 "maliyet": 1
               },
-              "surumMin": 197
+              "surumMin": 197,
+              "s198": {
+                "tekKurtulma": true
+              }
             }
           ]
         }
@@ -822,7 +850,13 @@
             {
               "tur": "tepki",
               "olay": "banaIsabet",
-              "etki": "iskalat"
+              "etki": "iskalat",
+              "s198": {
+                "olay": "hedefAlindi",
+                "etki": "dezavantaj",
+                "kim": "kendi",
+                "iskalayincaAvantaj": true
+              }
             }
           ]
         },
@@ -959,8 +993,8 @@
             "en": "Born from Its Ashes"
           },
           "description": {
-            "tr": "Can 0 olunca patlamayla yarı canla ayağa kalkarsın (Şifa Pınarı'ndan 1 kullanım harcar). 30 ft içindeki düşmanlar CON kurtarması atar: başaramayan 2d8 + CHA Radiant hasar alır ve sonraki turun sonuna dek kör olur, başaran yarısını alır.",
-            "en": "When you drop to 0 Hit Points you rise in an explosion with half your Hit Points (spends 1 use of Healing Spring). Enemies within 30 ft make a Con save: on a failure they take 2d8 + Cha Radiant damage and are Blinded until the end of the next round; on a success they take half."
+            "tr": "Savaşta bir kez, can 0 olunca patlamayla yarı canla ayağa kalkarsın (Şifa Pınarı'ndan 1 kullanım harcar). 30 ft içindeki düşmanlar CON kurtarması atar: başaramayan 2d8 + CHA Radiant hasar alır ve kendi sonraki turunun sonuna dek kör olur, başaran yarısını alır.",
+            "en": "Once per battle, when you drop to 0 Hit Points you rise in an explosion with half your Hit Points (spends 1 use of Healing Spring). Enemies within 30 ft make a Con save: on a failure they take 2d8 + Cha Radiant damage and are Blinded until the end of their next turn; on a success they take half."
           },
           "status": "calisir",
           "ilkeller": [
@@ -995,6 +1029,32 @@
                     }
                   ]
                 }
+              },
+              "s198": {
+                "savastaBir": true,
+                "patlama": {
+                  "sekil": "yayilim",
+                  "boyFt": 30,
+                  "save": {
+                    "yetenek": "con",
+                    "dc": [
+                      "cha"
+                    ],
+                    "yari": true
+                  },
+                  "hasarlar": [
+                    {
+                      "zar": "2d8+$cha",
+                      "hasarTuru": "radiant"
+                    }
+                  ],
+                  "durumlar": [
+                    {
+                      "durum": "Blinded",
+                      "sure": "hedefSonrakiTurSonu"
+                    }
+                  ]
+                }
               }
             },
             {
@@ -1026,8 +1086,8 @@
             "en": "Guise of Fear"
           },
           "description": {
-            "tr": "Bonus eylemle 1 dakikalığına form değiştirirsin (uzun dinlenmede yeterlilik bonusu kadar): Seviye + CHA Geçici Can kazanır, Korku'ya bağışıklık alırsın. Turda bir kez vurduğun hedef WIS kurtarması atamazsa kendi sonraki turunun sonuna dek Frightened olur. Bu kılıkta boyun üç katından fazla uzar.",
-            "en": "As a Bonus Action you change form for 1 minute (a number of times equal to your Proficiency Bonus per Long Rest): you gain Temporary Hit Points equal to your level + Cha and become immune to Frightened. Once per turn, a target you hit must succeed on a Wis save or be Frightened until the end of its next turn. In this guise you stand more than three times as tall."
+            "tr": "Bonus eylemle 1 dakikalığına form değiştirirsin (uzun dinlenmede yeterlilik bonusu kadar): Seviye + CHA Geçici Can kazanır, Korku'ya bağışıklık alırsın. Turda bir kez silah ya da büyü saldırısıyla vurduğun hedef WIS kurtarması atamazsa kendi sonraki turunun sonuna dek Frightened olur. Bu kılıkta boyun üç katından fazla uzar.",
+            "en": "As a Bonus Action you change form for 1 minute (a number of times equal to your Proficiency Bonus per Long Rest): you gain Temporary Hit Points equal to your level + Cha and become immune to Frightened. Once per turn, a target you hit with a weapon or spell attack must succeed on a Wis save or be Frightened until the end of its next turn. In this guise you stand more than three times as tall."
           },
           "status": "calisir",
           "ilkeller": [
@@ -1076,7 +1136,11 @@
               "kosul": [
                 "bicim:dehset"
               ],
-              "surumMin": 197
+              "surumMin": 197,
+              "s198": {
+                "buyuSaldirisi": true,
+                "sure": "hedefSonrakiTurSonu"
+              }
             },
             {
               "tur": "durumUygula",
@@ -1095,7 +1159,10 @@
               "kosul": [
                 "bicim:dehset"
               ],
-              "surumMin": 197
+              "surumMin": 197,
+              "s198": {
+                "kapali": true
+              }
             },
             {
               "tur": "durumUygula",
@@ -1114,7 +1181,10 @@
               "kosul": [
                 "bicim:dehset"
               ],
-              "surumMin": 197
+              "surumMin": 197,
+              "s198": {
+                "kapali": true
+              }
             },
             {
               "tur": "durumUygula",
@@ -1133,7 +1203,10 @@
               "kosul": [
                 "bicim:dehset"
               ],
-              "surumMin": 197
+              "surumMin": 197,
+              "s198": {
+                "kapali": true
+              }
             },
             {
               "tur": "durumUygula",
@@ -1152,7 +1225,10 @@
               "kosul": [
                 "bicim:dehset"
               ],
-              "surumMin": 197
+              "surumMin": 197,
+              "s198": {
+                "kapali": true
+              }
             }
           ]
         },
@@ -1327,7 +1403,14 @@
               "zar": "1d10",
               "hasarTuru": "force",
               "sure": "hedefTurSonu",
-              "surumMin": 197
+              "surumMin": 197,
+              "s198": {
+                "saldiriTuru": "hepsi",
+                "buyuSaldirisi": true,
+                "sure": "hedefSonrakiTurSonu",
+                "hizCarpan": 0.5,
+                "tek": true
+              }
             },
             {
               "tur": "hasar",
@@ -1338,7 +1421,10 @@
               "hasarTuru": "force",
               "basarisizHizCarpan": 0.5,
               "basarisizSure": "hedefTurSonu",
-              "surumMin": 197
+              "surumMin": 197,
+              "s198": {
+                "kapali": true
+              }
             },
             {
               "tur": "surekliHasar",
@@ -1348,7 +1434,10 @@
               "zar": "1d10",
               "hasarTuru": "force",
               "sure": "hedefTurSonu",
-              "surumMin": 197
+              "surumMin": 197,
+              "s198": {
+                "kapali": true
+              }
             },
             {
               "tur": "hasar",
@@ -1359,7 +1448,10 @@
               "hasarTuru": "force",
               "basarisizHizCarpan": 0.5,
               "basarisizSure": "hedefTurSonu",
-              "surumMin": 197
+              "surumMin": 197,
+              "s198": {
+                "kapali": true
+              }
             },
             {
               "tur": "surekliHasar",
@@ -1369,7 +1461,10 @@
               "zar": "1d10",
               "hasarTuru": "force",
               "sure": "hedefTurSonu",
-              "surumMin": 197
+              "surumMin": 197,
+              "s198": {
+                "kapali": true
+              }
             },
             {
               "tur": "hasar",
@@ -1380,7 +1475,10 @@
               "hasarTuru": "force",
               "basarisizHizCarpan": 0.5,
               "basarisizSure": "hedefTurSonu",
-              "surumMin": 197
+              "surumMin": 197,
+              "s198": {
+                "kapali": true
+              }
             },
             {
               "tur": "surekliHasar",
@@ -1390,7 +1488,10 @@
               "zar": "1d10",
               "hasarTuru": "force",
               "sure": "hedefTurSonu",
-              "surumMin": 197
+              "surumMin": 197,
+              "s198": {
+                "kapali": true
+              }
             },
             {
               "tur": "hasar",
@@ -1401,7 +1502,10 @@
               "hasarTuru": "force",
               "basarisizHizCarpan": 0.5,
               "basarisizSure": "hedefTurSonu",
-              "surumMin": 197
+              "surumMin": 197,
+              "s198": {
+                "kapali": true
+              }
             },
             {
               "tur": "surekliHasar",
@@ -1411,7 +1515,10 @@
               "zar": "1d10",
               "hasarTuru": "force",
               "sure": "hedefTurSonu",
-              "surumMin": 197
+              "surumMin": 197,
+              "s198": {
+                "kapali": true
+              }
             },
             {
               "tur": "hasar",
@@ -1422,7 +1529,10 @@
               "hasarTuru": "force",
               "basarisizHizCarpan": 0.5,
               "basarisizSure": "hedefTurSonu",
-              "surumMin": 197
+              "surumMin": 197,
+              "s198": {
+                "kapali": true
+              }
             }
           ]
         },

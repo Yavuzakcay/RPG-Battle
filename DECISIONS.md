@@ -13,6 +13,23 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Tek zaman:** can, sayı, işaret, efekt, dönüşüm, titreşim ve zar tepsisi aynı saatten okur; saat, çizim ekrana çıkınca başlar.
 - **Doğrulama:** `src/ui/gorunumSirasi.test.ts` (gerçek motor), `node scripts/gorunum-sirasi-e2e.mjs` (zincir, izleyici, dokunuş sahneleri).
 
+## KUCUK-MOTOR 1: dokuz alt sınıf işi (2026-12-25; kural sürümü 198, kayıt ve oda protokolü sürümü aynı)
+
+- **Kapsam (kullanıcı kararı):** denetimde "Küçük motor işi" diye ayrılan 23 madde üç PR'da; bu ilki, 1–9. maddeler. Ölçü Türkçe kart.
+- **Gerçek dezavantaj:** Kör Eden Parıltı, Koruyucu Hale, Karanlık Geçiş ve Psişik Kalkan isabet eden saldırıyı kesin ıskaya çeviriyordu. Artık zar atılmadan önce sorulur, saldırı dezavantajlı atılır; tepki sonuç ne olursa olsun harcanır (SRD tepki kalıbı). Saldırı zaten dezavantajlıysa sorulmaz; avantajı götürür. Çok ışınlı büyüde her ışın ayrı saldırıdır, tepki bir ışına yeter. Silah, canavar, fırsat, hazırlanan ve büyü saldırısı aynı yoldan.
+- **Psişik Kalkan:** bu tepkiyle ıskalatınca sahibinin sonraki saldırısı (silah ya da büyü) avantajlı, bir kez.
+- **Büyü saldırısı isabeti:** Gecikmeli Darbe ve Korku Kılığı bütün büyü saldırılarında (başka sınıfın büyüsü, Hazırla ile salınan, Vampiric Touch'ın yinelenen vuruşu).
+- **Tek mühür:** Gecikmeli Darbe'de hedefte tek mühür; hangi yolla ve hangi Paradoks vurursa vursun yenisi eskisinin yerine geçer.
+- **"Sonraki turunun sonu":** Küllerinden Doğuş körlüğü, Korku Kılığı ve Gecikmeli Darbe taşıyanın kendi SONRAKİ turunun sonunda biter; kendi turunda konduysa o tur sayılmaz.
+- **Gerçek Charmed:** Gölge İrfanı ve Peri Cazibesi'nde büyülenen sahibine saldıramaz. Peri Cazibesi iki düğme (Korkut, Büyüle), hak ortak.
+- **Küllerinden Doğuş savaşta bir kez** (kullanıcı kararı); Şifa Pınarı bedeli aynı.
+- **Kara Sayıklama:** tur sonunda tek WIS zarı üç durumu birden bitirir.
+- **Vakit Kaydırma:** düşmanın tutan saldırı ya da kurtarma zarı kesin başarısız sayılmaz, yeniden atılır; yeni zar geçerlidir (kritik de gidebilir, gelebilir). Sahibine sorulur.
+- **Anka Kıyameti (madde 10) yapılmadı** (kullanıcı kararı): 0 HP'de infilak ve hemen %50 canla kalkma kalır; kart "sonraki tur" diyordu, metin düzeldi.
+- **Dokunulmayan:** kesin ıskayı kullanan öbür beş özellik (Taş Perde, Zırh Kıran Lanet, Kader Saptırma, Sahte Ben, Siper Ezgisi) onaylı listede yoktu, aynı.
+- **Eski kayıtlar:** yeni davranış yalnız paketin `s198` katmanında; 197 ve altında başlamış savaş aynen sürer.
+- **Denge:** ölçülmedi; güçlenen ve zayıflayan alt sınıflar `DENGE.md`'de tek liste.
+- **Doğrulama:** `src/battle/kucukMotor198.test.ts` (her madde gerçek motorla, 197 karşılaştırması, replay), regresyon `src/sim/kucukMotor198Regresyon.test.ts` (dokunulan alt sınıf yokken 198 = 197), typecheck, aktarıcı denetimi, build. check:harita ve check:ses atlandı (ilgisiz).
 ## ALT-SINIF-VERI-1 PR 4: paket açıklamalarının İngilizcesi (2026-12-25; yalnız metin, kural, kayıt ve oda protokolü sürümü aynı)
 
 - **Kapsam:** `icerik/ek-*.json`'da İngilizcesi Türkçe kalan 286 açıklama ve 95 alt sınıf rolü çevrildi (görev yazılırken 350 açıklamaydı; aradaki 64'ü önceki PR'larda kartlarıyla çevrildi). Türkçe metin, ad, ilkel ve etiket değişmedi.
