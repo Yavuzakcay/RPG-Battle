@@ -2,9 +2,10 @@
  * Görev GORUNUM-SIRASI uçtan uca (npm test dışında; gerçek tarayıcı): savaş ekranı sonucu zar durmadan göstermez. Gerçek savaş (orman,
  * büyücü ve dört ogre), gerçek komutlar: can çubuğu, düşen jeton, durum rozeti ve yaratılan zemin ✔/✖ işaretinin belirdiği ana dek eski
  * hâlinde; tıklama alanı hemen güncel. Yeni komutta, sekme gizlenince, zar animasyonu kapalıyken ve başka kayıt açılınca hemen son hâl;
- * odanın gizli can ayarında hiçbir anda can görünmez.
+ * odanın gizli can ayarında hiçbir anda can görünmez. GORUNUM-SIRASI-2: dört ogrelik "Düşmanlar oynasın" zinciri (kendi cihazında ve
+ * izleyicide): canlar sırayla ve işaretiyle, oyundan en çok 1,5 sn geride; dokununca hemen son hâl.
  *
- * Çalıştırma: `node scripts/gorunum-sirasi-e2e.mjs [--ekran <klasör>]` (Vite sunucusu kendiliğinden açılır; tarayıcı `PW_CHROMIUM` ile).
+ * Çalıştırma: `node scripts/gorunum-sirasi-e2e.mjs [--ekran <klasör>] [--yalniz normal,kapali,gizli,zincir,izleyici,dokunus]` (Vite sunucusu kendiliğinden açılır; tarayıcı `PW_CHROMIUM` ile).
  */
 import { chromium } from 'playwright';
 import { createServer } from 'vite';
@@ -77,15 +78,15 @@ const izle = async ({ cmd, ms, ids }) => {
   }
   return { an, isaret, zemin: zemin[0] ?? null, tiklanmayan: vurus, kalan: S.isaretler().length };
 };
-const sayfa = async (ayar = {}, gizliCan = false) => {
+const sayfaAc = async (ayar = {}) => {
   const ctx = await browser.newContext({ viewport: { width: 1200, height: 760 } });
   await ctx.addInitScript((a) => { for (const [k, d] of Object.entries({ effects: 'on', 'dice-anim': 'normal', acilis: 'off', 'oda-sunucu': 'kapali', kesif: '{}', ...a })) localStorage.setItem(`rpg-battle-${k}`, d); }, ayar);
   const p = await ctx.newPage(); p.setDefaultTimeout(60_000);
   p.on('pageerror', (e) => hatalar.push(String(e)));
   await p.goto(server.resolvedUrls.local[0]);
-  await p.evaluate(kur, gizliCan);
   return p;
 };
+const sayfa = async (ayar = {}, gizliCan = false) => { const p = await sayfaAc(ayar); await p.evaluate(kur, gizliCan); return p; };
 const say = (ad, kosul, ayrinti) => { console.log(`${kosul ? '·' : '✗'} ${ad}: ${ayrinti}`); if (!kosul) hatalar.push(ad); };
 /** Görünümün değiştiği an, işaretin anı (yavaş makinede birkaç kare geç olabilir, erken olamaz). */
 const aninda = (an, isaret) => an !== undefined && an !== null && isaret !== undefined && an >= isaret - 20 && an <= isaret + 350;
@@ -156,7 +157,71 @@ const gizli = async () => {
   }, buyu(S, 'Fireball', 3, { targetHex: S.sec[0] }));
   say('odada gizli can', r.length === 0, r.length ? `görünen: ${r.join(', ')}` : 'zar dönerken de sonra da düşman canı yok');
 };
-await normal().then(kapali).then(gizli).catch((e) => hatalar.push(String(e)));
+/** Sayfada: ogreler Ayla'nın çevresinde, sıra ilk ogrede; `izleyici` ise turlar 260 ms arayla dışarıdan gelir, değilse "Düşmanlar oynasın". */
+const zincirKur = async (izleyici) => {
+  const [React, dom, veri, i18n, battle, { seededRng }, { recordingRng, newBook }, { Battle }, { createSession, dispatch }, setup, haritalar, uretim, hex, { autoplayEnemyTurns }] = await Promise.all(['/node_modules/.vite/deps/react.js',
+    '/node_modules/.vite/deps/react-dom_client.js', '/src/data/index.ts', '/src/i18n/index.ts', '/src/battle/index.ts', '/src/rules/dice.ts', '/src/rules/manualDice.ts', '/src/MapBattle.tsx', '/src/ui/session.ts',
+    '/src/app/setup.ts', '/src/map/maps.ts', '/src/rules/builder.ts', '/src/rules/hex.ts', '/src/ui/autoplay.ts'].map((m) => import(m)));
+  await Promise.all([veri.loadMonsters(), veri.loadClassData(), i18n.ensureLang?.()]);
+  const R = React.default ?? React, D = dom.default ?? dom;
+  const c = uretim.blankCharacter('ayla');
+  const plan = { party: [{ id: 'ayla', sheet: { ...c.sheet, name: 'Ayla', raceId: 'human', classId: 'sorcerer', subclassId: 'draconic-sorcery', gender: 'kadin', level: 9, baseScores: uretim.suggestedScores('sorcerer'), spellNames: ['Fireball'] } }],
+    enemies: [{ monster: veri.getMonster('ogre'), count: 4 }], mapId: 'orman', variantId: haritalar.getMap('orman').variants[0].id };
+  let st = dispatch(setup.createMapBattle(setup.planParticipants(plan), plan, seededRng(5)), { type: 'start_battle' }, seededRng(5)).state;
+  const hep = Object.values(st.combatants), A = hep.find((x) => x.name === 'Ayla').id, O = hep.filter((x) => x.monsterId === 'ogre').map((x) => x.id);
+  const T = st.map.tiles, yerler = T.flatMap((r, y) => [...r].flatMap((t, x) => (t === '.' ? [{ col: x, row: y }] : []))), komsu = (p) => yerler.filter((x) => hex.distance(x, p) === 1);
+  const orta = { col: Math.floor(T[0].length / 2), row: Math.floor(T.length / 2) }, m = yerler.filter((p) => komsu(p).length >= 4).sort((a, b) => hex.distance(a, orta) - hex.distance(b, orta))[0], cev = komsu(m);
+  st = battle.applyEvents(st, [...O.map((id, i) => ({ type: 'teleported', actorId: id, to: cev[i] })), { type: 'teleported', actorId: A, to: m }]);
+  st = { ...st, order: [...O, A], turnIndex: 0, combatants: { ...st.combatants, [A]: { ...st.combatants[A], hp: 200, maxHp: 200 } } };
+  document.querySelector('#root')?.remove();
+  const kap = document.body.appendChild(Object.assign(document.createElement('div'), { id: 'root' }));
+  const paketler = [], canlar = new Map();
+  let ot = createSession(st, [{ type: 'map_note', text: 'başladı' }]), son = ot.events.length; const ab = new Set();
+  const gelen = (events, state) => { if (events.length > son) { paketler.push({ t: performance.now(), n: events.length - son, can: state?.combatants[A].hp ?? battle.applyEvents(st, events.slice(1)).combatants[A].hp }); son = events.length; } };
+  const ortak = { initial: ot, restored: true, onExit: () => {} };
+  D.createRoot(kap).render(R.createElement(R.Suspense, { fallback: null }, R.createElement(Battle, izleyici ? { ...ortak, watch: { current: () => ot, subscribe: (f) => { ab.add(f); return () => ab.delete(f); } } } : { ...ortak, onEvents: (e) => gelen(e) })));
+  while (!kap.querySelector('.fx-shots')) await new Promise(requestAnimationFrame);
+  await new Promise((f) => setTimeout(f, 800));
+  const cubuk = () => Number(kap.querySelector('.token.party rect.hp')?.getAttribute('width') ?? -1);
+  const tam = cubuk(), can = () => Math.round((cubuk() / tam) * 200);
+  let tohum = 5;
+  const baslat = async () => {
+    if (!izleyici) { kap.querySelector('.enemy-play').click(); return; }
+    // Turlar önceden hesaplanır (motorun süresi arayı bozmasın), sonra odadaki gibi 260 ms arayla gelir.
+    const l = []; let y = ot;
+    for (let i = 0; i < 4; i++) { const r = seededRng(tohum++); y = autoplayEnemyTurns(y, recordingRng(newBook(), { ask: () => false, auto: r, rng: r }), 1); l.push(y); }
+    for (const x of l) { ot = x; gelen(ot.events, ot.state); for (const f of ab) f(ot); await new Promise((f) => setTimeout(f, 260)); }
+  };
+  window.zincir = { kap, can, baslat, paketler, bekleyenIsaret: () => kap.querySelectorAll('.outcome-anim').length };
+};
+/** Zinciri oynatır ve can çubuğunun her değişimini yazar; `dokun`: dördüncü paketten bu kadar ms sonra haritaya dokunur. */
+const zincirIzle = async (dokun) => {
+  const Z = window.zincir, kare = () => new Promise(requestAnimationFrame), degisim = [], zarlar = []; let once = Z.can(), dokunuldu = null, zar = null;
+  void Z.baslat();
+  for (let t0 = performance.now(), t = t0; t - t0 < 12_000; await kare(), t = performance.now()) {
+    const c = Z.can(); if (c !== once) { degisim.push([t, c]); once = c; }
+    const z = Z.kap.querySelector('.dice-tray')?.textContent ?? null; if (!!z !== !!zar) zarlar.push([t, !!z]); zar = z;
+    const p = Z.paketler[3]; if (!p) continue;
+    if (dokun !== null && dokunuldu === null && t >= p.t + dokun) { dokunuldu = t; Z.kap.querySelector('svg').dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })); Z.kap.querySelector('svg').dispatchEvent(new PointerEvent('pointerup', { bubbles: true })); }
+    if (t > p.t + 3000) break;
+  }
+  return { paketler: Z.paketler, degisim, dokunuldu, zarlar, kalan: Z.bekleyenIsaret() };
+};
+const zincir = async (izleyici, dokun = null) => {
+  const p = await sayfaAc(); await p.evaluate(zincirKur, izleyici);
+  const r = await p.evaluate(zincirIzle, dokun), P = r.paketler, t0 = P[0]?.t ?? 0, ms = (t) => Math.round(t - t0), ad = `zincir${izleyici ? ' (izleyici)' : ''}`;
+  const beklenen = P.map((x) => x.can).filter((x, i, l) => x !== (l[i - 1] ?? 200)), dokum = `paketler ${P.map((x) => `${ms(x.t)} ms → ${x.can}`).join(', ')}; can ${r.degisim.map(([t, c]) => `${ms(t)} ms → ${c}`).join(', ')}`;
+  if (P.length !== 4 || beklenen.length < 2) return say(ad, false, `beklenmeyen zincir: ${dokum}`);
+  const son = P[3];
+  if (dokun !== null) return say(`${ad}, dokununca`, r.degisim.at(-1)[1] === son.can && r.degisim.at(-1)[0] - r.dokunuldu < 200 && r.degisim.at(-1)[0] >= r.dokunuldu - 20 && r.kalan === 0, `${ms(r.dokunuldu)} ms'de dokunuş; ${dokum}`);
+  // Canlar motordaki sırayla, her biri kendi paketinden en az bir zar anı sonra ve en çok 1,5 sn (+ çizim payı) içinde.
+  say(ad, r.degisim.length === beklenen.length && r.degisim.every(([t, c], i) => { const g = P.find((x) => x.can === beklenen[i]); return Math.abs(c - beklenen[i]) <= 1 && t - g.t > 120 && t - g.t < 1500 + 200; }), dokum);
+  say(`${ad}: zar tepsisi`, r.zarlar.length > 0 && r.zarlar[0][1] && !r.zarlar.at(-1)[1] && r.zarlar.at(-1)[0] - son.t < 1500 + 250, r.zarlar.map(([t, a]) => `${ms(t)} ms ${a ? 'açıldı' : 'kapandı'}`).join(', '));
+  say(`${ad}: işaret kalıntısı`, r.kalan === 0, `${r.kalan} öğe`);
+};
+const yalniz = process.argv.includes('--yalniz') ? process.argv[process.argv.indexOf('--yalniz') + 1] : null;
+const sahneler = { normal, kapali, gizli, zincir: () => zincir(false), izleyici: () => zincir(true), dokunus: () => zincir(false, 60) };
+await (async () => { for (const [ad, f] of Object.entries(sahneler)) if (!yalniz || yalniz.split(',').includes(ad)) await f(); })().catch((e) => hatalar.push(String(e)));
 await browser.close();
 await server.close();
 if (hatalar.length) { console.error(`HATA:\n${hatalar.join('\n')}`); process.exit(1); }
