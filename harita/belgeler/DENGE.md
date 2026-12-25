@@ -2,6 +2,53 @@
 
 5. seviye 5 kişilik parti (Bor, Mira, Tavi, Sela, Kael), her senaryo 200 savaş, tohum 1–200, iki taraf da yapay zekâ ile. Komut: `npm run sim -- 200`. Hedef: parti galibiyeti %60–80. Canavar sayıları ve değerleri değiştirilmedi.
 
+## Not: KUCUK-MOTOR — güçlenen ve zayıflayan alt sınıflar (ölçülmedi; toplu ölçüm sonra)
+
+Kart metnine uydurma işinin beklenen etkisi; ölçüm ve sayı ayarı yapılmadı (kullanıcı kararı). Liste PR'larla büyür.
+
+| Alt sınıf | Özellik | Yön | Neden | Kural sürümü |
+|---|---|---|---|---:|
+| Aydınlık Alanı (Cleric) | Kör Eden Parıltı, Koruyucu Hale | zayıfladı | kesin ıska → dezavantaj; tepki zardan önce harcanır | 198 |
+| İzci (Ranger) | Karanlık Geçiş | zayıfladı | kesin ıska → dezavantaj | 198 |
+| Muhterem (Warlock) | Psişik Kalkan | zayıfladı | kesin ıska → dezavantaj; ıskalatırsa sonraki saldırı avantajlı (biraz geri alır) | 198 |
+| Melek (Warlock) | Küllerinden Doğuş | zayıfladı | savaşta bir kez; körlük biraz daha erken bitebilir | 198 |
+| Zamanaltı Öğretisi (Wizard) | Vakit Kaydırma | zayıfladı | düşmanın tutan zarı kesin başarısız değil, yeniden atılır | 198 |
+| Ruhsar (Warlock) | Kara Sayıklama | biraz zayıfladı | tek zar üç durumu birden bitirir | 198 |
+| Ruhsar (Warlock) | Peri Cazibesi | biraz güçlendi | ikinci seçenek: Charmed, sahibine saldıramaz | 198 |
+| Islık Koleji (Bard) | Gölge İrfanı | biraz güçlendi | büyülenen sahibine saldıramaz | 198 |
+| Paradoks (Warlock) | Gecikmeli Darbe | yaklaşık aynı | bütün büyü saldırılarında (artı), hedefte tek mühür (eksi) | 198 |
+| Gulyabani (Warlock) | Korku Kılığı | biraz güçlendi | bütün büyü saldırılarında | 198 |
+| Diyojen Disiplini (Monk) | Fıçı Dansı | biraz güçlendi | Flurry of Blows ile bedava Disengage; +10 ft artık yalnız o tur | 199 |
+| Ejderha Disiplini (Monk) | Ejder Soluğu | güçlendi | element seçimi (dirence göre), koni 11. seviyede 30 ft | 199 |
+| Fetih Töresi (Paladin) | Korku Aurası | biraz güçlendi | senden korkanın hızı 0 (artı); hasar yalnız senden korkana (eksi) | 199 |
+| Kefaret Töresi (Paladin) | Merhamet Elçisi | güçlendi | vuran düşman hasarın yarısını tepkisiz geri alır; Psychic direnci de var | 199 |
+| Antik Töresi (Paladin) | Kök Hışmı | biraz güçlendi | Fey ve Fiend'e 30 ft korku; ötekilere aynı | 199 |
+| Asi (Paladin) | Ölülere Hükmet | Undead'e karşı güçlendi | bir Undead 1 dk senin tarafında; Undead yoksa aynı | 199 |
+| İllüzyonist (Rogue) | Efsunlu Baskın | büyüde güçlendi, silahta zayıfladı | turun ilk büyüsünde dezavantaj; silah isabetinin etkisi kalktı | 199 |
+| Avare (Ranger) | Peri Cazibesi | aynı | CHA kontrolleri savaşta pek atılmaz | sürümsüz |
+| Pehlivan (Fighter) | Taş Perde | zayıfladı | kesin ıska → isabet zarı yeniden atılır | 199 |
+| Kargışçı (Warlock) | Zırh Kıran Lanet | çok zayıfladı | kesin ıska → yalnız lanetlediğin saldırganda, d6'da 4+ (%50) | 199 |
+| Keskin Ezgi Öğretisi (Wizard) | Siper Ezgisi | zayıfladı | bedelsiz kesin ıska → büyü yuvası harcar, seviye × 5 hasar siler; saldırı dışı hasarda da çalışır (artı) | 199 |
+| Paradoks (Warlock) | Kader Saptırma | biraz zayıfladı | hasar silinmez, sonraki turunun sonunda aynı karede durana gelir; kendi turunda o kareden çıkan kurtulur, hareketi yoksa ya da kuşatılmışsa yer | 202 |
+| Kargışçı (Warlock) | Kargış Bağı | yakın dövüşte güçlendi | yakın dövüş silahıyla CHA, Medium Armor ve Shield yetkinliği; 19–20 kritik her hedefte değil, yalnız lanetlediğinde ve Lanetle bonus eylem ister | 202 |
+| Kargışçı (Warlock) | Sonsuz Lanet | biraz zayıfladı | hakkı ve sınırı olmayan lanet düğmesi kalktı; lanet ölümde tepkiyle, kalan süresiyle geçer | 202 |
+| Kargışçı (Warlock) | Kargış Gölgesi | zayıfladı | her cesetten değil, yalnız lanetliyken ölenden, ceset başına bir kez | 202 |
+| Element Yolu (Barbarian) | Element Alanı, Deniz | güçlendi | auranın Şimşeği CON kurtarmasıyla Paralyzed yapabilir (Legendary Resistance ve bağışıklık çalışır) | 202 |
+| Element Çemberi (Druid) | Kılıktan Kılığa | biraz güçlendi | hak harcamadan biçim değiştirme, su altı nefesi | 202 |
+| Psişik Kirpi (Rogue) | yapay zekâ | yaklaşık aynı | bıçağı yalnız gerektiğinde atar, Düşün Sisi'ni kullanır | 202 |
+| Kılıçlı keşişler (Monk) | yapay zekâ | 11+ seviyede biraz güçlendi | bonus eylem ok bonusuna değil vuruşa ya da Bilenmiş Ağız'a gider | 202 |
+
+**Yapay zekâ, önce (201) / sonra (202):** küçük örnek, ayar değil; standart parti, hasar tur başına.
+
+| | Koşu | Çöl | Kale | Mağara | Orman |
+|---|---:|---:|---:|---:|---:|
+| Psişik Kirpi 17: hasar | 12 | 33,2 → 34,2 | 30,0 → 34,0 | 38,7 → 36,9 | 39,0 → 37,3 |
+| Zihin Bıçağı isabeti | | 19 → 5 | 12 → 0 | 48 → 0 | 6 → 0 |
+| Düşün Sisi kullanımı | | 0 → 5 | 8 → 8 | 2 → 3 | 0 → 1 |
+| Keskinlik Disiplini 5: hasar | 8 | 13,1 → 13,0 | 21,5 → 21,5 | 21,4 → 21,1 | 21,5 → 21,5 |
+| Keskinlik Disiplini 11: hasar | 5 | 11,4 → 15,7 | 26,2 → 21,8 | 11,4 → 16,5 | 14,8 → 20,6 |
+| "Oka +1d4" kullanımı (5 / 11) | | 34 → 0 / 27 → 0 | 6 → 4 / 6 → 6 | 12 → 0 / 29 → 19 | 5 → 0 / 28 → 0 |
+
 ## Not: YZ-KARANLIK (2026-12-25, kural sürümü 194) — gece ve karanlık haritalarda donan savaşlar çözüldü; standart senaryoların dengesi değişmedi
 
 Karanlıkta hiç düşman görmeyen yapay zekâ turunu bitirmek yerine arayarak yürüyor. Yalnız ölçüm; ayar yapılmadı, düşman listesine dokunulmadı. "Önce" 192'dir: aradaki 193 (BOYUT-ALT-SINIF) yalnız 7+ seviye Paladin ve Element Çemberi'ni değiştirir, bu partilerde yok.

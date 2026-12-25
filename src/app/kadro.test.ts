@@ -12,7 +12,7 @@ import { gorunenAd } from '../ui/reasons';
 import '../ui/veriAdlari';
 import { moteKindOf, swarmKind } from '../ui/swarmView';
 import { KAGIT_GRUPLARI, kagitBosslar, kagitSheet } from './sheetFoe';
-import { HAYVAN_PREFIX, kadroHayvanlari, kadroSayaclari, mahserKadrosu, tekBasina } from './kadro';
+import { HAYVAN_PREFIX, kadroHayvanlari, kadroSayaclari, kadroSecimi, mahserKadrosu, tekBasina, VARSAYILAN_KAGIT, VARSAYILAN_SECIM } from './kadro';
 
 const IBLIS = ['hodbin', 'haris', 'hasid', 'gazab', 'atalet', 'semiz', 'fettan', 'cebin'];
 const MELEK = ['yavuz', 'yalin', 'armagan', 'candan', 'rafet', 'mahir', 'mutedil', 'duru'];
@@ -85,6 +85,19 @@ describe('Mahşer kadroları', () => {
       for (const x of h) expect([gorunenAd({ name: x.ad.tr, monsterId: x.monster.id }), gorunenAd({ name: `${x.ad.tr} 2`, monsterId: x.monster.id })]).toEqual([x.ad.en, `${x.ad.en} 2`]);
       expect(gorunenAd({ name: 'Griffon 2', monsterId: 'griffon' })).toBe('Griffon 2');
     } finally { setLang(once); }
+  });
+  it('"Kadrosuyla ekle": dokunulmamış açılış seçiminin yerine gelir, kullanıcının seçimine eklenir', () => {
+    const k = mahserKadrosu('kagit:haris')!, id = 'kagit:haris', kadro = kadroSayaclari(k, id);
+    const ilk = kadroSecimi({ canavar: VARSAYILAN_SECIM, kagit: VARSAYILAN_KAGIT }, k, id);
+    expect(ilk).toEqual(kadro);
+    expect([VARSAYILAN_SECIM, VARSAYILAN_KAGIT]).toEqual([{ wolf: 2 }, {}]);
+    // Elle değiştirilip aynı sayıya dönmüş seçim ve elle eklenmiş boss da kullanıcının seçimidir.
+    expect(kadroSecimi({ canavar: { wolf: 2 }, kagit: VARSAYILAN_KAGIT }, k, id).canavar).toEqual({ wolf: 2, ...kadro.canavar });
+    expect(kadroSecimi({ canavar: VARSAYILAN_SECIM, kagit: { [id]: 1 } }, k, id)).toEqual({ canavar: { wolf: 2, ...kadro.canavar }, kagit: { [id]: 1 } });
+    // İkinci kadro ilkinin üstüne eklenir (ortak Balor 2 olur).
+    const iki = kadroSecimi(ilk, mahserKadrosu('kagit:hasid')!, 'kagit:hasid');
+    expect(iki.kagit).toEqual({ 'kagit:haris': 1, 'kagit:hasid': 1 });
+    expect([iki.canavar.balor, iki.canavar.wolf]).toEqual([2, undefined]);
   });
   it('"Kadrosuyla ekle" sayaçları: boss kâğıtta, hayvan kendi anahtarında, öbürleri canavar sayacında', () => {
     expect(kadroSayaclari(mahserKadrosu('kagit:haris')!, 'kagit:haris')).toEqual({ kagit: { 'kagit:haris': 1 }, canavar: { glabrezu: 1, 'horned-devil': 1, balor: 1, 'hayvan:kagit:haris': 1 } });

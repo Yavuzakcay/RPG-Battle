@@ -572,7 +572,7 @@
   "barbarian:improved-brutal-strike": "13. seviyede Brutal Strike'a Staggering Blow ve Sundering Blow seçenekleri gelir. 17. seviyede ekstra hasarı 2d10 olur ve iki etkiyi birden seçebilirsin."
  },
  "altsinif": {
-  "bard/imza_sair:pens-power": "3. seviyede iki beceride daha yetkin olursun.",
+  "bard/imza_sair:pens-power": "3. seviyede iki beceri seçersin: onlarda ustalaşırsın; zaten usta olduğunda uzmanlık (Expertise) kazanırsın.",
   "ranger/imza_ciftci:spore-hardened": "7. seviyeden sonra zehir hasarına ve Poisoned durumuna bağışıksın; kanına karışan mantar ağı zehri sana işlemez."
  },
  "invocation": {

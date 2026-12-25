@@ -7,10 +7,136 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Hata:** Game Master seçicisi yalnız kendi haritası olan kâğıt bossları (Malek'in yedi hâli) gösteriyordu. `data/kagit-dusmanlar.json`'daki Mora, Tarvok, Hex, sekiz iblis ve sekiz melek hazırdı ama seçilemiyordu.
 - **Dört grup veriden:** kayıtta `grup` (`ana`, `malek`, `iblis`, `melek`), Hex'te `uyari: "yenilmez"` ("neredeyse yenilmez"). Bosslar canavar listesinde kendi katlarında; arama ve kademe süzgeci onlara da işler, haritaya uyma süzgeci işlemez. "Karakter düşmanlar" katında yalnız kayıtlı karakterler kaldı.
 - **Ortak kadro:** `data/mahser-kadro.json`. `data/sim-boss.json`'un 16 `mahser-<ad>` satırı listeyi `kadro` ile oradan alır (`src/sim/bossSatir.ts`), "Kadrosuyla ekle" de (`src/app/kadro.ts`). Listeler taşımadan öncekiyle birebir, sırası dahil (`src/app/kadro.test.ts`). `mahser-<ad>-tek` satırları olduğu gibi. Hodbin'de düğme yok, "tek başına savaşır" yazar.
-- **Düğme ekler, değiştirmez:** seçili canavarlar (açılıştaki iki Wolf dahil) kalır; boss zaten seçiliyse sayısı artmaz. Boss seçiliyken düğme ikinci kez basılmaz.
+- **"Kadrosuyla ekle" seçime ne yapar (kullanıcı kararı):** seçim hiç değiştirilmemiş açılış varsayılanıysa (iki Wolf) kadro onun yerine gelir; kullanıcı canavar ya da boss sayısına dokunduysa üstüne eklenir (`kadroSecimi`, `src/app/kadro.ts`). Boss zaten seçiliyse sayısı artmaz; boss seçiliyken düğme ikinci kez basılmaz.
 - **Kadronun hayvanı:** yedi iblisin yanındaki canavar sunak hayvanı çizimi ve kendi adıyla gelir; stat, canavar kimliği ve mekanik aynı (test savaşçının bütün alanlarını karşılaştırır). Seçicide ayrı satır; tek başına seçilen Griffon, Harpy vb. değişmez. Savaşta ad Türkçe yazılır, EN arayüzde çizerken çevrilir. Hasid'in Yılanı'nda sürü parçacıkları çizilmez (tek yılan çizimi). `sunak-aslan` bağlanmadı: Hodbin'in hayvanı yok.
-- **Dungeondex:** 16 kart Mora kartıyla aynı düzende; etiket İblis / Melek. Profilinde CR olmayan bu 16 kâğıtta kart tahmini CR'yi "tahmini" diye gösterir (`crTahmini`; test `sheetFoeCr` ile eşitliği denetler). Kâğıda CR yazılmadı: savaşçıya ve XP'ye girerdi. İmza silahının adı iki dilde, ek hasarı saldırı satırında.
-- **Bilinen:** tahmini CR'ler (7–19) 20. seviye kâğıt için düşüktür; tahmin yalnız can, AC ve silahın kendi zarına bakar (ek hasar, büyü ve kadro girmez). Karar kullanıcının.
+- **Dungeondex:** 16 kart Mora kartıyla aynı düzende; etiket İblis / Melek. İmza silahının adı iki dilde, ek hasarı saldırı satırında.
+- **CR yerine seviye (kullanıcı kararı):** profilinde CR olmayan 16 kâğıtta kart ve seçici tahmini CR yazmaz, kâğıdın gerçek seviyesini yazar ("18. seviye", "Level 18"; kâğıtlar 11–20 arası). Tahmin (`crTahmini`, `sheetFoeCr`) yalnız süzme, sıralama ve bütçe hesabında; kâğıda CR yazılmadı (savaşçıya ve XP'ye girerdi).
+## KUCUK-MOTOR 3: Kargış Bağı, Kader Saptırma, Sonsuz Lanet, Element Alanı, Kılıktan Kılığa ve yapay zekâ (2026-12-25; kural sürümü 202, kayıt ve oda protokolü sürümü aynı)
+
+- **Kapsam (kullanıcı kararı):** denetimin 20–23. maddeleri + Kader Saptırma + Kargış Bağı; ikinci turda Sonsuz Lanet, CHA ve zırh yetkinliği. Ölçü Türkçe kart; kartta olmayan sayı TR ve EN karta eklendi. 200 ve 201 METIN-DUZELT'in, bu iş 202.
+- **Lanetle (Kargış Bağı):** bonus eylem, 30 ft içinde görülen bir düşman, 1 dakika, kurtarma ve konsantrasyon yok, uzun dinlenmede yeterlilik bonusu kadar; tek hedef, yenisi eskisini kaldırır. 19–20 kritik (yalnız silah saldırısı), Kargış Gölgesi ve Zırh Kıran Lanet "senin lanetlediğin" hedefe bakar: Lanetle, Hex, Bestow Curse.
+- **CHA ve yetkinlik (Kargış Bağı):** yakın dövüş silahıyla (fırlatma ve yan el dahil; Unarmed Strike ve menzilli silah hariç) saldırı ve hasarda CHA, yüksekse; Medium Armor ve Shield yetkinliği. İkisi de sürümsüz: karakter verisi (`yetkinlik` ilkeli), kayıtlı savaş savaşçısını kendi içinde taşıdığı için değişmez. Oluşturucunun eğitim satırı alt sınıfı ve ikinci sınıfı da sayar, karakter kâğıdında "Zırh eğitimi" satırı var. CHA ile vuruş STR saldırısı sayılmaz (Rage hasarı, Reckless Attack).
+- **Sonsuz Lanet:** bedelsiz lanet düğmesi yok. Lanetle ile lanetlenen düşman ölünce (kim öldürürse öldürsün) sahibine sorulur: tepkiyle, Lanetle hakkı harcamadan, 30 ft içinde gördüğü ve seçtiği başka düşmana, lanetin kalan süresiyle. Hex ve Bestow Curse aktarılmaz. "Gördüğün" şartı Lanetle'yle aynı olsun diye konuldu (seçim listesi gizlenen düşmanı ele vermesin); karta yazıldı.
+- **Kargış Gölgesi:** düşman lanet sürerken ölmüş olmalı; ceset başına bir kez.
+- **Kader Saptırma:** isabet o an işlemez, vuruşun ek etkileri de gelmez. Hasar sahibin sonraki turunun SONUNDA o altıgende kim duruyorsa ona gelir (dost dahil), boşsa boşa gider; altıgen o ana dek haritada ⏳ ile işaretli. Kendi turunda ertelenen (fırsat saldırısı) o turun değil sonrakinin sonunda gelir; turu atlanana da gelir.
+- **Element Alanı (Deniz):** auranın Şimşek hasarını alan düşman CON kurtarması atar (DC 8 + yeterlilik + CON; kullanıcı onayladı); geçemezse kendi sonraki turunun başına dek Paralyzed. Bağışık yaratığa zar atılmaz, Legendary Resistance çalışır.
+- **Kılıktan Kılığa:** 1 dakika su altı nefesi ya da +1 AC (biri öbürünün yerini alır); biçimdeyken bonus eylemle bilinen başka Beast biçimine hak harcamadan geçiş, yeni geçici can yok, seçim var olan Wild Shape menüsünden. Elemental Kılık bedelini öder.
+- **Yapay zekâ:** laneti saldırıdan önce kullanır, lanetli düşman ayaktayken yenilemez. Ertelediği vuruşun geleceği kareden turunu bitirmeden çıkar; yalnız fırsat saldırısı yemeyecek, tehlikeli zemine girmeyecek ve yeni düşmanın yanına gelmeyecekse. Psişik Kirpi: bıçak yalnız eldeki silahtan iyiyse; Düşün Sisi zayıf saldırı turunda, uzun savaşta ya da canı yarıya inince. Kılıçlı keşiş: ok bonusu yalnız ok atacakken ve yetişebileceği düşman yokken.
+- **Eski kayıtlar:** yeni davranış paketin `s202` katmanında ve `surumMin: 202` ilkellerinde; 201 ve altında başlamış savaş aynen sürer.
+- **Regresyon altını (`mc3-altin.json`) yenilendi:** `faz2`, `katalog109`, `katalog110` ve aynı altını okuyan `mc3`, `srd106`, `riderResist108`, `sakatlik`, `entegrasyon112` #288'den beri kırmızıydı. Kanıt: #288'den önceki ağaçta 75 savaşçının hepsi altınla aynı; #288 ağacında yalnız Aria (paladin, 11. ve 20. seviye) farklı ve tek fark hazır büyülerine eklenen Oath of Devotion 9/13/17 yemin büyüleri (SRD 5.2.1; test fikstüründe bilerek eklendi); #288 ağacında yalnız o veri geri alınınca 103–112'nin hepsinde eski altın dönüyor. Değişen: iki savaşçının özeti (iki tabloda); savaş imzaları aynı.
+- **Denge:** ayar yapılmadı; dört senaryoluk küçük önce/sonra örneği (ilk turun yapay zekâ işleri) ve güçlenen/zayıflayan listesi `DENGE.md`'de.
+- **Doğrulama:** `src/battle/kucukMotor202.test.ts` (gerçek motor, 201 karşılaştırması, replay), `src/screens/kargisBagi.test.tsx`, regresyon `src/sim/kucukMotor202Regresyon.test.ts` (dokunulan alt sınıf yokken 202 = 201), biçim menüsü tarayıcıda, typecheck, aktarıcı denetimi, build; check:harita sonucu PR'da. check:ses atlandı (ilgisiz).
+
+## METIN-DUZELT PR B: katalog eşyaları ve bizim yaratıklar (2026-12-25; kural sürümü 201, kayıt sürümü aynı)
+
+- **Kapsam:** METIN-DENETIM-2 raporunun 2. ve 3. grubu. Eşyalarda 33 satırın 31'i, yaratıklarda 27 satırın 23'ü kapandı; ters yöndeki bilgiler kartlara yazıldı (yaratıklar TR ve EN; katalog eşyasının kartı yalnız Türkçe, İngilizcesi zaten yok). Satır başına sonuç ve yapılmayanların nedeni raporda. `icerik/ek-*.json`, `src/battle/paket/` ve `data/monsters.json` değişmedi.
+- **"1 tur" (eşya güçleri):** kullananın bir sonraki turunun başına dek (SRD "1 round"); sıra ne olursa olsun herkes bir tur oynar. Kartı "o tur" diyen güçler eskisi gibi. "N tur" süren hasar ve iyileşme engeli tam N kez işler. Alt sınıf paketlerindeki aynı satırlar kapsam dışı (4. grup).
+- **Büyülenen düşman büyüleyene saldıramaz:** ortak kuralda (`range.ts`), eşya ve alt sınıf güçlerinin hepsinde. Gölge İrfanı ile Peri Cazibesi'ni 198 zaten paket verisiyle düzeltmişti; ikisi çakışmaz.
+- **"Saldırına ekle" diyen eşya gücü büyü saldırısında da** (yalnız kartı büyüyü ayırmayan eşyalarda). Önce eşyanın kaynakları eklenir, sonra 198'in tepkiyle dezavantajı sorulur: zaten dezavantajlı saldırıda tepki boşa gitmez.
+- **Eşya yükü:** 12 eşyanın yükü her savaşta kendiliğinden doluyordu; artık karakterde kalır ve kartındaki gibi dinlenmede dolar (sürümden bağımsız).
+- **Yorumlar:**
+  - *Titan, Ocean-Nightmare:* "dokunaçlardan birinin yerine": her seçenek çok saldırıda en çok bir kez; Fling ve Abyssal Swallow yalnız tutulan yaratığa.
+  - *Ten Seals Burst:* alandaki dost zarar görmez, 100 can iyileşir. *Rainbow Burst:* dost önce 30 geçici can alır, hasarın kalanı işler (kartın söylediği sıra).
+  - *Wing Storm, Ember Wing Flap:* uçuş yalnız yaratığın yakın dövüş erişiminde düşman yokken.
+  - *Gamma:* binicisi üstündeyken kuvvet hasarına hep bağışık. *Rainbow Burst'ün "yeri açığa çıkar"ı* yalnız görünmez ya da gizlenmiş hedefte.
+  - *Kristal Kabuk:* tek hedefli, kurtarma isteyen büyü seker; alan büyüsü sekmez.
+  - *Yeti, Chilling Gaze:* süre kartta yok; motorun genel sınırı (1 dakika) ve her tur sonunda yeniden kurtarma.
+- **Cosmic Phoenix:** son düşman olarak 0 HP'ye inince savaş bitiyor, Rebirth from Ashes hiç işlemiyordu. Artık yumurta çatlayana ya da kırılana dek savaş sürer.
+- **Denetimin iki yanlışı düzeltildi:** Zırh Kıran Balyoz'un direnç delmesi "her silahta" değil, hiçbir silahta işlemiyordu; Cosmic Phoenix'in doğuşu "çalışıyor" yazılmıştı.
+- **Faz metni sürümlü:** faz bloğunun metni günlüğe ve süren etkinin adına da giriyor. Düzeltilen dört fazda eski savaş eski metnini görür (`notEski`, `faz2Surum.ts` `faz2Kopya`).
+- **On kalkanın +2 AC'si** sihirli, kalkanın kendi +2'sine ek (2026-11-26 kararı, K8). Değer aynı; kart artık toplam +4'ü yazıyor.
+- **Kartta olmayan sayı eklenmedi.** Kullanıcı kararı bekleyenler: 27 eşyanın sınıf koşulu, Judgment ve Ten Seals Breath'in sütun kipinin menzili, Magic Resistance ile Legendary Resistance'ın sırası (bütün efsanevi yaratıklarda ortak).
+- **Güçlenenler (denge ölçülmedi):** Hex on taşın hepsini taktığı için günde birer kez on alan gücü daha kullanır; korkutan bakışlı üç ejderha bakıştan sonra bütün saldırılarını yapar.
+- **Eski kayıt ve replay:** 198 kuralıyla bütün SRD dışı yaratıklar, 26 kâğıt düşman, bütün eşyalar ve 13 alt sınıf `birlesik`'le birebir karşılaştırıldı; iki fark var: eskiden hata veren Sessiz İğne Üfleci (ve bağlı Blowgun) artık her sürümde atılıyor, iki Gamma ejderhasının nefes açıklaması yeni metinle. Regresyon: değişen güç yokken 201 = 200 (Çöl, Kale, Mağara, Orman 5 ft; Orman 3 ft).
+- **Doğrulama:** `src/battle/esya201.test.ts`, `yaratik201.test.ts`, 198–200'ün testleri, eski kayıt testi ve ilgili 142 test dosyası, regresyonlar 201 = 200, 200 = 199, 199 = 198, 198 = 197, typecheck, içe aktarma testleri, aktarıcı denetimi, build (ana parça 498,02 / 500 kB), check:harita 186/186. check:ses atlandı (ilgisiz). `faz2Regresyon`, `katalog109Regresyon` ve `katalog110Regresyon` `birlesik`'in kendisinde de kırmızı (#288'den beri altın dosya yenilenmedi); bu işle ilgisi yok.
+
+## METIN-DUZELT PR A: bizim 13 alt sınıf (2026-12-25; kural sürümü 200, kayıt sürümü aynı)
+
+- **Kapsam:** METIN-DENETIM-2 raporunun 1. grubu: kartında yazıp oyunda olmayan 24 satır ve oyunda olup kartta yazmayan 17 satır. Hepsi kapandı; satır başına sonuç raporun son sütununda. `icerik/ek-*.json` ve `src/battle/paket/` değişmedi. Katalog eşyaları ve yaratıklar PR B'de.
+- **İki motor hatası:**
+  - *Sabır:* karşı vuruş keşişin silahsız saldırısıyla gelir; hak ve tepki yalnız vuruş yapılınca harcanır.
+  - *Barış Azizi:* güç, havuzu bitiren vuruştan önceki hâle bakar; vuruş sahibine gelse de işler. Kimse düşmez: konsantrasyon, öfke ve duruş bozulmaz. Aynı komuttaki öbür hasarlar havuzdan düşmeye devam eder.
+- **Sayılar kartta ya da tasarım belgesinde yazılı, yeni sayı yok:** Yüce Taht'ın "canın yenilenir"i her tur başında 2 × Fighter seviyesi geçici can (`docs/imza-alt-siniflar/imza-fighter-imparator.md`); Kalemin Gücü'nde zaten yetkin olunan beceride uzmanlık (`imza-bard-sair-koleji.md`).
+- **Yorumlar:**
+  - *Sepet:* "uykuya dalar" = Unconscious: yakından isabet kritik, hasar uyandırır.
+  - *Omuz Ver:* tutmayan saldırı, kurtulma ve kontrolde; yalnız destek yetiyorsa ve destek verene sorularak. Doğal 1'le ıskalayan saldırıda sorulmaz (hiçbir ek onu isabete çevirmez).
+  - *Ortak Şifa:* rahibin her iyileştirmesi sayılır, turda bir. Vuruşla can emmek başkasını iyileştirmek sayılmaz.
+  - *Dostunun Yası, Ölümsüz Dize, Yetişen Mucize:* aşırı hasarla doğrudan ölen dost da "düşmüş" sayılır; ikisi onu 1 canla kaldırır. Bedeni kalmayan ve lava düşen kurtulmaz. Ölümsüz Dize'nin tek hakkı artık aynı anda düşen iki dosttan birine yeter (eskiden ikisi de kalkıyordu).
+  - *Yetişen Mucize:* saldırı dışındaki hasarda komut sonunda sorulur; saldırıda istemeyene yeniden sorulmaz. Game Master'ın elle can ayarı tetiklemez.
+  - *Buyruk:* dostun erişiminde düşman yoksa düğme reddedilir, hak gitmez.
+  - *Yıldız Falı:* ilk zar artık yetenek kontrolü de olabilir (pasif değerlerde işlemez, harcanmaz).
+- **Kalemin Gücü** oluşturucuda iki beceri seçtirir (18 becerinin hepsi: kart liste vermiyor); seçilmezse eski ikili (Performance, History). Karakter kâğıdına ait, sürümden bağımsız; süren savaş kendi kopyasını taşır. Serüven'de seçim bir kez yapılır, sonra değişmez.
+- **Gece Şiiri ve Gök Rehberi:** Game Master kurulumundaki "Herkes uzun dinlensin" de kamp sayılır (Gök Rehberi seçili harita tamamen kapalı değilse). Karakter listesindeki tek kişilik dinlenme sayılmaz.
+- **Oyunda karşılığı olmayanlar** (dil, kılık değiştirme, Herbalism Kit): kartta "Savaş dışı: …"; yeni sistem kurulmadı.
+- **Kartın devamı görünür:** oluşturucudaki güç satırı yalnız ilk cümleyi gösteriyordu; kart daha uzunsa tamamı satırdaki ⓘ'de (bütün alt sınıflarda). Hak, bedel ve menzil bilgisi böylece yalnız Dungeondex'te kalmaz.
+- **Veri biçimi:** sürümlü eylem alanları `data/imza.json` kaydında `metin` (200+ kaydın üstüne yazılır); tek kaynak `scripts/k50-imza-veri.py`.
+- **Bilinen, değiştirilmeyen:** Moral kapalıyken umudu 0'da öfkesi biten Geride Kalan'ı çoğu zaman kimse kaldıramıyor, savaşın sonuna dek yerinde kalıyor. Kart artık bunu söylüyor; kuralı değiştirmek kullanıcı kararı.
+- **Regresyon:** bu alt sınıflar yokken 200 = 199 (Çöl, Kale, Mağara, Orman 5 ft; Orman 3 ft). Denge ölçülmedi.
+- **Doğrulama:** typecheck, ilgili testler (198 ve 199'un testleriyle birlikte), içe aktarma testleri, aktarıcı tür denetimi, build (ana parça 497,71 / 500 kB). check:harita ve check:ses atlandı (ilgisiz).
+
+## KUCUK-MOTOR 2: on iki alt sınıf işi (2026-12-25; kural sürümü 199, kayıt ve oda protokolü sürümü aynı)
+
+- **Kapsam (kullanıcı kararı):** 11–19. maddeler + PR 1'de sorulan Taş Perde, Zırh Kıran Lanet, Siper Ezgisi. Ölçü Türkçe kart; kartta olmayan sayı TR ve EN karta eklendi.
+- **Fıçı Dansı:** Flurry of Blows yapılınca (isabet beklenmez) o tur Disengage ve +10 ft; eskiden hep açık olan +10 ft kalktı.
+- **Ejder Soluğu:** beş element; seçim o turun nefesine ve silahsız/Monk silahı vuruşlarına işler, tur bitince kalkar. Nefesten önce ayrı bedava düğmeyle de seçilir; seçiliyse nefes yeniden sormaz. Koni 11. seviyede 30 ft. Karta 17. seviyedeki 3d10 da yazıldı (oyunda zaten vardı).
+- **Korku Aurası:** hız 0 ve hasar yalnız **senden** korkana (eskiden hasarda korkunun kaynağına bakılmıyordu).
+- **Merhamet Elçisi:** her isabette, tepki harcamadan, aldığın hasarın yarısı aynı türde. "Tüm hasarlara Direnç" listesinde Psychic eksikti, eklendi.
+- **Kök Hışmı ve Ölülere Hükmet:** ikişer düğme, Channel Divinity hakkı ortak. Uygun hedef yoksa hak harcanmaz. Hükmette CR paladin seviyesinden düşük olmalı (çoklu sınıfta paladin seviyesi), efsanevi yaratık, Legendary Resistance'ı olan ve boss profilli kâğıt hariç; yenisi tutunca önceki serbest, tutmazsa önceki kalır. Etki savaş durumunda yaşar, savaş bitince kendiliğinden biter.
+- **Efsunlu Baskın:** turun ilk büyüsündeki bütün kurtarmalar (alan dahil; yapanın kendisi hariç); silah isabetine bağlı eski etki kalktı.
+- **Peri Cazibesi:** WIS eki karakter kâğıdında bütün CHA becerilerine (en az 0); kâğıttan geldiği için sürümden bağımsız.
+- **Taş Perde:** isabet eden d20 yeniden atılır, yeni zar geçerli (kritik de gidebilir, gelebilir). Vakit Kaydırma ile aynı yol; ikisi de varsa sırayla sorulur.
+- **Zırh Kıran Lanet:** "lanetlediğin" = senin Hex'in, Bestow Curse'ün ya da Sonsuz Lanet'in. d6 tepki verilince atılır, tutmazsa da tepki harcanır.
+- **Siper Ezgisi:** saldırı dışı hasarda da sorulur; her yuva seviyesi ayrı seçenek (Pact yuvası dahil), istemde kalan hasar yazar. Yapay zekâ yeten en küçük yuvayı seçer; 10'dan az ve öldürmeyen hasara harcamaz (`data/yapay-zeka.json` `yz199`).
+- **Eski kayıtlar:** yeni davranış paketin `s199` katmanında ve `surumMin: 199` ilkellerinde; 198 ve altında başlamış savaş aynen sürer.
+- **Denge:** ölçülmedi; `DENGE.md` "KUCUK-MOTOR" listesine eklendi.
+- **Doğrulama:** `src/battle/kucukMotor199.test.ts` (her satır gerçek motorla, 198 karşılaştırması, replay), regresyon `src/sim/kucukMotor199Regresyon.test.ts` (dokunulan alt sınıf yokken 199 = 198), typecheck, aktarıcı denetimi, build, check:harita. check:ses atlandı (ilgisiz).
+## GORUNUM-SIRASI-2: düşman zincirinde her sonuç kendi zarı durunca (2026-12-25; yalnız görünüm, kural, kayıt ve oda protokolü sürümü aynı)
+
+- **Eski sınır kalktı:** "Düşmanlar oynasın" zincirinde sonraki düşmanın turu 0,2–0,4 sn sonra geldiği için öncekinin sonucu zarından önce görünüyor, tepsi ise dört düşmanın zarını tek tek 12 saniyede bitiriyordu.
+- **Sıra:** dokunmadan gelen her tur öncekinin son sonucundan sonra başlar, kendi zarı durunca görünür (`src/ui/gorunumSirasi.ts` `kuyrugaEkle`). Oyun ve yapay zekâ beklemez.
+- **En çok 1,5 saniye** (`data/gorunum-sirasi.json` `gecikmeMs`): yapay zekânın oynattığı turun son sonucu, turun gelişinden en çok bu kadar sonra. Sığdırmak için zarlar kısalır; pay, sırada bekleyen düşman sayısına bölünür. Buna rağmen sınırı aşacak eski sonuçlar sırayla hemen gösterilir. Oyuncunun kendi komutunda zar hızı aynı.
+- **Oyuncunun sırası gelince:** sıra oyuncuya son düşmanın turuyla aynı anda geçer. O an hemen son hâle geçilseydi zincirde hiçbir zar beklenmezdi; bu yüzden kalan sonuçlar en çok 1,5 saniyede biter, oyuncu dokunursa ya da tuşa basarsa hemen.
+- **Hemen son hâl:** dokunuş, tuş, açık zar ya da tepki istemi, gizli sekme, savaş sonu, kayıt açma, odaya dönüş, kapalı zar animasyonu. Bekleyen sayı, işaret ve efektler de o an başlar, tepsideki zarlar kalkar.
+- **Dostlar ve oda:** aynı yol. Tur, olaylarından tanınır (bir yaratığın eylemi ve tur sonu tek pakette), böylece izleyen cihazda da çalışır; odada komut komut gelen çağrı ve yoldaş turu da sıraya girer.
+- **Tek zaman:** can, sayı, işaret, efekt, dönüşüm, titreşim ve zar tepsisi aynı saatten okur; saat, çizim ekrana çıkınca başlar.
+- **Doğrulama:** `src/ui/gorunumSirasi.test.ts` (gerçek motor), `node scripts/gorunum-sirasi-e2e.mjs` (zincir, izleyici, dokunuş sahneleri).
+
+## KUCUK-MOTOR 1: dokuz alt sınıf işi (2026-12-25; kural sürümü 198, kayıt ve oda protokolü sürümü aynı)
+
+- **Kapsam (kullanıcı kararı):** denetimde "Küçük motor işi" diye ayrılan 23 madde üç PR'da; bu ilki, 1–9. maddeler. Ölçü Türkçe kart.
+- **Gerçek dezavantaj:** Kör Eden Parıltı, Koruyucu Hale, Karanlık Geçiş ve Psişik Kalkan isabet eden saldırıyı kesin ıskaya çeviriyordu. Artık zar atılmadan önce sorulur, saldırı dezavantajlı atılır; tepki sonuç ne olursa olsun harcanır (SRD tepki kalıbı). Saldırı zaten dezavantajlıysa sorulmaz; avantajı götürür. Çok ışınlı büyüde her ışın ayrı saldırıdır, tepki bir ışına yeter. Silah, canavar, fırsat, hazırlanan ve büyü saldırısı aynı yoldan.
+- **Psişik Kalkan:** bu tepkiyle ıskalatınca sahibinin sonraki saldırısı (silah ya da büyü) avantajlı, bir kez.
+- **Büyü saldırısı isabeti:** Gecikmeli Darbe ve Korku Kılığı bütün büyü saldırılarında (başka sınıfın büyüsü, Hazırla ile salınan, Vampiric Touch'ın yinelenen vuruşu).
+- **Tek mühür:** Gecikmeli Darbe'de hedefte tek mühür; hangi yolla ve hangi Paradoks vurursa vursun yenisi eskisinin yerine geçer.
+- **"Sonraki turunun sonu":** Küllerinden Doğuş körlüğü, Korku Kılığı ve Gecikmeli Darbe taşıyanın kendi SONRAKİ turunun sonunda biter; kendi turunda konduysa o tur sayılmaz.
+- **Gerçek Charmed:** Gölge İrfanı ve Peri Cazibesi'nde büyülenen sahibine saldıramaz. Peri Cazibesi iki düğme (Korkut, Büyüle), hak ortak.
+- **Küllerinden Doğuş savaşta bir kez** (kullanıcı kararı); Şifa Pınarı bedeli aynı.
+- **Kara Sayıklama:** tur sonunda tek WIS zarı üç durumu birden bitirir.
+- **Vakit Kaydırma:** düşmanın tutan saldırı ya da kurtarma zarı kesin başarısız sayılmaz, yeniden atılır; yeni zar geçerlidir (kritik de gidebilir, gelebilir). Sahibine sorulur.
+- **Anka Kıyameti (madde 10) yapılmadı** (kullanıcı kararı): 0 HP'de infilak ve hemen %50 canla kalkma kalır; kart "sonraki tur" diyordu, metin düzeldi.
+- **Dokunulmayan:** kesin ıskayı kullanan öbür beş özellik (Taş Perde, Zırh Kıran Lanet, Kader Saptırma, Sahte Ben, Siper Ezgisi) onaylı listede yoktu, aynı.
+- **Eski kayıtlar:** yeni davranış yalnız paketin `s198` katmanında; 197 ve altında başlamış savaş aynen sürer.
+- **Denge:** ölçülmedi; güçlenen ve zayıflayan alt sınıflar `DENGE.md`'de tek liste.
+- **Doğrulama:** `src/battle/kucukMotor198.test.ts` (her madde gerçek motorla, 197 karşılaştırması, replay), regresyon `src/sim/kucukMotor198Regresyon.test.ts` (dokunulan alt sınıf yokken 198 = 197), typecheck, aktarıcı denetimi, build. check:harita ve check:ses atlandı (ilgisiz).
+## ALT-SINIF-VERI-1 PR 4: paket açıklamalarının İngilizcesi (2026-12-25; yalnız metin, kural, kayıt ve oda protokolü sürümü aynı)
+
+- **Kapsam:** `icerik/ek-*.json`'da İngilizcesi Türkçe kalan 286 açıklama ve 95 alt sınıf rolü çevrildi (görev yazılırken 350 açıklamaydı; aradaki 64'ü önceki PR'larda kartlarıyla çevrildi). Türkçe metin, ad, ilkel ve etiket değişmedi.
+- **Ölçü Türkçe kart:** sayı, menzil, süre ve hak aynen; kartta olmayan bilgi eklenmedi. Oyunun kartın bir kısmını yapmadığı satırlarda çeviri de kartı izler (durum `ALT-SINIF-METIN-DENETIM.md`).
+- **Tek fark:** Soy Duvarı'nı eski adıyla (Ruh Kalkanı) anan Yansıyan Hınç'ın İngilizcesi bugünkü adı yazar (Lineage Wall); "GM onayıyla" → "with the Game Master's approval".
+- **Kilit testi `src/content/paketEn.test.ts`:** açıklama ya da rolün `en`'i boş, `tr` ile aynı ya da Türkçe harfliyse kırmızı. Adlar kapsam dışı; iki dilde aynı kalan özel ad `OZEL` listesinde (Gülbank).
+- **Doğrulama:** typecheck, içerik ve ekran testleri, `check:icerik`, build. check:harita ve check:ses atlandı (ilgisiz).
+## GORUNUM-SIRASI: savaş ekranı sonucu zar durmadan göstermez (2026-12-25; yalnız görünüm, kural, kayıt ve oda protokolü sürümü aynı)
+
+- **Hata:** zarlar dönerken can çubuğu düşmüş, ölen düşman kaybolmuş, durum rozeti ve büyünün alevi belirmiş oluyordu; hasar sayısı ve ✔/✖ işareti ise zardan sonra geliyordu.
+- **İki durum:** `state` motorun güncel hâli (tıklama, hedef seçimi, menü, önizleme, Game Master düğmeleri), `gosterilen` haritaya çizilen hâl (`src/ui/gorunumSirasi.ts`). Motor, kayıt ve oda bunu bilmez.
+- **An:** yeni gecikme yok; her yaratık kendi hasar sayısının ya da işaretinin var olan anında yeni hâline geçer. Çok vuruşta can her vuruşta ayrı iner. Yaratılan ya da kalkan zemin, yüzey patlaması ve bulunma tozu zarlar durunca; vurulan nesne kendi olayında.
+- **Beklemeyenler:** yaratığın kendi yürüyüşü, atlaması, ışınlanması. İtilme, düşme ve sürüklenme sonuçla birlikte.
+- **Gizlilik:** gizlenen düşman hemen kaybolur, bulunan düşman zarından önce belirmez. Odanın gizli can ayarı çizilen hâle de uygulanır.
+- **Hemen son hâl:** yeni komut, gizli sekme, açık zar ya da tepki istemi (fiziksel zar), savaşın bitmesi, kayıt açma, odaya dönüş, kapalı zar animasyonu.
+- **Bilinen sınır:** "Düşmanlar oynasın" zincirinde sonraki düşmanın komutu 0,2–0,3 sn sonra gelir ("yeni komutta hemen son hâl"), bu yüzden önceki düşmanın sonucu zarından önce görünür; yalnız zincirin son düşmanı bekler.
+- **Değişmeyen:** savaş günlüğü, kısa bildirimler ve tur şeridi sonucu hemen yazar (kullanıcı kararı: dokunulmadı).
+- **Yan düzeltme:** sayı, işaret, toz ve patlama öğeleri art arda gelen olaylarda ekran ağacında kalıyordu (görünmez, ama animasyon bütçesini yiyordu); her öğe kendi süresinde kalkar.
+- **Doğrulama:** `src/ui/gorunumSirasi.test.ts` (gerçek motor), `node scripts/gorunum-sirasi-e2e.mjs` gerçek tarayıcıda.
 
 ## EFEKT-GECIKME: bekleyen efekt sırası gelene dek görünmez (2026-12-25; yalnız görünüm, kural, kayıt ve oda protokolü sürümü aynı)
 

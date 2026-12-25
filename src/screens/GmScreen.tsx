@@ -4,6 +4,7 @@
  */
 import { WeatherPicker } from '../ui/gm/WeatherPicker';
 import { kapaliHarita } from '../battle/hava';
+import { kampMorali } from '../app/kampMorali';
 import { NO_WEATHER } from '../map/weather';
 import { sheetClassLevel } from '../ui/classLabel';
 import { storedCarryRule } from '../ui/carrySetting';
@@ -24,7 +25,7 @@ import { currentStatus, fullStatus, isRested, longRestStatus } from '../rules/ch
 import { MAX_LEVEL, changeLevel } from '../app/levelChange';
 import { statusBlock } from '../app/partyStatus';
 import { bossMapsOf, KAGIT_GRUPLARI, kagitBosslar, sheetFoeCr } from '../app/sheetFoe';
-import { kadroHayvanlari, kadroSayaclari, mahserKadrosu, tekBasina } from '../app/kadro';
+import { kadroHayvanlari, kadroSayaclari, kadroSecimi, mahserKadrosu, tekBasina, VARSAYILAN_KAGIT, VARSAYILAN_SECIM } from '../app/kadro';
 import { bossSirasi, finalHaritasi } from '../app/bossSirasi';
 import { regenWarning } from '../battle/encounterWarn';
 import { planDifficulty } from '../app/karsilasmaZorluk';
@@ -156,9 +157,9 @@ export function GmScreen(props: {
     const ids = ready.map((c) => c.id);
     if (autoPartyRoom(room, ids, roomLocked)) rm((o) => autoPartyRoom(o, ids, roomLocked) ?? o);
   }, []);
-  const [counts, setCounts] = useState<Record<string, number>>({ wolf: 2 });
+  const [counts, setCounts] = useState<Record<string, number>>(VARSAYILAN_SECIM);
   // Görev DUSMAN-KAGIT-1: düşman olarak seçilen kayıtlı karakterler (karakter kimliği → adet).
-  const [foeChars, setFoeChars] = useState<Record<string, number>>({});
+  const [foeChars, setFoeChars] = useState<Record<string, number>>(VARSAYILAN_KAGIT);
   /** Hazır kâğıt bossların hepsi (`data/kagit-dusmanlar.json`), veri `grup`una göre katlarda; var olan karakter düşman yoluyla seçilir. */
   const bossFoes = useMemo(kagitBosslar, []);
   const bossCrs = useMemo(() => Object.fromEntries(bossFoes.map((c) => [c.id, foeCr(c.sheet)])), []);
@@ -386,11 +387,9 @@ export function GmScreen(props: {
   const pickedBosses = bossFoes.filter((b) => (foeChars[b.id] ?? 0) > 0);
   const pickedAnimals = hayvanlar.filter((h) => (counts[h.key] ?? 0) > 0);
   const kadroEkle = (id: string, k: NonNullable<ReturnType<typeof mahserKadrosu>>) => {
-    const add = kadroSayaclari(k, id);
-    const topla = (a: Record<string, number>, b: Record<string, number>) => ({ ...a, ...Object.fromEntries(Object.entries(b).map(([x, n]) => [x, Math.min(12, (a[x] ?? 0) + n)])) });
-    setCounts((c) => topla(c, add.canavar));
-    // Boss zaten seçiliyse sayısı artmaz, yalnız yanındakiler gelir.
-    setFoeChars((f) => ({ ...f, ...Object.fromEntries(Object.entries(add.kagit).map(([x, n]) => [x, Math.max(f[x] ?? 0, n)])) }));
+    const yeni = kadroSecimi({ canavar: counts, kagit: foeChars }, k, id);
+    setCounts(yeni.canavar);
+    setFoeChars(yeni.kagit);
     setKadrolu((x) => [...x.filter((y) => y !== id), id]);
   };
   const bossRow = (b: (typeof bossFoes)[number]) => {
@@ -398,7 +397,7 @@ export function GmScreen(props: {
     const eslik = kadro ? Object.keys(kadroSayaclari(kadro, b.id).canavar).map((x) => hayvanlar.find((h) => h.key === x)?.ad[getLang()] ?? all.find((m) => m.id === x)?.name ?? x) : [];
     return (
       <div className="monster-row" key={b.id} data-boss={b.id}>
-        <span><b>{b.sheet.name}</b> <small>{(b.sheet.bossProfili?.cr ? G.sheetFoes.lineCr : G.sheetFoes.line)(sheetClassLevel(b.sheet), bossCrs[b.id] ?? '?')}{kadro && tekBasina(kadro) ? ` · ${G.sheetFoes.alone}` : ''}</small>
+        <span><b>{b.sheet.name}</b> <small>{b.sheet.bossProfili?.cr ? G.sheetFoes.lineCr(sheetClassLevel(b.sheet), b.sheet.bossProfili.cr) : G.sheetFoes.lineLv(sheetClassLevel(b.sheet), b.sheet.level)}{kadro && tekBasina(kadro) ? ` · ${G.sheetFoes.alone}` : ''}</small>
           {b.uyari && <span className="warn"> ⚠ {G.sheetFoes.warn[b.uyari] ?? b.uyari}</span>}</span>
         {kadro && !tekBasina(kadro) && (
           <button className="ghost roster-add" title={G.sheetFoes.rosterOf(b.sheet.name, eslik.join(', '))} aria-label={G.sheetFoes.rosterOf(b.sheet.name, eslik.join(', '))}
@@ -486,8 +485,9 @@ export function GmScreen(props: {
           {tired.length > 0 && props.onUpdateCharacters && (
             <div className="gm-row">
               <small className="mute">{G.restNote}</small>
-              <button className="ghost" onClick={() => props.onUpdateCharacters?.(props.characters.map((c) =>
-                (tired.includes(c) ? yoldasDinlenmesi(alignmentLongRest({ ...c, status: longRestStatus(c.sheet, c.status) }), 'uzun', tired) : c)))}>{G.restAll}</button>
+              {/* Görev METIN-DUZELT: toplu uzun dinlenme kamp sayılır (Gece Şiiri, Gök Rehberi: `kampMorali`). */}
+              <button className="ghost" onClick={() => props.onUpdateCharacters?.(kampMorali(props.characters.map((c) =>
+                (tired.includes(c) ? yoldasDinlenmesi(alignmentLongRest({ ...c, status: longRestStatus(c.sheet, c.status) }), 'uzun', tired) : c)), !indoorMap))}>{G.restAll}</button>
             </div>
           )}
         </section>

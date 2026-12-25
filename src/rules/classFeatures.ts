@@ -214,6 +214,14 @@ export function packTraining(classId: string, who?: { subclassId?: string; level
   return out;
 }
 
+/** KUCUK-MOTOR 2 (paket `yetkinlik.kontrolEki`): alt sınıfın bir yeteneğin bütün beceri kontrollerine eklediği yetenek (Peri Cazibesi: CHA'ya WIS). */
+export function packCheckAdds(classId: string, who: { subclassId?: string; level: number }): Array<{ yetenek: string; ek: string }> {
+  const sub = who.subclassId ? findSubclass(classId, who.subclassId) : undefined;
+  if (!sub) return [];
+  const ilk = getProgression(classId).subclassLevel ?? 3;
+  return sub.features.filter((f) => Math.max(f.level, ilk) <= who.level).flatMap((f) => (f.ilkeller ?? []).flatMap((q) => (q.tur === 'yetkinlik' && q.kontrolEki ? [q.kontrolEki as { yetenek: string; ek: string }] : [])));
+}
+
 export function optionTraining(classId: string, choices: Record<string, string> = {}): { armor: string[]; martialWeapons: boolean; cantrips: number } {
   const out = { armor: [] as string[], martialWeapons: false, cantrips: 0 };
   for (const [key, m] of Object.entries(classData.mechanics.features)) {

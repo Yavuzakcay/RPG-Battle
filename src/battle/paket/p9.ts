@@ -272,7 +272,7 @@ registerCommandEnd((before, next, events0, cmd, rng) => {
   }
 
   // İşaret aktarımı: işaretli bu komutta 0 cana düştü → en yakın düşmana.
-  for (const g of Object.values(cur.combatants)) for (const r of refs(g, (p) => p.tur === 'isaret' && p.aktar === true)) {
+  for (const g of Object.values(cur.combatants)) for (const r of refs(g, (p) => p.tur === 'isaret' && p.aktar === true && p.tetik !== 'isaretliOlunce')) {
     const mid = markId(g.id, (r.p.id as string | undefined) ?? `${r.feat.key}-${r.i}`);
     for (const t0 of Object.values(before.combatants)) {
       const mark = t0.effects?.find((x) => x.id === mid);

@@ -84,7 +84,10 @@ import { canSee, hasDarkness, isRiskyHex, perceivedLevel, ruleOf, stuckInBog } f
 import { danceLinked, isCombined } from './danceLights';
 import { masteryMechanic } from '../rules/mastery';
 import { lineOfFire, hatBellegiAc, heightOf } from './cover';
-import { canavarKimligi } from './shapeMonsterCore';
+import { canavarKimligi, formMonsterId } from './shapeMonsterCore';
+import { attackConditions, riderOf } from './riders';
+import { a2Of } from './ridersA2';
+import { gucOf } from './katalog109Data';
 import { heightAt, heightCombatRule, katmanOn } from './heights';
 import { climbOdds, surfaceAt, surfacesNear } from './climbing';
 import { hasStandData, katlarOf, stairsAt, standAlt, standingOn, surTop } from './stand';
@@ -180,6 +183,7 @@ import { nefesSec } from './ai/nefesSec';
 import { sarjBekler } from './nefesKip';
 import { sheetFoe } from './create';
 import { izliGizli, karanlikAdimi } from './ai/karanlik194';
+import { erteleCikis, lanetAdimi, sisAdimi } from './ai/kucukMotor202';
 import { aramaAdimi, bulduYaklas, gizlenAdimi, menzilOf, siperYeri, uzakci, type GizliAraclari } from './ai/gizli191';
 import { yz121On } from './yz121Surum';
 import { kenarMi, yeniOzel } from './yeniImzaCore';
@@ -1580,6 +1584,15 @@ function bestNowCore(state: BattleState, actor: Combatant): Command | null {
   return null;
 }
 
+/** Görev METIN-DUZELT PR B: saldırının bütün zarlarının ortalaması (ek hasar, ikinci hasar, yutulanın tur hasarı), hedef sayısı ve yutup yutmadığı. */
+function planOrt(state: BattleState, actor: Combatant, n: string, dice: string | undefined): { ort: number; hedef: number; yutar: boolean } {
+  const mid = formMonsterId(actor);
+  const guc = gucOf(state, mid);
+  const yut = a2Of(state, mid, n)?.swallow;
+  const ek = [...(riderOf(mid, n, ruleVersion(state))?.extra ?? []), ...(guc?.saveEk?.[n] ?? [])].reduce((t, p) => t + avg(p.dice), 0);
+  return { ort: avg(dice) + ek + avg(yut?.dice) + avg(yut?.dice2), hedef: guc?.hedefSayisi?.[n] ?? 1, yutar: !!yut };
+}
+
 /**
  * Kuyruk 19: Multiattack planı kurar: (1) yerine geçen alan saldırısı (en az iki düşman, dost yok) ya da erişimde düşman
  * yokken yerine geçen büyü; (2) kalan saldırılar her adımda erişimdeki en yüksek ortalamalı saldırı, hedef beklenen
@@ -1618,6 +1631,27 @@ function multiPlanCommand(state: BattleState, actor: Combatant, foes: Combatant[
     return !r.ok && r.error === 'yz170';
   });
   const per: Record<string, number> = {};
+  // Görev METIN-DUZELT PR B (201+): bizim yaratıkların yerine geçen tek hedefli eylemleri (`yerineEnCok`): ulaştığı hedeflerle ortalaması,
+  // yerine geçtiği saldırınınkini aşıyorsa, büyükten küçüğe. Yutma sona kalır (yutulan artık vurulamaz).
+  const yutma: MultiStep[] = [];
+  if (spec.yerineEnCok) {
+    const guc = (n: string) => planOrt(state, actor, n, ready(n)?.damageDice);
+    const vurus = Math.max(0, ...(spec.names ?? []).filter((n) => foes.some((f) => inReach(n, f))).map((n) => guc(n).ort));
+    const aday = (spec.replace ?? []).flatMap((r) => {
+      const n = r.name ?? '';
+      const a = ready(n);
+      if (!a || a.area) return [];
+      const kime = foes.filter((f) => inReach(n, f) && !bos(n, f) && yapilir(state, actor, { type: 'monster_attack', actorId: actor.id, targetId: f.id, attackIndex: idx(n) }));
+      const g = guc(n);
+      return kime.length ? [{ n, f: kime[0]!, cost: r.cost, yutar: g.yutar, v: g.ort * Math.min(kime.length, g.hedef) }] : [];
+    }).filter((x) => x.v > vurus).sort((x, y) => y.v - x.v || cmpCode(x.n, y.n));
+    let hak = spec.yerineEnCok;
+    for (const x of aday) {
+      if (x.cost > Math.min(left, hak)) continue;
+      left -= x.cost; hak -= x.cost;
+      (x.yutar ? yutma : steps).push({ attack: x.n, targetId: x.f.id });
+    }
+  }
   for (let k = 0; k < left; k++) {
     let best: { n: string; f: Combatant; v: number } | null = null;
     for (const f of foes) {
@@ -1635,9 +1669,19 @@ function multiPlanCommand(state: BattleState, actor: Combatant, foes: Combatant[
     hpLeft.set(best.f.id, (hpLeft.get(best.f.id) ?? 0) - best.v);
     steps.push({ attack: best.n, targetId: best.f.id });
   }
+  steps.push(...yutma);
   for (const n of spec.extra ?? []) {
     const a = ready(n);
     if (!a || a.damageDice === undefined && !a.save) continue;
+    // Görev METIN-DUZELT PR B (201+): saldırılardan önceki bakış: henüz etkilenmemiş, ulaşılan ilk düşman; hasarsız bakış herkes
+    // etkilenmişse yinelenmez.
+    if (spec.ekOnce) {
+      const durum = attackConditions(formMonsterId(actor), n);
+      const yeter = foes.filter((x) => (a.area ? withinFt(gap(state, actor, x), a.area.sizeFt, state) : reachOk(state, actor, x, atkReach(a)).ok && !bos(n, x)));
+      const kime = yeter.find((x) => !durum.length || !durum.every((c) => x.conditions.includes(c))) ?? (a.damageDice ? yeter[0] : undefined);
+      if (kime) steps.unshift(a.area ? { attack: n, targetHex: kime.pos as Offset } : { attack: n, targetId: kime.id });
+      break;
+    }
     const f = foes.find((x) => a.area ? true : reachOk(state, actor, x, atkReach(a)).ok && !bos(n, x));
     if (!f) continue;
     steps.push(a.area ? { attack: n, targetHex: f.pos as Offset } : { attack: n, targetId: f.id });
@@ -2477,7 +2521,10 @@ function kararVer(state: BattleState): Command {
   const dropped = ownDroppedNear(state, actor);
   if (dropped) { const pick: Command = { type: 'pick_up', actorId, objectId: dropped }; if (tryCmd(state, actor, pick).ok) return pick; }
   // Görev MALEK-CAGIRMA (185+): Çekirdek Kulu gibi sade birim (`summon.basit`) kısa yoldan karar verir (telefonda karar süresi).
-  const cmd0 = withMetamagic(state, actor, basitAdim(state, actor, end) ?? decide(state, actor, end), end);
+  const karar0 = withMetamagic(state, actor, basitAdim(state, actor, end) ?? decide(state, actor, end), end);
+  // Görev KUCUK-MOTOR 3 (202+): savaş boyu görünmezlik (Düşün Sisi), saldırı ya da tur sonu yerine.
+  const cmd0 = ['attack', 'end_turn'].includes(karar0.type) ? sisAdimi(state, actor, karar0.type === 'end_turn' || (actor.sneakAttackDice > 0 && sneakBonus(state, actor, karar0) === 0),
+    () => foesOf(state, actor), (c) => threatOf(state, c), (c) => tryCmd(state, actor, c).ok) ?? karar0 : karar0;
   // Kuyruk K73a (sürüm 62+): turu bitirmeden önce uçuşu bu tur bitenin (süre, zorunlu iniş) ya da konsantrasyonlu uçuşta canı
   // azalanın inişi (düşme riski yok).
   const cmd1 = cmd0.type === 'end_turn' && k73aOn(state) ? landCommand(state, actor) ?? cmd0 : cmd0;
@@ -2488,13 +2535,23 @@ function kararVer(state: BattleState): Command {
   // Görev ZIHIN-ATLAMA-2 (116): kendi saldırısından sonra (turu bitirecekken) zihin zincirini başlatır.
   const cmd4 = cmd3.type === 'end_turn' ? mindJumpCommand(state, actor) ?? cmd3 : cmd3;
   // Görev MALEK-CAGIRMA (185+): lav, uçurum ya da asit üstüne itilmiş süzülen boss turu bitirmeden çıkar.
-  const cmd = cmd4.type === 'end_turn' ? suzulmeCikis(state, actor) ?? cmd4 : cmd4;
+  const cmd5 = cmd4.type === 'end_turn' ? suzulmeCikis(state, actor) ?? cmd4 : cmd4;
+  // Görev KUCUK-MOTOR 3 (202+): ertelediği vuruş bu turun sonunda gelecekse o altıgenden güvenle çıkar (Kader Saptırma).
+  const cmd = cmd5.type === 'end_turn' ? erteleKacis(state, actor) ?? cmd5 : cmd5;
   // Ejderhayı uyandırmaması gereken düşman: komut yine de uyandırıyorsa (gürültülü saldırı gibi) yapmaz.
   if (cmd.type !== 'end_turn' && mustNotWake(state, actor)) {
     const r = tryCmd(state, actor, cmd);
     if (r.ok && wakesDragon(r.events)) return (actor.side === 'party' ? sessizHamle(state, actor, cmd, end) : null) ?? end;
   }
   return cmd;
+}
+
+/** Görev KUCUK-MOTOR 3 (202+): `erteleCikis` için aday yerler, güvenlik ölçüsü ve deneme. */
+function erteleKacis(state: BattleState, actor: Combatant): Command | null {
+  const komsu = (h: Offset) => foesOf(state, actor).filter((f) => f.pos && adjacentFt(gapFromAt(state, actor, h, f), state)).length;
+  return erteleCikis(state, actor, () => reachable(state, actor).filter((s) => s.kind === 'move' && s.toFt === undefined),
+    (h) => risk(state, actor, h) <= risk(state, actor, actor.pos as Offset) && komsu(h) <= komsu(actor.pos as Offset),
+    (c) => { const r = tryCmd(kenarsiz(state, actor.id), actor, c); return r.ok ? r.events : null; });
 }
 
 /**
@@ -2729,6 +2786,9 @@ function decide(state: BattleState, actor: Combatant, end: Command, yalnizBuyu =
   // Kuyruk K50: imza alt sınıf eylemleri (basit kural). Y1: bonus/serbest imza özellikleri ve G3 havuzu puanlanır.
   const sig = state.yz?.eski ? imzaAi(state, actor) : bonusEvaluated(state, actor);
   if (sig) return sig;
+  // Görev KUCUK-MOTOR 3 (202+): Lanetle (Kargış Bağı) saldırıdan önce.
+  const lanet = lanetAdimi(state, actor, () => byPriority(actor, foesOf(state, actor), state), (c) => tryCmd(state, actor, c).ok);
+  if (lanet) return lanet;
   // Kuyruk K48 (Moral tam modu, basit kural): eylemi duruyorsa menzildeki çökmüş dostu toparla.
   if (!actor.economy.action && actor.moralMax !== undefined) {
     for (const c of Object.values(state.combatants)) {

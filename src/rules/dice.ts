@@ -80,6 +80,9 @@ export function parseDice(expression: string): DiceSpec {
   // Sabit hasar ("4"; silahsız vuruş 1 + STR, Görev F): zar yok.
   const constant = /^\s*(-?\d+)\s*$/.exec(expression);
   if (constant) return { count: 0, sides: 1, bonus: Number(constant[1]) };
+  // Görev METIN-DUZELT PR B: iki sabitin toplamı ("1+1"): eski kayıttaki büyülü Blowgun'ın hasarı böyle yazılı.
+  const sums = /^\s*(\d+)\s*([+-])\s*(\d+)\s*$/.exec(expression);
+  if (sums) return { count: 0, sides: 1, bonus: Number(sums[1]) + (sums[2] === '-' ? -1 : 1) * Number(sums[3]) };
   const match = DICE_PATTERN.exec(expression);
   if (!match) {
     throw new Error(`Geçersiz zar ifadesi: "${expression}"`);

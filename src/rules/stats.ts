@@ -4,10 +4,10 @@
  */
 import { socketImpl } from './socketHook';
 import { SHIELD, armor as armorList, classDataLoaded, getClass, getRace, items as itemList, spellSlots } from '../data';
-import type { Item } from '../data/types';
+import type { Item, SubclassDef } from '../data/types';
 import { ABILITIES, abilityModifier, proficiencyBonus, type Ability } from './abilities';
-import { isSkill, SKILLS, skillTable, type Skill } from './skills';
-import { attuneSlots, classKit, gainedFeatures, optionTraining, packTraining, speedBonus, type ClassKit } from './classFeatures';
+import { isSkill, SKILL_IDS, SKILLS, skillTable, type Skill } from './skills';
+import { attuneSlots, classKit, gainedFeatures, optionTraining, packCheckAdds, packTraining, speedBonus, type ClassKit } from './classFeatures';
 import { activeSheet, applyIncreases, featEffects, sheetFeats, type Advancement } from './advancement';
 import { lineageEtki, raceSpeed } from './lineage';
 import { findSubclass } from './subclasses';
@@ -412,7 +412,13 @@ export function sheetSpellcasting(sheet: Pick<CharacterSheet, 'classId' | 'level
   return { slots: m.slots, castClass: m.castClass };
 }
 
-/** Kuyruk K48: alt sınıfın ek beceri yetkinlikleri (alt sınıf seviyesinden; Karadul: Persuasion, Deception). */
+/** Görev METIN-DUZELT: alt sınıfın beceri seçiminin `featureChoices` anahtarı (`n` 1'den; Şair Kalemin Gücü). */
+export const beceriSecimKey = (sub: SubclassDef, n: number): string => `${sub.class}/${sub.id}:${sub.beceriSecimi?.ozellik}/${n}`;
+/** Görev METIN-DUZELT: alt sınıfta seçilen beceriler, yuva sırasıyla; boş yuvada verideki varsayılan (`beceriSecimi`). */
+export const secilenBeceriler = (sub: SubclassDef | undefined, choices?: Record<string, string>): Skill[] =>
+  (sub?.beceriSecimi?.varsayilan ?? []).map((v, i) => choices?.[beceriSecimKey(sub as SubclassDef, i + 1)] || v).filter((s, i, all): s is Skill => isSkill(s) && all.indexOf(s) === i);
+
+/** Kuyruk K48: alt sınıfın ek beceri yetkinlikleri (alt sınıf seviyesinden; Karadul: Persuasion, Deception) ve seçtirdikleri. */
 function subclassSkills(sheet: CharacterSheet): Skill[] {
   const own = sheet.skills ?? [];
   if (isMultiSheet(sheet)) {
@@ -421,24 +427,29 @@ function subclassSkills(sheet: CharacterSheet): Skill[] {
     const extra: Skill[] = [];
     classesOf(sheet).forEach((e, i) => {
       const sub = e.subclassId && e.level >= 3 ? findSubclass(e.classId, e.subclassId) : undefined;
-      for (const s of sub?.ekBeceriler ?? []) if (isSkill(s)) extra.push(s);
+      for (const s of [...(sub?.ekBeceriler ?? []), ...secilenBeceriler(sub, sheet.featureChoices)]) if (isSkill(s)) extra.push(s);
       if (i > 0 && e.ekBeceri && isSkill(e.ekBeceri)) extra.push(e.ekBeceri);
     });
     const add = [...new Set(extra)].filter((s) => !own.includes(s));
     return add.length ? [...own, ...add] : own;
   }
   const sub = sheet.subclassId && sheet.level >= 3 ? findSubclass(sheet.classId, sheet.subclassId) : undefined;
-  const extra = (sub?.ekBeceriler ?? []).filter((s): s is Skill => isSkill(s) && !own.includes(s));
+  const extra = [...(sub?.ekBeceriler ?? []), ...secilenBeceriler(sub, sheet.featureChoices)].filter((s): s is Skill => isSkill(s) && !own.includes(s));
   return extra.length ? [...own, ...extra] : own;
 }
 
-/** Görev KANCA-122: alt sınıfın beceri uzmanlığı (`ekUzmanlik`; alt sınıf seviyesinden, yetkin olunan beceride). */
+/**
+ * Görev KANCA-122: alt sınıfın beceri uzmanlığı (`ekUzmanlik`; alt sınıf seviyesinden, yetkin olunan beceride). Görev METIN-DUZELT:
+ * alt sınıfın seçtirdiği beceride başka kaynaktan zaten yetkinse de (seçim boşa gitmez).
+ */
 function subclassExpertise(sheet: CharacterSheet, skills: Skill[]): Skill[] {
   const own = sheet.expertise ?? [];
   const subs = isMultiSheet(sheet)
     ? classesOf(sheet).map((e) => (e.subclassId && e.level >= 3 ? findSubclass(e.classId, e.subclassId) : undefined))
     : [sheet.subclassId && sheet.level >= 3 ? findSubclass(sheet.classId, sheet.subclassId) : undefined];
-  const extra = subs.flatMap((sub) => sub?.ekUzmanlik ?? []).filter((s): s is Skill => isSkill(s) && skills.includes(s) && !own.includes(s));
+  const baska = [...(sheet.skills ?? []), ...subs.flatMap((sub) => sub?.ekBeceriler ?? []), ...(sheet.classes ?? []).slice(1).map((e) => e.ekBeceri)];
+  const extra = [...subs.flatMap((sub) => sub?.ekUzmanlik ?? []), ...subs.flatMap((sub) => secilenBeceriler(sub, sheet.featureChoices)).filter((s) => baska.includes(s))]
+    .filter((s): s is Skill => isSkill(s) && skills.includes(s) && !own.includes(s));
   return extra.length ? [...own, ...new Set(extra)] : own;
 }
 
@@ -446,7 +457,10 @@ function subclassExpertise(sheet: CharacterSheet, skills: Skill[]): Skill[] {
  * Görev BECERI-SRD (D12): yetkin olunan bütün beceriler: kendi listesi (sınıf, geçmiş, tür, feat) + alt sınıfın ve çoklu sınıfın
  * becerileri. Uzmanlık bunlardan herhangi birine verilebilir (SRD 5.2.1 Expertise: "skill proficiencies").
  */
-export const proficientSkills = (sheet: Pick<CharacterSheet, 'skills' | 'classId' | 'level' | 'subclassId' | 'classes'>): Skill[] => subclassSkills(sheet as CharacterSheet);
+export const proficientSkills = (sheet: Pick<CharacterSheet, 'skills' | 'classId' | 'level' | 'subclassId' | 'classes' | 'featureChoices'>): Skill[] => subclassSkills(sheet as CharacterSheet);
+
+/** Görev METIN-DUZELT: uzman olunan bütün beceriler: seçilenler + alt sınıfın verdikleri (karakter kâğıdındaki işaret). */
+export const expertSkills = (sheet: CharacterSheet): Skill[] => subclassExpertise(sheet, subclassSkills(sheet));
 
 /** Beceri listeleri geçerli mi: bilinen adlar, tekrar yok, uzmanlık yalnızca yetkin olunanlarda. */
 function checkSkills(sheet: CharacterSheet): void {
@@ -481,6 +495,15 @@ function withSoySkills(skills: DerivedStats['skills'], modifiers: Scores, jack: 
   if (!bonus) return skills;
   const out = { ...skills };
   for (const [k, v] of Object.entries(bonus) as Array<[Skill, number]>) out[k] = (out[k] ?? modifiers[SKILLS[k].ability] + jack) + v;
+  return out;
+}
+
+/** Beceri ekleri: alt soy (AS1b) + paket alt sınıfının yetenek eki (KUCUK-MOTOR 2: Peri Cazibesi, en az 0). Ek yoksa undefined. */
+function skillAdds(sheet: CharacterSheet, modifiers: Scores, soy: Partial<Record<Skill, number>> | undefined): Partial<Record<Skill, number>> | undefined {
+  const adds = (isMultiSheet(sheet) ? classesOf(sheet) : [{ classId: sheet.classId, subclassId: sheet.subclassId, level: sheet.level }]).flatMap((e) => packCheckAdds(e.classId, e));
+  if (!adds.length) return soy;
+  const out: Partial<Record<Skill, number>> = { ...soy };
+  for (const { yetenek, ek } of adds) for (const k of SKILL_IDS) if (SKILLS[k].ability === yetenek) out[k] = (out[k] ?? 0) + Math.max(0, modifiers[ek as Ability]);
   return out;
 }
 
@@ -570,6 +593,7 @@ export function deriveStats(raw: CharacterSheet): DerivedStats {
 
   // Save'ler
   const soyEtki = lineageEtki(sheet);
+  const beceriEki = skillAdds(sheet, modifiers, soyEtki?.beceri);
   const saveBonus = sum((e) => e.saveBonus);
   // Görev MC2 (SRD 5.2.1 s. 25): temel kurtarma yetkinliği yalnız ilk sınıftan (ek sınıf kutularında kurtarma yok);
   // özellikten gelen kurtarma yetkinliği (Slippery Mind, Disciplined Survivor…) her sınıfın kendi seviyesinden.
@@ -603,8 +627,8 @@ export function deriveStats(raw: CharacterSheet): DerivedStats {
     saves,
     ...(saveBonus ? { itemSaveBonus: saveBonus } : {}),
     saveProficiencies: [...cls.saves, ...kitSaves.filter((a) => !cls.saves.includes(a))],
-    skills: withSoySkills(((sk) => skillTable(modifiers, prof, sk, subclassExpertise(sheet, sk)))(subclassSkills(sheet)), modifiers, jack, soyEtki?.beceri),
-    ...((): Partial<DerivedStats> => { const own = subclassSkills(sheet); const extra = (Object.keys(soyEtki?.beceri ?? {}) as Skill[]).filter((k) => !own.includes(k)); return extra.length ? { soySkills: extra } : {}; })(),
+    skills: withSoySkills(((sk) => skillTable(modifiers, prof, sk, subclassExpertise(sheet, sk)))(subclassSkills(sheet)), modifiers, jack, beceriEki),
+    ...((): Partial<DerivedStats> => { const own = subclassSkills(sheet); const extra = (Object.keys(beceriEki ?? {}) as Skill[]).filter((k) => !own.includes(k)); return extra.length ? { soySkills: extra } : {}; })(),
     spellSaveDc: castCls?.casting ? 8 + prof + castMod : null,
     spellAttack: castCls?.casting ? prof + castMod : null,
     spellSlots: casting ? casting.slots : spellSlotsFor(cls.id, level),

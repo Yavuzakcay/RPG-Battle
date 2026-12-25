@@ -36,7 +36,7 @@ export const IMZA = {
   // ------------------------------------------------------------------ 1. madde (kullanıcı tablosu)
   scarecrow: {
     zayif: ['fire'], bagisik: ['poison'], durum: ['Charmed', 'Frightened', 'Poisoned', 'Exhaustion'],
-    yetenek: (T) => ({ abilities: [{ id: 'terrifying-glare', en: 'Terrifying Glare', tr: 'Korkutan Bakış', cost: 'action', kind: 'save', save: 'wis', dc: T.dc, rangeFt: 30, conditions: ['Frightened'], noHalf: true, basariBagisik: true }] }),
+    yetenek: (T) => ({ abilities: [{ id: 'terrifying-glare', en: 'Terrifying Glare', tr: 'Korkutan Bakış', cost: 'action', kind: 'save', save: 'wis', dc: T.dc, rangeFt: 30, conditions: ['Frightened'], hedefTurSonu: true, noHalf: true, basariBagisik: true }] }),
     calisan: [['action', 'Terrifying Glare', 'Gördüğü 30 ft içindeki bir yaratık WIS kurtarma zarı atar; kaybeden bir sonraki turunun sonuna dek Frightened olur.',
       'One creature it can see within 30 feet makes a Wisdom saving throw. On a failure, it has the Frightened condition until the end of its next turn.']],
     mek: (T) => ({ kilik: { dc: T.dc } }),
@@ -46,7 +46,7 @@ export const IMZA = {
     bagisik: ['cold'], zayif: ['fire'],
     yeni: [{ ad: 'Chilling Gaze', tr: 'Dondurucu Bakış', kind: 'save', yetenek: 'con', oran: 0.6, zar: 8, tur: 'cold', recharge: 6,
       alan: { shape: 'cone', sizeFt: 30, origin: 'self', targets: 'enemies' },
-      kosul: [{ condition: 'Paralyzed', end: 'turnEnd', rounds: 1, saveEnds: true, maxRounds: 1 }], half: false }],
+      kosul: [{ condition: 'Paralyzed', saveEnds: true, eski: { surum: 201, maxRounds: 1 } }], half: false }],
     calisan: [['action', 'Chilling Gaze (Recharge 6)', '30 ft konideki düşmanlar CON kurtarma zarı atar; kaybeden soğuk hasar alır ve Paralyzed olur, tur sonunda yeniden kurtarma zarı atar.',
       'Each foe in a 30-foot Cone makes a Constitution saving throw. On a failure, it takes Cold damage and has the Paralyzed condition, repeating the save at the end of its turn.']],
     mek: { kamuflaj: { ad: 'Snow Camouflage', zemin: 'snow' } },
@@ -122,7 +122,7 @@ export const IMZA = {
       { id: 'rotting-fist', tr: 'Çürük Yumruk', en: 'Rotting Fist', kind: 'strike', attack: 'Rotting Fist' }],
     calisan: [['action', 'Wail (Recharge 5–6)', '30 ft konideki düşmanlar WIS kurtarma zarı atar; kaybeden psişik hasar alır ve bir tur Frightened olur, başaran yarı hasar alır.',
       'Each foe in a 30-foot Cone makes a Wisdom saving throw. On a failure, it takes Psychic damage and has the Frightened condition for 1 round; on a success, half damage.'],
-      ['legendary', 'Lesser Wail', '30 ft içindeki tek hedef WIS kurtarma zarı atar; kaybeden 3d8 psişik hasar alır ve Frightened olur.', 'One target within 30 feet makes a Wisdom saving throw, taking 3d8 Psychic damage and gaining the Frightened condition on a failure.']],
+      ['legendary', 'Lesser Wail', '30 ft içindeki tek hedef WIS kurtarma zarı atar; kaybeden 3d8 psişik hasar alır ve sonraki savaş turunun sonuna dek Frightened olur; kazanan yarı hasar alır.', 'One target within 30 feet makes a Wisdom saving throw. On a failure it takes 3d8 Psychic damage and has the Frightened condition until the end of the next round; on a success it takes half as much damage only.']],
   },
   'cursed-oathbreaker': {
     durum: uniq(['Frightened', 'Poisoned', 'Exhaustion', ...LANETLI_DURUM]), ...{ bagisik: ['poison'] },
@@ -196,7 +196,7 @@ export const IMZA = {
     bagisik: ['lightning'],
     saldiri: { Bite: { rider: { grapple: { maxSize: 'M' } }, a2: { swallow: { diceFrac: 0.4, type: 'acid', escapeDamage: 30, maxSize: 'M', grappledOnly: true }, tur: 'yutma' } } },
     yeni: [{ ad: 'Shock', tr: 'Çarpma', kind: 'save', yetenek: 'con', oran: 0.9, zar: 10, tur: 'lightning', recharge: 5,
-      alan: { shape: 'emanation', sizeFt: 20, origin: 'self', targets: 'all' }, a2: { effect: { name: 'Çarpma', noReactions: true, sure: 'sourceTurnStart' }, tur: 'etki' } }],
+      alan: { shape: 'emanation', sizeFt: 20, origin: 'self', targets: 'all' }, a2: { effect: { name: 'Çarpma', noReactions: true, sure: 'ownTurnStart', sureEski: { surum: 201, sure: 'sourceTurnStart' } }, tur: 'etki' } }],
     calisan: [['trait', 'Swallow', 'Isırık isabeti Medium ya da küçük hedefi yakalar; yakaladığına ikinci isabette yutar.', 'A Bite hit grapples a Medium or smaller target; a second hit swallows it.'],
       ['action', 'Shock (Recharge 5–6)', '20 ft içindeki yaratıklar CON kurtarma zarı atar; kaybeden yıldırım hasarı alır ve bir sonraki turunun başına dek tepki kullanamaz. Sudaki yıldırım kuralı aynen işler.',
         'Each creature within 20 feet makes a Constitution saving throw, taking Lightning damage and losing its Reaction until the start of the catfish\'s next turn on a failure. Lightning in water spreads as usual.']],
@@ -263,7 +263,7 @@ export const IMZA = {
       ['action', 'Hunting Horn (1/savaş)', 'Boruyu öttürür, üç Azılı Kurt çağırır.', 'It sounds its horn, calling three Tuskwolves.'],
       ['bonus', 'Hide', 'Bonus eylemle Gizlen.', 'It takes the Hide action as a Bonus Action.'],
       ['legendary', 'Vanish', '30 ft uzağa yer değiştirir.', 'It moves 30 feet away without provoking.']],
-    mek: { gizlenZemin: 'forest' },
+    mek: { gizlenZemin: 'forest', isaretZari: '1d8' },
     calisanEk: [['trait', 'Forest Only', 'Bonus eylemle Gizlen yalnız ormanlık zeminde (çalılık, ağaç ya da ağaç dibi).', 'It can take the Hide action as a Bonus Action only on forested ground (brush, a tree, or next to one).']],
   },
 

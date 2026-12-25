@@ -28,6 +28,25 @@ export function kadroSayaclari(k: Kadro, kagitId: string): { canavar: Record<str
   return { canavar, kagit };
 }
 
+/** Kurulum açılınca seçili gelen canavarlar. Nesnenin kendisi durumda kaldıkça kullanıcı seçime dokunmamıştır (her değişiklik yeni nesne üretir). */
+export const VARSAYILAN_SECIM: Record<string, number> = { wolf: 2 };
+/** Kurulum açılınca seçili gelen kâğıt düşmanlar (yok). */
+export const VARSAYILAN_KAGIT: Record<string, number> = {};
+
+export interface DusmanSecimi { canavar: Record<string, number>; kagit: Record<string, number> }
+/**
+ * "Kadrosuyla ekle" sonrası seçim: kadro seçimin üstüne eklenir (en çok 12); seçim hiç değiştirilmemiş varsayılansa onun yerine gelir.
+ * Boss zaten seçiliyse sayısı artmaz.
+ */
+export function kadroSecimi(secim: DusmanSecimi, k: Kadro, kagitId: string): DusmanSecimi {
+  const add = kadroSayaclari(k, kagitId);
+  const canavar = secim.canavar === VARSAYILAN_SECIM && secim.kagit === VARSAYILAN_KAGIT ? {} : { ...secim.canavar };
+  for (const [id, n] of Object.entries(add.canavar)) canavar[id] = Math.min(12, (canavar[id] ?? 0) + n);
+  const kagit = { ...secim.kagit };
+  for (const [id, n] of Object.entries(add.kagit)) kagit[id] = Math.max(kagit[id] ?? 0, n);
+  return { canavar, kagit };
+}
+
 export interface KadroHayvani { key: string; ad: { tr: string; en: string }; monster: Monster }
 /** Kadroların hayvanları: `monster` `canavar` kaydının aynısı, yalnız jetonu kendisinin; adı (motorda Türkçe) savaş planında verilir. */
 export function kadroHayvanlari(monsters: readonly Monster[]): KadroHayvani[] {

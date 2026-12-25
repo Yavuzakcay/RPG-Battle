@@ -266,6 +266,82 @@
       }
      }
     ]
+   },
+   "s201": {
+    "pasif": {
+     "immune": [
+      "Blinded",
+      "Charmed",
+      "Exhaustion",
+      "Frightened",
+      "Grappled",
+      "Paralyzed",
+      "Petrified",
+      "Poisoned",
+      "Prone",
+      "Restrained",
+      "Stunned",
+      "Unconscious"
+     ],
+     "hover": true,
+     "k109": {
+      "hattaDirencsiz": {
+       "hat": "alpha",
+       "tur": "thunder"
+      }
+     }
+    },
+    "ekler": {
+     "Cosmic Fling": {
+      "push": {
+       "mode": "push",
+       "ft": 90
+      },
+      "tur": "itme",
+      "inis": {
+       "radiusFt": 10,
+       "save": {
+        "ability": "dex",
+        "dc": 28
+       },
+       "parts": [
+        {
+         "dice": "6d10",
+         "type": "bludgeoning"
+        },
+        {
+         "dice": "3d8",
+         "type": "force"
+        }
+       ],
+       "prone": true
+      }
+     },
+     "Void-Lightning Strike": {
+      "dropConc": true,
+      "tur": "süre",
+      "effect": {
+       "name": "Void-Lightning Strike",
+       "sure": "sourceTurnStart",
+       "icon": "⚡",
+       "k109": {
+        "noConc": true
+       }
+      }
+     },
+     "Abyssal Swallow": {
+      "swallow": {
+       "dice": "8d6",
+       "type": "acid",
+       "dice2": "6d6",
+       "type2": "psychic",
+       "escapeDamage": 80,
+       "escapeDc": 27,
+       "maxSize": "H"
+      },
+      "tur": "yutma"
+     }
+    }
    }
   },
   "ocean-nightmare": {
@@ -353,6 +429,22 @@
     },
     "kusatma": true,
     "yakalamaSiniri": 8
+   },
+   "s201": {
+    "pasif": {
+     "freeMove": true,
+     "immune": [
+      "Frightened",
+      "Paralyzed",
+      "Restrained"
+     ],
+     "k109": {
+      "hattaDirencsiz": {
+       "hat": "alpha",
+       "tur": "thunder"
+      }
+     }
+    }
    }
   },
   "ocean-nightmare-open-sea": {
@@ -475,6 +567,22 @@
     },
     "kusatma": true,
     "yakalamaSiniri": 8
+   },
+   "s201": {
+    "pasif": {
+     "freeMove": true,
+     "immune": [
+      "Frightened",
+      "Paralyzed",
+      "Restrained"
+     ],
+     "k109": {
+      "hattaDirencsiz": {
+       "hat": "alpha",
+       "tur": "thunder"
+      }
+     }
+    }
    }
   },
   "kozmik-anka": {
@@ -666,6 +774,55 @@
     "duyular": {
      "truesight": 120
     }
+   },
+   "s201": {
+    "auralar": [
+     {
+      "id": "halo-cleanse",
+      "name": "Halo That Burns Veil and Sleep",
+      "radiusFt": 40,
+      "filter": "allies",
+      "trigger": "turnStart",
+      "effect": {
+       "kind": "cleanse",
+       "conditions": [
+        "Frightened",
+        "Unconscious"
+       ]
+      },
+      "cesaret": 0
+     },
+     {
+      "id": "halo-reveal",
+      "name": "Halo That Burns Veil and Sleep",
+      "radiusFt": 40,
+      "filter": "enemies",
+      "trigger": "turnStart",
+      "effect": {
+       "kind": "cleanse",
+       "conditions": [
+        "Invisible"
+       ],
+       "yanilsama": true
+      },
+      "cesaret": 0
+     },
+     {
+      "id": "halo-reveal",
+      "name": "Halo That Burns Veil and Sleep",
+      "radiusFt": 40,
+      "filter": "enemies",
+      "trigger": "enter",
+      "effect": {
+       "kind": "cleanse",
+       "conditions": [
+        "Invisible"
+       ],
+       "yanilsama": true
+      },
+      "cesaret": 0
+     }
+    ]
    }
   },
   "kozmik-anka-savas": {
@@ -857,6 +1014,55 @@
     "duyular": {
      "truesight": 120
     }
+   },
+   "s201": {
+    "auralar": [
+     {
+      "id": "halo-cleanse",
+      "name": "Halo That Burns Veil and Sleep",
+      "radiusFt": 40,
+      "filter": "allies",
+      "trigger": "turnStart",
+      "effect": {
+       "kind": "cleanse",
+       "conditions": [
+        "Frightened",
+        "Unconscious"
+       ]
+      },
+      "cesaret": 0
+     },
+     {
+      "id": "halo-reveal",
+      "name": "Halo That Burns Veil and Sleep",
+      "radiusFt": 40,
+      "filter": "enemies",
+      "trigger": "turnStart",
+      "effect": {
+       "kind": "cleanse",
+       "conditions": [
+        "Invisible"
+       ],
+       "yanilsama": true
+      },
+      "cesaret": 0
+     },
+     {
+      "id": "halo-reveal",
+      "name": "Halo That Burns Veil and Sleep",
+      "radiusFt": 40,
+      "filter": "enemies",
+      "trigger": "enter",
+      "effect": {
+       "kind": "cleanse",
+       "conditions": [
+        "Invisible"
+       ],
+       "yanilsama": true
+      },
+      "cesaret": 0
+     }
+    ]
    }
   },
   "dragon-of-hexonia-a": {
@@ -1334,6 +1540,36 @@
    },
    "eskiAdlar": {
     "Psychic Breath": "Jade Beam"
+   },
+   "s201": {
+    "auralar": [
+     {
+      "id": "attr20-int",
+      "name": "Attribute 20 Lock (INT)",
+      "radiusFt": 60,
+      "filter": "enemies",
+      "trigger": "turnStart",
+      "effect": {
+       "kind": "cleanse",
+       "conditions": [
+        "Invisible"
+       ],
+       "yanilsama": true
+      },
+      "cesaret": 0
+     }
+    ],
+    "baslangic": [
+     {
+      "tur": 100000,
+      "etki": {
+       "name": "Attribute 20 Lock",
+       "icon": "🧠",
+       "hitDie": "1d8",
+       "hitType": "psychic"
+      }
+     }
+    ]
    }
   },
   "deltawyrm": {
@@ -1403,6 +1639,36 @@
    },
    "eskiAdlar": {
     "Psychic Breath": "Jade Beam"
+   },
+   "s201": {
+    "auralar": [
+     {
+      "id": "attr20-int",
+      "name": "Attribute 20 Lock (INT)",
+      "radiusFt": 60,
+      "filter": "enemies",
+      "trigger": "turnStart",
+      "effect": {
+       "kind": "cleanse",
+       "conditions": [
+        "Invisible"
+       ],
+       "yanilsama": true
+      },
+      "cesaret": 0
+     }
+    ],
+    "baslangic": [
+     {
+      "tur": 100000,
+      "etki": {
+       "name": "Attribute 20 Lock",
+       "icon": "🧠",
+       "hitDie": "1d8",
+       "hitType": "psychic"
+      }
+     }
+    ]
    }
   },
   "hydraxe": {
@@ -2506,6 +2772,23 @@
    },
    "eskiAdlar": {
     "Force Breath": "Violet Soundwave"
+   },
+   "s201": {
+    "ozel": {
+     "binekBag": {
+      "name": "Mücevher Binek Bağı",
+      "etki": {
+       "resist": [
+        "force"
+       ],
+       "icon": "💎",
+       "fallMult": 0,
+       "immuneDamage": [
+        "force"
+       ]
+      }
+     }
+    }
    }
   },
   "gammawyrm": {
@@ -2566,6 +2849,23 @@
    },
    "eskiAdlar": {
     "Force Breath": "Violet Soundwave"
+   },
+   "s201": {
+    "ozel": {
+     "binekBag": {
+      "name": "Mücevher Binek Bağı",
+      "etki": {
+       "resist": [
+        "force"
+       ],
+       "icon": "💎",
+       "fallMult": 0,
+       "immuneDamage": [
+        "force"
+       ]
+      }
+     }
+    }
    }
   },
   "stormer": {
@@ -2693,6 +2993,19 @@
       "spec": {
        "light": 1,
        "targets": "all"
+      }
+     }
+    }
+   },
+   "s201": {
+    "yetenekler": {
+     "golden-judgment": {
+      "area": {
+       "shape": "cylinder",
+       "sizeFt": 10,
+       "origin": "point",
+       "rangeFt": 60,
+       "heightFt": 40
       }
      }
     }
@@ -2902,7 +3215,11 @@
      "effect": {
       "name": "Çarpma",
       "noReactions": true,
-      "sure": "sourceTurnStart"
+      "sure": "ownTurnStart",
+      "sureEski": {
+       "surum": 201,
+       "sure": "sourceTurnStart"
+      }
      },
      "tur": "etki"
     }
@@ -3214,7 +3531,8 @@
   "horned-huntsman": {
    "ozel": {
     "yeni": {
-     "gizlenZemin": "forest"
+     "gizlenZemin": "forest",
+     "isaretZari": "1d8"
     }
    }
   },

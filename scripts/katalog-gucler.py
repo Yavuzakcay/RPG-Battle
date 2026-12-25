@@ -275,6 +275,45 @@ for hat, ids in G2['kimlikler'].items():
             e.setdefault('ekler', {})['Tidal Surge'] = {"push": {"mode": "push", "ft": dg['itmeFt'][evre]}, "tur": "dalga"}
             e.setdefault('alanBirak', {})['Tidal Surge'] = {"yuzey": {"kind": "water", "rounds": dg['suTur']}}
 
+# ---------------------------------------------------------------- METIN-DUZELT PR B (kural sürümü 201): `s201` katmanı
+# 201+ savaşta `s201` anahtarları 132 birleşik kaydın aynı üst anahtarlarının yerine geçer (200 ve altı aynen; katalog109Data.ts gucOf).
+def cur201(mid, key):
+    e = C.get(mid, {})
+    return copy.deepcopy(e.get('s132', {}).get(key, e.get('s110', {}).get(key, e.get(key))))
+def put201(mid, key, value):
+    C.setdefault(mid, {}).setdefault('s201', {})[key] = value
+# Deltanite, Deltazar Attribute 20 Lock: 1d8 psişik saldırılarına eklenir (açığa çıkarırken bir kez değil); yanılsamaları da dağıtır.
+for mid in ['deltadrake', 'deltawyrm']:
+    a201 = cur201(mid, 'auralar')
+    for a in a201:
+        if a['id'] == 'attr20-int': a['effect'] = {"kind": "cleanse", "conditions": ["Invisible"], "yanilsama": True}
+    put201(mid, 'auralar', a201)
+    put201(mid, 'baslangic', [*(cur201(mid, 'baslangic') or []), {"tur": 100000, "etki": {"name": "Attribute 20 Lock", "icon": "🧠", "hitDie": "1d8", "hitType": "psychic"}}])
+# Gammanite, Gammazar Attribute 20 Lock: taşıdığı binici kuvvet hasarına bağışık.
+for mid in ['gammadrake', 'gammawyrm']:
+    o = cur201(mid, 'ozel') or {}
+    b = o.get('binekBag', {})
+    put201(mid, 'ozel', {**o, "binekBag": {**b, "etki": {**b.get('etki', {}), "immuneDamage": ["force"]}}})
+# Cosmic Phoenix Halo That Burns Veil and Sleep: düşmanın yanılsamaları da dağılır.
+for mid in ['kozmik-anka', 'kozmik-anka-savas']:
+    a201 = cur201(mid, 'auralar')
+    for a in a201:
+        if a['id'] == 'halo-reveal': a['effect'] = {**a['effect'], "yanilsama": True}
+    put201(mid, 'auralar', a201)
+# Alpha Resonance: Alfa hattının gök gürültüsü hasarında direnç yok.
+for mid in ['ocean-nightmare', 'ocean-nightmare-open-sea', 'titan-of-nightmare']:
+    pas = cur201(mid, 'pasif') or {}
+    put201(mid, 'pasif', {**pas, "k109": {**pas.get('k109', {}), "hattaDirencsiz": {"hat": "alpha", "tur": "thunder"}}})
+# Titan of Nightmare: Cosmic Fling'in iniş yeri (10 ft) ve Void-Lightning Strike'ın konsantrasyon yasağı (Titan'ın sonraki turuna dek).
+ek201 = cur201('titan-of-nightmare', 'ekler')
+ek201['Cosmic Fling'] = {**ek201['Cosmic Fling'], "inis": {"radiusFt": 10, "save": {"ability": "dex", "dc": 28}, "parts": [{"dice": "6d10", "type": "bludgeoning"}, {"dice": "3d8", "type": "force"}], "prone": True}}
+ek201['Void-Lightning Strike'] = {**ek201['Void-Lightning Strike'], "effect": fx("Void-Lightning Strike", "sourceTurnStart", icon="⚡", k109={"noConc": True})}
+put201('titan-of-nightmare', 'ekler', ek201)
+# Lightaur Altın Yargı Sütunu: kartı ve bıraktığı taşın kartı 10 ft yarıçap yazıyor (109–200'da 20 ft idi).
+yt201 = cur201('lightaur', 'yetenekler')
+yt201['golden-judgment']['area']['sizeFt'] = 10
+put201('lightaur', 'yetenekler', yt201)
+
 # Görev KARA-MALEK-KAGIT: kâğıt bossların kendi kaydı (`bossProfili.katalog` = kâğıt kimliği) bu betikte üretilmez; dosyadaki satır korunur.
 _eski = json.load(open('data/katalog-gucler.json', encoding='utf-8'))['canavarlar']
 for kid, k in json.load(open('data/kagit-dusmanlar.json', encoding='utf-8'))['kagitlar'].items():

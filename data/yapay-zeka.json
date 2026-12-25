@@ -127,6 +127,15 @@
     "siperDene": 4,
     "siperYakinFt": 30
   },
+  "yz199": {
+    "_aciklama": "Görev KUCUK-MOTOR 2 (kural sürümü 199; paket/p199.ts, tepki yuvaKalkani, Siper Ezgisi): bu kadardan az ve öldürmeyen hasarda büyü yuvası harcanması önerilmez. Yeten en küçük yuva, yetmiyorsa en büyüğü önerilir.",
+    "yuvaKalkaniEnAz": 10
+  },
+  "yz202": {
+    "_aciklama": "Görev KUCUK-MOTOR 3 (kural sürümü 202; ai/kucukMotor202.ts). sisTur: savaşın kalan süresi (düşmanların canı / partinin bir turluk beklenen hasarı) bu kadar tur ya da çoksa ya da canı sisCan oranına düştüyse savaş boyu görünmezliğe (Düşün Sisi) eylemini harcar; yoksa yalnız saldırısı zayıf kalacak turda (vuramıyor ya da Sneak Attack tutmuyor).",
+    "sisTur": 6,
+    "sisCan": 0.5
+  },
   "k173": {
     "_aciklama": "Görev YZ-DONUK-HAVA (kural sürümü 173; yalnız yapay zekâ, iki taraf; ai/kilit173.ts): yaratık art arda kilitTur tur hiçbir düşmana hasar verememiş ve yaklaşamamışsa hayatta kalacağı en ucuz yolu arar ve yolu kesen paneli (kendi tarafının duvarı dahil) kırar. panelFt: tam canlı bir duvar panelini kırmanın yol maliyeti (kalan can oranıyla). hasarFt: beklenen alan hasarı canının tamamı kadarsa yol maliyeti (oranla). aramaFt: en uzun yol.",
     "kilitTur": 2,

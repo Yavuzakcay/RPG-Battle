@@ -8,7 +8,7 @@ import { sheetClassName } from '../../ui/classLabel';
 import { classes, getRace, spells as allSpells, aciklamaOf } from '../../data';
 import srdSpecies from '../../../data/srd/species.json';
 import { ABILITIES, type Ability } from '../../rules/abilities';
-import { deriveStats, finalScores, proficientSkills, type CharacterSheet } from '../../rules/stats';
+import { deriveStats, finalScores, expertSkills, proficientSkills, sheetArmorProficient, type CharacterSheet } from '../../rules/stats';
 import { SKILLS, SKILL_IDS, skillBonus, type Skill } from '../../rules/skills';
 import { backgroundOf } from '../../rules/backgrounds';
 import { gainedFeatures } from '../../rules/classFeatures';
@@ -35,7 +35,8 @@ export interface SheetModel {
   attacks: Array<{ name: string; attack: number; damage: string; type: string }>;
   features: Array<{ name: string; level: number; text: string; from: 'class' | 'subclass' | 'species' }>;
   spells: null | { dc: number | null; attack: number | null; slots: number[]; groups: Array<{ level: number; list: Array<{ name: string; comps: string }> }> };
-  gear: { armor: string; shield: boolean; weapons: string[]; items: string[]; weight: number; capacity: number } ;
+  gear: { armor: string; shield: boolean; weapons: string[]; items: string[]; weight: number; capacity: number;
+    /** Zırh ve kalkan eğitimi (sınıf + alt sınıf; KUCUK-MOTOR 3). */ training: Array<'light' | 'medium' | 'heavy' | 'shield'> };
   alignment: string | null;
   /** Görev HEROIC-INSPIRATION-TAM: kayıtlı (ya da dinlenmiş) durumda Heroic Inspiration var mı. */
   heroic: boolean;
@@ -67,7 +68,7 @@ export function sheetModel(c: SavedCharacter, lang: Lang, opts: { carryRule?: Ca
   // Görev BECERI-SRD (D15): bonus savaştaki ortak yoldan (`skillBonus`: yetkin olunmayan beceride Jack of All Trades); yetkinlik
   // alt sınıf ve çoklu sınıf becerileri dahil (`proficientSkills`), alt soy eki yetkinlik sayılmaz.
   const prof = new Set(proficientSkills(sheet));
-  const exp = new Set(sheet.expertise ?? []);
+  const exp = new Set(expertSkills(sheet));
   const skills = SKILL_IDS.map((s) => ({ skill: s, name: SKILLS[s].name, bonus: skillBonus(d, s), proficient: prof.has(s), expertise: exp.has(s) }));
   const passive = 10 + skillBonus(d, 'perception');
   // Silah satırları: savaşçının saldırı seçenekleri (aynı hesap: yeterlilik, yetenek, büyülü bonus).
@@ -115,7 +116,8 @@ export function sheetModel(c: SavedCharacter, lang: Lang, opts: { carryRule?: Ca
     proficiency: d.proficiency, ac: d.ac, maxHp: d.maxHp, speed: d.speed, initiative: d.initiative, passivePerception: passive,
     saves: ABILITIES.map((ab) => ({ ability: ab, bonus: d.saves[ab], proficient: d.saveProficiencies.includes(ab) })),
     skills, attacks, features, spells: spellsBlock,
-    gear: { armor: sheet.armorName, shield: sheet.shield, weapons: (sheet.weapons ?? []).map((w) => (w.enchant ? `${w.name} +${w.enchant}` : w.name)), items: sheet.itemNames, weight: load.weight, capacity: load.capacity },
+    gear: { armor: sheet.armorName, shield: sheet.shield, weapons: (sheet.weapons ?? []).map((w) => (w.enchant ? `${w.name} +${w.enchant}` : w.name)), items: sheet.itemNames, weight: load.weight, capacity: load.capacity,
+      training: (['light', 'medium', 'heavy', 'shield'] as const).filter((x) => sheetArmorProficient(sheet, x)) },
     alignment: a, heroic: (() => { try { return hasHeroic(currentStatus(sheet, c.status)); } catch { return false; } })(), story: filledStory(c.hikaye).map(([field, text]) => ({ field, text })), missing,
   };
 }

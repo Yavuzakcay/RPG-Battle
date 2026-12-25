@@ -1,7 +1,9 @@
 /** Karakterin silahından saldırı seçeneği üretir (saldırı bonusu, hasar zarı, hasar türü, etiket). */
 import { invocationKit } from '../rules/invocations';
-import { armor, getClass, getRace, weapons, type Weapon } from '../data';
+import { armor, getClass, getProgression, getRace, weapons, type Weapon } from '../data';
 import { classKit } from '../rules/classFeatures';
+import { findSubclass } from '../rules/subclasses';
+import { classesOf } from '../rules/mcHook';
 import { deriveStats, type CharacterSheet } from '../rules/stats';
 import { featEffects, sheetFeats } from '../rules/advancement';
 import { activeMasteries, masteryWorks, sheetWeaponProficient, weaponMasteryId } from '../rules/mastery';
@@ -11,6 +13,12 @@ import type { AttackOption } from './types';
 
 /** Seçeneğin kullanımı: ana el (yakın dövüş ya da menzilli), fırlatma, yan el (Light ek saldırısı). */
 type Use = 'main' | 'thrown' | 'offhand';
+
+/** KUCUK-MOTOR 3 (paket `yetkinlik.yakinSilah`): alt sınıf yakın dövüş silahıyla CHA kullandırıyor mu (özelliğin etkin seviyesinden). */
+function yakinCha(classId: string, subclassId: string | undefined, level: number): boolean {
+  const f = subclassId ? findSubclass(classId, subclassId)?.features.find((x) => x.ilkeller?.some((q) => q.tur === 'yetkinlik' && q.yakinSilah === 'cha')) : undefined;
+  return !!f && Math.max(f.level, getProgression(classId).subclassLevel ?? 3) <= level;
+}
 
 function optionFor(sheet: CharacterSheet, weaponName: string, enchant: number, use: Use): AttackOption {
   const weapon = weapons.find((w) => w.name === weaponName);
@@ -25,11 +33,15 @@ function optionFor(sheet: CharacterSheet, weaponName: string, enchant: number, u
   const pact = !weapon.ranged && use !== 'offhand' && sheet.pactWeapon === weapon.name
     // Görev MC4: çoklu sınıfta Invocation veren sınıfın kendi seviyesiyle.
     && (isMultiSheet(sheet) ? mcImpl().invocations(sheet) : invocationKit(sheet.classId, sheet.level, sheet.invocations)).pactWeapon;
-  const mod = pact ? d.modifiers.cha : weapon.finesse || ma
+  const mod0 = pact ? d.modifiers.cha : weapon.finesse || ma
     ? Math.max(d.modifiers.str, d.modifiers.dex)
     : weapon.ranged
       ? d.modifiers.dex
       : d.modifiers.str;
+  // KUCUK-MOTOR 3 (Kargış Bağı): yakın dövüş silahıyla (fırlatma ve yan el dahil) CHA, yüksekse. Karakter verisi: sürümsüz.
+  const cha = !pact && !weapon.ranged && d.modifiers.cha > mod0
+    && classesOf(sheet).some((e) => yakinCha(e.classId, e.subclassId, e.level));
+  const mod = cha ? d.modifiers.cha : mod0;
   // Görev MC4: çoklu sınıfta MC2 yetkinliği (ilk sınıf + ek sınıf kutuları); tek sınıfta aynı işlev.
   const proficient = pact || sheetWeaponProficient(sheet, weapon);
   const feats = featEffects(sheetFeats(sheet));
@@ -69,7 +81,7 @@ function optionFor(sheet: CharacterSheet, weaponName: string, enchant: number, u
     weaponId: weapon.id,
     abilityMod: mod,
     // Saldırının yeteneği (Rage hasarı, Reckless Attack): Finesse'te yüksek olanı, eşitse STR.
-    ability: weapon.finesse || ma ? (d.modifiers.str >= d.modifiers.dex ? 'str' : 'dex') : weapon.ranged ? 'dex' : 'str',
+    ability: cha ? 'cha' : weapon.finesse || ma ? (d.modifiers.str >= d.modifiers.dex ? 'str' : 'dex') : weapon.ranged ? 'dex' : 'str',
     ...(mastery ? {
       mastery,
       weaponDamage: withBonus(dice, enchant),

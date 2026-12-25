@@ -30,8 +30,9 @@ describe('Game Master boss seçicisi', () => {
     expect(satir(m, 'haris')).toContain('Haris kadrosuyla ekle: Glabrezu, Horned Devil, Balor, Haris&#x27;in Kuzgunu');
     expect(satir(m, 'hodbin')).toContain('tek başına savaşır');
     expect(satir(m, 'mora')).toContain('CR 21');
-    expect(satir(m, 'mora')).not.toContain('tahmini');
-    expect(satir(m, 'haris')).toContain('tahmini CR 8');
+    expect(satir(m, 'mora')).not.toContain('seviye');
+    for (const [id, n] of [['haris', 20], ['hasid', 18], ['gazab', 12]] as const) expect(satir(m, id), id).toContain(`· ${n}. seviye`);
+    expect(satir(m, 'haris')).not.toContain('CR');
   });
   it('EN arayüz', async () => {
     await loadLang('en');
@@ -40,6 +41,7 @@ describe('Game Master boss seçicisi', () => {
       const m = html();
       expect(satir(m, 'haris')).toContain('Add with retinue');
       expect(satir(m, 'haris')).toContain('Haris&#x27;s Raven');
+      expect(satir(m, 'haris')).toContain('· Level 20');
       expect(satir(m, 'hex')).toContain('nearly unbeatable');
       expect(grup(m, 'iblis')).toContain('Demons');
     } finally { setLang('tr'); }

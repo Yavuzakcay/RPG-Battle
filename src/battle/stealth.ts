@@ -16,7 +16,8 @@
 import { GEM2, gemStormVeilOn } from './gemTam2Core';
 import { sizeRank } from './forced';
 import { adjacentFt, hexToFt, withinFt } from '../rules/hexScale';
-import { checkBase, ruleVersion } from './ruleVersion';
+import { checkBase, checkBasePasif, ruleVersion } from './ruleVersion';
+import { ilkKontrol } from './ilkZar';
 import { gemCheckAdv, soyCheckDis } from './soyEtki';
 import { searchZoneEvents } from './hiddenZones';
 import { extrasTotal, rollExtras } from '../rules/attack';
@@ -48,6 +49,7 @@ import { karar104On } from './karar104Surum';
 import { yakindaOn } from './yakindaSurum';
 import { registerGorulenYer, registerPassivePerception } from './moduleHooks';
 import { menzil166, uzak166 } from './mesafe166';
+import { metinDuzelt2On } from './metinDuzelt2Surum';
 
 /** SRD 5.2.1 Hide eyleminin zorluğu (data/stealth.json). */
 export const HIDE_DC: number = stealthJson.dc;
@@ -122,7 +124,7 @@ export function passivePerception(state: BattleState, watcher: Combatant, at: Of
   // GENEL96 F11 (sürüm 96+; SRD 5.2.1 s. 186 Passive Perception): Algı kontrolündeki avantaj +5, dezavantaj −5; kaynaklar tek
   // kipte birleşir (görmeye dayalı hafif örtü/loş, alt soy, Poisoned, Frightened; Enhance Ability, Rage gibi avantajlar).
   if (genel96On(state)) {
-    const mode = checkMode(watcher, 'perception', checkBase(state, watcher, light > 0 ? 'disadvantage' : 'normal', 'perception'));
+    const mode = checkMode(watcher, 'perception', checkBasePasif(state, watcher, light > 0 ? 'disadvantage' : 'normal', 'perception'));
     return stealthJson.passivePerceptionBase + skillBonus(watcher, 'perception') - dark - distracted + (mode === 'advantage' ? 5 : mode === 'disadvantage' ? -5 : 0);
   }
   return stealthJson.passivePerceptionBase + skillBonus(watcher, 'perception') - dark - distracted - light - soyDis;
@@ -260,7 +262,9 @@ export function executeHide(state: BattleState, actor: Combatant, rng: Rng): Com
     ...(te99On(state) && checkMode(actor, 'stealth') === 'disadvantage'
       ? [{ effect: 'disadvantage' as const, reason: (actor.effects ?? []).find((e) => e.checkDis?.includes('dex'))?.name ?? 'Dezavantaj' }] : []),
     // Kuyruk 16 K16E (kural sürümü 2): korkan yaratık (kaynak görüş hattında) yetenek kontrolünde dezavantajlı.
-    ...(checkBase(state, actor) === 'disadvantage' ? [{ effect: 'disadvantage' as const, reason: 'Frightened' }] : []),
+    ...(checkBasePasif(state, actor) === 'disadvantage' ? [{ effect: 'disadvantage' as const, reason: 'Frightened' }] : []),
+    // Görev METIN-DUZELT (200+): Yıldız Falı'nın ilk zarı Gizlen'de de.
+    ...ilkKontrol(actor),
     // Kuyruk AS1b (sürüm 71+ alt soy etkisi): Gizlen kontrolü dezavantajı (Blue, Storm; karanlıkta Parlayan Ruh).
     ...(soyCheckDis(state, actor, 'stealth') ? [{ effect: 'disadvantage' as const, reason: 'Alt soy' }] : []),
     // Görev GEM-TAM Faz 1 (132+): Alfa Sea Camouflage (suda Gizlen avantajı; süren etkinin `checkAdvSkill` kaydı).
@@ -443,6 +447,8 @@ export function revealEvent(before: BattleState, after: BattleState, cmd: Comman
   if ((!reason && !v188) || !was?.hidden) return null;
   const me = after.combatants[cmd.actorId];
   if (after.status !== 'active' || !me?.hidden) return null;
+  // Görev METIN-DUZELT PR B (201+): "gizliliğin bozulmaz" diyen eşya gücü (Sessiz Kesim) saldırı komutunda da; eskiden yalnız tepki ve ek vuruşta.
+  if (metinDuzelt2On(before) && cmd.type !== 'cast_spell' && events.some((e) => e.type === 'attack_resolved' && e.actorId === cmd.actorId) && keepsHidden136(after, cmd.actorId, [...events])) return null;
   // Kuyruk 18 H3: Supreme Sneak (Stealth Attack): hedefe göre ¾ ya da tam siperde saldıran gizli kalır (SRD: turun
   // sonunda siper; yaklaşık: saldırı anında). Anahtar supremeSneak (kural sürümü 14).
   if (cmd.type === 'attack' && cmd.cunning?.includes('stealth') && globalRule(before, 'supremeSneak')) {

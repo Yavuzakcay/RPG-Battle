@@ -1,4 +1,5 @@
 /** Haritalı savaş: yerleştirme, savaşı başlatma ve yürüme. */
+import { metinDuzelt2On } from './metinDuzelt2Surum';
 import { govde158On } from './govde158Surum';
 import { kalan100On } from './kalan100Surum';
 import { karar101On } from './karar101Surum';
@@ -13,6 +14,7 @@ import { solidBarrierAt } from './barriers';
 import { sizeRank } from './forced';
 import { genel96On } from './genel96Surum';
 import { rollSkillCheck } from './checks';
+import { omuzTepkisi } from './effectDice';
 import { interposeCost } from './arcaneHand';
 import { globalRule } from './ruleControl';
 import { buyuKimlikle } from '../data';
@@ -420,7 +422,9 @@ function hexCostFn(state: BattleState, actor: Combatant, dyn?: AltRef): (h: Offs
   // Görev KALAN100 (100+; SRD 5.2.1 s. 182 Grappled "Movable": "every foot of movement costs it 1 extra foot unless you are Tiny or
   // two or more sizes smaller than it"): Tiny ya da iki+ boy küçük yakalanan ek maliyet istemez.
   const k100 = kalan100On(state);
-  const dragging = !actor.traits?.includes('abduct') && Object.values(state.combatants).some((c) => c.grapple?.by === actor.id && !(wrestler && sizeRank(c.size) <= sizeRank(actor.size))
+  // Görev METIN-DUZELT PR B (201+): sırtındaki yapışmış binici sürüklenmiş sayılmaz (Lake Horse).
+  const sirtinda = metinDuzelt2On(state);
+  const dragging = !actor.traits?.includes('abduct') && Object.values(state.combatants).some((c) => c.grapple?.by === actor.id && !(sirtinda && c.riding === actor.id) && !(wrestler && sizeRank(c.size) <= sizeRank(actor.size))
     && !(k100 && (c.size === 'T' || sizeRank(c.size) <= sizeRank(actor.size) - 2)));
   const enemyAt = new Map<string, Combatant>();
   // Kuyruk K71c (sürüm 58+): yalnız yürüyenin düzeylerini (bandını) kaplayan düşman yolu keser; uçan düşmanın üstünden
@@ -1091,7 +1095,7 @@ function executeIslandJump(state: BattleState, actor: Combatant, from: Offset, t
   const events: BattleEvent[] = [{
     type: 'jump_check', actorId: actor.id, from, to, skill: risk.skill, d20: roll.d20, natural: roll.natural,
     total: roll.total, dc: risk.dc, over: risk.over.length, outcome: roll.outcome,
-  }];
+  }, ...omuzTepkisi(roll.extra)];
   if (roll.outcome === 'fell') {
     // Uzun atlamada yolun ortasında düşer.
     const at = risk.over[Math.floor((risk.over.length - 1) / 2)] as Offset;

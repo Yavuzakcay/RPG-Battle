@@ -118,5 +118,7 @@ export function itemAttackPlus(actor: Combatant, option: AttackOption, on: boole
   const plus = Math.max(0, ...fx.map((e) => e.weaponPlus ?? 0));
   const floor = Math.max(0, ...fx.map((e) => e.strFloor ?? 0));
   const str = option.ability === 'str' && floor > actor.strScore ? Math.floor((floor - 10) / 2) - Math.floor((actor.strScore - 10) / 2) : 0;
-  return plus + Math.max(0, str);
+  // Kargış Bağı (CHA ile vuran): iksirin STR'si daha yüksekse fark kadar.
+  const cha = option.ability === 'cha' && floor > 0 ? Math.floor((floor - 10) / 2) - (option.abilityMod ?? 0) : 0;
+  return plus + Math.max(0, str, cha);
 }

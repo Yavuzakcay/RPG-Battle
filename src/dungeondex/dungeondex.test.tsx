@@ -172,7 +172,7 @@ describe('Dungeondex kataloğu', () => {
     for (const id of ['hex', 'tarvok']) expect(cv.find((x) => x.id === id)!.sections[0]!.rows.some((r) => r.name === 'Zihin Bükücü'), id).toBe(false);
   }, 90_000); // Savaş motorunun ilk içe aktarımı paralel koşuda 30 sn'yi aşabiliyor (yalnız bu test motoru yükler).
 
-  it('UNUTULANLAR-1: sekiz iblis ve sekiz melek kartı; etiket, tahmini CR ve değerler kâğıttan, imza silahı iki dilde', async () => {
+  it('UNUTULANLAR-1: sekiz iblis ve sekiz melek kartı; etiket, seviye (CR yazmaz) ve değerler kâğıttan, imza silahı iki dilde', async () => {
     const { kagitBosslar, sheetFoeCombatant, sheetFoeCr } = await import('../app/sheetFoe');
     const mahser = kagitBosslar().filter((b) => b.grup === 'iblis' || b.grup === 'melek');
     expect(mahser).toHaveLength(16);
@@ -182,8 +182,9 @@ describe('Dungeondex kataloğu', () => {
       const c = sheetFoeCombatant(b.sheet, { id }), cr = sheetFoeCr(b.sheet).cr;
       const facts = Object.fromEntries(e.facts);
       expect(e.name, id).toBe(b.sheet.name);
-      expect(e.header, id).toBe(`Büyük İnsansı · CR ${cr} (tahmini)`);
-      expect([taslak.header, taslak.f.cr, taslak.f.type], id).toEqual([`CR ${cr} (tahmini)`, e.f.cr, e.f.type]);
+      expect(e.header, id).toBe(`Büyük İnsansı · ${b.sheet.level}. seviye`);
+      expect(e.sort, id).toBe(`${cr.padStart(6, '0')}${b.sheet.name}`);
+      expect([taslak.header, taslak.f.cr, taslak.f.type, taslak.sort], id).toEqual([`${b.sheet.level}. seviye`, e.f.cr, e.f.type, e.sort]);
       expect([facts['AC'], facts['HP']], id).toEqual([String(c.ac), String(c.maxHp)]);
       expect([e.tags, taslak.tags], id).toEqual([[b.grup === 'iblis' ? 'İblis' : 'Melek'], [b.grup === 'iblis' ? 'İblis' : 'Melek']]);
       expect(e.img, id).toMatch(b.grup === 'iblis' ? new RegExp(`^boss/iblis-${id}\\.webp$`) : /^boss\/melek-.+\.webp$/);

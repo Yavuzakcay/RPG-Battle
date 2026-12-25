@@ -222,7 +222,11 @@
         "ability": "con",
         "dc": 13
        },
-       "maxRounds": 1
+       "maxRounds": 10,
+       "eski": {
+        "surum": 201,
+        "maxRounds": 1
+       }
       }
      ],
      "status": "uygulandı"
@@ -5147,7 +5151,11 @@
      "effect": {
       "name": "Çarpma",
       "noReactions": true,
-      "sure": "sourceTurnStart"
+      "sure": "ownTurnStart",
+      "sureEski": {
+       "surum": 201,
+       "sure": "sourceTurnStart"
+      }
      },
      "tur": "etki"
     }
@@ -5237,7 +5245,8 @@
   "horned-huntsman": {
    "ozel": {
     "yeni": {
-     "gizlenZemin": "forest"
+     "gizlenZemin": "forest",
+     "isaretZari": "1d8"
     }
    }
   },

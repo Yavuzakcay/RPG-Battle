@@ -40,7 +40,7 @@ import { isInside, type Offset } from '../../rules/hex';
 import type { Ability } from '../../rules/abilities';
 import type { ActiveEffect, BattleEvent, BattleState, Combatant, DamageEffect, SpellZone } from '../types';
 import { escapeHex } from './kacis';
-import { alive, canPay, costOf, dcOf, flatNum, formul, resKey, usedKey, val, type Ilkel, type PaketOzellik } from './core';
+import { alive, canPay, costOf, dcOf, flatNum, formul, resKey, sonrakiTurSonu, usedKey, val, type Ilkel, type PaketOzellik } from './core';
 import { ftToHex, hexToFt, adjacentFt } from '../../rules/hexScale';
 import { yakindaOn } from '../yakindaSurum';
 import { temizlikOn } from '../temizlikSurum';
@@ -60,7 +60,7 @@ const foesOf = (state: BattleState, a: Combatant) => Object.values(state.combata
 const SHAPES: Record<string, Pick<AreaTargetSpec, 'shape' | 'origin'>> = {
   koni: { shape: 'cone', origin: 'self' }, cizgi: { shape: 'line', origin: 'self' }, yayilim: { shape: 'emanation', origin: 'self' }, kure: { shape: 'sphere', origin: 'point' },
 };
-const untilRounds = (state: BattleState, n: unknown): Partial<ActiveEffect> => (n === 'kalici' ? {} : { until: state.round + (typeof n === 'number' ? n : 1) - 1 });
+const untilRounds = (state: BattleState, n: unknown, targetId = ''): Partial<ActiveEffect> => (n === 'kalici' ? {} : n === 'hedefSonrakiTurSonu' ? sonrakiTurSonu(state, targetId) : { until: state.round + (typeof n === 'number' ? n : 1) - 1 });
 
 /** Görev TEMIZLIK-DND D (137): duvar ve siperi aşan alan: altıgenlerdeki bütün hedefler (görüş/siper denetimi yok, siper 0). */
 function duvarAsarReached(state: BattleState, a: Combatant, spec: AreaTargetSpec, hexes: Offset[]): Array<{ c: Combatant; cover: number }> {
@@ -84,17 +84,17 @@ function dagitEvents(state: BattleState, hexes: Offset[], what: string[]): Battl
 }
 
 /** Alanın tanımı (paket alanları). */
-export function areaSpecOf(p: Record<string, unknown>): AreaTargetSpec {
+export function areaSpecOf(p: Record<string, unknown>, a?: Combatant): AreaTargetSpec {
   const sh = SHAPES[p.sekil as string] ?? SHAPES.yayilim!;
   // YAKINDA-SIFIR Tur 5 (136 verisi): `herkes`: alandaki bütün yaratıklar (fırlatılan bomba).
-  return { ...sh, sizeFt: Number(p.boyFt ?? 5), ...(p.sekil === 'cizgi' ? { widthFt: Number(p.genislikFt ?? 5) } : {}), targets: p.herkes === true ? 'all' : 'enemies' };
+  return { ...sh, sizeFt: a && typeof p.boyFt === 'object' ? flatNum(p.boyFt, a) : Number(p.boyFt ?? 5), ...(p.sekil === 'cizgi' ? { widthFt: Number(p.genislikFt ?? 5) } : {}), targets: p.herkes === true ? 'all' : 'enemies' };
 }
 
 /** Düğme alanı altıgen ister mi (yayılım kendinden). */
 export const alanNeedsHex = (p: Ilkel): boolean => p.tur === 'alanKurtulma' && p.sekil !== 'yayilim';
 
 interface Hasar { zar: string; hasarTuru: string }
-interface DurumSure { durum: string; sure?: number | 'kalici' }
+interface DurumSure { durum: string; sure?: number | 'kalici' | 'hedefSonrakiTurSonu' }
 
 /**
  * `alanKurtulma` (düğme ya da `olumdenDon.patlama`). `to`: koni/çizgi yönü ya da küre merkezi (yoksa en çok düşmanı kapsayan
@@ -102,7 +102,7 @@ interface DurumSure { durum: string; sure?: number | 'kalici' }
  */
 export function alanKurtulmaRun(state: BattleState, a: Combatant, p: Record<string, unknown>, name: string, idBase: string, rng: Rng, to?: Offset, targetId?: string): BattleEvent[] | string {
   if (!bossEsya113On(state)) return 'Bu güç bu savaşta yok.';
-  const spec = areaSpecOf(p);
+  const spec = areaSpecOf(p, a);
   const range = spec.origin === 'point' ? Number(p.menzilFt ?? 60) : 0;
   let aim: Offset | null = null;
   if (spec.shape !== 'emanation') {
@@ -188,7 +188,9 @@ export function alanKurtulmaRun(state: BattleState, a: Combatant, p: Record<stri
       const rep = t137 && p.tekrarKurtulma === true ? { repeatSave: { ability: ab, dc } } : {};
       const more: BattleEvent[] = [];
       if (t1.hp > 0) {
-        for (const d of conds) more.push({ type: 'effect_added', targetId: t1.id, effect: { id: `${idBase}:${d.durum}:${t1.id}`, name, sourceId: a.id, grants: [d.durum], ...rep, ...untilRounds(cur, d.sure) } as ActiveEffect });
+        // Görev KUCUK-MOTOR 1 (198 verisi): `tekKurtulma`: durumlar tek etkide: tur sonunda tek zar, başarıda hepsi birden biter.
+        if (p.tekKurtulma === true && conds.length) more.push({ type: 'effect_added', targetId: t1.id, effect: { id: `${idBase}:tek:${t1.id}`, name, sourceId: a.id, grants: conds.map((d) => d.durum), ...rep, ...untilRounds(cur, conds[0]?.sure, t1.id) } as ActiveEffect });
+        else for (const d of conds) more.push({ type: 'effect_added', targetId: t1.id, effect: { id: `${idBase}:${d.durum}:${t1.id}`, name, sourceId: a.id, grants: [d.durum], ...rep, ...untilRounds(cur, d.sure, t1.id) } as ActiveEffect });
         if (inBranch && dal?.uyku) {
           const u = dal.uyku;
           more.push({ type: 'effect_added', targetId: t1.id, effect: { id: `${idBase}:uyku:${t1.id}`, name, sourceId: a.id, grants: ['Unconscious'], shakeable: true, icon: '☾',

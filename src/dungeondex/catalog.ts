@@ -16,6 +16,7 @@ import { armorDetail, itemSummary, weaponDetail } from '../ui/equipmentText';
 import { featInfo, featureSummary, masteryDescription } from '../ui/descriptions';
 import { allInvocations } from '../rules/invocations';
 import { hexCount } from '../rules/footprint';
+import { hizNotu, monsterSenses, suzulur } from '../rules/duyu';
 import { gemTam3Monster } from '../battle/gemTam3Core';
 import { gemHatOf } from '../battle/gemTam2Core';
 import { CURRENT_RULES } from '../battle/ruleVersion';
@@ -90,6 +91,8 @@ export interface DexExtras {
   /** KATALOG-DEX-DENGE-HAZIRLIK: Mühür Ruhu kartı için efsanevi eylemler (`data/efsanevi.json` `monsters`) ve canavar yetenekleri. */
   legendary?: Record<string, { uses?: number; actions: KatAct[] }>;
   abilities?: Record<string, { abilities?: KatAct[] }>;
+  /** METIN-DUZELT PR B: Mühür Ruhu kartının kayıttan yazılmayan satırları (`data/muhur-kart-ek.json`). */
+  muhurEk?: Record<string, MuhurEk>;
   /**
    * Görev BOSS-ADLARI-DEX: kâğıt bosslar (savaştaki canavar listesinde yok; yalnız Dungeondex). DEX-DUZELT: önce taslak (`DexBossStub`,
    * motorsuz), savaş motoruyla türetilen değerler gelince tam kayıt (`DexBoss`).
@@ -107,6 +110,15 @@ export interface DexExtras {
   katalogAnlati?: Record<string, { tr: string; en: string }>;
 }
 
+type IkiDil = { tr: string; en: string };
+interface MuhurEkSatir { tur: string; ad: IkiDil; metin: IkiDil }
+interface MuhurEk { ozellik?: MuhurEkSatir[]; eylem?: Record<string, IkiDil>; faz2?: MuhurEkSatir[] }
+/** METIN-DUZELT PR B: boss profilinin çağırması, süzülmesi ve çekirdek güçleri (`data/katalog-gucler.json`). */
+interface BossEk {
+  cagirma?: Array<{ birim: string; sayi: number; faz?: number; ilkTur?: number; aralik?: number; ustSinir?: number }>;
+  suzulme?: { ft: number; ucusFt?: number }; suret?: number; tepki?: boolean; kabuk?: { dice: string; type: string };
+}
+
 /** Efsanevi eylem ya da canavar yeteneği (kartta gösterilen alanlar). */
 interface KatAct {
   id: string; tr?: string; en?: string; kind?: string; cost?: string; save?: string; dc?: number; damage?: string; damageType?: string; dice?: string;
@@ -114,6 +126,8 @@ interface KatAct {
   bonus?: number; attack?: string; uses?: number; pullFt?: number;
   /** Görev BOSS-ADLARI-DEX (kâğıt boss profili): ışınlanma mesafesi, kendine geçici can, save'li çekme. */
   ft?: number; tempHp?: string; pull?: number;
+  /** METIN-DUZELT PR B: ışınlanmanın varış patlaması ve yönü; yalnız bu durumdaki hedefi çeken yetenek. */
+  burst?: { radiusFt: number; dice: string; type: string; at?: string }; away?: boolean; needsCondition?: string;
 }
 
 /**
@@ -121,13 +135,13 @@ interface KatAct {
  * kâğıdından savaştaki kâğıt düşmanla aynı yoldan (`sheetFoeCombatant`) türetilir; burada yalnız çizime hazır düz veri.
  */
 export interface DexBoss {
-  id: string; name: string; cr: string; tahmini?: boolean; grup: string; size: string; type: string; ac: number; hp: number; speed: number; fly: number; darkvision: number;
+  id: string; name: string; cr: string; seviye?: number; grup: string; size: string; type: string; ac: number; hp: number; speed: number; fly: number; darkvision: number;
   scores: Record<string, number>; classLabel: string; raceId: string; lineageId?: string;
   attacks: Array<{ label: string; attackBonus: number; damage: string; damageType?: string; ranged: boolean; reachFt?: number; rangeFt?: number;
     /** İmza silahının ek hasarı. */
     ek?: Array<{ dice: string; type: string }> }>;
   items: string[]; spells: string[]; lr: number; legendary?: { uses?: number; actions: KatAct[] };
-  faz2?: { not?: { tr: string; en: string }; geciciCan?: string }; resist: string[]; immune: string[]; img?: string;
+  faz2?: { not?: { tr: string; en: string }; geciciCan?: string; hasar?: string; hasarTuru?: string; efsaneviEk?: number }; ek?: BossEk; resist: string[]; immune: string[]; img?: string;
   ozet: { tr: string; en: string };
   /** Görev BOSS-ATOLYESI: profildeki savunmalar ve faz listesi. */
   buyusuzSilah?: BuyusuzSilah; buyuSeviyeBagisik?: number; fazlar?: FazBlock[];
@@ -137,7 +151,7 @@ export interface DexBoss {
 /** `data/dungeondex-bosslar.json` satırı; `crTahmini`: profilinde CR olmayan kâğıdın tahmini CR'si. */
 interface DexBossSatiri { kagit: string; crTahmini?: string; ad?: { tr: string; en: string }; ozet: { tr: string; en: string } }
 /** DEX-DUZELT: boss değerleri gelmeden önceki taslak (yalnız veri dosyalarından: ad, CR, portre, özet). */
-export interface DexBossStub { id: string; name: string; cr: string; tahmini?: boolean; grup: string; img?: string; ozet: { tr: string; en: string }; pending: true }
+export interface DexBossStub { id: string; name: string; cr: string; seviye?: number; grup: string; img?: string; ozet: { tr: string; en: string }; pending: true }
 
 /**
  * DEX-DUZELT: kâğıt bossların taslakları; savaş motoru yüklenmez (liste hemen açılır). Ad ve CR kâğıttan (kayıttaki `cr` profildekini
@@ -145,7 +159,7 @@ export interface DexBossStub { id: string; name: string; cr: string; tahmini?: b
  */
 export async function loadDexBossStubs(): Promise<DexBossStub[]> {
   const [list, kagit, gorsel] = await Promise.all([import('../../data/dungeondex-bosslar.json'), import('../../data/kagit-dusmanlar.json'), import('../../data/boss-gorsel.json')]);
-  type Kayit = { sheet: { name: string; bossProfili?: { cr?: string; gorsel?: string } }; cr?: string; grup: string };
+  type Kayit = { sheet: { name: string; level: number; bossProfili?: { cr?: string; gorsel?: string } }; cr?: string; grup: string };
   type Gorsel = { dosya?: string | null; ortak?: string };
   const K = (kagit.default as unknown as { kagitlar: Record<string, Kayit> }).kagitlar;
   const G = gorsel.default as unknown as Record<string, Record<string, Gorsel> | undefined>;
@@ -161,7 +175,7 @@ export async function loadDexBossStubs(): Promise<DexBossStub[]> {
     if (!k) return [];
     const img = k.sheet.bossProfili?.gorsel ? pic(k.sheet.bossProfili.gorsel) : undefined;
     const cr = k.cr ?? k.sheet.bossProfili?.cr;
-    return [{ id: b.kagit, name: b.ad?.[getLang()] ?? k.sheet.name, cr: cr ?? b.crTahmini ?? '0', ...(cr ? {} : { tahmini: true }), grup: k.grup,
+    return [{ id: b.kagit, name: b.ad?.[getLang()] ?? k.sheet.name, cr: cr ?? b.crTahmini ?? '0', ...(cr ? {} : { seviye: k.sheet.level }), grup: k.grup,
       ...(img ? { img } : {}), ozet: b.ozet, pending: true }];
   });
 }
@@ -216,8 +230,8 @@ export async function loadDexExtras(): Promise<Omit<DexExtras, 'mapNames'>> {
  * listeyi taslaklarla (`loadDexBossStubs`) açar, bunu liste hazır olduktan sonra arka planda yükler.
  */
 export async function loadDexBosses(): Promise<DexBoss[]> {
-  const [list, foe, stats, bp, lbl, itemName, imzaJson] = await Promise.all([import('../../data/dungeondex-bosslar.json'), import('../app/sheetFoe'), import('../rules/stats'),
-    import('../battle/bossProfil'), import('../ui/classLabel'), import('../rules/itemRename'), import('../../data/imza-silahlari.json'), loadClassData()]);
+  const [list, foe, stats, bp, lbl, itemName, imzaJson, guc] = await Promise.all([import('../../data/dungeondex-bosslar.json'), import('../app/sheetFoe'), import('../rules/stats'),
+    import('../battle/bossProfil'), import('../ui/classLabel'), import('../rules/itemRename'), import('../../data/imza-silahlari.json'), import('../battle/katalog109Data'), loadClassData()]);
   // İmza silahının adı ve ek hasarı (motorda silah kimliği `imza-silah:<kimlik>`, etiket Türkçe).
   const imza = (imzaJson.default as unknown as { silahlar: Record<string, { ad: { tr: string; en: string }; ek?: Array<{ dice: string; type: string }> }> }).silahlar;
   const imzaAdi = (tr: string): string => Object.values(imza).find((s) => s.ad.tr === tr)?.ad[getLang()] ?? tr;
@@ -237,9 +251,13 @@ export async function loadDexBosses(): Promise<DexBoss[]> {
         return true;
       }).map((o) => { const s = imza[o.weaponId?.replace(/^imza-silah:/, '') ?? '']; return { label: s?.ad[getLang()] ?? o.label, attackBonus: o.attackBonus, damage: o.damage, ...(s?.ek ? { ek: s.ek } : {}), ...(o.damageType ? { damageType: o.damageType } : {}), ranged: o.ranged,
         ...(o.reachFt ? { reachFt: o.reachFt } : {}), ...(o.range ? { rangeFt: o.range[0] } : {}) }; });
+      const g = guc.gucOf({ kuralSurumu: CURRENT_RULES }, p?.katalog);
+      const suret = Math.max(0, ...(g?.baslangic ?? []).map((x) => Number(x.etki.images ?? 0))), kabuk = g?.pasif?.k109?.meleeRetaliate;
+      const ek: BossEk = { ...(p?.cagirma ? { cagirma: p.cagirma } : {}), ...(p?.suzulme ? { suzulme: p.suzulme } : {}), ...(suret ? { suret } : {}),
+        ...(g?.pasif?.pkReactive ? { tepki: true } : {}), ...(kabuk ? { kabuk } : {}) };
       const gorsel = p?.gorsel ? bp.bossGorsel(p.gorsel)?.dosya ?? undefined : undefined;
       out.push({
-        id: b.kagit, name: b.ad?.[getLang()] ?? c.name, cr: p?.cr ?? b.crTahmini ?? foe.sheetFoeCr(sheet).cr, ...(p?.cr ? {} : { tahmini: true }),
+        id: b.kagit, name: b.ad?.[getLang()] ?? c.name, cr: p?.cr ?? b.crTahmini ?? foe.sheetFoeCr(sheet).cr, ...(p?.cr ? {} : { seviye: sheet.level }),
         grup: foe.kagitKaydi(`${foe.KAGIT_PREFIX}${b.kagit}`)?.grup ?? 'ana', size: c.size ?? 'M', type: c.creatureType ?? 'humanoid',
         ac: c.ac, hp: c.maxHp, speed: c.speed, fly: c.fly ?? 0, darkvision: c.darkvision ?? 0,
         scores: stats.deriveStats(sheet).scores as unknown as Record<string, number>, classLabel: lbl.sheetClassLevel(sheet),
@@ -247,7 +265,9 @@ export async function loadDexBosses(): Promise<DexBoss[]> {
         attacks, items: (sheet.itemNames ?? []).flatMap((n) => { const it = items.find((i) => i.name === itemName.currentItemName(n)); return it ? [it.id] : []; }),
         spells: [...(c.spellNames ?? [])], lr: c.resources.legendaryResistance ?? 0,
         ...(p?.efsanevi ? { legendary: { ...p.efsanevi, actions: (p.efsanevi.actions as unknown as KatAct[]).map((a) => (a.attack ? { ...a, attack: imzaAdi(a.attack) } : a)) } } : {}),
-        ...(p?.faz2 ? { faz2: { ...(p.faz2.not ? { not: p.faz2.not } : {}), ...(p.faz2.geciciCan ? { geciciCan: String(p.faz2.geciciCan) } : {}) } } : {}),
+        ...(p?.faz2 ? { faz2: { ...(p.faz2.not ? { not: p.faz2.not } : {}), ...(p.faz2.geciciCan ? { geciciCan: String(p.faz2.geciciCan) } : {}),
+          ...(p.faz2.hasar ? { hasar: String(p.faz2.hasar), ...(p.faz2.hasarTuru ? { hasarTuru: p.faz2.hasarTuru } : {}) } : {}), ...(p.faz2.efsaneviEk ? { efsaneviEk: p.faz2.efsaneviEk } : {}) } } : {}),
+        ...(Object.keys(ek).length ? { ek } : {}),
         ...(p?.buyusuzSilah ? { buyusuzSilah: p.buyusuzSilah } : {}), ...(typeof p?.buyuSeviyeBagisik === 'number' ? { buyuSeviyeBagisik: p.buyuSeviyeBagisik } : {}),
         ...(p?.fazlar?.length ? { fazlar: p.fazlar } : {}),
         ...(p?.zihinAtlama ? { zihin: { ...(p.zihinAtlama.ad ? { ad: p.zihinAtlama.ad } : {}), dc: p.zihinAtlama.dc, yetenek: p.zihinAtlama.yetenek,
@@ -261,11 +281,12 @@ export async function loadDexBosses(): Promise<DexBoss[]> {
 }
 
 /** KATALOG-DEX-DENGE-HAZIRLIK: katalog canavarı kartının efsanevi eylem ve yetenek tabloları (tembel). */
-async function loadKatalogExtras(): Promise<Pick<DexExtras, 'legendary' | 'abilities'>> {
-  const [ef, ab] = await Promise.all([import('../../data/efsanevi.json'), import('../../data/canavar-yetenekleri.json')]);
+async function loadKatalogExtras(): Promise<Pick<DexExtras, 'legendary' | 'abilities' | 'muhurEk'>> {
+  const [ef, ab, mk] = await Promise.all([import('../../data/efsanevi.json'), import('../../data/canavar-yetenekleri.json'), import('../../data/muhur-kart-ek.json')]);
   return {
     legendary: (ef.default as unknown as { monsters: DexExtras['legendary'] }).monsters,
     abilities: ab.default as unknown as DexExtras['abilities'],
+    muhurEk: (mk.default as unknown as { canavarlar: DexExtras['muhurEk'] }).canavarlar,
   };
 }
 
@@ -308,10 +329,10 @@ function katFmt(condName: (id: string) => string, lang: Lang) {
   const actName = (a: KatAct) => (lang === 'en' ? a.en : a.tr) ?? a.en ?? a.id;
   const actText = (a: KatAct): string => {
     if (a.kind === 'strike') return K.strike(a.attack ?? actName(a));
-    if (a.kind === 'pull') return K.pull(a.rangeFt ?? 0, a.pullFt ?? 0);
+    if (a.kind === 'pull') return `${K.pull(a.rangeFt ?? 0, a.pullFt ?? 0)}${a.needsCondition ? K.needs(condName(fold(a.needsCondition))) : ''}`;
     if (a.kind === 'rays') return `${K.rays(a.count ?? 1, a.rangeFt ?? 0)}: +${a.bonus ?? 0}. ${K.hit}: ${a.dice ?? ''} ${dmg(a.damageType)}.`;
     // Görev BOSS-ADLARI-DEX: kâğıt boss efsanevi eylemleri (ışınlanma, kendine geçici can).
-    if (a.kind === 'teleport') return K.teleport(a.ft ?? 0);
+    if (a.kind === 'teleport') return `${K.teleport(a.ft ?? 0)}${a.burst ? `${K.burst(a.burst.radiusFt, a.burst.dice, dmg(a.burst.type))}${a.away ? '' : K.toward}` : ''}`;
     if (a.kind === 'buff') return K.buff(a.tempHp ?? '');
     const base = `${K.save(ab(a.save), a.dc ?? 0)}${a.area ? `, ${area(a.area)}` : ''}${a.damage ? `: ${a.damage} ${dmg(a.damageType)}.` : '.'}`;
     return `${base}${a.half ? K.half : ''}${conds(a.conditions)}${a.push ? K.push(a.push) : ''}${a.pull ? K.pulled(a.pull) : ''}${a.uses ? K.uses(a.uses) : ''}`;
@@ -323,14 +344,14 @@ function katFmt(condName: (id: string) => string, lang: Lang) {
  * Görev BOSS-ADLARI-DEX: kâğıt boss kartı (sınıf/seviye, tür, AC, HP, hız, yetenekler, Legendary Resistance, saldırılar, efsanevi
  * eylemler, Faz 2; eşyalar ve büyüler kendi kayıtlarına bağlı). Metin arayüz dilinde; özet TR/EN veride.
  */
-/** Kartın etiketi (kâğıt kaydının `grup`undan: iblis, melek; öbürleri ana boss) ve CR yazısı. */
+/** Kartın etiketi (kâğıt kaydının `grup`undan: iblis, melek; öbürleri ana boss) ve CR yazısı; profilinde CR olmayan kâğıtta (`seviye`) CR yerine seviye yazar, tahmini CR yalnız süzgeç ve sıralamada. */
 const bossTag = (b: { grup: string }): string => t().dex.boss.groupTag[b.grup] ?? t().dex.boss.tag;
-const bossCr = (b: { cr: string; tahmini?: boolean }): string => (b.tahmini ? t().dex.boss.est(b.cr) : b.cr);
+const bossCr = (b: { cr: string; seviye?: number }): string => (b.seviye ? t().dex.boss.level(b.seviye) : `CR ${b.cr}`);
 /** DEX-DUZELT: boss değerleri yüklenene dek kart: ad, CR, portre, özet ve kısa "yükleniyor" (süzgeç ve arama aynı çalışır). */
 function bossStubCard(b: DexBossStub): DexEntry {
   const L = t().dex;
   return {
-    cat: 'canavar', id: b.id, name: b.name, header: `CR ${bossCr(b)}`, summary: { ui: L.boss.loading }, desc: { tr: b.ozet.tr, en: b.ozet.en },
+    cat: 'canavar', id: b.id, name: b.name, header: bossCr(b), summary: { ui: L.boss.loading }, desc: { tr: b.ozet.tr, en: b.ozet.en },
     facts: [], sections: [], links: [], tags: [bossTag(b)], f: { cr: crBand(b.cr), type: 'humanoid' },
     sort: `${String(crNum(b.cr)).padStart(6, '0')}${b.name}`, ...(b.img ? { img: b.img } : {}),
   };
@@ -351,6 +372,7 @@ function phaseSections(list: FazBlock[] | undefined, title: string, lang: Lang):
       f.not?.[lang] ?? '',
       f.ac ? `AC ${f.ac > 0 ? '+' : ''}${f.ac}` : '',
       f.hiz ? `${f.hiz > 0 ? '+' : ''}${f.hiz} ft` : '',
+      f.geciciCan || f.efsaneviEk ? t().dex.kat.phaseBits(String(f.geciciCan ?? ''), '', '', f.efsaneviEk ?? 0) : '',
       f.buyusuzSilah && f.buyusuzSilah !== 'yok' ? weaponDefenseLine(f.buyusuzSilah, lang) : '',
       typeof f.buyuSeviyeBagisik === 'number' ? spellDefenseLine(f.buyuSeviyeBagisik, lang) : '',
     ].filter(Boolean);
@@ -362,7 +384,22 @@ function phaseSections(list: FazBlock[] | undefined, title: string, lang: Lang):
 /** Görev SEHIR-ADI: Human kültürleri yer adıdır; başlıkta yalnız arayüz dilindeki adı (TR Saf Kent, EN Marble City). Öbür soylar İngilizce adıyla (SD4). */
 const dexLineageName = (raceId: string, l: Lineage): string => (raceId === 'human' ? lineageName(l, getLang()) : l.name);
 
-function bossCard(b: DexBoss, condName: (id: string) => string, typeName: (type: string) => string, spellsByName: Map<string, Spell>): DexEntry {
+/** METIN-DUZELT PR B: boss profilinde olup kartta yazmayan güçler (çağırma, süzülme, başlangıç suretleri, art arda tepki, geri tepen kabuk). */
+function bossEkRows(ek: BossEk | undefined, dmg: (type?: string) => string, lang: Lang, adlar: Record<string, IkiDil>): DexRow[] {
+  if (!ek) return [];
+  const L = t().dex, E = L.boss.ek;
+  const ad = (id: string) => adlar[id]?.[lang === 'en' ? 'en' : 'tr'] ?? id;
+  const satir = (name: string, ui: string): DexRow => ({ name, tag: L.monsterKind.trait, glif: actionGlyph('trait'), text: { ui } });
+  return [
+    ...(ek.cagirma ?? []).map((c) => satir(E.cagir, c.faz ? E.faz(c.sayi, ad(c.birim)) : E.dalga(c.sayi, ad(c.birim), c.ilkTur ?? 1, c.aralik ?? 1, c.ustSinir ?? c.sayi))),
+    ...(ek.suzulme ? [satir(E.suzul, E.suzulme(ek.suzulme.ft, ek.suzulme.ucusFt ?? 0))] : []),
+    ...(ek.suret ? [satir(E.suret, E.suretler(ek.suret))] : []),
+    ...(ek.tepki ? [satir(E.tepki, E.tepkiler)] : []),
+    ...(ek.kabuk ? [satir(E.kabuk, E.kabukMetin(ek.kabuk.dice, dmg(ek.kabuk.type)))] : []),
+  ];
+}
+
+function bossCard(b: DexBoss, condName: (id: string) => string, typeName: (type: string) => string, spellsByName: Map<string, Spell>, adlar: Record<string, IkiDil> = {}): DexEntry {
   const { L, K, dmg, ab, actName, actText } = katFmt(condName, getLang());
   const B = L.boss;
   const lang = getLang();
@@ -381,14 +418,15 @@ function bossCard(b: DexBoss, condName: (id: string) => string, typeName: (type:
     // FUZYON-KUYRUK 3: Zihin Bükücü (adı ve değerleri profilden; metin arayüz dilinde).
     ...(z ? [{ name: z.ad?.[lang] ?? B.mind.name, tag: L.monsterKind.trait, glif: actionGlyph('trait'),
       text: { ui: B.mind.text(ab(z.yetenek), z.dc, z.kacinma ? ab(z.kacinma.yetenek) : '', z.kacinma?.dc ?? 0, !!z.acilis) } } as DexRow] : []),
+    ...bossEkRows(b.ek, dmg, lang, adlar),
   ];
   const f2rows: DexRow[] = b.faz2 ? [
     ...(b.faz2.not ? [{ name: K.phase2, text: { tr: b.faz2.not.tr, en: b.faz2.not.en } }] : []),
-    ...(b.faz2.geciciCan ? [{ name: '—', text: { ui: B.tempHp(b.faz2.geciciCan) } }] : []),
+    ...(b.faz2.geciciCan || b.faz2.hasar || b.faz2.efsaneviEk ? [{ name: '—', text: { ui: K.phaseBits(b.faz2.geciciCan ?? '', b.faz2.hasar ?? '', b.faz2.hasarTuru ? dmg(b.faz2.hasarTuru) : '', b.faz2.efsaneviEk ?? 0) } }] : []),
   ] : [];
   return {
-    cat: 'canavar', id: b.id, name: b.name, header: `${size} ${typeName(b.type)} · CR ${bossCr(b)}`,
-    summary: { ui: L.monsterSummary(size, typeName(b.type), bossCr(b), b.ac, b.hp) },
+    cat: 'canavar', id: b.id, name: b.name, header: `${size} ${typeName(b.type)} · ${bossCr(b)}`,
+    summary: { ui: b.seviye ? B.summaryLv(size, typeName(b.type), b.seviye, b.ac, b.hp) : L.monsterSummary(size, typeName(b.type), b.cr, b.ac, b.hp) },
     desc: { tr: b.ozet.tr, en: b.ozet.en },
     facts: [
       [B.cls, b.classLabel],
@@ -418,27 +456,39 @@ function bossCard(b: DexBoss, condName: (id: string) => string, typeName: (type:
 /** KATALOG-DEX-DENGE-HAZIRLIK: Mühür Ruhu kartı (evrim çizgisi, eylemler, efsanevi eylemler, yetenekler, Faz 2). Metin arayüz dilinde (`ui`). */
 function muhurCard(m: Monster, x: DexExtras, condName: (id: string) => string, lang: Lang): Pick<DexEntry, 'sections' | 'links' | 'facts'> & { condImmune: string[] } {
   const { L, K, dmg, ab, conds, area, actName, actText } = katFmt(condName, lang);
-  const riders = (m.riders ?? {}) as Record<string, { extra?: Array<{ dice: string; type: string }>; conditions?: Array<{ condition: string }> }>;
+  type Kurtarma = { ability: string; dc: number };
+  const riders = (m.riders ?? {}) as Record<string, { extra?: Array<{ dice: string; type: string }>; conditions?: Array<{ condition: string }>; prone?: { save?: Kurtarma };
+    charge?: { feet: number; prone?: boolean; save?: Kurtarma }; grapple?: { escapeDc: number }; drainMax?: { type: string } }>;
+  const ek = x.muhurEk?.[m.id];
+  const dil = (d?: IkiDil): string => (d ? ` ${lang === 'en' ? d.en : d.tr}` : '');
+  const ekSatir = (e: MuhurEkSatir): DexRow => ({ name: e.ad[lang === 'en' ? 'en' : 'tr'], tag: L.monsterKind[e.tur] ?? e.tur, glif: actionGlyph(e.tur), text: { tr: e.metin.tr, en: e.metin.en } });
   const atkRow = (a: NonNullable<Monster['attacks']>[number]): DexRow => {
     const r = riders[a.name];
     const extra = (r?.extra ?? []).map((e) => `${K.plus}${e.dice} ${dmg(e.type)}`).join('');
     const text = a.save
-      ? `${K.save(ab(a.save.ability), a.save.dc)}${a.area ? `, ${area(a.area)}` : ''}: ${a.damageDice ?? ''} ${dmg(a.damageType)}.${a.save.halfOnSave ? K.half : ''}${a.recharge ? K.recharge(a.recharge) : ''}`
-      : `${a.ranged ? K.ranged : K.melee}: +${a.bonus}, ${a.ranged ? K.range(a.range?.[0] ?? 0) : K.reach(a.reachFt ?? 5)}. ${K.hit}: ${a.damageDice ?? ''} ${dmg(a.damageType)}${extra}.${(a.repeat ?? 1) > 1 ? K.times(a.repeat!) : ''}${conds(r?.conditions?.map((c) => c.condition))}`;
-    return { name: a.name, tag: L.monsterKind.action, glif: actionGlyph('action'), text: { ui: text } };
+      ? `${K.save(ab(a.save.ability), a.save.dc)}${a.area ? `, ${area(a.area)}` : ''}: ${a.damageDice ?? ''} ${dmg(a.damageType)}.${a.save.halfOnSave ? K.half : ''}${conds(r?.conditions?.map((c) => c.condition))}${r?.prone?.save ? K.proneSave(ab(r.prone.save.ability), r.prone.save.dc) : ''}${a.recharge ? K.recharge(a.recharge) : ''}`
+      : `${a.ranged ? K.ranged : K.melee}: +${a.bonus}, ${a.ranged ? K.range(a.range?.[0] ?? 0) : K.reach(a.reachFt ?? 5)}. ${K.hit}: ${a.damageDice ?? ''} ${dmg(a.damageType)}${extra}.${(a.repeat ?? 1) > 1 ? K.times(a.repeat!) : ''}${conds(r?.conditions?.map((c) => c.condition))}${r?.grapple ? K.grapple(r.grapple.escapeDc) : ''}${r?.charge?.prone && r.charge.save ? K.charge(r.charge.feet, ab(r.charge.save.ability), r.charge.save.dc) : ''}${r?.drainMax ? K.drain(dmg(r.drainMax.type)) : ''}`;
+    return { name: a.name, tag: L.monsterKind.action, glif: actionGlyph('action'), text: { ui: `${text}${dil(ek?.eylem?.[a.name])}` } };
   };
   const leg = x.legendary?.[m.id];
   const abil = x.abilities?.[m.id]?.abilities ?? [];
+  const lr = Number(/Legendary Resistance \((\d+)\/Day/.exec(m.traits ?? '')?.[1] ?? 0);
+  const ozellik = (name: string, ui: string): DexRow => ({ name, tag: L.monsterKind.trait, glif: actionGlyph('trait'), text: { ui } });
   const rows: DexRow[] = [
+    ...(lr ? [ozellik(`Legendary Resistance (${lr}/Day)`, K.lr(lr))] : []),
+    ...(m.regeneration ? [ozellik('Regeneration', K.regen(m.regeneration))] : []),
+    ...(ek?.ozellik ?? []).map(ekSatir),
     ...(m.attacks ?? []).map(atkRow),
-    ...abil.map((a): DexRow => ({ name: actName(a), tag: L.monsterKind[a.cost === 'bonus' ? 'bonus' : 'action'], glif: actionGlyph(a.cost === 'bonus' ? 'bonus' : 'action'), text: { ui: actText(a) } })),
+    ...(m.bonusActions?.length ? [{ name: m.bonusActions.map(cap).join(', '), tag: L.monsterKind.bonus, glif: actionGlyph('bonus'), text: { ui: K.bonusActs } } as DexRow] : []),
+    ...abil.map((a): DexRow => ({ name: actName(a), tag: L.monsterKind[a.cost === 'bonus' ? 'bonus' : 'action'], glif: actionGlyph(a.cost === 'bonus' ? 'bonus' : 'action'), text: { ui: `${actText(a)}${dil(ek?.eylem?.[a.id])}` } })),
     ...(leg?.actions ?? []).map((a): DexRow => ({ name: actName(a), tag: K.legendary(leg?.uses ?? 3), glif: actionGlyph('legendary'), text: { ui: actText(a) } })),
   ];
   const f2 = m.faz2;
-  const f2mech = f2 ? [f2.zayiflikKaldir?.length ? K.weakLoss(f2.zayiflikKaldir.map(dmg).join(', ')) : '', f2.nefesDoldur ? K.breathRefill : '', f2.nefesAlan ? K.areaMul(f2.nefesAlan) : ''].filter(Boolean).join(' ') : '';
+  const f2mech = f2 ? [f2.geciciCan ? K.phaseBits(String(f2.geciciCan), '', '', 0) : '', f2.zayiflikKaldir?.length ? K.weakLoss(f2.zayiflikKaldir.map(dmg).join(', ')) : '', f2.nefesDoldur ? K.breathRefill : '', f2.nefesAlan ? K.areaMul(f2.nefesAlan) : ''].filter(Boolean).join(' ') : '';
   const f2rows: DexRow[] = f2 ? [
     ...(f2.not ? [{ name: K.phase2, text: { tr: f2.not.tr, en: f2.not.en } }] : []),
     ...(f2mech ? [{ name: '—', text: { ui: f2mech } }] : []),
+    ...(ek?.faz2 ?? []).map(ekSatir),
   ] : [];
   // Evrim çizgisi: aynı çizginin Sv.1 → Sv.2 → Sv.3 kayıtları.
   type Mx = Monster & { kademe?: number; cizgi?: string; element?: string };
@@ -452,6 +502,9 @@ function muhurCard(m: Monster, x: DexExtras, condName: (id: string) => string, l
     condImmune,
   };
 }
+
+/** Faz 2 bölümünün başlığı: eşiği yarı canın altında olan (Cosmic Phoenix, 0 HP) "yarı can" yazmaz. */
+const fazBaslik = (m: Monster): string => ((m.faz2?.esik ?? 0.5) < 0.5 ? t().dex.kat.phaseOnly : t().dex.kat.phase2);
 
 /** Bütün kategorilerin kayıtları (dil değişince yeniden üretilir; ucuz). */
 export function buildDex(x: DexExtras): Record<DexCat, DexEntry[]> {
@@ -558,10 +611,12 @@ export function buildDex(x: DexExtras): Record<DexCat, DexEntry[]> {
     const dmgList = (l?: string[]) => (l ?? []).map((d) => L.pro.dmg[d] ?? d).join(', ');
     // GEM-TAM Faz 1: Omega'nın yürüme hızı Toprak Bükme (toprağı bükerek kayma).
     const speed0 = typeof m.speed === 'number' ? (srd?.toprakBukme ? `${L.speedKind.earthBend} ${L.ft(m.speed)}` : L.ft(m.speed)) : String(m.speed);
-    // KATALOG-F2: katalog canavarında uçuş, yüzme, tırmanma ve süzülme de yazılır.
+    // KATALOG-F2: katalog canavarında uçuş, yüzme, tırmanma ve süzülme de yazılır (METIN-DUZELT PR B: `dex` alanında yoksa savaşın okuduğu "Hız:" notundan).
+    const tirmanma = srd?.tirmanma ?? hizNotu(m, 'Climb'), kazma = srd?.kazma ?? hizNotu(m, 'Burrow');
     const speed = !kat ? speed0 : [speed0, ...(m.fly ? [`${L.speedKind.fly} ${L.ft(m.fly)}`] : []), ...(m.swim ? [`${L.speedKind.swim} ${L.ft(m.swim)}`] : []),
-      ...(srd?.tirmanma ? [`${L.speedKind.climb} ${L.ft(srd.tirmanma)}`] : []), ...(srd?.kazma ? [`${L.speedKind.burrow} ${L.ft(srd.kazma)}`] : []),
-      ...(srd?.suzulme ? [L.speedKind.hover] : [])].join(' · ');
+      ...(tirmanma ? [`${L.speedKind.climb} ${L.ft(tirmanma)}`] : []), ...(kazma ? [`${L.speedKind.burrow} ${L.ft(kazma)}`] : []),
+      ...(srd?.suzulme || suzulur(m) ? [L.speedKind.hover] : [])].join(' · ');
+    const duyu = Object.entries(monsterSenses(m) ?? {}).map(([k, ft]) => `${cap(k)} ${L.ft(ft)}`);
     // Görev KESIM-VE-EKLEME: yeni yaratık ve füzyonun TR adı (TR arayüzde ikinci satır), vitrin görünümleri, giriş kartı bandı, ebeveynler.
     const lang = getLang();
     const adlar = x.katalogAdlar?.[m.id];
@@ -588,6 +643,7 @@ export function buildDex(x: DexExtras): Record<DexCat, DexEntry[]> {
         ...defenseFacts(m, L.kat.defense, getLang()),
         [L.fact.abilities, ['str', 'dex', 'con', 'int', 'wis', 'cha'].map((k) => `${k.toUpperCase()} ${ab[k] ?? '—'}`).join(' · ')],
         ...(m.darkvision ? [[L.fact.darkvision, L.ft(m.darkvision)] as [string, string]] : []),
+        ...(duyu.length ? [[L.kat.senses, duyu.join(' · ')] as [string, string]] : []),
         ...(m.attacks?.length ? [[L.fact.attacks, m.attacks.map((a) => a.name).join(', ')] as [string, string]] : []),
       ],
       // Kuyruk A İş 4: özellik ve eylemler (ad İngilizce, açıklama Türkçe `aciklamalar-tr-canavar.json`, `loadMonsterDescriptions`); eksikte "henüz yok".
@@ -597,7 +653,7 @@ export function buildDex(x: DexExtras): Record<DexCat, DexEntry[]> {
       }) }] : []), ...phaseSections(m.fazlar, L.kat.phases, getLang()),
       // FUZYON-KUYRUK 4: Mühür Ruhu dışındaki `faz2` bloğu da kartta (önceden yalnız `muhurCard` yazıyordu; Zincirli Heykel (Chained Colossus), Gonca-i Bükrek, Cosmic Phoenix (Kozmik Anka), Titan of Nightmare).
       // Notun kendisi geçici canı da yazar (Kozmik Anka), ayrı sayı satırı yok.
-      ...(!mc && !m.fazlar?.length && m.faz2?.not ? [{ title: L.kat.phase2, rows: [{ name: L.kat.phase2, text: { tr: m.faz2.not.tr, en: m.faz2.not.en } }] }] : [])],
+      ...(!mc && !m.fazlar?.length && m.faz2?.not ? [{ title: fazBaslik(m), rows: [{ name: fazBaslik(m), text: { tr: m.faz2.not.tr, en: m.faz2.not.en } }] }] : [])],
       links: [
         ...(mc ? mc.links : []),
         ...immune.map((c): DexLink => ({ cat: 'durum', id: c, label: L.immuneTo(condName(c)) })),
@@ -611,7 +667,7 @@ export function buildDex(x: DexExtras): Record<DexCat, DexEntry[]> {
     };
   });
   // Görev BOSS-ADLARI-DEX: kâğıt bosslar (Hex, Tarvok, Mora; yalnız Dungeondex, savaştaki canavar listesinde yok).
-  canavar.push(...(x.bosslar ?? []).map((b) => ('pending' in b ? bossStubCard(b) : bossCard(b, condName, typeName, spellsByName))));
+  canavar.push(...(x.bosslar ?? []).map((b) => ('pending' in b ? bossStubCard(b) : bossCard(b, condName, typeName, spellsByName, x.katalogAdlar))));
 
   // Türler.
   const cel = celestial as unknown as { ad: { tr: string; en: string }; hikaye: { tr: string; en?: string }; ozellikler: Array<{ id: string; en: string; tr: string; metin: { tr: string; en?: string } }>;

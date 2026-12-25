@@ -12,6 +12,7 @@
 import { adimliBoyut, asilBoyut } from './boyutSurum';
 import { basariBagisikId, basariBagisikOn } from './basariBagisikSurum';
 import { yakindaOn } from './yakindaSurum';
+import { metinDuzelt2On } from './metinDuzelt2Surum';
 import { kapaliListe, notesOf, ozelKapali } from './ozelCanavar';
 import { adjacentFt, adjacentHexes, costHexes, ftToHex, hexesWithin, hexToFt, withinFt } from '../rules/hexScale';
 import { forcedMove, MOTION_VERSION } from './motion';
@@ -471,7 +472,9 @@ export function abilityEvents(state: BattleState, actor: Combatant, a: MonsterAb
     }
     case 'pull': {
       // Reel: Restrained/Grappled hedefi düz çizgide kendine çeker.
-      const t = Object.values(state.combatants).find((c) => (c.side !== actor.side || (cross && c.id === targetId)) && c.id !== actor.id && c.hp > 0 && c.pos && c.conditions.includes(a.needsCondition ?? 'Restrained')
+      // Görev METIN-DUZELT PR B (201+): kartında koşul yazmayan çekme (Kongark: Gravity Pull) menzildeki her düşmana.
+      const kosul = a.needsCondition ?? (metinDuzelt2On(state) ? null : 'Restrained');
+      const t = Object.values(state.combatants).find((c) => (c.side !== actor.side || (cross && c.id === targetId)) && c.id !== actor.id && c.hp > 0 && c.pos && (kosul === null ? isTargetable(c) && canSee(state, actor, c) : c.conditions.includes(kosul))
         && hexToFt(uzak166(state, c, actor), state) <= (a.rangeFt ?? 30) && !adjacentFt(uzak166(state, c, actor), state) && (!targetId || c.id === targetId));
       if (!t) return [];
       return pullToward(state, actor, t, Math.floor(ftToHex(a.pullFt ?? 25, state)), rng);

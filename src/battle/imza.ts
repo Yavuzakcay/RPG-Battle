@@ -29,6 +29,7 @@ import { ruleVersion } from './ruleVersion';
 import { K54_VERSION, k54, mindMoveEvents } from './imza54';
 import { k54Problem, k54Special } from './imza54x';
 import { unbrokenGuard } from './imzaBirlik';
+import { metinDuzeltOn } from './metinDuzeltSurum';
 import { freeVerdict } from './imzaInfazci';
 import { woundedHeartPatch } from './imzaK54c';
 import { darkvisionPlusFt, halatEvents, halatProblem, harpoonHit, netEvents, netProblem } from './imza122';
@@ -65,6 +66,8 @@ export interface ImzaSpec {
   yedek?: { id: string; maliyet: number };
   /** Kuyruk K54b: yapay zekâ ipucu (özel sezgisel). */
   yz?: string;
+  /** Görev METIN-DUZELT (200+): eylemin kartında yazan hâli (yalnız değişen alanlar; `specAt` üstüne yazar). */
+  metin?: Partial<ImzaSpec>;
 }
 /** Kuyruk K54b: eylem bu kural sürümünde var mı (`k54` → 25+, `surumMin`/`surumMax`). */
 export function specLive(spec: Pick<ImzaSpec, 'k54' | 'surumMin' | 'surumMax'> | undefined, v: number): boolean {
@@ -77,6 +80,11 @@ export const IMZA = data;
 export const IMZA_VERSION = data.surum;
 export const IMZA_SPECS = data.eylemler as unknown as Record<string, ImzaSpec>;
 export { imzaId, imzaOn, isImza };
+/** Eylem kaydı bu savaşın kural sürümünde: 200+ savaşta `metin` alanları kaydın üstüne yazılır (kimlik ve etki kimliği aynı). */
+export function specAt(key: string, state: Pick<BattleState, 'kuralSurumu'>): ImzaSpec | undefined {
+  const spec = IMZA_SPECS[key];
+  return spec?.metin && metinDuzeltOn(state) ? { ...spec, ...spec.metin } : spec;
+}
 const mod = (c: Combatant, a: string) => (c.modifiers as Record<string, number>)[a] ?? 0;
 const bardicDie = (c: Combatant): string => {
   const f = c.features?.find((x) => x.effect.kind === 'inspire')?.effect as { die?: string } | undefined;
@@ -247,7 +255,7 @@ const needsEffect = (spec: ImzaSpec, actor: Combatant): boolean => {
 };
 
 export function imzaProblem(state: BattleState, actor0: Combatant, f: UsableFeature, targetId?: string, to?: Offset): string | null {
-  const spec = IMZA_SPECS[f.key];
+  const spec = specAt(f.key, state);
   if (!spec) return 'Bilinmeyen özellik.';
   // PAKET-DUZELT-156: iki imza alt sınıfında eylem kendi alt sınıfının gözüyle (seviye belirteçleri).
   const actor = imzaView(actor0, spec.sinif);
@@ -264,6 +272,8 @@ export function imzaProblem(state: BattleState, actor0: Combatant, f: UsableFeat
   if ((spec.ozel === 'buyruk' || spec.ozel === 'buyrukYer') && ruleVersion(state) >= 28 && ally0) {
     const nm = ally0.name;
     if (!canReact(ally0)) return `${nm} tepkisini kullandı.`;
+    // Görev METIN-DUZELT (200+): dostun erişiminde düşman yoksa hak ve tepki boşa gitmesin (199 ve altında harcanıp vuruş gelmiyordu).
+    if (spec.ozel === 'buyruk' && metinDuzeltOn(state) && !decreeFoe(state, ally0)) return `${nm} erişiminde düşman yok.`;
   }
   if (spec.ozel === 'buyrukYer') return decreeMoveProblem(state, t[0], to);
   // Görev KANCA-122 B3 (Dalgıç): Halatı Çek zıpkınlı hedef ister; Ağ At boyut sınırı.
@@ -303,7 +313,7 @@ export function executeImza(state: BattleState, actor0: Combatant, f: UsableFeat
   const why = imzaProblem(state, actor0, f, targetId, to);
   if (why) return fail(why);
   if (!rng) return fail('Zar gerekli.');
-  const spec = IMZA_SPECS[f.key] as ImzaSpec;
+  const spec = specAt(f.key, state) as ImzaSpec;
   const actor = imzaView(actor0, spec.sinif);
   const targets = targetsOf(state, actor, spec, f.key, targetId) as Combatant[];
   const events: BattleEvent[] = [];
@@ -431,14 +441,14 @@ function capEvents(state: BattleState, actor: Combatant, spec: ImzaSpec): Battle
   return held.slice(0, Math.max(0, held.length - cap + 1)).map(({ c, e }) => ({ type: 'effect_ended', targetId: c.id, effectId: e.id, name: e.name, reason: 'used' }) as BattleEvent);
 }
 
-/** Buyruk: en yakın düşmana tek silah saldırısı (kayıtlı saldırı yolu); sürüm 28+ dostun tepkisi harcanır. */
+/** Buyruk'ta dostun vuracağı düşman: erişimindekilerden canı en az olan; yoksa undefined. */
+const decreeFoe = (state: BattleState, ally: Combatant): Combatant | undefined => Object.values(state.combatants)
+  .filter((c) => c.side !== ally.side && alive(c) && strikeApi()?.can(state, ally.id, c.id)).sort((a, b) => a.hp - b.hp)[0];
+/** Buyruk: erişimdeki düşmana tek silah saldırısı (kayıtlı saldırı yolu); sürüm 28+ dostun tepkisi harcanır. */
 function decreeEvents(state: BattleState, actor: Combatant, ally: Combatant, rng: Rng): BattleEvent[] {
   const api = strikeApi();
-  if (!api) return [];
-  const foes = Object.values(state.combatants).filter((c) => c.side !== ally.side && alive(c) && api.can(state, ally.id, c.id))
-    .sort((a, b) => a.hp - b.hp);
-  const foe = foes[0];
-  if (!foe) return [];
+  const foe = decreeFoe(state, ally);
+  if (!api || !foe) return [];
   if (ruleVersion(state) < 28) return api.strike(state, ally.id, foe.id, rng);
   const react = reactionUsed(ally, { id: 'imza-buyruk', name: 'Buyruk' }, 'ally', actor.id);
   return [react, ...api.strike(applyEvents(state, [react]), ally.id, foe.id, rng)];

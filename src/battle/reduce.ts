@@ -34,7 +34,7 @@ import { syncAuras } from './auras';
 import { TESLIM_FLOOR } from './teslimSurum';
 import { applyFloorChange } from './floorState';
 import { globalRule } from './ruleControl';
-import { applyPoolEvent, trackPools } from './hpPool';
+import { applyPoolEvent, holdPools, trackPools } from './hpPool';
 import { isIncapacitated, speedZero } from '../rules/conditions';
 import { directionTo, isInside, neighbors, type Offset } from '../rules/hex';
 import { terrainOf } from '../map/terrain';
@@ -61,7 +61,9 @@ import { syncKarar101 } from './karar101';
 import { sakatlikEffect, sakatlikKaldirPatch, sakatlikPatch } from './sakatlik';
 import { ftToHex, hexToFt, withinFt, type HexScaleSrc } from '../rules/hexScale';
 import { bumerangPrune } from './bumerang';
+import { kontrolAtan, kontrolleBiter } from './ilkZar';
 import { uzak166 } from './mesafe166';
+import { metinDuzelt2On } from './metinDuzelt2Surum';
 
 /** Yürüyüşün sonundaki düz koşuyu bulur; önceki koşu aynı yönde sürüyorsa üstüne ekler. */
 function runAfter(start: Offset, path: Offset[], before: Combatant['run']): Combatant['run'] {
@@ -87,10 +89,12 @@ export function speedHexes(c: Combatant, /** PR-B3: ızgara ölçeği (savaş du
   // Kuyruk 19: Freedom of Movement: büyüler ve büyülü etkiler hızı düşüremez (büyüsüz Grappled yine durdurur).
   const free = !!c.effects?.some((e) => e.freeMove);
   if (speedZero(c.conditions) || (effectSpeedZero(c) && fly === 0 && !free)) return 0;
+  // KUCUK-MOTOR 2 (199+): aura hızı 0 yaptı (Korku Aurası; uçuş dahil). Freedom of Movement bunu da aşar.
+  if (c.auraHizSifir && !free) return 0;
   // Kuyruk K68a (sürüm 52'de oluşan enkaz etkisi): uçuş hızı ve Freedom of Movement da aşamaz.
   if (c.effects?.some((e) => e.pinned)) return 0;
   // Haste ×2, Slow ×0,5 (Görev S1; etkilerin çarpımı).
-  const mult0 = (c.effects ?? []).reduce((m, e) => m * (e.speedMult ?? 1), 1);
+  const mult0 = (c.effects ?? []).reduce((m, e) => m * (e.speedMult !== undefined && !(e.turAtla !== undefined && e.turAtla === (s as { round?: number } | null)?.round) ? e.speedMult : 1), 1);
   const mult = free ? Math.max(1, mult0) : mult0;
   const bonus = (c.effects ?? []).reduce((n, e) => n + (free ? Math.max(0, e.speedFt ?? 0) : e.speedFt ?? 0), 0);
   // Kuyruk K73c (sürüm 64+): yer altındaki (kazan) yaratık kazma hızıyla ilerler (işaret yalnız 64+ komutlarından gelir).
@@ -328,6 +332,9 @@ function consumeSingles(state: BattleState, event: BattleEvent): BattleState {
   if ((event.type === 'save_resolved' || event.type === 'condition_save') && next.combatants[event.targetId]?.effects?.some((e) => e.firstRoll?.on.includes('save'))) {
     next = dropEffects(next, event.targetId, (e) => !!e.firstRoll?.on.includes('save'));
   }
+  // Görev METIN-DUZELT (200+): yetenek kontrolü de ilk zardır (etkinin `on` listesinde `check` varsa).
+  const kontrolEden = kontrolAtan(next, event);
+  if (kontrolEden && next.combatants[kontrolEden]?.effects?.some(kontrolleBiter)) next = dropEffects(next, kontrolEden, kontrolleBiter);
   if (event.type === 'attack_resolved' && next.combatants[event.targetId]?.effects?.some((e) => e.consumeOnAttacked && e.sourceId !== event.actorId)) {
     next = dropEffects(next, event.targetId, (e) => !!e.consumeOnAttacked && e.sourceId !== event.actorId);
   }
@@ -344,7 +351,8 @@ function consumeSingles(state: BattleState, event: BattleEvent): BattleState {
       const h = next.combatants[x.holderId];
       // Kuyruk 19: Burst of Ingenuity tepki havuzunu da azaltır.
       if (h) next = withCombatant(next, h.id, { economy: { ...h.economy, reaction: true }, ...(x.pool ? { reactionUses: { ...h.reactionUses, [x.pool.id]: x.pool.remaining } } : {}) });
-      if (!pk) continue;
+      // Görev METIN-DUZELT PR B (201+): tepkiyle ve kaynakla yeniden atılan zar (paket `zarYenile`) kaynağını da harcar; eskiden hiç düşmüyordu.
+      if (!pk && !(x.resource && metinDuzelt2On(state))) continue;
     }
     // Görev F: ikinci şansın kaynağı (Indomitable, Stroke of Luck, Tactical Mind → Second Wind).
     if (x.resource && x.holderId) {
@@ -519,7 +527,7 @@ const esitlenmis = new WeakSet<BattleState>();
 
 function applyEventCore(state0: BattleState, event: BattleEvent): BattleState {
   const state = esnekBirak(state0, event);
-  const next = esnekEsitle(state, yalin(event) && esitlenmis.has(state) ? applyRaw(state, event) : syncSwallowed(syncAuthority(syncRiders(syncDominatedReactions(syncAuras(syncAllegiance(trackPools(state, pruneZones(syncBoyut(pruneEffects(pruneTimers(dropBrokenRage(dropBrokenConcentration(consumeSingles(breakOnAct(dropOnDamage(state, markDeaths(state, applyRaw(state, event)), event), event), event))))))), event)))), state)), state));
+  const next = esnekEsitle(state, yalin(event) && esitlenmis.has(state) ? applyRaw(state, event) : syncSwallowed(syncAuthority(syncRiders(syncDominatedReactions(syncAuras(syncAllegiance(trackPools(state, pruneZones(syncBoyut(pruneEffects(pruneTimers(dropBrokenRage(dropBrokenConcentration(consumeSingles(breakOnAct(holdPools(state, dropOnDamage(state, markDeaths(state, applyRaw(state, event)), event), event), event), event))))))), event)))), state)), state));
   esitlenmis.add(next);
   return next;
 }
