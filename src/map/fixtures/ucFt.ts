@@ -20,9 +20,9 @@ export const UC_FT: RawMap = {
   variants: [{ id: 'varsayilan', name: 'Örnek', image: 'maps/yeralti/yeralti-zindan.webp', rules: [] }],
 };
 
-/** Yalnız testler: fikstürü savaş kataloğuna ekler (`getMap`/`resolveMapChoice` bulur); test dosyası başına bir kez. */
+/** Yalnız testler: fikstürü savaş kataloğuna ekler (`getMap`/`resolveMapChoice` bulur); test dosyası başına bir kez, `setVarsayilanIzgara` ardından yeniden. */
 export function registerFixtureMap(raw: RawMap = UC_FT): void {
-  if ((RAW_MAPS as RawMap[]).some((m) => m.id === raw.id)) return;
-  (RAW_MAPS as RawMap[]).push(raw);
-  (maps as BattleMap[]).push(loadMap(raw));
+  if (!(RAW_MAPS as RawMap[]).some((m) => m.id === raw.id)) (RAW_MAPS as RawMap[]).push(raw);
+  // `setVarsayilanIzgara` kataloğu baştan kurar: ardından yeniden çağrılınca fikstür geri gelir.
+  if (!(maps as BattleMap[]).some((m) => m.id === raw.id)) (maps as BattleMap[]).push(loadMap(raw));
 }

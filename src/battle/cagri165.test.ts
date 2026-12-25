@@ -203,6 +203,7 @@ describe('Haritanın çağrıları (gerçek v2 haritalar, 3 ft)', () => {
 describe('cagriYerleri165', () => {
   it.each(['T', 'M', 'L', 'H', 'G'] as const)('%s çağıran, Medium ve Large çağrı: bitişik, sıralı, deterministik', (size) => {
     const s = sahne([canavar('D', 'bone-keeper', 165, { size })]);
+    expect(s.hexFeet).toBe(3);
     for (const boy of ['M', 'L'] as const) {
       const y = cagriYerleri165(s, { size, pos: O }, boy, 3, 2, () => true);
       expect(y).toHaveLength(3);

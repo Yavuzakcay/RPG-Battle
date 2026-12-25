@@ -117,6 +117,16 @@
     "takilma": 2,
     "zaman": { "hazirlikEnCok": 2, "tur": 2, "cekil": 0.5, "cekilFt": 30, "uzakFt": 60, "etki": { "images": 0.35, "attackedDis": 0.35, "gorunmez": 0.4, "silahDirenci": 0.3, "blink": 0.35, "spellGlobe": 0.3, "deathWard": 0.3, "extraAction": 0.3, "ac": 0.04, "acMin": 0.1 } }
   },
+  "yz191": {
+    "_aciklama": "Görev YZ-GIZLI (kural sürümü 191; yalnız yapay zekâ; ai/gizli191.ts). zekaPuani: INT puanı bu ve altındaki yaratık gizleneni aramaz, yalnız son görüldüğü yere yürür. bakilanFt: karşı tarafın baktığı altıgenin bu yakınına yeniden bakılmaz. gizlenAday: vur-çekil-gizlen'de denenen en çok altıgen. yaraliCan: bonus eylemle gizlenebilen yaratık, canı bu oranın altındaysa ve vuramayacaksa saldırı yerine gizlenir. siperAday / siperDene: menzilli düşmanın siper için puanladığı / saldırısını denediği en çok altıgen. siperYakinFt: siper için bir düşmana bundan fazla yaklaşmaz.",
+    "zekaPuani": 3,
+    "bakilanFt": 10,
+    "gizlenAday": 40,
+    "yaraliCan": 0.35,
+    "siperAday": 24,
+    "siperDene": 4,
+    "siperYakinFt": 30
+  },
   "k173": {
     "_aciklama": "Görev YZ-DONUK-HAVA (kural sürümü 173; yalnız yapay zekâ, iki taraf; ai/kilit173.ts): yaratık art arda kilitTur tur hiçbir düşmana hasar verememiş ve yaklaşamamışsa hayatta kalacağı en ucuz yolu arar ve yolu kesen paneli (kendi tarafının duvarı dahil) kırar. panelFt: tam canlı bir duvar panelini kırmanın yol maliyeti (kalan can oranıyla). hasarFt: beklenen alan hasarı canının tamamı kadarsa yol maliyeti (oranla). aramaFt: en uzun yol.",
     "kilitTur": 2,
