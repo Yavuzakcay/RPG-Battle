@@ -7,6 +7,7 @@
  *   inisiyatif sırasından bağımsız. Kendi bitişini taşıyan etki (hedefin tur başı ya da sonu) onunla biter, yalnız savaş turunun
  *   sonunda düşmez. Kartı "o tur" diyenler `buTur`.
  * - "N tur her tur başında" süren hasar tam N kez işler (hedef aynı savaş turunda oynayacaksa eskiden N + 1).
+ * - "N tur iyileşemez" (`iyilesmeYok`): ilkel N'e bakmayıp hep kullananın sonraki turunun sonunda bitiriyordu.
  * - `konsantrasyon`: "bu hasarın konsantrasyon kurtarması dezavantajlı": güç işareti hasardan sonra koyuyordu; o kurtarmanın ikinci d20'si
  *   burada atılır, düşük olan geçer.
  * - `ek`: etkiye eklenen alan (`revealed`, `dice.birikmez`); `bitir`, `sondur`, `yukselt`, `dus`: başka etkiyi bitirme, yanmayı
@@ -46,6 +47,13 @@ function esyaGucu(state: BattleState, e: ActiveEffect): string | null {
   return f ? f.key.slice('esya:'.length) : null;
 }
 
+/** Etkiyi koyan ilkelin tur sayısı (`pk:esya:<güç>#<sıra>`); sayı değilse undefined. */
+function ilkelSuresi(state: BattleState, e: ActiveEffect): number | undefined {
+  const m = /^pk:(esya:[^#]+)#(\d+)/.exec(e.id);
+  const sure = m && state.combatants[e.sourceId]?.paket?.ozellikler.find((x) => x.key === m[1])?.ilkeller[Number(m[2])]?.sure;
+  return typeof sure === 'number' ? sure : undefined;
+}
+
 /** Eşya gücünün etkisi, 199 süresi ve ek alanlarıyla; değişmeyecekse null. `oynayacak`: taşıyanın bu savaş turunda sırası daha gelecek. */
 function etki199(state: BattleState, e: ActiveEffect, round: number, oynayacak: boolean): ActiveEffect | null {
   const ucBu = e.until === round;
@@ -53,6 +61,11 @@ function etki199(state: BattleState, e: ActiveEffect, round: number, oynayacak: 
   const guc = esyaGucu(state, e);
   if (!guc) return null;
   const n = (e.until ?? 0) - round;
+  const iyilesmez = e.noHeal && e.endAfterSourceTurn !== undefined ? ilkelSuresi(state, e) : undefined;
+  if (iyilesmez !== undefined) {
+    const { endAfterSourceTurn: _s, ...rest } = e;
+    return iyilesmez === 1 ? { ...rest, untilSourceTurn: true, until: round + 1 } : { ...rest, until: round + iyilesmez - 1 };
+  }
   if (e.ongoing && oynayacak && n > 0 && n < 10) return { ...e, until: round + n - 1 };
   const ek = EK[guc];
   const uza = ucBu && !BU_TUR.has(guc);

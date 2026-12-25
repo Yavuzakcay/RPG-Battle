@@ -32742,7 +32742,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Mace: 1d6 ezici; ustalığı Sap.",
+      "metin": "Taban Mace: 1d6 ezici; ustalığı Sap. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Cleric sınıfında o özellik yoktur (çoklu sınıfla gelir).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `mace` (data/esya-silah-bagi.json)."
      },
@@ -32790,7 +32790,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Mace: 1d6 ezici; ustalığı Sap. Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
+      "metin": "Taban Mace: 1d6 ezici; ustalığı Sap. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Cleric sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `mace` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
      },
@@ -32838,7 +32838,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Mace: 1d6 ezici; ustalığı Sap. Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
+      "metin": "Taban Mace: 1d6 ezici; ustalığı Sap. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Cleric sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `mace` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
      },
@@ -32892,7 +32892,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Mace: 1d6 ezici; ustalığı Sap. Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
+      "metin": "Taban Mace: 1d6 ezici; ustalığı Sap. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Cleric sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `mace` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
      },
@@ -32946,7 +32946,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Mace: 1d6 ezici; ustalığı Sap. Saldırı ve hasar zarlarına +2 (yalnız bu silahla).",
+      "metin": "Taban Mace: 1d6 ezici; ustalığı Sap. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Cleric sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +2 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `mace` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
      },
@@ -33000,7 +33000,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Mace: 1d6 ezici; ustalığı Sap. Saldırı ve hasar zarlarına +2 (yalnız bu silahla).",
+      "metin": "Taban Mace: 1d6 ezici; ustalığı Sap. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Cleric sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +2 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `mace` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
      },
@@ -33054,7 +33054,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Mace: 1d6 ezici; ustalığı Sap. Saldırı ve hasar zarlarına +3 (yalnız bu silahla).",
+      "metin": "Taban Mace: 1d6 ezici; ustalığı Sap. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Cleric sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +3 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `mace` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
      },
@@ -33108,7 +33108,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Quarterstaff: 1d8 kuvvet (INT); Versatile, Thrown; menzil 60/120 ft (geri döner); ustalığı Topple.",
+      "metin": "Taban Quarterstaff: 1d8 kuvvet (INT); Versatile, Thrown; menzil 60/120 ft (geri döner); ustalığı Topple. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Wizard sınıfında o özellik yoktur (çoklu sınıfla gelir).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `quarterstaff` (data/esya-silah-bagi.json)."
      },
@@ -33190,7 +33190,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Quarterstaff: 1d8 kuvvet (INT); Versatile, Thrown; menzil 60/120 ft (geri döner); ustalığı Topple. Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
+      "metin": "Taban Quarterstaff: 1d8 kuvvet (INT); Versatile, Thrown; menzil 60/120 ft (geri döner); ustalığı Topple. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Wizard sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `quarterstaff` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
      },
@@ -33272,7 +33272,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Quarterstaff: 1d8 kuvvet (INT); Versatile, Thrown; menzil 60/120 ft (geri döner); ustalığı Topple. Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
+      "metin": "Taban Quarterstaff: 1d8 kuvvet (INT); Versatile, Thrown; menzil 60/120 ft (geri döner); ustalığı Topple. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Wizard sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `quarterstaff` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
      },
@@ -33360,7 +33360,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Quarterstaff: 1d8 kuvvet (INT); Versatile, Thrown; menzil 60/120 ft (geri döner); ustalığı Topple. Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
+      "metin": "Taban Quarterstaff: 1d8 kuvvet (INT); Versatile, Thrown; menzil 60/120 ft (geri döner); ustalığı Topple. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Wizard sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `quarterstaff` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
      },
@@ -33448,7 +33448,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Quarterstaff: 1d8 kuvvet (INT); Versatile, Thrown; menzil 60/120 ft (geri döner); ustalığı Topple. Saldırı ve hasar zarlarına +2 (yalnız bu silahla).",
+      "metin": "Taban Quarterstaff: 1d8 kuvvet (INT); Versatile, Thrown; menzil 60/120 ft (geri döner); ustalığı Topple. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Wizard sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +2 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `quarterstaff` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
      },
@@ -33536,7 +33536,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Quarterstaff: 1d8 kuvvet (INT); Versatile, Thrown; menzil 60/120 ft (geri döner); ustalığı Topple. Saldırı ve hasar zarlarına +2 (yalnız bu silahla).",
+      "metin": "Taban Quarterstaff: 1d8 kuvvet (INT); Versatile, Thrown; menzil 60/120 ft (geri döner); ustalığı Topple. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Wizard sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +2 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `quarterstaff` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
      },
@@ -33624,7 +33624,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Quarterstaff: 1d8 kuvvet (INT); Versatile, Thrown; menzil 60/120 ft (geri döner); ustalığı Topple. Saldırı ve hasar zarlarına +3 (yalnız bu silahla).",
+      "metin": "Taban Quarterstaff: 1d8 kuvvet (INT); Versatile, Thrown; menzil 60/120 ft (geri döner); ustalığı Topple. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Wizard sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +3 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `quarterstaff` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
      },
@@ -33708,7 +33708,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Dart: 1d8 ışıltı (CHA); Finesse, Thrown; menzil 60/120 ft; ustalığı Vex.",
+      "metin": "Taban Dart: 1d8 ışıltı (CHA); Finesse, Thrown; menzil 60/120 ft; ustalığı Vex. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Sorcerer sınıfında o özellik yoktur (çoklu sınıfla gelir).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `dart` (data/esya-silah-bagi.json)."
      },
@@ -33788,7 +33788,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Dart: 1d8 ışıltı (CHA); Finesse, Thrown; menzil 60/120 ft; ustalığı Vex. Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
+      "metin": "Taban Dart: 1d8 ışıltı (CHA); Finesse, Thrown; menzil 60/120 ft; ustalığı Vex. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Sorcerer sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `dart` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
      },
@@ -33868,7 +33868,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Dart: 1d8 ışıltı (CHA); Finesse, Thrown; menzil 60/120 ft; ustalığı Vex. Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
+      "metin": "Taban Dart: 1d8 ışıltı (CHA); Finesse, Thrown; menzil 60/120 ft; ustalığı Vex. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Sorcerer sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `dart` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
      },
@@ -33954,7 +33954,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Dart: 1d8 ışıltı (CHA); Finesse, Thrown; menzil 60/120 ft; ustalığı Vex. Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
+      "metin": "Taban Dart: 1d8 ışıltı (CHA); Finesse, Thrown; menzil 60/120 ft; ustalığı Vex. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Sorcerer sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `dart` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
      },
@@ -34040,7 +34040,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Dart: 1d8 ışıltı (CHA); Finesse, Thrown; menzil 60/120 ft; ustalığı Vex. Saldırı ve hasar zarlarına +2 (yalnız bu silahla).",
+      "metin": "Taban Dart: 1d8 ışıltı (CHA); Finesse, Thrown; menzil 60/120 ft; ustalığı Vex. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Sorcerer sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +2 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `dart` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
      },
@@ -34126,7 +34126,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Dart: 1d8 ışıltı (CHA); Finesse, Thrown; menzil 60/120 ft; ustalığı Vex. Saldırı ve hasar zarlarına +2 (yalnız bu silahla).",
+      "metin": "Taban Dart: 1d8 ışıltı (CHA); Finesse, Thrown; menzil 60/120 ft; ustalığı Vex. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Sorcerer sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +2 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `dart` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
      },
@@ -34212,7 +34212,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Dart: 1d8 ışıltı (CHA); Finesse, Thrown; menzil 60/120 ft; ustalığı Vex. Saldırı ve hasar zarlarına +3 (yalnız bu silahla).",
+      "metin": "Taban Dart: 1d8 ışıltı (CHA); Finesse, Thrown; menzil 60/120 ft; ustalığı Vex. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Sorcerer sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +3 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `dart` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
      },
@@ -34295,7 +34295,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Dagger: 1d6 gürültü (CHA); Finesse, Light, Thrown; menzil 30/60 ft; ustalığı Nick.",
+      "metin": "Taban Dagger: 1d6 gürültü (CHA); Finesse, Light, Thrown; menzil 30/60 ft; ustalığı Nick. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Bard sınıfında o özellik yoktur (çoklu sınıfla gelir).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `dagger` (data/esya-silah-bagi.json)."
      },
@@ -34376,7 +34376,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Dagger: 1d6 gürültü (CHA); Finesse, Light, Thrown; menzil 30/60 ft; ustalığı Nick. Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
+      "metin": "Taban Dagger: 1d6 gürültü (CHA); Finesse, Light, Thrown; menzil 30/60 ft; ustalığı Nick. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Bard sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `dagger` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
      },
@@ -34457,7 +34457,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Dagger: 1d6 gürültü (CHA); Finesse, Light, Thrown; menzil 30/60 ft; ustalığı Nick. Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
+      "metin": "Taban Dagger: 1d6 gürültü (CHA); Finesse, Light, Thrown; menzil 30/60 ft; ustalığı Nick. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Bard sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `dagger` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
      },
@@ -34544,7 +34544,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Dagger: 1d6 gürültü (CHA); Finesse, Light, Thrown; menzil 30/60 ft; ustalığı Nick. Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
+      "metin": "Taban Dagger: 1d6 gürültü (CHA); Finesse, Light, Thrown; menzil 30/60 ft; ustalığı Nick. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Bard sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `dagger` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
      },
@@ -34631,7 +34631,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Dagger: 1d6 gürültü (CHA); Finesse, Light, Thrown; menzil 30/60 ft; ustalığı Nick. Saldırı ve hasar zarlarına +2 (yalnız bu silahla).",
+      "metin": "Taban Dagger: 1d6 gürültü (CHA); Finesse, Light, Thrown; menzil 30/60 ft; ustalığı Nick. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Bard sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +2 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `dagger` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
      },
@@ -34718,7 +34718,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Dagger: 1d6 gürültü (CHA); Finesse, Light, Thrown; menzil 30/60 ft; ustalığı Nick. Saldırı ve hasar zarlarına +2 (yalnız bu silahla).",
+      "metin": "Taban Dagger: 1d6 gürültü (CHA); Finesse, Light, Thrown; menzil 30/60 ft; ustalığı Nick. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Bard sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +2 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `dagger` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
      },
@@ -34805,7 +34805,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Dagger: 1d6 gürültü (CHA); Finesse, Light, Thrown; menzil 30/60 ft; ustalığı Nick. Saldırı ve hasar zarlarına +3 (yalnız bu silahla).",
+      "metin": "Taban Dagger: 1d6 gürültü (CHA); Finesse, Light, Thrown; menzil 30/60 ft; ustalığı Nick. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Bard sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +3 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `dagger` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
      },
@@ -35466,7 +35466,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Handaxe: 1d6 kesici; Light, Thrown; menzil 20/60 ft; ustalığı Vex.",
+      "metin": "Taban Handaxe: 1d6 kesici; Light, Thrown; menzil 20/60 ft; ustalığı Vex. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Monk sınıfında o özellik yoktur (çoklu sınıfla gelir).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `handaxe` (data/esya-silah-bagi.json)."
      },
@@ -35518,7 +35518,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Handaxe: 1d6 kesici; Light, Thrown; menzil 20/60 ft; ustalığı Vex. Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
+      "metin": "Taban Handaxe: 1d6 kesici; Light, Thrown; menzil 20/60 ft; ustalığı Vex. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Monk sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `handaxe` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
      },
@@ -35570,7 +35570,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Handaxe: 1d6 kesici; Light, Thrown; menzil 20/60 ft; ustalığı Vex. Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
+      "metin": "Taban Handaxe: 1d6 kesici; Light, Thrown; menzil 20/60 ft; ustalığı Vex. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Monk sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `handaxe` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
      },
@@ -35628,7 +35628,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Handaxe: 1d6 kesici; Light, Thrown; menzil 20/60 ft; ustalığı Vex. Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
+      "metin": "Taban Handaxe: 1d6 kesici; Light, Thrown; menzil 20/60 ft; ustalığı Vex. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Monk sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `handaxe` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
      },
@@ -35686,7 +35686,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Handaxe: 1d6 kesici; Light, Thrown; menzil 20/60 ft; ustalığı Vex. Saldırı ve hasar zarlarına +2 (yalnız bu silahla).",
+      "metin": "Taban Handaxe: 1d6 kesici; Light, Thrown; menzil 20/60 ft; ustalığı Vex. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Monk sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +2 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `handaxe` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
      },
@@ -35744,7 +35744,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Handaxe: 1d6 kesici; Light, Thrown; menzil 20/60 ft; ustalığı Vex. Saldırı ve hasar zarlarına +2 (yalnız bu silahla).",
+      "metin": "Taban Handaxe: 1d6 kesici; Light, Thrown; menzil 20/60 ft; ustalığı Vex. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Monk sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +2 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `handaxe` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
      },
@@ -35802,7 +35802,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Handaxe: 1d6 kesici; Light, Thrown; menzil 20/60 ft; ustalığı Vex. Saldırı ve hasar zarlarına +3 (yalnız bu silahla).",
+      "metin": "Taban Handaxe: 1d6 kesici; Light, Thrown; menzil 20/60 ft; ustalığı Vex. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Monk sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +3 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `handaxe` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
      },
@@ -36239,7 +36239,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Sickle: 1d4 kesici; Light, Thrown; menzil 20/60 ft (geri döner); ustalığı Nick.",
+      "metin": "Taban Sickle: 1d4 kesici; Light, Thrown; menzil 20/60 ft (geri döner); ustalığı Nick. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Druid sınıfında o özellik yoktur (çoklu sınıfla gelir).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `sickle` (data/esya-silah-bagi.json)."
      },
@@ -36315,7 +36315,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Sickle: 1d4 kesici; Light, Thrown; menzil 20/60 ft (geri döner); ustalığı Nick. Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
+      "metin": "Taban Sickle: 1d4 kesici; Light, Thrown; menzil 20/60 ft (geri döner); ustalığı Nick. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Druid sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `sickle` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
      },
@@ -36391,7 +36391,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Sickle: 1d4 kesici; Light, Thrown; menzil 20/60 ft (geri döner); ustalığı Nick. Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
+      "metin": "Taban Sickle: 1d4 kesici; Light, Thrown; menzil 20/60 ft (geri döner); ustalığı Nick. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Druid sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `sickle` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
      },
@@ -36473,7 +36473,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Sickle: 1d4 kesici; Light, Thrown; menzil 20/60 ft (geri döner); ustalığı Nick. Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
+      "metin": "Taban Sickle: 1d4 kesici; Light, Thrown; menzil 20/60 ft (geri döner); ustalığı Nick. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Druid sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `sickle` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
      },
@@ -36555,7 +36555,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Sickle: 1d4 kesici; Light, Thrown; menzil 20/60 ft (geri döner); ustalığı Nick. Saldırı ve hasar zarlarına +2 (yalnız bu silahla).",
+      "metin": "Taban Sickle: 1d4 kesici; Light, Thrown; menzil 20/60 ft (geri döner); ustalığı Nick. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Druid sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +2 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `sickle` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
      },
@@ -36637,7 +36637,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Sickle: 1d4 kesici; Light, Thrown; menzil 20/60 ft (geri döner); ustalığı Nick. Saldırı ve hasar zarlarına +2 (yalnız bu silahla).",
+      "metin": "Taban Sickle: 1d4 kesici; Light, Thrown; menzil 20/60 ft (geri döner); ustalığı Nick. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Druid sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +2 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `sickle` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
      },
@@ -36719,7 +36719,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Sickle: 1d4 kesici; Light, Thrown; menzil 20/60 ft (geri döner); ustalığı Nick. Saldırı ve hasar zarlarına +3 (yalnız bu silahla).",
+      "metin": "Taban Sickle: 1d4 kesici; Light, Thrown; menzil 20/60 ft (geri döner); ustalığı Nick. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Druid sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +3 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `sickle` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
      },
@@ -36798,7 +36798,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Rapier: 1d8 delici (CHA); Finesse, Thrown; menzil 30/60 ft (geri döner); ustalığı Vex.",
+      "metin": "Taban Rapier: 1d8 delici (CHA); Finesse, Thrown; menzil 30/60 ft (geri döner); ustalığı Vex. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Warlock sınıfında o özellik yoktur (çoklu sınıfla gelir).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `rapier` (data/esya-silah-bagi.json)."
      },
@@ -36879,7 +36879,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Rapier: 1d8 delici (CHA); Finesse, Thrown; menzil 30/60 ft (geri döner); ustalığı Vex. Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
+      "metin": "Taban Rapier: 1d8 delici (CHA); Finesse, Thrown; menzil 30/60 ft (geri döner); ustalığı Vex. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Warlock sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `rapier` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
      },
@@ -36960,7 +36960,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Rapier: 1d8 delici (CHA); Finesse, Thrown; menzil 30/60 ft (geri döner); ustalığı Vex. Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
+      "metin": "Taban Rapier: 1d8 delici (CHA); Finesse, Thrown; menzil 30/60 ft (geri döner); ustalığı Vex. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Warlock sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `rapier` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
      },
@@ -37047,7 +37047,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Rapier: 1d8 delici (CHA); Finesse, Thrown; menzil 30/60 ft (geri döner); ustalığı Vex. Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
+      "metin": "Taban Rapier: 1d8 delici (CHA); Finesse, Thrown; menzil 30/60 ft (geri döner); ustalığı Vex. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Warlock sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `rapier` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
      },
@@ -37134,7 +37134,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Rapier: 1d8 delici (CHA); Finesse, Thrown; menzil 30/60 ft (geri döner); ustalığı Vex. Saldırı ve hasar zarlarına +2 (yalnız bu silahla).",
+      "metin": "Taban Rapier: 1d8 delici (CHA); Finesse, Thrown; menzil 30/60 ft (geri döner); ustalığı Vex. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Warlock sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +2 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `rapier` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
      },
@@ -37221,7 +37221,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Rapier: 1d8 delici (CHA); Finesse, Thrown; menzil 30/60 ft (geri döner); ustalığı Vex. Saldırı ve hasar zarlarına +2 (yalnız bu silahla).",
+      "metin": "Taban Rapier: 1d8 delici (CHA); Finesse, Thrown; menzil 30/60 ft (geri döner); ustalığı Vex. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Warlock sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +2 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `rapier` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
      },
@@ -37308,7 +37308,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Rapier: 1d8 delici (CHA); Finesse, Thrown; menzil 30/60 ft (geri döner); ustalığı Vex. Saldırı ve hasar zarlarına +3 (yalnız bu silahla).",
+      "metin": "Taban Rapier: 1d8 delici (CHA); Finesse, Thrown; menzil 30/60 ft (geri döner); ustalığı Vex. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Warlock sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +3 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `rapier` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
      },
