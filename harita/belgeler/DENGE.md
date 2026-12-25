@@ -29,15 +29,16 @@ Kart metnine uydurma işinin beklenen etkisi; ölçüm ve sayı ayarı yapılmad
 | Pehlivan (Fighter) | Taş Perde | zayıfladı | kesin ıska → isabet zarı yeniden atılır | 199 |
 | Kargışçı (Warlock) | Zırh Kıran Lanet | çok zayıfladı | kesin ıska → yalnız lanetlediğin saldırganda, d6'da 4+ (%50) | 199 |
 | Keskin Ezgi Öğretisi (Wizard) | Siper Ezgisi | zayıfladı | bedelsiz kesin ıska → büyü yuvası harcar, seviye × 5 hasar siler; saldırı dışı hasarda da çalışır (artı) | 199 |
-| Paradoks (Warlock) | Kader Saptırma | zayıfladı | hasar silinmez, sonraki turunun başında aynı karede durana gelir; o kareden itilerek ya da tepkiyle çıkan kurtulur | 200 |
-| Kargışçı (Warlock) | Kargış Bağı | zayıfladı | 19–20 kritik her hedefte değil, yalnız lanetlediğinde; Lanetle bonus eylem ister | 200 |
-| Kargışçı (Warlock) | Kargış Gölgesi | zayıfladı | her cesetten değil, yalnız lanetliyken ölenden, ceset başına bir kez | 200 |
-| Element Yolu (Barbarian) | Element Alanı, Deniz | güçlendi | auranın Şimşeği CON kurtarmasıyla Paralyzed yapabilir (Legendary Resistance ve bağışıklık çalışır) | 200 |
-| Element Çemberi (Druid) | Kılıktan Kılığa | biraz güçlendi | hak harcamadan biçim değiştirme, su altı nefesi | 200 |
-| Psişik Kirpi (Rogue) | yapay zekâ | yaklaşık aynı | bıçağı yalnız gerektiğinde atar, Düşün Sisi'ni kullanır | 200 |
-| Kılıçlı keşişler (Monk) | yapay zekâ | 11+ seviyede biraz güçlendi | bonus eylem ok bonusuna değil vuruşa ya da Bilenmiş Ağız'a gider | 200 |
+| Paradoks (Warlock) | Kader Saptırma | biraz zayıfladı | hasar silinmez, sonraki turunun sonunda aynı karede durana gelir; kendi turunda o kareden çıkan kurtulur, hareketi yoksa ya da kuşatılmışsa yer | 202 |
+| Kargışçı (Warlock) | Kargış Bağı | yakın dövüşte güçlendi | yakın dövüş silahıyla CHA, Medium Armor ve Shield yetkinliği; 19–20 kritik her hedefte değil, yalnız lanetlediğinde ve Lanetle bonus eylem ister | 202 |
+| Kargışçı (Warlock) | Sonsuz Lanet | biraz zayıfladı | hakkı ve sınırı olmayan lanet düğmesi kalktı; lanet ölümde tepkiyle, kalan süresiyle geçer | 202 |
+| Kargışçı (Warlock) | Kargış Gölgesi | zayıfladı | her cesetten değil, yalnız lanetliyken ölenden, ceset başına bir kez | 202 |
+| Element Yolu (Barbarian) | Element Alanı, Deniz | güçlendi | auranın Şimşeği CON kurtarmasıyla Paralyzed yapabilir (Legendary Resistance ve bağışıklık çalışır) | 202 |
+| Element Çemberi (Druid) | Kılıktan Kılığa | biraz güçlendi | hak harcamadan biçim değiştirme, su altı nefesi | 202 |
+| Psişik Kirpi (Rogue) | yapay zekâ | yaklaşık aynı | bıçağı yalnız gerektiğinde atar, Düşün Sisi'ni kullanır | 202 |
+| Kılıçlı keşişler (Monk) | yapay zekâ | 11+ seviyede biraz güçlendi | bonus eylem ok bonusuna değil vuruşa ya da Bilenmiş Ağız'a gider | 202 |
 
-**Yapay zekâ, önce (199) / sonra (200):** küçük örnek, ayar değil; standart parti, hasar tur başına.
+**Yapay zekâ, önce (201) / sonra (202):** küçük örnek, ayar değil; standart parti, hasar tur başına.
 
 | | Koşu | Çöl | Kale | Mağara | Orman |
 |---|---:|---:|---:|---:|---:|

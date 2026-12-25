@@ -46,18 +46,18 @@ Var olan ilkelle tam karşılanmayan satırlar ve gereken ek:
 | Melek | Küllerinden Doğuş (körlüğün süresi) | `alanKurtulma.durumlar` için `hedefTurSonu` süresi (bugün sonraki turun, yani bütün sıranın sonu). | **yapıldı** (198) |
 | Melek | Küllerinden Doğuş (sıklık) | `olumdenDon` kaynak harcasa da savaşta bir kez (`savastaBir`; kullanıcı kararı). | **yapıldı** (198) |
 | Aydınlık Alanı, İzci, Muhterem | Kör Eden Parıltı, Koruyucu Hale, Karanlık Geçiş, Psişik Kalkan | Kesin ıska yerine gerçek dezavantaj, zar atılmadan önce (`tepki` `hedefAlindi` + `dezavantaj`). | **yapıldı** (198) |
-| Element Yolu | Element Alanı (Deniz) | Şimşek yiyen düşman CON atamazsa 1 tur Paralyzed. | **yapıldı** (200) |
-| Element Çemberi | Kılıktan Kılığa | Bonus eylemle 1 dakika su altı nefesi ya da +1 AC; biçimdeyken hak harcamadan bilinen başka Beast biçimine geçiş (Wild Shape seçicisiyle). | **yapıldı** (200) |
+| Element Yolu | Element Alanı (Deniz) | Şimşek yiyen düşman CON atamazsa 1 tur Paralyzed. | **yapıldı** (202) |
+| Element Çemberi | Kılıktan Kılığa | Bonus eylemle 1 dakika su altı nefesi ya da +1 AC; biçimdeyken hak harcamadan bilinen başka Beast biçimine geçiş (Wild Shape seçicisiyle). | **yapıldı** (202) |
 | Pehlivan | Taş Perde | İsabeti kesin ıskaya çevirmek yerine düşmanın isabet zarı yeniden atılır, yeni zar geçerli (`tepki.etki: yenidenAttir`; 30 ft). | **yapıldı** (199) |
 | Kargışçı | Zırh Kıran Lanet | Yalnız senin lanetlediğin saldırganda (`lanetledim`: Hex, Bestow Curse, Sonsuz Lanet) ve d6'da 4+ ile (`zarEsik`). | **yapıldı** (199) |
 | Keskin Ezgi Öğretisi | Siper Ezgisi | Hasar alınca tepkiyle bir büyü yuvası harcanır, hasar yuva seviyesi × 5 azalır (`yuvaKalkani`). | **yapıldı** (199) |
-| Paradoks | Kader Saptırma | Vuruş o an işlemez; hasarı sonraki turunun başında, vurulduğun karede durana gelir, kare boşsa boşa gider. | **yapıldı** (200) |
-| Kargışçı | Kargış Bağı ve Kargış Gölgesi | "Lanetle" düğmesi (bonus eylem, 30 ft, 1 dakika, uzun dinlenmede yeterlilik bonusu kadar); 19–20 kritik ve ruh çağırma yalnız senin lanetlediğinde (Lanetle, Hex, Bestow Curse, Sonsuz Lanet). | **yapıldı** (200) |
+| Paradoks | Kader Saptırma | Vuruş o an işlemez; hasarı sonraki turunun sonunda, vurulduğun karede durana gelir, kare boşsa boşa gider. | **yapıldı** (202) |
+| Kargışçı | Kargış Bağı ve Kargış Gölgesi | "Lanetle" düğmesi (bonus eylem, 30 ft, 1 dakika, uzun dinlenmede yeterlilik bonusu kadar); 19–20 kritik ve ruh çağırma yalnız senin lanetlediğinde (Lanetle, Hex, Bestow Curse). Sonsuz Lanet: bedelsiz düğme kalktı, lanetli ölünce tepkiyle, hak harcamadan, kalan süresiyle 30 ft içindeki başka düşmana. | **yapıldı** (202) |
 
 Yapay zekâ (kart etkisi değil, karar kodu; kullanıcı listesi; PR 3):
 
-- Psişik Kirpi 17 hep Zihin Bıçağı atmasın, görünmezliğini de kullansın (denemede tur başına hasar yaklaşık 34 → 14). **Yapıldı (200).**
-- Kılıçlı keşiş (Usta Silahlar) bonus eylemini ok bonusuna harcamasın. **Yapıldı (200).**
+- Psişik Kirpi 17 hep Zihin Bıçağı atmasın, görünmezliğini de kullansın (denemede tur başına hasar yaklaşık 34 → 14). **Yapıldı (202).**
+- Kılıçlı keşiş (Usta Silahlar) bonus eylemini ok bonusuna harcamasın. **Yapıldı (202).**
 
 Kullanıcı kararı (2026-12-25): üç PR, her biri tek kural sürümü. Güçlenen ve zayıflayan alt sınıflar `DENGE.md` "KUCUK-MOTOR" notunda; ölçüm sonra.
 
@@ -93,7 +93,7 @@ Kontrol güçlerinde boss koruması: hepsi kurtarmalı (Legendary Resistance ve 
 | Varis Yolu (`varis-yolu`) | 3 | Soy Nöbeti (`ruhani-korucu`) | İşaretlinin dostuna verdiği hasar yarıya inmiyor; dezavantaj yalnız başkasına saldırırken değil, bütün saldırılarında | **Kısmen.** Dezavantaj: `meydanOkuma` (`vurulan`). Hasarın yarılanması için ilkel yok |
 | Varis Yolu (`varis-yolu`) | 14 | Yansıyan Hınç (`celik-ayna`) | Ruh Kalkanı'nın engellediği kadar Force hasarı yok; yerine kalkandan bağımsız bir silah saldırısı var (`karsiVurus`) | **Kısmen.** Sabit Force hasarı `hasar` + `yakinVuruldum` + `olaydaki`; engellenen miktara bağlanamaz |
 | Element Yolu (`element-yolu`) | 6 | Element Ruhu (`element-ruhu`) | Deniz: sualtı nefesi yok | **Hayır.** Su soluma ilkeli yok |
-| Element Yolu (`element-yolu`) | 14 | Element Alanı (`element-alani`) | Deniz: şimşek yiyen düşmanın CON kurtarması ve Paralyzed yok | **Evet.** `durumUygula` + `hasarVerince` (`olayTurleri: lightning`), `kosul: harita:deniz`. **Bekliyor (195):** "Evet" değilmiş: alt sınıfın tek şimşeği kendi aurası, aura hasarı bu tetiği çalıştırmıyor; aura durumunun da süresi yok **Yapıldı (200):** auranın Şimşek hasarı, CON (DC 8 + yeterlilik + CON), kendi sonraki turunun başına dek Paralyzed |
+| Element Yolu (`element-yolu`) | 14 | Element Alanı (`element-alani`) | Deniz: şimşek yiyen düşmanın CON kurtarması ve Paralyzed yok | **Evet.** `durumUygula` + `hasarVerince` (`olayTurleri: lightning`), `kosul: harita:deniz`. **Bekliyor (195):** "Evet" değilmiş: alt sınıfın tek şimşeği kendi aurası, aura hasarı bu tetiği çalıştırmıyor; aura durumunun da süresi yok **Yapıldı (202):** auranın Şimşek hasarı, CON (DC 8 + yeterlilik + CON), kendi sonraki turunun başına dek Paralyzed |
 | Kaos Yolu (`kaos-yolu`) | 3 | Vertigo (`vertigo`) | d8 tablosu yok: ışınlanma, kör edici ışık ve +1 AC hiç gelmiyor, her zaman patlama | **Evet.** `vertigo` (tam bu özellik için yazılmış; aynı alt sınıfın iki `kismi` özelliği de `vertigoKontrol` ile tamamlanır). **Yapıldı (195):** d8 tablosu: patlama (10 ft, 1d8 Force, DEX yarı), ışınlanma 30 ft, ışık (10 ft, CON ya da 1 tur Blinded), öfke boyunca +1 AC. **Yapıldı (196):** Denge Arayışı (hasar alınca tepkiyle yeniden) ve Kaosa Dizgin (iki zar, seçim) `vertigoKontrol` ile |
 | Kaos Yolu (`kaos-yolu`) | 6 | Sırt Sıvazlama (`sirt-sivazlama`) | Dostun harcanmış 1–3. seviye yuvası dolmuyor | **Hayır.** `yuvaGeriKazan` yalnız sahibine |
 | Şaman Yolu (`saman-yolu`) | 3 | Can Bağı (`yasamsal-uyum`) | Kartal (bonus eylemle koşu/kaçış) ve Kurt (dostlara avantaj) yok, hep Ayı | **Kısmen.** Kartal `hiz` (`firsatYok`), Kurt `zarEtkisi` (`dostlar`); totem seçimi için alan yok |
@@ -151,7 +151,7 @@ Kontrol güçlerinde boss koruması: hepsi kurtarmalı (Legendary Resistance ve 
 | Anka Çemberi (`anka-cemberi`) | 14 | Küllerden Doğuş (`kullerden-dogus`) | Kalkarken anka patlaması yok | **Evet.** `olumdenDon.patlama`. **Yapıldı (195):** 10 ft, 4d10 Fire, DEX yarı |
 | Element Çemberi (`element-cemberi`) | 2 | Yırtıcı Biçim (`savas-donusumu`) | Hayvana dönüşmüyor (geçici can ve +1 AC); slot yakıp can yenileme yok | **Hayır.** `bicim` stat bloğunu değiştirmez; ilkel büyü slotu harcayamaz |
 | Element Çemberi (`element-cemberi`) | 10 | Elemental Kılık (`elementel-form`) | Element seçimi, elemental görseli ve boyut yok | **Hayır.** PR C'de (BOYUT-ALT-SINIF, 5. madde) yapılacak |
-| Element Çemberi (`element-cemberi`) | 14 | Kılıktan Kılığa (`binbir-suret`) | Sualtı nefesi ve biçim değişimi yok, yalnız +1 AC | **Evet.** `buyuVer` (Alter Self, slotsuz). **Bekliyor (195):** "Evet" değilmiş: Alter Self'in su seçeneği yüzme veriyor, nefes vermiyor **Yapıldı (200)** |
+| Element Çemberi (`element-cemberi`) | 14 | Kılıktan Kılığa (`binbir-suret`) | Sualtı nefesi ve biçim değişimi yok, yalnız +1 AC | **Evet.** `buyuVer` (Alter Self, slotsuz). **Bekliyor (195):** "Evet" değilmiş: Alter Self'in su seçeneği yüzme veriyor, nefes vermiyor **Yapıldı (202)** |
 | Çürüyüş Çemberi (`curuyus-cemberi`) | 2 | Küf Tacı (`spor-halesi`) | Yaklaşana spor hasarı yok | **Evet.** `aura` (`girince`/`turBasi`, `kosul: bicim:spor`). **Yapıldı (195):** biçim sürerken 5 ft içinde tura başlayan düşmana 1d6 Necrotic, CON başarılıysa yok |
 | Çürüyüş Çemberi (`curuyus-cemberi`) | 14 | Küf Beden (`mantar-beden`) | Blinded, Deafened, Frightened bağışıklığı yok, yalnız kurtarmada avantaj | **Evet.** `koruma.durumBagisikligi`. **Yapıldı (195):** üç duruma bağışıklık |
 | Feza Çemberi (`feza-cemberi`) | 2 | Burç Biçimi (`takimyildiz-formu`) | Kadeh (+1d8 şifa) ve Ejderha (konsantrasyonda 10) yok; Okçu bonus eylemle ışın atmıyor, silaha +1d8 ekliyor | **Kısmen.** Işın `hasar` (`bonus`, `bicim:`); şifa zarı ve yalnız konsantrasyona alt sınır yok |
@@ -292,7 +292,7 @@ Kontrol güçlerinde boss koruması: hepsi kurtarmalı (Legendary Resistance ve 
 
 | Alt sınıf | Sv. | Özellik | Metinde var, oyunda yok | Var olan ilkelle? |
 |---|---|---|---|---|
-| Kargışçı (`kargisci`) | 1 | Kargış Bağı (`kargis-bagi`) | Orta zırh/kalkan yetkinliği ve kılıçla CHA ile vurma yok; 19–20 kritik lanetsiz hedefte de var | **Kısmen.** `yetkinlik`; CHA ile vurma yalnız eşya silahında **Kısmen yapıldı (200):** kritik yalnız lanetlenen hedefte, "Lanetle" düğmesi; zırh yetkinliği ve CHA ile vurma hâlâ yok |
+| Kargışçı (`kargisci`) | 1 | Kargış Bağı (`kargis-bagi`) | Orta zırh/kalkan yetkinliği ve kılıçla CHA ile vurma yok; 19–20 kritik lanetsiz hedefte de var | **Kısmen.** `yetkinlik`; CHA ile vurma yalnız eşya silahında **Yapıldı (202):** kritik yalnız lanetlenen hedefte, "Lanetle" düğmesi; yakın dövüş silahıyla CHA (yüksekse), Medium Armor ve Shield yetkinliği (sürümsüz, kâğıtta ve oluşturucuda da) |
 | Cin (`cin`) | 1 | Cin Mühürü ve Darbe (`cin-kabi-darbe`) | Lambaya sığınma yok | **Hayır.** PR C'de (BOYUT-ALT-SINIF, 8. madde) yapılacak |
 | Cin (`cin`) | 6 | Elementel Uçuş (`elementel-ucus`) | Cin elementine direnç yok | **Evet.** `direnc` ya da `zarEtkisi.direncler` **Yapıldı (197):** uçuşla birlikte 10 dk Fire direnci (Cin'in kendi vuruş türü) |
 | Ruhsar (`ruhsar`) | 1 | Peri Cazibesi (`peri-cazibesi`) | Büyüleme seçeneği yok, yalnız korkutma | **Evet.** `durumUygula` (`Charmed`, ikinci düğme) **Bekliyor (197):** "Evet" değilmiş: paketin verdiği Charmed yalnız etiket, büyülenen büyüleyene saldırabiliyor. **Küçük motor işi:** aşağıda |
@@ -308,7 +308,7 @@ Kontrol güçlerinde boss koruması: hepsi kurtarmalı (Legendary Resistance ve 
 | Gulyabani (`gulyabani`) | 14 | Ruh Ayrışması (`ruh-ayrismasi`) | Nekrotik hasarın yarısı kadar iyileşme yok | **Evet.** `canCal` (`necrotic`, 0,5) **Yapıldı (197):** açıkken vurduğu Necrotic hasarın yarısı kadar can |
 | Paradoks (`paradoks`) | 1 | Kronolojik Yankı (`kronolojik-yanki`) | Zaman İzi yok: başladığın kareye değil 30 ft içinde istediğin yere | **Hayır.** Tur başı yerini saklayan alan yok |
 | Paradoks (`paradoks`) | 6 | Gecikmeli Darbe (`gecikmeli-darbe`) | Hasar hedefin turunda değil hemen geliyor; hızı yarıya inmiyor | **Evet.** `surekliHasar` (1 tur), `hiz` (düşman, eksi) **Yapıldı (197):** hasar hedefin sonraki turunun başında bir kez, hızı o turun sonuna dek yarım; silah ve Warlock büyü saldırılarında (ayrıntı "Küçük motor işi") |
-| Paradoks (`paradoks`) | 10 | Kader Saptırma (`kader-saptirma`) | Saldırı ertelenmiyor, tamamen ıskalıyor | **Hayır.** Gecikmeli saldırı yok **Yapıldı (200)** |
+| Paradoks (`paradoks`) | 10 | Kader Saptırma (`kader-saptirma`) | Saldırı ertelenmiyor, tamamen ıskalıyor | **Hayır.** Gecikmeli saldırı yok **Yapıldı (202)** |
 | Hortlak (`hortlak`) | 1 | Ölümün Kendisi (`olumun-kendisi`) | Ölümsüzlerin saldırmadan önce WIS kurtarması yok | **Hayır.** `saldirmadanSave` yaratık türüne daraltılamıyor |
 | Hortlak (`hortlak`) | 6 | Yeniden Doğuş (`yeniden-dogus`) | Birini kurtarınca can yenileme yok, yalnız kendi ölüm zarında | **Hayır.** "Birini stabil ettin" tetiği yok |
 

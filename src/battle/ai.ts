@@ -183,7 +183,7 @@ import { nefesSec } from './ai/nefesSec';
 import { sarjBekler } from './nefesKip';
 import { sheetFoe } from './create';
 import { izliGizli, karanlikAdimi } from './ai/karanlik194';
-import { lanetAdimi, sisAdimi } from './ai/kucukMotor202';
+import { erteleCikis, lanetAdimi, sisAdimi } from './ai/kucukMotor202';
 import { aramaAdimi, bulduYaklas, gizlenAdimi, menzilOf, siperYeri, uzakci, type GizliAraclari } from './ai/gizli191';
 import { yz121On } from './yz121Surum';
 import { kenarMi, yeniOzel } from './yeniImzaCore';
@@ -2535,13 +2535,23 @@ function kararVer(state: BattleState): Command {
   // Görev ZIHIN-ATLAMA-2 (116): kendi saldırısından sonra (turu bitirecekken) zihin zincirini başlatır.
   const cmd4 = cmd3.type === 'end_turn' ? mindJumpCommand(state, actor) ?? cmd3 : cmd3;
   // Görev MALEK-CAGIRMA (185+): lav, uçurum ya da asit üstüne itilmiş süzülen boss turu bitirmeden çıkar.
-  const cmd = cmd4.type === 'end_turn' ? suzulmeCikis(state, actor) ?? cmd4 : cmd4;
+  const cmd5 = cmd4.type === 'end_turn' ? suzulmeCikis(state, actor) ?? cmd4 : cmd4;
+  // Görev KUCUK-MOTOR 3 (202+): ertelediği vuruş bu turun sonunda gelecekse o altıgenden güvenle çıkar (Kader Saptırma).
+  const cmd = cmd5.type === 'end_turn' ? erteleKacis(state, actor) ?? cmd5 : cmd5;
   // Ejderhayı uyandırmaması gereken düşman: komut yine de uyandırıyorsa (gürültülü saldırı gibi) yapmaz.
   if (cmd.type !== 'end_turn' && mustNotWake(state, actor)) {
     const r = tryCmd(state, actor, cmd);
     if (r.ok && wakesDragon(r.events)) return (actor.side === 'party' ? sessizHamle(state, actor, cmd, end) : null) ?? end;
   }
   return cmd;
+}
+
+/** Görev KUCUK-MOTOR 3 (202+): `erteleCikis` için aday yerler, güvenlik ölçüsü ve deneme. */
+function erteleKacis(state: BattleState, actor: Combatant): Command | null {
+  const komsu = (h: Offset) => foesOf(state, actor).filter((f) => f.pos && adjacentFt(gapFromAt(state, actor, h, f), state)).length;
+  return erteleCikis(state, actor, () => reachable(state, actor).filter((s) => s.kind === 'move' && s.toFt === undefined),
+    (h) => risk(state, actor, h) <= risk(state, actor, actor.pos as Offset) && komsu(h) <= komsu(actor.pos as Offset),
+    (c) => { const r = tryCmd(kenarsiz(state, actor.id), actor, c); return r.ok ? r.events : null; });
 }
 
 /**

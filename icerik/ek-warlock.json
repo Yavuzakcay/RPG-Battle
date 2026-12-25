@@ -243,11 +243,19 @@
             "en": "Curse Bond"
           },
           "description": {
-            "tr": "Kılıçla Cha ile vurursun; Orta Zırh/Kalkan yetkinliği. Lanetle: Bonus eylemle 30 ft içinde gördüğün bir düşmanı 1 dakika lanetlersin (kurtarma ve konsantrasyon yok; uzun dinlenme başına yeterlilik bonusun kadar; aynı anda tek hedef, yenisi eskisini kaldırır). Lanetlediğin hedefe (Lanetle, Hex, Bestow Curse ya da Sonsuz Lanet) silah saldırıların 19–20'de kritik vurur.",
-            "en": "You use Cha to strike with your sword; proficiency with Medium Armor/Shields. Curse: as a Bonus Action you curse an enemy you can see within 30 ft for 1 minute (no save, no Concentration; a number of times equal to your Proficiency Bonus per Long Rest; one target at a time, a new curse ends the old one). Your weapon attacks score a critical on 19–20 against a target you have cursed (Curse, Hex, Bestow Curse, or Endless Curse)."
+            "tr": "Yakın dövüş silahınla saldırı ve hasarda, daha yüksekse, Charisma kullanırsın; Medium Armor ve Shield yetkinliği kazanırsın. Lanetle: Bonus eylemle 30 ft içinde gördüğün bir düşmanı 1 dakika lanetlersin (kurtarma ve konsantrasyon yok; uzun dinlenme başına yeterlilik bonusun kadar; aynı anda tek hedef, yenisi eskisini kaldırır). Lanetlediğin hedefe (Lanetle, Hex ya da Bestow Curse) silah saldırıların 19–20'de kritik vurur.",
+            "en": "You use Charisma for attack and damage rolls with melee weapons if it is higher; you gain proficiency with Medium Armor and Shields. Curse: as a Bonus Action you curse an enemy you can see within 30 ft for 1 minute (no save, no Concentration; a number of times equal to your Proficiency Bonus per Long Rest; one target at a time, a new curse ends the old one). Your weapon attacks score a critical on 19–20 against a target you have cursed (Curse, Hex, or Bestow Curse)."
           },
           "status": "calisir",
           "ilkeller": [
+            {
+              "tur": "yetkinlik",
+              "zirhlar": [
+                "orta",
+                "kalkan"
+              ],
+              "yakinSilah": "cha"
+            },
             {
               "tur": "zarEtkisi",
               "tetik": "pasif",
@@ -292,8 +300,8 @@
             "en": "Curse Shadow"
           },
           "description": {
-            "tr": "Lanetlediğin düşman ölünce (Lanetle, Hex, Bestow Curse ya da Sonsuz Lanet sürerken) eyleminle 30 ft içindeki cesedinden ruhunu Hayalet olarak emrine alıp dövüştürürsün (en çok Large, ceset başına bir kez).",
-            "en": "When an enemy you have cursed dies (while Curse, Hex, Bestow Curse, or Endless Curse lasts), you use your action to take its soul from its corpse within 30 ft into your service as a Specter and have it fight for you (up to Large, once per corpse)."
+            "tr": "Lanetlediğin düşman ölünce (Lanetle, Hex ya da Bestow Curse sürerken) eyleminle 30 ft içindeki cesedinden ruhunu Hayalet olarak emrine alıp dövüştürürsün (en çok Large, ceset başına bir kez).",
+            "en": "When an enemy you have cursed dies (while Curse, Hex, or Bestow Curse lasts), you use your action to take its soul from its corpse within 30 ft into your service as a Specter and have it fight for you (up to Large, once per corpse)."
           },
           "status": "calisir",
           "ilkeller": [
@@ -320,8 +328,8 @@
             "en": "Armor-Breaking Curse"
           },
           "description": {
-            "tr": "Lanetlediğin yaratık (Lanetle, Hex, Bestow Curse ya da Sonsuz Lanet) sana vurunca Tepkiyle d6 atarsın; 4+ gelirse saldırı ıskalar.",
-            "en": "When a creature you have cursed (Curse, Hex, Bestow Curse, or Endless Curse) hits you, you roll a d6 as a Reaction; on a 4+ the attack misses."
+            "tr": "Lanetlediğin yaratık (Lanetle, Hex ya da Bestow Curse) sana vurunca Tepkiyle d6 atarsın; 4+ gelirse saldırı ıskalar.",
+            "en": "When a creature you have cursed (Curse, Hex, or Bestow Curse) hits you, you roll a d6 as a Reaction; on a 4+ the attack misses."
           },
           "status": "calisir",
           "ilkeller": [
@@ -349,8 +357,8 @@
             "en": "Endless Curse"
           },
           "description": {
-            "tr": "Lanetli ölünce Tepkiyle laneti 30 ft içindeki başka hedefe aktarırsın.",
-            "en": "When a cursed creature dies, as a Reaction you move the curse to another target within 30 ft."
+            "tr": "Lanetle ile lanetlediğin düşman ölünce Tepkiyle laneti, Lanetle hakkı harcamadan, 30 ft içinde gördüğün başka bir düşmana aktarırsın; lanetin kalan süresi değişmez.",
+            "en": "When an enemy you have cursed with Curse dies, you use your Reaction to move the curse to another enemy you can see within 30 ft without expending a use of Curse; the curse keeps its remaining duration."
           },
           "status": "calisir",
           "ilkeller": [
@@ -361,7 +369,11 @@
               "sure": 10,
               "avantaj": "yok",
               "aktar": true,
-              "menzilFt": 30
+              "menzilFt": 30,
+              "s202": {
+                "tetik": "isaretliOlunce",
+                "gorus": true
+              }
             }
           ]
         }
@@ -1585,8 +1597,8 @@
             "en": "Fate Deflection"
           },
           "description": {
-            "tr": "Bir saldırı sana isabet edince Tepkiyle onu ertelersin: vuruş o an işlemez. Hasarı senin sonraki turunun başında, vurulduğun karede kim duruyorsa ona gelir; kare boşsa boşa gider.",
-            "en": "When an attack hits you, you delay it as a Reaction: the hit has no effect at that moment. At the start of your next turn its damage strikes whoever stands in the space where you were hit; if the space is empty, it is wasted."
+            "tr": "Bir saldırı sana isabet edince Tepkiyle onu ertelersin: vuruş o an işlemez. Hasarı senin sonraki turunun sonunda, vurulduğun karede kim duruyorsa ona gelir; kare boşsa boşa gider.",
+            "en": "When an attack hits you, you delay it as a Reaction: the hit has no effect at that moment. At the end of your next turn its damage strikes whoever stands in the space where you were hit; if the space is empty, it is wasted."
           },
           "status": "calisir",
           "ilkeller": [

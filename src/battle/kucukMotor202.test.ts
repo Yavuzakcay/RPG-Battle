@@ -20,7 +20,13 @@ import { breathesWater } from './underwaterCore';
 import { execute } from './commands';
 import { replay, speedHexes } from './reduce';
 import { skillBonus } from '../rules/skills';
-import { deriveStats, type CharacterSheet } from '../rules/stats';
+import { deriveStats, sheetArmorProficient, type CharacterSheet } from '../rules/stats';
+import { neighbors, type Offset } from '../rules/hex';
+import { sheetModel } from '../screens/sheet/sheetModel';
+import { combatantFromSheet } from './create';
+import { itemAttackPlus } from './itemEffects';
+import { offHandAttackOption } from './weapons';
+import { erteleEvents } from './paket/p202';
 import { blankCharacter } from '../rules/builder';
 import type { Rng } from '../rules/dice';
 import type { AttackOption, BattleEvent, Combatant } from './types';
@@ -131,13 +137,12 @@ describe('Kargış Bağı (warlock 1): Lanetle', () => {
     lanetle(r); r.fresh(); lanetle(r, 'D'); expect([lanetli(r), lanetli(r, 'D')]).toEqual([false, true]); same(r);
     expect(btn(isit(arena('warlock', 'kargisci', 5, ESKI)), 'kargis-bagi', ':bonus')).toBeUndefined();
   });
-  it('19–20 kritik yalnız senin lanetlediğin hedefte: Lanetle, Hex, Bestow Curse, Sonsuz Lanet; 201: her hedefte', () => {
+  it('19–20 kritik yalnız senin lanetlediğin hedefte: Lanetle, Hex, Bestow Curse; 201: her hedefte', () => {
     const krit = (r: Run, id = 'B') => vurus(saldir(r, kilic({ attackBonus: 5 }), id, on9())).critical;
     const yeni = () => isit(arena('warlock', 'kargisci', 14, YENI, { extra: [D('D')], place: { D: { col: 3, row: 4 } }, sheet: { spellNames: ['Hex', 'Bestow Curse'] } as never }));
     expect(krit(yeni())).toBe(false); expect(krit(isit(arena('warlock', 'kargisci', 5, ESKI)))).toBe(true);
     const a = yeni(); lanetle(a); expect([krit(a), krit(a, 'D')]).toEqual([true, false]);
     const h = yeni(); cast(h, 'Hex', { targetId: 'B' }); expect([krit(h), krit(h, 'D')]).toEqual([true, false]);
-    const s = yeni(); s.do(use(s, 'sonsuz-lanet', ':bonus', { targetId: 'B' }), mid); expect(krit(s)).toBe(true);
     const b = yeni(); patch(b, 'B', { effects: [{ id: 'spells:bestow-curse', name: 'Bestow Curse', sourceId: 'A' }] as never }); expect(krit(b)).toBe(true);
     const c = yeni(); patch(c, 'B', { effects: [{ id: 'spells:bestow-curse', name: 'Bestow Curse', sourceId: 'C' }] as never }); expect(krit(c)).toBe(false);
   });
@@ -171,24 +176,112 @@ describe('Kargış Gölgesi (warlock 6)', () => {
   });
 });
 
+describe('Kargış Bağı: yakın dövüşte CHA, Medium Armor ve Shield yetkinliği (sürümsüz: kâğıt, oluşturucu, savaş)', () => {
+  const kagit = (p: Partial<CharacterSheet> = {}): CharacterSheet => { load('kargisci'); return { ...blankCharacter('k').sheet, raceId: 'human', classId: 'warlock', subclassId: 'kargisci', level: 3, baseScores: { str: 10, dex: 12, con: 12, int: 10, wis: 10, cha: 17 }, weapons: [{ name: 'Mace' }, { name: 'Dagger' }, { name: 'Sling' }], ...p } as CharacterSheet; };
+  const sec = (s: CharacterSheet, ad: string) => combatantFromSheet(s, { id: 'A', ownerId: 'p1' }).weaponOptions.find((o) => o.label === ad) as AttackOption;
+  it('CHA yüksekse bütün yakın dövüş silahlarında (fırlatma dahil) saldırı ve hasar; menzilli silah ve Unarmed Strike eskisi gibi', () => {
+    const s = kagit(); const d = deriveStats(s); const cha = d.modifiers.cha; expect(cha).toBeGreaterThan(d.modifiers.dex);
+    for (const ad of ['Mace', 'Dagger', 'Dagger (fırlatma)']) expect(sec(s, ad)).toMatchObject({ attackBonus: cha + d.proficiency, abilityMod: cha, ability: 'cha' });
+    expect(sec(s, 'Mace').damage).toBe(`1d6+${cha}`);
+    expect(sec(s, 'Sling')).toMatchObject({ attackBonus: d.modifiers.dex + d.proficiency, ability: 'dex' }); expect(sec(s, 'Unarmed Strike').ability).toBe('str');
+  });
+  it('STR ya da DEX daha yüksekse o; 2. seviyede ve başka alt sınıfta yok; yan elde yetenek hasara eklenmez', () => {
+    expect(sec(kagit({ baseScores: { str: 18, dex: 12, con: 12, int: 10, wis: 10, cha: 14 } } as never), 'Mace').ability).toBe('str');
+    expect(sec(kagit({ level: 2 }), 'Mace').ability).toBe('str');
+    const ikiz = kagit({ weapons: [{ name: 'Dagger' }, { name: 'Handaxe' }], offHand: 'Handaxe' } as never); const o = offHandAttackOption(ikiz);
+    expect([o?.ability, o?.damage]).toEqual(['cha', '1d6']);
+  });
+  it('çoklu sınıfta alt sınıf kendi sınıf seviyesiyle; iksirin STR\'si CHA\'yı geçerse aradaki fark eklenir', () => {
+    const mc = (w: number) => kagit({ level: 5, classId: 'fighter', subclassId: undefined, classes: [{ classId: 'fighter', level: 5 - w }, { classId: 'warlock', level: w, ...(w >= 3 ? { subclassId: 'kargisci' } : {}) }] } as never);
+    expect([sec(mc(3), 'Mace').ability, sec(mc(2), 'Mace').ability]).toEqual(['cha', 'str']);
+    const s = kagit(); const c = combatantFromSheet(s, { id: 'A', ownerId: 'p1' }); const mace = sec(s, 'Mace'); const cha = mace.abilityMod as number;
+    const iksir = (strFloor: number) => itemAttackPlus({ ...c, effects: [{ id: 'x', name: 'x', sourceId: 'A', strFloor }] as never }, mace, true);
+    expect([iksir(12), iksir(27)]).toEqual([0, 8 - cha]);
+  });
+  it('Medium Armor ve Shield: AC, eğitimsiz zırh cezası yok; kâğıt ve oluşturucu aynı işlevden; 2. seviyede yok', () => {
+    const s = kagit({ armorName: 'Scale Mail', shield: true }); expect([sheetArmorProficient(s, 'medium'), sheetArmorProficient(s, 'shield'), sheetArmorProficient(s, 'heavy')]).toEqual([true, true, false]);
+    expect([sheetArmorProficient({ ...s, level: 2 }, 'medium'), sheetArmorProficient({ ...s, subclassId: 'paradoks' }, 'shield')]).toEqual([false, false]);
+    expect(deriveStats(s).ac).toBe(14 + 1 + 2);
+    const m = sheetModel({ id: 'k', name: 'K', sheet: s } as never, 'tr'); const d = deriveStats(s);
+    expect([m.ac, m.attacks.find((x) => x.name === 'Mace')?.attack]).toEqual([17, d.modifiers.cha + d.proficiency]);
+  });
+});
+
+describe('Sonsuz Lanet (warlock 14)', () => {
+  const kur = (v = YENI, x = {}) => isit(arena('warlock', 'kargisci', 14, v, { extra: [D('D'), D('E')], place: { D: { col: 3, row: 4 }, E: { col: 2, row: 3 } }, ...x }));
+  const hedefSec = (id: string | null, sorulan: string[][] = []): Rng => Object.assign(() => 0.5, { react: (q: { options: { id: string; name: string; choices?: { id: string }[] }[] }) => {
+    const o = q.options.find((x) => x.name === 'Sonsuz Lanet'); if (!o) return null; sorulan.push((o.choices ?? []).map((c) => c.id)); return id ? { option: o.id, choice: id } : null; } }) as unknown as Rng;
+  const oldur = (r: Run, rng: Rng, kim = 'B') => { patch(r, kim, { hp: 5 }); return saldir(r, kilic(), kim, rng); };
+  it('bedelsiz düğme yok; 201: düğme var, aktarım tepkisiz', () => {
+    expect(btn(kur(), 'sonsuz-lanet')).toBeUndefined();
+    const e = kur(ESKI); expect(btn(e, 'sonsuz-lanet', ':bonus')).toBeTruthy(); e.do(use(e, 'sonsuz-lanet', ':bonus', { targetId: 'B' }), mid); oldur(e, mid); expect([lanetli(e, 'D') || lanetli(e, 'E'), e.c('A').economy.reaction]).toEqual([true, false]);
+  });
+  it('lanetli ölünce tepkiyle, hak harcamadan, kalan süresiyle seçilen düşmana geçer', () => {
+    const r = kur(); lanetle(r); const hak = res(r, 'lanet'); const son = r.c('B').effects?.find((x) => x.id === LANET)?.until as number;
+    for (let i = 0; i < 3; i++) { until(r, 'B'); until(r, 'A'); }
+    const sor: string[][] = []; oldur(r, hedefSec('E', sor));
+    expect([sor, lanetli(r, 'E'), lanetli(r, 'D'), hak - res(r, 'lanet'), r.c('A').economy.reaction]).toEqual([[['D', 'E']], true, false, 0, true]);
+    expect(r.c('E').effects?.find((x) => x.id === LANET)?.until).toBe(son); expect(son - r.state.round).toBe(6);
+    expect(vurus(saldir(r, kilic({ attackBonus: 5 }), 'E', on9())).critical).toBe(true);
+    // Tepki bu tur harcandı: ikinci ölümde sorulmaz.
+    const sor2: string[][] = []; r.fresh(); patch(r, 'E', { hp: 5 }); patch(r, 'A', { economy: { ...r.c('A').economy, reaction: true } }); r.do({ type: 'attack', actorId: 'A', targetId: 'E', option: kilic() }, hedefSec('D', sor2)); expect([r.c('E').hp, sor2, lanetli(r, 'D')]).toEqual([0, [], false]);
+  });
+  it('hayır denirse, 30 ft içinde görünen düşman yoksa ya da ölen lanetsizse geçmez, tepki kalır', () => {
+    const h = kur(); lanetle(h); oldur(h, hedefSec(null)); expect([lanetli(h, 'D'), lanetli(h, 'E'), h.c('A').economy.reaction]).toEqual([false, false, false]);
+    const u = kur(YENI, { place: { D: { col: 10, row: 3 }, E: { col: 6, row: 3 } } }); lanetle(u); patch(u, 'E', { conditions: ['Invisible'] }); const sor: string[][] = []; oldur(u, hedefSec('D', sor)); expect(sor).toEqual([]);
+    const l = kur(); const sor2: string[][] = []; oldur(l, hedefSec('D', sor2)); expect(sor2).toEqual([]);
+    const hex = kur(YENI, spellHero(['Hex'])); cast(hex, 'Hex', { targetId: 'B' }); const sor3: string[][] = []; oldur(hex, hedefSec('D', sor3)); expect(sor3).toEqual([]);
+  });
+  it('başkasının turunda ölünce de geçer; kendisi baygınken geçmez', () => {
+    const r = kur(); lanetle(r); patch(r, 'B', { hp: 5, side: 'enemies' }); until(r, 'C', mid);
+    const vur = (x: Run, rng: Rng) => { x.fresh('C'); basla(x); return x.do({ type: 'attack', actorId: 'C', targetId: 'B', option: { ...bow, attackBonus: 40 } }, rng); };
+    vur(r, hedefSec('D')); expect([lanetli(r, 'D'), r.c('A').economy.reaction]).toEqual([true, true]); same(r);
+    const b = kur(); lanetle(b); patch(b, 'B', { hp: 5 }); until(b, 'C', mid); patch(b, 'A', { hp: 0, conditions: ['Unconscious'] }); vur(b, hedefSec('D')); expect(lanetli(b, 'D')).toBe(false);
+  });
+});
+
 describe('Kader Saptırma (warlock 10)', () => {
   const kur = (v = YENI, extra: Partial<Parameters<typeof kitArena>[0]> = {}) => { const r = isit(arena('warlock', 'paradoks', 10, v, extra)); patch(r, 'A', { hp: 100, maxHp: 100, ac: 15 }); return r; };
   const vur = (r: Run, option = { ...club, damage: '20' }) => vurulur(r, option, tepkili('Kader Saptırma'));
-  it('vuruş o an işlemez, tepki harcanır; hasar kendi sonraki turunun başında durana gelir', () => {
-    const r = kur(); vur(r);
-    expect([r.c('A').hp, r.c('A').economy.reaction, r.state.map?.zones?.some((z) => z.spellId === 'pk-ertele')]).toEqual([100, true, true]); same(r);
-    until(r, 'A'); expect([r.c('A').hp, r.state.map?.zones?.some((z) => z.spellId === 'pk-ertele'), r.c('A').effects?.some((e) => e.ertelenen)]).toEqual([80, false, false]); same(r);
-    until(r, 'B'); until(r, 'A'); expect(r.c('A').hp).toBe(80);
-    const e = kur(ESKI); vurulur(e, { ...club, damage: '20' }, tepkili('Kader Saptırma')); until(e, 'A'); expect(e.c('A').hp).toBe(100);
+  const isaret = (r: Run) => r.state.map?.zones?.filter((z) => z.spellId === 'pk-ertele').length;
+  const bitir = (r: Run) => { r.do({ type: 'end_turn', actorId: 'A' }, mid); };
+  it('vuruş o an işlemez, tepki harcanır; hasar kendi sonraki turunun SONUNDA durana gelir, işaret o ana dek kalır', () => {
+    const r = kur(); vur(r); expect([r.c('A').hp, r.c('A').economy.reaction, isaret(r)]).toEqual([100, true, 1]); same(r);
+    until(r, 'A'); expect([r.c('A').hp, isaret(r)]).toEqual([100, 1]);
+    bitir(r); expect([r.c('A').hp, isaret(r), r.c('A').effects?.some((e) => e.ertelenen)]).toEqual([80, 0, false]); same(r);
+    until(r, 'A'); bitir(r); expect(r.c('A').hp).toBe(80);
+    const e = kur(ESKI); vurulur(e, { ...club, damage: '20' }, tepkili('Kader Saptırma')); until(e, 'A'); bitir(e); expect(e.c('A').hp).toBe(100);
   });
-  it('kareden çıkınca boşa gider; yerine geçen (düşman da) vuruşu alır, kendi savunmasıyla', () => {
-    const r = kur(); vur(r); patch(r, 'A', { pos: { col: 1, row: 1 } }); until(r, 'A'); expect([r.c('A').hp, kayip(r)]).toEqual([100, 0]);
-    const y = kur(); vur(y); patch(y, 'A', { pos: { col: 1, row: 1 } }); patch(y, 'B', { pos: { col: 3, row: 3 }, resistances: ['bludgeoning'] }); until(y, 'A'); expect([y.c('A').hp, kayip(y)]).toEqual([100, 10]); same(y);
+  it('kendi turunda yürüyüp çıkınca boşa gider; yerine geçen (düşman da) vuruşu alır, kendi savunmasıyla', () => {
+    const r = kur(); vur(r); until(r, 'A'); patch(r, 'B', { pos: { col: 10, row: 6 } }); r.do({ type: 'move', actorId: 'A', to: { col: 2, row: 3 } }, mid); bitir(r); expect([r.c('A').hp, kayip(r)]).toEqual([100, 0]); same(r);
+    const y = kur(); vur(y); until(y, 'A'); const eski = y.c('A').pos; patch(y, 'A', { pos: { col: 1, row: 1 } }); patch(y, 'B', { pos: eski, resistances: ['bludgeoning'] }); bitir(y); expect([y.c('A').hp, kayip(y)]).toEqual([100, 10]); same(y);
   });
   it('sahibin direnci bir kez işler; uçarak aynı altıgenin üstüne çıkan etkilenmez; tepki yoksa hasar hemen', () => {
-    const d = kur(); patch(d, 'A', { resistances: ['bludgeoning'] }); vur(d); until(d, 'A'); expect(d.c('A').hp).toBe(90);
-    const u = kur(); vur(u); patch(u, 'A', { fly: 60, altitudeFt: 20 } as never); until(u, 'A'); expect(u.c('A').hp).toBe(100);
+    const d = kur(); patch(d, 'A', { resistances: ['bludgeoning'] }); vur(d); until(d, 'A'); bitir(d); expect(d.c('A').hp).toBe(90);
+    const u = kur(); vur(u); until(u, 'A'); patch(u, 'A', { fly: 60, altitudeFt: 20 } as never); bitir(u); expect(u.c('A').hp).toBe(100);
     const t = kur(); vur(t); vur(t); expect(t.c('A').hp).toBe(80);
+  });
+  it('kendi turunda ertelenen vuruş o turun değil sonraki turunun sonunda gelir; iki bekleyen vuruş birbirini silmez', () => {
+    const r = kur(); vur(r); until(r, 'A');
+    // Kendi turunda ikinci vuruş (Hazırla/fırsat saldırısı yerine doğrudan motor işlevi).
+    const me = r.c('A'); const evs = erteleEvents(r.state, me, { attacker: r.c('B'), damage: 7, damageType: 'bludgeoning' }, 'Kader Saptırma'); r.state = replay([{ type: 'battle_started', state: r.state } as BattleEvent, ...evs]); basla(r);
+    expect(isaret(r)).toBe(2); bitir(r); expect([r.c('A').hp, isaret(r)]).toEqual([80, 1]);
+    until(r, 'A'); expect(r.c('A').hp).toBe(80); bitir(r); expect([r.c('A').hp, isaret(r)]).toEqual([73, 0]); same(r);
+  });
+  it('turu atlanan (Command) sahibe de o turun sonunda gelir', () => {
+    const r = kur(); vur(r); patch(r, 'A', { effects: [...(r.c('A').effects ?? []), { id: 'spells:command', name: 'Command', sourceId: 'B', command: 'halt', until: r.state.round + 1 }] as never });
+    r.gm({ type: 'end_turn', actorId: 'B' }, mid); for (let i = 0; i < 4 && r.c('A').hp === 100; i++) { const now = r.state.order[r.state.turnIndex] as string; if (r.c(now).ownerId === 'p1') r.do({ type: 'end_turn', actorId: now }, mid); else r.gm({ type: 'end_turn', actorId: now }, mid); }
+    expect([r.c('A').hp, isaret(r)]).toEqual([80, 0]); same(r);
+  });
+  it('yapay zekâ turunu bitirmeden o altıgenden güvenle çıkar; fırsat saldırısı yiyecekse ya da hareketi yoksa kalır', () => {
+    const oyna = (r: Run) => { until(r, 'A'); const eski = r.c('A').pos; const s = turOyna(r); return { cikti: JSON.stringify(eski) !== JSON.stringify(r.c('A').pos), s }; };
+    const uzak = kur(YENI, { place: { B: { col: 9, row: 3 } } }); vur(uzak, { ...bow, damage: '20', attackBonus: 40 }); const u = oyna(uzak); expect(u.cikti).toBe(true); bitir(uzak); expect(uzak.c('A').hp).toBe(100); same(uzak);
+    const bagli = kur(YENI, { place: { B: { col: 9, row: 3 } } }); vur(bagli, { ...bow, damage: '20', attackBonus: 40 }); patch(bagli, 'A', { conditions: ['Restrained'] }); expect(oyna(bagli).cikti).toBe(false); bitir(bagli); expect(bagli.c('A').hp).toBe(80);
+    // Tek düşmanın yanında: onun erişiminden çıkmayan komşu altıgene kayar, fırsat saldırısı yok.
+    const yan = kur(); vur(yan); const y = oyna(yan); expect(y.cikti).toBe(true); expect(yan.events.some((e) => e.type === 'attack_resolved' && e.opportunity)).toBe(false); bitir(yan); expect(yan.c('A').hp).toBe(100);
+    // Çevresi düşmanla dolu, tek boşluk erişimlerinin dışında: çıkmak fırsat saldırısı yedirir, kalır.
+    const p = { col: 3, row: 3 }; const n = neighbors(p, { cols: 15, rows: 7 }); const kusatma = kur(YENI, { place: { A: p, B: n[0] as Offset, ...Object.fromEntries(n.slice(1, 5).map((h, i) => [`K${i}`, h])) }, extra: n.slice(1, 5).map((_h, i) => D(`K${i}`, { hp: 300, maxHp: 300, weaponOptions: [club] })) });
+    vur(kusatma); expect(oyna(kusatma).cikti).toBe(false);
   });
 });
 
