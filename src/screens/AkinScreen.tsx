@@ -5,6 +5,9 @@
  */
 import { useEffect, useRef, useState } from 'react';
 import { useGeri } from '../app/geriTusu';
+import { kusanmaTuru, tabanAdaylari } from '../rules/kusanma';
+import { KusanmaPaneli } from '../ui/KusanmaPaneli';
+import { kusanmaDegeri } from '../ui/kusanmaMetni';
 import { autoShortRestDice, currentStop, isFinalStop, longRestBlock, shortRestsLeft } from '../journey/engine';
 import { AKIN_UZUNLUKLAR, AKIN_ZORLUKLAR, partiSeviyesi, type AkinUzunluk, type AkinZorluk } from '../journey/akin';
 import { AKIN_BANTLAR, AKIN_BIYOMLAR, TABLO_ZORLUKLAR, akinBul, oynananSavaslar, partiBandi, tabloAyari, type TabloZorluk } from '../journey/akinTablo';
@@ -355,12 +358,14 @@ function Teklif(props: { j: JourneyState; onAnswer: (kabul: boolean) => void; on
 
 /** Eşyanın ne yaptığı: katalog eşyasında güçlerinin metni (yalnız Türkçe yazılı), yoksa etki özeti ve açıklaması. */
 export function esyaAciklama(it: Item): string {
+  const kd = kusanmaTuru(it) ? kusanmaDegeri(it, tabanAdaylari(it).length === 1 ? tabanAdaylari(it)[0] as string : null) : '';
+  const deger = kd ? `${kd}. ` : '';
   const guc = getLang() === 'tr' ? it.katalog?.ozellikler.filter((o) => o.durum === 'calisir').map(gucMetni).join(' ') : '';
   const uyum = it.attunement ? ` ${t().equip.attunement}.` : '';
-  if (guc) return `${guc}${uyum}`;
+  if (guc) return `${deger}${guc}${uyum}`;
   const ozet = itemSummary(it);
   const metin = describeTr('esya', it.id);
-  return !metin || ozet.includes(metin) ? ozet : `${ozet}. ${metin}`;
+  return deger + (!metin || ozet.includes(metin) ? ozet : `${ozet}. ${metin}`);
 }
 
 const Ikon = ({ id }: { id: string }) => <img className="akin-ikon" src={`${BASE}esya/kucuk/${id}.webp`} alt="" draggable={false} onError={(e) => { e.currentTarget.style.visibility = 'hidden'; }} />;
@@ -407,6 +412,7 @@ function Oduller(props: { j: JourneyState; oduller: JourneyPrize[]; onPick: (ind
 function Uye(props: { j: JourneyState; m: JourneyMember; run: (c: JourneyCommand) => AkinKayit | null }) {
   const A = t().akin;
   const { j, m } = props;
+  const [acik, setAcik] = useState(false);
   const max = fullStatus(m.sheet);
   const olu = !!m.status.dead;
   const slots = max.slots.map((n, i) => (n > 0 ? `${m.status.slots[i] ?? 0}/${n}` : '')).filter(Boolean).join(' · ');
@@ -423,6 +429,11 @@ function Uye(props: { j: JourneyState; m: JourneyMember; run: (c: JourneyCommand
           <button key={`${d.casterId}${d.spell}`} type="button" className="akin-kucuk" data-testid="akin-dirilt" onClick={() => props.run({ type: 'revive_spell', casterId: d.casterId, memberId: m.id, spell: d.spell })}>{A.revive(d.name, d.spell, d.slot)}</button>
         ))}
         {m.yoldas && <UyeYoldasi y={m.yoldas} sahipsiz={olu || m.status.hp <= 0} harita={(j.stopDone ? j.route.stops[j.stop + 1] : currentStop(j))?.harita} />}
+        {/* Görev KUSANMA PR 2: savaş arasında kuşan / çıkar (savaş sürerken yalnız bakılır). */}
+        <details className="akin-kusanma" data-testid="akin-kusanma" onToggle={(e: { currentTarget: { open: boolean } }) => setAcik(e.currentTarget.open)}>
+          <summary>{t().builder.wiz.gearFold}</summary>
+          {acik && <KusanmaPaneli sheet={m.sheet} kapali={j.stopDone ? null : A.equipLater} onIslem={(item, giy) => props.run({ type: 'equip_item', memberId: m.id, item, giy })} />}
+        </details>
       </div>
     </div>
   );

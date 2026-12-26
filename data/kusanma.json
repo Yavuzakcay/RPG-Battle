@@ -1,5 +1,5 @@
 {
-  "_not": "Görev KUSANMA (kural sürümü 204): SRD 5.2.1 büyülü zırh, kalkan ve silahların tabanı (eşya türü satırından; katalog eşyasınınki kendi kaydında `katalog.taban`). `silah`: `esya-silah-bagi.json`'da olmayan silah ve asalar (SRD s. 204 Staffs: \"Unless its description notes otherwise, a staff can be used as a nonmagical Quarterstaff\": `buyusuzSilah`). `zirh`: data/armor.json adları; 'hepsi' her hafif, orta ve ağır zırh, 'orta-agir' Hide dışında orta ve ağır. `muaf`: kendi kartı tabanının şartını kaldıran zırh (`egitim` eğitim, `guc` Güç şartı).",
+  "_not": "Görev KUSANMA (kural sürümü 204): SRD 5.2.1 büyülü zırh, kalkan ve silahların tabanı (eşya türü satırından; katalog eşyasınınki kendi kaydında `katalog.taban`). `silah`: `esya-silah-bagi.json`'da olmayan silah ve asalar (SRD s. 204 Staffs: \"Unless its description notes otherwise, a staff can be used as a nonmagical Quarterstaff\": `buyusuzSilah`). `zirh`: data/armor.json adları; 'hepsi' her hafif, orta ve ağır zırh, 'orta-agir' Hide dışında orta ve ağır. `muaf`: kendi kartı tabanının şartını kaldıran zırh (`egitim` eğitim, `guc` Güç şartı). `tabanGrubu`: oluşturucudaki büyülü silah süzgecinin taban türleri (yalnız görünüm).",
   "silah": {
     "staff-of-healing": ["quarterstaff"],
     "javelin-of-lightning": ["javelin"],
@@ -44,5 +44,15 @@
     "plate-armor-of-etherealness": ["Half Plate Armor", "Plate Armor"]
   },
   "kalkan": ["animated-shield", "arrow-catching-shield", "sentinel-shield", "shield-of-missile-attraction", "shield-of-the-cavalier", "shield-1", "shield-2", "shield-3", "spellguard-shield"],
-  "muaf": { "elven-chain": { "egitim": true }, "mithral-armor": { "guc": true }, "hellforge-plate": { "egitim": true, "guc": true } }
+  "muaf": { "elven-chain": { "egitim": true }, "mithral-armor": { "guc": true }, "hellforge-plate": { "egitim": true, "guc": true } },
+  "tabanGrubu": {
+    "kilic": ["longsword", "shortsword", "greatsword", "scimitar", "rapier"],
+    "hancer": ["dagger", "sickle"],
+    "balta": ["handaxe", "battleaxe", "greataxe", "halberd", "glaive"],
+    "cekic": ["mace", "club", "greatclub", "light-hammer", "warhammer", "maul", "morningstar", "flail", "war-pick"],
+    "mizrak": ["spear", "javelin", "trident", "pike", "lance"],
+    "asa": ["quarterstaff"],
+    "yay": ["shortbow", "longbow", "light-crossbow", "hand-crossbow", "heavy-crossbow"],
+    "diger": ["whip", "dart", "sling", "blowgun", "musket", "pistol"]
+  }
 }
