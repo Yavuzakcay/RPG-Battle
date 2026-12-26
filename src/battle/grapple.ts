@@ -11,6 +11,7 @@
  *   yönünde bitişikse tutar.
  */
 import { helpBase, helpFor, helpUsed } from './helpCheck';
+import { itilmez, itmeyeDirencli } from './itmeKoruma';
 import { grappleCapReached } from './katalog110';
 import { cuttingWordsCheck } from './reactions';
 import { metinDuzelt2On } from './metinDuzelt2Surum';
@@ -125,14 +126,24 @@ export function grappleCleanup(state: BattleState): BattleEvent[] {
   return out;
 }
 
-/** Yakalayan yürüdüyse yakaladıklarını sürükler: yolun son adımından bir önceki altıgene (boşsa). */
-export function dragEvents(before: BattleState, after: BattleState, events: BattleEvent[]): BattleEvent[] {
+/**
+ * Yakalayan yürüdüyse yakaladıklarını sürükler: yolun son adımından bir önceki altıgene (boşsa). PR E (206+): sürükleme de zorla
+ * harekettir: yerinden oynatılamayan kımıldamaz, itilmeye dirençli olan yakalamanın DC'sine karşı avantajlı STR kurtarması atar
+ * (tutarsa kımıldamaz). Kımıldamayanla araları açılınca yakalama kendiliğinden biter (`grappleCleanup`).
+ */
+export function dragEvents(before: BattleState, after: BattleState, events: BattleEvent[], rng: Rng): BattleEvent[] {
   const out: BattleEvent[] = [];
   for (const e of events) {
     if (e.type !== 'moved' || e.path.length === 0) continue;
     // Görev METIN-DUZELT PR B (201+): sırtındaki yapışmış binici sürüklenmez, bineğiyle gider (Lake Horse).
     const held = Object.values(after.combatants).filter((c) => c.grapple?.by === e.actorId && c.pos && !(c.riding === e.actorId && metinDuzelt2On(after)));
     for (const c of held) {
+      if (itilmez(after, c)) continue;
+      if (itmeyeDirencli(after, c)) {
+        const dc = c.grapple?.escapeDc ?? 0;
+        const r = resolveSave({ extra: saveDice(c, 'str'), modifier: c.saves.str, dc, mode: saveMode('advantage', c, 'str'), autoFail: autoFailsStrDexSave(c.conditions) }, rollTag(rng, { by: c.id }));
+        if (r.success) { out.push({ type: 'map_note', text: `${c.name}: zorla harekete direndi (STR ${r.total} / DC ${dc})` }); continue; }
+      }
       const from = before.combatants[e.actorId]?.pos;
       const to = e.path.length >= 2 ? e.path[e.path.length - 2] : from;
       // Kuyruk K69 (sürüm 53, çok altıgen): sürüklenen gövde, yakalayanın yeni gövdesine bitişik ve sığan en yakın yere.
