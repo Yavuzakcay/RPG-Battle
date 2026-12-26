@@ -3,8 +3,7 @@
  * otomatik yerleşim ve hemen başlangıç) ve biten savaştan motor komutu. Simülasyon ve Serüven modüllerini içe aktarmaz.
  */
 import type { BattleState, Combatant } from '../battle';
-import { getMonster, items } from '../data';
-import { swimSpeedAt } from '../battle/srdD1';
+import { items } from '../data';
 import { monsterEnv } from '../data/monsterEnv';
 import { getMap } from '../map/maps';
 import { seededRng, type Rng } from '../rules/dice';
@@ -20,10 +19,10 @@ import { durakGorevi, gorevKurulumu } from './akinGorev';
 import { akinOdulleri, tekKullanimlik } from './akinOdul';
 import { kadroHayvani } from './kadro';
 import { malekDusmanlari, malekRotasi } from './malekKosusu';
-import { durakDusmanlari, durakPartisi, uyeDurumlari } from './durakSavasi';
+import { durakDusmanlari, durakPartisi, suCanlilari, uyeDurumlari } from './durakSavasi';
 import { gorevSonucu } from './gorevDurumu';
 import { hazirUygun } from './hazirKarsilasma';
-import { createMapBattle } from './setup';
+import { canCarpani, createMapBattle } from './setup';
 
 interface HaritaYeri { mapId: string; variantId: string }
 
@@ -58,18 +57,11 @@ export function akinBaslat(chars: readonly SavedCharacter[], secim: KosuSecimi, 
   return r.ok ? { ...komut, route: { ...komut.route, stops: yerlesenDuraklar(r.state) } } : komut;
 }
 
-/** Yalnız yüzen (karada en çok 10 ft sürünen) yaratık: suya yerleşir. */
-export function yalnizYuzer(id: string): boolean {
-  if (id.startsWith('kagit:')) return false;
-  const m = getMonster(id);
-  return !m.fly && m.speed <= 10 && (m.swim ?? swimSpeedAt(id) ?? 0) > m.speed;
-}
-
 /** Durağın düşmanları: listeden, kâğıt boss'un hayvanı kendi adı ve jetonuyla, canları partiye göre ölçekli. */
 function durakSavascilari(stop: JourneyStop, enemies: Record<string, number>): Combatant[] {
   const hayvan = stop.boss ? kadroHayvani(stop.boss) : undefined;
   return durakDusmanlari(enemies, hayvan ? { [hayvan.monster.id]: { monster: hayvan.monster, name: hayvan.ad.tr } } : {})
-    .map((c) => { const hp = Math.max(1, Math.round(c.maxHp * (stop.can ?? 1))); return stop.can ? { ...c, hp, maxHp: hp } : c; });
+    .map((c) => canCarpani(c, stop.can));
 }
 
 const kurulumRng = (j: JourneyState): Rng => seededRng((j.seed + (j.stop + 1) * 7919 + (deneme(j) - 1) * 104729) >>> 0);
@@ -88,7 +80,7 @@ function savasKur(j: JourneyState, rng: Rng): { session: Session; harita: Harita
   const dene = (harita: HaritaYeri, zar: Rng, enemies = dusmanlar) => {
     const foes = malek ? malekDusmanlari(enemies) : durakSavascilari(stop, enemies);
     // Tablo akınında yalnız yüzenler suya; Karışık koşuda suya bağlı yaratık yok.
-    const suda = j.route.kosu?.bant ? new Set(foes.filter((c) => c.monsterId && yalnizYuzer(c.monsterId)).map((c) => c.id)) : undefined;
+    const suda = j.route.kosu?.bant ? suCanlilari(foes) : undefined;
     return { harita, enemies, session: dispatch(createMapBattle([...durakPartisi(j), ...foes], { ...harita, ...gorev, ruleToggles: akinKapali(harita.mapId), ...(suda?.size ? { suda } : {}) }, zar), { type: 'start_battle' }, zar, GM_CONTEXT) };
   };
   const ilk = dene(stop.harita, rng);

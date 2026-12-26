@@ -88,16 +88,34 @@ export function olcekle(liste: Readonly<Record<string, number>>, kalan: readonly
 const kalanlar = (a: AkinTanimi, s: AkinSavasi, son: boolean): string[] =>
   (son ? a.final : [Object.keys(s.dusmanlar).reduce((x, y) => (akinXp(y) > akinXp(x) ? y : x))]);
 
+/** Yenilmez boss'u olan savaş (☠). */
+export const yenilmezSavas = (dusmanlar: Readonly<Record<string, number>>): boolean => Object.keys(dusmanlar).some((id) => (tablo.yenilmez as string[]).includes(id));
+
+/** Akının `i`. oynanan savaşının partiye göre düşmanları ve can çarpanı; parti yoksa tablodaki liste. */
+export function savasOlcegi(a: AkinTanimi, i: number, levels: readonly number[]): { dusmanlar: Record<string, number>; can: number } {
+  const l = oynananSavaslar(a), s = l[i] as AkinSavasi;
+  return olcekle(s.dusmanlar, kalanlar(a, s, i === l.length - 1), levels.length ? partiOrani(levels, a.bant, a.zorluk) : 1);
+}
+
+/** Haritadaki tek savaş (bant ve zorluk başına en çok bir): akını ve oradaki sırası. */
+export function haritaSavasi(harita: string, bant: number, zorluk: TabloZorluk): { akin: AkinTanimi; i: number; savas: AkinSavasi } | null {
+  for (const a of AKINLAR) {
+    if (a.bant !== bant || a.zorluk !== zorluk) continue;
+    const l = oynananSavaslar(a), i = l.findIndex((s) => s.harita === harita);
+    if (i >= 0) return { akin: a, i, savas: l[i] as AkinSavasi };
+  }
+  return null;
+}
+
 /** Seçilen akının güzergâhı: aynı seçim, parti ve tohum aynı koşuyu verir. */
 export function tabloRotasi(a: AkinTanimi, levels: readonly number[], seed: number): JourneyRoute {
   const rng = seededRng(seed);
   const savaslar = oynananSavaslar(a);
-  const oran = partiOrani(levels, a.bant, a.zorluk);
   const stops = savaslar.map((s, i): JourneyStop => {
     const son = i === savaslar.length - 1;
     const varyantlar = (AKIN_BUTUN_HARITALAR.find((h) => h.mapId === s.harita) as { varyantlar: string[] }).varyantlar;
     const variantId = (rng() < akin.geceOrani ? varyantlar[1] : undefined) ?? (varyantlar[0] as string);
-    const { dusmanlar, can } = olcekle(s.dusmanlar, kalanlar(a, s, son), oran);
+    const { dusmanlar, can } = savasOlcegi(a, i, levels);
     return { id: `akin-${i + 1}`, kind: 'battle', name: { tr: s.harita, en: s.harita }, travelHours: i === 0 ? 0 : akin.yolSaat, harita: { mapId: s.harita, variantId }, enemies: dusmanlar,
       ...(can !== 1 ? { can } : {}), ...(s.gorev ? { gorev: s.gorev } : {}), ...(son ? { boss: a.final[0] as string } : {}) };
   });

@@ -524,6 +524,12 @@ li.soft-warn { color: #9a7a3a; border-left: 3px dashed #c9a24d; padding-left: 8p
 .monster-row .winter { color: #5aa9e6; }
 .monster-row > .warn, .monster-row > span > .warn { font-weight: 700; font-size: 0.9em; }
 .monster-row .roster-add { margin-left: auto; white-space: nowrap; }
+/* Uzun seçenekli menü (zar modu) dar ekranda sayfayı genişletmesin. */
+.gm-goals select { max-width: 100%; }
+/* 360 px: kadro düğmesi ve sayaç yan yana sığmaz; sayaç alt satırın sağına iner. */
+.monster-row:has(.roster-add) { flex-wrap: wrap; }
+.monster-row:has(.roster-add) > span:first-child { flex: 1 1 110px; min-width: 0; }
+.monster-row:has(.roster-add) > .stepper { margin-left: auto; }
 .custom-monster { margin-top: 8px; display: flex; flex-direction: column; gap: 8px; }
 .custom-monster input { width: 110px; }
 .status-list { list-style: none; padding: 0; margin: 0; }

@@ -32,8 +32,8 @@ export const en: Strings = {
     mixedNote: 'Maps and enemies from every region.', 
     band: 'Level band', bandParty: 'your party', pickRun: 'Pick a run', finalLabel: 'Final', missions: 'Missions', mission: (n, ad) => `Battle ${n}: ${ad}`, noMission: 'No mission',
     deadly: 'Nearly unbeatable',
-    under: (lv, a, b) => `Your party is level ${lv}, these runs are for levels ${a}–${b}: enemies are scaled to level ${a} at the lowest, so expect a very hard fight.`,
-    over: (lv, a, b) => `Your party is level ${lv}, these runs are for levels ${a}–${b}: enemies are scaled to level ${b} at the highest, so it will be easy.`,
+    under: (lv, a, b) => `Your party is level ${lv}, this band is for levels ${a}–${b}: enemies are scaled to level ${a} at the lowest, so expect a very hard fight.`,
+    over: (lv, a, b) => `Your party is level ${lv}, this band is for levels ${a}–${b}: enemies are scaled to level ${b} at the highest, so it will be easy.`,
     missionNext: (ad) => `Mission: ${ad}`, missionNote: 'Complete it and one more item joins your reward options. Even if you do not, defeating the enemies wins the battle; if the mission fails, this battle gives no reward and the run goes on.',
     passed: (n) => `Battle ${n} passed`, resultPassed: (n, all) => `${n} of ${all} battles passed`, missionState: { tamam: 'completed', yapilmadi: 'not completed', basarisiz: 'failed' },
     rules: (kisa, uzun) => `${kisa} Short Rests and ${uzun} Long Rest for the whole run. Rested copies of your characters fight: deaths and losses here are not written to the originals.`,
@@ -1380,6 +1380,11 @@ export const en: Strings = {
     },
     xpTier: (tier: string, xp: number, budget: number) => `SRD difficulty: ${tier} (enemy XP ${xp}; party High budget ${budget}).`,
     xpTiers: { low: 'Low', moderate: 'Moderate', high: 'High', over: 'above the High budget' } as Record<string, string>,
+    hazirSavas: {
+      title: 'Ready-made battle', own: 'Build my own', mission: "This battle's mission",
+      hint: 'Pick a difficulty: the enemies and the mission, if any, are set up. Below you can add or remove enemies and turn the mission off.',
+      placed: 'Set up; the enemies are in the list below.', scaled: (yuzde: number) => `Their HP is at ${yuzde}% for your party.`,
+    },
     hazir: {
       title: 'Ready-made encounter',
       hint: 'Builds an enemy list from the map\'s region and the party\'s level with the SRD XP budget. "Place" replaces the selected monsters with this list; character-sheet foes stay.',
