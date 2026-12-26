@@ -1,4 +1,4 @@
-/** Görev KUSANMA PR 2 (kural sürümü 205): Mühür Taşı yuvası yalnız giyilen gövde zırhında ve tutulan kalkanda; açıkta kalan taş çantaya döner. */
+/** Görev KUSANMA PR 2 (kural sürümü 207): Mühür Taşı yuvası yalnız giyilen gövde zırhında ve tutulan kalkanda; açıkta kalan taş çantaya döner. */
 import { describe, expect, it } from 'vitest';
 import kagitlar from '../../data/kagit-dusmanlar.json';
 import simPartiler from '../../data/sim-partiler.json';
@@ -70,12 +70,12 @@ describe('açıkta kalan taş çantaya döner', () => {
 
 describe('savaşta', () => {
   const etki = (s: CharacterSheet, v: number) => withRuleVersion(v, () => (combatantFromSheet(s, { id: 'A', ownerId: 'p1' }).effects ?? []).filter((e) => e.id.startsWith('yuva:')).map((e) => e.id));
-  it('205: taban zırhın yuvası işlemez; 204 ve altı eskisi gibi ikisi de', () => {
+  it('207: taban zırhın yuvası işlemez; 206 ve altı eskisi gibi ikisi de', () => {
     const s = { ...kusan(kisi({}), 'Shadowknight Half Plate'), yuvalar: { $armor: [ATES], 'shadowknight-half-plate': [BUZ] } };
-    expect(etki(s, 205)).toEqual([`yuva:shadowknight-half-plate:${BUZ}`]);
-    expect(etki(s, 204)).toEqual([`yuva:$armor:${ATES}`, `yuva:shadowknight-half-plate:${BUZ}`]);
+    expect(etki(s, 207)).toEqual([`yuva:shadowknight-half-plate:${BUZ}`]);
+    expect(etki(s, 206)).toEqual([`yuva:$armor:${ATES}`, `yuva:shadowknight-half-plate:${BUZ}`]);
   });
-  it('kâğıt düşmanlar ve sim partileri 204 ile aynı', () => {
+  it('kâğıt düşmanlar ve sim partileri 206 ile aynı', () => {
     const sayfalar: CharacterSheet[] = [];
     const topla = (o: unknown): void => {
       if (Array.isArray(o)) o.forEach(topla);
@@ -84,7 +84,7 @@ describe('savaşta', () => {
     topla(kagitlar); topla(simPartiler);
     expect(sayfalar.length).toBeGreaterThan(30);
     for (const s of sayfalar) {
-      const [a, b] = [204, 205].map((v) => withRuleVersion(v, () => combatantFromSheet(s, { id: 'A', ownerId: 'p1' })));
+      const [a, b] = [206, 207].map((v) => withRuleVersion(v, () => combatantFromSheet(s, { id: 'A', ownerId: 'p1' })));
       expect(b, s.name).toEqual(a);
       expect(yuvaDuzelt(s).sheet, s.name).toBe(s);
     }

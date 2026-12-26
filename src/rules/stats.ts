@@ -95,7 +95,7 @@ export interface CharacterSheet {
   esyaTaban?: Record<string, string>;
   /** Görev KUSANMA: savaş sürümü < 204'te kurulan savaşçıda eski bağ kuralı (yalnız motor yazar; kayda girmez). */
   kusanmaKapali?: true;
-  /** Görev KUSANMA PR 2: savaş sürümü 204'te kurulan savaşçı (taban zırhın Mühür Taşı yuvası da sayılır); kayda yazılmaz. */
+  /** Görev KUSANMA PR 2: savaş sürümü 206 ve altında kurulan savaşçı (taban zırhın Mühür Taşı yuvası da sayılır); kayda yazılmaz. */
   yuvaCift?: true;
   /** Görev KUSANMA: giyilen büyülü zırhın eğitim / Güç şartı muafiyeti (yalnız görünümde). */
   zirhMuaf?: { egitim?: true; guc?: true };

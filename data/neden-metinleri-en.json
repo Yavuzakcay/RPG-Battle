@@ -1040,6 +1040,8 @@
   "İtmek için hedef bitişik olmalı (5 ft).": "The target must be adjacent to shove it (5 ft).",
   "{1} itilemez: arada {2} var.": "{1} cannot be shoved: {2} is in between.",
   "yön yok": "no direction",
+  "yerinden oynatılamaz": "it cannot be moved",
+  "{1} yerinden oynatılamaz.": "{1} cannot be moved.",
   "İtilemez ({1}); yalnızca yere düşürülebilir.": "It cannot be pushed ({1}); it can only be knocked Prone.",
   "Geçit zaten açık.": "The passage is already open.",
   "heykelin gözünün sırrını çözmeye çalışıyor": "tries to solve the secret of the statue's eye",

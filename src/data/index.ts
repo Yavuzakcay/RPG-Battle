@@ -216,7 +216,7 @@ export function loadClassData({ aciklamalar = true }: { aciklamalar?: boolean } 
     import('../rules/kusanma'),
   ]).then(([p, m, f, w, sc, s45, isrd, s69, kd, imza, s03, bet, atr, aen, ikat, mci, sock, kus]) => {
     setMcImpl(mci.MC_IMPL);
-    setSocketImpl({ isStone: sock.isStone, socketItemNames: sock.socketItemNames, socketPowerNames: sock.socketPowerNames, orphanStones: sock.orphanStones });
+    setSocketImpl({ isStone: sock.isStone, socketItemNames: sock.socketItemNames, socketPowerNames: sock.socketPowerNames, orphanStones: sock.orphanStones, yukAdi: sock.yukAdi });
     if (classDataLoaded()) return;
     // Kuyruk B2: büyü betimlemeleri (yalnız görünüm; ana parçaya girmez, sınıf verisiyle tembel gelir).
     const { _aciklama: _a, ...descriptions } = (bet?.default ?? {}) as unknown as SpellDescriptions & { _aciklama?: unknown };

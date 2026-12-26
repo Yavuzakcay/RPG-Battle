@@ -9,15 +9,16 @@
  *   Hükümdar Vuruşu (silah isabetine ilk taşın türünden 1d6 / 1d8 / 2d6).
  * - Görev SILAH-AILELERI (PR 3a): aile konağı (`Item.aile`, `konak.aile`): anahtar aile kimliği, 1 yuva, kademe evreden; L7 (kademe 3)
  *   İlkel taşı alır. Silah yuvasındaki taş savunma vermez, bağlı silahın isabetine ek hasar verir (`weaponSocketHits`). Bir taş tek konakta.
- * - Görev KUSANMA PR 2 (kural sürümü 205): yalnız gerçekten giyilen gövde zırhının ve tutulan kalkanın yuvası var: büyülü zırh giyiliyorsa
+ * - Görev KUSANMA PR 2 (kural sürümü 207): yalnız gerçekten giyilen gövde zırhının ve tutulan kalkanın yuvası var: büyülü zırh giyiliyorsa
  *   tabanınınki (`$armor`), zırhsızken hiçbiri sayılmaz. Açıkta kalan taş çantaya döner (`orphanStones` → `kusanma.ts` `yuvaDuzelt`).
- *   204 ve altında kurulan savaşçı (`yuvaCift`) eski çift yuvayla.
+ *   206 ve altında kurulan savaşçı (`yuvaCift`) eski çift yuvayla.
  * Saf (React, DOM, localStorage yok).
  */
 import data from '../../data/yuva-kurallari.json';
 import aileVeri from '../../data/esya-aileleri.json';
 import { items } from '../data';
 import { kusanili } from './kusanmaHook';
+export { yukAdi } from './yukAdi';
 
 type Tier = 1 | 2 | 3;
 /** `ilkel`: Görev SILAH-AILELERI İlkel Element Taşı (Sv.3; yalnız aile konağında, Hex'in özel konağına takılmaz). */

@@ -50,5 +50,8 @@
     {"ad": "bati", "hedef": null, "poligon": [[0, 780], [60, 780], [60, 1400], [0, 1400]]},
     {"ad": "dogu", "hedef": null, "poligon": [[2510, 1400], [2576, 1400], [2576, 1571], [2510, 1571]]}
   ],
-  "not": "v1’in düşman başlangıcı (doğu kıyı) v2 görselinde sık palmiye ve kaya: düşmanlar göletin güneydoğu kumunda başlar."
+  "not": "v1’in düşman başlangıcı (doğu kıyı) v2 görselinde sık palmiye ve kaya: düşmanlar göletin güneydoğu kumunda başlar.",
+  "gorevler": {
+    "dayan": {"ad": {"tr": "Suyun başını 6 tur tut", "en": "Hold the waterside for 6 rounds"}, "list": [{"id": "dayan", "kind": "survive", "rounds": 6}]}
+  }
 }

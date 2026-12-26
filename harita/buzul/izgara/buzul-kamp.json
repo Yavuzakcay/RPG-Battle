@@ -52,5 +52,8 @@
     {"ad": "bati", "hedef": null, "poligon": [[0, 600], [60, 600], [60, 800], [0, 800]]},
     {"ad": "dogu", "hedef": null, "poligon": [[2510, 870], [2576, 870], [2576, 1060], [2510, 1060]]}
   ],
-  "not": "v1’in 1 ve 2 seviyelik düzlükleri (kamp, şelale üstü) v2 görselinde aynı düzeyde. Gece görselinde kamp ateşi yanıyor; v1 gecesinde ışık yoktu, eklenmedi (soru)."
+  "not": "v1’in 1 ve 2 seviyelik düzlükleri (kamp, şelale üstü) v2 görselinde aynı düzeyde. Gece görselinde kamp ateşi yanıyor; v1 gecesinde ışık yoktu, eklenmedi (soru).",
+  "gorevler": {
+    "dayan": {"ad": {"tr": "Kampı 6 tur tut", "en": "Hold the camp for 6 rounds"}, "list": [{"id": "dayan", "kind": "survive", "rounds": 6}]}
+  }
 }

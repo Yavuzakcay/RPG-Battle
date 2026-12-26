@@ -69,5 +69,8 @@
   {"yol":"yerlesimler[2].haritalar[0].girisler.kasaba-lagim","poligon":[[800,1210],[940,1210],[940,1470],[840,1470]]},
   {"yol":"yerlesimler[1].haritalar[1].girisler.beyaz-sehir-saray-avlusu","poligon":[[970,440],[1400,455],[1400,530],[970,530]]},
   {"yol":"yerlesimler[2].haritalar[0].girisler.kasaba-demirci-tapinak","poligon":[[970,440],[1400,455],[1400,530],[970,530]]}
- ]
+ ],
+  "gorevler": {
+    "meydan": {"ad": {"tr": "Meydanı aş", "en": "Cross the square"}, "list": [{"id": "ulas", "kind": "reach", "who": "all", "hexes": [[28, 15], [29, 15], [30, 15], [28, 16], [30, 16], [29, 17], [28, 14], [29, 14], [30, 14], [31, 15], [27, 16], [31, 16], [27, 17], [28, 17], [29, 18], [28, 13], [29, 13], [30, 13], [26, 14], [27, 14], [31, 14], [26, 16], [27, 18], [28, 18]]}]}
+  }
 }

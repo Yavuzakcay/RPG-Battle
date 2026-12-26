@@ -16,7 +16,7 @@ const bor = (p: Partial<CharacterSheet>): CharacterSheet => ({ ...DEMO_SHEETS.BO
 
 describe('mühür taşı yuvaları', () => {
   it('konaklar: giyilen zırh ve kalkan kademe 1; nadir katalog zırhı kademe 2; Kaltakkıran 10 yuva (yalnız Sv.3)', () => {
-    // Görev KUSANMA PR 2 (205): yuva yalnız giyilen zırhta; üç zırh tek tek.
+    // Görev KUSANMA PR 2 (207): yuva yalnız giyilen zırhta; üç zırh tek tek.
     const h = [socketHosts(bor({ armorName: 'Chain Mail', shield: true, itemNames: [] })), ...['twilight-leather', 'kaltakkirans-paladin-armor'].map((id) => socketHosts(bor({ shield: false, kusanma: 1, itemNames: [nm(id)] })))].flat();
     expect(h.find((x) => x.key === '$armor')).toMatchObject({ slots: 1, tier: 1 });
     expect(h.find((x) => x.key === '$shield')).toMatchObject({ tier: 1 });

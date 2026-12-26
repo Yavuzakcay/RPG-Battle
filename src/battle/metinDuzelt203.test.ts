@@ -134,8 +134,9 @@ describe('METIN-DUZELT PR C 4: Sarsan Yankı verdiğin her durumu sayar', () => 
     expect([r.c('B').side, yanki(ev)]).toEqual(['party', 0]);
     expect(yanki(yap(YENI, silah('Quarterstaff'), (q) => vur(q, /Quarterstaff/), CIZME, (q) => q.yama('B', { hp: 1 })).ev)).toBe(0);
   });
-  it('aynı tetiği kullanan öbür eşyalar değişmez: durum veren tek eşya sayımı genişleten', () => {
-    const genis = items.filter((i) => JSON.stringify(i.paket ?? {}).includes('"herDurum":true')).map((i) => i.id);
+  it('aynı tetiği kullanan öbür eşyalar değişmez: 203\'te sayımı genişleten tek eşya çizmeler (öbürleri 205 ilkeli)', () => {
+    const ilkeller = (v: unknown): Array<Record<string, unknown>> => (v && typeof v === 'object' ? [...('tur' in v ? [v as Record<string, unknown>] : []), ...Object.values(v).flatMap(ilkeller)] : []);
+    const genis = items.filter((i) => ilkeller(i.paket).some((p) => p.herDurum === true && p.surumMin !== 205)).map((i) => i.id);
     expect(genis).toEqual([CIZME]);
     // Şifacı Omuz Örtüsü: Poisoned olmayan düşmanı devirmek iki sürümde de iyileştirmez.
     for (const v of [ESKI, YENI]) {
