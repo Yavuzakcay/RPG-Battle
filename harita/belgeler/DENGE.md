@@ -2,6 +2,21 @@
 
 5. seviye 5 kişilik parti (Bor, Mira, Tavi, Sela, Kael), her senaryo 200 savaş, tohum 1–200, iki taraf da yapay zekâ ile. Komut: `npm run sim -- 200`. Hedef: parti galibiyeti %60–80. Canavar sayıları ve değerleri değiştirilmedi.
 
+## Not: METIN-DUZELT PR D (2026-12-26, kural sürümü 205) — Hex, Tarvok, Mora ve Kara Malek biraz güçlü; ölçülmedi
+
+**Ne değişti:** katalog eşyalarının kartında yazıp savaşta olmayan güçleri işler oldu; Ray of Sickness isabette Poisoned da yapıyor. Kâğıt bosslar aynı eşyaları takıyor.
+
+| Kim | Kazandığı |
+|---|---|
+| Hex | Zırhındaki taşlardan: Blinded, Deafened, Poisoned, Charmed ve Frightened olmaz; Shove dışında itilmez. En çok değişen o: körleştirme, büyüleme ve korkutma büyüleri artık boşa gider |
+| Tarvok | Prone olmaz; devirdiği hedefin altındaki zemin çatlar |
+| Mora | Sarkacın isabeti hedefi 10 ft iter; korkan hedefe psişik ve nekrotik büyüleri +1d8 |
+| Kara Malek, Green Hag | Ray of Sickness'ı isabet ederse Poisoned |
+
+Bu eşyaları takan oyuncu karakteri de aynı ölçüde güçlenir. Boss ölçümünün `boss-hedef-legendary` partisindeki iki eşya da değişti, ama ikisinin AC'si aynı kaldı (gelen yalnız Stealth avantajı).
+
+Ölçüm yapılmadı (kullanıcı kararı); Hex, Tarvok ve Mora satırları bir sonraki boss ölçümünde yeniden okunmalı.
+
 ## Not: AKIN-20 PR 1 (2026-12-26, kural sürümü 202) — tablo akınlarının ilk ölçümü: aynı zorlukta biyomdan biyoma çok değişiyor, Şehir Kâbus neredeyse hiç bitmiyor ⚠
 
 **Ne ölçüldü:** 200 tablo akınından bant × zorluk başına iki örnek (40 akın), 30'ar koşu, iki tarafı da yapay zekâ oynuyor. Parti `boss-hedef` (Fighter, Cleric, Wizard, Rogue; 9. seviyeye dek `a2-klasik` ile aynı, üstünde verisi tam). Seviye, bandın referans seviyesi: Kolay 2., Normal ve Zor 3., Kâbus 4. seviyesi. Listeler ölçüme göre **ayarlanmadı** (kullanıcı kararı); tam ölçüm sonra birlikte yapılacak.
@@ -59,6 +74,7 @@ Komut: `npm run sim:akin -- 30 --akin ornek` (biyomlar zorluğa göre sabit: Kol
 | 17–20 | Zor | Kale: Kibir İblisi | 19 | %7 | 4,0 / 5 | 5. savaş (final): 27 | 29 / 0 / 0 |
 | 17–20 | Kâbus | Bataklık: Alfa Hattı | 20 | %17 | 2,3 / 4 | 2. savaş: 11 | 2 / 17 / 11 |
 | 17–20 | Kâbus | Şehir: Sigma Hattı | 20 | %0 | 0,4 / 5 | 1. savaş: 18 | 0 / 0 / 0 |
+
 
 ## Not: METIN-DUZELT PR C (2026-12-25, kural sürümü 203) — 26 efsanevi düşman büyüye karşı biraz dayanıklı; ölçülmedi
 

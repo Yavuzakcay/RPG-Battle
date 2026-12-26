@@ -74,12 +74,13 @@ import { itemBag, itemSpells136, itemStat136, mergeBags, paketBag, weaponProps13
 import { YAKINDA_VERSION } from './yakindaSurum';
 import { METIN_DUZELT2_VERSION } from './metinDuzelt2Surum';
 import { lrSonraOf, METIN_DUZELT3_VERSION, metinDuzelt3On } from './metinDuzelt3Surum';
+import { METIN_DUZELT4_VERSION } from './metinDuzelt4Surum';
 import { kaynakSinirlari, kendiMerkezliDugmeler } from './esya201';
 import { BUMERANG_VERSION } from './bumerangSurum';
 import { SILAH_AILE_VERSION } from './silahAileSurum';
 import { ESYA180_VERSION } from './esya180Surum';
 import { paketInitAdv, withPaket } from './paket/core';
-import { paket155 } from './paket/paket155';
+import { bag155, paket155 } from './paket/paket155';
 import { withMonsterTraits } from './monsterTraits';
 import { monsterPhase } from './phase';
 import yuzeyler from '../../data/yuzeyler.json';
@@ -316,16 +317,20 @@ function combatantFromSheet0Items(
     return slotAllowsBind(sheet, n) ? esyaSilahi(sheet, bn) : undefined;
   }, (n) => muhurSlot(sheet, n));
   // METIN-DUZELT PR B (201+): sınıf kaynağını geri veren eşya gücü en çoğu bilir (`esya201.ts`).
-  const c1 = ib ? { ...c0, paket: mergeBags(c0.paket, v201 ? kaynakSinirlari(ib.bag, c0.resources) : ib.bag), resources: { ...c0.resources, ...ib.resources } } : c0;
+  // METIN-DUZELT PR D (205+): `zirhsiz` koşulu alt sınıf paketi olmayan (3. seviyeden önce, ilkelsiz alt sınıf) karakterde de okunur.
+  const zirhsiz = defaultRuleVersion() >= METIN_DUZELT4_VERSION && (!sheet.armorName || sheet.armorName === 'Zırhsız') ? { zirhsiz: true } : {};
+  const c1 = ib ? { ...c0, paket: { ...mergeBags(c0.paket, v201 ? kaynakSinirlari(ib.bag, c0.resources) : ib.bag), ...zirhsiz }, resources: { ...c0.resources, ...ib.resources } } : c0;
+  // Kurulumda okunan güçler (büyü DC'si, büyü, silah özelliği) savaşın sürümüyle: `surumMin`/`surumMax` ilkelleri `startBattle`'da süzülüyor.
+  const kurBag = ib && bag155(ib.bag, defaultRuleVersion());
   // Görev YAKINDA-SIFIR (136+): eşya güçlerinin büyü DC'si / büyü saldırısı (`buyuGucu`; beceri ekleri süren etkiyle, `passiveBody`).
-  const st = defaultRuleVersion() >= YAKINDA_VERSION && ib ? itemStat136(ib.bag) : null;
-  const wp = st ? weaponProps136(ib?.bag) : [];
+  const st = defaultRuleVersion() >= YAKINDA_VERSION && ib ? itemStat136(kurBag) : null;
+  const wp = st ? weaponProps136(kurBag) : [];
   // Görev KUSANMA (204+): eşyanın özellikleri ve bonusu yan eldeki seçeneğe de (eskiden yalnız ana eldekine).
   const v204 = defaultRuleVersion() >= KUSANMA_VERSION;
   const yanEl = <T extends Combatant>(x: T, f: (o: AttackOption) => AttackOption): T => (v204 && x.offHandOption ? { ...x, offHandOption: f(x.offHandOption) } : x);
   const c2w = wp.length ? yanEl({ ...c1, weaponOptions: c1.weaponOptions.map((o) => withWeaponProps136(o, c1, wp)) }, (o) => withWeaponProps136(o, c1, wp)) : c1;
   // Görev BUMERANG PR 1 (147+): bumerang eşyasının bağlı silahının atış seçeneği (`bumerang` ilkeli).
-  const bp = st && defaultRuleVersion() >= BUMERANG_VERSION ? bumerangProps(ib?.bag) : [];
+  const bp = st && defaultRuleVersion() >= BUMERANG_VERSION ? bumerangProps(kurBag) : [];
   const c2b = bp.length ? { ...c2w, weaponOptions: c2w.weaponOptions.map((o) => withBumerang(o, bp)) } : c2w;
   // METIN-DUZELT PR B (201+): eşyanın bağlı silahında kartının yazdığı kalan özellikler (`Item.silahEk`).
   const se = v201 ? activeItemNames(sheet).flatMap((n) => { const ek = items.find((i) => i.name === n)?.silahEk; const w = ek ? esyaSilahi(sheet, n) : undefined; return ek && w ? [{ ...ek, silah: w }] : []; }) : [];
@@ -338,11 +343,11 @@ function combatantFromSheet0Items(
     ...(st.dc && c1.spellSaveDc !== null ? { spellSaveDc: c1.spellSaveDc + st.dc } : {}),
     ...(st.atk && c1.spellAttack !== null ? { spellAttack: c1.spellAttack + st.atk } : {}),
     // Eşya gücünün verdiği büyüler (`buyuVer`): bilinen büyülere (cantrip sınırsız; seviyeliler yuvayla).
-    ...(itemSpells136(ib?.bag, c2.spellNames).length ? { spellNames: [...c2.spellNames, ...itemSpells136(ib?.bag, c2.spellNames)] } : {}),
+    ...(itemSpells136(kurBag, c2.spellNames).length ? { spellNames: [...c2.spellNames, ...itemSpells136(kurBag, c2.spellNames)] } : {}),
   };
   // Görev KARAR104 (A10): silah eşyasının bağlı silahı (yalnız 104+ savaşta kullanılır: `k104Alt`, `k104` işareti).
   // Tur 5: yuvaya takılı taşın taban etkileri yalnız tılsım yuvasında (`effectItemNames`).
-  const p = itemParts(effectItemNames(sheet), opts.id, (n) => esyaSilahi(sheet, n));
+  const p = itemParts(effectItemNames(sheet), opts.id, (n) => esyaSilahi(sheet, n), defaultRuleVersion());
   // Görev MORA-CUBBE-VE-DENGE 3b (118+): büyü saldırısı ve DC'si ayrı bonus (`bonus.spellAttack`/`spellDc`); en büyüğü geçerli.
   const odak = defaultRuleVersion() >= MORA_DENGE_VERSION;
   const spellAtk = Math.max(p.spellBonus, odak ? p.spellAttackBonus : 0);

@@ -14,6 +14,7 @@
 import data from '../../data/yuva-kurallari.json';
 import aileVeri from '../../data/esya-aileleri.json';
 import { items } from '../data';
+export { yukAdi } from './yukAdi';
 
 type Tier = 1 | 2 | 3;
 /** `ilkel`: Görev SILAH-AILELERI İlkel Element Taşı (Sv.3; yalnız aile konağında, Hex'in özel konağına takılmaz). */

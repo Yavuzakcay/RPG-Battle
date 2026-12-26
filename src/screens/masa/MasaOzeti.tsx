@@ -7,7 +7,6 @@ import { useEffect, useState } from 'react';
 import { GERI, useGeri } from '../../app/geriTusu';
 import { t } from '../../i18n';
 import { items } from '../../data';
-import { resourceDef } from '../../rules/classFeatures';
 import type { SavedCharacter } from '../../rules/builder';
 import type { BattleState } from '../../battle/types';
 import { sheetClassLevel, resourceLabel } from '../../ui/classLabel';
@@ -50,7 +49,7 @@ function OzetKarti(props: { r: OzetSatiri; onEdit?: () => void }) {
         <small className="masa-ozet-yuva">{M.slots}: {[...r.yuvalar.map((y) => `${y.seviye}: ${y.kalan}/${y.enCok}`), ...(r.pact ? [M.pact(r.pact.seviye, r.pact.kalan, r.pact.enCok)] : [])].join(' · ')}</small>
       )}
       {ikonlu.length > 0 && <span className="res-chips">{ikonlu.map(([id, n, max]) => <ResourceChip key={id} id={id} n={n} max={max} showName={ortak.has(id)} />)}</span>}
-      {plain(kaynak).length > 0 && <small>{M.resources}: {plain(kaynak).map(([id, n, max]) => `${resourceLabel(id, resourceDef(id)?.name)} ${n}/${max}`).join(', ')}</small>}
+      {plain(kaynak).length > 0 && <small>{M.resources}: {plain(kaynak).map(([id, n, max]) => `${resourceLabel(id)} ${n}/${max}`).join(', ')}</small>}
       <details className="help-fold masa-ozet-esya">
         <summary>{M.gearFold(r.sarf.reduce((n, s) => n + s.kalan, 0), r.esya.esyalar.length + r.esya.silahlar.length)}</summary>
         <small>{M.armor(r.esya.zirh, r.esya.kalkan)}</small>
