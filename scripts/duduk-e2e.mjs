@@ -195,12 +195,12 @@ async function odaBolumu() {
   await gm.click('[data-testid="battle-start"]');
   await gm.waitForSelector('[data-testid="battle-stage"]');
   await oy.waitForSelector('[data-testid="oda-izle-bar"]');
-  for (let k = 0; k < 14 && !(await simdiki(gm))?.includes(ad); k++) {
-    const once = await simdiki(gm);
-    await cekmeceAc(gm);
-    const dusman = gm.locator('.hud-btn.enemy-play');
-    if (await dusman.count()) await dusman.first().click(); else await gm.getByRole('button', { name: /^Turu bitir/ }).first().click();
-    await gm.waitForFunction((o) => document.querySelector('.turn-strip .strip-item.now')?.getAttribute('aria-label') !== o, once);
+  // Düşmanın sırasında "oynat" (art arda gelen düşmanların hepsini oynar), partininkinde "Turu bitir"; oyuncunun sırasında ikisi de yok.
+  for (let k = 0; k < 40 && !(await simdiki(gm))?.includes(ad); k++) {
+    await cekmeceAc(gm).catch(() => {});
+    const dusman = gm.locator('.hud-btn.enemy-play'), bitir = gm.getByRole('button', { name: /^Turu bitir/ });
+    await ((await dusman.count()) ? dusman : bitir).first().click({ timeout: 1500 }).catch(() => {});
+    await gm.waitForTimeout(400);
   }
   await sirada(oy, ad);
   await oy.bringToFront();

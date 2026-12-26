@@ -881,7 +881,13 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
   useEffect(() => sayfaGizlenince(() => sonHaliYaz.current()), []);
   // Görev ODA-1: çevrimiçi oda. İzleyen sekme host'tan gelen oturumu çizer; host sekmesi her yeni olayı yayar.
   const watch = props.watch;
-  useEffect(() => (watch ? watch.subscribe((s) => setSession(s)) : undefined), [watch]);
+  useEffect(() => {
+    if (!watch) return undefined;
+    // Ekran çizilirken (abone olmadan) gelen olaylar kaçmasın: host başka olay yollamazsa ekran eski hâlde kalıyordu.
+    const son = watch.current();
+    if (son) setSession(son);
+    return watch.subscribe((s) => setSession(s));
+  }, [watch]);
   const onEvents = props.onEvents;
   useEffect(() => { onEvents?.(session.events); }, [session.events, onEvents]);
   const [mode, setMode] = useState<Mode>('idle');
