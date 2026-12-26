@@ -78,6 +78,8 @@ describe('Mahşer kadroları', () => {
     const yilan = combatantFromMonster(h.find((x) => x.monster.id === 'swarm-of-venomous-snakes')!.monster, { id: 'foe1' });
     expect([moteKindOf(yilan), swarmKind(yilan)]).toEqual([null, swarmKind(combatantFromMonster(getMonster('swarm-of-venomous-snakes')!, { id: 'foe2' }))]);
     expect(moteKindOf(combatantFromMonster(getMonster('swarm-of-venomous-snakes')!, { id: 'foe2' }))).not.toBeNull();
+    // Kâğıt bossun kimliği tabanında (`tabanId`): sürü tabanlı olsa da kendi çiziminin üstüne parçacık çizilmez.
+    expect(moteKindOf({ ...yilan, monsterId: undefined, tabanId: 'swarm-of-venomous-snakes' })).toBeNull();
     // Savaşta ad Türkçe yazılır; EN arayüzde çevrilir (numaralı ikincisi de), öbür adlar aynı.
     const once = getLang();
     await loadLang('en'); setLang('en');

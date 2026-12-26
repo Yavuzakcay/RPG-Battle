@@ -5,6 +5,7 @@
  * durum verdin, Dash, atlama, yakın dövüşte vuruldun / ıskalandın, iyileştin, tur sonu). 135 ve altı savaşta hiçbiri çalışmaz.
  * Saf; zar `rng` ile.
  */
+import { silahTabani } from '../../rules/silahKimlik';
 import { registerAttackMods136, registerKosul136, type AttackMods136 } from './p136hook';
 import { registerHitHook } from '../hitHooks';
 import { registerAfterAttack } from '../reactionHooks';
@@ -22,6 +23,7 @@ import { gap64 } from '../adjacency';
 import { damageProfile } from '../common';
 import { featWeaponOk, flatNum, formul, kosulOk, tetikOf, val } from './core';
 import { herDurumHedefleri } from './p203';
+import { metinDuzelt4On } from '../metinDuzelt4Surum';
 import type { ModeSource } from '../../rules/modes';
 import type { BattleEvent, BattleState, Combatant, Command, ExtraDamage } from '../types';
 import { ayak169 } from '../govde169';
@@ -94,7 +96,7 @@ registerKosul136((state, actor, k, target) => {
   }
   if (k.startsWith('hedefAcEnAz:')) return on && !!target && target.ac >= Number(k.slice(12));
   if (k.startsWith('turEnCok:')) return on && state.round <= Number(k.slice(9));
-  if (k.startsWith('yanEl:')) return on && actor.offHandOption?.weaponId === k.slice(6);
+  if (k.startsWith('yanEl:')) return on && silahTabani(actor.offHandOption?.weaponId ?? '') === k.slice(6);
   if (k.startsWith('kendiYuzey:')) return on && surfaceIs(state, actor, k.slice(11).split('/'));
   if (k.startsWith('hedefYuzey:')) return on && surfaceIs(state, target, k.slice(11).split('/'));
   if (k.startsWith('hedefBoyutEnCok:')) return on && !!target && 'TSMLHG'.indexOf(target.size ?? 'M') <= 'TSMLHG'.indexOf(k.slice(16));
@@ -184,8 +186,8 @@ export interface Olay136 {
   tetik: string;
   /** Karşı yaratık (hasar verilen düşman, kurtulduğun büyücü, iyileştirilen, saldıran). */
   otherId?: string;
-  /** 203 `durumVerince`: geniş sayımın bulduğu durum (`paket/p203.ts`); yalnız `herDurum` yazan ilkelde. */
-  herDurum?: true;
+  /** 203 `durumVerince`: geniş sayımın bulduğu durum (`paket/p203.ts`); yalnız `herDurum` yazan ilkelde. 205 `vex`: yalnız Vex işareti (`vexDahil`). */
+  herDurum?: true | 'vex';
   /** `buyuVerince`: dosta verilen büyü etkisinin adı (Bless). */
   buyu?: string;
   /** Hasar türü (hasar olaylarında; ilk/ana tür). */
@@ -193,7 +195,7 @@ export interface Olay136 {
   /** Aynı hedefe bu komutta verilen bütün hasar türleri (silah + ek hasarlar). */
   hasarTurleri?: string[];
   /** Olayın kaynağı: büyü, cantrip, silah, silahsız. */
-  kaynak?: 'buyu' | 'cantrip' | 'silah' | 'silahsiz' | /** Tur 4: büyü dışı alan (nefes, özellik/yetenek alanı; `area_used`) */ 'alan' | /** 202: paketin kendi aurası */ 'aura';
+  kaynak?: 'buyu' | 'cantrip' | 'silah' | 'silahsiz' | /** Tur 4: büyü dışı alan (nefes, özellik/yetenek alanı; `area_used`) */ 'alan' | /** 202: paketin kendi aurası */ 'aura' | /** 205: tutan Shove (devirme / itme) */ 'shove' | 'shoveItme';
 }
 
 const SPELL_CMDS = new Set(['cast_spell', 'spell_followup']);
@@ -290,6 +292,11 @@ export function olayTaramasi(before: BattleState, next: BattleState, events: Bat
   // METIN-DUZELT PR C (203+): Sarsan Yankı'nın sayımı.
   const g = herDurumHedefleri(before, next, events, cmd);
   for (const id of g?.hedefler ?? []) out.push({ ownerId: g!.ownerId, tetik: 'durumVerince', otherId: id, herDurum: true });
+  // METIN-DUZELT PR D (205+): Vex işareti (Kutsama Tacı) ve tutan Shove (Dikenli Parmak İzi Kalkanı).
+  for (const id of g?.vex ?? []) out.push({ ownerId: g!.ownerId, tetik: 'durumVerince', otherId: id, herDurum: 'vex' });
+  if (metinDuzelt4On(next)) for (const e of events) {
+    if (e.type === 'shove_resolved' && !e.success && ids.has(e.actorId) && sideOf(e.actorId) !== sideOf(e.targetId)) out.push({ ownerId: e.actorId, tetik: 'durumVerince', otherId: e.targetId, kaynak: e.effect === 'push' ? 'shoveItme' : 'shove' });
+  }
   return out;
 }
 
@@ -297,6 +304,8 @@ export function olayTaramasi(before: BattleState, next: BattleState, events: Bat
 export function olayUygun(p: Record<string, unknown>, o: Olay136): boolean {
   const k = val<string>(p as never, 'olayKaynagi');
   if ((k === 'aura') !== (o.kaynak === 'aura')) return false;
+  const shove = k === 'shove' || k === 'shoveItme';
+  if (shove !== (o.kaynak === 'shove' || o.kaynak === 'shoveItme') || (k === 'shoveItme' && o.kaynak !== 'shoveItme')) return false;
   if (k && k !== 'hepsi') {
     if (k === 'buyu' && o.kaynak !== 'buyu' && o.kaynak !== 'cantrip') return false;
     if (k === 'cantrip' && o.kaynak !== 'cantrip') return false;
@@ -308,7 +317,7 @@ export function olayUygun(p: Record<string, unknown>, o: Olay136): boolean {
   const have = o.hasarTurleri ?? (o.hasarTuru ? [o.hasarTuru] : []);
   if (t?.length && !have.some((x) => t.includes(x))) return false;
   if (typeof p.olayBuyu === 'string' && o.buyu !== p.olayBuyu) return false;
-  if (o.herDurum && p.herDurum !== true) return false;
+  if (o.herDurum && (p.herDurum !== true || (o.herDurum === 'vex' && p.vexDahil !== true))) return false;
   return true;
 }
 

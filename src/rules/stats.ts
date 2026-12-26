@@ -3,6 +3,7 @@
  * Saf fonksiyonlar: ekran veya depolama bilmez, aynı girdiye hep aynı sonucu verir.
  */
 import { socketImpl } from './socketHook';
+import { kusanili } from './kusanmaHook';
 import { SHIELD, armor as armorList, classDataLoaded, getClass, getRace, items as itemList, spellSlots } from '../data';
 import type { Item, SubclassDef } from '../data/types';
 import { ABILITIES, abilityModifier, proficiencyBonus, type Ability } from './abilities';
@@ -89,7 +90,17 @@ export interface CharacterSheet {
   /** UNUTULANLAR-1: çalgının seçili çizimi (eşya kimliği → 1–3; yoksa 1; `src/ui/calgi.ts`). */
   calgiGorunum?: Record<string, number>;
   /** Taşıdığı silahlar (data/weapons.json adları), isteğe bağlı büyülü bonusla. */
-  weapons?: Array<{ name: string; enchant?: number }>;
+  weapons?: Array<{ name: string; enchant?: number; /** Büyülü silahın eşya adı ve ondan gelen Light/Two-Handed (yalnız `kusanili` görünümünde). */ esya?: string; hafif?: true; ikiEl?: true }>;
+  /** Görev KUSANMA (`src/rules/kusanma.ts`): `itemNames`'teki büyülü silah, zırh ve kalkan kuşanılmış (yeni düzen). Eski kayıtta yok. */
+  kusanma?: 1;
+  /** Görev KUSANMA: taşınan ama kuşanılmayan zırh, silah ve kalkanlar (adlar; etkisiz, ağırlığı sayılır). */
+  canta?: string[];
+  /** Görev KUSANMA: türü seçilen büyülü eşyanın tabanı (eşya adı → silah ya da zırh adı). */
+  esyaTaban?: Record<string, string>;
+  /** Görev KUSANMA: savaş sürümü < 204'te kurulan savaşçıda eski bağ kuralı (yalnız motor yazar; kayda girmez). */
+  kusanmaKapali?: true;
+  /** Görev KUSANMA: giyilen büyülü zırhın eğitim / Güç şartı muafiyeti (yalnız görünümde). */
+  zirhMuaf?: { egitim?: true; guc?: true };
   /** Yan eldeki Light silah (data/weapons.json adı; Görev P1): Light özelliğinin ek saldırısı. Kalkanla olmaz. */
   offHand?: string;
   /**
@@ -240,7 +251,7 @@ export function attunementCount(names: readonly string[]): number {
  */
 export function activeItemNames(sheet: Pick<CharacterSheet, 'itemNames'> & Partial<Pick<CharacterSheet, 'yuvalar' | 'armorName' | 'shield' | 'classId' | 'level' | 'subclassId' | 'classes' | 'invocations' | 'uyumEski'>>): string[] {
   // Görev SILAH-AILELERI: sınıfa kilitli uyum (`Item.uyumSinif`; sürümsüz): kilidi karşılanmayan eşya etkisiz ve uyum yuvası tutmaz.
-  const names = attunedItemNames(sheet);
+  const names = attunedItemNames(kusanili(sheet));
   // Görev MORA-CUBBE-VE-DENGE: giyme şartı (`Item.requires`) çıplak puana bakar (`bareScores`); karşılanmayan eşya etkisiz
   // (4. uyumlu eşya gibi). Puanı olmayan kısmi kayıtta (yalnız eşya listesi) şart denetlenemez, eşya etkin sayılır.
   if (!('baseScores' in sheet) || !names.some((n) => itemList.find((i) => i.name === n)?.requires)) return names;
@@ -513,7 +524,8 @@ function skillAdds(sheet: CharacterSheet, modifiers: Scores, soy: Partial<Record
 
 export function deriveStats(raw: CharacterSheet): DerivedStats {
   // Görev OLUSTURUCU-YUVA-HATASI: yuvaya oturmayan seçim yok sayılır (kayıtta kalsa da).
-  const sheet = activeSheet(raw);
+  // Görev KUSANMA: giyilen büyülü zırhın tabanı ve kalkan.
+  const sheet = activeSheet(kusanili(raw));
   checkSkills(sheet);
   const race = getRace(sheet.raceId);
   const cls = getClass(sheet.classId);
@@ -587,7 +599,7 @@ export function deriveStats(raw: CharacterSheet): DerivedStats {
   // Hız; zırhın Güç şartı karşılanmazsa −10 ft (SRD 5.2.1 Armor: Strength).
   // Görev K3: soy hızı (Wood Elf 35 ft).
   let speed = raceSpeed(sheet);
-  const armorStrengthShort = ar.strength !== undefined && scores.str < ar.strength ? ar.strength : undefined;
+  const armorStrengthShort = ar.strength !== undefined && !sheet.zirhMuaf?.guc && scores.str < ar.strength ? ar.strength : undefined;
   // Kuyruk AS1b: Dağ alt soyu ağır zırhın Güç şartı hız cezasını yok sayar.
   if (armorStrengthShort !== undefined && !(ar.type === 'heavy' && lineageEtki(sheet)?.agirZirhHizCezasiYok)) speed -= 10;
   // Fast Movement, Unarmored Movement (veriden).

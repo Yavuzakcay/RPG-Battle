@@ -6,6 +6,7 @@
  * - Nesne: taşınmayan nesne kendiliğinden 30 ft taşınır; taşınıyorsa taşıyan STR save, başarısızsa nesne alınıp taşınır.
  * Sonraki turlarda Magic eylemiyle (`spell_followup`, hedef + `targetHex`/`choice: 'lift'`).
  */
+import { itilmez, itmeyeDirencli } from './itmeKoruma';
 import { fall } from './fall';
 import { ftToHex, withinFt } from '../rules/hexScale';
 import { climbOn } from './climbing';
@@ -75,13 +76,15 @@ export function executeTelekinesis(state: BattleState, actor: Combatant, spell: 
   }
   const target = t as Combatant;
   if (target.size === 'G') return fail(`${spell.name}: Gargantuan yaratık taşınamaz.`);
+  // METIN-DUZELT PR E (206+): itilme koruması bu büyüde de (yerinden oynatılamaz; dirençlinin kurtarması avantajlı).
+  if (itilmez(state, target)) return fail(`${target.name} yerinden oynatılamaz.`);
   if (target.id === actor.id) return fail('Kendini hedefleyemezsin.');
   const reach = checkReach(state, actor, target, spellReach(spell, actor));
   if (!reach.ok) return reach;
   if (!o.lift && o.dest) { const why = destOk(target.pos as Offset, o.dest, target.id); if (why) return fail(why); }
   events.push({ type: 'spell_cast', actorId: actor.id, targetId: target.id, label: repeat ? `${spell.name} (yeniden)` : spell.name, slotLevel: slot.slotLevel, note: target.name });
   const dc = actor.spellSaveDc ?? 10;
-  const r = resolveSave({ extra: saveDice(target, 'str'), modifier: target.saves.str, dc, mode: saveMode('normal', target, 'str'), autoFail: autoFailsStrDexSave(target.conditions) }, rollTag(rng, { by: target.id }));
+  const r = resolveSave({ extra: saveDice(target, 'str'), modifier: target.saves.str, dc, mode: saveMode(itmeyeDirencli(state, target) ? 'advantage' : 'normal', target, 'str'), autoFail: autoFailsStrDexSave(target.conditions) }, rollTag(rng, { by: target.id }));
   events.push({ type: 'map_note', text: `${target.name}: STR save ${r.total}/${dc} — ${r.success ? 'direndi' : o.lift ? 'havaya kaldırıldı' : 'taşındı'}` });
   if (r.success) return finish(state, events);
   if (!o.lift && o.dest && target.pos) events.push({ type: 'pushed', targetId: target.id, from: target.pos, to: o.dest, by: actor.id });

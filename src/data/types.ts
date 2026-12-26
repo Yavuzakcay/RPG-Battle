@@ -377,6 +377,8 @@ export interface SpellMechanics {
   b102?: Partial<SpellMechanics>;
   /** Görev KARAR104 (kural sürümü 104): bekleyen kararlar (Storm of Vengeance tur aşamaları); mekaniğin üstüne yazılır. */
   k104?: Partial<SpellMechanics>;
+  /** Görev METIN-DUZELT PR D (kural sürümü 205): kartında yazdığı hâlde eksik kalan etki (Ray of Sickness: Poisoned); mekaniğin üstüne yazılır. */
+  m205?: Partial<SpellMechanics>;
   /** BUYU-TAM (102): çok hedefli iyileştirmede hedefler menzil içinde merkezli bu yarıçaplı kürede (Mass Cure Wounds 30 ft). */
   healSphereFt?: number;
   /** BUYU-TAM (102): büyünün menzili (ft) bu değerle değişir (Etherealness yukarı slot hedefleri "within 10 feet"). */
@@ -1130,6 +1132,8 @@ export interface Item {
   use?: ItemUse;
   /** Kuyruk 19 (SRD denetimi): taşınırken/giyilirken savaşta kalıcı etki (savaşçıda `item:<id>` süren etkisi; ActiveEffect alanları). */
   passive?: Record<string, unknown>;
+  /** Görev METIN-DUZELT PR D (205+; `src/battle/esya205.ts`): `passive` ve `use` alanlarına eklenenler (204 ve altı okumaz). */
+  s205?: { passive?: Record<string, unknown>; use?: { effect?: Record<string, unknown> } };
   /** Kuyruk 19: büyülü bonus: zırh AC'si, kalkan AC'si, silah saldırı ve hasarı, büyü saldırısı ve DC'si. */
   bonus?: { armor?: number; shield?: number; weapon?: number; spell?: number;
     /** Görev MORA-CUBBE-VE-DENGE 3b (118+; `moraDengeSurum.ts`): büyü saldırısı ve büyü DC'si ayrı bonus (`spell` ikisine birden). */
@@ -1157,6 +1161,8 @@ export interface Item {
    * sabit sayı ("1") ya da "all". Yoksa yenilenmez (tek kullanımlık: Bead of Force, Necklace of Fireballs…).
    */
   recharge?: string;
+  /** Görev METIN-DUZELT PR D: yük kısa dinlenmede de dolar (kartında "kısa dinlenme" yazan eşya büyüsü). */
+  rechargeKisa?: true;
   dc?: number;
   attack?: number;
   /** Görev YAKINDA-SIFIR (136): eşyadan yapılan büyünün kontrol bonusu (Dispel Magic/Counterspell yetenek kontrolü; yoksa büyücününki). */

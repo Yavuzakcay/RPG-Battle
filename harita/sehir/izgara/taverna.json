@@ -153,5 +153,8 @@
     { "yol": "variants[0].effects[0].points", "noktalar": [[288, 688]] },
     { "yol": "variants[0].effects[1].points", "noktalar": [[573, 688], [555, 800], [1058, 568], [1502, 557], [1088, 936], [1507, 960], [2000, 968], [1563, 208], [2208, 352]] }
   ],
-  "not": "Görev ESKI-HARITA: taverna kimliğinin v2'si (Han İçi taslağı, eski kimlik kasaba-han-ici). Gorsel neredeyse tepeden (55-65°); izgara dikdortgen. Sol ust merdiven iki altigen genis egik serit (Medium govde cikar; oyunda gorsel duz kirpildigi icin rampa kendi yerinde cizilir), sahanlik seviye 1; direklerin yalniz tabani engel (govdesi arkadaki altigeni ortuyor, gorsel). Sandalye ve tabureler yurunur. Giris sag ustteki cift kapi: parti kapinin onunde, dusman somine tarafinda."
+  "not": "Görev ESKI-HARITA: taverna kimliğinin v2'si (Han İçi taslağı, eski kimlik kasaba-han-ici). Gorsel neredeyse tepeden (55-65°); izgara dikdortgen. Sol ust merdiven iki altigen genis egik serit (Medium govde cikar; oyunda gorsel duz kirpildigi icin rampa kendi yerinde cizilir), sahanlik seviye 1; direklerin yalniz tabani engel (govdesi arkadaki altigeni ortuyor, gorsel). Sandalye ve tabureler yurunur. Giris sag ustteki cift kapi: parti kapinin onunde, dusman somine tarafinda.",
+  "gorevler": {
+    "arka-kapi": {"ad": {"tr": "Arka kapıya ulaş", "en": "Reach the back door"}, "list": [{"id": "ulas", "kind": "reach", "who": "any", "hexes": [[2, 8], [3, 8], [1, 9], [3, 9]]}]}
+  }
 }

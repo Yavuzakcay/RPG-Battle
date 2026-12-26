@@ -1,5 +1,5 @@
 /**
- * Görev UNUTULANLAR-1 PR 3 (204+): zihin siperi. Süren etkisinde `mindWardFt` olan (Anka Ateşi Meşalesi) ayaktayken kendisi ve bu
+ * Görev UNUTULANLAR-1 PR 3 (`ZIHIN_SIPER_VERSION`): zihin siperi. Süren etkisinde `mindWardFt` olan (Anka Ateşi Meşalesi) ayaktayken kendisi ve bu
  * uzaklıktaki dostları zihin atlamaya (Mora'nın Zihin Bükücü'sü, `zihinAtlama.ts`) ve ele geçirmeye (`possession.ts`) bağışık.
  * Yalnız yeni atlamayı ve ele geçirmeyi engeller; başlamış olan sürer (Protection from Evil and Good gibi). Uzaklık aura ölçüsüyle
  * (3B gövde aralığı; döşeme ve kapalı kutu keser). Yapay zekâ hedefi aynı sorgulardan süzer, bağışığa denemez.

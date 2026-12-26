@@ -27,7 +27,8 @@ import type { JourneyCommand, JourneyEvent, JourneyRoute, JourneyState } from '.
 import { reduceSeruven, zeroHpRest, type SeruvenState } from '../journey/seruven';
 import { zeroHpWakeHours } from '../rules/characterRest';
 import { dragBack } from '../journey/hapishane';
-import { startBattle } from './create';
+import { setDefaultRuleVersion, startBattle } from './create';
+import { KUSANMA_VERSION } from './kusanmaSurum';
 import { replay } from './index';
 import { GM, mk, P1, sword } from './fixtures';
 import { chooseCommand } from './ai';
@@ -379,7 +380,10 @@ describe('KARAR104 A10: eşya ↔ silah bağı (SRD 5.2.1 "made with this magic 
   const fighter = (patch: Partial<CharacterSheet> = {}) => ({ ...blankCharacter('p1').sheet, name: 'Savaşçı', classId: 'fighter', level: 3,
     weapons: [{ name: 'Longsword' }, { name: 'Dagger' }], itemNames: ['Weapon, +2', 'Flame Tongue'], ...patch }) as CharacterSheet;
   const opts = (v: number, sh: CharacterSheet) => {
+    // Bağ kuralı KUSANMA'dan (204) önceki savaşların: savaşçı 203 ile kurulur.
+    setDefaultRuleVersion(KUSANMA_VERSION - 1);
     const c = combatantFromSheet(sh, { id: 'A', ownerId: 'p1' });
+    setDefaultRuleVersion(CURRENT_RULES);
     const s = startBattle('a10', 'd', [{ ...c, pos: null }], () => 0.5, { kuralSurumu: v } as never).state;
     const a = s.combatants.A as Combatant;
     const by = (id: string) => a.weaponOptions.find((o) => o.weaponId === id && !o.ranged)!;

@@ -62,5 +62,8 @@
     {"ad": "bati", "hedef": null, "poligon": [[0, 720], [60, 720], [60, 1400], [0, 1400]]},
     {"ad": "dogu", "hedef": null, "poligon": [[2510, 470], [2576, 470], [2576, 780], [2510, 780]]}
   ],
-  "not": "Güverteye geminin kırık ortasından ve küpeşteden çıkılır; kıç güvertesi iki merdivenle 1 seviye yukarıda (v1 düzdü). Çürük tahtalar kırık uçlarda, bölme görseldeki ambar ağzında."
+  "not": "Güverteye geminin kırık ortasından ve küpeşteden çıkılır; kıç güvertesi iki merdivenle 1 seviye yukarıda (v1 düzdü). Çürük tahtalar kırık uçlarda, bölme görseldeki ambar ağzında.",
+  "gorevler": {
+    "dayan": {"ad": {"tr": "Enkazın güvertesini 6 tur tut", "en": "Hold the wreck's deck for 6 rounds"}, "list": [{"id": "dayan", "kind": "survive", "rounds": 6}]}
+  }
 }

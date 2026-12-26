@@ -3,7 +3,9 @@
  * DOKUNMA'dan beri, seçili saldırı cantrip'leri: Wizard'da Quarterstaff değil Fire Bolt yazar. Yalnız özet metnidir; büyüye eklenen
  * sınıf güçleri (Agonizing Blast, Potent Spellcasting) sayılmaz.
  */
-import { offHandAttackOption, weaponAttackOption } from '../../battle/weapons';
+import { combatantFromSheet } from '../../battle/create';
+import { kartSecenekleri } from '../../battle/weapons';
+import type { Combatant } from '../../battle/types';
 import { spells } from '../../data';
 import { t } from '../../i18n';
 import { classKit } from '../../rules/classFeatures';
@@ -38,7 +40,9 @@ function enIyiCantrip(sheet: CharacterSheet, d: ReturnType<typeof deriveStats>):
 
 export function mainAttack(sheet: CharacterSheet): string {
   const b = t().builder;
-  const options = (sheet.weapons ?? []).flatMap((w) => { try { return [weaponAttackOption(sheet, w.name, w.enchant ?? 0)]; } catch { return []; } });
+  // Görev KUSANMA: büyülü silah da, eşya bonusu ve özellikleriyle (savaştaki seçenekler).
+  const cb = ((): Combatant | null => { try { return combatantFromSheet(sheet, { id: 'sheet', ownerId: 'sheet' }); } catch { return null; } })();
+  const options = kartSecenekleri(cb?.weaponOptions ?? []).filter((o) => o.weaponId !== 'unarmed-strike' && !o.spell && !/ \(fırlatma/.test(o.label));
   let d: ReturnType<typeof deriveStats> | null = null;
   try { d = deriveStats(sheet); } catch { /* eksik karakter: yalnız silahlar */ }
   const cantrip = d ? enIyiCantrip(sheet, d) : null;
@@ -46,7 +50,7 @@ export function mainAttack(sheet: CharacterSheet): string {
   const vurus = Math.max(1, ...classesOf(sheet).map((e) => classKit(e.classId, e.level, e.subclassId, sheet.featureChoices).attacksPerAction));
   const best = options.reduce((x, y) => (averageDamage(y.damage) > averageDamage(x.damage) ? y : x));
   if (cantrip && cantrip.beklenen > averageDamage(best.damage) * vurus) return cantrip.metin;
-  const offHand = offHandAttackOption(sheet);
+  const offHand = cb?.offHandOption;
   return b.sumAttack(best.twoHands ? `${best.label} ${b.twoHanded}` : best.label, mod(best.attackBonus), `${best.damage} ${tur(best.damageType)}`.trim())
     + (offHand ? ` ${b.sumOffHand(offHand.label.replace(/ \(.*\)$/, ''), offHand.damage)}` : '');
 }

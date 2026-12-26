@@ -16,6 +16,8 @@ import { findSubclass, subclassMissing, textOf } from '../../rules/subclasses';
 import { lineageName, lineageOf } from '../../rules/lineage';
 import { carryLoad, type CarryRule } from '../../rules/carry';
 import { combatantFromSheet } from '../../battle/create';
+import { kartSecenekleri } from '../../battle/weapons';
+import { kusanilanlar } from '../../rules/kusanma';
 import { kaliciOzellik } from '../../battle/boyutSurum';
 import { featureSummary } from '../../ui/descriptions';
 import { spellComponents } from '../../rules/spellComponents';
@@ -75,7 +77,7 @@ export function sheetModel(c: SavedCharacter, lang: Lang, opts: { carryRule?: Ca
   let attacks: SheetModel['attacks'] = [];
   try {
     const cb = combatantFromSheet(sheet, { id: 'sheet', ownerId: 'sheet' });
-    attacks = cb.weaponOptions.filter((o) => !o.spell && o.weaponId !== 'improvised').map((o) => ({ name: o.label, attack: o.attackBonus, damage: o.damage, type: o.damageType ?? '' }));
+    attacks = kartSecenekleri(cb.weaponOptions).filter((o) => !o.spell && o.weaponId !== 'improvised').map((o) => ({ name: o.label, attack: o.attackBonus, damage: o.damage, type: o.damageType ?? '' }));
   } catch { /* sınıf verisi yüklü değil: silah satırı yok */ }
   // Özellikler: sınıf/alt sınıf (ad İngilizce, açıklama Türkçe) + tür özellikleri.
   const features: SheetModel['features'] = [];
@@ -116,7 +118,7 @@ export function sheetModel(c: SavedCharacter, lang: Lang, opts: { carryRule?: Ca
     proficiency: d.proficiency, ac: d.ac, maxHp: d.maxHp, speed: d.speed, initiative: d.initiative, passivePerception: passive,
     saves: ABILITIES.map((ab) => ({ ability: ab, bonus: d.saves[ab], proficient: d.saveProficiencies.includes(ab) })),
     skills, attacks, features, spells: spellsBlock,
-    gear: { armor: sheet.armorName, shield: sheet.shield, weapons: (sheet.weapons ?? []).map((w) => (w.enchant ? `${w.name} +${w.enchant}` : w.name)), items: sheet.itemNames, weight: load.weight, capacity: load.capacity,
+    gear: { ...kusanilanlar(sheet), weight: load.weight, capacity: load.capacity,
       training: (['light', 'medium', 'heavy', 'shield'] as const).filter((x) => sheetArmorProficient(sheet, x)) },
     alignment: a, heroic: (() => { try { return hasHeroic(currentStatus(sheet, c.status)); } catch { return false; } })(), story: filledStory(c.hikaye).map(([field, text]) => ({ field, text })), missing,
   };

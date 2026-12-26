@@ -65,5 +65,8 @@
     {"ad": "patika-dogu", "hedef": null, "poligon": [[2490, 850], [2576, 850], [2576, 980], [2490, 980]]},
     {"ad": "bati-acikligi", "hedef": null, "poligon": [[0, 790], [80, 790], [80, 890], [0, 890]]}
   ],
-  "not": "Gece görseli gündüzden biraz farklı kırpılmış (`hiza`); tek ızgara ikisini de karşılar."
+  "not": "Gece görseli gündüzden biraz farklı kırpılmış (`hiza`); tek ızgara ikisini de karşılar.",
+  "gorevler": {
+    "yiginlar": {"ad": {"tr": "Kemik yığınlarını dağıt", "en": "Scatter the bone piles"}, "list": [{"id": "yok-1", "kind": "destroy", "objectId": "kemik1"}, {"id": "yok-2", "kind": "destroy", "objectId": "kemik2"}, {"id": "yok-3", "kind": "destroy", "objectId": "kemik3"}]}
+  }
 }

@@ -49,5 +49,8 @@
   "cikis": [
     { "ad": "kale-kapisi", "hedef": "kale-ic-avlu", "poligon": [[1155, 490], [1330, 490], [1330, 575], [1155, 575]] },
     { "ad": "guney", "hedef": null, "poligon": [[1040, 1610], [1440, 1610], [1440, 1664], [1040, 1664]] }
-  ]
+  ],
+  "gorevler": {
+    "kapi": {"ad": {"tr": "Kapıyı 6 tur tut", "en": "Hold the gate for 6 rounds"}, "list": [{"id": "dayan", "kind": "survive", "rounds": 6}]}
+  }
 }

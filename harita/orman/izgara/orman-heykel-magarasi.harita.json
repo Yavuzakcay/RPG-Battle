@@ -60,5 +60,13 @@
    ]
   }
  ],
- "izgara": 2
+ "izgara": 2,
+ "gorevler": {
+  "dayan": {
+   "ad": {"tr":"Heykelin önünde 6 tur dayan","en":"Hold before the statue for 6 rounds"},
+   "list": [
+    {"id":"dayan","kind":"survive","rounds":6}
+   ]
+  }
+ }
 }

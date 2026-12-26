@@ -3,6 +3,7 @@
  * kademe, L7'de İlkel taş, Hex aynen, taş tek yerde, silah yuvasında savunma bastırma), sınıfa kilitli uyum, taşın bağlı silaha ek
  * hasarı (kritikte iki kat, Sv.3 turda bir, 153 ve altında yok), 7 bumerang evresinin verisi ve üreticinin idempotentliği.
  */
+import { satirlar } from './silahTestKit';
 import { execFileSync } from 'node:child_process';
 import { describe, expect, it } from 'vitest';
 import { execute } from './commands';
@@ -118,7 +119,7 @@ describe('SILAH-AILELERI 3a: savaşta taş ek hasarı', () => {
     return { ...s0, status: 'active', round: 2, order: ['A', 'B'], turnIndex: 0, combatants,
       map: { ...(s0.map as NonNullable<BattleState['map']>), tiles: Array.from({ length: 7 }, () => '.'.repeat(15)) } } as BattleState;
   }
-  const opt = (s: BattleState, w: string, ranged: boolean) => s.combatants.A!.weaponOptions.find((o) => o.weaponId === w && !!o.ranged === ranged) as AttackOption;
+  const opt = (s: BattleState, w: string, ranged: boolean) => satirlar(s.combatants.A!.weaponOptions, w).find((o) => !!o.ranged === ranged) as AttackOption;
   const hit = (s: BattleState, o: AttackOption, rng: () => number = () => 0.5) => {
     const r = execute(s, { type: 'attack', actorId: 'A', targetId: 'B', option: { ...o, attackBonus: 40 } }, P1, rng);
     if (!r.ok) throw new Error(r.error);
@@ -131,7 +132,7 @@ describe('SILAH-AILELERI 3a: savaşta taş ek hasarı', () => {
     expect(d.damage).toMatch(/^1d8/);
     expect(d.damageType).toBe('bludgeoning');
     expect(d.bumerang).toEqual({ bekleme: 1 });
-    expect(s.combatants.A!.itemHits).toContainEqual(expect.objectContaining({ dice: '1d8', type: 'fire', bound: 'dart' }));
+    expect(s.combatants.A!.itemHits).toContainEqual(expect.objectContaining({ dice: '1d8', type: 'fire', bound: 'dart#boomerang-l3' }));
     const e = hit(s, d);
     expect(e.extra?.some((x) => x.type === 'fire' && x.rolls.length === 1)).toBe(true);
     const sw = hit(s, opt(s, 'shortsword', false));
@@ -147,7 +148,7 @@ describe('SILAH-AILELERI 3a: savaşta taş ek hasarı', () => {
 
   it('Sv.3 turda bir; büyü silahı olmayan ailede silahın türü değişmez', () => {
     const s = arena(CURRENT_RULES, ranger({ itemNames: [nm('boomerang-l7')], yuvalar: { boomerang: ['primal-elemental-stone-radiant'] } }));
-    expect(s.combatants.A!.itemHits).toContainEqual(expect.objectContaining({ dice: '2d8', type: 'radiant', bound: 'dart', turdaBir: 'tas:boomerang' }));
+    expect(s.combatants.A!.itemHits).toContainEqual(expect.objectContaining({ dice: '2d8', type: 'radiant', bound: 'dart#boomerang-l7', turdaBir: 'tas:boomerang' }));
     expect(familySpellWeapon('boomerang')).toBe(false);
     expect(opt(s, 'dart', true).damageType).toBe('bludgeoning');
   });

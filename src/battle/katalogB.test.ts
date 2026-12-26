@@ -3,6 +3,7 @@
  * imza eşyaları (BOSS#1–6). Zırh AC'si taban SRD zırhı + sihirli eki, kalkan K8 (+N sihirli; "Toplam +N" metninde N − 2),
  * cübbe zırhsız eki; birebir karşılığı olan pasifler savaşta; PDF'teki her güç kayıtta.
  */
+import { satirlar } from './silahTestKit';
 import { describe, expect, it } from 'vitest';
 import katalog from '../../data/items-katalog.json';
 import { combatantFromSheet } from './index';
@@ -38,16 +39,16 @@ describe('KATALOG-1 B: zırh, cübbe, kalkan ve imza eşyaları', () => {
       for (const f of x.katalog.ozellikler) expect(['calisir', 'kismi', 'planli', 'calismiyor'], `${x.id}/${f.ad}`).toContain(f.durum);
     }
   });
-  it('Kuzgun Kanadı Derisi: Studded Leather (12) + 2; zırh giyilmezse ek yok', () => {
+  it('Kuzgun Kanadı Derisi: Studded Leather (12) + 2, kendi başına zırhtır (KUSANMA)', () => {
     expect(ac(sheet(['Ravenwing Leather'], { armorName: 'Studded Leather Armor' })) - ac(sheet([], { armorName: 'Studded Leather Armor' }))).toBe(2);
-    expect(ac(sheet(['Ravenwing Leather'])) - ac(sheet([]))).toBe(0);
+    expect(ac(sheet(['Ravenwing Leather'])) - ac(sheet([]))).toBe(4);
   });
-  it('K8: "+2 AC sağlar" kalkanı Shield + 2, "Toplam +3 AC" kalkanı Shield + 1; kalkan taşınmazsa ek yok', () => {
+  it('K8: "+2 AC sağlar" kalkanı Shield + 2, "Toplam +3 AC" kalkanı Shield + 1; kendi başına kalkandır (KUSANMA)', () => {
     const shield = { shield: true };
     expect(ac(sheet(['Deflector Knight Shield'], shield)) - ac(sheet([], shield))).toBe(2);
     expect(ac(sheet(['Walking Bastion Shield'], shield)) - ac(sheet([], shield))).toBe(1);
     expect(ac(sheet(['Spellmirror Greatshield'], shield)) - ac(sheet([], shield))).toBe(1);
-    expect(ac(sheet(['Deflector Knight Shield'])) - ac(sheet([]))).toBe(0);
+    expect(ac(sheet(['Deflector Knight Shield'])) - ac(sheet([]))).toBe(4);
   });
   it('Kör Nokta Cübbesi (MORA-CUBBE-VE-DENGE): zırhsız taban 12 + DEX ve +2 AC (kalkan eklenir); Unarmored Defense ile toplanmaz, yüksek olan; psişik direnç, Charmed/Frightened bağışıklığı', () => {
     const wis16 = { baseScores: { str: 10, dex: 10, con: 10, int: 10, wis: 16, cha: 10 }, backgroundBonuses: {} };
@@ -128,7 +129,7 @@ describe('KATALOG-1 B: zırh, cübbe, kalkan ve imza eşyaları', () => {
   });
   it('Zincirli Dikilitaş: +3 ve 1d8 gürültü yalnız bağlı Maul ile; Kaltakkıran zırh bağı yokken bonus vermez', () => {
     const { a } = battle(sheet(["Mountain-Crusher's Chained Monolith"], { weapons: [{ name: 'Maul' }, { name: 'Dagger' }] }));
-    const maul = a.weaponOptions.find((o) => o.weaponId === 'maul' && !o.ranged)!, dg = a.weaponOptions.find((o) => o.weaponId === 'dagger' && !o.ranged)!;
+    const maul = satirlar(a.weaponOptions, 'maul').find((o) => !o.ranged)!, dg = a.weaponOptions.find((o) => o.weaponId === 'dagger' && !o.ranged)!;
     expect(maul.enchant).toBe(3);
     expect(dg.enchant ?? 0).toBe(0);
     const foe = mk('F', { side: 'enemies' });

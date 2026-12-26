@@ -1,5 +1,5 @@
 /**
- * Görev UNUTULANLAR-1 PR 3 (kural sürümü 204): Anka Ateşi Meşalesi. Taşıyan ayaktayken kendisi ve 10 ft içindeki dostları zihin
+ * Görev UNUTULANLAR-1 PR 3 (`ZIHIN_SIPER_VERSION`): Anka Ateşi Meşalesi. Taşıyan ayaktayken kendisi ve 10 ft içindeki dostları zihin
  * atlamaya ve ele geçirmeye bağışık; başlamış olan sürer; yapay zekâ bağışık hedefe atlamaz; 203'te alan okunmaz.
  */
 import { afterEach, describe, expect, it } from 'vitest';
@@ -32,7 +32,7 @@ const field = (parts: Combatant[], pos: Record<string, { col: number; row: numbe
   kurAlan(parts, Object.fromEntries(parts.map((c) => [c.id, pos[c.id]!])), v);
 const C = (s: BattleState, id: string) => s.combatants[id] as Combatant;
 
-describe('Anka Ateşi Meşalesi (204)', () => {
+describe('Anka Ateşi Meşalesi', () => {
   it('eşya verisi savaşçıya süren etki olarak gelir', () => {
     expect(items.find((i) => i.name === MESALE)?.passive).toMatchObject({ mindWardFt: 10, light: 4, lightDim: 4 });
     const sheet = { ...newCharacter('x').sheet, itemNames: [MESALE] };

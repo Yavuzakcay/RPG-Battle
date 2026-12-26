@@ -62,5 +62,9 @@
   "cikis": [
     {"ad": "bati", "hedef": "derinlikler-mezar-labirenti", "poligon": [[0, 740], [70, 740], [70, 900], [0, 900]]}
   ],
-  "not": "Gölet derin su (v1 ile aynı), çevresinden sığ kıyı ve dere geçer. Dev mantar ve kristaller ışıklı engel. Ortadaki yarık geçilmez."
+  "not": "Gölet derin su (v1 ile aynı), çevresinden sığ kıyı ve dere geçer. Dev mantar ve kristaller ışıklı engel. Ortadaki yarık geçilmez.",
+  "gorevler": {
+    "sandik": {"ad": {"tr": "Sandığa ulaş", "en": "Reach the chest"}, "hazir": true},
+    "dayan": {"ad": {"tr": "Mantarların arasında 6 tur dayan", "en": "Hold among the mushrooms for 6 rounds"}, "list": [{"id": "dayan", "kind": "survive", "rounds": 6}]}
+  }
 }

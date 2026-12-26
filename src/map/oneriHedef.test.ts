@@ -183,6 +183,28 @@ describe('HARITA-HEDEF: önerilen hedefe ulaşılır', () => {
   });
 });
 
+describe('AKIN-20: haritanın Akın görevleri', () => {
+  beforeAll(() => setVarsayilanIzgara(2));
+  afterAll(() => setVarsayilanIzgara(1));
+  const gorevli = hepsi.filter((m) => m.gorevler);
+  it('görevleri olan haritalar yalnız v2 kaydında; adlar iki dilde ve haritada tek', () => {
+    expect(gorevli.length).toBeGreaterThan(30);
+    for (const m of gorevli) {
+      const adlar = [...Object.values(m.gorevler!), ...(m.oneriHedef ? [m.oneriHedef] : [])].map((g) => g.ad);
+      for (const a of adlar) expect(a.tr.length > 3 && a.en.length > 3 && a.tr !== a.en, `${m.id} ${a.tr}`).toBe(true);
+      expect(new Set(adlar.map((a) => a.tr)).size, m.id).toBe(adlar.length);
+    }
+  });
+  it.each(gorevli.map((m) => m.id))('%s: her görev bütün varyantlarda ulaşılır ve tamamlanır, savaş başında bitmemiş', (id) => {
+    for (const v of getMap(id).variants) for (const [ad, o] of Object.entries(getMap(id, { variantId: v.id }).gorevler!)) {
+      const g = goalsFromData(o.goals)!;
+      const s = kaleAcik(createMapBattle(ekip(), { mapId: id, variantId: v.id, goals: g, options: o.secenekler ?? [], ekNesneler: o.nesneler }, seeded(7)).state);
+      expect(leafGoals(g.list).flatMap((x) => sorunlar(s, x, yurunen(s))), `${id}/${v.id}/${ad}`).toEqual([]);
+      expect(goalOutcome(s), `${id}/${v.id}/${ad}`).toBeNull();
+    }
+  });
+});
+
 describe('HARITA-HEDEF: varsayılan değişmez', () => {
   it.each(onerili.map((m) => [m.id, m] as const))('%s: seçilmeyen öneri savaşın başlangıç durumunda yok', (_id, m) => {
     const s = kur(m, m.variants[0]!.id, false);

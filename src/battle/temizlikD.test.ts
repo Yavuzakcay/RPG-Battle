@@ -2,6 +2,7 @@
  * Görev TEMIZLIK-DND D (kural sürümü 137): taktik kararı değiştiren katalog güçlerinin alan/hedefleme düzeltmeleri
  * (`paket.s137`, `scripts/temizlik_esya.py`). 136 ve altı aynen (s137 yüklenmez, motor ekleri sürüm kapılı).
  */
+import { satirlar } from './silahTestKit';
 import { describe, expect, it } from 'vitest';
 import { execute } from './commands';
 import { combatantFromSheet, setDefaultRuleVersion, startBattle } from './create';
@@ -76,7 +77,7 @@ describe('TEMIZLIK-DND D: katalog alan/hedefleme düzeltmeleri (137)', () => {
   it('Azap Patlaması: hedefin 5 ft çevresindeki dost ve sen de hasar alırsın (136: yalnız düşmanlar)', () => {
     const go = (v: number) => {
       const s = arena(['Scourge of Torment Mace'], ['Mace'], v, [ally('C'), foe('D')], { C: { col: 5, row: 4 }, D: { col: 6, row: 3 } });
-      const o = s.combatants.A!.weaponOptions.find((x) => x.weaponId === 'mace') as AttackOption;
+      const o = satirlar(s.combatants.A!.weaponOptions, 'mace')[0] as AttackOption;
       const r = run(s, { type: 'attack', actorId: 'A', targetId: 'B', option: { ...o, attackBonus: 30 } }, () => 0.7);
       return { A: hpLost(r, s, 'A'), C: hpLost(r, s, 'C'), D: hpLost(r, s, 'D') };
     };

@@ -51,13 +51,10 @@ export const levelMultiplier = (level: number): number => LEVEL_MULT[String(leve
 
 export const regionById = (id: string): Region | undefined => REGIONS.find((r) => r.id === id);
 
-/** Bu haritalardan birinin ortamına uyan canavarlar (XP'ye göre artan); `liste` verilmezse SRD ortam tablosu. */
-export function ortamCanavarlari(mapIds: readonly string[], liste: readonly MonsterEnv[] = MONSTER_ENVS): MonsterEnv[] {
-  return liste.filter((m) => m.ortam.some((o) => mapIds.includes(o)) && crXp(m.cr) > 0 && !EXCLUDED.has(m.id) && !EXCLUDED_THEMES.has(m.tema)).sort((a, b) => crXp(a.cr) - crXp(b.cr));
-}
-
 /** Bölge haritasına uyan canavarlar (XP'ye göre artan). */
-export const regionMonsters = (region: Region): MonsterEnv[] => ortamCanavarlari([region.harita.mapId]);
+export function regionMonsters(region: Region): MonsterEnv[] {
+  return MONSTER_ENVS.filter((m) => m.ortam.includes(region.harita.mapId) && crXp(m.cr) > 0 && !EXCLUDED.has(m.id) && !EXCLUDED_THEMES.has(m.tema)).sort((a, b) => crXp(a.cr) - crXp(b.cr));
+}
 
 export interface Encounter {
   enemies: Record<string, number>;
@@ -70,18 +67,15 @@ const pick = <T>(list: readonly T[], rng: Rng): T => list[Math.min(list.length -
 
 /** Bölge ve parti seviyeleri için karşılaşma. `multiplier` bölgenin çarpanının üstüne (ölçüm için). */
 export function regionEncounter(region: Region, levels: number[], rng: Rng, opts: { difficulty?: EncounterDifficulty; multiplier?: number; /** Görev AKIN: seviye çarpanı `levelMultiplier` yerine. */ seviyeCarpani?: number; rules?: Partial<Rules>; uygun?: (id: string) => boolean;
-  /** Görev AKIN: lider verilirse (boss durağı) seçilmez; yardımcılar kalan bütçeden. */ lider?: Pick<MonsterEnv, 'id' | 'cr'>;
-  /** AKIN-BIYOM: havuz haritanın ortamı yerine bu liste (`ortamCanavarlari`). */ havuz?: readonly MonsterEnv[]; /** AKIN-BIYOM: lider olabilir mi. */ liderOlur?: (id: string) => boolean } = {}): Encounter {
+  /** Görev AKIN: lider verilirse (boss durağı) seçilmez; yardımcılar kalan bütçeden. */ lider?: Pick<MonsterEnv, 'id' | 'cr'> } = {}): Encounter {
   const rules = { ...ENCOUNTER_RULES, ...opts.rules };
   const level = Math.max(1, Math.round(levels.reduce((a, b) => a + b, 0) / Math.max(1, levels.length)));
   const budget = Math.round(encounterBudget(levels, opts.difficulty ?? DEFAULT_DIFFICULTY) * region.carpan * (opts.seviyeCarpani ?? levelMultiplier(level)) * (opts.multiplier ?? 1));
-  const havuz = opts.havuz ?? regionMonsters(region);
-  const pool = opts.uygun ? havuz.filter((m) => opts.uygun?.(m.id)) : havuz;
-  const liderOlur = (m: MonsterEnv) => opts.liderOlur?.(m.id) ?? true;
+  const pool = opts.uygun ? regionMonsters(region).filter((m) => opts.uygun?.(m.id)) : regionMonsters(region);
   if (pool.length === 0 && !opts.lider) return { enemies: {}, budget, xp: 0 };
-  const leaders = pool.filter((m) => m.crSayi <= level + rules.liderCrEk && crXp(m.cr) <= budget * rules.liderPay && liderOlur(m));
+  const leaders = pool.filter((m) => m.crSayi <= level + rules.liderCrEk && crXp(m.cr) <= budget * rules.liderPay);
   const top = leaders.slice(-3);
-  const leader = opts.lider ?? (top.length > 0 ? pick(top, rng) : (pool.find(liderOlur) ?? pool[0] as MonsterEnv));
+  const leader = opts.lider ?? (top.length > 0 ? pick(top, rng) : (pool[0] as MonsterEnv));
   const enemies: Record<string, number> = { [leader.id]: 1 };
   let left = budget - crXp(leader.cr);
   let count = 1;

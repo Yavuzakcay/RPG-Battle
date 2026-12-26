@@ -726,6 +726,14 @@
       "upcast": {
         "dice": "1d8",
         "applied": true
+      },
+      "m205": {
+        "afterHit": {
+          "grants": [
+            "Poisoned"
+          ],
+          "untilSourceTurnEnd": true
+        }
       }
     },
     "school": "Necromancy",

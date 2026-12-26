@@ -18,6 +18,8 @@ import { sheetArmorProficient, attunementCount, maxAttuned, type CharacterSheet 
 import { masteryOptions, masteryRight, masteryText, weaponMasteryId, weaponProficient } from '../../rules/mastery';
 import { offHandOptionProblem, offHandProblem } from '../../rules/hands';
 import { bindableItem, eligibleWeaponsOf } from '../../rules/itemBinding';
+import { cikar, esyaSil, esyaTabani, girdiAdi, giyilenler, kusan, kusanmaAdi, kusanmaTuru, kusanmaYamasi, silahGirdileri, tabanAdaylari } from '../../rules/kusanma';
+import { kusanili } from '../../rules/kusanmaHook';
 import { framedStone, isFrame, isSlotItem, muhurSlot, MUHUR_YUVALARI, slotAllowsBind, type MuhurYuva } from '../../rules/sigilSlot';
 import { getClass } from '../../data';
 import { ITEM_KINDS, ITEM_TIERS, itemKind, itemTier, type ItemKind, type ItemTier } from '../../rules/itemCategory';
@@ -71,7 +73,10 @@ export function EquipmentStep({ sheet: s, set, carryRule, eskiEsya = [] }: { she
   const lang = getLang();
   const reco = useRecoSets();
   const cls = getClass(s.classId);
-  const chosenArmor = armor.find((a) => a.name === s.armorName);
+  // Görev KUSANMA: giyilen büyülü zırh tabanının kurallarıyla, kendi adıyla.
+  const giy = giyilenler(s);
+  const uygula = (next: CharacterSheet) => set(kusanmaYamasi(next));
+  const chosenArmor = armor.find((a) => a.name === kusanili(s).armorName);
   const kind = chosenArmor?.type ?? 'none';
   const right = masteryRight(s);
   const eligible = new Set(masteryOptions(s).map((w) => w.id));
@@ -82,12 +87,12 @@ export function EquipmentStep({ sheet: s, set, carryRule, eskiEsya = [] }: { she
   const wearArmor = (name: string) => {
     const a = armor.find((x) => x.name === name);
     if (name !== s.armorName && !sheetArmorProficient(s, a?.type)) setPending({ armorName: name });
-    else { setPending(null); set({ armorName: name }); }
+    else { setPending(null); uygula(kusan(s, name)); }
   };
   const toggleShield = () => {
     if (!s.shield && !trained('shield')) { setPending({ shield: true }); return; }
     setPending(null);
-    set({ shield: !s.shield, ...(!s.shield ? { offHand: undefined } : {}) });
+    if (giy.kalkan) uygula(cikar(s, giy.kalkan.name)); else set({ shield: !s.shield, ...(!s.shield ? { offHand: undefined } : {}) });
   };
   const kindBtn = (k: 'none' | 'light' | 'medium' | 'heavy') => (
     <button key={k} role="radio" aria-checked={kind === k} className={kind === k ? 'on' : ''}
@@ -108,7 +113,7 @@ export function EquipmentStep({ sheet: s, set, carryRule, eskiEsya = [] }: { she
     ...(s.offHand && ((!on && w.name === s.offHand) || (on && w.twoHanded && !w.ranged)) ? { offHand: undefined } : {}),
   });
 
-  const attuned = attunementCount(s.itemNames);
+  const attuned = attunementCount(kusanili(s).itemNames);
   const attuneMax = maxAttuned(s);
   const attuneFull = attuned >= attuneMax;
   const engelOf = (it: Item): TakmaEngeli | null => (eskiEsya.includes(it.name) ? null : takmaEngeli(s, it));
@@ -119,8 +124,9 @@ export function EquipmentStep({ sheet: s, set, carryRule, eskiEsya = [] }: { she
   const load = carryLoad(s, carryRule);
   const lb = (w: number | undefined, approx = false) => <small className="weight">{L.carry.weight(w ?? 0, approx)}</small>;
 
-  const lights = chosenWeapons.filter((w) => w.light);
-  const handOptions = lights.filter((w) => offHandOptionProblem(s, w.name) === null);
+  // Büyülü Light silah da yan ele alınır (kendi adıyla).
+  const handOptions = silahGirdileri(s).map(girdiAdi).filter((ad) => offHandOptionProblem(s, ad) === null);
+  const ikiElli = silahGirdileri(s).filter((x) => { const w = weapons.find((y) => y.name === x.name); return !!(w?.twoHanded || x.ikiEl) && !w?.twoHandedUnlessMounted; }).map(girdiAdi);
 
   return (
     <>
@@ -136,7 +142,7 @@ export function EquipmentStep({ sheet: s, set, carryRule, eskiEsya = [] }: { she
           {/* S13: açıkta yalnız seçili zırh (+ kalkan); tür düğmeleri ve kartlar "Zırhı değiştir" katında. */}
           <div className="eq-armor-now">
             {chosenArmor
-              ? <span className="pick-card on static" title={armorDetail(chosenArmor)}><b>{chosenArmor.name}</b><small>{armorSummary(chosenArmor)}</small>{lb(chosenArmor.weight)}</span>
+              ? <span className="pick-card on static" title={armorDetail(chosenArmor)}><b>{giy.zirh ? kusanmaAdi(giy.zirh, chosenArmor.name) : chosenArmor.name}</b><small>{armorSummary(chosenArmor)}</small>{lb(giy.zirh?.weight || chosenArmor.weight)}</span>
               : <span className="mute">{W.armorKinds.none}</span>}
             {shieldOk && (
               <button aria-pressed={!!s.shield} className={`shield-btn${s.shield ? ' on' : ''}`} title={L.equip.shieldDetail} onClick={toggleShield}>{W.shieldBtn}</button>
@@ -149,7 +155,7 @@ export function EquipmentStep({ sheet: s, set, carryRule, eskiEsya = [] }: { she
             {kind !== 'none' && (
               <div className="card-grid">
                 {armor.filter((a) => (a.type ?? 'none') === kind).map((a) => (
-                  <button key={a.name} className={`pick-card${a.name === s.armorName ? ' on' : ''}`} aria-pressed={a.name === s.armorName} title={armorDetail(a)}
+                  <button key={a.name} className={`pick-card${!giy.zirh && a.name === s.armorName ? ' on' : ''}`} aria-pressed={!giy.zirh && a.name === s.armorName} title={armorDetail(a)}
                     onClick={() => wearArmor(a.name)}><b>{a.name}</b><small>{armorSummary(a)}</small>{lb(a.weight)}</button>
                 ))}
               </div>
@@ -168,7 +174,7 @@ export function EquipmentStep({ sheet: s, set, carryRule, eskiEsya = [] }: { she
             <div className="warn armor-confirm" role="alertdialog" aria-label={pending.shield ? W.shieldConfirm : W.armorConfirm}>
               <p>⚠ {pending.shield ? W.shieldConfirm : W.armorConfirm}</p>
               <button type="button" onClick={() => {
-                if (pending.shield) set({ shield: true, offHand: undefined }); else if (pending.armorName) set({ armorName: pending.armorName });
+                if (pending.shield) set({ shield: true, offHand: undefined }); else if (pending.armorName) uygula(kusan(s, pending.armorName));
                 setPending(null);
               }}>{W.wearAnyway}</button>
               <button type="button" onClick={() => setPending(null)}>{L.common.cancel}</button>
@@ -178,8 +184,8 @@ export function EquipmentStep({ sheet: s, set, carryRule, eskiEsya = [] }: { she
           {!sheetArmorProficient(s, chosenArmor?.type) && <p className="warn armor-warn">{W.armorUntrained}</p>}
           {s.shield && !trained('shield') && <p className="warn armor-warn">{W.shieldUntrained}</p>}
           {/* Görev TE99: kalkan + Two-Handed silah (savaşta kural sürümü 99+ saldırı yok; Lance binekte serbest). */}
-          {s.shield && chosenWeapons.some((w) => w.twoHanded && !w.twoHandedUnlessMounted) && (
-            <p className="warn armor-warn">{W.shieldTwoHanded(chosenWeapons.filter((w) => w.twoHanded && !w.twoHandedUnlessMounted).map((w) => w.name).join(', '))}</p>
+          {s.shield && ikiElli.length > 0 && (
+            <p className="warn armor-warn">{W.shieldTwoHanded(ikiElli.join(', '))}</p>
           )}
         </div>
 
@@ -226,8 +232,8 @@ export function EquipmentStep({ sheet: s, set, carryRule, eskiEsya = [] }: { she
               <label>{T.offHand}
                 <select aria-label={T.offHand} value={s.offHand ?? ''} onChange={(e: { target: { value: string } }) => set({ offHand: e.target.value || undefined })}>
                   <option value="">{T.offHandEmpty}</option>
-                  {handOptions.map((w) => <option key={w.name} value={w.name}>{w.name}</option>)}
-                  {s.offHand && !handOptions.some((w) => w.name === s.offHand) && <option value={s.offHand}>{s.offHand}</option>}
+                  {handOptions.map((ad) => <option key={ad} value={ad}>{ad}</option>)}
+                  {s.offHand && !handOptions.includes(s.offHand) && <option value={s.offHand}>{s.offHand}</option>}
                 </select>
               </label>
               <small className="mute">{s.offHand ? (offHandProblem(s) ?? W.offHandShort) : W.offHandShort}</small>
@@ -271,7 +277,13 @@ export function EquipmentStep({ sheet: s, set, carryRule, eskiEsya = [] }: { she
                         {stones.slice(1).map((n) => <option key={n} value={n}>{n}</option>)}
                       </select>{cur && <small className="mute"> · {W.sigilSlots[muhurSlot(s, cur) ?? 'tilsim']}</small>}</label>;
                   })()}
-                  {bindableItem(it.name) && slotAllowsBind(s, it.name) && ((): JSX.Element => {
+                  {/* Görev KUSANMA: türü seçilen büyülü silah ya da zırh (Weapon, +1; Armor of Resistance). */}
+                  {((ad) => ad.length > 1 && <label className="bound-weapon item-base"><small>{W.itemBase}</small>
+                    <select aria-label={`${it.name}: ${W.itemBase}`} value={esyaTabani(s, it) ?? ''} onChange={(e: { target: { value: string } }) => e.target.value && uygula(kusan(s, it.name, { taban: e.target.value }))}>
+                      {!esyaTabani(s, it) && <option value="">{W.itemBasePick}</option>}
+                      {ad.map((n) => <option key={n} value={n}>{n}</option>)}
+                    </select></label>)(tabanAdaylari(it))}
+                  {bindableItem(it.name) && !kusanmaTuru(it) && slotAllowsBind(s, it.name) && ((): JSX.Element => {
                     const ok = eligibleWeaponsOf(s, it.name);
                     if (!ok.length) return <small className="error">{W.boundNone}</small>;
                     const pick = s.silahBagi?.[it.name] && ok.includes(s.silahBagi[it.name] as string) ? s.silahBagi[it.name] as string : '';
@@ -285,10 +297,21 @@ export function EquipmentStep({ sheet: s, set, carryRule, eskiEsya = [] }: { she
                       </select></label>;
                   })()}</span>
                 <InfoPop text={itemDetail(it)} desc={itemDescPart(it)} />
-                <button className="ghost eq-remove" aria-label={W.removeItem(it.name)} onClick={() => set({ itemNames: toggle(s.itemNames, it.name, false) })}>×</button>
+                <button className="ghost eq-remove" aria-label={W.removeItem(it.name)} onClick={() => uygula(esyaSil(s, it.name))}>×</button>
               </li>
             ))}
           </ul>
+          {/* Görev KUSANMA: taşınan ama kuşanılmayan zırh, silah ve kalkanlar. */}
+          {(s.canta?.length ?? 0) > 0 && <><p className="counters"><b>{W.bag}</b> <span>{s.canta?.length}</span></p>
+            <ul className="eq-list eq-bag">
+              {s.canta?.map((n, i) => (
+                <li key={`${n}:${i}`} className="eq-row">
+                  <span className="eq-main"><b>{n}</b><small>{W.bagNote}</small></span>
+                  <button type="button" onClick={() => uygula(kusan(s, n, { duzSakla: true }))}>{W.equip}</button>
+                  <button className="ghost eq-remove" aria-label={W.removeItem(n)} onClick={() => uygula(esyaSil(s, n))}>×</button>
+                </li>
+              ))}
+            </ul></>}
           {attuneFull && <p className="mute limit-note">{W.attuneFull(attuneMax)}</p>}
           {/* Görev KATALOG-GUC-TAM D: mühür taşı yuvaları. */}
           <SocketPanel sheet={s} set={set} />
@@ -306,7 +329,7 @@ export function EquipmentStep({ sheet: s, set, carryRule, eskiEsya = [] }: { she
             {ITEM_KINDS.filter((k) => !kindF || kindF === k).map((k) => {
               // Görev KATALOG-GUC-TAM D: mühür taşları yalnız yuvadan takılır (gevşek taş etkisiz), eşya listesinde yok.
               const all = items.filter((it) => itemKind(it) === k && !isStone(it.id) && !it.gizli);
-              const list = all.filter((it) => !s.itemNames.includes(it.name) && (!tierF || itemTier(it) === tierF)
+              const list = all.filter((it) => !s.itemNames.includes(it.name) && !s.canta?.includes(it.name) && (!tierF || itemTier(it) === tierF)
                 && (!itemQ || it.name.toLowerCase().includes(itemQ.toLowerCase())));
               if (!list.length) return null;
               const filtered = !!(itemQ || tierF || kindF);
@@ -321,7 +344,7 @@ export function EquipmentStep({ sheet: s, set, carryRule, eskiEsya = [] }: { she
                         <label key={it.name} className={`chip equip tier-${itemTier(it)}`} title={engel ? takmaMetni(engel) : locked ? W.attuneFull(attuneMax) : itemDetail(it)}>
                           {/* Görev K4: uyum (attunement) sınırı: dördüncü uyumlu eşya seçilemez; nedeni ipucunda ve listenin üstünde. */}
                           <input type="checkbox" checked={false} disabled={locked || !!engel}
-                            onChange={(e: { target: { checked: boolean } }) => set({ itemNames: toggle(s.itemNames, it.name, e.target.checked) })} />
+                            onChange={() => (kusanmaTuru(it) ? uygula(kusan(s, it.name)) : set({ itemNames: toggle(s.itemNames, it.name, true) }))} />
                           <span><b>{it.name}<GlyphBadges list={itemGlyphs(it)} /></b><small>{itemSumNode(it)}</small>{engel ? <small className="error">{takmaMetni(engel)}</small> : it.attunement && <small className="mute">{W.attuneTag}</small>}{lb(it.weight, it.weightApprox)}</span>
                         </label>
                       );
