@@ -23,7 +23,7 @@ export type Zamanli<T = string> = [T, number, number?];
 type IkiDil = { tr: string; en: string };
 export type Nadirlik = 'siradan' | 'olagandisi' | 'nadir' | 'cokNadir';
 /** Büyülü eşya; `taban`: türü seçilen eşyanın tabanı (`zirh`: karakterin o seviyedeki zırhı). */
-export interface HazirEsya { ad: string; taban?: string }
+export interface HazirEsya { ad: string; taban?: string; /** Bu seviyede plandan çıkar (yerine daha iyisi gelir), hakkı sıradaki eşyaya kalır. */ birak?: number }
 export interface HazirPlan {
   id: string; baslik: IkiDil; tanitim: IkiDil;
   tur: string; /** Yoksa soysuz: düz Human'da kültür bilerek boş. */ soy?: string; sinif: string; altSinif: string; cinsiyet: 'erkek' | 'kadin'; gecmis: string;
@@ -53,7 +53,7 @@ export const zirhAt = (p: HazirPlan, level: number): string => suren(p.zirh, lev
 /** Bu seviyenin büyülü eşyaları (taban çözülmüş). */
 export function esyalarAt(p: HazirPlan, level: number): HazirEsya[] {
   const n = esyaSayisi(level);
-  return NADIRLIKLER.flatMap((k) => p.esya[k].slice(0, n[k])).map((e) => (e.taban === 'zirh' ? { ...e, taban: zirhAt(p, level) } : e));
+  return NADIRLIKLER.flatMap((k) => p.esya[k].filter((e) => !e.birak || level < e.birak).slice(0, n[k])).map((e) => (e.taban === 'zirh' ? { ...e, taban: zirhAt(p, level) } : e));
 }
 
 /** Eşya kuşanılır ya da takılır: büyülü silah aynı türden düz silahın yerine geçer (yan elde de); zırh ve kalkan öncekinin yerine. */
