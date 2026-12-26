@@ -5,7 +5,7 @@
  */
 import gorselData from '../../data/boss-gorsel.json';
 import type { BuyusuzSilah, FazBlock } from '../data';
-import type { Combatant } from './types';
+import type { Avatar, Combatant } from './types';
 
 type GorselKaydi = { dosya?: string | null; ortak?: string; olcek?: number };
 const GORSEL = gorselData as unknown as Record<string, unknown>;
@@ -18,6 +18,18 @@ export function bossGorsel(key: string): GorselKaydi | undefined {
     if (e) return e.ortak && e.ortak !== key ? bossGorsel(e.ortak) ?? e : e;
   }
   return undefined;
+}
+
+/**
+ * Boss profilinin jetonu (`gorsel` anahtarından): savaş (`withBossProfil`) ve kartlar (`sheetFoeAvatar`) aynı işlevi kullanır.
+ * Anahtar yoksa ya da görseli hazır değilse `undefined`: jeton kâğıttan (`sheetAvatar`).
+ */
+export function bossAvatar(gorsel: string | undefined, name: string): Avatar | undefined {
+  const g = gorsel ? bossGorsel(gorsel) : undefined;
+  if (!g?.dosya) return undefined;
+  const words = name.split(' ');
+  const label = words.length > 1 ? `${words[0]?.[0] ?? ''}${words[1]?.[0] ?? ''}` : name.slice(0, 2);
+  return { src: g.dosya, bg: '#6b2a2f', label, ...(g.olcek ? { scale: g.olcek } : {}) };
 }
 
 /** Görsel değeri yol ya da data URL mi (anahtar değil). */

@@ -3,7 +3,7 @@
  * Yalnızca veri alanlarından üretilir (data/armor.json, weapons.json, items.json; SRD 5.2.1 tabloları).
  */
 import type { Armor, Item, Weapon } from '../data/types';
-import { t } from '../i18n';
+import { getLang, t } from '../i18n';
 import { describeTr } from './trDesc';
 import { itemHasMechanic } from '../rules/itemWorks';
 
@@ -60,6 +60,19 @@ export function weaponDetail(w: Weapon): string {
   return parts.join(' ');
 }
 
+/** Hasar türünün oyuncunun dilindeki adı (kart, eşya özeti, savaş çekmecesi); tabloda olmayan kendi adıyla. */
+export const hasarAdi = (tur: string): string => t().equip.damageType[tur.toLowerCase()] ?? tur;
+
+const TURLER = 'Slashing|Piercing|Bludgeoning|Fire|Cold|Acid|Poison|Lightning|Thunder|Necrotic|Radiant|Force|Psychic';
+const COKLU = new RegExp(`\\b(${TURLER})((?:,? (?:or|and) |, )(?=(?:${TURLER})\\b))`, 'g');
+const TEK = new RegExp(`\\b(${TURLER}) damage\\b`, 'g');
+/** Canavar saldırısının SRD hasar metni ("7 (2d6) Fire damage plus…"): hasar türleri oyuncunun dilinde (Türkçede "ateş hasarı"); sayılar aynen. */
+export function hasarMetni(metin: string): string {
+  if (getLang() === 'en') return metin;
+  const H = t().battle.hasarSoz;
+  return metin.replace(COKLU, (_, a: string, ara: string) => `${hasarAdi(a)}${ara.replace(/,? or /, ' ya da ').replace(/,? and /, ' ve ')}`).replace(TEK, (_, a: string) => H(hasarAdi(a))).replace(/ plus (?=\d)/g, ' artı ');
+}
+
 /** Eşyanın oyunda uygulanan etkileri; uygulanmayanlarda verideki açıklama. */
 export function itemSummary(it: Item): string {
   const e = t().equip;
@@ -76,7 +89,7 @@ export function itemSummary(it: Item): string {
   if (b?.weapon) fx.push(e.itemEffect.weapon(b.weapon));
   if (b?.armor || b?.shield) fx.push(e.itemEffect.acBonus((b.armor ?? 0) + (b.shield ?? 0)));
   if (b?.spell) fx.push(e.itemEffect.spell(b.spell));
-  if (it.onHit && it.onHit.dice !== '0') fx.push(e.itemEffect.onHit(it.onHit.dice, it.onHit.type));
+  if (it.onHit && it.onHit.dice !== '0') fx.push(e.itemEffect.onHit(it.onHit.dice, hasarAdi(it.onHit.type)));
   if (it.spells?.length) fx.push(e.itemEffect.spells(it.spells.map((x) => x.name).join(', '), it.charges));
   if (it.use) fx.push(e.itemEffect.use[it.use.kind] ?? '');
   if (it.passive && Object.keys(it.passive).length) fx.push(e.itemEffect.passive);

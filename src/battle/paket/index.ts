@@ -735,7 +735,7 @@ function runPrim(state: BattleState, c: Ctx): BattleEvent[] | string {
       const low = paket155On(state) && p.dusukSeviye === true && c.slotLevel !== undefined ? c.slotLevel - 1 : Infinity;
       const cap = Math.min(flatNum(val(p, 'enCokSeviye'), a), a.spellSlots.length, low);
       if (cap < 1) return 'Büyü yuvası yok.';
-      // CANAVAR-ESYA PR 2 (207+): eşya yalnız harcanmış yuvayı geri verir (en yüksek uygun seviye).
+      // CANAVAR-ESYA PR 2 (208+): eşya yalnız harcanmış yuvayı geri verir (en yüksek uygun seviye).
       if (yuvaIadeEsya(state, c.feat)) {
         const level = harcanmisYuva(a, cap);
         return level ? [{ type: 'slot_created', actorId: a.id, level }] : YUVA_DOLU(cap);
@@ -1022,7 +1022,7 @@ export function boyutEngeli(state: BattleState, actor: Combatant, f: UsableFeatu
   return `${f.name}: burada büyüyecek yer yok.`;
 }
 
-/** CANAVAR-ESYA PR 2 (207+): yuva kuralı yalnız eşyalarda (alt sınıf özellikleri eskisi gibi). */
+/** CANAVAR-ESYA PR 2 (208+): yuva kuralı yalnız eşyalarda (alt sınıf özellikleri eskisi gibi). */
 const yuvaIadeEsya = (state: BattleState, feat: PaketOzellik): boolean => yuvaIadeOn(state) && feat.key.startsWith('esya:');
 const YUVA_DOLU = (cap: number): string => `Geri kazanılacak harcanmış büyü yuvan yok (en çok ${cap}. seviye).`;
 /** Eşyanın bu gücü yalnız yuva geri veriyor ve harcanmış uygun yuva yoksa nedeni (düğme soluk durur, hak harcanmaz); yoksa null. */
@@ -1122,7 +1122,7 @@ function autoEvents(state: BattleState, actorId: string, tetik: string, rng: Rng
       if (!askReactionSafe(rng, a, { attacker: hit ?? a, label: ro.name, total: 0, ac: 0, damage: 0 }, ro)) return;
       pre.push(reactionUsed(a, ro, 'ally', hit?.id));
     }
-    // CANAVAR-ESYA PR 2 (207+): geri verecek yuva yoksa sorulmaz, yük harcanmaz.
+    // CANAVAR-ESYA PR 2 (208+): geri verecek yuva yoksa sorulmaz, yük harcanmaz.
     if (p.tur === 'yuvaGeriKazan' && yuvaIadeEsya(cur, feat) && !harcanmisYuva(a, flatNum(val(p, 'enCokSeviye'), a))) return;
     // Görev TEMIZLIK-DND (137+): tepkiyle sorulmamış, yük harcayan güç sahibine sorulur.
     if (!pre.length && !bagli && !powerOk(cur, a, feat, p, i, costOf(a, p), tetik, rng, hit?.id)) return;

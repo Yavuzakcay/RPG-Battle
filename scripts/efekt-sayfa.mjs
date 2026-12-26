@@ -480,6 +480,7 @@ export async function sliceIcons(file, spec, outDir, processSprite) {
   const cw = meta.width / spec.sutun; const ch = meta.height / spec.satir;
   const out = [];
   for (let i = 0; i < spec.adlar.length; i++) {
+    if (spec.atla?.includes(spec.adlar[i])) continue;
     const r = Math.floor(i / spec.sutun); const c = i % spec.sutun;
     const left = Math.round(c * cw); const top = Math.round(r * ch);
     const cell = await sharp(file).extract({ left, top, width: Math.round((c + 1) * cw) - left, height: Math.round((r + 1) * ch) - top }).png().toBuffer();

@@ -23,6 +23,11 @@ export interface MenuItem {
   cost?: MenuCost;
   /** Görev ARAYUZ-SADE-5: kısa etiketli öğenin ayrıntılı açıklaması (üzerine gelince / uzun basınca; yoksa `hints`). */
   tip?: string;
+  /** Görev MENU-HASAR-HAK: kalan / toplam hak (eşyada adet) ve ne zaman dolduğu; hakkı olmayan güçte yok. */
+  hak?: string;
+  dolum?: string;
+  /** Hakkı bitmiş: `reason` "Hak kalmadı". */
+  bitti?: boolean;
   act: () => void;
 }
 

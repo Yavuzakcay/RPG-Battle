@@ -24,7 +24,7 @@ describe('sprite eşlemesi', () => {
     for (const n of mevcut.sprites) expect(mapped.has(n), n).toBe(true);
     for (const key of ['spells:fog-cloud', 'spells:web', 'spells:grease', 'surface:oil', 'surface:fire', 'surface:steam', 'surface:ice', 'surface:water', 'surface:poison'])
       expect(zoneLook(key.startsWith('surface:') ? { spellId: key, surface: key.slice(8) as 'oil' } : { spellId: key }, [{ col: 1, row: 1 }]), key).not.toBeNull();
-    // NESNE-DURUM-BAGLA: fıçılar sayfa 3'ün üslup birliği çizimine geçti (eski 96 px dosyalar `eski`, yerinde).
+    // NESNE-DURUM-BAGLA: fıçılar sayfa 3'ün üslup birliği çizimine geçti (eski 96 px dosyalar silindi).
     expect(objectSprite('oilBarrel', { col: 1, row: 1 })?.name).toBe('nesne-oil-barrel');
     expect(objectSprite('powderKeg', { col: 1, row: 1 })?.name).toBe('nesne-powder-keg');
     expect(burstSprite()?.name).toBe('yuzey-patlama');
@@ -60,7 +60,7 @@ describe('sprite eşlemesi', () => {
     expect(fire).toEqual(zoneLook({ spellId: 'surface:fire', surface: 'fire' }, hexes));
     expect(fire.anim).toBe('flicker');
     for (const p of fire.patches) { expect(p.rot).toBe(0); expect(p.cycle.length).toBe(3); expect(p.cycle[0]).toBe(p.name); }
-    // Görev YUZEY-GAZ-DOKU: gazlarda kök sprite yok (eski yuzey-sis/buhar/zehir public/sprites/_eski/); çizim doku parçalarıyla.
+    // Görev YUZEY-GAZ-DOKU: gazlarda kök sprite yok (eski yuzey-sis/buhar/zehir silindi); çizim doku parçalarıyla.
     const fog = zoneLook({ spellId: 'fog-cloud' }, hexes)!;
     expect(fog.soft).toBe(true);
     expect(fog.patches).toEqual([]);
@@ -113,9 +113,9 @@ describe('sprite eşlemesi', () => {
       expect(tex.dense).toBe(4);
       for (const f of tex.files) expect(have.has(f.slice('sprites/'.length, -'.webp'.length)), f).toBe(true);
     }
-    // duman bağlı değil (yüzey tablosunda duman/smoke türü yok); doku listede.
+    // Yüzey tablosunda duman/smoke türü yok; dokusu da yok.
     expect(Object.values(esleme.zones).some((e) => JSON.stringify(e).includes('gaz-duman'))).toBe(false);
-    expect(have.has('doku/gaz-duman-yogun-1')).toBe(true);
+    expect(mevcut.doku.some((n) => n.includes('gaz-duman'))).toBe(false);
     // Parça seçimi: 7 altıgenlik çiçekte merkez yoğun, halka seyrek; bütün kesimler büyük alanda kullanılır.
     const tex = zoneLook({ spellId: 'fog-cloud' }, [{ col: 0, row: 0 }])!.texture;
     const nb = (h: { col: number; row: number }) => [[1, 0], [-1, 0], [0, 1], [0, -1], [1, h.col % 2 ? 1 : -1], [-1, h.col % 2 ? 1 : -1]].map(([dc, dr]) => ({ col: h.col + dc!, row: h.row + dr! }));

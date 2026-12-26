@@ -24,6 +24,7 @@ const GM_OPTION_EN: Record<string, string> = {
 
 export const en: Strings = {
   akin: {
+    equipLater: 'You can change this after the battle.',
     title: 'Onslaught', intro: 'Battle after battle, with a boss at the end. Hit Points, spell slots and deaths carry over.',
     party: 'Party', mine: 'My characters', ready: 'Ready-made party', readyNote: 'At the end of a run only your own characters receive an item, not the ready-made party.',
     noMine: 'You have no Active character: you play with the ready-made party.', level: 'Level', count: (n, max) => `${n}/${max}`,
@@ -1027,8 +1028,12 @@ export const en: Strings = {
       },
       sockets: 'Sockets', socketsSum: (n: number, max: number) => `${n}/${max} stones`, socketEmpty: 'Empty socket', socketSlot: (i: number) => `Socket ${i}`,
       socketTier: (t: number) => `tier ${t}`, socketPermanent: 'permanent fusion (cannot be removed)', socketWeapon: 'weapon socket: the stone adds damage to this weapon\'s hits', socketNone: 'No armor, shield, robe or class weapon with sockets.', socketInfo: 'A seal stone grants its effect to the wearer only while set in a socket; a loose stone does nothing. Tier 1 goes into armor and shields, tier 2 into rare or better armor/shields/robes, tier 3 only into Kaltakkiran\'s Paladin Armor and the Guardian Dragon Sigil. In a class weapon (L3 and up) the stone gives no defence but adds its own damage type to the weapon\'s hits; L7 takes a Primal Elemental Stone. A stone sits in one socket only.',
-      itemBase: 'Type', itemBasePick: 'Choose', bag: 'In the backpack', bagNote: 'Carried, no effect', equip: 'Equip',
+      itemBase: 'Type', itemBasePick: 'Choose', bag: 'In the backpack', bagNote: 'Carried, no effect', equip: 'Equip', unequip: 'Take off', gearFold: 'Equipped', nothingWorn: 'No armor, shield or weapon.',
+      equipNamed: (n: string) => `${n}: equip`, toBag: (n: string) => `${n}: take off and put in the bag`,
+      magicPart: 'Magic', magicNone: 'No magic item matches these filters.', baseFilter: 'Base type', tierFilter: 'Rarity', basePickLater: 'your choice of type, picked after adding', showMore: (n: number) => `Show more (${n})`,
+      weaponGroups: { kilic: 'Swords', hancer: 'Daggers and sickles', balta: 'Axes and polearms', cekic: 'Maces and hammers', mizrak: 'Spears', asa: 'Staffs', yay: 'Bows and crossbows', diger: 'Other' } as Record<string, string>,
       kusanmaGecis: (list: string) => `Magic armor, shields and weapons are now equipped on their own. ${list}`,
+      tasDondu: (list: string, ad?: string) => `${ad ? `${ad}: b` : 'B'}ack in the bag, its socket is no longer worn: ${list}.`, stoneInBag: 'Seal stone: set it in armor or a shield under "Sockets"',
       kusanmaCanta: (ad: string, canta: string) => `${ad}: in the backpack: ${canta}.`,
       kusanmaGiydi: (ad: string, esya: string, canta: string) => `${ad}: wearing ${esya}${canta ? `, in the backpack: ${canta}` : ''}.`,
       kusanmaKaldi: (ad: string, zirh: string, canta: string) => `${ad}: still wearing ${zirh}, in the backpack: ${canta}.`,
@@ -1193,7 +1198,7 @@ export const en: Strings = {
     },
     shield: '+2 AC', shieldDetail: 'Shield: +2 AC. Takes one hand; turns off a Monk\'s Unarmored Defense.',
     category: { simple: 'simple', martial: 'martial' },
-    damageType: { slashing: 'slashing', piercing: 'piercing', bludgeoning: 'bludgeoning' } as Record<string, string>,
+    damageType: { slashing: 'slashing', piercing: 'piercing', bludgeoning: 'bludgeoning', fire: 'fire', cold: 'cold', acid: 'acid', poison: 'poison', lightning: 'lightning', thunder: 'thunder', necrotic: 'necrotic', radiant: 'radiant', force: 'force', psychic: 'psychic' } as Record<string, string>,
     melee: 'melee', ranged: 'ranged',
     prop: {
       finesse: 'Finesse', light: 'Light', heavy: 'Heavy', twoHanded: 'Two-Handed', reach: 'Reach', thrown: 'Thrown', loading: 'Loading',
@@ -1856,6 +1861,7 @@ export const en: Strings = {
     },
   },
   battle: {
+    hasarSoz: (tur: string): string => `${tur} damage`,
     egitim: {
       atla: 'Skip', bitir: 'Finish', tekrar: 'Try again', ilerleme: (n: number, top: number) => `Step ${n}/${top}`,
       ipucu: {
@@ -1909,7 +1915,7 @@ export const en: Strings = {
     why: whyTable('en'),
     label: {
       move: 'Move', walk: 'Walk', dash: 'Dash', disengage: 'Disengage', back: '‹ Back', jump: 'Jump', attack: 'Attack', spell: 'Spell',
-      hide: 'Hide', shove: 'Shove', dodge: 'Dodge', help: 'Help', helpCheck: (skill: string) => `Help: ${skill} check`, stabilize: 'Stabilize', distract: 'Distract', item: (name: string, n: number) => `${name} (${n})`, search: 'Search', object: 'Object', throwObject: 'Throw object', stand: 'Stand up', escapeGrapple: 'Try to escape', dropProne: 'Drop prone', releaseGrapple: (name: string) => `Release grapple: ${name}`, shieldOff: 'Doff shield', shieldOn: 'Don shield',
+      hide: 'Hide', shove: 'Shove', dodge: 'Dodge', help: 'Help', helpCheck: (skill: string) => `Help: ${skill} check`, stabilize: 'Stabilize', distract: 'Distract', search: 'Search', object: 'Object', throwObject: 'Throw object', stand: 'Stand up', escapeGrapple: 'Try to escape', dropProne: 'Drop prone', releaseGrapple: (name: string) => `Release grapple: ${name}`, shieldOff: 'Doff shield', shieldOn: 'Don shield',
       escape: 'Climb out', escapeSpell: 'Break free', extinguish: 'Put out the fire (Prone)', pull: 'Pull', surge: 'Action Surge', haste: 'Haste action', steer: 'Move summon', wind: 'Second Wind', mark: 'Mark', weapon: 'Weapon', repeat: 'Continue spell', moveHex: 'Move by spell', commandSummons: 'Command creatures', famStrike: 'Familiar strikes', superiorDefense: 'Superior Defense', brutalPick: 'Brutal Strike', brutalName: { forceful: 'Forceful', hamstring: 'Hamstring', staggering: 'Staggering', sundering: 'Sundering' } as Record<string, string>, water: { whirlpool: 'Whirlpool', flood: 'Flood', part: 'Part Water', box: 'Box (10 ft, solid)', cage: 'Cage (20 ft, bars)' } as Record<string, string>, steed: { 'fell-glare': 'Fell Glare', 'fey-step': 'Fey Step', 'healing-touch': 'Healing Touch' } as Record<string, string>, iswap: 'Swap turn order', shift: (ft: number) => `Free shift (${ft} ft)`, famOrder: 'Order familiar to attack', gaze: 'Gaze of Two Minds', sphereRoll: 'Roll the sphere', sphereCarry: 'Pick up sphere', sphereDrop: 'Put down sphere', end: 'End turn',
       rage: 'Rage', rageExtend: 'Keep raging', reckless: 'Reckless Attack', offhand: 'Off hand', offhandNick: 'Off hand',
       // SD2: every feature that can appear in the menu has a short plain name here (same keys as TR).
@@ -1981,6 +1987,17 @@ export const en: Strings = {
     spriteAnim: (on: boolean) => (on ? 'Effect animation (surfaces): On' : 'Effect animation (surfaces): Off'),
     mapTint: (on: boolean) => (on ? 'Settlement look: On' : 'Settlement look: Off'),
     fxDensity: (d: string): string => `Effect density: ${({ low: 'low', medium: 'medium', high: 'high' } as Record<string, string>)[d] ?? d}`, changeMap: 'Change map', toSetup: 'Back to setup', newBattle: 'New battle', endVideoSkip: 'Skip to results (tap)', bossIntroSkip: 'Go to the map (tap)',
+    menuOzet: {
+      ort: (n) => `avg ${n}`, can: 'HP', gecici: 'temporary HP', herTur: 'each turn',
+      kosullu: (s, ad) => `${s} conditional${ad ? ` (${ad})` : ''}`,
+      isabet: (s) => `${s} to hit`, dc: (yetenek, dc) => `${yetenek} DC ${dc}`, alan: (ft, sekil) => `${ft} ft ${sekil}`,
+      sinirsiz: 'unlimited', kaldi: (n) => `${n} left`, hakTam: (s) => `${s} uses`,
+      pact: (sv) => (sv ? `Pact (level ${sv})` : 'Pact'), arcanum: 'Arcanum',
+      bedava: (h) => `free ${h}`, yuk: (h, bedel) => `charges ${h}${bedel > 1 ? ` (costs ${bedel})` : ''}`,
+      dolum: (kisa, uzun) => (kisa === 'hepsi' ? 'refills on a short rest' : kisa !== undefined ? `short rest +${kisa}${uzun === 'hepsi' ? ', long all' : ''}`
+        : uzun === 'hepsi' ? 'refills on a long rest' : uzun !== undefined ? `long rest +${uzun}` : 'does not refill on a rest'),
+      menzil: (a, b) => (a === b ? `${a} ft` : `${a}/${b} ft`), erisim: (ft) => `reach ${ft} ft`, hakYok: 'No uses left', vurus: (n) => `Attacks left this turn: ${n}`, adet: (n) => `${n} left`, havuz: 'HP from the pool, you choose how much', dahaSilah: (n) => `+${n} more weapons: open the drawer (▴)`,
+    },
     spellNote: { barred: { armor: 'untrained armor: no spellcasting', silence: 'V: verbal, you are in a Silence area', form: 'no spellcasting in this form' }, onceFree: 'once, no slot', noSlot: 'no slot', unavailable: 'not available now', bonus: 'quick action', reaction: 'reaction', area: (ft: number) => `${ft} ft area`, self: 'apply by hand', offCombat: 'out of combat · no effect, the Game Master narrates', gmNote: 'Game Master note (one part does not fit combat)', range: (ft: number) => `${ft} ft` },
     targetHead: (name: string, hp: number, max: number, ac: number) => `${name} · HP ${hp}/${max} · AC ${ac}`, cast: 'Cast', hit: 'Strike',
     shove: { head: (name: string, ab: string, dc: number) => `${name} · ${ab} saving throw / DC ${dc}`, push: 'Push (5 ft)', cantPush: (r: string) => `Cannot push: ${r}`, noPos: 'No position',
