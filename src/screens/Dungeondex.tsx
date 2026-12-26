@@ -419,7 +419,7 @@ function Card(props: { entry: DexEntry; onLink: (l: DexLink) => void }) {
       {e.tasinan && (
         <section className="dex-sec">
           <h3>{L.tasinan}</h3>
-          <ul className="dex-evrim dex-tasinan" data-testid="dex-tasinan">
+          <ol className="dex-evrim" data-testid="dex-tasinan">
             {e.tasinan.map((v) => (
               <li key={v.id}>
                 <button type="button" onClick={() => props.onLink({ cat: 'esya', id: v.id, label: v.name })}>
@@ -428,7 +428,7 @@ function Card(props: { entry: DexEntry; onLink: (l: DexLink) => void }) {
                 </button>
               </li>
             ))}
-          </ul>
+          </ol>
         </section>
       )}
       {e.evrim && (
