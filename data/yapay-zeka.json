@@ -136,8 +136,8 @@
     "sisTur": 6,
     "sisCan": 0.5
   },
-  "yz211": {
-    "_aciklama": "Görev METIN-DUZELT PR G (kural sürümü 211): kirarEnAzCan: silahı kıran tek kullanımlık kritik (Son Hüküm) yalnız canı en az bu kadar olan hedefte önerilir ve yapay zekâca kullanılır. kovaCan: canı bu oranın altındaki yaratık yanındaki tek düşmanı başka yere ışınlar (Konum Kaydır).",
+  "yz212": {
+    "_aciklama": "Görev METIN-DUZELT PR G (kural sürümü 212): kirarEnAzCan: silahı kıran tek kullanımlık kritik (Son Hüküm) yalnız canı en az bu kadar olan hedefte önerilir ve yapay zekâca kullanılır. kovaCan: canı bu oranın altındaki yaratık yanındaki tek düşmanı başka yere ışınlar (Konum Kaydır).",
     "kirarEnAzCan": 40,
     "kovaCan": 0.5
   },

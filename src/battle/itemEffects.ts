@@ -53,7 +53,7 @@ export interface ItemParts {
 /** Görev KARAR104 (A10): eşyanın bağlı silahı (`rules/itemBinding.ts`); `undefined` bağlanan türden değil, `null` uygun silah yok. */
 export type BindFn = (itemName: string) => string | null | undefined;
 export function itemParts(owned: string[], ownerId: string, bind: BindFn = () => undefined, /** Savaşın kural sürümü (205+ eşyanın `s205` katmanı). */ surum = 0,
-  /** 210+: eşyanın seçilen direnç türleri (`CharacterSheet.esyaDirenc`). */ direncler?: Record<string, string[]>): ItemParts {
+  /** 211+: eşyanın seçilen direnç türleri (`CharacterSheet.esyaDirenc`). */ direncler?: Record<string, string[]>): ItemParts {
   const list = owned.map((n) => items.find((i) => i.name === n)).filter((i): i is Item => !!i);
   const effects: ActiveEffect[] = [];
   const hits: ItemHit[] = [];

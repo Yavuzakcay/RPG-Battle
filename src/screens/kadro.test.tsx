@@ -12,7 +12,7 @@ import { kadroYaz, oldur, type KadroDurumu } from '../rules/kadro';
 import { GmScreen, KadroPanel } from './GmScreen';
 import { JourneyScreen } from './JourneyScreen';
 import { OdaKatil } from './OdaScreens';
-import { PlayerScreen } from './Screens';
+import { PlayerScreen } from './PlayerScreen';
 import { SeruvenScreen } from './SeruvenScreen';
 import { SheetView } from './sheet/SheetView';
 import { demoCharacters } from './fixtures';

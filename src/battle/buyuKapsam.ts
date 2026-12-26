@@ -3,7 +3,7 @@
  * (`bossSavunma.ts` `spellImmuneFilter`); büyünün içinde hasara verilen tepki bağışıklığı buradan sorar. Seviye süzgeçle aynı
  * sırayla: ilk harcanan slotun (slotsuz ve yinelenen büyüde yapımın) seviyesi, yoksa komutun kendi seviyesi.
  */
-interface Kapsam { /** METIN-DUZELT PR G (211): büyücünün o anki yeri. */ yer?: { col: number; row: number }; hexFt?: number; yapan: string; yedek: number | null; seviye: number | null; dez?: boolean }
+interface Kapsam { /** METIN-DUZELT PR G (212): büyücünün o anki yeri. */ yer?: { col: number; row: number }; hexFt?: number; yapan: string; yedek: number | null; seviye: number | null; dez?: boolean }
 let kapsam: Kapsam | null = null;
 
 /** Kapsamı açar; dönen önceki değer `buyuKapsamiKapat` ile geri yüklenir (iç komutlar). */
@@ -15,6 +15,6 @@ export const buyuSeviyesiYaz = (yapan: string, seviye: number): void => { if (ka
 export const buyuSeviyesi = (yapan: string): number | null => (kapsam?.yapan === yapan ? kapsam.seviye ?? kapsam.yedek : null);
 /** KUCUK-MOTOR 2 (199+): çalışan büyünün, yapandan başkasının attığı kurtulmaya dezavantajı var mı (kaynak biliniyorsa yapanın kendisi olmalı). */
 export const buyuDezavantaji = (atan: string | undefined, kaynak: string | undefined): boolean => !!kapsam?.dez && atan !== undefined && atan !== kapsam.yapan && (kaynak === undefined || kaynak === kapsam.yapan);
-/** METIN-DUZELT PR G (211+): büyücünün yeri (`commands.ts` yazar; durumu görmeyen hasar tepkisi okur). */
+/** METIN-DUZELT PR G (212+): büyücünün yeri (`commands.ts` yazar; durumu görmeyen hasar tepkisi okur). */
 export const buyuYeriYaz = (yer: { col: number; row: number } | undefined, hexFt: number): void => { if (kapsam && yer) { kapsam.yer = yer; kapsam.hexFt = hexFt; } };
 export const suregidenBuyu = (): { yapan: string; yer?: { col: number; row: number }; hexFt?: number } | null => kapsam;

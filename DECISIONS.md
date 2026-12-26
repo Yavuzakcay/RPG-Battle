@@ -4,25 +4,26 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
 ## METIN-DUZELT PR I: katalog eşyalarının İngilizcesi (2026-12-26; yalnız metin, sürümler aynı)
 
-- **Kapsam (kullanıcı kararı):** İngilizcesi olmayan 1.084 güç (67 ayrı oyuncu notuyla) ve 492 tanıtım yazısı çevrildi; katalogun bütün güçleri (1.165) artık iki dilde. Türkçe metinlere dokunulmadı.
-- **Yer:** İngilizce metin `data/katalog-en.json`'da (eşya kimliği → `ozet`, `gucler`: Türkçe güç adı → ad, metin, oyuncu notu). PR F–H'nin `items-katalog.json` içine yazdığı İngilizceler de buraya taşındı: eşya verisi hafifler, yapay zekâ işçisi bu metni indirmez.
+- **Kapsam (kullanıcı kararı):** İngilizcesi olmayan 1.084 güç (67 ayrı oyuncu notuyla) ve 492 tanıtım yazısı çevrildi, #305 ile gelen 18 çalgı ve bir güç de eklendi; katalogun bütün güçleri (1.184) artık iki dilde. Türkçe metinlere dokunulmadı.
+- **Yer:** İngilizce metin `data/katalog-en.json`'da (eşya kimliği → `ozet`, `gucler`: Türkçe güç adı → ad, metin, oyuncu notu). PR F–H'nin `items-katalog.json` içine yazdığı İngilizceler de buraya taşındı: eşya verisi hafifler; dosya yalnız İngilizcede iner (#320 düzeni, `loadDescriptions`), yapay zekâ işçisi hiç indirmez.
 - **Terimler SRD'deki gibi:** saving throw, Advantage, Bonus Action, "has the … condition", hasar türleri büyük harfle; UD → LR, KD → SR, yük → charge.
 - **Görünen yerler:** Dungeondex kartı ve prospektüsü, savaşta ⓘ kartı (İngilizcede artık güçler de yazılır), Akın ödülü.
 - **Kilit:** `src/dungeondex/gucEn.test.ts` her gücü ve tanıtımı sınar: kayıt eksiksiz, sayılar iki dilde aynı, Türkçe harf yok (özel ad Bükrek hariç).
 
 ## METIN-DUZELT PR G: kalkanla saldırı, koşarken vurma, tepkide ikinci etki, kritiğe çevirme, başkasını ışınlama (2026-12-26; kural sürümü 211, kayıt sürümü aynı)
+## METIN-DUZELT PR G: kalkanla saldırı, koşarken vurma, tepkide ikinci etki, kritiğe çevirme, başkasını ışınlama (2026-12-26; kural sürümü 212, kayıt sürümü aynı)
 
 - **Kapsam (kullanıcı kararı):** `METIN-DENETIM-2.md` tablosunun kalan 12 satırı (11 eşya). Tabloda yalnız "beklesin" satırları kaldı.
 - **Kalkanla saldırı:** Delici Şövalye Kalkanı tutulurken silah listesinde kendi satırıyla durur (1d8 + 2, STR ya da DEX'in yükseği, Martial yetkinliği). Kalkan çıkarılınca kullanılamaz; bayılınca düşmez. Siperli Saplama yalnız bu saldırıyla başlar (tutmasa da) ve ilk silah darbesinde biter.
 - **Koşarken vurma:** Kızgın Hücum'da koşu yürüyüş sayılır (fırsat saldırısı ve zemin işler) ama turun hareketinden düşmez; kurtulan düşman yolu keser. Çelik Dansı'nın dört kesimi önce herkese birer, hak kalırsa ikinci kez dağıtılır. Dikenli Temas'ta Dash, Shove ve Grapple düşman başına turda tek hak paylaşır.
 - **Tepkide ikinci etki:** Ayna Yansıtması saldırı tutunca sorulur: +4 AC saldırıyı boşa çıkarmazsa hasar yarıya iner; ışın iki durumda da gider. Iskalayan büyü saldırısında sorulmaz, ışın da gitmez.
 - **Kritiğe çevirme:** isabet belli olunca sahibine sorulur (var olan tepki sorusu). Son Hüküm'ün 6d8'i kritikle iki katına çıkmaz. Kılıç kırılınca o savaşta ve sonrakilerde saldırı seçeneği yok; eşya çantada kalır.
-- **Yapay zekâ:** öneriyle kritiğe çevirir (Son Hüküm'ü yalnız canı en az 40 olan hedefte, `data/yapay-zeka.json` `yz211`), koşu ve sıçrayışı puanlamayla seçer, Konum Kaydır'la düşmanı yanan ya da asitli yere koyar ya da canı yarıya inince yanındaki tek düşmanı uzaklaştırır.
+- **Yapay zekâ:** öneriyle kritiğe çevirir (Son Hüküm'ü yalnız canı en az 40 olan hedefte, `data/yapay-zeka.json` `yz212`), koşu ve sıçrayışı puanlamayla seçer, Konum Kaydır'la düşmanı yanan ya da asitli yere koyar ya da canı yarıya inince yanındaki tek düşmanı uzaklaştırır.
 - **Kartlar:** 12 gücün metni iki dilde, "Oyunda …" notları kalktı. Türkçe metinler değişmedi.
 - **Denge ölçülmedi;** güçlenen ve zayıflayan eşyalar DENGE.md'de.
-- Testler `src/battle/metinDuzelt211.test.ts`, regresyon `src/sim/metinDuzelt211Regresyon.test.ts` (bu eşyalar yoksa 211 = 210; dört harita 5 ft, Orman 3 ft).
+- Testler `src/battle/metinDuzelt212.test.ts`, regresyon `src/sim/metinDuzelt212Regresyon.test.ts` (bu eşyalar yoksa 212 = 211; dört harita 5 ft, Orman 3 ft).
 
-## METIN-DUZELT PR H: eşyanın zemini, hedefe göre DC, oklar ve yağlar (2026-12-26; kural sürümü 210, kayıt sürümü aynı)
+## METIN-DUZELT PR H: eşyanın zemini, hedefe göre DC, oklar ve yağlar (2026-12-26; kural sürümü 211, kayıt sürümü aynı)
 
 - **Kapsam (kullanıcı kararı):** `METIN-DENETIM-2.md` tablosunun "orta" kalan 17 satırı. PR G (12 satır) ayrı onay bekler, "beklesin" satırlarına dokunulmadı.
 - **Eşyanın zemini gerçek zemin:** buz ateşle erir, ağ yanar ve tutulan eylemle Athletics'le kurtulur, eşyanın yıldırımı suda yayılır. Yeni yüzey türü **asit**: giren ya da turuna orada başlayan DC 10 DEX kurtarmasını geçemezse 1d4 asit hasarı alır (dost da). Game Master'ın yüzey aracında yok.
@@ -33,10 +34,30 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
   - *Koruyucu Ejderha Mührü:* iki tür karakterin Donanım adımında seçilir (`CharacterSheet.esyaDirenc`); seçilmezse listenin ilk ikisi, asit ve soğuk. Uzun dinlenme ayrıca denetlenmez.
   - *Zayıf Nokta Aurası:* yalnız silah saldırıları. Ek 1d6 hedef başına turda bir kez, kim vurursa vursun.
   - *Kaya Yaran:* sandık, kapı gibi nesneler ve Wall of Stone / Wall of Ice paneli.
-- **Yapay zekâ:** iki oku ve ağ bombasını yerinde kullanır (`src/battle/ai/ok210.ts`): büyülü düşmana Büyü Kıran Ok, yürüyerek yetişemediğine Işınlanma Oku, en az iki düşmanı alan ve dosta değmeyen yere ağ. Öbür güçleri genel puanlama zaten seçiyor.
+- **Yapay zekâ:** iki oku ve ağ bombasını yerinde kullanır (`src/battle/ai/ok211.ts`): büyülü düşmana Büyü Kıran Ok, yürüyerek yetişemediğine Işınlanma Oku, en az iki düşmanı alan ve dosta değmeyen yere ağ. Öbür güçleri genel puanlama zaten seçiyor.
 - **Kartlar:** 17 gücün metni iki dilde, "Oyunda …" notları kalktı.
 - **Denge ölçülmedi;** güçlenen eşyalar ve bosslar (Mora, Hex) DENGE.md'de.
-- Testler `src/battle/metinDuzelt210.test.ts`, regresyon `src/sim/metinDuzelt210Regresyon.test.ts` (bu eşyalar yoksa 210 = 209; dört harita 5 ft, Orman 3 ft).
+- Testler `src/battle/metinDuzelt211.test.ts`, regresyon `src/sim/metinDuzelt211Regresyon.test.ts` (bu eşyalar yoksa 211 = 210; dört harita 5 ft, Orman 3 ft).
+## HAFIF-ACILIS: site daha hızlı açılır (2026-12-26; görünüm, oyun, kural ve kayıt sürümü aynı)
+
+- **Menü müziği çalarken iner:** dosya bütün inip açılmaz; `src/ui/audio/mp3Akis.ts` sırası gelen ≈8 sn'yi ister, `akisDongu.ts` uç uca ekler. `<audio>` öğesi bilerek yok (telefonda başka uygulamanın sesini keser, bildirim çıkarır, otomatik oynatma kuralı farklı). Eski ve yeni çıktı iki parçada da örnek örnek karşılaştırıldı: parça ekinde sıçrama yok, 4 sn'lik döngü geçişinin düzeyi aynı. Savaş müziği, ortam ve efektler eskisi gibi. Sunucu dosyadan aralık vermezse gövde akarken okunur; parça açılamazsa eski yol çalışır.
+- **Yalnız kullanılan tema iner:** poster (`index.html` seçer), video ve müzik. Öteki temanınki tema değişince; posteri inene dek eski arka plan durur.
+- **Yalnız seçili dil iner:** metin tablosu, açıklamalar ve büyü betimlemeleri (`data/buyu-betimleme-en.json` ayrıldı). Dil değişimi yenisini bekler. Dungeondex iki dili de ister. `data/aciklamalar-tr-secenek.json` (4 not) her dilde iner: motor bu metni olaya yazar.
+- **Ana parçada yalnız giriş ekranı:** oyuncu ekranı `src/screens/PlayerScreen.tsx`, kural ve veri işleri `src/app/karakterIsleri.ts` (açılınca hemen arkadan iner), giriş dışı Türkçe metinler `strings.tr2.ts`. Oyuncu ekranı veriler inince boşta önden yüklenir.
+- **Stil:** `src/giris.css` `styles.css`'ten üretilir (`node scripts/giris-css.mjs`); tam stil kural parçasıyla gelir. Giriş ekranının stili değişince betik yeniden çalıştırılır, test denetler.
+- **Ölçüm:** `node scripts/acilis-olcum.mjs [klasör] [--dil en] [--tema dark] [--liste]`; rakamlar `docs/BUNDLE.md`.
+## UNUTULANLAR-1 PR 3: Işınlanma Salonu, bilgi kutusu, meşale, Epic Boon, çalgılar, Klasik görünüm (2026-12-26; kural sürümü 210, kayıt sürümü aynı)
+
+- **Işınlanma Salonu seçicide** (`derinlikler-isinlanma-salonu`, v2 35×18, lav kuralı Lav Salonu ile aynı, ses kaydı var, hedef önerisi doğu kapısı). Yıkık köprü: kırık bölüm lav, kalan moloz zorlu zemin; boşluk koşusuz Long Jump ile iki yönde geçilir (STR 12 ve üstü, Medium). Medium gövde üç altıgen olduğundan batı ucuna bir moloz altıgeni eklendi (duracak yer yoktu). Kuzey ve güney köprüsü normal yol. Çıkış altıgenleri kapının önünde. Akın'a girmez (AKIN-20 tablosu aynı); bu yüzden Game Master kurulumunda "Hazır savaş" seçeneği de yok.
+- **Altıgen bilgi kutusu oyuncu diliyle:** ad → geçiş → siper → saklanma → gerisi. Koordinat, zemin harfi ve 0 yükseklik yalnız Ayarlar ▸ Geliştirici "Altıgen ham bilgisi" açıkken (`src/ui/hexRawSetting.ts`, varsayılan kapalı; geliştirme sunucusunda da artık ayara bakar). Kutu yakınlaştırma düğmelerinin soluna çekildi.
+- **Anka Ateşi Meşalesi (210):** eşyada `passive.mindWardFt: 10`; taşıyan ayaktayken kendisi ve 10 ft içindeki dostları Zihin Bükücü'ye ve ele geçirmeye bağışık (`src/battle/zihinSiper.ts`). ⚠ Yorum: yalnız yeni atlamayı ve ele geçirmeyi engeller, başlamış olan sürer (Protection from Evil and Good ile aynı). Meşalesiz savaşta 210 = 209 (`src/sim/zihinSiperRegresyon.test.ts`).
+- **Epic Boon önerisi:** 19. seviye yuvası `data/onerilen-baslangic.json` `destansi`'den dolar; boş kalırsa oluşturucu sorun listesinde söyler (yalnız oluşturucuda; kayıtlı karakter engellenmez). Akın hazır partilerine 20. seviye eklendi.
+- **24 çalgı eşya oldu** (`data/calgi.json`; savaş etkisi yok, `offCombat`): çizimi olan altı SRD türü (Lute, Flute, Horn, Bagpipes, Pan Flute, Lyre) `tools:musical-instrument` kaydına, 18'i özgün kayda (`katalog.tur: calgi`). SRD'nin drum, dulcimer, shawm ve viol türlerinin çizimi yok, eklenmedi; benzerleri (Cembe, Duduk, Keman) özgün sayıldı. ⚠ Özgün çalgıların fiyatı ve ağırlığı bizim tahminimiz. Bard'ın Donanım adımında ayrı bölüm, öbür sınıflarda eşya listesinde "Çalgılar"; üç çizimden biri seçilir (`calgiGorunum`, yalnız görünüm).
+- **Klasik görünüm:** karakterde `klasikGorunum`; `sheetAvatar` alt sınıfsız çizer (3+ seviyede sınıfın genel jetonu, alt sınıf kanadı yok). Harita, kart ve oda aynı çözücüden. Dragonborn'da anahtar görünmez ve etkisiz. Varsayılan kapalı.
+## ESKI-HARITA-DISI: eski (v1) haritalar yok sayılır (kullanıcı kararı 2026-12-26; kural ve kayıt sürümü aynı)
+
+- Eski haritalar denetime, ölçüme, görsel teste ve yeni işlere girmez. Dosyaları eski kayıtlar için durur, silinmez.
+- `npm run check:harita` varsayılan olarak yalnız v2 haritaları dener; eskiler yalnız `-- --v1` ya da `-- --hepsi` ile.
 
 ## METIN-DUZELT PR F: kalan küçük eşya güçleri, 24 kart metni, İngilizce kartlar (2026-12-26; kural sürümü 209, kayıt sürümü aynı)
 

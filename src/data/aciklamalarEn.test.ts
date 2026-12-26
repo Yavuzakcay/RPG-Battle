@@ -13,11 +13,15 @@ import { describeTr } from '../ui/trDesc';
 import { featureSummary, featInfo, raceTraitLines } from '../ui/descriptions';
 import { itemSummary } from '../ui/equipmentText';
 import { setLang, t } from '../i18n';
-import trData from '../../data/aciklamalar-tr.json';
+import trAna from '../../data/aciklamalar-tr.json';
+import trSecenek from '../../data/aciklamalar-tr-secenek.json';
 import enData from '../../data/aciklamalar-en.json';
 import enMon from '../../data/aciklamalar-en-canavar.json';
-import betimleme from '../../data/buyu-betimleme.json';
+import betimleme from '../../data/buyu-betimleme-en.json';
 import anlatim from '../../data/katalog-anlatim.json';
+
+/** Türkçe metinler iki dosyada (büyü seçeneği notu dilden bağımsız yüklenir). */
+const trData = { ...trAna, buyuSecenek: trSecenek.buyuSecenek };
 
 type Table = Record<string, Record<string, string>>;
 const TR = trData as unknown as Table;

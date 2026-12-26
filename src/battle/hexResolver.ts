@@ -387,7 +387,7 @@ export function incomingOf(next: BattleState, events: BattleEvent[]): Incoming[]
       // Görev YAKINDA-SIFIR (136+): isabetin farklı türlü ek hasarları da kendi elementiyle.
       if (p && yakindaOn(next)) for (const x of e.extra ?? []) if (x.type && x.type !== e.damageType) out.push({ kind: 'element', element: x.type, hexes: p, actorId: e.actorId, dc: next.combatants[e.actorId]?.spellSaveDc ?? 10, damage: x.raw, hitIds: [e.targetId], label: x.label });
     } else if ((e.type === 'save_resolved' || e.type === 'effect_tick') && e.yuzeye && e.damageType && e.damageRolls.length) {
-      // Görev METIN-DUZELT PR H (210+; olayda `yuzeye`): eşya gücünün hasarı, isabet gibi değdiği altıgende element (yıldırım suda yayılır).
+      // Görev METIN-DUZELT PR H (211+; olayda `yuzeye`): eşya gücünün hasarı, isabet gibi değdiği altıgende element (yıldırım suda yayılır).
       const p = pos(e.targetId);
       const actorId = e.type === 'save_resolved' ? e.actorId : e.yuzeye as string;
       const raw = e.type === 'save_resolved' ? e.rawDamage : e.damageRolls.reduce((n, x) => n + x, 0);

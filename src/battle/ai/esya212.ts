@@ -1,5 +1,5 @@
 /**
- * Görev METIN-DUZELT PR G (211 eşya verisi; yalnız yapay zekâ kararı, saf): başkasını ışınlama (Konum Kaydır).
+ * Görev METIN-DUZELT PR G (212 eşya verisi; yalnız yapay zekâ kararı, saf): başkasını ışınlama (Konum Kaydır).
  * - `konumAdaylari`: düşmanı yanan, asitli… altıgene koyan adaylar; puanı değerlendirici kuru çalıştırmayla verir (`paket/index.ts`).
  * - `konumAdimi`: canı azalan yaratık, yanındaki tek düşmanı kendisinden en uzağa gönderir.
  */
@@ -24,7 +24,7 @@ export function konumAdaylari(state: BattleState, d: Dugme, f: Combatant): Offse
 }
 
 export function konumAdimi(state: BattleState, a: Combatant, foes: () => Combatant[], ok: (c: Command) => boolean): Command | null {
-  if (!a.paket || !a.pos || a.economy.action || a.hp > a.maxHp * yz.yz211.kovaCan) return null;
+  if (!a.paket || !a.pos || a.economy.action || a.hp > a.maxHp * yz.yz212.kovaCan) return null;
   const d = dugmeler(a.paket).find((x) => konumDugmesi(x));
   if (!d) return null;
   const yakin = foes().filter((f) => f.pos && hexToFt(gap64(state, a, f), state) <= 5);

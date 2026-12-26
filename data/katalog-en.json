@@ -5231,6 +5231,10 @@
      "ad": "Undying Flame",
      "metin": "The torch's flame never goes out: water, wind, and rain can't put it out. Like an SRD Torch, it sheds Bright Light for 20 feet and Dim Light for another 20 feet."
     },
+    "Zihin Siperi": {
+     "ad": "Mind Ward",
+     "metin": "While the torch's bearer is standing, they and their allies within 10 feet are immune to Mora's Mindbender and to being possessed. It doesn't end a possession that has already begun."
+    },
     "Ankayı Diriltme": {
      "ad": "Reviving the Phoenix",
      "metin": "The torch's flame is the same fire that is born from the Cosmic Phoenix's ashes: a Circle of the Phoenix Druid can use it to rekindle and revive the Cosmic Phoenix."
@@ -7233,6 +7237,168 @@
     "Silah yuvasında": {
      "ad": "In a weapon socket",
      "metin": "It fits the element socket of a class weapon family at stage L7. In a weapon socket the armor's protection doesn't apply; instead, once per turn a hit with that weapon deals an extra 2d8 Force damage (4d8 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade), the weapon's own damage also becomes Force."
+    }
+   }
+  },
+  "violin": {
+   "ozet": "A four-stringed instrument held on the shoulder and played with a bow.",
+   "gucler": {
+    "Ezgi": {
+     "ad": "Tune",
+     "metin": "If you are proficient with the instrument, you can use the Utilize action to play a known tune (DC 10) or improvise a song (DC 15). It has no effect in battle."
+    }
+   }
+  },
+  "tambourine": {
+   "ozet": "A small hand-struck percussion instrument with jingles around its rim.",
+   "gucler": {
+    "Ezgi": {
+     "ad": "Tune",
+     "metin": "If you are proficient with the instrument, you can use the Utilize action to play a known tune (DC 10) or improvise a song (DC 15). It has no effect in battle."
+    }
+   }
+  },
+  "baglama": {
+   "ozet": "A long-necked stringed folk instrument played with a plectrum.",
+   "gucler": {
+    "Ezgi": {
+     "ad": "Tune",
+     "metin": "If you are proficient with the instrument, you can use the Utilize action to play a known tune (DC 10) or improvise a song (DC 15). It has no effect in battle."
+    }
+   }
+  },
+  "oud": {
+   "ozet": "A round-bellied, fretless stringed instrument with a short neck.",
+   "gucler": {
+    "Ezgi": {
+     "ad": "Tune",
+     "metin": "If you are proficient with the instrument, you can use the Utilize action to play a known tune (DC 10) or improvise a song (DC 15). It has no effect in battle."
+    }
+   }
+  },
+  "duduk": {
+   "ozet": "A reed instrument of apricot wood with a soft, sorrowful voice.",
+   "gucler": {
+    "Ezgi": {
+     "ad": "Tune",
+     "metin": "If you are proficient with the instrument, you can use the Utilize action to play a known tune (DC 10) or improvise a song (DC 15). It has no effect in battle."
+    }
+   }
+  },
+  "djembe": {
+   "ozet": "A drum with a goblet-shaped body, played with the hands.",
+   "gucler": {
+    "Ezgi": {
+     "ad": "Tune",
+     "metin": "If you are proficient with the instrument, you can use the Utilize action to play a known tune (DC 10) or improvise a song (DC 15). It has no effect in battle."
+    }
+   }
+  },
+  "harp": {
+   "ozet": "An instrument whose strings, stretched on a large upright frame, are played with both hands.",
+   "gucler": {
+    "Ezgi": {
+     "ad": "Tune",
+     "metin": "If you are proficient with the instrument, you can use the Utilize action to play a known tune (DC 10) or improvise a song (DC 15). It has no effect in battle."
+    }
+   }
+  },
+  "sitar": {
+   "ozet": "A long-necked stringed instrument with resonating strings.",
+   "gucler": {
+    "Ezgi": {
+     "ad": "Tune",
+     "metin": "If you are proficient with the instrument, you can use the Utilize action to play a known tune (DC 10) or improvise a song (DC 15). It has no effect in battle."
+    }
+   }
+  },
+  "koto": {
+   "ozet": "A long stringed instrument with bridges, laid on the floor to be played.",
+   "gucler": {
+    "Ezgi": {
+     "ad": "Tune",
+     "metin": "If you are proficient with the instrument, you can use the Utilize action to play a known tune (DC 10) or improvise a song (DC 15). It has no effect in battle."
+    }
+   }
+  },
+  "didgeridoo": {
+   "ozet": "A wind instrument made from a long hollowed branch, with a deep, humming voice.",
+   "gucler": {
+    "Ezgi": {
+     "ad": "Tune",
+     "metin": "If you are proficient with the instrument, you can use the Utilize action to play a known tune (DC 10) or improvise a song (DC 15). It has no effect in battle."
+    }
+   }
+  },
+  "turntable": {
+   "ozet": "A strange instrument in a wooden case whose two runed stone discs are turned with a crank.",
+   "gucler": {
+    "Ezgi": {
+     "ad": "Tune",
+     "metin": "If you are proficient with the instrument, you can use the Utilize action to play a known tune (DC 10) or improvise a song (DC 15). It has no effect in battle."
+    }
+   }
+  },
+  "guitar": {
+   "ozet": "A six-stringed instrument played with the fingers or a pick.",
+   "gucler": {
+    "Ezgi": {
+     "ad": "Tune",
+     "metin": "If you are proficient with the instrument, you can use the Utilize action to play a known tune (DC 10) or improvise a song (DC 15). It has no effect in battle."
+    }
+   }
+  },
+  "erhu": {
+   "ozet": "A two-stringed instrument held on the knee and played with a bow.",
+   "gucler": {
+    "Ezgi": {
+     "ad": "Tune",
+     "metin": "If you are proficient with the instrument, you can use the Utilize action to play a known tune (DC 10) or improvise a song (DC 15). It has no effect in battle."
+    }
+   }
+  },
+  "balalaika": {
+   "ozet": "A three-stringed instrument with a triangular body.",
+   "gucler": {
+    "Ezgi": {
+     "ad": "Tune",
+     "metin": "If you are proficient with the instrument, you can use the Utilize action to play a known tune (DC 10) or improvise a song (DC 15). It has no effect in battle."
+    }
+   }
+  },
+  "kalimba": {
+   "ozet": "A small hand instrument whose metal tongues are plucked with the thumbs.",
+   "gucler": {
+    "Ezgi": {
+     "ad": "Tune",
+     "metin": "If you are proficient with the instrument, you can use the Utilize action to play a known tune (DC 10) or improvise a song (DC 15). It has no effect in battle."
+    }
+   }
+  },
+  "virginal": {
+   "ozet": "A small tabletop keyboard instrument whose strings are plucked by quills.",
+   "gucler": {
+    "Ezgi": {
+     "ad": "Tune",
+     "metin": "If you are proficient with the instrument, you can use the Utilize action to play a known tune (DC 10) or improvise a song (DC 15). It has no effect in battle."
+    }
+   }
+  },
+  "accordion": {
+   "ozet": "A keyed instrument played by opening and closing its bellows.",
+   "gucler": {
+    "Ezgi": {
+     "ad": "Tune",
+     "metin": "If you are proficient with the instrument, you can use the Utilize action to play a known tune (DC 10) or improvise a song (DC 15). It has no effect in battle."
+    }
+   }
+  },
+  "hurdy-gurdy": {
+   "ozet": "An instrument whose strings sing as a crank-turned wheel rubs against them.",
+   "gucler": {
+    "Ezgi": {
+     "ad": "Tune",
+     "metin": "If you are proficient with the instrument, you can use the Utilize action to play a known tune (DC 10) or improvise a song (DC 15). It has no effect in battle."
     }
    }
   }

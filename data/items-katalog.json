@@ -4439,7 +4439,7 @@
       "ad": "Sıçrayan Kıvılcım",
       "metin": "Kendi turunda ilk kez isabet ettiğinde hedefin 10 ft içindeki başka bir düşmana 1d8 yıldırım hasarı sıçrar (su yüzeyindeyse yıldırım bağlı su altıgenlerine yayılır).",
       "durum": "calisir",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): sıçrama 10 ft içindeki bir düşmana (su zinciri yüzey çözücüsünden). METIN-DUZELT PR H (kural sürümü 210): suda yayılıyor."
+      "not": "YAKINDA-SIFIR (kural sürümü 136): sıçrama 10 ft içindeki bir düşmana (su zinciri yüzey çözücüsünden). METIN-DUZELT PR H (kural sürümü 211): suda yayılıyor."
      },
      {
       "ad": "Alev Halesi (2 yük, UD 1d2)",
@@ -4471,7 +4471,7 @@
           "kendiTurunda"
          ],
          "turdaBir": true,
-         "s210": {
+         "s211": {
           "yuzeye": true
          }
         }
@@ -5047,7 +5047,7 @@
       "ad": "İpek Bağ (2 yük, UD 1d2)",
       "metin": "Bonus eylemle 1 yük harcayarak 15 ft içindeki bir hedefin altıgeninde ve 5 ft çevresinde 3 tur ağ yüzeyi açarsın (zorlu arazi; ateşle yanar). Alandaki ve alana giren düşmanlar DC 14 DEX kurtarma zarını geçemezse Restrained olur; eylemle DC 14 STR (Athletics) ile kurtulur.",
       "durum": "calisir",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): ipek alanı Restrained kurtarmalı zorlu arazi (yakma yok). METIN-DUZELT PR H (kural sürümü 210): gerçek ağ yüzeyi."
+      "not": "YAKINDA-SIFIR (kural sürümü 136): ipek alanı Restrained kurtarmalı zorlu arazi (yakma yok). METIN-DUZELT PR H (kural sürümü 211): gerçek ağ yüzeyi."
      }
     ],
     "riskler": "Oluşan ağ yüzeyi ateş değdiğinde tutuşur (yanan ağ) ve suyla temas ettiğinde çözülür.",
@@ -5111,7 +5111,7 @@
           "id": "y",
           "maliyet": 1
          },
-         "s210": {
+         "s211": {
           "zemin": "web",
           "hemen": true
          }
@@ -5611,7 +5611,7 @@
       "ad": "Kaya Yaran",
       "metin": "Nesnelere, duvar panellerine (Wall of Stone/Ice) ve Construct yaratıklara isabette ek 1d8 delici hasarı verir.",
       "durum": "calisir",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): ek hasar Construct hedeflere; nesne ve duvar paneli saldırılarında yok. METIN-DUZELT PR H (kural sürümü 210): nesne ve duvar paneli."
+      "not": "YAKINDA-SIFIR (kural sürümü 136): ek hasar Construct hedeflere; nesne ve duvar paneli saldırılarında yok. METIN-DUZELT PR H (kural sürümü 211): nesne ve duvar paneli."
      },
      {
       "ad": "Zırh Çatlağı (2 yük, UD 1d2)",
@@ -5637,7 +5637,7 @@
          "kosul": [
           "hedefTur:construct"
          ],
-         "s210": {
+         "s211": {
           "nesneye": true
          }
         }
@@ -8393,7 +8393,7 @@
       "ad": "Son Hüküm (Tek Kullanım)",
       "metin": "Bir saldırı isabet ettiğinde kılıcın mührünü kırmayı seçebilirsin; saldırı otomatik olarak kritik vuruşa dönüşür ve ek 6d8 kuvvet hasarı verir (dirençleri yok sayar). Bu darbenin hemen ardından kılıç paramparça olur ve bir daha kullanılamaz.",
       "durum": "calisir",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): mühür kırılınca isabet kritik yerine silah zarı kadar ek hasar; yük bir daha dolmaz (kılıç kırılmaz, gücü tükenir). METIN-DUZELT PR G (kural sürümü 211): isabet kritiğe döner, 6d8 kuvvet dirençsiz, kılıç kırılır (`kritikYap`)."
+      "not": "YAKINDA-SIFIR (kural sürümü 136): mühür kırılınca isabet kritik yerine silah zarı kadar ek hasar; yük bir daha dolmaz (kılıç kırılmaz, gücü tükenir). METIN-DUZELT PR G (kural sürümü 212): isabet kritiğe döner, 6d8 kuvvet dirençsiz, kılıç kırılır (`kritikYap`)."
      }
     ],
     "riskler": "Son Hüküm tetiklendiğinde efsanevi kılıç kalıcı olarak kırılır ve tamir edilemez; yalnızca kritik boss savaşlarında kullanılmalıdır.",
@@ -8422,14 +8422,14 @@
           "maliyet": 1
          },
          "turdaBir": true,
-         "surumMax": 210
+         "surumMax": 211
         },
         {
          "tur": "ekHasar",
          "zar": "2d6",
          "hasarTuru": "silah",
          "bagli": true,
-         "surumMax": 210
+         "surumMax": 211
         },
         {
          "tur": "kritikYap",
@@ -8441,7 +8441,7 @@
           "id": "y",
           "maliyet": 1
          },
-         "surumMin": 211
+         "surumMin": 212
         }
        ]
       }
@@ -9669,7 +9669,7 @@
       "ad": "Çelik Dansı (2 yük, UD 1d2)",
       "metin": "Eylemle 1 yük harcayarak fırsat saldırısı tetiklemeden 20 ft içindeki boş bir altıgene sıçrarsın; yolunun 5 ft içindeki en fazla 4 düşmana (aynı hedefe en fazla iki kez) toplam 4 ayrı silah saldırı zarı atarsın, isabet eden her kesim 1d8 + 3 kesici hasarı verir ve hedef DC 16 CON geçemezse 1 tur 1d4 kanama alır.",
       "durum": "calisir",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): sıçrama ışınlanma; varışta erişimdeki her düşmana birer saldırı (dört kesim sınırı yok), kanama bitişik düşmanlara kurtulmalı. METIN-DUZELT PR G (kural sürümü 211): yolun iki yanındaki düşmanlara en çok dört kesim (`sicrayisSaldirisi`)."
+      "not": "YAKINDA-SIFIR (kural sürümü 136): sıçrama ışınlanma; varışta erişimdeki her düşmana birer saldırı (dört kesim sınırı yok), kanama bitişik düşmanlara kurtulmalı. METIN-DUZELT PR G (kural sürümü 212): yolun iki yanındaki düşmanlara en çok dört kesim (`sicrayisSaldirisi`)."
      }
     ],
     "kimlerKullanamaz": "Uyum yapmayan karakter Çelik Dansı gücünü açamaz; Martial silah yetkinliği olmayan yetkinlik bonusunu ekleyemez."
@@ -9696,14 +9696,14 @@
           "id": "y",
           "maliyet": 1
          },
-         "surumMax": 210
+         "surumMax": 211
         },
         {
          "tur": "ekSaldiri",
          "tetik": "eylem",
          "hedef": "dusmanlar",
          "menzilFt": 5,
-         "surumMax": 210
+         "surumMax": 211
         },
         {
          "tur": "surekliHasar",
@@ -9716,7 +9716,7 @@
           "yetenek": "con",
           "dc": 16
          },
-         "surumMax": 210
+         "surumMax": 211
         },
         {
          "tur": "sicrayisSaldirisi",
@@ -9740,7 +9740,7 @@
           "id": "y",
           "maliyet": 1
          },
-         "surumMin": 211
+         "surumMin": 212
         }
        ]
       },
@@ -10944,7 +10944,7 @@
       "ad": "Kızgın Hücum (2 yük, UD 1d2)",
       "metin": "Eylemle düz bir hatta 20 ft ileri koşarsın (geçtiğin altıgenler 2 tur alev yüzeyi olur); yolundaki ilk Large veya küçük düşmanı önüne katıp seninle birlikte son altıgene kadar sürüklersin (DC 15 STR kurtarma zarı engeller). Sürüklenen hedef sonda 3d6 ezici hasarı, 2d6 ateş hasarı alır ve Prone olur.",
       "durum": "calisir",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): koşu ve sürükleme yok; çizgideki düşmanlar kurtulmayı geçemezse hasar alır ve yere serilir, çizgi alev yüzeyi olur. METIN-DUZELT PR G (kural sürümü 211): koşu ve sürükleme (`hucum`)."
+      "not": "YAKINDA-SIFIR (kural sürümü 136): koşu ve sürükleme yok; çizgideki düşmanlar kurtulmayı geçemezse hasar alır ve yere serilir, çizgi alev yüzeyi olur. METIN-DUZELT PR G (kural sürümü 212): koşu ve sürükleme (`hucum`)."
      }
     ],
     "riskler": "12 lb ağırlığı yüksektir; STR 13 altında dezavantaj verir ve Huge/Gargantuan düşmanlar sürüklenemez.",
@@ -10992,7 +10992,7 @@
           "id": "y",
           "maliyet": 1
          },
-         "surumMax": 210
+         "surumMax": 211
         },
         {
          "tur": "hucum",
@@ -11022,7 +11022,7 @@
           "id": "y",
           "maliyet": 1
          },
-         "surumMin": 211
+         "surumMin": 212
         }
        ]
       }
@@ -11472,7 +11472,7 @@
       "ad": "Çürük Darbesi (2 yük, UD 1d2)",
       "metin": "Eylemle yere vurduğunda 10 ft çevrendeki düşmanlar DC 14 CON kurtarma zarı atar; geçemeyen 2d6 asit hasarı alır ve 2 tur boyunca her tur başında 1d4 asit hasarı yer (geçen yarı hasar alır, sürekli hasar olmaz). Alan 2 tur asit yüzeyine dönüşür: giren ya da turuna orada başlayan herkes DC 10 DEX kurtarma zarını geçemezse 1d4 asit hasarı alır. Kendi altıgenin dışındadır.",
       "durum": "calisir",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): asit yüzeyi alan tehlikesi (girişte 1d4 asit) olarak. METIN-DUZELT PR H (kural sürümü 210): asit yüzeyi."
+      "not": "YAKINDA-SIFIR (kural sürümü 136): asit yüzeyi alan tehlikesi (girişte 1d4 asit) olarak. METIN-DUZELT PR H (kural sürümü 211): asit yüzeyi."
      }
     ],
     "riskler": "11 lb ağırlığı ağırdır; oluşan asit yüzeyi yakın dövüşçü dostlarının hareket alanını daraltır.",
@@ -11517,7 +11517,7 @@
           "id": "y",
           "maliyet": 1
          },
-         "s210": {
+         "s211": {
           "yuzey": {
            "yuzey": "acid",
            "sure": 2
@@ -11538,7 +11538,7 @@
          "hasar": "1d4",
          "hasarTuru": "acid",
          "hedefler": "dusmanlar",
-         "surumMax": 209
+         "surumMax": 210
         }
        ]
       }
@@ -13686,7 +13686,7 @@
          "hasarTuru": "piercing",
          "saldiri": "yakin",
          "turdaBir": true,
-         "surumMax": 209
+         "surumMax": 210
         },
         {
          "tur": "direnc",
@@ -13694,7 +13694,7 @@
          "turler": [
           "piercing"
          ],
-         "surumMax": 209
+         "surumMax": 210
         },
         {
          "tur": "zarEtkisi",
@@ -13704,7 +13704,7 @@
           "zar": "1d6",
           "tur": "piercing"
          },
-         "surumMin": 210
+         "surumMin": 211
         }
        ]
       }
@@ -13738,7 +13738,7 @@
       "ad": "Zayıf Nokta Aurası",
       "metin": "Sana 5 ft (bitişik altıgen) mesafedeki düşmanlara yapılan delici silah saldırıları (senin veya dostlarının) delici direncini yok sayar ve hedef başına turda bir kez ek 1d6 delici hasarı verir.",
       "durum": "calisir",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): yalnız senin yakın dövüş silah isabetlerin (dostlarınınki yok) turda bir +1d6 delici; delici hasarın direnci deler. METIN-DUZELT PR H (kural sürümü 210): dostların saldırıları da."
+      "not": "YAKINDA-SIFIR (kural sürümü 136): yalnız senin yakın dövüş silah isabetlerin (dostlarınınki yok) turda bir +1d6 delici; delici hasarın direnci deler. METIN-DUZELT PR H (kural sürümü 211): dostların saldırıları da."
      }
     ],
     "riskler": "Zayıf Nokta Aurası kullanıcıyı düşmanla bitişik durmaya zorlar; düşük HP'li hafif zırhlı karakter için cephe riski taşır.",
@@ -14431,7 +14431,7 @@
      "type": "lightning"
     }
    },
-   "s210": {
+   "s211": {
     "passive": {
      "resist": [
       "lightning"
@@ -14473,7 +14473,7 @@
       "ad": "Şok Yansıması",
       "metin": "5 ft içinden sana isabet eden yakın dövüş saldırganı 1d4 yıldırım hasarı alır (su altıgenindeyse bağlı su altıgenlerinde yıldırım zinciri tetiklenir).",
       "durum": "calisir",
-      "not": "1d4 yıldırım karşılığı çalışır (retort: 5 ft içinden yakın dövüş isabeti hasar verince); su altıgeninde yıldırım zinciri yok METIN-DUZELT PR H (kural sürümü 210): suda yayılıyor."
+      "not": "1d4 yıldırım karşılığı çalışır (retort: 5 ft içinden yakın dövüş isabeti hasar verince); su altıgeninde yıldırım zinciri yok METIN-DUZELT PR H (kural sürümü 211): suda yayılıyor."
      }
     ],
     "riskler": "Su altıgeninde tetiklenen Şok Yansıması zinciri aynı sudaki dost yaratıklara da sıçrayabilir; Stealth dezavantajı taşır.",
@@ -17222,13 +17222,13 @@
       "ad": "Kalkan",
       "metin": "Kalkan yuvasında kalkanın kendi +2'sine ek olarak +2 AC sağlar (toplam +4) ve aynı zamanda tek elli savaş silahı olarak kullanılır (1d8 + 2 delici hasarı, STR veya DEX seçilebilir).",
       "durum": "calisir",
-      "not": "kalkan +2 AC çalışır (K8); kalkanla silah saldırısı (1d8 + 2 delici, STR/DEX, Vex) kancası yok, en yakın SRD silahı Rapier METIN-DUZELT PR G (kural sürümü 211): kalkanla silah saldırısı (`kalkanSilah`)."
+      "not": "kalkan +2 AC çalışır (K8); kalkanla silah saldırısı (1d8 + 2 delici, STR/DEX, Vex) kancası yok, en yakın SRD silahı Rapier METIN-DUZELT PR G (kural sürümü 212): kalkanla silah saldırısı (`kalkanSilah`)."
      },
      {
       "ad": "Siperli Saplama",
       "metin": "Bu kalkanla Attack eyleminde saldırı yaptığında bir sonraki turunun başına kadar aldığın ilk silah darbesinin hasarı 4 puan azalır.",
       "durum": "calisir",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): kalkanla saldırı isabet edince sonraki turunun başına dek her silah darbesi 4 azalır (yalnız ilki değil). METIN-DUZELT PR G (kural sürümü 211): yalnız kalkanla saldırınca ve yalnız ilk silah darbesi (`ilkDarbe`)."
+      "not": "YAKINDA-SIFIR (kural sürümü 136): kalkanla saldırı isabet edince sonraki turunun başına dek her silah darbesi 4 azalır (yalnız ilki değil). METIN-DUZELT PR G (kural sürümü 212): yalnız kalkanla saldırınca ve yalnız ilk silah darbesi (`ilkDarbe`)."
      }
     ],
     "hasar": "1d8 + 2 delici",
@@ -17248,7 +17248,7 @@
          "tetik": "isabet",
          "id": "piercing-siper",
          "sure": 1,
-         "surumMax": 210
+         "surumMax": 211
         },
         {
          "tur": "direnc",
@@ -17262,7 +17262,7 @@
          "kosul": [
           "bicim:piercing-siper"
          ],
-         "surumMax": 210
+         "surumMax": 211
         },
         {
          "tur": "ilkDarbe",
@@ -17273,7 +17273,7 @@
           "piercing",
           "slashing"
          ],
-         "surumMin": 211
+         "surumMin": 212
         }
        ]
       }
@@ -17317,7 +17317,7 @@
       "ad": "Ayna Yansıtması (3 yük, UD 1d3)",
       "metin": "60 ft içinden seni hedef alan bir menzilli büyü saldırısı yapıldığında veya bir büyü hasarı aldığında tepkiyle 1 yük harcarsın; o büyüden aldığın hasar yarıya iner (menzilli büyü saldırısıysa +4 AC kazanırsın) ve büyücüye anında 3d8 ışıltı hasarı veren bir geri tepme ışını fırlatırsın (DC 16 DEX kurtarma zarı geçerse yarı hasar).",
       "durum": "calisir",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): tepkiyle aldığın hasar yarıya iner (yalnız büyü değil her hasarda); geri tepme ışını ve +4 AC yok. METIN-DUZELT PR G (kural sürümü 211): yalnız 60 ft içindeki büyüden; +4 AC, yarı hasar ve geri tepme ışını (`buyuyeKarsi`, `buyudan`, `sonra.isin`)."
+      "not": "YAKINDA-SIFIR (kural sürümü 136): tepkiyle aldığın hasar yarıya iner (yalnız büyü değil her hasarda); geri tepme ışını ve +4 AC yok. METIN-DUZELT PR G (kural sürümü 212): yalnız 60 ft içindeki büyüden; +4 AC, yarı hasar ve geri tepme ışını (`buyuyeKarsi`, `buyudan`, `sonra.isin`)."
      }
     ],
     "riskler": "10 lb ağırlığı ağırdır; tepki hakkını harcadığından o tur fırsat saldırısı yapılamaz ve 60 ft ötesindeki büyücülere ışın ulaşmaz.",
@@ -17345,7 +17345,7 @@
           "id": "y",
           "maliyet": 1
          },
-         "surumMax": 210
+         "surumMax": 211
         },
         {
          "tur": "tepki",
@@ -17371,7 +17371,7 @@
           "id": "y",
           "maliyet": 1
          },
-         "surumMin": 211
+         "surumMin": 212
         },
         {
          "tur": "tepki",
@@ -17394,7 +17394,7 @@
           "id": "y",
           "maliyet": 1
          },
-         "surumMin": 211
+         "surumMin": 212
         }
        ]
       }
@@ -17948,7 +17948,7 @@
       "ad": "Dikenli Temas",
       "metin": "Kendi turunda Dash yaptığında veya bir düşmana başarılı Shove/Grapple uyguladığında, 5 ft bitişiğinden geçtiğin veya temas ettiğin her düşman turda en fazla bir kez 1d6 delici hasarı alır (save yok; konsantrasyon kurtarması tetikler).",
       "durum": "calisir",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): Dash yapınca o an bitişiğindeki düşmanlar 1d6 delici alır; yol boyunca geçilen düşmanlar ve Shove/Grapple tetiği yok. METIN-DUZELT PR D (kural sürümü 205): bağlandı. METIN-DUZELT PR G (kural sürümü 211): Dash ile yol boyunca geçilen her düşman; Dash, Shove ve Grapple düşman başına turda tek hak (`temas`)."
+      "not": "YAKINDA-SIFIR (kural sürümü 136): Dash yapınca o an bitişiğindeki düşmanlar 1d6 delici alır; yol boyunca geçilen düşmanlar ve Shove/Grapple tetiği yok. METIN-DUZELT PR D (kural sürümü 205): bağlandı. METIN-DUZELT PR G (kural sürümü 212): Dash ile yol boyunca geçilen her düşman; Dash, Shove ve Grapple düşman başına turda tek hak (`temas`)."
      }
     ],
     "riskler": "Düşmanların bitişiğinden Dash ile geçmek Disengage yoksa fırsat saldırısı riski doğurur.",
@@ -17968,7 +17968,7 @@
          "zar": "1d6",
          "hasarTuru": "piercing",
          "turdaBir": true,
-         "surumMax": 210
+         "surumMax": 211
         },
         {
          "tur": "hasar",
@@ -17979,7 +17979,7 @@
          "turdaBir": true,
          "olayKaynagi": "shove",
          "surumMin": 205,
-         "surumMax": 210
+         "surumMax": 211
         },
         {
          "tur": "hasar",
@@ -17993,14 +17993,14 @@
           "hedefDurum:Grappled"
          ],
          "surumMin": 205,
-         "surumMax": 210
+         "surumMax": 211
         },
         {
          "tur": "hasar",
          "tetik": "temas",
          "zar": "1d6",
          "hasarTuru": "piercing",
-         "surumMin": 211
+         "surumMin": 212
         }
        ]
       }
@@ -18718,7 +18718,7 @@
       "ad": "Büyü odağı",
       "metin": "Büyücü, Sorcerer ve Warlock büyülerinin tamamı için ortak odak sayılır. Büyü saldırı zarlarına +3, büyü kurtarma zarı DC'sine +2 bonus verir (hedef Frightened, Charmed veya Unconscious ise DC +3 olur).",
       "durum": "calisir",
-      "not": "MORA-CUBBE-VE-DENGE (kural sürümü 118): büyü saldırısı +3, DC +2 ayrı bonus (`bonus.spellAttack`, `bonus.spellDc`; çoklu sınıfta her sınıfın değerine). Frightened/Charmed/Unconscious hedefe DC +3 koşulu yok. METIN-DUZELT PR H (kural sürümü 210): hedefin durumuna göre DC."
+      "not": "MORA-CUBBE-VE-DENGE (kural sürümü 118): büyü saldırısı +3, DC +2 ayrı bonus (`bonus.spellAttack`, `bonus.spellDc`; çoklu sınıfta her sınıfın değerine). Frightened/Charmed/Unconscious hedefe DC +3 koşulu yok. METIN-DUZELT PR H (kural sürümü 211): hedefin durumuna göre DC."
      },
      {
       "ad": "Silah",
@@ -19012,7 +19012,7 @@
           ],
           "ek": 1
          },
-         "surumMin": 210
+         "surumMin": 211
         }
        ]
       }
@@ -19407,7 +19407,7 @@
       "ad": "Kaya Yankısı",
       "metin": "Taşın Dayanıklılığı veya tepkiyle hasar azaltan bir yetenek kullandığında azalttığın zar +1d12 artar (Taş Golyatında 2d12 + CON) ve emdiğin hasarın yarısı (aşağı yuvarlanır) 5 ft içindeki saldırgana gürültü hasarı olarak geri çarpar.",
       "durum": "calisir",
-      "not": "BOSS-ESYA-KANCA (113): her hasarda azaltma tepkisinde (Stone's Endurance ve paket hasarAlinca) zara +1d12 (Taş Golyatında 1d12 + CON + 1d12 = 2d12 + CON) ve azaltılanın yarısı 5 ft içindeki saldırgana gürültü. ⚠ isabet tepkileri (Uncanny Dodge, Deflect Attacks) kapsam dışı. METIN-DUZELT PR G (kural sürümü 211): Uncanny Dodge, Deflect Attacks gibi isabet tepkileri de sayılır."
+      "not": "BOSS-ESYA-KANCA (113): her hasarda azaltma tepkisinde (Stone's Endurance ve paket hasarAlinca) zara +1d12 (Taş Golyatında 1d12 + CON + 1d12 = 2d12 + CON) ve azaltılanın yarısı 5 ft içindeki saldırgana gürültü. ⚠ isabet tepkileri (Uncanny Dodge, Deflect Attacks) kapsam dışı. METIN-DUZELT PR G (kural sürümü 212): Uncanny Dodge, Deflect Attacks gibi isabet tepkileri de sayılır."
      },
      {
       "ad": "Yıkılmaz Duruş",
@@ -20960,7 +20960,7 @@
       "ad": "Element Emme (2 yük, UD 1d2)",
       "metin": "Asit, ateş, soğuk, yıldırım veya gürültü hasarı aldığında tepkiyle 1 yük harcayarak o darbenin hasarını yarıya indirirsin (o türe direnç); bir sonraki turunun sonuna kadar yapacağın ilk isabetli saldırıya +1d6 o elementten hasar eklenir.",
       "durum": "calisir",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): tepkiyle element hasarını yarıya indirir; sonraki isabete +1d6 element yok. METIN-DUZELT PR G (kural sürümü 211): sonraki isabete +1d6 emilen element (`sonra.isabetEk`)."
+      "not": "YAKINDA-SIFIR (kural sürümü 136): tepkiyle element hasarını yarıya indirir; sonraki isabete +1d6 element yok. METIN-DUZELT PR G (kural sürümü 212): sonraki isabete +1d6 emilen element (`sonra.isabetEk`)."
      }
     ],
     "riskler": "Element Emme tepki hakkını harcadığı için o tur Shield veya Counterspell yapılamaz; fiziksel ve nekrotik/psişik hasarlara işlemez.",
@@ -20995,7 +20995,7 @@
           "id": "y",
           "maliyet": 1
          },
-         "surumMax": 210
+         "surumMax": 211
         },
         {
          "tur": "tepki",
@@ -21015,7 +21015,7 @@
           "id": "y",
           "maliyet": 1
          },
-         "surumMin": 211
+         "surumMin": 212
         }
        ]
       }
@@ -21422,7 +21422,7 @@
       "ad": "Buhar Kaçışı (1 yük, KD)",
       "metin": "Bir saldırı sana isabet ettiğinde tepkiyle bu saldırıya karşı +2 AC kazanır ve 5 ft çevrende 2 tur süren buhar yüzeyi (yoğun örtü) oluşturursun.",
       "durum": "calisir",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): tepkiyle bu saldırıya +2 AC; buhar bulutu oluşmaz. METIN-DUZELT PR G (kural sürümü 211): buhar yüzeyi (`sonra.yuzey`)."
+      "not": "YAKINDA-SIFIR (kural sürümü 136): tepkiyle bu saldırıya +2 AC; buhar bulutu oluşmaz. METIN-DUZELT PR G (kural sürümü 212): buhar yüzeyi (`sonra.yuzey`)."
      }
     ],
     "riskler": "+2 AC kritik vuruşları ıskaya çeviremez; oluşan buhar senin de uzağı görmeni kısıtlar.",
@@ -21450,7 +21450,7 @@
           "id": "y",
           "maliyet": 1
          },
-         "surumMax": 210
+         "surumMax": 211
         },
         {
          "tur": "tepki",
@@ -21468,7 +21468,7 @@
           "id": "y",
           "maliyet": 1
          },
-         "surumMin": 211
+         "surumMin": 212
         }
        ]
       }
@@ -21725,7 +21725,7 @@
       "ad": "Konum Kaydır (2 yük, UD 1d2)",
       "metin": "Eylemle 1 yük harcayarak 30 ft içinde görebildiğin bir yaratığı seçersin. Gönüllü bir dost ya da DC 15 WIS kurtarma zarını geçemeyen bir düşman, seçtiğin noktadan 20 ft içindeki görebildiğin boş bir altıgene ışınlanır (fırsat saldırısı tetiklemez; varış altıgeninin zemin ve yüzey kuralları işler).",
       "durum": "calisir",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): başka yaratık yerine kendini 20 ft ışınlarsın. METIN-DUZELT PR G (kural sürümü 211): seçilen yaratık ışınlanır (`isinlan.baskasi`)."
+      "not": "YAKINDA-SIFIR (kural sürümü 136): başka yaratık yerine kendini 20 ft ışınlarsın. METIN-DUZELT PR G (kural sürümü 212): seçilen yaratık ışınlanır (`isinlan.baskasi`)."
      }
     ],
     "riskler": "Invisible yaratıklar ve görüş dışındaki boş altıgenler hedeflenemez; düşman kurtarma zarını geçerse yük harcanır.",
@@ -21753,7 +21753,7 @@
           "id": "y",
           "maliyet": 1
          },
-         "surumMax": 210
+         "surumMax": 211
         },
         {
          "tur": "isinlan",
@@ -21769,7 +21769,7 @@
           "id": "y",
           "maliyet": 1
          },
-         "surumMin": 211
+         "surumMin": 212
         }
        ]
       }
@@ -23744,7 +23744,7 @@
       "ad": "Kış İradesi",
       "metin": "Soğuk hasarı veren büyü ve cantrip'lerinin kurtarma zarı DC'sine +1 bonus eklersin; bunlar turda bir kez +1d4 soğuk hasarı daha verir.",
       "durum": "calisir",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): soğuk hasarı verdiğin büyünün hedefine turda bir +1d4 soğuk; DC +1 yok. METIN-DUZELT PR H (kural sürümü 210): soğuk büyülerinde DC."
+      "not": "YAKINDA-SIFIR (kural sürümü 136): soğuk hasarı verdiğin büyünün hedefine turda bir +1d4 soğuk; DC +1 yok. METIN-DUZELT PR H (kural sürümü 211): soğuk büyülerinde DC."
      }
     ],
     "riskler": "Soğuk dışındaki diğer büyü türlerine herhangi bir bonus sağlamaz.",
@@ -23775,7 +23775,7 @@
           "tur": "cold",
           "ek": 1
          },
-         "surumMin": 210
+         "surumMin": 211
         }
        ]
       }
@@ -23879,7 +23879,7 @@
       "ad": "İnfaz Mührü (1 yük, UD)",
       "metin": "Savaşta bir düşmanı 0 HP'ye düşürdüğünde yüzük uyanır; sonraki 3 tur içinde yaptığın bir saldırı zarı isabet ettiğinde (doğal 1 hariç) yükü harcayarak o isabeti kritik vuruşa çevirebilirsin.",
       "durum": "calisir",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): bir düşmanı düşürünce dolar; sonraki isabetinin hasar zarları bir kez daha eklenir (kritik hasarı; kritiğe bağlı diğer etkiler yok, 3 tur sınırı yerine savaş sonuna dek). METIN-DUZELT PR G (kural sürümü 211): isabet kritiğe döner, 3 tur sınırı (`kritikYap`)."
+      "not": "YAKINDA-SIFIR (kural sürümü 136): bir düşmanı düşürünce dolar; sonraki isabetinin hasar zarları bir kez daha eklenir (kritik hasarı; kritiğe bağlı diğer etkiler yok, 3 tur sınırı yerine savaş sonuna dek). METIN-DUZELT PR G (kural sürümü 212): isabet kritiğe döner, 3 tur sınırı (`kritikYap`)."
      }
     ],
     "riskler": "Öldürmeden sonra 3 tur içinde kullanılmazsa uyanış söner; yalnızca isabet eden saldırı zarlarında (kurtarma zarlı büyülerde değil) çalışır.",
@@ -23897,7 +23897,7 @@
          "id": "y",
          "sayi": 1,
          "yenilenme": "depo",
-         "surumMax": 210
+         "surumMax": 211
         },
         {
          "tur": "kaynakYenile",
@@ -23907,7 +23907,7 @@
           "maliyet": 1
          },
          "enCok": 1,
-         "surumMax": 210
+         "surumMax": 211
         },
         {
          "tur": "zarDegistir",
@@ -23918,21 +23918,21 @@
           "maliyet": 1
          },
          "saldiri": "hepsi",
-         "surumMax": 210
+         "surumMax": 211
         },
         {
          "tur": "kaynak",
          "id": "y",
          "sayi": 1,
          "yenilenme": "uzun",
-         "surumMin": 211
+         "surumMin": 212
         },
         {
          "tur": "bicim",
          "tetik": "oldurunce",
          "id": "infaz",
          "sure": 3,
-         "surumMin": 211
+         "surumMin": 212
         },
         {
          "tur": "kritikYap",
@@ -23944,7 +23944,7 @@
           "id": "y",
           "maliyet": 1
          },
-         "surumMin": 211
+         "surumMin": 212
         }
        ]
       }
@@ -24087,7 +24087,7 @@
       "ad": "Kırağı Halkası",
       "metin": "Kendi turunda ilk kez bir düşmana soğuk hasarı verdiğinde (silah, cantrip veya büyüyle) hedefin altıgeninde ve 5 ft çevresinde 2 tur süren buz yüzeyi oluşur (zorlu arazi; ateşle erir); bu alana giren veya turuna orada başlayan yaratıklar DC 13 DEX kurtarma zarını geçemezse Prone olur.",
       "durum": "calisir",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): buz alanı (Prone kurtarmalı); harita buz yüzeyi değil. METIN-DUZELT PR D (kural sürümü 205): bağlandı. METIN-DUZELT PR H (kural sürümü 210): gerçek buz yüzeyi."
+      "not": "YAKINDA-SIFIR (kural sürümü 136): buz alanı (Prone kurtarmalı); harita buz yüzeyi değil. METIN-DUZELT PR D (kural sürümü 205): bağlandı. METIN-DUZELT PR H (kural sürümü 211): gerçek buz yüzeyi."
      }
     ],
     "riskler": "Oluşan buz yüzeyi yakındaki dostları da kaydırır; ateş hasarı değdiğinde buz eriyerek su yüzeyine dönüşür.",
@@ -24148,7 +24148,7 @@
          "turdaBir": true,
          "zorluArazi": true,
          "surumMin": 205,
-         "s210": {
+         "s211": {
           "zemin": "ice"
          }
         }
@@ -25561,7 +25561,7 @@
       "ad": "Yüzey Aktarımı",
       "metin": "Alev, asit, zehir bulutu, buz veya su yüzeyinin üstünde dururken hasar veren bir büyü veya cantrip yaptığında, turda bir kez büyünün hasar verdiği ilk hedefe yüzeyin türüne göre +1d4 ek hasar katılır (alev → ateş hasarı, asit → asit hasarı, buz → soğuk hasarı, su → yıldırım hasarı, zehir bulutu → zehir hasarı).",
       "durum": "calisir",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): ek zar büyünün ilk vurduğu hedefe (turda bir); asit yüzeyi oyunda yok. METIN-DUZELT PR H (kural sürümü 210): asit yüzeyi."
+      "not": "YAKINDA-SIFIR (kural sürümü 136): ek zar büyünün ilk vurduğu hedefe (turda bir); asit yüzeyi oyunda yok. METIN-DUZELT PR H (kural sürümü 211): asit yüzeyi."
      }
     ],
     "riskler": "Tehlikeli yüzeylerin üzerinde durmak taşıyıcıyı yüzey hasarına ve kayma/zehirlenme riskine açık bırakır; direnç veya koruma ekipmanıyla desteklenmelidir.",
@@ -25633,7 +25633,7 @@
           "kendiYuzey:acid"
          ],
          "turdaBir": true,
-         "surumMin": 210
+         "surumMin": 211
         }
        ]
       }
@@ -28328,7 +28328,7 @@
       "ad": "Boss Savaş Sanatı — Sülfür Tufanı (1/UD, Eylem)",
       "metin": "30 ft içindeki bir noktada 15 ft yarıçaplı yoğun asit patlaması açarsın; alandaki düşmanlar DC 16 DEX kurtarma zarı atar, geçemezse 5d6 asit hasarı alır ve 3 tur boyunca AC −3 cezası yer (geçerse yarı hasar, 3 tur AC −1). Alan 3 tur asit yüzeyine dönüşür: giren ya da turuna orada başlayan herkes DC 10 DEX kurtarma zarını geçemezse 1d4 asit hasarı alır.",
       "durum": "calisir",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): başarıda AC −1 yok; asit yüzeyi oyunda yok (alan iz bırakmaz). METIN-DUZELT PR H (kural sürümü 210): geçene AC −1, asit yüzeyi."
+      "not": "YAKINDA-SIFIR (kural sürümü 136): başarıda AC −1 yok; asit yüzeyi oyunda yok (alan iz bırakmaz). METIN-DUZELT PR H (kural sürümü 211): geçene AC −1, asit yüzeyi."
      }
     ],
     "riskler": "Geri sökülemez; Kararmayı kalıcı hızlandırır. Oluşan asit gölü dostların da yürüyüş hattını yakar.",
@@ -28372,7 +28372,7 @@
           "id": "y",
           "maliyet": 1
          },
-         "s210": {
+         "s211": {
           "basariliEtki": {
            "acBonusu": -1,
            "sure": 3
@@ -29086,7 +29086,7 @@
       "ad": "Temel etki",
       "metin": "Takılı ve uyumlu olduğun sürece tüm kurtarma zarlarına +1 bonus kazanırsın, Frightened durumuna bağışık olursun ve asit, soğuk, ateş, yıldırım, zehir, gök gürültüsü, kuvvet, nekrotik, psişik ve ışıltı türlerinden seçtiğin 2 türe direnç kazanırsın. Türleri uzun dinlenmeden sonra karakterinin Donanım adımında değiştirirsin; seçmezsen asit ve soğuktur.",
       "durum": "calisir",
-      "not": "tüm kurtarma +1 ve Frightened bağışıklığı çalışır; uzun dinlenmede seçilen 2 türe direnç seçimi yok METIN-DUZELT PR H (kural sürümü 210): iki direnç seçiliyor."
+      "not": "tüm kurtarma +1 ve Frightened bağışıklığı çalışır; uzun dinlenmede seçilen 2 türe direnç seçimi yok METIN-DUZELT PR H (kural sürümü 211): iki direnç seçiliyor."
      },
      {
       "ad": "Koruyucunun Nefesi (1/UD, Eylem)",
@@ -29950,7 +29950,7 @@
       "ad": "Nasıl kullanılır",
       "metin": "Attack eylemindeki saldırılarından birinin yerine 30 ft içinde görebildiğin bir altıgene fırlatılır. 10 ft yarıçapta 3 tur süren örümcek ağı (Web) yüzeyi oluşturur (konsantrasyon gerekmez; zorlu arazi; ateşle yanar); giren veya turuna orada başlayan yaratıklar DC 13 DEX kurtarma zarını geçemezse Restrained olur (eylemle DC 13 STR Athletics ile kurtulur).",
       "durum": "calisir",
-      "not": "TEMIZLIK-DND (kural sürümü 137): ağdan kurtulma tur başındaki DEX kurtarmasıyla (eylemle Athletics kurtulması yok). METIN-DUZELT PR H (kural sürümü 210): gerçek ağ yüzeyi, eylemle kurtulma."
+      "not": "TEMIZLIK-DND (kural sürümü 137): ağdan kurtulma tur başındaki DEX kurtarmasıyla (eylemle Athletics kurtulması yok). METIN-DUZELT PR H (kural sürümü 211): gerçek ağ yüzeyi, eylemle kurtulma."
      }
     ],
     "riskler": "Ateş hasarı değdiğinde ağ tutuşarak yanan ağa dönüşür (2d4 ateş); su yüzeyi değdiğinde ağ çözülür.",
@@ -29990,7 +29990,7 @@
           "id": "y",
           "maliyet": 1
          },
-         "s210": {
+         "s211": {
           "zemin": "web"
          }
         }
@@ -30033,7 +30033,7 @@
           "maliyet": 1
          },
          "saldiriYerine": true,
-         "s210": {
+         "s211": {
           "zemin": "web"
          }
         }
@@ -31395,7 +31395,7 @@
       "ad": "Nasıl kullanılır",
       "metin": "İki yoldan kullanılır. Boş altıgene: Attack eylemindeki saldırılarından birinin yerine, 60 ft içinde görebildiğin boş bir altıgene atılır; isabet zarı gerekmez, anında oraya ışınlanırsın. Düşmana: eylemsiz takılır ve bir sonraki menzilli silah saldırında harcanır (ıskalasan da); 60 ft içindeki hedefe isabet edersen normal ok hasarı verir ve hedefin seçtiğin yanındaki boş yere ışınlanırsın. Işınlanma fırsat saldırısı tetiklemez.",
       "durum": "calisir",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): eylemle görülen boş altıgene (60 ft) ışınlanma; düşmana isabetle bitişiğe ışınlanma yok. METIN-DUZELT PR H (kural sürümü 210): bir saldırının yerine ve düşmana."
+      "not": "YAKINDA-SIFIR (kural sürümü 136): eylemle görülen boş altıgene (60 ft) ışınlanma; düşmana isabetle bitişiğe ışınlanma yok. METIN-DUZELT PR H (kural sürümü 211): bir saldırının yerine ve düşmana."
      }
     ],
     "riskler": "60 ft ötesine ışınlanma çalışmaz; varış altıgeninin tehlikeli yüzey ve tuzak kuralları anında işler.",
@@ -31422,7 +31422,7 @@
           "id": "y",
           "maliyet": 1
          },
-         "s210": {
+         "s211": {
           "saldiriYerine": true,
           "ad": "Yer Değiştirme Oku: boş altıgene"
          }
@@ -31438,7 +31438,7 @@
           "id": "y",
           "maliyet": 1
          },
-         "surumMin": 210
+         "surumMin": 211
         },
         {
          "tur": "isinlan",
@@ -31449,7 +31449,7 @@
           "bicim:ok-yerdegistir"
          ],
          "saldiriTuru": "menzilli",
-         "surumMin": 210
+         "surumMin": 211
         }
        ],
        "bag": "yok"
@@ -31479,7 +31479,7 @@
       "ad": "Nasıl kullanılır",
       "metin": "Eylemsiz takılır ve bir sonraki menzilli silah saldırında harcanır (ıskalasan da). İsabet hâlinde normal silah hasarına ek 1d6 kuvvet hasarı verir, hedef üzerindeki 1–3. seviye 1 büyü etkisini kontrol zarı olmadan kaldırır (birden çoksa sen seçersin) ve bu isabetten doğan konsantrasyon kurtarma zarını dezavantajlı kılar.",
       "durum": "calisir",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): ok serbest eylemle takılır (düğme), sonraki menzilli saldırıda kullanılır (isabet ya da ıska; tek kullanımlık). büyülü etki kaldırma (Dispel Magic) yok. METIN-DUZELT PR H (kural sürümü 210): büyü etkisi kalkıyor."
+      "not": "YAKINDA-SIFIR (kural sürümü 136): ok serbest eylemle takılır (düğme), sonraki menzilli saldırıda kullanılır (isabet ya da ıska; tek kullanımlık). büyülü etki kaldırma (Dispel Magic) yok. METIN-DUZELT PR H (kural sürümü 211): büyü etkisi kalkıyor."
      }
     ],
     "riskler": "4. seviye ve üstü büyü etkilerini otomatik kaldırmaz (yalnız konsantrasyon dezavantajı uygular); ok ıskalarsa harcanır.",
@@ -31536,7 +31536,7 @@
           "bicim:ok-buyukiran"
          ],
          "saldiriTuru": "menzilli",
-         "surumMin": 210
+         "surumMin": 211
         }
        ],
        "bag": "yok"
@@ -31877,7 +31877,7 @@
       "ad": "Nasıl kullanılır",
       "metin": "Bonus eylemle elindeki silaha sürülür (5 tur sürer). Silahınla isabet alan hedef 2 tur boyunca Yanıcı Yağ işareti taşır; işaretli hedef herhangi bir kaynaktan ateş hasarı aldığında işaret patlayarak kendisi dahil 5 ft çevresindeki tüm yaratıklara DC 14 DEX kurtarma zarıyla 2d6 ateş hasarı verir (geçerse yarı hasar) ve işaret tüketilir.",
       "durum": "calisir",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): işaret yok: yanan (Burning ya da yanma etkisi) hedefe isabette patlama (5 ft, DEX 14). METIN-DUZELT PR H (kural sürümü 210): işaret ve patlama bağlandı."
+      "not": "YAKINDA-SIFIR (kural sürümü 136): işaret yok: yanan (Burning ya da yanma etkisi) hedefe isabette patlama (5 ft, DEX 14). METIN-DUZELT PR H (kural sürümü 211): işaret ve patlama bağlandı."
      }
     ],
     "riskler": "Patlama hedefin 5 ft yanındaki yakın dövüşçü dostları da yakar; ateş kaynağı olmayan partilerde patlama tetiklenmez.",
@@ -31923,7 +31923,7 @@
          ],
          "turdaBir": true,
          "saldiriTuru": "silah",
-         "surumMax": 209
+         "surumMax": 210
         },
         {
          "tur": "zarEtkisi",
@@ -31939,7 +31939,7 @@
           "bicim:yag-yanici"
          ],
          "saldiriTuru": "silah",
-         "surumMin": 210
+         "surumMin": 211
         }
        ],
        "bag": "yok"
@@ -31969,7 +31969,7 @@
       "ad": "Nasıl kullanılır",
       "metin": "Bonus eylemle elindeki silaha sürülür (5 tur sürer). Silahınla isabet alan hedef DC 14 CON kurtarma zarı atar; geçemezse 2 tur boyunca konsantrasyon kurtarma zarlarında dezavantaj alır ve büyü saldırı zarları ile büyü kurtarma zarı DC'sine −2 ceza yer.",
       "durum": "calisir",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): büyü DC'si cezası yok; −2 bütün saldırı zarlarına. METIN-DUZELT PR H (kural sürümü 210): büyü DC'si ve büyü saldırısı cezası."
+      "not": "YAKINDA-SIFIR (kural sürümü 136): büyü DC'si cezası yok; −2 bütün saldırı zarlarına. METIN-DUZELT PR H (kural sürümü 211): büyü DC'si ve büyü saldırısı cezası."
      }
     ],
     "riskler": "Büyü yapmayan canavarlarda etkisi boşa gider; zehir bağışıklığı olan yaratıklar etkilenmez.",
@@ -32016,7 +32016,7 @@
           "bicim:yag-buyukiran"
          ],
          "saldiriTuru": "silah",
-         "surumMax": 209
+         "surumMax": 210
         },
         {
          "tur": "zarEtkisi",
@@ -32034,7 +32034,7 @@
          "saldiriTuru": "silah",
          "buyuDc": -2,
          "buyuSaldiri": -2,
-         "surumMin": 210
+         "surumMin": 211
         }
        ],
        "bag": "yok"
@@ -33225,12 +33225,13 @@
    "name": "Phoenix Flame Torch",
    "kaynak": "katalog-1",
    "attunement": false,
-   "text": "Anka Çemberi Druid'inin efsanevi meşalesi: Kozmik Anka'nın gökkuşağı alevini taşır, asla sönmez ve Kozmik Anka'yı yeniden tutuşturup diriltir.",
+   "text": "Anka Çemberi Druid'inin efsanevi meşalesi: Kozmik Anka'nın gökkuşağı alevini taşır, asla sönmez ve Kozmik Anka'yı yeniden tutuşturup diriltir. Taşıyan ayaktayken kendisi ve 10 ft içindeki dostları Zihin Bükücü'ye ve ele geçirilmeye bağışıktır.",
    "weight": 1.0,
    "effects": {},
    "passive": {
     "light": 4,
-    "lightDim": 4
+    "lightDim": 4,
+    "mindWardFt": 10
    },
    "katalog": {
     "ref": "OZGUN#1",
@@ -33247,6 +33248,12 @@
       "metin": "Meşalenin alevi asla sönmez: su, rüzgâr ve yağmur onu söndüremez. SRD Torch gibi 20 ft parlak ışık ve ondan sonraki 20 ft loş ışık yayar.",
       "durum": "calisir",
       "not": "ışık eşyanın `passive` alanından (20 + 20 ft; Skylight Longbow ve Cinderheart Greatsword gibi, taşıyan yayar: elde tutma ayrımı yok); motorda eşya ışığını söndüren yol yok, sönmezlik ayrı mekanik gerektirmez; alt sınıf kısıtı uygulanmaz"
+     },
+     {
+      "ad": "Zihin Siperi",
+      "metin": "Meşaleyi taşıyan ayaktayken kendisi ve 10 ft içindeki dostları Mora'nın Zihin Bükücü'süne ve ele geçirilmeye bağışıktır. Başlamış bir ele geçirmeyi bitirmez.",
+      "durum": "calisir",
+      "not": "kural sürümü 210: `passive.mindWardFt` (zihinSiper.ts); yapay zekâ bağışık hedefe atlamaz"
      },
      {
       "ad": "Ankayı Diriltme",
@@ -41237,6 +41244,528 @@
     ],
     "riskler": "Yalnız sınıf silahının L7 yuvasına takılır; Hex'in Paladin Zırhı'na, Koruyucu Ejderha Mührü'ne, zırha, kalkana ve cübbeye takılmaz.",
     "kimlerKullanamaz": "L7 sınıf silahı taşımayan karakter kullanamaz."
+   }
+  },
+  {
+   "id": "violin",
+   "name": "Violin",
+   "kaynak": "katalog-1",
+   "attunement": false,
+   "text": "Yayla çalınan, omuzda tutulan dört telli çalgı. Savaşta etkisi yoktur.",
+   "weight": 1,
+   "weightApprox": true,
+   "effects": {},
+   "offCombat": "çalgı: ezgi ve gösteri için; savaşta mekanik etkisi yok",
+   "katalog": {
+    "ref": "OZGUN#901",
+    "tr": "Keman",
+    "nadirlik": "siradan",
+    "tur": "calgi",
+    "yuva": "çalgı",
+    "fiyatGp": 30,
+    "ozet": "Yayla çalınan, omuzda tutulan dört telli çalgı.",
+    "ozellikler": [
+     {
+      "ad": "Ezgi",
+      "metin": "Çalgıda yeterliysen Utilize eylemiyle bilinen bir ezgiyi çalarsın (DC 10) ya da doğaçlama yaparsın (DC 15). Savaşta etkisi yoktur.",
+      "durum": "hikaye"
+     }
+    ],
+    "riskler": "Savaşta bir şey kazandırmaz.",
+    "kimlerKullanamaz": "Herkes taşıyabilir; ezgi için çalgı yeterliliği gerekir."
+   }
+  },
+  {
+   "id": "tambourine",
+   "name": "Tambourine",
+   "kaynak": "katalog-1",
+   "attunement": false,
+   "text": "Kenarında ziller olan, elle vurulan küçük vurmalı çalgı. Savaşta etkisi yoktur.",
+   "weight": 1,
+   "weightApprox": true,
+   "effects": {},
+   "offCombat": "çalgı: ezgi ve gösteri için; savaşta mekanik etkisi yok",
+   "katalog": {
+    "ref": "OZGUN#902",
+    "tr": "Tef",
+    "nadirlik": "siradan",
+    "tur": "calgi",
+    "yuva": "çalgı",
+    "fiyatGp": 4,
+    "ozet": "Kenarında ziller olan, elle vurulan küçük vurmalı çalgı.",
+    "ozellikler": [
+     {
+      "ad": "Ezgi",
+      "metin": "Çalgıda yeterliysen Utilize eylemiyle bilinen bir ezgiyi çalarsın (DC 10) ya da doğaçlama yaparsın (DC 15). Savaşta etkisi yoktur.",
+      "durum": "hikaye"
+     }
+    ],
+    "riskler": "Savaşta bir şey kazandırmaz.",
+    "kimlerKullanamaz": "Herkes taşıyabilir; ezgi için çalgı yeterliliği gerekir."
+   }
+  },
+  {
+   "id": "baglama",
+   "name": "Bağlama",
+   "kaynak": "katalog-1",
+   "attunement": false,
+   "text": "Uzun saplı, tezeneyle çalınan telli halk çalgısı. Savaşta etkisi yoktur.",
+   "weight": 3,
+   "weightApprox": true,
+   "effects": {},
+   "offCombat": "çalgı: ezgi ve gösteri için; savaşta mekanik etkisi yok",
+   "katalog": {
+    "ref": "OZGUN#903",
+    "tr": "Bağlama",
+    "nadirlik": "siradan",
+    "tur": "calgi",
+    "yuva": "çalgı",
+    "fiyatGp": 30,
+    "ozet": "Uzun saplı, tezeneyle çalınan telli halk çalgısı.",
+    "ozellikler": [
+     {
+      "ad": "Ezgi",
+      "metin": "Çalgıda yeterliysen Utilize eylemiyle bilinen bir ezgiyi çalarsın (DC 10) ya da doğaçlama yaparsın (DC 15). Savaşta etkisi yoktur.",
+      "durum": "hikaye"
+     }
+    ],
+    "riskler": "Savaşta bir şey kazandırmaz.",
+    "kimlerKullanamaz": "Herkes taşıyabilir; ezgi için çalgı yeterliliği gerekir."
+   }
+  },
+  {
+   "id": "oud",
+   "name": "Oud",
+   "kaynak": "katalog-1",
+   "attunement": false,
+   "text": "Geniş karınlı, perdesiz, kısa saplı telli çalgı. Savaşta etkisi yoktur.",
+   "weight": 3,
+   "weightApprox": true,
+   "effects": {},
+   "offCombat": "çalgı: ezgi ve gösteri için; savaşta mekanik etkisi yok",
+   "katalog": {
+    "ref": "OZGUN#904",
+    "tr": "Ud",
+    "nadirlik": "siradan",
+    "tur": "calgi",
+    "yuva": "çalgı",
+    "fiyatGp": 35,
+    "ozet": "Geniş karınlı, perdesiz, kısa saplı telli çalgı.",
+    "ozellikler": [
+     {
+      "ad": "Ezgi",
+      "metin": "Çalgıda yeterliysen Utilize eylemiyle bilinen bir ezgiyi çalarsın (DC 10) ya da doğaçlama yaparsın (DC 15). Savaşta etkisi yoktur.",
+      "durum": "hikaye"
+     }
+    ],
+    "riskler": "Savaşta bir şey kazandırmaz.",
+    "kimlerKullanamaz": "Herkes taşıyabilir; ezgi için çalgı yeterliliği gerekir."
+   }
+  },
+  {
+   "id": "duduk",
+   "name": "Duduk",
+   "kaynak": "katalog-1",
+   "attunement": false,
+   "text": "Kayısı ağacından, yumuşak ve hüzünlü sesli kamışlı çalgı. Savaşta etkisi yoktur.",
+   "weight": 1,
+   "weightApprox": true,
+   "effects": {},
+   "offCombat": "çalgı: ezgi ve gösteri için; savaşta mekanik etkisi yok",
+   "katalog": {
+    "ref": "OZGUN#905",
+    "tr": "Duduk",
+    "nadirlik": "siradan",
+    "tur": "calgi",
+    "yuva": "çalgı",
+    "fiyatGp": 3,
+    "ozet": "Kayısı ağacından, yumuşak ve hüzünlü sesli kamışlı çalgı.",
+    "ozellikler": [
+     {
+      "ad": "Ezgi",
+      "metin": "Çalgıda yeterliysen Utilize eylemiyle bilinen bir ezgiyi çalarsın (DC 10) ya da doğaçlama yaparsın (DC 15). Savaşta etkisi yoktur.",
+      "durum": "hikaye"
+     }
+    ],
+    "riskler": "Savaşta bir şey kazandırmaz.",
+    "kimlerKullanamaz": "Herkes taşıyabilir; ezgi için çalgı yeterliliği gerekir."
+   }
+  },
+  {
+   "id": "djembe",
+   "name": "Djembe",
+   "kaynak": "katalog-1",
+   "attunement": false,
+   "text": "Kadeh biçimli gövdesi olan, elle çalınan davul. Savaşta etkisi yoktur.",
+   "weight": 5,
+   "weightApprox": true,
+   "effects": {},
+   "offCombat": "çalgı: ezgi ve gösteri için; savaşta mekanik etkisi yok",
+   "katalog": {
+    "ref": "OZGUN#906",
+    "tr": "Cembe",
+    "nadirlik": "siradan",
+    "tur": "calgi",
+    "yuva": "çalgı",
+    "fiyatGp": 6,
+    "ozet": "Kadeh biçimli gövdesi olan, elle çalınan davul.",
+    "ozellikler": [
+     {
+      "ad": "Ezgi",
+      "metin": "Çalgıda yeterliysen Utilize eylemiyle bilinen bir ezgiyi çalarsın (DC 10) ya da doğaçlama yaparsın (DC 15). Savaşta etkisi yoktur.",
+      "durum": "hikaye"
+     }
+    ],
+    "riskler": "Savaşta bir şey kazandırmaz.",
+    "kimlerKullanamaz": "Herkes taşıyabilir; ezgi için çalgı yeterliliği gerekir."
+   }
+  },
+  {
+   "id": "harp",
+   "name": "Harp",
+   "kaynak": "katalog-1",
+   "attunement": false,
+   "text": "Dik duran büyük bir çerçeveye gerilmiş telleri iki elle çalınan çalgı. Savaşta etkisi yoktur.",
+   "weight": 10,
+   "weightApprox": true,
+   "effects": {},
+   "offCombat": "çalgı: ezgi ve gösteri için; savaşta mekanik etkisi yok",
+   "katalog": {
+    "ref": "OZGUN#907",
+    "tr": "Arp",
+    "nadirlik": "siradan",
+    "tur": "calgi",
+    "yuva": "çalgı",
+    "fiyatGp": 40,
+    "ozet": "Dik duran büyük bir çerçeveye gerilmiş telleri iki elle çalınan çalgı.",
+    "ozellikler": [
+     {
+      "ad": "Ezgi",
+      "metin": "Çalgıda yeterliysen Utilize eylemiyle bilinen bir ezgiyi çalarsın (DC 10) ya da doğaçlama yaparsın (DC 15). Savaşta etkisi yoktur.",
+      "durum": "hikaye"
+     }
+    ],
+    "riskler": "Savaşta bir şey kazandırmaz.",
+    "kimlerKullanamaz": "Herkes taşıyabilir; ezgi için çalgı yeterliliği gerekir."
+   }
+  },
+  {
+   "id": "sitar",
+   "name": "Sitar",
+   "kaynak": "katalog-1",
+   "attunement": false,
+   "text": "Uzun saplı, yankı telleri olan telli çalgı. Savaşta etkisi yoktur.",
+   "weight": 5,
+   "weightApprox": true,
+   "effects": {},
+   "offCombat": "çalgı: ezgi ve gösteri için; savaşta mekanik etkisi yok",
+   "katalog": {
+    "ref": "OZGUN#908",
+    "tr": "Sitar",
+    "nadirlik": "siradan",
+    "tur": "calgi",
+    "yuva": "çalgı",
+    "fiyatGp": 40,
+    "ozet": "Uzun saplı, yankı telleri olan telli çalgı.",
+    "ozellikler": [
+     {
+      "ad": "Ezgi",
+      "metin": "Çalgıda yeterliysen Utilize eylemiyle bilinen bir ezgiyi çalarsın (DC 10) ya da doğaçlama yaparsın (DC 15). Savaşta etkisi yoktur.",
+      "durum": "hikaye"
+     }
+    ],
+    "riskler": "Savaşta bir şey kazandırmaz.",
+    "kimlerKullanamaz": "Herkes taşıyabilir; ezgi için çalgı yeterliliği gerekir."
+   }
+  },
+  {
+   "id": "koto",
+   "name": "Koto",
+   "kaynak": "katalog-1",
+   "attunement": false,
+   "text": "Yere uzatılıp çalınan, köprülü uzun telli çalgı. Savaşta etkisi yoktur.",
+   "weight": 10,
+   "weightApprox": true,
+   "effects": {},
+   "offCombat": "çalgı: ezgi ve gösteri için; savaşta mekanik etkisi yok",
+   "katalog": {
+    "ref": "OZGUN#909",
+    "tr": "Koto",
+    "nadirlik": "siradan",
+    "tur": "calgi",
+    "yuva": "çalgı",
+    "fiyatGp": 40,
+    "ozet": "Yere uzatılıp çalınan, köprülü uzun telli çalgı.",
+    "ozellikler": [
+     {
+      "ad": "Ezgi",
+      "metin": "Çalgıda yeterliysen Utilize eylemiyle bilinen bir ezgiyi çalarsın (DC 10) ya da doğaçlama yaparsın (DC 15). Savaşta etkisi yoktur.",
+      "durum": "hikaye"
+     }
+    ],
+    "riskler": "Savaşta bir şey kazandırmaz.",
+    "kimlerKullanamaz": "Herkes taşıyabilir; ezgi için çalgı yeterliliği gerekir."
+   }
+  },
+  {
+   "id": "didgeridoo",
+   "name": "Didgeridoo",
+   "kaynak": "katalog-1",
+   "attunement": false,
+   "text": "İçi oyulmuş uzun daldan, pes ve uğultulu sesli nefesli çalgı. Savaşta etkisi yoktur.",
+   "weight": 6,
+   "weightApprox": true,
+   "effects": {},
+   "offCombat": "çalgı: ezgi ve gösteri için; savaşta mekanik etkisi yok",
+   "katalog": {
+    "ref": "OZGUN#910",
+    "tr": "Didgeridoo",
+    "nadirlik": "siradan",
+    "tur": "calgi",
+    "yuva": "çalgı",
+    "fiyatGp": 5,
+    "ozet": "İçi oyulmuş uzun daldan, pes ve uğultulu sesli nefesli çalgı.",
+    "ozellikler": [
+     {
+      "ad": "Ezgi",
+      "metin": "Çalgıda yeterliysen Utilize eylemiyle bilinen bir ezgiyi çalarsın (DC 10) ya da doğaçlama yaparsın (DC 15). Savaşta etkisi yoktur.",
+      "durum": "hikaye"
+     }
+    ],
+    "riskler": "Savaşta bir şey kazandırmaz.",
+    "kimlerKullanamaz": "Herkes taşıyabilir; ezgi için çalgı yeterliliği gerekir."
+   }
+  },
+  {
+   "id": "turntable",
+   "name": "Turntable",
+   "kaynak": "katalog-1",
+   "attunement": false,
+   "text": "Rünlü iki taş plağı kolla döndürülen, ahşap kasalı tuhaf çalgı. Savaşta etkisi yoktur.",
+   "weight": 12,
+   "weightApprox": true,
+   "effects": {},
+   "offCombat": "çalgı: ezgi ve gösteri için; savaşta mekanik etkisi yok",
+   "katalog": {
+    "ref": "OZGUN#911",
+    "tr": "Pikap",
+    "nadirlik": "siradan",
+    "tur": "calgi",
+    "yuva": "çalgı",
+    "fiyatGp": 50,
+    "ozet": "Rünlü iki taş plağı kolla döndürülen, ahşap kasalı tuhaf çalgı.",
+    "ozellikler": [
+     {
+      "ad": "Ezgi",
+      "metin": "Çalgıda yeterliysen Utilize eylemiyle bilinen bir ezgiyi çalarsın (DC 10) ya da doğaçlama yaparsın (DC 15). Savaşta etkisi yoktur.",
+      "durum": "hikaye"
+     }
+    ],
+    "riskler": "Savaşta bir şey kazandırmaz.",
+    "kimlerKullanamaz": "Herkes taşıyabilir; ezgi için çalgı yeterliliği gerekir."
+   }
+  },
+  {
+   "id": "guitar",
+   "name": "Guitar",
+   "kaynak": "katalog-1",
+   "attunement": false,
+   "text": "Altı telli, parmakla ya da penayla çalınan çalgı. Savaşta etkisi yoktur.",
+   "weight": 4,
+   "weightApprox": true,
+   "effects": {},
+   "offCombat": "çalgı: ezgi ve gösteri için; savaşta mekanik etkisi yok",
+   "katalog": {
+    "ref": "OZGUN#912",
+    "tr": "Gitar",
+    "nadirlik": "siradan",
+    "tur": "calgi",
+    "yuva": "çalgı",
+    "fiyatGp": 35,
+    "ozet": "Altı telli, parmakla ya da penayla çalınan çalgı.",
+    "ozellikler": [
+     {
+      "ad": "Ezgi",
+      "metin": "Çalgıda yeterliysen Utilize eylemiyle bilinen bir ezgiyi çalarsın (DC 10) ya da doğaçlama yaparsın (DC 15). Savaşta etkisi yoktur.",
+      "durum": "hikaye"
+     }
+    ],
+    "riskler": "Savaşta bir şey kazandırmaz.",
+    "kimlerKullanamaz": "Herkes taşıyabilir; ezgi için çalgı yeterliliği gerekir."
+   }
+  },
+  {
+   "id": "erhu",
+   "name": "Erhu",
+   "kaynak": "katalog-1",
+   "attunement": false,
+   "text": "İki telli, dizde tutulup yayla çalınan çalgı. Savaşta etkisi yoktur.",
+   "weight": 2,
+   "weightApprox": true,
+   "effects": {},
+   "offCombat": "çalgı: ezgi ve gösteri için; savaşta mekanik etkisi yok",
+   "katalog": {
+    "ref": "OZGUN#913",
+    "tr": "Erhu",
+    "nadirlik": "siradan",
+    "tur": "calgi",
+    "yuva": "çalgı",
+    "fiyatGp": 25,
+    "ozet": "İki telli, dizde tutulup yayla çalınan çalgı.",
+    "ozellikler": [
+     {
+      "ad": "Ezgi",
+      "metin": "Çalgıda yeterliysen Utilize eylemiyle bilinen bir ezgiyi çalarsın (DC 10) ya da doğaçlama yaparsın (DC 15). Savaşta etkisi yoktur.",
+      "durum": "hikaye"
+     }
+    ],
+    "riskler": "Savaşta bir şey kazandırmaz.",
+    "kimlerKullanamaz": "Herkes taşıyabilir; ezgi için çalgı yeterliliği gerekir."
+   }
+  },
+  {
+   "id": "balalaika",
+   "name": "Balalaika",
+   "kaynak": "katalog-1",
+   "attunement": false,
+   "text": "Üçgen gövdeli, üç telli çalgı. Savaşta etkisi yoktur.",
+   "weight": 2,
+   "weightApprox": true,
+   "effects": {},
+   "offCombat": "çalgı: ezgi ve gösteri için; savaşta mekanik etkisi yok",
+   "katalog": {
+    "ref": "OZGUN#914",
+    "tr": "Balalayka",
+    "nadirlik": "siradan",
+    "tur": "calgi",
+    "yuva": "çalgı",
+    "fiyatGp": 25,
+    "ozet": "Üçgen gövdeli, üç telli çalgı.",
+    "ozellikler": [
+     {
+      "ad": "Ezgi",
+      "metin": "Çalgıda yeterliysen Utilize eylemiyle bilinen bir ezgiyi çalarsın (DC 10) ya da doğaçlama yaparsın (DC 15). Savaşta etkisi yoktur.",
+      "durum": "hikaye"
+     }
+    ],
+    "riskler": "Savaşta bir şey kazandırmaz.",
+    "kimlerKullanamaz": "Herkes taşıyabilir; ezgi için çalgı yeterliliği gerekir."
+   }
+  },
+  {
+   "id": "kalimba",
+   "name": "Kalimba",
+   "kaynak": "katalog-1",
+   "attunement": false,
+   "text": "Metal dilleri başparmakla çekilen küçük el çalgısı. Savaşta etkisi yoktur.",
+   "weight": 1,
+   "weightApprox": true,
+   "effects": {},
+   "offCombat": "çalgı: ezgi ve gösteri için; savaşta mekanik etkisi yok",
+   "katalog": {
+    "ref": "OZGUN#915",
+    "tr": "Kalimba",
+    "nadirlik": "siradan",
+    "tur": "calgi",
+    "yuva": "çalgı",
+    "fiyatGp": 5,
+    "ozet": "Metal dilleri başparmakla çekilen küçük el çalgısı.",
+    "ozellikler": [
+     {
+      "ad": "Ezgi",
+      "metin": "Çalgıda yeterliysen Utilize eylemiyle bilinen bir ezgiyi çalarsın (DC 10) ya da doğaçlama yaparsın (DC 15). Savaşta etkisi yoktur.",
+      "durum": "hikaye"
+     }
+    ],
+    "riskler": "Savaşta bir şey kazandırmaz.",
+    "kimlerKullanamaz": "Herkes taşıyabilir; ezgi için çalgı yeterliliği gerekir."
+   }
+  },
+  {
+   "id": "virginal",
+   "name": "Virginal",
+   "kaynak": "katalog-1",
+   "attunement": false,
+   "text": "Masaya konan, telleri mızrapla çekilen küçük klavyeli çalgı. Savaşta etkisi yoktur.",
+   "weight": 20,
+   "weightApprox": true,
+   "effects": {},
+   "offCombat": "çalgı: ezgi ve gösteri için; savaşta mekanik etkisi yok",
+   "katalog": {
+    "ref": "OZGUN#916",
+    "tr": "Virjinal",
+    "nadirlik": "siradan",
+    "tur": "calgi",
+    "yuva": "çalgı",
+    "fiyatGp": 60,
+    "ozet": "Masaya konan, telleri mızrapla çekilen küçük klavyeli çalgı.",
+    "ozellikler": [
+     {
+      "ad": "Ezgi",
+      "metin": "Çalgıda yeterliysen Utilize eylemiyle bilinen bir ezgiyi çalarsın (DC 10) ya da doğaçlama yaparsın (DC 15). Savaşta etkisi yoktur.",
+      "durum": "hikaye"
+     }
+    ],
+    "riskler": "Savaşta bir şey kazandırmaz.",
+    "kimlerKullanamaz": "Herkes taşıyabilir; ezgi için çalgı yeterliliği gerekir."
+   }
+  },
+  {
+   "id": "accordion",
+   "name": "Accordion",
+   "kaynak": "katalog-1",
+   "attunement": false,
+   "text": "Körüğü açılıp kapanarak çalınan tuşlu çalgı. Savaşta etkisi yoktur.",
+   "weight": 12,
+   "weightApprox": true,
+   "effects": {},
+   "offCombat": "çalgı: ezgi ve gösteri için; savaşta mekanik etkisi yok",
+   "katalog": {
+    "ref": "OZGUN#917",
+    "tr": "Akordeon",
+    "nadirlik": "siradan",
+    "tur": "calgi",
+    "yuva": "çalgı",
+    "fiyatGp": 45,
+    "ozet": "Körüğü açılıp kapanarak çalınan tuşlu çalgı.",
+    "ozellikler": [
+     {
+      "ad": "Ezgi",
+      "metin": "Çalgıda yeterliysen Utilize eylemiyle bilinen bir ezgiyi çalarsın (DC 10) ya da doğaçlama yaparsın (DC 15). Savaşta etkisi yoktur.",
+      "durum": "hikaye"
+     }
+    ],
+    "riskler": "Savaşta bir şey kazandırmaz.",
+    "kimlerKullanamaz": "Herkes taşıyabilir; ezgi için çalgı yeterliliği gerekir."
+   }
+  },
+  {
+   "id": "hurdy-gurdy",
+   "name": "Hurdy-Gurdy",
+   "kaynak": "katalog-1",
+   "attunement": false,
+   "text": "Telleri kolla çevrilen bir çarkın sürtünmesiyle öten çalgı. Savaşta etkisi yoktur.",
+   "weight": 6,
+   "weightApprox": true,
+   "effects": {},
+   "offCombat": "çalgı: ezgi ve gösteri için; savaşta mekanik etkisi yok",
+   "katalog": {
+    "ref": "OZGUN#918",
+    "tr": "Çarklı viyola",
+    "nadirlik": "siradan",
+    "tur": "calgi",
+    "yuva": "çalgı",
+    "fiyatGp": 45,
+    "ozet": "Telleri kolla çevrilen bir çarkın sürtünmesiyle öten çalgı.",
+    "ozellikler": [
+     {
+      "ad": "Ezgi",
+      "metin": "Çalgıda yeterliysen Utilize eylemiyle bilinen bir ezgiyi çalarsın (DC 10) ya da doğaçlama yaparsın (DC 15). Savaşta etkisi yoktur.",
+      "durum": "hikaye"
+     }
+    ],
+    "riskler": "Savaşta bir şey kazandırmaz.",
+    "kimlerKullanamaz": "Herkes taşıyabilir; ezgi için çalgı yeterliliği gerekir."
    }
   }
  ]

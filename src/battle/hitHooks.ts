@@ -48,7 +48,7 @@ const BUYU: BuyuIsabetHook[] = [];
 export const registerBuyuIsabet = (h: BuyuIsabetHook): void => { if (!BUYU.includes(h)) BUYU.push(h); };
 export const buyuIsabetEvents = (state: BattleState, actorId: string, targetId: string, info: { melee: boolean; ranged: boolean }, rng: Rng): BattleEvent[] =>
   BUYU.flatMap((h) => h(state, actorId, targetId, info, rng));
-/** Görev METIN-DUZELT PR H (210): nesneye ve büyü duvarı paneline isabette ek silah hasarı (paket `ekHasar.nesneye`). */
+/** Görev METIN-DUZELT PR H (211): nesneye ve büyü duvarı paneline isabette ek silah hasarı (paket `ekHasar.nesneye`). */
 export type NesneHook = (state: BattleState, actor: Combatant, option: AttackOption, critical: boolean, rng: Rng) => number;
 const NESNE: NesneHook[] = [];
 export const registerNesneHasari = (h: NesneHook): void => { if (!NESNE.includes(h)) NESNE.push(h); };

@@ -6,7 +6,7 @@
  * - Nesne: taşınmayan nesne kendiliğinden 30 ft taşınır; taşınıyorsa taşıyan STR save, başarısızsa nesne alınıp taşınır.
  * Sonraki turlarda Magic eylemiyle (`spell_followup`, hedef + `targetHex`/`choice: 'lift'`).
  */
-import { hedefDcEk } from './etki210';
+import { hedefDcEk } from './etki211';
 import { itilmez, itmeyeDirencli } from './itmeKoruma';
 import { fall } from './fall';
 import { ftToHex, withinFt } from '../rules/hexScale';

@@ -20,6 +20,8 @@ const ENTRIES: Array<[string, () => Promise<unknown>]> = [
   ['screens/SeferMap', () => import('../screens/SeferMap')],
   ['screens/YerlesimHub', () => import('../screens/YerlesimHub')],
   ['screens/SehirGorunum', () => import('../screens/SehirGorunum')],
+  ['app/karakterIsleri', () => import('./karakterIsleri')],
+  ['screens/PlayerScreen', () => import('../screens/PlayerScreen')],
   ['screens/Screens', () => import('../screens/Screens')],
   ['battle/index', () => import('../battle/index')],
   ['battle/ai', () => import('../battle/ai')],

@@ -43,7 +43,7 @@ export function zarDezavantaji(state: BattleState, attacker: Combatant, target: 
  * Görev KUCUK-MOTOR 2 (199+): saldırının zarına hedef tarafından gelen ekler (dostun tepkisiyle isabet zarını yeniden attırma; paket
  * `yenidenAttir`). Saldırı zarı atan her yol saldıranın `attackDice` listesine ekler.
  */
-/** `s` (METIN-DUZELT PR G, 211): saldırının kendisi (büyü mü, hangi silah). */
+/** `s` (METIN-DUZELT PR G, 212): saldırının kendisi (büyü mü, hangi silah). */
 export type HedefEkZarHook = (state: BattleState, attacker: Combatant, target: Combatant, s?: { spell: boolean; weaponId?: string }) => ExtraDie[];
 const hedefEkZarHooks: HedefEkZarHook[] = [];
 export function registerHedefEkZar(h: HedefEkZarHook): void { if (!hedefEkZarHooks.includes(h)) hedefEkZarHooks.push(h); }

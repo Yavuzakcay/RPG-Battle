@@ -172,7 +172,7 @@ export function unarmedStrikeOption(sheet: CharacterSheet): AttackOption | null 
 }
 
 /**
- * Görev METIN-DUZELT PR G (211+): silah sayılan kalkan (`Item.kalkanSilah`; Delici Şövalye Kalkanı): tek elli savaş silahı, STR ya da DEX
+ * Görev METIN-DUZELT PR G (212+): silah sayılan kalkan (`Item.kalkanSilah`; Delici Şövalye Kalkanı): tek elli savaş silahı, STR ya da DEX
  * (yüksek olan), hasara sabit ek. Kalkan tutuluyor ve eşya etkinken. Taban silahı olmadığından ustalık ve eşya bağı yok.
  */
 export function kalkanSilahlari(sheet: CharacterSheet, etkin: readonly string[]): AttackOption[] {

@@ -55,7 +55,7 @@ export function esyaIds(): Record<EsyaTur, string[]> & { katalog: string[] } {
   return {
     silah: weapons.map((w) => w.id),
     zirh: (armor as Array<Armor & { srd?: string }>).flatMap((a) => armorId(a) ?? []),
-    donanim: items.filter((i) => !isMagicItem(i)).map((i) => i.id),
+    donanim: items.filter((i) => !isMagicItem(i) && !i.katalog).map((i) => i.id),
     // Görev KATALOG-1: özgün katalog eşyaları ayrı (prospektüsleri `Item.katalog`'dan; SRD paragraf dosyasında yok).
     sihirli: items.filter((i) => isMagicItem(i) && !i.katalog).map((i) => i.id),
     katalog: items.filter((i) => !!i.katalog).map((i) => i.id),

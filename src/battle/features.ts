@@ -10,7 +10,7 @@
  * (bkz. DECISIONS.md).
  */
 import { direncsiz209, konsDc209 } from './etki209';
-import { ZAYIF, hedefDcEk, zayifNoktaOf } from './etki210';
+import { ZAYIF, hedefDcEk, zayifNoktaOf } from './etki211';
 import { kaplamaOf, kaplamaSonrasi } from './kaplama209';
 import { silahTabani } from '../rules/silahKimlik';
 import { imzaSilahOfKey } from './imzaSilah';
@@ -337,12 +337,12 @@ export function weaponAttackEvents(
   if (saldiriSuzuldu({ targetId: target.id, mode, cover: cover136, autoMiss: !!reach.autoMiss, damageType: dmgType ?? '' }, !redirected && !opportunity)) return fail(SUZULDU);
   const targetAc = effectiveAc(state, target, actor) + cover136 + (option.ranged && k19i ? Math.max(0, ...(target.effects ?? []).map((e) => e.acRanged ?? 0)) : 0);
   const sealed = sealAutoHit(state, actor, target, turnKey(state));
-  const vurus211 = { spell: !!option.spell, ...(option.weaponId ? { weaponId: option.weaponId } : {}) };
+  const vurus212 = { spell: !!option.spell, ...(option.weaponId ? { weaponId: option.weaponId } : {}) };
   const rolled = resolveAttack(
     {
       attackBonus: Math.min(option.isabetTavan ?? Infinity, option.attackBonus + itemAttackPlus(actor, option, k19i) - corrodedOf(actor, option) + m136.bonus), targetAc, mode, ...(k19i && target.effects?.some((e) => e.noCrit) ? { noCrit: true } : {}), damage: swap?.dice ?? option.damage, autoCritical: isAutoCritical(target.conditions, withinFiveFt(state, actor, target, !option.ranged)) || kissReady(state, actor, target, option),
       // Kuyruk K54c: Yazgı Mührü: mühürlüye turun ilk saldırısı kendiliğinden isabet (kritik değil).
-      extra: sealed ? [{ label: 'Yazgı Mührü', die: 'hit', sign: 1, reroll: 'success' }, ...attackDice(actor), ...hedefEkZarlari(state, actor, target, vurus211)] : [...attackDice(actor), ...hedefEkZarlari(state, actor, target, vurus211)],
+      extra: sealed ? [{ label: 'Yazgı Mührü', die: 'hit', sign: 1, reroll: 'success' }, ...attackDice(actor), ...hedefEkZarlari(state, actor, target, vurus212)] : [...attackDice(actor), ...hedefEkZarlari(state, actor, target, vurus212)],
       // Kuyruk MB1 (68+, B23): binekte tek elle tutulan Lance (diğer el dolu) iki elli sayılmaz: Great Weapon Fighting yok.
       ...(option.minDie && !(option.unlessMounted && option.handBusy && binekOn(state)) ? { minDie: option.minDie } : {}),
       // Improved/Superior Critical (Görev F): silah ve silahsız saldırılarda.
@@ -365,7 +365,7 @@ export function weaponAttackEvents(
   const tprofO = overcome ? { ...profileOf(target), resistances: profileOf(target).resistances.filter((x) => x !== dmgType) } : profileOf(target);
   // Görev METIN-DUZELT PR B (201+): saldıranın direnç delmesi (Kabuk Yaran, Vorpal Sword) silah saldırısında da; eskiden yalnız büyü, alan ve canavar yolunda okunuyordu.
   const tprofD = metinDuzelt2On(state) ? pierced(tprofO, actor, (id) => delmeGecerli(actor, id, option)) : tprofO;
-  // METIN-DUZELT PR H (210 eşya verisi, Zayıf Nokta Aurası): taşıyanın yanındaki düşmana delici silah isabeti direnci yok sayar, hedef başına turda bir ek zar.
+  // METIN-DUZELT PR H (211 eşya verisi, Zayıf Nokta Aurası): taşıyanın yanındaki düşmana delici silah isabeti direnci yok sayar, hedef başına turda bir ek zar.
   const zayif = result.hit && !option.spell && option.weaponId && option.weaponId !== 'unarmed-strike'
     ? zayifNoktaOf(state, actor, target, dmgType, (a, b) => (a.pos && b.pos ? hexToFt(gap64(state, a, b), state) : Infinity)) : null;
   const tprof0 = zayif ? direncsiz209(tprofD, zayif.tur) : tprofD;
@@ -413,7 +413,7 @@ export function weaponAttackEvents(
     const za = adjustDamage(zr.total, zayifZar.tur, tprof);
     bonus = { ...bonus, extras: [...bonus.extras, { label: zayifZar.ad, rolls: zr.rolls, raw: zr.total, applied: za.amount, type: zayifZar.tur, note: za.note }] };
   }
-  // Görev METIN-DUZELT PR G (211): kritiğe çevrilen vuruşun ek zarı (Son Hüküm): iki kat atılmaz, direnç işlemez.
+  // Görev METIN-DUZELT PR G (212): kritiğe çevrilen vuruşun ek zarı (Son Hüküm): iki kat atılmaz, direnç işlemez.
   const cevrilen = result.hit ? result.extra?.find((x) => x.kritikEk) : undefined;
   if (cevrilen?.kritikEk) {
     const kr = rollDice(cevrilen.kritikEk.zar, rollTag(rng, { kind: 'damage', by: actor.id }));

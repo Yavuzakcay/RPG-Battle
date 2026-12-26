@@ -95,7 +95,7 @@ export function executeWhirlpool(state: BattleState, actor: Combatant, cmd: Cast
 /**
  * Girdap dışı seçenek (Flood, Part Water, Redirect Flow; kullanıcı kararı 2026-11-19): büyü yapılır (slot ve konsantrasyon
  * büyünün kuralıyla) ama savaşta etki yok; günlükte ve kartta seçeneğin SRD 5.2.1 karşılığı Game Master notu
- * (`map_note.secenekNotu`; Türkçe `data/aciklamalar-tr.json` `buyuSecenek`, İngilizce `strings.en.ts` `log.gmOptionText`).
+ * (`map_note.secenekNotu`; Türkçe `data/aciklamalar-tr-secenek.json`, İngilizce `strings.en.ts` `log.gmOptionText`).
  * Hedef yok; altıgen seçildiyse menzil denetlenir.
  */
 export function executeWaterOption(state: BattleState, actor: Combatant, cmd: CastCommand, spell: Spell): CommandResult {
