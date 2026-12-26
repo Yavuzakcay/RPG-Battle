@@ -458,19 +458,7 @@ button.cta { background: var(--party); color: var(--on); border-color: var(--par
 .yoldas-pencere header { position: sticky; top: 0; z-index: 1; margin: 0; padding: 10px 0; background: var(--bg); border-radius: 0; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .yoldas-pencere header h2 { margin: 0; min-width: 0; font-size: 18px; overflow-wrap: anywhere; }
 .gm-parti-uye { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px; max-width: 100%; }
-.yoldas-panel { display: grid; gap: 8px; margin: 8px 0; }
-.yoldas-liste { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-.yoldas-ekle .yoldas-liste { max-height: 46vh; overflow-y: auto; }
-.yoldas-ekle > input { width: 100%; margin: 8px 0; }
-.yoldas-ekle > .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
-.yoldas-satir { display: flex; align-items: flex-start; gap: 10px; padding: 8px; border: 1px solid var(--line); border-radius: 10px; }
-.yoldas-satir.olu > :first-child { filter: grayscale(1); opacity: 0.7; }
-.yoldas-bilgi { flex: 1; min-width: 0; display: grid; gap: 2px; overflow-wrap: anywhere; }
-.yoldas-bilgi .card-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 4px; }
-.yoldas-sec { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; }
-.yoldas-ad { flex: 1 1 120px; min-width: 0; max-width: 220px; }
 .gm-yoldas details { margin: 6px 0 6px 8px; }
-.yoldas-uyari { display: block; font-weight: 600; }
 .char-card { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 6px 10px; padding: 10px 0; border-top: 1px solid var(--line); }
 .char-card > div:nth-child(2) { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 /* ARAYUZ-SADE-4: eylemler kartın altında tam genişlikte; bilgi sütunu sıkışmaz. */
@@ -1780,8 +1768,6 @@ button.cta.soft { opacity: .65; }
 .bubble .slot-effect { flex-basis: 100%; display: flex; flex-direction: column; gap: 2px; margin-top: 2px; }
 .bubble .slot-effect small { flex-basis: auto; line-height: 1.3; overflow-wrap: anywhere; }
 .bubble .slot-effect .slot-effect-line { font-weight: 600; }
-.toast.yoldas-not { display: flex; align-items: center; gap: 8px; pointer-events: auto; max-width: 340px; overflow: visible; background: rgba(94, 62, 14, 0.94); color: #ffe9c2; font-size: 13px; }
-.toast.yoldas-not button { flex: none; min-width: 32px; min-height: 32px; padding: 0; border: 0; background: transparent; color: inherit; }
 .toast.error { display: block; -webkit-line-clamp: unset; max-width: 340px; overflow: visible; }
 .bubble > .slot-picker, .bubble > .preview-card, .bubble > .choice { flex-shrink: 0; }
 .bubble .slot-picker button[aria-checked="true"], .bubble .slot-picker button.on { background: var(--party); border-color: #fff; color: #04202a; font-weight: 700; }

@@ -60,6 +60,7 @@ export { saveBattle, serializeSession } from './savasKaydi';
  * 42: Görev BUMERANG PR 1 (kural sürümü 147): `boomerang_thrown` olayı (savaşçıda `bumerangUcusta`).
  * 43: Görev LAV-GOLU-153 (kural sürümü 153): başlangıç durumunda `map.haritaSurum` (dondurulmuş eski hâli olan haritanın güncel hâli).
  * 46: Görev SRD-KALAN (kural sürümü aynı): `trap_set` olayı ve durumda `map.traps` (Game Master'ın koyduğu SRD örnek tuzakları).
+ * 47: Görev YOLDAS-DUDUK (kural sürümü 214): `companion_called`, `companion_permission` olayları, `summon_vanished` nedeni `recalled`, savaşçıda `duduk`.
  * Eski sürümler oynatılmaz: "yüklenemedi".
  */
 export { SAVE_VERSION } from './saveKey';

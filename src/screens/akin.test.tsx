@@ -9,7 +9,7 @@ import { setLang, t } from '../i18n';
 import { AKINLAR, AKIN_BIYOMLAR, oynananSavaslar, temaAdi, yenilmezMi, type AkinTanimi } from '../journey/akinTablo';
 import { seededRng } from '../rules/dice';
 import type { SavedCharacter } from '../rules/builder';
-import { yoldasEkle } from '../rules/yoldas';
+import { dudukVer } from '../rules/duduk';
 import type { JourneyCommand } from '../journey/types';
 import { setVarsayilanIzgara } from '../map/maps';
 import { partyAt } from '../sim/balance';
@@ -50,37 +50,29 @@ describe('ana menü', () => {
   });
 });
 
-describe('AKIN-YOLDAS', () => {
-  const ile = (canavar: string) => KADRO.map((c, i) => (i ? c : yoldasEkle(c, canavar, 'Boz')));
-  it('kurulum: üyenin yanında yoldaşı, yoksa "+ Yoldaş"; güçlü yoldaşta başlamadan derece uyarısı; hazır partide düğme yok', () => {
+describe('YOLDAS-DUDUK Akın ekranı', () => {
+  const ile = (...d: string[]) => KADRO.map((c, i) => (i ? c : { ...c, sheet: d.reduce((x, id) => dudukVer(x, id), c.sheet) }));
+  it('kurulum: yalnız düdüğü olanın yanında düdük düğmesi ve kural notu; hazır partide yok (TR ve EN)', () => {
     for (const lang of ['tr', 'en'] as const) {
       setLang(lang);
-      const A = t().akin, h = ekran(ile('wolf'));
-      expect(h.match(/data-testid="yoldas-dugme"/g)).toHaveLength(4);
-      expect(h.match(/class="yoldas-dugme dolu"/g)).toHaveLength(1);
-      expect(h).toContain('Boz');
-      expect(h.split(`+ ${t().yoldas.tek}`)).toHaveLength(4);
-      expect(h).toContain(A.companionNote);
-      expect(h).not.toContain('data-testid="akin-guclu-yoldas"');
-      const g = ekran(ile('gammawyrm'));
-      expect(g).toContain(A.companionStrong);
-      expect(g.indexOf('data-testid="akin-guclu-yoldas"')).toBeLessThan(g.indexOf('data-testid="akin-basla"'));
-      expect(ekran([])).not.toContain('data-testid="yoldas-dugme"');
-      expect(ekran()).not.toContain(A.companionNote);
+      const h = ekran(ile('wooden-whistle', 'ruby-whistle'));
+      expect(h.match(/data-testid="duduk-dugme"/g)).toHaveLength(1);
+      expect(h).toContain(t().duduk.fold(2));
+      expect(h).toContain(t().akin.companionNote);
+      for (const l of [[], KADRO]) { expect(ekran(l)).not.toContain('data-testid="duduk-dugme"'); expect(ekran(l)).not.toContain('data-testid="akin-duduk-notu"'); }
     }
   });
-  it('savaş arası: yoldaşın canı ve ölümü üyenin kartında; Diriltme kapalıyken adı yok; sonuçta derece notu yalnız güçlü yoldaşta', () => {
-    const y = (d: object) => (k: AkinKayit): JourneyCommand => ({ ...(kazan()(k) as Extract<JourneyCommand, { type: 'battle_result' }>), yoldaslar: { 'akin:kar1': { no: 'y1', canavar: 'wolf', ad: 'Boz', ...d } } });
-    saveAkin(kosu([y({ hp: 4 })], ile('wolf')));
-    expect(ekran()).toMatch(/data-testid="akin-yoldas".*?Boz.*?4\/11 HP/);
-    saveAkin(kosu([y({ hp: 0, olu: true })], ile('wolf')));
-    const h = ekran();
-    expect(h).toContain('class="akin-yoldas olu"');
-    expect(h).toContain('data-testid="akin-odul-diriltme"');
-    saveAkin(kosu([kaybet], ile('gammawyrm')));
-    expect(ekran()).toContain(t().akin.companionStrongEnd);
-    saveAkin(kosu([kaybet], ile('wolf')));
+  it('savaş arası: özel düdüğün yaralı ya da düşmüş yaratığı üyenin kartında; sonuçta derece notu yalnız güçlü yoldaş çağrıldıysa', () => {
+    const y = (d: object) => (k: AkinKayit): JourneyCommand => ({ ...(kazan()(k) as Extract<JourneyCommand, { type: 'battle_result' }>), dudukler: { 'akin:kar1': { 'ruby-whistle': { canavar: 'omeglet', ...d } } } });
+    saveAkin(kosu([y({ hp: 4, tam: 40 })], ile('ruby-whistle')));
+    expect(ekran()).toMatch(/data-testid="akin-yoldas".*?HP 4\//);
+    saveAkin(kosu([y({ dustu: true })], ile('ruby-whistle')));
+    expect(ekran()).toContain(t().duduk.engel.dustu);
+    const son = kosu([kaybet], ile('ruby-whistle'));
+    saveAkin(son);
     expect(ekran()).not.toContain(t().akin.companionStrongEnd);
+    saveAkin({ ...son, ek: { ...son.ek, guclu: true } });
+    expect(ekran()).toContain(t().akin.companionStrongEnd);
   });
 });
 

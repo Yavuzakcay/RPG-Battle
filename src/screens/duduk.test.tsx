@@ -8,6 +8,10 @@ import { dudukVer, dudukDurumYaz, DUDUK_IDS, izinYaz, sikEkle, type YoldasIzni }
 import { DudukPaneli } from '../ui/DudukPaneli';
 import { DudukPenceresi } from '../ui/DudukPenceresi';
 import { DudukIzinleri, DudukIzni, TekTek } from '../ui/gm/DudukIzni';
+import { newRoom } from '../oda/model';
+import { addOnlineCopy } from '../oda/store';
+import { GmScreen } from './GmScreen';
+import { PlayerScreen } from './PlayerScreen';
 import { demoCharacters } from './fixtures';
 
 const CH = demoCharacters()[0] as SavedCharacter;
@@ -46,7 +50,7 @@ describe('YOLDAS-DUDUK çağırma penceresi', () => {
   });
   it('buraya sığmayan nedeniyle soluk; adlı yoldaş adıyla; yaralı ve düşmüş özel yaratık hâliyle', () => {
     const c = ile(20, 'sapphire-whistle');
-    expect(kart(pencere(c, false, (m) => (m.id === 'alphlet' ? 'Buraya sığmıyor.' : null)), 'alphlet')).toContain('Buraya sığmıyor.');
+    expect(kart(pencere(c, false, (m) => (m.id === 'alphlet' ? { neden: 'Buraya sığmıyor.' } : { boy: 'M' })), 'alphlet')).toContain('Buraya sığmıyor.');
     expect(kart(pencere(dudukDurumYaz(c, 'sapphire-whistle', { canavar: 'alphlet', hp: 3 })), 'alphlet')).toContain('HP 3/');
     expect(kart(pencere(dudukDurumYaz(c, 'sapphire-whistle', { canavar: 'alphlet', dustu: true })), 'alphlet')).toContain(t().duduk.engel.dustu);
     const adli = pencere(izinYaz(sikEkle(ile(5, 'steel-whistle'), 'wolf', 'Boz'), { canavarlar: ['wolf'] }), true);
@@ -93,5 +97,33 @@ describe('YOLDAS-DUDUK karakter paneli ve Game Master izni', () => {
     expect(h).toContain(t().duduk.gm.toplu);
     expect(h).toContain('data-izin="black-dragon-wyrmling"');
     expect(h).not.toContain('data-izin="young-red-dragon"');
+  });
+});
+
+describe('YOLDAS-DUDUK ekran bağlantıları', () => {
+  const T = '2026-12-26T10:00:00.000Z';
+  const liste = (c: SavedCharacter) => renderToStaticMarkup(<PlayerScreen characters={[c]} onEdit={() => {}} onDelete={() => {}} onBack={() => {}} onUpdate={() => {}} onKadro={() => {}} />);
+  const gm = (c: SavedCharacter, kopya = true) => {
+    const o = kopya ? addOnlineCopy(newRoom('o', 'Masa', T), { karakterId: c.id, istemciId: 'p', kopya: c, kopyaZamani: T }) : newRoom('o', 'Masa', T);
+    return renderToStaticMarkup(<GmScreen characters={[c]} room={{ ...o, parti: [c.id] }} onRoomChange={() => {}} onUpdateCharacters={() => {}} onStart={() => {}} onBack={() => {}} />);
+  };
+  it('karakter kartı: "Düdüklerim" katı yalnız düdüğü ya da sık çağırdığı olanda; yaralı özel yaratık dinlenmeyi açar', () => {
+    expect(liste(CH)).not.toContain('data-testid="duduk-kati"');
+    expect(liste(ile(5, 'steel-whistle'))).toContain(t().duduk.fold(1));
+    const dinlen = 'class="rest-fold', c = ile(20, 'ruby-whistle');
+    expect(liste(c)).not.toContain(dinlen);
+    expect(liste(dudukDurumYaz(c, 'ruby-whistle', { canavar: 'omeglet', dustu: true }))).toContain(dinlen);
+  });
+  it('Game Master kurulumu: karakterin yanında düdük ve izin sayısı, izin katı, seviye şartı anahtarı; "Savaşa gelir" yok (TR ve EN)', () => {
+    for (const lang of ['tr', 'en'] as const) {
+      setLang(lang);
+      const G = t().duduk.gm, m = gm(izinYaz(ile(5, 'steel-whistle'), { hepsi: true, hatlar: ['alpha'] }));
+      expect(m).toContain(G.ozet(1, 2));
+      expect(m).toContain('data-testid="gm-duduk"');
+      expect(m).toContain('data-testid="gm-seviyesiz"');
+      const yok = gm(CH);
+      expect(yok).toContain(`+ ${G.dudukVer}`);
+      expect(yok).not.toContain('data-testid="gm-seviyesiz"');
+    }
   });
 });

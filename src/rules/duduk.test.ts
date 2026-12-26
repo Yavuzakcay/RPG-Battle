@@ -6,10 +6,10 @@ import { yoldasCanavari } from '../app/yoldas';
 import { getMonster, items } from '../data';
 import enJson from '../../data/katalog-en.json';
 import { demoCharacters } from '../screens/fixtures';
-import { DUDUKLER, DUDUK_IDS, dudukAl, dudukDinlen, dudukDurumYaz, dudukGirisi, dudukKilidi, dudukNormal, dudukVer, girisCani, izinDegistir, izinHepsi, izinYaz, sikAdla, sikEkle, tasidigiDudukler, type YoldasIzni } from './duduk';
+import { DUDUKLER, DUDUK_IDS, dudukAl, dudukDinlen, dudukDurumYaz, dudukDefteri, dudukGirisi, dudukKilidi, dudukNormal, dudukVer, girisCani, izinDegistir, izinHepsi, izinYaz, sikAdla, sikEkle, tasidigiDudukler, type YoldasIzni } from './duduk';
 import { cagriEngeli, gerekenSeviye, izinli, ozelYaratiklar, type CagiranBilgisi } from './dudukKural';
 import type { SavedCharacter } from './builder';
-import { yoldasDurumYaz, yoldasEkle } from './yoldas';
+import { eskiYoldas } from '../battle/fixtures/eskiYoldas';
 
 const CH = demoCharacters()[0] as SavedCharacter;
 const y = (id: string) => yaratikBilgisi(getMonster(id));
@@ -140,7 +140,11 @@ describe('kayıt', () => {
     expect([sonuc.yoldasIzni, sonuc.evreMuaf, tasidigiDudukler(sonuc.sheet), sonuc.sikYoldas]).toEqual([{ canavarlar: ['wolf'] }, undefined, ['sapphire-whistle'], [{ canavar: 'wolf', ad: 'Boz' }]]);
     expect(sonuc.dudukDurum!['sapphire-whistle']!.hp).toBeUndefined();
     expect(dudukGirisi(hile, undefined).yoldasIzni).toBeUndefined();
-    expect(dudukGirisi(hile, { hatlar: ['alpha'] }).yoldasIzni).toEqual({ hatlar: ['alpha'] });
+    expect(dudukGirisi(hile, { yoldasIzni: { hatlar: ['alpha'] } }).yoldasIzni).toEqual({ hatlar: ['alpha'] });
+    // Defterdeki düdükler odadaki son hâli: başka yerde alınan geçmez, odada verilen geri gelir; eski defterde karakterinki kalır.
+    expect(tasidigiDudukler(dudukGirisi(hile, { dudukler: ['sapphire-whistle', 'ruby-whistle'] }).sheet)).toEqual(['sapphire-whistle', 'ruby-whistle']);
+    expect(tasidigiDudukler(dudukGirisi(hile, {}).sheet)).toEqual(['sapphire-whistle', 'tarrasque-whistle']);
+    expect(dudukGirisi(oda, dudukDefteri(oda))).toEqual(oda);
   });
 });
 
@@ -148,7 +152,7 @@ describe('eski yoldaş kaydı', () => {
   const S = { ...CH, sheet: { ...CH.sheet, level: 3 } } as SavedCharacter;
   it('yoldaşı olmayan karakter aynı nesne; hayvan ve füzyonlar sık listeye, yeten tek düdük; hepsi izinli', () => {
     expect(yoldasGecisi(CH)).toBe(CH);
-    const c = yoldasGecisi(yoldasEkle(yoldasEkle(S, 'wolf', 'Boz'), 'brown-bear'));
+    const c = yoldasGecisi(eskiYoldas(eskiYoldas(S, 'wolf', 'Boz'), 'brown-bear'));
     expect([c.yoldaslar, c.yoldasSecili]).toEqual([undefined, undefined]);
     expect(c.sikYoldas).toEqual([{ canavar: 'wolf', ad: 'Boz' }, { canavar: 'brown-bear' }]);
     expect(tasidigiDudukler(c.sheet)).toEqual(['steel-whistle']);
@@ -157,8 +161,8 @@ describe('eski yoldaş kaydı', () => {
     expect(yoldasGecisi(c)).toBe(c);
   });
   it('taş ejderha ve Dragon of Hexonia: kendi düdüğü, canı ve hakları; evre seviye aranmadan kalır; ölü olan uzun dinlenme ister', () => {
-    let e = yoldasDurumYaz(yoldasEkle(S, 'gammawyrm'), 'y1', { hp: 40, bitkinlik: 1, kaynak: { a: 0 } });
-    e = yoldasDurumYaz(yoldasEkle(e, 'dragon-of-hexonia-a'), 'y2', { hp: 0, olu: true });
+    let e = eskiYoldas(S, 'gammawyrm', undefined, { hp: 40, bitkinlik: 1, kaynak: { a: 0 } });
+    e = eskiYoldas(e, 'dragon-of-hexonia-a', undefined, { hp: 0, olu: true });
     const c = yoldasGecisi(e);
     expect(tasidigiDudukler(c.sheet)).toEqual(['amethyst-whistle', 'whistle-of-hexonia']);
     expect(c.dudukDurum).toEqual({ 'amethyst-whistle': { canavar: 'gammawyrm', hp: 40, bitkinlik: 1, kaynak: { a: 0 } }, 'whistle-of-hexonia': { canavar: 'dragon-of-hexonia-a', dustu: true } });
