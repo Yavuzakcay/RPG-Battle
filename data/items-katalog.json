@@ -3224,8 +3224,8 @@
       "ad": "Element Uyumu (1 yük, kısa dinlenme)",
       "metin": "Bonus eylemle beş elementten birini seçersin (asit, ateş, soğuk, yıldırım veya gürültü); uzun dinlenmeye ya da yeni seçime kadar o elemente direnç, o elementteki hasar büyülerine turda bir +1d6 ek hasar ve bir kez ücretsiz 3. seviye element büyüsü (Fireball, Lightning Bolt veya Sleet Storm; kendi büyü DC'nle) kazanırsın.",
       "durum": "kismi",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): ek 1d6 büyü saldırısı isabetinde; ücretsiz 3. seviye element büyüsü eşyanın yüklü büyüsü (Fireball, Lightning Bolt, Sleet Storm; 1 yük).",
-      "oyuncuNotu": "Oyunda ek 1d6 hasar gelmez. Element büyüsünü seçimden bağımsız, asanın yüküyle yaparsın."
+      "not": "YAKINDA-SIFIR (kural sürümü 136): ek 1d6 büyü saldırısı isabetinde; ücretsiz 3. seviye element büyüsü eşyanın yüklü büyüsü (Fireball, Lightning Bolt, Sleet Storm; 1 yük). METIN-DUZELT PR D (kural sürümü 204): ek 1d6 seçilen elementte hasar veren her büyünle (kurtarmalı büyü dahil).",
+      "oyuncuNotu": "Oyunda element büyüsünü seçimden bağımsız, asanın yüküyle yaparsın."
      }
     ],
     "riskler": "Element Uyumu seçildiğinde önceki element direnci ve harcanmamış ücretsiz büyü hakkı kaybolur. Büyü yapma özelliği olmayan (",
@@ -3302,7 +3302,24 @@
          "kosul": [
           "bicim:konf-acid"
          ],
-         "turdaBir": true
+         "turdaBir": true,
+         "surumMax": 203
+        },
+        {
+         "tur": "hasar",
+         "tetik": "hasarVerince",
+         "olayKaynagi": "buyu",
+         "olayTurleri": [
+          "acid"
+         ],
+         "hedef": "olaydaki",
+         "zar": "1d6",
+         "hasarTuru": "acid",
+         "kosul": [
+          "bicim:konf-acid"
+         ],
+         "turdaBir": true,
+         "surumMin": 204
         }
        ]
       },
@@ -3331,7 +3348,24 @@
          "kosul": [
           "bicim:konf-fire"
          ],
-         "turdaBir": true
+         "turdaBir": true,
+         "surumMax": 203
+        },
+        {
+         "tur": "hasar",
+         "tetik": "hasarVerince",
+         "olayKaynagi": "buyu",
+         "olayTurleri": [
+          "fire"
+         ],
+         "hedef": "olaydaki",
+         "zar": "1d6",
+         "hasarTuru": "fire",
+         "kosul": [
+          "bicim:konf-fire"
+         ],
+         "turdaBir": true,
+         "surumMin": 204
         }
        ]
       },
@@ -3360,7 +3394,24 @@
          "kosul": [
           "bicim:konf-cold"
          ],
-         "turdaBir": true
+         "turdaBir": true,
+         "surumMax": 203
+        },
+        {
+         "tur": "hasar",
+         "tetik": "hasarVerince",
+         "olayKaynagi": "buyu",
+         "olayTurleri": [
+          "cold"
+         ],
+         "hedef": "olaydaki",
+         "zar": "1d6",
+         "hasarTuru": "cold",
+         "kosul": [
+          "bicim:konf-cold"
+         ],
+         "turdaBir": true,
+         "surumMin": 204
         }
        ]
       },
@@ -3389,7 +3440,24 @@
          "kosul": [
           "bicim:konf-lightning"
          ],
-         "turdaBir": true
+         "turdaBir": true,
+         "surumMax": 203
+        },
+        {
+         "tur": "hasar",
+         "tetik": "hasarVerince",
+         "olayKaynagi": "buyu",
+         "olayTurleri": [
+          "lightning"
+         ],
+         "hedef": "olaydaki",
+         "zar": "1d6",
+         "hasarTuru": "lightning",
+         "kosul": [
+          "bicim:konf-lightning"
+         ],
+         "turdaBir": true,
+         "surumMin": 204
         }
        ]
       },
@@ -3418,7 +3486,24 @@
          "kosul": [
           "bicim:konf-thunder"
          ],
-         "turdaBir": true
+         "turdaBir": true,
+         "surumMax": 203
+        },
+        {
+         "tur": "hasar",
+         "tetik": "hasarVerince",
+         "olayKaynagi": "buyu",
+         "olayTurleri": [
+          "thunder"
+         ],
+         "hedef": "olaydaki",
+         "zar": "1d6",
+         "hasarTuru": "thunder",
+         "kosul": [
+          "bicim:konf-thunder"
+         ],
+         "turdaBir": true,
+         "surumMin": 204
         }
        ]
       }
@@ -8733,8 +8818,7 @@
       "ad": "Özgür Savunma",
       "metin": "Hiçbir zırh ve kalkan taşımıyorken bütün kurtarma zarlarına +1 bonus kazanırsın.",
       "durum": "calisir",
-      "not": "GECE-KATALOG-KALAN (kural sürümü 110) ile bağlandı.",
-      "oyuncuNotu": "Oyunda 3. seviyeden önce ve bazı alt sınıflarda (Sadelik, Yaşlı Bilge gibi) işlemez."
+      "not": "GECE-KATALOG-KALAN (kural sürümü 110) ile bağlandı. METIN-DUZELT PR D (kural sürümü 204): zırhsız koşulu her karakterde."
      }
     ],
     "riskler": "Herhangi bir zırh veya kalkan kuşanıldığı anda Özgür Savunma kurtarma bonusu devre dışı kalır; asanın kendi saldırılarında +1 bonusu yoktur.",
@@ -11807,9 +11891,9 @@
      {
       "ad": "Kadim Şimşek Atışı (2 yük, UD 1d2)",
       "metin": "Eylemle 100 ft içinde görebildiğin bir hedefe kızıl yıldırım mızrağı fırlatırsın (menzilli saldırı zarıyla, uzun menzil dezavantajı olmadan); isabet ederse 6d8 yıldırım hasarı verir, Large veya küçük hedefi 10 ft geri itip Prone yapar ve su altıgeninde yıldırım zincirini tetikler.",
-      "durum": "kismi",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): atış saldırısına yetenek değiştiricisi eklenir; itme düğmeyle aynı yükte (bağlı).",
-      "oyuncuNotu": "Oyunda hedef geri itilmez ve Prone olmaz; atışın hasarına DEX değiştiricin de eklenir."
+      "durum": "calisir",
+      "not": "YAKINDA-SIFIR (kural sürümü 136): atış saldırısına yetenek değiştiricisi eklenir; itme düğmeyle aynı yükte (bağlı). METIN-DUZELT PR D (kural sürümü 204): itme ve Prone atışın kendi işaretiyle (biçim), silah bağından bağımsız; menzil 100 ft (eskiden 60).",
+      "oyuncuNotu": "Oyunda atışın hasarına DEX değiştiricin de eklenir."
      }
     ],
     "riskler": "Kadim Şimşek Atışı saldırı zarı ıskalarsa yük harcanır; 5 ft içinde düşman varken yapılan menzilli atış dezavantajlı olur.",
@@ -11846,7 +11930,8 @@
          "kaynak": {
           "id": "y",
           "maliyet": 1
-         }
+         },
+         "surumMax": 203
         },
         {
          "tur": "zorlaHareket",
@@ -11857,9 +11942,53 @@
          "boyutSiniri": "L",
          "sonrasi": "yereSer",
          "saldiriTuru": "menzilli",
-         "bagli": true
+         "bagli": true,
+         "surumMax": 203
+        },
+        {
+         "tur": "bicim",
+         "tetik": "eylem",
+         "id": "kadim-simsek",
+         "sure": 1,
+         "saldiridaBiter": "hepsi",
+         "surumMin": 204
+        },
+        {
+         "tur": "ekSaldiri",
+         "tetik": "eylem",
+         "hedef": "dusman",
+         "silah": {
+          "ad": "Kadim Şimşek",
+          "zar": "6d8",
+          "hasarTuru": "lightning",
+          "menzil": [
+           100,
+           100
+          ],
+          "yetenek": "dex"
+         },
+         "kaynak": {
+          "id": "y",
+          "maliyet": 1
+         },
+         "menzilFt": 100,
+         "surumMin": 204
+        },
+        {
+         "tur": "zorlaHareket",
+         "tetik": "isabet",
+         "hedef": "vurulan",
+         "yon": "it",
+         "mesafeFt": 10,
+         "boyutSiniri": "L",
+         "sonrasi": "yereSer",
+         "kosul": [
+          "bicim:kadim-simsek"
+         ],
+         "surumMin": 204
         }
-       ]
+       ],
+       "bag": "yok"
       },
       {
        "id": "o0",
@@ -16822,9 +16951,8 @@
      {
       "ad": "Dikenli İtiş",
       "metin": "Bu kalkanı tutarken yaptığın başarılı Shove (itme veya devirme) hamlesi turda bir kez hedefe ek olarak 1d8 delici hasarı ve 1d4 psişik hasarı verir; hedef DC 14 CON kurtarma zarını geçemezse 2 tur 1d4 kesici kanama alır (itme seçildiyse mesafe 10 ft olur).",
-      "durum": "kismi",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): kalkanla birine Prone verince 1d8 delici (psişik, kanama ve itme ekleri yok).",
-      "oyuncuNotu": "Oyunda Shove saymaz; yalnız bazı büyülerin (Hideous Laughter gibi) yere serdiği düşman 1d8 delici alır. Psişik hasar, kanama ve 10 ft itme yok."
+      "durum": "calisir",
+      "not": "YAKINDA-SIFIR (kural sürümü 136): kalkanla birine Prone verince 1d8 delici (psişik, kanama ve itme ekleri yok). METIN-DUZELT PR D (kural sürümü 204): tutan Shove hamlesiyle; ek itme 6 ft: 5 ft ızgarada bir, 3 ft ızgarada iki altıgen daha (toplam 10 ft)."
      }
     ],
     "riskler": "12 lb ağırlığı taşınır yükte ağırdır; Shove hamlesi başarısız olursa hiçbir hasar vermez.",
@@ -16847,7 +16975,65 @@
           "kalkanli",
           "hedefDurum:Prone"
          ],
-         "turdaBir": true
+         "turdaBir": true,
+         "surumMax": 203
+        },
+        {
+         "tur": "zorlaHareket",
+         "tetik": "durumVerince",
+         "olayKaynagi": "shoveItme",
+         "hedef": "olaydaki",
+         "kosul": [
+          "kalkanli"
+         ],
+         "turdaBir": true,
+         "yon": "it",
+         "mesafeFt": 6,
+         "surumMin": 204
+        },
+        {
+         "tur": "hasar",
+         "tetik": "durumVerince",
+         "olayKaynagi": "shove",
+         "hedef": "olaydaki",
+         "kosul": [
+          "kalkanli"
+         ],
+         "turdaBir": true,
+         "zar": "1d8",
+         "hasarTuru": "piercing",
+         "surumMin": 204
+        },
+        {
+         "tur": "hasar",
+         "tetik": "durumVerince",
+         "olayKaynagi": "shove",
+         "hedef": "olaydaki",
+         "kosul": [
+          "kalkanli"
+         ],
+         "turdaBir": true,
+         "zar": "1d4",
+         "hasarTuru": "psychic",
+         "surumMin": 204
+        },
+        {
+         "tur": "surekliHasar",
+         "tetik": "durumVerince",
+         "olayKaynagi": "shove",
+         "hedef": "olaydaki",
+         "kosul": [
+          "kalkanli"
+         ],
+         "turdaBir": true,
+         "zar": "1d4",
+         "hasarTuru": "slashing",
+         "sure": 2,
+         "save": {
+          "yetenek": "con",
+          "dc": 14
+         },
+         "surumMin": 204
         }
        ]
       }
@@ -19215,9 +19401,8 @@
      {
       "ad": "Büyüsel Ahenk",
       "metin": "Kendi turunda bir düşmana bir durum (ör. Prone, Frightened, Blinded, Poisoned, Restrained veya Slow/Sap/Vex işareti) uyguladığında, bir sonraki turunun sonuna kadar yapacağın ilk isabetli silah saldırısına büyücülük yeteneği değiştiricini (en az +1, en fazla +5) ek hasar olarak eklersin (turda en fazla bir kez yenilenir).",
-      "durum": "kismi",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): ek hasar silahın türünde değil güç türünde; en çok +5 sınırı yok.",
-      "oyuncuNotu": "Oyunda ek hasar kuvvet türündedir ve +5'te durmaz. Her durum saymaz: Fear, Entangle ya da Contagion gibi büyüler işler; Hold Person, Topple, Sap, Slow, Vex ve Shove işlemez."
+      "durum": "calisir",
+      "not": "YAKINDA-SIFIR (kural sürümü 136): ek hasar silahın türünde değil güç türünde; en çok +5 sınırı yok. METIN-DUZELT PR D (kural sürümü 204): kendi komutunla verdiğin her durum (Shove, Topple, Sap, Slow, Vex, Hold Person dahil)."
      }
     ],
     "riskler": "Büyücülük yeteneği olmayan karakterlerde (ör. büyücüsüz Fighter) yalnız asgari +1 hasar ekler.",
@@ -19240,7 +19425,22 @@
          "kosul": [
           "kendiTurunda"
          ],
-         "turdaBir": true
+         "turdaBir": true,
+         "surumMax": 203
+        },
+        {
+         "tur": "sonrakiIsabet",
+         "tetik": "durumVerince",
+         "zar": "$buyu1",
+         "saldiri": "silah",
+         "sure": 2,
+         "kosul": [
+          "kendiTurunda"
+         ],
+         "herDurum": true,
+         "vexDahil": true,
+         "turdaBir": true,
+         "surumMin": 204
         }
        ]
       }
@@ -21715,9 +21915,8 @@
      {
       "ad": "Bilge Adım",
       "metin": "Hiçbir zırh ve kalkan taşımıyorken yürüme hızın +5 ft artar ve Unarmed Strike hasar zarlarına WIS değiştiricinin yarısını (aşağı yuvarlanır, en az +1, en fazla +3) eklersin.",
-      "durum": "kismi",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): Unarmed Strike'a WIS değiştiricisinin yarısı (en az 1; en çok 3 sınırı yok).",
-      "oyuncuNotu": "Oyunda bonus +3'te durmaz; 3. seviyeden önce ve bazı alt sınıflarda (Sadelik, Yaşlı Bilge gibi) işlemez."
+      "durum": "calisir",
+      "not": "YAKINDA-SIFIR (kural sürümü 136): Unarmed Strike'a WIS değiştiricisinin yarısı (en az 1; en çok 3 sınırı yok). METIN-DUZELT PR D (kural sürümü 204): zırhsız koşulu her karakterde; en çok +3 sınırı ancak WIS 26 ile aşılırdı (oyunda erişilmez)."
      }
     ],
     "riskler": "Herhangi bir zırh veya kalkan kuşanıldığında hem hız hem silahsız hasar bonusu devre dışı kalır.",

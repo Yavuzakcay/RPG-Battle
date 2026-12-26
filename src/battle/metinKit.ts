@@ -11,7 +11,7 @@ import { execute } from './commands';
 import { combatantFromMonster, combatantFromSheet, setDefaultRuleVersion, startBattle } from './create';
 import { mk } from './fixtures';
 import type { Offset } from '../rules/hex';
-import { FRESH_ECONOMY, type BattleEvent, type BattleState, type Combatant, type Command } from './types';
+import { FRESH_ECONOMY, type AttackOption, type BattleEvent, type BattleState, type Combatant, type Command } from './types';
 
 export const o = (col: number, row: number): Offset => ({ col, row });
 type Deger = number | Record<string, number>;
@@ -74,6 +74,20 @@ export function esyaSahnesi(esya: string | string[], k: Kahraman, x: Kur): Sahne
   return sahne([A, mk('C', { ownerId: 'p1', hp: 20, maxHp: 60, ...k.C }), dusman('B', k.B), dusman('D', k.D), ...(x.extra ?? [])],
     { ...x, place: { A: o(3, 3), B: o(4, 3), C: o(2, 3), D: o(5, 4), ...x.place } }, 9, 15);
 }
+
+/** A'nın saldırı seçeneği (silah kimliğiyle). */
+export const opsiyon = (r: Sahne, wid: string, menzilli?: boolean): AttackOption => r.c('A').weaponOptions.find((q) => q.weaponId === wid && (menzilli === undefined || q.ranged === menzilli)) as AttackOption;
+export const vur = (r: Sahne, wid: string, z: Zarlar = {}, hedef = 'B', menzilli?: boolean): Sonuc => r.yap({ type: 'attack', actorId: 'A', targetId: hedef, option: opsiyon(r, wid, menzilli) }, zar(z));
+/** Eşya gücünün düğmesi (`<eşya>/<güç>`; `tetik` birden çok düğme varsa). */
+export const guc = (r: Sahne, key: string, x: { hedef?: string | null; to?: { col: number; row: number }; tetik?: string; z?: Zarlar } = {}): Sonuc => {
+  const f = (r.c('A').features ?? []).find((q) => q.key.includes(`${key}:`) && (!x.tetik || q.key.endsWith(x.tetik)));
+  if (!f) return { hata: 'düğme yok', events: [] };
+  const hedefli = 'target' in f.effect && !!f.effect.target, yerli = 'hex' in f.effect && !!f.effect.hex;
+  const to = x.to ?? (yerli ? o(4, 3) : undefined);
+  return r.yap({ type: 'use_feature', actorId: 'A', feature: f.key, ...(x.hedef !== null && (hedefli || x.hedef) ? { targetId: x.hedef ?? 'B' } : {}), ...(to ? { to } : {}) }, zar(x.z));
+};
+export const isabet = (s: Sonuc | BattleEvent[]) => (Array.isArray(s) ? s : s.events).filter((e) => e.type === 'attack_resolved');
+export const olay = <T extends BattleEvent['type']>(s: Sonuc | BattleEvent[], tur: T) => (Array.isArray(s) ? s : s.events).filter((e): e is Extract<BattleEvent, { type: T }> => e.type === tur);
 
 export interface Yaratik { X?: Partial<Combatant>; A?: Partial<Combatant>; B?: Partial<Combatant>; C?: Partial<Combatant>; side?: 'party' | 'enemies' }
 /** X: bizim yaratık (sırada ilk), A yanında, B ve C uzakta (400 can). */

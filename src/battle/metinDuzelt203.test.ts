@@ -134,9 +134,9 @@ describe('METIN-DUZELT PR C 4: Sarsan Yankı verdiğin her durumu sayar', () => 
     expect([r.c('B').side, yanki(ev)]).toEqual(['party', 0]);
     expect(yanki(yap(YENI, silah('Quarterstaff'), (q) => vur(q, /Quarterstaff/), CIZME, (q) => q.yama('B', { hp: 1 })).ev)).toBe(0);
   });
-  it('aynı tetiği kullanan öbür eşyalar değişmez: durum veren tek eşya sayımı genişleten', () => {
+  it('aynı tetiği kullanan öbür eşyalar değişmez: sayımı genişleten iki eşya (Kutsama Tacı 204\'te)', () => {
     const genis = items.filter((i) => JSON.stringify(i.paket ?? {}).includes('"herDurum":true')).map((i) => i.id);
-    expect(genis).toEqual([CIZME]);
+    expect(genis.sort()).toEqual(['diadem-of-spellstrike', CIZME].sort());
     // Şifacı Omuz Örtüsü: Poisoned olmayan düşmanı devirmek iki sürümde de iyileştirmez.
     for (const v of [ESKI, YENI]) {
       const { ev } = yap(v, {}, () => ({ type: 'shove', actorId: 'A', targetId: 'B', effect: 'prone' }), 'menders-mantle', (r) => r.yama('A', { hp: 10 }));

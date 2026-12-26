@@ -5,7 +5,7 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { kagitBosslar, sheetFoeCombatant } from '../app/sheetFoe';
 import { applyBattleResult, withStatus } from '../app/partyStatus';
-import type { SavedCharacter } from '../app/types';
+import type { SavedCharacter } from '../rules/builder';
 import { items } from '../data';
 import { blankCharacter } from '../rules/builder';
 import { fullStatus, longRestStatus, shortRestStatus } from '../rules/characterRest';
@@ -13,7 +13,7 @@ import { itemResources } from '../rules/itemCharges';
 import type { CharacterSheet } from '../rules/stats';
 import { resourceLabel } from '../ui/classLabel';
 import { combatantFromSheet, setDefaultRuleVersion } from './create';
-import { esyaAdi, esyaSahnesi, zar, type Kahraman } from './metinKit';
+import { esyaAdi, esyaSahnesi, guc, isabet, o, olay, vur, zar, type Kahraman, type Sahne, type Sonuc } from './metinKit';
 import { METIN_DUZELT4_VERSION } from './metinDuzelt4Surum';
 import { CURRENT_RULES } from './ruleVersion';
 
@@ -82,5 +82,88 @@ describe('üç boss eşyasının yükü karakterde kalır', () => {
       .toEqual(['Abandoned Phylactery Pendulum: Korku Yükü', 'Robe of the Blindspot: Gölge Kayması', 'Robe of the Blindspot: Zihin Perdesi', 'Staff of Fire']);
     const ham = items.flatMap((i) => Object.keys(itemResources(KAHRAMAN([i.name])))).filter((id) => /^item:|^pk-esya-/.test(resourceLabel(id)));
     expect(ham).toEqual([]);
+  });
+});
+
+/** Komutun olaylarında bir güçten gelen hasarlar (`tür:miktar`). */
+const hasarlar = (s: Sonuc, ad: RegExp) => s.events.flatMap((e) => (e.type === 'save_resolved' && e.appliedDamage && ad.test(e.label ?? '') ? [`${e.damageType}:${e.appliedDamage}`]
+  : e.type === 'attack_resolved' ? (e.extra ?? []).filter((x) => ad.test(x.label)).map((x) => `${x.type}:${x.applied}`) : []));
+const iki = <T>(f: (surum: number) => T): [T, T] => [f(ONCE), f(V)];
+
+describe('adıyla istenen eşya güçleri', () => {
+  it('Elementler Asası: seçilen elementte hasar veren büyü turda bir +1d6 (kurtarmalı büyü dahil), başka elementte gelmez', () => {
+    const at = (surum: number, spellName: string, slotLevel: number) => {
+      const r = esyaSahnesi('staff-of-the-confluence', { cls: 'wizard', level: 9, silah: 'Quarterstaff', sheet: { spellNames: ['Fire Bolt', 'Fireball', 'Ray of Frost'] } }, { surum });
+      expect(guc(r, 'staff-of-the-confluence/o3-2').hata).toBeUndefined();
+      return hasarlar(r.yap({ type: 'cast_spell', actorId: 'A', spellName, targetId: 'B', targetIds: ['B'], targetHex: o(5, 4), slotLevel } as never), /Element Uyumu/);
+    };
+    expect(iki((v) => at(v, 'Fire Bolt', 0))).toEqual([[], ['fire:3']]);
+    expect(iki((v) => at(v, 'Fireball', 3))).toEqual([[], ['fire:3']]);
+    expect(at(V, 'Ray of Frost', 0)).toEqual([]);
+  });
+
+  it('Gök Yıldırımı Mızrağı: atış 100 ft, isabette 10 ft itme ve Prone; Huge hedef itilmez; atışın dışındaki isabet itmez', () => {
+    const at = (surum: number, uzak: number, size: 'M' | 'L' | 'H' = 'M') => {
+      const r = esyaSahnesi('skybolt-spear', { cls: 'fighter', silah: 'Spear', B: { size } }, { surum, place: { A: o(0, 3), B: o(uzak, 3), D: o(1, 7) }, tiles: Array.from({ length: 9 }, () => '.'.repeat(24)) });
+      const s = guc(r, 'skybolt-spear/o1', { tetik: 'eylem' });
+      return { r, s, itme: olay(s, 'pushed').length, prone: r.c('B').conditions.includes('Prone') };
+    };
+    expect(iki((v) => { const x = at(v, 6); return [x.s.hata, x.itme, x.prone]; })).toEqual([[undefined, 0, false], [undefined, 2, true]]);
+    expect(iki((v) => at(v, 17).s.hata)).toEqual(['60 ft içinde olmalı.', undefined]);
+    const { itme, prone } = at(V, 6, 'H');
+    expect([itme, prone]).toEqual([0, false]);
+    const yakin = at(V, 1);
+    yakin.r.taze('A');
+    yakin.r.yama('B', { pos: o(1, 3), conditions: [] });
+    expect(olay(vur(yakin.r, 'spear'), 'pushed')).toHaveLength(0);
+  });
+
+  it('Kutsama Tacı: Shove, Hold Person, Topple, Sap, Slow ve Vex sayılır; Cleave sayılmaz', () => {
+    const at = (surum: number, k: Kahraman, wid: string, f: (r: Sahne) => Sonuc) => {
+      const r = esyaSahnesi('diadem-of-spellstrike', k, { surum });
+      expect(f(r).hata).toBeUndefined();
+      r.taze('A');
+      return hasarlar(vur(r, wid), /Büyüsel Ahenk/);
+    };
+    const W: Kahraman = { cls: 'wizard', level: 9, scores: { int: 18 }, sheet: { weapons: [{ name: 'Quarterstaff' }], spellNames: ['Hold Person'] } };
+    expect(iki((v) => at(v, W, 'quarterstaff', (r) => r.yap({ type: 'shove', actorId: 'A', targetId: 'B', effect: 'prone' })))).toEqual([[], ['bludgeoning:4']]);
+    expect(iki((v) => at(v, W, 'quarterstaff', (r) => r.yap({ type: 'cast_spell', actorId: 'A', spellName: 'Hold Person', targetId: 'B', targetIds: ['B'], slotLevel: 2 })))).toEqual([[], ['bludgeoning:4']]);
+    const F = (ad: string): Kahraman => ({ cls: 'fighter', scores: { int: 18 }, sheet: { weapons: [{ name: ad }], weaponMasteries: [ad.toLowerCase()] } as never });
+    const ustalik = (surum: number) => ['Quarterstaff', 'Longsword', 'Club', 'Shortsword', 'Greataxe'].map((ad) => at(surum, F(ad), ad.toLowerCase(), (r) => vur(r, ad.toLowerCase()))[0] ?? null);
+    expect(iki(ustalik)).toEqual([[null, null, null, null, null], ['bludgeoning:4', 'slashing:4', 'bludgeoning:4', 'piercing:4', null]]);
+  });
+
+  it('Dikenli Parmak İzi Kalkanı: tutan Shove turda bir hasar ve kanama verir, itme 10 ft olur; itilmeye karşı STR kurtarması avantajlı', () => {
+    const at = (surum: number, effect: 'push' | 'prone', hexFeet?: 3) => {
+      const r = esyaSahnesi('barbed-monolith-shield', { cls: 'fighter', sheet: { shield: true, weapons: [{ name: 'Longsword' }] } }, { surum, ...(hexFeet ? { state: { hexFeet } as never } : {}) });
+      const s = r.yap({ type: 'shove', actorId: 'A', targetId: 'B', effect });
+      return { r, s, ozet: [hasarlar(s, /Dikenli İtiş/), olay(s, 'pushed').length] };
+    };
+    expect(iki((v) => at(v, 'push').ozet)).toEqual([[[], 1], [['piercing:4', 'psychic:2'], 2]]);
+    expect(iki((v) => at(v, 'prone').ozet)).toEqual([[[], 0], [['piercing:4', 'psychic:2'], 0]]);
+    expect(at(V, 'push', 3).ozet).toEqual([['piercing:4', 'psychic:2'], 3]);
+    const { r } = at(V, 'prone');
+    // Aynı turda ikinci Shove hasar vermez; kanama iki tur sürer.
+    expect(hasarlar(r.yap({ type: 'shove', actorId: 'A', targetId: 'B', effect: 'push' }), /Dikenli İtiş/)).toEqual([]);
+    expect([1, 2, 3].map(() => r.turaGel('A').filter((e) => e.type === 'effect_tick').length)).toEqual([1, 1, 0]);
+    // Shove'u savuşturan düşmana bir şey olmaz.
+    const t = esyaSahnesi('barbed-monolith-shield', { cls: 'fighter', sheet: { shield: true, weapons: [{ name: 'Longsword' }] }, B: { saves: { str: 9, dex: 9, con: 9, int: 9, wis: 9, cha: 9 } } }, { surum: V });
+    expect(hasarlar(t.yap({ type: 'shove', actorId: 'A', targetId: 'B', effect: 'push' }, zar({ kurtulma: 20 })), /Dikenli İtiş/)).toEqual([]);
+  });
+
+  it('"zırhsızken" güçleri alt sınıfı olmayan karakterde de işler; zırhla ya da kalkanla işlemez', () => {
+    const sandalet = (surum: number, sheet: Kahraman['sheet'] = {}) => {
+      const r = esyaSahnesi('windstep-sandals', { cls: 'monk', level: 2, scores: { wis: 16 }, sheet }, { surum });
+      return [hasarlar(vur(r, 'unarmed-strike'), /Bilge Adım/), r.c('A').effects?.some((e) => e.speedFt === 5) ?? false];
+    };
+    expect(iki((v) => sandalet(v))).toEqual([[[], false], [['bludgeoning:1'], true]]);
+    expect(sandalet(V, { armorName: 'Leather Armor' })).toEqual([[], false]);
+    const asa = (surum: number, armorName: string) => {
+      const r = esyaSahnesi('unbound-balance-staff', { cls: 'fighter', level: 2, silah: 'Quarterstaff', sheet: { armorName } }, { surum });
+      vur(r, 'quarterstaff');
+      return r.c('A').effects?.find((e) => e.saveMod)?.saveMod?.str ?? 0;
+    };
+    expect(iki((v) => asa(v, 'Zırhsız'))).toEqual([0, 1]);
+    expect(asa(V, 'Leather Armor')).toBe(0);
   });
 });

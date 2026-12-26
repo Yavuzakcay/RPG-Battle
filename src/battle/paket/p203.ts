@@ -6,6 +6,7 @@
  */
 import { conditions } from '../../data';
 import { metinDuzelt3On } from '../metinDuzelt3Surum';
+import { metinDuzelt4On } from '../metinDuzelt4Surum';
 import type { BattleEvent, BattleState, Combatant, Command } from '../types';
 
 /** Invisible'ı kimse düşmanına vermez: düşmanın kendi tepkisidir. */
@@ -28,16 +29,21 @@ function vereni(events: BattleEvent[], id: string, cond: string, owner: string):
   return son;
 }
 
-/** Sahibin bu komutta durum verdiği düşmanlar (düşen, bayıltılan ve sahibin tarafına geçen yaratık sayılmaz). */
-export function herDurumHedefleri(before: BattleState, next: BattleState, events: BattleEvent[], cmd: Command): { ownerId: string; hedefler: string[] } | null {
+/**
+ * Sahibin bu komutta durum verdiği düşmanlar (düşen, bayıltılan ve sahibin tarafına geçen yaratık sayılmaz). `vex` (Görev METIN-DUZELT PR D,
+ * 204+): yalnız Vex işareti alanlar; `vexDahil` yazan ilkel (Kutsama Tacı) onları da sayar.
+ */
+export function herDurumHedefleri(before: BattleState, next: BattleState, events: BattleEvent[], cmd: Command): { ownerId: string; hedefler: string[]; vex: string[] } | null {
   if (!metinDuzelt3On(next) || !('actorId' in cmd) || cmd.type === 'end_turn') return null;
   const me: Combatant | undefined = next.combatants[(cmd as { actorId: string }).actorId];
   if (!me?.paket?.ozellikler.some((f) => f.ilkeller.some((p) => p.herDurum === true))) return null;
-  const hedefler = Object.values(next.combatants).filter((t) => {
-    const b = before.combatants[t.id];
-    if (!b || t.side === me.side || t.hp <= 0 || t.knockedOut || t.offFloor) return false;
+  const ayakta = Object.values(next.combatants).filter((t) => before.combatants[t.id] && t.side !== me.side && t.hp > 0 && !t.knockedOut && !t.offFloor);
+  const hedefler = ayakta.filter((t) => {
+    const b = before.combatants[t.id] as Combatant;
     return (t.exhaustion ?? 0) > (b.exhaustion ?? 0) || events.some((e) => isaret(e, me.id, t.id))
       || sayilan().some((k) => t.conditions.includes(k) && !b.conditions.includes(k) && vereni(events, t.id, k, me.id) === me.id);
   }).map((t) => t.id);
-  return { ownerId: me.id, hedefler };
+  const vex = !metinDuzelt4On(next) ? [] : ayakta.filter((t) => !hedefler.includes(t.id)
+    && events.some((e) => e.type === 'mastery_applied' && e.actorId === me.id && e.targetId === t.id && e.mark?.mark.kind === 'vex')).map((t) => t.id);
+  return { ownerId: me.id, hedefler, vex };
 }
