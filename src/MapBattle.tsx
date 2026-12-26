@@ -304,6 +304,7 @@ import { SpriteBurst, SurfaceLayer, type SurfaceItem } from './ui/SpriteZone';
 import { failHit, goalHexes, goalStatus } from './battle/goals';
 import { failText, goalText } from './ui/goalText';
 import { GorevSeridi, GorevSonucu } from './ui/GorevSeridi';
+import { YoldasNotu } from './ui/YoldasNotu';
 import { gorevKaldi } from './app/gorevDurumu';
 import { objectAttack, objectCommand } from './ui/gm/objectActions';
 import { throwProblem } from './battle/objectMotion';
@@ -2520,7 +2521,9 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
         const plain: Command = { type: 'monster_ability', actorId, abilityId: a.id, ...(foe ? { targetId: foe } : {}), ...(opt ? { option: opt } : {}) };
         const crossCmd: Command | null = ally ? { type: 'monster_ability', actorId, abilityId: a.id, targetId: ally, crossSide: true, ...(opt ? { option: opt } : {}) } : null;
         const cmd = crossCmd && !why(crossCmd) ? crossCmd : plain;
-        return { key: `mab-${a.id}${opt ? `-${opt}` : ''}`, label: N.mab(name, opt ? N.mabOpt[opt] ?? opt : undefined),
+        // Görev YOLDAS-SIGMA: Size Shift'te sığmayan boy gizlenmez, nedeniyle soluk durur; ad ve boylar iki dilde İngilizce.
+        const boy = a.kind === 'resize';
+        return { key: `mab-${a.id}${opt ? `-${opt}` : ''}`, label: boy ? N.mab(a.en, t().atolyeUi.sizes[opt ?? ''] ?? opt) : N.mab(name, opt ? N.mabOpt[opt] ?? opt : undefined), ...(boy ? { goster: true } : {}),
           reason: !abilityReady(actor, a) ? N.mabNotReady : why(cmd) ?? undefined, ...(a.cost === 'bonus' ? { cost: 'bonus' as const } : {}),
           act: () => (cmd === crossCmd ? confirmCross(`mab-${a.id}:${ally}`, 'ally', () => run(cmd)) : run(cmd)) };
       });
@@ -4405,6 +4408,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
 
           <div className={`hud-corner bl${logOpen ? ' open' : ''}`}>
             <div className={`toasts${toastUstte ? ' ust' : ''}`} style={toastUstte ? { bottom: box.h - BILDIRIM_UST_PX } : undefined} aria-live="polite">
+              {!logOpen && !bossIntro && <YoldasNotu state={gosterilen} />}
               {!logOpen && toasts.map((t) => <div key={t.id} className={`toast${t.error ? ' error' : ''}${t.discovery ? ' discovery' : ''}`}>{t.text}</div>)}
             </div>
             {logOpen && (

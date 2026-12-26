@@ -145,6 +145,22 @@ function gemAbility(s: BattleState, c: Combatant): MonsterAbility[] {
   return [{ id: GEM_IMZA_ID, kind: 'gemImza', tr: n.tr, en: n.en, cost: 'bonus', ...(spec.recharge ? { recharge: spec.recharge } : {}) } as MonsterAbility];
 }
 
+/** Boy adları (iki dilde İngilizce). */
+export const BOY_ADI: Record<Combatant['size'], string> = { T: 'Tiny', S: 'Small', M: 'Medium', L: 'Large', H: 'Huge', G: 'Gargantuan' };
+/** Boy değiştirme (`resize`: Size Shift) bu tur kaç kez kullanıldı. */
+export function resizeUsed(state: BattleState, actor: Combatant, a: MonsterAbility): number {
+  const m = actor.traitTurns?.[`mab:${a.id}`], key = `${turnKey(state)}#`;
+  return m?.startsWith(key) ? Number(m.slice(key.length)) : 0;
+}
+/** Bu boya neden geçilemez (yoksa null): seçenek, turun hakkı, gövdenin yeri. Seçilen asıl boydur; süren Enlarge/Reduce kademesi üstüne eklenir (189+). */
+export function resizeProblem(state: BattleState, actor: Combatant, a: MonsterAbility, opt: string | undefined): string | null {
+  const to = (opt ?? '') as Combatant['size'];
+  if (!SIZE_ORDER.includes(to) || to === asilBoyut(actor) || !actor.pos) return `${a.tr}: başka bir boy seç.`;
+  if (resizeUsed(state, actor, a) >= (a.perTurn ?? 2)) return `${a.tr}: bu turdaki hakları bitti.`;
+  const yer = bodyFitProblem(state, { ...actor, size: adimliBoyut(to, actor.effects) }, actor.pos, [actor.id]);
+  return yer && `${BOY_ADI[to]} gövde buraya sığmıyor: ${/sığmıyor \((.+)\)\.?$/.exec(yer)?.[1] ?? yer}`;
+}
+
 /** Canavar tabanlı kâğıtta Rage sürerken büyü yeteneği kapalı. */
 const tabanBuyuKapali = (c: Combatant, a: MonsterAbility): boolean => !!c.tabanId && !!c.rage && a.kind === 'spell';
 /** Kullanılabilir mi (kullanım hakkı, şarj). */
@@ -293,6 +309,7 @@ export function executeMonsterAbility(state: BattleState, actor: Combatant, abil
   if (tabanBuyuKapali(actor, a)) return fail(`${a.tr}: Rage sürerken büyü yapılamaz.`);
   if (!abilityReady(actor, a)) return fail(`${a.tr}: kullanım hakkı yok ya da şarj olmadı.`);
   if (a.kind === 'gemImza') { const why = gemImzaProblem(state, actor); if (why) return fail(`${a.tr}: ${why}`); }
+  if (a.kind === 'resize') { const why = resizeProblem(state, actor, a, opt); if (why) return fail(why); }
   const events = abilityEvents(state, actor, a, targetId, targetHex, rng, opt, cross);
   if (!events.length) return fail(`${a.tr} şu an kullanılamaz (uygun hedef ya da koşul yok).`);
   const cost: BattleEvent[] = [];
@@ -519,15 +536,9 @@ export function abilityEvents(state: BattleState, actor: Combatant, a: MonsterAb
     }
     case 'resize': {
       // Görev KATALOG-GUC-TAM (109): Size Shift: boyut seçeneği; gövde şu anki çapada sığmalı; turda `perTurn` kez.
-      const to = (opt ?? '') as 'T' | 'S' | 'M' | 'L' | 'H' | 'G';
-      if (!SIZE_ORDER.includes(to) || to === asilBoyut(actor) || !actor.pos) return [];
-      const mark = `mab:${a.id}`;
-      const key = turnKey(state);
-      const used = actor.traitTurns?.[mark]?.startsWith(`${key}#`) ? Number(actor.traitTurns[mark]!.split('#')[1]) : 0;
-      if (used >= (a.perTurn ?? 2)) return [];
-      // Görev BOYUT-GERCEK (189+): seçilen asıl boyuttur; süren Enlarge/Reduce kademesi üstüne eklenir.
-      if (bodyFitProblem(state, { ...actor, size: adimliBoyut(to, actor.effects) }, actor.pos, [actor.id])) return [];
-      return [{ type: 'trait_turn', actorId: actor.id, trait: mark, key: `${key}#${used + 1}` },
+      const to = (opt ?? '') as Combatant['size'];
+      if (resizeProblem(state, actor, a, opt)) return [];
+      return [{ type: 'trait_turn', actorId: actor.id, trait: `mab:${a.id}`, key: `${turnKey(state)}#${resizeUsed(state, actor, a) + 1}` },
         { type: 'effect_added', targetId: actor.id, effect: { id: `k109:size:${actor.id}`, name: `${a.tr}: ${to}`, sourceId: actor.id, k109: { sizeTo: to } } as ActiveEffect }];
     }
     case 'ethereal': {

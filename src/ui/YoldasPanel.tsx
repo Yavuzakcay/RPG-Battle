@@ -4,7 +4,7 @@
  * seçim ve ad değiştirebildiği hâl (nedeni metin); `kapali`: hiçbir değişiklik yok (savaş sürüyor).
  */
 import { useEffect, useMemo, useState } from 'react';
-import { yoldasAdaylari, yoldasAdi, yoldasCanavari, yoldasGuclu, yoldasKarti, yoldasTuru, YOLDAS_TURLERI, type YoldasTuru } from '../app/yoldas';
+import { darHarita, yoldasAdaylari, yoldasAdi, yoldasCanavari, yoldasGuclu, yoldasKarti, yoldasTuru, YOLDAS_TURLERI, type YoldasTuru } from '../app/yoldas';
 import { monsterAvatar } from '../battle/avatar';
 import { loadMonsters, monstersLoaded } from '../data';
 import { t } from '../i18n';
@@ -23,6 +23,11 @@ export function yoldasGucu(monsterId: string): string | null {
   const g = gemYoldasOf(monsterId), G = t().yoldas.guc;
   if (!g) return null;
   return `${g.ad}: ${g.hat === 'gamma' ? G.gamma(String(forceBulwarkTempHp(g.evre))) : g.hat === 'sigma' ? G.sigma(radiantMendingDice(g.evre)) : g.hat === 'delta' ? G.delta(!sereneExhaustion(g.evre, 'kisa')) : G[g.hat]}`;
+}
+/** Gargantuan yoldaşın dar harita notu (seçme penceresi). */
+function DarNotu({ m }: { m: Parameters<typeof darHarita>[0] }) {
+  const d = darHarita(m);
+  return d && <small className="mute" data-testid="yoldas-dar">⤡ {d === 'sigmaz' ? t().yoldas.darSigmaz : t().yoldas.darKuculur}</small>;
 }
 /** Canavar verisi hazır mı (yüklenmediyse yükler). */
 export function useCanavarlar(): boolean {
@@ -43,6 +48,7 @@ function Satir(props: { y: Yoldas; secili: boolean; hazir: boolean; grup: string
         <strong>{yoldasAdi(y)}</strong>
         <small className="mute">{[y.ad ? m?.name : '', tur ? Y.turler[tur] : '', m ? Y.cr(m.cr) : '', m ? boy(m) : '', m && !y.olu ? Y.can(Math.min(m.hp, y.hp ?? m.hp), m.hp) : '', y.bitkinlik ? Y.bitkinlik(y.bitkinlik) : '', y.kaynak ? Y.hak : ''].filter(Boolean).join(' · ')}</small>
         {guc && <small>{guc}</small>}
+        {m && !y.olu && <DarNotu m={m} />}
         {y.olu ? <small className="kadro-olum">{olumMetni(y.olum)}</small> : !m ? <small className="error">{Y.kayitYok}</small> : !props.hazir && <small className="error">{Y.sifir}</small>}
         <span className="card-actions">
           {!y.olu && m && <label className="yoldas-sec"><input type="radio" name={props.grup} checked={props.secili} disabled={!props.hazir || !!props.kapali} onChange={props.onSec} /> {Y.gider}</label>}
@@ -83,7 +89,7 @@ function Ekle(props: { onEkle: (id: string) => void }) {
           return (
             <li key={m.id} className="yoldas-satir" data-testid="yoldas-aday">
               <AvatarBadge avatar={monsterAvatar(m)} size={36} title={m.name} />
-              <div className="yoldas-bilgi"><strong>{m.name}</strong><small className="mute">{Y.turler[x]} · {Y.cr(m.cr)} · {boy(m)} · HP {m.hp} · AC {m.ac}</small>{guc && <small>{guc}</small>}</div>
+              <div className="yoldas-bilgi"><strong>{m.name}</strong><small className="mute">{Y.turler[x]} · {Y.cr(m.cr)} · {boy(m)} · HP {m.hp} · AC {m.ac}</small>{guc && <small>{guc}</small>}<DarNotu m={m} /></div>
               <button type="button" className="ghost" data-yoldas={m.id} onClick={() => props.onEkle(m.id)}>{Y.ekle}</button>
             </li>
           );

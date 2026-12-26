@@ -1914,6 +1914,8 @@ export interface BattleState {
   turnIndex: number;
   combatants: Record<string, Combatant>;
   winner?: Side;
+  /** Görev YOLDAS-SIGMA: haritaya sığmadığı için bu savaşa giremeyen yoldaşların adları (yalnız gösterim; `yoldasYeri.ts`). */
+  yoldasBekleyen?: string[];
   /** Görev TESLIM (182+): savaş sonunda teslim olanlar için verilen karar ve verildiği an (hizalanmaya bir kez yazılır: `src/app/teslimSonuc.ts`). */
   teslimKarari?: { choice: import('./teslimSurum').TeslimKarari; zaman: string };
   /** Zar modu (Görev J): otomatik ya da fiziksel zar (yalnızca oyuncular / herkes). Eski kayıtta yok = otomatik. */

@@ -424,7 +424,7 @@ export const TR_EXTRA = {
     prizeRest: 'Ek kısa dinlenme', prizeRestDesc: 'Koşuda bir kısa dinlenme hakkı daha.', prizeRevive: 'Diriltme', prizeReviveDesc: 'Seçtiğin ölü 1 HP ile döner.',
     // AKIN-YOLDAS.
     companion: (ad: string) => `${ad} (yoldaş)`, companionNote: 'Yoldaş dinlenmiş kopyasıyla gelir; canı ve hakları savaştan savaşa taşınır. Düşmanlar ona göre artmaz. Karakterlerin hepsi düşünce savaş biter.',
-    companionStrong: 'Güçlü yoldaşla koşu oynanır ve eşya verir, ama en iyi dereceye yazılmaz.', companionStrongEnd: 'Güçlü yoldaşla oynandı: en iyi dereceye yazılmadı.', companionWaits: 'sahibi dönene dek savaşa gelmez', companionNoRoom: (harita: string) => `${harita} haritasına sığmıyor, o savaşta bekler`,
+    companionStrong: 'Güçlü yoldaşla koşu oynanır ve eşya verir, ama en iyi dereceye yazılmaz.', companionStrongEnd: 'Güçlü yoldaşla oynandı: en iyi dereceye yazılmadı.', companionWaits: 'sahibi dönene dek savaşa gelmez', companionNoRoom: (ad: string) => `${ad} bu haritaya sığmıyor, bu savaşta bekliyor`, companionTight: (boy: string) => `dar yer: ${boy} boyda girecek`,
     toWhom: 'Kime?', reviveWho: 'Kim dönsün?', take: 'Al',
     partyTitle: 'Parti', dead: 'ölü', down: 'baygın', hp: (n: number, max: number) => `${n}/${max} HP`, slots: (s: string) => `Büyü hakkı ${s}`, pact: (n: number) => `Pact ${n}`,
     drink: (ad: string) => `${ad} iç`, revive: (caster: string, spell: string, slot: number) => `${caster}: ${spell} ile dirilt (${slot}. seviye hak)`,
@@ -1017,6 +1017,7 @@ export const TR_EXTRA = {
   /** Görev MC2/MC3: çoklu sınıf oluşturucu sorunları (SRD 5.2.1 s. 24–26; yalnız tembel `rules/mcImpl.ts` okur, `IMc()`). */
   /** Görev YOLDAS-SAVAS: karakterin yoldaşları (kart, Game Master kurulumu, savaş). */
   yoldas: {
+    darSigmaz: 'Dar haritalara sığmayabilir', darKuculur: 'Dar haritaya küçülerek girer', notKapat: 'Notu kapat',
     fold: (n: number, giden: string | null): string => (n ? `Yoldaşlarım (${n})${giden ? ` · savaşa: ${giden}` : ''}` : 'Yoldaş ekle'),
     tek: 'Yoldaş', dugme: (kim: string, ad: string): string => `${kim}, yoldaşı ${ad}: değiştir`, dugmeBos: (kim: string): string => `${kim} için yoldaş seç`, pencere: (kim: string): string => `${kim}: yoldaşlar`, tamam: 'Tamam',
     gmTitle: 'Yoldaşlar', gmHelp: 'Yoldaş partide ayrı savaşçıdır, parti sınırına sayılmaz ve sahibinin oyuncusu yönetir. Odadaki oyunculara yoldaşı yalnız Game Master verir ya da alır.',
@@ -2281,7 +2282,7 @@ export const TR_EXTRA = {
       incapacitated: 'Etkisiz (Incapacitated): eylem, bonus eylem ve tepki yok; konsantrasyon kesilir',
       broken: 'Çökmüş (Moral 0): hareket ve eylem yok; ona saldırı avantajlı; bir dost toparlayabilir',
       bleeding: 'Kanıyor', restrained: 'Bağlandı (Restrained)', charmed: 'Büyülendi (Charmed)', frightened: 'Korkuyor (Frightened)',
-      exhaustion: (n: number) => `Bitkinlik ${n}`, flying: 'Uçuyor', mounted: 'Biniyor (bineğin üstünde)', ridden: 'Üstünde binici var', swallowed: (by: string) => `Yutuldu (${by} midesinde)`, swallowing: (who: string) => `Yuttu: ${who}`, hovering: 'Süzülüyor (yere değmez)', burrowed: 'Yer altında (kazarak): hedeflenemez', invisible: 'Görünmez (Invisible)', deafened: 'Sağır (Deafened)', readied: 'Hazır (Ready): tepkisini ayırdı', phase2: 'Faz 2: yarı canda güçlendi', phaseN: (n: number) => `Faz ${n}: boss yeni evresinde` },
+      exhaustion: (n: number) => `Bitkinlik ${n}`, flying: 'Uçuyor', dar: (boy: string) => `Dar yer: ${boy} boyda girdi, Size Shift ile büyüyebilir`, mounted: 'Biniyor (bineğin üstünde)', ridden: 'Üstünde binici var', swallowed: (by: string) => `Yutuldu (${by} midesinde)`, swallowing: (who: string) => `Yuttu: ${who}`, hovering: 'Süzülüyor (yere değmez)', burrowed: 'Yer altında (kazarak): hedeflenemez', invisible: 'Görünmez (Invisible)', deafened: 'Sağır (Deafened)', readied: 'Hazır (Ready): tepkisini ayırdı', phase2: 'Faz 2: yarı canda güçlendi', phaseN: (n: number) => `Faz ${n}: boss yeni evresinde` },
     outcome: { crit: 'Kritik', hit: 'İsabet', miss: 'Iska', saved: 'Kurtardı', failed: 'Kurtaramadı', resisted: 'Direndi', prone: 'Yere düştü',
       pushed: 'İtildi', escaped: 'Kurtuldu', stuck: 'Kurtulamadı', success: 'Başarılı', failure: 'Başarısız', jumped: 'Atladı', burned: 'Yandı', fell: 'Düştü' },
   },
