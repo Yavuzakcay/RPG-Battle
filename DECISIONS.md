@@ -22,6 +22,13 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Tabloda olmayan görünen haritalar** (seçenek çizilmez; kullanıcı kabul etti): Kara Malek Krateri'nin sekiz haritası (Ayaz Ocağı, Şimşek Santrali, Neon Arena, Çekirdek Taht, Savaş Dökümhanesi, Saat Kulesi, Vaat Edilen Bahçe, Yaşayan Laboratuvar).
 - **360 px kurulum ekranında önceden kalan üç taşma da düzeldi:** kadro düğmeli kâğıt boss satırı, zar modu menüsü, ezilen canavar arama kutusu.
 - **Denge ölçülmedi, ayar yapılmadı.** Doğrulama: typecheck, ilgili testler, aktarıcı denetimi, build (ana parça 490,18 / 500 kB), `check:harita` 187/187; uçtan uca `scripts/hazir-savas-e2e.mjs` ve Akın'ın tablo bölümü, telefon ve masaüstü. `check:ses` atlandı (ilgisiz).
+## TEMIZLIK: kullanılmayan görseller, belge görselleri ve ölü kod (2026-12-26; oyun, kural ve kayıt sürümü aynı)
+
+- **Rapor görselleri depoya girmez** (kullanıcı kararı): sohbette gösterilir. Bugüne kadarki 1030 belge görseli (387 MB) ve 24 zemin önizlemesi (`*-zemin.png`, 119 MB) silindi; aşağıdaki eski kayıtlarda geçen yolları git geçmişinden açılır. Üreten betikler ve bütün metinler (md, csv, json) yerinde.
+- **`public/`:** hiç çizilmeyen 52 dosya silindi (4 Volkan v2, 4 eski harita, 7 eski gaz, 8 duman dokusu, 2 eski varil, 11 efekt şeridi, 16 simge). Kesim tablosunda adları durur, `atla` yüzünden kesilmez (ikon sayfalarında da); ham sayfaları `assets-ham/efekt/`'te.
+- **Bekleyen:** 144 çalgı ikonu, eşyaları eklenecek.
+- **Yeni test** `src/app/kullanilmayanPublic.test.ts`: `public/`'te oyunun anmadığı görsel, ses ya da video kalırsa kırmızı (karakter jetonları ve dünya karoları hariç).
+- **Ölü kod:** `celestialEnabled` (Celestial K49'dan beri kalıcı ırk) ve yinelenen `npm run efekt-tablosu` kalktı; `buyu-efekt-tablosu` aynı.
 
 ## METIN-DUZELT PR E: itilme koruması Shove ve sürüklemede de; kalan güçlerin tablosu (2026-12-26; kural sürümü 206, kayıt sürümü aynı)
 
