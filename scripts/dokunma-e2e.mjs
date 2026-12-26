@@ -218,13 +218,17 @@ try {
   if (bolum('sihirbaz')) {
   // 8) Sihirbazdan çıkış: değişiklik yoksa sormaz; varsa ‹ ve geri tuşu sorar, vazgeçince değişiklik durur.
   const soru = () => p.locator('[data-testid="cikis-soru"]').count();
-  const yeniKarakter = async () => { await p.getByRole('button', { name: 'Yeni karakter' }).tap(); await p.waitForSelector('.wiz-back'); await p.waitForTimeout(300); };
+  const yeniKarakter = async () => { await p.getByRole('button', { name: 'Yeni karakter' }).tap(); await p.tap('[data-testid="sifirdan"]'); await p.waitForSelector('.quick-build .wiz-back'); await p.waitForTimeout(300); };
+  // Hızlı kurdan önce ilk seçime ("Hazır karakter" / "Sıfırdan yarat"), oradan listeye dönülür.
   await p.goto(url);
   await p.locator('.home-card.player').tap();
   await yeniKarakter();
   await p.tap('.wiz-back');
+  await p.tap('.ilk-secim .wiz-back');
   await p.waitForSelector('.wiz-back', { state: 'detached' });
   await yeniKarakter();
+  await geri();
+  await p.waitForSelector('.ilk-secim');
   await geri();
   bekle(await p.locator('.wiz-back').count() === 0, 'değişiklik yokken geri tuşu sihirbazdan çıkmadı');
   await yeniKarakter();

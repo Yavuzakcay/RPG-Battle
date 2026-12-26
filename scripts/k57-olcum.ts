@@ -4,7 +4,7 @@
  *  - acilis: sayfa açılışından giriş menüsünün (Oyuncu/Game Master kartları) görünmesine;
  *  - oyuncu: "Oyuncu" kartına dokunuştan karakter listesine (sınıf + büyü verisi hazır); oyuncu15: giriş menüsü göründükten
  *    1,5 sn sonra dokununca (yeni sayfa);
- *  - sihirbaz: "Yeni karakter"den oluşturucunun ilk adımına (tembel Builder parçası); sihirbaz15: listeye girdikten 1,5 sn
+ *  - sihirbaz: "Yeni karakter"den oluşturucunun ilk seçimine (tembel Builder parçası); sihirbaz15: listeye girdikten 1,5 sn
  *    sonra (Oyuncu ekranındaki önyükleme ipucunun etkisi; yeni sayfa, boş önbellek);
  *  - gm: "Game Master" kartından harita seçicisine (canavar verisi + Game Master parçası);
  *  - savas: Game Master'da "Savaşa başla"dan savaş ekranının (.mb-stage) çizilmesine.
@@ -56,14 +56,14 @@ async function once(p: (typeof PROFILES)[number]): Promise<Record<string, number
   await page.waitForSelector('button.role.player', { timeout: 60_000 });
   await page.waitForTimeout(1500);
   r.oyuncu15 = await timed(page, () => page.click('button.role.player'), 'text=Yeni karakter');
-  r.sihirbaz = await timed(page, () => page.click('text=Yeni karakter'), 'main.builder');
+  r.sihirbaz = await timed(page, () => page.click('text=Yeni karakter'), '.ilk-secim');
   // Kullanıcı listeye bir an bakar: 1,5 sn sonra ikinci giriş (önyükleme ipucunun etkisi).
   await page.goto(url);
   await page.waitForSelector('button.role.player', { timeout: 60_000 });
   await page.click('button.role.player');
   await page.waitForSelector('text=Yeni karakter', { timeout: 60_000 });
   await page.waitForTimeout(1500);
-  r.sihirbaz15 = await timed(page, () => page.click('text=Yeni karakter'), 'main.builder');
+  r.sihirbaz15 = await timed(page, () => page.click('text=Yeni karakter'), '.ilk-secim');
   await page.goto(url);
   await page.waitForSelector('button.role.gm', { timeout: 60_000 });
   r.gm = await timed(page, () => page.click('button.role.gm'), '[data-region]');

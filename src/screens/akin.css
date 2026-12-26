@@ -131,3 +131,5 @@
   .akin-yol li + li { margin-left: 10px; }
   .akin-yol li + li::before { width: 10px; }
 }
+/* Görev HAZIR-24: kurulumdan yeni karakter (koşunun seviyesi önerilir). */
+.akin-yeni { min-height: 44px; }

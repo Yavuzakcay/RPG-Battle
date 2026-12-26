@@ -18,7 +18,7 @@ import { girdiAdi, silahGirdileri, yuvaDuzelt } from '../rules/kusanma';
 import { metamagicProblem } from '../battle/sorcerer';
 import type { BattleState, Combatant } from '../battle/types';
 import { levelCapOf, pickSpells, spellCondition, spellOffCombat } from './spellReco';
-import { backgroundPattern, expertiseKit, needsSubclass, settleAdvancements, spellLimits, withSkills, type CharacterIssue, type SavedCharacter } from '../rules/builder';
+import { backgroundPattern, expertiseKit, featSkillCount, needsSubclass, otherSkillsOf, settleAdvancements, spellLimits, withSkills, type CharacterIssue, type SavedCharacter } from '../rules/builder';
 import { bareScores, proficientSkills, sheetArmorProficient, spellSlotsFor } from '../rules/stats';
 import { eligibleCantrips, invocationKit, invocationSlots, parseInvocation } from '../rules/invocations';
 import { genderVisible, packExperimental } from '../rules/subclasses';
@@ -319,7 +319,7 @@ export const isAutoBackground = (c: SavedCharacter): boolean => !c.sheet.backgro
  * büyüleriyle aynı yardımcıdan (`pickSpells`), sınıfın kendi büyülerinde olmayan kullanım alanları önce; yetenek sınıfın büyü
  * yeteneği (INT/WIS/CHA ise). Var olan eksiksiz seçime dokunulmaz.
  */
-function withMagicInitiate(c: SavedCharacter): SavedCharacter {
+export function withMagicInitiate(c: SavedCharacter): SavedCharacter {
   const mi = magicInitiateOf(c.sheet);
   if (!mi || (mi.cantrips.length >= 2 && mi.spell)) return c;
   const opt = magicInitiateOptions(mi.list);
@@ -440,12 +440,12 @@ function withPactWeapon(s: CharacterSheet): CharacterSheet {
   return best ? { ...s, pactWeapon: best.ad } : s;
 }
 
-/** Sınıf becerileri hakka göre: dokunulmamış öneri yenilenir, oyuncunun seçimleri kalır ve eksiği önerilenle tamamlanır. */
+/** Sınıf becerileri hakka göre: dokunulmamış öneri yenilenir, oyuncunun seçimleri kalır ve eksiği önerilenle tamamlanır; hak azaldıysa sondakiler düşer. */
 function fillSkills(before: SavedCharacter, c: SavedCharacter): Skill[] {
   const s = c.sheet;
   const rec = recommendedSkills(s.classId, s.level, s.subclassId, backgroundSkills(s));
   if (isAutoSkills(before)) return rec;
-  return [...c.classSkills, ...rec.filter((k) => !c.classSkills.includes(k)).slice(0, Math.max(0, rec.length - c.classSkills.length))];
+  return [...c.classSkills, ...rec.filter((k) => !c.classSkills.includes(k))].slice(0, rec.length);
 }
 
 /** Boş alt sınıf önerilir (yalnız boşken). Çoklu sınıfta alt sınıf sınıf başına (Sınıflar paneli); `subclassId` tek başına yazılmaz. */
@@ -458,7 +458,7 @@ function withSubclass(c: SavedCharacter): SavedCharacter {
 }
 
 /** Metamagic ve Invocation hakları (boş ya da dokunulmamışsa öneri, oyuncunun listesinde yalnız eksik). */
-function withCountedChoices(c: SavedCharacter, before?: SavedCharacter): SavedCharacter {
+export function withCountedChoices(c: SavedCharacter, before?: SavedCharacter): SavedCharacter {
   let s = c.sheet;
   const was = before?.sheet.classId === s.classId ? before.sheet : undefined;
   // Büyüler dokunulmamışsa bu adımda yeniden önerilecek: seçenekler o listeye göre.
@@ -551,7 +551,7 @@ function withKit(c: SavedCharacter): SavedCharacter {
 }
 
 /** Görev ONERI-ROL: ustalık seçimleri kalır, boş hak dolar (hak hiç boş kalmaz); seviye düşünce fazlası yalnız dokunulmamış öneride çıkar. */
-function withMasteries(c: SavedCharacter, before?: SavedCharacter): SavedCharacter {
+export function withMasteries(c: SavedCharacter, before?: SavedCharacter): SavedCharacter {
   const cur = c.sheet.weaponMasteries ?? [];
   const count = masteryRight(c.sheet)?.count ?? 0;
   if (cur.length === count || (cur.length > count && !(before && sameSet(cur, recommendedMasteries(before.sheet))))) return c;
@@ -563,7 +563,7 @@ function withMasteries(c: SavedCharacter, before?: SavedCharacter): SavedCharact
 const SPECIES_SKILL_PREF: Skill[] = ['perception', 'insight', 'survival', 'athletics', 'stealth', 'acrobatics'];
 export function withSpeciesSkills(c: SavedCharacter): SavedCharacter {
   const s = c.sheet;
-  if (!backgroundOf(s)) return c;
+  if (!backgroundOf(s)) return withFeatSkills(c);
   const sc = speciesSkillChoice(s);
   const need = sc?.count ?? 0;
   const taken = new Set<Skill>([...backgroundSkills(s), ...c.classSkills]);
@@ -571,7 +571,20 @@ export function withSpeciesSkills(c: SavedCharacter): SavedCharacter {
   const kept = c.otherSkills.filter(ok).slice(0, need);
   const pool = [...SPECIES_SKILL_PREF, ...SKILL_IDS].filter((k, i, a) => a.indexOf(k) === i && ok(k) && !kept.includes(k));
   const next = [...kept, ...pool.slice(0, Math.max(0, need - kept.length))];
-  return next.length === c.otherSkills.length && next.every((k, i) => k === c.otherSkills[i]) ? c : { ...c, otherSkills: next };
+  return withFeatSkills(next.length === c.otherSkills.length && next.every((k, i) => k === c.otherSkills[i]) ? c : { ...c, otherSkills: next });
+}
+
+/** Görev HAZIR-24: Skilled feat'inin (geçmişten) becerileri önerilir: geçerli seçimler kalır, başka kaynaktan zaten gelen
+ * beceri çıkar, boş hak sınıfın beceri sırasıyla dolar. Skilled yoksa dokunulmaz. */
+function withFeatSkills(c: SavedCharacter): SavedCharacter {
+  const need = featSkillCount(c);
+  if (need === 0) return c;
+  const taken = new Set<Skill>([...backgroundSkills(c.sheet), ...c.classSkills, ...otherSkillsOf(c)]);
+  const cur = c.featSkills ?? [];
+  const kept = cur.filter((k, i) => !taken.has(k) && cur.indexOf(k) === i).slice(0, need);
+  const pool = [...(SKILL_PRIO[c.sheet.classId] ?? []) as Skill[], ...SPECIES_SKILL_PREF, ...SKILL_IDS].filter((k, i, a) => a.indexOf(k) === i && !taken.has(k) && !kept.includes(k));
+  const next = [...kept, ...pool.slice(0, need - kept.length)];
+  return sameSet(cur, next) ? c : { ...c, featSkills: next };
 }
 
 /** Görev BECERI-SRD (D12): eksik uzmanlık hakları yetkin becerilerden önerilir (önce listeyle sınırlı haklar, sonra sınıfın
@@ -617,7 +630,8 @@ export function withSuggestions(c0: SavedCharacter, takenNames: readonly string[
     : bgDone;
   // Görev ONERI-ROL: önce sınıfın büyüleri, sonra Magic Initiate (öneriyse) kalan kullanım alanlarından; donanım son puanlara göre.
   const scored: SavedCharacter = { ...withBg, sheet: { ...withRecommendedAsi(withBg.sheet), magicInitiate: s.magicInitiate } };
-  const armed = isAutoKit(next) ? withKit(scored) : scored;
+  // Görev HAZIR-24: hazır gelen donanımda yalnız boş ustalık hakkı dolar.
+  const armed = isAutoKit(next) ? withKit(scored) : withMasteries(scored);
   return withExpertise(withSpeciesSkills(withMagicInitiate(withSpells(armed))));
 }
 
