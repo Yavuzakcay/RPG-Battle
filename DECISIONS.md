@@ -2,6 +2,19 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## YOLDAS-DUDUK: yoldaş düdükle çağrılır (2026-12-26; kural sürümü 214, kayıt 47, oda protokolü aynı)
+
+- **Yoldaş savaşa kendiliğinden gelmez.** 16 düdük (SRD Figurine of Wondrous Power kalıbı, uyum istemez, her sınıf kullanır): genel beş düdük CR sınırıyla (1/2, 2, 4, 6, sınırsız) 90 hayvan ve 50 füzyon; beş taş ejderha hattı; Chromatic ve Metallic Whistle; dört tek yaratık. Evre seviyeleri 5, 10, 15, 20; tek yaratıklar 20.
+- **Çağırma:** Magic eylemi, 60 ft içinde görülen boş yer, karakter başına savaşta bir kez. Sığmıyorsa eylem ve hak yanmaz. Yoldaş sahibinin hemen ardından oynar, 0 HP'de düdüğe döner, partiyi ayakta tutmaz.
+- **İzin (kullanıcı kararı):** Game Master savaşında ve odada yalnız Game Master'ın verdiği yaratık çağrılır; varsayılan hiçbiri. Akın'da ve odasız Hazır savaş seçiminde izin aranmaz. Odasız kurulan öbür Game Master savaşı "Game Master'lı" sayılır, izin ister. Denetim komutun işlendiği yerde.
+- **Özel düdük sahipliktir:** yaratığının canı ve hakları savaşlar arasında kalır; düştüyse uzun dinlenmeye dek çağrılamaz. Hayvan ve füzyon her savaşta dinlenmiş gelir.
+- **Boss olarak yazılmış yaratıklar yoldaşken** fazsız, takviyesiz, in olaysız; efsanevi eylemini kullanır. Alan gücünü yalnız düşmana değiyor, dosta ve kendine değmiyorsa kullanır. Düşman hâlleri aynı. Gonca-i Bükrek'in kıvrımları yalnız savaş başında kurulduğu için yoldaşta yok (kullanıcıya bildirildi, zorlanmadı).
+- **Yapay zekânın oynattığı yoldaş neden saldırmıyordu:** partide olduğu için karakter gibi (silah ve büyü listesiyle) düşünülüyordu, ikisi de boştu. Artık canavar gibi oynar. Yapay zekâ kendi oynarken ciddi savaşta ilk iki turda, sığan en güçlü altı yaratıktan duruma uyanı çağırır.
+- **Akın:** dinlenmiş kopya; Diriltme'de yoldaş yok; derece yalnız güçlü yoldaş gerçekten çağrıldıysa yazılmaz (düdüğü taşımak yetmez).
+- **Eski kayıt:** hayvan ve füzyonlar adıyla sık çağrılanlara, en güçlüsüne yeten genel düdük bir kez; taş ejderha ve Dragon of Hexonia sahibine kendi düdüğü, evresi seviye aranmadan kalır; ölü ejderha "uzun dinlenme gerekir"; eski yoldaşlar izinli sayılır. 213 ve altında başlamış savaş aynen.
+- **YOLDAS-SIGMA'dan kalkan:** "bu savaşta bekliyor", savaş öncesi sığmama uyarıları ve başlangıç alanı araması; aynı bilgi çağırma penceresinde.
+- Görünüm: yoldaşın jetonu kendi boyunda (eskiden partide hep orta boy) ve soluk değil; çağırma yeri ekran dışındaysa kamera gösterir. Odada savaş ekranı açılırken gelen olay kaçabiliyordu (oyuncu kurulumda kalıyordu); ekran artık abone olurken güncel hâli alır. Denge ölçülmedi (kullanıcı kararı).
+
 ## YOLDAS-SIGMA: iri yoldaş dar haritada sessizce kaybolmaz (2026-12-26; kural, kayıt ve oda sürümü aynı)
 
 - **Tek yol:** yoldaşın savaşa girişi `src/battle/yoldasYeri.ts` `yoldasGirisi(state, c, yakin, uzak)`: sığdığı boyu ve yeri bulur, boyunu değiştirir ya da neden giremediğini söyler. Akın, Game Master savaşı ve oda aynı kurulumdan (`createMapBattle`) geçer; savaşın aşamasına bakmadığı için savaş ortasında gelen yoldaş da kullanabilir.
