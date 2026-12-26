@@ -2,6 +2,20 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## ALT-SINIF-ESYA: alt sınıfın yadigârı, silahı ve zırh görünümü hazır gelir (2026-12-26; kural, kayıt ve oda sürümü aynı)
+
+- **Yadigâr kayda yazılmaz**, alt sınıftan türer: eski karakterde de vardır, alt sınıfla değişir. Alt sınıf 3. seviyede açıldığı için 1–2. seviyede bölüm çizilmez; çoklu sınıfta her alt sınıfınki görünür.
+- **Silah ya da kalkan biçimli yadigâr** taşınan ilk uygun eşyanın adı ve ikonu olur; zar ve hasar aynı, altında gerçek adı yazar. Kendi adı olan büyülü eşya değişmez.
+- **Sınıf silahı** "Büyülü eşyalarla" açıkken önerilir (yeni karakterde açık gelir, Donanım'da kapatılır). Yerini aldığı düz silah listeden çıkar; yan silah ve yadigâr silahı kalır. Oyuncu bir silahı değiştirdiyse öneri seviye atlayınca da dokunmaz.
+- **Önerilmeyenler (31 alt sınıf):** Fighter 11 ve Paladin 10 (önerilen donanım kalkanlı ya da yaylı, aileleri iki elli mızrak ve kılıç), Warlock 10 (Pakt Kılıcı yalnız Pact of the Blade ile; önerilen Invocation'larda bu yalnız Kargışçı'da var).
+- **Keskin Ezgi Kılıcı** önerilen donanıma konmadı; karakter tek elli kılıç taşırsa görünür, sınıf asası önerilir.
+- **Varis Yolu** kalkanlı donanım önerisi aldı (Ata Kalkanı).
+- **Zırh çizimi** evrelerinde L6 ve L7'nin alt sınıfa özel çizimi olmayan alt sınıf sınıfın genel çizimini kullanır.
+- **Hazır 30:** 15 karakter sınıf silahına geçti. Silahını koruyan 15: balta, çekiç, yay, kılıç ve çift silah tipleri ile paktı olmayan iki warlock. Geçenlerde sınıf silahı nadirliğinin ilk eşyası sayılır; toplam eşya sayısı aynı kaldı, uyum sınırı için birkaç uyumlu eşya uyumsuzla değişti.
+- **Weapon Mastery önerisi** hak yetmeyince önce sınıf silahına, sonra listenin ilk silahına gider (eskiden veri sırasıydı: Paladin'de Longsword yerine Javelin çıkıyordu).
+- Kâğıttan kurulan düşman ve boss bu görünümü almaz.
+- Test `src/screens/altSinifEsya.test.tsx` (121 alt sınıf × 3, 5, 11, 20. seviye). Denge ölçülmedi.
+
 ## YOLDAS-SIGMA: iri yoldaş dar haritada sessizce kaybolmaz (2026-12-26; kural, kayıt ve oda sürümü aynı)
 
 - **Tek yol:** yoldaşın savaşa girişi `src/battle/yoldasYeri.ts` `yoldasGirisi(state, c, yakin, uzak)`: sığdığı boyu ve yeri bulur, boyunu değiştirir ya da neden giremediğini söyler. Akın, Game Master savaşı ve oda aynı kurulumdan (`createMapBattle`) geçer; savaşın aşamasına bakmadığı için savaş ortasında gelen yoldaş da kullanabilir.
