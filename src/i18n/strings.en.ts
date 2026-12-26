@@ -1197,7 +1197,7 @@ export const en: Strings = {
     },
     shield: '+2 AC', shieldDetail: 'Shield: +2 AC. Takes one hand; turns off a Monk\'s Unarmored Defense.',
     category: { simple: 'simple', martial: 'martial' },
-    damageType: { slashing: 'slashing', piercing: 'piercing', bludgeoning: 'bludgeoning' } as Record<string, string>,
+    damageType: { slashing: 'slashing', piercing: 'piercing', bludgeoning: 'bludgeoning', fire: 'fire', cold: 'cold', acid: 'acid', poison: 'poison', lightning: 'lightning', thunder: 'thunder', necrotic: 'necrotic', radiant: 'radiant', force: 'force', psychic: 'psychic' } as Record<string, string>,
     melee: 'melee', ranged: 'ranged',
     prop: {
       finesse: 'Finesse', light: 'Light', heavy: 'Heavy', twoHanded: 'Two-Handed', reach: 'Reach', thrown: 'Thrown', loading: 'Loading',
