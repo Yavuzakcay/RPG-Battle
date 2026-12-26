@@ -261,9 +261,9 @@ export function EquipmentStep({ sheet: s, set, carryRule, eskiEsya = [] }: { she
               return (
                 <li key={w.name} className="eq-row on" data-esya={w.id}>
                   <EsyaIkonu id={w.id} />
-                  <span className="eq-main"><b>{w.name}<RecoTag show={!!reco?.weapons.includes(w.name)} /></b><small>{weaponLine(w)}</small>{lb(w.weight)}</span>
+                  <span className="eq-main"><b>{w.name}<RecoTag show={!!reco?.weapons.includes(w.name)} /></b><small>{weaponLine(w)}</small>{lb(w.weight)}
+                    {right && eligible.has(w.id) && <span className="eq-eylem">{yildiz(w.id)}</span>}</span>
                   <InfoPop text={weaponTip(w)} />
-                  {yildiz(w.id)}
                   <button className="ghost eq-remove" aria-label={W.removeItem(w.name)} onClick={() => setWeapon(w, false)}>×</button>
                 </li>
               );

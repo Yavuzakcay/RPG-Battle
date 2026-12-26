@@ -1842,6 +1842,7 @@ export const en: Strings = {
     },
   },
   battle: {
+    hasarSoz: (tur: string): string => `${tur} damage`,
     egitim: {
       atla: 'Skip', bitir: 'Finish', tekrar: 'Try again', ilerleme: (n: number, top: number) => `Step ${n}/${top}`,
       ipucu: {

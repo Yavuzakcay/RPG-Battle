@@ -51,6 +51,7 @@ import { lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState, 
 import { createPortal } from 'react-dom';
 import { SHEET_BAR_H, TOP_STRIP_H, isPortraitPhone, portraitScaleScreen, sheetOpenFor, sheetOpenHeight, stageBox } from './ui/battleLayout';
 import { EsyaIkonu } from './ui/EsyaIkonu';
+import { hasarAdi, hasarMetni } from './ui/equipmentText';
 import { groupName } from './ui/heldItemName';
 import type { Spell } from './data';
 import { resourceLeft, type AttackOption, type BattleEvent, type BattleState, type Combatant, type Command, type CunningOption } from './battle';
@@ -497,10 +498,10 @@ function Drawer(props: { /** Çizilen hâli (GORUNUM-SIRASI: zar dönerken eski 
       {/* Görev KUSANMA PR 2: giyilen büyülü zırh ve kalkan kendi adı ve ikonuyla. */}
       {c.giyilen && <p className="giyilen">{c.giyilen.map((x) => <span key={x.id}><EsyaIkonu id={x.id} size={22} /> {x.ad}</span>)}</p>}
       {c.weaponOptions.length > 0 && (
-        <ul>{c.weaponOptions.map((o) => <li key={o.label}>{((id) => id && <EsyaIkonu id={id} size={22} />)(silahIkonu(o.weaponId))} {D.weapon(motorText(o.label), mod(o.attackBonus), o.damage, o.damageType ?? '', o.range ? D.range(o.range[0], o.range[1]) : D.reach(o.reachFt ?? 5))}</li>)}</ul>
+        <ul>{c.weaponOptions.map((o) => <li key={o.label}>{((id) => id && <EsyaIkonu id={id} size={22} />)(silahIkonu(o.weaponId))} {D.weapon(motorText(o.label), mod(o.attackBonus), o.damage, hasarAdi(o.damageType ?? ''), o.range ? D.range(o.range[0], o.range[1]) : D.reach(o.reachFt ?? 5))}</li>)}</ul>
       )}
       {c.attacks.length > 0 && (
-        <ul>{c.attacks.map((a, i) => <li key={i}>{attackLabel(a)}: {a.save ? `DC ${a.save.dc} ${a.save.ability.toUpperCase()}` : mod(a.bonus)} · {a.text}{a.repeat > 1 ? ` ×${a.repeat}` : ''}</li>)}</ul>
+        <ul>{c.attacks.map((a, i) => <li key={i}>{attackLabel(a)}: {a.save ? `DC ${a.save.dc} ${a.save.ability.toUpperCase()}` : mod(a.bonus)} · {hasarMetni(a.text)}{a.repeat > 1 ? ` ×${a.repeat}` : ''}</li>)}</ul>
       )}
       {c.spellNames.length > 0 && <p>{D.spells(c.spellNames.join(', '))}</p>}
       {/* Görev K3: soy yetenekleri ("Drow: Faerie Fire"); oyunda olmayan ya da kısmi olanda ⓘ ipucu. */}

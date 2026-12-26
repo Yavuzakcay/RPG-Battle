@@ -4,7 +4,8 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { startBattle } from '../battle';
 import { combatantFromSheet } from '../battle/create';
 import { mk } from '../battle/fixtures';
-import { items } from '../data';
+import { items, loadMonsters } from '../data';
+import { hasarMetni, itemSummary } from '../ui/equipmentText';
 import { setLang, t } from '../i18n';
 import { executeJourney, replayJourney } from '../journey/engine';
 import type { JourneyCommand, JourneyEvent, JourneyState } from '../journey/types';
@@ -101,6 +102,20 @@ describe('kart paneli ve Akın', () => {
     // Çantada olmayan yeniden kuşanılmaz.
     expect(yap(giy).ok).toBe(false);
     expect(replayJourney(olaylar)).toEqual(simdi());
+  });
+});
+
+describe('hasar türü oyuncunun dilinde', () => {
+  const TUR = /\b(slashing|piercing|bludgeoning|fire|cold|acid|poison|lightning|thunder|necrotic|radiant|force|psychic)( damage)?\b/i;
+  it('eşya özeti ve canavar saldırısı Türkçede çevrili, İngilizcede aynen', async () => {
+    const saldirilar = (await loadMonsters()).flatMap((m) => m.attacks.map((a) => a.damage)).filter((d) => / damage\b/.test(d));
+    expect(saldirilar.length).toBeGreaterThan(300);
+    expect(hasarMetni('7 (2d6) Fire damage plus 3 (1d6) Slashing damage.')).toBe('7 (2d6) ateş hasarı artı 3 (1d6) kesici hasar.');
+    expect(hasarMetni('5 (1d10) Cold, Fire, or Lightning damage.')).toBe('5 (1d10) soğuk, ateş ya da yıldırım hasarı.');
+    expect(saldirilar.map(hasarMetni).filter((x) => new RegExp(TUR.source.replace('( damage)?', ' damage'), 'i').test(x))).toEqual([]);
+    for (const it of items.filter((i) => i.onHit && i.onHit.dice !== '0')) expect(itemSummary(it).split(' · ').find((x) => x.startsWith('isabette')), it.id).not.toMatch(TUR);
+    setLang('en');
+    expect(saldirilar.map(hasarMetni)).toEqual(saldirilar);
   });
 });
 

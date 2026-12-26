@@ -258,7 +258,7 @@ npm run srd:canavar    # Görev D1: SRD canavar stat blokları → data/srd/mons
   - Denge ölçümü yalnızca yeni parti eklenen görevlerde ve 100 tohumla; 200 tohum, eski partilerin tam ölçümü ve düşman listesi düzeltme denemeleri yapılmaz, aralık dışı satırlar `harita/belgeler/DENGE.md`'ye yazılır. Ortak motor değişirse yalnızca 3–4 senaryolu hızlı regresyon. Ekran görüntüsü yalnızca arayüz değişen görevlerde ve tek görüntü. Tam ölçüm, düzeltme ve optimizasyon "Dungeondex öncesi tam test turu" görevine kalır; kullanıcı o görevi verene kadar yapılmaz.
 - **Kararlar** `DECISIONS.md`'ye yazılır, en yeni karar en üstte. Denge ölçümleri `harita/belgeler/DENGE.md`'ye.
 - **Commit mesajı tırnak içinde verilir:** `git commit -m "Kısa açıklama"`.
-- Rapor kısa tutulur; arayüz değişikliklerinde ekran görüntüsü alınır.
+- Rapor kısa tutulur; arayüz değişikliklerinde ekran görüntüsü alınır. Rapor görüntüsü depoya girmez, sohbette gösterilir (kullanıcı kuralı 2026-12-26).
 
 ## Yasaklar
 

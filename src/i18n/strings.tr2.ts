@@ -1467,6 +1467,8 @@ export const TR_EXTRA = {
     grappleEscape: (a: string, skill: string, d20: string, total: number, dc: number, ok: boolean) => `${a} kaçmaya çalıştı: ${skill} zar ${d20}, toplam ${total} / DC ${dc}: ${ok ? 'kurtuldu' : 'kurtulamadı'}.`,
   },
   battle: {
+    /** Hasar türü söz içinde: "ateş hasarı", "kesici hasar" (canavar saldırısı, çekmece). */
+    hasarSoz,
     /** Görev ILK-SAVAS: eğitim şeridi (adım başına tek cümle). */
     egitim: {
       atla: 'Atla', bitir: 'Bitir', tekrar: 'Yeniden dene', ilerleme: (n: number, top: number) => `Adım ${n}/${top}`,

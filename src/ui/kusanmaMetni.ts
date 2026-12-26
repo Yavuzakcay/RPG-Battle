@@ -2,11 +2,11 @@
 import { armor, weapons, type Item } from '../data';
 import { kalkanAc, kusanmaTuru, silahKarti, zirhKarti, type KusanmaSatiri } from '../rules/kusanma';
 import { t } from '../i18n';
-import { armorSummary } from './equipmentText';
+import { armorSummary, hasarAdi } from './equipmentText';
 
 const hasar = (zar: string, bonus: number, tur: string, menzilli: boolean): string => {
   const e = t().equip;
-  return `${zar}${bonus ? ` +${bonus}` : ''} ${e.damageType[tur] ?? tur} · ${menzilli ? e.ranged : e.melee}`;
+  return `${zar}${bonus ? ` +${bonus}` : ''} ${hasarAdi(tur)} · ${menzilli ? e.ranged : e.melee}`;
 };
 /** Büyülü eşya; `taban` seçilmemişse yalnız bonus. */
 export function kusanmaDegeri(it: Item, taban: string | null): string {
