@@ -35,6 +35,8 @@ export function goalPreset(kind: 'defeat' | 'escape' | 'survive', size: { cols: 
  */
 export function OneriHedef(props: {
   oneri: NonNullable<BattleMap['oneriHedef']>; mapId: string; objects: Array<{ id: string; kind: string }>; acik: boolean;
+  /** HAZIR-SAVAS: hazır savaşın görevi: kendi etiketi ve taslağı. */
+  gorev?: { label: string; taslak: () => GoalsDraft };
   onChange: (next: GoalsDraft | undefined) => void;
 }) {
   const O = t().gm.oneriHedef;
@@ -47,8 +49,8 @@ export function OneriHedef(props: {
   const satir = [...adet].map(([x, n]) => (n > 1 ? `${x} ×${n}` : x));
   return (
     <div className={`oneri-hedef${props.acik ? ' acik' : ''}`} data-testid="oneri-hedef">
-      <button type="button" aria-pressed={props.acik} onClick={() => props.onChange(props.acik ? undefined : oneriTaslagi(goals, props.mapId))}>
-        {props.acik ? '✓' : '◎'} {O.label}: <b>{props.oneri.ad[getLang()]}</b></button>
+      <button type="button" aria-pressed={props.acik} onClick={() => props.onChange(props.acik ? undefined : props.gorev?.taslak() ?? oneriTaslagi(goals, props.mapId))}>
+        {props.acik ? '✓' : '◎'} {props.gorev?.label ?? O.label}: <b>{props.oneri.ad[getLang()]}</b></button>
       <small className="mute">{satir.join(' · ')}. {props.acik ? O.on : O.off}</small>
     </div>
   );

@@ -25,7 +25,7 @@ import { currentStatus, fullStatus, isRested, longRestStatus } from '../rules/ch
 import { MAX_LEVEL, changeLevel } from '../app/levelChange';
 import { statusBlock } from '../app/partyStatus';
 import { bossMapsOf, KAGIT_GRUPLARI, kagitBosslar, sheetFoeCr } from '../app/sheetFoe';
-import { kadroHayvanlari, kadroSayaclari, kadroSecimi, mahserKadrosu, tekBasina, VARSAYILAN_KAGIT, VARSAYILAN_SECIM } from '../app/kadro';
+import { type DusmanSecimi, kadroHayvanlari, kadroSayaclari, kadroSecimi, mahserKadrosu, tekBasina, VARSAYILAN_KAGIT, VARSAYILAN_SECIM } from '../app/kadro';
 import { bossSirasi, finalHaritasi } from '../app/bossSirasi';
 import { regenWarning } from '../battle/encounterWarn';
 import { planDifficulty } from '../app/karsilasmaZorluk';
@@ -44,6 +44,7 @@ import { motorText } from '../ui/motorText';
 import { haritaAdi } from '../ui/haritaAdi';
 import type { Session } from '../ui/session';
 import type { Combatant } from '../battle';
+import { seededRng } from '../rules/dice';
 import { DICE_MODES, type DiceMode } from '../rules/manualDice';
 import { useDiceFlow, type RemoteAsker } from '../ui/diceFlow';
 import { uzakSorucu } from './odaCanli';
@@ -53,13 +54,16 @@ import { RoomRules } from '../ui/settings/RoomRules';
 import { Fold } from '../ui/settings/SegRow';
 import { MapRulesPanel } from '../ui/gm/MapRulesPanel';
 import type { RuleParams } from '../battle/ruleControl';
+import type { HazirKurulum } from '../ui/gm/HazirSavas';
+import { durakGorevi, gorevKurulumu } from '../app/akinGorev';
+import { suCanlilari } from '../app/durakSavasi';
 import { GoalsPanel, OneriHedef } from '../ui/gm/GoalsPanel';
 import { HazirKarsilasma } from '../ui/gm/HazirKarsilasma';
 import { GroupsPanel, type GroupChoice } from '../ui/gm/GroupsPanel';
 import { goalsFromData } from '../battle/goals';
 import { SEFERLER } from '../journey/sefer';
 import { presetObjects } from '../battle/objects';
-import { draftFromGoals, hasMapGoals, oneriSecili, oneriTaslagi, resetForMap, resolveDraft, type GoalsDraft } from '../oda/hedef';
+import { draftFromGoals, hasMapGoals, oneriSecili, oneriTaslagi, resetForMap, resolveDraft, taslakGorevi, type GoalsDraft } from '../oda/hedef';
 import type { ReactNode } from 'react';
 import type { Oda } from '../oda/model';
 import { joinRoom, leaveRoom, partiAktif } from '../oda/store';
@@ -80,6 +84,8 @@ const className = (id: string) => classes.find((c) => c.id === id)?.name ?? id;
 
 /** Görev BOSS-ATOLYESI (B): Boss atölyesi ve kayıtlı canavarlar (tembel parça). */
 const BossAtolye = lazy(() => import('./BossAtolye'));
+/** Görev HAZIR-SAVAS: Akın tablosundaki savaşlar (tembel: tablo yalnız burada yüklenir). */
+const HazirSavas = lazy(() => import('../ui/gm/HazirSavas'));
 /** Kayıtlı canavarlar motor kaydı olarak (tembel: model ve depolama Game Master parçasına girmez). */
 async function loadStoredMonsters(): Promise<Monster[]> {
   const [st, md] = await Promise.all([import('../app/bossAtolyeStore'), import('../app/bossAtolye')]);
@@ -242,7 +248,7 @@ export function GmScreen(props: {
   const ruleToggles = room ? room.ayarlar.gelismis.ruleToggles : ruleTogglesLocal;
   const ruleParams: RuleParams = room ? room.ayarlar.gelismis.ruleParams : ruleParamsLocal;
   // Harita değişince liste haritanın varsayılanına döner (sefer kuralları haritaya bağlı).
-  useEffect(() => { setHouseRules(null); setGoalDraft((d) => resetForMap(d, mapId)); setGroupStates({}); if (!room) { setRuleToggles({}); setRuleParams({}); } }, [mapId]);
+  useEffect(() => { setHouseRules(null); hazirBirak(mapId); setGroupStates({}); if (!room) { setRuleToggles({}); setRuleParams({}); } }, [mapId]);
   // Görev S4: grup durumları ve komşuları (boş = haritanın varsayılanı).
   const [groupStates, setGroupStates] = useState<GroupChoice>({});
   // Görev S3: hedefler (undefined = haritanın hazır hedefleri; null = hedefsiz, eski kural).
@@ -257,13 +263,41 @@ export function GmScreen(props: {
     });
     else setGoalLocal(f);
   };
+  // Görev HAZIR-SAVAS: kurulan hazır savaş; `once` seçilmeden önceki kurulum, `hedef` yazılan taslak.
+  const [hazir, setHazir] = useState<(HazirKurulum & { hedef: GoalsDraft | null | undefined; once: DusmanSecimi & { hedef: GoalsDraft | null | undefined } }) | null>(null);
+  const hazirAynen = !!hazir && counts === hazir.secim.canavar && foeChars === hazir.secim.kagit;
+  /** Hazır savaş bırakılır: dokunulmamış liste ve görev seçimden önceki hâline döner, Game Master'ın değiştirdiği kalır. */
+  const hazirBirak = (yeniHarita?: string) => {
+    if (hazir) {
+      if (hazirAynen) { setCounts(hazir.once.canavar); setFoeChars(hazir.once.kagit); }
+      setHazir(null);
+    }
+    setGoalDraft((d) => { const g = hazir && JSON.stringify(d) === JSON.stringify(hazir.hedef) ? hazir.once.hedef : d; return yeniHarita === undefined ? g : resetForMap(g, yeniHarita); });
+  };
+  /** Haritanın kaydındaki görevin taslağı (Akın'ın kurduğu hedeflerle aynı). */
+  const gorevTaslagi = (id: string): GoalsDraft | undefined => {
+    const g = durakGorevi({ harita: { mapId, variantId }, gorev: id }), h = gorevKurulumu(g).goals;
+    return g && h ? oneriTaslagi(h, mapId, { id, ad: g.ad }) : undefined;
+  };
+  const hazirSec = (k: HazirKurulum, yenile: boolean) => {
+    // Görevsiz savaşta haritanın kendi hedefi de kurulmaz (Akın'daki gibi).
+    const hedef = yenile && hazir ? hazir.hedef : k.gorev ? gorevTaslagi(k.gorev) : map?.goals ? null : undefined;
+    setHazir({ ...k, hedef, once: hazir?.once ?? { canavar: counts, kagit: foeChars, hedef: goalDraft } });
+    setCounts(k.secim.canavar); setFoeChars(k.secim.kagit);
+    if (!yenile) setGoalDraft(() => hedef);
+  };
   // HARITA-HEDEF: haritanın önerdiği hedef (varsayılan kapalı). Seçiliyken istediği seçenek (masumlar) ve ek nesneler savaşa girer.
   const oneri = map?.oneriHedef ?? null;
   const oneriAcik = !!oneri && oneriSecili(goalDraft, mapId);
-  const oneriSecenek = oneriAcik ? oneri?.secenekler ?? [] : [];
+  const gorevId = taslakGorevi(goalDraft, mapId);
+  /** Taslaktaki görev (hazır savaştan) ya da öneri: nesneleri ve seçeneği savaşa girer. */
+  const aktifHedef = gorevId ? durakGorevi({ harita: { mapId, variantId }, gorev: gorevId }) : oneriAcik ? oneri : null;
+  /** Kurulumda aç/kapa düğmesi çizilen görev. */
+  const gorevDugmesi = gorevId ?? hazir?.gorev, gorevKaydi = gorevDugmesi ? durakGorevi({ harita: { mapId, variantId }, gorev: gorevDugmesi }) : null;
+  const oneriSecenek = aktifHedef?.secenekler ?? [];
   const options = [...optionsLocal, ...oneriSecenek.filter((x) => !optionsLocal.includes(x))];
   const mapGoals = useMemo(() => (map?.goals ? goalsFromData(map.goals) ?? null : null), [map]);
-  const mapObjects = useMemo(() => presetObjects([...(map?.objects ?? []), ...(oneriAcik ? oneri?.nesneler ?? [] : [])]).map((o) => ({ id: o.id, kind: o.kind })), [map, oneriAcik]);
+  const mapObjects = useMemo(() => presetObjects([...(map?.objects ?? []), ...(aktifHedef?.nesneler ?? [])]).map((o) => ({ id: o.id, kind: o.kind })), [map, aktifHedef]);
   // Kurulan savaşın katılımcıları (zarı atan oyuncu mu); tıklamada hemen gerektiği için ref.
   const starting = useRef<Combatant[]>([]);
   const isPlayer = (id: string) => starting.current.some((c) => c.id === id && c.side === 'party' && !c.civilian);
@@ -292,15 +326,20 @@ export function GmScreen(props: {
   if (!map || !variant) return null;
   const optional = optionalRules(map.id, variant.id);
   const indoorMap = kapaliHarita(map.id, variant.id);
+  /** Sayaçların savaş planı; hazır savaşın düşmanları Akın'daki can çarpanıyla. */
+  const olcek = (id: string) => (hazir && hazir.can !== 1 && (hazir.secim.canavar[id] ?? hazir.secim.kagit[id]) ? { can: hazir.can } : {});
+  const dusmanPlani = (sec: DusmanSecimi) => ({
+    enemies: [
+      ...all.filter((m) => (sec.canavar[m.id] ?? 0) > 0).map((m) => ({ monster: m, count: sec.canavar[m.id] ?? 0, ...olcek(m.id) })),
+      ...hayvanlar.filter((h) => (sec.canavar[h.key] ?? 0) > 0).map((h) => ({ monster: h.monster, count: sec.canavar[h.key] ?? 0, name: h.ad.tr, ...olcek(h.key) })),
+    ],
+    sheetEnemies: [...valid, ...bossFoes].filter((x) => (sec.kagit[x.id] ?? 0) > 0).map((x) => ({ id: x.id, sheet: x.sheet, count: sec.kagit[x.id] ?? 0, ...olcek(x.id) })),
+  });
   const plan = {
     party: ready.filter((c) => party.includes(c.id)).map((c) => ({ id: c.id, sheet: c.sheet, ...(c.status ? { status: c.status } : {}),
       ...(c.yoldaslar ? { yoldaslar: c.yoldaslar } : {}), ...(c.yoldasSecili ? { yoldasSecili: c.yoldasSecili } : {}) })),
     carryRule: storedCarryRule(),
-    enemies: [
-      ...all.filter((m) => (counts[m.id] ?? 0) > 0).map((m) => ({ monster: m, count: counts[m.id] ?? 0 })),
-      ...hayvanlar.filter((h) => (counts[h.key] ?? 0) > 0).map((h) => ({ monster: h.monster, count: counts[h.key] ?? 0, name: h.ad.tr })),
-    ],
-    sheetEnemies: [...valid, ...bossFoes].filter((c) => (foeChars[c.id] ?? 0) > 0).map((c) => ({ id: c.id, sheet: c.sheet, count: foeChars[c.id] ?? 0 })),
+    ...dusmanPlani({ canavar: counts, kagit: foeChars }),
     // Aynalama kaldırıldı (Görev G arayüz, Kuyruk 19 motor: kural sürümü 16); eski aynalı kayıtlar açılır.
     mapId: map.id, variantId: variant.id,
     options: options.filter((o) => optional.some((r) => r.id === o)),
@@ -378,6 +417,11 @@ export function GmScreen(props: {
       <button aria-label={L2.inc(name)} onClick={() => set(n + 1)}>+</button>
     </span>
   );
+  /** Hazır savaşın listesi bu partiyle haritaya yerleşiyor mu (deneme kurulumu; savaş durumu atılır). */
+  const hazirSigar = (sec: DusmanSecimi, gorev: string | undefined): boolean => {
+    const foes = planParticipants({ ...plan, ...dusmanPlani(sec) });
+    return Object.values(createMapBattle(foes, { mapId: map.id, variantId: variant.id, ...gorevKurulumu(durakGorevi({ harita: { mapId: map.id, variantId: variant.id }, gorev })), suda: suCanlilari(foes), ...(multiHex ? { multiHex: true } : {}) }, seededRng(1)).state.combatants).every((c) => c.pos || c.side !== 'enemies');
+  };
   const setFoe = (id: string, n: number) => setFoeChars((f) => ({ ...f, [id]: Math.max(0, Math.min(12, n)) }));
   // Hazır kâğıt bosslar: arama (ad ya da "CR 21") ve kademe süzgeci canavarlarla aynı; seçilen üstte.
   const bossGorunur = (b: (typeof bossFoes)[number]) => {
@@ -605,6 +649,11 @@ export function GmScreen(props: {
           {manual && <p className="mute">{G.manualNote(civilianHexes.length, plan.civilians)}</p>}
         </section>
 
+        <Suspense fallback={null}>
+          <HazirSavas mapId={map.id} variantId={variant.id} seviyeler={plan.party.map((p) => p.sheet.level)} secili={hazir} dokunulmadi={hazirAynen}
+            sigar={hazirSigar} onSec={hazirSec} onKendim={() => hazirBirak()} />
+        </Suspense>
+
         <section className="panel">
           <h2>{G.enemies(plan.enemies.reduce((n, e) => n + e.count, 0) + plan.sheetEnemies.reduce((n, e) => n + e.count, 0))}</h2>
           <div className="monster-filter">
@@ -783,7 +832,8 @@ export function GmScreen(props: {
               </label>
             ))}
           </fieldset>}
-          {oneri && <OneriHedef oneri={oneri} mapId={map.id} objects={mapObjects} acik={oneriAcik} onChange={(d) => setGoalDraft(() => d)} />}
+          {gorevKaydi && gorevDugmesi && <OneriHedef oneri={gorevKaydi} mapId={map.id} objects={mapObjects} acik={!!gorevId} gorev={{ label: G.hazirSavas.mission, taslak: () => gorevTaslagi(gorevDugmesi) as GoalsDraft }} onChange={(d) => setGoalDraft(() => d ?? null)} />}
+          {oneri && !gorevKaydi && <OneriHedef oneri={oneri} mapId={map.id} objects={mapObjects} acik={oneriAcik} onChange={(d) => setGoalDraft(() => d)} />}
           <GoalsPanel value={goalDraft === undefined ? draftFromGoals(mapGoals) : goalDraft} mapGoals={mapGoals} objects={mapObjects} size={map?.size ?? { cols: 15, rows: 7 }} onChange={(d) => setGoalDraft(() => d)} />
           {room && <Fold title={t().setupUi.advanced} help={t().setupUi.advancedHelp} className="gm-advanced"><fieldset className="oda-lock" disabled={roomLocked}>
           <label className="multihex-toggle" title={G.multiHex.note}>
@@ -831,7 +881,7 @@ export function GmScreen(props: {
               const participants = planParticipants(plan);
               starting.current = participants;
               pendingRef.current = hasMapGoals(goalDraft) ? goalDraft ?? undefined : undefined;
-              dice.play((rng) => createMapBattle(participants, { ...plan, civilianArtSeed: seed, diceMode, ruleToggles, ruleParams, houseRules: houseRules ?? houseRuleDefaults(mapSefer, characterHouseRules()), ...(multiHex ? { multiHex: true } : {}), ...(weather !== NO_WEATHER && (!indoorMap || weatherIndoor) ? { weather, ...(indoorMap ? { weatherIndoor: true } : {}) } : {}), ...(aiDiff.party !== 'normal' || aiDiff.enemies !== 'normal' ? { yz: { zorluk: { ...(aiDiff.party !== 'normal' ? { party: aiDiff.party } : {}), ...(aiDiff.enemies !== 'normal' ? { enemies: aiDiff.enemies } : {}) } } } : {}), ...(resolved.goals !== undefined ? { goals: resolved.goals } : {}), ...(oneriAcik && oneri?.nesneler.length ? { ekNesneler: oneri.nesneler } : {}), ...(Object.keys(groupStates).length ? { groupStates } : {}) }, rng));
+              dice.play((rng) => createMapBattle(participants, { ...plan, civilianArtSeed: seed, diceMode, ruleToggles, ruleParams, houseRules: houseRules ?? houseRuleDefaults(mapSefer, characterHouseRules()), ...(multiHex ? { multiHex: true } : {}), ...(weather !== NO_WEATHER && (!indoorMap || weatherIndoor) ? { weather, ...(indoorMap ? { weatherIndoor: true } : {}) } : {}), ...(aiDiff.party !== 'normal' || aiDiff.enemies !== 'normal' ? { yz: { zorluk: { ...(aiDiff.party !== 'normal' ? { party: aiDiff.party } : {}), ...(aiDiff.enemies !== 'normal' ? { enemies: aiDiff.enemies } : {}) } } } : {}), ...(resolved.goals !== undefined ? { goals: resolved.goals } : {}), ...(aktifHedef?.nesneler.length ? { ekNesneler: aktifHedef.nesneler } : {}), ...(Object.keys(groupStates).length ? { groupStates } : {}), ...(hazir ? { suda: suCanlilari(participants) } : {}) }, rng));
             }}>{G.setup}</button>
         </div>
       </main>

@@ -10,6 +10,19 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Ana parçada yalnız giriş ekranı:** oyuncu ekranı `src/screens/PlayerScreen.tsx`, kural ve veri işleri `src/app/karakterIsleri.ts` (açılınca hemen arkadan iner), giriş dışı Türkçe metinler `strings.tr2.ts`. Oyuncu ekranı veriler inince boşta önden yüklenir.
 - **Stil:** `src/giris.css` `styles.css`'ten üretilir (`node scripts/giris-css.mjs`); tam stil kural parçasıyla gelir. Giriş ekranının stili değişince betik yeniden çalıştırılır, test denetler.
 - **Ölçüm:** `node scripts/acilis-olcum.mjs [klasör] [--dil en] [--tema dark] [--liste]`; rakamlar `docs/BUNDLE.md`.
+## HAZIR-SAVAS: Akın tablosundaki savaş tek başına (2026-12-26; yalnız kurulum; kural, kayıt ve oda protokolü sürümü aynı)
+
+- **Yer:** Game Master kurulumunda harita ile düşmanlar arasında "Kendim kurayım | Hazır savaş". Kapalı gelir; "Kendim kurayım" bugünkü akış. Odada ve odasız aynı ekran.
+- **Veri:** yeni liste yok. Tabloda her haritanın bant ve zorluk başına tek savaşı var; liste, ölçek, sığma ve görev Akın'ın kendi işlevlerinden. Kart ve görev şeridi de Akın'ınkiler; kart burada tema, düşmanlar, görev ve "Neredeyse yenilmez" yazar.
+- **Seçince** düşmanlar kurulumun sayaçlarına, görev hedef taslağına yazılır; can çarpanı kartların altında yazar. Game Master sonra düşman ekler, çıkarır, görevi kapatıp açar. Elle eklenen yeni türün canı ölçeklenmez.
+- **Parti ya da gündüz/gece değişince** dokunulmamış liste kendiliğinden yeniden ölçeklenir, dokunulmuş liste kalır. "Kendim kurayım" ve harita değişimi dokunulmamış seçimi seçimden önceki kuruluma çevirir.
+- **Harita mekanikleri** Game Master'ın kurulumundaki gibi kalır: Akın'ın on bir haritada kapattıkları (ör. ork kampının takviyesi) burada kendiliğinden kapanmaz (kullanıcı kabul etti).
+- **Savaş sonu:** ödül ve "akın sürüyor" cümlesi yok. Görev başarısızsa başlık yalnız "Görev başarısız: <ad>"; günlük de böyle yazar (Akın'da da).
+- **Tutsak Ejderha akınının kendi teması var** (kullanıcı kararı): "Tutsak Ejderha ve muhafızları" / "The Captive Dragon and its guardians". "Sfenksler" yalnız Sfenksin Sınavı'nda. Tek savaşta kart bütün akının temasını yazdığı için ejderhanın yanında "Sfenksler" okunuyordu.
+- **Tabloda olmayan görünen haritalar** (seçenek çizilmez; kullanıcı kabul etti): Kara Malek Krateri'nin sekiz haritası (Ayaz Ocağı, Şimşek Santrali, Neon Arena, Çekirdek Taht, Savaş Dökümhanesi, Saat Kulesi, Vaat Edilen Bahçe, Yaşayan Laboratuvar).
+- **360 px kurulum ekranında önceden kalan üç taşma da düzeldi:** kadro düğmeli kâğıt boss satırı, zar modu menüsü, ezilen canavar arama kutusu.
+- **Denge ölçülmedi, ayar yapılmadı.** Doğrulama: typecheck, ilgili testler, aktarıcı denetimi, build (ana parça 490,18 / 500 kB), `check:harita` 187/187; uçtan uca `scripts/hazir-savas-e2e.mjs` ve Akın'ın tablo bölümü, telefon ve masaüstü. `check:ses` atlandı (ilgisiz).
+
 ## METIN-DUZELT PR E: itilme koruması Shove ve sürüklemede de; kalan güçlerin tablosu (2026-12-26; kural sürümü 206, kayıt sürümü aynı)
 
 - **Ne vardı:** eşyanın ve özelliğin itilme koruması yalnız ortak itme yolunda (`motion.ts` `forcedMove`) soruluyordu. Shove, yakalayanın sürüklemesi ve Telekinesis kendi yolundan gittiği için korumaya hiç bakmıyordu.

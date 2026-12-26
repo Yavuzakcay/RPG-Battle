@@ -16,6 +16,8 @@ export interface DraftGoal {
   ids?: string[];
   /** HARITA-HEDEF: önerinin geldiği harita; harita değişince bu hedef düşer (`resetForMap`). */
   oneri?: string;
+  /** HAZIR-SAVAS: haritanın kaydındaki görev (`gorevler` kimliği ya da `oneri`) ve ekranda görünen adı. */
+  gorev?: { id: string; ad: { tr: string; en: string } };
 }
 export interface GoalsDraft { mode: 'all' | 'any'; list: DraftGoal[]; fail?: GoalFail[] }
 
@@ -52,7 +54,8 @@ export function resolveDraft(d: GoalsDraft | null | undefined): { goals: Goals |
   const done = d.list.filter((g) => !isPending(g)).map(toGoal);
   const pending = d.list.filter(isPending);
   const fail = (d.fail ?? []).filter((f) => !failPending(f));
-  const goals: Goals | null = done.length || fail.length ? { mode: d.mode, list: done, ...(fail.length ? { fail } : {}) } : null;
+  const ad = d.list.find((g) => g.gorev)?.gorev?.ad;
+  const goals: Goals | null = done.length || fail.length ? { mode: d.mode, list: done, ...(fail.length ? { fail } : {}), ...(ad ? { ad } : {}) } : null;
   return { goals, pending };
 }
 
@@ -66,10 +69,12 @@ export function draftFromGoals(g: Goals | null | undefined): GoalsDraft | null {
 }
 
 /** HARITA-HEDEF: haritanın önerisinden taslak; her hedef önerinin haritasını taşır. */
-export function oneriTaslagi(g: Goals, mapId: string): GoalsDraft {
+export function oneriTaslagi(g: Goals, mapId: string, gorev?: DraftGoal['gorev']): GoalsDraft {
   const d = draftFromGoals(g) as GoalsDraft;
-  return { ...d, list: d.list.map((x) => ({ ...x, oneri: mapId })) };
+  return { ...d, list: d.list.map((x) => ({ ...x, oneri: mapId, ...(gorev ? { gorev } : {}) })) };
 }
+/** HAZIR-SAVAS: taslakta bu haritanın görevi varsa kimliği. */
+export const taslakGorevi = (d: GoalsDraft | null | undefined, mapId: string): string | undefined => d?.list.find((g) => g.oneri === mapId && g.gorev)?.gorev?.id;
 /** Taslakta bu haritanın önerisi seçili mi (önerinin nesneleri yalnız o zaman kurulur). */
 export const oneriSecili = (d: GoalsDraft | null | undefined, mapId: string): boolean => !!d?.list.some((g) => g.oneri === mapId);
 
@@ -146,6 +151,7 @@ export function pendingItems(d: GoalsDraft | null | undefined): PendingItem[] {
 export const FAIL_KINDS: GoalFailKind[] = ['rounds', 'civilians', 'object', 'alarm'];
 
 const KINDS: GoalKind[] = ['defeat', 'reach', 'protect', 'destroy', 'survive', 'retrieve', 'veya'];
+const isGorev = (g: unknown): g is NonNullable<DraftGoal['gorev']> => { const x = g as { id?: unknown; ad?: { tr?: unknown; en?: unknown } } | null | undefined; return typeof x?.id === 'string' && typeof x.ad?.tr === 'string' && typeof x.ad.en === 'string'; };
 const isHex = (h: unknown): h is Offset => !!h && typeof h === 'object' && Number.isInteger((h as Offset).col) && Number.isInteger((h as Offset).row);
 
 /** Bozuk ya da eski oda kaydındaki taslağı onarır (geçersiz hedefler atılır); yoksa undefined. */
@@ -163,7 +169,7 @@ export function normalizeDraft(raw: unknown): GoalsDraft | undefined {
       ...(Array.isArray(g.hexes) ? { hexes: g.hexes.filter(isHex) } : {}), ...(typeof g.objectId === 'string' ? { objectId: g.objectId } : {}),
       ...(g.wantsObject === true ? { wantsObject: true } : {}),
       ...(g.kind === 'veya' ? { options: g.options as Goal[][] } : {}), ...(Array.isArray(g.ids) ? { ids: (g.ids as unknown[]).filter((y): y is string => typeof y === 'string') } : {}),
-      ...(typeof g.oneri === 'string' ? { oneri: g.oneri } : {}) }];
+      ...(typeof g.oneri === 'string' ? { oneri: g.oneri } : {}), ...(isGorev(g.gorev) ? { gorev: g.gorev } : {}) }];
   });
   const fail = Array.isArray(r.fail) ? (r.fail as unknown[]).filter((f): f is GoalFail => !!f && typeof f === 'object' && FAIL_KINDS.concat(['down']).includes((f as GoalFail).kind)) : [];
   return { mode: r.mode === 'any' ? 'any' : 'all', list, ...(fail.length ? { fail } : {}) };
