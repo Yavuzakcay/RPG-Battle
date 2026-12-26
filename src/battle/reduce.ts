@@ -218,7 +218,7 @@ function dropBrokenConcentration(state: BattleState): BattleState {
 
 /** Etkiyle bu duruma bağışık mı (Heroism: Frightened; Görev R2). */
 // Görev D3 (89+): kaynak verilirse efendi istisnası (Vampire Familiar; `srdD3.ts`); istisnasız bağışıklıkta aynı sonuç.
-const immuneTo = (c: Combatant, condition: string, state?: BattleState, sourceId?: string) => effectImmune(state, c, condition, sourceId)
+export const immuneTo = (c: Combatant, condition: string, state?: BattleState, sourceId?: string) => effectImmune(state, c, condition, sourceId)
   // Kuyruk 18 H3: Nature's Ward (Circle of the Land 10): Poisoned bağışıklığı (anahtar naturesWard, kural sürümü 14).
   || (condition === 'Poisoned' && !!c.traits?.includes('natures-ward') && !!state && !!globalRule(state, 'naturesWard'))
   // GENEL96 B29 (sürüm 96+; SRD 5.2.1 s. 186 Petrified "Poison Immunity. You have Immunity to the Poisoned condition").
@@ -287,6 +287,7 @@ function pruneEffects(state: BattleState): BattleState {
       // Görev YAKINDA-SIFIR (136): iyileşen (0 HP'den kalkan) için vampir ısırığı işareti biter.
       if (e.vampir && c.hp > 0) return false;
       if (e.dropAtZero && c.hp <= 0) return false;
+      if (e.whileEffect && !c.effects?.some((x) => x.id === e.whileEffect && !(x.until !== undefined && x.until < state.round))) return false;
       // Kuyruk A2: yakalamaya bağlı etki yakalama bitince biter.
       if (e.whileGrappledBy && c.grapple?.by !== e.whileGrappledBy) return false;
       // Kuyruk 19: Incapacitated olunca biten etki (Superior Defense).
@@ -1574,6 +1575,16 @@ function applyRaw(state: BattleState, event: BattleEvent): BattleState {
       const turn = `${state.round}:${state.turnIndex}`;
       const prev = state.hexReacted?.turn === turn ? state.hexReacted.keys : [];
       return { ...state, hexReacted: { turn, keys: [...prev, ...event.pairs] } };
+    }
+    case 'trap_set': {
+      if (!state.map) return state;
+      const eski = state.map.traps?.find((t) => t.id === event.id);
+      // Kaldırılan tuzağın bulundu/tetiklendi kaydı da gider (aynı altıgene yenisi konabilir).
+      const anahtar = !event.trap && eski ? `${eski.at.col},${eski.at.row}` : null;
+      const kalan = (l?: string[]) => (anahtar ? l?.filter((k) => k !== anahtar) : l);
+      const f = kalan(state.map.trapsFound), sp = kalan(state.map.trapsSprung);
+      const traps = event.trap && eski ? (state.map.traps ?? []).map((t) => (t.id === event.id ? event.trap as typeof t : t)) : [...(state.map.traps ?? []).filter((t) => t.id !== event.id), ...(event.trap ? [event.trap] : [])];
+      return { ...state, map: { ...state.map, traps, ...(f ? { trapsFound: f } : {}), ...(sp ? { trapsSprung: sp } : {}) } };
     }
     case 'object_placed':
       return state.map ? { ...state, map: { ...state.map, objects: [...(state.map.objects ?? []).filter((o) => o.id !== event.object.id), event.object] } } : state;

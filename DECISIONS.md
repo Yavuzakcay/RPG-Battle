@@ -2,6 +2,15 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## SRD-KALAN: 14 zehir, iki eyer, 8 örnek tuzak, yan telefonda bilgi kutusu (2026-12-26; kural sürümü aynı, kayıt sürümü 46)
+
+- **Zehirler (SRD s. 197–198):** `data/srd/poisons.json` ← `node scripts/srd-zehir-tuzak.mjs`; eşya kaydında `use.zehir`, motor `src/battle/zehir.ts`. Yara zehri Basic Poison yolundan (bonus eylem) sürülür, yalnız delici ya da kesici isabette bir kez işler, o ana dek kalır. Solunan zehir fırlatma yolundan 20 ft'e atılır (⚠ SRD menzil vermiyor), 5 ft küp = hedefin yeri. Yutulan ve temas zehirleri savaş dışı. Baygınlık Poisoned'a bağlı ayrı etki: hasar ya da sarsma uyandırır, Poisoned kalır. Kademe fiyattan: 400 GP üstü nadir, altı olağandışı.
+- **Eyerler (s. 100):** Military Saddle binekte kalma zarına avantaj verir (mevcut `binekte-tutunur` işareti). Exotic Saddle savaş dışı: uçan/yüzen bineğe binmek için motor eyer istemez (mevcut davranış değişmedi).
+- **Örnek tuzaklar (s. 199–201):** `data/ornek-tuzaklar.json` (4 seviye kademesi), motor `src/battle/ornekTuzak.ts`, komut `place_trap` (yalnız Game Master), olay `trap_set`, durumda `map.traps`; harita aracında "Tuzak". Bulma, işaret ve pasif Algı haritaların kendi tuzaklarıyla ortak; haritaların tuzaklarına dokunulmadı.
+- ⚠ Tuzak yorumları: çöken tavanın yarıçapı 10 ft (SRD vermiyor); çukura düşen derinliğe bakılmadan sonraki turunu yitirir (haritaların `pitFall` kuralı; SRD tırmanma takımı ister); Study isteyen tuzak Arama eyleminde Investigation bonusuyla aranır; yuvarlanan taş inisiyatif (+8) yerine her tur başında yürür, yön değiştirmez, taşı yavaşlatma yok; parti bulduğu tetik ipine takılmaz; sökme (iğne dışında), kapağı takozlama ve ağı kesme yok, Game Master tuzağı kaldırır.
+- **Bilgi kutusu:** yan telefonda kutu açık savaş menüsünün yüksekliğindeyse menünün geniş boş yanına, sığacak enle geçer (`bilgiKutusuYeri`, `src/ui/battleLayout.ts`).
+- **İkonlar:** `zehir-eyer-1` sayfası; yeni manifest anahtarı `dumanNotr` soluk dumandaki yeşili griye çeker.
+
 ## UNUTULANLAR-1 PR 3: Işınlanma Salonu, bilgi kutusu, meşale, Epic Boon, çalgılar, Klasik görünüm (2026-12-26; kural sürümü 210, kayıt sürümü aynı)
 
 - **Işınlanma Salonu seçicide** (`derinlikler-isinlanma-salonu`, v2 35×18, lav kuralı Lav Salonu ile aynı, ses kaydı var, hedef önerisi doğu kapısı). Yıkık köprü: kırık bölüm lav, kalan moloz zorlu zemin; boşluk koşusuz Long Jump ile iki yönde geçilir (STR 12 ve üstü, Medium). Medium gövde üç altıgen olduğundan batı ucuna bir moloz altıgeni eklendi (duracak yer yoktu). Kuzey ve güney köprüsü normal yol. Çıkış altıgenleri kapının önünde. Akın'a girmez (AKIN-20 tablosu aynı); bu yüzden Game Master kurulumunda "Hazır savaş" seçeneği de yok.

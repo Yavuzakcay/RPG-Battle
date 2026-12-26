@@ -52,6 +52,7 @@ import { havaArada, havaFirtina, havaKapali, withWeatherRules } from './hava';
 import { withOldWeatherRules } from '../map/havaEski';
 import { alanda166, mesafe166On, uzak166 } from './mesafe166';
 import { ayak169, govde169On } from './govde169';
+import { tuzakBul, tuzakHexleri, tuzakTurBasi } from './ornekTuzak';
 
 // ---------------------------------------------------------------------------------------------
 // Kural verisi
@@ -309,6 +310,7 @@ export function isRiskyHex(state: BattleState, at: Offset): boolean {
   if (t.hazard || isBog(state, at)) return true;
   const ice = ruleOf(state, 'ice');
   if (ice && state.map?.tiles[at.row]?.[at.col] === ice.terrain) return true;
+  if (state.map?.traps?.length && tuzakHexleri(state, true).some((h) => sameHex(h, at))) return true;
   return t.rule === 'trap' && (state.map?.trapsFound ?? []).includes(trapKey(at));
 }
 
@@ -377,6 +379,15 @@ export function turnStartMapEvents(state: BattleState, c: Combatant, rng: Rng): 
         events.push({ type: 'map_note', text: `${c.name} pasif Algıyla (${passive} / DC ${dc}) bir tuzak fark etti (${h.col + 1},${h.row + 1}).`, trapFound: h });
       }
     }
+  }
+  // Görev SRD-KALAN: Game Master'ın koyduğu örnek tuzaklar: haritada pasif Algı kuralı varsa aynı menzilden.
+  if (state.map.traps?.length) {
+    if (hidden && c.side === 'party' && !c.civilian) {
+      events.push(...tuzakBul(state, c, hexToFt(numHexes(state, hidden, 'radiusFt', 'radiusHexes'), state),
+        (sk, h) => (sk === 'perception' ? passiveAt(state, c, h) : passiveSkill(state, c, sk)),
+        (h, dc, v) => `${c.name} pasif Algıyla (${v} / DC ${dc}) bir tuzak fark etti (${h.col + 1},${h.row + 1}).`));
+    }
+    events.push(...tuzakTurBasi(state, c, rng));
   }
   // Kuyruk 24: gizli sarmaşık kapanı (`vineTrap`): parti üyesi turuna yakınında başlar ve pasif Algısı yeterse fark eder
   // (gizli tuzakla aynı bulunmuş tuzak listesi; arayüz işaretler).

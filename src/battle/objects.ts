@@ -18,6 +18,7 @@
  *   - kolu çek (eylem; yürüyen merdiveni durdurur, Kuyruk 21 D2b).
  * Bütün sonuçlar olaylarda; zarlar rng'den (zar defteri, replay). Saf.
  */
+import { igneEvents } from './ornekTuzak';
 import { tekParca } from './elmasKabuk';
 import { canavarKimligi } from './shapeMonsterCore';
 import { beceriSrdOn } from './beceriSrdSurum';
@@ -271,7 +272,7 @@ export function executeObjectUse(state: BattleState, actor: Combatant, objectId:
         const r = finishCheck(actor, 'thieves-tools', d.kept, bonus, dc, mode, rng);
         const success = r.total >= dc;
         return finish(state, [{ type: 'object_changed', objectId: obj.id, ...(success ? { state: 'closed' as const } : {}), label: success ? `${name} kilidi açıldı` : `${name} kilidi açılamadı`,
-          check: { d20: r.natural, total: r.total, dc, success } }, ...helpUsed(actor, help), ...ilkKontrolBitti(actor), ...omuzTepkisi(r.extra)]);
+          check: { d20: r.natural, total: r.total, dc, success } }, ...igneEvents(state, actor, obj, r.total, success, rng), ...helpUsed(actor, help), ...ilkKontrolBitti(actor), ...omuzTepkisi(r.extra)]);
       }
       const d = rollD20(t99 && actor.skills.sleightOfHand !== undefined ? 'advantage' : 'normal', rollTag(rng, { by: actor.id, kind: 'check' }));
       // KAPSAM103 (103+; SRD 5.2.1 s. 63 Reliable Talent "ability check that uses one of your skill or tool proficiencies … treat a
@@ -280,7 +281,7 @@ export function executeObjectUse(state: BattleState, actor: Combatant, objectId:
       const total = nat + bonus;
       const success = total >= dc;
       return finish(state, [{ type: 'object_changed', objectId: obj.id, ...(success ? { state: 'closed' as const } : {}), label: success ? `${name} kilidi açıldı` : `${name} kilidi açılamadı`,
-        check: { d20: nat, total, dc, success } }]);
+        check: { d20: nat, total, dc, success } }, ...igneEvents(state, actor, obj, total, success, rng)]);
     }
   }
   // Kuyruk 21 D2b: kol çekilince yürüyen merdiven durur (geri alınmaz).

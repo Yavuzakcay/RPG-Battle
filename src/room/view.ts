@@ -14,6 +14,7 @@
  *
  * Olay süzgeci (`olayiSuz`) yalnız gösterim içindir: reducer'a, kayda ve replay'e hiç girmez.
  */
+import { tetikHexleri } from '../battle/ornekTuzak';
 import type { BattleEvent, BattleState, Combatant, DiceRoll, MapObject, SpellZone } from '../battle/types';
 import type { Offset } from '../rules/hex';
 import { zoneKnownBy, zoneShownTo } from '../battle/hiddenZones';
@@ -88,7 +89,8 @@ export function gmTuzaklari(state: BattleState, iz: Izleyici): Offset[] {
   const bilinen = new Set([...(state.map.trapsFound ?? []), ...(state.map.trapsSprung ?? [])]);
   const out: Offset[] = [];
   const goruldu = new Set<string>();
-  for (const h of [...trapHexes(state), ...vineHexes(state)]) {
+  const konan = (state.map.traps ?? []).filter((t) => !t.bitti && !bilinen.has(`${t.at.col},${t.at.row}`)).flatMap((t) => tetikHexleri(state, t));
+  for (const h of [...trapHexes(state), ...vineHexes(state), ...konan]) {
     const k = `${h.col},${h.row}`;
     if (bilinen.has(k) || goruldu.has(k)) continue;
     goruldu.add(k);
@@ -98,7 +100,7 @@ export function gmTuzaklari(state: BattleState, iz: Izleyici): Offset[] {
 }
 
 /** Yalnız Game Master'ın gördüğü olay türleri (gizli zarlar ve GM bilgisi). */
-const GM_OLAYLARI: ReadonlySet<string> = new Set(['dragon_perception', 'rouse_roll', 'patrol_moved']);
+const GM_OLAYLARI: ReadonlySet<string> = new Set(['dragon_perception', 'rouse_roll', 'patrol_moved', 'trap_set']);
 /** Konum ele veren hareket olayları (gizlenen düşmanınki oyuncuda çizilmez). */
 const HAREKET: ReadonlySet<string> = new Set(['moved', 'jumped', 'teleported', 'altitude_changed', 'climbed']);
 

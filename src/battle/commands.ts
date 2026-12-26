@@ -2,6 +2,7 @@
  * İstekleri (komutları) doğrular ve çözümler: kim neyi yapabilir, zarlar, kurallar.
  * Sonuç olarak olaylar üretir. Bu kod "yetkili" tarafta (GM'in cihazı veya sunucu) çalışır.
  */
+import { executePlaceTrap, tuzakTurBasiTas } from './ornekTuzak';
 import { bagliSilah } from './yeniImzaCore';
 import { diveProblem, executeDive } from './dalis';
 import { hexToFt } from '../rules/hexScale';
@@ -621,6 +622,7 @@ function executeCommand(state: BattleState, cmd: Command, ctx: CommandContext, r
     return cmd.type === 'mount' ? executeMount(state, a, cmd.mountId) : executeDismount(state, a, cmd.to, cmd.toFt);
   }
   // Görev OD1C: Game Master kurulumda da nesne yerleştirir (hedef nesnesi savaş öncesi haritaya konur; yeni olay yok).
+  if (cmd.type === 'place_trap') return executePlaceTrap(state, cmd, ctx.isGm);
   if (cmd.type === 'place_object' && state.status === 'setup') return executePlaceObject(state, cmd, ctx.isGm);
   if (cmd.type === 'set_object_weight' && state.status === 'setup') return executeSetObjectWeight(state, cmd, ctx.isGm);
   // Görev WS92 (92+): kurulumda "biçimde başla": Wild Shape kullanımı harcanır, geçici HP (SRD biçim saatlerce sürer; savaştan
@@ -847,6 +849,10 @@ function executeCommand(state: BattleState, cmd: Command, ctx: CommandContext, r
         const rising = roundStartMapEvents(current);
         events.push(...rising);
         current = applyEvents(current, rising);
+        // Görev SRD-KALAN: salınmış taş (Rolling Stone).
+        const tas = tuzakTurBasiTas(current, rng);
+        events.push(...tas);
+        current = applyEvents(current, tas);
         // Kuyruk 24: alarm boynuzu, çadır yangını, kemik yığınları (yalnızca kuralı olan haritalarda).
         const woods = forestRoundEvents(current, rng);
         events.push(...woods);

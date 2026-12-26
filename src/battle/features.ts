@@ -402,7 +402,7 @@ export function weaponAttackEvents(
   }
   // Kuyruk 19 (SRD Basic Poison, sihirli silah eşyaları): sürülmüş zehir (ilk hasarla biter) ve eşyanın isabet eki.
   const coat = result.hit && !option.spell ? kaplamaOf(actor, option) : undefined;
-  if (coat?.coated) {
+  if (coat?.coated && !coat.coated.zehir) {
     const cd = rollDice(coat.coated.dice, rollTag(rng, { kind: 'damage', by: actor.id }), result.critical);
     const ca = adjustDamage(cd.total, coat.coated.type, tprof);
     bonus = { ...bonus, extras: [...bonus.extras, { label: coat.name, rolls: cd.rolls, raw: cd.total, applied: ca.amount, type: coat.coated.type, note: ca.note }] };

@@ -1111,5 +1111,21 @@
       "Wondrous",
       "Rare"
     ]
+  },
+  "donanimSeviye": {
+    "assassins-blood": "olagandisi",
+    "burnt-othur-fumes": "nadir",
+    "crawler-mucus": "olagandisi",
+    "essence-of-ether": "olagandisi",
+    "malice": "olagandisi",
+    "midnight-tears": "nadir",
+    "oil-of-taggit": "olagandisi",
+    "pale-tincture": "olagandisi",
+    "purple-worm-poison": "nadir",
+    "serpent-venom": "olagandisi",
+    "spiders-sting": "olagandisi",
+    "torpor": "nadir",
+    "truth-serum": "olagandisi",
+    "wyvern-poison": "nadir"
   }
 }

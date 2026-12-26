@@ -107,7 +107,9 @@ input[type='number'] { width: 90px; }
 @keyframes conveyor-flow { from { transform: translateX(-6px); } to { transform: translateX(6px); } }
 @media (prefers-reduced-motion: reduce) { .conveyor-arrow > g { animation: none; } }
 .trap-mark { font-size: 30px; text-anchor: middle; pointer-events: none; fill: #ffcf33; paint-order: stroke; stroke: #000; stroke-width: 3px; }
-.trap-mark.gm-trap { opacity: 0.45; fill: #ff8a3d; } /* Görev ODA-3: Game Master tuzak katmanı */
+.trap-mark.gm-trap.arac { opacity: 1; }
+.trap-mark.gm-trap:not(.arac) { opacity: 0.45; }
+.trap-mark.gm-trap { fill: #ff8a3d; } /* Görev ODA-3: Game Master tuzak katmanı */
 .cost { font-size: 18px; fill: #fff; text-anchor: middle; paint-order: stroke; stroke: rgba(0, 0, 0, 0.7); stroke-width: 3px; pointer-events: none; }
 .token { cursor: pointer; }
 .token .ring { fill: none; stroke-width: 5; }
@@ -255,6 +257,8 @@ input[type='number'] { width: 90px; }
 @media (max-height: 520px) and (orientation: landscape) { .mb-screen:not(.portrait):has(.hud-hint) .hud-corner.tr.info-box { top: 106px; } }
 /* UNUTULANLAR-1: bilgi kutusu yakınlaştırma düğmelerinin (44 px + 6 px boşluk) soluna çekilir; ✕ onların üstüne binmez. */
 .hud-corner.tr.info-box { right: 56px; }
+/* Görev SRD-KALAN: yan telefonda savaş menüsü sağdaysa kutu sola geçer (`bilgiKutusuYeri`). */
+.hud-corner.tr.info-box.sol { left: 6px; right: auto; }
 .info-box { pointer-events: none; }
 .info-box button { pointer-events: auto; }
 .hud-pop { display: flex; flex-direction: column; gap: 4px; background: rgba(15, 20, 26, 0.92); padding: 6px; border-radius: 12px; }
@@ -1317,11 +1321,19 @@ body:has(.home-screen) .menu-bg-shade { display: none; }
 .gm-tool button { background: transparent; color: #fff; border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 8px; padding: 4px 8px; min-height: 36px; }
 .gm-tool button.on { background: rgba(255, 196, 0, 0.25); border-color: #ffc400; }
 .gm-tool small { flex-basis: 100%; text-align: center; }
+.gm-tool select { background: #1c242d; color: #fff; border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 8px; min-height: 36px; padding: 2px 6px; }
+/* Görev SRD-KALAN: Game Master tuzak aracında kaynak ve yön. */
+.trap-source { pointer-events: none; }
+.trap-source line { stroke: #ffc400; stroke-width: 3; stroke-dasharray: 8 6; }
+.trap-source circle { fill: rgba(255, 196, 0, 0.35); stroke: #ffc400; stroke-width: 3; }
 /* Kısa ekranda (yatay telefon) tek satır, yatay kaydırılır; harita görünür kalır. */
 @media (max-height: 520px) {
   .gm-tool { top: auto; bottom: 46px; flex-wrap: nowrap; overflow-x: auto; max-width: calc(100% - 200px); padding: 4px 6px; gap: 4px; }
   .gm-tool button { min-height: 32px; white-space: nowrap; padding: 2px 6px; }
   .gm-tool .gm-tool-title { display: none; }
+  .gm-tool.trap-tool { flex-wrap: wrap; }
+  .gm-tool.trap-tool small { font-size: 11px; line-height: 1.25; }
+  .gm-tool select { min-height: 32px; }
 }
 .house-rules { margin: 6px 0; }
 /* Kuyruk 24: harita mekanikleri paneli (parametreler kuralın altında, girintili). */

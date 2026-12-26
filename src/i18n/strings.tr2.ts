@@ -1002,7 +1002,7 @@ export const TR_EXTRA = {
   },
   /** Kuyruk KQ5 NU1: tek Nesne paneli ve nesne kartı. */
   nu1: {
-    tools: { creature: 'Yaratık', object: 'Nesne', surface: 'Yüzey', goal: 'Hedef' } as Record<string, string>, toolsLabel: 'Harita aracı', surfaceOnlyActive: 'Yüzey aracı savaş başlayınca açılır.',
+    tools: { creature: 'Yaratık', object: 'Nesne', trap: 'Tuzak', surface: 'Yüzey', goal: 'Hedef' } as Record<string, string>, toolsLabel: 'Harita aracı', surfaceOnlyActive: 'Yüzey aracı savaş başlayınca açılır.',
     panelTitle: 'Nesne', search: 'Ara', searchPlaceholder: 'Nesne ara…',
     cats: { tumu: 'Hepsi', tasinabilir: 'Taşınabilir', dekor: 'Dekor', silah: 'Silah', buyulu: 'Büyülü eşya', mekanik: 'Kapı/Mekanik' } as Record<string, string>,
     lb: 'lb', one: '1 kişi', two: '2+ kişi', pick: (name: string): string => `${name} seçili: haritada bir altıgene dokun.`, inspectHint: 'Bir nesneye dokun: kartı açılır.',
@@ -1621,7 +1621,7 @@ export const TR_EXTRA = {
       setup: 'Kurulum (Game Master): jetonu boyalı bir altıgene sürükleyin ya da jetona, sonra altıgene dokunun.',
     },
     artError: (img: string) => `Harita görseli yüklenemedi: ${img}`, mapLabel: 'Savaş haritası', order: 'Sıra', options: 'Seçenekler',
-    gm: { objectTool: { title: 'Game Master: nesne yerleştir', remove: 'Kaldır', close: 'Bitti', open: 'Game Master: nesne yerleştir', locked: 'kilitli kapı' }, surfaceTool: { title: 'Game Master: yüzey yerleştir', remove: 'Kaldır', close: 'Bitti', hint: 'Bir tür seçip altıgene dokunun.', open: 'Game Master: yüzey yerleştir' }, erupt: 'Game Master: yanardağ patlaması', lavaRise: 'Game Master: lav yükselmesi', avalanche: 'Game Master: çığ', flashFlood: 'Game Master: ani sel', swell: 'Game Master: dalga',
+    gm: { trapTool: { title: 'Game Master: tuzak yerleştir', remove: 'Kaldır', close: 'Bitti', level: 'Seviye kademesi', kind: 'Tuzak', levels: (s: string): string => `Seviye ${s}`, place: 'Koymak için altıgene dokun.', lock: 'Kilitli kapıya dokun.', source: 'Şimdi kaynağın yerine dokun (heykel, ok delikleri ya da taş).', removeHint: 'Kaldırmak için tuzağa dokun.' }, objectTool: { title: 'Game Master: nesne yerleştir', remove: 'Kaldır', close: 'Bitti', open: 'Game Master: nesne yerleştir', locked: 'kilitli kapı' }, surfaceTool: { title: 'Game Master: yüzey yerleştir', remove: 'Kaldır', close: 'Bitti', hint: 'Bir tür seçip altıgene dokunun.', open: 'Game Master: yüzey yerleştir' }, erupt: 'Game Master: yanardağ patlaması', lavaRise: 'Game Master: lav yükselmesi', avalanche: 'Game Master: çığ', flashFlood: 'Game Master: ani sel', swell: 'Game Master: dalga',
       gate: (open: boolean) => `Game Master: kapıyı ${open ? 'aç' : 'kapat'}`, wake: 'Game Master: Ejderhayı uyandır' },
     hiddenTokens: (show: boolean): string => (show ? 'Gizli jetonları gizle' : 'Gizli jetonları göster'),
     saved: 'Savaş kaydedildi.', saveFailed: 'Kaydedilemedi: depolama kullanılamıyor.', save: 'Kaydet', load: 'Yükle', loaded: 'Kayıtlı savaş yüklendi.',

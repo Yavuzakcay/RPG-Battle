@@ -1184,6 +1184,13 @@ export interface Item {
   paket?: { ilkeller: Array<Record<string, unknown> & { tur: string }>; yaratiklar?: Array<Record<string, unknown>> };
 }
 
+/** Görev SRD-KALAN: SRD 5.2.1 örnek zehirlerinin savaş kuralı (s. 197–198; `src/battle/zehir.ts`). */
+export interface ZehirKurali {
+  dc: number; damage?: string; /** Başarıda yarı hasar. */ half?: true; grants?: string[]; rounds?: number;
+  /** Poisoned sürdükçe Unconscious; sayıysa kurtarma o kadar farkla tutmayınca. */ baygin?: true | number;
+  /** Tur başı yeniden kurtarma: başarısızlıkta hasar, bu kadar başarıda biter. */ sure?: { dice: string; basari: number };
+}
+
 /** Kuyruk 19: savaşta kullanılan eşya türleri. */
 export type ItemUse =
   | { kind: 'heal'; dice: string; action: 'bonus' | 'action'; reachFt: number }
@@ -1192,10 +1199,12 @@ export type ItemUse =
     /** Görev SRD-TAMAMLAMA-1 (106+): bütün Exhaustion seviyelerini kaldırır (Potion of Vitality). */
     cureExhaustion?: boolean }
   /** Fırlatılan (Attack eyleminde bir saldırının yerine): DEX save (DC 8 + DEX + PB ya da sabit), hasar, durum, yanma. */
-  | { kind: 'throw'; rangeFt: number; save: 'dex' | 'str' | 'con'; dc?: number; damage?: string; damageType?: string; vs?: string[]; grants?: string[]; escapeDc?: number; burning?: string; radiusFt?: number }
+  | { kind: 'throw'; rangeFt: number; save: 'dex' | 'str' | 'con'; dc?: number; damage?: string; damageType?: string; vs?: string[]; grants?: string[]; escapeDc?: number; burning?: string; radiusFt?: number;
+    /** Görev SRD-KALAN: solunan (Inhaled) SRD zehri (`src/battle/zehir.ts`). */ zehir?: ZehirKurali }
   /** Silaha sürülen (Basic Poison): sonraki isabetlere ek hasar. */
   | { kind: 'coat'; action: 'bonus'; dice: string; damageType: string; rounds: number;
-    /** 209+: süresi boyunca kalır, ilk isabet eden silaha bağlanır; CON kurtarmasını geçemeyen yavaşlar. */ kalici?: true; yavas?: { dc: number; ft: number } };
+    /** 209+: süresi boyunca kalır, ilk isabet eden silaha bağlanır; CON kurtarmasını geçemeyen yavaşlar. */ kalici?: true; yavas?: { dc: number; ft: number };
+    /** Görev SRD-KALAN: yara (Injury) zehri: zar yerine CON kurtarmalı etki, ilk yaraya dek süresiz (`rounds` 0). */ zehir?: ZehirKurali };
 
 export type EnvironmentCategory = 'spell' | 'race' | 'class' | 'weapon';
 

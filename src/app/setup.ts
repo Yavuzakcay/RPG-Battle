@@ -2,6 +2,7 @@
  * Bütünleşik uygulamanın saf yardımcıları (Adım 13): GM'in savaş kurması (parti, düşmanlar,
  * harita), özel canavar, savaş sonu özeti. Ekranı bilmez.
  */
+import { tuzakHexleri } from '../battle/ornekTuzak';
 import { allyOnlyMonster } from '../battle/katalog109Data';
 import { characterHouseRules } from './features';
 import type { CarryRule } from '../rules/carry';
@@ -424,7 +425,7 @@ export function civilianSpots(state: BattleState, placement: CivilianPlacement, 
   // Yürünebilir: partinin bir üyesinden yürüyerek ulaşılabilen altıgen (adacık, duvar arkası değil).
   const tile = (h: Offset) => terrainOf(state.map?.tiles[h.row]?.[h.col] ?? '#');
   const walk = party ? costsFrom(party, size, (h) => enterCost(tile(h))) : null;
-  const traps = new Set(trapHexes(state).map(hexKey));
+  const traps = new Set([...trapHexes(state), ...tuzakHexleri(state)].map(hexKey));
   const safe = (h: Offset) => !isRiskyHex(state, h) && !traps.has(hexKey(h)) && (!walk || walk.has(hexKey(h)));
   const far = (h: Offset) => (foes.length > 0 ? Math.min(...foes.map((f) => distance(h, f))) : 0);
   const ok = spots.filter((h) => safe(h) && (!state.map || !civilianHexProblem(state.map.id, state.map.variantId, state.map.mirrored, h)));

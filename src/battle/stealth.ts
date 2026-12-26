@@ -37,6 +37,7 @@ import { siperGizlenOn } from './siperGizlenSurum';
 import { globalRule } from './ruleControl';
 import { havaArada, havaYagmur } from './hava';
 import { canSeeTarget, knowsWhere, sightSenseFt } from './sight';
+import { beceriToplami, tuzakBul } from './ornekTuzak';
 import { canSee, darkvisionOf, dimLightOn, isUnlit, litHexes, mapAttackSources, mapHideSources, nightStealth, perceivedLevel, ruleNumber, ruleOf, trapHexes } from './maprules';
 import { line, neighbors, sameHex, type Offset } from '../rules/hex';
 import { hexGap165 } from './mesafe165';
@@ -329,6 +330,9 @@ export function executeSearch(state: BattleState, actor: Combatant, rng: Rng): C
       events.push({ type: 'map_note', text: `${actor.name} bir tuzak buldu (${h.col + 1},${h.row + 1}).`, trapFound: h });
     }
   }
+  // Görev SRD-KALAN: Game Master'ın koyduğu örnek tuzaklar.
+  const cevir = beceriToplami(actor, total);
+  events.push(...tuzakBul(state, actor, 30, (sk, h) => cevir(sk) - rainAt(h), (h) => `${actor.name} bir tuzak buldu (${h.col + 1},${h.row + 1}).`));
   return { ok: true, state: applyEvents(state, events), events };
 }
 

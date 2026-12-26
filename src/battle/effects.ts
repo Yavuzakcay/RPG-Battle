@@ -139,7 +139,9 @@ export function effectTurnStartEvents(state: BattleState, id: string, rng: Rng):
       const fx = adj.amount > 0 ? damageEffects(c, adj.amount, ss.type, false, rng) : { hpAfter: c.hp, effects: [] };
       evs = [...evs, { type: 'effect_tick', targetId: id, effectId: e.id, name: e.name, damageRolls: d?.rolls ?? [], appliedDamage: adj.amount, damageType: ss.type,
         targetHpAfter: fx.hpAfter, effects: fx.effects, save: { ability: ss.ability, dc: ss.dc, d20: r.d20?.rolls ?? [], total: r.total ?? 0, success: r.success } },
-        ...(r.success ? [{ type: 'effect_ended' as const, targetId: id, effectId: e.id, name: e.name, reason: 'save' as const }] : [])];
+        // Görev SRD-KALAN (Burnt Othur Fumes): `basari` kadar başarıda biter.
+        ...(!r.success ? [] : (ss.say ?? 0) + 1 < (ss.basari ?? 1) ? [{ type: 'effect_added' as const, targetId: id, effect: { ...e, startSave: { ...ss, say: (ss.say ?? 0) + 1 } } }]
+          : [{ type: 'effect_ended' as const, targetId: id, effectId: e.id, name: e.name, reason: 'save' as const }])];
     }
     // Kuyruk 19: Compulsion: turunun başında seçilen yönde hareketinin tamamını kullanır; tur kaybedilmez.
     if (e.compel?.dir !== undefined) {

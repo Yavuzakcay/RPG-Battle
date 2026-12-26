@@ -49,7 +49,7 @@ import { isFusionForm } from './battle/fuzyonBicim';
 import { whirlpoolCast } from './battle/girdap';
 import { lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
-import { SHEET_BAR_H, TOP_STRIP_H, isPortraitPhone, portraitScaleScreen, sheetOpenFor, sheetOpenHeight, stageBox } from './ui/battleLayout';
+import { bilgiKutusuYeri, SHEET_BAR_H, TOP_STRIP_H, isPortraitPhone, portraitScaleScreen, sheetOpenFor, sheetOpenHeight, stageBox } from './ui/battleLayout';
 import { EsyaIkonu } from './ui/EsyaIkonu';
 import { hasarAdi, hasarMetni } from './ui/equipmentText';
 import { groupName } from './ui/heldItemName';
@@ -289,6 +289,8 @@ import { abilitiesOf, abilityReady } from './battle/monsterAbilities';
 import { dalisSpec } from './battle/dalisCore';
 import { gemLineOf } from './battle/gemImzaCore';
 import { SurfaceTool, type SurfacePick } from './ui/gm/SurfaceTool';
+import { TrapTool, type TrapPick } from './ui/gm/TrapTool';
+import { TUZAKLAR } from './battle/ornekTuzak';
 import { ObjectPanel, type ObjectPick } from './ui/gm/ObjectPanel';
 import { ObjectCard } from './ui/gm/ObjectCard';
 import { nesneOn } from './battle/nesneSurum';
@@ -346,7 +348,7 @@ const BUTTON = 56;
 /** Görev ILK-SAVAS: eğitim katmanı ayrı parçada; düşman sırasından önceki bekleme. */
 const EgitimKatmani = lazy(() => import('./ui/egitim/EgitimKatmani').then((m) => ({ default: m.EgitimKatmani })));
 const EGITIM_BEKLEME_MS = 900;
-type Mode = 'idle' | 'gmSurface' | 'gmObject' | 'object' | 'attack' | 'spells' | 'areas' | 'spell' | 'aim' | 'pull' | 'erupt' | 'followup' | 'shove' | 'jump' | 'help' | 'stabilize' | 'offhand' | 'feature' | 'strike' | 'effect' | 'summon' | 'horde' | 'teleport' | 'steer' | 'distract' | 'item' | 'followHex' | 'tk' | 'sphere' | 'pick' | 'shift' | 'pickHex' | 'throwObj' | 'special' | 'ready' | 'readyHex';
+type Mode = 'idle' | 'gmTrap' | 'gmSurface' | 'gmObject' | 'object' | 'attack' | 'spells' | 'areas' | 'spell' | 'aim' | 'pull' | 'erupt' | 'followup' | 'shove' | 'jump' | 'help' | 'stabilize' | 'offhand' | 'feature' | 'strike' | 'effect' | 'summon' | 'horde' | 'teleport' | 'steer' | 'distract' | 'item' | 'followHex' | 'tk' | 'sphere' | 'pick' | 'shift' | 'pickHex' | 'throwObj' | 'special' | 'ready' | 'readyHex';
 
 /**
  * Pencereye sığan, görsel oranını koruyan sahne boyutu (kaydırma yok). Görev D: telefon dikeyde (`portrait`) sahne harita
@@ -1006,6 +1008,9 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
   const [cizimArac, setCizimArac] = useState<CizimArac | null>(null);
   // Görev K13B: Game Master yüzey aracı (savaş ekranı).
   const [surfacePick, setSurfacePick] = useState<SurfacePick>('oil');
+  // Görev SRD-KALAN: örnek tuzak aracı (seçim; kaynağı bekleyen ilk dokunuş).
+  const [trapPick, setTrapPick] = useState<TrapPick>({ kind: 'collapsing-roof', kademe: 0 });
+  const [trapAt, setTrapAt] = useState<Offset | null>(null);
   // Görev S2: Game Master nesne aracı.
   const [objectPick, setObjectPick] = useState<ObjectPick>('inspect');
   const [drawerId, setDrawerId] = useState<string | null>(null);
@@ -1918,6 +1923,15 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
       if (cmd) run(cmd);
       return;
     }
+    // Görev SRD-KALAN: Game Master örnek tuzak koyar/kaldırır; yön isteyen tuzakta ikinci dokunuş kaynağın yeri.
+    if (mode === 'gmTrap') {
+      const yonlu = !!TUZAKLAR[trapPick.kind]?.yon;
+      if (yonlu && !trapAt) { setTrapAt(h); return; }
+      const next = dispatch(session, trapPick.kind === 'remove' ? { type: 'place_trap', at: h } : { type: 'place_trap', kind: trapPick.kind, kademe: trapPick.kademe, at: trapAt ?? h, ...(trapAt ? { to: h } : {}) }, Math.random, GM_CONTEXT);
+      setTrapAt(null);
+      if (next.error) toast(next.error); else setSession(next);
+      return;
+    }
     // Görev K13B: Game Master yüzey yerleştirir/kaldırır (zar yok; olay günlüğe girer).
     if (mode === 'gmSurface') {
       const next = dispatch(session, { type: 'place_surface', ...(surfacePick === 'remove' ? {} : { kind: surfacePick }), hexes: [h] }, Math.random, GM_CONTEXT);
@@ -2075,7 +2089,8 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
 
   const zoneKeys = useMemo(() => new Set(setup && selected ? placeHexes(state, selected).map(hexKey) : []), [state, setup, selected]);
   const marks = useMemo(() => mapMarks(state), [state]);
-  const gmTuzak = useMemo(() => (iz ? gmTuzaklari(state, iz) : []), [state, iz?.tur]);
+  // Görev SRD-KALAN: tuzak aracı açıkken Game Master koyduklarını tek cihazda da görür.
+  const gmTuzak = useMemo(() => (iz ? gmTuzaklari(state, iz) : mode === 'gmTrap' ? gmTuzaklari(state, IZLEYICI_GM) : []), [state, iz?.tur, mode]);
   const gm = useMemo(() => gmMapActions(state), [state]);
   const areaKeys = new Set(area.map(hexKey));
   const summonKeys = useMemo(() => new Set(active && mode === 'summon' && spell ? summonHexes(state, actorId, spell, choicePick).map(hexKey)
@@ -2553,6 +2568,8 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
   /** Görev DOKUNMA: telefonda sıradaki yaratık sol alttaki bildirimlerin altında kalıyorsa bildirimler haritanın üstüne çıkar. */
   const toastUstte = portrait && !!actorPx && actorPx.y > box.h - BILDIRIM_PAY_PX && actorPx.x < box.w * 0.6;
   const radial = actorPx ? radialLayout(actorPx, items.length, box, tokenR + BUTTON / 2 + 10, BUTTON) : [];
+  // Görev SRD-KALAN: yan telefonda bilgi kutusu açık savaş menüsünün boş yanına.
+  const bilgiYeri = !portrait && active && menuOpen && mode === 'idle' && !optionsOpen ? bilgiKutusuYeri(box, radial, BUTTON) : null;
 
   const target = targetId ? state.combatants[targetId] : undefined;
   // Görev MENU-HASAR-HAK: hedef seçilmeden önce silahların ya da seçilen büyünün özeti (dikey telefonda kapalı çekmecenin üstünde de).
@@ -2564,7 +2581,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
   const choices = active && target ? attackChoices(mode === 'spell' ? viewState : state, actorId, target.id)
     .filter((ch) => (mode === 'spell' && spell ? ch.id === `s-${spell.name}` : !isSpellChoice(ch))) : [];
   const modeHint: Record<Mode, string> = {
-    idle: '', gmSurface: B.gm.surfaceTool.hint, gmObject: B.gm.surfaceTool.hint, object: B.hint.object, attack: B.hint.attack, spells: B.hint.spells,
+    idle: '', gmTrap: B.gm.surfaceTool.hint, gmSurface: B.gm.surfaceTool.hint, gmObject: B.gm.surfaceTool.hint, object: B.hint.object, attack: B.hint.attack, spells: B.hint.spells,
     spell: spell && (spell.area || spell.mechanics.zone) ? B.hint.spellArea(spell.name) : spell && freeHexAnyOn(state) && hexCastable(state, spell) ? B.hint.spellHex(spell.name) : B.hint.spell(spell?.name ?? ''), aim: areaFreeShape(state, areaAct, choicePick) ? B.k65.hint : B.hint.aim(actor && areaAct ? areaActSpec(actor, areaAct)?.label ?? '' : ''),
     areas: t().area.pickHint,
     ready: t().readyUi.title, readyHex: t().readyUi.pickHint,
@@ -2710,7 +2727,12 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
           {/* Görev ODA-3: Game Master tuzak katmanı (çevrimiçi odada GM cihazı): bulunmamış tuzaklar soluk. */}
           {gmTuzak.map((h) => {
             const c = hexCenter(h);
-            return <text key={`gt${hexKey(h)}`} x={c.x} y={c.y + 10} className="trap-mark gm-trap"><title>{t().odaCevrimici.gmTrap}</title>⚠</text>;
+            return <text key={`gt${hexKey(h)}`} x={c.x} y={c.y + 10} className={`trap-mark gm-trap${mode === 'gmTrap' ? ' arac' : ''}`}><title>{t().odaCevrimici.gmTrap}</title>⚠</text>;
+          })}
+          {/* Görev SRD-KALAN: tuzak aracında kaynağın yeri ve yönü. */}
+          {mode === 'gmTrap' && [...(state.map?.traps ?? []).filter((x) => x.to && !x.bitti).map((x) => [x.id, x.to as Offset, x.at] as const), ...(trapAt ? [['bekleyen', trapAt, trapAt] as const] : [])].map(([id, a, b]) => {
+            const p = hexCenter(a), q = hexCenter(b);
+            return <g key={`tk${id}`} className="trap-source"><line x1={p.x} y1={p.y} x2={q.x} y2={q.y} /><circle cx={p.x} cy={p.y} r={9} /></g>;
           })}
           {/* Görev B2: büyü alanları (kalıcı zemin, rüzgâr duvarı, yürüyen alanlar). Kuyruk 16 K16A: sprite'lı alanlar tek
               katmanda (tür önceliği, önbellekli taban); sprite'ı olmayanlar eskisi gibi renkli altıgen ve simge. */}
@@ -3210,7 +3232,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
         <div className="hud">
           {cam.big && <CameraHud cam={cam} state={gosterilen} alerts={sisGizler ? alerts.filter((h) => !sisli!.has(hexKey(h))) : alerts} {...(sisGizler ? { sisli: sisli!, gizli: sisteGizli } : {})} />}
           {/* Kuyruk KQ5 NU1: tek Nesne paneli + nesne kartı + harita aracı anahtarı (Yaratık / Nesne / Yüzey / Hedef; yalnız biri etkin). */}
-          {state.map && (setup || mode === 'gmObject' || mode === 'gmSurface') && (() => {
+          {state.map && (setup || mode === 'gmObject' || mode === 'gmSurface' || mode === 'gmTrap') && (() => {
             const N = t().nu1;
             const tool = activeTool({ mode, goalPick });
             const pickGoal = () => {
@@ -3226,6 +3248,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
               <div className="map-tools" role="toolbar" aria-label={N.toolsLabel}>
                 {btn('creature', () => { reset(); setGoalPick(null); setCardId(null); })}
                 {btn('object', () => { reset(); setGoalPick(null); setMode('gmObject'); setObjectPick('inspect'); setMenuOpen(false); setOptionsOpen(false); })}
+                {btn('trap', () => { reset(); setGoalPick(null); setCardId(null); setTrapAt(null); setMode('gmTrap'); setMenuOpen(false); setOptionsOpen(false); })}
                 {btn('surface', () => { reset(); setGoalPick(null); setCardId(null); setMode('gmSurface'); setMenuOpen(false); setOptionsOpen(false); }, !active, !active ? N.surfaceOnlyActive : undefined)}
                 {hasMapGoals(gd) && btn('goal', pickGoal)}
               </div>
@@ -3244,6 +3267,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                 onClose={() => setCardId(null)} />
             );
           })()}
+          {toolbarShown({ mode, goalPick }, 'trap') && <TrapTool pick={trapPick} onPick={(p) => { setTrapPick(p); setTrapAt(null); }} waiting={!!trapAt} onClose={() => { setTrapAt(null); setMode('idle'); setMenuOpen(true); }} />}
           {toolbarShown({ mode, goalPick }, 'surface') && <SurfaceTool pick={surfacePick} onPick={setSurfacePick} onClose={() => { setMode('idle'); setMenuOpen(true); }} />}
 {inPt(<>
           <div className="turn-strip" role="list" aria-label={B.order}>
@@ -4419,7 +4443,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
           )}
 
           {infoHex && (
-            <div className="hud-corner tr info-box">
+            <div className={`hud-corner tr info-box${bilgiYeri?.sol ? ' sol' : ''}`} style={bilgiYeri ? { maxWidth: bilgiYeri.maxWidth } : undefined}>
               <span>{mode === 'jump' && jumpRisks.get(hexKey(infoHex))
                 ? B.jump.info(jumpRisks.get(hexKey(infoHex))?.dc ?? 0, jumpRisks.get(hexKey(infoHex))?.over.length ?? 0, Math.round((jumpRisks.get(hexKey(infoHex))?.pFall ?? 0) * 100))
                 : mode === 'jump' && fromPos && jumpKeys.has(hexKey(infoHex)) ? B.jump.flyInfo(lavaOver(state, fromPos, infoHex).length) : ''}

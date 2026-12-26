@@ -261,7 +261,7 @@ export const en: Strings = {
   },
   /** Task KQ5 NU1: single Object panel and object card. */
   nu1: {
-    tools: { creature: 'Creature', object: 'Object', surface: 'Surface', goal: 'Goal' } as Record<string, string>, toolsLabel: 'Map tool', surfaceOnlyActive: 'The Surface tool opens once the battle starts.',
+    tools: { creature: 'Creature', object: 'Object', trap: 'Trap', surface: 'Surface', goal: 'Goal' } as Record<string, string>, toolsLabel: 'Map tool', surfaceOnlyActive: 'The Surface tool opens once the battle starts.',
     panelTitle: 'Object', search: 'Search', searchPlaceholder: 'Search objects…',
     cats: { tumu: 'All', tasinabilir: 'Portable', dekor: 'Decor', silah: 'Weapon', buyulu: 'Magic item', mekanik: 'Door/Mechanism' } as Record<string, string>,
     lb: 'lb', one: '1 person', two: '2+ people', pick: (name: string): string => `${name} selected: tap a hex on the map.`, inspectHint: 'Tap an object to open its card.',
@@ -1988,7 +1988,7 @@ export const en: Strings = {
       setup: 'Setup (Game Master): drag a token onto a highlighted hex, or tap the token and then the hex.',
     },
     artError: (img: string) => `Map image could not be loaded: ${img}`, mapLabel: 'Battle map', order: 'Turn order', options: 'Options',
-    gm: { objectTool: { title: 'Game Master: place object', remove: 'Remove', close: 'Done', open: 'Game Master: place object', locked: 'locked door' }, surfaceTool: { title: 'Game Master: place surface', remove: 'Remove', close: 'Done', hint: 'Pick a kind, then tap a hex.', open: 'Game Master: place surface' }, erupt: 'Game Master: volcanic eruption', lavaRise: 'Game Master: rising lava', avalanche: 'Game Master: avalanche', flashFlood: 'Game Master: flash flood', swell: 'Game Master: wave',
+    gm: { trapTool: { title: 'Game Master: place trap', remove: 'Remove', close: 'Done', level: 'Level tier', kind: 'Trap', levels: (s) => `Levels ${s}`, place: 'Tap a hex to place it.', lock: 'Tap a locked door.', source: 'Now tap the source (statue, dart holes or stone).', removeHint: 'Tap a trap to remove it.' }, objectTool: { title: 'Game Master: place object', remove: 'Remove', close: 'Done', open: 'Game Master: place object', locked: 'locked door' }, surfaceTool: { title: 'Game Master: place surface', remove: 'Remove', close: 'Done', hint: 'Pick a kind, then tap a hex.', open: 'Game Master: place surface' }, erupt: 'Game Master: volcanic eruption', lavaRise: 'Game Master: rising lava', avalanche: 'Game Master: avalanche', flashFlood: 'Game Master: flash flood', swell: 'Game Master: wave',
       gate: (open: boolean) => `Game Master: ${open ? 'open' : 'close'} the gate`, wake: 'Game Master: Wake the dragon' },
     hiddenTokens: (show: boolean) => (show ? 'Hide hidden tokens' : 'Show hidden tokens'),
     saved: 'Battle saved.', saveFailed: 'Could not save: storage is not available.', save: 'Save', load: 'Load', loaded: 'Saved battle loaded.',

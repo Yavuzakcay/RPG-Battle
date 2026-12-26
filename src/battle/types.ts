@@ -196,7 +196,8 @@ export interface ActiveEffect {
   strFloor?: number;
   /** Kuyruk 19 (Basic Poison): silah isabetlerine ek hasar (süre ya da ilk hasara dek). */
   coated?: { dice: string; type: string;
-    /** METIN-DUZELT PR F (209+, `kaplama209.ts`): süresi boyunca kalır; ilk isabet eden silaha bağlanır; CON kurtarmasını geçemeyeni yavaşlatır. */ kalici?: true; silah?: string; yavas?: { dc: number; ft: number } };
+    /** METIN-DUZELT PR F (209+, `kaplama209.ts`): süresi boyunca kalır; ilk isabet eden silaha bağlanır; CON kurtarmasını geçemeyeni yavaşlatır. */ kalici?: true; silah?: string; yavas?: { dc: number; ft: number };
+    /** Görev SRD-KALAN: yara zehri (`zehir.ts`): ilk delici ya da kesici yarada işler. */ zehir?: import('../data/types').ZehirKurali };
   /** Kuyruk 19 (11–20): bu savaşçının turu bitince biter (Superior Hunter's Defense: "geçerli turun sonuna dek"). */
   turnEndOf?: string;
   /** Kuyruk 19 (11–20): en az yarım siper (Smite of Protection). */
@@ -527,7 +528,10 @@ export interface ActiveEffect {
   /** Kuyruk 19: tur başında save (Conjure Elemental tutsağı): başarısızsa hasar, başarılıysa biter. */
   startSave?: { ability: Ability; dc: number; dice: string; type: string;
     /** Mekanik matris K04 (sürüm 83): yakalandığı tur; o turun başında tekrar save yok ("At the start of each of its turns, the Restrained target repeats the save"). */
-    skip?: { round: number; turnIndex: number } };
+    skip?: { round: number; turnIndex: number };
+    /** Görev SRD-KALAN (Burnt Othur Fumes): bu kadar başarıda biter (yoksa ilkinde); `say` şimdiye kadarki başarı. */ basari?: number; say?: number };
+  /** Görev SRD-KALAN: yaratıkta bu kimlikli etki kalmayınca biter (zehrin baygınlığı Poisoned'a bağlı). */
+  whileEffect?: string;
   /** Kuyruk 19: Gift of the Protectors (kaynak warlock) ve Gaze of Two Minds (bağlı dost). */
   giftOf?: string;
   gazeAt?: string;
@@ -1603,6 +1607,8 @@ export interface MapState {
   /** Bulunmuş veya tetiklenmiş tuzaklar ("sütun,satır" anahtarları). */
   trapsFound?: string[];
   trapsSprung?: string[];
+  /** Görev SRD-KALAN: Game Master'ın koyduğu SRD örnek tuzakları (`ornekTuzak.ts`). */
+  traps?: OrnekTuzak[];
   /**
    * Masumları koru: kaç masum var ve kaçının hayatta kalması hedefleniyor. Varsayılan bilgi
    * amaçlı (sonucu etkilemez, GM hikâyede işler); `strict` açıksa hayatta kalan `needed`ın
@@ -1677,6 +1683,13 @@ export interface KapiKurali {
   /** Kademe → harita görseli (`public/` altında yol; yoksa varyantın görseli kalır). */
   gorseller?: Partial<Record<'1' | '2' | '3' | '4', string>>;
   [param: string]: unknown;
+}
+
+/** Görev SRD-KALAN: haritaya konan SRD örnek tuzağı (`data/ornek-tuzaklar.json`). */
+export interface OrnekTuzak {
+  id: string; kind: string; /** Seviye kademesi (0: 1–4 … 3: 17–20). */ kademe: number; at: Offset; /** Kaynağın yeri. */ to?: Offset;
+  /** Kaç kez tetiklendi, son tetiklendiği tur ("tur:sıra"), işi bitti mi. */ kez?: number; tur?: string; bitti?: true;
+  /** Salınmış taşın kaynaktan uzaklığı (altıgen). */ tas?: number;
 }
 
 /** Görev S2: nesne türleri ve durumları. */
@@ -2304,6 +2317,8 @@ export type Command =
   /** Kuyruk 18 H4: merdivenden öbür kata (bütün parti). */
   | { type: 'change_floor'; actorId: string }
   /** Görev S2: Game Master nesne yerleştirir ya da kaldırır (`kind` yok). */
+  /** Görev SRD-KALAN: Game Master SRD örnek tuzağı koyar (`kind` yoksa kaldırır); `to`: heykelin, ok deliklerinin ya da taşın yeri. */
+  | { type: 'place_trap'; kind?: string; at: Offset; kademe?: number; to?: Offset }
   | { type: 'place_object'; kind?: ObjectKind; at: Offset; state?: ObjectState }
   /** Kuyruk 30 D1: Game Master gizli nesneyi açığa çıkarır. */
   | { type: 'reveal_object'; objectId: string }
@@ -2866,6 +2881,8 @@ export type BattleEvent =
   | { type: 'surface_reacted'; reaction: SurfaceReaction; hexes: Offset[]; sourceId?: string; label: string; row?: string; pairs?: string[] }
   /** Görev S2: nesne olayları (yerleşti, kaldırıldı, hasar aldı, yıkıldı, durumu değişti). */
   | { type: 'object_placed'; object: MapObject }
+  /** Görev SRD-KALAN: örnek tuzak kondu, durumu değişti ya da (`null`) kaldırıldı. */
+  | { type: 'trap_set'; id: string; trap: OrnekTuzak | null }
   | { type: 'object_removed'; objectId: string }
   | { type: 'object_damaged'; objectId: string; actorId?: string; label: string; damage: number; damageType: string; hpAfter: number;
       roll?: { d20: number; total: number; ac: number; hit: boolean } }
