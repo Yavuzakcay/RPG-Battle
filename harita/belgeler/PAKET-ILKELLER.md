@@ -27,8 +27,8 @@ Ek paket alt sınıfının her özelliği `ilkeller` dizisi taşıyabilir: `"ilk
 | `sicrayisSaldirisi` | 212: fırsat saldırısı tetiklemeden boş altıgene sıçrar, yolunun `menzilFt` yakınındaki düşmanlara toplam `enCok` silah saldırısı yapar. | `eylem`, `bonus` | `paket/p212.ts` `sicrayisEvents` (`teleportEvent`, `strikeApi`). Sürüm 212+. |
 | `kritikYap` | 212: tutan ve kritik olmayan saldırın yük harcayarak kritiğe döner (sahibine sorulur). | `pasif` | Saldırı zarının eki (`reactionHooks.ts` `hedefEkZarlari`, `rules/attack.ts` `kritik`); kırılan silah reducer ve `core.ts` `kirikSilahsiz`. Sürüm 212+. |
 | `ilkDarbe` | 212: silah sayılan kalkanınla (`kalkan` eşya kimliği) Attack eyleminde saldırınca (tutsun tutmasın) sonraki turunun başına dek aldığın ilk silah darbesi `miktar` azalır. | `pasif` | `paket/p212.ts` komut sonu kancası, süren etki `k109.flatReduce` + `e212.ilkDarbe` (reducer ilk silah isabetinde bitirir). Sürüm 212+. |
-| `silahFormu` | 213: iki formlu silah (`Item.ikiForm`) bu forma geçer; kılıca dönünce sarmal çözülür. | `bonus`, `serbest` | `paket/p213.ts` `formDugmesi` (süren etki `ikiForm`; saldırı satırını seçmek de aynı geçişi yapar). Sürüm 213+. |
-| `kiskac` | 213: zincir formuyla silah saldırısı; isabette `save` (`digerYetenek` varsa hedefin iyisi). Geçemeyen sarmalanır: Restrained, her tur başında saldırıda seçilen türden `zar`, o türe Vulnerability (direnci sayılmaz), altındaki altıgen `yuzey` karşılığına döner. Kaçış eylemle aynı DC (Athletics ya da Acrobatics). | `eylem` | `paket/p213.ts` `kiskacEvents` (`strikeApi`, süren etki `sarmal213` + `ongoing` + `direncKirar`, `surfaceEvent`). Sürüm 213+. |
+| `silahFormu` | 214: iki formlu silah (`Item.ikiForm`) bu forma geçer; kılıca dönünce sarmal çözülür. | `bonus`, `serbest` | `paket/p214.ts` `formDugmesi` (süren etki `ikiForm`; saldırı satırını seçmek de aynı geçişi yapar). Sürüm 214+. |
+| `kiskac` | 214: zincir formuyla silah saldırısı; isabette `save` (`digerYetenek` varsa hedefin iyisi). Geçemeyen sarmalanır: Restrained, her tur başında saldırıda seçilen türden `zar`, o türe Vulnerability (direnci sayılmaz), altındaki altıgen `yuzey` karşılığına döner. Kaçış eylemle aynı DC (Athletics ya da Acrobatics). | `eylem` | `paket/p214.ts` `kiskacEvents` (`strikeApi`, süren etki `sarmal214` + `ongoing` + `direncKirar`, `surfaceEvent`). Sürüm 214+. |
 | `buyuKaldir` | 211: vurulanın üstündeki bir büyü etkisini kontrol zarı atmadan kaldırır (Dispel Magic'in baktığı etkiler; birden çoksa ya da yalnız senin tarafının etkisi varsa seçim). | `isabet` | `paket/p211.ts` `buyuKaldirEvents` (`effect_ended`, `buff_removed`, `summon_vanished`, nedeni `dispelled`). Sürüm 211+. |
 | `zorlaHareket` | İtme/çekme/yana kaydırma (isabette ya da eylemle). | `isabet`, `eylem`, `bonus`, `hasarVerince`, `kurtulunca`, `iyilestirince`, `durumVerince`, `dashYapinca`, `ziplayinca`, `yakinVuruldum`, `iskalandim`, `iyilesince`, `saldirmadanTurSonu`, `kurtulamadi`, `buyuVerince`, `uzaktanIskalandim`, `bicimeGirince`, `flurryYapinca`, `destekVerince`, `vuruldum`, `turSonu` | K53 tek zorla hareket girişi (`motion.ts` `forcedMove`: çarpma, düşme, zemin tetikleri). |
 | `olumdenDon` | 0 HP'ye düşecekken ayakta kalır. | `sifirCan` | Death Ward yolu (`damage-effects.ts` `deathWard` etkisi; kullanılınca kaynak harcanır, gerekirse `healed`). |
@@ -581,10 +581,10 @@ Kendini görülen boş altıgene ışınlar. 156 `hasarAlinca` (`tepkiyle`): var
 
 ## `silahFormu`
 
-213: iki formlu silah (`Item.ikiForm`) bu forma geçer; kılıca dönünce sarmal çözülür.
+214: iki formlu silah (`Item.ikiForm`) bu forma geçer; kılıca dönünce sarmal çözülür.
 
 - Tetikler: `bonus`, `serbest` (varsayılan `bonus`).
-- Sistem ve kanca: `paket/p213.ts` `formDugmesi` (süren etki `ikiForm`; saldırı satırını seçmek de aynı geçişi yapar). Sürüm 213+.
+- Sistem ve kanca: `paket/p214.ts` `formDugmesi` (süren etki `ikiForm`; saldırı satırını seçmek de aynı geçişi yapar). Sürüm 214+.
 
 | Alan | Tip | Zorunlu | Varsayılan | Açıklama |
 |---|---|---|---|---|
@@ -598,11 +598,11 @@ Kendini görülen boş altıgene ışınlar. 156 `hasarAlinca` (`tepkiyle`): var
 
 ## `kiskac`
 
-213: zincir formuyla silah saldırısı; isabette `save` (`digerYetenek` varsa hedefin iyisi). Geçemeyen sarmalanır: Restrained, her tur başında saldırıda seçilen türden `zar`, o türe Vulnerability (direnci sayılmaz), altındaki altıgen `yuzey` karşılığına döner. Kaçış eylemle aynı DC (Athletics ya da Acrobatics).
+214: zincir formuyla silah saldırısı; isabette `save` (`digerYetenek` varsa hedefin iyisi). Geçemeyen sarmalanır: Restrained, her tur başında saldırıda seçilen türden `zar`, o türe Vulnerability (direnci sayılmaz), altındaki altıgen `yuzey` karşılığına döner. Kaçış eylemle aynı DC (Athletics ya da Acrobatics).
 
 - Tetikler: `eylem` (varsayılan `eylem`).
 - Hedefler: `dusman` (varsayılan `dusman`).
-- Sistem ve kanca: `paket/p213.ts` `kiskacEvents` (`strikeApi`, süren etki `sarmal213` + `ongoing` + `direncKirar`, `surfaceEvent`). Sürüm 213+.
+- Sistem ve kanca: `paket/p214.ts` `kiskacEvents` (`strikeApi`, süren etki `sarmal214` + `ongoing` + `direncKirar`, `surfaceEvent`). Sürüm 214+.
 
 | Alan | Tip | Zorunlu | Varsayılan | Açıklama |
 |---|---|---|---|---|

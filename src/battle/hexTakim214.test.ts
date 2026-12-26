@@ -1,6 +1,6 @@
 /**
- * Görev HEX-TAKIM (kural sürümü 213): Kaltakkıran ve Hex'in Paladin Zırhı kartındaki gibi (`harita/belgeler/METIN-DENETIM-2.md`
- * satır 26, 27, 28, 75, 76, 77). 212'de kurulan savaş eskisi gibi.
+ * Görev HEX-TAKIM (kural sürümü 214): Kaltakkıran ve Hex'in Paladin Zırhı kartındaki gibi (`harita/belgeler/METIN-DENETIM-2.md`
+ * satır 26, 27, 28, 75, 76, 77). 213'de kurulan savaş eskisi gibi.
  */
 import { afterEach, describe, expect, it } from 'vitest';
 import { items } from '../data';
@@ -12,7 +12,7 @@ import { itemBag } from './paket/bag';
 import { damageProfile } from './common';
 import { setDefaultRuleVersion } from './create';
 import { meleeOf } from './features';
-import { HEX_TAKIM_VERSION } from './hexTakim213Surum';
+import { HEX_TAKIM_VERSION } from './hexTakim214Surum';
 import { esyaAdi, esyaSahnesi, guc, o, olay, zar, type Kahraman, type Kur, type Sahne, type Zarlar } from './metinKit';
 import { CURRENT_RULES } from './ruleVersion';
 import { applyEvents } from './reduce';
@@ -42,17 +42,17 @@ const vur = (r: Sahne, form: 'kilic' | 'zincir', hedef = 'B', z: Zarlar = {}) =>
 };
 const ekler = (s: ReturnType<typeof vur>) => olay(s, 'attack_resolved').flatMap((e) => (e.extra ?? []).map((x) => `${x.type}:${x.rolls.length}`));
 const UZAK = { place: { A: o(3, 3), B: o(5, 3), D: o(5, 5), C: o(1, 1) } };
-const sarmal = (r: Sahne, id = 'B') => r.c(id).effects?.find((e) => e.sarmal213);
+const sarmal = (r: Sahne, id = 'B') => r.c(id).effects?.find((e) => e.sarmal214);
 const sar = (r: Sahne, tur = 'fire', z: Zarlar = {}) => { r.taze('A'); const s = guc(r, `${KILIC}/o2`, { z: { kurtulma: 1, tepki: sec(tur), ...z } }); if (s.hata) throw new Error(s.hata); return s; };
 
 describe('HEX-TAKIM: veri', () => {
-  it('ilkeller şemadan geçer; formun ilkelleri 213ten önce yok', () => {
+  it('ilkeller şemadan geçer; formun ilkelleri 214ten önce yok', () => {
     const it0 = items.find((i) => i.id === KILIC) as unknown as { paket: { s136: { ozellikler: Array<{ id: string; ilkeller: Array<Record<string, unknown>> }> } } };
     const hepsi = it0.paket.s136.ozellikler;
     for (const f of hepsi) expect(ilkelErrors(f.ilkeller as never, `${KILIC}/${f.id}`, { kaynaklar: new Set(['y']), sinifKaynaklari: new Set(), yaratiklar: new Set() }), f.id).toEqual([]);
     for (const f of hepsi) for (const p of f.ilkeller) if (['kiskac', 'silahFormu'].includes(p.tur as string)) expect(p.surumMin).toBe(V);
   });
-  it('212: tek Greatsword satırı, eski düğmeler; 213: iki form satırı', () => {
+  it('213: tek Greatsword satırı, eski düğmeler; 214: iki form satırı', () => {
     const eski = kur(ONCE).c('A'), yeni = kur(V).c('A');
     expect(eski.weaponOptions.some((q) => q.ikiForm)).toBe(false);
     expect(eski.kilitliSilah).toBeUndefined();
@@ -61,7 +61,7 @@ describe('HEX-TAKIM: veri', () => {
 });
 
 describe('1. Zırha Kilitli Bağ', () => {
-  it('zırhsız kılıç kullanılmaz: satır yok, düğme ve komut nedeniyle reddedilir; 212 kullanır', () => {
+  it('zırhsız kılıç kullanılmaz: satır yok, düğme ve komut nedeniyle reddedilir; 213 kullanır', () => {
     const r = kur(V, { zirh: false }), a = r.c('A');
     expect(a.weaponOptions.some((q) => q.ikiForm || q.weaponId?.includes(KILIC))).toBe(false);
     expect(a.kilitliSilah?.secenekler).toHaveLength(2);
@@ -206,7 +206,7 @@ describe('5. Uyum bedeli', () => {
     expect(sorun(s)).toMatch(/5/);
     expect(sorun(s)).not.toBe(sorun(sayfa(10, 0)));
   });
-  it('212de kurulan savaşçıda bedel 1', () => {
+  it('213de kurulan savaşçıda bedel 1', () => {
     const kac = (v: number) => { setDefaultRuleVersion(v); return esyaSahnesi([ZIRH], { cls: 'paladin', sheet: { itemNames: [...U.slice(0, 2), esyaAdi(ZIRH)], armorName: 'Plate Armor', ...yuva(10) } }, { surum: v }).c('A'); };
     expect(kac(ONCE).ac - kac(V).ac).toBe(2);
   });

@@ -97,8 +97,8 @@ import { monsterAvatar, sheetAvatar } from './avatar';
 import { monsterAttackArea } from '../rules/areaParse';
 import { hasBonusUnarmed, kalkanSilahlari, offHandAttackOption, unarmedStrikeOption, weaponAttackOptions } from './weapons';
 import { METIN_DUZELT7_VERSION } from './metinDuzelt7Surum';
-import { HEX_TAKIM_VERSION } from './hexTakim213Surum';
-import { ikiFormKur } from './ikiForm213';
+import { HEX_TAKIM_VERSION } from './hexTakim214Surum';
+import { ikiFormKur } from './ikiForm214';
 import { activeMasteries, masteryWorks, weaponMasteryId } from '../rules/mastery';
 import { classKit, classResources, depotStart, gainedFeatures, resourceDef } from '../rules/classFeatures';
 import { environmentFor, getMap, resolveMapChoice } from '../map/maps';
@@ -259,7 +259,7 @@ function combatantFromSheetSide(
   // Görev KUSANMA (204+): büyülü silah, zırh ve kalkan kuşanılmış hâliyle; 203 ve altında eski bağ kuralı (`silahBagi`, giyilen zırha ek).
   const v0 = defaultRuleVersion();
   const kus = v0 < KUSANMA_VERSION ? { ...raw, kusanmaKapali: true as const } : kusanili(v0 < TEK_YUVA_VERSION ? { ...raw, yuvaCift: true as const } : raw);
-  // Görev HEX-TAKIM (213+): kaynaşmış taş sayısına göre uyum bedeli; 212 ve altında her uyumlu eşya bir yuva.
+  // Görev HEX-TAKIM (214+): kaynaşmış taş sayısına göre uyum bedeli; 213 ve altında her uyumlu eşya bir yuva.
   const kus1 = v0 < HEX_TAKIM_VERSION ? { ...kus, uyumBedelsiz: true as const } : kus;
   const sheet = activeSheet(v0 < ESYA180_VERSION ? { ...kus1, uyumEski: true as const } : kus1);
   // Görev BOYUT-ALT-SINIF (193+): 7. seviyeden paladin kalıcı bir kademe büyür.
@@ -343,7 +343,7 @@ function combatantFromSheet0Items(
   // METIN-DUZELT PR B (201+): eşyanın bağlı silahında kartının yazdığı kalan özellikler (`Item.silahEk`).
   const se = v201 ? activeItemNames(sheet).flatMap((n) => { const ek = items.find((i) => i.name === n)?.silahEk; const w = ek ? esyaSilahi(sheet, n) : undefined; return ek && w ? [{ ...ek, silah: w }] : []; }) : [];
   const c2s = se.length ? { ...c2b, weaponOptions: c2b.weaponOptions.map((o) => withSilahEk(o, se)), ...(c2b.offHandOption ? { offHandOption: withSilahEk(c2b.offHandOption, se) } : {}) } : c2b;
-  // Görev HEX-TAKIM (213+): iki formlu silah (`Item.ikiForm`): kılıç ve zincir satırları; şart koştuğu zırh etkin değilse kilitli.
+  // Görev HEX-TAKIM (214+): iki formlu silah (`Item.ikiForm`): kılıç ve zincir satırları; şart koştuğu zırh etkin değilse kilitli.
   const c2a = defaultRuleVersion() < HEX_TAKIM_VERSION ? c2s : activeItemNames(sheet).reduce((x, n) => {
     const veri = items.find((i) => i.name === n)?.ikiForm;
     const silah = veri ? esyaSilahi(sheet, n) : undefined;

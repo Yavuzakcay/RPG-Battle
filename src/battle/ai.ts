@@ -171,7 +171,7 @@ import { GAZE_KEY, SPIDER_KEY } from './karadul';
 import { actionDescriptors, candidatesFor, registerAction, type AiHelpers, type Candidate } from './ai/actions';
 import { bossItemRank, bossSpellRank, difficultyOf, evaluateCandidates, meleeMinded, pickByDifficulty, roleOf, type EnIyi } from './ai/evaluate';
 import { bossEsya113On } from './bossEsya113Surum';
-import { ikiFormPuani } from './ikiForm213';
+import { ikiFormPuani } from './ikiForm214';
 import { moraDengeOn } from './moraDengeSurum';
 import { yz114On } from './yz114Surum';
 import { aiKip, upcastLevels, Y114 } from './yz114';
@@ -537,7 +537,7 @@ function partyOptions(actor: Combatant, target: Combatant, state?: BattleState):
     const pactExtra = o.pact && actor.economy.attacksLeft <= 0 ? Math.max(0, (actor.pactAttacks ?? 0) - actor.attacksPerAction) * avg(o.damage) : 0;
     // Görev BOSS-ATOLYESI (124+): büyüsüz silaha bağışık/dirençli hedefe büyüsüz silahın puanı 0 / yarı (büyülü silah öne geçer).
     // Görev MAHSER-YOL-A PR2: imza silahının ek zarı ve hedefin Elmas Kabuk'u (yalnız onlarda; başka hedefte çarpan 1).
-    // Görev HEX-TAKIM (213): iki formlu silahın ek zarları; sarmalı çözecek satır geriye düşer.
+    // Görev HEX-TAKIM (214): iki formlu silahın ek zarları; sarmalı çözecek satır geriye düşer.
     const imzaEk = imzaEkOrt(o.weaponId) + (o.ikiForm ? ikiFormPuani(state, actor, target, o, damageProfile(target), aiData.hexTakim.birakma) : 0);
     const base = (avg(o.damage) + imzaEk + mastery + pactExtra + (opens && off ? avg(off.damage) : 0)) * (state ? guardFactor(state, actor, target, o) : 1) * kabukPayi(target, avg(o.damage) + imzaEk, o.damageType);
     out.push({ cmd: { type: 'attack', actorId: actor.id, targetId: target.id, option: o }, score: regenCuttable(target) && cutsRegen(o.damageType) ? base * REGEN_CUT : base });

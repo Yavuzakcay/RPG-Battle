@@ -44,6 +44,34 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Haritada boy:** yatan figür kendi kutusuyla çizilir (tutsak ejderha gibi, `data/jeton-figur.json`). Uzunluk uyanığın 1,25 katı (`olcu.uykuBuyut`; yavruda 1,05): baş boyları eşitleniyor. Ayak izi, tıklama alanı ve jeton ölçeği değişmedi.
 - **Piksel jeton kalmadı:** `data/canavar-sayfalar.json` `eski` listesi boş; sekiz dosya da yumuşak çizilir.
 
+## HAZIR-24: 1–20. seviye planı hazır 30 karakter (2026-12-26; yalnız arayüz ve veri, kural, kayıt ve oda sürümü aynı)
+
+- **İlk seçim:** yeni karakter "Hazır karakter" ya da "Sıfırdan yarat" ile başlar; ikincisi eski Hızlı kur. KARAKTER-SABLON'un araması, etiketleri ve en yakın eşleşmesi kalktı, yerine sınıf süzgeci ve seviye seçici (varsayılan 3).
+- **Tek plan:** her seçim geldiği seviyeyle yazılı, N. seviye süzülerek çıkar; bu yüzden 5'teki feat 12'de değişemez. Yalnız büyü değişir (seviye başına bir değişim). İlk hâli öneri yolundan, tip düzeltmeleri `scripts/hazir-karakter-tip.ts`'ten.
+- **Eşyalar:** SRD tablosu kadar. Oyunda çalışan yalnız iki Common eşya var (Potion of Healing, Potion of Climbing), herkeste aynı. Nadirliği SRD'de "Varies" olanların (iksirler, +1/+3) kendi nadirliği esas alındı.
+- **Düz Human:** kültür boş gelir, öneri doldurmaz; kaydedilince açılışta "alt soy seç" bildirimi de çıkmaz.
+- **Düzenle:** seviye değişince dokunulmamış seçim plandan gelir, değiştirilen kalır; o seviyede seçilemeyen seçim (ör. 1. seviyede 3. seviye büyü) bekler, seviye çıkınca döner. Oyuncunun seçimi plandaki bir feat'i ya da 20 sınırını bozarsa plan yuvası öneriyle dolar. Başka alt sınıf seçilince yeni alt sınıfta geçersiz kalan büyüler düşer.
+- **Zehirli Çiçek erkek yapılınca** Karadul Çemberi yerine druid'in önerilen alt sınıfı gelir, uyarı çıkar; yeniden kadın yapılınca önceki hâl döner.
+- **Buzul Akıncısı'nın iki baltası** Greataxe ve Handaxe: aynı silahtan iki tane taşınamıyor, Battleaxe de yan elde kullanılamıyor.
+- **Öneri yolunda düzelen** (yeni karakterin hepsinde): Skilled feat'inin becerileri önerilir, hazır gelen donanımda boş Weapon Mastery hakkı dolar, alt sınıf değişince fazla kalan sınıf becerisi düşer.
+## KATALOG-RISK-EN: "Riskler" ve "Kimler kullanamaz" İngilizcesi (2026-12-26; yalnız metin, sürümler aynı)
+
+- Katalog kartlarının bu iki paragrafı İngilizce arayüzde İngilizce: 669 ayrı metin, `data/katalog-en.json` `paragraf` (Türkçesi → İngilizcesi; aynı metin bir kez, tekrar eden eşyalar onu kullanır). Dosya yalnız İngilizcede iner; ana parça aynı.
+- **İstisna:** Kaltakkıran ve Hex'in Paladin Zırhı Türkçe kalır ("Turkish only" işaretiyle), metinleri başka bir işte değişiyor; o iş birleşince çevrilir ve testteki istisna kalkar.
+- **Türkçe düzeltmeler (kullanıcı kararı; 29 eşya, 32 paragraf):** PDF'ten yarım ya da bozuk gelen cümleler eşyanın kartındaki güce göre tamamlandı, yanlış paragrafa düşen fiyat ve ağırlık çıkarıldı (ikisi zaten kartın kendi satırında), kartıyla çelişen paragraflar oyundaki hâli söyler (Skybolt Spear Simple yetkinliği ister; Robe of the Blindspot'tan Kozmik Alev Çatlağı çıktı). İngilizceleri de aynı. Güç metinleri, oyuncu notları, tanıtım yazıları ve mekanik aynı.
+- SRD eşyalarının ve büyülerin prospektüs paragrafları kapsam dışı: hâlâ yalnız Türkçe (mağaza öncesi listede).
+- Test `src/dungeondex/gucEn.test.ts`: eksik İngilizce, Türkçe harf ya da sözcük, farklı sayı, yarım kalmış cümle ve fazladan kayıt kırmızı.
+
+## METIN-SON: turda tek tepki, Uzman Kahin'in yuvası, temiz yazılar (2026-12-26; kural sürümü 213, kayıt sürümü aynı)
+
+- **Turda tek tepki (213):** tepkisini kullanan hedef, aynı hasarda ikinci bir tepki (Stone's Endurance…) veremez. Büyü saldırısında (Shield, Uncanny Dodge), kurtarma zarlı hasarda ve alan hasarında (Superior Hunter's Defense, kurtarma zarını tepkiyle yeniden atan özellik ve eşyalar) geçerli; tepki tutmasa da hak gitmiştir. Silah saldırısında 113'ten beri böyleydi. Ortak kapı `tepkisiBitti`; test, kurtarma zarından sonra hasar veren her yolu tarar.
+- **Harcanmış yuva (213):** Uzman Kahin yalnız harcanmış bir yuvayı geri verir (SRD Expert Divination; eşyalarda 208), harcanmış uygun yuva yoksa turdaki hak yanmaz. Wild Resurgence ve Nature Magician SRD'deki gibi kalır (kullanıcı kararı): yuva doluyken de çalışır, yeni yuva verir.
+- **Yazılar:** oyuncunun okuduğu yerlerdeki görev adları, sürüm numaraları ve dosya adları temizlendi: Fırtına Kanadı Pelerini'ndeki "U1a", Game Master kural paneli (15 yüzey kuralının İngilizcesi de gerçek açıklama oldu), ev kuralları, Serüven anahtarları, yapay zekâ zorluğu, yedi motor metni. Kilit testi `src/i18n/gelistiriciIzi.test.ts`; kart testi kısa görev kodlarını da yakalar.
+- **Kısa alanlar:** katalog kartının uyum koşulu, yuva, bonus, hasar, menzil ve taban alanları İngilizcede İngilizce (`data/katalog-en.json` `kisa`, 243 yazı); taban silahta kimlik yerine adı yazar ("greatsword" → Greatsword). "Riskler" ve "Kimler kullanamaz" paragrafları hâlâ yalnız Türkçe.
+- **ⓘ kartı:** kurtarma tutarsa ne olduğu Heat Metal, Ray of Enfeeblement, Gust of Wind, Eyebite, Flesh to Stone ve Irresistible Dance'te de yazar; test kurtarmalı her büyüyü sınar. Öbür büyülerin yazısı değişmedi.
+- **Belge:** görsel tablosunda `alanKurtulma` "eksik" değil "genel" (alan efektini `area_used` olayıyla çiziyor); 211 ve 212'nin beş yeni ilkeli de tabloya eklendi.
+- **Üretici:** `scripts/esya-aileleri.mjs` ürettiği bloğu dosyadaki yerinde bırakır; çalgılar bloğun ardına eklendiğinden (UNUTULANLAR-1) "üretici değişiklik yazmaz" testi kırmızıydı. Eşya verisi ve sırası aynı.
+- Testler `src/battle/metinSon.test.ts`, `src/dungeondex/gucEn.test.ts`, `src/ui/bilgi/kart.test.tsx`; regresyon `src/sim/metinSonRegresyon.test.ts` (213 = 212; dört harita 5 ft, Orman 3 ft).
 ## SRD-KALAN: 14 zehir, iki eyer, 8 örnek tuzak, yan telefonda bilgi kutusu (2026-12-26; kural sürümü aynı, kayıt sürümü 46)
 
 - **Zehirler (SRD s. 197–198):** `data/srd/poisons.json` ← `node scripts/srd-zehir-tuzak.mjs`; eşya kaydında `use.zehir`, motor `src/battle/zehir.ts`. Yara zehri Basic Poison yolundan (bonus eylem) sürülür, yalnız delici ya da kesici isabette bir kez işler, o ana dek kalır. Solunan zehir fırlatma yolundan 20 ft'e atılır (⚠ SRD menzil vermiyor), 5 ft küp = hedefin yeri. Yutulan ve temas zehirleri savaş dışı. Baygınlık Poisoned'a bağlı ayrı etki: hasar ya da sarsma uyandırır, Poisoned kalır. Kademe fiyattan: 400 GP üstü nadir, altı olağandışı.

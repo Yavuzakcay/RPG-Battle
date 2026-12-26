@@ -118,7 +118,11 @@ try {
   await p.goto(url);
   await p.click('.home-card.player');
   await p.click('button:has-text("Yeni karakter")');
-  await p.waitForSelector('.quick-top, .builder', { state: 'attached' });
+  await p.click('[data-testid="hazir-karakter"]');
+  await p.waitForSelector('[data-hazir]');
+  await p.goBack();
+  await p.click('[data-testid="sifirdan"]');
+  await p.waitForSelector('.quick-top', { state: 'attached' });
   adim('karakter sihirbazı açıldı');
 
   await p.goto(url);

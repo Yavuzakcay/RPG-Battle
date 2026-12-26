@@ -407,7 +407,7 @@ export const TR_EXTRA = {
     equipLater: 'Savaş bitince değiştirebilirsin.',
     title: 'Akın', intro: 'Art arda savaşlar, sonunda boss. Can, büyü hakkı ve ölüm savaştan savaşa taşınır.',
     party: 'Parti', mine: 'Karakterlerim', ready: 'Hazır parti', readyNote: 'Koşu sonunda eşya yalnız kendi karakterlerine verilir; hazır partiyle verilmez.',
-    noMine: 'Aktif karakterin yok: hazır partiyle oynarsın.', level: 'Seviye', count: (n: number, max: number) => `${n}/${max}`,
+    noMine: 'Aktif karakterin yok: hazır partiyle oynarsın.', yeniKarakter: (n: number) => `Yeni karakter (${n}. seviye önerilir)`, level: 'Seviye', count: (n: number, max: number) => `${n}/${max}`,
     difficulty: 'Zorluk', length: 'Uzunluk', battles: (n: number) => `${n} savaş`,
     where: 'Nerede?', biome: { karisik: 'Karışık', orman: 'Orman', buzul: 'Buzul', dag: 'Dağ', bataklik: 'Bataklık', col: 'Çöl', yeralti: 'Yeraltı', volkan: 'Volkan', kale: 'Kale', sehir: 'Şehir', deniz: 'Deniz', yerlesim: 'Yerleşimler', malek: 'Malek Koşusu' } as Record<string, string>,
     mixedNote: 'Haritalar ve düşmanlar her bölgeden.', 
@@ -467,7 +467,7 @@ export const TR_EXTRA = {
       layers: 'Katmanlar', layer: { roads: 'Yollar', sea: 'Deniz yolları', passes: 'Köprü ve geçitler', hidden: 'Gizli geçit', nodes: 'Düğümler', grid: 'Izgara', fog: 'Keşif sisi', labels: 'Adlar' },
       presets: { buzul: 'Buzul', dag: 'Dağ', orman: 'Orman', col: 'Çöl', bataklik: 'Bataklık', bati_kiyi: 'Batı Kıyısı', kral_kalesi_yarimadasi: 'Kral Kalesi', volkan_adasi: 'Volkan Adası', goksel: 'Göksel Ada', hapishane: 'Hapishane Adası', 'saklı_cennet': 'Saklı Cennet', kraken: 'Kraken', akrep_adasi: 'Kemik Adası', kita: 'Kıta' },
       scale: (mi: number) => `${mi} mil`, travel: '1 hücre = 50 mil · yaya 24 mil/gün · gemi 72 mil/gün',
-      noTiles: 'Harita karoları yok (npm run harita-karo, docs/harita/DUNYA-KARO.md); bölgeler yer tutucuyla gösteriliyor.',
+      noTiles: 'Harita görselleri yok; bölgeler yer tutucuyla gösteriliyor.',
       prisonUnder: (d: number) => `Hapishane Adası su altında (${d} gün sonra yüzeye çıkar); gemi gidemez.`, prisonUp: 'Hapishane Adası bugün yüzeyde: gemi gidebilir.',
       hubGo: 'Buraya git', hubKind: { yerlesim: 'Yerleşim', iskele: 'İskele' },
       regionEnter: 'Bölgeye giriliyor', animPreview: 'Animasyon önizleme', animFly: 'Uçuş', animShip: 'Gemi', animSwim: 'Yüzme',
@@ -549,6 +549,11 @@ export const TR_EXTRA = {
   },
   // TEMIZLIK-DND F2: ana parçadan taşındı (ilk çizimden önce `loadTrExtra` ile yüklenir; davranış aynı).
   builder: {
+    // Görev HAZIR-24: yeni karakterin ilk seçimi ve hazır karakterler (başlık ve tanıtımlar data/hazir-karakterler.json'da).
+    hazir: { dugme: 'Hazır karakter', dugmeAlt: '30 karakterden birini seç; büyüsü, silahı ve eşyası hazır gelir.', sifirdan: 'Sıfırdan yarat', sifirdanAlt: 'Türünü ve sınıfını kendin seç; gerisini öneririz.',
+      baslik: 'Hazır karakterler', sinif: 'Sınıf', hepsi: 'Bütün sınıflar', esyali: 'Büyülü eşyalarla', esyaYok: '(1. seviyede eşya yok)', altSinif: (n: number) => `Alt sınıf ${n}. seviyede gelir`,
+      oneri: (n: number) => `Burada ${n}. seviye öneriliyor.`, silah: 'Silahlar', esya: 'Eşyalar', buyu: 'Büyüler', duzenle: 'Düzenle',
+      duzenNot: 'Hazır karakteri düzenliyorsun: dokunmadığın seçimler seviyeyle birlikte değişir.', don: 'Hazır hâline dön', donSor: 'Hazır hâline dönülsün mü?', donMetin: 'Bu karakterde yaptığın bütün değişiklikler silinir.' },
     editing: (name: string) => `${name} düzenleniyor`, newTitle: 'Yeni karakter',
     limitNote: (max: number) => `Partiye en fazla ${max} karakter katılır.`,
     identity: 'Kimlik', name: 'Ad', level: 'Seviye', avatar: 'Görünüm', male: 'Erkek', female: 'Kadın',
@@ -1152,7 +1157,7 @@ export const TR_EXTRA = {
       durum: 'Durum', yuzey: 'Yüzey', nesne: 'Nesne', alan: 'Alan', zar: 'Zar', bagsiz: 'Bağlanmamış', boyut: 'Boyut',
     } as Record<string, string>,
     size: {
-      intro: 'Jeton ölçeği yalnız görsel (data/token-sizes.json). Kesik çizgi: çok altıgenli boyut anahtarı açıkken gövde.',
+      intro: 'Jeton ölçeği yalnız görsel. Kesik çizgi: çok altıgenli boyut anahtarı açıkken gövde.',
       off: 'Anahtar kapalı', on: 'Anahtar açık', hexes: (n: number) => `${n} altıgen`, scale: (s: string) => `ölçek ${s}`,
       screen: 'Ekran', token: 'Medium jeton', badge: 'Rozet', hex: 'Altıgen eni',
     },
@@ -1930,6 +1935,8 @@ export const TR_EXTRA = {
       dil: 'tr', ac: (ad: string): string => `${ad}: açıklama`, kapat: 'Kapat', neden: (x: string): string => `Şu an yapılamaz: ${x}`,
       ek: 'Koşullu ek', isabet: 'İsabet zarı', kons: 'Concentration', konsVar: 'Gerekir (hasar alınca bozulabilir)', bedel: 'Harcadığı', hak: 'Kalan hak', adet: 'Adet', yukari: 'Yüksek slotla', seviyeyle: 'Seviye arttıkça', not: 'Not',
       yari: 'kurtarma tutarsa yarı hasar', hasarYok: 'kurtarma tutarsa hasar yok', etkilenmez: 'kurtarma tutarsa etkilenmez', ekYok: 'kurtarma tutarsa buna bağlı hasar yok',
+      itilmez: 'kurtarma tutarsa itilmez', yalnizHasar: 'kurtarma tutarsa yalnız hasarı alır', hafif: (ne: string, sure: string): string => `kurtarma tutarsa yalnız ${ne} (${sure})`,
+      hizSifir: 'hızı 0 olur', sonrakiSaldiri: 'sonraki saldırısı dezavantajlı olur', seninTurun: 'senin sonraki turunun başına dek', kendiTurun: 'kendi sonraki turunun sonuna dek',
       eylem: 'Eylem', bonus: 'Bonus eylem', tepki: 'Tepki', bedava: 'Eylem harcamaz', saldiriEylemi: 'Attack eyleminin bir saldırısı', saldiriYerine: 'Attack eylemiyle birlikte',
       sarj: (n: number): string => (n >= 6 ? 'turunun başında d6 ile 6 gelirse dolar' : `turunun başında d6 ile ${n}–6 gelirse dolar`),
     },

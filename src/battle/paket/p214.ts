@@ -1,13 +1,13 @@
 /**
- * Görev HEX-TAKIM (kural sürümü 213): iki formlu silahın düğmeleri (`silahFormu`, `kiskac`), sarmalın ömrü ve zincirin çekmesi.
- * Veri yalnız `surumMin: 213` ilkelinde; 212 ve altı savaşta hiçbiri yok. Form, hasar ve seçimler `../ikiForm213.ts`.
+ * Görev HEX-TAKIM (kural sürümü 214): iki formlu silahın düğmeleri (`silahFormu`, `kiskac`), sarmalın ömrü ve zincirin çekmesi.
+ * Veri yalnız `surumMin: 214` ilkelinde; 213 ve altı savaşta hiçbiri yok. Form, hasar ve seçimler `../ikiForm214.ts`.
  */
 import type { Rng } from '../../rules/dice';
 import { hexToFt } from '../../rules/hexScale';
 import { isIncapacitated } from '../../rules/conditions';
 import { gap64 } from '../adjacency';
 import type { Kurtulma } from './p212';
-import { ADAPTIF, birak, etkinForm, formGecisi, kilitNedeni, sarmalOf, type SilahFormu } from '../ikiForm213';
+import { ADAPTIF, birak, etkinForm, formGecisi, kilitNedeni, sarmalOf, type SilahFormu } from '../ikiForm214';
 import { forcedMove } from '../motion';
 import { registerCekme, type Strikes } from '../reactionHooks';
 import { applyEvents } from '../reduce';
@@ -25,7 +25,7 @@ const formSecenegi = (a: Combatant, feat: PaketOzellik, form: SilahFormu): Attac
   a.weaponOptions.find((o) => o.ikiForm?.form === form && (!feat.silah || o.weaponId === feat.silah));
 
 /** Düğmenin engeli: silahın zırhı yok ya da istenen formda. */
-export function ikiFormEngeli213(a: Combatant, feat: PaketOzellik, prims: Ilkel[]): string | null {
+export function ikiFormEngeli214(a: Combatant, feat: PaketOzellik, prims: Ilkel[]): string | null {
   const k = a.kilitliSilah;
   if (k && feat.silah === k.silah) return kilitNedeni(k);
   const f = prims[0];
@@ -62,7 +62,7 @@ export function kiskacEvents(state: BattleState, a: Combatant, feat: PaketOzelli
   if (eski) push([birak(eski)]);
   const id = effId(feat.key, i, a.id);
   const dice = formul(form.taslar.includes(tur) ? p.tasZar : p.zar, a);
-  push([{ type: 'effect_added', targetId: h.id, effect: { id, name, sourceId: a.id, icon: '⛓', grants: ['Restrained'], endsIfSourceDown: true, sarmal213: { silah: zincir.weaponId as string },
+  push([{ type: 'effect_added', targetId: h.id, effect: { id, name, sourceId: a.id, icon: '⛓', grants: ['Restrained'], endsIfSourceDown: true, sarmal214: { silah: zincir.weaponId as string },
     ongoing: { dice, type: tur, save: 'str', dc: 0, noSave: true }, vulnerable: [tur], direncKirar: [tur],
     escapeCheck: { dc: (p.save as { dc: number }).dc, skills: ['athletics', 'acrobatics'] } } as unknown as ActiveEffect }]);
   const sarili = cur.combatants[h.id] as Combatant;
@@ -78,9 +78,9 @@ export function kiskacEvents(state: BattleState, a: Combatant, feat: PaketOzelli
 registerCommandEnd((_before, state) => {
   const out: BattleEvent[] = [];
   for (const t of Object.values(state.combatants)) for (const e of t.effects ?? []) {
-    if (!e.sarmal213) continue;
+    if (!e.sarmal214) continue;
     const a = state.combatants[e.sourceId];
-    const boy = a?.weaponOptions.find((o) => o.ikiForm?.form === 'zincir' && o.weaponId === e.sarmal213?.silah)?.reachFt;
+    const boy = a?.weaponOptions.find((o) => o.ikiForm?.form === 'zincir' && o.weaponId === e.sarmal214?.silah)?.reachFt;
     if (!a || !alive(a) || !alive(t) || isIncapacitated(a.conditions) || boy === undefined || (a.pos && t.pos && hexToFt(gap64(state, a, t), state) > boy)) out.push(birak({ t, e }));
   }
   return out;

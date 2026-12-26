@@ -1,6 +1,6 @@
 /**
- * Kural sürümü 213 (Görev HEX-TAKIM) regresyonu. Yalnız Kaltakkıran ve Hex'in Paladin Zırhı değişti: bu eşyalar yokken
- * **213 = 212** (Çöl/Orman, 1 tohum; `$env:HEX213_TAM=1` hepsi). Hex'in boss savaşı (kâğıdı bu iki eşyayı taşır) çökmez, olayları
+ * Kural sürümü 214 (Görev HEX-TAKIM) regresyonu. Yalnız Kaltakkıran ve Hex'in Paladin Zırhı değişti: bu eşyalar yokken
+ * **214 = 213** (Çöl/Orman, 1 tohum; `$env:HEX214_TAM=1` hepsi). Hex'in boss savaşı (kâğıdı bu iki eşyayı taşır) çökmez, olayları
  * yeniden oynatılınca aynı durum çıkar.
  */
 import { afterEach, describe, expect, it } from 'vitest';
@@ -9,7 +9,7 @@ import { chooseCommand } from '../battle/ai';
 import { currentActorId } from '../battle';
 import { createMapBattle, planParticipants } from '../app/setup';
 import { setDefaultRuleVersion } from '../battle/create';
-import { HEX_TAKIM_VERSION as V } from '../battle/hexTakim213Surum';
+import { HEX_TAKIM_VERSION as V } from '../battle/hexTakim214Surum';
 import { replay } from '../battle/reduce';
 import { CURRENT_RULES } from '../battle/ruleVersion';
 import { setVarsayilanIzgara } from '../map/maps';
@@ -25,8 +25,8 @@ const HEX = (kagitlar as unknown as { kagitlar: Record<string, { sheet: Characte
 afterEach(() => { setDefaultRuleVersion(CURRENT_RULES); setVarsayilanIzgara(1); });
 
 describe('HEX-TAKIM: iki eşya yokken savaş aynı', () => {
-  it('güncel sürüm en az 213', () => expect(CURRENT_RULES).toBeGreaterThanOrEqual(V));
-  for (const id of process.env.HEX213_TAM === '1' ? ['col', 'kale', 'magara', 'orman'] : ['col', 'orman']) it(`${id}: 213 = 212`, () => {
+  it('güncel sürüm en az 214', () => expect(CURRENT_RULES).toBeGreaterThanOrEqual(V));
+  for (const id of process.env.HEX214_TAM === '1' ? ['col', 'kale', 'magara', 'orman'] : ['col', 'orman']) it(`${id}: 214 = 213`, () => {
     expect(signature(id, 1, V)).toBe(signature(id, 1, V - 1));
   }, 1_800_000);
 });

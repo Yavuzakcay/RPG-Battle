@@ -63,6 +63,7 @@ import { metinDuzelt2On } from './metinDuzelt2Surum';
 import { fail, finish, isTargetable, upcastDiceCount, withinFiveFt, type CommandResult, type Failure, damageProfile } from './common';
 import { attackHeights, heightOf } from './cover';
 import { damageEffects } from './damage-effects';
+import { tepkisiBitti } from './metinSonSurum';
 import { grappleHands, knockOutFx } from './karar101';
 import { turnKey } from './economy';
 import { pickHitType, reactedTarget } from './bossEsya113';
@@ -109,7 +110,7 @@ import { bumerangProblem, bumerangThrowEvents } from './bumerang';
 import { saldiriSuzuldu, SUZULDU } from './yzSuzgec';
 import { cevre166, uzak166 } from './mesafe166';
 import { govde169On } from './govde169';
-import { fizikselTur, ikiFormEk, ikiFormOrt, kilitNedeni, pasifForm, saldiriOncesi213, zincirSecimi } from './ikiForm213';
+import { fizikselTur, ikiFormEk, ikiFormOrt, kilitNedeni, pasifForm, saldiriOncesi214, zincirSecimi } from './ikiForm214';
 
 const profileOf = (c: Combatant) => damageProfile(c);
 
@@ -131,7 +132,7 @@ export const spellOf = (name: string | undefined): Spell | undefined => buyuAdiy
 export function meleeOf(c: Combatant): { option?: AttackOption; attackIndex?: number; reachFt: number } | null {
   // Görev P6: ek paket erişim eki (fırsat saldırısı da).
   const plus = (c.effects ?? []).reduce((n, e) => n + (e.reachPlus ?? 0), 0);
-  // Görev HEX-TAKIM (213): iki formlu silahta yalnız etkin form.
+  // Görev HEX-TAKIM (214): iki formlu silahta yalnız etkin form.
   const weapon = c.weaponOptions.filter((o) => !o.ranged && !o.spell && !pasifForm(c, o)).sort((a, b) => avg(b.damage) + ikiFormOrt(b) - avg(a.damage) - ikiFormOrt(a))[0];
   if (weapon) return { option: weapon, reachFt: (weapon.reachFt ?? 5) + plus };
   const best = c.attacks
@@ -249,7 +250,7 @@ export function weaponAttackEvents(
   if ('problem' in hands) return fail(hands.problem);
   base = hands.ok;
   const buffed0 = withBuffs(state, actor, withRageDamage(actor, base));
-  // Görev HEX-TAKIM (213): +3 + STR hedefin en az dirençli olduğu fiziksel türe.
+  // Görev HEX-TAKIM (214): +3 + STR hedefin en az dirençli olduğu fiziksel türe.
   const buffed = buffed0.ikiForm ? { ...buffed0, damageType: fizikselTur(buffed0, profileOf(target)) } : buffed0;
   const pactTypes = !!buffed.altDamageTypes?.length && !!globalRule(state, 'pactBladeTypes');
   const option0 = buffed.radiantOption || buffed.altDamageType || pactTypes ? { ...buffed, damageType: bestDamageType(buffed, target, pactTypes) } : buffed;
@@ -260,8 +261,8 @@ export function weaponAttackEvents(
   if (!isTargetable(target)) return fail('Hedef zaten düşmüş.');
   const reach = checkReach(state, actor, target, optionReach(option));
   if (!reach.ok) return reach;
-  // Görev HEX-TAKIM (213): saldırıdan önce serbest form geçişi; başka hedefe vurunca sarmal bırakılır.
-  const gecis = saldiriOncesi213(state, actor, target, base);
+  // Görev HEX-TAKIM (214): saldırıdan önce serbest form geçişi; başka hedefe vurunca sarmal bırakılır.
+  const gecis = saldiriOncesi214(state, actor, target, base);
   if (gecis.length) {
     const s2 = applyEvents(state, gecis);
     const r = weaponAttackEvents(s2, s2.combatants[actor.id] as Combatant, s2.combatants[target.id] as Combatant, base, rng, opportunity, redirected, opts);
@@ -443,7 +444,7 @@ export function weaponAttackEvents(
     const pa = adjustDamage(plus, dmgType, tprof);
     bonus = { ...bonus, extras: [...bonus.extras, { label: 'Eşya bonusu', rolls: [], raw: plus, applied: pa.amount, type: dmgType ?? '', note: pa.note }] };
   }
-  // Görev HEX-TAKIM (213): öteki fiziksel zarlar ve adaptif tür.
+  // Görev HEX-TAKIM (214): öteki fiziksel zarlar ve adaptif tür.
   if (result.hit && option.ikiForm) bonus = { ...bonus, extras: [...bonus.extras, ...ikiFormEk(state, actor, target, option, dmgType, tprof, result.critical, rng)] };
   // Görev BOSS-ESYA-KANCA (113): turda bir eklerin bu turki kullanımı (`traitTurns`).
   const onceTurns: Record<string, string> = {};
@@ -562,7 +563,7 @@ export function weaponAttackEvents(
     before.push(...extra);
   }
   // Ustalık etkisi (Cleave, Graze, Push, Sap, Slow, Topple, Vex): saldırı uygulanmış durumda.
-  // Görev HEX-TAKIM (213): zincirin isabeti Topple ya da çekme (`registerCekme`, `paket/p213.ts`).
+  // Görev HEX-TAKIM (214): zincirin isabeti Topple ya da çekme (`registerCekme`, `paket/p214.ts`).
   const vurulmus = applyEvents(state, before);
   const zincir = option.ikiForm ? zincirSecimi(vurulmus, actor, target.id, option, hit, rng) : null;
   const after = zincir && !zincir.ustalik ? (zincir.cekFt ? cekApi()?.(vurulmus, target.id, zincir.cekFt, actor.id, rng) ?? [] : []) : masteryEvents(vurulmus, actor, target.id, option,
@@ -728,7 +729,7 @@ export function auraSave(state: BattleState, caster: Combatant, victim: Combatan
   const dmg = rollDice(`${count}d${base?.[2] ?? 8}`, rollTag(rng, { kind: 'damage', by: caster.id }));
   const amount = saveDamage(victim, ability, save.success, dmg.total, !!m.halfOnSave);
   const adj = amount > 0 ? adjustDamage(amount, m.damageType, profileOf(victim)) : { amount: 0, note: null };
-  const fx = damageEffects(victim, adj.amount, m.damageType ?? '', false, rng);
+  const fx = damageEffects(tepkisiBitti(state, victim, save.extra), adj.amount, m.damageType ?? '', false, rng);
   return {
     type: 'save_resolved', actorId: caster.id, targetId: victim.id, label: spell.name, ability, dc,
     mode, reasons: reasons.map((r) => r.reason), d20: save.d20?.rolls ?? [], natural: save.d20?.kept ?? null,

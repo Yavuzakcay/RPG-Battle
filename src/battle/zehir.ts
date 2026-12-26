@@ -11,6 +11,7 @@ import { rollDice, rollTag, type Rng } from '../rules/dice';
 import type { ZehirKurali } from '../data/types';
 import { damageProfile } from './common';
 import { damageEffects } from './damage-effects';
+import { tepkisiBitti } from './metinSonSurum';
 import { saveMode } from './durations';
 import { saveDice } from './effectDice';
 import { applyEvents, immuneTo } from './reduce';
@@ -29,7 +30,7 @@ export function zehirEvents(state: BattleState, actorId: string, targetId: strin
     mode: saveMode('normal', t, 'con', undefined, { ...(z.damage ? { damage: 'poison' } : {}), ...(against.length ? { against } : {}), genis: true }), ...saveVs(t, against) }, rollTag(rng, { by: t.id }));
   const d = z.damage && (!save.success || z.half) ? rollDice(z.damage, rollTag(rng, { kind: 'damage', by: actorId })) : { rolls: [] as number[], total: 0 };
   const adj = d.total > 0 ? adjustDamage(save.success ? Math.floor(d.total / 2) : d.total, 'poison', damageProfile(t)) : { amount: 0, note: null };
-  const fx = damageEffects(t, adj.amount, 'poison', false, rng);
+  const fx = damageEffects(tepkisiBitti(state, t, save.extra), adj.amount, 'poison', false, rng);
   const out: BattleEvent[] = [{
     type: 'save_resolved', actorId, targetId, label: name, ability: 'con', dc: z.dc, mode: 'normal', reasons: [],
     d20: save.d20?.rolls ?? [], natural: save.d20?.kept ?? null, total: save.total, success: save.success,

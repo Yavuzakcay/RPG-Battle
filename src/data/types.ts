@@ -1159,7 +1159,7 @@ export interface Item {
    */
   silahEk?: { kritik?: number; yakinDezYok?: true; ustalik?: string; bonus?: number };
   /**
-   * Görev HEX-TAKIM (213+; `battle/ikiForm213.ts`): iki formlu silah. `kilit` giyilmesi şart zırh (eşya kimliği), `zar` üç fiziksel
+   * Görev HEX-TAKIM (214+; `battle/ikiForm214.ts`): iki formlu silah. `kilit` giyilmesi şart zırh (eşya kimliği), `zar` üç fiziksel
    * türün her birinin zarı, `turler` adaptif türler; `tas*` seçilen tür zırhtaki taşla eşleşince, `sarmal*` sarmaldaki hedefe.
    */
   ikiForm?: { kilit: string; bonus: number; zar: string; fiziksel: string[]; turler: string[] } & Record<'kilic' | 'zincir', { ad: string; erisimFt: number; ustalik: string; adaptif: string; tasAdaptif?: string; sarmal?: string; tasSarmal?: string; cekFt?: number }>;

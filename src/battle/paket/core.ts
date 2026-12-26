@@ -8,7 +8,7 @@ import type { Etki211 } from '../etki211';
 import { silahEsyasi, silahTabani } from '../../rules/silahKimlik';
 import { levelIn } from '../classLevel';
 import { gap64 } from '../adjacency';
-import { sarmalOf } from '../ikiForm213';
+import { sarmalOf } from '../ikiForm214';
 import { isTargetable } from '../common';
 import { turnKey } from '../economy';
 import { auraCoreOn } from '../auraCore';
@@ -190,7 +190,7 @@ export function kosulOk(state: BattleState, actor: Combatant, p: Ilkel, target?:
     if (k === 'ilkTur' && state.round !== 1) return false;
     // KUCUK-MOTOR 2 (199 verisi): hedefi sen lanetledin.
     if (k === 'lanetledim' && !(target && lanetledim(actor, target))) return false;
-    // Görev HEX-TAKIM (213 verisi): hedef senin zincirinin sarmalında.
+    // Görev HEX-TAKIM (214 verisi): hedef senin zincirinin sarmalında.
     if (k === 'sarmalimda' && !(target && sarmalOf(state, actor.id)?.t.id === target.id)) return false;
     // P11: zar yarışını kazandığın hedef (`zarYarisi`).
     if (k === 'zarYarisi' && !target?.effects?.some((e) => e.id === `pk-yaris:${actor.id}`)) return false;

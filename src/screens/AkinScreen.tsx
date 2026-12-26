@@ -10,7 +10,7 @@ import { KusanmaPaneli } from '../ui/KusanmaPaneli';
 import { kusanmaDegeri } from '../ui/kusanmaMetni';
 import { autoShortRestDice, currentStop, isFinalStop, longRestBlock, shortRestsLeft } from '../journey/engine';
 import { AKIN_UZUNLUKLAR, AKIN_ZORLUKLAR, partiSeviyesi, type AkinUzunluk, type AkinZorluk } from '../journey/akin';
-import { AKIN_BANTLAR, AKIN_BIYOMLAR, TABLO_ZORLUKLAR, akinBul, oynananSavaslar, partiBandi, tabloAyari, type TabloZorluk } from '../journey/akinTablo';
+import { AKIN_BANTLAR, AKIN_BIYOMLAR, TABLO_ZORLUKLAR, akinBul, oynananSavaslar, partiBandi, referansSeviyesi, tabloAyari, type TabloZorluk } from '../journey/akinTablo';
 import { deneme, diriltenler, kazanilan, kosuUzunKalan, savasNo, savasSayisi } from '../journey/kosu';
 import type { JourneyCommand, JourneyMember, JourneyPrize, JourneyState, JourneyStop } from '../journey/types';
 import { akinBaslat, akinOturumu, type KosuSecimi } from '../app/akinBattle';
@@ -22,7 +22,7 @@ import { durakGorevi } from '../app/akinGorev';
 import { alabilenler, iksirAlabilenler } from '../app/akinOdul';
 import { ayirAkin, clearAkin, clearAkinSavas, loadAkin, loadAkinSavas, saveAkin, saveAkinSavas, type AkinKayit } from '../app/akinSave';
 import { themeLabel } from '../app/diceUnlock';
-import { MAX_PARTY } from '../app/limits';
+import { MAX_PARTY, MAX_ROSTER } from '../app/limits';
 import { gargantuanNoRoom } from '../app/setup';
 import { savedBattleActive } from '../app/saveKey';
 import { yoldasAdi, yoldasCanavari, yoldasGuclu, yoldasKarti } from '../app/yoldas';
@@ -54,10 +54,14 @@ import './akin.css';
 const BASE = import.meta.env.BASE_URL;
 const yeniTohum = () => Math.floor(Math.random() * 0x7fffffff);
 
+/** Görev HAZIR-24: kurulumdaki seçim (yeni karakter yaratılıp dönülünce kaldığı yer). */
+export interface AkinSecimi { biyom: string; bant: number | null; zorluk: TabloZorluk }
+
 export function AkinScreen(props: {
   characters: SavedCharacter[]; onBack: () => void; onBattle: (s: Session, restored: boolean) => void; onUpdateCharacters: (list: SavedCharacter[]) => void;
   /** Savaş ekranından dönen oturum (kayıt yazılamadıysa da kaybolmasın). */
   donen?: Session | null;
+  /** Görev HAZIR-24: koşunun istediği seviyeyle yeni karakter. */ onYeni?: (seviye: number, secim: AkinSecimi) => void; secim?: AkinSecimi;
 }) {
   const A = t().akin;
   const [ilk] = useState(loadAkin);
@@ -103,7 +107,7 @@ export function AkinScreen(props: {
         {bozuk ? (
           <section className="panel akin-son"><p role="alert">{A.broken}</p><button type="button" onClick={() => { ayirAkin(); sifirla(); }}>{A.clear}</button></section>
         ) : !kayit ? (
-          <Kurulum characters={props.characters.filter(aktifMi)} onUpdate={(c) => props.onUpdateCharacters(props.characters.map((x) => (x.id === c.id ? c : x)))} onStart={(party, secim, hazir) => {
+          <Kurulum characters={props.characters.filter(aktifMi)} {...(props.secim ? { secim: props.secim } : {})} {...(props.onYeni && props.characters.length < MAX_ROSTER ? { onYeni: props.onYeni } : {})} onUpdate={(c) => props.onUpdateCharacters(props.characters.map((x) => (x.id === c.id ? c : x)))} onStart={(party, secim, hazir) => {
             const r = akinKomut(null, akinBaslat(party, secim, yeniTohum()), Math.random, hazir ? { hazir: true } : {});
             if (r.ok) savasa(r.kayit); else setError(r.error);
           }} />
@@ -135,15 +139,15 @@ const malekDerece = (): string => {
 };
 
 // ------------------------------------------------------------------ kurulum
-function Kurulum(props: { characters: SavedCharacter[]; onUpdate: (c: SavedCharacter) => void; onStart: (party: SavedCharacter[], secim: KosuSecimi, hazir: boolean) => void }) {
+function Kurulum(props: { secim?: AkinSecimi; onYeni?: (seviye: number, secim: AkinSecimi) => void; characters: SavedCharacter[]; onUpdate: (c: SavedCharacter) => void; onStart: (party: SavedCharacter[], secim: KosuSecimi, hazir: boolean) => void }) {
   const A = t().akin;
   const H = t().home;
   const [hazir, setHazir] = useState(props.characters.length === 0);
   const [secili, setSecili] = useState<string[]>(() => props.characters.slice(0, MAX_PARTY).map((c) => c.id));
   const [seviye, setSeviye] = useState(HAZIR_VARSAYILAN);
-  const [zorluk, setZorluk] = useState<TabloZorluk>('normal');
+  const [zorluk, setZorluk] = useState<TabloZorluk>(props.secim?.zorluk ?? 'normal');
   const [uzunluk, setUzunluk] = useState<AkinUzunluk>(5);
-  const [biyom, setBiyom] = useState(KARISIK);
+  const [biyom, setBiyom] = useState(props.secim?.biyom ?? KARISIK);
   const [hazirlar] = useState(() => new Map<number, SavedCharacter[]>());
   const hazirlik = (lv: number) => { const l = hazirlar.get(lv) ?? hazirParti(lv); hazirlar.set(lv, l); return l; };
   const party = hazir ? hazirlik(seviye) : props.characters.filter((c) => secili.includes(c.id));
@@ -156,7 +160,7 @@ function Kurulum(props: { characters: SavedCharacter[]; onUpdate: (c: SavedChara
   const seviyeler = party.map((c) => c.sheet.level);
   const partininki = partiBandi(seviyeler);
   // Bant partinin seviyesiyle gelir; dokunulursa seçilen kalır.
-  const [seciliBant, setBant] = useState<number | null>(null);
+  const [seciliBant, setBant] = useState<number | null>(props.secim?.bant ?? null);
   const bant = seciliBant ?? partininki;
   const kartlar = useRef<HTMLDivElement>(null);
   /** Biyom seçilince kartlar ekranın altında kalmasın (telefon). */
@@ -165,6 +169,8 @@ function Kurulum(props: { characters: SavedCharacter[]; onUpdate: (c: SavedChara
     if (id !== KARISIK && id !== MALEK) requestAnimationFrame(() => kartlar.current?.scrollIntoView({ block: 'start', behavior: reducedMotion() ? 'auto' : 'smooth' }));
   };
   const akini = biyom === KARISIK || malek ? undefined : akinBul(biyom, bant, zorluk);
+  /** Yeni karaktere önerilen seviye: tablonun referans seviyesi, yoksa partinin ortalaması. */
+  const oneri = akini ? referansSeviyesi(bant, zorluk) : seviyeler.length ? Math.round(seviyeler.reduce((a, b) => a + b, 0) / seviyeler.length) : 3;
   const savaslar = akini ? oynananSavaslar(akini) : [];
   // Kâbus yalnız tablo akınlarında.
   const karisikZorluk: AkinZorluk = zorluk === 'kabus' ? 'zor' : zorluk;
@@ -201,6 +207,7 @@ function Kurulum(props: { characters: SavedCharacter[]; onUpdate: (c: SavedChara
           );
         })}
       </div>
+      {props.onYeni && props.characters.length < MAX_PARTY && (!hazir || props.characters.length === 0) && <button type="button" className="akin-yeni" data-testid="akin-yeni" onClick={() => props.onYeni?.(oneri, { biyom, bant: seciliBant, zorluk })}>{A.yeniKarakter(oneri)}</button>}
       {hazir && props.characters.length > 0 && <p className="mute">{A.readyNote}</p>}
       {yoldaslilar.length > 0 && <p className="mute">{A.companionNote}</p>}
       <div className="akin-nerede">

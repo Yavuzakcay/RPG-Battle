@@ -77,7 +77,7 @@ export interface CharacterSheet {
   soyKapali?: true;
   /** Görev HARIS-ESYA: savaş sürümü < 180'de kurulan savaşçıda uyum sınırı 3 (yalnız motor yazar; kayda girmez). */
   uyumEski?: true;
-  /** Görev HEX-TAKIM: savaş sürümü < 213'te kurulan savaşçıda her uyumlu eşya bir yuva (yalnız motor yazar; kayda girmez). */
+  /** Görev HEX-TAKIM: savaş sürümü < 214'te kurulan savaşçıda her uyumlu eşya bir yuva (yalnız motor yazar; kayda girmez). */
   uyumBedelsiz?: true;
   /** Görev OLUSTURUCU-YUVA-HATASI: seviye seçimleri yuvaya bakmadan sayılır (yalnız kural sürümü 104 ve altında MC öncesi görünüm); kayda yazılmaz. */
   yuvaKapali?: true;

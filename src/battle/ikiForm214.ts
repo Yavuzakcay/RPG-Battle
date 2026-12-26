@@ -1,8 +1,8 @@
 /**
- * Görev HEX-TAKIM (kural sürümü 213; eşya verisi `Item.ikiForm`): iki formlu silah (Kaltakkıran). Savaş kurulumunda bağlı silahın
- * seçeneği iki satıra ayrılır (kılıç, zincir); satırı seçmek saldırıdan önceki serbest form geçişidir. Seçenekler yalnız 213+
+ * Görev HEX-TAKIM (kural sürümü 214; eşya verisi `Item.ikiForm`): iki formlu silah (Kaltakkıran). Savaş kurulumunda bağlı silahın
+ * seçeneği iki satıra ayrılır (kılıç, zincir); satırı seçmek saldırıdan önceki serbest form geçişidir. Seçenekler yalnız 214+
  * kurulumda oluşur: alanı olmayan seçenekte buradaki hiçbir yol çalışmaz. Etkin form süren etkide (`ikiForm`; yoksa kılıç),
- * sarmal hedefte (`sarmal213`). Saf; zar ve soru `rng` ile. Kıskaç ve düğmeler `paket/p213.ts`.
+ * sarmal hedefte (`sarmal214`). Saf; zar ve soru `rng` ile. Kıskaç ve düğmeler `paket/p214.ts`.
  */
 import { askChoice } from '../rules/choice';
 import { adjustDamage, type DamageProfile } from '../rules/damage';
@@ -47,13 +47,13 @@ export const kilitNedeni = (k: NonNullable<Combatant['kilitliSilah']>): string =
 
 // ------------------------------------------------------------------ form ve sarmal
 
-const formId213 = (silah: string): string => `iki-form:${silah}`;
+const formId214 = (silah: string): string => `iki-form:${silah}`;
 export const etkinForm = (c: Pick<Combatant, 'effects'>, silah: string | undefined): SilahFormu => (c.effects?.some((e) => e.ikiForm?.silah === silah) ? 'zincir' : 'kilic');
 /** Etkin olmayan formun seçeneği (fırsat saldırısının erişimi yalnız etkin formdan). */
 export const pasifForm = (c: Pick<Combatant, 'effects'>, o: AttackOption): boolean => !!o.ikiForm && o.ikiForm.form !== etkinForm(c, o.weaponId);
 
 export function sarmalOf(state: BattleState, actorId: string, silah?: string): { t: Combatant; e: ActiveEffect } | null {
-  for (const t of Object.values(state.combatants)) for (const e of t.effects ?? []) if (e.sarmal213 && e.sourceId === actorId && (!silah || e.sarmal213.silah === silah)) return { t, e };
+  for (const t of Object.values(state.combatants)) for (const e of t.effects ?? []) if (e.sarmal214 && e.sourceId === actorId && (!silah || e.sarmal214.silah === silah)) return { t, e };
   return null;
 }
 export const birak = (s: { t: Combatant; e: ActiveEffect }): BattleEvent => ({ type: 'effect_ended', targetId: s.t.id, effectId: s.e.id, name: s.e.name, reason: 'expired' });
@@ -62,14 +62,14 @@ export const birak = (s: { t: Combatant; e: ActiveEffect }): BattleEvent => ({ t
 export function formGecisi(state: BattleState, a: Combatant, o: Pick<AttackOption, 'weaponId' | 'label'>, form: SilahFormu): BattleEvent[] {
   const silah = o.weaponId as string;
   if (etkinForm(a, silah) === form) return [];
-  if (form === 'zincir') return [{ type: 'effect_added', targetId: a.id, effect: { id: formId213(silah), name: o.label, sourceId: a.id, icon: '⛓', ikiForm: { silah } } as ActiveEffect }];
+  if (form === 'zincir') return [{ type: 'effect_added', targetId: a.id, effect: { id: formId214(silah), name: o.label, sourceId: a.id, icon: '⛓', ikiForm: { silah } } as ActiveEffect }];
   const s = sarmalOf(state, a.id, silah);
   const e = a.effects?.find((x) => x.ikiForm?.silah === silah) as ActiveEffect;
   return [...(s ? [birak(s)] : []), { type: 'effect_ended', targetId: a.id, effectId: e.id, name: e.name, reason: 'expired' }];
 }
 
 /** Saldırıdan önce: seçilen satırın formuna geçilir; sarmaldaki yaratıktan başkasına bu silahla vurmak sarmalı bırakır. */
-export function saldiriOncesi213(state: BattleState, a: Combatant, target: Combatant, o: AttackOption): BattleEvent[] {
+export function saldiriOncesi214(state: BattleState, a: Combatant, target: Combatant, o: AttackOption): BattleEvent[] {
   if (!o.ikiForm) return [];
   const gecis = formGecisi(state, a, o, o.ikiForm.form);
   const s = o.ikiForm.form === 'zincir' ? sarmalOf(state, a.id, o.weaponId) : null;

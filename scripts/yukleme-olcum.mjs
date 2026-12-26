@@ -135,6 +135,7 @@ async function once(profile, size) {
     out.liste = await waitFor(page, IMGS_DONE, { sel: '.char-card .avatar img', n: CHARS.length }, 'window.__t');
     await page.evaluate(() => { window.__t = performance.now(); });
     await page.getByRole('button', { name: 'Yeni karakter' }).click();
+    await page.click('[data-testid="sifirdan"]');
     out.yeni = await waitFor(page, IMGS_DONE, { sel: '.builder-form .avatar img', n: 1 }, 'window.__t');
     await page.waitForTimeout(1500);
     await page.evaluate(() => { window.__t = performance.now(); });

@@ -672,7 +672,7 @@ function executeCommand(state: BattleState, cmd: Command, ctx: CommandContext, r
   if (cmd.type === 'grant_inspiration') {
     // Görev HEROIC-INSPIRATION-TAM (112+; SRD 5.2.1 s. 7 "Gaining Heroic Inspiration", "Only One at a Time").
     if (!ctx.isGm) return fail('Yalnızca Game Master Heroic Inspiration verir.');
-    if (!heroic112On(state)) return fail('Heroic Inspiration vermek bu kayıtta yok (kural sürümü 112 ve üstü).');
+    if (!heroic112On(state)) return fail('Heroic Inspiration vermek bu savaşta yok (savaş eski kurallarla başladı).');
     const target = state.combatants[cmd.targetId];
     const pc = (c: Combatant | undefined): c is Combatant => !!c && !!c.hi112 && c.life !== 'dead' && !c.summon?.gone;
     if (!pc(target)) return fail('Heroic Inspiration yalnız oyuncu karakterine verilir.');

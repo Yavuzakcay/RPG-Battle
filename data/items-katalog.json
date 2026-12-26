@@ -477,7 +477,7 @@
       "not": "10 ft parlak + 10 ft loş ışık; ek ateş hasarı 136'dan beri yağ, gres ve ağı tutuşturur, suda buhar çıkarır."
      }
     ],
-    "riskler": "Kullanıcı derin su altıgenindeyken alev söner ve ek 1d4 ateş hasarı devre dışı kalır. Yaydığı ışık gece haritalarında gizlenmeyi zorlaştırır.",
+    "riskler": "Yaydığı ışık gece haritalarında gizlenmeyi zorlaştırır.",
     "kimlerKullanamaz": "Martial silah yetkinliği olmayan saldırı zarına yetkinlik bonusunu ekleyemez; STR 13 altında saldırı dezavantajı oluşur."
    }
   },
@@ -1185,7 +1185,7 @@
       "not": "YAKINDA-SIFIR (kural sürümü 136) ile bağlandı."
      }
     ],
-    "riskler": "Gölge Avcısı avantajı çalışmaz.",
+    "riskler": "Parlak ışıktaki hedefe karşı Gölge Avcısı avantajı çalışmaz.",
     "kimlerKullanamaz": "Uyum yapmayan karakter kritik ve gölge pasiflerini kullanamaz; Martial silah yetkinliği olmayan yetkinlik bonusunu ekleyemez."
    },
    "silahEk": {
@@ -1624,7 +1624,7 @@
       "not": "YAKINDA-SIFIR (kural sürümü 136) ile bağlandı."
      }
     ],
-    "riskler": "Çizik bonusu tetiklenmez; silahın düz +1 saldırı bonusu yoktur.",
+    "riskler": "Canı tam olmayan hedefte İlk Çizik bonusu tetiklenmez; silahın düz +1 saldırı bonusu yoktur.",
     "kimlerKullanamaz": "Martial silah yetkinliği olmayan saldırı zarına yetkinlik bonusunu ekleyemez."
    }
   },
@@ -1682,7 +1682,7 @@
      }
     ],
     "riskler": "STR 13 altında saldırı dezavantajı vardır; kalkan takılamaz.",
-    "kimlerKullanamaz": "Uyum yapmayan karakter Tetikte Gözcü ve Durduran Tepki güçlerini kullanamaz; Martial silah yetkinliği olmayan yetkinlik bonusunu ekleyemez. : 7400 GP · Ağırlık: 6 lb"
+    "kimlerKullanamaz": "Uyum yapmayan karakter Tetikte Gözcü ve Durduran Tepki güçlerini kullanamaz; Martial silah yetkinliği olmayan yetkinlik bonusunu ekleyemez."
    },
    "paket": {
     "s136": {
@@ -1905,7 +1905,7 @@
       "not": "YAKINDA-SIFIR (kural sürümü 136): eşyanın yüklü büyüsü: Dispel Magic (3. seviye, 2 yük; kontrol bonusu +3)."
      }
     ],
-    "riskler": "Two-Handed olduğu için kalkanla birlikte kullanılamaz. İki aktif yetenek aynı 2 yük havuzunu paylaşır. Uyum yapmayan karakter Finesse, Yel Süpürmesi ve Mühür Bozma özelliklerini kullanamaz; Martial silah yetkinliği olmayan yetkinlik bonusunu ekleyemez. Maliyet: 6200 GP · Ağırlık: 6 lb",
+    "riskler": "Two-Handed olduğu için kalkanla birlikte kullanılamaz. İki aktif yetenek aynı 2 yük havuzunu paylaşır.",
     "kimlerKullanamaz": "Uyum yapmayan karakter Finesse, Yel Süpürmesi ve Mühür Bozma özelliklerini kullanamaz; Martial silah yetkinliği olmayan yetkinlik bonusunu ekleyemez."
    },
    "spells": [
@@ -3270,8 +3270,8 @@
       "oyuncuNotu": "Oyunda element büyüsünü seçimden bağımsız, asanın yüküyle yaparsın."
      }
     ],
-    "riskler": "Element Uyumu seçildiğinde önceki element direnci ve harcanmamış ücretsiz büyü hakkı kaybolur. Büyü yapma özelliği olmayan (",
-    "kimlerKullanamaz": "Spellcasting veya Pact Magic taşımayan) karakterler bu asayla uyum yapamaz."
+    "riskler": "Yeni bir element seçildiğinde önceki elementin direnci ve ek hasarı biter.",
+    "kimlerKullanamaz": "Büyü yapma özelliği (Spellcasting veya Pact Magic) taşımayan karakterler bu asayla uyum yapamaz."
    },
    "spells": [
     {
@@ -3927,7 +3927,7 @@
       "oyuncuNotu": "Oyunda Dispel Magic 3. seviyede yapılır; daha yüksek büyüler için kontrol zarı atarsın."
      }
     ],
-    "riskler": "3. seviye ve üstü büyü etkilerini bozmaz; su yüzeyi yıldırım saldırıları için iki tarafa da iletken ortam yaratır.",
+    "riskler": "3. seviyenin üstündeki büyü etkilerini bozmak kontrol zarı ister, zar tutmayabilir; su yüzeyi yıldırım saldırıları için iki tarafa da iletken ortam yaratır.",
     "kimlerKullanamaz": "Simple silah yetkinliği olmayan yakın dövüş saldırı zarına yetkinlik bonusunu ekleyemez; yük yeteneklerini herkes kullanabilir."
    },
    "spells": [
@@ -4022,7 +4022,7 @@
       "oyuncuNotu": "Oyunda konsantrasyon gerekmez."
      }
     ],
-    "riskler": "Bonus eylem 3 tur Haste DEX 13 altında Heavy menzilli silah dezavantajı uygulanır; 150 ft ötesi ve 5 ft içinde düşman varken yapılan atışlar dezavantajlıdır. Gök İvmesi konsantrasyon kırılırsa erken biter.",
+    "riskler": "DEX 13 altında Heavy menzilli silah dezavantajı uygulanır; 150 ft ötesi ve 5 ft içinde düşman varken yapılan atışlar dezavantajlıdır.",
     "kimlerKullanamaz": "Uyum yapmayan karakter ışık işareti ve Gök İvmesi güçlerini kullanamaz; Martial silah yetkinliği olmayan yetkinlik bonusunu ekleyemez."
    },
    "paket": {
@@ -4448,8 +4448,8 @@
       "not": "YAKINDA-SIFIR (kural sürümü 136) ile bağlandı."
      }
     ],
-    "riskler": "Alev Halesi güçlerini kullanamaz;",
-    "kimlerKullanamaz": "Martial silah yetkinliği olmayan yetkinlik bonusunu ekleyemez."
+    "riskler": "STR 13 altında saldırı dezavantajı vardır; kalkan takılamaz.",
+    "kimlerKullanamaz": "Uyum yapmayan karakter Alev Halesi gücünü kullanamaz; Martial silah yetkinliği olmayan yetkinlik bonusunu ekleyemez."
    },
    "paket": {
     "s136": {
@@ -5313,7 +5313,7 @@
       "not": "YAKINDA-SIFIR (kural sürümü 136) ile bağlandı."
      }
     ],
-    "riskler": "Süvari Hücumu ve binek kurtarma avantajını kullanamaz;",
+    "riskler": "STR 13 altında saldırı dezavantajı vardır; binekte değilken iki el ister ve kalkanla kullanılamaz.",
     "kimlerKullanamaz": "Uyum yapmayan karakter Süvari Hücumu ve binek kurtarma avantajını kullanamaz; Martial silah yetkinliği olmayan yetkinlik bonusunu ekleyemez."
    },
    "passive": {
@@ -5424,7 +5424,7 @@
       "not": "YAKINDA-SIFIR (kural sürümü 136) ile bağlandı."
      }
     ],
-    "riskler": "Restrained Bağlı bir hedef varken kamçıyla başka bir hedefe Zincir Çekişi yapılırsa önceki bağ çözülür; devasa yaratıklar çekilemez.",
+    "riskler": "Bağlı (Restrained) bir hedef varken kamçıyla başka bir hedefe Zincir Çekişi yapılırsa önceki bağ çözülür; Huge ve Gargantuan yaratıklar çekilemez.",
     "kimlerKullanamaz": "Uyum yapmayan karakter Zincir Çekişi gücünü kullanamaz; Martial silah yetkinliği olmayan yetkinlik bonusunu ekleyemez."
    },
    "paket": {
@@ -5620,7 +5620,7 @@
       "not": "YAKINDA-SIFIR (kural sürümü 136): ağır zırh ayrımı yok; AC 17+ hedeflerde. METIN-DUZELT PR F (kural sürümü 209): kart metni oyundaki hâline yazıldı."
      }
     ],
-    "riskler": "Zırh Çatlağı düşük AC'li hedeflere karşı kullanılamaz; etki birden çok vuruşta üst üste binmez. Martial silah yetkinliği olmayan saldırı zarına yetkinlik bonusunu ekleyemez. Maliyet: 1350 GP · Ağırlık: 2 lb",
+    "riskler": "Zırh Çatlağı düşük AC'li hedeflere karşı kullanılamaz; etki birden çok vuruşta üst üste binmez.",
     "kimlerKullanamaz": "Martial silah yetkinliği olmayan saldırı zarına yetkinlik bonusunu ekleyemez."
    },
    "paket": {
@@ -6621,7 +6621,7 @@
       "not": "YAKINDA-SIFIR (kural sürümü 136) ile bağlandı."
      }
     ],
-    "riskler": "20 ft ötesi fırlatmalar dezavantajlıdır; Huge ve Gargantuan hedefler itilemez. Simple silah yetkinliği olmayan saldırı zarına yetkinlik bonusunu ekleyemez. Maliyet: 450 GP · Ağırlık: 2 lb",
+    "riskler": "20 ft ötesi fırlatmalar dezavantajlıdır; Huge ve Gargantuan hedefler itilemez.",
     "kimlerKullanamaz": "Simple silah yetkinliği olmayan saldırı zarına yetkinlik bonusunu ekleyemez."
    },
    "paket": {
@@ -8092,7 +8092,7 @@
       "oyuncuNotu": "Oyunda Performance kontrolü atılmaz, güç hep tutar."
      }
     ],
-    "riskler": "Performance kontrolü başarısız olursa kısa dinlenme yükü harcanır ve bonus açılmaz; Silence alanı içinde Uyumlu Tını başlatılamaz.",
+    "riskler": "Uyumlu Tını kısa dinlenmede bir kez açılır ve 5 tur sürer.",
     "kimlerKullanamaz": "Uyum yapmayan karakter Uyumlu Tını gücünü kullanamaz; Martial silah yetkinliği olmayan yetkinlik bonusunu ekleyemez."
    },
    "paket": {
@@ -8713,7 +8713,7 @@
       "oyuncuNotu": "Oyunda çekiç savaşa sana bağlı başlar; Pact of the Blade gerekmez."
      }
     ],
-    "riskler": "Silah bağı olmayan karakterlerde yalnızca +1 savaş çekici olarak çalışır; yıldırım hasarı suda yakındaki dostlara sıçrayabilir.",
+    "riskler": "Yıldırım hasarı suda yakındaki dostlara sıçrayabilir.",
     "kimlerKullanamaz": "Uyum yapmayan karakter Bağ Gücü pasifini açamaz; Martial silah yetkinliği olmayan (Pact hariç) yetkinlik bonusunu ekleyemez."
    },
    "paket": {
@@ -8808,7 +8808,7 @@
       "not": "TEMIZLIK-DND (kural sürümü 137) ile tamamlandı."
      }
     ],
-    "riskler": "Her isabet kullanıcıya ve yanındaki dostlara da 1d6 nekrotik hasarı vurur; konsantrasyon sürdüren bir karakterde kendi konsantrasyonunu bozma riski taşır. Uyum yapmayan karakter nekrotik direncini alamaz (ancak patlama hasarını almaya devam eder); Simple silah yetkinliği olmayan yetkinlik bonusunu ekleyemez. Maliyet: 1600 GP · Ağırlık: 4 lb",
+    "riskler": "Her isabet kullanıcıya ve yanındaki dostlara da 1d6 nekrotik hasarı vurur; konsantrasyon sürdüren bir karakterde kendi konsantrasyonunu bozma riski taşır.",
     "kimlerKullanamaz": "Uyum yapmayan karakter nekrotik direncini alamaz (ancak patlama hasarını almaya devam eder); Simple silah yetkinliği olmayan yetkinlik bonusunu ekleyemez."
    },
    "paket": {
@@ -11831,7 +11831,7 @@
       "not": "YAKINDA-SIFIR (kural sürümü 136) ile bağlandı."
      }
     ],
-    "riskler": "Construct ve Undead hedeflere vuruşlar Parlaklık yükü doldurmaz; kalkanla kullanılamaz.",
+    "riskler": "Construct ve Undead hedeflere vuruşlar Parlaklık yükü doldurmaz.",
     "kimlerKullanamaz": "Uyum yapmayan karakter Parlaklık Yükü ve ışın gücünü açamaz; Martial silah yetkinliği olmayan yetkinlik bonusunu ekleyemez."
    },
    "paket": {
@@ -12196,7 +12196,7 @@
      }
     ],
     "riskler": "Kadim Şimşek Atışı saldırı zarı ıskalarsa yük harcanır; 5 ft içinde düşman varken yapılan menzilli atış dezavantajlı olur.",
-    "kimlerKullanamaz": "Uyum yapmayan karakter Kadim Şimşek Atışı gücünü açamaz; Martial silah yetkinliği olmayan yetkinlik bonusunu ekleyemez."
+    "kimlerKullanamaz": "Uyum yapmayan karakter Kadim Şimşek Atışı gücünü açamaz; Simple silah yetkinliği olmayan yetkinlik bonusunu ekleyemez."
    },
    "paket": {
     "s136": {
@@ -12801,7 +12801,7 @@
     "tr": "Köz Parfüm Şişesi",
     "nadirlik": "nadir",
     "tur": "silah",
-    "yuva": "Basit silah (simya şişesi",
+    "yuva": "Basit silah (simya şişesi)",
     "fiyatGp": 1400,
     "taban": "dart",
     "tabanFarki": "SRD karşılığı yok: 1d6 ateş, 15 ft, Finesse/Light",
@@ -12916,7 +12916,7 @@
     "tr": "Yıldırım Parfüm Şişesi",
     "nadirlik": "nadir",
     "tur": "silah",
-    "yuva": "Basit silah (simya şişesi",
+    "yuva": "Basit silah (simya şişesi)",
     "fiyatGp": 1450,
     "taban": "dart",
     "tabanFarki": "SRD karşılığı yok: 1d6 yıldırım, 15 ft, Finesse/Light",
@@ -12949,7 +12949,7 @@
      }
     ],
     "riskler": "15 ft menzil kısadır; suda tetiklenen zincir yakın dostlara da sıçrayabilir.",
-    "kimlerKullanamaz": "Simple silah yetkinliği olmayan saldırı zarına yetkinlik bonusunu ekleyemez. Maliyet: 1450 GP · Ağırlık: 1 lb"
+    "kimlerKullanamaz": "Simple silah yetkinliği olmayan saldırı zarına yetkinlik bonusunu ekleyemez."
    },
    "silahEk": {
     "yakinDezYok": true
@@ -13028,7 +13028,7 @@
     "tr": "Ayaz Parfüm Şişesi",
     "nadirlik": "olagandisi",
     "tur": "silah",
-    "yuva": "Basit silah (simya şişesi",
+    "yuva": "Basit silah (simya şişesi)",
     "fiyatGp": 480,
     "taban": "dart",
     "tabanFarki": "SRD karşılığı yok: 1d6 soğuk, 15 ft, Finesse/Light",
@@ -13054,7 +13054,7 @@
      }
     ],
     "riskler": "Düz +1 saldırı bonusu yoktur; buz yüzeyi dostları da kaydırabilir.",
-    "kimlerKullanamaz": "Simple silah yetkinliği olmayan saldırı zarına yetkinlik bonusunu ekleyemez. Maliyet: 480 GP · Ağırlık: 1 lb"
+    "kimlerKullanamaz": "Simple silah yetkinliği olmayan saldırı zarına yetkinlik bonusunu ekleyemez."
    },
    "silahEk": {
     "yakinDezYok": true,
@@ -14188,8 +14188,8 @@
       "durum": "calisir"
      }
     ],
-    "riskler": "Yüksek AC yalnızca DEX skoru yüksek karakterlerde zirveye ulaşır; STR odaklı düşük DEX'li karakterlerde standart plaka kadar verim vermez.",
-    "kimlerKullanamaz": "Orta zırh eğitimi olmayan STR/DEX testlerinde dezavantaj alır ve büyü yapamaz; uyum yapmayan tam DEX ve kurtarma bonuslarını alamaz."
+    "riskler": "AC'ye DEX'ten en çok +2 eklenir; daha yüksek DEX, AC'yi artırmaz.",
+    "kimlerKullanamaz": "Orta zırh eğitimi olmayan STR/DEX testlerinde dezavantaj alır ve büyü yapamaz; uyum yapmayan kurtarma ve hız bonuslarını alamaz."
    }
   },
   {
@@ -14244,7 +14244,7 @@
       "oyuncuNotu": "Oyunda konsantrasyon gerekmez."
      }
     ],
-    "riskler": "Karanlık Kalkanı konsantrasyon gerektirir; mevcut konsantrasyon büyünü sonlandırır ve parlak ışıkta hasar azaltma pasifi kapanır.",
+    "riskler": "Parlak ışıkta Gölge Zırhı işlemez: hasar azalmaz, Stealth avantajı da yoktur.",
     "kimlerKullanamaz": "Orta zırh eğitimi olmayan STR/DEX testlerinde dezavantaj alır ve büyü yapamaz; uyum yapmayan gölge özelliklerini açamaz."
    },
    "paket": {
@@ -14524,7 +14524,7 @@
       "durum": "calisir"
      }
     ],
-    "riskler": "Element direnci veya aktif savunma gücü bulunmaz; tüm değeri yüksek DEX savunmasına dayanır.",
+    "riskler": "Element direnci veya aktif savunma gücü bulunmaz; AC'ye DEX'ten en çok +2 eklenir.",
     "kimlerKullanamaz": "Orta zırh eğitimi olmayan STR/DEX testlerinde dezavantaj alır ve büyü yapamaz."
    }
   },
@@ -18204,7 +18204,7 @@
       "oyuncuNotu": "Oyunda iyileşme çeyrek sınırında kesilmez."
      }
     ],
-    "riskler": "0 HP'ye düşmüş karakteri ayağa kaldırmaz ve %25 canın üstüne çıkarmaz; STR 15 altında hız −10 ft düşer.",
+    "riskler": "0 HP'ye düşmüş karakteri ayağa kaldırmaz; canı yalnız %25'in altındayken yeniler; STR 15 altında hız 10 ft düşer.",
     "kimlerKullanamaz": "Ağır zırh eğitimi olmayan STR/DEX testlerinde dezavantaj alır ve büyü yapamaz; uyum yapmayan yenilenmeyi açamaz."
    },
    "paket": {
@@ -19104,7 +19104,7 @@
       "not": "YAKINDA-SIFIR (kural sürümü 136): set sinerjisi: dost yanındayken büyülere karşı kurtarma avantajı (Counterspell/Dispel zar dezavantajı ve Korku Yükü yok). METIN-DUZELT PR F (kural sürümü 209): kart metni oyundaki hâline yazıldı."
      }
     ],
-    "riskler": "Silik Varlık: Dost olmayan NPC'lerle Persuasion kontrollerinde Dezavantaj (Stealth ve Intimidation için Avantaj) verir. Kozmik Alev Çatlağı: Ateş ve ışıltı hasarını birlikte içeren kozmik bir etki (Anka alevi) altında o turun sonuna dek Algıdan Silinme ile Zihin Perdesi kapanır ve +3 Konsantrasyon bonusu işlemez.",
+    "riskler": "Silik Varlık: Dost olmayan NPC'lerle Persuasion kontrollerinde Dezavantaj (Stealth ve Intimidation için Avantaj) verir.",
     "kimlerKullanamaz": "Büyücü, Sorcerer veya Warlock sınıfına sahip olmayan karakterler uyum yapamaz; zırhla birlikte giyilemez. WIS puanı 16'nın altında olan cübbeyi giyemez (etkisi uygulanmaz)."
    },
    "paket": {
@@ -19605,13 +19605,13 @@
       "ad": "Kalıcı Kaynaşma",
       "metin": "Savaş dışında bir Seviye 3 Taş zırhın göğsündeki boş yuvaya basıldığında anında metalle kaynaşır ve bir daha asla sökülemez. Zırh giyildiği sürece kaynaşmış bütün taşların bağışıklıkları, pasifleri ve aktif Savaş Sanatları aynı anda çalışır.",
       "durum": "calisir",
-      "not": "KATALOG-GUC-TAM D: 10 Seviye 3 yuvası, kaynaşan taş sökülemez (oluşturucu kilitler), taşların bağışıklıkları çalışır; Savaş Sanatları planlı METIN-DUZELT PR D (kural sürümü 205): bağlandı. HEX-TAKIM (213): taşların temel etkileri ve Savaş Sanatları kendi kartlarındaki son hâliyle zırhtan da işler."
+      "not": "KATALOG-GUC-TAM D: 10 Seviye 3 yuvası, kaynaşan taş sökülemez (oluşturucu kilitler), taşların bağışıklıkları çalışır; Savaş Sanatları planlı METIN-DUZELT PR D (kural sürümü 205): bağlandı. HEX-TAKIM (214): taşların temel etkileri ve Savaş Sanatları kendi kartlarındaki son hâliyle zırhtan da işler."
      },
      {
       "ad": "Gövde Onarımı ve Uyum Bedeli",
       "metin": "0– 4 taşta 1 Uyum yuvası kaplar; 5–9 taşta 2 Uyum yuvası kaplar ve ezici, delici ve kesici hasarlara Direnç verir; 10/10 taşta 3 Uyum yuvasının tamamını kilitler ve ezici, delici ve kesici hasarlara da Tam Bağışıklık (Immunity) açar (İhanet Çatlağı anları hariç).",
       "durum": "kismi",
-      "not": "KATALOG-GUC-TAM D: 5–9 taşta fiziksel direnç, 10 taşta fiziksel bağışıklık; Uyum yuvası bedeli ve İhanet Çatlağı anları yok. HEX-TAKIM (213): Uyum yuvası bedeli 1 / 2 / 3 (`yuva-kurallari.json` `uyum`).",
+      "not": "KATALOG-GUC-TAM D: 5–9 taşta fiziksel direnç, 10 taşta fiziksel bağışıklık; Uyum yuvası bedeli ve İhanet Çatlağı anları yok. HEX-TAKIM (214): Uyum yuvası bedeli 1 / 2 / 3 (`yuva-kurallari.json` `uyum`).",
       "oyuncuNotu": "Oyunda İhanet Çatlağı yok."
      },
      {
@@ -19658,32 +19658,32 @@
       "ad": "Zırha Kilitli Bağ",
       "metin": "Bu kılıç yalnızca Hex'in Paladin Zırhı giyiliyken uyandırılıp savaşta kullanılabilir; zırhın kendi Uyum bağından beslenir ve ikinci bir Uyum yuvası harcamaz. Zırh sırtında değilken kılıcın eklemleri taş kesilir, rün hattı söner ve savaşta savrulamaz. Zırh giyiliyken +3 saldırı ve hasar bonusu verir; Heavy ve Two-Handed özelliklidir. Her isabetli saldırı 1d6 kesici (jilet çentikler) + 1d6 ezici (ağır gövde ve çene kütlesi) + 1d6 delici (pençeli uç dişleri) + 3 + STR (hedefin dirençsiz olduğu fiziksel türe yazılır) hasarı vurur.",
       "durum": "calisir",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): zırh bağı ayrı denetlenmez; +3 saldırı, ek 1d6 kesici + 1d6 delici (adaptif tür yerine sabit). HEX-TAKIM (kural sürümü 213): zırh kuşanılı değilken kılıç kullanılmaz (düğme soluk, nedeni yazar); +3 saldırı ve hasar; üç fiziksel türden 1d6'şar, 3 + STR hedefe en çok işleyen fiziksel türe."
+      "not": "YAKINDA-SIFIR (kural sürümü 136): zırh bağı ayrı denetlenmez; +3 saldırı, ek 1d6 kesici + 1d6 delici (adaptif tür yerine sabit). HEX-TAKIM (kural sürümü 214): zırh kuşanılı değilken kılıç kullanılmaz (düğme soluk, nedeni yazar); +3 saldırı ve hasar; üç fiziksel türden 1d6'şar, 3 + STR hedefe en çok işleyen fiziksel türe."
      },
      {
       "ad": "Çift Form Geçişi",
       "metin": "Bonus eylemle (veya saldırıdan hemen önce serbestçe) Kilitli Kılıç (5 ft, Ustalık: Graze, +2d6 adaptif) ile Açık Zincir (15 ft, Ustalık: Topple veya 5 ft çekme, +1d6 adaptif; sarmaldayken +2d6) formları arasında geçiş yapılır.",
       "durum": "calisir",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): iki form birbirinin yerini alır (Kilitli Kılıç +2d6, Açık Zincir +1d6 ve 15 ft erişim); ek hasar kesici (adaptif değil), ustalık değişimi yok. HEX-TAKIM (kural sürümü 213): iki form ayrı saldırı seçeneği; seçmek saldırıdan önceki serbest geçiş, bonus eylem düğmesi de var. Adaptif tür her isabette seçilir (öneri hedefe en çok işleyen). Graze ve Topple silahın ustalığı seçiliyse; çekme herkese."
+      "not": "YAKINDA-SIFIR (kural sürümü 136): iki form birbirinin yerini alır (Kilitli Kılıç +2d6, Açık Zincir +1d6 ve 15 ft erişim); ek hasar kesici (adaptif değil), ustalık değişimi yok. HEX-TAKIM (kural sürümü 214): iki form ayrı saldırı seçeneği; seçmek saldırıdan önceki serbest geçiş, bonus eylem düğmesi de var. Adaptif tür her isabette seçilir (öneri hedefe en çok işleyen). Graze ve Topple silahın ustalığı seçiliyse; çekme herkese."
      },
      {
       "ad": "Boğucu Kıskaç ve Zaaf Akımı (2 yük, UD; Karanlık Final'de 3 yük)",
       "metin": "Açık Zincir formunda eylemle 15 ft içindeki tek bir hedefe saldırırsın; isabet ederse hedef normal silah hasarını alır ve DC 18 STR veya DEX kurtarma zarı atar. Başarısız olan hedef Restrained olur (kaçmak için tur sonunda eylemle DC 18 STR/DEX). Hedef sarmalı kaldığı sürece: (a) her turunun başında 2d6 adaptif büyü/element hasarı alır ve sarmal boyunca o türe Zayıflık (Vulnerability) kazanır (direnci varsa kırılır); (b) altındaki altıgen akıtılan elemente uygun harita yüzeyine dönüşür.",
       "durum": "kismi",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): saldırı zarı yerine doğrudan STR 18 kurtarma; Restrained olan tur başı 2d6 nekrotik alır (kendi STR 18 kurtarmasıyla biter); zayıflık ve yüzey dönüşümü yok. HEX-TAKIM (kural sürümü 213): 15 ft'ten saldırı zarı, isabette DC 18 STR ya da DEX (hedefin iyisi); sarmal: Restrained, tur başı 2d6 seçilen türden, o türe Vulnerability (direnç kırılır), alttaki altıgen yüzeye döner; kaçış eylemle DC 18.",
+      "not": "YAKINDA-SIFIR (kural sürümü 136): saldırı zarı yerine doğrudan STR 18 kurtarma; Restrained olan tur başı 2d6 nekrotik alır (kendi STR 18 kurtarmasıyla biter); zayıflık ve yüzey dönüşümü yok. HEX-TAKIM (kural sürümü 214): 15 ft'ten saldırı zarı, isabette DC 18 STR ya da DEX (hedefin iyisi); sarmal: Restrained, tur başı 2d6 seçilen türden, o türe Vulnerability (direnç kırılır), alttaki altıgen yüzeye döner; kaçış eylemle DC 18.",
       "oyuncuNotu": "Oyunda alttaki altıgen yalnız ateş, soğuk, asit ve zehirde değişir; öbür türlerin yüzeyi yok. Karanlık Final'in üçüncü yükü yok."
      },
      {
       "ad": "Jiletli Geri Çekiş",
       "metin": "Kullanıcı bonus eylemle zinciri kılıç formuna geri toplayıp sarmalı bozabilir; hedefe 2d6 kesici hasarı vurur, onu 10 ft kendine çeker ve Prone yapar.",
       "durum": "calisir",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): sarmaldaki (Restrained) hedefe 2d6 kesici, 10 ft çekme ve Prone. HEX-TAKIM (kural sürümü 213): yalnız kendi sarmalındaki hedefe; zincir kılıca döner."
+      "not": "YAKINDA-SIFIR (kural sürümü 136): sarmaldaki (Restrained) hedefe 2d6 kesici, 10 ft çekme ve Prone. HEX-TAKIM (kural sürümü 214): yalnız kendi sarmalındaki hedefe; zincir kılıca döner."
      },
      {
       "ad": "Taş Yankısı",
       "metin": "Silahın seçtiği element/büyü türü zırha kaynaşmış bir Seviye 3 Taş ile eşleşiyorsa adaptif hasar ve sarmal akımı 2d6 → 3d6 olur.",
       "durum": "calisir",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): taş eşleşmesi denetlenmez: sarmaldaki hedefe +1d6. HEX-TAKIM (kural sürümü 213): seçilen tür zırhtaki bir Seviye 3 taşın türüyse kılıcın ve sarmalın 2d6'sı 3d6 olur."
+      "not": "YAKINDA-SIFIR (kural sürümü 136): taş eşleşmesi denetlenmez: sarmaldaki hedefe +1d6. HEX-TAKIM (kural sürümü 214): seçilen tür zırhtaki bir Seviye 3 taşın türüyse kılıcın ve sarmalın 2d6'sı 3d6 olur."
      }
     ],
     "riskler": "Zırh giyilmeden kullanılamadığı için bu kılıcı çekmek her zaman Kararma bedelini göze almak demektir; kullanıldığı her savaş zırhın Kararma artışına +2 daha ekler. Bir hedef sarmalanmışken başka düşmana vurmak için önce sarmal bırakılmalıdır. Final Akıbeti: Yol A'da (Ölümsüz Koruyucu) zırh Kıta Ejderhası'na geçtiğinde kılıcın tüm karanlık gücü kalıcı olarak söner ve kılıç savaş dışı bir Devrim Simgesi olarak kalır; Yol B'de (Yeni Hex) ise tam gücüyle ve 3/UD Boğucu Kıskaç yüküyle sınırsızca kullanılır.",
@@ -19740,21 +19740,21 @@
          "etki": "bonus",
          "miktar": 3,
          "saldiri": "yakin",
-         "surumMax": 212
+         "surumMax": 213
         },
         {
          "tur": "ekHasar",
          "zar": "1d6",
          "hasarTuru": "slashing",
          "saldiri": "yakin",
-         "surumMax": 212
+         "surumMax": 213
         },
         {
          "tur": "ekHasar",
          "zar": "1d6",
          "hasarTuru": "piercing",
          "saldiri": "yakin",
-         "surumMax": 212
+         "surumMax": 213
         }
        ]
       },
@@ -19769,13 +19769,13 @@
          "sure": "kalici",
          "ekHasar": "2d6",
          "hasarTuru": "slashing",
-         "surumMax": 212
+         "surumMax": 213
         },
         {
          "tur": "silahFormu",
          "tetik": "bonus",
          "form": "kilic",
-         "surumMin": 213
+         "surumMin": 214
         }
        ]
       },
@@ -19791,13 +19791,13 @@
          "ekHasar": "1d6",
          "hasarTuru": "slashing",
          "erisimFt": 10,
-         "surumMax": 212
+         "surumMax": 213
         },
         {
          "tur": "silahFormu",
          "tetik": "bonus",
          "form": "zincir",
-         "surumMin": 213
+         "surumMin": 214
         }
        ]
       },
@@ -19827,7 +19827,7 @@
           "id": "y",
           "maliyet": 1
          },
-         "surumMax": 212
+         "surumMax": 213
         },
         {
          "tur": "surekliHasar",
@@ -19844,7 +19844,7 @@
          "kosul": [
           "hedefDurum:Restrained"
          ],
-         "surumMax": 212
+         "surumMax": 213
         },
         {
          "tur": "kiskac",
@@ -19868,7 +19868,7 @@
           "id": "y",
           "maliyet": 1
          },
-         "surumMin": 213
+         "surumMin": 214
         }
        ]
       },
@@ -19888,7 +19888,7 @@
          ],
          "basarisizCekFt": 10,
          "basarisizDurum": "Prone",
-         "surumMax": 212
+         "surumMax": 213
         },
         {
          "tur": "bicim",
@@ -19901,7 +19901,7 @@
           "hedefDurum:Restrained"
          ],
          "surumMin": 201,
-         "surumMax": 212
+         "surumMax": 213
         },
         {
          "tur": "hasar",
@@ -19915,7 +19915,7 @@
          ],
          "basarisizCekFt": 10,
          "basarisizDurum": "Prone",
-         "surumMin": 213
+         "surumMin": 214
         },
         {
          "tur": "silahFormu",
@@ -19924,7 +19924,7 @@
          "kosul": [
           "sarmalimda"
          ],
-         "surumMin": 213
+         "surumMin": 214
         }
        ]
       },
@@ -19940,7 +19940,7 @@
          "kosul": [
           "hedefDurum:Restrained"
          ],
-         "surumMax": 212
+         "surumMax": 213
         }
        ]
       }
@@ -21154,7 +21154,7 @@
      },
      {
       "ad": "Yel Süzülüşü (1 yük, KD)",
-      "metin": "Bonus eylemle 3 tur boyunca yerden 5 ft yükseklikte süzülürsün (U1a süzülme kuralı: zorlu zemin, sığ su, buz, çamur, tuzak ve zemin harita mekaniklerinden etkilenmezsin; lav, alev ve derin su kuralları sürer).",
+      "metin": "Bonus eylemle 3 tur boyunca yerden 5 ft yükseklikte süzülürsün (zorlu zemin, sığ su, buz, çamur, tuzak ve zemin harita mekaniklerinden etkilenmezsin; lav, alev ve derin su seni yine etkiler).",
       "durum": "calisir",
       "not": "YAKINDA-SIFIR (kural sürümü 136) ile bağlandı."
      }
@@ -24561,7 +24561,7 @@
       "oyuncuNotu": "Oyunda suyun içindeyken bütün yıldırım hasarına bağışıksın."
      }
     ],
-    "riskler": "Doğrudan seni hedef alan yıldırım büyülerine (ör. Lightning Bolt, Call Lightning) karşı tam bağışıklık değil, yalnızca direnç verir.",
+    "riskler": "Suyun içinde değilken yıldırım büyülerine (ör. Lightning Bolt, Call Lightning) karşı bağışıklık değil, yalnızca direnç verir.",
     "kimlerKullanamaz": "Uyum yapmayan karakter yıldırım direnci ve Yalıtımlı Taban bağışıklığını alamaz."
    },
    "paket": {
@@ -32591,7 +32591,7 @@
       "oyuncuNotu": "Oyunda hasar azalması geçici can bitse de 5 tur sürer; kalan geçici can da süre bitince gitmez."
      }
     ],
-    "riskler": "12 geçici can tükendiği anda −2 hasar azaltma etkisi de sona erer; büyü ve element hasarlarını azaltmaz.",
+    "riskler": "Yalnız ezici, delici ve kesici hasarı azaltır; element hasarına işlemez.",
     "kimlerKullanamaz": "Herkes içebilir."
    },
    "s205": {
@@ -32640,7 +32640,7 @@
       "oyuncuNotu": "Oyunda avantaj geçici can bitse de 5 tur sürer; kalan geçici can da süre bitince gitmez."
      }
     ],
-    "riskler": "Geçici can kırıldığında büyü kurtarma avantajı da kalkar; mevcut geçici canla üst üste birikmez.",
+    "riskler": "Mevcut geçici canla üst üste birikmez.",
     "kimlerKullanamaz": "Herkes içebilir."
    },
    "s205": {
@@ -32688,7 +32688,7 @@
       "oyuncuNotu": "Oyunda hızın 0'ken ya da Blinded'ken de işler."
      }
     ],
-    "riskler": "Restrained, Grappled veya hız 0 durumlarında savuşturma avantajı kapanır; alan büyülerinin kurtarma zarlarını engellemez.",
+    "riskler": "Alan büyülerinin kurtarma zarlarını engellemez.",
     "kimlerKullanamaz": "Herkes içebilir."
    }
   },

@@ -32,7 +32,7 @@ import { getMap, haritaSecimi } from '../map/maps';
 import { kenarsiz } from '../battle/darKenar';
 import { TRIGGERED, activeRules, darkRule, dimLightOn, isBog, lightLevels, litHexes, ruleHex, ruleOf, zeminTuruOf } from '../battle/maprules';
 import { gateAt } from '../battle/mapcommands';
-import { kilitNedeni } from '../battle/ikiForm213';
+import { kilitNedeni } from '../battle/ikiForm214';
 import { areaHexes } from '../rules/area';
 import { costsFrom, distance, hexKey, type GridSize, type Offset } from '../rules/hex';
 import { ftToHex, hexToFt } from '../rules/hexScale';
@@ -214,7 +214,7 @@ export function attackChoices(state: BattleState, actorId: string, targetId: str
   });
   // Görev TE99 (99+): kalkanla kullanılamayan iki elli silah kapalı, nedeniyle.
   (actor.shieldBlocked ?? []).forEach((o, i) => out.push({ id: `wb${i}`, label: motorText(o.label), command: null, detail: t().view.shieldTwoHanded }));
-  // Görev HEX-TAKIM (213): zırhı giyilmeyen silah kapalı, nedeniyle.
+  // Görev HEX-TAKIM (214): zırhı giyilmeyen silah kapalı, nedeniyle.
   if (actor.kilitliSilah) out.push({ id: 'wk', label: actor.kilitliSilah.esya, command: null, detail: motorText(kilitNedeni(actor.kilitliSilah)) });
   actor.attacks.forEach((a, i) => {
     // Haritalı savaşta alanlı saldırı (nefes, koni, çizgi) hedefle değil "Nefes / alan" menüsünden, önizlemeyle (Görev R4).

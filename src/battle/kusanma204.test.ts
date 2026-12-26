@@ -24,7 +24,7 @@ const yakinVur = (r: ReturnType<typeof esyaSahnesi>, o: AttackOption) => r.yap({
 describe('büyülü silah taban silahsız', () => {
   it('her büyülü silah kendi satırını üretir: zar, tür, özellik ve menzil tabandan, kimlik kendinden', () => {
     for (const it of silahlar) {
-      // Görev HEX-TAKIM (213+): zırhı şart koşan iki formlu silah zırhsız elde kapalı (`hexTakim213.test.ts`).
+      // Görev HEX-TAKIM (214+): zırhı şart koşan iki formlu silah zırhsız elde kapalı (`hexTakim214.test.ts`).
       if (it.ikiForm) { expect(sav(kusan(kisi(), it.name)).kilitliSilah?.secenekler, it.id).toHaveLength(2); continue; }
       const taban = tabanAdaylari(it)[0]!, w = weapons.find((x) => x.name === taban)!;
       const c = sav(kusan(kisi(), it.name, { taban }));

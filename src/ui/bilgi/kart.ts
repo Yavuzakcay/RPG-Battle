@@ -4,7 +4,7 @@
  * yazılmaz. Metin `aciklama.ts`'ten. Bulunamayan satır yazılmaz, uydurulmaz. Yalnız tembel kart parçası içe aktarır. Saf.
  */
 import type { Spell } from '../../data';
-import type { BattleState, Combatant, Command } from '../../battle';
+import type { ActiveEffect, BattleState, Combatant, Command } from '../../battle';
 import { specAt } from '../../battle/imza';
 import { dugmeOf } from '../../battle/paket/core';
 import { mechanicsAt, spellAreaAt } from '../../battle/spellVersion';
@@ -36,6 +36,12 @@ const buyuk = (s: string): string => (s ? s.charAt(0).toLocaleUpperCase(t().batt
 
 // --- Motordan okunanlar ---
 
+/** Kurtarma tutunca süren hafif etki: ne ve ne zamana dek. Tanınmayan etki yazılmaz. */
+function hafifMetni(e: ActiveEffect): string {
+  const ne = e.speedZero ? K().hizSifir : e.attackDis?.single ? K().sonrakiSaldiri : '';
+  const sure = e.untilOwnTurnEnd ? K().kendiTurun : e.untilSourceTurn ? K().seninTurun : '';
+  return ne && sure ? K().hafif(ne, sure) : '';
+}
 /** Kurtarma tutunca ne olduğu: aynı komut, kurtarmasını tutturan kuklayla. Söylenemiyorsa ''. */
 export function kurtarincaMetni(o: MenuOzet | null): string {
   const d = denemeOf(o);
@@ -45,17 +51,25 @@ export function kurtarincaMetni(o: MenuOzet | null): string {
     const r = denemeKos(d, kurtarir);
     const c = r?.state.combatants[d.kime];
     if (!r || !c) return null;
-    let etki = false, saldiri = false, can = 0;
+    let etki: ActiveEffect | boolean = false, saldiri = false, itildi = false, can = 0;
     for (const e of r.events) {
       if (!('targetId' in e) || e.targetId !== d.kime) continue;
       if (e.type === 'attack_resolved' && e.hit) saldiri = true;
-      if (e.type === 'effect_added' || (e.type === 'save_resolved' && e.conditionsAdded?.length)) etki = true;
+      if (e.type === 'pushed') itildi = true;
+      // `resisted`: kurtaranın bu büyüye yeniden hedef olamayacağı kaydı (Eyebite), etki değil.
+      if (e.type === 'effect_added') { if (!e.effect.resisted) etki = e.effect; } else if (e.type === 'save_resolved' && e.conditionsAdded?.length) etki ||= true;
       if (e.type === 'save_resolved') can += e.appliedDamage + (e.secondary?.applied ?? 0);
     }
-    return { can: saldiri ? can : (d.st.combatants[d.kime]?.hp ?? 0) - c.hp, etki, saldiri };
+    const toplam = (d.st.combatants[d.kime]?.hp ?? 0) - c.hp;
+    return { can: saldiri ? can : toplam, toplam, etki, saldiri, itildi };
   };
   const kaldi = kayip(false), tuttu = kayip(true);
   if (!kaldi || !tuttu) return '';
+  // Tutunca kalan daha hafif etki (Flesh to Stone, Irresistible Dance, Ray of Enfeeblement).
+  if (kaldi.etki && typeof tuttu.etki === 'object') return hafifMetni(tuttu.etki);
+  if (kaldi.etki && !tuttu.etki && kaldi.can === tuttu.can && kaldi.toplam > 0 && tuttu.toplam === kaldi.toplam) return K().yalnizHasar;
+  // İtme: engele çarpma hasarı kurtarmanın kendi hasarı değil.
+  if (kaldi.itildi && !tuttu.itildi && !tuttu.etki && tuttu.can <= 0) return K().itilmez;
   if (kaldi.can > 0) {
     if (tuttu.can <= 0) return tuttu.saldiri ? K().ekYok : tuttu.etki ? K().hasarYok : K().etkilenmez;
     const oran = tuttu.can / kaldi.can;

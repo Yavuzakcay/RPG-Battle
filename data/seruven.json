@@ -100,8 +100,8 @@
   },
   "dunyaGezinti": {
    "default": true,
-   "tr": "Dünya haritasında tıkla-yürü (K47; zamana ve karşılaşmaya göre). Kapalıyken yalnızca düğümler arası",
-   "en": "Click-to-walk on the world map (K47; time and encounters). Off: node to node only"
+   "tr": "Dünya haritasında tıkla-yürü (zaman geçer, karşılaşma çıkabilir). Kapalıyken yalnızca düğümler arası",
+   "en": "Click-to-walk on the world map (time passes, encounters may happen). Off: node to node only"
   },
   "hizliSeyahat": {
    "default": true,
@@ -115,8 +115,8 @@
   },
   "moralSistemi": {
    "default": false,
-   "tr": "Moral (hafif): karakter başına ikinci can havuzu; Serüven'de kayıp/kazanç, 0'da Moral ölümü (data/moral.json)",
-   "en": "Morale (light): a second per-character pool; Adventure losses/gains, death at 0 (data/moral.json)"
+   "tr": "Moral (hafif): karakter başına ikinci can havuzu; Serüven'de kayıp/kazanç, 0'da Moral ölümü",
+   "en": "Morale (light): a second per-character pool; Adventure losses/gains, death at 0"
   },
   "sakatlik": {"default": true, "tr": "Sakatlık: 0 HP'ye düşüren hasarın artanı azami HP'nin yarısını aşarsa kalıcı yaralanma (ev kuralı; tapınakta tedavi)", "en": "Lasting injury: if the excess of the damage that drops you to 0 HP exceeds half your Hit Point maximum (house rule; treated at a temple)"},
   "moralTam": {

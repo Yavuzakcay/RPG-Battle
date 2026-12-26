@@ -43,6 +43,7 @@ import { autoFailsStrDexSave } from '../rules/conditions';
 import type { ModeSource } from '../rules/modes';
 import { atSlot, damageProfile, fail, finish, isIntangible, kirikDirenc, isTargetable, upcastDiceCount, type CommandResult } from './common';
 import { damageEffects } from './damage-effects';
+import { tepkisiBitti } from './metinSonSurum';
 import { saveMode } from './durations';
 import { saveDice } from './effectDice';
 import { saveDamage } from './classTraits';
@@ -264,7 +265,7 @@ export function triggerEvents(state: BattleState, z: SpellZone, victimId: string
   const d = expr ? opts?.rolled ?? rollDice(expr, rollTag(rng, { kind: 'damage', by: z.casterId })) : { rolls: [] as number[], total: 0 };
   const amount = expr ? saveDamage(victim, ability, save.success, d.total + alanEk, !!spec.half) : 0;
   const adj = amount > 0 ? adjustDamage(amount, dtype, gelenProfil) : { amount: 0, note: null };
-  const fx = damageEffects(victim, adj.amount, dtype ?? '', false, rng);
+  const fx = damageEffects(tepkisiBitti(state, victim, save.extra), adj.amount, dtype ?? '', false, rng);
   const failed = !save.success;
   // METIN-DUZELT PR F (209 eşya verisi): sulu kar (Sleet Storm) buzdur: buzda kaymayan düşmez (konsantrasyon kaybı sürer).
   const plain = failed && !spec.hold ? (spec.conditions ?? []).filter((x) => !victim.conditions.includes(x) && !(x === 'Prone' && buzMu(z) && zeminYok209(victim, 'ice'))) : [];
@@ -557,7 +558,7 @@ export function profileIn(state: BattleState, c: Combatant, spell = false,
   const p3 = hatli && source && gemHatOf(formMonsterId(source))?.hat === hatli.hat ? { ...p2, resistances: p2.resistances.filter((x) => x !== hatli.tur) } : p2;
   // Görev KATALOG-GUC-TAM (109+): direnç kaybı (Delta Yetişkin nefesi; `k109.noResist`).
   const p4 = katalog109On(state) && c.effects?.some((e) => e.k109?.noResist) ? { ...p3, resistances: [] } : p3;
-  // Görev HEX-TAKIM (213): kırılan direnç sonradan eklenen (büyü hasarına) dirençle geri gelmez.
+  // Görev HEX-TAKIM (214): kırılan direnç sonradan eklenen (büyü hasarına) dirençle geri gelmez.
   const kirik = kirikDirenc(c);
   const p = kirik.length ? { ...p4, resistances: p4.resistances.filter((x) => !kirik.includes(x)) } : p4;
   return c.pos && silencedAt(state, c.pos) && !p.immunities.includes('thunder') ? { ...p, immunities: [...p.immunities, 'thunder'] } : p;

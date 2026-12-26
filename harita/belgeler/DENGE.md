@@ -6319,6 +6319,6 @@ Aynı 4 senaryo, kural sürümü 30 (değişmedi). Ortak kancalar (ikinci şans 
 
 Birebir aynı; aralık dışı satır yok.
 
-## HEX-TAKIM (kural sürümü 213; ölçülmedi)
+## HEX-TAKIM (kural sürümü 214; ölçülmedi)
 
-Hex'in boss savaşı değişti: Kaltakkıran'ın +3'ü hasara da yazılıyor, adaptif zar hedefin zayıf ya da dirençsiz olduğu türden, sarmal zayıflık veriyor (güçlenme). Kullanıcı kararıyla ölçüm ve denge ayarı yapılmadı; yalnız savaşın çökmediği denendi (`src/sim/hexTakim213Regresyon.test.ts`).
+Hex'in boss savaşı değişti: Kaltakkıran'ın +3'ü hasara da yazılıyor, adaptif zar hedefin zayıf ya da dirençsiz olduğu türden, sarmal zayıflık veriyor (güçlenme). Kullanıcı kararıyla ölçüm ve denge ayarı yapılmadı; yalnız savaşın çökmediği denendi (`src/sim/hexTakim214Regresyon.test.ts`).

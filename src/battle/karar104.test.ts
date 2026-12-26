@@ -603,7 +603,7 @@ describe('KARAR104-KALAN A9: Ready yanıt listesi (SRD 5.2.1 s. 186 "the action 
     expect(m.events.some((e) => e.type === 'ready_released')).toBe(true);
     expect(m.state.combatants.A!.conditions).toContain('Dodge');
     const old = execute(scene(OLD), readyCmd({ kind: 'dodge' }), P1, hooked(10));
-    expect(old.ok ? '' : old.error).toMatch(/104/);
+    expect(old.ok ? '' : old.error).toMatch(/eski kurallarla/);
   });
   it('Help: 104 tetikleyen bitişik düşmana Yardım (hedef salınırken)', () => {
     const r = execute(scene(NEW), readyCmd({ kind: 'help' }, 'erisime-girer'), P1, hooked(10));

@@ -2391,7 +2391,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
         // Kuyruk K50: hedefli imza eylemi hedef seçilene dek yalnız kaynak denetlenir.
         // Kuyruk P11: paket `ilham.kaynaksiz` kaynak bitince de ilham verir.
         reason: (f.resource && resourceLeft(actor, f.resource) <= 0 && !(f.effect.kind === 'inspire' && (ilhamOf(state, actor)?.kaynaksiz || inspirePayable(state, actor, f))) ? Y.poolEmpty : undefined) ?? (ikiFormEngeli(actor, f) ? motorText(ikiFormEngeli(actor, f) as string) : featTargeted(f) ? undefined : why({ type: 'use_feature', actorId, feature: f.key })) ?? undefined,
-        // Görev HEX-TAKIM (213): zırhı giyilmeyen silahın gücü soluk durur, nedeni yazar.
+        // Görev HEX-TAKIM (214): zırhı giyilmeyen silahın gücü soluk durur, nedeni yazar.
         ...(!actor.economy[f.type === 'bonus' ? 'bonus' : 'action'] && ikiFormEngeli(actor, f) ? { goster: true } : {}),
         act: () => { reset(); setFeatureKey(f.key); setMode('feature'); setMenuOpen(false); } }
       : { key: f.key, label: N.featureName[f.key] ?? motorText(f.name),
@@ -2401,7 +2401,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
         ...(!actor.economy.bonus && (buyumeyeYerYok(state, actor, f) || boyutEngeli(state, actor, f)) ? { goster: true } : {}),
         // CANAVAR-ESYA PR 2: harcanmış yuva yokken yuva geri veren eşyanın düğmesi soluk durur, nedeni yazar.
         ...(!actor.economy[f.type === 'bonus' ? 'bonus' : 'action'] && !(f.resource && resourceLeft(actor, f.resource) <= 0) && yuvaIadeEngeli(state, actor, f) ? { goster: true } : {}),
-        // Görev HEX-TAKIM (213): zırhı giyilmeyen silahın düğmeleri soluk durur, nedeni yazar.
+        // Görev HEX-TAKIM (214): zırhı giyilmeyen silahın düğmeleri soluk durur, nedeni yazar.
         ...(!actor.economy[f.type === 'bonus' ? 'bonus' : 'action'] && ikiFormEngeli(actor, f) ? { goster: true } : {}),
         act: () => (f.effect.kind === 'sanctuary' || featHex(f) === 'hex'
           // Kuyruk 19 (11–20): Nature's Sanctuary küpünün merkezi (varken taşıma) altıgenle seçilir.

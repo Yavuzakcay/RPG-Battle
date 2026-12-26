@@ -32,6 +32,7 @@ import { rollD20, rollDice, rollTag, type Rng } from '../rules/dice';
 import { markSources } from './mastery';
 import { combineModes, environmentSources, invertMode, underwaterSources } from '../rules/modes';
 import { damageEffects } from './damage-effects';
+import { tepkisiBitti } from './metinSonSurum';
 import { knockOutFx } from './karar101';
 import { fail, finish, isTargetable, withinFiveFt, type CommandResult, type Failure, damageProfile } from './common';
 import { afterAttackMarks, elusiveFilter, saveDamage, traitSources } from './classTraits';
@@ -151,7 +152,7 @@ export function monsterAttackEvents(
     const raw = sDice ? rollDice(sDice, rollTag(rng, { kind: 'damage', by: actor.id })) : { rolls: [] as number[], total: 0 };
     const amount = saveDamage(target, atk.save.ability, save.success, raw.total, !!atk.save.halfOnSave);
     const adj = amount > 0 ? adjustDamage(amount, sType, profileIn(state, target, false, katalog109On(state) ? actor : undefined)) : { amount: 0, note: null };
-    const fx = damageEffects(target, adj.amount, sType ?? '', false, rng, undefined, tekParca(amount, adj.amount, sType ?? ''));
+    const fx = damageEffects(tepkisiBitti(state, target, save.extra), adj.amount, sType ?? '', false, rng, undefined, tekParca(amount, adj.amount, sType ?? ''));
     events.push({
       type: 'save_resolved', actorId: actor.id, targetId: target.id, label: atk.name,
       ability: atk.save.ability, dc: atk.save.dc, mode, reasons: reasons.map((r) => r.reason),

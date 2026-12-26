@@ -46,9 +46,10 @@ describe('PAKET-DUZELT-155', () => {
 });
 
 describe('Kehanet Öğretisi: Uzman Kahin (yuvaGeriKazan)', () => {
-  const seer = (kuralSurumu?: number) => {
+  /** METIN-SON (213+): yalnız harcanmış yuva geri gelir (dolusu 4/3/3); 1. ve 2. seviyeden birer yuva harcanmış başlar. */
+  const seer = (kuralSurumu?: number, harcanan = [3, 2, 3, 0, 0, 0, 0, 0, 0]) => {
     const r = kitArena({ cls: 'wizard', sub: 'kehanet-ogretisi', level: 6, ...(kuralSurumu ? { kuralSurumu } : {}) });
-    patch(r, 'A', { spellNames: ['Magic Missile', 'See Invisibility', 'Mind Spike'], spellSlots: [4, 3, 3, 0, 0, 0, 0, 0, 0] });
+    patch(r, 'A', { spellNames: ['Magic Missile', 'See Invisibility', 'Mind Spike'], spellSlots: harcanan });
     rebase(r);
     return r;
   };
