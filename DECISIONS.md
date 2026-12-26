@@ -2,21 +2,24 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
-## ALT-SINIF-ESYA: alt sınıfın yadigârı, silahı, kalkanı ve zırh görünümü hazır gelir (2026-12-26; kural, kayıt ve oda sürümü aynı)
+## ALT-SINIF-ESYA: alt sınıfın yadigârı, silahı, kalkanı ve zırh görünümü hazır gelir (2026-12-26; kural sürümü 216, kayıt ve oda sürümü aynı)
 
 - **Yadigâr kayda yazılmaz**, alt sınıftan türer: eski karakterde de vardır, alt sınıfla değişir. Alt sınıf 3. seviyede açıldığı için 1–2. seviyede bölüm çizilmez; çoklu sınıfta her alt sınıfınki görünür.
 - **Silah ya da kalkan biçimli yadigâr** taşınan ilk uygun eşyanın adı ve ikonu olur; zar ve hasar aynı, altında gerçek türü yazar. Kendi adı olan büyülü eşya değişmez.
-- **Beş yeni silah ailesi** (kullanıcının listesi): tek elli kılıç (Longsword; Fighter, Paladin, Bard, Cleric), ninja yıldızı (Dart, 1d6, turda her saldırıda; Fighter), bilek bıçağı ve kristal hançer (Dagger; Rogue), meç (Rapier; Rogue, çizimi pakt kılıcının). Düzen on iki aileyle aynı.
+- **Beş yeni silah ailesi** (kullanıcının listesi): tek elli kılıç (Longsword; Fighter, Paladin, Bard, Cleric), ninja yıldızı (Dart, 1d6, turda her saldırıda; Fighter), bilek bıçağı ve kristal hançer (Dagger; Rogue), meç (Rapier; Rogue, Ranger ve yalnız Keskin Ezgi Öğretisi'yle Wizard; çizimi pakt kılıcının). Düzen on iki aileyle aynı.
 - **Kalkan ailesi** (`knight-shield`): sınıf şartı yok, eğitim şart; evre 5'ten sonra uyum. Güçler var olan iki katalog kalkanınkiyle aynı ilkeller; o iki kalkan aynen durur. Yük aile anahtarlı: evre 5 → 6'da harcanan yük taşınır, evre 7'nin yükü ayrı. İlkel taş kalkan yuvasında türüne bağışıklık verir (zırh türü aile daha önce yoktu, etkilenen eşya yok). Eğitimsiz karakter büyülü eki de alamaz; öbür büyülü kalkanlarda ek eskisi gibi kalır.
-- **Alt sınıfın silahı** (`ozel`): başka aile, sıralı eşyalar (İnfazcı palaları, Demirci çekiçleri, Dalgıç zıpkını ve üç dişlisi, Keskinlik katanaları) ya da hiç. Kapıya, yetkinliğe, eşya sayısına ya da uyuma takılan önerilmez, düz silah kalır. Kılıç ve kalkan birlikte önerilince evreler ayrı tablodan (`kalkanli`); yadigâr kalkanı olan alt sınıfta kalkan ailesi önerilmez.
-- **Yetkinlik eklenmedi:** Keskinlik Longsword ve Katana'da yetkin değil: Scimitar. Kılıç Şarkısı hiçbir tek elli savaş kılıcında yetkin değil: kılıç önerilmez, oyuncu alırsa Keskin Ezgi Kılıcı görünür.
+- **Alt sınıfın silahı** (`ozel`): başka aile, sıralı eşyalar (Akrobat hançerleri, Keskinlik katanaları) ya da hiç. Kapıya, yetkinliğe, eşya sayısına ya da uyuma takılan önerilmez, düz silah kalır. Kılıç ve kalkan birlikte önerilince evreler ayrı tablodan (`kalkanli`); yadigâr kalkanı olan alt sınıfta kalkan ailesi önerilmez.
+- **Yetkinlik (kural sürümü 216):** Keskin Ezgi Öğretisi Longsword'da ve Finesse özellikli yakın dövüş harp silahlarında, Keskinlik Longsword ve Katana'larda yetkin; Keskinlik'te bunlar Monk silahı. 215 ve altında kurulan savaşçı eski yetkinliğiyle açılır.
+- **Yedi silah ailesi daha** (kullanıcının listesi): savaş baltası, yay, yatağan, savaş çekici, cellat baltası, zıpkın tabancası, gezgin değneği. Yatağanın tabanı Longsword, Finesse'i eşyadan gelir. Cellat baltasının kuralı Rapier'inki (Sneak Attack işler), oyuncuya balta görünür. Gezgin değneğinin çizimi büyücü asasının.
+- **Katlanır Kalkan:** kalkan sayılmaz, herkes takar, kalkanla birlikte olmaz, iki el boş kalır; AC eki evre 5'ten (+1, +1, +2). Kalkansız öneride 11–16'da evre 4, 17–20'de evre 6. Hazır karakterlere eklenmedi: eşya hakları dolu.
+- **DEX'e yatırım yapan kılıçlı Fighter** yatağan alır.
 - **Pact of the Blade** önerilen Invocation'larda Eldritch Blast'i güçlendirenlerden sonra; Astrolog, Paradoks ve Muhterem hariç.
 - **Dövüş stili ve ustalık önerisi** asıl silaha uyar (iki elli: Great Weapon Fighting, menzilli: Archery, tek elli: Defense). Kalkan takılınca iki elli silah çantaya iner ve nedeni yazılır.
 - **Asa:** yadigâr asa adını baştan taşır, çizimi Büyücü Asası evreleriyle büyür, 17. seviyede ve evre 7'de kendi çizimi. Beş asa baştan kendi çizimiyle.
 - **Zırh çizimi** evrelerinde L6 ve L7'nin alt sınıfa özel çizimi olmayan alt sınıf sınıfın genel çizimini kullanır. Kâğıttan kurulan düşman ve boss bu görünümü almaz.
-- **Hazır karakterler 32:** Sessiz Ecel ve Pehlivan eklendi (Pehlivan alt sınıfı Büyüyen Dev'le ortak, bilerek). Kalkanlı Paladin kalkanı, öbür kılıçlılar kılıcı önce alır; Kalkanlı Paladin'in AC'si 5. seviyede 21, 11'de 24 (aynı), 17'de 26 yerine 25 (uyum sınırı yüzünden Ring of Protection çıktı).
-- **Bilinen:** hiçbir ailenin 7. evresi Akın ödül havuzunda yok (fiyatı olmayan eşya havuza girmez; eski aileler de böyle). Kural değiştirilmedi.
-- Testler `src/screens/altSinifEsya.test.tsx` (121 alt sınıf × 1, 3, 5, 11, 17, 20), `src/battle/kalkanAile.test.ts`. Denge ölçülmedi.
+- **Hazır karakterler 32:** Sessiz Ecel ve Pehlivan eklendi (Pehlivan alt sınıfı Büyüyen Dev'le ortak, bilerek). Kalkanlı Paladin kalkanı, öbür kılıçlılar kılıcı önce alır; Kalkanlı Paladin'in AC'si 5. seviyede 21, 11'de 24 (aynı), 17'de 26 yerine 25 (uyum sınırı yüzünden Ring of Protection çıktı). Balta, yay ve çekiç taşıyanlar kendi alt sınıfının ailesine, üç Monk gezgin değneğine, Kılıç Ustası katanaya geçti (3. seviyeye dek Shortsword); yeni silah uyum istediği için uyum sınırını aşan eşyalar değişti.
+- **Bilinen:** hiçbir ailenin 7. evresi Akın ödül havuzunda yok (fiyatı olmayan eşya havuza girmez; eski aileler de böyle). KATALOG-TAM'da çözülecek (kullanıcı kararı).
+- Testler `src/screens/altSinifEsya.test.tsx` (121 alt sınıf × 1, 3, 5, 11, 17, 20), `src/battle/kalkanAile.test.ts`, `src/battle/altSinifSilah216.test.ts`. Denge ölçülmedi.
 
 ## YOLDAS-DUDUK: yoldaş düdükle çağrılır (2026-12-26; kural sürümü 215, kayıt 47, oda protokolü aynı)
 
