@@ -13,8 +13,17 @@ import { parsePack, partialWarnings, readablePath, summarize } from '../src/cont
 
 await Promise.all([loadClassData(), loadMonsters()]);
 // Kuyruk B2: büyü betimlemeleri (data/buyu-betimleme.json) paket klasöründen bağımsız her koşuda doğrulanır; hata çıkış kodunu 1 yapar.
-const oku = (f: string) => validateDescriptions(JSON.parse(fs.readFileSync(f, 'utf8')), spells.map((x) => x.id));
-const betimlemeler = [oku('data/buyu-betimleme.json'), oku('data/buyu-betimleme-en.json')];
+// HAFIF-ACILIS'tan beri her dil kendi dosyasında: her dosyada o dilin metni zorunlu, ölçüt aynı (kapsam, boş metin, uzunluk, rakam uyarısı).
+// `validateDescriptions` zorunlu dili `tr` alanında arar; İngilizce dosyada `en` o alana konur, oraya yazılmış `tr` yabancı anahtar sayılır.
+const oku = (f: string, dil: 'tr' | 'en') => {
+  const ham = JSON.parse(fs.readFileSync(f, 'utf8')) as Record<string, unknown>, kimlikler = spells.map((x) => x.id);
+  if (dil === 'tr') return validateDescriptions(ham, kimlikler);
+  const kayit = (v: unknown) => (v && typeof v === 'object' && !Array.isArray(v) ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k === 'en' ? 'tr' : k === 'tr' ? 'tr (İngilizce dosyada)' : k, x])) : v);
+  const r = validateDescriptions(Object.fromEntries(Object.entries(ham).map(([id, v]) => [id, kayit(v)])), kimlikler);
+  const adla = (x: string) => `İngilizce ${x.replace(/^([^:]+): tr /, '$1: en ')}`;
+  return { errors: r.errors.map(adla), warnings: r.warnings.map(adla) };
+};
+const betimlemeler = [oku('data/buyu-betimleme.json', 'tr'), oku('data/buyu-betimleme-en.json', 'en')];
 const betimleme = { errors: betimlemeler.flatMap((x) => x.errors), warnings: betimlemeler.flatMap((x) => x.warnings) };
 console.log(`${betimleme.errors.length ? 'HATA ' : 'tamam'} büyü betimlemeleri: ${spells.length} büyü, ${betimleme.errors.length} hata, ${betimleme.warnings.length} uyarı`);
 for (const e of betimleme.errors) console.log(`      ${e}`);
