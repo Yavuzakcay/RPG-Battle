@@ -98,7 +98,12 @@
    "chakram": true,
    "shadow-whip": true,
    "moon-sickle": true,
-   "pact-blade": true
+   "pact-blade": true,
+   "knight-sword": true,
+   "throwing-star": true,
+   "wrist-blade": true,
+   "crystal-dagger": true,
+   "duelist-rapier": true
   }
  },
  "taslar": {

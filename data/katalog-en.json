@@ -244,7 +244,10 @@
   "zırhsız": "Unarmored",
   "çalgı": "Musical instrument",
   "özel ok": "Special arrow",
-  "harikulade eşya": "Wondrous item"
+  "harikulade eşya": "Wondrous item",
+  "1d8 kesici (iki elle 1d10)": "1d8 Slashing (1d10 two-handed)",
+  "1d4 delici": "1d4 Piercing",
+  "1d8 delici": "1d8 Piercing"
  },
  "paragraf": {
   "Zırh giyiliyken bitirilen her savaş ve uzun dinlenme Kararma Sayacı'nı yükseltir; kaynaşmış taş sayısı arttıkça kararma katlanır. 50+ Kararmada iyi diyalog seçimleri kapanır, 75+ Kararmada zırhı çıkarmak WIS kurtarma zarı ister, 100 Kararmada zırh bedene kilitlenir. Ayrıca ejderha veya kadim varlıklar karşısında Üstün Varlık Çekimi (İhanet) riski doğar.": "Every battle and Long Rest you finish while wearing the armor raises the Darkening Counter; the more stones are fused, the faster the Darkening grows. At 50+ Darkening, good dialogue choices close; at 75+ Darkening, taking the armor off requires a Wisdom saving throw; at 100 Darkening, the armor locks onto your body. Facing dragons or ancient beings also brings the risk of the Pull of the Superior Being (Betrayal).",
@@ -874,7 +877,8 @@
   "Uyum yapmayan karakter Kadim Şimşek Atışı gücünü açamaz; Simple silah yetkinliği olmayan yetkinlik bonusunu ekleyemez.": "Without attunement, you can't unlock Ancient Lightning Shot; without Simple weapon proficiency, you don't add your Proficiency Bonus to attack rolls.",
   "Yoldaş partiyi ayakta tutmaz: bütün karakterler düşerse savaş biter. Yer dar ve yoldaş sığmıyorsa çağrılamaz.": "A companion doesn't keep the party standing: if every character falls, the battle ends. If there isn't enough room for the companion, you can't call it.",
   "Her sınıf kullanabilir, uyum istemez. Game Master'ın yönettiği oyunda yalnız Game Master'ın sana verdiği yaratıkları çağırabilirsin.": "Any class can use it, and it needs no attunement. In a game run by a Game Master, you can call only the creatures the Game Master has granted you.",
-  "Her sınıf kullanabilir, uyum istemez; 20. seviye gerekir. Game Master'ın yönettiği oyunda yalnız Game Master'ın sana verdiği yaratıkları çağırabilirsin.": "Any class can use it, and it needs no attunement; it requires level 20. In a game run by a Game Master, you can call only the creatures the Game Master has granted you."
+  "Her sınıf kullanabilir, uyum istemez; 20. seviye gerekir. Game Master'ın yönettiği oyunda yalnız Game Master'ın sana verdiği yaratıkları çağırabilirsin.": "Any class can use it, and it needs no attunement; it requires level 20. In a game run by a Game Master, you can call only the creatures the Game Master has granted you.",
+  "Fighter, Paladin, Bard ya da Cleric sınıfı olmayan karakter uyumlanamaz. Bard ve Cleric Longsword'da kendiliğinden yetkin değildir; yetkinlik alt sınıftan ya da seçtiği özellikten gelir.": "A character who isn't a Fighter, Paladin, Bard, or Cleric can't attune to it. Bards and Clerics aren't proficient with a Longsword on their own; the proficiency comes from their subclass or a feature they choose."
  },
  "esyalar": {
   "giantbreaker-blade": {
@@ -8507,6 +8511,589 @@
     "Düdüğe Dönüş": {
      "ad": "Return to the Whistle",
      "metin": "A companion that drops to 0 HP doesn't die; it returns to the whistle. You can also send it back yourself with a Magic action. Either way, it can't be called again in that battle. Its Hit Points and daily uses carry over between battles, and a long rest restores them. If it dropped to 0 HP, it can't be called until you finish a long rest."
+    }
+   }
+  },
+  "knight-sword-l1": {
+   "ozet": "A straight one-handed war sword carried beside a shield. As its stage rises, its blade and hilt, its magic bonus, and its elemental stone socket grow. Stage 1/7.",
+   "gucler": {
+    "Silah": {
+     "ad": "Weapon",
+     "metin": "Base Longsword: 1d8 Slashing (1d10 two-handed); Versatile; Sap mastery. This mastery works only for a character who has the Weapon Mastery feature; the Bard and Cleric classes don't have it (it comes from multiclassing)."
+    },
+    "Sınıf uyumu": {
+     "ad": "Class requirement",
+     "metin": "Only a Fighter, Paladin, Bard, or Cleric can attune to it (for a multiclass character, one of these classes is enough). If the requirement isn't met, none of the item's effects apply."
+    }
+   }
+  },
+  "knight-sword-l2": {
+   "ozet": "A straight one-handed war sword carried beside a shield. As its stage rises, its blade and hilt, its magic bonus, and its elemental stone socket grow. Stage 2/7.",
+   "gucler": {
+    "Silah": {
+     "ad": "Weapon",
+     "metin": "Base Longsword: 1d8 Slashing (1d10 two-handed); Versatile; Sap mastery. This mastery works only for a character who has the Weapon Mastery feature; the Bard and Cleric classes don't have it (it comes from multiclassing). You have a +1 bonus to attack and damage rolls (with this weapon only)."
+    },
+    "Sınıf uyumu": {
+     "ad": "Class requirement",
+     "metin": "Only a Fighter, Paladin, Bard, or Cleric can attune to it (for a multiclass character, one of these classes is enough). If the requirement isn't met, none of the item's effects apply."
+    }
+   }
+  },
+  "knight-sword-l3": {
+   "ozet": "A straight one-handed war sword carried beside a shield. As its stage rises, its blade and hilt, its magic bonus, and its elemental stone socket grow. Stage 3/7.",
+   "gucler": {
+    "Silah": {
+     "ad": "Weapon",
+     "metin": "Base Longsword: 1d8 Slashing (1d10 two-handed); Versatile; Sap mastery. This mastery works only for a character who has the Weapon Mastery feature; the Bard and Cleric classes don't have it (it comes from multiclassing). You have a +1 bonus to attack and damage rolls (with this weapon only)."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1 (Cracked Elemental Stone). The stone adds damage of its own type to hits with this weapon: level 1 +1d8, level 2 +2d6, level 3 +2d8 (once per turn); the dice are doubled on a Critical Hit. The defensive effect the stone has in armor doesn't work in a weapon socket."
+    },
+    "Sınıf uyumu": {
+     "ad": "Class requirement",
+     "metin": "Only a Fighter, Paladin, Bard, or Cleric can attune to it (for a multiclass character, one of these classes is enough). If the requirement isn't met, none of the item's effects apply."
+    }
+   }
+  },
+  "knight-sword-l4": {
+   "ozet": "A straight one-handed war sword carried beside a shield. As its stage rises, its blade and hilt, its magic bonus, and its elemental stone socket grow. Stage 4/7.",
+   "gucler": {
+    "Silah": {
+     "ad": "Weapon",
+     "metin": "Base Longsword: 1d8 Slashing (1d10 two-handed); Versatile; Sap mastery. This mastery works only for a character who has the Weapon Mastery feature; the Bard and Cleric classes don't have it (it comes from multiclassing). You have a +1 bonus to attack and damage rolls (with this weapon only)."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1 (Cracked Elemental Stone). The stone adds damage of its own type to hits with this weapon: level 1 +1d8, level 2 +2d6, level 3 +2d8 (once per turn); the dice are doubled on a Critical Hit. The defensive effect the stone has in armor doesn't work in a weapon socket."
+    },
+    "Sınıf uyumu": {
+     "ad": "Class requirement",
+     "metin": "Only a Fighter, Paladin, Bard, or Cleric can attune to it (for a multiclass character, one of these classes is enough). If the requirement isn't met, none of the item's effects apply."
+    }
+   }
+  },
+  "knight-sword-l5": {
+   "ozet": "A straight one-handed war sword carried beside a shield. As its stage rises, its blade and hilt, its magic bonus, and its elemental stone socket grow. Stage 5/7.",
+   "gucler": {
+    "Silah": {
+     "ad": "Weapon",
+     "metin": "Base Longsword: 1d8 Slashing (1d10 two-handed); Versatile; Sap mastery. This mastery works only for a character who has the Weapon Mastery feature; the Bard and Cleric classes don't have it (it comes from multiclassing). You have a +2 bonus to attack and damage rolls (with this weapon only)."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1 or level 2 (Cracked/Awakened Elemental Stone). The stone adds damage of its own type to hits with this weapon: level 1 +1d8, level 2 +2d6, level 3 +2d8 (once per turn); the dice are doubled on a Critical Hit. The defensive effect the stone has in armor doesn't work in a weapon socket."
+    },
+    "Sınıf uyumu": {
+     "ad": "Class requirement",
+     "metin": "Only a Fighter, Paladin, Bard, or Cleric can attune to it (for a multiclass character, one of these classes is enough). If the requirement isn't met, none of the item's effects apply."
+    }
+   }
+  },
+  "knight-sword-l6": {
+   "ozet": "A straight one-handed war sword carried beside a shield. As its stage rises, its blade and hilt, its magic bonus, and its elemental stone socket grow. Stage 6/7.",
+   "gucler": {
+    "Silah": {
+     "ad": "Weapon",
+     "metin": "Base Longsword: 1d8 Slashing (1d10 two-handed); Versatile; Sap mastery. This mastery works only for a character who has the Weapon Mastery feature; the Bard and Cleric classes don't have it (it comes from multiclassing). You have a +2 bonus to attack and damage rolls (with this weapon only)."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1 or level 2 (Cracked/Awakened Elemental Stone). The stone adds damage of its own type to hits with this weapon: level 1 +1d8, level 2 +2d6, level 3 +2d8 (once per turn); the dice are doubled on a Critical Hit. The defensive effect the stone has in armor doesn't work in a weapon socket."
+    },
+    "Sınıf uyumu": {
+     "ad": "Class requirement",
+     "metin": "Only a Fighter, Paladin, Bard, or Cleric can attune to it (for a multiclass character, one of these classes is enough). If the requirement isn't met, none of the item's effects apply."
+    }
+   }
+  },
+  "knight-sword-l7": {
+   "ozet": "A straight one-handed war sword carried beside a shield. As its stage rises, its blade and hilt, its magic bonus, and its elemental stone socket grow. Stage 7/7.",
+   "gucler": {
+    "Silah": {
+     "ad": "Weapon",
+     "metin": "Base Longsword: 1d8 Slashing (1d10 two-handed); Versatile; Sap mastery. This mastery works only for a character who has the Weapon Mastery feature; the Bard and Cleric classes don't have it (it comes from multiclassing). You have a +3 bonus to attack and damage rolls (with this weapon only)."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1, level 2, or level 3 (Primal Elemental Stone). The stone adds damage of its own type to hits with this weapon: level 1 +1d8, level 2 +2d6, level 3 +2d8 (once per turn); the dice are doubled on a Critical Hit. The defensive effect the stone has in armor doesn't work in a weapon socket."
+    },
+    "Sınıf uyumu": {
+     "ad": "Class requirement",
+     "metin": "Only a Fighter, Paladin, Bard, or Cleric can attune to it (for a multiclass character, one of these classes is enough). If the requirement isn't met, none of the item's effects apply."
+    }
+   }
+  },
+  "throwing-star-l1": {
+   "ozet": "The ninjas' throwing star: a sharp-pointed steel star with a hole in the middle; you throw one with every attack in the same turn. As its stage rises, its points, its magic bonus, and its elemental stone socket grow. Stage 1/7.",
+   "gucler": {
+    "Silah": {
+     "ad": "Weapon",
+     "metin": "Base Dart: 1d6 Piercing; Finesse, Thrown; range 20/60 feet; Vex mastery."
+    },
+    "Yıldız Yağmuru": {
+     "ad": "Star Rain",
+     "metin": "Damage is 1d6 Piercing (instead of the Dart's 1d4). You carry a handful of stars on your belt: each attack throws a new one, with nothing to gather and no turn to wait."
+    },
+    "Sınıf uyumu": {
+     "ad": "Class requirement",
+     "metin": "Only a Fighter can attune to it (for a multiclass character, the Fighter class is enough). If the requirement isn't met, none of the item's effects apply."
+    }
+   }
+  },
+  "throwing-star-l2": {
+   "ozet": "The ninjas' throwing star: a sharp-pointed steel star with a hole in the middle; you throw one with every attack in the same turn. As its stage rises, its points, its magic bonus, and its elemental stone socket grow. Stage 2/7.",
+   "gucler": {
+    "Silah": {
+     "ad": "Weapon",
+     "metin": "Base Dart: 1d6 Piercing; Finesse, Thrown; range 20/60 feet; Vex mastery. You have a +1 bonus to attack and damage rolls (with this weapon only)."
+    },
+    "Yıldız Yağmuru": {
+     "ad": "Star Rain",
+     "metin": "Damage is 1d6 Piercing (instead of the Dart's 1d4). You carry a handful of stars on your belt: each attack throws a new one, with nothing to gather and no turn to wait."
+    },
+    "Sınıf uyumu": {
+     "ad": "Class requirement",
+     "metin": "Only a Fighter can attune to it (for a multiclass character, the Fighter class is enough). If the requirement isn't met, none of the item's effects apply."
+    }
+   }
+  },
+  "throwing-star-l3": {
+   "ozet": "The ninjas' throwing star: a sharp-pointed steel star with a hole in the middle; you throw one with every attack in the same turn. As its stage rises, its points, its magic bonus, and its elemental stone socket grow. Stage 3/7.",
+   "gucler": {
+    "Silah": {
+     "ad": "Weapon",
+     "metin": "Base Dart: 1d6 Piercing; Finesse, Thrown; range 20/60 feet; Vex mastery. You have a +1 bonus to attack and damage rolls (with this weapon only)."
+    },
+    "Yıldız Yağmuru": {
+     "ad": "Star Rain",
+     "metin": "Damage is 1d6 Piercing (instead of the Dart's 1d4). You carry a handful of stars on your belt: each attack throws a new one, with nothing to gather and no turn to wait."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1 (Cracked Elemental Stone). The stone adds damage of its own type to hits with this weapon: level 1 +1d8, level 2 +2d6, level 3 +2d8 (once per turn); the dice are doubled on a Critical Hit. The defensive effect the stone has in armor doesn't work in a weapon socket."
+    },
+    "Sınıf uyumu": {
+     "ad": "Class requirement",
+     "metin": "Only a Fighter can attune to it (for a multiclass character, the Fighter class is enough). If the requirement isn't met, none of the item's effects apply."
+    }
+   }
+  },
+  "throwing-star-l4": {
+   "ozet": "The ninjas' throwing star: a sharp-pointed steel star with a hole in the middle; you throw one with every attack in the same turn. As its stage rises, its points, its magic bonus, and its elemental stone socket grow. Stage 4/7.",
+   "gucler": {
+    "Silah": {
+     "ad": "Weapon",
+     "metin": "Base Dart: 1d6 Piercing; Finesse, Thrown; range 20/60 feet; Vex mastery. You have a +1 bonus to attack and damage rolls (with this weapon only)."
+    },
+    "Yıldız Yağmuru": {
+     "ad": "Star Rain",
+     "metin": "Damage is 1d6 Piercing (instead of the Dart's 1d4). You carry a handful of stars on your belt: each attack throws a new one, with nothing to gather and no turn to wait."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1 (Cracked Elemental Stone). The stone adds damage of its own type to hits with this weapon: level 1 +1d8, level 2 +2d6, level 3 +2d8 (once per turn); the dice are doubled on a Critical Hit. The defensive effect the stone has in armor doesn't work in a weapon socket."
+    },
+    "Sınıf uyumu": {
+     "ad": "Class requirement",
+     "metin": "Only a Fighter can attune to it (for a multiclass character, the Fighter class is enough). If the requirement isn't met, none of the item's effects apply."
+    }
+   }
+  },
+  "throwing-star-l5": {
+   "ozet": "The ninjas' throwing star: a sharp-pointed steel star with a hole in the middle; you throw one with every attack in the same turn. As its stage rises, its points, its magic bonus, and its elemental stone socket grow. Stage 5/7.",
+   "gucler": {
+    "Silah": {
+     "ad": "Weapon",
+     "metin": "Base Dart: 1d6 Piercing; Finesse, Thrown; range 20/60 feet; Vex mastery. You have a +2 bonus to attack and damage rolls (with this weapon only)."
+    },
+    "Yıldız Yağmuru": {
+     "ad": "Star Rain",
+     "metin": "Damage is 1d6 Piercing (instead of the Dart's 1d4). You carry a handful of stars on your belt: each attack throws a new one, with nothing to gather and no turn to wait."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1 or level 2 (Cracked/Awakened Elemental Stone). The stone adds damage of its own type to hits with this weapon: level 1 +1d8, level 2 +2d6, level 3 +2d8 (once per turn); the dice are doubled on a Critical Hit. The defensive effect the stone has in armor doesn't work in a weapon socket."
+    },
+    "Sınıf uyumu": {
+     "ad": "Class requirement",
+     "metin": "Only a Fighter can attune to it (for a multiclass character, the Fighter class is enough). If the requirement isn't met, none of the item's effects apply."
+    }
+   }
+  },
+  "throwing-star-l6": {
+   "ozet": "The ninjas' throwing star: a sharp-pointed steel star with a hole in the middle; you throw one with every attack in the same turn. As its stage rises, its points, its magic bonus, and its elemental stone socket grow. Stage 6/7.",
+   "gucler": {
+    "Silah": {
+     "ad": "Weapon",
+     "metin": "Base Dart: 1d6 Piercing; Finesse, Thrown; range 20/60 feet; Vex mastery. You have a +2 bonus to attack and damage rolls (with this weapon only)."
+    },
+    "Yıldız Yağmuru": {
+     "ad": "Star Rain",
+     "metin": "Damage is 1d6 Piercing (instead of the Dart's 1d4). You carry a handful of stars on your belt: each attack throws a new one, with nothing to gather and no turn to wait."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1 or level 2 (Cracked/Awakened Elemental Stone). The stone adds damage of its own type to hits with this weapon: level 1 +1d8, level 2 +2d6, level 3 +2d8 (once per turn); the dice are doubled on a Critical Hit. The defensive effect the stone has in armor doesn't work in a weapon socket."
+    },
+    "Sınıf uyumu": {
+     "ad": "Class requirement",
+     "metin": "Only a Fighter can attune to it (for a multiclass character, the Fighter class is enough). If the requirement isn't met, none of the item's effects apply."
+    }
+   }
+  },
+  "throwing-star-l7": {
+   "ozet": "The ninjas' throwing star: a sharp-pointed steel star with a hole in the middle; you throw one with every attack in the same turn. As its stage rises, its points, its magic bonus, and its elemental stone socket grow. Stage 7/7.",
+   "gucler": {
+    "Silah": {
+     "ad": "Weapon",
+     "metin": "Base Dart: 1d6 Piercing; Finesse, Thrown; range 20/60 feet; Vex mastery. You have a +3 bonus to attack and damage rolls (with this weapon only)."
+    },
+    "Yıldız Yağmuru": {
+     "ad": "Star Rain",
+     "metin": "Damage is 1d6 Piercing (instead of the Dart's 1d4). You carry a handful of stars on your belt: each attack throws a new one, with nothing to gather and no turn to wait."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1, level 2, or level 3 (Primal Elemental Stone). The stone adds damage of its own type to hits with this weapon: level 1 +1d8, level 2 +2d6, level 3 +2d8 (once per turn); the dice are doubled on a Critical Hit. The defensive effect the stone has in armor doesn't work in a weapon socket."
+    },
+    "Sınıf uyumu": {
+     "ad": "Class requirement",
+     "metin": "Only a Fighter can attune to it (for a multiclass character, the Fighter class is enough). If the requirement isn't met, none of the item's effects apply."
+    }
+   }
+  },
+  "wrist-blade-l1": {
+   "ozet": "The assassins' wrist blade: a thin blade that springs from a sheath strapped to the arm with a flick of the wrist. As its stage rises, its blade and sheath, its magic bonus, and its elemental stone socket grow. Stage 1/7.",
+   "gucler": {
+    "Silah": {
+     "ad": "Weapon",
+     "metin": "Base Dagger: 1d4 Piercing; Finesse, Light, Thrown; range 20/60 feet; Nick mastery."
+    },
+    "Sınıf uyumu": {
+     "ad": "Class requirement",
+     "metin": "Only a Rogue can attune to it (for a multiclass character, the Rogue class is enough). If the requirement isn't met, none of the item's effects apply."
+    }
+   }
+  },
+  "wrist-blade-l2": {
+   "ozet": "The assassins' wrist blade: a thin blade that springs from a sheath strapped to the arm with a flick of the wrist. As its stage rises, its blade and sheath, its magic bonus, and its elemental stone socket grow. Stage 2/7.",
+   "gucler": {
+    "Silah": {
+     "ad": "Weapon",
+     "metin": "Base Dagger: 1d4 Piercing; Finesse, Light, Thrown; range 20/60 feet; Nick mastery. You have a +1 bonus to attack and damage rolls (with this weapon only)."
+    },
+    "Sınıf uyumu": {
+     "ad": "Class requirement",
+     "metin": "Only a Rogue can attune to it (for a multiclass character, the Rogue class is enough). If the requirement isn't met, none of the item's effects apply."
+    }
+   }
+  },
+  "wrist-blade-l3": {
+   "ozet": "The assassins' wrist blade: a thin blade that springs from a sheath strapped to the arm with a flick of the wrist. As its stage rises, its blade and sheath, its magic bonus, and its elemental stone socket grow. Stage 3/7.",
+   "gucler": {
+    "Silah": {
+     "ad": "Weapon",
+     "metin": "Base Dagger: 1d4 Piercing; Finesse, Light, Thrown; range 20/60 feet; Nick mastery. You have a +1 bonus to attack and damage rolls (with this weapon only)."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1 (Cracked Elemental Stone). The stone adds damage of its own type to hits with this weapon: level 1 +1d8, level 2 +2d6, level 3 +2d8 (once per turn); the dice are doubled on a Critical Hit. The defensive effect the stone has in armor doesn't work in a weapon socket."
+    },
+    "Sınıf uyumu": {
+     "ad": "Class requirement",
+     "metin": "Only a Rogue can attune to it (for a multiclass character, the Rogue class is enough). If the requirement isn't met, none of the item's effects apply."
+    }
+   }
+  },
+  "wrist-blade-l4": {
+   "ozet": "The assassins' wrist blade: a thin blade that springs from a sheath strapped to the arm with a flick of the wrist. As its stage rises, its blade and sheath, its magic bonus, and its elemental stone socket grow. Stage 4/7.",
+   "gucler": {
+    "Silah": {
+     "ad": "Weapon",
+     "metin": "Base Dagger: 1d4 Piercing; Finesse, Light, Thrown; range 20/60 feet; Nick mastery. You have a +1 bonus to attack and damage rolls (with this weapon only)."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1 (Cracked Elemental Stone). The stone adds damage of its own type to hits with this weapon: level 1 +1d8, level 2 +2d6, level 3 +2d8 (once per turn); the dice are doubled on a Critical Hit. The defensive effect the stone has in armor doesn't work in a weapon socket."
+    },
+    "Sınıf uyumu": {
+     "ad": "Class requirement",
+     "metin": "Only a Rogue can attune to it (for a multiclass character, the Rogue class is enough). If the requirement isn't met, none of the item's effects apply."
+    }
+   }
+  },
+  "wrist-blade-l5": {
+   "ozet": "The assassins' wrist blade: a thin blade that springs from a sheath strapped to the arm with a flick of the wrist. As its stage rises, its blade and sheath, its magic bonus, and its elemental stone socket grow. Stage 5/7.",
+   "gucler": {
+    "Silah": {
+     "ad": "Weapon",
+     "metin": "Base Dagger: 1d4 Piercing; Finesse, Light, Thrown; range 20/60 feet; Nick mastery. You have a +2 bonus to attack and damage rolls (with this weapon only)."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1 or level 2 (Cracked/Awakened Elemental Stone). The stone adds damage of its own type to hits with this weapon: level 1 +1d8, level 2 +2d6, level 3 +2d8 (once per turn); the dice are doubled on a Critical Hit. The defensive effect the stone has in armor doesn't work in a weapon socket."
+    },
+    "Sınıf uyumu": {
+     "ad": "Class requirement",
+     "metin": "Only a Rogue can attune to it (for a multiclass character, the Rogue class is enough). If the requirement isn't met, none of the item's effects apply."
+    }
+   }
+  },
+  "wrist-blade-l6": {
+   "ozet": "The assassins' wrist blade: a thin blade that springs from a sheath strapped to the arm with a flick of the wrist. As its stage rises, its blade and sheath, its magic bonus, and its elemental stone socket grow. Stage 6/7.",
+   "gucler": {
+    "Silah": {
+     "ad": "Weapon",
+     "metin": "Base Dagger: 1d4 Piercing; Finesse, Light, Thrown; range 20/60 feet; Nick mastery. You have a +2 bonus to attack and damage rolls (with this weapon only)."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1 or level 2 (Cracked/Awakened Elemental Stone). The stone adds damage of its own type to hits with this weapon: level 1 +1d8, level 2 +2d6, level 3 +2d8 (once per turn); the dice are doubled on a Critical Hit. The defensive effect the stone has in armor doesn't work in a weapon socket."
+    },
+    "Sınıf uyumu": {
+     "ad": "Class requirement",
+     "metin": "Only a Rogue can attune to it (for a multiclass character, the Rogue class is enough). If the requirement isn't met, none of the item's effects apply."
+    }
+   }
+  },
+  "wrist-blade-l7": {
+   "ozet": "The assassins' wrist blade: a thin blade that springs from a sheath strapped to the arm with a flick of the wrist. As its stage rises, its blade and sheath, its magic bonus, and its elemental stone socket grow. Stage 7/7.",
+   "gucler": {
+    "Silah": {
+     "ad": "Weapon",
+     "metin": "Base Dagger: 1d4 Piercing; Finesse, Light, Thrown; range 20/60 feet; Nick mastery. You have a +3 bonus to attack and damage rolls (with this weapon only)."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1, level 2, or level 3 (Primal Elemental Stone). The stone adds damage of its own type to hits with this weapon: level 1 +1d8, level 2 +2d6, level 3 +2d8 (once per turn); the dice are doubled on a Critical Hit. The defensive effect the stone has in armor doesn't work in a weapon socket."
+    },
+    "Sınıf uyumu": {
+     "ad": "Class requirement",
+     "metin": "Only a Rogue can attune to it (for a multiclass character, the Rogue class is enough). If the requirement isn't met, none of the item's effects apply."
+    }
+   }
+  },
+  "crystal-dagger-l1": {
+   "ozet": "A crystal dagger honed by the power of the mind: its blade is a single piece of cut crystal. As its stage rises, its crystal, its magic bonus, and its elemental stone socket grow. Stage 1/7.",
+   "gucler": {
+    "Silah": {
+     "ad": "Weapon",
+     "metin": "Base Dagger: 1d4 Piercing; Finesse, Light, Thrown; range 20/60 feet; Nick mastery."
+    },
+    "Sınıf uyumu": {
+     "ad": "Class requirement",
+     "metin": "Only a Rogue can attune to it (for a multiclass character, the Rogue class is enough). If the requirement isn't met, none of the item's effects apply."
+    }
+   }
+  },
+  "crystal-dagger-l2": {
+   "ozet": "A crystal dagger honed by the power of the mind: its blade is a single piece of cut crystal. As its stage rises, its crystal, its magic bonus, and its elemental stone socket grow. Stage 2/7.",
+   "gucler": {
+    "Silah": {
+     "ad": "Weapon",
+     "metin": "Base Dagger: 1d4 Piercing; Finesse, Light, Thrown; range 20/60 feet; Nick mastery. You have a +1 bonus to attack and damage rolls (with this weapon only)."
+    },
+    "Sınıf uyumu": {
+     "ad": "Class requirement",
+     "metin": "Only a Rogue can attune to it (for a multiclass character, the Rogue class is enough). If the requirement isn't met, none of the item's effects apply."
+    }
+   }
+  },
+  "crystal-dagger-l3": {
+   "ozet": "A crystal dagger honed by the power of the mind: its blade is a single piece of cut crystal. As its stage rises, its crystal, its magic bonus, and its elemental stone socket grow. Stage 3/7.",
+   "gucler": {
+    "Silah": {
+     "ad": "Weapon",
+     "metin": "Base Dagger: 1d4 Piercing; Finesse, Light, Thrown; range 20/60 feet; Nick mastery. You have a +1 bonus to attack and damage rolls (with this weapon only)."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1 (Cracked Elemental Stone). The stone adds damage of its own type to hits with this weapon: level 1 +1d8, level 2 +2d6, level 3 +2d8 (once per turn); the dice are doubled on a Critical Hit. The defensive effect the stone has in armor doesn't work in a weapon socket."
+    },
+    "Sınıf uyumu": {
+     "ad": "Class requirement",
+     "metin": "Only a Rogue can attune to it (for a multiclass character, the Rogue class is enough). If the requirement isn't met, none of the item's effects apply."
+    }
+   }
+  },
+  "crystal-dagger-l4": {
+   "ozet": "A crystal dagger honed by the power of the mind: its blade is a single piece of cut crystal. As its stage rises, its crystal, its magic bonus, and its elemental stone socket grow. Stage 4/7.",
+   "gucler": {
+    "Silah": {
+     "ad": "Weapon",
+     "metin": "Base Dagger: 1d4 Piercing; Finesse, Light, Thrown; range 20/60 feet; Nick mastery. You have a +1 bonus to attack and damage rolls (with this weapon only)."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1 (Cracked Elemental Stone). The stone adds damage of its own type to hits with this weapon: level 1 +1d8, level 2 +2d6, level 3 +2d8 (once per turn); the dice are doubled on a Critical Hit. The defensive effect the stone has in armor doesn't work in a weapon socket."
+    },
+    "Sınıf uyumu": {
+     "ad": "Class requirement",
+     "metin": "Only a Rogue can attune to it (for a multiclass character, the Rogue class is enough). If the requirement isn't met, none of the item's effects apply."
+    }
+   }
+  },
+  "crystal-dagger-l5": {
+   "ozet": "A crystal dagger honed by the power of the mind: its blade is a single piece of cut crystal. As its stage rises, its crystal, its magic bonus, and its elemental stone socket grow. Stage 5/7.",
+   "gucler": {
+    "Silah": {
+     "ad": "Weapon",
+     "metin": "Base Dagger: 1d4 Piercing; Finesse, Light, Thrown; range 20/60 feet; Nick mastery. You have a +2 bonus to attack and damage rolls (with this weapon only)."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1 or level 2 (Cracked/Awakened Elemental Stone). The stone adds damage of its own type to hits with this weapon: level 1 +1d8, level 2 +2d6, level 3 +2d8 (once per turn); the dice are doubled on a Critical Hit. The defensive effect the stone has in armor doesn't work in a weapon socket."
+    },
+    "Sınıf uyumu": {
+     "ad": "Class requirement",
+     "metin": "Only a Rogue can attune to it (for a multiclass character, the Rogue class is enough). If the requirement isn't met, none of the item's effects apply."
+    }
+   }
+  },
+  "crystal-dagger-l6": {
+   "ozet": "A crystal dagger honed by the power of the mind: its blade is a single piece of cut crystal. As its stage rises, its crystal, its magic bonus, and its elemental stone socket grow. Stage 6/7.",
+   "gucler": {
+    "Silah": {
+     "ad": "Weapon",
+     "metin": "Base Dagger: 1d4 Piercing; Finesse, Light, Thrown; range 20/60 feet; Nick mastery. You have a +2 bonus to attack and damage rolls (with this weapon only)."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1 or level 2 (Cracked/Awakened Elemental Stone). The stone adds damage of its own type to hits with this weapon: level 1 +1d8, level 2 +2d6, level 3 +2d8 (once per turn); the dice are doubled on a Critical Hit. The defensive effect the stone has in armor doesn't work in a weapon socket."
+    },
+    "Sınıf uyumu": {
+     "ad": "Class requirement",
+     "metin": "Only a Rogue can attune to it (for a multiclass character, the Rogue class is enough). If the requirement isn't met, none of the item's effects apply."
+    }
+   }
+  },
+  "crystal-dagger-l7": {
+   "ozet": "A crystal dagger honed by the power of the mind: its blade is a single piece of cut crystal. As its stage rises, its crystal, its magic bonus, and its elemental stone socket grow. Stage 7/7.",
+   "gucler": {
+    "Silah": {
+     "ad": "Weapon",
+     "metin": "Base Dagger: 1d4 Piercing; Finesse, Light, Thrown; range 20/60 feet; Nick mastery. You have a +3 bonus to attack and damage rolls (with this weapon only)."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1, level 2, or level 3 (Primal Elemental Stone). The stone adds damage of its own type to hits with this weapon: level 1 +1d8, level 2 +2d6, level 3 +2d8 (once per turn); the dice are doubled on a Critical Hit. The defensive effect the stone has in armor doesn't work in a weapon socket."
+    },
+    "Sınıf uyumu": {
+     "ad": "Class requirement",
+     "metin": "Only a Rogue can attune to it (for a multiclass character, the Rogue class is enough). If the requirement isn't met, none of the item's effects apply."
+    }
+   }
+  },
+  "duelist-rapier-l1": {
+   "ozet": "The duelists' rapier: a slender, pointed, nimble one-handed sword. As its stage rises, its hilt and blade, its magic bonus, and its elemental stone socket grow. Stage 1/7.",
+   "gucler": {
+    "Silah": {
+     "ad": "Weapon",
+     "metin": "Base Rapier: 1d8 Piercing; Finesse; Vex mastery."
+    },
+    "Sınıf uyumu": {
+     "ad": "Class requirement",
+     "metin": "Only a Rogue can attune to it (for a multiclass character, the Rogue class is enough). If the requirement isn't met, none of the item's effects apply."
+    }
+   }
+  },
+  "duelist-rapier-l2": {
+   "ozet": "The duelists' rapier: a slender, pointed, nimble one-handed sword. As its stage rises, its hilt and blade, its magic bonus, and its elemental stone socket grow. Stage 2/7.",
+   "gucler": {
+    "Silah": {
+     "ad": "Weapon",
+     "metin": "Base Rapier: 1d8 Piercing; Finesse; Vex mastery. You have a +1 bonus to attack and damage rolls (with this weapon only)."
+    },
+    "Sınıf uyumu": {
+     "ad": "Class requirement",
+     "metin": "Only a Rogue can attune to it (for a multiclass character, the Rogue class is enough). If the requirement isn't met, none of the item's effects apply."
+    }
+   }
+  },
+  "duelist-rapier-l3": {
+   "ozet": "The duelists' rapier: a slender, pointed, nimble one-handed sword. As its stage rises, its hilt and blade, its magic bonus, and its elemental stone socket grow. Stage 3/7.",
+   "gucler": {
+    "Silah": {
+     "ad": "Weapon",
+     "metin": "Base Rapier: 1d8 Piercing; Finesse; Vex mastery. You have a +1 bonus to attack and damage rolls (with this weapon only)."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1 (Cracked Elemental Stone). The stone adds damage of its own type to hits with this weapon: level 1 +1d8, level 2 +2d6, level 3 +2d8 (once per turn); the dice are doubled on a Critical Hit. The defensive effect the stone has in armor doesn't work in a weapon socket."
+    },
+    "Sınıf uyumu": {
+     "ad": "Class requirement",
+     "metin": "Only a Rogue can attune to it (for a multiclass character, the Rogue class is enough). If the requirement isn't met, none of the item's effects apply."
+    }
+   }
+  },
+  "duelist-rapier-l4": {
+   "ozet": "The duelists' rapier: a slender, pointed, nimble one-handed sword. As its stage rises, its hilt and blade, its magic bonus, and its elemental stone socket grow. Stage 4/7.",
+   "gucler": {
+    "Silah": {
+     "ad": "Weapon",
+     "metin": "Base Rapier: 1d8 Piercing; Finesse; Vex mastery. You have a +1 bonus to attack and damage rolls (with this weapon only)."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1 (Cracked Elemental Stone). The stone adds damage of its own type to hits with this weapon: level 1 +1d8, level 2 +2d6, level 3 +2d8 (once per turn); the dice are doubled on a Critical Hit. The defensive effect the stone has in armor doesn't work in a weapon socket."
+    },
+    "Sınıf uyumu": {
+     "ad": "Class requirement",
+     "metin": "Only a Rogue can attune to it (for a multiclass character, the Rogue class is enough). If the requirement isn't met, none of the item's effects apply."
+    }
+   }
+  },
+  "duelist-rapier-l5": {
+   "ozet": "The duelists' rapier: a slender, pointed, nimble one-handed sword. As its stage rises, its hilt and blade, its magic bonus, and its elemental stone socket grow. Stage 5/7.",
+   "gucler": {
+    "Silah": {
+     "ad": "Weapon",
+     "metin": "Base Rapier: 1d8 Piercing; Finesse; Vex mastery. You have a +2 bonus to attack and damage rolls (with this weapon only)."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1 or level 2 (Cracked/Awakened Elemental Stone). The stone adds damage of its own type to hits with this weapon: level 1 +1d8, level 2 +2d6, level 3 +2d8 (once per turn); the dice are doubled on a Critical Hit. The defensive effect the stone has in armor doesn't work in a weapon socket."
+    },
+    "Sınıf uyumu": {
+     "ad": "Class requirement",
+     "metin": "Only a Rogue can attune to it (for a multiclass character, the Rogue class is enough). If the requirement isn't met, none of the item's effects apply."
+    }
+   }
+  },
+  "duelist-rapier-l6": {
+   "ozet": "The duelists' rapier: a slender, pointed, nimble one-handed sword. As its stage rises, its hilt and blade, its magic bonus, and its elemental stone socket grow. Stage 6/7.",
+   "gucler": {
+    "Silah": {
+     "ad": "Weapon",
+     "metin": "Base Rapier: 1d8 Piercing; Finesse; Vex mastery. You have a +2 bonus to attack and damage rolls (with this weapon only)."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1 or level 2 (Cracked/Awakened Elemental Stone). The stone adds damage of its own type to hits with this weapon: level 1 +1d8, level 2 +2d6, level 3 +2d8 (once per turn); the dice are doubled on a Critical Hit. The defensive effect the stone has in armor doesn't work in a weapon socket."
+    },
+    "Sınıf uyumu": {
+     "ad": "Class requirement",
+     "metin": "Only a Rogue can attune to it (for a multiclass character, the Rogue class is enough). If the requirement isn't met, none of the item's effects apply."
+    }
+   }
+  },
+  "duelist-rapier-l7": {
+   "ozet": "The duelists' rapier: a slender, pointed, nimble one-handed sword. As its stage rises, its hilt and blade, its magic bonus, and its elemental stone socket grow. Stage 7/7.",
+   "gucler": {
+    "Silah": {
+     "ad": "Weapon",
+     "metin": "Base Rapier: 1d8 Piercing; Finesse; Vex mastery. You have a +3 bonus to attack and damage rolls (with this weapon only)."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1, level 2, or level 3 (Primal Elemental Stone). The stone adds damage of its own type to hits with this weapon: level 1 +1d8, level 2 +2d6, level 3 +2d8 (once per turn); the dice are doubled on a Critical Hit. The defensive effect the stone has in armor doesn't work in a weapon socket."
+    },
+    "Sınıf uyumu": {
+     "ad": "Class requirement",
+     "metin": "Only a Rogue can attune to it (for a multiclass character, the Rogue class is enough). If the requirement isn't met, none of the item's effects apply."
     }
    }
   }

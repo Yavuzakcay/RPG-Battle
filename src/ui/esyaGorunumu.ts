@@ -8,7 +8,7 @@
 import data from '../../data/alt-sinif-yadigar.json';
 import { armor, items, weapons } from '../data';
 import type { Combatant } from '../battle/types';
-import { govdeEvresi, type EsyaSahibi } from '../rules/altSinifEsya';
+import { buyuyenAsa, KALKAN_CIZIMI, govdeEvresi, type EsyaSahibi } from '../rules/altSinifEsya';
 import type { KusanmaSatiri } from '../rules/kusanma';
 import { silahEsyasi, silahTabani } from '../rules/silahKimlik';
 import { t } from '../i18n';
@@ -40,11 +40,22 @@ export const kalkanAdi = (s: Sahip, metin: string): string => (s?.kalkan ? degis
 
 /** Kendi adı olmayan büyülü eşya mı ("Weapon, +1" → `weapon-1`). */
 const artili = (id: string): boolean => /^(weapon|shield|armor)-[123]$/.test(id);
-/** Silahın ikonu: yadigâr (düz ve "+N"), sınıf ailesinin asası, yoksa eşyanın kendisi. `esya` büyülü silahın kimliği. */
+/**
+ * Silahın ikonu: yadigâr (düz ve "+N"), sınıf ailesinin asası, yoksa eşyanın kendisi. `esya` büyülü silahın kimliği. Büyüyen asa
+ * (`buyuyenAsa`) kendi çizimine 17. seviyede ya da ailenin 7. evresinde ulaşır; o güne dek arcane-staff evresi (düz asada seviyeden).
+ */
 export function silahIkonYolu(s: Sahip, tabanId: string | undefined, esya?: string): string | undefined {
-  const aile = esya && items.find((i) => i.id === esya)?.aile;
+  const it = esya ? items.find((i) => i.id === esya) : undefined, aile = it?.aile;
   const y = aile ? s?.aile?.[aile] : !esya || artili(esya) ? s?.silah?.[tabanId ?? ''] : undefined;
-  return y ? yadigarKucuk(y) : esya ?? tabanId;
+  if (!y || !s) return esya ?? tabanId;
+  const evre = govdeEvresi(s.seviye);
+  if (buyuyenAsa(y) && evre < 7 && it?.evre !== 7) return aile ? esya : `arcane-staff-l${evre}`;
+  return yadigarKucuk(y);
+}
+/** Kalkanın ikonu: yadigâr kalkan, yoksa sıradan kalkanda ("+N" dahil) zırh gibi seviyenin çizimi; kendi adı olan kalkanda eşyanınki. */
+export function kalkanIkonYolu(s: Sahip, esya?: string): string | undefined {
+  if (esya && !artili(esya)) return esya;
+  return s?.kalkan ? yadigarKucuk(s.kalkan) : s && KALKAN_CIZIMI ? `shield-l${govdeEvresi(s.seviye)}` : esya;
 }
 /** Savaştaki silah seçeneğinin ikonu (`<taban>#<eşya>` kimliğinden); silahsız vuruş, doğaçlama ve doğal silahta yok. */
 export function silahKimlikIkonu(s: Sahip, weaponId: string | undefined): string | undefined {
@@ -71,7 +82,7 @@ export function satirGorunumu(s: Sahip, x: KusanmaSatiri): EsyaGorunumu {
   if (x.tur === 'zirh') return { ad: x.gorunen, ikon: zirhIkonYolu(s, x.it?.id), deger };
   const kalkan = x.tur === 'kalkan';
   const ad = kalkan ? kalkanAdi(s, x.gorunen) : x.tur === 'silah' ? silahAdi(s, x.gorunen) : x.gorunen;
-  const ikon = kalkan ? (s?.kalkan && ad !== x.gorunen ? yadigarKucuk(s.kalkan) : x.id) : x.tur === 'silah' ? silahIkonYolu(s, weapons.find((w) => w.name === x.taban)?.id, x.it?.id) : x.id;
+  const ikon = kalkan ? kalkanIkonYolu(s, x.it?.id) : x.tur === 'silah' ? silahIkonYolu(s, weapons.find((w) => w.name === x.taban)?.id, x.it?.id) : x.id;
   // Büyülü silahın değeri tür adıyla başlar (`kusanmaDegeri`); düz silahta ve kalkanda gerçek ad burada eklenir.
   return { ad, ikon, deger: ad === x.gorunen || (x.it && !kalkan) ? deger : `${x.gorunen} · ${deger}` };
 }
@@ -93,9 +104,9 @@ export const savasSilahAdi = (c: Combatant | undefined, etiket: string): string 
 /** Savaşçının üstündekiler (çekmece): zırh ya da cüppe, kalkan. */
 export function savasGiyilen(c: Combatant): EsyaGorunumu[] {
   const s = savasciSahibi(c);
-  const duz: EsyaGorunumu[] = s ? [...(s.zirh ? [{ ad: zirhAdi(s.zirh), ikon: zirhIkonYolu(s), deger: '' }] : []), ...(s.duzKalkan ? [{ ad: kalkanAdi(s, 'Shield'), ikon: s.kalkan && yadigarKucuk(s.kalkan), deger: '' }] : [])] : [];
+  const duz: EsyaGorunumu[] = s ? [...(s.zirh ? [{ ad: zirhAdi(s.zirh), ikon: zirhIkonYolu(s), deger: '' }] : []), ...(s.duzKalkan ? [{ ad: kalkanAdi(s, 'Shield'), ikon: kalkanIkonYolu(s), deger: '' }] : [])] : [];
   return [...duz, ...(c.giyilen ?? []).map((x) => {
     const ad = kalkanAdi(s, x.ad);
-    return { ad, ikon: ad !== x.ad ? yadigarKucuk(s!.kalkan!) : /^armor-/.test(x.id) ? zirhIkonYolu(s, x.id) : x.id, deger: '' };
+    return { ad, ikon: /^shield-\d$/.test(x.id) ? kalkanIkonYolu(s, x.id) : /^armor-/.test(x.id) ? zirhIkonYolu(s, x.id) : x.id, deger: '' };
   })];
 }

@@ -1,5 +1,5 @@
 {
- "_not": "Görev SILAH-AILELERI (PR 3a; harita/belgeler/BUMERANG-PLAN.md §4–5, DECISIONS.md SILAH-AILELERI-3A): yuvalı silah aileleri. Elle düzenlenir; üretici `node scripts/esya-aileleri.mjs` (idempotent) buradan data/items-katalog.json aile satırlarını (kimlik `<aile>-l<evre>`), İlkel Element Taşlarını, element taşlarının 'Silah yuvasında' satırını, data/esya-silah-bagi.json bağlarını, data/yuva-kurallari.json `konak.aile` ve İlkel taş kayıtlarını, data/yerlesim.json dükkân satırlarını (L7 yok) ve data/esya-ikonsuz-izin.json `silah-aileleri-154` grubunu yazar. Evre → yuva kademesi `evreler[].yuva` (src/rules/sockets.ts okur). Kural sürümü 154 (`src/battle/silahAileSurum.ts`).",
+ "_not": "Görev SILAH-AILELERI (PR 3a; harita/belgeler/BUMERANG-PLAN.md §4–5, DECISIONS.md SILAH-AILELERI-3A): yuvalı silah aileleri. Elle düzenlenir; üretici `node scripts/esya-aileleri.mjs` (idempotent) buradan data/items-katalog.json aile satırlarını (kimlik `<aile>-l<evre>`), İlkel Element Taşlarını, element taşlarının 'Silah yuvasında' satırını, data/esya-silah-bagi.json bağlarını, data/yuva-kurallari.json `konak.aile` ve İlkel taş kayıtlarını, data/yerlesim.json dükkân satırlarını (L7 yok) ve data/esya-ikonsuz-izin.json `silah-aileleri-154` grubunu yazar. Evre → yuva kademesi `evreler[].yuva` (src/rules/sockets.ts okur). Kural sürümü 154 (`src/battle/silahAileSurum.ts`). `siniflar`: birden çok sınıfın ailesi ([kimlik, ad]); `ikonAile`: ikonu başka ailenin çizimi (evre evre).",
  "surum": 154,
  "evreler": [
   {
@@ -807,6 +807,275 @@
     {
      "en": "Blade of the Sealed Bargain",
      "tr": "Mühürlü Pazarlık Kılıcı"
+    }
+   ]
+  },
+  {
+   "id": "knight-sword",
+   "sinif": "fighter",
+   "sinifAd": "Fighter",
+   "siniflar": [
+    [
+     "fighter",
+     "Fighter"
+    ],
+    [
+     "paladin",
+     "Paladin"
+    ],
+    [
+     "bard",
+     "Bard"
+    ],
+    [
+     "cleric",
+     "Cleric"
+    ]
+   ],
+   "grup": "yakin",
+   "taban": "longsword",
+   "buyuSilahi": false,
+   "yuvaMetni": "Harp silahı (yakın dövüş)",
+   "hasar": "1d8 kesici (iki elle 1d10)",
+   "ustalik": "Sap",
+   "silahOzellikleri": [
+    "Versatile"
+   ],
+   "agirlik": 3,
+   "ozet": "Kalkanın yanında taşınan düz, tek elli harp kılıcı. Evre yükseldikçe ağzı ve kabzası, büyülü bonusu ve element taşı yuvası büyür.",
+   "yetkinlikMetni": "Bard ve Cleric Longsword'da kendiliğinden yetkin değildir; yetkinlik alt sınıftan ya da seçtiği özellikten gelir.",
+   "evreler": [
+    {
+     "en": "Militia Longsword",
+     "tr": "Milis Kılıcı"
+    },
+    {
+     "en": "Steel Longsword",
+     "tr": "Çelik Uzun Kılıç"
+    },
+    {
+     "en": "Sentinel Longsword",
+     "tr": "Nöbetçi Kılıcı"
+    },
+    {
+     "en": "Bannerlord Longsword",
+     "tr": "Sancak Beyi Kılıcı"
+    },
+    {
+     "en": "Lionheart Longsword",
+     "tr": "Aslan Yürek Kılıcı"
+    },
+    {
+     "en": "Warmaster's Longsword",
+     "tr": "Savaş Ustası Kılıcı"
+    },
+    {
+     "en": "Blade of the Last Stand",
+     "tr": "Son Direniş Kılıcı"
+    }
+   ]
+  },
+  {
+   "id": "throwing-star",
+   "sinif": "fighter",
+   "sinifAd": "Fighter",
+   "grup": "menzilli",
+   "taban": "dart",
+   "buyuSilahi": false,
+   "yuvaMetni": "Basit silah (menzilli fırlatma)",
+   "hasar": "1d6 delici",
+   "ustalik": "Vex",
+   "silahOzellikleri": [
+    "Finesse",
+    "Thrown"
+   ],
+   "menzil": "20/60 ft",
+   "agirlik": 0.25,
+   "ozet": "Ninjaların fırlatma yıldızı: ortası delik, sivri uçlu çelik yıldız; aynı turda her saldırıda bir tane fırlatılır. Evre yükseldikçe uçları, büyülü bonusu ve element taşı yuvası büyür.",
+   "guc": {
+    "ad": "Yıldız Yağmuru",
+    "metin": "Hasar 1d6 delicidir (Dart'ın 1d4'ü yerine). Kemerde bir avuç yıldız taşınır: her saldırıda yenisi fırlatılır, geri toplamak ya da bir tur beklemek gerekmez.",
+    "not": "SILAH-AILELERI (kural sürümü 154): `silahOzelligi` (zar 1d6)."
+   },
+   "ilkeller": [
+    {
+     "tur": "silahOzelligi",
+     "zar": "1d6"
+    }
+   ],
+   "evreler": [
+    {
+     "en": "Initiate's Throwing Star",
+     "tr": "Çömez Yıldızı"
+    },
+    {
+     "en": "Steel Throwing Star",
+     "tr": "Çelik Yıldız"
+    },
+    {
+     "en": "Nightfall Throwing Star",
+     "tr": "Alaca Karanlık Yıldızı"
+    },
+    {
+     "en": "Shadowleaf Throwing Star",
+     "tr": "Gölge Yaprağı Yıldızı"
+    },
+    {
+     "en": "Silent Moon Throwing Star",
+     "tr": "Sessiz Ay Yıldızı"
+    },
+    {
+     "en": "Grandmaster's Throwing Star",
+     "tr": "Büyük Usta Yıldızı"
+    },
+    {
+     "en": "Star of the Unseen Hand",
+     "tr": "Görünmez Elin Yıldızı"
+    }
+   ]
+  },
+  {
+   "id": "wrist-blade",
+   "sinif": "rogue",
+   "sinifAd": "Rogue",
+   "grup": "hibrit",
+   "taban": "dagger",
+   "buyuSilahi": false,
+   "yuvaMetni": "Basit silah (hafif, fırlatılır)",
+   "hasar": "1d4 delici",
+   "ustalik": "Nick",
+   "silahOzellikleri": [
+    "Finesse",
+    "Light",
+    "Thrown"
+   ],
+   "menzil": "20/60 ft",
+   "agirlik": 1,
+   "ozet": "Suikastçıların bilek bıçağı: kola bağlanan kılıftan bir bilek hareketiyle fırlayan ince bıçak. Evre yükseldikçe ağzı ve kılıfı, büyülü bonusu ve element taşı yuvası büyür.",
+   "evreler": [
+    {
+     "en": "Cutpurse's Wrist Blade",
+     "tr": "Yankesici Bilek Bıçağı"
+    },
+    {
+     "en": "Steel Wrist Blade",
+     "tr": "Çelik Bilek Bıçağı"
+    },
+    {
+     "en": "Hushed Wrist Blade",
+     "tr": "Suskun Bilek Bıçağı"
+    },
+    {
+     "en": "Viper Wrist Blade",
+     "tr": "Engerek Bilek Bıçağı"
+    },
+    {
+     "en": "Nightveil Wrist Blade",
+     "tr": "Gece Peçesi Bilek Bıçağı"
+    },
+    {
+     "en": "Assassin's Wrist Blade",
+     "tr": "Suikastçı Bilek Bıçağı"
+    },
+    {
+     "en": "The Last Whisper",
+     "tr": "Son Fısıltı"
+    }
+   ]
+  },
+  {
+   "id": "crystal-dagger",
+   "sinif": "rogue",
+   "sinifAd": "Rogue",
+   "grup": "hibrit",
+   "taban": "dagger",
+   "buyuSilahi": false,
+   "yuvaMetni": "Basit silah (hafif, fırlatılır)",
+   "hasar": "1d4 delici",
+   "ustalik": "Nick",
+   "silahOzellikleri": [
+    "Finesse",
+    "Light",
+    "Thrown"
+   ],
+   "menzil": "20/60 ft",
+   "agirlik": 1,
+   "ozet": "Zihin gücüyle bilenen kristal hançer: ağzı yontulmuş tek parça kristaldir. Evre yükseldikçe kristali, büyülü bonusu ve element taşı yuvası büyür.",
+   "evreler": [
+    {
+     "en": "Crystal Shard Dagger",
+     "tr": "Kristal Kırığı Hançer"
+    },
+    {
+     "en": "Steel-Hilted Crystal Dagger",
+     "tr": "Çelik Kabzalı Kristal Hançer"
+    },
+    {
+     "en": "Murmuring Crystal Dagger",
+     "tr": "Mırıldanan Kristal Hançer"
+    },
+    {
+     "en": "Dreamer's Crystal Dagger",
+     "tr": "Düşçü Kristal Hançeri"
+    },
+    {
+     "en": "Mindglass Dagger",
+     "tr": "Zihin Camı Hançer"
+    },
+    {
+     "en": "Soulprism Dagger",
+     "tr": "Ruh Prizması Hançer"
+    },
+    {
+     "en": "Dagger of Pure Thought",
+     "tr": "Saf Düşüncenin Hançeri"
+    }
+   ]
+  },
+  {
+   "id": "duelist-rapier",
+   "sinif": "rogue",
+   "sinifAd": "Rogue",
+   "grup": "hibrit",
+   "taban": "rapier",
+   "buyuSilahi": false,
+   "yuvaMetni": "Harp silahı (yakın dövüş)",
+   "hasar": "1d8 delici",
+   "ustalik": "Vex",
+   "silahOzellikleri": [
+    "Finesse"
+   ],
+   "agirlik": 2,
+   "ikonAile": "pact-blade",
+   "ozet": "Düellocuların meçi: ince, sivri ve çevik tek elli kılıç. Evre yükseldikçe kabzası ve ağzı, büyülü bonusu ve element taşı yuvası büyür.",
+   "evreler": [
+    {
+     "en": "Fencer's Rapier",
+     "tr": "Eskrimci Meçi"
+    },
+    {
+     "en": "Steel Rapier",
+     "tr": "Çelik Meç"
+    },
+    {
+     "en": "Challenger's Rapier",
+     "tr": "Meydan Okuyan Meç"
+    },
+    {
+     "en": "Swiftstep Rapier",
+     "tr": "Çevik Adım Meçi"
+    },
+    {
+     "en": "Moonlit Rapier",
+     "tr": "Mehtap Meçi"
+    },
+    {
+     "en": "Duelmaster's Rapier",
+     "tr": "Düello Ustası Meçi"
+    },
+    {
+     "en": "The Final Riposte",
+     "tr": "Son Karşılık"
     }
    ]
   }

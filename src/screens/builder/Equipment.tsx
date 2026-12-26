@@ -217,7 +217,7 @@ export function EquipmentStep({ sheet: s, set, carryRule, eskiEsya = [] }: { she
               ? <span className="pick-card on static" title={armorDetail(chosenArmor)}>{zirhG.ikon && <EsyaIkonu id={zirhG.ikon} size={48} />}<b>{zirhAdi(chosenArmor.name)}</b><small>{armorSummary(chosenArmor)}</small>{lb(chosenArmor.weight)}</span>
               : <span className="mute">{W.armorKinds.none}</span>}
             {shieldOk && !giy.kalkan && (
-              <button aria-pressed={!!s.shield} className={`shield-btn${s.shield ? ' on' : ''}`} title={L.equip.shieldDetail} onClick={toggleShield}>{s.shield && sahip.kalkan && kalkanG?.ikon && <EsyaIkonu id={kalkanG.ikon} size={28} />}{s.shield && sahip.kalkan ? kalkanG?.ad ?? W.shieldBtn : W.shieldBtn}</button>
+              <button aria-pressed={!!s.shield} className={`shield-btn${s.shield ? ' on' : ''}`} title={L.equip.shieldDetail} onClick={toggleShield}>{s.shield && kalkanG?.ikon && <EsyaIkonu id={kalkanG.ikon} size={28} />}{s.shield && sahip.kalkan ? kalkanG?.ad ?? W.shieldBtn : W.shieldBtn}</button>
             )}
           </div>
           {giyili.length > 0 && <ul className="eq-list">{giyili.map(buyuluSatir)}</ul>}
@@ -375,7 +375,7 @@ export function EquipmentStep({ sheet: s, set, carryRule, eskiEsya = [] }: { she
                 const sor = !!x?.it && kusanmaTuruAd(n) !== 'silah' && !kusanmaYetkin(s, x.it);
                 return (
                   <li key={`${n}:${i}`} className="eq-row" data-esya={x?.id}>
-                    {x && <EsyaIkonu id={x.id} />}
+                    {((ikon) => ikon && <EsyaIkonu id={ikon} />)(x && satirGorunumu(sahip, x).ikon)}
                     <span className="eq-main"><b>{x ? satirGorunumu(sahip, x).ad : n}</b>{x && <small>{satirGorunumu(sahip, x).deger}</small>}{x?.tur !== 'tas' && <small className={engel ? 'error' : undefined}>{engel ? takmaMetni(engel) : dolu ? W.attuneFull(attuneMax) : W.bagNote}</small>}</span>
                     {x?.tur !== 'tas' && <button type="button" disabled={dolu || !!engel} aria-label={W.equipNamed(x?.gorunen ?? n)} onClick={() => (sor && x?.it ? buyuluSec(x.it) : uygula(kusan(s, n, { duzSakla: true })))}>{W.equip}</button>}
                     <button className="ghost eq-remove" aria-label={W.removeItem(n)} onClick={() => uygula(esyaSil(s, n))}>×</button>

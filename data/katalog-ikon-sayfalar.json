@@ -2568,6 +2568,191 @@
    ]
   },
   {
+   "dosya": "kilic-ailesi.jpg",
+   "kolon": 7,
+   "satir": 1,
+   "yerlesim": "bilesen",
+   "not": "Görev ALT-SINIF-ESYA: 7 evre, okuma sırası L1–L7; hücre bağlı bileşenden.",
+   "ogeler": [
+    {
+     "id": "knight-sword-l1",
+     "ad": "Militia Longsword"
+    },
+    {
+     "id": "knight-sword-l2",
+     "ad": "Steel Longsword"
+    },
+    {
+     "id": "knight-sword-l3",
+     "ad": "Sentinel Longsword"
+    },
+    {
+     "id": "knight-sword-l4",
+     "ad": "Bannerlord Longsword"
+    },
+    {
+     "id": "knight-sword-l5",
+     "ad": "Lionheart Longsword"
+    },
+    {
+     "id": "knight-sword-l6",
+     "ad": "Warmaster's Longsword"
+    },
+    {
+     "id": "knight-sword-l7",
+     "ad": "Blade of the Last Stand"
+    }
+   ]
+  },
+  {
+   "dosya": "ninja-yildizi-ailesi.jpg",
+   "kolon": 4,
+   "satir": 2,
+   "yerlesim": "bilesen",
+   "not": "Görev ALT-SINIF-ESYA: 7 evre, okuma sırası L1–L7; hücre bağlı bileşenden. Ortadaki delik saydam.",
+   "ogeler": [
+    {
+     "id": "throwing-star-l1",
+     "ad": "Initiate's Throwing Star"
+    },
+    {
+     "id": "throwing-star-l2",
+     "ad": "Steel Throwing Star"
+    },
+    {
+     "id": "throwing-star-l3",
+     "ad": "Nightfall Throwing Star"
+    },
+    {
+     "id": "throwing-star-l4",
+     "ad": "Shadowleaf Throwing Star"
+    },
+    {
+     "id": "throwing-star-l5",
+     "ad": "Silent Moon Throwing Star"
+    },
+    {
+     "id": "throwing-star-l6",
+     "ad": "Grandmaster's Throwing Star"
+    },
+    {
+     "id": "throwing-star-l7",
+     "ad": "Star of the Unseen Hand"
+    }
+   ]
+  },
+  {
+   "dosya": "bilek-bicagi-ailesi.jpg",
+   "kolon": 4,
+   "satir": 2,
+   "yerlesim": "bilesen",
+   "not": "Görev ALT-SINIF-ESYA: 7 evre, okuma sırası L1–L7; hücre bağlı bileşenden.",
+   "ogeler": [
+    {
+     "id": "wrist-blade-l1",
+     "ad": "Cutpurse's Wrist Blade"
+    },
+    {
+     "id": "wrist-blade-l2",
+     "ad": "Steel Wrist Blade"
+    },
+    {
+     "id": "wrist-blade-l3",
+     "ad": "Hushed Wrist Blade"
+    },
+    {
+     "id": "wrist-blade-l4",
+     "ad": "Viper Wrist Blade"
+    },
+    {
+     "id": "wrist-blade-l5",
+     "ad": "Nightveil Wrist Blade"
+    },
+    {
+     "id": "wrist-blade-l6",
+     "ad": "Assassin's Wrist Blade"
+    },
+    {
+     "id": "wrist-blade-l7",
+     "ad": "The Last Whisper"
+    }
+   ]
+  },
+  {
+   "dosya": "kristal-hancer-ailesi.jpg",
+   "kolon": 4,
+   "satir": 2,
+   "yerlesim": "bilesen",
+   "not": "Görev ALT-SINIF-ESYA: 7 evre, okuma sırası L1–L7; hücre bağlı bileşenden.",
+   "ogeler": [
+    {
+     "id": "crystal-dagger-l1",
+     "ad": "Crystal Shard Dagger"
+    },
+    {
+     "id": "crystal-dagger-l2",
+     "ad": "Steel-Hilted Crystal Dagger"
+    },
+    {
+     "id": "crystal-dagger-l3",
+     "ad": "Murmuring Crystal Dagger"
+    },
+    {
+     "id": "crystal-dagger-l4",
+     "ad": "Dreamer's Crystal Dagger"
+    },
+    {
+     "id": "crystal-dagger-l5",
+     "ad": "Mindglass Dagger"
+    },
+    {
+     "id": "crystal-dagger-l6",
+     "ad": "Soulprism Dagger"
+    },
+    {
+     "id": "crystal-dagger-l7",
+     "ad": "Dagger of Pure Thought"
+    }
+   ]
+  },
+  {
+   "dosya": "kalkan-ailesi.jpg",
+   "kolon": 4,
+   "satir": 2,
+   "yerlesim": "bilesen",
+   "not": "Görev ALT-SINIF-ESYA: 7 evre, okuma sırası L1–L7; hücre bağlı bileşenden. Eşya değil: sıradan Shield ve Shield +N seviyeye göre bu çizimle görünür (src/ui/esyaGorunumu.ts).",
+   "ogeler": [
+    {
+     "id": "shield-l1",
+     "ad": "Shield L1"
+    },
+    {
+     "id": "shield-l2",
+     "ad": "Shield L2"
+    },
+    {
+     "id": "shield-l3",
+     "ad": "Shield L3"
+    },
+    {
+     "id": "shield-l4",
+     "ad": "Shield L4"
+    },
+    {
+     "id": "shield-l5",
+     "ad": "Shield L5"
+    },
+    {
+     "id": "shield-l6",
+     "ad": "Shield L6"
+    },
+    {
+     "id": "shield-l7",
+     "ad": "Shield L7"
+    }
+   ]
+  },
+  {
    "dosya": "bumerang-ikonlari.jpg",
    "kolon": 4,
    "satir": 3,
@@ -3638,6 +3823,27 @@
   ],
   "void-fracture": [
    "primal-elemental-stone-force"
+  ],
+  "pact-blade-l1": [
+   "duelist-rapier-l1"
+  ],
+  "pact-blade-l2": [
+   "duelist-rapier-l2"
+  ],
+  "pact-blade-l3": [
+   "duelist-rapier-l3"
+  ],
+  "pact-blade-l4": [
+   "duelist-rapier-l4"
+  ],
+  "pact-blade-l5": [
+   "duelist-rapier-l5"
+  ],
+  "pact-blade-l6": [
+   "duelist-rapier-l6"
+  ],
+  "pact-blade-l7": [
+   "duelist-rapier-l7"
   ]
  },
  "zeminMesru": {

@@ -549,7 +549,7 @@ export const TR_EXTRA = {
   // TEMIZLIK-DND F2: ana parçadan taşındı (ilk çizimden önce `loadTrExtra` ile yüklenir; davranış aynı).
   builder: {
     // Görev HAZIR-24: yeni karakterin ilk seçimi ve hazır karakterler (başlık ve tanıtımlar data/hazir-karakterler.json'da).
-    hazir: { dugme: 'Hazır karakter', dugmeAlt: '30 karakterden birini seç; büyüsü, silahı ve eşyası hazır gelir.', sifirdan: 'Sıfırdan yarat', sifirdanAlt: 'Türünü ve sınıfını kendin seç; gerisini öneririz.',
+    hazir: { dugme: 'Hazır karakter', dugmeAlt: '32 karakterden birini seç; büyüsü, silahı ve eşyası hazır gelir.', sifirdan: 'Sıfırdan yarat', sifirdanAlt: 'Türünü ve sınıfını kendin seç; gerisini öneririz.',
       baslik: 'Hazır karakterler', sinif: 'Sınıf', hepsi: 'Bütün sınıflar', esyali: 'Büyülü eşyalarla', esyaYok: '(1. seviyede eşya yok)', altSinif: (n: number) => `Alt sınıf ${n}. seviyede gelir`,
       oneri: (n: number) => `Burada ${n}. seviye öneriliyor.`, silah: 'Silahlar', esya: 'Eşyalar', buyu: 'Büyüler', duzenle: 'Düzenle',
       duzenNot: 'Hazır karakteri düzenliyorsun: dokunmadığın seçimler seviyeyle birlikte değişir.', don: 'Hazır hâline dön', donSor: 'Hazır hâline dönülsün mü?', donMetin: 'Bu karakterde yaptığın bütün değişiklikler silinir.' },

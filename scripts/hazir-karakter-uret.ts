@@ -1,8 +1,8 @@
 /**
- * Görev HAZIR-24: 30 hazır karakterin 1–20. seviye planı → `data/hazir-karakterler.json`.
+ * Görev HAZIR-24: 32 hazır karakterin 1–20. seviye planı → `data/hazir-karakterler.json`.
  * Her karakter 1. seviyeden 20'ye adım adım yükseltilir: açılan her hak önce tip tablosundan (`scripts/hazir-karakter-tip.ts`), kalanı
  * oluşturucunun öneri yolundan (`src/screens/builderDefaults.ts`) dolar; önceki seçimler kalır. Büyüde her yeni seviyede en çok bir eski
- * büyü yerini yenisine bırakır. Üretimden sonra `npx vitest run src/screens/hazirKarakter.test.tsx` 600 hâli denetler.
+ * büyü yerini yenisine bırakır. Üretimden sonra `npx vitest run src/screens/hazirKarakter.test.tsx` 640 hâli denetler.
  *
  * `npx vite-node scripts/hazir-karakter-uret.ts`
  */

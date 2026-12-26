@@ -386,7 +386,7 @@ export function extraRows(spellCombat: Set<string>): { yuzey: GRow[]; nesne: GRo
   const yz = read<{ kinds: Record<string, unknown> }>('data/yuzeyler.json');
   const yuzey = Object.keys(yz.kinds).map((k): GRow => {
     const z = ZONES[`surface:${k}`];
-    return z ? { cat: 'yuzey', id: k, ad: k, kaynak: 'efekt', ref: zoneRef(z), durum: 'var', tur: 'yüzey', not: zoneNote(z) }
+    return z && zoneRef(z) !== 'yedek:alan' ? { cat: 'yuzey', id: k, ad: k, kaynak: 'efekt', ref: zoneRef(z), durum: 'var', tur: 'yüzey', not: zoneNote(z) }
       : { cat: 'yuzey', id: k, ad: k, kaynak: 'yedek', ref: 'yedek:alan', durum: 'yedek', tur: 'yüzey', eksik: 'sprite yok (renkli altıgen)', oneri: `assets-ham/sprite/yuzey-${k}-1.png → public/sprites/yuzey-${k}-1.webp` };
   });
   const obj = read<{ kinds: Record<string, { tr: string; icon?: string }> }>('data/nesneler.json');

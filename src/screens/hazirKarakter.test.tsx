@@ -1,4 +1,4 @@
-/** Görev HAZIR-24: 30 hazır karakterin 1–20. seviye planı (600 hâl), büyülü eşya tablosu, savaşa giriş, düzenleme ve ekran. */
+/** Görev HAZIR-24: 32 hazır karakterin 1–20. seviye planı (640 hâl), büyülü eşya tablosu, savaşa giriş, düzenleme ve ekran. */
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { existsSync } from 'node:fs';
@@ -94,11 +94,12 @@ const nadirlikOf = (ad: string): string | undefined => {
 };
 
 describe('plan verisi', () => {
-  it('30 karakter: her sınıf en az iki, 30 ayrı alt sınıf, başlıklar tekil, 25 erkek 5 kadın; düz Human kültürsüz', () => {
-    expect(HAZIRLAR).toHaveLength(30);
+  it('32 karakter: her sınıf en az iki, 31 ayrı alt sınıf (yalnız Pehlivan iki kez), başlıklar tekil, 26 erkek 6 kadın; düz Human kültürsüz', () => {
+    expect(HAZIRLAR).toHaveLength(32);
     for (const k of classes) expect(HAZIRLAR.filter((p) => p.sinif === k.id).length, k.id).toBeGreaterThanOrEqual(2);
-    for (const f of [(p: HazirPlan) => p.id, (p: HazirPlan) => p.altSinif, (p: HazirPlan) => p.baslik.tr, (p: HazirPlan) => p.baslik.en]) expect(new Set(HAZIRLAR.map(f)).size).toBe(30);
-    expect(HAZIRLAR.filter((p) => p.cinsiyet === 'kadin').map((p) => p.id)).toEqual(['kullerden-dogan', 'ejder-kanli-varis', 'zaferin-kizi', 'zehirli-cicek', 'kilic-ustasi']);
+    for (const f of [(p: HazirPlan) => p.id, (p: HazirPlan) => p.baslik.tr, (p: HazirPlan) => p.baslik.en]) expect(new Set(HAZIRLAR.map(f)).size).toBe(32);
+    expect(HAZIRLAR.filter((p, i) => HAZIRLAR.some((q, k) => k !== i && q.altSinif === p.altSinif)).map((p) => p.id)).toEqual(['buyuyen-dev', 'pehlivan']);
+    expect(HAZIRLAR.filter((p) => p.cinsiyet === 'kadin').map((p) => p.id)).toEqual(['kullerden-dogan', 'ejder-kanli-varis', 'zaferin-kizi', 'zehirli-cicek', 'kilic-ustasi', 'sessiz-ecel']);
     for (const p of HAZIRLAR.filter((x) => x.tur === 'human')) { const s = hazirKarakter(p, { seviye: 5 }).sheet; expect([p.soy, s.lineageId, s.exileCulture, s.skinTone], p.id).toEqual([undefined, undefined, undefined, undefined]); }
   });
   it('alt sınıf jetonu iki cinsiyette de dosyada; metinler iki dilde', () => {
@@ -116,7 +117,7 @@ describe('plan verisi', () => {
   });
 });
 
-describe('600 hâl', () => {
+describe('640 hâl', () => {
   for (const p of HAZIRLAR) {
     it(`${p.id}: 1–20 sorunsuz, boş hak yok, eşyalar tabloda, seçimler korunur, savaşa girer`, () => {
       let once: SavedCharacter | null = null;
@@ -169,10 +170,10 @@ describe('600 hâl', () => {
 describe('HAZIR-TANITIM: Kalkanlı Paladin', () => {
   it('kalkanı seviyeyle büyür: tek kalkan, takılı, doğru AC ile savaşa girer', () => {
     const p = plan('kalkanli-yuzbasi');
-    // AC = zırh + kalkan (2 + büyüsü) + Defense 1 + Cloak of Protection 1 (11+) + Ring of Protection 1 (17+).
-    for (const [L, kalkan, ac] of [[5, 'Shield, +1', 21], [11, 'Sunward Shield', 24], [17, 'Deflector Knight Shield', 26], [20, 'Deflector Knight Shield', 26]] as const) {
+    // ALT-SINIF-ESYA: seviyenin tek nadir eşyası tek elli kılıç; büyülü kalkan yer açılınca. AC = zırh + kalkan (2 + büyüsü) + Defense 1 + Cloak of Protection 1 (11+) + Armor +1 (17+).
+    for (const [L, kalkan, ac] of [[5, '', 20], [11, 'Shield, +1', 23], [17, 'Deflector Knight Shield', 25], [20, 'Deflector Knight Shield', 25]] as const) {
       const c = withSkills(hazirKarakter(p, { seviye: L }));
-      expect([...c.sheet.itemNames, ...(c.sheet.canta ?? [])].filter((n) => /Shield/.test(n)), `${L}`).toEqual([kalkan]);
+      expect([...c.sheet.itemNames, ...(c.sheet.canta ?? [])].filter((n) => /Shield/.test(n)), `${L}`).toEqual(kalkan ? [kalkan] : []);
       expect(kusanili(c.sheet).shield, `${L}: takılı`).toBe(true);
       const kisiler = planParticipants({ party: [c], enemies: [{ monster: getMonster('goblin-warrior'), count: 1 }], mapId: 'col', variantId: 'gunduz' }), rng = seeded(L);
       const s = dispatch(createMapBattle(kisiler, { mapId: 'col', variantId: 'gunduz' }, rng), { type: 'start_battle' }, rng).state;
@@ -287,10 +288,10 @@ describe('ekran', () => {
     expect(renderToStaticMarkup(<Builder initial={kayitli} onSave={() => {}} onCancel={() => {}} />)).not.toContain(t().builder.hazir.sifirdan);
   });
   it('30 kart iki dilde; 2. seviyede alt sınıf notu; istenen seviye önerilir', async () => {
-    expect(ciz().match(/data-hazir=/g)).toHaveLength(30);
+    expect(ciz().match(/data-hazir=/g)).toHaveLength(32);
     expect(ciz()).toContain(`<option value="${HAZIR_SEVIYE}" selected="">`);
     expect(ciz()).not.toContain(t().builder.hazir.altSinif(3));
-    expect(ciz(2).split(t().builder.hazir.altSinif(3))).toHaveLength(31);
+    expect(ciz(2).split(t().builder.hazir.altSinif(3))).toHaveLength(33);
     expect(ciz(9)).toContain(t().builder.hazir.oneri(9));
     await setLang('en');
     expect(ciz()).toContain('Axe of the Mountain');
@@ -299,8 +300,8 @@ describe('ekran', () => {
 });
 
 describe('HEX-TAKIM: kilitli silah adımı hazır karaktere dokunmaz', () => {
-  it('30 karakter 3, 11 ve 20. seviyede açılır, kaydedilir, yeniden açılır: silahları ve eşyaları elinde, çanta boş', () => {
-    expect(HAZIRLAR).toHaveLength(30);
+  it('32 karakter 3, 11 ve 20. seviyede açılır, kaydedilir, yeniden açılır: silahları ve eşyaları elinde, çanta boş', () => {
+    expect(HAZIRLAR).toHaveLength(32);
     for (const p of HAZIRLAR) for (const seviye of [3, 11, 20]) {
       const ad = `${p.id} ${seviye}`, c = hazirKarakter(p, { seviye });
       const elde = (x: SavedCharacter) => [x.sheet.weapons, x.sheet.offHand, x.sheet.armorName, x.sheet.shield, x.sheet.itemNames, x.sheet.canta ?? []];

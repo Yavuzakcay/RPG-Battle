@@ -1,4 +1,5 @@
 /** Görev ALT-SINIF-ESYA: alt sınıfın kendi silahı ve yadigârı, sınıf silahı önerisi, ortak ad ve ikon, eski kayıt, hazır karakterler. */
+import { existsSync } from 'node:fs';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { classData, classes, items, weapons } from '../data';
@@ -12,9 +13,11 @@ import { characterIssues, newCharacter, savableCharacter, switchClass, withSkill
 import { subclassesOf } from '../rules/classFeatures';
 import { itemTier } from '../rules/itemCategory';
 import { kusan, kusanmaSatirlari } from '../rules/kusanma';
+import { sheetWeaponProficient } from '../rules/mastery';
+import { takmaEngeli } from '../rules/takmaKosulu';
 import { attunementCount, deriveStats, maxAttuned, type CharacterSheet } from '../rules/stats';
 import { setLang } from '../i18n';
-import { cuppeGorunumu, satirGorunumu, savasSilahAdi, silahAdi, yadigarAdi, zirhIkonYolu } from '../ui/esyaGorunumu';
+import { cuppeGorunumu, kalkanIkonYolu, satirGorunumu, savasSilahAdi, silahAdi, silahIkonYolu, yadigarAdi, zirhIkonYolu } from '../ui/esyaGorunumu';
 import { attackChoices } from '../ui/mapView';
 import { describeEvent } from '../ui/log';
 import { KusanmaPaneli } from '../ui/KusanmaPaneli';
@@ -43,6 +46,7 @@ function yeni(classId: string, subclassId: string | undefined, level: number, bu
   return withSuggestions({ ...c, sheet: { ...c.sheet, level, ...(subclassId ? { subclassId } : {}), ...(cins ? { gender: cins } : {}), ...ek } });
 }
 const sorun = (c: SavedCharacter) => characterIssues(withSkills(c), { carryRule: 'srd' }).map((i) => `[${i.step}] ${i.text}`);
+const evresi7 = (ad: string) => items.find((i) => i.name === ad)?.evre === 7;
 const gorunen = (s: CharacterSheet) => kusanmaSatirlari(s).ustunde.map((x) => ({ x, g: satirGorunumu(esyaSahibi(s), x) }));
 const altDegis = (c: SavedCharacter, subclassId: string) => afterStep(c, reSuggestAfterSubclass(c, { ...c, sheet: { ...c.sheet, subclassId } }), true);
 const seviye = (c: SavedCharacter, level: number) => afterStep(c, reSuggestAfterLevel(c, { ...c, sheet: { ...c.sheet, level } }), true);
@@ -59,43 +63,82 @@ describe('veri', () => {
   it('seviye → evre; 7. evre önerilmez; her sınıfın ailesi her evrede var', () => {
     expect([1, 2, 4, 5, 7, 8, 9, 10, 11, 13, 14, 20].map(silahEvresi)).toEqual([0, 1, 1, 2, 2, 3, 3, 4, 5, 5, 6, 6]);
     expect([1, 2, 3, 4, 5, 7, 8, 10, 11, 13, 14, 16, 17, 20].map(govdeEvresi)).toEqual([1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7]);
-    for (const c of classes) for (const L of [2, 5, 8, 10, 11, 14]) expect(sinifSilahi(c.id, L)?.it.uyumSinif, `${c.id} ${L}`).toContain(c.id);
+    for (const c of classes) for (const L of [3, 5, 8, 10, 11, 14]) expect(sinifSilahi({ classId: c.id, level: L, ...(['fighter', 'paladin'].includes(c.id) ? { subclassId: c.id === 'fighter' ? 'samuray' : 'intikam-yemini' } : {}) })?.it.uyumSinif, `${c.id} ${L}`).toContain(c.id);
   });
 });
 
 describe('önerilen donanım', () => {
   const TUM = () => classes.flatMap((c) => Object.keys(KAYIT[c.id]!).map((a) => [c.id, a] as const));
-  it.each([3, 5, 11, 20])('121 alt sınıf, %i. seviye: kendi eşyası seçili, eksik yok, sayı ve uyum sınırı aşılmaz', (L) => {
+  it.each([1, 3, 5, 11, 17, 20])('121 alt sınıf, %i. seviye: kendi eşyası seçili, eksik yok, kapı ve yetkinlik tamam, sayı ve uyum sınırı aşılmaz', (L) => {
     expect(TUM()).toHaveLength(121);
     const degismeyen: string[] = [];
     for (const [cls, alt] of TUM()) {
       const ad = `${cls}/${alt} ${L}`, c = yeni(cls, alt, L), s = c.sheet;
       expect(s.subclassId, ad).toBe(alt);
-      expect(acikAltSiniflar(s), ad).toEqual([{ classId: cls, subclassId: alt }]);
+      const acik = acikAltSiniflar(s).length > 0;
+      expect(acik, ad).toBe(L >= 3);
       expect(yadigarOf(cls, alt)?.subclassRelic.ad, ad).toBeTruthy();
       expect(sorun(c), ad).toEqual([]);
       expect(isAutoKit(c), ad).toBe(true);
       // Silah ya da kalkan biçimli yadigâr üstünde ve kendi adı/ikonuyla.
       const g = gorunen(s);
-      for (const y of (veri.yadigar as Array<{ sinif: string; altSinif: string; ikon: string; taban: string[]; oner?: boolean }>).filter((q) => q.sinif === cls && q.altSinif === alt && q.oner !== false)) {
-        const satir = g.find((r) => r.g.ikon === yadigarKucuk(y.ikon));
+      for (const y of (veri.yadigar as Array<{ sinif: string; altSinif: string; ikon: string; taban: string[]; oner?: boolean; buyur?: boolean; aile?: string }>).filter((q) => acik && q.sinif === cls && q.altSinif === alt && q.oner !== false && !q.aile)) {
+        // Kılıç Şarkısı: yetkin olduğu tek elli kılıç olmadan önerilmez.
+        if (alt === 'kilic-sarkisi-ogretisi' && y.taban.length > 1) { expect(y.taban.some((t) => sheetWeaponProficient(s, weapons.find((w) => w.id === t)!)), ad).toBe(false); continue; }
+        const satir = y.buyur && L < 17 ? g.find((r) => (r.g.ikon ?? '').startsWith('arcane-staff-l')) : g.find((r) => r.g.ikon === yadigarKucuk(y.ikon));
         expect(satir, `${ad}: ${y.ikon}`).toBeTruthy();
         if (!satir!.x.it) { expect(satir!.g.ad, ad).toBe(yadigarAdi(y.ikon)); expect(satir!.g.deger, ad).toMatch(y.taban[0] === 'shield' ? /^Shield · / : /^(Quarterstaff|Dagger) · 1d[46] /); }
       }
       // Sınıf silahı doğru evrede; nadirlik başına sayı ve uyum sınırı.
       const own = sinifSilahlari(s);
-      if (own.length) expect(own, ad).toEqual([sinifSilahi(cls, L)!.it.name]); else degismeyen.push(`${cls}/${alt}`);
+      if (own.length) { expect(own, ad).toEqual([sinifSilahi(s)!.it.name]); expect(evresi7(own[0]!), ad).toBe(false); } else if (sinifSilahi(s)) degismeyen.push(`${cls}/${alt}`);
+      for (const i of s.itemNames) expect(takmaEngeli(s, items.find((x) => x.name === i)!), `${ad} ${i}`).toBeNull();
+      const silahlar = g.filter((r) => r.x.tur === 'silah').map((r) => ({ r, w: weapons.find((w) => w.name === r.x.taban)! }));
+      for (const { r, w } of silahlar) expect(sheetWeaponProficient(s, w) || (r.x.it?.aile === 'pact-blade' && s.pactWeapon === r.x.ad), `${ad} ${r.x.ad}`).toBe(true);
+      if (cls === 'rogue') expect(silahlar.some(({ w }) => w.finesse || w.ranged), `${ad} Sneak Attack`).toBe(true);
       const n = esyaSayisi(L), say: Record<string, number> = {};
       for (const i of s.itemNames) { const t = itemTier(items.find((x) => x.name === i)!); say[t] = (say[t] ?? 0) + 1; }
       for (const [t, k] of Object.entries(say)) expect(k, `${ad} ${t}`).toBeLessThanOrEqual(n[t as keyof typeof n] ?? 0);
-      expect(attunementCount(s.itemNames), ad).toBeLessThanOrEqual(maxAttuned(s));
+      expect(attunementCount(s.itemNames, s), ad).toBeLessThanOrEqual(maxAttuned(s));
       // Kalkanla iki elli silah önerilmez.
       if (s.shield) for (const r of g) expect(weapons.find((w) => w.name === r.x.taban)?.twoHanded ?? false, `${ad} ${r.x.ad}`).toBe(false);
     }
-    // Kalkanlı ya da okçu setli Fighter ve Paladin, paktı olmayan Warlock.
-    expect([...new Set(degismeyen.map((x) => x.split('/')[0]))].sort()).toEqual(['fighter', 'paladin', 'warlock']);
-    for (const c of ['fighter', 'paladin']) expect(degismeyen.filter((x) => x.startsWith(c)).length, c).toBe(Object.keys(KAYIT[c]!).length);
-    for (const x of degismeyen.filter((y) => y.startsWith('warlock'))) expect(yeni('warlock', x.split('/')[1], L).sheet.invocations ?? [], x).not.toContain('pact-of-the-blade');
+    // Önerilebilir sınıf silahı olup verilmeyen: yalnız Katana'da yetkin olmayan Keskinlik.
+    expect(degismeyen).toEqual(L >= 11 ? ['monk/keskinlik-disiplini'] : []);
+  });
+  it('alt sınıfın kendi silahı (kullanıcının listesi)', () => {
+    const ailesi = (c: string, a: string, L = 11) => { const s = yeni(c, a, L).sheet; return [items.find((i) => i.name === sinifSilahlari(s)[0])?.aile ?? sinifSilahlari(s)[0] ?? null, !!s.shield]; };
+    for (const a of ['asi-yemin-bozan', 'intikam-yemini', 'fetih-yemini', 'kefaret-yemini']) expect(ailesi('paladin', a), a).toEqual(['oath-greatsword', false]);
+    for (const a of ['oath-of-devotion', 'biat-yemini', 'muhafiz-yemini', 'antik-yemin', 'zafer-yemini']) expect(ailesi('paladin', a), a).toEqual(['knight-sword', true]);
+    expect(ailesi('paladin', 'imza_hizir')[0]).toBeNull();
+    for (const a of ['champion', 'capkin-kavalye', 'imza_imparator', 'cift-dikis']) expect(ailesi('fighter', a), a).toEqual(['knight-sword', true]);
+    expect(ailesi('fighter', 'pehlivan')).toEqual(['knight-sword', false]);
+    for (const a of ['samuray', 'sancaktar', 'hissi-kablel']) expect(ailesi('fighter', a), a).toEqual(['war-halberd', false]);
+    expect(ailesi('fighter', 'ninja')).toEqual(['throwing-star', false]);
+    expect(yeni('fighter', 'ninja', 5).sheet.weapons!.map((w) => w.name)).toEqual(['Shortsword', 'Scimitar']);
+    expect(yeni('fighter', 'hokkabaz', 5).sheet.weapons!.map((w) => w.name)).toContain('Dagger');
+    expect(yeni('fighter', 'sahin-gozlu', 5).sheet.weapons![0]!.name).toBe('Longbow');
+    for (const [a, f] of [['silahsor', 'duelist-rapier'], ['dedektif', 'duelist-rapier'], ['suikastci', 'wrist-blade'], ['psisik-hancerler-kirpi', 'crystal-dagger'], ['thief', 'shadow-whip']]) expect(ailesi('rogue', a!)[0], a).toBe(f);
+    expect(yeni('rogue', 'taktisyen', 5).sheet.weapons!.map((w) => w.name)).toEqual(expect.arrayContaining(['Quarterstaff', 'Shortsword']));
+    const sirali = (c: string, a: string) => [3, 5, 11, 17].map((L) => sinifSilahlari(yeni(c, a, L).sheet)[0] ?? yeni(c, a, L).sheet.weapons![0]!.name);
+    expect(sirali('rogue', 'imza_infazci')).toEqual(['Scimitar', 'Stride Scimitar', 'Mirefang Scimitar', 'Nightjudge Scimitar']);
+    expect(sirali('cleric', 'demirci-alani')).toEqual(['Warhammer', 'Oathshatter Warhammer', 'Homing Forge Hammer', 'Chainbreaker Warhammer']);
+    expect(sirali('ranger', 'imza_dalgic')).toEqual(['Spear', 'Roped Harpoon', 'Tidecaller Trident', 'Tidecaller Trident']);
+    expect(sirali('monk', 'keskinlik-disiplini')).toEqual(['Scimitar', 'Scimitar', 'Scimitar', 'Scimitar']);
+    expect([ailesi('cleric', 'savas-alani'), ailesi('bard', 'harp-koleji')]).toEqual([['knight-sword', true], ['knight-sword', true]]);
+    for (const a of Object.keys(KAYIT.warlock!)) { const s = yeni('warlock', a, 5).sheet, haric = ['imza_astrolog', 'paradoks', 'muhterem'].includes(a); expect([s.invocations!.includes('pact-of-the-blade'), sinifSilahlari(s).length], a).toEqual(haric ? [false, 0] : [true, 1]); }
+    for (const c of ['fighter', 'paladin']) for (const L of [1, 2]) { const s = yeni(c, undefined, L).sheet; expect([s.shield, s.weapons![0]!.name, s.itemNames], `${c} ${L}`).toEqual([true, 'Longsword', []]); }
+  });
+  it('sıradan kalkan seviyenin çizimiyle; yadigâr ve adlı kalkan kendi çizimiyle; asa evre evre büyür', () => {
+    const s = esyaSahibi(yeni('paladin', 'biat-yemini', 11).sheet);
+    expect([kalkanIkonYolu(s), kalkanIkonYolu(s, 'shield-2'), kalkanIkonYolu(s, 'sunward-shield'), kalkanIkonYolu(s && { ...s, seviye: 17 })]).toEqual(veri.kalkanCizimi ? ['shield-l5', 'shield-l5', 'sunward-shield', 'shield-l7'] : [undefined, 'shield-2', 'sunward-shield', undefined]);
+    // Çizimler kesilince anahtar açılır.
+    for (let n = 1; n <= 7; n++) for (const k of ['', 'kucuk/']) expect(existsSync(`public/esya/${k}shield-l${n}.webp`), `shield-l${n}`).toBe(veri.kalkanCizimi);
+    expect(kalkanIkonYolu(esyaSahibi(yeni('fighter', 'champion', 11).sheet), 'shield-1')).toMatch(/yadigar-fighter-champion/);
+    const asa = (c: string, a: string, L: number, esya?: string) => silahIkonYolu(esyaSahibi(yeni(c, a, L).sheet), 'quarterstaff', esya);
+    expect([3, 5, 11, 14, 17].map((L) => asa('warlock', 'paradoks', L))).toEqual(['arcane-staff-l2', 'arcane-staff-l3', 'arcane-staff-l5', 'arcane-staff-l6', 'esya/yadigar/kucuk/yadigar-warlock-paradoks-2.webp']);
+    expect([asa('wizard', 'evoker', 5, 'arcane-staff-l2'), asa('wizard', 'evoker', 5, 'arcane-staff-l7'), asa('wizard', 'evoker', 17, 'arcane-staff-l6')]).toEqual(['arcane-staff-l2', 'esya/yadigar/kucuk/asa-wizard-evoker.webp', 'esya/yadigar/kucuk/asa-wizard-evoker.webp']);
+    for (const [c, a] of [['paladin', 'imza_hizir'], ['ranger', 'coban'], ['ranger', 'imza_ciftci'], ['bard', 'hatip-koleji'], ['rogue', 'taktisyen']] as const) expect(asa(c, a, 3), a).toMatch(/^esya\/yadigar\/kucuk\//);
   });
   it('1. seviyede sıradan silah; büyülü eşya kapalıyken sınıf silahı yok, yadigâr silahı var', () => {
     expect(yeni('rogue', undefined, 1).sheet.itemNames).toEqual([]);
@@ -135,19 +178,19 @@ describe('değişim ve oyuncunun seçimi', () => {
   });
   it('seviye ve sınıf değişince sınıf silahı yenilenir', () => {
     let c = yeni('rogue', 'suikastci', 3);
-    for (const L of [5, 8, 10, 11, 14, 20, 4]) { c = seviye(c, L); expect(sinifSilahlari(c.sheet), String(L)).toEqual([sinifSilahi('rogue', L)!.it.name]); }
+    for (const L of [5, 8, 10, 11, 14, 20, 4]) { c = seviye(c, L); expect(sinifSilahlari(c.sheet), String(L)).toEqual([sinifSilahi(c.sheet)!.it.name]); }
     c = seviye(c, 1);
     expect(c.sheet.itemNames).toEqual([]);
     c = sinif(seviye(c, 5), 'cleric');
-    expect(c.sheet.itemNames).toEqual([sinifSilahi('cleric', 5)!.it.name]);
+    expect(c.sheet.itemNames).toEqual([sinifSilahi(c.sheet)!.it.name]);
   });
   it('oyuncunun zırhı, silahı ve eşyası kalır; çıkardığı sınıf silahı geri gelmez', () => {
     let c = yeni('rogue', 'suikastci', 5);
     c = afterStep(c, { ...c, sheet: { ...c.sheet, armorName: 'Leather Armor', weapons: [...c.sheet.weapons!, { name: 'Shortsword' }] } }, true);
     c = afterStep(c, { ...c, sheet: kusan(c.sheet, 'Cloak of Protection') }, true);
     c = seviye(c, 11);
-    expect([c.sheet.armorName, c.sheet.weapons!.map((w) => w.name)]).toEqual(['Leather Armor', expect.arrayContaining(['Shortsword', 'Dagger'])]);
-    expect(c.sheet.itemNames).toEqual(expect.arrayContaining(['Cloak of Protection', sinifSilahi('rogue', 11)!.it.name]));
+    expect([c.sheet.armorName, c.sheet.weapons!.map((w) => w.name)]).toEqual(['Leather Armor', expect.arrayContaining(['Shortsword', 'Shortbow'])]);
+    expect(c.sheet.itemNames).toEqual(expect.arrayContaining(['Cloak of Protection', sinifSilahi(c.sheet)!.it.name]));
     expect(c.sheet.itemNames).toHaveLength(2);
     c = altDegis(c, 'taktisyen');
     expect(c.sheet.armorName).toBe('Leather Armor');
@@ -194,7 +237,7 @@ describe('ortak ad ve ikon', () => {
   });
   it('Wizard: asa, sınıf ailesinin asasında yalnız ikon; Keskin Ezgi Kılıcı taşınan ilk tek elli kılıçta', () => {
     const s = yeni('wizard', 'evoker', 5).sheet, r = gorunen(s).find((x) => x.x.tur === 'silah')!;
-    expect([r.g.ad, r.g.ikon]).toEqual([sinifSilahi('wizard', 5)!.it.name, 'esya/yadigar/kucuk/asa-wizard-evoker.webp']);
+    expect([r.g.ad, r.g.ikon]).toEqual([sinifSilahi(s)!.it.name, 'arcane-staff-l2']);
     const k = { ...yeni('wizard', 'kilic-sarkisi-ogretisi', 5, false).sheet, weapons: [{ name: 'Quarterstaff' }, { name: 'Rapier' }, { name: 'Shortsword' }] };
     expect(gorunen(k).filter((x) => x.x.tur === 'silah').map((x) => x.g.ad)).toEqual(['Keskin Ezgi Asası', 'Keskin Ezgi Kılıcı', 'Shortsword']);
   });
@@ -205,7 +248,7 @@ describe('ortak ad ve ikon', () => {
     const b = { ...combatantFromSheet({ ...paradoks(), name: 'Hedef' }, { id: 'B', ownerId: 'p2' }), side: 'enemies' as const };
     const state = { combatants: { A: { ...a, pos: { col: 0, row: 0 } }, B: { ...b, pos: { col: 1, row: 0 } } }, order: ['A', 'B'], turnIndex: 0, round: 1, status: 'active' } as unknown as BattleState;
     const ch = attackChoices(state, 'A', 'B').find((x) => x.label === 'Paradoks Asası')!;
-    expect(ch.ikon).toBe('esya/yadigar/kucuk/yadigar-warlock-paradoks-2.webp');
+    expect(ch.ikon).toBe('arcane-staff-l3');
     const olay = { type: 'extra_damage', actorId: 'A', targetId: 'B', label: 'Quarterstaff', rolls: [3], raw: 3, applied: 3, damageType: 'Bludgeoning' } as unknown as BattleEvent;
     expect(describeEvent(olay, state)).toContain('Paradoks Asası');
     await setLang('en');
@@ -226,12 +269,12 @@ describe('ortak ad ve ikon', () => {
 });
 
 describe('hazır karakterler', () => {
-  it('30 karakterin yadigârı kendiliğinden gelir; sınıf silahı doğru evrede', () => {
+  it('32 karakterin yadigârı kendiliğinden gelir; sınıf silahı doğru evrede', () => {
     for (const p of HAZIRLAR) for (const L of [3, 5, 8, 11, 14, 20]) {
       const s = hazirKarakter(p, { seviye: L }).sheet, ad = `${p.id} ${L}`;
       expect(acikAltSiniflar(s), ad).toEqual([{ classId: p.sinif, subclassId: p.altSinif }]);
       const own = s.itemNames.filter((n) => sinifSilahiMi(s, n));
-      expect(own, ad).toEqual(p.sinifSilahi !== undefined ? [sinifSilahi(p.sinif, L)!.it.name] : []);
+      expect(own, ad).toEqual(p.sinifSilahi !== undefined ? [sinifSilahi(s)!.it.name] : []);
     }
     expect(gorunen(hazirKarakter(HAZIRLAR.find((p) => p.id === 'zaman-gezgini')!, { seviye: 5 }).sheet).map((r) => r.g.ad).join()).toContain('Paradoks Asası');
   });

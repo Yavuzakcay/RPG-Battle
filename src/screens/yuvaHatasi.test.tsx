@@ -169,7 +169,8 @@ describe('çoklu sınıf ve sınıf değişimi', () => {
   it('Barbarian + Fighter: yeni sınıfın yuvaları kendi sınıfıyla dolar; ilk sınıf çıkınca seçimleri yeni sınıfa kaymaz, dönünce gelir', () => {
     let c = setLevel(setClass(fresh(), 'barbarian'), 8);
     c = setList(c, [...classesOf(c.sheet), { classId: 'fighter', level: 6 }]);
-    expect([at(c, 'fighter:1:style'), at(c, 'fighter:4:asi'), at(c, 'fighter:6:asi'), at(c, 'barbarian:8:asi')]).toEqual(['defense', ASI_FEAT, ASI_FEAT, ASI_FEAT]);
+    // ALT-SINIF-ESYA: Barbarian'ın elinde Greataxe var, dövüş stili önerisi silaha uyar.
+    expect([at(c, 'fighter:1:style'), at(c, 'fighter:4:asi'), at(c, 'fighter:6:asi'), at(c, 'barbarian:8:asi')]).toEqual(['great-weapon-fighting', ASI_FEAT, ASI_FEAT, ASI_FEAT]);
     c = pick(c, 'barbarian:4:asi', { featId: 'archery' });
     const both = classesOf(c.sheet);
     const f = setList(c, [both[1]!]);

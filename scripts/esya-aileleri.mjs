@@ -62,8 +62,12 @@ const SILAHLAR = JSON.parse(oku('data/weapons.json'));
 const SILAH_ADI = Object.fromEntries((Array.isArray(SILAHLAR) ? SILAHLAR : SILAHLAR.weapons).map((w) => [w.id, w.name]));
 // METIN-DUZELT PR B: sınıfında Weapon Mastery olmayan ailede kart, yazan ustalığın ne zaman işlediğini söyler (SRD sınıf tablosundan).
 const USTALIKLI = new Set(JSON.parse(oku('data/srd/progression.json')).classes.filter((c) => JSON.stringify(c.rows).includes('weapon-mastery')).map((c) => c.id));
-const ustalikNotu = (f) => (USTALIKLI.has(f.sinif) ? '' : ` Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; ${f.sinifAd} sınıfında o özellik yoktur (çoklu sınıfla gelir).`);
+/** Ailenin sınıfları ([kimlik, ad]); çoğunda bir tane (`sinif`), ortak ailede `siniflar`. */
+const siniflar = (f) => f.siniflar ?? [[f.sinif, f.sinifAd]];
+const liste = (l, bag) => (l.length < 2 ? l.join('') : `${l.slice(0, -1).join(', ')} ${bag} ${l[l.length - 1]}`);
+const ustalikNotu = (f) => { const l = siniflar(f).filter(([id]) => !USTALIKLI.has(id)).map(([, ad]) => ad); return l.length ? ` Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; ${liste(l, 've')} sınıfında o özellik yoktur (çoklu sınıfla gelir).` : ''; };
 function aileEsyalari(f) {
+  const adlar = siniflar(f).map(([, ad]) => ad), kim = liste(adlar, 'ya da'), biri = adlar.length > 1 ? 'bu sınıflardan biri yeter' : `${kim} sınıfı yeter`;
   return A.evreler.map((e) => {
     const ad = f.evreler[e.evre - 1];
     const id = evreKimlik(f.id, e.evre);
@@ -87,24 +91,24 @@ function aileEsyalari(f) {
     }
     ozellikler.push({
       ad: 'Sınıf uyumu',
-      metin: `Yalnız ${f.sinifAd} uyumlanabilir (çoklu sınıfta ${f.sinifAd} sınıfı yeter)${f.uyumKosulMetni ? `; ${f.uyumKosulMetni}` : ''}. Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.`,
+      metin: `Yalnız ${kim} uyumlanabilir (çoklu sınıfta ${biri})${f.uyumKosulMetni ? `; ${f.uyumKosulMetni}` : ''}. Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.`,
       durum: 'calisir',
       not: 'SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames).',
     });
     const katalog = {
-      ref: `AILE#${id}`, tr: ad.tr, nadirlik: e.nadirlik, tur: 'silah', yuva: f.yuvaMetni, uyumKosulu: f.sinifAd, fiyatGp: e.fiyatGp,
+      ref: `AILE#${id}`, tr: ad.tr, nadirlik: e.nadirlik, tur: 'silah', yuva: f.yuvaMetni, uyumKosulu: adlar.join(', '), fiyatGp: e.fiyatGp,
       taban: f.taban, ...(f.tabanFarki ? { tabanFarki: f.tabanFarki } : {}), hasar: f.hasar, ustalik: f.ustalik, silahOzellikleri: f.silahOzellikleri,
       ...(f.menzil ? { menzil: f.menzil } : {}), ...(bonus ? { bonus: `+${bonus}` } : {}),
       ozet: `${f.ozet} Evre ${e.evre}/7${ad.kol ? ` (${ad.kol} kanat)` : ''}.`,
       ozellikler,
       riskler: `${f.riskler ? `${f.riskler} ` : ''}Uyum gerektirir (en çok 3 uyumlu eşya).`,
-      kimlerKullanamaz: `${f.sinifAd} sınıfı olmayan karakter uyumlanamaz.${f.yetkinlikMetni ? ` ${f.yetkinlikMetni}` : ''}`,
+      kimlerKullanamaz: `${kim} sınıfı olmayan karakter uyumlanamaz.${f.yetkinlikMetni ? ` ${f.yetkinlikMetni}` : ''}`,
     };
     const paket = f.ilkeller?.length ? { [`s${SURUM}`]: { ozellikler: [{ id: 'o1', ad: f.guc?.ad ?? ad.en, ilkeller: f.ilkeller }] } } : undefined;
     return {
       id, name: ad.en, kaynak: 'katalog-1', attunement: true, text: f.ozet, weight: f.agirlik, effects: {},
       ...(bonus ? { bonus: { weapon: bonus } } : {}),
-      aile: f.id, evre: e.evre, uyumSinif: [f.sinif], ...(f.uyumKosul ? { uyumKosul: f.uyumKosul } : {}),
+      aile: f.id, evre: e.evre, uyumSinif: siniflar(f).map(([id]) => id), ...(f.uyumKosul ? { uyumKosul: f.uyumKosul } : {}),
       katalog, ...(paket ? { paket } : {}),
     };
   });
@@ -193,7 +197,7 @@ const uretilen = new Set([...aileEsya, ...ilkeller].map((x) => x.id));
   yaz('data/bosslar-muhur.json', `${JSON.stringify(j, null, 2)}\n`);
 }
 
-// 6) İkonsuz izin listesi: ikonu kesilmemiş üretilen eşyalar.
+// 6) İkonsuz izin listesi (ikonunu başka aileden alan, `ikonAile`, dahil): ikonu kesilmemiş üretilen eşyalar.
 {
   const j = JSON.parse(oku('data/esya-ikonsuz-izin.json'));
   const eksik = [...uretilen].filter((id) => !fs.existsSync(yol(`public/esya/${id}.webp`)));

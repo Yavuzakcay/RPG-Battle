@@ -17,17 +17,20 @@ import aileler from '../../data/esya-aileleri.json';
 import bag from '../../data/esya-silah-bagi.json';
 import type { AttackOption, BattleState, Combatant } from './types';
 
-type Aile = { id: string; sinif: string; taban: string; ustalik: string; buyuSilahi: boolean; uyumKosul?: string; grup: string };
+type Aile = { id: string; sinif: string; siniflar?: Array<[string, string]>; taban: string; ustalik: string; buyuSilahi: boolean; uyumKosul?: string; grup: string };
 const AILELER = aileler.silah as unknown as Aile[];
+/** Sınıf başına ilk on iki aile; ALT-SINIF-ESYA alt sınıflar için beş aile daha ekledi. */
+const EK = ['knight-sword', 'throwing-star', 'wrist-blade', 'crystal-dagger', 'duelist-rapier'];
+const ILK = AILELER.filter((f) => !EK.includes(f.id));
 const nm = (id: string) => (items.find((i) => i.id === id) as { name: string }).name;
 const MASTERY: Record<string, string> = { Graze: 'graze', Cleave: 'cleave', Sap: 'sap', Topple: 'topple', Vex: 'vex', Nick: 'nick', Slow: 'slow' };
 
-describe('SILAH-AILELERI 3b: 12 aile × 7 evre', () => {
+describe('SILAH-AILELERI 3b: 17 aile × 7 evre', () => {
   it('kullanıcının sınıf eşlemesi; 4 yakın, 4 menzilli, 4 hibrit; menzilli olanlar Asa, Göz Madalyonu, Yelpaze, Bumerang', () => {
-    const sinif = Object.fromEntries(AILELER.map((f) => [f.sinif, f.id]));
+    const sinif = Object.fromEntries(ILK.map((f) => [f.sinif, f.id]));
     expect(sinif).toEqual({ paladin: 'oath-greatsword', fighter: 'war-halberd', barbarian: 'rage-flail', cleric: 'censer-mace', wizard: 'arcane-staff',
       sorcerer: 'eye-medallion', bard: 'war-fan', ranger: 'boomerang', monk: 'chakram', rogue: 'shadow-whip', druid: 'moon-sickle', warlock: 'pact-blade' });
-    const grup = (g: string) => AILELER.filter((f) => f.grup === g).map((f) => f.id).sort();
+    const grup = (g: string) => ILK.filter((f) => f.grup === g).map((f) => f.id).sort();
     expect(grup('yakin')).toHaveLength(4);
     expect(grup('menzilli')).toEqual(['arcane-staff', 'boomerang', 'eye-medallion', 'war-fan']);
     expect(grup('hibrit')).toHaveLength(4);
@@ -42,7 +45,7 @@ describe('SILAH-AILELERI 3b: 12 aile × 7 evre', () => {
       expect(it, `${f.id}-l${n}`).toBeDefined();
       expect(it.aile).toBe(f.id);
       expect(it.evre).toBe(n);
-      expect(it.uyumSinif).toEqual([f.sinif]);
+      expect(it.uyumSinif).toEqual(f.siniflar ? f.siniflar.map(([id]) => id) : [f.sinif]);
       expect(it.attunement).toBe(true);
       expect(it.katalog?.taban).toBe(f.taban);
       expect((bag.esyalar as Record<string, unknown>)[it.id]).toEqual([f.taban]);
