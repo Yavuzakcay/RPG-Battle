@@ -2,6 +2,17 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## UNUTULANLAR-1 PR 2: görünüm, ses ve harita (2026-12-26; kural ve kayıt sürümü aynı)
+
+- **Savaşta görünüm değişimi tek yoldan:** `data/gorunum-degisim.json` (canavar → koşul + görsel), çizen `src/ui/gorunumDegisim.ts` `gorunumluDurum`: savaş ekranı çizdiği durumu bundan geçirir, kayıt, komut ve motor değişmez. Koşullar: `yariCan` (Mora Bölüğü, Boğulmuş Tayfa, Yosun Devi; can yarıda ya da faz 2, iyileşse de faz 2'de kalır), `maskeDustu` (Yâr-ı Kadim: savaş başlamış ve dost kılığı kalmamış), `ilkHamleyeDek` (Han-ı Yağma, Taht-ı Yağma: ilk turu gelene ya da hasar alana dek masum). Biçim değiştirende biçimin jetonu kalır.
+- **İki yeni kesim:** `boss/taht-i-yagma-masum.webp`, `boss/moss-giant-ofkeli.webp` (`scripts/yeni-canavar-gorsel.mjs`).
+- **Ses:** Ejder Mezarı, Orman Açıklığı ve Büyük Mağara bölgelerindeki öbür haritaların ortam sesi ve müziğiyle. Test: seçicide görünen her haritanın her varyantının ses kaydı var.
+- **Ejder Mezarı gecesi:** gündüzle aynı ızgara, kural öbür Çöl geceleriyle aynı (`night`, 10 ft, pasif Algı −5, Gizlen avantajlı); sıcak kuralı ve sıcak dalgası yalnız gündüz. Balans satırları gündüzde ölçülür.
+- **Işınlanma Salonu:** ızgarası taslak kaldı; seçiciye ve sese eklenmesi kullanıcı onayı bekliyor.
+- **Evrim şeridi:** Dungeondex kartında aynı hattın evreleri görsel, ad ve CR ile yan yana; açık olan vurgulu. Mühür Ruhları `cizgi`/`kademe`den, mücevher ejderhaları `hatlar.kimlikler`den, Cuggullar ve Bükrek `data/evrim-hatlari.json`'dan. Mühür kartlarındaki "Sv.N" bağlantı düğmeleri şeridin yerine geçtiği için kalktı.
+- **Zar adları (kimlikler aynı):** Çok Gözlü / Many-Eyed, Zihin Ağı / Mindweb, Denizanası / Jellyfish, Yutan / Devourer. Yutan herhangi bir Ooze, Denizanası Octopus ya da Giant Octopus yenince açılır. Dördünün de ipucu artık hangi canavarın yenileceğini yazar.
+- **Efektler (var olan çizimlerle, veri `data/efekt-baglama.json`):** `jetonNuru` (Hızır paladininin yüzünde hafif ışık), `eleGecirme` (sis bedene uçar, el belirir; sürdükçe halka, bastırılmışken yok; bitince sis çıkar), `haritaSprite` (Sütun Harabesi gecesinin portalı döner). Efekt ayarı kapalıysa ya da hareketi azaltta animasyon yok.
+- **Yan tutulan telefon (844×390, 667×375):** "Turu bitir" görünüyor ve dokunulabiliyor (harita kenarındaki karakterde de; radyal menü içeri kayıyor), taşma yok. Düzelen tek şey: altıgen bilgi kutusu nişan ipucunun üstüne biniyordu, artık altına iniyor.
 ## METIN-DUZELT PR C: uyum koşulu, sütun nefesi, kurtarma sırası, kartlarda oyuncu notu (2026-12-25; kural sürümü 203, kayıt sürümü aynı)
 
 - **Kapsam (kullanıcı kararı):** METIN-DENETIM-2'de PR B'den kalan satırlar ve eşya kartlarındaki geliştirici notları. `src/battle/paket/` yalnız Sarsan Yankı'nın sayımı için açıldı; `icerik/ek-*.json` ve `data/monsters.json` değişmedi. Ocean-Nightmare'in üç savaşlık zinciri Serüven'e kaldı.

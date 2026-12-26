@@ -58,6 +58,8 @@ const YARATIK = [
   { id: 'mora-company', dosya: 'boluk-tam', gorunum: 'tam' },
   { id: 'mora-company-yarim', kayit: 'mora-company', dosya: 'boluk-yarim', gorunum: 'yarim', ikinci: true },
   { id: 'moss-giant', dosya: 'moss-giant' },
+  // UNUTULANLAR-1: yarı canda öfkeli hâl; kopuk salya damlaları figüre dahil.
+  { id: 'moss-giant-ofkeli', kayit: 'moss-giant', dosya: 'moss-giant-ofkeli', gorunum: 'ofkeli', ikinci: true, parca: 'hepsi' },
   { id: 'yar-i-kadim', dosya: 'yar-i-kadim-dost', gorunum: 'dost', parca: 'hepsi' },
   { id: 'yar-i-kadim-dusman', kayit: 'yar-i-kadim', dosya: 'yar-i-kadim-dusman', gorunum: 'dusman', ikinci: true, parca: 'hepsi' },
   // Bacadan çıkan duman atılır: baca başlığının üst ve sağ dış çizgisinin 3–4 px dışından çizilen çokgen (kaynak px).
@@ -78,6 +80,7 @@ const YARATIK = [
   { id: 'hullworm', dosya: 'gemi-kurdu', parca: 'enBuyuk', oran: 0.02 },
   { id: 'cursed-oathbreaker', dosya: 'cursed-oathbreaker', parca: 'hepsi' },
   { id: 'taht-i-yagma', dosya: 'taht-i-yagma' },
+  { id: 'taht-i-yagma-masum', kayit: 'taht-i-yagma', dosya: 'taht-i-yagma-masum', gorunum: 'masum', ikinci: true },
   { id: 'leech-mother', dosya: 'suluk-anasi', icKip: 'yok' },
   { id: 'cursed-executioner', dosya: 'cursed-executioner' },
   { id: 'efsunbaga', dosya: 'efsunbaga' },

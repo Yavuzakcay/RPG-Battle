@@ -1219,8 +1219,8 @@
       "id": "dusman-beholder",
       "kategori": "dusman",
       "name": {
-        "tr": "Beholder",
-        "en": "Beholder"
+        "tr": "Çok Gözlü",
+        "en": "Many-Eyed"
       },
       "base": "klasik",
       "seti": "zarlar/dusman-beholder",
@@ -1315,7 +1315,7 @@
       "id": "dusman-devoruer",
       "kategori": "dusman",
       "name": {
-        "tr": "Devoruer",
+        "tr": "Yutan",
         "en": "Devourer"
       },
       "base": "klasik",
@@ -1363,8 +1363,8 @@
       "id": "dusman-flumph",
       "kategori": "dusman",
       "name": {
-        "tr": "Flumph",
-        "en": "Flumph"
+        "tr": "Denizanası",
+        "en": "Jellyfish"
       },
       "base": "klasik",
       "seti": "zarlar/dusman-flumph",
@@ -1435,8 +1435,8 @@
       "id": "dusman-illithid",
       "kategori": "dusman",
       "name": {
-        "tr": "Illithid",
-        "en": "Illithid"
+        "tr": "Zihin Ağı",
+        "en": "Mindweb"
       },
       "base": "klasik",
       "seti": "zarlar/dusman-illithid",
