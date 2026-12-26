@@ -1344,6 +1344,8 @@ export interface Combatant {
   /** Tırmanma kontrolü bonusu (STR veya DEX modifier'ının yükseği). */
   climbMod: number;
   spellSlots: number[];
+  /** Görev CANAVAR-ESYA PR 2 (208+): dolu hâldeki yuva sayıları (karakterin tablosu); eşyanın yuva geri vermesi buna bakar. */
+  yuvaTam?: number[];
   /**
    * Görev MC3 (kural sürümü 105; SRD 5.2.1 s. 26 Pact Magic): çoklu sınıfta ayrı Pact havuzu (Warlock'un yanında Spellcasting
    * sınıfı varken). `cast_spell.pact` bu havuzdan harcar; olay `slot_spent.pact`. Tek sınıfta yok.

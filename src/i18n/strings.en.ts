@@ -545,6 +545,7 @@ export const en: Strings = {
       hitDie: 'Hit Point Die', primary: 'Primary ability', saves: 'Saving throw proficiencies', armorTraining: 'Armor training', weaponProf: 'Weapon proficiencies',
       spellcasting: 'Spellcasting', minLevel: 'Minimum level', cost: 'Cost' },
     evrim: 'Evolution',
+    tasinan: 'Carried items',
     sec: { features: 'Features', traits: 'Species traits', links: 'Related entries', places: 'Environments', desc: 'Description', buff: 'Boon', debuff: 'Drawback', classFeatures: 'Class features, levels 1–20', classOptions: 'Class options', monsterFeatures: 'Traits and actions' },
     status: { calisir: 'works', kismi: 'partial', planli: 'planned', hikaye: 'story', calismiyor: 'not working' } as Record<string, string>,
     govde: { title: 'Body appearance', level: (n: number) => `L${n}`, alt: (n: number) => `L${n} body icon` },

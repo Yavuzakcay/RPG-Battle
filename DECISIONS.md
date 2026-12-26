@@ -2,6 +2,18 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## CANAVAR-ESYA PR 2: canavarların üstündeki eşyalar; yuva geri veren eşyalar (2026-12-26; kural sürümü 208, kayıt ve oda protokolü sürümü aynı)
+
+- **Tek tablo** `data/canavar-esya.json`: jetonunda eşya görünen 109 canavar, 190 eşya. Seçim 508 jetona bakılarak yapıldı; yeni eşya yok. Canavarların savaş değerleri buradan okunmaz.
+- **Nadirlik:** CR 1/2 ve altı sıradan, 1–4 olağandışı, 5–10 nadir, 11–16 çok nadir, 17+ efsanevi. Benzeyeni yoksa bir basamak altı (33 satır); üstü ve iki basamak altı yok (test denetler).
+- **Tabloda olmayanlar:** eşyanın kendisi olan canavarlar (Animated Armor, Flying Sword, Rug of Smothering, Taht-ı Yağma), yalnız eyer ya da tasma taşıyan hayvanlar, kâğıt bosslar (eşyaları zaten kâğıtlarında). Uygun basamakta benzeyen eşya bulunamayanlar: Cursed Jailer (piramit miğfer, kafesler), Gongi ve Gongar (çan).
+- **Büyüsüz kalkan** Dungeondex'te sayfası olmadığı için yazılmadı (Guard, Skeleton, Kobold Warrior, Hobgoblin Warrior, Warrior Infantry).
+- **Dungeondex:** canavar kartında "Üstünde taşıdığı" / "Carried items": ikon, ad, nadirlik; dokununca eşyanın sayfası.
+- **Akın ödülü:** savaşta yenilen (çağrılanlar hariç) canavarların eşyasından partinin kademesine giren, havuzda olan ve bir üyenin kullanabildiği varsa ilk teklif ondan. Süzgeçler ve zar sayısı aynı; uygun eşya yoksa teklif eskisiyle birebir aynı. Görev payı ve koşu sonu eşyası değişmedi.
+- **Yuva geri veren eşyalar (208+):** yalnız gerçekten harcanmış yuvayı geri verir. Harcanmış uygun yuva yoksa düğme soluk durur, nedenini yazar, hak harcanmaz; otomatik sorulan eşya sorulmaz, yapay zekâ kullanmaz. 207 ve altı kayıtlar aynı. Çoklu sınıflı Warlock'un ayrı Pact yuvası eşyayla dolmaz (önceden de dolmuyordu).
+- **Alt sınıf ve sınıf özelliklerinde aynı hata (yalnız listelendi, düzeltilmedi):** Uzman Kâhin (Wizard, Kehanet Öğretisi), Wild Resurgence ve Nature Magician (Druid).
+- **Marksman's Eyepatch açıldı:** Perception avantajı ve turda bir menzilli silah isabetinde +1d4 (silahın kendi hasar türünde); olağandışı, uyumsuz, 450 gp. **Barding gizli kalır.**
+- **Denge ölçülmedi.** `check:harita` ve `check:ses` atlandı (ilgisiz).
 ## AKIN-YOLDAS: yoldaşlar Akın'da (2026-12-26; yalnız koşu kipi; kural, kayıt ve oda protokolü sürümü aynı)
 
 - **Giriş (kullanıcı kararı):** karakterin "Savaşa gelir" yoldaşı Akın'a (Karışık, tablo, Malek Koşusu) dinlenmiş kopyasıyla girer, karakter başına bir. Asıl kayıttaki yoldaşa hiçbir şey yazılmaz. 0 HP'deki yoldaş da, 0 HP'deki karakter gibi, dinlenmiş gelir; ölü yoldaş gelmez.
