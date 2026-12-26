@@ -2,10 +2,10 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
-## METIN-SON: turda tek tepki, harcanmış yuva, temiz yazılar (2026-12-26; kural sürümü 213, kayıt sürümü aynı)
+## METIN-SON: turda tek tepki, Uzman Kahin'in yuvası, temiz yazılar (2026-12-26; kural sürümü 213, kayıt sürümü aynı)
 
-- **Turda tek tepki (213):** büyü saldırısında Shield, Uncanny Dodge gibi bir isabet tepkisini kullanan hedef, aynı hasarda ikinci bir tepki (Stone's Endurance…) veremez. Tepki tutmasa da hak gitmiştir. Silah saldırısında 113'ten beri böyleydi.
-- **Harcanmış yuva (213):** Uzman Kahin, Wild Resurgence ve Nature Magician da yalnız harcanmış bir yuvayı geri verir (kullanıcı kararı; eşyalarda 208). Harcanmış uygun yuva yoksa düğme nedeniyle soluk durur, hak ve kullanım harcanmaz. Nature Magician tam o seviyeyi ister (2 kullanım = 4. seviye). **SRD farkı:** SRD 5.2.1 Wild Resurgence ve Nature Magician için "yeni bir yuva verir" der; Uzman Kahin'de zaten "harcanmış" yazar.
+- **Turda tek tepki (213):** tepkisini kullanan hedef, aynı hasarda ikinci bir tepki (Stone's Endurance…) veremez. Büyü saldırısında (Shield, Uncanny Dodge), kurtarma zarlı hasarda ve alan hasarında (Superior Hunter's Defense, kurtarma zarını tepkiyle yeniden atan özellik ve eşyalar) geçerli; tepki tutmasa da hak gitmiştir. Silah saldırısında 113'ten beri böyleydi. Ortak kapı `tepkisiBitti`; test, kurtarma zarından sonra hasar veren her yolu tarar.
+- **Harcanmış yuva (213):** Uzman Kahin yalnız harcanmış bir yuvayı geri verir (SRD Expert Divination; eşyalarda 208), harcanmış uygun yuva yoksa turdaki hak yanmaz. Wild Resurgence ve Nature Magician SRD'deki gibi kalır (kullanıcı kararı): yuva doluyken de çalışır, yeni yuva verir.
 - **Yazılar:** oyuncunun okuduğu yerlerdeki görev adları, sürüm numaraları ve dosya adları temizlendi: Fırtına Kanadı Pelerini'ndeki "U1a", Game Master kural paneli (15 yüzey kuralının İngilizcesi de gerçek açıklama oldu), ev kuralları, Serüven anahtarları, yapay zekâ zorluğu, yedi motor metni. Kilit testi `src/i18n/gelistiriciIzi.test.ts`; kart testi kısa görev kodlarını da yakalar.
 - **Kısa alanlar:** katalog kartının uyum koşulu, yuva, bonus, hasar, menzil ve taban alanları İngilizcede İngilizce (`data/katalog-en.json` `kisa`, 243 yazı); taban silahta kimlik yerine adı yazar ("greatsword" → Greatsword). "Riskler" ve "Kimler kullanamaz" paragrafları hâlâ yalnız Türkçe.
 - **ⓘ kartı:** kurtarma tutarsa ne olduğu Heat Metal, Ray of Enfeeblement, Gust of Wind, Eyebite, Flesh to Stone ve Irresistible Dance'te de yazar; test kurtarmalı her büyüyü sınar. Öbür büyülerin yazısı değişmedi.
