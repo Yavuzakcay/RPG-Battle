@@ -8,7 +8,7 @@
 
 | Kim | Kazandığı |
 |---|---|
-| Hex | Zırhındaki taşlardan: Blinded, Deafened, Poisoned, Charmed ve Frightened olmaz; Shove dışında itilmez. En çok değişen o: körleştirme, büyüleme ve korkutma büyüleri artık boşa gider |
+| Hex | Zırhındaki taşlardan: Blinded, Deafened, Poisoned, Charmed ve Frightened olmaz; itilmez (Shove'a karşı da: 206, METIN-DUZELT PR E). En çok değişen o: körleştirme, büyüleme ve korkutma büyüleri artık boşa gider |
 | Tarvok | Prone olmaz; devirdiği hedefin altındaki zemin çatlar |
 | Mora | Sarkacın isabeti hedefi 10 ft iter; korkan hedefe psişik ve nekrotik büyüleri +1d8 |
 | Kara Malek, Green Hag | Ray of Sickness'ı isabet ederse Poisoned |

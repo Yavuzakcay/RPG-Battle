@@ -1,4 +1,5 @@
 /** Haritalı savaş: yerleştirme, savaşı başlatma ve yürüme. */
+import { itilmez } from './itmeKoruma';
 import { metinDuzelt2On } from './metinDuzelt2Surum';
 import { govde158On } from './govde158Surum';
 import { kalan100On } from './kalan100Surum';
@@ -424,7 +425,7 @@ function hexCostFn(state: BattleState, actor: Combatant, dyn?: AltRef): (h: Offs
   const k100 = kalan100On(state);
   // Görev METIN-DUZELT PR B (201+): sırtındaki yapışmış binici sürüklenmiş sayılmaz (Lake Horse).
   const sirtinda = metinDuzelt2On(state);
-  const dragging = !actor.traits?.includes('abduct') && Object.values(state.combatants).some((c) => c.grapple?.by === actor.id && !(sirtinda && c.riding === actor.id) && !(wrestler && sizeRank(c.size) <= sizeRank(actor.size))
+  const dragging = !actor.traits?.includes('abduct') && Object.values(state.combatants).some((c) => c.grapple?.by === actor.id && !itilmez(state, c) && !(sirtinda && c.riding === actor.id) && !(wrestler && sizeRank(c.size) <= sizeRank(actor.size))
     && !(k100 && (c.size === 'T' || sizeRank(c.size) <= sizeRank(actor.size) - 2)));
   const enemyAt = new Map<string, Combatant>();
   // Kuyruk K71c (sürüm 58+): yalnız yürüyenin düzeylerini (bandını) kaplayan düşman yolu keser; uçan düşmanın üstünden

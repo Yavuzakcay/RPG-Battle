@@ -75,6 +75,7 @@ import { adjacentFt, adjacentHexes, dikeyFtWithin, dikeyHexes, ftToHex, hexesWit
 import { execute } from './commands';
 import { canSneak, meleeOf, spellOf } from './features';
 import { standUpProblem } from './grapple';
+import { itilmez, itmeKisalma, itmeyeDirencli } from './itmeKoruma';
 import { pushOutcome, shoveDc, shoveHex, sizeRank } from './forced';
 import { cunningOptions, hasTrait } from './classTraits';
 import { jumpTargets, lavaOver } from './jumprisk';
@@ -1401,7 +1402,8 @@ function deadlyShove(state: BattleState, actor: Combatant, foes: Combatant[]): C
     const out = pushOutcome(state, f, f.pos, to);
     if (!out.ok || !(out.kind === 'lava' || out.kind === 'chasm' || out.kind === 'bog' || out.kind === 'stairwell'
       || (out.kind === 'fall' && out.fallFeet >= 20))) continue;
-    if (shoveDc(actor) - Math.max(f.saves.str, f.saves.dex) < 6) continue;
+    // PR E (206+): itilme korumalı hedefte aynı eşik (avantajlı kurtarmayı %30 kaçırmak için fark 12); 5 ft'i kısalan hiç itilmez.
+    if (shoveDc(actor) - Math.max(f.saves.str, f.saves.dex) < (itmeyeDirencli(state, f) ? 12 : 6) || itilmez(state, f) || itmeKisalma(state, f) >= 5) continue;
     const cmd: Command = { type: 'shove', actorId: actor.id, targetId: f.id, effect: 'push' };
     if (tryCmd(state, actor, cmd).ok) return cmd;
   }
