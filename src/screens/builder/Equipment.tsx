@@ -20,7 +20,7 @@ import { sheetArmorProficient, attunementCount, maxAttuned, type CharacterSheet 
 import { masteryOptions, masteryRight, masteryText, weaponMasteryId, weaponProficient } from '../../rules/mastery';
 import { offHandOptionProblem, offHandProblem } from '../../rules/hands';
 import { bindableItem, eligibleWeaponsOf } from '../../rules/itemBinding';
-import { cikar, esyaSil, esyaTabani, girdiAdi, giyilenler, kusan, kusanmaSatirlari, kusanmaTuru, kusanmaTuruAd, kusanmaYamasi, kusanmaYetkin, silahGirdileri, tabanAdaylari, uyumDolu, type KusanmaSatiri } from '../../rules/kusanma';
+import { cikar, esyaSil, esyaTabani, girdiAdi, giyilenler, ikiElliler, kalkanaYerAc, kusan, kusanmaSatirlari, kusanmaTuru, kusanmaTuruAd, kusanmaYamasi, kusanmaYetkin, silahGirdileri, tabanAdaylari, uyumDolu, type KusanmaSatiri } from '../../rules/kusanma';
 import { kusanili } from '../../rules/kusanmaHook';
 import { framedStone, isFrame, isSlotItem, muhurSlot, MUHUR_YUVALARI, slotAllowsBind, type MuhurYuva } from '../../rules/sigilSlot';
 import { getClass } from '../../data';
@@ -85,7 +85,9 @@ export function EquipmentStep({ sheet: s, set, carryRule, eskiEsya = [] }: { she
   const cls = getClass(s.classId);
   // Görev KUSANMA: giyilen büyülü zırh tabanının kurallarıyla, kendi adıyla.
   const giy = giyilenler(s);
-  const uygula = (next: CharacterSheet) => set(kusanmaYamasi(next));
+  /** Kalkan alınınca çantaya konan iki elli silahlar (nedeni yazar). */
+  const [birakilan, setBirakilan] = useState<string[]>([]);
+  const uygula = (next: CharacterSheet) => { const x = kalkanaYerAc(s, next); setBirakilan(x.birakilan); set(kusanmaYamasi(x.sheet)); };
   const chosenArmor = armor.find((a) => a.name === kusanili(s).armorName);
   const kind = chosenArmor?.type ?? 'none';
   const right = masteryRight(s);
@@ -102,7 +104,7 @@ export function EquipmentStep({ sheet: s, set, carryRule, eskiEsya = [] }: { she
   const toggleShield = () => {
     if (!s.shield && !trained('shield')) { setPending({ shield: true }); return; }
     setPending(null);
-    if (giy.kalkan) uygula(cikar(s, giy.kalkan.name)); else set({ shield: !s.shield, ...(!s.shield ? { offHand: undefined } : {}) });
+    if (giy.kalkan) uygula(cikar(s, giy.kalkan.name)); else uygula({ ...s, shield: !s.shield, ...(!s.shield ? { offHand: undefined } : {}) });
   };
   /** Büyülü silah, zırh ya da kalkan ekler; eğitimi olmayan zırh ve kalkan önce sorulur. */
   const buyuluSec = (it: Item) => {
@@ -153,7 +155,7 @@ export function EquipmentStep({ sheet: s, set, carryRule, eskiEsya = [] }: { she
 
   // Büyülü Light silah da yan ele alınır (kendi adıyla).
   const handOptions = silahGirdileri(s).map(girdiAdi).filter((ad) => offHandOptionProblem(s, ad) === null);
-  const ikiElli = silahGirdileri(s).filter((x) => { const w = weapons.find((y) => y.name === x.name); return !!(w?.twoHanded || x.ikiEl) && !w?.twoHandedUnlessMounted; }).map(girdiAdi);
+  const ikiElli = ikiElliler(s);
 
   /** Türü seçilen büyülü silah ya da zırh (Weapon, +1; Armor of Resistance). */
   const tabanSecici = (it: Item) => {
@@ -247,7 +249,7 @@ export function EquipmentStep({ sheet: s, set, carryRule, eskiEsya = [] }: { she
             <div className="warn armor-confirm" role="alertdialog" aria-label={pending.shield ? W.shieldConfirm : W.armorConfirm}>
               <p>⚠ {pending.shield ? W.shieldConfirm : W.armorConfirm}</p>
               <button type="button" onClick={() => {
-                if (pending.esya) uygula(kusan(s, pending.esya)); else if (pending.shield) set({ shield: true, offHand: undefined }); else if (pending.armorName) uygula(kusan(s, pending.armorName));
+                if (pending.esya) uygula(kusan(s, pending.esya)); else if (pending.shield) uygula({ ...s, shield: true, offHand: undefined }); else if (pending.armorName) uygula(kusan(s, pending.armorName));
                 setPending(null);
               }}>{W.wearAnyway}</button>
               <button type="button" onClick={() => setPending(null)}>{L.common.cancel}</button>
@@ -257,6 +259,7 @@ export function EquipmentStep({ sheet: s, set, carryRule, eskiEsya = [] }: { she
           {!sheetArmorProficient(s, chosenArmor?.type) && <p className="warn armor-warn">{W.armorUntrained}</p>}
           {s.shield && !trained('shield') && <p className="warn armor-warn">{W.shieldUntrained}</p>}
           {/* Görev TE99: kalkan + Two-Handed silah (savaşta kural sürümü 99+ saldırı yok; Lance binekte serbest). */}
+          {s.shield && birakilan.some((n) => s.canta?.includes(n)) && <p className="limit-note" role="status">{W.shieldDropped(birakilan.map((n) => satirlar.canta.find((x) => x.ad === n)).map((x, i) => (x ? satirGorunumu(sahip, x).ad : birakilan[i])).join(', '))}</p>}
           {s.shield && ikiElli.length > 0 && (
             <p className="warn armor-warn">{W.shieldTwoHanded(ikiElli.join(', '))}</p>
           )}

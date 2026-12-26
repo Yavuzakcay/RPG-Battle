@@ -14,7 +14,8 @@ import { bonusesOf } from '../rules/backgrounds';
 import { masteryOptions, masteryRight, sheetWeaponProficient, weaponMasteryId } from '../rules/mastery';
 import { CURRENT_RULES } from '../battle/ruleVersion';
 import { bookPicks } from '../battle/create';
-import { esyaSil, girdiAdi, kusan, silahGirdileri, yuvaDuzelt } from '../rules/kusanma';
+import { esyaSil, girdiAdi, ikiElliler, kusan, silahGirdileri, yuvaDuzelt } from '../rules/kusanma';
+import { kusanili } from '../rules/kusanmaHook';
 import { sinifSilahiMi, sinifSilahi, sinifSilahiOnerisi, sinifSilahiSigar, sinifSilahlari, yadigarDonanimi } from '../rules/altSinifEsya';
 import { metamagicProblem } from '../battle/sorcerer';
 import type { BattleState, Combatant } from '../battle/types';
@@ -39,7 +40,7 @@ const SPARE_ARMOR = data.yedekZirh as string[];
 const SKILL_PRIO = data.beceriOnceligi as unknown as Record<string, string[]>;
 const MASTERY_PRIO = data.ustalikOnceligi.sira as string[];
 const METAMAGIC_PRIO = data.metamagicOnceligi.sira as string[];
-const INVOCATION_PRIO = data.invocationOnceligi as unknown as { genel: string[]; altSinif: Record<string, string[]> };
+const INVOCATION_PRIO = data.invocationOnceligi as unknown as { genel: string[]; altSinif: Record<string, string[]>; haric: Record<string, string[]> };
 const SPELL_PRIO = data.buyuOnceligi as Record<string, string[]>;
 /** ARAYUZ-SADE-2: soyu isteğe bağlı türde önerilen kültür, Fighting Style önerisi, Human Versatile öneri sırası (veride). */
 const KULTUR = data.kultur as unknown as Record<string, string>;
@@ -405,7 +406,7 @@ function recommendedInvocations(s: CharacterSheet, known: () => string[], keep: 
   const arms = elde.length ? elde : recommendedKit(s.classId, s).weapons;
   /** Kayda yazılacak değer (`kimlik` ya da `kimlik:seçim`); ön koşul tutmuyorsa null. */
   const entry = (v: Invocation): string | null => {
-    if (v.status === 'none' || v.minLevel > ownLevel(s)) return null;
+    if (INVOCATION_PRIO.haric[s.subclassId ?? '']?.includes(v.id) || v.status === 'none' || v.minLevel > ownLevel(s)) return null;
     if (v.repeatable === 'feat') { const f = TUR_FEAT.find((id) => id !== originFeatOf(s) && !featTaken(s, id)); return f ? `${v.id}:${f}` : null; }
     if (v.repeatable) { const best = eligibleCantrips(v, names).sort((a, b) => rank(a) - rank(b))[0]; return best ? `${v.id}:${best}` : null; }
     if (v.effect?.rituals) {
@@ -725,8 +726,7 @@ export function withRecommendedAsi(sheet0: CharacterSheet, only?: ReadonlySet<st
     const cls = slot.classId ? { classId: slot.classId } : {};
     // ARAYUZ-SADE-2: boş Fighting Style yuvasına verideki sıradan henüz alınmamış ilki (`onerilen-baslangic.json` `stil`).
     if (slot.kind === 'style') {
-      const prio = STIL[slot.classId ?? sheet.classId];
-      const next = [...(Array.isArray(prio) ? prio : []), ...styleFeats].find((id) => isStyleChoice(id) && !featTaken({ ...sheet, advancements: list }, id));
+      const next = [...(ikiElliTutar(sheet) ? STIL.ikiElli ?? [] : []), ...(STIL[slot.classId ?? sheet.classId] ?? []), ...styleFeats].find((id) => isStyleChoice(id) && !featTaken({ ...sheet, advancements: list }, id));
       if (next) list = [...list, { level: slot.level, featId: next, ...cls }];
       continue;
     }
@@ -741,6 +741,22 @@ export function withRecommendedAsi(sheet0: CharacterSheet, only?: ReadonlySet<st
     if (ab) list = [...list, { level: slot.level, featId: ASI_FEAT, abilities: { [ab]: 2 }, ...cls }];
   }
   return list.length === (sheet.advancements ?? []).length ? sheet : { ...sheet, advancements: list };
+}
+
+/** Elinde iki elli yakın dövüş silahı var mı (kalkansız): Fighting Style önerisi ona göre. */
+const ikiElliTutar = (s: CharacterSheet): boolean => !kusanili(s).shield && ikiElliler(s).some((ad) => !weapons.find((w) => w.name === silahGirdileri(s).find((x) => girdiAdi(x) === ad)?.name)?.ranged);
+/** ALT-SINIF-ESYA: silah değişince dokunulmamış Fighting Style önerisi yenisine geçer (oyuncunun seçtiği stil kalır). */
+function refitStil(before: SavedCharacter, after: SavedCharacter): SavedCharacter {
+  const [a, b] = [before.sheet, after.sheet];
+  if (a.classId !== b.classId || ikiElliTutar(a) === ikiElliTutar(b)) return after;
+  const stiller = (s: CharacterSheet) => (s.advancements ?? []).filter((x) => isStyleChoice(x.featId));
+  const oneri = (s: CharacterSheet) => stiller(withRecommendedAsi({ ...s, advancements: (s.advancements ?? []).filter((x) => !isStyleChoice(x.featId)) }));
+  const id = (l: Advancement[]) => l.map((x) => x.featId).join();
+  // Bu elle bu seviyede eski silaha önerilecek olan duruyorsa oyuncu dokunmamıştır.
+  const eskiSilahla = oneri({ ...b, weapons: a.weapons, itemNames: a.itemNames, canta: a.canta, esyaTaban: a.esyaTaban, armorName: a.armorName, shield: a.shield });
+  const elde = stiller(b);
+  if (!elde.length || id(elde) !== id(eskiSilahla)) return after;
+  return { ...after, sheet: { ...b, advancements: [...(b.advancements ?? []).filter((x) => !isStyleChoice(x.featId)), ...oneri(b)] } };
 }
 
 /** UNUTULANLAR-1: Epic Boon yuvasına verideki sıradan ön koşulu tutan, alınmamış ilk boon; +1 sınıfın ilk uygun yeteneğine (tavan 30). */
@@ -857,14 +873,15 @@ export function afterStep(before: SavedCharacter, son: SavedCharacter, suggest: 
   const yuva = yuvaDuzelt(son.sheet), after = yuva.sheet === son.sheet ? son : { ...son, sheet: yuva.sheet };
   const changed = slotShape(before.sheet) !== slotShape(after.sheet);
   const c = settleAdvancements(suggest ? refitSpells(before, refitKit(before, after)) : after, changed);
-  if (!suggest || !changed) return c;
+  if (!suggest) return c;
+  if (!changed) return refitStil(before, c);
   const old = new Set(sheetAdvancementSlots(before.sheet).map((x) => advSlotKey(before.sheet, x)));
   const was = fitAdvancements(after.sheet, { strict: true });
   const lost = new Set(was.loose.map((a) => `${a.classId ?? after.sheet.classId}:${a.level}`));
   const only = new Set(sheetAdvancementSlots(c.sheet).filter((x) => !old.has(advSlotKey(c.sheet, x)) || lost.has(`${x.classId ?? c.sheet.classId}:${x.level}`))
     .map((x) => advSlotKey(c.sheet, x)));
   const sheet = withRecommendedAsi(c.sheet, only);
-  return sheet === c.sheet ? c : settleAdvancements({ ...c, sheet });
+  return refitStil(before, sheet === c.sheet ? c : settleAdvancements({ ...c, sheet }));
 }
 
 // ------------------------------------------------------------------ SD11: açık "Önerilen" etiketi ve toplu doldur/temizle

@@ -86,6 +86,24 @@
         {
           "kosul": {
             "altSinif": [
+              "pehlivan",
+              "samuray",
+              "sancaktar",
+              "imza_imparator",
+              "hissi-kablel"
+            ],
+            "yetenek": "str"
+          },
+          "zirh": "Chain Mail",
+          "kalkan": false,
+          "silahlar": [
+            "Halberd",
+            "Javelin"
+          ]
+        },
+        {
+          "kosul": {
+            "altSinif": [
               "sahin-gozlu"
             ],
             "yetenek": "str"
@@ -133,12 +151,25 @@
     },
     "paladin": {
       "zirh": "Chain Mail",
-      "kalkan": true,
+      "kalkan": false,
       "silahlar": [
-        "Longsword",
+        "Greatsword",
         "Javelin"
       ],
       "setler": [
+        {
+          "kosul": {
+            "altSinif": [
+              "imza_hizir"
+            ]
+          },
+          "zirh": "Chain Mail",
+          "kalkan": true,
+          "silahlar": [
+            "Quarterstaff",
+            "Javelin"
+          ]
+        },
         {
           "kosul": {
             "yetenek": "dex"
@@ -347,12 +378,17 @@
     ]
   },
   "invocationOnceligi": {
-    "_aciklama": "Görev ONERI-ROL: Eldritch Invocation öneri sırası (kimlikler). Ön koşulu (seviye, gereken Invocation, cantrip, pact silahı) tutmayan atlanır; gereken Invocation zincirle birlikte seçilir. altSinif: o alt sınıfın önceliği genelden önce. Yazılmayanlar SRD sırasıyla sona.",
+    "_aciklama": "Görev ONERI-ROL: Eldritch Invocation öneri sırası (kimlikler). Ön koşulu (seviye, gereken Invocation, cantrip, pact silahı) tutmayan atlanır; gereken Invocation zincirle birlikte seçilir. altSinif: o alt sınıfın önceliği genelden önce. Yazılmayanlar SRD sırasıyla sona. ALT-SINIF-ESYA: Pact of the Blade, Eldritch Blast'i güçlendirenlerin ardından; kendi asasını taşıyan paradoks ve muhterem'e önerilmez (`haric`: alt sınıf → önerilmeyenler).",
+    "haric": {
+      "paradoks": ["pact-of-the-blade"],
+      "muhterem": ["pact-of-the-blade"]
+    },
     "genel": [
       "agonizing-blast",
+      "repelling-blast",
+      "pact-of-the-blade",
       "pact-of-the-tome",
       "eldritch-mind",
-      "repelling-blast",
       "fiendish-vigor",
       "devils-sight",
       "gift-of-the-protectors",
@@ -382,7 +418,10 @@
     "human": "tenhausser"
   },
   "stil": {
-    "_aciklama": "ARAYUZ-SADE-2: Fighting Style yuvalarının önerilen feat'leri sırayla (sınıf → feat kimlikleri; Fighting Style kategorisinde olmalı). Gladyatör (kimlik `champion`) gibi ikinci yuva alan alt sınıfta sıradaki alınmamış feat önerilir.",
+    "_aciklama": "ARAYUZ-SADE-2: Fighting Style yuvalarının önerilen feat'leri sırayla (sınıf → feat kimlikleri; Fighting Style kategorisinde olmalı). Gladyatör (kimlik `champion`) gibi ikinci yuva alan alt sınıfta sıradaki alınmamış feat önerilir. ALT-SINIF-ESYA: elinde iki elli yakın dövüş silahı varsa önce `ikiElli`.",
+    "ikiElli": [
+      "great-weapon-fighting"
+    ],
     "fighter": [
       "defense",
       "archery"

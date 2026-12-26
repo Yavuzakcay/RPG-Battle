@@ -77,7 +77,7 @@ export function savasSahibi(s: CharacterSheet): EsyaSahibi & { zirh?: string; du
 /** Önerilen donanıma eklenecek yadigâr silahları (ad) ve kalkanı; yetkin ya da eğitimli değilse yok. */
 export function yadigarDonanimi(s: CharacterSheet): { silahlar: string[]; kalkan: boolean } {
   const l = yadigarlar(s).filter((y) => y.oner !== false);
-  const sil = l.flatMap((y) => { const w = weapons.find((x) => x.id === y.taban[0]); return w && sheetWeaponProficient(s, w) ? [w.name] : []; });
+  const sil = l.flatMap((y) => { const w = y.taban.map((id) => weapons.find((x) => x.id === id)).find((x) => x && sheetWeaponProficient(s, x)); return w ? [w.name] : []; });
   return { silahlar: [...new Set(sil)], kalkan: l.some((y) => y.taban[0] === 'shield') && sheetArmorProficient(s, 'shield') };
 }
 

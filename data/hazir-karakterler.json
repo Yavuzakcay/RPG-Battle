@@ -1396,6 +1396,7 @@
    ],
    "kalkan": false,
    "silah": ["Greatsword", "Javelin"],
+   "sinifSilahi": "Greatsword",
    "ustalik": [
     ["greatsword", 1],
     ["javelin", 1]
@@ -1455,14 +1456,13 @@
      { "ad": "Potion of Climbing" }
     ],
     "olagandisi": [
-     { "ad": "Weapon, +1", "taban": "Greatsword" },
      { "ad": "Cloak of Protection" },
      { "ad": "Potion of Resistance (radiant)" },
-     { "ad": "Pipes of Haunting" }
+     { "ad": "Pipes of Haunting" },
+     { "ad": "Goggles of Night" }
     ],
     "nadir": [
      { "ad": "Armor, +1", "taban": "zirh" },
-     { "ad": "Wand of Fear" },
      { "ad": "Potion of Invulnerability" }
     ],
     "cokNadir": [

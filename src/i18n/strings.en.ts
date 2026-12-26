@@ -1098,6 +1098,7 @@ export const en: Strings = {
       armorConfirm: 'You lack training with this armor: you can\'t cast spells, and you have Disadvantage on Strength and Dexterity D20 Tests.',
       shieldConfirm: 'You lack training with this Shield: you don\'t gain its AC bonus.',
       wearAnyway: 'Wear it anyway',
+      shieldDropped: (names: string) => `A Shield takes one hand and ${names} needs both: put in the backpack.`, shieldDrops: (names: string) => `A Shield takes one hand: ${names} goes in the backpack.`,
       shieldTwoHanded: (names: string) => `⚠ You can't attack with a Two-Handed weapon while holding a Shield: ${names}.`,
       armorUntrained: '⚠ You lack training with this armor: Disadvantage on Strength and Dexterity D20 Tests (attacks, saves, checks) and you can\'t cast spells.',
       shieldUntrained: '⚠ You lack Shield training: the Shield gives no AC.',

@@ -809,6 +809,7 @@ export const TR_EXTRA = {
       wearAnyway: 'Yine de kuşan',
       armorUntrained: '⚠ Bu zırhta eğitimin yok: Güç ve Çeviklik d20 testleri (saldırı, save, kontrol) dezavantajlı, büyü yapılamaz.',
       shieldUntrained: '⚠ Kalkan eğitimin yok: kalkan AC vermez.',
+      shieldDropped: (names: string): string => `Kalkan bir elini doldurur, ${names} iki elle tutulur: çantaya kondu.`, shieldDrops: (names: string): string => `Kalkan bir elini doldurur: ${names} çantaya girer.`,
       shieldTwoHanded: (names: string): string => `⚠ Kalkan takılıyken iki elli silahla saldırılamaz (SRD: Two-Handed): ${names}.`,
       itemKinds: { silah: 'Silahlar', zirh: 'Zırhlar', kalkan: 'Kalkanlar', tuketilebilir: 'Tüketilebilir', aksesuar: 'Aksesuar ve takı', sihirli: 'Sihirli eşyalar', calgi: 'Çalgılar', arac: 'Araç gereç' } as Record<string, string>,
       itemTiers: { siradan: 'Sıradan', olagandisi: 'Olağandışı', nadir: 'Nadir', cokNadir: 'Çok nadir', efsanevi: 'Efsanevi' } as Record<string, string>,

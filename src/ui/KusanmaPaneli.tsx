@@ -4,7 +4,7 @@
  */
 import type { CharacterSheet } from '../rules/stats';
 import { maxAttuned } from '../rules/stats';
-import { cikar, kusan, kusanmaSatirlari, kusanmaTuruAd, kusanmaYetkin, uyumDolu, type KusanmaSatiri } from '../rules/kusanma';
+import { ikiElliler, kusanmaIsle, kusanmaSatirlari, kusanmaTuruAd, kusanmaYetkin, uyumDolu, type KusanmaSatiri } from '../rules/kusanma';
 import { takmaEngeli } from '../rules/takmaKosulu';
 import type { SavedCharacter } from '../rules/builder';
 import { t } from '../i18n';
@@ -15,13 +15,12 @@ import { AltSinifEsyan } from './YadigarKarti';
 import { takmaMetni } from './takmaMetni';
 import { useTasNotu } from './tasNotu';
 
-/** Karta işlenecek yeni sayfa (düz zırh da çantada saklanır). */
-export const kusanmaIsle = (s: CharacterSheet, ad: string, giy: boolean): CharacterSheet => (giy ? kusan(s, ad, { duzSakla: true }) : cikar(s, ad));
-
 export function KusanmaPaneli(props: { sheet: CharacterSheet; onIslem: (ad: string, giy: boolean) => void; kapali?: string | null }) {
   const W = t().builder.wiz, { sheet: s } = props;
   const { ustunde, canta } = kusanmaSatirlari(s);
   const taslar = useTasNotu(s), sahip = esyaSahibi(s), cuppe = cuppeGorunumu(sahip);
+  // Kalkan alınca bırakılacak iki elli silahlar: nedeni düğmenin yanında yazar.
+  const ikiElli = ustunde.some((x) => x.tur === 'kalkan') ? [] : ikiElliler(s).map((ad) => { const x = ustunde.find((y) => y.ad === ad); return x ? satirGorunumu(sahip, x).ad : ad; });
   const satir = (x: KusanmaSatiri, i: number, giy: boolean) => {
     const g = satirGorunumu(sahip, x);
     const engel = giy && x.it ? takmaEngeli(s, x.it) : null;
@@ -34,6 +33,7 @@ export function KusanmaPaneli(props: { sheet: CharacterSheet; onIslem: (ad: stri
         <span className="eq-main"><b>{g.ad}</b><small>{g.deger}</small>
           {engel && <small className="error">{takmaMetni(engel)}</small>}
           {dolu && <small className="error">{W.attuneFull(maxAttuned(s))}</small>}
+          {giy && x.tur === 'kalkan' && !engel && ikiElli.length > 0 && <small>{W.shieldDrops(ikiElli.join(', '))}</small>}
           {egitimsiz && !engel && <small className="error">{x.tur === 'kalkan' ? W.shieldConfirm : W.armorConfirm}</small>}</span>
         {x.tur !== 'tas' && <button type="button" className="ghost" data-testid={giy ? 'kusan' : 'cikar'} disabled={dolu || !!engel || !!props.kapali} title={props.kapali ?? undefined}
           aria-label={giy ? W.equipNamed(g.ad) : W.toBag(g.ad)} onClick={() => props.onIslem(x.ad, giy)}>{giy ? W.equip : W.unequip}</button>}

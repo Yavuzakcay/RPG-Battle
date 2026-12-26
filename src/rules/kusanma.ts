@@ -410,6 +410,17 @@ const birak = (s: CharacterSheet, ad: string): CharacterSheet => {
   return out;
 };
 
+/** Kalkan tutarken kullanılamayan (Two-Handed) eldeki silahlar; Lance binekte tek elle olduğundan sayılmaz. */
+export const ikiElliler = (s: CharacterSheet): string[] => silahGirdileri(s)
+  .filter((x) => { const w = weapons.find((y) => y.name === x.name); return !!(w?.twoHanded || x.ikiEl) && !w?.twoHandedUnlessMounted; }).map(girdiAdi);
+/** Görev ALT-SINIF-ESYA: `eski` hâlden `yeni`ye geçerken kalkan alındıysa iki elli silahlar çantaya konur (kullanıcı kararı: tek dokunuş). */
+export function kalkanaYerAc(eski: CharacterSheet, yeni: CharacterSheet): { sheet: CharacterSheet; birakilan: string[] } {
+  const birakilan = !kusanmaGorunumu(eski).shield && kusanmaGorunumu(yeni).shield ? ikiElliler(yeni) : [];
+  return { sheet: birakilan.reduce(cikar, yeni), birakilan };
+}
+/** Karakter kartında ve Akın'da kuşan / çıkar: düz zırh da çantada saklanır, kalkan alınca iki elli silah bırakılır. */
+export const kusanmaIsle = (s: CharacterSheet, ad: string, giy: boolean): CharacterSheet => (giy ? kalkanaYerAc(s, kusan(s, ad, { duzSakla: true })).sheet : cikar(s, ad));
+
 /** Kuşanılan silahı, zırhı ya da kalkanı çantaya koyar. Düz zırh ve silah da ad ile. */
 export const cikar = (raw: CharacterSheet, ad: string): CharacterSheet => oturt(cikar0(raw, ad));
 function cikar0(raw: CharacterSheet, ad: string): CharacterSheet {

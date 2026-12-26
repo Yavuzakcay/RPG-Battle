@@ -4,7 +4,7 @@
  * Kurallar `data/yolculuk/ayarlar.json`: saat sayacı, kısa/uzun dinlenme (SRD 5.2.1 Resting), kısa dinlenme sınırı ve
  * Kolay'da 1 HP ile kalkma (ev kuralları), ganimet (altın + iksir), kilometre taşı ya da XP ile seviye.
  */
-import { cikar, esyaKazan, esyasiVar, kusan, kusanmaSatirlari, uyumDolu } from '../rules/kusanma';
+import { esyaKazan, esyasiVar, kusanmaIsle, kusanmaSatirlari, uyumDolu } from '../rules/kusanma';
 import { takmaEngeli } from '../rules/takmaKosulu';
 import ayar from '../../data/yolculuk/ayarlar.json';
 import { rollDice, rollTag, type Rng } from '../rules/dice';
@@ -302,7 +302,7 @@ export function reduceJourney(s: JourneyState | null, e: JourneyEvent): JourneyS
     case 'item_equipped':
       return { ...s, party: s.party.map((m) => {
         if (m.id !== e.memberId) return m;
-        const sheet = e.giy ? kusan(m.sheet, e.item, { duzSakla: true }) : cikar(m.sheet, e.item);
+        const sheet = kusanmaIsle(m.sheet, e.item, e.giy);
         // Can tavanı düşerse (CON artıran zırh çıkarsa) can da tavana iner.
         return { ...m, sheet, status: { ...m.status, hp: Math.min(m.status.hp, fullStatus(sheet).hp) } };
       }) };
