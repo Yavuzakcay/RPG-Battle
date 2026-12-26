@@ -13,7 +13,7 @@ import { sheetFoeCombatant } from './sheetFoe';
 import { yoldasSavascisi } from './yoldas';
 import type { Yoldas } from '../rules/yoldas';
 import type { CharacterStatus } from '../rules/characterRest';
-import { combatantFromMonster, combatantFromSheet, defaultRuleVersion, startBattle, type BattleEvent, type BattleState, type Combatant } from '../battle';
+import { applyEvents, combatantFromMonster, combatantFromSheet, defaultRuleVersion, startBattle, type BattleEvent, type BattleState, type Combatant } from '../battle';
 import type { Monster } from '../data';
 import { getMap, resolveMapChoice, type BattleMap } from '../map/maps';
 import { gargantuanRoomAt, yeniIzgara as yeniIzgaraOf } from '../battle/gargantuanRoom';
@@ -25,6 +25,7 @@ import { costsFrom, distance, hexKey, type Offset } from '../rules/hex';
 import { enterCost, haritaZemini, terrainOf } from '../map/terrain';
 import { isRiskyHex, ruleHex, ruleOf, trapHexes } from '../battle/maprules';
 import { bodyAt, isMultiHex } from '../battle/body';
+import { bekliyorNotu, girisBoylari, yoldasGirisi, yoldassizBaslangic } from '../battle/yoldasYeri';
 import { swimSpeedAt } from '../battle/srdD1';
 import { deepWaterHex } from '../battle/underwaterCore';
 import { isMultiSize } from '../rules/footprint';
@@ -32,6 +33,7 @@ import type { DiceRoll, DragonWakeMode, Goals, GroupState } from '../battle/type
 import { isRecording, type DiceMode } from '../rules/manualDice';
 import type { CharacterSheet } from '../rules/stats';
 import { teslimOldu } from '../battle/teslimSurum';
+import { describeEvents } from '../ui/log';
 import { GM_CONTEXT, createSession, diceRoll, dispatch, type Session } from '../ui/session';
 
 /** GM'in elle tanımladığı canavar (tek saldırılı). */
@@ -294,7 +296,24 @@ function preferred(zone: Offset[], orta = 3): Offset[] {
  * olarak düşmanlardan en uzak, partinin bölgesinden yürüyerek ulaşılabilen, tehlikesiz
  * (alev, batak, buz, tuzak olmayan) altıgenlere; istenirse haritanın ortasına.
  */
-export function createMapBattle(
+export function createMapBattle(participants: Combatant[], choice: Parameters<typeof haritaKurulumu>[1], rng: Rng): Session {
+  const ilk = haritaKurulumu(participants, choice, rng);
+  const { bekleyen } = ilk;
+  if (!bekleyen.length) return ilk.session;
+  // Görev YOLDAS-SIGMA: haritaya sığmayan yoldaş savaşa girmez: aynı başlangıç (aynı inisiyatif) onsuz yerleşir, günlük söyler.
+  const state = yoldassizBaslangic(ilk.start.state, bekleyen);
+  const son = haritaKurulumu(participants, choice, rng, { state, events: ilk.start.events.map((e) => (e.type === 'battle_started' ? { ...e, state } : e)) });
+  return olayEkle(son.session, bekleyen.map((c) => ({ type: 'map_note', text: bekliyorNotu(c.name) })));
+}
+
+/** Kurulumda oturuma olay ekler (durum, günlük). */
+function olayEkle(s: Session, events: BattleEvent[]): Session {
+  const state = applyEvents(s.state, events);
+  return { ...s, state, events: [...s.events, ...events], lines: [...s.lines, ...describeEvents(events, state)] };
+}
+
+/** `createMapBattle`'ın kurulumu; `hazir`: atılmış başlangıç (yeni inisiyatif atılmaz). `bekleyen`: haritaya sığmayan yoldaşlar. */
+function haritaKurulumu(
   participants: Combatant[],
   choice: {
     /** Kuyruk 19: aynalama yalnızca kural sürümü < 16 (eski sim/test); yeni savaşta yok sayılır. */
@@ -330,11 +349,12 @@ export function createMapBattle(
     weatherIndoor?: boolean;
   },
   rng: Rng,
-): Session {
+  hazir?: ReturnType<typeof startBattle>,
+): { session: Session; bekleyen: Combatant[]; start: ReturnType<typeof startBattle> } {
   const resolved = resolveMapChoice(choice.mapId, choice.variantId);
   choice = { ...choice, mapId: resolved.id, variantId: resolved.variantId, mirrored: defaultRuleVersion() < 16 && !!choice.mirrored };
   const map = getMap(choice.mapId, { mirrored: choice.mirrored, variantId: choice.variantId, izgara: yeniIzgara() });
-  const { state, events } = startBattle('harita', map.environmentId, participants, rng, {
+  const start = hazir ?? startBattle('harita', map.environmentId, participants, rng, {
     map: {
       id: choice.mapId, variantId: choice.variantId, mirrored: choice.mirrored,
       ...(choice.options ? { options: choice.options } : {}), ...(choice.civilians !== undefined ? { civilians: choice.civilians } : {}),
@@ -358,6 +378,7 @@ export function createMapBattle(
     ...(choice.multiHex !== undefined ? { multiHex: choice.multiHex } : {}),
     ...(choice.yz ? { yz: choice.yz } : {}),
   });
+  const { state, events } = start;
   // İnisiyatif zarları (kaydedici Rng ile kurulduysa): animasyon ve elle girilen zarların kaydı için.
   const rolled = isRecording(rng) ? rng.groups() : [];
   let session = createSession(state, rolled.length ? [...events, { type: 'dice_rolled', rolls: rolled.map(diceRoll) }] : events);
@@ -387,23 +408,28 @@ export function createMapBattle(
   const multi = !!session.state.multiHex;
   const all = Object.values(session.state.combatants);
   const sirali = multi ? [...all].sort((a, b) => bodyAt(session.state, b, { col: 0, row: 0 }).length - bodyAt(session.state, a, { col: 0, row: 0 }).length) : all;
-  // Görev YOLDAS-SAVAS: yoldaş en son: büyük gövdesi karakterlerin yerini almaz; bölgede yer yoksa en yakın boş yere (Game Master bağlamıyla).
-  const order = [...sirali.filter((c) => !c.yoldas), ...sirali.filter((c) => c.yoldas)];
-  for (const c of order) {
+  // Görev YOLDAS-SAVAS: yoldaş en son: büyük gövdesi karakterlerin yerini almaz.
+  for (const c of sirali) {
+    if (c.yoldas) continue;
     const zone = zones[c.side];
     // v2 (3 ft): kalabalık düşman bölgeden daha uzağa (30 ft) taşabilir; karşı tarafın bölgesine konmaz.
     const yakin = map.izgara === 2 ? nearZone(session.state, zone, 10, zones[c.side === 'party' ? 'enemies' : 'party']) : null;
     const list = yakin ? [...zone, ...yakin] : multi && isMultiHex(session.state, c) ? [...zone, ...nearZone(session.state, zone)] : zone;
-    const yoldasYeri = c.yoldas ? nearZone(session.state, zone, 99, zones.enemies) : [];
     if (choice.suda?.has(c.id) && placeAt(c.id, suYerleri(session.state, zone, zones.party), suYerleri(session.state, zone, zones.party))) continue;
     if (c.asleep && sleeping) placeAt(c.id, [ruleHex(session.state, sleeping.at)]);
-    else if (c.yoldas) placeAt(c.id, [...zone, ...yoldasYeri], [...(choice.partyStart ?? []), ...yoldasYeri]);
     else if (!c.civilian) placeAt(c.id, list, c.side === 'party' ? choice.partyStart : undefined);
   }
+  // Görev YOLDAS-SIGMA: boyu değişmeyen yoldaşlar önce (irisi başta), Size Shift'i olan kalan yere sığdığı en büyük boyda.
+  const yoldaslar = sirali.filter((c) => c.yoldas).map((c) => ({ c, boylar: girisBoylari(session.state, c) })).sort((a, b) => Number(a.boylar.length > 1) - Number(b.boylar.length > 1));
+  const bekleyen = yoldaslar.filter(({ c }) => {
+    const g = yoldasGirisi(session.state, session.state.combatants[c.id] ?? c, zones.party, nearZone(session.state, zones.party, 99, zones.enemies));
+    if (g.at) session = olayEkle(session, g.events);
+    return !g.at;
+  }).map(({ c }) => c);
   // Kalan masumlar (elle eksik bırakılanlar dahil) seçilen moda göre.
   const spots = civilianSpots(session.state, placement === 'manual' ? 'far' : placement, choice.civilianSeed ?? 1);
   for (const c of unplaced) placeAt(c.id, spots);
-  return { ...session, error: null };
+  return { session: { ...session, error: null }, bekleyen, start };
 }
 
 /**

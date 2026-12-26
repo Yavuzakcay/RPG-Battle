@@ -45,6 +45,15 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Çizim:** renk başına tek çizim, dört yaş da onu kullanır; dosya boyu yaşa göre (256/384/512/768). Kesim `node scripts/ejderha-jeton.mjs --uyku` (uyanıklarla aynı çekirdek). Eski sekiz piksel dosya git dışı `assets-ham/_yedek/ejderha-uyku-eski/` altında; ham görsel depoda değil.
 - **Haritada boy:** yatan figür kendi kutusuyla çizilir (tutsak ejderha gibi, `data/jeton-figur.json`). Uzunluk uyanığın 1,25 katı (`olcu.uykuBuyut`; yavruda 1,05): baş boyları eşitleniyor. Ayak izi, tıklama alanı ve jeton ölçeği değişmedi.
 - **Piksel jeton kalmadı:** `data/canavar-sayfalar.json` `eski` listesi boş; sekiz dosya da yumuşak çizilir.
+## YOLDAS-SIGMA: iri yoldaş dar haritada sessizce kaybolmaz (2026-12-26; kural, kayıt ve oda sürümü aynı)
+
+- **Tek yol:** yoldaşın savaşa girişi `src/battle/yoldasYeri.ts` `yoldasGirisi(state, c, yakin, uzak)`: sığdığı boyu ve yeri bulur, boyunu değiştirir ya da neden giremediğini söyler. Akın, Game Master savaşı ve oda aynı kurulumdan (`createMapBattle`) geçer; savaşın aşamasına bakmadığı için savaş ortasında gelen yoldaş da kullanabilir.
+- **Size Shift'i olan** (veride `resize` yeteneği; bugün Dragon of Hexonia): sığdığı en büyük boyda girer (Gargantuan, Huge, Large, Medium), can ve saldırılar aynı, Size Shift hakkı harcanmaz. "En büyük boy" önce gelir: Kanyon Köprüsü'nde 4 kişiyle Huge olarak karşı yakaya düşebilir, düşmana bitişik olmaz.
+- **Öbür yoldaşlar:** başlangıç alanı, olmazsa en yakın açık yer (düşmana bitişik değil). O da yoksa savaşta bekler; Akın'da savaştan önce üyenin yanında, savaş başında notta ve günlükte yazar. Koşunun ilk haritasında bekleyen varsa savaşa girmeden parti ekranı açılır.
+- **Uyarı** gerçek kurulumun sonucudur; eski tahmin (haritada hiç yer var mı) Akın'dan kalktı. Seçme penceresinde Gargantuan'da "Dar haritalara sığmayabilir".
+- **Menü:** sığmayan boy soluk görünür, nedeni yazar.
+- **Bilerek yapılmadı (kullanıcı kararı):** yapay zekânın yoldaşı büyütüp küçültmesi. Yapay zekânın oynattığı yoldaşın saldırmaması bu işten önce de vardı, düzeltilmedi.
+- Test `src/app/yoldasDarYer.test.ts`: bütün Akın haritaları × 1, 4 ve 6 kişi.
 
 ## HAZIR-24: 1–20. seviye planı hazır 30 karakter (2026-12-26; yalnız arayüz ve veri, kural, kayıt ve oda sürümü aynı)
 
