@@ -1026,7 +1026,7 @@ export const en: Strings = {
       magicPart: 'Magic', magicNone: 'No magic item matches these filters.', baseFilter: 'Base type', tierFilter: 'Rarity', basePickLater: 'your choice of type, picked after adding', showMore: (n: number) => `Show more (${n})`,
       weaponGroups: { kilic: 'Swords', hancer: 'Daggers and sickles', balta: 'Axes and polearms', cekic: 'Maces and hammers', mizrak: 'Spears', asa: 'Staffs', yay: 'Bows and crossbows', diger: 'Other' } as Record<string, string>,
       kusanmaGecis: (list: string) => `Magic armor, shields and weapons are now equipped on their own. ${list}`,
-      tasDondu: (list: string, ad?: string) => `${ad ? `${ad}: ` : ''}back in the bag, its socket is no longer worn: ${list}.`, stoneInBag: 'Seal stone: set it in armor or a shield under "Sockets"',
+      tasDondu: (list: string, ad?: string) => `${ad ? `${ad}: b` : 'B'}ack in the bag, its socket is no longer worn: ${list}.`, stoneInBag: 'Seal stone: set it in armor or a shield under "Sockets"',
       kusanmaCanta: (ad: string, canta: string) => `${ad}: in the backpack: ${canta}.`,
       kusanmaGiydi: (ad: string, esya: string, canta: string) => `${ad}: wearing ${esya}${canta ? `, in the backpack: ${canta}` : ''}.`,
       kusanmaKaldi: (ad: string, zirh: string, canta: string) => `${ad}: still wearing ${zirh}, in the backpack: ${canta}.`,
