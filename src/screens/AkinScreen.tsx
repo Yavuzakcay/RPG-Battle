@@ -14,13 +14,16 @@ import { akinBaslat, akinOturumu, type KosuSecimi } from '../app/akinBattle';
 import { HAZIR_SEVIYELER, HAZIR_VARSAYILAN, hazirParti } from '../app/akinHazir';
 import { KARISIK, akinDereceleri, dereceAnahtari, malekDerecesi, tabloDereceAnahtari } from '../app/akinDerece';
 import { MALEK, MALEK_SIRA, MALEK_TEKLIF_HARITA } from '../app/malekKosusu';
-import { akinKomut, ekOdulEsyalari, enAzZafer, esyaAdaylari, esyaHakki, esyaVer, kazanilanEsyalar, kosuKarakterleri, savasSonu } from '../app/akinKosu';
+import { akinKomut, ekOdulEsyalari, enAzZafer, esyaAdaylari, esyaHakki, esyaVer, gucluYoldasli, kazanilanEsyalar, kosuKarakterleri, savasSonu } from '../app/akinKosu';
 import { durakGorevi } from '../app/akinGorev';
 import { alabilenler, iksirAlabilenler } from '../app/akinOdul';
 import { ayirAkin, clearAkin, clearAkinSavas, loadAkin, loadAkinSavas, saveAkin, saveAkinSavas, type AkinKayit } from '../app/akinSave';
 import { themeLabel } from '../app/diceUnlock';
 import { MAX_PARTY } from '../app/limits';
-import { sheetAvatar } from '../battle/avatar';
+import { gargantuanNoRoom } from '../app/setup';
+import { savedBattleActive } from '../app/saveKey';
+import { yoldasAdi, yoldasCanavari, yoldasGuclu, yoldasKarti } from '../app/yoldas';
+import { monsterAvatar, sheetAvatar } from '../battle/avatar';
 import { items, type Item } from '../data';
 import akin from '../../data/akin.json';
 import { getLang, t } from '../i18n';
@@ -30,6 +33,7 @@ import type { SavedCharacter } from '../rules/builder';
 import { fullStatus } from '../rules/characterRest';
 import { aktifMi } from '../rules/kadro';
 import { uyelikleriOf } from '../rules/odaUyeligi';
+import { kosuYoldasi } from '../rules/yoldas';
 import { AvatarBadge } from '../ui/Avatar';
 import { sheetClassLevel } from '../ui/classLabel';
 import { itemSummary } from '../ui/equipmentText';
@@ -37,6 +41,8 @@ import { describeTr, gucMetni } from '../ui/trDesc';
 import { reducedMotion } from '../ui/effectsSetting';
 import { IconCrown, IconOnslaught } from '../ui/icons';
 import type { Session } from '../ui/session';
+import { YoldasDugmesi } from '../ui/YoldasDugmesi';
+import { YoldasUyarisi } from '../ui/YoldasPanel';
 import { AkinKarti } from './akin/AkinKarti';
 import { BantSecimi, Secim } from './akin/BantSecimi';
 import './akin.css';
@@ -93,7 +99,7 @@ export function AkinScreen(props: {
         {bozuk ? (
           <section className="panel akin-son"><p role="alert">{A.broken}</p><button type="button" onClick={() => { ayirAkin(); sifirla(); }}>{A.clear}</button></section>
         ) : !kayit ? (
-          <Kurulum characters={props.characters.filter(aktifMi)} onStart={(party, secim, hazir) => {
+          <Kurulum characters={props.characters.filter(aktifMi)} onUpdate={(c) => props.onUpdateCharacters(props.characters.map((x) => (x.id === c.id ? c : x)))} onStart={(party, secim, hazir) => {
             const r = akinKomut(null, akinBaslat(party, secim, yeniTohum()), Math.random, hazir ? { hazir: true } : {});
             if (r.ok) savasa(r.kayit); else setError(r.error);
           }} />
@@ -125,7 +131,7 @@ const malekDerece = (): string => {
 };
 
 // ------------------------------------------------------------------ kurulum
-function Kurulum(props: { characters: SavedCharacter[]; onStart: (party: SavedCharacter[], secim: KosuSecimi, hazir: boolean) => void }) {
+function Kurulum(props: { characters: SavedCharacter[]; onUpdate: (c: SavedCharacter) => void; onStart: (party: SavedCharacter[], secim: KosuSecimi, hazir: boolean) => void }) {
   const A = t().akin;
   const H = t().home;
   const [hazir, setHazir] = useState(props.characters.length === 0);
@@ -137,6 +143,9 @@ function Kurulum(props: { characters: SavedCharacter[]; onStart: (party: SavedCh
   const [hazirlar] = useState(() => new Map<number, SavedCharacter[]>());
   const hazirlik = (lv: number) => { const l = hazirlar.get(lv) ?? hazirParti(lv); hazirlar.set(lv, l); return l; };
   const party = hazir ? hazirlik(seviye) : props.characters.filter((c) => secili.includes(c.id));
+  // Görev AKIN-YOLDAS: yoldaş partinin seviyesine ve düşman ölçeğine girmez.
+  const [savas] = useState(() => savedBattleActive());
+  const yoldaslilar = party.flatMap((c) => { const y = kosuYoldasi(c), m = y && yoldasCanavari(y); return m ? [{ c, guclu: yoldasGuclu(m, c.sheet.level) }] : []; });
   const dereceler = akinDereceleri();
   const malek = biyom === MALEK;
   const malekEnIyi = malekDerece();
@@ -175,16 +184,21 @@ function Kurulum(props: { characters: SavedCharacter[]; onStart: (party: SavedCh
       <div className="akin-kadro">
         {(hazir ? party : props.characters).map((c) => {
           const on = hazir || secili.includes(c.id);
+          const odalar = uyelikleriOf(c);
           return (
-            <button key={c.id} type="button" className={`akin-uye${on ? ' on' : ''}`} aria-pressed={on} disabled={hazir}
+            <div key={c.id} className="akin-uye-kutu">
+            <button type="button" className={`akin-uye${on ? ' on' : ''}`} aria-pressed={on} disabled={hazir}
               onClick={() => setSecili((l) => (l.includes(c.id) ? l.filter((x) => x !== c.id) : l.length < MAX_PARTY ? [...l, c.id] : l))}>
               <AvatarBadge avatar={sheetAvatar(c.sheet)} size={44} />
               <span><strong>{c.sheet.name || t().common.unnamed}</strong><small>{sheetClassLevel(c.sheet)}</small></span>
             </button>
+            {!hazir && <YoldasDugmesi c={c} kosu onUpdate={props.onUpdate} kapali={savas ? t().yoldas.savas : null} kilit={odalar.length ? t().yoldas.oda(odalar.map((x) => x.ad).join(', ')) : null} />}
+            </div>
           );
         })}
       </div>
       {hazir && props.characters.length > 0 && <p className="mute">{A.readyNote}</p>}
+      {yoldaslilar.length > 0 && <p className="mute">{A.companionNote}</p>}
       <div className="akin-nerede">
         <h2>{A.where}</h2>
         <div className="akin-biyomlar" role="radiogroup" aria-label={A.where}>
@@ -218,6 +232,7 @@ function Kurulum(props: { characters: SavedCharacter[]; onStart: (party: SavedCh
       )}
       {!malek && !akini && <Secim label={A.difficulty} value={karisikZorluk} options={AKIN_ZORLUKLAR.map((z) => [z, H.akinDiff[z] ?? z])} onPick={setZorluk} show />}
       {!malek && !akini && <Secim label={A.length} value={uzunluk} options={AKIN_UZUNLUKLAR.map((u) => [u, A.battles(u)])} onPick={setUzunluk} show />}
+      {yoldaslilar.some((x) => x.guclu) && <div className="akin-uyari" data-testid="akin-guclu-yoldas">{yoldaslilar.map((x) => <YoldasUyarisi key={x.c.id} c={x.c} kosu />)}<p>{A.companionStrong}</p></div>}
       <button type="button" className="akin-ana" data-testid="akin-basla" disabled={party.length === 0} onClick={() => props.onStart(party, secim, hazir)}>
         <IconOnslaught size={24} /><span>{A.start}</span>
       </button>
@@ -271,7 +286,7 @@ function Ara(props: { kayit: AkinKayit; run: (c: JourneyCommand) => AkinKayit | 
           </button>
         )}
       </section>
-      {j.stopDone && oduller.length > 0 && <Oduller key={j.stop} j={j} oduller={oduller} onPick={(index, memberId) => props.run({ type: 'pick_prize', index, ...(memberId ? { memberId } : {}) })} />}
+      {j.stopDone && oduller.length > 0 && <Oduller key={j.stop} j={j} oduller={oduller} onPick={(index, memberId, yoldas) => props.run({ type: 'pick_prize', index, ...(memberId ? { memberId } : {}), ...(yoldas ? { yoldas } : {}) })} />}
       <section className="panel">
         <h2>{A.partyTitle}</h2>
         <div className="akin-parti">{j.party.map((m) => <Uye key={m.id} j={j} m={m} run={props.run} />)}</div>
@@ -350,7 +365,7 @@ export function esyaAciklama(it: Item): string {
 
 const Ikon = ({ id }: { id: string }) => <img className="akin-ikon" src={`${BASE}esya/kucuk/${id}.webp`} alt="" draggable={false} onError={(e) => { e.currentTarget.style.visibility = 'hidden'; }} />;
 
-function Oduller(props: { j: JourneyState; oduller: JourneyPrize[]; onPick: (index: number, memberId?: string) => void }) {
+function Oduller(props: { j: JourneyState; oduller: JourneyPrize[]; onPick: (index: number, memberId?: string, yoldas?: true) => void }) {
   const A = t().akin;
   const [acik, setAcik] = useState<number | null>(null);
   const party = props.j.party;
@@ -377,7 +392,8 @@ function Oduller(props: { j: JourneyState; oduller: JourneyPrize[]; onPick: (ind
                 <div className="akin-kime">
                   {p.tur === 'kisa'
                     ? <button type="button" className="akin-al" data-testid="akin-al" onClick={() => props.onPick(i)}>{A.take}</button>
-                    : <><span>{p.tur === 'diriltme' ? A.reviveWho : A.toWhom}</span>{kime(p).map((m) => <button key={m.id} type="button" className="akin-al" data-testid="akin-al" onClick={() => props.onPick(i, m.id)}>{m.name}</button>)}</>}
+                    : <><span>{p.tur === 'diriltme' ? A.reviveWho : A.toWhom}</span>{kime(p).map((m) => <button key={m.id} type="button" className="akin-al" data-testid="akin-al" onClick={() => props.onPick(i, m.id)}>{m.name}</button>)}
+                      {p.tur === 'diriltme' && party.map((m) => m.yoldas?.olu && <button key={`y-${m.id}`} type="button" className="akin-al" data-testid="akin-al-yoldas" onClick={() => props.onPick(i, m.id, true)}>{A.companion(yoldasAdi(m.yoldas))}</button>)}</>}
                 </div>
               )}
             </div>
@@ -406,6 +422,24 @@ function Uye(props: { j: JourneyState; m: JourneyMember; run: (c: JourneyCommand
         {olu && j.stopDone && diriltenler(j.party).map((d) => (
           <button key={`${d.casterId}${d.spell}`} type="button" className="akin-kucuk" data-testid="akin-dirilt" onClick={() => props.run({ type: 'revive_spell', casterId: d.casterId, memberId: m.id, spell: d.spell })}>{A.revive(d.name, d.spell, d.slot)}</button>
         ))}
+        {m.yoldas && <UyeYoldasi y={m.yoldas} sahipsiz={olu || m.status.hp <= 0} harita={(j.stopDone ? j.route.stops[j.stop + 1] : currentStop(j))?.harita} />}
+      </div>
+    </div>
+  );
+}
+
+/** Üyenin yoldaşı: jeton, ad, can; ölü ya da bekliyor (sahibi savaşamıyor, gövdesi sıradaki haritaya sığmıyor). */
+function UyeYoldasi({ y, sahipsiz, harita }: { y: NonNullable<JourneyMember['yoldas']>; sahipsiz: boolean; harita?: JourneyStop['harita'] }) {
+  const A = t().akin, m0 = yoldasCanavari(y);
+  if (!m0) return null;
+  const m = yoldasKarti(m0), hp = Math.min(m.hp, y.hp ?? m.hp);
+  return (
+    <div className={`akin-yoldas${y.olu ? ' olu' : ''}`} data-testid="akin-yoldas">
+      <AvatarBadge avatar={monsterAvatar(m)} size={32} />
+      <div>
+        <strong>{yoldasAdi(y)}</strong>
+        <div className="akin-can" role="img" aria-label={y.olu ? A.dead : A.hp(hp, m.hp)}><span style={{ width: `${y.olu ? 0 : Math.round((100 * hp) / Math.max(1, m.hp))}%` }} /></div>
+        <small>{y.olu ? A.dead : [A.hp(hp, m.hp), y.bitkinlik ? t().yoldas.bitkinlik(y.bitkinlik) : '', y.kaynak ? t().yoldas.hak : '', sahipsiz ? A.companionWaits : gargantuanNoRoom(harita?.mapId, harita?.variantId, [{ monster: m }], true) ? A.companionNoRoom(haritaAdi(harita?.mapId)) : ''].filter(Boolean).join(' · ')}</small>
       </div>
     </div>
   );
@@ -456,6 +490,7 @@ function Sonuc(props: { kayit: AkinKayit; characters: SavedCharacter[]; onGive: 
         <Yol j={j} />
         <p>{malek ? kosuAdi(j) : `${zorlukAdi(j)} · ${A.battles(all)}`}{ek.rekor ? <strong className="akin-rekor"> {A.record}</strong> : ''}</p>
         {gorevler.length > 0 && <ul className="akin-gorevler" aria-label={A.missions} data-testid="akin-gorevler">{gorevler.map((g) => <li key={g.n} data-hal={g.hal}>{g.hal === 'tamam' ? '✓' : '✗'} {A.mission(g.n, g.ad)} <small>({A.missionState[g.hal]})</small></li>)}</ul>}
+        {gucluYoldasli(j) && <p className="mute" data-testid="akin-derecesiz">{A.companionStrongEnd}</p>}
         {ek.zar && <p className="akin-zar"><img src={`${BASE}zarlar/${ek.zar}/d20.webp`} alt="" width={56} height={56} />{A.die(themeLabel(ek.zar, getLang()))}</p>}
       </section>
       {esyaHakki(j)

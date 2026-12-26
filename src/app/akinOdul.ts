@@ -14,6 +14,7 @@ import { itemHasMechanic, itemTone } from '../rules/itemWorks';
 import { isStone } from '../rules/sockets';
 import { attunementCount, bareScores, classLockMet, deriveStats, maxAttuned, requirementMet, type CharacterSheet } from '../rules/stats';
 import { takmaEngeli } from '../rules/takmaKosulu';
+import { dirilecekVar } from '../journey/kosu';
 import type { JourneyMember, JourneyPrize, JourneyState } from '../journey/types';
 
 const HARIC = new Set<string>(data.haricEsya.idler);
@@ -100,10 +101,10 @@ export function akinEkOdulleri(j: JourneyState): string[] {
   return out;
 }
 
-/** Zaferden sonra sunulan üç ödül: eşya, iksir (partide ölü varsa onun yerine Diriltme) ve ek kısa dinlenme. `gorevPayi`: tamamlanan görev için sona ikinci bir eşya. */
+/** Zaferden sonra sunulan üç ödül: eşya, iksir (partide ölü üye ya da yoldaş varsa onun yerine Diriltme) ve ek kısa dinlenme. `gorevPayi`: tamamlanan görev için sona ikinci bir eşya. */
 export function akinOdulleri(j: JourneyState, party: readonly JourneyMember[], gorevPayi = false): JourneyPrize[] {
   const rng = seededRng((j.seed ^ ((j.stop + 1) * 0x9e3779b1)) >>> 0);
-  const olu = party.some((m) => m.status.dead);
+  const olu = dirilecekVar(party);
   const iksir = iksirSec(party, j.level, rng);
   const esya = esyaSec(party, j.level, j.items ?? [], rng) ?? (olu ? iksir : iksirSec(party, j.level, rng, iksir && 'id' in iksir ? iksir.id : undefined));
   const pay = gorevPayi ? esyaSec(party, j.level, [...(j.items ?? []), ...(esya && 'id' in esya ? [esya.id] : [])], rng) : null;

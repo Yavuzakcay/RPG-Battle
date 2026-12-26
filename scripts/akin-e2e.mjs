@@ -6,7 +6,9 @@
  * eşya asıl karaktere yazılır, başka hiçbir alanı değişmez; 7 savaşı bitiren iki eşya seçer. Savaş sonları olay eklenerek kurulur (savaşın kendisi birim testlerinde).
  *
  * AKIN-20 bölümü (`--bolum tablo`): seviye bandı, dört akın kartı, bant uyarısı, savaş ekranında görev ve canlı biten iki görev (tamam, başarısız).
- * Çalıştırma: `node scripts/akin-e2e.mjs [--ekran <klasör>] [--yalniz telefon|masaustu] [--bolum genel|tablo]` (Vite sunucusu kendiliğinden açılır).
+ * AKIN-YOLDAS bölümü (`--bolum yoldas`; 360 px ve masaüstü): karakter kartındaki kat, Akın'da ve Game Master kurulumunda yoldaş düğmesi ve penceresi, savaşta
+ * yoldaşın sırası, savaş arası can, ölüm ve Diriltme; asıl kayıttaki yoldaş değişmez; güçlü yoldaşta uyarı ve derecesiz sonuç.
+ * Çalıştırma: `node scripts/akin-e2e.mjs [--ekran <klasör>] [--yalniz telefon|masaustu] [--bolum genel|tablo|yoldas]` (Vite sunucusu kendiliğinden açılır).
  */
 import { chromium } from 'playwright';
 import { createServer } from 'vite';
@@ -36,15 +38,15 @@ const savasiBitir = (p, { kazanan = 'party', olen = -1 } = {}) => p.evaluate(asy
   kayit.saveAkinSavas({ ...s, events: [...s.events, ...olay], state: indir.applyEvents(s.state, olay) });
   return pc?.name ?? null;
 }, [kazanan, olen]);
-/** Süren Akın savaşını verilen tura, partinin sıradaki son üyesine getirir (turu bitince yeni tur başlar). */
-const turaGetir = (p, tur) => p.evaluate(async (round) => {
+/** Süren Akın savaşını verilen tura, partinin sıradaki son üyesine getirir (turu bitince yeni tur başlar); `yoldas`: yoldaşın sırasına. */
+const turaGetir = (p, tur, yoldas = false) => p.evaluate(async ([round, y]) => {
   const [veri, i18n, kayit, indir] = await Promise.all(['/src/data/index.ts', '/src/i18n/index.ts', '/src/app/akinSave.ts', '/src/battle/reduce.ts'].map((x) => import(/* @vite-ignore */ x)));
   await Promise.all([veri.loadMonsters(), veri.loadClassData(), i18n.ensureLang?.()]);
   const s = kayit.loadAkinSavas();
-  const son = s.state.order.filter((id) => s.state.combatants[id].side === 'party' && !s.state.combatants[id].summon).at(-1);
+  const son = s.state.order.filter((id) => s.state.combatants[id].side === 'party' && !s.state.combatants[id].summon && (!y || s.state.combatants[id].yoldas)).at(-1);
   const olay = [{ type: 'turn_ended', actorId: s.state.order[s.state.turnIndex], nextActorId: son, round }];
   kayit.saveAkinSavas({ ...s, events: [...s.events, ...olay], state: indir.applyEvents(s.state, olay) });
-}, tur);
+}, [tur, yoldas]);
 /** İki kaydın farklı alanları (yol: önce → sonra). */
 const alanFarki = (a, b, yol = '') => {
   if (JSON.stringify(a) === JSON.stringify(b)) return [];
@@ -168,6 +170,136 @@ async function tabloBolumu(p, { ad, adim, resim }) {
   adim('EN kartlar tam ve taşmıyor');
 }
 
+/** AKIN-YOLDAS. */
+async function yoldasBolumu(p, { ad, adim, resim }) {
+  const tasmaz = async (yer) => bekle(await p.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), `${yer} yana taşıyor`);
+  const kayitli = () => p.evaluate(() => JSON.parse(localStorage.getItem('rpg-battle-characters')).map((c) => c.yoldaslar ?? null));
+  /** Pencerede arayıp ekler, kapatır. */
+  const ekle = async (kok, ara, id) => {
+    await kok.locator('[data-testid="yoldas-ekle"] > summary').click();
+    await kok.locator('[data-testid="yoldas-ara"]').fill(ara);
+    await kok.locator(`[data-yoldas="${id}"]`).click();
+  };
+  const pencere = p.locator('[data-testid="yoldas-pencere"]');
+  await p.goto(url);
+  await p.evaluate(async () => {
+    for (const k of Object.keys(localStorage)) if (k.startsWith('rpg-battle-akin')) localStorage.removeItem(k);
+    const f = await import('/src/screens/fixtures.ts');
+    localStorage.setItem('rpg-battle-characters', JSON.stringify(f.demoCharacters().slice(0, 4).map((c, i) => ({ ...c, id: `k${i + 1}`, sheet: { ...c.sheet, level: 5 } }))));
+  });
+  // Karakter kartı: kat boşken "Yoldaş ekle", eklenince jeton ve ad.
+  await p.goto(url);
+  await p.click('.home-card.player');
+  const kart = p.locator('.char-card').first();
+  bekle(/Yoldaş ekle/.test(await kart.locator('[data-testid="yoldas-kati"] > summary').innerText()), 'kartta "Yoldaş ekle" yok');
+  await kart.locator('[data-testid="yoldas-kati"] > summary').click();
+  await ekle(kart, 'hexonia', 'dragon-of-hexonia-a');
+  bekle(await kart.locator('[data-testid="yoldas-aday"]').count() === 1, 'Dragon of Hexonia listede bir kez değil');
+  await kart.locator('[data-testid="yoldas-cikar"]').click();
+  await kart.getByRole('button', { name: 'Evet, çıkar' }).click();
+  await kart.locator('[data-testid="yoldas-ara"]').fill('wolf');
+  await kart.locator('[data-yoldas="wolf"]').click();
+  await kart.locator('.yoldas-ad').fill('Boz');
+  await kart.locator('.yoldas-ad').blur();
+  await p.waitForFunction(() => /savaşa: Boz/.test(document.querySelector('[data-testid="yoldas-kati"] > summary').innerText));
+  await kart.locator('[data-testid="yoldas-kati"] > summary').click();
+  await p.waitForFunction(() => { const i = document.querySelector('[data-testid="yoldas-kati"] > summary img'); return i?.complete && i.naturalWidth > 0; });
+  await tasmaz('Karakterlerim');
+  await resim('y1-kart');
+  adim('karakter kartı: "Yoldaş ekle" katı, eklenince jeton ve ad; Dragon of Hexonia listede bir kez');
+
+  // Akın kurulumu: üyenin yanında yoldaşı; "+ Yoldaş" penceresi.
+  await akinAc(p);
+  await p.waitForSelector('[data-testid="akin-basla"]:not([disabled])');
+  const dugme = (i) => p.locator('.akin-uye-kutu').nth(i).locator('[data-testid="yoldas-dugme"]');
+  bekle(/Boz/.test(await dugme(0).innerText()) && /\+ Yoldaş/.test(await dugme(1).innerText()), 'yoldaş düğmeleri eksik');
+  await tasmaz('Akın kurulumu');
+  await resim('y2-akin-kurulum');
+  await dugme(1).click();
+  await pencere.waitFor();
+  await ekle(pencere, 'gammanite', 'gammadrake');
+  await pencere.locator('[data-testid="yoldas-uyari"]').waitFor();
+  await tasmaz('yoldaş penceresi');
+  await resim('y3-pencere');
+  await p.keyboard.press('Escape');
+  await pencere.waitFor({ state: 'detached' });
+  bekle(/Gammanite ⚠/.test(await dugme(1).innerText()), 'eklenen yoldaş üyenin yanında değil');
+  bekle(/en iyi dereceye yazılmaz/.test(await p.locator('[data-testid="akin-guclu-yoldas"]').innerText()), 'güçlü yoldaş uyarısı yok');
+  await p.locator('[data-testid="akin-guclu-yoldas"]').scrollIntoViewIfNeeded();
+  await resim('y4-guclu-uyari');
+  adim('Akın kurulumu: jeton + ad, "+ Yoldaş" penceresi, başlamadan önce derece uyarısı');
+
+  // Güçlü yoldaşla koşu: oynanır, eşya sunulur, derece yazılmaz.
+  await p.click('[data-testid="akin-basla"]');
+  await p.waitForSelector('.strip-item.now');
+  await savasiBitir(p);
+  await akinAc(p);
+  await p.waitForSelector('[data-testid="akin-odul-esya"]');
+  bekle( await p.locator('[data-testid="akin-yoldas"]').count() === 2, 'güçlü yoldaşlı koşuda ödül ya da yoldaş satırı yok');
+  bekle(await p.evaluate(() => localStorage.getItem('rpg-battle-akin-dereceler')) === null, 'güçlü yoldaşlı koşu dereceye yazıldı');
+  await p.getByRole('button', { name: 'Koşuyu bırak' }).click();
+  await p.getByRole('button', { name: 'Evet, bırak' }).click();
+  await dugme(1).click();
+  await pencere.locator('[data-testid="yoldas-cikar"]').click();
+  await pencere.getByRole('button', { name: 'Evet, çıkar' }).click();
+  await p.click('[data-testid="yoldas-kapat"]');
+  bekle(await p.locator('[data-testid="akin-guclu-yoldas"]').count() === 0, 'uyarı kalkmadı');
+
+  // Zayıf yoldaşla: savaşta kendi sırası, yaralı taşınır, ölür, Diriltme ile döner.
+  await p.click('[data-testid="akin-basla"]');
+  await p.waitForSelector('.strip-item.now');
+  // Sıra yoldaşa getirilir (rastgele zarda sırasından önce düşebilir).
+  await p.goto(url);
+  await turaGetir(p, 1, true);
+  await akinAc(p);
+  await p.click('[data-testid="akin-savas"]');
+  await p.waitForSelector('.strip-item.now');
+  await p.waitForTimeout(1200);
+  const tutamak = p.locator('[data-testid="sheet-handle"][aria-expanded="false"]');
+  if (await tutamak.count()) await tutamak.click();
+  const yz = p.getByRole('button', { name: /Yapay zekâ oynasın/ }).first();
+  await yz.waitFor();
+  await resim('y5-savas');
+  await yz.click();
+  await yz.waitFor({ state: 'hidden' });
+  await p.waitForTimeout(1500);
+  await p.goto(url);
+  await p.evaluate(async () => {
+    const [veri, i18n, kayit, indir] = await Promise.all(['/src/data/index.ts', '/src/i18n/index.ts', '/src/app/akinSave.ts', '/src/battle/reduce.ts'].map((x) => import(/* @vite-ignore */ x)));
+    await Promise.all([veri.loadMonsters(), veri.loadClassData(), i18n.ensureLang?.()]);
+    const s = kayit.loadAkinSavas(), l = Object.values(s.state.combatants), y = l.find((c) => c.yoldas), foe = l.find((c) => c.side === 'enemies');
+    const olay = [{ type: 'extra_damage', actorId: foe.id, targetId: y.id, label: 'Claw', rolls: [5], raw: 5, applied: 5, damageType: 'slashing', damageNote: 'normal', targetHpAfter: 0, effects: [{ kind: 'instant_death' }] }, { type: 'battle_finished', winner: 'party' }];
+    kayit.saveAkinSavas({ ...s, events: [...s.events, ...olay], state: indir.applyEvents(s.state, olay) });
+  });
+  await akinAc(p);
+  await p.waitForSelector('.akin-yoldas.olu');
+  await p.click('[data-testid="akin-odul-diriltme"]');
+  await tasmaz('savaş arası');
+  await resim('y6-diriltme', true);
+  await p.click('[data-testid="akin-al-yoldas"]');
+  bekle(/\b1\/11 HP/.test(await p.locator('[data-testid="akin-yoldas"]').innerText()), `dirilen yoldaş 1 HP değil: ${await p.locator('[data-testid="akin-yoldas"]').innerText()}`);
+  await p.getByRole('button', { name: /^Uzun dinlen/ }).click();
+  await p.waitForFunction(() => /11\/11 HP/.test(document.querySelector('[data-testid="akin-yoldas"]').innerText));
+  bekle(JSON.stringify((await kayitli())[0]) === JSON.stringify([{ no: 'y1', canavar: 'wolf', ad: 'Boz' }]), `asıl yoldaş değişti: ${JSON.stringify((await kayitli())[0])}`);
+  bekle(await p.evaluate(() => JSON.parse(localStorage.getItem('rpg-battle-akin-dereceler') ?? '{}')['normal:5']) === 1, 'zayıf yoldaşlı koşu dereceye yazılmadı');
+  adim('savaşta kendi sırası; ölünce Diriltme ile 1 HP döndü, uzun dinlenme doldurdu; asıl kayıt aynı, derece yazıldı');
+
+  // Game Master kurulumu (odasız): parti satırında aynı düğme.
+  await p.click('.akin header .ghost');
+  await p.click('[data-testid="home-room-create"]');
+  await p.click('[data-testid="oda-create"]');
+  await p.waitForSelector('[data-testid="party-chip"]');
+  const gm = p.locator('.gm-parti-uye');
+  bekle(/Boz/.test(await gm.nth(0).innerText()) && /\+ Yoldaş/.test(await gm.nth(1).innerText()), 'kurulumda yoldaş düğmesi yok');
+  await gm.nth(0).scrollIntoViewIfNeeded();
+  await tasmaz('Game Master kurulumu');
+  await resim('y7-gm');
+  await gm.nth(1).locator('[data-testid="yoldas-dugme"]').click();
+  await pencere.locator('[data-testid="yoldas-panel"]').waitFor();
+  await p.click('[data-testid="yoldas-kapat"]');
+  adim('Game Master kurulumu: parti satırında yoldaş ve "+ Yoldaş" penceresi');
+}
+
 async function senaryo(ad, viewport) {
   const ctx = await browser.newContext({ viewport, deviceScaleFactor: 2, ...(ad === 'telefon' ? { hasTouch: true, isMobile: true } : {}) });
   const p = await ctx.newPage();
@@ -188,6 +320,7 @@ async function senaryo(ad, viewport) {
     await p.waitForFunction(() => !!document.querySelector('.strip-item') || !!document.querySelector('.boss-intro'));
   };
 
+  if (arg('bolum') === 'yoldas') { await yoldasBolumu(p, { ad, adim, resim }); await ctx.close(); return; }
   if (arg('bolum') !== 'genel') await tabloBolumu(p, { ad, adim, resim });
   if (arg('bolum') === 'tablo') { await ctx.close(); return; }
   await p.goto(url);

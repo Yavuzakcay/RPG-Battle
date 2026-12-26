@@ -10,7 +10,7 @@ import { loadMonsters, monstersLoaded } from '../data';
 import { t } from '../i18n';
 import type { SavedCharacter } from '../rules/builder';
 import { forceBulwarkTempHp, gemYoldasOf, radiantMendingDice, sereneExhaustion } from '../rules/gemYoldas';
-import { savasYoldasi, yoldasAdla, yoldasCikar, yoldasEkle, yoldasGetir, yoldasHazir, yoldaslarOf, yoldasSec, YOLDAS_AD_MAX, type Yoldas } from '../rules/yoldas';
+import { kosuYoldasi, savasYoldasi, yoldasAdla, yoldasCikar, yoldasEkle, yoldasGetir, yoldasHazir, yoldaslarOf, yoldasSec, YOLDAS_AD_MAX, type Yoldas } from '../rules/yoldas';
 import { AvatarBadge } from './Avatar';
 import { olumMetni } from './olumText';
 
@@ -31,7 +31,7 @@ export function useCanavarlar(): boolean {
   return hazir;
 }
 
-function Satir(props: { y: Yoldas; secili: boolean; grup: string; kilit: string | null; kapali: string | null; onSec: () => void; onAd: (ad: string) => void; onCikar: () => void; onGetir: () => void }) {
+function Satir(props: { y: Yoldas; secili: boolean; hazir: boolean; grup: string; kilit: string | null; kapali: string | null; onSec: () => void; onAd: (ad: string) => void; onCikar: () => void; onGetir: () => void }) {
   const { y } = props, Y = t().yoldas;
   const m0 = yoldasCanavari(y), m = m0 && yoldasKarti(m0), tur = m0 && yoldasTuru(m0);
   const [onay, setOnay] = useState(false);
@@ -43,9 +43,9 @@ function Satir(props: { y: Yoldas; secili: boolean; grup: string; kilit: string 
         <strong>{yoldasAdi(y)}</strong>
         <small className="mute">{[y.ad ? m?.name : '', tur ? Y.turler[tur] : '', m ? Y.cr(m.cr) : '', m ? boy(m) : '', m && !y.olu ? Y.can(Math.min(m.hp, y.hp ?? m.hp), m.hp) : '', y.bitkinlik ? Y.bitkinlik(y.bitkinlik) : '', y.kaynak ? Y.hak : ''].filter(Boolean).join(' · ')}</small>
         {guc && <small>{guc}</small>}
-        {y.olu ? <small className="kadro-olum">{olumMetni(y.olum)}</small> : !m ? <small className="error">{Y.kayitYok}</small> : !yoldasHazir(y) && <small className="error">{Y.sifir}</small>}
+        {y.olu ? <small className="kadro-olum">{olumMetni(y.olum)}</small> : !m ? <small className="error">{Y.kayitYok}</small> : !props.hazir && <small className="error">{Y.sifir}</small>}
         <span className="card-actions">
-          {!y.olu && m && <label className="yoldas-sec"><input type="radio" name={props.grup} checked={props.secili} disabled={!yoldasHazir(y) || !!props.kapali} onChange={props.onSec} /> {Y.gider}</label>}
+          {!y.olu && m && <label className="yoldas-sec"><input type="radio" name={props.grup} checked={props.secili} disabled={!props.hazir || !!props.kapali} onChange={props.onSec} /> {Y.gider}</label>}
           {!y.olu && <input key={y.ad ?? ''} type="text" className="yoldas-ad" defaultValue={y.ad ?? ''} maxLength={YOLDAS_AD_MAX} placeholder={m?.name ?? ''} aria-label={Y.ad(yoldasAdi(y))} disabled={!!props.kapali}
             onBlur={(e: Girdi) => { if (e.target.value.trim() !== (y.ad ?? '')) props.onAd(e.target.value); }} />}
           {y.olu && <button type="button" className="ghost" data-testid="yoldas-getir" disabled={!!neden} title={neden ?? Y.getirTip} onClick={props.onGetir}>{Y.getir}</button>}
@@ -94,20 +94,20 @@ function Ekle(props: { onEkle: (id: string) => void }) {
   );
 }
 
-export function YoldasPanel(props: { c: SavedCharacter; onUpdate: (c: SavedCharacter) => void; kilit?: string | null; kapali?: string | null; /** Game Master: güçlü yoldaş uyarısı. */ gm?: boolean }) {
+export function YoldasPanel(props: { c: SavedCharacter; onUpdate: (c: SavedCharacter) => void; kilit?: string | null; kapali?: string | null; /** Game Master: güçlü yoldaş uyarısı. */ gm?: boolean; /** Akın: yoldaş dinlenmiş kopyasıyla gelir (0 HP'deki de seçilir). */ kosu?: boolean }) {
   const Y = t().yoldas, { c, onUpdate } = props;
   const kilit = props.kilit ?? null, kapali = props.kapali ?? null;
   if (!useCanavarlar()) return null;
-  const giden = savasYoldasi(c), liste = yoldaslarOf(c), grup = `yoldas-${c.id}`;
+  const giden = props.kosu ? kosuYoldasi(c) : savasYoldasi(c), liste = yoldaslarOf(c), grup = `yoldas-${c.id}`;
   return (
     <div className="yoldas-panel" data-testid="yoldas-panel">
-      {!props.gm && <small className="mute">{Y.help}</small>}
+      {!props.gm && <small className="mute">{props.kosu ? Y.helpKosu : Y.help}</small>}
       {(kapali || kilit) && <small className="mute">🔒 {kapali ?? kilit}</small>}
-      {props.gm && <YoldasUyarisi c={c} />}
+      {(props.gm || props.kosu) && <YoldasUyarisi c={c} kosu={!!props.kosu} />}
       {liste.length === 0 ? <p className="mute">{Y.bos}</p> : (
         <ul className="yoldas-liste">
           {liste.map((y) => (
-            <Satir key={y.no} y={y} secili={giden?.no === y.no} grup={grup} kilit={kilit} kapali={kapali} onSec={() => onUpdate(yoldasSec(c, y.no))} onAd={(ad) => onUpdate(yoldasAdla(c, y.no, ad))}
+            <Satir key={y.no} y={y} secili={giden?.no === y.no} hazir={props.kosu ? !y.olu : yoldasHazir(y)} grup={grup} kilit={kilit} kapali={kapali} onSec={() => onUpdate(yoldasSec(c, y.no))} onAd={(ad) => onUpdate(yoldasAdla(c, y.no, ad))}
               onCikar={() => onUpdate(yoldasCikar(c, y.no))} onGetir={() => onUpdate(yoldasGetir(c, y.no))} />
           ))}
           <li><label className="yoldas-sec"><input type="radio" name={grup} checked={!giden} disabled={!!kapali} onChange={() => onUpdate(yoldasSec(c, null))} /> {Y.gitmez}</label></li>
@@ -118,9 +118,9 @@ export function YoldasPanel(props: { c: SavedCharacter; onUpdate: (c: SavedChara
   );
 }
 
-/** Game Master'a uyarı: götürülen yoldaş sahibinin seviyesine göre güçlü (kurulumu engellemez). */
-export function YoldasUyarisi(props: { c: SavedCharacter }) {
-  const y = savasYoldasi(props.c), m = y && yoldasCanavari(y);
+/** Uyarı: götürülen yoldaş sahibinin seviyesine göre güçlü (kurulumu engellemez). */
+export function YoldasUyarisi(props: { c: SavedCharacter; kosu?: boolean }) {
+  const y = props.kosu ? kosuYoldasi(props.c) : savasYoldasi(props.c), m = y && yoldasCanavari(y);
   if (!y || !m || !yoldasGuclu(m, props.c.sheet.level)) return null;
   return <small className="warn yoldas-uyari" role="status" data-testid="yoldas-uyari">⚠ {t().yoldas.guclu(yoldasAdi(y), m.cr, props.c.sheet.name, props.c.sheet.level)}</small>;
 }

@@ -21,6 +21,7 @@ import { asilKimlik } from './akinKayit';
 import { akinEkOdulleri, esyaUygun } from './akinOdul';
 import type { AkinEk, AkinKayit } from './akinSave';
 import { isUnlocked, loadDiceStore, recordUnlocks, type DiceStore } from './diceUnlock';
+import { yoldasCanavari, yoldasGuclu } from './yoldas';
 
 export type AkinAdim = { ok: true; kayit: AkinKayit } | { ok: false; error: string };
 
@@ -37,11 +38,14 @@ export const kosuDereceAnahtari = (j: JourneyState): string => {
   return biyom && bant && zorluk ? tabloDereceAnahtari(biyom, bant, zorluk) : dereceAnahtari(j.difficulty, j.route.stops.length, biyom);
 };
 
+/** Koşuda sahibine göre güçlü yoldaş var mı (ölmüş olsa da): koşu oynanır ve eşya verir, en iyi dereceye yazılmaz. */
+export const gucluYoldasli = (j: JourneyState): boolean => j.party.some((m) => { const c = m.yoldas && yoldasCanavari(m.yoldas); return !!c && yoldasGuclu(c, m.sheet.level); });
+
 /** Henüz açılmamış zar temaları (Ayarlar'da ya da oyunda açılmış olanlar ve hep açık olanlar hariç). */
 export const kapaliZarlar = (s: DiceStore = loadDiceStore()): string[] => (data.themes as { id: string }[]).map((x) => x.id).filter((id) => !isUnlocked(s, id));
 
 /**
- * Biten savaş koşuya bir kez işlenir (durak zaten bittiyse kayıt aynen döner). Her zaferde en iyi derece yazılır; koşu kazanılınca
+ * Biten savaş koşuya bir kez işlenir (durak zaten bittiyse kayıt aynen döner). Her zaferde en iyi derece yazılır (güçlü yoldaşlı koşuda yazılmaz); koşu kazanılınca
  * açılmamış bir zar teması açılır.
  */
 export function savasSonu(k: AkinKayit, final: BattleState, rng: Rng): AkinKayit {
@@ -51,7 +55,7 @@ export function savasSonu(k: AkinKayit, final: BattleState, rng: Rng): AkinKayit
   const r = akinKomut(k, akinSonucu(k.state, final), rng, ek);
   if (!r.ok) return k;
   const j = r.kayit.state;
-  const yeni = j.route.kosu?.ozel === 'malek' ? malekDereceYaz({ kazanilan: kazanilan(j), deneme: deneme(j) }) : dereceYaz(kosuDereceAnahtari(j), kazanilan(j));
+  const yeni = gucluYoldasli(j) ? false : j.route.kosu?.ozel === 'malek' ? malekDereceYaz({ kazanilan: kazanilan(j), deneme: deneme(j) }) : dereceYaz(kosuDereceAnahtari(j), kazanilan(j));
   const rekor = yeni || ek.rekor;
   let zar: string | undefined;
   if (j.result === 'won') {
