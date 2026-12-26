@@ -93,6 +93,8 @@ export interface CharacterSheet {
   canta?: string[];
   /** Görev KUSANMA: türü seçilen büyülü eşyanın tabanı (eşya adı → silah ya da zırh adı). */
   esyaTaban?: Record<string, string>;
+  /** Görev METIN-DUZELT PR H: eşyanın seçilen direnç türleri (eşya kimliği → türler; `rules/esyaDirenc.ts`). */
+  esyaDirenc?: Record<string, string[]>;
   /** Görev KUSANMA: savaş sürümü < 204'te kurulan savaşçıda eski bağ kuralı (yalnız motor yazar; kayda girmez). */
   kusanmaKapali?: true;
   /** Görev KUSANMA PR 2: savaş sürümü 206 ve altında kurulan savaşçı (taban zırhın Mühür Taşı yuvası da sayılır); kayda yazılmaz. */

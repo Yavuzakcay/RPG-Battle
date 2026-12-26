@@ -1108,6 +1108,8 @@ export interface Item {
    * Relic). Karakterde yuvası `muhurYuva` (silah/zırh/tılsım; yoksa tılsım), etkisi `src/rules/sigilSlot.ts`.
    */
   muhur?: 'tas' | 'efsun';
+  /** Görev METIN-DUZELT PR H (210+): taşıyanın seçtiği `adet` türe direnç (karakterde `esyaDirenc`; `src/rules/esyaDirenc.ts`). */
+  direncSecimi?: { adet: number; turler: string[] };
   /** Tur 5 (136): mühür çerçevesi (Mounting of Power, Mystical Mounting): bir Mühür Taşına geçirilir (`muhurCerceve`), o taşın yuvasıyla çalışır. */
   cerceve?: true;
   /** Tur 5: aynı uyum grubundaki eşyalar tek uyum yuvası sayılır (Twins of Night and Day). */
@@ -1139,6 +1141,8 @@ export interface Item {
   s205?: { passive?: Record<string, unknown>; use?: { effect?: Record<string, unknown> } };
   /** Görev METIN-DUZELT PR F (209+; `esya205.ts` `kullanimAt`): `use` alanlarına eklenenler (208 ve altı okumaz). */
   s209?: { use?: Record<string, unknown> };
+  /** Görev METIN-DUZELT PR H (210+ savaş): sabit etkiye eklenen alanlar (`battle/esya205.ts` `pasifAt`). */
+  s210?: { passive?: Record<string, unknown> };
   /** Kuyruk 19: büyülü bonus: zırh AC'si, kalkan AC'si, silah saldırı ve hasarı, büyü saldırısı ve DC'si. */
   bonus?: { armor?: number; shield?: number; weapon?: number; spell?: number;
     /** Görev MORA-CUBBE-VE-DENGE 3b (118+; `moraDengeSurum.ts`): büyü saldırısı ve büyü DC'si ayrı bonus (`spell` ikisine birden). */

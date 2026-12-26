@@ -1697,6 +1697,9 @@ button.info-pop-btn.on { color: var(--text); }
 .eq-row.on { border-color: var(--accent, #6b8afd); }
 .eq-main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
 .eq-main small { color: var(--mute); }
+/* METIN-DUZELT PR H: eşyanın seçilen dirençleri: her seçim kendi satırında. */
+.esya-direnc { display: grid; gap: 4px; margin-top: 4px; }
+.item-resist { display: grid; grid-template-columns: 4.2em minmax(0, 11em); align-items: center; gap: 6px; }
 .eq-remove { min-width: 36px; min-height: 36px; padding: 0 8px; font-size: 18px; }
 .eq-auto .eq-row { border-style: dashed; }
 .limit-note { margin: 4px 0; }

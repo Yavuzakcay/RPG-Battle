@@ -4,6 +4,7 @@
  * Saf; zar `rng` ile.
  */
 import type { Etki209 } from '../etki209';
+import type { Etki210 } from '../etki210';
 import { silahEsyasi, silahTabani } from '../../rules/silahKimlik';
 import { levelIn } from '../classLevel';
 import { gap64 } from '../adjacency';
@@ -299,7 +300,9 @@ export function passiveBody(p: Ilkel, c: Combatant, state?: BattleState): Partia
       // YAKINDA-SIFIR Tur 5 (136 verisi): titreşim duyusu (Tremorsense; süren etkide ve savaş başında `senses`).
       ...(typeof p.titresimFt === 'number' ? { tremorsense: p.titresimFt } : {}) };
     // METIN-DUZELT PR F (209 verisi): alan büyülerine hedef başına hasar (DC ve saldırı eki savaşçı kurulurken).
-    case 'buyuGucu': return typeof p.alanHasar === 'number' ? { e209: { alanHasar: p.alanHasar } } : null;
+    // METIN-DUZELT PR H (210 verisi): hedefin durumuna ya da büyünün hasar türüne bağlı DC eki.
+    case 'buyuGucu': return p.durumDc || p.turDc ? { e210: { ...(p.durumDc ? { hedefDc: p.durumDc } : {}), ...(p.turDc ? { turDc: p.turDc } : {}) } } as Partial<ActiveEffect>
+      : typeof p.alanHasar === 'number' ? { e209: { alanHasar: p.alanHasar } } : null;
     case 'saldirmadanSave': return { sanctuary: { dc: dcOf(p.save as Record<string, unknown>, c) } };
     // YAKINDA-SIFIR (136 verisi): beceri bonusu ve avantajı (koşullu da; `rules/skills.ts` `skillBonus`, `checkAdvSkill`).
     case 'beceriBonusu': {
@@ -368,6 +371,10 @@ export function zarBody(p: Ilkel, c: Combatant): Partial<ActiveEffect> {
   if (p.cilginlik === true) out.berserk136 = true;
   // KANCA-122 (122+ verisi): bir sonraki turunun başına kadar tepki yok.
   if (p.tepkiYok === true) { out.noReactions = true; out.untilOwnTurnStart = true; }
+  // METIN-DUZELT PR H (210 verisi): büyü DC'si ve büyü saldırısı cezası, ateşle patlayan işaret, çevresindeki düşmanın zayıf noktası.
+  const e210: Etki210 = { ...(typeof p.buyuDc === 'number' ? { buyuDc: p.buyuDc } : {}), ...(typeof p.buyuSaldiri === 'number' ? { buyuSaldiri: p.buyuSaldiri } : {}),
+    ...(p.atesPatlar ? { atesPatlar: p.atesPatlar as Etki210['atesPatlar'] } : {}), ...(p.zayifNokta ? { zayifNokta: p.zayifNokta as Etki210['zayifNokta'] } : {}) };
+  if (Object.keys(e210).length) out.e210 = e210;
   if (p.zar !== undefined) {
     const on = ((val<string[]>(p, 'zarIcin')) ?? ['saldiri', 'kurtulma']).map((x) => (x === 'saldiri' ? 'attack' : x === 'kurtulma' ? 'save' : 'check'));
     out.dice = { die: formul(p.zar, c), sign: val<string>(p, 'zarYonu') === 'eksi' ? -1 : 1, on };

@@ -11,6 +11,7 @@
  *   (Acid/Cold/Fire/Lightning/Poison/Thunder arasında tür). Innate Sorcery yalnızca sınıf büyülerine (`classSpells`).
  * Saf.
  */
+import { buyuEk, turDcEk } from './etki210';
 import { yakindaOn } from './yakindaSurum';
 import { resourceLevel } from './classLevel';
 import { spells, type Spell } from '../data';
@@ -104,7 +105,7 @@ export function metamagicProblem(state: BattleState, actor: Combatant, ids: stri
  * Metamagic ve Innate Sorcery'yi bu yapıma uygular: harcanan Sorcery Point olayı, dönüştürülmüş büyü ve büyücü
  * (geçici işaretler: careful, empowered, heightened, twinned; DC +1 ve büyü saldırısında avantaj).
  */
-export function castWithMetamagic(state: BattleState, actor: Combatant, spell: Spell, ids: string[] | undefined, transmute?: string):
+export function castWithMetamagic(state: BattleState, actor: Combatant, spell: Spell, ids: string[] | undefined, transmute?: string, secilen?: string):
   { spell: Spell; actor: Combatant; events: BattleEvent[] } | Failure {
   const why = metamagicProblem(state, actor, ids, spell, transmute);
   if (why) return fail(why);
@@ -142,8 +143,9 @@ export function castWithMetamagic(state: BattleState, actor: Combatant, spell: S
   const innate = innateFor(state, actor, spell.name);
   // Görev YAKINDA-SIFIR Tur 5 (136+): süren etkinin büyü DC / büyü saldırısı eklentisi (eliksir).
   const dc136 = yakindaOn(state) ? (actor.effects ?? []).reduce((n, e) => n + (e.spellDc136 ?? 0), 0) : 0;
-  const atk136 = yakindaOn(state) ? (actor.effects ?? []).reduce((n, e) => n + (e.spellAtk136 ?? 0), 0) : 0;
-  const dcAll = (innate ? 1 : 0) + dc136;
+  const atk136 = yakindaOn(state) ? (actor.effects ?? []).reduce((n, e) => n + (e.spellAtk136 ?? 0), 0) + buyuEk(actor, 'buyuSaldiri') : 0;
+  // METIN-DUZELT PR H (210 eşya verisi): Büyü Bozan Zehir'in cezası, Kar Cadısı Şapkası'nın soğuk büyüleri.
+  const dcAll = (innate ? 1 : 0) + dc136 + buyuEk(actor, 'buyuDc') + turDcEk(actor, [s.mechanics.damageType, ...(s.mechanics.split ?? []).map((x) => x.type), ...(s.mechanics.damageChoices?.includes(secilen ?? '') ? [secilen] : [])]);
   const a: Combatant = {
     ...actor,
     ...(marks.length ? { traits: [...(actor.traits ?? []), ...marks] } : {}),

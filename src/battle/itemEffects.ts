@@ -9,6 +9,8 @@
 import { silahTabani } from '../rules/silahKimlik';
 import { items, type Item } from '../data';
 import { pasifAt } from './esya205';
+import { METIN_DUZELT6_VERSION } from './metinDuzelt6Surum';
+import { direncSecimiOf } from '../rules/esyaDirenc';
 import type { ActiveEffect, AttackOption, Combatant } from './types';
 
 
@@ -50,7 +52,8 @@ export interface ItemParts {
 }
 /** Görev KARAR104 (A10): eşyanın bağlı silahı (`rules/itemBinding.ts`); `undefined` bağlanan türden değil, `null` uygun silah yok. */
 export type BindFn = (itemName: string) => string | null | undefined;
-export function itemParts(owned: string[], ownerId: string, bind: BindFn = () => undefined, /** Savaşın kural sürümü (205+ eşyanın `s205` katmanı). */ surum = 0): ItemParts {
+export function itemParts(owned: string[], ownerId: string, bind: BindFn = () => undefined, /** Savaşın kural sürümü (205+ eşyanın `s205` katmanı). */ surum = 0,
+  /** 210+: eşyanın seçilen direnç türleri (`CharacterSheet.esyaDirenc`). */ direncler?: Record<string, string[]>): ItemParts {
   const list = owned.map((n) => items.find((i) => i.name === n)).filter((i): i is Item => !!i);
   const effects: ActiveEffect[] = [];
   const hits: ItemHit[] = [];
@@ -74,7 +77,8 @@ export function itemParts(owned: string[], ownerId: string, bind: BindFn = () =>
   let looseBonus = 0;
   for (const it of list) {
     const bound = bind(it.name);
-    const pasif = pasifAt(it, surum);
+    const pasif0 = pasifAt(it, surum);
+    const pasif = it.direncSecimi && surum >= METIN_DUZELT6_VERSION ? { ...pasif0, resist: [...((pasif0?.resist as string[] | undefined) ?? []), ...direncSecimiOf(it.direncSecimi, direncler?.[it.id])] } : pasif0;
     if (pasif) {
       // Savaşçı alanına giden özel anahtarlar (işaretler, düşme, gizlilik, eldiven tepkisi); kalanı süren etki.
       const { traits: tr, fallReduction: fr, noStealthDis: ns, rangedReduce: rr, ...rest } = pasif as Record<string, unknown>;

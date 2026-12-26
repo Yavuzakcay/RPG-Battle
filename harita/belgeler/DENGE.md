@@ -2,6 +2,19 @@
 
 5. seviye 5 kişilik parti (Bor, Mira, Tavi, Sela, Kael), her senaryo 200 savaş, tohum 1–200, iki taraf da yapay zekâ ile. Komut: `npm run sim -- 200`. Hedef: parti galibiyeti %60–80. Canavar sayıları ve değerleri değiştirilmedi.
 
+## Not: METIN-DUZELT PR H (2026-12-26, kural sürümü 210) — Mora ve Hex biraz güçlü, 17 eşya değişti; ölçülmedi
+
+**Ne değişti:** 17 eşya gücünün kartında yazıp savaşta eksik kalan parçası işler oldu. İki kâğıt boss bu eşyalardan takıyor.
+
+| Kim | Kazandığı |
+|---|---|
+| Mora | Terk Edilmiş Filakteri Sarkacı: Frightened, Charmed ya da Unconscious hedefe büyü DC'si +2 yerine +3 (büyünün yineleyen kurtarmaları dahil) |
+| Hex | Sülfür Tufanı: kurtaranın da AC'si 3 tur 1 düşer, alan 3 tur asit yüzeyi olur (giren ya da turuna orada başlayan DC 10 DEX ya da 1d4 asit) |
+
+**Oyuncu tarafında güçlenen:** Koruyucu Ejderha Mührü (seçilen iki türe direnç; seçilmezse asit ve soğuk), Kızıl Suikastçı Derisi (dostların delici vuruşu da, direnç yok), Büyü Kıran Ok (1–3. seviye bir büyüyü kaldırır), Işınlanma Oku (bir saldırının yerine; düşmana da atılır), Yanıcı Reçine Yağı (işaret ve patlama), Büyü Bozan Zehir (büyü DC'si −2), Kar Cadısı Şapkası (soğuk büyüsünde DC +1), Çukur Delen Savaş Kazması (nesne ve duvar paneline +1d8), Çift Kıvılcım Baltası ve Ebedi Fırtına Pul Zırhı (suda yayılır), Kızıl Çekiç (asit yüzeyi), Element Kurbanı Kolyesi (asit yüzeyi).
+
+**Biraz değişen:** Büyü Bozan Zehir'in −2'si artık yalnız büyü saldırısına (eskiden bütün saldırılara). Ayaz Halka Yüzüğü'nün buzu ateşle erir, Ağkesen ve Ağ Kesesi Bombası'nın ağı ateşle yanar; ağa takılan tur başındaki DEX yerine eylemle Athletics ile kurtulur. Kızıl Çekiç'in ve Sülfür Tufanı'nın asit yüzeyi dostu da yakar.
+
 ## Not: METIN-DUZELT PR F (2026-12-26, kural sürümü 209) — Hex ve Tarvok biraz güçlü, 25 eşya değişti; ölçülmedi
 
 **Ne değişti:** 28 eşya gücünün kartında yazıp savaşta eksik kalan küçük parçası işler oldu. Kâğıt bosslar aynı eşyaları takıyor.

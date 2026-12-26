@@ -11,6 +11,7 @@
  * - `spellGlobe` / `antimagic` (Globe of Invulnerability, Antimagic Field: içerideki yaratıklar dışarıdan gelen büyüden
  *   etkilenmez; Antimagic içinde büyü yapılamaz).
  */
+import { hedefDcEk } from './etki210';
 import { korumaliVurus } from './korumaVurus';
 import { nefesKipOn } from './nefesKipSurum';
 import { cagirOn } from './cagirSurum';
@@ -210,7 +211,7 @@ function divineWordEvents(state: BattleState, actor: Combatant, spell: Spell, rn
   const out: BattleEvent[] = [];
   for (const t of Object.values(state.combatants)) {
     if (t.side === actor.side || t.civilian || t.hp <= 0 || ft(actor, t, state) > 30) continue;
-    const ev = saveEffect(t, 'spells69', spell.name, 'cha', actor.spellSaveDc ?? 15, rng);
+    const ev = saveEffect(t, 'spells69', spell.name, 'cha', (actor.spellSaveDc ?? 15) + hedefDcEk(actor, t), rng);
     out.push(ev);
     if (!(ev.type === 'map_effect' && ev.roll && !ev.roll.success)) continue;
     if (t.hp <= 20) { out.push(damageEffect(t, 'spells69', `${spell.name}: ölür`, { dice: String(t.hp + t.maxHp), type: 'radiant' }, rng)); continue; }
@@ -224,9 +225,9 @@ function divineWordEvents(state: BattleState, actor: Combatant, spell: Spell, rn
 /** Prismatic Spray: 60 ft koni; her hedef için d8 renk (1–5 hasar, 6 Restrained → Petrified, 7 Blinded → sürgün, 8 iki ışın). */
 function prismaticEvents(state: BattleState, actor: Combatant, spell: Spell, aim: Offset | null, rng: Rng): BattleEvent[] {
   const out: BattleEvent[] = [];
-  const dc = actor.spellSaveDc ?? 15;
   const colors: Array<[string, string]> = [['fire', 'Kırmızı'], ['acid', 'Turuncu'], ['lightning', 'Sarı'], ['poison', 'Yeşil'], ['cold', 'Mavi']];
   for (const c of nisandakiler(state, actor, spell, aim)) {
+    const dc = (actor.spellSaveDc ?? 15) + hedefDcEk(actor, c);
     const rays = ((): number[] => { const d = rollDie(8, rollTag(rng, { by: actor.id })); return d === 8 ? [rollDie(7, rollTag(rng, { by: actor.id })), rollDie(7, rollTag(rng, { by: actor.id }))] : [d]; })();
     for (const d of rays) {
       if (d <= 5) {
@@ -250,7 +251,7 @@ function prismaticEvents(state: BattleState, actor: Combatant, spell: Spell, aim
 function reverseGravityEvents(state: BattleState, actor: Combatant, spell: Spell, aim: Offset | null, rng: Rng): BattleEvent[] {
   const out: BattleEvent[] = [];
   for (const c of nisandakiler(state, actor, spell, aim)) {
-    const ev = saveEffect(c, 'spells69', spell.name, 'dex', actor.spellSaveDc ?? 15, rng);
+    const ev = saveEffect(c, 'spells69', spell.name, 'dex', (actor.spellSaveDc ?? 15) + hedefDcEk(actor, c), rng);
     out.push(ev);
     if (ev.type === 'map_effect' && ev.roll && !ev.roll.success) {
       out.push(damageEffect(c, 'spells69', `${spell.name}: tavana düştü`, { dice: '10d6', type: 'bludgeoning' }, rng),

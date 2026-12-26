@@ -60,7 +60,7 @@ const row = (ch: string, from: number, to: number) => Array.from({ length: 7 }, 
 
 describe('yüzey verisi', () => {
   it('türler (K26: etkisiz uyarı işareti); Game Master yerleştirir, kaldırır; yalnızca Game Master', () => {
-    expect(SURFACE_KINDS.sort()).toEqual(['burningWeb', 'fire', 'ice', 'oil', 'poison', 'slick', 'steam', 'warning', 'water']);
+    expect(SURFACE_KINDS.sort()).toEqual(['acid', 'burningWeb', 'fire', 'ice', 'oil', 'poison', 'slick', 'steam', 'warning', 'water']);
     const s = place(arena(), 'oil', [o(5, 3), o(6, 3)]);
     expect(kinds(s, o(5, 3))).toEqual(['oil']);
     expect(execute(s, { type: 'place_surface', kind: 'oil', hexes: [o(1, 1)] }, P1, high).ok).toBe(false);

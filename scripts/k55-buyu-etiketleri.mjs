@@ -47,6 +47,7 @@ const out = {
     ice: { katman: 'zemin', etiket: ['cold'] },
     fire: { katman: 'zemin', etiket: ['fire'] },
     slick: { katman: 'zemin', etiket: [] },
+    acid: { katman: 'zemin', etiket: ['acid'] },
     warning: { katman: 'isaret', etiket: [] },
     burningWeb: { katman: 'nesne', etiket: ['fire'] },
     steam: { katman: 'gaz', etiket: ['water'] },

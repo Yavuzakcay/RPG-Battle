@@ -1,6 +1,6 @@
 /**
  * Görev YUZEY-GECIS-SERITLERI (yalnız görünüm): geçiş şeridi çift tablosu (`data/yuzey-gorunum.json` `gecis.seritler` +
- * `seritsiz`). Tablo altı zemin türünün 15 çiftini tam bir kez kapsar; yönlü şerit ters sırada komşulukta yatay çevrilir,
+ * `seritsiz`). Tablo yedi zemin türünün 21 çiftini tam bir kez kapsar; yönlü şerit ters sırada komşulukta yatay çevrilir,
  * simetrik şerit (su-yağ, su-gres) çevrilmez ve geniş sönüm maskesiyle çizilir; dosyası olmayan çift genel maskeye düşer;
  * doku listesindeki (`data/sprite-mevcut.json` `doku`) her şerit diskte var (yalnız dosya adları listelenir).
  * Görev YUZEY-GECIS-IKI-YUZ: iki yüzlü çift (`yuzler`) tek çift sayılır; şerit dosyası birden çok çiftte/yüzde paylaşılabilir;
@@ -22,8 +22,8 @@ const PLAIN = Object.entries(SURFACE_BLEND.seritler).filter(([, d]) => !facesOf(
 const pairKey = (k: string) => k.split('|').sort().join('|');
 
 describe('YUZEY-GECIS-SERITLERI: çift tablosu', () => {
-  it('altı zemin türü; seritler + seritsiz 15 çifti tam bir kez kapsar, şerit adı gecis-<sol>-<sag>', () => {
-    expect([...GROUND].sort()).toEqual(['ag', 'alev', 'buz', 'gres', 'su', 'yag']);
+  it('yedi zemin türü (METIN-DUZELT PR H: asit); seritler + seritsiz 21 çifti tam bir kez kapsar, şerit adı gecis-<sol>-<sag>', () => {
+    expect([...GROUND].sort()).toEqual(['ag', 'alev', 'asit', 'buz', 'gres', 'su', 'yag']);
     const all = [...Object.keys(SURFACE_BLEND.seritler), ...SURFACE_BLEND.seritsiz];
     const keys = all.map(pairKey);
     expect(new Set(keys).size).toBe(keys.length);
@@ -44,7 +44,7 @@ describe('YUZEY-GECIS-SERITLERI: çift tablosu', () => {
       'su|gres': { su: 'doku/gecis-su-gres', gres: 'doku/gecis-su-yag' },
     });
     expect(Object.entries(SURFACE_BLEND.seritler).filter(([, d]) => symOf(d)).map(([k]) => k)).toEqual([]);
-    expect([...SURFACE_BLEND.seritsiz].sort()).toEqual(['alev|ag', 'alev|gres', 'alev|yag', 'gres|ag', 'su|ag', 'yag|ag']);
+    expect([...SURFACE_BLEND.seritsiz].sort()).toEqual(['alev|ag', 'alev|gres', 'alev|yag', 'asit|ag', 'asit|alev', 'asit|buz', 'asit|gres', 'asit|su', 'asit|yag', 'gres|ag', 'su|ag', 'yag|ag']);
   });
 
   it('doku listesindeki her şerit diskte var; tablodaki şeridin dosyası listedeyse çizilir, yoksa genel maske (null)', () => {

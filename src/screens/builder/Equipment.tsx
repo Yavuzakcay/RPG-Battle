@@ -11,6 +11,7 @@
  * ARAYUZ-SADE-9 (S13): taşıma çubuğu yalnız sınıra %75'ten yakınken (`carryNear`); zırhta yalnız seçili kart açıkta, türler ve
  * kartlar "Zırhı değiştir" katında; Yuvalar taş takılı değilken katlı.
  */
+import { EsyaDirenci } from './EsyaDirenci';
 import { useState } from 'react';
 import { armor, obtainable, weapons, items } from '../../data';
 import { masteryDescription, propertyDescription, weaponPropertyKeys } from '../../ui/descriptions';
@@ -329,6 +330,7 @@ export function EquipmentStep({ sheet: s, set, carryRule, eskiEsya = [] }: { she
                         {stones.slice(1).map((n) => <option key={n} value={n}>{n}</option>)}
                       </select>{cur && <small className="mute"> · {W.sigilSlots[muhurSlot(s, cur) ?? 'tilsim']}</small>}</label>;
                   })()}
+                  {it.direncSecimi && <EsyaDirenci item={it} secilen={s.esyaDirenc?.[it.id]} onChange={(l) => set({ esyaDirenc: { ...s.esyaDirenc, [it.id]: l } })} />}
                   {bindableItem(it.name) && slotAllowsBind(s, it.name) && ((): JSX.Element => {
                     const ok = eligibleWeaponsOf(s, it.name);
                     if (!ok.length) return <small className="error">{W.boundNone}</small>;
