@@ -150,6 +150,30 @@ describe('ödüller', () => {
       }
     }
   });
+  it('yenilen canavarın eşyası önce teklif edilir; seviye sınırı, havuz ve kullanabilme aynı; eşyasız canavarda teklif değişmez', () => {
+    const j = basla().state; // 5. seviye: olağandışı ve nadir
+    const uygun = (id: string) => { const it = items.find((x) => x.id === id)!; return odulHavuzu().includes(it) && alabilenler(j.party, it).length > 0; };
+    const oni = ['kanabo', 'samurai-armor', 'horned-helm', 'frost-giants-axe'].filter(uygun);
+    expect(oni.length).toBeGreaterThan(0);
+    for (let seed = 1; seed <= 4; seed++) {
+      const s = { ...j, seed };
+      const l = akinOdulleri(s, s.party, true, ['oni', 'frost-giant']);
+      expect(oni).toContain((l[0] as { id: string }).id);
+      expect(akinOdulleri(s, s.party, true, ['oni', 'frost-giant'])).toEqual(l);
+      // Çok nadir ve efsanevi eşya bu seviyede önerilmez; eşyası olmayan canavar bir şey değiştirmez.
+      expect(akinOdulleri(s, s.party, true, ['mummy-lord', 'lich', 'wolf'])).toEqual(akinOdulleri(s, s.party, true));
+      // Alınmış eşya yeniden önerilmez.
+      expect(oni).not.toContain((akinOdulleri({ ...s, items: oni }, s.party, false, ['oni', 'frost-giant'])[0] as { id: string }).id);
+    }
+  });
+  it('savaş sonucu yenilen düşmanın eşyasını teklife geçirir', () => {
+    const j = basla().state;
+    const stops = j.route.stops.map((s, i) => (i ? s : { ...s, enemies: { oni: 1 } }));
+    const s = { ...j, route: { ...j.route, stops } };
+    const son = bitir(s);
+    const c = akinSonucu(s, son) as { oduller?: Array<{ id?: string }> };
+    expect(c.oduller).toEqual(akinOdulleri(s, s.party, false, ['oni']));
+  });
   it('sahip olunan, sınıfı tutmayan ve uyum hakkı dolu olana eşya verilmez', () => {
     const [bor] = KADRO;
     const it = items.find((i) => i.name === 'Ring of Protection')!;

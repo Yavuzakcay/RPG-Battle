@@ -116,6 +116,17 @@ describe('Dungeondex kataloğu', () => {
     expect(dexFilters('canavar', dex.canavar).map((f) => f.key)).toEqual(['cr', 'type']);
     for (const c of DEX_CATS) expect(dexFilters(c, dex[c]).length).toBeLessThanOrEqual(DEX_VISIBLE_FILTERS);
   });
+  // CANAVAR-ESYA PR 2: üstünde taşıdığı eşyalar.
+  it('canavar kartında "Üstünde taşıdığı": ikon, ad, nadirlik; her eşyanın sayfası var; eşyasız canavarda bölüm yok', () => {
+    const esya = new Set(dex.esya.map((e) => e.id));
+    for (const e of dex.canavar) {
+      expect(e.tasinan?.map((x) => x.id), e.id).toEqual(extras.canavarEsya![e.id]);
+      for (const x of e.tasinan ?? []) expect(esya.has(x.id), x.id).toBe(true);
+    }
+    const h = html({ cat: 'canavar', id: 'mummy-lord' });
+    expect(h).toContain('data-testid="dex-tasinan"'); expect(h).toContain('Üstünde taşıdığı'); expect(h).toContain('esya/kucuk/khopesh.webp'); expect(h).toContain('Khopesh'); expect(h).toContain('Çok Nadir');
+    expect(html({ cat: 'canavar', id: 'wolf' })).not.toContain('dex-tasinan');
+  });
   // UNUTULANLAR-1 PR 2: evrim şeridi.
   it('evrim şeridi: 10 Mühür çizgisi, 5 mücevher hattı, 9 Cuggul kabilesi ve Bükrek; CR artar, hatsız kartta şerit yok', () => {
     const hatlar = new Map(dex.canavar.flatMap((e) => (e.evrim ? [[e.evrim.map((v) => v.id).join('>'), e.evrim] as const] : [])));

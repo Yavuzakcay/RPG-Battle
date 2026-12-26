@@ -131,6 +131,9 @@ function harcananlar(j: JourneyState, final: BattleState): Record<string, string
   return out;
 }
 
+/** Savaşta yenilen düşman canavarlar (çağrılanlar hariç). */
+const yenilenler = (s: BattleState): string[] => [...new Set(Object.values(s.combatants).flatMap((c) => (c.side === 'enemies' && !c.summon && c.monsterId && (c.hp <= 0 || c.knockedOut) ? [c.monsterId] : [])))];
+
 /**
  * Biten savaştan motor komutu: sonuç, üye durumları, biten iksirler ve (son durak değilse) ödüller. Görevi başarısız olan savaş parti
  * ayaktaysa geçilmiş sayılır, ödülü yoktur; tamamlanan görev teklife bir eşya daha ekler (görev payı).
@@ -142,5 +145,5 @@ export function akinSonucu(j: JourneyState, final: BattleState): JourneyCommand 
   const harcanan = harcananlar(j, final);
   const party = j.party.map((m) => ({ ...m, status: statuses[m.id] ?? m.status, sheet: harcanan[m.id] ? { ...m.sheet, itemNames: m.sheet.itemNames.filter((n) => !harcanan[m.id]?.includes(n)) } : m.sheet }));
   return { type: 'battle_result', outcome: won ? 'won' : 'lost', statuses, xp: 0, ...(gorev ? { gorev } : {}), ...(Object.keys(harcanan).length ? { harcanan } : {}),
-    ...(won && gorev !== 'basarisiz' && !isFinalStop(j) && !j.route.kosu?.odulsuz ? { oduller: akinOdulleri(j, party, gorev === 'tamam') } : {}) };
+    ...(won && gorev !== 'basarisiz' && !isFinalStop(j) && !j.route.kosu?.odulsuz ? { oduller: akinOdulleri(j, party, gorev === 'tamam', yenilenler(final)) } : {}) };
 }
