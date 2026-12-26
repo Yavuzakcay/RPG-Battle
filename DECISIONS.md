@@ -2,6 +2,12 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## Kart hatası: kâğıt boss Akın ve Hazır savaş kartında kendi çizimiyle (2026-12-26; yalnız görünüm; sürümler aynı)
+
+- Kartlar kâğıt bossu (iblis, melek, Malek, Mora, Tarvok, Hex) alt sınıf jetonuyla çiziyordu; savaşta doğruydu. Boss profilinden jeton üreten tek işlev artık `src/battle/bossFazlar.ts` `bossAvatar`: savaş (`withBossProfil`) ve kart (`src/app/sheetFoe.ts` `sheetFoeAvatar`) ikisi de onu kullanır. Kâğıt düşmanı savaş dışında çizen yeni ekran `sheetFoeAvatar` kullanır, `sheetAvatar` değil.
+- Öbür ekranlarda hata yok: sonuç kartları ve sıra şeridi savaşçının jetonunu, Dungeondex aynı görsel kaydını okur; kurulum ve seçim listeleri jeton çizmez.
+- Test `src/app/kagitJeton.test.tsx`: `data/kagit-dusmanlar.json`'daki bütün kâğıtlarda kart = savaş = (varsa) Dungeondex.
+
 ## HAZIR-SAVAS: Akın tablosundaki savaş tek başına (2026-12-26; yalnız kurulum; kural, kayıt ve oda protokolü sürümü aynı)
 
 - **Yer:** Game Master kurulumunda harita ile düşmanlar arasında "Kendim kurayım | Hazır savaş". Kapalı gelir; "Kendim kurayım" bugünkü akış. Odada ve odasız aynı ekran.
