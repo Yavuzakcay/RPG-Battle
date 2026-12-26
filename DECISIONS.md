@@ -10,6 +10,7 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Kısa alanlar:** katalog kartının uyum koşulu, yuva, bonus, hasar, menzil ve taban alanları İngilizcede İngilizce (`data/katalog-en.json` `kisa`, 243 yazı); taban silahta kimlik yerine adı yazar ("greatsword" → Greatsword). "Riskler" ve "Kimler kullanamaz" paragrafları hâlâ yalnız Türkçe.
 - **ⓘ kartı:** kurtarma tutarsa ne olduğu Heat Metal, Ray of Enfeeblement, Gust of Wind, Eyebite, Flesh to Stone ve Irresistible Dance'te de yazar; test kurtarmalı her büyüyü sınar. Öbür büyülerin yazısı değişmedi.
 - **Belge:** görsel tablosunda `alanKurtulma` "eksik" değil "genel" (alan efektini `area_used` olayıyla çiziyor); 211 ve 212'nin beş yeni ilkeli de tabloya eklendi.
+- **Üretici:** `scripts/esya-aileleri.mjs` ürettiği bloğu dosyadaki yerinde bırakır; çalgılar bloğun ardına eklendiğinden (UNUTULANLAR-1) "üretici değişiklik yazmaz" testi kırmızıydı. Eşya verisi ve sırası aynı.
 - Testler `src/battle/metinSon.test.ts`, `src/dungeondex/gucEn.test.ts`, `src/ui/bilgi/kart.test.tsx`; regresyon `src/sim/metinSonRegresyon.test.ts` (213 = 212; dört harita 5 ft, Orman 3 ft).
 ## SRD-KALAN: 14 zehir, iki eyer, 8 örnek tuzak, yan telefonda bilgi kutusu (2026-12-26; kural sürümü aynı, kayıt sürümü 46)
 
