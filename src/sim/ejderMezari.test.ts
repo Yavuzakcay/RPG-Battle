@@ -44,12 +44,12 @@ const ulasir = (s: BattleState, c: Combatant, hedefler: Combatant[]): boolean =>
   erisilen(s, c).some((a) => hedefler.some((h) => footprintDistance(bodyAt(s, c, a), bodyOf(s, h)) <= 1));
 
 describe('Ejder Mezarı: Gargantuan Kadim ejderhalar', () => {
-  it('üç satır Ejder Mezarı senaryosunda; harita v2, 35×19, 3 ft, yalnız gündüz', () => {
+  it('üç satır Ejder Mezarı senaryosunda; harita v2, 35×19, 3 ft, gündüz ve gece', () => {
     for (const id of SATIRLAR) expect(satir(id).senaryo, id).toBe('col-ejder-mezari');
     const s = kur('ancient-gold-dragon');
     const m = haritaOf(s.map)!;
     expect([s.map?.izgara, s.hexFeet, m.size.cols, m.size.rows]).toEqual([2, 3, 35, 19]);
-    expect(m.variants.map((v) => v.id)).toEqual(['gunduz']);
+    expect(m.variants.map((v) => v.id)).toEqual(['gunduz', 'gece']);
   });
   for (const id of SATIRLAR) {
     it(`${id}: herkes yerleşir, Gargantuan 37 altıgen, iki taraf yürüyerek birbirine ulaşır`, () => {
