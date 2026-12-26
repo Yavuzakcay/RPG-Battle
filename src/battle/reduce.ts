@@ -1730,6 +1730,8 @@ function applyRaw(state: BattleState, event: BattleEvent): BattleState {
       return withCombatant(state, c.id, {
         hp: 0, pos: null, life: 'dead', conditions: [], concentration: null, effects: [], tempHp: 0,
         ...(c.summon ? { summon: { ...c.summon, gone: true } } : {}),
+        // Görev YOLDAS-DUDUK: düdüğe dönen yoldaşın kalan canı savaş sonunda kaydına yazılır.
+        ...(event.reason === 'recalled' && c.yoldas ? { yoldas: { ...c.yoldas, geriHp: c.hp } } : {}),
       });
     }
     case 'concentration_started': {
@@ -1914,6 +1916,14 @@ function applyRaw(state: BattleState, event: BattleEvent): BattleState {
         if (c) next = withCombatant(next, id, { pos: null, offFloor: event.floor ?? 'duzlem', floorPos: c.pos ?? undefined });
       }
       return next;
+    }
+    case 'companion_called': {
+      const c = state.combatants[event.actorId];
+      return c?.duduk ? withCombatant(state, c.id, { duduk: { ...c.duduk, cagrildi: true } }) : state;
+    }
+    case 'companion_permission': {
+      const c = state.combatants[event.targetId];
+      return c?.duduk ? withCombatant(state, c.id, { duduk: { ...c.duduk, izin: event.izin, izinDegisti: true } }) : state;
     }
     case 'surrendered': {
       // Görev TESLIM (182+): teslim olanın etkileri (yaratıklardaki), alanları biter; kendisi haritadan çıkar. Lanet ve hastalık izi kalır.

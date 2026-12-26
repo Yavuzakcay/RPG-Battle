@@ -8,7 +8,7 @@ export type ItemTone = 'ok' | 'part' | 'off';
 
 /** Eşyanın savaşta veriyle tanımlı bir etkisi var mı. */
 export function itemHasMechanic(it: Item): boolean {
-  return Object.keys(it.effects ?? {}).length > 0 || !!(it.use || it.spells?.length || it.bonus || it.onHit || it.attack || it.paket || (it.passive && Object.keys(it.passive).length));
+  return Object.keys(it.effects ?? {}).length > 0 || !!(it.use || it.spells?.length || it.bonus || it.onHit || it.attack || it.paket || it.duduk || (it.passive && Object.keys(it.passive).length));
 }
 
 /** `part`: katalog eşyasının savaşta işleyen güçlerinden en az biri tam değil; hikâye ve savaş dışı güçler düşürmez. */

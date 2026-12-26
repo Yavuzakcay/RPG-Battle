@@ -57,7 +57,7 @@ const HEAL_KEYS = new Set(['wind']);
 const SHAPE_RE = /^shape-/;
 const SLOT_RE = /^(magician-|resurge-|font-)/;
 /** Çağrılar, yoldaşlar, büyü sürdürme ve alan işaretleri. */
-const SUMMON_KEYS = new Set(['steer', 'famOrder', 'gaze', 'commandSummons', 'sphereRoll', 'followHex', 'danceMove', 'followup', 'fissure', 'rally', 'iswap', 'unpossess']);
+const SUMMON_KEYS = new Set(['steer', 'famOrder', 'gaze', 'commandSummons', 'sphereRoll', 'followHex', 'danceMove', 'followup', 'fissure', 'rally', 'iswap', 'unpossess', 'companionCall', 'companionRecall']);
 const SUMMON_RE = /^(steed-|sphereCarry-|beadThrow-|beadTouch-)/;
 
 /** Bu anahtarın menüde nereye gittiği. Bilinmeyen anahtar (yeni yetenek) "Özel ▸ Dövüş" grubuna düşer. */

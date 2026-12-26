@@ -10,8 +10,8 @@ import { CUSTOM_ATTACK_MAX, CUSTOM_HP_MAX, CUSTOM_IMAGE_MAX, CUSTOM_NAME_MAX, MA
 import { CR_STEPS, estimateCr, type CrEstimate } from '../rules/crEstimate';
 import { withStatus } from './partyStatus';
 import { sheetFoeCombatant } from './sheetFoe';
-import { yoldasSavascisi } from './yoldas';
-import type { Yoldas } from '../rules/yoldas';
+import { savasciDudugu } from './duduk';
+import type { DudukAlanlari } from '../rules/duduk';
 import type { CharacterStatus } from '../rules/characterRest';
 import { applyEvents, combatantFromMonster, combatantFromSheet, defaultRuleVersion, startBattle, type BattleEvent, type BattleState, type Combatant } from '../battle';
 import type { Monster } from '../data';
@@ -25,7 +25,6 @@ import { costsFrom, distance, hexKey, type Offset } from '../rules/hex';
 import { enterCost, haritaZemini, terrainOf } from '../map/terrain';
 import { isRiskyHex, ruleHex, ruleOf, trapHexes } from '../battle/maprules';
 import { bodyAt, isMultiHex } from '../battle/body';
-import { bekliyorNotu, girisBoylari, yoldasGirisi, yoldassizBaslangic } from '../battle/yoldasYeri';
 import { swimSpeedAt } from '../battle/srdD1';
 import { deepWaterHex } from '../battle/underwaterCore';
 import { isMultiSize } from '../rules/footprint';
@@ -103,7 +102,10 @@ export function customMonster(m: CustomMonsterInput, id: string): Monster {
 
 export interface BattlePlan {
   /** Oyuncu karakterleri; `status` savaşlar arası durum (yaralı başlama, Görev N). */
-  party: Array<{ id: string; sheet: CharacterSheet; status?: CharacterStatus; /** Görev YOLDAS-SAVAS: yoldaşları (götürdüğü ayrı savaşçı). */ yoldaslar?: Yoldas[]; yoldasSecili?: string }>;
+  party: Array<{ id: string; sheet: CharacterSheet; status?: CharacterStatus } & DudukAlanlari>;
+  /** Görev YOLDAS-DUDUK: Game Master'lı oyun (yalnız izinli yaratık çağrılır) ve Game Master'ın kaldırdığı seviye şartı. */
+  yoldasIzinGerek?: boolean;
+  yoldasSeviyesiz?: boolean;
   /** Düşmanlar: canavar ve adedi. */
   enemies: Array<{ monster: Monster; count: number; /** Kendi adı (Mahşer kadrosunun hayvanı); yoksa canavarın adı. */ name?: string; /** Can çarpanı (Akın'ın ölçeği; yoksa 1). */ can?: number }>;
   /**
@@ -244,9 +246,9 @@ export const canCarpani = (c: Combatant, k = 1): Combatant => { const hp = Math.
 
 /** Plandaki savaşçılar: her karakterin sahibi kendisi (tek cihaz), düşmanlar numaralı. */
 export function planParticipants(plan: BattlePlan): Combatant[] {
-  const party = plan.party.map((p, i) => withStatus(combatantFromSheet(p.sheet, { id: `pc${i + 1}`, ownerId: p.id, ...(plan.carryRule ? { carryRule: plan.carryRule } : {}) }), p));
-  // Görev YOLDAS-SAVAS: karakter başına götürülen yoldaş parti tarafında ayrı savaşçı (parti sınırına sayılmaz).
-  const yoldaslar = plan.party.flatMap((p, i) => yoldasSavascisi(p, `yol${i + 1}`) ?? []);
+  // Görev YOLDAS-DUDUK: yoldaş savaşta düdükle çağrılır; düdüğü olanın çağırma bilgisi savaşçıda.
+  const party = plan.party.map((p, i) => ({ ...withStatus(combatantFromSheet(p.sheet, { id: `pc${i + 1}`, ownerId: p.id, ...(plan.carryRule ? { carryRule: plan.carryRule } : {}) }), p),
+    ...savasciDudugu(p, !!plan.yoldasIzinGerek, !!plan.yoldasSeviyesiz) }));
   const enemies: Combatant[] = [];
   for (const e of plan.enemies) {
     for (let i = 1; i <= e.count; i++) {
@@ -262,7 +264,7 @@ export function planParticipants(plan: BattlePlan): Combatant[] {
       enemies.push(canCarpani(sheetFoeCombatant(e.sheet, { id: `foe${n}`, name: count > 1 ? `${e.sheet.name} ${i}` : e.sheet.name, ...(plan.carryRule ? { carryRule: plan.carryRule } : {}) }), e.can));
     }
   }
-  return [...party, ...yoldaslar, ...enemies];
+  return [...party, ...enemies];
 }
 
 /** Kuyruk 43: bölgenin dışındaki, bölgeye en çok `enCok` altıgen uzak altıgenler (en yakından); `yasak` (karşı bölge) hariç. */
@@ -296,24 +298,7 @@ function preferred(zone: Offset[], orta = 3): Offset[] {
  * olarak düşmanlardan en uzak, partinin bölgesinden yürüyerek ulaşılabilen, tehlikesiz
  * (alev, batak, buz, tuzak olmayan) altıgenlere; istenirse haritanın ortasına.
  */
-export function createMapBattle(participants: Combatant[], choice: Parameters<typeof haritaKurulumu>[1], rng: Rng): Session {
-  const ilk = haritaKurulumu(participants, choice, rng);
-  const { bekleyen } = ilk;
-  if (!bekleyen.length) return ilk.session;
-  // Görev YOLDAS-SIGMA: haritaya sığmayan yoldaş savaşa girmez: aynı başlangıç (aynı inisiyatif) onsuz yerleşir, günlük söyler.
-  const state = yoldassizBaslangic(ilk.start.state, bekleyen);
-  const son = haritaKurulumu(participants, choice, rng, { state, events: ilk.start.events.map((e) => (e.type === 'battle_started' ? { ...e, state } : e)) });
-  return olayEkle(son.session, bekleyen.map((c) => ({ type: 'map_note', text: bekliyorNotu(c.name) })));
-}
-
-/** Kurulumda oturuma olay ekler (durum, günlük). */
-function olayEkle(s: Session, events: BattleEvent[]): Session {
-  const state = applyEvents(s.state, events);
-  return { ...s, state, events: [...s.events, ...events], lines: [...s.lines, ...describeEvents(events, state)] };
-}
-
-/** `createMapBattle`'ın kurulumu; `hazir`: atılmış başlangıç (yeni inisiyatif atılmaz). `bekleyen`: haritaya sığmayan yoldaşlar. */
-function haritaKurulumu(
+export function createMapBattle(
   participants: Combatant[],
   choice: {
     /** Kuyruk 19: aynalama yalnızca kural sürümü < 16 (eski sim/test); yeni savaşta yok sayılır. */
@@ -349,12 +334,11 @@ function haritaKurulumu(
     weatherIndoor?: boolean;
   },
   rng: Rng,
-  hazir?: ReturnType<typeof startBattle>,
-): { session: Session; bekleyen: Combatant[]; start: ReturnType<typeof startBattle> } {
+): Session {
   const resolved = resolveMapChoice(choice.mapId, choice.variantId);
   choice = { ...choice, mapId: resolved.id, variantId: resolved.variantId, mirrored: defaultRuleVersion() < 16 && !!choice.mirrored };
   const map = getMap(choice.mapId, { mirrored: choice.mirrored, variantId: choice.variantId, izgara: yeniIzgara() });
-  const start = hazir ?? startBattle('harita', map.environmentId, participants, rng, {
+  const { state, events } = startBattle('harita', map.environmentId, participants, rng, {
     map: {
       id: choice.mapId, variantId: choice.variantId, mirrored: choice.mirrored,
       ...(choice.options ? { options: choice.options } : {}), ...(choice.civilians !== undefined ? { civilians: choice.civilians } : {}),
@@ -378,7 +362,6 @@ function haritaKurulumu(
     ...(choice.multiHex !== undefined ? { multiHex: choice.multiHex } : {}),
     ...(choice.yz ? { yz: choice.yz } : {}),
   });
-  const { state, events } = start;
   // İnisiyatif zarları (kaydedici Rng ile kurulduysa): animasyon ve elle girilen zarların kaydı için.
   const rolled = isRecording(rng) ? rng.groups() : [];
   let session = createSession(state, rolled.length ? [...events, { type: 'dice_rolled', rolls: rolled.map(diceRoll) }] : events);
@@ -408,9 +391,7 @@ function haritaKurulumu(
   const multi = !!session.state.multiHex;
   const all = Object.values(session.state.combatants);
   const sirali = multi ? [...all].sort((a, b) => bodyAt(session.state, b, { col: 0, row: 0 }).length - bodyAt(session.state, a, { col: 0, row: 0 }).length) : all;
-  // Görev YOLDAS-SAVAS: yoldaş en son: büyük gövdesi karakterlerin yerini almaz.
   for (const c of sirali) {
-    if (c.yoldas) continue;
     const zone = zones[c.side];
     // v2 (3 ft): kalabalık düşman bölgeden daha uzağa (30 ft) taşabilir; karşı tarafın bölgesine konmaz.
     const yakin = map.izgara === 2 ? nearZone(session.state, zone, 10, zones[c.side === 'party' ? 'enemies' : 'party']) : null;
@@ -419,17 +400,10 @@ function haritaKurulumu(
     if (c.asleep && sleeping) placeAt(c.id, [ruleHex(session.state, sleeping.at)]);
     else if (!c.civilian) placeAt(c.id, list, c.side === 'party' ? choice.partyStart : undefined);
   }
-  // Görev YOLDAS-SIGMA: boyu değişmeyen yoldaşlar önce (irisi başta), Size Shift'i olan kalan yere sığdığı en büyük boyda.
-  const yoldaslar = sirali.filter((c) => c.yoldas).map((c) => ({ c, boylar: girisBoylari(session.state, c) })).sort((a, b) => Number(a.boylar.length > 1) - Number(b.boylar.length > 1));
-  const bekleyen = yoldaslar.filter(({ c }) => {
-    const g = yoldasGirisi(session.state, session.state.combatants[c.id] ?? c, zones.party, nearZone(session.state, zones.party, 99, zones.enemies));
-    if (g.at) session = olayEkle(session, g.events);
-    return !g.at;
-  }).map(({ c }) => c);
   // Kalan masumlar (elle eksik bırakılanlar dahil) seçilen moda göre.
   const spots = civilianSpots(session.state, placement === 'manual' ? 'far' : placement, choice.civilianSeed ?? 1);
   for (const c of unplaced) placeAt(c.id, spots);
-  return { session: { ...session, error: null }, bekleyen, start };
+  return { ...session, error: null };
 }
 
 /**

@@ -17,8 +17,6 @@
 .akin-uye-kutu { display: grid; align-content: start; gap: 4px; min-width: 0; }
 .akin-uye-kutu > .yoldas-dugme { min-height: 40px; }
 .akin-yoldas { display: flex; align-items: center; gap: 8px; margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--line); }
-.akin-yoldas > div:last-child { flex: 1; min-width: 0; }
-.akin-yoldas.olu { opacity: 0.75; }
 .akin-uye:disabled { cursor: default; }
 .akin-uye > span, .akin-odul > button > span:last-child, .akin-odul-bas > span { display: grid; gap: 2px; min-width: 0; }
 .akin-uye small, .akin-kart small, .akin-odul small { color: var(--mute); }

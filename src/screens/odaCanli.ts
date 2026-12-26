@@ -20,7 +20,9 @@ import { t } from '../i18n';
 import { MAX_PARTY, MAX_ROSTER } from '../app/limits';
 import { aktifMi, kadroYaz } from '../rules/kadro';
 import { applyBattleResult } from '../app/partyStatus';
-import { yoldasSonucu } from '../app/yoldasSonuc';
+import { loadMonsters } from '../data';
+import { yoldasGecisi } from '../app/duduk';
+import { dudukSonucu } from '../app/yoldasSonuc';
 import { sayfaGizlenince, yaz } from '../app/depo';
 import { loadRooms, saveRooms, updateOnlineCopy, updateRoom } from '../oda/store';
 import { asilKarakterYaz, canliGondericiAyarla } from '../oda/canliKarakter';
@@ -187,6 +189,8 @@ export async function cevrimiciAc(o: Oda, onceki?: readonly KayitliUye[]): Promi
   if (aktif?.odaId === o.id) return aktif.host;
   if (aktif) await cevrimiciKapat();
   if (istemci) await istemciAyril();
+  // Görev YOLDAS-DUDUK: eski kopyanın düdüğe geçişi canavar verisi ister.
+  await loadMonsters();
   odaAnlik = o;
   const rng = guvenliRng();
   const surum = yerelSurum();
@@ -211,7 +215,7 @@ export async function cevrimiciAc(o: Oda, onceki?: readonly KayitliUye[]): Promi
         // Görev ODA-8d: diriltilen odanın harita sisleri.
         ...(onceki && kod === o.kod && onceki7?.odaId === o.id && Array.isArray(onceki7.sisler) ? { oncekiSisler: onceki7.sisler.filter(sisKaydiMi) } : {}),
         sonuc: (kopya: SavedCharacter, st: BattleState, olaylar) => applyBattleResult([kopya], st, { olaylar })[0]?.status ?? null,
-        yoldasSonucu: (kopya, st, olaylar) => yoldasSonucu(kopya, st, { olaylar }),
+        dudukSonucu, kopyaGecisi: yoldasGecisi,
         katilimOnayi: onayAcik ?? internet,
         ...(kampanya ? { kampanya: hostKampanyasi(kampanya) } : {}),
         // HIZALANMA-DUZENLE: üyelik defteri (atılanlar oda yeniden açılınca da geçerli); üyenin hizalanması odada kilitli.

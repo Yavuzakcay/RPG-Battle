@@ -68,6 +68,7 @@ import { executeJump, executeMove, executePlace, executeStartBattle } from './mo
 import { executeHide, executeSearch, noticeEvents, revealEvent, attackRevealEvents, supremeSneakEndEvents } from './stealth';
 import { executeDistract } from './distract';
 import { executeUseItem } from './items';
+import { executeCallCompanion, executeCompanionPermission, executeRecallCompanion } from './duduk';
 import { executeSkillCheck } from './checks';
 import { economyCost, isReactionSpell, turnKey, oneEconomyText, oneEconomyUsed } from './economy';
 import { MAX_EXHAUSTION, exhaustionD20Penalty } from '../rules/exhaustion';
@@ -668,6 +669,7 @@ function executeCommand(state: BattleState, cmd: Command, ctx: CommandContext, r
   }
 
   if (cmd.type === 'surrender') return executeSurrender(state, cmd, ctx);
+  if (cmd.type === 'companion_permission') return executeCompanionPermission(state, cmd, ctx);
 
   if (cmd.type === 'grant_inspiration') {
     // Görev HEROIC-INSPIRATION-TAM (112+; SRD 5.2.1 s. 7 "Gaining Heroic Inspiration", "Only One at a Time").
@@ -1108,6 +1110,8 @@ function executeCommand(state: BattleState, cmd: Command, ctx: CommandContext, r
   if (cmd.type === 'ready') return executeReady(state, actor, cmd);
   if (cmd.type === 'help') return executeHelp(state, actor, cmd.targetId, rng, cmd.skill);
   if (cmd.type === 'distract') return executeDistract(state, actor, cmd.at);
+  if (cmd.type === 'call_companion') return executeCallCompanion(state, actor, cmd);
+  if (cmd.type === 'recall_companion') return executeRecallCompanion(state, actor);
   if (cmd.type === 'use_item') return executeUseItem(state, actor, cmd.itemId, cmd.targetId, rng, !!cmd.crossSide);
   if (cmd.type === 'moral_rally') return executeRally(state, cmd);
   if (cmd.type === 'dash') {

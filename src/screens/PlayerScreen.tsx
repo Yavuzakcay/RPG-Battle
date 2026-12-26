@@ -6,11 +6,11 @@ import { resourceLabel } from '../ui/classLabel';
 import { sheetClassName } from '../ui/classLabel';
 import { alignmentLongRest } from '../rules/alignmentRest';
 import { lazy, Suspense, useState } from 'react';
-import { classes, katalogMonsters, monsters, obtainable, races, weapons } from '../data';
+import { classes, obtainable, races, weapons } from '../data';
 import { lineageLine } from '../ui/lineageText';
 import { carriedWeight, carryLoad, type LoadLevel } from '../rules/carry';
 import { storedCarryRule } from '../ui/carrySetting';
-import { monsterAvatar, sheetAvatar } from '../battle/avatar';
+import { sheetAvatar } from '../battle/avatar';
 import { newCharacter, characterIssues, type CharacterIssue, type SavedCharacter } from '../rules/builder';
 import { deriveStats } from '../rules/stats';
 import { currentStatus, defaultDiePlan, fontOfMagicStatus, fullStatus, hitDiceLeftBy, isRested, longRestStatus, magicalCunningStatus, recoveryOptions, shortRestStatus } from '../rules/characterRest';
@@ -23,9 +23,10 @@ const AlignmentBadge = lazy(() => import('../ui/AlignmentBadge'));
 import { MAX_PARTY, MAX_ROSTER } from '../app/limits';
 import { KADRO_DURUMLARI, aktifYerVar, kadroOf, kadroSay, kayitYeriVar, type KadroDurumu, type KadroIslemi } from '../rules/kadro';
 import { uyelikleriOf } from '../rules/odaUyeligi';
-import { savasYoldasi, yoldaslarOf, yoldasYorgun } from '../rules/yoldas';
+import { dudukYorgun, tasidigiDudukler } from '../rules/duduk';
 import { olumMetni } from '../ui/olumText';
 import { AvatarBadge, CharacterFigure } from '../ui/Avatar';
+import { EsyaIkonu } from '../ui/EsyaIkonu';
 import { clearSavedBattle, savedBattleActive } from '../app/saveKey';
 import { t } from '../i18n';
 import { ResourceChip, iconed, plain, sharedIcons } from '../ui/ResourceChip';
@@ -34,7 +35,7 @@ import { hasHeroic } from '../rules/heroicInspiration';
 /** Görev SAKATLIK-S2: sakatlık listesi tembel parçada (tablo ana parçaya girmez). */
 const SakatlikList = lazy(() => import('../ui/SakatlikList'));
 const KartKusanma = lazy(() => import('../ui/KusanmaPaneli').then((m) => ({ default: m.KartKusanma })));
-const YoldasPanel = lazy(() => import('../ui/YoldasPanel').then((m) => ({ default: m.YoldasPanel })));
+const DudukPaneli = lazy(() => import('../ui/DudukPaneli').then((m) => ({ default: m.DudukPaneli })));
 
 /** Görev K5: kayıtlı karakterin yük durumu (Ayarlar'daki kurala göre; hesaplanamazsa sorun yok sayılır). */
 const carryLevel = (sheet: Parameters<typeof carryLoad>[0]): LoadLevel => { try { return carryLoad(sheet, storedCarryRule()).level; } catch { return 'ok'; } };
@@ -114,8 +115,8 @@ export function RestPanel(props: { c: SavedCharacter; onUpdate: (c: SavedCharact
   let full;
   try { s = currentStatus(sheet, props.c.status); full = fullStatus(sheet); } catch { return null; }
   const drillPanel = drills && <MasteryDrills c={props.c} before={drills} onUpdate={props.onUpdate} onDone={() => setDrills(null)} />;
-  // Görev YOLDAS-SAVAS: karakter dinlenmişken de yaralı ya da bitkin yoldaşı için dinlenilir.
-  if (isRested(sheet, props.c.status) && !yoldaslarOf(props.c).some(yoldasYorgun)) return note || drillPanel ? <>{note && <small className="ok">{note}</small>}{drillPanel}</> : null;
+  // Görev YOLDAS-DUDUK: karakter dinlenmişken de özel düdüğünün yaralı ya da düşmüş yaratığı için dinlenilir.
+  if (isRested(sheet, props.c.status) && !dudukYorgun(props.c)) return note || drillPanel ? <>{note && <small className="ok">{note}</small>}{drillPanel}</> : null;
   // Görev KARAR104 (A4): likantrop laneti işareti; KARAR104-KALAN: savaşta dönüştüyse ayrı metin.
   const curse = s.lanet?.likantrop;
   const cursed = curse ? <small className="error">{(s.lanet?.donustu ? R.cursedTurned : R.cursed)(curse.charAt(0).toUpperCase() + curse.slice(1))}</small> : null;
@@ -256,20 +257,19 @@ function MasteryDrills(props: { c: SavedCharacter; before: string[]; onUpdate: (
   );
 }
 
-/** Görev YOLDAS-SAVAS: yoldaşı olan karakter yoldaşıyla dinlenir (taş ejderha verisi ana parçaya girmesin diye tembel). */
+/** Görev YOLDAS-DUDUK: düdüğü olan karakter düdüğüyle dinlenir (taş ejderha verisi ana parçaya girmesin diye tembel). */
 const dinlendir = (c: SavedCharacter, tur: 'kisa' | 'uzun', kaydet: (c: SavedCharacter) => void): void => {
-  if (!yoldaslarOf(c).length) kaydet(c);
-  else void import('../rules/yoldasDinlenme').then((m) => kaydet(m.yoldasDinlenmesi(c, tur)));
+  if (!dudukYorgun(c) && !tasidigiDudukler(c.sheet).length) kaydet(c);
+  else void import('../rules/yoldasDinlenme').then((m) => kaydet(m.dudukDinlenmesi(c, tur)));
 };
-/** Görev YOLDAS-SAVAS: karttaki "Yoldaşlarım" katı; içerik (canavar listesi) ilk açılışta yüklenir. Oda üyesinde yoldaşı Game Master verir. */
-function YoldasKati(props: { c: SavedCharacter; onUpdate: (c: SavedCharacter) => void; savas: boolean }) {
-  const Y = t().yoldas, [acik, setAcik] = useState(false);
-  const odalar = uyelikleriOf(props.c), giden = savasYoldasi(props.c);
-  const m = giden && [...katalogMonsters, ...monsters].find((x) => x.id === giden.canavar), ad = giden?.ad ?? m?.name ?? null;
+/** Görev YOLDAS-DUDUK: karttaki "Düdüklerim" katı (düdüğü ya da sık çağırdığı olan karakterde); içerik ilk açılışta yüklenir. */
+function DudukKati(props: { c: SavedCharacter; onUpdate: (c: SavedCharacter) => void }) {
+  const [acik, setAcik] = useState(false), dudukler = tasidigiDudukler(props.c.sheet);
+  if (!dudukler.length && !props.c.sikYoldas?.length) return null;
   return (
-    <details className="card-more yoldas-kati" data-testid="yoldas-kati" onToggle={(e: { currentTarget: { open: boolean } }) => { if (e.currentTarget.open) setAcik(true); }}>
-      <summary>{m ? <AvatarBadge avatar={monsterAvatar(m)} size={32} /> : <b aria-hidden="true">+</b>}<span className="yoldas-ozet">{Y.fold(yoldaslarOf(props.c).length, ad)}</span></summary>
-      {acik && <Suspense fallback={null}><YoldasPanel c={props.c} onUpdate={props.onUpdate} kapali={props.savas ? Y.savas : null} kilit={odalar.length ? Y.oda(odalar.map((x) => x.ad).join(', ')) : null} /></Suspense>}
+    <details className="card-more yoldas-kati" data-testid="duduk-kati" onToggle={(e: { currentTarget: { open: boolean } }) => { if (e.currentTarget.open) setAcik(true); }}>
+      <summary>{dudukler.length > 0 && <EsyaIkonu id={dudukler.at(-1)!} size={28} />}<span className="yoldas-ozet">{t().duduk.fold(dudukler.length)}</span></summary>
+      {acik && <Suspense fallback={null}><DudukPaneli c={props.c} onUpdate={props.onUpdate} /></Suspense>}
     </details>
   );
 }
@@ -380,7 +380,7 @@ export function PlayerScreen(props: {
               : <button className="ghost" onClick={() => setConfirm(c.id)}>{L.common.delete}</button>;
             const oda = props.onKadro && uyelikleriOf(c).length ? <small className="mute">🔒 {K.oda(uyelikleriOf(c).map((x) => x.ad).join(', '))}</small> : null;
             // Ölü: kâğıt salt okunur (düzenleme, not ve dinlenme yok).
-            const rest = olu ? <small className="kadro-olum">{olumMetni(c.status?.olum)}</small> : props.onUpdate ? <><RestPanel c={c} onUpdate={props.onUpdate} /><KusanmaKati c={c} onUpdate={props.onUpdate} /><YoldasKati c={c} onUpdate={props.onUpdate} savas={savas} /></> : null;
+            const rest = olu ? <small className="kadro-olum">{olumMetni(c.status?.olum)}</small> : props.onUpdate ? <><RestPanel c={c} onUpdate={props.onUpdate} /><KusanmaKati c={c} onUpdate={props.onUpdate} /><DudukKati c={c} onUpdate={props.onUpdate} /></> : null;
             return (
               <CharacterCard key={c.id} c={c} {...(olu ? {} : { onFix: (x: CharacterIssue) => props.onEdit(c, x) })} rest={oda ? <>{rest}{oda}</> : rest}>
                 {!olu && <button onClick={() => props.onEdit(c)}>{L.common.edit}</button>}

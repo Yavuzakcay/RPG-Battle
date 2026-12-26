@@ -29,7 +29,7 @@ await loadSimContent();
 
 const DIZI = [15, 14, 13, 12, 10, 8];
 const buyu = (n: string) => { const x = spells.find((y) => y.name === n); if (!x) throw new Error(`büyü yok: ${n}`); return x; };
-const esya = (x: string): HazirEsya => { const [ad, taban] = x.split('@') as [string, string?]; if (!items.some((i) => i.name === ad)) throw new Error(`eşya yok: ${ad}`); return taban ? { ad, taban } : { ad }; };
+const esya = (y: string): HazirEsya => { const [x, son] = y.split('<') as [string, string?], [ad, taban] = x.split('@') as [string, string?]; if (!items.some((i) => i.name === ad)) throw new Error(`eşya yok: ${ad}`); return { ad, ...(taban ? { taban } : {}), ...(son ? { birak: Number(son) } : {}) }; };
 
 function plan(t: Tip): HazirPlan {
   const c0 = newCharacter(t.id);

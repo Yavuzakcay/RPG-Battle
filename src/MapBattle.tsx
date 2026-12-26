@@ -84,7 +84,7 @@ import { airReach, canAirMove } from './battle/airMove';
 import { flyCapFt } from './battle/altitude';
 import { cloudBaseFt, cloudCastProblem, cloudPointProblem, cloudRing, stormSourceOf } from './battle/cloud';
 import { speedZero as hasSpeedZero } from './rules/conditions';
-import { hexKey, sameHex, type Offset } from './rules/hex';
+import { distance, hexKey, sameHex, type Offset } from './rules/hex';
 import { adjacentFt, adjacentHexes, dikeyFtWithin, dikeyHexes, ftToHex, hexToFt } from './rules/hexScale';
 import { SKILLS, SKILL_IDS, skillBonus } from './rules/skills';
 import { GM_CONTEXT, contextFor, dispatch, setDispatchSink, type RemotePrompt, type Session, type SessionWatch } from './ui/session';
@@ -257,6 +257,9 @@ const CizimKalemi = lazy(() => import('./screens/masa/CizimKatmani').then((m) =>
 const CizimPaneli = lazy(() => import('./screens/masa/CizimKatmani').then((m) => ({ default: m.CizimPaneli })));
 // Kuyruk MB6: havada inme irtifa seçici (yalnız bu kipte yüklenir).
 // Görev MENU-HASAR-HAK PR 2: ⓘ açıklama kartı (metinler ve kart modeli yalnız bu parçada).
+/** Görev YOLDAS-DUDUK: çağırma penceresi ve Game Master'ın savaş içi izni (tembel). */
+const DudukPenceresi = lazy(() => import('./ui/DudukPenceresi').then((m) => ({ default: m.DudukPenceresi })));
+const SavasIzni = lazy(() => import('./ui/gm/DudukIzni').then((m) => ({ default: m.SavasIzni })));
 const BilgiKarti = lazy(() => import('./ui/bilgi/BilgiKarti'));
 const DismountPicker = lazy(() => import('./ui/DismountPicker'));
 // Hareketli harita katmanı (Adım 10c, Görev M): ayrı parça, savaş ekranı açılınca yüklenir.
@@ -305,7 +308,9 @@ import { SpriteBurst, SurfaceLayer, type SurfaceItem } from './ui/SpriteZone';
 import { failHit, goalHexes, goalStatus } from './battle/goals';
 import { failText, goalText } from './ui/goalText';
 import { GorevSeridi, GorevSonucu } from './ui/GorevSeridi';
-import { YoldasNotu } from './ui/YoldasNotu';
+import { cagriHali } from './app/duduk';
+import { cagirmaSorunu, cagriSigar, savastakiYoldas } from './battle/duduk';
+import type { SikYoldas, YoldasIzni } from './rules/duduk';
 import { gorevKaldi } from './app/gorevDurumu';
 import { objectAttack, objectCommand } from './ui/gm/objectActions';
 import { throwProblem } from './battle/objectMotion';
@@ -409,6 +414,7 @@ function wakeNotes(state: Parameters<typeof wakeRule>[0]): string[] {
 
 function Drawer(props: { /** Çizilen hâli (GORUNUM-SIRASI: zar dönerken eski can ve durum). */ c: Combatant; state: BattleState; /** Motorun güncel durumu: Game Master düğmeleri bununla çalışır. */ guncelDurum: BattleState; onClose: () => void; notes?: string[]; onExhaustion?: (level: number) => void;
   /** Görev TESLIM (182+): Game Master düşmanı teslim olmuş sayar (onay savaş ekranında). */ onSurrender?: (ids: string[]) => void;
+  /** Görev YOLDAS-DUDUK: Game Master karakterin yoldaş iznini değiştirir. */ onIzin?: (izin: YoldasIzni) => void;
   /** Görev HEROIC-INSPIRATION-TAM (112+): Game Master Heroic Inspiration verir (`passToId`: hakkı varken alacak dost). */ onInspire?: (passToId?: string) => void; onAiRole?: (role: Combatant['aiRole'] | null) => void; onEndPossession?: () => void }) {
   const { c } = props;
   // Süren etkiler (Görev R2): tıklayınca açıklama açılır.
@@ -430,8 +436,8 @@ function Drawer(props: { /** Çizilen hâli (GORUNUM-SIRASI: zar dönerken eski 
         <button className="hud-btn" aria-label={t().common.close} onClick={props.onClose}>✕</button>
       </div>
       {c.asleep && <p><b>{D.asleep}</b> {D.asleepText}</p>}
-      {c.summon && <p>{t().summons.ownedBy(props.state.combatants[c.summon.by]?.name ?? c.summon.by, c.summon.bekle === undefined ? c.summon.spell : '')}</p>}
-      {c.yoldas && <p>{t().yoldas.sahibi(Object.values(props.state.combatants).find((x) => !x.yoldas && !x.summon && !!x.ownerId && x.ownerId === c.ownerId)?.name ?? '?')}</p>}
+      {c.summon && !c.yoldas && <p>{t().summons.ownedBy(props.state.combatants[c.summon.by]?.name ?? c.summon.by, c.summon.bekle === undefined ? c.summon.spell : '')}</p>}
+      {c.yoldas && <p>{t().duduk.sahibi(Object.values(props.state.combatants).find((x) => !x.yoldas && !x.summon && !!x.ownerId && x.ownerId === c.ownerId)?.name ?? '?')}</p>}
       {/* Görev WS92: Wild Shape biçimi, kalan geçici HP; biçim savaş sonunda biter. */}
       {c.shape && !c.shape.polymorph && !c.shape.possession && !c.shape.spider && <p className="mount-line">{t().setupUi.wildFormLine(c.shape.name, c.tempHp ?? 0)}</p>}
       {/* Görev MB6b: binek/binici satırı ve kontrol kipi. */}
@@ -503,6 +509,9 @@ function Drawer(props: { /** Çizilen hâli (GORUNUM-SIRASI: zar dönerken eski 
       {props.onSurrender && <TeslimSatiri c={guncel} state={props.guncelDurum} onAsk={props.onSurrender} />}
       {/* Görev HEROIC-INSPIRATION-TAM (112+): oyuncu karakterinin hakkı; Game Master verir (varsa aktarır ya da kaybolur). */}
       {c.hi112 && c.life !== 'dead' && <HeroicRow c={guncel} state={props.guncelDurum} onInspire={props.onInspire} />}
+      {props.onIzin && guncel.duduk?.izin && c.life !== 'dead' && (
+        <details className="drawer-izin" data-testid="savas-izin"><summary>{t().duduk.gm.savas}</summary><Suspense fallback={null}><SavasIzni c={guncel} onIzin={props.onIzin} /></Suspense></details>
+      )}
       <p>{D.moved(c.movementUsed)}</p>
       <p>{D.skills}: {SKILL_IDS.filter((s) => c.skills[s] !== undefined).map((s) => `${SKILLS[s].name} ${mod(c.skills[s] as number)}`).join(' · ') || D.noSkills}
         {' '}{D.stealth(mod(skillBonus(c, 'stealth')), c.stealthDisadvantage, mod(skillBonus(c, 'perception')))}</p>
@@ -659,6 +668,12 @@ function SlotPicker(props: { actor: Combatant; spell: Spell; value: number | nul
   );
 }
 
+/** Görev YOLDAS-DUDUK: "Yoldaş çağır" neden soluk (savaşın durumu, Game Master izni, çağrılabilecek yaratık yok). */
+function cagirNedeni(state: BattleState, c: Combatant): string | null {
+  const hal = c.duduk ? cagriHali(c.duduk) : 'yok', D = t().duduk;
+  if (hal === 'izinsiz') return D.izinsiz;
+  return loc(cagirmaSorunu(state, c)) ?? (hal === 'bos' ? D.cagrilamaz : null);
+}
 /** Savaşta kullanılabilen (özelliği uygulanan) ve kalan kaynaklar, veri sırasıyla. */
 const spellOf = (name: string): Spell | undefined => spells.find((s) => s.name === name);
 const spellById = (id: string): Spell | undefined => spells.find((s) => s.id === id);
@@ -717,7 +732,8 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
   egitim?: { id: string; onAtla: () => void; onTekrar: () => void; onBitir: () => void };
   /** Görev ODA-1: olay günlüğü her değiştiğinde (çevrimiçi oda host'u yayar). */ onEvents?: (events: BattleEvent[]) => void;
   /** Görev ODA-2: odadan kurulan savaş: çevrimiçi host varsa uzak oyuncu komutları ve zar/tepki istemleri bu ekrandan. */ odaId?: string;
-  /** Görev AKIN: Game Master'sız savaş. Düşman turları kendiliğinden oynanır, Game Master araçları ve kayıt menüsü yok, otomatik kayıt koşunun yuvasına. */ solo?: boolean }) {
+  /** Görev AKIN: Game Master'sız savaş. Düşman turları kendiliğinden oynanır, Game Master araçları ve kayıt menüsü yok, otomatik kayıt koşunun yuvasına. */ solo?: boolean;
+  /** Görev YOLDAS-DUDUK: karakterin sık çağırdıkları (kayıtlı karakterden; bu cihazda değilse null) ve yıldızla değiştirme. */ sik?: { liste: (karakterId: string) => readonly SikYoldas[] | null; yaz: (karakterId: string, canavar: string, ekle: boolean) => void } }) {
   const stage = useStage();
   // Görev D: telefon dikey yerleşimi (üstte sıra şeridi, ortada harita, altta çekmece); yatay ve masaüstü aynı.
   const portrait = stage.portrait;
@@ -866,7 +882,13 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
   useEffect(() => sayfaGizlenince(() => sonHaliYaz.current()), []);
   // Görev ODA-1: çevrimiçi oda. İzleyen sekme host'tan gelen oturumu çizer; host sekmesi her yeni olayı yayar.
   const watch = props.watch;
-  useEffect(() => (watch ? watch.subscribe((s) => setSession(s)) : undefined), [watch]);
+  useEffect(() => {
+    if (!watch) return undefined;
+    // Ekran çizilirken (abone olmadan) gelen olaylar kaçmasın: host başka olay yollamazsa ekran eski hâlde kalıyordu.
+    const son = watch.current();
+    if (son) setSession(son);
+    return watch.subscribe((s) => setSession(s));
+  }, [watch]);
   const onEvents = props.onEvents;
   useEffect(() => { onEvents?.(session.events); }, [session.events, onEvents]);
   const [mode, setMode] = useState<Mode>('idle');
@@ -901,7 +923,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
   // Kuyruk 19: Arcane Hand etkisi.
   // Kuyruk 19: genel hedef seçme kipi (Familiar saldırısı, Gaze of Two Minds): hedeften komut.
   const [pickCmd, setPickCmd] = useState<{ make: (id: string) => Command } | null>(null);
-  const [pickHexCmd, setPickHexCmd] = useState<{ make: (h: Offset) => Command; hint?: string; /** Kuyruk K73b: gönüllü düşme (altıgenlerde ft ve zar). */ drop?: boolean; /** Kuyruk MB6: havada inme (irtifa seçici gösterilir). */ dismount?: boolean } | null>(null);
+  const [pickHexCmd, setPickHexCmd] = useState<{ make: (h: Offset) => Command; hint?: string; /** Kuyruk K73b: gönüllü düşme (altıgenlerde ft ve zar). */ drop?: boolean; /** Kuyruk MB6: havada inme (irtifa seçici gösterilir). */ dismount?: boolean; /** Görev YOLDAS-DUDUK: uygun yerler hazır (tek tek denenmez); yanına dokunulursa en yakını seçilir. */ yerler?: Offset[] } | null>(null);
   const [handPick, setHandPick] = useState<'fist' | 'force' | 'grasp' | 'crush' | 'interpose'>('fist');
   // Kurulumda Find Familiar biçimi ve türü (Görev R3).
   const [famForm, setFamForm] = useState<string | null>(null);
@@ -1718,9 +1740,11 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
   // Görev H1: hedef/nişan seçerken seçili yaratık ve hedef ekranda kalsın (geniş haritada).
   useEffect(() => {
     const ps = [actor?.pos, targetId ? state.combatants[targetId]?.pos : null, aimHex].filter((x): x is Offset => !!x);
-    if (mode !== 'idle') cam.keepVisible(ps);
+    // Görev YOLDAS-DUDUK: yoldaşın gelebileceği en yakın yer ekran dışındaysa kamera onu da gösterir (ikisi sığmıyorsa yeri).
+    const yer = mode === 'pickHex' ? pickHexCmd?.yerler?.[0] : undefined;
+    if (mode !== 'idle') cam.keepVisible(yer ? [yer, ...ps] : ps);
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [targetId, aimHex?.col, aimHex?.row, mode]);
+  }, [targetId, aimHex?.col, aimHex?.row, mode, pickHexCmd]);
   // Görev D: dikeyde çekmece açılıp harita alanı değişince sıradaki yaratık ve hedef görünür kalsın.
   useEffect(() => {
     if (!portrait) return;
@@ -1767,7 +1791,8 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
     if (!mounts.length || mounts.some((m) => !mountProblem(state, actor, m.id))) return null;
     return loc(mountProblem(state, actor, mounts[0]?.id ?? ''));
   }, [state, actor, mode]);
-  const reset = () => { setLohInjury(null); setDiMode(false); setDismountFt(null); setJumpAim(null); setMoveAim(null); setWalkAim(false); setFireAim(null); setOriginId(null); setMode('idle'); setSpell(null); setAreaAct(null); setSlotPick(null); setMmPick([]); setTargetId(null); setAimHex(null); setAimPts([]); setGateAim(false); setMenuOpen(true); setMoveMenu(false); setSpellTab(null); setSpecialTab(null); };
+  const [cagirAcik, setCagirAcik] = useState(false);
+  const reset = () => { setCagirAcik(false); setLohInjury(null); setDiMode(false); setDismountFt(null); setJumpAim(null); setMoveAim(null); setWalkAim(false); setFireAim(null); setOriginId(null); setMode('idle'); setSpell(null); setAreaAct(null); setSlotPick(null); setMmPick([]); setTargetId(null); setAimHex(null); setAimPts([]); setGateAim(false); setMenuOpen(true); setMoveMenu(false); setSpellTab(null); setSpecialTab(null); };
   /**
    * Görev OYUNCU-HEDEF-DOST: komut olduğu gibi yapılabiliyorsa çalışır (hedef dost ve eylem zararlıysa onayla); yalnız `crossSide`
    * ile yapılabiliyorsa (düşman için tanımlı eylem dosta, dost için tanımlı eylem düşmana) onaydan sonra bayrakla çalışır.
@@ -1953,6 +1978,8 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
       return;
     }
     if ((mode === 'summon' || mode === 'teleport' || mode === 'steer' || mode === 'followHex' || mode === 'sphere' || mode === 'shift' || mode === 'pickHex') && !summonKeys.has(hexKey(h))) {
+      const yakin = mode === 'pickHex' && pickHexCmd?.yerler?.length ? pickHexCmd.yerler.reduce((a, b) => (distance(b, h) < distance(a, h) ? b : a)) : null;
+      if (yakin && pickHexCmd && distance(yakin, h) <= 2) { run(pickHexCmd.make(yakin)); return; }
       // Çağrının çarpacağı yaratık (Flaming Sphere) gövdesinin her yerinden seçilir.
       if (mode === 'steer' && uzerinde && glowing.has(uzerinde.id)) onToken(uzerinde); else reset();
       return;
@@ -2102,6 +2129,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
       : active && mode === 'steer' && state.combatants[actorId] ? [...steerHexes(state, state.combatants[actorId] as Combatant),
         ...((s) => (s?.summon?.hand && s.pos ? [s.pos] : []))(steerableSummon(state, state.combatants[actorId] as Combatant))].map(hexKey)
       : active && mode === 'followHex' ? hexFollowKeys(state, actorId)
+      : active && mode === 'pickHex' && pickHexCmd?.yerler ? pickHexCmd.yerler.map(hexKey)
       : active && mode === 'pickHex' && pickHexCmd ? hexTryKeys(state, actorId, (h) => ((c) => (c.type === 'cast_spell' && spell && whirlpoolCast(state, spell) ? (choicePick && choicePick !== 'whirlpool' ? { ...c, choice: choicePick } : c) : c.type === 'cast_spell' && spell?.mechanics.upgrade?.terraform?.mode === 'controlWater' ? { ...c, choice: choicePick ?? 'whirlpool' } : c.type === 'cast_spell' && spell && mechanicsAt(state, spell).zone?.cage ? { ...c, choice: choicePick ?? 'box' } : c))(pickHexCmd.make(h)))
       : active && mode === 'shift' && state.combatants[actorId] ? shiftHexes(state, state.combatants[actorId] as Combatant).filter((h) => !occupantAt(state, h, actorId)).map(hexKey)
       : active && mode === 'sphere' ? hexTryKeys(state, actorId, (h) => ({ type: 'sphere_roll', actorId, to: h })) : []),
@@ -2418,6 +2446,10 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
     // Görev BOYUT-GERCEK-2 (190+): Large Form eylemsiz bitirilir.
     ...(actor.features ?? []).filter((f) => formEndable(state, actor, f)).map((f) => ({ key: `${f.key}-end`, label: N.formEnd(N.featureName[f.key] ?? f.name), reason: why({ type: 'use_feature', actorId, feature: f.key, choice: 'end' }) ?? undefined,
       act: () => run({ type: 'use_feature', actorId, feature: f.key, choice: 'end' }) })),
+    // Görev YOLDAS-DUDUK (215+): düdükle yoldaş çağır ya da geri al. Yapılamıyorsa soluk ve nedeniyle durur.
+    ...(actor.duduk && !actor.yoldas ? [((y) => (y && y.hp > 0
+      ? { key: 'companionRecall', label: t().duduk.geriAl(y.name), goster: true, reason: why({ type: 'recall_companion', actorId }) ?? undefined, act: () => run({ type: 'recall_companion', actorId }) }
+      : { key: 'companionCall', label: t().duduk.cagir, goster: true, reason: cagirNedeni(state, actor) ?? undefined, act: () => { reset(); setCagirAcik(true); setMenuOpen(false); } }))(savastakiYoldas(state, actorId))] : []),
     // Kuyruk 19: Find Steed atının bonus eylemleri.
     ...steedActions(state, actor).map((k) => ({ key: `steed-${k}`, label: N.steed[k] ?? k, reason: actor.economy.bonus ? Y.steerBonus : undefined,
       act: () => { reset(); if (k === 'fey-step') { setPickHexCmd({ make: (h) => ({ type: 'steed_action', actorId, kind: k, to: h }) }); setMode('pickHex'); }
@@ -4140,8 +4172,8 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
           })()}
           </>, ptBody)}
 
-          {/* Kuyruk 33: boss kartı (efsanevi eylemler, in olayı) kısa özet. */}
-          {active && bosses(gosterilen).filter(({ c }) => c.hp > 0 && !c.asleep).map(({ c, spec }) => (
+          {/* Kuyruk 33: boss kartı (efsanevi eylemler, in olayı) kısa özet; düdükle çağrılan yoldaş boss değildir. */}
+          {active && bosses(gosterilen).filter(({ c }) => c.hp > 0 && !c.asleep && !c.yoldas?.duduk).map(({ c, spec }) => (
             <div key={`boss-${c.id}`} className="goals-strip boss-card" aria-label={B.boss.title}>
               <span className="goal">☠ {B.boss.legendary(c.name, legendaryLeft(c, spec), spec.uses, spec.actions.map((x) => (getLang() === 'en' ? x.en : x.tr)).join(', '))}</span>
               {c.resources.legendaryResistance !== undefined && <span className="goal">🛡 {B.boss.resistance(c.resources.legendaryResistance)}</span>}
@@ -4413,7 +4445,6 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
 
           <div className={`hud-corner bl${logOpen ? ' open' : ''}`}>
             <div className={`toasts${toastUstte ? ' ust' : ''}`} style={toastUstte ? { bottom: box.h - BILDIRIM_UST_PX } : undefined} aria-live="polite">
-              {!logOpen && !bossIntro && <YoldasNotu state={gosterilen} />}
               {!logOpen && toasts.map((t) => <div key={t.id} className={`toast${t.error ? ' error' : ''}${t.discovery ? ' discovery' : ''}`}>{t.text}</div>)}
             </div>
             {logOpen && (
@@ -4634,6 +4665,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
               notes={gosterilen.combatants[drawerId]?.asleep ? wakeNotes(state) : undefined}
               {...(gmAraclari && !egitim ? { onSurrender: (ids: string[]) => { setDrawerId(null); setTeslimIds(ids); } } : {})}
               onExhaustion={!props.solo && state.status === 'active' ? (level) => setSession((s) => dispatch(s, { type: 'set_exhaustion', targetId: drawerId, level }, Math.random, GM_CONTEXT)) : undefined}
+              {...(gmAraclari && !egitim && state.status !== 'finished' ? { onIzin: (izin: YoldasIzni) => setSession((s) => dispatch(s, { type: 'companion_permission', targetId: drawerId, izin }, Math.random, GM_CONTEXT)) } : {})}
               onInspire={!props.solo && state.status === 'active' && heroic112On(state) ? (passToId) => setSession((s) => dispatch(s, { type: 'grant_inspiration', targetId: drawerId, ...(passToId ? { passToId } : {}) }, Math.random, GM_CONTEXT)) : undefined}
               onAiRole={!props.solo && state.status === 'active' ? (role) => setSession((s) => dispatch(s, { type: 'set_ai_role', targetId: drawerId, role: role ?? null }, Math.random, GM_CONTEXT)) : undefined}
               onEndPossession={!props.solo && state.status === 'active' && possessedEffect(state.combatants[drawerId]) ? () => setSession((s) => dispatch(s, { type: 'possession_leave', actorId: drawerId, gm: true }, Math.random, GM_CONTEXT)) : undefined} />
@@ -4671,6 +4703,20 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
     }
   });
   const cikisSorusu = soru ? <CikisSorusu durum={soru} onCancel={() => setSoru(null)} onGo={() => { setSoru(null); cikis(); }} /> : null;
+  // Görev YOLDAS-DUDUK: çağırma penceresi; yaratık seçilince yeri haritadan seçilir.
+  const cagirPenceresi = cagirAcik && actor?.duduk && active && !bitti ? (
+    <Suspense fallback={null}>
+      <DudukPenceresi kim={actor.name} cagiran={actor.duduk} sik={(actor.ownerId ? props.sik?.liste(actor.ownerId) : null) ?? actor.duduk.sik ?? []}
+        yer={(m) => { const s = cagriSigar(state, actor, m.id); return s ? { boy: s.boy } : { neden: t().duduk.sigmaz }; }}
+        {...(actor.ownerId && props.sik?.liste(actor.ownerId) ? { onSik: (canavar: string, ekle: boolean) => props.sik?.yaz(actor.ownerId as string, canavar, ekle) } : {})}
+        onKapat={() => setCagirAcik(false)}
+        onSec={(duduk, canavar, ad, gorunen) => {
+          reset();
+          setPickHexCmd({ make: (h) => ({ type: 'call_companion', actorId, duduk, canavar, targetHex: h, ...(ad ? { ad } : {}) }), hint: t().duduk.yerSec(gorunen), yerler: cagriSigar(state, actor, canavar)?.yerler ?? [] });
+          setMode('pickHex'); setMenuOpen(false);
+        }} />
+    </Suspense>
+  ) : null;
   const bilgiKarti = bilgi && actor && !bitti && bilgi.kim === actorId ? <Suspense fallback={null}><BilgiKarti state={state} actor={actor} istek={bilgi.istek} onClose={() => setBilgi(null)} /></Suspense> : null;
   // Görev ODA-1: salt izlemede üst şerit (dokunma kapalı; yalnız çıkış).
   const baglantiDurumu = props.watch?.connection?.() ?? 'bagli';
@@ -4697,7 +4743,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
   if (!portrait) {
     return (
       <div className={`mb-screen${props.watch && !watchCtl ? ' watching' : ''}`}>
-        {watchBar}{mesajDugmesi}{egitimKatmani}{bilgiKarti}{cikisSorusu}
+        {watchBar}{mesajDugmesi}{egitimKatmani}{bilgiKarti}{cagirPenceresi}{cikisSorusu}
         {stageNode}
         <p className="portrait-hint">{B.portrait}</p>
       </div>
@@ -4709,7 +4755,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
   const canCancel = mode !== 'idle' || walkAim || !!moveAim || !!jumpAim;
   return (
     <div className={`mb-screen portrait${props.watch && !watchCtl ? ' watching' : ''}`}>
-      {watchBar}{mesajDugmesi}{egitimKatmani}{bilgiKarti}{cikisSorusu}
+      {watchBar}{mesajDugmesi}{egitimKatmani}{bilgiKarti}{cagirPenceresi}{cikisSorusu}
       <div className="pt-top" ref={setPtTop} />
       <div className="pt-map" ref={setPtMap}>{stageNode}</div>
       {!bitti && <div className={`pt-sheet${sheetOpen ? ' open' : ''}`} data-testid="sheet" role="region" aria-label={S.label}

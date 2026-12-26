@@ -15,6 +15,25 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Weapon Mastery önerisi** hak yetmeyince önce sınıf silahına, sonra listenin ilk silahına gider (eskiden veri sırasıydı: Paladin'de Longsword yerine Javelin çıkıyordu).
 - Kâğıttan kurulan düşman ve boss bu görünümü almaz.
 - Test `src/screens/altSinifEsya.test.tsx` (121 alt sınıf × 3, 5, 11, 20. seviye). Denge ölçülmedi.
+## YOLDAS-DUDUK: yoldaş düdükle çağrılır (2026-12-26; kural sürümü 215, kayıt 47, oda protokolü aynı)
+
+- **Yoldaş savaşa kendiliğinden gelmez.** 16 düdük (SRD Figurine of Wondrous Power kalıbı, uyum istemez, her sınıf kullanır): genel beş düdük CR sınırıyla (1/2, 2, 4, 6, sınırsız) 90 hayvan ve 50 füzyon; beş taş ejderha hattı; Chromatic ve Metallic Whistle; dört tek yaratık. Evre seviyeleri 5, 10, 15, 20; tek yaratıklar 20.
+- **Çağırma:** Magic eylemi, 60 ft içinde görülen boş yer, karakter başına savaşta bir kez. Sığmıyorsa eylem ve hak yanmaz. Yoldaş sahibinin hemen ardından oynar, 0 HP'de düdüğe döner, partiyi ayakta tutmaz.
+- **İzin (kullanıcı kararı):** Game Master savaşında ve odada yalnız Game Master'ın verdiği yaratık çağrılır; varsayılan hiçbiri. Akın'da ve odasız Hazır savaş seçiminde izin aranmaz. Odasız kurulan öbür Game Master savaşı "Game Master'lı" sayılır, izin ister. Denetim komutun işlendiği yerde.
+- **Özel düdük sahipliktir:** yaratığının canı ve hakları savaşlar arasında kalır; düştüyse uzun dinlenmeye dek çağrılamaz. Hayvan ve füzyon her savaşta dinlenmiş gelir.
+- **Boss olarak yazılmış yaratıklar yoldaşken** fazsız, takviyesiz, in olaysız; efsanevi eylemini kullanır. Alan gücünü yalnız düşmana değiyor, dosta ve kendine değmiyorsa kullanır. Düşman hâlleri aynı. Gonca-i Bükrek'in kıvrımları yalnız savaş başında kurulduğu için yoldaşta yok (kullanıcıya bildirildi, zorlanmadı).
+- **Yapay zekânın oynattığı yoldaş neden saldırmıyordu:** partide olduğu için karakter gibi (silah ve büyü listesiyle) düşünülüyordu, ikisi de boştu. Artık canavar gibi oynar. Yapay zekâ kendi oynarken ciddi savaşta ilk iki turda, sığan en güçlü altı yaratıktan duruma uyanı çağırır.
+- **Akın:** dinlenmiş kopya; Diriltme'de yoldaş yok; derece yalnız güçlü yoldaş gerçekten çağrıldıysa yazılmaz (düdüğü taşımak yetmez).
+- **Eski kayıt:** hayvan ve füzyonlar adıyla sık çağrılanlara, en güçlüsüne yeten genel düdük bir kez; taş ejderha ve Dragon of Hexonia sahibine kendi düdüğü, evresi seviye aranmadan kalır; ölü ejderha "uzun dinlenme gerekir"; eski yoldaşlar izinli sayılır. 214 ve altında başlamış savaş aynen.
+- **YOLDAS-SIGMA'dan kalkan:** "bu savaşta bekliyor", savaş öncesi sığmama uyarıları ve başlangıç alanı araması; aynı bilgi çağırma penceresinde.
+- Görünüm: yoldaşın jetonu kendi boyunda (eskiden partide hep orta boy) ve soluk değil; çağırma yeri ekran dışındaysa kamera gösterir. Odada savaş ekranı açılırken gelen olay kaçabiliyordu (oyuncu kurulumda kalıyordu); ekran artık abone olurken güncel hâli alır. Denge ölçülmedi (kullanıcı kararı).
+
+## HAZIR-TANITIM: hazır karakterler kendi ağzından konuşur (2026-12-26; yalnız metin ve veri, sürümler aynı)
+
+- 30 tanıtımın TR ve EN metni kullanıcının verdiği hâliyle, kaynak `scripts/hazir-karakter-tip.ts`. Kart ve seçilen ekranı 360 px'te metin kadar uzar; uçtan uca betik kesilmediğini denetler.
+- **13 "Kalkanlı Paladin" / "Shield Paladin"** (kimlik aynı): kalkan seviyeyle büyür, aynı anda tek kalkan: 5–10 Shield, +1; 11–16 Sunward Shield; 17–20 Deflector Knight Shield. Sentinel Shield ve Manual of Bodily Health kalktı; 11. seviyede boşalan olağandışı hakkı Javelin of Lightning doldurur (taşıdığı Javelin'in yerine; uyum istemez). 11–16'da nadir hak kalkanın olduğu için Armor, +1 17. seviyede gelir.
+- Katalog eşyası yalnız bu karakterde. Eşya planında yeni alan `birak`: eşya o seviyede plandan çıkar (tip tablosunda `Ad<11`).
+- AC (test savaşta sınar): 5'te 21, 11'de 24, 17 ve 20'de 26.
 
 ## HEX-TAKIM E: üç ikonun kesimi (2026-12-26; yalnız görsel, sürümler aynı)
 

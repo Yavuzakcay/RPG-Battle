@@ -21,6 +21,8 @@
  * fırsat saldırısı yiyecek yürüyüşten önce bonus eylemle ayrılır (Cunning Action). Konsantre
  * olan büyücü yeni bir konsantrasyon büyüsü yapmaz.
  */
+import { yoldasCagirKarari } from './duduk';
+import { cagriliYoldas } from './dudukSurum';
 import { gemImzaAiCommand } from './gemImza';
 import { gemOmegaTekTur, gemSpec } from './gemImzaCore';
 import { dalisAiCommand, dalisSpec } from './dalis';
@@ -209,7 +211,11 @@ const ctxOf = (c: Combatant): CommandContext =>
  * sezgileri (sızma, çadır, hedef koşucusu, uyuyan ejderha) tarafa bağlı kalır.
  */
 /** Sınıf özelliği sezgilerinin kapısı: parti ya da kâğıt düşman (kâğıt düşman yoksa eski `side === 'party'`). */
-const pcSide = (c: Combatant): boolean => c.side === 'party' || sheetFoe(c);
+// Görev YOLDAS-DUDUK (215+): düdükle çağrılan yoldaş canavar gibi oynar (saldırı, Multiattack, nefes, yetenek); 214 ve altında yoldaş
+// karakter dalına düşüyor, kâğıt silahı olmadığı için hiç saldırmıyordu.
+const pcSide = (c: Combatant): boolean => (c.side === 'party' && !cagriliYoldas(c)) || sheetFoe(c);
+/** Büyüyle ya da güçle çağrılan sıradan yaratık (yoldaş değil). */
+const siradanCagri = (c: Combatant): boolean => !!c.summon && !cagriliYoldas(c);
 /**
  * Y2 G2: aynı durumda aynı komutun deneme sonucu önbellekte (durum değişmez nesne; `noRoll` deterministik): karar
  * içinde ve ardışık kararlarda (metamagic, Usta ileri bakışı, hareket yeri taraması) tekrar eden `execute` çağrıları.
@@ -1019,7 +1025,7 @@ function kilitPaneli(state: BattleState, actor: Combatant, foes: Combatant[]): C
 
 /** YZ-DONUK-HAVA (173+): kilit kırıcı: yolu kesen paneli kırar, yoksa yolun açık kısmında hareketi yettiğince ilerler. */
 function kilitAdimi(state: BattleState, actor: Combatant, foes: Combatant[], canAct: boolean): Command | null {
-  if (!kilitli(state, actor) || actor.civilian || actor.summon) return null;
+  if (!kilitli(state, actor) || actor.civilian || siradanCagri(actor)) return null;
   const kir = canAct ? kilitPaneli(state, actor, foes) : null;
   if (kir) return kir;
   const yol = kilitYoluOf(state, actor, foes);
@@ -1048,7 +1054,7 @@ const DUVAR_FARK = 3;
 const monsterOption = (a: Combatant['attacks'][number]): AttackOption => ({ label: a.name, attackBonus: a.bonus, damage: a.damageDice as string,
   ...(a.damageType ? { damageType: a.damageType } : {}), ranged: !!a.ranged, spell: false, tag: a.name, reachFt: a.reachFt ?? 5, ...(a.range ? { range: a.range } : {}) });
 function wallBreakCands(state: BattleState, actor: Combatant, h: { foes: Combatant[]; canAct: boolean; ok: (c: Command) => boolean }): Command[] {
-  if (ruleVersion(state) < 55 || !state.map || !actor.pos || !h.canAct || actor.summon) return [];
+  if (ruleVersion(state) < 55 || !state.map || !actor.pos || !h.canAct || siradanCagri(actor)) return [];
   const kilit = kilitli(state, actor);
   const walls = (state.map.zones ?? []).filter((z) => (kilit || z.side !== actor.side) && (z.spellId === 'wall-of-force' || z.hexes.some((x) => panelOf(state, panelId(z, x)))));
   if (!walls.length) return [];
@@ -2931,6 +2937,11 @@ function decide(state: BattleState, actor: Combatant, end: Command, yalnizBuyu =
       if (cmd) return cmd;
     }
   }
+  // Görev YOLDAS-DUDUK (215+, basit kural): ciddi savaşın ilk iki turunda düdükle yoldaş çağırır.
+  if (canAct && actor.duduk && !actor.duduk.cagrildi) {
+    const cmd = yoldasCagirKarari(state, actor, foesOf(state, actor));
+    if (cmd && tryCmd(state, actor, cmd).ok) return cmd;
+  }
   // Kuyruk S1: Plane Shift ile geri çekilme (son çare).
   if (canAct) {
     const cmd = retreatChoice(state, actor);
@@ -3143,6 +3154,8 @@ function decide(state: BattleState, actor: Combatant, end: Command, yalnizBuyu =
   // saldırı yapabiliyorsa aynı kuralla Multiattack'ı yapabileceği yere yürür (Alpha: 20 ft Tail erişiminde durup her tur tek Tail
   // atıyordu). Tek altıgenli yaratık değişmez (158 = 157).
   const multiYakin = !spellOnly && govde158On(state) && isMultiHex(state, actor) && !!now && now.type !== 'multiattack' && canAct && !pcSide(actor) && !!actor.monsterId
+    // Görev YOLDAS-DUDUK: yoldaşın nefesi zaten en iyi hamlesi: yakın yerler ayrıca denenmez (karar süresi).
+    && !(cagriliYoldas(actor) && now.type === 'monster_attack' && !!actor.attacks[now.attackIndex]?.area)
     && !actor.civilian && !!actor.pos && !!actor.multiattack && actor.movementUsed < speedHexes(actor, state)
     && !foesOf(state, actor).some((f) => f.pos && adjacentFt(gap(state, actor, f), state));
   // Görev GUMUS-KILIT-160 (160+): Multiattack'ı erişimde düşman olmadığı için yalnız yerine geçen kullanıma (büyü olmayan alan

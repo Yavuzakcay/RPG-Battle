@@ -1,18 +1,18 @@
-/** Görev YOLDAS-SAVAS (kural sürümü 179): yoldaş savaşta (kurulum, yönetim, savaş sonu) ve taş ejderha yoldaşın güçleri. */
-import { afterEach, describe, expect, it } from 'vitest';
+/** Görev YOLDAS-SAVAS (kural sürümü 179–214): baştan savaşta olan yoldaş (süren eski savaş): yönetim, savaş sonu ve taş ejderha güçleri. Düdüklü düzen `duduk215.test.ts`. */
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { applyBattleResult } from '../app/partyStatus';
-import { createMapBattle, planParticipants, planProblems, type BattlePlan } from '../app/setup';
-import { yoldasAdaylari, yoldasGuclu } from '../app/yoldas';
+import { createMapBattle, type BattlePlan } from '../app/setup';
+import { yoldasGuclu } from '../app/yoldas';
 import { getMonster } from '../data';
 import { setVarsayilanIzgara } from '../map/maps';
 import type { SavedCharacter } from '../rules/builder';
 import { distance, neighbors } from '../rules/hex';
-import { yoldasDurumYaz, yoldasEkle, yoldaslarOf } from '../rules/yoldas';
 import { demoCharacters } from '../screens/fixtures';
 import { seeded } from '../sim/balance';
 import { contextFor, GM_CONTEXT } from '../ui/session';
 import { autoplaySummonTurn, uzakTurAdimi } from '../ui/autoplay';
-import { applyEvents, canControl, currentActorId, execute, replay, type BattleEvent, type BattleState, type Combatant } from './index';
+import { applyEvents, canControl, currentActorId, execute, replay, type BattleState, type Combatant } from './index';
+import { ESKI_SURUM, eskiSavascilar, eskiYoldas } from './fixtures/eskiYoldas';
 import { discoverOnTurnStart } from './hiddenObjects';
 import { moveCostFn } from './movement';
 import { canEnterVeryDeep } from './deepWater';
@@ -20,28 +20,20 @@ import { yoldasZaferEvents } from './yoldas179';
 import { setDefaultRuleVersion } from './create';
 import { CURRENT_RULES } from './ruleVersion';
 
+beforeEach(() => setDefaultRuleVersion(ESKI_SURUM));
 afterEach(() => { setVarsayilanIzgara(1); setDefaultRuleVersion(CURRENT_RULES); });
 const CHARS = demoCharacters();
-const ver = (c: SavedCharacter, id: string, ad?: string) => yoldasEkle(c, id, ad);
-const plan = (party: SavedCharacter[], p: Partial<BattlePlan> = {}): BattlePlan => ({ party, enemies: [{ monster: getMonster('goblin-warrior'), count: 2 }], mapId: 'orman', variantId: 'gunduz', ...p });
+const ver = (c: SavedCharacter, id: string, ad?: string) => eskiYoldas(c, id, ad);
+const plan = (party: SavedCharacter[], p: Partial<BattlePlan> = {}): Parameters<typeof eskiSavascilar>[0] => ({ enemies: [{ monster: getMonster('goblin-warrior'), count: 2 }], mapId: 'orman', variantId: 'gunduz', ...p, party });
 function kur(party: SavedCharacter[], p: Partial<BattlePlan> = {}, ek: { multiHex?: boolean } = {}) {
   const pl = plan(party, p);
-  return createMapBattle(planParticipants(pl), { mapId: pl.mapId, variantId: pl.variantId, ...ek }, seeded(5));
+  return createMapBattle(eskiSavascilar(pl), { mapId: pl.mapId, variantId: pl.variantId, ...ek }, seeded(5));
 }
 const basla = (s: BattleState, rng = seeded(7)) => { const r = execute(s, { type: 'start_battle' }, GM_CONTEXT, rng); if (!r.ok) throw new Error(r.error); return r; };
 const yol = (s: BattleState): Combatant => Object.values(s.combatants).find((c) => c.yoldas)!;
 const koy = (s: BattleState, id: string, p: Partial<Combatant>): BattleState => ({ ...s, combatants: { ...s.combatants, [id]: { ...(s.combatants[id] as Combatant), ...p } } });
 
 describe('YOLDAS-SAVAS: seçim', () => {
-  it('bütün hayvanlar, bütün füzyonlar, bütün taş ejderhalar her evresiyle ve yalnız dost yaratıklar', () => {
-    const a = yoldasAdaylari(), say = (t: string) => a.filter((x) => x.tur === t).map((x) => x.m.id);
-    expect(say('hayvan')).toHaveLength(90);
-    // 46 füzyon hayvan + Füzyon katında görünen 4 yeni yaratık (`isFusionMonster`).
-    expect(say('fuzyon')).toHaveLength(50);
-    expect(say('tas')).toHaveLength(20);
-    expect(say('dost').sort()).toEqual(['dragon-of-hexonia-a']);
-    expect(new Set(a.map((x) => x.m.id)).size).toBe(a.length);
-  });
   it('güçlü yoldaş uyarısı CR\'nin sahibinin seviyesine oranından', () => {
     expect(yoldasGuclu({ cr: '1/4' }, 1)).toBe(false);
     expect(yoldasGuclu({ cr: '3' }, 5)).toBe(true);
@@ -52,7 +44,6 @@ describe('YOLDAS-SAVAS: seçim', () => {
 describe('YOLDAS-SAVAS: kurulum ve yönetim', () => {
   it('partide ayrı savaşçı; 6 sınırına sayılmaz; karakter başına bir; sahibinin oyuncusu yönetir', () => {
     const alti = Array.from({ length: 6 }, (_, i) => ver({ ...(CHARS[i % CHARS.length] as SavedCharacter), id: `k${i}` }, i ? 'wolf' : 'brown-bear', i ? undefined : 'Boz'));
-    expect(planProblems(plan(alti)).filter((x) => /Partide|oyuncu yeri/.test(x))).toEqual([]);
     const st = kur(alti).state;
     const y = Object.values(st.combatants).filter((c) => c.yoldas);
     expect(y).toHaveLength(6);
@@ -63,18 +54,6 @@ describe('YOLDAS-SAVAS: kurulum ve yönetim', () => {
     expect(canControl(boz, { playerId: 'k1', isGm: false })).toBe(false);
     expect(contextFor(st, boz.id)).toEqual({ playerId: 'k0', isGm: false });
     expect(basla(st).state.order).toContain(boz.id);
-  });
-  it('ölü, 0 HP ya da seçilmemiş yoldaş savaşa girmez; yaralı kaldığı yerden başlar', () => {
-    const c = ver(CHARS[0]!, 'brown-bear');
-    expect(planParticipants(plan([yoldasDurumYaz(c, 'y1', { hp: 0 })])).some((x) => x.yoldas)).toBe(false);
-    const st = kur([yoldasDurumYaz(c, 'y1', { hp: 9, bitkinlik: 2 })]).state;
-    expect(yol(st)).toMatchObject({ hp: 9, exhaustion: 2 });
-  });
-  it('Gargantuan yoldaş çok altıgenli haritada karakterlerin yerini almaz, boş yere konur', () => {
-    setVarsayilanIzgara(2);
-    const st = kur([ver(CHARS[0]!, 'gammawyrm'), ...CHARS.slice(1, 4)], { mapId: 'orman-aciklik', variantId: 'gunduz' }).state;
-    expect(st.multiHex).toBe(true);
-    expect(Object.values(st.combatants).filter((c) => !c.pos).map((c) => c.name)).toEqual([]);
   });
   it('boyu uygunsa mevcut binek kuralıyla binilir', () => {
     const s = kur([ver(CHARS[0]!, 'warhorse')]).state;
@@ -119,27 +98,23 @@ describe('YOLDAS-SAVAS: savaş sonu', () => {
     expect(y.resources.legendaryResistance).toBeGreaterThan(1);
     const son = bitir(koy(st, y.id, { hp: 50, exhaustion: 1, resources: { ...y.resources, legendaryResistance: 1 } }));
     const [k] = applyBattleResult([c], son);
-    expect(yoldaslarOf(k!)).toEqual([{ no: 'y1', canavar: 'dragon-of-hexonia-a', hp: 50, bitkinlik: 1, kaynak: { legendaryResistance: 1 } }]);
+    expect(k!.dudukDurum).toEqual({ 'whistle-of-hexonia': { canavar: 'dragon-of-hexonia-a', hp: 50, tam: y.maxHp, bitkinlik: 1, kaynak: { legendaryResistance: 1 } } });
     expect(k!.status?.hp).toBe(st.combatants.pc1!.hp);
-    const y2 = yol(kur([k!]).state);
-    expect(y2).toMatchObject({ hp: 50, exhaustion: 1 });
-    expect(y2.resources.legendaryResistance).toBe(1);
-    // Hiçbir şey azalmadıysa kayıtta yalnız yoldaşın kendisi.
-    expect(yoldaslarOf(applyBattleResult([c], bitir(st))[0]!)).toEqual([{ no: 'y1', canavar: 'dragon-of-hexonia-a' }]);
+    // Hiçbir şey azalmadıysa kayıt yok.
+    expect(applyBattleResult([c], bitir(st))[0]!.dudukDurum).toBeUndefined();
   });
-  it('0 HP\'de ölüm kurtarması atar; ölünce Ölü\'ye geçer (nerede, nasıl) ve seçimden düşmez, savaşa girmez', () => {
-    const c = ver(CHARS[0]!, 'wolf');
-    let s = basla(kur([c]).state).state;
-    const id = yol(s).id;
-    const olaylar: BattleEvent[] = [{ type: 'hp_adjusted', targetId: id, hpAfter: 0, life: 'dying' }];
-    s = applyEvents(s, olaylar);
-    expect(yol(s).life).toBe('dying');
-    const vur: BattleEvent = { type: 'hp_adjusted', targetId: id, hpAfter: 0, life: 'dead' };
-    s = applyEvents(s, [vur]);
-    const [k] = applyBattleResult([c], bitir(s), { olaylar: [...olaylar, vur], zaman: '2026-12-24T10:00:00.000Z' });
-    expect(yoldaslarOf(k!)[0]).toMatchObject({ olu: true, hp: 0, olum: { zaman: '2026-12-24T10:00:00.000Z', neden: 'savas', harita: 'orman', tur: 1 } });
-    expect(k!.status?.dead).toBeUndefined();
-    expect(planParticipants(plan([k!])).some((x) => x.yoldas)).toBe(false);
+  it('0 HP\'de ölüm kurtarması atar; ölen özel yaratık düdüğünde uzun dinlenme ister, hayvanın kaydı yok', () => {
+    for (const [id, durum] of [['wolf', undefined], ['gamlet', { 'amethyst-whistle': { canavar: 'gamlet', dustu: true } }]] as const) {
+      const c = ver(CHARS[0]!, id);
+      let s = basla(kur([c]).state).state;
+      const y = yol(s).id;
+      s = applyEvents(s, [{ type: 'hp_adjusted', targetId: y, hpAfter: 0, life: 'dying' }]);
+      expect(yol(s).life).toBe('dying');
+      s = applyEvents(s, [{ type: 'hp_adjusted', targetId: y, hpAfter: 0, life: 'dead' }]);
+      const [k] = applyBattleResult([c], bitir(s));
+      expect(k!.dudukDurum).toEqual(durum);
+      expect(k!.status?.dead).toBeUndefined();
+    }
   });
   it('yoldaşı düşman olan savaşta yazım yok; aynı sahibin çağrısı karışmaz; olaylar baştan oynatılınca aynı', () => {
     const c = ver(CHARS[0]!, 'wolf');

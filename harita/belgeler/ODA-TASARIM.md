@@ -517,11 +517,13 @@ odadakini tutar, ölü karakterin kâğıdı salt okunurdur. Savaş sonunda öle
 son kadro durumunu ve ölüm kaydını saklar: oyuncu karakteri başka yerde diriltse de bu odaya dönünce odanın durumu geçerli. Oyuncu Yedek ya da Ölü
 karakterini de odaya gönderebilir; partiye yalnız Aktif girer.
 
-**Yoldaşlar (Görev YOLDAS-SAVAS, 2026-12-24; protokol 8 aynı).** `yoldaslar` ve `yoldasSecili` karakter JSON'unun içindedir. Odadayken yoldaşı yalnız
-Game Master verir, alır ve geri getirir (kurulumda "Yoldaşlar" katı); oyuncunun yamasından yalnız ad, savaşa gidecek yoldaş seçimi ve yaşayan yoldaşın
-durumu (dinlenme) geçer (`yoldasKilidi`). Son liste üyelik defterindedir (`UyelikKaydi.yoldaslar`). Savaş bitince yoldaşın canı ve ölümü önce kopyaya
-yazılıp `karakter_degisti` ile sahibine gider, `karakter_sonuc` eskisi gibi yalnız karakterin durumunu taşır. Katılımın son yanıtı istemcide durur
-(`OdaIstemci.sonGiris`): yanıt lobi abone olmadan gelirse de oturum anahtarı kaydedilir, ret yazılır. Uçtan uca `node scripts/yoldas-e2e.mjs`.
+**Yoldaş düdükleri (Görev YOLDAS-DUDUK, 2026-12-26; protokol 8 aynı).** Düdük eşya listesinde, izin (`yoldasIzni`) karakter JSON'unun içindedir. Odadayken
+düdüğü ve izni yalnız Game Master verir ve alır (kurulumda karakterin yanındaki düğme, savaşta çekmece: `companion_permission`); oyuncunun yamasından
+yalnız sık çağırdıkları ve dinlenme geçer (`dudukKilidi`). Çağırma oyuncunun cihazından `call_companion` komutudur; izin, düdük, seviye ve yer Game Master
+cihazında, komutun işlendiği yerde denetlenir. Son hâl üyelik defterindedir (`UyelikKaydi.duduk`; eski `yoldaslar` izne çevrilir). Savaş bitince özel düdüğün
+yaratığının canı ya da düştüğü önce kopyaya yazılıp `karakter_degisti` ile sahibine gider, `karakter_sonuc` eskisi gibi yalnız karakterin durumunu taşır.
+Katılımın son yanıtı istemcide durur (`OdaIstemci.sonGiris`): yanıt lobi abone olmadan gelirse de oturum anahtarı kaydedilir, ret yazılır. Uçtan uca `node
+scripts/duduk-e2e.mjs --bolum oda`.
 
 ## 11. ODA-8: masa araçları (plan onaylandı 2026-12-19; §11.17)
 

@@ -14,6 +14,7 @@ export { migrateLineages } from '../rules/lineage';
 export { migrateItemNames } from '../rules/itemRename';
 export { repairSlots } from '../rules/characterRest';
 export { kadroDuzenle, kadroIslemi, yolculukKadrosu } from '../rules/kadro';
+export { sikCikar, sikEkle } from '../rules/duduk';
 export { badgeChain, preloadImages } from '../ui/Avatar';
 export { sheetAvatar } from '../battle/avatar';
 export { WingFilterHost } from '../ui/WingFilter';

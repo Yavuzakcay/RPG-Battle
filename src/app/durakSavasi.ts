@@ -8,34 +8,23 @@ import { getMonster, type Monster } from '../data';
 import type { SavedCharacter } from '../rules/builder';
 import type { CharacterStatus } from '../rules/characterRest';
 import type { JourneyState } from '../journey/types';
-import type { Yoldas } from '../rules/yoldas';
+import type { DudukDurumu } from '../rules/duduk';
 import { applyBattleResult, withStatus } from './partyStatus';
-import { yoldasSavascisi } from './yoldas';
-import { yoldasSonucu } from './yoldasSonuc';
+import { savasciDudugu } from './duduk';
+import { dudukSonucu } from './yoldasSonuc';
 import { KAGIT_PREFIX, isKagitKey, kagitSheet, sheetFoeCombatant } from './sheetFoe';
 
 /** Savaşa girebilen üyeler (ölü ve 0 HP'deki savaşamaz). */
 export const fighters = (j: JourneyState) => j.party.filter((m) => !m.status.dead && m.status.hp > 0);
 
-/** Savaşabilen üyelerin savaşçıları (`pc1`…; `ownerId` üye kimliği). */
+/** Savaşabilen üyelerin savaşçıları (`pc1`…; `ownerId` üye kimliği). Görev YOLDAS-DUDUK: Akın'da düdük izinsiz çalar; Serüven ve Yolculuk'ta yoldaş yok. */
 export const durakPartisi = (j: JourneyState): Combatant[] =>
-  fighters(j).map((m, i) => withStatus(combatantFromSheet(m.sheet, { id: `pc${i + 1}`, ownerId: m.id }), m));
+  fighters(j).map((m, i) => ({ ...withStatus(combatantFromSheet(m.sheet, { id: `pc${i + 1}`, ownerId: m.id }), m), ...(j.route.kosu ? savasciDudugu(m, false) : {}) }));
 
-/** Üyenin yoldaşı karakter kaydındaki biçimde (savaşa giriş ve savaş sonu ortak işlevleri için). */
-const sahip = (m: JourneyState['party'][number]) => ({ id: m.id, sheet: m.sheet, yoldaslar: m.yoldas ? [m.yoldas] : [], ...(m.yoldas ? { yoldasSecili: m.yoldas.no } : {}) });
-/**
- * Görev AKIN-YOLDAS: savaşabilen üyelerin yoldaşları (`yol1`…; sahibi olmayan ya da ölen yoldaş gelmez). Partiyi ayakta tutmaz: karakterlerin
- * hepsi düşünce savaş biter.
- */
-export const durakYoldaslari = (j: JourneyState): Combatant[] => fighters(j).flatMap((m, i) => {
-  const c = yoldasSavascisi(sahip(m), `yol${i + 1}`);
-  return c?.yoldas ? [{ ...c, yoldas: { ...c.yoldas, ayaktaTutmaz: true as const } }] : [];
-});
-
-/** Biten savaştan yoldaşların yeni hâli (yalnız savaşa girenler). */
-export const yoldasDurumlari = (j: JourneyState, final: BattleState): Record<string, Yoldas> => Object.fromEntries(j.party.flatMap((m) => {
-  const once = sahip(m), y = yoldasSonucu(once as SavedCharacter, final).yoldaslar?.[0];
-  return y && y !== once.yoldaslar[0] ? [[m.id, y]] : [];
+/** Biten savaştan üyelerin düdüklerinin yeni hâli (yalnız değişenler; dinlenmişse boş). */
+export const dudukDurumlari = (j: JourneyState, final: BattleState): Record<string, Record<string, DudukDurumu>> => Object.fromEntries(j.party.flatMap((m) => {
+  const once = { id: m.id, sheet: m.sheet, ...(m.dudukDurum ? { dudukDurum: m.dudukDurum } : {}) } as SavedCharacter, y = dudukSonucu(once, final);
+  return y !== once ? [[m.id, y.dudukDurum ?? {}]] : [];
 }));
 
 /** Düşman listesinden savaşçılar (Görev DUSMAN-KAGIT-1: `kagit:<kimlik>` karakter kâğıdından; kayıt yoksa atlanır). `ozel`: kendi adı ve jetonuyla gelen canavar (Mahşer kadrosunun hayvanı). */

@@ -41870,6 +41870,585 @@
     "riskler": "Savaşta bir şey kazandırmaz.",
     "kimlerKullanamaz": "Herkes taşıyabilir; ezgi için çalgı yeterliliği gerekir."
    }
+  },
+  {
+   "id": "wooden-whistle",
+   "name": "Wooden Whistle",
+   "kaynak": "katalog-1",
+   "attunement": false,
+   "text": "Çaldığında CR 1/2 ya da altındaki bir hayvan ya da füzyon yanına gelir.",
+   "effects": {},
+   "weight": 0,
+   "weightApprox": true,
+   "duduk": true,
+   "katalog": {
+    "ref": "OZGUN#1001",
+    "tr": "Ahşap Düdük",
+    "nadirlik": "siradan",
+    "tur": "sihirli",
+    "yuva": "harikulade eşya",
+    "fiyatGp": 100,
+    "ozet": "Çaldığında CR 1/2 ya da altındaki bir hayvan ya da füzyon yanına gelir.",
+    "ozellikler": [
+     {
+      "ad": "Yoldaş Çağır",
+      "metin": "Magic eylemiyle düdüğü çalar, CR 1/2 ya da altındaki bir hayvanı ya da füzyonu 60 ft içinde gördüğün boş bir yere çağırırsın. Yoldaş hemen senin ardından oynar ve onu sen yönetirsin. Kaç düdüğün olursa olsun savaşta yalnız bir kez yoldaş çağırabilirsin.",
+      "durum": "calisir"
+     },
+     {
+      "ad": "Düdüğe Dönüş",
+      "metin": "0 HP'ye düşen yoldaş ölmez, düdüğe döner. Magic eylemiyle kendin de geri alabilirsin. İki durumda da o savaşta yeniden çağrılamaz. Sonraki savaşa dinlenmiş gelir.",
+      "durum": "calisir"
+     }
+    ],
+    "riskler": "Yoldaş partiyi ayakta tutmaz: bütün karakterler düşerse savaş biter. Yer dar ve yoldaş sığmıyorsa çağrılamaz.",
+    "kimlerKullanamaz": "Her sınıf kullanabilir, uyum istemez. Game Master'ın yönettiği oyunda yalnız Game Master'ın sana verdiği yaratıkları çağırabilirsin."
+   }
+  },
+  {
+   "id": "steel-whistle",
+   "name": "Steel Whistle",
+   "kaynak": "katalog-1",
+   "attunement": false,
+   "text": "Çaldığında CR 2 ya da altındaki bir hayvan ya da füzyon yanına gelir.",
+   "effects": {},
+   "weight": 0,
+   "weightApprox": true,
+   "duduk": true,
+   "katalog": {
+    "ref": "OZGUN#1002",
+    "tr": "Çelik Düdük",
+    "nadirlik": "olagandisi",
+    "tur": "sihirli",
+    "yuva": "harikulade eşya",
+    "fiyatGp": 400,
+    "ozet": "Çaldığında CR 2 ya da altındaki bir hayvan ya da füzyon yanına gelir.",
+    "ozellikler": [
+     {
+      "ad": "Yoldaş Çağır",
+      "metin": "Magic eylemiyle düdüğü çalar, CR 2 ya da altındaki bir hayvanı ya da füzyonu 60 ft içinde gördüğün boş bir yere çağırırsın. Yoldaş hemen senin ardından oynar ve onu sen yönetirsin. Kaç düdüğün olursa olsun savaşta yalnız bir kez yoldaş çağırabilirsin.",
+      "durum": "calisir"
+     },
+     {
+      "ad": "Düdüğe Dönüş",
+      "metin": "0 HP'ye düşen yoldaş ölmez, düdüğe döner. Magic eylemiyle kendin de geri alabilirsin. İki durumda da o savaşta yeniden çağrılamaz. Sonraki savaşa dinlenmiş gelir.",
+      "durum": "calisir"
+     }
+    ],
+    "riskler": "Yoldaş partiyi ayakta tutmaz: bütün karakterler düşerse savaş biter. Yer dar ve yoldaş sığmıyorsa çağrılamaz.",
+    "kimlerKullanamaz": "Her sınıf kullanabilir, uyum istemez. Game Master'ın yönettiği oyunda yalnız Game Master'ın sana verdiği yaratıkları çağırabilirsin."
+   }
+  },
+  {
+   "id": "silver-whistle",
+   "name": "Silver Whistle",
+   "kaynak": "katalog-1",
+   "attunement": false,
+   "text": "Çaldığında CR 4 ya da altındaki bir hayvan ya da füzyon yanına gelir.",
+   "effects": {},
+   "weight": 0,
+   "weightApprox": true,
+   "duduk": true,
+   "katalog": {
+    "ref": "OZGUN#1003",
+    "tr": "Gümüş Düdük",
+    "nadirlik": "nadir",
+    "tur": "sihirli",
+    "yuva": "harikulade eşya",
+    "fiyatGp": 4000,
+    "ozet": "Çaldığında CR 4 ya da altındaki bir hayvan ya da füzyon yanına gelir.",
+    "ozellikler": [
+     {
+      "ad": "Yoldaş Çağır",
+      "metin": "Magic eylemiyle düdüğü çalar, CR 4 ya da altındaki bir hayvanı ya da füzyonu 60 ft içinde gördüğün boş bir yere çağırırsın. Yoldaş hemen senin ardından oynar ve onu sen yönetirsin. Kaç düdüğün olursa olsun savaşta yalnız bir kez yoldaş çağırabilirsin.",
+      "durum": "calisir"
+     },
+     {
+      "ad": "Düdüğe Dönüş",
+      "metin": "0 HP'ye düşen yoldaş ölmez, düdüğe döner. Magic eylemiyle kendin de geri alabilirsin. İki durumda da o savaşta yeniden çağrılamaz. Sonraki savaşa dinlenmiş gelir.",
+      "durum": "calisir"
+     }
+    ],
+    "riskler": "Yoldaş partiyi ayakta tutmaz: bütün karakterler düşerse savaş biter. Yer dar ve yoldaş sığmıyorsa çağrılamaz.",
+    "kimlerKullanamaz": "Her sınıf kullanabilir, uyum istemez. Game Master'ın yönettiği oyunda yalnız Game Master'ın sana verdiği yaratıkları çağırabilirsin."
+   }
+  },
+  {
+   "id": "golden-whistle",
+   "name": "Golden Whistle",
+   "kaynak": "katalog-1",
+   "attunement": false,
+   "text": "Çaldığında CR 6 ya da altındaki bir hayvan ya da füzyon yanına gelir.",
+   "effects": {},
+   "weight": 0,
+   "weightApprox": true,
+   "duduk": true,
+   "katalog": {
+    "ref": "OZGUN#1004",
+    "tr": "Altın Düdük",
+    "nadirlik": "cokNadir",
+    "tur": "sihirli",
+    "yuva": "harikulade eşya",
+    "fiyatGp": 40000,
+    "ozet": "Çaldığında CR 6 ya da altındaki bir hayvan ya da füzyon yanına gelir.",
+    "ozellikler": [
+     {
+      "ad": "Yoldaş Çağır",
+      "metin": "Magic eylemiyle düdüğü çalar, CR 6 ya da altındaki bir hayvanı ya da füzyonu 60 ft içinde gördüğün boş bir yere çağırırsın. Yoldaş hemen senin ardından oynar ve onu sen yönetirsin. Kaç düdüğün olursa olsun savaşta yalnız bir kez yoldaş çağırabilirsin.",
+      "durum": "calisir"
+     },
+     {
+      "ad": "Düdüğe Dönüş",
+      "metin": "0 HP'ye düşen yoldaş ölmez, düdüğe döner. Magic eylemiyle kendin de geri alabilirsin. İki durumda da o savaşta yeniden çağrılamaz. Sonraki savaşa dinlenmiş gelir.",
+      "durum": "calisir"
+     }
+    ],
+    "riskler": "Yoldaş partiyi ayakta tutmaz: bütün karakterler düşerse savaş biter. Yer dar ve yoldaş sığmıyorsa çağrılamaz.",
+    "kimlerKullanamaz": "Her sınıf kullanabilir, uyum istemez. Game Master'ın yönettiği oyunda yalnız Game Master'ın sana verdiği yaratıkları çağırabilirsin."
+   }
+  },
+  {
+   "id": "diamond-whistle",
+   "name": "Diamond Whistle",
+   "kaynak": "katalog-1",
+   "attunement": false,
+   "text": "Çaldığında dilediğin hayvan ya da füzyon yanına gelir; CR sınırı yoktur.",
+   "effects": {},
+   "weight": 0,
+   "weightApprox": true,
+   "duduk": true,
+   "katalog": {
+    "ref": "OZGUN#1005",
+    "tr": "Elmas Düdük",
+    "nadirlik": "efsanevi",
+    "tur": "sihirli",
+    "yuva": "harikulade eşya",
+    "fiyatGp": 200000,
+    "ozet": "Çaldığında dilediğin hayvan ya da füzyon yanına gelir; CR sınırı yoktur.",
+    "ozellikler": [
+     {
+      "ad": "Yoldaş Çağır",
+      "metin": "Magic eylemiyle düdüğü çalar, istediğin hayvanı ya da füzyonu 60 ft içinde gördüğün boş bir yere çağırırsın. Yoldaş hemen senin ardından oynar ve onu sen yönetirsin. Kaç düdüğün olursa olsun savaşta yalnız bir kez yoldaş çağırabilirsin.",
+      "durum": "calisir"
+     },
+     {
+      "ad": "Düdüğe Dönüş",
+      "metin": "0 HP'ye düşen yoldaş ölmez, düdüğe döner. Magic eylemiyle kendin de geri alabilirsin. İki durumda da o savaşta yeniden çağrılamaz. Sonraki savaşa dinlenmiş gelir.",
+      "durum": "calisir"
+     }
+    ],
+    "riskler": "Yoldaş partiyi ayakta tutmaz: bütün karakterler düşerse savaş biter. Yer dar ve yoldaş sığmıyorsa çağrılamaz.",
+    "kimlerKullanamaz": "Her sınıf kullanabilir, uyum istemez. Game Master'ın yönettiği oyunda yalnız Game Master'ın sana verdiği yaratıkları çağırabilirsin."
+   }
+  },
+  {
+   "id": "sapphire-whistle",
+   "name": "Sapphire Whistle",
+   "kaynak": "katalog-1",
+   "attunement": false,
+   "text": "Alfa hattından bir taş ejderhayı (mavi deniz ejderi) çağıran düdük. Düdüğü taşıyan, ejderhanın sahibidir.",
+   "effects": {},
+   "weight": 0,
+   "weightApprox": true,
+   "duduk": true,
+   "katalog": {
+    "ref": "OZGUN#1006",
+    "tr": "Safir Düdük",
+    "nadirlik": "efsanevi",
+    "tur": "sihirli",
+    "yuva": "harikulade eşya",
+    "fiyatGp": 200000,
+    "ozet": "Alfa hattından bir taş ejderhayı (mavi deniz ejderi) çağıran düdük. Düdüğü taşıyan, ejderhanın sahibidir.",
+    "ozellikler": [
+     {
+      "ad": "Yoldaş Çağır",
+      "metin": "Magic eylemiyle düdüğü çalar, Alfa hattından bir ejderhayı 60 ft içinde gördüğün boş bir yere çağırırsın. Yoldaş hemen senin ardından oynar ve onu sen yönetirsin. Kaç düdüğün olursa olsun savaşta yalnız bir kez yoldaş çağırabilirsin. Evresini çağırırken seçersin: yavru 5., genç 10., yetişkin 15., kadim 20. seviyede açılır.",
+      "durum": "calisir"
+     },
+     {
+      "ad": "Düdüğe Dönüş",
+      "metin": "0 HP'ye düşen yoldaş ölmez, düdüğe döner. Magic eylemiyle kendin de geri alabilirsin. İki durumda da o savaşta yeniden çağrılamaz. Canı ve günlük hakları savaşlar arasında kalır, uzun dinlenme doldurur. 0 HP'ye düştüyse uzun dinlenmeye kadar çağrılamaz.",
+      "durum": "calisir"
+     },
+     {
+      "ad": "Tide Passage",
+      "metin": "Alfa ejderhası çağrılınca o savaşta parti su solur, yüzer ve sudaki Athletics ve Acrobatics kontrollerini avantajla atar.",
+      "durum": "calisir"
+     }
+    ],
+    "riskler": "Yoldaş partiyi ayakta tutmaz: bütün karakterler düşerse savaş biter. Yer dar ve yoldaş sığmıyorsa çağrılamaz.",
+    "kimlerKullanamaz": "Her sınıf kullanabilir, uyum istemez. Game Master'ın yönettiği oyunda yalnız Game Master'ın sana verdiği yaratıkları çağırabilirsin."
+   }
+  },
+  {
+   "id": "ruby-whistle",
+   "name": "Ruby Whistle",
+   "kaynak": "katalog-1",
+   "attunement": false,
+   "text": "Omega hattından bir taş ejderhayı (kırmızı kara ejderi) çağıran düdük. Düdüğü taşıyan, ejderhanın sahibidir.",
+   "effects": {},
+   "weight": 0,
+   "weightApprox": true,
+   "duduk": true,
+   "katalog": {
+    "ref": "OZGUN#1007",
+    "tr": "Yakut Düdük",
+    "nadirlik": "efsanevi",
+    "tur": "sihirli",
+    "yuva": "harikulade eşya",
+    "fiyatGp": 200000,
+    "ozet": "Omega hattından bir taş ejderhayı (kırmızı kara ejderi) çağıran düdük. Düdüğü taşıyan, ejderhanın sahibidir.",
+    "ozellikler": [
+     {
+      "ad": "Yoldaş Çağır",
+      "metin": "Magic eylemiyle düdüğü çalar, Omega hattından bir ejderhayı 60 ft içinde gördüğün boş bir yere çağırırsın. Yoldaş hemen senin ardından oynar ve onu sen yönetirsin. Kaç düdüğün olursa olsun savaşta yalnız bir kez yoldaş çağırabilirsin. Evresini çağırırken seçersin: yavru 5., genç 10., yetişkin 15., kadim 20. seviyede açılır.",
+      "durum": "calisir"
+     },
+     {
+      "ad": "Düdüğe Dönüş",
+      "metin": "0 HP'ye düşen yoldaş ölmez, düdüğe döner. Magic eylemiyle kendin de geri alabilirsin. İki durumda da o savaşta yeniden çağrılamaz. Canı ve günlük hakları savaşlar arasında kalır, uzun dinlenme doldurur. 0 HP'ye düştüyse uzun dinlenmeye kadar çağrılamaz.",
+      "durum": "calisir"
+     },
+     {
+      "ad": "Earthen Path",
+      "metin": "Omega ejderhasının 30 ft yakınında partiye zorlu arazi yoktur; gizli nesneleri ve geçitleri bulmak kolaylaşır.",
+      "durum": "calisir"
+     }
+    ],
+    "riskler": "Yoldaş partiyi ayakta tutmaz: bütün karakterler düşerse savaş biter. Yer dar ve yoldaş sığmıyorsa çağrılamaz.",
+    "kimlerKullanamaz": "Her sınıf kullanabilir, uyum istemez. Game Master'ın yönettiği oyunda yalnız Game Master'ın sana verdiği yaratıkları çağırabilirsin."
+   }
+  },
+  {
+   "id": "emerald-whistle",
+   "name": "Emerald Whistle",
+   "kaynak": "katalog-1",
+   "attunement": false,
+   "text": "Delta hattından bir taş ejderhayı (yeşil Doğu ejderi) çağıran düdük. Düdüğü taşıyan, ejderhanın sahibidir.",
+   "effects": {},
+   "weight": 0,
+   "weightApprox": true,
+   "duduk": true,
+   "katalog": {
+    "ref": "OZGUN#1008",
+    "tr": "Zümrüt Düdük",
+    "nadirlik": "efsanevi",
+    "tur": "sihirli",
+    "yuva": "harikulade eşya",
+    "fiyatGp": 200000,
+    "ozet": "Delta hattından bir taş ejderhayı (yeşil Doğu ejderi) çağıran düdük. Düdüğü taşıyan, ejderhanın sahibidir.",
+    "ozellikler": [
+     {
+      "ad": "Yoldaş Çağır",
+      "metin": "Magic eylemiyle düdüğü çalar, Delta hattından bir ejderhayı 60 ft içinde gördüğün boş bir yere çağırırsın. Yoldaş hemen senin ardından oynar ve onu sen yönetirsin. Kaç düdüğün olursa olsun savaşta yalnız bir kez yoldaş çağırabilirsin. Evresini çağırırken seçersin: yavru 5., genç 10., yetişkin 15., kadim 20. seviyede açılır.",
+      "durum": "calisir"
+     },
+     {
+      "ad": "Düdüğe Dönüş",
+      "metin": "0 HP'ye düşen yoldaş ölmez, düdüğe döner. Magic eylemiyle kendin de geri alabilirsin. İki durumda da o savaşta yeniden çağrılamaz. Canı ve günlük hakları savaşlar arasında kalır, uzun dinlenme doldurur. 0 HP'ye düştüyse uzun dinlenmeye kadar çağrılamaz.",
+      "durum": "calisir"
+     },
+     {
+      "ad": "Serene Presence",
+      "metin": "Düdüğü taşıdıkça dinlenmede partinin Exhaustion'ı 1 fazla azalır. Yavru evrede yalnız uzun dinlenmede işler.",
+      "durum": "calisir"
+     }
+    ],
+    "riskler": "Yoldaş partiyi ayakta tutmaz: bütün karakterler düşerse savaş biter. Yer dar ve yoldaş sığmıyorsa çağrılamaz.",
+    "kimlerKullanamaz": "Her sınıf kullanabilir, uyum istemez. Game Master'ın yönettiği oyunda yalnız Game Master'ın sana verdiği yaratıkları çağırabilirsin."
+   }
+  },
+  {
+   "id": "crystal-whistle",
+   "name": "Crystal Whistle",
+   "kaynak": "katalog-1",
+   "attunement": false,
+   "text": "Sigma hattından bir taş ejderhayı (tüy kanatlı kristal ejder) çağıran düdük. Düdüğü taşıyan, ejderhanın sahibidir.",
+   "effects": {},
+   "weight": 0,
+   "weightApprox": true,
+   "duduk": true,
+   "katalog": {
+    "ref": "OZGUN#1009",
+    "tr": "Kristal Düdük",
+    "nadirlik": "efsanevi",
+    "tur": "sihirli",
+    "yuva": "harikulade eşya",
+    "fiyatGp": 200000,
+    "ozet": "Sigma hattından bir taş ejderhayı (tüy kanatlı kristal ejder) çağıran düdük. Düdüğü taşıyan, ejderhanın sahibidir.",
+    "ozellikler": [
+     {
+      "ad": "Yoldaş Çağır",
+      "metin": "Magic eylemiyle düdüğü çalar, Sigma hattından bir ejderhayı 60 ft içinde gördüğün boş bir yere çağırırsın. Yoldaş hemen senin ardından oynar ve onu sen yönetirsin. Kaç düdüğün olursa olsun savaşta yalnız bir kez yoldaş çağırabilirsin. Evresini çağırırken seçersin: yavru 5., genç 10., yetişkin 15., kadim 20. seviyede açılır.",
+      "durum": "calisir"
+     },
+     {
+      "ad": "Düdüğe Dönüş",
+      "metin": "0 HP'ye düşen yoldaş ölmez, düdüğe döner. Magic eylemiyle kendin de geri alabilirsin. İki durumda da o savaşta yeniden çağrılamaz. Canı ve günlük hakları savaşlar arasında kalır, uzun dinlenme doldurur. 0 HP'ye düştüyse uzun dinlenmeye kadar çağrılamaz.",
+      "durum": "calisir"
+     },
+     {
+      "ad": "Radiant Mending",
+      "metin": "Düdüğü taşıdıkça kazanılan savaşın sonunda partideki herkes iyileşir: yavru 2d8, genç 4d8, yetişkin 6d8, kadim 8d8.",
+      "durum": "calisir"
+     }
+    ],
+    "riskler": "Yoldaş partiyi ayakta tutmaz: bütün karakterler düşerse savaş biter. Yer dar ve yoldaş sığmıyorsa çağrılamaz.",
+    "kimlerKullanamaz": "Her sınıf kullanabilir, uyum istemez. Game Master'ın yönettiği oyunda yalnız Game Master'ın sana verdiği yaratıkları çağırabilirsin."
+   }
+  },
+  {
+   "id": "amethyst-whistle",
+   "name": "Amethyst Whistle",
+   "kaynak": "katalog-1",
+   "attunement": false,
+   "text": "Gamma hattından bir taş ejderhayı (ametist yılan ejder) çağıran düdük. Düdüğü taşıyan, ejderhanın sahibidir.",
+   "effects": {},
+   "weight": 0,
+   "weightApprox": true,
+   "duduk": true,
+   "katalog": {
+    "ref": "OZGUN#1010",
+    "tr": "Ametist Düdük",
+    "nadirlik": "efsanevi",
+    "tur": "sihirli",
+    "yuva": "harikulade eşya",
+    "fiyatGp": 200000,
+    "ozet": "Gamma hattından bir taş ejderhayı (ametist yılan ejder) çağıran düdük. Düdüğü taşıyan, ejderhanın sahibidir.",
+    "ozellikler": [
+     {
+      "ad": "Yoldaş Çağır",
+      "metin": "Magic eylemiyle düdüğü çalar, Gamma hattından bir ejderhayı 60 ft içinde gördüğün boş bir yere çağırırsın. Yoldaş hemen senin ardından oynar ve onu sen yönetirsin. Kaç düdüğün olursa olsun savaşta yalnız bir kez yoldaş çağırabilirsin. Evresini çağırırken seçersin: yavru 5., genç 10., yetişkin 15., kadim 20. seviyede açılır.",
+      "durum": "calisir"
+     },
+     {
+      "ad": "Düdüğe Dönüş",
+      "metin": "0 HP'ye düşen yoldaş ölmez, düdüğe döner. Magic eylemiyle kendin de geri alabilirsin. İki durumda da o savaşta yeniden çağrılamaz. Canı ve günlük hakları savaşlar arasında kalır, uzun dinlenme doldurur. 0 HP'ye düştüyse uzun dinlenmeye kadar çağrılamaz.",
+      "durum": "calisir"
+     },
+     {
+      "ad": "Force Bulwark",
+      "metin": "Gamma ejderhası çağrılınca partideki herkes geçici can kazanır: yavru 5, genç 10, yetişkin 20, kadim 40.",
+      "durum": "calisir"
+     }
+    ],
+    "riskler": "Yoldaş partiyi ayakta tutmaz: bütün karakterler düşerse savaş biter. Yer dar ve yoldaş sığmıyorsa çağrılamaz.",
+    "kimlerKullanamaz": "Her sınıf kullanabilir, uyum istemez. Game Master'ın yönettiği oyunda yalnız Game Master'ın sana verdiği yaratıkları çağırabilirsin."
+   }
+  },
+  {
+   "id": "chromatic-whistle",
+   "name": "Chromatic Whistle",
+   "kaynak": "katalog-1",
+   "attunement": false,
+   "text": "Renkli bir ejderhayı çağıran düdük: siyah, mavi, yeşil, kırmızı ya da beyaz. Rengi çağırırken seçilir.",
+   "effects": {},
+   "weight": 0,
+   "weightApprox": true,
+   "duduk": true,
+   "katalog": {
+    "ref": "OZGUN#1011",
+    "tr": "Kromatik Düdük",
+    "nadirlik": "efsanevi",
+    "tur": "sihirli",
+    "yuva": "harikulade eşya",
+    "fiyatGp": 200000,
+    "ozet": "Renkli bir ejderhayı çağıran düdük: siyah, mavi, yeşil, kırmızı ya da beyaz. Rengi çağırırken seçilir.",
+    "ozellikler": [
+     {
+      "ad": "Yoldaş Çağır",
+      "metin": "Magic eylemiyle düdüğü çalar, seçtiğin renkte (siyah, mavi, yeşil, kırmızı ya da beyaz) bir ejderhayı 60 ft içinde gördüğün boş bir yere çağırırsın. Yoldaş hemen senin ardından oynar ve onu sen yönetirsin. Kaç düdüğün olursa olsun savaşta yalnız bir kez yoldaş çağırabilirsin. Evresini çağırırken seçersin: yavru 5., genç 10., yetişkin 15., kadim 20. seviyede açılır.",
+      "durum": "calisir"
+     },
+     {
+      "ad": "Düdüğe Dönüş",
+      "metin": "0 HP'ye düşen yoldaş ölmez, düdüğe döner. Magic eylemiyle kendin de geri alabilirsin. İki durumda da o savaşta yeniden çağrılamaz. Canı ve günlük hakları savaşlar arasında kalır, uzun dinlenme doldurur. 0 HP'ye düştüyse uzun dinlenmeye kadar çağrılamaz.",
+      "durum": "calisir"
+     }
+    ],
+    "riskler": "Yoldaş partiyi ayakta tutmaz: bütün karakterler düşerse savaş biter. Yer dar ve yoldaş sığmıyorsa çağrılamaz.",
+    "kimlerKullanamaz": "Her sınıf kullanabilir, uyum istemez. Game Master'ın yönettiği oyunda yalnız Game Master'ın sana verdiği yaratıkları çağırabilirsin."
+   }
+  },
+  {
+   "id": "metallic-whistle",
+   "name": "Metallic Whistle",
+   "kaynak": "katalog-1",
+   "attunement": false,
+   "text": "Metalik bir ejderhayı çağıran düdük: pirinç, bronz, bakır, altın ya da gümüş. Rengi çağırırken seçilir.",
+   "effects": {},
+   "weight": 0,
+   "weightApprox": true,
+   "duduk": true,
+   "katalog": {
+    "ref": "OZGUN#1012",
+    "tr": "Metalik Düdük",
+    "nadirlik": "efsanevi",
+    "tur": "sihirli",
+    "yuva": "harikulade eşya",
+    "fiyatGp": 200000,
+    "ozet": "Metalik bir ejderhayı çağıran düdük: pirinç, bronz, bakır, altın ya da gümüş. Rengi çağırırken seçilir.",
+    "ozellikler": [
+     {
+      "ad": "Yoldaş Çağır",
+      "metin": "Magic eylemiyle düdüğü çalar, seçtiğin renkte (pirinç, bronz, bakır, altın ya da gümüş) bir ejderhayı 60 ft içinde gördüğün boş bir yere çağırırsın. Yoldaş hemen senin ardından oynar ve onu sen yönetirsin. Kaç düdüğün olursa olsun savaşta yalnız bir kez yoldaş çağırabilirsin. Evresini çağırırken seçersin: yavru 5., genç 10., yetişkin 15., kadim 20. seviyede açılır.",
+      "durum": "calisir"
+     },
+     {
+      "ad": "Düdüğe Dönüş",
+      "metin": "0 HP'ye düşen yoldaş ölmez, düdüğe döner. Magic eylemiyle kendin de geri alabilirsin. İki durumda da o savaşta yeniden çağrılamaz. Canı ve günlük hakları savaşlar arasında kalır, uzun dinlenme doldurur. 0 HP'ye düştüyse uzun dinlenmeye kadar çağrılamaz.",
+      "durum": "calisir"
+     }
+    ],
+    "riskler": "Yoldaş partiyi ayakta tutmaz: bütün karakterler düşerse savaş biter. Yer dar ve yoldaş sığmıyorsa çağrılamaz.",
+    "kimlerKullanamaz": "Her sınıf kullanabilir, uyum istemez. Game Master'ın yönettiği oyunda yalnız Game Master'ın sana verdiği yaratıkları çağırabilirsin."
+   }
+  },
+  {
+   "id": "whistle-of-hexonia",
+   "name": "Whistle of Hexonia",
+   "kaynak": "katalog-1",
+   "attunement": false,
+   "text": "Dragon of Hexonia yalnız bu düdüğün sesine gelir. Düdüğü taşıyan, onun sahibidir.",
+   "effects": {},
+   "weight": 0,
+   "weightApprox": true,
+   "duduk": true,
+   "katalog": {
+    "ref": "OZGUN#1013",
+    "tr": "Hexonia Düdüğü",
+    "nadirlik": "yadigar",
+    "tur": "sihirli",
+    "yuva": "harikulade eşya",
+    "fiyatGp": null,
+    "ozet": "Dragon of Hexonia yalnız bu düdüğün sesine gelir. Düdüğü taşıyan, onun sahibidir.",
+    "ozellikler": [
+     {
+      "ad": "Yoldaş Çağır",
+      "metin": "Magic eylemiyle düdüğü çalar, Dragon of Hexonia'yı 60 ft içinde gördüğün boş bir yere çağırırsın. Yoldaş hemen senin ardından oynar ve onu sen yönetirsin. Kaç düdüğün olursa olsun savaşta yalnız bir kez yoldaş çağırabilirsin. 20. seviye gerekir.",
+      "durum": "calisir"
+     },
+     {
+      "ad": "Düdüğe Dönüş",
+      "metin": "0 HP'ye düşen yoldaş ölmez, düdüğe döner. Magic eylemiyle kendin de geri alabilirsin. İki durumda da o savaşta yeniden çağrılamaz. Canı ve günlük hakları savaşlar arasında kalır, uzun dinlenme doldurur. 0 HP'ye düştüyse uzun dinlenmeye kadar çağrılamaz.",
+      "durum": "calisir"
+     },
+     {
+      "ad": "Sığan Boy",
+      "metin": "Yer darsa Dragon of Hexonia sığdığı en büyük boyda gelir.",
+      "durum": "calisir"
+     }
+    ],
+    "riskler": "Yoldaş partiyi ayakta tutmaz: bütün karakterler düşerse savaş biter. Yer dar ve yoldaş sığmıyorsa çağrılamaz.",
+    "kimlerKullanamaz": "Her sınıf kullanabilir, uyum istemez; 20. seviye gerekir. Game Master'ın yönettiği oyunda yalnız Game Master'ın sana verdiği yaratıkları çağırabilirsin."
+   }
+  },
+  {
+   "id": "phoenix-whistle",
+   "name": "Phoenix Whistle",
+   "kaynak": "katalog-1",
+   "attunement": false,
+   "text": "Cosmic Phoenix yalnız bu düdüğün sesine gelir. Düdüğü taşıyan, onun sahibidir.",
+   "effects": {},
+   "weight": 0,
+   "weightApprox": true,
+   "duduk": true,
+   "katalog": {
+    "ref": "OZGUN#1014",
+    "tr": "Anka Düdüğü",
+    "nadirlik": "yadigar",
+    "tur": "sihirli",
+    "yuva": "harikulade eşya",
+    "fiyatGp": null,
+    "ozet": "Cosmic Phoenix yalnız bu düdüğün sesine gelir. Düdüğü taşıyan, onun sahibidir.",
+    "ozellikler": [
+     {
+      "ad": "Yoldaş Çağır",
+      "metin": "Magic eylemiyle düdüğü çalar, Cosmic Phoenix'i 60 ft içinde gördüğün boş bir yere çağırırsın. Yoldaş hemen senin ardından oynar ve onu sen yönetirsin. Kaç düdüğün olursa olsun savaşta yalnız bir kez yoldaş çağırabilirsin. 20. seviye gerekir.",
+      "durum": "calisir"
+     },
+     {
+      "ad": "Düdüğe Dönüş",
+      "metin": "0 HP'ye düşen yoldaş ölmez, düdüğe döner. Magic eylemiyle kendin de geri alabilirsin. İki durumda da o savaşta yeniden çağrılamaz. Canı ve günlük hakları savaşlar arasında kalır, uzun dinlenme doldurur. 0 HP'ye düştüyse uzun dinlenmeye kadar çağrılamaz.",
+      "durum": "calisir"
+     },
+     {
+      "ad": "Küllerden Doğuş",
+      "metin": "0 HP'ye düşen Cosmic Phoenix önce yumurtasını bırakır; yumurta kırılmazsa aynı savaşta yeniden doğar. Kırılırsa düdüğe döner.",
+      "durum": "calisir"
+     }
+    ],
+    "riskler": "Yoldaş partiyi ayakta tutmaz: bütün karakterler düşerse savaş biter. Yer dar ve yoldaş sığmıyorsa çağrılamaz.",
+    "kimlerKullanamaz": "Her sınıf kullanabilir, uyum istemez; 20. seviye gerekir. Game Master'ın yönettiği oyunda yalnız Game Master'ın sana verdiği yaratıkları çağırabilirsin."
+   }
+  },
+  {
+   "id": "bukrek-whistle",
+   "name": "Bükrek Whistle",
+   "kaynak": "katalog-1",
+   "attunement": false,
+   "text": "Gonca-i Bükrek yalnız bu düdüğün sesine gelir. Düdüğü taşıyan, onun sahibidir.",
+   "effects": {},
+   "weight": 0,
+   "weightApprox": true,
+   "duduk": true,
+   "katalog": {
+    "ref": "OZGUN#1015",
+    "tr": "Bükrek Düdüğü",
+    "nadirlik": "yadigar",
+    "tur": "sihirli",
+    "yuva": "harikulade eşya",
+    "fiyatGp": null,
+    "ozet": "Gonca-i Bükrek yalnız bu düdüğün sesine gelir. Düdüğü taşıyan, onun sahibidir.",
+    "ozellikler": [
+     {
+      "ad": "Yoldaş Çağır",
+      "metin": "Magic eylemiyle düdüğü çalar, Gonca-i Bükrek'i 60 ft içinde gördüğün boş bir yere çağırırsın. Yoldaş hemen senin ardından oynar ve onu sen yönetirsin. Kaç düdüğün olursa olsun savaşta yalnız bir kez yoldaş çağırabilirsin. 20. seviye gerekir.",
+      "durum": "calisir"
+     },
+     {
+      "ad": "Düdüğe Dönüş",
+      "metin": "0 HP'ye düşen yoldaş ölmez, düdüğe döner. Magic eylemiyle kendin de geri alabilirsin. İki durumda da o savaşta yeniden çağrılamaz. Canı ve günlük hakları savaşlar arasında kalır, uzun dinlenme doldurur. 0 HP'ye düştüyse uzun dinlenmeye kadar çağrılamaz.",
+      "durum": "calisir"
+     }
+    ],
+    "riskler": "Yoldaş partiyi ayakta tutmaz: bütün karakterler düşerse savaş biter. Yer dar ve yoldaş sığmıyorsa çağrılamaz.",
+    "kimlerKullanamaz": "Her sınıf kullanabilir, uyum istemez; 20. seviye gerekir. Game Master'ın yönettiği oyunda yalnız Game Master'ın sana verdiği yaratıkları çağırabilirsin."
+   }
+  },
+  {
+   "id": "tarrasque-whistle",
+   "name": "Tarrasque Whistle",
+   "kaynak": "katalog-1",
+   "attunement": false,
+   "text": "Tarrasque yalnız bu düdüğün sesine gelir. Düdüğü taşıyan, onun sahibidir.",
+   "effects": {},
+   "weight": 0,
+   "weightApprox": true,
+   "duduk": true,
+   "katalog": {
+    "ref": "OZGUN#1016",
+    "tr": "Tarrasque Düdüğü",
+    "nadirlik": "yadigar",
+    "tur": "sihirli",
+    "yuva": "harikulade eşya",
+    "fiyatGp": null,
+    "ozet": "Tarrasque yalnız bu düdüğün sesine gelir. Düdüğü taşıyan, onun sahibidir.",
+    "ozellikler": [
+     {
+      "ad": "Yoldaş Çağır",
+      "metin": "Magic eylemiyle düdüğü çalar, Tarrasque'ı 60 ft içinde gördüğün boş bir yere çağırırsın. Yoldaş hemen senin ardından oynar ve onu sen yönetirsin. Kaç düdüğün olursa olsun savaşta yalnız bir kez yoldaş çağırabilirsin. 20. seviye gerekir.",
+      "durum": "calisir"
+     },
+     {
+      "ad": "Düdüğe Dönüş",
+      "metin": "0 HP'ye düşen yoldaş ölmez, düdüğe döner. Magic eylemiyle kendin de geri alabilirsin. İki durumda da o savaşta yeniden çağrılamaz. Canı ve günlük hakları savaşlar arasında kalır, uzun dinlenme doldurur. 0 HP'ye düştüyse uzun dinlenmeye kadar çağrılamaz.",
+      "durum": "calisir"
+     }
+    ],
+    "riskler": "Yoldaş partiyi ayakta tutmaz: bütün karakterler düşerse savaş biter. Yer dar ve yoldaş sığmıyorsa çağrılamaz.",
+    "kimlerKullanamaz": "Her sınıf kullanabilir, uyum istemez; 20. seviye gerekir. Game Master'ın yönettiği oyunda yalnız Game Master'ın sana verdiği yaratıkları çağırabilirsin."
+   }
   }
  ]
 }

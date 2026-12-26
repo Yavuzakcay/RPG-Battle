@@ -494,6 +494,7 @@ export function describeEvent(olay: BattleEvent, state: BattleState): string {
       return L.area(n(event.actorId), eventAttackName(state, event.actorId, event.label), event.sizeFt, L.shapeName[event.shape] ?? event.shape, event.targetIds.map(n).join(', '));
     case 'summoned':
       if (event.combatant.summon?.bekle !== undefined) return L.bossSummoned(n(event.ownerId), gorunenAd(event.combatant));
+      if (event.combatant.yoldas?.duduk) return L.companionSummoned(n(event.ownerId), event.spell, gorunenAd(event.combatant));
       return L.summoned(n(event.ownerId), event.spell, gorunenAd(event.combatant), event.combatant.summon?.level ?? 0,
         event.combatant.summon?.turn === 'own', event.combatant.initiative);
     case 'zone_created':
@@ -568,6 +569,11 @@ export function describeEvent(olay: BattleEvent, state: BattleState): string {
       return L.zoneSpotted(event.by.map(n).join(', '));
     case 'retreated':
       return L.retreated(event.ids.map(n).join(', '), event.label);
+    // Görev YOLDAS-DUDUK: çağrının kendisi `summoned` satırında.
+    case 'companion_called':
+      return '';
+    case 'companion_permission':
+      return L.companionPermission(n(event.targetId));
     case 'surrendered':
       return L.surrendered(event.ids.map(n).join(', '));
     case 'surrender_fate':
