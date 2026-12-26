@@ -81,7 +81,7 @@ export const vur = (r: Sahne, wid: string, z: Zarlar = {}, hedef = 'B', menzilli
 /** Eşya gücünün düğmesi (`<eşya>/<güç>`; `tetik` birden çok düğme varsa). */
 export const guc = (r: Sahne, key: string, x: { hedef?: string | null; to?: { col: number; row: number }; tetik?: string; z?: Zarlar } = {}): Sonuc => {
   const f = (r.c('A').features ?? []).find((q) => q.key.includes(`${key}:`) && (!x.tetik || q.key.endsWith(x.tetik)));
-  if (!f) return { hata: 'düğme yok', events: [] };
+  if (!f) return { hata: 'dugme-yok', events: [] };
   const hedefli = 'target' in f.effect && !!f.effect.target, yerli = 'hex' in f.effect && !!f.effect.hex;
   const to = x.to ?? (yerli ? o(4, 3) : undefined);
   return r.yap({ type: 'use_feature', actorId: 'A', feature: f.key, ...(x.hedef !== null && (hedefli || x.hedef) ? { targetId: x.hedef ?? 'B' } : {}), ...(to ? { to } : {}) }, zar(x.z));

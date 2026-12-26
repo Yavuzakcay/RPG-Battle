@@ -181,7 +181,7 @@ describe('aksesuarlar', () => {
     const dost = (id: string, col: number, row: number) => ({ ...S([], V).c('C'), id, name: id, pos: o(col, row), hp: 20 });
     const madalyon = (v: number) => { const r = S('silverthread-locket', v, {}, { extra: [dost('E', 3, 4), dost('F', 3, 2), dost('G', 1, 3)], place: { C: o(2, 3), E: o(3, 4), F: o(3, 2), G: o(3, 6) } }); r.yama('A', { hp: 30 });
       const s = guc(r, 'silverthread-locket', { hedef: null, tetik: 'eylem' }); return s.hata ?? [olay(s, 'healed').map((e) => e.targetId).sort().join(''), r.c('A').hp, r.c('A').resources['pk-esya-silverthread-locket-silverthread-locket']]; };
-    expect(iki(madalyon)).toEqual(['düğme yok', ['CEF', 30, 0]]);
+    expect(iki(madalyon)).toEqual(['dugme-yok', ['CEF', 30, 0]]);
     const damga = (v: number) => { const r = S('brandbreaker-amulet', v, { silah: 'Longsword' }); guc(r, 'brandbreaker-amulet/o0-3'); return [1, 2].map(() => { r.taze('A'); return isabet(vur(r, 'longsword'))[0]?.appliedDamage; }); };
     expect(iki(damga)).toEqual([[18, 18], [18, 9]]);
     expect(iki((v) => { const r = S('snowburst-ring', v, WZ); buyu(r, 'Ray of Frost'); return moveCostFn(r.state, r.c('D'))(o(5, 3), o(5, 4)); })).toEqual([1, 2]);
@@ -205,7 +205,7 @@ describe('boss taşları ve boss eşyaları', () => {
     const r = tasli(V, 'blinding-sun-shard'); const isik = () => Math.max(0, ...(r.c('A').effects ?? []).map((e) => e.light ?? 0));
     const once = isik(); guc(r, 'blinding-sun-shard/isik-ac'); const acik = isik(); r.turaGel('A'); const tur = isik(); guc(r, 'blinding-sun-shard/isik-kapat');
     expect([once, acik, tur, isik()]).toEqual([0, 4, 4, 0]);
-    expect(guc(tasli(ONCE, 'blinding-sun-shard'), 'blinding-sun-shard/isik-ac').hata).toBe('düğme yok');
+    expect(guc(tasli(ONCE, 'blinding-sun-shard'), 'blinding-sun-shard/isik-ac').hata).toBe('dugme-yok');
   });
   it('Filakteri Sarkacı: isabette 10 ft iter; korkan hedefe psişik ve nekrotik büyü +1d8', () => {
     const P = 'abandoned-phylactery-pendulum', NEC: Kahraman = { cls: 'wizard', level: 11, silah: 'Quarterstaff', sheet: { spellNames: ['Chill Touch', 'Fire Bolt'] } };
