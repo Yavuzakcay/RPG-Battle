@@ -257,7 +257,8 @@ export function EquipmentStep({ sheet: s, set, carryRule, eskiEsya = [] }: { she
             {buyuluSilah.map((x) => buyuluSatir(x as KusanmaSatiri & { it: Item }))}
             {chosenWeapons.map((w) => {
               return (
-                <li key={w.name} className="eq-row on">
+                <li key={w.name} className="eq-row on" data-esya={w.id}>
+                  <EsyaIkonu id={w.id} />
                   <span className="eq-main"><b>{w.name}<RecoTag show={!!reco?.weapons.includes(w.name)} /></b><small>{weaponLine(w)}</small>{lb(w.weight)}</span>
                   <InfoPop text={weaponTip(w)} />
                   {yildiz(w.id)}

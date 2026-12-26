@@ -43,7 +43,10 @@ describe('oluşturucu Donanım', () => {
     expect(uyumDolu(s, 'Flame Tongue')).toBe(true);
     // Yerine geçen zırhın uyumu boşalır.
     expect(uyumDolu(s, 'Hellforge Plate')).toBe(false);
-    const liste = renderToStaticMarkup(<BuyuluListe ilkArama="" sheet={s} tur="silah" yalnizYetkin engel={() => null} onSec={() => {}} />);
+    const liste = renderToStaticMarkup(<BuyuluListe ilkArama="Flame Tongue" sheet={s} tur="silah" yalnizYetkin engel={() => null} onSec={() => {}} />);
+    expect(liste).toMatch(/data-esya="flame-tongue" disabled=""/);
+    // Şu an takılabilenler önce: ilk sayfada kapalı kart yok.
+    expect(renderToStaticMarkup(<BuyuluListe ilkArama="" sheet={s} tur="silah" yalnizYetkin engel={() => null} onSec={() => {}} />)).not.toContain('disabled=""');
     expect(liste).toContain(t().builder.wiz.attuneFull(3));
   });
   it('büyülü liste: yetkinlik süzgeci büyülülere de işler; en çok 24 kart; gizli ve sahip olunan yok', () => {

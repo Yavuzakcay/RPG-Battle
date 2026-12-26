@@ -31,6 +31,9 @@ export function BuyuluListe(props: { sheet: CharacterSheet; tur: 'silah' | 'zirh
   const uyan = !acik ? [] : hepsi.filter((it) => (!props.yalnizYetkin || kusanmaYetkin(s, it)) && (!tier || itemTier(it) === tier)
     && (!grup || (tur === 'silah' ? tabanGrubunda(it, grup) : zirhGrubunda(it, grup)))
     && (!q || it.name.toLowerCase().includes(q) || !!it.katalog?.tr.toLocaleLowerCase('tr').includes(q)));
+  const engelOf = (it: Item): string | null => props.engel(it) ?? (uyumDolu(s, it.name) ? W.attuneFull(maxAttuned(s)) : null);
+  // Şu an takılabilenler önce.
+  const sirali = uyan.map((it) => ({ it, engel: engelOf(it) })).sort((a, b) => Number(!!a.engel) - Number(!!b.engel));
   const gruplar = tur === 'silah' ? TABAN_GRUPLARI : ZIRH_GRUPLARI;
   const ad = (g: string): string => (tur === 'silah' ? W.weaponGroups[g] ?? g : g === 'shield' ? W.shieldBtn : W.armorKinds[g] ?? g);
   const sec = <T,>(f: (x: T) => void) => (x: T) => { f(x); setN(BUYULU_SAYFA); };
@@ -45,9 +48,8 @@ export function BuyuluListe(props: { sheet: CharacterSheet; tur: 'silah' | 'zirh
       <div className="chips item-tier-filter" role="group" aria-label={W.tierFilter}>{cip(null, tier, setTier, W.itemAll)}{ITEM_TIERS.map((k) => cip(k, tier, setTier, W.itemTiers[k] ?? k, ` tier-${k}`))}</div>
       {uyan.length === 0 && <p className="mute">{W.magicNone}</p>}
       <div className="card-grid buyulu-kartlar">
-        {uyan.slice(0, n).map((it) => {
+        {sirali.slice(0, n).map(({ it, engel }) => {
           const aday = tabanAdaylari(it), taban = esyaTabani(s, it) ?? (aday.length === 1 ? aday[0] as string : null);
-          const engel = props.engel(it) ?? (uyumDolu(s, it.name) ? W.attuneFull(maxAttuned(s)) : null);
           const deger = kusanmaDegeri(it, taban);
           return (
             <button key={it.id} type="button" className={`pick-card buyulu tier-${itemTier(it)}`} data-esya={it.id} disabled={!!engel} title={engel ?? itemDetail(it)} onClick={() => props.onSec(it)}>

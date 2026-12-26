@@ -2184,6 +2184,7 @@ input[type="range"]:disabled { accent-color: var(--off); }
 .eq-row select { max-width: 100%; min-width: 0; }
 .eq-list { grid-template-columns: minmax(0, 1fr); }
 .socket-slot { flex: 1; }
-.kusanma-paneli .eq-row { flex-wrap: nowrap; }
-.kusanma-paneli .eq-row > button { flex: none; width: auto; min-height: 44px; }
+.kusanma-paneli .eq-row { flex-wrap: nowrap; padding: 6px 8px; gap: 6px; }
+.kusanma-paneli .eq-row .eq-main b { overflow-wrap: break-word; font-size: 14px; }
+.kusanma-paneli .eq-row > button { flex: none; width: auto; min-height: 44px; padding: 0 10px; font-size: 14px; }
 .giyilen { display: flex; flex-wrap: wrap; gap: 4px 12px; }
