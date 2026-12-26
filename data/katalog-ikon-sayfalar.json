@@ -3131,6 +3131,80 @@
    ]
   },
   {
+   "dosya": "uc-disli-ailesi.jpg",
+   "kolon": 7,
+   "satir": 1,
+   "yerlesim": "bilesen",
+   "not": "Görev TAS-VE-DORT-YER: 7 evre, soldan sağa L1–L7; hücre bağlı bileşenden. Mercan dalları ve ejderha kıvrımlarının arası saydam (`boslukZorla`).",
+   "ogeler": [
+    {
+     "id": "tide-trident-l1",
+     "ad": "Driftwood Trident"
+    },
+    {
+     "id": "tide-trident-l2",
+     "ad": "Steel Trident"
+    },
+    {
+     "id": "tide-trident-l3",
+     "ad": "Reefhook Trident"
+    },
+    {
+     "id": "tide-trident-l4",
+     "ad": "Shellcharm Trident"
+    },
+    {
+     "id": "tide-trident-l5",
+     "ad": "Deepcurrent Trident"
+    },
+    {
+     "id": "tide-trident-l6",
+     "ad": "Coralcrown Trident"
+    },
+    {
+     "id": "tide-trident-l7",
+     "ad": "Trident of the Twin Sea Dragons"
+    }
+   ]
+  },
+  {
+   "dosya": "firlatma-hanceri-ailesi.jpg",
+   "kolon": 7,
+   "satir": 1,
+   "yerlesim": "bilesen",
+   "not": "Görev TAS-VE-DORT-YER: 7 evre, soldan sağa L1–L7; hücre bağlı bileşenden. Halkanın içi ve 3. evrenin namlu yarığı saydam (`boslukZorla`), kurdeleler ikonun parçasıdır (`hepsiniTut`).",
+   "ogeler": [
+    {
+     "id": "throwing-dagger-l1",
+     "ad": "Rough-Forged Throwing Dagger"
+    },
+    {
+     "id": "throwing-dagger-l2",
+     "ad": "Steel Throwing Dagger"
+    },
+    {
+     "id": "throwing-dagger-l3",
+     "ad": "Splitblade Throwing Dagger"
+    },
+    {
+     "id": "throwing-dagger-l4",
+     "ad": "Red Ribbon Throwing Dagger"
+    },
+    {
+     "id": "throwing-dagger-l5",
+     "ad": "Stormfeather Throwing Dagger"
+    },
+    {
+     "id": "throwing-dagger-l6",
+     "ad": "Ravenwing Throwing Dagger"
+    },
+    {
+     "id": "throwing-dagger-l7",
+     "ad": "The Golden Return"
+    }
+   ]
+  },
+  {
    "dosya": "bumerang-ikonlari.jpg",
    "kolon": 4,
    "satir": 3,
@@ -4264,6 +4338,20 @@
   "luster-twinblade": "kırmızı-turuncu ateş ya da ışık parıltısı, kırmızımsı kahve dış çizgi (macenta/pembe hale değil)"
  },
  "hepsiniTut": [
+  "throwing-dagger-l1",
+  "throwing-dagger-l2",
+  "throwing-dagger-l3",
+  "throwing-dagger-l4",
+  "throwing-dagger-l5",
+  "throwing-dagger-l6",
+  "throwing-dagger-l7",
+  "tide-trident-l1",
+  "tide-trident-l2",
+  "tide-trident-l3",
+  "tide-trident-l4",
+  "tide-trident-l5",
+  "tide-trident-l6",
+  "tide-trident-l7",
   "phoenix-whistle",
   "flying-sword-l1",
   "flying-sword-l2",
@@ -4281,6 +4369,20 @@
   "katana-l7"
  ],
  "boslukZorla": [
+  "throwing-dagger-l1",
+  "throwing-dagger-l2",
+  "throwing-dagger-l3",
+  "throwing-dagger-l4",
+  "throwing-dagger-l5",
+  "throwing-dagger-l6",
+  "throwing-dagger-l7",
+  "tide-trident-l1",
+  "tide-trident-l2",
+  "tide-trident-l3",
+  "tide-trident-l4",
+  "tide-trident-l5",
+  "tide-trident-l6",
+  "tide-trident-l7",
   "wooden-whistle",
   "steel-whistle",
   "silver-whistle",
