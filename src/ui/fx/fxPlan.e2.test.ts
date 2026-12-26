@@ -26,7 +26,7 @@ const E2_SHEETS = ['buyu-yardimci', 'donusum-kanat', 'duman-ag-kafes', 'gokten-d
 describe('Kuyruk E2: içe aktarılan sayfalar', () => {
   it('12 sayfanın kesim kaydı var; şerit kayıtları dosyalı, kare sayısı ızgarayla tutarlı', () => {
     for (const s of E2_SHEETS) expect(sheets[s]?.klasor, s).toBe('efekt');
-    expect(Object.keys(recs)).toHaveLength(195); // 193 + 2 (ANKA-ZEMIN: dost, düşman); 172 + 21 (EFEKT-KESIM-2: canavar 13, ejder ve Anka ışını 4, nefesi 4); 119 + 53 (EFEKT-KESIM-1: alan 8, koruma 11, iyileştirme/ışınlanma 5, çağırma/darbe 5, tek kare 4, nefes 20); 52 (E2) + 10 (E4: zemin-ek 6, isin-ek 4) + 12 (E4b: bıçak 2, duvar-ek 3, prizma 2, yerçekimi 2, durum-ek 1, su 2) + 5 (E4c: efekt-eksik) + 13 (E5: rozet-efekt-13) + 2 (Control Water: halka, sarmal) + 11 (EFEKT-BAGLA: isin-zehir 2, efekt-eksik-2 4, efekt-tek-kare-2 5) + 14 (EFEKT-IKI-SAYFA: efekt-tek-kare-3 8, efekt-imza-buyu 6)
+    expect(Object.keys(recs)).toHaveLength(185); // 195 − 10 (TEMIZLIK: hiç çizilmeyen şeritler); 193 + 2 (ANKA-ZEMIN: dost, düşman); 172 + 21 (EFEKT-KESIM-2: canavar 13, ejder ve Anka ışını 4, nefesi 4); 119 + 53 (EFEKT-KESIM-1: alan 8, koruma 11, iyileştirme/ışınlanma 5, çağırma/darbe 5, tek kare 4, nefes 20); 52 (E2) + 10 (E4: zemin-ek 6, isin-ek 4) + 12 (E4b: bıçak 2, duvar-ek 3, prizma 2, yerçekimi 2, durum-ek 1, su 2) + 5 (E4c: efekt-eksik) + 13 (E5: rozet-efekt-13) + 2 (Control Water: halka, sarmal) + 11 (EFEKT-BAGLA: isin-zehir 2, efekt-eksik-2 4, efekt-tek-kare-2 5) + 14 (EFEKT-IKI-SAYFA: efekt-tek-kare-3 8, efekt-imza-buyu 6)
     for (const [name, r] of Object.entries(recs)) {
       expect(files.has(r.yol), name).toBe(true);
       expect(r.yol).toBe(`efekt/${name}`);
@@ -41,9 +41,9 @@ describe('Kuyruk E2: içe aktarılan sayfalar', () => {
       expect(FX[name.replace(/^efekt-/, '')]?.file).toBe(`${r.yol}.webp`);
     }
   });
-  it('ikon sayfaları: 16 işaret simgesi, 16 sayı oku; hepsi dosyalı', () => {
-    expect(Object.keys(SIMGE.isaret ?? {})).toHaveLength(16);
-    expect(Object.keys(SIMGE.ok ?? {})).toHaveLength(16);
+  it('ikon sayfaları: 5 işaret simgesi, 11 sayı oku (çizilmeyen 16 simge kesilmez, `atla`); hepsi dosyalı', () => {
+    expect(Object.keys(SIMGE.isaret ?? {})).toHaveLength(5);
+    expect(Object.keys(SIMGE.ok ?? {})).toHaveLength(11);
     for (const g of Object.values(SIMGE)) for (const y of Object.values(g)) expect(files.has(y), y).toBe(true);
   });
   it('bağlama tablolarındaki her sprite/simge kayıtlı', () => {

@@ -12,7 +12,7 @@
 // satır, yükseklikte `DIKIS.aralik` içinde; bulunursa görsel o satırın üstünde kırpılır (alttaki ince parça atılır; şerit
 // dikey aynalı döşendiğinden yeni alt kenar aynasıyla kesintisiz buluşur) ve 512×1024'e eşit ölçeklenir (dikey esneme raporda).
 // (3) Dikiş yoksa ~1:2 oran ortadan kırpılarak (cover) 512×1024.
-// Görev YUZEY-GAZ-DOKU: gaz kaynakları (`data/gaz-doku.json` `gazlar.<gaz>.kaynak`: buhar.jpg, sis.jpg, zehir.jpg, duman.jpg)
+// Görev YUZEY-GAZ-DOKU: gaz kaynakları (`data/gaz-doku.json` `gazlar.<gaz>.kaynak`: buhar.jpg, sis.jpg, zehir.jpg)
 // ayrı yoldan: sarmalı küçültme (+ isteğe bağlı sarmalı bulanıklık), parlaklık → alfa (seyrek/yoğun eşik), 4 dikişsizliği koruyan
 // kesim → public/sprites/doku/gaz-<gaz>-<seyrek|yogun>-<n>.webp; rapor kesim başına dikiş oranı, ortalama alfa, bayt.
 import fs from 'node:fs';
