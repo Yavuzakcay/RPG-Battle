@@ -1043,6 +1043,114 @@
    "fiyat": 5000
   },
   {
+   "id": "tide-trident-l1",
+   "tr": "Kıyı Odunu Üç Dişli Mızrak",
+   "en": "Driftwood Trident",
+   "fiyat": 10
+  },
+  {
+   "id": "tide-trident-l2",
+   "tr": "Çelik Üç Dişli Mızrak",
+   "en": "Steel Trident",
+   "fiyat": 400
+  },
+  {
+   "id": "tide-trident-l3",
+   "tr": "Resif Kancası Üç Dişli Mızrak",
+   "en": "Reefhook Trident",
+   "fiyat": 450
+  },
+  {
+   "id": "tide-trident-l4",
+   "tr": "Kabuk Tılsımlı Üç Dişli Mızrak",
+   "en": "Shellcharm Trident",
+   "fiyat": 500
+  },
+  {
+   "id": "tide-trident-l5",
+   "tr": "Derin Akıntı Üç Dişli Mızrağı",
+   "en": "Deepcurrent Trident",
+   "fiyat": 4000
+  },
+  {
+   "id": "tide-trident-l6",
+   "tr": "Mercan Taçlı Üç Dişli Mızrak",
+   "en": "Coralcrown Trident",
+   "fiyat": 5000
+  },
+  {
+   "id": "throwing-dagger-l1",
+   "tr": "Kaba Dövme Fırlatma Hançeri",
+   "en": "Rough-Forged Throwing Dagger",
+   "fiyat": 10
+  },
+  {
+   "id": "throwing-dagger-l2",
+   "tr": "Çelik Fırlatma Hançeri",
+   "en": "Steel Throwing Dagger",
+   "fiyat": 400
+  },
+  {
+   "id": "throwing-dagger-l3",
+   "tr": "Yarık Namlulu Fırlatma Hançeri",
+   "en": "Splitblade Throwing Dagger",
+   "fiyat": 450
+  },
+  {
+   "id": "throwing-dagger-l4",
+   "tr": "Kızıl Kurdeleli Fırlatma Hançeri",
+   "en": "Red Ribbon Throwing Dagger",
+   "fiyat": 500
+  },
+  {
+   "id": "throwing-dagger-l5",
+   "tr": "Fırtına Tüyü Fırlatma Hançeri",
+   "en": "Stormfeather Throwing Dagger",
+   "fiyat": 4000
+  },
+  {
+   "id": "throwing-dagger-l6",
+   "tr": "Kuzgun Kanadı Fırlatma Hançeri",
+   "en": "Ravenwing Throwing Dagger",
+   "fiyat": 5000
+  },
+  {
+   "id": "spell-wand-l1",
+   "tr": "Çırağın Küçük Asası",
+   "en": "Apprentice's Wand",
+   "fiyat": 10
+  },
+  {
+   "id": "spell-wand-l2",
+   "tr": "Çelik Halkalı Küçük Asa",
+   "en": "Steelbound Wand",
+   "fiyat": 400
+  },
+  {
+   "id": "spell-wand-l3",
+   "tr": "Rün Ağacı Küçük Asa",
+   "en": "Runewood Wand",
+   "fiyat": 450
+  },
+  {
+   "id": "spell-wand-l4",
+   "tr": "Büyücünün Küçük Asası",
+   "en": "Arcanist's Wand",
+   "fiyat": 500
+  },
+  {
+   "id": "spell-wand-l5",
+   "tr": "Yıldız Küçük Asa",
+   "en": "Astral Wand",
+   "fiyat": 4000
+  },
+  {
+   "id": "spell-wand-l6",
+   "tr": "Başbüyücünün Küçük Asası",
+   "en": "Archmage's Wand",
+   "fiyat": 5000
+  },
+  {
    "id": "knight-shield-l1",
    "tr": "Milis Kalkanı",
    "en": "Militia Shield",

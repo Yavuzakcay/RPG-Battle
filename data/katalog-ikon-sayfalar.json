@@ -4246,36 +4246,6 @@
   "twins-of-night-and-day-day": [
    "twins-of-night-and-day-night"
   ],
-  "ember-core": [
-   "primal-elemental-stone-fire"
-  ],
-  "frost-heart": [
-   "primal-elemental-stone-cold"
-  ],
-  "storm-spire": [
-   "primal-elemental-stone-lightning"
-  ],
-  "resonance-seal": [
-   "primal-elemental-stone-thunder"
-  ],
-  "dissolution-drop": [
-   "primal-elemental-stone-acid"
-  ],
-  "venom-essence": [
-   "primal-elemental-stone-poison"
-  ],
-  "blinding-sun-shard": [
-   "primal-elemental-stone-radiant"
-  ],
-  "sepulcher-orb": [
-   "primal-elemental-stone-necrotic"
-  ],
-  "whisper-crystal": [
-   "primal-elemental-stone-psychic"
-  ],
-  "void-fracture": [
-   "primal-elemental-stone-force"
-  ],
   "pact-blade-l1": [
    "duelist-rapier-l1"
   ],
@@ -4298,25 +4268,32 @@
    "duelist-rapier-l7"
   ],
   "arcane-staff-l1": [
-   "wayfarer-staff-l1"
+   "wayfarer-staff-l1",
+   "spell-wand-l1"
   ],
   "arcane-staff-l2": [
-   "wayfarer-staff-l2"
+   "wayfarer-staff-l2",
+   "spell-wand-l2"
   ],
   "arcane-staff-l3": [
-   "wayfarer-staff-l3"
+   "wayfarer-staff-l3",
+   "spell-wand-l3"
   ],
   "arcane-staff-l4": [
-   "wayfarer-staff-l4"
+   "wayfarer-staff-l4",
+   "spell-wand-l4"
   ],
   "arcane-staff-l5": [
-   "wayfarer-staff-l5"
+   "wayfarer-staff-l5",
+   "spell-wand-l5"
   ],
   "arcane-staff-l6": [
-   "wayfarer-staff-l6"
+   "wayfarer-staff-l6",
+   "spell-wand-l6"
   ],
   "arcane-staff-l7": [
-   "wayfarer-staff-l7"
+   "wayfarer-staff-l7",
+   "spell-wand-l7"
   ]
  },
  "zeminMesru": {

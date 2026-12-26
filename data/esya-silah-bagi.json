@@ -370,6 +370,20 @@
     "katana-l4": ["longsword"],
     "katana-l5": ["longsword"],
     "katana-l6": ["longsword"],
-    "katana-l7": ["longsword"]
+    "katana-l7": ["longsword"],
+    "tide-trident-l1": ["trident"],
+    "tide-trident-l2": ["trident"],
+    "tide-trident-l3": ["trident"],
+    "tide-trident-l4": ["trident"],
+    "tide-trident-l5": ["trident"],
+    "tide-trident-l6": ["trident"],
+    "tide-trident-l7": ["trident"],
+    "throwing-dagger-l1": ["dagger"],
+    "throwing-dagger-l2": ["dagger"],
+    "throwing-dagger-l3": ["dagger"],
+    "throwing-dagger-l4": ["dagger"],
+    "throwing-dagger-l5": ["dagger"],
+    "throwing-dagger-l6": ["dagger"],
+    "throwing-dagger-l7": ["dagger"]
   }
 }

@@ -1,5 +1,5 @@
 {
- "_not": "Görev SILAH-AILELERI (PR 3a; harita/belgeler/BUMERANG-PLAN.md §4–5, DECISIONS.md SILAH-AILELERI-3A): yuvalı silah aileleri. Elle düzenlenir; üretici `node scripts/esya-aileleri.mjs` (idempotent) buradan data/items-katalog.json aile satırlarını (kimlik `<aile>-l<evre>`), İlkel Element Taşlarını, element taşlarının 'Silah yuvasında' satırını, data/esya-silah-bagi.json bağlarını, data/yuva-kurallari.json `konak.aile` ve İlkel taş kayıtlarını, data/yerlesim.json dükkân satırlarını (L7 yok) ve data/esya-ikonsuz-izin.json `silah-aileleri-154` grubunu yazar. Evre → yuva kademesi `evreler[].yuva` (src/rules/sockets.ts okur). Kural sürümü 154 (`src/battle/silahAileSurum.ts`). `siniflar`: birden çok sınıfın ailesi ([kimlik, ad]); `ikonAile`: ikonu başka ailenin çizimi (evre evre). `altSinif`: sınıfın yalnız bu alt sınıfları (`Item.uyumAltSinif`); `turMetni`: kartta taban adı yerine yazılan tür. `zirh`: kalkan ailesi (Görev ALT-SINIF-ESYA; evre, kademe, fiyat ve yuva silahlarınkiyle aynı). `kol`: kola takılan, kalkan sayılmayan Katlanır Kalkan (`Item.kolKalkani`, `src/rules/kusanma.ts`).",
+ "_not": "Görev SILAH-AILELERI (PR 3a; harita/belgeler/BUMERANG-PLAN.md §4–5, DECISIONS.md SILAH-AILELERI-3A): yuvalı silah aileleri. Elle düzenlenir; üretici `node scripts/esya-aileleri.mjs` (idempotent) buradan data/items-katalog.json aile satırlarını (kimlik `<aile>-l<evre>`), element taşlarının 'Silah yuvasında' satırını, data/esya-silah-bagi.json bağlarını, data/yuva-kurallari.json `konak.aile` kaydını, data/yerlesim.json dükkân satırlarını (L7 yok) ve data/esya-ikonsuz-izin.json `silah-aileleri-154` grubunu yazar. Evre → yuva kademesi `evreler[].yuva` (src/rules/sockets.ts okur). Kural sürümü 154 (`src/battle/silahAileSurum.ts`). `siniflar`: birden çok sınıfın ailesi ([kimlik, ad]); `ikonAile`: ikonu başka ailenin çizimi (evre evre). `altSinif`: sınıfın yalnız bu alt sınıfları (`Item.uyumAltSinif`); `turMetni`: kartta taban adı yerine yazılan tür. `zirh`: kalkan ailesi (Görev ALT-SINIF-ESYA; evre, kademe, fiyat ve yuva silahlarınkiyle aynı). `kol`: kola takılan, kalkan sayılmayan Katlanır Kalkan (`Item.kolKalkani`, `src/rules/kusanma.ts`). Görev TAS-VE-DORT-YER: `yer`: taş yeri (`ana` ya da `yan` silah, `kalkan`); aynı yerden tek aile eşyası kuşanılır. `odak`: silah olmayan yan yer eşyası (küçük asa: büyü saldırısı bonusu). `eskiUyum`: 216 ve altında kurulan savaşçıda uyum hakkı tutar (kalkanda `uyumEvre`den). `yeniAltSinif`: yalnız YENİ seçerken alt sınıf kilidi (`Item.yeniAltSinif`). `ilkeller` `yetenek: \"sinif\"`: kilidi açan sınıfın büyü yeteneği.",
  "surum": 154,
  "evreler": [
   {
@@ -57,8 +57,9 @@
   "2": "2d6",
   "3": "2d8"
  },
- "_tasTurdaBir": "Kullanıcı kararı bekliyordu (plan §9 karar 3); makul varsayım (b): Sv.3 taşın silah ek hasarı turda bir (Hükümdar Vuruşu gibi), Sv.1 ve Sv.2 her isabette.",
- "tasTurdaBir": [
+ "_tasTurdaBir": "Görev TAS-VE-DORT-YER (217, kullanıcı kararı): silahtaki taş her kademede her isabette. `tasTurdaBirEski`: 216 ve altında kurulan savaşçıda Sv.3 turda bir.",
+ "tasTurdaBir": [],
+ "tasTurdaBirEski": [
   3
  ],
  "isima": {
@@ -124,14 +125,6 @@
    "tr": "Kuvvet"
   }
  },
- "ilkelTaslar": {
-  "_not": "Plan §4.5: 10 benzersiz Sv.3 taşı Hex'in zırhına kaynaşık olduğu için aile silahlarının L7 yuvası için ayrı Sv.3 kayıtları. Kimlik `primal-elemental-stone-<tür>`. Hex'in özel konağına takılmaz. Ganimet: Sv.3 Mühür Ruhu kaydında `ganimetEk` (benzersiz taş ilk zaferde, İlkel taş sonraki zaferlerde; dağıtım Serüven aşamasında).",
-  "taban": {
-   "en": "Primal Elemental Stone",
-   "tr": "İlkel Element Taşı"
-  },
-  "fiyatGp": null
- },
  "silah": [
   {
    "id": "oath-greatsword",
@@ -178,7 +171,9 @@
      "en": "Oathsworn Radiance",
      "tr": "Yeminli Işık"
     }
-   ]
+   ],
+   "yer": "ana",
+   "eskiUyum": true
   },
   {
    "id": "war-halberd",
@@ -226,7 +221,9 @@
      "en": "Champion's Crescent Halberd",
      "tr": "Şampiyon Hilal Teberi"
     }
-   ]
+   ],
+   "yer": "ana",
+   "eskiUyum": true
   },
   {
    "id": "rage-flail",
@@ -270,7 +267,9 @@
      "en": "Worldbreaker Flail",
      "tr": "Dünya Kıran Zincir"
     }
-   ]
+   ],
+   "yer": "ana",
+   "eskiUyum": true
   },
   {
    "id": "censer-mace",
@@ -314,7 +313,9 @@
      "en": "Censer of the Last Rite",
      "tr": "Son Ayin Tütsüsü"
     }
-   ]
+   ],
+   "yer": "ana",
+   "eskiUyum": true
   },
   {
    "id": "arcane-staff",
@@ -324,7 +325,7 @@
    "taban": "quarterstaff",
    "buyuSilahi": true,
    "yuvaMetni": "Basit silah (büyü odağı, fırlatılır)",
-   "hasar": "1d8 kuvvet (INT)",
+   "hasar": "1d8 kuvvet (büyü yeteneği)",
    "ustalik": "Topple",
    "silahOzellikleri": [
     "Versatile",
@@ -332,18 +333,18 @@
    ],
    "menzil": "60/120 ft (geri döner)",
    "agirlik": 4,
-   "ozet": "Wizard'ların büyü asası: saldırı ve hasarda Zekâ kullanır, kuvvet hasarı verir; fırlatılınca eline döner. Evre yükseldikçe başlığı, büyülü bonusu ve element taşı yuvası büyür.",
+   "ozet": "Büyücülerin büyü asası: saldırı ve hasarda sınıfının büyü yeteneğini kullanır, kuvvet hasarı verir; fırlatılınca eline döner. Evre yükseldikçe büyülü bonusu ve element taşı yuvası büyür.",
    "guc": {
     "ad": "Büyü Asası",
-    "metin": "Saldırı ve hasar zarlarında Zekâ (INT) değiştiricisini kullanırsın; hasar 1d8 kuvvettir. Asa 60/120 ft fırlatılabilir ve saldırıdan sonra eline döner.",
-    "not": "SILAH-AILELERI (kural sürümü 154): `silahOzelligi` (yetenek int, zar 1d8, force) + `silahFirlat` (60/120, döner)."
+    "metin": "Saldırı ve hasar zarlarında sınıfının büyü yeteneği değiştiricisini kullanırsın (Wizard: INT; Cleric, Druid, Ranger: WIS; Bard, Paladin, Warlock: CHA); hasar 1d8 kuvvettir. Asa 60/120 ft fırlatılabilir ve saldırıdan sonra eline döner.",
+    "not": "SILAH-AILELERI (kural sürümü 154): `silahOzelligi` (yetenek `sinif`: kilidi açan sınıfın büyü yeteneği, zar 1d8, force) + `silahFirlat` (60/120, döner)."
    },
    "ilkeller": [
     {
      "tur": "silahOzelligi",
      "zar": "1d8",
      "hasarTuru": "force",
-     "yetenek": "int"
+     "yetenek": "sinif"
     },
     {
      "tur": "silahFirlat",
@@ -381,7 +382,62 @@
      "en": "Staff of the First Word",
      "tr": "İlk Söz Asası"
     }
-   ]
+   ],
+   "yer": "ana",
+   "eskiUyum": true,
+   "siniflar": [
+    [
+     "wizard",
+     "Wizard"
+    ],
+    [
+     "bard",
+     "Bard (Hatip Koleji)"
+    ],
+    [
+     "cleric",
+     "Cleric (Mezar Manastırı)"
+    ],
+    [
+     "druid",
+     "Druid (Toprak ve Çürüyüş Çemberi)"
+    ],
+    [
+     "paladin",
+     "Paladin (Hızır Yemini)"
+    ],
+    [
+     "ranger",
+     "Ranger (Çoban, Cuggul Korucusu)"
+    ],
+    [
+     "warlock",
+     "Warlock (Muhterem, Paradoks)"
+    ]
+   ],
+   "altSinif": {
+    "bard": [
+     "hatip-koleji"
+    ],
+    "cleric": [
+     "mezar-alani"
+    ],
+    "druid": [
+     "circle-of-the-land",
+     "curuyus-cemberi"
+    ],
+    "paladin": [
+     "imza_hizir"
+    ],
+    "ranger": [
+     "coban",
+     "imza_ciftci"
+    ],
+    "warlock": [
+     "muhterem",
+     "paradoks"
+    ]
+   }
   },
   {
    "id": "eye-medallion",
@@ -399,7 +455,7 @@
    ],
    "menzil": "60/120 ft",
    "agirlik": 0.5,
-   "ozet": "Sorcerer'ların göz madalyonu: elde tutulan, ortasında açık bir göz bulunan odak; içindeki güç ışın olarak fırlar. Saldırı ve hasarda Karizma kullanır. Evre yükseldikçe çerçevesi, büyülü bonusu ve element taşı yuvası büyür.",
+   "ozet": "Göz madalyonu: elde tutulan, ortasında açık bir göz bulunan odak; içindeki güç ışın olarak fırlar. Saldırı ve hasarda Karizma kullanır. Evre yükseldikçe çerçevesi, büyülü bonusu ve element taşı yuvası büyür.",
    "guc": {
     "ad": "Bakış Işını",
     "metin": "Madalyonun menzilli saldırısı 60/120 ft, hasarı 1d8 ışıltıdır; saldırı ve hasar zarlarında Karizma (CHA) değiştiricisini kullanırsın.",
@@ -446,7 +502,24 @@
      "en": "Eye of the Unbound",
      "tr": "Zincirsiz Göz"
     }
-   ]
+   ],
+   "yer": "ana",
+   "eskiUyum": true,
+   "siniflar": [
+    [
+     "sorcerer",
+     "Sorcerer"
+    ],
+    [
+     "warlock",
+     "Warlock (Astrolog)"
+    ]
+   ],
+   "altSinif": {
+    "warlock": [
+     "imza_astrolog"
+    ]
+   }
   },
   {
    "id": "war-fan",
@@ -512,7 +585,9 @@
      "en": "Fan of the Final Verse",
      "tr": "Son Dize Yelpazesi"
     }
-   ]
+   ],
+   "yer": "yan",
+   "eskiUyum": true
   },
   {
    "id": "boomerang",
@@ -530,7 +605,7 @@
    ],
    "menzil": "20/60 ft (geri döner)",
    "agirlik": 0.5,
-   "ozet": "Ranger'ların ustalık bumerangı: atıldığı turdan sonraki tur havada döner, bir sonraki turda yeniden atılmaya hazırdır; hiç yere düşmez. Evre yükseldikçe kanat sayısı, büyülü bonusu ve element taşı yuvası büyür.",
+   "ozet": "Avcıların ve savaşçıların ustalık bumerangı: atıldığı turdan sonraki tur havada döner, bir sonraki turda yeniden atılmaya hazırdır; hiç yere düşmez. Evre yükseldikçe kanat sayısı, büyülü bonusu ve element taşı yuvası büyür.",
    "guc": {
     "ad": "Geri Dönüş",
     "metin": "Hasar 1d8 ezici (Dart'ın 1d4 delicisi yerine). Tur N atılır, N + 1 turunda havadadır (kullanılamaz), N + 2 turunda yeniden hazırdır. Aynı turda ikinci kez atılamaz; yere düşmez, sahibi bayılsa da elinde kalır.",
@@ -584,6 +659,22 @@
      "tr": "Sekiz Kanatlı Fırtına Bumerangı",
      "kol": 8
     }
+   ],
+   "yer": "yan",
+   "eskiUyum": true,
+   "siniflar": [
+    [
+     "ranger",
+     "Ranger"
+    ],
+    [
+     "barbarian",
+     "Barbarian"
+    ],
+    [
+     "fighter",
+     "Fighter"
+    ]
    ]
   },
   {
@@ -602,7 +693,7 @@
    ],
    "menzil": "20/60 ft",
    "agirlik": 2,
-   "ozet": "Monk'ların çakramı: keskin kenarlı halka; yakında el silahı, uzakta fırlatılır. Monk silahıdır (Martial Arts zarı büyükse o). Evre yükseldikçe ağzı, büyülü bonusu ve element taşı yuvası büyür.",
+   "ozet": "Savaş çakramı: keskin kenarlı halka; yakında el silahı, uzakta fırlatılır. Monk'ta Monk silahıdır (Martial Arts zarı büyükse o). Evre yükseldikçe ağzı, büyülü bonusu ve element taşı yuvası büyür.",
    "evreler": [
     {
      "en": "Novice's Chakram",
@@ -632,6 +723,22 @@
      "en": "Chakram of the Empty Hand",
      "tr": "Boş El Çakramı"
     }
+   ],
+   "yer": "yan",
+   "eskiUyum": true,
+   "siniflar": [
+    [
+     "monk",
+     "Monk"
+    ],
+    [
+     "fighter",
+     "Fighter"
+    ],
+    [
+     "paladin",
+     "Paladin"
+    ]
    ]
   },
   {
@@ -679,7 +786,9 @@
      "en": "Whip of the Unseen Hand",
      "tr": "Görünmez El Kırbacı"
     }
-   ]
+   ],
+   "yer": "ana",
+   "eskiUyum": true
   },
   {
    "id": "moon-sickle",
@@ -740,7 +849,9 @@
      "en": "Sickle of the Turning Year",
      "tr": "Dönen Yıl Orağı"
     }
-   ]
+   ],
+   "yer": "ana",
+   "eskiUyum": true
   },
   {
    "id": "pact-blade",
@@ -808,7 +919,9 @@
      "en": "Blade of the Sealed Bargain",
      "tr": "Mühürlü Pazarlık Kılıcı"
     }
-   ]
+   ],
+   "yer": "ana",
+   "eskiUyum": true
   },
   {
    "id": "knight-sword",
@@ -873,7 +986,9 @@
      "en": "Blade of the Last Stand",
      "tr": "Son Direniş Kılıcı"
     }
-   ]
+   ],
+   "yer": "ana",
+   "eskiUyum": true
   },
   {
    "id": "throwing-star",
@@ -932,6 +1047,18 @@
      "en": "Star of the Unseen Hand",
      "tr": "Görünmez Elin Yıldızı"
     }
+   ],
+   "yer": "yan",
+   "eskiUyum": true,
+   "siniflar": [
+    [
+     "fighter",
+     "Fighter"
+    ],
+    [
+     "monk",
+     "Monk"
+    ]
    ]
   },
   {
@@ -981,7 +1108,15 @@
      "en": "The Last Whisper",
      "tr": "Son Fısıltı"
     }
-   ]
+   ],
+   "yer": "yan",
+   "eskiUyum": true,
+   "yeniAltSinif": {
+    "rogue": [
+     "suikastci"
+    ]
+   },
+   "kapsamMetni": "Bu silah yalnız Sessiz Ecel'indir; başka bir Rogue'un eski kaydındaki bilek bıçağı işlemeye devam eder ama yenisi seçilemez."
   },
   {
    "id": "crystal-dagger",
@@ -1030,6 +1165,18 @@
      "en": "Dagger of Pure Thought",
      "tr": "Saf Düşüncenin Hançeri"
     }
+   ],
+   "yer": "yan",
+   "eskiUyum": true,
+   "siniflar": [
+    [
+     "rogue",
+     "Rogue"
+    ],
+    [
+     "fighter",
+     "Fighter"
+    ]
    ]
   },
   {
@@ -1044,6 +1191,10 @@
     [
      "ranger",
      "Ranger"
+    ],
+    [
+     "bard",
+     "Bard"
     ],
     [
      "wizard",
@@ -1096,7 +1247,10 @@
      "en": "The Final Riposte",
      "tr": "Son Karşılık"
     }
-   ]
+   ],
+   "yer": "ana",
+   "eskiUyum": true,
+   "yetkinlikMetni": "Bard Rapier'da kendiliğinden yetkin değildir; yetkinlik alt sınıftan ya da çoklu sınıftan gelir."
   },
   {
    "id": "war-axe",
@@ -1142,7 +1296,9 @@
      "en": "Axe of the Last Howl",
      "tr": "Son Uluma Baltası"
     }
-   ]
+   ],
+   "yer": "ana",
+   "eskiUyum": true
   },
   {
    "id": "war-bow",
@@ -1201,7 +1357,9 @@
      "en": "Bow of the Unerring Star",
      "tr": "Şaşmaz Yıldızın Yayı"
     }
-   ]
+   ],
+   "yer": "ana",
+   "eskiUyum": true
   },
   {
    "id": "war-yataghan",
@@ -1273,7 +1431,9 @@
      "en": "Yataghan of the Last Charge",
      "tr": "Son Hücumun Yatağanı"
     }
-   ]
+   ],
+   "yer": "ana",
+   "eskiUyum": true
   },
   {
    "id": "siege-hammer",
@@ -1330,7 +1490,9 @@
      "en": "Hammer of the First Forge",
      "tr": "İlk Ocağın Çekici"
     }
-   ]
+   ],
+   "yer": "ana",
+   "eskiUyum": true
   },
   {
    "id": "headsman-axe",
@@ -1388,7 +1550,9 @@
      "en": "Axe of the Final Sentence",
      "tr": "Son Hükmün Baltası"
     }
-   ]
+   ],
+   "yer": "ana",
+   "eskiUyum": true
   },
   {
    "id": "harpoon-gun",
@@ -1452,7 +1616,9 @@
      "en": "Harpoon of the Lightless Deep",
      "tr": "Işıksız Derinliğin Zıpkını"
     }
-   ]
+   ],
+   "yer": "yan",
+   "eskiUyum": true
   },
   {
    "id": "wayfarer-staff",
@@ -1469,7 +1635,7 @@
    ],
    "agirlik": 4,
    "ikonAile": "arcane-staff",
-   "ozet": "Gezgin keşişlerin değneği: yolda dayanak, dövüşte silah. Monk silahıdır (DEX ve Martial Arts zarı işler). Evre yükseldikçe başlığı, büyülü bonusu ve element taşı yuvası büyür.",
+   "ozet": "Gezgin keşişlerin değneği: yolda dayanak, dövüşte silah. Monk'ta Monk silahıdır (DEX ve Martial Arts zarı işler). Evre yükseldikçe başlığı, büyülü bonusu ve element taşı yuvası büyür.",
    "evreler": [
     {
      "en": "Traveler's Staff",
@@ -1499,7 +1665,24 @@
      "en": "Staff of the Endless Road",
      "tr": "Bitmeyen Yolun Değneği"
     }
-   ]
+   ],
+   "yer": "ana",
+   "eskiUyum": true,
+   "siniflar": [
+    [
+     "monk",
+     "Monk"
+    ],
+    [
+     "rogue",
+     "Rogue (Taktisyen)"
+    ]
+   ],
+   "altSinif": {
+    "rogue": [
+     "taktisyen"
+    ]
+   }
   },
   {
    "id": "flying-sword",
@@ -1508,13 +1691,16 @@
    "altSinif": {
     "wizard": [
      "kilic-sarkisi-ogretisi"
+    ],
+    "paladin": [
+     "imza_hizir"
     ]
    },
    "grup": "menzilli",
    "taban": "longsword",
    "buyuSilahi": true,
    "yuvaMetni": "Harp silahı (kendi uçar, geri döner)",
-   "hasar": "1d8 kesici (INT)",
+   "hasar": "1d8 kesici (büyü yeteneği)",
    "ustalik": "Sap",
    "silahOzellikleri": [
     "Versatile",
@@ -1522,17 +1708,17 @@
    ],
    "menzil": "60/120 ft (geri döner)",
    "agirlik": 3,
-   "ozet": "Büyücünün yanında havada asılı duran kılıç: elden bırakılınca kendi uçar, vurur ve döner. Asanın yanında taşınır, elini doldurmaz; saldırı ve hasarda Zekâ kullanır. Evre yükseldikçe ağzı ve kabzası, büyülü bonusu ve element taşı yuvası büyür.",
+   "ozet": "Sahibinin yanında havada asılı duran kılıç: elden bırakılınca kendi uçar, vurur ve döner. Ana silahın yanında taşınır, elini doldurmaz; saldırı ve hasarda sınıfının büyü yeteneğini kullanır. Evre yükseldikçe ağzı ve kabzası, büyülü bonusu ve element taşı yuvası büyür.",
    "guc": {
     "ad": "Uçan Kılıç",
-    "metin": "Saldırı ve hasar zarlarında Zekâ (INT) değiştiricisini kullanırsın; hasar 1d8 kesicidir. Kılıç elden bırakılınca kendi uçar: 5 ft'te de 60/120 ft'e kadar da vurur, saldırıdan sonra yanına döner. Asanla birlikte kuşanılır.",
-    "not": "ALT-SINIF-ESYA (kural sürümü 154): arcane-staff ile aynı ilkeller, `silahOzelligi` (yetenek int, zar 1d8) + `silahFirlat` (60/120, döner)."
+    "metin": "Saldırı ve hasar zarlarında sınıfının büyü yeteneği değiştiricisini kullanırsın (Wizard: INT, Paladin: CHA); hasar 1d8 kesicidir. Kılıç elden bırakılınca kendi uçar: 5 ft'te de 60/120 ft'e kadar da vurur, saldırıdan sonra yanına döner. Ana silahınla birlikte kuşanılır.",
+    "not": "ALT-SINIF-ESYA (kural sürümü 154): arcane-staff ile aynı ilkeller, `silahOzelligi` (yetenek `sinif`, zar 1d8) + `silahFirlat` (60/120, döner)."
    },
    "ilkeller": [
     {
      "tur": "silahOzelligi",
      "zar": "1d8",
-     "yetenek": "int"
+     "yetenek": "sinif"
     },
     {
      "tur": "silahFirlat",
@@ -1570,6 +1756,18 @@
      "en": "Keen Melody Sword",
      "tr": "Keskin Ezgi Kılıcı"
     }
+   ],
+   "yer": "yan",
+   "eskiUyum": true,
+   "siniflar": [
+    [
+     "wizard",
+     "Wizard (Keskin Ezgi Öğretisi)"
+    ],
+    [
+     "paladin",
+     "Paladin (Hızır Yemini)"
+    ]
    ]
   },
   {
@@ -1640,6 +1838,239 @@
     {
      "en": "Katana of the Final Cut",
      "tr": "Son Kesişin Katanası"
+    }
+   ],
+   "yer": "ana",
+   "eskiUyum": true
+  },
+  {
+   "id": "tide-trident",
+   "sinif": "ranger",
+   "sinifAd": "Ranger (Dalgıç)",
+   "yer": "ana",
+   "altSinif": {
+    "ranger": [
+     "imza_dalgic"
+    ]
+   },
+   "grup": "hibrit",
+   "taban": "trident",
+   "tabanFarki": "+Finesse",
+   "buyuSilahi": false,
+   "yuvaMetni": "Harp silahı (yakın dövüş, fırlatılır)",
+   "hasar": "1d8 delici (iki elle 1d10)",
+   "ustalik": "Topple",
+   "silahOzellikleri": [
+    "Finesse",
+    "Thrown",
+    "Versatile"
+   ],
+   "menzil": "20/60 ft",
+   "agirlik": 4,
+   "guc": {
+    "ad": "Akıntı Dengesi",
+    "metin": "Trident gibi vurur ama Finesse özelliği de vardır: saldırı ve hasarda STR ya da DEX değiştiricilerinden yükseğini kullanırsın.",
+    "not": "SILAH-AILELERI (kural sürümü 154): `silahOzelligi` (yetenek strDex)."
+   },
+   "ilkeller": [
+    {
+     "tur": "silahOzelligi",
+     "yetenek": "strDex"
+    }
+   ],
+   "ozet": "Dalgıçların üç dişli mızrağı: suda da karada da dengesini koruyan, gücünle de çevikliğinle de saplanan mızrak. Evre yükseldikçe dişleri ve sapı, büyülü bonusu ve element taşı yuvası büyür.",
+   "evreler": [
+    {
+     "en": "Driftwood Trident",
+     "tr": "Kıyı Odunu Üç Dişli Mızrak"
+    },
+    {
+     "en": "Steel Trident",
+     "tr": "Çelik Üç Dişli Mızrak"
+    },
+    {
+     "en": "Reefhook Trident",
+     "tr": "Resif Kancası Üç Dişli Mızrak"
+    },
+    {
+     "en": "Shellcharm Trident",
+     "tr": "Kabuk Tılsımlı Üç Dişli Mızrak"
+    },
+    {
+     "en": "Deepcurrent Trident",
+     "tr": "Derin Akıntı Üç Dişli Mızrağı"
+    },
+    {
+     "en": "Coralcrown Trident",
+     "tr": "Mercan Taçlı Üç Dişli Mızrak"
+    },
+    {
+     "en": "Trident of the Twin Sea Dragons",
+     "tr": "İkiz Deniz Ejderlerinin Mızrağı"
+    }
+   ]
+  },
+  {
+   "id": "throwing-dagger",
+   "sinif": "rogue",
+   "sinifAd": "Rogue",
+   "yer": "yan",
+   "siniflar": [
+    [
+     "rogue",
+     "Rogue"
+    ],
+    [
+     "bard",
+     "Bard"
+    ],
+    [
+     "fighter",
+     "Fighter"
+    ]
+   ],
+   "grup": "hibrit",
+   "taban": "dagger",
+   "buyuSilahi": false,
+   "yuvaMetni": "Basit silah (hafif, fırlatılır)",
+   "hasar": "1d4 delici",
+   "ustalik": "Nick",
+   "silahOzellikleri": [
+    "Finesse",
+    "Light",
+    "Thrown"
+   ],
+   "menzil": "20/60 ft (geri döner)",
+   "agirlik": 1,
+   "guc": {
+    "ad": "Geri Dönen Hançer",
+    "metin": "Hançer 20/60 ft fırlatılabilir ve saldırıdan sonra eline döner: aynı turda her saldırıda yeniden atılır, yerde kalmaz.",
+    "not": "SILAH-AILELERI (kural sürümü 154): `silahFirlat` (20/60, döner)."
+   },
+   "ilkeller": [
+    {
+     "tur": "silahFirlat",
+     "normalFt": 20,
+     "uzunFt": 60,
+     "silah": "dagger"
+    }
+   ],
+   "ozet": "Fırlatılmak için dengelenmiş, halkası kurdeleli hançer: her atıştan sonra sahibinin eline döner. Evre yükseldikçe namlusu ve kurdelesi, büyülü bonusu ve element taşı yuvası büyür.",
+   "evreler": [
+    {
+     "en": "Rough-Forged Throwing Dagger",
+     "tr": "Kaba Dövme Fırlatma Hançeri"
+    },
+    {
+     "en": "Steel Throwing Dagger",
+     "tr": "Çelik Fırlatma Hançeri"
+    },
+    {
+     "en": "Splitblade Throwing Dagger",
+     "tr": "Yarık Namlulu Fırlatma Hançeri"
+    },
+    {
+     "en": "Red Ribbon Throwing Dagger",
+     "tr": "Kızıl Kurdeleli Fırlatma Hançeri"
+    },
+    {
+     "en": "Stormfeather Throwing Dagger",
+     "tr": "Fırtına Tüyü Fırlatma Hançeri"
+    },
+    {
+     "en": "Ravenwing Throwing Dagger",
+     "tr": "Kuzgun Kanadı Fırlatma Hançeri"
+    },
+    {
+     "en": "The Golden Return",
+     "tr": "Altın Dönüş"
+    }
+   ]
+  }
+ ],
+ "odak": [
+  {
+   "id": "spell-wand",
+   "yer": "yan",
+   "siniflar": [
+    [
+     "bard",
+     "Bard"
+    ],
+    [
+     "cleric",
+     "Cleric"
+    ],
+    [
+     "druid",
+     "Druid"
+    ],
+    [
+     "paladin",
+     "Paladin"
+    ],
+    [
+     "ranger",
+     "Ranger"
+    ],
+    [
+     "sorcerer",
+     "Sorcerer"
+    ],
+    [
+     "warlock",
+     "Warlock"
+    ],
+    [
+     "wizard",
+     "Wizard"
+    ]
+   ],
+   "agirlik": 1,
+   "ikonAile": "arcane-staff",
+   "yuvaMetni": "Büyü odağı (yan yer)",
+   "guc": {
+    "ad": "Keskin Nişan",
+    "metin": "Büyü saldırısı yaparken yarım siperi (+2 AC) yok sayarsın.",
+    "not": "TAS-VE-DORT-YER (kural sürümü 217): `saldiriEtkisi` (siperYok, büyü saldırısı)."
+   },
+   "ilkeller": [
+    {
+     "tur": "saldiriEtkisi",
+     "etki": "siperYok",
+     "saldiri": "buyu",
+     "miktar": 2
+    }
+   ],
+   "ozet": "Kemerde ya da kolda taşınan küçük asa: ana silahın yanında durur, elini doldurmaz. Büyü saldırılarını keskinleştirir. Evre yükseldikçe büyü saldırısı bonusu ve element taşı yuvası büyür.",
+   "evreler": [
+    {
+     "en": "Apprentice's Wand",
+     "tr": "Çırağın Küçük Asası"
+    },
+    {
+     "en": "Steelbound Wand",
+     "tr": "Çelik Halkalı Küçük Asa"
+    },
+    {
+     "en": "Runewood Wand",
+     "tr": "Rün Ağacı Küçük Asa"
+    },
+    {
+     "en": "Arcanist's Wand",
+     "tr": "Büyücünün Küçük Asası"
+    },
+    {
+     "en": "Astral Wand",
+     "tr": "Yıldız Küçük Asa"
+    },
+    {
+     "en": "Archmage's Wand",
+     "tr": "Başbüyücünün Küçük Asası"
+    },
+    {
+     "en": "Wand of the First Word",
+     "tr": "İlk Sözün Küçük Asası"
     }
    ]
   }
@@ -1809,7 +2240,8 @@
      "en": "Shield of the Last Stand",
      "tr": "Son Direniş Kalkanı"
     }
-   ]
+   ],
+   "yer": "kalkan"
   },
   {
    "id": "folding-buckler",
@@ -1857,7 +2289,8 @@
      "en": "Buckler of the Unfolding Dawn",
      "tr": "Açılan Şafağın Kalkanı"
     }
-   ]
+   ],
+   "yer": "kalkan"
   }
  ]
 }

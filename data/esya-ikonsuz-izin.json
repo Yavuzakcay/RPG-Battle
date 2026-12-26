@@ -1,4 +1,14 @@
 {
  "_aciklama": "Görsel galerisi testi (src/ui/galeri/galeri.test.tsx): ikonu henüz olmayan (Dungeondex eşlemesinde durum 'yedek') bilinen eşyalar. Bu listede olmayan hiçbir eşya ikonsuz olamaz (test kırılır). İkonu gelen eşya listeden çıkarılır; test listede kalıp ikon kazananı uyarıyla bildirir. KATALOG-1 birleşmesinden (bbbf1d62) beri.",
- "gruplar": {}
+ "gruplar": {
+  "silah-aileleri-154": [
+   "spell-wand-l1",
+   "spell-wand-l2",
+   "spell-wand-l3",
+   "spell-wand-l4",
+   "spell-wand-l5",
+   "spell-wand-l6",
+   "spell-wand-l7"
+  ]
+ }
 }
