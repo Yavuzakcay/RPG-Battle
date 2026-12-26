@@ -2341,6 +2341,7 @@
   "yapay zekâda": "played by the AI",
   "derin batak": "deep bog",
   "{1} bu haritaya sığmıyor, bu savaşta bekliyor.": "{1} does not fit on this map and waits out this battle.",
+  "Dar yer: {1} boyda girdi, Size Shift ile büyüyebilir.": "Tight space: entered at {1} size, can grow with Size Shift.",
   "{1}: Dar yer: {2} boyda girdi, Size Shift ile büyüyebilir.": "{1}: Tight space: entered at {2} size, can grow with Size Shift.",
   "{1}: başka bir boy seç.": "{1}: choose another size.",
   "{1}: bu turdaki hakları bitti.": "{1}: no uses left this turn.",
