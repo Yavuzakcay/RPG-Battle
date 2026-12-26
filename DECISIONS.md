@@ -2,6 +2,16 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## AKIN-YOLDAS: yoldaşlar Akın'da (2026-12-26; yalnız koşu kipi; kural, kayıt ve oda protokolü sürümü aynı)
+
+- **Giriş (kullanıcı kararı):** karakterin "Savaşa gelir" yoldaşı Akın'a (Karışık, tablo, Malek Koşusu) dinlenmiş kopyasıyla girer, karakter başına bir. Asıl kayıttaki yoldaşa hiçbir şey yazılmaz. 0 HP'deki yoldaş da, 0 HP'deki karakter gibi, dinlenmiş gelir; ölü yoldaş gelmez.
+- **Koşu boyunca** canı, Exhaustion'ı ve günlük hakları taşınır. Kısa ve uzun dinlenme savaşlar arasındaki kuralla işler (kısa can vermez; Delta'nın gücü partiye de işler). Kazanılan savaşta baygın kalan yoldaş üye gibi 1 HP ile ayılır. Ölürse o koşuda yoktur; Diriltme ödülü o zaman da sunulur ve yoldaşı seçebilir (1 HP). Sahibi savaşamayan yoldaş bekler. Malek Koşusu'nun uzun dinlenmesi onu da kaldırır, yenilgiden dönüş onu da geri getirir.
+- **Partiyi ayakta tutmaz (kullanıcı kararı):** karakterlerin hepsi düşünce savaş biter. Kural yalnız Akın'ın kurduğu savaşçıdaki işaretten (`yoldas.ayaktaTutmaz`); Game Master savaşında yoldaş eskisi gibi partiyi tutar.
+- **Ölçek:** harita, düşman ve can çarpanı yoldaşsız kurulumdan gelir, yoldaşsız koşuyla aynıdır. Gargantuan yoldaş Buzul Tapınağı ve Ork Kampı'na sığmaz: o savaşta bekler, savaş arasında yazar.
+- **Güçlü yoldaş** (CR, sahibinin seviyesinin yarısından büyük): başlamadan önce ve sonuçta söylenir. Koşu oynanır, eşya ve zar teması verir; en iyi dereceye yazılmaz.
+- **Görünürlük:** Akın ve Game Master kurulumunda her karakterin yanında yoldaşı (jeton + ad) ya da "+ Yoldaş"; ikisi de "Yoldaşlarım" panelini pencerede açar. Karakter kartındaki kat çerçeveli ve jetonlu, boşken "Yoldaş ekle". Odaya üye karakterde ve süren kayıtlı savaşta panel eskisi gibi kilitli.
+- **Dragon of Hexonia listede bir kez** (kullanıcı kararı): yalnız çizimi farklı ikiz (`-b`) gizli; onu daha önce almış karakterde ve eski savaşlarda çalışır. Listedeki tek ikiz buydu; Hepsi 161, Yalnız dost 1.
+- Doğrulama: typecheck, ilgili testler (`src/app/akinYoldas.test.ts` dahil), `tabanTarama`, aktarıcı denetimi, build; uçtan uca `scripts/akin-e2e.mjs --bolum yoldas` (360 px ve masaüstü) ve `scripts/yoldas-e2e.mjs`. Denge ölçülmedi. `check:harita` ve `check:ses` atlandı (ilgisiz).
 ## MENU-HASAR-HAK PR 2: menü satırlarında ⓘ açıklama kartı (2026-12-26; yalnız arayüz; kural, kayıt ve oda sürümü aynı)
 
 - Büyü, Saldır, Özel, Eşya ve nefes/alan satırlarının sağında ayrı bir ⓘ düğmesi var (44 px). Satır düğmesinin dışında durduğu için kapalı ya da hakkı bitmiş satırda da açılır ve nedeni en üstte yazar. Kart komut göndermez, satırı seçmez, menünün yerini değiştirmez.

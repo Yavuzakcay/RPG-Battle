@@ -2288,6 +2288,7 @@
   "Seçilecek ödül yok.": "There is no reward to pick.",
   "Üye seçilmeli.": "Pick a member.",
   "Bu üye ölü değil.": "This member is not dead.",
+  "Bu üyenin ölü yoldaşı yok.": "This member has no dead companion.",
   "Ölü üye eşya alamaz.": "A dead member cannot take an item.",
   "Bu üyede bu eşya zaten var.": "This member already has this item.",
   "Bu yolculukta savaş arası diriltme yok.": "This journey has no revival between battles.",

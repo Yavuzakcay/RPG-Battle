@@ -8,6 +8,7 @@ import { monsterEnv } from '../data/monsterEnv';
 import { getMap } from '../map/maps';
 import { seededRng, type Rng } from '../rules/dice';
 import type { SavedCharacter } from '../rules/builder';
+import { kosuYoldasi } from '../rules/yoldas';
 import { currentStop, executeJourney, isFinalStop } from '../journey/engine';
 import { AKIN_HARITALAR, akinKapali, akinRotasi, type AkinUzunluk, type AkinZorluk } from '../journey/akin';
 import { akinBul, seyrelt, tabloRotasi, type TabloZorluk } from '../journey/akinTablo';
@@ -19,10 +20,11 @@ import { durakGorevi, gorevKurulumu } from './akinGorev';
 import { akinOdulleri, tekKullanimlik } from './akinOdul';
 import { kadroHayvani } from './kadro';
 import { malekDusmanlari, malekRotasi } from './malekKosusu';
-import { durakDusmanlari, durakPartisi, suCanlilari, uyeDurumlari } from './durakSavasi';
+import { durakDusmanlari, durakPartisi, durakYoldaslari, suCanlilari, uyeDurumlari, yoldasDurumlari } from './durakSavasi';
 import { gorevSonucu } from './gorevDurumu';
 import { hazirUygun } from './hazirKarsilasma';
 import { canCarpani, createMapBattle } from './setup';
+import { yoldasCanavari } from './yoldas';
 
 interface HaritaYeri { mapId: string; variantId: string }
 
@@ -47,9 +49,12 @@ export function akinGuzergahi(levels: readonly number[], secim: KosuSecimi, seed
   return akinRotasi({ levels, zorluk: secim.zorluk, uzunluk: secim.uzunluk, uygun }, seed);
 }
 
-/** Başlatma komutu: üyeler karakterlerin kopyası, dinlenmiş (asıl karakterin yarası ve kaybı koşuya, koşununki asıla geçmez). Kâbus motorda Zor'dur. */
+/** Karakterin koşuya giden yoldaşı (canavar kaydı olmayan yoldaş gelmez). Düşman ölçeği buna bakmaz. */
+const yoldasi = (c: SavedCharacter) => { const y = kosuYoldasi(c); return y && yoldasCanavari(y) ? { yoldas: y } : {}; };
+
+/** Başlatma komutu: üyeler ve savaşa götürdükleri yoldaşlar karakterlerin kopyası, dinlenmiş (asıl karakterin yarası ve kaybı koşuya, koşununki asıla geçmez). Kâbus motorda Zor'dur. */
 export function akinBaslat(chars: readonly SavedCharacter[], secim: KosuSecimi, seed: number): JourneyCommand {
-  const kopya = structuredClone(chars.map((c) => ({ id: `${AKIN_UYE}${c.id}`, name: c.sheet.name, sheet: c.sheet })));
+  const kopya = structuredClone(chars.map((c) => ({ id: `${AKIN_UYE}${c.id}`, name: c.sheet.name, sheet: c.sheet, ...yoldasi(c) })));
   const difficulty = secim.tur === 'malek' ? 'normal' : secim.zorluk === 'kabus' ? 'zor' : secim.zorluk;
   const komut: Extract<JourneyCommand, { type: 'start' }> = { type: 'start', id: `akin-${seed}`, route: akinGuzergahi(kopya.map((c) => c.sheet.level), secim, seed), seed, difficulty, progression: 'milestone', party: kopya };
   if (secim.tur === 'malek') return komut;
@@ -71,18 +76,19 @@ const kurulumRng = (j: JourneyState): Rng => seededRng((j.seed + (j.stop + 1) * 
  * sığmazsa savaş kurulumda kalır. Karışık koşuda o zaman oynanmayan haritalar denenir, önce düşmanların ortamına en çok uyan.
  * Biyomu olan koşuda harita planı ve lider kalır, yardımcıların en irisi birer birer eksilir (`seyrelt`).
  */
-function savasKur(j: JourneyState, rng: Rng): { session: Session; harita: HaritaYeri; enemies: Record<string, number> } | null {
+function savasKur(j: JourneyState, rng: Rng): { session: Session; harita: HaritaYeri; enemies: Record<string, number>; /** Aynı savaş yoldaşlarla. */ yoldasla: (l: readonly Combatant[]) => Session } | null {
   const stop = currentStop(j);
   if (stop?.kind !== 'battle' || !stop.harita || !stop.enemies || j.stopDone) return null;
   const dusmanlar = stop.enemies;
   const malek = j.route.kosu?.ozel === 'malek';
   const gorev = gorevKurulumu(durakGorevi(stop));
-  const dene = (harita: HaritaYeri, zar: Rng, enemies = dusmanlar) => {
+  const kur = (harita: HaritaYeri, zar: Rng, enemies: Record<string, number>, yoldaslar: readonly Combatant[] = []) => {
     const foes = malek ? malekDusmanlari(enemies) : durakSavascilari(stop, enemies);
     // Tablo akınında yalnız yüzenler suya; Karışık koşuda suya bağlı yaratık yok.
     const suda = j.route.kosu?.bant ? suCanlilari(foes) : undefined;
-    return { harita, enemies, session: dispatch(createMapBattle([...durakPartisi(j), ...foes], { ...harita, ...gorev, ruleToggles: akinKapali(harita.mapId), ...(suda?.size ? { suda } : {}) }, zar), { type: 'start_battle' }, zar, GM_CONTEXT) };
+    return dispatch(createMapBattle([...durakPartisi(j), ...yoldaslar, ...foes], { ...harita, ...gorev, ruleToggles: akinKapali(harita.mapId), ...(suda?.size ? { suda } : {}) }, zar), { type: 'start_battle' }, zar, GM_CONTEXT);
   };
+  const dene = (harita: HaritaYeri, zar: Rng, enemies = dusmanlar) => ({ harita, enemies, session: kur(harita, zar, enemies), yoldasla: (l: readonly Combatant[]) => kur(harita, kurulumRng(j), enemies, l) });
   const ilk = dene(stop.harita, rng);
   if (ilk.session.state.status !== 'setup' || malek) return ilk;
   if (j.route.kosu?.biyom) for (let l = seyrelt(dusmanlar); l; l = seyrelt(l)) {
@@ -114,8 +120,20 @@ function yerlesenDuraklar(j: JourneyState): JourneyStop[] {
   return stops;
 }
 
-/** Durağın savaşı: herkes otomatik yerleşir ve savaş başlar. Kurulum tohumlu; savaşın zarları ekranın kendi zarı. */
-export const akinOturumu = (j: JourneyState, rng: Rng = kurulumRng(j)): Session | null => savasKur(j, rng)?.session ?? null;
+/**
+ * Durağın savaşı: herkes otomatik yerleşir ve savaş başlar. Kurulum tohumlu; savaşın zarları ekranın kendi zarı. Harita ve düşmanlar
+ * yoldaşsız kurulumdan gelir (yoldaş ölçeği ve güzergâhı değiştirmez); haritaya sığmayan yoldaş, en irisi önce, o savaşta bekler.
+ */
+export function akinOturumu(j: JourneyState, rng: Rng = kurulumRng(j)): Session | null {
+  const s = savasKur(j, rng);
+  if (s && s.session.state.status !== 'setup') for (let l = iriSonda(durakYoldaslari(j)); l.length; l = l.slice(0, -1)) {
+    const o = s.yoldasla(l);
+    if (o.state.status !== 'setup') return o;
+  }
+  return s?.session ?? null;
+}
+const BOY = 'TSMLHG';
+const iriSonda = (l: readonly Combatant[]): Combatant[] => [...l].sort((a, b) => BOY.indexOf(a.size ?? 'M') - BOY.indexOf(b.size ?? 'M'));
 
 /** Savaşta biten tek kullanımlık eşyalar (üye → adlar). */
 function harcananlar(j: JourneyState, final: BattleState): Record<string, string[]> {
@@ -139,8 +157,9 @@ export function akinSonucu(j: JourneyState, final: BattleState): JourneyCommand 
   const gorev = gorevSonucu(final);
   const won = final.status === 'finished' && (final.winner === 'party' || gorev === 'basarisiz');
   const statuses = uyeDurumlari(j, final);
+  const yoldaslar = yoldasDurumlari(j, final);
   const harcanan = harcananlar(j, final);
-  const party = j.party.map((m) => ({ ...m, status: statuses[m.id] ?? m.status, sheet: harcanan[m.id] ? { ...m.sheet, itemNames: m.sheet.itemNames.filter((n) => !harcanan[m.id]?.includes(n)) } : m.sheet }));
-  return { type: 'battle_result', outcome: won ? 'won' : 'lost', statuses, xp: 0, ...(gorev ? { gorev } : {}), ...(Object.keys(harcanan).length ? { harcanan } : {}),
+  const party = j.party.map((m) => ({ ...m, status: statuses[m.id] ?? m.status, ...(yoldaslar[m.id] ? { yoldas: yoldaslar[m.id] } : {}), sheet: harcanan[m.id] ? { ...m.sheet, itemNames: m.sheet.itemNames.filter((n) => !harcanan[m.id]?.includes(n)) } : m.sheet }));
+  return { type: 'battle_result', outcome: won ? 'won' : 'lost', statuses, xp: 0, ...(gorev ? { gorev } : {}), ...(Object.keys(harcanan).length ? { harcanan } : {}), ...(Object.keys(yoldaslar).length ? { yoldaslar } : {}),
     ...(won && gorev !== 'basarisiz' && !isFinalStop(j) && !j.route.kosu?.odulsuz ? { oduller: akinOdulleri(j, party, gorev === 'tamam') } : {}) };
 }
