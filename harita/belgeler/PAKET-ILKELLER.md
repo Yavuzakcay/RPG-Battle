@@ -284,6 +284,7 @@ Geçici can.
 | `yaricapFt` | tamsayı | hayır | `10` | Alan/çoklu hedef yarıçapı (ft; `dostlar`, `dusmanlar`, `alan` hedefinde). |
 | `haricKendi` | true/false | hayır | `false` | 136 dostlar: sen hariç. |
 | `yalnizYarali` | true/false | hayır | `false` | 136 dostlar: yalnız yaralı ve en az 1 canı olan. |
+| `enCok` | tamsayı | hayır | — | 204 dostlar: en çok bu kadar hedef, sana en yakından başlayarak (`haricKendi` ile de sen bir sayılırsın). |
 
 Örnek:
 
