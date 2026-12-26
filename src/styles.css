@@ -469,6 +469,7 @@ button.cta { background: var(--party); color: var(--on); border-color: var(--par
 .char-card .rest-status.hurt { color: var(--ink); }
 .rest-fold > summary, .sakatlik-fold > summary { cursor: pointer; padding: 4px 0; }
 .rest-fold > summary { color: var(--mute); font-size: .9em; }
+.rest-fold > small { display: block; }
 .sakatlik-fold ul { margin: 2px 0 4px; padding-left: 18px; }
 .char-card small { color: var(--mute); }
 .card-actions { display: flex; gap: 6px; flex-wrap: wrap; }

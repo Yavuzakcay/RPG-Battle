@@ -2,6 +2,22 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## METIN-DUZELT PR D: Ray of Sickness, üç boss eşyasının yükü, kalan eşya güçleri, 4. grubun kapanışı (2026-12-26; kural sürümü 205, kayıt sürümü aynı)
+
+- **Kapsam (kullanıcı kararı):** var olan kancalarla olan yapılır, yeni motor işi isteyen yapılmaz, listelenir. Yuva geri veren eşyalar (Eşyalar oturumu) ile silah ve zırh bağı (KUSANMA) kapsam dışı. `data/monsters.json` ve `icerik/ek-*.json` değişmedi.
+- **Ray of Sickness (205):** isabette, ayrı kurtarma olmadan, büyücünün bir sonraki turunun sonuna dek Poisoned (SRD 5.2.1 s. 158). Poisoned'a bağışık yaratık yalnız hasarı alır.
+- **Üç boss eşyasının yükü (sürümden bağımsız):** Filakteri Sarkacı, Kör Nokta Cübbesi ve Zincirli Dikilitaş'ın yükü karakterde kalır, kartındaki dinlenmeyle dolar (Korku Yükü uzun dinlenmede 1d4+2). Bossun karakter kaydı olmadığı için kendi savaşına hep dolu başlar.
+  - Bununla birlikte bütün eşya yükleri kartta ve savaş çekmecesinde eşyanın adıyla yazıyor; önce `pk-esya-…` gibi ham kimlik görünüyordu.
+- **Eşya güçleri (205):** kartında "Oyunda …" notu olan 265 güce yeniden bakıldı. 56'sı kartındaki gibi oldu ve notu kalktı, 31'inin notu kısaldı. Her biri motorda denendi: 204'te eski, 205'te kartındaki gibi.
+  - *Yorum:* "zırhsızken" zırh ve kalkan yokken demek; alt sınıf aranmaz. AC veren cübbeler ve Kaya Koşumu'nun kartı yalnız zırhı yasaklıyor, kalkanla da işler.
+  - *Yorum:* Kutsama Tacı'nda verdiğin her durum ve Vex işareti, Dikenli Parmak İzi Kalkanı'nda yalnız tutan Shove sayılır (kartları öyle yazıyor).
+  - `src/battle/paket/` içinde yalnız bu iki eşyanın tetikleri ve mızrağın atış şartı için birkaç satır eklendi.
+  - Motorda iki küçük düzeltme: suda yürüten eşyalar (SRD Ring of Water Walking dahil) çok derin suda da yürür; düşme hasarına direnç zarı değil hasarı yarıya indirir.
+- **Yapılmayanlar:** 95 güç (79 eşya) yeni motor işi istiyor; kartlarında oyundaki hâli yazıyor, liste `harita/belgeler/METIN-DENETIM-2.md` 2. bölümde. En küçük iki iş çok gücü bitirir: Shove'un itilme korumasına bakması (sekiz güç; itilmeye bağışık yaratıkları da değiştirir) ve kaymayanın buzda, yağda zar atmaması.
+- **Denge ölçülmedi:** aynı eşyaları takan bosslar güçlendi, en çok Hex (Blinded, Deafened, Poisoned, Charmed ve Frightened olmaz). Döküm DENGE.md'de.
+- **4. grup kapandı:** 83 "Evet" satırının hepsi birleşmiş kodda motorda doğrulandı; 80'inde eksik kalmadı, üçünde küçük bir parça eksik. Alt sınıf tabloları güncel sayılarla yeniden yazıldı.
+- Testler: `src/battle/metinDuzelt205.test.ts`, `src/battle/esya205.test.ts`, regresyon `src/sim/metinDuzelt205Regresyon.test.ts` (değişen güç yoksa 205 = 204; dört harita, 5 ft ve 3 ft). Kilit testi `metinDuzelt203.test.ts` (Sarsan Yankı'nın geniş sayımı) 205 ilkellerini ayırıyor.
+- **#304 (KUSANMA, 204) üstüne alındı, bu iş 205 oldu.** `create.ts`'te iki taraf da kaldı: büyülü silah KUSANMA'nın yolundan (`esyaSilahi`), eşyanın 205 katmanı kural sürümüyle okunur. "Zırhsızken" koşulu kuşanılan büyülü zırha da bakar (test).
 ## AKIN-20 PR 1: tablo akınları, veri ve koşu (2026-12-26; kural, kayıt ve oda protokolü sürümü aynı)
 
 - **Tek kaynak:** 200 akın `data/akinlar.json`'da (10 biyom × 5 seviye bandı × 4 zorluk). Ekran, koşu, ölçüm ve belge (`AKIN-20.md` ← `scripts/akin-20.ts`) aynı veriyi okur. Biyomu seçilen koşunun üreteci (`akinBiyom.ts`) kalktı; Karışık'ın üreteci ve Malek Koşusu aynı.

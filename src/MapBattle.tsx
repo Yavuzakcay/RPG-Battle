@@ -53,7 +53,7 @@ import { SHEET_BAR_H, TOP_STRIP_H, isPortraitPhone, portraitScaleScreen, sheetOp
 import { groupName } from './ui/heldItemName';
 import type { Spell } from './data';
 import { resourceLeft, type AttackOption, type BattleEvent, type BattleState, type Combatant, type Command, type CunningOption } from './battle';
-import { resourceDef, resourceUsable } from './rules/classFeatures';
+import { resourceUsable } from './rules/classFeatures';
 import { pickerLevels, usesShown } from './ui/slotInfo';
 import { getMap, haritaOf } from './map/maps';
 import { economyBlock, freeCastResource, preferBonus } from './battle/economy';
@@ -512,7 +512,7 @@ function Drawer(props: { /** Çizilen hâli (GORUNUM-SIRASI: zar dönerken eski 
       {c.concentration && <p>{D.concentration(c.concentration.spell)}</p>}
       {(plain(usableResources(c)).length > 0 || c.sneakAttackDice > 0) && (
         <p>{D.features([
-          ...plain(usableResources(c)).map(([id, n]) => `${motorText(resourceLabel(id, resourceDef(id)?.name))}${usesShown(n) === null ? '' : ` ${n}`}`),
+          ...plain(usableResources(c)).map(([id, n]) => `${motorText(resourceLabel(id))}${usesShown(n) === null ? '' : ` ${n}`}`),
           c.sneakAttackDice > 0 ? `Sneak Attack ${c.sneakAttackDice}d6` : '',
         ].filter(Boolean).join(' · '))}</p>
       )}
@@ -631,7 +631,7 @@ function SlotPicker(props: { actor: Combatant; spell: Spell; value: number | nul
       )}
       {freeId && (
         <button role="radio" aria-checked={current === FREE_SLOT} className={current === FREE_SLOT ? 'on' : 'ghost'} title={B.freeCastInfo}
-          onClick={() => props.onChange(current === FREE_SLOT ? null : FREE_SLOT)}>{B.freeCast(motorText(resourceDef(freeId)?.name ?? freeId), usesShown(resourceLeft(props.actor, freeId)))}</button>
+          onClick={() => props.onChange(current === FREE_SLOT ? null : FREE_SLOT)}>{B.freeCast(motorText(resourceLabel(freeId)), usesShown(resourceLeft(props.actor, freeId)))}</button>
       )}
       {props.state && (
         <Suspense fallback={null}>
