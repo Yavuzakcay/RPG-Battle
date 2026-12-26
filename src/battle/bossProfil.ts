@@ -23,7 +23,7 @@ import { imzaSilahi } from './imzaSilah';
 import { TABAN_VERSION } from './tabanSurum';
 import type { BuyusuzSilah, Faz2Block, FazBlock } from '../data';
 import { buyuSeviyeErrors, buyusuzSilahErrors, faz2Errors, fazlarErrors } from '../rules/faz2Schema';
-import { bossGorsel, bossGuardsOf, fazGorselOk } from './bossFazlar';
+import { bossAvatar, bossGorsel, bossGuardsOf, fazGorselOk } from './bossFazlar';
 import { BOSS_ATOLYE_VERSION } from './bossAtolyeSurum';
 import type { LegendaryAction, LegendarySpec } from './boss';
 import { FAZ2_VERSION, faz2Kopya } from './faz2Surum';
@@ -35,7 +35,7 @@ import { MORA_DENGE_VERSION } from './moraDengeSurum';
 import { items, katalogMonsters, monsters } from '../data';
 import { allGuc, allyOnlyMonster } from './katalog109Data';
 import type { Ability } from '../rules/abilities';
-import type { Avatar, Combatant } from './types';
+import type { Combatant } from './types';
 
 /** Genel tetik: olay + (ayrılmış) koşul + etki. */
 export interface BossTetik {
@@ -343,10 +343,7 @@ export function withBossProfil(c: Combatant, p: BossProfil | undefined, rules: n
   // Görev MALEK-CAGIRMA: 184 ve altında iki alan savaşçıya hiç yazılmaz (savaş eski kayıtla birebir aynı).
   if (rules < CAGIR_VERSION) { delete copy.cagirma; delete copy.suzulme; }
   if (copy.faz2) copy.faz2 = faz2Kopya(copy.faz2, rules);
-  const g = copy.gorsel ? bossGorsel(copy.gorsel) : undefined;
-  const words = c.name.split(' ');
-  const label = words.length > 1 ? `${words[0]?.[0] ?? ''}${words[1]?.[0] ?? ''}` : c.name.slice(0, 2);
-  const avatar: Avatar | undefined = g?.dosya ? { src: g.dosya, bg: '#6b2a2f', label, ...(g.olcek ? { scale: g.olcek } : {}) } : undefined;
+  const avatar = bossAvatar(copy.gorsel, c.name);
   return withSuzulme({
     ...c,
     bossProfil: copy,

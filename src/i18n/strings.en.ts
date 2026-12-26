@@ -24,6 +24,7 @@ const GM_OPTION_EN: Record<string, string> = {
 
 export const en: Strings = {
   akin: {
+    equipLater: 'You can change this after the battle.',
     title: 'Onslaught', intro: 'Battle after battle, with a boss at the end. Hit Points, spell slots and deaths carry over.',
     party: 'Party', mine: 'My characters', ready: 'Ready-made party', readyNote: 'At the end of a run only your own characters receive an item, not the ready-made party.',
     noMine: 'You have no Active character: you play with the ready-made party.', level: 'Level', count: (n, max) => `${n}/${max}`,
@@ -1026,8 +1027,12 @@ export const en: Strings = {
       },
       sockets: 'Sockets', socketsSum: (n: number, max: number) => `${n}/${max} stones`, socketEmpty: 'Empty socket', socketSlot: (i: number) => `Socket ${i}`,
       socketTier: (t: number) => `tier ${t}`, socketPermanent: 'permanent fusion (cannot be removed)', socketWeapon: 'weapon socket: the stone adds damage to this weapon\'s hits', socketNone: 'No armor, shield, robe or class weapon with sockets.', socketInfo: 'A seal stone grants its effect to the wearer only while set in a socket; a loose stone does nothing. Tier 1 goes into armor and shields, tier 2 into rare or better armor/shields/robes, tier 3 only into Kaltakkiran\'s Paladin Armor and the Guardian Dragon Sigil. In a class weapon (L3 and up) the stone gives no defence but adds its own damage type to the weapon\'s hits; L7 takes a Primal Elemental Stone. A stone sits in one socket only.',
-      itemBase: 'Type', itemBasePick: 'Choose', bag: 'In the backpack', bagNote: 'Carried, no effect', equip: 'Equip',
+      itemBase: 'Type', itemBasePick: 'Choose', bag: 'In the backpack', bagNote: 'Carried, no effect', equip: 'Equip', unequip: 'Take off', gearFold: 'Equipped', nothingWorn: 'No armor, shield or weapon.',
+      equipNamed: (n: string) => `${n}: equip`, toBag: (n: string) => `${n}: take off and put in the bag`,
+      magicPart: 'Magic', magicNone: 'No magic item matches these filters.', baseFilter: 'Base type', tierFilter: 'Rarity', basePickLater: 'your choice of type, picked after adding', showMore: (n: number) => `Show more (${n})`,
+      weaponGroups: { kilic: 'Swords', hancer: 'Daggers and sickles', balta: 'Axes and polearms', cekic: 'Maces and hammers', mizrak: 'Spears', asa: 'Staffs', yay: 'Bows and crossbows', diger: 'Other' } as Record<string, string>,
       kusanmaGecis: (list: string) => `Magic armor, shields and weapons are now equipped on their own. ${list}`,
+      tasDondu: (list: string, ad?: string) => `${ad ? `${ad}: b` : 'B'}ack in the bag, its socket is no longer worn: ${list}.`, stoneInBag: 'Seal stone: set it in armor or a shield under "Sockets"',
       kusanmaCanta: (ad: string, canta: string) => `${ad}: in the backpack: ${canta}.`,
       kusanmaGiydi: (ad: string, esya: string, canta: string) => `${ad}: wearing ${esya}${canta ? `, in the backpack: ${canta}` : ''}.`,
       kusanmaKaldi: (ad: string, zirh: string, canta: string) => `${ad}: still wearing ${zirh}, in the backpack: ${canta}.`,
@@ -1192,7 +1197,7 @@ export const en: Strings = {
     },
     shield: '+2 AC', shieldDetail: 'Shield: +2 AC. Takes one hand; turns off a Monk\'s Unarmored Defense.',
     category: { simple: 'simple', martial: 'martial' },
-    damageType: { slashing: 'slashing', piercing: 'piercing', bludgeoning: 'bludgeoning' } as Record<string, string>,
+    damageType: { slashing: 'slashing', piercing: 'piercing', bludgeoning: 'bludgeoning', fire: 'fire', cold: 'cold', acid: 'acid', poison: 'poison', lightning: 'lightning', thunder: 'thunder', necrotic: 'necrotic', radiant: 'radiant', force: 'force', psychic: 'psychic' } as Record<string, string>,
     melee: 'melee', ranged: 'ranged',
     prop: {
       finesse: 'Finesse', light: 'Light', heavy: 'Heavy', twoHanded: 'Two-Handed', reach: 'Reach', thrown: 'Thrown', loading: 'Loading',
@@ -1855,6 +1860,7 @@ export const en: Strings = {
     },
   },
   battle: {
+    hasarSoz: (tur: string): string => `${tur} damage`,
     egitim: {
       atla: 'Skip', bitir: 'Finish', tekrar: 'Try again', ilerleme: (n: number, top: number) => `Step ${n}/${top}`,
       ipucu: {

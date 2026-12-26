@@ -330,7 +330,7 @@ function Screens({ screen, setScreen }: { screen: Screen; setScreen: (s: Screen)
     if (g.assigned.length === 0 && r.repaired.length === 0 && pick.length === 0 && kus.notlar.length === 0) return;
     const W = t().builder.wiz;
     setSubclassNotice([
-      kus.notlar.length ? W.kusanmaGecis(kus.notlar.map(({ ad, not }) => { const c = not.canta.join(', '); return not.giyilen ? W.kusanmaGiydi(ad, not.giyilen, c) : not.kalan ? W.kusanmaKaldi(ad, not.kalan, c) : W.kusanmaCanta(ad, c); }).join(' ')) : '',
+      kus.notlar.length ? W.kusanmaGecis(kus.notlar.map(({ ad, not }) => { const c = not.canta.join(', '); return [not.giyilen ? W.kusanmaGiydi(ad, not.giyilen, c) : not.kalan ? W.kusanmaKaldi(ad, not.kalan, c) : c ? W.kusanmaCanta(ad, c) : '', not.taslar ? W.tasDondu(not.taslar.join(', '), ad) : ''].filter(Boolean).join(' '); }).join(' ')) : '',
       g.assigned.length ? t().common.lineageAssigned(g.assigned.map((a) => `${a.name}: ${a.lineage}`).join(', ')) : '',
       r.repaired.length ? t().common.slotsRepaired(r.repaired.join(', ')) : '',
       pick.length ? t().common.lineagePick(pick.map((p) => `${p.name} (${p.race})`).join(', ')) : '',

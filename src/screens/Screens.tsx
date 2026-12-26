@@ -43,6 +43,7 @@ import { sessizce } from '../app/parcaYukle';
 import { YeniSurum } from '../ui/YeniSurum';
 /** Görev SAKATLIK-S2: sakatlık listesi tembel parçada (tablo ana parçaya girmez). */
 const SakatlikList = lazy(() => import('../ui/SakatlikList'));
+const KartKusanma = lazy(() => import('../ui/KusanmaPaneli').then((m) => ({ default: m.KartKusanma })));
 const YoldasPanel = lazy(() => import('../ui/YoldasPanel').then((m) => ({ default: m.YoldasPanel })));
 
 /** Görev K5: kayıtlı karakterin yük durumu (Ayarlar'daki kurala göre; hesaplanamazsa sorun yok sayılır). */
@@ -452,6 +453,17 @@ function YoldasKati(props: { c: SavedCharacter; onUpdate: (c: SavedCharacter) =>
   );
 }
 
+/** Görev KUSANMA PR 2: karttaki "Kuşandıkları" katı (zırh, kalkan, silahlar, çanta); içerik ilk açılışta yüklenir. */
+function KusanmaKati(props: { c: SavedCharacter; onUpdate: (c: SavedCharacter) => void }) {
+  const [acik, setAcik] = useState(false);
+  return (
+    <details className="card-more kusanma-kati" data-testid="kusanma-kati" onToggle={(e: { currentTarget: { open: boolean } }) => { if (e.currentTarget.open) setAcik(true); }}>
+      <summary>{t().builder.wiz.gearFold}</summary>
+      {acik && <Suspense fallback={null}><KartKusanma c={props.c} onUpdate={props.onUpdate} /></Suspense>}
+    </details>
+  );
+}
+
 /** Görev KADRO-YEDEK: kadro işlemi düğmesi ve kapalıysa nedeni (savaş sürüyor, odada, kadro dolu). */
 function KadroButton(props: { islem: KadroIslemi; ana?: boolean; neden: string | null; onClick: () => void }) {
   const K = t().player.kadro;
@@ -547,7 +559,7 @@ export function PlayerScreen(props: {
               : <button className="ghost" onClick={() => setConfirm(c.id)}>{L.common.delete}</button>;
             const oda = props.onKadro && uyelikleriOf(c).length ? <small className="mute">🔒 {K.oda(uyelikleriOf(c).map((x) => x.ad).join(', '))}</small> : null;
             // Ölü: kâğıt salt okunur (düzenleme, not ve dinlenme yok).
-            const rest = olu ? <small className="kadro-olum">{olumMetni(c.status?.olum)}</small> : props.onUpdate ? <><RestPanel c={c} onUpdate={props.onUpdate} /><YoldasKati c={c} onUpdate={props.onUpdate} savas={savas} /></> : null;
+            const rest = olu ? <small className="kadro-olum">{olumMetni(c.status?.olum)}</small> : props.onUpdate ? <><RestPanel c={c} onUpdate={props.onUpdate} /><KusanmaKati c={c} onUpdate={props.onUpdate} /><YoldasKati c={c} onUpdate={props.onUpdate} savas={savas} /></> : null;
             return (
               <CharacterCard key={c.id} c={c} {...(olu ? {} : { onFix: (x: CharacterIssue) => props.onEdit(c, x) })} rest={oda ? <>{rest}{oda}</> : rest}>
                 {!olu && <button onClick={() => props.onEdit(c)}>{L.common.edit}</button>}
