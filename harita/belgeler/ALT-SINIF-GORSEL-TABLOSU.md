@@ -2,7 +2,7 @@
 
 `npm run efekt-tablosu` üretir (`scripts/buyu-efekt-tablosu.mjs`, kurallar `scripts/lib/buyu-efekt.mjs` `ILKEL_GORSEL`); elle düzenlenmez. Salt okuma. Paket metni (açıklama) yazılmaz: yalnız kimlik, ad, sınıf/alt sınıf, seviye, ilkel türü, aile ve sayı.
 
-**Ek paket bu kopyada yok** (`icerik/` gitignore). Ek paket satırları yerine kurgusal fikstürler (`tests/fixtures/paket-*.json`, 14 dosya) kullanıldı; ilkel → görsel eşlemesi (2. bölüm) gerçek paket için de aynıdır. Gerçek 97 alt sınıf / 395 özellik için yerelde `npm run efekt-tablosu -- icerik` çalıştırın: yerel sonuç git dışı `ALT-SINIF-GORSEL-TABLOSU.yerel.md`'ye yazılır (bu belge yerel paket verisi taşımaz). Beklenen dağılım için `harita/belgeler/PAKET-DURUM.md` (yerelde üretilir).
+**Ek paket bu kopyada yok** (`icerik/` gitignore). Ek paket satırları yerine kurgusal fikstürler (`tests/fixtures/paket-*.json`, 16 dosya) kullanıldı; ilkel → görsel eşlemesi (2. bölüm) gerçek paket için de aynıdır. Gerçek 97 alt sınıf / 395 özellik için yerelde `npm run efekt-tablosu -- icerik` çalıştırın: yerel sonuç git dışı `ALT-SINIF-GORSEL-TABLOSU.yerel.md`'ye yazılır (bu belge yerel paket verisi taşımaz). Beklenen dağılım için `harita/belgeler/PAKET-DURUM.md` (yerelde üretilir).
 
 **Durum:** hazır (özel bağlı efekt var), genel (yedek/varsayılan görsel), eksik (görsel yok, gerekir), gerekmez (pasif sayı/beceri/kaynak; günlük ve kart yeter), planlı/hikâye (savaşta etkisi yok). Özelliğin durumu ilkellerinin en kötüsü (gerekmez sayılmaz).
 
@@ -15,7 +15,7 @@ Kaynaklar: çekirdek 12 = SRD 5.2.1 alt sınıfları (Görev AS2: uygulamada dı
 | SRD çekirdek | 12 | 58 | 2 | 1 | 4 | 51 | 0 |
 | imza | 12 | 78 | 7 | 7 | 18 | 46 | 0 |
 | imza (Karadul) | 1 | 6 | 2 | 3 | 1 | 0 | 0 |
-| kurgusal fikstür | 47 | 177 | 19 | 39 | 68 | 49 | 2 |
+| kurgusal fikstür | 49 | 179 | 19 | 41 | 67 | 50 | 2 |
 
 ### Aile özeti (aynı aile tek satır)
 
@@ -30,8 +30,8 @@ Kaynaklar: çekirdek 12 = SRD 5.2.1 alt sınıfları (Görev AS2: uygulamada dı
 | Silah parıltısı (smite, büyülü silah) (`silah`) | 8 | 7 | E2 + kod | karadul-cemberi/widow-venom, kanca-muhafizi/kurtulus-vurusu, denge-muhafizi/yan-vurus, tunc-kalkan/buyulu-yumruk, tunc-kalkan/dev-avcisi, demir-nobet/pusu-oncusu, ruzgar-kartali/firtina-oku, bag-muhafizi/kilic-bagi |
 | Dönüşüm flaşı ve büyüme halkası (`donusum`) | 5 | 5 | E2 | karadul-cemberi/spider-shape, demir-siper/uzun-kol, kehribar-nobetci/dev-boyu, kul-cagirani/kul-kiligi, safak-bekcisi/safak-bicimi |
 | Kanat / havalanma (`kanat`) | 5 | 2 | E2 | ruzgar-kartali/kanat-cirpisi, bulut-yolcusu/kalici-kanat, bulut-yolcusu/kisa-kanat, bulut-yolcusu/suzulme, bulut-yolcusu/kirik-kanat |
-| Hasarsız alan büyüsüne alan patlaması (`alan-turu`) | 4 | 4 | kod | circle-of-the-land/lands-aid, imza_dunganga/call, imza_astrolog/comet, sarsinti-yolu/sarsinti-dalgasi |
 | Diriltme / durum temizleme (`diriltme`) | 4 | 4 | kod | imza_imparator/undying-throne, imza_geride_kalan/risen-from-ashes, ocak-bekcisi/son-hamle, safak-bekcisi/son-isik |
+| Hasarsız alan büyüsüne alan patlaması (`alan-turu`) | 3 | 3 | kod | circle-of-the-land/lands-aid, imza_dunganga/call, imza_astrolog/comet |
 | Zemin kutuları (kalıcı büyü alanı dokusu) (`zemin-kutu`) | 2 | 2 | E2 + Gemini | circle-of-the-land/natures-sanctuary, imza_harita/rewrite-the-ground |
 | Görme büyüsü göz parıltısı (`goz`) | 2 | 2 | kod | karadul-cemberi/web-sense, tunc-kalkan/tunc-goz |
 | Jeton parıltısı / ana hatları (CSS) (`parilti-css`) | 1 | 1 | kod | demir-siper/duvar-yuruyusu |
@@ -101,7 +101,7 @@ Ek paket ilkelleri (`src/content/ilkelSema.ts`) ve imza/SRD verisinden türetile
 | silahBagi | eksik | — | `silah` |
 | vertigo | genel | alan-kuvvet / isinlan (satıra göre) | — |
 | vertigoKontrol | gerekmez | — | — |
-| alanKurtulma | eksik | — | `alan-turu` |
+| alanKurtulma | genel | alan efekti (area_used; hasar türü ve şekle göre) | — |
 | canCal | hazır | iyilestir-kucuk/buyuk | — |
 | surekliHasar | genel | hasar şeridi (ateş/soğuk/asit/zehir) | `tek-hedef` |
 | vahsiSekil | genel | jeton biçime döner (geçiş yok) | `donusum` |
@@ -110,6 +110,11 @@ Ek paket ilkelleri (`src/content/ilkelSema.ts`) ve imza/SRD verisinden türetile
 | elementSec | gerekmez | — | — |
 | beceriBonusu | gerekmez | — | — |
 | kritik | hazır | kritik-vurus | — |
+| buyuKaldir | gerekmez | — | — |
+| hucum | genel | itme-toz + hasar şeridi | — |
+| sicrayisSaldirisi | hazır | darbe-<silah> | — |
+| ilkDarbe | gerekmez | — | — |
+| kritikYap | hazır | kritik-vurus | — |
 | duvarCizili | hazır | duvar-cizili | — |
 | zeminAlan | genel | yer-tutucu (.spell-zone) | `zemin-kutu` |
 | pasif | gerekmez | — | — |
@@ -273,7 +278,7 @@ Ek paket ilkelleri (`src/content/ilkelSema.ts`) ve imza/SRD verisinden türetile
 | druid | karadul-cemberi | web-sense | Ağ Duyusu | 10 | algi | eksik | — | `goz` |
 | druid | karadul-cemberi | final-kiss | Son Öpücük | 14 | hasar | genel | `hasar şeridi (ateş/soğuk/asit/zehir)` | `tek-hedef` |
 
-### kurgusal fikstür (47 alt sınıf, 177 özellik)
+### kurgusal fikstür (49 alt sınıf, 179 özellik)
 
 | Sınıf | Alt sınıf | Özellik | Ad | Sv | İlkeller | Durum | Bugünkü anahtar | Eksik aile |
 |---|---|---|---|---|---|---|---|---|
@@ -299,6 +304,8 @@ Ek paket ilkelleri (`src/content/ilkelSema.ts`) ve imza/SRD verisinden türetile
 | rogue | yakinda-sinayici | sessiz-adim | Sessiz Adım | 3 | gizliKal | eksik | `bilinmeyen ilkel gizliKal` | — |
 | rogue | yakinda-sinayici | son-darbe | Son Darbe | 3 | aniOlum | eksik | `bilinmeyen ilkel aniOlum` | — |
 | ranger | bumerang-sinayici | donen-atis | Dönen Atış | 3 | bumerang | eksik | `bilinmeyen ilkel bumerang` | — |
+| ranger | esya-sinayici-211 | esya-isi | Eşya İşi | 3 | buyuKaldir | gerekmez | — | — |
+| ranger | esya-sinayici-212 | esya-isi | Eşya İşi | 3 | hucum, sicrayisSaldirisi, kritikYap, ilkDarbe | genel | `itme-toz + hasar şeridi`, `darbe-<silah>`, `kritik-vurus` | — |
 | fighter | titan-yolcusu | titan-cagrisi | Titan Çağrısı | 3 | cagir | genel | `cagir-portal (varsayılan)` | `cagir-renk` |
 | fighter | titan-yolcusu | yaban-cagrisi | Yaban Çağrısı | 3 | cagir | genel | `cagir-portal (varsayılan)` | `cagir-renk` |
 | fighter | denge-muhafizi | denge-havuz | Denge Havuz | 3 | kaynak | gerekmez | — | — |
@@ -341,7 +348,7 @@ Ek paket ilkelleri (`src/content/ilkelSema.ts`) ve imza/SRD verisinden türetile
 | sorcerer | tas-kani | yogunluk | yogunluk | 1 | koruma, buyuDegisimi | genel | `koruma-* (etki alanı eşleşirse)`, `büyünün efekti` | `ikon-ok` |
 | fighter | taktik-zar | taktik-havuz | taktik-havuz | 3 | kaynak | gerekmez | — | — |
 | fighter | taktik-zar | taktik | taktik | 3 | zarHavuzu | eksik | — | `ikon-ok` |
-| barbarian | sarsinti-yolu | sarsinti-dalgasi | sarsinti-dalgasi | 3 | kaynak, alanKurtulma | eksik | — | `alan-turu` |
+| barbarian | sarsinti-yolu | sarsinti-dalgasi | sarsinti-dalgasi | 3 | kaynak, alanKurtulma | genel | `alan efekti (area_used; hasar türü ve şekle göre)` | — |
 | barbarian | sarsinti-yolu | tas-yankisi | tas-yankisi | 6 | tasYankisi | eksik | `bilinmeyen ilkel tasYankisi` | — |
 | wizard | kivilcim-okulu | kivilcim-havuz | kivilcim-havuz | 3 | kaynak | gerekmez | — | — |
 | wizard | kivilcim-okulu | kivilcim | kivilcim | 3 | gucDeposu | eksik | — | `isaret-bag` |

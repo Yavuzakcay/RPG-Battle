@@ -2,6 +2,16 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## METIN-SON: turda tek tepki, harcanmış yuva, temiz yazılar (2026-12-26; kural sürümü 213, kayıt sürümü aynı)
+
+- **Turda tek tepki (213):** büyü saldırısında Shield, Uncanny Dodge gibi bir isabet tepkisini kullanan hedef, aynı hasarda ikinci bir tepki (Stone's Endurance…) veremez. Tepki tutmasa da hak gitmiştir. Silah saldırısında 113'ten beri böyleydi.
+- **Harcanmış yuva (213):** Uzman Kahin, Wild Resurgence ve Nature Magician da yalnız harcanmış bir yuvayı geri verir (kullanıcı kararı; eşyalarda 208). Harcanmış uygun yuva yoksa düğme nedeniyle soluk durur, hak ve kullanım harcanmaz. Nature Magician tam o seviyeyi ister (2 kullanım = 4. seviye). **SRD farkı:** SRD 5.2.1 Wild Resurgence ve Nature Magician için "yeni bir yuva verir" der; Uzman Kahin'de zaten "harcanmış" yazar.
+- **Yazılar:** oyuncunun okuduğu yerlerdeki görev adları, sürüm numaraları ve dosya adları temizlendi: Fırtına Kanadı Pelerini'ndeki "U1a", Game Master kural paneli (15 yüzey kuralının İngilizcesi de gerçek açıklama oldu), ev kuralları, Serüven anahtarları, yapay zekâ zorluğu, yedi motor metni. Kilit testi `src/i18n/gelistiriciIzi.test.ts`; kart testi kısa görev kodlarını da yakalar.
+- **Kısa alanlar:** katalog kartının uyum koşulu, yuva, bonus, hasar, menzil ve taban alanları İngilizcede İngilizce (`data/katalog-en.json` `kisa`, 243 yazı); taban silahta kimlik yerine adı yazar ("greatsword" → Greatsword). "Riskler" ve "Kimler kullanamaz" paragrafları hâlâ yalnız Türkçe.
+- **ⓘ kartı:** kurtarma tutarsa ne olduğu Heat Metal, Ray of Enfeeblement, Gust of Wind, Eyebite, Flesh to Stone ve Irresistible Dance'te de yazar; test kurtarmalı her büyüyü sınar. Öbür büyülerin yazısı değişmedi.
+- **Belge:** görsel tablosunda `alanKurtulma` "eksik" değil "genel" (alan efektini `area_used` olayıyla çiziyor); 211 ve 212'nin beş yeni ilkeli de tabloya eklendi.
+- Testler `src/battle/metinSon.test.ts`, `src/dungeondex/gucEn.test.ts`, `src/ui/bilgi/kart.test.tsx`; regresyon `src/sim/metinSonRegresyon.test.ts` (213 = 212; dört harita 5 ft, Orman 3 ft).
+
 ## METIN-DUZELT PR I: katalog eşyalarının İngilizcesi (2026-12-26; yalnız metin, sürümler aynı)
 
 - **Kapsam (kullanıcı kararı):** İngilizcesi olmayan 1.084 güç (67 ayrı oyuncu notuyla) ve 492 tanıtım yazısı çevrildi, #305 ile gelen 18 çalgı ve bir güç de eklendi; katalogun bütün güçleri (1.184) artık iki dilde. Türkçe metinlere dokunulmadı.

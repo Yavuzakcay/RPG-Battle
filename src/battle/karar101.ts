@@ -96,7 +96,7 @@ export function grappleHands(state: BattleState, actor: Combatant, option: Attac
 
 /** "You can release the creature at any time (no action required)": eylemsiz bırakma (olay `grapple_ended` `released`). */
 export function releaseGrappleEvents(state: BattleState, actor: Combatant, targetId: string): { ok: true; events: BattleEvent[] } | { ok: false; error: string } {
-  if (!karar101On(state)) return { ok: false, error: 'Yakalamayı bırakma 101+ savaşta.' };
+  if (!karar101On(state)) return { ok: false, error: 'Yakalamayı bırakma bu savaşta yok (savaş eski kurallarla başladı).' };
   const t = state.combatants[targetId];
   if (!t || t.grapple?.by !== actor.id || !t.conditions.includes('Grappled')) return { ok: false, error: 'Bu yaratığı tutmuyorsun.' };
   return { ok: true, events: [{ type: 'grapple_ended', targetId, reason: 'released' }] };
@@ -123,7 +123,7 @@ export function shieldToggleProblem(state: BattleState, actor: Combatant): strin
  * your Speed is 0." Yapay zekâ kullanmaz. Sorun ya da olay.
  */
 export function dropProneEvents(state: BattleState, actor: Combatant, speedHexes: number): { ok: true; events: BattleEvent[] } | { ok: false; error: string } {
-  if (!karar101On(state)) return { ok: false, error: 'Yere yatma komutu 101+ savaşta.' };
+  if (!karar101On(state)) return { ok: false, error: 'Yere yatma bu savaşta yok (savaş eski kurallarla başladı).' };
   if (actor.conditions.includes('Prone')) return { ok: false, error: 'Zaten yerde (Prone).' };
   if (speedHexes <= 0) return { ok: false, error: 'Hızı 0: yere yatamaz.' };
   return { ok: true, events: [{ type: 'condition_changed', targetId: actor.id, condition: 'Prone', present: true, reason: 'drop_prone' }] };

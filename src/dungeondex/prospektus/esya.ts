@@ -7,7 +7,7 @@
  */
 import { isStone, stoneHostKinds } from '../../rules/sockets';
 import { itemTone } from '../../rules/itemWorks';
-import { gucYazisi } from '../../ui/trDesc';
+import { gucYazisi, kisaYazi } from '../../ui/trDesc';
 import { aciklamaOf, armor, isMagicItem, items, katalogMonsters, trAciklama, weapons } from '../../data';
 import type { Armor, Item, Monster, Weapon } from '../../data';
 import type { Lang, Strings } from '../../i18n';
@@ -143,7 +143,9 @@ export function esyaProspektus(id: string, L: ProStrings, lang: Lang): ProSectio
     // Görev KATALOG-1: özgün katalog eşyası. Bölümler PDF'ten birebir (`Item.katalog`); her güç durum etiketiyle.
     const it = hit.item;
     const k = it.katalog!;
-    const T = true;
+    const kisa = (s: string | undefined) => kisaYazi(s, lang);
+    // Taban silahta kimlik (`greatsword`): kartta adı yazar.
+    const taban = weapons.find((w) => w.id === k.taban)?.name ?? kisa(k.taban);
     S.ne.push(...(tr && k.ozetEn ? [{ text: k.ozetEn }] : par(k.ozet)));
     // Görev MUHUR-TASI-PROSPEKTUS: Mühür taşı = taşa hapsedilmiş Mühür Ruhu (yalnız bilgi). Ruh ve kademe tek kaynaktan
     // (`data/bosslar-muhur.json` `ganimet`; `loadMonsters` doldurur), paragraf `aciklamalar-tr/en.json` `muhurTasi`.
@@ -161,22 +163,22 @@ export function esyaProspektus(id: string, L: ProStrings, lang: Lang): ProSectio
       const g = gucYazisi(o, lang);
       S.nasil.push({ label: `${g.ad} · ${L.katDurum[o.durum] ?? o.durum}`, text: g.metin, trOnly: (tr && g.tr) || undefined });
     }
-    S.etken.push(...row(L.l.category, k.yuva, T));
+    S.etken.push(...row(L.l.category, kisa(k.yuva)));
     // Görev KATALOG-GUC-TAM D: mühür taşı yuvaya takılır (gevşek taş etkisiz; `src/rules/sockets.ts`).
     if (isStone(id)) S.etken.push(...row(L.muhur.socket, stoneHostKinds(id).map((h) => L.muhur.hosts[h] ?? h).join(', ')));
     S.etken.push(...row(L.l.rarity, L.katNadirlik[k.nadirlik] ?? k.nadirlik));
-    if (it.attunement) S.etken.push(...row(L.l.attune, k.uyumKosulu ? `${L.v.attune} (${k.uyumKosulu})` : L.v.attune, !!k.uyumKosulu));
-    S.etken.push(...row(L.l.bonus, k.bonus, T));
+    if (it.attunement) S.etken.push(...row(L.l.attune, k.uyumKosulu ? `${L.v.attune} (${kisa(k.uyumKosulu)})` : L.v.attune));
+    S.etken.push(...row(L.l.bonus, kisa(k.bonus)));
     // Görev MORA-CUBBE-VE-DENGE: verideki AC ve giyme şartı iki dilde (PDF metni yukarıda yalnız Türkçe).
     if (it.effects.unarmoredBase) S.etken.push(...row(L.l.ac, L.v.unarmoredBase(it.effects.unarmoredBase)));
     if (it.effects.acBonus) S.etken.push(...row(L.l.ac, L.v.armor(it.effects.acBonus)));
     if (it.requires) S.kimler.push(...row(L.l.requires, L.v.requires((L.ab[it.requires.ability] ?? it.requires.ability).toUpperCase(), it.requires.min)));
-    S.etken.push(...row(L.l.damage, k.hasar, T));
-    S.etken.push(...row(L.l.range, k.menzil, T));
+    S.etken.push(...row(L.l.damage, kisa(k.hasar)));
+    S.etken.push(...row(L.l.range, kisa(k.menzil)));
     if (k.silahOzellikleri?.length) S.etken.push(...row(L.l.props, k.silahOzellikleri.join(', ')));
     S.etken.push(...row(L.l.mastery, k.ustalik));
-    S.etken.push(...row(L.l.base, k.taban));
-    S.etken.push(...row(L.l.baseDiff, k.tabanFarki, T));
+    S.etken.push(...row(L.l.base, taban));
+    S.etken.push(...row(L.l.baseDiff, kisa(k.tabanFarki)));
     if (it.charges) S.etken.push(...row(L.l.charges, String(it.charges)));
     S.risk.push(...par(k.riskler));
     S.kimler.push(...par(k.kimlerKullanamaz));

@@ -93,6 +93,26 @@ describe('sayılar menüyle aynı, bedel ve kurtarma motordan', () => {
     expect(deger(hold, K().kons)).toHaveLength(1);
     expect(deger(kartOf(st, a, { tur: 'buyu', spell: buyu('Ice Knife') }), L().save!)[1]).toBe(K().ekYok);
   });
+  it('kurtarma tutunca (METIN-SON): kurtarmalı her büyüde sonuç yazar; altı özel büyü iki dilde', async () => {
+    const s0 = savas('wizard', 17), adlar = spells.filter((x) => x.level > 0).map((x) => x.name);
+    const a = { ...s0.a, spellNames: adlar, spellSlots: s0.a.spellSlots.map((n) => Math.max(n, 1)) };
+    const st = { ...s0.st, combatants: { ...s0.st.combatants, a } };
+    const sonuc = (ad: string) => deger(kartOf(st, a, { tur: 'buyu', spell: buyu(ad) }), L().save!)[1];
+    const OZEL: Array<[string, string, string]> = [
+      ['Heat Metal', 'kurtarma tutarsa yalnız hasarı alır', 'takes only the damage on a successful save'],
+      ['Ray of Enfeeblement', 'kurtarma tutarsa yalnız sonraki saldırısı dezavantajlı olur (senin sonraki turunun başına dek)', 'on a successful save, only its next attack has Disadvantage (until the start of your next turn)'],
+      ['Gust of Wind', 'kurtarma tutarsa itilmez', 'not pushed on a successful save'],
+      ['Eyebite', 'kurtarma tutarsa etkilenmez', 'no effect on a successful save'],
+      ['Flesh to Stone', 'kurtarma tutarsa yalnız hızı 0 olur (senin sonraki turunun başına dek)', 'on a successful save, only its Speed is 0 (until the start of your next turn)'],
+      ['Irresistible Dance', 'kurtarma tutarsa yalnız hızı 0 olur (kendi sonraki turunun sonuna dek)', 'on a successful save, only its Speed is 0 (until the end of its next turn)'],
+    ];
+    expect(OZEL.map(([ad]) => sonuc(ad))).toEqual(OZEL.map((x) => x[1]));
+    // Kurtarma satırı olup sonucu yazmayan büyü kalmadı.
+    const eksik = spells.filter((x) => { const d = deger(kartOf(st, a, { tur: 'buyu', spell: x }), L().save!); return d.length === 1; }).map((x) => x.name);
+    expect(eksik).toEqual([]);
+    await setLang('en'); await ensureLang();
+    expect(OZEL.map(([ad]) => sonuc(ad))).toEqual(OZEL.map((x) => x[2]));
+  });
   it('bitmiş güçte de açılır: neden, 0/2 ve ne zaman dolduğu', () => {
     const { st, a } = savas('paladin', 7);
     const f = a.features!.find((x) => x.key === 'paladin:channel-divinity')!;

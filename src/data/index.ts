@@ -203,10 +203,12 @@ export function loadEnMonsterDescriptions(): Promise<void> {
   return enMonsterLoading;
 }
 /**
- * Görev METIN-DUZELT PR I: katalog eşyalarının İngilizcesi (`data/katalog-en.json`; tanıtım yazısı ve güçler). Yalnız ekran metni:
+ * Görev METIN-DUZELT PR I: katalog eşyalarının İngilizcesi (`data/katalog-en.json`; tanıtım yazısı, güçler, kısa alanlar). Yalnız ekran metni:
  * ayrı parça, yalnız İngilizcede iner (`loadDescriptions`). Eşyalar ile metin hangi sırayla gelirse gelsin bağlanır.
  */
 let katalogEn: Record<string, { ozet?: string; gucler: Record<string, NonNullable<KatalogOzellik['en']>> }> | null = null;
+/** Görev METIN-SON: kartın kısa alanları (uyum koşulu, yuva, bonus, hasar, menzil, taban farkı): Türkçesi → İngilizcesi. */
+export const katalogKisaEn: Record<string, string> = {};
 function katalogEnBagla(): void {
   if (!katalogEn) return;
   for (const { id, katalog: k } of items) {
@@ -216,7 +218,7 @@ function katalogEnBagla(): void {
     for (const o of k.ozellikler) if (e.gucler[o.ad]) o.en = e.gucler[o.ad];
   }
 }
-const loadKatalogEn = (): Promise<void> => import('../../data/katalog-en.json').then((m) => { katalogEn = m.default.esyalar as unknown as typeof katalogEn; katalogEnBagla(); });
+const loadKatalogEn = (): Promise<void> => import('../../data/katalog-en.json').then((m) => { katalogEn = m.default.esyalar as unknown as typeof katalogEn; Object.assign(katalogKisaEn, m.default.kisa); katalogEnBagla(); });
 /**
  * Görev HAFIF-ACILIS: bir dilin açıklamaları ve büyü betimlemeleri (canavar hariç). `loadClassData` seçili dilinkini yükler; dil
  * değişince `setLang` ötekini burada bekler, iki dili birden gösteren Dungeondex ikisini de ister.

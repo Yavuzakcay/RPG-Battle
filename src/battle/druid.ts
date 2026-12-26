@@ -49,6 +49,7 @@ import { turnKey } from './economy';
 import { resourceLeft, type AttackOption, type BattleEvent, type BattleState, type Combatant, type ShapeStats, type UsableFeature } from './types';
 import { hexToFt } from '../rules/hexScale';
 import { uzak166 } from './mesafe166';
+import { metinSonOn, seviyeHarcanmis } from './metinSonSurum';
 
 const crValue = (cr: string) => (cr.includes('/') ? Number(cr.split('/')[0]) / Number(cr.split('/')[1]) : Number(cr));
 
@@ -248,6 +249,9 @@ function polymorphOver(c: Combatant): boolean {
   return !!c.shape?.polymorph && ((c.tempHp ?? 0) <= 0 || !c.effects?.some((e) => e.polymorph));
 }
 
+/** METIN-SON (213+): kullanım yalnız harcanmış yuvaya çevrilir. */
+const HARCANMAMIS = (level: number): string => `Harcanmış ${level}. seviye büyü yuvan yok.`;
+
 /** Wild Resurgence: `toShape` (kullanım yoksa en düşük slotla, turda bir) ya da `toSlot` (kullanımla 1. seviye slot, uzun dinlenmede bir). */
 export function executeWildResurgence(state: BattleState, actor: Combatant, mode: 'toShape' | 'toSlot' | 'magician', uses = 1): CommandResult {
   const f = wildShapeFeature(actor);
@@ -259,6 +263,7 @@ export function executeWildResurgence(state: BattleState, actor: Combatant, mode
     const n = Math.max(1, Math.min(4, Math.floor(uses)));
     if (n > left) return fail(`${n} Wild Shape kullanımı gerekli (${left} var).`);
     if (resourceLeft(actor, 'natureMagician') <= 0) return fail('Bu dinlenmede kullanıldı.');
+    if (metinSonOn(state) && !seviyeHarcanmis(actor, Math.min(9, 2 * n))) return fail(HARCANMAMIS(Math.min(9, 2 * n)));
     return finish(state, [{ type: 'feature_used', actorId: actor.id, feature: f.resource, remaining: left - n },
       { type: 'feature_used', actorId: actor.id, feature: 'natureMagician', remaining: resourceLeft(actor, 'natureMagician') - 1 },
       { type: 'slot_created', actorId: actor.id, level: Math.min(9, 2 * n) }]);
@@ -276,6 +281,7 @@ export function executeWildResurgence(state: BattleState, actor: Combatant, mode
   }
   if (left <= 0) return fail('Wild Shape kullanımı yok.');
   if (resourceLeft(actor, 'wildResurgence') <= 0) return fail('Bu dinlenmede kullanıldı.');
+  if (metinSonOn(state) && !seviyeHarcanmis(actor, 1)) return fail(HARCANMAMIS(1));
   return finish(state, [{ type: 'feature_used', actorId: actor.id, feature: f.resource, remaining: left - 1 },
     { type: 'feature_used', actorId: actor.id, feature: 'wildResurgence', remaining: resourceLeft(actor, 'wildResurgence') - 1 },
     { type: 'slot_created', actorId: actor.id, level: 1 }]);
