@@ -472,7 +472,8 @@ export const ILKEL_GORSEL = {
   vertigo: { durum: 'genel', aile: null, anahtar: 'alan-kuvvet / isinlan (satıra göre)' },
   vertigoKontrol: { durum: 'gerekmez', aile: null, anahtar: '' },
   // Kural sürümü 113–199 ilkelleri. `saldiriEtkisi` pasif saldırı zarı kipi/bonusu (`paket/p136.ts` `attackMods136`): olay ve süren etki yok.
-  alanKurtulma: { durum: 'eksik', aile: 'alan-turu', anahtar: '' },
+  // `area_used` olayı (`paket/p113.ts`): Dragonborn nefesi ve canavar alanlarıyla aynı yoldan çizilir (`fxPlan.ts`), hasar türüne göre.
+  alanKurtulma: { durum: 'genel', aile: null, anahtar: 'alan efekti (area_used; hasar türü ve şekle göre)' },
   canCal: { durum: 'hazır', aile: null, anahtar: 'iyilestir-kucuk/buyuk' },
   surekliHasar: { durum: 'genel', aile: 'tek-hedef', anahtar: 'hasar şeridi (ateş/soğuk/asit/zehir)' },
   vahsiSekil: { durum: 'genel', aile: 'donusum', anahtar: 'jeton biçime döner (geçiş yok)' },
@@ -481,6 +482,12 @@ export const ILKEL_GORSEL = {
   elementSec: { durum: 'gerekmez', aile: null, anahtar: '' },
   beceriBonusu: { durum: 'gerekmez', aile: null, anahtar: '' },
   kritik: { durum: 'hazır', aile: null, anahtar: 'kritik-vurus' },
+  // 211 ve 212 ilkelleri: koşuda sürükleme (itme tozu + hasar şeridi), sıçrayış vuruşları (vuruşun kendi efekti), kritiğe çevirme, hasar azaltma, büyü kaldırma.
+  buyuKaldir: { durum: 'gerekmez', aile: null, anahtar: '' },
+  hucum: { durum: 'genel', aile: null, anahtar: 'itme-toz + hasar şeridi' },
+  sicrayisSaldirisi: { durum: 'hazır', aile: null, anahtar: 'darbe-<silah>' },
+  ilkDarbe: { durum: 'gerekmez', aile: null, anahtar: '' },
+  kritikYap: { durum: 'hazır', aile: null, anahtar: 'kritik-vurus' },
   duvarCizili: { durum: 'hazır', aile: null, anahtar: 'duvar-cizili' },
   zeminAlan: { durum: 'genel', aile: 'zemin-kutu', anahtar: 'yer-tutucu (.spell-zone)' },
   pasif: { durum: 'gerekmez', aile: null, anahtar: '' },

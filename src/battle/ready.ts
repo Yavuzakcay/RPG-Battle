@@ -77,7 +77,7 @@ const responseLabel = (r: ReadyResponse): string =>
 
 /** Hazırlığın neden kurulamadığı (yoksa null): sürüm, harita, tetik, yanıt. Kapılar (sıra, eylem, Incapacitated, binek, beden) `commands.ts`'te. */
 export function readyProblem(state: BattleState, actor: Combatant, cmd: Extract<Command, { type: 'ready' }>): string | null {
-  if (!readyOn(state)) return 'Hazırla bu kural sürümünde yok (sürüm 90 ve üstü).';
+  if (!readyOn(state)) return 'Hazırla bu savaşta yok (savaş eski kurallarla başladı).';
   if (!state.map || !actor.pos) return 'Hazırla yalnızca haritalı savaşta.';
   if (actor.offFloor) return `${actor.name} haritada değil: hazırlanamaz.`;
   if (actor.readied) return 'Zaten hazırlanmış bir eylem var.';
@@ -106,7 +106,7 @@ export function readyProblem(state: BattleState, actor: Combatant, cmd: Extract<
     }
   } else if ((ACTION_KINDS as readonly string[]).includes(r.kind)) {
     // Görev KARAR104-KALAN A9 (104+): eylem yanıtları.
-    if (!karar104On(state)) return 'Bu yanıt bu kural sürümünde yok (sürüm 104 ve üstü).';
+    if (!karar104On(state)) return 'Bu yanıt bu savaşta yok (savaş eski kurallarla başladı).';
     if (r.kind === 'dash' && (!isInside(r.to, size) || sameHex(r.to, actor.pos))) return 'Hareket hedefini seç.';
     if (r.kind === 'utilize' && !state.map.objects?.some((o) => o.id === r.objectId)) return 'Kullanılacak nesneyi seç.';
   } else if (r.kind === 'move') {

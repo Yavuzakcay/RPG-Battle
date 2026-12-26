@@ -48,7 +48,7 @@ describe('KATALOG-1 altyapısı', () => {
     expect(nasil[1]!.text).toContain('2d6 psişik');
     const etken = pro.find((s) => s.key === 'etken')!.rows.map((r) => r.text);
     expect(etken).toContain(L.katNadirlik.cokNadir);
-    expect(etken).toContain('greatsword');
+    expect(etken).toContain('Greatsword');
     expect(pro.find((s) => s.key === 'maliyet')!.rows[0]!.text).toBe('8500 GP');
     const durum = pro.find((s) => s.key === 'durum')!;
     expect(durum.badge?.tone).toBe('part');

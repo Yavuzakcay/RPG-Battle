@@ -40,6 +40,7 @@ import { areaOriginFt, areaReachesAltitude } from './altitude';
 import { airPoint } from './airArea';
 import { katmanOn } from './heights';
 import { damageEffects } from './damage-effects';
+import { tepkisiBitti } from './metinSonSurum';
 import { attackEffect, saveMode, timedCondition } from './durations';
 import { immuneToAll, saveDice, withoutLr } from './effectDice';
 import { yz119On } from './yz119Surum';
@@ -304,13 +305,13 @@ export function areaSaveEvents(state: BattleState, actor: Combatant, pick0: Area
       rollTag(rng, { by: t.id }));
     const amount = saveDamage(t, save.ability, r.success, damage.total, !!save.halfOnSave);
     // Kuyruk 19 (11–20): Superior Hunter's Defense alan hasarında da (SRD "hasar aldığında"): tepkiyle o türe direnç.
-    const shd = amount > 0 && !save.direncYokSay ? hunterDefenseEvents(current, t, actor.id, save.damageType) : [];
+    const shd = amount > 0 && !save.direncYokSay ? hunterDefenseEvents(current, tepkisiBitti(current, t, r.extra), actor.id, save.damageType) : [];
     const profIn = profileIn(state, t, !!save.fromSpell, actor);
     const profGercek = save.direncYokSay ? direncsizProfil(profIn, t) : profIn;
     const prof0 = save.herZayiflik ? herZayiflikProfili(profGercek, save.damageType) : profGercek;
     const prof = shd.length && save.damageType ? { ...prof0, resistances: [...prof0.resistances, save.damageType] } : prof0;
     const adj = amount > 0 ? adjustDamage(amount, save.damageType, prof) : { amount: 0, note: null };
-    const fx = damageEffects(t, adj.amount, save.damageType ?? '', false, rng, undefined, tekParca(amount, adj.amount, save.damageType ?? ''));
+    const fx = damageEffects(tepkisiBitti(shd.length ? applyEvents(current, shd) : current, t, r.extra), adj.amount, save.damageType ?? '', false, rng, undefined, tekParca(amount, adj.amount, save.damageType ?? ''));
     const ev: BattleEvent = {
       type: 'save_resolved', actorId: actor.id, targetId: t.id, label: save.label,
       ability: save.ability, dc: save.dc, mode, reasons: reasons.map((x) => x.reason),

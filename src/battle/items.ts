@@ -20,6 +20,7 @@ import { adjustDamage } from '../rules/damage';
 import { rollDice, rollTag, type Rng } from '../rules/dice';
 import { damageProfile, fail, finish, isTargetable, type CommandResult } from './common';
 import { damageEffects } from './damage-effects';
+import { tepkisiBitti } from './metinSonSurum';
 import { saveMode } from './durations';
 import { saveDice } from './effectDice';
 import { globalRule } from './ruleControl';
@@ -96,7 +97,7 @@ export function executeUseItem(state: BattleState, actor: Combatant, itemId: str
       const d = rollDice(u.damage, rollTag(rng, { kind: 'damage' }));
       const raw = save?.success && !t99 ? Math.floor(d.total / 2) : d.total;
       const adj = adjustDamage(raw, u.damageType, damageProfile(t));
-      const fx = damageEffects(t, adj.amount, u.damageType ?? '', false, rng);
+      const fx = damageEffects(tepkisiBitti(state, t, save?.extra), adj.amount, u.damageType ?? '', false, rng);
       events.push({ type: 'effect_tick', targetId: t.id, effectId: `item:${itemId}`, name: it.name, damageRolls: d.rolls, appliedDamage: adj.amount, damageType: u.damageType ?? '', targetHpAfter: fx.hpAfter, effects: fx.effects });
       if (save?.success) return finish(state, events);
     }
@@ -136,7 +137,7 @@ export function executeUseItem(state: BattleState, actor: Combatant, itemId: str
   const typeOk = !u.vs || u.vs.includes((t.creatureType ?? '').toLowerCase());
   const d = !save.success && u.damage && typeOk ? rollDice(u.damage, rollTag(rng, { kind: 'damage', by: actor.id })) : { rolls: [] as number[], total: 0 };
   const adj = d.total > 0 ? adjustDamage(d.total, u.damageType, damageProfile(t)) : { amount: 0, note: null };
-  const fx = damageEffects(t, adj.amount, u.damageType ?? '', false, rng, undefined, tekParca(d.total, adj.amount, u.damageType));
+  const fx = damageEffects(tepkisiBitti(state, t, save.extra), adj.amount, u.damageType ?? '', false, rng, undefined, tekParca(d.total, adj.amount, u.damageType));
   events.push({
     type: 'save_resolved', actorId: actor.id, targetId: t.id, label: it.name, ability: u.save, dc, mode: 'normal', reasons: [],
     d20: save.d20?.rolls ?? [], natural: save.d20?.kept ?? null, total: save.total, success: save.success,

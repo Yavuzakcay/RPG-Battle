@@ -12801,7 +12801,7 @@
     "tr": "Köz Parfüm Şişesi",
     "nadirlik": "nadir",
     "tur": "silah",
-    "yuva": "Basit silah (simya şişesi",
+    "yuva": "Basit silah (simya şişesi)",
     "fiyatGp": 1400,
     "taban": "dart",
     "tabanFarki": "SRD karşılığı yok: 1d6 ateş, 15 ft, Finesse/Light",
@@ -12916,7 +12916,7 @@
     "tr": "Yıldırım Parfüm Şişesi",
     "nadirlik": "nadir",
     "tur": "silah",
-    "yuva": "Basit silah (simya şişesi",
+    "yuva": "Basit silah (simya şişesi)",
     "fiyatGp": 1450,
     "taban": "dart",
     "tabanFarki": "SRD karşılığı yok: 1d6 yıldırım, 15 ft, Finesse/Light",
@@ -13028,7 +13028,7 @@
     "tr": "Ayaz Parfüm Şişesi",
     "nadirlik": "olagandisi",
     "tur": "silah",
-    "yuva": "Basit silah (simya şişesi",
+    "yuva": "Basit silah (simya şişesi)",
     "fiyatGp": 480,
     "taban": "dart",
     "tabanFarki": "SRD karşılığı yok: 1d6 soğuk, 15 ft, Finesse/Light",
@@ -21051,7 +21051,7 @@
      },
      {
       "ad": "Yel Süzülüşü (1 yük, KD)",
-      "metin": "Bonus eylemle 3 tur boyunca yerden 5 ft yükseklikte süzülürsün (U1a süzülme kuralı: zorlu zemin, sığ su, buz, çamur, tuzak ve zemin harita mekaniklerinden etkilenmezsin; lav, alev ve derin su kuralları sürer).",
+      "metin": "Bonus eylemle 3 tur boyunca yerden 5 ft yükseklikte süzülürsün (zorlu zemin, sığ su, buz, çamur, tuzak ve zemin harita mekaniklerinden etkilenmezsin; lav, alev ve derin su seni yine etkiler).",
       "durum": "calisir",
       "not": "YAKINDA-SIFIR (kural sürümü 136) ile bağlandı."
      }

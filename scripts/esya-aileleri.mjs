@@ -137,7 +137,10 @@ const uretilen = new Set([...aileEsya, ...ilkeller].map((x) => x.id));
   const s = oku('data/items-katalog.json');
   const j = coz(s);
   const tasKademe = (id) => (id.startsWith('cracked-elemental-stone-') ? 1 : id.startsWith('awakened-elemental-stone-') ? 2 : 0);
-  const kalan = j.esyalar.filter((x) => !x.aile && !String(x.id).startsWith('primal-elemental-stone-') && !uretilen.has(x.id)).map((x) => {
+  const uretilmis = (x) => !!x.aile || String(x.id).startsWith('primal-elemental-stone-') || uretilen.has(x.id);
+  // Üretilen blok dosyadaki yerinde kalır: ardına eklenen eşyalar (çalgılar) sırasını korur.
+  const ilk = j.esyalar.findIndex(uretilmis), once = ilk < 0 ? j.esyalar.length : ilk;
+  const kalan = j.esyalar.filter((x) => !uretilmis(x)).map((x) => {
     const k = tasKademe(x.id);
     if (!k || !x.katalog) return x;
     const tur = x.id.replace(/^(cracked|awakened)-elemental-stone-/, '');
@@ -145,7 +148,7 @@ const uretilen = new Set([...aileEsya, ...ilkeller].map((x) => x.id));
     const oz = x.katalog.ozellikler.filter((o) => o.ad !== satir.ad);
     return { ...x, katalog: { ...x.katalog, ozellikler: [...oz, satir] } };
   });
-  j.esyalar = [...kalan, ...aileEsya, ...ilkeller];
+  j.esyalar = [...kalan.slice(0, once), ...aileEsya, ...ilkeller, ...kalan.slice(once)];
   yaz('data/items-katalog.json', JSON.stringify(j, null, 1));
 }
 

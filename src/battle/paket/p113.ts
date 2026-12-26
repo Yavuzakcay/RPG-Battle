@@ -21,6 +21,7 @@ import { kanca122On } from '../kanca122Surum';
 import { saveDamage } from '../classTraits';
 import { damageProfile as profileOf, isTargetable } from '../common';
 import { damageEffects } from '../damage-effects';
+import { tepkisiBitti } from '../metinSonSurum';
 import { registerDamageReduceHook } from '../damageReduceHook';
 import { saveMode } from '../durations';
 import { saveDice } from '../effectDice';
@@ -155,7 +156,7 @@ export function alanKurtulmaRun(state: BattleState, a: Combatant, p: Record<stri
     const first = rolls[0];
     const raw0 = first ? saveDamage(t0, ab, r.success, first.roll.total, half) : 0;
     const adj0 = first && raw0 > 0 ? adjustDamage(raw0, first.hasarTuru, p.direncYokSay === true ? direncsiz209(profileOf(t0), first.hasarTuru) : profileOf(t0)) : { amount: 0, note: null };
-    const fx = damageEffects(t0, adj0.amount, first?.hasarTuru ?? '', false, rng, undefined, tekParca(raw0, adj0.amount, first?.hasarTuru ?? ''));
+    const fx = damageEffects(tepkisiBitti(state, t0, r.extra), adj0.amount, first?.hasarTuru ?? '', false, rng, undefined, tekParca(raw0, adj0.amount, first?.hasarTuru ?? ''));
     local.push({ type: 'save_resolved', actorId: a.id, targetId: t0.id, label: name, ability: ab, dc, mode, reasons: [],
       d20: r.d20?.rolls ?? [], natural: r.d20?.kept ?? null, total: r.total, success: r.success, damageRolls: first?.roll.rolls ?? [], rawDamage: first?.roll.total ?? 0,
       appliedDamage: adj0.amount, damageType: first?.hasarTuru ?? '', damageNote: adj0.note, targetHpAfter: fx.hpAfter, effects: fx.effects, conditionsAdded: [],
@@ -553,7 +554,7 @@ registerTurnStart((state, id, rng) => {
       const sv = resolveSave({ extra: saveDice(t, s.ability), modifier: t.saves[s.ability], dc: s.dc, mode }, rollTag(rng, { by: t.id }));
       const roll = sv.success ? { rolls: [] as number[], total: 0 } : rollDice(s.dice, rollTag(rng, { kind: 'damage', by: id }));
       const adj = roll.total > 0 ? adjustDamage(roll.total, s.type, profileOf(t)) : { amount: 0, note: null };
-      const fx = damageEffects(t, adj.amount, s.type, false, rng);
+      const fx = damageEffects(tepkisiBitti(cur, t, sv.extra), adj.amount, s.type, false, rng);
       const evs: BattleEvent[] = [{ type: 'save_resolved', actorId: id, targetId: t.id, label: s.name, ability: s.ability, dc: s.dc, mode, reasons: [], d20: sv.d20?.rolls ?? [],
         natural: sv.d20?.kept ?? null, total: sv.total, success: sv.success, damageRolls: roll.rolls, rawDamage: roll.total, appliedDamage: adj.amount, damageType: s.type,
         damageNote: adj.note, targetHpAfter: fx.hpAfter, effects: fx.effects, conditionsAdded: [], ...(sv.extra ? { bonusDice: sv.extra } : {}) }];
