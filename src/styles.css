@@ -22,7 +22,7 @@
 }
 /* Menü arka planı (public/acilis/): video veya poster, üstünde okunaklılık degradesi. */
 .menu-bg { position: fixed; inset: 0; z-index: 0; background: var(--bg); overflow: hidden; pointer-events: none; }
-/* İki temanın katmanı da çizili; görünen üstte belirir, öteki onun altında geçiş bitene dek kalır (boşluk olmaz). */
+/* Tema değişince yeni katman üstte belirir, öteki onun altında geçiş bitene dek kalır (boşluk olmaz). */
 .menu-bg-layer { position: absolute; inset: 0; opacity: 0; transition: opacity 0s linear 0.4s; }
 .menu-bg-layer.on { opacity: 1; z-index: 1; transition: opacity 0.4s ease; }
 .menu-bg video, .menu-bg img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }

@@ -6,8 +6,8 @@
  * Haritalı savaş ekranında kullanılmaz. Sayfa gizliyken (`visibilitychange`) video durur, yeniden görününce kaldığı
  * yerden sürer (başa sarılmaz).
  *
- * Tema geçişinde boşluk olmasın diye iki temanın katmanı da çizilir: posterler hemen (index.html'de
- * önyüklenir), görünmeyen temanın videosu ise görünen video oynamaya başladıktan sonra arka planda yüklenir.
+ * Yalnız kullanılan temanın dosyaları iner (Görev HAFIF-ACILIS; ilk posteri index.html önyükler). Tema değişince yeni
+ * katman eklenir; posteri inene dek eski tema görünür kalır, geçişte boşluk olmaz. Açılmış katman durur (geri dönüş anında).
  * Geçişte katmanlar opaklıkla karışır; video ilk karesi hazır olana dek altında poster (videonun ilk karesi) görünür.
  */
 import { useEffect, useRef, useState } from 'react';
@@ -59,8 +59,11 @@ function useMedia(query: string): boolean {
 }
 
 /** Bir temanın katmanı: poster ve (varsa) video. Görünmüyorken video duraklatılır. */
-function Layer(props: { theme: Theme; portrait: boolean; motion: boolean; active: boolean; visible: boolean; loadVideo: boolean; onPlaying: () => void }) {
-  const { active, visible, loadVideo } = props;
+function Layer(props: { theme: Theme; portrait: boolean; motion: boolean; active: boolean; visible: boolean; onReady: () => void }) {
+  const { active, visible } = props;
+  /** Video ilk kez görününce iner; sonra tema değişse de durur (geçiş sürerken kaybolmasın). */
+  const [acildi, setAcildi] = useState(active);
+  useEffect(() => { if (active) setAcildi(true); }, [active]);
   const src = menuBackgroundSources({ portrait: props.portrait, dark: props.theme === 'dark', motion: props.motion });
   const ref = useRef<HTMLVideoElement>(null);
   const [videoFailed, setVideoFailed] = useState(false);
@@ -82,16 +85,16 @@ function Layer(props: { theme: Theme; portrait: boolean; motion: boolean; active
       v.currentTime = 0; // Yeniden açılınca poster (ilk kare) ile aynı yerden başlar.
       setPlaying(false);
     }
-  }, [active, visible, videoKey, loadVideo]);
-  const showVideo = src.video !== null && !videoFailed && (active || loadVideo);
+  }, [active, visible, videoKey, acildi]);
+  const showVideo = src.video !== null && !videoFailed && acildi;
   return (
     <div className={`menu-bg-layer${active ? ' on' : ''}`}>
       {!posterFailed && (
-        <img src={`${BASE}${src.poster}`} alt="" decoding="async" {...{ fetchpriority: active ? 'high' : 'low' }} onError={() => setPosterFailed(true)} />
+        <img src={`${BASE}${src.poster}`} alt="" decoding="async" {...{ fetchpriority: active ? 'high' : 'low' }} onLoad={props.onReady} onError={() => { setPosterFailed(true); props.onReady(); }} />
       )}
       {showVideo && src.video && (
         <video key={videoKey} ref={ref} className={playing ? 'playing' : undefined} muted loop playsInline autoPlay={active && visible}
-          preload="auto" onPlaying={() => { setPlaying(true); props.onPlaying(); }} onError={(e) => { if (e.target === e.currentTarget) setVideoFailed(true); }}>
+          preload="auto" onPlaying={() => setPlaying(true)} onError={(e) => { if (e.target === e.currentTarget) setVideoFailed(true); }}>
           {/* React, <source> hatasını <video onError>'a da iletir; video ancak son kaynak da açılamazsa düşer. */}
           <source src={`${BASE}${src.video.mp4}`} type="video/mp4" />
           <source src={`${BASE}${src.video.webm}`} type="video/webm" onError={() => setVideoFailed(true)} />
@@ -108,21 +111,17 @@ export function MenuBackground() {
   const [effectsOn] = useEffectsSetting();
   const motion = !reduce && effectsOn;
   const visible = usePageVisible();
-  // Görünen video oynayınca (ya da en geç 4 sn sonra) öteki temanın videosu da yüklenir; veri tasarrufu
-  // açıksa yüklenmez (geçişte o temanın posteri görünür, video sonra gelir).
-  const saveData = (navigator as { connection?: { saveData?: boolean } }).connection?.saveData === true;
-  const [warmed, setWarm] = useState(false);
-  const warm = warmed && !saveData;
-  useEffect(() => {
-    const id = window.setTimeout(() => setWarm(true), 4000);
-    return () => window.clearTimeout(id);
-  }, []);
-  const themes: Theme[] = ['light', 'dark'];
+  /** Çizilen katmanlar ve görünen tema; seçilen tema, posteri hazır olunca görünür. */
+  const [katmanlar, setKatmanlar] = useState<Theme[]>([theme]);
+  const [gorunen, setGorunen] = useState<Theme>(theme);
+  const [hazir, setHazir] = useState<Theme[]>([]);
+  useEffect(() => { setKatmanlar((k) => (k.includes(theme) ? k : [...k, theme])); }, [theme]);
+  useEffect(() => { if (hazir.includes(theme)) setGorunen(theme); }, [theme, hazir]);
   return (
-    <div className={`menu-bg ${theme}`} aria-hidden="true">
-      {themes.map((th) => (
-        <Layer key={th} theme={th} portrait={portrait} motion={motion} active={th === theme} visible={visible}
-          loadVideo={warm} onPlaying={() => setWarm(true)} />
+    <div className={`menu-bg ${gorunen}`} aria-hidden="true">
+      {katmanlar.map((th) => (
+        <Layer key={th} theme={th} portrait={portrait} motion={motion} active={th === gorunen} visible={visible}
+          onReady={() => setHazir((h) => (h.includes(th) ? h : [...h, th]))} />
       ))}
       <div className="menu-bg-shade" />
     </div>

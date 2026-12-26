@@ -15,7 +15,7 @@ import { transformSync } from 'esbuild';
 const KOK = fileURLToPath(new URL('../..', import.meta.url));
 /** Yalnız görünüm ve metin: farklı olsalar da savaş aynı işler. */
 const GORUNUM = [
-  /^src\/(ui|i18n)\//, /^data\/aciklamalar/, /^data\/buyu-betimleme\.json$/, /^data\/neden-metinleri\.json$/,
+  /^src\/(ui|i18n)\//, /^data\/aciklamalar/, /^data\/buyu-betimleme(-en)?\.json$/, /^data\/neden-metinleri\.json$/,
   /^data\/[a-z]+-jeton\.json$/, /^data\/(jeton-genel|kanat-esleme|dragonborn-kanat-kok)\.json$/, /^data\/soy-/,
 ];
 const TEST = /\.test\.tsx?$|\/fixtures\//;
