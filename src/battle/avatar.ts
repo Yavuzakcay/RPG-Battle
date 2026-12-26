@@ -207,7 +207,9 @@ export function lookSheet(sheet: CharacterSheet): CharacterSheet {
 }
 
 export function sheetAvatar(full: CharacterSheet): Avatar {
-  const sheet = lookSheet(full);
+  const s0 = lookSheet(full);
+  // UNUTULANLAR-1 "Klasik görünüm": alt sınıfsız çizilir (3+ seviyede sınıf-genel jeton, alt sınıf kanadı yok); genel jetonu kaldırılmış ırkta etkisiz.
+  const sheet = s0.klasikGorunum && !genericTokenRetired(s0.raceId) ? { ...s0, subclassId: undefined } : s0;
   const gender = sheet.gender ?? 'erkek';
   const legacy = `avatars/${sheet.raceId}-${sheet.classId}-${gender}.webp`;
   // DRAGONBORN-ESKI-JETON-KALDIR: kaldırılmış ırkta sınıf-genel jetonun yerini sınıfın Gariban jetonu alır (yedek de odur).

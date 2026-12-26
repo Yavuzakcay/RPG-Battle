@@ -86,5 +86,10 @@ describe('etkileşim yardımcıları', () => {
     if (fireball) expect(areaPreview(s.state, mira, fireball, { col: 7, row: 3 }).length).toBeGreaterThan(20);
     expect(terrainInfo(s.state, { col: 0, row: 0 })).toContain('"r" Kaya kümesi');
     expect(terrainInfo(s.state, { col: 0, row: 0 })).toContain('3/4 siper');
+    // UNUTULANLAR-1: oyuncu sırası ad → geçiş → siper; koordinat, harf ve 0 yükseklik yalnız ham bilgide.
+    const oyuncu = terrainInfo(s.state, { col: 0, row: 0 }, undefined, { raw: false });
+    expect(oyuncu).toMatch(/^Kaya kümesi/);
+    expect(oyuncu).not.toMatch(/"."|sütun|yükseklik 0/);
+    expect(oyuncu.indexOf('geçil')).toBeLessThan(oyuncu.indexOf('3/4 siper'));
   });
 });

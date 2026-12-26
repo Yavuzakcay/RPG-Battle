@@ -137,8 +137,8 @@ describe('itemler', () => {
   it('etkiler sayı ve geçerli ability içerir', () => {
     // Kuyruk 19: Poisoner's Kit; görev 7: SRD'nin bütün maceracı eşyaları ve sihirli eşyaları (çeşitleriyle).
     // Görev KATALOG-1 A: 399 SRD eşyası + 125 özgün katalog silahı (data/items-katalog.json); B: + 60 zırh/cübbe/kalkan + 6 boss imza eşyası; C: + 55 giyilebilir (başlık, pelerin, eldiven, bot); D: + 45 yüzük/tılsım/mühür taşı + 31 Hex taşı ve Mühür; E: + 45 tüketilebilir.
-    expect(items.filter((i) => !i.kaynak).length).toBe(399);
-    expect(items.length).toBe(891); // Görev CANAVAR-ESYA PR 1: + 21 canavar eşyası // Görev SILAH-AILELERI 3b: + 77 sınıf silahı (11 aile × 7 evre); 3a: + 7 bumerang evresi + 10 İlkel Element Taşı // Görev BUMERANG PR 1: + Boomerang (OZGUN#8) // KESIM-VE-EKLEME C: + beş silah (Twins iki kayıt) // Görev BOSS-IMZA-GORSEL: + Mücevher Ejderha Yumurtası, Kor Yumurtası (BOSS#20–21); IKON-KUCUK-TUR: + Phoenix Flame Torch (OZGUN#1)
+    expect(items.filter((i) => !i.kaynak).length).toBe(405); // UNUTULANLAR-1: + 6 SRD çalgısı
+    expect(items.length).toBe(915); // UNUTULANLAR-1: + 24 çalgı (6 SRD, 18 özgün) // Görev CANAVAR-ESYA PR 1: + 21 canavar eşyası // Görev SILAH-AILELERI 3b: + 77 sınıf silahı (11 aile × 7 evre); 3a: + 7 bumerang evresi + 10 İlkel Element Taşı // Görev BUMERANG PR 1: + Boomerang (OZGUN#8) // KESIM-VE-EKLEME C: + beş silah (Twins iki kayıt) // Görev BOSS-IMZA-GORSEL: + Mücevher Ejderha Yumurtası, Kor Yumurtası (BOSS#20–21); IKON-KUCUK-TUR: + Phoenix Flame Torch (OZGUN#1)
     for (const it of items) {
       for (const k of Object.keys(it.effects.setAbility ?? {})) expect(isAbility(k)).toBe(true);
     }

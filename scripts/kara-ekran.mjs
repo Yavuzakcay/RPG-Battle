@@ -11,11 +11,12 @@
  * verilirse yalnızca onlar (`npm run check:harita -- col magara`).
  * Menü videosu (H.264) savaş ekranında yok; başsız Chromium'da oynatılamaması kontrolü etkilemez.
  *
- * KARA-EKRAN-V2: v1 kayıtlarından (`harita/<bolge>/<ad>.json`) sonra derlenmiş v2 kayıtları (`harita/<bolge>/izgara/<kimlik>.harita.json`;
- * dondurulmuş eski hâller `*.s<N>.harita.json` ve `data/v2-harita.json` `kapali` hariç) da denenir; v1'i olmayan v2 haritalar
+ * KARA-EKRAN-V2: eski v1 kayıtları (`harita/<bolge>/<ad>.json`) ve derlenmiş v2 kayıtları (`harita/<bolge>/izgara/<kimlik>.harita.json`;
+ * dondurulmuş eski hâller `*.s<N>.harita.json` ve `data/v2-harita.json` `kapali` hariç); v1'i olmayan v2 haritalar
  * (Ejder Mezarı, Kadim Açıklık, Büyük Mağara) yalnız buradan gelir. Satır adı v2'de `<kimlik>-<varyant>-v2-<boyut>`, ölçüt aynı;
  * görsel karşılaştırması v2 varyantın kendi görseliyle. Yeni savaş v2'si olan haritayı v2 hâliyle açar; v1 satırları eskisi gibi
- * (aynı yol, v1 varyantı ve v1 görseliyle) kalır. Yalnız birini denemek: `-- --v1` ya da `-- --v2` (kimliklerle birlikte de).
+ * (aynı yol, v1 varyantı ve v1 görseliyle) kalır. Varsayılan yalnız v2; eskiler `-- --v1` (yalnız v1) ya da
+ * `-- --hepsi` (ikisi de) yazılınca denenir (kimliklerle birlikte de).
  * APK-SERUVEN-GIZLE: `-- --apk` sunucuyu APK kipinde açar (`.env.apk`, `VITE_APK=1`; Serüven ve Dünya haritası kapalı).
  */
 import { chromium } from 'playwright';
@@ -25,7 +26,9 @@ import { readFileSync, readdirSync, mkdirSync, existsSync } from 'node:fs';
 const OUT = 'test-results/kara-ekran';
 const args = process.argv.slice(2);
 const only = args.filter((a) => !a.startsWith('--'));
-const want = { v1: !args.includes('--v2') || args.includes('--v1'), v2: !args.includes('--v1') || args.includes('--v2') };
+// Eski (v1) haritalar yok sayılır (kullanıcı kararı 2026-12-26): yalnız `--v1` ya da `--hepsi` yazılınca denenir.
+const hepsi = args.includes('--hepsi');
+const want = { v1: hepsi || args.includes('--v1'), v2: hepsi || args.includes('--v2') || !args.includes('--v1') };
 const regions = readdirSync('harita').filter((d) => d !== 'belgeler' && d !== '_ortak');
 // Kuyruk 19C: harita/<bolge>/<ad>.json (belgeler ve _ortak hariç).
 const mapFiles = regions.flatMap((d) => readdirSync(`harita/${d}`).filter((f) => f.endsWith('.json')).map((f) => `harita/${d}/${f}`));

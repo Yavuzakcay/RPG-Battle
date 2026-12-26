@@ -6,7 +6,7 @@
 import cat from '../../data/esya-kategori.json';
 import type { Item } from '../data';
 
-export type ItemKind = 'silah' | 'zirh' | 'kalkan' | 'tuketilebilir' | 'aksesuar' | 'sihirli' | 'arac';
+export type ItemKind = 'silah' | 'zirh' | 'kalkan' | 'tuketilebilir' | 'aksesuar' | 'sihirli' | 'calgi' | 'arac';
 export type ItemTier = 'siradan' | 'olagandisi' | 'nadir' | 'cokNadir' | 'efsanevi';
 export const ITEM_KINDS = cat.turler as ItemKind[];
 export const ITEM_TIERS = cat.seviyeler as ItemTier[];
@@ -20,6 +20,7 @@ const KATALOG_TIER: Record<string, ItemTier> = { siradan: 'siradan', olagandisi:
 export function itemKind(it: Pick<Item, 'srd' | 'name' | 'use'> & Partial<Pick<Item, 'katalog'>>): ItemKind {
   // Görev KATALOG-1: özgün eşyanın türü PDF'ten (SRD kaydı yok).
   if (it.katalog) return it.katalog.tur;
+  if (it.srd === 'tools:musical-instrument') return 'calgi';
   const m = srdOf(it);
   if (!m) return it.use || has(it.name, cat.tuketilebilirSozcukleri) ? 'tuketilebilir' : 'arac';
   const map = cat.turEsleme as Record<string, ItemKind>;

@@ -49,7 +49,7 @@ export const items = itemsJson as Item[];
  * Görev KATALOG-1: sihirli eşya mı (SRD büyülü eşya kaydı ya da özgün katalog eşyası). `Item.srd` artık isteğe bağlı;
  * `srd.startsWith('magic-items')` yerine bu sorgu kullanılır.
  */
-export const isMagicItem = (i: Pick<Item, 'srd' | 'kaynak'>): boolean => !!i.srd?.startsWith('magic-items') || i.kaynak === 'katalog-1';
+export const isMagicItem = (i: Pick<Item, 'srd' | 'kaynak' | 'katalog'>): boolean => !!i.srd?.startsWith('magic-items') || (i.kaynak === 'katalog-1' && i.katalog?.tur !== 'calgi');
 export const environments = environmentsJson as Environment[];
 /**
  * Canavarlar (330 kayıt, ~480 KB) açılışta yüklenmez: `loadMonsters()` dinamik import ile doldurur.

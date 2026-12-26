@@ -25,7 +25,7 @@
    { "sinif": "rogue", "tur": "halfling", "cinsiyet": "erkek" },
    { "sinif": "wizard", "tur": "elf", "cinsiyet": "kadin" }
   ],
-  "seviyeler": [1, 3, 5, 9], "varsayilan": 5 },
+  "seviyeler": [1, 3, 5, 9, 20], "varsayilan": 5 },
  "esya": { "siradan": 1, "olagandisi": 1, "nadir": 5, "cokNadir": 11, "efsanevi": 17 },
  "ustNadirlikOrani": 0.4,
  "tukenenKalibi": "^(Potion|Oil|Elixir|Dust) ",

@@ -4,7 +4,7 @@
   "en": "Teleportation Hall",
   "bolge": "derinlikler",
   "v1": null,
-  "durum": "taslak",
+  "durum": "onayli",
   "gorseller": [
     {"varyant": "varsayilan", "dosya": "derinlikler/derinlikler-isinlanma-salonu.jpg", "boyut": [2571, 1568]}
   ],
@@ -34,12 +34,42 @@
   "zemin": [
     {"ad": "kopru-kuzey", "harf": "p", "poligon": [[1513, 294], [1062, 294], [1062, 441], [1513, 441]]},
     {"ad": "kopru-guney", "harf": "p", "poligon": [[1513, 1117], [1062, 1117], [1062, 1274], [1513, 1274]]},
+    {"ad": "kirik-bosluk", "harf": "~", "poligon": [[1178, 640], [1247, 640], [1247, 880], [1178, 880]]},
+    {"ad": "yikik-kopru-bati-ucu", "harf": "t", "poligon": [[1118, 842], [1166, 842], [1166, 884], [1118, 884]]},
     {"ad": "yikik-kopru", "harf": "t", "poligon": [[1513, 676], [1062, 676], [1062, 843], [1513, 843]]},
     {"ad": "lav", "harf": "~", "poligon": [[1444, 0], [1140, 0], [1101, 147], [1091, 284], [1082, 490], [1101, 686], [1101, 843], [1082, 980], [1111, 1117], [1101, 1274], [1111, 1392], [1101, 1568], [1464, 1568], [1444, 1372], [1474, 1274], [1454, 1117], [1474, 980], [1464, 843], [1474, 686], [1474, 490], [1474, 284], [1454, 147]]}
   ],
   "cikis": [
-    {"ad": "dogu", "hedef": null, "poligon": [[2326, 647], [2233, 647], [2248, 960], [2326, 960]]},
+    {"ad": "dogu", "hedef": null, "poligon": [[2300, 610], [2170, 610], [2170, 850], [2300, 850]]},
     {"ad": "cember", "hedef": null, "poligon": [[464, 676], [249, 676], [249, 853], [464, 853]]}
   ],
-  "not": "Yeni harita: Lav Salonu’nun aynası. Volkan Portal Salonu’ndan ayrıdır; çember portal noktasıdır, nereye bağlandığı Serüven aşamasında."
+  "yerler": [
+    {"yol": "startZones.players.hexes", "poligon": [[230, 590], [610, 590], [610, 1010], [230, 1010]]},
+    {"yol": "startZones.enemies.hexes", "poligon": [[1700, 480], [2170, 480], [2170, 1030], [1700, 1030]]}
+  ],
+  "harita": {
+    "oneriHedef": {"ad": {"tr": "Doğu kapısına ulaş", "en": "Reach the eastern gate"}, "list": [{"id": "dogu-kapisi", "kind": "reach", "who": "all", "hexes": [[26, 5], [27, 5], [28, 5], [29, 5], [26, 6], [27, 6], [28, 6], [29, 6], [26, 7], [27, 7], [28, 7], [29, 7], [30, 7], [26, 8], [27, 8], [28, 8], [29, 8], [30, 8], [26, 9], [27, 9], [28, 9], [29, 9], [30, 9], [26, 10], [27, 10], [28, 10], [29, 10], [30, 10], [26, 11], [27, 11], [28, 11], [29, 11], [30, 11]]}]}, "name": "Işınlanma Salonu",
+    "nameEn": "Teleportation Hall",
+    "environmentId": "volkan-lav",
+    "hide": {"terrain": {}, "adjacentTo": {"c": 0}, "note": "Sütunların arkasında gizlenilir."},
+    "variants": [
+      {
+        "id": "varsayilan",
+        "tavanFt": 30,
+        "name": "Derinlikler",
+        "nameEn": "The Depths",
+        "image": "maps/derinlikler/derinlikler-isinlanma-salonu.webp",
+        "rules": [
+          {"id": "lavaEdge", "save": null, "damage": "1d6", "damageType": "fire", "when": "startOfOwnTurn", "requires": ["adjacentToLava"], "note": "Lava bitişik altıgende tur başında 1d6 ateş (Lav Salonu ile aynı)."}
+        ],
+        "effects": [
+          {"kind": "lav", "intensity": 0.8, "speed": 1, "ember": 40, "smoke": 0.06},
+          {"type": "lavaGlow", "intensity": 0.6},
+          {"type": "sparks", "intensity": 0.5},
+          {"type": "heatHaze", "intensity": 0.4}
+        ]
+      }
+    ]
+  },
+  "not": "UNUTULANLAR-1: ortadaki yıkık köprünün kırık bölümü lav (bir altıgen; atlanır), kalan moloz zorlu zemin; doğu çıkışı kapının önünde. Akın'da yok. Yeni harita: Lav Salonu’nun aynası. Volkan Portal Salonu’ndan ayrıdır; çember portal noktasıdır, nereye bağlandığı Serüven aşamasında."
 }

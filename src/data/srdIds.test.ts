@@ -118,8 +118,8 @@ describe('kimlik kuralı: oyun verisi SRD kayıtlarına bağlı', () => {
       expect(refs.has(k.ref), `${k.ref} yineleniyor`).toBe(false); refs.add(k.ref);
       // Görev BUMERANG PR 1: `siradan` (düz Boomerang, Common).
       expect(['siradan', 'olagandisi', 'nadir', 'cokNadir', 'efsanevi', 'yadigar']).toContain(k.nadirlik);
-      expect(['silah', 'zirh', 'kalkan', 'tuketilebilir', 'aksesuar', 'sihirli']).toContain(k.tur);
-      expect(k.tr.length, i.id).toBeGreaterThan(2);
+      expect(['silah', 'zirh', 'kalkan', 'tuketilebilir', 'aksesuar', 'sihirli', 'calgi']).toContain(k.tur);
+      expect(k.tr.length, i.id).toBeGreaterThan(1); // "Ud"
       for (const o of k.ozellikler) {
         // Görev YAKINDA-SIFIR Tur 5: savaş dışı anlatı güçleri `hikaye`/`savas-disi` (planlı/çalışmıyor kilit testinde reddedilir).
         expect(['calisir', 'kismi', 'planli', 'calismiyor', 'hikaye', 'savas-disi'], `${i.id}/${o.ad}`).toContain(o.durum);
