@@ -2,6 +2,24 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## METIN-DUZELT PR C: uyum koşulu, sütun nefesi, kurtarma sırası, kartlarda oyuncu notu (2026-12-25; kural sürümü 203, kayıt sürümü aynı)
+
+- **Kapsam (kullanıcı kararı):** METIN-DENETIM-2'de PR B'den kalan satırlar ve eşya kartlarındaki geliştirici notları. `src/battle/paket/` yalnız Sarsan Yankı'nın sayımı için açıldı; `icerik/ek-*.json` ve `data/monsters.json` değişmedi. Ocean-Nightmare'in üç savaşlık zinciri Serüven'e kaldı.
+- **Uyum koşulu (sürümden bağımsız):** kartında koşul yazan 27 katalog ve 21 SRD eşyası yalnız **yeni** takılırken denetlenir: oluşturucunun Donanım adımı ve Akın ödülü (eşya takılan başka yer yok). Kayıtta takılı olan kalır; hazır karakterler, kâğıt düşmanlar, bosslar ve savaş koşulu bilmez. Çoklu sınıfta sınıflardan biri yeter. Neden eşyanın altında yazar; eşya eklendikten sonra sınıf değişirse eksik listesine düşer.
+  - *Yorum:* katalogdaki "Büyücü", Spellcasting ya da Pact Magic özelliği olan sınıftır (Paladin ve Ranger dahil). SRD'nin "a Spellcaster"ı, tür, feat ya da sınıf özelliğiyle en az bir büyü yapabilen herkestir (SRD 5.2.1 s. 204). Dwarven Thrower: Dwarf ya da Belt of Dwarvenkind takan.
+- **Sütun kipi (203):** Judgment Breath ve Ten Seals Breath 300 ft içinde görülen bir noktaya, 60 ft yarıçapla iner. Hasar, kurtarma, ortak şarj ve dost iyileştirmesi Işın'la aynı; çemberdeki uçan da alandadır (gökten indiği için yüksekliği sorulmaz). Yapay zekâ üç kipten beklenen değeri en yüksek olanı seçer.
+- **Önce avantajlı zar, sonra Legendary Resistance (203):** ikisine birden sahip herkes (yedi canavar, 16 Mahşer düşmanı, Ak ve Yeşim Malek, Mora). Avantaj hangi kurtarmada varsa orada. Hakkın öbür kuralları aynı. Denge ölçülmedi (DENGE.md notu).
+- **Sarsan Yankı (203):** sahibin kendi komutuyla düşmanın üstünde yeni beliren her durum sayılır: büyü, Topple, Shove, Grapple, sınıf özelliği, Slow ve Sap. Sayılmayan: Vex (düşmana durum vermez), hedefin zaten taşıdığı durum, senin tarafına geçen ya da vuruşla düşen yaratık.
+  - Çizmenin 1d4 hasarı, hasarla biten durumu (Sleep, Hypnotic Pattern) hemen bitirir. Kart hasarı ve durumu birlikte yazdığı için değiştirilmedi.
+- **Kart dili (sürümden bağımsız):** eşya kartındaki `not` geliştirici notudur, artık gösterilmez, veride kalır. Karttan farklı işleyen 263 güce `oyuncuNotu` yazıldı (189 kısmi gücün hepsi); etkisi olan her kısmi güç bunun için motorda yeniden denendi. Kilit testi `src/dungeondex/kartIzi.test.ts` bütün kartları TR ve EN tarar; kısmi güce oyuncu notu yazılmazsa da kırmızı yanar. Rozetler ve Akın'ın ödül havuzu (`durum`) aynı; Akın'ın ödül kartı da notu gösterir (tek yer `src/ui/trDesc.ts` `gucMetni`). Dungeondex kartında uzun güç adı artık satır kırar, metni dar bir sütuna sıkıştırmaz.
+- **#293'ün 21 yeni eşyası** da aynı testten geçti ve motorda bakıldı: Samurai Armor'ın notu oyuncu notu oldu; Floating Grimoire öbür yuva eşyaları gibi harcanmış yuvaya bakmıyor, kartı bunu söylüyor. Kalanlar kartında yazanı yapıyor (toplam 265 oyuncu notu).
+- **Tectonic Shift** kartta yalnız oyundaki hâliyle: sarsıntı, bozulan konsantrasyon, Prone.
+- **Denerken çıkan, düzeltilmeyen bulgular** (kapsam dışı, raporda): yuva geri veren üç eşya harcanan yuvaya bakmıyor; üç boss eşyasının yükü her savaşa dolu başlıyor; Element Uyumu'nun 1d6'sı, Kadim Şimşek Atışı'nın itmesi ve iki "zırhsızken" gücü işlemiyor; Kutsama Tacı ve Dikenli İtiş durumları dar sayıyor; Ray of Sickness Poisoned yapmıyor. Eşyalarınki kartında yazıyor.
+- **PR B'den beri kırmızı kalan iki test düzeldi:**
+  - `monsterFx.test.ts`, "yutma ok atmaz, kapanan ağız": 201'den beri Abyssal Swallow yalnız tuttuğu yaratığa, test ise hedefi tutturmuyordu. Artık yaratığın kendi dokunacı tutar, sonra yutar (Titan of Nightmare, Ocean-Nightmare). Efektte hata yoktu: kapanan ağız tek saldırıda, Multiattack'ta ve yapay zekânın turunda çiziliyor.
+  - Eşya şema testi: okunmayan bir alan silindi.
+- **Doğrulama (birleşmiş kod; #299, #301, #293, #294 dahil):** tür denetimi temiz; ilgili 230 test dosyası (2688 test) yeşil; değişen güç yokken 203 = 202 (Çöl, Kale, Mağara, Orman; 5 ft ve 3 ft); yapım yeşil, ana parça 497,90 kB (kod eklenmedi, yalnız yeni bir tembel dosyanın adı); oda aktarıcısının tür denetimi ve deneme dağıtımı temiz; harita kontrolü 186/186 (#293 ve #294'ten önce; kullanıcı kararıyla tekrarlanmadı). Ses kontrolü ilgisiz, atlandı.
+
 ## CANAVAR-ESYA PR 1: canavarların taşıdığı 21 eşya (2026-12-25; kural, kayıt ve oda protokolü sürümü aynı)
 
 - **Kapsam:** 21 yeni katalog kaydı (`data/items-katalog.json`, `OZGUN#801–821`), ikonları (`esya-canavar-1/2.jpg`), TR ve EN açıklamaları, silah bağları. Etkiler yalnız var olan alanlardan ve ilkellerden; motora kod eklenmedi, `data/monsters.json` aynı. Kartta yazan her etki `src/battle/canavarEsya.test.ts`'te gerçek motorda denenir.

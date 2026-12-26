@@ -7,8 +7,8 @@ Tarih: 2026-12-25. Yalnız rapor: veri, kod ve test değişmedi. İlk denetim (1
 **Sonuç:** Dört grup da gerçek motorda denendi. Kartta yazıp oyunda olmayanlar:
 
 - **Bizim 13 alt sınıf:** 84 özelliğin 24'ünde eksik var (7'si çok fark edilir, 1'i hiç çalışmıyor); hepsi düzeldi (METIN-DUZELT PR A, kural sürümü 200).
-- **Katalog eşyaları:** 935 güçte 33 satır (18'i çok fark edilir). 14 güç hiç çalışmıyordu; altısı boss taşlarının Savaş Sanatı. 31 satır düzeldi (METIN-DUZELT PR B, kural sürümü 201).
-- **Bizim yaratıklar:** 204 yaratıkta 27 satır (9'u çok fark edilir). Füzyonlar ve Cugguller temiz. 23 satır düzeldi (METIN-DUZELT PR B).
+- **Katalog eşyaları:** 935 güçte 33 satır (18'i çok fark edilir). 14 güç hiç çalışmıyordu; altısı boss taşlarının Savaş Sanatı. Hepsi düzeldi (METIN-DUZELT PR B ve C, kural sürümü 201 ve 203).
+- **Bizim yaratıklar:** 204 yaratıkta 27 satır (9'u çok fark edilir). Füzyonlar ve Cugguller temiz. 26 satır düzeldi (METIN-DUZELT PR B ve C); biri Serüven'e kaldı.
 - **108 paket alt sınıfı:** 452 özelliğin 223'ü metindeki gibi, 200'ü eksik, 29'u hiç çalışmıyor. İlk raporun 193 satırından 171'i duruyor, 58 yeni satır var.
 - **4. grup açık:** ilk rapordaki 83 "Evet" satırını ALT-SINIF-VERI-1 düzeltiyor. İlk PR'ı (#280) birleşti, 22 satırı motorda doğrulandı: 17'si tamam, 5'inde kartın bir parçası hâlâ yok. 61 satır bekliyor.
 
@@ -98,7 +98,7 @@ METIN-DUZELT PR A bu tablodaki bilgileri kartlara yazdı (TR ve EN).
 
 ## 2. Katalog eşyaları
 
-**Durum: 33 satırın 31'i kapandı** (Görev METIN-DUZELT PR B, 2026-12-25, kural sürümü 201); kalan ikisi bölümün sonunda. Aşağıdaki metin denetim günündeki hâli anlatır; her satırın sonucu son sütunda.
+**Durum: kapandı** (Görev METIN-DUZELT, 2026-12-25). 33 satırın 31'i PR B'de (kural sürümü 201), kalan ikisi PR C'de (203) düzeldi. Aşağıdaki metin denetim günündeki hâli anlatır; her satırın sonucu son sütunda. Sonradan bulunanlar bölümün sonunda.
 
 `data/items-katalog.json`: 471 eşya, 1127 güç; **935**'i `calisir` ve bu grupta bakılan onlar (190 `kismi`, 2 `hikaye` atlandı). Her eşya gerçek motorda bir karaktere takıldı; taban değerleri (AC, can, kurtulma, büyü DC'si) takılı ve takısız karşılaştırıldı, düğmesi olan her güç kullanıldı, tetikli güçler tetiklendi. 84 sınıf silahı (12 aile, 7 evre), 8 mühür taşı üç yuvada, element taşları, bombalar, oklar, yağlar ve iksirler dahil.
 
@@ -138,7 +138,7 @@ Altısı da eşyalarda düzeldi (201). 4. nedenin alt sınıf paketlerindeki gü
 | Ayaz Kesici (`frostbite-dagger`) | Buz Karşılığı | Düşman seni ıskalayınca çalışmıyor; tam tersine seni vurunca çalışıyor | **Evet.** Veride tetik adı | çok | motorda | 201: ıskalayana gelir, vurana gelmez |
 | Gece Yargıcı Palası (`nightjudge-scimitar`) | Sessiz Kesim | Yük harcanıyor, 1d6 geliyor ama gizliliğin yine bozuluyor (ortak neden 5) | **Hayır** | çok | motorda | 201: gizliliğin bozulmaz |
 | Köz, Yıldırım ve Ayaz Parfüm Şişesi (`ember-perfume-bottle`, `storm-perfume-bottle`, `frost-perfume-bottle`) | Silah | "5 ft yakın dezavantajı yok": var. Ayaz'da ayrıca Slow ustalığı yerine Vex çalışıyor | **Kısmen.** Ustalık veride; dezavantaj yalnız büyüde kaldırılabiliyor | çok | motorda | 201: bitişik düşman dezavantaj vermez; Ayaz'ın ustalığı Slow |
-| Yankı Adımı Çizmeleri (`stormstep-boots`) | Sarsan Yankı | Büyüyle (Hold Person, Blindness), Sap, Slow ya da Topple ustalığıyla, iterek ya da yakalayarak verdiğin durum saymıyor; yalnız eşya ve alt sınıf güçlerinin durumları sayıyor. Kart Slow ve Sap'i örnek veriyor | **Hayır** | çok | motorda | **Yapılmadı** (bölümün sonunda) |
+| Yankı Adımı Çizmeleri (`stormstep-boots`) | Sarsan Yankı | Büyüyle (Hold Person, Blindness), Sap, Slow ya da Topple ustalığıyla, iterek ya da yakalayarak verdiğin durum saymıyor; yalnız eşya ve alt sınıf güçlerinin durumları sayıyor. Kart Slow ve Sap'i örnek veriyor | **Hayır** | çok | motorda | 203: büyüyle, Topple, Sap ve Slow ile, iterek ya da yakalayarak verdiğin durum da sayılır |
 | Berrak Zihin Kolyesi (`clearmind-pendant`) | İç Dinginlik | "2 Focus": 1 puan geliyor, o da Focus'un 2'nin altındaysa; 2 ve üstünde yük boşa gidiyor | **Evet.** Veride `maliyet` ve `enCok` | çok | motorda | 201: harcanmış Focus'tan 2 puan geri gelir |
 | Gözcü Ejderha Miğferi (`vigilant-drake-helm`) | Av İşareti | İşaretli düşmanı düşürünce gelen 10 geçici can hiç gelmiyor: işaret düşmanla birlikte önce siliniyor. Avantaj var | **Hayır.** Sıra motorda | çok | motorda | 201: işaretli düşman düşünce 10 geçici can gelir |
 | Kuzgun Kanadı Pelerini (`stormwing-cloak`) | Yel Süzülüşü | Düğme seni yerden kaldırmıyor; "Hava" düzeyini kendin seçmezsen buz ve çamur yine devirip yavaşlatıyor | **Hayır.** Metne "Hava'dan yüksel" yazılabilir | çok | motorda | 201: düğme seni 5 ft yükseltir |
@@ -155,7 +155,7 @@ Altısı da eşyalarda düzeldi (201). 4. nedenin alt sınıf paketlerindeki gü
 | Fırlatma Ustası Eldiveni, Kurnaz Fırlatış Yüzüğü (`slingmaster-gloves`, `flinging-ring`) | Güçlü Savurma, Keskin Savuruş | Nesne Fırlat'a +1d4 eklenmiyor; fırlatılan silahta var | **Hayır** | az | motorda | 201: Nesne Fırlat'a da +1d4 |
 | Hızlı Büyü Eldiveni (`spellquick-gloves`) | Hızlı Cantrip | "Aynı tur eyleminle başka bir büyü": 1. seviye ve üstü büyü o tur yasak | **Evet.** Metin | az | motorda | Metin: aynı tur saldırı ya da başka cantrip; 1. seviye ve üstü büyü yok |
 | Gök Sıçrayışı Çizmeleri (`skyvault-boots`) | Sarsılmaz Adım, Kor Sıçrayışı | Kartta ayrı ikişer yük (uzun ve kısa dinlenme); oyunda tek ortak yük | **Evet.** Veride ayrı kaynak | az | motorda | 201: iki gücün yükü ayrı |
-| 27 eşya (kartında "Büyücü" 23, "Büyücü, Sorcerer, Warlock" 2, "Druid" 1, "Rahip/Paladin" 1) | Uyum koşulu | Koşul denetlenmiyor: Fighter Alev Yutan Başlık'a uyumlanıp ateş direncini alıyor | **Kısmen.** Sınıf kilidi yalnız 12 sınıf silahı ailesinde var | az | motorda | **Yapılmadı** (bölümün sonunda) |
+| 27 eşya (kartında "Büyücü" 23, "Büyücü, Sorcerer, Warlock" 2, "Druid" 1, "Rahip/Paladin" 1) | Uyum koşulu | Koşul denetlenmiyor: Fighter Alev Yutan Başlık'a uyumlanıp ateş direncini alıyor | **Kısmen.** Sınıf kilidi yalnız 12 sınıf silahı ailesinde var | az | motorda | Yeni takılırken denetlenir, nedeni yazılır (SRD'nin 21 eşyasında da); takılı olan kalır. Sürümden bağımsız |
 | 7 sınıf silahı ailesi: `arcane-staff`, `eye-medallion`, `war-fan`, `censer-mace`, `moon-sickle`, `pact-blade`, `chakram` (49 eşya) | Ustalık | Kartta yazan silah ustalığı tek sınıflı karakterde hiç işlemiyor: silaha uyumlanabilen sınıfın Weapon Mastery'si yok | **Evet.** Metin | az | motorda | Metin: ustalık yalnız Weapon Mastery'si olan karakterde işler |
 
 Yalnız sayısı farklı: 31 güç (21'inde kartta yazmayan "turda bir" sınırı; 6'sında ışık yarıçapı: 3 ft'lik haritalarda 20 ft yerine 15 ft kadar; 2'sinde "2 tur" kanama üç kez vuruyor; 2'sinde "uzun dinlenmede 1d2 yük" yazıyor, hepsi doluyor).
@@ -182,14 +182,28 @@ Yalnız sayısı farklı: 31 güç (21'inde kartta yazmayan "turda bir" sınır�
 - **"Yalnız sayısı farklı" 31 güçten 25'i:** 21 "turda bir" sınırı karta yazıldı, iki kanama tam "2 tur" sürüyor, "uzun dinlenmede 1d2 yük" yazan eşyalar 1d2 dolduruyor. Kalan altısı ışık yarıçapı (3 ft'lik haritada altıgene yuvarlanıyor).
 - **38 tüketilen eşyanın** düğmesi, rozeti ve günlük satırı artık eşyanın adını yazıyor.
 
-### Yapılmayanlar
+### METIN-DUZELT PR C: kartlardaki geliştirici notları
 
-- **Yankı Adımı Çizmeleri, Sarsan Yankı:** verdiğin durumu sayan yer `src/battle/paket/` içinde ve o klasör bu görevde kapalıydı.
-- **27 eşyanın sınıf koşulu:** şimdi zorunlu kılınırsa bu eşyaları takmış karakterler parti seçiminde geçersiz kalır (SRD'nin 21 eşyasında da denetlenmiyor); kullanıcı kararı.
+Kartta güç metninin yanında 444 eşyada geliştirici notu görünüyordu ("YAKINDA-SIFIR (kural sürümü 136) ile bağlandı" gibi). Artık görünmüyor; not veride duruyor. Oyunda karttan farklı işleyen **263** güce düz dille yazılmış kısa bir oyuncu notu geldi (189 kısmi gücün hepsi). Bunun için kısmi güçlerin etkisi olan her biri motorda yeniden denendi. Hiçbir kartta kural sürümü, görev adı, dosya adı ya da kod sözcüğü kalmadığını `src/dungeondex/kartIzi.test.ts` denetler (bütün kartlar, TR ve EN).
+
+### METIN-DUZELT PR C'de çıkan yeni bulgular (düzeltilmedi)
+
+Kısmi güçler denenirken görüldü. Hepsinin kartında artık oyundaki hâli yazıyor.
+
+| Eşya | Güç | Oyundaki hâli |
+|---|---|---|
+| Elementler Asası (`staff-of-the-confluence`) | Element Uyumu | Ek 1d6 hiç gelmiyor: güç asaya bağlı, büyü saldırısı silah vuruşu sayılmıyor |
+| Gök Yıldırımı Mızrağı (`skybolt-spear`) | Kadim Şimşek Atışı | Hedef geri itilmiyor ve Prone olmuyor; hasar var |
+| Keşişin Hızlı Sandaletleri (`windstep-sandals`), Zırhsız Denge Asası (`unbound-balance-staff`) | Bilge Adım, Özgür Savunma | "Zırhsızken" koşulu yalnız bazı alt sınıflarda işliyor; 3. seviyeden önce ve Sadelik, Yaşlı Bilge gibi alt sınıflarda güç hiç gelmiyor |
+| Dikenli Parmak İzi Kalkanı (`barbed-monolith-shield`), Kutsama Tacı (`diadem-of-spellstrike`) | Dikenli İtiş, Büyüsel Ahenk | Çizmelerdeki sorunun aynısı: Shove, Topple, Sap, Slow ve Hold Person gibi yollarla verdiğin durum sayılmıyor |
+| Yedek Yuva Kolyesi (`spellwell-amulet`), Başbüyücü Odası Asası (`archmages-conduit-staff`), Berrak Zihin Kolyesi (`clearmind-pendant`) | Büyü yuvasını geri veren güçler | Kartından **fazlası:** harcadığın yuvaya bakılmıyor, hep 6., 5. ve 2. seviye yuva geliyor. 5. seviye bir Wizard, hatta Fighter 6. seviye yuva kazanabiliyor |
+| Üç boss eşyası (`abandoned-phylactery-pendulum`, `mountain-crushers-chained-monolith`, `robe-of-the-blindspot`) | Uzun dinlenmede dolan yükler | Kartından **fazlası:** her savaşa dolu başlıyor |
+
+**Eşya dışında iki bulgu:** Ray of Sickness hedefi hiç Poisoned yapmıyor (kartı ve SRD yapıyor diyor). Alan, smite ve isabet sonrası büyülerin bazı ikinci kurtarmalarında Magic Resistance'ın avantaj zarı atılmıyor.
 
 ## 3. Bizim yaratıklar
 
-**Durum: 27 satırın 23'ü kapandı** (Görev METIN-DUZELT PR B, 2026-12-25, kural sürümü 201), ters yöndeki bilgiler kartlara yazıldı (TR ve EN); dört satır bölümün sonunda. Aşağıdaki metin denetim günündeki hâli anlatır; her satırın sonucu son sütunda.
+**Durum: 27 satırın 26'sı kapandı** (Görev METIN-DUZELT, 2026-12-25; PR B kural sürümü 201, PR C 203), ters yöndeki bilgiler kartlara yazıldı (TR ve EN). Kalan biri Serüven'in işi (bölümün sonunda). Aşağıdaki metin denetim günündeki hâli anlatır; her satırın sonucu son sütunda.
 
 SRD'de olmayan **204** kayıt: 46 füzyon, 36 Cuggul, 35 yeni yaratık, 30 Mühür Ruhu, 29 kadim yaratık ve taş ejderha, Malek'in 2 çağrısı, 26 kâğıt düşman (Hex, Tarvok, Mora, yedi Malek ve Mahşer kadrosu). Her yaratık gerçek motorda bir hedefin yanına kondu; her saldırı (tutan ve tutmayan kurtarmayla), koşarak vuruş, çok saldırı, yetenek ve efsanevi eylem tek tek yapıldı, durumların ne zaman bittiği izlendi, yarı can fazları tetiklendi. Kart başlığındaki AC, can, hız, direnç ve bağışıklıklar 175 yaratığın hepsinde oyunla aynı.
 
@@ -217,8 +231,8 @@ Kâğıt düşmanların sınıf güçleri 4. grupta, eşyaları 2. grupta sayıl
 | Dragon of Hexonia (`dragon-of-hexonia-a`) | Spell-Reflecting Crystal Shell | "Kurtarma zarını geçtiği büyü atıcısına geri seker": yalnız beş büyüde oluyor (Levitate, Enlarge/Reduce, Resilient Sphere, Polymorph, True Polymorph). Hold Monster, Disintegrate, Blindness/Deafness ve kurtarmalı büyülerin geri kalanı sekmiyor | **Hayır.** Kanca büyü olayını arıyor, kurtarmalı büyüler onu yazmıyor (`src/battle/katalog109.ts` `reflectEvents`) | çok | motorda | 201: kurtarma isteyen tek hedefli büyüler seker; alan büyüsü sekmez |
 | Dragon of Hexonia (`dragon-of-hexonia-a`) | Ten Seals Burst (efsanevi) | "12d10 ışıltı da, üzerindeki büyüler dağılır, dostlar 100 can iyileşir": yalnız 12d10 kuvvet var | **Kısmen.** İkinci hasar veriyle; dağıtma ve iyileştirme efsanevi eylemde yok | çok | motorda | 201: 12d10 ışıltı, büyüler dağılır, alandaki dost zarar görmez ve 100 can iyileşir |
 | Dragon of Hexonia (`dragon-of-hexonia-a`) | Lightning Spear Rain (efsanevi) | "Ayrıca 8d10 kuvvet": yalnız yıldırım vuruyor, hasarın yarısı yok | **Evet.** `saveEk` | az | motorda | 201: 8d10 kuvvet de |
-| Dragon of Hexonia (`dragon-of-hexonia-a`) | Tectonic Shift (efsanevi) | "Alanı 30 ft yükseltir ya da çökertir": yalnız Prone var, zemin değişmiyor | **Hayır.** | az | motorda | **Yapılmadı** (bölümün sonunda) |
-| Dragon of Hexonia (`dragon-of-hexonia-a`) | Judgment Breath, Ten Seals Breath | "Ya da gökten 60 ft yarıçaplı sütun": yalnız Işın ve Nefes seçilebiliyor | **Kısmen.** Kipler veride, sütun kipi yok | az | motorda | **Yapılmadı** (bölümün sonunda) |
+| Dragon of Hexonia (`dragon-of-hexonia-a`) | Tectonic Shift (efsanevi) | "Alanı 30 ft yükseltir ya da çökertir": yalnız Prone var, zemin değişmiyor | **Hayır.** | az | motorda | Metin: yalnız oyundaki hâli (bozulan konsantrasyon, Prone) |
+| Dragon of Hexonia (`dragon-of-hexonia-a`) | Judgment Breath, Ten Seals Breath | "Ya da gökten 60 ft yarıçaplı sütun": yalnız Işın ve Nefes seçilebiliyor | **Kısmen.** Kipler veride, sütun kipi yok | az | motorda | 203: Sütun kipi (menzil 300 ft, 60 ft yarıçap); yapay zekâ da kullanır |
 | Sigmatiny, Sigmanair, Sigmanite, Sigmazar (`sigmlet`, `sigmyr`, `sigmadrake`, `sigmawyrm`) | Crystal Invisibility | "Yeri açığa çıkmadıkça rakipler onu hedef seçemez; saldırınca yeri açılır": kural 159'dan beri görünmezken de hedef seçilebiliyor, saldırı yalnız dezavantajlı (büyülerde görme şartı duruyor) | **Evet.** Metin eski kuralı anlatıyor | çok | motorda | Metin: görünmezken de hedef seçilebilir, saldırılar dezavantajlı |
 | Sigmanite, Sigmazar (`sigmadrake`, `sigmawyrm`) | Rainbow Burst | "Alandaki dostlar 30 geçici can kazanır": dost geçici can almıyor, herkes gibi yalnız hasar alıyor. Sigma yoldaşın nefesi partiyi iyileştirmek yerine yaralıyor | **Kısmen.** Nefeste dosta can veren alan var (`dostIyilestir`), geçici can vereni yok | çok | motorda | 201: hasardan önce 30 geçici can; hasarın kalanı yine işler |
 | Sigma hattının dört evresi | Rainbow Burst | "Yeri açığa çıkar": görünmez ya da gizlenmiş hedef öyle kalıyor | **Kısmen.** | az | motorda | 201: görünmez ya da gizlenmiş hedefin yeri açılır |
@@ -228,10 +242,10 @@ Kâğıt düşmanların sınıf güçleri 4. grupta, eşyaları 2. grupta sayıl
 | Cosmic Phoenix (`kozmik-anka`) | Halo That Burns Veil and Sleep, Star Mark | "İllüzyonları dağıtır, Kâbus Sisi'ni aleve çevirir": Mirror Image kalıyor, Kâbus Sisi oyunda yok. Star Mark'ın "mesafe dezavantajı veremez"i de yok | **Hayır.** | az | motorda | 201: Mirror Image ve Blur dağılır, Star Mark taşıyan uzaklığıyla dezavantaj veremez. Kâbus Sisi kartta savaş dışı |
 | Titan of Nightmare (`titan-of-nightmare`) | Cosmic Fling | "Varış noktasının 10 ft yarıçapındakiler de kurtarma zarı atar": yalnız fırlatılan atıyor; çarptığı kişi küçük bir çarpma hasarı alıyor | **Kısmen.** | az | motorda | 201: iniş yerinin 10 ft çevresi de kurtarma zarı atar |
 | Titan of Nightmare (`titan-of-nightmare`) | Void-Lightning Strike | "1 tur konsantrasyon sürdüremez": o anki konsantrasyon bozuluyor, kendi turunda hemen yenisini kurabiliyor | **Kısmen.** | az | motorda | 201: 1 tur konsantrasyonlu büyü kuramaz, Hazırla ile de tutamaz |
-| Ocean-Nightmare (iki hâli) | Ship Sinks, Dreamer Stirs | "Canı bitince gemi batar, sonraki faz başlar", "0 HP'de ölmez": yaratık ölüyor, savaş bitiyor. Üç savaş arasında bağ yok | **Hayır.** Serüven işi | az | denenmedi | **Yapılmadı** (bölümün sonunda) |
+| Ocean-Nightmare (iki hâli) | Ship Sinks, Dreamer Stirs | "Canı bitince gemi batar, sonraki faz başlar", "0 HP'de ölmez": yaratık ölüyor, savaş bitiyor. Üç savaş arasında bağ yok | **Hayır.** Serüven işi | az | denenmedi | **Serüven'e kaldı** |
 | Yeti (`yeti`) | Chilling Gaze | "Tur sonunda yeniden kurtarma zarı atar": zar atılmıyor, Paralyzed hep bir turda bitiyor | **Evet.** Veride en çok tur sayısı 1 | az | motorda | 201: her tur sonunda yeniden kurtarma zarı atar |
 | Mothcoon (`mothcoon`), Sporoth (`mothraq`) | Spor Çekimi | "Hedefi çeker": yalnız Poisoned hedefi çekiyor, kart bunu söylemiyor | **Evet.** Metin | az | motorda | Metin: yalnız Poisoned hedefi çeker |
-| Chained Colossus (`statue-golem`) | Magic Resistance | Efsanevi direnç hakkı varken büyüye karşı avantaj zarı hiç atılmıyor: ilk zar tutmayınca hemen Legendary Resistance harcanıyor. Hak bitince avantaj geliyor. İki güce birden sahip her yaratıkta aynı | **Hayır.** Zar sırası `src/battle/effectDice.ts` | az | motorda | **Yapılmadı** (bölümün sonunda) |
+| Chained Colossus (`statue-golem`) | Magic Resistance | Efsanevi direnç hakkı varken büyüye karşı avantaj zarı hiç atılmıyor: ilk zar tutmayınca hemen Legendary Resistance harcanıyor. Hak bitince avantaj geliyor. İki güce birden sahip her yaratıkta aynı | **Hayır.** Zar sırası `src/battle/effectDice.ts` | az | motorda | 203: önce avantajlı zar, o da tutmazsa hak harcanır; ikisine birden sahip herkeste |
 | Dağezen Tarvok (`tarvok`), Hex (`hex`) | Faz 2 yazısı | "Arena sütunları devrilir", "Kara Gölge Kanatları açılır": ne sütun devriliyor ne Hex uçuyor. Faz geçici can, ek zar ve bir efsanevi hak veriyor | **Kısmen.** | az | motorda | Metin: fazın gerçekten verdikleri |
 
 ### Ters yön: oyunda var, kartta yok
@@ -262,12 +276,10 @@ Yalnız sayısı, süresi ya da alanı biraz farklı: **9** (Terrifying Glare ve
 - **Cosmic Phoenix, Rebirth from Ashes:** denetim "çalışıyor" demişti; yalnız başka bir düşman ayaktayken çalışıyordu. Phoenix son düşmansa 0 HP'de savaş hemen bitiyor, yumurtadan doğamıyordu. 201: savaş yumurta çatlayana ya da kırılana dek sürer.
 - **Yalnız sayısı farklı 9 güç de kapandı** (Terrifying Glare, Batak Yayını, kaya Cuggulu ve Altın Yargı Sütunu oyunda; Lesser Wail, üç kadimin inindeki ek Legendary Resistance'ı ve Deltatiny yoldaşın dinlenme gücü kartta).
 
-### Yapılmayanlar
+### Kalan
 
-- **Tectonic Shift (Dragon of Hexonia):** zemin yüksekliği savaş sırasında hiç değişmiyor; görüş, hareket ve düşme hesaplarının hepsine dokunan büyük motor işi.
-- **Judgment Breath ve Ten Seals Breath'in sütun kipi:** üçüncü kip ayrı bir seçici ve yapay zekâ kararı istiyor; ayrıca kart sütunun menzilini yazmıyor.
-- **Chained Colossus, Magic Resistance:** zar sırası bütün efsanevi yaratıklarda ortak; değişirse iki güce birden sahip SRD yaratıkları da değişir (kullanıcı kararı).
-- **Ship Sinks, Dreamer Stirs (Ocean-Nightmare):** üç savaşı birbirine bağlamak Serüven'in işi.
+- **Ship Sinks, Dreamer Stirs (Ocean-Nightmare):** üç savaşı birbirine bağlamak Serüven'in işi (kullanıcı kararı 2026-12-25).
+- **Tectonic Shift'in zemini yükseltmesi** kartta artık söz verilmiyor: zemin yüksekliği savaş sırasında hiç değişmiyor, büyük motor işi.
 
 ## 4. 108 paket alt sınıfı
 
@@ -564,8 +576,8 @@ Satır yapılmadı, toplam **49**: bizim alt sınıflar 1, katalog eşyaları 31
 | Grup | Bakılan | Eksik satır | Çok fark edilir | Hiç çalışmayan | Ters yön satırı |
 |---|---|---|---|---|---|
 | 1. Bizim 13 alt sınıf (**kapandı**, METIN-DUZELT PR A) | 84 özellik | 24 | 7 | 1 özellik | 17 |
-| 2. Katalog eşyaları (**31 satır kapandı**, METIN-DUZELT PR B) | 935 güç | 33 | 18 | 14 güç | 8 |
-| 3. Bizim yaratıklar (**23 satır kapandı**, METIN-DUZELT PR B) | 204 yaratık | 27 | 9 | 5 satır | 16 |
+| 2. Katalog eşyaları (**kapandı**, METIN-DUZELT PR B ve C) | 935 güç | 33 | 18 | 14 güç | 8 |
+| 3. Bizim yaratıklar (**26 satır kapandı**, METIN-DUZELT PR B ve C) | 204 yaratık | 27 | 9 | 5 satır | 16 |
 | 4. Paket alt sınıfları (açık) | 452 özellik | 58 yeni + ilk rapordan 171 | 28 (yenilerde) | 29 özellik | 72 |
 
 Var olan parçalarla tamamlanır mı: 1. grup 11 Evet, 6 Kısmen, 7 Hayır; 2. grup 11 Evet, 4 Kısmen, 18 Hayır; 3. grup 6 Evet, 10 Kısmen, 11 Hayır; 4. grubun yeni satırları 25 Evet, 12 Kısmen, 21 Hayır.

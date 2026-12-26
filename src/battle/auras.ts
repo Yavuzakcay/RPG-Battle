@@ -25,6 +25,7 @@ import { globalRule } from './ruleControl';
 import { b94On } from './b94Surum';
 import { b98On } from './b98Surum';
 import { te99On } from './te99Surum';
+import { lrSonraOf, metinDuzelt3On } from './metinDuzelt3Surum';
 import { sourceDown } from './sourceDown';
 import { ruleVersion } from './ruleVersion';
 import { matrisOn } from './matrisSurum';
@@ -183,6 +184,8 @@ export function syncAuras(state: BattleState): BattleState {
   const anyAllyAura = m83 && Object.values(state.combatants).some((c) => c.effects?.some((e) => e.allyAura));
   const v98 = b98On(state);
   const t99 = te99On(state);
+  // Görev METIN-DUZELT PR C (203+): kurtarma avantajı olan efsanevi yaratık önce avantajlı zarını atar, sonra hakkını harcar.
+  const v203 = metinDuzelt3On(state);
   for (const c of Object.values(state.combatants)) {
     const aa = anyAllyAura ? allyAuraOf(state, c) : undefined;
     const pkSans = anyPk ? paketSansOf(state, c) : [];
@@ -208,13 +211,14 @@ export function syncAuras(state: BattleState): BattleState {
     const fateBy = anyFate ? fateHolder(state, c, true) : undefined;
     const fateFoe = anyFate ? fateHolder(state, c, false) : undefined;
     const burst = anyBurst ? burstOf(state, c) : undefined;
+    const lrs = v203 && lrSonraOf(c);
     if (ayni(c.burstBy, burst) && (c.auraSave ?? 0) === want && c.countercharmBy === by && !!c.inspireFix === fix && !!c.inspireChain === chain && !!c.inspireAsk === ask && (c.auraResist ?? []).join() === life.join() && !!c.k19Traits === k19
       && c.fateBy === fateBy && c.fateFoe === fateFoe && (c.imzaWisSave ?? 0) === throne && (c.wardSave ?? 0) === ward && ayni(c.shoulderBy, shoulder)
       && (c.auraImmune ?? []).join() === (core?.immune ?? []).join() && !!c.auraNoHeal === !!core?.noHeal && (c.auraHealMult ?? 1) === (core?.healMult ?? 1) && !!c.auraDeathDis === !!core?.deathDis && !!c.auraDeathAdv === !!core?.deathAdv
-      && ayni(c.pkSans ?? [], pkSans) && !!c.auraSaveDis === sdis && (c.auraSaveDisVs ?? []).join() === (core?.saveDisVs ?? []).join() && !!c.silenced === hush && !!c.packStrAdv === pack && !!c.srd83 === m83 && !!c.srd96 === g96 && !!c.te99 === t99
+      && ayni(c.pkSans ?? [], pkSans) && !!c.auraSaveDis === sdis && (c.auraSaveDisVs ?? []).join() === (core?.saveDisVs ?? []).join() && !!c.silenced === hush && !!c.packStrAdv === pack && !!c.srd83 === m83 && !!c.srd96 === g96 && !!c.te99 === t99 && !!c.lrSonra === lrs
       && ayni(c.allyAura, aa) && (c.auraAc ?? 0) === (core?.ac ?? 0) && !!c.auraNoTeleport === !!core?.noTeleport && !!c.auraHizSifir === !!core?.hizSifir) continue;
-    const { auraSave: _a, countercharmBy: _b, inspireFix: _c, inspireChain: _i, inspireAsk: _ia, auraResist: _d, k19Traits: _e, fateBy: _f, fateFoe: _g, burstBy: _h, imzaWisSave: _j, auraImmune: _k, auraNoHeal: _l, auraHealMult: _hm, auraDeathDis: _m, auraDeathAdv: _n, wardSave: _w, shoulderBy: _s, pkSans: _pk, auraSaveDis: _sd, auraSaveDisVs: _sdv, silenced: _hu, packStrAdv: _pa, srd83: _m83, srd96: _g96, te99: _t99, allyAura: _aa, auraAc: _ac, auraNoTeleport: _nt, auraHizSifir: _hz, ...rest } = next.combatants[c.id] as Combatant;
-    next = { ...next, combatants: { ...next.combatants, [c.id]: { ...rest, ...(m83 ? { srd83: true } : {}), ...(g96 ? { srd96: true } : {}), ...(t99 ? { te99: true } : {}), ...(aa ? { allyAura: aa } : {}), ...(want > 0 ? { auraSave: want } : {}), ...(by ? { countercharmBy: by } : {}),
+    const { auraSave: _a, countercharmBy: _b, inspireFix: _c, inspireChain: _i, inspireAsk: _ia, auraResist: _d, k19Traits: _e, fateBy: _f, fateFoe: _g, burstBy: _h, imzaWisSave: _j, auraImmune: _k, auraNoHeal: _l, auraHealMult: _hm, auraDeathDis: _m, auraDeathAdv: _n, wardSave: _w, shoulderBy: _s, pkSans: _pk, auraSaveDis: _sd, auraSaveDisVs: _sdv, silenced: _hu, packStrAdv: _pa, srd83: _m83, srd96: _g96, te99: _t99, lrSonra: _lrs, allyAura: _aa, auraAc: _ac, auraNoTeleport: _nt, auraHizSifir: _hz, ...rest } = next.combatants[c.id] as Combatant;
+    next = { ...next, combatants: { ...next.combatants, [c.id]: { ...rest, ...(m83 ? { srd83: true } : {}), ...(g96 ? { srd96: true } : {}), ...(t99 ? { te99: true } : {}), ...(lrs ? { lrSonra: true } : {}), ...(aa ? { allyAura: aa } : {}), ...(want > 0 ? { auraSave: want } : {}), ...(by ? { countercharmBy: by } : {}),
       ...(fix ? { inspireFix: true } : {}), ...(chain ? { inspireChain: true } : {}), ...(ask ? { inspireAsk: true } : {}), ...(life.length ? { auraResist: life } : {}), ...(k19 ? { k19Traits: true } : {}),
       ...(fateBy ? { fateBy } : {}), ...(fateFoe ? { fateFoe } : {}), ...(burst ? { burstBy: burst } : {}), ...(throne > 0 ? { imzaWisSave: throne } : {}), ...(ward > 0 ? { wardSave: ward } : {}), ...(shoulder ? { shoulderBy: shoulder } : {}), ...(pkSans.length ? { pkSans } : {}),
       ...(core?.immune.length ? { auraImmune: core.immune } : {}), ...(sdis ? { auraSaveDis: true } : {}), ...(core?.saveDisVs.length ? { auraSaveDisVs: core.saveDisVs } : {}), ...(hush ? { silenced: true } : {}), ...(pack ? { packStrAdv: true } : {}), ...(core?.noHeal ? { auraNoHeal: true } : {}), ...((core?.healMult ?? 1) < 1 ? { auraHealMult: core?.healMult } : {}), ...(core?.deathDis ? { auraDeathDis: true } : {}), ...(core?.deathAdv ? { auraDeathAdv: true } : {}),
