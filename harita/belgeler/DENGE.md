@@ -2,6 +2,23 @@
 
 5. seviye 5 kişilik parti (Bor, Mira, Tavi, Sela, Kael), her senaryo 200 savaş, tohum 1–200, iki taraf da yapay zekâ ile. Komut: `npm run sim -- 200`. Hedef: parti galibiyeti %60–80. Canavar sayıları ve değerleri değiştirilmedi.
 
+## Not: METIN-DUZELT PR F (2026-12-26, kural sürümü 209) — Hex ve Tarvok biraz güçlü, 25 eşya değişti; ölçülmedi
+
+**Ne değişti:** 28 eşya gücünün kartında yazıp savaşta eksik kalan küçük parçası işler oldu. Kâğıt bosslar aynı eşyaları takıyor.
+
+| Kim | Kazandığı |
+|---|---|
+| Hex | Taşlarından: buzda kaymaz ve yavaşlamaz, Burning olmaz, en yüksek canı düşürülemez ve iyileşmesi kesilemez, AC'si aşındırılamaz, ses dalgası itmez, isteği dışında ışınlanmaz. Kara Alev Kesiği hedefin en yüksek canını düşürür; Veba Bulutu zehir direncini, 10 taşlı Hükümdar Vuruşu seçilen türün direncini yok sayar |
+| Tarvok | "Sağlam Oyuncak!" menzilli darbede de geçici can verir, 30'a dek birikir |
+
+**Oyuncu tarafında güçlenen:** Buzul Kaplama Yağı (5 tur kalır, −10 ft, suyu dondurur), Gök Işığı Uzun Yayı (dostun saldırısı da avantajlı), Zümrüt Çay (bonus eylem harcamaz), Kara Alev Yemin Kılıcı, Burgu İnfaz Kılıcı, Büyü Kıran Balta, Kızıl İblis Zırhı (alan büyüsüne +2), Buz Çivili ve Karanlık Adım çizmeleri, Kırağı Mühür Taşı, Karanlık Kanat Muskası, Ozanın İyilik Ceketi, Cehennem Ocağı Plakası, Taş Deri İksiri (Burning bağışıklığı).
+
+**Zayıflayan:** Odak Kıvılcımı Miğferi, Alev Yutan Başlık ve Gök Gürültüsü Şapkası (ek yalnız sonraki ilk büyüye), Yeşil Bakır Hisar Plakası (uzun atlama yok), Taş Deri İksiri (kalan geçici can 3 tur sonunda gider).
+
+**Akın ödülleri:** kartı oyunla birebir aynı olan eşya ödül havuzuna girer; bu PR'la 39 eşya daha girdi (386 → 425).
+
+Ölçüm yapılmadı (kullanıcı kararı); Hex ve Tarvok satırları bir sonraki boss ölçümünde yeniden okunmalı.
+
 ## Not: METIN-DUZELT PR D (2026-12-26, kural sürümü 205) — Hex, Tarvok, Mora ve Kara Malek biraz güçlü; ölçülmedi
 
 **Ne değişti:** katalog eşyalarının kartında yazıp savaşta olmayan güçleri işler oldu; Ray of Sickness isabette Poisoned da yapıyor. Kâğıt bosslar aynı eşyaları takıyor.

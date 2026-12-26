@@ -367,7 +367,7 @@ function runPrim(state: BattleState, c: Ctx): BattleEvent[] | string {
       const ts = targetsOf(state, c);
       if (typeof ts === 'string') return ts;
       for (const t of ts) {
-        if (p.tur === 'gecicCan') { const n = amount(p.miktar, a, rng); if (n > 0) out.push({ type: 'temp_hp', targetId: t.id, amount: n, label: name }); }
+        if (p.tur === 'gecicCan') { const n0 = amount(p.miktar, a, rng); /* 209 `tavan`: birikir. */ const n = typeof p.tavan === 'number' ? Math.min(p.tavan, (t.tempHp ?? 0) + n0) : n0; if (n > 0) out.push({ type: 'temp_hp', targetId: t.id, amount: n, label: name }); }
         if (p.tur === 'iyilestirme') {
           if (t.life === 'dead') continue;
           // YAKINDA-SIFIR Tur 4: sen hariç; yalnız yaralı ve en az 1 canı olan.
@@ -518,6 +518,8 @@ function runPrim(state: BattleState, c: Ctx): BattleEvent[] | string {
         }
         if (typeof p.buyuDc === 'number') body.spellDc136 = p.buyuDc;
         if (typeof p.buyuSaldiri === 'number') body.spellAtk136 = p.buyuSaldiri;
+        // METIN-DUZELT PR F (209 verisi): sahibinin ilk büyüsünden sonra biter (`esyaOlay209.ts`).
+        if (p.ilkBuyu === true) body.e209 = { ilkBuyu: true };
         if (p.konsantrasyonAvantaji === true) body.concAdv = true;
         if (Array.isArray(p.durumAvantaji)) body.saveAdvAgainst = p.durumAvantaji;
         if (typeof p.inisiyatif === 'number') body.init136 = p.inisiyatif;
@@ -588,7 +590,7 @@ function runPrim(state: BattleState, c: Ctx): BattleEvent[] | string {
           ...(on.length ? { on } : {}), ...(p.zorluArazi ? { difficult: 2 } : {}), ...(save ? { save: save.yetenek as Ability, ...(save.yari ? { half: true } : {}) } : {}),
           ...(p.hasar !== undefined ? { damage: formul(p.hasar, a), damageType: p.hasarTuru as string } : {}), ...(p.durum ? { conditions: [p.durum as string] } : {}),
           ...(val<string>(p, 'hedefler') === 'dusmanlar' ? { targets: 'enemies' as const } : val<string>(p, 'hedefler') === 'dostlar' ? { targets: 'allies' as const } : {}),
-          ...(p.iyilestir !== undefined ? { heal: formul(p.iyilestir, a) } : {}), ground: true, icon: '◈',
+          ...(p.iyilestir !== undefined ? { heal: formul(p.iyilestir, a) } : {}), ...(p.direncYokSay === true ? { direncYokSay: true as const } : {}), ground: true, icon: '◈',
         };
         let n = 1;
         while ((state.map.zones ?? []).some((z) => z.id === `pk-zemin:${a.id}:${n}`)) n++;
@@ -815,6 +817,8 @@ function runPrim(state: BattleState, c: Ctx): BattleEvent[] | string {
       const tgt = p.hedefe === true ? (c.hit ?? (c.targetId ? state.combatants[c.targetId] : undefined)) : undefined;
       const sure = val<number | string>(p, 'sure') ?? 'hedefTurSonu';
       const until = sure === 'hedefTurSonu' ? { untilOwnTurnEnd: true, until: state.round + 1 } : sure === 'hedefTurBasi' ? { untilOwnTurnStart: true, until: state.round + 1 } : untilOf(state, p);
+      // METIN-DUZELT PR F (209 verisi) `herkes`: hedefe yapılan ilk saldırı, kim yaparsa yapsın, avantajlı.
+      if (p.herkes === true) return tgt ? [{ type: 'effect_added', targetId: tgt.id, effect: { id, name, sourceId: a.id, icon: '✦', attackedAdv: true, e209: { tekSaldiri: true }, ...until } as ActiveEffect }] : [];
       const next = { ...(p.zar !== undefined ? { dice: formul(p.zar, a), type } : {}), ...(p.saldiri ? { attack: p.saldiri as string } : {}), ...(tgt ? { targetId: tgt.id } : {}), ...(p.avantaj === true ? { adv: true } : {}) };
       return [{ type: 'effect_added', targetId: a.id, effect: { id, name, sourceId: a.id, icon: '✦', p136Next: next,
         ...(p.bonus !== undefined ? { attackBonus136: flatNum(p.bonus, a) } : {}), ...until } as ActiveEffect }];

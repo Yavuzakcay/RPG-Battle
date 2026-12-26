@@ -1,4 +1,5 @@
 /** Büyü yapma: slot harcama, saldırı ve save büyüleri, iyileştirme, durumlar. */
+import { alanHasar209 } from './etki209';
 import { konsantreEngeli } from './yaratik201';
 import { esyaBuyuIsabeti, esyaBuyuKipi, esyaBuyuSonrasi } from './esyaSaldiri201';
 import { dirilisYeri } from './dirilis';
@@ -365,7 +366,8 @@ function executeAreaCast(state: BattleState, actor: Combatant, cmd: CastCommand,
   // Görev B94 (sürüm 94+): Cutting Words hasar zarından düşer (bir kez, alandaki bütün hedeflere; iki parçalıda ilk parça).
   const cwd = m.damage || split ? cuttingWordsDamage(applyEvents(state, events), actor, damage0.total, reached.map((x) => x.c), spell.name, rng) : { events: [], total: damage0.total };
   events.push(...cwd.events);
-  const damage = { ...damage0, total: cwd.total };
+  // METIN-DUZELT PR F (209 eşya verisi, Kızıl Bedel): alan büyüsünün hasarına hedef başına ek.
+  const damage = { ...damage0, total: cwd.total + (damage0.total > 0 ? alanHasar209(actor) : 0) };
   // Yayılım (Spirit Guardians): yapılınca içindekilere girer; yaratık turda bir kez save yapar.
   const aura = m.lingering === 'aura' ? { aura: { casterId: actor.id, turn: turnKey(state) } } : {};
   let current = applyEvents(state, events);
@@ -429,7 +431,7 @@ function executeAreaCast(state: BattleState, actor: Combatant, cmd: CastCommand,
     }
     // Başarısız save'de büyücüden uzağa itme (Thunderwave 10 ft): ortak zorunlu hareket.
     if (!save.success && m.pushFt && actor.pos) {
-      const pushed = pushAwayEvents(current, actor.pos, t.id, m.pushFt, actor.id, rng);
+      const pushed = pushAwayEvents(current, actor.pos, t.id, m.pushFt, actor.id, rng, damageType === 'thunder');
       events.push(...pushed);
       current = applyEvents(current, pushed);
     }
