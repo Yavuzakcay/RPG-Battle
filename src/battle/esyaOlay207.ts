@@ -38,6 +38,18 @@ function tavanDususu(kip: string, actorId: string, label: string, events: readon
   return out;
 }
 
+/**
+ * Yaratık bu komutta büyü yaptı mı. Saldırı ve kurtarma büyüleri `spell_cast` yazmaz: komuta, tepkiyle yapılan büyüde harcanan yuvaya
+ * bakılır. Süren büyünün yinelenmesi (`spell_followup`) yeni büyü değildir; Hazırla ile tutulan büyü salınınca sayılır (DC'si o an okunur).
+ */
+function buyuYapti(state: BattleState, cmd: Command, events: readonly BattleEvent[], id: string): boolean {
+  if (cmd.type === 'spell_followup') return false;
+  const kendi = 'actorId' in cmd && cmd.actorId === id;
+  if (kendi && (cmd.type === 'cast_spell' || (cmd.type === 'attack' && !!cmd.option.spell))) return true;
+  return events.some((e) => (e.type === 'spell_cast' && e.actorId === id) || (e.type === 'ready_released' && e.actorId === id && state.combatants[id]?.readied?.response.kind === 'spell')
+    || (e.type === 'slot_spent' && e.actorId === id && !kendi));
+}
+
 /** Komutun olayları, eşya güçlerinin 207 parçalarıyla; değişen yoksa null. */
 export function esyaOlaylari207(state: BattleState, cmd: Command, events: readonly BattleEvent[], rng: Rng): BattleEvent[] | null {
   if (!metinDuzelt5On(state)) return null;
@@ -52,8 +64,7 @@ export function esyaOlaylari207(state: BattleState, cmd: Command, events: readon
   }
   const ek: BattleEvent[] = [];
   for (const c of isaretli) {
-    // Süren büyünün yinelenmesi (`spell_followup`) yeni büyü değildir.
-    if (cmd.type === 'spell_followup' || !list.some((e) => e.type === 'spell_cast' && e.actorId === c.id)) continue;
+    if (!buyuYapti(state, cmd, list, c.id)) continue;
     for (const x of c.effects ?? []) {
       if (!x.e207?.ilkBuyu || list.some((e) => (e.type === 'effect_added' || e.type === 'effect_ended') && e.targetId === c.id && (e.type === 'effect_added' ? e.effect.id : e.effectId) === x.id)) continue;
       ek.push({ type: 'effect_ended', targetId: c.id, effectId: x.id, name: x.name, reason: 'used' });

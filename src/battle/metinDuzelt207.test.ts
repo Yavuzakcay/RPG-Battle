@@ -102,6 +102,12 @@ describe('sonraki ilk büyü', () => {
     expect(eski![0]).toBeGreaterThan(0); expect(eski![1]).toBe(eski![0]);
     expect(yeni).toEqual([eski![0], 0]);
   });
+  it('cantrip de ilk büyüdür', () => {
+    const r = S('focus-surge-helm', V, { cls: 'wizard', silah: 'Quarterstaff', sheet: { spellNames: ['Fire Bolt'] } as never });
+    at(r, 'quarterstaff'); r.turaGel('A'); expect(etki(r, 'A', /Odak/)).toHaveLength(1); buyu(r, 'Fire Bolt'); expect(etki(r, 'A', /Odak/)).toHaveLength(0);
+    // Silahla vurmak ek bitirmez, yeniden kazandırır.
+    r.turaGel('A'); at(r, 'quarterstaff'); expect(etki(r, 'A', /Odak/)).toHaveLength(1);
+  });
 });
 
 describe('vuruşlar', () => {
