@@ -1,0 +1,11 @@
+{
+  "not": "Görev UNUTULANLAR-1 PR 2 (yalnız görünüm): savaşta jeton görseli değişen canavarlar. Çizen tek yer src/ui/gorunumDegisim.ts; kayda, komuta ve kurallara girmez. `kosul`: yariCan (canı yarıya inince ya da yarı can fazına geçince), maskeDustu (savaş başladıktan sonra dost kılığı kalmayınca), ilkHamleyeDek (ilk turuna ya da ilk hasara kadar; sonra kaydın kendi görseli). Görseller data/yeni-canavar-gorsel.json `ikinci`.",
+  "canavarlar": {
+    "mora-company": { "kosul": "yariCan", "gorsel": "boss/mora-company-yarim.webp" },
+    "drowned-crew": { "kosul": "yariCan", "gorsel": "boss/drowned-crew-yarim.webp" },
+    "moss-giant": { "kosul": "yariCan", "gorsel": "boss/moss-giant-ofkeli.webp" },
+    "yar-i-kadim": { "kosul": "maskeDustu", "gorsel": "boss/yar-i-kadim-dusman.webp" },
+    "han-i-yagma": { "kosul": "ilkHamleyeDek", "gorsel": "boss/han-i-yagma-masum.webp" },
+    "taht-i-yagma": { "kosul": "ilkHamleyeDek", "gorsel": "boss/taht-i-yagma-masum.webp" }
+  }
+}

@@ -736,6 +736,29 @@
    "atilanParca": 3,
    "kenarSizinti": 0
   },
+  "moss-giant-ofkeli": {
+   "kayit": "moss-giant",
+   "bagli": false,
+   "dosya": "boss/moss-giant-ofkeli.webp",
+   "kaynak": "moss-giant-ofkeli.jpg",
+   "gorunum": "ofkeli",
+   "boyut": [
+    506,
+    512
+   ],
+   "hamBoyut": [
+    2048,
+    2048
+   ],
+   "zemin": "#fa1efc",
+   "esik": [
+    28,
+    83
+   ],
+   "icBosluk": 30,
+   "atilanParca": 37,
+   "kenarSizinti": 0
+  },
   "yar-i-kadim-dusman": {
    "kayit": "yar-i-kadim",
    "bagli": false,
@@ -803,6 +826,29 @@
    ],
    "icBosluk": 173,
    "atilanParca": 747,
+   "kenarSizinti": 0
+  },
+  "taht-i-yagma-masum": {
+   "kayit": "taht-i-yagma",
+   "bagli": false,
+   "dosya": "boss/taht-i-yagma-masum.webp",
+   "kaynak": "taht-i-yagma-masum.jpg",
+   "gorunum": "masum",
+   "boyut": [
+    365,
+    512
+   ],
+   "hamBoyut": [
+    2048,
+    2048
+   ],
+   "zemin": "#fe01fc",
+   "esik": [
+    28,
+    83
+   ],
+   "icBosluk": 14,
+   "atilanParca": 123,
    "kenarSizinti": 0
   }
  },

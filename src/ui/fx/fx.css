@@ -90,3 +90,13 @@ svg:has(.token.turn .don) .beam-turn rect { visibility: hidden; }
 }
 .don-dogrul { animation-name: don-dogrul; animation-timing-function: ease-out; }
 @keyframes don-dogrul { 0%, 42% { transform: scale(1.06, 0.66); } 80% { transform: scale(0.98, 1.05); } 100% { transform: none; } }
+/* UNUTULANLAR-1 PR 2: harita görselindeki portalın üstünde dönen sprite (kenarı yumuşak elips). */
+.harita-sprite { position: absolute; pointer-events: none; overflow: hidden; -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent); mask-image: radial-gradient(closest-side, #000 72%, transparent); }
+.harita-sprite .don { transform-origin: 50px 50px; animation: harita-don linear infinite; }
+@keyframes harita-don { to { transform: rotate(-360deg); } }
+@media (prefers-reduced-motion: reduce) { .harita-sprite .don { animation: none; } }
+/* UNUTULANLAR-1 PR 2: yüzdeki hafif ışık (Hızır paladini). */
+.jeton-nuru { pointer-events: none; mix-blend-mode: screen; }
+.jeton-nuru.parlar { animation: jeton-nuru var(--nur-sure) ease-in-out infinite; }
+@keyframes jeton-nuru { 0%, 100% { opacity: var(--nur-az); } 50% { opacity: var(--nur-cok); } }
+@media (prefers-reduced-motion: reduce) { .jeton-nuru.parlar { animation: none; } }
