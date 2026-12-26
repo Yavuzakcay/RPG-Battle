@@ -22,6 +22,7 @@ import { damageProfile, fail, finish, type CommandResult } from '../common';
 import { saveDice } from '../effectDice';
 import { saveMode } from '../durations';
 import { damageEffects } from '../damage-effects';
+import { tepkisiBitti } from '../metinSonSurum';
 import { saveDamage } from '../classTraits';
 import { canReact, reactionUsed } from '../reactions';
 import { registerHitHook } from '../hitHooks';
@@ -246,7 +247,7 @@ function rowBurst(state: BattleState, c: Combatant, r: Ref, row: VertigoRow, rng
       const half = !!(save as { yari?: boolean } | undefined)?.yari;
       const raw = save ? saveDamage(t, ab, success, dmg.total, half) : dmg.total;
       const adj = raw > 0 ? adjustDamage(raw, type, damageProfile(t)) : { amount: 0, note: null };
-      const fx = damageEffects(t, adj.amount, type, false, rng, undefined, tekParca(raw, adj.amount, type));
+      const fx = damageEffects(tepkisiBitti(state, t, sv?.extra), adj.amount, type, false, rng, undefined, tekParca(raw, adj.amount, type));
       out.push({ type: 'save_resolved', actorId: c.id, targetId: t.id, label: name, ability: ab, dc, mode: sv ? saveMode('normal', t, ab, c, { ...(row.etki === 'patlama' ? { damage: type } : {}), genis: true }) : 'normal', reasons: [],
         d20: sv?.d20?.rolls ?? [], natural: sv?.d20?.kept ?? null, total: sv?.total ?? 0, success, damageRolls: dmg.rolls, rawDamage: dmg.total, appliedDamage: adj.amount,
         damageType: type, damageNote: adj.note, targetHpAfter: fx.hpAfter, conditionsAdded: [], effects: fx.effects, ...(sv?.extra ? { bonusDice: sv.extra } : {}) });

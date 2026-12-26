@@ -43,6 +43,7 @@ import { autoFailsStrDexSave } from '../rules/conditions';
 import type { ModeSource } from '../rules/modes';
 import { atSlot, damageProfile, fail, finish, isIntangible, isTargetable, upcastDiceCount, type CommandResult } from './common';
 import { damageEffects } from './damage-effects';
+import { tepkisiBitti } from './metinSonSurum';
 import { saveMode } from './durations';
 import { saveDice } from './effectDice';
 import { saveDamage } from './classTraits';
@@ -264,7 +265,7 @@ export function triggerEvents(state: BattleState, z: SpellZone, victimId: string
   const d = expr ? opts?.rolled ?? rollDice(expr, rollTag(rng, { kind: 'damage', by: z.casterId })) : { rolls: [] as number[], total: 0 };
   const amount = expr ? saveDamage(victim, ability, save.success, d.total + alanEk, !!spec.half) : 0;
   const adj = amount > 0 ? adjustDamage(amount, dtype, gelenProfil) : { amount: 0, note: null };
-  const fx = damageEffects(victim, adj.amount, dtype ?? '', false, rng);
+  const fx = damageEffects(tepkisiBitti(state, victim, save.extra), adj.amount, dtype ?? '', false, rng);
   const failed = !save.success;
   // METIN-DUZELT PR F (209 eşya verisi): sulu kar (Sleet Storm) buzdur: buzda kaymayan düşmez (konsantrasyon kaybı sürer).
   const plain = failed && !spec.hold ? (spec.conditions ?? []).filter((x) => !victim.conditions.includes(x) && !(x === 'Prone' && buzMu(z) && zeminYok209(victim, 'ice'))) : [];

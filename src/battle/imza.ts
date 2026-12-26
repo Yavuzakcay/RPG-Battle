@@ -16,6 +16,7 @@ import { PAKET156_VERSION } from './paket156Surum';
 import { saveDice } from './effectDice';
 import { saveMode } from './durations';
 import { damageEffects } from './damage-effects';
+import { tepkisiBitti } from './metinSonSurum';
 import { saveDamage } from './classTraits';
 import { canReact, reactionUsed, strikeApi } from './reactions';
 import { withArrival } from './motion';
@@ -371,7 +372,7 @@ export function executeImza(state: BattleState, actor0: Combatant, f: UsableFeat
       const dmg = spec.hasar && (failed || spec.yari) ? rollDice(dice, rollTag(rng, { kind: 'damage', by: actor.id })) : { rolls: [] as number[], total: 0 };
       const amount = spec.hasar ? saveDamage(t, ab, sv.success, sc(dmg.total), !!spec.yari) : 0;
       const adj = amount > 0 ? adjustDamage(amount, spec.hasar?.tur ?? '', profileOf(t)) : { amount: 0, note: null };
-      const fx = damageEffects(t, adj.amount, spec.hasar?.tur ?? '', false, rng, undefined, tekParca(amount, adj.amount, spec.hasar?.tur ?? ''));
+      const fx = damageEffects(tepkisiBitti(state, t, sv.extra), adj.amount, spec.hasar?.tur ?? '', false, rng, undefined, tekParca(amount, adj.amount, spec.hasar?.tur ?? ''));
       applied = adj.amount;
       events.push({ type: 'save_resolved', actorId: actor.id, targetId: t.id, label: spec.ad, ability: ab, dc, mode, reasons: [],
         d20: sv.d20?.rolls ?? [], natural: sv.d20?.kept ?? null, total: sv.total, success: sv.success,

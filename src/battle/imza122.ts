@@ -16,6 +16,7 @@ import { forcedMove } from './motion';
 import { sizeRank } from './forced';
 import { turnKey } from './economy';
 import { damageEffects } from './damage-effects';
+import { tepkisiBitti } from './metinSonSurum';
 import { damageProfile } from './common';
 import { saveDamage } from './classTraits';
 import { applyEvents } from './reduce';
@@ -188,7 +189,7 @@ function vurgunEvents(state: BattleState, actorId: string, pulled: string[], rng
     const d = rollDice(v.zar, rollTag(rng, { kind: 'damage', by: actorId }));
     const amount = saveDamage(t, v.save, sv.success, d.total, true);
     const adj = amount > 0 ? adjustDamage(amount, v.tur, damageProfile(t)) : { amount: 0, note: null };
-    const fx = damageEffects(t, adj.amount, v.tur, false, rng, undefined, tekParca(amount, adj.amount, v.tur));
+    const fx = damageEffects(tepkisiBitti(s, t, sv.extra), adj.amount, v.tur, false, rng, undefined, tekParca(amount, adj.amount, v.tur));
     out.push(saveEvent(me, t, 'Vurgun', v.save, dc, sv, mode, { rolls: d.rolls, raw: d.total, applied: adj.amount, type: v.tur, note: adj.note, hpAfter: fx.hpAfter, effects: fx.effects as never }));
     if (!sv.success && fx.hpAfter > 0 && !effectImmune(s, t, 'Stunned', actorId)) {
       out.push({ type: 'effect_added', targetId: id, effect: { id: `imza:${DALGIC}/vurgun:${actorId}`, name: 'Vurgun', sourceId: actorId,

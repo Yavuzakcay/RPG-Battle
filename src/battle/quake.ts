@@ -19,6 +19,7 @@ import { terrainOf } from '../map/terrain';
 import type { ZoneSpec } from '../data';
 import { damageProfile, isIntangible } from './common';
 import { damageEffects } from './damage-effects';
+import { tepkisiBitti } from './metinSonSurum';
 import { saveMode } from './durations';
 import { saveDice } from './effectDice';
 import { saveDamage } from './classTraits';
@@ -106,7 +107,7 @@ function collapseEvents(state: BattleState, quake: SpellZone, spec: StructSpec, 
     const save = resolveSave({ extra: saveDice(c, 'dex'), modifier: c.saves.dex, dc: quake.dc, mode: saveMode('normal', c, 'dex', caster), autoFail: autoFailsStrDexSave(c.conditions) }, rollTag(rng, { by: c.id }));
     const amount = saveDamage(c, 'dex', save.success, roll.total, true);
     const adj = amount > 0 ? adjustDamage(amount, spec.collapse.type, damageProfile(c)) : { amount: 0, note: null };
-    const fx = damageEffects(c, adj.amount, spec.collapse.type, false, rng);
+    const fx = damageEffects(tepkisiBitti(s, c, save.extra), adj.amount, spec.collapse.type, false, rng);
     const buried = !save.success && fx.hpAfter > 0;
     push([{ type: 'save_resolved', actorId: quake.casterId, targetId: c.id, label: `${label}: çöküş`, ability: 'dex', dc: quake.dc, mode: 'normal', reasons: [],
       d20: save.d20?.rolls ?? [], natural: save.d20?.kept ?? null, total: save.total, success: save.success,

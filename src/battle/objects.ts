@@ -37,6 +37,7 @@ import { skillBonus } from '../rules/skills';
 import { autoFailsStrDexSave } from '../rules/conditions';
 import { damageProfile, fail, finish, isTargetable, type CommandResult } from './common';
 import { damageEffects } from './damage-effects';
+import { tepkisiBitti } from './metinSonSurum';
 import { sightBlockedBetween } from './cover';
 import { saveMode } from './durations';
 import { finishCheck, omuzTepkisi, saveDice } from './effectDice';
@@ -128,7 +129,7 @@ function explosionEvents(state: BattleState, obj: MapObject, actorId: string, rn
     const save = resolveSave({ extra: saveDice(c, 'dex'), modifier: c.saves.dex, dc: k.dc, mode: saveMode('normal', c, 'dex'), autoFail: autoFailsStrDexSave(c.conditions) }, rollTag(rng, { by: c.id }));
     const amount = saveDamage(c, 'dex', save.success, roll.total, k.half);
     const adj = amount > 0 ? adjustDamage(amount, k.damageType, damageProfile(c)) : { amount: 0, note: null };
-    const fx = damageEffects(c, adj.amount, k.damageType, false, rng, undefined, tekParca(amount, adj.amount, k.damageType));
+    const fx = damageEffects(tepkisiBitti(s, c, save.extra), adj.amount, k.damageType, false, rng, undefined, tekParca(amount, adj.amount, k.damageType));
     push([{ type: 'save_resolved', actorId, targetId: c.id, label, ability: 'dex', dc: k.dc, mode: 'normal', reasons: [],
       d20: save.d20?.rolls ?? [], natural: save.d20?.kept ?? null, total: save.total, success: save.success,
       damageRolls: roll.rolls, rawDamage: roll.total, appliedDamage: adj.amount, damageType: k.damageType, damageNote: adj.note,

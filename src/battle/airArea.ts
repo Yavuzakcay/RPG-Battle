@@ -79,7 +79,7 @@ export const airCenterAbsFt = (state: BattleState, aim: Offset, targetFt: number
  * Havada merkezin sorunu (yoksa null). `zone`: kalıcı alanın kuralı (yere bağlıysa red). `rangeFt` büyünün menzili.
  */
 export function airCenterProblem(state: BattleState, actor: Combatant, area: AreaSpec | undefined, rangeFt: number, aim: Offset | null, targetFt: number, zone?: ZoneSpec | null): string | null {
-  if (!k73cOn(state)) return 'Havada merkez yalnız kural sürümü 64+ savaşta.';
+  if (!k73cOn(state)) return 'Havada merkez bu savaşta yok (savaş eski kurallarla başladı).';
   if (!airShapeOk(area)) return 'Yalnız noktadan çıkan küre ve silindir havada merkezlenir.';
   if (zone !== undefined && !airZoneOk(zone)) return 'Bu alan yere bağlı: havada merkezlenemez.';
   if (!aim || !actor.pos) return 'Hedef altıgen seçmelisin.';

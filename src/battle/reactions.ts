@@ -33,6 +33,7 @@ import { distance } from '../rules/hex';
 import { askReaction, firstAnswer, type ReactionAnswer, type ReactionOption, type ReactionRequest, type ReactionTrigger } from '../rules/reactionChoice';
 import { heightOf } from './cover';
 import { damageEffects } from './damage-effects';
+import { tepkisiBitti } from './metinSonSurum';
 import { saveMode, timedCondition } from './durations';
 import { canSee, saveEffect } from './maprules';
 import { matrisOn } from './matrisSurum';
@@ -645,12 +646,12 @@ export function redirectEvents(state: BattleState, reactorId: string, attackerId
   const target = answer?.choice ? state.combatants[answer.choice] : undefined;
   if (!target) return [];
   const events: BattleEvent[] = [{ type: 'feature_used', actorId: m.id, feature: r.resource, remaining: (m.resources[r.resource] ?? 1) - 1 }];
-  events.push(saveDamage(m, target, 'Deflect Attacks', r.save, r.dc, `${r.dice}+${m.modifiers.dex}`, damageType, false, rng));
+  events.push(saveDamage(state, m, target, 'Deflect Attacks', r.save, r.dc, `${r.dice}+${m.modifiers.dex}`, damageType, false, rng));
   return events;
 }
 
 /** Save'li hasar (Hellish Rebuke, geri yöneltme): başarısızsa tam, `halfOnSave` ise başarıda yarısı. */
-function saveDamage(actor: Combatant, target: Combatant, label: string, ability: 'str' | 'dex' | 'con' | 'int' | 'wis' | 'cha',
+function saveDamage(state: BattleState, actor: Combatant, target: Combatant, label: string, ability: 'str' | 'dex' | 'con' | 'int' | 'wis' | 'cha',
   dc: number, dice: string, damageType: string, halfOnSave: boolean, rng: Rng): BattleEvent {
   // Görev AS1a (77+): alt soyun hasar türü kurtarma dezavantajı (`genis`).
   const save = resolveSave({ extra: saveDice(target, ability), modifier: target.saves[ability], dc, mode: saveMode('normal', target, ability, undefined, { damage: damageType, genis: true }),
@@ -658,7 +659,7 @@ function saveDamage(actor: Combatant, target: Combatant, label: string, ability:
   const d = rollDice(dice, rollTag(rng, { kind: 'damage', by: actor.id }));
   const amount = !save.success ? d.total : halfOnSave ? halfDamage(d.total) : 0;
   const adj = amount > 0 ? adjustDamage(amount, damageType, profileOf(target)) : { amount: 0, note: null };
-  const fx = damageEffects(target, adj.amount, damageType, false, rng, undefined, tekParca(amount, adj.amount, damageType));
+  const fx = damageEffects(tepkisiBitti(state, target, save.extra), adj.amount, damageType, false, rng, undefined, tekParca(amount, adj.amount, damageType));
   return {
     type: 'save_resolved', actorId: actor.id, targetId: target.id, label, ability, dc, mode: 'normal', reasons: [],
     d20: save.d20?.rolls ?? [], natural: save.d20?.kept ?? null, total: save.total, success: save.success,
@@ -743,7 +744,7 @@ export function damagedReactions(state: BattleState, victimId: string, sourceId:
     const extra = Math.max(0, slot.level - 1);
     const dc = (spec.dc ?? v.spellSaveDc ?? 10) + buyuEk(v, 'buyuDc') + hedefDcEk(v, src);
     // 174+: hedefli hasarlı büyü: Sanctuary türü koruma (tepki ve slot harcanmış kalır).
-    events.push(...korumaliVurus(state, v.id, src.id, rng, (_id, z) => [saveDamage(v, src, spec.name, spec.save ?? 'dex', dc, `${2 + extra}d10`, 'fire', true, z)], { buyu: spec.name }));
+    events.push(...korumaliVurus(state, v.id, src.id, rng, (_id, z) => [saveDamage(state, v, src, spec.name, spec.save ?? 'dex', dc, `${2 + extra}d10`, 'fire', true, z)], { buyu: spec.name }));
     return events;
   }
   // Görev K3: Storm's Thunder: hasar verene zar kadar hasar (saldırı ya da save yok).

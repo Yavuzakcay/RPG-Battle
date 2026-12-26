@@ -6,6 +6,7 @@
  * (düz dille, kısmen çalışan her güçte zorunlu).
  */
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { IZLER, izBul } from '../data/gelistiriciIzi';
 import { classData, classes, items, loadClassData, loadMonsters, races, type SubclassDef } from '../data';
 import { loadLocalFolder } from '../content/store';
 import { setExternalSubclasses, visibleSubclasses } from '../rules/subclasses';
@@ -22,13 +23,7 @@ const FILES = import.meta.glob('../../icerik/ek-*.json', { query: '?raw', import
 const EKRAN = import.meta.glob(['../screens/**/*.tsx', '../ui/**/*.tsx', '!**/*.test.tsx'], { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
 const mem = () => { const m = new Map<string, string>(); return { getItem: (k: string) => m.get(k) ?? null, setItem: (k: string, v: string) => { m.set(k, v); } }; };
 
-const IZLER: Array<[string, RegExp]> = [
-  ['kural sürümü', /kural sürüm|(?<!\p{L})sürüm[üu]? \d|rule version/iu],
-  ['görev adı', /(?<!\p{L})(Görev \p{Lu}|Kuyruk (\d|\p{Lu}+\d))|(?<!\p{L})\p{Lu}{3,}(-[\p{Lu}\d]+)*-[\p{Lu}\d]{2,}/u],
-  ['dosya adı', /[\w-]\.(json|tsx?|mjs|cjs|py|md|css)(?!\w)/],
-  ['kod sözcüğü', /`|(?<!\p{L})paket\.\p{L}|(?<![\p{L}\d])[a-z]+[A-Z][A-Za-z]+/u],
-];
-const iz = (s: string): string | null => IZLER.find(([, re]) => re.test(s))?.[0] ?? null;
+const iz = (s: string): string | null => izBul(s, IZLER);
 
 /** Kartın bütün yazıları (görsel yolu, kimlik ve süzgeç anahtarı yazı değil). */
 const YAZI_DEGIL = new Set(['id', 'cat', 'key', 'img', 'banner', 'f', 'sort', 'filter', 'glif', 'tone', 'ikon']);
@@ -73,7 +68,7 @@ describe('METIN-DUZELT PR C kilit: kartta geliştirici izi yok', () => {
 
   it('ölçüt: eski notlar yakalanır, kart dili yakalanmaz', () => {
     for (const s of ['YAKINDA-SIFIR (kural sürümü 136) ile bağlandı.', 'HARIS-ESYA (180+): varış loş olmalı', '144 (sürüm 81+)', 'before rule version 16', 'Cunning Strike: Poison (Kuyruk 19)', 'Görev WIZARD',
-      'aile yuvası src/rules/sockets.ts', 'data/yuva-kurallari.json', 'sabit azaltma `k109.flatReduce`', 'itilme (forcedMove)', 'koşul hedefYariCan', '`paket.s122` canCal']) expect(iz(s), s).not.toBeNull();
+      'aile yuvası src/rules/sockets.ts', 'data/yuva-kurallari.json', 'sabit azaltma `k109.flatReduce`', 'itilme (forcedMove)', 'koşul hedefYariCan', '`paket.s122` canCal', '(U1a süzülme kuralı: zorlu zemin)', 'Kuvvet duvarı (K62)']) expect(iz(s), s).not.toBeNull();
     for (const s of ['Kuyruk Darbesi 2d6', '1/UD, Eylem', 'STR 15 ve AC 17+', '100+ GP değerinde', 'Two-Handed', 'KD ya da UD', 'DC 15 DEX', 'CR 1/4 · HP 11', 'Sv.3 Mühür Taşı', 'Kaya paketi']) expect(iz(s), s).toBeNull();
   });
 

@@ -42,6 +42,7 @@ import { SKILLS, type Skill } from '../rules/skills';
 import { CURRENT_RULES } from './ruleVersion';
 import { fail, finish, type CommandResult } from './common';
 import { damageEffects } from './damage-effects';
+import { tepkisiBitti } from './metinSonSurum';
 import { saveDice } from './effectDice';
 import { saveMode } from './durations';
 import { monsterAvatar } from './avatar';
@@ -311,7 +312,7 @@ export function executeLandsAid(state: BattleState, actor: Combatant, f: UsableF
     const save = resolveSave({ extra: saveDice(t, 'con'), modifier: t.saves.con, dc: actor.spellSaveDc ?? 0, mode: saveMode('normal', t, 'con') }, rollTag(rng, { by: t.id }));
     const raw = save.success ? halfDamage(dmg.total) : dmg.total;
     const adj = adjustDamage(raw, 'necrotic', t);
-    const fx = damageEffects(t, adj.amount, 'necrotic', false, rng, undefined, tekParca(raw, adj.amount, 'necrotic'));
+    const fx = damageEffects(tepkisiBitti(state, t, save.extra), adj.amount, 'necrotic', false, rng, undefined, tekParca(raw, adj.amount, 'necrotic'));
     events.push({ type: 'save_resolved', actorId: actor.id, targetId: t.id, label: f.name, ability: 'con', dc: actor.spellSaveDc ?? 0, mode: 'normal', reasons: [],
       d20: save.d20?.rolls ?? [], natural: save.d20?.kept ?? null, total: save.total, success: save.success,
       damageRolls: dmg.rolls, rawDamage: raw, appliedDamage: adj.amount, damageType: 'necrotic', damageNote: adj.note, targetHpAfter: fx.hpAfter,
