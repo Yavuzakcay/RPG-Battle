@@ -51,7 +51,7 @@ function silahYuvasiSatiri(kademe, tur) {
   const savunma = kademe === 1 ? 'zırhtaki −3 azaltma' : kademe === 2 ? 'zırhtaki direnç ve +1d4' : 'zırhtaki koruma';
   return {
     ad: 'Silah yuvasında',
-    metin: `Sınıf silahı ailesinin ${evre} evresindeki element yuvasına takılabilir. Silah yuvasında ${savunma} işlemez; bunun yerine o silahın ${turda ? 'isabetine turda bir kez' : 'her isabetine'} +${z} ${turTr} hasarı ekler (kritikte ${zarIki(z)}). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı) silahın kendi hasarı da ${turTr} türüne döner.`,
+    metin: `Sınıf silahı ailesinin ${evre} evresindeki element yuvasına takılabilir. Silah yuvasında ${savunma} işlemez; bunun yerine o silahın ${turda ? 'isabetine turda bir kez' : 'her isabetine'} +${z} ${turTr} hasarı ekler (kritikte ${zarIki(z)}). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı, Uçan Kılıç) silahın kendi hasarı da ${turTr} türüne döner.`,
     durum: 'calisir',
     not: `SILAH-AILELERI (kural sürümü ${SURUM}): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets).`,
   };

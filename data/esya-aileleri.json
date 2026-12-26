@@ -1500,6 +1500,148 @@
      "tr": "Bitmeyen Yolun Değneği"
     }
    ]
+  },
+  {
+   "id": "flying-sword",
+   "sinif": "wizard",
+   "sinifAd": "Wizard (Keskin Ezgi Öğretisi)",
+   "altSinif": {
+    "wizard": [
+     "kilic-sarkisi-ogretisi"
+    ]
+   },
+   "grup": "menzilli",
+   "taban": "longsword",
+   "buyuSilahi": true,
+   "yuvaMetni": "Harp silahı (kendi uçar, geri döner)",
+   "hasar": "1d8 kesici (INT)",
+   "ustalik": "Sap",
+   "silahOzellikleri": [
+    "Versatile",
+    "Thrown"
+   ],
+   "menzil": "60/120 ft (geri döner)",
+   "agirlik": 3,
+   "ozet": "Büyücünün yanında havada asılı duran kılıç: elden bırakılınca kendi uçar, vurur ve döner. Asanın yanında taşınır, elini doldurmaz; saldırı ve hasarda Zekâ kullanır. Evre yükseldikçe ağzı ve kabzası, büyülü bonusu ve element taşı yuvası büyür.",
+   "guc": {
+    "ad": "Uçan Kılıç",
+    "metin": "Saldırı ve hasar zarlarında Zekâ (INT) değiştiricisini kullanırsın; hasar 1d8 kesicidir. Kılıç elden bırakılınca kendi uçar: 5 ft'te de 60/120 ft'e kadar da vurur, saldırıdan sonra yanına döner. Asanla birlikte kuşanılır.",
+    "not": "ALT-SINIF-ESYA (kural sürümü 154): arcane-staff ile aynı ilkeller, `silahOzelligi` (yetenek int, zar 1d8) + `silahFirlat` (60/120, döner)."
+   },
+   "ilkeller": [
+    {
+     "tur": "silahOzelligi",
+     "zar": "1d8",
+     "yetenek": "int"
+    },
+    {
+     "tur": "silahFirlat",
+     "normalFt": 60,
+     "uzunFt": 120,
+     "silah": "longsword"
+    }
+   ],
+   "evreler": [
+    {
+     "en": "Pupil's Flying Sword",
+     "tr": "Talebe Uçan Kılıcı"
+    },
+    {
+     "en": "Steel Flying Sword",
+     "tr": "Çelik Uçan Kılıç"
+    },
+    {
+     "en": "Ringing Flying Sword",
+     "tr": "Çınlayan Uçan Kılıç"
+    },
+    {
+     "en": "Windsong Flying Sword",
+     "tr": "Rüzgâr Ezgisi Uçan Kılıcı"
+    },
+    {
+     "en": "Frostnote Flying Sword",
+     "tr": "Ayaz Notası Uçan Kılıcı"
+    },
+    {
+     "en": "Maestro's Flying Sword",
+     "tr": "Üstat Uçan Kılıcı"
+    },
+    {
+     "en": "Keen Melody Sword",
+     "tr": "Keskin Ezgi Kılıcı"
+    }
+   ]
+  },
+  {
+   "id": "katana",
+   "sinif": "monk",
+   "sinifAd": "Monk",
+   "siniflar": [
+    [
+     "monk",
+     "Monk"
+    ],
+    [
+     "fighter",
+     "Fighter"
+    ]
+   ],
+   "grup": "yakin",
+   "taban": "longsword",
+   "tabanFarki": "ustalık Vex≠Sap, +Finesse",
+   "buyuSilahi": false,
+   "yuvaMetni": "Harp silahı (yakın dövüş)",
+   "hasar": "1d8 kesici (iki elle 1d10)",
+   "ustalik": "Vex",
+   "silahOzellikleri": [
+    "Finesse",
+    "Versatile"
+   ],
+   "agirlik": 3,
+   "guc": {
+    "ad": "Kavisli Çelik",
+    "metin": "Uzun kılıç gibi vurur ama Finesse özelliği de vardır: saldırı ve hasarda STR ya da DEX değiştiricilerinden yükseğini kullanırsın.",
+    "not": "SILAH-AILELERI (kural sürümü 154): `silahOzelligi` (yetenek strDex, ustalık Vex; katalog katanaları gibi)."
+   },
+   "ilkeller": [
+    {
+     "tur": "silahOzelligi",
+     "yetenek": "strDex",
+     "ustalik": "vex"
+    }
+   ],
+   "ozet": "Uzun, ince, tek ağızlı kılıç: tek elle de iki elle de savrulur, kolun gücü kadar bileğin hızını da kullanır. Evre yükseldikçe ağzı ve kabzası, büyülü bonusu ve element taşı yuvası büyür.",
+   "yetkinlikMetni": "Monk Longsword'da kendiliğinden yetkin değildir; yetkinlik ve Monk silahı sayılması Keskinlik Disiplini'nden gelir.",
+   "evreler": [
+    {
+     "en": "Disciple's Katana",
+     "tr": "Çırak Katanası"
+    },
+    {
+     "en": "Steel Katana",
+     "tr": "Çelik Katana"
+    },
+    {
+     "en": "Morning Dew Katana",
+     "tr": "Sabah Çiyi Katanası"
+    },
+    {
+     "en": "Falling Blossom Katana",
+     "tr": "Düşen Çiçek Katanası"
+    },
+    {
+     "en": "Mountain Mist Katana",
+     "tr": "Dağ Sisi Katanası"
+    },
+    {
+     "en": "Swordmaster's Katana",
+     "tr": "Kılıç Üstadı Katanası"
+    },
+    {
+     "en": "Katana of the Final Cut",
+     "tr": "Son Kesişin Katanası"
+    }
+   ]
   }
  ],
  "zirh": [

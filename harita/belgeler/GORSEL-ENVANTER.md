@@ -9,7 +9,7 @@
 | Kategori | Kayıt | Var | Genel | Yedek | Kaynak (eşlemede) |
 |---|---|---|---|---|---|
 | Büyü | 339 | 223 | 8 | 108 | efekt 230, ikon 1, yedek 108 |
-| Eşya | 1095 | 1095 | 0 | 0 | ikon 1095 |
+| Eşya | 1109 | 1095 | 0 | 14 | ikon 1095, yedek 14 |
 | Canavar | 531 | 531 | 0 | 0 | jeton 531 |
 | Tür | 10 | 10 | 0 | 0 | jeton 10 |
 | Alt soy | 41 | 34 | 7 | 0 | jeton 41 |
@@ -24,9 +24,9 @@
 | Harita nesnesi | 34 | 34 | 0 | 0 | efekt 34 |
 | Büyü alanı (savaşta) | 36 | 36 | 0 | 0 | efekt 36 |
 | Zar teması | 80 | 80 | 0 | 0 | ikon 80 |
-| **Toplam** | **2397** | **2200** | **15** | **182** | |
+| **Toplam** | **2411** | **2200** | **15** | **196** | |
 
-Dungeondex denetimi: Dungeondex'in 2206 kaydının hepsi eşlemede, her `ref` çözülüyor (public/ dosyası ya da `yedekler` anahtarı): sorun 0. CSV 117 satır.
+Dungeondex denetimi: Dungeondex'in 2220 kaydının hepsi eşlemede, her `ref` çözülüyor (public/ dosyası ya da `yedekler` anahtarı): sorun 0. CSV 131 satır.
 
 ## Eksik ve düzeltilecek
 
@@ -34,7 +34,7 @@ Büyükten küçüğe (kayıt sayısı × oyuncunun gördüğü yer). Görsel ek
 
 | # | Eksik | Kayıt | Etki | Çözüm |
 |---|---|---|---|---|
-| 1 | Eşya ikonu | 1095/1095 yok | Hiçbir ekranda eşya ikonu yok (bkz. h): oluşturucu, karakter kâğıdı, savaş Eşya menüsü, Dungeondex, dükkân yalnız ad | Gemini: `public/esya/<kimlik>.webp` (öncelik: 319 sihirli eşya; nadirlik rengi çerçevede). Ara çözüm: tür glifi + nadirlik çerçevesi (eşlemede hazır) |
+| 1 | Eşya ikonu | 1109/1109 yok | Hiçbir ekranda eşya ikonu yok (bkz. h): oluşturucu, karakter kâğıdı, savaş Eşya menüsü, Dungeondex, dükkân yalnız ad | Gemini: `public/esya/<kimlik>.webp` (öncelik: 319 sihirli eşya; nadirlik rengi çerçevede). Ara çözüm: tür glifi + nadirlik çerçevesi (eşlemede hazır) |
 | 2 | Büyü kart görseli (savaş dışı) | 108 savaş dışı + 0 savaşta görselsiz | Dungeondex büyü kartında görsel yok; savaşta görsel üretmeyen 0 büyü () | Gemini: `public/buyu/<kimlik>.webp` kart ikonu; ara çözüm okul glifi |
 | 3 | Harita nesnesi sprite'ı | 0/34 emoji | Haritada nesne emoji (yazı tipine göre değişir, telefonda farklı görünür) | Gemini: `assets-ham/sprite/nesne-<ad>.png` → `npm run sprite-ice` |
 | 4 | Zar temaları | 80 tanımlı, 80 setli; 0 Alignment seti yok; 100 hedefine 20 tema tanımsız | Alignment zarları klasik görselle (3D renkleri farklı) | Gemini: 9 Alignment seti + 20 yeni tema (bkz. e) |
@@ -102,13 +102,13 @@ Eşyanın hiçbir görseli yok: `src/ui/icons.tsx` yalnız ana menünün 10 SVG 
 
 | Tür | Kayıt |
 |---|---|
-| sihirli eşya (nadir) | 302 |
-| sihirli eşya (olağandışı) | 283 |
+| sihirli eşya (nadir) | 306 |
+| sihirli eşya (olağandışı) | 289 |
 | sihirli eşya (çok nadir) | 165 |
-| sihirli eşya (efsanevi) | 144 |
+| sihirli eşya (efsanevi) | 146 |
 | donanım | 96 |
 | silah | 38 |
-| sihirli eşya (sıradan) | 31 |
+| sihirli eşya (sıradan) | 33 |
 | çalgı | 24 |
 | zırh | 12 |
 
@@ -1101,6 +1101,7 @@ Eşyanın hiçbir görseli yok: `src/ui/icons.tsx` yalnız ana menünün 10 SVG 
 | `esya/wayfarer-staff-l5.webp` |  | 1 |
 | `esya/wayfarer-staff-l6.webp` |  | 1 |
 | `esya/wayfarer-staff-l7.webp` |  | 1 |
+| `yedek:esya-silah` | ⚔ | 14 |
 | `esya/knight-shield-l1.webp` |  | 1 |
 | `esya/knight-shield-l2.webp` |  | 1 |
 | `esya/knight-shield-l3.webp` |  | 1 |
@@ -1347,7 +1348,7 @@ Bütün glifler eşlemenin `yedekler` tablosunda (tek kaynak); galeri ve vitrin 
 
 ## Öneri (sıra)
 
-1. Eşya ikonları (1095; önce 319 sihirli eşya ve 38 silah): Gemini, 128 px saydam, `public/esya/<kimlik>.webp`; eşleme betiği dosyayı görünce `kaynak: ikon` yapar (yeniden `npm run dd-gorsel`).
+1. Eşya ikonları (1109; önce 319 sihirli eşya ve 38 silah): Gemini, 128 px saydam, `public/esya/<kimlik>.webp`; eşleme betiği dosyayı görünce `kaynak: ikon` yapar (yeniden `npm run dd-gorsel`).
 2. Görselsiz büyülerin kart ikonları (savaş dışı 108 + savaşta 0): `public/buyu/<kimlik>.webp` (betik görünce `kaynak: ikon`).
 3. Harita nesnesi sprite'ları (0 emoji): mevcut `nesne-<ad>` hattı (`npm run sprite-ice`).
 4. Zar: 0 Alignment seti, sonra 100 hedefine 20 tema (önce kimlik listesi kullanıcıdan).

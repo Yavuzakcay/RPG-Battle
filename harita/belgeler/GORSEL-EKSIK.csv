@@ -115,4 +115,18 @@ buyu,water-breathing,savaş dışı büyü,görsel yok (savaş dışı; kartta o
 buyu,wind-walk,savaş dışı büyü,görsel yok (savaş dışı; kartta okul glifi),public/buyu/wind-walk.webp
 buyu,word-of-recall,savaş dışı büyü,görsel yok (savaş dışı; kartta okul glifi),public/buyu/word-of-recall.webp
 buyu,zone-of-truth,savaş dışı büyü,görsel yok (savaş dışı; kartta okul glifi),public/buyu/zone-of-truth.webp
+esya,flying-sword-l1,sihirli eşya (siradan),ikon yok (tür yedeği: silah),public/esya/flying-sword-l1.webp
+esya,flying-sword-l2,sihirli eşya (olagandisi),ikon yok (tür yedeği: silah),public/esya/flying-sword-l2.webp
+esya,flying-sword-l3,sihirli eşya (olagandisi),ikon yok (tür yedeği: silah),public/esya/flying-sword-l3.webp
+esya,flying-sword-l4,sihirli eşya (olagandisi),ikon yok (tür yedeği: silah),public/esya/flying-sword-l4.webp
+esya,flying-sword-l5,sihirli eşya (nadir),ikon yok (tür yedeği: silah),public/esya/flying-sword-l5.webp
+esya,flying-sword-l6,sihirli eşya (nadir),ikon yok (tür yedeği: silah),public/esya/flying-sword-l6.webp
+esya,flying-sword-l7,sihirli eşya (efsanevi),ikon yok (tür yedeği: silah),public/esya/flying-sword-l7.webp
+esya,katana-l1,sihirli eşya (siradan),ikon yok (tür yedeği: silah),public/esya/katana-l1.webp
+esya,katana-l2,sihirli eşya (olagandisi),ikon yok (tür yedeği: silah),public/esya/katana-l2.webp
+esya,katana-l3,sihirli eşya (olagandisi),ikon yok (tür yedeği: silah),public/esya/katana-l3.webp
+esya,katana-l4,sihirli eşya (olagandisi),ikon yok (tür yedeği: silah),public/esya/katana-l4.webp
+esya,katana-l5,sihirli eşya (nadir),ikon yok (tür yedeği: silah),public/esya/katana-l5.webp
+esya,katana-l6,sihirli eşya (nadir),ikon yok (tür yedeği: silah),public/esya/katana-l6.webp
+esya,katana-l7,sihirli eşya (efsanevi),ikon yok (tür yedeği: silah),public/esya/katana-l7.webp
 yuzey,acid,yüzey,sprite yok (renkli altıgen),assets-ham/sprite/yuzey-acid-1.png → public/sprites/yuzey-acid-1.webp

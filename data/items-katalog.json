@@ -27195,7 +27195,7 @@
      },
      {
       "ad": "Silah yuvasında",
-      "metin": "Sınıf silahı ailesinin L3 ve üstü evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki −3 azaltma işlemez; bunun yerine o silahın her isabetine +1d8 ateş hasarı ekler (kritikte 2d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı) silahın kendi hasarı da ateş türüne döner.",
+      "metin": "Sınıf silahı ailesinin L3 ve üstü evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki −3 azaltma işlemez; bunun yerine o silahın her isabetine +1d8 ateş hasarı ekler (kritikte 2d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı, Uçan Kılıç) silahın kendi hasarı da ateş türüne döner.",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
      },
@@ -27235,7 +27235,7 @@
      },
      {
       "ad": "Silah yuvasında",
-      "metin": "Sınıf silahı ailesinin L3 ve üstü evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki −3 azaltma işlemez; bunun yerine o silahın her isabetine +1d8 soğuk hasarı ekler (kritikte 2d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı) silahın kendi hasarı da soğuk türüne döner.",
+      "metin": "Sınıf silahı ailesinin L3 ve üstü evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki −3 azaltma işlemez; bunun yerine o silahın her isabetine +1d8 soğuk hasarı ekler (kritikte 2d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı, Uçan Kılıç) silahın kendi hasarı da soğuk türüne döner.",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
      },
@@ -27275,7 +27275,7 @@
      },
      {
       "ad": "Silah yuvasında",
-      "metin": "Sınıf silahı ailesinin L3 ve üstü evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki −3 azaltma işlemez; bunun yerine o silahın her isabetine +1d8 yıldırım hasarı ekler (kritikte 2d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı) silahın kendi hasarı da yıldırım türüne döner.",
+      "metin": "Sınıf silahı ailesinin L3 ve üstü evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki −3 azaltma işlemez; bunun yerine o silahın her isabetine +1d8 yıldırım hasarı ekler (kritikte 2d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı, Uçan Kılıç) silahın kendi hasarı da yıldırım türüne döner.",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
      },
@@ -27315,7 +27315,7 @@
      },
      {
       "ad": "Silah yuvasında",
-      "metin": "Sınıf silahı ailesinin L3 ve üstü evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki −3 azaltma işlemez; bunun yerine o silahın her isabetine +1d8 gürültü hasarı ekler (kritikte 2d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı) silahın kendi hasarı da gürültü türüne döner.",
+      "metin": "Sınıf silahı ailesinin L3 ve üstü evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki −3 azaltma işlemez; bunun yerine o silahın her isabetine +1d8 gürültü hasarı ekler (kritikte 2d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı, Uçan Kılıç) silahın kendi hasarı da gürültü türüne döner.",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
      },
@@ -27355,7 +27355,7 @@
      },
      {
       "ad": "Silah yuvasında",
-      "metin": "Sınıf silahı ailesinin L3 ve üstü evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki −3 azaltma işlemez; bunun yerine o silahın her isabetine +1d8 asit hasarı ekler (kritikte 2d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı) silahın kendi hasarı da asit türüne döner.",
+      "metin": "Sınıf silahı ailesinin L3 ve üstü evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki −3 azaltma işlemez; bunun yerine o silahın her isabetine +1d8 asit hasarı ekler (kritikte 2d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı, Uçan Kılıç) silahın kendi hasarı da asit türüne döner.",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
      },
@@ -27395,7 +27395,7 @@
      },
      {
       "ad": "Silah yuvasında",
-      "metin": "Sınıf silahı ailesinin L3 ve üstü evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki −3 azaltma işlemez; bunun yerine o silahın her isabetine +1d8 zehir hasarı ekler (kritikte 2d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı) silahın kendi hasarı da zehir türüne döner.",
+      "metin": "Sınıf silahı ailesinin L3 ve üstü evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki −3 azaltma işlemez; bunun yerine o silahın her isabetine +1d8 zehir hasarı ekler (kritikte 2d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı, Uçan Kılıç) silahın kendi hasarı da zehir türüne döner.",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
      },
@@ -27435,7 +27435,7 @@
      },
      {
       "ad": "Silah yuvasında",
-      "metin": "Sınıf silahı ailesinin L3 ve üstü evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki −3 azaltma işlemez; bunun yerine o silahın her isabetine +1d8 ışıltı hasarı ekler (kritikte 2d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı) silahın kendi hasarı da ışıltı türüne döner.",
+      "metin": "Sınıf silahı ailesinin L3 ve üstü evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki −3 azaltma işlemez; bunun yerine o silahın her isabetine +1d8 ışıltı hasarı ekler (kritikte 2d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı, Uçan Kılıç) silahın kendi hasarı da ışıltı türüne döner.",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
      },
@@ -27475,7 +27475,7 @@
      },
      {
       "ad": "Silah yuvasında",
-      "metin": "Sınıf silahı ailesinin L3 ve üstü evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki −3 azaltma işlemez; bunun yerine o silahın her isabetine +1d8 nekrotik hasarı ekler (kritikte 2d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı) silahın kendi hasarı da nekrotik türüne döner.",
+      "metin": "Sınıf silahı ailesinin L3 ve üstü evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki −3 azaltma işlemez; bunun yerine o silahın her isabetine +1d8 nekrotik hasarı ekler (kritikte 2d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı, Uçan Kılıç) silahın kendi hasarı da nekrotik türüne döner.",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
      },
@@ -27515,7 +27515,7 @@
      },
      {
       "ad": "Silah yuvasında",
-      "metin": "Sınıf silahı ailesinin L3 ve üstü evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki −3 azaltma işlemez; bunun yerine o silahın her isabetine +1d8 psişik hasarı ekler (kritikte 2d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı) silahın kendi hasarı da psişik türüne döner.",
+      "metin": "Sınıf silahı ailesinin L3 ve üstü evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki −3 azaltma işlemez; bunun yerine o silahın her isabetine +1d8 psişik hasarı ekler (kritikte 2d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı, Uçan Kılıç) silahın kendi hasarı da psişik türüne döner.",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
      },
@@ -27555,7 +27555,7 @@
      },
      {
       "ad": "Silah yuvasında",
-      "metin": "Sınıf silahı ailesinin L3 ve üstü evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki −3 azaltma işlemez; bunun yerine o silahın her isabetine +1d8 kuvvet hasarı ekler (kritikte 2d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı) silahın kendi hasarı da kuvvet türüne döner.",
+      "metin": "Sınıf silahı ailesinin L3 ve üstü evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki −3 azaltma işlemez; bunun yerine o silahın her isabetine +1d8 kuvvet hasarı ekler (kritikte 2d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı, Uçan Kılıç) silahın kendi hasarı da kuvvet türüne döner.",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
      },
@@ -27612,7 +27612,7 @@
      },
      {
       "ad": "Silah yuvasında",
-      "metin": "Sınıf silahı ailesinin L5 ve üstü evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki direnç ve +1d4 işlemez; bunun yerine o silahın her isabetine +2d6 ateş hasarı ekler (kritikte 4d6). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı) silahın kendi hasarı da ateş türüne döner.",
+      "metin": "Sınıf silahı ailesinin L5 ve üstü evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki direnç ve +1d4 işlemez; bunun yerine o silahın her isabetine +2d6 ateş hasarı ekler (kritikte 4d6). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı, Uçan Kılıç) silahın kendi hasarı da ateş türüne döner.",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
      },
@@ -27669,7 +27669,7 @@
      },
      {
       "ad": "Silah yuvasında",
-      "metin": "Sınıf silahı ailesinin L5 ve üstü evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki direnç ve +1d4 işlemez; bunun yerine o silahın her isabetine +2d6 soğuk hasarı ekler (kritikte 4d6). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı) silahın kendi hasarı da soğuk türüne döner.",
+      "metin": "Sınıf silahı ailesinin L5 ve üstü evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki direnç ve +1d4 işlemez; bunun yerine o silahın her isabetine +2d6 soğuk hasarı ekler (kritikte 4d6). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı, Uçan Kılıç) silahın kendi hasarı da soğuk türüne döner.",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
      },
@@ -27726,7 +27726,7 @@
      },
      {
       "ad": "Silah yuvasında",
-      "metin": "Sınıf silahı ailesinin L5 ve üstü evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki direnç ve +1d4 işlemez; bunun yerine o silahın her isabetine +2d6 yıldırım hasarı ekler (kritikte 4d6). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı) silahın kendi hasarı da yıldırım türüne döner.",
+      "metin": "Sınıf silahı ailesinin L5 ve üstü evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki direnç ve +1d4 işlemez; bunun yerine o silahın her isabetine +2d6 yıldırım hasarı ekler (kritikte 4d6). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı, Uçan Kılıç) silahın kendi hasarı da yıldırım türüne döner.",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
      },
@@ -27783,7 +27783,7 @@
      },
      {
       "ad": "Silah yuvasında",
-      "metin": "Sınıf silahı ailesinin L5 ve üstü evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki direnç ve +1d4 işlemez; bunun yerine o silahın her isabetine +2d6 gürültü hasarı ekler (kritikte 4d6). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı) silahın kendi hasarı da gürültü türüne döner.",
+      "metin": "Sınıf silahı ailesinin L5 ve üstü evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki direnç ve +1d4 işlemez; bunun yerine o silahın her isabetine +2d6 gürültü hasarı ekler (kritikte 4d6). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı, Uçan Kılıç) silahın kendi hasarı da gürültü türüne döner.",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
      },
@@ -27840,7 +27840,7 @@
      },
      {
       "ad": "Silah yuvasında",
-      "metin": "Sınıf silahı ailesinin L5 ve üstü evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki direnç ve +1d4 işlemez; bunun yerine o silahın her isabetine +2d6 asit hasarı ekler (kritikte 4d6). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı) silahın kendi hasarı da asit türüne döner.",
+      "metin": "Sınıf silahı ailesinin L5 ve üstü evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki direnç ve +1d4 işlemez; bunun yerine o silahın her isabetine +2d6 asit hasarı ekler (kritikte 4d6). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı, Uçan Kılıç) silahın kendi hasarı da asit türüne döner.",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
      },
@@ -27897,7 +27897,7 @@
      },
      {
       "ad": "Silah yuvasında",
-      "metin": "Sınıf silahı ailesinin L5 ve üstü evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki direnç ve +1d4 işlemez; bunun yerine o silahın her isabetine +2d6 zehir hasarı ekler (kritikte 4d6). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı) silahın kendi hasarı da zehir türüne döner.",
+      "metin": "Sınıf silahı ailesinin L5 ve üstü evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki direnç ve +1d4 işlemez; bunun yerine o silahın her isabetine +2d6 zehir hasarı ekler (kritikte 4d6). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı, Uçan Kılıç) silahın kendi hasarı da zehir türüne döner.",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
      },
@@ -27954,7 +27954,7 @@
      },
      {
       "ad": "Silah yuvasında",
-      "metin": "Sınıf silahı ailesinin L5 ve üstü evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki direnç ve +1d4 işlemez; bunun yerine o silahın her isabetine +2d6 ışıltı hasarı ekler (kritikte 4d6). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı) silahın kendi hasarı da ışıltı türüne döner.",
+      "metin": "Sınıf silahı ailesinin L5 ve üstü evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki direnç ve +1d4 işlemez; bunun yerine o silahın her isabetine +2d6 ışıltı hasarı ekler (kritikte 4d6). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı, Uçan Kılıç) silahın kendi hasarı da ışıltı türüne döner.",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
      },
@@ -28011,7 +28011,7 @@
      },
      {
       "ad": "Silah yuvasında",
-      "metin": "Sınıf silahı ailesinin L5 ve üstü evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki direnç ve +1d4 işlemez; bunun yerine o silahın her isabetine +2d6 nekrotik hasarı ekler (kritikte 4d6). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı) silahın kendi hasarı da nekrotik türüne döner.",
+      "metin": "Sınıf silahı ailesinin L5 ve üstü evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki direnç ve +1d4 işlemez; bunun yerine o silahın her isabetine +2d6 nekrotik hasarı ekler (kritikte 4d6). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı, Uçan Kılıç) silahın kendi hasarı da nekrotik türüne döner.",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
      },
@@ -28068,7 +28068,7 @@
      },
      {
       "ad": "Silah yuvasında",
-      "metin": "Sınıf silahı ailesinin L5 ve üstü evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki direnç ve +1d4 işlemez; bunun yerine o silahın her isabetine +2d6 psişik hasarı ekler (kritikte 4d6). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı) silahın kendi hasarı da psişik türüne döner.",
+      "metin": "Sınıf silahı ailesinin L5 ve üstü evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki direnç ve +1d4 işlemez; bunun yerine o silahın her isabetine +2d6 psişik hasarı ekler (kritikte 4d6). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı, Uçan Kılıç) silahın kendi hasarı da psişik türüne döner.",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
      },
@@ -28125,7 +28125,7 @@
      },
      {
       "ad": "Silah yuvasında",
-      "metin": "Sınıf silahı ailesinin L5 ve üstü evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki direnç ve +1d4 işlemez; bunun yerine o silahın her isabetine +2d6 kuvvet hasarı ekler (kritikte 4d6). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı) silahın kendi hasarı da kuvvet türüne döner.",
+      "metin": "Sınıf silahı ailesinin L5 ve üstü evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki direnç ve +1d4 işlemez; bunun yerine o silahın her isabetine +2d6 kuvvet hasarı ekler (kritikte 4d6). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı, Uçan Kılıç) silahın kendi hasarı da kuvvet türüne döner.",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
      },
@@ -46542,6 +46542,1192 @@
    }
   },
   {
+   "id": "flying-sword-l1",
+   "name": "Pupil's Flying Sword",
+   "kaynak": "katalog-1",
+   "attunement": true,
+   "text": "Büyücünün yanında havada asılı duran kılıç: elden bırakılınca kendi uçar, vurur ve döner. Asanın yanında taşınır, elini doldurmaz; saldırı ve hasarda Zekâ kullanır. Evre yükseldikçe ağzı ve kabzası, büyülü bonusu ve element taşı yuvası büyür.",
+   "weight": 3,
+   "effects": {},
+   "aile": "flying-sword",
+   "evre": 1,
+   "uyumSinif": [
+    "wizard"
+   ],
+   "uyumAltSinif": {
+    "wizard": [
+     "kilic-sarkisi-ogretisi"
+    ]
+   },
+   "katalog": {
+    "ref": "AILE#flying-sword-l1",
+    "tr": "Talebe Uçan Kılıcı",
+    "nadirlik": "siradan",
+    "tur": "silah",
+    "yuva": "Harp silahı (kendi uçar, geri döner)",
+    "uyumKosulu": "Wizard (Keskin Ezgi Öğretisi)",
+    "fiyatGp": 10,
+    "taban": "longsword",
+    "hasar": "1d8 kesici (INT)",
+    "ustalik": "Sap",
+    "silahOzellikleri": [
+     "Versatile",
+     "Thrown"
+    ],
+    "menzil": "60/120 ft (geri döner)",
+    "ozet": "Büyücünün yanında havada asılı duran kılıç: elden bırakılınca kendi uçar, vurur ve döner. Asanın yanında taşınır, elini doldurmaz; saldırı ve hasarda Zekâ kullanır. Evre yükseldikçe ağzı ve kabzası, büyülü bonusu ve element taşı yuvası büyür. Evre 1/7.",
+    "ozellikler": [
+     {
+      "ad": "Silah",
+      "metin": "Taban Longsword: 1d8 kesici (INT); Versatile, Thrown; menzil 60/120 ft (geri döner); ustalığı Sap. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Wizard (Keskin Ezgi Öğretisi) sınıfında o özellik yoktur (çoklu sınıfla gelir).",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): taban silah `longsword` (data/esya-silah-bagi.json)."
+     },
+     {
+      "ad": "Uçan Kılıç",
+      "metin": "Saldırı ve hasar zarlarında Zekâ (INT) değiştiricisini kullanırsın; hasar 1d8 kesicidir. Kılıç elden bırakılınca kendi uçar: 5 ft'te de 60/120 ft'e kadar da vurur, saldırıdan sonra yanına döner. Asanla birlikte kuşanılır.",
+      "durum": "calisir",
+      "not": "ALT-SINIF-ESYA (kural sürümü 154): arcane-staff ile aynı ilkeller, `silahOzelligi` (yetenek int, zar 1d8) + `silahFirlat` (60/120, döner)."
+     },
+     {
+      "ad": "Sınıf uyumu",
+      "metin": "Yalnız Wizard (Keskin Ezgi Öğretisi) uyumlanabilir (çoklu sınıfta Wizard (Keskin Ezgi Öğretisi) sınıfı yeter). Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
+     }
+    ],
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
+    "kimlerKullanamaz": "Wizard (Keskin Ezgi Öğretisi) sınıfı olmayan karakter uyumlanamaz."
+   },
+   "paket": {
+    "s154": {
+     "ozellikler": [
+      {
+       "id": "o1",
+       "ad": "Uçan Kılıç",
+       "ilkeller": [
+        {
+         "tur": "silahOzelligi",
+         "zar": "1d8",
+         "yetenek": "int"
+        },
+        {
+         "tur": "silahFirlat",
+         "normalFt": 60,
+         "uzunFt": 120,
+         "silah": "longsword"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "flying-sword-l2",
+   "name": "Steel Flying Sword",
+   "kaynak": "katalog-1",
+   "attunement": true,
+   "text": "Büyücünün yanında havada asılı duran kılıç: elden bırakılınca kendi uçar, vurur ve döner. Asanın yanında taşınır, elini doldurmaz; saldırı ve hasarda Zekâ kullanır. Evre yükseldikçe ağzı ve kabzası, büyülü bonusu ve element taşı yuvası büyür.",
+   "weight": 3,
+   "effects": {},
+   "bonus": {
+    "weapon": 1
+   },
+   "aile": "flying-sword",
+   "evre": 2,
+   "uyumSinif": [
+    "wizard"
+   ],
+   "uyumAltSinif": {
+    "wizard": [
+     "kilic-sarkisi-ogretisi"
+    ]
+   },
+   "katalog": {
+    "ref": "AILE#flying-sword-l2",
+    "tr": "Çelik Uçan Kılıç",
+    "nadirlik": "olagandisi",
+    "tur": "silah",
+    "yuva": "Harp silahı (kendi uçar, geri döner)",
+    "uyumKosulu": "Wizard (Keskin Ezgi Öğretisi)",
+    "fiyatGp": 400,
+    "taban": "longsword",
+    "hasar": "1d8 kesici (INT)",
+    "ustalik": "Sap",
+    "silahOzellikleri": [
+     "Versatile",
+     "Thrown"
+    ],
+    "menzil": "60/120 ft (geri döner)",
+    "bonus": "+1",
+    "ozet": "Büyücünün yanında havada asılı duran kılıç: elden bırakılınca kendi uçar, vurur ve döner. Asanın yanında taşınır, elini doldurmaz; saldırı ve hasarda Zekâ kullanır. Evre yükseldikçe ağzı ve kabzası, büyülü bonusu ve element taşı yuvası büyür. Evre 2/7.",
+    "ozellikler": [
+     {
+      "ad": "Silah",
+      "metin": "Taban Longsword: 1d8 kesici (INT); Versatile, Thrown; menzil 60/120 ft (geri döner); ustalığı Sap. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Wizard (Keskin Ezgi Öğretisi) sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): taban silah `longsword` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
+     },
+     {
+      "ad": "Uçan Kılıç",
+      "metin": "Saldırı ve hasar zarlarında Zekâ (INT) değiştiricisini kullanırsın; hasar 1d8 kesicidir. Kılıç elden bırakılınca kendi uçar: 5 ft'te de 60/120 ft'e kadar da vurur, saldırıdan sonra yanına döner. Asanla birlikte kuşanılır.",
+      "durum": "calisir",
+      "not": "ALT-SINIF-ESYA (kural sürümü 154): arcane-staff ile aynı ilkeller, `silahOzelligi` (yetenek int, zar 1d8) + `silahFirlat` (60/120, döner)."
+     },
+     {
+      "ad": "Sınıf uyumu",
+      "metin": "Yalnız Wizard (Keskin Ezgi Öğretisi) uyumlanabilir (çoklu sınıfta Wizard (Keskin Ezgi Öğretisi) sınıfı yeter). Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
+     }
+    ],
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
+    "kimlerKullanamaz": "Wizard (Keskin Ezgi Öğretisi) sınıfı olmayan karakter uyumlanamaz."
+   },
+   "paket": {
+    "s154": {
+     "ozellikler": [
+      {
+       "id": "o1",
+       "ad": "Uçan Kılıç",
+       "ilkeller": [
+        {
+         "tur": "silahOzelligi",
+         "zar": "1d8",
+         "yetenek": "int"
+        },
+        {
+         "tur": "silahFirlat",
+         "normalFt": 60,
+         "uzunFt": 120,
+         "silah": "longsword"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "flying-sword-l3",
+   "name": "Ringing Flying Sword",
+   "kaynak": "katalog-1",
+   "attunement": true,
+   "text": "Büyücünün yanında havada asılı duran kılıç: elden bırakılınca kendi uçar, vurur ve döner. Asanın yanında taşınır, elini doldurmaz; saldırı ve hasarda Zekâ kullanır. Evre yükseldikçe ağzı ve kabzası, büyülü bonusu ve element taşı yuvası büyür.",
+   "weight": 3,
+   "effects": {},
+   "bonus": {
+    "weapon": 1
+   },
+   "aile": "flying-sword",
+   "evre": 3,
+   "uyumSinif": [
+    "wizard"
+   ],
+   "uyumAltSinif": {
+    "wizard": [
+     "kilic-sarkisi-ogretisi"
+    ]
+   },
+   "katalog": {
+    "ref": "AILE#flying-sword-l3",
+    "tr": "Çınlayan Uçan Kılıç",
+    "nadirlik": "olagandisi",
+    "tur": "silah",
+    "yuva": "Harp silahı (kendi uçar, geri döner)",
+    "uyumKosulu": "Wizard (Keskin Ezgi Öğretisi)",
+    "fiyatGp": 450,
+    "taban": "longsword",
+    "hasar": "1d8 kesici (INT)",
+    "ustalik": "Sap",
+    "silahOzellikleri": [
+     "Versatile",
+     "Thrown"
+    ],
+    "menzil": "60/120 ft (geri döner)",
+    "bonus": "+1",
+    "ozet": "Büyücünün yanında havada asılı duran kılıç: elden bırakılınca kendi uçar, vurur ve döner. Asanın yanında taşınır, elini doldurmaz; saldırı ve hasarda Zekâ kullanır. Evre yükseldikçe ağzı ve kabzası, büyülü bonusu ve element taşı yuvası büyür. Evre 3/7.",
+    "ozellikler": [
+     {
+      "ad": "Silah",
+      "metin": "Taban Longsword: 1d8 kesici (INT); Versatile, Thrown; menzil 60/120 ft (geri döner); ustalığı Sap. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Wizard (Keskin Ezgi Öğretisi) sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): taban silah `longsword` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
+     },
+     {
+      "ad": "Uçan Kılıç",
+      "metin": "Saldırı ve hasar zarlarında Zekâ (INT) değiştiricisini kullanırsın; hasar 1d8 kesicidir. Kılıç elden bırakılınca kendi uçar: 5 ft'te de 60/120 ft'e kadar da vurur, saldırıdan sonra yanına döner. Asanla birlikte kuşanılır.",
+      "durum": "calisir",
+      "not": "ALT-SINIF-ESYA (kural sürümü 154): arcane-staff ile aynı ilkeller, `silahOzelligi` (yetenek int, zar 1d8) + `silahFirlat` (60/120, döner)."
+     },
+     {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 (Çatlak Element Taşı). Taş bu silahın isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8 (turda bir kez); kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez. Taş takılıyken silahın kendi hasarı da taşın türüne döner.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `flying-sword`, kademe evreden), src/rules/sockets.ts."
+     },
+     {
+      "ad": "Sınıf uyumu",
+      "metin": "Yalnız Wizard (Keskin Ezgi Öğretisi) uyumlanabilir (çoklu sınıfta Wizard (Keskin Ezgi Öğretisi) sınıfı yeter). Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
+     }
+    ],
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
+    "kimlerKullanamaz": "Wizard (Keskin Ezgi Öğretisi) sınıfı olmayan karakter uyumlanamaz."
+   },
+   "paket": {
+    "s154": {
+     "ozellikler": [
+      {
+       "id": "o1",
+       "ad": "Uçan Kılıç",
+       "ilkeller": [
+        {
+         "tur": "silahOzelligi",
+         "zar": "1d8",
+         "yetenek": "int"
+        },
+        {
+         "tur": "silahFirlat",
+         "normalFt": 60,
+         "uzunFt": 120,
+         "silah": "longsword"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "flying-sword-l4",
+   "name": "Windsong Flying Sword",
+   "kaynak": "katalog-1",
+   "attunement": true,
+   "text": "Büyücünün yanında havada asılı duran kılıç: elden bırakılınca kendi uçar, vurur ve döner. Asanın yanında taşınır, elini doldurmaz; saldırı ve hasarda Zekâ kullanır. Evre yükseldikçe ağzı ve kabzası, büyülü bonusu ve element taşı yuvası büyür.",
+   "weight": 3,
+   "effects": {},
+   "bonus": {
+    "weapon": 1
+   },
+   "aile": "flying-sword",
+   "evre": 4,
+   "uyumSinif": [
+    "wizard"
+   ],
+   "uyumAltSinif": {
+    "wizard": [
+     "kilic-sarkisi-ogretisi"
+    ]
+   },
+   "katalog": {
+    "ref": "AILE#flying-sword-l4",
+    "tr": "Rüzgâr Ezgisi Uçan Kılıcı",
+    "nadirlik": "olagandisi",
+    "tur": "silah",
+    "yuva": "Harp silahı (kendi uçar, geri döner)",
+    "uyumKosulu": "Wizard (Keskin Ezgi Öğretisi)",
+    "fiyatGp": 500,
+    "taban": "longsword",
+    "hasar": "1d8 kesici (INT)",
+    "ustalik": "Sap",
+    "silahOzellikleri": [
+     "Versatile",
+     "Thrown"
+    ],
+    "menzil": "60/120 ft (geri döner)",
+    "bonus": "+1",
+    "ozet": "Büyücünün yanında havada asılı duran kılıç: elden bırakılınca kendi uçar, vurur ve döner. Asanın yanında taşınır, elini doldurmaz; saldırı ve hasarda Zekâ kullanır. Evre yükseldikçe ağzı ve kabzası, büyülü bonusu ve element taşı yuvası büyür. Evre 4/7.",
+    "ozellikler": [
+     {
+      "ad": "Silah",
+      "metin": "Taban Longsword: 1d8 kesici (INT); Versatile, Thrown; menzil 60/120 ft (geri döner); ustalığı Sap. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Wizard (Keskin Ezgi Öğretisi) sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): taban silah `longsword` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
+     },
+     {
+      "ad": "Uçan Kılıç",
+      "metin": "Saldırı ve hasar zarlarında Zekâ (INT) değiştiricisini kullanırsın; hasar 1d8 kesicidir. Kılıç elden bırakılınca kendi uçar: 5 ft'te de 60/120 ft'e kadar da vurur, saldırıdan sonra yanına döner. Asanla birlikte kuşanılır.",
+      "durum": "calisir",
+      "not": "ALT-SINIF-ESYA (kural sürümü 154): arcane-staff ile aynı ilkeller, `silahOzelligi` (yetenek int, zar 1d8) + `silahFirlat` (60/120, döner)."
+     },
+     {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 (Çatlak Element Taşı). Taş bu silahın isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8 (turda bir kez); kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez. Taş takılıyken silahın kendi hasarı da taşın türüne döner.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `flying-sword`, kademe evreden), src/rules/sockets.ts."
+     },
+     {
+      "ad": "Sınıf uyumu",
+      "metin": "Yalnız Wizard (Keskin Ezgi Öğretisi) uyumlanabilir (çoklu sınıfta Wizard (Keskin Ezgi Öğretisi) sınıfı yeter). Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
+     }
+    ],
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
+    "kimlerKullanamaz": "Wizard (Keskin Ezgi Öğretisi) sınıfı olmayan karakter uyumlanamaz."
+   },
+   "paket": {
+    "s154": {
+     "ozellikler": [
+      {
+       "id": "o1",
+       "ad": "Uçan Kılıç",
+       "ilkeller": [
+        {
+         "tur": "silahOzelligi",
+         "zar": "1d8",
+         "yetenek": "int"
+        },
+        {
+         "tur": "silahFirlat",
+         "normalFt": 60,
+         "uzunFt": 120,
+         "silah": "longsword"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "flying-sword-l5",
+   "name": "Frostnote Flying Sword",
+   "kaynak": "katalog-1",
+   "attunement": true,
+   "text": "Büyücünün yanında havada asılı duran kılıç: elden bırakılınca kendi uçar, vurur ve döner. Asanın yanında taşınır, elini doldurmaz; saldırı ve hasarda Zekâ kullanır. Evre yükseldikçe ağzı ve kabzası, büyülü bonusu ve element taşı yuvası büyür.",
+   "weight": 3,
+   "effects": {},
+   "bonus": {
+    "weapon": 2
+   },
+   "aile": "flying-sword",
+   "evre": 5,
+   "uyumSinif": [
+    "wizard"
+   ],
+   "uyumAltSinif": {
+    "wizard": [
+     "kilic-sarkisi-ogretisi"
+    ]
+   },
+   "katalog": {
+    "ref": "AILE#flying-sword-l5",
+    "tr": "Ayaz Notası Uçan Kılıcı",
+    "nadirlik": "nadir",
+    "tur": "silah",
+    "yuva": "Harp silahı (kendi uçar, geri döner)",
+    "uyumKosulu": "Wizard (Keskin Ezgi Öğretisi)",
+    "fiyatGp": 4000,
+    "taban": "longsword",
+    "hasar": "1d8 kesici (INT)",
+    "ustalik": "Sap",
+    "silahOzellikleri": [
+     "Versatile",
+     "Thrown"
+    ],
+    "menzil": "60/120 ft (geri döner)",
+    "bonus": "+2",
+    "ozet": "Büyücünün yanında havada asılı duran kılıç: elden bırakılınca kendi uçar, vurur ve döner. Asanın yanında taşınır, elini doldurmaz; saldırı ve hasarda Zekâ kullanır. Evre yükseldikçe ağzı ve kabzası, büyülü bonusu ve element taşı yuvası büyür. Evre 5/7.",
+    "ozellikler": [
+     {
+      "ad": "Silah",
+      "metin": "Taban Longsword: 1d8 kesici (INT); Versatile, Thrown; menzil 60/120 ft (geri döner); ustalığı Sap. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Wizard (Keskin Ezgi Öğretisi) sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +2 (yalnız bu silahla).",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): taban silah `longsword` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
+     },
+     {
+      "ad": "Uçan Kılıç",
+      "metin": "Saldırı ve hasar zarlarında Zekâ (INT) değiştiricisini kullanırsın; hasar 1d8 kesicidir. Kılıç elden bırakılınca kendi uçar: 5 ft'te de 60/120 ft'e kadar da vurur, saldırıdan sonra yanına döner. Asanla birlikte kuşanılır.",
+      "durum": "calisir",
+      "not": "ALT-SINIF-ESYA (kural sürümü 154): arcane-staff ile aynı ilkeller, `silahOzelligi` (yetenek int, zar 1d8) + `silahFirlat` (60/120, döner)."
+     },
+     {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 ya da Sv.2 (Çatlak/Uyanmış Element Taşı). Taş bu silahın isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8 (turda bir kez); kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez. Taş takılıyken silahın kendi hasarı da taşın türüne döner.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `flying-sword`, kademe evreden), src/rules/sockets.ts."
+     },
+     {
+      "ad": "Sınıf uyumu",
+      "metin": "Yalnız Wizard (Keskin Ezgi Öğretisi) uyumlanabilir (çoklu sınıfta Wizard (Keskin Ezgi Öğretisi) sınıfı yeter). Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
+     }
+    ],
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
+    "kimlerKullanamaz": "Wizard (Keskin Ezgi Öğretisi) sınıfı olmayan karakter uyumlanamaz."
+   },
+   "paket": {
+    "s154": {
+     "ozellikler": [
+      {
+       "id": "o1",
+       "ad": "Uçan Kılıç",
+       "ilkeller": [
+        {
+         "tur": "silahOzelligi",
+         "zar": "1d8",
+         "yetenek": "int"
+        },
+        {
+         "tur": "silahFirlat",
+         "normalFt": 60,
+         "uzunFt": 120,
+         "silah": "longsword"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "flying-sword-l6",
+   "name": "Maestro's Flying Sword",
+   "kaynak": "katalog-1",
+   "attunement": true,
+   "text": "Büyücünün yanında havada asılı duran kılıç: elden bırakılınca kendi uçar, vurur ve döner. Asanın yanında taşınır, elini doldurmaz; saldırı ve hasarda Zekâ kullanır. Evre yükseldikçe ağzı ve kabzası, büyülü bonusu ve element taşı yuvası büyür.",
+   "weight": 3,
+   "effects": {},
+   "bonus": {
+    "weapon": 2
+   },
+   "aile": "flying-sword",
+   "evre": 6,
+   "uyumSinif": [
+    "wizard"
+   ],
+   "uyumAltSinif": {
+    "wizard": [
+     "kilic-sarkisi-ogretisi"
+    ]
+   },
+   "katalog": {
+    "ref": "AILE#flying-sword-l6",
+    "tr": "Üstat Uçan Kılıcı",
+    "nadirlik": "nadir",
+    "tur": "silah",
+    "yuva": "Harp silahı (kendi uçar, geri döner)",
+    "uyumKosulu": "Wizard (Keskin Ezgi Öğretisi)",
+    "fiyatGp": 5000,
+    "taban": "longsword",
+    "hasar": "1d8 kesici (INT)",
+    "ustalik": "Sap",
+    "silahOzellikleri": [
+     "Versatile",
+     "Thrown"
+    ],
+    "menzil": "60/120 ft (geri döner)",
+    "bonus": "+2",
+    "ozet": "Büyücünün yanında havada asılı duran kılıç: elden bırakılınca kendi uçar, vurur ve döner. Asanın yanında taşınır, elini doldurmaz; saldırı ve hasarda Zekâ kullanır. Evre yükseldikçe ağzı ve kabzası, büyülü bonusu ve element taşı yuvası büyür. Evre 6/7.",
+    "ozellikler": [
+     {
+      "ad": "Silah",
+      "metin": "Taban Longsword: 1d8 kesici (INT); Versatile, Thrown; menzil 60/120 ft (geri döner); ustalığı Sap. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Wizard (Keskin Ezgi Öğretisi) sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +2 (yalnız bu silahla).",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): taban silah `longsword` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
+     },
+     {
+      "ad": "Uçan Kılıç",
+      "metin": "Saldırı ve hasar zarlarında Zekâ (INT) değiştiricisini kullanırsın; hasar 1d8 kesicidir. Kılıç elden bırakılınca kendi uçar: 5 ft'te de 60/120 ft'e kadar da vurur, saldırıdan sonra yanına döner. Asanla birlikte kuşanılır.",
+      "durum": "calisir",
+      "not": "ALT-SINIF-ESYA (kural sürümü 154): arcane-staff ile aynı ilkeller, `silahOzelligi` (yetenek int, zar 1d8) + `silahFirlat` (60/120, döner)."
+     },
+     {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 ya da Sv.2 (Çatlak/Uyanmış Element Taşı). Taş bu silahın isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8 (turda bir kez); kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez. Taş takılıyken silahın kendi hasarı da taşın türüne döner.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `flying-sword`, kademe evreden), src/rules/sockets.ts."
+     },
+     {
+      "ad": "Sınıf uyumu",
+      "metin": "Yalnız Wizard (Keskin Ezgi Öğretisi) uyumlanabilir (çoklu sınıfta Wizard (Keskin Ezgi Öğretisi) sınıfı yeter). Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
+     }
+    ],
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
+    "kimlerKullanamaz": "Wizard (Keskin Ezgi Öğretisi) sınıfı olmayan karakter uyumlanamaz."
+   },
+   "paket": {
+    "s154": {
+     "ozellikler": [
+      {
+       "id": "o1",
+       "ad": "Uçan Kılıç",
+       "ilkeller": [
+        {
+         "tur": "silahOzelligi",
+         "zar": "1d8",
+         "yetenek": "int"
+        },
+        {
+         "tur": "silahFirlat",
+         "normalFt": 60,
+         "uzunFt": 120,
+         "silah": "longsword"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "flying-sword-l7",
+   "name": "Keen Melody Sword",
+   "kaynak": "katalog-1",
+   "attunement": true,
+   "text": "Büyücünün yanında havada asılı duran kılıç: elden bırakılınca kendi uçar, vurur ve döner. Asanın yanında taşınır, elini doldurmaz; saldırı ve hasarda Zekâ kullanır. Evre yükseldikçe ağzı ve kabzası, büyülü bonusu ve element taşı yuvası büyür.",
+   "weight": 3,
+   "effects": {},
+   "bonus": {
+    "weapon": 3
+   },
+   "aile": "flying-sword",
+   "evre": 7,
+   "uyumSinif": [
+    "wizard"
+   ],
+   "uyumAltSinif": {
+    "wizard": [
+     "kilic-sarkisi-ogretisi"
+    ]
+   },
+   "katalog": {
+    "ref": "AILE#flying-sword-l7",
+    "tr": "Keskin Ezgi Kılıcı",
+    "nadirlik": "efsanevi",
+    "tur": "silah",
+    "yuva": "Harp silahı (kendi uçar, geri döner)",
+    "uyumKosulu": "Wizard (Keskin Ezgi Öğretisi)",
+    "fiyatGp": null,
+    "taban": "longsword",
+    "hasar": "1d8 kesici (INT)",
+    "ustalik": "Sap",
+    "silahOzellikleri": [
+     "Versatile",
+     "Thrown"
+    ],
+    "menzil": "60/120 ft (geri döner)",
+    "bonus": "+3",
+    "ozet": "Büyücünün yanında havada asılı duran kılıç: elden bırakılınca kendi uçar, vurur ve döner. Asanın yanında taşınır, elini doldurmaz; saldırı ve hasarda Zekâ kullanır. Evre yükseldikçe ağzı ve kabzası, büyülü bonusu ve element taşı yuvası büyür. Evre 7/7.",
+    "ozellikler": [
+     {
+      "ad": "Silah",
+      "metin": "Taban Longsword: 1d8 kesici (INT); Versatile, Thrown; menzil 60/120 ft (geri döner); ustalığı Sap. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Wizard (Keskin Ezgi Öğretisi) sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +3 (yalnız bu silahla).",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): taban silah `longsword` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
+     },
+     {
+      "ad": "Uçan Kılıç",
+      "metin": "Saldırı ve hasar zarlarında Zekâ (INT) değiştiricisini kullanırsın; hasar 1d8 kesicidir. Kılıç elden bırakılınca kendi uçar: 5 ft'te de 60/120 ft'e kadar da vurur, saldırıdan sonra yanına döner. Asanla birlikte kuşanılır.",
+      "durum": "calisir",
+      "not": "ALT-SINIF-ESYA (kural sürümü 154): arcane-staff ile aynı ilkeller, `silahOzelligi` (yetenek int, zar 1d8) + `silahFirlat` (60/120, döner)."
+     },
+     {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1, Sv.2 ya da Sv.3 (İlkel Element Taşı). Taş bu silahın isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8 (turda bir kez); kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez. Taş takılıyken silahın kendi hasarı da taşın türüne döner.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `flying-sword`, kademe evreden), src/rules/sockets.ts."
+     },
+     {
+      "ad": "Sınıf uyumu",
+      "metin": "Yalnız Wizard (Keskin Ezgi Öğretisi) uyumlanabilir (çoklu sınıfta Wizard (Keskin Ezgi Öğretisi) sınıfı yeter). Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
+     }
+    ],
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
+    "kimlerKullanamaz": "Wizard (Keskin Ezgi Öğretisi) sınıfı olmayan karakter uyumlanamaz."
+   },
+   "paket": {
+    "s154": {
+     "ozellikler": [
+      {
+       "id": "o1",
+       "ad": "Uçan Kılıç",
+       "ilkeller": [
+        {
+         "tur": "silahOzelligi",
+         "zar": "1d8",
+         "yetenek": "int"
+        },
+        {
+         "tur": "silahFirlat",
+         "normalFt": 60,
+         "uzunFt": 120,
+         "silah": "longsword"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "katana-l1",
+   "name": "Disciple's Katana",
+   "kaynak": "katalog-1",
+   "attunement": true,
+   "text": "Uzun, ince, tek ağızlı kılıç: tek elle de iki elle de savrulur, kolun gücü kadar bileğin hızını da kullanır. Evre yükseldikçe ağzı ve kabzası, büyülü bonusu ve element taşı yuvası büyür.",
+   "weight": 3,
+   "effects": {},
+   "aile": "katana",
+   "evre": 1,
+   "uyumSinif": [
+    "monk",
+    "fighter"
+   ],
+   "katalog": {
+    "ref": "AILE#katana-l1",
+    "tr": "Çırak Katanası",
+    "nadirlik": "siradan",
+    "tur": "silah",
+    "yuva": "Harp silahı (yakın dövüş)",
+    "uyumKosulu": "Monk, Fighter",
+    "fiyatGp": 10,
+    "taban": "longsword",
+    "tabanFarki": "ustalık Vex≠Sap, +Finesse",
+    "hasar": "1d8 kesici (iki elle 1d10)",
+    "ustalik": "Vex",
+    "silahOzellikleri": [
+     "Finesse",
+     "Versatile"
+    ],
+    "ozet": "Uzun, ince, tek ağızlı kılıç: tek elle de iki elle de savrulur, kolun gücü kadar bileğin hızını da kullanır. Evre yükseldikçe ağzı ve kabzası, büyülü bonusu ve element taşı yuvası büyür. Evre 1/7.",
+    "ozellikler": [
+     {
+      "ad": "Silah",
+      "metin": "Taban Longsword: 1d8 kesici (iki elle 1d10); Finesse, Versatile; ustalığı Vex. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Monk sınıfında o özellik yoktur (çoklu sınıfla gelir).",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): taban silah `longsword` (data/esya-silah-bagi.json)."
+     },
+     {
+      "ad": "Kavisli Çelik",
+      "metin": "Uzun kılıç gibi vurur ama Finesse özelliği de vardır: saldırı ve hasarda STR ya da DEX değiştiricilerinden yükseğini kullanırsın.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): `silahOzelligi` (yetenek strDex, ustalık Vex; katalog katanaları gibi)."
+     },
+     {
+      "ad": "Sınıf uyumu",
+      "metin": "Yalnız Monk ya da Fighter uyumlanabilir (çoklu sınıfta bu sınıflardan biri yeter). Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
+     }
+    ],
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
+    "kimlerKullanamaz": "Monk ya da Fighter sınıfı olmayan karakter uyumlanamaz. Monk Longsword'da kendiliğinden yetkin değildir; yetkinlik ve Monk silahı sayılması Keskinlik Disiplini'nden gelir."
+   },
+   "paket": {
+    "s154": {
+     "ozellikler": [
+      {
+       "id": "o1",
+       "ad": "Kavisli Çelik",
+       "ilkeller": [
+        {
+         "tur": "silahOzelligi",
+         "yetenek": "strDex",
+         "ustalik": "vex"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "katana-l2",
+   "name": "Steel Katana",
+   "kaynak": "katalog-1",
+   "attunement": true,
+   "text": "Uzun, ince, tek ağızlı kılıç: tek elle de iki elle de savrulur, kolun gücü kadar bileğin hızını da kullanır. Evre yükseldikçe ağzı ve kabzası, büyülü bonusu ve element taşı yuvası büyür.",
+   "weight": 3,
+   "effects": {},
+   "bonus": {
+    "weapon": 1
+   },
+   "aile": "katana",
+   "evre": 2,
+   "uyumSinif": [
+    "monk",
+    "fighter"
+   ],
+   "katalog": {
+    "ref": "AILE#katana-l2",
+    "tr": "Çelik Katana",
+    "nadirlik": "olagandisi",
+    "tur": "silah",
+    "yuva": "Harp silahı (yakın dövüş)",
+    "uyumKosulu": "Monk, Fighter",
+    "fiyatGp": 400,
+    "taban": "longsword",
+    "tabanFarki": "ustalık Vex≠Sap, +Finesse",
+    "hasar": "1d8 kesici (iki elle 1d10)",
+    "ustalik": "Vex",
+    "silahOzellikleri": [
+     "Finesse",
+     "Versatile"
+    ],
+    "bonus": "+1",
+    "ozet": "Uzun, ince, tek ağızlı kılıç: tek elle de iki elle de savrulur, kolun gücü kadar bileğin hızını da kullanır. Evre yükseldikçe ağzı ve kabzası, büyülü bonusu ve element taşı yuvası büyür. Evre 2/7.",
+    "ozellikler": [
+     {
+      "ad": "Silah",
+      "metin": "Taban Longsword: 1d8 kesici (iki elle 1d10); Finesse, Versatile; ustalığı Vex. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Monk sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): taban silah `longsword` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
+     },
+     {
+      "ad": "Kavisli Çelik",
+      "metin": "Uzun kılıç gibi vurur ama Finesse özelliği de vardır: saldırı ve hasarda STR ya da DEX değiştiricilerinden yükseğini kullanırsın.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): `silahOzelligi` (yetenek strDex, ustalık Vex; katalog katanaları gibi)."
+     },
+     {
+      "ad": "Sınıf uyumu",
+      "metin": "Yalnız Monk ya da Fighter uyumlanabilir (çoklu sınıfta bu sınıflardan biri yeter). Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
+     }
+    ],
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
+    "kimlerKullanamaz": "Monk ya da Fighter sınıfı olmayan karakter uyumlanamaz. Monk Longsword'da kendiliğinden yetkin değildir; yetkinlik ve Monk silahı sayılması Keskinlik Disiplini'nden gelir."
+   },
+   "paket": {
+    "s154": {
+     "ozellikler": [
+      {
+       "id": "o1",
+       "ad": "Kavisli Çelik",
+       "ilkeller": [
+        {
+         "tur": "silahOzelligi",
+         "yetenek": "strDex",
+         "ustalik": "vex"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "katana-l3",
+   "name": "Morning Dew Katana",
+   "kaynak": "katalog-1",
+   "attunement": true,
+   "text": "Uzun, ince, tek ağızlı kılıç: tek elle de iki elle de savrulur, kolun gücü kadar bileğin hızını da kullanır. Evre yükseldikçe ağzı ve kabzası, büyülü bonusu ve element taşı yuvası büyür.",
+   "weight": 3,
+   "effects": {},
+   "bonus": {
+    "weapon": 1
+   },
+   "aile": "katana",
+   "evre": 3,
+   "uyumSinif": [
+    "monk",
+    "fighter"
+   ],
+   "katalog": {
+    "ref": "AILE#katana-l3",
+    "tr": "Sabah Çiyi Katanası",
+    "nadirlik": "olagandisi",
+    "tur": "silah",
+    "yuva": "Harp silahı (yakın dövüş)",
+    "uyumKosulu": "Monk, Fighter",
+    "fiyatGp": 450,
+    "taban": "longsword",
+    "tabanFarki": "ustalık Vex≠Sap, +Finesse",
+    "hasar": "1d8 kesici (iki elle 1d10)",
+    "ustalik": "Vex",
+    "silahOzellikleri": [
+     "Finesse",
+     "Versatile"
+    ],
+    "bonus": "+1",
+    "ozet": "Uzun, ince, tek ağızlı kılıç: tek elle de iki elle de savrulur, kolun gücü kadar bileğin hızını da kullanır. Evre yükseldikçe ağzı ve kabzası, büyülü bonusu ve element taşı yuvası büyür. Evre 3/7.",
+    "ozellikler": [
+     {
+      "ad": "Silah",
+      "metin": "Taban Longsword: 1d8 kesici (iki elle 1d10); Finesse, Versatile; ustalığı Vex. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Monk sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): taban silah `longsword` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
+     },
+     {
+      "ad": "Kavisli Çelik",
+      "metin": "Uzun kılıç gibi vurur ama Finesse özelliği de vardır: saldırı ve hasarda STR ya da DEX değiştiricilerinden yükseğini kullanırsın.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): `silahOzelligi` (yetenek strDex, ustalık Vex; katalog katanaları gibi)."
+     },
+     {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 (Çatlak Element Taşı). Taş bu silahın isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8 (turda bir kez); kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `katana`, kademe evreden), src/rules/sockets.ts."
+     },
+     {
+      "ad": "Sınıf uyumu",
+      "metin": "Yalnız Monk ya da Fighter uyumlanabilir (çoklu sınıfta bu sınıflardan biri yeter). Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
+     }
+    ],
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
+    "kimlerKullanamaz": "Monk ya da Fighter sınıfı olmayan karakter uyumlanamaz. Monk Longsword'da kendiliğinden yetkin değildir; yetkinlik ve Monk silahı sayılması Keskinlik Disiplini'nden gelir."
+   },
+   "paket": {
+    "s154": {
+     "ozellikler": [
+      {
+       "id": "o1",
+       "ad": "Kavisli Çelik",
+       "ilkeller": [
+        {
+         "tur": "silahOzelligi",
+         "yetenek": "strDex",
+         "ustalik": "vex"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "katana-l4",
+   "name": "Falling Blossom Katana",
+   "kaynak": "katalog-1",
+   "attunement": true,
+   "text": "Uzun, ince, tek ağızlı kılıç: tek elle de iki elle de savrulur, kolun gücü kadar bileğin hızını da kullanır. Evre yükseldikçe ağzı ve kabzası, büyülü bonusu ve element taşı yuvası büyür.",
+   "weight": 3,
+   "effects": {},
+   "bonus": {
+    "weapon": 1
+   },
+   "aile": "katana",
+   "evre": 4,
+   "uyumSinif": [
+    "monk",
+    "fighter"
+   ],
+   "katalog": {
+    "ref": "AILE#katana-l4",
+    "tr": "Düşen Çiçek Katanası",
+    "nadirlik": "olagandisi",
+    "tur": "silah",
+    "yuva": "Harp silahı (yakın dövüş)",
+    "uyumKosulu": "Monk, Fighter",
+    "fiyatGp": 500,
+    "taban": "longsword",
+    "tabanFarki": "ustalık Vex≠Sap, +Finesse",
+    "hasar": "1d8 kesici (iki elle 1d10)",
+    "ustalik": "Vex",
+    "silahOzellikleri": [
+     "Finesse",
+     "Versatile"
+    ],
+    "bonus": "+1",
+    "ozet": "Uzun, ince, tek ağızlı kılıç: tek elle de iki elle de savrulur, kolun gücü kadar bileğin hızını da kullanır. Evre yükseldikçe ağzı ve kabzası, büyülü bonusu ve element taşı yuvası büyür. Evre 4/7.",
+    "ozellikler": [
+     {
+      "ad": "Silah",
+      "metin": "Taban Longsword: 1d8 kesici (iki elle 1d10); Finesse, Versatile; ustalığı Vex. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Monk sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): taban silah `longsword` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
+     },
+     {
+      "ad": "Kavisli Çelik",
+      "metin": "Uzun kılıç gibi vurur ama Finesse özelliği de vardır: saldırı ve hasarda STR ya da DEX değiştiricilerinden yükseğini kullanırsın.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): `silahOzelligi` (yetenek strDex, ustalık Vex; katalog katanaları gibi)."
+     },
+     {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 (Çatlak Element Taşı). Taş bu silahın isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8 (turda bir kez); kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `katana`, kademe evreden), src/rules/sockets.ts."
+     },
+     {
+      "ad": "Sınıf uyumu",
+      "metin": "Yalnız Monk ya da Fighter uyumlanabilir (çoklu sınıfta bu sınıflardan biri yeter). Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
+     }
+    ],
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
+    "kimlerKullanamaz": "Monk ya da Fighter sınıfı olmayan karakter uyumlanamaz. Monk Longsword'da kendiliğinden yetkin değildir; yetkinlik ve Monk silahı sayılması Keskinlik Disiplini'nden gelir."
+   },
+   "paket": {
+    "s154": {
+     "ozellikler": [
+      {
+       "id": "o1",
+       "ad": "Kavisli Çelik",
+       "ilkeller": [
+        {
+         "tur": "silahOzelligi",
+         "yetenek": "strDex",
+         "ustalik": "vex"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "katana-l5",
+   "name": "Mountain Mist Katana",
+   "kaynak": "katalog-1",
+   "attunement": true,
+   "text": "Uzun, ince, tek ağızlı kılıç: tek elle de iki elle de savrulur, kolun gücü kadar bileğin hızını da kullanır. Evre yükseldikçe ağzı ve kabzası, büyülü bonusu ve element taşı yuvası büyür.",
+   "weight": 3,
+   "effects": {},
+   "bonus": {
+    "weapon": 2
+   },
+   "aile": "katana",
+   "evre": 5,
+   "uyumSinif": [
+    "monk",
+    "fighter"
+   ],
+   "katalog": {
+    "ref": "AILE#katana-l5",
+    "tr": "Dağ Sisi Katanası",
+    "nadirlik": "nadir",
+    "tur": "silah",
+    "yuva": "Harp silahı (yakın dövüş)",
+    "uyumKosulu": "Monk, Fighter",
+    "fiyatGp": 4000,
+    "taban": "longsword",
+    "tabanFarki": "ustalık Vex≠Sap, +Finesse",
+    "hasar": "1d8 kesici (iki elle 1d10)",
+    "ustalik": "Vex",
+    "silahOzellikleri": [
+     "Finesse",
+     "Versatile"
+    ],
+    "bonus": "+2",
+    "ozet": "Uzun, ince, tek ağızlı kılıç: tek elle de iki elle de savrulur, kolun gücü kadar bileğin hızını da kullanır. Evre yükseldikçe ağzı ve kabzası, büyülü bonusu ve element taşı yuvası büyür. Evre 5/7.",
+    "ozellikler": [
+     {
+      "ad": "Silah",
+      "metin": "Taban Longsword: 1d8 kesici (iki elle 1d10); Finesse, Versatile; ustalığı Vex. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Monk sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +2 (yalnız bu silahla).",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): taban silah `longsword` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
+     },
+     {
+      "ad": "Kavisli Çelik",
+      "metin": "Uzun kılıç gibi vurur ama Finesse özelliği de vardır: saldırı ve hasarda STR ya da DEX değiştiricilerinden yükseğini kullanırsın.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): `silahOzelligi` (yetenek strDex, ustalık Vex; katalog katanaları gibi)."
+     },
+     {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 ya da Sv.2 (Çatlak/Uyanmış Element Taşı). Taş bu silahın isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8 (turda bir kez); kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `katana`, kademe evreden), src/rules/sockets.ts."
+     },
+     {
+      "ad": "Sınıf uyumu",
+      "metin": "Yalnız Monk ya da Fighter uyumlanabilir (çoklu sınıfta bu sınıflardan biri yeter). Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
+     }
+    ],
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
+    "kimlerKullanamaz": "Monk ya da Fighter sınıfı olmayan karakter uyumlanamaz. Monk Longsword'da kendiliğinden yetkin değildir; yetkinlik ve Monk silahı sayılması Keskinlik Disiplini'nden gelir."
+   },
+   "paket": {
+    "s154": {
+     "ozellikler": [
+      {
+       "id": "o1",
+       "ad": "Kavisli Çelik",
+       "ilkeller": [
+        {
+         "tur": "silahOzelligi",
+         "yetenek": "strDex",
+         "ustalik": "vex"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "katana-l6",
+   "name": "Swordmaster's Katana",
+   "kaynak": "katalog-1",
+   "attunement": true,
+   "text": "Uzun, ince, tek ağızlı kılıç: tek elle de iki elle de savrulur, kolun gücü kadar bileğin hızını da kullanır. Evre yükseldikçe ağzı ve kabzası, büyülü bonusu ve element taşı yuvası büyür.",
+   "weight": 3,
+   "effects": {},
+   "bonus": {
+    "weapon": 2
+   },
+   "aile": "katana",
+   "evre": 6,
+   "uyumSinif": [
+    "monk",
+    "fighter"
+   ],
+   "katalog": {
+    "ref": "AILE#katana-l6",
+    "tr": "Kılıç Üstadı Katanası",
+    "nadirlik": "nadir",
+    "tur": "silah",
+    "yuva": "Harp silahı (yakın dövüş)",
+    "uyumKosulu": "Monk, Fighter",
+    "fiyatGp": 5000,
+    "taban": "longsword",
+    "tabanFarki": "ustalık Vex≠Sap, +Finesse",
+    "hasar": "1d8 kesici (iki elle 1d10)",
+    "ustalik": "Vex",
+    "silahOzellikleri": [
+     "Finesse",
+     "Versatile"
+    ],
+    "bonus": "+2",
+    "ozet": "Uzun, ince, tek ağızlı kılıç: tek elle de iki elle de savrulur, kolun gücü kadar bileğin hızını da kullanır. Evre yükseldikçe ağzı ve kabzası, büyülü bonusu ve element taşı yuvası büyür. Evre 6/7.",
+    "ozellikler": [
+     {
+      "ad": "Silah",
+      "metin": "Taban Longsword: 1d8 kesici (iki elle 1d10); Finesse, Versatile; ustalığı Vex. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Monk sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +2 (yalnız bu silahla).",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): taban silah `longsword` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
+     },
+     {
+      "ad": "Kavisli Çelik",
+      "metin": "Uzun kılıç gibi vurur ama Finesse özelliği de vardır: saldırı ve hasarda STR ya da DEX değiştiricilerinden yükseğini kullanırsın.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): `silahOzelligi` (yetenek strDex, ustalık Vex; katalog katanaları gibi)."
+     },
+     {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 ya da Sv.2 (Çatlak/Uyanmış Element Taşı). Taş bu silahın isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8 (turda bir kez); kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `katana`, kademe evreden), src/rules/sockets.ts."
+     },
+     {
+      "ad": "Sınıf uyumu",
+      "metin": "Yalnız Monk ya da Fighter uyumlanabilir (çoklu sınıfta bu sınıflardan biri yeter). Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
+     }
+    ],
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
+    "kimlerKullanamaz": "Monk ya da Fighter sınıfı olmayan karakter uyumlanamaz. Monk Longsword'da kendiliğinden yetkin değildir; yetkinlik ve Monk silahı sayılması Keskinlik Disiplini'nden gelir."
+   },
+   "paket": {
+    "s154": {
+     "ozellikler": [
+      {
+       "id": "o1",
+       "ad": "Kavisli Çelik",
+       "ilkeller": [
+        {
+         "tur": "silahOzelligi",
+         "yetenek": "strDex",
+         "ustalik": "vex"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "katana-l7",
+   "name": "Katana of the Final Cut",
+   "kaynak": "katalog-1",
+   "attunement": true,
+   "text": "Uzun, ince, tek ağızlı kılıç: tek elle de iki elle de savrulur, kolun gücü kadar bileğin hızını da kullanır. Evre yükseldikçe ağzı ve kabzası, büyülü bonusu ve element taşı yuvası büyür.",
+   "weight": 3,
+   "effects": {},
+   "bonus": {
+    "weapon": 3
+   },
+   "aile": "katana",
+   "evre": 7,
+   "uyumSinif": [
+    "monk",
+    "fighter"
+   ],
+   "katalog": {
+    "ref": "AILE#katana-l7",
+    "tr": "Son Kesişin Katanası",
+    "nadirlik": "efsanevi",
+    "tur": "silah",
+    "yuva": "Harp silahı (yakın dövüş)",
+    "uyumKosulu": "Monk, Fighter",
+    "fiyatGp": null,
+    "taban": "longsword",
+    "tabanFarki": "ustalık Vex≠Sap, +Finesse",
+    "hasar": "1d8 kesici (iki elle 1d10)",
+    "ustalik": "Vex",
+    "silahOzellikleri": [
+     "Finesse",
+     "Versatile"
+    ],
+    "bonus": "+3",
+    "ozet": "Uzun, ince, tek ağızlı kılıç: tek elle de iki elle de savrulur, kolun gücü kadar bileğin hızını da kullanır. Evre yükseldikçe ağzı ve kabzası, büyülü bonusu ve element taşı yuvası büyür. Evre 7/7.",
+    "ozellikler": [
+     {
+      "ad": "Silah",
+      "metin": "Taban Longsword: 1d8 kesici (iki elle 1d10); Finesse, Versatile; ustalığı Vex. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Monk sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +3 (yalnız bu silahla).",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): taban silah `longsword` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
+     },
+     {
+      "ad": "Kavisli Çelik",
+      "metin": "Uzun kılıç gibi vurur ama Finesse özelliği de vardır: saldırı ve hasarda STR ya da DEX değiştiricilerinden yükseğini kullanırsın.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): `silahOzelligi` (yetenek strDex, ustalık Vex; katalog katanaları gibi)."
+     },
+     {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1, Sv.2 ya da Sv.3 (İlkel Element Taşı). Taş bu silahın isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8 (turda bir kez); kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `katana`, kademe evreden), src/rules/sockets.ts."
+     },
+     {
+      "ad": "Sınıf uyumu",
+      "metin": "Yalnız Monk ya da Fighter uyumlanabilir (çoklu sınıfta bu sınıflardan biri yeter). Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
+     }
+    ],
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
+    "kimlerKullanamaz": "Monk ya da Fighter sınıfı olmayan karakter uyumlanamaz. Monk Longsword'da kendiliğinden yetkin değildir; yetkinlik ve Monk silahı sayılması Keskinlik Disiplini'nden gelir."
+   },
+   "paket": {
+    "s154": {
+     "ozellikler": [
+      {
+       "id": "o1",
+       "ad": "Kavisli Çelik",
+       "ilkeller": [
+        {
+         "tur": "silahOzelligi",
+         "yetenek": "strDex",
+         "ustalik": "vex"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
    "id": "knight-shield-l1",
    "name": "Militia Shield",
    "kaynak": "katalog-1",
@@ -47302,7 +48488,7 @@
     "ozellikler": [
      {
       "ad": "Silah yuvasında",
-      "metin": "Sınıf silahı ailesinin L7 evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki koruma işlemez; bunun yerine o silahın isabetine turda bir kez +2d8 ateş hasarı ekler (kritikte 4d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı) silahın kendi hasarı da ateş türüne döner.",
+      "metin": "Sınıf silahı ailesinin L7 evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki koruma işlemez; bunun yerine o silahın isabetine turda bir kez +2d8 ateş hasarı ekler (kritikte 4d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı, Uçan Kılıç) silahın kendi hasarı da ateş türüne döner.",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
      },
@@ -47336,7 +48522,7 @@
     "ozellikler": [
      {
       "ad": "Silah yuvasında",
-      "metin": "Sınıf silahı ailesinin L7 evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki koruma işlemez; bunun yerine o silahın isabetine turda bir kez +2d8 soğuk hasarı ekler (kritikte 4d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı) silahın kendi hasarı da soğuk türüne döner.",
+      "metin": "Sınıf silahı ailesinin L7 evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki koruma işlemez; bunun yerine o silahın isabetine turda bir kez +2d8 soğuk hasarı ekler (kritikte 4d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı, Uçan Kılıç) silahın kendi hasarı da soğuk türüne döner.",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
      },
@@ -47370,7 +48556,7 @@
     "ozellikler": [
      {
       "ad": "Silah yuvasında",
-      "metin": "Sınıf silahı ailesinin L7 evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki koruma işlemez; bunun yerine o silahın isabetine turda bir kez +2d8 yıldırım hasarı ekler (kritikte 4d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı) silahın kendi hasarı da yıldırım türüne döner.",
+      "metin": "Sınıf silahı ailesinin L7 evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki koruma işlemez; bunun yerine o silahın isabetine turda bir kez +2d8 yıldırım hasarı ekler (kritikte 4d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı, Uçan Kılıç) silahın kendi hasarı da yıldırım türüne döner.",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
      },
@@ -47404,7 +48590,7 @@
     "ozellikler": [
      {
       "ad": "Silah yuvasında",
-      "metin": "Sınıf silahı ailesinin L7 evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki koruma işlemez; bunun yerine o silahın isabetine turda bir kez +2d8 gürültü hasarı ekler (kritikte 4d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı) silahın kendi hasarı da gürültü türüne döner.",
+      "metin": "Sınıf silahı ailesinin L7 evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki koruma işlemez; bunun yerine o silahın isabetine turda bir kez +2d8 gürültü hasarı ekler (kritikte 4d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı, Uçan Kılıç) silahın kendi hasarı da gürültü türüne döner.",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
      },
@@ -47438,7 +48624,7 @@
     "ozellikler": [
      {
       "ad": "Silah yuvasında",
-      "metin": "Sınıf silahı ailesinin L7 evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki koruma işlemez; bunun yerine o silahın isabetine turda bir kez +2d8 asit hasarı ekler (kritikte 4d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı) silahın kendi hasarı da asit türüne döner.",
+      "metin": "Sınıf silahı ailesinin L7 evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki koruma işlemez; bunun yerine o silahın isabetine turda bir kez +2d8 asit hasarı ekler (kritikte 4d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı, Uçan Kılıç) silahın kendi hasarı da asit türüne döner.",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
      },
@@ -47472,7 +48658,7 @@
     "ozellikler": [
      {
       "ad": "Silah yuvasında",
-      "metin": "Sınıf silahı ailesinin L7 evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki koruma işlemez; bunun yerine o silahın isabetine turda bir kez +2d8 zehir hasarı ekler (kritikte 4d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı) silahın kendi hasarı da zehir türüne döner.",
+      "metin": "Sınıf silahı ailesinin L7 evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki koruma işlemez; bunun yerine o silahın isabetine turda bir kez +2d8 zehir hasarı ekler (kritikte 4d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı, Uçan Kılıç) silahın kendi hasarı da zehir türüne döner.",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
      },
@@ -47506,7 +48692,7 @@
     "ozellikler": [
      {
       "ad": "Silah yuvasında",
-      "metin": "Sınıf silahı ailesinin L7 evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki koruma işlemez; bunun yerine o silahın isabetine turda bir kez +2d8 ışıltı hasarı ekler (kritikte 4d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı) silahın kendi hasarı da ışıltı türüne döner.",
+      "metin": "Sınıf silahı ailesinin L7 evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki koruma işlemez; bunun yerine o silahın isabetine turda bir kez +2d8 ışıltı hasarı ekler (kritikte 4d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı, Uçan Kılıç) silahın kendi hasarı da ışıltı türüne döner.",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
      },
@@ -47540,7 +48726,7 @@
     "ozellikler": [
      {
       "ad": "Silah yuvasında",
-      "metin": "Sınıf silahı ailesinin L7 evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki koruma işlemez; bunun yerine o silahın isabetine turda bir kez +2d8 nekrotik hasarı ekler (kritikte 4d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı) silahın kendi hasarı da nekrotik türüne döner.",
+      "metin": "Sınıf silahı ailesinin L7 evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki koruma işlemez; bunun yerine o silahın isabetine turda bir kez +2d8 nekrotik hasarı ekler (kritikte 4d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı, Uçan Kılıç) silahın kendi hasarı da nekrotik türüne döner.",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
      },
@@ -47574,7 +48760,7 @@
     "ozellikler": [
      {
       "ad": "Silah yuvasında",
-      "metin": "Sınıf silahı ailesinin L7 evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki koruma işlemez; bunun yerine o silahın isabetine turda bir kez +2d8 psişik hasarı ekler (kritikte 4d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı) silahın kendi hasarı da psişik türüne döner.",
+      "metin": "Sınıf silahı ailesinin L7 evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki koruma işlemez; bunun yerine o silahın isabetine turda bir kez +2d8 psişik hasarı ekler (kritikte 4d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı, Uçan Kılıç) silahın kendi hasarı da psişik türüne döner.",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
      },
@@ -47608,7 +48794,7 @@
     "ozellikler": [
      {
       "ad": "Silah yuvasında",
-      "metin": "Sınıf silahı ailesinin L7 evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki koruma işlemez; bunun yerine o silahın isabetine turda bir kez +2d8 kuvvet hasarı ekler (kritikte 4d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı) silahın kendi hasarı da kuvvet türüne döner.",
+      "metin": "Sınıf silahı ailesinin L7 evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki koruma işlemez; bunun yerine o silahın isabetine turda bir kez +2d8 kuvvet hasarı ekler (kritikte 4d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı, Uçan Kılıç) silahın kendi hasarı da kuvvet türüne döner.",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
      },

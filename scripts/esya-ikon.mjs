@@ -252,7 +252,7 @@ export function hucreler(W, H, sayfa) {
  * Görev IKON-KUCUK-TUR: serbest dizili sayfa (`yerlesim: "bilesen"`; ızgara yok; YADIGAR-IKON'dan beri yeşil zemin de, `zeminMi` =
  * `yesilZemin`: silah ailesi sayfalarında alt sıra ortalı, ızgaraya oturmuyor). Nesneler sayfa kenarından zemin taşkın dolgusuyla
  * (madalyon çekirdeği `edgeKeyMask`) bağlı bileşen olarak bulunur; en büyük `n` bileşen nesnedir, kalan küçük parçalar (alev ucu,
- * kopuk kıvılcım) kutusu `birlesme` px içindeki nesneye katılır. Kutular okuma sırasıyla (üst sıra soldan sağa, sonra alt sıra)
+ * kopuk kıvılcım) kutusu `birlesme` px içindeki nesneye katılır (sayfada `birlesme` ezer). Kutular okuma sırasıyla (üst sıra soldan sağa, sonra alt sıra)
  * ve `pay` px payla döner; öğe sırası = okuma sırası. Kırpım, anahtar ve kare tuvale sığdırma ızgaralı sayfayla aynı (aynı doluluk).
  */
 export function bilesenKutulari(data, W, H, n, { pay = 16, birlesme = 48, enAz = 400, zeminMi = isMagenta } = {}) {
@@ -749,7 +749,7 @@ export async function sayfaIsle(dosyaYolu, sayfa, hepsiniTut, tamDespill = new S
   // Görev IKON-KUCUK-TUR: serbest dizili sayfada hücre yerine nesne kutusu (bağlı bileşen; pay kutuya dahil, ek taşma payı yok);
   // `null` öğe de sayfadaki bir nesnedir (kesilmez, sırası korunur; ASA-YENIDEN-RENK).
   const serbest = sayfa.yerlesim === 'bilesen';
-  const rects = serbest ? bilesenKutulari(data, W, H, sayfa.ogeler.length, { zeminMi: zeminKipi(zemin) === 'macenta' ? isMagenta : yesilZemin }) : hucreler(W, H, sayfa);
+  const rects = serbest ? bilesenKutulari(data, W, H, sayfa.ogeler.length, { zeminMi: zeminKipi(zemin) === 'macenta' ? isMagenta : yesilZemin, ...(sayfa.birlesme ? { birlesme: sayfa.birlesme } : {}) }) : hucreler(W, H, sayfa);
   for (let k = 0; k < rects.length && k < sayfa.ogeler.length; k++) {
     const o = sayfa.ogeler[k];
     if (!o?.id) { out.push({ hucre: k + 1, id: null }); continue; }

@@ -3219,7 +3219,6 @@
      { "ad": "Potion of Climbing" }
     ],
     "olagandisi": [
-     { "ad": "Weapon, +1", "taban": "Longsword", "birak": 11 },
      { "ad": "Cloak of Protection" },
      { "ad": "Goggles of Night" },
      { "ad": "Potion of Greater Healing" },
@@ -3227,10 +3226,11 @@
     ],
     "nadir": [
      { "ad": "Bracers of Defense" },
-     { "ad": "Potion of Superior Healing" },
-     { "ad": "Potion of Heroism" }
+     { "ad": "Potion of Superior Healing" }
     ],
-    "cokNadir": []
+    "cokNadir": [
+     { "ad": "Manual of Quickness of Action" }
+    ]
    }
   },
   {

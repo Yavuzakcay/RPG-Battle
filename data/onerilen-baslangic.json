@@ -227,7 +227,7 @@
             "yetenek": "str"
           },
           "zirh": "Chain Mail",
-          "kalkan": true,
+          "kalkan": false,
           "silahlar": [
             "Longsword",
             "Dagger"
@@ -241,7 +241,7 @@
             "yetenek": "dex"
           },
           "zirh": "Studded Leather Armor",
-          "kalkan": true,
+          "kalkan": false,
           "silahlar": [
             "Rapier",
             "Dagger"

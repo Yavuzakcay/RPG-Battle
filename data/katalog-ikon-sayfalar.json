@@ -3056,6 +3056,81 @@
    ]
   },
   {
+   "dosya": "ucan-kilic-ailesi.jpg",
+   "kolon": 7,
+   "satir": 1,
+   "yerlesim": "bilesen",
+   "birlesme": 140,
+   "not": "Görev ALT-SINIF-ESYA: 7 evre, okuma sırası L1–L7; hücre bağlı bileşenden. L7'nin çevresindeki 6 küçük buz parçası ve kabza püskülleri ikonun parçasıdır (`birlesme` onları hücreye alır, `hepsiniTut` silmez).",
+   "ogeler": [
+    {
+     "id": "flying-sword-l1",
+     "ad": "Pupil's Flying Sword"
+    },
+    {
+     "id": "flying-sword-l2",
+     "ad": "Steel Flying Sword"
+    },
+    {
+     "id": "flying-sword-l3",
+     "ad": "Ringing Flying Sword"
+    },
+    {
+     "id": "flying-sword-l4",
+     "ad": "Windsong Flying Sword"
+    },
+    {
+     "id": "flying-sword-l5",
+     "ad": "Frostnote Flying Sword"
+    },
+    {
+     "id": "flying-sword-l6",
+     "ad": "Maestro's Flying Sword"
+    },
+    {
+     "id": "flying-sword-l7",
+     "ad": "Keen Melody Sword"
+    }
+   ]
+  },
+  {
+   "dosya": "katana-ailesi.jpg",
+   "kolon": 7,
+   "satir": 1,
+   "yerlesim": "bilesen",
+   "not": "Görev ALT-SINIF-ESYA: 7 evre, okuma sırası L1–L7; hücre bağlı bileşenden. Kabza püskülleri ikonun parçasıdır (`hepsiniTut`).",
+   "ogeler": [
+    {
+     "id": "katana-l1",
+     "ad": "Disciple's Katana"
+    },
+    {
+     "id": "katana-l2",
+     "ad": "Steel Katana"
+    },
+    {
+     "id": "katana-l3",
+     "ad": "Morning Dew Katana"
+    },
+    {
+     "id": "katana-l4",
+     "ad": "Falling Blossom Katana"
+    },
+    {
+     "id": "katana-l5",
+     "ad": "Mountain Mist Katana"
+    },
+    {
+     "id": "katana-l6",
+     "ad": "Swordmaster's Katana"
+    },
+    {
+     "id": "katana-l7",
+     "ad": "Katana of the Final Cut"
+    }
+   ]
+  },
+  {
    "dosya": "bumerang-ikonlari.jpg",
    "kolon": 4,
    "satir": 3,
@@ -4189,7 +4264,21 @@
   "luster-twinblade": "kırmızı-turuncu ateş ya da ışık parıltısı, kırmızımsı kahve dış çizgi (macenta/pembe hale değil)"
  },
  "hepsiniTut": [
-  "phoenix-whistle"
+  "phoenix-whistle",
+  "flying-sword-l1",
+  "flying-sword-l2",
+  "flying-sword-l3",
+  "flying-sword-l4",
+  "flying-sword-l5",
+  "flying-sword-l6",
+  "flying-sword-l7",
+  "katana-l1",
+  "katana-l2",
+  "katana-l3",
+  "katana-l4",
+  "katana-l5",
+  "katana-l6",
+  "katana-l7"
  ],
  "boslukZorla": [
   "wooden-whistle",

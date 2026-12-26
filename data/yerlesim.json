@@ -971,6 +971,78 @@
    "fiyat": 5000
   },
   {
+   "id": "flying-sword-l1",
+   "tr": "Talebe Uçan Kılıcı",
+   "en": "Pupil's Flying Sword",
+   "fiyat": 10
+  },
+  {
+   "id": "flying-sword-l2",
+   "tr": "Çelik Uçan Kılıç",
+   "en": "Steel Flying Sword",
+   "fiyat": 400
+  },
+  {
+   "id": "flying-sword-l3",
+   "tr": "Çınlayan Uçan Kılıç",
+   "en": "Ringing Flying Sword",
+   "fiyat": 450
+  },
+  {
+   "id": "flying-sword-l4",
+   "tr": "Rüzgâr Ezgisi Uçan Kılıcı",
+   "en": "Windsong Flying Sword",
+   "fiyat": 500
+  },
+  {
+   "id": "flying-sword-l5",
+   "tr": "Ayaz Notası Uçan Kılıcı",
+   "en": "Frostnote Flying Sword",
+   "fiyat": 4000
+  },
+  {
+   "id": "flying-sword-l6",
+   "tr": "Üstat Uçan Kılıcı",
+   "en": "Maestro's Flying Sword",
+   "fiyat": 5000
+  },
+  {
+   "id": "katana-l1",
+   "tr": "Çırak Katanası",
+   "en": "Disciple's Katana",
+   "fiyat": 10
+  },
+  {
+   "id": "katana-l2",
+   "tr": "Çelik Katana",
+   "en": "Steel Katana",
+   "fiyat": 400
+  },
+  {
+   "id": "katana-l3",
+   "tr": "Sabah Çiyi Katanası",
+   "en": "Morning Dew Katana",
+   "fiyat": 450
+  },
+  {
+   "id": "katana-l4",
+   "tr": "Düşen Çiçek Katanası",
+   "en": "Falling Blossom Katana",
+   "fiyat": 500
+  },
+  {
+   "id": "katana-l5",
+   "tr": "Dağ Sisi Katanası",
+   "en": "Mountain Mist Katana",
+   "fiyat": 4000
+  },
+  {
+   "id": "katana-l6",
+   "tr": "Kılıç Üstadı Katanası",
+   "en": "Swordmaster's Katana",
+   "fiyat": 5000
+  },
+  {
    "id": "knight-shield-l1",
    "tr": "Milis Kalkanı",
    "en": "Militia Shield",

@@ -111,6 +111,8 @@
    "headsman-axe": true,
    "harpoon-gun": true,
    "wayfarer-staff": true,
+   "flying-sword": true,
+   "katana": true,
    "knight-shield": "zirh",
    "folding-buckler": "zirh"
   }

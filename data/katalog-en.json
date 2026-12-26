@@ -255,7 +255,10 @@
   "Basit silah (menzilli, halatlı)": "Simple weapon (ranged, tethered)",
   "kol": "arm",
   "Kol Kalkanı": "Arm shield",
-  "Rogue, Ranger, Wizard (Keskin Ezgi Öğretisi)": "Rogue, Ranger, Wizard (Keen Melody Doctrine)"
+  "Rogue, Ranger, Wizard (Keskin Ezgi Öğretisi)": "Rogue, Ranger, Wizard (Keen Melody Doctrine)",
+  "Harp silahı (kendi uçar, geri döner)": "Martial weapon (flies on its own, returns)",
+  "1d8 kesici (INT)": "1d8 Slashing (Intelligence)",
+  "Wizard (Keskin Ezgi Öğretisi)": "Wizard (Keen Melody Doctrine)"
  },
  "paragraf": {
   "Zırh giyiliyken bitirilen her savaş ve uzun dinlenme Kararma Sayacı'nı yükseltir; kaynaşmış taş sayısı arttıkça kararma katlanır. 50+ Kararmada iyi diyalog seçimleri kapanır, 75+ Kararmada zırhı çıkarmak WIS kurtarma zarı ister, 100 Kararmada zırh bedene kilitlenir. Ayrıca ejderha veya kadim varlıklar karşısında Üstün Varlık Çekimi (İhanet) riski doğar.": "Every battle and Long Rest you finish while wearing the armor raises the Darkening Counter; the more stones are fused, the faster the Darkening grows. At 50+ Darkening, good dialogue choices close; at 75+ Darkening, taking the armor off requires a Wisdom saving throw; at 100 Darkening, the armor locks onto your body. Facing dragons or ancient beings also brings the risk of the Pull of the Superior Being (Betrayal).",
@@ -896,7 +899,9 @@
   "Rogue, Ranger ya da Wizard (Keskin Ezgi Öğretisi) sınıfı olmayan karakter uyumlanamaz.": "A character who isn't a Rogue, Ranger, or Wizard (Keen Melody Doctrine) can't attune to it.",
   "Kalkanla birlikte takılmaz.": "It can't be worn together with a Shield.",
   "Herkes takabilir; eğitim ya da sınıf istemez.": "Anyone can wear it; it needs no training or class.",
-  "Herkes takabilir; eğitim ya da sınıf istemez; uyum yapmayan AC ekini alamaz.": "Anyone can wear it; it needs no training or class; without attunement, you don't gain its AC bonus."
+  "Herkes takabilir; eğitim ya da sınıf istemez; uyum yapmayan AC ekini alamaz.": "Anyone can wear it; it needs no training or class; without attunement, you don't gain its AC bonus.",
+  "Wizard (Keskin Ezgi Öğretisi) sınıfı olmayan karakter uyumlanamaz.": "A character who isn't a Wizard (Keen Melody Doctrine) can't attune to it.",
+  "Monk ya da Fighter sınıfı olmayan karakter uyumlanamaz. Monk Longsword'da kendiliğinden yetkin değildir; yetkinlik ve Monk silahı sayılması Keskinlik Disiplini'nden gelir.": "A character who isn't a Monk or Fighter can't attune to it. Monks aren't proficient with a Longsword on their own; the proficiency, and its counting as a Monk weapon, come from the Discipline of Sharpness."
  },
  "esyalar": {
   "giantbreaker-blade": {
@@ -5289,7 +5294,7 @@
     },
     "Silah yuvasında": {
      "ad": "In a weapon socket",
-     "metin": "It fits the element socket of a class weapon family at stage L3 or higher. In a weapon socket the armor's −3 reduction doesn't apply; instead, every hit with that weapon deals an extra 1d8 Fire damage (2d8 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade), the weapon's own damage also becomes Fire."
+     "metin": "It fits the element socket of a class weapon family at stage L3 or higher. In a weapon socket the armor's −3 reduction doesn't apply; instead, every hit with that weapon deals an extra 1d8 Fire damage (2d8 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade, Flying Sword), the weapon's own damage also becomes Fire."
     },
     "Kalkan yuvasında": {
      "ad": "In a shield socket",
@@ -5306,7 +5311,7 @@
     },
     "Silah yuvasında": {
      "ad": "In a weapon socket",
-     "metin": "It fits the element socket of a class weapon family at stage L3 or higher. In a weapon socket the armor's −3 reduction doesn't apply; instead, every hit with that weapon deals an extra 1d8 Cold damage (2d8 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade), the weapon's own damage also becomes Cold."
+     "metin": "It fits the element socket of a class weapon family at stage L3 or higher. In a weapon socket the armor's −3 reduction doesn't apply; instead, every hit with that weapon deals an extra 1d8 Cold damage (2d8 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade, Flying Sword), the weapon's own damage also becomes Cold."
     },
     "Kalkan yuvasında": {
      "ad": "In a shield socket",
@@ -5323,7 +5328,7 @@
     },
     "Silah yuvasında": {
      "ad": "In a weapon socket",
-     "metin": "It fits the element socket of a class weapon family at stage L3 or higher. In a weapon socket the armor's −3 reduction doesn't apply; instead, every hit with that weapon deals an extra 1d8 Lightning damage (2d8 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade), the weapon's own damage also becomes Lightning."
+     "metin": "It fits the element socket of a class weapon family at stage L3 or higher. In a weapon socket the armor's −3 reduction doesn't apply; instead, every hit with that weapon deals an extra 1d8 Lightning damage (2d8 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade, Flying Sword), the weapon's own damage also becomes Lightning."
     },
     "Kalkan yuvasında": {
      "ad": "In a shield socket",
@@ -5340,7 +5345,7 @@
     },
     "Silah yuvasında": {
      "ad": "In a weapon socket",
-     "metin": "It fits the element socket of a class weapon family at stage L3 or higher. In a weapon socket the armor's −3 reduction doesn't apply; instead, every hit with that weapon deals an extra 1d8 Thunder damage (2d8 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade), the weapon's own damage also becomes Thunder."
+     "metin": "It fits the element socket of a class weapon family at stage L3 or higher. In a weapon socket the armor's −3 reduction doesn't apply; instead, every hit with that weapon deals an extra 1d8 Thunder damage (2d8 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade, Flying Sword), the weapon's own damage also becomes Thunder."
     },
     "Kalkan yuvasında": {
      "ad": "In a shield socket",
@@ -5357,7 +5362,7 @@
     },
     "Silah yuvasında": {
      "ad": "In a weapon socket",
-     "metin": "It fits the element socket of a class weapon family at stage L3 or higher. In a weapon socket the armor's −3 reduction doesn't apply; instead, every hit with that weapon deals an extra 1d8 Acid damage (2d8 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade), the weapon's own damage also becomes Acid."
+     "metin": "It fits the element socket of a class weapon family at stage L3 or higher. In a weapon socket the armor's −3 reduction doesn't apply; instead, every hit with that weapon deals an extra 1d8 Acid damage (2d8 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade, Flying Sword), the weapon's own damage also becomes Acid."
     },
     "Kalkan yuvasında": {
      "ad": "In a shield socket",
@@ -5374,7 +5379,7 @@
     },
     "Silah yuvasında": {
      "ad": "In a weapon socket",
-     "metin": "It fits the element socket of a class weapon family at stage L3 or higher. In a weapon socket the armor's −3 reduction doesn't apply; instead, every hit with that weapon deals an extra 1d8 Poison damage (2d8 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade), the weapon's own damage also becomes Poison."
+     "metin": "It fits the element socket of a class weapon family at stage L3 or higher. In a weapon socket the armor's −3 reduction doesn't apply; instead, every hit with that weapon deals an extra 1d8 Poison damage (2d8 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade, Flying Sword), the weapon's own damage also becomes Poison."
     },
     "Kalkan yuvasında": {
      "ad": "In a shield socket",
@@ -5391,7 +5396,7 @@
     },
     "Silah yuvasında": {
      "ad": "In a weapon socket",
-     "metin": "It fits the element socket of a class weapon family at stage L3 or higher. In a weapon socket the armor's −3 reduction doesn't apply; instead, every hit with that weapon deals an extra 1d8 Radiant damage (2d8 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade), the weapon's own damage also becomes Radiant."
+     "metin": "It fits the element socket of a class weapon family at stage L3 or higher. In a weapon socket the armor's −3 reduction doesn't apply; instead, every hit with that weapon deals an extra 1d8 Radiant damage (2d8 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade, Flying Sword), the weapon's own damage also becomes Radiant."
     },
     "Kalkan yuvasında": {
      "ad": "In a shield socket",
@@ -5408,7 +5413,7 @@
     },
     "Silah yuvasında": {
      "ad": "In a weapon socket",
-     "metin": "It fits the element socket of a class weapon family at stage L3 or higher. In a weapon socket the armor's −3 reduction doesn't apply; instead, every hit with that weapon deals an extra 1d8 Necrotic damage (2d8 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade), the weapon's own damage also becomes Necrotic."
+     "metin": "It fits the element socket of a class weapon family at stage L3 or higher. In a weapon socket the armor's −3 reduction doesn't apply; instead, every hit with that weapon deals an extra 1d8 Necrotic damage (2d8 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade, Flying Sword), the weapon's own damage also becomes Necrotic."
     },
     "Kalkan yuvasında": {
      "ad": "In a shield socket",
@@ -5425,7 +5430,7 @@
     },
     "Silah yuvasında": {
      "ad": "In a weapon socket",
-     "metin": "It fits the element socket of a class weapon family at stage L3 or higher. In a weapon socket the armor's −3 reduction doesn't apply; instead, every hit with that weapon deals an extra 1d8 Psychic damage (2d8 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade), the weapon's own damage also becomes Psychic."
+     "metin": "It fits the element socket of a class weapon family at stage L3 or higher. In a weapon socket the armor's −3 reduction doesn't apply; instead, every hit with that weapon deals an extra 1d8 Psychic damage (2d8 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade, Flying Sword), the weapon's own damage also becomes Psychic."
     },
     "Kalkan yuvasında": {
      "ad": "In a shield socket",
@@ -5442,7 +5447,7 @@
     },
     "Silah yuvasında": {
      "ad": "In a weapon socket",
-     "metin": "It fits the element socket of a class weapon family at stage L3 or higher. In a weapon socket the armor's −3 reduction doesn't apply; instead, every hit with that weapon deals an extra 1d8 Force damage (2d8 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade), the weapon's own damage also becomes Force."
+     "metin": "It fits the element socket of a class weapon family at stage L3 or higher. In a weapon socket the armor's −3 reduction doesn't apply; instead, every hit with that weapon deals an extra 1d8 Force damage (2d8 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade, Flying Sword), the weapon's own damage also becomes Force."
     },
     "Kalkan yuvasında": {
      "ad": "In a shield socket",
@@ -5459,7 +5464,7 @@
     },
     "Silah yuvasında": {
      "ad": "In a weapon socket",
-     "metin": "It fits the element socket of a class weapon family at stage L5 or higher. In a weapon socket the armor's Resistance and +1d4 don't apply; instead, every hit with that weapon deals an extra 2d6 Fire damage (4d6 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade), the weapon's own damage also becomes Fire."
+     "metin": "It fits the element socket of a class weapon family at stage L5 or higher. In a weapon socket the armor's Resistance and +1d4 don't apply; instead, every hit with that weapon deals an extra 2d6 Fire damage (4d6 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade, Flying Sword), the weapon's own damage also becomes Fire."
     },
     "Kalkan yuvasında": {
      "ad": "In a shield socket",
@@ -5476,7 +5481,7 @@
     },
     "Silah yuvasında": {
      "ad": "In a weapon socket",
-     "metin": "It fits the element socket of a class weapon family at stage L5 or higher. In a weapon socket the armor's Resistance and +1d4 don't apply; instead, every hit with that weapon deals an extra 2d6 Cold damage (4d6 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade), the weapon's own damage also becomes Cold."
+     "metin": "It fits the element socket of a class weapon family at stage L5 or higher. In a weapon socket the armor's Resistance and +1d4 don't apply; instead, every hit with that weapon deals an extra 2d6 Cold damage (4d6 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade, Flying Sword), the weapon's own damage also becomes Cold."
     },
     "Kalkan yuvasında": {
      "ad": "In a shield socket",
@@ -5493,7 +5498,7 @@
     },
     "Silah yuvasında": {
      "ad": "In a weapon socket",
-     "metin": "It fits the element socket of a class weapon family at stage L5 or higher. In a weapon socket the armor's Resistance and +1d4 don't apply; instead, every hit with that weapon deals an extra 2d6 Lightning damage (4d6 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade), the weapon's own damage also becomes Lightning."
+     "metin": "It fits the element socket of a class weapon family at stage L5 or higher. In a weapon socket the armor's Resistance and +1d4 don't apply; instead, every hit with that weapon deals an extra 2d6 Lightning damage (4d6 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade, Flying Sword), the weapon's own damage also becomes Lightning."
     },
     "Kalkan yuvasında": {
      "ad": "In a shield socket",
@@ -5510,7 +5515,7 @@
     },
     "Silah yuvasında": {
      "ad": "In a weapon socket",
-     "metin": "It fits the element socket of a class weapon family at stage L5 or higher. In a weapon socket the armor's Resistance and +1d4 don't apply; instead, every hit with that weapon deals an extra 2d6 Thunder damage (4d6 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade), the weapon's own damage also becomes Thunder."
+     "metin": "It fits the element socket of a class weapon family at stage L5 or higher. In a weapon socket the armor's Resistance and +1d4 don't apply; instead, every hit with that weapon deals an extra 2d6 Thunder damage (4d6 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade, Flying Sword), the weapon's own damage also becomes Thunder."
     },
     "Kalkan yuvasında": {
      "ad": "In a shield socket",
@@ -5527,7 +5532,7 @@
     },
     "Silah yuvasında": {
      "ad": "In a weapon socket",
-     "metin": "It fits the element socket of a class weapon family at stage L5 or higher. In a weapon socket the armor's Resistance and +1d4 don't apply; instead, every hit with that weapon deals an extra 2d6 Acid damage (4d6 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade), the weapon's own damage also becomes Acid."
+     "metin": "It fits the element socket of a class weapon family at stage L5 or higher. In a weapon socket the armor's Resistance and +1d4 don't apply; instead, every hit with that weapon deals an extra 2d6 Acid damage (4d6 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade, Flying Sword), the weapon's own damage also becomes Acid."
     },
     "Kalkan yuvasında": {
      "ad": "In a shield socket",
@@ -5544,7 +5549,7 @@
     },
     "Silah yuvasında": {
      "ad": "In a weapon socket",
-     "metin": "It fits the element socket of a class weapon family at stage L5 or higher. In a weapon socket the armor's Resistance and +1d4 don't apply; instead, every hit with that weapon deals an extra 2d6 Poison damage (4d6 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade), the weapon's own damage also becomes Poison."
+     "metin": "It fits the element socket of a class weapon family at stage L5 or higher. In a weapon socket the armor's Resistance and +1d4 don't apply; instead, every hit with that weapon deals an extra 2d6 Poison damage (4d6 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade, Flying Sword), the weapon's own damage also becomes Poison."
     },
     "Kalkan yuvasında": {
      "ad": "In a shield socket",
@@ -5561,7 +5566,7 @@
     },
     "Silah yuvasında": {
      "ad": "In a weapon socket",
-     "metin": "It fits the element socket of a class weapon family at stage L5 or higher. In a weapon socket the armor's Resistance and +1d4 don't apply; instead, every hit with that weapon deals an extra 2d6 Radiant damage (4d6 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade), the weapon's own damage also becomes Radiant."
+     "metin": "It fits the element socket of a class weapon family at stage L5 or higher. In a weapon socket the armor's Resistance and +1d4 don't apply; instead, every hit with that weapon deals an extra 2d6 Radiant damage (4d6 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade, Flying Sword), the weapon's own damage also becomes Radiant."
     },
     "Kalkan yuvasında": {
      "ad": "In a shield socket",
@@ -5578,7 +5583,7 @@
     },
     "Silah yuvasında": {
      "ad": "In a weapon socket",
-     "metin": "It fits the element socket of a class weapon family at stage L5 or higher. In a weapon socket the armor's Resistance and +1d4 don't apply; instead, every hit with that weapon deals an extra 2d6 Necrotic damage (4d6 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade), the weapon's own damage also becomes Necrotic."
+     "metin": "It fits the element socket of a class weapon family at stage L5 or higher. In a weapon socket the armor's Resistance and +1d4 don't apply; instead, every hit with that weapon deals an extra 2d6 Necrotic damage (4d6 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade, Flying Sword), the weapon's own damage also becomes Necrotic."
     },
     "Kalkan yuvasında": {
      "ad": "In a shield socket",
@@ -5595,7 +5600,7 @@
     },
     "Silah yuvasında": {
      "ad": "In a weapon socket",
-     "metin": "It fits the element socket of a class weapon family at stage L5 or higher. In a weapon socket the armor's Resistance and +1d4 don't apply; instead, every hit with that weapon deals an extra 2d6 Psychic damage (4d6 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade), the weapon's own damage also becomes Psychic."
+     "metin": "It fits the element socket of a class weapon family at stage L5 or higher. In a weapon socket the armor's Resistance and +1d4 don't apply; instead, every hit with that weapon deals an extra 2d6 Psychic damage (4d6 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade, Flying Sword), the weapon's own damage also becomes Psychic."
     },
     "Kalkan yuvasında": {
      "ad": "In a shield socket",
@@ -5612,7 +5617,7 @@
     },
     "Silah yuvasında": {
      "ad": "In a weapon socket",
-     "metin": "It fits the element socket of a class weapon family at stage L5 or higher. In a weapon socket the armor's Resistance and +1d4 don't apply; instead, every hit with that weapon deals an extra 2d6 Force damage (4d6 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade), the weapon's own damage also becomes Force."
+     "metin": "It fits the element socket of a class weapon family at stage L5 or higher. In a weapon socket the armor's Resistance and +1d4 don't apply; instead, every hit with that weapon deals an extra 2d6 Force damage (4d6 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade, Flying Sword), the weapon's own damage also becomes Force."
     },
     "Kalkan yuvasında": {
      "ad": "In a shield socket",
@@ -8129,7 +8134,7 @@
    "gucler": {
     "Silah yuvasında": {
      "ad": "In a weapon socket",
-     "metin": "It fits the element socket of a class weapon family at stage L7. In a weapon socket the armor's protection doesn't apply; instead, once per turn a hit with that weapon deals an extra 2d8 Fire damage (4d8 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade), the weapon's own damage also becomes Fire."
+     "metin": "It fits the element socket of a class weapon family at stage L7. In a weapon socket the armor's protection doesn't apply; instead, once per turn a hit with that weapon deals an extra 2d8 Fire damage (4d8 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade, Flying Sword), the weapon's own damage also becomes Fire."
     },
     "Kalkan yuvasında": {
      "ad": "In a shield socket",
@@ -8142,7 +8147,7 @@
    "gucler": {
     "Silah yuvasında": {
      "ad": "In a weapon socket",
-     "metin": "It fits the element socket of a class weapon family at stage L7. In a weapon socket the armor's protection doesn't apply; instead, once per turn a hit with that weapon deals an extra 2d8 Cold damage (4d8 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade), the weapon's own damage also becomes Cold."
+     "metin": "It fits the element socket of a class weapon family at stage L7. In a weapon socket the armor's protection doesn't apply; instead, once per turn a hit with that weapon deals an extra 2d8 Cold damage (4d8 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade, Flying Sword), the weapon's own damage also becomes Cold."
     },
     "Kalkan yuvasında": {
      "ad": "In a shield socket",
@@ -8155,7 +8160,7 @@
    "gucler": {
     "Silah yuvasında": {
      "ad": "In a weapon socket",
-     "metin": "It fits the element socket of a class weapon family at stage L7. In a weapon socket the armor's protection doesn't apply; instead, once per turn a hit with that weapon deals an extra 2d8 Lightning damage (4d8 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade), the weapon's own damage also becomes Lightning."
+     "metin": "It fits the element socket of a class weapon family at stage L7. In a weapon socket the armor's protection doesn't apply; instead, once per turn a hit with that weapon deals an extra 2d8 Lightning damage (4d8 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade, Flying Sword), the weapon's own damage also becomes Lightning."
     },
     "Kalkan yuvasında": {
      "ad": "In a shield socket",
@@ -8168,7 +8173,7 @@
    "gucler": {
     "Silah yuvasında": {
      "ad": "In a weapon socket",
-     "metin": "It fits the element socket of a class weapon family at stage L7. In a weapon socket the armor's protection doesn't apply; instead, once per turn a hit with that weapon deals an extra 2d8 Thunder damage (4d8 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade), the weapon's own damage also becomes Thunder."
+     "metin": "It fits the element socket of a class weapon family at stage L7. In a weapon socket the armor's protection doesn't apply; instead, once per turn a hit with that weapon deals an extra 2d8 Thunder damage (4d8 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade, Flying Sword), the weapon's own damage also becomes Thunder."
     },
     "Kalkan yuvasında": {
      "ad": "In a shield socket",
@@ -8181,7 +8186,7 @@
    "gucler": {
     "Silah yuvasında": {
      "ad": "In a weapon socket",
-     "metin": "It fits the element socket of a class weapon family at stage L7. In a weapon socket the armor's protection doesn't apply; instead, once per turn a hit with that weapon deals an extra 2d8 Acid damage (4d8 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade), the weapon's own damage also becomes Acid."
+     "metin": "It fits the element socket of a class weapon family at stage L7. In a weapon socket the armor's protection doesn't apply; instead, once per turn a hit with that weapon deals an extra 2d8 Acid damage (4d8 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade, Flying Sword), the weapon's own damage also becomes Acid."
     },
     "Kalkan yuvasında": {
      "ad": "In a shield socket",
@@ -8194,7 +8199,7 @@
    "gucler": {
     "Silah yuvasında": {
      "ad": "In a weapon socket",
-     "metin": "It fits the element socket of a class weapon family at stage L7. In a weapon socket the armor's protection doesn't apply; instead, once per turn a hit with that weapon deals an extra 2d8 Poison damage (4d8 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade), the weapon's own damage also becomes Poison."
+     "metin": "It fits the element socket of a class weapon family at stage L7. In a weapon socket the armor's protection doesn't apply; instead, once per turn a hit with that weapon deals an extra 2d8 Poison damage (4d8 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade, Flying Sword), the weapon's own damage also becomes Poison."
     },
     "Kalkan yuvasında": {
      "ad": "In a shield socket",
@@ -8207,7 +8212,7 @@
    "gucler": {
     "Silah yuvasında": {
      "ad": "In a weapon socket",
-     "metin": "It fits the element socket of a class weapon family at stage L7. In a weapon socket the armor's protection doesn't apply; instead, once per turn a hit with that weapon deals an extra 2d8 Radiant damage (4d8 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade), the weapon's own damage also becomes Radiant."
+     "metin": "It fits the element socket of a class weapon family at stage L7. In a weapon socket the armor's protection doesn't apply; instead, once per turn a hit with that weapon deals an extra 2d8 Radiant damage (4d8 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade, Flying Sword), the weapon's own damage also becomes Radiant."
     },
     "Kalkan yuvasında": {
      "ad": "In a shield socket",
@@ -8220,7 +8225,7 @@
    "gucler": {
     "Silah yuvasında": {
      "ad": "In a weapon socket",
-     "metin": "It fits the element socket of a class weapon family at stage L7. In a weapon socket the armor's protection doesn't apply; instead, once per turn a hit with that weapon deals an extra 2d8 Necrotic damage (4d8 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade), the weapon's own damage also becomes Necrotic."
+     "metin": "It fits the element socket of a class weapon family at stage L7. In a weapon socket the armor's protection doesn't apply; instead, once per turn a hit with that weapon deals an extra 2d8 Necrotic damage (4d8 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade, Flying Sword), the weapon's own damage also becomes Necrotic."
     },
     "Kalkan yuvasında": {
      "ad": "In a shield socket",
@@ -8233,7 +8238,7 @@
    "gucler": {
     "Silah yuvasında": {
      "ad": "In a weapon socket",
-     "metin": "It fits the element socket of a class weapon family at stage L7. In a weapon socket the armor's protection doesn't apply; instead, once per turn a hit with that weapon deals an extra 2d8 Psychic damage (4d8 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade), the weapon's own damage also becomes Psychic."
+     "metin": "It fits the element socket of a class weapon family at stage L7. In a weapon socket the armor's protection doesn't apply; instead, once per turn a hit with that weapon deals an extra 2d8 Psychic damage (4d8 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade, Flying Sword), the weapon's own damage also becomes Psychic."
     },
     "Kalkan yuvasında": {
      "ad": "In a shield socket",
@@ -8246,7 +8251,7 @@
    "gucler": {
     "Silah yuvasında": {
      "ad": "In a weapon socket",
-     "metin": "It fits the element socket of a class weapon family at stage L7. In a weapon socket the armor's protection doesn't apply; instead, once per turn a hit with that weapon deals an extra 2d8 Force damage (4d8 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade), the weapon's own damage also becomes Force."
+     "metin": "It fits the element socket of a class weapon family at stage L7. In a weapon socket the armor's protection doesn't apply; instead, once per turn a hit with that weapon deals an extra 2d8 Force damage (4d8 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade, Flying Sword), the weapon's own damage also becomes Force."
     },
     "Kalkan yuvasında": {
      "ad": "In a shield socket",
@@ -10283,6 +10288,284 @@
     "Element yuvası": {
      "ad": "Element socket",
      "metin": "Outside battle, an elemental stone can be set or removed: level 1, level 2, or level 3 (Primal Elemental Stone). A level 1 stone reduces the damage you take of its type by 3; a level 2 stone gives Resistance to that type and adds 1d4 to your first weapon hit on a turn; a level 3 stone gives Immunity to that type."
+    }
+   }
+  },
+  "flying-sword-l1": {
+   "ozet": "A sword that hangs in the air beside the mage: let go of it and it flies on its own, strikes, and returns. It is carried alongside the staff and doesn't fill your hand; it uses Intelligence for attack and damage. As its stage rises, its blade and hilt, its magic bonus, and its elemental stone socket grow. Stage 1/7.",
+   "gucler": {
+    "Silah": {
+     "ad": "Weapon",
+     "metin": "Base Longsword: 1d8 Slashing (Intelligence); Versatile, Thrown; range 60/120 feet (it returns); Sap mastery. This mastery works only for a character who has the Weapon Mastery feature; the Wizard class (Keen Melody Doctrine) doesn't have it (it comes from multiclassing)."
+    },
+    "Uçan Kılıç": {
+     "ad": "Flying Sword",
+     "metin": "You use your Intelligence modifier for attack and damage rolls; the damage is 1d8 Slashing. Let go of the sword and it flies on its own: it strikes at 5 feet and as far as 60/120 feet, and returns to your side after the attack. It is wielded together with your staff."
+    },
+    "Sınıf uyumu": {
+     "ad": "Class requirement",
+     "metin": "Only a Wizard (Keen Melody Doctrine) can attune to it (for a multiclass character, that Wizard subclass is enough). If the requirement isn't met, none of the item's effects apply."
+    }
+   }
+  },
+  "katana-l1": {
+   "ozet": "A long, slender, single-edged sword: swing it with one hand or two, with the strength of your arm or the speed of your wrist. As its stage rises, its blade and hilt, its magic bonus, and its elemental stone socket grow. Stage 1/7.",
+   "gucler": {
+    "Silah": {
+     "ad": "Weapon",
+     "metin": "Base Longsword: 1d8 Slashing (1d10 two-handed); Finesse, Versatile; Vex mastery. This mastery works only for a character who has the Weapon Mastery feature; the Monk class doesn't have it (it comes from multiclassing)."
+    },
+    "Kavisli Çelik": {
+     "ad": "Curved Steel",
+     "metin": "It strikes like a longsword but also has the Finesse property: use the higher of your Strength and Dexterity modifiers for attack and damage rolls."
+    },
+    "Sınıf uyumu": {
+     "ad": "Class requirement",
+     "metin": "Only a Monk or Fighter can attune to it (for a multiclass character, one of these classes is enough). If the requirement isn't met, none of the item's effects apply."
+    }
+   }
+  },
+  "flying-sword-l2": {
+   "ozet": "A sword that hangs in the air beside the mage: let go of it and it flies on its own, strikes, and returns. It is carried alongside the staff and doesn't fill your hand; it uses Intelligence for attack and damage. As its stage rises, its blade and hilt, its magic bonus, and its elemental stone socket grow. Stage 2/7.",
+   "gucler": {
+    "Silah": {
+     "ad": "Weapon",
+     "metin": "Base Longsword: 1d8 Slashing (Intelligence); Versatile, Thrown; range 60/120 feet (it returns); Sap mastery. This mastery works only for a character who has the Weapon Mastery feature; the Wizard class (Keen Melody Doctrine) doesn't have it (it comes from multiclassing). You have a +1 bonus to attack and damage rolls (with this weapon only)."
+    },
+    "Uçan Kılıç": {
+     "ad": "Flying Sword",
+     "metin": "You use your Intelligence modifier for attack and damage rolls; the damage is 1d8 Slashing. Let go of the sword and it flies on its own: it strikes at 5 feet and as far as 60/120 feet, and returns to your side after the attack. It is wielded together with your staff."
+    },
+    "Sınıf uyumu": {
+     "ad": "Class requirement",
+     "metin": "Only a Wizard (Keen Melody Doctrine) can attune to it (for a multiclass character, that Wizard subclass is enough). If the requirement isn't met, none of the item's effects apply."
+    }
+   }
+  },
+  "katana-l2": {
+   "ozet": "A long, slender, single-edged sword: swing it with one hand or two, with the strength of your arm or the speed of your wrist. As its stage rises, its blade and hilt, its magic bonus, and its elemental stone socket grow. Stage 2/7.",
+   "gucler": {
+    "Silah": {
+     "ad": "Weapon",
+     "metin": "Base Longsword: 1d8 Slashing (1d10 two-handed); Finesse, Versatile; Vex mastery. This mastery works only for a character who has the Weapon Mastery feature; the Monk class doesn't have it (it comes from multiclassing). You have a +1 bonus to attack and damage rolls (with this weapon only)."
+    },
+    "Kavisli Çelik": {
+     "ad": "Curved Steel",
+     "metin": "It strikes like a longsword but also has the Finesse property: use the higher of your Strength and Dexterity modifiers for attack and damage rolls."
+    },
+    "Sınıf uyumu": {
+     "ad": "Class requirement",
+     "metin": "Only a Monk or Fighter can attune to it (for a multiclass character, one of these classes is enough). If the requirement isn't met, none of the item's effects apply."
+    }
+   }
+  },
+  "flying-sword-l3": {
+   "ozet": "A sword that hangs in the air beside the mage: let go of it and it flies on its own, strikes, and returns. It is carried alongside the staff and doesn't fill your hand; it uses Intelligence for attack and damage. As its stage rises, its blade and hilt, its magic bonus, and its elemental stone socket grow. Stage 3/7.",
+   "gucler": {
+    "Silah": {
+     "ad": "Weapon",
+     "metin": "Base Longsword: 1d8 Slashing (Intelligence); Versatile, Thrown; range 60/120 feet (it returns); Sap mastery. This mastery works only for a character who has the Weapon Mastery feature; the Wizard class (Keen Melody Doctrine) doesn't have it (it comes from multiclassing). You have a +1 bonus to attack and damage rolls (with this weapon only)."
+    },
+    "Uçan Kılıç": {
+     "ad": "Flying Sword",
+     "metin": "You use your Intelligence modifier for attack and damage rolls; the damage is 1d8 Slashing. Let go of the sword and it flies on its own: it strikes at 5 feet and as far as 60/120 feet, and returns to your side after the attack. It is wielded together with your staff."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1 (Cracked Elemental Stone). The stone adds damage of its own type to hits with this weapon: level 1 +1d8, level 2 +2d6, level 3 +2d8 (once per turn); the dice are doubled on a Critical Hit. The defensive effect the stone has in armor doesn't work in a weapon socket. While a stone is set, the weapon's own damage also becomes the stone's type."
+    },
+    "Sınıf uyumu": {
+     "ad": "Class requirement",
+     "metin": "Only a Wizard (Keen Melody Doctrine) can attune to it (for a multiclass character, that Wizard subclass is enough). If the requirement isn't met, none of the item's effects apply."
+    }
+   }
+  },
+  "katana-l3": {
+   "ozet": "A long, slender, single-edged sword: swing it with one hand or two, with the strength of your arm or the speed of your wrist. As its stage rises, its blade and hilt, its magic bonus, and its elemental stone socket grow. Stage 3/7.",
+   "gucler": {
+    "Silah": {
+     "ad": "Weapon",
+     "metin": "Base Longsword: 1d8 Slashing (1d10 two-handed); Finesse, Versatile; Vex mastery. This mastery works only for a character who has the Weapon Mastery feature; the Monk class doesn't have it (it comes from multiclassing). You have a +1 bonus to attack and damage rolls (with this weapon only)."
+    },
+    "Kavisli Çelik": {
+     "ad": "Curved Steel",
+     "metin": "It strikes like a longsword but also has the Finesse property: use the higher of your Strength and Dexterity modifiers for attack and damage rolls."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1 (Cracked Elemental Stone). The stone adds damage of its own type to hits with this weapon: level 1 +1d8, level 2 +2d6, level 3 +2d8 (once per turn); the dice are doubled on a Critical Hit. The defensive effect the stone has in armor doesn't work in a weapon socket."
+    },
+    "Sınıf uyumu": {
+     "ad": "Class requirement",
+     "metin": "Only a Monk or Fighter can attune to it (for a multiclass character, one of these classes is enough). If the requirement isn't met, none of the item's effects apply."
+    }
+   }
+  },
+  "flying-sword-l4": {
+   "ozet": "A sword that hangs in the air beside the mage: let go of it and it flies on its own, strikes, and returns. It is carried alongside the staff and doesn't fill your hand; it uses Intelligence for attack and damage. As its stage rises, its blade and hilt, its magic bonus, and its elemental stone socket grow. Stage 4/7.",
+   "gucler": {
+    "Silah": {
+     "ad": "Weapon",
+     "metin": "Base Longsword: 1d8 Slashing (Intelligence); Versatile, Thrown; range 60/120 feet (it returns); Sap mastery. This mastery works only for a character who has the Weapon Mastery feature; the Wizard class (Keen Melody Doctrine) doesn't have it (it comes from multiclassing). You have a +1 bonus to attack and damage rolls (with this weapon only)."
+    },
+    "Uçan Kılıç": {
+     "ad": "Flying Sword",
+     "metin": "You use your Intelligence modifier for attack and damage rolls; the damage is 1d8 Slashing. Let go of the sword and it flies on its own: it strikes at 5 feet and as far as 60/120 feet, and returns to your side after the attack. It is wielded together with your staff."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1 (Cracked Elemental Stone). The stone adds damage of its own type to hits with this weapon: level 1 +1d8, level 2 +2d6, level 3 +2d8 (once per turn); the dice are doubled on a Critical Hit. The defensive effect the stone has in armor doesn't work in a weapon socket. While a stone is set, the weapon's own damage also becomes the stone's type."
+    },
+    "Sınıf uyumu": {
+     "ad": "Class requirement",
+     "metin": "Only a Wizard (Keen Melody Doctrine) can attune to it (for a multiclass character, that Wizard subclass is enough). If the requirement isn't met, none of the item's effects apply."
+    }
+   }
+  },
+  "katana-l4": {
+   "ozet": "A long, slender, single-edged sword: swing it with one hand or two, with the strength of your arm or the speed of your wrist. As its stage rises, its blade and hilt, its magic bonus, and its elemental stone socket grow. Stage 4/7.",
+   "gucler": {
+    "Silah": {
+     "ad": "Weapon",
+     "metin": "Base Longsword: 1d8 Slashing (1d10 two-handed); Finesse, Versatile; Vex mastery. This mastery works only for a character who has the Weapon Mastery feature; the Monk class doesn't have it (it comes from multiclassing). You have a +1 bonus to attack and damage rolls (with this weapon only)."
+    },
+    "Kavisli Çelik": {
+     "ad": "Curved Steel",
+     "metin": "It strikes like a longsword but also has the Finesse property: use the higher of your Strength and Dexterity modifiers for attack and damage rolls."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1 (Cracked Elemental Stone). The stone adds damage of its own type to hits with this weapon: level 1 +1d8, level 2 +2d6, level 3 +2d8 (once per turn); the dice are doubled on a Critical Hit. The defensive effect the stone has in armor doesn't work in a weapon socket."
+    },
+    "Sınıf uyumu": {
+     "ad": "Class requirement",
+     "metin": "Only a Monk or Fighter can attune to it (for a multiclass character, one of these classes is enough). If the requirement isn't met, none of the item's effects apply."
+    }
+   }
+  },
+  "flying-sword-l5": {
+   "ozet": "A sword that hangs in the air beside the mage: let go of it and it flies on its own, strikes, and returns. It is carried alongside the staff and doesn't fill your hand; it uses Intelligence for attack and damage. As its stage rises, its blade and hilt, its magic bonus, and its elemental stone socket grow. Stage 5/7.",
+   "gucler": {
+    "Silah": {
+     "ad": "Weapon",
+     "metin": "Base Longsword: 1d8 Slashing (Intelligence); Versatile, Thrown; range 60/120 feet (it returns); Sap mastery. This mastery works only for a character who has the Weapon Mastery feature; the Wizard class (Keen Melody Doctrine) doesn't have it (it comes from multiclassing). You have a +2 bonus to attack and damage rolls (with this weapon only)."
+    },
+    "Uçan Kılıç": {
+     "ad": "Flying Sword",
+     "metin": "You use your Intelligence modifier for attack and damage rolls; the damage is 1d8 Slashing. Let go of the sword and it flies on its own: it strikes at 5 feet and as far as 60/120 feet, and returns to your side after the attack. It is wielded together with your staff."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1 or level 2 (Cracked/Awakened Elemental Stone). The stone adds damage of its own type to hits with this weapon: level 1 +1d8, level 2 +2d6, level 3 +2d8 (once per turn); the dice are doubled on a Critical Hit. The defensive effect the stone has in armor doesn't work in a weapon socket. While a stone is set, the weapon's own damage also becomes the stone's type."
+    },
+    "Sınıf uyumu": {
+     "ad": "Class requirement",
+     "metin": "Only a Wizard (Keen Melody Doctrine) can attune to it (for a multiclass character, that Wizard subclass is enough). If the requirement isn't met, none of the item's effects apply."
+    }
+   }
+  },
+  "katana-l5": {
+   "ozet": "A long, slender, single-edged sword: swing it with one hand or two, with the strength of your arm or the speed of your wrist. As its stage rises, its blade and hilt, its magic bonus, and its elemental stone socket grow. Stage 5/7.",
+   "gucler": {
+    "Silah": {
+     "ad": "Weapon",
+     "metin": "Base Longsword: 1d8 Slashing (1d10 two-handed); Finesse, Versatile; Vex mastery. This mastery works only for a character who has the Weapon Mastery feature; the Monk class doesn't have it (it comes from multiclassing). You have a +2 bonus to attack and damage rolls (with this weapon only)."
+    },
+    "Kavisli Çelik": {
+     "ad": "Curved Steel",
+     "metin": "It strikes like a longsword but also has the Finesse property: use the higher of your Strength and Dexterity modifiers for attack and damage rolls."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1 or level 2 (Cracked/Awakened Elemental Stone). The stone adds damage of its own type to hits with this weapon: level 1 +1d8, level 2 +2d6, level 3 +2d8 (once per turn); the dice are doubled on a Critical Hit. The defensive effect the stone has in armor doesn't work in a weapon socket."
+    },
+    "Sınıf uyumu": {
+     "ad": "Class requirement",
+     "metin": "Only a Monk or Fighter can attune to it (for a multiclass character, one of these classes is enough). If the requirement isn't met, none of the item's effects apply."
+    }
+   }
+  },
+  "flying-sword-l6": {
+   "ozet": "A sword that hangs in the air beside the mage: let go of it and it flies on its own, strikes, and returns. It is carried alongside the staff and doesn't fill your hand; it uses Intelligence for attack and damage. As its stage rises, its blade and hilt, its magic bonus, and its elemental stone socket grow. Stage 6/7.",
+   "gucler": {
+    "Silah": {
+     "ad": "Weapon",
+     "metin": "Base Longsword: 1d8 Slashing (Intelligence); Versatile, Thrown; range 60/120 feet (it returns); Sap mastery. This mastery works only for a character who has the Weapon Mastery feature; the Wizard class (Keen Melody Doctrine) doesn't have it (it comes from multiclassing). You have a +2 bonus to attack and damage rolls (with this weapon only)."
+    },
+    "Uçan Kılıç": {
+     "ad": "Flying Sword",
+     "metin": "You use your Intelligence modifier for attack and damage rolls; the damage is 1d8 Slashing. Let go of the sword and it flies on its own: it strikes at 5 feet and as far as 60/120 feet, and returns to your side after the attack. It is wielded together with your staff."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1 or level 2 (Cracked/Awakened Elemental Stone). The stone adds damage of its own type to hits with this weapon: level 1 +1d8, level 2 +2d6, level 3 +2d8 (once per turn); the dice are doubled on a Critical Hit. The defensive effect the stone has in armor doesn't work in a weapon socket. While a stone is set, the weapon's own damage also becomes the stone's type."
+    },
+    "Sınıf uyumu": {
+     "ad": "Class requirement",
+     "metin": "Only a Wizard (Keen Melody Doctrine) can attune to it (for a multiclass character, that Wizard subclass is enough). If the requirement isn't met, none of the item's effects apply."
+    }
+   }
+  },
+  "katana-l6": {
+   "ozet": "A long, slender, single-edged sword: swing it with one hand or two, with the strength of your arm or the speed of your wrist. As its stage rises, its blade and hilt, its magic bonus, and its elemental stone socket grow. Stage 6/7.",
+   "gucler": {
+    "Silah": {
+     "ad": "Weapon",
+     "metin": "Base Longsword: 1d8 Slashing (1d10 two-handed); Finesse, Versatile; Vex mastery. This mastery works only for a character who has the Weapon Mastery feature; the Monk class doesn't have it (it comes from multiclassing). You have a +2 bonus to attack and damage rolls (with this weapon only)."
+    },
+    "Kavisli Çelik": {
+     "ad": "Curved Steel",
+     "metin": "It strikes like a longsword but also has the Finesse property: use the higher of your Strength and Dexterity modifiers for attack and damage rolls."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1 or level 2 (Cracked/Awakened Elemental Stone). The stone adds damage of its own type to hits with this weapon: level 1 +1d8, level 2 +2d6, level 3 +2d8 (once per turn); the dice are doubled on a Critical Hit. The defensive effect the stone has in armor doesn't work in a weapon socket."
+    },
+    "Sınıf uyumu": {
+     "ad": "Class requirement",
+     "metin": "Only a Monk or Fighter can attune to it (for a multiclass character, one of these classes is enough). If the requirement isn't met, none of the item's effects apply."
+    }
+   }
+  },
+  "flying-sword-l7": {
+   "ozet": "A sword that hangs in the air beside the mage: let go of it and it flies on its own, strikes, and returns. It is carried alongside the staff and doesn't fill your hand; it uses Intelligence for attack and damage. As its stage rises, its blade and hilt, its magic bonus, and its elemental stone socket grow. Stage 7/7.",
+   "gucler": {
+    "Silah": {
+     "ad": "Weapon",
+     "metin": "Base Longsword: 1d8 Slashing (Intelligence); Versatile, Thrown; range 60/120 feet (it returns); Sap mastery. This mastery works only for a character who has the Weapon Mastery feature; the Wizard class (Keen Melody Doctrine) doesn't have it (it comes from multiclassing). You have a +3 bonus to attack and damage rolls (with this weapon only)."
+    },
+    "Uçan Kılıç": {
+     "ad": "Flying Sword",
+     "metin": "You use your Intelligence modifier for attack and damage rolls; the damage is 1d8 Slashing. Let go of the sword and it flies on its own: it strikes at 5 feet and as far as 60/120 feet, and returns to your side after the attack. It is wielded together with your staff."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1, level 2, or level 3 (Primal Elemental Stone). The stone adds damage of its own type to hits with this weapon: level 1 +1d8, level 2 +2d6, level 3 +2d8 (once per turn); the dice are doubled on a Critical Hit. The defensive effect the stone has in armor doesn't work in a weapon socket. While a stone is set, the weapon's own damage also becomes the stone's type."
+    },
+    "Sınıf uyumu": {
+     "ad": "Class requirement",
+     "metin": "Only a Wizard (Keen Melody Doctrine) can attune to it (for a multiclass character, that Wizard subclass is enough). If the requirement isn't met, none of the item's effects apply."
+    }
+   }
+  },
+  "katana-l7": {
+   "ozet": "A long, slender, single-edged sword: swing it with one hand or two, with the strength of your arm or the speed of your wrist. As its stage rises, its blade and hilt, its magic bonus, and its elemental stone socket grow. Stage 7/7.",
+   "gucler": {
+    "Silah": {
+     "ad": "Weapon",
+     "metin": "Base Longsword: 1d8 Slashing (1d10 two-handed); Finesse, Versatile; Vex mastery. This mastery works only for a character who has the Weapon Mastery feature; the Monk class doesn't have it (it comes from multiclassing). You have a +3 bonus to attack and damage rolls (with this weapon only)."
+    },
+    "Kavisli Çelik": {
+     "ad": "Curved Steel",
+     "metin": "It strikes like a longsword but also has the Finesse property: use the higher of your Strength and Dexterity modifiers for attack and damage rolls."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1, level 2, or level 3 (Primal Elemental Stone). The stone adds damage of its own type to hits with this weapon: level 1 +1d8, level 2 +2d6, level 3 +2d8 (once per turn); the dice are doubled on a Critical Hit. The defensive effect the stone has in armor doesn't work in a weapon socket."
+    },
+    "Sınıf uyumu": {
+     "ad": "Class requirement",
+     "metin": "Only a Monk or Fighter can attune to it (for a multiclass character, one of these classes is enough). If the requirement isn't met, none of the item's effects apply."
     }
    }
   }

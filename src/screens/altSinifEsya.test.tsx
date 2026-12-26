@@ -11,7 +11,7 @@ import { setDefaultRuleVersion } from '../battle/create';
 import { effectiveAc } from '../battle/divine';
 import { CURRENT_RULES } from '../battle/ruleVersion';
 import type { BattleEvent, BattleState } from '../battle/types';
-import { kalkanSirasi, kalkanlari, kolKalkani, sinifKalkani, sinifKalkaniMi, acikAltSiniflar, esyaSahibi, esyaSayisi, govdeEvresi, silahEvresi, sinifSilahi, sinifSilahiMi, sinifSilahlari } from '../rules/altSinifEsya';
+import { kalkanSirasi, kalkanlari, kolKalkani, sinifKalkani, sinifKalkaniMi, acikAltSiniflar, esyaSahibi, esyaSayisi, govdeEvresi, silahEvresi, sinifSilahi, sinifSilahiMi, sinifSilahlari, yadigarBicimi, yanSilah } from '../rules/altSinifEsya';
 import { characterIssues, newCharacter, savableCharacter, suggestedScores, switchClass, withSkills, type SavedCharacter } from '../rules/builder';
 import { subclassesOf } from '../rules/classFeatures';
 import { itemTier } from '../rules/itemCategory';
@@ -93,7 +93,7 @@ describe('önerilen donanım', () => {
       }
       // Sınıf silahı doğru evrede; nadirlik başına sayı ve uyum sınırı.
       const own = sinifSilahlari(s);
-      if (own.length) { expect(own, ad).toEqual([sinifSilahi(s)!.it.name]); expect(evresi7(own[0]!), ad).toBe(false); } else if (sinifSilahi(s)) degismeyen.push(`${cls}/${alt}`);
+      if (own.length) { expect(own, ad).toEqual([...(yanSilah(s) ? [yanSilah(s)!.it.name] : []), sinifSilahi(s)!.it.name]); expect(evresi7(own[0]!), ad).toBe(false); } else if (sinifSilahi(s)) degismeyen.push(`${cls}/${alt}`);
       const kalkanli = !!s.shield || kalkanlari(s).some(sinifKalkaniMi), kalkan = kalkanli ? sinifKalkani(s) : kolKalkani(s);
       expect(kalkanlari(s), ad).toEqual(kalkan ? [kalkan.name] : []);
       if (!kalkanli) expect(kalkan?.evre, ad).toBe(L >= 17 ? 6 : L >= 11 ? 4 : undefined);
@@ -116,8 +116,8 @@ describe('önerilen donanım', () => {
     for (const a of ['oath-of-devotion', 'biat-yemini', 'muhafiz-yemini', 'antik-yemin', 'zafer-yemini']) expect(ailesi('paladin', a), a).toEqual(['knight-sword', true]);
     expect(ailesi('paladin', 'fetih-yemini')).toEqual(['war-yataghan', true]);
     expect(ailesi('paladin', 'imza_hizir')[0]).toBeNull();
-    for (const a of ['champion', 'capkin-kavalye', 'imza_imparator', 'cift-dikis', 'hokkabaz']) expect(ailesi('fighter', a), a).toEqual(['knight-sword', true]);
-    expect(ailesi('fighter', 'pehlivan')).toEqual(['knight-sword', false]);
+    for (const a of ['champion', 'capkin-kavalye', 'imza_imparator', 'cift-dikis']) expect(ailesi('fighter', a), a).toEqual(['knight-sword', true]);
+    for (const a of ['pehlivan', 'hokkabaz']) expect(ailesi('fighter', a), a).toEqual(['knight-sword', false]);
     expect([ailesi('fighter', 'samuray'), ailesi('fighter', 'sahin-gozlu')]).toEqual([['war-yataghan', false], ['war-bow', false]]);
     for (const a of ['sancaktar', 'hissi-kablel']) expect(ailesi('fighter', a), a).toEqual(['war-halberd', false]);
     expect(ailesi('fighter', 'ninja')).toEqual(['throwing-star', false]);
@@ -131,7 +131,8 @@ describe('önerilen donanım', () => {
     for (const [a, f] of [['hunter', 'war-bow'], ['izci', 'war-bow'], ['seyyah', 'war-yataghan'], ['ibliskiran', 'duelist-rapier'], ['ejder-muhafizi', 'duelist-rapier'], ['imza_dalgic', 'harpoon-gun'], ['kovanci', 'boomerang'], ['avare', 'boomerang']]) expect(ailesi('ranger', a!), a).toEqual([f, false]);
     for (const a of Object.keys(KAYIT.monk!)) if (a !== 'keskinlik-disiplini') expect(ailesi('monk', a)[0], a).toBe(['ayyaslik-disiplini', 'isik-disiplini', 'imza_bilge'].includes(a) ? 'wayfarer-staff' : 'chakram');
     expect(sirali('bard', 'akrobat-koleji')).toEqual(['Dagger', 'Nightscout Dagger', 'Frostbite Dagger', 'Bükrek Fang']);
-    expect(sirali('monk', 'keskinlik-disiplini')).toEqual(['Longsword', 'Longsword', 'Cinderfrost Katana', 'Mooncut Katana']);
+    expect([3, 5, 8, 10, 11, 14, 17].map((L) => sinifSilahi(yeni('monk', 'keskinlik-disiplini', L).sheet)!.it.id)).toEqual([1, 2, 3, 4, 5, 6, 6].map((n) => `katana-l${n}`));
+    expect(ailesi('monk', 'keskinlik-disiplini')).toEqual(['katana', false]);
     expect([ailesi('cleric', 'demirci-alani'), ailesi('cleric', 'savas-alani'), ailesi('bard', 'harp-koleji')]).toEqual([['siege-hammer', true], ['censer-mace', true], ['knight-sword', true]]);
     for (const a of Object.keys(KAYIT.warlock!)) { const s = yeni('warlock', a, 5).sheet, haric = ['imza_astrolog', 'paradoks', 'muhterem'].includes(a); expect([s.invocations!.includes('pact-of-the-blade'), sinifSilahlari(s).length], a).toEqual(haric ? [false, 0] : [true, 1]); }
     for (const c of ['fighter', 'paladin']) for (const L of [1, 2]) { const s = yeni(c, undefined, L).sheet; expect([s.shield, s.weapons![0]!.name, s.itemNames], `${c} ${L}`).toEqual([true, 'Longsword', []]); }
@@ -254,11 +255,36 @@ describe('ortak ad ve ikon', () => {
     expect(silahAdi(s, 'Quarterstaff +2 (fırlatma)')).toBe('Paradoks Asası +2 (fırlatma)');
     expect(silahAdi(s, 'Quarterstaffs')).toBe('Quarterstaffs');
   });
-  it('Wizard: asa, sınıf ailesinin asasında yalnız ikon; Keskin Ezgi Kılıcı taşınan ilk tek elli kılıçta', () => {
+  it('Wizard: asa, sınıf ailesinin asasında yalnız ikon; sıradan kılıç kendi adıyla', () => {
     const s = yeni('wizard', 'evoker', 5).sheet, r = gorunen(s).find((x) => x.x.tur === 'silah')!;
     expect([r.g.ad, r.g.ikon]).toEqual([sinifSilahi(s)!.it.name, 'arcane-staff-l2']);
     const k = { ...yeni('wizard', 'kilic-sarkisi-ogretisi', 5, false).sheet, weapons: [{ name: 'Quarterstaff' }, { name: 'Rapier' }, { name: 'Shortsword' }] };
-    expect(gorunen(k).filter((x) => x.x.tur === 'silah').map((x) => x.g.ad)).toEqual(['Keskin Ezgi Asası', 'Keskin Ezgi Kılıcı', 'Shortsword']);
+    expect(gorunen(k).filter((x) => x.x.tur === 'silah').map((x) => x.g.ad)).toEqual(['Keskin Ezgi Asası', 'Rapier', 'Shortsword']);
+  });
+  it('Keskin Ezgi: Uçan Kılıç asanın yanında; kılıç önce büyür, asa 11\'de 4., 17\'de 6. evre; sıradan Rapier gelmez', () => {
+    const say = (L: number, acik = true) => { const s = yeni('wizard', 'kilic-sarkisi-ogretisi', L, acik).sheet; return [...s.weapons!.map((w) => w.name), ...s.itemNames.map((n) => items.find((i) => i.name === n)!.id)]; };
+    expect(say(3)).toEqual(['Quarterstaff', 'flying-sword-l1']);
+    expect([5, 8, 10].map((L) => say(L))).toEqual([2, 3, 4].map((n) => ['Quarterstaff', `flying-sword-l${n}`]));
+    expect(say(11)).toEqual(['arcane-staff-l4', 'flying-sword-l5', 'folding-buckler-l4']);
+    expect(say(14)).toEqual(['arcane-staff-l4', 'flying-sword-l6', 'folding-buckler-l4']);
+    expect(say(17)).toEqual(['arcane-staff-l6', 'flying-sword-l6', 'folding-buckler-l6']);
+    expect(say(11, false)).toEqual(['Quarterstaff']);
+    const ad = (s: CharacterSheet) => gorunen(s).filter((r) => r.x.tur === 'silah').map((r) => [r.g.ad, r.g.ikon]);
+    const s5 = yeni('wizard', 'kilic-sarkisi-ogretisi', 5).sheet, s17 = yeni('wizard', 'kilic-sarkisi-ogretisi', 17).sheet;
+    expect(ad(s5)).toEqual(expect.arrayContaining([['Keskin Ezgi Asası', 'arcane-staff-l3'], ['Steel Flying Sword', 'flying-sword-l2']]));
+    expect(ad(s17)).toEqual(expect.arrayContaining([['Keskin Ezgi Kılıcı', 'flying-sword-l7']]));
+    expect(silahAdi(esyaSahibi(s5), 'Keen Melody Sword (fırlatma, döner)')).toBe('Keskin Ezgi Kılıcı (fırlatma, döner)');
+    expect(yadigarBicimi('esya/yadigar/yadigar-wizard-kilic-sarkisi-ogretisi-2.webp')).toBeNull();
+    // Oyuncu donanıma dokunmuş olsa da ikisi seviyeyle büyür; kutu kapanınca asa düz kalır, kılıç gider.
+    let c = yeni('wizard', 'kilic-sarkisi-ogretisi', 11);
+    c = afterStep(c, { ...c, sheet: { ...c.sheet, weapons: [...c.sheet.weapons!, { name: 'Light crossbow' }] } }, true);
+    c = seviye(c, 17);
+    expect(sinifSilahlari(c.sheet).map((n) => items.find((i) => i.name === n)!.id).sort()).toEqual(['arcane-staff-l6', 'flying-sword-l6']);
+    const k = buyuluOneriSec(c, false).sheet;
+    expect([sinifSilahlari(k), k.weapons!.map((w) => w.name).sort()]).toEqual([[], ['Light crossbow', 'Quarterstaff']]);
+    // Yalnız Keskin Ezgi takar; Rapier ailesi seçilebilir kalır.
+    const u = items.find((i) => i.id === 'flying-sword-l3')!;
+    expect([takmaEngeli(s5, u), !!takmaEngeli(yeni('wizard', 'evoker', 5).sheet, u)]).toEqual([null, true]);
   });
   it('savaş: menü ve günlük yadigârın adıyla, motorun etiketi ve silah kimliği aynı', async () => {
     const a = combatantFromSheet(paradoks(), { id: 'A', ownerId: 'p1' });
@@ -346,18 +372,16 @@ describe('Katlanır Kalkan ve yeni silahlar', () => {
     const h = withSuggestions({ ...switchClass({ ...newCharacter('h'), buyuluOneri: true }, 'cleric', { baseScores: suggestedScores('cleric') }), sheet: { ...switchClass(newCharacter('h'), 'cleric', { baseScores: suggestedScores('cleric') }).sheet, level: 5, subclassId: 'demirci-alani', featureChoices: { 'cleric:divine-order': 'thaumaturge' } } }).sheet;
     expect(sheetWeaponProficient(h, weapons.find((w) => w.id === 'warhammer')!) ? 'yetkin' : h.weapons![0]!.name).toBe('Light hammer');
   });
-  it('Kılıç Şarkısı ve Keskinlik yetkinliği: Rapier hak harcamaz, katana DEX ve Martial Arts ile; duelist-rapier wizard\'da yalnız Kılıç Şarkısı\'na açık', () => {
+  it('Kılıç Şarkısı ve Keskinlik yetkinliği: katana DEX ve Martial Arts ile; duelist-rapier wizard\'da yalnız Kılıç Şarkısı\'na açık', () => {
     const k = tam('wizard', 'kilic-sarkisi-ogretisi', 11);
-    expect(k.weapons!.map((w) => w.name)).toEqual(['Rapier']);
-    expect(gorunen(k).map((r) => r.g.ad)).toContain('Keskin Ezgi Kılıcı');
     for (const [id, y] of [['longsword', true], ['rapier', true], ['shortsword', true], ['greatsword', false], ['warhammer', false]] as const) expect(sheetWeaponProficient(k, weapons.find((w) => w.id === id)!), id).toBe(y);
     const mec = items.find((i) => i.id === 'duelist-rapier-l4')!;
     expect([takmaEngeli(k, mec), !!takmaEngeli(tam('wizard', 'evoker', 11), mec), takmaEngeli(tam('ranger', 'hunter', 11), mec)]).toEqual([null, true, null]);
-    const m = withSkills(yeni('monk', 'keskinlik-disiplini', 17)), o = savas(m.sheet).weaponOptions.find((x) => x.weaponId?.includes('mooncut-katana'))!;
+    const m = withSkills(yeni('monk', 'keskinlik-disiplini', 17)), o = savas(m.sheet).weaponOptions.find((x) => x.weaponId?.includes('katana-l6'))!;
     expect([!!o.martialArts, /^1d12\+/.test(o.damage)]).toEqual([true, true]);
     // 215 ve altındaki savaş eski yetkinlikle açılır.
     setDefaultRuleVersion(215);
-    const eski = savas(m.sheet).weaponOptions.find((x) => x.weaponId?.includes('mooncut-katana'))!;
+    const eski = savas(m.sheet).weaponOptions.find((x) => x.weaponId?.includes('katana-l6'))!;
     setDefaultRuleVersion(CURRENT_RULES);
     expect(eski.attackBonus).toBeLessThan(o.attackBonus);
   });
