@@ -27,8 +27,8 @@ describe('kart metni', () => {
     expect(kart('under-flame')).not.toContain('isabette');
     expect(kart('sacred-yataghan')).toMatch(/^Yataghan · 1d8 \(1d10\) \+3 ışıltı · yakın dövüş · STR ya da DEX \| \+2d10 ışıltı \(Fiend, Undead\)/);
     expect(kart('battering-ram-staff')).toContain('1d6 (1d8) +2 ezici');
-    // Metni 2d8 diyor, savaş 2d6 (oyuncu notu yazılı): kart savaştakini yazar.
-    expect(kart('mountain-crushers-chained-monolith')).toMatch(/^Maul · 2d6 \+3 ezici · yakın dövüş/);
+    // Savaşta 2d6 ve 5 ft (oyuncu notu yazılı): kart sözünü tutar, oyun KATALOG-TAM'da karta uydurulur.
+    expect(kart('mountain-crushers-chained-monolith')).toMatch(/^Maul · 2d8 \+3 ezici · erişim 10 ft/);
     expect(kart('kaltakkirans-maw-chain-greatsword')).toMatch(/^Greatsword · 1d6 kesici \+ 1d6 ezici \+ 1d6 delici \+3 · yakın dövüş ya da erişim 15 ft/);
     expect(itemDetail(by('boomerang-l1'))).toContain('Dart yetkinliği ve ustalığıyla kullanılır.');
   });

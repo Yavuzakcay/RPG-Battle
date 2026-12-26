@@ -22,7 +22,7 @@ import { kaliciOzellik } from '../../battle/boyutSurum';
 import { featureSummary } from '../../ui/descriptions';
 import { hasarAdi } from '../../ui/equipmentText';
 import { menzilMetni } from '../../ui/kusanmaMetni';
-import { silahKarti } from '../../rules/silahKarti';
+import { savastaki } from '../../rules/silahKarti';
 import { silahEsyasi, silahTabani } from '../../rules/silahKimlik';
 import { saldiriTurAdi } from '../../rules/turAdi';
 import { spellComponents } from '../../rules/spellComponents';
@@ -85,7 +85,7 @@ export function sheetModel(c: SavedCharacter, lang: Lang, opts: { carryRule?: Ca
     const liste = kartSecenekleri(cb.weaponOptions).filter((o) => !o.spell && o.weaponId !== 'improvised');
     attacks = liste.map((o) => {
       // Fırlatılıp dönen eşya silahının (`silahFirlat`) atışı savaş başında eklenir: menzili yakın satırda.
-      const it = items.find((x) => x.id === silahEsyasi(o.weaponId)), k = it && silahKarti(it, weapons.find((w) => w.id === silahTabani(o.weaponId ?? ''))?.name ?? '');
+      const it = items.find((x) => x.id === silahEsyasi(o.weaponId)), k = it && savastaki(it, weapons.find((w) => w.id === silahTabani(o.weaponId ?? ''))?.name ?? '');
       const ek = !o.range && k?.menzil && !liste.some((x) => x.weaponId === o.weaponId && x.range) ? k : null;
       const menzil = menzilMetni({ erisimFt: o.range ? [] : [o.reachFt ?? 5], menzil: o.range ?? ek?.menzil ?? null, doner: !!(o.returns || o.bumerang || ek?.doner) });
       return { name: o.label, attack: o.attackBonus, damage: o.damage, type: hasarAdi(o.damageType ?? ''), menzil: [saldiriTurAdi(o.weaponId), menzil].filter(Boolean).join(' · ') };

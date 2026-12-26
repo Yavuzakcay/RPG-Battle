@@ -97,7 +97,7 @@ function aileEsyalari(f) {
       ...(f.menzil ? { menzil: f.menzil } : {}), ...(bonus ? { bonus: `+${bonus}` } : {}),
       ozet: `${f.ozet} Evre ${e.evre}/7${ad.kol ? ` (${ad.kol} kanat)` : ''}.`,
       ozellikler,
-      riskler: `${f.riskler ? `${f.riskler} ` : ''}Uyum gerektirir (en çok 3 uyumlu eşya). Maliyet: ${e.fiyatGp === null ? 'satılmaz (yalnız Game Master ya da ganimet)' : `${e.fiyatGp} GP`} · Ağırlık: ${String(f.agirlik).replace('.', ',')} lb`,
+      riskler: `${f.riskler ? `${f.riskler} ` : ''}Uyum gerektirir (en çok 3 uyumlu eşya).`,
       kimlerKullanamaz: `${f.sinifAd} sınıfı olmayan karakter uyumlanamaz.${f.yetkinlikMetni ? ` ${f.yetkinlikMetni}` : ''}`,
     };
     const paket = f.ilkeller?.length ? { [`s${SURUM}`]: { ozellikler: [{ id: 'o1', ad: f.guc?.ad ?? ad.en, ilkeller: f.ilkeller }] } } : undefined;

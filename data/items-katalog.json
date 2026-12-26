@@ -2427,7 +2427,7 @@
       "not": "YAKINDA-SIFIR (kural sürümü 136) ile bağlandı."
      }
     ],
-    "riskler": "10 lb ağırlığı taşıma kapasitesinde ciddi yer kaplar; STR 13 altında saldırı dezavantajı vardır ve kalkan kullanılamaz.",
+    "riskler": "STR 13 altında saldırı dezavantajı vardır ve kalkan kullanılamaz.",
     "kimlerKullanamaz": "Uyum yapmayan karakter direnç aşma ve Sarsıcı Kritik özelliklerini kullanamaz; Martial silah yetkinliği olmayan yetkinlik bonusunu ekleyemez."
    },
    "paket": {
@@ -2768,7 +2768,7 @@
       "not": "YAKINDA-SIFIR (kural sürümü 136) ile bağlandı."
      }
     ],
-    "riskler": "10 lb ağırlığı taşınır yükü artırır; STR 13 altında saldırı dezavantajı vardır ve kalkan kullanılamaz. Düz +1 saldırı bonusu yoktur.",
+    "riskler": "STR 13 altında saldırı dezavantajı vardır ve kalkan kullanılamaz. Düz +1 saldırı bonusu yoktur.",
     "kimlerKullanamaz": "Martial silah yetkinliği olmayan saldırı zarına yetkinlik bonusunu ekleyemez."
    },
    "paket": {
@@ -3180,7 +3180,7 @@
       "not": "YAKINDA-SIFIR (kural sürümü 136) ile bağlandı."
      }
     ],
-    "riskler": "18 lb ağırlığı taşıma kapasitesinde çok yer tutar; STR 13 altında saldırı dezavantajı vardır ve 20 ft ötesi fırlatmalar dezavantajlıdır.",
+    "riskler": "STR 13 altında saldırı dezavantajı vardır ve 20 ft ötesi fırlatmalar dezavantajlıdır.",
     "kimlerKullanamaz": "Martial silah yetkinliği olmayan saldırı zarına yetkinlik bonusunu ekleyemez."
    },
    "paket": {
@@ -4664,7 +4664,7 @@
       "not": "YAKINDA-SIFIR (kural sürümü 136) ile bağlandı."
      }
     ],
-    "riskler": "10 lb ağırlığı taşınır yükü artırır; STR 13 altında dezavantaj verir ve buz yüzeyi dostları da kaydırabilir.",
+    "riskler": "STR 13 altında dezavantaj verir ve buz yüzeyi dostları da kaydırabilir.",
     "kimlerKullanamaz": "Uyum yapmayan karakter soğuk direnci ve Buzul Darbesi gücünü kullanamaz; Martial silah yetkinliği olmayan yetkinlik bonusunu ekleyemez."
    },
    "paket": {
@@ -6125,7 +6125,7 @@
       "not": "YAKINDA-SIFIR (kural sürümü 136) ile bağlandı."
      }
     ],
-    "riskler": "18 lb ağırlığı yüksektir; Loading nedeniyle aksiyonda tek normal atış yapılır ve Hover özelliğine sahip yaratıklar Prone ile düşmez.",
+    "riskler": "Loading nedeniyle aksiyonda tek normal atış yapılır ve Hover özelliğine sahip yaratıklar Prone ile düşmez.",
     "kimlerKullanamaz": "Uyum yapmayan karakter Kanat Kıran ve Çekme Halatı güçlerini kullanamaz; Martial silah yetkinliği olmayan yetkinlik bonusunu ekleyemez."
    },
    "paket": {
@@ -6727,7 +6727,7 @@
       "not": "GECE-KATALOG-KALAN (kural sürümü 110) ile bağlandı."
      }
     ],
-    "riskler": "18 lb ağırlığı taşıma sınırında yüksektir; STR 13 altında dezavantaj verir ve kalkanla kullanılamaz.",
+    "riskler": "STR 13 altında dezavantaj verir ve kalkanla kullanılamaz.",
     "kimlerKullanamaz": "Martial silah yetkinliği olmayan saldırı zarına yetkinlik bonusunu ekleyemez."
    },
    "paket": {
@@ -9579,7 +9579,7 @@
       "not": "YAKINDA-SIFIR (kural sürümü 136) ile bağlandı."
      }
     ],
-    "riskler": "9 lb ağırlığı taşınır yükte ağırdır; STR 13 altında dezavantaj verir ve uçan düşmanlar yer yarığından etkilenmez.",
+    "riskler": "STR 13 altında dezavantaj verir ve uçan düşmanlar yer yarığından etkilenmez.",
     "kimlerKullanamaz": "Uyum yapmayan karakter Yerçekimi Yarığı gücünü kullanamaz; Martial silah yetkinliği olmayan yetkinlik bonusunu ekleyemez."
    },
    "paket": {
@@ -10532,7 +10532,7 @@
       "not": "YAKINDA-SIFIR (kural sürümü 136) ile bağlandı."
      }
     ],
-    "riskler": "10 lb ağırlığı taşınır yükte ağırdır; çekilen yakın dövüş düşmanları yere düşmezse seni sarabilir.",
+    "riskler": "Çekilen yakın dövüş düşmanları yere düşmezse seni sarabilir.",
     "kimlerKullanamaz": "Martial silah yetkinliği olmayan yetkinlik bonusunu ekleyemez."
    },
    "paket": {
@@ -10947,7 +10947,7 @@
       "not": "YAKINDA-SIFIR (kural sürümü 136): koşu ve sürükleme yok; çizgideki düşmanlar kurtulmayı geçemezse hasar alır ve yere serilir, çizgi alev yüzeyi olur. METIN-DUZELT PR G (kural sürümü 212): koşu ve sürükleme (`hucum`)."
      }
     ],
-    "riskler": "12 lb ağırlığı yüksektir; STR 13 altında dezavantaj verir ve Huge/Gargantuan düşmanlar sürüklenemez.",
+    "riskler": "STR 13 altında dezavantaj verir ve Huge/Gargantuan düşmanlar sürüklenemez.",
     "kimlerKullanamaz": "Uyum yapmayan karakter Kızgın Hücum gücünü açamaz; Martial silah yetkinliği olmayan yetkinlik bonusunu ekleyemez."
    },
    "paket": {
@@ -11358,7 +11358,7 @@
       "not": "YAKINDA-SIFIR (kural sürümü 136) ile bağlandı."
      }
     ],
-    "riskler": "10 ft genişleyen son halka yakındaki dostları da etkileyebilir; 10 lb ağırlığı ağırdır.",
+    "riskler": "10 ft genişleyen son halka yakındaki dostları da etkileyebilir.",
     "kimlerKullanamaz": "Uyum yapmayan karakter Üçlü Çöküş gücünü kullanamaz; Martial silah yetkinliği olmayan yetkinlik bonusunu ekleyemez."
    },
    "paket": {
@@ -11475,7 +11475,7 @@
       "not": "YAKINDA-SIFIR (kural sürümü 136): asit yüzeyi alan tehlikesi (girişte 1d4 asit) olarak. METIN-DUZELT PR H (kural sürümü 211): asit yüzeyi."
      }
     ],
-    "riskler": "11 lb ağırlığı ağırdır; oluşan asit yüzeyi yakın dövüşçü dostlarının hareket alanını daraltır.",
+    "riskler": "Oluşan asit yüzeyi yakın dövüşçü dostlarının hareket alanını daraltır.",
     "kimlerKullanamaz": "Uyum yapmayan karakter Çürük Darbesi gücünü kullanamaz; Martial silah yetkinliği olmayan yetkinlik bonusunu ekleyemez."
    },
    "paket": {
@@ -12352,7 +12352,7 @@
       "not": "TEMIZLIK-DND (kural sürümü 137) ile tamamlandı."
      }
     ],
-    "riskler": "12 lb ağırlığı taşınır yükte ağırdır; STR 13 altında dezavantaj verir ve kalkanla kullanılamaz.",
+    "riskler": "STR 13 altında dezavantaj verir ve kalkanla kullanılamaz.",
     "kimlerKullanamaz": "Uyum yapmayan karakter Hortum Burgusu gücünü açamaz; Martial silah yetkinliği olmayan yetkinlik bonusunu ekleyemez."
    },
    "paket": {
@@ -14361,7 +14361,7 @@
       "not": "YAKINDA-SIFIR (kural sürümü 136) ile bağlandı."
      }
     ],
-    "riskler": "42 lb ağırlığı ve Stealth dezavantajı sızma görevlerinde engeldir; patlayan zehir bulutu bitişikteki dostları da etkiler.",
+    "riskler": "Stealth dezavantajı sızma görevlerinde engeldir; patlayan zehir bulutu bitişikteki dostları da etkiler.",
     "kimlerKullanamaz": "Orta zırh eğitimi olmayan STR/DEX testlerinde dezavantaj alır ve büyü yapamaz; uyum yapmayan bağışıklıkları alamaz."
    },
    "paket": {
@@ -14767,7 +14767,7 @@
       "not": "YAKINDA-SIFIR (kural sürümü 136) ile bağlandı."
      }
     ],
-    "riskler": "40 lb ağırlığı ve Stealth dezavantajı hareketli keşif rollerini kısıtlar; fiziksel hasara karşı ek azaltma sunmaz.",
+    "riskler": "Stealth dezavantajı hareketli keşif rollerini kısıtlar; fiziksel hasara karşı ek azaltma sunmaz.",
     "kimlerKullanamaz": "Orta zırh eğitimi olmayan STR/DEX testlerinde dezavantaj alır ve büyü yapamaz; uyum yapmayan psişik pasifleri açamaz."
    },
    "paket": {
@@ -15039,7 +15039,7 @@
       "not": "GECE-KATALOG-KALAN (kural sürümü 110) ile bağlandı."
      }
     ],
-    "riskler": "45 lb ağırlığı düşük STR'li büyücülerde taşıma kapasitesini zorlayabilir; Stealth dezavantajı sürer.",
+    "riskler": "Stealth dezavantajı sürer.",
     "kimlerKullanamaz": "Uyum yapmayan karakter eğitimsiz giyme muafiyetini, hasar azaltmayı ve aktif güçleri kullanamaz."
    },
    "paket": {
@@ -15139,7 +15139,7 @@
       "oyuncuNotu": "Oyunda 10 ft'ten uzun itme ve çekmelere karşı da işler."
      }
     ],
-    "riskler": "STR 15 altındaki kullanıcıların yürüme hızı 10 ft düşer; 65 lb ağırlığı derin su ve batak kurallarında ağır zırh risklerini taşır.",
+    "riskler": "STR 15 altındaki kullanıcıların yürüme hızı 10 ft düşer; derin su ve batak kurallarında ağır zırh risklerini taşır.",
     "kimlerKullanamaz": "Ağır zırh eğitimi olmayan STR/DEX testlerinde dezavantaj alır ve büyü yapamaz; uyum yapmayan Kaya Duruşu'nu açamaz."
    },
    "passive": {
@@ -17320,7 +17320,7 @@
       "not": "YAKINDA-SIFIR (kural sürümü 136): tepkiyle aldığın hasar yarıya iner (yalnız büyü değil her hasarda); geri tepme ışını ve +4 AC yok. METIN-DUZELT PR G (kural sürümü 212): yalnız 60 ft içindeki büyüden; +4 AC, yarı hasar ve geri tepme ışını (`buyuyeKarsi`, `buyudan`, `sonra.isin`)."
      }
     ],
-    "riskler": "10 lb ağırlığı ağırdır; tepki hakkını harcadığından o tur fırsat saldırısı yapılamaz ve 60 ft ötesindeki büyücülere ışın ulaşmaz.",
+    "riskler": "Tepki hakkını harcadığından o tur fırsat saldırısı yapılamaz ve 60 ft ötesindeki büyücülere ışın ulaşmaz.",
     "kimlerKullanamaz": "Kalkan eğitimi olmayan +3 AC bonusunu alamaz; uyum yapmayan Ayna Yansıtması gücünü kullanamaz."
    },
    "paket": {
@@ -17440,7 +17440,7 @@
       "not": "TEMIZLIK-DND (kural sürümü 137) ile tamamlandı."
      }
     ],
-    "riskler": "12 lb ağırlığı yüksektir; gülle patlaması 10 ft içindeki dostlara da zarar verir ve 120 ft gürültü yayar.",
+    "riskler": "Gülle patlaması 10 ft içindeki dostlara da zarar verir ve 120 ft gürültü yayar.",
     "kimlerKullanamaz": "Kalkan eğitimi olmayan +2 AC bonusunu alamaz; STR 13 altında Havan Atışı sonrası 5 ft geri tepme yaşanır; uyum yapmayan havanı ateşleyemez."
    },
    "paket": {
@@ -17566,7 +17566,7 @@
       "not": "TEMIZLIK-DND (kural sürümü 137) ile tamamlandı."
      }
     ],
-    "riskler": "11 lb ağırlığı ağırdır; yarı hız cezası geri çekilmeyi zorlaştırır ve konideki dostlar da yanar.",
+    "riskler": "Yarı hız cezası geri çekilmeyi zorlaştırır ve konideki dostlar da yanar.",
     "kimlerKullanamaz": "Kalkan eğitimi olmayan +2 AC bonusunu alamaz; uyum yapmayan Kalkan Alevi gücünü kullanamaz."
    },
    "paket": {
@@ -17748,7 +17748,7 @@
       "not": "YAKINDA-SIFIR (kural sürümü 136): kalkanla birine Prone verince 1d8 delici (psişik, kanama ve itme ekleri yok). METIN-DUZELT PR D (kural sürümü 205): tutan Shove hamlesiyle; ek itme 6 ft: 5 ft ızgarada bir, 3 ft ızgarada iki altıgen daha (toplam 10 ft)."
      }
     ],
-    "riskler": "12 lb ağırlığı taşınır yükte ağırdır; Shove hamlesi başarısız olursa hiçbir hasar vermez.",
+    "riskler": "Shove hamlesi başarısız olursa hiçbir hasar vermez.",
     "kimlerKullanamaz": "Kalkan eğitimi olmayan +2 AC bonusunu alamaz; uyum yapmayan Dikenli İtiş pasifini açamaz."
    },
    "paket": {
@@ -18344,7 +18344,7 @@
       "not": "YAKINDA-SIFIR (kural sürümü 136): yerdeyken zorla harekete ve Prone'a bağışıklık, hız −5 ft; uzun atlama yasağı uygulanmaz (bedelin yalnız hız kısmı). METIN-DUZELT PR E (kural sürümü 206): Shove, sürükleme ve Telekinesis de bakar. METIN-DUZELT PR F (kural sürümü 209): uzun atlama yok (`koruma.uzunAtlamaz`)."
      }
     ],
-    "riskler": "75 lb ağırlığı taşıma sınırını zorlar; −5 ft hız ve derin su batma kurallarında yüksek hareket dezavantajı doğurur.",
+    "riskler": "−5 ft hız ve derin su batma kuralları hareketi çok zorlaştırır.",
     "kimlerKullanamaz": "Ağır zırh eğitimi olmayan STR/DEX testlerinde dezavantaj alır ve büyü yapamaz; uyum yapmayan Kaya Kütlesi'ni açamaz."
    },
    "paket": {
@@ -19242,7 +19242,7 @@
       "not": "BOSS-ESYA-KANCA (113): iki düğme, ortak 2 kullanım: Dairesel Yıkım (15 ft, DC 19 STR, 4d8 ezici + 2d8 gürültü, 15 ft itme + Prone, başarıda yarı), Zincirli Mermi (30 ft çizgi, DC 19 DEX, başarıda yarı; seçilen hedef kurtulmadan bağımsız 15 ft çekilir). METIN-DUZELT PR D: yük karakterde kalır, uzun dinlenmede dolar (itemCharges.ts 113 katmanı)."
      }
     ],
-    "riskler": "Dağın Ağırlığı: Cezasız kullanmak için STR 19+ gerekir; STR 19 altındaki karakterler saldırı zarlarında Dezavantaj alır ve yürüme hızı 10 ft düşer. 45 lb ağırlığı taşıma kapasitesini ciddi biçimde doldurur.",
+    "riskler": "Dağın Ağırlığı: Cezasız kullanmak için STR 19+ gerekir; STR 19 altındaki karakterler saldırı zarlarında Dezavantaj alır ve yürüme hızı 10 ft düşer.",
     "kimlerKullanamaz": "Uyum yapmayan karakter Arena Yaran Savuruş ve Sütun Sarsıntısı güçlerini açamaz; Martial silah yetkinliği olmayan yetkinlik bonusunu ekleyemez."
    },
    "paket": {
@@ -22796,7 +22796,7 @@
       "not": "hız +10 ft ve Paralyzed/Restrained kurtarma avantajı çalışır; zorlu arazi muafiyeti ve itilmeye karşı STR avantajı yok METIN-DUZELT PR D (kural sürümü 205): bağlandı. METIN-DUZELT PR E (kural sürümü 206): Shove, sürükleme ve Telekinesis de bakar."
      }
     ],
-    "riskler": "Paralyzed ve Restrained'a tam bağışıklık vermez (yalnız avantaj sağlar); 3 lb ağırlığı diğer çizmelerden fazladır.",
+    "riskler": "Paralyzed ve Restrained'a tam bağışıklık vermez (yalnız avantaj sağlar).",
     "kimlerKullanamaz": "Uyum yapmayan karakter hız, zorlu arazi ve kurtarma avantajlarını alamaz."
    },
    "paket": {
@@ -22854,7 +22854,7 @@
       "not": "YAKINDA-SIFIR (kural sürümü 136) ile bağlandı."
      }
     ],
-    "riskler": "Varışta oluşan buz yüzeyi yakındaki dostları da kaydırabilir; ince buz kırılması (Buzul haritası) ağır zırh ağırlığından yine tetiklenebilir.",
+    "riskler": "Varışta oluşan buz yüzeyi yakındaki dostları da kaydırabilir; ağır zırh ince buzu (Buzul haritası) yine kırabilir.",
     "kimlerKullanamaz": "Uyum yapmayan karakter soğuk direnci ve Ayaz Adımı güçlerini kullanamaz."
    },
    "paket": {
@@ -32436,7 +32436,7 @@
       "not": "YAKINDA-SIFIR (kural sürümü 136) ile bağlandı."
      }
     ],
-    "riskler": "Zehir ve Paralyzed bağışıklığı olan hedeflere işlemez; tek şişe yüksek maliyetlidir.",
+    "riskler": "Zehir ve Paralyzed bağışıklığı olan hedeflere işlemez.",
     "kimlerKullanamaz": "Herkes kendi silahına sürebilir."
    },
    "paket": {
@@ -34043,7 +34043,7 @@
       "not": "BUMERANG (kural sürümü 147): `bumerang` ilkeli (bekleme 1)."
      }
     ],
-    "riskler": "Atıldıktan sonraki tur kullanılamaz (Extra Attack, Hazırla, fırsat saldırısı dahil); o tur başka silaha geçmek gerekir. Maliyet: 10 GP · Ağırlık: 0,5 lb",
+    "riskler": "Atıldıktan sonraki tur kullanılamaz (Extra Attack, Hazırla, fırsat saldırısı dahil); o tur başka silaha geçmek gerekir.",
     "kimlerKullanamaz": "Simple silah yetkinliği olmayan saldırı zarına yetkinlik bonusunu ekleyemez."
    },
    "paket": {
@@ -35233,7 +35233,7 @@
       "durum": "hikaye"
      }
     ],
-    "riskler": "Ağır zırhlı at pahalı ve yüklüdür.",
+    "riskler": "Yalnız zırhı giyen binek yararlanır; binicinin kendi zırhı gerekir.",
     "kimlerKullanamaz": "Oyuncu karakterleri giyemez."
    }
   },
@@ -35333,7 +35333,7 @@
       "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
      }
     ],
-    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya). Maliyet: 10 GP · Ağırlık: 6 lb",
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
     "kimlerKullanamaz": "Paladin sınıfı olmayan karakter uyumlanamaz."
    }
   },
@@ -35384,7 +35384,7 @@
       "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
      }
     ],
-    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya). Maliyet: 400 GP · Ağırlık: 6 lb",
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
     "kimlerKullanamaz": "Paladin sınıfı olmayan karakter uyumlanamaz."
    }
   },
@@ -35441,7 +35441,7 @@
       "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
      }
     ],
-    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya). Maliyet: 450 GP · Ağırlık: 6 lb",
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
     "kimlerKullanamaz": "Paladin sınıfı olmayan karakter uyumlanamaz."
    }
   },
@@ -35498,7 +35498,7 @@
       "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
      }
     ],
-    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya). Maliyet: 500 GP · Ağırlık: 6 lb",
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
     "kimlerKullanamaz": "Paladin sınıfı olmayan karakter uyumlanamaz."
    }
   },
@@ -35555,7 +35555,7 @@
       "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
      }
     ],
-    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya). Maliyet: 4000 GP · Ağırlık: 6 lb",
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
     "kimlerKullanamaz": "Paladin sınıfı olmayan karakter uyumlanamaz."
    }
   },
@@ -35612,7 +35612,7 @@
       "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
      }
     ],
-    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya). Maliyet: 5000 GP · Ağırlık: 6 lb",
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
     "kimlerKullanamaz": "Paladin sınıfı olmayan karakter uyumlanamaz."
    }
   },
@@ -35669,7 +35669,7 @@
       "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
      }
     ],
-    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya). Maliyet: satılmaz (yalnız Game Master ya da ganimet) · Ağırlık: 6 lb",
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
     "kimlerKullanamaz": "Paladin sınıfı olmayan karakter uyumlanamaz."
    }
   },
@@ -35717,7 +35717,7 @@
       "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
      }
     ],
-    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya). Maliyet: 10 GP · Ağırlık: 6 lb",
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
     "kimlerKullanamaz": "Fighter sınıfı olmayan karakter uyumlanamaz."
    }
   },
@@ -35769,7 +35769,7 @@
       "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
      }
     ],
-    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya). Maliyet: 400 GP · Ağırlık: 6 lb",
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
     "kimlerKullanamaz": "Fighter sınıfı olmayan karakter uyumlanamaz."
    }
   },
@@ -35827,7 +35827,7 @@
       "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
      }
     ],
-    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya). Maliyet: 450 GP · Ağırlık: 6 lb",
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
     "kimlerKullanamaz": "Fighter sınıfı olmayan karakter uyumlanamaz."
    }
   },
@@ -35885,7 +35885,7 @@
       "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
      }
     ],
-    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya). Maliyet: 500 GP · Ağırlık: 6 lb",
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
     "kimlerKullanamaz": "Fighter sınıfı olmayan karakter uyumlanamaz."
    }
   },
@@ -35943,7 +35943,7 @@
       "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
      }
     ],
-    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya). Maliyet: 4000 GP · Ağırlık: 6 lb",
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
     "kimlerKullanamaz": "Fighter sınıfı olmayan karakter uyumlanamaz."
    }
   },
@@ -36001,7 +36001,7 @@
       "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
      }
     ],
-    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya). Maliyet: 5000 GP · Ağırlık: 6 lb",
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
     "kimlerKullanamaz": "Fighter sınıfı olmayan karakter uyumlanamaz."
    }
   },
@@ -36059,7 +36059,7 @@
       "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
      }
     ],
-    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya). Maliyet: satılmaz (yalnız Game Master ya da ganimet) · Ağırlık: 6 lb",
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
     "kimlerKullanamaz": "Fighter sınıfı olmayan karakter uyumlanamaz."
    }
   },
@@ -36103,7 +36103,7 @@
       "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
      }
     ],
-    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya). Maliyet: 10 GP · Ağırlık: 2 lb",
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
     "kimlerKullanamaz": "Barbarian sınıfı olmayan karakter uyumlanamaz."
    }
   },
@@ -36151,7 +36151,7 @@
       "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
      }
     ],
-    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya). Maliyet: 400 GP · Ağırlık: 2 lb",
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
     "kimlerKullanamaz": "Barbarian sınıfı olmayan karakter uyumlanamaz."
    }
   },
@@ -36205,7 +36205,7 @@
       "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
      }
     ],
-    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya). Maliyet: 450 GP · Ağırlık: 2 lb",
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
     "kimlerKullanamaz": "Barbarian sınıfı olmayan karakter uyumlanamaz."
    }
   },
@@ -36259,7 +36259,7 @@
       "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
      }
     ],
-    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya). Maliyet: 500 GP · Ağırlık: 2 lb",
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
     "kimlerKullanamaz": "Barbarian sınıfı olmayan karakter uyumlanamaz."
    }
   },
@@ -36313,7 +36313,7 @@
       "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
      }
     ],
-    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya). Maliyet: 4000 GP · Ağırlık: 2 lb",
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
     "kimlerKullanamaz": "Barbarian sınıfı olmayan karakter uyumlanamaz."
    }
   },
@@ -36367,7 +36367,7 @@
       "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
      }
     ],
-    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya). Maliyet: 5000 GP · Ağırlık: 2 lb",
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
     "kimlerKullanamaz": "Barbarian sınıfı olmayan karakter uyumlanamaz."
    }
   },
@@ -36421,7 +36421,7 @@
       "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
      }
     ],
-    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya). Maliyet: satılmaz (yalnız Game Master ya da ganimet) · Ağırlık: 2 lb",
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
     "kimlerKullanamaz": "Barbarian sınıfı olmayan karakter uyumlanamaz."
    }
   },
@@ -36465,7 +36465,7 @@
       "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
      }
     ],
-    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya). Maliyet: 10 GP · Ağırlık: 4 lb",
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
     "kimlerKullanamaz": "Cleric sınıfı olmayan karakter uyumlanamaz."
    }
   },
@@ -36513,7 +36513,7 @@
       "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
      }
     ],
-    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya). Maliyet: 400 GP · Ağırlık: 4 lb",
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
     "kimlerKullanamaz": "Cleric sınıfı olmayan karakter uyumlanamaz."
    }
   },
@@ -36567,7 +36567,7 @@
       "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
      }
     ],
-    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya). Maliyet: 450 GP · Ağırlık: 4 lb",
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
     "kimlerKullanamaz": "Cleric sınıfı olmayan karakter uyumlanamaz."
    }
   },
@@ -36621,7 +36621,7 @@
       "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
      }
     ],
-    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya). Maliyet: 500 GP · Ağırlık: 4 lb",
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
     "kimlerKullanamaz": "Cleric sınıfı olmayan karakter uyumlanamaz."
    }
   },
@@ -36675,7 +36675,7 @@
       "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
      }
     ],
-    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya). Maliyet: 4000 GP · Ağırlık: 4 lb",
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
     "kimlerKullanamaz": "Cleric sınıfı olmayan karakter uyumlanamaz."
    }
   },
@@ -36729,7 +36729,7 @@
       "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
      }
     ],
-    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya). Maliyet: 5000 GP · Ağırlık: 4 lb",
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
     "kimlerKullanamaz": "Cleric sınıfı olmayan karakter uyumlanamaz."
    }
   },
@@ -36783,7 +36783,7 @@
       "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
      }
     ],
-    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya). Maliyet: satılmaz (yalnız Game Master ya da ganimet) · Ağırlık: 4 lb",
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
     "kimlerKullanamaz": "Cleric sınıfı olmayan karakter uyumlanamaz."
    }
   },
@@ -36837,7 +36837,7 @@
       "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
      }
     ],
-    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya). Maliyet: 10 GP · Ağırlık: 4 lb",
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
     "kimlerKullanamaz": "Wizard sınıfı olmayan karakter uyumlanamaz."
    },
    "paket": {
@@ -36919,7 +36919,7 @@
       "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
      }
     ],
-    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya). Maliyet: 400 GP · Ağırlık: 4 lb",
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
     "kimlerKullanamaz": "Wizard sınıfı olmayan karakter uyumlanamaz."
    },
    "paket": {
@@ -37007,7 +37007,7 @@
       "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
      }
     ],
-    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya). Maliyet: 450 GP · Ağırlık: 4 lb",
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
     "kimlerKullanamaz": "Wizard sınıfı olmayan karakter uyumlanamaz."
    },
    "paket": {
@@ -37095,7 +37095,7 @@
       "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
      }
     ],
-    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya). Maliyet: 500 GP · Ağırlık: 4 lb",
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
     "kimlerKullanamaz": "Wizard sınıfı olmayan karakter uyumlanamaz."
    },
    "paket": {
@@ -37183,7 +37183,7 @@
       "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
      }
     ],
-    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya). Maliyet: 4000 GP · Ağırlık: 4 lb",
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
     "kimlerKullanamaz": "Wizard sınıfı olmayan karakter uyumlanamaz."
    },
    "paket": {
@@ -37271,7 +37271,7 @@
       "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
      }
     ],
-    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya). Maliyet: 5000 GP · Ağırlık: 4 lb",
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
     "kimlerKullanamaz": "Wizard sınıfı olmayan karakter uyumlanamaz."
    },
    "paket": {
@@ -37359,7 +37359,7 @@
       "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
      }
     ],
-    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya). Maliyet: satılmaz (yalnız Game Master ya da ganimet) · Ağırlık: 4 lb",
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
     "kimlerKullanamaz": "Wizard sınıfı olmayan karakter uyumlanamaz."
    },
    "paket": {
@@ -37437,7 +37437,7 @@
       "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
      }
     ],
-    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya). Maliyet: 10 GP · Ağırlık: 0,5 lb",
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
     "kimlerKullanamaz": "Sorcerer sınıfı olmayan karakter uyumlanamaz."
    },
    "paket": {
@@ -37517,7 +37517,7 @@
       "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
      }
     ],
-    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya). Maliyet: 400 GP · Ağırlık: 0,5 lb",
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
     "kimlerKullanamaz": "Sorcerer sınıfı olmayan karakter uyumlanamaz."
    },
    "paket": {
@@ -37603,7 +37603,7 @@
       "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
      }
     ],
-    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya). Maliyet: 450 GP · Ağırlık: 0,5 lb",
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
     "kimlerKullanamaz": "Sorcerer sınıfı olmayan karakter uyumlanamaz."
    },
    "paket": {
@@ -37689,7 +37689,7 @@
       "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
      }
     ],
-    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya). Maliyet: 500 GP · Ağırlık: 0,5 lb",
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
     "kimlerKullanamaz": "Sorcerer sınıfı olmayan karakter uyumlanamaz."
    },
    "paket": {
@@ -37775,7 +37775,7 @@
       "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
      }
     ],
-    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya). Maliyet: 4000 GP · Ağırlık: 0,5 lb",
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
     "kimlerKullanamaz": "Sorcerer sınıfı olmayan karakter uyumlanamaz."
    },
    "paket": {
@@ -37861,7 +37861,7 @@
       "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
      }
     ],
-    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya). Maliyet: 5000 GP · Ağırlık: 0,5 lb",
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
     "kimlerKullanamaz": "Sorcerer sınıfı olmayan karakter uyumlanamaz."
    },
    "paket": {
@@ -37947,7 +37947,7 @@
       "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
      }
     ],
-    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya). Maliyet: satılmaz (yalnız Game Master ya da ganimet) · Ağırlık: 0,5 lb",
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
     "kimlerKullanamaz": "Sorcerer sınıfı olmayan karakter uyumlanamaz."
    },
    "paket": {
@@ -38024,7 +38024,7 @@
       "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
      }
     ],
-    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya). Maliyet: 10 GP · Ağırlık: 1 lb",
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
     "kimlerKullanamaz": "Bard sınıfı olmayan karakter uyumlanamaz."
    },
    "paket": {
@@ -38105,7 +38105,7 @@
       "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
      }
     ],
-    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya). Maliyet: 400 GP · Ağırlık: 1 lb",
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
     "kimlerKullanamaz": "Bard sınıfı olmayan karakter uyumlanamaz."
    },
    "paket": {
@@ -38192,7 +38192,7 @@
       "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
      }
     ],
-    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya). Maliyet: 450 GP · Ağırlık: 1 lb",
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
     "kimlerKullanamaz": "Bard sınıfı olmayan karakter uyumlanamaz."
    },
    "paket": {
@@ -38279,7 +38279,7 @@
       "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
      }
     ],
-    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya). Maliyet: 500 GP · Ağırlık: 1 lb",
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
     "kimlerKullanamaz": "Bard sınıfı olmayan karakter uyumlanamaz."
    },
    "paket": {
@@ -38366,7 +38366,7 @@
       "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
      }
     ],
-    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya). Maliyet: 4000 GP · Ağırlık: 1 lb",
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
     "kimlerKullanamaz": "Bard sınıfı olmayan karakter uyumlanamaz."
    },
    "paket": {
@@ -38453,7 +38453,7 @@
       "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
      }
     ],
-    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya). Maliyet: 5000 GP · Ağırlık: 1 lb",
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
     "kimlerKullanamaz": "Bard sınıfı olmayan karakter uyumlanamaz."
    },
    "paket": {
@@ -38540,7 +38540,7 @@
       "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
      }
     ],
-    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya). Maliyet: satılmaz (yalnız Game Master ya da ganimet) · Ağırlık: 1 lb",
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
     "kimlerKullanamaz": "Bard sınıfı olmayan karakter uyumlanamaz."
    },
    "paket": {
@@ -38616,7 +38616,7 @@
       "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
      }
     ],
-    "riskler": "Atıldıktan sonraki tur kullanılamaz (Extra Attack, Hazırla, fırsat saldırısı dahil); o tur başka silaha geçmek gerekir. Uyum gerektirir (en çok 3 uyumlu eşya). Maliyet: 10 GP · Ağırlık: 0,5 lb",
+    "riskler": "Atıldıktan sonraki tur kullanılamaz (Extra Attack, Hazırla, fırsat saldırısı dahil); o tur başka silaha geçmek gerekir. Uyum gerektirir (en çok 3 uyumlu eşya).",
     "kimlerKullanamaz": "Ranger sınıfı olmayan karakter uyumlanamaz."
    },
    "paket": {
@@ -38695,7 +38695,7 @@
       "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
      }
     ],
-    "riskler": "Atıldıktan sonraki tur kullanılamaz (Extra Attack, Hazırla, fırsat saldırısı dahil); o tur başka silaha geçmek gerekir. Uyum gerektirir (en çok 3 uyumlu eşya). Maliyet: 400 GP · Ağırlık: 0,5 lb",
+    "riskler": "Atıldıktan sonraki tur kullanılamaz (Extra Attack, Hazırla, fırsat saldırısı dahil); o tur başka silaha geçmek gerekir. Uyum gerektirir (en çok 3 uyumlu eşya).",
     "kimlerKullanamaz": "Ranger sınıfı olmayan karakter uyumlanamaz."
    },
    "paket": {
@@ -38780,7 +38780,7 @@
       "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
      }
     ],
-    "riskler": "Atıldıktan sonraki tur kullanılamaz (Extra Attack, Hazırla, fırsat saldırısı dahil); o tur başka silaha geçmek gerekir. Uyum gerektirir (en çok 3 uyumlu eşya). Maliyet: 450 GP · Ağırlık: 0,5 lb",
+    "riskler": "Atıldıktan sonraki tur kullanılamaz (Extra Attack, Hazırla, fırsat saldırısı dahil); o tur başka silaha geçmek gerekir. Uyum gerektirir (en çok 3 uyumlu eşya).",
     "kimlerKullanamaz": "Ranger sınıfı olmayan karakter uyumlanamaz."
    },
    "paket": {
@@ -38865,7 +38865,7 @@
       "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
      }
     ],
-    "riskler": "Atıldıktan sonraki tur kullanılamaz (Extra Attack, Hazırla, fırsat saldırısı dahil); o tur başka silaha geçmek gerekir. Uyum gerektirir (en çok 3 uyumlu eşya). Maliyet: 500 GP · Ağırlık: 0,5 lb",
+    "riskler": "Atıldıktan sonraki tur kullanılamaz (Extra Attack, Hazırla, fırsat saldırısı dahil); o tur başka silaha geçmek gerekir. Uyum gerektirir (en çok 3 uyumlu eşya).",
     "kimlerKullanamaz": "Ranger sınıfı olmayan karakter uyumlanamaz."
    },
    "paket": {
@@ -38950,7 +38950,7 @@
       "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
      }
     ],
-    "riskler": "Atıldıktan sonraki tur kullanılamaz (Extra Attack, Hazırla, fırsat saldırısı dahil); o tur başka silaha geçmek gerekir. Uyum gerektirir (en çok 3 uyumlu eşya). Maliyet: 4000 GP · Ağırlık: 0,5 lb",
+    "riskler": "Atıldıktan sonraki tur kullanılamaz (Extra Attack, Hazırla, fırsat saldırısı dahil); o tur başka silaha geçmek gerekir. Uyum gerektirir (en çok 3 uyumlu eşya).",
     "kimlerKullanamaz": "Ranger sınıfı olmayan karakter uyumlanamaz."
    },
    "paket": {
@@ -39035,7 +39035,7 @@
       "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
      }
     ],
-    "riskler": "Atıldıktan sonraki tur kullanılamaz (Extra Attack, Hazırla, fırsat saldırısı dahil); o tur başka silaha geçmek gerekir. Uyum gerektirir (en çok 3 uyumlu eşya). Maliyet: 5000 GP · Ağırlık: 0,5 lb",
+    "riskler": "Atıldıktan sonraki tur kullanılamaz (Extra Attack, Hazırla, fırsat saldırısı dahil); o tur başka silaha geçmek gerekir. Uyum gerektirir (en çok 3 uyumlu eşya).",
     "kimlerKullanamaz": "Ranger sınıfı olmayan karakter uyumlanamaz."
    },
    "paket": {
@@ -39120,7 +39120,7 @@
       "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
      }
     ],
-    "riskler": "Atıldıktan sonraki tur kullanılamaz (Extra Attack, Hazırla, fırsat saldırısı dahil); o tur başka silaha geçmek gerekir. Uyum gerektirir (en çok 3 uyumlu eşya). Maliyet: satılmaz (yalnız Game Master ya da ganimet) · Ağırlık: 0,5 lb",
+    "riskler": "Atıldıktan sonraki tur kullanılamaz (Extra Attack, Hazırla, fırsat saldırısı dahil); o tur başka silaha geçmek gerekir. Uyum gerektirir (en çok 3 uyumlu eşya).",
     "kimlerKullanamaz": "Ranger sınıfı olmayan karakter uyumlanamaz."
    },
    "paket": {
@@ -39189,7 +39189,7 @@
       "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
      }
     ],
-    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya). Maliyet: 10 GP · Ağırlık: 2 lb",
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
     "kimlerKullanamaz": "Monk sınıfı olmayan karakter uyumlanamaz."
    }
   },
@@ -39241,7 +39241,7 @@
       "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
      }
     ],
-    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya). Maliyet: 400 GP · Ağırlık: 2 lb",
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
     "kimlerKullanamaz": "Monk sınıfı olmayan karakter uyumlanamaz."
    }
   },
@@ -39299,7 +39299,7 @@
       "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
      }
     ],
-    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya). Maliyet: 450 GP · Ağırlık: 2 lb",
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
     "kimlerKullanamaz": "Monk sınıfı olmayan karakter uyumlanamaz."
    }
   },
@@ -39357,7 +39357,7 @@
       "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
      }
     ],
-    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya). Maliyet: 500 GP · Ağırlık: 2 lb",
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
     "kimlerKullanamaz": "Monk sınıfı olmayan karakter uyumlanamaz."
    }
   },
@@ -39415,7 +39415,7 @@
       "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
      }
     ],
-    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya). Maliyet: 4000 GP · Ağırlık: 2 lb",
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
     "kimlerKullanamaz": "Monk sınıfı olmayan karakter uyumlanamaz."
    }
   },
@@ -39473,7 +39473,7 @@
       "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
      }
     ],
-    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya). Maliyet: 5000 GP · Ağırlık: 2 lb",
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
     "kimlerKullanamaz": "Monk sınıfı olmayan karakter uyumlanamaz."
    }
   },
@@ -39531,7 +39531,7 @@
       "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
      }
     ],
-    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya). Maliyet: satılmaz (yalnız Game Master ya da ganimet) · Ağırlık: 2 lb",
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
     "kimlerKullanamaz": "Monk sınıfı olmayan karakter uyumlanamaz."
    }
   },
@@ -39578,7 +39578,7 @@
       "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
      }
     ],
-    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya). Maliyet: 10 GP · Ağırlık: 3 lb",
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
     "kimlerKullanamaz": "Rogue sınıfı olmayan karakter uyumlanamaz."
    }
   },
@@ -39629,7 +39629,7 @@
       "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
      }
     ],
-    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya). Maliyet: 400 GP · Ağırlık: 3 lb",
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
     "kimlerKullanamaz": "Rogue sınıfı olmayan karakter uyumlanamaz."
    }
   },
@@ -39686,7 +39686,7 @@
       "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
      }
     ],
-    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya). Maliyet: 450 GP · Ağırlık: 3 lb",
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
     "kimlerKullanamaz": "Rogue sınıfı olmayan karakter uyumlanamaz."
    }
   },
@@ -39743,7 +39743,7 @@
       "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
      }
     ],
-    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya). Maliyet: 500 GP · Ağırlık: 3 lb",
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
     "kimlerKullanamaz": "Rogue sınıfı olmayan karakter uyumlanamaz."
    }
   },
@@ -39800,7 +39800,7 @@
       "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
      }
     ],
-    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya). Maliyet: 4000 GP · Ağırlık: 3 lb",
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
     "kimlerKullanamaz": "Rogue sınıfı olmayan karakter uyumlanamaz."
    }
   },
@@ -39857,7 +39857,7 @@
       "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
      }
     ],
-    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya). Maliyet: 5000 GP · Ağırlık: 3 lb",
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
     "kimlerKullanamaz": "Rogue sınıfı olmayan karakter uyumlanamaz."
    }
   },
@@ -39914,7 +39914,7 @@
       "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
      }
     ],
-    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya). Maliyet: satılmaz (yalnız Game Master ya da ganimet) · Ağırlık: 3 lb",
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
     "kimlerKullanamaz": "Rogue sınıfı olmayan karakter uyumlanamaz."
    }
   },
@@ -39968,7 +39968,7 @@
       "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
      }
     ],
-    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya). Maliyet: 10 GP · Ağırlık: 2 lb",
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
     "kimlerKullanamaz": "Druid sınıfı olmayan karakter uyumlanamaz."
    },
    "paket": {
@@ -40044,7 +40044,7 @@
       "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
      }
     ],
-    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya). Maliyet: 400 GP · Ağırlık: 2 lb",
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
     "kimlerKullanamaz": "Druid sınıfı olmayan karakter uyumlanamaz."
    },
    "paket": {
@@ -40126,7 +40126,7 @@
       "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
      }
     ],
-    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya). Maliyet: 450 GP · Ağırlık: 2 lb",
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
     "kimlerKullanamaz": "Druid sınıfı olmayan karakter uyumlanamaz."
    },
    "paket": {
@@ -40208,7 +40208,7 @@
       "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
      }
     ],
-    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya). Maliyet: 500 GP · Ağırlık: 2 lb",
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
     "kimlerKullanamaz": "Druid sınıfı olmayan karakter uyumlanamaz."
    },
    "paket": {
@@ -40290,7 +40290,7 @@
       "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
      }
     ],
-    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya). Maliyet: 4000 GP · Ağırlık: 2 lb",
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
     "kimlerKullanamaz": "Druid sınıfı olmayan karakter uyumlanamaz."
    },
    "paket": {
@@ -40372,7 +40372,7 @@
       "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
      }
     ],
-    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya). Maliyet: 5000 GP · Ağırlık: 2 lb",
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
     "kimlerKullanamaz": "Druid sınıfı olmayan karakter uyumlanamaz."
    },
    "paket": {
@@ -40454,7 +40454,7 @@
       "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
      }
     ],
-    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya). Maliyet: satılmaz (yalnız Game Master ya da ganimet) · Ağırlık: 2 lb",
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
     "kimlerKullanamaz": "Druid sınıfı olmayan karakter uyumlanamaz."
    },
    "paket": {
@@ -40527,7 +40527,7 @@
       "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
      }
     ],
-    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya). Maliyet: 10 GP · Ağırlık: 2 lb",
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
     "kimlerKullanamaz": "Warlock sınıfı olmayan karakter uyumlanamaz. Warlock Rapier'de yetkin değildir; yetkinlik Pact of the Blade ile bu kılıcı pakt silahı seçmekten gelir."
    },
    "paket": {
@@ -40608,7 +40608,7 @@
       "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
      }
     ],
-    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya). Maliyet: 400 GP · Ağırlık: 2 lb",
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
     "kimlerKullanamaz": "Warlock sınıfı olmayan karakter uyumlanamaz. Warlock Rapier'de yetkin değildir; yetkinlik Pact of the Blade ile bu kılıcı pakt silahı seçmekten gelir."
    },
    "paket": {
@@ -40695,7 +40695,7 @@
       "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
      }
     ],
-    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya). Maliyet: 450 GP · Ağırlık: 2 lb",
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
     "kimlerKullanamaz": "Warlock sınıfı olmayan karakter uyumlanamaz. Warlock Rapier'de yetkin değildir; yetkinlik Pact of the Blade ile bu kılıcı pakt silahı seçmekten gelir."
    },
    "paket": {
@@ -40782,7 +40782,7 @@
       "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
      }
     ],
-    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya). Maliyet: 500 GP · Ağırlık: 2 lb",
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
     "kimlerKullanamaz": "Warlock sınıfı olmayan karakter uyumlanamaz. Warlock Rapier'de yetkin değildir; yetkinlik Pact of the Blade ile bu kılıcı pakt silahı seçmekten gelir."
    },
    "paket": {
@@ -40869,7 +40869,7 @@
       "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
      }
     ],
-    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya). Maliyet: 4000 GP · Ağırlık: 2 lb",
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
     "kimlerKullanamaz": "Warlock sınıfı olmayan karakter uyumlanamaz. Warlock Rapier'de yetkin değildir; yetkinlik Pact of the Blade ile bu kılıcı pakt silahı seçmekten gelir."
    },
    "paket": {
@@ -40956,7 +40956,7 @@
       "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
      }
     ],
-    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya). Maliyet: 5000 GP · Ağırlık: 2 lb",
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
     "kimlerKullanamaz": "Warlock sınıfı olmayan karakter uyumlanamaz. Warlock Rapier'de yetkin değildir; yetkinlik Pact of the Blade ile bu kılıcı pakt silahı seçmekten gelir."
    },
    "paket": {
@@ -41043,7 +41043,7 @@
       "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
      }
     ],
-    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya). Maliyet: satılmaz (yalnız Game Master ya da ganimet) · Ağırlık: 2 lb",
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
     "kimlerKullanamaz": "Warlock sınıfı olmayan karakter uyumlanamaz. Warlock Rapier'de yetkin değildir; yetkinlik Pact of the Blade ile bu kılıcı pakt silahı seçmekten gelir."
    },
    "paket": {

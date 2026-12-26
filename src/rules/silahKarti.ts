@@ -4,6 +4,7 @@
  * yeteneği. Kural değil okuma: savaş `create.ts` ve `paket/core.ts` ile kurar; eşitliği `src/battle/kartSavas.test.ts` denetler. Saf.
  */
 import { weapons, type Item, type Weapon } from '../data';
+import kartVerisi from '../../data/esya-tur-adi.json';
 import surum from '../../data/kural-surumu.json';
 
 type Ilkel = Record<string, unknown>;
@@ -27,7 +28,15 @@ export function esyaIlkelleri(it: Item): Ilkel[] {
     .filter((p) => (typeof p.surumMin !== 'number' || p.surumMin <= surum.surum) && (typeof p.surumMax !== 'number' || p.surumMax >= surum.surum));
 }
 
+/** Kartın sözü oyundan ayrı olan silahlar (KATALOG-TAM'a dek): kart oyuna uydurulmaz. */
+export const KART_SOZU = kartVerisi.soz as unknown as Record<string, Partial<Pick<SilahKarti, 'zar' | 'erisimFt' | 'menzil' | 'doner'>>>;
+
 export function silahKarti(it: Item, taban: string): SilahKarti | null {
+  const k = savastaki(it, taban);
+  return k && { ...k, ...KART_SOZU[it.id] };
+}
+/** Silahın savaştaki değerleri. */
+export function savastaki(it: Item, taban: string): SilahKarti | null {
   const w = weapons.find((x) => x.name === taban);
   if (!w) return null;
   const f = it.ikiForm;
