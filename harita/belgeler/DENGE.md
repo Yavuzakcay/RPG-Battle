@@ -2,6 +2,64 @@
 
 5. seviye 5 kişilik parti (Bor, Mira, Tavi, Sela, Kael), her senaryo 200 savaş, tohum 1–200, iki taraf da yapay zekâ ile. Komut: `npm run sim -- 200`. Hedef: parti galibiyeti %60–80. Canavar sayıları ve değerleri değiştirilmedi.
 
+## Not: AKIN-20 PR 1 (2026-12-26, kural sürümü 202) — tablo akınlarının ilk ölçümü: aynı zorlukta biyomdan biyoma çok değişiyor, Şehir Kâbus neredeyse hiç bitmiyor ⚠
+
+**Ne ölçüldü:** 200 tablo akınından bant × zorluk başına iki örnek (40 akın), 30'ar koşu, iki tarafı da yapay zekâ oynuyor. Parti `boss-hedef` (Fighter, Cleric, Wizard, Rogue; 9. seviyeye dek `a2-klasik` ile aynı, üstünde verisi tam). Seviye, bandın referans seviyesi: Kolay 2., Normal ve Zor 3., Kâbus 4. seviyesi. Listeler ölçüme göre **ayarlanmadı** (kullanıcı kararı); tam ölçüm sonra birlikte yapılacak.
+
+Komut: `npm run sim:akin -- 30 --akin ornek` (biyomlar zorluğa göre sabit: Kolay Orman ve Yeraltı, Normal Buzul ve Volkan, Zor Dağ ve Kale, Kâbus Bataklık ve Şehir). Ölçüm #302'den (kural sürümü 203) önceki kurallarla yapıldı; 203 büyü direnci olan efsanevi düşmanları biraz güçlendirir, 17–20 satırları biraz daha düşebilir.
+
+**Sonuç** (30 koşuda standart hata en çok ±9 puan; hedefler Karışık'ınkiler: Kolay ≈%70, Normal ≈%45, Zor ≈%20):
+
+- **Kolay:** 1–16'da genelde kolay (%70–100). Yeraltı 13–16 (%30) ve 17–20 (%10) zor; ikisinde de koşu finalde bitiyor.
+- **Normal:** Buzul %0 ile %100 arasında. 17–20'de iki örnek de %0.
+- **Zor:** 5–8, 13–16 ve 17–20 bantlarında %0–13. Kale 1–4 (%73) ve 9–12 (%53) hedefin çok üstünde.
+- **Kâbus:** Şehir %0–23; 17–20'de koşuların yarıdan çoğu ilk savaşta bitiyor (2 Sigmyr + Sigmlet, küçük Taverna haritası). Bataklık 5–16'da %47–57 ile aynı bantların Zor'undan genelde kolay.
+- **Kayıp hep finalde değil:** 40 örneğin 21'inde en çok kaybedilen yer bir ara savaş, 17'sinde final. En belirgini Buzul 17–20 Normal: koşuların 21'i üçüncü savaşta (Lore sfenksi + 4 Deva) bitti.
+- **Görev:** başarısız (masum öldü) hiç olmadı. "Yapılmadı" çoğunlukla ulaşma ve taşıma görevlerinde: yapay zekâ hedefe gitmeden düşmanı bitiriyor; insan partisi için ölçü değil.
+
+| Bant | Zorluk | Akın | Sv | Bitirme | Kazanılan savaş | En çok kaybedilen yer | Görev: tamam / yapılmadı / savaş kaybedildi |
+|---|---|---|---:|---:|---:|---|---:|
+| 1–4 | Kolay | Orman: Vahşi Orman | 2 | %83 | 5,7 / 6 | 5. savaş: 3 | 29 / 1 / 0 |
+| 1–4 | Kolay | Yeraltı: Mağara Haşereleri | 2 | %70 | 5,5 / 6 | 5. savaş: 5 | 0 / 30 / 0 |
+| 1–4 | Normal | Buzul: Yeti İzleri | 3 | %100 | 4,0 / 4 | — | 30 / 0 / 0 |
+| 1–4 | Normal | Volkan: Cehennem Tazıları | 3 | %20 | 4,9 / 6 | 6. savaş (final): 19 | 29 / 0 / 1 |
+| 1–4 | Zor | Dağ: Dağ Kedileri | 3 | %20 | 3,4 / 5 | 4. savaş: 24 | 14 / 16 / 0 |
+| 1–4 | Zor | Kale: Canlı Zırhlar | 3 | %73 | 4,7 / 5 | 5. savaş (final): 8 | 30 / 0 / 0 |
+| 1–4 | Kâbus | Bataklık: Boğan Sarmaşıklar | 4 | %0 | 2,9 / 4 | 4. savaş (final): 27 | 25 / 2 / 3 |
+| 1–4 | Kâbus | Şehir: Gece Konukları | 4 | %3 | 1,4 / 5 | 2. savaş: 22 | 30 / 0 / 0 |
+| 5–8 | Kolay | Orman: Dolunay | 6 | %80 | 5,6 / 6 | 6. savaş (final): 3 | 29 / 0 / 0 |
+| 5–8 | Kolay | Yeraltı: Kemik Yılanı | 6 | %100 | 6,0 / 6 | — | 30 / 0 / 0 |
+| 5–8 | Normal | Buzul: Beyaz Ejder Yuvası | 7 | %0 | 2,5 / 4 | 4. savaş (final): 16 | 3 / 13 / 12 |
+| 5–8 | Normal | Volkan: Volkan Dinozorları | 7 | %70 | 5,5 / 6 | 5. savaş: 7 | 6 / 24 / 0 |
+| 5–8 | Zor | Dağ: Taşa Çevirenler | 7 | %13 | 3,4 / 5 | 5. savaş (final): 12 | 1 / 22 / 7 |
+| 5–8 | Zor | Kale: Gümüş Ejder Yuvası | 7 | %0 | 2,3 / 5 | 3. savaş: 14 | 26 / 0 / 0 |
+| 5–8 | Kâbus | Bataklık: Batak Yayını | 8 | %53 | 2,9 / 4 | 2. savaş: 9 | 2 / 19 / 9 |
+| 5–8 | Kâbus | Şehir: Demirci Golemleri | 8 | %23 | 3,6 / 5 | 5. savaş (final): 16 | 24 / 0 / 0 |
+| 9–12 | Kolay | Orman: Kamp Ateşi | 10 | %97 | 5,9 / 6 | 5. savaş: 1 | 5 / 25 / 0 |
+| 9–12 | Kolay | Yeraltı: Behir İni | 10 | %97 | 6,0 / 6 | 6. savaş (final): 1 | 8 / 22 / 0 |
+| 9–12 | Normal | Buzul: Efsunlu Buzul | 11 | %33 | 2,1 / 4 | 2. savaş: 16 | 10 / 0 / 4 |
+| 9–12 | Normal | Volkan: Efreeti Sarayı | 11 | %67 | 5,7 / 6 | 6. savaş (final): 10 | 30 / 0 / 0 |
+| 9–12 | Zor | Dağ: Dağ Devleri | 11 | %17 | 3,1 / 5 | 3. savaş: 11 | 30 / 0 / 0 |
+| 9–12 | Zor | Kale: Aç Taht | 11 | %53 | 3,6 / 5 | 2. savaş: 7 | 21 / 0 / 2 |
+| 9–12 | Kâbus | Bataklık: Sisli Gece | 12 | %57 | 3,2 / 4 | 4. savaş (final): 6 | 30 / 0 / 0 |
+| 9–12 | Kâbus | Şehir: Lanetli Kadı | 12 | %0 | 1,3 / 5 | 2. savaş: 25 | 4 / 0 / 1 |
+| 13–16 | Kolay | Orman: Pullu Orman | 14 | %90 | 5,9 / 6 | 6. savaş (final): 3 | 30 / 0 / 0 |
+| 13–16 | Kolay | Yeraltı: Yeraltı Büyücüleri | 14 | %30 | 5,0 / 6 | 6. savaş (final): 17 | 19 / 11 / 0 |
+| 13–16 | Normal | Buzul: Tapınak Golemleri | 15 | %73 | 3,5 / 4 | 3. savaş: 7 | 11 / 12 / 7 |
+| 13–16 | Normal | Volkan: Tapınak Muhafızları | 15 | %43 | 4,5 / 6 | 4. savaş: 12 | 4 / 44 / 12 |
+| 13–16 | Zor | Dağ: Demir Muhafızlar | 15 | %10 | 3,0 / 5 | 5. savaş (final): 15 | 19 / 0 / 2 |
+| 13–16 | Zor | Kale: Göksel Yargı | 15 | %3 | 1,9 / 5 | 2. savaş: 19 | 9 / 0 / 2 |
+| 13–16 | Kâbus | Bataklık: Asit Mührü | 16 | %47 | 2,8 / 4 | 2. savaş: 10 | 20 / 0 / 0 |
+| 13–16 | Kâbus | Şehir: Psişik Mührü | 16 | %0 | 2,2 / 5 | 3. savaş: 23 | 29 / 0 / 1 |
+| 17–20 | Kolay | Orman: Kadim Yeşil | 18 | %50 | 4,8 / 6 | 6. savaş (final): 8 | 23 / 0 / 0 |
+| 17–20 | Kolay | Yeraltı: Nekrotik Mührü | 18 | %10 | 5,1 / 6 | 6. savaş (final): 26 | 30 / 0 / 0 |
+| 17–20 | Normal | Buzul: Kar Meleği | 19 | %0 | 2,3 / 4 | 3. savaş: 21 | 30 / 0 / 0 |
+| 17–20 | Normal | Volkan: Şafak Meleği | 19 | %0 | 3,5 / 6 | 3. savaş: 9 | 30 / 0 / 0 |
+| 17–20 | Zor | Dağ: Savaş Meleği | 19 | %0 | 2,9 / 5 | 5. savaş (final): 14 | 30 / 0 / 0 |
+| 17–20 | Zor | Kale: Kibir İblisi | 19 | %7 | 4,0 / 5 | 5. savaş (final): 27 | 29 / 0 / 0 |
+| 17–20 | Kâbus | Bataklık: Alfa Hattı | 20 | %17 | 2,3 / 4 | 2. savaş: 11 | 2 / 17 / 11 |
+| 17–20 | Kâbus | Şehir: Sigma Hattı | 20 | %0 | 0,4 / 5 | 1. savaş: 18 | 0 / 0 / 0 |
+
 ## Not: METIN-DUZELT PR C (2026-12-25, kural sürümü 203) — 26 efsanevi düşman büyüye karşı biraz dayanıklı; ölçülmedi
 
 **Ne değişti:** Magic Resistance (ya da başka bir avantaj) ile Legendary Resistance'ı birlikte taşıyan yaratık önce avantajlı zarını atıyor, o da tutmazsa hakkını harcıyor. 202 ve altında avantaj ancak haklar bitince geliyordu.
