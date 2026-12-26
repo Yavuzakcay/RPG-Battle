@@ -736,7 +736,7 @@ export const TR_EXTRA = {
       },
       // Görev KATALOG-GUC-TAM D: mühür taşı yuvaları.
       sockets: 'Yuvalar', socketsSum: (n: number, max: number) => `${n}/${max} taş`, socketEmpty: 'Boş yuva', socketSlot: (i: number) => `Yuva ${i}`,
-      socketTier: (t: number) => `kademe ${t}`, socketPermanent: 'kalıcı kaynaşma (sökülemez)', socketWeapon: 'silah yuvası: taş bu silahın isabetine ek hasar verir', socketNone: 'Yuva taşıyan zırh, kalkan, cübbe ya da sınıf silahı yok.', socketInfo: 'Mühür taşı yuvaya takılınca etkisini zırhı giyene verir; yuvada olmayan taş etkisizdir. Sv.1 zırh ve kalkana, Sv.2 nadir ve üstü zırh/kalkan/cübbeye, Sv.3 yalnız Kaltakkıran\'ın Paladin Zırhı ve Koruyucu Ejderha Mührü\'ne. Sınıf silahında (L3 ve üstü) taş savunma vermez, silahın isabetine kendi türünden ek hasar verir; L7 İlkel Element Taşı alır. Bir taş tek yuvada durur.',
+      socketTier: (t: number) => `kademe ${t}`, socketPermanent: 'kalıcı kaynaşma (sökülemez)', socketWeapon: 'silah yuvası: taş bu silahın isabetine ek hasar verir', socketNone: 'Yuva taşıyan zırh, kalkan, cübbe ya da sınıf silahı yok.', socketInfo: 'Mühür taşı yuvaya takılınca etkisini zırhı giyene verir; yuvada olmayan taş etkisizdir. Sv.1 zırh ve kalkana, Sv.2 nadir ve üstü zırh/kalkan/cübbeye, Sv.3 yalnız Kaltakkıran\'ın Paladin Zırhı ve Koruyucu Ejderha Mührü\'ne. Sınıf silahında (L3 ve üstü) taş savunma vermez, silahın isabetine kendi türünden ek hasar verir. Kalkan ailesinde (L3 ve üstü) taş savunma verir. İkisinin de L7\'si İlkel Element Taşı alır. Bir taş tek yuvada durur.',
       itemResist: (n: number) => `${n}. direnç`, itemBase: 'Türü', itemBasePick: 'Seç', bag: 'Çantada', bagNote: 'Taşınıyor, etkisi yok', equip: 'Kuşan', unequip: 'Çıkar', gearFold: 'Kuşandıkları', nothingWorn: 'Zırh, kalkan ya da silah yok.',
       equipNamed: (n: string) => `${n}: kuşan`, toBag: (n: string) => `${n}: çıkar ve çantaya koy`,
       // Görev KUSANMA PR 2: silah ve zırh listelerindeki büyülü bölüm.
@@ -2349,7 +2349,7 @@ export const TR_EXTRA = {
     govde: { title: 'Gövde görünümü', level: (n: number) => `L${n}`, alt: (n: number) => `L${n} gövde ikonu` },
     /** Görev YADIGAR-IKON: alt sınıf yadigârı (yalnız görünüm; etkisi Serüven aşamasında). */
     yadigar: { title: 'Yadigâr', own: 'Alt sınıf eşyan', note: 'Güç vermez; ağırlığı yok, uyum ve eşya hakkı harcamaz.', staff: 'Öğretinin asası.',
-      /** ALT-SINIF-ESYA: silah ya da kalkan biçimli yadigâr. */ shape: (w: string) => `Taşıdığın ${w} bu adla ve bu ikonla görünür.`, sword: 'ilk tek elli kılıç' },
+      /** ALT-SINIF-ESYA: silah ya da kalkan biçimli yadigâr. */ shape: (w: string) => `Taşıdığın ${w} bu adla ve bu ikonla görünür.`, buyur: (w: string) => `Taşıdığın ${w} bu adla görünür; çizimi seviyeyle büyür, 17. seviyede bu hâlini alır.`, sword: 'ilk tek elli kılıç' },
     noDesc: 'Türkçe açıklama henüz yok.',
     monsterSummary: (size: string, type: string, cr: string, ac: number, hp: number) => `${size} ${type}; CR ${cr}, AC ${ac}, ${hp} HP.`,
     /** KATALOG-F2: katalog canavarının hız türleri ve haritadaki kaplaması (altıgen). */

@@ -550,7 +550,7 @@ export const en: Strings = {
     status: { calisir: 'works', kismi: 'partial', planli: 'planned', hikaye: 'story', calismiyor: 'not working' } as Record<string, string>,
     govde: { title: 'Body appearance', level: (n: number) => `L${n}`, alt: (n: number) => `L${n} body icon` },
     yadigar: { title: 'Relic', own: 'Your subclass items', note: 'Grants no power; it has no weight and uses no attunement or item allowance.', staff: 'The staff of this doctrine.',
-      shape: (w) => `The ${w} you carry appears with this name and icon.`, sword: 'first one-handed sword' },
+      shape: (w) => `The ${w} you carry appears with this name and icon.`, buyur: (w) => `The ${w} you carry appears with this name; its art grows with your level and reaches this form at level 17.`, sword: 'first one-handed sword' },
     noDesc: 'No Turkish description yet.',
     monsterSummary: (size: string, type: string, cr: string, ac: number, hp: number) => `${size} ${type}; CR ${cr}, AC ${ac}, ${hp} HP.`,
     /** KATALOG-F2: catalog monster speed kinds and map footprint (hexes). */
@@ -1040,7 +1040,7 @@ export const en: Strings = {
         gorunum: 'Weapons and armor shown', benim: 'Ones I can use', hepsi: 'All',
       },
       sockets: 'Sockets', socketsSum: (n: number, max: number) => `${n}/${max} stones`, socketEmpty: 'Empty socket', socketSlot: (i: number) => `Socket ${i}`,
-      socketTier: (t: number) => `tier ${t}`, socketPermanent: 'permanent fusion (cannot be removed)', socketWeapon: 'weapon socket: the stone adds damage to this weapon\'s hits', socketNone: 'No armor, shield, robe or class weapon with sockets.', socketInfo: 'A seal stone grants its effect to the wearer only while set in a socket; a loose stone does nothing. Tier 1 goes into armor and shields, tier 2 into rare or better armor/shields/robes, tier 3 only into Kaltakkiran\'s Paladin Armor and the Guardian Dragon Sigil. In a class weapon (L3 and up) the stone gives no defence but adds its own damage type to the weapon\'s hits; L7 takes a Primal Elemental Stone. A stone sits in one socket only.',
+      socketTier: (t: number) => `tier ${t}`, socketPermanent: 'permanent fusion (cannot be removed)', socketWeapon: 'weapon socket: the stone adds damage to this weapon\'s hits', socketNone: 'No armor, shield, robe or class weapon with sockets.', socketInfo: 'A seal stone grants its effect to the wearer only while set in a socket; a loose stone does nothing. Tier 1 goes into armor and shields, tier 2 into rare or better armor/shields/robes, tier 3 only into Kaltakkiran\'s Paladin Armor and the Guardian Dragon Sigil. In a class weapon (L3 and up) the stone gives no defence but adds its own damage type to the weapon\'s hits. In the shield family (L3 and up) the stone gives its defence. L7 of either takes a Primal Elemental Stone. A stone sits in one socket only.',
       itemResist: (n: number) => `Resistance ${n}`, itemBase: 'Type', itemBasePick: 'Choose', bag: 'In the backpack', bagNote: 'Carried, no effect', equip: 'Equip', unequip: 'Take off', gearFold: 'Equipped', nothingWorn: 'No armor, shield or weapon.',
       equipNamed: (n: string) => `${n}: equip`, toBag: (n: string) => `${n}: take off and put in the bag`,
       itemInfo: (ad: string): string => `${ad}: details`, magicPart: 'Magic', magicNone: 'No magic item matches these filters.', baseFilter: 'Base type', tierFilter: 'Rarity', basePickLater: 'your choice of type, picked after adding', showMore: (n: number) => `Show more (${n})`,

@@ -2,19 +2,22 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
-## ALT-SINIF-ESYA: alt sınıfın yadigârı, silahı ve zırh görünümü hazır gelir (2026-12-26; kural, kayıt ve oda sürümü aynı)
+## ALT-SINIF-ESYA: alt sınıfın yadigârı, silahı, kalkanı ve zırh görünümü hazır gelir (2026-12-26; kural, kayıt ve oda sürümü aynı)
 
 - **Yadigâr kayda yazılmaz**, alt sınıftan türer: eski karakterde de vardır, alt sınıfla değişir. Alt sınıf 3. seviyede açıldığı için 1–2. seviyede bölüm çizilmez; çoklu sınıfta her alt sınıfınki görünür.
-- **Silah ya da kalkan biçimli yadigâr** taşınan ilk uygun eşyanın adı ve ikonu olur; zar ve hasar aynı, altında gerçek adı yazar. Kendi adı olan büyülü eşya değişmez.
-- **Sınıf silahı** "Büyülü eşyalarla" açıkken önerilir (yeni karakterde açık gelir, Donanım'da kapatılır). Yerini aldığı düz silah listeden çıkar; yan silah ve yadigâr silahı kalır. Oyuncu bir silahı değiştirdiyse öneri seviye atlayınca da dokunmaz.
-- **Önerilmeyenler (31 alt sınıf):** Fighter 11 ve Paladin 10 (önerilen donanım kalkanlı ya da yaylı, aileleri iki elli mızrak ve kılıç), Warlock 10 (Pakt Kılıcı yalnız Pact of the Blade ile; önerilen Invocation'larda bu yalnız Kargışçı'da var).
-- **Keskin Ezgi Kılıcı** önerilen donanıma konmadı; karakter tek elli kılıç taşırsa görünür, sınıf asası önerilir.
-- **Varis Yolu** kalkanlı donanım önerisi aldı (Ata Kalkanı).
-- **Zırh çizimi** evrelerinde L6 ve L7'nin alt sınıfa özel çizimi olmayan alt sınıf sınıfın genel çizimini kullanır.
-- **Hazır 30:** 15 karakter sınıf silahına geçti. Silahını koruyan 15: balta, çekiç, yay, kılıç ve çift silah tipleri ile paktı olmayan iki warlock. Geçenlerde sınıf silahı nadirliğinin ilk eşyası sayılır; toplam eşya sayısı aynı kaldı, uyum sınırı için birkaç uyumlu eşya uyumsuzla değişti.
-- **Weapon Mastery önerisi** hak yetmeyince önce sınıf silahına, sonra listenin ilk silahına gider (eskiden veri sırasıydı: Paladin'de Longsword yerine Javelin çıkıyordu).
-- Kâğıttan kurulan düşman ve boss bu görünümü almaz.
-- Test `src/screens/altSinifEsya.test.tsx` (121 alt sınıf × 3, 5, 11, 20. seviye). Denge ölçülmedi.
+- **Silah ya da kalkan biçimli yadigâr** taşınan ilk uygun eşyanın adı ve ikonu olur; zar ve hasar aynı, altında gerçek türü yazar. Kendi adı olan büyülü eşya değişmez.
+- **Beş yeni silah ailesi** (kullanıcının listesi): tek elli kılıç (Longsword; Fighter, Paladin, Bard, Cleric), ninja yıldızı (Dart, 1d6, turda her saldırıda; Fighter), bilek bıçağı ve kristal hançer (Dagger; Rogue), meç (Rapier; Rogue, çizimi pakt kılıcının). Düzen on iki aileyle aynı.
+- **Kalkan ailesi** (`knight-shield`): sınıf şartı yok, eğitim şart; evre 5'ten sonra uyum. Güçler var olan iki katalog kalkanınkiyle aynı ilkeller; o iki kalkan aynen durur. Yük aile anahtarlı: evre 5 → 6'da harcanan yük taşınır, evre 7'nin yükü ayrı. İlkel taş kalkan yuvasında türüne bağışıklık verir (zırh türü aile daha önce yoktu, etkilenen eşya yok). Eğitimsiz karakter büyülü eki de alamaz; öbür büyülü kalkanlarda ek eskisi gibi kalır.
+- **Alt sınıfın silahı** (`ozel`): başka aile, sıralı eşyalar (İnfazcı palaları, Demirci çekiçleri, Dalgıç zıpkını ve üç dişlisi, Keskinlik katanaları) ya da hiç. Kapıya, yetkinliğe, eşya sayısına ya da uyuma takılan önerilmez, düz silah kalır. Kılıç ve kalkan birlikte önerilince evreler ayrı tablodan (`kalkanli`); yadigâr kalkanı olan alt sınıfta kalkan ailesi önerilmez.
+- **Yetkinlik eklenmedi:** Keskinlik Longsword ve Katana'da yetkin değil: Scimitar. Kılıç Şarkısı hiçbir tek elli savaş kılıcında yetkin değil: kılıç önerilmez, oyuncu alırsa Keskin Ezgi Kılıcı görünür.
+- **Pact of the Blade** önerilen Invocation'larda Eldritch Blast'i güçlendirenlerden sonra; Astrolog, Paradoks ve Muhterem hariç.
+- **Dövüş stili ve ustalık önerisi** asıl silaha uyar (iki elli: Great Weapon Fighting, menzilli: Archery, tek elli: Defense). Kalkan takılınca iki elli silah çantaya iner ve nedeni yazılır.
+- **Asa:** yadigâr asa adını baştan taşır, çizimi Büyücü Asası evreleriyle büyür, 17. seviyede ve evre 7'de kendi çizimi. Beş asa baştan kendi çizimiyle.
+- **Zırh çizimi** evrelerinde L6 ve L7'nin alt sınıfa özel çizimi olmayan alt sınıf sınıfın genel çizimini kullanır. Kâğıttan kurulan düşman ve boss bu görünümü almaz.
+- **Hazır karakterler 32:** Sessiz Ecel ve Pehlivan eklendi (Pehlivan alt sınıfı Büyüyen Dev'le ortak, bilerek). Kalkanlı Paladin kalkanı, öbür kılıçlılar kılıcı önce alır; Kalkanlı Paladin'in AC'si 5. seviyede 21, 11'de 24 (aynı), 17'de 26 yerine 25 (uyum sınırı yüzünden Ring of Protection çıktı).
+- **Bilinen:** hiçbir ailenin 7. evresi Akın ödül havuzunda yok (fiyatı olmayan eşya havuza girmez; eski aileler de böyle). Kural değiştirilmedi.
+- Testler `src/screens/altSinifEsya.test.tsx` (121 alt sınıf × 1, 3, 5, 11, 17, 20), `src/battle/kalkanAile.test.ts`. Denge ölçülmedi.
+
 ## YOLDAS-DUDUK: yoldaş düdükle çağrılır (2026-12-26; kural sürümü 215, kayıt 47, oda protokolü aynı)
 
 - **Yoldaş savaşa kendiliğinden gelmez.** 16 düdük (SRD Figurine of Wondrous Power kalıbı, uyum istemez, her sınıf kullanır): genel beş düdük CR sınırıyla (1/2, 2, 4, 6, sınırsız) 90 hayvan ve 50 füzyon; beş taş ejderha hattı; Chromatic ve Metallic Whistle; dört tek yaratık. Evre seviyeleri 5, 10, 15, 20; tek yaratıklar 20.

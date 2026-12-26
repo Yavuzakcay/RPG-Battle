@@ -5,7 +5,7 @@
  */
 import { t } from '../i18n';
 import { yadigarKucuk, yadigarMetni, yadigarOf } from './yadigar';
-import { acikAltSiniflar, yadigarBicimi } from '../rules/altSinifEsya';
+import { acikAltSiniflar, buyuyenAsa, yadigarBicimi } from '../rules/altSinifEsya';
 import type { CharacterSheet } from '../rules/stats';
 import './yadigar.css';
 
@@ -17,7 +17,7 @@ function Satir({ k0, px, kucuk }: { k0: Eser; px: number; kucuk?: boolean }) {
   return (
     <li className="yadigar-satir" data-yadigar={o.ikon.replace(/^.*\/|\.webp$/g, '')}>
       <img src={`${BASE}${kucuk ? yadigarKucuk(o.ikon) : o.ikon}`} alt="" width={px} height={px} loading="lazy" decoding="async" draggable={false} />
-      <div><b>{o.ad}</b><p>{o.metin}</p>{b && <p className="mute yadigar-bicim">{L.shape(b.length > 1 ? L.sword : b[0] as string)}</p>}</div>
+      <div><b>{o.ad}</b><p>{o.metin}</p>{b && <p className="mute yadigar-bicim">{(buyuyenAsa(o.ikon) ? L.buyur : L.shape)(b.length > 1 ? L.sword : b[0] as string)}</p>}</div>
     </li>
   );
 }
