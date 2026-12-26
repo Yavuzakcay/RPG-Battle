@@ -32,7 +32,7 @@ const KADRO = parti();
 const rng = () => seededRng(5);
 const komut = (k: AkinKayit | null, c: JourneyCommand): AkinKayit => { const r = akinKomut(k, c, rng()); if (!r.ok) throw new Error(r.error); return r.kayit; };
 const hata = (k: AkinKayit, c: JourneyCommand): boolean => !akinKomut(k, c, rng()).ok;
-const basla = (chars = KADRO): AkinKayit => komut(null, akinBaslat(chars, 'zor', 5, 42, MALEK));
+const basla = (chars = KADRO): AkinKayit => komut(null, akinBaslat(chars, { tur: 'malek' }, 42));
 /** Durağın savaşı bitmiş hâli; `degis` savaşçıları (parti sırasıyla) elle değiştirir. */
 const savas = (k: AkinKayit, winner: 'party' | 'enemies' = 'party', degis: (c: Combatant[]) => void = () => {}): AkinKayit => {
   const s = structuredClone(akinOturumu(k.state)!.state) as BattleState;
@@ -191,7 +191,7 @@ describe('Kara Malek\'e yenilince', () => {
 
 describe('derece', () => {
   it('ayrı tutulur; çok savaş, sonra az deneme iyidir', () => {
-    dereceYaz('normal', 7, 4);
+    dereceYaz('normal:7', 4);
     expect(malekDerecesi()).toBeNull();
     expect([malekDereceYaz({ kazanilan: 3, deneme: 1 }), malekDereceYaz({ kazanilan: 2, deneme: 1 }), malekDereceYaz({ kazanilan: 6, deneme: 2 })]).toEqual([true, false, true]);
     expect([malekDereceYaz({ kazanilan: 7, deneme: 4 }), malekDereceYaz({ kazanilan: 7, deneme: 4 }), malekDereceYaz({ kazanilan: 6, deneme: 1 })]).toEqual([true, false, false]);
@@ -200,7 +200,7 @@ describe('derece', () => {
     expect(akinDereceleri()['normal:7']).toBe(4);
   });
   it('normal Akın\'ın yenilgisi eskisi gibi koşuyu bitirir (dönüş yalnız Malek\'te)', () => {
-    const k = savas(komut(null, akinBaslat(KADRO, 'normal', 5, 42)), 'enemies');
+    const k = savas(komut(null, akinBaslat(KADRO, { tur: 'karisik', zorluk: 'normal', uzunluk: 5 }, 42)), 'enemies');
     const j: JourneyState = k.state;
     expect([j.result, j.kosu]).toEqual(['lost', { kisaEk: 0, uzun: 0 }]);
   });

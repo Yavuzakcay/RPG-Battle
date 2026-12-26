@@ -116,13 +116,14 @@ export function executeJourney(state: JourneyState | null, cmd: JourneyCommand, 
       const kosu = !!state.route.kosu;
       // Görev AKIN: kazanılan savaştan sonra baygın üye 1 HP ile ayılır (SRD 5.2.1: Stable yaratık 1d4 saatte 1 HP kazanır).
       const statuses = kosu && won ? Object.fromEntries(Object.entries(cmd.statuses).map(([id, st]) => [id, !st.dead && st.hp <= 0 ? { ...st, hp: 1 } : st])) : cmd.statuses;
-      const oduller = kosu && won && !state.route.kosu?.odulsuz && !isFinalStop(state) ? kosuOdulleri(cmd.oduller ?? [], state.party.map((m) => ({ ...m, status: statuses[m.id] ?? m.status }))) : [];
+      const oduller = kosu && won && !state.route.kosu?.odulsuz && cmd.gorev !== 'basarisiz' && !isFinalStop(state) ? kosuOdulleri(cmd.oduller ?? [], state.party.map((m) => ({ ...m, status: statuses[m.id] ?? m.status }))) : [];
       const events: JourneyEvent[] = [{
         type: 'battle_recorded', stopId: stop.id, outcome: cmd.outcome, statuses, xp: won ? cmd.xp : 0,
         gold: won ? Math.round(cmd.xp * JOURNEY_RULES.altinKatsayi) : 0, potions: won ? stop.potions ?? 0 : 0,
         ...(cmd.flags?.length ? { flags: [...cmd.flags] } : {}),
         ...(kosu && cmd.harcanan && Object.keys(cmd.harcanan).length ? { harcanan: cmd.harcanan } : {}),
         ...(oduller.length ? { oduller } : {}),
+        ...(kosu && won && cmd.gorev ? { gorev: cmd.gorev } : {}),
       }];
       // Kuyruk 21 D3: ödüllü savaş durağı (hazine): kazanınca ganimet.
       if (won && stop.reward) events.push({ type: 'reward_claimed', stopId: stop.id, gold: stop.reward.gold, potions: stop.reward.potions, items: [...stop.reward.items] });
@@ -254,7 +255,7 @@ export function reduceJourney(s: JourneyState | null, e: JourneyEvent): JourneyS
       return { ...s, stopDone: true, gold: s.gold + e.gold, potions: s.potions + e.potions, items: [...(s.items ?? []), ...e.items] };
     case 'battle_recorded':
       return { ...withoutItems(setStatuses(s, e.statuses), e.harcanan ?? {}), stopDone: true, xp: s.xp + e.xp, gold: s.gold + e.gold, potions: s.potions + e.potions,
-        ...(e.oduller?.length && s.kosu ? { kosu: { ...s.kosu, oduller: e.oduller } } : {}),
+        ...((e.oduller?.length || e.gorev) && s.kosu ? { kosu: { ...s.kosu, ...(e.oduller?.length ? { oduller: e.oduller } : {}), ...(e.gorev ? { gorevler: { ...s.kosu.gorevler, [e.stopId]: e.gorev } } : {}) } } : {}),
         ...(e.flags?.length ? { flags: [...new Set([...(s.flags ?? []), ...e.flags])] } : {}) };
     case 'leveled':
       return { ...s, level: e.level, party: s.party.map((m) => (m.sheet.level < e.level ? { ...m, sheet: { ...m.sheet, level: e.level } } : m)) };

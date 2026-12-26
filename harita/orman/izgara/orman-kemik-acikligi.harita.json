@@ -102,5 +102,15 @@
    {"id":"dayan","kind":"survive","rounds":6}
   ]
  },
- "izgara": 2
+ "izgara": 2,
+ "gorevler": {
+  "yiginlar": {
+   "ad": {"tr":"Kemik yığınlarını dağıt","en":"Scatter the bone piles"},
+   "list": [
+    {"id":"yok-1","kind":"destroy","objectId":"kemik1"},
+    {"id":"yok-2","kind":"destroy","objectId":"kemik2"},
+    {"id":"yok-3","kind":"destroy","objectId":"kemik3"}
+   ]
+  }
+ }
 }

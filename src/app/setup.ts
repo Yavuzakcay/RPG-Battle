@@ -25,6 +25,7 @@ import { enterCost, haritaZemini, terrainOf } from '../map/terrain';
 import { isRiskyHex, ruleHex, ruleOf, trapHexes } from '../battle/maprules';
 import { bodyAt, isMultiHex } from '../battle/body';
 import { swimSpeedAt } from '../battle/srdD1';
+import { deepWaterHex } from '../battle/underwaterCore';
 import { isMultiSize } from '../rules/footprint';
 import type { DiceRoll, DragonWakeMode, Goals, GroupState } from '../battle/types';
 import { isRecording, type DiceMode } from '../rules/manualDice';
@@ -274,6 +275,10 @@ function nearZone(state: BattleState, zone: Offset[], enCok = 3, yasak: Offset[]
   return out.sort((a, b) => a.d - b.d || a.h.row - b.h.row || a.h.col - b.h.col).map((x) => x.h);
 }
 
+/** AKIN-20: derin su altıgenleri, bölgeye en yakından; parti bölgesinin 30 ft yakını hariç. */
+const suYerleri = (state: BattleState, zone: Offset[], parti: Offset[]): Offset[] =>
+  nearZone(state, zone, 99, parti).filter((h) => deepWaterHex(state, h) && !parti.some((p) => distance(p, h) < 10));
+
 /** Başlangıç bölgesindeki altıgenler, haritanın ortasına (satır 4) yakın olanlar önce. */
 function preferred(zone: Offset[], orta = 3): Offset[] {
   return [...zone].sort((a, b) => Math.abs(a.row - orta) - Math.abs(b.row - orta) || a.row - b.row || a.col - b.col);
@@ -311,6 +316,8 @@ export function createMapBattle(
     /** DERINLIKLER-BAGLA: yolculuk/Serüven bayrakları (bayraklı kapı ve `floorLink`). */ flags?: string[];
     /** Kuyruk 43 (deneysel, varsayılan kapalı): büyük yaratıklar birden çok altıgen kaplar (Görev A6). */
     multiHex?: boolean;
+    /** AKIN-20: yalnız yüzen düşmanlar (savaşçı kimlikleri): düşman bölgesine en yakın derin suya konur; su yoksa öbürleri gibi. */
+    suda?: ReadonlySet<string>;
     /** Kuyruk K58 G5: yapay zekâ zorluğu (taraf başına). */
     yz?: BattleState['yz'];
     /** HAVA-H1: Game Master'ın seçtiği hava (varsayılan "yok"; HAVA-H3: 125+ mekanik). */
@@ -384,6 +391,7 @@ export function createMapBattle(
     const yakin = map.izgara === 2 ? nearZone(session.state, zone, 10, zones[c.side === 'party' ? 'enemies' : 'party']) : null;
     const list = yakin ? [...zone, ...yakin] : multi && isMultiHex(session.state, c) ? [...zone, ...nearZone(session.state, zone)] : zone;
     const yoldasYeri = c.yoldas ? nearZone(session.state, zone, 99, zones.enemies) : [];
+    if (choice.suda?.has(c.id) && placeAt(c.id, suYerleri(session.state, zone, zones.party), suYerleri(session.state, zone, zones.party))) continue;
     if (c.asleep && sleeping) placeAt(c.id, [ruleHex(session.state, sleeping.at)]);
     else if (c.yoldas) placeAt(c.id, [...zone, ...yoldasYeri], [...(choice.partyStart ?? []), ...yoldasYeri]);
     else if (!c.civilian) placeAt(c.id, list, c.side === 'party' ? choice.partyStart : undefined);

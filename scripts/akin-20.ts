@@ -1,26 +1,26 @@
 /**
- * Görev AKIN-20 Aşama 1: `npx vite-node scripts/akin-20.ts [--kuru]` → harita/belgeler/AKIN-20.md.
- * Tek kaynak harita/belgeler/akin-20.json (200 akın, 79 görev; oyun okumaz). Betik önce tabloyu denetler (kapsam, yinelenen
- * liste, tema, artan güç, gerçek yerleşim, su, görev sınırları), sonra belgeyi yazar. Hata varsa çıkış kodu 1.
- * Belge elle düzenlenmez.
+ * Görev AKIN-20: `npx vite-node scripts/akin-20.ts [--kuru]` → harita/belgeler/AKIN-20.md. Tek kaynak data/akinlar.json (200 akın;
+ * oyun da onu okur) ve haritaların kendi görev kayıtları (`gorevler`, `oneriHedef`). Betik önce tabloyu denetler (kapsam,
+ * yinelenen liste, tema, artan güç, gerçek yerleşim, su, görev sınırları), sonra belgeyi yazar. Hata varsa çıkış kodu 1. Belge
+ * elle düzenlenmez.
  */
 import fs from 'node:fs';
 import { createMapBattle } from '../src/app/setup';
 import { combatantFromMonster } from '../src/battle';
-import { swimSpeedAt } from '../src/battle/srdD1';
 import { getMonster, katalogMonsters, loadClassData, loadMonsters, monsters } from '../src/data';
 import * as i18n from '../src/i18n';
-import { crXp } from '../src/journey/encounter';
-import { getMap, setVarsayilanIzgara } from '../src/map/maps';
+import { AKINLAR, oynananSavaslar, toplamXp, yenilmezMi, type AkinSavasi, type AkinTanimi, type TabloZorluk } from '../src/journey/akinTablo';
+import { yalnizYuzer } from '../src/app/akinBattle';
+import { getMap, setVarsayilanIzgara, type MapOneri } from '../src/map/maps';
 import { seededRng } from '../src/rules/dice';
 
-type Zorluk = 'kolay' | 'normal' | 'zor' | 'kabus';
-interface Savas { harita: string; dusmanlar: Record<string, number>; gorev?: string }
-interface Akin { biyom: string; bant: number; zorluk: Zorluk; ad: { tr: string; en: string }; tema: string; savaslar: Savas[]; final: string[] }
-interface Gorev { harita: string; tur: string; kaynak: 'hazir' | 'yeni'; yz: boolean; ad: { tr: string; en: string } }
+type Zorluk = TabloZorluk;
+type Savas = AkinSavasi;
+type Akin = AkinTanimi;
 
 const oku = (y: string) => JSON.parse(fs.readFileSync(y, 'utf8'));
-const tablo = oku('harita/belgeler/akin-20.json') as { gorevler: Record<string, Gorev>; akinlar: Akin[] };
+/** Savaşın görevi: haritanın kaydından (`oneri` ya da görev kimliği). */
+const gorevi = (s: Savas): MapOneri | undefined => { const m = getMap(s.harita); return s.gorev === 'oneri' ? m.oneriHedef : m.gorevler?.[s.gorev ?? '']; };
 setVarsayilanIzgara(2);
 await Promise.all([loadMonsters(), loadClassData(), i18n.loadTrExtra()]);
 
@@ -75,16 +75,10 @@ const DISARIDA: Record<string, string> = {
 };
 /** Kural 6: yalnız 17–20 Kâbus finali. */
 const EN_GUCLULER = ['deltawyrm', 'gammawyrm', 'alphawyrm', 'omegawyrm', 'sigmawyrm', 'kozmik-anka', 'tutsak-dragon', 'gonca-i-bukrek', 'kagit:hex', 'titan-of-nightmare'];
-/** Zor finallerden ölçümde %5'in altında kalanlar (DENGE.md: Tarrasque %2, Yavuz %3, Hodbin %4; 20. seviye, 4 kişi). */
-const OLCUMDE_COK_ZOR = ['tarrasque', 'kagit:yavuz', 'kagit:hodbin'];
-const KAGIT_XP: Record<string, number> = { 'kagit:mora': 33000, 'kagit:tarvok': 41000, 'kagit:hex': 62000 };
-/** SRD tablosu CR 30'da biter; üstü için yalnız bu belgenin sıralama değeri. */
-const UST_XP: Record<string, number> = { '32': 200000, '35': 300000 };
 /** Izgarası hazır olmayan harita (ACIK-DENIZ-DURUM.md): yerleşim denenemez. */
 const HARITASIZ = 'deniz-acik';
 /** Yalnız yüzen yaratık için haritada en az bu kadar derin su (`w`) altıgeni. */
 const SU_ESIGI = 180;
-const HEDEF_TURLERI = ['reach', 'retrieve', 'survive', 'destroy', 'protect', 'veya'];
 
 // ---------- adlar ----------
 const trAdlar: Record<string, { tr: string; en: string }> = Object.assign({}, ...['yeni', 'cuggul', 'fuzyon', 'cekirdek'].map((f) => oku(`data/canavarlar-${f}.json`).adlar));
@@ -94,8 +88,7 @@ const byId = new Map(hepsi.map((m) => [m.id, m]));
 const EK_AD: Record<string, string> = { 'tutsak-dragon': 'Tutsak Ejderha', 'kozmik-anka': 'Kozmik Anka' };
 const ad = (id: string): string => (id.startsWith('kagit:') ? kagit[id.slice(6)]?.sheet.name : EK_AD[id] ?? trAdlar[id]?.tr ?? byId.get(id)?.name) ?? id;
 const haritaAd = (id: string) => (id === HARITASIZ ? 'Açık Deniz' : getMap(id).name);
-const xp = (id: string) => (id.startsWith('kagit:') ? KAGIT_XP[id] ?? 33000 : UST_XP[byId.get(id)!.cr] ?? crXp(byId.get(id)!.cr));
-const toplam = (s: Savas) => Object.entries(s.dusmanlar).reduce((t, [k, n]) => t + xp(k) * n, 0);
+const toplam = (s: Savas) => toplamXp(s.dusmanlar);
 const liste = (s: Savas) => Object.entries(s.dusmanlar).map(([k, n]) => (n > 1 ? `${n} ${ad(k)}` : ad(k))).join(', ');
 const etiket = (a: Akin) => `${BIYOMLAR[a.biyom]?.ad} ${BANTLAR[a.bant - 1]} ${zAd(a.zorluk)}`;
 const finalAd = (a: Akin) => {
@@ -109,7 +102,7 @@ const oneri = (a: Akin) => a.final.some((k) => ozgun(k) && !KARAR[a.biyom]?.incl
 const hatalar: string[] = [];
 const notlar: string[] = [];
 const hata = (k: boolean, m: string) => { if (k) hatalar.push(m); };
-const A = tablo.akinlar;
+const A = AKINLAR;
 const gor = new Map<string, string>();
 const kullanilan = new Map<string, number>();
 const gorevSay = new Map<string, number>();
@@ -124,6 +117,7 @@ for (const a of A) {
   const h = a.savaslar.map((s) => s.harita);
   const beklenen = BIYOMLAR[a.biyom]!.haritalar;
   hata([...h].sort().join() !== [...beklenen].sort().join(), `${E}: haritalar biyomunkilerle aynı değil`);
+  hata(a.savaslar.some((s) => (s.harita === HARITASIZ) !== (s.bekliyor === 'acikDeniz')), `${E}: bekleme işareti yalnız Açık Deniz'de olmalı`);
   if (h.at(-1) !== beklenen.at(-1)) notlar.push(`${E}: final ${haritaAd(h.at(-1)!)} haritasında (biyomun finali ${haritaAd(beklenen.at(-1)!)}).`);
   hata(!TEMA[a.tema], `${E}: tema adı yok (${a.tema})`);
   hata(!a.final.every((k) => a.savaslar.at(-1)!.dusmanlar[k]), `${E}: final bossu son savaşta yok`);
@@ -143,7 +137,7 @@ for (const a of A) {
       kullanilan.set(k, (kullanilan.get(k) ?? 0) + n);
     }
     // Su: yürüyemeyen yüzücü yalnız derin suyu yeten haritada.
-    const suCanlisi = Object.keys(s.dusmanlar).filter((k) => byId.has(k)).filter((k) => { const m = byId.get(k)!; return swimSpeedAt(k) > 0 && m.speed <= 10 && !m.fly; });
+    const suCanlisi = Object.keys(s.dusmanlar).filter(yalnizYuzer);
     if (s.harita !== HARITASIZ) {
       if (!suSayisi.has(s.harita)) suSayisi.set(s.harita, getMap(s.harita).tiles.flatMap((r) => [...r]).filter((c) => c === 'w').length);
       hata(suCanlisi.length > 0 && suSayisi.get(s.harita)! < SU_ESIGI, `${E} ${haritaAd(s.harita)}: su yetmez (${suCanlisi.join(', ')})`);
@@ -155,23 +149,19 @@ for (const a of A) {
       yerlesimDenenen++;
     }
     if (s.gorev) {
-      const g = tablo.gorevler[s.gorev];
-      hata(!g || g.harita !== s.harita, `${E}: görev haritayla uyuşmuyor (${s.gorev})`);
+      const g = s.harita === HARITASIZ ? undefined : gorevi(s);
+      hata(!g, `${E}: haritada böyle görev yok (${s.harita} ${s.gorev})`);
       hata(i === h.length - 1, `${E}: final savaşında görev var`);
-      gorevSay.set(s.gorev, (gorevSay.get(s.gorev) ?? 0) + 1);
+      const kim = `${a.biyom}|${s.harita}|${s.gorev}`;
+      gorevSay.set(kim, (gorevSay.get(kim) ?? 0) + 1);
     }
   });
   const n = a.savaslar.filter((s) => s.gorev).length;
   if (a.tema === 'kabus') { hata(n !== 0, `${E}: üç savaşı da boss, görev olmaz`); notlar.push(`${E}: görevli savaş yok, çünkü üç savaşı da boss.`); }
   else hata(n < 1 || n > (h.length <= 4 ? 1 : 2), `${E}: görevli savaş sayısı ${n}`);
 }
-for (const [id, g] of Object.entries(tablo.gorevler)) {
-  hata(!HEDEF_TURLERI.includes(g.tur), `Bilinmeyen hedef türü: ${id} ${g.tur}`);
-  const n = gorevSay.get(id) ?? 0;
-  hata(n < 1 || n > 3, `Görev ${id} ${n} kez`);
-  const m = g.harita === HARITASIZ ? null : (getMap(g.harita) as { oneriHedef?: unknown; goals?: unknown });
-  hata(g.kaynak === 'hazir' && !(m?.oneriHedef || m?.goals), `${id}: haritada hazır görev yok`);
-}
+for (const [kim, n] of gorevSay) hata(n > 3, `Görev ${kim} ${n} kez`);
+for (const m of [...new Set(A.flatMap((a) => a.savaslar.map((s) => s.harita)))].filter((x) => x !== HARITASIZ)) for (const id of Object.keys(getMap(m).gorevler ?? {})) hata(![...gorevSay.keys()].some((k) => k.endsWith(`|${m}|${id}`)), `Kullanılmayan görev: ${m} ${id}`);
 // Tema: biyomda en çok iki kez, farklı bantta, ortak yaratık yok.
 for (const b of Object.keys(BIYOMLAR)) for (const t of Object.keys(TEMA)) {
   const L = A.filter((a) => a.biyom === b && a.tema === t);
@@ -204,59 +194,62 @@ hata(grupSatirlari.reduce((t, g) => t + g.hepsi, 0) !== hepsi.length, 'Kapsam gr
 const kagitVar = kagitlar.filter((k) => kullanilan.has(`kagit:${k}`)).length;
 const savasSayisi = A.reduce((t, a) => t + a.savaslar.length, 0);
 const gorevli = A.reduce((t, a) => t + a.savaslar.filter((s) => s.gorev).length, 0);
-const isaretli = A.reduce((t, a) => t + a.savaslar.filter((s) => s.gorev && !tablo.gorevler[s.gorev]!.yz).length, 0);
+const oynanan = A.flatMap((a) => oynananSavaslar(a));
+const oynananIdler = new Set(oynanan.flatMap((s) => Object.keys(s.dusmanlar)));
+/** Yalnız bekleyen savaşlarda geçen yaratıklar: harita gelene dek Akın'da çıkmazlar. */
+const bekleyenler = [...kullanilan.keys()].filter((id) => !oynananIdler.has(id));
+const bekleyenSavas = savasSayisi - oynanan.length;
 
 // ---------- belge ----------
 const TUR: Record<string, string> = { reach: 'bir yere ulaş', retrieve: 'eşyayı al', survive: 'dayan', destroy: 'yok et', protect: 'masumu koru', veya: 'ikisinden biri' };
-const isaret = (g: Gorev) => (g.yz ? '' : ' ⚠');
+const turu = (g: MapOneri) => { const l = g.goals.list, k = l[0]!.kind; return k === 'defeat' ? 'protect' : g.goals.fail?.some((f) => f.kind === 'civilians') ? 'protect' : k; };
 const o: string[] = [];
 const p = (...s: string[]) => o.push(...s);
 p('# AKIN-20: 10 biyom × 5 seviye bandı × 4 zorluk = 200 akın', '',
-  '> Aşama 1: yalnız tablo, kullanıcı onayı bekliyor; oyun bu tabloyu okumaz. Bu belge `npx vite-node scripts/akin-20.ts` ile `akin-20.json`\'dan üretilir, elle düzenlenmez.', '',
+  '> Bu belge `npx vite-node scripts/akin-20.ts` ile oyunun okuduğu `data/akinlar.json`\'dan üretilir, elle düzenlenmez.', '',
   '## Nasıl okunur', '',
-  '- Düşman listeleri 4 kişilik partiye göredir ve sabittir. Referans seviye bandın Kolay\'da 2., Normal ve Zor\'da 3., Kâbus\'ta 4. seviyesi.',
+  '- Düşman listeleri 4 kişilik partiye göredir. Parti sayısı ya da seviyesi farklıysa önce yardımcı sayısı, yetmezse düşmanların canı ölçeklenir; boss hep kalır. Referans seviye bandın Kolay\'da 2., Normal ve Zor\'da 3., Kâbus\'ta 4. seviyesi.',
   '- Savaş sayısı biyomun harita sayısıdır; son savaş hep bosstur. Güç, savaştaki toplam XP ile ölçüldü ve her savaşta artar.',
-  '- **öneri**: final bossu bizim yaratığımız ve bu biyoma yerleştirme kararı henüz kullanıcının değil.',
-  '- **⚠** (görevde): yapay zekânın iki tarafta da oynayabildiğinden emin değilim. **☠**: neredeyse yenilmez final. 17–20 Kâbus\'un en güçlüleri ile eldeki ölçümde 20. seviye 4 kişilik partinin %5\'ten az kazandığı üç Zor final (Tarrasque %2, Yavuz %3, Hodbin %4).',
+  '- **öneri**: final bossu bizim yaratığımız; yeri önerildi ve onaylandı.',
+  '- **☠**: neredeyse yenilmez final. 17–20 Kâbus\'un en güçlüleri ile ölçümde 20. seviye 4 kişilik partinin %5\'ten az kazandığı üç Zor final (Tarrasque %2, Yavuz %3, Hodbin %4).',
+  '- **⏸**: haritası hazır olmayan savaş; bugün oynanmaz (`data/akinlar.json` `acik.acikDeniz`).',
   '- SRD canavarlarının ve taş ejderhalarının adları oyundaki gibi İngilizce.',
-  '- Denge ölçülmedi. Listeler bugünkü Akın bütçesiyle kuruldu; Kâbus için bugün sayı yok, önerim XP bütçesinin ilk savaşta 1,0, son ara savaşta 1,7, bossta 2,4 katı.', '',
+  '- Denge örneklemi `DENGE.md`\'de; listeler ölçüme göre ayarlanmadı.', '',
   '### Görev kuralı', '',
-  'Görev başarısız olur ama parti ayakta kalırsa akın sürer, yalnız o savaşın ödülü düşer. Parti yenilirse eskisi gibi akın biter. Görevi yazmayan her savaşın hedefi düşmanı yenmektir; bütün düşmanlar ölürse görev tamamlanmamış olsa da savaş kazanılır (motorun bugünkü kuralı).', '');
+  'Görev başarısız olur ama parti ayakta kalırsa akın sürer, yalnız o savaşın ödülü düşer. Parti yenilirse eskisi gibi akın biter. Görevi yazmayan her savaşın hedefi düşmanı yenmektir; bütün düşmanlar ölürse savaş kazanılır. O zaman dayanma görevi tamamlanmış sayılır; ulaşma, taşıma ya da yok etme yapılmadıysa yalnız görev payı (ödül teklifindeki ikinci eşya) verilmez. Yok etme görevi en az 3 tur sürer.', '');
 for (const [b, B] of Object.entries(BIYOMLAR)) {
   p(`## ${B.ad}`, '', `Savaş sırası: ${B.haritalar.map(haritaAd).join(' → ')} (final).`, '');
   p('| Bant | Zorluk | Akın (TR / EN) | Tema | Savaşlar | Final bossu | Görev |', '|---|---|---|---|---|---|---|');
   for (const a of A.filter((x) => x.biyom === b)) {
-    const g = a.savaslar.flatMap((s, i) => (s.gorev ? [`${i + 1}. savaş: ${tablo.gorevler[s.gorev]!.ad.tr}${isaret(tablo.gorevler[s.gorev]!)}`] : []));
-    p(`| ${BANTLAR[a.bant - 1]} | ${zAd(a.zorluk)} | **${a.ad.tr}** / ${a.ad.en} | ${TEMA[a.tema]} | ${a.savaslar.map((s, i) => `${i + 1}. *${haritaAd(s.harita)}*: ${liste(s)}`).join('<br>')} | ${finalAd(a)}${oneri(a) ? ' (öneri)' : ''}${a.final.some((k) => EN_GUCLULER.includes(k) || OLCUMDE_COK_ZOR.includes(k)) ? ' ☠' : ''} | ${g.join('<br>') || '—'} |`);
+    const g = a.savaslar.flatMap((s, i) => (s.gorev ? [`${i + 1}. savaş: ${gorevi(s)!.ad.tr}`] : []));
+    p(`| ${BANTLAR[a.bant - 1]} | ${zAd(a.zorluk)} | **${a.ad.tr}** / ${a.ad.en} | ${TEMA[a.tema]} | ${a.savaslar.map((s, i) => `${i + 1}. *${haritaAd(s.harita)}*${s.bekliyor ? ' ⏸' : ''}: ${liste(s)}`).join('<br>')} | ${finalAd(a)}${oneri(a) ? ' (öneri)' : ''}${yenilmezMi(a) ? ' ☠' : ''} | ${g.join('<br>') || '—'} |`);
   }
-  p('', `Görevler (${B.ad}):`, '', '| Görev (TR / EN) | Harita | Tür | Kaynak | Yapay zekâ | Kaç akında |', '|---|---|---|---|---|---|');
-  for (const [id, g] of Object.entries(tablo.gorevler).filter(([k]) => k.startsWith(`${b}/`))) p(`| ${g.ad.tr} / ${g.ad.en} | ${haritaAd(g.harita)} | ${TUR[g.tur]} | ${g.kaynak === 'hazir' ? 'haritada hazır' : 'yeni'} | ${g.yz ? 'oynar' : '⚠ emin değilim'} | ${gorevSay.get(id)} |`);
+  p('', `Görevler (${B.ad}):`, '', '| Görev (TR / EN) | Harita | Tür | Kaç akında |', '|---|---|---|---|');
+  for (const [kim, n] of gorevSay) {
+    const [by, harita, gorev] = kim.split('|') as [string, string, string];
+    if (by !== b) continue;
+    const g = gorevi({ harita, gorev, dusmanlar: {} })!;
+    p(`| ${g.ad.tr} / ${g.ad.en} | ${haritaAd(harita)} | ${TUR[turu(g)]} | ${n} |`);
+  }
   p('');
 }
 p('## Kapsam raporu', '', `- Akın: ${A.length}, savaş: ${savasSayisi}, yinelenen düşman listesi: 0.`,
-  `- Gerçek savaş kurulumuyla yerleşimi denenen savaş: ${yerlesimDenenen}; yerleşemeyen düşman yok. Açık Deniz'in 20 savaşı denenemedi (haritası hazır değil), kâğıt bosslar denemeye girmedi (hepsi tek kişilik, orta boy).`,
-  `- Görevli savaş: ${gorevli}; ${Object.keys(tablo.gorevler).length} farklı görev (${Object.values(tablo.gorevler).filter((g) => g.kaynak === 'hazir').length} haritada hazır, ${Object.values(tablo.gorevler).filter((g) => g.kaynak === 'yeni').length} yeni). ⚠ işaretli görevli savaş: ${isaretli}.`, '',
+  `- Bugün oynanan savaş: ${oynanan.length}. Bekleyen: ${bekleyenSavas} (Açık Deniz haritası hazır değil, \`ACIK-DENIZ-DURUM.md\`).`,
+  `- Gerçek savaş kurulumuyla yerleşimi denenen savaş: ${yerlesimDenenen}; yerleşemeyen düşman yok (kâğıt bosslar denemeye girmedi: hepsi tek kişilik, orta boy).`,
+  `- Görevli savaş: ${gorevli}; ${gorevSay.size} farklı görev.`, '',
   '| Grup | Tabloda | Toplam |', '|---|---|---|', ...grupSatirlari.map((g) => `| ${g.n} | ${g.var} | ${g.hepsi} |`), `| Kâğıt bosslar (Mora, Tarvok, Hex, 8 iblis, 8 melek) | ${kagitVar} | ${kagitlar.length} |`, '',
   '### Konamayanlar', '', '| Yaratık | Neden |', '|---|---|', ...Object.entries(DISARIDA).map(([id, n]) => `| ${ad(id)} (\`${id}\`) | ${n} |`), '| Malek (yedi hâli) | Yalnız Malek Koşusu\'nda. |', '',
+  '### Yalnız Açık Deniz\'de geçenler', '', `Harita gelene dek Akın\'da çıkmazlar (${bekleyenler.length}): ${bekleyenler.map(ad).join(', ')}.`, '',
   '### Betiğin notları', '', ...notlar.map((n) => `- ${n}`), '');
 p('## Özgün bossların yeri', '', '| Biyom | Kullanıcının kararı | Öneri |', '|---|---|---|');
 for (const [b, B] of Object.entries(BIYOMLAR)) {
   const on = [...new Set(A.filter((a) => a.biyom === b).flatMap((a) => a.final).filter((k) => ozgun(k) && !KARAR[b]!.includes(k)))];
   p(`| ${B.ad} | ${KARAR[b]!.map(ad).join('; ')} | ${on.map(ad).join('; ') || '—'} |`);
 }
-p('', 'Bu tablodaki bosslardan bazıları başka bir akında yardımcı olarak da geçer: Lanetli Gladyatör Şehir\'de, lanetliler Kale\'de Hex\'in maiyetinde, Kemik Yılan Çöl\'de. Ork Borucu Orman\'da, Korkuluk Kale\'den başka Bataklık\'ta, Nazire Çöl\'den başka Kale ve Şehir\'de yardımcıdır.', '',
-  '## Onaydan sonra gereken işler', '',
-  '1. **Açık Deniz haritası oynanabilir değil.** Izgarası ertelendi, beş kural parçası yapılmadı (`ACIK-DENIZ-DURUM.md`). Deniz\'in 20 akınının 2. savaşı ona bağlı.',
-  '2. Su canlıları: otomatik yerleşim, yalnız yüzebilen yaratığı da karaya koyabiliyor (Ada, Güverte, Mielikki Gölü, Kütük Adaları\'nda ölçüldü). Suya yerleştirme gerekir.',
-  '3. Ocean-Nightmare Güverte\'ye sığıyor, ama harita seçicinin Gargantuan süzgeci gemiyi reddediyor; bu savaş için istisna gerekir.',
-  '4. Görev başarısızlığı: motor bunu bugün savaş yenilgisi sayıyor. "Parti ayaktaysa akın sürer, ödül düşer" kuralı koşu katmanında yazılacak; motor değişmez.',
-  '5. Yeni görevlerin yeri (altıgenler, sandık, fıçı) haritanın kendi hedef kaydına eklenecek; ikinci bir liste açılmayacak. Yeni hedef türü gerekmiyor.',
-  '6. Masum koruma görevleri (Han İçi, Şehir Meydanı) için Akın savaş kurulumunun masumları da yerleştirmesi gerekir.',
-  '7. Kâğıt bossların Akın düşman listesinden kurulması (Malek Koşusu\'ndaki yolla).',
-  '8. Kâbus zorluğu, Kale / Şehir / Deniz biyomları, iki akındaki final haritası değişimi (Betiğin notları).',
-  '9. Denge ölçümü (`npm run sim:akin`). Liste bandın tek seviyesine göre kurulduğu için en çok 1–4 bandında 1. seviye parti zorlanır.', '');
+p('', 'Bu tablodaki bosslardan bazıları başka bir akında yardımcı olarak da geçer: Lanetli Gladyatör Şehir\'de, lanetliler Kale\'de Hex\'in maiyetinde, Kemik Yılan Çöl\'de. Ork Borucu Orman\'da, Korkuluk Kale\'den başka Bataklık\'ta, Nazire Çöl\'den başka Kale ve Şehir\'de yardımcıdır.', '');
 
-console.log(`${A.length} akın, ${savasSayisi} savaş, ${yerlesimDenenen} yerleşim denendi, ${gorevli} görevli savaş (${isaretli} ⚠), kapsam ${hepsi.length - eksik.length}/${hepsi.length} + kâğıt ${kagitVar}/${kagitlar.length}`);
+console.log(`${A.length} akın, ${savasSayisi} savaş, ${yerlesimDenenen} yerleşim denendi, ${gorevli} görevli savaş, ${bekleyenSavas} bekleyen, kapsam ${hepsi.length - eksik.length}/${hepsi.length} + kâğıt ${kagitVar}/${kagitlar.length}`);
+console.log(`Yalnız Açık Deniz: ${bekleyenler.map(ad).join(', ')}`);
 for (const n of notlar) console.log('not:', n);
 for (const h of hatalar) console.log('HATA:', h);
 if (!process.argv.includes('--kuru')) fs.writeFileSync('harita/belgeler/AKIN-20.md', o.join('\n'));

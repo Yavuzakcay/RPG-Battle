@@ -160,7 +160,9 @@ export interface RawMap {
   /** Görev S3: hazır hedefler (1 tabanlı altıgenler; `battle/types` `Goals` biçimi). */
   goals?: RawGoals;
   /** HARITA-HEDEF: haritanın önerilen hedefi (Game Master kurulumunda tek dokunuş; savaşa kendiliğinden girmez). */
-  oneriHedef?: RawGoals & OneriBilgisi & { nesneler?: Array<{ id: string; kind: string; at: [number, number] }> };
+  oneriHedef?: RawOneri;
+  /** Görev AKIN-20: Akın savaşlarının görevleri (kimlik → `oneriHedef` biçimi; `hazir`: haritanın kendi `goals`'u, yalnız adı burada). */
+  gorevler?: Record<string, RawOneri | HazirGorev>;
   /**
    * Kuyruk 16 K16B: savaş başında hazır yüzeyler (1 tabanlı altıgenler): `kind` yüzey türü (`data/yuzeyler.json`) ya da
    * `spell` kalıcı alan büyüsü (fog-cloud, web, grease…; sahipsiz, süresiz, konsantrasyonsuz). Yalnızca bu alanı olan
@@ -209,6 +211,8 @@ export interface RawGoals { mode?: 'all' | 'any'; list: Array<Record<string, unk
  * HARITA-HEDEF: önerinin kurulumda görünen adı, kurduğu ek nesneler (yalnız öneri seçilince haritaya konur) ve birlikte açılan
  * isteğe bağlı harita kuralları (masumlar: `objective`).
  */
+export type RawOneri = RawGoals & OneriBilgisi & { nesneler?: Array<{ id: string; kind: string; at: [number, number] }> };
+export interface HazirGorev { ad: OneriBilgisi['ad']; hazir: true }
 export interface OneriBilgisi { ad: { tr: string; en: string }; secenekler?: string[] }
 
 export interface RawKenar { ft: number; pay: Record<string, number> }
@@ -267,6 +271,8 @@ export interface BattleMap {
   goals?: MapGoals;
   /** HARITA-HEDEF: önerilen hedef (0 tabanlı; seçilmedikçe savaşa girmez). */
   oneriHedef?: MapOneri;
+  /** Görev AKIN-20: Akın görevleri (0 tabanlı; yalnız v2 haritada). Game Master kurulumunda ve savaş durumunda yok. */
+  gorevler?: Record<string, MapOneri>;
   /** Görev S4: grup alanları (0 tabanlı; aynalı haritada aynalı). */
   groups?: Array<{ id: string; state?: 'asleep' | 'calm' | 'alarmed'; hexes: Offset[]; links?: string[]; route?: Offset[]; pause?: number }>;
   /** Kuyruk 16 K16B: hazır yüzeyler (0 tabanlı; aynalı haritada aynalı). */
@@ -502,6 +508,13 @@ const hedefler = (g: RawGoals): MapGoals => ({
   ...(g.fail ? { fail: g.fail.map((f) => ({ ...f })) } : {}),
 });
 
+const oneri = (o: RawOneri): MapOneri => ({
+  ad: o.ad, goals: hedefler(o), ...(o.secenekler ? { secenekler: [...o.secenekler] } : {}),
+  nesneler: (o.nesneler ?? []).map((n) => ({ ...n, at: { col: n.at[0] - 1, row: n.at[1] - 1 } })),
+});
+const gorevler = (raw: RawMap): Record<string, MapOneri> => Object.fromEntries(Object.entries(raw.gorevler ?? {}).map(([id, g]) =>
+  [id, 'hazir' in g ? { ad: g.ad, goals: hedefler(raw.goals as RawGoals), nesneler: [] } : oneri(g)]));
+
 function build(base: RawMap, variantId: string | undefined, mirrored: boolean): BattleMap {
   const v = base.variants.find((x) => x.id === variantId) ?? base.variants[0];
   const raw = v ? withVariant(base, v) : base;
@@ -543,10 +556,8 @@ function build(base: RawMap, variantId: string | undefined, mirrored: boolean): 
     ...(raw.ramps?.length ? { ramps: raw.ramps.map((h): Offset => ({ col: h[0] - 1, row: h[1] - 1 })) } : {}),
     ...(raw.belirme?.length ? { belirme: raw.belirme.map(([c, r, gorunum]) => ({ col: c - 1, row: r - 1, ...(gorunum ? { gorunum } : {}) })) } : {}),
     ...(raw.goals ? { goals: hedefler(raw.goals) } : {}),
-    ...(raw.oneriHedef ? { oneriHedef: {
-      ad: raw.oneriHedef.ad, goals: hedefler(raw.oneriHedef), ...(raw.oneriHedef.secenekler ? { secenekler: [...raw.oneriHedef.secenekler] } : {}),
-      nesneler: (raw.oneriHedef.nesneler ?? []).map((o) => ({ ...o, at: { col: o.at[0] - 1, row: o.at[1] - 1 } })),
-    } } : {}),
+    ...(raw.oneriHedef ? { oneriHedef: oneri(raw.oneriHedef) } : {}),
+    ...(raw.gorevler ? { gorevler: gorevler(raw) } : {}),
   };
 }
 
