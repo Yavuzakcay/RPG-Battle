@@ -1,19 +1,17 @@
 # -*- coding: utf-8 -*-
 """CANAVAR-GORSEL: canavar çizim sayfaları → public/monsters/<kimlik>.webp (liste ve ayar: data/canavar-sayfalar.json).
 
-  python -X utf8 scripts/canavar-kesim.py [--kaynak <klasör>] [--sayfa ad,ad] [--temizle] [--kuru] [--kontrol <webp>]
+  python -X utf8 scripts/canavar-kesim.py [--kaynak <klasör>] [--sayfa ad,ad] [--kimlik a,b] [--kuru] [--kontrol <webp>]
 
 Sayfa ızgarayla hücreye bölünür; hücredeki kopuk parçalar da figürle kalır (en büyük parça seçilmez). Macenta zemin (#FF00FF)
 renk karışımından çözülür: piksel = a·figür + (1 − a)·zemin. Kesin figür pikselleri (macenta fazlası yok) aynen kalır; karışık
 pikselde figür rengi en yakın kesin pikselden ya da veride verilen parıltı/duman renginden alınır, saydamlık ona göre hesaplanır.
-Böylece kenarda pembe kalmaz, ince şimşek ve duman da silinmez.
-`--kontrol`: diskteki jetonların koyu/açık zeminde kontrol görseli. `--temizle`: yalnız eski üç piksel jetonun mor kenarı (kaynak git'teki ilk sürüm).
+Böylece kenarda pembe kalmaz, ince şimşek ve duman da silinmez. Sayfada `zemin: "#00FF00"` yeşil zemindir (resim ters çevrilip aynı çözümle işlenir).
+`--kontrol`: diskteki jetonların koyu/açık zeminde kontrol görseli. `--kimlik`: yalnız bu jetonlar.
 """
 import argparse
-import io
 import json
 import os
-import subprocess
 import sys
 
 import numpy as np
@@ -45,8 +43,12 @@ def karisim(p, c):
     return np.linalg.norm(p - (f * a[..., None] + ZEMIN * (1 - a[..., None])), axis=-1), f, a
 
 
-def ayir(p, renkler, tol=42):
-    """p: (h, w, 3) kayan nokta; döner: figür rengi (h, w, 3) ve saydamlık (h, w; 0–1)."""
+def ayir(p, renkler, tol=42, yesil=False):
+    """p: (h, w, 3) kayan nokta; döner: figür rengi (h, w, 3) ve saydamlık (h, w; 0–1).
+    `renkler`: (renk, yer) çiftleri; `yer` maskesi yoksa her yerde.
+    `yesil`: zemin #00FF00. Resmin tersi (255 − p) macenta zeminli olur ve karışım doğrusal kalır; aynı çözüm işler, sonuç geri çevrilir."""
+    if yesil:
+        p, renkler = 255 - p, [('#%02x%02x%02x' % tuple(255 - int(v) for v in rgb(h)), y) for h, y in renkler]
     m = fazla(p)
     zemin = np.linalg.norm(p - ZEMIN, axis=-1) < 26
     # Yalnız zemine değen bölgedeki karışım çözülür; figürün içindeki (zemine bağlı olmayan) hafif mor ton kendi rengidir.
@@ -78,27 +80,32 @@ def ayir(p, renkler, tol=42):
         yakinKesin = kesin & (uzak <= YAKIN)
         guclu = np.maximum(p[..., 0], p[..., 2]) - p[..., 1]
         eniyi = np.where(karisik, np.where(nötr, 60, kalan) + 6, tol)
-        for h in renkler:
+        for h, yer in renkler:
             c = rgb(h)
             u, fc, tc = karisim(p, c)
             # Kesin piksel ancak rengin kendisinden belirgin mora kaymışsa (rengin zayıf kanalı yeşile yaklaşmış ya da geçmiş) karışımdır.
             k = 0 if c[0] < c[2] else 2
             kaymis = (p[..., k] - p[..., 1] > .6 * (c[k] - c[1]) + 4) & (guclu > max(25, max(c[0], c[2]) - c[1] + 12))
             sec = (karisik | (yakinKesin & kaymis)) & (u < tol) & (u < eniyi)
+            if yer is not None:
+                sec &= yer
             f[sec], a[sec] = fc[sec], tc[sec]
             eniyi = np.where(sec, u, eniyi)
     a[a < .05] = 0
     # Son güvence: karışık bölgede ve hemen yanındaki kesin pikselde macenta fazlası kalmaz.
     band = nd.binary_dilation(karisik | zemin, iterations=2)
     s = np.maximum(fazla(f), 0) * band
+    if yesil:
+        f[..., 1] += s      # ters resimde: kenarda fazla yeşil düşer, kırmızı ve mavi aynı kalır
+        return np.clip(255 - f, 0, 255), a
     f[..., 0] -= s
     f[..., 2] -= s
     return np.clip(f, 0, 255), a
 
 
-def kucult(f, a, boy, pay):
+def kucult(f, a, boy, pay, esik=.1):
     """Alfa kutusuna kırpar, (boy − 2·pay) karesine sığdırır, ortalar (önçarpımlı küçültme)."""
-    ys, xs = np.where(a > .1)
+    ys, xs = np.where(a > esik)
     y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
     f, a = f[y0:y1, x0:x1], a[y0:y1, x0:x1]
     h, w = a.shape
@@ -127,11 +134,13 @@ def yaz(im, kimlik, kuru):
         im.save(os.path.join(CIKTI, f'{kimlik}.webp'), 'WEBP', quality=92, alpha_quality=100, method=6)
 
 
-def sayfa_kes(s, veri, kaynak, kuru):
+def sayfa_kes(s, veri, kaynak, kuru, yalniz=None):
     K = veri['kesim']
     im = np.asarray(Image.open(os.path.join(kaynak, s['dosya'])).convert('RGB')).astype(np.float32)
     sut, sat = s['izgara']
     H, W = im.shape[:2]
+    yesil = s.get('zemin') == '#00FF00'
+    Z = rgb('#00FF00') if yesil else ZEMIN
     if len(s['kimlik']) != sut * sat:
         sys.exit(f"{s['dosya']}: {sut}×{sat} ızgara, {len(s['kimlik'])} kimlik")
     for i, kimlik in enumerate(s['kimlik']):
@@ -139,26 +148,117 @@ def sayfa_kes(s, veri, kaynak, kuru):
         y0, y1, x0, x1 = H * r // sat, H * (r + 1) // sat, W * c // sut, W * (c + 1) // sut
         p = im[y0:y1, x0:x1]
         if kimlik is None:
-            if (np.linalg.norm(p - ZEMIN, axis=-1) > 60).sum() > 50:
-                sys.exit(f"{s['dosya']}: {i + 1}. hücre boş değil")
+            if (np.linalg.norm(p - Z, axis=-1) > 60).sum() > 50:
+                print(f'  atlandı: {i + 1}. hücre dolu ama listede null')
+            continue
+        if yalniz and kimlik not in yalniz:
             continue
         h, w = p.shape[:2]
         g = K['golge'].get(kimlik)
         # Hız: yalnız çizimin kutusu çözülür (dışı düz zemin).
-        ys, xs = np.where(np.abs(p - ZEMIN).max(-1) > 24)
+        ys, xs = np.where(np.abs(p - Z).max(-1) > 24)
         kutu = np.s_[max(0, ys.min() - 4):ys.max() + 5, max(0, xs.min() - 4):xs.max() + 5]
         f, a = np.zeros_like(p), np.zeros((h, w))
-        f[kutu], a[kutu] = ayir(p[kutu], K['renk'].get(kimlik, []), K['renkTol'].get(kimlik, 42))
+        yer = K['renkKutu'].get(kimlik)
+        yer = maske(h, w, yer)[kutu] if yer else None
+        f[kutu], a[kutu] = ayir(p[kutu], [(x, yer) for x in K['renk'].get(kimlik, [])], K['renkTol'].get(kimlik, 42), yesil)
+        if kimlik in K['isima']:
+            isima(p, f, a, K['isima'][kimlik])
+        if kimlik in K['hale']:
+            hale(f, a, K['hale'][kimlik])
+        if kimlik in K['mor']:
+            mor_al(f, a, K['mor'][kimlik])
+        for b in K['sil'].get(kimlik, []):
+            parca_sil(a, maske(h, w, b), kimlik)
+        if kimlik in K['madalyon']:
+            madalyon(f, K['madalyon'][kimlik])
         if g:
             gx0, gy0, gx1, gy1 = (int(v * q) for v, q in zip(g['kutu'], (w, h, w, h)))
             golge_boya(f, a, slice(gy0, gy1), slice(gx0, gx1), rgb(g['renk']))
         kenar = max(a[0].max(), a[-1].max(), a[:, 0].max(), a[:, -1].max())
         if kenar > .2:
             print(f'  UYARI {kimlik}: figür hücre kenarına değiyor')
-        out = kucult(f, a, K['boy'], K['pay'])
+        # sönen ışımanın ucu kırpılmasın
+        out = kucult(f, a, K['boy'], K['pay'], .02 if 'renk' in K['hale'].get(kimlik, {}) else .1)
         yaz(out, kimlik, kuru)
         b = Image.fromarray((np.asarray(out)[..., 3] > 25).astype(np.uint8)).getbbox()
         print(f'{kimlik:22} kutu {b}  pembe {pembe(out)}')
+
+
+def maske(h, w, b):
+    m = np.zeros((h, w), bool)
+    m[int(b[1] * h):int(b[3] * h), int(b[0] * w):int(b[2] * w)] = True
+    return m
+
+
+def isima(p, f, a, ayar):
+    """Zemine yayılan parlak ışıma (`kutu` içinde, tek renk). Zeminin yeşili 0 olduğundan saydamlık doğrudan yeşil kanaldan okunur:
+    pembeye kaçmış parlak piksel = `renk` × t + zemin × (1 − t)."""
+    c = rgb(ayar['renk'])
+    sec = maske(*a.shape, ayar['kutu']) & (p[..., 0] > 190) & (p[..., 2] > p[..., 1] + 8)
+    t = np.clip((p[..., 1] - 14) / (c[1] - 14), 0, 1)      # 14: sıkıştırma gürültüsü
+    f[sec], a[sec] = c, t[sec]
+
+
+def hale(f, a, ayar):
+    """Çizimin dışındaki yarı saydam hale. Çizim = kesin (saydam olmayan) büyük parçalar; ondan `pay` px uzaktaki her piksel haledir:
+    `renk` varsa o renkte, `guc` saydamlığında ve `yaricap` px içinde sönen ışımaya çevrilir, yoksa silinir."""
+    cizim = nd.binary_opening(a >= ayar.get('esik', .97), iterations=1)
+    cizim = nd.binary_fill_holes(nd.binary_dilation(cizim, iterations=ayar['pay'])) if ayar.get('doldur') else nd.binary_dilation(cizim, iterations=ayar['pay'])
+    dis = ~cizim
+    if 'renk' in ayar:
+        d = nd.distance_transform_edt(dis)
+        isik = ayar['guc'] * np.clip(1 - d / ayar['yaricap'], 0, 1) ** 1.6
+        f[dis] = rgb(ayar['renk'])
+        a[dis] = isik[dis]
+    else:
+        a[dis] = 0
+
+
+def mor_al(f, a, ayar):
+    """Zeminin moruna bulanmış soluk arka parça: macenta fazlası `esik` üstündeki piksel, parlaklığı (× `koyu`) korunarak `renk` tonuna çekilir.
+    Asıl gövde zaten bu tonda olduğundan değişmez. `acik`: yalnız bu parlaklığın üstü; `kutu`: yalnız bu hücre oranı; `dolgu`: zemin sanılıp yarı saydam kalan parçayı doldurur."""
+    L = f @ np.array([.299, .587, .114])
+    w = np.clip((fazla(f) - ayar['esik']) / 10, 0, 1) * (a > 0)
+    if 'acik' in ayar:
+        w = w * (L > ayar['acik'])
+    if 'kutu' in ayar:
+        w = w * maske(*L.shape, ayar['kutu'])
+    c = rgb(ayar['renk'])
+    yeni = np.clip(c * (L * ayar.get('koyu', 1) / (c @ np.array([.299, .587, .114])))[..., None], 0, 255)
+    f[:] = f * (1 - w[..., None]) + yeni * w[..., None]
+    if ayar.get('dolgu'):
+        a[:] = np.where(w > .5, np.clip(a * 2.2, 0, 1), a)
+
+
+def parca_sil(a, m, kimlik):
+    """Bütünüyle kutunun içinde kalan kopuk parçaları siler; gövdeye bağlı hiçbir şeye dokunmaz."""
+    lab, _ = nd.label(a > .3, np.ones((3, 3)))
+    ic = [i for i in np.unique(lab[m]) if i and not (lab == i)[~m].any()]
+    print(f'  {kimlik}: {len(ic)} kopuk parça silindi')
+    parca = np.isin(lab, ic)
+    a[nd.binary_dilation(parca, iterations=6) & ((lab == 0) | parca)] = 0
+
+
+def madalyon(f, ayar):
+    """Göğüsteki işareti kaldırır (kutu, iki yanındaki kumaş renginden doldurulur) ve yerine düz yuvarlak madalyon çizer."""
+    h, w = f.shape[:2]
+    for x0, y0, x1, y1 in ayar['sil']:
+        x0, x1, y0, y1 = int(x0 * w), int(x1 * w), int(y0 * h), int(y1 * h)
+        sol, sag = np.median(f[y0:y1, x0 - 5:x0], 1), np.median(f[y0:y1, x1:x1 + 5], 1)
+        sol, sag = nd.gaussian_filter1d(sol, 4, axis=0), nd.gaussian_filter1d(sag, 4, axis=0)
+        t = np.linspace(0, 1, x1 - x0)[None, :, None]
+        f[y0:y1, x0:x1] = sol[:, None] * (1 - t) + sag[:, None] * t
+    cx, cy, R = ayar['merkez'][0] * w, ayar['merkez'][1] * h, ayar['yaricap'] * w
+    Y, X = np.mgrid[0:h, 0:w]
+    d = np.hypot(X - cx, Y - cy) / R
+    isik = np.clip(.5 - ((X - cx) + (Y - cy)) / (2.6 * R), 0, 1)[..., None]
+    altin = rgb(ayar['koyu']) * (1 - isik) + rgb(ayar['acik']) * isik
+    altin = np.where(((d > .66) & (d < .75))[..., None], altin * .62, altin)      # düz yüzü ayıran ince halka
+    kontur = rgb('#1d140c')
+    for sinir, renk in ((1, kontur), (.86, altin)):
+        k = np.clip((sinir - d) * R + .5, 0, 1)[..., None]
+        f[:] = f * (1 - k) + renk * k
 
 
 def golge_boya(f, a, sy, sx, renk):
@@ -175,49 +275,11 @@ def golge_boya(f, a, sy, sx, renk):
     q[sec] = np.clip(renk[None] * (L[sec] / np.median(L[sec]))[:, None], 0, 255)
 
 
-def eski(kimlik, surum):
-    b = subprocess.run(['git', 'show', f'{surum}:public/monsters/{kimlik}.webp'], cwd=KOK, capture_output=True, check=True).stdout
-    return Image.open(io.BytesIO(b)).convert('RGBA')
-
-
-def temizle(veri, kuru):
-    """Eski piksel jetonun mor kenarı. `sil`: bu fazlalığın üstündeki açık mor hale silinir; `isima`: açık mor hale zemine karışmış
-    parıltıdır, asıl rengine ve saydamlığına çözülür. Kalan mor ton (koyu kontur, soluk nefes) her yerde nötre çekilir."""
-    T = veri['temizle']
-    for kimlik, ayar in T['jetonlar'].items():
-        once = eski(kimlik, T['surum'])
-        q = np.asarray(once).astype(float)
-        f, a = q[..., :3].copy(), q[..., 3] / 255
-        m, acik = fazla(f), f.sum(-1) > 300
-        if 'sil' in ayar:
-            a[(m >= ayar['sil']) & acik] = 0
-            # Halenin dış sınırında kalan soluk şerit: saydama değen hafif mor açık piksel, birkaç kat.
-            for _ in range(4):
-                a[(m >= 4) & (f.sum(-1) > 200) & nd.binary_dilation(a < .1, np.ones((3, 3)))] = 0
-        if 'isima' in ayar:
-            sec = (m >= -25) & (acik | nd.binary_dilation(a < .1, np.ones((3, 3)), iterations=2)) & (f[..., 2] > f[..., 1])
-            _, fc, tc = karisim(f, rgb(ayar['isima']))
-            f[sec] = fc[sec]
-            a[sec] *= np.clip((tc[sec] - .3) / .7, 0, 1)
-        s = np.maximum(fazla(f), 0)
-        f[..., 0] -= s
-        f[..., 2] -= s
-        # Silinen haleden kalan tek tük piksel.
-        lab, n = nd.label(a > .1, np.ones((3, 3)))
-        if n:
-            kucuk = np.concatenate([[False], nd.sum(a > .1, lab, range(1, n + 1)) < 4])
-            a[kucuk[lab]] = 0
-        r = np.dstack([f, a * 255])
-        r[a < .02] = 0
-        out = Image.fromarray(np.round(np.clip(r, 0, 255)).astype(np.uint8), 'RGBA')
-        if not kuru:
-            out.save(os.path.join(CIKTI, f'{kimlik}.webp'), 'WEBP', lossless=True, method=6)
-        print(f'{kimlik:22} pembe {pembe(once)} → {pembe(out)}')
-
-
-def kontrol(veri, yol, hucre=256, n=6):
+def kontrol(veri, yol, sec=None, hucre=256, n=6):
     """Diskteki jetonların tek kontrol görseli: her satır önce koyu, sonra açık zeminde."""
-    adlar = [k for s in veri['sayfalar'] for k in s['kimlik'] if k] + list(veri['temizle']['jetonlar'])
+    adlar = [k for s in veri['sayfalar'] for k in s['kimlik'] if k]
+    if sec:
+        adlar = sec
     W = Image.new('RGB', (n * hucre, -(-len(adlar) // n) * hucre * 2), (24, 24, 28))
     for i, ad in enumerate(adlar):
         im = Image.open(os.path.join(CIKTI, f'{ad}.webp')).convert('RGBA')
@@ -227,26 +289,25 @@ def kontrol(veri, yol, hucre=256, n=6):
             t.alpha_composite(im)
             W.paste(t.convert('RGB').resize((hucre, hucre)), (c * hucre, (r * 2 + j) * hucre))
     os.makedirs(os.path.dirname(os.path.abspath(yol)), exist_ok=True)
-    W.save(yol, quality=88)
+    W.save(yol, quality=74, method=6)
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--kaynak', default=os.path.join(KOK, 'assets-ham', 'canavar'))
     ap.add_argument('--sayfa')
-    ap.add_argument('--temizle', action='store_true')
+    ap.add_argument('--kimlik')
     ap.add_argument('--kuru', action='store_true')
     ap.add_argument('--kontrol')
     o = ap.parse_args()
     with open(os.path.join(KOK, 'data', 'canavar-sayfalar.json'), encoding='utf-8') as h:
         veri = json.load(h)
+    sec = o.kimlik.split(',') if o.kimlik else None
     if o.kontrol:
-        return kontrol(veri, o.kontrol)
-    if o.temizle:
-        return temizle(veri, o.kuru)
+        return kontrol(veri, o.kontrol, sec)
     for s in veri['sayfalar']:
-        if not o.sayfa or os.path.splitext(s['dosya'])[0] in o.sayfa.split(','):
-            sayfa_kes(s, veri, o.kaynak, o.kuru)
+        if (not o.sayfa or os.path.splitext(s['dosya'])[0] in o.sayfa.split(',')) and (not sec or set(sec) & set(s['kimlik'])):
+            sayfa_kes(s, veri, o.kaynak, o.kuru, sec)
 
 
 if __name__ == '__main__':

@@ -19,6 +19,29 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
   - Eşya şema testi: okunmayan bir alan silindi.
 - **Doğrulama (birleşmiş kod, #299 dahil):** tür denetimi temiz; ilgili 216 test dosyası (2544 test) yeşil; değişen güç yokken 203 = 202 (Çöl, Kale, Mağara, Orman; 5 ft ve 3 ft); yapım yeşil, ana parça 498,13 kB (kod eklenmedi, yalnız yeni bir tembel dosyanın adı); oda aktarıcısının tür denetimi ve deneme dağıtımı temiz; harita kontrolü 186/186. Ses kontrolü ilgisiz, atlandı.
 
+## CANAVAR-ESYA PR 1: canavarların taşıdığı 21 eşya (2026-12-25; kural, kayıt ve oda protokolü sürümü aynı)
+
+- **Kapsam:** 21 yeni katalog kaydı (`data/items-katalog.json`, `OZGUN#801–821`), ikonları (`esya-canavar-1/2.jpg`), TR ve EN açıklamaları, silah bağları. Etkiler yalnız var olan alanlardan ve ilkellerden; motora kod eklenmedi, `data/monsters.json` aynı. Kartta yazan her etki `src/battle/canavarEsya.test.ts`'te gerçek motorda denenir.
+- **Kural sürümü artmadı:** yeni eşya hiçbir eski savaşta yok; var olan eşyaların davranışı değişmedi.
+- **Kurulamadı (karta yazılmadı):** Marksman's Eyepatch'in "uzun menzilde dezavantaj yok" etkisi (menzil dezavantajını kaldıran alan ya da ilkel yok); Barding'in AC'si (binek zırhı yok). İkisi `gizli: true`: Dungeondex'te görünür, oluşturucuda seçilemez, Akın ödülü olmaz. `Item.gizli` yalnız bu iki listeyi süzer.
+- **Uyum ve fiyat** aynı nadirlikteki katalog eşyalarının ölçüsünde: çok nadir ve efsanevi hepsi uyumlu; nadirde sürekli ek hasar ya da iki etki verenler uyumlu, tek ve koşullu etkililer (Kanabo, Samurai Armor, War Scythe) uyumsuz; olağandışı hepsi uyumsuz. DC: olağandışı 13, nadir 14, çok nadir 15.
+- **Yorumlar:** War Scythe'ın +2d6'sı veride `1d6` (motor kritikte zarı ikiye katlar, toplam 2d6); Pharaoh's Nemes'in bakışı tek hedefe; Goblin King's Crown takanın bonus eylemi, dostun tepkisi; Soul Sack'te "yanında" 5 ft, ruhlar savaş sonunda dağılır; Ice Devil's Spear'ın dönüşü için ek veri gerekmedi (fırlatılan silah elden çıkmıyor).
+- **Bilinen sınır (var olan ilkel):** Floating Grimoire'ın yuvası, öbür yuva eşyaları gibi, en çok 4. seviyenin en yüksek yuvasına eklenir; motor o yuvanın harcanmış olduğunu denetlemez.
+- **İkon:** ruh çuvalının ağzındaki gri duman ve geyik tacındaki iki küçük macenta boşluk manifestteki `zeminBoya` ile temizlendi; çizimler yeniden boyanmadı.
+- **PR 2** (bütün canavarların eşyası) bu PR birleşince.
+## CANAVAR-GORSEL-2: kalan SRD canavar jetonları ve uyuyanlar (2026-12-25; yalnız görünüm, kural, kayıt ve oda sürümü aynı)
+
+- **Kapsam:** 45 sayfadan 278 jeton (264 canavar, 14 uyuyan). Önceki PR ile 304 jeton yeni sayfalardan. `public/monsters`'ta eski piksel çizimle yalnız sekiz uyuyan kırmızı ve altın ejderha kaldı.
+- **Yeşil zemin:** sayfada `zemin: "#00FF00"` (dev-3, siradan-9). Resim ters çevrilip macentayla aynı çözümden geçer; Ankheg salyası ve Gelatinous Cube silinmez.
+- **Yumuşak çizim ters listeden:** `src/ui/yumusakJeton.ts` artık piksel kalanları (`data/canavar-sayfalar.json` `eski`) okur, geri kalan her canavar ve uykusu `auto`. Neden: 304 kimliğin tamamı ana parçaya girseydi 500 kB sınırına dayanırdı. Test `eski`yi diskle karşılaştırır; uyuyan ejderha sayfası gelince kimliği `eski`den silinir.
+- **Uyanık 40 renkli ejderha da yumuşak (kullanıcı):** onlar piksel değil, boyalı çizim; `eski`den çıktı, dosyalarına dokunulmadı. Piksel kuralı yalnız Dungeondex vitrinindedir, savaş jetonunda hiç yoktu: fark vitrinde görünür, savaşta görüntü aynı.
+- **Renk ve çizim düzeltmeleri veride (`kesim`):** `isima` (kılıç şimşeği, ağız şimşeği, sırt parıltısı), `hale` (Ghost'ta silindi, Will-o'-Wisp'te hafif camgöbeği ışıma), `mor` (zeminden mor kapan arka parça gövdenin koyusuna), `sil` (Couatl'ın kopuk kuyruk parçası), `madalyon` (Priest'in göğsündeki haç yerine düz madalyon). Violet Fungus ve Purple Worm gerçekten mor, dokunulmadı.
+- **İstek dışında aynı kusur görülen yerler ⚠:** arka kanat, kuyruk, bacak ya da dal ucundaki mor Wyvern, Pit Fiend, Chimera, Darkmantle, Crab, Warhorse Skeleton, Awakened Shrub, Shambling Mound, Dryad ve Green Hag'de de; pembe ince çizgi Solar'ın kirişinde, Gladiator'ın ağında, Hezrou'nun salyasında, Hell Hound'un kıvılcımında, Animated Flying Sword'un hız çizgisinde ve böcek sürüsünün kanatlarında giderildi.
+- **Eski `--temizle` kalktı:** Specter, Gorgon ve Will-o'-Wisp artık yeni çizimden. Betikte yeni `--kimlik a,b` yalnız o jetonları keser.
+- **Kraken** `kraken.png`den (kullanıcı; `dev-1.jpg` kullanılmaz), renk ve çizim ayarı yok. Ocean-Nightmare ve Titan of Nightmare değişmedi (`public/boss`, `data/boss-gorsel.json` aynı).
+- **Boyut:** `public/monsters` 9.340.902 → 10.022.608 bayt (352 dosya).
+- **Kontrol:** 278 jeton koyu ve açık zeminde (`docs/sabah/canavar-gorsel-2/`); sayımda pembe kenar yalnız Violet Fungus'ta (kendi rengi). Game Master'ın canavar listesi yalnız ad gösterir; görselli seçici Wild Shape biçim listesidir.
+- **Doğrulama:** typecheck, aktarıcı tür denetimi, ilgili testler, build (ana parça 497,08 / 500 kB). check:harita 186/186 (#289 alındıktan sonra). check:ses atlandı (ilgisiz).
 ## UNUTULANLAR-1 PR 1: 19 boss seçilebilir (2026-12-26; veri ve arayüz, kural ve kayıt sürümü aynı)
 
 - **Hata:** Game Master seçicisi yalnız kendi haritası olan kâğıt bossları (Malek'in yedi hâli) gösteriyordu. `data/kagit-dusmanlar.json`'daki Mora, Tarvok, Hex, sekiz iblis ve sekiz melek hazırdı ama seçilemiyordu.
