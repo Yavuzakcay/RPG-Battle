@@ -2,6 +2,16 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## KARAKTER-SABLON: 24 hazır karakter (2026-12-26; yalnız arayüz ve veri, kural, kayıt ve oda sürümü aynı)
+
+- **Yer:** Hızlı kurun üstünde "Hazır karakterden başla"; kart seçilince Hızlı kura dolu karakterle dönülür. Her adım sonra değişir; oyuncunun kendi yazdığı ad ve yükselttiği seviye korunur.
+- **Seviye 3 ile gelir** (⚠ görevde yazmıyordu): karttaki alt sınıf ve jetonu 3. seviyede açılır, 1. seviyede hepsi sade kıyafetli görünürdü. Hızlı kurda seviye seçimi yalnız hazır karakterde çıkar (veri `seviye`).
+- **Tek öneri yolu:** şablon yalnız kimlik ve donanım taşır, gerisi `withSuggestions`. İki boşluğu kapandı (yeni karakterin hepsinde): Skilled feat'inin becerileri önerilir, hazır gelen donanımda boş Weapon Mastery hakkı dolar.
+- **Donanım:** 24'ünde de zırh ve silah eğitimi tutar. Harp Koleji'nin zırhı 3. seviyenin altında sınıfın önerilen donanımına iner, 3'te geri gelir. Keskin Ezgi silah yetkinliği vermediği için şablonu kılıç yerine hançerle.
+- **Dağın Baltası Barbarian:** cüce Fighter jetonlarının hiçbirinde balta yok, Varis Yolu'nunkinde var. "Savaşçı" araması onu da bulur.
+- **Korunan figürler:** ad, yer ve evren adı hiçbir metinde yok. Tanıdık bir figürü andıran alt sınıf jetonları (Silahşör, Asi, Öncü, Sessiz Ecel, insan Element Disiplini ve İbliskıran) şablonlarda kullanılmadı.
+- **Arama:** başlık, etiket, tür, sınıf, alt sınıf ve silah adında sözcük başından, iki dilde birden; tanıtım cümlesi aranmaz. Sonuç yoksa harf ikilisi benzerliğiyle en yakın üçü.
+
 ## SRD-KALAN: 14 zehir, iki eyer, 8 örnek tuzak, yan telefonda bilgi kutusu (2026-12-26; kural sürümü aynı, kayıt sürümü 46)
 
 - **Zehirler (SRD s. 197–198):** `data/srd/poisons.json` ← `node scripts/srd-zehir-tuzak.mjs`; eşya kaydında `use.zehir`, motor `src/battle/zehir.ts`. Yara zehri Basic Poison yolundan (bonus eylem) sürülür, yalnız delici ya da kesici isabette bir kez işler, o ana dek kalır. Solunan zehir fırlatma yolundan 20 ft'e atılır (⚠ SRD menzil vermiyor), 5 ft küp = hedefin yeri. Yutulan ve temas zehirleri savaş dışı. Baygınlık Poisoned'a bağlı ayrı etki: hasar ya da sarsma uyandırır, Poisoned kalır. Kademe fiyattan: 400 GP üstü nadir, altı olağandışı.
