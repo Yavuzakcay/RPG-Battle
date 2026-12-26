@@ -407,7 +407,7 @@ function executeInner(state: BattleState, cmd: Command, ctx: CommandContext, rng
   const sunk = collapseFallEvents(next, events, rng);
   if (sunk.length) { next = applyEvents(next, sunk); events = [...events, ...sunk]; }
   // Yakalama: yakalayan yürüdüyse yakaladığını sürükler; sonra biten yakalamalar (yakalayan düştü, uzaklaştı).
-  const dragged = dragEvents(state, next, events);
+  const dragged = dragEvents(state, next, events, rng);
   if (dragged.length) { next = applyEvents(next, dragged); events = [...events, ...dragged]; }
   // Kuyruk 19: Antilife Shell: büyücü auranın içine bir yaratık sokarsa büyü biter.
   const shell = repelPushEvents(state, next);

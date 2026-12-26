@@ -117,7 +117,7 @@ import { CIVILIAN_LOOKS, displayName } from './battle/civilianLooks';
 import { execute } from './battle';
 import { LohInjuryPicker, SpellInjuryPicker } from './ui/SakatlikPickers';
 import { exploreReady, exploreView } from './battle/commands';
-import { pushOutcome, shoveDc, shoveHex } from './battle/forced';
+import { shoveDc, shoveHex, shovePush, shoveSave } from './battle/forced';
 import { jumpTargets, lavaOver } from './battle/jumprisk';
 import { sleepingDragon, wakeRule } from './battle/dragon';
 import { bosses, legendaryLeft } from './battle/boss';
@@ -3739,10 +3739,9 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
           })()}
 
           {active && target?.pos && actor && mode === 'shove' && (() => {
-            const to = shoveHex(actor, target, state);
-            const out = to && target.pos ? pushOutcome(state, target, target.pos, to) : null;
+            const { to, out } = shovePush(state, actor, target);
             const dc = shoveDc(actor, state);
-            const best = target.saves.str >= target.saves.dex ? 'STR' : 'DEX';
+            const best = shoveSave(state, actor, target, 'push').ability.toUpperCase();
             const grab: Command = { type: 'grapple', actorId, targetId: target.id };
             const canGrab = !!globalRule(state, 'featuresK19');
             const size = { w: 260, h: canGrab ? 215 : 170 };
@@ -3752,10 +3751,10 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
               <div className="bubble" style={{ left: at.x, top: at.y, width: size.w }}>
                 <strong>{B.shove.head(target.name, best, dc)}</strong>
                 <div className="choice">
-                  <div><span>{B.shove.push}</span><small>{out && to ? (out.ok ? `${hexText(to)}: ${motorText(out.note)}` : B.shove.cantPush(motorText(out.reason))) : B.shove.noPos}</small></div>
-                  <button disabled={!out?.ok || !!economyBlock(state, actor, cmd('push'))} onClick={() => run(cmd('push'))}>{B.shove.pushBtn}</button>
-                  {out?.ok && economyBlock(state, actor, cmd('push')) && <Why msg={economyBlock(state, actor, cmd('push'))} />}
-                  {pvSet.on && out?.ok && <Suspense fallback={null}><PreviewCard state={state} cmd={cmd('push')} ctx={contextFor(state, actorId)} disc={disc} settings={pvSet} /></Suspense>}
+                  <div><span>{B.shove.push}</span><small>{to ? (out.ok ? `${hexText(to)}: ${motorText(out.note)}` : B.shove.cantPush(motorText(out.reason))) : B.shove.noPos}</small></div>
+                  <button disabled={!out.ok || !!economyBlock(state, actor, cmd('push'))} onClick={() => run(cmd('push'))}>{B.shove.pushBtn}</button>
+                  {out.ok && economyBlock(state, actor, cmd('push')) && <Why msg={economyBlock(state, actor, cmd('push'))} />}
+                  {pvSet.on && out.ok && <Suspense fallback={null}><PreviewCard state={state} cmd={cmd('push')} ctx={contextFor(state, actorId)} disc={disc} settings={pvSet} /></Suspense>}
                 </div>
                 <div className="choice">
                   <div><span>{B.shove.prone}</span><small>{target.conditions.includes('Prone') ? B.shove.alreadyProne : 'Prone'}</small></div>

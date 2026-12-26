@@ -21,7 +21,7 @@ import { saveDice } from './effectDice';
 import { saveMode } from './durations';
 import { resolveSave } from '../rules/attack';
 import { autoFailsStrDexSave } from '../rules/conditions';
-import { rollTag, type Rng } from '../rules/dice';
+import { rollTag, type Rng, type RollMode } from '../rules/dice';
 import { AXIAL_DIRECTIONS, axialToOffset, directionTo, distance, isInside, neighbors, offsetToAxial, type Offset } from '../rules/hex';
 import { fail, finish, isTargetable, type CommandResult } from './common';
 import { auraStepEvents } from './features';
@@ -46,6 +46,7 @@ import { s178On } from './s178Surum';
 import { v2HaritaOn } from './v2HaritaSurum';
 import { adjacentFt, adjacentHexes } from '../rules/hexScale';
 import { degenYonler, mesafe166On } from './mesafe166';
+import { carpmaEki, itilmez, itmeKisalma, itmeyeDirencli } from './itmeKoruma';
 
 /** Bir yükseklik seviyesi kaç ft (tırmanma 2 altıgen = 10 ft). */
 export const LEVEL_FEET = 10;
@@ -329,6 +330,32 @@ export function punchAndGrabReady(state: BattleState, actor: Combatant, option: 
     && actor.traitTurns?.['punch-and-grab'] !== `${state.round}:${state.turnIndex}`;
 }
 
+/** Shove'un iteceği altıgen ve sonucu (`to` yoksa bitişik değiller). 206+: zorla yerinden oynatılamayan yaratık itilmez. */
+export function shovePush(state: BattleState, actor: Combatant, target: Combatant): { to: Offset | null; out: PushOutcome } {
+  const to = shoveHex(actor, target, state);
+  if (to && itilmez(state, target)) return { to, out: { ok: false, reason: 'yerinden oynatılamaz' } };
+  return { to, out: to && target.pos ? pushOutcome(state, target, target.pos, to) : { ok: false, reason: 'yön yok' } };
+}
+
+/** Kurtarmanın tutma olasılığı (hangi yeteneğin seçileceği için). */
+function tutma(c: Combatant, ability: 'str' | 'dex', dc: number, mode: RollMode): number {
+  const p = Math.min(1, Math.max(0, (21 - (dc - c.saves[ability])) / 20));
+  return mode === 'advantage' ? 1 - (1 - p) ** 2 : mode === 'disadvantage' ? p * p : p;
+}
+
+/**
+ * Shove kurtarması: hedef yüksek olan yeteneği seçer (SRD). PR E (206+): itilme korumasının avantajı yalnız itmede ve STR'de;
+ * hedef o avantajla tutma olasılığı yüksek olanı seçer.
+ */
+export function shoveSave(state: BattleState, actor: Combatant, target: Combatant, effect: 'push' | 'prone'): { ability: 'str' | 'dex'; mode: RollMode } {
+  if (effect === 'push' && itmeyeDirencli(state, target)) {
+    const dc = shoveDc(actor, state), str = saveMode('advantage', target, 'str'), dex = saveMode('normal', target, 'dex');
+    return tutma(target, 'str', dc, str) >= tutma(target, 'dex', dc, dex) ? { ability: 'str', mode: str } : { ability: 'dex', mode: dex };
+  }
+  const ability: 'str' | 'dex' = target.saves.str >= target.saves.dex ? 'str' : 'dex';
+  return { ability, mode: saveMode('normal', target, ability) };
+}
+
 /** Shove komutu. Haritasız savaşta konum yok: yalnızca Prone uygulanır. */
 export function executeShove(state: BattleState, actor: Combatant, targetId: string, wanted: 'push' | 'prone', rng: Rng): CommandResult {
   const target = state.combatants[targetId];
@@ -341,6 +368,8 @@ export function executeShove(state: BattleState, actor: Combatant, targetId: str
   let out: PushOutcome | null = null;
   // Kuyruk K53 (sürüm 24, ev kuralı carpmaHasari): itme engelde kalırsa hedef çarpar (1d6; engel yaratıksa o da 1d6).
   let slam: Offset | null = null;
+  // PR E (206+): itenin çarptırma eki (Şampiyonun Kaya Koşumu, ev kuralından bağımsız) ve hedefin kısalan mesafesi (5 ft itme yerinde kalır).
+  const ek = carpmaEki(state, actor), kisa = itmeKisalma(state, target) >= 5;
   if (state.map) {
     if (k73bOn(state)) {
       if (!actor.pos || !target.pos || !adjacent3D(state, actor, target)) return fail(adjacencyWhy(state, actor, target, 'İtmek'));
@@ -351,26 +380,34 @@ export function executeShove(state: BattleState, actor: Combatant, targetId: str
     const wall = duvarArada(state, actor, target);
     if (wall) return fail(`${target.name} itilemez: arada ${wall} var.`);
     if (effect === 'push') {
-      const to = shoveHex(actor, target, state);
-      out = to ? pushOutcome(state, target, target.pos, to) : { ok: false, reason: 'yön yok' };
-      if (!out.ok && to && collisionOn(state)) slam = to;
+      const p = shovePush(state, actor, target), to = p.to;
+      out = p.out;
+      if (!out.ok && to && !itilmez(state, target) && (collisionOn(state) || ek)) slam = to;
       else if (!out.ok) return fail(`İtilemez (${out.reason}); yalnızca yere düşürülebilir.`);
     }
   }
   // Hedef yüksek olan save'i seçer.
-  const ability: 'str' | 'dex' = target.saves.str >= target.saves.dex ? 'str' : 'dex';
+  const { ability, mode } = shoveSave(state, actor, target, effect);
   const dc = shoveDc(actor, state);
-  const save = resolveSave({ extra: saveDice(target, ability), modifier: target.saves[ability], dc, mode: saveMode('normal', target, ability), autoFail: autoFailsStrDexSave(target.conditions) }, rollTag(rng, { by: target.id }));
+  const save = resolveSave({ extra: saveDice(target, ability), modifier: target.saves[ability], dc, mode, autoFail: autoFailsStrDexSave(target.conditions) }, rollTag(rng, { by: target.id }));
   const events: BattleEvent[] = [{
     type: 'shove_resolved', actorId: actor.id, targetId, ability, dc, d20: save.d20?.rolls ?? [], natural: save.d20?.kept ?? null,
-    total: save.total, success: save.success, effect, ...(out?.ok ? { to: out.to } : {}), ...(save.extra ? { bonusDice: save.extra } : {}),
+    total: save.total, success: save.success, effect, ...(out?.ok && !(kisa && effect === 'push') ? { to: out.to } : {}), ...(save.extra ? { bonusDice: save.extra } : {}),
   }];
+  if (!save.success && effect === 'push' && kisa) return finish(state, [...events, { type: 'map_note', text: `${target.name}: zorla hareket kısaldı, yerinde kaldı` }]);
   if (!save.success && effect === 'push' && out?.ok) events.push(...forcedMoveEvents(applyEvents(state, events), targetId, out, actor.id, rng));
-  if (!save.success && slam) {
+  if (!save.success && slam && collisionOn(state)) {
     const dice = collisionDice(1) as string;
     events.push(hitEffect(target, 'carpmaHasari', MOTION.carpma.metin.tr, { damage: dice, damageType: MOTION.carpma.tur }, rng));
     const blocker = occupantAt(state, slam, undefined, moverBand(state, target));
     if (blocker && blocker.id !== target.id && blocker.hp > 0) events.push(hitEffect(blocker, 'carpmaHasari', MOTION.carpma.metinCarpilan.tr, { damage: dice, damageType: MOTION.carpma.tur }, rng));
+  }
+  if (!save.success && slam && ek) {
+    // Çarptırma eki: itilen ve çarptığı yaratık (`motion.ts` `forcedMove` ile aynı).
+    const hit = { damage: ek, damageType: 'bludgeoning', condition: 'Prone' }, at = applyEvents(state, events), t = at.combatants[targetId];
+    const blocker = occupantAt(at, slam, undefined, moverBand(at, target));
+    if (t && t.hp > 0) events.push(hitEffect(t, 'carpmaHasari', MOTION.carpma.metin.tr, hit, rng));
+    if (blocker && blocker.id !== targetId && blocker.hp > 0) events.push(hitEffect(blocker, 'carpmaHasari', MOTION.carpma.metinCarpilan.tr, hit, rng));
   }
   return finish(state, events);
 }
