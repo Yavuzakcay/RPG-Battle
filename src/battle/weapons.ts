@@ -1,6 +1,9 @@
 /** Karakterin silahından saldırı seçeneği üretir (saldırı bonusu, hasar zarı, hasar türü, etiket). */
 import { invocationKit } from '../rules/invocations';
-import { armor, getClass, getProgression, getRace, weapons, type Weapon } from '../data';
+import { armor, getClass, getProgression, getRace, items, weapons, type Weapon } from '../data';
+import { kusanmaAdi, type SilahGirdisi } from '../rules/kusanma';
+import { kusanili } from '../rules/kusanmaHook';
+import { silahKimligi } from '../rules/silahKimlik';
 import { classKit } from '../rules/classFeatures';
 import { findSubclass } from '../rules/subclasses';
 import { classesOf } from '../rules/mcHook';
@@ -20,7 +23,9 @@ function yakinCha(classId: string, subclassId: string | undefined, level: number
   return !!f && Math.max(f.level, getProgression(classId).subclassLevel ?? 3) <= level;
 }
 
-function optionFor(sheet: CharacterSheet, weaponName: string, enchant: number, use: Use): AttackOption {
+/** `girdi`: büyülü silahın görünüm girdisi (Görev KUSANMA): kendi adı ve kimliği; zar, tür, menzil, yetkinlik ve ustalık tabandan. */
+function optionFor(sheet: CharacterSheet, weaponName: string, enchant: number, use: Use, girdi?: SilahGirdisi): AttackOption {
+  const esya = girdi?.esya ? items.find((i) => i.name === girdi.esya) : undefined;
   const weapon = weapons.find((w) => w.name === weaponName);
   if (!weapon) throw new Error(`Silah bulunamadı: "${weaponName}"`);
   const cls = getClass(sheet.classId);
@@ -30,7 +35,7 @@ function optionFor(sheet: CharacterSheet, weaponName: string, enchant: number, u
   const ma = use !== 'thrown' ? martialArtsFor(sheet, weapon) : null;
   // Finesse: STR veya DEX'in yükseği. Menzilli: DEX. Diğerleri: STR.
   // Görev WARLOCK: pact silahı (Pact of the Blade; seçilen yakın dövüş silahı): yetkin, saldırı ve hasarda CHA.
-  const pact = !weapon.ranged && use !== 'offhand' && sheet.pactWeapon === weapon.name
+  const pact = !weapon.ranged && use !== 'offhand' && sheet.pactWeapon === (esya?.name ?? weapon.name)
     // Görev MC4: çoklu sınıfta Invocation veren sınıfın kendi seviyesiyle.
     && (isMultiSheet(sheet) ? mcImpl().invocations(sheet) : invocationKit(sheet.classId, sheet.level, sheet.invocations)).pactWeapon;
   const mod0 = pact ? d.modifiers.cha : weapon.finesse || ma
@@ -63,7 +68,7 @@ function optionFor(sheet: CharacterSheet, weaponName: string, enchant: number, u
   // SRD 5.2.1 Damage Rolls: "Unless a rule says otherwise, you don't add your ability modifier to a fixed damage amount
   // that doesn't use a roll, such as the damage of a Blowgun." Büyülü silah bonusu ("add any modifiers") eklenir.
   const bonus = (fixedDamage(dice) ? 0 : dmgMod) + enchant;
-  const name = enchant > 0 ? `${weapon.name} +${enchant}` : weapon.name;
+  const name = esya ? kusanmaAdi(esya, weapon.name) : enchant > 0 ? `${weapon.name} +${enchant}` : weapon.name;
   return {
     label: use === 'thrown' ? `${name} (fırlatma)` : use === 'offhand' ? `${name} (yan el)` : name,
     // Görev B98: fırlatılan Melee silah "Melee weapon" olarak kalır (davranışı yalnız 98+ okur).
@@ -78,7 +83,7 @@ function optionFor(sheet: CharacterSheet, weaponName: string, enchant: number, u
       : { reachFt: weapon.reach ? 10 : 5 }),
     tag: `${race.name} ${cls.name} ${weapon.name} ${weapon.damageType}`.toLowerCase(),
     ...(weapon.finesse ? { finesse: true } : {}),
-    weaponId: weapon.id,
+    weaponId: silahKimligi(weapon.id, esya?.id),
     abilityMod: mod,
     // Saldırının yeteneği (Rage hasarı, Reckless Attack): Finesse'te yüksek olanı, eşitse STR.
     ability: cha ? 'cha' : weapon.finesse || ma ? (d.modifiers.str >= d.modifiers.dex ? 'str' : 'dex') : weapon.ranged ? 'dex' : 'str',
@@ -100,7 +105,7 @@ function optionFor(sheet: CharacterSheet, weaponName: string, enchant: number, u
     ...(weapon.twoHandedUnlessMounted ? { unlessMounted: true, ...(!otherHandFree(sheet) ? { handBusy: true } : {}) } : {}),
     // Görev TE99 (99+, SRD 5.2.1 s. 90 Two-Handed "requires two hands when you attack with it"): kalkan takılıyken saldırı yok
     // (Lance binekte serbest: yukarıdaki kural). Fırlatılan değil; yan el zaten `offHandProblem` ile engelli.
-    ...(weapon.twoHanded && !weapon.twoHandedUnlessMounted && sheet.shield && use !== 'thrown' ? { shieldBusy: true } : {}),
+    ...((weapon.twoHanded || girdi?.ikiEl) && !weapon.twoHandedUnlessMounted && sheet.shield && use !== 'thrown' ? { shieldBusy: true } : {}),
     ...(weapon.loading && use !== 'thrown' ? { loading: true } : {}),
     ...(weapon.ammunition && use !== 'thrown' && weapon.ammo ? { ammo: weapon.ammo } : {}),
   };
@@ -177,16 +182,19 @@ export function weaponAttackOption(sheet: CharacterSheet, weaponName: string, en
  * Silahın bütün saldırı seçenekleri: kendisi ve fırlatılabiliyorsa fırlatma (aynı yetenek
  * modifier'ı, menzilli saldırı, silahın menzili; SRD 5.2.1 Thrown; tek elle, Versatile zarı değil).
  */
-export function weaponAttackOptions(sheet: CharacterSheet, weaponName: string, enchant = 0): AttackOption[] {
-  const base = optionFor(sheet, weaponName, enchant, 'main');
+export function weaponAttackOptions(sheet: CharacterSheet, weaponName: string, enchant = 0, girdi?: SilahGirdisi): AttackOption[] {
+  const base = optionFor(sheet, weaponName, enchant, 'main', girdi);
   const weapon = weapons.find((w) => w.name === weaponName);
   if (!weapon?.thrown || !weapon.range) return [base];
-  return [base, optionFor(sheet, weaponName, enchant, 'thrown')];
+  return [base, optionFor(sheet, weaponName, enchant, 'thrown', girdi)];
 }
+
+/** Karakter kartındaki saldırı satırları: eşya bonusu ve özellikleri işlenmiş seçenekler (savaş başındaki seçim: `k104Alt`, `te99Alt`). */
+export const kartSecenekleri = (list: readonly AttackOption[]): AttackOption[] => list.map((o) => o.k104Alt ?? o.te99Alt ?? o);
 
 /** Yan el saldırısı (Light ek saldırısı; Görev P1): geçerli yan el seçimi yoksa null. */
 export function offHandAttackOption(sheet: CharacterSheet): AttackOption | null {
   if (!sheet.offHand || offHandProblem(sheet) !== null) return null;
-  const w = (sheet.weapons ?? []).find((x) => x.name === sheet.offHand);
-  return optionFor(sheet, sheet.offHand, w?.enchant ?? 0, 'offhand');
+  const w = (kusanili(sheet).weapons ?? []).find((x) => (x.esya ?? x.name) === sheet.offHand);
+  return optionFor(sheet, w?.name ?? sheet.offHand, w?.enchant ?? 0, 'offhand', w);
 }

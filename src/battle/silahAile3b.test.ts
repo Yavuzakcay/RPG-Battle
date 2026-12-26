@@ -3,6 +3,7 @@
  * (7 evre, taban, ustalık, sınıf, yetkinlik), büyü silahlarının yetenek/menzil/tür davranışı, fırlatılıp dönen aileler, Pakt Kılıcı'nın
  * Pact of the Blade koşulu ve taş takılı büyü silahında silahın kendi hasarının taşın türüne dönmesi.
  */
+import { satirlar } from './silahTestKit';
 import { describe, expect, it } from 'vitest';
 import { combatantFromSheet, setDefaultRuleVersion, startBattle } from './create';
 import { CURRENT_RULES } from './ruleVersion';
@@ -63,7 +64,7 @@ describe('SILAH-AILELERI 3b: savaşta', () => {
     const st = startBattle('aile', 'd-z-zemin', [{ ...a, id: 'A', ownerId: 'p1' }, mk('B', { side: 'enemies' })], () => 0.5, { kuralSurumu: CURRENT_RULES, map: { id: 'col' } }).state as BattleState;
     return st.combatants.A as Combatant;
   }
-  const opts = (c: Combatant, w: string) => c.weaponOptions.filter((o) => o.weaponId === w) as AttackOption[];
+  const opts = (c: Combatant, w: string) => satirlar(c.weaponOptions, w) as AttackOption[];
 
   it('Asa: INT ve kuvvet, 1d8, 60/120 fırlatma (döner)', () => {
     const c = fighter(sheet('wizard', 'arcane-staff-l1', 'Quarterstaff'));
@@ -108,6 +109,6 @@ describe('SILAH-AILELERI 3b: savaşta', () => {
   it('büyü silahı olmayan ailede taş silahın türünü değiştirmez (ek zar ayrı)', () => {
     const c = fighter(sheet('paladin', 'oath-greatsword-l3', 'Greatsword', { yuvalar: { 'oath-greatsword': ['cracked-elemental-stone-fire'] } }));
     expect(opts(c, 'greatsword').every((x) => x.damageType === 'slashing')).toBe(true);
-    expect(c.itemHits).toContainEqual(expect.objectContaining({ dice: '1d8', type: 'fire', bound: 'greatsword' }));
+    expect(c.itemHits).toContainEqual(expect.objectContaining({ dice: '1d8', type: 'fire', bound: 'greatsword#oath-greatsword-l3' }));
   });
 });

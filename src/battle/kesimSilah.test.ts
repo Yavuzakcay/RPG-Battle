@@ -6,6 +6,7 @@
  * Görev KANCA-122 D: planlı güçler A alanlarıyla bağlandı (kural sürümü 122+, `paket.s122` + `onHit.forceType`); 121 ve altı eski.
  * Planlı kalan yok: Twins Tek Uyum (ortak uyum yuvası `uyumGrubu`) ve Bükrek Fang Kum Duyusu (`algi.titresimFt`) YAKINDA-SIFIR Tur 5'te (136) bağlandı.
  */
+import { satirlar } from './silahTestKit';
 import { describe, expect, it } from 'vitest';
 import katalog from '../../data/items-katalog.json';
 import { execute } from './commands';
@@ -39,7 +40,7 @@ function arena(itemNames: string[], weapons: string[], foe: Partial<Combatant> =
 }
 /** Bu silahla vuruşun ek hasarları: etiket → tür. */
 const extras = (s: BattleState, weaponId: string): Array<{ label: string; type: string }> => {
-  const o = s.combatants.A!.weaponOptions.find((x) => x.weaponId === weaponId && !x.ranged && !x.offhand) as AttackOption;
+  const o = satirlar(s.combatants.A!.weaponOptions, weaponId).find((x) => !x.ranged && !x.offhand) as AttackOption;
   const r = execute(s, { type: 'attack', actorId: 'A', targetId: 'B', option: { ...o, attackBonus: 30 } }, P1, () => 0.5);
   if (!r.ok) throw new Error(r.error);
   return ((r.events.find((e) => e.type === 'attack_resolved') as Extract<BattleEvent, { type: 'attack_resolved' }>).extra ?? []).map((x) => ({ label: x.label, type: x.type }));
@@ -72,9 +73,9 @@ describe('KESIM-VE-EKLEME C: beş silah', () => {
     const half = arena(['Under Flame'], ['Longsword'], { hp: 90 });
     expect(has(extras(half, 'longsword'), 'Under Flame', 'necrotic')).toBe(true);
     // KANCA-122 D: 122+ zorunlu tür (`forceType`), 121 ve altı TE99 en iyi tür seçeneği.
-    expect(full.combatants.A!.weaponOptions.filter((o) => o.weaponId === 'longsword').every((o) => o.damageType === 'necrotic' && !o.altDamageType)).toBe(true);
+    expect(satirlar(full.combatants.A!.weaponOptions, 'longsword').every((o) => o.damageType === 'necrotic' && !o.altDamageType)).toBe(true);
     const old = arena(['Under Flame'], ['Longsword'], {}, KANCA122_VERSION - 1);
-    expect(old.combatants.A!.weaponOptions.filter((o) => o.weaponId === 'longsword').every((o) => o.altDamageType === 'necrotic')).toBe(true);
+    expect(satirlar(old.combatants.A!.weaponOptions, 'longsword').every((o) => o.altDamageType === 'necrotic')).toBe(true);
     // 109 savaşta s110 katmanı yok.
     expect(itemBag(['Under Flame'], 109)).toBeUndefined();
   });
@@ -105,7 +106,7 @@ const OLD = KANCA122_VERSION - 1;
 /** İlk çağrı `first`, sonrakiler `rest` (kritik vuruş + başarısız kurtulma). */
 const seq = (first: number, rest: number): Rng => { let i = 0; return () => (i++ === 0 ? first : rest); };
 const opt = (s: BattleState, weaponId: string): AttackOption =>
-  ({ ...(s.combatants.A!.weaponOptions.find((x) => x.weaponId === weaponId && !x.ranged && !x.offhand) as AttackOption), attackBonus: 30 });
+  ({ ...(satirlar(s.combatants.A!.weaponOptions, weaponId).find((x) => !x.ranged && !x.offhand) as AttackOption), attackBonus: 30 });
 function hit(s: BattleState, weaponId: string, rng: Rng = () => 0.5): { s: BattleState; a: Extract<BattleEvent, { type: 'attack_resolved' }>; evs: BattleEvent[] } {
   const r = execute(s, { type: 'attack', actorId: 'A', targetId: 'B', option: opt(s, weaponId) }, P1, rng);
   if (!r.ok) throw new Error(r.error);
@@ -160,7 +161,7 @@ describe('KANCA-122 D: KESIM-VE-EKLEME silahlarının bağlanan güçleri', () =
 
   it('Sacred Yataghan: silah hasarı ışıltı (Nur Ağzı), kritikte Blinded (DC 18 CON), Nur Patlaması Fiend/Undead dezavantajı', () => {
     const s = arena(['Sacred Yataghan'], ['Longsword'], { creatureType: 'beast' });
-    expect(s.combatants.A!.weaponOptions.filter((o) => o.weaponId === 'longsword').every((o) => o.damageType === 'radiant')).toBe(true);
+    expect(satirlar(s.combatants.A!.weaponOptions, 'longsword').every((o) => o.damageType === 'radiant')).toBe(true);
     expect(arena(['Sacred Yataghan'], ['Longsword'], {}, OLD).combatants.A!.weaponOptions.find((o) => o.weaponId === 'longsword')?.damageType).toBe('slashing');
     const crit = hit(s, 'longsword', seq(0.99, 0.01));
     expect(crit.a.critical).toBe(true);
@@ -178,7 +179,7 @@ describe('KANCA-122 D: KESIM-VE-EKLEME silahlarının bağlanan güçleri', () =
     // Koşullu pasif komut sonunda eşitlenir: ilk saldırıdan sonra etki var.
     const first = hit(held, 'shortsword');
     const fx = first.s.combatants.A!.effects?.find((e) => e.attackAdvWeapon !== undefined);
-    expect(fx?.attackAdvWeapon).toBe('dagger');
+    expect(fx?.attackAdvWeapon).toBe('dagger#bukrek-fang');
     expect(fx?.attackAdv).toBeUndefined();
     const dag = hit(first.s, 'dagger');
     expect(dag.a.mode).toBe('advantage');

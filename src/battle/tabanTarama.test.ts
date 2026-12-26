@@ -46,6 +46,7 @@ const KARAR: Record<string, [number, string]> = {
   'ui/audio/sound.tsx': [1, 'müzik kuralı'],
   'ui/bossIntroPlan.ts': [4, 'boss giriş videosu'],
   'ui/reasons.ts': [1, 'KUCUK-ARTIK-2: motorun ek verdiği yaratık adı mı (görünen ad); kâğıt bossun adı aynen'],
+  'ui/gorunumDegisim.ts': [1, 'UNUTULANLAR-1 PR 2: kaydın kendi jetonunun ikinci hâli; kâğıt boss kendi portresiyle, tabanın görseline dönmez'],
 };
 const files = import.meta.glob(['../**/*.ts', '../**/*.tsx', '!../**/*.test.*', '!../**/fixtures/**', '!../sim/**', '!../preview/**'], { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
 

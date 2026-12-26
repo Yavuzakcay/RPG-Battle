@@ -9,6 +9,7 @@
  * Haritasız savaşta konum yok: "yanında" ve "yayılımın içinde" aynı yükseklik bandı sayılır
  * (bkz. DECISIONS.md).
  */
+import { silahTabani } from '../rules/silahKimlik';
 import { imzaSilahOfKey } from './imzaSilah';
 import { vurusParcalari } from './elmasKabuk';
 import { dominantType } from './sakatlik';
@@ -387,7 +388,7 @@ export function weaponAttackEvents(
   const hooked = result.hit && (actor.paket || actor.effects?.some((e) => e.inspireUses?.length)) ? hitHookResults(state, actor, target, { spell: !!option.spell, melee: !option.ranged && !option.spell, ranged: !!option.ranged && !option.spell,
     critical: result.critical, advantage: mode === 'advantage', weaponType: dmgType ?? '', rolls: result.damage?.rolls ?? [], dice: swap?.dice ?? option.damage,
     ...(option.weaponId ? { weaponId: option.weaponId } : {}), ...(result.d20.kept === 20 ? { natural20: true } : {}),
-    ...(!option.spell && option.ranged && (option.meleeWeapon || option.returns || option.weaponId === 'sling' || !!WEAPON_LIST.find((w) => w.id === option.weaponId)?.thrown) ? { thrown: true } : {}) }, rng) : null;
+    ...(!option.spell && option.ranged && (option.meleeWeapon || option.returns || silahTabani(option.weaponId ?? '') === 'sling' || !!WEAPON_LIST.find((w) => w.id === silahTabani(option.weaponId ?? ''))?.thrown) ? { thrown: true } : {}) }, rng) : null;
   if (hooked) bonus = { ...bonus, extras: [...bonus.extras, ...hooked.extras] };
   // Kuyruk K54c: Yazgı Mührü: mühürlüye isabet eden dost mühürleyenin yeterliliği kadar ek hasar.
   const sealPlus = result.hit ? sealBonus(state, actor, target) : 0;
@@ -938,7 +939,7 @@ registerVerticalOpportunity(opportunityAttacks);
  */
 function monkHitFlags(option: AttackOption): { unarmed?: true; monkWeapon?: true } {
   if (option.weaponId === 'unarmed-strike') return { unarmed: true };
-  const w = WEAPON_LIST.find((x) => x.id === option.weaponId);
+  const w = WEAPON_LIST.find((x) => x.id === silahTabani(option.weaponId ?? ''));
   return w && !w.ranged && (w.category === 'simple' || (w.category === 'martial' && w.light)) ? { monkWeapon: true } : {};
 }
 
@@ -948,6 +949,6 @@ function monkHitFlags(option: AttackOption): { unarmed?: true; monkWeapon?: true
  */
 function thrownMelee97(state: BattleState, weapon: AttackOption): boolean {
   if (!sinif97On(state) || !weapon.weaponId) return false;
-  const w = WEAPON_LIST.find((x) => x.id === weapon.weaponId);
+  const w = WEAPON_LIST.find((x) => x.id === silahTabani(weapon.weaponId as string));
   return !!w && !w.ranged;
 }

@@ -4,6 +4,7 @@
  * Kurallar `data/yolculuk/ayarlar.json`: saat sayacı, kısa/uzun dinlenme (SRD 5.2.1 Resting), kısa dinlenme sınırı ve
  * Kolay'da 1 HP ile kalkma (ev kuralları), ganimet (altın + iksir), kilometre taşı ya da XP ile seviye.
  */
+import { esyaKazan, esyasiVar } from '../rules/kusanma';
 import ayar from '../../data/yolculuk/ayarlar.json';
 import { rollDice, rollTag, type Rng } from '../rules/dice';
 import { getClass, items } from '../data';
@@ -225,8 +226,8 @@ export function executeJourney(state: JourneyState | null, cmd: JourneyCommand, 
       if (!m) return fail('Üye seçilmeli.');
       if (prize.tur === 'diriltme') return alive(m) ? fail('Bu üye ölü değil.') : done(state, [{ type: 'prize_picked', prize, memberId: m.id }]);
       if (!alive(m)) return fail('Ölü üye eşya alamaz.');
-      if (m.sheet.itemNames.includes(prize.ad)) return fail('Bu üyede bu eşya zaten var.');
-      return done(state, [{ type: 'prize_picked', prize, memberId: m.id }]);
+      if (esyasiVar(m.sheet, prize.ad)) return fail('Bu üyede bu eşya zaten var.');
+      return done(state, [{ type: 'prize_picked', prize, memberId: m.id, ...(prize.tur === 'esya' ? { kusan: true as const } : {}) }]);
     }
     case 'revive_spell': {
       if (!state.route.kosu) return fail('Bu yolculukta savaş arası diriltme yok.');
@@ -288,7 +289,7 @@ export function reduceJourney(s: JourneyState | null, e: JourneyEvent): JourneyS
       if (p.tur === 'kisa') return { ...s, kosu: { ...kosu, kisaEk: kosu.kisaEk + 1 } };
       if (p.tur === 'diriltme') return { ...s, kosu, party: s.party.map((m) => (m.id === e.memberId ? { ...m, status: dirilenDurum(m.status) } : m)) };
       return { ...s, kosu, ...(p.tur === 'esya' ? { items: [...(s.items ?? []), p.id] } : {}),
-        party: s.party.map((m) => (m.id === e.memberId ? { ...m, sheet: { ...m.sheet, itemNames: [...m.sheet.itemNames, p.ad] } } : m)) };
+        party: s.party.map((m) => (m.id === e.memberId ? { ...m, sheet: e.kusan ? esyaKazan(m.sheet, p.ad) : { ...m.sheet, itemNames: [...m.sheet.itemNames, p.ad] } } : m)) };
     }
     case 'member_revived':
       return { ...s, party: s.party.map((m) => {

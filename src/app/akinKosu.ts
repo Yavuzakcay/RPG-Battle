@@ -3,6 +3,7 @@
  * teması ve koşu sonunda eşyanın asıl karaktere verilmesi (kazanılanlardan biri; uzun koşuyu bitirene bir yeni eşya daha). Koşu
  * kopyalarla oynandığı için burada asıl karaktere yazılan tek şey bu eşyalardır.
  */
+import { esyaKazan } from '../rules/kusanma';
 import akin from '../../data/akin.json';
 import data from '../../data/zar-gorselleri.json';
 import type { BattleState } from '../battle';
@@ -91,6 +92,6 @@ export function esyaVer(k: AkinKayit, characters: readonly SavedCharacter[], ite
   if (!c) return null;
   return {
     kayit: { ...k, ek: { ...k.ek, [alan]: { karakter: c.sheet.name, esya: it.id } } },
-    characters: characters.map((x) => (x.id === c.id ? { ...x, sheet: { ...x.sheet, itemNames: [...x.sheet.itemNames, it.name] } } : x)),
+    characters: characters.map((x) => (x.id === c.id ? { ...x, sheet: esyaKazan(x.sheet, it.name) } : x)),
   };
 }

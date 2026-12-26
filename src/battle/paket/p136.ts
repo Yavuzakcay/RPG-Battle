@@ -5,6 +5,7 @@
  * durum verdin, Dash, atlama, yakın dövüşte vuruldun / ıskalandın, iyileştin, tur sonu). 135 ve altı savaşta hiçbiri çalışmaz.
  * Saf; zar `rng` ile.
  */
+import { silahTabani } from '../../rules/silahKimlik';
 import { registerAttackMods136, registerKosul136, type AttackMods136 } from './p136hook';
 import { registerHitHook } from '../hitHooks';
 import { registerAfterAttack } from '../reactionHooks';
@@ -94,7 +95,7 @@ registerKosul136((state, actor, k, target) => {
   }
   if (k.startsWith('hedefAcEnAz:')) return on && !!target && target.ac >= Number(k.slice(12));
   if (k.startsWith('turEnCok:')) return on && state.round <= Number(k.slice(9));
-  if (k.startsWith('yanEl:')) return on && actor.offHandOption?.weaponId === k.slice(6);
+  if (k.startsWith('yanEl:')) return on && silahTabani(actor.offHandOption?.weaponId ?? '') === k.slice(6);
   if (k.startsWith('kendiYuzey:')) return on && surfaceIs(state, actor, k.slice(11).split('/'));
   if (k.startsWith('hedefYuzey:')) return on && surfaceIs(state, target, k.slice(11).split('/'));
   if (k.startsWith('hedefBoyutEnCok:')) return on && !!target && 'TSMLHG'.indexOf(target.size ?? 'M') <= 'TSMLHG'.indexOf(k.slice(16));

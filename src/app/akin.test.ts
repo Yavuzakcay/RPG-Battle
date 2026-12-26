@@ -2,6 +2,7 @@
  * Görev AKIN: koşunun uygulama tarafı. Savaş kopyalarla kurulur ve sonucu yalnız koşuya yazılır; ödül havuzu yalnız çalışan ve
  * partinin kullanabildiği eşyalar; kayıt ve sürdürme; en iyi derece; boss zarı; koşu sonu eşyası (odaya üye karaktere yazılmaz).
  */
+import { esyaKazan, esyasiVar } from '../rules/kusanma';
 import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -255,7 +256,8 @@ describe('kayıt, derece ve koşu sonu', () => {
     const aday = esyaAdaylari(k.state, KADRO, it)[0]!;
     const r = esyaVer(k, KADRO, it.id, aday.id)!;
     const yeni = r.characters.find((c) => c.id === aday.id)!;
-    expect(yeni).toEqual({ ...aday, sheet: { ...aday.sheet, itemNames: [...aday.sheet.itemNames, it.name] } });
+    expect(yeni).toEqual({ ...aday, sheet: esyaKazan(aday.sheet, it.name) });
+    expect(esyasiVar(yeni.sheet, it.name)).toBe(true);
     expect(r.characters.filter((c) => c.id !== aday.id)).toEqual(KADRO.filter((c) => c.id !== aday.id));
     expect(esyaVer(r.kayit, r.characters, kazanilanEsyalar(k.state)[1]?.id ?? it.id, aday.id)).toBeNull();
     expect(esyaVer({ ...k, ek: { hazir: true } }, KADRO, it.id, aday.id)).toBeNull();
@@ -300,7 +302,9 @@ describe('kayıt, derece ve koşu sonu', () => {
     const it = kazanilanlar.find((x) => alir(a.characters, x))!;
     const b = esyaVer(a.kayit, a.characters, it.id, alir(a.characters, it))!;
     expect([b.kayit.ek.ekVerildi?.esya, b.kayit.ek.verildi?.esya]).toEqual([ek[0]!.id, it.id]);
-    expect(b.characters.flatMap((c) => c.sheet.itemNames).length).toBe(KADRO.flatMap((c) => c.sheet.itemNames).length + 2);
+    // Büyülü zırh ya da silah çantaya geçebilir; hiçbir eşya kaybolmaz.
+    const buyulu = (l: SavedCharacter[]) => l.flatMap((c) => [...c.sheet.itemNames, ...(c.sheet.canta ?? [])]).filter((n) => items.some((x) => x.name === n)).length;
+    expect(buyulu(b.characters)).toBe(buyulu(KADRO) + 2);
     expect(esyaVer({ ...k, ek: { hazir: true } }, KADRO, ek[0]!.id, alir(KADRO, ek[0]!))).toBeNull();
   });
   it('yenilgi: kazanılan savaş sayısı ve eşyalar kalır, zar açılmaz', () => {

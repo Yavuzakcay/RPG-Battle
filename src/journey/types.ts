@@ -147,7 +147,7 @@ export type JourneyEvent =
   | { type: 'run_returned'; stop: number }
   | { type: 'advanced'; stop: number; hour: number; revived: string[] }
   | { type: 'potion_drunk'; memberId: string; rolls: number[]; hp: number; item?: string; ownerId?: string }
-  | { type: 'prize_picked'; prize: JourneyPrize; memberId?: string }
+  | { type: 'prize_picked'; prize: JourneyPrize; memberId?: string; /** Görev KUSANMA: kazanılan silah, zırh ya da kalkan kuşanılır (eski olayda yok: eşya listesine). */ kusan?: true }
   | { type: 'member_revived'; casterId: string; memberId: string; spell: string; slot: number; pact?: true; hp: number }
   | { type: 'journey_finished'; result: 'won' | 'lost' }
   | { type: 'reward_claimed'; stopId: string; gold: number; potions: number; items: string[] };
