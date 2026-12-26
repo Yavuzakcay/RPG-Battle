@@ -38,9 +38,9 @@ describe('kart metni', () => {
     expect(kart('sacred-yataghan')).toMatch(/^Yataghan · 1d8 \(1d10\) \+3 radiant · melee · STR or DEX \| \+2d10 radiant \(Fiend, Undead\)/);
     expect(itemDetail(by('boomerang-l1'))).toContain('Used with Dart proficiency and mastery.');
   });
-  it('tür adları istenen yirmi ad; ailelerin yedi evresinde', () => {
-    expect([...new Set(items.map(ozelTurAdi).filter(Boolean))].sort()).toEqual(['Axe', 'Boomerang', 'Censer', 'Chakram', 'Crystal Dagger', 'Footwraps', 'Handwraps', 'Harpoon', 'Harpoon Gun', 'Kanabo', 'Katana', 'Khopesh', 'Medallion', 'Perfume Bottle', 'Staff', 'Throwing Star', 'War Fan', 'War Scythe', 'Wrist Blade', 'Yataghan']);
-    for (const a of ['boomerang', 'eye-medallion', 'war-fan', 'chakram', 'censer-mace', 'throwing-star', 'wrist-blade', 'crystal-dagger', 'war-yataghan', 'headsman-axe', 'harpoon-gun', 'wayfarer-staff']) expect(items.filter((i) => i.aile === a && ozelTurAdi(i)).length, a).toBe(7);
+  it('tür adları istenen yirmi bir ad; ailelerin yedi evresinde', () => {
+    expect([...new Set(items.map(ozelTurAdi).filter(Boolean))].sort()).toEqual(['Axe', 'Boomerang', 'Censer', 'Chakram', 'Crystal Dagger', 'Flying Sword', 'Footwraps', 'Handwraps', 'Harpoon', 'Harpoon Gun', 'Kanabo', 'Katana', 'Khopesh', 'Medallion', 'Perfume Bottle', 'Staff', 'Throwing Star', 'War Fan', 'War Scythe', 'Wrist Blade', 'Yataghan']);
+    for (const a of ['boomerang', 'eye-medallion', 'war-fan', 'chakram', 'censer-mace', 'throwing-star', 'wrist-blade', 'crystal-dagger', 'war-yataghan', 'headsman-axe', 'harpoon-gun', 'wayfarer-staff', 'flying-sword', 'katana']) expect(items.filter((i) => i.aile === a && ozelTurAdi(i)).length, a).toBe(7);
     // Kendi tür adı olan silahın tabanı ayrıntıda yazılabilsin.
     for (const i of items.filter(ozelTurAdi)) expect(weapons.some((w) => w.id === i.katalog?.taban), i.id).toBe(true);
   });

@@ -258,7 +258,7 @@ export const TIPLER: Tip[] = [
     tur: 'human', sinif: 'monk', altSinif: 'keskinlik-disiplini', cinsiyet: 'kadin', gecmis: 'avci-izci', sira: 'dex,wis,con,str,int,cha', bonus: { dex: 2, wis: 1 },
     zirh: [['Zırhsız', 1]], silah: ['Shortsword', 'Dart'], altSilah: ['Shortsword', 'Longsword'], sinifSilahi: 'Longsword', beceri: ['acrobatics', 'insight'], turBeceri: ['history'], turFeat: 'savage-attacker',
     ilerleme: { 4: [ASI, { dex: 1, wis: 1 }], 8: [ASI, { dex: 2 }], 12: [ASI, { wis: 2 }], 16: [ASI, { wis: 2 }], 19: ['boon-of-combat-prowess', { dex: 1 }] },
-    esya: { olagandisi: ['Weapon, +1@Longsword<11', 'Cloak of Protection', 'Goggles of Night', 'Potion of Greater Healing', 'Boots of Elvenkind'], nadir: ['Bracers of Defense', 'Potion of Superior Healing', 'Potion of Heroism'], cokNadir: [] } },
+    esya: { olagandisi: ['Cloak of Protection', 'Goggles of Night', 'Potion of Greater Healing', 'Boots of Elvenkind'], nadir: ['Bracers of Defense', 'Potion of Superior Healing'], cokNadir: ['Manual of Quickness of Action'] } },
   { id: 'sessiz-ecel', baslik: ['Sessiz Ecel', 'Silent Death'],
     tanitim: ['Yüzüm bebek gibi, ruhumsa huysuz bir ihtiyar. Bir anda geleceğim ve bitecek her şey. Ne beni göreceksin ne de bir ses duyacaksın. Son hissettiğin şey olacak ensendeki soğuk nefes.', "I have the face of a baby and the soul of a grumpy old man. I'll come out of nowhere, and it will all be over. You won't see me. You won't hear a thing. The last thing you feel will be a cold breath on your neck."],
     tur: 'halfling', soy: 'slender', sinif: 'rogue', altSinif: 'suikastci', cinsiyet: 'kadin', gecmis: 'criminal', sira: 'dex,con,wis,int,cha,str', bonus: { dex: 2, con: 1 },

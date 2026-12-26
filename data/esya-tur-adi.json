@@ -6,7 +6,8 @@
     "war-fan": "War Fan",
     "chakram": "Chakram",
     "censer-mace": "Censer", "throwing-star": "Throwing Star", "wrist-blade": "Wrist Blade", "crystal-dagger": "Crystal Dagger",
-    "war-yataghan": "Yataghan", "headsman-axe": "Axe", "harpoon-gun": "Harpoon Gun", "wayfarer-staff": "Staff"
+    "war-yataghan": "Yataghan", "headsman-axe": "Axe", "harpoon-gun": "Harpoon Gun", "wayfarer-staff": "Staff",
+    "flying-sword": "Flying Sword", "katana": "Katana"
   },
   "_tabanGizli": "ALT-SINIF-ESYA: kuralı tabanından, ama kartta tabanın adı yazılmayan aileler.",
   "tabanGizli": ["headsman-axe"],

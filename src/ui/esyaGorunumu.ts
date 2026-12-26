@@ -8,7 +8,7 @@
 import data from '../../data/alt-sinif-yadigar.json';
 import { armor, items, weapons } from '../data';
 import type { Combatant } from '../battle/types';
-import { buyuyenAsa, KALKAN_CIZIMI, govdeEvresi, type EsyaSahibi } from '../rules/altSinifEsya';
+import { buyuyenAsa, KALKAN_CIZIMI, govdeEvresi, yadigarAilesiMi, yadigarOlan, type EsyaSahibi } from '../rules/altSinifEsya';
 import type { KusanmaSatiri } from '../rules/kusanma';
 import { silahEsyasi, silahTabani } from '../rules/silahKimlik';
 import { t } from '../i18n';
@@ -33,6 +33,11 @@ export function silahAdi(s: Sahip, metin: string): string {
     const ad = weapons.find((w) => w.id === id)?.name;
     if (ad && kalip(ad).test(metin)) return degistir(metin, ad, yadigarAdi(ikon));
   }
+  // Yadigârın kendisi olan aile (Keskin Ezgi Kılıcı): 17. seviyede ailenin her evresi, 7. evre her zaman.
+  for (const a of Object.keys(s?.aile ?? {})) for (const it of items) {
+    const y = it.aile === a ? yadigarOlan(s, it) : undefined;
+    if (y && kalip(it.name).test(metin)) return degistir(metin, it.name, yadigarAdi(y));
+  }
   return metin;
 }
 /** Kalkanın görünen adı ("Shield", "Shield +1"). */
@@ -46,6 +51,8 @@ const artili = (id: string): boolean => /^(weapon|shield|armor)-[123]$/.test(id)
  */
 export function silahIkonYolu(s: Sahip, tabanId: string | undefined, esya?: string): string | undefined {
   const it = esya ? items.find((i) => i.id === esya) : undefined, aile = it?.aile;
+  if (yadigarOlan(s, it)) return `${aile}-l7`;
+  if (aile && yadigarAilesiMi(aile)) return esya;
   const y = aile ? s?.aile?.[aile] : !esya || artili(esya) ? s?.silah?.[tabanId ?? ''] : undefined;
   if (!y || !s) return esya ?? tabanId;
   const evre = govdeEvresi(s.seviye);

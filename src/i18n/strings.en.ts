@@ -550,7 +550,7 @@ export const en: Strings = {
     status: { calisir: 'works', kismi: 'partial', planli: 'planned', hikaye: 'story', calismiyor: 'not working' } as Record<string, string>,
     govde: { title: 'Body appearance', level: (n: number) => `L${n}`, alt: (n: number) => `L${n} body icon` },
     yadigar: { title: 'Relic', own: 'Your subclass items', note: 'Grants no power; it has no weight and uses no attunement or item allowance.', staff: 'The staff of this doctrine.',
-      shape: (w) => `The ${w} you carry appears with this name and icon.`, buyur: (w) => `The ${w} you carry appears with this name; its art grows with your level and reaches this form at level 17.`, sword: 'first one-handed sword' },
+      shape: (w) => `The ${w} you carry appears with this name and icon.`, buyur: (w) => `The ${w} you carry appears with this name; its art grows with your level and reaches this form at level 17.`, aile: (w) => `The ${w} you carry takes this name at level 17; it is also stage 7 of its family.` },
     noDesc: 'No Turkish description yet.',
     monsterSummary: (size: string, type: string, cr: string, ac: number, hp: number) => `${size} ${type}; CR ${cr}, AC ${ac}, ${hp} HP.`,
     /** KATALOG-F2: catalog monster speed kinds and map footprint (hexes). */

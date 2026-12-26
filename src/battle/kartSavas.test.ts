@@ -2,8 +2,11 @@
  * HEX-TAKIM C: büyülü silah, zırh ve kalkanın kartı savaştakiyle aynı (zar, tür, bonus, erişim, menzil, geri dönme, AC). Savaş
  * gerçek kurulumla (`startBattle`): eşya kancaları, bağ ve fırlatma seçenekleri dahil.
  */
-import { describe, expect, it } from 'vitest';
-import { armor, items, weapons, type Item } from '../data';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import wizard from '../../icerik/ek-wizard.json';
+import { applyPackSubclasses } from '../content/paket';
+import { validatePack } from '../content/schema';
+import { armor, classData, items, weapons, type Item } from '../data';
 import { blankCharacter } from '../rules/builder';
 import { kalkanAc, kusan, kusanmaTuru, tabanAdaylari, zirhKarti } from '../rules/kusanma';
 import { deriveStats, type CharacterSheet } from '../rules/stats';
@@ -16,9 +19,20 @@ import { CURRENT_RULES } from './ruleVersion';
 import type { AttackOption, Combatant } from './types';
 
 const SKOR = { str: 20, dex: 14, con: 10, int: 16, wis: 12, cha: 18 };
-/** Eşyayı kullanabilen karakter: ailesinin sınıfı, yoksa Fighter; pakt kılıcında Invocation'ı, Kaltakkıran'da zırhı. */
+const ilk = classData.subclasses;
+// Uçan Kılıç'ın yetkinliği ve kilidi alt sınıfından (Keskin Ezgi Öğretisi).
+beforeAll(() => {
+  const r = validatePack(wizard, { taken: [], packs: [] });
+  if (!r.ok) throw new Error(JSON.stringify(r.errors));
+  const alt = r.pack.subclasses.filter((x) => x.id === 'kilic-sarkisi-ogretisi');
+  classData.subclasses = [...ilk, ...alt];
+  applyPackSubclasses(alt);
+});
+afterAll(() => { classData.subclasses = ilk; applyPackSubclasses([]); });
+/** Eşyayı kullanabilen karakter: ailesinin sınıfı (Fighter'a açıksa o; alt sınıfa kilitliyse o alt sınıf), yoksa Fighter; pakt kılıcında Invocation'ı, Kaltakkıran'da zırhı. */
 function sayfa(i: Item): CharacterSheet {
-  const s = { ...blankCharacter('k').sheet, raceId: 'human', classId: i.uyumSinif?.[0] ?? (i.uyumKosul ? 'warlock' : 'fighter'), level: 9, baseScores: SKOR, itemNames: i.ikiForm ? ["Hex's Paladin Armor"] : [], weapons: [] } as CharacterSheet;
+  const classId = i.uyumSinif?.includes('fighter') ? 'fighter' : i.uyumSinif?.[0] ?? (i.uyumKosul ? 'warlock' : 'fighter'), alt = i.uyumAltSinif?.[classId]?.[0];
+  const s = { ...blankCharacter('k').sheet, raceId: 'human', classId, ...(alt ? { subclassId: alt } : {}), level: 9, baseScores: SKOR, itemNames: i.ikiForm ? ["Hex's Paladin Armor"] : [], weapons: [] } as CharacterSheet;
   return i.uyumKosul ? { ...s, invocations: ['pact-of-the-blade'], pactWeapon: i.name } as CharacterSheet : s;
 }
 const savasta = (s: CharacterSheet): Combatant => startBattle('kart', 'kart', [combatantFromSheet(s, { id: 'A', ownerId: 'p' }), mk('B', { side: 'enemies' })], zar(), { map: { id: 'col' }, kuralSurumu: CURRENT_RULES }).state.combatants.A as Combatant;

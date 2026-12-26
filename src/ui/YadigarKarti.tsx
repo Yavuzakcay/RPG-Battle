@@ -5,7 +5,8 @@
  */
 import { t } from '../i18n';
 import { yadigarKucuk, yadigarMetni, yadigarOf } from './yadigar';
-import { acikAltSiniflar, buyuyenAsa, yadigarBicimi } from '../rules/altSinifEsya';
+import { acikAltSiniflar, buyuyenAsa, yadigarAilesi, yadigarBicimi } from '../rules/altSinifEsya';
+import { ozelTurAdi } from '../rules/turAdi';
 import type { CharacterSheet } from '../rules/stats';
 import './yadigar.css';
 
@@ -13,11 +14,12 @@ const BASE = import.meta.env.BASE_URL;
 
 type Eser = { ikon: string; ad: string; metin: string };
 function Satir({ k0, px, kucuk }: { k0: Eser; px: number; kucuk?: boolean }) {
-  const o = yadigarMetni(k0), b = yadigarBicimi(o.ikon), L = t().dex.yadigar;
+  const o = yadigarMetni(k0), b = yadigarBicimi(o.ikon), a = yadigarAilesi(o.ikon), L = t().dex.yadigar;
+  const nerede = a ? L.aile(ozelTurAdi({ id: '', aile: a }) ?? a) : b && (buyuyenAsa(o.ikon) ? L.buyur : L.shape)(b[0] as string);
   return (
     <li className="yadigar-satir" data-yadigar={o.ikon.replace(/^.*\/|\.webp$/g, '')}>
       <img src={`${BASE}${kucuk ? yadigarKucuk(o.ikon) : o.ikon}`} alt="" width={px} height={px} loading="lazy" decoding="async" draggable={false} />
-      <div><b>{o.ad}</b><p>{o.metin}</p>{b && <p className="mute yadigar-bicim">{(buyuyenAsa(o.ikon) ? L.buyur : L.shape)(b.length > 1 ? L.sword : b[0] as string)}</p>}</div>
+      <div><b>{o.ad}</b><p>{o.metin}</p>{nerede && <p className="mute yadigar-bicim">{nerede}</p>}</div>
     </li>
   );
 }

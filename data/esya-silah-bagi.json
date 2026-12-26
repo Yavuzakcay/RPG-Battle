@@ -356,6 +356,20 @@
     "wayfarer-staff-l4": ["quarterstaff"],
     "wayfarer-staff-l5": ["quarterstaff"],
     "wayfarer-staff-l6": ["quarterstaff"],
-    "wayfarer-staff-l7": ["quarterstaff"]
+    "wayfarer-staff-l7": ["quarterstaff"],
+    "flying-sword-l1": ["longsword"],
+    "flying-sword-l2": ["longsword"],
+    "flying-sword-l3": ["longsword"],
+    "flying-sword-l4": ["longsword"],
+    "flying-sword-l5": ["longsword"],
+    "flying-sword-l6": ["longsword"],
+    "flying-sword-l7": ["longsword"],
+    "katana-l1": ["longsword"],
+    "katana-l2": ["longsword"],
+    "katana-l3": ["longsword"],
+    "katana-l4": ["longsword"],
+    "katana-l5": ["longsword"],
+    "katana-l6": ["longsword"],
+    "katana-l7": ["longsword"]
   }
 }
