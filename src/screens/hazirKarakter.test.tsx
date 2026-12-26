@@ -8,6 +8,7 @@ import { applyStoredContent, loadLocalFolder } from '../content/store';
 import { createMapBattle, planParticipants } from '../app/setup';
 import { dispatch } from '../ui/session';
 import { sheetAvatar } from '../battle/avatar';
+import { effectiveAc } from '../battle/divine';
 import { altSinifSekli, eligibleForms, shapeLimits } from '../battle/druid';
 import { seeded } from '../sim/balance';
 import { fitAdvancements, advSlotKey, isStyleChoice } from '../rules/advancement';
@@ -16,7 +17,8 @@ import { characterIssues, classSkillTotal, expertiseKit, featSkillCount, newChar
 import { classKit, gainedFeatures, subclassLevel, subclassesOf } from '../rules/classFeatures';
 import { invocationSlots } from '../rules/invocations';
 import { itemHasMechanic, itemTone } from '../rules/itemWorks';
-import { kusanmaEsyasi, kusanmaUygun } from '../rules/kusanma';
+import { kusanili } from '../rules/kusanmaHook';
+import { eskidenKusan, kilitliyiCantaya, kusanmaEsyasi, kusanmaUygun, yuvaDuzelt } from '../rules/kusanma';
 import { changeCounts, fitChanges } from '../rules/levelChoices';
 import { masteryRight, sheetWeaponProficient } from '../rules/mastery';
 import { attunementCount, deriveStats, maxAttuned, proficientSkills } from '../rules/stats';
@@ -86,6 +88,7 @@ const DEGISKEN: Record<string, string> = {
 };
 const nadirlikOf = (ad: string): string | undefined => {
   const it = items.find((i) => i.name === ad), srd = (srdEsya as { items?: Array<{ id: string; rarity: string }> }).items?.find((x) => `magic-items:${x.id}` === it?.srd);
+  if (it?.katalog) return (NADIR as Record<string, string>)[it.katalog.nadirlik];
   return !srd ? undefined : /^(Common|Uncommon|Rare|Very Rare|Legendary)$/.test(srd.rarity) ? srd.rarity : DEGISKEN[ad];
 };
 
@@ -160,6 +163,21 @@ describe('600 hâl', () => {
       }
     });
   }
+});
+
+describe('HAZIR-TANITIM: Kalkanlı Paladin', () => {
+  it('kalkanı seviyeyle büyür: tek kalkan, takılı, doğru AC ile savaşa girer', () => {
+    const p = plan('kalkanli-yuzbasi');
+    // AC = zırh + kalkan (2 + büyüsü) + Defense 1 + Cloak of Protection 1 (11+) + Ring of Protection 1 (17+).
+    for (const [L, kalkan, ac] of [[5, 'Shield, +1', 21], [11, 'Sunward Shield', 24], [17, 'Deflector Knight Shield', 26], [20, 'Deflector Knight Shield', 26]] as const) {
+      const c = withSkills(hazirKarakter(p, { seviye: L }));
+      expect([...c.sheet.itemNames, ...(c.sheet.canta ?? [])].filter((n) => /Shield/.test(n)), `${L}`).toEqual([kalkan]);
+      expect(kusanili(c.sheet).shield, `${L}: takılı`).toBe(true);
+      const kisiler = planParticipants({ party: [c], enemies: [{ monster: getMonster('goblin-warrior'), count: 1 }], mapId: 'col', variantId: 'gunduz' }), rng = seeded(L);
+      const s = dispatch(createMapBattle(kisiler, { mapId: 'col', variantId: 'gunduz' }, rng), { type: 'start_battle' }, rng).state;
+      expect([deriveStats(c.sheet).ac, effectiveAc(s, s.combatants.pc1!)], `${L}: AC`).toEqual([ac, ac]);
+    }
+  });
 });
 
 describe('düzenleme', () => {
@@ -274,5 +292,26 @@ describe('ekran', () => {
     await setLang('en');
     expect(ciz()).toContain('Axe of the Mountain');
     await setLang('tr');
+  });
+});
+
+describe('HEX-TAKIM: kilitli silah adımı hazır karaktere dokunmaz', () => {
+  it('30 karakter 3, 11 ve 20. seviyede açılır, kaydedilir, yeniden açılır: silahları ve eşyaları elinde, çanta boş', () => {
+    expect(HAZIRLAR).toHaveLength(30);
+    for (const p of HAZIRLAR) for (const seviye of [3, 11, 20]) {
+      const ad = `${p.id} ${seviye}`, c = hazirKarakter(p, { seviye });
+      const elde = (x: SavedCharacter) => [x.sheet.weapons, x.sheet.offHand, x.sheet.armorName, x.sheet.shield, x.sheet.itemNames, x.sheet.canta ?? []];
+      expect(kilitliyiCantaya(c.sheet), ad).toBe(c.sheet);
+      const kayit = JSON.parse(JSON.stringify(savableCharacter(withSkills(c)))) as SavedCharacter;
+      expect(elde(kayit), `${ad}: kayıt`).toEqual(elde(c));
+      // Oluşturucunun açılış yolu (`Builder` `boot`).
+      const yeniden = { ...kayit, sheet: yuvaDuzelt(kilitliyiCantaya(eskidenKusan(kayit.sheet).sheet)).sheet };
+      expect(elde(yeniden), `${ad}: yeniden açılış`).toEqual(elde(c));
+      expect(yeniden.sheet.canta ?? [], ad).toEqual([]);
+      expect(sorunlar(yeniden), ad).toEqual([]);
+      const h = renderToStaticMarkup(<Builder initial={kayit} step={'equipment' as never} onSave={() => {}} onCancel={() => {}} />);
+      expect(h, ad).not.toContain('eq-bag');
+      for (const w of c.sheet.weapons ?? []) expect(h, ad).toContain(w.name.replace(/'/g, '&#x27;').replace(/&(?!#x27;)/g, '&amp;'));
+    }
   });
 });

@@ -98,6 +98,11 @@ export interface ActiveEffect {
   e211?: import('./etki211').Etki211;
   /** Görev METIN-DUZELT PR G (212 eşya verisi, Siperli Saplama): alınan ilk silah darbesinde biter. */
   e212?: { ilkDarbe?: true };
+  /** Görev HEX-TAKIM (214): iki formlu silah zincir formunda (`ikiForm214.ts`; etki yoksa kılıç). */
+  ikiForm?: { silah: string };
+  /** Görev HEX-TAKIM (214): kaynağın zincirinin sarmalı; `direncKirar`: bu türlere direnç sayılmaz. */
+  sarmal214?: { silah: string };
+  direncKirar?: string[];
   /** Kuyruk K54 (sürüm 25): hareketi fırsat saldırısı doğurmaz (Çevik Yaşlı). */
   noProvoke?: boolean;
   /** Kuyruk K54b (sürüm 27): zor zemin ve zemin (yüzey) hasarı yok sayılır (Kuşbakışı Plan; `groundWard.ts`). */
@@ -1131,9 +1136,9 @@ export interface Combatant {
    * (savaş başında uygulanır); `dolu`, `tam`: savaş başındaki dolu haklar ve can sınırı (savaş sonunda azalanı bulmak için). `ayaktaTutmaz`: yalnız Akın koşar: karakterlerin hepsi düşünce savaş biter (kurulumda yazılır; yoksa yoldaş tarafını tutar).
    */
   yoldas?: { no: string; kaynak?: Record<string, number>; dolu?: Record<string, number>; tam?: number; ayaktaTutmaz?: true;
-    /** Görev YOLDAS-DUDUK (214): çağıran düdük (`summon` bağıyla birlikte; `no` boş); geri alınınca kalan canı; yeniden doğuşunun canı (Rebirth). */
+    /** Görev YOLDAS-DUDUK (215): çağıran düdük (`summon` bağıyla birlikte; `no` boş); geri alınınca kalan canı; yeniden doğuşunun canı (Rebirth). */
     duduk?: string; geriHp?: number; dogus?: number };
-  /** Görev YOLDAS-DUDUK (214): karakterin çağırma bilgisi (kurulumda kayıttan; yalnız düdüğü olanda). `izin` yoksa izin aranmaz. */
+  /** Görev YOLDAS-DUDUK (215): karakterin çağırma bilgisi (kurulumda kayıttan; yalnız düdüğü olanda). `izin` yoksa izin aranmaz. */
   duduk?: DudukBilgisi;
   /** Görev TE99: alet yetkinlikleri (`data/srd/tools.json` kimliği; yalnız Thieves' Tools kilit açmada kullanılır). */
   toolProfs?: string[];
@@ -1144,6 +1149,8 @@ export interface Combatant {
   acExtra?: number;
   /** Görev TE99 (99+): kalkan takılıyken kullanılamayan Two-Handed silah seçenekleri (yalnız arayüz nedeni için). */
   shieldBlocked?: AttackOption[];
+  /** Görev HEX-TAKIM (214): şart koştuğu zırh giyilmediği için kullanılamayan silah (yalnız arayüz nedeni için; `ikiForm214.ts`). */
+  kilitliSilah?: { silah: string; esya: string; zirh: string; secenekler: AttackOption[] };
   srd83?: true;
   /** Kuyruk 19 (Epic Boon): Improve Fate sahibi (60 ft; dost için ve düşman için), `syncAuras` yazar. */
   fateBy?: string;
@@ -2005,6 +2012,9 @@ export interface HpPool {
   held?: boolean;
 }
 
+/** Görev HEX-TAKIM (214): iki formlu silahın bir formu (eşya verisi `Item.ikiForm`; `ikiForm214.ts`). `taslar`: zırhtaki Seviye 3 taşların türleri. */
+export interface IkiFormSecenek { form: 'kilic' | 'zincir'; zar: string; fiziksel: string[]; turler: string[]; taslar: string[]; adaptif: string; tasAdaptif?: string; sarmal?: string; tasSarmal?: string; cekFt?: number }
+
 /** Bir saldırı seçeneği (silah saldırısı veya büyü saldırısı). */
 export interface AttackOption {
   label: string;
@@ -2073,6 +2083,8 @@ export interface AttackOption {
   /** Kuyruk MB1 (68+, SRD Lance): binek dışında iki elli (`unlessMounted`); karakterin diğer eli dolu (kalkan ya da yan el; `handBusy`). */
   unlessMounted?: boolean;
   handBusy?: boolean;
+  /** Görev HEX-TAKIM (214): iki formlu silah. */
+  ikiForm?: IkiFormSecenek;
   /** Görev TE99 (99+, SRD 5.2.1 Two-Handed): Two-Handed silah, karakter kalkan taşıyor: saldırı yok (savaş başında seçenekten çıkar). */
   shieldBusy?: boolean;
   /** Görev TE99: kural sürümü 99+ savaşta bu seçeneğin yerine geçen seçenek (eşya bonusu bağı; savaş başında çözülür). */
@@ -2325,7 +2337,7 @@ export type Command =
   | { type: 'grant_inspiration'; targetId: string; passToId?: string }
   /** Görev TESLIM (182+, yalnız Game Master): düşmanlar teslim oldu; savaş bitince akıbetleri (`teslim.ts`). */
   | { type: 'surrender'; ids: string[] }
-  /** Görev YOLDAS-DUDUK (214; `duduk.ts`): düdükle yoldaş çağır, düdüğe geri al; Game Master'ın savaştaki izin değişikliği. */
+  /** Görev YOLDAS-DUDUK (215; `duduk.ts`): düdükle yoldaş çağır, düdüğe geri al; Game Master'ın savaştaki izin değişikliği. */
   | { type: 'call_companion'; actorId: string; duduk: string; canavar: string; targetHex?: Offset; ad?: string }
   | { type: 'recall_companion'; actorId: string }
   | { type: 'companion_permission'; targetId: string; izin: import('../rules/duduk').YoldasIzni }
@@ -2959,7 +2971,7 @@ export type BattleEvent =
   | { type: 'retreated'; actorId: string; ids: string[]; label: string; /** KARAR104-KALAN: çekilme yeri (yoksa `duzlem`; likantropi `likantrop`). */ floor?: string }
   /** Görev TESLIM (182+): haritadan çıkarlar (`offFloor: 'teslim'`), etkileri, alanları ve çağrıları biter; savaş sonunda seçilen akıbet. */
   | { type: 'surrendered'; ids: string[] }
-  /** Görev YOLDAS-DUDUK (214): düdük çalındı (savaştaki tek çağrı harcandı; yaratık `summoned` ile gelir), izin değişti. */
+  /** Görev YOLDAS-DUDUK (215): düdük çalındı (savaştaki tek çağrı harcandı; yaratık `summoned` ile gelir), izin değişti. */
   | { type: 'companion_called'; actorId: string; duduk: string; canavar: string }
   | { type: 'companion_permission'; targetId: string; izin: import('../rules/duduk').YoldasIzni }
   | { type: 'surrender_fate'; choice: import('./teslimSurum').TeslimKarari; zaman: string }

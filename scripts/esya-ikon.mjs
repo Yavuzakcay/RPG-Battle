@@ -12,6 +12,8 @@
 // (tek tek uyarı, yazılmaz). Zemin kipi köşe renginden: macenta (#FF00FF, `isMagenta`) sayfada anahtar macenta-pembe tonu siler, despill macenta taşmasını
 // (min(R, B) − G) bastırır; nesnenin mavi/altın parıltısı kalır. Yeşil sayfada davranış önceki gibidir. Çıktı her çalıştırmada aynıdır (idempotent). Tam çalıştırma hiçbir manifestin (ana + katalog) hedefi olmayan eski dosyaları
 // listeler, yalnız --temizle ile siler.
+// Öğe düzeltmeleri (HEX-TAKIM E): `kopya: [{ alan: [[x, y], …], kaydir: [dx, dy] }]` çokgenin içi (kaynak px) sayfanın kaydırılmış
+// yerinden doldurulur (istenmeyen parça silinir, komşu parıltı sürer); `pariltiSil: true` macenta sayfada soluk parıltı alfasız olur.
 // Kontrol görselleri (hücre no + kimlik): --kontrol → harita/belgeler/ESYA-IKON-KONTROL/<sayfa>.png. --kuru: dosya yazmadan özet.
 // Kullanım: npm run esya-ikon [-- --kontrol] [-- --kaynak <klasör>] [-- --sayfa varyant-1,silah-2] [-- --manifest data/katalog-ikon-sayfalar.json]
 //   [-- --temizle]
@@ -57,6 +59,7 @@ export const ESIK = { alt: 45, ust: 160, delik: 55, delikMinPx: 3, yesilFark: 20
   pembeTon: [290, 25], pembeS: 0.55, pembeSondur: 0.75,
   /** Cam nötrleme (manifest `camNotr`, IKON-KUCUK-TUR): ton aralığı (derece; 300°–360° ve 0°–20°: macenta-pembe ve despill sonrası
    *  kalan somon), en az parlaklık, en çok doygunluk (altın sıvı ve mantar tıpa ton > 20°, dışarıda kalır). */
+  /** Parıltı silme (öğe `pariltiSil`). */ pariltiR: 225, pariltiFark: 25, pariltiPembe: 60, cizgiR: 85,
   camTon: [300, 20], camL: 110, camS: 0.6,
   /** Duman nötrleme (manifest `dumanNotr`): en çok doygunluk. */
   dumanS: 0.42,
@@ -561,6 +564,7 @@ export function anahtarla(rgb, w, h, zemin, hepsi = false, ic = { x0: 0, y0: 0, 
     const m = guclu ? ort : mx;
     if (G > m) out[i * 4 + 1] = Math.round(m);
   }
+  if (kip === 'macenta' && secenek.parilti) pariltiTemizle(rgb, w, h, out);
   // Bileşenler (alfa ≥ 128, 8 komşu): en büyüğün %6'sı altı atılır; yarı saydam kenar yalnız tutulan bileşene 2 px yakınsa kalır.
   const maske = new Uint8Array(n);
   for (let i = 0; i < n; i++) maske[i] = out[i * 4 + 3] >= 128 ? 1 : 0;
@@ -682,6 +686,48 @@ async function kare(rgba, w, h, kutu, boyut) {
     .webp({ quality: 88, alphaQuality: 100, effort: 5 }).toBuffer();
 }
 
+/** Öğe düzeltmesi `kopya`: çokgenin içindeki pikseller sayfanın (dx, dy) kaydırılmış yerinden alınır (kaynak değişmeden okunur). */
+export function kopyala(data, W, H, { alan, kaydir: [dx, dy] }) {
+  const ham = Buffer.from(data); const ys = alan.map((p) => p[1]);
+  for (let y = Math.max(0, Math.min(...ys)); y <= Math.min(H - 1, Math.max(...ys)); y++) {
+    const kes = [];
+    for (let i = 0; i < alan.length; i++) {
+      const [x1, y1] = alan[i]; const [x2, y2] = alan[(i + 1) % alan.length];
+      if ((y1 <= y) !== (y2 <= y)) kes.push(x1 + ((y - y1) * (x2 - x1)) / (y2 - y1));
+    }
+    kes.sort((a, b) => a - b);
+    for (let i = 0; i + 1 < kes.length; i += 2) for (let x = Math.max(0, Math.ceil(kes[i])); x <= Math.min(W - 1, Math.floor(kes[i + 1])); x++) {
+      const sx = x + dx; const sy = y + dy;
+      if (sx >= 0 && sy >= 0 && sx < W && sy < H) ham.copy(data, (y * W + x) * 3, (sy * W + sx) * 3, (sy * W + sx) * 3 + 3);
+    }
+  }
+}
+
+/**
+ * Öğe düzeltmesi `pariltiSil` (macenta sayfa): pembe-şeftali parıltı (R ≥ pariltiR, G ≤ B + pariltiFark, G ≤ R − pariltiPembe; beyaz ışıltı kalır) alfasız olur. Ona 3 px içindeki
+ * pembeye çalan koyu kenar pikseli en yakın parıltı renginden ayrıştırılır: a = (Rp − R) / (Rp − cizgiR). Altın (G > B) değişmez.
+ */
+function pariltiTemizle(rgb, w, h, out) {
+  const n = w * h; const p = new Uint8Array(n);
+  const pembe = (r, g, b) => r >= ESIK.pariltiR && g <= b + ESIK.pariltiFark && g <= r - ESIK.pariltiPembe;
+  for (let i = 0; i < n; i++) p[i] = pembe(rgb[i * 3], rgb[i * 3 + 1], rgb[i * 3 + 2]) ? 1 : 0;
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const i = y * w + x;
+    if (p[i]) { out[i * 4 + 3] = 0; continue; }
+    const R = rgb[i * 3]; const G = rgb[i * 3 + 1]; const B = rgb[i * 3 + 2];
+    if (G > B + ESIK.pariltiFark) continue;
+    let en = 99; let k = -1;
+    for (let dy = -3; dy <= 3; dy++) for (let dx = -3; dx <= 3; dx++) {
+      const nx = x + dx; const ny = y + dy; const u = dx * dx + dy * dy;
+      if (nx >= 0 && ny >= 0 && nx < w && ny < h && u < en && p[ny * w + nx]) { en = u; k = ny * w + nx; }
+    }
+    if (k < 0) continue;
+    const a = Math.min(1, Math.max(0, (rgb[k * 3] - R) / (rgb[k * 3] - ESIK.cizgiR)));
+    out[i * 4 + 3] = Math.round(a * 255);
+    if (a > 0) for (let c = 0; c < 3; c++) out[i * 4 + c] = clamp((rgb[i * 3 + c] - (1 - a) * rgb[k * 3 + c]) / a);
+  }
+}
+
 /** Bir sayfanın bütün hücrelerini işle: [{ hucre, id, buyuk, kucuk }] (boş/atlanan hücre id: null). */
 export async function sayfaIsle(dosyaYolu, sayfa, hepsiniTut, tamDespill = new Set(), cepTemizle = new Set(), boslukKapali = new Set(), boslukZorla = new Set(), camNotr = new Set(), macentaDelik = new Set(), dumanNotr = new Set()) {
   const { data, info } = await sharp(dosyaYolu).removeAlpha().raw().toBuffer({ resolveWithObject: true });
@@ -697,6 +743,7 @@ export async function sayfaIsle(dosyaYolu, sayfa, hepsiniTut, tamDespill = new S
       }
     }
   }
+  for (const o of sayfa.ogeler) for (const k of o?.kopya ?? []) kopyala(data, W, H, k);
   const zemin = zeminRengi(data, W, H);
   const out = [];
   // Görev IKON-KUCUK-TUR: serbest dizili sayfada hücre yerine nesne kutusu (bağlı bileşen; pay kutuya dahil, ek taşma payı yok);
@@ -717,7 +764,7 @@ export async function sayfaIsle(dosyaYolu, sayfa, hepsiniTut, tamDespill = new S
     // Renk bazlı kapalı boşluk: manifest `boslukKapali` kimliğinde kapalı, `boslukZorla` kimliğinde eşleşme şartsız (eşik 0: kapalı
     // her zemin tonlu bileşen zemin; gölgeli zemin, ör. yüzük içi), sayfa `boslukEslesme` eşiği ezer (riskli sayfa).
     const bosluk = secili(boslukKapali) ? false : secili(boslukZorla) ? 0 : (sayfa.boslukEslesme ?? true);
-    const rgba = anahtarla(rgb, w, h, zemin, secili(hepsiniTut), { x0: c.x - x, y0: c.y - y, x1: c.x - x + c.w, y1: c.y - y + c.h }, secili(tamDespill), secili(cepTemizle), { bosluk, cam: secili(camNotr), delik: secili(macentaDelik), duman: secili(dumanNotr) });
+    const rgba = anahtarla(rgb, w, h, zemin, secili(hepsiniTut), { x0: c.x - x, y0: c.y - y, x1: c.x - x + c.w, y1: c.y - y + c.h }, secili(tamDespill), secili(cepTemizle), { bosluk, cam: secili(camNotr), parilti: !!o.pariltiSil, delik: secili(macentaDelik), duman: secili(dumanNotr) });
     const kutu = sinirKutusu(rgba, w, h);
     if (!kutu) { out.push({ hucre: k + 1, id: o.id, bos: true }); continue; }
     const kenar = opakKenar(rgba, w, h, { ust: y > 0, alt: y + h < H, sol: x > 0, sag: x + w < W });

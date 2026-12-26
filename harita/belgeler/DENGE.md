@@ -6318,3 +6318,7 @@ Aynı 4 senaryo, kural sürümü 30 (değişmedi). Ortak kancalar (ikinci şans 
 | Orman — Mielikki Gölü | 100% → 100% | 0,00 → 0,00 | 0% → 0% | 3,2 → 3,2 |
 
 Birebir aynı; aralık dışı satır yok.
+
+## HEX-TAKIM (kural sürümü 214; ölçülmedi)
+
+Hex'in boss savaşı değişti: Kaltakkıran'ın +3'ü hasara da yazılıyor, adaptif zar hedefin zayıf ya da dirençsiz olduğu türden, sarmal zayıflık veriyor (güçlenme). Kullanıcı kararıyla ölçüm ve denge ayarı yapılmadı; yalnız savaşın çökmediği denendi (`src/sim/hexTakim214Regresyon.test.ts`).

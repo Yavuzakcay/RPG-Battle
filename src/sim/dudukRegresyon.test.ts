@@ -1,6 +1,6 @@
 /**
- * Kural sürümü 214 (YOLDAS-DUDUK) regresyonu: Çöl/Kale/Mağara/Orman, 1 tohum, 5 ft (v1) ve 3 ft (v2) ızgara. Yoldaş yalnız düdükle
- * çağrılır: düdüksüz savaşta **214 = 213**. Hepsi: `$env:DUDUK_TAM=1` (yoksa 3 ft'te yalnız Orman).
+ * Kural sürümü 215 (YOLDAS-DUDUK) regresyonu: Çöl/Kale/Mağara/Orman, 1 tohum, 5 ft (v1) ve 3 ft (v2) ızgara. Yoldaş yalnız düdükle
+ * çağrılır: düdüksüz savaşta **215 = 214**. Hepsi: `$env:DUDUK_TAM=1` (yoksa 3 ft'te yalnız Orman).
  */
 import { afterEach, describe, expect, it } from 'vitest';
 import { signature } from './mc3EskiYeni';

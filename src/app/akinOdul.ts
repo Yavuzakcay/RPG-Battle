@@ -13,7 +13,7 @@ import { kusanili } from '../rules/kusanmaHook';
 import { ITEM_TIERS, itemKind, itemTier, type ItemTier } from '../rules/itemCategory';
 import { itemHasMechanic, itemTone } from '../rules/itemWorks';
 import { isStone } from '../rules/sockets';
-import { attunementCount, bareScores, classLockMet, deriveStats, maxAttuned, requirementMet, type CharacterSheet } from '../rules/stats';
+import { attunementCount, bareScores, deriveStats, maxAttuned, requirementMet, type CharacterSheet } from '../rules/stats';
 import { takmaEngeli } from '../rules/takmaKosulu';
 import { dirilecekVar } from '../journey/kosu';
 import type { JourneyMember, JourneyPrize, JourneyState } from '../journey/types';
@@ -45,10 +45,10 @@ export function odulHavuzu(): Item[] {
 
 /** Karakter bu eşyayı alınca işler mi: yok, uyum hakkı, sınıf kilidi ve uyum koşulu, giyme şartı, uygun silah / zırh / kalkan, büyücülük. */
 export function esyaUygun(sheet: CharacterSheet, it: Item): boolean {
-  if (esyasiVar(sheet, it.name) || !classLockMet(it, sheet) || takmaEngeli(sheet, it)) return false;
+  if (esyasiVar(sheet, it.name) || takmaEngeli(sheet, it)) return false;
   // Görev KUSANMA: büyülü silah, zırh ve kalkan kuşanılınca işlemeli (yetkinlik, eğitim, AC düşmemesi, boş el); yerinden çıkanın uyumu boşalır.
   const tur = kusanmaTuru(it);
-  if (it.attunement && attunementCount(tur ? kusan(sheet, it.name).itemNames : [...kusanili(sheet).itemNames, it.name]) > maxAttuned(sheet)) return false;
+  if (it.attunement && attunementCount(tur ? kusan(sheet, it.name).itemNames : [...kusanili(sheet).itemNames, it.name], kusanili(sheet)) > maxAttuned(sheet)) return false;
   if (it.aile && sheet.itemNames.some((n) => items.find((i) => i.name === n)?.aile)) return false;
   if (it.requires && !requirementMet(it, bareScores(sheet))) return false;
   if (tur && !kusanmaUygun(sheet, it)) return false;

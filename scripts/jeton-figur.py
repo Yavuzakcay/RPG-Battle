@@ -23,7 +23,8 @@ NOT = ('JETON-SIGDIRMA (yalnız görünüm; `python -X utf8 scripts/jeton-figur.
        'jetonlarının alfa sınırı. `kutu` = [sol, üst, sağ, alt] görselin eninin/boyunun oranı (saydam kenar dışarıda), `oran` = figürün en / boy oranı. '
        'Figür kırpılmadan, orantılı çizilir; alanı aynı boyut sınıfındaki kare jetonunkine eşit (en × boy = jeton kutusu²), `olcu.enCokEn` ve '
        '`olcu.enCokBoy` (jeton kutusunun katı) aşılmaz, ayak çizgisi `olcu.ayak`. `olcu.esitUzunluk` (TUTSAK-UYKU): uyuyan jeton → uyanık jeton; '
-       'uyuyan kayda `en` yazılır, kuyruk–burun uzunluğu uyanıkla eşit (en az jeton kutusu). `olcu.ayakOzel`: görsele özel ayak çizgisi; yatan '
+       'uyuyan kayda `en` yazılır, kuyruk–burun uzunluğu uyanıkla eşit (en az jeton kutusu); `olcu.uykuBuyut` (HEX-TAKIM) bu uzunluğun çarpanı: '
+       'dik duran uyanık ejderhanın yanında yatan figür küçük kalmasın (baş boyu eşit). `olcu.ayakOzel`: görsele özel ayak çizgisi; yatan '
        'alçak figür altıgenin alt kenarında değil üstünde durur (Lav Gölü: kraterin lavının içinde). Jeton ölçeği, tokenReadability alt sınırları, ayak izi ve tıklama '
        'alanı değişmez. `bossFigur` (data/token-sizes.json) listesindeki görseller burada yok.')
 
@@ -37,6 +38,17 @@ def basvurular():
         with open(f, encoding='utf-8') as h:
             s.update(re.findall(r'"(boss/[^"/]+\.webp)"', h.read()))
     return sorted(s)
+
+
+def kayit(a):
+    """Jetonun boyutu, figürünün en / boy oranı ve alfa kutusu."""
+    im = Image.open(os.path.join(KOK, 'public', a)).convert('RGBA')
+    w, h = im.size
+    x0, y0, x1, y1 = im.split()[3].point(lambda v: 255 if v > ALFA else 0).getbbox()
+    j = {'oran': round((x1 - x0) / (y1 - y0), 4), 'boyut': [w, h]}
+    if (x0, y0, x1, y1) != (0, 0, w, h):
+        j['kutu'] = [round(x0 / w, 4), round(y0 / h, 4), round(x1 / w, 4), round(y1 / h, 4)]
+    return j
 
 
 def govde_eni(a):
@@ -67,16 +79,16 @@ def main():
         p = os.path.join(KOK, 'public', a)
         if a in eski or not os.path.exists(p):
             continue
-        im = Image.open(p).convert('RGBA')
-        w, h = im.size
+        w, h = Image.open(p).size
         if abs(w / h - 1) <= KARE:
             continue
-        x0, y0, x1, y1 = im.split()[3].point(lambda v: 255 if v > ALFA else 0).getbbox()
-        jeton[a] = {'oran': round((x1 - x0) / (y1 - y0), 4), 'boyut': [w, h]}
-        if (x0, y0, x1, y1) != (0, 0, w, h):
-            jeton[a]['kutu'] = [round(x0 / w, 4), round(y0 / h, 4), round(x1 / w, 4), round(y1 / h, 4)]
+        jeton[a] = kayit(a)
+    # HEX-TAKIM: uyku eşlemesindeki `monsters/` jetonu kare tuvalde yatan figürdür; kare sayılmaz, saydam kenarı `kutu`yla atılır.
+    for a in olcu.get('esitUzunluk', {}):
+        if a not in jeton:
+            jeton[a] = kayit(a)
     for a, b in olcu.get('esitUzunluk', {}).items():
-        jeton[a]['en'] = esit_en(jeton[a], govde_eni(a), jeton.get(b), govde_eni(b), olcu)
+        jeton[a]['en'] = esit_en(jeton[a], govde_eni(a), jeton.get(b), govde_eni(b) * olcu.get('uykuBuyut', {}).get(a, 1), olcu)
     satir = ',\n'.join(f'    {json.dumps(k)}: {json.dumps(v)}' for k, v in jeton.items())
     metin = f'{{\n  "not": {json.dumps(NOT, ensure_ascii=False)},\n  "olcu": {json.dumps(olcu)},\n  "jeton": {{\n{satir}\n  }}\n}}\n'
     if '--denetle' in sys.argv:

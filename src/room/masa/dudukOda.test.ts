@@ -24,7 +24,7 @@ import { ODA_PROTOKOL, type SurumBilgisi } from '../protocol';
 import { karakterSavascisi } from './ozet';
 import { uyelikBirlestir, uyelikNormal, type UyelikKaydi } from './uyelik';
 
-const SURUM: SurumBilgisi = { protokol: ODA_PROTOKOL, uygulama: 'duduk-test', kuralSurumu: 214 };
+const SURUM: SurumBilgisi = { protokol: ODA_PROTOKOL, uygulama: 'duduk-test', kuralSurumu: 215 };
 const ODA = { ad: 'Masa', gmAdi: 'Usta', kurallarOzeti: [], hpGorunurluk: 'tam', zarModu: 'auto', yzKarakterler: [] };
 const TABAN = demoCharacters()[1] as SavedCharacter;
 const CH = { ...TABAN, id: 'ada', sheet: partyAt(9, 'boss-hedef')[0]! } as SavedCharacter;

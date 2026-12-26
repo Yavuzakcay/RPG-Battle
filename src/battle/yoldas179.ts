@@ -3,7 +3,7 @@
  * - Gamma Force Bulwark: savaş başında partideki herkese geçici can.
  * - Alfa Tide Passage: savaş boyunca parti su solur, yüzer (çok derin su dahil) ve sudaki Athletics/Acrobatics kontrolünü avantajla atar.
  * - Sigma Radiant Mending: kazanılan savaşın sonunda partideki yaşayan herkese iyileştirme (0 HP'dekini kaldırır, ölüyü diriltmez).
- * Görev YOLDAS-DUDUK (214): ilk ikisi ejderha çağrılınca, Sigma'nınki düdük taşındıkça.
+ * Görev YOLDAS-DUDUK (215): ilk ikisi ejderha çağrılınca, Sigma'nınki düdük taşındıkça.
  * Omega `yoldas179Core.ts`'te (hareket), Delta dinlenmede (`rules/yoldasDinlenme.ts`).
  */
 import { tasinanEvre } from '../rules/dudukKural';
@@ -24,18 +24,18 @@ const suGecisi = (state: BattleState, alfa: { c: Combatant; ad: string }): Battl
     ...(g.suSinaviAvantaj ? { checkAdvSkill: [{ skill: 'athletics', when: 'water' }, { skill: 'acrobatics', when: 'water' }] } : {}) } as ActiveEffect }));
 };
 
-/** Savaş başı (`start_battle`; 213 ve altında savaşa kendiliğinden giren yoldaş). */
+/** Savaş başı (`start_battle`; 214 ve altında savaşa kendiliğinden giren yoldaş). */
 export function yoldasStartEvents(state: BattleState): BattleEvent[] {
   const gamma = [...gucluYoldaslar(state, 'gamma')].sort((a, b) => b.evre - a.evre)[0];
   const alfa = gucluYoldaslar(state, 'alpha')[0];
   return [...(gamma ? geciciCan(state, gamma) : []), ...(alfa ? suGecisi(state, alfa) : [])];
 }
-/** Görev YOLDAS-DUDUK (214): düdükle çağrılan taş ejderhanın savaş başı gücü, çağrıldığı anda. */
+/** Görev YOLDAS-DUDUK (215): düdükle çağrılan taş ejderhanın savaş başı gücü, çağrıldığı anda. */
 export function yoldasCagriEvents(state: BattleState, id: string): BattleEvent[] {
   const gamma = gucluYoldaslar(state, 'gamma').find((x) => x.c.id === id), alfa = gucluYoldaslar(state, 'alpha').find((x) => x.c.id === id);
   return gamma ? geciciCan(state, gamma) : alfa ? suGecisi(state, alfa) : [];
 }
-/** Sigma'nın zafer gücü kimden: savaştaki ejderhadan (213 ve altı), 214'ten beri düdüğü taşıyan ayaktaki ya da baygın sahipten. */
+/** Sigma'nın zafer gücü kimden: savaştaki ejderhadan (214 ve altı), 215'ten beri düdüğü taşıyan ayaktaki ya da baygın sahipten. */
 function onaran(state: BattleState): { c: Combatant; evre: number; ad: string } | undefined {
   const l = dudukOn(state)
     ? state.order.flatMap((id) => { const c = state.combatants[id]!; if (!c.duduk || c.life === 'dead') return []; const { evre } = tasinanEvre('sigma', c.duduk); return evre >= 0 ? [{ c, evre, ad: hatGucu('sigma') }] : []; })

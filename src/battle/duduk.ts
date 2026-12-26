@@ -1,5 +1,5 @@
 /**
- * Görev YOLDAS-DUDUK (214): savaşta yoldaş çağırma. SRD 5.2.1 Figurine of Wondrous Power kalıbı: Magic eylemi, 60 ft içinde görülen boş
+ * Görev YOLDAS-DUDUK (215): savaşta yoldaş çağırma. SRD 5.2.1 Figurine of Wondrous Power kalıbı: Magic eylemi, 60 ft içinde görülen boş
  * yer. Çağrı altyapısı ortak: yaratık `summoned` ile sıraya sahibinin hemen ardına girer (`summon` bağı, `yoldas` işareti), yeri ve boyu
  * `yoldasYeri.ts` `yoldasGirisi` bulur; giremiyorsa komut reddedilir (eylem ve hak yanmaz).
  *

@@ -2,7 +2,7 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
-## YOLDAS-DUDUK: yoldaş düdükle çağrılır (2026-12-26; kural sürümü 214, kayıt 47, oda protokolü aynı)
+## YOLDAS-DUDUK: yoldaş düdükle çağrılır (2026-12-26; kural sürümü 215, kayıt 47, oda protokolü aynı)
 
 - **Yoldaş savaşa kendiliğinden gelmez.** 16 düdük (SRD Figurine of Wondrous Power kalıbı, uyum istemez, her sınıf kullanır): genel beş düdük CR sınırıyla (1/2, 2, 4, 6, sınırsız) 90 hayvan ve 50 füzyon; beş taş ejderha hattı; Chromatic ve Metallic Whistle; dört tek yaratık. Evre seviyeleri 5, 10, 15, 20; tek yaratıklar 20.
 - **Çağırma:** Magic eylemi, 60 ft içinde görülen boş yer, karakter başına savaşta bir kez. Sığmıyorsa eylem ve hak yanmaz. Yoldaş sahibinin hemen ardından oynar, 0 HP'de düdüğe döner, partiyi ayakta tutmaz.
@@ -11,10 +11,60 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Boss olarak yazılmış yaratıklar yoldaşken** fazsız, takviyesiz, in olaysız; efsanevi eylemini kullanır. Alan gücünü yalnız düşmana değiyor, dosta ve kendine değmiyorsa kullanır. Düşman hâlleri aynı. Gonca-i Bükrek'in kıvrımları yalnız savaş başında kurulduğu için yoldaşta yok (kullanıcıya bildirildi, zorlanmadı).
 - **Yapay zekânın oynattığı yoldaş neden saldırmıyordu:** partide olduğu için karakter gibi (silah ve büyü listesiyle) düşünülüyordu, ikisi de boştu. Artık canavar gibi oynar. Yapay zekâ kendi oynarken ciddi savaşta ilk iki turda, sığan en güçlü altı yaratıktan duruma uyanı çağırır.
 - **Akın:** dinlenmiş kopya; Diriltme'de yoldaş yok; derece yalnız güçlü yoldaş gerçekten çağrıldıysa yazılmaz (düdüğü taşımak yetmez).
-- **Eski kayıt:** hayvan ve füzyonlar adıyla sık çağrılanlara, en güçlüsüne yeten genel düdük bir kez; taş ejderha ve Dragon of Hexonia sahibine kendi düdüğü, evresi seviye aranmadan kalır; ölü ejderha "uzun dinlenme gerekir"; eski yoldaşlar izinli sayılır. 213 ve altında başlamış savaş aynen.
+- **Eski kayıt:** hayvan ve füzyonlar adıyla sık çağrılanlara, en güçlüsüne yeten genel düdük bir kez; taş ejderha ve Dragon of Hexonia sahibine kendi düdüğü, evresi seviye aranmadan kalır; ölü ejderha "uzun dinlenme gerekir"; eski yoldaşlar izinli sayılır. 214 ve altında başlamış savaş aynen.
 - **YOLDAS-SIGMA'dan kalkan:** "bu savaşta bekliyor", savaş öncesi sığmama uyarıları ve başlangıç alanı araması; aynı bilgi çağırma penceresinde.
 - Görünüm: yoldaşın jetonu kendi boyunda (eskiden partide hep orta boy) ve soluk değil; çağırma yeri ekran dışındaysa kamera gösterir. Odada savaş ekranı açılırken gelen olay kaçabiliyordu (oyuncu kurulumda kalıyordu); ekran artık abone olurken güncel hâli alır. Denge ölçülmedi (kullanıcı kararı).
 
+## HAZIR-TANITIM: hazır karakterler kendi ağzından konuşur (2026-12-26; yalnız metin ve veri, sürümler aynı)
+
+- 30 tanıtımın TR ve EN metni kullanıcının verdiği hâliyle, kaynak `scripts/hazir-karakter-tip.ts`. Kart ve seçilen ekranı 360 px'te metin kadar uzar; uçtan uca betik kesilmediğini denetler.
+- **13 "Kalkanlı Paladin" / "Shield Paladin"** (kimlik aynı): kalkan seviyeyle büyür, aynı anda tek kalkan: 5–10 Shield, +1; 11–16 Sunward Shield; 17–20 Deflector Knight Shield. Sentinel Shield ve Manual of Bodily Health kalktı; 11. seviyede boşalan olağandışı hakkı Javelin of Lightning doldurur (taşıdığı Javelin'in yerine; uyum istemez). 11–16'da nadir hak kalkanın olduğu için Armor, +1 17. seviyede gelir.
+- Katalog eşyası yalnız bu karakterde. Eşya planında yeni alan `birak`: eşya o seviyede plandan çıkar (tip tablosunda `Ad<11`).
+- AC (test savaşta sınar): 5'te 21, 11'de 24, 17 ve 20'de 26.
+
+## HEX-TAKIM E: üç ikonun kesimi (2026-12-26; yalnız görsel, sürümler aynı)
+
+- **nine-lives-stealer:** kılıcın üstündeki tırpan ucu silindi, mor parıltı sürüyor. Parça komşu hücreden taşmamış, ham sayfada bu hücrenin içine çizilmişti; kullanıcı kararıyla silindi. Yeni öğe alanı `kopya` (`data/esya-ikon-sayfalar.json`): çokgenin içi sayfanın kaydırılmış yerinden dolar.
+- **dawnmender-circlet:** arkadaki parıltı lekesi silindi, taç ve taş aynı. Yeni öğe alanı `pariltiSil` (`data/katalog-ikon-sayfalar.json`).
+- **silent-needle-blowgun:** değişmedi. Gri şerit komşudan kopuk ve bu hücrenin içinde, çizimin parçası.
+- Düzeltmeler kesim verisinde olduğundan yeniden kesimde geri gelmez. Aynı sayfalardaki öteki ikonların dosyaları değişmedi.
+
+## HEX-TAKIM D: kullanamayacağın silahı seçemezsin (2026-12-26; yalnız seçim ve gösterim, sürümler aynı)
+
+- **Tek kapı:** `takmaEngeli` (`src/rules/takmaKosulu.ts`) artık 12 silah ailesinin sınıf kilidini ve pakt kılıcının Pact of the Blade koşulunu da denetler. Oluşturucu, Akın ödülü, çantadan kuşanma (panel ve `equip_item`) ve kazanılan eşya aynı kapıdan geçer. Çoklu sınıfta sınıflardan biri yeter. Oda'da ayrı bir eşya verme yolu yok: Game Master oda kopyasını aynı oluşturucuda düzenler.
+- **Liste:** varsayılan "Kullanabildiklerim" (sınıfı, koşulu, giyme şartı ve yetkinliği tutanlar; kendi sınıfının ailesi en üstte). "Hepsi"nde ötekiler soluk ve nedeniyle. Sınıf kilidi ve koşul seçimi kapatır; yetkinlik eksiği yalnız uyarır (SRD).
+- **Kartta kapsam:** "Yalnız Ranger", "Büyü yapan sınıflar", "Longsword yetkinliği olan" (`src/ui/takmaMetni.ts` `kapsamMetni`). Düz Boomerang basit silah yetkinliği olan herkese açık.
+- **Hazır karakterler:** HAZIR-24'ün 30 karakteri 3, 11 ve 20. seviyede açılıp kaydedilince silahları elinde kalır, çantaları boş (`src/screens/hazirKarakter.test.tsx`).
+- **Eski kayıt:** kuşanılmış ama kilidi tutmayan aile silahı oluşturucuda çantaya geçer (`kilitliyiCantaya`), nedeni satırında yazar, × ile çıkarılır. Silinmez; oluşturucuda sınıf değişince de aynısı olur.
+- Türkçe arayüzde "I" ile başlayan İngilizce eşya adları aramada bulunmuyordu (I → ı); düzeldi.
+- Test: `src/screens/kullanabilir.test.tsx` (12 sınıf × 12 aile, çoklu sınıf, pakt kılıcı, Akın ödülü, çanta, eski kayıt; TR ve EN).
+
+## HEX-TAKIM C: büyülü eşya kartı savaştakini söyler (2026-12-26; yalnız görünüm, sürümler aynı)
+
+- **Tür adı:** `data/esya-tur-adi.json` ve `src/rules/turAdi.ts` tek kaynak (Boomerang, Medallion, War Fan, Chakram, Censer, Katana…). Taban silah, yetkinlik, ustalık ve kayıt değişmez; ⓘ kutusunda "Dart yetkinliği ve ustalığıyla kullanılır" yazar.
+- **Sayılar:** `src/rules/silahKarti.ts` zarı, türü, bonusu, menzili, geri dönmeyi ve yeteneği savaşın okuduğu veriden çıkarır. `src/battle/kartSavas.test.ts` her büyülü silahı, zırhı ve kalkanı gerçek savaş kurulumuyla karşılaştırır.
+- **Güçler:** kartta en çok üç çalışan güç, sonra "+N güç". Tamamı ⓘ kutusunda, telefonda tek dokunuş. Üst satırdaki +N yinelenmez. SRD eşyasında açıklama Türkçede prospektüsten, İngilizcede SRD metninden.
+- **Koşullu hasar** koşuluyla yazılır; tür değiştiren etki ek hasar gibi yazılmaz.
+- **Kart oyuna uydurulmaz (kullanıcı kararı):** kartın sözüyle oyun ayrılıyorsa kart durur, fark KATALOG-TAM görevine kalır; orada oyun karta uydurulur. Liste `harita/belgeler/KATALOG-TAM.md` (iki silah ve 111 güç). Monolith'in üst satırı bu yüzden sözünü yazar (2d8, 10 ft, 20/60 ft; `data/esya-tur-adi.json` `soz`), karakter kâğıdındaki saldırı satırı ise gerçek savaş değerini.
+- **Riskler ve Kimler kullanamaz:** 85 eşyadaki "Maliyet: … · Ağırlık: …" sonu ve 28 metnin içindeki ağırlık ya da fiyat sözü çıktı (TR ve EN; ikisi kartın kendi satırında). Üretici `scripts/esya-aileleri.mjs` da artık yazmıyor; test `src/dungeondex/gucEn.test.ts`. Hex takımının bu paragrafları İngilizceye çevrildi, testteki istisna kalktı.
+- "ışıl" hasar türü her yerde "ışıltı" oldu.
+
+## HEX-TAKIM B: Kaltakkıran ve Hex'in Paladin Zırhı kartındaki gibi (2026-12-26; kural sürümü 214, kayıt sürümü aynı)
+
+- **Yer:** veri `Item.ikiForm` ve `surumMin: 214` ilkelleri (`silahFormu`, `kiskac`), motor `src/battle/ikiForm214.ts` ve `src/battle/paket/p214.ts`; uyum bedeli `data/yuva-kurallari.json` `uyum`. Testler `src/battle/hexTakim214.test.ts`, regresyon `src/sim/hexTakim214Regresyon.test.ts` (iki eşya yokken 214 = 213).
+- **Formlar:** saldırı listesinde iki satır (Kilitli Kılıç, Açık Zincir); satırı seçmek saldırıdan önceki serbest geçiş, düğme bonus eylem. Fırsat saldırısının erişimi etkin formdan. Topple ve Graze yalnız silahın ustalığı seçiliyse işler; çekme herkeste var, hedef 5 ft'ten uzaktayken.
+- **Hasar:** +3 ve STR, hedefin en az dirençli olduğu fiziksel türe yazılır. Adaptif türü oyuncu her isabette seçer; yapay zekâ en çok işleyen türü alır.
+- **Sarmal biter:** hedef DC 18 Athletics/Acrobatics ile kaçınca, sahibi düşünce ya da iş göremeyince, ara 15 ft'i aşınca, silah kılıca dönünce ya da başka hedefe vurunca. Restrained'e bağışık yaratık sarmalanmaz. Iskada da yük gider.
+- ⚠ **Yüzeyler:** ateş → alev, soğuk → buz, asit → asit, zehir → var olan zehir bulutu; öbür türlerde zemin değişmez.
+- **Taş Yankısı:** kılıcın ve sarmalın 2d6'sı 3d6 olur; zincirin sarmalsız 1d6'sı değişmez.
+- **Uyum bedeli:** 0–4 taş 1, 5–9 taş 2, 10 taş 3 yuva. Zırh yuvalarını önce alır; taşan öteki uyumlu eşyalar etkisiz kalır, silinmez, oluşturucu sorun yazar. Savaş dışı karakter hesabında sürümsüz; 213 ve altında kurulmuş savaş eskisi gibi.
+- **Kapsam dışı:** Kararma, İhanet Çatlağı, hikâye bedelleri ve Karanlık Final'in üçüncü yükü (Serüven). Denge ölçülmedi.
+
+## HEX-TAKIM A: uyuyan kırmızı ve altın ejderhalar (2026-12-26; yalnız görünüm, sürümler aynı)
+
+- **Çizim:** renk başına tek çizim, dört yaş da onu kullanır; dosya boyu yaşa göre (256/384/512/768). Kesim `node scripts/ejderha-jeton.mjs --uyku` (uyanıklarla aynı çekirdek). Eski sekiz piksel dosya git dışı `assets-ham/_yedek/ejderha-uyku-eski/` altında; ham görsel depoda değil.
+- **Haritada boy:** yatan figür kendi kutusuyla çizilir (tutsak ejderha gibi, `data/jeton-figur.json`). Uzunluk uyanığın 1,25 katı (`olcu.uykuBuyut`; yavruda 1,05): baş boyları eşitleniyor. Ayak izi, tıklama alanı ve jeton ölçeği değişmedi.
+- **Piksel jeton kalmadı:** `data/canavar-sayfalar.json` `eski` listesi boş; sekiz dosya da yumuşak çizilir.
 ## YOLDAS-SIGMA: iri yoldaş dar haritada sessizce kaybolmaz (2026-12-26; kural, kayıt ve oda sürümü aynı)
 
 - **Tek yol:** yoldaşın savaşa girişi `src/battle/yoldasYeri.ts` `yoldasGirisi(state, c, yakin, uzak)`: sığdığı boyu ve yeri bulur, boyunu değiştirir ya da neden giremediğini söyler. Akın, Game Master savaşı ve oda aynı kurulumdan (`createMapBattle`) geçer; savaşın aşamasına bakmadığı için savaş ortasında gelen yoldaş da kullanabilir.

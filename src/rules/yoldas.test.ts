@@ -1,4 +1,4 @@
-/** Görev YOLDAS-SAVAS: 214 öncesi yoldaş kaydının okunması (düdüğe geçiş `duduk.test.ts`). */
+/** Görev YOLDAS-SAVAS: 215 öncesi yoldaş kaydının okunması (düdüğe geçiş `duduk.test.ts`). */
 import { expect, it } from 'vitest';
 import { demoCharacters } from '../screens/fixtures';
 import type { SavedCharacter } from './builder';

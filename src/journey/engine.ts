@@ -5,6 +5,7 @@
  * Kolay'da 1 HP ile kalkma (ev kuralları), ganimet (altın + iksir), kilometre taşı ya da XP ile seviye.
  */
 import { cikar, esyaKazan, esyasiVar, kusan, kusanmaSatirlari, uyumDolu } from '../rules/kusanma';
+import { takmaEngeli } from '../rules/takmaKosulu';
 import ayar from '../../data/yolculuk/ayarlar.json';
 import { rollDice, rollTag, type Rng } from '../rules/dice';
 import { getClass, items } from '../data';
@@ -212,6 +213,8 @@ export function executeJourney(state: JourneyState | null, cmd: JourneyCommand, 
       if (!state.kosu || !state.stopDone) return fail('Savaş sürerken kuşanılmaz.');
       const { ustunde, canta } = m ? kusanmaSatirlari(m.sheet) : { ustunde: [], canta: [] };
       if (!m || !(cmd.giy ? canta : ustunde).some((x) => x.ad === cmd.item)) return fail('Bu eşya burada değil.');
+      const esya = cmd.giy ? items.find((x) => x.name === cmd.item) : undefined;
+      if (esya && takmaEngeli(m.sheet, esya)) return fail('Bu karakter bu eşyayı kuşanamaz.');
       if (cmd.giy && uyumDolu(m.sheet, cmd.item)) return fail('Uyum dolu.');
       return done(state, [{ type: 'item_equipped', memberId: m.id, item: cmd.item, giy: cmd.giy }]);
     }

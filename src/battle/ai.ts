@@ -82,7 +82,7 @@ import { pushOutcome, shoveDc, shoveHex, sizeRank } from './forced';
 import { cunningOptions, hasTrait } from './classTraits';
 import { jumpTargets, lavaOver } from './jumprisk';
 import { ejderhaYaninda, sleepingDragon, turnKey, wakeRule, wakesDragon } from './dragon';
-import { currentActorId, isTargetable } from './common';
+import { currentActorId, damageProfile, isTargetable } from './common';
 import { canSee, hasDarkness, isRiskyHex, perceivedLevel, ruleOf, stuckInBog } from './maprules';
 import { danceLinked, isCombined } from './danceLights';
 import { masteryMechanic } from '../rules/mastery';
@@ -173,6 +173,7 @@ import { GAZE_KEY, SPIDER_KEY } from './karadul';
 import { actionDescriptors, candidatesFor, registerAction, type AiHelpers, type Candidate } from './ai/actions';
 import { bossItemRank, bossSpellRank, difficultyOf, evaluateCandidates, meleeMinded, pickByDifficulty, roleOf, type EnIyi } from './ai/evaluate';
 import { bossEsya113On } from './bossEsya113Surum';
+import { ikiFormPuani } from './ikiForm214';
 import { moraDengeOn } from './moraDengeSurum';
 import { yz114On } from './yz114Surum';
 import { aiKip, upcastLevels, Y114 } from './yz114';
@@ -210,7 +211,7 @@ const ctxOf = (c: Combatant): CommandContext =>
  * sezgileri (sızma, çadır, hedef koşucusu, uyuyan ejderha) tarafa bağlı kalır.
  */
 /** Sınıf özelliği sezgilerinin kapısı: parti ya da kâğıt düşman (kâğıt düşman yoksa eski `side === 'party'`). */
-// Görev YOLDAS-DUDUK (214+): düdükle çağrılan yoldaş canavar gibi oynar (saldırı, Multiattack, nefes, yetenek); 213 ve altında yoldaş
+// Görev YOLDAS-DUDUK (215+): düdükle çağrılan yoldaş canavar gibi oynar (saldırı, Multiattack, nefes, yetenek); 214 ve altında yoldaş
 // karakter dalına düşüyor, kâğıt silahı olmadığı için hiç saldırmıyordu.
 const pcSide = (c: Combatant): boolean => (c.side === 'party' && !cagriliYoldas(c)) || sheetFoe(c);
 /** Büyüyle ya da güçle çağrılan sıradan yaratık (yoldaş değil). */
@@ -542,7 +543,8 @@ function partyOptions(actor: Combatant, target: Combatant, state?: BattleState):
     const pactExtra = o.pact && actor.economy.attacksLeft <= 0 ? Math.max(0, (actor.pactAttacks ?? 0) - actor.attacksPerAction) * avg(o.damage) : 0;
     // Görev BOSS-ATOLYESI (124+): büyüsüz silaha bağışık/dirençli hedefe büyüsüz silahın puanı 0 / yarı (büyülü silah öne geçer).
     // Görev MAHSER-YOL-A PR2: imza silahının ek zarı ve hedefin Elmas Kabuk'u (yalnız onlarda; başka hedefte çarpan 1).
-    const imzaEk = imzaEkOrt(o.weaponId);
+    // Görev HEX-TAKIM (214): iki formlu silahın ek zarları; sarmalı çözecek satır geriye düşer.
+    const imzaEk = imzaEkOrt(o.weaponId) + (o.ikiForm ? ikiFormPuani(state, actor, target, o, damageProfile(target), aiData.hexTakim.birakma) : 0);
     const base = (avg(o.damage) + imzaEk + mastery + pactExtra + (opens && off ? avg(off.damage) : 0)) * (state ? guardFactor(state, actor, target, o) : 1) * kabukPayi(target, avg(o.damage) + imzaEk, o.damageType);
     out.push({ cmd: { type: 'attack', actorId: actor.id, targetId: target.id, option: o }, score: regenCuttable(target) && cutsRegen(o.damageType) ? base * REGEN_CUT : base });
   }
@@ -2935,7 +2937,7 @@ function decide(state: BattleState, actor: Combatant, end: Command, yalnizBuyu =
       if (cmd) return cmd;
     }
   }
-  // Görev YOLDAS-DUDUK (214+, basit kural): ciddi savaşın ilk iki turunda düdükle yoldaş çağırır.
+  // Görev YOLDAS-DUDUK (215+, basit kural): ciddi savaşın ilk iki turunda düdükle yoldaş çağırır.
   if (canAct && actor.duduk && !actor.duduk.cagrildi) {
     const cmd = yoldasCagirKarari(state, actor, foesOf(state, actor));
     if (cmd && tryCmd(state, actor, cmd).ok) return cmd;

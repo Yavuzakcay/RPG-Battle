@@ -8,7 +8,7 @@ import { yaratiginDudugu } from '../rules/dudukKural';
 const sahibi = (c: Combatant): string | null => c.allegiance?.ownerId ?? c.ownerId;
 /**
  * Sahibin kaydı: özel düdüğün yaratığı kalan canını, Exhaustion'ını ve azalan haklarını korur (dinlenmişse kayıt silinir), düştüyse uzun
- * dinlenme ister; hayvan ve füzyonun kaydı yoktur. Eski düzende (213 ve altı) süren savaşın yoldaşı da kendi düdüğüne yazılır. Game
+ * dinlenme ister; hayvan ve füzyonun kaydı yoktur. Eski düzende (214 ve altı) süren savaşın yoldaşı da kendi düdüğüne yazılır. Game
  * Master'ın savaşta değiştirdiği izin karaktere geçer. Değişen yoksa aynı nesne.
  */
 export function dudukSonucu(ch: SavedCharacter, state: BattleState): SavedCharacter {

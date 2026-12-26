@@ -115,9 +115,6 @@
     "madalyon": { "priest": { "sil": [[0.448, 0.35, 0.522, 0.452]], "merkez": [0.484, 0.392], "yaricap": 0.036, "acik": "#f3cf74", "koyu": "#9a6a1e" } },
     "golge": { "xorn": { "kutu": [0.38, 0.72, 0.6, 0.94], "renk": "#3b332c" } }
   },
-  "eskiNot": "Hâlâ eski piksel çizimle duran dosyalar: yalnız uyuyan kırmızı ve altın ejderhalar; Dungeondex vitrininde image-rendering pixelated yalnız bunlarda. Uyanık 40 renkli ejderha da yumuşak çizimdir, ama sayfaları burada değil: ne `sayfalar`da ne bu listede (test denetler). Yeni sayfa eklenince oradaki kimlik buradan silinir. Uygulama paketine yalnız bu kısa liste girer.",
-  "eski": [
-    "adult-gold-dragon-uyku", "adult-red-dragon-uyku", "ancient-gold-dragon-uyku", "ancient-red-dragon-uyku",
-    "gold-dragon-wyrmling-uyku", "red-dragon-wyrmling-uyku", "young-gold-dragon-uyku", "young-red-dragon-uyku"
-  ]
+  "eskiNot": "Hâlâ eski piksel çizimle duran dosyalar (Dungeondex vitrininde image-rendering pixelated yalnız bunlarda). HEX-TAKIM'dan beri boş: son sekiz uyuyan kırmızı ve altın ejderha da yeniden çizildi. Renkli ejderhalar (uyanık 40, uyuyan 8) yumuşak çizimdir, sayfaları burada değil: scripts/ejderha-jeton.mjs (test denetler).",
+  "eski": []
 }

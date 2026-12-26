@@ -1,4 +1,4 @@
-/** Görev YOLDAS-DUDUK (kural sürümü 214): yoldaşın düdükle çağrılması, yapay zekânın yönettiği yoldaş, düşme, geri alma. Yalnız v2 haritalar. */
+/** Görev YOLDAS-DUDUK (kural sürümü 215): yoldaşın düdükle çağrılması, yapay zekânın yönettiği yoldaş, düşme, geri alma. Yalnız v2 haritalar. */
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { dudukYaratiklari } from '../app/duduk';
 import { applyBattleResult } from '../app/partyStatus';

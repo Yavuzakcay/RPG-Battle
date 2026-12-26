@@ -4,8 +4,12 @@
  */
 import type { Armor, Item, Weapon } from '../data/types';
 import { getLang, t } from '../i18n';
-import { describeTr } from './trDesc';
+import { describeTr, gucYazisi } from './trDesc';
+import sihirli from '../../data/prospektus/esya-sihirli.json';
+import donanim from '../../data/prospektus/esya-donanim.json';
+import { srdEsyaEn, weapons } from '../data';
 import { itemHasMechanic } from '../rules/itemWorks';
+import { gucYeri, metinYeter, ozelTurAdi } from '../rules/turAdi';
 
 export { itemHasMechanic };
 
@@ -73,34 +77,85 @@ export function hasarMetni(metin: string): string {
   return metin.replace(COKLU, (_, a: string, ara: string) => `${hasarAdi(a)}${ara.replace(/,? or /, ' ya da ').replace(/,? and /, ' ve ')}`).replace(TEK, (_, a: string) => H(hasarAdi(a))).replace(/ plus (?=\d)/g, ' artı ');
 }
 
-/** Eşyanın oyunda uygulanan etkileri; uygulanmayanlarda verideki açıklama. */
-export function itemSummary(it: Item): string {
-  const e = t().equip;
-  const fx: string[] = [];
-  if (it.effects.acBonus) fx.push(e.itemEffect.acBonus(it.effects.acBonus));
-  if (it.effects.saveBonus) fx.push(e.itemEffect.saveBonus(it.effects.saveBonus));
-  if (it.effects.unarmoredAcBonus) fx.push(e.itemEffect.unarmored(it.effects.unarmoredAcBonus));
-  // Görev MORA-CUBBE-VE-DENGE: zırhsız taban AC ve giyme şartı.
-  if (it.effects.unarmoredBase) fx.push(e.itemEffect.unarmoredBase(it.effects.unarmoredBase));
-  if (it.requires) fx.push(e.itemEffect.requires(abilityShort(it.requires.ability), it.requires.min));
-  for (const [a, v] of Object.entries(it.effects.setAbility ?? {})) if (v !== undefined) fx.push(e.itemEffect.setAbility(abilityShort(a), v));
-  // Kuyruk A5: diğer savaş alanlarının kısa özeti (bonus, isabet eki, yüklü büyüler, kullanım, kalıcı etki).
-  const b = it.bonus;
-  if (b?.weapon) fx.push(e.itemEffect.weapon(b.weapon));
-  if (b?.armor || b?.shield) fx.push(e.itemEffect.acBonus((b.armor ?? 0) + (b.shield ?? 0)));
-  if (b?.spell) fx.push(e.itemEffect.spell(b.spell));
-  if (it.onHit && it.onHit.dice !== '0') fx.push(e.itemEffect.onHit(it.onHit.dice, hasarAdi(it.onHit.type)));
-  if (it.spells?.length) fx.push(e.itemEffect.spells(it.spells.map((x) => x.name).join(', '), it.charges));
-  if (it.use) fx.push(e.itemEffect.use[it.use.kind] ?? '');
-  if (it.passive && Object.keys(it.passive).length) fx.push(e.itemEffect.passive);
-  // Görev SD4: etki özeti yoksa Türkçe açıklama (data/aciklamalar-tr.json); İngilizce arayüzde SRD ham metni yerine
-  // "açıklama yalnız Türkçe" notu. Türkçe açıklaması olmayan (elle yazılmış kısa) metin olduğu gibi.
-  const fallback = describeTr('esya', it.id) ?? it.text;
-  return [...(fx.length ? fx : [fallback]), it.attunement ? e.attunement : ''].filter(Boolean).join(' · ');
+type Pro = Record<string, { ne?: string; nasil?: string; risk?: string }>;
+/** Eşyanın açıklaması, arayüz dilinde: elle yazılmış açıklama, yoksa (Türkçe) prospektüsü ya da (İngilizce) SRD metni, o da yoksa kısa not. */
+function esyaMetni(it: Item): string {
+  const elle = describeTr('esya', it.id);
+  if (elle) return elle;
+  if (getLang() === 'en') return (it.srd && srdEsyaEn[it.srd]) || it.text || '';
+  const p = (sihirli.kayitlar as Pro)[it.id] ?? (donanim.kayitlar as Pro)[it.id];
+  return [p?.ne, p?.nasil, p?.risk].filter(Boolean).join(' ') || it.text || '';
+}
+/** Metnin başı: ilk cümle sığıyorsa o, sığmıyorsa sözcük sınırından kesilir. */
+function basi(metin: string, enCok = 100): string {
+  const ilk = (/^.*?[^\d\s][.!?](?=\s|$)/s.exec(metin.trim())?.[0] ?? metin.trim()).replace(/\s+/g, ' ');
+  if (ilk.length <= enCok) return ilk.replace(/\.$/, '');
+  return `${ilk.slice(0, enCok).replace(/[\s,;:(]+\S*$/, '')}…`;
+}
+/** Kartta en çok bu kadar güç adı; kalanı "+N güç". */
+export const KART_GUC = 3;
+/** Eşyanın işleyen güçleri kart için: adı (parantezsiz); adı bir şey söylemeyen başlıkta metninin başı (`rules/turAdi.ts` `gucYeri`). */
+export function gucAdlari(it: Item): string[] {
+  const dil = getLang();
+  return (it.katalog?.ozellikler ?? []).filter((o) => (o.durum === 'calisir' || o.durum === 'kismi') && gucYeri(o.ad, it.id) !== 'gizli').map((o) => {
+    const g = gucYazisi(o, dil), yer = gucYeri(o.ad);
+    return yer === 'metin' ? basi(g.metin) : yer === 'ozet' ? basi((dil === 'en' ? it.katalog?.ozetEn : it.katalog?.ozet) ?? g.metin) : g.ad.replace(/\s*\([^)]*\)/g, '').trim();
+  });
+}
+const buyukHarf = (x: string): string => x.charAt(0).toUpperCase() + x.slice(1);
+/** İsabet ekinin metni: koşulsuz "isabette +1d6 ateş", koşullu "+2d10 ışıltı (Fiend, Undead)". Tür değiştiren alan ek hasar yazmaz. */
+function isabetEki(it: Item): string {
+  const h = it.onHit, e = t().equip;
+  if (!h || h.dice === '0' || (h.replaceType && h.forceType)) return '';
+  if (h.replaceType) return e.turOlabilir(hasarAdi(h.type));
+  const kosul = [...(h.vs ?? []).map(buyukHarf), ...(['critOnly', 'ranged', 'melee'] as const).filter((k) => h[k]).map((k) => e.isabetKosulu[k])];
+  return kosul.length ? e.kosulluHasar(h.dice, hasarAdi(h.type), kosul.join(', ')) : e.itemEffect.onHit(h.dice, hasarAdi(h.type));
 }
 
-export function itemDetail(it: Item): string {
+/** Eşyanın oyunda uygulanan sayısal etkileri. `ust`: üst satır (`kusanmaDegeri`) bonusu ve AC'yi zaten yazıyor. */
+function etkiler(it: Item, ust: boolean): string[] {
+  // Gücünün metni aynı sayıları söylüyorsa (`metinYeter`) burada yazılmaz.
+  const yeter = metinYeter(it.id), e = t().equip, f = yeter ? {} as Item['effects'] : it.effects, b = yeter ? { ...it.bonus, spell: 0 } : it.bonus;
+  const fx: string[] = [];
+  if (!ust && (f.acBonus || f.armorAcBonus || f.shieldAcBonus)) fx.push(e.itemEffect.acBonus((f.acBonus ?? 0) + (f.armorAcBonus ?? 0) + (f.shieldAcBonus ?? 0)));
+  if (f.saveBonus) fx.push(e.itemEffect.saveBonus(f.saveBonus));
+  if (f.unarmoredAcBonus) fx.push(e.itemEffect.unarmored(f.unarmoredAcBonus));
+  // Görev MORA-CUBBE-VE-DENGE: zırhsız taban AC ve giyme şartı.
+  if (f.unarmoredBase) fx.push(e.itemEffect.unarmoredBase(f.unarmoredBase));
+  if (it.requires) fx.push(e.itemEffect.requires(abilityShort(it.requires.ability), it.requires.min));
+  for (const [a, v] of Object.entries(f.setAbility ?? {})) if (v !== undefined) fx.push(e.itemEffect.setAbility(abilityShort(a), v));
+  // Kuyruk A5: diğer savaş alanlarının kısa özeti (bonus, isabet eki, yüklü büyüler, kullanım).
+  if (!ust && b?.weapon) fx.push(e.itemEffect.weapon(b.weapon));
+  if (b?.armor || b?.shield) fx.push(e.itemEffect.acBonus((b.armor ?? 0) + (b.shield ?? 0)));
+  if (b?.spell) fx.push(e.itemEffect.spell(b.spell));
+  fx.push(isabetEki(it));
+  if (it.spells?.length) fx.push(e.itemEffect.spells(it.spells.map((x) => x.name).join(', '), it.charges));
+  if (it.use) fx.push(e.itemEffect.use[it.use.kind] ?? '');
+  return fx.filter(Boolean);
+}
+
+/**
+ * Eşyanın kart özeti: sayısal etkiler, sonra işleyen güçlerin adları (en çok üç, kalanı "+N güç"). Güç listesi olmayan (SRD) eşyada
+ * etkiler yetmiyorsa açıklamasının başı; hiçbiri yoksa açıklaması. Tamamı ⓘ kutusunda (`itemDetail`).
+ */
+export function itemSummary(it: Item, ust = false): string {
   const e = t().equip;
-  const auto = itemHasMechanic(it);
-  return `${it.name}: ${itemSummary(it)}${auto ? '' : ` (${e.noMechanic})`}.`;
+  const fx = etkiler(it, ust), guc = gucAdlari(it);
+  // Görev SD4: açıklama arayüz dilinde; Türkçe açıklaması olmayan (elle yazılmış kısa) metin olduğu gibi.
+  const aciklama = esyaMetni(it);
+  const sinir = Math.max(guc.length, 0) > KART_GUC ? [...guc.slice(0, KART_GUC), e.gucFazla(guc.length - KART_GUC)] : guc;
+  const eksik = !it.katalog && (!!it.paket || Object.keys(it.passive ?? {}).length > 0);
+  const govde = sinir.length ? [...fx, ...sinir] : fx.length ? [...fx, eksik ? basi(aciklama) : ''] : it.katalog && ust ? [] : [basi(aciklama, 160)];
+  return [...govde, it.attunement ? e.attunement : ''].filter(Boolean).join(' · ');
+}
+
+/** ⓘ kutusu: etkiler, taban ve ustalık (kendi tür adı olan silahta), sonra bütün güçler ya da açıklamanın tamamı; satır satır. */
+export function itemDetail(it: Item): string {
+  const e = t().equip, dil = getLang();
+  const guc = (it.katalog?.ozellikler ?? []).map((o) => gucYazisi(o, dil)).map((g) => `${g.ad}: ${g.metin}`);
+  const aciklama = guc.length ? '' : esyaMetni(it);
+  const taban = ozelTurAdi(it) && weapons.find((w) => w.id === it.katalog?.taban)?.name;
+  const ilk = [...etkiler(it, false), it.attunement ? e.attunement : ''].filter(Boolean).join(' · ');
+  const bas = ilk || !aciklama ? [`${it.name}${ilk ? `: ${ilk}` : ''}${itemHasMechanic(it) ? '' : ` (${e.noMechanic})`}.`, aciklama] : [`${it.name}: ${aciklama}${itemHasMechanic(it) ? '' : ` (${e.noMechanic})`}`];
+  return [...bas, taban ? e.tabanla(taban) : '', ...guc].filter(Boolean).join('\n');
 }

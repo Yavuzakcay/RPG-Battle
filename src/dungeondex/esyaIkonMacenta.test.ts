@@ -5,7 +5,7 @@
  * zümrüt ve pembe taş korunur. Görsel dosyası açılmaz.
  */
 import { describe, expect, it } from 'vitest';
-import { anahtarla, zeminKipi } from '../../scripts/esya-ikon.mjs';
+import { anahtarla, kopyala, zeminKipi } from '../../scripts/esya-ikon.mjs';
 
 const W = 40; const H = 40;
 type RGB = [number, number, number];
@@ -176,5 +176,23 @@ describe('Eşya ikon hattı: zemin temizliği (ESYA-IKON-ZEMIN-TEMIZLIK)', () =>
     expect(a(10)).toBe(255);
     const kapali = anahtarla(sayfa([128, 128, 128], [128, 128, 128], YESIL, 10), W, H, YESIL, false, TAM, false, false, { asinma: false });
     expect(px(kapali, 8, 19)[3]).toBe(px(kapali, 9, 19)[3]);
+  });
+});
+
+describe('HEX-TAKIM E: öğe düzeltmeleri', () => {
+  it('pariltiSil: pembe parıltı bütünüyle gider; altın, koyu çizgi ve beyaz ışıltı kalır', () => {
+    const TAM = { x0: 0, y0: 0, x1: W, y1: H };
+    for (const nesne of [[186, 134, 77], [94, 35, 19], [253, 253, 250]] as RGB[]) {
+      const out = anahtarla(sayfa(nesne, [255, 190, 110], MACENTA), W, H, MACENTA, false, TAM, false, false, { parilti: true });
+      expect(px(out, 19, 12)[3]).toBe(0);
+      expect(px(out, 19, 19)).toEqual([...nesne, 255]);
+    }
+  });
+  it('kopya: yalnız çokgenin içi, sayfanın kaydırılmış yerinden', () => {
+    const rgb = sayfa([10, 20, 30], [10, 20, 30], [0, 255, 0]); const once = Uint8Array.from(rgb);
+    kopyala(rgb, W, H, { alan: [[14, 14], [25, 14], [25, 25], [14, 25]], kaydir: [-14, 0] });
+    const p = (d: Uint8Array, x: number, y: number) => Array.from(d.subarray((y * W + x) * 3, (y * W + x) * 3 + 3));
+    expect(p(rgb, 19, 19)).toEqual([0, 255, 0]);
+    expect(p(rgb, 11, 19)).toEqual(p(once, 11, 19));
   });
 });

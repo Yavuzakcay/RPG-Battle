@@ -60,13 +60,11 @@ it('İngilizce kartta kısa alanlar "yalnız Türkçe" işareti taşımaz; taban
   } finally { setLang('tr'); }
 });
 /**
- * Görev KATALOG-RISK-EN: "Riskler" ve "Kimler kullanamaz". Kaltakkıran ve Hex'in Paladin Zırhı'nın metinleri başka bir işte değişiyor;
- * o iş birleşince çevrilir ve bu istisna kalkar.
+ * Görev KATALOG-RISK-EN: "Riskler" ve "Kimler kullanamaz".
  */
-const RISK_TR = new Set(['kaltakkirans-maw-chain-greatsword', 'kaltakkirans-paladin-armor']);
-const PARAGRAF = [...new Set(KATALOG.filter((x) => !RISK_TR.has(x.id)).flatMap(({ katalog: k }) => [k!.riskler, k!.kimlerKullanamaz]).filter((s): s is string => !!s))];
+const PARAGRAF = [...new Set(KATALOG.flatMap(({ katalog: k }) => [k!.riskler, k!.kimlerKullanamaz]).filter((s): s is string => !!s))];
 it('Riskler ve Kimler kullanamaz paragrafları İngilizcede İngilizce, sayılar aynı, fazladan kayıt yok', () => {
-  expect(PARAGRAF.length).toBeGreaterThan(650);
+  expect(PARAGRAF.length).toBeGreaterThan(600);
   for (const s of PARAGRAF) {
     const en = paragrafYazi(s, 'en');
     expect(en.tr, `İngilizcesi yok: ${s}`).toBe(false);
@@ -75,14 +73,22 @@ it('Riskler ve Kimler kullanamaz paragrafları İngilizcede İngilizce, sayılar
     // SRD terimi "D20 Test": Türkçesi yalnız "test" der.
     expect(sayilar(en.metin.replace(/D20 Tests/g, '')), s).toEqual(sayilar(s.replace(/d20 test/g, '')));
     expect(paragrafYazi(s, 'tr').metin).toBe(s);
-    expect(s, 'yarım kalmış cümle').toMatch(/^[\p{Lu}\d+−].*(?<!\()[.)]$|· Ağırlık: [\d,]+ lb$/su);
+    expect(s, 'yarım kalmış cümle').toMatch(/^[\p{Lu}\d+−].*(?<!\()[.)]$/su);
   }
   expect(Object.keys(enJson.paragraf).filter((s) => !PARAGRAF.includes(s))).toEqual([]);
+});
+it('HEX-TAKIM: Riskler ve Kimler kullanamaz metninde eşyanın maliyeti ya da ağırlığı geçmez (kartta zaten yazıyor)', () => {
+  // "Dağın Ağırlığı" bir güç adı; "hareket maliyeti" eşyanın fiyatı değil.
+  const temiz = (s: string) => s.replace(/Dağın Ağırlığı|Weight of the Mountain/g, '');
+  for (const s of PARAGRAF) {
+    expect(temiz(s), s).not.toMatch(/maliyet:|maliyetli|satılmaz|fiyat|ağırlı[kğ]|pahalı|\blb\b|\bGP\b/iu);
+    expect(temiz(paragrafYazi(s, 'en').metin), s).not.toMatch(/\bcost:|expensive|not for sale|weigh|\blbs?\b|\bpounds?\b|\bGP\b/iu);
+  }
 });
 it('İngilizce kartta bu iki bölüm "yalnız Türkçe" işareti taşımaz ve Türkçe metin göstermez', () => {
   setLang('en');
   try {
-    for (const x of KATALOG) if (!RISK_TR.has(x.id)) for (const s of esyaProspektus(x.id, t().dex.pro, 'en')!) if (s.key === 'risk' || s.key === 'kimler') for (const r of s.rows) {
+    for (const x of KATALOG) for (const s of esyaProspektus(x.id, t().dex.pro, 'en')!) if (s.key === 'risk' || s.key === 'kimler') for (const r of s.rows) {
       expect(r.trOnly, `${x.id}: ${r.text}`).toBeFalsy();
       expect(turkce(r.text), `${x.id}: ${r.text}`).toBe(false);
     }

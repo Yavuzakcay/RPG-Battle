@@ -223,7 +223,7 @@ describe('Dungeondex kataloğu', () => {
     }
     const satir = (list: typeof cv, id: string) => list.find((x) => x.id === id)!.sections[0]!.rows;
     expect(satir(cv, 'hodbin').map((r) => r.name)).toEqual(['Taç Kıran', 'Taç Kıran']);
-    expect(satir(cv, 'hodbin')[0]!.text?.ui).toContain('6d6 ışıl');
+    expect(satir(cv, 'hodbin')[0]!.text?.ui).toContain('6d6 ışıltı');
     await loadLang('en');
     setLang('en');
     try {

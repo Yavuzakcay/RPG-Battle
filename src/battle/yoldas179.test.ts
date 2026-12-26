@@ -1,4 +1,4 @@
-/** Görev YOLDAS-SAVAS (kural sürümü 179–213): baştan savaşta olan yoldaş (süren eski savaş): yönetim, savaş sonu ve taş ejderha güçleri. Düdüklü düzen `duduk214.test.ts`. */
+/** Görev YOLDAS-SAVAS (kural sürümü 179–214): baştan savaşta olan yoldaş (süren eski savaş): yönetim, savaş sonu ve taş ejderha güçleri. Düdüklü düzen `duduk215.test.ts`. */
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { applyBattleResult } from '../app/partyStatus';
 import { createMapBattle, type BattlePlan } from '../app/setup';

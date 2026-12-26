@@ -1,6 +1,6 @@
 /**
- * Test yardımcısı (Görev YOLDAS-DUDUK): 179–213 düzeni: yoldaş savaşa ayrı savaşçı olarak baştan girer (`yol<n>`). Üretim kodu artık kurmaz;
- * süren eski savaşların aynı oynadığı bununla sınanır (`setDefaultRuleVersion(213)`).
+ * Test yardımcısı (Görev YOLDAS-DUDUK): 179–214 düzeni: yoldaş savaşa ayrı savaşçı olarak baştan girer (`yol<n>`). Üretim kodu artık kurmaz;
+ * süren eski savaşların aynı oynadığı bununla sınanır (`setDefaultRuleVersion(214)`).
  */
 import { planParticipants, type BattlePlan } from '../../app/setup';
 import { getMonster } from '../../data';
@@ -9,7 +9,7 @@ import type { Yoldas } from '../../rules/yoldas';
 import { combatantFromMonster } from '../create';
 import type { Combatant } from '../types';
 
-export const ESKI_SURUM = 213;
+export const ESKI_SURUM = 214;
 /** Karaktere eski kayıt biçiminde yoldaş ekler (`d`: canı, hakları, ölümü). */
 export function eskiYoldas<T extends SavedCharacter>(c: T, canavar: string, ad?: string, d: Partial<Yoldas> = {}): T {
   const l = c.yoldaslar ?? [], no = `y${l.length + 1}`;

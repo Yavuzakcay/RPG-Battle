@@ -1,5 +1,5 @@
 /**
- * Görev YOLDAS-SAVAS: 214 öncesi yoldaş kaydı (saf). Yoldaş artık düdükle çağrılır (`duduk.ts`); bu liste yalnız eski karakter kaydından
+ * Görev YOLDAS-SAVAS: 215 öncesi yoldaş kaydı (saf). Yoldaş artık düdükle çağrılır (`duduk.ts`); bu liste yalnız eski karakter kaydından
  * okunur ve düdüğe çevrilir (`app/duduk.ts` `yoldasGecisi`). Yeni kayda yazılmaz.
  */
 import type { SavedCharacter } from './builder';

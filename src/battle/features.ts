@@ -99,7 +99,7 @@ import { monsterAttackEvents } from './monsters';
 import { checkReach, monsterAttackReach, optionReach, spellReach } from './range';
 import { ruleVersion } from './ruleVersion';
 import { afterAttackReactions, askOpportunity, canReact, hitReactions, OPPORTUNITY, reactionUsed, targetedReactions } from './reactions';
-import { hedefEkZarlari, registerStrikes, zarDezavantaji } from './reactionHooks';
+import { cekApi, hedefEkZarlari, registerStrikes, zarDezavantaji } from './reactionHooks';
 import { applyEvents } from './reduce';
 import { damagePenalty } from './effects';
 import { resourceLeft, type AttackOption, type BattleEvent, type BattleState, type Combatant, type CunningOption, type ExtraDamage } from './types';
@@ -110,6 +110,7 @@ import { bumerangProblem, bumerangThrowEvents } from './bumerang';
 import { saldiriSuzuldu, SUZULDU } from './yzSuzgec';
 import { cevre166, uzak166 } from './mesafe166';
 import { govde169On } from './govde169';
+import { fizikselTur, ikiFormEk, ikiFormOrt, kilitNedeni, pasifForm, saldiriOncesi214, zincirSecimi } from './ikiForm214';
 
 const profileOf = (c: Combatant) => damageProfile(c);
 
@@ -131,7 +132,8 @@ export const spellOf = (name: string | undefined): Spell | undefined => buyuAdiy
 export function meleeOf(c: Combatant): { option?: AttackOption; attackIndex?: number; reachFt: number } | null {
   // Görev P6: ek paket erişim eki (fırsat saldırısı da).
   const plus = (c.effects ?? []).reduce((n, e) => n + (e.reachPlus ?? 0), 0);
-  const weapon = c.weaponOptions.filter((o) => !o.ranged && !o.spell).sort((a, b) => avg(b.damage) - avg(a.damage))[0];
+  // Görev HEX-TAKIM (214): iki formlu silahta yalnız etkin form.
+  const weapon = c.weaponOptions.filter((o) => !o.ranged && !o.spell && !pasifForm(c, o)).sort((a, b) => avg(b.damage) + ikiFormOrt(b) - avg(a.damage) - ikiFormOrt(a))[0];
   if (weapon) return { option: weapon, reachFt: (weapon.reachFt ?? 5) + plus };
   const best = c.attacks
     .map((a, i) => ({ a, i }))
@@ -243,10 +245,13 @@ export function weaponAttackEvents(
   // Görev BUMERANG PR 1 (147+): uçuştaki bumerang atılamaz (saldırı, Hazırla, Haste, fırsat saldırısı bu yoldan).
   const boom = bumerangProblem(state, actor, base);
   if (boom) return fail(boom);
+  if (base.ikiForm && actor.kilitliSilah && actor.kilitliSilah.silah === base.weaponId) return fail(kilitNedeni(actor.kilitliSilah));
   const hands = grappleHands(state, actor, base);
   if ('problem' in hands) return fail(hands.problem);
   base = hands.ok;
-  const buffed = withBuffs(state, actor, withRageDamage(actor, base));
+  const buffed0 = withBuffs(state, actor, withRageDamage(actor, base));
+  // Görev HEX-TAKIM (214): +3 + STR hedefin en az dirençli olduğu fiziksel türe.
+  const buffed = buffed0.ikiForm ? { ...buffed0, damageType: fizikselTur(buffed0, profileOf(target)) } : buffed0;
   const pactTypes = !!buffed.altDamageTypes?.length && !!globalRule(state, 'pactBladeTypes');
   const option0 = buffed.radiantOption || buffed.altDamageType || pactTypes ? { ...buffed, damageType: bestDamageType(buffed, target, pactTypes) } : buffed;
   // KUCUK-MOTOR 2 (199 verisi): bu tur seçilen element (Ejder Soluğu): silahsız ve Monk silahı vuruşunun hasar türü.
@@ -256,6 +261,13 @@ export function weaponAttackEvents(
   if (!isTargetable(target)) return fail('Hedef zaten düşmüş.');
   const reach = checkReach(state, actor, target, optionReach(option));
   if (!reach.ok) return reach;
+  // Görev HEX-TAKIM (214): saldırıdan önce serbest form geçişi; başka hedefe vurunca sarmal bırakılır.
+  const gecis = saldiriOncesi214(state, actor, target, base);
+  if (gecis.length) {
+    const s2 = applyEvents(state, gecis);
+    const r = weaponAttackEvents(s2, s2.combatants[actor.id] as Combatant, s2.combatants[target.id] as Combatant, base, rng, opportunity, redirected, opts);
+    return r.ok ? { ok: true, events: [...gecis, ...r.events] } : r;
+  }
   // Hedef alınınca tepki (Redirect Attack): saldırı yer değiştiren dosta gider (Görev R1).
   if (!redirected) {
     const tr = targetedReactions(state, actor, target, rng);
@@ -432,6 +444,8 @@ export function weaponAttackEvents(
     const pa = adjustDamage(plus, dmgType, tprof);
     bonus = { ...bonus, extras: [...bonus.extras, { label: 'Eşya bonusu', rolls: [], raw: plus, applied: pa.amount, type: dmgType ?? '', note: pa.note }] };
   }
+  // Görev HEX-TAKIM (214): öteki fiziksel zarlar ve adaptif tür.
+  if (result.hit && option.ikiForm) bonus = { ...bonus, extras: [...bonus.extras, ...ikiFormEk(state, actor, target, option, dmgType, tprof, result.critical, rng)] };
   // Görev BOSS-ESYA-KANCA (113): turda bir eklerin bu turki kullanımı (`traitTurns`).
   const onceTurns: Record<string, string> = {};
   for (const oh0 of result.hit && !option.spell && k19i ? itemHitsFor(actor, option, target, result.d20.kept === 20) : []) {
@@ -549,7 +563,10 @@ export function weaponAttackEvents(
     before.push(...extra);
   }
   // Ustalık etkisi (Cleave, Graze, Push, Sap, Slow, Topple, Vex): saldırı uygulanmış durumda.
-  const after = masteryEvents(applyEvents(state, before), actor, target.id, option,
+  // Görev HEX-TAKIM (214): zincirin isabeti Topple ya da çekme (`registerCekme`, `paket/p214.ts`).
+  const vurulmus = applyEvents(state, before);
+  const zincir = option.ikiForm ? zincirSecimi(vurulmus, actor, target.id, option, hit, rng) : null;
+  const after = zincir && !zincir.ustalik ? (zincir.cekFt ? cekApi()?.(vurulmus, target.id, zincir.cekFt, actor.id, rng) ?? [] : []) : masteryEvents(vurulmus, actor, target.id, option,
     { hit, appliedDamage: total, opportunity }, rng,
     // 174+: Cleave'in ikinci hedefi de yeni bir saldırı zarı (Sanctuary türü koruma).
     (s, a, t, o, adaylar) => korumaliVurus(s, a.id, t.id, rng, (id, z) => { const r = weaponAttackEvents(s, a, s.combatants[id] as Combatant, o, z, opportunity); return r.ok ? r.events : []; }, { adaylar }));

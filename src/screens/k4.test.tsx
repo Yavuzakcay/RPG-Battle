@@ -74,7 +74,7 @@ describe('yetkinlik', () => {
   it('rozetler; silah süzgeci varsayılan açık (Wizard\'da Longsword yok); eğitimsiz zırhta uyarı (Görev K9d: motorda ceza var)', () => {
     // SD3/SD4: silah adları İngilizce (SRD adı); yetkin olmayan silahlar listede yok, eğitimsiz zırh uyarısı var.
     const w = html(ch({ classId: 'wizard', armorName: 'Chain Mail' }), 'equipment');
-    expect(w).toContain('Yalnızca yetkin olduklarım');
+    expect(w).toContain('Kullanabildiklerim');
     expect(w).not.toContain('<b>Longsword</b>');
     expect(w).toContain('<b>Dagger</b>');
     expect(w).toContain('büyü yapılamaz');
