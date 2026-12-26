@@ -15,6 +15,7 @@
  */
 import { tekParca } from './elmasKabuk';
 import { sinif97On } from './sinif97Surum';
+import { metinDuzelt7On } from './metinDuzelt7Surum';
 import { adjacentFt, ftToHex, hexToFt } from '../rules/hexScale';
 import { heldMetal, wearsMetal } from './heldItems';
 import { spells } from '../data';
@@ -264,6 +265,7 @@ export interface HitContext {
   critical: boolean;
   melee: boolean;
   ranged: boolean;
+  /** METIN-DUZELT PR G (211): büyü saldırısı. */ spell?: boolean;
   /** Hedefe uygulanacak hasar (direnç sonrası, ek hasarlar dahil). */
   damage: number;
   damageType: string;
@@ -294,8 +296,9 @@ function hitOptions(state: BattleState, ctx: HitContext): { specs: ReactionSpec[
     if (!usable(t, r)) continue;
     if (r.melee && !ctx.melee) continue;
     if (r.ranged && !ctx.ranged) continue;
+    if (r.buyu && (!ctx.spell || (r.menzilFt !== undefined && feetBetween(state, t, ctx.attacker) > r.menzilFt))) continue;
     // Kritik vuruş AC'yle ıskalatılamaz (doğal 20 her zaman isabet).
-    if ((r.kind === 'shield' || r.kind === 'parry') && !ctx.critical) specs.push(r);
+    if ((r.kind === 'shield' || r.kind === 'parry') && (!ctx.critical || (r.yariya && ctx.damage > 0))) specs.push(r);
     // Görev B95-B (97+, SRD 5.2.1 s. 62 Uncanny Dodge "an attacker that you can see"): görünmez saldırgan ve Blinded Rogue'da yok.
     else if (r.kind === 'halve' && ctx.damage > 0 && sees(state, t, ctx.attacker) && (!sinif97On(state) || canSeeTarget(state, t, ctx.attacker))) specs.push(r);
     else if (r.kind === 'resist' && ctx.damage > 0) specs.push(r);
@@ -304,11 +307,11 @@ function hitOptions(state: BattleState, ctx: HitContext): { specs: ReactionSpec[
     else if (r.kind === 'reduce' && !r.anyDamage && ctx.damage > 0 && (!r.types || r.types.includes(ctx.damageType))) specs.push(r);
   }
   // Öneri: ıskalatabilen AC tepkisi (bedavası önce), yoksa bedava azaltma, yoksa ağır isabette yarıya indirme.
-  const turns = specs.filter((r) => (r.kind === 'parry' || r.kind === 'shield') && ctx.total < ctx.ac + (r.acBonus ?? 0))
+  const turns = specs.filter((r) => (r.kind === 'parry' || r.kind === 'shield') && !ctx.critical && ctx.total < ctx.ac + (r.acBonus ?? 0))
     .sort((a, b) => (a.kind === 'parry' ? 0 : 1) - (b.kind === 'parry' ? 0 : 1));
   const free = specs.filter((r) => r.kind === 'deflect' || r.kind === 'reduce');
   const heavy = ctx.damage >= Math.max(5, Math.ceil(t.hp / 3)) || ctx.damage >= t.hp;
-  const halves = specs.filter((r) => (r.kind === 'halve' || r.kind === 'resist') && heavy);
+  const halves = specs.filter((r) => (r.kind === 'halve' || r.kind === 'resist' || r.yariya) && heavy);
   const pick = turns[0] ?? free[0] ?? halves[0];
   return { specs, suggested: pick ? firstAnswer(option(t, pick)) : null };
 }
@@ -416,7 +419,9 @@ function ownHitReactions(state: BattleState, ctx: HitContext, rng: Rng): HitOutc
     const hit = ctx.critical || ctx.total >= ac;
     // Kuyruk 19 (srdK19): Whirlwind of Sand: AC'nin ardından ışınlanma ve varışta kör etme.
     if (spec.teleportFt && globalRule(state, 'srdK19')) events.push(...whirlwindEvents(state, t, spec));
-    return { events, hit, ac, damage: hit ? ctx.damage : 0, reacted: { name: spec.name, ac: bonus },
+    // METIN-DUZELT PR G (211, Ayna Yansıtması): AC yetmezse büyünün hasarı yarıya iner.
+    const yari = hit && spec.yariya ? ctx.damage - halfDamage(ctx.damage) : 0;
+    return { events, hit, ac, damage: hit ? ctx.damage - yari : 0, reacted: { name: spec.name, ac: bonus, ...(yari ? { reduced: yari } : {}) },
       ...(!hit && spec.counterAttack ? { counter: spec.counterAttack } : {}) };
   }
   events.push(reactionUsed(t, spec, 'hit', ctx.attacker.id));
@@ -438,6 +443,9 @@ function ownHitReactions(state: BattleState, ctx: HitContext, rng: Rng): HitOutc
   if (spec.kind === 'reduce' && spec.dice) {
     reduced = Math.min(ctx.damage, rollDice(spec.dice, rollTag(rng, { kind: 'damage', by: t.id })).total);
   }
+  // METIN-DUZELT PR G (211): Kaya Yankısı tepkiyle azaltılan her hasarda +1d12 (yankısı komut sonunda, `paket/p113.ts`).
+  const yanki = reduced > 0 && metinDuzelt7On(state) ? t.paket?.ozellikler.flatMap((f) => f.ilkeller).find((p) => p.tur === 'tasYankisi') : undefined;
+  if (yanki) { reduced = Math.min(ctx.damage, reduced + rollDice(yanki.ekZar as string, rollTag(rng, { kind: 'damage', by: t.id })).total); if (deflected !== undefined) { deflected = reduced; redirect = reduced >= ctx.damage && !!t.deflect?.redirect; } }
   const back = spec.redirectSave && reduced >= ctx.damage && globalRule(state, 'srdK19') ? spec.redirectSave : undefined;
   return {
     events, hit: true, ac: ctx.ac, damage: ctx.damage - reduced, reacted: { name: spec.name, reduced }, ...(back ? { missileBack: back } : {}),

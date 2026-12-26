@@ -43,10 +43,11 @@ export function zarDezavantaji(state: BattleState, attacker: Combatant, target: 
  * Görev KUCUK-MOTOR 2 (199+): saldırının zarına hedef tarafından gelen ekler (dostun tepkisiyle isabet zarını yeniden attırma; paket
  * `yenidenAttir`). Saldırı zarı atan her yol saldıranın `attackDice` listesine ekler.
  */
-export type HedefEkZarHook = (state: BattleState, attacker: Combatant, target: Combatant) => ExtraDie[];
+/** `s` (METIN-DUZELT PR G, 211): saldırının kendisi (büyü mü, hangi silah). */
+export type HedefEkZarHook = (state: BattleState, attacker: Combatant, target: Combatant, s?: { spell: boolean; weaponId?: string }) => ExtraDie[];
 const hedefEkZarHooks: HedefEkZarHook[] = [];
 export function registerHedefEkZar(h: HedefEkZarHook): void { if (!hedefEkZarHooks.includes(h)) hedefEkZarHooks.push(h); }
-export const hedefEkZarlari = (state: BattleState, attacker: Combatant, target: Combatant): ExtraDie[] => hedefEkZarHooks.flatMap((h) => h(state, attacker, target));
+export const hedefEkZarlari = (state: BattleState, attacker: Combatant, target: Combatant, s?: { spell: boolean; weaponId?: string }): ExtraDie[] => hedefEkZarHooks.flatMap((h) => h(state, attacker, target, s));
 
 /** Kuyruk K54: saldırı sonrası tepki kancaları (imza alt sınıflar; `registerAfterAttack`). */
 export type AfterAttackHook = (state: BattleState, attackerId: string, targetId: string, info: { melee: boolean; damageType: string; dealt: number; hit: boolean }, rng: Rng) => BattleEvent[];

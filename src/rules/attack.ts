@@ -32,7 +32,10 @@ export interface ExtraDie {
      * `rerollBonus` (d20 alt sınırı; başarıya çevirecekse), `setSpoil` başarılı zarın doğalı `rerollBonus` olur (düşmana mühür;
      * bozacaksa), `forceFail` başarılı test başarısız sayılır (zorla sonuç). */
     | 'set' | 'natFloor' | 'setSpoil' | 'forceFail'
-    /** Görev KUCUK-MOTOR 1 (198): düşmanın tutan zarı yeniden atılır, yeni zar geçerli (sahibine sorulur). */ | 'rerollSpoil';
+    /** Görev KUCUK-MOTOR 1 (198): düşmanın tutan zarı yeniden atılır, yeni zar geçerli (sahibine sorulur). */ | 'rerollSpoil'
+    /** Görev METIN-DUZELT PR G (211): tutan, kritik olmayan saldırı kritiğe çevrilir (sahibine sorulur; yük harcar). */ | 'kritik';
+  /** 211 `kritik`: çevrilen vuruşa ek zar (dirençleri yok sayar) ve ardından kırılan silahın kimliği. */
+  kritikEk?: { zar: string; tur: string }; kirilan?: string; /** 211 `kritik`: öneri "çevirme" (tek kullanımlık güç, hedef az canlı). */ onerme?: true;
   /** Kuyruk 19 (`plus`): sahibinin tepki havuzu ve kalan (kullanılınca bir azalır). */
   pool?: { id: string; remaining: number };
   /** Kuyruk 19 (Halfling Luck): yalnızca doğal 1'de. */
@@ -67,7 +70,8 @@ export interface ExtraDie {
 /** Atılmış eklenti zarı: işaretli değer (−1d4 ise negatif). `resource`: kullanılan kaynak (Görev F). */
 export interface RolledExtra { label: string; die: string; value: number; effectId?: string; holderId?: string; single?: boolean; resource?: string; /** Kuyruk 18 H3: sahibinin tepkisi harcandı. */ reaction?: boolean;
   /** Kuyruk 19: sahibinin tepki havuzu (Burst of Ingenuity 2/Day): kalan. */ pool?: { id: string; remaining: number };
-  /** Kuyruk P11: başarısız ilham zarı Bard'a iade (kaynak +1). */ refund?: { holderId: string; resource: string } }
+  /** Kuyruk P11: başarısız ilham zarı Bard'a iade (kaynak +1). */ refund?: { holderId: string; resource: string };
+  /** METIN-DUZELT PR G (211): kritiğe çevrilen vuruşun ek zarı ve kırılan silah. */ kritikEk?: { zar: string; tur: string }; kirilan?: string }
 
 /** Eklenti zarlarını atar (d20'nin ardından, aynı türde zar isteğiyle). */
 export function rollExtras(extra: ExtraDie[] | undefined, kind: RollKind, rng: Rng): RolledExtra[] {
@@ -232,7 +236,10 @@ export function resolveAttack(input: AttackInput, rng: Rng): AttackResult {
     const yeni = yenidenAttir(input.extra, { total, natural, bonus: input.attackBonus, need: input.targetAc, kind: 'attack', mode: input.mode }, rng);
     if (yeni) { natural = yeni.natural; total = yeni.total; extra.push(yeni.entry); hit = crit(natural) || (natural !== 1 && total >= input.targetAc); }
   }
-  const critical = !input.noCrit && (crit(natural) || (hit && !!input.autoCritical));
+  // Görev METIN-DUZELT PR G (211): tutan vuruş kritiğe çevrilir.
+  const cevir = hit && !input.noCrit && !crit(natural) && !input.autoCritical ? kritigeCevir(input.extra, { total, need: input.targetAc }, rng) : null;
+  if (cevir) extra.push(cevir);
+  const critical = !input.noCrit && (crit(natural) || (hit && !!input.autoCritical) || !!cevir);
   const roll = () => withMinDie(rollDice(input.damage, rollTag(rng, { kind: 'damage' }), critical), input.minDie);
   const first = hit ? roll() : null;
   // F1: Savage Attacker: ikinci atış; büyük olan kullanılır (eşitse ilki).
@@ -243,6 +250,18 @@ export function resolveAttack(input: AttackInput, rng: Rng): AttackResult {
     d20, total, hit, critical, fumble: fumble && !hit, damage, ...(extra.length ? { extra } : {}),
     ...(first && second ? { savage: { rolls: [first.rolls, second.rolls] as [number[], number[]], totals: [first.total, second.total] as [number, number], kept } } : {}),
   };
+}
+
+/** METIN-DUZELT PR G (211): yük harcayarak kritiğe çevirme; sahibine sorulur (öneri: çevir). */
+function kritigeCevir(extra: ExtraDie[] | undefined, ok: { total: number; need: number }, rng: Rng): RolledExtra | null {
+  for (const x of extra ?? []) {
+    if (x.reroll !== 'kritik' || !x.holderId) continue;
+    const id = `kritik:${x.resource ?? x.label}`;
+    if (askReaction(rng, { reactorId: x.holderId, trigger: 'power', sourceId: x.holderId, info: { label: x.label, total: ok.total, ac: ok.need, left: 1, cost: 1 }, options: [{ id, name: x.label }], suggested: x.onerme ? null : { option: id } })?.option !== id) continue;
+    const { sign: _s, reroll: _r, onerme: _o, ...rest } = x;
+    return { ...rest, value: 0 };
+  }
+  return null;
 }
 
 export interface SaveInput {

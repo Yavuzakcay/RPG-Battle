@@ -311,6 +311,7 @@ function pruneEffects(state: BattleState): BattleState {
   return next;
 }
 
+const FIZIKSEL = new Set(['bludgeoning', 'piercing', 'slashing']);
 /** Tek kullanımlık zar eklentisi kullanıldıysa etkisi biter (olaydaki `bonusDice`). */
 function consumeSingles(state: BattleState, event: BattleEvent): BattleState {
   const dice = 'bonusDice' in event ? event.bonusDice
@@ -341,7 +342,11 @@ function consumeSingles(state: BattleState, event: BattleEvent): BattleState {
   }
   // Görev METIN-DUZELT PR F (209 verisi, Işık İşareti): hedefe yapılan ilk saldırıda biter.
   if (event.type === 'attack_resolved' && var209(next.combatants[event.targetId], 'tekSaldiri')) next = dropEffects(next, event.targetId, (e) => !!e.e209?.tekSaldiri);
+  // Görev METIN-DUZELT PR G (211 verisi): Siperli Saplama ilk silah darbesinde biter; Son Hüküm'ün kılıcı kırılır.
+  if (event.type === 'attack_resolved' && event.hit && FIZIKSEL.has(event.damageType) && next.combatants[event.targetId]?.effects?.some((e) => e.e211?.ilkDarbe)) next = dropEffects(next, event.targetId, (e) => !!e.e211?.ilkDarbe);
   for (const x of dice ?? []) {
+    const kiran = x.kirilan ? next.combatants[x.holderId ?? ''] : undefined;
+    if (kiran) next = withCombatant(next, kiran.id, { weaponOptions: kiran.weaponOptions.filter((o) => o.weaponId !== x.kirilan) });
     // Kuyruk P11: başarısız ilham zarı Bard'a döner.
     if (x.refund) {
       const h = next.combatants[x.refund.holderId];

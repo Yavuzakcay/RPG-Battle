@@ -37,7 +37,9 @@ import { autoFailsStrDexSave } from '../../rules/conditions';
 import { adjustDamage } from '../../rules/damage';
 import { rollDice, rollTag, type Rng } from '../../rules/dice';
 import { askReaction } from '../../rules/reactionChoice';
-import { isInside, type Offset } from '../../rules/hex';
+import { distance, isInside, type Offset } from '../../rules/hex';
+import { suregidenBuyu } from '../buyuKapsam';
+import { metinDuzelt7On } from '../metinDuzelt7Surum';
 import type { Ability } from '../../rules/abilities';
 import type { ActiveEffect, BattleEvent, BattleState, Combatant, DamageEffect, SpellZone } from '../types';
 import { escapeHex } from './kacis';
@@ -329,12 +331,17 @@ registerDamageReduceHook((target, applied, rng, damageType) => {
     // YAKINDA-SIFIR Tur 4 (yalnız 136 verisi `turler` taşır): yalnız bu hasar türlerinde.
     const turler = r.p.turler as string[] | undefined;
     if (turler?.length && !(damageType && turler.includes(damageType))) continue;
+    // METIN-DUZELT PR G (211 verisi, Ayna Yansıtması): yalnız `menzilFt` içindeki düşmanın büyüsünden.
+    if (r.p.buyudan === true) {
+      const b = suregidenBuyu();
+      if (!b || b.yapan === target.id || !b.yer || !target.pos || distance(b.yer, target.pos) * (b.hexFt ?? 5) > Number(r.p.menzilFt ?? 60)) continue;
+    }
     const opt = { id: `p113:${usedKey(r.feat.key, r.i)}`, name: nameOf(r) };
     const ans = askReaction(rng, { reactorId: target.id, trigger: 'damaged', info: { damage: applied, label: opt.name }, options: [opt], suggested: { option: opt.id } });
     if (ans?.option !== opt.id) continue;
     const k = costOf(target, r.p);
     const amount = applied - Math.floor(applied / 2);
-    return { kind: 'stone_endurance', reactionId: opt.id, name: opt.name, roll: amount, amount, ...(k ? { resource: k.id } : {}) };
+    return { kind: 'stone_endurance', reactionId: opt.id, name: opt.name, roll: amount, amount, ...(k ? { resource: k.id } : {}), ...(r.p.sonra && damageType ? { damageType } : {}) };
   }
   return null;
 });
@@ -453,10 +460,22 @@ registerCommandEnd((before, next, events0, cmd, rng) => {
   let cur = next;
   const push = (evs: BattleEvent[]) => { if (evs.length) { out.push(...evs); cur = applyEvents(cur, evs); } };
   const hasP113 = Object.values(next.combatants).some((c) => c.paket?.ozellikler.some((f) => f.ilkeller.some((p) => P113_TURLER.has(p.tur) || p.olay === 'hasarAlinca' || p.hasarlaAcilir || p.tetik === 'dusmanOlayi')));
+  // Kaya Yankısı: azaltılan hasarın payı yakındaki saldırgana.
+  const yankila = (me: Combatant, sourceId: string | undefined, miktar: number): void => {
+    const echo = refs(me, (p) => p.tur === 'tasYankisi')[0];
+    const src = sourceId ? cur.combatants[sourceId] : undefined;
+    if (!echo || !src || !alive(src) || src.side === me.side || miktar <= 0 || hexToFt(gap64(cur, me, src), cur) > flatNum(val(echo.p, 'menzilFt'), me)) return;
+    const n = Math.floor(miktar * Number(val(echo.p, 'oran') ?? 0.5));
+    if (n > 0) push([damageEffect(src, 'p113', nameOf(echo), { dice: String(n), type: val<string>(echo.p, 'hasarTuru') ?? 'thunder' }, () => 0)]);
+  };
   // 1) Her hasarda tepkinin ardı (ışınlanma + suret) ve Kaya Yankısı (azaltılanın yarısı saldırgana).
   if (hasP113) for (const e of events0) {
     const d = damageFx(e);
     if (!d) continue;
+    // METIN-DUZELT PR G (211): isabet tepkisiyle (Uncanny Dodge, Deflect Attacks…) azaltılan hasarın yankısı.
+    const azalan = metinDuzelt7On(next) && e.type === 'attack_resolved' ? e.reacted?.reduced ?? 0 : 0;
+    const yanan = azalan > 0 ? cur.combatants[d.targetId] : undefined;
+    if (yanan && yanan.hp > 0) yankila(yanan, d.sourceId, azalan);
     for (const fx of d.effects) {
       if (fx.kind !== 'stone_endurance') continue;
       const me = cur.combatants[d.targetId];
@@ -471,12 +490,7 @@ registerCommandEnd((before, next, events0, cmd, rng) => {
         if (s && from) push([{ type: 'effect_added', targetId: me.id, effect: { id: `p113suret:${me.id}:${cur.round}:${out.length}`, name: nameOf(tele), sourceId: me.id, icon: '◐',
           p113: { suret: { at: from, ability: (s.save.yetenek as Ability) ?? 'wis', dc: dcOf(s.save, me), dice: formul(s.zar, me), type: s.hasarTuru, ...(s.durum ? { condition: s.durum } : {}), rounds: s.sure ?? 1, name: nameOf(tele) } } } as ActiveEffect }]);
       }
-      const echo = refs(me, (p) => p.tur === 'tasYankisi')[0];
-      const src = d.sourceId ? cur.combatants[d.sourceId] : undefined;
-      if (echo && src && alive(src) && src.side !== me.side && fx.amount > 0 && hexToFt(gap64(cur, me, src), cur) <= flatNum(val(echo.p, 'menzilFt'), me)) {
-        const n = Math.floor(fx.amount * Number(val(echo.p, 'oran') ?? 0.5));
-        if (n > 0) push([damageEffect(src, 'p113', nameOf(echo), { dice: String(n), type: val<string>(echo.p, 'hasarTuru') ?? 'thunder' }, () => 0)]);
-      }
+      yankila(me, d.sourceId, fx.amount);
     }
   }
   // 2) Korku yükü: menzildeki koşullu düşman düştü ya da kurtulmada doğal 1 attı.

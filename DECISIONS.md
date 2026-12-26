@@ -2,6 +2,18 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## METIN-DUZELT PR G: kalkanla saldırı, koşarken vurma, tepkide ikinci etki, kritiğe çevirme, başkasını ışınlama (2026-12-26; kural sürümü 211, kayıt sürümü aynı)
+
+- **Kapsam (kullanıcı kararı):** `METIN-DENETIM-2.md` tablosunun kalan 12 satırı (11 eşya). Tabloda yalnız "beklesin" satırları kaldı.
+- **Kalkanla saldırı:** Delici Şövalye Kalkanı tutulurken silah listesinde kendi satırıyla durur (1d8 + 2, STR ya da DEX'in yükseği, Martial yetkinliği). Kalkan çıkarılınca kullanılamaz; bayılınca düşmez. Siperli Saplama yalnız bu saldırıyla başlar (tutmasa da) ve ilk silah darbesinde biter.
+- **Koşarken vurma:** Kızgın Hücum'da koşu yürüyüş sayılır (fırsat saldırısı ve zemin işler) ama turun hareketinden düşmez; kurtulan düşman yolu keser. Çelik Dansı'nın dört kesimi önce herkese birer, hak kalırsa ikinci kez dağıtılır. Dikenli Temas'ta Dash, Shove ve Grapple düşman başına turda tek hak paylaşır.
+- **Tepkide ikinci etki:** Ayna Yansıtması saldırı tutunca sorulur: +4 AC saldırıyı boşa çıkarmazsa hasar yarıya iner; ışın iki durumda da gider. Iskalayan büyü saldırısında sorulmaz, ışın da gitmez.
+- **Kritiğe çevirme:** isabet belli olunca sahibine sorulur (var olan tepki sorusu). Son Hüküm'ün 6d8'i kritikle iki katına çıkmaz. Kılıç kırılınca o savaşta ve sonrakilerde saldırı seçeneği yok; eşya çantada kalır.
+- **Yapay zekâ:** öneriyle kritiğe çevirir (Son Hüküm'ü yalnız canı en az 40 olan hedefte, `data/yapay-zeka.json` `yz211`), koşu ve sıçrayışı puanlamayla seçer, Konum Kaydır'la düşmanı yanan ya da asitli yere koyar ya da canı yarıya inince yanındaki tek düşmanı uzaklaştırır.
+- **Kartlar:** 12 gücün metni iki dilde, "Oyunda …" notları kalktı. Türkçe metinler değişmedi.
+- **Denge ölçülmedi;** güçlenen ve zayıflayan eşyalar DENGE.md'de.
+- Testler `src/battle/metinDuzelt211.test.ts`, regresyon `src/sim/metinDuzelt211Regresyon.test.ts` (bu eşyalar yoksa 211 = 210; dört harita 5 ft, Orman 3 ft).
+
 ## METIN-DUZELT PR H: eşyanın zemini, hedefe göre DC, oklar ve yağlar (2026-12-26; kural sürümü 210, kayıt sürümü aynı)
 
 - **Kapsam (kullanıcı kararı):** `METIN-DENETIM-2.md` tablosunun "orta" kalan 17 satırı. PR G (12 satır) ayrı onay bekler, "beklesin" satırlarına dokunulmadı.
