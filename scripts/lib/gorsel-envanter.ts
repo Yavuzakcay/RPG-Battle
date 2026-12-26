@@ -6,6 +6,7 @@
  * yedeği (`src/rules/itemCategory.ts`). Oyun koduna, veriye ve görsellere dokunmaz; çağıran betik (`scripts/dungeondex-gorsel-esleme.ts`)
  * JSON, belge ve CSV yazar. Önce `loadMonsters()`, `loadClassData()`, `loadSimContent()` ve `loadLang('tr')` çağrılmalı.
  */
+import { calgiGorsel, isCalgi } from '../../src/ui/calgi';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -180,6 +181,8 @@ export function itemRows(): GRow[] {
     const kind = itemKind(it);
     const magic = isMagicItem(it);
     const tier = itemTier(it);
+    // UNUTULANLAR-1: çalgı çizimleri kendi klasöründe (üç görünüm; vitrinde birincisi).
+    if (isCalgi(it.id)) { out.push({ cat: 'esya', id: it.id, ad: it.name, kaynak: 'ikon', ref: calgiGorsel(it.id), durum: 'var', tur: 'çalgı' }); continue; }
     if (pub(`esya/${it.id}.webp`)) { out.push({ cat: 'esya', id: it.id, ad: it.name, kaynak: 'ikon', ref: `esya/${it.id}.webp`, durum: 'var', ...(magic ? { nadirlikRengi: NADIRLIK_RENKLERI[tier] } : {}), tur: magic ? `sihirli eşya (${tier})` : 'donanım' }); continue; }
     out.push({ cat: 'esya', id: it.id, ad: it.name, kaynak: 'yedek', ref: `yedek:esya-${kind}`, durum: 'yedek',
       ...(magic ? { nadirlikRengi: NADIRLIK_RENKLERI[tier] } : {}),

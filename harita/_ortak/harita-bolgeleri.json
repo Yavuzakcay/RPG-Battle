@@ -60,7 +60,7 @@
     {
       "id": "derinlikler",
       "ad": "Derinlikler",
-      "aciklama": "Kuyruk 21: Derinlikler yeraltı seferi (dallanan): Mağara Karakolu, Mezar Labirenti, Mantar Mağarası, Lav Salonu; zemin `npm run harita-zemin` + duzeltme/. Planlananlar henüz kaydı olmayan adlar. BUYUK-MAGARA: Büyük Mağara (`derinlikler-buyuk-magara`, yalnız v2, 41×21, karanlık, tavan 60 ft; Purple Worm'lü 15. seviye listesi).",
+      "aciklama": "Kuyruk 21: Derinlikler yeraltı seferi (dallanan): Mağara Karakolu, Mezar Labirenti, Mantar Mağarası, Lav Salonu; zemin `npm run harita-zemin` + duzeltme/. Planlananlar henüz kaydı olmayan adlar. BUYUK-MAGARA: Büyük Mağara (`derinlikler-buyuk-magara`, yalnız v2, 41×21, karanlık, tavan 60 ft; Purple Worm'lü 15. seviye listesi). UNUTULANLAR-1: Işınlanma Salonu (`derinlikler-isinlanma-salonu`, yalnız v2, 35×18, lav, tavan 30 ft; Akın'da yok).",
       "planlanan": [
         "derinlikler-hazine-odasi",
         "derinlikler-tuzakli-salon"
