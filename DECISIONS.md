@@ -2,7 +2,7 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
-## DERLEME-HIZI: derleme 8,5 dakikadan 1,5 dakikaya (2026-12-26; kural ve kayıt sürümü aynı)
+## DERLEME-HIZI: derleme 8 dakikadan 1,5 dakikaya (2026-12-26; kural ve kayıt sürümü aynı)
 
 - **Neden:** `src/battle/reduce.ts` `applyEventCore` 20 çağrıyı iç içe yazıyordu. Rollup'ın ağaç ayıklaması iç içe çağrıda her düzeyde işi ikiye katlıyor: en içteki çağrı 8.388.610 kez ziyaret ediliyordu, 422 sn'lik paketlemenin 400 sn'si bu tek satırdı.
 - **Düzeltme:** zincir aynı sırayla alt alta 18 adım oldu; oyun davranışı aynı. Yeni eşitleme ayrı satır olarak eklenir, iç içe yazılmaz.
