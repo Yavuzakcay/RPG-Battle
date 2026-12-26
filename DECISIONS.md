@@ -2,6 +2,21 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## METIN-DUZELT PR E: itilme koruması Shove ve sürüklemede de; kalan güçlerin tablosu (2026-12-26; kural sürümü 206, kayıt sürümü aynı)
+
+- **Ne vardı:** eşyanın ve özelliğin itilme koruması yalnız ortak itme yolunda (`motion.ts` `forcedMove`) soruluyordu. Shove, yakalayanın sürüklemesi ve Telekinesis kendi yolundan gittiği için korumaya hiç bakmıyordu.
+- **206+ (yaprak `src/battle/itmeKoruma.ts`, sabit `itmeKorumaSurum.ts`):**
+  - **Yerinden oynatılamayan** (Altın Duruş, Kaya Kütlesi, Yıkılmaz Duruş, Köklü Odak, Boşluk Kırığı, Kıta Ölçeği…): Shove'un itmesi reddedilir, nedeni söylenir; devirmek denenebilir. Sürüklenmez: yakalayan uzaklaşınca yakalama biter, yanında kalırsa sürer; onun için ek hareket de ödenmez.
+  - **İtilmeye karşı STR avantajı olan** (Dikenli Parmak İzi Kalkanı, Sarsılmaz İnat ve Gök Sıçrayışı çizmeleri, Biçici Karanlık Plakası, Titan Kanı): Shove'un itmesinde STR kurtarması avantajlı; hedef yine STR ile DEX'ten tutma olasılığı yüksek olanı seçer. Devirmede avantaj yok (kart yalnız itilmeyi yazıyor). Sürüklenirken yakalamanın DC'sine karşı avantajlı STR atar, tutarsa yerinde kalır.
+  - **Mesafesi 5 ft kısalan** (Kaya Duruşu): Shove 5 ft ittiği için tutmasa da yerinde kalır. Sürüklemede kısalma yok, yalnız kurtarma avantajı.
+  - **Altıgen Bilardosu:** Shove'la çarptırınca da +3d6 ve iki tarafa Prone.
+- **Telekinesis** görevde adıyla yoktu; Boşluk Kırığı'nın kartı "hiçbir etki" dediği ve aynı soru orada da eksik olduğu için eklendi.
+- **Yapay zekâ:** yerinden oynatılamayanı uçuruma itmeyi denemez; avantajlı hedefte aynı %30 eşiği.
+- **Kartlar:** sekiz gücün "Shove seni yine itebilir" notu kalktı. İkisinde küçük bir parça kaldı (uzun atlama yasağı, isteğin dışında ışınlanma), notunda yazıyor.
+- **Kalan güçler:** 87 güç ve bu iki parça tek tabloda (`harita/belgeler/METIN-DENETIM-2.md` 2. bölümün sonu; METIN-DENETIM-3'ün yerine geçer, yeniden sayım yok). Öneriler kullanıcının kararını bekliyor, hiçbirine başlanmadı.
+- **Denge ölçülmedi:** Hex (Boşluk Kırığı) artık Shove ile de itilmiyor.
+- Testler `src/battle/itmeKoruma206.test.ts`, regresyon `src/sim/itmeKoruma206Regresyon.test.ts` (koruması olan yaratık yoksa 206 = 205; dört harita, 5 ft ve 3 ft).
+
 ## METIN-DUZELT PR D: Ray of Sickness, üç boss eşyasının yükü, kalan eşya güçleri, 4. grubun kapanışı (2026-12-26; kural sürümü 205, kayıt sürümü aynı)
 
 - **Kapsam (kullanıcı kararı):** var olan kancalarla olan yapılır, yeni motor işi isteyen yapılmaz, listelenir. Yuva geri veren eşyalar (Eşyalar oturumu) ile silah ve zırh bağı (KUSANMA) kapsam dışı. `data/monsters.json` ve `icerik/ek-*.json` değişmedi.
