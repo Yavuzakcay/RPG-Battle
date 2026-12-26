@@ -9,7 +9,7 @@
 | Kategori | Kayıt | Var | Genel | Yedek | Kaynak (eşlemede) |
 |---|---|---|---|---|---|
 | Büyü | 339 | 223 | 8 | 108 | efekt 230, ikon 1, yedek 108 |
-| Eşya | 1095 | 1011 | 0 | 84 | ikon 1011, yedek 84 |
+| Eşya | 1095 | 1095 | 0 | 0 | ikon 1095 |
 | Canavar | 531 | 531 | 0 | 0 | jeton 531 |
 | Tür | 10 | 10 | 0 | 0 | jeton 10 |
 | Alt soy | 41 | 34 | 7 | 0 | jeton 41 |
@@ -24,9 +24,9 @@
 | Harita nesnesi | 34 | 34 | 0 | 0 | efekt 34 |
 | Büyü alanı (savaşta) | 36 | 36 | 0 | 0 | efekt 36 |
 | Zar teması | 80 | 80 | 0 | 0 | ikon 80 |
-| **Toplam** | **2397** | **2116** | **15** | **266** | |
+| **Toplam** | **2397** | **2200** | **15** | **182** | |
 
-Dungeondex denetimi: Dungeondex'in 2206 kaydının hepsi eşlemede, her `ref` çözülüyor (public/ dosyası ya da `yedekler` anahtarı): sorun 0. CSV 201 satır.
+Dungeondex denetimi: Dungeondex'in 2206 kaydının hepsi eşlemede, her `ref` çözülüyor (public/ dosyası ya da `yedekler` anahtarı): sorun 0. CSV 117 satır.
 
 ## Eksik ve düzeltilecek
 
@@ -1017,7 +1017,34 @@ Eşyanın hiçbir görseli yok: `src/ui/icons.tsx` yalnız ana menünün 10 SVG 
 | `esya/pact-blade-l5.webp` |  | 1 |
 | `esya/pact-blade-l6.webp` |  | 1 |
 | `esya/pact-blade-l7.webp` |  | 1 |
-| `yedek:esya-silah` | ⚔ | 70 |
+| `esya/knight-sword-l1.webp` |  | 1 |
+| `esya/knight-sword-l2.webp` |  | 1 |
+| `esya/knight-sword-l3.webp` |  | 1 |
+| `esya/knight-sword-l4.webp` |  | 1 |
+| `esya/knight-sword-l5.webp` |  | 1 |
+| `esya/knight-sword-l6.webp` |  | 1 |
+| `esya/knight-sword-l7.webp` |  | 1 |
+| `esya/throwing-star-l1.webp` |  | 1 |
+| `esya/throwing-star-l2.webp` |  | 1 |
+| `esya/throwing-star-l3.webp` |  | 1 |
+| `esya/throwing-star-l4.webp` |  | 1 |
+| `esya/throwing-star-l5.webp` |  | 1 |
+| `esya/throwing-star-l6.webp` |  | 1 |
+| `esya/throwing-star-l7.webp` |  | 1 |
+| `esya/wrist-blade-l1.webp` |  | 1 |
+| `esya/wrist-blade-l2.webp` |  | 1 |
+| `esya/wrist-blade-l3.webp` |  | 1 |
+| `esya/wrist-blade-l4.webp` |  | 1 |
+| `esya/wrist-blade-l5.webp` |  | 1 |
+| `esya/wrist-blade-l6.webp` |  | 1 |
+| `esya/wrist-blade-l7.webp` |  | 1 |
+| `esya/crystal-dagger-l1.webp` |  | 1 |
+| `esya/crystal-dagger-l2.webp` |  | 1 |
+| `esya/crystal-dagger-l3.webp` |  | 1 |
+| `esya/crystal-dagger-l4.webp` |  | 1 |
+| `esya/crystal-dagger-l5.webp` |  | 1 |
+| `esya/crystal-dagger-l6.webp` |  | 1 |
+| `esya/crystal-dagger-l7.webp` |  | 1 |
 | `esya/duelist-rapier-l1.webp` |  | 1 |
 | `esya/duelist-rapier-l2.webp` |  | 1 |
 | `esya/duelist-rapier-l3.webp` |  | 1 |
@@ -1025,6 +1052,48 @@ Eşyanın hiçbir görseli yok: `src/ui/icons.tsx` yalnız ana menünün 10 SVG 
 | `esya/duelist-rapier-l5.webp` |  | 1 |
 | `esya/duelist-rapier-l6.webp` |  | 1 |
 | `esya/duelist-rapier-l7.webp` |  | 1 |
+| `esya/war-axe-l1.webp` |  | 1 |
+| `esya/war-axe-l2.webp` |  | 1 |
+| `esya/war-axe-l3.webp` |  | 1 |
+| `esya/war-axe-l4.webp` |  | 1 |
+| `esya/war-axe-l5.webp` |  | 1 |
+| `esya/war-axe-l6.webp` |  | 1 |
+| `esya/war-axe-l7.webp` |  | 1 |
+| `esya/war-bow-l1.webp` |  | 1 |
+| `esya/war-bow-l2.webp` |  | 1 |
+| `esya/war-bow-l3.webp` |  | 1 |
+| `esya/war-bow-l4.webp` |  | 1 |
+| `esya/war-bow-l5.webp` |  | 1 |
+| `esya/war-bow-l6.webp` |  | 1 |
+| `esya/war-bow-l7.webp` |  | 1 |
+| `esya/war-yataghan-l1.webp` |  | 1 |
+| `esya/war-yataghan-l2.webp` |  | 1 |
+| `esya/war-yataghan-l3.webp` |  | 1 |
+| `esya/war-yataghan-l4.webp` |  | 1 |
+| `esya/war-yataghan-l5.webp` |  | 1 |
+| `esya/war-yataghan-l6.webp` |  | 1 |
+| `esya/war-yataghan-l7.webp` |  | 1 |
+| `esya/siege-hammer-l1.webp` |  | 1 |
+| `esya/siege-hammer-l2.webp` |  | 1 |
+| `esya/siege-hammer-l3.webp` |  | 1 |
+| `esya/siege-hammer-l4.webp` |  | 1 |
+| `esya/siege-hammer-l5.webp` |  | 1 |
+| `esya/siege-hammer-l6.webp` |  | 1 |
+| `esya/siege-hammer-l7.webp` |  | 1 |
+| `esya/headsman-axe-l1.webp` |  | 1 |
+| `esya/headsman-axe-l2.webp` |  | 1 |
+| `esya/headsman-axe-l3.webp` |  | 1 |
+| `esya/headsman-axe-l4.webp` |  | 1 |
+| `esya/headsman-axe-l5.webp` |  | 1 |
+| `esya/headsman-axe-l6.webp` |  | 1 |
+| `esya/headsman-axe-l7.webp` |  | 1 |
+| `esya/harpoon-gun-l1.webp` |  | 1 |
+| `esya/harpoon-gun-l2.webp` |  | 1 |
+| `esya/harpoon-gun-l3.webp` |  | 1 |
+| `esya/harpoon-gun-l4.webp` |  | 1 |
+| `esya/harpoon-gun-l5.webp` |  | 1 |
+| `esya/harpoon-gun-l6.webp` |  | 1 |
+| `esya/harpoon-gun-l7.webp` |  | 1 |
 | `esya/wayfarer-staff-l1.webp` |  | 1 |
 | `esya/wayfarer-staff-l2.webp` |  | 1 |
 | `esya/wayfarer-staff-l3.webp` |  | 1 |
@@ -1032,7 +1101,20 @@ Eşyanın hiçbir görseli yok: `src/ui/icons.tsx` yalnız ana menünün 10 SVG 
 | `esya/wayfarer-staff-l5.webp` |  | 1 |
 | `esya/wayfarer-staff-l6.webp` |  | 1 |
 | `esya/wayfarer-staff-l7.webp` |  | 1 |
-| `yedek:esya-kalkan` | ◈ | 14 |
+| `esya/knight-shield-l1.webp` |  | 1 |
+| `esya/knight-shield-l2.webp` |  | 1 |
+| `esya/knight-shield-l3.webp` |  | 1 |
+| `esya/knight-shield-l4.webp` |  | 1 |
+| `esya/knight-shield-l5.webp` |  | 1 |
+| `esya/knight-shield-l6.webp` |  | 1 |
+| `esya/knight-shield-l7.webp` |  | 1 |
+| `esya/folding-buckler-l1.webp` |  | 1 |
+| `esya/folding-buckler-l2.webp` |  | 1 |
+| `esya/folding-buckler-l3.webp` |  | 1 |
+| `esya/folding-buckler-l4.webp` |  | 1 |
+| `esya/folding-buckler-l5.webp` |  | 1 |
+| `esya/folding-buckler-l6.webp` |  | 1 |
+| `esya/folding-buckler-l7.webp` |  | 1 |
 | `esya/primal-elemental-stone-fire.webp` |  | 1 |
 | `esya/primal-elemental-stone-cold.webp` |  | 1 |
 | `esya/primal-elemental-stone-lightning.webp` |  | 1 |

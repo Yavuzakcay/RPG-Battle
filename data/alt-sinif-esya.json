@@ -37,7 +37,7 @@
  "aileIkonu": ["arcane-staff"],
  "silahEvresi": [[2, 1], [5, 2], [8, 3], [10, 4], [11, 5], [14, 6]],
  "govdeEvresi": [[1, 1], [3, 2], [5, 3], [8, 4], [11, 5], [14, 6], [17, 7]],
- "kalkanCizimi": false,
+ "kalkanCizimi": true,
  "aile": {
   "barbarian": { "kimlik": "war-axe", "yer": "ana" },
   "bard": { "kimlik": "war-fan", "yer": "taban" },

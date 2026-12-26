@@ -3015,7 +3015,8 @@
    "dosya": "katlanir-kalkan-kapali.jpg",
    "kolon": 7,
    "satir": 2,
-   "not": "Görev ALT-SINIF-ESYA: 7 evre, okuma sırası L1–L7; yalnız üst sıra kesilir, alt sıra kullanılmaz. Çantadaki kapalı hâl.",
+   "yerlesim": "bilesen",
+   "not": "Görev ALT-SINIF-ESYA: 7 evre, okuma sırası L1–L7; hücre bağlı bileşenden (çizim 7 eşit kolona oturmuyor). Yalnız üst sıra kesilir, alt sıranın 7 nesnesi null. Çantadaki kapalı hâl.",
    "ogeler": [
     {
      "id": "folding-buckler-l1-kapali",
@@ -3044,7 +3045,14 @@
     {
      "id": "folding-buckler-l7-kapali",
      "ad": "Buckler of the Unfolding Dawn (kapalı)"
-    }
+    },
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
    ]
   },
   {
@@ -4226,7 +4234,9 @@
   "headsman-axe-l4",
   "headsman-axe-l5",
   "headsman-axe-l6",
-  "headsman-axe-l7"
+  "headsman-axe-l7",
+  "harpoon-gun-l1",
+  "harpoon-gun-l6"
  ],
  "dudukNot": "Görev YOLDAS-DUDUK: Phoenix'in gövdeden ayrı kıvılcımları tutulur (hepsiniTut); yeşil sayfada ip ve halka arasındaki gölgeli zemin saydam (boslukZorla).",
  "cepTemizle": [
