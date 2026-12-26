@@ -2,6 +2,17 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## MENU-HASAR-HAK: savaş menüsünde hasar ve kalan hak seçmeden önce (2026-12-26; yalnız arayüz; kural, kayıt ve oda sürümü aynı)
+
+- **Sayılar motordan:** satır, gerçek komutun kukla hedefe karşı kuru çalıştırılmasıyla ölçülür (en düşük ve en yüksek zar). İkinci bir hasar hesabı yok; seviye, yetenek, eşya, süren etki ve seçilen slot kendiliğinden içinde. Ölçülemeyende sayı yazılmaz, kısa açıklama yazılır.
+- **Ortalama isabet varsayar**, kritik ve ıska katılmaz; kurtarmalı büyüde kurtarma tutmamış sayılır. İsabet olasılığı hedef seçilince çıkan önizleme kartında (değişmedi).
+- **Koşullu ek ayrı ve adıyla:** "+4d6 koşullu (Sneak Attack)", "+2 koşullu (Rage)". Rage açıkken ek zaten hasarın içinde.
+- **Büyü sekmesi:** kalan / toplam ve noktalar; büyü sayısı kalktı. Pact Magic, Mystic Arcanum, bedava kullanım ve eşya yükü ayrı yazılır. Hasar türü seçilen büyüde satır, ekranın ilk seçili türüyle yazar.
+- **Saldır:** akış aynı, ek dokunuş yok; hedef seçilene dek silah listesi ve "Bu tur kalan vuruş". Büyülü silah kendi adıyla. Kapalı telefon çekmecesinin üstünde en çok beş silah, kalanı çekmecede.
+- **Özel:** hakkı biten güç gizlenmez; soluk, "Hak kalmadı" ve dolduğu dinlenme. Bitmiş Wild Shape'te biçim listesi yerine tek satır. Hakkı varken başka nedenle yapılamayan güç eskisi gibi gizli. Lay On Hands'te miktarı oyuncu seçtiği için ortalama yok.
+- **Eşya** alt menüsü halkadan listeye geçti (adet ve etki sığsın); dokunuş sayısı aynı.
+- **Dar ekran:** satır ad + tek satır özet; sığmayan özet "…" ile kesilir, tamamı ipucunda.
+- **Doğrulama:** typecheck, ilgili testler (12 sınıfta silah, 6 büyücü sınıfta büyü ortalaması tohumlu motor ortalamasıyla), aktarıcı denetimi, build (ana parça 490,21 / 500 kB; öncesi 490,18), `check:harita` 187/187, uçtan uca `scripts/menu-ozet-e2e.mjs` (TR ve EN), dokunma ve ilk savaş. `check:ses` atlandı (ilgisiz).
 ## KUSANMA PR 2: kuşanma arayüzü ve tek Mühür Taşı yuvası (2026-12-26; kural sürümü 207, kayıt sürümü aynı)
 
 - **Oluşturucu:** büyülü silah, zırh ve kalkan "Silah ekle" ve "Zırhı değiştir" katlarının "Büyülü" bölümünde (arama, taban türü, nadirlik; ilk 24 kart, şu an takılabilenler önce). "Eşya ekle"de yalnız aksesuar, tüketilebilir, sihirli ve araç; zırhsız cüppeler aksesuarda, büyülü cephane tüketilebilirde. Yetkinlik süzgeci, uyum sayacı ve uyum koşulu ortak.

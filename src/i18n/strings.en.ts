@@ -1914,7 +1914,7 @@ export const en: Strings = {
     why: whyTable('en'),
     label: {
       move: 'Move', walk: 'Walk', dash: 'Dash', disengage: 'Disengage', back: '‹ Back', jump: 'Jump', attack: 'Attack', spell: 'Spell',
-      hide: 'Hide', shove: 'Shove', dodge: 'Dodge', help: 'Help', helpCheck: (skill: string) => `Help: ${skill} check`, stabilize: 'Stabilize', distract: 'Distract', item: (name: string, n: number) => `${name} (${n})`, search: 'Search', object: 'Object', throwObject: 'Throw object', stand: 'Stand up', escapeGrapple: 'Try to escape', dropProne: 'Drop prone', releaseGrapple: (name: string) => `Release grapple: ${name}`, shieldOff: 'Doff shield', shieldOn: 'Don shield',
+      hide: 'Hide', shove: 'Shove', dodge: 'Dodge', help: 'Help', helpCheck: (skill: string) => `Help: ${skill} check`, stabilize: 'Stabilize', distract: 'Distract', search: 'Search', object: 'Object', throwObject: 'Throw object', stand: 'Stand up', escapeGrapple: 'Try to escape', dropProne: 'Drop prone', releaseGrapple: (name: string) => `Release grapple: ${name}`, shieldOff: 'Doff shield', shieldOn: 'Don shield',
       escape: 'Climb out', escapeSpell: 'Break free', extinguish: 'Put out the fire (Prone)', pull: 'Pull', surge: 'Action Surge', haste: 'Haste action', steer: 'Move summon', wind: 'Second Wind', mark: 'Mark', weapon: 'Weapon', repeat: 'Continue spell', moveHex: 'Move by spell', commandSummons: 'Command creatures', famStrike: 'Familiar strikes', superiorDefense: 'Superior Defense', brutalPick: 'Brutal Strike', brutalName: { forceful: 'Forceful', hamstring: 'Hamstring', staggering: 'Staggering', sundering: 'Sundering' } as Record<string, string>, water: { whirlpool: 'Whirlpool', flood: 'Flood', part: 'Part Water', box: 'Box (10 ft, solid)', cage: 'Cage (20 ft, bars)' } as Record<string, string>, steed: { 'fell-glare': 'Fell Glare', 'fey-step': 'Fey Step', 'healing-touch': 'Healing Touch' } as Record<string, string>, iswap: 'Swap turn order', shift: (ft: number) => `Free shift (${ft} ft)`, famOrder: 'Order familiar to attack', gaze: 'Gaze of Two Minds', sphereRoll: 'Roll the sphere', sphereCarry: 'Pick up sphere', sphereDrop: 'Put down sphere', end: 'End turn',
       rage: 'Rage', rageExtend: 'Keep raging', reckless: 'Reckless Attack', offhand: 'Off hand', offhandNick: 'Off hand',
       // SD2: every feature that can appear in the menu has a short plain name here (same keys as TR).
@@ -1986,6 +1986,17 @@ export const en: Strings = {
     spriteAnim: (on: boolean) => (on ? 'Effect animation (surfaces): On' : 'Effect animation (surfaces): Off'),
     mapTint: (on: boolean) => (on ? 'Settlement look: On' : 'Settlement look: Off'),
     fxDensity: (d: string): string => `Effect density: ${({ low: 'low', medium: 'medium', high: 'high' } as Record<string, string>)[d] ?? d}`, changeMap: 'Change map', toSetup: 'Back to setup', newBattle: 'New battle', endVideoSkip: 'Skip to results (tap)', bossIntroSkip: 'Go to the map (tap)',
+    menuOzet: {
+      ort: (n) => `avg ${n}`, can: 'HP', gecici: 'temporary HP', herTur: 'each turn',
+      kosullu: (s, ad) => `${s} conditional${ad ? ` (${ad})` : ''}`,
+      isabet: (s) => `${s} to hit`, dc: (yetenek, dc) => `${yetenek} DC ${dc}`, alan: (ft, sekil) => `${ft} ft ${sekil}`,
+      sinirsiz: 'unlimited', kaldi: (n) => `${n} left`, hakTam: (s) => `${s} uses`,
+      pact: (sv) => (sv ? `Pact (level ${sv})` : 'Pact'), arcanum: 'Arcanum',
+      bedava: (h) => `free ${h}`, yuk: (h, bedel) => `charges ${h}${bedel > 1 ? ` (costs ${bedel})` : ''}`,
+      dolum: (kisa, uzun) => (kisa === 'hepsi' ? 'refills on a short rest' : kisa !== undefined ? `short rest +${kisa}${uzun === 'hepsi' ? ', long all' : ''}`
+        : uzun === 'hepsi' ? 'refills on a long rest' : uzun !== undefined ? `long rest +${uzun}` : 'does not refill on a rest'),
+      menzil: (a, b) => (a === b ? `${a} ft` : `${a}/${b} ft`), erisim: (ft) => `reach ${ft} ft`, hakYok: 'No uses left', vurus: (n) => `Attacks left this turn: ${n}`, adet: (n) => `${n} left`, havuz: 'HP from the pool, you choose how much', dahaSilah: (n) => `+${n} more weapons: open the drawer (▴)`,
+    },
     spellNote: { barred: { armor: 'untrained armor: no spellcasting', silence: 'V: verbal, you are in a Silence area', form: 'no spellcasting in this form' }, onceFree: 'once, no slot', noSlot: 'no slot', unavailable: 'not available now', bonus: 'quick action', reaction: 'reaction', area: (ft: number) => `${ft} ft area`, self: 'apply by hand', offCombat: 'out of combat · no effect, the Game Master narrates', gmNote: 'Game Master note (one part does not fit combat)', range: (ft: number) => `${ft} ft` },
     targetHead: (name: string, hp: number, max: number, ac: number) => `${name} · HP ${hp}/${max} · AC ${ac}`, cast: 'Cast', hit: 'Strike',
     shove: { head: (name: string, ab: string, dc: number) => `${name} · ${ab} saving throw / DC ${dc}`, push: 'Push (5 ft)', cantPush: (r: string) => `Cannot push: ${r}`, noPos: 'No position',
