@@ -1,6 +1,6 @@
 /** Büyü yapma: slot harcama, saldırı ve save büyüleri, iyileştirme, durumlar. */
 import { alanHasar209 } from './etki209';
-import { durumluDcEk, hedefDcEk } from './etki210';
+import { durumluDcEk, hedefDcEk } from './etki211';
 import { konsantreEngeli } from './yaratik201';
 import { esyaBuyuIsabeti, esyaBuyuKipi, esyaBuyuSonrasi } from './esyaSaldiri201';
 import { dirilisYeri } from './dirilis';
@@ -375,7 +375,7 @@ function executeAreaCast(state: BattleState, actor: Combatant, cmd: CastCommand,
   for (const { c, lof } of reached) {
     const t = current.combatants[c.id];
     if (!t) continue;
-    // METIN-DUZELT PR H (210 eşya verisi): hedefin durumuna bağlı DC eki (Filakteri Sarkacı).
+    // METIN-DUZELT PR H (211 eşya verisi): hedefin durumuna bağlı DC eki (Filakteri Sarkacı).
     const dc = (actor.spellSaveDc ?? 0) + hedefDcEk(actor, t);
     const autoFail = (ability === 'str' || ability === 'dex') && autoFailsStrDexSave(t.conditions);
     const dexCover = ability === 'dex' ? lof.cover : 0;

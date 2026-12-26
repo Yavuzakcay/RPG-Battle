@@ -1,6 +1,6 @@
 /**
- * Görev METIN-DUZELT PR H (kural sürümü 210): ok ve yağların kartında yazıp ilkelin veremediği işler. Veri yalnız 210 katmanında
- * (`s210`, `surumMin: 210`); 209 ve altı savaşta hiçbiri yok. Saf; zar ve soru `rng` ile.
+ * Görev METIN-DUZELT PR H (kural sürümü 211): ok ve yağların kartında yazıp ilkelin veremediği işler. Veri yalnız 211 katmanında
+ * (`s211`, `surumMin: 211`); 210 ve altı savaşta hiçbiri yok. Saf; zar ve soru `rng` ile.
  * - `buyuKaldir` (Büyükıran Ok): vurulanın üstündeki bir büyü etkisini kontrol zarı atmadan kaldırır (Dispel Magic'in baktığı etkiler).
  * - `isinlan` `hedefYani` (Yer Değiştirme Oku): isabet eden okun sahibi hedefin yanındaki boş yere ışınlanır.
  * - `zarEtkisi` `atesPatlar` (Yanıcı Reçine Yağı): işaretli yaratık ateş hasarı alınca çevresi patlar, işaret biter.
@@ -87,7 +87,7 @@ export function hedefYaninaIsinla(state: BattleState, a: Combatant, t: Combatant
 
 // ------------------------------------------------------------------ ateşle patlayan işaret (Yanıcı Reçine Yağı)
 
-const isaretler = (c: Combatant | undefined): ActiveEffect[] => (c?.effects ?? []).filter((e) => e.e210?.atesPatlar);
+const isaretler = (c: Combatant | undefined): ActiveEffect[] => (c?.effects ?? []).filter((e) => e.e211?.atesPatlar);
 
 /** Olaydaki ateş hasarı kime değdi. */
 function atesDegen(e: BattleEvent): string | null {
@@ -111,13 +111,13 @@ export function atesPatlamalari(before: BattleState, next: BattleState, events: 
   for (const c of Object.values(before.combatants)) { const e = isaretler(c)[0]; if (e) tasiyan.set(c.id, e); }
   const sira: Array<{ id: string; e: ActiveEffect }> = [];
   const izle = (ev: BattleEvent) => {
-    if (ev.type === 'effect_added' && ev.effect.e210?.atesPatlar) { tasiyan.set(ev.targetId, ev.effect); return; }
+    if (ev.type === 'effect_added' && ev.effect.e211?.atesPatlar) { tasiyan.set(ev.targetId, ev.effect); return; }
     if (ev.type === 'effect_ended' && tasiyan.get(ev.targetId)?.id === ev.effectId) { tasiyan.delete(ev.targetId); return; }
     const id = atesDegen(ev);
     const e = id ? tasiyan.get(id) : undefined;
     if (id && e) { tasiyan.delete(id); sira.push({ id, e }); }
   };
-  if (!tasiyan.size && !events.some((e) => e.type === 'effect_added' && e.effect.e210?.atesPatlar)) return [];
+  if (!tasiyan.size && !events.some((e) => e.type === 'effect_added' && e.effect.e211?.atesPatlar)) return [];
   events.forEach(izle);
   const out: BattleEvent[] = [];
   let cur = next;
@@ -127,7 +127,7 @@ export function atesPatlamalari(before: BattleState, next: BattleState, events: 
     const sahip = cur.combatants[p.e.sourceId];
     if (cur.combatants[p.id]?.effects?.some((x) => x.id === p?.e.id)) ekle([{ type: 'effect_ended', targetId: p.id, effectId: p.e.id, name: p.e.name, reason: 'used' }]);
     if (!merkez || !sahip) continue;
-    const ft = p.e.e210?.atesPatlar?.yaricapFt ?? 5;
+    const ft = p.e.e211?.atesPatlar?.yaricapFt ?? 5;
     const degenler = Object.values(cur.combatants).filter((c) => c.hp > 0 && c.life !== 'dead' && !c.offFloor && (c.id === merkez.id || (!!cur.map && within(cur, merkez, c, ft))));
     for (const c of degenler) {
       const t = cur.combatants[c.id];

@@ -39,7 +39,7 @@ import { kucukMotorOn } from '../altSinifVeriSurum';
 import { registerCommandEnd, registerTurnStart } from '../turnHooks';
 import { registerAction } from '../ai/actions';
 import { bicakGereksiz, dugmeGereksiz } from '../ai/kucukMotor202';
-import { ozelOkDugmesi } from '../ai/ok210';
+import { ozelOkDugmesi } from '../ai/ok211';
 import { bondRecallEvents } from '../heldItems';
 import { p11On } from './p11';
 import { castOrigins } from './p11cast';
@@ -93,9 +93,9 @@ import { harcanmisYuva, yuvaIadeOn } from '../yuvaIadeSurum';
 import { cmpCode } from '../../rules/order';
 import { uzak166 } from '../mesafe166';
 import { bodyInZone, triggerEvents } from '../zones';
-import { gercekZemin } from '../etki210';
+import { gercekZemin } from '../etki211';
 import { registerNesneHasari } from '../hitHooks';
-import { atesPatlamalari, buyuKaldirEvents, hedefYaninaIsinla } from './p210';
+import { atesPatlamalari, buyuKaldirEvents, hedefYaninaIsinla } from './p211';
 
 export { paketHex, paketTargeted, withPaket } from './core';
 
@@ -253,7 +253,7 @@ function saveEvent(state: BattleState, c: Ctx, t: Combatant, dice: string | null
     ev: { type: 'save_resolved', actorId: c.actor.id, targetId: t.id, label: nameOf(c), ability: ab, dc, mode: sv ? saveMode('normal', t, ab, c.actor, saveCtx77) : 'normal', reasons: [],
       d20: sv?.d20?.rolls ?? [], natural: sv?.d20?.kept ?? null, total: sv?.total ?? 0, success, damageRolls: roll.rolls, rawDamage: roll.total, appliedDamage: adj.amount + kb.geri,
       damageType: type, damageNote: adj.note, targetHpAfter: fx.hpAfter, conditionsAdded: [], effects: fx.effects, ...(sv?.extra ? { bonusDice: sv.extra } : {}),
-      // METIN-DUZELT PR H (210 verisi): hasar değdiği altıgendeki yüzeyi de etkiler (suda yıldırım zinciri).
+      // METIN-DUZELT PR H (211 verisi): hasar değdiği altıgendeki yüzeyi de etkiler (suda yıldırım zinciri).
       ...(c.p.yuzeye === true && roll.total > 0 ? { yuzeye: true as const } : {}) },
   };
 }
@@ -606,7 +606,7 @@ function runPrim(state: BattleState, c: Ctx): BattleEvent[] | string {
         while ((state.map.zones ?? []).some((z) => z.id === (gercek === 'ice' ? `surface:ice:${n}` : `pk-zemin:${a.id}:${n}`))) n++;
         const zone0: SpellZone = { id: `pk-zemin:${a.id}:${n}`, spellId: `pk:${key}#${c.i}`, name, casterId: a.id, side: a.side, dc: save ? dcOf(save, a) : 0, slotLevel: 0, hexes,
           ...(s0 === undefined ? { until: state.round + 9 } : s0 === 'kalici' ? {} : { until: state.round + s0 - 1 }), spec, ...(p.hasar !== undefined ? { damage: formul(p.hasar, a) } : {}) };
-        // METIN-DUZELT PR H (210 verisi): gerçek buz ya da ağ; `hemen`: açılınca içindekiler zarını hemen atar.
+        // METIN-DUZELT PR H (211 verisi): gerçek buz ya da ağ; `hemen`: açılınca içindekiler zarını hemen atar.
         const zone = gercek ? gercekZemin(gercek, zone0, spec, n) : zone0;
         evs.push({ type: 'zone_created', zone });
         if (p.hemen === true) {
@@ -1221,13 +1221,13 @@ registerHitHook((state, actor, target, ctx, rng) => {
 registerBuyuIsabet((state, actorId, targetId, info, rng) => (kucukMotorOn(state) && state.combatants[actorId]?.paket
   ? autoEvents(state, actorId, 'isabet', rng, state.combatants[targetId], (p) => p.buyuSaldirisi === true, { kind: { spell: true, ...info } }) : []));
 
-/** Görev METIN-DUZELT PR H (210 verisi): `ekHasar.nesneye`: aynı ek zar nesneye ve büyü duvarı paneline isabette de (Kaya Yaran). */
+/** Görev METIN-DUZELT PR H (211 verisi): `ekHasar.nesneye`: aynı ek zar nesneye ve büyü duvarı paneline isabette de (Kaya Yaran). */
 registerNesneHasari((state, actor, option, critical, rng) => (actor.paket?.ozellikler ?? []).flatMap((f) => f.ilkeller.filter((p) => p.tur === 'ekHasar' && p.nesneye === true
   && !option.spell && featWeaponOk(state, f, option.weaponId))).reduce((n, p) => n + rollDice(formul(p.zar, actor), rollTag(rng, { kind: 'damage', by: actor.id }), critical).total, 0));
 
-/** Görev METIN-DUZELT PR H (210 verisi): ateşle patlayan işaret (`paket/p210.ts`; Yanıcı Reçine Yağı). */
+/** Görev METIN-DUZELT PR H (211 verisi): ateşle patlayan işaret (`paket/p211.ts`; Yanıcı Reçine Yağı). */
 registerCommandEnd((before, next, events, _cmd, rng) => atesPatlamalari(before, next, events, (s, sahip, t, e) => {
-  const k = e.e210?.atesPatlar as { zar: string; dc: number };
+  const k = e.e211?.atesPatlar as { zar: string; dc: number };
   return saveEvent(s, { actor: sahip, feat: { key: e.id, ad: e.name, ilkeller: [] } as unknown as PaketOzellik, p: { tur: 'hasar', ad: e.name, save: { yetenek: 'dex', dc: k.dc, yari: true } }, i: 0, rng, manual: true }, t, k.zar, 'fire', true).ev;
 }));
 

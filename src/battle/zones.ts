@@ -12,7 +12,7 @@
  * - Dokunulamaz çağrılar (Flaming Sphere, ruh sürüsü) alanlardan etkilenmez.
  */
 import { alanHasar209, direncsiz209, zeminYok209 } from './etki209';
-import { hedefDcEk } from './etki210';
+import { hedefDcEk } from './etki211';
 import { zoneSpellImmune } from './bossSavunma';
 import { gemHatOf } from './gemTam2Core';
 import { formMonsterId } from './shapeMonsterCore';
@@ -255,7 +255,7 @@ export function triggerEvents(state: BattleState, z: SpellZone, victimId: string
   const ability = spec.save;
   const autoFail = (ability === 'str' || ability === 'dex') && autoFailsStrDexSave(victim.conditions);
   const cover = ability === 'dex' ? opts?.cover ?? 0 : 0;
-  // METIN-DUZELT PR H (210 eşya verisi): büyü alanının DC'si de hedefin durumuna bakar.
+  // METIN-DUZELT PR H (211 eşya verisi): büyü alanının DC'si de hedefin durumuna bakar.
   const dc = z.dc + (buyuAlani && !z.esya ? hedefDcEk(state.combatants[z.casterId], victim) : 0);
   const save = resolveSave({ extra: saveDice(victim, ability), modifier: victim.saves[ability] + cover, dc, mode: saveMode('normal', victim, ability, state.combatants[z.casterId], { ...(dtype ? { damage: dtype } : {}), against: spec.conditions }), autoFail,
     // Görev B94 (sürüm 94+): Countercharm (ve benzeri `against` ikinci şansları) alan save'lerinde de (SRD 5.2.1 s. 33).

@@ -1,7 +1,7 @@
 /**
- * Görev METIN-DUZELT PR H (kural sürümü 210): raporda "orta" kalan eşya güçleri (`harita/belgeler/METIN-DENETIM-2.md` 2. bölümün sonu):
+ * Görev METIN-DUZELT PR H (kural sürümü 211): raporda "orta" kalan eşya güçleri (`harita/belgeler/METIN-DENETIM-2.md` 2. bölümün sonu):
  * eşyanın açtığı gerçek zemin, hedefe göre büyü DC'si, oklar ve yağlar, Zayıf Nokta Aurası, seçilen direnç, nesneye ek hasar.
- * Her güç 209'de eskisi gibi, 210'de kartındaki gibi.
+ * Her güç 210'de eskisi gibi, 211'de kartındaki gibi.
  */
 import { afterEach, describe, expect, it } from 'vitest';
 import { chooseCommand } from './ai';

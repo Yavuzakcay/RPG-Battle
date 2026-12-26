@@ -2,7 +2,7 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
-## METIN-DUZELT PR H: eşyanın zemini, hedefe göre DC, oklar ve yağlar (2026-12-26; kural sürümü 210, kayıt sürümü aynı)
+## METIN-DUZELT PR H: eşyanın zemini, hedefe göre DC, oklar ve yağlar (2026-12-26; kural sürümü 211, kayıt sürümü aynı)
 
 - **Kapsam (kullanıcı kararı):** `METIN-DENETIM-2.md` tablosunun "orta" kalan 17 satırı. PR G (12 satır) ayrı onay bekler, "beklesin" satırlarına dokunulmadı.
 - **Eşyanın zemini gerçek zemin:** buz ateşle erir, ağ yanar ve tutulan eylemle Athletics'le kurtulur, eşyanın yıldırımı suda yayılır. Yeni yüzey türü **asit**: giren ya da turuna orada başlayan DC 10 DEX kurtarmasını geçemezse 1d4 asit hasarı alır (dost da). Game Master'ın yüzey aracında yok.
@@ -13,10 +13,10 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
   - *Koruyucu Ejderha Mührü:* iki tür karakterin Donanım adımında seçilir (`CharacterSheet.esyaDirenc`); seçilmezse listenin ilk ikisi, asit ve soğuk. Uzun dinlenme ayrıca denetlenmez.
   - *Zayıf Nokta Aurası:* yalnız silah saldırıları. Ek 1d6 hedef başına turda bir kez, kim vurursa vursun.
   - *Kaya Yaran:* sandık, kapı gibi nesneler ve Wall of Stone / Wall of Ice paneli.
-- **Yapay zekâ:** iki oku ve ağ bombasını yerinde kullanır (`src/battle/ai/ok210.ts`): büyülü düşmana Büyü Kıran Ok, yürüyerek yetişemediğine Işınlanma Oku, en az iki düşmanı alan ve dosta değmeyen yere ağ. Öbür güçleri genel puanlama zaten seçiyor.
+- **Yapay zekâ:** iki oku ve ağ bombasını yerinde kullanır (`src/battle/ai/ok211.ts`): büyülü düşmana Büyü Kıran Ok, yürüyerek yetişemediğine Işınlanma Oku, en az iki düşmanı alan ve dosta değmeyen yere ağ. Öbür güçleri genel puanlama zaten seçiyor.
 - **Kartlar:** 17 gücün metni iki dilde, "Oyunda …" notları kalktı.
 - **Denge ölçülmedi;** güçlenen eşyalar ve bosslar (Mora, Hex) DENGE.md'de.
-- Testler `src/battle/metinDuzelt210.test.ts`, regresyon `src/sim/metinDuzelt210Regresyon.test.ts` (bu eşyalar yoksa 210 = 209; dört harita 5 ft, Orman 3 ft).
+- Testler `src/battle/metinDuzelt211.test.ts`, regresyon `src/sim/metinDuzelt211Regresyon.test.ts` (bu eşyalar yoksa 211 = 210; dört harita 5 ft, Orman 3 ft).
 
 ## METIN-DUZELT PR F: kalan küçük eşya güçleri, 24 kart metni, İngilizce kartlar (2026-12-26; kural sürümü 209, kayıt sürümü aynı)
 

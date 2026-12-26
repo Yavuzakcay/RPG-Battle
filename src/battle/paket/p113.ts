@@ -233,7 +233,7 @@ export function alanKurtulmaRun(state: BattleState, a: Combatant, p: Record<stri
         if (fx136.length) { local.push(...fx136); s1 = applyEvents(s1, fx136); }
       }
     }
-    // METIN-DUZELT PR H (210 verisi): kurtulmayı geçene hafif etki (Sülfür Tufanı: AC −1).
+    // METIN-DUZELT PR H (211 verisi): kurtulmayı geçene hafif etki (Sülfür Tufanı: AC −1).
     const iyi = p.basariliEtki as { acBonusu?: unknown; hizFt?: unknown; sure?: number } | undefined;
     if (iyi && r.success && (s1.combatants[t0.id]?.hp ?? 0) > 0) {
       const ev: BattleEvent = { type: 'effect_added', targetId: t0.id, effect: { id: `${idBase}:etki:${t0.id}`, name, sourceId: a.id,

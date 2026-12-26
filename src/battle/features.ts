@@ -10,7 +10,7 @@
  * (bkz. DECISIONS.md).
  */
 import { direncsiz209, konsDc209 } from './etki209';
-import { ZAYIF, hedefDcEk, zayifNoktaOf } from './etki210';
+import { ZAYIF, hedefDcEk, zayifNoktaOf } from './etki211';
 import { kaplamaOf, kaplamaSonrasi } from './kaplama209';
 import { silahTabani } from '../rules/silahKimlik';
 import { imzaSilahOfKey } from './imzaSilah';
@@ -364,7 +364,7 @@ export function weaponAttackEvents(
   const tprofO = overcome ? { ...profileOf(target), resistances: profileOf(target).resistances.filter((x) => x !== dmgType) } : profileOf(target);
   // Görev METIN-DUZELT PR B (201+): saldıranın direnç delmesi (Kabuk Yaran, Vorpal Sword) silah saldırısında da; eskiden yalnız büyü, alan ve canavar yolunda okunuyordu.
   const tprofD = metinDuzelt2On(state) ? pierced(tprofO, actor, (id) => delmeGecerli(actor, id, option)) : tprofO;
-  // METIN-DUZELT PR H (210 eşya verisi, Zayıf Nokta Aurası): taşıyanın yanındaki düşmana delici silah isabeti direnci yok sayar, hedef başına turda bir ek zar.
+  // METIN-DUZELT PR H (211 eşya verisi, Zayıf Nokta Aurası): taşıyanın yanındaki düşmana delici silah isabeti direnci yok sayar, hedef başına turda bir ek zar.
   const zayif = result.hit && !option.spell && option.weaponId && option.weaponId !== 'unarmed-strike'
     ? zayifNoktaOf(state, actor, target, dmgType, (a, b) => (a.pos && b.pos ? hexToFt(gap64(state, a, b), state) : Infinity)) : null;
   const tprof0 = zayif ? direncsiz209(tprofD, zayif.tur) : tprofD;

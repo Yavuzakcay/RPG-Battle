@@ -47,7 +47,7 @@ import { hiddenTo } from './k74Surum';
 import { saveVs } from './te99Surum';
 import { tepki183On } from './tepki183Surum';
 import { tepki184On } from './tepki184Surum';
-import { buyuEk, hedefDcEk } from './etki210';
+import { buyuEk, hedefDcEk } from './etki211';
 import { hazirla186On } from './hazirla186Surum';
 // Görev KALE-DONGU-DUZELT: kanca kayıtları yaprak modülde (`reactionHooks.ts`); eski içe aktarmalar için yeniden dışa aktarılır.
 import { korumaliVurus } from './korumaVurus';
