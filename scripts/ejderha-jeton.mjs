@@ -7,7 +7,9 @@
 // Çıktı kare (eski jetonlarla aynı biçim, sağa bakar, ayak tabana yakın); kenar boyut sınıfından (BOYUT_PX): jeton haritada
 // boyut ölçeğiyle büyür (token-sizes.json: H ×2, G ×3), büyük ejderha bulanık kalmasın diye büyük dosya.
 // Eski jetonlar silinmez: ilk çalıştırmada git dışı assets-ham/_yedek/ejderha-jeton-eski/ altına kopyalanır (var olan yedeğe dokunulmaz).
-// Uyuyan ejderha görselleri (`-uyku`) yeniden çizilmedi: dokunulmaz.
+// HEX-TAKIM: `--uyku` yalnız uyuyan jetonları yazar (uyanıklara dokunmaz): ejderha-<renk>-uyku.jpg (tek figür), renk başına tek çizim
+//   dört yaşa da; aynı çekirdek, kare tuval, boy yaşa göre. Yatan figürün kutusu data/jeton-figur.json'da (`python -X utf8 scripts/jeton-figur.py`).
+//   Eski dosyalar bir kez <kaynak>/../_yedek/ejderha-uyku-eski/ altına kopyalanır.
 import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
@@ -49,6 +51,8 @@ const SIL = {
 const monsters = JSON.parse(fs.readFileSync('data/monsters.json', 'utf8'));
 const liste = Array.isArray(monsters) ? monsters : monsters.monsters ?? Object.values(monsters);
 const boyutOf = Object.fromEntries(liste.map((m) => [m.id, m.size]));
+
+if (args.includes('--uyku')) { await uyuyanlar(); process.exit(0); }
 
 const rows = [];
 if (!DRY && !fs.existsSync(YEDEK)) {
@@ -102,4 +106,29 @@ if (!DRY && rows.length === RENKLER.length * 4) {
     await sharp({ create: { width: ETK + G + 4 * (T + G), height: G + RENKLER.length * (T + G), channels: 3, background: bg } }).composite(comps).jpeg({ quality: 85 }).toFile(path.join(KONTROL, `srd-${ad}.jpg`));
   }
   fs.writeFileSync(path.join(KONTROL, 'srd-olcum.json'), JSON.stringify(rows.map(({ webp, ...r }) => r), null, 1) + '\n');
+}
+
+async function uyuyanlar() {
+  const yedek = path.join(SRC, '..', '_yedek', 'ejderha-uyku-eski');
+  for (const renk of opt('--renk')?.split(',') ?? ['red', 'gold']) {
+    const dosya = path.join(SRC, `ejderha-${renk}-uyku.jpg`);
+    if (!fs.existsSync(dosya)) { console.log(renk, 'uyku YOK'); continue; }
+    const { px, w, h } = await zeminAyir(dosya, { work: 2048 });
+    const { comps } = bilesenler(px, w, h);
+    const { figs: [f] } = figurler(comps, w, h, 1, { pay: 3, tutAlan: Math.round(w * h * 0.002), sirala: 'soldanSaga' });
+    const buf = figurTampon(px, w, h, f);
+    const mor = morKaydir(buf, w, h);
+    const k = kutu(buf, w, h, 2), cw = k.x1 - k.x0 + 1, ch = k.y1 - k.y0 + 1;
+    for (const yas of YAS) {
+      const id = kimlik(renk, yas), ad = `${id}-uyku.webp`, hedef = path.join(OUT, ad);
+      if (!boyutOf[id]) throw new Error(`veride yok: ${id}`);
+      const kenar = BOYUT_PX[boyutOf[id]];
+      const webp = await kareWebp(kirp(buf, w, h, k), cw, ch, kenar);
+      if (!DRY) {
+        if (fs.existsSync(hedef) && !fs.existsSync(path.join(yedek, ad))) { fs.mkdirSync(yedek, { recursive: true }); fs.copyFileSync(hedef, path.join(yedek, ad)); }
+        fs.writeFileSync(hedef, webp);
+      }
+      console.log(ad, `${cw}x${ch} → ${kenar}`, `atılan ${f.atilan.length} mor ${mor.degisen} ${(webp.length / 1024).toFixed(1)} kB`);
+    }
+  }
 }

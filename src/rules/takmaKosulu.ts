@@ -2,7 +2,8 @@
  * Görev METIN-DUZELT PR C (kullanıcı kararı 2026-12-25; sürümsüz): kartında uyum koşulu yazan 27 katalog ve 21 SRD eşyası
  * (`data/takma-kosulu.json`; sınıf, büyücülük ya da tür). Koşul yalnız eşya YENİ takılırken denetlenir: oluşturucunun Donanım
  * adımı (kayıtta zaten olan eşya hariç) ve Akın ödülü. Takılı eşya, hazır karakterler, kâğıt düşmanlar, bosslar ve savaş aynı:
- * `characterIssues` ve `activeItemNames` bu koşulu bilmez. Sınıf silahı ailelerinin kilidi ayrı (`Item.uyumSinif`, `classLockMet`).
+ * `characterIssues` ve `activeItemNames` bu koşulu bilmez. HEX-TAKIM D: sınıf silahı ailelerinin kilidi de (`Item.uyumSinif`,
+ * `classLockMet`) aynı kapıdan geçer (`takmaEngeli`): oluşturucu, Akın ödülü, çantadan kuşanma ve oda kopyası (aynı oluşturucu).
  * Çoklu sınıfta sınıflardan biri yeter. Tembel parça (oluşturucu, Akın): ana parçadan içe aktarılmaz.
  */
 import data from '../../data/takma-kosulu.json';
@@ -12,7 +13,7 @@ import { CELESTIAL } from './celestialData';
 import { classKit } from './classFeatures';
 import { lineageSpells } from './lineage';
 import { classesOf } from './mcHook';
-import { activeItemNames, type CharacterSheet } from './stats';
+import { activeItemNames, classLockMet, type CharacterSheet } from './stats';
 
 /** `sinif`: sınıflardan biri; `buyu`: Spellcasting / Pact Magic özelliği ya da (SRD Spellcaster) herhangi bir büyü; `tur`: tür ya da o eşyaya uyumlu. */
 interface Kosul { sinif?: string[]; buyu?: 'ozellik' | 'yapan'; tur?: string; yaDa?: string }
@@ -21,6 +22,7 @@ export const TAKMA_KOSULLARI = data.esyalar as Record<string, Kosul>;
 /** Koşul karşılanmıyorsa nedeni (metin arayüzde: `wiz.takma`). */
 export type TakmaEngeli =
   | { neden: 'sinif'; siniflar: string[] }
+  | { neden: 'pakt' }
   | { neden: 'ozellik' }
   | { neden: 'yapan' }
   | { neden: 'tur'; tur: string; esya: string };
@@ -36,15 +38,35 @@ function buyuYapan(s: CharacterSheet): boolean {
     || classesOf(s).some((e) => classKit(e.classId, e.level, e.subclassId, s.featureChoices).alwaysPrepared.length > 0);
 }
 
-/** Bu karakterin eşyayı takmasını engelleyen koşul; koşulsuz ya da koşulu karşılanan eşyada null. */
-export function takmaEngeli(s: CharacterSheet, it: Pick<Item, 'id'>): TakmaEngeli | null {
+type KilitliEsya = Pick<Item, 'id' | 'uyumSinif' | 'uyumKosul'>;
+const sinifAdlari = (ids: readonly string[]): string[] => ids.map((id) => getClass(id).name);
+
+/** Sınıf silahı ailesinin kilidi (pakt kılıcında ayrıca Pact of the Blade); kilitsiz ya da kilidi açık eşyada null. */
+export function sinifKilidi(s: CharacterSheet, it: KilitliEsya): TakmaEngeli | null {
+  if (classLockMet(it, s)) return null;
+  return classLockMet({ ...it, uyumKosul: undefined }, s) ? { neden: 'pakt' } : { neden: 'sinif', siniflar: sinifAdlari(it.uyumSinif ?? []) };
+}
+
+/** Eşya kimin için (kart satırı): kilidi ya da koşulu; koşulsuz eşyada null. */
+export function takmaKapsami(it: KilitliEsya): TakmaEngeli | null {
+  if (it.uyumKosul === 'pact-of-the-blade') return { neden: 'pakt' };
+  const k: Kosul | undefined = it.uyumSinif?.length ? { sinif: it.uyumSinif } : TAKMA_KOSULLARI[it.id];
+  if (!k) return null;
+  return k.sinif ? { neden: 'sinif', siniflar: sinifAdlari(k.sinif) } : k.buyu ? { neden: k.buyu } : turKosulu(k);
+}
+const turKosulu = (k: Kosul): TakmaEngeli => ({ neden: 'tur', tur: getRace(k.tur ?? '').name, esya: items.find((x) => x.id === k.yaDa)?.name ?? '' });
+
+/** Bu karakterin eşyayı takmasını engelleyen sınıf kilidi ya da koşul; engelsiz eşyada null. Tek kapı. */
+export function takmaEngeli(s: CharacterSheet, it: KilitliEsya): TakmaEngeli | null {
+  const kilit = sinifKilidi(s, it);
+  if (kilit) return kilit;
   const k = TAKMA_KOSULLARI[it.id];
   if (!k) return null;
-  if (k.sinif) return classesOf(s).some((e) => k.sinif?.includes(e.classId)) ? null : { neden: 'sinif', siniflar: k.sinif.map((id) => getClass(id).name) };
+  if (k.sinif) return classesOf(s).some((e) => k.sinif?.includes(e.classId)) ? null : { neden: 'sinif', siniflar: sinifAdlari(k.sinif) };
   if (k.buyu === 'ozellik') return buyuOzelligi(s) ? null : { neden: 'ozellik' };
   if (k.buyu === 'yapan') return buyuYapan(s) ? null : { neden: 'yapan' };
-  const esya = items.find((x) => x.id === k.yaDa)?.name ?? '';
-  return s.raceId === k.tur || activeItemNames(s).includes(esya) ? null : { neden: 'tur', tur: getRace(k.tur ?? '').name, esya };
+  const e = turKosulu(k) as Extract<TakmaEngeli, { neden: 'tur' }>;
+  return s.raceId === k.tur || activeItemNames(s).includes(e.esya) ? null : e;
 }
 
 /** Kayıttaki eşyalardan (`eski`) sonra eklenmiş, koşulu karşılanmayan eşyalar (ör. eşya eklendikten sonra sınıf değişti). */
@@ -52,7 +74,8 @@ export function takmaSorunlari(s: CharacterSheet, eski: readonly string[]): Arra
   return s.itemNames.flatMap((ad) => {
     if (eski.includes(ad)) return [];
     const it = items.find((x) => x.name === ad);
-    const engel = it && takmaEngeli(s, it);
+    // Sınıf kilidi `characterIssues`'ta yazar (oluşturucu kilitli silahı ayrıca çantaya koyar: `kilitliyiCantaya`).
+    const engel = it && !it.uyumSinif && takmaEngeli(s, it);
     return engel ? [{ ad, engel }] : [];
   });
 }

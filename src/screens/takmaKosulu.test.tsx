@@ -13,7 +13,7 @@ import { TAKMA_KOSULLARI, takmaEngeli, takmaSorunlari } from '../rules/takmaKosu
 import { activeItemNames, type CharacterSheet } from '../rules/stats';
 import { Builder } from './Builder';
 import { BuyuluListe } from './builder/Buyulu';
-import { takmaMetni } from './builder/Equipment';
+import { takmaMetni } from '../ui/takmaMetni';
 
 const esya = (id: string) => items.find((x) => x.id === id)!;
 const kayit = (patch: Partial<CharacterSheet>): SavedCharacter => { const c = newCharacter('takma'); return { ...c, sheet: { ...c.sheet, raceId: 'human', lineageId: undefined, level: 5, ...patch } }; };
@@ -90,29 +90,29 @@ describe('yalnız yeni takılırken', () => {
     const m = html(bos);
     const sapka = satir(m, 'Hat of Many Spells');
     expect(sapka).toContain('disabled');
-    expect(sapka).toContain('Takılamaz: yalnız Wizard uyumlanabilir.');
-    expect(satir(m, 'Embercrown Hood')).toContain('Takılamaz: Spellcasting ya da Pact Magic özelliği gerekir.');
+    expect(sapka).toContain('Yalnız Wizard');
+    expect(satir(m, 'Embercrown Hood')).toContain('Büyü yapan bir sınıf gerekir');
     const asa = buyulu(bos, 'Staff of Healing');
     expect(asa).toMatch(/data-esya="staff-of-healing" disabled=""/);
-    expect(asa).toContain('Takılamaz: yalnız Bard, Cleric ya da Druid uyumlanabilir.');
+    expect(asa).toContain('Yalnız Bard, Cleric ya da Druid');
     expect(satir(m, 'Ring of Protection')).not.toContain('disabled');
     expect(satir(html(kayit({ classId: 'wizard' })), 'Hat of Many Spells')).not.toContain('disabled');
     // Kayıtta takılı: uyarı ve sorun yok; aynı eşya bu düzenlemede eklenmişse satırında ve eksiklerde yazar.
     const secili = (x: string) => x.slice(0, x.lastIndexOf('eq-add'));
     expect(secili(html(eski))).toContain('Hat of Many Spells');
-    expect(secili(html(eski))).not.toContain('Takılamaz');
+    expect(secili(html(eski))).not.toContain('Yalnız Wizard');
     const yeni = html(bos, eski);
-    expect(secili(yeni)).toContain('Takılamaz: yalnız Wizard uyumlanabilir.');
-    expect(yeni).toContain('Hat of Many Spells: Takılamaz: yalnız Wizard uyumlanabilir.');
+    expect(secili(yeni)).toContain('Yalnız Wizard');
+    expect(yeni).toContain('Hat of Many Spells: Yalnız Wizard');
   });
 
   it('İngilizcesi', () => {
     setLang('en');
     try {
       const m = html(kayit({ classId: 'fighter' }));
-      expect(m).toContain('only a Wizard can attune to it.');
-      expect(m).toContain('needs the Spellcasting or Pact Magic feature.');
-      expect(buyulu(kayit({ classId: 'fighter' }), 'Dwarven Thrower')).toContain('only a Dwarf or someone wearing a Belt of Dwarvenkind can attune to it.');
+      expect(m).toContain('Wizard only');
+      expect(m).toContain('Needs a spellcasting class');
+      expect(buyulu(kayit({ classId: 'fighter' }), 'Dwarven Thrower')).toContain('Dwarf only, or someone wearing a Belt of Dwarvenkind');
     } finally { setLang('tr'); }
   });
 

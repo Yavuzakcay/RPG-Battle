@@ -97,7 +97,7 @@ describe('Dungeondex prospektüsü: büyüler', () => {
     const etken = (id: string) => buyuProspektus(id, T, 'tr')!.find((x) => x.key === 'etken')!.rows.map((r) => `${r.label}: ${r.text}`);
     const durum = (id: string, L = T, lang: 'tr' | 'en' = 'tr') => buyuProspektus(id, L, lang)!.find((x) => x.key === 'durum')!.rows;
     expect(etken('ice-storm')).toContain(`${T.l.damage}: 2d10 ezici + 4d6 soğuk`);
-    expect(etken('flame-strike')).toContain(`${T.l.damage}: 5d6 ateş + 5d6 ışıl`);
+    expect(etken('flame-strike')).toContain(`${T.l.damage}: 5d6 ateş + 5d6 ışıltı`);
     expect(etken('meteor-swarm')).toContain(`${T.l.damage}: 20d6 ateş + 20d6 ezici`);
     expect(etken('dragons-breath')).toContain(`${T.l.damage}: 3d6 asit ya da soğuk ya da ateş ya da yıldırım ya da zehir`);
     expect(etken('blindness-deafness')).toContain(`${T.l.conditions}: Blinded ya da Deafened`);

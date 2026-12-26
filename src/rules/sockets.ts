@@ -24,6 +24,7 @@ type Tier = 1 | 2 | 3;
 /** `ilkel`: Görev SILAH-AILELERI İlkel Element Taşı (Sv.3; yalnız aile konağında, Hex'in özel konağına takılmaz). */
 interface Stone { kademe: Tier; tur: string; etki?: Record<string, unknown>; esya?: boolean; ilkel?: boolean }
 interface Special { yuva: number; kademe: Tier; yalnizKademe?: Tier; kalici?: boolean; ruh?: boolean;
+  /** Görev HEX-TAKIM: kaynaşmış taş sayısına göre uyum bedeli (artan). */ uyum?: Array<{ enAz: number; bedel: number }>;
   kademeler?: Array<{ enAz: number; etki: Record<string, unknown> }>; vurus?: Array<{ enAz: number; zar: string; /** 209+ savaşta */ direncYokSay?: boolean }> }
 const D = data as unknown as { konak: { kademe2Nadirlik: string[]; turler: Record<string, boolean>; cubbeYuvasi: string; cubbeEnAz: Tier; ozel: Record<string, Special>;
   /** Görev SILAH-AILELERI: aile kimliği → `true` (silah yuvası) ya da `"zirh"`. */ aile?: Record<string, true | 'zirh'> }; taslar: Record<string, Stone> };
@@ -106,6 +107,14 @@ export function socketedStones(s: SheetLike): Array<{ host: SocketHost; stones: 
     byKey.set(h.key, list);
   }
   return hosts.map((h) => ({ host: h, stones: byKey.get(h.key) ?? [] })).filter((x) => x.stones.length);
+}
+
+/** Görev HEX-TAKIM: eşyanın tuttuğu uyum yuvası (özel konakta kaynaşmış taş sayısına göre; kaydı yoksa 1). */
+export function uyumBedeli(itemId: string, s: SheetLike): number {
+  const u = D.konak.ozel[itemId]?.uyum;
+  if (!u) return 1;
+  const n = socketedStones(s).find((x) => x.host.key === itemId)?.stones.length ?? 0;
+  return u.filter((x) => n >= x.enAz).at(-1)?.bedel ?? 1;
 }
 
 /**

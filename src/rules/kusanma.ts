@@ -15,7 +15,8 @@ import tasima from '../../data/tasima.json';
 import { armor, items, obtainable, weapons, type Item, type Weapon } from '../data';
 import { sheetWeaponProficient } from './mastery';
 import { socketImpl } from './socketHook';
-import { activeItemNames, attunementCount, deriveStats, finalScores, maxAttuned, sheetArmorProficient, type CharacterSheet } from './stats';
+import { activeItemNames, attunementCount, bareScores, deriveStats, finalScores, maxAttuned, requirementMet, sheetArmorProficient, type CharacterSheet } from './stats';
+import { sinifKilidi, takmaEngeli } from './takmaKosulu';
 
 type Kural = 'any' | 'melee' | string[];
 type ZirhKurali = 'hepsi' | 'orta-agir' | string[];
@@ -93,7 +94,8 @@ export interface KusanmaNotu { giyilen?: string; /** Üstünde kalan düz zırh 
 
 const kapali = <T extends object>(s: T): T => ({ ...s, kusanmaKapali: true as const });
 const acOf = (s: CharacterSheet): number => {
-  try { return deriveStats(kapali(s)).ac; } catch { return armor.find((a) => a.name === s.armorName)?.baseAc ?? 10; }
+  // Görev HEX-TAKIM: eski sayfa çevrilirken zırhın uyum bedeli AC kıyasını bozmasın (zırh sessizce çantaya gitmesin).
+  try { return deriveStats(kapali({ ...s, uyumBedelsiz: true })).ac; } catch { return armor.find((a) => a.name === s.armorName)?.baseAc ?? 10; }
 };
 const without = (list: readonly string[], drop: readonly string[]): string[] => list.filter((n) => !drop.includes(n));
 /** Büyülü zırhı giyebilir mi: tabanın eğitimi ya da eşyanın kendi muafiyeti (Elven Chain). */
@@ -450,10 +452,16 @@ export function kusanmaUygun(raw: CharacterSheet, it: Item): boolean {
 export function esyaKazan(raw: CharacterSheet, ad: string, taban?: string): CharacterSheet {
   const it = esyaOf(ad);
   if (!it || !kusanmaTuru(it)) return { ...raw, itemNames: [...raw.itemNames, ad] };
-  if (kusanmaUygun(raw, it)) return kusan(raw, ad, { duzSakla: true, ...(taban ? { taban } : {}) });
+  if (!takmaEngeli(raw, it) && kusanmaUygun(raw, it)) return kusan(raw, ad, { duzSakla: true, ...(taban ? { taban } : {}) });
   const s = eskidenKusan(raw).sheet;
   return cantaya({ ...s, kusanma: 1, ...(taban ? { esyaTaban: { ...s.esyaTaban, [ad]: taban } } : {}) }, ad);
 }
+
+/** HEX-TAKIM D: kuşanılan ama sınıf kilidi tutmayan aile silahı çantaya döner (oluşturucu; silinmez). Değişiklik yoksa aynı nesne. */
+export const kilitliyiCantaya = (s: CharacterSheet): CharacterSheet => {
+  const kilitli = s.itemNames.filter((n) => { const it = esyaOf(n); return !!it?.uyumSinif && !!sinifKilidi(s, it); });
+  return kilitli.reduce(cikar, s);
+};
 
 /** Karakterde bu eşya var mı (kuşanılan ya da çantada). */
 export const esyasiVar = (s: Pick<CharacterSheet, 'itemNames' | 'canta'>, ad: string): boolean => s.itemNames.includes(ad) || !!s.canta?.includes(ad);
@@ -471,16 +479,6 @@ export const TABAN_GRUPLARI = Object.keys(D.tabanGrubu);
 /** Eşya bu taban türünden olabilir mi (tabanı seçilen eşya her uygun türde). */
 export const tabanGrubunda = (it: Item, grup: string): boolean => tabanAdaylari(it).some((n) => D.tabanGrubu[grup]?.includes(weapons.find((w) => w.name === n)?.id ?? ''));
 
-type Katman = { ozellikler?: Array<{ ilkeller?: Array<Record<string, unknown>> }>; ilkeller?: Array<Record<string, unknown>> };
-/** Büyülü silahın kart değerleri: zar, hasar türü ve menzil tabandan, kartının yazdığı fark (`silahOzelligi`) kendinden. */
-export function silahKarti(it: Item, taban: string): { silah: Weapon; zar: string; tur: string; bonus: number } | null {
-  const w = weapons.find((x) => x.name === taban);
-  if (!w) return null;
-  const fark = Object.values((it.paket ?? {}) as Record<string, unknown>).filter((k): k is Katman => !!k && typeof k === 'object' && !Array.isArray(k))
-    .flatMap((k) => [...(k.ilkeller ?? []), ...(k.ozellikler ?? []).flatMap((o) => o.ilkeller ?? [])]).filter((x) => x.tur === 'silahOzelligi');
-  const son = (a: string): string | undefined => fark.map((x) => x[a]).filter((x): x is string => typeof x === 'string').pop();
-  return { silah: w, zar: son('zar') ?? w.damage, tur: son('hasarTuru') ?? w.damageType, bonus: it.bonus?.weapon ?? 0 };
-}
 /** Büyülü zırhın kartı: tabanın satırı, AC'si eşyanın bonusuyla. */
 export function zirhKarti(it: Item, taban: string): (typeof armor)[number] | null {
   const a = armor.find((x) => x.name === taban);
@@ -490,6 +488,10 @@ export function zirhKarti(it: Item, taban: string): (typeof armor)[number] | nul
 }
 /** Büyülü kalkanın toplam AC'si (kalkanın +2'si dahil). */
 export const kalkanAc = (it: Item): number => 2 + (it.effects.shieldAcBonus ?? 0) + (it.effects.acBonus ?? 0);
+/** Bu zırh eğitim istemez mi (kart satırı). */
+export const egitimIstemez = (it: Item): boolean => !!D.muaf[it.id]?.egitim;
+/** HEX-TAKIM D, "Kullanabildiklerim": engeli yok, yetkinliği ve giyme şartı tutuyor (uyum hakkı ayrı). `engel` verilirse o sayılır. */
+export const kullanabilir = (s: CharacterSheet, it: Item, engelli = !!takmaEngeli(s, it)): boolean => !engelli && kusanmaYetkin(s, it) && (!it.requires || requirementMet(it, bareScores(s)));
 /** Eşyanın eğitimi ya da yetkinliği var mı (tabanlarından biri yeter; liste süzgeci). */
 export function kusanmaYetkin(s: CharacterSheet, it: Item): boolean {
   const t = kusanmaTuru(it);
@@ -501,7 +503,8 @@ export function kusanmaYetkin(s: CharacterSheet, it: Item): boolean {
 export function uyumDolu(raw: CharacterSheet, ad: string): boolean {
   if (!esyaOf(ad)?.attunement) return false;
   const s = eskidenKusan(raw).sheet;
-  return !s.itemNames.includes(ad) && attunementCount(kusan(s, ad).itemNames) > maxAttuned(s);
+  const yeni = kusan(s, ad);
+  return !s.itemNames.includes(ad) && attunementCount(yeni.itemNames, yeni) > maxAttuned(s);
 }
 
 /** Kart satırı: kuşanılan ya da çantadaki tek parça. `id` ikon kimliği (`public/esya/kucuk/<id>.webp`). */

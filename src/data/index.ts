@@ -226,9 +226,14 @@ const loadKatalogEn = (): Promise<void> => import('../../data/katalog-en.json').
  * değişince `setLang` ötekini burada bekler, iki dili birden gösteren Dungeondex ikisini de ister.
  */
 const aciklamaYuk: Partial<Record<Lang, Promise<void>>> = {};
+/** HEX-TAKIM C: SRD eşyasının İngilizce metni (`<dosya>:<kimlik>`), `aciklamalar-en.json`'da karşılığı olmayan kartlar için; İngilizce arayüzde yüklenir. */
+export const srdEsyaEn: Record<string, string> = {};
+const loadSrdEsyaEn = (): Promise<void> => Promise.all([import('../../data/srd/magic-items.json'), import('../../data/srd/gear.json')]).then(([m, g]) => {
+  for (const [dosya, liste] of [['magic-items', m.default.items], ['gear', g.default.gear]] as const) for (const x of liste as Array<{ id: string; text?: string }>) if (x.text) srdEsyaEn[`${dosya}:${x.id}`] = x.text;
+});
 const aciklamaHazir = new Set<Lang>();
 export function loadDescriptions(lang: Lang): Promise<void> {
-  const p = (aciklamaYuk[lang] ??= Promise.all([lang === 'en' ? loadKatalogEn() : null, Promise.all(lang === 'tr'
+  const p = (aciklamaYuk[lang] ??= Promise.all([lang === 'en' ? Promise.all([loadKatalogEn(), loadSrdEsyaEn()]) : null, Promise.all(lang === 'tr'
     ? [import('../../data/aciklamalar-tr.json'), import('../../data/buyu-betimleme.json')]
     : [import('../../data/aciklamalar-en.json'), import('../../data/buyu-betimleme-en.json')])]).then(([, [a, b]]) => {
     const hedef = lang === 'tr' ? trDescriptions : enDescriptions;
@@ -263,7 +268,7 @@ export function loadClassData({ aciklamalar = true }: { aciklamalar?: boolean } 
     import('../rules/kusanma'),
   ]).then(([p, m, f, w, sc, s45, isrd, s69, kd, imza, s03, secenek, , ikat, mci, sock, kus]) => {
     setMcImpl(mci.MC_IMPL);
-    setSocketImpl({ isStone: sock.isStone, socketItemNames: sock.socketItemNames, socketPowerNames: sock.socketPowerNames, orphanStones: sock.orphanStones, yukAdi: sock.yukAdi });
+    setSocketImpl({ isStone: sock.isStone, socketItemNames: sock.socketItemNames, socketPowerNames: sock.socketPowerNames, orphanStones: sock.orphanStones, uyumBedeli: sock.uyumBedeli, yukAdi: sock.yukAdi });
     if (classDataLoaded()) return;
     // Büyü seçeneği notu motor olayına Türkçe yazılır: dilden bağımsız (odadaki cihazlar aynı olayı üretir).
     Object.assign(trDescriptions.buyuSecenek, secenek.default.buyuSecenek);

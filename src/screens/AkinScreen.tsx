@@ -39,6 +39,7 @@ import { kosuYoldasi } from '../rules/yoldas';
 import { AvatarBadge } from '../ui/Avatar';
 import { sheetClassLevel } from '../ui/classLabel';
 import { itemSummary } from '../ui/equipmentText';
+import { kapsamMetni } from '../ui/takmaMetni';
 import { describeTr, gucYazisi } from '../ui/trDesc';
 import { reducedMotion } from '../ui/effectsSetting';
 import { IconCrown, IconOnslaught } from '../ui/icons';
@@ -372,12 +373,13 @@ function Teklif(props: { j: JourneyState; onAnswer: (kabul: boolean) => void; on
 /** Eşyanın ne yaptığı: katalog eşyasında güçlerinin metni (İngilizcede hepsi çevriliyse), yoksa etki özeti ve açıklaması. */
 export function esyaAciklama(it: Item): string {
   const kd = kusanmaTuru(it) ? kusanmaDegeri(it, tabanAdaylari(it).length === 1 ? tabanAdaylari(it)[0] as string : null) : '';
-  const deger = kd ? `${kd}. ` : '';
+  const kim = kapsamMetni(it);
+  const deger = (kd ? `${kd}. ` : '') + (kim ? `${kim}. ` : '');
   const yazi = (it.katalog?.ozellikler ?? []).filter((o) => o.durum === 'calisir').map((o) => gucYazisi(o, getLang()));
   const guc = getLang() === 'tr' || yazi.every((g) => !g.tr) ? yazi.map((g) => g.metin).join(' ') : '';
   const uyum = it.attunement ? ` ${t().equip.attunement}.` : '';
   if (guc) return `${deger}${guc}${uyum}`;
-  const ozet = itemSummary(it);
+  const ozet = itemSummary(it, !!kd);
   const metin = describeTr('esya', it.id);
   return deger + (!metin || ozet.includes(metin) ? ozet : `${ozet}. ${metin}`);
 }
