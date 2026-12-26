@@ -2,6 +2,16 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## HAZIR-24: 1–20. seviye planı hazır 30 karakter (2026-12-26; yalnız arayüz ve veri, kural, kayıt ve oda sürümü aynı)
+
+- **İlk seçim:** yeni karakter "Hazır karakter" ya da "Sıfırdan yarat" ile başlar; ikincisi eski Hızlı kur. KARAKTER-SABLON'un araması, etiketleri ve en yakın eşleşmesi kalktı, yerine sınıf süzgeci ve seviye seçici (varsayılan 3).
+- **Tek plan:** her seçim geldiği seviyeyle yazılı, N. seviye süzülerek çıkar; bu yüzden 5'teki feat 12'de değişemez. Yalnız büyü değişir (seviye başına bir değişim). İlk hâli öneri yolundan, tip düzeltmeleri `scripts/hazir-karakter-tip.ts`'ten.
+- **Eşyalar:** SRD tablosu kadar. Oyunda çalışan yalnız iki Common eşya var (Potion of Healing, Potion of Climbing), herkeste aynı. Nadirliği SRD'de "Varies" olanların (iksirler, +1/+3) kendi nadirliği esas alındı.
+- **Düz Human:** kültür boş gelir, öneri doldurmaz; kaydedilince açılışta "alt soy seç" bildirimi de çıkmaz.
+- **Düzenle:** seviye değişince dokunulmamış seçim plandan gelir, değiştirilen kalır; o seviyede seçilemeyen seçim (ör. 1. seviyede 3. seviye büyü) bekler, seviye çıkınca döner. Oyuncunun seçimi plandaki bir feat'i ya da 20 sınırını bozarsa plan yuvası öneriyle dolar. Başka alt sınıf seçilince yeni alt sınıfta geçersiz kalan büyüler düşer.
+- **Zehirli Çiçek erkek yapılınca** Karadul Çemberi yerine druid'in önerilen alt sınıfı gelir, uyarı çıkar; yeniden kadın yapılınca önceki hâl döner.
+- **Buzul Akıncısı'nın iki baltası** Greataxe ve Handaxe: aynı silahtan iki tane taşınamıyor, Battleaxe de yan elde kullanılamıyor.
+- **Öneri yolunda düzelen** (yeni karakterin hepsinde): Skilled feat'inin becerileri önerilir, hazır gelen donanımda boş Weapon Mastery hakkı dolar, alt sınıf değişince fazla kalan sınıf becerisi düşer.
 ## KATALOG-RISK-EN: "Riskler" ve "Kimler kullanamaz" İngilizcesi (2026-12-26; yalnız metin, sürümler aynı)
 
 - Katalog kartlarının bu iki paragrafı İngilizce arayüzde İngilizce: 669 ayrı metin, `data/katalog-en.json` `paragraf` (Türkçesi → İngilizcesi; aynı metin bir kez, tekrar eden eşyalar onu kullanır). Dosya yalnız İngilizcede iner; ana parça aynı.
