@@ -4,6 +4,7 @@
  */
 import type { CharacterSheet } from '../rules/stats';
 import type { CharacterStatus } from '../rules/characterRest';
+import type { Yoldas } from '../rules/yoldas';
 
 export type Difficulty = 'kolay' | 'normal' | 'zor';
 export type Progression = 'milestone' | 'xp';
@@ -77,7 +78,7 @@ export interface JourneyRoute {
   kosu?: { kisa: number; uzun: number; biyom?: string; bant?: number; zorluk?: Difficulty | 'kabus'; ozel?: 'malek'; odulsuz?: true };
 }
 
-export interface JourneyMember { id: string; name: string; sheet: CharacterSheet; status: CharacterStatus }
+export interface JourneyMember { id: string; name: string; sheet: CharacterSheet; status: CharacterStatus; /** Görev AKIN-YOLDAS (yalnız koşu): yoldaşının koşu kopyası; canı, durumu ve hakları durakta kalır. */ yoldas?: Yoldas }
 
 export interface JourneyState {
   id: string;
@@ -116,17 +117,17 @@ export interface JourneyState {
 }
 
 export type JourneyCommand =
-  | { type: 'start'; id: string; route: JourneyRoute; seed: number; difficulty: Difficulty; progression: Progression; party: Array<{ id: string; name: string; sheet: CharacterSheet; status?: CharacterStatus }> }
+  | { type: 'start'; id: string; route: JourneyRoute; seed: number; difficulty: Difficulty; progression: Progression; party: Array<{ id: string; name: string; sheet: CharacterSheet; status?: CharacterStatus; yoldas?: Yoldas }> }
   | { type: 'battle_result'; outcome: 'won' | 'lost'; statuses: Record<string, CharacterStatus>; xp: number; /** Kuyruk 24b: savaşın sonuç bayrakları. */ flags?: string[];
-    /** Görev AKIN: savaşta biten tüketilebilirler (üye → eşya adları) ve zafer ödülleri (motor diriltmeyi güvenceye alır). */ harcanan?: Record<string, string[]>; oduller?: JourneyPrize[]; /** AKIN-20 */ gorev?: GorevDurumu }
+    /** Görev AKIN: savaşta biten tüketilebilirler (üye → eşya adları) ve zafer ödülleri (motor diriltmeyi güvenceye alır). */ harcanan?: Record<string, string[]>; oduller?: JourneyPrize[]; /** AKIN-20 */ gorev?: GorevDurumu; /** Görev AKIN-YOLDAS: değişen yoldaşlar (üye → yeni hâl). */ yoldaslar?: Record<string, Yoldas> }
   | { type: 'short_rest'; dice: Record<string, number> }
   | { type: 'long_rest' }
   /** Kuyruk 21 D3: dallanan güzergâhta `to` sonraki durağı seçer (tek seçenekte gerekmez). */
   | { type: 'advance'; to?: string }
   /** Görev AKIN: `item` verilirse partinin ortak iksiri değil, `ownerId`'nin (yoksa içenin) taşıdığı iyileştirme iksiri. */
   | { type: 'drink_potion'; memberId: string; item?: string; ownerId?: string }
-  /** Görev AKIN: zafer ödülünü seç (`memberId`: eşyayı alan ya da dirilen üye). */
-  | { type: 'pick_prize'; index: number; memberId?: string }
+  /** Görev AKIN: zafer ödülünü seç (`memberId`: eşyayı alan ya da dirilen üye; `yoldas`: onun yoldaşı dirilir). */
+  | { type: 'pick_prize'; index: number; memberId?: string; yoldas?: true }
   /** Görev AKIN: savaş arasında diriltme büyüsü (hazırlanmış ve hakkı olan üye; malzeme aranmaz). */
   | { type: 'revive_spell'; casterId: string; memberId: string; spell: string }
   /** Görev KUSANMA PR 2: koşuda savaş arası kuşanma (çantadan üstüne ya da üstünden çantaya). */
@@ -140,17 +141,17 @@ export type JourneyCommand =
 
 export type JourneyEvent =
   | { type: 'journey_started'; state: JourneyState }
-  | { type: 'battle_recorded'; stopId: string; outcome: 'won' | 'lost'; statuses: Record<string, CharacterStatus>; xp: number; gold: number; potions: number; flags?: string[]; harcanan?: Record<string, string[]>; oduller?: JourneyPrize[]; gorev?: GorevDurumu }
+  | { type: 'battle_recorded'; stopId: string; outcome: 'won' | 'lost'; statuses: Record<string, CharacterStatus>; xp: number; gold: number; potions: number; flags?: string[]; harcanan?: Record<string, string[]>; oduller?: JourneyPrize[]; gorev?: GorevDurumu; yoldaslar?: Record<string, Yoldas> }
   | { type: 'leveled'; level: number }
-  | { type: 'short_rested'; statuses: Record<string, CharacterStatus>; rolls: Record<string, number[]>; hour: number; free?: string }
-  | { type: 'long_rested'; statuses: Record<string, CharacterStatus>; hour: number; /** KARAR104-KALAN: 0 HP'den kalkış (1d4 saat, `hour`a dahil). */ wakeHours?: number; /** `dinlenme` durağı: dirilenler (kimse ölmediyse boş). */ dirilen?: string[] }
+  | { type: 'short_rested'; statuses: Record<string, CharacterStatus>; rolls: Record<string, number[]>; hour: number; free?: string; yoldaslar?: Record<string, Yoldas> }
+  | { type: 'long_rested'; statuses: Record<string, CharacterStatus>; hour: number; /** KARAR104-KALAN: 0 HP'den kalkış (1d4 saat, `hour`a dahil). */ wakeHours?: number; /** `dinlenme` durağı: dirilenler (kimse ölmediyse boş). */ dirilen?: string[]; yoldaslar?: Record<string, Yoldas> }
   | { type: 'offer_answered'; kabul: boolean }
   /** Yenilen parti `dinlenme` durağının sonuna döndü. */
   | { type: 'run_returned'; stop: number }
   | { type: 'advanced'; stop: number; hour: number; revived: string[] }
   | { type: 'item_equipped'; memberId: string; item: string; giy: boolean }
   | { type: 'potion_drunk'; memberId: string; rolls: number[]; hp: number; item?: string; ownerId?: string }
-  | { type: 'prize_picked'; prize: JourneyPrize; memberId?: string; /** Görev KUSANMA: kazanılan silah, zırh ya da kalkan kuşanılır (eski olayda yok: eşya listesine). */ kusan?: true }
+  | { type: 'prize_picked'; prize: JourneyPrize; memberId?: string; yoldas?: true; /** Görev KUSANMA: kazanılan silah, zırh ya da kalkan kuşanılır (eski olayda yok: eşya listesine). */ kusan?: true }
   | { type: 'member_revived'; casterId: string; memberId: string; spell: string; slot: number; pact?: true; hp: number }
   | { type: 'journey_finished'; result: 'won' | 'lost' }
   | { type: 'reward_claimed'; stopId: string; gold: number; potions: number; items: string[] };

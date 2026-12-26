@@ -1111,9 +1111,9 @@ export interface Combatant {
   hi112?: true;
   /**
    * Görev YOLDAS-SAVAS: karakterin yoldaşı (`rules/yoldas.ts`; `no` kayıttaki numara, sahibi `ownerId`). `kaynak`: kayıtlı kalan haklar
-   * (savaş başında uygulanır); `dolu`, `tam`: savaş başındaki dolu haklar ve can sınırı (savaş sonunda azalanı bulmak için).
+   * (savaş başında uygulanır); `dolu`, `tam`: savaş başındaki dolu haklar ve can sınırı (savaş sonunda azalanı bulmak için). `ayaktaTutmaz`: yalnız Akın koşar: karakterlerin hepsi düşünce savaş biter (kurulumda yazılır; yoksa yoldaş tarafını tutar).
    */
-  yoldas?: { no: string; kaynak?: Record<string, number>; dolu?: Record<string, number>; tam?: number };
+  yoldas?: { no: string; kaynak?: Record<string, number>; dolu?: Record<string, number>; tam?: number; ayaktaTutmaz?: true };
   /** Görev TE99: alet yetkinlikleri (`data/srd/tools.json` kimliği; yalnız Thieves' Tools kilit açmada kullanılır). */
   toolProfs?: string[];
   /** Görev BECERI-SRD (144+): `skills` tablosunda olup yetkin olunmayan beceriler (alt soy beceri eki); Reliable Talent ve kontrole
@@ -1344,6 +1344,8 @@ export interface Combatant {
   /** Tırmanma kontrolü bonusu (STR veya DEX modifier'ının yükseği). */
   climbMod: number;
   spellSlots: number[];
+  /** Görev CANAVAR-ESYA PR 2 (208+): dolu hâldeki yuva sayıları (karakterin tablosu); eşyanın yuva geri vermesi buna bakar. */
+  yuvaTam?: number[];
   /**
    * Görev MC3 (kural sürümü 105; SRD 5.2.1 s. 26 Pact Magic): çoklu sınıfta ayrı Pact havuzu (Warlock'un yanında Spellcasting
    * sınıfı varken). `cast_spell.pact` bu havuzdan harcar; olay `slot_spent.pact`. Tek sınıfta yok.

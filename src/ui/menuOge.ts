@@ -20,9 +20,9 @@ import { gucMetni, hakMetni, kaynakMetni, saldiriMetni } from './menuOzetMetin';
 /** Sınıf gücü olmayan sabit menü anahtarlarının kaynağı. */
 const SABIT: Record<string, string> = { surge: 'actionSurge', wind: 'secondWind', rage: 'rage', superiorDefense: 'focus', 'font-slot': 'sorceryPoints' };
 
-const yetenekOf = (state: BattleState, c: Combatant, key: string) => (!key.startsWith('mab-') ? undefined
+export const yetenekOf = (state: BattleState, c: Combatant, key: string) => (!key.startsWith('mab-') ? undefined
   : abilitiesOf(state, c).filter((a) => key === `mab-${a.id}` || key.startsWith(`mab-${a.id}-`)).sort((a, b) => b.id.length - a.id.length)[0]);
-const gucOf = (c: Combatant, key: string) => c.features?.find((f) => key === f.key || key.startsWith(`${f.key}:`));
+export const gucOf = (c: Combatant, key: string) => c.features?.find((f) => key === f.key || key.startsWith(`${f.key}:`));
 const sekil = (c: Combatant) => c.features?.find((f) => f.effect.kind === 'wildShape');
 
 /** Öğenin harcadığı kaynak (yoksa undefined). */
@@ -82,39 +82,49 @@ function komutlar(state: BattleState, c: Combatant, key: string): ((kime: string
   return null;
 }
 
-/** Öğenin hasar/can özeti (metin); yoksa ''. Eşyada sayı yoksa eşyanın kısa etkisi çağıranda. */
-export function ogeOzeti(state: BattleState, c: Combatant, key: string, ara = ''): string {
-  const f = gucOf(c, key);
-  if (f?.effect.kind === 'healPool') return [t().battle.menuOzet.havuz, ara].filter(Boolean).join(' · ');
+/** Öğenin motorda ölçülen özeti; ölçülecek bir şey yapmayan öğede null. */
+export function ogeOlcumu(state: BattleState, c: Combatant, key: string): MenuOzet | null {
   // Vuruş veren Focus eylemi (Flurry of Blows): bonus vuruşun özeti, vuruş sayısıyla.
   const fo = c.focusActions?.find((a) => a.id === key);
-  if (fo) return fo.strikes && c.bonusStrike ? gucMetni(kat(komutOzeti(state, c.id, 'strike', (kime) => [{ type: 'bonus_strike', actorId: c.id, targetId: kime }]), fo.strikes), ara) : ara;
+  if (fo) return fo.strikes && c.bonusStrike ? kat(komutOzeti(state, c.id, 'strike', (kime) => [{ type: 'bonus_strike', actorId: c.id, targetId: kime }]), fo.strikes) : null;
   const k = komutlar(state, c, key);
-  return k ? gucMetni(komutOzeti(state, c.id, key, k), ara) : ara;
+  return k ? komutOzeti(state, c.id, key, k) : null;
+}
+/** Can havuzundan seçilen kadar veren güç (Lay On Hands): sayı değil "havuzdan". */
+export const havuzMu = (c: Combatant, key: string): boolean => gucOf(c, key)?.effect.kind === 'healPool';
+/** Öğenin hasar/can özeti (metin); yoksa ''. Eşyada sayı yoksa eşyanın kısa etkisi çağıranda. */
+export function ogeOzeti(state: BattleState, c: Combatant, key: string, ara = ''): string {
+  if (havuzMu(c, key)) return [t().battle.menuOzet.havuz, ara].filter(Boolean).join(' · ');
+  return gucMetni(ogeOlcumu(state, c, key), ara);
 }
 const kat = (o: MenuOzet | null, n: number): MenuOzet | null => o && { ...o, hasar: o.hasar.map((p) => ({ ...p, kat: p.kat * n })) };
 
 export const esyaOf = (key: string) => (key.startsWith('item-') ? esyalar.find((i) => i.id === key.slice(5)) : undefined);
 
-/** Alan eylemlerinin (nefes, alan saldırısı) özeti. */
-export function alanOzeti(state: BattleState, c: Combatant, act: { kind: 'monster'; index: number } | { kind: 'breath'; shape: 'cone' | 'line' }): string {
-  return gucMetni(komutOzeti(state, c.id, JSON.stringify(act), (kime, at) => (act.kind === 'monster'
+/** Alan eylemlerinin (nefes, alan saldırısı) ölçümü ve özeti. */
+export type AlanEylemi = { kind: 'monster'; index: number } | { kind: 'breath'; shape: 'cone' | 'line' };
+export const alanOzeti = (state: BattleState, c: Combatant, act: AlanEylemi): string => gucMetni(alanOlcumu(state, c, act));
+export function alanOlcumu(state: BattleState, c: Combatant, act: AlanEylemi): MenuOzet | null {
+  return komutOzeti(state, c.id, JSON.stringify(act), (kime, at) => (act.kind === 'monster'
     ? [{ type: 'monster_attack', actorId: c.id, targetId: '', attackIndex: act.index, targetHex: at }, { type: 'monster_attack', actorId: c.id, targetId: kime, attackIndex: act.index, targetHex: at }]
-    : [{ type: 'breath_weapon', actorId: c.id, shape: act.shape, targetHex: at }])));
+    : [{ type: 'breath_weapon', actorId: c.id, shape: act.shape, targetHex: at }]));
 }
 /** Nefesin hakkı ("2/3 · uzun dinlenmede dolar"). */
 export const nefesHaki = (c: Combatant): string => { const id = breathOf(c)?.spell ? undefined : c.breath?.resource; return id && c.resources[id] !== undefined ? Object.values(kaynakMetni(c, id)).filter(Boolean).join(' · ') : ''; };
 
-export interface SaldiriSatiri { ad: string; ozet: string }
+export interface SaldiriSatiri { ad: string; ozet: string; menzil: string; olcum: MenuOzet | null; /** Silah (`weaponOptions`) ya da canavar saldırısı (`attacks` sırası). */ silah?: AttackOption; saldiri?: number }
 /** Bu tur Attack eylemiyle kalan vuruş (eylem kullanılmadıysa tam sayısı). */
 export const kalanVurus = (c: Combatant): number => (c.economy.attacksLeft > 0 ? c.economy.attacksLeft : c.economy.action ? 0 : actionAttacks(c, false));
 /** "Saldır"da hedef seçilmeden önceki liste: taşınan her silah ve canavarın hedefli saldırıları (alan saldırıları kendi menüsünde). */
 export function saldiriSatirlari(state: BattleState, c: Combatant): SaldiriSatiri[] {
   const M = t().battle.menuOzet;
-  const satir = (ad: string, o: Pick<AttackOption, 'range' | 'reachFt'>, m: MenuOzet | null): SaldiriSatiri => ({ ad, ozet: saldiriMetni(m, o.range ? M.menzil(o.range[0], o.range[1]) : M.erisim(o.reachFt ?? 5)) });
+  const satir = (ad: string, o: Pick<AttackOption, 'range' | 'reachFt'>, olcum: MenuOzet | null, ek: Pick<SaldiriSatiri, 'silah' | 'saldiri'>): SaldiriSatiri => {
+    const menzil = o.range ? M.menzil(o.range[0], o.range[1]) : M.erisim(o.reachFt ?? 5);
+    return { ad, ozet: saldiriMetni(olcum, menzil), menzil, olcum, ...ek };
+  };
   const alan = new Set(areaAttacksOf(c).map((x) => x.index));
   return [
-    ...c.weaponOptions.map((o) => satir(motorText(o.label), o, silahOzeti(state, c.id, (targetId) => ({ type: 'attack', actorId: c.id, targetId, option: o }), !!o.range))),
-    ...c.attacks.flatMap((a, i) => (alan.has(i) ? [] : [satir(attackLabel(a), a.ranged && a.range ? { range: a.range } : { reachFt: a.reachFt }, silahOzeti(state, c.id, (targetId) => ({ type: 'monster_attack', actorId: c.id, targetId, attackIndex: i }), !!a.ranged))])),
+    ...c.weaponOptions.map((o) => satir(motorText(o.label), o, silahOzeti(state, c.id, (targetId) => ({ type: 'attack', actorId: c.id, targetId, option: o }), !!o.range), { silah: o })),
+    ...c.attacks.flatMap((a, i) => (alan.has(i) ? [] : [satir(attackLabel(a), a.ranged && a.range ? { range: a.range } : { reachFt: a.reachFt }, silahOzeti(state, c.id, (targetId) => ({ type: 'monster_attack', actorId: c.id, targetId, attackIndex: i }), !!a.ranged), { saldiri: i })])),
   ];
 }

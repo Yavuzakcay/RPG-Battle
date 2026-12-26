@@ -104,6 +104,7 @@ import { exhaustionD20Penalty } from '../rules/exhaustion';
 import { classesOf, isMultiSheet, keyClassOf, mcImpl, sheetClassLevel } from '../rules/mcHook';
 import { BOYUT3_VERSION, sinifBuyumesi } from './boyutSurum';
 import { MC3_VERSION } from './mc3Surum';
+import { YUVA_IADE_VERSION } from './yuvaIadeSurum';
 import { mcCombatant } from './mc3';
 
 /**
@@ -560,6 +561,7 @@ function combatantFromSheetBase(
     ...(sheet.wildShapeForms?.length ? { wildShapeForms: sheet.wildShapeForms } : {}),
     climbMod: Math.max(skillBonus(d, 'athletics'), skillBonus(d, 'acrobatics')),
     spellSlots: d.spellSlots,
+    ...(d.spellSlots.some((n) => n > 0) ? { yuvaTam: [...d.spellSlots] } : {}),
     resistances: [...new Set([...raceResistances(sheet), ...kit.resist])],
     immunities: [],
     vulnerabilities: [],
@@ -1121,6 +1123,8 @@ export function startBattle(
   if (rules >= KAPSAM103_VERSION) participants = participants.map((p) => ({ ...p, k103: true }));
   // Görev BECERI-SRD: 143 ve altı savaşta yetkinsiz beceri listesi taşınmaz (Reliable Talent eski kuralla).
   if (rules < BECERI_SRD_VERSION) participants = participants.map((p) => (p.nonProfSkills ? (({ nonProfSkills: _n, ...rest }) => rest)(p) : p));
+  // Görev CANAVAR-ESYA PR 2: 207 ve altı savaşta dolu yuva tablosu taşınmaz (eşya yuvayı eski kuralla verir).
+  if (rules < YUVA_IADE_VERSION) participants = participants.map((p) => (p.yuvaTam ? (({ yuvaTam: _y, ...rest }) => rest)(p) : p));
   // Görev PAKET-DUZELT-155: paket ilkellerinin sürüm katmanı (`s155`; 155+ ilkele yazılır, altında atılır).
   participants = participants.map((p) => paket155(p, rules));
   // Görev KATALOG-F0: 106 ve altı savaşta yarı can fazı bloğu taşınmaz (eski kurallar aynen).

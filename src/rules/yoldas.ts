@@ -37,6 +37,12 @@ export const yoldasHazir = (y: Yoldas): boolean => !y.olu && (y.hp === undefined
 /** Savaşa götürülecek yoldaş (seçili ve hazır). */
 export const savasYoldasi = (c: Sahip): Yoldas | undefined => yoldaslarOf(c).find((y) => y.no === c.yoldasSecili && yoldasHazir(y));
 
+/** Akın'a giden kopya: seçili ve ölü olmayan yoldaş dinlenmiş hâliyle (karakter gibi; asıl kaydın yarası koşuya geçmez). */
+export function kosuYoldasi(c: Sahip): Yoldas | undefined {
+  const y = yoldaslarOf(c).find((k) => k.no === c.yoldasSecili && !k.olu);
+  return y && { no: y.no, canavar: y.canavar, ...(y.ad ? { ad: y.ad } : {}) };
+}
+
 const temizAd = (ad: string | undefined): string => (ad ?? '').trim().slice(0, YOLDAS_AD_MAX);
 /** Yeni yoldaş; götürülecek yoldaş yoksa kendiliğinden seçilir. */
 export function yoldasEkle<T extends Sahip>(c: T, canavar: string, ad?: string): T {
@@ -49,8 +55,10 @@ export const yoldasCikar = <T extends Sahip>(c: T, no: string): T => yaz(c, yold
 export const yoldasSec = <T extends Sahip>(c: T, no: string | null): T => yaz(c, yoldaslarOf(c), no ?? undefined);
 const degistir = <T extends Sahip>(c: T, no: string, f: (y: Yoldas) => Yoldas): T => yaz(c, yoldaslarOf(c).map((y) => (y.no === no ? f(y) : y)), c.yoldasSecili);
 export const yoldasAdla = <T extends Sahip>(c: T, no: string, ad: string): T => degistir(c, no, ({ ad: _a, ...y }) => ({ ...y, ...(temizAd(ad) ? { ad: temizAd(ad) } : {}) }));
-/** "Geri getir": ölü yoldaş 1 HP ile döner (karakterinki gibi). */
-export const yoldasGetir = <T extends Sahip>(c: T, no: string): T => degistir(c, no, (y) => { if (!y.olu) return y; const { olu: _o, olum: _k, ...r } = y; return { ...r, hp: 1 }; });
+/** Dirilen yoldaş 1 HP ile döner (karakter gibi). */
+export function dirilenYoldas(y: Yoldas): Yoldas { if (!y.olu) return y; const { olu: _o, olum: _k, ...r } = y; return { ...r, hp: 1 }; }
+/** "Geri getir". */
+export const yoldasGetir = <T extends Sahip>(c: T, no: string): T => degistir(c, no, dirilenYoldas);
 /** Savaş sonu durumu. */
 export const yoldasDurumYaz = <T extends Sahip>(c: T, no: string, d: YoldasDurumu): T =>
   degistir(c, no, ({ hp: _h, bitkinlik: _b, kaynak: _k, olu: _o, olum: _l, ...y }) => ({ ...y, ...d }));

@@ -10,6 +10,35 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Ana parçada yalnız giriş ekranı:** oyuncu ekranı `src/screens/PlayerScreen.tsx`, kural ve veri işleri `src/app/karakterIsleri.ts` (açılınca hemen arkadan iner), giriş dışı Türkçe metinler `strings.tr2.ts`. Oyuncu ekranı veriler inince boşta önden yüklenir.
 - **Stil:** `src/giris.css` `styles.css`'ten üretilir (`node scripts/giris-css.mjs`); tam stil kural parçasıyla gelir. Giriş ekranının stili değişince betik yeniden çalıştırılır, test denetler.
 - **Ölçüm:** `node scripts/acilis-olcum.mjs [klasör] [--dil en] [--tema dark] [--liste]`; rakamlar `docs/BUNDLE.md`.
+## CANAVAR-ESYA PR 2: canavarların üstündeki eşyalar; yuva geri veren eşyalar (2026-12-26; kural sürümü 208, kayıt ve oda protokolü sürümü aynı)
+
+- **Tek tablo** `data/canavar-esya.json`: jetonunda eşya görünen 109 canavar, 190 eşya. Seçim 508 jetona bakılarak yapıldı; yeni eşya yok. Canavarların savaş değerleri buradan okunmaz.
+- **Nadirlik:** CR 1/2 ve altı sıradan, 1–4 olağandışı, 5–10 nadir, 11–16 çok nadir, 17+ efsanevi. Benzeyeni yoksa bir basamak altı (33 satır); üstü ve iki basamak altı yok (test denetler).
+- **Tabloda olmayanlar:** eşyanın kendisi olan canavarlar (Animated Armor, Flying Sword, Rug of Smothering, Taht-ı Yağma), yalnız eyer ya da tasma taşıyan hayvanlar, kâğıt bosslar (eşyaları zaten kâğıtlarında). Uygun basamakta benzeyen eşya bulunamayanlar: Cursed Jailer (piramit miğfer, kafesler), Gongi ve Gongar (çan).
+- **Büyüsüz kalkan** Dungeondex'te sayfası olmadığı için yazılmadı (Guard, Skeleton, Kobold Warrior, Hobgoblin Warrior, Warrior Infantry).
+- **Dungeondex:** canavar kartında "Üstünde taşıdığı" / "Carried items": ikon, ad, nadirlik; dokununca eşyanın sayfası.
+- **Akın ödülü:** savaşta yenilen (çağrılanlar hariç) canavarların eşyasından partinin kademesine giren, havuzda olan ve bir üyenin kullanabildiği varsa ilk teklif ondan. Süzgeçler ve zar sayısı aynı; uygun eşya yoksa teklif eskisiyle birebir aynı. Görev payı ve koşu sonu eşyası değişmedi.
+- **Yuva geri veren eşyalar (208+):** yalnız gerçekten harcanmış yuvayı geri verir. Harcanmış uygun yuva yoksa düğme soluk durur, nedenini yazar, hak harcanmaz; otomatik sorulan eşya sorulmaz, yapay zekâ kullanmaz. 207 ve altı kayıtlar aynı. Çoklu sınıflı Warlock'un ayrı Pact yuvası eşyayla dolmaz (önceden de dolmuyordu).
+- **Alt sınıf ve sınıf özelliklerinde aynı hata (yalnız listelendi, düzeltilmedi):** Uzman Kâhin (Wizard, Kehanet Öğretisi), Wild Resurgence ve Nature Magician (Druid).
+- **Marksman's Eyepatch açıldı:** Perception avantajı ve turda bir menzilli silah isabetinde +1d4 (silahın kendi hasar türünde); olağandışı, uyumsuz, 450 gp. **Barding gizli kalır.**
+- **Denge ölçülmedi.** `check:harita` ve `check:ses` atlandı (ilgisiz).
+## AKIN-YOLDAS: yoldaşlar Akın'da (2026-12-26; yalnız koşu kipi; kural, kayıt ve oda protokolü sürümü aynı)
+
+- **Giriş (kullanıcı kararı):** karakterin "Savaşa gelir" yoldaşı Akın'a (Karışık, tablo, Malek Koşusu) dinlenmiş kopyasıyla girer, karakter başına bir. Asıl kayıttaki yoldaşa hiçbir şey yazılmaz. 0 HP'deki yoldaş da, 0 HP'deki karakter gibi, dinlenmiş gelir; ölü yoldaş gelmez.
+- **Koşu boyunca** canı, Exhaustion'ı ve günlük hakları taşınır. Kısa ve uzun dinlenme savaşlar arasındaki kuralla işler (kısa can vermez; Delta'nın gücü partiye de işler). Kazanılan savaşta baygın kalan yoldaş üye gibi 1 HP ile ayılır. Ölürse o koşuda yoktur; Diriltme ödülü o zaman da sunulur ve yoldaşı seçebilir (1 HP). Sahibi savaşamayan yoldaş bekler. Malek Koşusu'nun uzun dinlenmesi onu da kaldırır, yenilgiden dönüş onu da geri getirir.
+- **Partiyi ayakta tutmaz (kullanıcı kararı):** karakterlerin hepsi düşünce savaş biter. Kural yalnız Akın'ın kurduğu savaşçıdaki işaretten (`yoldas.ayaktaTutmaz`); Game Master savaşında yoldaş eskisi gibi partiyi tutar.
+- **Ölçek:** harita, düşman ve can çarpanı yoldaşsız kurulumdan gelir, yoldaşsız koşuyla aynıdır. Gargantuan yoldaş Buzul Tapınağı ve Ork Kampı'na sığmaz: o savaşta bekler, savaş arasında yazar.
+- **Güçlü yoldaş** (CR, sahibinin seviyesinin yarısından büyük): başlamadan önce ve sonuçta söylenir. Koşu oynanır, eşya ve zar teması verir; en iyi dereceye yazılmaz.
+- **Görünürlük:** Akın ve Game Master kurulumunda her karakterin yanında yoldaşı (jeton + ad) ya da "+ Yoldaş"; ikisi de "Yoldaşlarım" panelini pencerede açar. Karakter kartındaki kat çerçeveli ve jetonlu, boşken "Yoldaş ekle". Odaya üye karakterde ve süren kayıtlı savaşta panel eskisi gibi kilitli.
+- **Dragon of Hexonia listede bir kez** (kullanıcı kararı): yalnız çizimi farklı ikiz (`-b`) gizli; onu daha önce almış karakterde ve eski savaşlarda çalışır. Listedeki tek ikiz buydu; Hepsi 161, Yalnız dost 1.
+- Doğrulama: typecheck, ilgili testler (`src/app/akinYoldas.test.ts` dahil), `tabanTarama`, aktarıcı denetimi, build; uçtan uca `scripts/akin-e2e.mjs --bolum yoldas` (360 px ve masaüstü) ve `scripts/yoldas-e2e.mjs`. Denge ölçülmedi. `check:harita` ve `check:ses` atlandı (ilgisiz).
+## MENU-HASAR-HAK PR 2: menü satırlarında ⓘ açıklama kartı (2026-12-26; yalnız arayüz; kural, kayıt ve oda sürümü aynı)
+
+- Büyü, Saldır, Özel, Eşya ve nefes/alan satırlarının sağında ayrı bir ⓘ düğmesi var (44 px). Satır düğmesinin dışında durduğu için kapalı ya da hakkı bitmiş satırda da açılır ve nedeni en üstte yazar. Kart komut göndermez, satırı seçmez, menünün yerini değiştirmez.
+- Kart: açıklamanın tamamı, hasar ya da iyileştirme, koşullu ek, isabet ya da kurtarma, kurtarma tutarsa ne olduğu, menzil, alan, süre, Concentration, harcadığı eylem, kalan/toplam hak ve dolduğu dinlenme, yukarı slotun kattığı. Sayılar satırdakiyle aynı ölçümden (`menuOzet.ts`); kurtarma sonucu aynı komutun kurtaran kuklaya karşı kuru çalıştırılmasından. Kuru çalıştırmadan okunamayan altı büyüde (Heat Metal, Ray of Enfeeblement, Gust of Wind, Eyebite, Flesh to Stone, Irresistible Dance) o satır yazılmaz, metin zaten söyler.
+- Metin var olan açıklamalardan: Türkçede açıklama dosyası ve prospektüs, İngilizcede SRD metni ya da bugünkü "Description available in Turkish only" notu. Hiç metni olmayan satırlara (silah bırakma, binek, küre, boncuk, nesne fırlatma, Unarmed Strike) kısa ipucu yazıldı.
+- "+N silah daha" artık çekmeceyi açan düğme. Kart Esc, dışarı dokunma, ✕ ve geri tuşuyla kapanır; odak ⓘ'ye döner. Kart kodu ve metinleri tembel parçada.
+
 ## MENU-HASAR-HAK: savaş menüsünde hasar ve kalan hak seçmeden önce (2026-12-26; yalnız arayüz; kural, kayıt ve oda sürümü aynı)
 
 - **Sayılar motordan:** satır, gerçek komutun kukla hedefe karşı kuru çalıştırılmasıyla ölçülür (en düşük ve en yüksek zar). İkinci bir hasar hesabı yok; seviye, yetenek, eşya, süren etki ve seçilen slot kendiliğinden içinde. Ölçülemeyende sayı yazılmaz, kısa açıklama yazılır.

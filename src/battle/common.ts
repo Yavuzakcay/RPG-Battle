@@ -112,7 +112,7 @@ const doguyor = (state: BattleState, c: Combatant): boolean =>
 
 /** Asıl tarafını ayakta tutan üye mi (`winnerOf`; TARAF-KILIDI aynı üyeleri sayar)? */
 export const tarafiTutar = (state: BattleState, c: Combatant): boolean =>
-  !c.civilian && !c.summon && (!c.offFloor || c.offFloor === POSSESS_FLOOR) && !isPossessedBody(c)
+  !c.civilian && !c.summon && !c.yoldas?.ayaktaTutmaz && (!c.offFloor || c.offFloor === POSSESS_FLOOR) && !isPossessedBody(c)
   // Görev ZIHIN-ATLAMA-1 (116): zihninde bir zihin atlayan olan konak tarafını ayakta tutmaz (ele geçirilmiş beden gibi).
   // Görev TARAF-KILIDI (175–176): tutar; savaş hemen bitmez, konak her tur sonunda yeniden kurtarma atar.
   && (tarafKilidiOn(state) || !mindJumperOf(state, c)) && !(c.asleep && !c.group) && (c.hp > 0 || !!c.regenPending || doguyor(state, c))

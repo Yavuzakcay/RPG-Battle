@@ -107,7 +107,7 @@ describe('silah listesi', () => {
   it('dar yerde en çok beş silah, kalanı sayıyla', () => {
     const { st, a } = savas(kagit('barbarian', 7));
     const cok = { ...a, weaponOptions: Array.from({ length: 7 }, () => a.weaponOptions[0]!) };
-    const r = renderToStaticMarkup(<HedefOncesi state={{ ...st, combatants: { ...st.combatants, a: cok } }} actor={cok} enCok={5} />);
+    const r = renderToStaticMarkup(<HedefOncesi onAc={() => {}} state={{ ...st, combatants: { ...st.combatants, a: cok } }} actor={cok} enCok={5} />);
     expect(r).toContain('+2 silah daha');
   });
   it('canavarın saldırıları da yazılır', () => {

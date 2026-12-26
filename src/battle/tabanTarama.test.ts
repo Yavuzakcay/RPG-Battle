@@ -25,6 +25,7 @@ const KARAR: Record<string, [number, string]> = {
   'battle/katalog109Ozel.ts': [1, 'avcı karakter arar'],
   'battle/yeniImza.ts': [1, 'karakter rakip arar'],
   'battle/monsterAbilities.ts': [2, 'taş ejderha imzası yalnız gerçek ejderhada'],
+  'app/akinBattle.ts': [1, 'yenilen canavarın taşıdığı eşya: asıl kimlik; kâğıt bossun eşyası kendi kâğıdında'],
   // Belirli canavara bağlı, tabanda anlamı yok
   'battle/gemImzaCore.ts': [3, 'taş ejderha imzası'],
   'battle/gemTam2Core.ts': [2, 'taş ejderha hattı'],
