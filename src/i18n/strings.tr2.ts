@@ -452,6 +452,11 @@ export const TR_EXTRA = {
       // Görev KATALOG-GUC-TAM D: mühür taşı yuvaları.
       sockets: 'Yuvalar', socketsSum: (n: number, max: number) => `${n}/${max} taş`, socketEmpty: 'Boş yuva', socketSlot: (i: number) => `Yuva ${i}`,
       socketTier: (t: number) => `kademe ${t}`, socketPermanent: 'kalıcı kaynaşma (sökülemez)', socketWeapon: 'silah yuvası: taş bu silahın isabetine ek hasar verir', socketNone: 'Yuva taşıyan zırh, kalkan, cübbe ya da sınıf silahı yok.', socketInfo: 'Mühür taşı yuvaya takılınca etkisini zırhı giyene verir; yuvada olmayan taş etkisizdir. Sv.1 zırh ve kalkana, Sv.2 nadir ve üstü zırh/kalkan/cübbeye, Sv.3 yalnız Kaltakkıran\'ın Paladin Zırhı ve Koruyucu Ejderha Mührü\'ne. Sınıf silahında (L3 ve üstü) taş savunma vermez, silahın isabetine kendi türünden ek hasar verir; L7 İlkel Element Taşı alır. Bir taş tek yuvada durur.',
+      itemBase: 'Türü', itemBasePick: 'Seç', bag: 'Çantada', bagNote: 'Taşınıyor, etkisi yok', equip: 'Kuşan',
+      kusanmaGecis: (list: string) => `Büyülü zırh, kalkan ve silah artık kendi başına kuşanılıyor. ${list}`,
+      kusanmaCanta: (ad: string, canta: string) => `${ad}: çantada: ${canta}.`,
+      kusanmaGiydi: (ad: string, esya: string, canta: string) => `${ad}: ${esya} giyildi${canta ? `, çantada: ${canta}` : ''}.`,
+      kusanmaKaldi: (ad: string, zirh: string, canta: string) => `${ad}: ${zirh} üstünde kaldı, çantada: ${canta}.`,
       boundWeapon: 'Bağlı silah', boundMain: (w: string) => `ana silah (${w})`, boundNone: 'Uygun silah yok: eşyanın bonusu savaşta işlemez (önce uygun silah ekle).',
       // Görev YAKINDA-SIFIR Tur 5: Mühür Taşı yuvası ve mühür çerçevesinin taşı.
       sigilSlot: 'Yuva', sigilSlots: { silah: 'Silah yuvası', zirh: 'Zırh yuvası', tilsim: 'Tılsım yuvası' } as Record<'silah' | 'zirh' | 'tilsim', string>,
@@ -1074,7 +1079,7 @@ export const TR_EXTRA = {
     fieldOther: (n: number): string => `${n} alan daha`,
     fieldNames: {
       'sheet.name': 'ad', status: 'HP ve kaynaklar', 'status.hp': 'HP', 'status.hitDiceSpent': 'HP zarları', 'status.resources': 'kaynaklar', 'status.slots': 'büyü yuvaları', hizalanma: 'Alignment', levelLog: 'seviye geçmişi',
-      'sheet.classes': 'sınıflar', 'sheet.subclassId': 'alt sınıf', 'sheet.baseScores': 'yetenek puanları', 'sheet.itemNames': 'eşya', 'sheet.armorName': 'zırh', 'sheet.shield': 'kalkan', 'sheet.spellNames': 'büyüler', 'sheet.spellbook': 'büyü kitabı',
+      'sheet.classes': 'sınıflar', 'sheet.subclassId': 'alt sınıf', 'sheet.baseScores': 'yetenek puanları', 'sheet.itemNames': 'eşya', 'sheet.armorName': 'zırh', 'sheet.shield': 'kalkan', 'sheet.canta': 'çanta', 'sheet.esyaTaban': 'eşya', 'sheet.kusanma': 'eşya', 'sheet.spellNames': 'büyüler', 'sheet.spellbook': 'büyü kitabı',
       'sheet.avatar': 'jeton', yoldaslar: 'yoldaşlar', yoldasSecili: 'savaşa giden yoldaş', hikaye: 'hikâye', zar: 'zar', classSkills: 'beceriler', otherSkills: 'beceriler',
     } as Record<string, string>,
     editCopy: 'Düzenle', edited: (name: string): string => `${name}: değişiklik oyuncuya gitti.`,

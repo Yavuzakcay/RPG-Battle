@@ -2,6 +2,7 @@
  * Görev TE99 (kural sürümü 99): tür, feat ve eşya denetimi düzeltmeleri (harita/belgeler/TUR-FEAT-ESYA-DENETIM.md
  * "Düzeltme durumu"; SRD 5.2.1). 98 ve altı eski davranış.
  */
+import { satirlar } from './silahTestKit';
 import { afterEach, describe, expect, it } from 'vitest';
 import { combatantFromSheet, setDefaultRuleVersion, startBattle } from './create';
 import { execute } from './commands';
@@ -254,7 +255,7 @@ describe('TE99-7 eşya bağları ve iksirler (D6, D7, D27, D29, D30)', () => {
     const sword = a.weaponOptions.find((o) => o.weaponId === 'longsword') as Combatant['weaponOptions'][number];
     expect(itemHitsFor(a, bow, foe).map((h) => h.label)).toEqual(['Ammunition of Slaying']);
     expect(itemHitsFor(a, sword, foe)).toEqual([]);
-    expect(a.weaponOptions.filter((o) => o.weaponId === 'javelin').every((o) => o.altDamageType === 'lightning')).toBe(true);
+    expect(satirlar(a.weaponOptions, 'javelin').every((o) => o.altDamageType === 'lightning')).toBe(true);
     const old = start(OLD, fromSheet(sh)).combatants.A as Combatant;
     expect(itemHitsFor(old, old.weaponOptions.find((o) => o.weaponId === 'longbow') as Combatant['weaponOptions'][number], foe).length).toBe(2);
   });

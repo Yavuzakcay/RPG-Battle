@@ -13,6 +13,7 @@
  * `commands.ts` `executeBase`); kalıcı alanın tetiği alanın `slotLevel`'ıyla (`zones.ts` `affects`); işaret büyüsü ek zarı
  * (`features.ts` `hitExtras`). Saf.
  */
+import { silahTabani } from '../rules/silahKimlik';
 import data from '../../data/boss-savunma.json';
 import { spells } from '../data';
 import { bossAtolyeOn } from './bossAtolyeSurum';
@@ -31,9 +32,9 @@ export function magicalOption(state: BattleState, actor: Combatant, option: Atta
   if (isMagicStriker(actor)) return true;
   const wid = option.weaponId;
   if (wid && wid !== 'unarmed-strike' && actor.buyuluSilahlar?.includes(wid)) return true;
-  if (wid && (actor.itemHits ?? []).some((h) => h.bound === wid || h.weaponId === wid)) return true;
+  if (wid && (actor.itemHits ?? []).some((h) => (h.bound !== undefined ? h.bound : h.weaponId) === wid)) return true;
   for (const e of actor.effects ?? []) {
-    if (wid && e.weaponOverride?.weapons.includes(wid) && !option.ranged) return true;
+    if (wid && e.weaponOverride?.weapons.includes(silahTabani(wid)) && !option.ranged) return true;
     if ((e.weaponPlus ?? 0) > 0 && !option.beast && wid !== 'unarmed-strike') return true;
     if (MAGIC_SOURCES.has(e.name) && !option.beast) return true;
   }

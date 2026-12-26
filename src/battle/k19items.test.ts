@@ -4,6 +4,7 @@ import { execute } from './commands';
 import { combatantFromSheet, startBattle } from './create';
 import { replay } from './reduce';
 import { GM, P1, mk } from './fixtures';
+import { kartSecenekleri } from './weapons';
 import { blankCharacter, suggestedScores } from '../rules/builder';
 import { items } from '../data';
 import type { AttackOption, BattleEvent, BattleState, Combatant, Command } from './types';
@@ -56,13 +57,16 @@ describe('Kuyruk 19: eşyalar', () => {
     const w = { weapons: [{ name: 'Longsword' }] };
     const base = pc('fighter', 5, [], w);
     const a = pc('fighter', 5, ['Weapon, +2', 'Flame Tongue'], w);
-    const o0 = base.weaponOptions[0] as AttackOption, o = a.weaponOptions[0] as AttackOption;
-    expect(o.attackBonus).toBe(o0.attackBonus + 2);
+    const o0 = base.weaponOptions[0] as AttackOption;
+    // KUSANMA (204): iki büyülü silah iki ayrı satır; +2 yalnız kendi silahında, ateş yalnız Flame Tongue'da.
     const s = arena(a);
-    const r = run(s, { type: 'attack', actorId: 'A', targetId: 'B', option: o }, () => 0.7);
+    const satir = (id: string) => kartSecenekleri(a.weaponOptions).find((x) => x.weaponId === `longsword#${id}`) as AttackOption;
+    const f = satir('flame-tongue');
+    expect([satir('weapon-2').attackBonus, f.attackBonus]).toEqual([o0.attackBonus + 2, o0.attackBonus]);
+    const r = run(s, { type: 'attack', actorId: 'A', targetId: 'B', option: f }, () => 0.7);
     const atk = r.events.find((e) => e.type === 'attack_resolved') as Extract<BattleEvent, { type: 'attack_resolved' }>;
     expect(atk.extra?.some((x) => x.label === 'Flame Tongue' && x.type === 'fire')).toBe(true);
-    const def = pc('fighter', 5, ['Adamantine Armor']);
+    const def = pc('fighter', 5, ['Adamantine Armor'], { armorName: 'Chain Mail' });
     const s2 = arena(mk('A', { ownerId: 'p1', weaponOptions: [o0] }), undefined, { effects: def.effects?.filter((e) => e.id.startsWith('item:')) });
     const r2 = run(s2, { type: 'attack', actorId: 'A', targetId: 'B', option: { ...o0, attackBonus: 30 } }, () => 0.999);
     expect((r2.events.find((e) => e.type === 'attack_resolved') as Extract<BattleEvent, { type: 'attack_resolved' }>).critical).toBe(false);

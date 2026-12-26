@@ -6,6 +6,7 @@
  * - Metal: silah ve zırh verisinde `metal` (Heat Metal); canavarda silah adı silah verisiyle eşleşirse o silahın bayrağı.
  * Saf.
  */
+import { silahTabani } from '../rules/silahKimlik';
 import armorData from '../../data/armor.json';
 import weaponData from '../../data/weapons.json';
 import { isIncapacitated } from '../rules/conditions';
@@ -36,7 +37,7 @@ const weaponByName = (name: string) => WEAPONS.find((w) => name.toLowerCase().in
 
 /** Tutulan metal silahlar (karakterde silah kimliği, canavarda saldırı adı). */
 export function heldMetal(c: Combatant): string[] {
-  const own = heldWeapons(c).filter((id) => WEAPONS.find((w) => w.id === id)?.metal);
+  const own = heldWeapons(c).filter((id) => WEAPONS.find((w) => w.id === silahTabani(id))?.metal);
   const monster = c.weaponOptions.length ? [] : c.attacks.filter((a) => !a.ranged || a.reachFt).map((a) => weaponByName(a.name)).filter((w) => w?.metal).map((w) => w?.id as string);
   return [...new Set([...own, ...monster])];
 }

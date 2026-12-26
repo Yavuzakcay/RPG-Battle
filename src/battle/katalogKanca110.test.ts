@@ -3,6 +3,7 @@
  * (`scripts/katalog-kanca-110.py`): 110+ savaşta eşya torbasına girer, 109 ve altında yok. Yeni koşullar (hedefin durumu/türü/boyu/
  * canı, kritik, kendi canı, kalkansız) veriden; kodda eşya adı yok.
  */
+import { satirlar } from './silahTestKit';
 import { describe, expect, it } from 'vitest';
 import katalog from '../../data/items-katalog.json';
 import { execute } from './commands';
@@ -33,7 +34,7 @@ function arena(itemNames: string[], weapons: string[], foe: Partial<Combatant> =
   return { ...s0, status: 'active', round: 2, order: ['A', 'B'], turnIndex: 0, combatants, map: { ...(s0.map as NonNullable<BattleState['map']>), tiles: Array.from({ length: 7 }, () => '.'.repeat(15)) } } as BattleState;
 }
 const extras = (s: BattleState, weaponId: string, rng: () => number) => {
-  const o = s.combatants.A!.weaponOptions.find((x) => x.weaponId === weaponId && !x.ranged) as AttackOption;
+  const o = satirlar(s.combatants.A!.weaponOptions, weaponId).find((x) => !x.ranged) as AttackOption;
   const r = execute(s, { type: 'attack', actorId: 'A', targetId: 'B', option: { ...o, attackBonus: 30 } }, P1, rng);
   if (!r.ok) throw new Error(r.error);
   return (r.events.find((e) => e.type === 'attack_resolved') as Extract<BattleEvent, { type: 'attack_resolved' }>).extra ?? [];

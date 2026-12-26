@@ -14,6 +14,7 @@ import { bonusesOf } from '../rules/backgrounds';
 import { masteryOptions, masteryRight, sheetWeaponProficient, weaponMasteryId } from '../rules/mastery';
 import { CURRENT_RULES } from '../battle/ruleVersion';
 import { bookPicks } from '../battle/create';
+import { girdiAdi, silahGirdileri } from '../rules/kusanma';
 import { metamagicProblem } from '../battle/sorcerer';
 import type { BattleState, Combatant } from '../battle/types';
 import { levelCapOf, pickSpells, spellCondition, spellOffCombat } from './spellReco';
@@ -430,10 +431,11 @@ function fillChoices(cur: string[] | undefined, rec: (keep?: readonly string[]) 
 /** Pact silahı isteyen Invocation varken seçilmemiş (ya da artık taşınmayan) pact silahı: en çok hasarlı yakın dövüş silahı. */
 function withPactWeapon(s: CharacterSheet): CharacterSheet {
   if (!invocationKit(s.classId, ownLevel(s), s.invocations).pactWeapon) return s;
-  const melee = weapons.filter((w) => !w.ranged && s.weapons?.some((x) => x.name === w.name));
-  if (melee.some((w) => w.name === s.pactWeapon)) return s;
+  // Görev KUSANMA: büyülü silah da pact silahı olur (kendi adıyla).
+  const melee = silahGirdileri(s).flatMap((x) => { const w = weapons.find((y) => y.name === x.name); return w && !w.ranged ? [{ ad: girdiAdi(x), damage: w.damage }] : []; });
+  if (melee.some((w) => w.ad === s.pactWeapon)) return s;
   const best = [...melee].sort((a, b) => avgDamage(b.damage) - avgDamage(a.damage))[0];
-  return best ? { ...s, pactWeapon: best.name } : s;
+  return best ? { ...s, pactWeapon: best.ad } : s;
 }
 
 /** Sınıf becerileri hakka göre: dokunulmamış öneri yenilenir, oyuncunun seçimleri kalır ve eksiği önerilenle tamamlanır. */

@@ -3,6 +3,7 @@
  * DOM ya da `localStorage` yok. Çağıranlar: `features.ts` / `monsters.ts` (Knocking Out), `damage-effects.ts` (Stone's
  * Endurance), `commands.ts` (yakalamayı bırak, kalkan tak/çıkar, iki el denetimi), `reduce.ts` (`syncKarar101`).
  */
+import { silahTabani } from '../rules/silahKimlik';
 import { askChoice } from '../rules/choice';
 import { askReaction } from '../rules/reactionChoice';
 import { isIncapacitated } from '../rules/conditions';
@@ -70,7 +71,7 @@ export function stoneEnduranceFx(target: Combatant, applied: number, rng: Rng): 
 export const heldBy = (state: BattleState, actor: Combatant): Combatant[] =>
   Object.values(state.combatants).filter((c) => c.id !== actor.id && c.grapple?.by === actor.id && c.conditions.includes('Grappled'));
 
-const weaponOf = (o: AttackOption) => (o.weaponId ? weapons.find((w) => w.id === o.weaponId) : undefined);
+const weaponOf = (o: AttackOption) => (o.weaponId ? weapons.find((w) => w.id === silahTabani(o.weaponId as string)) : undefined);
 
 /**
  * SRD 5.2.1 s. 182 "One Grapple per Hand" + s. 90 Two-Handed "This weapon requires two hands when you attack with it": yakalama

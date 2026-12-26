@@ -25,7 +25,7 @@ import { offHandProblem } from './hands';
 import type { CharacterStatus } from './characterRest';
 import type { Yoldas } from './yoldas';
 import { I } from './issueText';
-import { boundWeaponName } from './itemBinding';
+import { kusanili, kusanmaImpl } from './kusanmaHook';
 
 export const STANDARD_ARRAY = [15, 14, 13, 12, 10, 8] as const;
 export const POINT_BUY_BUDGET = 27;
@@ -466,7 +466,10 @@ export function characterIssues(c0: SavedCharacter, opts: { carryRule?: CarryRul
   step = 'equipment';
   if (!armor.some((a) => a.name === s.armorName)) push(I().armorMissing);
   // Görev K4: SRD "Attunement": en çok 3 uyumlu eşya (HARIS-ESYA: Thief 13'te 4; fazlasının etkisi savaşta uygulanmaz).
-  const attuned = attunementCount(s.itemNames);
+  // Görev KUSANMA: kuşanılanlar (çantadaki uyum istemez); türü seçilmemiş büyülü silah ya da zırh.
+  const kus = kusanili(s);
+  const attuned = attunementCount(kus.itemNames);
+  for (const it of kusanmaImpl()?.tabansizlar(s as never) ?? []) push(I().tabanSec(it.name));
   const attuneMax = attuned > MAX_ATTUNED ? maxAttuned(s) : MAX_ATTUNED;
   if (attuned > attuneMax) push(I().attuneMax(attuneMax, attuned));
   // Görev MORA-CUBBE-VE-DENGE: eşyanın giyme şartı (`Item.requires`) çıplak puana bakar (eşya/büyü/süren etki artışı hariç);
@@ -477,7 +480,7 @@ export function characterIssues(c0: SavedCharacter, opts: { carryRule?: CarryRul
     try { sc = bareScores(s); } catch { sc = null; }
     if (sc) for (const it of gated) if (!requirementMet(it, sc)) push(I().itemRequires(it!.name, it!.requires!.ability.toUpperCase(), it!.requires!.min, sc[it!.requires!.ability]));
   }
-  // Görev SILAH-AILELERI: sınıfa kilitli uyum; bir aileden tek eşya (yuva aile anahtarlı); bir silaha tek aile eşyası.
+  // Görev SILAH-AILELERI: sınıfa kilitli uyum; bir aileden tek eşya (yuva aile anahtarlı).
   const fam = s.itemNames.map((n) => items.find((i) => i.name === n)).filter((i): i is NonNullable<typeof i> => !!i?.uyumSinif || !!i?.aile);
   for (const it of fam) if (it.uyumSinif && !classLockMet(it, s)) {
     const cls = it.uyumSinif.map((x) => classes.find((k) => k.id === x)?.name ?? x).join('/');
@@ -486,9 +489,7 @@ export function characterIssues(c0: SavedCharacter, opts: { carryRule?: CarryRul
   const famW = fam.filter((i) => i.aile);
   for (let a = 0; a < famW.length; a++) for (let b = a + 1; b < famW.length; b++) {
     const x = famW[a]!, y = famW[b]!;
-    if (x.aile === y.aile) { push(I().familyDup(x.name, y.name)); continue; }
-    const w = boundWeaponName(s, x.name);
-    if (w && w === boundWeaponName(s, y.name)) push(I().familySameWeapon(x.name, y.name, w));
+    if (x.aile === y.aile) push(I().familyDup(x.name, y.name));
   }
   // Görev K5: SRD taşıma sınırı (yalnızca oluşturucu sorar; kayıtlı karakter listede ve savaşta engellenmez).
   if (opts.carryRule === 'srd') {
@@ -564,8 +565,7 @@ export function characterIssues(c0: SavedCharacter, opts: { carryRule?: CarryRul
     const invE = of((e) => !!invocationSlots(e.classId, e.level));
     invocationProblems(invE.classId, invE.level, s.invocations, s.spellNames ?? []).forEach((x) => push(x));
     // Görev B93 (SRD 5.2.1 s. 74): pact silahı Simple ya da Martial Melee silah olmalı (menzilli silah uyarılır).
-    if (invocationKit(invE.classId, invE.level, s.invocations).pactWeapon && (!(s.weapons ?? []).some((w) => w.name === s.pactWeapon)
-      || !!weapons.find((w) => w.name === s.pactWeapon)?.ranged)) {
+    if (invocationKit(invE.classId, invE.level, s.invocations).pactWeapon && !(kus.weapons ?? []).some((w) => (w.esya ?? w.name) === s.pactWeapon && !weapons.find((x) => x.name === w.name)?.ranged)) {
       push(I().pactBlade);
     }
     step = 'progress';

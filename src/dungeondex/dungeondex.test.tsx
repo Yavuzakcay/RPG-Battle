@@ -157,8 +157,8 @@ describe('Dungeondex kataloğu', () => {
     }
     expect(Object.fromEntries(cv.find((x) => x.id === 'hex')!.facts)['Sınıf']).toBe('Paladin 11 · Warlock 5 · Sorcerer 4');
     // Silahlıyken Unarmed Strike ve fırlatma kopyası yazılmaz.
-    expect(Object.fromEntries(cv.find((x) => x.id === 'mora')!.facts)['Saldırılar']).toBe('Quarterstaff');
-    expect(Object.fromEntries(cv.find((x) => x.id === 'tarvok')!.facts)['Saldırılar']).toBe('Maul, Javelin');
+    expect(Object.fromEntries(cv.find((x) => x.id === 'mora')!.facts)['Saldırılar']).toBe('Abandoned Phylactery Pendulum, Quarterstaff');
+    expect(Object.fromEntries(cv.find((x) => x.id === 'tarvok')!.facts)['Saldırılar']).toBe("Mountain-Crusher's Chained Monolith, Maul, Javelin");
     expect(cv.find((x) => x.id === 'mora')!.links.filter((l) => l.cat === 'esya').map((l) => l.id))
       .toEqual(['abandoned-phylactery-pendulum', 'robe-of-the-blindspot']);
     expect(cv.find((x) => x.id === 'hex')!.links.filter((l) => l.cat === 'esya').map((l) => l.id))
