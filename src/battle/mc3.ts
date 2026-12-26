@@ -70,6 +70,8 @@ export function mcCastView(state: BattleState, cmd: Command): { state: BattleSta
     ...c,
     ...(by ? { spellSaveDc: by.dc, spellAttack: by.attack, spellMod: by.mod } : {}),
     ...(cmd.pact ? { spellSlots: pactArray(c.pactSlots!) } : {}),
+    // 207+: Pact yuvasıyla yapılan büyüden sonra eşya yalnız ortak havuzda gerçekten harcanmış yuvayı geri verir (Pact'ın harcadığı sayılmaz).
+    ...(cmd.pact && c.yuvaTam ? { yuvaTam: pactArray({ ...c.pactSlots!, left: c.pactSlots!.left - 1 }).map((n, i) => n + Math.max(0, (c.yuvaTam?.[i] ?? 0) - (c.spellSlots[i] ?? 0))) } : {}),
   }));
   const mapEvents = (events: BattleEvent[]): BattleEvent[] => (!cmd.pact ? events
     : events.map((e) => (e.type === 'slot_spent' && e.actorId === c.id ? { ...e, pact: true as const } : e)));

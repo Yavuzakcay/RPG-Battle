@@ -649,7 +649,7 @@ export const ILKELLER: Record<string, IlkelSpec> = {
     alanlar: { enCokSeviye: N('Yuva seviyesi sınırı.', { varsayilan: 3 }),
       /** PAKET-DUZELT-155 */ okul: { tip: 'metin', not: '155 (`buyuYuvasi`): yalnız bu okulun (Divination…) slotlu büyüsünde.' },
       dusukSeviye: B('155 (`buyuYuvasi`): geri gelen yuva harcanandan en az bir seviye düşük (1. seviye slotla hiç yok); `enCokSeviye` yine sınır.') },
-    sistem: '`slot_created` olayı (Flexible Casting yolu). Hangi yuvanın harcandığı bilinmez: uygun en yüksek seviye (kısmi değil, sınır veride). 155+ `buyuYuvasi` tetiğinde `okul` ve `dusukSeviye` harcanan slotun büyüsüne ve seviyesine bakar.',
+    sistem: '`slot_created` olayı (Flexible Casting yolu). Eşyada 207+ yalnız harcanmış yuva (en yüksek uygun seviye; yoksa güç kullanılmaz, hak harcanmaz); alt sınıfta ve 206 ve altında harcanmış mı bakılmaz: uygun en yüksek seviye. 155+ `buyuYuvasi` tetiğinde `okul` ve `dusukSeviye` harcanan slotun büyüsüne ve seviyesine bakar.',
     ornek: { tur: 'yuvaGeriKazan', tetik: 'bonus', enCokSeviye: 2, kaynak: { id: 'kehanet', maliyet: 1 } },
   },
   meydanOkuma: {

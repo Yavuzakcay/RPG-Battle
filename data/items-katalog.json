@@ -3257,7 +3257,7 @@
       "metin": "1–5. seviye bir büyüyü büyü yuvası harcamadan yaparsın.",
       "durum": "kismi",
       "not": "YAKINDA-SIFIR (kural sürümü 136): büyü pili harcanmış yuvayı geri verir (yuva saklama yerine).",
-      "oyuncuNotu": "Oyunda bunun yerine bonus eylemle 5. seviye bir büyü yuvası kazanırsın."
+      "oyuncuNotu": "Oyunda bunun yerine bonus eylemle harcanmış en fazla 5. seviye bir büyü yuvanı geri kazanırsın."
      },
      {
       "ad": "Element Uyumu (1 yük, kısa dinlenme)",
@@ -7591,8 +7591,7 @@
       "ad": "Yuva Geri Kazanımı (1 yük, UD)",
       "metin": "Bonus eylemle harcanmış en fazla 5. seviye 1 büyü yuvasını geri kazanırsın.",
       "durum": "calisir",
-      "not": "GECE-KATALOG-KALAN (kural sürümü 110) ile bağlandı.",
-      "oyuncuNotu": "Oyunda harcanmış yuvaya bakılmaz: hep 5. seviye bir yuva gelir."
+      "not": "GECE-KATALOG-KALAN (kural sürümü 110) ile bağlandı."
      }
     ],
     "riskler": "Yuva Geri Kazanımı 6–9. seviye büyü yuvalarını yenilemez; Örgü Emici yalnızca büyü kaynaklı kurtarma zarlarında tetiklenir.",
@@ -16668,7 +16667,7 @@
       "metin": "Uyum hâlindeyken fazladan 1 adet 1. seviye büyü yuvası kazanırsın (uzun dinlenmede yenilenir).",
       "durum": "kismi",
       "not": "YAKINDA-SIFIR (kural sürümü 136): ek yuva yerine: ilk slotlu büyünden sonra bir 1. seviye yuva geri gelir (uzun dinlenmede bir kez).",
-      "oyuncuNotu": "Oyunda bu yuva, ilk büyü yuvanı harcadığında gelir."
+      "oyuncuNotu": "Oyunda bu yuva, harcadığın 1. seviye bir yuvanın yerine gelir."
      },
      {
       "ad": "Dehşet Yüzü",
@@ -24590,7 +24589,7 @@
       "metin": "Bonus eylemle harcanmış en fazla 6. seviye 1 büyü yuvasını (veya Warlock için 1 Pact Magic yuvasını) geri kazanırsın.",
       "durum": "kismi",
       "not": "GECE-KATALOG-KALAN (kural sürümü 110) ile bağlandı: büyü yuvası çalışır; Warlock Pact Magic yuvası ayrı seçilmez.",
-      "oyuncuNotu": "Oyunda harcanmış yuvaya bakılmaz: hep 6. seviye bir yuva gelir. Pact Magic yuvası dolmaz."
+      "oyuncuNotu": "Oyunda birden çok sınıfı olan Warlock'un Pact Magic yuvası dolmaz."
      }
     ],
     "riskler": "7–9. seviye büyü yuvalarını yenilemez; 1–6. seviye arasında harcanmış yuvan yoksa bonus eylem boşa gider.",
@@ -25272,8 +25271,7 @@
       "ad": "İç Dinginlik (1 yük, UD)",
       "metin": "Bonus eylemle harcanmış 2 Focus puanını (keşiş) ya da en fazla 2. seviye harcanmış 1 büyü yuvasını geri kazanırsın (ikisine de sahip değilsen 10 geçici can alırsın).",
       "durum": "calisir",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): üç seçenekten biri (Focus savaş başındaki sayıya dek; geçici can seçeneği Focus/yuva varken de seçilebilir).",
-      "oyuncuNotu": "Oyunda harcanmış yuvaya bakılmaz: 2. seviye bir yuva gelir."
+      "not": "YAKINDA-SIFIR (kural sürümü 136): üç seçenekten biri (Focus savaş başındaki sayıya dek; geçici can seçeneği Focus/yuva varken de seçilebilir)."
      }
     ],
     "riskler": "Focus veya yuva zaten doluysa tavanı aşmaz; 3. seviye ve üstü yuvaları yenilemez.",
@@ -32103,7 +32101,7 @@
       "metin": "Eylemle içilir. İçtiğin anda 2 tur boyunca Unconscious olursun (konsantrasyonun biter). Bu 2 tur boyunca hasar almadan veya uyandırılmadan kalırsan 2. turun sonunda uyanır, tam bir Kısa Dinlenme (Short Rest) kazanır ve 1–2. seviye harcanmış bütün büyü yuvalarını geri doldurursun.",
       "durum": "kismi",
       "not": "YAKINDA-SIFIR (kural sürümü 136): uyku sürerken tur başlarında birer 1–2. seviye yuva ve seviye kadar can (kısa dinlenmenin yerine); hasar uykuyu bozar.",
-      "oyuncuNotu": "Oyunda Kısa Dinlenme yerine, uykudaki tur başında bir 2. seviye büyü yuvası ve seviyen kadar can gelir."
+      "oyuncuNotu": "Oyunda Kısa Dinlenme yerine, uykudaki tur başında harcanmış en fazla 2. seviye bir büyü yuvan ve seviyen kadar can gelir."
      }
     ],
     "riskler": "Uyurken 5 ft içindeki saldırılar otomatik kritik vurur ve alınan herhangi bir hasar uykuyu bozarak dinlenme ödülünü tamamen iptal eder.",
@@ -34146,27 +34144,61 @@
    "name": "Marksman's Eyepatch",
    "kaynak": "katalog-1",
    "attunement": false,
-   "text": "Haydut kaptanlarının dikişli deri göz bandı. Yalnız süstür, savaşta bir etkisi yoktur.",
+   "text": "Haydut kaptanlarının dikişli deri göz bandı. Tek gözle bakan nişancı her ayrıntıyı görür, attığı da yerini bulur.",
    "weight": 0.1,
    "effects": {},
-   "gizli": true,
    "katalog": {
     "ref": "OZGUN#815",
     "tr": "Nişancı Göz Bandı",
     "nadirlik": "olagandisi",
     "tur": "aksesuar",
     "yuva": "başlık",
-    "fiyatGp": null,
-    "ozet": "Haydut kaptanlarının dikişli deri göz bandı. Yalnız süstür, savaşta bir etkisi yoktur.",
+    "fiyatGp": 450,
+    "ozet": "Haydut kaptanlarının dikişli deri göz bandı. Tek gözle bakan nişancı her ayrıntıyı görür, attığı da yerini bulur.",
     "ozellikler": [
      {
-      "ad": "Kaptanın İşareti",
-      "metin": "Haydutlar bu bandı takanı kaptan bilir.",
-      "durum": "hikaye"
+      "ad": "Tek Göz",
+      "metin": "Perception kontrollerinde avantaj alırsın.",
+      "durum": "calisir"
+     },
+     {
+      "ad": "Nişancı",
+      "metin": "Turda bir kez, menzilli silah saldırın isabet edince hedefe silahın türünde +1d4 hasar verirsin.",
+      "durum": "calisir"
      }
     ],
-    "riskler": "Savaşta bir şey kazandırmaz.",
-    "kimlerKullanamaz": "Oyuncu karakterlerine verilmez."
+    "riskler": "Yakın dövüş silahlarına ek hasar vermez.",
+    "kimlerKullanamaz": "Herkes takabilir."
+   },
+   "paket": {
+    "s136": {
+     "ozellikler": [
+      {
+       "id": "o1",
+       "ad": "Tek Göz",
+       "ilkeller": [
+        {
+         "tur": "beceriBonusu",
+         "beceriler": "perception",
+         "avantaj": true
+        }
+       ]
+      },
+      {
+       "id": "o2",
+       "ad": "Nişancı",
+       "ilkeller": [
+        {
+         "tur": "ekHasar",
+         "zar": "1d4",
+         "hasarTuru": "silah",
+         "saldiri": "menzilli",
+         "turdaBir": true
+        }
+       ]
+      }
+     ]
+    }
    }
   },
   {
@@ -34337,9 +34369,8 @@
      },
      {
       "ad": "Yuva Tazeleme (günde bir)",
-      "metin": "Bonus eylemle en çok 4. seviye bir büyü yuvanı geri kazanırsın. Uzun dinlenmede yenilenir.",
-      "durum": "calisir",
-      "oyuncuNotu": "Oyunda harcanmış yuvaya bakılmaz: hep 4. seviye bir yuva gelir."
+      "metin": "Bonus eylemle harcanmış en fazla 4. seviye 1 büyü yuvanı geri kazanırsın. Uzun dinlenmede yenilenir.",
+      "durum": "calisir"
      }
     ],
     "riskler": "Harcanmış yuvan yokken kullanılamaz; 5. ve üstü seviye yuvaları geri getirmez.",

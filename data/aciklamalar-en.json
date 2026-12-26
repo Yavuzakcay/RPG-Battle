@@ -574,7 +574,7 @@
   "kanabo": "The heavy iron-studded club of the oni. A +1 magic weapon; once per turn when you hit, the target must succeed on a DC 14 Strength save or have the Prone condition.",
   "khopesh": "The curved bronze sword of mummy lords. A +2 magic weapon; a hit deals an extra 1d6 Necrotic damage, and the target can't regain Hit Points until the end of your next turn.",
   "lich-crown": "A lich's crown set with cold blue gems. You gain a +2 bonus to spell attack rolls and spell save DC and have Resistance to Necrotic damage. Once per day, when you would drop to 0 Hit Points, you drop to 1 Hit Point instead.",
-  "marksmans-eyepatch": "The stitched leather eyepatch of a bandit captain. It is only an ornament and has no effect in battle.",
+  "marksmans-eyepatch": "The stitched leather eyepatch of a bandit captain. You have Advantage on Perception checks, and once per turn when you hit with a ranged weapon attack, you deal an extra 1d4 damage of the weapon's type.",
   "pharaohs-nemes": "A pharaoh's headdress of gold and deep blue stripes. You are immune to the Frightened condition. Once per day, as an action, a creature within 60 ft must succeed on a DC 15 Wisdom save or be Frightened for 1 minute, repeating the save at the end of each of its turns.",
   "roped-harpoon": "A barbed harpoon tied to a rope. A +1 magic weapon; when you hit a Large or smaller creature, you pull it up to 15 ft straight toward you.",
   "salamander-spear": "A salamander's spear whose tip never stops burning. A +1 magic weapon; a hit deals an extra 1d6 Fire damage, and it sheds Bright Light in a 10 ft radius and Dim Light for an additional 10 ft.",
