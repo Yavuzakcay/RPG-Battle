@@ -40,7 +40,7 @@ export type DamageEffect =
   /** KARAR101 (sürüm 101+, SRD Knocking Out): saldıran 0 HP yerine 1 HP + Unconscious seçti. */
   | { kind: 'knocked_out'; by: string }
   /** KARAR101 (sürüm 101+): Stone's Endurance (her hasarda tepki): zar + CON kadar azaltma. */
-  | { kind: 'stone_endurance'; reactionId: string; name: string; roll: number; amount: number; resource?: string }
+  | { kind: 'stone_endurance'; reactionId: string; name: string; roll: number; amount: number; resource?: string; /** METIN-DUZELT PR G (212): azaltılan hasarın türü. */ damageType?: string }
   /** Kuyruk 19: emilen hasar (iyileşme) ve hasar türüne bağlı canavar tepkisi (Freeze, Aversion to Fire, Hydra ateşi). */
   | { kind: 'absorbed'; amount: number }
   | { kind: 'trait_fx'; name: string; effect: Partial<ActiveEffect>; headsFire?: boolean }
@@ -96,6 +96,8 @@ export interface ActiveEffect {
   e209?: import('./etki209').Etki209;
   /** Görev METIN-DUZELT PR H (211+ eşya verisi): eşya güçlerinin hedefe, türe ve yakınlığa bağlı parçaları (`etki211.ts`). */
   e211?: import('./etki211').Etki211;
+  /** Görev METIN-DUZELT PR G (212 eşya verisi, Siperli Saplama): alınan ilk silah darbesinde biter. */
+  e212?: { ilkDarbe?: true };
   /** Kuyruk K54 (sürüm 25): hareketi fırsat saldırısı doğurmaz (Çevik Yaşlı). */
   noProvoke?: boolean;
   /** Kuyruk K54b (sürüm 27): zor zemin ve zemin (yüzey) hasarı yok sayılır (Kuşbakışı Plan; `groundWard.ts`). */

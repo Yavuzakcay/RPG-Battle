@@ -1243,7 +1243,7 @@ function castSpell(state: BattleState, actor: Combatant, cmd: CastCommand, spell
       const mode = combineModes(elusiveFilter(t, sources));
       // Görev YAKINDA-SIFIR Tur 5 (136+): eliksir kritik eşiği büyü saldırısında da (`pkCritOn`, eliksir etkisi).
       const crit136 = yakindaOn(current) ? Math.min(20, ...(actor.effects ?? []).filter((e) => e.eliksir136).map((e) => e.pkCritOn ?? 20)) : 20;
-      const attackInput = { attackBonus: (actor.spellAttack ?? 0) + (esyaKip?.bonus ?? 0), targetAc: effectiveAc(current, t) + cover, mode, damage: expr, autoCritical: isAutoCritical(t.conditions, near5(t)), extra: [...attackDice(actor), ...hedefEkZarlari(current, actor, dT)], ...(crit136 < 20 ? { critOn: crit136 } : {}) };
+      const attackInput = { attackBonus: (actor.spellAttack ?? 0) + (esyaKip?.bonus ?? 0), targetAc: effectiveAc(current, t) + cover, mode, damage: expr, autoCritical: isAutoCritical(t.conditions, near5(t)), extra: [...attackDice(actor), ...hedefEkZarlari(current, actor, dT, { spell: true })], ...(crit136 < 20 ? { critOn: crit136 } : {}) };
       // Görev YZ-HIZ: yapay zekâ yalnız geçerliliği ve kipi soruyorsa zar atılmaz (`yzSuzgec.ts`).
       if (saldiriSuzuldu({ targetId: t.id, mode, cover: cover === 2 || cover === 5 ? cover : 0, autoMiss: false, damageType: m.damageType ?? '' }, r === 0 && !redirected?.events.length)) return fail(SUZULDU);
       let res = resolveAttack(attackInput, rollTag(rng, { by: actor.id }));
@@ -1290,7 +1290,7 @@ function castSpell(state: BattleState, actor: Combatant, cmd: CastCommand, spell
       if (esyaEk?.extras.length) bonus = { ...bonus, extras: [...bonus.extras, ...esyaEk.extras] };
       const ac = effectiveAc(current, t) + cover;
       // Hedefin isabet tepkisi (Shield, Parry, Uncanny Dodge; Görev R1).
-      const hr = res.hit ? hitReactions(current, {
+      const hr = res.hit ? hitReactions(current, { spell: true,
         attacker: actor, target: dT, label: spell.name, total: res.total, ac, critical: res.critical, melee: !rangedSpell, ranged: rangedSpell,
         damage: adj.amount + bonus.extras.reduce((n, x) => n + x.applied, 0), damageType: m.damageType ?? '',
       }, rng) : null;
@@ -1312,7 +1312,9 @@ function castSpell(state: BattleState, actor: Combatant, cmd: CastCommand, spell
       const total = hit ? hr?.damage ?? 0 : miss?.amount ?? 0;
       if (hr?.events.length) { events.push(...hr.events); current = applyEvents(current, hr.events); }
       if (miss?.events.length) { events.push(...miss.events); current = applyEvents(current, miss.events); }
-      const fx = damageEffects(dT, total, m.damageType ?? '', hit && res.critical, rng, t.sakatlikOn && hit ? dominantType([{ amount: adj.amount, type: m.damageType }, ...bonus.extras.map((x) => ({ amount: x.applied, type: x.type }))]) : undefined, miss ? tekParca(miss.raw, miss.amount, m.damageType) : vurusParcalari(raw, adj.amount, m.damageType, bonus.extras));
+      // METIN-DUZELT PR G (212 verisi, Ayna Yansıtması): isabette kullanılan tepki hasarda bir kez daha sorulmaz.
+      const ayna = !!hr?.events.length && !!dT.reactions?.some((q) => q.buyu);
+      const fx = damageEffects(ayna ? { ...dT, economy: { ...dT.economy, reaction: true } } : dT, total, m.damageType ?? '', hit && res.critical, rng, t.sakatlikOn && hit ? dominantType([{ amount: adj.amount, type: m.damageType }, ...bonus.extras.map((x) => ({ amount: x.applied, type: x.type }))]) : undefined, miss ? tekParca(miss.raw, miss.amount, m.damageType) : vurusParcalari(raw, adj.amount, m.damageType, bonus.extras));
       ev = {
         type: 'attack_resolved', actorId: actor.id, targetId: t.id, label: spell.name, mode,
         reasons: sources.map((s) => s.reason), d20: res.d20.rolls, natural: res.d20.kept, total: res.total,

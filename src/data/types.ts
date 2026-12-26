@@ -970,6 +970,8 @@ export interface ReactionMechanic {
   /** Kuyruk 19: Ink Cloud: küp kenarı (ft) ve tetik (tur sonu yakında / hasar). */
   sizeFt?: number;
   on?: 'turnEnd' | 'damaged';
+  /** Görev METIN-DUZELT PR G (212): yalnız büyü saldırısında (`buyu`), `menzilFt` içindeki saldırana; AC tutmazsa hasar yarıya (`yariya`). */
+  buyu?: boolean; menzilFt?: number; yariya?: boolean;
   /** Yalnızca yakın dövüş (`melee`) ya da menzilli (`ranged`) saldırıda. */
   melee?: boolean;
   ranged?: boolean;
@@ -1108,6 +1110,8 @@ export interface Item {
    * Relic). Karakterde yuvası `muhurYuva` (silah/zırh/tılsım; yoksa tılsım), etkisi `src/rules/sigilSlot.ts`.
    */
   muhur?: 'tas' | 'efsun';
+  /** Görev METIN-DUZELT PR G (212+): kalkan tek elli savaş silahı da sayılır (`battle/weapons.ts` `kalkanSilahlari`). */
+  kalkanSilah?: { zar: string; ek: number; tur: string };
   /** Görev METIN-DUZELT PR H (211+): taşıyanın seçtiği `adet` türe direnç (karakterde `esyaDirenc`; `src/rules/esyaDirenc.ts`). */
   direncSecimi?: { adet: number; turler: string[] };
   /** Tur 5 (136): mühür çerçevesi (Mounting of Power, Mystical Mounting): bir Mühür Taşına geçirilir (`muhurCerceve`), o taşın yuvasıyla çalışır. */

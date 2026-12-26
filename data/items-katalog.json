@@ -8428,9 +8428,12 @@
      {
       "ad": "Son Hüküm (Tek Kullanım)",
       "metin": "Bir saldırı isabet ettiğinde kılıcın mührünü kırmayı seçebilirsin; saldırı otomatik olarak kritik vuruşa dönüşür ve ek 6d8 kuvvet hasarı verir (dirençleri yok sayar). Bu darbenin hemen ardından kılıç paramparça olur ve bir daha kullanılamaz.",
-      "durum": "kismi",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): mühür kırılınca isabet kritik yerine silah zarı kadar ek hasar; yük bir daha dolmaz (kılıç kırılmaz, gücü tükenir).",
-      "oyuncuNotu": "Oyunda isabet kritiğe dönmez: 6d8 kuvvetin yanına silahın 2d6'sı bir kez daha eklenir ve dirençler yine işler. Güç bir kez kullanılır, kılıç kırılmaz."
+      "durum": "calisir",
+      "not": "YAKINDA-SIFIR (kural sürümü 136): mühür kırılınca isabet kritik yerine silah zarı kadar ek hasar; yük bir daha dolmaz (kılıç kırılmaz, gücü tükenir). METIN-DUZELT PR G (kural sürümü 212): isabet kritiğe döner, 6d8 kuvvet dirençsiz, kılıç kırılır (`kritikYap`).",
+      "en": {
+       "ad": "Final Judgment (Single Use)",
+       "metin": "When you hit with an attack, you can choose to break the seal on the sword. The attack automatically becomes a Critical Hit and deals an extra 6d8 Force damage (ignoring Resistance). Right after this blow the sword shatters and can never be used again."
+      }
      }
     ],
     "riskler": "Son Hüküm tetiklendiğinde efsanevi kılıç kalıcı olarak kırılır ve tamir edilemez; yalnızca kritik boss savaşlarında kullanılmalıdır.",
@@ -8458,13 +8461,27 @@
           "id": "y",
           "maliyet": 1
          },
-         "turdaBir": true
+         "turdaBir": true,
+         "surumMax": 211
         },
         {
          "tur": "ekHasar",
          "zar": "2d6",
          "hasarTuru": "silah",
-         "bagli": true
+         "bagli": true,
+         "surumMax": 211
+        },
+        {
+         "tur": "kritikYap",
+         "saldiri": "silah",
+         "ekZar": "6d8",
+         "ekTur": "force",
+         "kirar": true,
+         "kaynak": {
+          "id": "y",
+          "maliyet": 1
+         },
+         "surumMin": 212
         }
        ]
       }
@@ -9695,9 +9712,12 @@
      {
       "ad": "Çelik Dansı (2 yük, UD 1d2)",
       "metin": "Eylemle 1 yük harcayarak fırsat saldırısı tetiklemeden 20 ft içindeki boş bir altıgene sıçrarsın; yolunun 5 ft içindeki en fazla 4 düşmana (aynı hedefe en fazla iki kez) toplam 4 ayrı silah saldırı zarı atarsın, isabet eden her kesim 1d8 + 3 kesici hasarı verir ve hedef DC 16 CON geçemezse 1 tur 1d4 kanama alır.",
-      "durum": "kismi",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): sıçrama ışınlanma; varışta erişimdeki her düşmana birer saldırı (dört kesim sınırı yok), kanama bitişik düşmanlara kurtulmalı.",
-      "oyuncuNotu": "Oyunda 20 ft ışınlanırsın ve yalnız vardığın yerin 5 ft çevresindeki her düşmana birer saldırı yaparsın."
+      "durum": "calisir",
+      "not": "YAKINDA-SIFIR (kural sürümü 136): sıçrama ışınlanma; varışta erişimdeki her düşmana birer saldırı (dört kesim sınırı yok), kanama bitişik düşmanlara kurtulmalı. METIN-DUZELT PR G (kural sürümü 212): yolun iki yanındaki düşmanlara en çok dört kesim (`sicrayisSaldirisi`).",
+      "en": {
+       "ad": "Dance of Steel (2 charges, LR 1d2)",
+       "metin": "As an action, you expend 1 charge and leap to an empty hex within 20 feet without provoking Opportunity Attacks. You make 4 separate weapon attacks against up to 4 enemies within 5 feet of your path (no more than two against the same target). Each cut that hits deals 1d8 + 3 Slashing damage, and the target must succeed on a DC 16 Constitution saving throw or bleed for 1d4 damage for 1 round."
+      }
      }
     ],
     "kimlerKullanamaz": "Uyum yapmayan karakter Çelik Dansı gücünü açamaz; Martial silah yetkinliği olmayan yetkinlik bonusunu ekleyemez."
@@ -9723,13 +9743,15 @@
          "kaynak": {
           "id": "y",
           "maliyet": 1
-         }
+         },
+         "surumMax": 211
         },
         {
          "tur": "ekSaldiri",
          "tetik": "eylem",
          "hedef": "dusmanlar",
-         "menzilFt": 5
+         "menzilFt": 5,
+         "surumMax": 211
         },
         {
          "tur": "surekliHasar",
@@ -9741,7 +9763,32 @@
          "save": {
           "yetenek": "con",
           "dc": 16
-         }
+         },
+         "surumMax": 211
+        },
+        {
+         "tur": "sicrayisSaldirisi",
+         "tetik": "eylem",
+         "mesafeFt": 20,
+         "menzilFt": 5,
+         "enCok": 4,
+         "hedefBasi": 2,
+         "isabette": {
+          "tur": "surekliHasar",
+          "hedef": "vurulan",
+          "zar": "1d4",
+          "hasarTuru": "slashing",
+          "sure": 1,
+          "save": {
+           "yetenek": "con",
+           "dc": 16
+          }
+         },
+         "kaynak": {
+          "id": "y",
+          "maliyet": 1
+         },
+         "surumMin": 212
         }
        ]
       },
@@ -10956,9 +11003,12 @@
      {
       "ad": "Kızgın Hücum (2 yük, UD 1d2)",
       "metin": "Eylemle düz bir hatta 20 ft ileri koşarsın (geçtiğin altıgenler 2 tur alev yüzeyi olur); yolundaki ilk Large veya küçük düşmanı önüne katıp seninle birlikte son altıgene kadar sürüklersin (DC 15 STR kurtarma zarı engeller). Sürüklenen hedef sonda 3d6 ezici hasarı, 2d6 ateş hasarı alır ve Prone olur.",
-      "durum": "kismi",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): koşu ve sürükleme yok; çizgideki düşmanlar kurtulmayı geçemezse hasar alır ve yere serilir, çizgi alev yüzeyi olur.",
-      "oyuncuNotu": "Oyunda koşu ve sürükleme yok: önündeki 20 ft'lik çizgideki her düşman DC 15 STR atar, tutmayan iki hasarı da alır ve Prone olur."
+      "durum": "calisir",
+      "not": "YAKINDA-SIFIR (kural sürümü 136): koşu ve sürükleme yok; çizgideki düşmanlar kurtulmayı geçemezse hasar alır ve yere serilir, çizgi alev yüzeyi olur. METIN-DUZELT PR G (kural sürümü 212): koşu ve sürükleme (`hucum`).",
+      "en": {
+       "ad": "Blazing Charge (2 charges, LR 1d2)",
+       "metin": "As an action, you run 20 feet in a straight line, and the hexes you pass become a fire surface for 2 rounds. The first Large or smaller enemy in your path must succeed on a DC 15 Strength saving throw or be dragged with you to the last hex, where it takes 3d6 Bludgeoning damage and 2d6 Fire damage and has the Prone condition."
+      }
      }
     ],
     "riskler": "12 lb ağırlığı yüksektir; STR 13 altında dezavantaj verir ve Huge/Gargantuan düşmanlar sürüklenemez.",
@@ -11005,7 +11055,38 @@
          "kaynak": {
           "id": "y",
           "maliyet": 1
-         }
+         },
+         "surumMax": 211
+        },
+        {
+         "tur": "hucum",
+         "tetik": "eylem",
+         "mesafeFt": 20,
+         "boyutSiniri": "L",
+         "save": {
+          "yetenek": "str",
+          "dc": 15
+         },
+         "hasarlar": [
+          {
+           "zar": "3d6",
+           "hasarTuru": "bludgeoning"
+          },
+          {
+           "zar": "2d6",
+           "hasarTuru": "fire"
+          }
+         ],
+         "yereSer": true,
+         "yuzey": {
+          "yuzey": "fire",
+          "sure": 2
+         },
+         "kaynak": {
+          "id": "y",
+          "maliyet": 1
+         },
+         "surumMin": 212
         }
        ]
       }
@@ -17236,16 +17317,22 @@
      {
       "ad": "Kalkan",
       "metin": "Kalkan yuvasında kalkanın kendi +2'sine ek olarak +2 AC sağlar (toplam +4) ve aynı zamanda tek elli savaş silahı olarak kullanılır (1d8 + 2 delici hasarı, STR veya DEX seçilebilir).",
-      "durum": "kismi",
-      "not": "kalkan +2 AC çalışır (K8); kalkanla silah saldırısı (1d8 + 2 delici, STR/DEX, Vex) kancası yok, en yakın SRD silahı Rapier",
-      "oyuncuNotu": "Oyunda yalnız AC verir; kalkanla silah saldırısı yapılamaz."
+      "durum": "calisir",
+      "not": "kalkan +2 AC çalışır (K8); kalkanla silah saldırısı (1d8 + 2 delici, STR/DEX, Vex) kancası yok, en yakın SRD silahı Rapier METIN-DUZELT PR G (kural sürümü 212): kalkanla silah saldırısı (`kalkanSilah`).",
+      "en": {
+       "ad": "Shield",
+       "metin": "While held as your Shield, it gives +2 AC on top of the Shield's own +2 (+4 in total). It also counts as a one-handed Martial weapon (1d8 + 2 Piercing damage, using your choice of Strength or Dexterity)."
+      }
      },
      {
       "ad": "Siperli Saplama",
       "metin": "Bu kalkanla Attack eyleminde saldırı yaptığında bir sonraki turunun başına kadar aldığın ilk silah darbesinin hasarı 4 puan azalır.",
-      "durum": "kismi",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): kalkanla saldırı isabet edince sonraki turunun başına dek her silah darbesi 4 azalır (yalnız ilki değil).",
-      "oyuncuNotu": "Oyunda elindeki silahın isabeti yeter; sonraki turunun başına dek her ezici, delici ya da kesici darbe 4 azalır, yalnız ilki değil."
+      "durum": "calisir",
+      "not": "YAKINDA-SIFIR (kural sürümü 136): kalkanla saldırı isabet edince sonraki turunun başına dek her silah darbesi 4 azalır (yalnız ilki değil). METIN-DUZELT PR G (kural sürümü 212): yalnız kalkanla saldırınca ve yalnız ilk silah darbesi (`ilkDarbe`).",
+      "en": {
+       "ad": "Guarded Thrust",
+       "metin": "When you attack with this shield as part of the Attack action, the damage of the first weapon hit you take before the start of your next turn is reduced by 4."
+      }
      }
     ],
     "hasar": "1d8 + 2 delici",
@@ -17264,7 +17351,8 @@
          "tur": "bicim",
          "tetik": "isabet",
          "id": "piercing-siper",
-         "sure": 1
+         "sure": 1,
+         "surumMax": 211
         },
         {
          "tur": "direnc",
@@ -17277,12 +17365,29 @@
          ],
          "kosul": [
           "bicim:piercing-siper"
-         ]
+         ],
+         "surumMax": 211
+        },
+        {
+         "tur": "ilkDarbe",
+         "kalkan": "piercing-knight-shield",
+         "miktar": 4,
+         "turler": [
+          "bludgeoning",
+          "piercing",
+          "slashing"
+         ],
+         "surumMin": 212
         }
        ]
       }
      ]
     }
+   },
+   "kalkanSilah": {
+    "zar": "1d8",
+    "ek": 2,
+    "tur": "piercing"
    }
   },
   {
@@ -17315,9 +17420,12 @@
      {
       "ad": "Ayna Yansıtması (3 yük, UD 1d3)",
       "metin": "60 ft içinden seni hedef alan bir menzilli büyü saldırısı yapıldığında veya bir büyü hasarı aldığında tepkiyle 1 yük harcarsın; o büyüden aldığın hasar yarıya iner (menzilli büyü saldırısıysa +4 AC kazanırsın) ve büyücüye anında 3d8 ışıltı hasarı veren bir geri tepme ışını fırlatırsın (DC 16 DEX kurtarma zarı geçerse yarı hasar).",
-      "durum": "kismi",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): tepkiyle aldığın hasar yarıya iner (yalnız büyü değil her hasarda); geri tepme ışını ve +4 AC yok.",
-      "oyuncuNotu": "Oyunda tepki yalnız büyüyü değil her hasarı yarıya indirir; +4 AC ve geri tepme ışını yok."
+      "durum": "calisir",
+      "not": "YAKINDA-SIFIR (kural sürümü 136): tepkiyle aldığın hasar yarıya iner (yalnız büyü değil her hasarda); geri tepme ışını ve +4 AC yok. METIN-DUZELT PR G (kural sürümü 212): yalnız 60 ft içindeki büyüden; +4 AC, yarı hasar ve geri tepme ışını (`buyuyeKarsi`, `buyudan`, `sonra.isin`).",
+      "en": {
+       "ad": "Mirror Reflection (3 charges, LR 1d3)",
+       "metin": "When a ranged spell attack from within 60 feet targets you, or you take damage from a spell, you can take a Reaction and expend 1 charge. The damage you take from that spell is halved (and you gain +4 AC against a ranged spell attack), and you fire a recoil beam at the caster that deals 3d8 Radiant damage (DC 16 Dexterity saving throw for half)."
+      }
      }
     ],
     "riskler": "10 lb ağırlığı ağırdır; tepki hakkını harcadığından o tur fırsat saldırısı yapılamaz ve 60 ft ötesindeki büyücülere ışın ulaşmaz.",
@@ -17344,7 +17452,57 @@
          "kaynak": {
           "id": "y",
           "maliyet": 1
-         }
+         },
+         "surumMax": 211
+        },
+        {
+         "tur": "tepki",
+         "olay": "banaIsabet",
+         "etki": "acBonusu",
+         "miktar": 4,
+         "saldiri": "menzilli",
+         "buyuyeKarsi": true,
+         "yariyaDa": true,
+         "menzilFt": 60,
+         "sonra": {
+          "isin": {
+           "zar": "3d8",
+           "hasarTuru": "radiant",
+           "save": {
+            "yetenek": "dex",
+            "dc": 16,
+            "yari": true
+           }
+          }
+         },
+         "kaynak": {
+          "id": "y",
+          "maliyet": 1
+         },
+         "surumMin": 212
+        },
+        {
+         "tur": "tepki",
+         "olay": "hasarAlinca",
+         "etki": "yariya",
+         "buyudan": true,
+         "menzilFt": 60,
+         "sonra": {
+          "isin": {
+           "zar": "3d8",
+           "hasarTuru": "radiant",
+           "save": {
+            "yetenek": "dex",
+            "dc": 16,
+            "yari": true
+           }
+          }
+         },
+         "kaynak": {
+          "id": "y",
+          "maliyet": 1
+         },
+         "surumMin": 212
         }
        ]
       }
@@ -17897,9 +18055,12 @@
      {
       "ad": "Dikenli Temas",
       "metin": "Kendi turunda Dash yaptığında veya bir düşmana başarılı Shove/Grapple uyguladığında, 5 ft bitişiğinden geçtiğin veya temas ettiğin her düşman turda en fazla bir kez 1d6 delici hasarı alır (save yok; konsantrasyon kurtarması tetikler).",
-      "durum": "kismi",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): Dash yapınca o an bitişiğindeki düşmanlar 1d6 delici alır; yol boyunca geçilen düşmanlar ve Shove/Grapple tetiği yok. METIN-DUZELT PR D (kural sürümü 205): bağlandı.",
-      "oyuncuNotu": "Oyunda Dash, Shove ve Grapple turda birer kez işler; Dash yaptığında yalnız o an bitişiğindeki düşmanlar hasar alır."
+      "durum": "calisir",
+      "not": "YAKINDA-SIFIR (kural sürümü 136): Dash yapınca o an bitişiğindeki düşmanlar 1d6 delici alır; yol boyunca geçilen düşmanlar ve Shove/Grapple tetiği yok. METIN-DUZELT PR D (kural sürümü 205): bağlandı. METIN-DUZELT PR G (kural sürümü 212): Dash ile yol boyunca geçilen her düşman; Dash, Shove ve Grapple düşman başına turda tek hak (`temas`).",
+      "en": {
+       "ad": "Thorny Touch",
+       "metin": "When you Dash on your turn, or successfully Shove or Grapple an enemy, each enemy you pass within 5 feet of or touch takes 1d6 Piercing damage, no more than once per turn (no save; it triggers a Concentration saving throw)."
+      }
      }
     ],
     "riskler": "Düşmanların bitişiğinden Dash ile geçmek Disengage yoksa fırsat saldırısı riski doğurur.",
@@ -17918,7 +18079,8 @@
          "hedef": "bitisikDusmanlar",
          "zar": "1d6",
          "hasarTuru": "piercing",
-         "turdaBir": true
+         "turdaBir": true,
+         "surumMax": 211
         },
         {
          "tur": "hasar",
@@ -17928,7 +18090,8 @@
          "hasarTuru": "piercing",
          "turdaBir": true,
          "olayKaynagi": "shove",
-         "surumMin": 205
+         "surumMin": 205,
+         "surumMax": 211
         },
         {
          "tur": "hasar",
@@ -17941,7 +18104,15 @@
          "kosul": [
           "hedefDurum:Grappled"
          ],
-         "surumMin": 205
+         "surumMin": 205,
+         "surumMax": 211
+        },
+        {
+         "tur": "hasar",
+         "tetik": "temas",
+         "zar": "1d6",
+         "hasarTuru": "piercing",
+         "surumMin": 212
         }
        ]
       }
@@ -19379,9 +19550,12 @@
      {
       "ad": "Kaya Yankısı",
       "metin": "Taşın Dayanıklılığı veya tepkiyle hasar azaltan bir yetenek kullandığında azalttığın zar +1d12 artar (Taş Golyatında 2d12 + CON) ve emdiğin hasarın yarısı (aşağı yuvarlanır) 5 ft içindeki saldırgana gürültü hasarı olarak geri çarpar.",
-      "durum": "kismi",
-      "not": "BOSS-ESYA-KANCA (113): her hasarda azaltma tepkisinde (Stone's Endurance ve paket hasarAlinca) zara +1d12 (Taş Golyatında 1d12 + CON + 1d12 = 2d12 + CON) ve azaltılanın yarısı 5 ft içindeki saldırgana gürültü. ⚠ isabet tepkileri (Uncanny Dodge, Deflect Attacks) kapsam dışı.",
-      "oyuncuNotu": "Oyunda Stone's Endurance gibi hasar azaltan tepkilerde işler; Uncanny Dodge ve Deflect Attacks saymaz."
+      "durum": "calisir",
+      "not": "BOSS-ESYA-KANCA (113): her hasarda azaltma tepkisinde (Stone's Endurance ve paket hasarAlinca) zara +1d12 (Taş Golyatında 1d12 + CON + 1d12 = 2d12 + CON) ve azaltılanın yarısı 5 ft içindeki saldırgana gürültü. ⚠ isabet tepkileri (Uncanny Dodge, Deflect Attacks) kapsam dışı. METIN-DUZELT PR G (kural sürümü 212): Uncanny Dodge, Deflect Attacks gibi isabet tepkileri de sayılır.",
+      "en": {
+       "ad": "Rock Echo",
+       "metin": "When you use Stone's Endurance or another ability that reduces damage with a Reaction, the amount you reduce increases by 1d12 (2d12 + Constitution for a Stone Goliath), and half of the damage you absorbed (round down) strikes the attacker as Thunder damage if it is within 5 feet of you."
+      }
      },
      {
       "ad": "Yıkılmaz Duruş",
@@ -20953,9 +21127,12 @@
      {
       "ad": "Element Emme (2 yük, UD 1d2)",
       "metin": "Asit, ateş, soğuk, yıldırım veya gürültü hasarı aldığında tepkiyle 1 yük harcayarak o darbenin hasarını yarıya indirirsin (o türe direnç); bir sonraki turunun sonuna kadar yapacağın ilk isabetli saldırıya +1d6 o elementten hasar eklenir.",
-      "durum": "kismi",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): tepkiyle element hasarını yarıya indirir; sonraki isabete +1d6 element yok.",
-      "oyuncuNotu": "Oyunda yalnız hasar yarıya iner; sonraki isabete +1d6 eklenmez."
+      "durum": "calisir",
+      "not": "YAKINDA-SIFIR (kural sürümü 136): tepkiyle element hasarını yarıya indirir; sonraki isabete +1d6 element yok. METIN-DUZELT PR G (kural sürümü 212): sonraki isabete +1d6 emilen element (`sonra.isabetEk`).",
+      "en": {
+       "ad": "Absorb Elements (2 charges, LR 1d2)",
+       "metin": "When you take Acid, Fire, Cold, Lightning, or Thunder damage, you can take a Reaction and expend 1 charge to halve the damage of that blow (Resistance to that type). The first attack you hit with before the end of your next turn deals an extra 1d6 damage of that type."
+      }
      }
     ],
     "riskler": "Element Emme tepki hakkını harcadığı için o tur Shield veya Counterspell yapılamaz; fiziksel ve nekrotik/psişik hasarlara işlemez.",
@@ -20989,7 +21166,28 @@
          "kaynak": {
           "id": "y",
           "maliyet": 1
-         }
+         },
+         "surumMax": 211
+        },
+        {
+         "tur": "tepki",
+         "olay": "hasarAlinca",
+         "etki": "yariya",
+         "turler": [
+          "acid",
+          "fire",
+          "cold",
+          "lightning",
+          "thunder"
+         ],
+         "sonra": {
+          "isabetEk": "1d6"
+         },
+         "kaynak": {
+          "id": "y",
+          "maliyet": 1
+         },
+         "surumMin": 212
         }
        ]
       }
@@ -21395,9 +21593,12 @@
      {
       "ad": "Buhar Kaçışı (1 yük, KD)",
       "metin": "Bir saldırı sana isabet ettiğinde tepkiyle bu saldırıya karşı +2 AC kazanır ve 5 ft çevrende 2 tur süren buhar yüzeyi (yoğun örtü) oluşturursun.",
-      "durum": "kismi",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): tepkiyle bu saldırıya +2 AC; buhar bulutu oluşmaz.",
-      "oyuncuNotu": "Oyunda yalnız +2 AC var; buhar çıkmaz."
+      "durum": "calisir",
+      "not": "YAKINDA-SIFIR (kural sürümü 136): tepkiyle bu saldırıya +2 AC; buhar bulutu oluşmaz. METIN-DUZELT PR G (kural sürümü 212): buhar yüzeyi (`sonra.yuzey`).",
+      "en": {
+       "ad": "Steam Escape (1 charge, SR)",
+       "metin": "When an attack hits you, you can take a Reaction to gain +2 AC against that attack and create a steam surface (Heavily Obscured) within 5 feet of you that lasts 2 rounds."
+      }
      }
     ],
     "riskler": "+2 AC kritik vuruşları ıskaya çeviremez; oluşan buhar senin de uzağı görmeni kısıtlar.",
@@ -21424,7 +21625,26 @@
          "kaynak": {
           "id": "y",
           "maliyet": 1
-         }
+         },
+         "surumMax": 211
+        },
+        {
+         "tur": "tepki",
+         "olay": "banaIsabet",
+         "etki": "acBonusu",
+         "miktar": 2,
+         "sonra": {
+          "yuzey": {
+           "yuzey": "steam",
+           "yaricapFt": 5,
+           "sure": 2
+          }
+         },
+         "kaynak": {
+          "id": "y",
+          "maliyet": 1
+         },
+         "surumMin": 212
         }
        ]
       }
@@ -21680,9 +21900,12 @@
      {
       "ad": "Konum Kaydır (2 yük, UD 1d2)",
       "metin": "Eylemle 1 yük harcayarak 30 ft içinde görebildiğin bir yaratığı seçersin. Gönüllü bir dost ya da DC 15 WIS kurtarma zarını geçemeyen bir düşman, seçtiğin noktadan 20 ft içindeki görebildiğin boş bir altıgene ışınlanır (fırsat saldırısı tetiklemez; varış altıgeninin zemin ve yüzey kuralları işler).",
-      "durum": "kismi",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): başka yaratık yerine kendini 20 ft ışınlarsın.",
-      "oyuncuNotu": "Oyunda başka bir yaratığı değil kendini 20 ft ışınlarsın."
+      "durum": "calisir",
+      "not": "YAKINDA-SIFIR (kural sürümü 136): başka yaratık yerine kendini 20 ft ışınlarsın. METIN-DUZELT PR G (kural sürümü 212): seçilen yaratık ışınlanır (`isinlan.baskasi`).",
+      "en": {
+       "ad": "Shift Position (2 charges, LR 1d2)",
+       "metin": "As an action, you expend 1 charge and choose a creature you can see within 30 feet. A willing ally, or an enemy that fails a DC 15 Wisdom saving throw, teleports to an empty hex of your choice that you can see within 20 feet of it (no Opportunity Attacks; the terrain and surface of the destination apply)."
+      }
      }
     ],
     "riskler": "Invisible yaratıklar ve görüş dışındaki boş altıgenler hedeflenemez; düşman kurtarma zarını geçerse yük harcanır.",
@@ -21709,7 +21932,24 @@
          "kaynak": {
           "id": "y",
           "maliyet": 1
-         }
+         },
+         "surumMax": 211
+        },
+        {
+         "tur": "isinlan",
+         "tetik": "eylem",
+         "baskasi": true,
+         "menzilFt": 30,
+         "mesafeFt": 20,
+         "save": {
+          "yetenek": "wis",
+          "dc": 15
+         },
+         "kaynak": {
+          "id": "y",
+          "maliyet": 1
+         },
+         "surumMin": 212
         }
        ]
       }
@@ -23838,9 +24078,12 @@
      {
       "ad": "İnfaz Mührü (1 yük, UD)",
       "metin": "Savaşta bir düşmanı 0 HP'ye düşürdüğünde yüzük uyanır; sonraki 3 tur içinde yaptığın bir saldırı zarı isabet ettiğinde (doğal 1 hariç) yükü harcayarak o isabeti kritik vuruşa çevirebilirsin.",
-      "durum": "kismi",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): bir düşmanı düşürünce dolar; sonraki isabetinin hasar zarları bir kez daha eklenir (kritik hasarı; kritiğe bağlı diğer etkiler yok, 3 tur sınırı yerine savaş sonuna dek).",
-      "oyuncuNotu": "Oyunda isabet kritiğe dönmez, hasar zarları bir kez daha eklenir. Hak savaş sonuna dek bekler."
+      "durum": "calisir",
+      "not": "YAKINDA-SIFIR (kural sürümü 136): bir düşmanı düşürünce dolar; sonraki isabetinin hasar zarları bir kez daha eklenir (kritik hasarı; kritiğe bağlı diğer etkiler yok, 3 tur sınırı yerine savaş sonuna dek). METIN-DUZELT PR G (kural sürümü 212): isabet kritiğe döner, 3 tur sınırı (`kritikYap`).",
+      "en": {
+       "ad": "Execution Seal (1 charge, LR)",
+       "metin": "When you reduce an enemy to 0 Hit Points in battle, the ring awakens. Within the next 3 rounds, when an attack roll you make hits (other than a natural 1), you can expend the charge to turn that hit into a Critical Hit."
+      }
      }
     ],
     "riskler": "Öldürmeden sonra 3 tur içinde kullanılmazsa uyanış söner; yalnızca isabet eden saldırı zarlarında (kurtarma zarlı büyülerde değil) çalışır.",
@@ -23857,7 +24100,8 @@
          "tur": "kaynak",
          "id": "y",
          "sayi": 1,
-         "yenilenme": "depo"
+         "yenilenme": "depo",
+         "surumMax": 211
         },
         {
          "tur": "kaynakYenile",
@@ -23866,7 +24110,8 @@
           "id": "y",
           "maliyet": 1
          },
-         "enCok": 1
+         "enCok": 1,
+         "surumMax": 211
         },
         {
          "tur": "zarDegistir",
@@ -23876,7 +24121,34 @@
           "id": "y",
           "maliyet": 1
          },
-         "saldiri": "hepsi"
+         "saldiri": "hepsi",
+         "surumMax": 211
+        },
+        {
+         "tur": "kaynak",
+         "id": "y",
+         "sayi": 1,
+         "yenilenme": "uzun",
+         "surumMin": 212
+        },
+        {
+         "tur": "bicim",
+         "tetik": "oldurunce",
+         "id": "infaz",
+         "sure": 3,
+         "surumMin": 212
+        },
+        {
+         "tur": "kritikYap",
+         "saldiri": "hepsi",
+         "kosul": [
+          "bicim:infaz"
+         ],
+         "kaynak": {
+          "id": "y",
+          "maliyet": 1
+         },
+         "surumMin": 212
         }
        ]
       }

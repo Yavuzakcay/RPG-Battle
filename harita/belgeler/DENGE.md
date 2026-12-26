@@ -2,6 +2,14 @@
 
 5. seviye 5 kişilik parti (Bor, Mira, Tavi, Sela, Kael), her senaryo 200 savaş, tohum 1–200, iki taraf da yapay zekâ ile. Komut: `npm run sim -- 200`. Hedef: parti galibiyeti %60–80. Canavar sayıları ve değerleri değiştirilmedi.
 
+## Not: METIN-DUZELT PR G (2026-12-26, kural sürümü 212) — Tarvok biraz güçlü, 11 eşya değişti; ölçülmedi
+
+**Ne değişti:** 11 eşyanın 12 gücü kartındaki gibi. Kâğıt bosslardan yalnız Tarvok bunlardan birini takıyor: Şampiyonun Kaya Koşumu'nun yankısı artık isabet tepkileriyle azalttığı hasarda da işler; Tarvok'un öyle bir tepkisi yoksa fark görülmez.
+
+**Oyuncu tarafında güçlenen:** Yüksek Emir Yüzüğü ve Kırılgan Hüküm (isabet gerçek kritiğe döner; kritiğe bağlı bütün güçler işler), Kor Sürükleyen Balyoz (koşar ve sürükler), Büyü Yansıtan Büyük Kalkan (3d8 ışın), Buhar Perdesi Pelerini (2 tur buhar), Örgü Kıvrımı Pelerini (+1d6), Dikenli Çelik Zırhı (yol boyunca geçilen her düşman), Delici Şövalye Kalkanı (silah olarak da vurur), Pusula Eldiveni (dostu ya da düşmanı ışınlar).
+
+**Zayıflayan:** Kırılgan Hüküm bir kez kullanılınca kırılır ve bir daha silah olarak da kullanılamaz (eskiden yalnız gücü tükeniyordu). Yüksek Emir Yüzüğü'nün hakkı uzun dinlenmede bir ve 3 tur sınırlı (eskiden her düşende dolar, savaş sonuna dek beklerdi). Girdap Katanası en çok dört kesim atar. Büyü Yansıtan Büyük Kalkan yalnız büyü hasarını yarıya indirir. Siperli Saplama yalnız kalkanla vurunca ve yalnız ilk darbede. Kızgın Hücum yalnız ilk düşmanı alır (eskiden çizgideki herkesi).
+
 ## Not: METIN-DUZELT PR H (2026-12-26, kural sürümü 211) — Mora ve Hex biraz güçlü, 17 eşya değişti; ölçülmedi
 
 **Ne değişti:** 17 eşya gücünün kartında yazıp savaşta eksik kalan parçası işler oldu. İki kâğıt boss bu eşyalardan takıyor.

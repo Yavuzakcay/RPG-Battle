@@ -29,7 +29,7 @@ const METAL_ARMOR = new Set((armorData as Array<{ name: string; metal?: boolean 
 
 /** Elde tutulan silah kimlikleri (sıralı, tekil). */
 export function heldWeapons(c: Combatant): string[] {
-  const ids = c.weaponOptions.filter((o) => o.weaponId && o.weaponId !== 'unarmed-strike' && o.weaponId !== 'improvised' && !o.spell).map((o) => o.weaponId as string);
+  const ids = c.weaponOptions.filter((o) => o.weaponId && o.weaponId !== 'unarmed-strike' && o.weaponId !== 'improvised' && !o.weaponId.startsWith('shield#') && !o.spell).map((o) => o.weaponId as string);
   return [...new Set(ids)].filter((id) => !(c.dropped ?? []).includes(id));
 }
 

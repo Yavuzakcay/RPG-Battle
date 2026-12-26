@@ -211,28 +211,30 @@ Yaparken eski bir kural hatası da çıktı: suda yürüten eşyalar (SRD Ring o
 
 ### Kalan güçler: tek tablo (METIN-DENETIM-3'ün yerine)
 
-**METIN-DUZELT PR F (kural sürümü 209):** kullanıcı önerilerin hepsini onayladı. 28 küçük iş oyunda, 24 satır kartta düzeldi; son sütunda işaretli. Bu 52 gücün kartı artık İngilizce de yazılı ve "Oyunda …" notları kalktı (`src/battle/metinDuzelt211.test.ts`, `src/dungeondex/gucEn.test.ts`). Kalan 29 "oyunu düzelt" satırından 17'si PR H'de; 12'si (1, 2, 7–14, 39, 74) PR G'de. "Beklesin" satırlarına dokunulmadı.
+**METIN-DUZELT PR F (kural sürümü 209):** kullanıcı önerilerin hepsini onayladı. 28 küçük iş oyunda, 24 satır kartta düzeldi; son sütunda işaretli. Bu 52 gücün kartı artık İngilizce de yazılı ve "Oyunda …" notları kalktı (`src/battle/metinDuzelt209.test.ts`, `src/dungeondex/gucEn.test.ts`). Kalan 29 "oyunu düzelt" satırından 17'si PR H'de; 12'si (1, 2, 7–14, 39, 74) PR G'de. "Beklesin" satırlarına dokunulmadı.
 
 **METIN-DUZELT PR H (kural sürümü 211):** "orta" kalan 17 satır oyunda düzeldi (eşyanın gerçek buz, ağ ve asit zemini; hedefe göre DC; oklar ve yağlar; Zayıf Nokta Aurası; Koruyucu Ejderha Mührü'nün iki direnci; nesneye ve duvar paneline ek hasar). Kartları iki dilde, "Oyunda …" notları kalktı (`src/battle/metinDuzelt211.test.ts`).
+
+**METIN-DUZELT PR G (kural sürümü 212):** son 12 satır oyunda düzeldi (kalkanla saldırı, koşarken vurma, tepkide ikinci etki, isabeti kritiğe çevirme, başkasını ışınlama). Kartları iki dilde, "Oyunda …" notları kalktı (`src/battle/metinDuzelt212.test.ts`). Tabloda yalnız "beklesin" satırları kaldı.
 
 En çok fark edilen üstte. **Fark:** oyuncu savaşta ne kadar fark eder (çok: 35, az: 54). **İş:** küçük tek yerde bir değişiklik, orta yeni bir motor parçası, büyük ayrı görev; parantezdeki ad aynı olan satırlar tek işle biter. **Öneri:** oyunu düzelt 57 satır (32 ayrı iş), kartı düzelt 24 satır (kart oyundaki hâlini söylesin, motora dokunulmaz), beklesin 8 satır. Kartların hepsinde oyundaki hâli zaten not olarak yazıyor; hiçbirine başlanmadı.
 
 | # | Eşya: güç | Kartta | Oyunda | Fark | İş | Öneri |
 |---|---|---|---|---|---|---|
-| 1 | Delici Şövalye Kalkanı (`piercing-knight-shield`): Kalkan | +4 AC veren kalkan aynı zamanda silahtır: 1d8 + 2 delici | Yalnız AC verir, kalkanla vurulamaz | çok | orta (kalkanla saldırı) | oyunu düzelt |
-| 2 | Pusula Eldiveni (`compass-gloves`): Konum Kaydır | Bir dostu ya da kurtaramayan düşmanı 20 ft ışınlarsın | Yalnız kendin 20 ft ışınlanırsın | çok | orta (başkasını ışınlama) | oyunu düzelt |
+| 1 | Delici Şövalye Kalkanı (`piercing-knight-shield`): Kalkan | +4 AC veren kalkan aynı zamanda silahtır: 1d8 + 2 delici | Yalnız AC verir, kalkanla vurulamaz | çok | orta (kalkanla saldırı) | **oyun düzeldi** (PR G, 212) |
+| 2 | Pusula Eldiveni (`compass-gloves`): Konum Kaydır | Bir dostu ya da kurtaramayan düşmanı 20 ft ışınlarsın | Yalnız kendin 20 ft ışınlanırsın | çok | orta (başkasını ışınlama) | **oyun düzeldi** (PR G, 212) |
 | 3 | Buz Çivili Avcı Çizmeleri (`frostspike-boots`): Temel etki | Buzda kayıp Prone olmazsın | Buzda yine kayıp düşebilirsin | çok | küçük (kayma: dört güç tek iş) | **oyun düzeldi** (PR F, 209) |
 | 4 | Karanlık Adım Çizmeleri (`darkstep-boots`): Karanlık Denge | Buz, yağ, gres ve ağdan Prone ya da Restrained olmazsın | Yalnız kurtarmada avantaj; yağ ve gres seni kaydırabilir | çok | küçük (kayma) | **oyun düzeldi** (PR F, 209) |
 | 5 | Kırağı Mühür Taşı (`frost-sigil-stone`): Tılsım yuvası | Buzda kayıp Prone olmazsın | Buzda yine kayıp düşebilirsin | çok | küçük (kayma) | **oyun düzeldi** (PR F, 209) |
 | 6 | Ayaz Kalbi (Soğuk) (`frost-heart`): Temel etki | Buz ve kar seni yavaşlatmaz, kaydırmaz | Buzda kayıp düşebilirsin; savaşta oluşan buz yavaşlatır | çok | küçük (kayma) | **oyun düzeldi** (PR F, 209) |
-| 7 | Kor Sürükleyen Balyoz (`cinderdrag-maul`): Kızgın Hücum | 20 ft koşar, arkanda alev bırakır, ilk düşmanı önüne katıp sürüklersin | Yerinden kımıldamazsın: 20 ft çizgideki düşmanlar zar atar, hasar alır | çok | orta (koşarken vurma: beş güç tek iş) | oyunu düzelt |
-| 8 | Girdap Katanası (`whirlwind-katana`): Çelik Dansı | 20 ft sıçrar, yolun yanındaki en çok 4 düşmana 4 saldırı yaparsın | 20 ft ışınlanır, yalnız vardığın yerdeki düşmanlara birer kez vurursun | çok | orta (koşarken vurma) | oyunu düzelt |
-| 9 | Dikenli Çelik Zırhı (`bramble-iron-plate`): Dikenli Temas | Dash ile yanından geçtiğin her düşman 1d6 alır | Yalnız Dash yaptığın an bitişiğinde olanlar alır | çok | orta (koşarken vurma) | oyunu düzelt |
-| 10 | Büyü Yansıtan Büyük Kalkan (`spellmirror-greatshield`): Ayna Yansıtması | Büyünün hasarını yarıya indirir, büyü saldırısına +4 AC alır, büyücüye 3d8 ışın gönderirsin | Işın ve +4 AC yok; tepki büyü olmayan hasarı da yarıya indirir | çok | orta (tepkide ikinci etki: dört güç tek iş) | oyunu düzelt |
-| 11 | Buhar Perdesi Pelerini (`steamshell-cloak`): Buhar Kaçışı | İsabette +2 AC ve 2 tur süren buhar perdesi | Yalnız +2 AC, buhar çıkmaz | çok | orta (tepkide ikinci etki) | oyunu düzelt |
-| 12 | Örgü Kıvrımı Pelerini (`weavefold-cloak`): Element Emme | Hasarı yarıya indirir, ilk isabetine o elementten +1d6 eklersin | Yalnız hasar yarıya iner | çok | orta (tepkide ikinci etki) | oyunu düzelt |
-| 13 | Kırılgan Hüküm (`shattervow-greatsword`): Son Hüküm | İsabeti kritiğe çevirir, +6d8 kuvvet dirençleri yok sayar, kılıç kırılır | Kritik olmaz: 6d8 ve bir kez daha 2d6; dirençler işler, kılıç kalır | çok | orta (isabeti kritiğe çevirme: iki güç tek iş) | oyunu düzelt |
-| 14 | Yüksek Emir Yüzüğü (`high-command-ring`): İnfaz Mührü | Düşman düşürünce 3 tur içinde bir isabeti kritiğe çevirirsin | Kritik sayılmaz, yalnız hasar zarları bir daha eklenir; hak savaş sonuna dek bekler | çok | orta (isabeti kritiğe çevirme) | oyunu düzelt |
+| 7 | Kor Sürükleyen Balyoz (`cinderdrag-maul`): Kızgın Hücum | 20 ft koşar, arkanda alev bırakır, ilk düşmanı önüne katıp sürüklersin | Yerinden kımıldamazsın: 20 ft çizgideki düşmanlar zar atar, hasar alır | çok | orta (koşarken vurma: beş güç tek iş) | **oyun düzeldi** (PR G, 212) |
+| 8 | Girdap Katanası (`whirlwind-katana`): Çelik Dansı | 20 ft sıçrar, yolun yanındaki en çok 4 düşmana 4 saldırı yaparsın | 20 ft ışınlanır, yalnız vardığın yerdeki düşmanlara birer kez vurursun | çok | orta (koşarken vurma) | **oyun düzeldi** (PR G, 212) |
+| 9 | Dikenli Çelik Zırhı (`bramble-iron-plate`): Dikenli Temas | Dash ile yanından geçtiğin her düşman 1d6 alır | Yalnız Dash yaptığın an bitişiğinde olanlar alır | çok | orta (koşarken vurma) | **oyun düzeldi** (PR G, 212) |
+| 10 | Büyü Yansıtan Büyük Kalkan (`spellmirror-greatshield`): Ayna Yansıtması | Büyünün hasarını yarıya indirir, büyü saldırısına +4 AC alır, büyücüye 3d8 ışın gönderirsin | Işın ve +4 AC yok; tepki büyü olmayan hasarı da yarıya indirir | çok | orta (tepkide ikinci etki: dört güç tek iş) | **oyun düzeldi** (PR G, 212) |
+| 11 | Buhar Perdesi Pelerini (`steamshell-cloak`): Buhar Kaçışı | İsabette +2 AC ve 2 tur süren buhar perdesi | Yalnız +2 AC, buhar çıkmaz | çok | orta (tepkide ikinci etki) | **oyun düzeldi** (PR G, 212) |
+| 12 | Örgü Kıvrımı Pelerini (`weavefold-cloak`): Element Emme | Hasarı yarıya indirir, ilk isabetine o elementten +1d6 eklersin | Yalnız hasar yarıya iner | çok | orta (tepkide ikinci etki) | **oyun düzeldi** (PR G, 212) |
+| 13 | Kırılgan Hüküm (`shattervow-greatsword`): Son Hüküm | İsabeti kritiğe çevirir, +6d8 kuvvet dirençleri yok sayar, kılıç kırılır | Kritik olmaz: 6d8 ve bir kez daha 2d6; dirençler işler, kılıç kalır | çok | orta (isabeti kritiğe çevirme: iki güç tek iş) | **oyun düzeldi** (PR G, 212) |
+| 14 | Yüksek Emir Yüzüğü (`high-command-ring`): İnfaz Mührü | Düşman düşürünce 3 tur içinde bir isabeti kritiğe çevirirsin | Kritik sayılmaz, yalnız hasar zarları bir daha eklenir; hak savaş sonuna dek bekler | çok | orta (isabeti kritiğe çevirme) | **oyun düzeldi** (PR G, 212) |
 | 15 | Büyü Kıran Ok (`spellsever-arrow`): Ok | İsabette hedefteki 1–3. seviye bir büyüyü kaldırır | Büyü kalkmaz, yalnız +1d6 kuvvet | çok | orta | **oyun düzeldi** (PR H, 211) |
 | 16 | Ayaz Kaplama Yağı (`hoarfrost-coating`): Yağ | +1d4 soğuk; kurtaramayan hedef 10 ft yavaşlar, su altıgeni donar | Yalnız +1d4 soğuk | çok | küçük | **oyun düzeldi** (PR F, 209) |
 | 17 | Yanıcı Reçine Yağı (`oil-of-combustion`): Yağ | Vurduğun hedef işaretlenir, ateş hasarı alınca çevresinde patlar | İşaret yok: yalnız zaten yanan hedefe vurunca patlar | çok | orta | **oyun düzeldi** (PR H, 211) |
@@ -257,7 +259,7 @@ En çok fark edilen üstte. **Fark:** oyuncu savaşta ne kadar fark eder (çok: 
 | 36 | Mantar Taç Başlığı (`fungal-crown`): Spor Beslenmesi | Yakınında kim zehirlenirse 6 geçici can ve +1d6 | Yalnız senin zehirlediğin sayılır | az | orta | **kart düzeldi** (PR F) |
 | 37 | Spor Bekçisi Derisi (`sporewarden-leather`): Spor Kesesi | Canlandıran Spor 2 tur süren bir buluttur | Bulut yok: çevrendeki dostlar o tur güçlenir | az | orta | **kart düzeldi** (PR F) |
 | 38 | Hızlandıran Spor Kesesi (`haste-spore-pod`): Kese | 30 ft'e atılır, 2 tur süren bulutu Haste verir | Atılmaz: çevrendeki dostlara ve sana 1 tur Haste | az | orta | **kart düzeldi** (PR F) |
-| 39 | Şampiyonun Kaya Koşumu (`champions-crag-harness`): Kaya Yankısı | Hasar azaltan her tepkide +1d12 ve yarısı saldırana | Uncanny Dodge ve Deflect Attacks saymaz | az | orta (tepkide ikinci etki) | oyunu düzelt |
+| 39 | Şampiyonun Kaya Koşumu (`champions-crag-harness`): Kaya Yankısı | Hasar azaltan her tepkide +1d12 ve yarısı saldırana | Uncanny Dodge ve Deflect Attacks saymaz | az | orta (tepkide ikinci etki) | **oyun düzeldi** (PR G, 212) |
 | 40 | İvme Palası (`stride-scimitar`): Atik Adım | İsabetten sonra 5 ft fırsat saldırısı yemeden kayarsın | O turun kalanında hiç fırsat saldırısı yemezsin | az | orta (koşarken vurma) | **kart düzeldi** (PR F) |
 | 41 | Kızıl İğne Mızrağı (`crimson-needle-rapier`): İğne Hücumu | 10 ft düz kayıp saplarsın | 10 ft ışınlanıp saplarsın | az | orta (koşarken vurma) | **kart düzeldi** (PR F) |
 | 42 | Burgu İnfaz Kılıcı (`corkscrew-executioner-sword`): Dönen İnfaz | Üç vuruş da tutarsa hedef 10 ft itilir | İtilmez | az | küçük | **oyun düzeldi** (PR F, 209) |
@@ -292,7 +294,7 @@ En çok fark edilen üstte. **Fark:** oyuncu savaşta ne kadar fark eder (çok: 
 | 71 | Çoklu Hedef Oku (`splitflight-arrow`): Ok | Seken oklar silah hasarının yarısını verir | Seken oklar 1d4 verir | az | küçük | **kart düzeldi** (PR F) |
 | 72 | Kök Şövalye Zırhı (`primordial-knight-plate`): Kadim Şekil Gücü | Kendi alanların +1d6 verir ve 5 ft büyür | +1d6 hep kuvvet türünde, alan büyümez | az | orta | **kart düzeldi** (PR F) |
 | 73 | Kızıl İblis Zırhı (`crimson-fiend-plate`): Kızıl Bedel | Alan büyülerinde hedef başına +2 | Alan büyülerine eklenmez | az | küçük | **oyun düzeldi** (PR F, 209) |
-| 74 | Delici Şövalye Kalkanı (`piercing-knight-shield`): Siperli Saplama | Kalkanla vurunca ilk darbe 4 azalır | Elindeki silahla da olur, her darbe 4 azalır (karttan fazla) | az | küçük (kalkanla saldırıyla birlikte) | oyunu düzelt |
+| 74 | Delici Şövalye Kalkanı (`piercing-knight-shield`): Siperli Saplama | Kalkanla vurunca ilk darbe 4 azalır | Elindeki silahla da olur, her darbe 4 azalır (karttan fazla) | az | küçük (kalkanla saldırıyla birlikte) | **oyun düzeldi** (PR G, 212) |
 | 75 | Kaltakkıran (`kaltakkirans-maw-chain-greatsword`): Taş Yankısı | Seçtiğin tür taşınla eşleşirse 2d6 → 3d6 | Eşleşme aranmaz: Restrained hedefe +1d6 nekrotik | az | büyük (Hex takımı) | beklesin |
 | 76 | Kaltakkıran (`kaltakkirans-maw-chain-greatsword`): Zırha Kilitli Bağ | Yalnız Hex'in zırhıyla kullanılır; +3 saldırı ve hasar | Zırh şartı yok; +3 yalnız saldırıya | az | büyük (Hex takımı) | beklesin |
 | 77 | Hex'in Paladin Zırhı (`kaltakkirans-paladin-armor`): Kalıcı Kaynaşma | Bütün taşların güçleri birlikte işler | Taşların eksikleri burada da eksik (taş satırları düzelince kapanır) | az | taşlarla birlikte | beklesin |

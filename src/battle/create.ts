@@ -95,7 +95,8 @@ import { applyForestStart } from './forestStart';
 import monsterReactions from '../../data/monster-reactions.json';
 import { monsterAvatar, sheetAvatar } from './avatar';
 import { monsterAttackArea } from '../rules/areaParse';
-import { hasBonusUnarmed, offHandAttackOption, unarmedStrikeOption, weaponAttackOptions } from './weapons';
+import { hasBonusUnarmed, kalkanSilahlari, offHandAttackOption, unarmedStrikeOption, weaponAttackOptions } from './weapons';
+import { METIN_DUZELT7_VERSION } from './metinDuzelt7Surum';
 import { activeMasteries, masteryWorks, weaponMasteryId } from '../rules/mastery';
 import { classKit, classResources, depotStart, gainedFeatures, resourceDef } from '../rules/classFeatures';
 import { environmentFor, getMap, resolveMapChoice } from '../map/maps';
@@ -634,7 +635,7 @@ function combatantFromSheetBase(
     regenPending: false,
     life: 'alive',
     deathSaves: { successes: 0, failures: 0 },
-    weaponOptions: [...(sheet.weapons ?? []).flatMap((w) => weaponAttackOptions(sheet, w.name, w.enchant ?? 0, w)), ...(unarmed ? [unarmed] : [])],
+    weaponOptions: [...(sheet.weapons ?? []).flatMap((w) => weaponAttackOptions(sheet, w.name, w.enchant ?? 0, w)), ...(defaultRuleVersion() >= METIN_DUZELT7_VERSION ? kalkanSilahlari(sheet, activeItemNames(sheet)) : []), ...(unarmed ? [unarmed] : [])],
     // Yan el (Light ek saldırısı; Görev P1): Nick'li yan el silahıyla Attack eyleminin içinde.
     ...((): Partial<Combatant> => {
       const off = offHandAttackOption(sheet);

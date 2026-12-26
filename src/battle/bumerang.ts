@@ -14,8 +14,9 @@ export function bumerangOf(actor: Pick<Combatant, 'weaponOptions'>, option: Pick
   return actor.weaponOptions?.find((o) => o.weaponId === option.weaponId && o.bumerang)?.bumerang;
 }
 
-/** Bumerang uçuştaysa ret nedeni (147+), yoksa null. */
+/** Bumerang uçuştaysa (147+) ya da silah sayılan kalkan takılı değilse (212+) ret nedeni, yoksa null. */
 export function bumerangProblem(state: BattleState, actor: Combatant, option: AttackOption): string | null {
+  if (actor.shieldOff && option.weaponId?.startsWith('shield#')) return `${option.label}: kalkan takılı değil.`;
   if (!bumerangOn(state) || !option.weaponId) return null;
   if (!bumerangOf(actor, option)) return null;
   const donus = actor.bumerangUcusta?.[option.weaponId];

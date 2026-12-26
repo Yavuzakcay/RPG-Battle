@@ -42,7 +42,9 @@ export function combatantHashes(): Record<string, string> {
       sheets.forEach((s, i) => {
         if (isMultiSheet(s)) return; // Görev MC7: çoklu sınıflı sim üyeleri (`mc-karma`) altında yok.
         const key = `${s.name}/${s.classId}/${level}`;
-        if (!(key in out)) out[key] = hash12(JSON.stringify(combatantFromSheet(s, { id: `pc${i + 1}`, ownerId: `p${i + 1}` })));
+        // CANAVAR-ESYA PR 2 (208): `yuvaTam` savaşçıda hep durur, 207 ve altı savaşa `startBattle` almaz; altında yok.
+        const { yuvaTam: _y, ...c } = combatantFromSheet(s, { id: `pc${i + 1}`, ownerId: `p${i + 1}` });
+        if (!(key in out)) out[key] = hash12(JSON.stringify(c));
       });
     }
   }

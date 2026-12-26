@@ -337,11 +337,12 @@ export function weaponAttackEvents(
   if (saldiriSuzuldu({ targetId: target.id, mode, cover: cover136, autoMiss: !!reach.autoMiss, damageType: dmgType ?? '' }, !redirected && !opportunity)) return fail(SUZULDU);
   const targetAc = effectiveAc(state, target, actor) + cover136 + (option.ranged && k19i ? Math.max(0, ...(target.effects ?? []).map((e) => e.acRanged ?? 0)) : 0);
   const sealed = sealAutoHit(state, actor, target, turnKey(state));
+  const vurus212 = { spell: !!option.spell, ...(option.weaponId ? { weaponId: option.weaponId } : {}) };
   const rolled = resolveAttack(
     {
       attackBonus: Math.min(option.isabetTavan ?? Infinity, option.attackBonus + itemAttackPlus(actor, option, k19i) - corrodedOf(actor, option) + m136.bonus), targetAc, mode, ...(k19i && target.effects?.some((e) => e.noCrit) ? { noCrit: true } : {}), damage: swap?.dice ?? option.damage, autoCritical: isAutoCritical(target.conditions, withinFiveFt(state, actor, target, !option.ranged)) || kissReady(state, actor, target, option),
       // Kuyruk K54c: Yazgı Mührü: mühürlüye turun ilk saldırısı kendiliğinden isabet (kritik değil).
-      extra: sealed ? [{ label: 'Yazgı Mührü', die: 'hit', sign: 1, reroll: 'success' }, ...attackDice(actor), ...hedefEkZarlari(state, actor, target)] : [...attackDice(actor), ...hedefEkZarlari(state, actor, target)],
+      extra: sealed ? [{ label: 'Yazgı Mührü', die: 'hit', sign: 1, reroll: 'success' }, ...attackDice(actor), ...hedefEkZarlari(state, actor, target, vurus212)] : [...attackDice(actor), ...hedefEkZarlari(state, actor, target, vurus212)],
       // Kuyruk MB1 (68+, B23): binekte tek elle tutulan Lance (diğer el dolu) iki elli sayılmaz: Great Weapon Fighting yok.
       ...(option.minDie && !(option.unlessMounted && option.handBusy && binekOn(state)) ? { minDie: option.minDie } : {}),
       // Improved/Superior Critical (Görev F): silah ve silahsız saldırılarda.
@@ -411,6 +412,13 @@ export function weaponAttackEvents(
     const zr = rollDice(zayifZar.zar, rollTag(rng, { kind: 'damage', by: actor.id }), result.critical);
     const za = adjustDamage(zr.total, zayifZar.tur, tprof);
     bonus = { ...bonus, extras: [...bonus.extras, { label: zayifZar.ad, rolls: zr.rolls, raw: zr.total, applied: za.amount, type: zayifZar.tur, note: za.note }] };
+  }
+  // Görev METIN-DUZELT PR G (212): kritiğe çevrilen vuruşun ek zarı (Son Hüküm): iki kat atılmaz, direnç işlemez.
+  const cevrilen = result.hit ? result.extra?.find((x) => x.kritikEk) : undefined;
+  if (cevrilen?.kritikEk) {
+    const kr = rollDice(cevrilen.kritikEk.zar, rollTag(rng, { kind: 'damage', by: actor.id }));
+    const ka = adjustDamage(kr.total, cevrilen.kritikEk.tur, direncsiz209(tprof, cevrilen.kritikEk.tur));
+    bonus = { ...bonus, extras: [...bonus.extras, { label: cevrilen.label, rolls: kr.rolls, raw: kr.total, applied: ka.amount, type: cevrilen.kritikEk.tur, note: ka.note }] };
   }
   const coat = result.hit && !option.spell ? kaplamaOf(actor, option) : undefined;
   if (coat?.coated) {
