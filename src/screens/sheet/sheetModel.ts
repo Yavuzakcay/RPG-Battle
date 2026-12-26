@@ -5,7 +5,7 @@
  */
 import { classesOf } from '../../rules/mcHook';
 import { sheetClassName } from '../../ui/classLabel';
-import { classes, getRace, spells as allSpells, aciklamaOf } from '../../data';
+import { classes, getRace, items, spells as allSpells, aciklamaOf, weapons } from '../../data';
 import srdSpecies from '../../../data/srd/species.json';
 import { ABILITIES, type Ability } from '../../rules/abilities';
 import { deriveStats, finalScores, expertSkills, proficientSkills, sheetArmorProficient, type CharacterSheet } from '../../rules/stats';
@@ -23,6 +23,11 @@ import { gorunenKusam, silahAdi } from '../../ui/esyaGorunumu';
 import { yadigarMetni, yadigarOf } from '../../ui/yadigar';
 import { kaliciOzellik } from '../../battle/boyutSurum';
 import { featureSummary } from '../../ui/descriptions';
+import { hasarAdi } from '../../ui/equipmentText';
+import { menzilMetni } from '../../ui/kusanmaMetni';
+import { savastaki } from '../../rules/silahKarti';
+import { silahEsyasi, silahTabani } from '../../rules/silahKimlik';
+import { saldiriTurAdi } from '../../rules/turAdi';
 import { spellComponents } from '../../rules/spellComponents';
 import { alignmentOf, labelOf } from '../../rules/alignment';
 import { filledStory, type StoryField } from '../../rules/story';
@@ -37,7 +42,7 @@ export interface SheetModel {
   proficiency: number; ac: number; maxHp: number; speed: number; initiative: number; passivePerception: number;
   saves: Array<{ ability: Ability; bonus: number; proficient: boolean }>;
   skills: Array<{ skill: Skill; name: string; bonus: number; proficient: boolean; expertise: boolean }>;
-  attacks: Array<{ /** Görünen adı (yadigâr silahında kendi adı). */ name: string; /** Yadigâr adıyla görünen silahın gerçek adı. */ real?: string; attack: number; damage: string; type: string }>;
+  attacks: Array<{ /** Görünen adı (yadigâr silahında kendi adı). */ name: string; attack: number; damage: string; type: string; /** Tür adı (kendi adı olan eşyada; yadigâr adıyla görünen silahta gerçek adı), erişim ve menzil. */ menzil: string }>;
   features: Array<{ name: string; level: number; text: string; from: 'class' | 'subclass' | 'species' }>;
   spells: null | { dc: number | null; attack: number | null; slots: number[]; groups: Array<{ level: number; list: Array<{ name: string; comps: string }> }> };
   gear: { armor: string; /** Kalkanın adı (yoksa boş). */ shield: string; weapons: string[]; items: string[]; /** Alt sınıf eşyaları (adları). */ relics: string[]; weight: number; capacity: number;
@@ -81,7 +86,15 @@ export function sheetModel(c: SavedCharacter, lang: Lang, opts: { carryRule?: Ca
   const sahip = esyaSahibi(sheet), kusam = kusanilanlar(sheet);
   try {
     const cb = combatantFromSheet(sheet, { id: 'sheet', ownerId: 'sheet' });
-    attacks = kartSecenekleri(cb.weaponOptions).filter((o) => !o.spell && o.weaponId !== 'improvised').map((o) => ({ ...((ad) => (ad === o.label ? { name: ad } : { name: ad, real: o.label.replace(/ \(.*$/, '') }))(silahAdi(sahip, o.label)), attack: o.attackBonus, damage: o.damage, type: o.damageType ?? '' }));
+    const liste = kartSecenekleri(cb.weaponOptions).filter((o) => !o.spell && o.weaponId !== 'improvised');
+    attacks = liste.map((o) => {
+      // Fırlatılıp dönen eşya silahının (`silahFirlat`) atışı savaş başında eklenir: menzili yakın satırda.
+      const it = items.find((x) => x.id === silahEsyasi(o.weaponId)), k = it && savastaki(it, weapons.find((w) => w.id === silahTabani(o.weaponId ?? ''))?.name ?? '');
+      const ek = !o.range && k?.menzil && !liste.some((x) => x.weaponId === o.weaponId && x.range) ? k : null;
+      const menzil = menzilMetni({ erisimFt: o.range ? [] : [o.reachFt ?? 5], menzil: o.range ?? ek?.menzil ?? null, doner: !!(o.returns || o.bumerang || ek?.doner) });
+      const name = silahAdi(sahip, o.label), gercek = name === o.label ? saldiriTurAdi(o.weaponId) : o.label.replace(/ \(.*$/, '');
+      return { name, attack: o.attackBonus, damage: o.damage, type: hasarAdi(o.damageType ?? ''), menzil: [gercek, menzil].filter(Boolean).join(' · ') };
+    });
   } catch { /* sınıf verisi yüklü değil: silah satırı yok */ }
   // Özellikler: sınıf/alt sınıf (ad İngilizce, açıklama Türkçe) + tür özellikleri.
   const features: SheetModel['features'] = [];

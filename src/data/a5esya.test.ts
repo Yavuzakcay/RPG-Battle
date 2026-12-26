@@ -46,7 +46,8 @@ describe('A5 kısa özet', () => {
     const by = (id: string) => all.find((it) => it.id === id) as Item;
     expect(itemSummary(by('rod-of-resurrection'))).toContain('Heal');
     expect(itemSummary(by('rod-of-resurrection'))).toContain('5');
-    expect(itemSummary(by('javelin-of-lightning'))).toContain('4d6');
+    // HEX-TAKIM C: kart savaştakini yazar; Javelin of Lightning savaşta yalnız hasar türünü değiştirir (4d6 çizgi yok).
+    expect(itemSummary(by('javelin-of-lightning'))).toContain('hasar türü yıldırım olabilir');
     expect(itemSummary(by('vorpal-sword'))).toContain('+3');
     expect(itemDetail(by('wand-of-wonder'))).not.toContain('kendiliğinden uygulanmaz');
   });

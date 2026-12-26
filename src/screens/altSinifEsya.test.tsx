@@ -220,7 +220,7 @@ describe('ortak ad ve ikon', () => {
     expect(donanim.indexOf('Alt sınıf eşyan')).toBeLessThan(donanim.indexOf('eq-chosen'));
     const m = sheetModel({ ...newCharacter('p'), sheet: s }, 'tr');
     expect(m.gear.weapons).toContain('Paradoks Asası (Quarterstaff)');
-    expect(m.attacks.find((x) => x.real === 'Quarterstaff')?.name).toBe('Paradoks Asası');
+    expect(m.attacks.find((x) => x.menzil.startsWith('Quarterstaff · '))?.name).toBe('Paradoks Asası');
     expect(m.gear.relics).toEqual(['Pirinç Cep Saati', 'Paradoks Asası', 'Paradoks Değneği']);
   });
 });

@@ -98,6 +98,11 @@ export interface ActiveEffect {
   e211?: import('./etki211').Etki211;
   /** Görev METIN-DUZELT PR G (212 eşya verisi, Siperli Saplama): alınan ilk silah darbesinde biter. */
   e212?: { ilkDarbe?: true };
+  /** Görev HEX-TAKIM (214): iki formlu silah zincir formunda (`ikiForm214.ts`; etki yoksa kılıç). */
+  ikiForm?: { silah: string };
+  /** Görev HEX-TAKIM (214): kaynağın zincirinin sarmalı; `direncKirar`: bu türlere direnç sayılmaz. */
+  sarmal214?: { silah: string };
+  direncKirar?: string[];
   /** Kuyruk K54 (sürüm 25): hareketi fırsat saldırısı doğurmaz (Çevik Yaşlı). */
   noProvoke?: boolean;
   /** Kuyruk K54b (sürüm 27): zor zemin ve zemin (yüzey) hasarı yok sayılır (Kuşbakışı Plan; `groundWard.ts`). */
@@ -1139,6 +1144,8 @@ export interface Combatant {
   acExtra?: number;
   /** Görev TE99 (99+): kalkan takılıyken kullanılamayan Two-Handed silah seçenekleri (yalnız arayüz nedeni için). */
   shieldBlocked?: AttackOption[];
+  /** Görev HEX-TAKIM (214): şart koştuğu zırh giyilmediği için kullanılamayan silah (yalnız arayüz nedeni için; `ikiForm214.ts`). */
+  kilitliSilah?: { silah: string; esya: string; zirh: string; secenekler: AttackOption[] };
   srd83?: true;
   /** Kuyruk 19 (Epic Boon): Improve Fate sahibi (60 ft; dost için ve düşman için), `syncAuras` yazar. */
   fateBy?: string;
@@ -2002,6 +2009,9 @@ export interface HpPool {
   held?: boolean;
 }
 
+/** Görev HEX-TAKIM (214): iki formlu silahın bir formu (eşya verisi `Item.ikiForm`; `ikiForm214.ts`). `taslar`: zırhtaki Seviye 3 taşların türleri. */
+export interface IkiFormSecenek { form: 'kilic' | 'zincir'; zar: string; fiziksel: string[]; turler: string[]; taslar: string[]; adaptif: string; tasAdaptif?: string; sarmal?: string; tasSarmal?: string; cekFt?: number }
+
 /** Bir saldırı seçeneği (silah saldırısı veya büyü saldırısı). */
 export interface AttackOption {
   label: string;
@@ -2070,6 +2080,8 @@ export interface AttackOption {
   /** Kuyruk MB1 (68+, SRD Lance): binek dışında iki elli (`unlessMounted`); karakterin diğer eli dolu (kalkan ya da yan el; `handBusy`). */
   unlessMounted?: boolean;
   handBusy?: boolean;
+  /** Görev HEX-TAKIM (214): iki formlu silah. */
+  ikiForm?: IkiFormSecenek;
   /** Görev TE99 (99+, SRD 5.2.1 Two-Handed): Two-Handed silah, karakter kalkan taşıyor: saldırı yok (savaş başında seçenekten çıkar). */
   shieldBusy?: boolean;
   /** Görev TE99: kural sürümü 99+ savaşta bu seçeneğin yerine geçen seçenek (eşya bonusu bağı; savaş başında çözülür). */

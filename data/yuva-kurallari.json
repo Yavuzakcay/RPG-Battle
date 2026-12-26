@@ -20,6 +20,20 @@
     "kademe": 3,
     "yalnizKademe": 3,
     "kalici": true,
+    "uyum": [
+     {
+      "enAz": 0,
+      "bedel": 1
+     },
+     {
+      "enAz": 5,
+      "bedel": 2
+     },
+     {
+      "enAz": 10,
+      "bedel": 3
+     }
+    ],
     "kademeler": [
      {
       "enAz": 5,

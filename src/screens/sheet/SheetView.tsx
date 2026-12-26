@@ -73,7 +73,7 @@ export function SheetView(props: { c: SavedCharacter; model?: SheetModel }) {
             {m.attacks.length === 0 ? <p className="sheet-sub">—</p> : (
               <table className="sheet-table">
                 <thead><tr><th>{S.attacks}</th><th>{S.atk}</th><th>{S.dmg}</th></tr></thead>
-                <tbody>{m.attacks.map((a, i) => <tr key={i}><td>{a.name}{a.real && <small className="sheet-sub"> {a.real}</small>}</td><td>{signed(a.attack)}</td><td>{a.damage} {a.type}</td></tr>)}</tbody>
+                <tbody>{m.attacks.map((a, i) => <tr key={i}><td>{a.name}<small className="sheet-sub"> {a.menzil}</small></td><td>{signed(a.attack)}</td><td>{a.damage} {a.type}</td></tr>)}</tbody>
               </table>
             )}
           </div>

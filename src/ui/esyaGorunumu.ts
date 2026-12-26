@@ -72,7 +72,8 @@ export function satirGorunumu(s: Sahip, x: KusanmaSatiri): EsyaGorunumu {
   const kalkan = x.tur === 'kalkan';
   const ad = kalkan ? kalkanAdi(s, x.gorunen) : x.tur === 'silah' ? silahAdi(s, x.gorunen) : x.gorunen;
   const ikon = kalkan ? (s?.kalkan && ad !== x.gorunen ? yadigarKucuk(s.kalkan) : x.id) : x.tur === 'silah' ? silahIkonYolu(s, weapons.find((w) => w.name === x.taban)?.id, x.it?.id) : x.id;
-  return { ad, ikon, deger: ad === x.gorunen ? deger : `${x.gorunen} · ${deger}` };
+  // Büyülü silahın değeri tür adıyla başlar (`kusanmaDegeri`); düz silahta ve kalkanda gerçek ad burada eklenir.
+  return { ad, ikon, deger: ad === x.gorunen || (x.it && !kalkan) ? deger : `${x.gorunen} · ${deger}` };
 }
 /** Zırhsız karakterin cüppe satırı. */
 export const cuppeGorunumu = (s: Sahip): EsyaGorunumu => ({ ad: t().builder.wiz.armorKinds.none as string, ikon: zirhIkonYolu(s), deger: '' });

@@ -5,12 +5,14 @@
 import type { CharacterSheet } from '../rules/stats';
 import { maxAttuned } from '../rules/stats';
 import { cikar, kusan, kusanmaSatirlari, kusanmaTuruAd, kusanmaYetkin, uyumDolu, type KusanmaSatiri } from '../rules/kusanma';
+import { takmaEngeli } from '../rules/takmaKosulu';
 import type { SavedCharacter } from '../rules/builder';
 import { t } from '../i18n';
 import { EsyaIkonu } from './EsyaIkonu';
 import { esyaSahibi } from '../rules/altSinifEsya';
 import { cuppeGorunumu, satirGorunumu } from './esyaGorunumu';
 import { AltSinifEsyan } from './YadigarKarti';
+import { takmaMetni } from './takmaMetni';
 import { useTasNotu } from './tasNotu';
 
 /** Karta işlenecek yeni sayfa (düz zırh da çantada saklanır). */
@@ -22,16 +24,18 @@ export function KusanmaPaneli(props: { sheet: CharacterSheet; onIslem: (ad: stri
   const taslar = useTasNotu(s), sahip = esyaSahibi(s), cuppe = cuppeGorunumu(sahip);
   const satir = (x: KusanmaSatiri, i: number, giy: boolean) => {
     const g = satirGorunumu(sahip, x);
-    const dolu = giy && uyumDolu(s, x.ad);
+    const engel = giy && x.it ? takmaEngeli(s, x.it) : null;
+    const dolu = !engel && giy && uyumDolu(s, x.ad);
     // Eğitimi olmayan zırh ve kalkanda düğme çalışır, cezası yazar (oluşturucudaki kural).
     const egitimsiz = giy && !!x.it && kusanmaTuruAd(x.ad) !== 'silah' && !kusanmaYetkin(s, x.it);
     return (
       <li key={`${x.ad}:${i}`} className={`eq-row${giy ? '' : ' on'}`} data-esya={x.id}>
         {g.ikon && <EsyaIkonu id={g.ikon} />}
         <span className="eq-main"><b>{g.ad}</b><small>{g.deger}</small>
+          {engel && <small className="error">{takmaMetni(engel)}</small>}
           {dolu && <small className="error">{W.attuneFull(maxAttuned(s))}</small>}
-          {egitimsiz && <small className="error">{x.tur === 'kalkan' ? W.shieldConfirm : W.armorConfirm}</small>}</span>
-        {x.tur !== 'tas' && <button type="button" className="ghost" data-testid={giy ? 'kusan' : 'cikar'} disabled={dolu || !!props.kapali} title={props.kapali ?? undefined}
+          {egitimsiz && !engel && <small className="error">{x.tur === 'kalkan' ? W.shieldConfirm : W.armorConfirm}</small>}</span>
+        {x.tur !== 'tas' && <button type="button" className="ghost" data-testid={giy ? 'kusan' : 'cikar'} disabled={dolu || !!engel || !!props.kapali} title={props.kapali ?? undefined}
           aria-label={giy ? W.equipNamed(g.ad) : W.toBag(g.ad)} onClick={() => props.onIslem(x.ad, giy)}>{giy ? W.equip : W.unequip}</button>}
       </li>
     );

@@ -119,8 +119,8 @@ export const kalanVurus = (c: Combatant): number => (c.economy.attacksLeft > 0 ?
 /** "Saldır"da hedef seçilmeden önceki liste: taşınan her silah ve canavarın hedefli saldırıları (alan saldırıları kendi menüsünde). */
 export function saldiriSatirlari(state: BattleState, c: Combatant): SaldiriSatiri[] {
   const M = t().battle.menuOzet;
-  const satir = (ad: string, o: Pick<AttackOption, 'range' | 'reachFt'>, olcum: MenuOzet | null, ek: Pick<SaldiriSatiri, 'silah' | 'saldiri'>): SaldiriSatiri => {
-    const menzil = o.range ? M.menzil(o.range[0], o.range[1]) : M.erisim(o.reachFt ?? 5);
+  const satir = (ad: string, o: Pick<AttackOption, 'range' | 'reachFt' | 'returns' | 'bumerang'>, olcum: MenuOzet | null, ek: Pick<SaldiriSatiri, 'silah' | 'saldiri'>): SaldiriSatiri => {
+    const menzil = o.range ? `${M.menzil(o.range[0], o.range[1])}${o.returns || o.bumerang ? `, ${t().equip.doner}` : ''}` : M.erisim(o.reachFt ?? 5);
     return { ad, ozet: saldiriMetni(olcum, menzil), menzil, olcum, ...ek };
   };
   const alan = new Set(areaAttacksOf(c).map((x) => x.index));

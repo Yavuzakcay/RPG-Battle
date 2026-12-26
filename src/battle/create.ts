@@ -14,7 +14,7 @@ import { gemTam2Monster } from './gemTam2Core';
 import { gemTam3Monster } from './gemTam3Core';
 import { withSakatlikMarks } from './sakatlik';
 import { yoldaslariBaslat } from './yoldasHak';
-import { familySpellWeapon, socketParts, socketPowerNames, weaponSocketHits } from '../rules/sockets';
+import { familySpellWeapon, socketedStones, socketParts, socketPowerNames, stoneOf, weaponSocketHits } from '../rules/sockets';
 import { BOSS_ESYA113_VERSION } from './bossEsya113Surum';
 import { MORA_DENGE_VERSION } from './moraDengeSurum';
 import { soulBondSetup } from './katalog109Ozel';
@@ -98,6 +98,8 @@ import { savasSahibi } from '../rules/altSinifEsya';
 import { monsterAttackArea } from '../rules/areaParse';
 import { hasBonusUnarmed, kalkanSilahlari, offHandAttackOption, unarmedStrikeOption, weaponAttackOptions } from './weapons';
 import { METIN_DUZELT7_VERSION } from './metinDuzelt7Surum';
+import { HEX_TAKIM_VERSION } from './hexTakim214Surum';
+import { ikiFormKur } from './ikiForm214';
 import { activeMasteries, masteryWorks, weaponMasteryId } from '../rules/mastery';
 import { classKit, classResources, depotStart, gainedFeatures, resourceDef } from '../rules/classFeatures';
 import { environmentFor, getMap, resolveMapChoice } from '../map/maps';
@@ -259,7 +261,9 @@ function combatantFromSheetSide(
   // Görev KUSANMA (204+): büyülü silah, zırh ve kalkan kuşanılmış hâliyle; 203 ve altında eski bağ kuralı (`silahBagi`, giyilen zırha ek).
   const v0 = defaultRuleVersion();
   const kus = v0 < KUSANMA_VERSION ? { ...raw, kusanmaKapali: true as const } : kusanili(v0 < TEK_YUVA_VERSION ? { ...raw, yuvaCift: true as const } : raw);
-  const sheet = activeSheet(v0 < ESYA180_VERSION ? { ...kus, uyumEski: true as const } : kus);
+  // Görev HEX-TAKIM (214+): kaynaşmış taş sayısına göre uyum bedeli; 213 ve altında her uyumlu eşya bir yuva.
+  const kus1 = v0 < HEX_TAKIM_VERSION ? { ...kus, uyumBedelsiz: true as const } : kus;
+  const sheet = activeSheet(v0 < ESYA180_VERSION ? { ...kus1, uyumEski: true as const } : kus1);
   // Görev BOYUT-ALT-SINIF (193+): 7. seviyeden paladin kalıcı bir kademe büyür.
   const buyume = defaultRuleVersion() >= BOYUT3_VERSION ? sinifBuyumesi(classesOf(sheet)) : 0;
   const c = withSockets(sheet, ((): Combatant => {
@@ -340,7 +344,16 @@ function combatantFromSheet0Items(
   const c2b = bp.length ? { ...c2w, weaponOptions: c2w.weaponOptions.map((o) => withBumerang(o, bp)) } : c2w;
   // METIN-DUZELT PR B (201+): eşyanın bağlı silahında kartının yazdığı kalan özellikler (`Item.silahEk`).
   const se = v201 ? activeItemNames(sheet).flatMap((n) => { const ek = items.find((i) => i.name === n)?.silahEk; const w = ek ? esyaSilahi(sheet, n) : undefined; return ek && w ? [{ ...ek, silah: w }] : []; }) : [];
-  const c2a = se.length ? { ...c2b, weaponOptions: c2b.weaponOptions.map((o) => withSilahEk(o, se)), ...(c2b.offHandOption ? { offHandOption: withSilahEk(c2b.offHandOption, se) } : {}) } : c2b;
+  const c2s = se.length ? { ...c2b, weaponOptions: c2b.weaponOptions.map((o) => withSilahEk(o, se)), ...(c2b.offHandOption ? { offHandOption: withSilahEk(c2b.offHandOption, se) } : {}) } : c2b;
+  // Görev HEX-TAKIM (214+): iki formlu silah (`Item.ikiForm`): kılıç ve zincir satırları; şart koştuğu zırh etkin değilse kilitli.
+  const c2a = defaultRuleVersion() < HEX_TAKIM_VERSION ? c2s : activeItemNames(sheet).reduce((x, n) => {
+    const veri = items.find((i) => i.name === n)?.ikiForm;
+    const silah = veri ? esyaSilahi(sheet, n) : undefined;
+    const zirh = veri ? items.find((i) => i.id === veri.kilit) : undefined;
+    if (!veri || !silah || !zirh) return x;
+    const taslar = (socketedStones(sheet).find((y) => y.host.key === veri.kilit)?.stones ?? []).map((id) => stoneOf(id)?.tur ?? '');
+    return ikiFormKur(x, { veri, silah, esya: n, zirh: zirh.katalog?.tr ?? zirh.name, kilitli: !activeItemNames(sheet).includes(zirh.name), taslar }, withWeaponBonus);
+  }, c2s);
   // Tur 4 (`zarEtkisi.yanElDegistirici`): yan el saldırısının hasarına artı yetenek değiştiricisi (Two-Weapon Fighting yoksa).
   const c2 = st?.offhand && !featEffects(sheetFeats(sheet)).offhandModifier && c2a.offHandOption
     ? { ...c2a, offHandOption: withOffhandMod136(c2a.offHandOption) } : c2a;

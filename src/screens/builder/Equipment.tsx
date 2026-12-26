@@ -43,11 +43,12 @@ import { Instruments } from './Instruments';
 import { isCalgi } from '../../ui/calgi';
 import { isStone } from '../../rules/sockets';
 import type { Item } from '../../data';
-import { takmaEngeli, type TakmaEngeli } from '../../rules/takmaKosulu';
+import { sinifKilidi, takmaEngeli, type TakmaEngeli } from '../../rules/takmaKosulu';
+import { kapsamMetni, takmaMetni } from '../../ui/takmaMetni';
 
 /** Ortak simgeler (glif): eşya özeti ham SRD metnine (`it.text`) düşmediyse simgeli; düştüyse metin aynen. */
 const rawFallback = (it: Item): boolean => !!it.text && itemSummary(it).includes(it.text);
-const itemSumNode = (it: Item) => (rawFallback(it) ? itemSummary(it) : <GlyphText text={itemSummary(it)} />);
+const itemSumNode = (it: Item, ust = false) => (rawFallback(it) ? itemSummary(it, ust) : <GlyphText text={itemSummary(it, ust)} />);
 const itemDescPart = (it: Item): string | undefined => (rawFallback(it) ? undefined : itemDetail(it));
 
 /** "Eşya ekle" türleri: kuşanılanlar kendi bölümünde; cephane tüketilebilir, zırhsız cüppe aksesuar sayılır. */
@@ -55,13 +56,6 @@ const LISTE_TURLERI = ITEM_KINDS.filter((k) => k !== 'silah' && k !== 'zirh' && 
 const listeTuru = (it: Item): ItemKind => { const k = itemKind(it); return k === 'silah' ? 'tuketilebilir' : k === 'zirh' || k === 'kalkan' ? 'aksesuar' : k; };
 
 type SetFn = (patch: Partial<CharacterSheet>) => void;
-
-/** Görev METIN-DUZELT PR C: eşyanın neden takılamadığı (geçerli dilde). */
-export function takmaMetni(x: TakmaEngeli): string {
-  const T = t().builder.wiz.takma;
-  if (x.neden === 'sinif') return T.sinif(x.siniflar.length < 2 ? x.siniflar.join('') : `${x.siniflar.slice(0, -1).join(', ')} ${T.ya} ${x.siniflar[x.siniflar.length - 1]}`);
-  return x.neden === 'tur' ? T.tur(x.tur, x.esya) : T[x.neden];
-}
 
 /** Silahın tek satırlık özeti: hasar + tür + yakın/menzilli (özellik terimleri ⓘ'de). */
 function weaponLine(w: (typeof weapons)[number]): string {
@@ -129,20 +123,21 @@ export function EquipmentStep({ sheet: s, set, carryRule, eskiEsya = [] }: { she
   const chosenWeapons = (s.weapons ?? []).map((x) => weapons.find((w) => w.name === x.name)).filter((w): w is (typeof weapons)[number] => !!w);
   const addable = weapons.filter((w) => obtainable(w) && !chosenWeapons.some((c) => c.name === w.name));
   const [onlyProficient, setOnlyProficient] = useState(true);
-  /** Düz ve büyülü listelerin ortak süzgeci. */
-  const yetkinSuzgeci = <label className="toggle prof-filter"><input type="checkbox" checked={onlyProficient}
-    onChange={(e: { target: { checked: boolean } }) => setOnlyProficient(e.target.checked)} /> {W.onlyProficient}</label>;
-  const addShown = addable.filter((w) => !onlyProficient || weaponProficient(s.classId, w, s.featureChoices, s));
+  /** Düz ve büyülü listelerin ortak görünümü: "Kullanabildiklerim" (varsayılan) ya da "Hepsi" (ötekiler soluk ve nedeniyle). */
+  const yetkinSuzgeci = <div className="chips kullanim-suzgeci" role="group" aria-label={W.kapsam.gorunum}>{([true, false] as const).map((b) => (
+    <button key={String(b)} type="button" className={`chip${onlyProficient === b ? ' on' : ''}`} aria-pressed={onlyProficient === b} onClick={() => setOnlyProficient(b)}>{b ? W.kapsam.benim : W.kapsam.hepsi}</button>))}</div>;
+  const yetkin = (w: (typeof weapons)[number]) => weaponProficient(s.classId, w, s.featureChoices, s);
+  const addShown = onlyProficient ? addable.filter(yetkin) : [...addable.filter(yetkin), ...addable.filter((w) => !yetkin(w))];
   const setWeapon = (w: (typeof weapons)[number], on: boolean) => set({
     weapons: on ? [...(s.weapons ?? []), { name: w.name }] : (s.weapons ?? []).filter((x) => x.name !== w.name),
     // Yan el silahı çıkarılınca ya da iki elli silah eklenince yan el boşalır.
     ...(s.offHand && ((!on && w.name === s.offHand) || (on && w.twoHanded && !w.ranged)) ? { offHand: undefined } : {}),
   });
 
-  const attuned = attunementCount(kusanili(s).itemNames);
+  const attuned = attunementCount(kusanili(s).itemNames, kusanili(s));
   const attuneMax = maxAttuned(s);
   const attuneFull = attuned >= attuneMax;
-  const engelOf = (it: Item): TakmaEngeli | null => (eskiEsya.includes(it.name) ? null : takmaEngeli(s, it));
+  const engelOf = (it: Item): TakmaEngeli | null => (eskiEsya.includes(it.name) ? sinifKilidi(s, it) : takmaEngeli(s, it));
   const engelMetni = (it: Item): string | null => { const e = engelOf(it); return e ? takmaMetni(e) : null; };
   // Çalgılar ile büyülü silah, zırh ve kalkan kendi bölümlerinde.
   const chosenItems = s.itemNames.map((n) => items.find((i) => i.name === n)).filter((i): i is (typeof items)[number] => !!i && !isCalgi(i.id) && !kusanmaTuru(i));
@@ -185,11 +180,11 @@ export function EquipmentStep({ sheet: s, set, carryRule, eskiEsya = [] }: { she
     return (
       <li key={x.ad} className="eq-row on buyulu" data-esya={x.id}>
         {g.ikon && <EsyaIkonu id={g.ikon} />}
-        <span className="eq-main"><b>{g.ad}<GlyphBadges list={itemGlyphs(x.it)} /><RecoTag show={!!reco?.weapons.includes(x.ad)} /></b><small>{g.deger}</small><small>{itemSumNode(x.it)}</small>
+        <span className="eq-main"><b>{g.ad}<GlyphBadges list={itemGlyphs(x.it)} /><RecoTag show={!!reco?.weapons.includes(x.ad)} /></b><small>{g.deger}</small><small>{itemSumNode(x.it, true)}</small>
           {((e) => e && <small className="error">{e}</small>)(engelMetni(x.it))}
           {tabanSecici(x.it)}
           <span className="eq-eylem">{w && yildiz(w.id)}<button type="button" aria-label={W.toBag(g.ad)} onClick={() => uygula(cikar(s, x.ad))}>{W.unequip}</button></span></span>
-        <InfoPop text={itemDetail(x.it)} desc={itemDescPart(x.it)} />
+        <InfoPop text={itemDetail(x.it)} desc={itemDescPart(x.it)} label={W.itemInfo(g.ad)} />
         <button className="ghost eq-remove" aria-label={W.removeItem(x.ad)} onClick={() => uygula(esyaSil(s, x.ad))}>×</button>
       </li>
     );
@@ -292,8 +287,8 @@ export function EquipmentStep({ sheet: s, set, carryRule, eskiEsya = [] }: { she
             {yetkinSuzgeci}
             <div className="card-grid weapons">
               {addShown.map((w) => (
-                <button key={w.name} className="pick-card weapon" title={weaponDetail(w)} onClick={() => setWeapon(w, true)}>
-                  <b>{w.name}</b><small>{weaponLine(w)}</small>
+                <button key={w.name} className={`pick-card weapon${yetkin(w) ? '' : ' soluk'}`} title={weaponDetail(w)} onClick={() => setWeapon(w, true)}>
+                  <b>{w.name}</b><small>{weaponLine(w)}</small>{!yetkin(w) && <small className="error">{W.takma.yetkinDegil.silah}</small>}
                 </button>
               ))}
             </div>
@@ -363,7 +358,7 @@ export function EquipmentStep({ sheet: s, set, carryRule, eskiEsya = [] }: { she
                         {ok.slice(1).map((w) => <option key={w} value={w}>{w}</option>)}
                       </select></label>;
                   })()}</span>
-                <InfoPop text={itemDetail(it)} desc={itemDescPart(it)} />
+                <InfoPop text={itemDetail(it)} desc={itemDescPart(it)} label={W.itemInfo(it.name)} />
                 <button className="ghost eq-remove" aria-label={W.removeItem(it.name)} onClick={() => uygula(esyaSil(s, it.name))}>×</button>
               </li>
             ))}
@@ -372,14 +367,14 @@ export function EquipmentStep({ sheet: s, set, carryRule, eskiEsya = [] }: { she
           {(s.canta?.length ?? 0) > 0 && <><p className="counters"><b>{W.bag}</b> <span>{s.canta?.length}</span></p>
             <ul className="eq-list eq-bag">
               {s.canta?.map((n, i) => {
-                const x = satirlar.canta.find((y) => y.ad === n), dolu = uyumDolu(s, n);
+                const x = satirlar.canta.find((y) => y.ad === n), dolu = uyumDolu(s, n), engel = x?.it ? engelOf(x.it) : null;
                 // Eğitimi olmayan zırh ve kalkan listeden eklenirken olduğu gibi sorulur.
                 const sor = !!x?.it && kusanmaTuruAd(n) !== 'silah' && !kusanmaYetkin(s, x.it);
                 return (
                   <li key={`${n}:${i}`} className="eq-row" data-esya={x?.id}>
                     {x && <EsyaIkonu id={x.id} />}
-                    <span className="eq-main"><b>{x ? satirGorunumu(sahip, x).ad : n}</b>{x && <small>{satirGorunumu(sahip, x).deger}</small>}{x?.tur !== 'tas' && <small>{dolu ? W.attuneFull(attuneMax) : W.bagNote}</small>}</span>
-                    {x?.tur !== 'tas' && <button type="button" disabled={dolu} aria-label={W.equipNamed(x?.gorunen ?? n)} onClick={() => (sor && x?.it ? buyuluSec(x.it) : uygula(kusan(s, n, { duzSakla: true })))}>{W.equip}</button>}
+                    <span className="eq-main"><b>{x ? satirGorunumu(sahip, x).ad : n}</b>{x && <small>{satirGorunumu(sahip, x).deger}</small>}{x?.tur !== 'tas' && <small className={engel ? 'error' : undefined}>{engel ? takmaMetni(engel) : dolu ? W.attuneFull(attuneMax) : W.bagNote}</small>}</span>
+                    {x?.tur !== 'tas' && <button type="button" disabled={dolu || !!engel} aria-label={W.equipNamed(x?.gorunen ?? n)} onClick={() => (sor && x?.it ? buyuluSec(x.it) : uygula(kusan(s, n, { duzSakla: true })))}>{W.equip}</button>}
                     <button className="ghost eq-remove" aria-label={W.removeItem(n)} onClick={() => uygula(esyaSil(s, n))}>×</button>
                   </li>
                 );
@@ -415,11 +410,12 @@ export function EquipmentStep({ sheet: s, set, carryRule, eskiEsya = [] }: { she
                       const locked = !!it.attunement && attuneFull && !(it.uyumGrubu && s.itemNames.some((n) => items.find((x) => x.name === n)?.uyumGrubu === it.uyumGrubu));
                       const engel = engelOf(it);
                       return (
-                        <label key={it.name} className={`chip equip tier-${itemTier(it)}`} title={engel ? takmaMetni(engel) : locked ? W.attuneFull(attuneMax) : itemDetail(it)}>
+                        <label key={it.name} className={`chip equip tier-${itemTier(it)}`} title={engel ? takmaMetni(engel) : locked ? W.attuneFull(attuneMax) : undefined}>
                           {/* Görev K4: uyum (attunement) sınırı: dördüncü uyumlu eşya seçilemez; nedeni ipucunda ve listenin üstünde. */}
                           <input type="checkbox" checked={false} disabled={locked || !!engel}
                             onChange={() => set({ itemNames: toggle(s.itemNames, it.name, true) })} />
-                          <span><b>{it.name}<GlyphBadges list={itemGlyphs(it)} /></b><small>{itemSumNode(it)}</small>{engel ? <small className="error">{takmaMetni(engel)}</small> : it.attunement && <small className="mute">{W.attuneTag}</small>}{lb(it.weight, it.weightApprox)}</span>
+                          <span><b>{it.name}<GlyphBadges list={itemGlyphs(it)} /></b><small>{itemSumNode(it)}</small>{engel ? <small className="error">{takmaMetni(engel)}</small> : kapsamMetni(it) && <small className="buyulu-kapsam">{kapsamMetni(it)}</small>}{lb(it.weight, it.weightApprox)}</span>
+                          <InfoPop text={itemDetail(it)} label={W.itemInfo(it.name)} />
                         </label>
                       );
                     })}
