@@ -545,10 +545,11 @@ export const TR_EXTRA = {
   },
   // TEMIZLIK-DND F2: ana parçadan taşındı (ilk çizimden önce `loadTrExtra` ile yüklenir; davranış aynı).
   builder: {
-    // Görev KARAKTER-SABLON: hazır karakter şablonları (başlık ve tanıtımlar data/karakter-sablonlari.json'da).
-    sablon: { dugme: 'Hazır karakterden başla', baslik: 'Hazır karakterler', aciklama: 'Birini seç: karakter kaydetmeye hazır gelir. Adını, seviyesini ve her adımı sonra değiştirebilirsin.',
-      ara: 'Hazır karakter ara', araOrnek: 'Ara: cüce, balta, gizli, okçu…', sayi: (n: number) => `${n} karakter`, yok: 'Tam uyan karakter yok. En yakın üçü:', sifirdan: 'Sıfırdan yarat',
-      hazir: 'Karakterin hazır. Adını ve seviyesini değiştir, kaydet ya da ayrıntılı düzenle.', zorluk: { kolay: 'Kolay', orta: 'Orta' } },
+    // Görev HAZIR-24: yeni karakterin ilk seçimi ve hazır karakterler (başlık ve tanıtımlar data/hazir-karakterler.json'da).
+    hazir: { dugme: 'Hazır karakter', dugmeAlt: '24 karakterden birini seç; büyüsü, silahı ve eşyası hazır gelir.', sifirdan: 'Sıfırdan yarat', sifirdanAlt: 'Türünü ve sınıfını kendin seç; gerisini öneririz.',
+      baslik: 'Hazır karakterler', sinif: 'Sınıf', hepsi: 'Bütün sınıflar', esyali: 'Büyülü eşyalarla', esyaYok: '(1. seviyede eşya yok)', altSinif: (n: number) => `Alt sınıf ${n}. seviyede gelir`,
+      oneri: (n: number) => `Burada ${n}. seviye öneriliyor.`, silah: 'Silahlar', esya: 'Eşyalar', buyu: 'Büyüler', duzenle: 'Düzenle',
+      duzenNot: 'Hazır karakteri düzenliyorsun: dokunmadığın seçimler seviyeyle birlikte değişir.', don: 'Hazır hâline dön', donSor: 'Hazır hâline dönülsün mü?', donMetin: 'Bu karakterde yaptığın bütün değişiklikler silinir.' },
     editing: (name: string) => `${name} düzenleniyor`, newTitle: 'Yeni karakter',
     limitNote: (max: number) => `Partiye en fazla ${max} karakter katılır.`,
     identity: 'Kimlik', name: 'Ad', level: 'Seviye', avatar: 'Görünüm', male: 'Erkek', female: 'Kadın',

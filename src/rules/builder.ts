@@ -77,6 +77,11 @@ export interface SavedCharacter {
    */
   classDrafts?: Record<string, ClassDraft>;
   /**
+   * Görev HAZIR-24: oluşturucu taslağı; hazır karakterden düzenleniyorsa planın kimliği ve oyuncunun değiştirdikleri (seviye değişince
+   * dokunulmamış seçimler plandan gelir). Kayıtlı karaktere yazılmaz (`savableCharacter`); okuyan `src/screens/builder/hazirDuzen.ts`.
+   */
+  hazirIz?: { id: string; esyali: boolean; alan?: Record<string, Partial<Record<'ekle' | 'cikar' | 'bekleyen' | 'dolgu' | 'dusen', string[]>>> };
+  /**
    * Görev OLUSTURUCU-YUVA-HATASI: oluşturucu taslağı; yuvası kalmayan seviye seçimleri (sınıflarıyla). Yuva geri gelince ve boşsa
    * yerine döner. Kayıtlı karaktere yazılmaz (`savableCharacter`).
    */
@@ -395,7 +400,7 @@ export function switchClass(c: SavedCharacter, id: string, opts: { baseScores?: 
 
 /** Görev K17: kayda giden karakter: taslak alanı ve başka sınıfa ait seçimler yazılmaz. */
 export function savableCharacter(c: SavedCharacter): SavedCharacter {
-  const { classDrafts: _drafts, looseAdvancements: _loose, hikaye: story, ...rest } = c;
+  const { classDrafts: _drafts, looseAdvancements: _loose, hazirIz: _iz, hikaye: story, ...rest } = c;
   const hikaye = cleanStory(story);
   return { ...rest, ...(hikaye ? { hikaye } : {}), sheet: classScoped(c.sheet) };
 }

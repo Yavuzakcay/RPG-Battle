@@ -859,9 +859,10 @@ export const en: Strings = {
     },
   },
   builder: {
-    sablon: { dugme: 'Start from a ready-made character', baslik: 'Ready-made characters', aciklama: 'Pick one: the character arrives ready to save. You can still change the name, level and every step.',
-      ara: 'Search ready-made characters', araOrnek: 'Search: dwarf, axe, stealth, archer…', sayi: (n: number) => (n === 1 ? '1 character' : `${n} characters`), yok: 'No exact match. The three closest:', sifirdan: 'Create from scratch',
-      hazir: 'Your character is ready. Change the name and level, then save or customize in detail.', zorluk: { kolay: 'Easy', orta: 'Medium' } },
+    hazir: { dugme: 'Ready-made character', dugmeAlt: 'Pick one of 24; spells, weapons and items come ready.', sifirdan: 'Create from scratch', sifirdanAlt: 'Choose the species and class yourself; we suggest the rest.',
+      baslik: 'Ready-made characters', sinif: 'Class', hepsi: 'All classes', esyali: 'With magic items', esyaYok: '(no items at level 1)', altSinif: (n) => `The subclass comes at level ${n}`,
+      oneri: (n) => `Level ${n} is suggested here.`, silah: 'Weapons', esya: 'Items', buyu: 'Spells', duzenle: 'Edit',
+      duzenNot: 'You are editing a ready-made character: choices you leave alone follow the level.', don: 'Back to the ready-made version', donSor: 'Go back to the ready-made version?', donMetin: 'Every change you made to this character is removed.' },
     editing: (name: string) => `Editing ${name}`, newTitle: 'New character',
     limitNote: (max: number) => `At most ${max} characters join a party.`,
     identity: 'Identity', name: 'Name', level: 'Level', avatar: 'Look', male: 'Male', female: 'Female',

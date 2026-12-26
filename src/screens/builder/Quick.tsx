@@ -7,7 +7,27 @@
 import type { ReactNode } from 'react';
 import { t } from '../../i18n';
 
-export function QuickBuild(props: { title: string; intro: string; /** Görev KARAKTER-SABLON: "Hazır karakterden başla". */ onTemplates: () => void; onCancel: () => void; preview: ReactNode; identity: ReactNode; races: ReactNode;
+/** Görev HAZIR-24: yeni karakterin ilk seçimi. */
+export function IlkSecim(props: { onHazir: () => void; onSifirdan: () => void; onCancel: () => void }) {
+  const L = t();
+  const H = L.builder.hazir;
+  return (
+    <div className="menu-screen">
+      <main className="app wide builder wizard ilk-secim">
+        <header className="wiz-head">
+          <button type="button" className="ghost wiz-back" aria-label={L.common.cancel} onClick={props.onCancel}>‹</button>
+          <h1>{L.builder.newTitle}</h1>
+        </header>
+        <section className="panel wiz-card ilk-secim-kartlar">
+          <button type="button" className="pick-card" data-testid="hazir-karakter" onClick={props.onHazir}><b>{H.dugme}</b><small>{H.dugmeAlt}</small></button>
+          <button type="button" className="pick-card" data-testid="sifirdan" onClick={props.onSifirdan}><b>{H.sifirdan}</b><small>{H.sifirdanAlt}</small></button>
+        </section>
+      </main>
+    </div>
+  );
+}
+
+export function QuickBuild(props: { title: string; intro: string; onCancel: () => void; preview: ReactNode; identity: ReactNode; races: ReactNode;
   classes: ReactNode; summary: ReactNode; problems: ReactNode; actions: ReactNode }) {
   const L = t();
   const W = L.builder.wiz;
@@ -20,7 +40,6 @@ export function QuickBuild(props: { title: string; intro: string; /** Görev KAR
           <button className="ghost wiz-cancel" onClick={props.onCancel}>{L.common.cancel}</button>
         </header>
         <section className="panel wiz-card quick-card">
-          <button type="button" className="cta quick-sablon" onClick={props.onTemplates}>{L.builder.sablon.dugme}</button>
           <p className="mute">{props.intro}</p>
           <div className="quick-top">
             {props.preview}
