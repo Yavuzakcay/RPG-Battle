@@ -8,7 +8,7 @@ import type { SavedCharacter } from '../rules/builder';
 import { yoldasDurumYaz, yoldasEkle, yoldasSec } from '../rules/yoldas';
 import { YoldasPanel, yoldasGucu } from '../ui/YoldasPanel';
 import { GmScreen } from './GmScreen';
-import { PlayerScreen } from './Screens';
+import { PlayerScreen } from './PlayerScreen';
 import { demoCharacters } from './fixtures';
 
 const T = '2026-12-24T10:00:00.000Z';

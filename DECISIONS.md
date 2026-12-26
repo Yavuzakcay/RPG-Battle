@@ -29,6 +29,26 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Kartlar:** 17 gücün metni iki dilde, "Oyunda …" notları kalktı.
 - **Denge ölçülmedi;** güçlenen eşyalar ve bosslar (Mora, Hex) DENGE.md'de.
 - Testler `src/battle/metinDuzelt211.test.ts`, regresyon `src/sim/metinDuzelt211Regresyon.test.ts` (bu eşyalar yoksa 211 = 210; dört harita 5 ft, Orman 3 ft).
+## HAFIF-ACILIS: site daha hızlı açılır (2026-12-26; görünüm, oyun, kural ve kayıt sürümü aynı)
+
+- **Menü müziği çalarken iner:** dosya bütün inip açılmaz; `src/ui/audio/mp3Akis.ts` sırası gelen ≈8 sn'yi ister, `akisDongu.ts` uç uca ekler. `<audio>` öğesi bilerek yok (telefonda başka uygulamanın sesini keser, bildirim çıkarır, otomatik oynatma kuralı farklı). Eski ve yeni çıktı iki parçada da örnek örnek karşılaştırıldı: parça ekinde sıçrama yok, 4 sn'lik döngü geçişinin düzeyi aynı. Savaş müziği, ortam ve efektler eskisi gibi. Sunucu dosyadan aralık vermezse gövde akarken okunur; parça açılamazsa eski yol çalışır.
+- **Yalnız kullanılan tema iner:** poster (`index.html` seçer), video ve müzik. Öteki temanınki tema değişince; posteri inene dek eski arka plan durur.
+- **Yalnız seçili dil iner:** metin tablosu, açıklamalar ve büyü betimlemeleri (`data/buyu-betimleme-en.json` ayrıldı). Dil değişimi yenisini bekler. Dungeondex iki dili de ister. `data/aciklamalar-tr-secenek.json` (4 not) her dilde iner: motor bu metni olaya yazar.
+- **Ana parçada yalnız giriş ekranı:** oyuncu ekranı `src/screens/PlayerScreen.tsx`, kural ve veri işleri `src/app/karakterIsleri.ts` (açılınca hemen arkadan iner), giriş dışı Türkçe metinler `strings.tr2.ts`. Oyuncu ekranı veriler inince boşta önden yüklenir.
+- **Stil:** `src/giris.css` `styles.css`'ten üretilir (`node scripts/giris-css.mjs`); tam stil kural parçasıyla gelir. Giriş ekranının stili değişince betik yeniden çalıştırılır, test denetler.
+- **Ölçüm:** `node scripts/acilis-olcum.mjs [klasör] [--dil en] [--tema dark] [--liste]`; rakamlar `docs/BUNDLE.md`.
+## UNUTULANLAR-1 PR 3: Işınlanma Salonu, bilgi kutusu, meşale, Epic Boon, çalgılar, Klasik görünüm (2026-12-26; kural sürümü 210, kayıt sürümü aynı)
+
+- **Işınlanma Salonu seçicide** (`derinlikler-isinlanma-salonu`, v2 35×18, lav kuralı Lav Salonu ile aynı, ses kaydı var, hedef önerisi doğu kapısı). Yıkık köprü: kırık bölüm lav, kalan moloz zorlu zemin; boşluk koşusuz Long Jump ile iki yönde geçilir (STR 12 ve üstü, Medium). Medium gövde üç altıgen olduğundan batı ucuna bir moloz altıgeni eklendi (duracak yer yoktu). Kuzey ve güney köprüsü normal yol. Çıkış altıgenleri kapının önünde. Akın'a girmez (AKIN-20 tablosu aynı); bu yüzden Game Master kurulumunda "Hazır savaş" seçeneği de yok.
+- **Altıgen bilgi kutusu oyuncu diliyle:** ad → geçiş → siper → saklanma → gerisi. Koordinat, zemin harfi ve 0 yükseklik yalnız Ayarlar ▸ Geliştirici "Altıgen ham bilgisi" açıkken (`src/ui/hexRawSetting.ts`, varsayılan kapalı; geliştirme sunucusunda da artık ayara bakar). Kutu yakınlaştırma düğmelerinin soluna çekildi.
+- **Anka Ateşi Meşalesi (210):** eşyada `passive.mindWardFt: 10`; taşıyan ayaktayken kendisi ve 10 ft içindeki dostları Zihin Bükücü'ye ve ele geçirmeye bağışık (`src/battle/zihinSiper.ts`). ⚠ Yorum: yalnız yeni atlamayı ve ele geçirmeyi engeller, başlamış olan sürer (Protection from Evil and Good ile aynı). Meşalesiz savaşta 210 = 209 (`src/sim/zihinSiperRegresyon.test.ts`).
+- **Epic Boon önerisi:** 19. seviye yuvası `data/onerilen-baslangic.json` `destansi`'den dolar; boş kalırsa oluşturucu sorun listesinde söyler (yalnız oluşturucuda; kayıtlı karakter engellenmez). Akın hazır partilerine 20. seviye eklendi.
+- **24 çalgı eşya oldu** (`data/calgi.json`; savaş etkisi yok, `offCombat`): çizimi olan altı SRD türü (Lute, Flute, Horn, Bagpipes, Pan Flute, Lyre) `tools:musical-instrument` kaydına, 18'i özgün kayda (`katalog.tur: calgi`). SRD'nin drum, dulcimer, shawm ve viol türlerinin çizimi yok, eklenmedi; benzerleri (Cembe, Duduk, Keman) özgün sayıldı. ⚠ Özgün çalgıların fiyatı ve ağırlığı bizim tahminimiz. Bard'ın Donanım adımında ayrı bölüm, öbür sınıflarda eşya listesinde "Çalgılar"; üç çizimden biri seçilir (`calgiGorunum`, yalnız görünüm).
+- **Klasik görünüm:** karakterde `klasikGorunum`; `sheetAvatar` alt sınıfsız çizer (3+ seviyede sınıfın genel jetonu, alt sınıf kanadı yok). Harita, kart ve oda aynı çözücüden. Dragonborn'da anahtar görünmez ve etkisiz. Varsayılan kapalı.
+## ESKI-HARITA-DISI: eski (v1) haritalar yok sayılır (kullanıcı kararı 2026-12-26; kural ve kayıt sürümü aynı)
+
+- Eski haritalar denetime, ölçüme, görsel teste ve yeni işlere girmez. Dosyaları eski kayıtlar için durur, silinmez.
+- `npm run check:harita` varsayılan olarak yalnız v2 haritaları dener; eskiler yalnız `-- --v1` ya da `-- --hepsi` ile.
 
 ## METIN-DUZELT PR F: kalan küçük eşya güçleri, 24 kart metni, İngilizce kartlar (2026-12-26; kural sürümü 209, kayıt sürümü aynı)
 

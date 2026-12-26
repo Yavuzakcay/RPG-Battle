@@ -19,12 +19,13 @@ afterAll(() => setVarsayilanIzgara(1));
 const hucreler = AKIN_BANTLAR.flatMap((_, i) => TABLO_ZORLUKLAR.map((z) => [i + 1, z] as const));
 
 describe('HAZIR-SAVAS veri', () => {
-  it('seçicideki her haritada ya her bant ve zorlukta tek savaş var ya hiç yok; tabloda olmayanlar yalnız Malek haritaları', () => {
+  it('seçicideki her haritada ya her bant ve zorlukta tek savaş var ya hiç yok; tabloda olmayanlar yalnız Malek haritaları ve Işınlanma Salonu', () => {
     const gorunen = maps.filter((m) => pickerVisible(m));
     for (const m of gorunen) expect(hucreler.filter(([b, z]) => hazirSavasi(m.id, b, z, [])).length, m.id).toBe(hazirVar(m.id) ? 20 : 0);
     const yok = gorunen.filter((m) => !hazirVar(m.id)).map((m) => m.id);
-    expect(yok.length).toBe(8);
-    expect(yok.every((id) => id.startsWith('malek-'))).toBe(true);
+    // Işınlanma Salonu: Akın'a girmez (kullanıcı kararı, UNUTULANLAR-1 PR 3).
+    expect(yok.filter((id) => !id.startsWith('malek-'))).toEqual(['derinlikler-isinlanma-salonu']);
+    expect(yok.length).toBe(9);
     for (const a of AKINLAR) for (const s of oynananSavaslar(a)) expect(a.savaslar.filter((x) => x.harita === s.harita).length).toBe(1);
   });
   it('liste ve can Akın\'ınkiyle aynı ölçekte; parti yokken tablodaki liste', () => {
